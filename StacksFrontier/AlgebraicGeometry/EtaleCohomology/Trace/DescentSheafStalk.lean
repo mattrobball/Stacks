@@ -51,34 +51,36 @@ the stalk of `D(N)` is `ρ g`.
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u r w v
 
 namespace AlgebraicGeometry.EtaleGaloisCovering
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {H : Type w} [Group H] (C : EtaleGaloisCovering X H)
+variable {X : AlgebraicGeometry.Scheme.{u}} {H : Type w} [Group H] (C : EtaleGaloisCovering X H)
 
 /-- **Two points of a Galois covering over the same point differ by an element of the group.** Two
 morphisms from the spectrum of a field into the covering with the same composite to `X` differ by
 the action of an element of the group. -/
 public theorem exists_comp_act_eq_of_field {K : Type u} [Field K]
-    (a b : Spec (.of K) ⟶ C.cover.left) (hab : a ≫ C.cover.hom = b ≫ C.cover.hom) :
+    (a b : AlgebraicGeometry.Spec (.of K) ⟶ C.cover.left) (hab : a ≫ C.cover.hom = b ≫ C.cover.hom) :
     ∃ h : H, a ≫ C.act h = b := by
   obtain ⟨h, hw, hmem⟩ := C.exists_mem_agreeLocus a b hab default
   let O := Scheme.Hom.agreeLocus C.cover.hom (a ≫ C.act h) b hw
-  have : Surjective O.ι := ⟨fun y => ⟨⟨y, Subsingleton.elim y default ▸ hmem⟩, rfl⟩⟩
+  have : AlgebraicGeometry.Surjective O.ι := ⟨fun y => ⟨⟨y, Subsingleton.elim y default ▸ hmem⟩, rfl⟩⟩
   have : IsIso O.ι :=
-    (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, inferInstance⟩
+    (AlgebraicGeometry.isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, inferInstance⟩
   refine ⟨h, (cancel_epi O.ι).mp ?_⟩
   rw [← Category.assoc]
   exact Scheme.Hom.agreeLocus_ι_comp C.cover.hom (a ≫ C.act h) b hw
 
 /-- The element of the group in `C.exists_comp_act_eq_of_field` is unique. -/
 public theorem eq_of_comp_act_eq_of_field {K : Type u} [Field K]
-    (a : Spec (.of K) ⟶ C.cover.left) {h h' : H} (hh : a ≫ C.act h = a ≫ C.act h') : h = h' :=
+    (a : AlgebraicGeometry.Spec (.of K) ⟶ C.cover.left) {h h' : H} (hh : a ≫ C.act h = a ≫ C.act h') : h = h' :=
   C.eq_of_comp_eq a hh
 
 /-- **Geometric points lift to the covering.** Every geometric point of `X` factors through the
@@ -86,7 +88,7 @@ covering. -/
 public theorem exists_lift_geometricPoint (x : GeometricPoint X) :
     ∃ a : x.source ⟶ C.cover.left, a ≫ C.cover.hom = x.hom := by
   obtain ⟨y, hy⟩ := C.surjective (x.hom default)
-  obtain ⟨a, ha, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed C.cover.hom x.hom y hy
+  obtain ⟨a, ha, -⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed C.cover.hom x.hom y hy
   exact ⟨a, ha⟩
 
 /-- **The geometric point at a point lifts to the covering.** -/
@@ -166,29 +168,29 @@ public theorem pointElement_comp_eq_pow {y : GeometricPoint X} (j : GeometricPoi
 /-- The point of `W ×_X A` given by a point `p` of an étale `X`-scheme `W` over `x` and the chosen
 point `a` of the covering over `x`. -/
 public def liftPoint (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom) {W : X.Etale}
-    (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) : x.source ⟶ C.fiberProd W :=
+    (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) : x.source ⟶ C.fiberProd W :=
   pullback.lift p.left a (by rw [ha]; exact Over.w p)
 
 /-- The first projection of `C.liftPoint a ha p` is the point `p` of `W`. -/
 @[reassoc (attr := simp)]
 public theorem liftPoint_fst (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom)
-    {W : X.Etale} (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
+    {W : X.Etale} (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) :
     C.liftPoint a ha p ≫ pullback.fst _ _ = p.left :=
   pullback.lift_fst _ _ _
 
 /-- The second projection of `C.liftPoint a ha p` is `a`. -/
 @[reassoc (attr := simp)]
 public theorem liftPoint_snd (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom)
-    {W : X.Etale} (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
+    {W : X.Etale} (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) :
     C.liftPoint a ha p ≫ pullback.snd _ _ = a :=
   pullback.lift_snd _ _ _
 
 /-- `liftPoint` commutes with the maps `W ×_X A ⟶ W' ×_X A` induced by morphisms `W ⟶ W'`. -/
 public theorem liftPoint_pullbackMap (a : x.source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = x.hom) {W W' : X.Etale} (g : W ⟶ W')
-    (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
+    (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) :
     C.liftPoint a ha p ≫ C.pullbackMap g =
-      C.liftPoint a ha ((Scheme.pointSmallEtale x.hom).fiber.map g p) := by
+      C.liftPoint a ha ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.map g p) := by
   apply pullback.hom_ext
   · rw [Category.assoc, pullbackMap_fst, liftPoint_fst_assoc, liftPoint_fst]
     rfl
@@ -199,7 +201,7 @@ variable (Λ : Type r) [Ring Λ] (N : Type (max (u + 1) v)) [AddCommGroup N] [Mo
 
 /-- Evaluation of an equivariant map at the point `liftPoint a ha p`. -/
 public def stalkEval (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom) {W : X.Etale}
-    (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
+    (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) :
     (C.descentSheaf Λ N ρ).obj.obj (op W) ⟶ ModuleCat.of Λ N :=
   ModuleCat.ofHom
     { toFun f := f.val ((C.liftPoint a ha p).base default)
@@ -208,7 +210,7 @@ public def stalkEval (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x
 
 /-- `C.stalkEval Λ N ρ a ha p` evaluates an equivariant map at `C.liftPoint a ha p`. -/
 public theorem stalkEval_apply (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom)
-    {W : X.Etale} (p : (Scheme.pointSmallEtale x.hom).fiber.obj W)
+    {W : X.Etale} (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W)
     (f : (C.descentSheaf Λ N ρ).obj.obj (op W)) :
     C.stalkEval Λ N ρ a ha p f = f.val ((C.liftPoint a ha p).base default) :=
   rfl
@@ -217,36 +219,36 @@ public theorem stalkEval_apply (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cov
 equivariant map `W ×_X A → N` goes to its value at the point given by the point of `W` and the
 point `a` of the covering. -/
 public def stalkToModule (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom) :
-    (Scheme.pointSmallEtale x.hom).presheafFiber.obj (C.descentSheaf Λ N ρ).obj ⟶
+    (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).presheafFiber.obj (C.descentSheaf Λ N ρ).obj ⟶
       ModuleCat.of Λ N :=
-  (Scheme.pointSmallEtale x.hom).presheafFiberDesc (fun W p => C.stalkEval Λ N ρ a ha (W := W) p)
+  (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).presheafFiberDesc (fun W p => C.stalkEval Λ N ρ a ha (W := W) p)
     (fun W W' g p => by
       refine ModuleCat.hom_ext (LinearMap.ext fun f => ?_)
       change f.val ((C.pullbackMap g).base ((C.liftPoint a ha p).base default)) = _
-      rw [← Scheme.Hom.comp_apply, liftPoint_pullbackMap]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, liftPoint_pullbackMap]
       rfl)
 
 /-- On the sections over `W`, `C.stalkToModule Λ N ρ a ha` is `C.stalkEval Λ N ρ a ha p`. -/
 @[reassoc]
 public theorem toPresheafFiber_stalkToModule (a : x.source ⟶ C.cover.left)
-    (ha : a ≫ C.cover.hom = x.hom) {W : X.Etale} (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
-    (Scheme.pointSmallEtale x.hom).toPresheafFiber W p (C.descentSheaf Λ N ρ).obj ≫
+    (ha : a ≫ C.cover.hom = x.hom) {W : X.Etale} (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) :
+    (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber W p (C.descentSheaf Λ N ρ).obj ≫
         C.stalkToModule Λ N ρ a ha = C.stalkEval Λ N ρ a ha p :=
-  (Scheme.pointSmallEtale x.hom).toPresheafFiber_presheafFiberDesc _ _ W p
+  (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber_presheafFiberDesc _ _ W p
 
 /-- The germ at `x` of a section `f` over `W` goes to the value of `f` at `C.liftPoint a ha p`. -/
 public theorem stalkToModule_toPresheafFiber_apply (a : x.source ⟶ C.cover.left)
-    (ha : a ≫ C.cover.hom = x.hom) {W : X.Etale} (p : (Scheme.pointSmallEtale x.hom).fiber.obj W)
+    (ha : a ≫ C.cover.hom = x.hom) {W : X.Etale} (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W)
     (f : (C.descentSheaf Λ N ρ).obj.obj (op W)) :
     C.stalkToModule Λ N ρ a ha
-        ((Scheme.pointSmallEtale x.hom).toPresheafFiber W p (C.descentSheaf Λ N ρ).obj f) =
+        ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber W p (C.descentSheaf Λ N ρ).obj f) =
       f.val ((C.liftPoint a ha p).base default) :=
   ConcreteCategory.congr_hom (C.toPresheafFiber_stalkToModule Λ N ρ a ha p) f
 
 /-- Moving the point of `W` by an endomorphism `σ` of the geometric point moves the point of
 `W ×_X A` by the group element of `σ`. -/
 public theorem liftPoint_fiber_map (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom)
-    (σ : GeometricPoint.Hom x x) {W : X.Etale} (p : (Scheme.pointSmallEtale x.hom).fiber.obj W) :
+    (σ : GeometricPoint.Hom x x) {W : X.Etale} (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj W) :
     σ.hom ≫ C.liftPoint a ha p ≫ C.pullbackAct W (C.pointElement a ha σ) =
       C.liftPoint a ha ((smallEtalePointHom X σ).hom.app W p) := by
   apply pullback.hom_ext
@@ -263,19 +265,19 @@ public theorem presheafFiber_smallEtalePointHom_comp_stalkToModule (a : x.source
     (GrothendieckTopology.Point.Hom.presheafFiber (smallEtalePointHom X σ)).app
         (C.descentSheaf Λ N ρ).obj ≫ C.stalkToModule Λ N ρ a ha =
       C.stalkToModule Λ N ρ a ha ≫ ModuleCat.ofHom (ρ (C.pointElement a ha σ)) := by
-  refine (Scheme.pointSmallEtale x.hom).presheafFiber_hom_ext fun W p => ?_
-  have hσ : (Scheme.pointSmallEtale x.hom).toPresheafFiber W p (C.descentSheaf Λ N ρ).obj ≫
+  refine (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).presheafFiber_hom_ext fun W p => ?_
+  have hσ : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber W p (C.descentSheaf Λ N ρ).obj ≫
       (GrothendieckTopology.Point.Hom.presheafFiber (smallEtalePointHom X σ)).app
         (C.descentSheaf Λ N ρ).obj =
-      (Scheme.pointSmallEtale x.hom).toPresheafFiber W ((smallEtalePointHom X σ).hom.app W p)
+      (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber W ((smallEtalePointHom X σ).hom.app W p)
         (C.descentSheaf Λ N ρ).obj := by
     rw [GrothendieckTopology.Point.Hom.presheafFiber_app]
-    exact (Scheme.pointSmallEtale x.hom).toPresheafFiber_presheafFiberDesc _ _ W p
+    exact (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber_presheafFiberDesc _ _ W p
   rw [reassoc_of% hσ, toPresheafFiber_stalkToModule, toPresheafFiber_stalkToModule_assoc]
   refine ModuleCat.hom_ext (LinearMap.ext fun f => ?_)
   change f.val ((C.liftPoint a ha _).base default) =
     ρ (C.pointElement a ha σ) (f.val ((C.liftPoint a ha p).base default))
-  rw [← liftPoint_fiber_map, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply,
+  rw [← liftPoint_fiber_map, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply,
     Subsingleton.elim (σ.hom.base default) default]
   exact f.property _ _
 
@@ -283,7 +285,7 @@ public theorem presheafFiber_smallEtalePointHom_comp_stalkToModule (a : x.source
 restriction to the graph. -/
 public theorem liftPoint_eq_comp_graph (a : x.source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = x.hom) (T : Over C.cover)
-    (p : (Scheme.pointSmallEtale x.hom).fiber.obj T.left) (hp : p.left ≫ T.hom.left = a) :
+    (p : (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj T.left) (hp : p.left ≫ T.hom.left = a) :
     C.liftPoint a ha p = p.left ≫ C.graph T := by
   apply pullback.hom_ext
   · exact (C.liftPoint_fst a ha p).trans (((Category.assoc _ _ _).trans
@@ -299,11 +301,11 @@ public theorem restrictGraph_map {T T' : Over C.cover} (k : T' ⟶ T)
   refine LocallyConstant.ext fun y => ?_
   change f.val ((C.pullbackMap k.left).base ((C.graph T').base y)) =
     f.val ((C.graph T).base (k.left.left.base y))
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, C.graph_naturality k]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, C.graph_naturality k]
 
 /-- The point `a` of the covering, as a point of the covering over `x`. -/
 public def coverPoint (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom) :
-    (Scheme.pointSmallEtale x.hom).fiber.obj C.cover :=
+    (AlgebraicGeometry.Scheme.pointSmallEtale x.hom).fiber.obj C.cover :=
   Over.homMk a ha
 
 /-- **Evaluation at `a` is surjective on the stalk.** -/
@@ -312,18 +314,18 @@ public theorem surjective_stalkToModule (a : x.source ⟶ C.cover.left)
   intro n
   let T : Over C.cover := Over.mk (𝟙 C.cover)
   obtain ⟨f, hf⟩ := (C.bijective_restrictGraph Λ N ρ T).2 (LocallyConstant.const _ n)
-  refine ⟨(Scheme.pointSmallEtale x.hom).toPresheafFiber C.cover (C.coverPoint a ha)
+  refine ⟨(AlgebraicGeometry.Scheme.pointSmallEtale x.hom).toPresheafFiber C.cover (C.coverPoint a ha)
     (C.descentSheaf Λ N ρ).obj f, ?_⟩
   refine (C.stalkToModule_toPresheafFiber_apply Λ N ρ a ha (C.coverPoint a ha) f).trans ?_
   have hL : C.liftPoint a ha (C.coverPoint a ha) = a ≫ C.graph T :=
     C.liftPoint_eq_comp_graph a ha T (C.coverPoint a ha) (Category.comp_id _)
-  rw [hL, Scheme.Hom.comp_apply]
+  rw [hL, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact congrArg (fun c : LocallyConstant _ N => c (a.base default)) hf
 
 /-- **Evaluation at `a` is injective on the stalk.** -/
 public theorem injective_stalkToModule (a : x.source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = x.hom) : Function.Injective (C.stalkToModule Λ N ρ a ha) := by
-  let Φ := Scheme.pointSmallEtale x.hom
+  let Φ := AlgebraicGeometry.Scheme.pointSmallEtale x.hom
   let D := (C.descentSheaf Λ N ρ).obj
   have : PreservesColimitsOfSize.{u, u}
       (forget₂ (ModuleCat.{max (u + 1) v} Λ) AddCommGrpCat.{max (u + 1) v}) :=
@@ -359,15 +361,15 @@ public theorem injective_stalkToModule (a : x.source ⟶ C.cover.left)
       ((congrArg (· ≫ C.pullbackMap (C.fiberObjFst W)) hL.symm).trans hL')
     exact (congrArg (fun z => f.val z) e).trans hz'
   let O : W₁.left.Opens := ⟨c ⁻¹' {0}, c.isLocallyConstant.isOpen_fiber 0⟩
-  have : IsOpenImmersion O.ι := inferInstanceAs (IsOpenImmersion (Scheme.Opens.ι O))
+  have : AlgebraicGeometry.IsOpenImmersion O.ι := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι O))
   let W₂ := etaleOfOpens W₁ O
   let ι₂ := etaleOfOpensι W₁ O
   have hrange : Set.range (C.liftPoint a ha p).base ⊆ Set.range O.ι.base := by
     rintro _ ⟨y, rfl⟩
     rw [show y = (default : x.source) from Subsingleton.elim (α := x.source) y default]
     exact ⟨⟨_, hc⟩, rfl⟩
-  let q₂ : x.source ⟶ O.toScheme := IsOpenImmersion.lift O.ι (C.liftPoint a ha p) hrange
-  have hq₂ : q₂ ≫ O.ι = C.liftPoint a ha p := IsOpenImmersion.lift_fac _ _ _
+  let q₂ : x.source ⟶ O.toScheme := AlgebraicGeometry.IsOpenImmersion.lift O.ι (C.liftPoint a ha p) hrange
+  have hq₂ : q₂ ≫ O.ι = C.liftPoint a ha p := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let p₂ : Φ.fiber.obj W₂ := Over.homMk q₂ (by
     change q₂ ≫ O.ι ≫ pullback.fst _ _ ≫ W.hom = x.hom
     rw [reassoc_of% hq₂]
@@ -388,7 +390,7 @@ public theorem injective_stalkToModule (a : x.source ⟶ C.cover.left)
 /-- **The stalk of a descent sheaf is the module.** Evaluation at a point `a` of the covering
 over the geometric point `x` identifies the stalk at `x` of the descent sheaf of `N` with `N`. -/
 public def stalkLinearEquiv (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom) :
-    ((Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
+    ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
       (C.descentSheaf Λ N ρ) ≃ₗ[Λ] N :=
   LinearEquiv.ofBijective (C.stalkToModule Λ N ρ a ha).hom
     ⟨C.injective_stalkToModule Λ N ρ a ha, C.surjective_stalkToModule Λ N ρ a ha⟩
@@ -396,7 +398,7 @@ public def stalkLinearEquiv (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.
 /-- `C.stalkLinearEquiv Λ N ρ a ha` is `C.stalkToModule Λ N ρ a ha`. -/
 public theorem stalkLinearEquiv_apply (a : x.source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = x.hom)
-    (m : ((Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
       (C.descentSheaf Λ N ρ)) :
     C.stalkLinearEquiv Λ N ρ a ha m = C.stalkToModule Λ N ρ a ha m :=
   rfl
@@ -408,7 +410,7 @@ element.** Under `stalkLinearEquiv`, the action on the stalk at `x` of an endomo
 @[sga "5 X 6.1" "(6.1.1)"]
 public theorem stalkLinearEquiv_sheafFiber_map (a : x.source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = x.hom) (σ : GeometricPoint.Hom x x)
-    (m : ((Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj
       (C.descentSheaf Λ N ρ)) :
     C.stalkLinearEquiv Λ N ρ a ha
         (((GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X σ)).app
@@ -425,7 +427,7 @@ of the covering over the geometric point. -/
 public theorem stalkLinearEquiv_frobeniusStalk (y : X) [Finite (X.residueField y)]
     (a : (Stacks.Frobenius.geometricPointAt X y).source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = (Stacks.Frobenius.geometricPointAt X y).hom)
-    (m : ((Scheme.pointSmallEtale (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) v} Λ)).obj (C.descentSheaf Λ N ρ)) :
     C.stalkLinearEquiv Λ N ρ a ha
         ((Stacks.Frobenius.frobeniusStalk (ModuleCat.{max (u + 1) v} Λ) X y
@@ -443,21 +445,21 @@ variable {F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v} Λ)}
 /-- The stalk at `x` of a sheaf isomorphic to the descent sheaf of `N` is `N`. -/
 public def stalkLinearEquivOfIso (e : F ≅ C.descentSheaf Λ N ρ) (a : x.source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = x.hom) :
-    ((Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj F ≃ₗ[Λ]
+    ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj F ≃ₗ[Λ]
       N :=
-  ((Scheme.pointSmallEtale x.hom).sheafFiber.mapIso e).toLinearEquiv.trans
+  ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber.mapIso e).toLinearEquiv.trans
     (C.stalkLinearEquiv Λ N ρ a ha)
 
 /-- **An endomorphism of the geometric point acts on the stalk of a sheaf isomorphic to a descent
 sheaf as its group element.** -/
 public theorem stalkLinearEquivOfIso_sheafFiber_map (e : F ≅ C.descentSheaf Λ N ρ)
     (a : x.source ⟶ C.cover.left) (ha : a ≫ C.cover.hom = x.hom) (σ : GeometricPoint.Hom x x)
-    (m : ((Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj F) :
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber (A := ModuleCat.{max (u + 1) v} Λ)).obj F) :
     C.stalkLinearEquivOfIso Λ N ρ e a ha
         (((GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X σ)).app F).hom m) =
       ρ (C.pointElement a ha σ) (C.stalkLinearEquivOfIso Λ N ρ e a ha m) := by
   change C.stalkLinearEquiv Λ N ρ a ha
-      (((Scheme.pointSmallEtale x.hom).sheafFiber.map e.hom).hom
+      (((AlgebraicGeometry.Scheme.pointSmallEtale x.hom).sheafFiber.map e.hom).hom
         (((GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X σ)).app F).hom m)) = _
   rw [← ConcreteCategory.comp_apply,
     ← (GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X σ)).naturality e.hom,
@@ -470,7 +472,7 @@ public theorem stalkLinearEquivOfIso_frobeniusStalk (y : X) [Finite (X.residueFi
     {F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v} Λ)} (e : F ≅ C.descentSheaf Λ N ρ)
     (a : (Stacks.Frobenius.geometricPointAt X y).source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = (Stacks.Frobenius.geometricPointAt X y).hom)
-    (m : ((Scheme.pointSmallEtale (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber
+    (m : ((AlgebraicGeometry.Scheme.pointSmallEtale (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) v} Λ)).obj F) :
     C.stalkLinearEquivOfIso Λ N ρ e a ha
         ((Stacks.Frobenius.frobeniusStalk (ModuleCat.{max (u + 1) v} Λ) X y F).hom m) =
@@ -495,10 +497,10 @@ public theorem charSeries_frobeniusStalk_eq (y : X) [Finite (X.residueField y)]
     {F : Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) v} Λ)} (e : F ≅ C.descentSheaf Λ N ρ)
     (a : (Stacks.Frobenius.geometricPointAt X y).source ⟶ C.cover.left)
     (ha : a ≫ C.cover.hom = (Stacks.Frobenius.geometricPointAt X y).hom)
-    [Module.Finite Λ (((Scheme.pointSmallEtale
+    [Module.Finite Λ (((AlgebraicGeometry.Scheme.pointSmallEtale
       (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) v} Λ)).obj F)]
-    [Module.Projective Λ (((Scheme.pointSmallEtale
+    [Module.Projective Λ (((AlgebraicGeometry.Scheme.pointSmallEtale
       (Stacks.Frobenius.geometricPointAt X y).hom).sheafFiber
       (A := ModuleCat.{max (u + 1) v} Λ)).obj F)] (d : ℕ) :
     ProjectiveDeterminant.charSeries
@@ -519,3 +521,4 @@ end LocalFactor
 end AlgebraicGeometry.EtaleGaloisCovering
 
 end
+end Stacks

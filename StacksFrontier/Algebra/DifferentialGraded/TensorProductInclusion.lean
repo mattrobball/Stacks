@@ -41,6 +41,7 @@ appears once on one side and twice on the other, and the square of a sign is one
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace DifferentialGradedAlgebra
 
 universe u
@@ -154,3 +155,4 @@ theorem tensorIncl_add_swap_of_mem_neg_one {a : A.A} {b : B.A}
   abel
 
 end DifferentialGradedAlgebra
+end Stacks

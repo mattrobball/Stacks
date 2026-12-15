@@ -45,11 +45,13 @@ For the reverse one the generator `C a * T^j` is hit by `inlAlgHom a * ι (0, 1)
 membership in `Sym^n_R(M ⊕ R)` is the gradedness of multiplication on the symmetric algebra.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Polynomial
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable (R M : Type*) [CommRing R] [AddCommGroup M] [Module R M]
 
@@ -76,7 +78,7 @@ theorem one_mem_symmetricPower_zero :
 
 /-- The generator `ι m` of `Sym_R M` lies in `Sym^1_R(M)`. -/
 theorem ι_mem_symmetricPower_one (m : M) :
-    ι R M m ∈ SymPow.symmetricPower 1 R M := by
+    _root_.SymmetricAlgebra.ι R M m ∈ SymPow.symmetricPower 1 R M := by
   simp [SymPow.symmetricPower]
 
 /-- **The parts of `(Sym_R M)[T]` multiply as a grading does.** -/
@@ -114,7 +116,7 @@ theorem prodRightToPolynomialGen_mem (mr : M × R) :
   obtain ⟨m, r⟩ := mr
   rw [prodRightToPolynomialGen_apply]
   refine Submodule.add_mem _ ?_ (Submodule.smul_mem _ _ ?_)
-  · have h : C (ι R M m) = C (ι R M m) * X ^ 0 := by simp
+  · have h : C (_root_.SymmetricAlgebra.ι R M m) = C (_root_.SymmetricAlgebra.ι R M m) * X ^ 0 := by simp
     rw [h]
     exact mem_polyDegreePart_of 1 0 (by omega) _ (ι_mem_symmetricPower_one m)
   · have h : (X : (SymmetricAlgebra R M)[X]) = C 1 * X ^ 1 := by simp
@@ -133,7 +135,7 @@ theorem prod_prodRightToPolynomialGen_mem (n : ℕ) (s : Fin n → M × R) :
 into `P`. -/
 private theorem map_symmetricPower_le_of_prod_mem {N B : Type*} [AddCommGroup N] [Module R N]
     [CommRing B] [Algebra R B] (f : SymmetricAlgebra R N →ₐ[R] B) (P : Submodule R B) (n : ℕ)
-    (h : ∀ s : Fin n → N, ∏ i, f (ι R N (s i)) ∈ P) :
+    (h : ∀ s : Fin n → N, ∏ i, f (_root_.SymmetricAlgebra.ι R N (s i)) ∈ P) :
     Submodule.map f.toLinearMap (SymPow.symmetricPower n R N) ≤ P := by
   rw [symmetricPower_eq_span_prod_ι, Submodule.map_span, Submodule.span_le]
   rintro p ⟨q, ⟨s, rfl⟩, rfl⟩
@@ -146,7 +148,7 @@ theorem map_symmetricPower_le_polyDegreePart (n : ℕ) :
     Submodule.map (prodRightEquivPolynomial R M).toLinearMap
         (SymPow.symmetricPower n R (M × R)) ≤ polyDegreePart R M n := by
   refine map_symmetricPower_le_of_prod_mem (prodRightEquivPolynomial R M).toAlgHom _ n fun s => ?_
-  have hfac : ∀ i : Fin n, (prodRightEquivPolynomial R M).toAlgHom (ι R (M × R) (s i))
+  have hfac : ∀ i : Fin n, (prodRightEquivPolynomial R M).toAlgHom (_root_.SymmetricAlgebra.ι R (M × R) (s i))
       = prodRightToPolynomialGen R M (s i) := fun i => by
     obtain ⟨m, r⟩ := s i
     rw [AlgEquiv.toAlgHom_apply, prodRightEquivPolynomial_ι, prodRightToPolynomialGen_apply]
@@ -162,7 +164,7 @@ theorem inlAlgHom_symmetricPower_le (k : ℕ) :
 
 /-- The `j`-th power of the generator at `(0, 1)` lies in the `j`-th symmetric power. -/
 theorem ι_zero_one_pow_mem (j : ℕ) :
-    (ι R (M × R) (0, 1)) ^ j ∈ SymPow.symmetricPower j R (M × R) := by
+    (_root_.SymmetricAlgebra.ι R (M × R) (0, 1)) ^ j ∈ SymPow.symmetricPower j R (M × R) := by
   simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using
     prod_ι_mem R (fun _ : Fin j => ((0, 1) : M × R))
 
@@ -173,7 +175,7 @@ theorem polyDegreePart_le_map (n : ℕ) :
       (SymPow.symmetricPower n R (M × R)) := by
   rw [polyDegreePart, Submodule.span_le]
   rintro p ⟨j, a, hj, ha, rfl⟩
-  refine ⟨inlAlgHom R M a * ι R (M × R) (0, 1) ^ j, ?_, ?_⟩
+  refine ⟨inlAlgHom R M a * _root_.SymmetricAlgebra.ι R (M × R) (0, 1) ^ j, ?_, ?_⟩
   · have h1 : inlAlgHom R M a ∈ SymPow.symmetricPower (n - j) R (M × R) :=
       inlAlgHom_symmetricPower_le (n - j) ⟨a, ha, rfl⟩
     have hsum : n - j + j = n := by omega
@@ -194,3 +196,4 @@ theorem map_symmetricPower_eq_polyDegreePart (n : ℕ) :
 end SymmetricAlgebra
 
 end
+end Stacks

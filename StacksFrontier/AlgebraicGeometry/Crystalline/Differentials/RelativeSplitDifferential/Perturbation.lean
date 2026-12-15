@@ -22,6 +22,7 @@ a de Rham complex over `D`, the pushed connection, and the instantiation
 clause of [Stacks, Lemma 60.21.2, Tag 07LD].
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -31,8 +32,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open DividedPowers
-open scoped TensorProduct
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe uA uB uW uM
 
@@ -60,11 +61,11 @@ carried across by `Crystalline.PAdicCompletion.mapBilinear_comp_eq_zero`. -/
 theorem completedFormsBidegreeProjection_wedge_eq_zero (n l i : ℕ) (hli : l ≤ i)
     (x : completedPolynomialForms A B W p n) (y : completedPolynomialForms A B W p 1) :
     completedFormsBidegreeProjection A B W p (n + 1) l
-        (completedDividedPowerWedge p A (setIndexedDividedPowerPolynomialDividedPowers B W) n
+        (completedDividedPowerWedge p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n
           (completedFormsBidegreeProjection A B W p n i x)
           (completedFormsBidegreeProjection A B W p 1 1 y)) = 0 :=
-  PAdicCompletion.mapBilinear_comp_eq_zero p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (dividedPowerWedge (setIndexedDividedPowerPolynomialDividedPowers B W) n)
+  PAdicCompletion.mapBilinear_comp_eq_zero p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (dividedPowerWedge (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) n)
     (formsBidegreeProjection A B W n i).toAddMonoidHom
     (formsBidegreeProjection A B W 1 1).toAddMonoidHom
     (formsBidegreeProjection A B W (n + 1) l).toAddMonoidHom
@@ -102,7 +103,7 @@ theorem completedRelativeFormsRelContraction_addHom_zero :
         completedRelativeFormsProjection A B W p 0 =
       AddMonoidHom.id (completedPolynomialForms A B W p 0) :=
   PAdicCompletion.mapAddHom_contraction_zero p
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsRelDifferentialAux A B W 0).toAddMonoidHom
     (relativeFormsHomotopy A B W 0).toAddMonoidHom
     ((coefficientFormsMap A B W 0).toAddMonoidHom.comp
@@ -125,7 +126,7 @@ theorem completedRelativeFormsRelContraction_addHom (n : ℕ) :
             (completedFormsRelDifferential A B W p (n + 1)) +
         completedRelativeFormsProjection A B W p (n + 1) =
       AddMonoidHom.id (completedPolynomialForms A B W p (n + 1)) :=
-  PAdicCompletion.mapAddHom_contraction p (setIndexedDividedPowerPolynomialAlgebra B W)
+  PAdicCompletion.mapAddHom_contraction p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsRelDifferentialAux A B W n).toAddMonoidHom
     (relativeFormsHomotopy A B W n).toAddMonoidHom
     (formsRelDifferentialAux A B W (n + 1)).toAddMonoidHom
@@ -154,23 +155,23 @@ theorem mapAddHom_smul_polynomialForms {m n : ℕ}
     (hu : ∀ (b : (B : Type uB)) (x : dividedPowerPolynomialForms A B W m), u (b • x) = b • u x)
     (c : completedDividedPowerRing p (B := (B : Type uB)))
     (z : completedPolynomialForms A B W p m) :
-    PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W) u (c • z) =
-      c • PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W) u z :=
+    PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u (c • z) =
+      c • PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u z :=
   ((congrArg (fun w : completedPolynomialForms A B W p m ↦
-        PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-          (setIndexedDividedPowerPolynomialAlgebra B W) u w)
+        PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u w)
       (completedPolynomialForms_smul_mapRingHom A B W p m c z)).trans
     ((PAdicCompletion.mapAddHom_smul p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
-        (setIndexedDividedPowerPolynomialAlgebra B W)
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W))
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)) u
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) u
         (fun b x ↦ by rw [algebraMap_smul, algebraMap_smul]; exact hu b x) c z).trans
       (completedPolynomialForms_smul_mapRingHom A B W p n c
-        (PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-          (setIndexedDividedPowerPolynomialAlgebra B W) u z)).symm))
+        (PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u z)).symm))
 
 omit [LinearOrder W] in
 /-- **The completion of a `B`-linear map from the forms of `P` to the forms of `B` is
@@ -183,21 +184,21 @@ theorem mapAddHom_smul_polynomialFormsToForms {m n : ℕ}
     (hu : ∀ (b : (B : Type uB)) (x : dividedPowerPolynomialForms A B W m), u (b • x) = b • u x)
     (c : completedDividedPowerRing p (B := (B : Type uB)))
     (z : completedPolynomialForms A B W p m) :
-    PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB) u
+    PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB) u
         (c • z) =
-      c • PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
+      c • PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
         (B : Type uB) u z :=
   (congrArg (fun w : completedPolynomialForms A B W p m ↦
-        PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
+        PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
           (B : Type uB) u w)
       (completedPolynomialForms_smul_mapRingHom A B W p m c z)).trans
     ((PAdicCompletion.mapAddHom_smul p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
-        (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W))
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
+        (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W))
         (RingHom.id (B : Type uB)) u
         (fun b x ↦ by rw [algebraMap_smul]; exact hu b x) c z).trans
       (congrArg (fun y : completedDividedPowerRing p (B := (B : Type uB)) ↦
-          y • PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
+          y • PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
             (B : Type uB) u z)
         (PAdicCompletion.mapRingHom_id_apply p (B : Type uB) c)))
 
@@ -212,22 +213,22 @@ theorem mapAddHom_smul_formsToPolynomialForms {m n : ℕ}
       (x : dividedPowerDifferentialForms (A := A) B.dividedPowers m), u (b • x) = b • u x)
     (c : completedDividedPowerRing p (B := (B : Type uB)))
     (z : completedDividedPowerForms p A B.dividedPowers m) :
-    PAdicCompletion.mapAddHom p (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W) u
+    PAdicCompletion.mapAddHom p (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u
         (c • z) =
       c • PAdicCompletion.mapAddHom p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) u z :=
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u z :=
   ((congrArg (fun w : completedDividedPowerForms p A B.dividedPowers m ↦
         PAdicCompletion.mapAddHom p (B : Type uB)
-          (setIndexedDividedPowerPolynomialAlgebra B W) u w)
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u w)
       (congrArg (fun y : completedDividedPowerRing p (B := (B : Type uB)) ↦ y • z)
         (PAdicCompletion.mapRingHom_id_apply p (B : Type uB) c).symm)).trans
     (PAdicCompletion.mapAddHom_smul p (B : Type uB) (B : Type uB)
-      (setIndexedDividedPowerPolynomialAlgebra B W) (RingHom.id (B : Type uB))
-      (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)) u
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (RingHom.id (B : Type uB))
+      (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)) u
       (fun b x ↦ by rw [algebraMap_smul]; exact hu b x) c z)).trans
     (completedPolynomialForms_smul_mapRingHom A B W p n c
       (PAdicCompletion.mapAddHom p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) u z)).symm
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) u z)).symm
 
 /-! ### The five maps of the perturbation argument, over `D` -/
 
@@ -239,8 +240,8 @@ is the record of its `D`-linearity, which is the completion of the `B`-linearity
 def completedFormsRelDifferentialₗ (n : ℕ) :
     completedPolynomialForms A B W p n →ₗ[completedDividedPowerRing p (B := (B : Type uB))]
       completedPolynomialForms A B W p (n + 1) where
-  toFun := PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  toFun := PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsRelDifferentialAux A B W n).toAddMonoidHom
   map_add' := map_add _
   map_smul' c x :=
@@ -264,8 +265,8 @@ theorem completedFormsRelDifferentialₗ_apply (n : ℕ) (x : completedPolynomia
 def completedFormsBidegreeProjectionₗ (n i : ℕ) :
     completedPolynomialForms A B W p n →ₗ[completedDividedPowerRing p (B := (B : Type uB))]
       completedPolynomialForms A B W p n where
-  toFun := PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  toFun := PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (formsBidegreeProjection A B W n i).toAddMonoidHom
   map_add' := map_add _
   map_smul' c x :=
@@ -293,8 +294,8 @@ the completion of `Crystalline.DividedPowerPolynomial.relativeFormsHomotopy_smul
 def completedRelativeFormsHomotopyₗ (n : ℕ) :
     completedPolynomialForms A B W p (n + 1) →ₗ[
       completedDividedPowerRing p (B := (B : Type uB))] completedPolynomialForms A B W p n where
-  toFun := PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
-    (setIndexedDividedPowerPolynomialAlgebra B W)
+  toFun := PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (relativeFormsHomotopy A B W n).toAddMonoidHom
   map_add' := map_add _
   map_smul' c x :=
@@ -321,7 +322,7 @@ scalars of the source that makes the single word `D`-linear apply to both. -/
 def completedRelativeFormsRetractionₗ (n : ℕ) :
     completedPolynomialForms A B W p n →ₗ[completedDividedPowerRing p (B := (B : Type uB))]
       completedDividedPowerForms p A B.dividedPowers n where
-  toFun := PAdicCompletion.mapAddHom p (setIndexedDividedPowerPolynomialAlgebra B W)
+  toFun := PAdicCompletion.mapAddHom p (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
     (B : Type uB) (relativeFormsRetraction A B W n).toAddMonoidHom
   map_add' := map_add _
   map_smul' c x :=
@@ -352,7 +353,7 @@ def completedCoefficientFormsMapₗ (n : ℕ) :
     completedDividedPowerForms p A B.dividedPowers n →ₗ[
       completedDividedPowerRing p (B := (B : Type uB))] completedPolynomialForms A B W p n where
   toFun := PAdicCompletion.mapAddHom p (B : Type uB)
-    (setIndexedDividedPowerPolynomialAlgebra B W) (coefficientFormsMap A B W n).toAddMonoidHom
+    (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (coefficientFormsMap A B W n).toAddMonoidHom
   map_add' := map_add _
   map_smul' c x :=
     mapAddHom_smul_formsToPolynomialForms A B W p (coefficientFormsMap A B W n).toAddMonoidHom
@@ -385,7 +386,7 @@ def completedPolynomialFormsWedge (i : ℕ) :
   CompletedDeRham.bilinearOfRingHom (completedDividedPowerRing p (B := (B : Type uB)))
     (completedDividedPowerPolynomialRing B W p) (completedCoefficientRingHom A B W p)
     (completedPolynomialForms A B W p)
-    (completedDividedPowerWedge p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedDividedPowerWedge p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedPolynomialForms_smul A B W p) i
 
 omit [LinearOrder W] in
@@ -393,7 +394,7 @@ omit [LinearOrder W] in
 @[simp] theorem completedPolynomialFormsWedge_apply (i : ℕ)
     (x : completedPolynomialForms A B W p i) (y : completedPolynomialForms A B W p 1) :
     completedPolynomialFormsWedge A B W p i x y =
-      completedDividedPowerWedge p A (setIndexedDividedPowerPolynomialDividedPowers B W) i x y :=
+      completedDividedPowerWedge p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) i x y :=
   rfl
 
 /-- **The universal differential `D → Ω̂¹_{D'}`**, the `dmap` of
@@ -403,7 +404,7 @@ the forms of the polynomial algebra, and it is where the Leibniz rule of the com
 takes its values. -/
 def completedPolynomialFormsDifferential :
     completedDividedPowerRing p (B := (B : Type uB)) → completedPolynomialForms A B W p 1 :=
-  fun c ↦ completedFormsDifferential p A (setIndexedDividedPowerPolynomialDividedPowers B W)
+  fun c ↦ completedFormsDifferential p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)
     (completedCoefficientRingHom A B W p c)
 
 omit [LinearOrder W] in
@@ -414,19 +415,19 @@ Leibniz rule of `Ω̂^*_{D'}` over its own ring `D'`,
 theorem isGradedLeibniz_completedPolynomialForms [LinearOrder W] :
     CompletedDeRham.IsGradedLeibniz (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
       (completedPolynomialFormsDifferential A B W p) :=
   CompletedDeRham.isGradedLeibniz_of_ringHom
     (completedDividedPowerRing p (B := (B : Type uB)))
     (completedDividedPowerPolynomialRing B W p) (completedCoefficientRingHom A B W p)
     (completedPolynomialForms A B W p)
-    (completedDividedPowerWedge p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedDividedPowerWedge p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W))
-    (completedFormsDifferential p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedFormsDifferential p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedPolynomialForms_smul A B W p) (fun _ _ _ ↦ rfl)
     (isGradedLeibniz_completedDividedPower p A
-      (setIndexedDividedPowerPolynomialDividedPowers B W))
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
 
 /-- **The Leibniz rule for the base part of the differential of `Ω̂^*_{D'}` over `D`**, which is
 the `hleibBase` of `Crystalline.CompletedDeRham.exists_twistedHomotopyEquiv`.  The relative part
@@ -442,7 +443,7 @@ theorem isGradedLeibniz_completedFormsBaseDifferential :
   CompletedDeRham.isGradedLeibniz_base_of_split
     (completedDividedPowerRing p (B := (B : Type uB))) (completedPolynomialForms A B W p)
     (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedFormsRelDifferentialₗ A B W p) (completedFormsBaseDifferential A B W p)
     (isGradedLeibniz_completedPolynomialForms A B W p)
     (completedDividedPowerDeRham_eq_completedFormsRelDifferential_add A B W p)
@@ -454,8 +455,8 @@ theorem completedRelativeFormsProjection_eq_comp (n : ℕ)
       completedCoefficientFormsMapₗ A B W p n (completedRelativeFormsRetractionₗ A B W p n x) :=
   (DFunLike.congr_fun (completedRelativeFormsProjection_eq A B W p n) x).trans
     (DFunLike.congr_fun (PAdicCompletion.mapAddHom_comp p
-      (setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) (B : Type uB)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (relativeFormsRetraction A B W n).toAddMonoidHom
       (coefficientFormsMap A B W n).toAddMonoidHom) x)
 
@@ -471,25 +472,25 @@ theorem completedCoefficientFormsMapₗ_completedFormsDifferential
       completedPolynomialFormsDifferential A B W p c := by
   have huncomp : (coefficientFormsMap A B W 1).toAddMonoidHom.comp
         (dividedPowerOneForm A B.dividedPowers) =
-      (dividedPowerOneForm A (setIndexedDividedPowerPolynomialDividedPowers B W)).comp
+      (dividedPowerOneForm A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)).comp
         (algebraMap (B : Type uB)
-          (setIndexedDividedPowerPolynomialAlgebra B W)).toAddMonoidHom :=
+          (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)).toAddMonoidHom :=
     AddMonoidHom.ext fun b ↦ coefficientFormsMap_dividedPowerOneForm A B W b
   refine Eq.trans (DFunLike.congr_fun (PAdicCompletion.mapAddHom_comp p (B : Type uB)
-      (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)
+      (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
       (dividedPowerOneForm A B.dividedPowers)
       (coefficientFormsMap A B W 1).toAddMonoidHom).symm c) ?_
   refine Eq.trans (DFunLike.congr_fun (congrArg (fun g : (B : Type uB) →+
         dividedPowerPolynomialForms A B W 1 ↦
       PAdicCompletion.mapAddHom p (B : Type uB)
-        (setIndexedDividedPowerPolynomialAlgebra B W) g) huncomp) c) ?_
+        (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W) g) huncomp) c) ?_
   refine Eq.trans (DFunLike.congr_fun (PAdicCompletion.mapAddHom_comp p (B : Type uB)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
-      (setIndexedDividedPowerPolynomialAlgebra B W)
-      (algebraMap (B : Type uB) (setIndexedDividedPowerPolynomialAlgebra B W)).toAddMonoidHom
-      (dividedPowerOneForm A (setIndexedDividedPowerPolynomialDividedPowers B W))) c) ?_
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)
+      (algebraMap (B : Type uB) (DividedPowers.setIndexedDividedPowerPolynomialAlgebra B W)).toAddMonoidHom
+      (dividedPowerOneForm A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))) c) ?_
   exact congrArg (fun z : completedDividedPowerPolynomialRing B W p ↦
-      completedFormsDifferential p A (setIndexedDividedPowerPolynomialDividedPowers B W) z)
+      completedFormsDifferential p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W) z)
     (completedCoefficientRingHom_apply A B W p c).symm
 
 /-- **`π̂_{1,1} ∘ ψ̂ = ψ̂`, as `D`-linear maps.** -/
@@ -577,7 +578,7 @@ theorem exists_twistedHomotopyEquiv_completedPolynomialForms (M : Type uM) [AddC
       (completedPolynomialForms A B W p 1) (completedPolynomialFormsDifferential A B W p) M)
     (hsq : CompletedDeRham.IsSquareZero p (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
       nabla (isGradedLeibniz_completedPolynomialForms A B W p))
     (hnabla : ∀ m : M, CompletedDeRham.completedLTensor p
       (completedDividedPowerRing p (B := (B : Type uB))) M
@@ -607,7 +608,7 @@ theorem exists_twistedHomotopyEquiv_completedPolynomialForms (M : Type uM) [AddC
               CompletedDeRham.differential p (completedDividedPowerRing p (B := (B : Type uB)))
                   (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
                   (completedDividedPowerDeRham p A
-                    (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+                    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
                   (isGradedLeibniz_completedPolynomialForms A B W p) i (iota' i x) =
                 iota' (i + 1) (dL i x)) ∧
             (∀ (i : ℕ) (z : CompletedTensor p (completedDividedPowerRing p (B := (B : Type uB)))
@@ -616,7 +617,7 @@ theorem exists_twistedHomotopyEquiv_completedPolynomialForms (M : Type uM) [AddC
                     (completedDividedPowerRing p (B := (B : Type uB)))
                     (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
                     (completedDividedPowerDeRham p A
-                      (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+                      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
                     (isGradedLeibniz_completedPolynomialForms A B W p) i z) =
                   dL i (pi' i z)) ∧
               (∀ x : CompletedTensor p (completedDividedPowerRing p (B := (B : Type uB)))
@@ -625,7 +626,7 @@ theorem exists_twistedHomotopyEquiv_completedPolynomialForms (M : Type uM) [AddC
                       (completedDividedPowerRing p (B := (B : Type uB)))
                       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
                       (completedDividedPowerDeRham p A
-                        (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+                        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
                       (isGradedLeibniz_completedPolynomialForms A B W p) 0 x) +
                     iota' 0 (pi' 0 x) = x) ∧
                 ∀ (n : ℕ) (x : CompletedTensor p
@@ -636,20 +637,20 @@ theorem exists_twistedHomotopyEquiv_completedPolynomialForms (M : Type uM) [AddC
                         (completedPolynomialForms A B W p)
                         (completedPolynomialFormsWedge A B W p)
                         (completedDividedPowerDeRham p A
-                          (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+                          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
                         (isGradedLeibniz_completedPolynomialForms A B W p) n (H n x) +
                       H (n + 1) (CompletedDeRham.differential p
                         (completedDividedPowerRing p (B := (B : Type uB)))
                         (completedPolynomialForms A B W p)
                         (completedPolynomialFormsWedge A B W p)
                         (completedDividedPowerDeRham p A
-                          (setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
+                          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M nabla
                         (isGradedLeibniz_completedPolynomialForms A B W p) (n + 1) x) +
                     iota' (n + 1) (pi' (n + 1) x) = x := by
   refine CompletedDeRham.exists_twistedHomotopyEquiv p
     (completedDividedPowerRing p (B := (B : Type uB))) (completedPolynomialForms A B W p)
     (completedDividedPowerForms p A B.dividedPowers) (completedPolynomialFormsWedge A B W p)
-    (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W))
+    (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W))
     (completedFormsRelDifferentialₗ A B W p) (completedFormsBaseDifferential A B W p) M nabla
     (isGradedLeibniz_completedPolynomialForms A B W p)
     (isGradedLeibniz_completedFormsBaseDifferential A B W p)
@@ -711,7 +712,7 @@ theorem exists_twistedHomotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup
       (completedFormsDifferential p A B.dividedPowers) M)
     (hsq : CompletedDeRham.IsSquareZero p (completedDividedPowerRing p (B := (B : Type uB)))
       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
-      (completedDividedPowerDeRham p A (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+      (completedDividedPowerDeRham p A (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
       (pushedConnection A B W p M nabla)
       (isGradedLeibniz_completedPolynomialForms A B W p)) :
     ∃ (dL : ∀ i, CompletedTensor p (completedDividedPowerRing p (B := (B : Type uB)))
@@ -739,7 +740,7 @@ theorem exists_twistedHomotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup
               CompletedDeRham.differential p (completedDividedPowerRing p (B := (B : Type uB)))
                   (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
                   (completedDividedPowerDeRham p A
-                    (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+                    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
                   (pushedConnection A B W p M nabla)
                   (isGradedLeibniz_completedPolynomialForms A B W p) i (iota' i x) =
                 iota' (i + 1) (dL i x)) ∧
@@ -749,7 +750,7 @@ theorem exists_twistedHomotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup
                     (completedDividedPowerRing p (B := (B : Type uB)))
                     (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
                     (completedDividedPowerDeRham p A
-                      (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+                      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
                     (pushedConnection A B W p M nabla)
                     (isGradedLeibniz_completedPolynomialForms A B W p) i z) =
                   dL i (pi' i z)) ∧
@@ -759,7 +760,7 @@ theorem exists_twistedHomotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup
                       (completedDividedPowerRing p (B := (B : Type uB)))
                       (completedPolynomialForms A B W p) (completedPolynomialFormsWedge A B W p)
                       (completedDividedPowerDeRham p A
-                        (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+                        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
                       (pushedConnection A B W p M nabla)
                       (isGradedLeibniz_completedPolynomialForms A B W p) 0 x) +
                     iota' 0 (pi' 0 x) = x) ∧
@@ -771,7 +772,7 @@ theorem exists_twistedHomotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup
                         (completedPolynomialForms A B W p)
                         (completedPolynomialFormsWedge A B W p)
                         (completedDividedPowerDeRham p A
-                          (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+                          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
                         (pushedConnection A B W p M nabla)
                         (isGradedLeibniz_completedPolynomialForms A B W p) n (H n x) +
                       H (n + 1) (CompletedDeRham.differential p
@@ -779,7 +780,7 @@ theorem exists_twistedHomotopyEquiv_pushedConnection (M : Type uM) [AddCommGroup
                         (completedPolynomialForms A B W p)
                         (completedPolynomialFormsWedge A B W p)
                         (completedDividedPowerDeRham p A
-                          (setIndexedDividedPowerPolynomialDividedPowers B W)) M
+                          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B W)) M
                         (pushedConnection A B W p M nabla)
                         (isGradedLeibniz_completedPolynomialForms A B W p) (n + 1) x) +
                     iota' (n + 1) (pi' (n + 1) x) = x :=
@@ -795,3 +796,4 @@ end DividedPowerPolynomial
 end Crystalline
 
 end
+end Stacks

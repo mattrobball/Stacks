@@ -14,6 +14,7 @@ defects: on a pair `i < j` the derivation `D_{ij}` measuring `φ_i γ_{ij} - φ_
 `dD = E ⊗ 1` and `dE = 0`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift
@@ -316,7 +317,7 @@ section CechThree
 variable {r : ℕ} (X : Finset (Fin r) → Type*) [∀ s, AddCommGroup (X s)]
   (ι : ∀ {s t : Finset (Fin r)}, s ⊆ t → X s →+ X t)
 
-open FormalGlueing Cech in
+open FormalGlueing Cech _root_.Stacks.Root.Cech in
 /-- The Čech differential in degree three, on a quadruple `{i, j, l, m}` with `i < j < l < m`. -/
 theorem cechDiff_three_apply (x : FamTerm X 3)
     (T : {s : Finset (Fin r) // s.card = 4}) {i j l m : Fin r} (hij : i < j) (hjl : j < l)
@@ -486,3 +487,4 @@ end ChartData
 end Rig.SquareZeroLift
 
 end
+end Stacks

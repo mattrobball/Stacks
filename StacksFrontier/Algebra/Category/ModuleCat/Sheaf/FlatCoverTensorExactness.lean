@@ -102,7 +102,7 @@ universe v u w
 
 namespace Stacks.SheafOfModules.FlatCover
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
+open _root_.Stacks (ringPresheaf)
 
 section Free
 

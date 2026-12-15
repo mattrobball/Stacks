@@ -47,15 +47,17 @@ The argument runs through the augmentation `a_0 : U_0 → X`, which is an fppf c
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Pseudofunctor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Pseudofunctor
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 section Generic
@@ -159,8 +161,8 @@ theorem pullHom_componentHom (w : invImage A F ⟶ invImage A F') {m n : Simplex
 variable (F) in
 /-- **Stacks 0D7H (1)**, for the augmentation of `U_étale`: `a⁻¹F` is cartesian. -/
 theorem isCartesianSheaf_invImage :
-    SimplicialSiteSituation.IsCartesianSheaf (situation A) (invImage A F) :=
-  SimplicialSiteSituation.Augmentation.isCartesianSheaf_totalMorphismOfTopoi_inverseImage
+    CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) (invImage A F) :=
+  CategoryTheory.SimplicialSiteSituation.Augmentation.isCartesianSheaf_totalMorphismOfTopoi_inverseImage
     (situation A) _ _ (etaleAugmentation A) F
 
 /-- A morphism `a⁻¹F ⟶ a⁻¹F'` is determined by the morphism it induces in degree zero. -/
@@ -174,7 +176,7 @@ theorem componentHom_injective {w w' : invImage A F ⟶ invImage A F'}
   let Y : (situation A).CartesianSheaf := ⟨invImage A F', isCartesianSheaf_invImage F'⟩
   exact congrArg (fun t => t.hom) ((situation A).cartesianPairFunctor.map_injective (X := X)
     (Y := Y) (a₁ := ObjectProperty.homMk w) (a₂ := ObjectProperty.homMk w')
-    (SimplicialSiteSituation.CartesianPair.hom_ext _ h₀))
+    (CategoryTheory.SimplicialSiteSituation.CartesianPair.hom_ext _ h₀))
 
 end ComponentHom
 
@@ -182,7 +184,7 @@ section Pairs
 
 /-- The comparison isomorphism of a cartesian sheaf is pinned by the transitions. -/
 theorem cartesianComparison_comp_transitionF (G : Sheaf (situation A).totalTopology (Type (u + 1)))
-    (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G) :
+    (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G) :
     cartesianComparison G hG ≫ transitionF G (vertex₁ 0) = transitionF G (vertex₁ 1) := by
   rw [cartesianComparison, Category.assoc, ← transitionIso_hom G hG (vertex₁ 0), Iso.inv_hom_id,
     Category.comp_id]
@@ -190,7 +192,7 @@ theorem cartesianComparison_comp_transitionF (G : Sheaf (situation A).totalTopol
 /-- **The comparison isomorphism of the pair of Stacks 0D7I** attached to a cartesian sheaf,
 read on `U_{1, spaces, étale}`, is the comparison isomorphism `cartesianComparison`. -/
 theorem compEquiv_map_cartesianIso_hom (G : Sheaf (situation A).totalTopology (Type (u + 1)))
-    (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G) :
+    (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G) :
     (compEquiv ⦋1⦌).functor.map ((situation A).cartesianIso ⟨G, hG⟩).hom =
       ((transInvIso (vertex₁ 1)).app (((situation A).restrict ⦋0⦌).obj G)).hom ≫
         cartesianComparison G hG ≫
@@ -203,8 +205,8 @@ theorem compEquiv_map_cartesianIso_hom (G : Sheaf (situation A).totalTopology (T
 /-- **A morphism of degree-zero components is a morphism of pairs** as soon as it is
 compatible with the comparison isomorphisms on `U_{1, spaces, étale}`. -/
 theorem cartesianPair_comm {G₁ G₂ : Sheaf (situation A).totalTopology (Type (u + 1))}
-    (h₁ : SimplicialSiteSituation.IsCartesianSheaf (situation A) G₁)
-    (h₂ : SimplicialSiteSituation.IsCartesianSheaf (situation A) G₂)
+    (h₁ : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G₁)
+    (h₂ : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G₂)
     (r : ((situation A).restrict ⦋0⦌).obj G₁ ⟶ ((situation A).restrict ⦋0⦌).obj G₂)
     (m : compF G₁ ⦋0⦌ ⟶ compF G₂ ⦋0⦌) (hr : (compEquiv ⦋0⦌).functor.map r = m)
     (hm : ((spacesEtalePseudofunctor B S hS).map (face₁ A 1).op.toLoc).toFunctor.map m ≫
@@ -267,7 +269,7 @@ theorem inverseImage_full_of_effectiveDescent :
 /-- **Cartesian sheaves are inverse images**: every cartesian sheaf on `U_étale` is isomorphic
 to `a⁻¹F` for a sheaf `F` on `X`. -/
 theorem exists_inverseImage_iso (G : Sheaf (situation A).totalTopology (Type (u + 1)))
-    (hG : SimplicialSiteSituation.IsCartesianSheaf (situation A) G) :
+    (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (situation A) G) :
     ∃ F : (spacesEtalePseudofunctor B S hS).obj (.mk (op A.right)),
       Nonempty (invImage A F ≅ G) := by
   obtain ⟨F, ⟨ψ⟩⟩ := hdesc.exists_iso (f := augF A ⦋0⦌) hyp.map_zero
@@ -302,7 +304,7 @@ theorem exists_inverseImage_iso (G : Sheaf (situation A).totalTopology (Type (u 
   let X : (situation A).CartesianSheaf := ⟨invImage A F, hF⟩
   let Y : (situation A).CartesianSheaf := ⟨G, hG⟩
   let e : (situation A).cartesianPairFunctor.obj X ≅ (situation A).cartesianPairFunctor.obj Y :=
-    SimplicialSiteSituation.CartesianPair.isoMk _ r (cartesianPair_comm hF hG r.hom m.hom
+    CategoryTheory.SimplicialSiteSituation.CartesianPair.isoMk _ r (cartesianPair_comm hF hG r.hom m.hom
       ((compEquiv ⦋0⦌).fullyFaithfulFunctor.map_preimage m.hom) hm)
   exact ⟨F, ⟨(ObjectProperty.ι _).mapIso
     ((Functor.FullyFaithful.ofFullyFaithful (situation A).cartesianPairFunctor).preimageIso e)⟩⟩
@@ -323,15 +325,15 @@ theorem inverseImage_fullyFaithful_of_effectiveDescent (hyp : IsFppfHypercoverin
     (etaleAugmentationMorphism A).inverseImage.Full ∧
       (etaleAugmentationMorphism A).inverseImage.Faithful ∧
       (∀ G, (etaleAugmentationMorphism A).inverseImage.essImage G ↔
-        SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G) ∧
+        CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G) ∧
       (∀ F, IsIso ((etaleAugmentationMorphism A).adj.unit.app F)) ∧
-      (∀ G, SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G →
+      (∀ G, CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G →
         IsIso ((etaleAugmentationMorphism A).adj.counit.app G)) := by
   have := inverseImage_full_of_effectiveDescent hyp hdesc
   have := inverseImage_faithful_of_effectiveDescent hyp hdesc
   have hess : ∀ G, (etaleAugmentationMorphism A).inverseImage.essImage G ↔
-      SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G :=
-    fun G => ⟨fun ⟨F, ⟨e⟩⟩ => SimplicialSiteSituation.isCartesianSheaf_of_iso _ e
+      CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G :=
+    fun G => ⟨fun ⟨F, ⟨e⟩⟩ => CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_of_iso _ e
       (isCartesianSheaf_invImage F), exists_inverseImage_iso hyp hdesc G⟩
   exact ⟨inferInstance, inferInstance, hess, fun F => inferInstance, fun G hG =>
     ((etaleAugmentationMorphism A).adj.isIso_counit_app_iff_mem_essImage).mpr ((hess G).mpr hG)⟩
@@ -345,13 +347,13 @@ exactly of the cartesian abelian sheaves, and `a_*` is a quasi-inverse: the unit
 `a⁻¹ ⊣ a_*` is invertible, and so is its counit at every cartesian abelian sheaf. -/
 theorem abelianInverseImage_fullyFaithful_of_effectiveDescent (hyp : IsFppfHypercovering A)
     (hdesc : EffectiveFppfDescent B S hS) :
-    (Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
-      (Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
-      (∀ G, (Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
-        SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G) ∧
+    (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
+      (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
+      (∀ G, (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
+        CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G) ∧
       (∀ F, IsIso ((Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward
         (etaleSimplicialSite A).totalTopology (etaleAugmentationMorphism A)).unit.app F)) ∧
-      (∀ G, SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G →
+      (∀ G, CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G →
         IsIso ((Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward
           (etaleSimplicialSite A).totalTopology (etaleAugmentationMorphism A)).counit.app G)) := by
   obtain ⟨-, -, -, hunit, hcounit⟩ := inverseImage_fullyFaithful_of_effectiveDescent hyp hdesc
@@ -365,7 +367,7 @@ theorem abelianInverseImage_fullyFaithful_of_effectiveDescent (hyp : IsFppfHyper
       Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward_unit_forget J
         (etaleAugmentationMorphism A) F]
     exact hunit _
-  have hcounitAb : ∀ G, SimplicialSiteSituation.IsCartesianAbSheaf
+  have hcounitAb : ∀ G, CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf
       (etaleSimplicialSite A).situation G → IsIso (adj.counit.app G) := by
     intro G hG
     rw [← isIso_iff_of_reflects_iso _ (sheafCompose J (forget AddCommGrpCat.{u + 1})),
@@ -385,9 +387,10 @@ theorem abelianInverseImage_fullyFaithful_of_effectiveDescent (hyp : IsFppfHyper
       (etaleAugmentationMorphism A) G]
     exact ((sheafCompose J (forget AddCommGrpCat.{u + 1})).mapIso
       (@asIso _ _ _ _ (adj.counit.app G) hc)).isIso_hom
-  exact SimplicialSiteSituation.isCartesianSheaf_of_iso _
+  exact CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_of_iso _
     (@asIso _ _ _ _ ((etaleAugmentationMorphism A).adj.counit.app
       ((sheafCompose J (forget AddCommGrpCat.{u + 1})).obj G)) hc')
     (isCartesianSheaf_invImage _)
 
 end AlgebraicGeometry.Space.EtaleComponent
+end Stacks

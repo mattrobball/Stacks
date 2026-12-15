@@ -50,15 +50,17 @@ comparison is already known to be a ring homomorphism out of the colimit.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The triangle of geometric evaluations commutes, for a representable morphism.**  Let
 `f : X ⟶ Y` be a representable morphism of algebraic spaces over `S`, let `x̄` be a geometric
@@ -131,3 +133,4 @@ theorem geometricEval_comp_yoneda {U₀ W₀ : BigFppfOver B S hS} (g : U₀ ⟶
 end AlgebraicGeometry.Space
 
 end
+end Stacks

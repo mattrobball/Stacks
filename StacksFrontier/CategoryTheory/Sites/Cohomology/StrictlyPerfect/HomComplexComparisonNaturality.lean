@@ -48,13 +48,15 @@ theory, independent of everything else in this file.
 * [Stacks Project, Tag 0A8N](https://stacks.math.columbia.edu/tag/0A8N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- Pasting the naturality squares of a comparison which is a three-factor composite whose last
 factor is the inverse of an isomorphism. -/
@@ -157,3 +159,4 @@ theorem strictlyPerfectHomComparison_eq_homComparison_inv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

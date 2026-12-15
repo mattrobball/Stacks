@@ -44,9 +44,10 @@ equivalence over the site that is canonical, not the equivalence itself.
 * [Stacks Project, Tag 0CQJ](https://stacks.math.columbia.edu/tag/0CQJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -66,7 +67,7 @@ Stacks 04S6 part (3), which is now the theorem
   stacks 0CQJ "the 𝒢/ℬ-Torsors leg: G-Torsors ≌ 𝒢/ℬ-Torsors over the big fppf site"]
 theorem nonempty_isEquivalenceOver_comparison (hB : IsAlgebraicSpace 𝒞 S hS B)
     (G : GroupAlgebraicSpace 𝒞 S hS B hB) :
-    Nonempty (Functor.IsEquivalenceOver (projection hB G) (SheafTorsors.projection G.obj)
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver (projection hB G) (SheafTorsors.projection G.obj)
       (comparison hB G)) :=
   nonempty_isEquivalenceOver_comparison_of_bootstrap hB G
     (isBootstrapAlgebraicSpaceAlongFlatSurjection 𝒞 S hS)
@@ -74,3 +75,4 @@ theorem nonempty_isEquivalenceOver_comparison (hB : IsAlgebraicSpace 𝒞 S hS B
 end AlgebraicGeometry.Space.FppfTorsors
 
 end
+end Stacks

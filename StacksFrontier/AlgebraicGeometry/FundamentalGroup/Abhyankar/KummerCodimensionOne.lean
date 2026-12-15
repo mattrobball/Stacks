@@ -25,12 +25,14 @@ domain, then the base change `A'_φ ⊗_{A_φ} B` is unramified over `Spec A'` i
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing Polynomial
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing _root_.Polynomial
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- The prime `(x)` of `A[x]/(x^e - φ)` contracts to `(φ)`. -/
 theorem comap_span_root (A : Type u) [CommRing A] (φ : A) (e : ℕ) [NeZero e] :
@@ -63,7 +65,7 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
       algebraMap O L (algebraMap A O a)) :
     letI := (Localization.awayMap (algebraMap A (standardTamelyRamifiedAlgebra A φ e)) φ).toAlgebra
     Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne
-      (Scheme.Opens.ι (X := Spec (.of (standardTamelyRamifiedAlgebra A φ e)))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of (standardTamelyRamifiedAlgebra A φ e)))
         (PrimeSpectrum.basicOpen (algebraMap A _ φ)))
       (AffineFieldFactors.coverMap (R := .of (standardTamelyRamifiedAlgebra A φ e))
         (algebraMap A _ φ) (Localization.Away (algebraMap A (standardTamelyRamifiedAlgebra A φ e) φ)
@@ -74,9 +76,9 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
   let x : C := root A φ e
   let ζ := Z.genericPoint
   have := ζ.isPrime
-  let O' := (Spec (.of C)).presheaf.stalk ζ
-  let : Algebra C O' := StructureSheaf.stalkAlgebra C ζ
-  have : IsLocalization.AtPrime O' ζ.asIdeal := StructureSheaf.IsLocalization.to_stalk C ζ
+  let O' := (AlgebraicGeometry.Spec (.of C)).presheaf.stalk ζ
+  let : Algebra C O' := AlgebraicGeometry.StructureSheaf.stalkAlgebra C ζ
+  have : IsLocalization.AtPrime O' ζ.asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk C ζ
   have := hD
   have := hV
   have hgζ : algebraMap A C φ ∈ ζ.asIdeal := by
@@ -244,7 +246,7 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
   let : Algebra (Localization.Away φ) Cφ :=
     (Localization.awayMap (algebraMap A C) φ).toAlgebra
   obtain ⟨ψ, hψ, hgen⟩ := AffineFieldFactors.exists_ringHom_of_isFieldFactorAt (R := .of C) ζ
-    (by rw [Spec.fromSpecStalk_eq']; rfl) hFF
+    (by rw [AlgebraicGeometry.Spec.fromSpecStalk_eq']; rfl) hFF
   have hψC : ∀ c : C, ψ (algebraMap Cφ (Cφ ⊗[Localization.Away φ] B) (algebraMap C Cφ c)) =
       algebraMap K'' L'' (algebraMap O' K'' (algebraMap C O' c)) := by
     intro c
@@ -332,3 +334,4 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
   exact isUnramifiedWithRespectTo_of_tensor htame (NeZero.pos e) hdiv hint π hπ ϖ hϖ hπϖ t ht htF
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

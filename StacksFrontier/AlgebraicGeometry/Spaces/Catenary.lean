@@ -96,15 +96,17 @@ hypothesis the same way.
 * [Stacks Project, Tag 0ED8](https://stacks.math.columbia.edu/tag/0ED8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ED4.** An algebraic space is catenary when its space of points, with the
 topology of Tag 03BX, is a catenary topological space. -/
@@ -147,7 +149,7 @@ private theorem hasTranscendenceDegreeAt_chart
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T U : BigFppfOver B S hS} (f : X ⟶ yoneda.obj T)
     (φ : yoneda.obj U ⟶ X)
     (hφ : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (h : U ⟶ T) (hcomm : yoneda.map h ≫ 𝟙 (yoneda.obj T) = φ ≫ f)
     (a : points B S hS (yoneda.obj U)) :
@@ -191,7 +193,7 @@ structure morphism of `X`. -/
   sga "6 X 1.5" "(1.5.2) is a dim. fn"]
 theorem inducedDimensionValue_isDimensionFunction
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {T : BigFppfOver B S hS}
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (hcat : Scheme.IsUniversallyCatenary ((BigFppfOver.toScheme B S hS).obj T))
     (δ : TopologicalSpace.DimensionFunction ((BigFppfOver.toScheme B S hS).obj T))
     (hX : IsAlgebraicSpace B S hS X)
@@ -206,7 +208,7 @@ theorem inducedDimensionValue_isDimensionFunction
   obtain ⟨h, hmap⟩ : ∃ h : U ⟶ T, yoneda.map h = φ ≫ f :=
     ⟨yoneda.preimage (φ ≫ f), yoneda.map_preimage _⟩
   have hcomm : yoneda.map h ≫ 𝟙 (yoneda.obj T) = φ ≫ f := by rw [Category.comp_id, hmap]
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map h) :=
     hf U T φ (𝟙 (yoneda.obj T)) h hφetale
       (presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj T))) hcomm
   -- The dimension function on the chart, Stacks 02JW, transported to its points.
@@ -247,3 +249,4 @@ theorem inducedDimensionValue_isDimensionFunction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

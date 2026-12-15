@@ -37,11 +37,13 @@ direct image functors.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section Pullbacks
 
@@ -129,7 +131,7 @@ private lemma pushforward_eqToHom_app
 private lemma properSupport_eqToHom_comp_inclusion
     (B : BigEtaleSite.{u}) {X Y : B.Scheme}
     {f g : X ⟶ Y} (e : f = g)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{v}) :
     (eqToHom (show SmallEtale.properSupportFunctor.{u,v} B f =
         SmallEtale.properSupportFunctor B g by subst g; rfl)).app F ≫
@@ -241,17 +243,17 @@ private lemma etalePushforwardCompIso_assoc
 /-- A composite of morphisms of a big étale site which are locally of finite type as morphisms
 of schemes is again locally of finite type. -/
 public lemma locallyOfFiniteType_map_comp (B : BigEtaleSite.{u}) {X Y Z : B.Scheme}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map g)] :
-    LocallyOfFiniteType (B.inclusion.map (f ≫ g)) := by
+    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] :
+    AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (f ≫ g)) := by
   rw [Functor.map_comp]
   infer_instance
 
 /-- A composite of separated morphisms of a big étale site is separated. -/
 public lemma isSeparated_map_comp (B : BigEtaleSite.{u}) {X Y Z : B.Scheme}
-    (f : X ⟶ Y) (g : Y ⟶ Z) [IsSeparated (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map g)] :
-    IsSeparated (B.inclusion.map (f ≫ g)) := by
+    (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] :
+    AlgebraicGeometry.IsSeparated (B.inclusion.map (f ≫ g)) := by
   rw [Functor.map_comp]
   infer_instance
 
@@ -260,12 +262,12 @@ public lemma isSeparated_map_comp (B : BigEtaleSite.{u}) {X Y Z : B.Scheme}
 public theorem properSupportFunctor_compIso_assoc
     (B : BigEtaleSite.{u}) {X Y Z T : B.Scheme}
     (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ T)
-    [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map g)]
-    [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map h)] :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map h)] :
     letI := locallyOfFiniteType_map_comp B f g
     letI := locallyOfFiniteType_map_comp B g h
     letI := locallyOfFiniteType_map_comp B (f ≫ g) h
@@ -468,3 +470,4 @@ public theorem properSupportFunctor_compIso_assoc
       rfl
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

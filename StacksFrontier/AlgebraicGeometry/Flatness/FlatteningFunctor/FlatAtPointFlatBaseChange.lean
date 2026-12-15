@@ -43,12 +43,14 @@ of functors.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w x z
 
 namespace Module.FlatAtPointSituation
+open scoped _root_.Module
 
 /-- The algebra structure on the localizations of `S → T` at `r` and its contraction `p` makes
 `S → Sp → Tr` a scalar tower. -/
@@ -443,3 +445,4 @@ public theorem flatAtPointFunctor_baseChange (S : FlatAtPointSituation.{u, v, w}
   CategoryTheory.Functor.ext fun R ↦ congrArg PLift (propext (condition_iff_baseChange S C R))
 
 end Module.FlatAtPointSituation
+end Stacks

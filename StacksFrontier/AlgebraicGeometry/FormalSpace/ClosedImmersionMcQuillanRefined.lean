@@ -31,23 +31,25 @@ strengthened form lives here under a primed name.
   of a continuous homomorphism of weakly admissible topological rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Source
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end Source
 
 section Sheaves
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 end Sheaves
 
@@ -63,7 +65,7 @@ immersion is representable by objects of the site, which is condition (2) of Sta
 condition (2) of that lemma gives tautness. -/
 @[stacks 0ANQ "tautness"]
 theorem isTaut_of_isClosedImmersion_formalSpectrumMap
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A C : Type u} [CommRing A]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A C : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] [CommRing C]
     [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
@@ -83,7 +85,7 @@ section PresentingHomomorphism
 
 attribute [local instance] sheaf_hasColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- The lifted order on `ULift W` of a directed preorder `W` is directed. -/
@@ -102,7 +104,7 @@ private theorem exists_formalSpectrum_iso_of_hasSurjectiveSectionProjections
     (hEthick : ∀ ⦃i j : ULift.{u + 1} W⦄ (φ : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map φ)))
     (hYcol : Y ≅ colimit (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (hEproj : HasSurjectiveSectionProjections B S hS E) :
     ∃ (C : Type u) (_ : CommRing C) (_ : TopologicalSpace C) (_ : IsTopologicalRing C)
       (_ : IsLinearTopology C C) (E' : QuotientSystem B S hS C),
@@ -113,7 +115,7 @@ private theorem exists_formalSpectrum_iso_of_hasSurjectiveSectionProjections
     Γ((BigAffineFppf.toScheme B S hS).obj (E.obj (ULift.up w)), ⊤)
   let t : ∀ ⦃w w' : W⦄, w ≤ w' → R w' →+* R w := fun {w w'} h ↦
     (((BigAffineFppf.toScheme B S hS).map (E.map (ι h))).appTop).hom
-  have hnil : ∀ ⦃w w' : W⦄ (h : w ≤ w'), (RingHom.ker (t h)).LocallyNilpotent :=
+  have hnil : ∀ ⦃w w' : W⦄ (h : w ≤ w'), (Ideal.LocallyNilpotent (RingHom.ker (t h))) :=
     fun _ _ h _ ha ↦ (hEthick (ι h)).isNilpotent_of_mem_ker_appTop_of_compactSpace ha
   let P : DirectedQuotients B S hS Y (TopologicalRing.DirectedLimit t) (ULift.{u + 1} W) :=
     { diagram := E
@@ -170,7 +172,7 @@ theorem exists_formalSpectrumMap_of_isClosedImmersion
   let eI : W ≌ I := eOrder.equivalence
   let _ : Nonempty I := ⟨ULift.up ⟨hA.1.choose, hA.1.choose_spec⟩⟩
   let Hs := BigAffineFppf.inclusion B S hS
-  let Gs := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Gs := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let d := eI.inverse ⋙ D.diagram
   have hdthick : ∀ ⦃i j : I⦄ (φ : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (d.map φ)) :=
@@ -218,3 +220,4 @@ end PresentingHomomorphism
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

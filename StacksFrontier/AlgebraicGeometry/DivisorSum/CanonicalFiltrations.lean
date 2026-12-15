@@ -57,9 +57,10 @@ neighbourhood of a given point. The second follows from the first and is the for
 * [Stacks Project, Tag 0ESU](https://stacks.math.columbia.edu/tag/0ESU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Stacks.Divisors
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Divisors
 
 universe u
 
@@ -111,7 +112,7 @@ theorem exists_isAdmissibleBlowup_canonicalFiltrations [F.IsFinitePresentation] 
           (fittingIncr D ((Scheme.Modules.pullback b).obj F) n).ι))) ∧
       (∀ x : X', ∃ V : X'.Opens, x ∈ (V : Set X') ∧ ∃ m : ℕ, ∀ n ≥ m,
         IsZero ((Scheme.Modules.pullback V.ι).obj
-          (fittingDecr D ((Scheme.Modules.pullback b).obj F) n).asModules)) ∧
+          (SheafOfModules.Submodule.asModules (fittingDecr D ((Scheme.Modules.pullback b).obj F) n)))) ∧
       (∀ (i : ℕ) (hle : fittingIncr D ((Scheme.Modules.pullback b).obj F) i ≤
           fittingIncr D ((Scheme.Modules.pullback b).obj F) (i + 1)),
         ∃ G : (D i).subscheme.Modules,
@@ -126,11 +127,11 @@ theorem exists_isAdmissibleBlowup_canonicalFiltrations [F.IsFinitePresentation] 
             (Scheme.Modules.pushforward (D i).subschemeι).obj G)) ∧
       (∀ (e : (Scheme.Modules.pullback b).obj F ≅ (Scheme.Modules.pullback b).obj F) (i : ℕ),
         Scheme.Modules.rangeSubmodule
-            ((fittingIncr D ((Scheme.Modules.pullback b).obj F) i).ιModules ≫ e.hom) =
+            ((SheafOfModules.Submodule.ιModules (fittingIncr D ((Scheme.Modules.pullback b).obj F) i)) ≫ e.hom) =
           fittingIncr D ((Scheme.Modules.pullback b).obj F) i) ∧
       (∀ (e : (Scheme.Modules.pullback b).obj F ≅ (Scheme.Modules.pullback b).obj F) (i : ℕ),
         Scheme.Modules.rangeSubmodule
-            ((fittingDecr D ((Scheme.Modules.pullback b).obj F) i).ιModules ≫ e.hom) =
+            ((SheafOfModules.Submodule.ιModules (fittingDecr D ((Scheme.Modules.pullback b).obj F) i)) ≫ e.hom) =
           fittingDecr D ((Scheme.Modules.pullback b).obj F) i) ∧
       ∀ x : X', ∃ V : X'.affineOpens, x ∈ (V.val : Set X') ∧
         ∃ (N : ℕ) (e : ℕ → Γ(X', V.val)),
@@ -197,3 +198,4 @@ theorem exists_isAdmissibleBlowup_canonicalFiltrations [F.IsFinitePresentation] 
 end AlgebraicGeometry
 
 end
+end Stacks

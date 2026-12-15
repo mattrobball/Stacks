@@ -39,9 +39,10 @@ spellings `f.op.toLoc ≫ q.op.toLoc` and `(q ≫ f).op.toLoc` of a composite ev
 across the languages.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -69,7 +70,7 @@ theorem CategoryTheory.Pseudofunctor.CoGrothendieck.squareFiber_eq_of {B : Type*
 of the morphism. -/
 theorem CategoryTheory.Pseudofunctor.CoGrothendieck.inverseImage_map_fiber_eq_squareFiber
     {𝒮 : Type*} [Category 𝒮] {𝒟 : Type*} [Category 𝒟]
-    (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat) (G : 𝒟 ⥤ 𝒮) {c c' : Comma G (forget F)}
+    (F : Pseudofunctor (LocallyDiscrete 𝒮ᵒᵖ) Cat) (G : 𝒟 ⥤ 𝒮) {c c' : Comma G (CategoryTheory.Pseudofunctor.CoGrothendieck.forget F)}
     (m : c ⟶ c') :
     ((inverseImage F G).map m).fiber =
       squareFiber F c.hom.op.toLoc c'.hom.op.toLoc m.right.base.op.toLoc (G.map m.left).op.toLoc
@@ -77,12 +78,13 @@ theorem CategoryTheory.Pseudofunctor.CoGrothendieck.inverseImage_map_fiber_eq_sq
   rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- Elaboration compares the inverse images of the pseudofunctor with the functors themselves
 -- without unfolding the latter.
 attribute [local irreducible] modulePullback modulePullbackCompIso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- If a component of the inverse of an isomorphism in `Cat` is the hom of an isomorphism, then the
 same component of its hom is the inverse of that isomorphism. -/
@@ -103,7 +105,7 @@ theorem modulesPseudofunctor_mapComp_inv_app {X Y Z : AlgebraicSpaces B S hS} (q
       (show (modulesPseudofunctor B S hS).mapComp f.op.toLoc q.op.toLoc =
         Cat.Hom.isoMk (modulePullbackCompIso B S hS q f).symm from rfl)).trans
     (congrArg (fun x => NatTrans.app x M)
-      (Cat.Hom.isoMk_symm_inv_toNatTrans (modulePullbackCompIso B S hS q f)))
+      (CategoryTheory.Cat.Hom.isoMk_symm_inv_toNatTrans (modulePullbackCompIso B S hS q f)))
 
 attribute [-instance] CategoryTheory.catToReflQuiver in
 /-- The composition comparison of the pseudofunctor of modules at a module is the inverse of the
@@ -125,7 +127,7 @@ theorem modulesPseudofunctor_mapComp'_inv_app {X Y Z : AlgebraicSpaces B S hS} (
     ((modulesPseudofunctor B S hS).mapComp' f.op.toLoc q.op.toLoc k.op.toLoc hF).inv.toNatTrans.app
         M = (QuasiCoherentDescent.pullbackComparison B S hS q f k hk M).inv := by
   subst hk
-  refine (Pseudofunctor.CoGrothendieck.mapComp'_inv_app_eq (modulesPseudofunctor B S hS)
+  refine (CategoryTheory.Pseudofunctor.CoGrothendieck.mapComp'_inv_app_eq (modulesPseudofunctor B S hS)
     f.op.toLoc q.op.toLoc _ hF M).trans ?_
   refine (congrArg (fun x => x ≫ eqToHom _) (modulesPseudofunctor_mapComp_inv_app q f M)).trans ?_
   refine ((congrArg (fun x => _ ≫ x) (eqToHom_refl _ _)).trans (Category.comp_id _)).trans ?_
@@ -157,11 +159,11 @@ theorem squareFiber_modulesPseudofunctor {X X' Z Z' : AlgebraicSpaces B S hS}
     {M : (modulesPseudofunctor B S hS).obj ⟨Opposite.op X⟩}
     {M' : (modulesPseudofunctor B S hS).obj ⟨Opposite.op X'⟩}
     (φ : M ⟶ ((modulesPseudofunctor B S hS).map f.op.toLoc).toFunctor.obj M') :
-    Pseudofunctor.CoGrothendieck.squareFiber (modulesPseudofunctor B S hS) q.op.toLoc
+    CategoryTheory.Pseudofunctor.CoGrothendieck.squareFiber (modulesPseudofunctor B S hS) q.op.toLoc
         q'.op.toLoc f.op.toLoc g.op.toLoc k.op.toLoc h₁ h₂ φ =
       ((modulesPseudofunctor B S hS).map q.op.toLoc).toFunctor.map φ ≫
         (QuasiCoherentDescent.canonicalComparison q g f q' (hk₁.trans hk₂.symm) M').hom := by
-  refine (Pseudofunctor.CoGrothendieck.squareFiber_eq_of (modulesPseudofunctor B S hS) _ _ _ _ _
+  refine (CategoryTheory.Pseudofunctor.CoGrothendieck.squareFiber_eq_of (modulesPseudofunctor B S hS) _ _ _ _ _
     h₁ h₂ φ _ _ (modulesPseudofunctor_mapComp'_inv_app q f k hk₁ h₁ M')
     (modulesPseudofunctor_mapComp'_hom_app g q' k hk₂ h₂ M')).trans
     (congrArg (fun x => _ ≫ x) ?_)
@@ -174,3 +176,4 @@ theorem squareFiber_modulesPseudofunctor {X X' Z Z' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

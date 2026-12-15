@@ -57,6 +57,7 @@ written with explicit type ascriptions to `N.M`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace DifferentialGradedModule
@@ -300,3 +301,4 @@ instance preservesCoproducts_toHomotopyCategory (A : DifferentialGradedAlgebra R
 end Coproducts
 
 end DifferentialGradedModule
+end Stacks

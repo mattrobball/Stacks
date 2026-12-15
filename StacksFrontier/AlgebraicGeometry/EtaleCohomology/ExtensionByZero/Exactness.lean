@@ -55,11 +55,11 @@ namespace AlgebraicGeometry.Scheme.Etale
 variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 
 /-- Composition with an étale morphism is faithful. -/
-instance smallEtaleCompose_faithful : (smallEtaleCompose j).Faithful where
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_faithful : (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).Faithful where
   map_injective h := MorphismProperty.Over.Hom.ext (congrArg (fun k => k.left) h)
 
 /-- Composition with a monomorphic étale morphism is full. -/
-instance smallEtaleCompose_full [Mono j] : (smallEtaleCompose j).Full where
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_full [Mono j] : (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).Full where
   map_surjective {V W} h :=
     ⟨MorphismProperty.Over.homMk h.left
       ((cancel_mono j).1 ((Category.assoc h.left W.hom j).trans (MorphismProperty.Over.w h))),
@@ -69,7 +69,7 @@ end AlgebraicGeometry.Scheme.Etale
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry.Scheme.Etale
+open _root_.AlgebraicGeometry.Scheme.Etale
 
 variable {U X : Scheme.{u}} (j : U ⟶ X) [Etale j]
 
@@ -151,9 +151,9 @@ theorem mono_sigmaMap {ι : Type w} {A B : ι → AddCommGrpCat.{max w w'}}
 /-- The inclusion of a summand followed by the isomorphism of the direct-sum formula is the
 canonical inclusion of that summand. -/
 private theorem ι_comp_sectionIso_hom
-    (F : (U.Etale)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) (V : X.Etale) (φ : V ⟶ smallEtaleSource j) :
+    (F : (U.Etale)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) (V : X.Etale) (φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :
     Limits.Sigma.ι
-        (fun ψ : V ⟶ smallEtaleSource j => F.obj (Opposite.op (sourceDescend j ψ))) φ ≫
+        (fun ψ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j ψ))) φ ≫
       (extensionByZeroPresheafSectionIso j F V).hom = extensionByZeroSummandInclusion j F φ :=
   Limits.Sigma.ι_comp_desc (fun ψ => extensionByZeroSummandInclusion j F ψ) φ
 
@@ -163,11 +163,11 @@ components of `α` at the objects `V →^φ U`. -/
 theorem extensionByZeroPresheafSectionIso_naturality
     {F F' : (U.Etale)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}} (α : F ⟶ F') (V : X.Etale) :
     (extensionByZeroPresheafSectionIso j F V).hom ≫
-        ((smallEtaleCompose j).op.lan.map α).app (Opposite.op V) =
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app (Opposite.op V) =
       Limits.Sigma.map
-          (g := fun φ : V ⟶ smallEtaleSource j => F.obj (Opposite.op (sourceDescend j φ)))
-          (f := fun φ : V ⟶ smallEtaleSource j => F'.obj (Opposite.op (sourceDescend j φ)))
-          (fun φ => α.app (Opposite.op (sourceDescend j φ))) ≫
+          (g := fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F.obj (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
+          (f := fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j => F'.obj (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ)))
+          (fun φ => α.app (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ))) ≫
         (extensionByZeroPresheafSectionIso j F' V).hom := by
   refine Limits.Sigma.hom_ext _ _ fun φ => ?_
   rw [reassoc_of% (ι_comp_sectionIso_hom j _ V φ), extensionByZeroSummandInclusion_naturality,
@@ -177,22 +177,22 @@ theorem extensionByZeroPresheafSectionIso_naturality
 extension along composition with `j` over a scheme `V` étale over `X` is a monomorphism. -/
 theorem mono_lan_map_app {F F' : (U.Etale)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}} (α : F ⟶ F')
     (hα : Mono α) (V : X.Etale) :
-    Mono (((smallEtaleCompose j).op.lan.map α).app (Opposite.op V)) := by
-  have : Mono (Limits.Sigma.map fun φ : V ⟶ smallEtaleSource j =>
-      α.app (Opposite.op (sourceDescend j φ))) :=
+    Mono (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app (Opposite.op V)) := by
+  have : Mono (Limits.Sigma.map fun φ : V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j =>
+      α.app (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ))) :=
     mono_sigmaMap.{u, max (u + 1) v} _ fun φ =>
-      (NatTrans.mono_iff_mono_app α).1 hα (Opposite.op (sourceDescend j φ))
+      (NatTrans.mono_iff_mono_app α).1 hα (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ))
   rw [(Iso.eq_inv_comp _).2 (extensionByZeroPresheafSectionIso_naturality j α V)]
   infer_instance
 
 /-- The left Kan extension along composition with `j` preserves monomorphisms of abelian
 presheaves. -/
 instance extensionByZeroPresheaf_preservesMonomorphisms :
-    Functor.PreservesMonomorphisms ((smallEtaleCompose j).op.lan :
+    Functor.PreservesMonomorphisms ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan :
       ((U.Etale)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v}) ⥤
         ((X.Etale)ᵒᵖ ⥤ AddCommGrpCat.{max (u + 1) v})) where
   preserves {_ _} α hα :=
-    have happ : ∀ W, Mono (((smallEtaleCompose j).op.lan.map α).app W) := fun W =>
+    have happ : ∀ W, Mono (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan.map α).app W) := fun W =>
       mono_lan_map_app j α hα W.unop
     @NatTrans.mono_of_mono_app _ _ _ _ _ _ _ happ
 
@@ -203,7 +203,7 @@ instance extensionByZero_preservesMonomorphisms :
     Functor.PreservesMonomorphisms (extensionByZero.{u, v} j) := by
   change Functor.PreservesMonomorphisms
     (sheafToPresheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v} ⋙
-      (smallEtaleCompose j).op.lan ⋙
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lan ⋙
         presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})
   infer_instance
 
@@ -241,14 +241,14 @@ instance etaleDirectImageAdj_counit_app_isIso
   have h : IsIso ((sheafToPresheaf U.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).map
       ((etaleDirectImageAdj.{u, v} j).counit.app F)) := by
     have hcounit : ((etaleDirectImageAdj.{u, v} j).counit.app F).hom =
-        ((smallEtaleCompose j).op.ranAdjunction
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.ranAdjunction
           AddCommGrpCat.{max (u + 1) v}).counit.app F.obj :=
       Functor.sheafAdjunctionCocontinuous_counit_app_hom _ _ _ _ F
     change IsIso ((etaleDirectImageAdj.{u, v} j).counit.app F).hom
     rw [hcounit, Functor.ranAdjunction_counit]
-    have happ : ∀ V, IsIso (((smallEtaleCompose j).op.ranCounit.app F.obj).app V) := fun V =>
-      (Functor.isPointwiseRightKanExtensionRanCounit (smallEtaleCompose j).op F.obj
-        ((smallEtaleCompose j).op.obj V)).isIso_hom_app
+    have happ : ∀ V, IsIso (((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.ranCounit.app F.obj).app V) := fun V =>
+      (Functor.isPointwiseRightKanExtensionRanCounit (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op F.obj
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.obj V)).isIso_hom_app
     exact @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ happ
   exact isIso_of_reflects_iso _ (sheafToPresheaf U.smallEtaleTopology _)
 

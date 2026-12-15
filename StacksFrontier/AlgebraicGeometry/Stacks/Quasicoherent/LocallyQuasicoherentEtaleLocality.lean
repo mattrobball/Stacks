@@ -38,9 +38,10 @@ and the clause holds at every `y i`, then it holds at `x`.
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite
 
 universe u v w c d r n m
 
@@ -165,7 +166,7 @@ private theorem etaleFamily_mem (X : Scheme.{u}) (hX : E.Contains X)
 of a presheaf of modules, transported to the small étale site of the scheme below `z` along
 composition with the chart of `φ`, is isomorphic to the restriction at `z`. -/
 private noncomputable def restrictModulePostcomposeIso
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {z x : 𝒳} (φ : z ⟶ x)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {z x : 𝒳} (φ : z ⟶ x)
     (hφ : Etale (B.inclusion.map (p.map φ).left))
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj) :
@@ -242,7 +243,7 @@ private noncomputable def restrictModulePostcomposeIso
 /-- The restriction of Stacks 06WJ at an object `x` of a presheaf of modules which is a sheaf for
 the étale topology is a sheaf on the small étale site of the scheme below `x`. -/
 theorem restrictModuleToSmallEtale_isSheaf
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.presheaf) :
@@ -289,22 +290,22 @@ private theorem coversTop_etaleChart (p : 𝒳 ⥤ BigFppfOver B S hS) (x : 𝒳
 /-- Quasi-coherence of the restriction at the source of an arrow lying over an étale morphism of
 schemes gives quasi-coherence of the restriction at the target over the chart of that arrow. -/
 private theorem isQuasicoherentOnSite_over_etaleChart
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {z x : 𝒳} (φ : z ⟶ x)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {z x : 𝒳} (φ : z ⟶ x)
     (hφ : Etale (B.inclusion.map (p.map φ).left))
     (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.presheaf)
-    (hQC : (⟨restrictModuleToSmallEtale B E h S hS p hp z (etaleTopology B)
+    (hQC : (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp z (etaleTopology B)
         (etaleTopology_le_topology B) F,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp z F hF⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (p.obj z).left.obj
-        (contains_base B E h S hS p z))).IsQuasicoherentOnSite) :
-    ((⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
+        (contains_base B E h S hS p z))))) :
+    (SheafOfModules.IsQuasicoherentOnSite ((⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
         (etaleTopology_le_topology B) F,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp x F hF⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x))).over
-      (etaleChart B E h S hS p φ hφ)).IsQuasicoherentOnSite := by
+      (etaleChart B E h S hS p φ hφ))) := by
   let hx := contains_base B E h S hS p x
   let U := etaleChart B E h S hS p φ hφ
   let R := SmallEtale.structureSheaf E (p.obj x).left.obj hx
@@ -335,7 +336,7 @@ private theorem isQuasicoherentOnSite_over_etaleChart
 surjective onto the scheme below `x`, and the restriction to the small étale site is quasi-coherent
 at every `y i`, then it is quasi-coherent at `x`. -/
 theorem isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : 𝒳)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : 𝒳)
     (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.presheaf)
@@ -343,16 +344,16 @@ theorem isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover
     (hetale : ∀ i, Etale (B.inclusion.map (p.map (φ i)).left))
     (hcov : ∀ t : B.inclusion.obj (p.obj x).left,
       ∃ i, t ∈ Set.range (B.inclusion.map (p.map (φ i)).left))
-    (hQC : ∀ i, (⟨restrictModuleToSmallEtale B E h S hS p hp (y i) (etaleTopology B)
+    (hQC : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp (y i) (etaleTopology B)
         (etaleTopology_le_topology B) F,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp (y i) F hF⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (p.obj (y i)).left.obj
-        (contains_base B E h S hS p (y i)))).IsQuasicoherentOnSite) :
-    (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
+        (contains_base B E h S hS p (y i)))))) :
+    (SheafOfModules.IsQuasicoherentOnSite (⟨restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
         (etaleTopology_le_topology B) F,
         restrictModuleToSmallEtale_isSheaf B E h S hS p hp x F hF⟩ :
       SheafOfModules (SmallEtale.structureSheaf E (p.obj x).left.obj
-        (contains_base B E h S hS p x))).IsQuasicoherentOnSite := by
+        (contains_base B E h S hS p x)))) := by
   exact (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_isQuasicoherentOnSite
     _).2 ⟨I, fun i => etaleChart B E h S hS p (φ i) (hetale i),
     coversTop_etaleChart B E h S hS p x y φ hetale hcov,
@@ -361,3 +362,4 @@ theorem isQuasicoherentOnSite_restrictModuleToSmallEtale_of_etaleCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

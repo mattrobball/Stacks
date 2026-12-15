@@ -98,9 +98,10 @@ all quotient systems with no side condition.
 * [Stacks Project, Tag 0AMX](https://stacks.math.columbia.edu/tag/0AMX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -178,3 +179,4 @@ theorem isTaut_of_isRepresentableByAlgebraicSpacesULift_formalSpectrumMap
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -44,7 +44,8 @@ nonvanishing of an Ext group by `Nontrivial`.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -67,7 +68,7 @@ private lemma extComparison_surjective_of_torsion_vanishing
     {A : Type u} [CommRing A] [IsLocalRing A]
     {M : Type (max v u)} [AddCommGroup M] [Module A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ)
-    (hnow : Subsingleton (DerivedCategory.Ext
+    (hnow : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (maximalIdealPowerTorsion (A := A) M))) K i)) :
     Function.Surjective (extComparison M K i) := by
@@ -83,10 +84,10 @@ private lemma extComparison_bijective_of_torsion_vanishing
     {A : Type u} [CommRing A] [IsLocalRing A]
     {M : Type (max v u)} [AddCommGroup M] [Module A M]
     (K : DerivedCategory (ModuleCat.{max v u} A)) (i : ℤ)
-    (hprev : Subsingleton (DerivedCategory.Ext
+    (hprev : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (maximalIdealPowerTorsion (A := A) M))) K (i - 1)))
-    (hnow : Subsingleton (DerivedCategory.Ext
+    (hnow : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (maximalIdealPowerTorsion (A := A) M))) K i)) :
     Function.Bijective (extComparison M K i) := by
@@ -110,7 +111,7 @@ private lemma finiteLength_ext_subsingleton_of_ne_zero
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (hK : IsNormalizedDualizingComplex K)
     (hM : IsFiniteLength A M) {i : ℤ} (hi : i ≠ 0) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i) := by
   obtain ⟨E, j, hj, hHull⟩ := Module.exists_isInjectiveHull.{u, v} A
     ((ModuleCat.uliftFunctor.{v} A).obj
@@ -150,7 +151,7 @@ private lemma moduleFinite_ext
     {M : Type (max v u)} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (K : DerivedCategory (ModuleCat.{max v u} A))
     (hK : IsDualizingComplex K) (i : ℤ) :
-    Module.Finite A (DerivedCategory.Ext
+    Module.Finite A (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i) := by
   let X := (DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)
   have hX : ∀ j : ℤ, Module.Finite A
@@ -287,12 +288,12 @@ private lemma ext_subsingleton_of_regular_quotient_subsingleton
     (hK : IsNormalizedDualizingComplex K)
     {f : A} (hf : f ∈ IsLocalRing.maximalIdeal A) (hreg : IsSMulRegular M f)
     (i : ℤ)
-    (hQ : Subsingleton (DerivedCategory.Ext
+    (hQ : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (QuotSMulTop f M))) K (i + 1))) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i) := by
-  let X := DerivedCategory.Ext
+  let X := CategoryTheory.DerivedCategory.Ext
     ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i
   by_contra hX
   have : Nontrivial X := not_subsingleton_iff_nontrivial.mp hX
@@ -313,9 +314,9 @@ private lemma quotient_ext_nontrivial_of_ext_nontrivial
     (hK : IsNormalizedDualizingComplex K)
     {f : A} (hf : f ∈ IsLocalRing.maximalIdeal A) (hreg : IsSMulRegular M f)
     (i : ℤ)
-    (hExt : Nontrivial (DerivedCategory.Ext
+    (hExt : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i)) :
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         (ModuleCat.of A (QuotSMulTop f M))) K (i + 1)) := by
   by_contra h
@@ -355,7 +356,7 @@ private theorem positive_ext_subsingleton
     [Module.Finite A M] [Nontrivial M]
     (hd : Module.supportDim A M = (d : WithBot ℕ∞))
     (i : ℤ) (hi : 0 < i) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i) := by
   induction d using Nat.strong_induction_on generalizing M i with
   | ind d ih =>
@@ -389,7 +390,7 @@ private theorem ext_lower_bound_of_nontrivial
     [Module.Finite A M] [Nontrivial M]
     (hd : Module.supportDim A M = (d : WithBot ℕ∞))
     (i : ℤ) (hi : i ≤ 0)
-    (hExt : Nontrivial (DerivedCategory.Ext
+    (hExt : Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj (ModuleCat.of A M)) K i)) :
     -(d : ℤ) ≤ i := by
   induction d using Nat.strong_induction_on generalizing M i with
@@ -408,7 +409,7 @@ private theorem ext_lower_bound_of_nontrivial
         extComparison_bijective_of_torsion_vanishing K i
           (finiteLength_ext_subsingleton_of_ne_zero K hK hTfl (by omega))
           (finiteLength_ext_subsingleton_of_ne_zero K hK hTfl hi0)
-      have hQext : Nontrivial (DerivedCategory.Ext
+      have hQext : Nontrivial (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
             (ModuleCat.of A (quotientMaximalIdealPowerTorsion (A := A) M))) K i) :=
         (Equiv.ofBijective (extComparison M K i) hcmp).nontrivial
@@ -435,7 +436,7 @@ theorem ext_degree_mem_Icc_of_nontrivial
     (d : ℕ) (hd : Module.supportDim A M = (d : WithBot ℕ∞))
     (i : ℤ)
     (hi : Nontrivial
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
           (ModuleCat.of A M)) K i)) :
     i ∈ Set.Icc (-(d : ℤ)) 0 := by
@@ -444,3 +445,4 @@ theorem ext_degree_mem_Icc_of_nontrivial
   exact ⟨ext_lower_bound_of_nontrivial K hK d M hd i hnonpos hi, hnonpos⟩
 
 end Dualizing
+end Stacks

@@ -90,32 +90,34 @@ needed: the `κ(f x)`-linearity of the composite is checked on `Ideal.Quotient.m
 * [Stacks 00SD](https://stacks.math.columbia.edu/tag/00SD), Definition 10.135.5.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TopologicalSpace
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The residue map of a scheme at a point is a local homomorphism.  This is
 `IsLocalRing.isLocalHom_residue` read through `CommRingCat`; instance search does not find it
 there, because the head of `(X.residue x).hom` is `CommRingCat.Hom.hom`. -/
-theorem isLocalHom_residue (X : Scheme.{u}) (x : X) : IsLocalHom (X.residue x).hom :=
+theorem isLocalHom_residue (X : AlgebraicGeometry.Scheme.{u}) (x : X) : IsLocalHom (X.residue x).hom :=
   inferInstanceAs (IsLocalHom (IsLocalRing.residue (X.presheaf.stalk x)))
 
 /-- **The stalk map of `Spec κ(x) ⟶ X` at the closed point is the residue map.** -/
-theorem stalkMap_fromSpecResidueField_closedPoint (X : Scheme.{u}) (x : X) :
+theorem stalkMap_fromSpecResidueField_closedPoint (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     (X.fromSpecResidueField x).stalkMap (closedPoint (X.residueField x)) ≫
-        (stalkClosedPointIso (X.residueField x)).hom =
+        (AlgebraicGeometry.stalkClosedPointIso (X.residueField x)).hom =
       (X.presheaf.stalkCongr (.of_eq
         (X.fromSpecResidueField_apply x (closedPoint (X.residueField x))))).hom ≫
         X.residue x := by
   have := isLocalHom_residue X x
   refine TopCat.Presheaf.stalk_hom_ext _ fun U hU ↦ ?_
-  refine (Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk (X.residue x) U hU).trans ?_
+  refine (AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec_fromSpecStalk (X.residue x) U hU).trans ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine congrArg (fun t ↦ t ≫ X.residue x) ?_
   refine Eq.trans ?_ (congrArg (fun t ↦ X.presheaf.germ U _ hU ≫ t)
@@ -129,25 +131,25 @@ The point is taken as data, with the equality as a hypothesis, because the point
 to is the image of a point of a scheme-theoretic fibre under the structural morphism of that
 fibre, which is the closed point only propositionally. -/
 noncomputable def residueFieldSpecStalkIso (R : CommRingCat.{u}) [IsLocalRing R]
-    (p : Spec R) (h : closedPoint R = p) : R ≅ (Spec R).presheaf.stalk p :=
-  (stalkClosedPointIso R).symm ≪≫ (Spec R).presheaf.stalkCongr (.of_eq h)
+    (p : AlgebraicGeometry.Spec R) (h : closedPoint R = p) : R ≅ (AlgebraicGeometry.Spec R).presheaf.stalk p :=
+  (AlgebraicGeometry.stalkClosedPointIso R).symm ≪≫ (AlgebraicGeometry.Spec R).presheaf.stalkCongr (.of_eq h)
 
 /-- **`residueFieldSpecStalkIso` computes the stalk map of `Spec κ(x) ⟶ X`.** This is
 `stalkMap_fromSpecResidueField_closedPoint` transported from the closed point of `Spec κ(x)` to
 an arbitrary point of it. -/
-theorem residue_comp_residueFieldSpecStalkIso (X : Scheme.{u}) (x : X)
-    (p : Spec (X.residueField x)) (h : closedPoint (X.residueField x) = p) :
+theorem residue_comp_residueFieldSpecStalkIso (X : AlgebraicGeometry.Scheme.{u}) (x : X)
+    (p : AlgebraicGeometry.Spec (X.residueField x)) (h : closedPoint (X.residueField x) = p) :
     X.residue x ≫ (residueFieldSpecStalkIso (X.residueField x) p h).hom =
       (X.presheaf.stalkCongr (.of_eq (X.fromSpecResidueField_apply x p).symm)).hom ≫
         (X.fromSpecResidueField x).stalkMap p := by
   subst h
-  have hsc : ((Spec (X.residueField x)).presheaf.stalkCongr
+  have hsc : ((AlgebraicGeometry.Spec (X.residueField x)).presheaf.stalkCongr
       (Inseparable.of_eq (rfl : closedPoint (X.residueField x) = _))).hom = 𝟙 _ :=
-    ((Spec (X.residueField x)).presheaf.stalkCongr_hom _).trans
-      ((Spec (X.residueField x)).presheaf.stalkSpecializes_refl _)
+    ((AlgebraicGeometry.Spec (X.residueField x)).presheaf.stalkCongr_hom _).trans
+      ((AlgebraicGeometry.Spec (X.residueField x)).presheaf.stalkSpecializes_refl _)
   have h1 : (residueFieldSpecStalkIso (X.residueField x) _ rfl).hom =
-      (stalkClosedPointIso (X.residueField x)).inv :=
-    (congrArg (fun t ↦ (stalkClosedPointIso (X.residueField x)).inv ≫ t) hsc).trans
+      (AlgebraicGeometry.stalkClosedPointIso (X.residueField x)).inv :=
+    (congrArg (fun t ↦ (AlgebraicGeometry.stalkClosedPointIso (X.residueField x)).inv ≫ t) hsc).trans
       (Category.comp_id _)
   have e := (X.presheaf.stalkCongr (Inseparable.of_eq
     (X.fromSpecResidueField_apply x (closedPoint (X.residueField x))))).inv_hom_id
@@ -158,13 +160,13 @@ theorem residue_comp_residueFieldSpecStalkIso (X : Scheme.{u}) (x : X)
 /-- Two canonical identifications of stalks at propositionally equal points compose to the third.
 This is `TopCat.Presheaf.stalkSpecializes_comp` read through `TopCat.Presheaf.stalkCongr`; it holds
 for the given proofs by proof irrelevance. -/
-theorem stalkCongr_trans {Z : Scheme.{u}} {a b c : Z}
+theorem stalkCongr_trans {Z : AlgebraicGeometry.Scheme.{u}} {a b c : Z}
     (h₁ : Inseparable a b) (h₂ : Inseparable b c) (h₃ : Inseparable a c) :
     (Z.presheaf.stalkCongr h₁).hom ≫ (Z.presheaf.stalkCongr h₂).hom =
       (Z.presheaf.stalkCongr h₃).hom :=
   TopCat.Presheaf.stalkSpecializes_comp Z.presheaf h₂.ge h₁.ge
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The structural morphism `κ(f x) ⟶ 𝒪_{X_{f x}, x}` making the local ring of the closed fibre
 of `f` at `x` an algebra over the residue field of `f x`: the stalk map at `f.asFiber x` of the
@@ -191,14 +193,14 @@ theorem residue_comp_residueFieldToFibreStalk (f : X ⟶ S) (x : X) :
   have hA := residue_comp_residueFieldSpecStalkIso S (f x)
     (f.fiberToSpecResidueField (f x) (f.asFiber x))
     (f.fiberToSpecResidueField_apply (f x) (f.asFiber x)).symm
-  have h3 := Scheme.Hom.stalkMap_congr_hom (f.fiberι (f x) ≫ f)
+  have h3 := AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (f.fiberι (f x) ≫ f)
     (f.fiberToSpecResidueField (f x) ≫ S.fromSpecResidueField (f x)) (f.fiber_fac (f x))
     (f.asFiber x)
   rw [residueFieldToFibreStalk, ← Category.assoc, hA, Category.assoc,
-    ← Scheme.Hom.stalkMap_comp (f.fiberToSpecResidueField (f x)) (S.fromSpecResidueField (f x))
+    ← AlgebraicGeometry.Scheme.Hom.stalkMap_comp (f.fiberToSpecResidueField (f x)) (S.fromSpecResidueField (f x))
       (f.asFiber x), ← Category.assoc,
-    Scheme.Hom.stalkMap_congr_point f x (f.fiberι (f x) (f.asFiber x)) (f.fiberι_asFiber x).symm,
-    Category.assoc, ← Scheme.Hom.stalkMap_comp (f.fiberι (f x)) f (f.asFiber x), h3]
+    AlgebraicGeometry.Scheme.Hom.stalkMap_congr_point f x (f.fiberι (f x) (f.asFiber x)) (f.fiberι_asFiber x).symm,
+    Category.assoc, ← AlgebraicGeometry.Scheme.Hom.stalkMap_comp (f.fiberι (f x)) f (f.asFiber x), h3]
   exact (congrArg
     (fun t ↦ t ≫ (f.fiberToSpecResidueField (f x) ≫
       S.fromSpecResidueField (f x)).stalkMap (f.asFiber x))
@@ -319,7 +321,7 @@ presentation is syntomic at a point exactly when the local ring of the scheme-th
 there is a complete intersection over the residue field of the image point. -/
 @[ega "IV 19.3.6"]
 theorem isSyntomicAt_iff_isCompleteIntersectionFibreStalkAt (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [Flat f] (x : X) :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f] (x : X) :
     IsSyntomicAt f x ↔ IsCompleteIntersectionFibreStalkAt f x :=
   (isSyntomicAt_iff_isCompleteIntersectionFibreAt f x).trans
     (isCompleteIntersectionFibreStalkAt_iff f x).symm
@@ -327,3 +329,4 @@ theorem isSyntomicAt_iff_isCompleteIntersectionFibreStalkAt (f : X ⟶ S)
 end AlgebraicGeometry
 
 end
+end Stacks

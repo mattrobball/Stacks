@@ -178,7 +178,7 @@ section GlobalSections
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
 
 /-- **The ring map `Γ(O_D) ⟶ Γ(O_C)` of a morphism of ringed sites**, induced on global sections
 by the structure map `O_D ⟶ f_* O_C`. It is the ring map
@@ -192,7 +192,7 @@ noncomputable abbrev siteGlobalSectionsRingHom :=
 /-- Unbounded derived global sections on a ringed site, `RΓ(Z, -) : D(O_Z) ⟶ D(Γ(O_Z))`: the
 total right derived functor of the global sections of a sheaf of modules, taken as a module over
 the ring of global sections of the structure sheaf (Stacks 071H). -/
-noncomputable abbrev derivedGlobalSections (Z : RingedSite.{u, u, u}) :
+noncomputable abbrev derivedGlobalSections (Z : AlgebraicGeometry.RingedSite.{u, u, u}) :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ⥤
       DerivedCategory (ModuleCat.{u}
         (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf Z.O).obj)) :=
@@ -228,7 +228,7 @@ noncomputable def pushforwardToposCompGlobalSectionsIso :
         globalSectionsFunctor.{u, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) ≅
       globalSectionsFunctor.{u, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⋙
         ModuleCat.restrictScalars (siteGlobalSectionsRingHom f) :=
-  Functor.isoWhiskerRight (RingedSite.Hom.pushforwardModulesToposIso f).symm
+  Functor.isoWhiskerRight (AlgebraicGeometry.RingedSite.Hom.pushforwardModulesToposIso f).symm
       (globalSectionsFunctor.{u, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ≪≫
     globalSectionsPushforwardIso f.ringedToposHom.toRingedToposModulesHom
 

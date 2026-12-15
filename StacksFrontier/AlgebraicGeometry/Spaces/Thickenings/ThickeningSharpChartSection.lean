@@ -65,29 +65,31 @@ comparison internal to this development of two readings of [Stacks Project, Tag 
   input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two morphisms into a scheme agree after a morphism into an affine scheme, as soon as their
 maps of regular functions agree on the functions read from that affine scheme.**  This is
 `AlgebraicGeometry.ext_of_isAffine` at the affine scheme, and it is the equation
 `AlgebraicGeometry.comp_eq_comp_of_appTop_comp_eq_of_isAffine` proves before composing with a
 morphism out of that scheme. -/
-theorem comp_eq_of_appTop_comp_eq_of_isAffine {V' V T : Scheme.{u}} [IsAffine T]
+theorem comp_eq_of_appTop_comp_eq_of_isAffine {V' V T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (p : V ⟶ T) {ψ χ : V' ⟶ V}
     (h : p.appTop ≫ ψ.appTop = p.appTop ≫ χ.appTop) : ψ ≫ p = χ ≫ p :=
-  ext_of_isAffine
-    ((Scheme.Hom.comp_appTop ψ p).trans (h.trans (Scheme.Hom.comp_appTop χ p).symm))
+  AlgebraicGeometry.ext_of_isAffine
+    ((AlgebraicGeometry.Scheme.Hom.comp_appTop ψ p).trans (h.trans (AlgebraicGeometry.Scheme.Hom.comp_appTop χ p).symm))
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The comparison of the maps of regular functions -/
@@ -102,8 +104,8 @@ theorem appTop_comp_thickeningLiftChartHom_appTop_eq (hZ : IsThickening B S hS X
     (c : X ⟶ W) (a : structureRingSheaf B S hS W ⟶ thickeningLiftRingSheaf B S hS Z c)
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
-    {T : Scheme.{u}} [IsAffine T]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (p : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V) ⟶ T)
     (hbase : ∀ y : Γ(T, (⊤ : T.Opens)),
       a.hom.app (op V) (p.appTop y) =
@@ -136,9 +138,9 @@ theorem thickeningLiftChartHom_comp_chartBaseChangeMap_eq_of_chartDiagram
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ y : ToType ((structureRingSheaf B S hS W').obj.obj (op V')),
       a.hom.app (op m.right.unop) (chartPullbackRingHom B S hS r V' m y) =
         (structureSharpThroughThickening B S hS Z c).hom.app (op m.right.unop)
@@ -163,9 +165,9 @@ theorem thickeningLiftChartHom_comp_chartBaseChangeMap_eq (hZ : IsThickening B S
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ s : ToType ((structureRingSheafInverseImage B S hS r).obj.obj
         (op m.right.unop)),
       a.hom.app (op m.right.unop)
@@ -193,9 +195,9 @@ theorem comp_chartBaseChangeMap_eq_of_toScheme_map_eq (hZ : IsThickening B S hS 
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ s : ToType ((structureRingSheafInverseImage B S hS r).obj.obj
         (op m.right.unop)),
       a.hom.app (op m.right.unop)
@@ -232,9 +234,9 @@ theorem yoneda_map_comp_chart_hom_comp_eq (hZ : IsThickening B S hS X Z.val)
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ s : ToType ((structureRingSheafInverseImage B S hS r).obj.obj
         (op m.right.unop)),
       a.hom.app (op m.right.unop)
@@ -277,9 +279,9 @@ theorem yoneda_map_comp_chart_hom_comp_eq_of_index (hZ : IsThickening B S hS X Z
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ s : ToType ((structureRingSheafInverseImage B S hS r).obj.obj
         (op m.right.unop)),
       a.hom.app (op m.right.unop)
@@ -309,3 +311,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -114,15 +114,17 @@ is needed.
 * [Stacks Project, Tag 086U](https://stacks.math.columbia.edu/tag/086U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Z Y : Scheme.{u}} (g : Z ⟶ Y)
+variable {Z Y : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ Y)
 
 /-- **A locally quasi-finite morphism with finitely many points over a given point of the target
 is finite over the residue field there.**
@@ -133,26 +135,26 @@ No quasi-compactness of the morphism is assumed: the fibre is quasi-compact beca
 `AlgebraicGeometry.IsFinite.of_locallyQuasiFinite` finishes. This is the converse direction
 needed to turn "the fibre of `g` over `y` is not a finite scheme" into "the fibre of `g` over
 `y` has infinitely many points". -/
-theorem isFinite_fiberToSpecResidueField_of_finite_fibre [LocallyQuasiFinite g] (y : Y)
-    (hy : (g.base ⁻¹' {y}).Finite) : IsFinite (g.fiberToSpecResidueField y) := by
-  have h1 : LocallyQuasiFinite (g.fiberToSpecResidueField y) :=
-    inferInstanceAs (LocallyQuasiFinite (pullback.snd g (Y.fromSpecResidueField y)))
+theorem isFinite_fiberToSpecResidueField_of_finite_fibre [AlgebraicGeometry.LocallyQuasiFinite g] (y : Y)
+    (hy : (g.base ⁻¹' {y}).Finite) : AlgebraicGeometry.IsFinite (g.fiberToSpecResidueField y) := by
+  have h1 : AlgebraicGeometry.LocallyQuasiFinite (g.fiberToSpecResidueField y) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyQuasiFinite (pullback.snd g (Y.fromSpecResidueField y)))
   have hfinpts : Finite (g.fiber y) := by
     have : Finite ↑(g.base ⁻¹' {y}) := hy
     exact Finite.of_equiv _ (g.fiberHomeo y).symm.toEquiv
   have h2 : CompactSpace (g.fiber y) := Finite.compactSpace
-  have h3 : QuasiCompact (g.fiberToSpecResidueField y) :=
-    quasiCompact_iff_forall_isAffineOpen.mpr fun _ _ => (Set.toFinite _).isCompact
-  exact IsFinite.of_locallyQuasiFinite _
+  have h3 : AlgebraicGeometry.QuasiCompact (g.fiberToSpecResidueField y) :=
+    AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen.mpr fun _ _ => (Set.toFinite _).isCompact
+  exact AlgebraicGeometry.IsFinite.of_locallyQuasiFinite _
 
 /-- The set of points of the source of a quasi-compact locally quasi-finite morphism lying over
 a given point of the target is finite. -/
 theorem finite_preimage_singleton_of_locallyQuasiFinite
-    [LocallyQuasiFinite g] [QuasiCompact g] (y : Y) : (g.base ⁻¹' {y}).Finite := by
-  have h1 : LocallyQuasiFinite (g.fiberToSpecResidueField y) :=
-    inferInstanceAs (LocallyQuasiFinite (pullback.snd g (Y.fromSpecResidueField y)))
-  have : IsLocallyArtinian (g.fiber y) :=
-    IsLocallyArtinian.of_locallyQuasiFinite (g.fiberToSpecResidueField y)
+    [AlgebraicGeometry.LocallyQuasiFinite g] [AlgebraicGeometry.QuasiCompact g] (y : Y) : (g.base ⁻¹' {y}).Finite := by
+  have h1 : AlgebraicGeometry.LocallyQuasiFinite (g.fiberToSpecResidueField y) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyQuasiFinite (pullback.snd g (Y.fromSpecResidueField y)))
+  have : AlgebraicGeometry.IsLocallyArtinian (g.fiber y) :=
+    AlgebraicGeometry.IsLocallyArtinian.of_locallyQuasiFinite (g.fiberToSpecResidueField y)
   have : DiscreteTopology (g.fiber y) := inferInstance
   have : Finite (g.fiber y) := finite_of_compact_of_discrete
   have : Finite ↑(g.base ⁻¹' {y}) := Finite.of_equiv _ (g.fiberHomeo y).toEquiv
@@ -161,17 +163,17 @@ theorem finite_preimage_singleton_of_locallyQuasiFinite
 /-- The fibre of a quasi-compact locally quasi-finite morphism over a point is a finite scheme
 over the residue field at that point. -/
 @[ega "II 6.1.7" "more general"]
-theorem isFinite_fiberToSpecResidueField [LocallyQuasiFinite g] [QuasiCompact g] (y : Y) :
-    IsFinite (g.fiberToSpecResidueField y) :=
+theorem isFinite_fiberToSpecResidueField [AlgebraicGeometry.LocallyQuasiFinite g] [AlgebraicGeometry.QuasiCompact g] (y : Y) :
+    AlgebraicGeometry.IsFinite (g.fiberToSpecResidueField y) :=
   isFinite_fiberToSpecResidueField_of_finite_fibre g y
     (finite_preimage_singleton_of_locallyQuasiFinite g y)
 
 /-- Every fibre of a quasi-compact locally quasi-finite morphism is finite locally free of some
 rank over the residue field at the point below it: every fibre has a degree. -/
 theorem exists_isFiniteLocallyFreeOfRank_fiberToSpecResidueField
-    [LocallyQuasiFinite g] [QuasiCompact g] (y : Y) :
+    [AlgebraicGeometry.LocallyQuasiFinite g] [AlgebraicGeometry.QuasiCompact g] (y : Y) :
     ∃ r : ℕ, Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y) r := by
-  have hfin : IsFinite (g.fiberToSpecResidueField y) :=
+  have hfin : AlgebraicGeometry.IsFinite (g.fiberToSpecResidueField y) :=
     isFinite_fiberToSpecResidueField g y
   exact exists_isFiniteLocallyFreeOfRank_of_isFinite
     (k := (Y.residueField y : Type u)) (g.fiberToSpecResidueField y)
@@ -185,8 +187,8 @@ fibre as a base change of `V.ι ≫ pullback.snd g g'`, so
 `AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback` computes its rank function as the constant
 value of the rank of that morphism at `u`. -/
 private theorem isFiniteLocallyFreeOfRank_restricted_fibre
-    {U : Scheme.{u}} (g' : U ⟶ Y) (V : (pullback g g').Opens)
-    [Flat g] [LocallyOfFinitePresentation g] [IsFinite (V.ι ≫ pullback.snd g g')] (u : U) :
+    {U : AlgebraicGeometry.Scheme.{u}} (g' : U ⟶ Y) (V : (pullback g g').Opens)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd g g')] (u : U) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       (pullback.snd V.ι (pullback.fst (pullback.snd g g') (U.fromSpecResidueField u)) ≫
         pullback.snd (pullback.snd g g') (U.fromSpecResidueField u))
@@ -199,23 +201,23 @@ private theorem isFiniteLocallyFreeOfRank_restricted_fibre
     (IsPullback.of_hasPullback V.ι
         (pullback.fst (pullback.snd g g') (U.fromSpecResidueField u))).paste_vert
       (IsPullback.of_hasPullback (pullback.snd g g') (U.fromSpecResidueField u))
-  have hfin : IsFinite
+  have hfin : AlgebraicGeometry.IsFinite
       (pullback.snd V.ι (pullback.fst (pullback.snd g g') (U.fromSpecResidueField u)) ≫
         pullback.snd (pullback.snd g g') (U.fromSpecResidueField u)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@IsFinite.{u} : MorphismProperty Scheme.{u})) sq ‹_›
-  have hflat : Flat
+      (P := (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) sq ‹_›
+  have hflat : AlgebraicGeometry.Flat
       (pullback.snd V.ι (pullback.fst (pullback.snd g g') (U.fromSpecResidueField u)) ≫
         pullback.snd (pullback.snd g g') (U.fromSpecResidueField u)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := (@Flat.{u} : MorphismProperty Scheme.{u})) sq inferInstance
+      (P := (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) sq inferInstance
   refine (Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq _ _).mpr fun z => ?_
-  rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ sq z]
-  exact congrArg _ (Scheme.fromSpecResidueField_apply u z)
+  rw [AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _ _ _ _ sq z]
+  exact congrArg _ (AlgebraicGeometry.Scheme.fromSpecResidueField_apply u z)
 
 /-- The fibre of the base change `f'` of `f` over `y'` is the base change of the fibre of `f` over
 the image of `y'`, so it inherits that fibre's degree. -/
-private theorem isFiniteLocallyFreeOfRank_fiber_of_isPullback {X Y X' Y' : Scheme.{u}}
+private theorem isFiniteLocallyFreeOfRank_fiber_of_isPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ Y} {f' : X' ⟶ Y'} {g' : X' ⟶ X} {g : Y' ⟶ Y} (sq : IsPullback g' f' f g) (y' : Y')
     {r : ℕ}
     (h : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (f.fiberToSpecResidueField (g.base y')) r) :
@@ -223,25 +225,25 @@ private theorem isFiniteLocallyFreeOfRank_fiber_of_isPullback {X Y X' Y' : Schem
   have := h
   exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
     (f := f.fiberToSpecResidueField (g.base y'))
-    (isPullback_fiberToSpecResidueField_of_isPullback sq y')
+    (AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback sq y')
 
 /-- If the fibre product splits as `V ⊔ W` with `W` lying over no point equal to `u`, then the
 part of the fibre over `u` lying in `V` is the whole fibre. -/
-private theorem isIso_pullbackSnd_ι_of_isCompl {U : Scheme.{u}} (g' : U ⟶ Y)
+private theorem isIso_pullbackSnd_ι_of_isCompl {U : AlgebraicGeometry.Scheme.{u}} (g' : U ⟶ Y)
     {V W : (pullback g g').Opens} (hcompl : IsCompl V W) (u : U)
     (hWu : ∀ w : W, (pullback.snd g g').base (W.ι.base w) ≠ u) :
     IsIso (pullback.snd V.ι (pullback.fst (pullback.snd g g') (U.fromSpecResidueField u))) := by
-  refine isIso_of_isOpenImmersion_of_opensRange_eq_top _ ?_
-  rw [Scheme.Hom.opensRange_pullbackSnd, Scheme.Opens.opensRange_ι]
+  refine AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top _ ?_
+  rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   refine TopologicalSpace.Opens.ext (Set.eq_univ_of_forall fun z => ?_)
   have hqz : (pullback.snd g g').base
       ((pullback.fst (pullback.snd g g') (U.fromSpecResidueField u)).base z) = u := by
     have hc := congrArg (fun m : pullback (pullback.snd g g')
         (U.fromSpecResidueField u) ⟶ U => m.base z)
       (pullback.condition (f := pullback.snd g g') (g := U.fromSpecResidueField u))
-    simp only [Scheme.Hom.comp_apply] at hc
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at hc
     rw [hc]
-    exact Scheme.fromSpecResidueField_apply u _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply u _
   have hmem : (pullback.fst (pullback.snd g g') (U.fromSpecResidueField u)).base z ∈
       (⊤ : (pullback g g').Opens) := trivial
   rw [← hcompl.sup_eq_top] at hmem
@@ -251,9 +253,9 @@ private theorem isIso_pullbackSnd_ι_of_isCompl {U : Scheme.{u}} (g' : U ⟶ Y)
 
 /-- The rank at `u'` of the finite flat piece `V.ι ≫ pullback.snd g g'` is at most the degree of
 the fibre of `g` over the image of `u'`. -/
-private theorem finrank_le_of_isFiniteLocallyFreeOfRank_fiber {U : Scheme.{u}} (g' : U ⟶ Y)
-    (V : (pullback g g').Opens) [Flat g] [LocallyOfFinitePresentation g]
-    [IsFinite (V.ι ≫ pullback.snd g g')] (u' : U) {r : ℕ}
+private theorem finrank_le_of_isFiniteLocallyFreeOfRank_fiber {U : AlgebraicGeometry.Scheme.{u}} (g' : U ⟶ Y)
+    (V : (pullback g g').Opens) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    [AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd g g')] (u' : U) {r : ℕ}
     (hr : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField (g'.base u')) r) :
     (V.ι ≫ pullback.snd g g').finrank u' ≤ r := by
   obtain ⟨r', hr'r, hr'⟩ := exists_isFiniteLocallyFreeOfRank_le_of_isOpenImmersion
@@ -278,16 +280,16 @@ is not vacuous for any `g`.
 This is the geometric content of Tag 086R; what Tag 086R adds is the reduction of a locally
 quasi-finite morphism to its quasi-compact opens. -/
 theorem exists_opens_mem_forall_le_rank_fiberToSpecResidueField
-    [Flat g] [LocallyOfFinitePresentation g] [IsSeparated g] [LocallyQuasiFinite g]
-    [QuasiCompact g] (y : Y) (e : ℕ)
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.LocallyQuasiFinite g]
+    [AlgebraicGeometry.QuasiCompact g] (y : Y) (e : ℕ)
     (he : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y) e) :
     ∃ Ω : Y.Opens, y ∈ Ω ∧ ∀ y' ∈ Ω, ∃ r : ℕ, e ≤ r ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y') r := by
   obtain ⟨U, g', u, hetale, hgu, -, V, W, hcompl, hVfin, hWu⟩ :=
     exists_elementaryEtale_isCompl_isEmpty_fiber_of_finite_fiber g
       (finite_preimage_singleton_of_locallyQuasiFinite g y)
-  have _hetale : Etale g' := hetale
-  have _hVfin : IsFinite (V.ι ≫ pullback.snd g g') := hVfin
+  have _hetale : AlgebraicGeometry.Etale g' := hetale
+  have _hVfin : AlgebraicGeometry.IsFinite (V.ι ≫ pullback.snd g g') := hVfin
   -- over `u` the finite piece is the whole fibre, so the rank there is `e`
   have := isIso_pullbackSnd_ι_of_isCompl g g' hcompl u hWu
   have hranku : (V.ι ≫ pullback.snd g g').finrank u = e :=
@@ -300,7 +302,7 @@ theorem exists_opens_mem_forall_le_rank_fiberToSpecResidueField
             (by rwa [hgu])))
   refine ⟨⟨g'.base '' {u' : U | (V.ι ≫ pullback.snd g g').finrank u' =
       (V.ι ≫ pullback.snd g g').finrank u},
-    g'.isOpenMap _ ((Scheme.Hom.isLocallyConstant_finrank _).isOpen_fiber _)⟩, ⟨u, rfl, hgu⟩, ?_⟩
+    g'.isOpenMap _ ((AlgebraicGeometry.Scheme.Hom.isLocallyConstant_finrank _).isOpen_fiber _)⟩, ⟨u, rfl, hgu⟩, ?_⟩
   -- over any other point of the open the fibre contains a piece of that rank
   rintro y' ⟨u', hu' : (V.ι ≫ pullback.snd g g').finrank u' = _, rfl⟩
   obtain ⟨r, hr⟩ := exists_isFiniteLocallyFreeOfRank_fiberToSpecResidueField g (g'.base u')
@@ -313,8 +315,8 @@ This is `AlgebraicGeometry.exists_opens_mem_forall_le_rank_fiberToSpecResidueFie
 openness of a set: the degree at a point of the locus is at least `d`, and the neighbourhood the
 semicontinuity statement produces at that point lies in the locus. -/
 theorem isOpen_setOf_exists_le_rank_fiberToSpecResidueField
-    [Flat g] [LocallyOfFinitePresentation g] [IsSeparated g] [LocallyQuasiFinite g]
-    [QuasiCompact g] (d : ℕ) :
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.LocallyQuasiFinite g]
+    [AlgebraicGeometry.QuasiCompact g] (d : ℕ) :
     IsOpen {y : Y | ∃ r : ℕ, d ≤ r ∧
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (g.fiberToSpecResidueField y) r} := by
   rw [isOpen_iff_forall_mem_open]
@@ -331,8 +333,8 @@ Both inequalities come from `AlgebraicGeometry.boundsFiberDegrees_iff_field_base
 degree of the fibre bounds the degrees of all field-valued base changes, of which `p` itself is
 one up to an isomorphism of the source, and conversely the degree of `p` bounds itself after any
 base change and hence bounds the degree of the fibre. -/
-private theorem rank_eq_rank_fiberToSpecResidueField {k : Type u} [Field k] {V : Scheme.{u}}
-    (p : V ⟶ Spec (.of k)) [IsFinite p] {a b : ℕ}
+private theorem rank_eq_rank_fiberToSpecResidueField {k : Type u} [Field k] {V : AlgebraicGeometry.Scheme.{u}}
+    (p : V ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite p] {a b : ℕ}
     (ha : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p a)
     (hb : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       (p.fiberToSpecResidueField (IsLocalRing.closedPoint k)) b) : a = b := by
@@ -341,16 +343,16 @@ private theorem rank_eq_rank_fiberToSpecResidueField {k : Type u} [Field k] {V :
     refine ⟨b, le_rfl, ?_⟩
     rwa [Subsingleton.elim z (IsLocalRing.closedPoint k)]
   obtain ⟨r', hr'b, hr'⟩ := (boundsFiberDegrees_iff_field_baseChange p (b : ℤ)).mp hBb
-    k (𝟙 (Spec (.of k)))
-  have hsnd : IsIso (pullback.snd (𝟙 (Spec (.of k))) p) :=
-    (IsPullback.of_hasPullback (𝟙 (Spec (.of k))) p).isIso_snd_of_isIso
-  have hfe : pullback.fst (𝟙 (Spec (.of k))) p = pullback.snd (𝟙 (Spec (.of k))) p ≫ p := by
+    k (𝟙 (AlgebraicGeometry.Spec (.of k)))
+  have hsnd : IsIso (pullback.snd (𝟙 (AlgebraicGeometry.Spec (.of k))) p) :=
+    (IsPullback.of_hasPullback (𝟙 (AlgebraicGeometry.Spec (.of k))) p).isIso_snd_of_isIso
+  have hfe : pullback.fst (𝟙 (AlgebraicGeometry.Spec (.of k))) p = pullback.snd (𝟙 (AlgebraicGeometry.Spec (.of k))) p ≫ p := by
     rw [← pullback.condition, Category.comp_id]
   have hap : Stacks.Morphisms.IsFiniteLocallyFreeOfRank p r' := by
     rw [hfe] at hr'
     exact (MorphismProperty.cancel_left_of_respectsIso
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r')
-      (pullback.snd (𝟙 (Spec (.of k))) p) p).mp hr'
+      (pullback.snd (𝟙 (AlgebraicGeometry.Spec (.of k))) p) p).mp hr'
   have h1 : a = r' := rank_eq_of_isFiniteLocallyFreeOfRank p ha hap
   have hBa : BoundsFiberDegrees p (a : ℤ) := by
     refine (boundsFiberDegrees_iff_field_baseChange p (a : ℤ)).mpr fun k' _ c => ⟨a, le_rfl, ?_⟩
@@ -364,9 +366,9 @@ private theorem rank_eq_rank_fiberToSpecResidueField {k : Type u} [Field k] {V :
 /-- The base change of a quasi-compact locally quasi-finite morphism to the spectrum of a field
 is a finite morphism. -/
 theorem isFinite_pullback_fst_of_locallyQuasiFinite
-    [LocallyQuasiFinite g] [QuasiCompact g] {k : Type u} [Field k] (c : Spec (.of k) ⟶ Y) :
-    IsFinite (pullback.fst c g) :=
-  IsFinite.of_locallyQuasiFinite _
+    [AlgebraicGeometry.LocallyQuasiFinite g] [AlgebraicGeometry.QuasiCompact g] {k : Type u} [Field k] (c : AlgebraicGeometry.Spec (.of k) ⟶ Y) :
+    AlgebraicGeometry.IsFinite (pullback.fst c g) :=
+  AlgebraicGeometry.IsFinite.of_locallyQuasiFinite _
 
 /-- **The degree of a field-valued base change is the degree of the fibre over its image
 point.**
@@ -375,12 +377,12 @@ The base change of `g` along `c : Spec k ⟶ Y` is a finite scheme over `k`, and
 the unique point of `Spec k` is a base change of the fibre of `g` over the image of that point;
 since the degree of a finite scheme over a field is unique, the two degrees agree. -/
 theorem isFiniteLocallyFreeOfRank_pullback_fst_iff
-    [LocallyQuasiFinite g] [QuasiCompact g] {k : Type u} [Field k] (c : Spec (.of k) ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite g] [AlgebraicGeometry.QuasiCompact g] {k : Type u} [Field k] (c : AlgebraicGeometry.Spec (.of k) ⟶ Y)
     (r : ℕ) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst c g) r ↔
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
         (g.fiberToSpecResidueField (c.base (IsLocalRing.closedPoint k))) r := by
-  have hfin : IsFinite (pullback.fst c g) := isFinite_pullback_fst_of_locallyQuasiFinite g c
+  have hfin : AlgebraicGeometry.IsFinite (pullback.fst c g) := isFinite_pullback_fst_of_locallyQuasiFinite g c
   obtain ⟨r₀, hr₀⟩ := exists_isFiniteLocallyFreeOfRank_fiberToSpecResidueField g
     (c.base (IsLocalRing.closedPoint k))
   have hfibre : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -410,12 +412,12 @@ record that the disjunct `¬ IsFinite (pullback.fst c g)` is never the one that 
 `QuasiCompact g` every field-valued base change is finite — so it is carried only to keep the
 statement comparable with the tag. -/
 theorem exists_antitone_opens_iff_fibreDegree_ge_of_quasiCompact
-    [Flat g] [LocallyOfFinitePresentation g] [IsSeparated g] [LocallyQuasiFinite g]
-    [QuasiCompact g] :
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.LocallyQuasiFinite g]
+    [AlgebraicGeometry.QuasiCompact g] :
     ∃ V : ℕ → Y.Opens, V 0 = ⊤ ∧ Antitone V ∧
-      ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : Spec (.of k) ⟶ Y),
+      ∀ (d : ℕ) (k : Type u) (_ : Field k) (c : AlgebraicGeometry.Spec (.of k) ⟶ Y),
         c.base (IsLocalRing.closedPoint k) ∈ V d ↔
-          (¬ IsFinite (pullback.fst c g) ∨
+          (¬ AlgebraicGeometry.IsFinite (pullback.fst c g) ∨
             ∃ r : ℕ, d ≤ r ∧
               Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst c g) r) := by
   refine ⟨fun d => ⟨{y : Y | ∃ r : ℕ, d ≤ r ∧
@@ -436,3 +438,4 @@ theorem exists_antitone_opens_iff_fibreDegree_ge_of_quasiCompact
 end AlgebraicGeometry
 
 end
+end Stacks

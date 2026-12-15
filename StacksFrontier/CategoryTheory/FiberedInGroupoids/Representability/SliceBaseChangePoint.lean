@@ -71,9 +71,10 @@ sections.
 * [Stacks Project, Tag 045B](https://stacks.math.columbia.edu/tag/045B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
+open _root_.CategoryTheory Opposite CategoryTheory.Limits CategoryTheory.OverShriek
 
 namespace CategoryTheory
 
@@ -185,3 +186,4 @@ end PresheafOfCategories
 end CategoryTheory
 
 end
+end Stacks

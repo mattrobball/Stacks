@@ -139,23 +139,23 @@ variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClas
 `𝒪_{Proj 𝒮}(d) ⟶ 𝒪_{Proj 𝒮}(k + d)` of twisting sheaves, for an arbitrary integer degree `d`.
 Multiplication by `a` raises the degree of a homogeneous element by `k`, so it is a
 degree-preserving map of the graded modules `S(d) ⟶ S(k + d)`. -/
-def twistMulLeftInt {k : ℕ} (a : 𝒮 k) (d : ℤ) :
-    twistingSheaf 𝒮 d ⟶ twistingSheaf 𝒮 ((k : ℤ) + d) :=
+def _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt {k : ℕ} (a : 𝒮 k) (d : ℤ) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d ⟶ Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((k : ℤ) + d) :=
   Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap 𝒮
-    (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 ((k : ℤ) + d))
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((k : ℤ) + d))
     (LinearMap.mulLeft S (a : S)) <| by
       intro j x hx
-      have h := mul_mem_integerGrading 𝒮 a.property (j := j + d) hx
+      have h := Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.mul_mem_integerGrading 𝒮 a.property (j := j + d) hx
       have he : (k : ℤ) + (j + d) = j + ((k : ℤ) + d) := by ring
       rw [he] at h
       exact h
 
 /-- Multiplication by `a` acts on a section of `𝒪(d)` fibrewise, as the localization of
 multiplication by `a` at each homogeneous prime. -/
-theorem twistMulLeftInt_apply {k : ℕ} (a : 𝒮 k) (d : ℤ)
-    (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ) (s : (twistingSheaf 𝒮 d).val.obj U)
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt_apply {k : ℕ} (a : 𝒮 k) (d : ℤ)
+    (U : (Opens (ProjectiveSpectrum.top 𝒮))ᵒᵖ) (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj U)
     (x : U.unop) :
-    ((twistMulLeftInt 𝒮 a d).val.app U s).val x =
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d).val.app U s).val x =
       LocalizedModule.map x.val.asHomogeneousIdeal.toIdeal.primeCompl
         (LinearMap.mulLeft S (a : S)) (s.val x) :=
   rfl
@@ -163,24 +163,24 @@ theorem twistMulLeftInt_apply {k : ℕ} (a : 𝒮 k) (d : ℤ)
 /-- At a nonnegative source degree, multiplication by `a` in integer degrees is the map
 `AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeft` already attached to natural-number
 degrees. -/
-theorem twistMulLeftInt_natCast {k : ℕ} (a : 𝒮 k) (m : ℕ) :
-    twistMulLeftInt 𝒮 a (m : ℤ) = twistMulLeft 𝒮 a m :=
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt_natCast {k : ℕ} (a : 𝒮 k) (m : ℕ) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a (m : ℤ) = Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeft 𝒮 a m :=
   rfl
 
 /-- On a standard open `D₊(f)` of positive degree, multiplication by `a` is multiplication by
 `a` in the localization `S_f`, read through the identification of the sections of `𝒪(d)` over
 `D₊(f)` with the degree-zero part of `S(d)_f`. -/
-theorem twistMulLeftInt_standardOpen {k : ℕ} (a : 𝒮 k) (d : ℤ) {f : S} {e : ℕ} (hf : f ∈ 𝒮 e)
-    (he : 0 < e) (s : (twistingSheaf 𝒮 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
-    ((associatedModuleSheafStandardOpenEquiv 𝒮 (twistGrading (S := S) 𝒮 ((k : ℤ) + d)) hf he
-          ((twistMulLeftInt 𝒮 a d).val.app _ s) :
-        GradedModuleDegreeZeroLocalization 𝒮 (twistGrading (S := S) 𝒮 ((k : ℤ) + d)) f) :
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt_standardOpen {k : ℕ} (a : 𝒮 k) (d : ℤ) {f : S} {e : ℕ} (hf : f ∈ 𝒮 e)
+    (he : 0 < e) (s : (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf 𝒮 d).val.obj (op (ProjectiveSpectrum.basicOpen 𝒮 f))) :
+    ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((k : ℤ) + d)) hf he
+          ((Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistMulLeftInt 𝒮 a d).val.app _ s) :
+        Stacks.GradedModuleDegreeZeroLocalization 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((k : ℤ) + d)) f) :
           LocalizedModule.Away (R := S) f S) =
       LocalizedModule.map (Submonoid.powers f) (LinearMap.mulLeft S (a : S))
-        (associatedModuleSheafStandardOpenEquiv 𝒮 (twistGrading (S := S) 𝒮 d) hf he s :
-          GradedModuleDegreeZeroLocalization 𝒮 (twistGrading (S := S) 𝒮 d) f) :=
+        (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) hf he s :
+          Stacks.GradedModuleDegreeZeroLocalization 𝒮 (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) f) :=
   Stacks.AlgebraicGeometry.ProjSheafFunctoriality.associatedModuleSheafMap_standardOpen 𝒮
-    (twistGrading (S := S) 𝒮 d) (twistGrading (S := S) 𝒮 ((k : ℤ) + d))
+    (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 d) (Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((k : ℤ) + d))
     (LinearMap.mulLeft S (a : S)) _ hf he s
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
@@ -223,14 +223,14 @@ private theorem mk_mul_mk_one_self {A : Type u} [CommRing A] {P : Submonoid A} (
 modules on `X = Proj R[T₀, …, Tₙ]` given by multiplication by `Tⱼ`, which is homogeneous of
 degree one. -/
 def contraction (j : Fin (n + 1)) :
-    twistingSheaf (polyGrading R n) (-1) ⟶ twistingSheaf (polyGrading R n) 0 :=
-  twistMulLeftInt (polyGrading R n)
+    ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (-1) ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 0 :=
+  ProjectiveSpectrum.Proj.twistMulLeftInt (polyGrading R n)
     (⟨MvPolynomial.X j, X_mem_one R n j⟩ : polyGrading R n 1) (-1)
 
 /-- Contraction with `Tᵢ` multiplies the value of a section at each point by `Tᵢ`. -/
 theorem contraction_apply (i : Fin (n + 1))
     (W : Opens (ProjectiveSpectrum.top (polyGrading R n)))
-    (s : moduleSections (polyGrading R n) (twistGrading (polyGrading R n) (-1)) W) (x : W) :
+    (s : ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) W) (x : W) :
     ((contraction R n i).val.app (op W) s).val x =
       Localization.mk (MvPolynomial.X i : MvPolynomial (Fin (n + 1)) R) 1 * s.val x := by
   have h : ((contraction R n i).val.app (op W) s).val x =
@@ -242,7 +242,7 @@ theorem contraction_apply (i : Fin (n + 1))
 /-- The constant family of `n + 1` copies of `𝒪_X(-1)`, indexed by the coordinates of
 `X = Proj R[T₀, …, Tₙ]`. Its direct sum is the source of the Euler contraction. -/
 def twistMinusOneFamily : Fin (n + 1) → SheafOfModules.{u} (projRingSheaf (polyGrading R n)) :=
-  fun _ => twistingSheaf (polyGrading R n) (-1)
+  fun _ => ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (-1)
 
 /-- Applying a composite of morphisms of sheaves of modules to a section is applying the two
 morphisms in turn. -/
@@ -255,7 +255,7 @@ private theorem comp_val_app
 /-- **The Euler contraction** `𝒪_X(-1)^{⊕ (n+1)} ⟶ 𝒪_X` on `X = Proj R[T₀, …, Tₙ]`: the row
 vector `(T₀, …, Tₙ)`, whose `j`-th component is contraction with the coordinate `Tⱼ`. -/
 def eulerContraction :
-    (⨁ twistMinusOneFamily R n) ⟶ twistingSheaf (polyGrading R n) 0 :=
+    (⨁ twistMinusOneFamily R n) ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 0 :=
   biproduct.desc fun j => contraction R n j
 
 /-- The `j`-th component of the Euler contraction is contraction with the coordinate `Tⱼ`. -/
@@ -270,7 +270,7 @@ because its numerator has degree one less than its denominator. -/
 def invCoordSection (i : Fin (n + 1))
     {W : Opens (ProjectiveSpectrum.top (polyGrading R n))}
     (hW : W ≤ ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i)) :
-    moduleSections (polyGrading R n) (twistGrading (polyGrading R n) (-1)) W :=
+    ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) W :=
   ⟨fun x => LocalizedModule.mk 1 ⟨MvPolynomial.X i, hW x.property⟩,
     fun x => ⟨W, x.property, 𝟙 _, 1, 1, MvPolynomial.X i,
       mem_integerGrading_natCast (polyGrading R n)
@@ -280,7 +280,7 @@ def invCoordSection (i : Fin (n + 1))
 /-- The unit section of `𝒪_X` over an open of `Proj R[T₀, …, Tₙ]`, with value `1` in every
 local ring. -/
 def unitSection (W : Opens (ProjectiveSpectrum.top (polyGrading R n))) :
-    moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 0) W :=
+    ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 0) W :=
   ⟨fun _ => LocalizedModule.mk 1 1,
     fun x => ⟨W, x.property, 𝟙 _, 0, 1, 1,
       mem_integerGrading_natCast (polyGrading R n)
@@ -309,8 +309,8 @@ theorem contraction_app_invCoordSection (i : Fin (n + 1))
 private def divFun (i : Fin (n + 1))
     {W : Opens (ProjectiveSpectrum.top (polyGrading R n))}
     (hW : W ≤ ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i))
-    (s : moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 0) W) (x : W) :
-    ModuleFiber (M := MvPolynomial (Fin (n + 1)) R) (polyGrading R n) x.val :=
+    (s : ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 0) W) (x : W) :
+    ProjectiveSpectrum.Proj.ModuleFiber (M := MvPolynomial (Fin (n + 1)) R) (polyGrading R n) x.val :=
   Localization.mk 1 ⟨MvPolynomial.X i, hW x.property⟩ * s.val x
 
 /-- Dividing a section of `𝒪_X` by `Tᵢ` gives a section of `𝒪_X(-1)`: a local fraction `m / v`
@@ -319,9 +319,9 @@ degree one less than its denominator. -/
 private theorem divFun_mem (i : Fin (n + 1))
     {W : Opens (ProjectiveSpectrum.top (polyGrading R n))}
     (hW : W ≤ ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i))
-    (s : moduleSections (polyGrading R n) (twistGrading (polyGrading R n) 0) W) :
+    (s : ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) 0) W) :
     divFun R n i hW s ∈
-      moduleSections (polyGrading R n) (twistGrading (polyGrading R n) (-1)) W := by
+      ProjectiveSpectrum.Proj.moduleSections (polyGrading R n) (ProjectiveSpectrum.Proj.twistGrading (polyGrading R n) (-1)) W := by
   intro x
   obtain ⟨V, hxV, ιV, k, m, v, hm, hv, hnin, heq⟩ := s.property x
   refine ⟨V, hxV, ιV, 1 + k, m, MvPolynomial.X i * v, ?_,
@@ -329,7 +329,7 @@ private theorem divFun_mem (i : Fin (n + 1))
     fun y => y.val.asHomogeneousIdeal.toIdeal.primeCompl.mul_mem (hW (ιV y).property) (hnin y),
     fun y => ?_⟩
   · have he : (((1 + k : ℕ) : ℤ) + (-1)) = ((k : ℤ) + 0) := by push_cast; ring
-    change m ∈ integerGrading (polyGrading R n) (((1 + k : ℕ) : ℤ) + (-1))
+    change m ∈ ProjectiveSpectrum.Proj.integerGrading (polyGrading R n) (((1 + k : ℕ) : ℤ) + (-1))
     rw [he]
     exact hm
   · have hy : s.val (ιV y) = Localization.mk m ⟨v, hnin y⟩ := heq y
@@ -362,13 +362,13 @@ def eulerSection (i : Fin (n + 1))
 contraction with `Tᵢ`. -/
 theorem eulerContraction_app_biproduct_ι (i : Fin (n + 1))
     (W : Opens (ProjectiveSpectrum.top (polyGrading R n)))
-    (r : (twistingSheaf (polyGrading R n) (-1)).val.obj (op W)) :
+    (r : (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) (-1)).val.obj (op W)) :
     (eulerContraction R n).val.app (op W)
         ((biproduct.ι (twistMinusOneFamily R n) i).val.app (op W) r) =
       (contraction R n i).val.app (op W) r :=
   (comp_val_app R n (biproduct.ι (twistMinusOneFamily R n) i) (eulerContraction R n)
       (op W) r).symm.trans
-    (congrArg (fun φ : twistMinusOneFamily R n i ⟶ twistingSheaf (polyGrading R n) 0 =>
+    (congrArg (fun φ : twistMinusOneFamily R n i ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 0 =>
         φ.val.app (op W) r) (biproduct_ι_comp_eulerContraction R n i))
 
 /-- **The Euler contraction is split on each standard chart.** It carries the local splitting
@@ -402,7 +402,7 @@ theorem epi_eulerContraction : Epi (eulerContraction R n) := by
     inf_le_left, ⟨hxU, hxi⟩, ?_⟩
   obtain ⟨r, hr⟩ := surjective_contraction_app R n i (W := U ⊓
       ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i)) inf_le_right
-    ((twistingSheaf (polyGrading R n) 0).val.map (homOfLE inf_le_left).op t)
+    ((ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) 0).val.map (homOfLE inf_le_left).op t)
   exact ⟨(biproduct.ι (twistMinusOneFamily R n) i).val.app
       (op (U ⊓ ProjectiveSpectrum.basicOpen (polyGrading R n) (MvPolynomial.X i))) r,
     (eulerContraction_app_biproduct_ι R n i

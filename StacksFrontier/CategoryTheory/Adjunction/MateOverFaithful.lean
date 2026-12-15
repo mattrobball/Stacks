@@ -25,9 +25,11 @@ modules can then be checked on underlying sheaves of sets.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -144,3 +146,4 @@ theorem map_mateEquiv_symm_natTrans_app (ag : gu ⊣ gs) (ag' : gu' ⊣ gs') (a 
 end OverFaithful
 
 end CategoryTheory.Adjunction
+end Stacks

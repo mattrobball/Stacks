@@ -53,13 +53,15 @@ is at least two by definition (Stacks 0E75), so the loci of `g < 2` are empty.
 * [Stacks Project, Tag 0E6V](https://stacks.math.columbia.edu/tag/0E6V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -131,7 +133,7 @@ together with parts (1) and (2)", sga "7 I 5.1" "(2), special case"]
 theorem moduliStableCurves_decomposition_moduliStableCurvesOfGenus :
     (∀ G : CurveFamily B hZ, IsStableCurveFamily B hZ G →
       (∀ g : ℕ, IsClopen (CurveFamily.fibreGenusLocus B hZ G g)) ∧
-        Pairwise (Function.onFun Disjoint
+        _root_.Pairwise (Function.onFun Disjoint
           fun g : {g : ℕ // 2 ≤ g} => CurveFamily.fibreGenusLocus B hZ G g) ∧
         ⋃ g : {g : ℕ // 2 ≤ g}, CurveFamily.fibreGenusLocus B hZ G g = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
@@ -146,8 +148,8 @@ theorem moduliStableCurves_decomposition_moduliStableCurvesOfGenus :
           z ⋙ ObjectProperty.ι (IsStableCurveFamilyOfFibreGenus B hZ g) = y) ↔
         IsStableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))) ∧
           CurveFamily.HasGenus B hZ (y.obj (Over.mk (𝟙 U.left))) g)) ∧
-    ∀ {g : ℕ} (_hg : 2 ≤ g) {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-      (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1),
+    ∀ {g : ℕ} (_hg : 2 ≤ g) {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+      (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1),
       (∀ (U : BigFppfOver B integerBase hZ)
         (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
         y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
@@ -155,30 +157,30 @@ theorem moduliStableCurves_decomposition_moduliStableCurvesOfGenus :
         ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
             ObjectProperty.FullSubcategory (IsStableCurveFamilyOfFibreGenus B hZ g),
             z ⋙ ObjectProperty.ι (IsStableCurveFamilyOfFibreGenus B hZ g) = y) ↔
-          letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-          haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+          letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+          haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
           Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-            IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
+            IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
             (∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C) ∧
             ∀ C : X.left.IdealSheafData, ¬ IsRationalBridge k X.left C)) ∧
-      ((letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-        haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+      ((letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+        haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
         Stacks.Curves.HasAtWorstNodalSingularities k X.left ∧ topologicalKrullDim X.left = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g ∧
           (∀ C : X.left.IdealSheafData, ¬ IsRationalTail k X.left C) ∧
           ∀ C : X.left.IdealSheafData, ¬ IsRationalBridge k X.left C) ↔
-        letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-        haveI : IsProper (X.left ↘ Spec (.of k)) := inferInstanceAs (IsProper X.hom)
+        letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩
+        haveI : AlgebraicGeometry.IsProper (X.left ↘ AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (AlgebraicGeometry.IsProper X.hom)
         ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X.left)
           (hdim1 : topologicalKrullDim X.left = 1)
-          (hH0 : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ Spec (.of k)).appTop)),
+          (hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (X.left ↘ AlgebraicGeometry.Spec (.of k)).appTop)),
           genus X.hom = g ∧
             haveI := hH0
-            haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ Spec (.of k))
+            haveI := connectedSpace_of_isIso_globalSections k (X.left ↘ AlgebraicGeometry.Spec (.of k))
             letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities k X.left
               hdim1 hnodal
             Scheme.Modules.IsAmple X.left
-              (Stacks.Duality.dualizingSheafOverField (X.left ↘ Spec (.of k)))) := by
+              (Stacks.Duality.dualizingSheafOverField (X.left ↘ AlgebraicGeometry.Spec (.of k)))) := by
   refine ⟨fun G hG => ?_, factors_moduliStableCurvesOfGenus_iff_isStableCurveFamily_and_hasGenus,
     fun hg _ _ hk X _ hdim => factors_moduliStableCurvesOfGenus_over_field_iff hg hk X hdim⟩
   have hkG := CurveFamily.bijective_algebraMap_fibre_of_hasUniversallyBijectiveGlobalFunctions
@@ -195,3 +197,4 @@ theorem moduliStableCurves_decomposition_moduliStableCurvesOfGenus :
 end AlgebraicGeometry
 
 end
+end Stacks

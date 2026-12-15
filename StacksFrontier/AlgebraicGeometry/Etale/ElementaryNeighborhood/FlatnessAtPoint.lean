@@ -44,13 +44,15 @@ isomorphism.
 * [Stacks Project, Tag 05KT](https://stacks.math.columbia.edu/tag/05KT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.ElementaryEtaleFlatness
+open scoped _root_.AlgebraicGeometry
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
@@ -75,7 +77,7 @@ theorem exists_elementaryEtaleNeighborhood_open_flat
     (hF : AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     ∃ (U : AlgebraicGeometry.EtaleNeighborhood S (f x)) (_ : U.IsElementary),
       let g := U.scheme.fromSpecStalk U.point ≫ U.toBase
-      let P : Scheme.{u} := pullback f g
+      let P : Scheme.{u} := Limits.pullback f g
       ∃ (z : P) (_ : pullback.fst f g z = x)
       (_ : ∀ z' : P, pullback.fst f g z' = x → z' = z) (V : P.Opens),
       z ∈ V ∧
@@ -87,7 +89,7 @@ theorem exists_elementaryEtaleNeighborhood_open_flat
     obtain ⟨U, hU, V, v, hfiber, hflat⟩ :=
       AlgebraicGeometry.existsElementaryEtaleNeighborhoodFlatOver f F x hF
     refine ⟨U, hU, V.ι v, ?_, ?_, V, v.property, hflat⟩
-    · have hmem : (V.ι v : ↥(pullback f
+    · have hmem : (V.ι v : ↥(Limits.pullback f
           (U.scheme.fromSpecStalk U.point ≫ U.toBase))) ∈
             pullback.fst f (U.scheme.fromSpecStalk U.point ≫ U.toBase) ⁻¹' {x} := by
         rw [hfiber]
@@ -103,3 +105,4 @@ theorem exists_elementaryEtaleNeighborhood_open_flat
 end AlgebraicGeometry.ElementaryEtaleFlatness
 
 end
+end Stacks

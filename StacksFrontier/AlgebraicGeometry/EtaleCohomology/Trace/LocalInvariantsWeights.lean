@@ -30,7 +30,7 @@ consumed in the degeneration step of Laumon's theorem.
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open scoped Pointwise
 
 universe u
@@ -54,22 +54,22 @@ roots, read along `ι'`, of the characteristic polynomial of the geometric Frobe
 restricted to the `E`-subspace of invariants of the inertia group `τ(I_y)` have absolute values
 `#κ(y) ^ (w' / 2)` with integers `w' ≤ w`. -/
 public def CurveLocalInvariantsWeightInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B V.obj V.property)
+    [∀ n : ℕ, HasWeakSheafify (topology B V.obj V.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Fintype k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (_j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (_j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_hcard : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
@@ -109,25 +109,25 @@ public def CurveLocalInvariantsWeightInput : Prop :=
     -- the representation
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
     (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-    (τ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin m) E)
     (_ : Continuous (restrictScalarsRep b τ)) (ι' : E →+* ℂ) (w : ℤ),
     (∀ (z : closedPoints V.obj) (c : ℂ),
-        ((τ (geometricFrobeniusFamily f ((algebraicClosureGeometricPoint
+        ((τ (geometricFrobeniusFamily f ((AlgebraicGeometry.algebraicClosureGeometricPoint
           (V.obj.residueField (genericPoint V.obj)) Ω).map
             (V.obj.fromSpecResidueField (genericPoint V.obj))) z)).val.charpoly.map ι').IsRoot c →
         ‖c‖ = ((p ^ n : ℕ) : ℝ) ^ (((residueDegree f z.val : ℤ) * w : ℝ) / 2)) →
     letI := IsIntegralClosure.MulSemiringAction A (V.obj.residueField (genericPoint V.obj)) L
       (integralClosure A L)
     IsCharpolyNormMixedOfWeightLE (Nat.card (IsLocalRing.ResidueField A)) ι' w
-      ((Matrix.toLin' ((τ ((galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) : GL (Fin m) E) :
+      ((Matrix.toLin' ((τ ((AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) : GL (Fin m) E) :
           Matrix (Fin m) (Fin m) E)).restrict
         (toLin'_mem_invariants_of_mem_normalizer τ
           (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P)
           (map_inv_mem_normalizer_map_inertia A (V.obj.residueField (genericPoint V.obj)) L P
-            (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD)))
+            (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD)))
 
 end Stacks.EtaleCohomology
 

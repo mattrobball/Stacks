@@ -185,7 +185,7 @@ theorem idealPow_le_top (n : ℕ) : idealPow I n ≤ ⊤ := le_top
 Its cokernel is the degree-`n` piece `ℐ^n/ℐ^{n+1}` of the associated graded algebra. -/
 noncomputable def idealPowSuccHom (n : ℕ) :
     (idealPow I (n + 1)).toSheafOfModules ⟶ (idealPow I n).toSheafOfModules :=
-  SheafOfModules.Submodule.homOfLE (idealPow_succ_le I n)
+  Root.SheafOfModules.Submodule.homOfLE (idealPow_succ_le I n)
 
 end Stacks.IdealPowerSheaf
 
@@ -193,7 +193,7 @@ namespace AlgebraicGeometry.Space
 
 open Stacks.IdealPowerSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The homogeneous pieces of the conormal algebra of a closed subspace.**  The degree-`n`
 piece `𝒞_{Z/X, n}` of the conormal algebra of a closed subspace `Z` of an algebraic space `X`
@@ -202,46 +202,46 @@ sheaf `𝓘_Z ⊆ 𝒪_X` of Stacks 03MB. -/
 @[stacks 09RN
   "the homogeneous pieces, as inverse images of the ideal powers, for a closed subspace",
   ega "IV 16.1.2" "I^n/I^{n+1} pieces"]
-noncomputable def conormalAlgebraPiece (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    Modules.{u, u} B S hS Z.val.toFunctor Z.property.1 :=
-  (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-    (idealPow (definingIdealSheaf B S hS X Z) n).toSheafOfModules
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Z.val.toFunctor Z.property.1 :=
+  (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+    (idealPow (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) n).toSheafOfModules
 
 /-- The degree-`n` piece of the conormal algebra is the inverse image of the `n`-th power of the
 defining ideal sheaf.  This is the defining equation, stated so that consumers may rewrite with
 it rather than unfold the definition. -/
-theorem conormalAlgebraPiece_eq (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    conormalAlgebraPiece B S hS X Z n =
-      (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (idealPow (definingIdealSheaf B S hS X Z) n).toSheafOfModules :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece_eq (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z n =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (idealPow (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) n).toSheafOfModules :=
   rfl
 
 /-- **The degree-one piece of the conormal algebra is the conormal module.**  This is the
 compatibility `𝒞_{Z/X, 1} = 𝒞_{Z/X}` of the source: the first power of the defining ideal
 sheaf is the ideal sheaf itself, so the two inverse images agree on the nose. -/
-theorem conormalAlgebraPiece_one (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) :
-    conormalAlgebraPiece B S hS X Z 1 = conormalModule B S hS X Z :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece_one (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z 1 = Stacks.AlgebraicGeometry.Space.conormalModule B S hS X Z :=
   rfl
 
 /-- The degree-zero piece of the conormal algebra is the inverse image of the whole structure
 sheaf of `X`, which is the structure sheaf of `Z`. -/
-theorem conormalAlgebraPiece_zero (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) :
-    conormalAlgebraPiece B S hS X Z 0 =
-      (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
-        (⊤ : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule).toSheafOfModules :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece_zero (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z 0 =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).obj
+        (⊤ : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule).toSheafOfModules :=
   rfl
 
 /-- The pieces of the conormal algebra decrease along the inclusions of the ideal powers: the
 inverse image of the inclusion `𝓘^{n+1} ⟶ 𝓘^n`. -/
-noncomputable def conormalAlgebraPieceSuccHom (X : AlgebraicSpaces B S hS)
-    (Z : ClosedSubspaces B S hS X.obj) (n : ℕ) :
-    conormalAlgebraPiece B S hS X Z (n + 1) ⟶ conormalAlgebraPiece B S hS X Z n :=
-  (modulePullback B S hS (subspaceInclusion B S hS X Z)).map
-    (idealPowSuccHom (definingIdealSheaf B S hS X Z) n)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.conormalAlgebraPieceSuccHom (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj) (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z (n + 1) ⟶ Stacks.AlgebraicGeometry.Space.conormalAlgebraPiece B S hS X Z n :=
+  (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).map
+    (idealPowSuccHom (Stacks.AlgebraicGeometry.Space.definingIdealSheaf B S hS X Z) n)
 
 end AlgebraicGeometry.Space
 

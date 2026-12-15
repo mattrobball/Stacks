@@ -81,16 +81,16 @@ variable [Finite Λ]
 type**: the scheme is a finite discrete space, every point is a generic point, and near a generic
 point a constructible sheaf is locally constant of finite type. -/
 theorem isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule_of_isFinite {K : Type u}
-    [Field K] {Z : Scheme.{u}} (f : Z ⟶ Spec (.of K)) [IsFinite f] [IsReduced Z]
+    [Field K] {Z : Scheme.{u}} (f : Z ⟶ Spec (.of K)) [IsFinite f] [AlgebraicGeometry.IsReduced Z]
     {F : EtaleModules.{u, 0} Λ Z} (hF : IsConstructibleEtaleModule Λ F) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ Z.smallEtaleTopology F := by
   have : IsNoetherianRing Λ := inferInstance
   have : DiscreteTopology Z := (finite_discreteTopology_of_isFinite f).2
-  let B := BigEtaleSite.containing Z
-  have hZB : B.Contains Z := BigEtaleSite.contains_containing _
+  let B := AlgebraicGeometry.BigEtaleSite.containing Z
+  have hZB : B.Contains Z := AlgebraicGeometry.BigEtaleSite.contains_containing _
   have hc : IsBigSiteConstructibleEtaleModule B (B.obj _ hZB) Λ F :=
     (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hZB _).1 hF
-  have : IsReduced (B.obj _ hZB).obj := inferInstanceAs (IsReduced Z)
+  have : AlgebraicGeometry.IsReduced (B.obj _ hZB).obj := inferInstanceAs (AlgebraicGeometry.IsReduced Z)
   have hgen : ∀ z : Z, z ∈ genericPoints Z := fun z => by
     have h := genericPoints.closure (α := Z)
     rw [closure_discrete] at h

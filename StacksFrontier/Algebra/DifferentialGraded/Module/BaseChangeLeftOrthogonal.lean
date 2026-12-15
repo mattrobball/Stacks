@@ -37,9 +37,10 @@ carries a module orthogonal on the left to the acyclic modules (a K-projective m
 * [Stacks Project, Tag 09LN](https://stacks.math.columbia.edu/tag/09LN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -71,7 +72,7 @@ def tensorHomotopyAdjRestrict (ψ : A.Hom B) :
 
 /-- **Extension of scalars carries a module orthogonal on the left to the acyclic modules to one**,
 on the homotopy categories. -/
-theorem leftOrthogonal_tensorHomotopyFunctor_obj (ψ : A.Hom B) {X : HomotopyCategory A}
+theorem leftOrthogonal_tensorHomotopyFunctor_obj (ψ : A.Hom B) {X : Stacks.DifferentialGradedModule.HomotopyCategory A}
     (hX : (acyclic' A).leftOrthogonal X) :
     (acyclic' B).leftOrthogonal ((tensorHomotopyFunctor (regular ψ)).obj X) := by
   intro Y f hY
@@ -305,3 +306,4 @@ end Composite
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

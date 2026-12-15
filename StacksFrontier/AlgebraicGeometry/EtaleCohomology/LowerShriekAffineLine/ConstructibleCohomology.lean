@@ -122,7 +122,7 @@ def etaleModuleDerivedInverseImageHomologyIso {X Y : Scheme.{u}} (g : X ⟶ Y) (
     (DerivedCategory.homologyFunctor _ n).obj
         ((etaleModuleDerivedInverseImageGeneral.{u, r} Λ g).obj K) ≅
       (etaleModuleInverseImage.{u, r} Λ g).obj ((DerivedCategory.homologyFunctor _ n).obj K) :=
-  ((etaleModuleInverseImage.{u, r} Λ g).mapDerivedCategoryHomologyIso n).app K
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, r} Λ g) n)).app K
 
 /-- **Inverse image preserves `D_c`** (Tag 095G applied to every cohomology sheaf). -/
 @[sga "5 I 1.9" "more general"]
@@ -168,7 +168,7 @@ theorem isConstructibleEtaleComplex_inverseImage_comp_iff {X Y Z : Scheme.{u}} (
 /-- **Noetherian induction for constructibility.** Let `S` be a Noetherian scheme and `ℱ` a
 sheaf of `Λ`-modules on `S_étale`. If for every closed immersion `i : T ⟶ S` with `T` nonempty
 there is a nonempty open `U ⊆ T` on which `i⁻¹ ℱ` is constructible, then `ℱ` is constructible. -/
-theorem isConstructibleEtaleModule_of_forall_exists_opens {S : Scheme.{u}} [IsNoetherian S]
+theorem isConstructibleEtaleModule_of_forall_exists_opens {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (F : EtaleModules.{u, r} Λ S)
     (h : ∀ (T : Scheme.{u}) (i : T ⟶ S) [IsClosedImmersion i], Nonempty T →
       ∃ U : T.Opens, (U : Set T).Nonempty ∧
@@ -183,7 +183,7 @@ theorem isConstructibleEtaleModule_of_forall_exists_opens {S : Scheme.{u}} [IsNo
   induction C using WellFoundedLT.induction with
   | ind C ih =>
   intro T i _ hC
-  have : IsNoetherian T := isNoetherian_of_isClosedImmersion i
+  have : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_of_isClosedImmersion i
   rcases isEmpty_or_nonempty T with hT | hT
   · refine isConstructibleEtaleModule_of_constructible_immersion_cover Λ _ (I := PEmpty.{1})
       (fun _ ↦ T) (fun e ↦ e.elim) (fun e ↦ e.elim) ?_ (fun e ↦ e.elim)
@@ -219,7 +219,7 @@ theorem isConstructibleEtaleModule_of_forall_exists_opens {S : Scheme.{u}} [IsNo
 /-- **Noetherian induction for `D_c`.** Let `S` be a Noetherian scheme and `K` an object of
 `D(S_étale, Λ)`. If for every closed immersion `i : T ⟶ S` with `T` nonempty there is a
 nonempty open `U ⊆ T` with `(i⁻¹ K)|_U` in `D_c`, then `K` lies in `D_c`. -/
-theorem isConstructibleEtaleComplex_of_forall_exists_opens {S : Scheme.{u}} [IsNoetherian S]
+theorem isConstructibleEtaleComplex_of_forall_exists_opens {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (K : DerivedCategory (EtaleModules.{u, r} Λ S))
     (h : ∀ (T : Scheme.{u}) (i : T ⟶ S) [IsClosedImmersion i], Nonempty T →
       ∃ U : T.Opens, (U : Set T).Nonempty ∧

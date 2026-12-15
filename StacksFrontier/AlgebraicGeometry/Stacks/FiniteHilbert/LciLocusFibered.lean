@@ -73,16 +73,18 @@ state of the coproduct itself.
 * [Stacks Project, Tag 06DC](https://stacks.math.columbia.edu/tag/06DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 𝒴 : StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 𝒴 : CategoryTheory.StackInGroupoids.{w, u, u, u + 1, u + 1} (BigFppfOver B S hS)
     (BigFppfOver.topology B S hS)}
   {F : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory} {d : ℕ}
 
@@ -94,10 +96,10 @@ The witness is clause (1) of **Stacks 06CL**, the field
 `CategoryTheory.Functor.IsStackInGroupoids.isFiberedInGroupoids` of
 `AlgebraicGeometry.Stack.isStackInGroupoids_lciFiniteHilbertCategory_of_flat`. -/
 noncomputable abbrev lciFiniteHilbertFibered
-    (h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids) :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk
+    (h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p)) :
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d)) h
 
 /-- The 1-morphism `ℋ_{d,lci}(𝒳/𝒴) ⟶ 𝒴` of the 2-category of categories fibred in groupoids
@@ -105,10 +107,10 @@ over the big fppf site of `S`: the 1-morphism
 `AlgebraicGeometry.Stack.lciFiniteHilbertToTarget` of based categories, read in that
 2-category. -/
 noncomputable abbrev lciFiniteHilbertToTargetFibered
-    (h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids) :
+    (h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p)) :
     lciFiniteHilbertFibered h ⟶
-      CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids :=
+      CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory 𝒴.isStackInGroupoids.isFiberedInGroupoids :=
   Bicategory.InducedBicategory.mkHom
     (lciFiniteHilbertToTarget (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d))
 
@@ -123,14 +125,14 @@ bundled locus. It is stated to record that the coproduct over all degrees which 
 Stacks 06DC covers `𝒴` with is needed only to make the covering 1-morphism surjective: the
 assembly consumes a single covering stack. -/
 theorem isAlgebraicStack_of_lciFiniteHilbertCover
-    (h : (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
-      (d := d)).p.IsFiberedInGroupoids)
+    (h : (CategoryTheory.Functor.IsFiberedInGroupoids (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
+      (d := d)).p))
     (hlci : IsAlgebraicStack.{u, w} B S hS
       (lciFiniteHilbertCategory (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F)
         (d := d)))
-    (hstack : 𝒴.toBasedCategory.p.IsStack (BigFppfOver.topology B S hS))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒴.toBasedCategory.p (BigFppfOver.topology B S hS)))
     (hdiagonal : IsRepresentableByAlgebraicSpaces B S hS (diagonalBasedFunctor B S hS
-      (CatFiberedInGroupoids.mk 𝒴.toBasedCategory
+      (CategoryTheory.CatFiberedInGroupoids.mk 𝒴.toBasedCategory
         𝒴.isStackInGroupoids.isFiberedInGroupoids)))
     (hq : IsRepresentableByAlgebraicSpaces B S hS (lciFiniteHilbertToTargetFibered h).hom)
     (hqP : HasRelativeProperty.{u, u, u + 1, u} B S hS
@@ -143,3 +145,4 @@ theorem isAlgebraicStack_of_lciFiniteHilbertCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

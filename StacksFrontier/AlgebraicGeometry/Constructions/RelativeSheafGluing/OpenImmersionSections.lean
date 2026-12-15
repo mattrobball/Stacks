@@ -100,7 +100,7 @@ namespace Stacks.AlgebraicGeometry.RelativeSheafGluing
 
 section Sections
 
-open AlgebraicGeometry.Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 variable {X Y Z : Scheme.{u}}
 
@@ -133,7 +133,7 @@ lemma app_presheaf_map_le {M N : X.Modules} (φ : M ⟶ N) {V W : X.Opens} (h : 
     (s : Γ(M, V)) :
     φ.app W (M.presheaf.map (homOfLE h).op s) =
       N.presheaf.map (homOfLE h).op (φ.app V s) :=
-  Hom.app_presheaf_map φ (homOfLE h) s
+  AlgebraicGeometry.Scheme.Modules.Hom.app_presheaf_map φ (homOfLE h) s
 
 /-- Separatedness of an `𝒪`-module, in terms of `Γ`. -/
 lemma eq_of_locally_eq_module (M : X.Modules) {κ : Type*} (U : κ → X.Opens)

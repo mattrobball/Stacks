@@ -29,13 +29,15 @@ pullbacks.
 * [Stacks Project, Tag 021I](https://stacks.math.columbia.edu/tag/021I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X)
 
@@ -82,3 +84,4 @@ def smallEtaleToOverBaseChangeIso :
 end AlgebraicGeometry
 
 end
+end Stacks

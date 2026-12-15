@@ -38,7 +38,7 @@ naturally in the `𝒪_X`-module `ℱ`.  Here `(-)|_{Z'}` is pullback along the 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.RelativeMayerVietoris
 open Stacks.SheafOfModules.SupportedSections
 

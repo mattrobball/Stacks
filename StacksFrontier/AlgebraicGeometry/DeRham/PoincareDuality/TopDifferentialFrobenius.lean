@@ -39,32 +39,34 @@ the de Rham differential is not `𝒪_X`-linear.
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Duality (sheafCohomology singleModule dualizingModule globalRingHom)
 open Stacks.Cohomology.GlobalKunneth (baseRing)
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TopDegreeDifferential
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Dimension
 
-variable {k : Type u} [Field k] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of k))
+variable {k : Type u} [Field k] {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- `Hⁿ(Z, ℱ)` of `Stacks.Duality.sheafCohomology` is the `n`-th right derived functor of global
 sections, read over `k`. -/
 def sheafCohomologyIsoRightDerived (F : Z.Modules) (n : ℕ) :
     sheafCohomology h F n ≅ (ModuleCat.restrictScalars (globalRingHom h)).obj
-      (((SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived n).obj F) :=
+      (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived n).obj F) :=
   (ModuleCat.restrictScalars (globalRingHom h)).mapIso
     ((Stacks.Duality.homologyBaseSectionsSingleIso (X := Z) n).app F ≪≫
       ((Stacks.DerivedIndexing.rightDerivedIso
@@ -74,15 +76,15 @@ def sheafCohomologyIsoRightDerived (F : Z.Modules) (n : ℕ) :
 smooth of relative dimension `d`, Cohen--Macaulay and equidimensional of dimension `d`, with an
 isomorphism `ω_Z ≅ Ω^d_{Z/k}`. The pairing `H⁰(Z, Ω^0) × Hᵈ(Z, Ω^d) ⟶ k` of [Stacks, Tag 0FW4] is
 perfect, so `Hᵈ(Z, Ω^d)` is the dual of `H⁰(Z, Ω^0) = H⁰(Z, 𝒪_Z)`; both are finite dimensional. -/
-theorem finiteDimensional_and_finrank_eq [IsProper h]
+theorem finiteDimensional_and_finrank_eq [AlgebraicGeometry.IsProper h]
     (hCM : AlgebraicGeometry.IsCohenMacaulay Z) (hequi : TopologicalSpace.Equidimensional Z)
-    (d : ℕ) (hd : topologicalKrullDim Z = d) [SmoothOfRelativeDimension d h]
+    (d : ℕ) (hd : topologicalKrullDim Z = d) [AlgebraicGeometry.SmoothOfRelativeDimension d h]
     (e : dualizingModule h ≅ Scheme.Hom.relativeDifferentialForms h d) :
     FiniteDimensional k ((ModuleCat.restrictScalars (globalRingHom h)).obj
-        (((SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived d).obj
+        (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived d).obj
           (Scheme.Hom.relativeDifferentialForms h d))) ∧
       Module.finrank k ((ModuleCat.restrictScalars (globalRingHom h)).obj
-        (((SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived d).obj
+        (((_root_.SheafOfModules.evaluation Z.ringCatSheaf (op ⊤)).rightDerived d).obj
           (Scheme.Hom.relativeDifferentialForms h d))) =
       Module.finrank k ((ModuleCat.restrictScalars (globalRingHom h)).obj
         (ModuleCat.of (baseRing Z.toRingedSpace) (baseRing Z.toRingedSpace))) := by
@@ -114,20 +116,20 @@ quasi-compact and quasi-separated over a field `k` and any `q : Spec k ⟶ Spec 
 sections of `X ×_{k, q} k`, a `k`-vector space through the second projection, have the dimension
 of the global sections of `X`: `Γ(X ×_{k, q} k, 𝒪) = Γ(X, 𝒪_X) ⊗_{k, q} k`
 (`AlgebraicGeometry.bijective_globalSectionsTensorDesc`). -/
-theorem finrank_globalSections_pullback_eq {X : Scheme.{u}} [CompactSpace X]
-    [QuasiSeparatedSpace X] (f : X ⟶ Spec (.of k)) (q : Spec (.of k) ⟶ Spec (.of k)) :
+theorem finrank_globalSections_pullback_eq {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
+    [QuasiSeparatedSpace X] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec (.of k)) :
     Module.finrank k ((ModuleCat.restrictScalars (globalRingHom (pullback.snd f q))).obj
-        (ModuleCat.of (baseRing (pullback f q).toRingedSpace)
-          (baseRing (pullback f q).toRingedSpace))) =
+        (ModuleCat.of (baseRing (Limits.pullback f q).toRingedSpace)
+          (baseRing (Limits.pullback f q).toRingedSpace))) =
       Module.finrank k ((ModuleCat.restrictScalars (globalRingHom f)).obj
         (ModuleCat.of (baseRing X.toRingedSpace) (baseRing X.toRingedSpace))) := by
-  let A := Γ(Spec (.of k), ⊤)
+  let A := Γ(AlgebraicGeometry.Spec (.of k), ⊤)
   let : Algebra k Γ(X, ⊤) := (structureRingMap f).hom.toAlgebra
   let : Algebra k A := (structureRingMap q).hom.toAlgebra
   have hb := bijective_globalSectionsTensorDesc f q rfl rfl
   let T := globalSectionsTensorDesc f q rfl rfl
-  let mA : Module A Γ(pullback f q, ⊤) := Module.compHom _ (pullback.snd f q).appTop.hom
-  let j : A ⊗[k] Γ(X, ⊤) ≃+ Γ(pullback f q, ⊤) :=
+  let mA : Module A Γ(Limits.pullback f q, ⊤) := Module.compHom _ (pullback.snd f q).appTop.hom
+  let j : A ⊗[k] Γ(X, ⊤) ≃+ Γ(Limits.pullback f q, ⊤) :=
     (TensorProduct.comm k A Γ(X, ⊤)).toAddEquiv.trans
       (AddEquiv.ofBijective T.hom.toAddMonoidHom hb)
   have hj : ∀ (a : A) (t : A ⊗[k] Γ(X, ⊤)), j (a • t) = a • j t := by
@@ -138,16 +140,16 @@ theorem finrank_globalSections_pullback_eq {X : Scheme.{u}} [CompactSpace X]
       rw [globalSectionsTensorDesc_tmul, globalSectionsTensorDesc_tmul, map_mul]
       ring
     | add t₁ t₂ h₁ h₂ => rw [smul_add, map_add, map_add, h₁, h₂, smul_add]
-  have h1 : Module.rank A (A ⊗[k] Γ(X, ⊤)) = Module.rank A Γ(pullback f q, ⊤) :=
+  have h1 : Module.rank A (A ⊗[k] Γ(X, ⊤)) = Module.rank A Γ(Limits.pullback f q, ⊤) :=
     rank_eq_of_equiv_equiv id j Function.bijective_id hj
   have h2 : Module.finrank A (A ⊗[k] Γ(X, ⊤)) = Module.finrank k Γ(X, ⊤) :=
     Module.finrank_baseChange
-  let ψ := (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
+  let ψ := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
   have hψ : Function.Bijective ψ :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv)
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv)
   have h3 : Module.rank k ((ModuleCat.restrictScalars (globalRingHom (pullback.snd f q))).obj
-      (ModuleCat.of (baseRing (pullback f q).toRingedSpace)
-        (baseRing (pullback f q).toRingedSpace))) = Module.rank A Γ(pullback f q, ⊤) :=
+      (ModuleCat.of (baseRing (Limits.pullback f q).toRingedSpace)
+        (baseRing (Limits.pullback f q).toRingedSpace))) = Module.rank A Γ(Limits.pullback f q, ⊤) :=
     rank_eq_of_equiv_equiv ψ (AddEquiv.refl _) hψ (fun _ _ => rfl)
   have h4 : Module.rank k ((ModuleCat.restrictScalars (globalRingHom f)).obj
       (ModuleCat.of (baseRing X.toRingedSpace) (baseRing X.toRingedSpace))) =
@@ -158,13 +160,13 @@ theorem finrank_globalSections_pullback_eq {X : Scheme.{u}} [CompactSpace X]
 /-- **Cohomology along an affine morphism, in dimension over `k`** ([Stacks, Tag 089W]): for
 `F : X ⟶ Y` affine over `Y ⟶ Spec k` and `ℳ` quasi-coherent on `X`, the `k`-vector spaces
 `Hⁿ(Y, F_* ℳ)` and `Hⁿ(X, ℳ)` have the same dimension. -/
-theorem rank_rightDerived_pushforward {X Y : Scheme.{u}} (F : X ⟶ Y) [IsAffineHom F]
-    (g : Y ⟶ Spec (.of k)) (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
+theorem rank_rightDerived_pushforward {X Y : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y) [AlgebraicGeometry.IsAffineHom F]
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (M : X.Modules) [M.IsQuasicoherent] (n : ℕ) :
     Module.rank k ((ModuleCat.restrictScalars (globalRingHom g)).obj
-        (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived n).obj
-          ((Scheme.Modules.pushforward F).obj M))) =
+        (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived n).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward F).obj M))) =
       Module.rank k ((ModuleCat.restrictScalars (globalRingHom (F ≫ g))).obj
-        (((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).obj M)) := by
+        (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived n).obj M)) := by
   have h1 := ((ModuleCat.restrictScalars (globalRingHom g)).mapIso
     (Stacks.Cohomology.AffineComparison.cohomologyIsoPushforward F M n)).toLinearEquiv.rank_eq
   exact h1.symm.trans rfl
@@ -180,19 +182,19 @@ open Stacks.Frobenius (absoluteFrobenius)
 it vanishes one degree lower.** For `F : X ⟶ Y` finite syntomic over `S`, the trace
 `Θ : F_* Ω^•_{X/S} ⟶ Ω^•_{Y/S}` of [Stacks, Tag 0FLC] is a map of complexes, so if
 `Θ^e = 0` then `Θ^{e+1} ∘ F_* d = d ∘ Θ^e = 0` as maps of abelian sheaves on `Y`. -/
-theorem pushforward_deRham_d_comp_relativeFormsTrace_eq_zero {X Y S : Scheme.{u}} (F : X ⟶ Y)
-    (g : Y ⟶ S) [IsFinite F] (hF : Syntomic F) (e : ℕ)
-    (h0 : F.relativeFormsTrace g hF e = 0) :
+theorem pushforward_deRham_d_comp_relativeFormsTrace_eq_zero {X Y S : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y)
+    (g : Y ⟶ S) [AlgebraicGeometry.IsFinite F] (hF : Syntomic F) (e : ℕ)
+    (h0 : (AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF e) = 0) :
     (Stacks.ClosedImmersion.abelianSheafPushforward.{u, u} F.base).map
-        ((SheafOfModules.toSheaf _).map ((F ≫ g).deRhamComplex.d e (e + 1))) ≫
-      (SheafOfModules.toSheaf _).map (F.relativeFormsTrace g hF (e + 1)) = 0 := by
+        ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (F ≫ g)).d e (e + 1))) ≫
+      (SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF (e + 1))) = 0 := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   obtain ⟨U⟩ := U
   refine AddCommGrpCat.ext fun η => ?_
-  change (F.relativeFormsTrace g hF (e + 1)).app U
-    (((F ≫ g).deRhamComplex.d e (e + 1)).val.app (op (F ⁻¹ᵁ U)) η) = 0
+  change ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF (e + 1))).app U
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex (F ≫ g)).d e (e + 1)).val.app (op (F ⁻¹ᵁ U)) η) = 0
   refine (Scheme.Hom.relativeFormsTrace_deRhamComplex_d (f := F) (g := g) (p := e) hF U η).trans ?_
-  have h1 : (F.relativeFormsTrace g hF e).app U η = 0 := by
+  have h1 : ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF e)).app U η = 0 := by
     rw [h0]
     rfl
   rw [h1]
@@ -204,24 +206,24 @@ epimorphism of `𝒪_Y`-modules such that `Hᵈ(Y, ℳ)` and `Hᵈ(Y, 𝒩)` are
 dimension over `k`. Then `θ` induces an injection on `Hᵈ` of the underlying abelian sheaves: it
 induces a surjection there ([Stacks, Tag 02UZ]), hence on `Hᵈ` of modules ([Stacks, Tag 01F1]),
 which is `k`-linear between spaces of the same finite dimension. -/
-theorem injective_rightDerived_toSheaf_map {k : Type u} [Field k] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of k)) [NoetherianSpace Y] {M N : Y.Modules} (θ : M ⟶ N) [Epi θ] (d : ℕ)
+theorem injective_rightDerived_toSheaf_map {k : Type u} [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [NoetherianSpace Y] {M N : Y.Modules} (θ : M ⟶ N) [Epi θ] (d : ℕ)
     (hdim : topologicalKrullDim Y ≤ (d : WithBot ℕ∞))
     [FiniteDimensional k ((ModuleCat.restrictScalars (globalRingHom g)).obj
-      (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj M))]
+      (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj M))]
     [FiniteDimensional k ((ModuleCat.restrictScalars (globalRingHom g)).obj
-      (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj N))]
+      (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj N))]
     (hrank : Module.finrank k ((ModuleCat.restrictScalars (globalRingHom g)).obj
-        (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj M)) =
+        (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj M)) =
       Module.finrank k ((ModuleCat.restrictScalars (globalRingHom g)).obj
-        (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj N))) :
+        (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj N))) :
     Function.Injective (((sectionsFunctor Y.carrier ⊤).rightDerived d).map
       ((SheafOfModules.toSheaf _).map θ)) := by
   have : @Epi (SheafOfModules.{u} Y.ringCatSheaf) _ M N θ :=
     ⟨fun a b hab => (‹Epi θ›).left_cancellation a b hab⟩
   have := Stacks.SheafOfModules.EpiMono.epi_toSheaf_map (R := Y.ringCatSheaf) θ
   let φ := ((ModuleCat.restrictScalars (globalRingHom g)).map
-    (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).map θ)).hom
+    (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).map θ)).hom
   have hφ : Function.Surjective φ :=
     (Stacks.Cohomology.TopDegree.surjective_rightDerived_evaluation_iff Y.ringCatSheaf θ d).2
       (Stacks.Cohomology.TopDegree.surjective_rightDerived_map_of_epi Y.carrier hdim
@@ -233,10 +235,10 @@ theorem injective_rightDerived_toSheaf_map {k : Type u} [Field k] {Y : Scheme.{u
 `F : X ⟶ Y` finite syntomic over `g : Y ⟶ Spec k`, with `X` and `Y` smooth proper over `k`,
 equidimensional of dimension `d`, with dualizing modules `Ω^d` and global sections of the same
 dimension, the epimorphism `Θ^d : F_* Ω^d_{X/k} ⟶ Ω^d_{Y/k}` is injective on `Hᵈ(Y, -)`. -/
-private theorem injective_rightDerived_relativeFormsTrace {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (F : X ⟶ Y) (g : Y ⟶ Spec (.of k)) [IsFinite F] (hF : Syntomic F) (d : ℕ)
-    [IsProper (F ≫ g)] [SmoothOfRelativeDimension d (F ≫ g)] [IsProper g]
-    [SmoothOfRelativeDimension d g] [NoetherianSpace Y] [Epi (F.relativeFormsTrace g hF d)]
+private theorem injective_rightDerived_relativeFormsTrace {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (F : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsFinite F] (hF : Syntomic F) (d : ℕ)
+    [AlgebraicGeometry.IsProper (F ≫ g)] [AlgebraicGeometry.SmoothOfRelativeDimension d (F ≫ g)] [AlgebraicGeometry.IsProper g]
+    [AlgebraicGeometry.SmoothOfRelativeDimension d g] [NoetherianSpace Y] [Epi ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF d))]
     (hX : TopologicalSpace.Equidimensional X) (hXd : topologicalKrullDim X = d)
     (hY : TopologicalSpace.Equidimensional Y) (hYd : topologicalKrullDim Y = d)
     (eX : dualizingModule (F ≫ g) ≅ Scheme.Hom.relativeDifferentialForms (F ≫ g) d)
@@ -246,9 +248,9 @@ private theorem injective_rightDerived_relativeFormsTrace {k : Type u} [Field k]
       Module.finrank k ((ModuleCat.restrictScalars (globalRingHom g)).obj
         (ModuleCat.of (baseRing Y.toRingedSpace) (baseRing Y.toRingedSpace)))) :
     Function.Injective (((sectionsFunctor Y.carrier ⊤).rightDerived d).map
-      ((SheafOfModules.toSheaf _).map (F.relativeFormsTrace g hF d))) := by
-  have := SmoothOfRelativeDimension.smooth d g
-  have := SmoothOfRelativeDimension.smooth d (F ≫ g)
+      ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF d)))) := by
+  have := AlgebraicGeometry.SmoothOfRelativeDimension.smooth d g
+  have := AlgebraicGeometry.SmoothOfRelativeDimension.smooth d (F ≫ g)
   obtain ⟨hfX, hrX⟩ := finiteDimensional_and_finrank_eq (F ≫ g)
     (isCohenMacaulay_of_syntomic_over_field (F ≫ g) (syntomic_of_smooth _)) hX d hXd eX
   obtain ⟨hfY, hrY⟩ := finiteDimensional_and_finrank_eq g
@@ -257,29 +259,29 @@ private theorem injective_rightDerived_relativeFormsTrace {k : Type u} [Field k]
   have hrank := rank_rightDerived_pushforward F g
     (Scheme.Hom.relativeDifferentialForms (F ≫ g) (d : ℤ)) d
   have hlt : Module.rank k ((ModuleCat.restrictScalars (globalRingHom g)).obj
-      (((SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj
-        ((Scheme.Modules.pushforward F).obj
+      (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op ⊤)).rightDerived d).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward F).obj
           (Scheme.Hom.relativeDifferentialForms (F ≫ g) (d : ℤ))))) < Cardinal.aleph0 :=
     hrank ▸ Module.rank_lt_aleph0 k _
   have := Module.rank_lt_aleph0_iff.1 hlt
-  exact injective_rightDerived_toSheaf_map g (F.relativeFormsTrace g hF d) d hYd.le
+  exact injective_rightDerived_toSheaf_map g ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF d)) d hYd.le
     ((congrArg Cardinal.toNat hrank).trans (hrX.trans (hΓ.trans hrY.symm)))
 
 /-- **The pushed-forward de Rham differential vanishes on top-degree cohomology.** For
 `F : X ⟶ Y` finite syntomic over `S` with `Θ^e = 0` and `Θ^{e+1}` injective on `H^{e+1}(Y, -)`,
 the map `F_* d : F_* Ω^e ⟶ F_* Ω^{e+1}` induces zero on `H^{e+1}(Y, -)`. -/
-private theorem rightDerived_map_pushforward_deRham_d_eq_zero {X Y S : Scheme.{u}} (F : X ⟶ Y)
-    (g : Y ⟶ S) [IsFinite F] (hF : Syntomic F) (e : ℕ) (h0 : F.relativeFormsTrace g hF e = 0)
+private theorem rightDerived_map_pushforward_deRham_d_eq_zero {X Y S : AlgebraicGeometry.Scheme.{u}} (F : X ⟶ Y)
+    (g : Y ⟶ S) [AlgebraicGeometry.IsFinite F] (hF : Syntomic F) (e : ℕ) (h0 : (AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF e) = 0)
     (hinj : Function.Injective (((sectionsFunctor Y.carrier ⊤).rightDerived (e + 1)).map
-      ((SheafOfModules.toSheaf _).map (F.relativeFormsTrace g hF (e + 1))))) :
+      ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF (e + 1)))))) :
     ((sectionsFunctor Y.carrier ⊤).rightDerived (e + 1)).map
       ((Stacks.ClosedImmersion.abelianSheafPushforward.{u, u} F.base).map
-        ((SheafOfModules.toSheaf _).map ((F ≫ g).deRhamComplex.d e (e + 1)))) = 0 := by
+        ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (F ≫ g)).d e (e + 1)))) = 0 := by
   let H := (sectionsFunctor Y.carrier ⊤).rightDerived (e + 1)
   have h2 := ((H.map_comp _ _).symm.trans
     (congrArg H.map (pushforward_deRham_d_comp_relativeFormsTrace_eq_zero F g hF e h0))).trans
       (H.map_zero _ _)
-  have hm : Mono (H.map ((SheafOfModules.toSheaf _).map (F.relativeFormsTrace g hF (e + 1)))) :=
+  have hm : Mono (H.map ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.relativeFormsTrace F g hF (e + 1))))) :=
     (AddCommGrpCat.mono_iff_injective _).2 hinj
   exact hm.right_cancellation _ _ (h2.trans zero_comp.symm)
 
@@ -298,34 +300,34 @@ finite dimension: `Hᵈ(X^{(p)}, F_* Ω^d_{X/k}) = Hᵈ(X, Ω^d_{X/k})` ([Stacks
 [Stacks, Tag 0FW4]. So `Θ^d` is injective on `Hᵈ`, `F_* d` induces zero on `Hᵈ(X^{(p)}, -)`, and
 `d` induces zero on `Hᵈ(X, -)` since `F` is a homeomorphism ([Stacks, Tag 02UV]). -/
 theorem rightDerived_map_deRham_d_eq_zero_of_charP
-    (hω : ∀ {K : Type u} [Field K] {Z : Scheme.{u}} (h : Z ⟶ Spec (.of K)) [IsProper h]
-      (n : ℕ) [SmoothOfRelativeDimension n h],
+    (hω : ∀ {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper h]
+      (n : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension n h],
       Nonempty (dualizingModule h ≅ Scheme.Hom.relativeDifferentialForms h n))
-    {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f] (hequi : TopologicalSpace.Equidimensional X)
+    {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (hequi : TopologicalSpace.Equidimensional X)
     (e : ℕ) (hd : topologicalKrullDim X = ((e + 1 : ℕ) : WithBot ℕ∞)) :
     ((sectionsFunctor X.carrier ⊤).rightDerived (e + 1)).map
-      ((SheafOfModules.toSheaf _).map (f.deRhamComplex.d e (e + 1))) = 0 := by
-  have : SmoothOfRelativeDimension (e + 1) f :=
+      ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d e (e + 1))) = 0 := by
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) f :=
     smoothOfRelativeDimension_of_equidimensional k f hequi (e + 1) hd
-  let S := Spec (CommRingCat.of k)
+  let S := AlgebraicGeometry.Spec (CommRingCat.of k)
   have hS : Stacks.Frobenius.IsInCharacteristic S p := Stacks.Frobenius.isInCharacteristic_spec k p
   let Xo : Over S := Over.mk f
-  have : SmoothOfRelativeDimension (e + 1) Xo.hom := ‹SmoothOfRelativeDimension (e + 1) f›
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) Xo.hom := ‹AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) f›
   obtain ⟨hfin, hsyn, hcomp, hzero, hepi⟩ := relativeFrobenius_relativeFormsTrace S p hS Xo (e + 1)
   let Fr := (relativeFrobenius S p hS Xo).left
   let g := ((frobeniusTwist S p hS).obj Xo).hom
   have hcomp' : Fr ≫ g = f := hcomp
   suffices H : ((sectionsFunctor X.carrier ⊤).rightDerived (e + 1)).map
-      ((SheafOfModules.toSheaf _).map ((Fr ≫ g).deRhamComplex.d e (e + 1))) = 0 from hcomp' ▸ H
-  have : IsProper (Fr ≫ g) := hcomp' ▸ ‹IsProper f›
-  have : SmoothOfRelativeDimension (e + 1) (Fr ≫ g) :=
-    hcomp' ▸ ‹SmoothOfRelativeDimension (e + 1) f›
-  have : IsProper g := inferInstanceAs (IsProper (pullback.snd f (absoluteFrobenius S p hS)))
-  have : SmoothOfRelativeDimension (e + 1) g :=
-    have := smoothOfRelativeDimension_isStableUnderBaseChange (n := e + 1)
+      ((SheafOfModules.toSheaf _).map ((AlgebraicGeometry.Scheme.Hom.deRhamComplex (Fr ≫ g)).d e (e + 1))) = 0 from hcomp' ▸ H
+  have : AlgebraicGeometry.IsProper (Fr ≫ g) := hcomp' ▸ ‹AlgebraicGeometry.IsProper f›
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) (Fr ≫ g) :=
+    hcomp' ▸ ‹AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) f›
+  have : AlgebraicGeometry.IsProper g := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f (absoluteFrobenius S p hS)))
+  have : AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) g :=
+    have := AlgebraicGeometry.smoothOfRelativeDimension_isStableUnderBaseChange (n := e + 1)
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback f (absoluteFrobenius S p hS))
-      ‹SmoothOfRelativeDimension (e + 1) f›
+      ‹AlgebraicGeometry.SmoothOfRelativeDimension (e + 1) f›
   have hhomeo : IsHomeomorph Fr.base :=
     (relativeFrobenius_universalHomeomorphism S p hS Xo).universally_isHomeomorph
       _ _ _ IsPullback.of_id_snd
@@ -336,8 +338,8 @@ theorem rightDerived_map_deRham_d_eq_zero_of_charP
     Stacks.AlgebraicGeometry.ProperGeomConnected.noetherianSpace_of_isProper g
   obtain ⟨eX⟩ := hω (Fr ≫ g) (e + 1)
   obtain ⟨eY⟩ := hω g (e + 1)
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hΓX : Module.finrank k ((ModuleCat.restrictScalars (globalRingHom (Fr ≫ g))).obj
       (ModuleCat.of (baseRing X.toRingedSpace) (baseRing X.toRingedSpace))) =
       Module.finrank k ((ModuleCat.restrictScalars (globalRingHom f)).obj
@@ -353,3 +355,5 @@ theorem rightDerived_map_deRham_d_eq_zero_of_charP
 end Frobenius
 
 end AlgebraicGeometry.TopDegreeDifferential
+end
+end Stacks

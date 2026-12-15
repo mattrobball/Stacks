@@ -22,13 +22,15 @@ have, and are kept in a module of their own so that its header is unchanged.
 * `RingHom.exists_isUnit_detJacobian_of_etale`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
-open MvPolynomial TensorProduct
+open _root_.MvPolynomial TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **An étale algebra has a standard-étale presentation.**  If `T` is an étale `R`-algebra then
 there are a natural number `n`, a family `g` of `n` polynomials in `n` variables over `R` whose
@@ -47,11 +49,11 @@ which is the square shape `MvPolynomial.detJacobian` is stated for. -/
 theorem exists_isUnit_detJacobian_of_etale {R : Type u} [CommRing R] {T : Type v} [CommRing T]
     [Algebra R T] [Algebra.Etale R T] :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin n) R),
-      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g)) ∧
         Nonempty ((MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range g)) ≃ₐ[R] T) := by
   classical
   obtain ⟨ι, σ, hσ, hι, P, hdim⟩ :=
-    (Etale.iff_isStandardSmoothOfRelativeDimension_zero (R := R) (S := T)).mp inferInstance |>.out
+    (_root_.Algebra.Etale.iff_isStandardSmoothOfRelativeDimension_zero (R := R) (S := T)).mp inferInstance |>.out
   have _ : Finite σ := hσ
   have _ : Finite ι := hι
   have hle : Nat.card σ ≤ Nat.card ι := P.card_relations_le_card_vars_of_isFinite
@@ -62,18 +64,18 @@ theorem exists_isUnit_detJacobian_of_etale {R : Type u} [CommRing R] {T : Type v
   set n := Nat.card σ with hn
   let e : σ ≃ ι := Equiv.ofBijective P.map hbij
   let d : Fin n ≃ σ := (Finite.equivFin σ).symm
-  let Q : SubmersivePresentation R T (Fin n) (Fin n) := P.reindex (d.trans e) d
+  let Q : _root_.Algebra.SubmersivePresentation R T (Fin n) (Fin n) := P.reindex (d.trans e) d
   have hQmap : ∀ k, Q.map k = k := by
     intro k
     change (P.toPreSubmersivePresentation.reindex (d.trans e) d).map k = k
-    rw [PreSubmersivePresentation.reindex_map]
+    rw [_root_.Algebra.PreSubmersivePresentation.reindex_map]
     have he : ∀ x, e.symm (P.map x) = x := fun x => e.symm_apply_apply x
     simp [he]
-  have hdet : Q.jacobiMatrix.det = detJacobian Q.relation := by
-    rw [detJacobian]
+  have hdet : Q.jacobiMatrix.det = MvPolynomial.detJacobian Q.relation := by
+    rw [MvPolynomial.detJacobian]
     congr 1
     ext i j
-    rw [PreSubmersivePresentation.jacobiMatrix_apply, hQmap]
+    rw [_root_.Algebra.PreSubmersivePresentation.jacobiMatrix_apply, hQmap]
     rfl
   have hspan : Ideal.span (Set.range Q.relation) = Q.ker := Q.span_range_relation_eq_ker
   let ε : (Q.Ring ⧸ Ideal.span (Set.range Q.relation)) ≃ₐ[R] T :=
@@ -83,13 +85,13 @@ theorem exists_isUnit_detJacobian_of_etale {R : Type u} [CommRing R] {T : Type v
         = algebraMap Q.Ring T p := by
     intro p
     change Q.quotientEquiv (Ideal.quotientEquivAlgOfEq R hspan (Ideal.Quotient.mk _ p)) = _
-    rw [Ideal.quotientEquivAlgOfEq_mk, Presentation.quotientEquiv_mk]
+    rw [Ideal.quotientEquivAlgOfEq_mk, _root_.Algebra.Presentation.quotientEquiv_mk]
   refine ⟨n, Q.relation, ?_, ⟨ε⟩⟩
-  have hunit : IsUnit (algebraMap Q.Ring T (detJacobian Q.relation)) := by
+  have hunit : IsUnit (algebraMap Q.Ring T (MvPolynomial.detJacobian Q.relation)) := by
     have h := Q.jacobian_isUnit
-    rwa [PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hdet] at h
+    rwa [_root_.Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, hdet] at h
   have h1 : IsUnit (ε (Ideal.Quotient.mk (Ideal.span (Set.range Q.relation))
-      (detJacobian Q.relation))) := by rw [hεmk]; exact hunit
+      (MvPolynomial.detJacobian Q.relation))) := by rw [hεmk]; exact hunit
   simpa using h1.map ε.symm
 
 end Algebra
@@ -107,7 +109,7 @@ theorem RingHom.exists_isUnit_detJacobian_of_etale {R T : Type u} [CommRing R] [
     {ψ : R →+* T} (hψ : ψ.Etale) :
     ∃ (n : ℕ) (g : Fin n → MvPolynomial (Fin n) R)
       (ε : (MvPolynomial (Fin n) R ⧸ Ideal.span (Set.range g)) ≃+* T),
-      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (detJacobian g)) ∧
+      IsUnit (Ideal.Quotient.mk (Ideal.span (Set.range g)) (MvPolynomial.detJacobian g)) ∧
         ε.toRingHom.comp
             ((Ideal.Quotient.mk (Ideal.span (Set.range g))).comp MvPolynomial.C) = ψ := by
   let := ψ.toAlgebra
@@ -119,3 +121,4 @@ theorem RingHom.exists_isUnit_detJacobian_of_etale {R T : Type u} [CommRing R] [
   exact h
 
 end
+end Stacks

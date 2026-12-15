@@ -35,9 +35,9 @@ namespace CategoryTheory.Sheaf
 variable {C : Type uu} [Category.{vv} C] {J : GrothendieckTopology C}
 
 /-- Equal morphisms of sheaves of sets agree on every section. -/
-theorem sectionsFunctor_map_congr {A B : Sheaf J (Type ww)} {m m' : A ⟶ B} (h : m = m')
-    (U : Cᵒᵖ) (p : (sectionsFunctor J U).obj A) :
-    (sectionsFunctor J U).map m p = (sectionsFunctor J U).map m' p := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_congr {A B : Sheaf J (Type ww)} {m m' : A ⟶ B} (h : m = m')
+    (U : Cᵒᵖ) (p : (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).obj A) :
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).map m p = (Stacks.CategoryTheory.Sheaf.sectionsFunctor J U).map m' p := by
   rw [h]
 
 end CategoryTheory.Sheaf
@@ -57,24 +57,24 @@ variable {C : Type uu} [Category.{vv} C] {D : Type uu'} [Category.{vv'} D]
 along `Φ` of the unit section of `O` followed by `t`. -/
 theorem ringOneHom_comp_map_pullbackModuleUnitIso_hom_comp_map {N : SheafOfModules.{ww'} O}
     (t : SheafOfModules.unit O ⟶ N) :
-    ringOneHom (pullbackRingSheaf J Φ O) ≫ (moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
+    CategoryTheory.Sheaf.ringOneHom (pullbackRingSheaf J Φ O) ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
         ((pullbackModuleUnitIso J Φ O).hom ≫ (pullbackModuleFunctor J Φ O).map t) =
-      Φ.globalSectionMap (ringOneHom O ≫ (moduleSheafFunctor O).map t) := by
-  have h1 : ringOneHom (pullbackRingSheaf J Φ O) =
-      CategoryTheory.inv (terminalComparison Φ) ≫ Φ.map (ringOneHom O) :=
+      (CategoryTheory.Functor.globalSectionMap Φ (CategoryTheory.Sheaf.ringOneHom O ≫ (CategoryTheory.Sheaf.moduleSheafFunctor O).map t)) := by
+  have h1 : CategoryTheory.Sheaf.ringOneHom (pullbackRingSheaf J Φ O) =
+      CategoryTheory.inv (terminalComparison Φ) ≫ Φ.map (CategoryTheory.Sheaf.ringOneHom O) :=
     (IsIso.inv_hom_id_assoc (terminalComparison Φ) _).symm.trans
       (congrArg (CategoryTheory.inv (terminalComparison Φ) ≫ ·)
         (ToposPushforward.ringOneHom_comp J Φ O).symm)
-  have h2 : (moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
+  have h2 : (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
       ((pullbackModuleUnitIso J Φ O).hom ≫ (pullbackModuleFunctor J Φ O).map t) =
-        Φ.map ((moduleSheafFunctor O).map t) :=
-    ((moduleSheafFunctor (pullbackRingSheaf J Φ O)).map_comp _ _).trans
-      (((congrArg (· ≫ (moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
+        Φ.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map t) :=
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map_comp _ _).trans
+      (((congrArg (· ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map
         ((pullbackModuleFunctor J Φ O).map t))
-          ((moduleSheafFunctor (pullbackRingSheaf J Φ O)).map_id _)).trans
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (pullbackRingSheaf J Φ O)).map_id _)).trans
             (Category.id_comp _)).trans (moduleSheafFunctor_map_pullbackModuleMap J Φ O t))
-  exact (congrArg (ringOneHom (pullbackRingSheaf J Φ O) ≫ ·) h2).trans
-    ((congrArg (· ≫ Φ.map ((moduleSheafFunctor O).map t)) h1).trans
+  exact (congrArg (CategoryTheory.Sheaf.ringOneHom (pullbackRingSheaf J Φ O) ≫ ·) h2).trans
+    ((congrArg (· ≫ Φ.map ((CategoryTheory.Sheaf.moduleSheafFunctor O).map t)) h1).trans
       ((Category.assoc _ _ _).trans (congrArg (CategoryTheory.inv (terminalComparison Φ) ≫ ·)
         (Φ.map_comp _ _).symm)))
 

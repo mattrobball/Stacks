@@ -31,15 +31,17 @@ finite presentation** when `𝒢` is.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.PresheafOfModules _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison morphism from the objectwise direct sum of the homogeneous pieces of a sheaf of
 graded `𝒪_W`-algebras to the module underlying its ungraded realization: the sheafification unit
@@ -75,10 +77,10 @@ variable (W : AlgebraicSpaces B S hS) (G : SheafOfModules.{u} (structureRingShea
 
 /-- The homogeneous pieces of `Sym(𝒢)` are cartesian between affine charts, for `𝒢`
 quasi-coherent. -/
-theorem isIso_restrictionBaseChange_symmetricAlgebra_piece (hG : G.IsQuasicoherentOnSite) (n : ℤ)
+theorem isIso_restrictionBaseChange_symmetricAlgebra_piece (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (n : ℤ)
     (U V : SmallEtale B S hS W.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (f : V ⟶ U) :
     IsIso (restrictionBaseChange.{u + 1, u, u, u} (R := structurePresheaf B S hS W.obj)
       ((symmetricAlgebra B S hS W G).piece n).val f.op) := by
@@ -92,7 +94,7 @@ theorem isIso_restrictionBaseChange_symmetricAlgebra_piece (hG : G.IsQuasicohere
 
 /-- **`Sym(𝒢)` is a quasi-coherent sheaf of `𝒪_W`-algebras** for `𝒢` quasi-coherent. -/
 @[ega "II 1.7.7" "more general"]
-theorem isQuasicoherent_symmetricAlgebraSheaf (hG : G.IsQuasicoherentOnSite) :
+theorem isQuasicoherent_symmetricAlgebraSheaf (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     (symmetricAlgebraSheaf B S hS W G).IsQuasicoherent := by
   refine (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS W.obj W.property _).2
     fun U V hU hV f => ?_
@@ -111,7 +113,7 @@ theorem isQuasicoherent_symmetricAlgebraSheaf (hG : G.IsQuasicoherentOnSite) :
     (bijective_totalUnit_of_isAffine B S hS W (symmetricAlgebra B S hS W G) V hV)).1 hD
 
 /-- **`Sym(𝒢)` is of finite presentation** for `𝒢` quasi-coherent of finite presentation. -/
-theorem isFinitePresentation_symmetricAlgebraSheaf (hG : G.IsQuasicoherentOnSite)
+theorem isFinitePresentation_symmetricAlgebraSheaf (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
     (symmetricAlgebraSheaf B S hS W G).IsFinitePresentation := fun V hV =>
   finitePresentation_symmetricAlgebraSheaf_algebraMap B S hS W G hG V hV
@@ -140,8 +142,8 @@ theorem AlgebraSheaf.mk_sections_le_mk_pi_affineOpens (A : AlgebraSheaf.{u, u} B
     · obtain ⟨U', hU', hxU', -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp
         (chartScheme V).isBasis_affineOpens) (show x ∈ (⊤ : (chartScheme V).Opens) from trivial)
       refine ⟨⟨U', hU'⟩, ?_⟩
-      change x ∈ Set.range (Scheme.Opens.ι (X := chartScheme V) U')
-      rwa [Scheme.Opens.range_ι]
+      change x ∈ Set.range (AlgebraicGeometry.Scheme.Opens.ι (X := chartScheme V) U')
+      rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
     · exact inferInstanceAs
         (_root_.AlgebraicGeometry.Etale (W' : (chartScheme V).Opens).ι)
   have hsheaf : Presieve.IsSheaf (SmallEtale.topology B S hS W.obj)
@@ -184,21 +186,21 @@ theorem mk_le_of_module_finite {R M : Type u} [CommRing R] [AddCommGroup M] [Mod
 
 /-- **`Sym(𝒢)` has fewer than `B.cutoff` sections over every étale chart**, for `𝒢`
 quasi-coherent of finite presentation. -/
-theorem sectionsBelowCutoff_symmetricAlgebraSheaf (hG : G.IsQuasicoherentOnSite)
+theorem sectionsBelowCutoff_symmetricAlgebraSheaf (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
     AlgebraSheaf.SectionsBelowCutoff B S hS (symmetricAlgebraSheaf B S hS W G) := by
   intro V
   have hV : B.Contains (chartScheme V) := V.obj.left.left.property
-  set κ : Cardinal.{u} := 2 ^ (chartScheme V).size ⊔ ℵ₀ with hκ
+  set κ : Cardinal.{u} := 2 ^ (AlgebraicGeometry.Scheme.size (chartScheme V)) ⊔ ℵ₀ with hκ
   have hκlt : κ < B.cutoff := max_lt (B.cutoff_isStrongPrelimit hV) B.aleph0_lt_cutoff
   have hκ0 : ℵ₀ ≤ κ := le_sup_right
-  have hκ2 : 2 ^ (chartScheme V).size ≤ κ := le_sup_left
+  have hκ2 : 2 ^ (AlgebraicGeometry.Scheme.size (chartScheme V)) ≤ κ := le_sup_left
   have hbound : ∀ W' : (chartScheme V).affineOpens,
       #((symmetricAlgebraSheaf B S hS W G).right.obj.obj
         (op ((chartOpens B S hS V).obj (W' : (chartScheme V).Opens)))) ≤ κ := by
     intro W'
     set O := (chartOpens B S hS V).obj (W' : (chartScheme V).Opens)
-    have hW' : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj O) :=
+    have hW' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj O) :=
       W'.property
     have hR : #(((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ CommRingCat RingCat).obj
         (op O)) ≤ κ :=
@@ -219,10 +221,11 @@ theorem sectionsBelowCutoff_symmetricAlgebraSheaf (hG : G.IsQuasicoherentOnSite)
   rw [Cardinal.prod_const']
   calc κ ^ #(chartScheme V).affineOpens ≤ κ ^ κ :=
         Cardinal.power_le_power_left (Cardinal.aleph0_pos.trans_le hκ0).ne'
-          ((chartScheme V).mk_affineOpens_le_size.trans ((Cardinal.cantor _).le.trans hκ2))
+          ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size (chartScheme V)).trans ((Cardinal.cantor _).le.trans hκ2))
     _ = 2 ^ κ := Cardinal.power_self_eq hκ0
     _ < B.cutoff := B.cutoff_isStrongPrelimit hκlt
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

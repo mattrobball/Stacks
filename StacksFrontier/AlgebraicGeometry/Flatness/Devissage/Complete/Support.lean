@@ -23,21 +23,23 @@ shows that for a nonzero module the two notions agree.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- The zero module has no complete dévissage at any point. -/
 theorem NonemptyCompleteDevissageAt.not_isZero (D : NonemptyCompleteDevissageAt f F x) :
     ¬ IsZero F := fun hF => by
   have h := D.mem_fiber_support
   rw [SheafOfModules.supp_eq_empty_of_isZero
-    ((Scheme.Modules.pullback (f.fiberι (f x))).map_isZero hF)] at h
+    ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).map_isZero hF)] at h
   exact h
 
 /-- A complete dévissage of `F/X/S` at `x` in the sense of the source exists exactly when one
@@ -49,3 +51,4 @@ theorem nonempty_nonemptyCompleteDevissageAt_iff :
     fun ⟨⟨D⟩, hF⟩ => ⟨D.toNonemptyCompleteDevissageAt hF⟩⟩
 
 end AlgebraicGeometry
+end Stacks

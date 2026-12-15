@@ -76,13 +76,15 @@ prove. The registrations of Tag 0A0G stay where they are.
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Cohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -153,3 +155,4 @@ theorem isIso_derivedCompletionPushforwardComparison_iff_bijective
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

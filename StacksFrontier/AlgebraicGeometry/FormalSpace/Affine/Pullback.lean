@@ -60,19 +60,21 @@ subcanonical.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w x
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A base change of a thickening is a thickening: closed immersions and surjections are both
 stable under base change. -/
-private theorem isThickening_of_isPullback {X Y Y' S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+private theorem isThickening_of_isPullback {X Y Y' S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
     {f' : Y' ⟶ Y} {g' : Y' ⟶ X} (h : IsPullback f' g' g f)
     (hg : Stacks.Thickenings.IsThickening g) : Stacks.Thickenings.IsThickening g' := by
   refine ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback h hg.1, ?_⟩
-  have hsurj : Surjective g := ⟨hg.2⟩
+  have hsurj : AlgebraicGeometry.Surjective g := ⟨hg.2⟩
   exact (MorphismProperty.IsStableUnderBaseChange.of_isPullback h hsurj).surj
 
 /-- Transition morphisms are compatible with the coprojections of a colimit, composed with the
@@ -96,55 +98,55 @@ private theorem isPullback_of_comp_eq {C : Type*} [Category C]
 representable base changes gives an affine presentation of the source, whose stages are
 identified with the fibre products by cartesian squares. -/
 theorem exists_affine_pullback_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : X ⟶ Y)
     (hf :
       ((MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda
+        (CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS))) f)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (hY : Y ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS))) :
     ∃ (E : I ⥤ BigAffineFppf B S hS) (p : E ⟶ D)
       (hX : X ≅ colimit
         (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda
+          CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS))),
       (∀ i : I,
         IsPullback
           ((colimit.ι
             (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda
+              CategoryTheory.Sheaf.sheafifiedYoneda
                 (BigFppfOver.topology B S hS)) i) ≫ hX.inv)
           ((BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda
+            CategoryTheory.Sheaf.sheafifiedYoneda
               (BigFppfOver.topology B S hS)).map (p.app i))
           f
           ((colimit.ι
                 (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda
+              CategoryTheory.Sheaf.sheafifiedYoneda
                 (BigFppfOver.topology B S hS)) i) ≫ hY.inv)) := by
   classical
   let C := BigFppfOver B S hS
   let J := BigFppfOver.topology B S hS
   let K := BigAffineFppf.inclusion B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let D₀ := D ⋙ K
   let G := D ⋙ K ⋙ F
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : J.Subcanonical := inferInstance
-  let _ : F.FullyFaithful := Sheaf.fullyFaithfulSheafifiedYoneda J
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : F.FullyFaithful := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let gi (i : I) : F.obj (D₀.obj i) ⟶ Y :=
     colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hY.inv
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hY.inv
   have hgi (i j : I) (g : i ⟶ j) :
       G.map g ≫ gi j = gi i := by
     exact map_comp_colimit_ι_comp_inv hY g
@@ -160,15 +162,15 @@ theorem exists_affine_pullback_presentation
             simp [G, D₀, Functor.map_comp])
   let Eobj (i : I) : BigAffineFppf B S hS :=
     ⟨hf.rep.pullback (gi i), by
-      let _ : IsAffineHom
+      let _ : AlgebraicGeometry.IsAffineHom
           ((BigFppfOver.toScheme B S hS).map (hf.rep.snd (gi i))) :=
         hf.property_snd (gi i)
-      let _ : IsAffine
+      let _ : AlgebraicGeometry.IsAffine
           ((BigFppfOver.toScheme B S hS).obj (D₀.obj i)) :=
         BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj i)
-      change IsAffine ((BigFppfOver.toScheme B S hS).obj
+      change AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         (hf.rep.pullback (gi i)))
-      exact isAffine_of_isAffineHom
+      exact AlgebraicGeometry.isAffine_of_isAffineHom
         (f := (BigFppfOver.toScheme B S hS).map (hf.rep.snd (gi i)))⟩
   have ht_fst (i j : I) (g : i ⟶ j) :
       F.map (t i j g) ≫ hf.rep.fst (gi j) = hf.rep.fst (gi i) := by
@@ -235,11 +237,11 @@ theorem exists_affine_pullback_presentation
       naturality i j g := hgi i j g } }
   have eY : colimit.cocone
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ cY :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ cY :=
     Cocone.ext hY.symm (fun _ => rfl)
   have hcY : IsColimit cY := (colimit.isColimit
     (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))).ofIsoColimit eY
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))).ofIsoColimit eY
   have hpapp (i : I) : (K ⋙ F).map (p.app i) = F.map (hf.rep.snd (gi i)) := rfl
   have hcomm : α ≫ cY.ι = cX.ι ≫ (Functor.const I).map f := by
     refine NatTrans.ext <| funext fun i => ?_
@@ -258,8 +260,8 @@ theorem exists_affine_pullback_presentation
     simpa [cX, cY, α, p, E, Eobj, F, K, D₀, G] using hf.rep.isPullback (gi i)
   have hU0 : IsUniversalColimit (colimit.cocone
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
-    sheaf_filteredColimit_isUniversalColimit
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
+    CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit
       (C := C) (J := J) (F := G)
   have hUY : IsUniversalColimit cY := hU0.of_iso eY
   have hcX : IsColimit cX :=
@@ -277,7 +279,7 @@ theorem exists_affine_pullback_presentation
 /-- If every stage of a presentation sits in a cartesian square over a presentation whose
 transition morphisms are thickenings, then its own transition morphisms are thickenings. -/
 theorem isThickening_of_cartesian_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : X ⟶ Y)
     {I : Type (u + 1)} [Preorder I]
@@ -285,25 +287,25 @@ theorem isThickening_of_cartesian_presentation
     (p : E ⟶ D)
     (hY : Y ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)))
     (hX : X ≅ colimit
       (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)))
     (hcart : ∀ i : I,
       IsPullback
         ((colimit.ι
           (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda
+            CategoryTheory.Sheaf.sheafifiedYoneda
               (BigFppfOver.topology B S hS)) i) ≫ hX.inv)
         ((BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda
+          CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS)).map (p.app i))
         f
         ((colimit.ι
           (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda
+            CategoryTheory.Sheaf.sheafifiedYoneda
               (BigFppfOver.topology B S hS)) i) ≫ hY.inv))
     (hD : ∀ ⦃i j : I⦄ (g : i ⟶ j),
       Stacks.Thickenings.IsThickening
@@ -314,16 +316,16 @@ theorem isThickening_of_cartesian_presentation
   classical
   let J := BigFppfOver.topology B S hS
   let K := BigAffineFppf.inclusion B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let L := K ⋙ F
   let FE := E ⋙ K ⋙ F
   let FD := D ⋙ K ⋙ F
   let T := BigAffineFppf.toScheme B S hS
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : J.Subcanonical := inferInstance
-  let _ : F.FullyFaithful := Sheaf.fullyFaithfulSheafifiedYoneda J
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : F.FullyFaithful := CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let _ : K.Full := inferInstance
   let _ : K.Faithful := inferInstance
   let _ : L.Full := inferInstance
@@ -355,3 +357,4 @@ theorem isThickening_of_cartesian_presentation
   exact isThickening_of_isPullback hstageScheme.flip (hD g)
 
 end AlgebraicGeometry
+end Stacks

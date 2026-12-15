@@ -28,15 +28,17 @@ over every selected chart factoring through a given surjective étale atlas of `
 * [Stacks Project, Tag 04KL](https://stacks.math.columbia.edu/tag/04KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : AlgebraicSpaces B S hS)
     (ψ : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
 
@@ -62,7 +64,7 @@ theorem exists_hom_induces_chartwise_of_chartHoms {I : Type w'}
           (smallEtaleRingedToposHom B S hS (etaleChartToSpace B S hS c)))))
     (A : BigFppfOver B S hS) (b : yoneda.obj A ⟶ X.obj) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : X.obj ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (_ : IsAffineOver B S hS T) (r : T ⟶ A)
       (_ : IsEtale B S hS (yoneda.map r ≫ b))
@@ -102,7 +104,7 @@ theorem exists_hom_induces_chartwise {I : Type w'} (hψ : ψ.IsLocallyRinged)
     (hWaff : ∀ i, IsAffineOver B S hS (chartFppfObject B S hS Y (W i)))
     (A : BigFppfOver B S hS) (b : yoneda.obj A ⟶ X.obj) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : X.obj ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (_ : IsAffineOver B S hS T) (r : T ⟶ A)
       (_ : IsEtale B S hS (yoneda.map r ≫ b))
@@ -134,13 +136,13 @@ theorem exists_hom_induces_chartwise_affineCharts (hψ : ψ.IsLocallyRinged)
       (smallEtaleRingedToposHom B S hS (toBaseSpace B S hS X)))
     (A : BigFppfOver B S hS) (b : yoneda.obj A ⟶ X.obj) (hb : IsEtale B S hS b)
     (hsurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     ∃ l : X.obj ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (_ : IsAffineOver B S hS T) (r : T ⟶ A)
       (_ : IsEtale B S hS (yoneda.map r ≫ b))
       (_ : HasSomeChartSection B S hS X.obj
         (fun W : {W : SmallEtale B S hS Y.obj //
-            IsAffine ((BigFppfOver.toScheme B S hS).obj
+            AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
               ((SmallEtale.toOver B S hS Y.obj).obj W))} =>
           ψ.toToposHom.inverseImage.obj (smallEtaleChartSheaf B S hS Y W.val)) T
         (yoneda.map r ≫ b)),
@@ -156,3 +158,4 @@ theorem exists_hom_induces_chartwise_affineCharts (hψ : ψ.IsLocallyRinged)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

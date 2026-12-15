@@ -40,15 +40,17 @@ neighbourhood of each point of `X_r`.
 * [Stacks Project, Tag 01C9](https://stacks.math.columbia.edu/tag/01C9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} (E : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (E : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} E]
 
 /-- A module over the structure sheaf of a scheme, read as a module over the sheaf of rings
@@ -127,3 +129,4 @@ theorem rankDecomposition :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

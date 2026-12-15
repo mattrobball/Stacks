@@ -29,6 +29,7 @@ does not increase it when `Ψ` itself has weighted degree `w · deg_Y Ψ`.
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 open scoped Polynomial.Bivariate
 
@@ -252,3 +253,4 @@ theorem mem_span_monomialXY_of_natDegree_lt {K : Type*} [Field K] [DecidableEq K
   exact ⟨(i, j), ⟨hi, hj⟩, rfl⟩
 
 end Polynomial.Bivariate
+end Stacks

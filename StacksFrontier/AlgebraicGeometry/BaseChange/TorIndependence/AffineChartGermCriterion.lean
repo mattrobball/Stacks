@@ -54,8 +54,8 @@ through the local criterion of [Stacks, Tag 00HN].
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -105,7 +105,7 @@ coordinate rings becomes invertible after extension of scalars along the germ ma
 This is the form the comparison with condition (1) consumes: the pointwise map of Stacks 0DJ7 at
 the point of `X'` that `y` names is stated over the local ring `𝒪_{X', x'}`, and the germ map is
 what presents that local ring. -/
-public theorem isIso_comparison_iff_forall_germ (ch : BaseChangeChart f g f' g')
+public theorem _root_.Stacks.AlgebraicGeometry.BaseChangeChart.isIso_comparison_iff_forall_germ (ch : Stacks.AlgebraicGeometry.BaseChangeChart f g f' g')
     (K : DerivedCategory X.Modules) (K' : DerivedCategory X'.Modules)
     (φ : (Stacks.Duality.derivedPullback g').obj K ⟶ K') :
     letI := ch.a.hom.toAlgebra
@@ -118,12 +118,12 @@ public theorem isIso_comparison_iff_forall_germ (ch : BaseChangeChart f g f' g')
       IsScalarTower.of_algebraMap_eq fun r => DFunLike.congr_fun ch.isPushout_hom r
     (IsIso (ch.comparison K K' φ) ↔
       ∀ (n : ℤ) (y : PrimeSpectrum (ch.A' : Type u)),
-        IsIso ((ModuleCat.extendScalars.{u, u, u} (specGermRingHom ch.A' y)).map
-          (RingTheory.TorIndependence.ringBaseChangeCohomologyMapGeneral
+        IsIso ((ModuleCat.extendScalars.{u, u, u} (Stacks.AlgebraicGeometry.specGermRingHom ch.A' y)).map
+          (Stacks.RingTheory.TorIndependence.ringBaseChangeCohomologyMapGeneral
             (R := ch.R) (R' := ch.R')
-            ((affineDerivedSections ch.incU).obj K)
-            ((affineDerivedSections ch.incU').obj K')
-            (ch.sectionsBaseChangeMap K ≫ (affineDerivedSections ch.incU').map φ) n))) := by
+            ((Stacks.AlgebraicGeometry.affineDerivedSections ch.incU).obj K)
+            ((Stacks.AlgebraicGeometry.affineDerivedSections ch.incU').obj K')
+            (ch.sectionsBaseChangeMap K ≫ (Stacks.AlgebraicGeometry.affineDerivedSections ch.incU').map φ) n))) := by
   rw [ch.isIso_comparison_iff_forall_isIso_ringBaseChangeCohomologyMap K K' φ]
   exact forall_congr' fun _ =>
     Stacks.StalkLocalization.isIso_iff_forall_isIso_extendScalars_germ ch.A' _

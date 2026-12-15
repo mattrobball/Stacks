@@ -49,6 +49,7 @@ importing files, and `ProjectiveSpaceZ n` is definitionally the corresponding `P
 * [Stacks Project, Tag 01WC](https://stacks.math.columbia.edu/tag/01WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -56,6 +57,7 @@ open CategoryTheory Limits
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,12 +65,12 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-- The integral model of projective `n`-space, in the universe of the base scheme: `Proj` of
 the polynomial ring in `n + 1` variables over `ULift ℤ`, graded by total degree. -/
-def ProjectiveSpaceZ (n : ℕ) : Scheme.{u} :=
-  Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
+def ProjectiveSpaceZ (n : ℕ) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))
 
 /-- Projective `n`-space over a scheme `S`, defined as the base change of the integral model
 `ProjectiveSpaceZ n` along `S ⟶ Spec ℤ`, with `Spec ℤ` realised as the terminal scheme. -/
-def ProjectiveSpace (n : ℕ) (S : Scheme.{u}) : Scheme.{u} :=
+def ProjectiveSpace (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u} :=
   pullback (terminal.from S) (terminal.from (ProjectiveSpaceZ.{u} n))
 
 namespace ProjectiveSpace
@@ -104,7 +106,7 @@ def gradeZeroEquiv : R ≃+* (MvPolynomial.homogeneousSubmodule σ R 0) :=
 
 end GradeZero
 
-variable (n : ℕ) (S : Scheme.{u})
+variable (n : ℕ) (S : AlgebraicGeometry.Scheme.{u})
 
 /-- Projective space over `S` is canonically a scheme over `S`. -/
 instance over : (ProjectiveSpace n S).CanonicallyOver S where
@@ -122,34 +124,34 @@ def toProjectiveSpaceZ : ProjectiveSpace n S ⟶ ProjectiveSpaceZ.{u} n :=
 /-- `Spec` of the degree-zero part of `ULift ℤ[X₀, …, Xₙ]` is a terminal scheme, because that
 degree-zero part is `ULift ℤ`. -/
 def specGradeZeroIsTerminal :
-    IsTerminal (Spec (.of (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 0))) :=
-  specULiftZIsTerminal.ofIso
-    (asIso (Spec.map (gradeZeroEquiv (Fin (n + 1)) (ULift.{u} ℤ)).toCommRingCatIso.hom)).symm
+    IsTerminal (AlgebraicGeometry.Spec (.of (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ) 0))) :=
+  AlgebraicGeometry.specULiftZIsTerminal.ofIso
+    (asIso (AlgebraicGeometry.Spec.map (gradeZeroEquiv (Fin (n + 1)) (ULift.{u} ℤ)).toCommRingCatIso.hom)).symm
 
 /-- **Projective space is proper over the integers.** The integral model of projective
 `n`-space is proper over the terminal scheme. -/
-theorem isProper_terminal_from : IsProper (terminal.from (ProjectiveSpaceZ.{u} n)) := by
-  change IsProper (terminal.from
-    (Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))))
-  rw [terminal.hom_ext (terminal.from _) (Proj.toSpecZero _ ≫
+theorem isProper_terminal_from : AlgebraicGeometry.IsProper (terminal.from (ProjectiveSpaceZ.{u} n)) := by
+  change AlgebraicGeometry.IsProper (terminal.from
+    (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ))))
+  rw [terminal.hom_ext (terminal.from _) (AlgebraicGeometry.Proj.toSpecZero _ ≫
       ((specGradeZeroIsTerminal n).uniqueUpToIso terminalIsTerminal).hom),
-    MorphismProperty.cancel_right_of_respectsIso (P := @IsProper)]
+    MorphismProperty.cancel_right_of_respectsIso (P := @AlgebraicGeometry.IsProper)]
   infer_instance
 
 /-- **Projective space is proper over its base.** The structure morphism `ℙⁿ_S ⟶ S` is proper,
 being the base change of `ℙⁿ_ℤ ⟶ Spec ℤ`. -/
-instance instIsProperOver : IsProper (ProjectiveSpace n S ↘ S) := by
+instance instIsProperOver : AlgebraicGeometry.IsProper (ProjectiveSpace n S ↘ S) := by
   rw [over_hom]
-  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
+  exact MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
     (IsPullback.of_hasPullback (terminal.from S) (terminal.from (ProjectiveSpaceZ.{u} n))).flip
     (isProper_terminal_from n)
 
 /-- Projective space over a quasi-compact base is quasi-compact. -/
 instance [CompactSpace S] : CompactSpace (ProjectiveSpace n S) :=
-  QuasiCompact.compactSpace_of_compactSpace (ProjectiveSpace n S ↘ S)
+  AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (ProjectiveSpace n S ↘ S)
 
 /-- Projective space over `T`, base changed along `g : S ⟶ T`, is projective space over `S`. -/
-def baseChangeIso {S T : Scheme.{u}} (g : S ⟶ T) :
+def baseChangeIso {S T : AlgebraicGeometry.Scheme.{u}} (g : S ⟶ T) :
     pullback (ProjectiveSpace n T ↘ T) g ≅ ProjectiveSpace n S :=
   (pullbackSymmetry (pullback.fst (terminal.from T)
       (terminal.from (ProjectiveSpaceZ.{u} n))) g).trans
@@ -159,7 +161,7 @@ def baseChangeIso {S T : Scheme.{u}} (g : S ⟶ T) :
 
 /-- The identification `ℙⁿ_T ×_T S ≅ ℙⁿ_S` is compatible with the two structure morphisms
 down to `S`. -/
-theorem baseChangeIso_hom_over {S T : Scheme.{u}} (g : S ⟶ T) :
+theorem baseChangeIso_hom_over {S T : AlgebraicGeometry.Scheme.{u}} (g : S ⟶ T) :
     (baseChangeIso n g).hom ≫ (ProjectiveSpace n S ↘ S) =
       pullback.snd (ProjectiveSpace n T ↘ T) g := by
   change ((pullbackSymmetry (pullback.fst (terminal.from T)
@@ -181,3 +183,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

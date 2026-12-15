@@ -59,9 +59,9 @@ finite-type condition on the sheaves of relations by
 `Stacks.SheafOfModules.CoherentLift.relations_isFiniteType_of_sectionwiseEquiv`, along the
 sectionwise equivalence `AddEquiv.ulift.symm` over the identity of the coefficient rings; the
 sections of the lift are the `ULift` of the sections, so every compatibility is `rfl`. -/
-theorem isCoherentOnSite_uliftForPresentation (M : SheafOfModules.{m} R)
-    (h : IsCoherentOnSite M) :
-    IsCoherentOnSite (uliftForPresentation.{u, v, r, m, t} M) where
+theorem _root_.Stacks.Root.SheafOfModules.isCoherentOnSite_uliftForPresentation (M : SheafOfModules.{m} R)
+    (h : Stacks.SheafOfModules.IsCoherentOnSite M) :
+    Stacks.SheafOfModules.IsCoherentOnSite (Stacks.SheafOfModules.uliftForPresentation.{u, v, r, m, t} M) where
   isFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_sectionwiseEquiv
       (fun _ ↦ RingEquiv.refl _) (fun _ ↦ AddEquiv.ulift.symm) (fun _ _ _ ↦ rfl)

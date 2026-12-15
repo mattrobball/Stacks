@@ -61,6 +61,7 @@ spells both sides out: without it
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
@@ -76,15 +77,16 @@ variable {C : Type u₁} [Category.{v₁} C] [CartesianMonoidalCategory C] [Brai
 open scoped Obj MonObj AddMonObj
 
 namespace RingObjCat
+open scoped _root_.CategoryTheory.RingObjCat
 
 /-- An isomorphism of the underlying objects which is a homomorphism of ring objects is an
 isomorphism of ring objects. -/
 public def mkIso' {R₁ R₂ : C} [RingObj R₁] [RingObj R₂] (e : R₁ ≅ R₂) [IsRingHom e.hom] :
     RingObjCat.mk R₁ ≅ RingObjCat.mk R₂ where
-  hom := Hom.mk e.hom
+  hom := CategoryTheory.RingObjCat.Hom.mk e.hom
   inv :=
     haveI : IsRingHom e.inv := ⟨⟩
-    Hom.mk e.inv
+    CategoryTheory.RingObjCat.Hom.mk e.inv
 
 /-- **An isomorphism of ring objects from an isomorphism of the underlying objects.** Only the
 forward direction of the four compatibilities has to be checked. -/
@@ -101,6 +103,7 @@ public abbrev mkIso {R₁ R₂ : RingObjCat C} (e : R₁.X ≅ R₂.X)
 end RingObjCat
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
@@ -123,13 +126,13 @@ private lemma delta_whiskerLeft_add_mul :
     δ F R (R ⊗ R) ≫ (F.obj R ◁ δ F R R) ≫ (F.obj R ◁ σ[F.obj R]) ≫ μ[F.obj R] =
       F.map ((R ◁ σ[R]) ≫ μ[R]) := by
   rw [← MonoidalCategory.whiskerLeft_comp_assoc, delta_comp_add, Functor.obj.μ_def,
-    LaxMonoidal.μ_natural_right_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
+    μ_natural_right_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
 
 private lemma delta_whiskerRight_add_mul :
     δ F (R ⊗ R) R ≫ (δ F R R ▷ F.obj R) ≫ (σ[F.obj R] ▷ F.obj R) ≫ μ[F.obj R] =
       F.map ((σ[R] ▷ R) ≫ μ[R]) := by
   rw [← MonoidalCategory.comp_whiskerRight_assoc, delta_comp_add, Functor.obj.μ_def,
-    LaxMonoidal.μ_natural_left_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
+    μ_natural_left_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
 
 @[reassoc]
 private lemma delta_whiskerLeft_lift :
@@ -138,7 +141,7 @@ private lemma delta_whiskerLeft_lift :
       lift (F.map ((R ◁ fst _ _) ≫ μ[R])) (F.map ((R ◁ snd _ _) ≫ μ[R])) := by
   ext <;> simp only [Category.assoc, lift_fst, lift_snd, ← MonoidalCategory.whiskerLeft_comp_assoc,
     Functor.OplaxMonoidal.δ_fst, Functor.OplaxMonoidal.δ_snd, Functor.obj.μ_def,
-    LaxMonoidal.μ_natural_right_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
+    μ_natural_right_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
 
 @[reassoc]
 private lemma delta_whiskerRight_lift :
@@ -147,7 +150,7 @@ private lemma delta_whiskerRight_lift :
       lift (F.map ((fst _ _ ▷ R) ≫ μ[R])) (F.map ((snd _ _ ▷ R) ≫ μ[R])) := by
   ext <;> simp only [Category.assoc, lift_fst, lift_snd, ← MonoidalCategory.comp_whiskerRight_assoc,
     Functor.OplaxMonoidal.δ_fst, Functor.OplaxMonoidal.δ_snd, Functor.obj.μ_def,
-    LaxMonoidal.μ_natural_left_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
+    μ_natural_left_assoc, Functor.Monoidal.δ_μ_assoc, ← Functor.map_comp]
 
 private lemma delta_whiskerLeft_lift_add :
     δ F R (R ⊗ R) ≫ (F.obj R ◁ δ F R R) ≫
@@ -207,14 +210,14 @@ variable {F} {F' : C ⥤ D} [F'.Braided] {G : D ⥤ E} [G.Braided]
 
 /-- Composing the unit comparisons of `F` and `G` is compatible with applying `G ∘ F` to `f`. -/
 private lemma comp_epsilon_assoc {X : C} (f : 𝟙_ C ⟶ X) :
-    (LaxMonoidal.ε G ≫ G.map (LaxMonoidal.ε F)) ≫ G.map (F.map f) =
-      LaxMonoidal.ε G ≫ G.map (LaxMonoidal.ε F ≫ F.map f) := by
+    (ε G ≫ G.map (ε F)) ≫ G.map (F.map f) =
+      ε G ≫ G.map (ε F ≫ F.map f) := by
   simp
 
 /-- Composing the tensorators of `F` and `G` is compatible with applying `G ∘ F` to `f`. -/
 private lemma comp_mu_assoc {X : C} (f : X ⊗ X ⟶ X) :
-    (LaxMonoidal.μ G _ _ ≫ G.map (LaxMonoidal.μ F X X)) ≫ G.map (F.map f) =
-      LaxMonoidal.μ G _ _ ≫ G.map (LaxMonoidal.μ F X X ≫ F.map f) := by
+    (Functor.LaxMonoidal.μ G _ _ ≫ G.map (Functor.LaxMonoidal.μ F X X)) ≫ G.map (F.map f) =
+      Functor.LaxMonoidal.μ G _ _ ≫ G.map (Functor.LaxMonoidal.μ F X X ≫ F.map f) := by
   simp
 
 /-- The unit of a composite acting on ring objects. -/
@@ -255,14 +258,14 @@ public def mapRingCompIso : mapRing (F ⋙ G) ≅ mapRing F ⋙ mapRing G :=
 /-- In a cartesian monoidal category the tensorator is the product comparison, so every natural
 transformation of monoidal functors is compatible with it. -/
 public lemma natTrans_mu (e : F ⟶ F') (X Y : C) :
-    (e.app X ⊗ₘ e.app Y) ≫ LaxMonoidal.μ F' X Y = LaxMonoidal.μ F X Y ≫ e.app (X ⊗ Y) := by
+    (e.app X ⊗ₘ e.app Y) ≫ Functor.LaxMonoidal.μ F' X Y = Functor.LaxMonoidal.μ F X Y ≫ e.app (X ⊗ Y) := by
   rw [← cancel_mono (Functor.Monoidal.μIso F' X Y).inv]
   ext <;> simp
 
 /-- In a cartesian monoidal category the unitor of a monoidal functor is the terminal
 comparison, so every natural transformation of monoidal functors is compatible with it. -/
 public lemma natTrans_epsilon (e : F ⟶ F') :
-    LaxMonoidal.ε F ≫ e.app (𝟙_ C) = LaxMonoidal.ε F' := by
+    ε F ≫ e.app (𝟙_ C) = ε F' := by
   rw [← cancel_mono (Functor.Monoidal.εIso F').inv]
   exact toUnit_unique _ _
 
@@ -308,3 +311,4 @@ end Functor
 end CategoryTheory
 
 end
+end Stacks

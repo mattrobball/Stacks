@@ -76,9 +76,10 @@ carries an undischarged hypothesis.
 * [Stacks Project, Tag 00X5](https://stacks.math.columbia.edu/tag/00X5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -137,12 +138,12 @@ theorem inclusionOver_preservesFiniteLimits_sheafPullback (B B' : BigFppfSite.{u
     intro W
     let : EssentiallySmall.{u} (StructuredArrow W eC'.functor.op) := inferInstance
     exact hasLimitsOfShape_of_essentiallySmall _ _
-  exact Adjunction.preservesFiniteLimits_of_conjugate
+  exact CategoryTheory.Adjunction.preservesFiniteLimits_of_conjugate
     (V := eC.inverse.sheafPushforwardContinuous (Type u) J₀ J)
     (W := eC'.functor.sheafPushforwardContinuous (Type u) K K₀)
     (R := i.sheafPushforwardContinuous (Type u) J K)
     (P₀ := i₀.sheafPullback (Type u) J₀ K₀)
-    (Functor.preservesFiniteLimits_sheafPullback i₀ J₀ K₀)
+    (CategoryTheory.Functor.preservesFiniteLimits_sheafPullback i₀ J₀ K₀)
     (i₀.sheafAdjunctionContinuous (Type u) J₀ K₀)
     (i.sheafAdjunctionContinuous (Type u) J K)
 
@@ -218,7 +219,7 @@ theorem sheafPullback_atlas (B B' : BigFppfSite.{u})
   obtain ⟨_, _, ⟨hcoeq⟩⟩ := Space.isCoequalizer_of_surjectiveEtale B S hS q s t hR hF hqs hqe
   have hRS : IsPullback (J.yoneda.map s) (J.yoneda.map t) qS qS :=
     IsPullback.of_map_of_faithful (F := sheafToPresheaf J (Type u)) hR
-  let e := pullbackYonedaIso i J K
+  let e := CategoryTheory.pullbackYonedaIso i J K
   let qS' : K.yoneda.obj (i.obj U) ⟶ L.obj A := (e.app U).inv ≫ L.map qS
   have hsq : IsPullback (K.yoneda.map (i.map s)) (K.yoneda.map (i.map t)) qS' qS' :=
     isPullback_of_iso_comp_inv (hRS.map L) (e.app R) (e.app U) (e.app U)
@@ -303,7 +304,7 @@ theorem presheaf_of_isLocallySurjective_of_kernelPair {B : BigFppfSite.{u}} {S :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf c := by
   have _hri : MorphismProperty.RespectsIso (P.inverseImage (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a g => ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a g => ?_
   refine presheaf_of_coveringSieve_of_descendsAlong g
     (MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback _ g) hrep)
@@ -410,3 +411,4 @@ theorem relativelyRepresentable_diag_sheafPullback_of_descent (B B' : BigFppfSit
 end AlgebraicGeometry
 
 end
+end Stacks

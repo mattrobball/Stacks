@@ -70,7 +70,7 @@ public theorem exists_proIso_coherentAdicSystem_depthThreeImprovedSystem
     (F : Stacks.Coherent.CoherentAdicSystems (idealOnOpen S))
     (h : SatisfiesDepthInequalities S F 2 (2 + d)) :
     ∃ (F'' : ℕᵒᵖ ⥤ S.U.toScheme.Modules) (τ : F.obj ⟶ F''),
-      (∀ n : ℕᵒᵖ, (F''.obj n).IsCoherent) ∧
+      (∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (F''.obj n))) ∧
       (∀ (n : ℕᵒᵖ) (y : S.U.toScheme) (z : S.Y), S.U.ι.base y = S.Yι.base z →
         (3 : ℕ∞) ≤ Module.depth (S.U.toScheme.presheaf.stalk y)
             (maximalIdeal (S.U.toScheme.presheaf.stalk y)) ((F''.obj n).presheaf.stalk y) +

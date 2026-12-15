@@ -115,7 +115,7 @@ empty open of `Z`. -/
 theorem subsingleton_pushforwardRelativeForms_of_disjoint (i : Z ⟶ X) [IsClosedImmersion i]
     (π : X ⟶ S) (n : ℤ) (V : X.Opens) (hV : (V : Set X) ∩ Set.range i.base = ∅) :
     Subsingleton Γ(pushforwardRelativeForms i π n, V) :=
-  Scheme.Modules.subsingleton_pushforward_sections_of_disjoint_range i _ V hV
+  AlgebraicGeometry.Scheme.Modules.subsingleton_pushforward_sections_of_disjoint_range i _ V hV
 
 /-- A section of the source of the Gysin map over an open inside the complement of the image
 is zero. -/
@@ -198,7 +198,7 @@ theorem chartClsOfClassMap_zero_congr_apply (V : X.Opens) (f g : Fin 0 → Γ(V.
     (hT : IsClosed (V.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet f ⊆ V.ι ⁻¹' Set.range i.base)
     (hTg : equationsClosedSet g ⊆ V.ι ⁻¹' Set.range i.base)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + ((0 : ℕ) : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((0 : ℕ) : ℤ)), V)) :
     chartClsOfClassMap i π p V f hT hTf V le_rfl y =
       chartClsOfClassMap i π p V g hT hTg V le_rfl y := by
   obtain rfl : f = g := funext fun j => j.elim0

@@ -48,9 +48,10 @@ takes it as an explicit argument and the proof reinstates it with `haveI` where 
 * [Stacks Project, Tag 0E3X](https://stacks.math.columbia.edu/tag/0E3X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -93,3 +94,4 @@ public theorem full_of_exists_lift_of_isHomLift_id (F : 𝒜 ⥤ ℬ) (p : ℬ �
 end Deformation
 
 end
+end Stacks

@@ -33,6 +33,7 @@ The fibre condition composes because quasi-finiteness of ring maps does, which i
 * [Stacks Project, Tag 01TL](https://stacks.math.columbia.edu/tag/01TL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -40,25 +41,27 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 01TL.** The composition of two locally quasi-finite morphisms is
 locally quasi-finite. -/
 @[stacks 01TL "locally quasi-finite morphisms"]
-theorem locallyQuasiFinite_conditions_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g] :
-    LocallyOfFiniteType (f ≫ g) ∧ LocallyQuasiFinite (f ≫ g) :=
+theorem locallyQuasiFinite_conditions_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g] :
+    AlgebraicGeometry.LocallyOfFiniteType (f ≫ g) ∧ AlgebraicGeometry.LocallyQuasiFinite (f ≫ g) :=
   ⟨inferInstance, inferInstance⟩
 
 /-- **Stacks Project, Tag 01TL.** The composition of two quasi-finite morphisms is
 quasi-finite. -/
 @[stacks 01TL "quasi-finite morphisms"]
-theorem quasiFinite_conditions_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [LocallyOfFiniteType f] [QuasiCompact f] [LocallyQuasiFinite f]
-    [LocallyOfFiniteType g] [QuasiCompact g] [LocallyQuasiFinite g] :
-    (LocallyOfFiniteType (f ≫ g) ∧ QuasiCompact (f ≫ g)) ∧ LocallyQuasiFinite (f ≫ g) :=
+theorem quasiFinite_conditions_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.LocallyQuasiFinite f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.LocallyQuasiFinite g] :
+    (AlgebraicGeometry.LocallyOfFiniteType (f ≫ g) ∧ AlgebraicGeometry.QuasiCompact (f ≫ g)) ∧ AlgebraicGeometry.LocallyQuasiFinite (f ≫ g) :=
   ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -168,13 +168,13 @@ namespace AlgebraicGeometry.Scheme.Modules
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
 /-- Abelian-group-valued presheaves on a scheme admit sheafification. -/
-noncomputable local instance (X : Scheme.{u}) :
+noncomputable local instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.instHasSheafifyOpensCarrierCarrierCommRingCatGrothendieckTopologyAddCommGrpCat_stacksFrontier_1 (X : Scheme.{u}) :
     HasSheafify (Opens.grothendieckTopology (X : Type u)) AddCommGrpCat.{u} :=
   hasSheafifyEssentiallySmallSite _ _
 
 /-- For abelian-group-valued presheaves on a scheme, the morphisms inverted by sheafification
 are exactly the locally bijective ones. -/
-noncomputable local instance (X : Scheme.{u}) :
+noncomputable local instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.instWEqualsLocallyBijectiveOpensCarrierCarrierCommRingCatGrothendieckTopologyAddCommGrpCatAddMonoidHomCarrier_stacksFrontier_1 (X : Scheme.{u}) :
     (Opens.grothendieckTopology (X : Type u)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
 
@@ -182,24 +182,24 @@ noncomputable local instance (X : Scheme.{u}) :
 the same object as `((Stacks.SheafOfModules.Tensor.sheafTensor _).obj A).obj B`; the point
 of the ascription is that instance search reads the declared return type, and the tensor functor's
 is the generic `SheafOfModules` spelling. -/
-noncomputable abbrev tensorProductModule (Y : Scheme.{u}) (A B : Y.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property A] : Y.Modules :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Modules.tensorProductModule (Y : Scheme.{u}) (A B : Y.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Y.toRingedSpace).property A] : Y.Modules :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.toRingedSpace.sheaf).obj A).obj B
 
 /-- **Tag 01CT part (1) at the ascribed spelling**: the tensor product of two invertible modules
 on a scheme is invertible, as an instance on `tensorProductModule`. This restates
 `Stacks.SheafOfModules.Invertible.tensorProduct_isInvertible` at the spelling instance search can
 reach. -/
-public instance isInvertible_tensorProductModule (Y : Scheme.{u}) (A B : Y.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property A]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property B] :
-    AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
-      (structureSheafRing Y.toRingedSpace).property (tensorProductModule Y A B) :=
+public instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isInvertible_tensorProductModule (Y : Scheme.{u}) (A B : Y.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Y.toRingedSpace).property A]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Y.toRingedSpace).property B] :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
+      (Stacks.structureSheafRing Y.toRingedSpace).property (Stacks.AlgebraicGeometry.Scheme.Modules.tensorProductModule Y A B) :=
   Stacks.SheafOfModules.Invertible.tensorProduct_isInvertible Y.toRingedSpace.presheaf
-    (structureSheafRing Y.toRingedSpace).property A B
+    (Stacks.structureSheafRing Y.toRingedSpace).property A B
 
 /-- **Stacks Project, Tag 0890.** Let `L` and `M` be invertible modules on a scheme `X`. If `L`
 is ample and the nonvanishing opens of the global sections of the positive tensor powers of `M`
@@ -210,19 +210,19 @@ affine, and the cover gives `m ≥ 1` and `t ∈ Γ(X, M^{⊗ m})` with `x ∈ X
 `s^m ⊗ t^n` of `(L ⊗ M)^{⊗ nm}`, read through `tensorPowerProductIso`, has nonvanishing open
 `X_s ⊓ X_t`, which contains `x` and is affine by Tag 01PV. -/
 @[stacks 0890, ega "II 4.5.6" "(ii)"]
-theorem isAmple_tensor_of_power_sections_cover (X : Scheme.{u}) (L M : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property M]
-    (hL : IsAmple X L)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isAmple_tensor_of_power_sections_cover (X : Scheme.{u}) (L M : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property L]
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property M]
+    (hL : Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X L)
     (hcover : ∀ x : X, ∃ m : ℕ, 1 ≤ m ∧
       ∃ t : (tensorPower X.toRingedSpace.presheaf
-        (structureSheafRing X.toRingedSpace).property M (m : ℤ)).sections,
+        (Stacks.structureSheafRing X.toRingedSpace).property M (m : ℤ)).sections,
         x ∈ nonvanishingOpen (X := X.toRingedSpace)
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property M (m : ℤ)) t) :
-    IsAmple X (tensorProductModule X L M) := by
+            (Stacks.structureSheafRing X.toRingedSpace).property M (m : ℤ)) t) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.IsAmple X (Stacks.AlgebraicGeometry.Scheme.Modules.tensorProductModule X L M) := by
   have hloc : ∀ z : X.toRingedSpace.carrier, IsLocalRing (ringStalk X.toRingedSpace z) :=
     fun z => X.isLocalRing z
   refine ⟨hL.1, fun x => ?_⟩
@@ -231,17 +231,17 @@ theorem isAmple_tensor_of_power_sections_cover (X : Scheme.{u}) (L M : X.Modules
   have hk : 1 ≤ n * m := by simpa using Nat.mul_le_mul hn hm
   let qL := sectionPow' L s m
   let qM := sectionsCongr X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property M (Nat.mul_comm m n) (sectionPow' M t n)
+    (Stacks.structureSheafRing X.toRingedSpace).property M (Nat.mul_comm m n) (sectionPow' M t n)
   let e := (tensorPowerProductIso X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L M (n * m)).symm
+    (Stacks.structureSheafRing X.toRingedSpace).property L M (n * m)).symm
   have h1 := Stacks.SheafOfModules.nonvanishingLocus_sectionsMap X.toRingedSpace e
     (Stacks.SheafOfModules.tensorSections _ _ qL qM)
   have h2 : Stacks.SheafOfModules.nonvanishingLocus
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.toRingedSpace.sheaf).obj
             (tensorPower X.toRingedSpace.presheaf
-              (structureSheafRing X.toRingedSpace).property L ((n * m : ℕ) : ℤ))).obj
+              (Stacks.structureSheafRing X.toRingedSpace).property L ((n * m : ℕ) : ℤ))).obj
           (tensorPower X.toRingedSpace.presheaf
-            (structureSheafRing X.toRingedSpace).property M ((n * m : ℕ) : ℤ)))
+            (Stacks.structureSheafRing X.toRingedSpace).property M ((n * m : ℕ) : ℤ)))
         (Stacks.SheafOfModules.tensorSections _ _ qL qM)
       = Stacks.SheafOfModules.nonvanishingLocus _ qL
         ∩ Stacks.SheafOfModules.nonvanishingLocus _ qM :=
@@ -268,15 +268,15 @@ theorem isAmple_tensor_of_power_sections_cover (X : Scheme.{u}) (L M : X.Modules
     exact hmem
   · have hEq : Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace)
         (tensorPower X.toRingedSpace.presheaf
-          (structureSheafRing X.toRingedSpace).property
-          (tensorProductModule X L M) ((n * m : ℕ) : ℤ))
+          (Stacks.structureSheafRing X.toRingedSpace).property
+          (Stacks.AlgebraicGeometry.Scheme.Modules.tensorProductModule X L M) ((n * m : ℕ) : ℤ))
         (_root_.SheafOfModules.sectionsMap e.hom
           (Stacks.SheafOfModules.tensorSections _ _ qL qM))
         = Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) _ s ⊓
           Stacks.SheafOfModules.nonvanishingOpen (X := X.toRingedSpace) _ t :=
       TopologicalSpace.Opens.ext hloci
     exact Eq.mpr (congrArg IsAffineOpen hEq)
-      (isAffineOpen_inf_nonvanishingOpen _ t _ haff)
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isAffineOpen_inf_nonvanishingOpen _ t _ haff)
 
 end AlgebraicGeometry.Scheme.Modules
 

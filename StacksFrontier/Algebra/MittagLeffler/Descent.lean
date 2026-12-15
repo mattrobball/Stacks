@@ -161,7 +161,7 @@ private instance : IsDirectedOrder (Idx R M) := by
     ⟨Finset.subset_union_right, Finset.subset_union_right⟩⟩⟩
 
 private instance directedSystem_trans :
-    DirectedSystem (sys R M) fun i j h ↦ (trans R M i j h : _ → _) where
+    DirectedSystem (sys R M) fun i j h ↦ (PresentingSystem.trans R M i j h : _ → _) where
   map_self i x := by
     obtain ⟨y, rfl⟩ := (rels R M i).mkQ_surjective x
     exact congrArg _ (Subtype.ext rfl)
@@ -191,7 +191,7 @@ private theorem exists_toM_eq (m : M) : ∃ (i : Idx R M) (x : sys R M i), toM R
 /-- An element of a member of the presenting system which dies in `M` already dies at a later
 index: adjoining it to the chosen relations produces such an index. -/
 private theorem exists_trans_eq_zero (i : Idx R M) (x : sys R M i) (hx : toM R M i x = 0) :
-    ∃ (j : Idx R M) (h : i ≤ j), trans R M i j h x = 0 := by
+    ∃ (j : Idx R M) (h : i ≤ j), PresentingSystem.trans R M i j h x = 0 := by
   classical
   obtain ⟨y, rfl⟩ := (rels R M i).mkQ_surjective x
   refine ⟨(i.1, insert (↑y : M →₀ Shrink.{v} R) i.2),
@@ -217,8 +217,8 @@ private theorem lift_injective_of_exists_map_eq_zero {A ι : Type*} [Ring A] [Pr
   rw [← Module.DirectLimit.of_f (hij := hij), hzero, map_zero]
 
 /-- The map from the direct limit of the presenting system to `M`. -/
-private noncomputable def dlLift : Module.DirectLimit (sys R M) (trans R M) →ₗ[R] M :=
-  Module.DirectLimit.lift R (Idx R M) (sys R M) (trans R M) (toM R M)
+private noncomputable def dlLift : Module.DirectLimit (sys R M) (PresentingSystem.trans R M) →ₗ[R] M :=
+  Module.DirectLimit.lift R (Idx R M) (sys R M) (PresentingSystem.trans R M) (toM R M)
     fun i j h x ↦ toM_trans R M i j h x
 
 @[local simp] private theorem dlLift_of (i : Idx R M) (x : sys R M i) :
@@ -231,7 +231,7 @@ private theorem dlLift_bijective : Function.Bijective (dlLift R M) := by
   exact ⟨Module.DirectLimit.of R _ _ _ i x, by rw [dlLift_of, hx]⟩
 
 /-- The direct limit of the presenting system is `M`. -/
-private noncomputable def dlEquiv : Module.DirectLimit (sys R M) (trans R M) ≃ₗ[R] M :=
+private noncomputable def dlEquiv : Module.DirectLimit (sys R M) (PresentingSystem.trans R M) ≃ₗ[R] M :=
   LinearEquiv.ofBijective (dlLift R M) (dlLift_bijective R M)
 
 @[local simp] private theorem dlEquiv_of (i : Idx R M) (x : sys R M i) :
@@ -239,7 +239,7 @@ private noncomputable def dlEquiv : Module.DirectLimit (sys R M) (trans R M) ≃
 
 /-- The presenting system as a functor to `ModuleCat R`. -/
 private noncomputable abbrev diag : Idx R M ⥤ ModuleCat.{v} R :=
-  ModuleCat.directLimitDiagram (sys R M) (trans R M)
+  ModuleCat.directLimitDiagram (sys R M) (PresentingSystem.trans R M)
 
 /-- The colimit cocone on the presenting system, with vertex `M`. -/
 private noncomputable def coc : Cocone (diag R M) :=
@@ -248,7 +248,7 @@ private noncomputable def coc : Cocone (diag R M) :=
       naturality := fun i j h ↦ by ext y; exact toM_trans R M i j h.le y }
 
 private noncomputable def isColimitCoc : IsColimit (coc R M) :=
-  IsColimit.ofIsoColimit (ModuleCat.directLimitIsColimit (sys R M) (trans R M))
+  IsColimit.ofIsoColimit (ModuleCat.directLimitIsColimit (sys R M) (PresentingSystem.trans R M))
     (Cocone.ext (LinearEquiv.toModuleIso (dlEquiv R M)) fun i ↦ by
       ext y; exact dlEquiv_of R M i y)
 
@@ -261,7 +261,7 @@ private noncomputable abbrev sysBC (i : Idx R M) : Type v := S ⊗[R] sys R M i
 
 /-- The transition maps of the base changed system. -/
 private noncomputable def transBC (i j : Idx R M) (h : i ≤ j) :
-    sysBC R M S i →ₗ[S] sysBC R M S j := (trans R M i j h).baseChange S
+    sysBC R M S i →ₗ[S] sysBC R M S j := (PresentingSystem.trans R M i j h).baseChange S
 
 private instance directedSystem_transBC :
     DirectedSystem (sysBC R M S) fun i j h ↦ (transBC R M S i j h : _ → _) :=
@@ -293,7 +293,7 @@ private theorem exists_transBC_eq_zero [Module.Flat R S] (i : Idx R M) (x : sysB
   | tmul s y =>
       obtain ⟨j, hij, hzero⟩ := exists_trans_eq_zero R M i (y : sys R M i) y.property
       refine ⟨j, hij, ?_⟩
-      change (trans R M i j hij).baseChange S _ = 0
+      change (PresentingSystem.trans R M i j hij).baseChange S _ = 0
       simp only [LinearMap.lTensor_tmul, LinearMap.baseChange_tmul, Submodule.subtype_apply]
       rw [hzero, TensorProduct.tmul_zero]
   | add w₁ w₂ h₁ h₂ =>
@@ -383,8 +383,8 @@ public theorem solution {R : Type u} [CommRing R]
     obtain ⟨Q, _, _, _, g, hg⟩ := hM P f.hom
     exact ⟨ModuleCat.of S Q, ‹_›, ModuleCat.ofHom g, fun T ↦ hg T⟩
   -- Condition (2) of 059E over `S`, for the base changed system.
-  have htwoBC := (((diagBC R M S).tfae_isMittagLefflerSystem
-    (isColimitCocBC R M S)).out 1 2).mp honeBC
+  have htwoBC := (((CategoryTheory.Functor.tfae_isMittagLefflerSystem (diagBC R M S)
+    (isColimitCocBC R M S))).out 1 2).mp honeBC
   -- Condition (2) of 059E over `R`, by faithfully flat descent.
   have htwo : ∀ i : Idx R M, ∃ (j : Idx R M) (u : i ⟶ j), ∀ T : ModuleCat.{v} R,
       LinearMap.ker (((coc R M).ι.app i).hom.rTensor T)
@@ -392,10 +392,10 @@ public theorem solution {R : Type u} [CommRing R]
     intro i
     obtain ⟨j, u, hu⟩ := htwoBC i
     refine ⟨j, u, fun T ↦ ?_⟩
-    exact forall_ker_rTensor_le_of_baseChange R S (toM R M i) (trans R M i j u.le)
+    exact forall_ker_rTensor_le_of_baseChange R S (toM R M i) (PresentingSystem.trans R M i j u.le)
       (fun T' _ _ ↦ hu (ModuleCat.of S T')) T
   -- Condition (1) of 059E over `R`.
-  have hone := (((diag R M).tfae_isMittagLefflerSystem (isColimitCoc R M)).out 2 1).mp htwo
+  have hone := (((CategoryTheory.Functor.tfae_isMittagLefflerSystem (diag R M) (isColimitCoc R M))).out 2 1).mp htwo
   intro P _ _ _ f
   obtain ⟨Q, _, g, hg⟩ := hone (ModuleCat.of R P) (ModuleCat.ofHom f)
   exact ⟨Q, inferInstance, inferInstance, ‹_›, g.hom, fun T _ _ ↦ hg (ModuleCat.of R T)⟩
@@ -494,7 +494,7 @@ domination meaning equality of the kernels of the maps `· ⊗ id_T`. -/
 @[stacks 05A5 "Mittag-Leffler is spelled out inline as condition (1) of 059E, as in 05A3, 05CN and
   05CQ. The base change is written `S ⊗[R] M`, Mathlib's order, the source writing `M ⊗_R S`.",
   sga "3 VIB 11.8.2"]
-public theorem Module.mittagLeffler_of_mittagLeffler_tensorProduct {R : Type u} [CommRing R]
+public theorem _root_.Stacks.Module.mittagLeffler_of_mittagLeffler_tensorProduct {R : Type u} [CommRing R]
     [Small.{v} R] {S : Type v} [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
     {M : Type v} [AddCommGroup M] [Module R M]
     (hM : ∀ (P : Type v) [AddCommGroup P] [Module S P] [Module.FinitePresentation S P]

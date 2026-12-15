@@ -87,13 +87,15 @@ family indexed in any universe and the products taken here are indexed by points
 * [Stacks Project, Tag 05WN](https://stacks.math.columbia.edu/tag/05WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Local sections of a finite locally free morphism over an affine open.** For every scheme
 `Y`, every point `y` of `Y`, every affine open `Ω` containing `y` and every finite locally free
@@ -106,11 +108,11 @@ it is not refuted by
 `AlgebraicGeometry.exists_isIntegralHom_surjective_not_baseChange`: nothing is asserted to be
 a base change, the morphism `v` is only a section of `Z ×_Ω V ⟶ V`. -/
 def HasFiniteLocalSections : Prop :=
-  ∀ (Y : Scheme.{u}) (y : Y) (Ω : Y.Opens), IsAffineOpen Ω → y ∈ Ω →
-    ∀ (Z : Scheme.{u}) (π : Z ⟶ Ω.toScheme), Stacks.Morphisms.IsFiniteLocallyFree π →
-      Surjective π →
-      ∃ (A : Scheme.{u}) (a : A ⟶ Y), IsIntegralHom a ∧ Surjective a ∧
-        ∀ α : A, a.base α = y → ∃ V : A.Opens, IsAffineOpen V ∧ α ∈ V ∧
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}) (y : Y) (Ω : Y.Opens), AlgebraicGeometry.IsAffineOpen Ω → y ∈ Ω →
+    ∀ (Z : AlgebraicGeometry.Scheme.{u}) (π : Z ⟶ Ω.toScheme), Stacks.Morphisms.IsFiniteLocallyFree π →
+      AlgebraicGeometry.Surjective π →
+      ∃ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ Y), AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a ∧
+        ∀ α : A, a.base α = y → ∃ V : A.Opens, AlgebraicGeometry.IsAffineOpen V ∧ α ∈ V ∧
           ∃ v : V.toScheme ⟶ Z, v ≫ π ≫ Ω.ι = V.ι ≫ a
 
 /-- **The hypothesis is weaker than [Stacks, Tag 0CNX] as printed.** If a surjective integral
@@ -124,22 +126,22 @@ isomorphism onto an *affine* open because a scheme finite over an affine one is 
 image is the preimage of `Ω`, so it contains every point lying over `y`. So nothing is asked
 for here that the source does not already claim. -/
 theorem hasFiniteLocalSections_of_forall_integral_surjective_extension
-    (H : ∀ (Y : Scheme.{u}) (Ω : Y.Opens) (Z : Scheme.{u}) (π : Z ⟶ Ω.toScheme),
-      IsIntegralHom π → Surjective π →
-      ∃ (A : Scheme.{u}) (a : A ⟶ Y), IsIntegralHom a ∧ Surjective a ∧
-        ∃ d : Z ⟶ A, IsOpenImmersion d ∧ d ≫ a = π ≫ Ω.ι ∧
+    (H : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (Ω : Y.Opens) (Z : AlgebraicGeometry.Scheme.{u}) (π : Z ⟶ Ω.toScheme),
+      AlgebraicGeometry.IsIntegralHom π → AlgebraicGeometry.Surjective π →
+      ∃ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ Y), AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a ∧
+        ∃ d : Z ⟶ A, AlgebraicGeometry.IsOpenImmersion d ∧ d ≫ a = π ≫ Ω.ι ∧
           Set.range d.base = (a ⁻¹ᵁ Ω : Set A)) :
     HasFiniteLocalSections.{u} := by
   intro Y y Ω hΩ hy Z π hπflf hπsurj
-  have : IsFinite π :=
+  have : AlgebraicGeometry.IsFinite π :=
     ((Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       π).mp hπflf).1
-  have : Surjective π := hπsurj
-  have hΩaff : IsAffine Ω.toScheme := hΩ
-  have hZaff : IsAffine Z := isAffine_of_isAffineHom π
+  have : AlgebraicGeometry.Surjective π := hπsurj
+  have hΩaff : AlgebraicGeometry.IsAffine Ω.toScheme := hΩ
+  have hZaff : AlgebraicGeometry.IsAffine Z := AlgebraicGeometry.isAffine_of_isAffineHom π
   obtain ⟨A, a, haint, hasurj, d, hdopen, hdcomp, hdrange⟩ :=
     H Y Ω Z π inferInstance inferInstance
-  have : IsOpenImmersion d := hdopen
+  have : AlgebraicGeometry.IsOpenImmersion d := hdopen
   refine ⟨A, a, haint, hasurj, fun α hα => ?_⟩
   have hαmem : α ∈ d.opensRange := by
     change α ∈ Set.range d.base
@@ -147,8 +149,8 @@ theorem hasFiniteLocalSections_of_forall_integral_surjective_extension
     change a.base α ∈ Ω
     rw [hα]
     exact hy
-  refine ⟨d.opensRange, isAffineOpen_opensRange d, hαmem, d.isoOpensRange.inv, ?_⟩
-  rw [← hdcomp, ← Category.assoc, Scheme.Hom.isoOpensRange_inv_comp]
+  refine ⟨d.opensRange, AlgebraicGeometry.isAffineOpen_opensRange d, hαmem, d.isoOpensRange.inv, ?_⟩
+  rw [← hdcomp, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp]
 
 /-! ### Reduction to a reduced base in which the affine open is dense -/
 
@@ -159,21 +161,21 @@ This is the case in which restriction of sections to the open subscheme is injec
 a section over the open has a well-defined ideal of denominators; the general case reduces to
 it by `AlgebraicGeometry.hasFiniteLocalSections_of_dense`. -/
 def HasFiniteLocalSectionsOfDense : Prop :=
-  ∀ (Y : Scheme.{u}), IsReduced Y → ∀ (y : Y) (Ω : Y.Opens), IsAffineOpen Ω → y ∈ Ω →
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}), AlgebraicGeometry.IsReduced Y → ∀ (y : Y) (Ω : Y.Opens), AlgebraicGeometry.IsAffineOpen Ω → y ∈ Ω →
     Dense (Ω : Set Y) →
-    ∀ (Z : Scheme.{u}) (π : Z ⟶ Ω.toScheme), Stacks.Morphisms.IsFiniteLocallyFree π →
-      Surjective π →
-      ∃ (A : Scheme.{u}) (a : A ⟶ Y), IsIntegralHom a ∧ Surjective a ∧
-        ∀ α : A, a.base α = y → ∃ V : A.Opens, IsAffineOpen V ∧ α ∈ V ∧
+    ∀ (Z : AlgebraicGeometry.Scheme.{u}) (π : Z ⟶ Ω.toScheme), Stacks.Morphisms.IsFiniteLocallyFree π →
+      AlgebraicGeometry.Surjective π →
+      ∃ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ Y), AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a ∧
+        ∀ α : A, a.base α = y → ∃ V : A.Opens, AlgebraicGeometry.IsAffineOpen V ∧ α ∈ V ∧
           ∃ v : V.toScheme ⟶ Z, v ≫ π ≫ Ω.ι = V.ι ≫ a
 
 /-- If a closed immersion has as image the closure of an open subset `Ω` of the target, then
 the preimage of `Ω` is dense in its source: the image of the closure of that preimage is closed
 and contains `Ω`, hence is the whole image. -/
-lemma dense_preimage_of_range_eq_closure {Y' Y : Scheme.{u}} (ι : Y' ⟶ Y) [IsClosedImmersion ι]
+lemma dense_preimage_of_range_eq_closure {Y' Y : AlgebraicGeometry.Scheme.{u}} (ι : Y' ⟶ Y) [AlgebraicGeometry.IsClosedImmersion ι]
     {Ω : Y.Opens} (hr : Set.range ι.base = closure (Ω : Set Y)) :
     Dense ((ι ⁻¹ᵁ Ω : Y'.Opens) : Set Y') := by
-  have hemb := IsClosedImmersion.isClosedEmbedding ι
+  have hemb := AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding ι
   have h1 : (ι.base : Y' → Y) '' (ι.base ⁻¹' (Ω : Set Y)) = (Ω : Set Y) := by
     rw [Set.image_preimage_eq_inter_range, hr, Set.inter_eq_left]
     exact subset_closure
@@ -186,10 +188,10 @@ lemma dense_preimage_of_range_eq_closure {Y' Y : Scheme.{u}} (ι : Y' ⟶ Y) [Is
   rw [← h2, Set.image_univ, hr]
 
 /-- The base change of a surjective finite locally free morphism is again one. -/
-private theorem exists_pullback_isFiniteLocallyFree {X Y Z : Scheme.{u}} (g : X ⟶ Y)
-    (hg : Stacks.Morphisms.IsFiniteLocallyFree g) (hs : Surjective g) (θ : Z ⟶ Y) :
-    ∃ (P : Scheme.{u}) (pr : P ⟶ X) (q : P ⟶ Z), pr ≫ g = q ≫ θ ∧
-      Stacks.Morphisms.IsFiniteLocallyFree q ∧ Surjective q := by
+private theorem exists_pullback_isFiniteLocallyFree {X Y Z : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    (hg : Stacks.Morphisms.IsFiniteLocallyFree g) (hs : AlgebraicGeometry.Surjective g) (θ : Z ⟶ Y) :
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (pr : P ⟶ X) (q : P ⟶ Z), pr ≫ g = q ≫ θ ∧
+      Stacks.Morphisms.IsFiniteLocallyFree q ∧ AlgebraicGeometry.Surjective q := by
   obtain ⟨h₁, h₂, h₃⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation g).mp hg
   have := h₁
@@ -201,21 +203,21 @@ private theorem exists_pullback_isFiniteLocallyFree {X Y Z : Scheme.{u}} (g : X 
 
 /-- A point of `W` mapping into the image of an open immersion `f : U ⟶ S` has an affine open
 neighbourhood whose inclusion into `S` factors through `U`. -/
-private theorem exists_isAffineOpen_lift {S U W : Scheme.{u}} (f : U ⟶ S) [IsOpenImmersion f]
+private theorem exists_isAffineOpen_lift {S U W : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ S) [AlgebraicGeometry.IsOpenImmersion f]
     (g : W ⟶ S) (w : W) (hw : g.base w ∈ Set.range f.base) :
-    ∃ Θ : W.Opens, IsAffineOpen Θ ∧ w ∈ Θ ∧ ∃ θ : Θ.toScheme ⟶ U, θ ≫ f = Θ.ι ≫ g := by
+    ∃ Θ : W.Opens, AlgebraicGeometry.IsAffineOpen Θ ∧ w ∈ Θ ∧ ∃ θ : Θ.toScheme ⟶ U, θ ≫ f = Θ.ι ≫ g := by
   obtain ⟨-, ⟨Θ, hΘ, rfl⟩, h₁, h₂⟩ := W.isBasis_affineOpens.exists_subset_of_mem_open
     (show w ∈ (g ⁻¹ᵁ f.opensRange : Set W) from hw) (g ⁻¹ᵁ f.opensRange).is_open'
   exact ⟨Θ, hΘ, h₁,
-    IsOpenImmersion.lift f (Scheme.Opens.ι Θ ≫ g) (by rintro - ⟨p, rfl⟩; exact h₂ p.property),
-    IsOpenImmersion.lift_fac _ _ _⟩
+    AlgebraicGeometry.IsOpenImmersion.lift f (AlgebraicGeometry.Scheme.Opens.ι Θ ≫ g) (by rintro - ⟨p, rfl⟩; exact h₂ p.property),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- The product of a family of integral surjective morphisms to `S` is integral and surjective
 over `S`, with projections compatible with the structure morphisms. -/
-private theorem exists_integral_surjective_product {I : Type u} {S : Scheme.{u}}
-    {T : I → Scheme.{u}} (f : ∀ i, T i ⟶ S) (hint : ∀ i, IsIntegralHom (f i))
-    (hsurj : ∀ i, Surjective (f i)) :
-    ∃ (P : Scheme.{u}) (g : P ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+private theorem exists_integral_surjective_product {I : Type u} {S : AlgebraicGeometry.Scheme.{u}}
+    {T : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, T i ⟶ S) (hint : ∀ i, AlgebraicGeometry.IsIntegralHom (f i))
+    (hsurj : ∀ i, AlgebraicGeometry.Surjective (f i)) :
+    ∃ (P : AlgebraicGeometry.Scheme.{u}) (g : P ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
       ∃ p : ∀ i, P ⟶ T i, ∀ i, p i ≫ f i = g := by
   have := hint
   have := hsurj
@@ -242,9 +244,9 @@ theorem hasFiniteLocalSections_of_dense (H : HasFiniteLocalSectionsOfDense.{u}) 
     HasFiniteLocalSections.{u} := by
   intro Y y Ω hΩ hy Z π hπflf hπsurj
   -- The reduced closed subscheme on the closure of `Ω`, and the one on its complement.
-  set IY := Scheme.IdealSheafData.vanishingIdeal
+  set IY := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨closure (Ω : Set Y), isClosed_closure⟩ : Closeds Y) with hIY
-  set IZ := Scheme.IdealSheafData.vanishingIdeal
+  set IZ := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨(Ω : Set Y)ᶜ, Ω.isOpen.isClosed_compl⟩ : Closeds Y) with hIZ
   set Y' := IY.subscheme with hY'
   set Y'' := IZ.subscheme with hY''
@@ -262,51 +264,51 @@ theorem hasFiniteLocalSections_of_dense (H : HasFiniteLocalSectionsOfDense.{u}) 
   have hy'mem : y' ∈ (ιY ⁻¹ᵁ Ω : Y'.Opens) := by
     change ιY.base y' ∈ Ω
     rw [hy']; exact hy
-  have hΩ'aff : IsAffineOpen (ιY ⁻¹ᵁ Ω : Y'.Opens) := hΩ.preimage ιY
+  have hΩ'aff : AlgebraicGeometry.IsAffineOpen (ιY ⁻¹ᵁ Ω : Y'.Opens) := hΩ.preimage ιY
   -- The base change of the given morphism to `Ω'`.
   obtain ⟨Z', pr, π', hprcomm, hπ'flf, hπ'surj⟩ :=
     exists_pullback_isFiniteLocallyFree π hπflf hπsurj (ιY.resLE Ω (ιY ⁻¹ᵁ Ω) le_rfl)
   obtain ⟨A₀, a₀, ha₀int, ha₀surj, hsec⟩ :=
     H Y' inferInstance y' (ιY ⁻¹ᵁ Ω) hΩ'aff hy'mem hY'dense Z' π' hπ'flf hπ'surj
-  have : IsIntegralHom a₀ := ha₀int
-  have : Surjective a₀ := ha₀surj
-  have : IsIntegralHom (a₀ ≫ ιY) := inferInstance
+  have : AlgebraicGeometry.IsIntegralHom a₀ := ha₀int
+  have : AlgebraicGeometry.Surjective a₀ := ha₀surj
+  have : AlgebraicGeometry.IsIntegralHom (a₀ ≫ ιY) := inferInstance
   refine ⟨A₀ ⨿ Y'', coprod.desc (a₀ ≫ ιY) ιZ, inferInstance, ⟨fun w => ?_⟩, fun α hα => ?_⟩
   · by_cases hw : w ∈ (Ω : Set Y)
     · obtain ⟨b, hb⟩ : w ∈ Set.range ιY.base := by
         rw [hY'range]; exact subset_closure hw
       obtain ⟨α₀, hα₀⟩ := ha₀surj.surj b
       refine ⟨(coprod.inl : A₀ ⟶ A₀ ⨿ Y'') α₀, ?_⟩
-      rw [← Scheme.Hom.comp_apply, coprod.inl_desc, Scheme.Hom.comp_apply, hα₀, hb]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc, AlgebraicGeometry.Scheme.Hom.comp_apply, hα₀, hb]
     · obtain ⟨c, hc⟩ : w ∈ Set.range ιZ.base := by
         rw [hY''range]; exact hw
       refine ⟨(coprod.inr : Y'' ⟶ A₀ ⨿ Y'') c, ?_⟩
-      rw [← Scheme.Hom.comp_apply, coprod.inr_desc]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc]
       exact hc
   · have hcov : Set.range (coprod.inl : A₀ ⟶ A₀ ⨿ Y'').base ∪
         Set.range (coprod.inr : Y'' ⟶ A₀ ⨿ Y'').base = Set.univ :=
-      (isCompl_range_inl_inr A₀ Y'').sup_eq_top
+      (AlgebraicGeometry.isCompl_range_inl_inr A₀ Y'').sup_eq_top
     rcases hcov.ge (Set.mem_univ α) with ⟨α₀, rfl⟩ | ⟨c, rfl⟩
     · -- The point lies in the part over the closure of `Ω`, and over `y'`.
-      rw [← Scheme.Hom.comp_apply, coprod.inl_desc] at hα
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inl_desc] at hα
       have hα₀' : a₀.base α₀ = y' := by
-        refine (IsClosedImmersion.isClosedEmbedding ιY).injective ?_
-        rw [hy', ← Scheme.Hom.comp_apply]
+        refine (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding ιY).injective ?_
+        rw [hy', ← AlgebraicGeometry.Scheme.Hom.comp_apply]
         exact hα
       obtain ⟨V₀, hV₀aff, hα₀V₀, v₀, hv₀⟩ := hsec α₀ hα₀'
-      have hV₀affine : IsAffine V₀.toScheme := hV₀aff
+      have hV₀affine : AlgebraicGeometry.IsAffine V₀.toScheme := hV₀aff
       refine ⟨(V₀.ι ≫ (coprod.inl : A₀ ⟶ A₀ ⨿ Y'')).opensRange,
-        isAffineOpen_opensRange _, ⟨⟨α₀, hα₀V₀⟩, rfl⟩,
+        AlgebraicGeometry.isAffineOpen_opensRange _, ⟨⟨α₀, hα₀V₀⟩, rfl⟩,
         (V₀.ι ≫ (coprod.inl : A₀ ⟶ A₀ ⨿ Y'')).isoOpensRange.inv ≫ v₀ ≫ pr, ?_⟩
-      rw [← Scheme.Hom.isoOpensRange_inv_comp (V₀.ι ≫ (coprod.inl : A₀ ⟶ A₀ ⨿ Y''))]
+      rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp (V₀.ι ≫ (coprod.inl : A₀ ⟶ A₀ ⨿ Y''))]
       simp only [Category.assoc, coprod.inl_desc, reassoc_of% hprcomm,
-        Scheme.Hom.resLE_comp_ι, reassoc_of% hv₀]
+        AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, reassoc_of% hv₀]
     · -- No point of the complement part lies over `y`, which is in `Ω`.
       exfalso
       have hmem : ιZ.base c ∈ (Ω : Set Y)ᶜ := by
         rw [← hY''range]; exact Set.mem_range_self c
       refine hmem ?_
-      rw [← Scheme.Hom.comp_apply, coprod.inr_desc] at hα
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, coprod.inr_desc] at hα
       rw [hα]
       exact hy
 
@@ -344,22 +346,22 @@ change; the section is then shrunk until it lands in a single member of `𝒲 j`
 base changed along it. That the morphism produced is again finite locally free, and not merely
 integral, is what lets the hypothesis be applied to it a second time. -/
 theorem exists_integralChart_of_hasFiniteLocalSections (hLS : HasFiniteLocalSections.{u})
-    {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    {𝒰 : S.OpenCover.{w}} {W : 𝒰.I₀ → Scheme.{u}} {g₁ : ∀ j, W j ⟶ 𝒰.X j}
-    {𝒲 : ∀ j, (W j).OpenCover.{w}} {T : ∀ j, (𝒲 j).I₀ → Scheme.{u}}
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    {𝒰 : S.OpenCover.{w}} {W : 𝒰.I₀ → AlgebraicGeometry.Scheme.{u}} {g₁ : ∀ j, W j ⟶ 𝒰.X j}
+    {𝒲 : ∀ j, (W j).OpenCover.{w}} {T : ∀ j, (𝒲 j).I₀ → AlgebraicGeometry.Scheme.{u}}
     {h₁ : ∀ j k, T j k ⟶ (𝒲 j).X k}
-    (hg₁ : ∀ j, Surjective (g₁ j))
+    (hg₁ : ∀ j, AlgebraicGeometry.Surjective (g₁ j))
     (hg₂ : ∀ j, Stacks.Morphisms.IsFiniteLocallyFree (g₁ j))
-    (hh₁ : ∀ j k, Surjective (h₁ j k))
+    (hh₁ : ∀ j k, AlgebraicGeometry.Surjective (h₁ j k))
     (hh₂ : ∀ j k, Stacks.Morphisms.IsFiniteLocallyFree (h₁ j k))
     (hfac : ∀ j k, ∃ i, ∃ l : T j k ⟶ X i,
       l ≫ f i = h₁ j k ≫ (𝒲 j).f k ≫ g₁ j ≫ 𝒰.f j)
     (x : S) :
-    ∃ (A : Scheme.{u}) (a : A ⟶ S), IsIntegralHom a ∧ Surjective a ∧
-      ∀ α : A, a.base α = x → ∃ V : A.Opens, IsAffineOpen V ∧ α ∈ V ∧
-        ∃ (T' : Scheme.{u}) (q : T' ⟶ V.toScheme),
-          Stacks.Morphisms.IsFiniteLocallyFree q ∧ Surjective q ∧
+    ∃ (A : AlgebraicGeometry.Scheme.{u}) (a : A ⟶ S), AlgebraicGeometry.IsIntegralHom a ∧ AlgebraicGeometry.Surjective a ∧
+      ∀ α : A, a.base α = x → ∃ V : A.Opens, AlgebraicGeometry.IsAffineOpen V ∧ α ∈ V ∧
+        ∃ (T' : AlgebraicGeometry.Scheme.{u}) (q : T' ⟶ V.toScheme),
+          Stacks.Morphisms.IsFiniteLocallyFree q ∧ AlgebraicGeometry.Surjective q ∧
           ∃ i, ∃ l : T' ⟶ X i, l ≫ f i = q ≫ V.ι ≫ a := by
   classical
   set j := 𝒰.idx x with hj
@@ -375,25 +377,25 @@ theorem exists_integralChart_of_hasFiniteLocalSections (hLS : HasFiniteLocalSect
   set k := (𝒲 j).idx ((v ≫ e).base ⟨α, hαV⟩) with hk
   obtain ⟨Θ, hΘaff, hαΘ, θk, hθk⟩ :=
     exists_isAffineOpen_lift ((𝒲 j).f k) (v ≫ e) ⟨α, hαV⟩ ((𝒲 j).covers _)
-  have hΘaffine : IsAffine Θ.toScheme := hΘaff
+  have hΘaffine : AlgebraicGeometry.IsAffine Θ.toScheme := hΘaff
   obtain ⟨T₀, pr, q₀, hprcomm, hq₀flf, hq₀surj⟩ :=
     exists_pullback_isFiniteLocallyFree (h₁ j k) (hh₂ j k) (hh₁ j k) θk
   obtain ⟨hq₀fin, hq₀flat, hq₀lfp⟩ :=
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       q₀).mp hq₀flf
-  have : IsFinite q₀ := hq₀fin
-  have : Flat q₀ := hq₀flat
-  have : LocallyOfFinitePresentation q₀ := hq₀lfp
-  have : Surjective q₀ := hq₀surj
+  have : AlgebraicGeometry.IsFinite q₀ := hq₀fin
+  have : AlgebraicGeometry.Flat q₀ := hq₀flat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation q₀ := hq₀lfp
+  have : AlgebraicGeometry.Surjective q₀ := hq₀surj
   refine ⟨(Θ.ι ≫ V.ι).opensRange,
-    isAffineOpen_opensRange (Θ.ι ≫ V.ι), ⟨⟨⟨α, hαV⟩, hαΘ⟩, rfl⟩,
+    AlgebraicGeometry.isAffineOpen_opensRange (Θ.ι ≫ V.ι), ⟨⟨⟨α, hαV⟩, hαΘ⟩, rfl⟩,
     T₀, q₀ ≫ (Θ.ι ≫ V.ι).isoOpensRange.hom,
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation
       _).mpr ⟨inferInstance, inferInstance, inferInstance⟩, inferInstance, ?_⟩
   obtain ⟨i, l, hl⟩ := hfac j k
   refine ⟨i, pr ≫ l, ?_⟩
   simp only [Category.assoc, hl, reassoc_of% hprcomm, reassoc_of% hθk, reassoc_of% hZcomm,
-    hι', hv, Scheme.Hom.isoOpensRange_hom_ι_assoc]
+    hι', hv, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι_assoc]
 
 /-- **[Stacks, Tag 0CNZ] for an arbitrary base**, granted [Stacks, Tag 0570] in the form
 `AlgebraicGeometry.HasQuasiFiniteSlices` and `AlgebraicGeometry.HasFiniteLocalSections`: an
@@ -409,12 +411,12 @@ applies [Stacks, Tag 0CNX] twice.
 This is not tagged: it is conditional on two hypotheses this library does not prove. -/
 theorem exists_integral_surjective_refinement_of_hasFiniteLocalSections
     (h0570 : HasQuasiFiniteSlices.{u}) (hLS : HasFiniteLocalSections.{u})
-    {I : Type v} {S : Scheme.{u}}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
-      ∃ (J : Type u) (U : J → Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
-        Presieve.ofArrows U ι ∈ Scheme.zariskiPrecoverage S' ∧
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
+      ∃ (J : Type u) (U : J → AlgebraicGeometry.Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
+        Presieve.ofArrows U ι ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S' ∧
           ∀ c, ∃ i, ∃ t : U c ⟶ X i, ι c ≫ g = t ≫ f i := by
   classical
   obtain ⟨𝒰, W, g₁, 𝒲, T, h₁, hg, hh, -, hfac⟩ :=
@@ -427,8 +429,8 @@ theorem exists_integral_surjective_refinement_of_hasFiniteLocalSections
   choose V hVaff hVmem T' q hqflf hqsurj iIdx lMap hlMap using hV
   -- Section `q` over an integral cover of `A x`, by the hypothesis again.
   have hBex : ∀ (x : S) (α : A x) (hα : (a x).base α = x),
-      ∃ (B : Scheme.{u}) (b : B ⟶ A x), IsIntegralHom b ∧ Surjective b ∧
-        ∀ β : B, b.base β = α → ∃ V' : B.Opens, IsAffineOpen V' ∧ β ∈ V' ∧
+      ∃ (B : AlgebraicGeometry.Scheme.{u}) (b : B ⟶ A x), AlgebraicGeometry.IsIntegralHom b ∧ AlgebraicGeometry.Surjective b ∧
+        ∀ β : B, b.base β = α → ∃ V' : B.Opens, AlgebraicGeometry.IsAffineOpen V' ∧ β ∈ V' ∧
           ∃ v : V'.toScheme ⟶ T' x α hα,
             v ≫ q x α hα ≫ (V x α hα).ι = V'.ι ≫ b := fun x α hα =>
     hLS (A x) α (V x α hα) (hVaff x α hα) (hVmem x α hα) (T' x α hα) (q x α hα)
@@ -449,7 +451,7 @@ theorem exists_integral_surjective_refinement_of_hasFiniteLocalSections
   have hαover : ∀ z : S', (a (g.base z)).base ((pC (g.base z) ≫ c (g.base z)).base z)
       = g.base z := by
     intro z
-    rw [← Scheme.Hom.comp_apply, Category.assoc, hpC (g.base z)]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, hpC (g.base z)]
   set idx : ∀ z : S', {α : A (g.base z) // (a (g.base z)).base α = g.base z} :=
     fun z => ⟨(pC (g.base z) ≫ c (g.base z)).base z, hαover z⟩ with hidx
   set φ : ∀ z : S', S' ⟶ B (g.base z) (idx z).val (idx z).property :=
@@ -461,22 +463,23 @@ theorem exists_integral_surjective_refinement_of_hasFiniteLocalSections
   have hβover : ∀ z : S', (b (g.base z) (idx z).val (idx z).property).base ((φ z).base z)
       = (idx z).val := by
     intro z
-    rw [← Scheme.Hom.comp_apply, hφb z]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hφb z]
   choose Vz hVzaff hVzmem vz hvz using
     fun z : S' => hsec (g.base z) (idx z).val (idx z).property ((φ z).base z) (hβover z)
   refine ⟨S', g, hgint, hgsurj, S',
     fun z => ((φ z) ⁻¹ᵁ Vz z).toScheme, fun z => ((φ z) ⁻¹ᵁ Vz z).ι, ?_, ?_⟩
-  · rw [Scheme.ofArrows_mem_precoverage_iff (P := @IsOpenImmersion)]
+  · rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)]
     refine ⟨fun z => ⟨z, ?_⟩, fun z => inferInstance⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hVzmem z
   · intro z
     refine ⟨iIdx (g.base z) (idx z).val (idx z).property,
       (φ z).resLE (Vz z) ((φ z) ⁻¹ᵁ Vz z) le_rfl ≫ vz z ≫
         lMap (g.base z) (idx z).val (idx z).property, ?_⟩
-    simp only [Category.assoc, hlMap, reassoc_of% hvz z, Scheme.Hom.resLE_comp_ι_assoc,
+    simp only [Category.assoc, hlMap, reassoc_of% hvz z, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc,
       reassoc_of% hφb z, hpC]
 
 end AlgebraicGeometry
 
 end
+end Stacks

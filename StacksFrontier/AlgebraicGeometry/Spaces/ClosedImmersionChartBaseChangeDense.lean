@@ -54,13 +54,15 @@ section, and deduces the full-faithfulness assertions of Stacks 04E5 for a close
 * [Stacks Project, Tag 000R](https://stacks.math.columbia.edu/tag/000R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Lifting étale schemes across a closed immersion, with bounded lifts -/
 
@@ -71,51 +73,51 @@ of size below `κ`, so lies in the size-bounded category `Sch_κ`. -/
 @[ega "IV 18.1.1" "special case"]
 theorem exists_etale_bounded_zariskiCover_baseChange_of_isClosedImmersion
     {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (hsl : Cardinal.IsStrongPrelimit κ)
-    {Z P U : Scheme.{u}} (i : Z ⟶ P) (hi : IsClosedImmersion i) (hP : P.size < κ)
-    (p : U ⟶ Z) (hp : Etale p) :
-    ∃ (J : Type u) (V : J → Scheme.{u}) (q : ∀ j, V j ⟶ P)
+    {Z P U : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ P) (hi : AlgebraicGeometry.IsClosedImmersion i) (hP : (AlgebraicGeometry.Scheme.size P) < κ)
+    (p : U ⟶ Z) (hp : AlgebraicGeometry.Etale p) :
+    ∃ (J : Type u) (V : J → AlgebraicGeometry.Scheme.{u}) (q : ∀ j, V j ⟶ P)
       (g : ∀ j, pullback (q j) i ⟶ U),
-      (∀ j, Etale (q j)) ∧ (∀ j, (V j).size < κ) ∧
+      (∀ j, AlgebraicGeometry.Etale (q j)) ∧ (∀ j, (AlgebraicGeometry.Scheme.size (V j)) < κ) ∧
         (∀ j, g j ≫ p = pullback.snd (q j) i) ∧
-          Presieve.ofArrows (fun j ↦ pullback (q j) i) g ∈ Scheme.zariskiPrecoverage U := by
+          Presieve.ofArrows (fun j ↦ pullback (q j) i) g ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage U := by
   classical
-  have : IsClosedImmersion i := hi
-  have : Etale p := hp
+  have : AlgebraicGeometry.IsClosedImmersion i := hi
+  have : AlgebraicGeometry.Etale p := hp
   obtain ⟨J₀, V₀, q₀, g₀, hq₀, hgp₀, hcov₀⟩ :=
     exists_etale_zariskiCover_baseChange_of_isClosedImmersion i p
-  rw [Scheme.ofArrows_mem_precoverage_iff] at hcov₀
-  have : ∀ j, Etale (q₀ j) := hq₀
+  rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff] at hcov₀
+  have : ∀ j, AlgebraicGeometry.Etale (q₀ j) := hq₀
   refine ⟨Σ j : J₀, (V₀ j).affineOpenCover.I₀,
-    fun k ↦ Spec ((V₀ k.1).affineOpenCover.X k.2),
+    fun k ↦ AlgebraicGeometry.Spec ((V₀ k.1).affineOpenCover.X k.2),
     fun k ↦ (V₀ k.1).affineOpenCover.f k.2 ≫ q₀ k.1,
     fun k ↦ (pullbackRightPullbackFstIso (q₀ k.1) i ((V₀ k.1).affineOpenCover.f k.2)).inv ≫
       pullback.snd ((V₀ k.1).affineOpenCover.f k.2) (pullback.fst (q₀ k.1) i) ≫ g₀ k.1,
     fun k ↦ ?_, fun k ↦ ?_, fun k ↦ ?_, ?_⟩
   · infer_instance
-  · have : Etale ((V₀ k.1).affineOpenCover.f k.2 ≫ q₀ k.1) := inferInstance
+  · have : AlgebraicGeometry.Etale ((V₀ k.1).affineOpenCover.f k.2 ≫ q₀ k.1) := inferInstance
     exact Scheme.size_lt_of_locallyOfFiniteType_of_affineCover hκ hsl
       ((V₀ k.1).affineOpenCover.f k.2 ≫ q₀ k.1)
-      (I := PUnit.{u + 1}) (fun _ ↦ ⟨⊤, isAffineOpen_top _⟩) (by simp)
+      (I := PUnit.{u + 1}) (fun _ ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) (by simp)
       ((le_of_eq mk_punit).trans (one_le_aleph0.trans
-        (P.aleph0_le_size.trans (self_le_power _ one_le_aleph0)))) hP
+        ((AlgebraicGeometry.Scheme.aleph0_le_size P).trans (self_le_power _ one_le_aleph0)))) hP
   · rw [Category.assoc, Category.assoc, hgp₀ k.1]
     exact pullbackRightPullbackFstIso_inv_snd_snd (q₀ k.1) i ((V₀ k.1).affineOpenCover.f k.2)
-  · rw [Scheme.ofArrows_mem_precoverage_iff]
+  · rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, fun k ↦ ?_⟩
     · obtain ⟨j, y, hy⟩ := hcov₀.1 x
       obtain ⟨z, hz⟩ := (V₀ j).affineOpenCover.covers (pullback.fst (q₀ j) i y)
-      obtain ⟨w, hw⟩ := Scheme.IsJointlySurjectivePreserving.exists_preimage_snd_triplet_of_prop
-        (P := @IsOpenImmersion)
+      obtain ⟨w, hw⟩ := AlgebraicGeometry.Scheme.IsJointlySurjectivePreserving.exists_preimage_snd_triplet_of_prop
+        (P := @AlgebraicGeometry.IsOpenImmersion)
         ((V₀ j).affineOpenCover.map_prop
           ((V₀ j).affineOpenCover.idx (pullback.fst (q₀ j) i y))) z y hz
       refine ⟨⟨j, (V₀ j).affineOpenCover.idx (pullback.fst (q₀ j) i y)⟩,
         (pullbackRightPullbackFstIso (q₀ j) i
           ((V₀ j).affineOpenCover.f
             ((V₀ j).affineOpenCover.idx (pullback.fst (q₀ j) i y)))).hom w, ?_⟩
-      rw [← Scheme.Hom.comp_apply, ← Category.assoc, Iso.hom_inv_id, Category.id_comp,
-        Scheme.Hom.comp_apply, hw, hy]
-    · have : IsOpenImmersion (g₀ k.1) := hcov₀.2 k.1
-      have : IsOpenImmersion ((V₀ k.1).affineOpenCover.f k.2) :=
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← Category.assoc, Iso.hom_inv_id, Category.id_comp,
+        AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hy]
+    · have : AlgebraicGeometry.IsOpenImmersion (g₀ k.1) := hcov₀.2 k.1
+      have : AlgebraicGeometry.IsOpenImmersion ((V₀ k.1).affineOpenCover.f k.2) :=
         (V₀ k.1).affineOpenCover.map_prop k.2
       infer_instance
 
@@ -123,7 +125,7 @@ theorem exists_etale_bounded_zariskiCover_baseChange_of_isClosedImmersion
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- For a representable morphism `f : X ⟶ Y` of algebraic spaces, an étale scheme chart `V` of
@@ -254,13 +256,13 @@ base-changed charts is étale. -/
 theorem etale_chartHomGraphSection (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
     {U V : SmallEtale B S hS Y.obj}
     (φ : (smallBaseChange B S hS f hf).obj U ⟶ (smallBaseChange B S hS f hf).obj V) :
-    Etale ((BigFppfOver.toScheme B S hS).map (chartHomGraphSection B S hS f hf φ)) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (chartHomGraphSection B S hS f hf φ)) := by
   have hpb := (IsPullback.of_hasPullback (V.property.rep.snd U.obj.hom)
     (hf.snd U.obj.hom)).map (BigFppfOver.toScheme B S hS)
-  have hsndet : Etale ((BigFppfOver.toScheme B S hS).map
+  have hsndet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (pullback.snd (V.property.rep.snd U.obj.hom) (hf.snd U.obj.hom))) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb (V.property.property_snd U.obj.hom)
-  have hone : Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj
+  have hone : AlgebraicGeometry.Etale (𝟙 ((BigFppfOver.toScheme B S hS).obj
     ((smallBaseChange B S hS f hf).obj U).obj.left)) := inferInstance
   refine MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale.{u})
     (W' := @AlgebraicGeometry.Etale.{u})
@@ -351,3 +353,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

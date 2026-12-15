@@ -65,15 +65,17 @@ the composite is not a covering set for a tag of its own.
 * [Stacks Project, Tag 0CU9](https://stacks.math.columbia.edu/tag/0CU9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 
 /-- **The chart restriction of the direct image along a morphism of represented algebraic spaces
@@ -86,24 +88,24 @@ noncomputable def restrictToChartSchemePushforwardIdEtaleChartIso
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T)
         ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj
           (representedSmallEtaleModule B S hS T' M)) (idEtaleChart B S hS T) ≅
-      (Scheme.Modules.pushforward
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
         (restrictToChartScheme B S hS (yoneda.obj T')
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T')
           (representedSmallEtaleModule B S hS T' M) (idEtaleChart B S hS T')) :=
   restrictToChartSchemeIdEtaleChartIso B S hS T _ ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj T) T.left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS T).inverse.mapIso
           (representedModulePushforwardObjIso B S hS g M).symm ≪≫
         ((representedSmallEtaleModuleEquivalence B S hS T).unitIso.app
           ((SheafOfModules.pushforward.{u}
             (representedSchemeStructureMapRing B S hS g)).obj M)).symm) ≪≫
-    _root_.AlgebraicGeometry.SmallEtale.restrictModulePushforwardObjIso
+    SmallEtale.restrictModulePushforwardObjIso
       (associatedBigEtaleSite B) g.left M ≪≫
-    (Scheme.Modules.pushforward
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
-      ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (AlgebraicGeometry.Scheme.Modules.pushforward
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
+      ((SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T') T'.left.property).mapIso
           ((representedSmallEtaleModuleEquivalence B S hS T').unitIso.app M) ≪≫
         (restrictToChartSchemeIdEtaleChartIso B S hS T'
@@ -123,8 +125,8 @@ noncomputable def restrictToChartSchemePushforwardIdEtaleChartIso'
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T)
         ((modulePushforward B S hS (representedSpaceMap B S hS g)).obj F)
         (idEtaleChart B S hS T) ≅
-      (Scheme.Modules.pushforward
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
+      (AlgebraicGeometry.Scheme.Modules.pushforward
+          (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
         (restrictToChartScheme B S hS (yoneda.obj T')
           (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T') F (idEtaleChart B S hS T')) :=
   let e : representedSmallEtaleModule B S hS T'
@@ -135,8 +137,8 @@ noncomputable def restrictToChartSchemePushforwardIdEtaleChartIso'
       ((modulePushforward B S hS (representedSpaceMap B S hS g)).mapIso e).symm ≪≫
     restrictToChartSchemePushforwardIdEtaleChartIso B S hS g
       ((representedSmallEtaleModuleEquivalence B S hS T').inverse.obj F) ≪≫
-    (Scheme.Modules.pushforward
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).mapIso
       ((restrictToChartSchemeFunctor B S hS (yoneda.obj T')
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T')
         (idEtaleChart B S hS T')).mapIso e)
@@ -144,3 +146,4 @@ noncomputable def restrictToChartSchemePushforwardIdEtaleChartIso'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

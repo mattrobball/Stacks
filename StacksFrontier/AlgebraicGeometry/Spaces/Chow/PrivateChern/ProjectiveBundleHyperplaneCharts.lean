@@ -51,27 +51,29 @@ Stacks 0ERV).
 * [Stacks Project, Tag 01OE](https://stacks.math.columbia.edu/tag/01OE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Restriction
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restriction to the scheme of an inverse image along a morphism of represented spaces**
 is the scheme-theoretic inverse image of the restriction, for a quasi-coherent module. -/
 def representedRestrictionPullbackIso {T P : BigFppfOver B S hS} (φ : T ⟶ P)
     (M : Modules.{u, u} B S hS (yoneda.obj P) (isAlgebraicSpace_yoneda B S hS P))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     representedRestriction B S hS T ((modulePullback B S hS (representedSpaceMap B S hS φ)).obj M) ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map φ)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map φ)).obj
         (representedZariskiModule B S hS P M) :=
   restrictToChartSchemeIdEtaleChartIso B S hS T _ ≪≫
     (representedZariskiModulePullbackIso B S hS φ (relativelyRepresentable_yoneda_map B S hS φ)
@@ -87,7 +89,7 @@ variable (D : BaseSpaceDimensionSituation.{u}) {X : D.Ambient} {sX : X ⟶ D.spa
 /-- An affine scheme étale over a good algebraic space is good. -/
 theorem isGood_of_isEtale_of_isAffine {Y : D.Ambient} (sY : Y ⟶ D.space) (hY : D.IsGood sY)
     {W : BigFppfOver D.site D.base D.base_mem}
-    (hW : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj W))
     (g : yoneda.obj W ⟶ Y) (hg : IsEtale D.site D.base D.base_mem g) :
     D.IsGood (g ≫ sY) :=
   ⟨isAlgebraicSpace_yoneda D.site D.base D.base_mem W,
@@ -103,25 +105,25 @@ Every point of a good `Y` over `X` lies in the image of an étale morphism `g : 
 affine scheme whose composite to `X` factors through the presenting chart `U` of `X`, landing in
 an affine open `V ⊆ U` over which every base change of the chart projective bundle `𝐏(ℰ_U)`
 carries a hyperplane chain of sections of `𝒪(1)`. -/
-theorem exists_affine_etale_chart_hyperplaneChain [E.IsQuasicoherentOnSite] (d : ℕ)
+theorem exists_affine_etale_chart_hyperplaneChain [(SheafOfModules.IsQuasicoherentOnSite E)] (d : ℕ)
     (hr : IsFiniteLocallyFreeOfRank D sX hX E (d + 1)) {Y : D.Ambient} (sY : Y ⟶ D.space)
     (hY : D.IsGood sY) (f : Y ⟶ X) (y : points D.site D.base D.base_mem Y) :
     ∃ (Wst : BigFppfOver D.site D.base D.base_mem) (g : yoneda.obj Wst ⟶ Y)
       (α : Wst ⟶ (bundleBaseChart (goodSpace hX)).obj.left)
       (V0 : (chartScheme (bundleBaseChart (goodSpace hX))).Opens)
       (w0 : (BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst ⟶ V0.toScheme),
-      IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst) ∧
       IsEtale D.site D.base D.base_mem g ∧
       y ∈ Set.range (pointsMap D.site D.base D.base_mem (yoneda.obj Wst) g) ∧
       yoneda.map α ≫ (bundleBaseChart (goodSpace hX)).obj.hom = g ≫ f ∧
       w0 ≫ V0.ι = (BigFppfOver.toScheme D.site D.base D.base_mem).map α ∧
-      ∀ (Q : Scheme.{u}) (c : Q ⟶ chartBundle (X := goodSpace hX) E (bundleBaseChart (goodSpace
+      ∀ (Q : AlgebraicGeometry.Scheme.{u}) (c : Q ⟶ chartBundle (X := goodSpace hX) E (bundleBaseChart (goodSpace
           hX)))
         (q' : Q ⟶ V0.toScheme)
         (_ : IsPullback c q' (chartBundleToChart (X := goodSpace hX) E (bundleBaseChart (goodSpace
             hX))) V0.ι),
         Stacks.Chow.HasHyperplaneChain d q'
-          ((Scheme.Modules.pullback c).obj (chartBundleTwist (X := goodSpace hX) E (bundleBaseChart
+          ((AlgebraicGeometry.Scheme.Modules.pullback c).obj (chartBundleTwist (X := goodSpace hX) E (bundleBaseChart
               (goodSpace hX)))) := by
   let 𝒯 := BigFppfOver.toScheme D.site D.base D.base_mem
   let U0 := bundleBaseChart (goodSpace hX)
@@ -139,14 +141,14 @@ theorem exists_affine_etale_chart_hyperplaneChain [E.IsQuasicoherentOnSite] (d :
   let b : V ⟶ Wy := hU0e.rep.snd f'
   have hsqV : yoneda.map a ≫ U0.obj.hom = yoneda.map b ≫ f' := (hU0e.rep.isPullback' f').w
   have hpb := hU0e.rep.isPullback f'
-  have hbs : Surjective (𝒯.map b) := hU0s.property f' _ _ hpb
-  have hbe : Etale (𝒯.map b) := hU0e.property f' _ _ hpb
+  have hbs : AlgebraicGeometry.Surjective (𝒯.map b) := hU0s.property f' _ _ hpb
+  have hbe : AlgebraicGeometry.Etale (𝒯.map b) := hU0e.property f' _ _ hpb
   have := hbe
   -- a point of `V` over `y1`
   obtain ⟨v1, hv1⟩ := (surjective_iff_surjective_pointsMap D.site D.base D.base_mem (yoneda.obj Wy)
     (isAlgebraicSpace_yoneda D.site D.base D.base_mem Wy) V (yoneda.map b)).1
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff D.site D.base D.base_mem
-      (@Surjective) b).2 hbs) y1
+      (@AlgebraicGeometry.Surjective) b).2 hbs) y1
   let v := pointsEquivScheme D.site D.base D.base_mem V v1
   -- an affine open of the chart over which the projective bundle has a hyperplane chain
   have := isFiniteLocallyFreeOfRank_chartBundleModule (X := goodSpace hX) E d hr U0
@@ -159,7 +161,7 @@ theorem exists_affine_etale_chart_hyperplaneChain [E.IsQuasicoherentOnSite] (d :
     Stacks.Chow.exists_isAffineOpen_hasHyperplaneChain_projectiveBundle
       d (chartBundleModule (X := goodSpace hX) E U0) (𝒯.map a v)
   obtain ⟨W, hW, hvW, hWle⟩ :=
-    exists_isAffineOpen_mem_and_subset (x := v) (U := 𝒯.map a ⁻¹ᵁ V0) hu
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := v) (U := 𝒯.map a ⁻¹ᵁ V0) hu
   let Wst := openSub V W
   let j := openSubHom V W
   have hj : 𝒯.map j = W.ι := toScheme_map_openSubHom _ _ _ V W
@@ -167,19 +169,19 @@ theorem exists_affine_etale_chart_hyperplaneChain [E.IsQuasicoherentOnSite] (d :
   have hge : IsEtale D.site D.base D.base_mem g := by
     refine isEtale_comp D.site D.base D.base_mem ?_ hψe
     refine (isEtale_iff_presheaf_of_yoneda D.site D.base D.base_mem _).2
-      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff D.site D.base D.base_mem (@Etale)
+      ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff D.site D.base D.base_mem (@AlgebraicGeometry.Etale)
         (j ≫ b)).2 ?_)
     rw [Functor.map_comp, hj]
-    exact MorphismProperty.comp_mem _ _ _ (inferInstance : Etale W.ι) hbe
-  have hWa : IsAffine (𝒯.obj Wst) := hW
+    exact MorphismProperty.comp_mem _ _ _ (inferInstance : AlgebraicGeometry.Etale W.ι) hbe
+  have hWa : AlgebraicGeometry.IsAffine (𝒯.obj Wst) := hW
   have hWg : D.IsGood (g ≫ sY) := isGood_of_isEtale_of_isAffine D sY hY hWa g hge
   -- the morphism `W ⟶ V0`
   have hrange : Set.range (W.ι ≫ 𝒯.map a) ⊆ Set.range V0.ι := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hWle x.property
-  let w0 : W.toScheme ⟶ V0.toScheme := IsOpenImmersion.lift V0.ι (W.ι ≫ 𝒯.map a) hrange
-  have hw0 : w0 ≫ V0.ι = W.ι ≫ 𝒯.map a := IsOpenImmersion.lift_fac _ _ _
+  let w0 : W.toScheme ⟶ V0.toScheme := AlgebraicGeometry.IsOpenImmersion.lift V0.ι (W.ι ≫ 𝒯.map a) hrange
+  have hw0 : w0 ≫ V0.ι = W.ι ≫ 𝒯.map a := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hbot : yoneda.map (j ≫ a) ≫ U0.obj.hom = g ≫ f := by
     simp only [g, f', Functor.map_comp, Category.assoc] at hsqV ⊢
     rw [hsqV]
@@ -199,16 +201,16 @@ theorem exists_affine_etale_chart_hyperplaneChain [E.IsQuasicoherentOnSite] (d :
 /-- **The base change of the projective bundle to a chart over the presenting chart.** For an
 étale `g : h_W ⟶ Y` whose composite to `X` factors through the presenting chart `U` by `α`, the
 represented space of `T = W ×_U 𝐏(ℰ_U)` is the base change of `Q = Y ×_X 𝐏(ℰ)` along `g`. -/
-theorem exists_isPullback_chartBundle [E.IsQuasicoherentOnSite]
+theorem exists_isPullback_chartBundle [(SheafOfModules.IsQuasicoherentOnSite E)]
     [HasPullbacks (BigFppfOver D.site D.base D.base_mem)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) {Y : D.Ambient} (f : Y ⟶ X)
     {Wst : BigFppfOver D.site D.base D.base_mem} (g : yoneda.obj Wst ⟶ Y)
     (α : Wst ⟶ (bundleBaseChart (goodSpace hX)).obj.left)
     (hα : yoneda.map α ≫ (bundleBaseChart (goodSpace hX)).obj.hom = g ≫ f) :
-    ∃ g' : yoneda.obj (pullback α ((projectiveBundleChartFamily (X := goodSpace hX) E
+    ∃ g' : yoneda.obj (Limits.pullback α ((projectiveBundleChartFamily (X := goodSpace hX) E
         hfree).siteToChart
         (bundleBaseChart (goodSpace hX)))) ⟶
-        pullback f (projectiveBundleProj (X := goodSpace hX) E hfree).hom,
+        Limits.pullback f (projectiveBundleProj (X := goodSpace hX) E hfree).hom,
       IsPullback g' (yoneda.map (pullback.fst _ _))
         (pullback.fst f (projectiveBundleProj (X := goodSpace hX) E hfree).hom) g ∧
       g' ≫ pullback.snd f (projectiveBundleProj (X := goodSpace hX) E hfree).hom =
@@ -228,7 +230,7 @@ theorem exists_isPullback_chartBundle [E.IsQuasicoherentOnSite]
 chart `W ⟶ U` landing in an affine open `V ⊆ U` over which the chart bundle has a hyperplane
 chain, the restriction to `T` of any module isomorphic to the inverse image of `𝒪_P(1)` has a
 hyperplane chain of sections over `W`. -/
-theorem hasHyperplaneChain_representedRestriction [E.IsQuasicoherentOnSite]
+theorem hasHyperplaneChain_representedRestriction [(SheafOfModules.IsQuasicoherentOnSite E)]
     [HasPullbacks (BigFppfOver D.site D.base D.base_mem)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (d : ℕ)
     {Wst : BigFppfOver D.site D.base D.base_mem} (α : Wst ⟶ (bundleBaseChart (goodSpace
@@ -236,16 +238,16 @@ theorem hasHyperplaneChain_representedRestriction [E.IsQuasicoherentOnSite]
     (V0 : (chartScheme (bundleBaseChart (goodSpace hX))).Opens)
     (w0 : (BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst ⟶ V0.toScheme)
     (hw0 : w0 ≫ V0.ι = (BigFppfOver.toScheme D.site D.base D.base_mem).map α)
-    (hV0 : ∀ (Q : Scheme.{u}) (c : Q ⟶ chartBundle (X := goodSpace hX) E (bundleBaseChart (goodSpace
+    (hV0 : ∀ (Q : AlgebraicGeometry.Scheme.{u}) (c : Q ⟶ chartBundle (X := goodSpace hX) E (bundleBaseChart (goodSpace
         hX)))
         (q' : Q ⟶ V0.toScheme)
         (_ : IsPullback c q' (chartBundleToChart (X := goodSpace hX) E (bundleBaseChart (goodSpace
             hX)))
           V0.ι),
         Stacks.Chow.HasHyperplaneChain d q'
-          ((Scheme.Modules.pullback c).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback c).obj
             (chartBundleTwist (X := goodSpace hX) E (bundleBaseChart (goodSpace hX)))))
-    (N : Modules.{u, u} D.site D.base D.base_mem (yoneda.obj (pullback α
+    (N : Modules.{u, u} D.site D.base D.base_mem (yoneda.obj (Limits.pullback α
       ((projectiveBundleChartFamily (X := goodSpace hX) E hfree).siteToChart (bundleBaseChart
           (goodSpace hX)))))
       (isAlgebraicSpace_yoneda _ _ _ _))
@@ -268,7 +270,7 @@ theorem hasHyperplaneChain_representedRestriction [E.IsQuasicoherentOnSite]
     (IsPullback.of_hasPullback α c0).flip.map 𝒯
   have hQ := IsPullback.of_hasPullback
     (chartBundleToChart (X := goodSpace hX) E (bundleBaseChart (goodSpace hX))) V0.ι
-  let ψT : 𝒯.obj (pullback α c0) ⟶ pullback
+  let ψT : 𝒯.obj (Limits.pullback α c0) ⟶ Limits.pullback
       (chartBundleToChart (X := goodSpace hX) E (bundleBaseChart (goodSpace hX))) V0.ι :=
     pullback.lift (𝒯.map (pullback.snd α c0)) (𝒯.map (pullback.fst α c0) ≫ w0)
       (by rw [Category.assoc, hw0]; exact hT.w)
@@ -277,24 +279,24 @@ theorem hasHyperplaneChain_representedRestriction [E.IsQuasicoherentOnSite]
     refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) hQ
     rw [hψ₁, hw0]
     exact hT
-  have hM : ((modulePullback D.site D.base D.base_mem (projectiveBundleAtlas (X := goodSpace hX) E
-      hfree)).obj (projectiveBundleTwist (X := goodSpace hX) E hfree).obj).IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback D.site D.base D.base_mem (projectiveBundleAtlas (X := goodSpace hX) E
+      hfree)).obj (projectiveBundleTwist (X := goodSpace hX) E hfree).obj)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite D.site D.base D.base_mem _ _
       (projectiveBundleTwist (X := goodSpace hX) E hfree).property
   refine (hV0 _ _ _ hQ).of_isPullback hleft ?_
   exact restrictToChartSchemeIdEtaleChartIso D.site D.base D.base_mem _ N ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite D.site)
-      (𝒯.obj (pullback α c0)) (pullback α c0).left.property).mapIso
+    (SmallEtale.restrictModule (associatedBigEtaleSite D.site)
+      (𝒯.obj (Limits.pullback α c0)) (Limits.pullback α c0).left.property).mapIso
       ((representedSmallEtaleModuleEquivalence D.site D.base D.base_mem _).inverse.mapIso e) ≪≫
     (representedZariskiModulePullbackIso D.site D.base D.base_mem (pullback.snd α c0)
       (relativelyRepresentable_yoneda_map D.site D.base D.base_mem _) _ hM).symm ≪≫
-    (Scheme.Modules.pullback (𝒯.map (pullback.snd α c0))).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback (𝒯.map (pullback.snd α c0))).mapIso
       (projectiveBundleTwistChartReadingIso (X := goodSpace hX) E hfree) ≪≫
-    (Scheme.Modules.pullbackCongr hψ₁.symm).app _ ≪≫
-    ((Scheme.Modules.pullbackComp ψT (pullback.fst _ _)).app _).symm
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr hψ₁.symm).app _ ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp ψT (pullback.fst _ _)).app _).symm
 
 /-- **The top Segre identity on a chart of the projective bundle.** -/
-theorem rationallyEquivalentOn_topSegreCycle_chartBundle [E.IsQuasicoherentOnSite]
+theorem rationallyEquivalentOn_topSegreCycle_chartBundle [(SheafOfModules.IsQuasicoherentOnSite E)]
     [HasPullbacks (BigFppfOver D.site D.base D.base_mem)]
     (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite E) (d : ℕ)
     {Wst : BigFppfOver D.site D.base D.base_mem} (α : Wst ⟶ (bundleBaseChart (goodSpace
@@ -302,17 +304,17 @@ theorem rationallyEquivalentOn_topSegreCycle_chartBundle [E.IsQuasicoherentOnSit
     (V0 : (chartScheme (bundleBaseChart (goodSpace hX))).Opens)
     (w0 : (BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst ⟶ V0.toScheme)
     (hw0 : w0 ≫ V0.ι = (BigFppfOver.toScheme D.site D.base D.base_mem).map α)
-    (hV0 : ∀ (Q : Scheme.{u}) (c : Q ⟶ chartBundle (X := goodSpace hX) E (bundleBaseChart (goodSpace
+    (hV0 : ∀ (Q : AlgebraicGeometry.Scheme.{u}) (c : Q ⟶ chartBundle (X := goodSpace hX) E (bundleBaseChart (goodSpace
         hX)))
         (q' : Q ⟶ V0.toScheme)
         (_ : IsPullback c q' (chartBundleToChart (X := goodSpace hX) E (bundleBaseChart (goodSpace
             hX)))
           V0.ι),
         Stacks.Chow.HasHyperplaneChain d q'
-          ((Scheme.Modules.pullback c).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback c).obj
             (chartBundleTwist (X := goodSpace hX) E (bundleBaseChart (goodSpace hX)))))
     (sW : yoneda.obj Wst ⟶ D.space) (hW : D.IsGood sW)
-    (sQ : yoneda.obj (pullback α ((projectiveBundleChartFamily (X := goodSpace hX) E
+    (sQ : yoneda.obj (Limits.pullback α ((projectiveBundleChartFamily (X := goodSpace hX) E
         hfree).siteToChart
       (bundleBaseChart (goodSpace hX)))) ⟶ D.space) (hQ : D.IsGood sQ)
     (hq : yoneda.map (pullback.fst _ _) ≫ sW = sQ)
@@ -365,9 +367,9 @@ theorem chart_properties {Y P : D.Ambient} {sP : P ⟶ D.space} (hP : D.IsGood s
     (hπd : HasRelativeDimension d D.site D.base D.base_mem π) (sY : Y ⟶ D.space)
     (hY : D.IsGood sY) (f : Y ⟶ X) (hQ : D.IsGood (pullback.fst f π ≫ sY))
     {Wst : BigFppfOver D.site D.base D.base_mem}
-    (hWa : IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst))
+    (hWa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.site D.base D.base_mem).obj Wst))
     (g : yoneda.obj Wst ⟶ Y) (hge : IsEtale D.site D.base D.base_mem g) {QW : D.Ambient}
-    (hQW : IsAlgebraicSpace D.site D.base D.base_mem QW) (g' : QW ⟶ pullback f π)
+    (hQW : IsAlgebraicSpace D.site D.base D.base_mem QW) (g' : QW ⟶ Limits.pullback f π)
     (qW : QW ⟶ yoneda.obj Wst) (hsq : IsPullback g' qW (pullback.fst f π) g) :
     D.IsGood (g ≫ sY) ∧ D.IsGood (qW ≫ g ≫ sY) ∧
       IsProper D.site D.base D.base_mem qW ∧ IsFlat D.site D.base D.base_mem qW ∧
@@ -418,15 +420,15 @@ theorem hasInjectiveChowBaseChange_projectiveBundleDatum (d : ℕ)
     (projectiveBundleDatum E d hr).isProper d (projectiveBundleDatum E d hr).isFlat
     (projectiveBundleDatum E d hr).hasRelativeDimension sY hY f hQ hWa g hge
     (isAlgebraicSpace_yoneda _ _ _ _) g' (yoneda.map (pullback.fst α c0)) hsq
-  refine ⟨yoneda.obj Wst, yoneda.obj (pullback α c0), g ≫ sY, hWg,
+  refine ⟨yoneda.obj Wst, yoneda.obj (Limits.pullback α c0), g ≫ sY, hWg,
     yoneda.map (pullback.fst α c0) ≫ g ≫ sY, hQWg, g, g', yoneda.map (pullback.fst α c0), hsq,
     rfl, rfl,
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ sY) hsq.w).trans (Category.assoc _ _ _)),
     hge, hy, hqWp, hfqW, hdqW, hg'f, hg'd, ?_⟩
   intro k n hkn Z' hZ'
   subst hkn
-  have hcomp : (ObjectProperty.homMk g' : (⟨yoneda.obj (pullback α c0), hQWg.1⟩ :
-      AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨pullback f (projectiveBundleDatum E d hr).proj,
+  have hcomp : (ObjectProperty.homMk g' : (⟨yoneda.obj (Limits.pullback α c0), hQWg.1⟩ :
+      AlgebraicSpaces D.site D.base D.base_mem) ⟶ ⟨Limits.pullback f (projectiveBundleDatum E d hr).proj,
         hQ.1⟩) ≫ p =
       representedSpaceMap D.site D.base D.base_mem (pullback.snd α c0) ≫
         projectiveBundleAtlas (X := goodSpace hX) E hfree :=
@@ -443,3 +445,4 @@ end Charts
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

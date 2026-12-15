@@ -104,9 +104,11 @@ zero and the differential vanishes in degree zero.
 * [Stacks Project, Tag 0GZ6](https://stacks.math.columbia.edu/tag/0GZ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open OddVariableExtension
 
@@ -937,3 +939,4 @@ public theorem surjective_toExtensionOnGradeHomology_zero_oddExtensionDifferenti
 end DividedPowers.TateResolution
 
 end
+end Stacks

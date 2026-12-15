@@ -91,7 +91,7 @@ This is the object-level counterpart of
 `Stacks.Chow.triangleChernAdditive_of_resolutionProperty_envelope`, which needs fullness of the
 comparison of [Stacks, Tag 0F8I] as well, a map of perfect objects having to be represented. -/
 theorem hasDefinedChernClasses_of_resolutionProperty_envelope {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hf : IsEnvelope f) [CompactSpace Y] [QuasiSeparatedSpace Y] [HasResolutionProperty Y]
+    (hf : AlgebraicGeometry.IsEnvelope f) [CompactSpace Y] [QuasiSeparatedSpace Y] [AlgebraicGeometry.HasResolutionProperty Y]
     [IsAffineHom (pullback.diagonal (terminal.from Y))]
     (E : DerivedCategory X.Modules) (hE : IsPerfect (X := X.toRingedSpace) E) :
     HasDefinedChernClasses E := by
@@ -129,15 +129,15 @@ theorem hasDefinedChernClasses_of_compactSpace
     (hE : IsPerfect (X := X.toRingedSpace) E) :
     HasDefinedChernClasses E := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have : QuasiSeparatedSpace X := inferInstance
   obtain ⟨Y, f, _hfp, hproper, hcd, _J, N, hN⟩ :=
     Stacks.BlowupAmpleFamily.exists_finitePresentation_proper_completelyDecomposed_isAmpleFamily X
   have : IsProper f := hproper
-  have : IsNoetherian Y := AlgebraicGeometry.isNoetherian_source_of_isProper f
+  have : AlgebraicGeometry.IsNoetherian Y := AlgebraicGeometry.isNoetherian_source_of_isProper f
   have : CompactSpace Y := hN.compactSpace
   have : QuasiSeparatedSpace Y := hN.quasiSeparatedSpace
-  have : HasResolutionProperty Y :=
+  have : AlgebraicGeometry.HasResolutionProperty Y :=
     hasResolutionProperty_of_isAmpleFamily_of_isNoetherian hN
   have : IsAffineHom (pullback.diagonal (terminal.from Y)) :=
     AlgebraicGeometry.isAffineHom_diagonal_of_hasResolutionProperty_of_isNoetherian Y

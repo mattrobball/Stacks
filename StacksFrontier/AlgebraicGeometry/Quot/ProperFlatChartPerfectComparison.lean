@@ -66,21 +66,23 @@ The following enter as explicit arguments of
 * [Stacks Project, Tag 07YX](https://stacks.math.columbia.edu/tag/07YX)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
 /-- `𝒪_X ⊗_R −` is a left adjoint, so it preserves zero morphisms. -/
-theorem baseRingTensorModule_preservesZeroMorphisms {B : BigFppfSite.{u}} {S : Scheme.{u}}
+theorem baseRingTensorModule_preservesZeroMorphisms {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} (X : AlgebraicSpaces B S hS) {R : Type u} [CommRing R]
     (φ : R →+* modelGlobalFunctions B S hS X) :
     (baseRingTensorModule B S hS X φ).PreservesZeroMorphisms :=
@@ -91,23 +93,23 @@ attribute [local instance] AlgebraicGeometry.Space.baseRingTensorModule_preserve
 
 /-- **`M ↦ M~` on the small étale site of `Spec A`**: the module `𝒪_{Spec A} ⊗_A M` of Stacks
 0D3F, for the base-ring datum `A ≅ Γ(Spec A) → Γ(𝒪_{Spec A})` of the identity of `Spec A`. -/
-abbrev affineBaseTilde (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) :
+abbrev affineBaseTilde (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (toS : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) :
     ModuleCat.{u} A ⥤ SheafOfModules.{u}
       (ringedToposStructureRingSheaf B S hS
         (schemeSpace (Deformation.Artin.algebraOver A B S hS toS hA))) :=
   baseRingTensorModule B S hS (schemeSpace (Deformation.Artin.algebraOver A B S hS toS hA))
     ((baseRingHomOfMap (𝟙 (schemeSpace (Deformation.Artin.algebraOver A B S hS toS hA)))).comp
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
 
 /-- `M ↦ M~` preserves zero morphisms. -/
 instance affineBaseTilde_preservesZeroMorphisms (A : Type u) [CommRing A] (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (toS : Spec (.of A) ⟶ S)
-    (hA : B.Contains (Spec (.of A))) : (affineBaseTilde A B S hS toS hA).PreservesZeroMorphisms :=
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (toS : AlgebraicGeometry.Spec (.of A) ⟶ S)
+    (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) : (affineBaseTilde A B S hS toS hA).PreservesZeroMorphisms :=
   baseRingTensorModule_preservesZeroMorphisms _ _
 
 /-- **The complex `𝒪_X[0]`**: the structure sheaf of `X` placed in degree `0`. -/
-abbrev structureSingleComplex {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+abbrev structureSingleComplex {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (X : AlgebraicSpaces B S hS) :
     CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ :=
   (HomologicalComplex.single (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))
@@ -117,15 +119,15 @@ namespace ProperFlatLift
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
   [HasDerivedCategory.{t} (modelModules x.obj.obj.left)]
 
 /-- `M~` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_affineBaseTilde (M : ModuleCat.{u} A) :
-    ((affineBaseTilde A B S hS toS hA).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((affineBaseTilde A B S hS toS hA).obj M)) :=
   isQuasicoherentOnSite_baseRingTensorModule B S hS _ _ M
 
 /-- **The perfect complex of Situation 07YX at a chart, from 08JR.** Let `x` be a flat, proper,
@@ -147,12 +149,12 @@ map of `T^•`: the hypotheses of
 `Deformation.Artin.FunctorDeformationTheory.toDualDeformationSituation` and
 `obstructionBoundaryCondition_toDualDeformationSituation`. -/
 theorem exists_isPerfect_derivedCohomology_iso_cotangentExt_of_comparison
-    (hTop : B.Contains (⊤_ Scheme.{u}))
+    (hTop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hf : IsLocallyOfFiniteType B S hS (chartStructureMap x hx).hom)
     (hfqs : IsQuasiSeparated B S hS (chartStructureMap x hx).hom)
     (hY : IsNoetherian B S hS hTop (schemeSpace (algebraOver A B S hS toS hA)).obj)
     (hqc : ∀ M : ModuleCat.{u} A,
-      ((affineBaseTilde A B S hS toS hA).obj M).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((affineBaseTilde A B S hS toS hA).obj M)))
     (hexact : ∀ {Sq : ShortComplex (ModuleCat.{u} A)}, Sq.ShortExact →
       (Sq.map (affineBaseTilde A B S hS toS hA)).ShortExact)
     (E : DerivedCategory (Modules.{u, u} B S hS x.obj.obj.left.obj x.obj.obj.left.property))
@@ -273,7 +275,7 @@ theorem exists_isPerfect_derivedCohomology_iso_cotangentExt_of_comparison
     ((congrArg (β Sq.X₁ 2) ((a Sq.X₁ 2 le_rfl).symm_apply_apply _)).trans (hβδ hSq w))
 
 /-- Composing with an equivalence of abelian categories keeps a short complex short exact. -/
-theorem _root_.CategoryTheory.ShortComplex.ShortExact.map_comp_of_isEquivalence {𝒞 𝒟 ℰ : Type*}
+theorem _root_.Stacks.CategoryTheory.ShortComplex.ShortExact.map_comp_of_isEquivalence {𝒞 𝒟 ℰ : Type*}
     [Category 𝒞] [Category 𝒟] [Category ℰ] [HasZeroMorphisms 𝒞] [Abelian 𝒟] [Abelian ℰ]
     {F : 𝒞 ⥤ 𝒟} (hF : F.IsLeftAdjoint) (G : 𝒟 ⥤ ℰ) (hG : G.IsEquivalence)
     {Sq : ShortComplex 𝒞} (h : (Sq.map F).ShortExact) : (Sq.map (F ⋙ G)).ShortExact := by
@@ -301,14 +303,14 @@ theorem shortExact_map_affineBaseTilde {Sq : ShortComplex (ModuleCat.{u} A)}
   have hQ := shortExact_map_modelTensorFunctor_of_isFlat_algebraOver
     (𝟙 (schemeSpace (algebraOver A B S hS toS hA)))
     (isFlat_id B S hS (schemeSpace (algebraOver A B S hS toS hA)).property) hSq
-  exact hQ.map_comp_of_isEquivalence
+  exact (CategoryTheory.ShortComplex.ShortExact.map_comp_of_isEquivalence (h := hQ)
     (Stacks.Cohomology.SiteModules.baseRingTensorAdjunction.{u, u, u, u, u} ((baseRingHomOfMap
       (𝟙 (schemeSpace (algebraOver A B S hS toS hA)))).comp
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).isLeftAdjoint
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).isLeftAdjoint
           (smallEtaleModelModulesEquiv B S hS
     (schemeSpace (algebraOver A B S hS toS hA))).inverse
     (smallEtaleModelModulesEquiv B S hS
-      (schemeSpace (algebraOver A B S hS toS hA))).isEquivalence_inverse
+      (schemeSpace (algebraOver A B S hS toS hA))).isEquivalence_inverse)
 
 end TildeExact
 
@@ -317,3 +319,4 @@ end ProperFlatLift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

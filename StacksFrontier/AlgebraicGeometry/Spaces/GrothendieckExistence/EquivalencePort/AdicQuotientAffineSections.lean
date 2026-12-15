@@ -3,11 +3,13 @@ module
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentAdicAffineQuotientSections
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoherentAdicInternalHom
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -26,14 +28,15 @@ This is the degree-zero form of Descent, Proposition 03DW, read off from
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
@@ -42,7 +45,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 def C1573.adicQuotientSectionsEquivOfIsAffine
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS F hF) (hMcart : IsCartesianOnAffineCharts M) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) :
     (smallEtaleAdicQuotient B S hS F hF 𝓘 k M).val.obj (op V) ≃ₗ[chartRing B S hS F hF V]
       M.val.obj (op V) ⧸ (chartSectionIdeal B S hS F hF 𝓘 V ^ k •
         (⊤ : Submodule (chartRing B S hS F hF V) (M.val.obj (op V)))) :=
@@ -57,7 +60,7 @@ image of a section of `M` to its class. -/
 theorem C1573.adicQuotientSectionsEquivOfIsAffine_projection
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     (M : Modules.{u, u} B S hS F hF) (hMcart : IsCartesianOnAffineCharts M) (k : ℕ)
-    {V : SmallEtale B S hS F} (hV : IsAffine (chartScheme V)) (x : M.val.obj (op V)) :
+    {V : SmallEtale B S hS F} (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (x : M.val.obj (op V)) :
     adicQuotientSectionsEquivOfIsAffine B S hS F hF 𝓘 hIcart M hMcart k hV
         ((smallEtaleAdicQuotientProjection B S hS F hF 𝓘 k M).val.app (op V) x) =
       Submodule.Quotient.mk x := by
@@ -70,3 +73,4 @@ theorem C1573.adicQuotientSectionsEquivOfIsAffine_projection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

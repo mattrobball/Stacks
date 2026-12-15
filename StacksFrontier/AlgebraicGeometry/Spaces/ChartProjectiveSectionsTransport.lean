@@ -34,28 +34,30 @@ transported to the sections `G(Z₀)`.
 * [Stacks Project, Tag 0CWB](https://stacks.math.columbia.edu/tag/0CWB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- For `G` a quasi-coherent `𝒪_X`-module and `g : Z₀ ⟶ U` a morphism of étale scheme charts of
 `X`, the Zariski pullback of `G|_U` along the morphism of chart schemes is isomorphic to the
 unsheafified restriction `AlgebraicGeometry.Space.chartRestrictionSheaf` of `G` to `Z₀`. -/
 theorem nonempty_pullback_restrictToChart_chartRestrictionSheaf
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     {Z₀ U : SmallEtale B S hS X.obj} (g : Z₀ ⟶ U) :
-    Nonempty ((Scheme.Modules.pullback (chartSchemeMap g)).obj
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj
         (restrictToChart B S hS X.property G U) ≅ chartRestrictionSheaf B S hS X G Z₀) := by
   obtain ⟨e⟩ := nonempty_restrictToChartScheme_chartBaseChange B S hS X G hG g
-  exact ⟨(Scheme.Modules.pullback (chartSchemeMap g)).mapIso
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).mapIso
       (restrictToChartIsoRestrictToChartScheme B S hS X.property G U) ≪≫ e ≪≫
     (restrictToChartIsoRestrictToChartScheme B S hS X.property G Z₀).symm ≪≫
     restrictToChartIsoChartRestrictionSheaf B S hS X G Z₀⟩
@@ -66,11 +68,11 @@ of `Z₀` to `E'`. If the global sections of the Zariski pullback of `G|_U` alon
 projective module over the functions on `E'`, then so do the sections `G(Z₀)` of `G` over the
 chart `Z₀`, the scalars acting through `k` in both cases. -/
 theorem projective_sections_of_projective_pullback_restrictToChart
-    (G : Modules.{u, u} B S hS X.obj X.property) (hG : G.IsQuasicoherentOnSite)
+    (G : Modules.{u, u} B S hS X.obj X.property) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
     {Z₀ U : SmallEtale B S hS X.obj} (g : Z₀ ⟶ U) (E' : BigFppfOver B S hS)
     (k : (SmallEtale.toOver B S hS X.obj).obj Z₀ ⟶ E')
     (hproj :
-      letI M := (Scheme.Modules.pullback (chartSchemeMap g)).obj
+      letI M := (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj
         (restrictToChart B S hS X.property G U)
       letI : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) Γ(M, ⊤) :=
         Module.compHom Γ(M, ⊤) ((BigFppfOver.toScheme B S hS).map k).appTop.hom
@@ -80,14 +82,14 @@ theorem projective_sections_of_projective_pullback_restrictToChart
     Module.Projective Γ((BigFppfOver.toScheme B S hS).obj E', ⊤)
       (G.val.obj (op Z₀) : Type u) := by
   obtain ⟨e⟩ := nonempty_pullback_restrictToChart_chartRestrictionSheaf B S hS X G hG g
-  let M := (Scheme.Modules.pullback (chartSchemeMap g)).obj
+  let M := (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap g)).obj
     (restrictToChart B S hS X.property G U)
   let : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) (Γ(M, ⊤) : Type u) :=
     Module.compHom _ ((BigFppfOver.toScheme B S hS).map k).appTop.hom
   let : Module Γ((BigFppfOver.toScheme B S hS).obj E', ⊤) (G.val.obj (op Z₀) : Type u) :=
     Module.compHom _ ((BigFppfOver.toScheme B S hS).map k).appTop.hom
   let φ₁ : (Γ(M, ⊤) : Type u) ≃+ (Γ(chartRestrictionSheaf B S hS X G Z₀, ⊤) : Type u) :=
-    (((Scheme.Modules.toPresheaf (chartScheme Z₀)).mapIso e).app (op ⊤)).addCommGroupIsoToAddEquiv
+    (((AlgebraicGeometry.Scheme.Modules.toPresheaf (chartScheme Z₀)).mapIso e).app (op ⊤)).addCommGroupIsoToAddEquiv
   let φ₂ : (G.val.obj (op Z₀) : Type u) ≃+
       (Γ(chartRestrictionSheaf B S hS X G Z₀, ⊤) : Type u) :=
     (chartRestrictionSheafTopEquiv B S hS X G Z₀).toAddEquiv
@@ -95,7 +97,7 @@ theorem projective_sections_of_projective_pullback_restrictToChart
     (RingEquiv.refl Γ((BigFppfOver.toScheme B S hS).obj E', ⊤)) (φ₁.trans φ₂.symm)
     (fun a x => ?_) hproj
   have h₁ : ∀ (c : Γ(chartScheme Z₀, ⊤)) (y : (Γ(M, ⊤) : Type u)), φ₁ (c • y) = c • φ₁ y :=
-    fun c y => Scheme.Modules.Hom.app_smul e.hom c y
+    fun c y => AlgebraicGeometry.Scheme.Modules.Hom.app_smul e.hom c y
   have h₂ : ∀ (c : Γ(chartScheme Z₀, ⊤))
       (y : (Γ(chartRestrictionSheaf B S hS X G Z₀, ⊤) : Type u)),
       φ₂.symm (c • y) = c • φ₂.symm y :=
@@ -107,3 +109,4 @@ theorem projective_sections_of_projective_pullback_restrictToChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

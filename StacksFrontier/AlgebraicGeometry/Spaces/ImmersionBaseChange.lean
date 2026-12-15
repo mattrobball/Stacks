@@ -70,21 +70,23 @@ Stacks 0502 needs.
 * [Stacks Project, Tag 02YV](https://stacks.math.columbia.edu/tag/02YV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A property of schemes pulled back along `toScheme` and made relative is stable under base
 change of algebraic spaces. -/
-private theorem presheaf_inverseImage_snd (P : MorphismProperty Scheme.{u})
+private theorem presheaf_inverseImage_snd (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F G H Q : AlgebraicSpaces B S hS} {f : F ⟶ H} {g : G ⟶ H} {fst : Q ⟶ F} {snd : Q ⟶ G}
     (sq : IsPullback fst snd f g)
     (hf : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f.hom) :
@@ -95,7 +97,7 @@ private theorem presheaf_inverseImage_snd (P : MorphismProperty Scheme.{u})
 
 /-- A multiplicative property of schemes pulled back along `toScheme` and made relative is stable
 under composition of presheaves on the big fppf site. -/
-private theorem presheaf_inverseImage_comp (P : MorphismProperty Scheme.{u}) [P.IsMultiplicative]
+private theorem presheaf_inverseImage_comp (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsMultiplicative]
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : F ⟶ G} {g : G ⟶ H}
     (hf : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f)
     (hg : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf g) :
@@ -207,3 +209,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

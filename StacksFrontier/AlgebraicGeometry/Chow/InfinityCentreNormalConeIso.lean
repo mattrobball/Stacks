@@ -123,7 +123,7 @@ abbrev normalConeCover : (Stacks.Conormal.normalCone i).OpenCover :=
 
 /-- The identification of the chart of `C_ZX` over `U` with the part of `C_ZX` over `U`. -/
 def normalConeChartIso (U : X.affineOpens) :
-    normalConeChartSource i U ≅ pullback (normalConeToX i) U.val.ι :=
+    normalConeChartSource i U ≅ Limits.pullback (normalConeToX i) U.val.ι :=
   (isPullback_normalConeChart i U).flip.isoPullback
 
 /-- The identification of the chart of `C_ZX` over `U` with the part of `C_ZX` over `U` is
@@ -289,7 +289,7 @@ instance (U : X.affineOpens) : IsOpenImmersion (exceptionalChartS ℐ U) :=
 theorem opensRange_exceptionalChartS (U : X.affineOpens) :
     (exceptionalChartS ℐ U).opensRange =
       (exceptionalIdealAtInfinity ℐ).subschemeι ⁻¹ᵁ (blowupAtInfinityChartS ℐ U).opensRange :=
-  Proj.opensRange_eq_preimage_of_isPullback (isPullback_exceptionalChartS ℐ U)
+  AlgebraicGeometry.Proj.opensRange_eq_preimage_of_isPullback (isPullback_exceptionalChartS ℐ U)
 
 end ExceptionalChart
 
@@ -415,17 +415,17 @@ end Complement
 
 section ConormalRing
 
-open Polynomial
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial
 
 /-- The identification of the associated graded rings of two equal ideals. -/
-def _root_.AssociatedGraded.gradedRingEquivOfEq {A : Type*} [CommRing A] {I I' : Ideal A}
+def _root_.Stacks.AssociatedGraded.gradedRingEquivOfEq {A : Type*} [CommRing A] {I I' : Ideal A}
     (h : I = I') : AssociatedGraded.gradedRing I ≃+* AssociatedGraded.gradedRing I' := by
   subst h
   exact RingEquiv.refl _
 
 /-- The identification of the associated graded rings of two equal ideals is the map induced by
 the identity of the ring. -/
-theorem _root_.AssociatedGraded.gradedRingEquivOfEq_apply {A : Type*} [CommRing A]
+theorem _root_.Stacks.AssociatedGraded.gradedRingEquivOfEq_apply {A : Type*} [CommRing A]
     {I I' : Ideal A} (h : I = I') (z : AssociatedGraded.gradedRing I) :
     AssociatedGraded.gradedRingEquivOfEq h z =
       AssociatedGraded.gradedRingMapOfRingHom (RingHom.id A) (by rw [Ideal.map_id, h]) z := by
@@ -621,7 +621,7 @@ variable {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 
 /-- The map of associated graded rings induced by a composite of ring maps is the composite of the
 induced maps. -/
-theorem _root_.AssociatedGraded.gradedRingMapOfRingHom_comp_apply {A B D : Type*} [CommRing A]
+theorem _root_.Stacks.AssociatedGraded.gradedRingMapOfRingHom_comp_apply {A B D : Type*} [CommRing A]
     [CommRing B] [CommRing D] (f : A →+* B) (g : B →+* D) {I : Ideal A} {I' : Ideal B}
     {I'' : Ideal D} (h₁ : I.map f ≤ I') (h₂ : I'.map g ≤ I'') (h₃ : I.map (g.comp f) ≤ I'')
     (z : AssociatedGraded.gradedRing I) :
@@ -710,7 +710,7 @@ theorem normalConeChartProj_naturality {U V : X.affineOpens} (h : V.val ≤ U.va
 /-- **The gluing datum of `C_ZX` over the affine opens of `X`** (Stacks 01LH): the charts of
 `C_ZX` over the affine opens of `X` with the spectra of the restriction maps of the conormal
 algebra. -/
-abbrev normalConeBasisGluingData : Scheme.BasisGluingData X X.affineOpens where
+abbrev normalConeBasisGluingData : AlgebraicGeometry.Scheme.BasisGluingData X X.affineOpens where
   obj U := normalConeChartSource i U
   proj U := normalConeChartProj i U
   res h := Spec.map (conormalSectionsRestrict i h)

@@ -46,9 +46,11 @@ algebras over the source.
 * [Stacks Project, Tag 096J](https://stacks.math.columbia.edu/tag/096J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -82,11 +84,11 @@ open CategoryTheory
 /-- If `Spec(C) → Spec(A)` is an open immersion, then every prime `𝔮` of `C` avoids the image of
 some `f ∈ A` such that `C_f` is a localization of `A` away from `f`. -/
 theorem exists_isLocalization_away_of_isOpenImmersion {A C : Type u} [CommRing A] [CommRing C]
-    [Algebra A C] (h : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A C))))
+    [Algebra A C] (h : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))))
     (q : Ideal C) [q.IsPrime] :
     ∃ f : A, algebraMap A C f ∉ q ∧
       IsLocalization.Away f (Localization.Away (algebraMap A C f)) := by
-  let φ := Spec.map (CommRingCat.ofHom (algebraMap A C))
+  let φ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C))
   have hrange : Set.range φ = Set.range (PrimeSpectrum.comap (algebraMap A C)) := rfl
   let x : PrimeSpectrum C := ⟨q, inferInstance⟩
   obtain ⟨_, ⟨f, rfl⟩, hxf, hfU⟩ :=
@@ -111,21 +113,21 @@ theorem exists_isLocalization_away_of_isOpenImmersion {A C : Type u} [CommRing A
       obtain ⟨Q, rfl⟩ := hP
       refine ⟨Q, ?_⟩
       rw [IsScalarTower.algebraMap_eq A C L, PrimeSpectrum.comap_comp_apply]
-  have hφL : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A L))) := by
-    rw [IsScalarTower.algebraMap_eq A C L, CommRingCat.ofHom_comp, Spec.map_comp]
+  have hφL : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L))) := by
+    rw [IsScalarTower.algebraMap_eq A C L, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp]
     infer_instance
-  let e := IsOpenImmersion.isoOfRangeEq (Spec.map (CommRingCat.ofHom (algebraMap A L)))
-    (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f))))
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A L)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away f))))
     (hL.trans (PrimeSpectrum.localization_away_comap_range (Localization.Away f) f).symm)
-  let ρ := Spec.preimage e.hom
-  let ρ' := Spec.preimage e.inv
-  have h₁ : ρ ≫ ρ' = 𝟙 _ := Spec.map_injective (by simp [ρ, ρ'])
-  have h₂ : ρ' ≫ ρ = 𝟙 _ := Spec.map_injective (by simp [ρ, ρ'])
+  let ρ := AlgebraicGeometry.Spec.preimage e.hom
+  let ρ' := AlgebraicGeometry.Spec.preimage e.inv
+  have h₁ : ρ ≫ ρ' = 𝟙 _ := AlgebraicGeometry.Spec.map_injective (by simp [ρ, ρ'])
+  have h₂ : ρ' ≫ ρ = 𝟙 _ := AlgebraicGeometry.Spec.map_injective (by simp [ρ, ρ'])
   have hcomm : CommRingCat.ofHom (algebraMap A (Localization.Away f)) ≫ ρ =
       CommRingCat.ofHom (algebraMap A L) :=
-    Spec.map_injective (by
-      rw [Spec.map_comp, Spec.map_preimage]
-      exact IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
+    AlgebraicGeometry.Spec.map_injective (by
+      rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_preimage]
+      exact AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
   let eRing : Localization.Away f ≃+* L :=
     RingEquiv.ofRingHom ρ.hom ρ'.hom
       (by rw [← CommRingCat.hom_comp, h₂, CommRingCat.hom_id])
@@ -137,7 +139,7 @@ theorem exists_isLocalization_away_of_isOpenImmersion {A C : Type u} [CommRing A
 /-- If `Spec(C) → Spec(A)` is an open immersion, then `A → C` is a local isomorphism in the sense
 of Mathlib's `Algebra.IsLocalIso`. -/
 theorem isLocalIso_of_isOpenImmersion {A C : Type u} [CommRing A] [CommRing C] [Algebra A C]
-    (h : IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
+    (h : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A C)))) :
     Algebra.IsLocalIso A C where
   exists_notMem_isStandardOpenImmersion q _ := by
     obtain ⟨f, hf, hloc⟩ := exists_isLocalization_away_of_isOpenImmersion h q
@@ -146,3 +148,4 @@ theorem isLocalIso_of_isOpenImmersion {A C : Type u} [CommRing A] [CommRing C] [
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

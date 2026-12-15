@@ -69,6 +69,7 @@ sheaves of rings commutes with sheafification
 * [Stacks Project, Tag 0GMW](https://stacks.math.columbia.edu/tag/0GMW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -81,7 +82,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
   MonoidalCategory
 
 universe v u₁ u
@@ -89,6 +90,7 @@ universe v u₁ u
 noncomputable section
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v} C] {R R' : Cᵒᵖ ⥤ RingCat.{u}}
 
@@ -98,9 +100,9 @@ multiplications. -/
 def restrictScalarsRestrictScalarsIso (β : R ⟶ R') (γ : R' ⟶ R)
     (h : ∀ (X : Cᵒᵖ) (r : R'.obj X), β.app X (γ.app X r) = r)
     (N : PresheafOfModules.{u} R') :
-    (restrictScalars γ).obj ((restrictScalars β).obj N) ≅ N :=
+    (_root_.PresheafOfModules.restrictScalars γ).obj ((_root_.PresheafOfModules.restrictScalars β).obj N) ≅ N :=
   PresheafOfModules.isoMk (fun X ↦ LinearEquiv.toModuleIso
-    (show ((restrictScalars γ).obj ((restrictScalars β).obj N)).obj X ≃ₗ[R'.obj X] N.obj X from
+    (show ((_root_.PresheafOfModules.restrictScalars γ).obj ((_root_.PresheafOfModules.restrictScalars β).obj N)).obj X ≃ₗ[R'.obj X] N.obj X from
     { toFun x := x
       map_add' _ _ := rfl
       map_smul' r x := by
@@ -216,7 +218,7 @@ theorem crysAmbientSchemeModules_eq_ambientCoefficientModule :
 sheaf `Ω_{T/S,δ}` of divided power differentials of [Stacks, Tag 07IW]. -/
 def ambientTensorForms : A.obj.thickening.target.scheme.Modules :=
   crysAmbientSchemeModules F A ⊗
-    Scheme.Modules.exteriorPower
+    AlgebraicGeometry.Scheme.Modules.exteriorPower
       (dpDifferentialsSheaf A.obj.thickening.target S.S.scheme A.obj.toBase.hom) (i : ℤ)
 
 /-- **[Stacks, Tag 07IZ] for `F ⊗ Ω^i_{X/S}`:
@@ -321,3 +323,6 @@ theorem tensorFormsAmbientComparison_app_apply (W : A.obj.thickening.target.sche
     (ConcreteCategory.comp_apply _ _ x)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
+end
+end
+end Stacks

@@ -110,10 +110,11 @@ every ring universe containing `max u v`.
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY), `H⁰(NL(α)) = Ω_{B/A}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite derivationsFunctor)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite derivationsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe v u w t
@@ -384,7 +385,7 @@ public noncomputable def derivationEquivDifferentialsDerivation :
     ((derivation'CongrBase D.front.comm D.values).trans
       (derivation'CompEquiv D.front.baseReduction D.front.f D.values))
 
-variable (E : Functor Cᵒᵖ (Type (max w u v)))
+variable (E : CategoryTheory.Functor Cᵒᵖ (Type (max w u v)))
   (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J D.front.O)
   [Presheaf.IsLocallySurjective J
     (Stacks.SheafOfModules.presentation J D.front.OB D.front.O D.front.f E α).hom]
@@ -518,3 +519,4 @@ end LiftDiagram
 end Deformation.ToposThickening
 
 end
+end Stacks

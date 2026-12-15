@@ -89,13 +89,13 @@ variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] (X : Over (Spec 
 /-- The automorphism `id_X × Spec(σ)` of the base change `X_S`, attached to an `R`-algebra
 automorphism `σ` of `S`. -/
 abbrev galoisTwist (σ : S ≃ₐ[R] S) :
-    SchemeOver.baseChange R S X ⟶ SchemeOver.baseChange R S X :=
-  ((galoisActionOnBaseChange R S X).ρ (MulOpposite.op σ)).asHom
+    AlgebraicGeometry.SchemeOver.baseChange R S X ⟶ AlgebraicGeometry.SchemeOver.baseChange R S X :=
+  ((AlgebraicGeometry.galoisActionOnBaseChange R S X).ρ (MulOpposite.op σ)).asHom
 
 /-- The identity automorphism of `S` induces the identity of the base change. -/
 @[simp]
-theorem galoisTwist_one : galoisTwist R S X 1 = 𝟙 (SchemeOver.baseChange R S X) := by
-  change ((galoisActionOnBaseChange R S X).ρ (MulOpposite.op (1 : S ≃ₐ[R] S))).asHom = _
+theorem galoisTwist_one : galoisTwist R S X 1 = 𝟙 (AlgebraicGeometry.SchemeOver.baseChange R S X) := by
+  change ((AlgebraicGeometry.galoisActionOnBaseChange R S X).ρ (MulOpposite.op (1 : S ≃ₐ[R] S))).asHom = _
   rw [show MulOpposite.op (1 : S ≃ₐ[R] S) = 1 from rfl, map_one, End.one_asHom]
   rfl
 
@@ -103,7 +103,7 @@ theorem galoisTwist_one : galoisTwist R S X 1 = 𝟙 (SchemeOver.baseChange R S 
 the automorphism group, which is why pullback along them is a left action. -/
 theorem galoisTwist_mul (σ τ : S ≃ₐ[R] S) :
     galoisTwist R S X (σ * τ) = galoisTwist R S X σ ≫ galoisTwist R S X τ := by
-  change ((galoisActionOnBaseChange R S X).ρ (MulOpposite.op (σ * τ))).asHom = _
+  change ((AlgebraicGeometry.galoisActionOnBaseChange R S X).ρ (MulOpposite.op (σ * τ))).asHom = _
   rw [show MulOpposite.op (σ * τ) = MulOpposite.op τ * MulOpposite.op σ from rfl, map_mul,
     End.mul_asHom]
 
@@ -114,7 +114,7 @@ theorem galoisTwist_comp_fst (σ : S ≃ₐ[R] S) :
     galoisTwist R S X σ ≫
         pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
       pullback.fst X.hom (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
-  dsimp only [galoisTwist, galoisActionOnBaseChange, MonoidHom.coe_mk, OneHom.coe_mk]
+  dsimp only [galoisTwist, AlgebraicGeometry.galoisActionOnBaseChange, MonoidHom.coe_mk, OneHom.coe_mk]
   rw [pullback.lift_fst, Category.comp_id]
 
 /-- A twist acts on the `S`-coordinate by `Spec(σ)`. -/
@@ -123,8 +123,8 @@ theorem galoisTwist_comp_snd (σ : S ≃ₐ[R] S) :
     galoisTwist R S X σ ≫
         pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap R S))) =
       pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap R S))) ≫
-        specMapAlgAut R S σ := by
-  dsimp only [galoisTwist, galoisActionOnBaseChange, MonoidHom.coe_mk, OneHom.coe_mk]
+        AlgebraicGeometry.specMapAlgAut R S σ := by
+  dsimp only [galoisTwist, AlgebraicGeometry.galoisActionOnBaseChange, MonoidHom.coe_mk, OneHom.coe_mk]
   rw [pullback.lift_snd]
   rfl
 
@@ -133,7 +133,7 @@ theorem galoisTwist_comp_snd (σ : S ≃ₐ[R] S) :
 homomorphisms of abelian groups. -/
 @[instance_reducible]
 def galoisPicardAction :
-    DistribMulAction (S ≃ₐ[R] S) (ofScheme (SchemeOver.baseChange R S X)) where
+    DistribMulAction (S ≃ₐ[R] S) (ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X)) where
   smul σ x := schemePullbackClass (galoisTwist R S X σ) x
   one_smul x := by
     change schemePullbackClass (galoisTwist R S X 1) x = x
@@ -149,19 +149,19 @@ def galoisPicardAction :
 
 /-- The scalar multiplication of the Galois action is pullback along the corresponding twist. -/
 theorem galoisPicardAction_smul (σ : S ≃ₐ[R] S)
-    (x : ofScheme (SchemeOver.baseChange R S X)) :
+    (x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X)) :
     letI := galoisPicardAction R S X
     σ • x = schemePullbackClass (galoisTwist R S X σ) x := rfl
 
 /-- The Galois-fixed Picard classes of the base change: those invariant under pullback along
 every twist `id_X × Spec(σ)`. -/
-def galoisFixedClasses : Set (ofScheme (SchemeOver.baseChange R S X)) :=
+def galoisFixedClasses : Set (ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X)) :=
   {x | ∀ σ : S ≃ₐ[R] S, schemePullbackClass (galoisTwist R S X σ) x = x}
 
 /-- A Picard class of the base change is Galois-fixed if and only if it is invariant under
 pullback along every twist `id_X × Spec(σ)`. -/
 @[simp]
-theorem mem_galoisFixedClasses {x : ofScheme (SchemeOver.baseChange R S X)} :
+theorem mem_galoisFixedClasses {x : ofScheme (AlgebraicGeometry.SchemeOver.baseChange R S X)} :
     x ∈ galoisFixedClasses R S X ↔
       ∀ σ : S ≃ₐ[R] S, schemePullbackClass (galoisTwist R S X σ) x = x :=
   Iff.rfl

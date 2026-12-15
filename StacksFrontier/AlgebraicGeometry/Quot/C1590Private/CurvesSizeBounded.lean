@@ -48,13 +48,15 @@ many isomorphism classes of schemes of finite type (Stacks 0G0U,
 * [Stacks Project, Tag 0G0U](https://stacks.math.columbia.edu/tag/0G0U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -64,36 +66,36 @@ private theorem countable_of_iso {R S : CommRingCat.{u}} (e : R ≅ S) [Countabl
 
 /-- The global sections of `Spec(ℤ)` are countable. -/
 theorem countable_sections_integerBase : Countable Γ(integerBase.{u}, ⊤) :=
-  countable_of_iso (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ)))
+  countable_of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ)))
 
 /-- **A field of finite type over `Spec(ℤ)` is countable**: it is a finitely generated algebra
 over the integers (`AlgebraicGeometry.countable_sections_of_locallyOfFiniteType`). -/
 theorem countable_of_isFiniteTypeOver (U : BigFppfOver B integerBase hZ) {k : Type u} [Field k]
-    (hU : U.left.obj = Spec (.of k)) (hft : Deformation.Artin.IsFiniteTypeOver B integerBase hZ U) :
+    (hU : U.left.obj = AlgebraicGeometry.Spec (.of k)) (hft : Deformation.Artin.IsFiniteTypeOver B integerBase hZ U) :
     Countable k := by
-  have : LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
-  have : IsAffine (B.inclusion.obj (B.obj hZ)) := inferInstanceAs (IsAffine integerBase.{u})
-  have : IsAffine (B.inclusion.obj U.left) := by
-    change IsAffine U.left.obj
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map U.hom) := hft.1
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hZ)) := inferInstanceAs (AlgebraicGeometry.IsAffine integerBase.{u})
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj U.left) := by
+    change AlgebraicGeometry.IsAffine U.left.obj
     rw [hU]
     infer_instance
   have hZc : Countable Γ(B.inclusion.obj (B.obj hZ), ⊤) := countable_sections_integerBase
   have h := countable_sections_of_locallyOfFiniteType (B.inclusion.map U.hom) hZc ⊤
-    (isAffineOpen_top _)
-  have h' : Countable Γ(Spec (.of k), ⊤) := by
+    (AlgebraicGeometry.isAffineOpen_top _)
+  have h' : Countable Γ(AlgebraicGeometry.Spec (.of k), ⊤) := by
     change Countable Γ(U.left.obj, ⊤) at h
     rwa [hU] at h
-  exact countable_of_iso (Scheme.ΓSpecIso (CommRingCat.of k)).symm
+  exact countable_of_iso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).symm
 
 /-- The schemes of finite type over `Spec k`, as a full subcategory of the schemes over it. -/
 abbrev FiniteTypeOver (k : Type u) [Field k] :=
-  ObjectProperty.FullSubcategory (fun X : Over (Spec (.of k)) =>
-    LocallyOfFiniteType X.hom ∧ QuasiCompact X.hom)
+  ObjectProperty.FullSubcategory (fun X : Over (AlgebraicGeometry.Spec (.of k)) =>
+    AlgebraicGeometry.LocallyOfFiniteType X.hom ∧ AlgebraicGeometry.QuasiCompact X.hom)
 
 section Scheme
 
 variable (y : CurveFamily B hZ) {k : Type u} [Field k]
-  (hK : (BigFppfOver.toScheme B integerBase hZ).obj y.base = Spec (.of k))
+  (hK : (BigFppfOver.toScheme B integerBase hZ).obj y.base = AlgebraicGeometry.Spec (.of k))
 
 /-- The object of the site representing the total space of a family of curves over the spectrum
 of a field (Stacks 0ADD). -/
@@ -118,7 +120,7 @@ theorem yoneda_map_totalSchemeHom :
 
 /-- The representing scheme is proper over the base, as the family is. -/
 theorem isProper_totalSchemeHom :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map (totalSchemeHom y hK)) := by
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map (totalSchemeHom y hK)) := by
   apply Space.isProper_toScheme_map_of_isProper_yoneda_map
   rw [yoneda_map_totalSchemeHom]
   exact Space.isProper_comp' B integerBase hZ _ _ y.total.property
@@ -129,8 +131,8 @@ theorem isProper_totalSchemeHom :
 noncomputable def finiteTypeScheme : FiniteTypeOver k :=
   haveI := isProper_totalSchemeHom y hK
   ⟨Over.mk ((BigFppfOver.toScheme B integerBase hZ).map (totalSchemeHom y hK) ≫ eqToHom hK),
-    inferInstanceAs (LocallyOfFiniteType (_ ≫ eqToHom hK)),
-    inferInstanceAs (QuasiCompact (_ ≫ eqToHom hK))⟩
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (_ ≫ eqToHom hK)),
+    inferInstanceAs (AlgebraicGeometry.QuasiCompact (_ ≫ eqToHom hK))⟩
 
 end Scheme
 
@@ -144,8 +146,8 @@ theorem nonempty_fiber_iso_of_finiteTypeScheme_iso (U : BigFppfOver B integerBas
     {k : Type u} [Field k] (y y' : CurveFamily B hZ)
     (ha : (curvesFiberedCategory B hZ).val.p.obj y = U)
     (hb : (curvesFiberedCategory B hZ).val.p.obj y' = U)
-    (hKa : (BigFppfOver.toScheme B integerBase hZ).obj y.base = Spec (.of k))
-    (hKb : (BigFppfOver.toScheme B integerBase hZ).obj y'.base = Spec (.of k))
+    (hKa : (BigFppfOver.toScheme B integerBase hZ).obj y.base = AlgebraicGeometry.Spec (.of k))
+    (hKb : (BigFppfOver.toScheme B integerBase hZ).obj y'.base = AlgebraicGeometry.Spec (.of k))
     (φ : finiteTypeScheme y hKa ≅ finiteTypeScheme y' hKb) :
     Nonempty (Functor.Fiber.mk ha ≅ Functor.Fiber.mk hb) := by
   have hgpd := (curvesFiberedCategory B hZ).property.fiber_isGroupoid U
@@ -197,10 +199,10 @@ theorem isSizeBounded_curvesFiberedCategory :
   refine ⟨Over.mk (𝟙 (B.obj hZ)), fun U k _ hU hft => ?_⟩
   have : Countable k := countable_of_isFiniteTypeOver U hU hft
   have hK : ∀ a : (curvesFiberedCategory B hZ).val.p.Fiber U,
-      (BigFppfOver.toScheme B integerBase hZ).obj a.val.base = Spec (.of k) := fun a =>
+      (BigFppfOver.toScheme B integerBase hZ).obj a.val.base = AlgebraicGeometry.Spec (.of k) := fun a =>
     (congrArg (BigFppfOver.toScheme B integerBase hZ).obj a.property).trans hU
-  let F : Quotient (isIsomorphicSetoid ((curvesFiberedCategory B hZ).val.p.Fiber U)) →
-      Quotient (isIsomorphicSetoid (FiniteTypeOver k)) := fun q =>
+  let F : _root_.Quotient (isIsomorphicSetoid ((curvesFiberedCategory B hZ).val.p.Fiber U)) →
+      _root_.Quotient (isIsomorphicSetoid (FiniteTypeOver k)) := fun q =>
     ⟦finiteTypeScheme q.out.val (hK q.out)⟧
   have hF : Function.Injective F := by
     intro q q' h
@@ -210,23 +212,24 @@ theorem isSizeBounded_curvesFiberedCategory :
       (hK q.out) (hK q'.out) φ
     rw [← Quotient.out_eq q, ← Quotient.out_eq q']
     exact Quotient.sound ⟨ψ⟩
-  have h1 : Cardinal.mk (Quotient (isIsomorphicSetoid
+  have h1 : Cardinal.mk (_root_.Quotient (isIsomorphicSetoid
       ((curvesFiberedCategory B hZ).val.p.Fiber U))) ≤ Cardinal.aleph0 :=
     (Cardinal.mk_le_of_injective hF).trans
       (have := countable_isomorphismClasses_of_finiteType k; Cardinal.mk_le_aleph0)
-  have h2 : Cardinal.aleph0 ≤ (Over.mk (𝟙 (B.obj hZ))).left.obj.size := by
+  have h2 : Cardinal.aleph0 ≤ (Scheme.size (Over.mk (𝟙 (B.obj hZ))).left.obj) := by
     have hc : Cardinal.mk Γ(integerBase.{u}, ⊤) = Cardinal.aleph0 := by
       have : Infinite Γ(integerBase.{u}, ⊤) := Infinite.of_injective
-        (fun n : ℕ => (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).inv.hom (ULift.up n))
+        (fun n : ℕ => (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).inv.hom (ULift.up n))
         (fun m n h => by
           exact_mod_cast congrArg ULift.down
             ((ConcreteCategory.bijective_of_isIso
-              (Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).inv).1 h))
+              (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (ULift.{u} ℤ))).inv).1 h))
       have := countable_sections_integerBase.{u}
       exact Cardinal.mk_eq_aleph0 _
-    exact hc.symm.le.trans (Scheme.mk_sections_le_size integerBase ⟨⊤, isAffineOpen_top _⟩)
+    exact hc.symm.le.trans (Scheme.mk_sections_le_size integerBase ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
   exact (Cardinal.lift_le_aleph0.2 h1).trans (Cardinal.aleph0_le_lift.2 h2)
 
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

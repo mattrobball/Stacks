@@ -100,7 +100,8 @@ combinatorial invariants can be compared in one `Cardinal` type.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Cardinal
 
 universe u v w
 
@@ -119,11 +120,11 @@ after transporting along that equality, the two families are combinatorially equ
 canonical sense: index maps in both directions matching the morphisms on the nose, sources
 included. -/
 def CombEquiv (𝒰 𝒱 : Covering.{u, v, w} C) : Prop :=
-  ∃ h : 𝒰.1 = 𝒱.1, PreZeroHypercover.CombinatoriallyEquivalent (h ▸ 𝒰.2) 𝒱.2
+  ∃ h : 𝒰.1 = 𝒱.1, CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (h ▸ 𝒰.2) 𝒱.2
 
 /-- Combinatorial equivalence is reflexive. -/
 lemma CombEquiv.refl (𝒰 : Covering.{u, v, w} C) : CombEquiv 𝒰 𝒰 :=
-  ⟨rfl, PreZeroHypercover.combinatoriallyEquivalent_refl _⟩
+  ⟨rfl, CategoryTheory.PreZeroHypercover.combinatoriallyEquivalent_refl _⟩
 
 /-- Combinatorial equivalence is symmetric: once the targets are identified, this is symmetry of
 the canonical relation, which is the swap of the two halves of its definition. -/
@@ -336,3 +337,4 @@ theorem exists_covBounded_isSite
     ⟨covBounded_isoCond hIso hκ, covBounded_compositionCond hComp hκ,
       covBounded_baseChangeCond hBC⟩,
     exists_bounded_combequiv_rep le_sup_right hκ_rep⟩
+end Stacks

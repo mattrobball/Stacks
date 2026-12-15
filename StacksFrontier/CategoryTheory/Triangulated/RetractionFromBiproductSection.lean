@@ -34,7 +34,8 @@ map `A ⊕ R' ⟶ R`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -91,6 +92,7 @@ theorem exists_retraction_and_section_of_isIso_biprod_desc {A R M R' : C} (c : A
 end Limits
 
 namespace Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -106,7 +108,7 @@ first component of its inverse is a retraction of the first map vanishing on `C`
 restriction to `B` is the retraction of `u₁`. -/
 theorem exists_retraction_of_distTriang_biprod {A B C' D : C} (u₁ : A ⟶ B) (u₂ : A ⟶ C')
     (e : B ⟶ D) (c : C' ⟶ D) (w : D ⟶ A⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk (biprod.lift u₁ u₂) (biprod.desc e (-c)) w ∈ distTriang C)
+    (hT : CategoryTheory.Pretriangulated.Triangle.mk (biprod.lift u₁ u₂) (biprod.desc e (-c)) w ∈ distTriang C)
     (s : D ⟶ B) (t : D ⟶ C') (h₁ : s ≫ e + t ≫ c = 𝟙 D) (h₂ : c ≫ s = 0)
     (h₃ : c ≫ t = 𝟙 C') :
     ∃ r : B ⟶ A, u₁ ≫ r = 𝟙 A := by
@@ -153,7 +155,7 @@ theorem exists_retraction_of_distTriang_of_factorisations {C' C'' E : Type*} [Ca
     (e : Rb.obj Ω' ⟶ Ri.obj (Rp.obj Ω)) (c : Ri.obj A₀ ⟶ Ri.obj (Rp.obj Ω))
     (κ : Ω' ⟶ Rj.obj Ω) (c₀ : A₀ ⟶ Rp.obj Ω) (he : e = Rb.map κ ≫ (Ψ Ω).hom)
     (hc : c = Ri.map c₀) (w : Ri.obj (Rp.obj Ω) ⟶ A⟦(1 : ℤ)⟧)
-    (hT : Triangle.mk (biprod.lift u₁ u₂) (biprod.desc e (-c)) w ∈ distTriang C)
+    (hT : CategoryTheory.Pretriangulated.Triangle.mk (biprod.lift u₁ u₂) (biprod.desc e (-c)) w ∈ distTriang C)
     (θ : W ⟶ Ω) (τ : Rp.obj Ω ⟶ A₀) (ν : Rp.obj Ω ⟶ Rp.obj W) (hτ : c₀ ≫ τ = 𝟙 A₀)
     (hν : c₀ ≫ ν = 0) (hτν : τ ≫ c₀ + ν ≫ Rp.map θ = 𝟙 _) (δ : Rj.obj W ⟶ Ω')
     (hδ : δ ≫ κ = Rj.map θ) :
@@ -185,28 +187,28 @@ theorem exists_retraction_and_section_of_forall_map {ι : Type*} {D : ι → Typ
     (h : ∀ r, ∃ (τ : (F r).obj R ⟶ (F r).obj A) (ν : (F r).obj R ⟶ (F r).obj W),
       (F r).map c ≫ τ = 𝟙 _ ∧ τ ≫ (F r).map c + ν ≫ (F r).map Θ = 𝟙 _) :
     ∃ (τ : R ⟶ A) (ν : R ⟶ W), c ≫ τ = 𝟙 A ∧ c ≫ ν = 0 ∧ τ ≫ c + ν ≫ Θ = 𝟙 R := by
-  obtain ⟨Q, v, w, hT⟩ := distinguished_cocone_triangle c
+  obtain ⟨Q, v, w, hT⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle c
   have hw : w = 0 := hF w fun r => by
     obtain ⟨τ, ν, h₁, -⟩ := h r
     have : IsSplitMono ((F r).map c) := IsSplitMono.mk' ⟨τ, h₁⟩
     have h₀ : (F r).map w ≫ ((F r).commShiftIso (1 : ℤ)).hom.app A = 0 :=
-      Triangle.mor₃_eq_zero_of_mono₁ _ ((F r).map_distinguished _ hT)
+      CategoryTheory.Pretriangulated.Triangle.mor₃_eq_zero_of_mono₁ _ ((F r).map_distinguished _ hT)
         (by exact (inferInstance : Mono ((F r).map c)))
     exact (Preadditive.IsIso.comp_right_eq_zero _ _).mp h₀
-  obtain ⟨e, he, -⟩ := exists_iso_binaryBiproduct_of_distTriang _ hT hw
+  obtain ⟨e, he, -⟩ := CategoryTheory.Pretriangulated.exists_iso_binaryBiproduct_of_distTriang _ hT hw
   have hτ₀ : c ≫ e.hom ≫ biprod.fst = 𝟙 A := by
     rw [← Category.assoc]
     exact (congrArg (· ≫ biprod.fst) he).trans biprod.inl_fst
-  obtain ⟨Q', v', w', hT'⟩ := distinguished_cocone_triangle (biprod.desc c Θ)
+  obtain ⟨Q', v', w', hT'⟩ := CategoryTheory.Pretriangulated.distinguished_cocone_triangle (biprod.desc c Θ)
   have hv : v' = 0 := hF v' fun r => by
     obtain ⟨τ, ν, -, h₃⟩ := h r
     have : IsSplitEpi ((F r).map (biprod.desc c Θ)) := IsSplitEpi.mk'
       ⟨τ ≫ (F r).map biprod.inl + ν ≫ (F r).map biprod.inr, by
         rw [Preadditive.add_comp, Category.assoc, Category.assoc, ← Functor.map_comp,
           ← Functor.map_comp, biprod.inl_desc, biprod.inr_desc, h₃]⟩
-    exact Triangle.mor₂_eq_zero_of_epi₁ _ ((F r).map_distinguished _ hT')
+    exact CategoryTheory.Pretriangulated.Triangle.mor₂_eq_zero_of_epi₁ _ ((F r).map_distinguished _ hT')
       (by exact (inferInstance : Epi ((F r).map (biprod.desc c Θ))))
-  obtain ⟨σ₀, hσ⟩ := Triangle.coyoneda_exact₂ _ hT' (𝟙 R) (by simp [hv])
+  obtain ⟨σ₀, hσ⟩ := CategoryTheory.Pretriangulated.Triangle.coyoneda_exact₂ _ hT' (𝟙 R) (by simp [hv])
   let σ : R ⟶ A ⊞ W := σ₀
   have hσ' : σ ≫ biprod.desc c Θ = 𝟙 R := hσ.symm
   let τ₀ : R ⟶ A := e.hom ≫ biprod.fst
@@ -217,8 +219,9 @@ theorem exists_retraction_and_section_of_forall_map {ι : Type*} {D : ι → Typ
   have hσ₁ : σ₁ ≫ biprod.desc c Θ = 𝟙 R := by
     simp only [σ₁, Preadditive.sub_comp, Category.assoc, hσ', biprod.inl_desc, Category.comp_id,
       sub_self, comp_zero, sub_zero]
-  exact exists_retraction_and_section_of_lift c Θ σ₁ hc₁ hσ₁
+  exact Limits.exists_retraction_and_section_of_lift c Θ σ₁ hc₁ hσ₁
 
 end Pretriangulated
 
 end CategoryTheory
+end Stacks

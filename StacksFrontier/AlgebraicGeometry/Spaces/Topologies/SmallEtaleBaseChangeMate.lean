@@ -55,15 +55,17 @@ mate is an isomorphism.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.CategoryTheory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.CategoryTheory
 
 universe v₁ v₂ u₁ u₂ u₃ u₄ t w
 
 /-! ### Pushforward of sheaves along a natural transformation of sites -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {A : Type w} [Category.{t} A]
@@ -74,15 +76,15 @@ of sites is the composite of the restrictions, in the opposite order. -/
 theorem sheafPushforwardContinuousNatTrans_comp {F F' F'' : C ⥤ D}
     [F.IsContinuous J K] [F'.IsContinuous J K] [F''.IsContinuous J K]
     (τ : F ⟶ F') (τ' : F' ⟶ F'') :
-    sheafPushforwardContinuousNatTrans (A := A) (τ ≫ τ') J K =
-      sheafPushforwardContinuousNatTrans (A := A) τ' J K ≫
-        sheafPushforwardContinuousNatTrans (A := A) τ J K := by
+    Functor.sheafPushforwardContinuousNatTrans (A := A) (τ ≫ τ') J K =
+      Functor.sheafPushforwardContinuousNatTrans (A := A) τ' J K ≫
+        Functor.sheafPushforwardContinuousNatTrans (A := A) τ J K := by
   ext M U
   exact M.obj.map_comp _ _
 
 /-- Restriction of sheaves along the identity transformation is the identity. -/
 theorem sheafPushforwardContinuousNatTrans_id {F : C ⥤ D} [F.IsContinuous J K] :
-    sheafPushforwardContinuousNatTrans (A := A) (𝟙 F) J K = 𝟙 _ := by
+    Functor.sheafPushforwardContinuousNatTrans (A := A) (𝟙 F) J K = 𝟙 _ := by
   ext M U
   exact M.obj.map_id _
 
@@ -90,7 +92,7 @@ theorem sheafPushforwardContinuousNatTrans_id {F : C ⥤ D} [F.IsContinuous J K]
 corresponding equality of restriction functors. -/
 theorem sheafPushforwardContinuousNatTrans_eqToHom {F F' : C ⥤ D}
     [F.IsContinuous J K] [F'.IsContinuous J K] (h : F = F') :
-    sheafPushforwardContinuousNatTrans (A := A) (eqToHom h) J K =
+    Functor.sheafPushforwardContinuousNatTrans (A := A) (eqToHom h) J K =
       eqToHom (by subst h; rfl) := by
   subst h
   ext M U
@@ -214,8 +216,9 @@ end CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS}
   (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
@@ -826,3 +829,4 @@ theorem isIso_properBaseChangeMap (sq : IsPullback i f' f g) (hg : IsEtale B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

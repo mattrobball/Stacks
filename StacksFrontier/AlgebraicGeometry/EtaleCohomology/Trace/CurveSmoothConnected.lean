@@ -19,19 +19,22 @@ connected. Then `U` is integral (a connected smooth scheme over a field is integ
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A connected, quasi-compact, separated scheme smooth of relative dimension one over a field is
 a curve.** -/
 theorem isCurve_of_smoothOfRelativeDimension_one_of_connectedSpace {k : Type u} [Field k]
-    {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 f] [QuasiCompact f]
-    [IsSeparated f] [ConnectedSpace U] : IsCurve k f :=
-  have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsIntegral U := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
+    {U : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.SmoothOfRelativeDimension 1 f] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.IsSeparated f] [ConnectedSpace U] : IsCurve k f :=
+  have : AlgebraicGeometry.Smooth f := AlgebraicGeometry.SmoothOfRelativeDimension.smooth 1 f
+  have : AlgebraicGeometry.IsIntegral U := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
   have : Nonempty U := ConnectedSpace.toNonempty
   { topologicalKrullDim_eq_one := by
       exact_mod_cast topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f }
 
 end AlgebraicGeometry
+end Stacks

@@ -70,14 +70,14 @@ def exactPairingOfFiberPerfect (F G : EtaleModules.{u, 0} (ZMod N) Y)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod N) Y.smallEtaleTopology G)
     (hGflat : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y),
       Module.Flat (ZMod N)
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod N))).obj G))
     (μ : F ⊗ G ⟶ unitSheaf (X := Y) N)
     (hμ : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y),
       Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber (A := ModuleCat.{u + 1} (ZMod N)))
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber (A := ModuleCat.{u + 1} (ZMod N)))
         F G ≫
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod N))).map μ).hom)) :
     ExactPairing G F := by
   haveI : ∀ V : Y.Etale,
@@ -90,7 +90,7 @@ def exactPairingOfFiberPerfect (F G : EtaleModules.{u, 0} (ZMod N) Y)
     exact hGflat _ (residueGeometricPoint Y y)
   · rintro ⟨_, ⟨y⟩⟩
     have h := Function.Bijective.comp (LinearEquiv.congrRight (Stacks.SheafDuality.unitEquiv
-      ((Scheme.pointSmallEtale (residueGeometricPoint Y y)).ulift.{u + 1}).sheafFiber)).bijective
+      ((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale (residueGeometricPoint Y y)))).sheafFiber)).bijective
         (hμ _ (residueGeometricPoint Y y))
     convert h using 1
     funext b
@@ -102,14 +102,14 @@ theorem exactPairingOfFiberPerfect_evaluation (F G : EtaleModules.{u, 0} (ZMod N
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod N) Y.smallEtaleTopology G)
     (hGflat : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y),
       Module.Flat (ZMod N)
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod N))).obj G))
     (μ : F ⊗ G ⟶ unitSheaf (X := Y) N)
     (hμ : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y),
       Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber (A := ModuleCat.{u + 1} (ZMod N)))
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber (A := ModuleCat.{u + 1} (ZMod N)))
         F G ≫
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod N))).map μ).hom)) :
     letI := exactPairingOfFiberPerfect F G hG hGflat μ hμ
     ε_ G F = μ :=
@@ -128,7 +128,7 @@ theorem bijective_tensorPairingExt (F G : EtaleModules.{u, 0} (ZMod N) Y)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod N) Y.smallEtaleTopology G)
     (hGflat : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y),
       Module.Flat (ZMod N)
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod N))).obj G))
     [(MonoidalCategory.tensorRight G).Additive]
     [PreservesFiniteLimits (MonoidalCategory.tensorRight G)]
@@ -136,12 +136,12 @@ theorem bijective_tensorPairingExt (F G : EtaleModules.{u, 0} (ZMod N) Y)
     (μ : F ⊗ G ⟶ unitSheaf (X := Y) N)
     (hμ : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y),
       Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber (A := ModuleCat.{u + 1} (ZMod N)))
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber (A := ModuleCat.{u + 1} (ZMod N)))
         F G ≫
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod N))).map μ).hom))
     (i : ℕ) :
-    Function.Bijective (fun a : Ext (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) F i =>
+    Function.Bijective (fun a : Abelian.Ext (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) F i =>
       (Ext.mk₀ (λ_ G).inv).comp
         ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ)
         (add_zero i)) (zero_add i)) := by
@@ -152,7 +152,7 @@ theorem bijective_tensorPairingExt (F G : EtaleModules.{u, 0} (ZMod N) Y)
       adj.rightAdjoint_preservesLimits
     PreservesLimitsOfSize.preservesFiniteLimits _
   have : PreservesColimitsOfSize.{u, u + 1} (MonoidalCategory.tensorRight F) :=
-    Sheaf.preservesColimitsOfSize_tensorRight_moduleCat.{u + 1, u, u + 1, 0} F
+    CategoryTheory.Sheaf.preservesColimitsOfSize_tensorRight_moduleCat.{u + 1, u, u + 1, 0} F
   have : PreservesFiniteColimits (MonoidalCategory.tensorRight F) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have : (MonoidalCategory.tensorRight F).Additive :=
@@ -164,14 +164,14 @@ theorem bijective_tensorPairingExt (F G : EtaleModules.{u, 0} (ZMod N) Y)
     change (λ_ F).inv ▷ G ≫ (𝟙 _ ▷ G ≫ (α_ _ _ _).hom ≫ _ ◁ μ ≫ (ρ_ _).hom) = μ
     simp only [id_whiskerRight, Category.id_comp]
     monoidal
-  have key : ∀ a : Ext (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) F i,
+  have key : ∀ a : Abelian.Ext (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) F i,
       (a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ) (add_zero i) =
         Stacks.ExtAdjunction.extMap adj (𝟙_ _) (unitSheaf (X := Y) N) i
           (a.comp (Ext.mk₀ φ) (add_zero i)) := by
     intro a
     rw [Stacks.ExtAdjunction.extMap_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀,
       Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, hcounit]
-  have hΘ : (fun a : Ext (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) F i =>
+  have hΘ : (fun a : Abelian.Ext (𝟙_ (EtaleModules.{u, 0} (ZMod N) Y)) F i =>
       (Ext.mk₀ (λ_ G).inv).comp
         ((a.mapExactFunctor (MonoidalCategory.tensorRight G)).comp (Ext.mk₀ μ)
         (add_zero i)) (zero_add i)) =

@@ -90,9 +90,10 @@ one.
 * [Stacks Project, Tag 04JC](https://stacks.math.columbia.edu/tag/04JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf Opposite
 open Stacks.ConstantSheaf Stacks.Sites.AbelianPullback Stacks.Topos.Skyscraper
 
@@ -213,8 +214,8 @@ trivializing group, by
 @[stacks 093R "locally constant sheaves of abelian groups, for an arbitrary morphism of topoi \
   between the topoi of sheaves of sets on two small sites"]
 public lemma isLocallyConstant_abelianInverseImage_of_smallSites
-    (G : Sheaf K AddCommGrpCat.{w}) [hG : IsLocallyConstant K G] :
-    IsLocallyConstant J ((CategoryTheory.Sites.abelianInverseImage f).obj G) where
+    (G : Sheaf K AddCommGrpCat.{w}) [hG : ConstantSheaf.IsLocallyConstant K G] :
+    ConstantSheaf.IsLocallyConstant J ((CategoryTheory.Sites.abelianInverseImage f).obj G) where
   exists_cover U := by
     obtain ⟨T, hT⟩ := Stacks.Topos.exists_cover_inverseImage_sections f
       (Stacks.Topos.representedFamily K
@@ -236,3 +237,4 @@ public lemma isLocallyConstant_abelianInverseImage_of_smallSites
 end MorphismOfTopoi
 
 end
+end Stacks

@@ -26,12 +26,13 @@ condition directly to downstream statements.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Minimal versal formal objects -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF
 
 
@@ -50,3 +51,4 @@ public abbrev IsMinimalVersal (hp : IsCofiberedInGroupoids p)
 end
 
 end Deformation
+end Stacks

@@ -65,16 +65,18 @@ names. The last identification is what makes the target of the action the power
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
 
 /-! ### `(ℙ¹_k)^m` as an object of the big fppf site over `Spec k` -/
 
@@ -86,21 +88,21 @@ finite products, and the comparison functor to schemes over `Spec k` preserves t
 image. -/
 theorem contains_projectiveSpacePowerOver :
     B.Contains (projectiveSpacePowerOver k 1 m).left := by
-  have := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk
+  have := preservesFiniteProducts_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
   have e : ((Over.post (X := B.obj hk) B.inclusion).obj
         (∏ᶜ fun _ : Fin m => projectiveLineSiteObject k B hk)).left ≅
       (projectiveSpacePowerOver k 1 m).left :=
-    (Over.forget (Spec (CommRingCat.of k))).mapIso
+    (Over.forget (AlgebraicGeometry.Spec (CommRingCat.of k))).mapIso
       (PreservesProduct.iso (Over.post (X := B.obj hk) B.inclusion)
         (fun _ : Fin m => projectiveLineSiteObject k B hk))
-  change (projectiveSpacePowerOver k 1 m).left.size < B.cutoff
+  change (Scheme.size (projectiveSpacePowerOver k 1 m).left) < B.cutoff
   rw [← Scheme.size_congr e]
   exact (∏ᶜ fun _ : Fin m => projectiveLineSiteObject k B hk).left.property
 
 /-- **`(ℙ¹_k)^m` as an object of the big fppf site over `Spec k`**: the `m`-fold self-product of
 `ℙ¹_k` over `Spec k`, with its structure morphism. -/
-def projectiveSpacePowerSiteObject : BigFppfOver B (Spec (CommRingCat.of k)) hk :=
-  siteObject B (Spec (CommRingCat.of k)) hk (contains_projectiveSpacePowerOver k B hk m)
+def projectiveSpacePowerSiteObject : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk :=
+  siteObject B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (contains_projectiveSpacePowerOver k B hk m)
     (projectiveSpacePowerOver k 1 m).hom
 
 /-- The scheme over `Spec k` named by the site object of `(ℙ¹_k)^m` is the `m`-fold self-product
@@ -116,8 +118,8 @@ include hk in
 /-- **`(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` belongs to the big fppf site**, being a fibre product of two
 objects of the site. This is the fibre-product clause of [Stacks, Tag 000R]. -/
 theorem contains_generalLinearTwoPowerProjectiveLinePower :
-    B.Contains (pullback (projectiveSpacePowerOver k 1 m).hom
-      (Spec.map (generalLinearTwoPowerStructureMap k m))) :=
+    B.Contains (Limits.pullback (projectiveSpacePowerOver k 1 m).hom
+      (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))) :=
   Scheme.size_pullback_lt _ _ (contains_projectiveSpacePowerOver k B hk m)
     (contains_generalLinearTwoPowerCoordinateRing k B hk m)
 
@@ -127,12 +129,12 @@ the general linear group, which is the scheme the action morphism
 `AlgebraicGeometry.projectiveLinePowerGeneralLinearAction` is defined on, and its structure
 morphism is the projection to `(GL₂)^m` followed by the structure morphism of `(GL₂)^m`. -/
 def generalLinearTwoPowerProjectiveLinePowerSiteObject :
-    BigFppfOver B (Spec (CommRingCat.of k)) hk :=
-  siteObject B (Spec (CommRingCat.of k)) hk
+    BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk :=
+  siteObject B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (contains_generalLinearTwoPowerProjectiveLinePower k B hk m)
     (pullback.snd (projectiveSpacePowerOver k 1 m).hom
-        (Spec.map (generalLinearTwoPowerStructureMap k m)) ≫
-      Spec.map (generalLinearTwoPowerStructureMap k m))
+        (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) ≫
+      AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))
 
 /-- The projection of `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` to `(GL₂)^m`, as a morphism of schemes over
 `Spec k`. -/
@@ -141,7 +143,7 @@ def generalLinearTwoPowerProjectionOver :
         (generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m) ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj (generalLinearTwoPowerSiteObject k B hk m) :=
   Over.homMk (pullback.snd (projectiveSpacePowerOver k 1 m).hom
-    (Spec.map (generalLinearTwoPowerStructureMap k m))) rfl
+    (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))) rfl
 
 /-- The projection of `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` to `(ℙ¹_k)^m`, as a morphism of schemes over
 `Spec k`. -/
@@ -150,20 +152,20 @@ def projectiveSpacePowerProjectionOver :
         (generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m) ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj (projectiveSpacePowerSiteObject k B hk m) :=
   Over.homMk (pullback.fst (projectiveSpacePowerOver k 1 m).hom
-    (Spec.map (generalLinearTwoPowerStructureMap k m))) pullback.condition
+    (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))) pullback.condition
 
 /-- **The projection of `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` to `(GL₂)^m` in the big fppf site.** -/
 def generalLinearTwoPowerProjection :
     generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m ⟶
       generalLinearTwoPowerSiteObject k B hk m :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+  (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
     (generalLinearTwoPowerProjectionOver k B hk m)
 
 /-- **The projection of `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` to `(ℙ¹_k)^m` in the big fppf site.** -/
 def projectiveSpacePowerProjection :
     generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m ⟶
       projectiveSpacePowerSiteObject k B hk m :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+  (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
     (projectiveSpacePowerProjectionOver k B hk m)
 
 /-- **The two projections exhibit `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` as the product of `(GL₂)^m` and
@@ -174,7 +176,7 @@ def isLimitBinaryFanProjectionsOver :
       (projectiveSpacePowerProjectionOver k B hk m)) :=
   IsLimit.pullbackConeEquivBinaryFanFunctor
     ((IsPullback.of_hasPullback (projectiveSpacePowerOver k 1 m).hom
-      (Spec.map (generalLinearTwoPowerStructureMap k m))).flip.isLimit)
+      (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))).flip.isLimit)
 
 /-- **The two projections exhibit `(GL₂)^m ×_{Spec k} (ℙ¹_k)^m` as the product of `(GL₂)^m` and
 `(ℙ¹_k)^m` in the big fppf site over `Spec k`**, the product in that site being the fibre product
@@ -185,16 +187,16 @@ def isLimitBinaryFanProjections :
     IsLimit (BinaryFan.mk (generalLinearTwoPowerProjection k B hk m)
       (projectiveSpacePowerProjection k B hk m)) := by
   have : (Over.post (X := B.obj hk) B.inclusion).Full :=
-    (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).full
+    (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).full
   have : (Over.post (X := B.obj hk) B.inclusion).Faithful :=
-    (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).faithful
+    (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).faithful
   refine isLimitOfReflectsOfMapIsLimit (Over.post (X := B.obj hk) B.inclusion) _ _ ?_
   change IsLimit (BinaryFan.mk
     ((Over.post (X := B.obj hk) B.inclusion).map
-      ((fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+      ((fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
         (generalLinearTwoPowerProjectionOver k B hk m)))
     ((Over.post (X := B.obj hk) B.inclusion).map
-      ((fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+      ((fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
         (projectiveSpacePowerProjectionOver k B hk m))))
   rw [Functor.FullyFaithful.map_preimage, Functor.FullyFaithful.map_preimage]
   exact isLimitBinaryFanProjectionsOver k B hk m
@@ -205,19 +207,19 @@ def isLimitBinaryFanProjections :
 the `m`-fold power of the restricted functor of points of `ℙ¹_k`**: the restriction along the
 comparison functor of the functor of points preserves finite products. -/
 def projectiveSpacePowerRestrictedYonedaIso :
-    (bigFppfRestrictedYoneda B (Spec (CommRingCat.of k)) hk).obj
+    (bigFppfRestrictedYoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).obj
         (projectiveSpacePowerOver k 1 m) ≅
       projectiveLinePower k B hk (Fin m) :=
-  PreservesProduct.iso (bigFppfRestrictedYoneda B (Spec (CommRingCat.of k)) hk)
+  PreservesProduct.iso (bigFppfRestrictedYoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)
     (fun _ : Fin m => (projectiveSpaceOverRing 1 (CommRingCat.of k)).asOver
-      (Spec (CommRingCat.of k)))
+      (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- **The functor of points of the site object of `(ℙ¹_k)^m` is the `m`-fold power
 `AlgebraicGeometry.Space.projectiveLinePower` of the restricted functor of points of `ℙ¹_k`**,
 which is the functor that [Stacks, Tag 0AEM] is stated with. -/
 def projectiveSpacePowerYonedaIso :
     yoneda.obj (projectiveSpacePowerSiteObject k B hk m) ≅ projectiveLinePower k B hk (Fin m) :=
-  (bigFppfOverRestrictedYonedaIso B (Spec (CommRingCat.of k)) hk
+  (bigFppfOverRestrictedYonedaIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (projectiveSpacePowerSiteObject k B hk m)).symm ≪≫
     projectiveSpacePowerRestrictedYonedaIso k B hk m
 
@@ -239,7 +241,7 @@ the comparison functor to schemes over `Spec k` being fully faithful. -/
 def generalLinearTwoPowerActionSite :
     generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m ⟶
       projectiveSpacePowerSiteObject k B hk m :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+  (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
     (generalLinearTwoPowerActionOver k B hk m)
 
 /-- **The action of `(GL₂)^m` on `(ℙ¹_k)^m` as a morphism of functors of points over the big
@@ -317,9 +319,9 @@ include hk in
 `Spec k`**, being representable by an object of the site. This is the hypothesis
 [Stacks, Tag 0AEJ] asks of the source of the morphism it is applied to. -/
 theorem isAlgebraicSpace_generalLinearTwoPowerProjectiveLinePower :
-    IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m)) :=
-  isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _
+  isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
 
 /-! ### The action at a `k`-point of the group -/
 
@@ -331,11 +333,11 @@ variable (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k)
 morphism of schemes. -/
 def generalLinearTwoPowerPointSectionHom :
     (projectiveSpacePowerOver k 1 m).left ⟶
-      pullback (projectiveSpacePowerOver k 1 m).hom
-        (Spec.map (generalLinearTwoPowerStructureMap k m)) :=
+      Limits.pullback (projectiveSpacePowerOver k 1 m).hom
+        (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) :=
   pullbackSectionOfRetraction (projectiveSpacePowerOver k 1 m)
-    (Spec.map (generalLinearTwoPowerStructureMap k m))
-    (Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)))
+    (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)))
     (specMap_comp_specMap_eq_id k (algebraMap k (generalLinearTwoPowerCoordinateRing k m))
       (generalLinearTwoPowerPoint k m M)
       (generalLinearTwoPowerPoint_comp_algebraMap k m M))
@@ -344,17 +346,17 @@ def generalLinearTwoPowerPointSectionHom :
 theorem generalLinearTwoPowerPointSectionHom_comp_snd :
     generalLinearTwoPowerPointSectionHom k m M ≫
         pullback.snd (projectiveSpacePowerOver k 1 m).hom
-          (Spec.map (generalLinearTwoPowerStructureMap k m)) =
+          (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) =
       (projectiveSpacePowerOver k 1 m).hom ≫
-        Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)) :=
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (generalLinearTwoPowerPoint k m M)) :=
   pullbackSectionOfRetraction_comp_snd _ _ _ _
 
 /-- The section at the `k`-point named by `M` is a morphism over `Spec k`. -/
 theorem generalLinearTwoPowerPointSectionHom_comp_structureMorphism :
     generalLinearTwoPowerPointSectionHom k m M ≫
         (pullback.snd (projectiveSpacePowerOver k 1 m).hom
-            (Spec.map (generalLinearTwoPowerStructureMap k m)) ≫
-          Spec.map (generalLinearTwoPowerStructureMap k m)) =
+            (AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) ≫
+          AlgebraicGeometry.Spec.map (generalLinearTwoPowerStructureMap k m)) =
       (projectiveSpacePowerOver k 1 m).hom := by
   rw [← Category.assoc, generalLinearTwoPowerPointSectionHom_comp_snd, Category.assoc,
     specMap_comp_specMap_eq_id k (algebraMap k (generalLinearTwoPowerCoordinateRing k m))
@@ -375,7 +377,7 @@ component in `(GL₂)^m` is that point. -/
 def generalLinearTwoPowerPointSection :
     projectiveSpacePowerSiteObject k B hk m ⟶
       generalLinearTwoPowerProjectiveLinePowerSiteObject k B hk m :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+  (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
     (generalLinearTwoPowerPointSectionOver k B hk m M)
 
 /-- The automorphism of `(ℙ¹_k)^m` attached to `M`, as a morphism of schemes over `Spec k`. -/
@@ -387,7 +389,7 @@ def projectiveSpacePowerMatrixAutOver :
 /-- **The automorphism of the site object of `(ℙ¹_k)^m` attached to `M`.** -/
 def projectiveSpacePowerSiteMatrixAut :
     projectiveSpacePowerSiteObject k B hk m ≅ projectiveSpacePowerSiteObject k B hk m :=
-  (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimageIso
+  (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimageIso
     (X := projectiveSpacePowerSiteObject k B hk m)
     (Y := projectiveSpacePowerSiteObject k B hk m)
     (projectiveSpacePowerMatrixAut k 1 m M).asIso
@@ -395,7 +397,7 @@ def projectiveSpacePowerSiteMatrixAut :
 /-- The forward morphism of the automorphism of the site object attached to `M`. -/
 theorem projectiveSpacePowerSiteMatrixAut_hom :
     (projectiveSpacePowerSiteMatrixAut k B hk m M).hom =
-      (fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage
+      (fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage
         (projectiveSpacePowerMatrixAutOver k B hk m M) :=
   rfl
 
@@ -408,7 +410,7 @@ theorem generalLinearTwoPowerPointSection_comp_actionSite :
     generalLinearTwoPowerPointSection k B hk m M ≫ generalLinearTwoPowerActionSite k B hk m =
       (projectiveSpacePowerSiteMatrixAut k B hk m M).hom := by
   rw [projectiveSpacePowerSiteMatrixAut_hom]
-  exact ((fullyFaithful_overPost_bigFppfInclusion B (Spec (CommRingCat.of k)) hk).preimage_comp
+  exact ((fullyFaithful_overPost_bigFppfInclusion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).preimage_comp
     _ _).symm.trans (congrArg _ (Over.OverMorphism.ext
       (pullbackSectionOfRetraction_comp_projectiveLinePowerGeneralLinearAction_point k m M)))
 
@@ -442,3 +444,4 @@ end Point
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -80,15 +80,17 @@ opens of `W`, such a family is determined by its value there; that is `sectionsO
 * [Stacks Project, Tag 01PF](https://stacks.math.columbia.edu/tag/01PF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The open immersion of a quasi-compact open is quasi-compact -/
 
@@ -107,8 +109,8 @@ because a one-lemma module is a collision waiting to happen. -/
   sga "3 VIB 3.7" "partial"]
 theorem quasiCompact_ι_of_isCompact [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsCompact
     U.carrier) :
-    QuasiCompact U.ι :=
-  quasiCompact_iff_isSpectralMap.mpr
+    AlgebraicGeometry.QuasiCompact U.ι :=
+  AlgebraicGeometry.quasiCompact_iff_isSpectralMap.mpr
     (IsRetrocompact_iff_isSpectralMap_subtypeVal.mp (hU.isRetrocompact U.is_open'))
 
 /-! ### From sections over affine opens to the supremum -/
@@ -123,7 +125,7 @@ its geometric content, and
 [Stacks, Tag 01PF]. -/
 theorem iSup_finiteTypeQuasicoherentSubobject_eq_top_of_forall_isAffineOpen
     (F : X.Modules) [F.IsQuasicoherent]
-    (hsec : ∀ W : X.Opens, IsAffineOpen W → ∀ s : Γ(F, W),
+    (hsec : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ s : Γ(F, W),
       ∃ (G : FiniteTypeQuasicoherentSubobject F) (z : Γ((G.obj : X.Modules), W)),
         G.obj.arrow.app W z = s) :
     (⨆ G : FiniteTypeQuasicoherentSubobject F, G.obj) = ⊤ := by
@@ -135,15 +137,15 @@ theorem iSup_finiteTypeQuasicoherentSubobject_eq_top_of_forall_isAffineOpen
     apply (TopCat.Sheaf.isLocallySurjective_iff_epi (T.map S.arrow)).1
     rw [TopCat.Presheaf.isLocallySurjective_iff]
     intro U t x hx
-    obtain ⟨W, hW, hxW, hWU⟩ := exists_isAffineOpen_mem_and_subset hx
+    obtain ⟨W, hW, hxW, hWU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hx
     have hWle : W ≤ U := fun y hy => hWU hy
     obtain ⟨G, z, hz⟩ := hsec W hW (F.presheaf.map (homOfLE hWle).op t)
     have hle : G.obj ≤ S := le_iSup (fun G : J => G.obj) G
     refine ⟨W, hWle, ⟨(Subobject.ofLE G.obj S hle).app W z, ?_⟩, hxW⟩
-    have key := congrArg (fun φ => Scheme.Modules.Hom.app φ W) (Subobject.ofLE_arrow hle)
-    rw [Scheme.Modules.Hom.comp_app] at key
-    change (Scheme.Modules.Hom.app S.arrow W)
-        ((Scheme.Modules.Hom.app (Subobject.ofLE G.obj S hle) W) z) =
+    have key := congrArg (fun φ => AlgebraicGeometry.Scheme.Modules.Hom.app φ W) (Subobject.ofLE_arrow hle)
+    rw [AlgebraicGeometry.Scheme.Modules.Hom.comp_app] at key
+    change (AlgebraicGeometry.Scheme.Modules.Hom.app S.arrow W)
+        ((AlgebraicGeometry.Scheme.Modules.Hom.app (Subobject.ofLE G.obj S hle) W) z) =
       F.presheaf.map (homOfLE hWle).op t
     rw [← hz, ← ConcreteCategory.comp_apply, key]
   have : Epi S.arrow := T.epi_of_epi_map hqSheaf
@@ -157,7 +159,7 @@ This is the colimit assertion of **[Stacks, Tag 01PG]** with its geometric input
 hypothesis. -/
 def isColimit_finiteTypeQuasicoherentSubobjectCocone_of_forall_isAffineOpen
     (F : X.Modules) [F.IsQuasicoherent]
-    (hsec : ∀ W : X.Opens, IsAffineOpen W → ∀ s : Γ(F, W),
+    (hsec : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ s : Γ(F, W),
       ∃ (G : FiniteTypeQuasicoherentSubobject F) (z : Γ((G.obj : X.Modules), W)),
         G.obj.arrow.app W z = s) :
     IsColimit (finiteTypeQuasicoherentSubobjectCocone F) :=
@@ -172,7 +174,7 @@ private def restrictTopSectionsIso (M : X.Modules) (W : X.Opens) :
   M.restrictAppIso W.ι ⊤ ≪≫ M.presheaf.mapIso (eqToIso (by simp)).op
 
 private lemma restrictTopSectionsIso_naturality {M N : X.Modules} (φ : M ⟶ N) (W : X.Opens) :
-    ((Scheme.Modules.restrictFunctor W.ι).map φ).app ⊤ ≫ (restrictTopSectionsIso N W).hom =
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map φ).app ⊤ ≫ (restrictTopSectionsIso N W).hom =
       (restrictTopSectionsIso M W).hom ≫ φ.app W := by
   change φ.app (W.ι ''ᵁ ⊤) ≫ N.presheaf.map _ = M.presheaf.map _ ≫ φ.app W
   exact (φ.mapPresheaf.naturality _).symm
@@ -236,7 +238,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_section_of_extension
       (G : W.toScheme.Modules).IsQuasicoherent → (G : W.toScheme.Modules).IsFiniteType →
       ∃ G' : Subobject F, (G' : X.Modules).IsQuasicoherent ∧ (G' : X.Modules).IsFiniteType ∧
         ∃ e : (G' : X.Modules).restrict W.ι ≅ (G : W.toScheme.Modules),
-          (Scheme.Modules.restrictFunctor W.ι).map G'.arrow = e.hom ≫ G.arrow) :
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G'.arrow = e.hom ≫ G.arrow) :
     ∃ (G : FiniteTypeQuasicoherentSubobject F) (z : Γ((G.obj : X.Modules), W)),
       G.obj.arrow.app W z = s := by
   obtain ⟨I, hIqc, hIft, y, hy⟩ := exists_finiteTypeQuasicoherentSubobject_of_section F W s
@@ -246,10 +248,10 @@ theorem exists_finiteTypeQuasicoherentSubobject_section_of_extension
   have hnat := ConcreteCategory.congr_hom
     (restrictTopSectionsIso_naturality (G'.arrow) W) (e.inv.app ⊤ y)
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at hnat
-  have hid : Scheme.Modules.Hom.app e.hom ⊤ (Scheme.Modules.Hom.app e.inv ⊤ y) = y := by
-    rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.inv_hom_id]
+  have hid : AlgebraicGeometry.Scheme.Modules.Hom.app e.hom ⊤ (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv ⊤ y) = y := by
+    rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.inv_hom_id]
     simp
-  rwa [← hnat, he, Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, hid]
+  rwa [← hnat, he, AlgebraicGeometry.Scheme.Modules.Hom.comp_app, ConcreteCategory.comp_apply, hid]
 
 /-! ### The two steps composed -/
 
@@ -257,11 +259,11 @@ theorem exists_finiteTypeQuasicoherentSubobject_section_of_extension
 the whole of `F`, granted the extension lemma **[Stacks, Tag 01PF]** on affine opens. -/
 theorem iSup_finiteTypeQuasicoherentSubobject_eq_top_of_extension
     (F : X.Modules) [F.IsQuasicoherent]
-    (hext : ∀ W : X.Opens, IsAffineOpen W → ∀ G : Subobject (F.restrict W.ι),
+    (hext : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ G : Subobject (F.restrict W.ι),
       (G : W.toScheme.Modules).IsQuasicoherent → (G : W.toScheme.Modules).IsFiniteType →
       ∃ G' : Subobject F, (G' : X.Modules).IsQuasicoherent ∧ (G' : X.Modules).IsFiniteType ∧
         ∃ e : (G' : X.Modules).restrict W.ι ≅ (G : W.toScheme.Modules),
-          (Scheme.Modules.restrictFunctor W.ι).map G'.arrow = e.hom ≫ G.arrow) :
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G'.arrow = e.hom ≫ G.arrow) :
     (⨆ G : FiniteTypeQuasicoherentSubobject F, G.obj) = ⊤ :=
   iSup_finiteTypeQuasicoherentSubobject_eq_top_of_forall_isAffineOpen F
     fun W hW s => exists_finiteTypeQuasicoherentSubobject_section_of_extension F W s (hext W hW)
@@ -274,11 +276,11 @@ This is the whole of the reduction of 01PG to 01PF. The hypothesis is weaker tha
 for the extension only across affine opens, which are quasi-compact. -/
 def isColimit_finiteTypeQuasicoherentSubobjectCocone_of_extension
     (F : X.Modules) [F.IsQuasicoherent]
-    (hext : ∀ W : X.Opens, IsAffineOpen W → ∀ G : Subobject (F.restrict W.ι),
+    (hext : ∀ W : X.Opens, AlgebraicGeometry.IsAffineOpen W → ∀ G : Subobject (F.restrict W.ι),
       (G : W.toScheme.Modules).IsQuasicoherent → (G : W.toScheme.Modules).IsFiniteType →
       ∃ G' : Subobject F, (G' : X.Modules).IsQuasicoherent ∧ (G' : X.Modules).IsFiniteType ∧
         ∃ e : (G' : X.Modules).restrict W.ι ≅ (G : W.toScheme.Modules),
-          (Scheme.Modules.restrictFunctor W.ι).map G'.arrow = e.hom ≫ G.arrow) :
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor W.ι).map G'.arrow = e.hom ≫ G.arrow) :
     IsColimit (finiteTypeQuasicoherentSubobjectCocone F) :=
   isColimit_finiteTypeQuasicoherentSubobjectCocone_of_iSup_eq_top F
     (iSup_finiteTypeQuasicoherentSubobject_eq_top_of_extension F hext)
@@ -286,3 +288,4 @@ def isColimit_finiteTypeQuasicoherentSubobjectCocone_of_extension
 end AlgebraicGeometry
 
 end
+end Stacks

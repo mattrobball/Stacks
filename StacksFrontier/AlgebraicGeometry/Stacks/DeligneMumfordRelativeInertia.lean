@@ -96,18 +96,20 @@ used here, never a hypothesis on it.
 * [Stacks Project, Tag 0CL0](https://stacks.math.columbia.edu/tag/0CL0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 section Defn
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)}
 
 /-- A 1-morphism of categories fibred in groupoids over the big fppf site of `S` which is
 representable by algebraic spaces *is unramified* when every algebraic space representing its
@@ -127,16 +129,16 @@ abbrev IsRelativelyUnramified (f : 𝒳 ⟶ 𝒴) : Prop :=
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-          (CatFiberedInGroupoids.homFunctor f))
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsUnramified B S hS
         (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom
 
 end Defn
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Inertia
 
@@ -164,10 +166,10 @@ theorem isRelativelyUnramified_relativeInertiaProjection_of_isDM (f : 𝒳 ⟶ �
       𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom)
       h.choose_spec)
@@ -193,10 +195,10 @@ theorem isLocallyQuasiFinite_relativeInertiaProjection_of_isQuasiDM (f : 𝒳 �
       𝒳.val (twoFibreProductAlgebraicStack B S hS f f).val 𝒳.val
       (relativeDiagonalAlgebraicStacks B S hS f).hom
       (relativeDiagonalAlgebraicStacks B S hS f).hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (relativeDiagonalAlgebraicStacks B S hS f).hom
         (relativeDiagonalAlgebraicStacks B S hS f).hom)
       h)
@@ -228,3 +230,4 @@ end Inertia
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

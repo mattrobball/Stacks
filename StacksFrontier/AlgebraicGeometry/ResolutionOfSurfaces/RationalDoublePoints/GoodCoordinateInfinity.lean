@@ -21,13 +21,15 @@ has a double root and is a scalar times a square, contradicting the choice of `x
   point of the permuted form with coordinate `0` at the position of that coordinate.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing MvPolynomial
+open _root_.IsLocalRing _root_.MvPolynomial
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {y : Fin 3 → A}
   (S : Type u) [CommRing S] [Algebra A S] [IsLocalization.Away (y 0) S]
@@ -74,10 +76,10 @@ theorem exists_rational_point_of_chart_not_isRegularLocalRing [IsNoetherianRing 
   · have h := hc _ (Ideal.pow_le_self (by norm_num) hmem)
     simp only [map_add, map_mul, map_pow, eval_C, eval_X] at h
     linear_combination h
-  · have h := hc _ ((MvPolynomial.pderiv (0 : Fin 2)).map_mem_of_mem_ideal_sq M hmem)
+  · have h := hc _ ((Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv (0 : Fin 2)) M hmem))
     simp [mul_comm, mul_left_comm, mul_assoc] at h
     linear_combination h
-  · have h := hc _ ((MvPolynomial.pderiv (1 : Fin 2)).map_mem_of_mem_ideal_sq M hmem)
+  · have h := hc _ ((Derivation.map_mem_of_mem_ideal_sq (MvPolynomial.pderiv (1 : Fin 2)) M hmem))
     simp [mul_comm, mul_left_comm, mul_assoc] at h
     linear_combination h
 
@@ -136,3 +138,4 @@ theorem not_exists_singular_point_at_infinity {k : Type*} [Field k] (a : Fin 3 �
 end AlgebraicGeometry
 
 end
+end Stacks

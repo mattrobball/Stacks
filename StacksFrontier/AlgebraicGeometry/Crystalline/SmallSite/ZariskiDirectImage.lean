@@ -57,6 +57,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -66,7 +67,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace Opposite
 
 universe w w' w'' u
 
@@ -97,7 +98,7 @@ they see, as the one spelling of these instances in the crystalline family; see
 `Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat`. -/
 theorem instHasSheafifyOpensAddCommGrpCat :
     HasSheafify (opensTopology S) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
 
 attribute [local instance high]
   Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
@@ -143,27 +144,27 @@ of the restriction of an abelian sheaf on the opens of `X` along `forgetToOpens 
 def zariskiInverseImage :
     Sheaf (opensTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (smallTopology S) AddCommGrpCat.{u + 1} :=
-  (forgetToOpens S).sheafPullbackCocontinuous AddCommGrpCat.{u + 1}
+  (CategoryTheory.Functor.sheafPullbackCocontinuous (forgetToOpens S) AddCommGrpCat.{u + 1})
     (smallTopology S) (opensTopology S)
 
 /-- The abelian inverse image `u_{X/S}^{-1}` is left adjoint to the abelian direct image
 `u_{X/S, *}`. -/
 def zariskiDirectImageAdjunction : zariskiInverseImage S ⊣ zariskiDirectImage S :=
-  (forgetToOpens S).sheafAdjunctionPullbackCocontinuous AddCommGrpCat.{u + 1}
+  (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous (forgetToOpens S) AddCommGrpCat.{u + 1})
     (smallTopology S) (opensTopology S)
 
 /-- `u_{X/S}^{-1}` on abelian sheaves is right exact, being a left adjoint. -/
 instance preservesFiniteColimits_zariskiInverseImage :
     PreservesFiniteColimits (zariskiInverseImage S) :=
   inferInstanceAs (PreservesFiniteColimits
-    ((forgetToOpens S).sheafPullbackCocontinuous AddCommGrpCat.{u + 1}
+    ((CategoryTheory.Functor.sheafPullbackCocontinuous (forgetToOpens S) AddCommGrpCat.{u + 1})
       (smallTopology S) (opensTopology S)))
 
 /-- `u_{X/S}^{-1}` on abelian sheaves is left exact. -/
 instance preservesFiniteLimits_zariskiInverseImage :
     PreservesFiniteLimits (zariskiInverseImage S) :=
   inferInstanceAs (PreservesFiniteLimits
-    ((forgetToOpens S).sheafPullbackCocontinuous AddCommGrpCat.{u + 1}
+    ((CategoryTheory.Functor.sheafPullbackCocontinuous (forgetToOpens S) AddCommGrpCat.{u + 1})
       (smallTopology S) (opensTopology S)))
 
 /-- **`u_{X/S}^{-1}` on abelian sheaves is exact.** -/
@@ -214,7 +215,7 @@ universe `u + 1`. -/
 instance instEnoughInjectivesOpens :
     EnoughInjectives (Sheaf (opensTopology S) AddCommGrpCat.{u + 1}) :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} (opensTopology S)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} (opensTopology S)
     AddCommGrpCat.{u + 1}
 
 /-- **The global sections functor `Γ(X_Zar, -)` of abelian sheaves on the small Zariski site of
@@ -291,7 +292,7 @@ def higherZariskiDirectImage (j : ℤ) :
     Sheaf (smallTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (opensTopology S) AddCommGrpCat.{u + 1} :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  (zariskiDirectImage S).rightDerivedPlus j
+  (CategoryTheory.Functor.rightDerivedPlus (zariskiDirectImage S) j)
 
 /-- The degree-`j` cohomology of `Ru_{X/S, *}` is `R^j u_{X/S, *}`, definitionally. -/
 theorem derivedZariskiDirectImage_comp_homologyFunctor (j : ℤ) :
@@ -307,7 +308,7 @@ theorem isZero_higherZariskiDirectImage_of_injective
     (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) [Injective F] (j : ℤ) (hj : j ≠ 0) :
     IsZero ((higherZariskiDirectImage S j).obj F) :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  Functor.isZero_rightDerivedPlus_obj_injective (zariskiDirectImage S) j hj F
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (zariskiDirectImage S) j hj F
 
 /-- **`R^0 u_{X/S, *} ≅ u_{X/S, *}`.** -/
 def higherZariskiDirectImageZeroIso :
@@ -354,8 +355,8 @@ def derivedGlobalSectionsIsoDerivedZariskiDirectImage
     derivedGlobalSectionsFunctor S ≅
       derivedZariskiDirectImageFunctor S ⋙ derivedZariskiGlobalSectionsFunctor S :=
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  (Functor.rightDerivedFunctorPlusNatIso (zariskiGlobalSectionsDirectImageIso S)).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIso (zariskiDirectImage S) (zariskiGlobalSections S)
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (zariskiGlobalSectionsDirectImageIso S)).symm ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (zariskiDirectImage S) (zariskiGlobalSections S)
 
 /-- `RΓ(Cris(X/S), F) ≅ RΓ(X_Zar, Ru_{X/S, *} F)` for a single abelian sheaf `F`, the
 sheaf-level form of `derivedGlobalSectionsIsoDerivedZariskiDirectImage`. -/
@@ -375,3 +376,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

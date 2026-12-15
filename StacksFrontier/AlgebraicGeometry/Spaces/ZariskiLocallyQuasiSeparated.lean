@@ -24,15 +24,17 @@ quasi-separated over that base.
 * [Stacks Project, Tag 03DY](https://stacks.math.columbia.edu/tag/03DY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Quasi-separatedness over `S` transports along an isomorphism of presheaves. -/
 theorem isQuasiSeparatedOver_of_iso
@@ -45,7 +47,7 @@ theorem isQuasiSeparatedOver_of_iso
 quasi-separated over `S`. -/
 theorem isZariskiLocallyQuasiSeparatedOver_of_isQuasiSeparatedOver
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : _root_.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    (hF : IsAlgebraicSpace B S hS F)
     (hqs : IsQuasiSeparatedOver B S hS F) :
     IsZariskiLocallyQuasiSeparatedOver B S hS F :=
   ⟨PUnit.{u + 1}, fun _ ↦ (⊤ : Subfunctor F), isZariskiCover_top hF,
@@ -55,3 +57,4 @@ theorem isZariskiLocallyQuasiSeparatedOver_of_isQuasiSeparatedOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

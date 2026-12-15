@@ -62,18 +62,18 @@ variable {A : Type u} [CommRing A]
 
 /-- The objects `X` of `D(A)` such that every shift `X⟦n⟧` has `f`-power torsion morphism group
 into a fixed object `E`. -/
-private def homPowerTorsionShifts (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
+private def _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
     ObjectProperty (DerivedCategory (ModuleCat.{u} A)) :=
   fun X => ∀ n : ℤ, HomPowerTorsion g (X⟦n⟧) E
 
-private theorem homPowerTorsionShifts_isClosedUnderIsomorphisms
+private theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isClosedUnderIsomorphisms
     (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
-    (homPowerTorsionShifts g E).IsClosedUnderIsomorphisms where
+    (Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E).IsClosedUnderIsomorphisms where
   of_iso e h n := HomPowerTorsion.of_iso ((shiftFunctor _ n).mapIso e) (h n)
 
-private theorem homPowerTorsionShifts_isStableUnderRetracts
+private theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isStableUnderRetracts
     (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
-    (homPowerTorsionShifts g E).IsStableUnderRetracts where
+    (Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E).IsStableUnderRetracts where
   of_retract r h n :=
     HomPowerTorsion.of_retract
       { i := r.i⟦n⟧'
@@ -82,50 +82,50 @@ private theorem homPowerTorsionShifts_isStableUnderRetracts
           rw [← CategoryTheory.Functor.map_comp, r.retract, CategoryTheory.Functor.map_id] }
       (h n)
 
-private theorem homPowerTorsionShifts_containsZero
+private theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts_containsZero
     (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
-    (homPowerTorsionShifts g E).ContainsZero where
+    (Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E).ContainsZero where
   exists_zero :=
     ⟨0, isZero_zero _, fun n => HomPowerTorsion.of_isZero
       (IsZero.of_iso (isZero_zero _) (shiftFunctor _ n).mapZeroObject) E⟩
 
-private theorem homPowerTorsionShifts_isStableUnderShift
+private theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isStableUnderShift
     (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
-    (homPowerTorsionShifts g E).IsStableUnderShift ℤ where
+    (Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E).IsStableUnderShift ℤ where
   isStableUnderShiftBy a := ⟨fun X h n =>
     HomPowerTorsion.of_iso
       ((shiftFunctorAdd' (DerivedCategory (ModuleCat.{u} A)) a n (a + n) rfl).app X)
       (h (a + n))⟩
 
-private theorem homPowerTorsionShifts_isTriangulatedClosed₂
+private theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isTriangulatedClosed₂
     (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
-    (homPowerTorsionShifts g E).IsTriangulatedClosed₂ :=
-  have := homPowerTorsionShifts_isClosedUnderIsomorphisms g E
+    (Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E).IsTriangulatedClosed₂ :=
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isClosedUnderIsomorphisms g E
   IsTriangulatedClosed₂.mk' fun T hT h₁ h₃ n =>
     HomPowerTorsion.of_distTriang₂
       ((Triangle.shiftFunctor (DerivedCategory (ModuleCat.{u} A)) n).obj T)
       (Triangle.shift_distinguished T hT n) (h₁ n) (h₃ n)
 
-private theorem homPowerTorsionShifts_isTriangulated
+private theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isTriangulated
     (g : A) (E : DerivedCategory (ModuleCat.{u} A)) :
-    (homPowerTorsionShifts g E).IsTriangulated :=
-  have := homPowerTorsionShifts_containsZero g E
-  have := homPowerTorsionShifts_isStableUnderShift g E
-  have := homPowerTorsionShifts_isTriangulatedClosed₂ g E
+    (Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E).IsTriangulated :=
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_containsZero g E
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isStableUnderShift g E
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isTriangulatedClosed₂ g E
   { }
 
 /-- If every cohomology module of `E` is `g`-power torsion, then every perfect object `X` of
 `D(A)` satisfies `homPowerTorsionShifts g E`. -/
-private theorem isPerfect_le_homPowerTorsionShifts (g : A)
+private theorem _root_.Stacks.StacksDraft.Perfect.isPerfect_le_homPowerTorsionShifts (g : A)
     (E : DerivedCategory (ModuleCat.{u} A))
     (hE : ∀ (p : ℤ) (x : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj E),
       ∃ k : ℕ, g ^ k • x = 0) :
-    (IsPerfect : ObjectProperty (DerivedCategory (ModuleCat.{u} A))) ≤
-      homPowerTorsionShifts g E := by
-  have := homPowerTorsionShifts_isClosedUnderIsomorphisms g E
-  have := homPowerTorsionShifts_isStableUnderRetracts g E
-  have := homPowerTorsionShifts_isTriangulated g E
-  rw [isPerfect_eq_triangEnvelope_singleton_regularModule, triangEnvelope_le_iff,
+    (Stacks.StacksDraft.Perfect.IsPerfect : ObjectProperty (DerivedCategory (ModuleCat.{u} A))) ≤
+      Stacks.StacksDraft.Perfect.homPowerTorsionShifts g E := by
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isClosedUnderIsomorphisms g E
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isStableUnderRetracts g E
+  have := Stacks.StacksDraft.Perfect.homPowerTorsionShifts_isTriangulated g E
+  rw [Stacks.StacksDraft.Perfect.isPerfect_eq_triangEnvelope_singleton_regularModule, triangEnvelope_le_iff,
     singleton_le_iff]
   intro n
   exact HomPowerTorsion.of_iso
@@ -136,42 +136,42 @@ private theorem isPerfect_le_homPowerTorsionShifts (g : A)
 /-- Let `A` be a commutative ring, `g : A`, and `E` an object of `D(A)` all of whose
 cohomology modules are `g`-power torsion. Then for every perfect object `K` of `D(A)` every
 morphism `K ⟶ E` is annihilated by a power of `g`. -/
-public theorem homPowerTorsion_of_isPerfect (g : A) (E : DerivedCategory (ModuleCat.{u} A))
+public theorem _root_.Stacks.StacksDraft.Perfect.homPowerTorsion_of_isPerfect (g : A) (E : DerivedCategory (ModuleCat.{u} A))
     (hE : ∀ (p : ℤ) (x : (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj E),
       ∃ k : ℕ, g ^ k • x = 0)
-    {K : DerivedCategory (ModuleCat.{u} A)} (hK : IsPerfect K) :
+    {K : DerivedCategory (ModuleCat.{u} A)} (hK : Stacks.StacksDraft.Perfect.IsPerfect K) :
     HomPowerTorsion g K E :=
   HomPowerTorsion.of_iso
     ((shiftFunctorZero (DerivedCategory (ModuleCat.{u} A)) ℤ).app K)
-    (isPerfect_le_homPowerTorsionShifts g E hE K hK 0)
+    (Stacks.StacksDraft.Perfect.isPerfect_le_homPowerTorsionShifts g E hE K hK 0)
 
 /-- Every element of an `f`-power torsion module, in the sense of `IsElementPowerTorsion`, is
 killed by a power of `f`. -/
-private theorem exists_pow_smul_eq_zero_of_isElementPowerTorsion {M : Type*} [AddCommGroup M]
-    [Module A M] {f : A} (h : IsElementPowerTorsion A M f) (x : M) : ∃ k : ℕ, f ^ k • x = 0 :=
+private theorem _root_.Stacks.StacksDraft.Perfect.exists_pow_smul_eq_zero_of_isElementPowerTorsion {M : Type*} [AddCommGroup M]
+    [Module A M] {f : A} (h : Stacks.IsElementPowerTorsion A M f) (x : M) : ∃ k : ℕ, f ^ k • x = 0 :=
   (h x).imp fun _ hk => hk.2
 
 /-- Let `A` be a commutative ring and `f : A`. Let `α : E ⟶ E'` be a morphism of `D(A)` with `E`
 perfect and every cohomology module of `E'` `f`-power torsion. Then `f ^ n • α = 0` for some
 `n`. -/
-public theorem exists_pow_smul_eq_zero_of_isPerfect (f : A)
-    {E E' : DerivedCategory (ModuleCat.{u} A)} (hE : IsPerfect E)
-    (hE' : ∀ p : ℤ, IsElementPowerTorsion A
+public theorem _root_.Stacks.StacksDraft.Perfect.exists_pow_smul_eq_zero_of_isPerfect (f : A)
+    {E E' : DerivedCategory (ModuleCat.{u} A)} (hE : Stacks.StacksDraft.Perfect.IsPerfect E)
+    (hE' : ∀ p : ℤ, Stacks.IsElementPowerTorsion A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj E' : Type u) f)
     (α : E ⟶ E') : ∃ n : ℕ, f ^ n • α = 0 :=
-  homPowerTorsion_of_isPerfect f E'
-    (fun p => exists_pow_smul_eq_zero_of_isElementPowerTorsion (hE' p)) hE α
+  Stacks.StacksDraft.Perfect.homPowerTorsion_of_isPerfect f E'
+    (fun p => Stacks.StacksDraft.Perfect.exists_pow_smul_eq_zero_of_isElementPowerTorsion (hE' p)) hE α
 
 /-- A module whose support lies in the zero locus `V(f)` is `f`-power torsion. -/
-public theorem isElementPowerTorsion_of_support_subset_zeroLocus {M : Type*} [AddCommGroup M]
+public theorem _root_.Stacks.StacksDraft.Perfect.isElementPowerTorsion_of_support_subset_zeroLocus {M : Type*} [AddCommGroup M]
     [Module A M] {f : A} (h : Module.support A M ⊆ PrimeSpectrum.zeroLocus {f}) :
-    IsElementPowerTorsion A M f := by
+    Stacks.IsElementPowerTorsion A M f := by
   have hFG : (Ideal.span {f}).FG := Submodule.fg_span_singleton f
   have hsub : Module.support A M ⊆
       PrimeSpectrum.zeroLocus ((Ideal.span {f} : Ideal A) : Set A) := by
     rwa [PrimeSpectrum.zeroLocus_span]
   intro m
-  obtain ⟨n, hn, hkill⟩ := isIPowerTorsion_of_support_subset hFG hsub m
+  obtain ⟨n, hn, hkill⟩ := Stacks.isIPowerTorsion_of_support_subset hFG hsub m
   exact ⟨n, hn, hkill _ (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self f) n)⟩
 
 /-- Let `A` be a commutative ring and let `f : A`. Let `α : E ⟶ E'` be a morphism in `D(A)` such
@@ -179,14 +179,14 @@ that `E` is perfect and `E'` is supported on `T = V(f)`, that is, every cohomolo
 has support contained in the zero locus of `f`. Then there is an `n ≥ 0` with `f ^ n • α = 0`. -/
 @[stacks 08EJ "affine case, in D(A); the geometric form on an affine scheme, and the \
 quasi-compact quasi-separated case, are in the AlgebraicGeometry directory"]
-public theorem exists_pow_smul_eq_zero_of_isPerfect_of_support_subset_zeroLocus (f : A)
-    {E E' : DerivedCategory (ModuleCat.{u} A)} (hE : IsPerfect E)
+public theorem _root_.Stacks.StacksDraft.Perfect.exists_pow_smul_eq_zero_of_isPerfect_of_support_subset_zeroLocus (f : A)
+    {E E' : DerivedCategory (ModuleCat.{u} A)} (hE : Stacks.StacksDraft.Perfect.IsPerfect E)
     (hE' : ∀ p : ℤ, Module.support A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj E' : Type u) ⊆
       PrimeSpectrum.zeroLocus {f})
     (α : E ⟶ E') : ∃ n : ℕ, f ^ n • α = 0 :=
-  exists_pow_smul_eq_zero_of_isPerfect f hE
-    (fun p => isElementPowerTorsion_of_support_subset_zeroLocus (hE' p)) α
+  Stacks.StacksDraft.Perfect.exists_pow_smul_eq_zero_of_isPerfect f hE
+    (fun p => Stacks.StacksDraft.Perfect.isElementPowerTorsion_of_support_subset_zeroLocus (hE' p)) α
 
 end StacksDraft.Perfect
 

@@ -29,17 +29,19 @@ is quasi-coherent, hence cartesian.
 * [Stacks Project, Tag 06WJ](https://stacks.math.columbia.edu/tag/06WJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.PresheafOfModules
+open _root_.CategoryTheory Stacks.PresheafOfModules
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A locally quasi-coherent module is cartesian along an arrow lying over an étale morphism
 of affine schemes**, at the module universe `max (u + 1) v w m`. -/
@@ -47,16 +49,16 @@ theorem bijective_restrictionBaseChange_of_isLocallyQuasicoherent_freeModuleUniv
     (G : PresheafOfModules.{max (u + 1) v w m}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hG : IsLocallyQuasicoherent B E h S hS p hp G) {x x' : 𝒳} (f : x ⟶ x')
-    (hf : Etale (B.inclusion.map (p.map f).left))
-    (hx : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
-    (hx' : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x')) :
+    (hf : AlgebraicGeometry.Etale (B.inclusion.map (p.map f).left))
+    (hx : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x))
+    (hx' : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj x')) :
     Function.Bijective (restrictionBaseChange.{v, w, u, max (u + 1) v w m}
       (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
       G f.op) := by
   obtain ⟨hM, hqc⟩ := hG.2 x'
   obtain ⟨e₁, e₂, hsq⟩ := exists_arrowIso_etaleIndex B E h S hS p hp f hf
-  have hT : IsAffine ((SmallEtale.toScheme E _ _).obj (etaleChart B E h S hS p f hf)) := hx
-  have hT' : IsAffine ((SmallEtale.toScheme E _ _).obj (etaleTop B E h S hS p x')) := hx'
+  have hT : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj (etaleChart B E h S hS p f hf)) := hx
+  have hT' : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj (etaleTop B E h S hS p x')) := hx'
   have h1 :=
     SmallEtale.bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse.{u,
       max v w m}
@@ -73,3 +75,4 @@ theorem bijective_restrictionBaseChange_of_isLocallyQuasicoherent_freeModuleUniv
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

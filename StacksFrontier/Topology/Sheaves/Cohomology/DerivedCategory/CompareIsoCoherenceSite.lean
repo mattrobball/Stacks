@@ -36,13 +36,15 @@ rest of this cone.
 Tags covered: none.  This is a step of a proof, not a clause of a tag statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafifyOver wEqualsLocallyBijectiveOver additiveOverMap
   preservesFiniteLimitsOverMap preservesFiniteColimitsOverMap
@@ -85,3 +87,4 @@ theorem overMapDerivedCategoryRestrictIso_inv_app_Q_comp {V W : X.C} (g : W ⟶ 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

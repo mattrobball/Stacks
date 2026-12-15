@@ -50,11 +50,13 @@ from `Submodule.inclusion`, `LinearMap.restrict`, `Submodule.mkQ`, `Submodule.ma
 of submodules, so `LinearMap.exact_iff` reduces it to a `simp` about those five constructions.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A]
 
@@ -453,3 +455,4 @@ end Ladder
 end Module
 
 end
+end Stacks

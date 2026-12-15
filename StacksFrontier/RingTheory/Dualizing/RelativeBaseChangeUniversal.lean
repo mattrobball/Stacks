@@ -31,10 +31,11 @@ argument.  Clause (2) for an *arbitrary* relative dualizing complex then follows
 * [Stacks Project, Tag 0E2D](https://stacks.math.columbia.edu/tag/0E2D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -123,3 +124,4 @@ theorem isUniversallyGeneratorPreserving_of_unique
 end Dualizing
 
 end
+end Stacks

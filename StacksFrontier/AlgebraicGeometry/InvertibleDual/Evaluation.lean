@@ -126,7 +126,7 @@ reason the file it draws on is: Tag 01CD is the hypothesis, not the conclusion.
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePullback modulePullbackPushforwardAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback modulePullbackPushforwardAdjunction
   modulePushforward modulePushforward_isRightAdjoint structureSheafHom)
 
 universe v u w

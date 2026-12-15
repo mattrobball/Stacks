@@ -46,7 +46,9 @@ the sources state dimension exactly one.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ring
+open scoped _root_.Ring
 
 variable {A : Type*} [CommRing A]
 
@@ -149,3 +151,4 @@ public lemma mem_jacobson_of_algebraMap_mem {R S : Type*} [CommRing R] [CommRing
   exact hx ⟨bot_le, hn⟩
 
 end Ring
+end Stacks

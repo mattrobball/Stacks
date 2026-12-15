@@ -37,7 +37,8 @@ sheaf theory of this library is developed, is in
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u w u₁ v₁ u₂ v₂
 
@@ -85,6 +86,7 @@ structure SmallCoveringSystem {C : Type u₁} [Category.{v₁} C]
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A category of schemes as in Stacks 000J.** Given a set `S₀` of schemes and a function
 `bound` on cardinals (the function `Bound` of Stacks 046U, or a variant of it), this is a
@@ -103,17 +105,17 @@ hierarchy, for a limit ordinal `α`; the role of `α` is to make `Ob(Sch_α)` a 
 carries no ZFC rank, so the set of objects is recorded directly as `obj` together with the fact
 `small_obj` that it is a set. Countable index categories are taken in `Type u`, which reaches
 every countable category up to isomorphism. -/
-structure SchemeCategoryOfBound (S₀ : Set Scheme.{u}) (bound : Cardinal.{u} → Cardinal.{u}) where
+structure SchemeCategoryOfBound (S₀ : Set AlgebraicGeometry.Scheme.{u}) (bound : Cardinal.{u} → Cardinal.{u}) where
   /-- The set of objects of `Sch_α`. -/
-  obj : ObjectProperty Scheme.{u}
+  obj : ObjectProperty AlgebraicGeometry.Scheme.{u}
   /-- The objects of `Sch_α` form a set. -/
   small_obj : Small.{u} (Subtype obj)
   /-- Stacks 000J (1): `S₀ ⊆ Ob(Sch_α)`. -/
   mem_obj : ∀ S ∈ S₀, obj S
   /-- Stacks 000J (2): a scheme of size at most `bound(size(S))` for some `S ∈ Ob(Sch_α)` is
   isomorphic to an object of `Sch_α`. -/
-  exists_iso_of_size_le : ∀ S : Scheme.{u}, obj S → ∀ T : Scheme.{u},
-    T.size ≤ bound S.size → ∃ S' : Scheme.{u}, obj S' ∧ Nonempty (T ≅ S')
+  exists_iso_of_size_le : ∀ S : AlgebraicGeometry.Scheme.{u}, obj S → ∀ T : AlgebraicGeometry.Scheme.{u},
+    (AlgebraicGeometry.Scheme.size T) ≤ bound (AlgebraicGeometry.Scheme.size S) → ∃ S' : AlgebraicGeometry.Scheme.{u}, obj S' ∧ Nonempty (T ≅ S')
   /-- Stacks 000J (3), existence: a countable limit exists in `Sch_α` exactly when it exists
   in `Sch`. -/
   hasLimit_iff : ∀ (I : Type u) [Category.{u} I] [CountableCategory I]
@@ -138,9 +140,9 @@ namespace ProEtale
 /-- A covering family in a full subcategory of schemes is *pro-étale* when its image in the
 category of schemes is a pro-étale covering (Stacks 0989), that is, a covering for Mathlib's
 pro-étale precoverage. -/
-def IsProetaleFamily (P : ObjectProperty Scheme.{u})
+def IsProetaleFamily (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
     (U : Covering.{u + 1, u, w} P.FullSubcategory) : Prop :=
-  (U.map P.ι).2.presieve₀ ∈ Scheme.proetalePrecoverage.coverings (U.map P.ι).1
+  (U.map P.ι).2.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (U.map P.ι).1
 
 /-- **A big pro-étale site** (Stacks 098G): a site `Sch_proétale` in the sense of Stacks 00VH
 constructed as follows.
@@ -159,22 +161,22 @@ in `Scheme.{u}`. -/
 @[stacks 098G]
 structure SetBigProetaleSite where
   /-- The initially chosen set of schemes `S₀`. -/
-  S₀ : Set Scheme.{u}
+  S₀ : Set AlgebraicGeometry.Scheme.{u}
   /-- `S₀` is a set. -/
   small_S₀ : Small.{u} S₀
   /-- The initially chosen set of pro-étale coverings `Cov₀`. -/
-  Cov₀ : Set (Covering.{u + 1, u, u} Scheme.{u})
+  Cov₀ : Set (Covering.{u + 1, u, u} AlgebraicGeometry.Scheme.{u})
   /-- `Cov₀` is a set. -/
   small_Cov₀ : Small.{u} Cov₀
   /-- The coverings in `Cov₀` are coverings among the schemes of `S₀`. -/
   mem_S₀_of_mem_Cov₀ : ∀ U ∈ Cov₀, U.1 ∈ S₀ ∧ ∀ i, U.2.X i ∈ S₀
   /-- The coverings in `Cov₀` are pro-étale coverings. -/
-  proetale_of_mem_Cov₀ : ∀ U ∈ Cov₀, U.2.presieve₀ ∈ Scheme.proetalePrecoverage.coverings U.1
+  proetale_of_mem_Cov₀ : ∀ U ∈ Cov₀, U.2.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings U.1
   /-- The underlying category `Sch_α`, as in Stacks 000J for `S₀` and the modified bound. -/
   category : SchemeCategoryOfBound S₀ Cardinal.proetaleBound
   /-- The set of coverings, as in Stacks 000X for `Sch_α`, the pro-étale coverings and the
   counterparts of `Cov₀` in `Sch_α`. -/
-  coveringSet : SmallCoveringSystem (IsProetaleFamily category.obj)
+  coveringSet : CategoryTheory.SmallCoveringSystem (IsProetaleFamily category.obj)
     (Covering.map category.obj.ι ⁻¹' Cov₀)
 
 namespace SetBigProetaleSite
@@ -214,3 +216,4 @@ end SetBigProetaleSite
 end ProEtale
 
 end AlgebraicGeometry
+end Stacks

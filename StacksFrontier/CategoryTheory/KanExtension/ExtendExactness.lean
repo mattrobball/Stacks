@@ -44,7 +44,8 @@ properties from `F'`:
 
 @[expose] public section
 
-open CategoryTheory Category Limits ObjectProperty MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Category Limits ObjectProperty MonoidalCategory
 
 universe w v v' u u'
 
@@ -212,7 +213,7 @@ theorem preservesCokernels_of_preservesFilteredColimits (F : C ⥤ D)
   have := ArrowGenerators.locallySmall_arrow.{w} P
   have := preservesFilteredColimitsOfSize_mapArrow F
   have hiso : IsIso (cokernelComparisonNatTrans F) := by
-    refine isIso_of_preservesFilteredColimits P.arrow (arrow_le_isFinitelyPresentable P hP)
+    refine isIso_of_preservesFilteredColimits (arrow P) (arrow_le_isFinitelyPresentable P hP)
       (arrow_ind P hP hgen) _ fun g ↦ ?_
     have hK : ∀ j, P ((parallelPair g.obj.hom 0).obj j) := by
       rintro (_ | _)
@@ -297,13 +298,13 @@ restriction with `F'`, there is a unique isomorphism `F ≅ G` inducing `e' ⁻�
 `P`-objects, which is compatible with the tensor structures whenever `G` is a functor of monoidal
 categories and `e'` is compatible with the tensor structures. -/
 theorem existsUnique_tensorExtension (F' : P.FullSubcategory ⥤ D) [F'.Additive]
-    [PreservesFiniteColimits F'] (hF' : F'.TensorStructure) :
-    ∃ (F : C ⥤ D) (e : P.ι ⋙ F ≅ F') (hF : F.TensorStructure),
+    [PreservesFiniteColimits F'] (hF' : (Functor.TensorStructure F')) :
+    ∃ (F : C ⥤ D) (e : P.ι ⋙ F ≅ F') (hF : (Functor.TensorStructure F)),
       (F.Additive ∧ PreservesFiniteColimits F ∧ PreservesColimitsOfSize.{w, w} F ∧
         (hF.restrict P).IsCompatible hF' e) ∧
       ∀ (G : C ⥤ D), PreservesFilteredColimitsOfSize.{w, w} G → ∀ (e' : P.ι ⋙ G ≅ F'),
         ∃! φ : F ≅ G, Functor.whiskerLeft P.ι φ.hom = (e ≪≫ e'.symm).hom ∧
-          ∀ hG : G.TensorStructure, (hG.restrict P).IsCompatible hF' e' →
+          ∀ hG : (Functor.TensorStructure G), (hG.restrict P).IsCompatible hF' e' →
             hF.IsCompatible hG φ := by
   obtain ⟨F, hFfilt, ⟨e⟩⟩ := exists_extension_of_locallySmall P hP hgen F'
   obtain ⟨h₁, h₂, h₃⟩ :=
@@ -343,3 +344,4 @@ end Main
 end ObjectProperty
 
 end CategoryTheory
+end Stacks

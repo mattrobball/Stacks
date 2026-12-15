@@ -103,7 +103,7 @@ vanishing `R^pε_*F = 0` of Tag 072W. Those two meet above the import level of
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
 
 @[expose] public noncomputable section
 
@@ -169,11 +169,11 @@ end Stacks.Cohomology
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance]
-  AlgebraicGeometry.SheafOfModules.isRightAdjoint_sheafPushforwardContinuous_commRingCat
+  Stacks.AlgebraicGeometry.SheafOfModules.isRightAdjoint_sheafPushforwardContinuous_commRingCat
 
-variable (S : RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
+variable (S : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
 
 /-- **The structure map of the coarsening morphism `ε` in inverse-image form is invertible.**
 The structure map in direct-image form is the identity, so its adjunct is the counit of the
@@ -182,14 +182,14 @@ of `C`; the identity functor is its own left adjoint and is fully faithful, so t
 invertible.
 
 This is the sentence of the proof of [Stacks, Tag 07A8] that `ε^{-1}𝒪_{τ'} = 𝒪_τ`. -/
-theorem isIso_fSharp_auxHomH_coarseningHom :
-    IsIso (StacksPullbackFactorization.auxHomH
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_fSharp_auxHomH_coarseningHom :
+    IsIso (Stacks.StacksPullbackFactorization.auxHomH
       (S.coarseningHom h).toRingedToposSiteHom).fSharp := by
-  have hcont : (𝟭 S.C).IsContinuous J' S.J := Functor.isContinuous_id_of_le J' S.J h
+  have hcont : (𝟭 S.C).IsContinuous J' S.J := Stacks.CategoryTheory.Functor.isContinuous_id_of_le J' S.J h
   have hcounit : IsIso (((𝟭 S.C).sheafAdjunctionContinuous CommRingCat.{u} J' S.J).counit) :=
-    Functor.isIso_counit_of_fullyFaithful_leftAdjoint CommRingCat.{u} (𝟭 S.C)
+    Stacks.CategoryTheory.Functor.isIso_counit_of_fullyFaithful_leftAdjoint CommRingCat.{u} (𝟭 S.C)
       Adjunction.id J' S.J _
-  have heq : (StacksPullbackFactorization.auxHomH
+  have heq : (Stacks.StacksPullbackFactorization.auxHomH
       (S.coarseningHom h).toRingedToposSiteHom).fSharp =
       ((𝟭 S.C).sheafAdjunctionContinuous CommRingCat.{u} J' S.J).counit.app S.O := by
     change (((𝟭 S.C).sheafAdjunctionContinuous CommRingCat.{u} J' S.J).homEquiv _ _).symm
@@ -201,13 +201,13 @@ theorem isIso_fSharp_auxHomH_coarseningHom :
 /-- **The coarsening morphism `ε` is flat**, which is assumption (1) of [Stacks, Tag 0D7W]: its
 structure map in inverse-image form is an isomorphism of sheaves of commutative rings, and an
 isomorphism of sheaves of commutative rings is flat ([Stacks, Tag 03ER]). -/
-theorem isFlatMapULift_fSharp_auxHomH_coarseningHom :
-    SheafOfModules.IsFlatMapULift.{u, u, u} (StacksPullbackFactorization.auxHomH
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFlatMapULift_fSharp_auxHomH_coarseningHom :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlatMapULift.{u, u, u} (Stacks.StacksPullbackFactorization.auxHomH
       (S.coarseningHom h).toRingedToposSiteHom).fSharp := by
   have := S.isIso_fSharp_auxHomH_coarseningHom h
-  unfold AlgebraicGeometry.SheafOfModules.IsFlatMapULift
-  exact SheafOfModules.isFlatMap_of_isIso
-    ((AlgebraicGeometry.SheafOfModules.sheafULift _).map (StacksPullbackFactorization.auxHomH
+  unfold Stacks.AlgebraicGeometry.SheafOfModules.IsFlatMapULift
+  exact Stacks.AlgebraicGeometry.SheafOfModules.isFlatMap_of_isIso
+    ((Stacks.AlgebraicGeometry.SheafOfModules.sheafULift _).map (Stacks.StacksPullbackFactorization.auxHomH
       (S.coarseningHom h).toRingedToposSiteHom).fSharp)
 
 end AlgebraicGeometry.RingedSite
@@ -253,7 +253,7 @@ right derived functors ([Stacks, Tag 015C]), and that vanishing is Tag 072W for 
 `Stacks.Cohomology.ModuleHigherDirectImage.isZero_rightDerived_ofLE_obj_of_weakSerre`. -/
 theorem rightAcyclic_pushforward_of_vanishing
     (F : _root_.SheafOfModules.{m} R) (hF : A F) :
-    (pushforward.{u, v, r, m} h R).rightAcyclic F :=
+    (CategoryTheory.Functor.rightAcyclic (pushforward.{u, v, r, m} h R) F) :=
   (CategoryTheory.rightAcyclic_iff_isZero_rightDerived (pushforward.{u, v, r, m} h R) F).2
     fun p hp ↦
       Stacks.Cohomology.ModuleHigherDirectImage.isZero_rightDerived_ofLE_obj_of_weakSerre.{u,
@@ -272,7 +272,7 @@ so `ε_*` preserves the left homology of `T` by
 acyclicity argument which only needs the kernel of `T.toCycles`, and that kernel is `K` because
 `T.iCycles` is a monomorphism. A functor preserving the left homology of an exact short complex
 carries it to an exact short complex. -/
-theorem exact_map_pushforward_of_vanishing [A.IsWeakSerreClass]
+theorem exact_map_pushforward_of_vanishing [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
     (T : ShortComplex (_root_.SheafOfModules.{m} R)) (hT : T.Exact)
     (h₁ : A T.X₁) (h₂ : A T.X₂) :
     (T.map (pushforward.{u, v, r, m} h R)).Exact := by
@@ -282,9 +282,9 @@ theorem exact_map_pushforward_of_vanishing [A.IsWeakSerreClass]
   have hk : IsLimit (KernelFork.ofι (kernel.ι T.f) w) :=
     isKernelOfComp T.iCycles T.f (kernelIsKernel T.f) w T.toCycles_i
   have hac := rightAcyclic_pushforward_of_vanishing h R A B hB hvan
-  have := ((pushforward.{u, v, r, m} h R).rightAcyclic_cycles_and_preservesLeftHomologyOf T
+  have := ((CategoryTheory.Functor.rightAcyclic_cycles_and_preservesLeftHomologyOf (pushforward.{u, v, r, m} h R) T
     (kernel.ι T.f) w hk (hac _ (A.prop_kernel T.f h₁ h₂)) (hac _ h₁)
-    (hac _ (A.prop_of_isZero (T.exact_iff_isZero_homology.1 hT)))).2
+    (hac _ (A.prop_of_isZero (T.exact_iff_isZero_homology.1 hT))))).2
   exact hT.map_of_preservesLeftHomologyOf _
 
 include hB hvan in
@@ -294,8 +294,8 @@ include hB hvan in
 `hdev` discharged by `exact_map_pushforward_of_vanishing`. -/
 @[stacks 07A8 "the weak Serre subcategory for the coarser topology, with the dévissage step \
 discharged"]
-theorem isWeakSerreClass_imageOfLE_of_vanishing [A.IsWeakSerreClass] :
-    (imageOfLE.{u, v, r, m} h R A).IsWeakSerreClass :=
+theorem isWeakSerreClass_imageOfLE_of_vanishing [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] :
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (imageOfLE.{u, v, r, m} h R A)) :=
   isWeakSerreClass_imageOfLE h R A (WeakSerre.isWeakSerre_of_isWeakSerreClass A) B hB hvan
     fun _ _ T hT h₁ h₂ _ ↦ exact_map_pushforward_of_vanishing h R A B hB hvan T hT h₁ h₂
 
@@ -309,14 +309,14 @@ namespace Stacks.Cohomology.CompareTopologies
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable (S : RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
+variable (S : AlgebraicGeometry.RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
   [HasSheafify S.J AddCommGrpCat.{u}] [S.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)))
 
 /-- **`ε^*` carries `A'` into `A`**, in the spelling of the inverse image of the morphism of
 ringed topoi presented by the coarsening morphism. -/
 theorem prop_pullbackTopos_obj_imageOfLE (hA : A.IsClosedUnderIsomorphisms)
-    {N : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h)}
+    {N : SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h))}
     (hN : imageOfLE h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) A N) :
     A ((S.coarseningHom h).toRingedToposSiteHom.pullbackTopos.obj N) :=
   hA.of_iso ((S.pullbackToposCoarseningHomIso h).app N).symm
@@ -380,9 +380,9 @@ assumed, as `exact_map_pushforward_of_vanishing`. -/
 def derivedPullbackEquivalenceImageOfLE
     [HasSheafify J' AddCommGrpCat.{u}] [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O))]
-    [EnoughInjectives (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h))]
+    [EnoughInjectives (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h)))]
     [J'.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
-    [A.IsWeakSerreClass] (B : Set S.C)
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] (B : Set S.C)
     (hB : ∀ U : S.C, ∃ 𝒰 : PreZeroHypercover.{u} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B)
     (hvan : ∀ U : S.C, U ∈ B → ∀ p : ℕ, 0 < p →
       ∀ F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O), A F →
@@ -395,7 +395,7 @@ def derivedPullbackEquivalenceImageOfLE
   -- The `Abelian` instance of the target category is found at the `ringSheaf (S.ofLe h).O`
   -- spelling; the two spellings of the sheaf of rings agree definitionally but not
   -- syntactically, so instance search needs the ascription.
-  haveI hA' : @ObjectProperty.IsWeakSerreClass
+  haveI hA' : @CategoryTheory.ObjectProperty.IsWeakSerreClass
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (S.ofLe h).O)) _ _
       (imageOfLE h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) A) :=
     isWeakSerreClass_imageOfLE_of_vanishing h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) A B
@@ -419,9 +419,9 @@ def derivedPullbackEquivalenceImageOfLE
 
 variable [HasSheafify J' AddCommGrpCat.{u}] [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O))]
-  [EnoughInjectives (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h))]
+  [EnoughInjectives (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h)))]
   [J'.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
-  [A.IsWeakSerreClass] (B : Set S.C)
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)] (B : Set S.C)
   (hB : ∀ U : S.C, ∃ 𝒰 : PreZeroHypercover.{u} U, 𝒰.sieve₀ ∈ J' U ∧ ∀ i, 𝒰.X i ∈ B)
   (hvan : ∀ U : S.C, U ∈ B → ∀ p : ℕ, 0 < p →
     ∀ F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O), A F →
@@ -472,17 +472,17 @@ affine site of a scheme and `A` the quasi-coherent modules, Serre's vanishing on
 No tag is attached: this is a special case of [Stacks, Tag 07A8], not the tag itself, and it is
 not the whole of any numbered clause of [Stacks, Tag 0GZZ] either, the identification of the two
 subcategories with (3) and (4) of that tag not being made here. -/
-def derivedPullbackEquivalenceImageOfBot (S : RingedSite.{u, u, u})
+def derivedPullbackEquivalenceImageOfBot (S : AlgebraicGeometry.RingedSite.{u, u, u})
     [HasSheafify S.J AddCommGrpCat.{u}] [S.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify (⊥ : GrothendieckTopology S.C) AddCommGrpCat.{u}]
     [(⊥ : GrothendieckTopology S.C).WEqualsLocallyBijective AddCommGrpCat.{u}]
     [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O))]
     [EnoughInjectives (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE
-        (bot_le : (⊥ : GrothendieckTopology S.C) ≤ S.J)))]
+      ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O))
+        (bot_le : (⊥ : GrothendieckTopology S.C) ≤ S.J))))]
     [(⊥ : GrothendieckTopology S.C).HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]
     (A : ObjectProperty (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)))
-    [A.IsWeakSerreClass]
+    [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
     (hvan : ∀ (U : S.C) (p : ℕ), 0 < p →
       ∀ F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O), A F →
       IsZero (Stacks.Cohomology.moduleCohomology

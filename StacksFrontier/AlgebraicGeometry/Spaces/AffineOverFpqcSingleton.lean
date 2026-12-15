@@ -63,15 +63,17 @@ consumed elsewhere; nothing in the argument depends on the choice.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The one-member presieve of a quasi-compact flat surjective morphism of algebraic spaces over
 `S` is a covering family of the fpqc precoverage of **Stacks 03YH**.
@@ -154,3 +156,4 @@ theorem isAffineHom_of_isAffineHom_pullback_of_isEtale_of_isSurjective
 end AlgebraicGeometry.Space
 
 end
+end Stacks

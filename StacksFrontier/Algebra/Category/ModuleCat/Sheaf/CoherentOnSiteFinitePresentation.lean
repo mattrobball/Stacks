@@ -67,10 +67,10 @@ theorem shrink_isFinitePresentation {M : _root_.SheafOfModules.{w} R}
 
 /-- A coherent sheaf of modules on a site is of finite presentation. -/
 theorem isFinitePresentation_of_isCoherentOnSite [UnivLE.{u, w}]
-    (M : _root_.SheafOfModules.{w} R) (hM : _root_.SheafOfModules.IsCoherentOnSite M) :
+    (M : _root_.SheafOfModules.{w} R) (hM : IsCoherentOnSite M) :
     M.IsFinitePresentation := by
   have : M.IsFiniteType :=
-    _root_.SheafOfModules.isFiniteType_of_presheaf_isFiniteType M hM.isFiniteType
+    isFiniteType_of_presheaf_isFiniteType M hM.isFiniteType
   obtain ⟨σ, hσ⟩ := _root_.SheafOfModules.IsFiniteType.exists_localGeneratorsData M
   let e := equivShrink σ.I
   let X : Shrink.{w} σ.I → C := σ.X ∘ e.symm

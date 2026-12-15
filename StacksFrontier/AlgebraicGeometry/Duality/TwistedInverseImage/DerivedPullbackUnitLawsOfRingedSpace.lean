@@ -76,7 +76,7 @@ below default transparency. The final steps are therefore `Eq.trans`, `congrArg`
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open RingedSpaceModuleAdjunction (ModuleSheaves modulePullback modulePushforward
+open _root_.Stacks.RingedSpaceModuleAdjunction (ModuleSheaves modulePullback modulePushforward
   modulePullbackId modulePushforwardId modulePushforwardComp
   modulePullbackPushforwardAdjunction preservesFiniteColimits_modulePullback)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPullbackComparison
@@ -137,10 +137,10 @@ private theorem quotient_map_congr {C : Type*} [Category C] [Preadditive C] {c :
 theorem pullbackOnHomotopyCompIso_id_comp (g : Y ⟶ Z)
     (K : HomotopyCategory (ModuleSheaves Z) (ComplexShape.up ℤ)) :
     (pullbackOnHomotopyCompIso (𝟙 Y) g).hom.app K =
-      (mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app
+      (CategoryTheory.mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app
         (((modulePullback g).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) := by
-  refine Eq.trans (mapHomotopyCategoryCompIso_hom_app _ (ComplexShape.up ℤ) K) ?_
-  refine Eq.trans ?_ (mapHomotopyCategoryToId_app_quotient (modulePullback (𝟙 Y))
+  refine Eq.trans (CategoryTheory.mapHomotopyCategoryCompIso_hom_app _ (ComplexShape.up ℤ) K) ?_
+  refine Eq.trans ?_ (CategoryTheory.mapHomotopyCategoryToId_app_quotient (modulePullback (𝟙 Y))
     (modulePullbackId Y)
     (((modulePullback g).mapHomologicalComplex (ComplexShape.up ℤ)).obj K.as)).symm
   refine quotient_map_congr fun i => ?_
@@ -151,9 +151,9 @@ theorem pullbackOnHomotopyCompIso_comp_id (f : X ⟶ Y)
     (K : HomotopyCategory (ModuleSheaves Y) (ComplexShape.up ℤ)) :
     (pullbackOnHomotopyCompIso f (𝟙 Y)).hom.app K =
       ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
-        ((mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K) := by
+        ((CategoryTheory.mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K) := by
   have hR : ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).map
-          ((mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K) =
+          ((CategoryTheory.mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K) =
       (HomotopyCategory.quotient (ModuleSheaves X) (ComplexShape.up ℤ)).map
         (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).map
           ((NatTrans.mapHomologicalComplex (modulePullbackId Y).hom
@@ -161,9 +161,9 @@ theorem pullbackOnHomotopyCompIso_comp_id (f : X ⟶ Y)
             (Functor.mapHomologicalComplexIdIso (ModuleSheaves Y)
               (ComplexShape.up ℤ)).hom.app K.as)) :=
     CategoryTheory.Functor.congr_map ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ))
-      (mapHomotopyCategoryToId_app_quotient (modulePullback (𝟙 Y)) (modulePullbackId Y) K.as)
+      (CategoryTheory.mapHomotopyCategoryToId_app_quotient (modulePullback (𝟙 Y)) (modulePullbackId Y) K.as)
   rw [hR]
-  refine Eq.trans (mapHomotopyCategoryCompIso_hom_app _ (ComplexShape.up ℤ) K) ?_
+  refine Eq.trans (CategoryTheory.mapHomotopyCategoryCompIso_hom_app _ (ComplexShape.up ℤ) K) ?_
   refine quotient_map_congr fun i => ?_
   simpa using NatTrans.congr_app (congrArg Iso.hom (modulePullbackComp_comp_id f)) (K.as.X i)
 
@@ -199,7 +199,7 @@ theorem derivedPullbackComparison_id_comp_map_mapHomotopyCategoryToId
     (M : HomotopyCategory (ModuleSheaves X) (ComplexShape.up ℤ)) :
     (derivedPullbackComparison (𝟙 X)).app M ≫
         DerivedCategory.Qh.map
-          ((mapHomotopyCategoryToId (modulePullback (𝟙 X)) (modulePullbackId X)).app M) =
+          ((CategoryTheory.mapHomotopyCategoryToId (modulePullback (𝟙 X)) (modulePullbackId X)).app M) =
       (derivedPullbackIdIsoOfRingedSpace X).hom.app (DerivedCategory.Qh.obj M) := by
   have := preservesFiniteLimits_modulePullback_id X
   have := preservesFiniteColimits_modulePullback (𝟙 X)
@@ -273,14 +273,14 @@ theorem derivedPullbackCompIsoCanonical_comp_id_anyModel (f : X ⟶ Y) :
         DerivedCategory.Qh.map ((pullbackOnHomotopyCompIso f (𝟙 Y)).hom.app K) =
       (derivedPullback f).map
           (DerivedCategory.Qh.map
-            ((mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K)) ≫
+            ((CategoryTheory.mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K)) ≫
         (derivedPullbackComparison f).app K := by
     rw [pullbackOnHomotopyCompIso_comp_id f K]
     exact ((derivedPullbackComparison f).naturality _).symm
   have hmap : (derivedPullback f).map ((derivedPullbackComparison (𝟙 Y)).app K) ≫
         (derivedPullback f).map
           (DerivedCategory.Qh.map
-            ((mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K)) =
+            ((CategoryTheory.mapHomotopyCategoryToId (modulePullback (𝟙 Y)) (modulePullbackId Y)).app K)) =
       (derivedPullback f).map
         ((derivedPullbackIdIsoOfRingedSpace Y).hom.app (DerivedCategory.Qh.obj K)) :=
     Eq.trans ((derivedPullback f).map_comp _ _).symm

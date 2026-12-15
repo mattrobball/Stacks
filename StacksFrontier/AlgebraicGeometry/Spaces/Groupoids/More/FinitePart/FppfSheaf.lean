@@ -72,9 +72,10 @@ transformation names there — because that characterisation is what pins the bi
 * [Stacks Project, Tag 0APL](https://stacks.math.columbia.edu/tag/0APL)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -95,7 +96,7 @@ private lemma eq_preimage_of_isPullback {C : Type u} [Category.{v} C]
 
 private lemma pullback_map_isPullback {C : Type u} [Category.{v} C]
     [HasPullbacks C] {T T' X Y : C} (a : T ⟶ Y) (b : T' ⟶ Y)
-    (f : X ⟶ Y) (g : T' ⟶ T) (m : pullback b f ⟶ pullback a f)
+    (f : X ⟶ Y) (g : T' ⟶ T) (m : Limits.pullback b f ⟶ Limits.pullback a f)
     (hb : b = g ≫ a)
     (hm₁ : m ≫ pullback.fst a f = pullback.fst b f ≫ g)
     (hm₂ : m ≫ pullback.snd a f = pullback.snd b f) :
@@ -119,7 +120,7 @@ private lemma subfunctor_eq_preimage_of_projection_isPullback
 private noncomputable def pullbackBaseMap {C : Type u} [Category.{v} C]
     [HasPullbacks C] {T T' X Y : C} (a : T ⟶ Y) (b : T' ⟶ Y)
     (f : X ⟶ Y) (g : T' ⟶ T) (hb : b = g ≫ a) :
-    pullback b f ⟶ pullback a f :=
+    Limits.pullback b f ⟶ Limits.pullback a f :=
   pullback.lift (pullback.fst b f ≫ g) (pullback.snd b f)
     (by rw [Category.assoc, ← hb, pullback.condition])
 
@@ -201,7 +202,7 @@ private theorem isFlat_schemeSpaceMap_of_flat
 private noncomputable def schemeSpacePullbackIso
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {U V W : BigFppfOver B S hS} (f : U ⟶ W) (g : V ⟶ W) :
-    schemeSpace (pullback f g) ≅
+    schemeSpace (Limits.pullback f g) ≅
       AlgebraicSpaces.fiberProduct B S hS (schemeSpaceMap f)
         (schemeSpaceMap g) :=
   letI : HasPullbacks (BigFppfOver B S hS) := inferInstance
@@ -268,7 +269,7 @@ private theorem finiteSections_baseMaps_compatible
       AlgebraicSpaces.fiberProduct B S hS (schemeSpaceMap (E.f i))
         (schemeSpaceMap (E.f j)) ⟶ schemeSpace (E.X j)) ≫
         (P.sections (E.X j) (x (E.f j) (E.presieve₀_f j))).toBase := by
-  let R := pullback (E.f i) (E.f j)
+  let R := Limits.pullback (E.f i) (E.f j)
   let r₁ := pullback.fst (E.f i) (E.f j)
   let r₂ := pullback.snd (E.f i) (E.f j)
   let pᵢ := P.sections (E.X i) (x (E.f i) (E.presieve₀_f i))
@@ -340,7 +341,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 private noncomputable def overPullback : BigFppfOver B S hS :=
   Over.mk ((⟨pullback.snd ((BigFppfOver.toScheme B S hS).map e)
       ((BigFppfOver.toScheme B S hS).map g)⟩ :
-    (⟨pullback ((BigFppfOver.toScheme B S hS).map e) ((BigFppfOver.toScheme B S hS).map g),
+    (⟨Limits.pullback ((BigFppfOver.toScheme B S hS).map e) ((BigFppfOver.toScheme B S hS).map g),
       Scheme.size_pullback_lt _ _ X.left.property Y.left.property⟩ : B.Schemes) ⟶ Y.left) ≫
     Y.hom)
 
@@ -559,7 +560,7 @@ private lemma pairBaseChange_overlap
     have h := congrArg (fun k => k ≫ pullback.snd a.hom f.hom)
       (pullback.condition (f := mi) (g := mj))
     simpa only [Category.assoc, mi, mj, pullbackBaseMap_snd] using h
-  let t : pullback mi mj ⟶ pullback z.toBase.hom f.hom :=
+  let t : Limits.pullback mi mj ⟶ Limits.pullback z.toBase.hom f.hom :=
     pullback.lift k (l ≫ pullback.snd p.toBase.hom f.hom) (by
       rw [hzp.1, ← Category.assoc, hk₁, Category.assoc, pullback.condition]
       simp only [Category.assoc])
@@ -763,7 +764,7 @@ private lemma exists_amalgamation_of_fppfFamily
   have hZ i j := by
     let r := pullback.fst (E.f i) (E.f j)
     let s := pullback.snd (E.f i) (E.f j)
-    let zR := P.sections (pullback (E.f i) (E.f j))
+    let zR := P.sections (Limits.pullback (E.f i) (E.f j))
       (P.toFunctor.map r.op (x (E.f i) (E.presieve₀_f i)))
     have hzj : PairBaseChange B S hS f (schemeSpaceMap s) (z j) zR :=
       pairBaseChange_of_map_eq B S hS f _ s
@@ -1052,3 +1053,4 @@ public noncomputable def finiteOpenSubspaceEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

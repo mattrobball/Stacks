@@ -48,19 +48,21 @@ neither needs a K-flat representative: the interval is fixed and no tensor produ
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **The stalkwise form of Tor amplitude over the base.** For every point `x` of `X`, the
 derived stalk of `E` at `x` — an object of `D(𝒪_{X, x})` — read over the local ring
@@ -109,3 +111,4 @@ public theorem exists_hasTorAmplitudeOver_iff_exists_forall_stalk
 end AlgebraicGeometry
 
 end
+end Stacks

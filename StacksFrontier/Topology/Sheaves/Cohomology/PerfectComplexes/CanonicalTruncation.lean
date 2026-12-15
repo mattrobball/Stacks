@@ -61,7 +61,7 @@ each then gets its own heartbeat budget.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 namespace Stacks.Cohomology.PerfectCanonicalTruncation
 

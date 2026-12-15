@@ -395,7 +395,7 @@ theorem one_ne_zero_of_nonempty [CharZero F]
   let : DecidableEq (X : Type u) := Classical.decEq _
   intro hone
   obtain ⟨x, hxc, hxfin, -⟩ :=
-    (dense_closedPoints_with_finite_separable_residueField_of_smooth p).nonempty
+    (AlgebraicGeometry.dense_closedPoints_with_finite_separable_residueField_of_smooth p).nonempty
   have hδ : ∀ s : (fieldChowSituation k).S, (fieldChowSituation k).dimensionFunction s = 0 :=
     fun _ ↦ rfl
   have hn : p.residueDegree x ≠ 0 := residueDegree_ne_zero_of_finite k p x hxfin

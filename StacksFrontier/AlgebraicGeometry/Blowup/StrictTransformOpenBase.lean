@@ -52,9 +52,10 @@ images of `K` along the two routes of the cartesian square of tag 0805.
 * [Stacks Project, Tag 080Y](https://stacks.math.columbia.edu/tag/080Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -218,3 +219,4 @@ public theorem exists_strictTransformBlowUp_iso_restrict (F : X.Modules) :
 end AlgebraicGeometry
 
 end
+end Stacks

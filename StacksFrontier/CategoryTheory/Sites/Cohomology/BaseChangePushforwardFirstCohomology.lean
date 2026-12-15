@@ -56,7 +56,7 @@ variable {D : Type u'} [Category.{v'} D] [Abelian D] [HasExt.{w} D]
 /-- Transport of a boundary class along a morphism of extensions whose first map is an
 isomorphism: if `E.comp (mk₀ η) = (mk₀ τ).comp E''` and `a ≫ s = q ≫ τ`, then
 `(mk₀ a).comp (((mk₀ s).comp E'').comp (mk₀ η⁻¹)) = (mk₀ q).comp E`. -/
-lemma mk₀_comp_comp_mk₀_inv_eq_of_comp_eq {A A' X₁ X₃ X₁'' X₃'' : D} (a : A' ⟶ A)
+lemma _root_.Stacks.CategoryTheory.Abelian.Ext.mk₀_comp_comp_mk₀_inv_eq_of_comp_eq {A A' X₁ X₃ X₁'' X₃'' : D} (a : A' ⟶ A)
     (s : A ⟶ X₃'') (q : A' ⟶ X₃) (τ : X₃ ⟶ X₃'') (η : X₁ ⟶ X₁'') [IsIso η]
     (E : Ext.{w} X₃ X₁ 1) (E'' : Ext.{w} X₃'' X₁'' 1) (h : a ≫ s = q ≫ τ)
     (hE : E.comp (mk₀ η) (add_zero 1) = (mk₀ τ).comp E'' (zero_add 1)) :
@@ -117,7 +117,7 @@ variable {X Y : C} (f : X ⟶ Y) (A : Type u') [Category.{v'} A]
 
 /-- The functor `F ↦ F.baseChangePushforward f`, restriction along `Over.map f` followed by
 pushforward along `Over.pullback f`. -/
-abbrev baseChangePushforwardFunctor : Sheaf (J.over Y) A ⥤ Sheaf (J.over Y) A :=
+abbrev _root_.Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor : Sheaf (J.over Y) A ⥤ Sheaf (J.over Y) A :=
   (Over.map f).sheafPushforwardContinuous A (J.over X) (J.over Y) ⋙
     (Over.pullback f).sheafPushforwardContinuous A (J.over Y) (J.over X)
 
@@ -125,37 +125,37 @@ variable {A}
 
 /-- The restriction maps of `(baseChangePushforwardFunctor f A).obj P` are those of `P` along
 the base changes `T ×_Y X ⟶ T' ×_Y X`. -/
-lemma baseChangePushforwardFunctor_obj_obj_map (P : Sheaf (J.over Y) A) {T T' : Over Y}
+lemma _root_.Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor_obj_obj_map (P : Sheaf (J.over Y) A) {T T' : Over Y}
     (g : T ⟶ T') :
-    ((baseChangePushforwardFunctor f A).obj P).obj.map g.op =
+    ((Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f A).obj P).obj.map g.op =
       P.obj.map ((Over.map f).map ((Over.pullback f).map g)).op :=
   rfl
 
 /-- The component at `T` of `(baseChangePushforwardFunctor f A).map α` is the component of `α`
 at `T ×_Y X`. -/
-lemma baseChangePushforwardFunctor_map_hom_app {P P' : Sheaf (J.over Y) A} (α : P ⟶ P')
+lemma _root_.Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor_map_hom_app {P P' : Sheaf (J.over Y) A} (α : P ⟶ P')
     (T : Over Y) :
-    ((baseChangePushforwardFunctor f A).map α).hom.app (op T) =
+    ((Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f A).map α).hom.app (op T) =
       α.hom.app (op ((Over.map f).obj ((Over.pullback f).obj T))) :=
   rfl
 
 /-- The morphisms `F ⟶ F.baseChangePushforward f` are natural in `F`. -/
 @[reassoc]
-lemma toBaseChangePushforward_naturality {F G : Sheaf (J.over Y) A} (g : F ⟶ G) :
-    F.toBaseChangePushforward f ≫ (baseChangePushforwardFunctor f A).map g =
-      g ≫ G.toBaseChangePushforward f :=
-  Sheaf.hom_ext (NatTrans.ext (funext fun T => g.hom.naturality (baseChangeFst f T.unop).op))
+lemma _root_.Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_naturality {F G : Sheaf (J.over Y) A} (g : F ⟶ G) :
+    (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := F) f) ≫ (Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f A).map g =
+      g ≫ (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := G) f) :=
+  Sheaf.hom_ext (NatTrans.ext (funext fun T => g.hom.naturality (Stacks.CategoryTheory.Sheaf.baseChangeFst f T.unop).op))
 
 /-- If `f` is a monomorphism, the two morphisms `(T ×_Y X) ×_Y X ⟶ T ×_Y X` given by the base
 change of the first projection and by the first projection itself agree. -/
-lemma map_pullback_map_baseChangeFst [Mono f] (T : Over Y) :
-    (Over.map f).map ((Over.pullback f).map (baseChangeFst f T)) =
-      baseChangeFst f ((Over.map f).obj ((Over.pullback f).obj T)) := by
+lemma _root_.Stacks.CategoryTheory.Sheaf.map_pullback_map_baseChangeFst [Mono f] (T : Over Y) :
+    (Over.map f).map ((Over.pullback f).map (Stacks.CategoryTheory.Sheaf.baseChangeFst f T)) =
+      Stacks.CategoryTheory.Sheaf.baseChangeFst f ((Over.map f).obj ((Over.pullback f).obj T)) := by
   ext
   apply pullback.hom_ext
-  · simp only [Over.map_map_left, Over.pullback_map_left, baseChangeFst, Over.homMk_left]
+  · simp only [Over.map_map_left, Over.pullback_map_left, Stacks.CategoryTheory.Sheaf.baseChangeFst, Over.homMk_left]
     exact pullback.lift_fst _ _ _
-  · simp only [Over.map_map_left, Over.pullback_map_left, baseChangeFst, Over.homMk_left]
+  · simp only [Over.map_map_left, Over.pullback_map_left, Stacks.CategoryTheory.Sheaf.baseChangeFst, Over.homMk_left]
     rw [← cancel_mono f, Category.assoc]
     refine (pullback.lift_snd_assoc _ _ _ _).trans ?_
     exact (pullback.condition (f := ((Over.map f).obj ((Over.pullback f).obj T)).hom)
@@ -163,21 +163,21 @@ lemma map_pullback_map_baseChangeFst [Mono f] (T : Over Y) :
 
 /-- If `f` is a monomorphism, the sheaf `𝒢 = F.baseChangePushforward f` is its own base change:
 `𝒢 ⟶ 𝒢.baseChangePushforward f` is an isomorphism. -/
-lemma isIso_toBaseChangePushforward_baseChangePushforward [Mono f] (F : Sheaf (J.over Y) A) :
-    IsIso ((F.baseChangePushforward f).toBaseChangePushforward f) := by
+lemma _root_.Stacks.CategoryTheory.Sheaf.isIso_toBaseChangePushforward_baseChangePushforward [Mono f] (F : Sheaf (J.over Y) A) :
+    IsIso ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f))) f)) := by
   have : ∀ V : (Over Y)ᵒᵖ,
-      IsIso (((F.baseChangePushforward f).toBaseChangePushforward f).hom.app V) := fun V => by
-    rw [toBaseChangePushforward_hom_app]
+      IsIso (((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f))) f)).hom.app V) := fun V => by
+    rw [Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_hom_app]
     change IsIso (F.obj.map ((Over.map f).map ((Over.pullback f).map
-      (baseChangeFst f V.unop))).op)
-    rw [map_pullback_map_baseChangeFst]
-    have := isIso_baseChangeFst f (T := (Over.map f).obj ((Over.pullback f).obj V.unop))
+      (Stacks.CategoryTheory.Sheaf.baseChangeFst f V.unop))).op)
+    rw [Stacks.CategoryTheory.Sheaf.map_pullback_map_baseChangeFst]
+    have := Stacks.CategoryTheory.Sheaf.isIso_baseChangeFst f (T := (Over.map f).obj ((Over.pullback f).obj V.unop))
       (pullback.snd _ _) rfl
     infer_instance
-  have h : IsIso ((F.baseChangePushforward f).toBaseChangePushforward f).hom :=
+  have h : IsIso ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f))) f)).hom :=
     NatIso.isIso_of_isIso_app _
   have : IsIso ((sheafToPresheaf (J.over Y) A).map
-      ((F.baseChangePushforward f).toBaseChangePushforward f)) := h
+      ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f))) f))) := h
   exact isIso_of_reflects_iso _ (sheafToPresheaf _ _)
 
 end Functor
@@ -187,17 +187,17 @@ section Sections
 variable {X Y : C} (f : X ⟶ Y)
 
 /-- The restriction maps of `(baseChangePushforwardFunctor f _).obj P`, on sections. -/
-lemma baseChangePushforwardFunctor_obj_obj_map_apply (P : Sheaf (J.over Y) AddCommGrpCat.{v})
+lemma _root_.Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor_obj_obj_map_apply (P : Sheaf (J.over Y) AddCommGrpCat.{v})
     {T T' : Over Y} (g : T ⟶ T')
-    (x : ((baseChangePushforwardFunctor f AddCommGrpCat.{v}).obj P).obj.obj (op T')) :
-    ((baseChangePushforwardFunctor f AddCommGrpCat.{v}).obj P).obj.map g.op x =
+    (x : ((Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f AddCommGrpCat.{v}).obj P).obj.obj (op T')) :
+    ((Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f AddCommGrpCat.{v}).obj P).obj.map g.op x =
       P.obj.map ((Over.map f).map ((Over.pullback f).map g)).op x :=
   rfl
 
 /-- The component of `toBaseChangePushforward` at `T`, on sections. -/
-lemma toBaseChangePushforward_hom_app_apply (P : Sheaf (J.over Y) AddCommGrpCat.{v})
+lemma _root_.Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_hom_app_apply (P : Sheaf (J.over Y) AddCommGrpCat.{v})
     (T : Over Y) (x : P.obj.obj (op T)) :
-    (P.toBaseChangePushforward f).hom.app (op T) x = P.obj.map (baseChangeFst f T).op x :=
+    ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := P) f)).hom.app (op T) x = P.obj.map (Stacks.CategoryTheory.Sheaf.baseChangeFst f T).op x :=
   rfl
 
 end Sections
@@ -212,19 +212,19 @@ variable {X Y : C} (f : X ⟶ Y) [Mono f] [HasSheafify (J.over Y) AddCommGrpCat.
 corresponding to the same section as a morphism `q` from the free abelian sheaf on
 `U ×_Y X` to `P` restricts along the first projection to `q` followed by
 `P ⟶ P.baseChangePushforward f`, when `f` is a monomorphism. -/
-lemma freeYonedaSheafMap_baseChangeFst_comp_eq {P : Sheaf (J.over Y) AddCommGrpCat.{v}}
+lemma _root_.Stacks.CategoryTheory.Sheaf.freeYonedaSheafMap_baseChangeFst_comp_eq {P : Sheaf (J.over Y) AddCommGrpCat.{v}}
     {U : Over Y}
     (q : freeYonedaSheaf (J.over Y) ((Over.map f).obj ((Over.pullback f).obj U)) ⟶ P)
-    (s : freeYonedaSheaf (J.over Y) U ⟶ (baseChangePushforwardFunctor f _).obj P)
+    (s : freeYonedaSheaf (J.over Y) U ⟶ (Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f _).obj P)
     (hs : freeYonedaSheafHomEquiv _ U _ s = freeYonedaSheafHomEquiv _ _ P q) :
     (presheafToSheaf (J.over Y) AddCommGrpCat.{v}).map
-        (Functor.whiskerRight (yoneda.map (baseChangeFst f U)) AddCommGrpCat.free) ≫ s =
-      q ≫ P.toBaseChangePushforward f := by
+        (Functor.whiskerRight (yoneda.map (Stacks.CategoryTheory.Sheaf.baseChangeFst f U)) AddCommGrpCat.free) ≫ s =
+      q ≫ (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := P) f) := by
   apply (freeYonedaSheafHomEquiv (J.over Y) ((Over.map f).obj ((Over.pullback f).obj U))
-    ((baseChangePushforwardFunctor f AddCommGrpCat.{v}).obj P)).injective
+    ((Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor f AddCommGrpCat.{v}).obj P)).injective
   rewrite [freeYonedaSheafHomEquiv_naturality_left, freeYonedaSheafHomEquiv_comp,
-    baseChangePushforwardFunctor_obj_obj_map_apply, toBaseChangePushforward_hom_app_apply, hs,
-    map_pullback_map_baseChangeFst]
+    Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor_obj_obj_map_apply, Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_hom_app_apply, hs,
+    Stacks.CategoryTheory.Sheaf.map_pullback_map_baseChangeFst]
   rfl
 
 /-- **A first cohomology class over a base change that vanishes locally on the base comes from
@@ -235,19 +235,19 @@ a covering sieve of `U`, then `c` is the restriction along the first projection
 `U ×_Y X ⟶ U` of a class in `H¹(U, 𝒢)`. This is the exactness of
 `0 → H¹(U, π_* M) → H¹(π U, M) → H⁰(U, R¹π_* M)` at the middle term in the Leray spectral
 sequence of `π = Over.pullback f`, with `M` the restriction of `F`. -/
-theorem exists_baseChangeFst_cohomologyPresheaf_map_eq
+theorem _root_.Stacks.CategoryTheory.Sheaf.exists_baseChangeFst_cohomologyPresheaf_map_eq
     [EnoughInjectives (Sheaf (J.over Y) AddCommGrpCat.{v})]
     [HasExt.{w} (Sheaf (J.over Y) AddCommGrpCat.{v})]
     (F : Sheaf (J.over Y) AddCommGrpCat.{v}) (U : Over Y)
-    (c : Sheaf.H' (F.baseChangePushforward f) 1 ((Over.map f).obj ((Over.pullback f).obj U)))
+    (c : Sheaf.H' ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f)) 1 ((Over.map f).obj ((Over.pullback f).obj U)))
     (hc : ∃ R ∈ J.over Y U, ∀ ⦃T : Over Y⦄ (t : T ⟶ U), R t →
-      ((F.baseChangePushforward f).cohomologyPresheaf 1).map
+      (((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f)).cohomologyPresheaf 1).map
         ((Over.map f).map ((Over.pullback f).map t)).op c = 0) :
-    ∃ d : Sheaf.H' (F.baseChangePushforward f) 1 U,
-      ((F.baseChangePushforward f).cohomologyPresheaf 1).map (baseChangeFst f U).op d = c := by
+    ∃ d : Sheaf.H' ((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f)) 1 U,
+      (((Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f)).cohomologyPresheaf 1).map (Stacks.CategoryTheory.Sheaf.baseChangeFst f U).op d = c := by
   let K := J.over Y
-  let Φ := baseChangePushforwardFunctor (J := J) f AddCommGrpCat.{v}
-  let 𝒢 := F.baseChangePushforward f
+  let Φ := Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor (J := J) f AddCommGrpCat.{v}
+  let 𝒢 := (Stacks.CategoryTheory.Sheaf.baseChangePushforward (F := F) f)
   let W := (Over.map f).obj ((Over.pullback f).obj U)
   -- an injective embedding of `𝒢`, and its image under `Φ`
   let ι := Injective.ι 𝒢
@@ -263,22 +263,22 @@ theorem exists_baseChangeFst_cohomologyPresheaf_map_eq
   have hS'' : S''.ShortExact :=
     { exact := S''.exact_of_g_is_cokernel (cokernelIsCokernel _) }
   let τ₃ : cokernel ι ⟶ cokernel (Φ.map ι) :=
-    cokernel.desc ι ((Injective.under 𝒢).toBaseChangePushforward f ≫ cokernel.π (Φ.map ι))
-      (by rw [← Category.assoc, ← toBaseChangePushforward_naturality, Category.assoc,
+    cokernel.desc ι ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := (Injective.under 𝒢)) f) ≫ cokernel.π (Φ.map ι))
+      (by rw [← Category.assoc, ← Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_naturality, Category.assoc,
         cokernel.condition, comp_zero])
   let φ : S ⟶ S'' :=
-    { τ₁ := 𝒢.toBaseChangePushforward f
-      τ₂ := (Injective.under 𝒢).toBaseChangePushforward f
+    { τ₁ := (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := 𝒢) f)
+      τ₂ := (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := (Injective.under 𝒢)) f)
       τ₃ := τ₃
-      comm₁₂ := toBaseChangePushforward_naturality f ι
+      comm₁₂ := Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_naturality f ι
       comm₂₃ := (cokernel.π_desc _ _ _).symm }
-  have hnat : hS.extClass.comp (Ext.mk₀ (𝒢.toBaseChangePushforward f)) (add_zero 1) =
+  have hnat : hS.extClass.comp (Ext.mk₀ ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := 𝒢) f))) (add_zero 1) =
       (Ext.mk₀ τ₃).comp hS''.extClass (zero_add 1) :=
     hS.extClass_naturality hS'' φ
-  have hτ₃m : τ₃ ≫ m = (cokernel ι).toBaseChangePushforward f := by
+  have hτ₃m : τ₃ ≫ m = (Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := (cokernel ι)) f) := by
     apply coequalizer.hom_ext
     rw [cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc,
-      toBaseChangePushforward_naturality]
+      Stacks.CategoryTheory.Sheaf.toBaseChangePushforward_naturality]
   -- `c` is the boundary of a section `q` of the cokernel over `U ×_Y X`
   obtain ⟨q, rfl⟩ := Torsors.ext_one_boundary_surjective S hS _ c
   -- the corresponding section of `Φ Q` over `U`
@@ -302,7 +302,7 @@ theorem exists_baseChangeFst_cohomologyPresheaf_map_eq
       apply (freeYonedaSheafHomEquiv K T _).injective
       rw [freeYonedaSheafHomEquiv_naturality_left, freeYonedaSheafHomEquiv_comp]
       rw [hs₀, hβ₀]
-      rw [baseChangePushforwardFunctor_obj_obj_map, baseChangePushforwardFunctor_map_hom_app]
+      rw [Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor_obj_obj_map, Stacks.CategoryTheory.Sheaf.baseChangePushforwardFunctor_map_hom_app]
       have e₁ := freeYonedaSheafHomEquiv_naturality_left K t' (cokernel ι) q
       have e₂ := freeYonedaSheafHomEquiv_comp K _ r (cokernel.π ι)
       rw [hr] at e₂
@@ -313,15 +313,15 @@ theorem exists_baseChangeFst_cohomologyPresheaf_map_eq
     rw [reassoc_of% hβ, hm0, comp_zero]
   let s'' := monoLift m s hs
   have hfst : (presheafToSheaf K AddCommGrpCat.{v}).map
-      (Functor.whiskerRight (yoneda.map (baseChangeFst f U)) AddCommGrpCat.free) ≫ s'' =
+      (Functor.whiskerRight (yoneda.map (Stacks.CategoryTheory.Sheaf.baseChangeFst f U)) AddCommGrpCat.free) ≫ s'' =
         q ≫ τ₃ := by
     rw [← cancel_mono m, Category.assoc, monoLift_comp, Category.assoc, hτ₃m]
-    exact freeYonedaSheafMap_baseChangeFst_comp_eq f q s hs₀
-  have := isIso_toBaseChangePushforward_baseChangePushforward f F
+    exact Stacks.CategoryTheory.Sheaf.freeYonedaSheafMap_baseChangeFst_comp_eq f q s hs₀
+  have := Stacks.CategoryTheory.Sheaf.isIso_toBaseChangePushforward_baseChangePushforward f F
   refine ⟨((Ext.mk₀ s'').comp hS''.extClass (zero_add 1)).comp
-    (Ext.mk₀ (inv (𝒢.toBaseChangePushforward f))) (add_zero 1), ?_⟩
+    (Ext.mk₀ (inv ((Stacks.CategoryTheory.Sheaf.toBaseChangePushforward (F := 𝒢) f)))) (add_zero 1), ?_⟩
   exact (Torsors.cohomologyPresheaf_map_apply 𝒢 _ _).trans
-    (Ext.mk₀_comp_comp_mk₀_inv_eq_of_comp_eq _ _ _ _ _ _ _ hfst hnat)
+    (Stacks.CategoryTheory.Abelian.Ext.mk₀_comp_comp_mk₀_inv_eq_of_comp_eq _ _ _ _ _ _ _ hfst hnat)
 
 end FirstCohomology
 

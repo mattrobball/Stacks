@@ -23,7 +23,8 @@ Let `D` be a cofiltered diagram of spectral spaces with spectral transition maps
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Topology
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Topology
 
 universe v u
 
@@ -185,3 +186,4 @@ theorem descend_isConstructible_isClosed
   refine ⟨i, Vᶜ, hVconstr.compl, hVopen.isClosed_compl, ?_⟩
   rw [Set.preimage_compl, hVpre, compl_compl]
 
+end Stacks

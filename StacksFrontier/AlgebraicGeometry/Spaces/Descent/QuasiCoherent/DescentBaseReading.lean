@@ -63,11 +63,13 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Iso
+open scoped _root_.CategoryTheory.Iso
 
 universe v₁ u₁
 
@@ -97,8 +99,9 @@ end CategoryTheory.Iso
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Legs
 
@@ -156,7 +159,7 @@ theorem readN_trans {T : AlgebraicSpaces B S hS} (i j k : I) (α : T ⟶ W i) (�
   rw [readN, readN, readN]
   simp only [Functor.mapIso_symm, Iso.trans_assoc, Iso.symm_self_id_assoc,
     Iso.self_symm_id_assoc]
-  rw [Iso.subst_trans₂ (D.cocycle i j k T α β γ vij vjk vik hij₀ hij₁ hjk₀ hjk₁ hik₀ hik₁)]
+  rw [CategoryTheory.Iso.subst_trans₂ (D.cocycle i j k T α β γ vij vjk vik hij₀ hij₁ hjk₀ hjk₁ hik₀ hik₁)]
 
 /-- **The inverse image of a reading along a further morphism is the reading on the source.** -/
 theorem readN_map {T T' : AlgebraicSpaces B S hS} (q : T' ⟶ T) (i j : I) (α : T ⟶ W i)
@@ -230,7 +233,7 @@ theorem transitionOn_eq_canonicalComparison {T : AlgebraicSpaces B S hS} (i j : 
       α β (by rw [Category.assoc, pairOver_fst, hz₁]) (by rw [Category.assoc, pairOver_snd, hz₂])
       hv₁ hv₂] at key
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc] at key
-  exact Iso.eq_of_trans_eq_trans _ _ key
+  exact CategoryTheory.Iso.eq_of_trans_eq_trans _ _ key
 
 include hcan in
 /-- **The reading at two morphisms with equal composites to `R` is the identity.** -/
@@ -240,7 +243,7 @@ theorem readN_refl {T : AlgebraicSpaces B S hS} (i j : I) (α : T ⟶ W i) (β :
     (hv₁ : v ≫ pairFst B S hS W (fun t => w t ≫ ρ) i j = α)
     (hv₂ : v ≫ pairSnd B S hS W (fun t => w t ≫ ρ) i j = β) :
     readN B S hS W w ρ D N ε i j α β x x hx hy v hv₁ hv₂ = Iso.refl _ := by
-  rw [readN, Iso.subst_trans₂ (transitionOn_eq_canonicalComparison B S hS W w ρ D N ε hcan
+  rw [readN, CategoryTheory.Iso.subst_trans₂ (transitionOn_eq_canonicalComparison B S hS W w ρ D N ε hcan
     i j α β (hx.trans hy.symm) v hv₁ hv₂).symm]
   simp only [Functor.mapIso_symm, Iso.trans_assoc, Iso.symm_self_id_assoc]
   rw [canonicalComparison_eq_pullbackComparison B S hS α β (w i) (w j) (hx.trans hy.symm) x
@@ -285,3 +288,4 @@ end Reading
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

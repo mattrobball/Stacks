@@ -93,13 +93,15 @@ cycles.
 * [Stacks Project, Tag 0GB3](https://stacks.math.columbia.edu/tag/0GB3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -107,7 +109,7 @@ attribute [local instance] pointTopology
 
 section Etale
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The square exhibiting the inverse image of a subspace `Z ⊆ Y` along `f : X ⟶ Y` as the fibre
@@ -128,7 +130,7 @@ theorem isPullback_preimage_algebraicSpaces (f : X ⟶ Y) (Z : Subfunctor Y)
   IsPullback.of_map_of_faithful
     (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
       IsAlgebraicSpace B S hS T))
-    (Subfunctor.isPullback_preimage f Z)
+    (CategoryTheory.Subfunctor.isPullback_preimage f Z)
 
 /-- If `f : X ⟶ Y` is an étale morphism of algebraic spaces over `S` and `Z ⊆ Y` is a subspace
 which is an algebraic space with algebraic inverse image, then the morphism from the inverse
@@ -157,7 +159,7 @@ end Etale
 
 section Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Transport of a component of a closed set of points along a propositional equality of the
@@ -320,7 +322,7 @@ theorem IntegralClosedSubspace.mem_genericPoints_ambientGenericPoint_of_preimage
     have h := (Z.preimageComponent D.site D.base D.base_mem f hX.1 hXdec
       hY.1 C).isGenericPoint_ambientGenericPoint D.site D.base D.base_mem hX.1
     rwa [Z.subspacePointSet_preimageComponent D.site D.base D.base_mem f hX.1 hXdec hY.1 C] at h
-  refine mem_genericPoints_of_forall_specializes_eq fun q hq => ?_
+  refine TopologicalSpace.mem_genericPoints_of_forall_specializes_eq fun q hq => ?_
   have hyT : pointsMap D.site D.base D.base_mem (Z.subspace.preimage f).toFunctor
       (Z.subspace.preimage f).ι q ∈ Z.preimagePointSet D.site D.base D.base_mem f := by
     rw [Z.preimagePointSet_eq D.site D.base D.base_mem f]
@@ -353,7 +355,7 @@ theorem IntegralClosedSubspace.hasEtaleLocalProperty_isReduced_preimage (f : X �
     (hf : IsEtale D.site D.base D.base_mem f)
     (Z : IntegralClosedSubspace D.site D.base D.base_mem Y) :
     HasEtaleLocalProperty D.site D.base D.base_mem (Z.subspace.preimage f).toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
   isReduced_source_of_isSmooth D.site D.base D.base_mem
     (Z.isClosedSubspace_preimage D.site D.base D.base_mem f hX hY).1 Z.isClosedSubspace.1
     (Z.subspace.fromPreimage f)
@@ -500,3 +502,4 @@ end Identity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

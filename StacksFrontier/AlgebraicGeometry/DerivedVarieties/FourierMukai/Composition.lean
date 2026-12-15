@@ -127,15 +127,17 @@ products.
 * [Stacks Project, Tag 0FPB](https://stacks.math.columbia.edu/tag/0FPB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -143,13 +145,13 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section Geometry
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- The triple fibre product `X ×_S Y ×_S Z`, left associated as `(X ×_S Y) ×_S Z`. -/
-abbrev fourierMukaiTripleProduct : Scheme.{u} := pullback (pullback.snd f g ≫ g) h
+abbrev fourierMukaiTripleProduct : AlgebraicGeometry.Scheme.{u} := Limits.pullback (pullback.snd f g ≫ g) h
 
 /-- The projection `pr_{12} : X ×_S Y ×_S Z ⟶ X ×_S Y`. -/
-abbrev fourierMukaiPr12 : fourierMukaiTripleProduct f g h ⟶ pullback f g :=
+abbrev fourierMukaiPr12 : fourierMukaiTripleProduct f g h ⟶ Limits.pullback f g :=
   pullback.fst (pullback.snd f g ≫ g) h
 
 /-- The projection `pr_3 : X ×_S Y ×_S Z ⟶ Z`. -/
@@ -157,12 +159,12 @@ abbrev fourierMukaiPr3 : fourierMukaiTripleProduct f g h ⟶ Z :=
   pullback.snd (pullback.snd f g ≫ g) h
 
 /-- The projection `pr_{23} : X ×_S Y ×_S Z ⟶ Y ×_S Z`. -/
-def fourierMukaiPr23 : fourierMukaiTripleProduct f g h ⟶ pullback g h :=
+def fourierMukaiPr23 : fourierMukaiTripleProduct f g h ⟶ Limits.pullback g h :=
   pullback.lift (fourierMukaiPr12 f g h ≫ pullback.snd f g) (fourierMukaiPr3 f g h)
     ((Category.assoc _ _ _).trans pullback.condition)
 
 /-- The projection `pr_{13} : X ×_S Y ×_S Z ⟶ X ×_S Z`. -/
-def fourierMukaiPr13 : fourierMukaiTripleProduct f g h ⟶ pullback f h :=
+def fourierMukaiPr13 : fourierMukaiTripleProduct f g h ⟶ Limits.pullback f h :=
   pullback.lift (fourierMukaiPr12 f g h ≫ pullback.fst f g) (fourierMukaiPr3 f g h)
     (by
       have h₁ : pullback.fst f g ≫ f = pullback.snd f g ≫ g := pullback.condition
@@ -201,46 +203,46 @@ lemma isPullback_fourierMukaiPr12_pr23 :
   IsPullback.of_isLimit (pullbackPullbackLeftIsPullback f g g h)
 
 /-- `pr_{12}` is quasi-compact when `h` is, being a base change of `h`. -/
-instance quasiCompact_fourierMukaiPr12 [QuasiCompact h] :
-    QuasiCompact (fourierMukaiPr12 f g h) :=
-  inferInstanceAs (QuasiCompact (pullback.fst (pullback.snd f g ≫ g) h))
+instance quasiCompact_fourierMukaiPr12 [AlgebraicGeometry.QuasiCompact h] :
+    AlgebraicGeometry.QuasiCompact (fourierMukaiPr12 f g h) :=
+  inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.fst (pullback.snd f g ≫ g) h))
 
 /-- `pr_{12}` is quasi-separated when `h` is, being a base change of `h`. -/
-instance quasiSeparated_fourierMukaiPr12 [QuasiSeparated h] :
-    QuasiSeparated (fourierMukaiPr12 f g h) :=
-  inferInstanceAs (QuasiSeparated (pullback.fst (pullback.snd f g ≫ g) h))
+instance quasiSeparated_fourierMukaiPr12 [AlgebraicGeometry.QuasiSeparated h] :
+    AlgebraicGeometry.QuasiSeparated (fourierMukaiPr12 f g h) :=
+  inferInstanceAs (AlgebraicGeometry.QuasiSeparated (pullback.fst (pullback.snd f g ≫ g) h))
 
 /-- `pr_{23}` is quasi-compact: its composite with the quasi-separated structure morphism
 `Y ×_S Z ⟶ S` is the quasi-compact structure morphism of the triple fibre product. -/
-instance quasiCompact_fourierMukaiPr23 [QuasiCompact f] [QuasiCompact g] [QuasiCompact h]
-    [QuasiSeparated g] [QuasiSeparated h] : QuasiCompact (fourierMukaiPr23 f g h) := by
-  have : QuasiCompact (fourierMukaiPr23 f g h ≫ (pullback.snd g h ≫ h)) := by
+instance quasiCompact_fourierMukaiPr23 [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiCompact h]
+    [AlgebraicGeometry.QuasiSeparated g] [AlgebraicGeometry.QuasiSeparated h] : AlgebraicGeometry.QuasiCompact (fourierMukaiPr23 f g h) := by
+  have : AlgebraicGeometry.QuasiCompact (fourierMukaiPr23 f g h ≫ (pullback.snd g h ≫ h)) := by
     rw [← Category.assoc, fourierMukaiPr23_snd]; infer_instance
-  exact QuasiCompact.of_comp (fourierMukaiPr23 f g h) (pullback.snd g h ≫ h)
+  exact AlgebraicGeometry.QuasiCompact.of_comp (fourierMukaiPr23 f g h) (pullback.snd g h ≫ h)
 
 /-- `pr_{23}` is quasi-separated: its composite with the structure morphism `Y ×_S Z ⟶ S` is
 the quasi-separated structure morphism of the triple fibre product. -/
-instance quasiSeparated_fourierMukaiPr23 [QuasiSeparated f] [QuasiSeparated g]
-    [QuasiSeparated h] : QuasiSeparated (fourierMukaiPr23 f g h) := by
-  have : QuasiSeparated (fourierMukaiPr23 f g h ≫ (pullback.snd g h ≫ h)) := by
+instance quasiSeparated_fourierMukaiPr23 [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiSeparated g]
+    [AlgebraicGeometry.QuasiSeparated h] : AlgebraicGeometry.QuasiSeparated (fourierMukaiPr23 f g h) := by
+  have : AlgebraicGeometry.QuasiSeparated (fourierMukaiPr23 f g h ≫ (pullback.snd g h ≫ h)) := by
     rw [← Category.assoc, fourierMukaiPr23_snd]; infer_instance
-  exact QuasiSeparated.of_comp (fourierMukaiPr23 f g h) (pullback.snd g h ≫ h)
+  exact AlgebraicGeometry.QuasiSeparated.of_comp (fourierMukaiPr23 f g h) (pullback.snd g h ≫ h)
 
 /-- `pr_{13}` is quasi-compact: its composite with the quasi-separated structure morphism
 `X ×_S Z ⟶ S` is the quasi-compact structure morphism of the triple fibre product. -/
-instance quasiCompact_fourierMukaiPr13 [QuasiCompact f] [QuasiCompact g] [QuasiCompact h]
-    [QuasiSeparated f] [QuasiSeparated h] : QuasiCompact (fourierMukaiPr13 f g h) := by
-  have : QuasiCompact (fourierMukaiPr13 f g h ≫ (pullback.snd f h ≫ h)) := by
+instance quasiCompact_fourierMukaiPr13 [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiCompact h]
+    [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiSeparated h] : AlgebraicGeometry.QuasiCompact (fourierMukaiPr13 f g h) := by
+  have : AlgebraicGeometry.QuasiCompact (fourierMukaiPr13 f g h ≫ (pullback.snd f h ≫ h)) := by
     rw [← Category.assoc, fourierMukaiPr13_snd]; infer_instance
-  exact QuasiCompact.of_comp (fourierMukaiPr13 f g h) (pullback.snd f h ≫ h)
+  exact AlgebraicGeometry.QuasiCompact.of_comp (fourierMukaiPr13 f g h) (pullback.snd f h ≫ h)
 
 /-- `pr_{13}` is quasi-separated: its composite with the structure morphism `X ×_S Z ⟶ S` is
 the quasi-separated structure morphism of the triple fibre product. -/
-instance quasiSeparated_fourierMukaiPr13 [QuasiSeparated f] [QuasiSeparated g]
-    [QuasiSeparated h] : QuasiSeparated (fourierMukaiPr13 f g h) := by
-  have : QuasiSeparated (fourierMukaiPr13 f g h ≫ (pullback.snd f h ≫ h)) := by
+instance quasiSeparated_fourierMukaiPr13 [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiSeparated g]
+    [AlgebraicGeometry.QuasiSeparated h] : AlgebraicGeometry.QuasiSeparated (fourierMukaiPr13 f g h) := by
+  have : AlgebraicGeometry.QuasiSeparated (fourierMukaiPr13 f g h ≫ (pullback.snd f h ≫ h)) := by
     rw [← Category.assoc, fourierMukaiPr13_snd]; infer_instance
-  exact QuasiSeparated.of_comp (fourierMukaiPr13 f g h) (pullback.snd f h ≫ h)
+  exact AlgebraicGeometry.QuasiSeparated.of_comp (fourierMukaiPr13 f g h) (pullback.snd f h ≫ h)
 
 end Geometry
 
@@ -249,7 +251,7 @@ end Geometry
 /-- Tor independence of two schemes over a base is unchanged when the second structure morphism
 is precomposed with an isomorphism: the two sources have identified stalks, compatibly with the
 algebra structures over the stalks of the base. -/
-private lemma torIndependent_comp_iso_right {S X Y Y' : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+private lemma torIndependent_comp_iso_right {S X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (e : Y' ≅ Y) (hTor : TorIndependent f g) : TorIndependent f (e.hom ≫ g) := by
   intro x y hxy
   let R := S.presheaf.stalk (f.base x)
@@ -271,7 +273,7 @@ private lemma torIndependent_comp_iso_right {S X Y Y' : Scheme.{u}} (f : X ⟶ S
               g.stalkMap (e.hom.base y)).hom r) * b) =
             ((eqToHom (congrArg S.presheaf.stalk hxy) ≫
               (e.hom ≫ g).stalkMap y).hom r) * (e.hom.stalkMap y).hom b
-        rw [map_mul, Scheme.Hom.stalkMap_comp]
+        rw [map_mul, AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
         rfl }
   let i := (LinearEquiv.ofBijective l
     (ConcreteCategory.bijective_of_isIso (e.hom.stalkMap y))).toModuleIso
@@ -287,8 +289,8 @@ followed by the symmetry `Y ×_S Z ≅ Z ×_S Y`.
 No `@[stacks 0FXW]` attribute is carried here: Tag 0FXW is
 `AlgebraicGeometry.torIndependent_pullback_of_flat`, and this is an application of it at a
 particular pair of projections, not a clause of its statement. -/
-lemma torIndependent_fourierMukaiMiddle {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (h : Z ⟶ S) [Flat g] (htor : TorIndependent f h) :
+lemma torIndependent_fourierMukaiMiddle {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (h : Z ⟶ S) [AlgebraicGeometry.Flat g] (htor : TorIndependent f h) :
     TorIndependent (pullback.snd f g) (pullback.fst g h) := by
   have H := torIndependent_comp_iso_right (pullback.snd f g) (pullback.snd h g)
     (pullbackSymmetry g h) (torIndependent_pullback_of_flat f h g htor)
@@ -298,12 +300,12 @@ lemma torIndependent_fourierMukaiMiddle {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g 
 
 section Convolution
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- The complex `L pr_{12}^* K ⊗^𝐋 L pr_{23}^* K'` on the triple fibre product
 `X ×_S Y ×_S Z`. -/
-def fourierMukaiConvolutionTensor (K : DerivedCategory (pullback f g).Modules)
-    (K' : DerivedCategory (pullback g h).Modules) :
+def fourierMukaiConvolutionTensor (K : DerivedCategory (Limits.pullback f g).Modules)
+    (K' : DerivedCategory (Limits.pullback g h).Modules) :
     DerivedCategory (fourierMukaiTripleProduct f g h).Modules :=
   (((derivedTensorProductFunctor
         (fourierMukaiTripleProduct f g h).toRingedSpace.sheaf).flip.obj
@@ -314,8 +316,8 @@ def fourierMukaiConvolutionTensor (K : DerivedCategory (pullback f g).Modules)
 `K'' = R pr_{13,*}(L pr_{12}^* K ⊗^𝐋_{𝒪_{X ×_S Y ×_S Z}} L pr_{23}^* K')`, a complex
 on `X ×_S Z`. -/
 @[stacks 0FYS "the convolution kernel `K''`"]
-def fourierMukaiConvolution (K : DerivedCategory (pullback f g).Modules)
-    (K' : DerivedCategory (pullback g h).Modules) : DerivedCategory (pullback f h).Modules :=
+def fourierMukaiConvolution (K : DerivedCategory (Limits.pullback f g).Modules)
+    (K' : DerivedCategory (Limits.pullback g h).Modules) : DerivedCategory (Limits.pullback f h).Modules :=
   (derivedPushforward (fourierMukaiPr13 f g h).toLRSHom.toShHom).obj
     (fourierMukaiConvolutionTensor f g h K K')
 
@@ -330,8 +332,8 @@ isomorphism for every `K` whose cohomology sheaves are quasi-coherent.
 
 It is proved as `AlgebraicGeometry.derivedBaseChangeIsIsoOnQuasicoherent`. -/
 abbrev DerivedBaseChangeIsIsoOnQuasicoherent : Prop :=
-  ∀ {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S),
-    IsPullback g' f' f g → QuasiCompact f → QuasiSeparated f → TorIndependent f g →
+  ∀ {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S),
+    IsPullback g' f' f g → AlgebraicGeometry.QuasiCompact f → AlgebraicGeometry.QuasiSeparated f → TorIndependent f g →
       ∀ (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
           f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom) (K : DerivedCategory X.Modules),
         (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj K).IsQuasicoherent) →
@@ -345,7 +347,7 @@ projection-formula map `R p_* E ⊗^𝐋_{𝒪_W} A ⟶ R p_*(E ⊗^𝐋_{𝒪_V
 
 It is proved as `AlgebraicGeometry.projectionFormulaIsIsoOnQuasicoherent`. -/
 abbrev ProjectionFormulaIsIsoOnQuasicoherent : Prop :=
-  ∀ {V W : Scheme.{u}} (p : V ⟶ W), QuasiCompact p → QuasiSeparated p →
+  ∀ {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W), AlgebraicGeometry.QuasiCompact p → AlgebraicGeometry.QuasiSeparated p →
     ∀ (E : DerivedCategory V.Modules) (A : DerivedCategory W.Modules),
       (∀ j : ℤ, ((DerivedCategory.homologyFunctor V.Modules j).obj E).IsQuasicoherent) →
       (∀ j : ℤ, ((DerivedCategory.homologyFunctor W.Modules j).obj A).IsQuasicoherent) →
@@ -356,7 +358,7 @@ abbrev ProjectionFormulaIsIsoOnQuasicoherent : Prop :=
 
 section Notation
 
-variable {V W : Scheme.{u}}
+variable {V W : AlgebraicGeometry.Scheme.{u}}
 
 /-- `L p^* : D(𝒪_W) ⥤ D(𝒪_V)`, the derived pullback along a morphism of schemes. -/
 public abbrev dpull (p : V ⟶ W) : DerivedCategory W.Modules ⥤ DerivedCategory V.Modules :=
@@ -367,12 +369,12 @@ public abbrev dpush (p : V ⟶ W) : DerivedCategory V.Modules ⥤ DerivedCategor
   derivedPushforward p.toLRSHom.toShHom
 
 /-- `- ⊗^𝐋_{𝒪_W} A`, the derived tensor product with a fixed complex `A` on `W`. -/
-public abbrev dtenR (W : Scheme.{u}) (A : DerivedCategory W.Modules) :
+public abbrev dtenR (W : AlgebraicGeometry.Scheme.{u}) (A : DerivedCategory W.Modules) :
     DerivedCategory W.Modules ⥤ DerivedCategory W.Modules :=
   (derivedTensorProductFunctor W.toRingedSpace.sheaf).flip.obj A
 
 /-- `A ⊗^𝐋_{𝒪_W} -`, the derived tensor product with a fixed complex `A` on the left. -/
-private abbrev dtenL (W : Scheme.{u}) (A : DerivedCategory W.Modules) :
+private abbrev dtenL (W : AlgebraicGeometry.Scheme.{u}) (A : DerivedCategory W.Modules) :
     DerivedCategory W.Modules ⥤ DerivedCategory W.Modules :=
   (derivedTensorProductFunctor W.toRingedSpace.sheaf).obj A
 
@@ -382,13 +384,13 @@ public abbrev IsQCohAll (A : DerivedCategory W.Modules) : Prop :=
 
 /-- The morphism of ringed spaces underlying a composite of morphisms of schemes is the
 composite of the underlying morphisms of ringed spaces. -/
-public lemma shHom_comp {U : Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) :
+public lemma shHom_comp {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) :
     (p ≫ q).toLRSHom.toShHom = p.toLRSHom.toShHom ≫ q.toLRSHom.toShHom := by
-  rw [Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom]
 
 /-- Two equal composites of morphisms of schemes have equal underlying composites of morphisms
 of ringed spaces. -/
-public lemma shHom_comp_eq {U V V' W : Scheme.{u}} {p : U ⟶ V} {q : V ⟶ W} {p' : U ⟶ V'}
+public lemma shHom_comp_eq {U V V' W : AlgebraicGeometry.Scheme.{u}} {p : U ⟶ V} {q : V ⟶ W} {p' : U ⟶ V'}
     {q' : V' ⟶ W} (hpq : p ≫ q = p' ≫ q') :
     p.toLRSHom.toShHom ≫ q.toLRSHom.toShHom =
       p'.toLRSHom.toShHom ≫ q'.toLRSHom.toShHom := by
@@ -397,7 +399,7 @@ public lemma shHom_comp_eq {U V V' W : Scheme.{u}} {p : U ⟶ V} {q : V ⟶ W} {
 /-- **[Stacks, Tag 0D5S] for schemes**, at two factorizations of one morphism:
 `L q^* ⋙ L p^* ≅ L q'^* ⋙ L p'^*` when `p ≫ q = p' ≫ q'`, both sides being the derived
 pullback along that common composite. -/
-public def dpullCompIsoEq {U V V' W : Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) (p' : U ⟶ V')
+public def dpullCompIsoEq {U V V' W : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) (p' : U ⟶ V')
     (q' : V' ⟶ W) (hpq : p ≫ q = p' ≫ q') : dpull q ⋙ dpull p ≅ dpull q' ⋙ dpull p' := by
   refine Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
       p.toLRSHom.toShHom q.toLRSHom.toShHom ≪≫ ?_ ≪≫
@@ -408,7 +410,7 @@ public def dpullCompIsoEq {U V V' W : Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) (p
 /-- **[Stacks, Tag 079W] for schemes**, at two factorizations of one morphism:
 `R p_* ⋙ R q_* ≅ R p'_* ⋙ R q'_*` when `p ≫ q = p' ≫ q'`, both sides being the derived direct
 image along that common composite. -/
-private def dpushCompIsoEq {U V V' W : Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) (p' : U ⟶ V')
+private def dpushCompIsoEq {U V V' W : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ V) (q : V ⟶ W) (p' : U ⟶ V')
     (q' : V' ⟶ W) (hpq : p ≫ q = p' ≫ q') : dpush p ⋙ dpush q ≅ dpush p' ⋙ dpush q' := by
   refine derivedPushforwardCompIso p.toLRSHom.toShHom q.toLRSHom.toShHom ≪≫ ?_ ≪≫
     (derivedPushforwardCompIso p'.toLRSHom.toShHom q'.toLRSHom.toShHom).symm
@@ -426,7 +428,7 @@ public lemma isQCohAll_dtenR {A B : DerivedCategory W.Modules} (hA : IsQCohAll A
 
 /-- Quasi-coherence is preserved by derived direct image along a quasi-compact and
 quasi-separated morphism, [Stacks, Tag 08D5] part (1). -/
-private lemma isQCohAll_dpush (p : V ⟶ W) [QuasiCompact p] [QuasiSeparated p]
+private lemma isQCohAll_dpush (p : V ⟶ W) [AlgebraicGeometry.QuasiCompact p] [AlgebraicGeometry.QuasiSeparated p]
     {A : DerivedCategory V.Modules} (hA : IsQCohAll A) : IsQCohAll ((dpush p).obj A) :=
   fun j => isQuasicoherent_derivedPushforward_affineLocal p ⟨A, hA⟩ j
 
@@ -436,18 +438,18 @@ end Notation
 
 section ConvolutionQCoh
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- The cohomology sheaves of `L pr_{12}^* K ⊗^𝐋 L pr_{23}^* K'` are quasi-coherent, by
 [Stacks, Tag 08DW] part (1) and [Stacks, Tag 08DX] part (1). -/
 private lemma isQCohAll_fourierMukaiConvolutionTensor
-    {K : DerivedCategory (pullback f g).Modules} (hK : IsQCohAll K)
-    {K' : DerivedCategory (pullback g h).Modules} (hK' : IsQCohAll K') :
+    {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
+    {K' : DerivedCategory (Limits.pullback g h).Modules} (hK' : IsQCohAll K') :
     IsQCohAll (fourierMukaiConvolutionTensor f g h K K') :=
   isQCohAll_dtenR (isQCohAll_dpull _ hK) (isQCohAll_dpull _ hK')
 
-variable [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
-  [QuasiCompact h] [QuasiSeparated h]
+variable [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+  [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h]
 
 /-- **The convolution kernel has quasi-coherent cohomology sheaves**, so the Fourier-Mukai
 functor it defines carries `D_QCoh(𝒪_X)` into `D_QCoh(𝒪_Z)` by [Stacks, Tag 0FYR]: pull back by
@@ -456,14 +458,14 @@ quasi-compact and quasi-separated morphism `pr_{13}` by [Stacks, Tag 08D5] part 
 @[stacks 0FYS "quasi-coherence of the convolution kernel; the clause making the statement \
   of the lemma meaningful"]
 theorem isQuasicoherent_homology_fourierMukaiConvolution
-    {K : DerivedCategory (pullback f g).Modules}
-    (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (pullback f g).Modules j).obj
+    {K : DerivedCategory (Limits.pullback f g).Modules}
+    (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
       K).IsQuasicoherent)
-    {K' : DerivedCategory (pullback g h).Modules}
-    (hK' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (pullback g h).Modules j).obj
+    {K' : DerivedCategory (Limits.pullback g h).Modules}
+    (hK' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback g h).Modules j).obj
       K').IsQuasicoherent)
     (j : ℤ) :
-    ((DerivedCategory.homologyFunctor (pullback f h).Modules j).obj
+    ((DerivedCategory.homologyFunctor (Limits.pullback f h).Modules j).obj
       (fourierMukaiConvolution f g h K K')).IsQuasicoherent :=
   isQCohAll_dpush _ (isQCohAll_fourierMukaiConvolutionTensor f g h hK hK') j
 
@@ -486,7 +488,7 @@ public def flipWhiskerIso {C D : Type*} [Category C] [Category D]
   dsimp at hn ⊢
   simpa only [CategoryTheory.Functor.map_id, Category.comp_id] using hn
 
-variable {V W : Scheme.{u}}
+variable {V W : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 079U] at a fixed second factor**: the monoidality of derived pullback read as
 an isomorphism of functors in the first factor,
@@ -498,7 +500,7 @@ public def dpullTensorIso (p : V ⟶ W) (A : DerivedCategory W.Modules) :
 
 /-- The derived base change transformation `R f_* ⋙ L g^* ⟶ L g'^* ⋙ R f'_*` of
 [Stacks, Tag 08HY], attached to a commutative square of schemes. -/
-public abbrev dbaseChange {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
+public abbrev dbaseChange {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
     (g : S' ⟶ S) (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom) :
     dpush f ⋙ dpull g ⟶ dpull g' ⋙ dpush f' :=
@@ -530,7 +532,7 @@ end Comparisons
 
 section Monoidal
 
-variable (W : Scheme.{u})
+variable (W : AlgebraicGeometry.Scheme.{u})
 
 /-- The monoidal structure of [Stacks, Tag 0FPB] on `D(𝒪_W)`, whose tensor bifunctor is
 `Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor` on the nose. -/
@@ -564,7 +566,7 @@ end Monoidal
 section Main
 
 /-- The inclusion of the complexes with quasi-coherent cohomology into the derived category. -/
-private abbrev qcohι (W : Scheme.{u}) :
+private abbrev qcohι (W : AlgebraicGeometry.Scheme.{u}) :
     QuasicoherentDerivedCategory W ⥤ DerivedCategory W.Modules :=
   (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent W.ringCatSheaf)).ι
 
@@ -581,8 +583,8 @@ quasi-separated `p`, read in the target complex and transported by the commutati
 For a functor `F` whose values have quasi-coherent cohomology,
 `F ⋙ L p^* ⋙ (- ⊗^𝐋 E) ⋙ R p_* ≅ F ⋙ (- ⊗^𝐋 R p_* E)`. -/
 private def dprojectionRightIso (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u})
-    {C : Type*} [Category C] {V W : Scheme.{u}} (p : V ⟶ W) [QuasiCompact p]
-    [QuasiSeparated p] (F : C ⥤ DerivedCategory W.Modules)
+    {C : Type*} [Category C] {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W) [AlgebraicGeometry.QuasiCompact p]
+    [AlgebraicGeometry.QuasiSeparated p] (F : C ⥤ DerivedCategory W.Modules)
     (hF : ∀ M, IsQCohAll (F.obj M)) {E : DerivedCategory V.Modules} (hE : IsQCohAll E) :
     F ⋙ dpull p ⋙ dtenR V E ⋙ dpush p ≅ F ⋙ dtenR W ((dpush p).obj E) := by
   haveI := isIso_whiskerLeft_of_isIso_app F (dprojectionRight p E) fun M =>
@@ -592,9 +594,9 @@ private def dprojectionRightIso (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{
     Functor.isoWhiskerLeft (F ⋙ dpull p)
       (Functor.isoWhiskerRight (dtenSwapIso V E).symm (dpush p))).symm
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
-  [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
-  [QuasiCompact h] [QuasiSeparated h]
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+  [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+  [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h]
 
 /-- **[Stacks, Tag 0FYS] before restricting to the quasi-coherent subcategories**: the composite
 `Φ_{K'} ∘ Φ_K` and `Φ_{K''}`, read on `D(𝒪_X)` but precomposed with the inclusion of the
@@ -607,15 +609,15 @@ associativity of `⊗^𝐋`; the composition isomorphism `L pr_1^* ≅ L pr_{12}
 composition isomorphism `R pr_{3,*} ≅ R p_{Z,*} R pr_{23,*}`; and the projection formula at
 `pr_{13}`. -/
 private def fourierMukaiCompIsoAux (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u}) [Flat g] (htor : TorIndependent f h)
-    {K : DerivedCategory (pullback f g).Modules} (hK : IsQCohAll K)
-    {K' : DerivedCategory (pullback g h).Modules} (hK' : IsQCohAll K') :
+    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u}) [AlgebraicGeometry.Flat g] (htor : TorIndependent f h)
+    {K : DerivedCategory (Limits.pullback f g).Modules} (hK : IsQCohAll K)
+    {K' : DerivedCategory (Limits.pullback g h).Modules} (hK' : IsQCohAll K') :
     qcohι X ⋙ fourierMukai f g K ⋙ fourierMukai g h K' ≅
       qcohι X ⋙ fourierMukai f h (fourierMukaiConvolution f g h K K') := by
   have hsq := shHom_comp_eq (isPullback_fourierMukaiPr12_pr23 f g h).w
   -- the first factor of the composite, which takes values in quasi-coherent complexes
   have hAq : ∀ M, IsQCohAll ((qcohι X ⋙ dpull (pullback.fst f g) ⋙
-      dtenR (pullback f g) K).obj M) := fun M =>
+      dtenR (Limits.pullback f g) K).obj M) := fun M =>
     isQCohAll_dtenR (isQCohAll_dpull _ M.property) hK
   -- the pulled back kernels and their tensor product
   have hK₁₂ : IsQCohAll ((dpull (fourierMukaiPr12 f g h)).obj K) := isQCohAll_dpull _ hK
@@ -630,7 +632,7 @@ private def fourierMukaiCompIsoAux (h08IB : DerivedBaseChangeIsIsoOnQuasicoheren
     isQCohAll_dtenR (isQCohAll_dpull _ (isQCohAll_dpull _ M.property)) hK₁₂
   -- step 1: derived base change along the cartesian square, [Stacks, Tag 08IB]
   haveI := isIso_whiskerLeft_of_isIso_app (qcohι X ⋙ dpull (pullback.fst f g) ⋙
-      dtenR (pullback f g) K)
+      dtenR (Limits.pullback f g) K)
       (dbaseChange (fourierMukaiPr12 f g h) (fourierMukaiPr23 f g h) (pullback.snd f g)
         (pullback.fst g h) hsq) fun M =>
     h08IB (fourierMukaiPr12 f g h) (fourierMukaiPr23 f g h) (pullback.snd f g)
@@ -650,23 +652,23 @@ private def fourierMukaiCompIsoAux (h08IB : DerivedBaseChangeIsIsoOnQuasicoheren
     (fourierMukaiPr23_snd f g h).trans (fourierMukaiPr13_snd f g h).symm
   calc qcohι X ⋙ fourierMukai f g K ⋙ fourierMukai g h K'
       -- step 1
-      ≅ (qcohι X ⋙ dpull (pullback.fst f g) ⋙ dtenR (pullback f g) K) ⋙
+      ≅ (qcohι X ⋙ dpull (pullback.fst f g) ⋙ dtenR (Limits.pullback f g) K) ⋙
           (dpull (fourierMukaiPr12 f g h) ⋙ dpush (fourierMukaiPr23 f g h)) ⋙
-          dtenR (pullback g h) K' ⋙ dpush (pullback.snd g h) :=
+          dtenR (Limits.pullback g h) K' ⋙ dpush (pullback.snd g h) :=
         Functor.isoWhiskerRight (asIso (Functor.whiskerLeft
-          (qcohι X ⋙ dpull (pullback.fst f g) ⋙ dtenR (pullback f g) K)
+          (qcohι X ⋙ dpull (pullback.fst f g) ⋙ dtenR (Limits.pullback f g) K)
           (dbaseChange (fourierMukaiPr12 f g h) (fourierMukaiPr23 f g h) (pullback.snd f g)
             (pullback.fst g h) hsq)))
-          (dtenR (pullback g h) K' ⋙ dpush (pullback.snd g h))
+          (dtenR (Limits.pullback g h) K' ⋙ dpush (pullback.snd g h))
       -- step 2: monoidality of derived pullback
     _ ≅ (qcohι X ⋙ dpull (pullback.fst f g) ⋙ dpull (fourierMukaiPr12 f g h) ⋙
           dtenR (fourierMukaiTripleProduct f g h)
             ((dpull (fourierMukaiPr12 f g h)).obj K)) ⋙
-          dpush (fourierMukaiPr23 f g h) ⋙ dtenR (pullback g h) K' ⋙
+          dpush (fourierMukaiPr23 f g h) ⋙ dtenR (Limits.pullback g h) K' ⋙
           dpush (pullback.snd g h) :=
         Functor.isoWhiskerLeft (qcohι X ⋙ dpull (pullback.fst f g))
           (Functor.isoWhiskerRight (dpullTensorIso (fourierMukaiPr12 f g h) K)
-            (dpush (fourierMukaiPr23 f g h) ⋙ dtenR (pullback g h) K' ⋙
+            (dpush (fourierMukaiPr23 f g h) ⋙ dtenR (Limits.pullback g h) K' ⋙
               dpush (pullback.snd g h)))
       -- step 3: the projection formula at `pr₂₃`
     _ ≅ (qcohι X ⋙ dpull (pullback.fst f g) ⋙ dpull (fourierMukaiPr12 f g h) ⋙
@@ -739,12 +741,12 @@ comparison in the chain that builds it.  The registration of [Stacks, Tag 0FYS] 
 the two tags. -/
 @[no_expose]
 def quasiCoherentFourierMukaiComp (h08IB : DerivedBaseChangeIsIsoOnQuasicoherent.{u})
-    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u}) [Flat g] (htor : TorIndependent f h)
-    {K : DerivedCategory (pullback f g).Modules}
-    (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (pullback f g).Modules j).obj
+    (h08EU : ProjectionFormulaIsIsoOnQuasicoherent.{u}) [AlgebraicGeometry.Flat g] (htor : TorIndependent f h)
+    {K : DerivedCategory (Limits.pullback f g).Modules}
+    (hK : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
       K).IsQuasicoherent)
-    {K' : DerivedCategory (pullback g h).Modules}
-    (hK' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (pullback g h).Modules j).obj
+    {K' : DerivedCategory (Limits.pullback g h).Modules}
+    (hK' : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback g h).Modules j).obj
       K').IsQuasicoherent) :
     quasiCoherentFourierMukai f g K hK ⋙ quasiCoherentFourierMukai g h K' hK' ≅
       quasiCoherentFourierMukai f h (fourierMukaiConvolution f g h K K')
@@ -760,3 +762,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

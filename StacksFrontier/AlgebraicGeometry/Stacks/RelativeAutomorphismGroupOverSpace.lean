@@ -55,12 +55,14 @@ category of elements of `Z` whose underlying presheaf of sets is an algebraic sp
 * [Stacks Project, Tag 06PP](https://stacks.math.columbia.edu/tag/06PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -68,7 +70,7 @@ attribute [local implicit_reducible] CategoryTheory.BasedCategory.ofFunctor
   CategoryTheory.RelativeInertia.basedCategory CategoryTheory.RelativeInertia.basedProjection
   CategoryTheory.RelativeInertia.π
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 variable (f : 𝒳 ⟶ 𝒴) (x : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳)
@@ -165,7 +167,7 @@ lemma map_restrict_eq_id
       (f.hom.hom.toFunctor.map
         (VertHom.restrict 𝒳.val.isFiberedInGroupoids x.hom.hom.w x.hom.hom.w h φ.val).val) := by
     have := (VertHom.restrict 𝒳.val.isFiberedInGroupoids x.hom.hom.w x.hom.hom.w h φ.val).property
-    exact Functor.isHomLift_map_of_comp_eq f.hom.hom.w _ _
+    exact CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.hom.w _ _
   have hvert' : 𝒴.val.val.p.IsHomLift
       (𝟙 ((algebraicSpaceStack.{u, w} B S hS Z hZ).val.val.p.obj a'))
       (𝟙 ((x.hom.hom.toFunctor ⋙ f.hom.hom.toFunctor).obj a')) := by
@@ -349,3 +351,4 @@ theorem relativeAutomorphismPresheafGrpObj_inv
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

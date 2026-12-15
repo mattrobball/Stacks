@@ -50,9 +50,10 @@ the coordinate of `α`.
 * [Stacks Project, Tag 02XV](https://stacks.math.columbia.edu/tag/02XV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite PresheafOfCategories
+open _root_.CategoryTheory Opposite _root_.Stacks.CategoryTheory.PresheafOfCategories
 
 namespace CategoryTheory
 
@@ -71,10 +72,10 @@ on `C`*: a bijection of the vertical automorphisms of every object `x` with the 
 the restriction of the coordinate of the one at the target along the image of that morphism. -/
 structure Functor.VerticalAutCoordinates (p : D ⥤ C) (P : Cᵒᵖ ⥤ Type v₁) where
   /-- The coordinates of the vertical automorphisms of an object. -/
-  equiv (x : D) : p.VerticalAut x ≃ P.obj (op (p.obj x))
+  equiv (x : D) : (VerticalAut p x) ≃ P.obj (op (p.obj x))
   /-- A morphism of `D` commutes with two vertical automorphisms exactly when the coordinate of
   the one at its target restricts to the coordinate of the one at its source. -/
-  comm {x y : D} (f : x ⟶ y) (a : p.VerticalAut x) (b : p.VerticalAut y) :
+  comm {x y : D} (f : x ⟶ y) (a : (VerticalAut p x)) (b : (VerticalAut p y)) :
     f ≫ b.val.asIso.hom = a.val.asIso.hom ≫ f ↔ P.map (p.map f).op (equiv y b) = equiv x a
 
 namespace PresheafOfCategories
@@ -125,7 +126,7 @@ variable {p : D ⥤ C} {P : Cᵒᵖ ⥤ Type v₁}
 
 /-- The object of the product `El P ×_C D` attached to an object `(x, α)` of the inertia: the
 pair of `x` and the coordinate of `α`. -/
-def inertiaProductObj (c : p.VerticalAutCoordinates P) (X : RelativeInertia p) :
+def inertiaProductObj (c : (Functor.VerticalAutCoordinates p P)) (X : RelativeInertia p) :
     inertiaPresheafProduct p P where
   base := p.obj X.obj
   x := ⟨p.obj X.obj, Discrete.mk (c.equiv X.obj ⟨X.auto, X.cond⟩)⟩
@@ -137,7 +138,7 @@ def inertiaProductObj (c : p.VerticalAutCoordinates P) (X : RelativeInertia p) :
 
 /-- The morphism of the product `El P ×_C D` attached to a morphism of the inertia: the morphism
 itself on the `D`-factor, and the equation of coordinates on the `El P`-factor. -/
-def inertiaProductMap (c : p.VerticalAutCoordinates P) {X Y : RelativeInertia p} (u : X ⟶ Y) :
+def inertiaProductMap (c : (Functor.VerticalAutCoordinates p P)) {X Y : RelativeInertia p} (u : X ⟶ Y) :
     inertiaProductObj c X ⟶ inertiaProductObj c Y where
   hbase := p.map u.hom
   a := elementsHomOfEq (p.map u.hom)
@@ -149,7 +150,7 @@ def inertiaProductMap (c : p.VerticalAutCoordinates P) {X Y : RelativeInertia p}
 
 /-- **The comparison functor from the inertia of `p` to the product `El P ×_C D`.**  It sends
 `(x, α)` to the pair of `x` and the coordinate of `α`, and is the identity on the `D`-factor. -/
-def inertiaToPresheafProduct (c : p.VerticalAutCoordinates P) :
+def inertiaToPresheafProduct (c : (Functor.VerticalAutCoordinates p P)) :
     RelativeInertia p ⥤ inertiaPresheafProduct p P where
   obj X := inertiaProductObj c X
   map u := inertiaProductMap c u
@@ -164,24 +165,24 @@ def inertiaToPresheafProduct (c : p.VerticalAutCoordinates P) :
 
 /-- The comparison functor sends an object of the inertia to
 `CategoryTheory.inertiaProductObj`. -/
-@[simp] theorem inertiaToPresheafProduct_obj (c : p.VerticalAutCoordinates P)
+@[simp] theorem inertiaToPresheafProduct_obj (c : (Functor.VerticalAutCoordinates p P))
     (X : RelativeInertia p) : (inertiaToPresheafProduct c).obj X = inertiaProductObj c X := rfl
 
 /-- The comparison isomorphism of `CategoryTheory.inertiaProductObj` is the identity. -/
-@[simp] theorem inertiaProductObj_iso (c : p.VerticalAutCoordinates P) (X : RelativeInertia p) :
+@[simp] theorem inertiaProductObj_iso (c : (Functor.VerticalAutCoordinates p P)) (X : RelativeInertia p) :
     (inertiaProductObj c X).iso = Iso.refl _ := rfl
 
 /-- The comparison functor is strictly over the base `C`. -/
-theorem inertiaToPresheafProduct_comp_struct (c : p.VerticalAutCoordinates P) :
+theorem inertiaToPresheafProduct_comp_struct (c : (Functor.VerticalAutCoordinates p P)) :
     inertiaToPresheafProduct c ⋙ inertiaPresheafProductStruct p P =
       relativeInertiaStruct p p := rfl
 
 /-- The comparison functor is strictly over `D`: it leaves the `D`-component untouched. -/
-theorem inertiaToPresheafProduct_comp_snd (c : p.VerticalAutCoordinates P) :
+theorem inertiaToPresheafProduct_comp_snd (c : (Functor.VerticalAutCoordinates p P)) :
     inertiaToPresheafProduct c ⋙ inertiaPresheafProductSnd p P = RelativeInertia.π p := rfl
 
 /-- **The comparison functor is fully faithful.** -/
-def inertiaToPresheafProduct_fullyFaithful (c : p.VerticalAutCoordinates P) :
+def inertiaToPresheafProduct_fullyFaithful (c : (Functor.VerticalAutCoordinates p P)) :
     (inertiaToPresheafProduct c).FullyFaithful where
   preimage {X Y} u :=
     { hom := u.b
@@ -228,7 +229,7 @@ private theorem liftAuxHom {X Y Z : C} (h₁ : X = Z) (h₂ : Y = Z) (g : X ⟶ 
 
 /-- **Every object of the product is vertically isomorphic to one in the image of the comparison
 functor.** -/
-theorem hasVerticalPreimages_inertiaToPresheafProduct (c : p.VerticalAutCoordinates P) :
+theorem hasVerticalPreimages_inertiaToPresheafProduct (c : (Functor.VerticalAutCoordinates p P)) :
     Functor.HasVerticalPreimages (relativeInertiaStruct p p) (inertiaPresheafProductStruct p P)
       (inertiaToPresheafProduct c) := by
   intro Q
@@ -239,7 +240,7 @@ theorem hasVerticalPreimages_inertiaToPresheafProduct (c : p.VerticalAutCoordina
     Iso.ext (hvert.trans (eqToHom_trans _ _))
   have hvertinv : Q.iso.inv = eqToHom Q.hy ≫ eqToHom Q.hx.symm := by
     rw [hQiso, eqToIso.inv, eqToHom_trans]
-  obtain ⟨⟨α, hα⟩, hcoord⟩ : ∃ v : p.VerticalAut Q.y,
+  obtain ⟨⟨α, hα⟩, hcoord⟩ : ∃ v : (Functor.VerticalAut p Q.y),
       c.equiv Q.y v = P.map Q.iso.inv.op Q.x.fiber.as :=
     ⟨_, (c.equiv Q.y).apply_symm_apply _⟩
   have hfib : Q.x.fiber.as = P.map Q.iso.hom.op (c.equiv Q.y ⟨α, hα⟩) :=
@@ -294,7 +295,7 @@ def equivalenceOverOfIsEquivalenceOver {E : Type u₃} [Category.{v₃} E] {q : 
 /-- **The inertia of a category over `C` whose vertical automorphisms are coordinatised by a
 presheaf of sets `P` is the product `El P ×_C D`**, as categories over `C`: the comparison functor
 sending `(x, α)` to the pair of `x` and the coordinate of `α` is an equivalence over `C`. -/
-def inertiaEquivalenceOverPresheafProduct (c : p.VerticalAutCoordinates P) :
+def inertiaEquivalenceOverPresheafProduct (c : (Functor.VerticalAutCoordinates p P)) :
     StacksRepresentableCFG.EquivalenceOver (relativeInertiaStruct p p)
       (inertiaPresheafProductStruct p P) :=
   letI hff := inertiaToPresheafProduct_fullyFaithful c
@@ -308,3 +309,4 @@ def inertiaEquivalenceOverPresheafProduct (c : p.VerticalAutCoordinates P) :
 end CategoryTheory
 
 end
+end Stacks

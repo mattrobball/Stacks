@@ -63,7 +63,7 @@ open on which `σ` restricts to itself on the nose, with the unit `ℓ³ m / (�
 
 open CategoryTheory MvPolynomial AlgebraicGeometry HomogeneousLocalization
 open scoped HomogeneousIdeal
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (homogeneousIdealSheaf
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (homogeneousIdealSheaf
   mem_supportSet_homogeneousIdealSheaf_iff)
 open Stacks.Examples.HironakaConicIntersection Stacks.Examples.HironakaConicIdealSheaf
   Stacks.Examples.HironakaConicChart
@@ -141,14 +141,14 @@ theorem involutionHom_apply (p : MvPolynomial (Fin 4) k) :
 
 /-- `involutionHom` on a variable. -/
 @[simp]
-theorem involutionHom_X (i : Fin 4) : involutionHom k (X i) = X (swapIndex i) :=
+theorem involutionHom_X (i : Fin 4) : involutionHom k (_root_.MvPolynomial.X i) = _root_.MvPolynomial.X (swapIndex i) :=
   rename_X _ _
 
 /-- `involutionHom` is an involution. -/
 theorem involutionHom_involutionHom (p : MvPolynomial (Fin 4) k) :
     involutionHom k (involutionHom k p) = p := by
   rw [involutionHom_apply, involutionHom_apply, rename_rename,
-    show swapIndex ∘ swapIndex = id from funext swapIndex_swapIndex, rename_id_apply]
+    show swapIndex ∘ swapIndex = id from _root_.funext swapIndex_swapIndex, rename_id_apply]
 
 /-- `involutionHom ∘ involutionHom` is the identity graded ring map. -/
 theorem involutionHom_comp_involutionHom :
@@ -180,11 +180,11 @@ instance : IsIso (involution k) :=
 
 /-- The involution on the standard chart `D₊(X i)`. -/
 theorem awayι_comp_involution (i : Fin 4) :
-    Proj.awayι _ (X i) (X_mem_one k i) one_pos ≫ involution k =
+    Proj.awayι _ (_root_.MvPolynomial.X i) (X_mem_one k i) one_pos ≫ involution k =
       Spec.map (CommRingCat.ofHom (awayMapOfEq (involutionHom k)
         (by rw [involutionHom_X, swapIndex_swapIndex] :
-          involutionHom k (X (swapIndex i)) = X i))) ≫
-        Proj.awayι _ (X (swapIndex i)) (X_mem_one k _) one_pos :=
+          involutionHom k (_root_.MvPolynomial.X (swapIndex i)) = _root_.MvPolynomial.X i))) ≫
+        Proj.awayι _ (_root_.MvPolynomial.X (swapIndex i)) (X_mem_one k _) one_pos :=
   awayι_comp_map_of_eq _ _ _ _ _ _
 
 /-- On the charts, the involution is `(a, b, c) ↦ (a, b, c)` read from `D₊(X₀)` to `D₊(X₁)`. -/
@@ -203,12 +203,12 @@ theorem ofChartP_setOneHom_involutionHom (p : MvPolynomial (Fin 4) k) :
 /-- **The involution carries the chart at `P` to the chart at `Q`.** -/
 theorem chartP_comp_involution : chartP k ≫ involution k = chartQ k := by
   rw [chartP, chartQ, Category.assoc, involution,
-    awayι_comp_map_of_eq (involutionHom k) _ (s := X 1) (t := X 0)
+    awayι_comp_map_of_eq (involutionHom k) _ (s := _root_.MvPolynomial.X 1) (t := _root_.MvPolynomial.X 0)
       (by rw [involutionHom_X]; rfl) (X_mem_one k 1) (X_mem_one k 0) one_pos,
     ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  refine congrArg (fun φ : Away (homogeneousSubmodule (Fin 4) k) (X 1) →+* ModelRing k =>
+  refine congrArg (fun φ : Away (homogeneousSubmodule (Fin 4) k) (_root_.MvPolynomial.X 1) →+* ModelRing k =>
     Spec.map (CommRingCat.ofHom φ) ≫
-      Proj.awayι (homogeneousSubmodule (Fin 4) k) (X 1) (X_mem_one k 1) one_pos) ?_
+      Proj.awayι (homogeneousSubmodule (Fin 4) k) (_root_.MvPolynomial.X 1) (X_mem_one k 1) one_pos) ?_
   refine RingHom.ext fun x => ?_
   obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective _ (X_mem_one k 1) x
   simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
@@ -237,7 +237,7 @@ theorem idealSheafData_ext_of_comap {Z : Scheme.{u}} {I J : Z.IdealSheafData} {�
 
 /-- The standard charts `D₊(X i)` cover `ℙ³`. -/
 theorem iSup_opensRange_awayι :
-    ⨆ i : Fin 4, (Proj.awayι (homogeneousSubmodule (Fin 4) k) (X i) (X_mem_one k i)
+    ⨆ i : Fin 4, (Proj.awayι (homogeneousSubmodule (Fin 4) k) (_root_.MvPolynomial.X i) (X_mem_one k i)
       one_pos).opensRange = ⊤ := by
   simp_rw [Proj.opensRange_awayι]
   exact Stacks.ProjectiveSpace.iSup_basicOpen_X_eq_top k (Fin 4)
@@ -266,8 +266,8 @@ theorem comap_homogeneousIdealSheaf_involution
   rw [← Scheme.IdealSheafData.comap_comp, awayι_comp_involution,
     comap_chart_homogeneousIdealSheaf _ 𝔞 (X_mem_one k _) one_pos v generatorDegrees hv h𝔞,
     comap_awayι_homogeneousIdealSheaf _ 𝔟 (X_mem_one k i) one_pos w generatorDegrees hw h𝔟]
-  refine congrArg (fun F : Fin 2 → Away (homogeneousSubmodule (Fin 4) k) (X i) =>
-    specIdeal (Ideal.span (Set.range F))) (funext fun j => ?_)
+  refine congrArg (fun F : Fin 2 → Away (homogeneousSubmodule (Fin 4) k) (_root_.MvPolynomial.X i) =>
+    specIdeal (Ideal.span (Set.range F))) (_root_.funext fun j => ?_)
   rw [awayMapOfEq_mk _ _ _ (X_mem_one k i)]
   exact away_mk_congr k _ _ (hvw j) _ _
 
@@ -357,10 +357,10 @@ theorem involution_preimage_opensAwayPQ : involution k ⁻¹ᵁ opensAwayPQ k = 
 /-! ### The free locus -/
 
 /-- The linear forms `x - y` and `z - w`, which the involution negates. -/
-def freeNum : Fin 2 → MvPolynomial (Fin 4) k := ![X 0 - X 1, X 2 - X 3]
+def freeNum : Fin 2 → MvPolynomial (Fin 4) k := ![_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2 - _root_.MvPolynomial.X 3]
 
 /-- The linear forms `x + y` and `z + w`, which the involution fixes. -/
-def freeDen : Fin 2 → MvPolynomial (Fin 4) k := ![X 0 + X 1, X 2 + X 3]
+def freeDen : Fin 2 → MvPolynomial (Fin 4) k := ![_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2 + _root_.MvPolynomial.X 3]
 
 /-- The involution negates `x - y` and `z - w`. -/
 theorem involutionHom_freeNum (i : Fin 2) : involutionHom k (freeNum k i) = -freeNum k i := by
@@ -405,18 +405,18 @@ theorem involution_preimage_freeLocus : involution k ⁻¹ᵁ freeLocus k = free
 
 /-- A variable lies in the ideal of every other coordinate point. -/
 private theorem X_mem_coordinateIdeal {i j : Fin 4} (h : i ≠ j) :
-    (X i : MvPolynomial (Fin 4) k) ∈ coordinateIdeal k j :=
+    (_root_.MvPolynomial.X i : MvPolynomial (Fin 4) k) ∈ coordinateIdeal k j :=
   Ideal.subset_span ⟨i, h, rfl⟩
 
 /-- A variable does not lie in the ideal of its own coordinate point. -/
 private theorem X_not_mem_coordinateIdeal (j : Fin 4) :
-    (X j : MvPolynomial (Fin 4) k) ∉ coordinateIdeal k j :=
-  fun h => (X_mem_span_X_image_iff.mp h) rfl
+    (_root_.MvPolynomial.X j : MvPolynomial (Fin 4) k) ∉ coordinateIdeal k j :=
+  fun h => (Stacks.MvPolynomial.X_mem_span_X_image_iff.mp h) rfl
 
 /-- **`P` lies in the free locus.** -/
 theorem pointP_mem_freeLocus : pointP k ∈ freeLocus k := by
   refine (mem_freeLocus_iff k _).mpr ⟨0, 0, fun hmem => ?_⟩
-  change (X 0 - X 1) * (X 0 + X 1) ∈ coordinateIdeal k 0 at hmem
+  change (_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1) * (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1) ∈ coordinateIdeal k 0 at hmem
   have h1 := X_mem_coordinateIdeal k (by decide : (1 : Fin 4) ≠ 0)
   rcases (pointP k).isPrime.mem_or_mem hmem with h | h
   · have h' := add_mem h h1
@@ -429,7 +429,7 @@ theorem pointP_mem_freeLocus : pointP k ∈ freeLocus k := by
 /-- **`Q` lies in the free locus.** -/
 theorem pointQ_mem_freeLocus : pointQ k ∈ freeLocus k := by
   refine (mem_freeLocus_iff k _).mpr ⟨0, 0, fun hmem => ?_⟩
-  change (X 0 - X 1) * (X 0 + X 1) ∈ coordinateIdeal k 1 at hmem
+  change (_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1) * (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1) ∈ coordinateIdeal k 1 at hmem
   have h0 := X_mem_coordinateIdeal k (by decide : (0 : Fin 4) ≠ 1)
   rcases (pointQ k).isPrime.mem_or_mem hmem with h | h
   · have h' := sub_mem h0 h
@@ -582,7 +582,7 @@ theorem isEmpty_of_comp_freeInvolution_eq (h2 : (2 : k) ≠ 0) {T : Scheme.{u}}
 
 /-- No point of `ℙ³` contains all four coordinates. -/
 theorem not_forall_X_mem (x : projectiveThreeSpace k) :
-    ¬ ∀ i : Fin 4, (X i : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+    ¬ ∀ i : Fin 4, (_root_.MvPolynomial.X i : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
   intro h
   obtain ⟨i, hi⟩ := Stacks.ProjectiveSpace.exists_mem_basicOpen_X x
   exact (Proj.mem_basicOpen _ _ _).mp hi (h i)
@@ -590,8 +590,8 @@ theorem not_forall_X_mem (x : projectiveThreeSpace k) :
 /-- A point of `C` contains `xy - z²` and `w`. -/
 theorem mem_of_mem_supportSet_idealSheafC {x : projectiveThreeSpace k}
     (hx : x ∈ (idealSheafC k).supportSet) :
-    (X 0 * X 1 - X 2 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal ∧
-      (X 3 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+    (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 2 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal ∧
+      (_root_.MvPolynomial.X 3 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
   rw [idealSheafC, mem_supportSet_homogeneousIdealSheaf_iff] at hx
   change conicIdealC k ≤ _ at hx
   rw [conicIdealC_eq_span_range, Ideal.span_le, Set.range_subset_iff] at hx
@@ -600,8 +600,8 @@ theorem mem_of_mem_supportSet_idealSheafC {x : projectiveThreeSpace k}
 /-- A point of `D` contains `xy - w²` and `z`. -/
 theorem mem_of_mem_supportSet_idealSheafD {x : projectiveThreeSpace k}
     (hx : x ∈ (idealSheafD k).supportSet) :
-    (X 0 * X 1 - X 3 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal ∧
-      (X 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+    (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 3 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal ∧
+      (_root_.MvPolynomial.X 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
   rw [idealSheafD, mem_supportSet_homogeneousIdealSheaf_iff] at hx
   change conicIdealD k ≤ _ at hx
   rw [conicIdealD_eq_span_range, Ideal.span_le, Set.range_subset_iff] at hx
@@ -610,15 +610,15 @@ theorem mem_of_mem_supportSet_idealSheafD {x : projectiveThreeSpace k}
 /-- A point containing `xy - u²` and `v`, where `{u, v} = {z, w}`, lies in `D₊(x) ∪ D₊(y)`. -/
 private theorem mem_basicOpen_X_zero_or_X_one_of_mem (x : projectiveThreeSpace k) {u v : Fin 4}
     (huv : ∀ i : Fin 4, i = 0 ∨ i = 1 ∨ i = u ∨ i = v)
-    (hu : (X 0 * X 1 - X u ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal)
-    (hv : (X v : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal) :
-    x ∈ Proj.basicOpen (homogeneousSubmodule (Fin 4) k) (X 0) ∨
-      x ∈ Proj.basicOpen (homogeneousSubmodule (Fin 4) k) (X 1) := by
+    (hu : (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X u ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal)
+    (hv : (_root_.MvPolynomial.X v : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal) :
+    x ∈ Proj.basicOpen (homogeneousSubmodule (Fin 4) k) (_root_.MvPolynomial.X 0) ∨
+      x ∈ Proj.basicOpen (homogeneousSubmodule (Fin 4) k) (_root_.MvPolynomial.X 1) := by
   rw [Proj.mem_basicOpen, Proj.mem_basicOpen, ← not_and_or]
   rintro ⟨h0, h1⟩
-  have hu' : (X u : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+  have hu' : (_root_.MvPolynomial.X u : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
     refine x.isPrime.mem_of_pow_mem 2 ?_
-    have := sub_mem (Ideal.mul_mem_right (X 1) x.asHomogeneousIdeal.toIdeal h0) hu
+    have := sub_mem (Ideal.mul_mem_right (_root_.MvPolynomial.X 1) x.asHomogeneousIdeal.toIdeal h0) hu
     rwa [sub_sub_cancel] at this
   refine not_forall_X_mem k x fun i => ?_
   rcases huv i with rfl | rfl | rfl | rfl
@@ -640,29 +640,29 @@ theorem supportSet_idealSheafC_union_supportSet_idealSheafD_subset :
 private theorem mem_freeLocus_of_mem (x : projectiveThreeSpace k) {u v : Fin 4}
     (huv : ∀ i : Fin 4, i = 0 ∨ i = 1 ∨ i = u ∨ i = v)
     (hzw : ∃ ε : MvPolynomial (Fin 4) k,
-      X u ^ 2 = ε * ((X 2 - X 3) * (X 2 + X 3)) + X v * X v)
-    (hu : (X 0 * X 1 - X u ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal)
-    (hv : (X v : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal) : x ∈ freeLocus k := by
+      _root_.MvPolynomial.X u ^ 2 = ε * ((_root_.MvPolynomial.X 2 - _root_.MvPolynomial.X 3) * (_root_.MvPolynomial.X 2 + _root_.MvPolynomial.X 3)) + _root_.MvPolynomial.X v * _root_.MvPolynomial.X v)
+    (hu : (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X u ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal)
+    (hv : (_root_.MvPolynomial.X v : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal) : x ∈ freeLocus k := by
   rw [mem_freeLocus_iff]
   by_contra hcon
   simp only [not_exists, not_not] at hcon
-  have hu' : (X u : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+  have hu' : (_root_.MvPolynomial.X u : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
     refine x.isPrime.mem_of_pow_mem 2 ?_
-    have h11 : ((X 2 - X 3) * (X 2 + X 3) : MvPolynomial (Fin 4) k) ∈
+    have h11 : ((_root_.MvPolynomial.X 2 - _root_.MvPolynomial.X 3) * (_root_.MvPolynomial.X 2 + _root_.MvPolynomial.X 3) : MvPolynomial (Fin 4) k) ∈
         x.asHomogeneousIdeal.toIdeal := hcon 1 1
     obtain ⟨ε, hε⟩ := hzw
     rw [hε]
-    exact add_mem (Ideal.mul_mem_left _ ε h11) (Ideal.mul_mem_left _ (X v) hv)
-  have hxy : (X 0 * X 1 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
-    have h := add_mem hu (Ideal.mul_mem_left _ (X u) hu')
+    exact add_mem (Ideal.mul_mem_left _ ε h11) (Ideal.mul_mem_left _ (_root_.MvPolynomial.X v) hv)
+  have hxy : (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+    have h := add_mem hu (Ideal.mul_mem_left _ (_root_.MvPolynomial.X u) hu')
     rwa [← sq, sub_add_cancel] at h
-  have h00 : ((X 0 - X 1) * (X 0 + X 1) : MvPolynomial (Fin 4) k) ∈
+  have h00 : ((_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1) * (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1) : MvPolynomial (Fin 4) k) ∈
       x.asHomogeneousIdeal.toIdeal := hcon 0 0
-  have hsq : (X 0 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal ∧
-      (X 1 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
-    have e0 : (X 0 ^ 2 : MvPolynomial (Fin 4) k) = (X 0 - X 1) * (X 0 + X 1) + X 1 * X 1 := by
+  have hsq : (_root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal ∧
+      (_root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 4) k) ∈ x.asHomogeneousIdeal.toIdeal := by
+    have e0 : (_root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 4) k) = (_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1) * (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1) + _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 1 := by
       ring
-    have e1 : (X 1 ^ 2 : MvPolynomial (Fin 4) k) = X 0 * X 0 - (X 0 - X 1) * (X 0 + X 1) := by
+    have e1 : (_root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 4) k) = _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 0 - (_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1) * (_root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1) := by
       ring
     rcases x.isPrime.mem_or_mem hxy with h | h
     · refine ⟨?_, ?_⟩

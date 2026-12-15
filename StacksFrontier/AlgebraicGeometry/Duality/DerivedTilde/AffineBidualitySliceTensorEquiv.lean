@@ -46,12 +46,12 @@ theorem derivedSheafHomTensorEquiv_apply (Z K M : DerivedCategory (StructureShea
       ((derivedTensor Rc).map a).app K ≫ derivedSheafHomCounit Rc K M := by
   have hnat : ∀ (b : Z ⟶ ((derivedSheafHom Rc).obj (op K)).obj M)
       (g : ((derivedSheafHom Rc).obj (op K)).obj M ⟶ ((derivedSheafHom Rc).obj (op K)).obj M),
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M (b ≫ g) =
-        ((derivedTensor Rc).map b).app K ≫ RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M (b ≫ g) =
+        ((derivedTensor Rc).map b).app K ≫ AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
           (((derivedSheafHom Rc).obj (op K)).obj M) K M g :=
-    fun b g => RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) b g
+    fun b g => AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) b g
   have hcounit : derivedSheafHomCounit Rc K M =
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
         (((derivedSheafHom Rc).obj (op K)).obj M) K M
         (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M)) := rfl
   rw [hcounit]
@@ -59,7 +59,7 @@ theorem derivedSheafHomTensorEquiv_apply (Z K M : DerivedCategory (StructureShea
   symm
   exact h0.symm.trans
     (congrArg (fun v : Z ⟶ ((derivedSheafHom Rc).obj (op K)).obj M =>
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M v) (Category.comp_id a))
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M v) (Category.comp_id a))
 
 end RingedSpace
 

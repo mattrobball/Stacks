@@ -27,13 +27,15 @@ adjoint, right exact. It therefore carries a short exact sequence of abelian she
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] SmallEtale.hasSheafify_addCommGrp
 
@@ -99,3 +101,4 @@ public theorem shortExact_map_smallEtaleSheafPullback_addCommGrp
 end AlgebraicGeometry
 
 end
+end Stacks

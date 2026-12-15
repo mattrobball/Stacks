@@ -59,6 +59,7 @@ free module.  This module carries the equivalence out in that generality.
 * [Stacks Project, Proposition 60.17.4, Tag 07JH](https://stacks.math.columbia.edu/tag/07JH)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -68,9 +69,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -121,7 +122,7 @@ theorem sub_sum_mem_of_isCoordinateExpansion
     (hco : IsCoordinateExpansion p D Omega dx nabla theta) (m : M) (n : ℕ) (t : Finset ι)
     (ht : ∀ i ∉ t, theta i m ∈ pPowSmul p D M n) :
     nabla m - ∑ i ∈ t, toCompletedTensor p D Omega M (theta i m ⊗ₜ[D] dx i) ∈
-      ((pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (CompletedTensor p D Omega M)) := by
+      ((DividedPowers.pAdicIdeal (A := D) p) ^ n • ⊤ : Submodule D (CompletedTensor p D Omega M)) := by
   have h := isLevelExpansionAt_of_support_subset p D Omega M hco m n t fun i hi ↦ by
     by_contra hit
     exact hi (ht i hit)
@@ -185,7 +186,7 @@ structure CompletedCoordinateDualData (p : ℕ) (D : DividedPowerRing.{u}) where
   /-- **Topological freeness**: every one-form is, modulo `p^n`, the finite sum of its
   coordinates against the `d x_i`, the other coordinates lying in `p^n D`. -/
   approx : ∀ (ω : Om 1) (n : ℕ), ∃ T : Finset ι,
-    (∀ i ∉ T, coordFun i ω ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ i ∉ T, coordFun i ω ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       ω - ∑ i ∈ T, coordFun i ω • diff (coord i) ∈ pPowSmul p (D : Type u) (Om 1) n
   /-- The functionals `φ_{ac}` on the two-forms. -/
   twoFormFun : ι → ι → (Om (1 + 1) →ₗ[(D : Type u)] (D : Type u))
@@ -222,16 +223,16 @@ variable {M : Type u} [AddCommGroup M] [Module (D : Type u) M]
 complete `M`: the completion of `m ⊗ ω ↦ c_j(ω) m`. -/
 def contraction (hM : IsPAdicallyComplete p D M) (j : C.ι) :
     CompletedTensor p (D : Type u) C.forms M →ₗ[(D : Type u)] M :=
-  letI : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) M := hM
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := (D : Type u)) p) M).symm.toLinearMap ∘ₗ
-    (AdicCompletion.map (pAdicIdeal (A := (D : Type u)) p)
+  letI : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) M := hM
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := (D : Type u)) p) M).symm.toLinearMap ∘ₗ
+    (AdicCompletion.map (DividedPowers.pAdicIdeal (A := (D : Type u)) p)
       (dualTensorCoordinate M (C.coordFun j))).restrictScalars (D : Type u)
 
 /-- The contraction on the image of the uncompleted tensor product. -/
 theorem contraction_of (hM : IsPAdicallyComplete p D M) (j : C.ι) (t : M ⊗[(D : Type u)] C.forms) :
     C.contraction hM j (toCompletedTensor p (D : Type u) C.forms M t) =
       dualTensorCoordinate M (C.coordFun j) t := by
-  let : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) M := hM
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) M := hM
   simp only [contraction, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.coe_restrictScalars, toCompletedTensor, AdicCompletion.map_of]
   exact AdicCompletion.ofLinearEquiv_symm_of _ _
@@ -241,7 +242,7 @@ containing a suitable finite set of coordinates. -/
 theorem exists_tensor_approx (t : M ⊗[(D : Type u)] C.forms) (n : ℕ) :
     ∃ T : Finset C.ι, ∀ S : Finset C.ι, T ⊆ S →
       t - ∑ i ∈ S, (dualTensorCoordinate M (C.coordFun i) t) ⊗ₜ[(D : Type u)] C.dx i ∈
-        ((pAdicIdeal (A := (D : Type u)) p) ^ n • ⊤ :
+        ((DividedPowers.pAdicIdeal (A := (D : Type u)) p) ^ n • ⊤ :
           Submodule (D : Type u) (M ⊗[(D : Type u)] C.forms)) := by
   classical
   induction t using TensorProduct.inductionOn with
@@ -304,7 +305,7 @@ theorem hasSum_contraction (hM : IsPAdicallyComplete p D M)
     abel
   have hmem : ∑ i ∈ S, toCompletedTensor p (D : Type u) C.forms M
         (C.contraction hM i z ⊗ₜ[(D : Type u)] C.dx i) - z ∈
-      ((pAdicIdeal (A := (D : Type u)) p) ^ n • ⊤ :
+      ((DividedPowers.pAdicIdeal (A := (D : Type u)) p) ^ n • ⊤ :
         Submodule (D : Type u) (CompletedTensor p (D : Type u) C.forms M)) := by
     rw [hdecomp]
     refine Submodule.sub_mem _ (Submodule.sub_mem _ (Submodule.sum_mem _ fun i _ ↦ ?_)
@@ -434,7 +435,7 @@ theorem comm_of_isCurvatureZero (hM : IsPAdicallyComplete p D M)
       (toCompletedTensor p (D : Type u) (C.Om (1 + 1)) M y) = 0 := by
     change pLevelMapQ p (D : Type u) (M ⊗[(D : Type u)] C.Om (1 + 1)) M
       (dualTensorCoordinate M (C.twoFormFun a c)) n
-      (AdicCompletion.eval (pAdicIdeal (A := (D : Type u)) p) (M ⊗[(D : Type u)] C.Om (1 + 1)) n
+      (AdicCompletion.eval (DividedPowers.pAdicIdeal (A := (D : Type u)) p) (M ⊗[(D : Type u)] C.Om (1 + 1)) n
         (toCompletedTensor p (D : Type u) (C.Om (1 + 1)) M y)) = 0
     rw [AdicCompletion.eval_apply, ← hval, map_zero]
   rw [completedTensorFunctionalLevel_of] at hfun
@@ -529,18 +530,18 @@ structure CoordinateDualRetractData (p : ℕ) (D : DividedPowerRing.{u})
     algebraMap ring (D : Type u) (algebraMap (D : Type u) ring y) - y ∈ D.ideal
   /-- Taylor's formula `a = ∑_J ρ(∂_J a) ξ^{[J]}` modulo every `p^n`. -/
   taylor : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (C.ι →₀ ℕ),
-    (∀ J ∉ T, C.deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, C.deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       a - ∑ J ∈ T, algebraMap ring (D : Type u) (algebraMap (D : Type u) ring (C.deltaPow J a)) *
         taylorMonomial D (fun i ↦ C.coord i -
           algebraMap ring (D : Type u) (algebraMap (D : Type u) ring (C.coord i))) J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n
   /-- Taylor's formula `ρ(a) = ∑_J ∂_J(a) (-ξ)^{[J]}` modulo every `p^n`. -/
   taylor' : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (C.ι →₀ ℕ),
-    (∀ J ∉ T, C.deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, C.deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       algebraMap ring (D : Type u) (algebraMap (D : Type u) ring a) -
         ∑ J ∈ T, C.deltaPow J a * taylorMonomial D (-fun i ↦ C.coord i -
           algebraMap ring (D : Type u) (algebraMap (D : Type u) ring (C.coord i))) J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n
 
 attribute [instance] CoordinateDualRetractData.commRing CoordinateDualRetractData.algebraA
   CoordinateDualRetractData.algebraB CoordinateDualRetractData.retract
@@ -590,7 +591,7 @@ attribute [instance] CoordinateDualRetractPair.addCommGroup CoordinateDualRetrac
   toLinearMap : P.carrier →ₗ[R.ring] Q.carrier
   /-- Horizontality: the map commutes with the two connections. -/
   horizontal : ∀ m : P.carrier, Q.nabla (toLinearMap m) =
-    AdicCompletion.map (pAdicIdeal (A := R.ring) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := R.ring) p)
       (TensorProduct.map toLinearMap (LinearMap.id (R := R.ring) (M := R.forms))) (P.nabla m)
 
 /-- The pairs over `D'` and their horizontal maps form a category. -/
@@ -618,7 +619,7 @@ instance instCategoryCoordinateDualRetractPair : Category (CoordinateDualRetract
 /-- **An isomorphism of pairs over `D'` from a horizontal linear equivalence.** -/
 def CoordinateDualRetractPair.isoOfHorizontalEquiv {P Q : CoordinateDualRetractPair C R}
     (e : P.carrier ≃ₗ[R.ring] Q.carrier)
-    (he : ∀ m, Q.nabla (e m) = AdicCompletion.map (pAdicIdeal (A := R.ring) p)
+    (he : ∀ m, Q.nabla (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := R.ring) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := R.ring) (M := R.forms))) (P.nabla m)) :
     P ≅ Q where
   hom := ⟨e.toLinearMap, he⟩
@@ -644,7 +645,7 @@ theorem isTopologicallyQuasiNilpotent_of_horizontalEquiv
     (P : Pair.{u, u, u, u} p D Omega dx dd) (hc : IsCoordinateDual dx coord) {N : Type u}
     [AddCommGroup N] [Module D N] (hN : IsPAdicallyComplete p D N)
     (nablaN : CompletedConnection p D Omega dd N) (e : P.carrier ≃ₗ[D] N)
-    (he : ∀ m, nablaN (e m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (he : ∀ m, nablaN (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega))) (P.nabla m)) :
     IsTopologicallyQuasiNilpotent p D Omega dx nablaN := by
   classical
@@ -654,13 +655,13 @@ theorem isTopologicallyQuasiNilpotent_of_horizontalEquiv
     intro z
     let := completedTensorTopology p D Omega P.carrier
     let := completedTensorTopology p D Omega N
-    have hmap := (hθ (e.symm z)).map (AdicCompletion.map (pAdicIdeal (A := D) p)
+    have hmap := (hθ (e.symm z)).map (AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
         (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega)))).toAddMonoidHom
-      (continuous_linearMap_adicModuleTopology (pAdicIdeal (A := D) p)
-        ((AdicCompletion.map (pAdicIdeal (A := D) p)
+      (continuous_linearMap_adicModuleTopology (DividedPowers.pAdicIdeal (A := D) p)
+        ((AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
           (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega)))).restrictScalars
               D))
-    have hz : nablaN z = AdicCompletion.map (pAdicIdeal (A := D) p)
+    have hz : nablaN z = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
         (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega)))
         (P.nabla (e.symm z)) := by
       rw [← he, LinearEquiv.apply_symm_apply]
@@ -826,13 +827,13 @@ variable (p : ℕ) (D : DividedPowerRing.{u}) {ι : Type u} [DecidableEq ι]
   (hfamD : IsThetaMonomialFamily (D : Type u) delta deltaPow)
   (hleib : ∀ (i : ι) (a : (D : Type u)) (m : M), theta i (a • m) = a • theta i m + delta i a • m)
   (htay : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (ι →₀ ℕ),
-    (∀ J ∉ T, deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       a - ∑ J ∈ T, ρ (deltaPow J a) * taylorMonomial D xi J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n)
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n)
   (htay' : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (ι →₀ ℕ),
-    (∀ J ∉ T, deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       ρ a - ∑ J ∈ T, deltaPow J a * taylorMonomial D (-xi) J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n)
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n)
 
 /-- **The comparison** `Φ(m) = ∑_K ξ^{[K]} • ι(θ_K m)`, as an additive map. -/
 def taylorCompareAdd : M →+ N :=
@@ -1215,7 +1216,7 @@ theorem roundTrip_coord_incl (P : Pair.{u, u, u, u} p D C.forms C.dx C.diff)
   have h1 := map_mem_pow_smul_top_of_mem _ (completedTensorFunctionalLevel p (D : Type u) C.forms
     (retractRoundTripCarrier p D R.ring P.carrier)
     (dualTensorCoordinate (retractRoundTripCarrier p D R.ring P.carrier) (C.coordFun k)) n) n hΨ
-  rw [show (pAdicIdeal (A := (D : Type u)) p) ^ n • (⊤ : Submodule (D : Type u)
+  rw [show (DividedPowers.pAdicIdeal (A := (D : Type u)) p) ^ n • (⊤ : Submodule (D : Type u)
       (retractRoundTripCarrier p D R.ring P.carrier ⧸ pLevel p (D : Type u)
           (retractRoundTripCarrier p D R.ring P.carrier) n))
       = ⊥ from pLevel_quotient_eq_bot p (D : Type u) (retractRoundTripCarrier p D R.ring
@@ -1232,7 +1233,7 @@ theorem roundTrip_coord_incl (P : Pair.{u, u, u, u} p D C.forms C.dx C.diff)
 horizontality and its formula. -/
 theorem Pair.exists_roundTripEquiv (P : Pair.{u, u, u, u} p D C.forms C.dx C.diff) :
     ∃ e : P.carrier ≃ₗ[(D : Type u)] retractRoundTripCarrier p D R.ring P.carrier,
-      (∀ m, roundTripNabla C R P.nabla (e m) = AdicCompletion.map (pAdicIdeal (A := (D : Type u)) p)
+      (∀ m, roundTripNabla C R P.nabla (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := (D : Type u)) p)
             (TensorProduct.map e.toLinearMap (LinearMap.id (R := (D : Type u)) (M := C.forms)))
             (P.nabla m)) ∧
         ∀ m, e m = completeTaylorSum p D (pairThetaPow C P)
@@ -1409,3 +1410,4 @@ end CoordinateDual
 end Crystalline
 
 end
+end Stacks

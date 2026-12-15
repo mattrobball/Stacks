@@ -63,6 +63,7 @@ Gabber's theorem on cohomological dimension and is not proved here.
 * [Travaux de Gabber, Exposé VIII-A, Corollary 1.2 and Lemma 2.2]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
@@ -70,6 +71,7 @@ open CategoryTheory AlgebraicGeometry
 universe w u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The degree `1 + 2 dim S + sup_v (trdeg_{κ(s)} κ(v) + 2 dim 𝒪_{X, v})` attached to a
 morphism `f : X ⟶ S`, where `s` is the image of `v` under `f`. -/
@@ -202,3 +204,4 @@ end LocallyFiniteTypeEtale
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

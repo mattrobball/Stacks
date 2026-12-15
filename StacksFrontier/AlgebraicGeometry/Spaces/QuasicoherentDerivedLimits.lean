@@ -100,17 +100,19 @@ projections to be the truncation maps.
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u m g
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
@@ -123,12 +125,12 @@ section Sections
 cohomology sheaves of an inverse system with quasi-coherent cohomology is surjective. -/
 private theorem epi_sectionsSystem_map_of_isAffineChart
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, m} B S hS F hF)) (q : ℤ)
-    (hqc : ∀ n : ℕ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ n : ℕ, Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, m} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
     (h03DWepi : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M N : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      ∀ M N : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
       ∀ f : M ⟶ N, Epi f →
         Epi ((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
           (smallEtaleRingedSite B S hS F hF) U).map f))
@@ -163,12 +165,12 @@ This is the remaining hypothesis of Tag 0BKY; the surjectivity of the maps on se
 argument `h03DWepi`, and a surjective tower of abelian groups is Mittag-Leffler. -/
 theorem isZero_firstDerivedLimit_sectionsSystem_of_isAffineChart
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, m} B S hS F hF)) (q : ℤ)
-    (hqc : ∀ n : ℕ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ n : ℕ, Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, m} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
     (h03DWepi : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M N : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      ∀ M N : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
       ∀ f : M ⟶ N, Epi f →
         Epi ((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
           (smallEtaleRingedSite B S hS F hF) U).map f))
@@ -212,12 +214,12 @@ the structure rings, is
 theorem isIso_of_isDerivedLimit_truncGETower
     [EnoughInjectives (Modules.{u, m} B S hS F hF)]
     (E : DerivedCategory (Modules.{u, m} B S hS F hF))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS F hF) q).obj E).IsQuasicoherentOnSite)
-    (hcover : (smallEtaleRingedSite B S hS F hF).J.HasEnoughObjects
-      (IsAffineChart B S hS F))
+    (hE : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS F hF) q).obj E)))
+    (hcover : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleRingedSite B S hS F hF).J
+      (IsAffineChart B S hS F)))
     (h03DW : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
+      ∀ M : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
         IsZero (((SheafOfModules.evaluation.{m}
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)
           (op U)).rightDerived p).obj M))
@@ -264,18 +266,18 @@ This is the first conclusion of Tag 0BKY,
 étale site of `X`. -/
 theorem isDerivedLimit_single_limit_homology
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, m} B S hS F hF))
-    (hqc : ∀ (n : ℕ) (q : ℤ), ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ (n : ℕ) (q : ℤ), (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ (n : ℕ) (q : ℤ), Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, m} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
-    (hcover : (smallEtaleRingedSite B S hS F hF).J.HasEnoughObjects
-      (IsAffineChart B S hS F))
+    (hcover : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleRingedSite B S hS F hF).J
+      (IsAffineChart B S hS F)))
     (h03DWab : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
+      ∀ M : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
         IsZero (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
           (smallEtaleRingedSite B S hS F hF) U).rightDerived p).obj M))
     (h03DWepi : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M N : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      ∀ M N : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
       ∀ f : M ⟶ N, Epi f →
         Epi ((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
           (smallEtaleRingedSite B S hS F hF) U).map f))
@@ -283,7 +285,7 @@ theorem isDerivedLimit_single_limit_homology
     ∃ h : HasProduct (fun n : ℕ =>
         ((K ⋙ DerivedCategory.homologyFunctor (Modules.{u, m} B S hS F hF) q) ⋙
           DerivedCategory.singleFunctor (Modules.{u, m} B S hS F hF) 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (Modules.{u, m} B S hS F hF)) _ _ _ _ _ _
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (Modules.{u, m} B S hS F hF)) _ _ _ _ _ _
         ((K ⋙ DerivedCategory.homologyFunctor (Modules.{u, m} B S hS F hF) q) ⋙
           DerivedCategory.singleFunctor (Modules.{u, m} B S hS F hF) 0) h
         ((DerivedCategory.singleFunctor (Modules.{u, m} B S hS F hF) 0).obj
@@ -307,18 +309,18 @@ is an affine object of the small étale site, and the statement is given for all
 source's own proof does. -/
 theorem isZero_cohomology_limit_homology_of_isAffineChart
     (K : ℕᵒᵖ ⥤ DerivedCategory (Modules.{u, m} B S hS F hF))
-    (hqc : ∀ (n : ℕ) (q : ℤ), ((DerivedCategory.homologyFunctor
-      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩)).IsQuasicoherentOnSite)
+    (hqc : ∀ (n : ℕ) (q : ℤ), (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, m} B S hS F hF) q).obj (K.obj ⟨n⟩))))
     (hsurj : ∀ (n : ℕ) (q : ℤ), Epi ((DerivedCategory.homologyFunctor
       (Modules.{u, m} B S hS F hF) q).map (K.map (homOfLE (Nat.le_succ n)).op)))
-    (hcover : (smallEtaleRingedSite B S hS F hF).J.HasEnoughObjects
-      (IsAffineChart B S hS F))
+    (hcover : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleRingedSite B S hS F hF).J
+      (IsAffineChart B S hS F)))
     (h03DWab : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
+      ∀ M : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
         IsZero (((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
           (smallEtaleRingedSite B S hS F hF) U).rightDerived p).obj M))
     (h03DWepi : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M N : Modules.{u, m} B S hS F hF, M.IsQuasicoherentOnSite → N.IsQuasicoherentOnSite →
+      ∀ M N : Modules.{u, m} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → (SheafOfModules.IsQuasicoherentOnSite N) →
       ∀ f : M ⟶ N, Epi f →
         Epi ((Stacks.Cohomology.SiteInverseLimits.sectionsFunctor
           (smallEtaleRingedSite B S hS F hF) U).map f))
@@ -342,3 +344,4 @@ end Limits
 end AlgebraicGeometry.Space
 
 end
+end Stacks

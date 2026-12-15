@@ -40,9 +40,10 @@ quasi-coherent `ℱ`, which is what the Künneth formula of [Stacks, Tag 0FU4] n
 * [Stacks Project, Tag 0FU4](https://stacks.math.columbia.edu/tag/0FU4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans)
@@ -50,11 +51,12 @@ open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans)
 universe u
 
 namespace AlgebraicGeometry.FlatKunneth
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- The terms of a quasi-coherent module placed in degree zero are quasi-coherent. -/
-theorem isQuasicoherent_singleDegreeComplex_X {X : Scheme.{u}} (M : X.Modules)
+theorem isQuasicoherent_singleDegreeComplex_X {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     [M.IsQuasicoherent] (i : ℤ) :
     ((ProperFlatBaseChange.singleDegreeComplex M).X i).IsQuasicoherent := by
   by_cases hi : i = 0
@@ -76,9 +78,9 @@ an isomorphism.  The proof is that of
 `VanishingHigherDirectImages.isIso_derivedBaseChangeComp_single_of_isFlatOver`:
 the chart form of [Stacks, Tag 0A1D] at `P = 𝒪_X[0]`, whose chart hypothesis is the K-flatness of
 the sections of `ℱ` over affine charts, and `Tot(𝒪_X[0] ⊗ ℱ[0]) ≅ ℱ[0]`. -/
-theorem isIso_derivedBaseChangeComp_single_of_isQuasicoherent {X X' S S' : Scheme.{u}}
+theorem isIso_derivedBaseChangeComp_single_of_isQuasicoherent {X X' S S' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X) (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] (F : X.Modules) [F.IsQuasicoherent]
     (hflat : IsFlatOver f.toLRSHom.toShHom F) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
         g.toLRSHom.toShHom (comp_toShHom_of_comm hsq.w)
@@ -112,3 +114,4 @@ theorem isIso_derivedBaseChangeComp_single_of_isQuasicoherent {X X' S S' : Schem
 end AlgebraicGeometry.FlatKunneth
 
 end
+end Stacks

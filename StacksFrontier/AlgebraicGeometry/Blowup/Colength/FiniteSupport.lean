@@ -113,7 +113,7 @@ public theorem exists_finite_isClosed_support_of_maximal_order
   have hEd : Stacks.Divisors.IsEffectiveCartierDivisor (E ^ d) :=
     Stacks.Divisors.isEffectiveCartierDivisor_pow hE d
   set J' : X.IdealSheafData :=
-    J.colon (E ^ d) (AlgebraicGeometry.fg_ideal_of_isEffectiveCartierDivisor (E ^ d) hEd)
+    (AlgebraicGeometry.Scheme.IdealSheafData.colon J (E ^ d) (AlgebraicGeometry.fg_ideal_of_isEffectiveCartierDivisor (E ^ d) hEd))
     with hJ'def
   have hmul : E ^ d * J' = J :=
     AlgebraicGeometry.mul_colon_eq_of_isEffectiveCartierDivisor (E ^ d) J hEd hJd

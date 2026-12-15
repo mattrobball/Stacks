@@ -57,7 +57,7 @@ checks the identification. Building the paste in any other order needs
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry.IntegralTransformQcoh
+open _root_.Stacks.AlgebraicGeometry.IntegralTransformQcoh
 open Stacks.Cohomology.AffineBase
 open Stacks.RingedSpace
 open scoped CategoryTheory.Prod
@@ -130,13 +130,13 @@ theorem sectionScalar_comp_cohomologyPullbackIsoTensorTildeAffineOpens
     (hc : (f'' ∣_ W).appTop.hom a = c) :
     (ModuleCat.restrictScalars
             (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle).appTop.hom).map
-          (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).map
+          (((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).map
             (sectionScalar (f'' ⁻¹ᵁ W : Scheme) c
               ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
                 ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')))) ≫
         (cohomologyPullbackIsoTensorTildeAffineOpens hsq hWV hle F' hF' n).hom =
       (cohomologyPullbackIsoTensorTildeAffineOpens hsq hWV hle F' hF' n).hom ≫
-        ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
+        ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨(f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
                 (f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩)).map
@@ -152,14 +152,14 @@ theorem sectionScalar_comp_cohomologyPullbackIsoTensorTildeAffineOpens
         (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)
         ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')
         (Scheme.Modules.isQuasicoherent_restrictFunctor (f' ⁻¹ᵁ V).ι F') n _)
-      (map_comp_square ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n)
+      (map_comp_square ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n)
         (inv_square _
           (sectionScalar_comp_pushforwardPullbackTensorIsoRight (f' ∣_ V)
             (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle) (f'' ∣_ W) (h.resLE V W hWV)
             (isPullback_resLE_of_isPullback hsq hWV)
             ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')
             (Scheme.Modules.isQuasicoherent_restrictFunctor (f' ⁻¹ᵁ V).ι F') a c hc))))
-    (map_comp_square ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n)
+    (map_comp_square ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n)
       (bifunctor_square_right (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(f' ⁻¹ᵁ V : Scheme).toRingedSpace.presheaf,
             (f' ⁻¹ᵁ V : Scheme).toRingedSpace.IsSheaf⟩))
@@ -186,27 +186,27 @@ theorem sectionScalar_comp_restrictPullbackRightDerivedPlusIso_inv {V : Y'.Opens
     {W : Y''.Opens} (hle : f'' ⁻¹ᵁ W ≤ h' ⁻¹ᵁ (f' ⁻¹ᵁ V)) (F' : X'.Modules) (d : ℕ)
     (a : Γ((W : Scheme), ⊤)) (c : Γ((f'' ⁻¹ᵁ W : Scheme), ⊤))
     (hc : (f'' ∣_ W).appTop.hom a = c) :
-    ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).map
+    ((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).map
           (sectionScalar (f'' ⁻¹ᵁ W : Scheme) c
             ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
               ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) ≫
         (restrictPullbackRightDerivedPlusIso h' hle F' d).inv =
       (restrictPullbackRightDerivedPlusIso h' hle F' d).inv ≫
-        (c • 𝟙 (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (d : ℤ)).obj
+        (c • 𝟙 (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (d : ℤ))).obj
           ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
             ((Scheme.Modules.pullback h').obj F')))) := by
   have hbr : ∀ M : (f'' ⁻¹ᵁ W : Scheme).Modules,
       sectionScalar (f'' ⁻¹ᵁ W : Scheme) c M = preimageScalar f'' W a M :=
     fun M => sectionScalar_eq_preimageScalar f'' W a c hc M
   refine Eq.trans (congrArg
-    (fun z => ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).map z ≫
+    (fun z => ((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).map z ≫
       (restrictPullbackRightDerivedPlusIso h' hle F' d).inv) (hbr _)) ?_
   refine Eq.trans
     (preimageScalar_comp_restrictPullbackRightDerivedPlusIso_inv h' hle F' d a) ?_
   refine congrArg
     (fun z => (restrictPullbackRightDerivedPlusIso h' hle F' d).inv ≫ z) ?_
   refine Eq.trans (congrArg
-    (fun z => ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (d : ℤ)).map z)
+    (fun z => ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (d : ℤ))).map z)
     (hbr _).symm) ?_
   exact rightDerivedPlus_moduleGlobalSections_map_sectionScalar
     (f'' ⁻¹ᵁ W : Scheme) d c _

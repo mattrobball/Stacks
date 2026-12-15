@@ -50,15 +50,17 @@ assumed; nor is surjectivity of `f`.
 * [Stacks Project, Tag 0DS3](https://stacks.math.columbia.edu/tag/0DS3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒯 𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -94,7 +96,7 @@ theorem dimensionAtPoint_twoFibreProduct_eq_add_ge_add_eq (m : 𝒯 ⟶ 𝒳)
     {U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hU : IsAlgebraicSpace B S hS U)
     (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (hfsm : AlgebraicStacks.IsSmooth B S hS f)
-    (Q : Bicategory.TwoCommSq m f) (hQ : Bicategory.IsTwoFibreProduct Q)
+    (Q : CategoryTheory.Bicategory.TwoCommSq m f) (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (u' : points B S hS Q.pt.val.val Q.pt.val.property) :
     -- `dim_{u'}(U') = dim_{u'}(U'_{f'(u')}) + dim_{f'(u')}(𝒯)`
     dimensionAtPoint B S hS Q.pt
@@ -265,3 +267,4 @@ theorem dimensionAtPoint_twoFibreProduct_eq_add_ge_add_eq (m : 𝒯 ⟶ 𝒳)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

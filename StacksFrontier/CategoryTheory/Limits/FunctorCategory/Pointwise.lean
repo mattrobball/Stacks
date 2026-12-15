@@ -75,6 +75,7 @@ it is the composite, are its two halves.
 * [Stacks, Tag 0170](https://stacks.math.columbia.edu/tag/0170)
 -/
 
+namespace Stacks
 section
 
 @[expose] public noncomputable section
@@ -82,6 +83,7 @@ section
 open CategoryTheory
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
@@ -95,9 +97,9 @@ For `D = SimplexCategory` this is the product `U × V` of two cosimplicial objec
 of `C` of [Stacks, Tag 016Z]. It is the product formed pointwise in `C`, not by definition a
 product in the category `D ⥤ C`; that it is one is `pointwiseProdIsProd`, [Stacks, Tag 0170]. -/
 @[stacks 016Z, simps, ega "0 8.2.1" "more general", ega "I 3.3.2" "more general"]
-def pointwiseProd (F G : D ⥤ C) [∀ d, HasBinaryProduct (F.obj d) (G.obj d)] : D ⥤ C where
+def pointwiseProd (F G : D ⥤ C) [∀ d, Limits.HasBinaryProduct (F.obj d) (G.obj d)] : D ⥤ C where
   obj d := F.obj d ⨯ G.obj d
-  map f := prod.map (F.map f) (G.map f)
+  map f := Limits.prod.map (F.map f) (G.map f)
   map_id d := by simp
   map_comp f g := by simp
 
@@ -105,11 +107,11 @@ def pointwiseProd (F G : D ⥤ C) [∀ d, HasBinaryProduct (F.obj d) (G.obj d)] 
 `g ≫ a' = a ≫ u` and `g ≫ b' = b ≫ v`, then
 `g ≫ prod.lift a' b' = prod.lift a b ≫ prod.map u v`. -/
 @[ega "0 8.2.5" "more general"]
-private lemma comp_lift_eq_lift_comp_map {W W' X Y X' Y' : C} [HasBinaryProduct X Y]
-    [HasBinaryProduct X' Y'] {g : W ⟶ W'} {a : W ⟶ X} {b : W ⟶ Y} {a' : W' ⟶ X'} {b' : W' ⟶ Y'}
+private lemma comp_lift_eq_lift_comp_map {W W' X Y X' Y' : C} [Limits.HasBinaryProduct X Y]
+    [Limits.HasBinaryProduct X' Y'] {g : W ⟶ W'} {a : W ⟶ X} {b : W ⟶ Y} {a' : W' ⟶ X'} {b' : W' ⟶ Y'}
     {u : X ⟶ X'} {v : Y ⟶ Y'} (ha : g ≫ a' = a ≫ u) (hb : g ≫ b' = b ≫ v) :
-    g ≫ prod.lift a' b' = prod.lift a b ≫ prod.map u v := by
-  rw [prod.comp_lift, prod.lift_map, ha, hb]
+    g ≫ Limits.prod.lift a' b' = Limits.prod.lift a b ≫ Limits.prod.map u v := by
+  rw [Limits.prod.comp_lift, Limits.prod.lift_map, ha, hb]
 
 /-- **The pointwise product of two functors is their product**, [Stacks, Tag 0170]: for functors
 `F G : D ⥤ C` whose pointwise products exist, the binary fan on `F` and `G` with point the
@@ -123,25 +125,25 @@ is the product in the category of cosimplicial objects of `C`. -/
   is the case `D = SimplexCategory`, that of simplicial objects the case `D = SimplexCategoryᵒᵖ`",
   ega "0 8.2.1" "more general"]
 def pointwiseProdIsProd (F G : D ⥤ C)
-    [∀ d, HasBinaryProduct (F.obj d) (G.obj d)]
+    [∀ d, Limits.HasBinaryProduct (F.obj d) (G.obj d)]
     (π₁ : pointwiseProd F G ⟶ F) (π₂ : pointwiseProd F G ⟶ G)
-    (h₁ : ∀ d, π₁.app d = prod.fst) (h₂ : ∀ d, π₂.app d = prod.snd) :
-    IsLimit (BinaryFan.mk π₁ π₂) :=
-  BinaryFan.isLimitMk
+    (h₁ : ∀ d, π₁.app d = Limits.prod.fst) (h₂ : ∀ d, π₂.app d = Limits.prod.snd) :
+    Limits.IsLimit (Limits.BinaryFan.mk π₁ π₂) :=
+  Limits.BinaryFan.isLimitMk
     (fun s =>
-      { app := fun d => prod.lift (s.fst.app d) (s.snd.app d)
+      { app := fun d => Limits.prod.lift (s.fst.app d) (s.snd.app d)
         naturality := fun _ _ f => by
           exact comp_lift_eq_lift_comp_map (s.fst.naturality f) (s.snd.naturality f) })
     (fun s => by
       ext d
       dsimp only [NatTrans.comp_app]
       rw [h₁ d]
-      exact prod.lift_fst _ _)
+      exact Limits.prod.lift_fst _ _)
     (fun s => by
       ext d
       dsimp only [NatTrans.comp_app]
       rw [h₂ d]
-      exact prod.lift_snd _ _)
+      exact Limits.prod.lift_snd _ _)
     (fun _ m hm₁ hm₂ => by
       ext d
       have e₁ := congrArg (fun t => NatTrans.app t d) hm₁
@@ -149,8 +151,8 @@ def pointwiseProdIsProd (F G : D ⥤ C)
       dsimp only [NatTrans.comp_app] at e₁ e₂
       rw [h₁ d] at e₁
       rw [h₂ d] at e₂
-      exact prod.hom_ext (e₁.trans (prod.lift_fst _ _).symm)
-        (e₂.trans (prod.lift_snd _ _).symm))
+      exact Limits.prod.hom_ext (e₁.trans (Limits.prod.lift_fst _ _).symm)
+        (e₂.trans (Limits.prod.lift_snd _ _).symm))
 
 end CategoryTheory.Limits
 
@@ -211,10 +213,11 @@ section
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
 
 /-- **The product of two cosimplicial objects acts on morphisms by the product of the maps**,
 [Stacks, Tag 016Z]: let `F G P : D ⥤ C` be functors such that the products `F.obj d ⨯ G.obj d`
@@ -231,11 +234,11 @@ is degreewise the product over its two projections. The functor of the definitio
   category `D`: the product of two cosimplicial objects is the case `D = SimplexCategory` and \
   that of simplicial objects the case `D = SimplexCategoryᵒᵖ`"]
 theorem map_eq_prod_lift_comp_prod_map_comp_inv {F G P : D ⥤ C}
-    [∀ d, HasBinaryProduct (F.obj d) (G.obj d)] (π₁ : P ⟶ F) (π₂ : P ⟶ G) {d d' : D} (φ : d ⟶ d')
-    [IsIso (prod.lift (π₁.app d') (π₂.app d'))] :
-    P.map φ = prod.lift (π₁.app d) (π₂.app d) ≫ prod.map (F.map φ) (G.map φ) ≫
-      inv (prod.lift (π₁.app d') (π₂.app d')) := by
-  rw [← Category.assoc, IsIso.eq_comp_inv]
+    [∀ d, CategoryTheory.Limits.HasBinaryProduct (F.obj d) (G.obj d)] (π₁ : P ⟶ F) (π₂ : P ⟶ G) {d d' : D} (φ : d ⟶ d')
+    [CategoryTheory.IsIso (CategoryTheory.Limits.prod.lift (π₁.app d') (π₂.app d'))] :
+    P.map φ = CategoryTheory.Limits.prod.lift (π₁.app d) (π₂.app d) ≫ CategoryTheory.Limits.prod.map (F.map φ) (G.map φ) ≫
+      CategoryTheory.inv (CategoryTheory.Limits.prod.lift (π₁.app d') (π₂.app d')) := by
+  rw [← CategoryTheory.Category.assoc, CategoryTheory.IsIso.eq_comp_inv]
   simp
 
 end CategoryTheory.Limits
@@ -301,10 +304,11 @@ section
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {F G H : D ⥤ C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {F G H : D ⥤ C}
 
 /-- **Stacks 0172.** The fibre product of cosimplicial objects, as a pointwise pullback in a
 functor category. Given a cospan `f : F ⟶ H`, `g : G ⟶ H` of morphisms of functors `D ⥤ C` all
@@ -318,12 +322,12 @@ so for `D = Δᵒᵖ`, it is the fibre product of [Stacks, Tag 016T]. -/
   objects is the case `D = SimplexCategory`, and that of simplicial objects, Tag 016T, the \
   case `D = SimplexCategoryᵒᵖ`", simps]
 noncomputable def pointwisePullback (f : F ⟶ H) (g : G ⟶ H)
-    [∀ d, HasPullback (f.app d) (g.app d)] : D ⥤ C where
-  obj d := pullback (f.app d) (g.app d)
-  map φ := pullback.map _ _ _ _ (F.map φ) (G.map φ) (H.map φ)
+    [∀ d, CategoryTheory.Limits.HasPullback (f.app d) (g.app d)] : D ⥤ C where
+  obj d := CategoryTheory.Limits.pullback (f.app d) (g.app d)
+  map φ := CategoryTheory.Limits.pullback.map _ _ _ _ (F.map φ) (G.map φ) (H.map φ)
     (f.naturality φ).symm (g.naturality φ).symm
-  map_id d := by simp only [Functor.map_id, pullback.map_id]
-  map_comp φ ψ := by simp only [Functor.map_comp, pullback.map_comp]
+  map_id d := by simp only [CategoryTheory.Functor.map_id, CategoryTheory.Limits.pullback.map_id]
+  map_comp φ ψ := by simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Limits.pullback.map_comp]
 
 end CategoryTheory.Limits
 
@@ -390,10 +394,11 @@ section
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D] {F G H : D ⥤ C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D] {F G H : D ⥤ C}
 
 /-- **Stacks 016W.** The pushout of simplicial objects, as a pointwise pushout in a functor
 category. Given a span `f : F ⟶ G`, `g : F ⟶ H` of morphisms of functors `D ⥤ C` all of whose
@@ -408,14 +413,15 @@ cosimplicial objects, so for `D = Δ`, it is their pushout. It is the dual of
   is the case `D = SimplexCategoryᵒᵖ`, and that of cosimplicial objects the case \
   `D = SimplexCategory`", simps]
 noncomputable def pointwisePushout (f : F ⟶ G) (g : F ⟶ H)
-    [∀ d, HasPushout (f.app d) (g.app d)] : D ⥤ C where
-  obj d := pushout (f.app d) (g.app d)
-  map φ := pushout.map _ _ _ _ (G.map φ) (H.map φ) (F.map φ) (f.naturality φ) (g.naturality φ)
-  map_id d := by simp only [Functor.map_id, pushout.map_id]
-  map_comp φ ψ := by simp only [Functor.map_comp, pushout.map_comp]
+    [∀ d, CategoryTheory.Limits.HasPushout (f.app d) (g.app d)] : D ⥤ C where
+  obj d := CategoryTheory.Limits.pushout (f.app d) (g.app d)
+  map φ := CategoryTheory.Limits.pushout.map _ _ _ _ (G.map φ) (H.map φ) (F.map φ) (f.naturality φ) (g.naturality φ)
+  map_id d := by simp only [CategoryTheory.Functor.map_id, CategoryTheory.Limits.pushout.map_id]
+  map_comp φ ψ := by simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Limits.pushout.map_comp]
 
 end CategoryTheory.Limits
 
 end
 
 end
+end Stacks

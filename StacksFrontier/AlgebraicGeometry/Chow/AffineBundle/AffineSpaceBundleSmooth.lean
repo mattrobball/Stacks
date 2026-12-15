@@ -126,7 +126,7 @@ theorem Situation.isRelativeEffectiveCartierDivisor_ker_zeroSection (D : Situati
     rw [hrw]
     have _ := Stacks.Morphisms.isFiniteLocallyFreeOfRank_one_of_isIso g
     exact Stacks.Morphisms.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1
-  exact isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree D.totalSpaceToBase
+  exact AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree D.totalSpaceToBase
     D.zeroSection.ker
 
 end Stacks.LineBundle

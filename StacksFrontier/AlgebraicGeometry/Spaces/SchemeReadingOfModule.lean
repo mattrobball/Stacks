@@ -54,15 +54,17 @@ recommend.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (E : Modules.{u, u} B S hS X.obj X.property)
 
 /-- The reading `ℰ_T = (ψ^*ℰ)|_{T_Zar}` of a module on `X` on the scheme underlying an object `T`
@@ -71,13 +73,13 @@ abbrev schemeReading {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B 
     ((BigFppfOver.toScheme B S hS).obj T).Modules :=
   representedZariskiModule B S hS T ((modulePullback B S hS ψ).obj E)
 
-variable (hE : E.IsQuasicoherentOnSite)
+variable (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 include hE
 
 /-- The inverse image of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modulePullback_schemeReading {T : BigFppfOver B S hS}
     (ψ : representedAlgebraicSpace B S hS T ⟶ X) :
-    ((modulePullback B S hS ψ).obj E).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS ψ).obj E)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS ψ E hE
 
 /-- **The reading of a quasi-coherent module is quasi-coherent.** -/
@@ -92,8 +94,8 @@ big fppf site with `g ≫ ψ = ψ'`. -/
 def schemeReadingPullbackIso {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
     {ψ : representedAlgebraicSpace B S hS T ⟶ X} {ψ' : representedAlgebraicSpace B S hS T' ⟶ X}
     (w : representedSpaceMap B S hS g ≫ ψ = ψ') :
-    (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)).obj
         (schemeReading E ψ) ≅ schemeReading E ψ' :=
   representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
       ((modulePullback B S hS ψ).obj E)
@@ -148,9 +150,9 @@ theorem pullbackCongr_hom_app_schemeReadingPullbackIso {T' T : BigFppfOver B S h
     {g₁ g₂ : T' ⟶ T} (hg : g₁ = g₂) {ψ : representedAlgebraicSpace B S hS T ⟶ X}
     {ψ' : representedAlgebraicSpace B S hS T' ⟶ X}
     (w₁ : representedSpaceMap B S hS g₁ ≫ ψ = ψ') (w₂ : representedSpaceMap B S hS g₂ ≫ ψ = ψ') :
-    (Scheme.Modules.pullbackCongr
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (congrArg (fun x : T' ⟶ T =>
-            _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
+            AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
             hg)).hom.app (schemeReading E ψ) ≫
         (schemeReadingPullbackIso E hE g₂ w₂).hom =
       (schemeReadingPullbackIso E hE g₁ w₁).hom := by
@@ -205,12 +207,12 @@ theorem schemeReadingPullbackIso_comp {T'' T' T : BigFppfOver B S hS} (h : T'' �
     {ψ'' : representedAlgebraicSpace B S hS T'' ⟶ X}
     (w : representedSpaceMap B S hS g ≫ ψ = ψ') (w' : representedSpaceMap B S hS h ≫ ψ' = ψ'')
     (w'' : representedSpaceMap B S hS (h ≫ g) ≫ ψ = ψ'') :
-    (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)).mapIso
         (schemeReadingPullbackIso E hE g w) ≪≫ schemeReadingPullbackIso E hE h w' =
-      (Scheme.Modules.pullbackComp
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) h.left)
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left)).app (schemeReading E ψ) ≪≫
         schemeReadingPullbackIso E hE (h ≫ g) w'' := by
   rw [schemeReadingPullbackIso_eq, schemeReadingPullbackIso_eq, schemeReadingPullbackIso_eq,
@@ -249,27 +251,27 @@ theorem schemeReadingPullbackIso_square {P' P Y' Y : BigFppfOver B S hS} {t : P'
     (wρ : representedSpaceMap B S hS ρ ≫ ψY = ψP) (wt : representedSpaceMap B S hS t ≫ ψP = ψP')
     (wt' : representedSpaceMap B S hS t' ≫ ψY = ψY')
     (wρ' : representedSpaceMap B S hS ρ' ≫ ψY' = ψP') :
-    (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left)).mapIso
         (schemeReadingPullbackIso E hE ρ wρ) ≪≫ schemeReadingPullbackIso E hE t wt =
-      (Scheme.Modules.pullbackComp
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left)
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left)
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
               ρ.left)).app (schemeReading E ψY) ≪≫
-        (Scheme.Modules.pullbackCongr
-          (f := _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left ≫
-            _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)
-          (g := _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left ≫
-            _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t'.left)
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr
+          (f := AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t.left ≫
+            AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ.left)
+          (g := AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left ≫
+            AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) t'.left)
           (congrArg (fun x : P' ⟶ Y =>
-            _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
+            AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
             heq)).app (schemeReading E ψY) ≪≫
-        ((Scheme.Modules.pullbackComp
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)
+            (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
               t'.left)).app (schemeReading E ψY)).symm ≪≫
-        (Scheme.Modules.pullback
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).mapIso
+        (AlgebraicGeometry.Scheme.Modules.pullback
+          (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) ρ'.left)).mapIso
           (schemeReadingPullbackIso E hE t' wt') ≪≫
         schemeReadingPullbackIso E hE ρ' wρ' := by
   have w₁ : representedSpaceMap B S hS (t ≫ ρ) ≫ ψY = ψP' := by
@@ -278,9 +280,9 @@ theorem schemeReadingPullbackIso_square {P' P Y' Y : BigFppfOver B S hS} {t : P'
   have c₁ := schemeReadingPullbackIso_comp E hE t ρ wρ wt w₁
   have c₂ := schemeReadingPullbackIso_comp E hE ρ' t' wt' wρ' w₂
   have hcongr : schemeReadingPullbackIso E hE (t ≫ ρ) w₁ =
-      (Scheme.Modules.pullbackCongr
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr
           (congrArg (fun x : P' ⟶ Y =>
-            _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
+            AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) x.left)
             heq)).app (schemeReading E ψY) ≪≫ schemeReadingPullbackIso E hE (ρ' ≫ t') w₂ :=
     Iso.ext (pullbackCongr_hom_app_schemeReadingPullbackIso E hE heq w₁ w₂).symm
   rw [c₁, hcongr]
@@ -291,3 +293,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -201,43 +201,43 @@ projection is the projection of a filtered complex onto a graded piece.
 
 Costs 142,313 heartbeats against the default budget of 200,000. -/
 theorem grMapπ_f_gradedPieceXIsoExteriorGraded_hom_comp_arrow (k m : ℕ) :
-    (FilteredObject.grMapπ (FilteredObject.succHom (k : ℤ))
+    (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (k : ℤ))
           (deRhamSmoothFiltration f g)).f ((k + 1 + m : ℕ) : ℤ) ≫
         (gradedPieceXIsoExteriorGraded f g k m).hom ≫
           (_root_.SheafOfModules.restrictScalars.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingHom
               (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
-            (imageSubobject (_root_.SheafOfModules.exteriorGradedHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).f k m)).arrow =
+            (imageSubobject (SheafOfModules.exteriorGradedHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f k m)).arrow =
       stepXToExteriorFiltration f g k m ≫
         (_root_.SheafOfModules.restrictScalars.{u}
               (AlgebraicGeometry.SheafOfModules.underlyingRingHom
                 (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
-            (Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k).arrow ≫
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k).arrow ≫
           (_root_.SheafOfModules.restrictScalars.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingHom
               (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).map
-            (cokernel.π (_root_.SheafOfModules.prodWedgeHom
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-              (_root_.SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
-                (Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
-              (Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) m)) := by
-  have hle : Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) (k + 1) ≤
-      Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k :=
-    _root_.SheafOfModules.exteriorImageFiltration_antitone _ _ _ (k + 1 + m) (Nat.le_succ k)
+            (cokernel.π (SheafOfModules.prodWedgeHom
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₁)
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+              (SheafOfModules.ringedSpaceAlgebras X.toRingedSpace
+                (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).X₂)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsShortComplex f g).f (𝟙 _) (k + 1) m)) := by
+  have hle : AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) (k + 1) ≤
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g (k + 1 + m) k :=
+    SheafOfModules.exteriorImageFiltration_antitone _ _ _ (k + 1 + m) (Nat.le_succ k)
   have hle2 := AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction_monotone
-    (Scheme.Hom.deRhamAlgebras (f ≫ g)) (k + 1 + m) hle
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)) (k + 1 + m) hle
   set E := ((AlgebraicGeometry.SheafOfModules.deRhamComplex
-      (Scheme.Hom.deRhamAlgebras (f ≫ g))
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-        (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
     ComplexShape.embeddingUpNat (i := k + 1 + m) (i' := ((k + 1 + m : ℕ) : ℤ)) rfl) with hE
   have hle3 := leOfHom ((_root_.CategoryTheory.Subobject.map E.inv).map
         (homOfLE hle2))
@@ -248,8 +248,8 @@ theorem grMapπ_f_gradedPieceXIsoExteriorGraded_hom_comp_arrow (k m : ℕ) :
     (((deRhamSmoothFiltration f g).filtration.ι.app (op ((k + 1 : ℕ) : ℤ))).f
       ((k + 1 + m : ℕ) : ℤ))
     (by
-      have hd := (deRhamSmoothFiltration f g).filtration.diagram_map_comp_ι_app
-        (homOfLE (Int.le_add_one le_rfl) : (k : ℤ) ⟶ (k : ℤ) + 1).op
+      have hd := (CategoryTheory.Filtration.diagram_map_comp_ι_app (deRhamSmoothFiltration f g).filtration
+        (homOfLE (Int.le_add_one le_rfl) : (k : ℤ) ⟶ (k : ℤ) + 1).op)
       have hd2 := HomologicalComplex.congr_hom hd ((k + 1 + m : ℕ) : ℤ)
       rw [HomologicalComplex.comp_f] at hd2
       exact hd2)
@@ -257,7 +257,7 @@ theorem grMapπ_f_gradedPieceXIsoExteriorGraded_hom_comp_arrow (k m : ℕ) :
   have hN := mk_ι_app_f_eq f g k (k + 1 + m) (by omega)
   have h3 := Stacks.GradedPieceImage.π_cokernelOfLEIsoOfEq'_hom
     (le_trans hW.le (le_trans hle3 hN.ge)) hle3 hW hN
-  have h4 := Abelian.Subobject.π_cokernelOfLEMapIso_hom E.inv hle2
+  have h4 := CategoryTheory.Abelian.Subobject.π_cokernelOfLEMapIso_hom E.inv hle2
   have h5 := Stacks.GradedPieceImage.π_cokernelOfLEIsoOfEq'_hom hle2
     (Stacks.GradedPieceImage.mk_map_arrow_le _ _ _ hle)
     (Stacks.GradedPieceImage.mapSubobjects_obj _ _)
@@ -270,7 +270,7 @@ theorem grMapπ_f_gradedPieceXIsoExteriorGraded_hom_comp_arrow (k m : ℕ) :
     (_root_.SheafOfModules.restrictScalars.{u}
       (AlgebraicGeometry.SheafOfModules.underlyingRingHom
         (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g))))
-    (_root_.SheafOfModules.π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow_of_eq _ _ _ _ _ hle
+    (SheafOfModules.π_cokernelOfLEIsoExteriorGraded_hom_comp_arrow_of_eq _ _ _ _ _ hle
       (relativeDifferentialsExteriorFiltration_succ_eq f g k m)
       (relativeDifferentialsExteriorFiltration_eq f g k m))
   exact Stacks.CategoryTheory.comp_isoTrans_hom_comp_head h1

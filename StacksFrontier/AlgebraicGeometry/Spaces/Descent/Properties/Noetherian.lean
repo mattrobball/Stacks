@@ -41,21 +41,23 @@ hypothesis beyond those of the general statement.
 * [Stacks Project, Tag 06MJ](https://stacks.math.columbia.edu/tag/06MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A property of schemes local for both the étale and the fppf precoverage passes from the
 source of a surjective, flat morphism of algebraic spaces locally of finite presentation to
 its target. -/
 theorem hasEtaleLocalProperty_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (P : ObjectProperty Scheme.{u})
-    [P.IsLocal Scheme.etalePrecoverage] [P.IsLocal Scheme.fppfPrecoverage]
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] [P.IsLocal AlgebraicGeometry.Scheme.fppfPrecoverage]
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -69,10 +71,10 @@ theorem hasEtaleLocalProperty_of_isSurjective_of_isFlat_of_isLocallyOfFinitePres
   refine (exists_atlas_iff_forall_etale B S hS Y P hY).mpr fun V b hb => ?_
   obtain ⟨U, a, h, haE, hcomm, -, hhsurj⟩ :=
     exists_etale_chart_square_over B S hS hX hY f V b hb
-  have : Surjective (T.map h) := hhsurj hsurj
-  have : Flat (T.map h) := hflat U V a b h haE hb hcomm
-  have : LocallyOfFinitePresentation (T.map h) := hfp U V a b h haE hb hcomm
-  exact P.of_presieve (Scheme.Hom.singleton_mem_fppfPrecoverage (T.map h)) fun _ _ ⟨⟩ =>
+  have : AlgebraicGeometry.Surjective (T.map h) := hhsurj hsurj
+  have : AlgebraicGeometry.Flat (T.map h) := hflat U V a b h haE hb hcomm
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map h) := hfp U V a b h haE hb hcomm
+  exact P.of_presieve (AlgebraicGeometry.Scheme.Hom.singleton_mem_fppfPrecoverage (T.map h)) fun _ _ ⟨⟩ =>
     (exists_atlas_iff_forall_etale B S hS X P hX).mp hP U a haE
 
 /-- **Stacks 06MJ.** Local Noetherianity passes from the source of a surjective, flat
@@ -83,7 +85,7 @@ This is the case `P = AlgebraicGeometry.IsLocallyNoetherian` of
 locality hypotheses hold for local Noetherianity of schemes. -/
 @[stacks 06MJ]
 theorem isLocallyNoetherian_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -91,11 +93,12 @@ theorem isLocallyNoetherian_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresen
     (hfp : IsLocallyOfFinitePresentation B S hS f)
     (hflat : IsFlat B S hS f)
     (hsurj : IsSurjective B S hS f)
-    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
-    HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+    (hnoeth : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
+    HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
   hasEtaleLocalProperty_of_isSurjective_of_isFlat_of_isLocallyOfFinitePresentation B S hS
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) hX hY f hfp hflat hsurj hnoeth
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) hX hY f hfp hflat hsurj hnoeth
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

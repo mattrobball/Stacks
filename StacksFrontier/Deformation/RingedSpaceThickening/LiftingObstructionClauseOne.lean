@@ -63,9 +63,10 @@ biconditional is the source's own set of morphisms, not a substitute for it.
 * [Stacks Project, Tag 08UG](https://stacks.math.columbia.edu/tag/08UG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Deformation.ToposThickening
 
 universe v u w v' u'
@@ -147,3 +148,4 @@ theorem liftingObstruction_eq_zero_iff_liftDiagram (obj : T)
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

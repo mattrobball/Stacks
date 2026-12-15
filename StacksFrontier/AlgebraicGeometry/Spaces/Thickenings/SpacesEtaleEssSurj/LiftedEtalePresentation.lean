@@ -14,16 +14,18 @@ and the equivalence of spaces-étale sites along a surjective closed immersion a
 inclusion of a first-order thickening.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -126,7 +128,7 @@ structure LiftedEtalePresentation {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   isEtale_c : IsEtale B S hS c
   /-- The chart is surjective. -/
   surjective_c : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) c
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) c
   /-- The projection of the base change of `V`. -/
   a : U ⟶ V
   /-- The projection of the base change of `W`. -/
@@ -201,7 +203,7 @@ theorem nonempty_liftedEtalePresentation_of_charts (f : X ⟶ Y)
     {c : yoneda.obj U ⟶ C.obj.left.obj} {a : U ⟶ V} {b : R ⟶ W} {s t : R ⟶ U}
     (hv : IsEtale B S hS v) (hw : IsEtale B S hS w) (hc : IsEtale B S hS c)
     (hcS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) c)
     (hA : IsPullback (yoneda.map a) (c ≫ C.obj.hom.hom) v f.hom)
     (hC : IsPullback (yoneda.map t) (yoneda.map s) c c)
@@ -349,7 +351,7 @@ theorem nonempty_liftedEtalePresentation_of_charts (f : X ⟶ Y)
       simp only [← Category.assoc, ← Functor.map_comp]
       rw [hμp]
   let : HasPullbacks (BigFppfOver B S hS) := inferInstance
-  obtain ⟨Q, πQ, qQ, hQas, hQ⟩ := hQex (pullback k₁ k₂) (yoneda.map (pullback.fst k₁ k₂) ≫ w)
+  obtain ⟨Q, πQ, qQ, hQas, hQ⟩ := hQex (Limits.pullback k₁ k₂) (yoneda.map (pullback.fst k₁ k₂) ≫ w)
   have hπ₂w : yoneda.map (pullback.snd k₁ k₂) ≫ w = yoneda.map (pullback.fst k₁ k₂) ≫ w :=
     calc yoneda.map (pullback.snd k₁ k₂) ≫ w
         = yoneda.map (pullback.snd k₁ k₂ ≫ k₂) ≫ v := by
@@ -389,10 +391,10 @@ theorem nonempty_liftedEtalePresentation_of_charts (f : X ⟶ Y)
     exact hQ.w.symm
   obtain ⟨τ₀, ⟨hτ₀Q, hτ₀w⟩, -⟩ :=
     existsUnique_hom_presheaf_of_isIntegralHom_of_universallyInjective B S hS f hint hui hsurj
-      (isAlgebraicSpace_yoneda B S hS (pullback k₁ k₂)) hWas hQas hQ w hw
+      (isAlgebraicSpace_yoneda B S hS (Limits.pullback k₁ k₂)) hWas hQas hQ w hw
       (ζ ≫ yoneda.map b) hdt
   obtain ⟨τ, rfl⟩ := yoneda.map_surjective τ₀
-  have htrans : ∀ (k : W ⟶ V) (p : R ⟶ U) (π : pullback k₁ k₂ ⟶ W) (ζ' : Q ⟶ yoneda.obj R),
+  have htrans : ∀ (k : W ⟶ V) (p : R ⟶ U) (π : Limits.pullback k₁ k₂ ⟶ W) (ζ' : Q ⟶ yoneda.obj R),
       yoneda.map b ≫ yoneda.map k = yoneda.map p ≫ yoneda.map a →
       ζ ≫ yoneda.map p = ζ' ≫ yoneda.map p →
       ζ' ≫ yoneda.map b = πQ ≫ yoneda.map π →
@@ -401,7 +403,7 @@ theorem nonempty_liftedEtalePresentation_of_charts (f : X ⟶ Y)
     intro k p π ζ' hkp hζp hζ'b hkv hπw
     apply yoneda.map_injective
     refine hom_ext_presheaf_of_isSurjective B S hS f hsurj
-      (isAlgebraicSpace_yoneda B S hS (pullback k₁ k₂)) hVas hQas hQ v hv
+      (isAlgebraicSpace_yoneda B S hS (Limits.pullback k₁ k₂)) hVas hQas hQ v hv
       (yoneda.map (τ ≫ k)) (yoneda.map (π ≫ k)) ?_ ?_ ?_
     · rwa [Functor.map_comp, Category.assoc, hkv]
     · rwa [Functor.map_comp, Category.assoc, hkv]
@@ -611,3 +613,4 @@ theorem isEquivalence_spacesBaseChange_of_isFirstOrderThickening (f : X ⟶ Y) [
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,17 +34,19 @@ surjective on points and `T` is the single point `f(T')`.
 * [Stacks Project, Tag 0D5E](https://stacks.math.columbia.edu/tag/0D5E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FormalSpace
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An fppf sheaf `W` of `Type (u + 1)` on the big fppf site of `S` *has at most one point*
 when any two of its sections over spectra of fields have a common field extension: for
@@ -52,11 +54,11 @@ sections `w₁` over `Spec K₁` and `w₂` over `Spec K₂`, there are a field 
 `Spec L ⟶ Spec K₁`, `Spec L ⟶ Spec K₂` over `S` along which `w₁` and `w₂` restrict to the same
 section over `Spec L`. -/
 def HasAtMostOnePoint (W : FppfSheaf B S hS) : Prop :=
-  ∀ (K₁ K₂ : Type u) [Field K₁] [Field K₂] (h₁ : B.Contains (Spec (.of K₁)))
-    (h₂ : B.Contains (Spec (.of K₂))) (p₁ : Spec (.of K₁) ⟶ S) (p₂ : Spec (.of K₂) ⟶ S)
+  ∀ (K₁ K₂ : Type u) [Field K₁] [Field K₂] (h₁ : B.Contains (AlgebraicGeometry.Spec (.of K₁)))
+    (h₂ : B.Contains (AlgebraicGeometry.Spec (.of K₂))) (p₁ : AlgebraicGeometry.Spec (.of K₁) ⟶ S) (p₂ : AlgebraicGeometry.Spec (.of K₂) ⟶ S)
     (w₁ : W.obj.obj (op (Over.mk (⟨p₁⟩ : B.obj h₁ ⟶ B.obj hS))))
     (w₂ : W.obj.obj (op (Over.mk (⟨p₂⟩ : B.obj h₂ ⟶ B.obj hS)))),
-    ∃ (L : Type u) (_ : Field L) (hL : B.Contains (Spec (.of L))) (pL : Spec (.of L) ⟶ S)
+    ∃ (L : Type u) (_ : Field L) (hL : B.Contains (AlgebraicGeometry.Spec (.of L))) (pL : AlgebraicGeometry.Spec (.of L) ⟶ S)
       (q₁ : Over.mk (⟨pL⟩ : B.obj hL ⟶ B.obj hS) ⟶ Over.mk (⟨p₁⟩ : B.obj h₁ ⟶ B.obj hS))
       (q₂ : Over.mk (⟨pL⟩ : B.obj hL ⟶ B.obj hS) ⟶ Over.mk (⟨p₂⟩ : B.obj h₂ ⟶ B.obj hS)),
       W.obj.map q₁.op w₁ = W.obj.map q₂.op w₂
@@ -67,7 +69,7 @@ namespace Artin.ContractionSituation.Solution
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : Solution c X)
 
@@ -156,3 +158,4 @@ end Artin.ContractionSituation.Solution
 end AlgebraicGeometry
 
 end
+end Stacks

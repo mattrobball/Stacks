@@ -102,8 +102,8 @@ attribute [local instance] pushforwardLaxMonoidal
 
 include radj
 
-variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
-  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)}
+variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 open SheafOfModules.DifferentialGradedModule
 
@@ -206,7 +206,7 @@ theorem preservesHomotopic_pullbackFunctor :
 
 /-! ### The functor `ℳ ↦ f^*ℳ ⊗_𝒜 𝒩` of Tag 0FTE -/
 
-variable {A₂ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)}
+variable {A₂ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **The functor `K(Mod(ℬ, d)) ⟶ K(Mod(𝒜', d))`, `ℳ ↦ f^*ℳ ⊗_𝒜 𝒩`**, induced on the
 homotopy categories by the pullback along `f` followed by the tensor product with the

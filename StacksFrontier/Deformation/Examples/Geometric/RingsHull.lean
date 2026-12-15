@@ -37,9 +37,10 @@ All of them live in the namespace `Deformation.Examples`.
 * [Stacks Project, Tag 0DY4](https://stacks.math.columbia.edu/tag/0DY4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation.Examples
 
@@ -196,3 +197,4 @@ public theorem exists_hull_isomorphismClasses_ringDeformation_of_finiteType
 end Deformation.Examples
 
 end
+end Stacks

@@ -67,18 +67,20 @@ Stacks 08VD.
 * [Stacks Project, Tag 02X2](https://stacks.math.columbia.edu/tag/02X2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -157,7 +159,7 @@ the direct sum. -/
 @[stacks 09DK "the diagram for a commutative square, in particular for the two projections of a \
   fibre product; `E` is the cone of the map out of the direct sum"]
 noncomputable def fibreProductCotangentCorner (h : p ≫ f = q ≫ g) :
-    { E : Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
+    { E : CategoryTheory.Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
           (fibreProductColumnUnit h) (fibreProductColumnCounit h) //
       (∃ δ : cotangentComplexDerived B S hS p ⟶
           ((derivedPullbackULift p).obj (cotangentComplexDerived B S hS f))⟦(1 : ℤ)⟧,
@@ -175,7 +177,7 @@ noncomputable def fibreProductCotangentCorner (h : p ≫ f = q ≫ g) :
   have h₁ := exists_distTriang_transitivity p f
   have h₂ := exists_distTriang_fibreProductColumn h
   have hc := distinguished_cocone_triangle (fibreProductBiprodMap h)
-  ⟨Triangulated.UpperRightCorner.ofBiprodCone h₁.choose_spec h₂.choose_spec
+  ⟨CategoryTheory.Triangulated.UpperRightCorner.ofBiprodCone h₁.choose_spec h₂.choose_spec
       hc.choose_spec.choose_spec.choose_spec,
     h₁, h₂, ⟨_, _, hc.choose_spec.choose_spec.choose_spec⟩⟩
 
@@ -201,3 +203,4 @@ end FiberProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

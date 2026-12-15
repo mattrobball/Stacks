@@ -48,16 +48,18 @@ underlying set-valued functors of two additive functors into abelian groups is a
 * [Stacks Project, Tag 0733](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section FinalSheaf
 
@@ -123,7 +125,7 @@ lemma sheafSectionsEquivHomFinal_pushforwardSectionsEquiv
 
 end FinalSheaf
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Global sections of a direct image of modules.**  For a morphism `f : X ⟶ Y` of algebraic
@@ -213,3 +215,4 @@ def globalSectionsModulePushforwardIso (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

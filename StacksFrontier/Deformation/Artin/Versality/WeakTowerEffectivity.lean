@@ -31,9 +31,10 @@ thickening.
 * [Stacks Project, Tag 0CYF](https://stacks.math.columbia.edu/tag/0CYF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -96,7 +97,7 @@ lemma isFirstOrderThickening_map_eqToHom_comp {a a' b b' : AlgebraicGeometry.Big
   subst h₁ h₂
   simpa using hg
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A cocone over a tower of first-order thickenings from lift classes.** Let
 `obj 0 ⟶ obj 1 ⟶ ⋯` be a tower in `𝒳` over closed immersions, with composites `c m` lying over
@@ -143,7 +144,7 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClasses
     rw [htoBase]
     exact ker_appTop_sq_of_isFirstOrderThickening _ (hthick m)
   have hR : ∀ m, B.Contains (Spec (.of (R m))) := fun m =>
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
         m).left.property
   -- the structure morphisms factor through `W`
   have hw : ∀ {P P' : AlgebraicGeometry.BigFppfOver B S hS} (g : P ⟶ P'),
@@ -163,9 +164,9 @@ theorem exists_cocone_of_isSquareZeroTowerEffectiveOnClasses
   have hτa : ∀ m, VS.map (p.map (a m)) ≫ τ (m + 1) = τ m := fun m => by
     rw [← cancel_mono W.ι, Category.assoc, hτ, hτ, hw]
   have : IsAffine W := hWaff
-  have hWc : B.Contains W := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) hS
+  have hWc : B.Contains W := lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion W.ι) hS
   have hΛc : B.Contains (Spec Γ(W, ⊤)) :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion (W : Scheme.{u}).isoSpec.inv) hWc
   let toS : Spec (.of (R 0)) ⟶ S := (VS.obj (Y 0)).isoSpec.inv ≫ B.inclusion.map (Y 0).hom
   let β : ∀ m, Γ(W, ⊤) →+* R m := fun m => (τ m).appTop.hom
   have hspec : ∀ m, Spec.map (CommRingCat.ofHom (β m)) ≫ (W : Scheme.{u}).isoSpec.inv ≫ W.ι =
@@ -333,3 +334,4 @@ end Tower
 end Deformation.Artin
 
 end
+end Stacks

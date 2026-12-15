@@ -97,9 +97,10 @@ and is what a stalkwise proof would have started from.
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -419,3 +420,4 @@ def fiberAutEquivLiftsOverBaseTop (P : SchemeDeformationCategory (Λ := Λ) (k :
 end Deformation.Examples
 
 end
+end Stacks

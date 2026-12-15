@@ -117,25 +117,25 @@ degree-`q` cohomology, taken in the unbounded derived category of `A`-modules, o
 derived global sections `RΓ(X, −)` applied to the sheaf placed in degree zero. Naturally in the
 sheaf of modules. -/
 def rightDerivedRestrictScalarsIso (q : ℕ) :
-    (moduleGlobalSections X).rightDerived q ⋙ ModuleCat.restrictScalars (baseRingHom A f) ≅
-      DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f ⋙
+    (AlgebraicGeometry.moduleGlobalSections X).rightDerived q ⋙ ModuleCat.restrictScalars (baseRingHom A f) ≅
+      DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (q : ℤ) :=
   haveI := Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars.{u} (baseRingHom A f)
-  Stacks.Cohomology.ModuleComparison.rightDerivedCompIso (moduleGlobalSections X)
-      (ModuleCat.restrictScalars (baseRingHom A f)) (globalSectionsOver f) (Iso.refl _) q ≪≫
-    (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (globalSectionsOver f)
-      (derivedGlobalSectionsOver f) (derivedGlobalSectionsOverUnit f)
-      (Scheme.Modules.exists_quasiIso_isKInjective X) q).symm
+  Stacks.Cohomology.ModuleComparison.rightDerivedCompIso (AlgebraicGeometry.moduleGlobalSections X)
+      (ModuleCat.restrictScalars (baseRingHom A f)) (AlgebraicGeometry.globalSectionsOver f) (Iso.refl _) q ≪≫
+    (Stacks.DerivedFunctor.singleCompDerivedCompHomologyIsoRightDerived (AlgebraicGeometry.globalSectionsOver f)
+      (AlgebraicGeometry.derivedGlobalSectionsOver f) (AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
+      (AlgebraicGeometry.Scheme.Modules.exists_quasiIso_isKInjective X) q).symm
 
 /-- **The comparison of the two models, whiskered with the adic tower.** This is the shape in
 which the two towers of [Stacks, Tag 02OB] and of [Stacks, Tag 0A0M] are written: on the left the
 tower `n ↦ Hᵖ(X, ℱ/𝓘ⁿℱ)` of `Γ(X, 𝒪_X)`-modules read over `A`, on the right the same tower formed
 in the unbounded derived category. -/
 def adicQuotientRightDerivedRestrictScalarsIso (𝓘 : X.IdealSheafData) (F : X.Modules) (q : ℕ) :
-    (adicQuotientSystem 𝓘 F ⋙ (moduleGlobalSections X).rightDerived q) ⋙
+    (adicQuotientSystem 𝓘 F ⋙ (AlgebraicGeometry.moduleGlobalSections X).rightDerived q) ⋙
         ModuleCat.restrictScalars (baseRingHom A f) ≅
       (adicQuotientSystem 𝓘 F ⋙ DerivedCategory.singleFunctor X.Modules 0 ⋙
-          derivedGlobalSectionsOver f) ⋙
+          AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (q : ℤ) :=
   Functor.isoWhiskerLeft (adicQuotientSystem 𝓘 F) (rightDerivedRestrictScalarsIso f q)
 
@@ -149,10 +149,10 @@ This is what carries the Mittag-Leffler clause of [Stacks, Tag 02OB] to the hypo
 theorem isMittagLefflerCategorical_homologyDerivedGlobalSections (𝓘 : X.IdealSheafData)
     (F : X.Modules) (q : ℕ)
     (h : IsMittagLefflerCategorical
-      (adicQuotientSystem 𝓘 F ⋙ (moduleGlobalSections X).rightDerived q)) :
+      (adicQuotientSystem 𝓘 F ⋙ (AlgebraicGeometry.moduleGlobalSections X).rightDerived q)) :
     IsMittagLefflerCategorical
       ((adicQuotientSystem 𝓘 F ⋙ DerivedCategory.singleFunctor X.Modules 0 ⋙
-          derivedGlobalSectionsOver f) ⋙
+          AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (q : ℤ)) :=
   have : PreservesFiniteLimits (ModuleCat.restrictScalars.{u} (baseRingHom A f)) :=
     Stacks.Cohomology.CechAcyclic.preservesFiniteLimits_restrictScalars.{u} (baseRingHom A f)
@@ -194,10 +194,10 @@ holding it and this one do not import each other, so the discharge is performed 
 with `h02O8` gone. -/
 theorem exists_iso_cohomology_limit_adicQuotients_of_reesFinite
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A)) (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A)) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (hf : AlgebraicGeometry.IsProper f) (q : ℕ)
     (h02O8 : ∀ (A' : Type u) [CommRing A'] [IsNoetherianRing A'] (I' : Ideal A')
@@ -206,11 +206,11 @@ theorem exists_iso_cohomology_limit_adicQuotients_of_reesFinite
       (Stacks.Cohomology.FormalFunctions.cohomologyIdealPowerSystem I' X' F' p').IsReesFinite) :
     Nonempty
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) ((q : ℤ) + 1)).obj
-          ((derivedGlobalSectionsOver f).obj
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj
               (limit (adicQuotientSystem (baseIdealSheaf A I f) F)))) ≅
         limit ((adicQuotientSystem (baseIdealSheaf A I f) F ⋙
-              DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f) ⋙
+              DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} A) ((q : ℤ) + 1))) := by
   obtain ⟨-, -, hML, -⟩ :=
     Stacks.Cohomology.FormalFunctions.exists_uniform_bound_idealPowerQuotient_of_reesFinite

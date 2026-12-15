@@ -25,10 +25,11 @@ small extension already forces the object itself to have a lift.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -169,3 +170,4 @@ public theorem isSmooth_iff_differential_surjective_and_lifts
 end
 
 end Deformation
+end Stacks

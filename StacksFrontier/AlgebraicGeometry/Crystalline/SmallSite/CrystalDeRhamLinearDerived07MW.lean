@@ -34,6 +34,7 @@ of an injective sheaf of `A`-modules (or of `𝒪_{X/S}`-modules) is acyclic for
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,8 +47,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ w₂ w₃ w₄ w₅ w₆ w₇ w₈ u
 
@@ -101,14 +102,14 @@ for `Γ_A(Cris(X/S), -)`**: its underlying abelian sheaf is acyclic for the abel
 sections. -/
 theorem rightAcyclic_baseLinearGlobalSections_toBaseModuleSheaf_obj_of_injective
     (I : ModuleSheaf S) [Injective I] :
-    (baseLinearGlobalSections S).rightAcyclic ((toBaseModuleSheaf S).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (baseLinearGlobalSections S) ((toBaseModuleSheaf S).obj I)) :=
   Stacks.Cohomology.DerivedBaseChangePlus.rightAcyclic_of_rightAcyclic_baseChange (baseForget S)
     (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1})
     (baseLinearGlobalSections S) (globalSections S) (baseLinearGlobalSectionsForgetIso S).symm
     (fun J _ => rightAcyclic_globalSections_baseForget_obj_of_injective S J) _
     (rightAcyclic_toAbelianSheaf_obj_of_injective S I)
 
-variable {S} {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+variable {S} {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 variable (F) in
 /-- **`F[0]` of sheaves of `A`-modules, as an object of `D⁺(Mod_A(Cris(X/S)))`.** -/
@@ -143,7 +144,7 @@ variable (F) in
 def singleFunctorIsoLinearSinglePlus :
     (DerivedCategory.Plus.singleFunctor (BaseModuleSheaf S) 0).obj (linearCrystalSheaf F) ≅
       linearSinglePlus F :=
-  (Functor.singleFunctorPlusIsoCompQh 0).app _ ≪≫
+  (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0).app _ ≪≫
     DerivedCategory.Plus.Qh.mapIso (ObjectProperty.isoMk _
       ((HomotopyCategory.quotient _ _).mapIso
         (HomologicalComplex.extendSingleIso ComplexShape.embeddingUpNat
@@ -158,13 +159,13 @@ acyclic for `Γ_A`, so `R(Γ_A ∘ toBaseModuleSheaf) = RΓ_A ∘ toBaseModuleSh
 def moduleULiftDerivedGlobalSectionsIsoLinear :
     moduleULiftDerivedGlobalSections S F ≅
       (derivedBaseLinearGlobalSectionsFunctor S).obj (linearSinglePlus F) :=
-  (Functor.rightDerivedFunctorPlusNatIso (toBaseModuleSheafGlobalSectionsIso S).symm).app _ ≪≫
-    (Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (toBaseModuleSheaf S)
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (toBaseModuleSheafGlobalSectionsIso S).symm).app _ ≪≫
+    (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic (toBaseModuleSheaf S)
       (baseLinearGlobalSections S)
       (fun I _ => rightAcyclic_baseLinearGlobalSections_toBaseModuleSheaf_obj_of_injective S I)).app
       _ ≪≫
     (baseLinearGlobalSections S).rightDerivedFunctorPlus.mapIso
-      ((toBaseModuleSheaf S).rightDerivedFunctorPlusObjSingleIso ((moduleULift S).obj F) ≪≫
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (toBaseModuleSheaf S) ((moduleULift S).obj F)) ≪≫
         singleFunctorIsoLinearSinglePlus F)
 
 omit [HasDerivedCategory (ModuleSheaf S)] in
@@ -184,7 +185,7 @@ theorem isIso_derivedBaseLinearGlobalSections_map_linearTruncationPlus
     (fun J _ => rightAcyclic_globalSections_baseForget_obj_of_injective S J)
   refine (NatIso.isIso_map_iff e (linearTruncationPlus hF)).1 ?_
   refine (NatIso.isIso_map_iff (Functor.isoWhiskerRight
-    (baseForget S).mapDerivedCategoryPlusFactorsh (globalSections S).rightDerivedFunctorPlus)
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (baseForget S)) (globalSections S).rightDerivedFunctorPlus)
     ((HomotopyCategory.Plus.quotient (BaseModuleSheaf S)).map (linearTruncationPlusHom hF))).2 ?_
   let a : (⟨_, ⟨0, inferInstance⟩⟩ : CochainComplex.Plus
       (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})) ≅ (crystalDeRhamSheafData hF).complexPlus :=
@@ -244,14 +245,14 @@ restriction up to the invertible image of the truncation map. -/
 theorem isIso_derivedGlobalSectionsToAmbient_app_linearDeRhamPlus
     (h : IsIso (crystallineToAmbientDeRham hF B)) :
     IsIso ((CrystallineThickening.derivedGlobalSectionsToAmbient B).app
-      ((baseForget S).mapDerivedCategoryPlus.obj (linearDeRhamPlus hF))) := by
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (baseForget S)).obj (linearDeRhamPlus hF))) := by
   let a : (⟨_, ⟨0, inferInstance⟩⟩ : CochainComplex.Plus
       (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})) ≅ (crystalDeRhamSheafData hF).complexPlus :=
     ObjectProperty.isoMk _ (crystalDeRhamLinearComplexForgetIso hF)
-  let eK : (baseForget S).mapDerivedCategoryPlus.obj (linearDeRhamPlus hF) ≅
+  let eK : (CategoryTheory.Functor.mapDerivedCategoryPlus (baseForget S)).obj (linearDeRhamPlus hF) ≅
       DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient _).obj
         (crystalDeRhamSheafData hF).complexPlus) :=
-    (baseForget S).mapDerivedCategoryPlusFactorsh.app _ ≪≫
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (baseForget S)).app _ ≪≫
       DerivedCategory.Plus.Qh.mapIso ((HomotopyCategory.Plus.quotient _).mapIso a)
   rw [NatTrans.isIso_app_iff_of_iso _ eK]
   have h1 := truncation_comp_crystallineToAmbientDeRham hF B
@@ -281,3 +282,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

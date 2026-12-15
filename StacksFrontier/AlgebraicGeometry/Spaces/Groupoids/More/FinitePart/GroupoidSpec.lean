@@ -32,9 +32,10 @@ and inverses in a groupoid are unique.
 * [Stacks Project, Tag 04RU](https://stacks.math.columbia.edu/tag/04RU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -64,20 +65,21 @@ theorem inverseArrow_eq (P P' : PointwiseGroupoid source target comp) (a : R) :
 end Deformation.PointwiseGroupoid
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_GroupoidSpec
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_GroupoidSpec
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) : HasLimit (cospan f g) :=
   hasPullbacks_presheaf_GroupoidSpec.has_limit _
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS B}
 
 /-- **Stacks 04RT, the finite part of a groupoid.** Let `(U, R, s, t, c, e, i)` be a groupoid in
@@ -192,3 +194,4 @@ theorem finitePartGroupoid_spec (hsep : Space.IsSeparated C S hS G.source.hom)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

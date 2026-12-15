@@ -64,11 +64,11 @@ universe u
 namespace AlgebraicGeometry.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] hasSheafCompose_forget₂_ringCat
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 section Terminal
 
-variable (X : RingedSite.{u, u, u}) {T : X.C} (hT : IsTerminal T)
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) {T : X.C} (hT : IsTerminal T)
 
 /-- **A section of `𝒪` over a terminal object of the site, read as a compatible family of local
 sections**, as a ring map `𝒪(T) ⟶ Γ(𝒞, 𝒪)`. Its value over an object `V` is the restriction of the
@@ -76,8 +76,8 @@ section along the unique arrow `V ⟶ T`.
 
 This is the ring map which makes `𝒪` a sheaf of `𝒪(T)`-algebras; on the site of opens of a ringed
 space, with `T = ⊤`, it is the map which reads a global function as a compatible family. -/
-def terminalSectionsRingHom :
-    sectionRing X T →+*
+def _root_.Stacks.AlgebraicGeometry.RingedSite.terminalSectionsRingHom :
+    Stacks.AlgebraicGeometry.RingedSite.sectionRing X T →+*
       RingCat.sectionsSubring ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj where
   toFun b :=
     ⟨(Stacks.SheafOfModules.terminalSection ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) T hT
@@ -91,9 +91,9 @@ def terminalSectionsRingHom :
 
 /-- **The compatible family attached to a section over a terminal object has that section as its
 value there**: restricting along the identity changes nothing. -/
-theorem sectionsEval_comp_terminalSectionsRingHom :
-    (sectionsEval (X := X) (op T)).comp (terminalSectionsRingHom X hT) =
-      RingHom.id (sectionRing X T) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsEval_comp_terminalSectionsRingHom :
+    (Stacks.AlgebraicGeometry.RingedSite.sectionsEval (X := X) (op T)).comp (Stacks.AlgebraicGeometry.RingedSite.terminalSectionsRingHom X hT) =
+      RingHom.id (Stacks.AlgebraicGeometry.RingedSite.sectionRing X T) := by
   refine RingHom.ext (fun b => ?_)
   change ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj.map (hT.from T).op b = b
   rw [show hT.from T = 𝟙 T from hT.hom_ext _ _, op_id,
@@ -103,12 +103,12 @@ theorem sectionsEval_comp_terminalSectionsRingHom :
 /-- The two readings of a section over a terminal object as a global section of `𝒪` — through
 `AlgebraicGeometry.RingedSite.terminalSectionsRingHom` and through
 `AlgebraicGeometry.RingedSite.globalSectionOfTerminalSection` — agree. -/
-theorem globalSectionOfSections_terminalSectionsRingHom (b : sectionRing X T) :
-    globalSectionOfSections (X := X) (terminalSectionsRingHom X hT b) =
-      globalSectionOfTerminalSection (X := X) hT b := by
-  refine (Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
-  exact (globalSectionVal_globalSectionOfSections _ V).trans
-    (globalSectionVal_globalSectionOfTerminalSection (X := X) hT b V).symm
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSections_terminalSectionsRingHom (b : Stacks.AlgebraicGeometry.RingedSite.sectionRing X T) :
+    Stacks.AlgebraicGeometry.RingedSite.globalSectionOfSections (X := X) (Stacks.AlgebraicGeometry.RingedSite.terminalSectionsRingHom X hT b) =
+      Stacks.AlgebraicGeometry.RingedSite.globalSectionOfTerminalSection (X := X) hT b := by
+  refine (Stacks.CategoryTheory.Presheaf.globalSectionsEquivSections _).injective (Subtype.ext (funext fun V => ?_))
+  exact (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfSections _ V).trans
+    (Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_globalSectionOfTerminalSection (X := X) hT b V).symm
 
 end Terminal
 
@@ -116,7 +116,7 @@ end AlgebraicGeometry.RingedSite
 
 namespace Stacks.Algebraization
 
-open AlgebraicGeometry.RingedSite
+open _root_.AlgebraicGeometry.RingedSite
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -129,18 +129,18 @@ the inclusions of the open sets. -/
 def baseSiteRingHom :
     A →+* RingCat.sectionsSubring
       ((Stacks.SheafOfModules.Tensor.ringSheaf (opensRingedSite X.sheaf).O)).obj :=
-  (terminalSectionsRingHom (opensRingedSite X.sheaf)
+  (AlgebraicGeometry.RingedSite.terminalSectionsRingHom (opensRingedSite X.sheaf)
       (T := (⊤ : Opens X)) isTerminalTop).comp
     ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom
 
 /-- Evaluating `Stacks.Algebraization.baseSiteRingHom` at the terminal open returns the ring map
 `A ≅ Γ(Spec A, 𝒪) ⟶ Γ(X, 𝒪_X)` it was built from. -/
 theorem sectionsEval_comp_baseSiteRingHom :
-    (sectionsEval (X := opensRingedSite X.sheaf)
+    (AlgebraicGeometry.RingedSite.sectionsEval (X := opensRingedSite X.sheaf)
         (op (⊤ : Opens X))).comp (baseSiteRingHom f) =
       ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom :=
   RingHom.ext fun a =>
-    RingHom.congr_fun (sectionsEval_comp_terminalSectionsRingHom (opensRingedSite X.sheaf)
+    RingHom.congr_fun (AlgebraicGeometry.RingedSite.sectionsEval_comp_terminalSectionsRingHom (opensRingedSite X.sheaf)
       (T := (⊤ : Opens X)) isTerminalTop) (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom a)
 
 /-- **`Γ(X, -)` read on the small Zariski site**: the `A`-linear global sections
@@ -150,25 +150,25 @@ The two spellings of the category of `𝒪_X`-modules — `X.Modules` and
 `SheafOfModules ((Stacks.SheafOfModules.Tensor.ringSheaf (opensRingedSite X.sheaf).O))` — are
 definitionally equal but not syntactically so. -/
 def siteGlobalSections : X.Modules ⥤ ModuleCat.{u} A :=
-  moduleGlobalSectionsOver (opensRingedSite X.sheaf) A (baseSiteRingHom f)
+  AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver (opensRingedSite X.sheaf) A (baseSiteRingHom f)
 
 /-- The `A`-linear global sections functor `Stacks.Algebraization.siteGlobalSections` is
 additive. -/
 instance siteGlobalSections_additive : (siteGlobalSections f).Additive :=
-  moduleGlobalSectionsOver_additive (opensRingedSite X.sheaf) A (baseSiteRingHom f)
+  AlgebraicGeometry.RingedSite.moduleGlobalSectionsOver_additive (opensRingedSite X.sheaf) A (baseSiteRingHom f)
 
 /-- **`RΓ(𝒞, -)` read on the small Zariski site**: the `A`-linear unbounded derived global
 sections of the ringed site of `X`, ascribed as a functor out of `D(𝒪_X)`. -/
 def siteDerivedGlobalSections :
     DerivedCategory X.Modules ⥤ DerivedCategory (ModuleCat.{u} A) :=
-  derivedGlobalSectionsOverUnbounded (opensRingedSite X.sheaf) A (baseSiteRingHom f)
+  AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded (opensRingedSite X.sheaf) A (baseSiteRingHom f)
 
 /-- The comparison exhibiting `Stacks.Algebraization.siteDerivedGlobalSections` as the total right
 derived functor of `Stacks.Algebraization.siteGlobalSections`. -/
 def siteDerivedGlobalSectionsUnit :
     (siteGlobalSections f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
       DerivedCategory.Qh ⋙ siteDerivedGlobalSections f :=
-  derivedGlobalSectionsOverUnboundedUnit (opensRingedSite X.sheaf) A (baseSiteRingHom f)
+  AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnboundedUnit (opensRingedSite X.sheaf) A (baseSiteRingHom f)
 
 /-- `Stacks.Algebraization.siteDerivedGlobalSections` is the total right derived functor of
 `Stacks.Algebraization.siteGlobalSections` with respect to the quasi-isomorphisms, via
@@ -176,7 +176,7 @@ def siteDerivedGlobalSectionsUnit :
 instance siteDerivedGlobalSections_isRightDerivedFunctor :
     (siteDerivedGlobalSections f).IsRightDerivedFunctor (siteDerivedGlobalSectionsUnit f)
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ)) :=
-  derivedGlobalSectionsOverUnbounded_isRightDerivedFunctor (opensRingedSite X.sheaf) A
+  AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded_isRightDerivedFunctor (opensRingedSite X.sheaf) A
     (baseSiteRingHom f)
 
 /-- **`Hom_{𝒪_X}(𝒪_X, -) ≅ Γ(X, -)` as `A`-linear functors.** The `A`-linear global sections of
@@ -187,8 +187,8 @@ the small Zariski site of `X`, taken along `Stacks.Algebraization.baseSiteRingHo
 `AlgebraicGeometry.RingedSite.moduleGlobalSectionsOverIsoSectionsTerminal`, and the scalars match
 by `Stacks.Algebraization.sectionsEval_comp_baseSiteRingHom`. -/
 def globalSectionsOverSiteIso :
-    siteGlobalSections f ≅ _root_.AlgebraicGeometry.globalSectionsOver f :=
-  moduleGlobalSectionsOverIsoSectionsTerminal (opensRingedSite X.sheaf) A
+    siteGlobalSections f ≅ AlgebraicGeometry.globalSectionsOver f :=
+  AlgebraicGeometry.RingedSite.moduleGlobalSectionsOverIsoSectionsTerminal (opensRingedSite X.sheaf) A
       (baseSiteRingHom f) (T := (⊤ : Opens X)) isTerminalTop ≪≫
     eqToIso (by rw [sectionsEval_comp_baseSiteRingHom f]; rfl)
 
@@ -201,12 +201,12 @@ Both are total right derived functors along `DerivedCategory.Qh` of the two isom
 `K(Mod 𝒪_X) ⥤ D(A)` induced by `Stacks.Algebraization.globalSectionsOverSiteIso`, so they are
 identified by the uniqueness of right derived functors. -/
 def derivedGlobalSectionsOverSiteIso :
-    siteDerivedGlobalSections f ≅ _root_.AlgebraicGeometry.derivedGlobalSectionsOver f :=
+    siteDerivedGlobalSections f ≅ AlgebraicGeometry.derivedGlobalSectionsOver f :=
   Functor.rightDerivedNatIso _ _ (siteDerivedGlobalSectionsUnit f)
-    (_root_.AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
+    (AlgebraicGeometry.derivedGlobalSectionsOverUnit f)
     (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))
     (Functor.isoWhiskerRight
-      (Functor.mapHomotopyCategoryNatIso (globalSectionsOverSiteIso f) (ComplexShape.up ℤ))
+      (CategoryTheory.Functor.mapHomotopyCategoryNatIso (globalSectionsOverSiteIso f) (ComplexShape.up ℤ))
       DerivedCategory.Qh)
 
 /-- `Stacks.Algebraization.siteDerivedGlobalSections` is, by definition, the `A`-linear unbounded
@@ -214,7 +214,7 @@ derived global sections functor of the ringed site of `X` along
 `Stacks.Algebraization.baseSiteRingHom`. -/
 theorem siteDerivedGlobalSections_eq :
     siteDerivedGlobalSections f =
-      derivedGlobalSectionsOverUnbounded (opensRingedSite X.sheaf) A (baseSiteRingHom f) :=
+      AlgebraicGeometry.RingedSite.derivedGlobalSectionsOverUnbounded (opensRingedSite X.sheaf) A (baseSiteRingHom f) :=
   rfl
 
 end Stacks.Algebraization

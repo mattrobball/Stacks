@@ -26,7 +26,7 @@ same: the identity functor of `D(𝒪_X)` is a left derived functor of degreewis
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedPullbackAlongIso
 

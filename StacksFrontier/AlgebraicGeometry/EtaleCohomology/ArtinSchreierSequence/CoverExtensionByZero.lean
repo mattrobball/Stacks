@@ -56,7 +56,7 @@ def etaleRestrictionAdditiveSheafIso {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] 
 
 /-- `Ext` groups between isomorphic objects are isomorphic. -/
 def extIsoCongr {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C] {A A' B B' : C}
-    (eA : A ≅ A') (eB : B ≅ B') (n : ℕ) : Ext.{w} A B n ≃+ Ext.{w} A' B' n :=
+    (eA : A ≅ A') (eB : B ≅ B') (n : ℕ) : CategoryTheory.Abelian.Ext.{w} A B n ≃+ CategoryTheory.Abelian.Ext.{w} A' B' n :=
   ((((extFunctor.{w} n).mapIso eA.symm.op).app B) ≪≫
     ((extFunctor.{w} n).obj (op A')).mapIso eB).addCommGroupIsoToAddEquiv
 
@@ -76,7 +76,7 @@ theorem subsingleton_ext_one_inverseImage_extensionByZeroOfRestriction (W : X.Op
     [IsAffine (pullback W.ι g)]
     [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
     [HasExt.{w} (Sheaf (pullback W.ι g).smallEtaleTopology AddCommGrpCat.{u + 1})] :
-    Subsingleton (Ext.{w} ((etaleAbelianInverseImage.{u, 0} g).obj
+    Subsingleton (CategoryTheory.Abelian.Ext.{w} ((etaleAbelianInverseImage.{u, 0} g).obj
       ((extensionByZeroOfRestriction.{u, 0} W.ι).obj (etaleConstantInt X)))
       (additiveSheaf.{u, u + 1} Y) 1) := by
   let j' := pullback.snd W.ι g
@@ -97,7 +97,7 @@ theorem subsingleton_ext_one_inverseImage_extensionByZeroOfRestriction (W : X.Op
     subsingleton_sheafH_additiveSheaf_of_isZero_hgroup _ 1 one_pos
       (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen _
         (SheafOfModules.unit (pullback W.ι g).ringCatSheaf) ⊤ (isAffineOpen_top _) 1 one_pos)
-  have h₁ : Subsingleton (Ext.{w} K ((etaleRestriction.{u, 0} j').obj
+  have h₁ : Subsingleton (CategoryTheory.Abelian.Ext.{w} K ((etaleRestriction.{u, 0} j').obj
       (additiveSheaf.{u, u + 1} Y)) 1) :=
     (extIsoCongr e₂ (etaleRestrictionAdditiveSheafIso j') 1).injective.subsingleton
   have h₂ := (Stacks.Cohomology.OverObjectCohomology.extAdjEquiv
@@ -132,7 +132,7 @@ def opensEtaleFinalIsTerminal : IsTerminal (opensEtaleFinal W) :=
 
 /-- The open subscheme `W`, as an object of the small étale site of `X`. -/
 abbrev opensEtaleObject : X.Etale :=
-  (Scheme.Etale.smallEtaleCompose W.ι).obj (opensEtaleFinal W)
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose W.ι).obj (opensEtaleFinal W)
 
 /-- **Morphisms `j_! j^{-1} ℤ_X ⟶ H` are the sections of `H` over `W`**, additively: the
 adjunction `j_! ⊣ j^{-1}`, the identification of `j^{-1} ℤ_X` with the constant sheaf, the

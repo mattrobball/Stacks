@@ -76,9 +76,10 @@ carries no attribute either.
 * [Stacks Project, Tag 0FPC](https://stacks.math.columbia.edu/tag/0FPC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.AlgebraicGeometry
   Opposite
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.DualityDescent
@@ -244,7 +245,7 @@ theorem reseatIso_comp_derivedTensorComparisonHom
     (hA : Stacks.SheafOfModules.KFlat X.O A)
     (hB : Stacks.SheafOfModules.KFlat X.O B) :
     letI := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-    (reseatIso (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
+    (CategoryTheory.MonoidalCategory.reseatIso (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
             (derivedTensorReseatDatum X))
           (DerivedCategory.Q.obj A) (DerivedCategory.Q.obj B)).hom ≫
         derivedTensorComparisonHom X A B hA hB =
@@ -296,7 +297,7 @@ theorem derivedAssociator_comparison
     (hD : Stacks.SheafOfModules.KFlat X.O D) :
     DerivedAssociatorComparison X A B D hA hB hD :=
   let := Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal X.O
-  reseat_associator_comp_of_eq
+  CategoryTheory.MonoidalCategory.reseat_associator_comp_of_eq
     (Stacks.SheafOfModules.DerivedMonoidal.derivedTensorMonoidalIso X.O
       (derivedTensorReseatDatum X))
     (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso X.O)
@@ -428,3 +429,4 @@ theorem derivedAssociator_toTensor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

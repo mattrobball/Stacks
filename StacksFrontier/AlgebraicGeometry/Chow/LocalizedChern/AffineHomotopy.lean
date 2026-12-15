@@ -228,7 +228,7 @@ theorem isPullback_testBaseChange (v : T ⟶ V) :
 
 /-- **The identification along a test morphism through `V`**: for `v : T ⟶ V` over `g`, the base
 change of `Z' ⟶ V` along `v` is `Z ×_X T`. -/
-noncomputable def testIso (v : T ⟶ V) (hv : v ≫ π = g) : pullback z' v ≅ ZT :=
+noncomputable def testIso (v : T ⟶ V) (hv : v ≫ π = g) : Limits.pullback z' v ≅ ZT :=
   (hv ▸ isPullback_testBaseChange sqZ v).isoIsPullback _ _ sqT
 
 /-- `testIso` commutes with the projections to `Z`. -/
@@ -252,7 +252,7 @@ theorem testMap_w : (pullback.fst z' h ≫ zf) ≫ z = (pullback.snd z' h ≫ pr
     Category.assoc, sqA.w]
 
 /-- The comparison morphism from the base change of `Z' ⟶ V` along `h : A ⟶ V` to `Z ×_X T`. -/
-noncomputable def testMap : pullback z' h ⟶ ZT :=
+noncomputable def testMap : Limits.pullback z' h ⟶ ZT :=
   sqT.lift (pullback.fst z' h ≫ zf) (pullback.snd z' h ≫ pr) (testMap_w sqZ sqA)
 
 /-- `testMap` commutes with the projections to `Z`. -/
@@ -278,7 +278,7 @@ theorem isPullback_testMap :
 /-- The inverse image of a divisor mapping isomorphically to `X` maps isomorphically to
 `Z ×_X T`. -/
 private theorem isIso_subschemeι_comp_testMap (J : V.IdealSheafData) [IsIso (J.subschemeι ≫ π)]
-    (J' : (pullback z' h).IdealSheafData) (hJ : J' = J.comap (pullback.snd z' h ≫ h)) :
+    (J' : (Limits.pullback z' h).IdealSheafData) (hJ : J' = J.comap (pullback.snd z' h ≫ h)) :
     IsIso (J'.subschemeι ≫ testMap sqZ sqA sqT) := by
   subst hJ
   exact isIso_comap_subschemeι_comp_of_isPullback (isPullback_testMap sqZ sqA sqT) _
@@ -296,7 +296,7 @@ theorem testStructure_eq (C : ChowSituation.{u}) (f : X ⟶ C.S) : pr ≫ g ≫ 
 
 /-- The invertible module of the divisor pulled back to `Z' ×_V A`. -/
 abbrev SectionDivisor.testL (D : SectionDivisor π) (z' : Z' ⟶ V) (h : A ⟶ V) :
-    (pullback z' h).Modules :=
+    (Limits.pullback z' h).Modules :=
   (Scheme.Modules.pullback (pullback.snd z' h)).obj (D.pullbackL h)
 
 /-- The section of the divisor pulled back to `Z' ×_V A`. -/
@@ -306,14 +306,14 @@ abbrev SectionDivisor.testS (D : SectionDivisor π) (z' : Z' ⟶ V) (h : A ⟶ V
 
 /-- The invertible module of the divisor pulled back to `Z' ×_V A` is invertible. -/
 instance (D : SectionDivisor π) (z' : Z' ⟶ V) (h : A ⟶ V) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible (pullback z' h).sheaf.obj
-      (pullback z' h).ringCatSheaf.property (D.testL z' h) :=
+    AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback z' h).sheaf.obj
+      (Limits.pullback z' h).ringCatSheaf.property (D.testL z' h) :=
   Stacks.ChernCap42.isInvertible_sheafObj_modulePullback _ _
 
 omit [LocallyOfFiniteType π] [Flat π] [LocallyOfFiniteType z'] in
 /-- The divisor pulled back to `Z' ×_V A` is the inverse image of `D`. -/
 theorem SectionDivisor.zeroScheme_testL (D : SectionDivisor π) :
-    Stacks.Divisors.zeroScheme (pullback z' h) (D.testL z' h) (D.testS z' h) =
+    Stacks.Divisors.zeroScheme (Limits.pullback z' h) (D.testL z' h) (D.testS z' h) =
       D.divisor.comap (pullback.snd z' h ≫ h) := by
   rw [Stacks.Divisors.zeroScheme_pullback]
   exact (congrArg (fun J => Scheme.IdealSheafData.comap J _) (D.pullbackDivisor_eq _)).trans
@@ -322,7 +322,7 @@ theorem SectionDivisor.zeroScheme_testL (D : SectionDivisor π) :
 /-- The section presented by a divisor is locally of finite type. -/
 instance (D : SectionDivisor π) : LocallyOfFiniteType D.section := by
   have : LocallyOfFiniteType (D.section ≫ π) := by rw [SectionDivisor.section_comp]; infer_instance
-  exact LocallyOfFiniteType.of_comp (f := D.section) (g := π) this
+  exact AlgebraicGeometry.LocallyOfFiniteType.of_comp (f := D.section) (g := π) this
 
 omit [Flat π] in
 include sqA in
@@ -336,7 +336,7 @@ theorem SectionDivisor.cap_section_eq_gysin (c : BivariantClass C (gysinSystemOf
     haveI := D.isIso_pullbackDivisor sqA
     c.cap (g ≫ D.section) k (chowGroupCongr C (by simp) k α) =
       chowPushforwardOfIso C
-        ((Stacks.Divisors.zeroScheme (pullback z' h) (D.testL z' h) (D.testS z' h)).subschemeι ≫
+        ((Stacks.Divisors.zeroScheme (Limits.pullback z' h) (D.testL z' h) (D.testS z' h)).subschemeι ≫
           (pullback.fst z' h ≫ (z' ≫ (π ≫ f))))
         (pullback.fst z' (g ≫ D.section) ≫ (z' ≫ (π ≫ f)))
         ((bivariantDivisorBaseChangeIso z' h (D.pullbackL h) (D.pullbackS h)).inv ≫
@@ -388,12 +388,12 @@ omit [LocallyOfFiniteType π] [Flat π] [LocallyOfFiniteType z'] in
 include sqZ sqA sqT in
 /-- **The identifications compose to the identity of `Z ×_X T`.** -/
 theorem SectionDivisor.test_comp_eq_id (D : SectionDivisor π) :
-    haveI : IsIso ((Stacks.Divisors.zeroScheme (pullback z' h) (D.testL z' h)
+    haveI : IsIso ((Stacks.Divisors.zeroScheme (Limits.pullback z' h) (D.testL z' h)
         (D.testS z' h)).subschemeι ≫ testMap sqZ sqA sqT) := by
       rw [D.zeroScheme_testL]
       exact isIso_comap_subschemeι_comp_of_isPullback (isPullback_testMap sqZ sqA sqT) _
     haveI := D.isIso_pullbackDivisor sqA
-    inv ((Stacks.Divisors.zeroScheme (pullback z' h) (D.testL z' h)
+    inv ((Stacks.Divisors.zeroScheme (Limits.pullback z' h) (D.testL z' h)
         (D.testS z' h)).subschemeι ≫ testMap sqZ sqA sqT) ≫
         (((bivariantDivisorBaseChangeIso z' h (D.pullbackL h) (D.pullbackS h)).inv ≫
           (testBaseChangeIso z' (g ≫ D.section) ((D.pullbackDivisor h).subschemeι ≫ pr)
@@ -407,7 +407,7 @@ theorem SectionDivisor.test_comp_eq_id (D : SectionDivisor π) :
         (D.pullbackDivisor_subschemeι_comp_section sqA)).hom ≫
       (testIso sqZ sqT (g ≫ D.section) (by simp)).hom =
       (bivariantDivisorBaseChangeIso z' h (D.pullbackL h) (D.pullbackS h)).hom ≫
-        ((Stacks.Divisors.zeroScheme (pullback z' h) (D.testL z' h)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback z' h) (D.testL z' h)
           (D.testS z' h)).subschemeι ≫ testMap sqZ sqA sqT) := by
     refine sqT.hom_ext ?_ ?_
     · rw [Category.assoc, testIso_hom_fst, testBaseChangeIso_hom_fst_assoc,

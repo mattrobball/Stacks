@@ -83,19 +83,21 @@ of its object and arrow spaces with source, target, identity and inverse
 stage objects; composable pairs over the limit; and statements holding at every late enough stage.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ConventionalStackDescentSystem
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I] (C : ConventionalStackDescentSystem B S hS hZ I)
 
 /-- An object at a stage `X_i` of the system which is an algebraic space of finite presentation
@@ -120,14 +122,14 @@ noncomputable def restrictHom {b j k : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E :
     {Y Z : Over (C.diagram.obj b)}
     (m : (Over.pullback (C.diagram.map e)).obj Y ⟶ (Over.pullback (C.diagram.map e)).obj Z) :
     (Over.pullback (C.diagram.map E)).obj Y ⟶ (Over.pullback (C.diagram.map E)).obj Z :=
-  Over.transportHom (C.diagram.map a) (C.diagram.map e) (C.diagram.map E)
+  CategoryTheory.Over.transportHom (C.diagram.map a) (C.diagram.map e) (C.diagram.map E)
     (by rw [← w, C.diagram.map_comp]) m
 
 /-- **A morphism at a stage, read over the limit.** -/
 noncomputable def limitHom {b j : Iᵒᵖ} (e : j ⟶ b) {Y Z : Over (C.diagram.obj b)}
     (m : (Over.pullback (C.diagram.map e)).obj Y ⟶ (Over.pullback (C.diagram.map e)).obj Z) :
     (Over.pullback (limit.π C.diagram b)).obj Y ⟶ (Over.pullback (limit.π C.diagram b)).obj Z :=
-  Over.transportHom (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
+  CategoryTheory.Over.transportHom (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
     (limit.w C.diagram e) m
 
 /-- Restriction to a later stage preserves composition. -/
@@ -136,13 +138,13 @@ theorem restrictHom_comp {b j k : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E : k �
     (m : (Over.pullback (C.diagram.map e)).obj Y ⟶ (Over.pullback (C.diagram.map e)).obj Z)
     (m' : (Over.pullback (C.diagram.map e)).obj Z ⟶ (Over.pullback (C.diagram.map e)).obj W) :
     C.restrictHom e a E w (m ≫ m') = C.restrictHom e a E w m ≫ C.restrictHom e a E w m' :=
-  Over.transportHom_comp _ _ _ _ m m'
+  CategoryTheory.Over.transportHom_comp _ _ _ _ m m'
 
 /-- Restriction to a later stage preserves identities. -/
 theorem restrictHom_id {b j k : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E : k ⟶ b) (w : a ≫ e = E)
     (Y : Over (C.diagram.obj b)) :
     C.restrictHom e a E w (𝟙 ((Over.pullback (C.diagram.map e)).obj Y)) = 𝟙 _ :=
-  Over.transportHom_id _ _ _ _ Y
+  CategoryTheory.Over.transportHom_id _ _ _ _ Y
 
 /-- The restriction of the base change of a morphism at the base stage is its base change to the
 later stage. -/
@@ -150,26 +152,26 @@ theorem restrictHom_map {b j k : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E : k ⟶
     {Y Z : Over (C.diagram.obj b)} (m₀ : Y ⟶ Z) :
     C.restrictHom e a E w ((Over.pullback (C.diagram.map e)).map m₀) =
       (Over.pullback (C.diagram.map E)).map m₀ :=
-  Over.transportHom_map _ _ _ _ m₀
+  CategoryTheory.Over.transportHom_map _ _ _ _ m₀
 
 /-- Reading over the limit preserves composition. -/
 theorem limitHom_comp {b j : Iᵒᵖ} (e : j ⟶ b) {Y Z W : Over (C.diagram.obj b)}
     (m : (Over.pullback (C.diagram.map e)).obj Y ⟶ (Over.pullback (C.diagram.map e)).obj Z)
     (m' : (Over.pullback (C.diagram.map e)).obj Z ⟶ (Over.pullback (C.diagram.map e)).obj W) :
     C.limitHom e (m ≫ m') = C.limitHom e m ≫ C.limitHom e m' :=
-  Over.transportHom_comp _ _ _ _ m m'
+  CategoryTheory.Over.transportHom_comp _ _ _ _ m m'
 
 /-- Reading over the limit preserves identities. -/
 theorem limitHom_id {b j : Iᵒᵖ} (e : j ⟶ b) (Y : Over (C.diagram.obj b)) :
     C.limitHom e (𝟙 ((Over.pullback (C.diagram.map e)).obj Y)) = 𝟙 _ :=
-  Over.transportHom_id _ _ _ _ Y
+  CategoryTheory.Over.transportHom_id _ _ _ _ Y
 
 /-- The reading over the limit of the base change of a morphism at the base stage is its base
 change to the limit. -/
 theorem limitHom_map {b j : Iᵒᵖ} (e : j ⟶ b) {Y Z : Over (C.diagram.obj b)} (m₀ : Y ⟶ Z) :
     C.limitHom e ((Over.pullback (C.diagram.map e)).map m₀) =
       (Over.pullback (limit.π C.diagram b)).map m₀ :=
-  Over.transportHom_map _ _ _ _ m₀
+  CategoryTheory.Over.transportHom_map _ _ _ _ m₀
 
 /-- Reading over the limit does not see a restriction. -/
 theorem limitHom_restrictHom {b j k : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E : k ⟶ b) (w : a ≫ e = E)
@@ -177,8 +179,8 @@ theorem limitHom_restrictHom {b j k : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E : 
     (m : (Over.pullback (C.diagram.map e)).obj Y ⟶ (Over.pullback (C.diagram.map e)).obj Z) :
     C.limitHom E (C.restrictHom e a E w m) = C.limitHom e m := by
   unfold limitHom restrictHom
-  rw [Over.transportHom_transportHom]
-  exact Over.transportHom_congr (limit.w C.diagram a) _ _ _ _ m
+  rw [CategoryTheory.Over.transportHom_transportHom]
+  exact CategoryTheory.Over.transportHom_congr (limit.w C.diagram a) _ _ _ _ m
 
 /-- Restricting twice is restricting once. -/
 theorem restrictHom_restrictHom {b j k l : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) (E : k ⟶ b)
@@ -188,8 +190,8 @@ theorem restrictHom_restrictHom {b j k l : Iᵒᵖ} (e : j ⟶ b) (a : k ⟶ j) 
     C.restrictHom E a' E' w' (C.restrictHom e a E w m) =
       C.restrictHom e (a' ≫ a) E' (by rw [Category.assoc, w, w']) m := by
   unfold restrictHom
-  rw [Over.transportHom_transportHom]
-  exact Over.transportHom_congr (C.diagram.map_comp a' a).symm _ _ _ _ m
+  rw [CategoryTheory.Over.transportHom_transportHom]
+  exact CategoryTheory.Over.transportHom_congr (C.diagram.map_comp a' a).symm _ _ _ _ m
 
 /-- **Fullness of Stacks 07SK at a base stage.** Every morphism over the limit between the base
 changes of two stage objects is the reading over the limit of a morphism at some later stage. -/
@@ -213,17 +215,17 @@ theorem exists_limitHom_eq {b : Iᵒᵖ} {Y Z : Over (C.diagram.obj b)} (hY : C.
       Over.Hom.left γ.hom ≫ pullback.fst T.hom (limit.π C.diagram b) =
         pullback.fst ((Over.pullback (C.diagram.map e)).obj T).hom (limit.π C.diagram j) ≫
           pullback.fst T.hom (C.diagram.map e) →
-      γ.hom = (Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e)
+      γ.hom = (CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e)
         (limit.π C.diagram b) (limit.w C.diagram e)).hom.app T := fun T γ hγ => by
     apply Over.OverMorphism.ext
     apply pullback.hom_ext
-    · rw [Over.pullbackPasteIso_hom_app_left_fst]
+    · rw [CategoryTheory.Over.pullbackPasteIso_hom_app_left_fst]
       exact hγ
-    · exact (Over.w γ.hom).trans (Over.w ((Over.pullbackPasteIso (limit.π C.diagram j)
+    · exact (Over.w γ.hom).trans (Over.w ((CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j)
         (C.diagram.map e) (limit.π C.diagram b) (limit.w C.diagram e)).hom.app T)).symm
   have hαe := key Y α hα
   have hβe := key Z β hβ
-  unfold limitHom Over.transportHom
+  unfold limitHom CategoryTheory.Over.transportHom
   rw [← hβe, ← hcomm, ← Category.assoc, hαe]
   simp
 
@@ -237,11 +239,11 @@ theorem exists_restrictHom_eq_of_limitHom_eq {b j : Iᵒᵖ} (e : j ⟶ b)
       C.restrictHom e a (a ≫ e) rfl m = C.restrictHom e a (a ≫ e) rfl m' := by
   have h' : (Over.pullback (limit.π C.diagram j)).map m =
       (Over.pullback (limit.π C.diagram j)).map m' := by
-    have := congrArg (fun t => (Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e)
+    have := congrArg (fun t => (CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e)
       (limit.π C.diagram b) (limit.w C.diagram e)).hom.app Y ≫ t ≫
-        (Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e)
+        (CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e)
           (limit.π C.diagram b) (limit.w C.diagram e)).inv.app Z) h
-    simp only [limitHom, Over.transportHom, Category.assoc, Iso.hom_inv_id_app_assoc,
+    simp only [limitHom, CategoryTheory.Over.transportHom, Category.assoc, Iso.hom_inv_id_app_assoc,
       Iso.hom_inv_id_app] at this
     exact (Category.comp_id _).symm.trans (this.trans (Category.comp_id _))
   obtain ⟨k, a, hk⟩ := Space.eventually_eq_of_baseChange_eq_of_siteContainsBaseChangeLimits
@@ -251,7 +253,7 @@ theorem exists_restrictHom_eq_of_limitHom_eq {b j : Iᵒᵖ} (e : j ⟶ b)
     (hZ'.pullback C e).1 (hY.pullback C e).2
     (hZ'.pullback C e).2 m m' h'
   exact ⟨k, a, by
-    unfold restrictHom Over.transportHom
+    unfold restrictHom CategoryTheory.Over.transportHom
     rw [hk]⟩
 
 end AlgebraicGeometry.Stack.ConventionalStackDescentSystem
@@ -262,13 +264,14 @@ end
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.ConventionalStackDescentSystem
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
     [Nonempty I] (C : ConventionalStackDescentSystem B S hS hZ I)
 
 omit [IsDirected I (· ≤ ·)] [Nonempty I] in
@@ -400,17 +403,17 @@ structure StageMaps where
 theorem map_eq_limitHom {b j : Iᵒᵖ} (e : j ⟶ b) {Y Z : Over (C.diagram.obj b)}
     (m : (Over.pullback (C.diagram.map e)).obj Y ⟶ (Over.pullback (C.diagram.map e)).obj Z) :
     (Over.pullback (limit.π C.diagram j)).map m =
-      (Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
+      (CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
           (limit.w C.diagram e)).hom.app Y ≫ C.limitHom e m ≫
-        (Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
+        (CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
           (limit.w C.diagram e)).inv.app Z := by
-  simp [limitHom, Over.transportHom]
+  simp [limitHom, CategoryTheory.Over.transportHom]
 
 /-- The identification over the limit of the base change of a stage model to a later stage. -/
 noncomputable def laterIso {b j : Iᵒᵖ} (e : j ⟶ b) {Y : Over (C.diagram.obj b)}
     {L : Over (limit C.diagram)} (ι : L ≅ (Over.pullback (limit.π C.diagram b)).obj Y) :
     L ≅ (Over.pullback (limit.π C.diagram j)).obj ((Over.pullback (C.diagram.map e)).obj Y) :=
-  ι ≪≫ ((Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
+  ι ≪≫ ((CategoryTheory.Over.pullbackPasteIso (limit.π C.diagram j) (C.diagram.map e) (limit.π C.diagram b)
     (limit.w C.diagram e)).app Y).symm
 
 /-- A morphism at a stage which reads over the limit as a conjugate of a morphism over the limit
@@ -695,3 +698,4 @@ end AlgebraicGeometry.Stack.ConventionalStackDescentSystem
 end
 
 end
+end Stacks

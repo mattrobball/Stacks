@@ -62,21 +62,23 @@ theory of meromorphic sections: `AlgebraicGeometry.Space.meromorphicSectionModul
 * [Stacks Project, Tag 0EPS](https://stacks.math.columbia.edu/tag/0EPS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- Moving a scalar of the base ring across a pure tensor whose left factor is `1`: this is
@@ -266,3 +268,4 @@ theorem eval_eq_toMeromorphicSectionValue_of_hom (M : Modules.{u, u} B S hS F hF
 end AlgebraicGeometry.Space
 
 end
+end Stacks

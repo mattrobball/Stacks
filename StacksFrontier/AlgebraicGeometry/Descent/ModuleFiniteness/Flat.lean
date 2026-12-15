@@ -38,22 +38,24 @@ flatness is the exactness predicate `AlgebraicGeometry.SheafOfModules.IsFlat`.
 
 noncomputable section
 
-open CategoryTheory RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.CategoryTheory RingedSpaceModuleAdjunction
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A flat morphism of schemes induces a faithfully flat map on stalks: its stalk map is a
 flat local homomorphism of local rings. -/
-private lemma faithfullyFlat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (x : X) :
+private lemma faithfullyFlat_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (x : X) :
     letI : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
       (f.stalkMap x).hom.toAlgebra
     Module.FaithfullyFlat (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) := by
   let : Algebra (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   have : Module.Flat (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
-    Flat.stalkMap f x
+    AlgebraicGeometry.Flat.stalkMap f x
   have : IsLocalHom (algebraMap (Y.presheaf.stalk (f.base x)) (X.presheaf.stalk x)) := by
     rw [RingHom.algebraMap_toAlgebra]
     infer_instance
@@ -62,9 +64,9 @@ private lemma faithfullyFlat_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] 
 /-- A quasi-coherent module whose pullback to each member of an fpqc covering family is flat is
 itself flat. -/
 @[stacks 05B1]
-public lemma isFlat_of_pullback_fpqc {S : Scheme.{u}} {I : Type v}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage S)
+public lemma isFlat_of_pullback_fpqc {S : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hfpqc : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (F : SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) [F.IsQuasicoherent]
     (hF : ∀ i, SheafOfModules.IsFlat.{u, u, u, u} (O := (X i).toRingedSpace.sheaf)
       ((modulePullback (f i).toLRSHom.toShHom).obj F)) :
@@ -79,14 +81,14 @@ public lemma isFlat_of_pullback_fpqc {S : Scheme.{u}} {I : Type v}
       ((id F.val : PresheafOfModules.{u}
         (S.toRingedSpace.sheaf.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})).presheaf) x))
   have hflatcov' :=
-    (Scheme.ofArrows_mem_precoverage_iff (P := (@Flat : MorphismProperty Scheme.{u}))).mp
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp
       (show Presieve.ofArrows X f ∈
-          Scheme.precoverage (@Flat : MorphismProperty Scheme.{u}) S from by
+          AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) S from by
         change Presieve.ofArrows X f ∈
-          Scheme.propQCPrecoverage (@Flat : MorphismProperty Scheme.{u}) S at hfpqc
+          AlgebraicGeometry.Scheme.propQCPrecoverage (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) S at hfpqc
         exact hfpqc.2)
   obtain ⟨i, y, hy⟩ := hflatcov'.1 x
-  have hy' : (f i) y = x := by simpa only [Scheme.forget_map'] using hy
+  have hy' : (f i) y = x := by simpa only [AlgebraicGeometry.Scheme.forget_map'] using hy
   subst x
   let α := (f i).stalkMap y
   let : Algebra A (TopCat.Presheaf.stalk (C := CommRingCat.{u})
@@ -99,7 +101,7 @@ public lemma isFlat_of_pullback_fpqc {S : Scheme.{u}} {I : Type v}
     (TopCat.Presheaf.stalk (C := AddCommGrpCat.{u}) (X := (X i).toRingedSpace.carrier)
       ((id F'.val : PresheafOfModules.{u}
         ((X i).toRingedSpace.sheaf.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u})).presheaf) y))
-  have : Flat (f i) := hflatcov'.2 i
+  have : AlgebraicGeometry.Flat (f i) := hflatcov'.2 i
   have : Module.FaithfullyFlat A B := faithfullyFlat_stalkMap (f i) y
   have : Module.Flat B N :=
     (SheafOfModules.isFlat_iff_stalk_flat (X := (X i).toRingedSpace.carrier)
@@ -111,3 +113,4 @@ public lemma isFlat_of_pullback_fpqc {S : Scheme.{u}} {I : Type v}
   exact Module.Flat.of_flat_tensorProduct (R := A) (M := M) (S := B)
 
 end AlgebraicGeometry
+end Stacks

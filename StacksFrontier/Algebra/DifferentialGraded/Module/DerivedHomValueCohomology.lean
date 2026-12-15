@@ -89,13 +89,15 @@ clauses of `StacksFrontier/Algebra/DifferentialGraded/Module/DerivedHomVariant.l
   is everywhere-definedness of the functor considered here.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
   [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -112,9 +114,9 @@ theorem isRightDerivedValueAt_homToDerivedCategoryForget_comp_homologyFunctor (n
     {X : HomotopyCategory B (ComplexShape.up ℤ)}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙
       homToDerivedCategoryForget B K)}
-    (h : (homToDerivedCategoryForget B K).IsRightDerivedValueAt W X c) :
-    (homToDerivedCategoryForget B K ⋙
-        DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).IsRightDerivedValueAt W X
+    (h : (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategoryForget B K) W X c)) :
+    (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategoryForget B K ⋙
+        DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n) W X)
       ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).mapCocone c) :=
   h.comp _
 
@@ -126,7 +128,7 @@ def isColimitMapCoconeHomologyFunctor (n : ℤ)
     {X : HomotopyCategory B (ComplexShape.up ℤ)}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙
       homToDerivedCategoryForget B K)}
-    (h : (homToDerivedCategoryForget B K).IsRightDerivedValueAt W X c) :
+    (h : (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategoryForget B K) W X c)) :
     IsColimit ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).mapCocone c) :=
   (isRightDerivedValueAt_homToDerivedCategoryForget_comp_homologyFunctor B K W n h).isColimit
 
@@ -140,7 +142,7 @@ def isColimitMapCoconeHomologyType (n : ℤ)
     {X : HomotopyCategory B (ComplexShape.up ℤ)}
     {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙
       homToDerivedCategoryForget B K)}
-    (h : (homToDerivedCategoryForget B K).IsRightDerivedValueAt W X c) :
+    (h : (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategoryForget B K) W X c)) :
     IsColimit ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n ⋙
       forget (ModuleCat.{0} ℤ) ⋙ uliftFunctor.{v}).mapCocone c) :=
   (h.comp _).isColimit
@@ -148,6 +150,7 @@ def isColimitMapCoconeHomologyType (n : ℤ)
 end CochainComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{0} A] [Abelian A] [HasDerivedCategory.{v} A]
   (K : CochainComplex A ℤ) [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -158,12 +161,12 @@ functor of the abelian-group-valued `Hom(K, -) : K(A) ⥤ D(Ab)` is defined at e
 `K(A)`, then that functor has a left Kan extension along the localization at the
 quasi-isomorphisms. -/
 theorem hasRightDerivedFunctor_homToDerivedCategoryForget
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (homToDerivedCategoryForget A K).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-  have := (homToDerivedCategoryForget A K).hasPointwiseRightDerivedFunctor_of_isRightDerivable
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) h
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_isRightDerivable (homToDerivedCategoryForget A K)
+    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) h)
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor
     (homToDerivedCategoryForget A K) (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
 
@@ -173,8 +176,8 @@ derived functor of `Hom(K, -) : K(A) ⥤ D(Ab)` along the localization `K(A) ⥤
 quasi-isomorphisms, constructed from everywhere-definedness of that right derived functor and
 from nothing stronger. -/
 def derivedHomForgetFunctor
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     DerivedCategory A ⥤ DerivedCategory (ModuleCat.{0} ℤ) :=
   have := hasRightDerivedFunctor_homToDerivedCategoryForget A K h
   (homToDerivedCategoryForget A K).totalRightDerived DerivedCategory.Qh
@@ -183,8 +186,8 @@ def derivedHomForgetFunctor
 /-- The canonical comparison `Hom(K, -) ⟶ Qh ⋙ R Hom(K, -)` exhibiting
 `CochainComplex.derivedHomForgetFunctor` as the right derived functor. -/
 def derivedHomForgetFunctorUnit
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     homToDerivedCategoryForget A K ⟶
       DerivedCategory.Qh ⋙ derivedHomForgetFunctor A K h :=
   have := hasRightDerivedFunctor_homToDerivedCategoryForget A K h
@@ -195,8 +198,8 @@ def derivedHomForgetFunctorUnit
 its canonical comparison it is a right derived functor of `Hom(K, -) : K(A) ⥤ D(Ab)`, i.e. a left
 Kan extension along the localization `K(A) ⥤ D(A)`. -/
 theorem derivedHomForgetFunctor_isRightDerivedFunctor
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomForgetFunctor A K h).IsRightDerivedFunctor (derivedHomForgetFunctorUnit A K h)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
   have := hasRightDerivedFunctor_homToDerivedCategoryForget A K h
@@ -212,13 +215,13 @@ is the value `R Hom(K, -)(Q(X))` of `CochainComplex.derivedHomForgetFunctor` and
 `(s : X ⟶ Y)` is the canonical comparison at `Y` followed by the inverse of the isomorphism
 `Q(s)`. -/
 abbrev derivedHomForgetUnitCocone
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
     (X : HomotopyCategory A (ComplexShape.up ℤ)) :
     Cocone (MorphismProperty.Under.forget
         (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ⊤ X ⋙
       Under.forget X ⋙ homToDerivedCategoryForget A K) :=
-  Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
+  CategoryTheory.Functor.derivedUnitCocone (homToDerivedCategoryForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomForgetFunctor A K h) (derivedHomForgetFunctorUnit A K h) X
 
@@ -226,17 +229,18 @@ abbrev derivedHomForgetUnitCocone
 cocone at `X`, whose vertex is `R Hom(K, -)(Q(X))`, is a value of the right derived functor of
 `Hom(K, -) : K(A) ⥤ D(Ab)` at `X` in the sense of Tag 05S9. -/
 theorem isRightDerivedValueAt_derivedHomForgetUnitCocone
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
     (X : HomotopyCategory A (ComplexShape.up ℤ)) :
-    (homToDerivedCategoryForget A K).IsRightDerivedValueAt
+    (CategoryTheory.Functor.IsRightDerivedValueAt (homToDerivedCategoryForget A K)
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) X
-      (derivedHomForgetUnitCocone A K h X) :=
+      (derivedHomForgetUnitCocone A K h X)) :=
   have := derivedHomForgetFunctor_isRightDerivedFunctor A K h
-  Functor.isRightDerivedValueAt_derivedUnitCocone (homToDerivedCategoryForget A K)
+  CategoryTheory.Functor.isRightDerivedValueAt_derivedUnitCocone (homToDerivedCategoryForget A K)
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) DerivedCategory.Qh
     (derivedHomForgetFunctor A K h) (derivedHomForgetFunctorUnit A K h) h X
 
 end CochainComplex
 
 end
+end Stacks

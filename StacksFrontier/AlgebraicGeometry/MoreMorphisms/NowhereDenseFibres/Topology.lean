@@ -34,6 +34,7 @@ space covered by finitely many closed subsets.
   irreducible components.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -214,3 +215,4 @@ theorem le_ncard_irreducibleComponents_of_isClosed_cover {T : Type*} [Topologica
 end NowhereDense
 
 end
+end Stacks

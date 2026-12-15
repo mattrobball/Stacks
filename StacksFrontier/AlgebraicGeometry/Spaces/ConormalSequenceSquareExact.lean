@@ -81,15 +81,17 @@ rather than fought.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Abelian
+open scoped _root_.CategoryTheory.Abelian
 
 variable {C : Type*} [Category C] [Abelian C]
 
@@ -127,6 +129,7 @@ theorem exact_and_epi_of_kernel_comp {O A C₃ K Kc Kp : C} (p : O ⟶ A) [Epi p
 end CategoryTheory.Abelian
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 variable {C : Type*} [Category C] [HasZeroMorphisms C]
 
@@ -146,6 +149,7 @@ theorem exact_of_isIso_comm {A₁ A₂ A₃ B₁ B₂ : C} (f : A₁ ⟶ A₂) (
 end CategoryTheory.ShortComplex
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -153,7 +157,7 @@ section Generic
 -- not terminate, and is not needed to compare the two spellings of its objects.
 attribute [local irreducible] modulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' X'' : AlgebraicSpaces B S hS} (g : X ⟶ X') (g' : X' ⟶ X'')
     (Z : ClosedSubspaces B S hS X.obj) (Z' : ClosedSubspaces B S hS X'.obj)
     (Z'' : ClosedSubspaces B S hS X''.obj)
@@ -208,13 +212,13 @@ universes written out.  Instance search in this file's import closure otherwise 
 `SheafOfModules` instance at an unsolved module universe and stops on the universe constraint
 `u + 1 =?= max (u + 1) ?v`; this local instance is that same instance at the universe `u`. -/
 private noncomputable local instance (priority := high) modulesAbelian (B : BigFppfSite.{u})
-    (S : Scheme.{u})
+    (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F) :
     Abelian (Modules.{u, u} B S hS F hF) :=
   @SheafOfModules.instAbelian _ _ _ _ (smallEtaleRingedSite_hasSheafify B S hS F hF)
     (smallEtaleRingedSite_wEqualsLocallyBijective B S hS F hF)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {M N : AlgebraicSpaces B S hS} (h : M ⟶ N) (Y : ClosedSubspaces B S hS N.obj)
     (Z : ClosedSubspaces B S hS M.obj)
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -302,7 +306,7 @@ theorem structureSharp_squareSub_comp_app (U : (SmallEtale B S hS M.obj)ᵒᵖ)
           (squareFibreInclusion B S hS h Y)).hom.app
         (structureSetSheaf B S hS _)).hom.app U
         ((squareStructureComp B S hS h Y Z).val.app U t) :=
-  (Sheaf.hom_congr_app_apply (structureSharpSet_comp B S hS
+  (CategoryTheory.Sheaf.hom_congr_app_apply (structureSharpSet_comp B S hS
     (subspaceInclusion B S hS (squareFibre B S hS h Y) (squareSub B S hS h Y Z))
     (squareFibreInclusion B S hS h Y)) U t).symm
 
@@ -381,8 +385,8 @@ theorem definingIdealSheaf_preimageSubspace_le :
 /-- The inclusion `𝓘_{h⁻¹(Y)} ⟶ 𝓘_Z` of defining ideal sheaves. -/
 noncomputable def squareIdealInclusion :
     idealModule B S hS M (preimageSubspace B S hS h Y) ⟶ idealModule B S hS M Z :=
-  (definingIdealSheaf B S hS M Z).factorThru
-    (definingIdealSheaf B S hS M (preimageSubspace B S hS h Y)).ι
+  (SheafOfModules.Submodule.factorThru (definingIdealSheaf B S hS M Z)
+    (definingIdealSheaf B S hS M (preimageSubspace B S hS h Y)).ι)
     fun U x => definingIdealSheaf_preimageSubspace_le B S hS h Y Z f hsq U x.property
 
 /-- The inclusion `𝓘_{h⁻¹(Y)} ⟶ 𝓘_Z` followed by `𝓘_Z ⊆ 𝒪_M` is the inclusion of `𝓘_{h⁻¹(Y)}`. -/
@@ -458,7 +462,7 @@ theorem exact_and_epi_squareIdealTranspose :
       (preimageSubspace B S hS h Y).property.2
   have := mono_definingIdealSheaf_ι_modules B S hS M Z
   have := mono_squareIdealInclusion B S hS h Y Z f hsq
-  refine @Abelian.exact_and_epi_of_kernel_comp (Modules.{u, u} B S hS M.obj M.property) _
+  refine @CategoryTheory.Abelian.exact_and_epi_of_kernel_comp (Modules.{u, u} B S hS M.obj M.property) _
     (modulesAbelian B S hS M.obj M.property) _ _ _ _ _ _
     (pushforwardStructureProjection B S hS (squareFibreInclusion B S hS h Y)) _
     ((modulePushforward B S hS (squareFibreInclusion B S hS h Y)).map
@@ -470,11 +474,11 @@ theorem exact_and_epi_squareIdealTranspose :
     (definingIdealSheaf B S hS M (preimageSubspace B S hS h Y)).ι (fun {T} x hx => ?_)
     (squareIdealInclusion B S hS h Y Z f hsq) _ (squareIdealInclusion_ι B S hS h Y Z f hsq)
     (squareIdealTranspose B S hS h Y Z) (squareIdealTranspose_comp_ι B S hS h Y Z) _
-  · refine ⟨(definingIdealSheaf B S hS M Z).factorThru x fun U t =>
+  · refine ⟨(SheafOfModules.Submodule.factorThru (definingIdealSheaf B S hS M Z) x) fun U t =>
       mem_definingIdealSheaf_of_squareStructureComp B S hS h Y Z f hsq U _
         ((congrArg (fun m => m.val.app U t) hx).trans rfl), ?_⟩
     exact SheafOfModules.Submodule.factorThru_ι _ _ _
-  · refine ⟨(definingIdealSheaf B S hS M (preimageSubspace B S hS h Y)).factorThru x
+  · refine ⟨(SheafOfModules.Submodule.factorThru (definingIdealSheaf B S hS M (preimageSubspace B S hS h Y)) x)
       fun U t => by
         change ((structureSharp B S hS (squareFibreInclusion B S hS h Y)).hom.app U).hom
           (x.val.app U t) = 0
@@ -645,7 +649,7 @@ end IdealLevel
 
 /-- Exactness of a short complex does not depend on the instance of zero morphisms it is formed
 with, there being only one. -/
-theorem _root_.CategoryTheory.ShortComplex.exact_mk_congr_hasZeroMorphisms {C : Type*}
+theorem _root_.Stacks.CategoryTheory.ShortComplex.exact_mk_congr_hasZeroMorphisms {C : Type*}
     [Category C] (I₁ I₂ : HasZeroMorphisms C) {X₁ X₂ X₃ : C} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
     (w₁ : f ≫ g = @OfNat.ofNat _ 0 (@Zero.toOfNat0 _ (@HasZeroMorphisms.zero C _ I₁ _ _)))
     (w₂ : f ≫ g = @OfNat.ofNat _ 0 (@Zero.toOfNat0 _ (@HasZeroMorphisms.zero C _ I₂ _ _)))
@@ -655,14 +659,14 @@ theorem _root_.CategoryTheory.ShortComplex.exact_mk_congr_hasZeroMorphisms {C : 
   exact h
 
 /-- The vanishing of a composite does not depend on the instance of zero morphisms. -/
-theorem _root_.CategoryTheory.Limits.comp_eq_zero_congr_hasZeroMorphisms {C : Type*}
+theorem _root_.Stacks.CategoryTheory.Limits.comp_eq_zero_congr_hasZeroMorphisms {C : Type*}
     [Category C] (I₁ I₂ : HasZeroMorphisms C) {X₁ X₂ X₃ : C} (f : X₁ ⟶ X₂) (g : X₂ ⟶ X₃)
     (w₂ : f ≫ g = @OfNat.ofNat _ 0 (@Zero.toOfNat0 _ (@HasZeroMorphisms.zero C _ I₂ _ _))) :
     f ≫ g = @OfNat.ofNat _ 0 (@Zero.toOfNat0 _ (@HasZeroMorphisms.zero C _ I₁ _ _)) := by
   obtain rfl := Subsingleton.elim I₁ I₂
   exact w₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {M N : AlgebraicSpaces B S hS} (h : M ⟶ N) (Y : ClosedSubspaces B S hS N.obj)
     (Z : ClosedSubspaces B S hS M.obj)
     (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
@@ -724,13 +728,13 @@ theorem exact_conormalMap_square_of_comp_eq_zero
   have hiso₂ := isIso_conormalPullbackComparison B S hS (squareSub B S hS h Y Z) Z
     (squareFibreInclusion B S hS h Y) (squareSubProjection B S hS h Y Z)
     (conormalEtaleRestrictionSquare B S hS (squareFibreInclusion B S hS h Y) Z)
-  exact ShortComplex.exact_of_isIso_comm _ _ w _ _
+  exact CategoryTheory.ShortComplex.exact_of_isIso_comm _ _ w _ _
     (modulePullback_map_squareIdeal_comp_eq_zero' B S hS h Y Z f hsq) _ _ hiso₁ hiso₂
     (conormalMap_square_left_comm B S hS h Y Z f hsq)
     (conormalMap_eq B S hS (squareSub B S hS h Y Z) Z
       (squareFibreInclusion B S hS h Y) (squareSubProjection B S hS h Y Z)
       (conormalEtaleRestrictionSquare B S hS (squareFibreInclusion B S hS h Y) Z))
-    (ShortComplex.exact_mk_congr_hasZeroMorphisms _ _ _ _ _ _
+    (CategoryTheory.ShortComplex.exact_mk_congr_hasZeroMorphisms _ _ _ _ _ _
       (exact_modulePullback_map_squareIdeal B S hS h Y Z f hsq))
 
 end Comparison
@@ -759,11 +763,12 @@ product `h⁻¹(Y) = Y ×_N M`, with projection `π : W ⟶ Z`.  Then the sequen
 of maps of Stacks 04CP is exact. -/
 theorem exact_conormalMap_square :
     (ShortComplex.mk _ _ (conormalMap_square_comp_eq_zero B S hS h Y Z f hsq)).Exact :=
-  ShortComplex.exact_mk_congr_hasZeroMorphisms _ _ _ _ _ _
+  CategoryTheory.ShortComplex.exact_mk_congr_hasZeroMorphisms _ _ _ _ _ _
     (exact_conormalMap_square_of_comp_eq_zero B S hS h Y Z f hsq
-      (comp_eq_zero_congr_hasZeroMorphisms _ _ _ _
+      (CategoryTheory.Limits.comp_eq_zero_congr_hasZeroMorphisms _ _ _ _
         (conormalMap_square_comp_eq_zero B S hS h Y Z f hsq)))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,17 +42,19 @@ follows from the first and the decomposition of the unit of `(k ≫ g)^* ⊣ (k 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z' Z W : AlgebraicSpaces B S hS}
 
 /-- The pinned forgetful functor carries the comparison of composite direct images of modules to
@@ -84,7 +86,7 @@ theorem globalSectionsPushforwardIsoSite_modulePushforwardCompIso (k : Z' ⟶ Z)
   have h₁ := terminalHomEquivSections_symm_globalSectionsFunctor_map (k ≫ g) N
     ((modulePushforwardCompIso B S hS k g).hom.app N) s
   rw [moduleSetSheafFunctor_map_modulePushforwardCompIso_hom_app] at h₁
-  refine congrArg (terminalHomEquivSections ((moduleSetSheafFunctor B S hS Z').obj N)) ?_
+  refine congrArg (CategoryTheory.Sheaf.terminalHomEquivSections ((moduleSetSheafFunctor B S hS Z').obj N)) ?_
   refine (congrArg (fun z =>
       (smallEtaleRingedToposModulesHom B S hS (k ≫ g)).toToposHom.pushforwardTerminalHomEquiv
         ((moduleSetSheafFunctor B S hS Z').obj N) z) h₁).trans ?_
@@ -240,3 +242,4 @@ theorem modulePullbackCompIso_globalSectionsPullbackMap (k : Z' ⟶ Z) (g : Z �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

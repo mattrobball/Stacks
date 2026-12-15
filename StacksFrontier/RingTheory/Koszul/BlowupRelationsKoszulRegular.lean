@@ -7,6 +7,7 @@ public import StacksFrontier.RingTheory.Koszul.Quasiregular
 public import StacksFrontier.RingTheory.AffineBlowup.ModelComparison
 public import StacksFrontier.RingTheory.CompleteIntersection.FieldGlobalToRingMap
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -53,8 +54,8 @@ The proof is local on `Spec P`. At a prime `Q` of `P`:
 * [Stacks Project, Tag 0663](https://stacks.math.columbia.edu/tag/0663)
 -/
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 namespace Koszul
 
@@ -149,7 +150,7 @@ Stacks 0BIQ, `A[I/f₀] ≅ A[X₁, …, X_r]/(f₀ X_j - f_j)`, and the relatio
 (`Koszul.isKoszulRegular_blowupRelations`). -/
 theorem isLocalCompleteIntersection_algebraMap_affineBlowup {A : Type u} [CommRing A]
     [IsNoetherianRing A] {r : ℕ} (f : Fin (r + 1) → A) (hf : IsH1Regular f) :
-    (algebraMap A (affineBlowup (Ideal.span (Set.range f)) (f 0))).IsLocalCompleteIntersection := by
+    (RingHom.IsLocalCompleteIntersection (algebraMap A (affineBlowup (Ideal.span (Set.range f)) (f 0)))) := by
   rw [affineBlowup_eq_affineBlowupAlgebra, ← affineBlowupAlgebraAway_eq_affineBlowupAlgebra]
   obtain ⟨e⟩ := exists_affineBlowup_algEquiv_mvPolynomial_quotient_of_isH1Regular f hf
   set J : Ideal (MvPolynomial (Fin r) A) := Ideal.span
@@ -236,3 +237,4 @@ theorem smooth_quotientMap_affineBlowup {A : Type u} [CommRing A] {r : ℕ}
 end Koszul
 
 end
+end Stacks

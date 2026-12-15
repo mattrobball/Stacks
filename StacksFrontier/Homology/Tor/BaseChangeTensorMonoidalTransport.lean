@@ -74,14 +74,16 @@ default transparency, where the two spellings do agree.
 * [Stacks Project, Tag 06Y6](https://stacks.math.columbia.edu/tag/06Y6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open CochainComplex.ExtendScalars
 
 universe w₁ w₂ w₃ w₄ uR uA v
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 section Chase
 
@@ -327,3 +329,4 @@ public theorem extendScalarsMonoidalIso_inv_eq_transport
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

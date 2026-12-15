@@ -55,9 +55,11 @@ are again injective.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace Module
+open scoped _root_.Module
 
 universe u v w
 
@@ -780,3 +782,4 @@ lemma injective_primaryComponent (J : Ideal R) :
 end PowerTorsion
 
 end Module
+end Stacks

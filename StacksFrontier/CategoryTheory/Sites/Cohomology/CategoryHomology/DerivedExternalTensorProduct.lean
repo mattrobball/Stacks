@@ -150,7 +150,7 @@ sibling module `DerivedExternalTensorProductFormula` of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatMonoidal _root_.Stacks.CochainComplex.KFlatBifunctor
 
 namespace Stacks.CategoryHomology
 
@@ -356,9 +356,9 @@ def derivedExternalTensorComparison
   letI := derivedMonoidal (ModuleCat.{u} R)
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   letI := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  letI := Functor.constMapDerivedCategoryMonoidal
+  letI := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
-  (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R)).externalMate
+  (CategoryTheory.Adjunction.externalMate (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R)))
     (totalDerivedColimitAdjunction C₁ (ModuleCat.{u} R))
     (totalDerivedColimitAdjunction C₂ (ModuleCat.{u} R))
     (projFstInverseImage C₁ C₂ R).mapDerivedCategory
@@ -386,14 +386,14 @@ def derivedExternalTensorComparisonNatTrans :
   letI := derivedMonoidal (ModuleCat.{u} R)
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   letI := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  letI := Functor.constMapDerivedCategoryMonoidal
+  letI := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
   { app := fun K => derivedExternalTensorComparison C₁ C₂ R hres K.1 K.2
     naturality := fun K K' f => by
       dsimp only [derivedExternalTensorComparison, Functor.comp_map, Functor.prod_map,
         Functor.uncurry_obj_map, curriedTensor_obj_map, curriedTensor_map_app]
       rw [← MonoidalCategory.tensorHom_def, ← MonoidalCategory.tensorHom_def]
-      exact Adjunction.externalMate_naturality _ _ _ _ _ _ _ f.1 f.2 }
+      exact CategoryTheory.Adjunction.externalMate_naturality _ _ _ _ _ _ _ f.1 f.2 }
 
 /-- **The comparison of the derived product formula, read in the first variable at a fixed second
 complex, is compatible with the shift.**
@@ -425,7 +425,7 @@ theorem commShift_externalMateNatTransFst_derivedExternalTensor
     letI := derivedMonoidal (ModuleCat.{u} R)
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
     letI := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-    letI := Functor.constMapDerivedCategoryMonoidal
+    letI := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
     letI := fun K : DerivedCategory (ModuleCat.{u} R) =>
       derivedMonoidal_tensorLeft_commShift (ModuleCat.{u} R)
@@ -438,17 +438,17 @@ theorem commShift_externalMateNatTransFst_derivedExternalTensor
     letI := fun L : DerivedCategory ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) =>
       derivedMonoidal_tensorRight_commShift ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres L
     NatTrans.CommShift
-      ((totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R)).externalMateNatTransFst
+      ((CategoryTheory.Adjunction.externalMateNatTransFst (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R))
         (totalDerivedColimitAdjunction C₁ (ModuleCat.{u} R))
         (totalDerivedColimitAdjunction C₂ (ModuleCat.{u} R))
         (projFstInverseImage C₁ C₂ R).mapDerivedCategory
         (projSndInverseImage C₁ C₂ R).mapDerivedCategory
         (derivedConstCompProjFstIso C₁ C₂ R).hom
-        (derivedConstCompProjSndIso C₁ C₂ R).hom K₂) ℤ := by
+        (derivedConstCompProjSndIso C₁ C₂ R).hom K₂)) ℤ := by
   let := derivedMonoidal (ModuleCat.{u} R)
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   let := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  let := Functor.constMapDerivedCategoryMonoidal
+  let := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
   let := fun K : DerivedCategory (ModuleCat.{u} R) =>
     derivedMonoidal_tensorLeft_commShift (ModuleCat.{u} R)
@@ -465,7 +465,7 @@ theorem commShift_externalMateNatTransFst_derivedExternalTensor
   let := (totalDerivedColimitAdjunction C₁ (ModuleCat.{u} R)).commShift_of_rightAdjoint ℤ
   let := CategoryTheory.constMapDerivedCategoryLaxMonoidalCommShift
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
-  exact Adjunction.commShift_externalMateNatTransFst' _ _ _ _ _ _ _ ℤ K₂
+  exact CategoryTheory.Adjunction.commShift_externalMateNatTransFst' _ _ _ _ _ _ _ ℤ K₂
 
 /-! ### Direct sums -/
 
@@ -858,7 +858,7 @@ theorem isIso_derivedExternalTensorComparison_of_generators_snd
   let := derivedMonoidal (ModuleCat.{u} R)
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   let := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  let := Functor.constMapDerivedCategoryMonoidal
+  let := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
   let := fun K : DerivedCategory (ModuleCat.{u} R) =>
     derivedMonoidal_tensorLeft_commShift (ModuleCat.{u} R)
@@ -881,15 +881,15 @@ theorem isIso_derivedExternalTensorComparison_of_generators_snd
     derivedMonoidal_tensorLeft_isTriangulated (ModuleCat.{u} R)
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) K
   intro hgen
-  let τ := (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R)).externalMateNatTransSnd
+  let τ := (CategoryTheory.Adjunction.externalMateNatTransSnd (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R))
     (totalDerivedColimitAdjunction C₁ (ModuleCat.{u} R))
     (totalDerivedColimitAdjunction C₂ (ModuleCat.{u} R))
     (projFstInverseImage C₁ C₂ R).mapDerivedCategory
     (projSndInverseImage C₁ C₂ R).mapDerivedCategory
     (derivedConstCompProjFstIso C₁ C₂ R).hom
-    (derivedConstCompProjSndIso C₁ C₂ R).hom K₁
+    (derivedConstCompProjSndIso C₁ C₂ R).hom K₁)
   have : NatTrans.CommShift τ ℤ :=
-    Adjunction.commShift_externalMateNatTransSnd' _ _ _ _ _ _ _ ℤ K₁
+    CategoryTheory.Adjunction.commShift_externalMateNatTransSnd' _ _ _ _ _ _ _ ℤ K₁
   have : ∀ J : Type u, PreservesColimitsOfShape (Discrete J)
       (((projSndInverseImage C₁ C₂ R).mapDerivedCategory ⋙
           tensorLeft ((projFstInverseImage C₁ C₂ R).mapDerivedCategory.obj K₁)) ⋙
@@ -927,7 +927,7 @@ theorem isIso_derivedExternalTensorComparison_of_generators_fst
   let := derivedMonoidal (ModuleCat.{u} R)
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R)
   let := derivedMonoidal ((C₁ × C₂)ᵒᵖ ⥤ ModuleCat.{u} R) hres
-  let := Functor.constMapDerivedCategoryMonoidal
+  let := CategoryTheory.Functor.constMapDerivedCategoryMonoidal
     (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) hres
   let := fun K : DerivedCategory (ModuleCat.{u} R) =>
     derivedMonoidal_tensorLeft_commShift (ModuleCat.{u} R)
@@ -945,13 +945,13 @@ theorem isIso_derivedExternalTensorComparison_of_generators_fst
     derivedMonoidal_tensorRight_isTriangulated (ModuleCat.{u} R)
       (CochainComplex.DerivedTensor.OneSided.exists_kFlat_quasiIso R) L
   intro hgen
-  let τ := (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R)).externalMateNatTransFst
+  let τ := (CategoryTheory.Adjunction.externalMateNatTransFst (totalDerivedColimitAdjunction (C₁ × C₂) (ModuleCat.{u} R))
     (totalDerivedColimitAdjunction C₁ (ModuleCat.{u} R))
     (totalDerivedColimitAdjunction C₂ (ModuleCat.{u} R))
     (projFstInverseImage C₁ C₂ R).mapDerivedCategory
     (projSndInverseImage C₁ C₂ R).mapDerivedCategory
     (derivedConstCompProjFstIso C₁ C₂ R).hom
-    (derivedConstCompProjSndIso C₁ C₂ R).hom K₂
+    (derivedConstCompProjSndIso C₁ C₂ R).hom K₂)
   have : NatTrans.CommShift τ ℤ :=
     commShift_externalMateNatTransFst_derivedExternalTensor C₁ C₂ R hres K₂
   have : ∀ J : Type u, PreservesColimitsOfShape (Discrete J)

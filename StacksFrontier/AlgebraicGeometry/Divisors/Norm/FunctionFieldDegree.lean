@@ -63,7 +63,7 @@ open Stacks.Norm (MorphismNormMap MorphismNorm HasNormOfDegree IsDeterminantNorm
 
 
 private theorem map_genericPoint_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] [Surjective f] :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [Surjective f] :
     f (genericPoint X) = genericPoint Y := by
   have hη := (genericPoint_spec X).image f.continuous
   have himage : f '' (Set.univ : Set X) = (Set.univ : Set Y) := by
@@ -72,13 +72,13 @@ private theorem map_genericPoint_of_surjective {X Y : Scheme.{u}} (f : X ⟶ Y)
     simpa only [himage, closure_univ] using hη
   exact ((genericPoint_spec Y).eq hη').symm
 
-private theorem normal_affine {Y : Scheme.{u}} [IsIntegral Y] [IsNormal Y]
+private theorem normal_affine {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (U : Y.Opens) [Nonempty U] (hU : IsAffineOpen U) :
     IsIntegrallyClosed Γ(Y, U) := by
   let V : Y.affineOpens := ⟨U, hU⟩
   let : IsDomain Γ(Y, V.val) := IsIntegral.component_integral V.val
-  exact (isNormal_iff_forall_affineOpen_normal Y).mp
-    (inferInstance : IsNormal Y) V ‹Nonempty U›
+  exact (AlgebraicGeometry.isNormal_iff_forall_affineOpen_normal Y).mp
+    (inferInstance : AlgebraicGeometry.IsNormal Y) V ‹Nonempty U›
 
 private instance preimage_nonempty
     {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f]
@@ -87,7 +87,7 @@ private instance preimage_nonempty
   obtain ⟨x, rfl⟩ := f.surjective y
   exact ⟨⟨x, hy⟩⟩
 
-private theorem genericPoint_mem {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) [Nonempty U] :
+private theorem genericPoint_mem {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens) [Nonempty U] :
     genericPoint X ∈ U :=
   (genericPoint_spec X).mem_open_set_iff U.isOpen |>.2 (by simpa using ‹Nonempty U›)
 
@@ -95,19 +95,19 @@ private theorem genericPoint_mem {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) [
 private theorem isIntegral_norm_algebraMap {A B K L : Type*} [CommRing A] [CommRing B]
     [Field K] [Field L] [Algebra A B] [Algebra B L] [Algebra A K] [Algebra K L] [Algebra A L]
     [IsScalarTower A B L] [IsScalarTower A K L] [Module.Finite A B] (s : B) :
-    IsIntegral A (Algebra.norm K (algebraMap B L s)) :=
+    _root_.IsIntegral A (Algebra.norm K (algebraMap B L s)) :=
   Algebra.isIntegral_norm K
     (IsIntegral.map (IsScalarTower.toAlgHom A B L) (IsIntegral.of_finite A s))
 
 private abbrev FunctionFieldHomCompatible {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsIntegral Y] (φ : Y.functionField →+* X.functionField) : Prop :=
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] (φ : Y.functionField →+* X.functionField) : Prop :=
   ∀ (U : Y.Opens) [Nonempty U] [Nonempty (f ⁻¹ᵁ U)] (s : Γ(Y, U)),
     φ (Y.germToFunctionField U s) =
       X.germToFunctionField (f ⁻¹ᵁ U) (f.app U s)
 
 private noncomputable def normOnAffine
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) [Nonempty U] (hU : IsAffineOpen U) :
@@ -132,7 +132,7 @@ private noncomputable def normOnAffine
     IsScalarTower.of_algebraMap_eq' (by ext a; exact hcompat U a)
   letI : IsFractionRing A K := functionField_isFractionRing_of_isAffineOpen Y U hU
   letI : IsIntegralClosure A A K := inferInstance
-  have hint (s : B) : IsIntegral A (Algebra.norm K (algebraMap B L s)) :=
+  have hint (s : B) : _root_.IsIntegral A (Algebra.norm K (algebraMap B L s)) :=
     isIntegral_norm_algebraMap s
   exact {
     toFun := fun s => IsIntegralClosure.mk' A (Algebra.norm K (algebraMap B L s)) (hint s)
@@ -145,7 +145,7 @@ private noncomputable def normOnAffine
 
 private theorem normOnAffine_germ
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) [Nonempty U] [Nonempty (f ⁻¹ᵁ U)] (hU : IsAffineOpen U)
@@ -189,7 +189,7 @@ private theorem affineOpenCover {Y : Scheme.{u}} (U : Y.Opens) :
 
 private noncomputable def affineNormFamily
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     {U : Y.Opens} (s : Γ(X, f ⁻¹ᵁ U))
@@ -199,13 +199,13 @@ private noncomputable def affineNormFamily
     (X.presheaf.map (homOfLE (f.preimage_mono V.property.2.1)).op s)
 
 private theorem germToFunctionField_res_hom
-    {X : Scheme.{u}} [IsIntegral X] {U V : X.Opens} (i : V ⟶ U)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U V : X.Opens} (i : V ⟶ U)
     [Nonempty U] [Nonempty V] (s : Γ(X, U)) :
     X.germToFunctionField V (X.presheaf.map i.op s) =
       X.germToFunctionField U s := by
   rw [← X.presheaf.germ_res_apply i (genericPoint X) (genericPoint_mem V) s]
 
-private theorem sections_ext {Y : Scheme.{u}} [IsIntegral Y] (U : Y.Opens)
+private theorem sections_ext {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (U : Y.Opens)
     (s t : Γ(Y, U))
     (h : ∀ [Nonempty U], Y.germToFunctionField U s = Y.germToFunctionField U t) :
     s = t := by
@@ -220,7 +220,7 @@ private theorem sections_ext {Y : Scheme.{u}} [IsIntegral Y] (U : Y.Opens)
 /-- The germ of `affineNormFamily` at an affine open is the norm of the germ of `s`. -/
 private theorem germToFunctionField_affineNormFamily
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     {U : Y.Opens} [Nonempty U] (s : Γ(X, f ⁻¹ᵁ U))
@@ -236,7 +236,7 @@ private theorem germToFunctionField_affineNormFamily
 
 private theorem affineNormFamily_compatible
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U)) :
@@ -268,7 +268,7 @@ private theorem affineNormFamily_compatible
 
 private noncomputable def normOnOpenData
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U)) :
@@ -286,7 +286,7 @@ private noncomputable def normOnOpenData
 
 private noncomputable def normOnOpen
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U)) : Γ(Y, U) :=
@@ -294,7 +294,7 @@ private noncomputable def normOnOpen
 
 private theorem normOnOpen_restrict_affine
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (s : Γ(X, f ⁻¹ᵁ U))
@@ -306,7 +306,7 @@ private theorem normOnOpen_restrict_affine
 
 private theorem normOnOpen_germ
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) [Nonempty U] [Nonempty (f ⁻¹ᵁ U)] (s : Γ(X, f ⁻¹ᵁ U)) :
@@ -329,7 +329,7 @@ private theorem normOnOpen_germ
 
 private noncomputable def normOnOpenHom
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) : Γ(X, f ⁻¹ᵁ U) →* Γ(Y, U) where
@@ -349,7 +349,7 @@ private noncomputable def normOnOpenHom
 
 private theorem normOnOpen_naturality
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     {U V : Y.Opens} (i : V ⟶ U) (s : Γ(X, f ⁻¹ᵁ U)) :
@@ -369,7 +369,7 @@ private theorem normOnOpen_naturality
 
 private theorem normOnOpenHom_pullback
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) (g : Γ(Y, U)) :
@@ -391,7 +391,7 @@ private theorem normOnOpenHom_pullback
 
 private theorem functionField_finiteDimensional
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ) :
     letI : Algebra Y.functionField X.functionField := φ.toAlgebra
@@ -439,12 +439,12 @@ private theorem norm_eq_minpoly_coeff {A B K L : Type*}
     [Field K] [Algebra A K] [IsFractionRing A K]
     [Field L] [Algebra B L] [IsFractionRing B L] [Algebra K L]
     [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
-    (s : B) (hs : IsIntegral A s) :
+    (s : B) (hs : _root_.IsIntegral A s) :
     Algebra.norm K (algebraMap B L s) =
       ((-1 : K) ^ (minpoly A s).natDegree *
         algebraMap A K ((minpoly A s).coeff 0)) ^ Module.finrank K⟮algebraMap B L s⟯ L := by
-  have hL : IsIntegral A (algebraMap B L s) := IsIntegral.map (Algebra.ofId B L) hs
-  have hx : IsIntegral K (algebraMap B L s) := IsIntegral.tower_top hL
+  have hL : _root_.IsIntegral A (algebraMap B L s) := IsIntegral.map (Algebra.ofId B L) hs
+  have hx : _root_.IsIntegral K (algebraMap B L s) := IsIntegral.tower_top hL
   have hgen : Algebra.norm K (AdjoinSimple.gen K (algebraMap B L s)) =
       (-1 : K) ^ (minpoly K (algebraMap B L s)).natDegree *
         (minpoly K (algebraMap B L s)).coeff 0 := by
@@ -464,7 +464,7 @@ private theorem norm_zero_of_eval_zero {A B K L E F : Type*}
     [FiniteDimensional K L] [Field E] [Field F]
     (α : A →+* E) (β : B →+* F) (ψ : E →+* F)
     (hcompat : ψ.comp α = β.comp (algebraMap A B))
-    (s : B) (hIntegral : IsIntegral A s) (t : A)
+    (s : B) (hIntegral : _root_.IsIntegral A s) (t : A)
     (hfield : algebraMap A K t = Algebra.norm K (algebraMap B L s))
     (hs : β s = 0) : α t = 0 := by
   let c := (minpoly A s).coeff 0
@@ -491,7 +491,7 @@ private theorem norm_zero_of_eval_zero {A B K L E F : Type*}
 
 private theorem normOnAffine_eq_zero_at
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y]
     (φ : Y.functionField →+* X.functionField)
     (hcompat : FunctionFieldHomCompatible f φ)
     (U : Y.Opens) [Nonempty U] (hU : IsAffineOpen U) (s : Γ(X, f ⁻¹ᵁ U))
@@ -550,7 +550,7 @@ normal target carries a norm of the function-field extension degree. -/
 @[stacks 0BD3]
 theorem exists_norm_of_finite_surjective_of_normal
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Surjective f]
-    [IsIntegral X] [IsIntegral Y] [IsNormal Y] :
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [AlgebraicGeometry.IsNormal Y] :
     ∃ φ : Y.functionField →+* X.functionField,
       (∀ (U : Y.Opens) [Nonempty U] [Nonempty (f ⁻¹ᵁ U)]
         (s : Γ(Y, U)),

@@ -29,6 +29,7 @@ members (indeed every open) is the union of the members it contains.
 * [Stacks Project, Theorem 20.45.8 (Tag 0D6C)](https://stacks.math.columbia.edu/tag/0D6C)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
@@ -36,26 +37,27 @@ open TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The affine opens of `X` which map into an affine open of `S`. -/
 def chartOpens : Set X.Opens :=
-  {U | IsAffineOpen U ∧ ∃ V : S.Opens, IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V}
+  {U | AlgebraicGeometry.IsAffineOpen U ∧ ∃ V : S.Opens, AlgebraicGeometry.IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V}
 
 variable {f} in
 /-- An open `U` of `X` lies in `chartOpens f` if and only if it is affine and contained in the
 preimage of an affine open of `S`. -/
 theorem mem_chartOpens {U : X.Opens} :
-    U ∈ chartOpens f ↔ IsAffineOpen U ∧ ∃ V : S.Opens, IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V :=
+    U ∈ chartOpens f ↔ AlgebraicGeometry.IsAffineOpen U ∧ ∃ V : S.Opens, AlgebraicGeometry.IsAffineOpen V ∧ U ≤ f ⁻¹ᵁ V :=
   Iff.rfl
 
 /-- The affine opens of `X` mapping into an affine open of `S` form a basis of `X`. -/
 theorem isBasis_chartOpens : Opens.IsBasis (chartOpens f) := by
   refine Opens.isBasis_iff_nbhd.mpr fun {O x} hx => ?_
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := (isBasis_affineOpens S).exists_subset_of_mem_open
+  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := (AlgebraicGeometry.Scheme.isBasis_affineOpens S).exists_subset_of_mem_open
     (Set.mem_univ (f.base x)) isOpen_univ
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUO⟩ := (isBasis_affineOpens X).exists_subset_of_mem_open
+  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUO⟩ := (AlgebraicGeometry.Scheme.isBasis_affineOpens X).exists_subset_of_mem_open
     (show x ∈ ((O ⊓ f ⁻¹ᵁ V : X.Opens) : Set X) from ⟨hx, hxV⟩) (O ⊓ f ⁻¹ᵁ V).isOpen
   exact ⟨U, ⟨hU, V, hV, fun y hy => (hUO hy).2⟩, hxU, fun y hy => (hUO hy).1⟩
 
@@ -72,3 +74,4 @@ theorem sSup_chartOpens : sSup (chartOpens f) = ⊤ := by
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

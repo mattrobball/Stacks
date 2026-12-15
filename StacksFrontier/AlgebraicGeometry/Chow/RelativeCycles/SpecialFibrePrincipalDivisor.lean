@@ -141,7 +141,7 @@ theorem fromSpec_comp_eq_SpecMap_chartHom {R : Type u} [CommRing R] {X : Scheme.
 /-- A nonzerodivisor of the base ring cuts out a nonzero function on every nonempty affine open
 of an integral scheme flat over that base: flatness keeps it a nonzerodivisor on the sections,
 and a nonzerodivisor of a domain is nonzero. -/
-theorem chartHom_apply_ne_zero {R : Type u} [CommRing R] {X : Scheme.{u}} [IsIntegral X]
+theorem chartHom_apply_ne_zero {R : Type u} [CommRing R] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (f : X ⟶ Spec (.of R)) [Flat f] {U : X.Opens} (hU : IsAffineOpen U)
     [Nonempty U] {π : R} (hπ : π ∈ nonZeroDivisors R) :
     (Stacks.Models.chartHom f U).hom π ≠ 0 := by
@@ -169,14 +169,14 @@ theorem ker_fiberι_ideal_eq_span {R : Type u} [CommRing R] [IsDomain R]
 /-- **A uniformizer, read as a rational function on the total space**: the germ at the generic
 point of the global function that the uniformizer cuts out. -/
 def dvrUniformizerFunctionField {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V]
     (π : R) : V.functionField :=
   haveI : Nonempty (⊤ : V.Opens) := ⟨⟨Classical.arbitrary V, trivial⟩⟩
   (V.germToFunctionField (⊤ : V.Opens)).hom ((Stacks.Models.chartHom sV (⊤ : V.Opens)).hom π)
 
 /-- The rational function a uniformizer determines is the one its global function determines. -/
 theorem dvrUniformizerFunctionField_eq {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V]
     (π : R) [Nonempty (⊤ : V.Opens)] :
     dvrUniformizerFunctionField sV π =
       (V.germToFunctionField (⊤ : V.Opens)).hom
@@ -187,7 +187,7 @@ theorem dvrUniformizerFunctionField_eq {R : Type u} [CommRing R] [IsDomain R]
 functions it cuts out on the various opens restrict to one another, and germs at the generic
 point are compatible with restriction. -/
 theorem germToFunctionField_chartHom {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V]
     (π : R) (U : V.Opens) [Nonempty U] :
     (V.germToFunctionField U).hom ((Stacks.Models.chartHom sV U).hom π) =
       dvrUniformizerFunctionField sV π := by
@@ -201,7 +201,7 @@ theorem germToFunctionField_chartHom {R : Type u} [CommRing R] [IsDomain R]
 /-- A uniformizer cuts out a nonzero function on every nonempty affine open of an integral scheme
 flat over a discrete valuation ring. -/
 private theorem chartHom_apply_ne_zero_of_irreducible {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V] [Flat sV]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V] [Flat sV]
     {π : R} (hπ : Irreducible π) {U : V.Opens} (hU : IsAffineOpen U) [Nonempty U] :
     (Stacks.Models.chartHom sV U).hom π ≠ 0 :=
   chartHom_apply_ne_zero sV hU (mem_nonZeroDivisors_of_ne_zero hπ.ne_zero)
@@ -209,23 +209,23 @@ private theorem chartHom_apply_ne_zero_of_irreducible {R : Type u} [CommRing R] 
 /-- Around every point there is an affine open on which a uniformizer is nonzero and generates
 the stalk of the ideal of the special fibre. -/
 private theorem exists_isAffineOpen_stalk_fiberι_ker_eq_span {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V] [Flat sV]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V] [Flat sV]
     {π : R} (hπ : Irreducible π) (z : V) :
     ∃ (U : V.Opens) (_ : IsAffineOpen U) (hzU : z ∈ U),
       (Stacks.Models.chartHom sV U).hom π ≠ 0 ∧
-        IdealSheafData.stalk (sV.fiberι (IsLocalRing.closedPoint R)).ker z =
+        AlgebraicGeometry.IdealSheafData.stalk (sV.fiberι (IsLocalRing.closedPoint R)).ker z =
           Ideal.span {(V.presheaf.germ U z hzU).hom ((Stacks.Models.chartHom sV U).hom π)} := by
   obtain ⟨U, hU, hzU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := z) (by simp)
   have : Nonempty U := ⟨⟨z, hzU⟩⟩
   exact ⟨U, hU, hzU, chartHom_apply_ne_zero_of_irreducible sV hπ hU,
-    IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := ⟨U, hU⟩) hzU
+    AlgebraicGeometry.IdealSheafData.stalk_eq_span_germ_of_ideal_eq_span (U := ⟨U, hU⟩) hzU
       (ker_fiberι_ideal_eq_span sV hπ U hU)⟩
 
 /-- A uniformizer is nonzero as a rational function on an integral scheme flat over the base:
 it is nonzero already as a function on any affine open, and sections of an integral scheme
 inject into the function field. -/
 theorem dvrUniformizerFunctionField_ne_zero {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V]
     [Flat sV] {π : R} (hπ : Irreducible π) :
     dvrUniformizerFunctionField sV π ≠ 0 := by
   obtain ⟨U, hU, hxU, -⟩ :=
@@ -242,7 +242,7 @@ the special fibre: there a uniformizer generates the unit ideal, because the loc
 generic point is the function field and the uniformizer is nonzero in it. -/
 @[sga "3 X 5.14.0" "special case"]
 theorem genericPoint_notMem_range_fiberι_ker {R : Type u} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [IsIntegral V]
+    [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral V]
     [Flat sV] {π : R} (hπ : Irreducible π) :
     genericPoint V ∉
       Set.range (sV.fiberι (IsLocalRing.closedPoint R)).ker.subschemeι.base := by
@@ -264,15 +264,15 @@ theorem genericPoint_notMem_range_fiberι_ker {R : Type u} [CommRing R] [IsDomai
 whole local ring there, so the quotient by the ideal it generates is trivial. -/
 theorem ord_dvrUniformizerFunctionField_eq_zero_of_notMem_range {R : Type u} [CommRing R]
     [IsDomain R] [IsDiscreteValuationRing R] {V : Scheme.{u}} (sV : V ⟶ Spec (.of R))
-    [IsIntegral V] [IsLocallyNoetherian V] [Flat sV] {π : R} (hπ : Irreducible π) {z : V}
+    [AlgebraicGeometry.IsIntegral V] [IsLocallyNoetherian V] [Flat sV] {π : R} (hπ : Irreducible π) {z : V}
     (hco : Order.coheight z = 1)
     (hz : z ∉ Set.range (sV.fiberι (IsLocalRing.closedPoint R)).ker.subschemeι.base) :
     V.ord (dvrUniformizerFunctionField sV π) z = 0 := by
   obtain ⟨U, -, hzU, htne, hstalk⟩ := exists_isAffineOpen_stalk_fiberι_ker_eq_span sV hπ z
   have : Nonempty U := ⟨⟨z, hzU⟩⟩
   set t : Γ(V, U) := (Stacks.Models.chartHom sV U).hom π
-  have htop : IdealSheafData.stalk (sV.fiberι (IsLocalRing.closedPoint R)).ker z = ⊤ := by
-    refine (IdealSheafData.stalk_eq_top_iff_notMem_support _ z).mpr fun hmem ↦ hz ?_
+  have htop : AlgebraicGeometry.IdealSheafData.stalk (sV.fiberι (IsLocalRing.closedPoint R)).ker z = ⊤ := by
+    refine (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support _ z).mpr fun hmem ↦ hz ?_
     exact (Scheme.IdealSheafData.range_subschemeι
       (sV.fiberι (IsLocalRing.closedPoint R)).ker).symm.subset hmem
   have hspan : Ideal.span {(V.presheaf.germ U z hzU).hom t} = ⊤ := hstalk ▸ htop
@@ -293,7 +293,7 @@ uniformizer of `R`, read as a rational function on `V`. -/
 @[ega "IV 21.6.7" "special case", sga "7 X 1.8" "partial"]
 theorem cycleAssociatedToClosedSubscheme_fiberι_ker_eq_principalDivisorCycle
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {V : Scheme.{u}}
-    (sV : V ⟶ Spec (.of R)) [LocallyOfFiniteType sV] [IsIntegral V] [Flat sV]
+    (sV : V ⟶ Spec (.of R)) [LocallyOfFiniteType sV] [AlgebraicGeometry.IsIntegral V] [Flat sV]
     {n : ℤ} (hn : schemeDeltaDimension (dvrChowSituation R) sV = (n : EInt))
     {π : R} (hπ : Irreducible π) :
     cycleAssociatedToClosedSubscheme (dvrChowSituation R) sV

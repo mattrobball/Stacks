@@ -66,6 +66,7 @@ sheaf condition and the rewriting tactics expect.
 * [Stacks Project, Tag 01IL](https://stacks.math.columbia.edu/tag/01IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -73,6 +74,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The first coordinate polynomial on the affine plane. -/
 abbrev xCoordinate (S : PuncturedAffinePlane.{u}) : S.R :=
@@ -84,7 +86,7 @@ abbrev yCoordinate (S : PuncturedAffinePlane.{u}) : S.R :=
 
 namespace PuncturedAffinePlane
 
-private instance (S : PuncturedAffinePlane.{u}) : IsOpenImmersion S.openImmersion := by
+private instance (S : PuncturedAffinePlane.{u}) : AlgebraicGeometry.IsOpenImmersion S.openImmersion := by
   dsimp [PuncturedAffinePlane.openImmersion]
   infer_instance
 
@@ -107,7 +109,7 @@ noncomputable def sectionsToLocalization (S : PuncturedAffinePlane.{u})
     (f : S.R) (hf : (PrimeSpectrum.basicOpen f : S.X.Opens) ≤ S.U) :
     Γ(S.puncturedScheme, ⊤) →+* Localization.Away f :=
   (IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f)
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen f)))).symm.toRingHom.comp
     ((@CategoryTheory.inv _ _ _ _ (S.openImmersion.app (PrimeSpectrum.basicOpen f))
         (S.isIso_app_basicOpen hf)).hom.comp
@@ -173,7 +175,7 @@ private noncomputable def localizationToOpenSections (S : PuncturedAffinePlane.{
       Γ(S.puncturedScheme, S.openImmersion ⁻¹ᵁ PrimeSpectrum.basicOpen f) :=
   (S.openImmersion.app (PrimeSpectrum.basicOpen f)).hom.comp
     (IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f)
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen f)))).toRingHom
 
 private lemma localizationToOpenSections_sectionsToLocalization
@@ -184,10 +186,10 @@ private lemma localizationToOpenSections_sectionsToLocalization
   have hinst : IsIso (S.openImmersion.app (PrimeSpectrum.basicOpen f)) :=
     S.isIso_app_basicOpen hf
   have he : ∀ w, (IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f)
-        ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+        ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
           (Opposite.op (PrimeSpectrum.basicOpen f))))
       ((IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f)
-        ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+        ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
           (Opposite.op (PrimeSpectrum.basicOpen f)))).symm w) = w :=
     fun w => AlgEquiv.apply_symm_apply _ w
   have hstep : localizationToOpenSections S f (sectionsToLocalization S f hf s) =
@@ -203,7 +205,7 @@ private lemma localizationToOpenSections_injective (S : PuncturedAffinePlane.{u}
   have hbij : Function.Bijective (S.openImmersion.app (PrimeSpectrum.basicOpen f)).hom :=
     (ConcreteCategory.isIso_iff_bijective _).1 (S.isIso_app_basicOpen hf)
   let e : Localization.Away f ≃ₐ[S.R]
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen f))) :=
     IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f) _
   intro a b hab
@@ -285,11 +287,11 @@ private lemma localizationToOpenSections_comp (S : PuncturedAffinePlane.{u}) {f 
       Opposite.op (S.openImmersion ⁻¹ᵁ PrimeSpectrum.basicOpen h) :=
     (homOfLE (S.openImmersion.preimage_mono hle)).op
   let e₁ : Localization.Away f ≃ₐ[S.R]
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen f))) :=
     IsLocalization.algEquiv (Submonoid.powers f) (Localization.Away f) _
   let e₂ : Localization.Away h ≃ₐ[S.R]
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen h))) :=
     IsLocalization.algEquiv (Submonoid.powers h) (Localization.Away h) _
   have hmap : (S.X.presheaf.map i).hom.comp e₁.toRingHom = e₂.toRingHom.comp g := by
@@ -298,7 +300,7 @@ private lemma localizationToOpenSections_comp (S : PuncturedAffinePlane.{u}) {f 
     change (S.X.presheaf.map i).hom (e₁ (algebraMap S.R _ r)) = e₂ (g (algebraMap S.R _ r))
     rw [e₁.commutes, hg, e₂.commutes]
     exact congrArg (fun φ => CommRingCat.Hom.hom φ r)
-      (StructureSheaf.algebraMap_self_map S.R _ _ i)
+      (AlgebraicGeometry.StructureSheaf.algebraMap_self_map S.R _ _ i)
   have hcat : S.X.presheaf.map i ≫ S.openImmersion.app (PrimeSpectrum.basicOpen h) =
       S.openImmersion.app (PrimeSpectrum.basicOpen f) ≫ S.puncturedScheme.presheaf.map iu :=
     (S.openImmersion.naturality i).trans
@@ -323,7 +325,7 @@ private lemma xySections_localizeYToXY (S : PuncturedAffinePlane.{u})
     (localizeYToXY_algebraMap S) b
 
 
-private lemma presheaf_map_map_apply {X : Scheme} {U V W : X.Opens} (i : V ⟶ U) (j : W ⟶ V)
+private lemma presheaf_map_map_apply {X : AlgebraicGeometry.Scheme} {U V W : X.Opens} (i : V ⟶ U) (j : W ⟶ V)
     (k : W ⟶ U) (s : Γ(X, U)) :
     (X.presheaf.map j.op).hom ((X.presheaf.map i.op).hom s) = (X.presheaf.map k.op).hom s := by
   simp only [← ConcreteCategory.comp_apply, ← X.presheaf.map_comp]
@@ -507,7 +509,7 @@ private lemma localization_intersection (S : PuncturedAffinePlane.{u})
 
 private lemma restrictToCoordinate_coordinateMap (S : PuncturedAffinePlane.{u}) (j : Fin 2) :
     (sectionsToLocalization S (MvPolynomial.X j) (S.basicOpen_X_le_U j)).comp
-      ((Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom =
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom =
       algebraMap S.R (Localization.Away ((MvPolynomial.X j : S.R))) := by
   let V : S.X.Opens := PrimeSpectrum.basicOpen ((MvPolynomial.X j : S.R))
   have hinst : IsIso (S.openImmersion.app V) :=
@@ -528,32 +530,32 @@ private lemma restrictToCoordinate_coordinateMap (S : PuncturedAffinePlane.{u}) 
   have hcomp :
       (CategoryTheory.inv (S.openImmersion.app V)).hom.comp
         ((S.puncturedScheme.presheaf.map (homOfLE le_top).op).hom.comp
-          ((Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom) =
-      (S.X.presheaf.map i).hom.comp (Scheme.ΓSpecIso (.of S.R)).inv.hom :=
-    congrArg (fun φ => φ.comp (Scheme.ΓSpecIso (.of S.R)).inv.hom)
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom) =
+      (S.X.presheaf.map i).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv.hom :=
+    congrArg (fun φ => φ.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv.hom)
       (congrArg CommRingCat.Hom.hom hcancel)
   change
     (IsLocalization.algEquiv (Submonoid.powers ((MvPolynomial.X j : S.R)))
       (Localization.Away ((MvPolynomial.X j : S.R)))
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen ((MvPolynomial.X j : S.R)))))).symm.toRingHom.comp
       ((CategoryTheory.inv (S.openImmersion.app V)).hom.comp
         ((S.puncturedScheme.presheaf.map (homOfLE le_top).op).hom.comp
-          ((Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom)) = _
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom)) = _
   rw [hcomp, ← CommRingCat.hom_comp]
-  let _ : Algebra (CommRingCat.of S.R) Γ(Spec (CommRingCat.of S.R), V) :=
+  let _ : Algebra (CommRingCat.of S.R) Γ(AlgebraicGeometry.Spec (CommRingCat.of S.R), V) :=
     inferInstanceAs (Algebra (CommRingCat.of S.R)
-      ((Spec.structureSheaf (CommRingCat.of S.R)).presheaf.obj (Opposite.op V)))
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).presheaf.obj (Opposite.op V)))
   change (IsLocalization.algEquiv (Submonoid.powers ((MvPolynomial.X j : S.R)))
       (Localization.Away ((MvPolynomial.X j : S.R)))
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen ((MvPolynomial.X j : S.R)))))).symm.toRingHom.comp
-      (algebraMap (CommRingCat.of S.R) Γ(Spec (CommRingCat.of S.R), V)) =
+      (algebraMap (CommRingCat.of S.R) Γ(AlgebraicGeometry.Spec (CommRingCat.of S.R), V)) =
       algebraMap S.R (Localization.Away ((MvPolynomial.X j : S.R)))
   exact RingHom.ext fun r =>
     (IsLocalization.algEquiv (Submonoid.powers ((MvPolynomial.X j : S.R)))
       (Localization.Away ((MvPolynomial.X j : S.R)))
-      ((Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
+      ((AlgebraicGeometry.Spec.structureSheaf (CommRingCat.of S.R)).obj.obj
         (Opposite.op (PrimeSpectrum.basicOpen ((MvPolynomial.X j : S.R)))))).symm.commutes r
 
 end Helpers
@@ -562,8 +564,8 @@ end Helpers
 sections of the punctured affine plane is an isomorphism. -/
 @[stacks 01IL "punctured_plane_global_sections"]
 theorem isIso_coordinateRingToGlobalSections (S : PuncturedAffinePlane.{u}) :
-    IsIso ((Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop) := by
-  let φ := ((Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop) := by
+  let φ := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.R)).inv ≫ S.openImmersion.appTop).hom
   have hX : (restrictToX S).comp φ =
       algebraMap S.R (Localization.Away (xCoordinate S)) :=
     restrictToCoordinate_coordinateMap S 0
@@ -592,3 +594,4 @@ theorem isIso_coordinateRingToGlobalSections (S : PuncturedAffinePlane.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

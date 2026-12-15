@@ -45,13 +45,15 @@ the independence of that condition of the field over the point (Stacks 0E0R, par
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -129,7 +131,7 @@ theorem range_pointsMap_schemeSpaceMap_value_subset {X : CurveFamily B hZ}
     Set.range (Space.pointsMap B integerBase hZ (schemeSpace q.siteObject).obj
       (schemeSpaceMap q.value).hom) ⊆ {q.class B integerBase hZ _} := by
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj q.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (.of q.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of q.carrier)))
   let τ : Space.FieldValuedPoint B integerBase hZ (schemeSpace q.siteObject).obj :=
     { carrier := q.carrier
       contained := q.contained
@@ -203,3 +205,4 @@ theorem isOpenCurvesLocus_isH01CurveFamily_of_hasLocalH0BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

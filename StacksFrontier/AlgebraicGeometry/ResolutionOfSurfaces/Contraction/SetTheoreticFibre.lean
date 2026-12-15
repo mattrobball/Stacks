@@ -22,18 +22,20 @@ since the fibre also contains the nonempty set `E`, no point off `E` lies in it.
   [Stacks, Tag 0C2L] the fibre over `y` is contained in the support of `D`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A connected fibre containing a nonempty set `S` contains no point off `S` at which the
 morphism is quasi-finite. -/
-public theorem preimage_singleton_subset_of_quasiFiniteAt {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [GeometricallyConnected f] (y : Y) (S : Set X) (hS : S.Nonempty)
+public theorem preimage_singleton_subset_of_quasiFiniteAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.GeometricallyConnected f] (y : Y) (S : Set X) (hS : S.Nonempty)
     (hmaps : ∀ x ∈ S, f.base x = y) (hqf : ∀ x ∉ S, quasiFiniteAt f x) :
     f.base ⁻¹' {y} ⊆ S := by
   intro x hx
@@ -54,24 +56,25 @@ public theorem preimage_singleton_subset_of_quasiFiniteAt {X Y : Scheme.{u}} (f 
     (huniv ▸ Set.mem_univ z' : z' ∈ ({f.asFiber x} : Set (f.fiber (f.base x))))
   have hzx : z = x := by
     have h1 : f.fiberι (f.base x) z' = z := f.fiberι_fiberHomeo_symm _ _
-    rw [hz', Scheme.Hom.fiberι_asFiber] at h1
+    rw [hz', AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] at h1
     exact h1.symm
   exact hxS (hzx ▸ hz)
 
 /-- In the Stein case of [Stacks, Tag 0C2L] the fibre over `y` is contained in the support of
 `D`. -/
-public theorem preimage_singleton_subset_support_of_steinSetup {X Y : Scheme.{u}}
+public theorem preimage_singleton_subset_support_of_steinSetup {X Y : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {k : Type u} [Field k] (e : projectiveLineProj k ≅ D.subscheme)
-    (f : X ⟶ Y) (y : Y) (hsetup : D.IsSteinContractionSetup f y) :
+    (f : X ⟶ Y) (y : Y) (hsetup : (AlgebraicGeometry.Scheme.IdealSheafData.IsSteinContractionSetup D f y)) :
     f.base ⁻¹' {y} ⊆ (D.support : Set X) := by
   have := hsetup.isProper
   have := hsetup.geometricallyConnected
   have hne : (D.support : Set X).Nonempty :=
-    (D.isConnected_support_of_iso_projectiveLineProj k e).nonempty
+    ((AlgebraicGeometry.Scheme.IdealSheafData.isConnected_support_of_iso_projectiveLineProj D k e)).nonempty
   exact preimage_singleton_subset_of_quasiFiniteAt f y _ hne
-    ((D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hsetup.base_eq)
+    (((AlgebraicGeometry.Scheme.IdealSheafData.forall_subschemeι_base_eq_iff_forall_mem_support D f y)).1 hsetup.base_eq)
     hsetup.quasiFinite_of_notMem
 
 end AlgebraicGeometry
 
 end
+end Stacks

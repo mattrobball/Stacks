@@ -64,13 +64,15 @@ the stratification axioms can rewrite with those two projections.
 * [Stacks Project, Tag 09YD](https://stacks.math.columbia.edu/tag/09YD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 09YD for an open subscheme.** A subset of a quasi-compact open subscheme of a
 quasi-separated scheme is constructible there exactly when it is constructible in the ambient
@@ -81,7 +83,7 @@ The forward direction is the content: it is Mathlib's
 immersion of the subscheme, whose image is retrocompact because it is a quasi-compact open of a
 quasi-separated space. -/
 @[sga "3 VIB 3.7" "(ii)"]
-public theorem isConstructible_opens_ι_preimage_iff {Y : Scheme.{u}} [QuasiSeparatedSpace Y]
+public theorem isConstructible_opens_ι_preimage_iff {Y : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace Y]
     (V : Y.Opens) (hV : IsCompact (V : Set Y)) {A : Set Y} (hA : A ⊆ (V : Set Y)) :
     Topology.IsConstructible (V.ι.base ⁻¹' A) ↔ Topology.IsConstructible A :=
   Topology.isConstructible_preimage_iff_of_isOpenEmbedding V.isOpenEmbedding
@@ -89,7 +91,7 @@ public theorem isConstructible_opens_ι_preimage_iff {Y : Scheme.{u}} [QuasiSepa
 
 /-- Constructibility inside the whole scheme, viewed as the top open subscheme, is constructibility
 in the scheme. -/
-public theorem isConstructible_top_ι_preimage_iff {Y : Scheme.{u}} [CompactSpace Y]
+public theorem isConstructible_top_ι_preimage_iff {Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] (A : Set Y) :
     Topology.IsConstructible ((⊤ : Y.Opens).ι.base ⁻¹' A) ↔ Topology.IsConstructible A :=
   isConstructible_opens_ι_preimage_iff (⊤ : Y.Opens)
@@ -119,8 +121,8 @@ public def complementInclusion : complementPiece V ⟶ Y :=
 
 /-- The complementary stratum is immersed in `Y`. -/
 public theorem isImmersion_complementInclusion :
-    IsImmersion (B.inclusion.map (complementInclusion V)) := by
-  have h : IsImmersion (B.inclusion.map
+    AlgebraicGeometry.IsImmersion (B.inclusion.map (complementInclusion V)) := by
+  have h : AlgebraicGeometry.IsImmersion (B.inclusion.map
       (partitionInclusion B Y ((V : Set Y.obj)ᶜ) V.is_open'.isClosed_compl.isLocallyClosed)) := by
     rw [map_partitionInclusion]
     exact isImmersion_reducedInducedInclusion _ _
@@ -253,7 +255,7 @@ public theorem exists_refines_nonempty {U : X.obj.Opens} (s : ConstructibleStrat
 
 section Push
 
-variable {Y : B.Scheme} (f : Y ⟶ X) (hf : IsOpenImmersion (B.inclusion.map f))
+variable {Y : B.Scheme} (f : Y ⟶ X) (hf : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f))
   {V : Y.obj.Opens} (s : ConstructibleStratification B Y V)
 
 /-- The image of a composite in the big étale site is the image of the image. -/
@@ -262,7 +264,7 @@ public theorem range_map_comp {W' T S : B.Scheme} (g : W' ⟶ T) (h : T ⟶ S) :
       (B.inclusion.map h).base '' Set.range (B.inclusion.map g).base := by
   rw [Functor.map_comp, show ((B.inclusion.map g ≫ B.inclusion.map h).base : _ → _) =
     (B.inclusion.map h).base ∘ (B.inclusion.map g).base from
-    funext fun z => by simp only [Scheme.Hom.comp_apply, Function.comp_apply]]
+    funext fun z => by simp only [AlgebraicGeometry.Scheme.Hom.comp_apply, Function.comp_apply]]
   exact Set.range_comp _ _
 
 /-- **A stratification carried forward along an open immersion.** The strata are unchanged as
@@ -281,10 +283,10 @@ public def pushOpenImmersion [QuasiSeparatedSpace X.obj] (W : X.obj.Opens)
   piece := s.piece
   inclusion i := s.inclusion i ≫ f
   isImmersion i := by
-    have h₁ : IsImmersion (B.inclusion.map (s.inclusion i)) := s.isImmersion i
-    have h₂ : IsOpenImmersion (B.inclusion.map f) := hf
+    have h₁ : AlgebraicGeometry.IsImmersion (B.inclusion.map (s.inclusion i)) := s.isImmersion i
+    have h₂ : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map f) := hf
     simpa only [Functor.map_comp] using
-      (inferInstance : IsImmersion (B.inclusion.map (s.inclusion i) ≫ B.inclusion.map f))
+      (inferInstance : AlgebraicGeometry.IsImmersion (B.inclusion.map (s.inclusion i) ≫ B.inclusion.map f))
   contained i := by
     rw [range_map_comp, hW]
     exact Set.image_mono (s.contained i)
@@ -335,3 +337,4 @@ end ConstructibleStratification
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -34,12 +34,13 @@ its output.
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_pull_commShift
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -47,8 +48,9 @@ attribute [local instance] AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -542,3 +544,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

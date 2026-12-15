@@ -30,9 +30,11 @@ without it each consumer re-derives the transport inline.
   — the same evaluated at a point, with `φ e = 1`, which is the contracting homotopy.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R : Type*} [CommRing R] {M N : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup N] [Module R N]
@@ -72,17 +74,17 @@ vector `e`; on a wedge of vectors this is the multilinearity of `exteriorPower.�
 first slot. -/
 theorem wedgeLeft_sum_ιMulti {iota : Type*} (n : ℕ) (s : Finset iota) (e : iota → M)
     (v : Fin n → M) :
-    wedgeLeft (∑ u ∈ s, e u) n (ιMulti R n v) =
-      ∑ u ∈ s, wedgeLeft (e u) n (ιMulti R n v) := by
+    wedgeLeft (∑ u ∈ s, e u) n (exteriorPower.ιMulti R n v) =
+      ∑ u ∈ s, wedgeLeft (e u) n (exteriorPower.ιMulti R n v) := by
   classical
   induction s using Finset.induction_on with
   | empty =>
       rw [Finset.sum_empty, Finset.sum_empty, wedgeLeft_ιMulti]
-      exact (ιMulti R (n + 1)).map_coord_zero (i := 0) (Fin.cons_zero _ _)
+      exact (exteriorPower.ιMulti R (n + 1)).map_coord_zero (i := 0) (Fin.cons_zero _ _)
   | @insert a s ha ih =>
       rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih, wedgeLeft_ιMulti, wedgeLeft_ιMulti,
         wedgeLeft_ιMulti]
-      exact (ιMulti R (n + 1)).toMultilinearMap.cons_add v (e a) (∑ u ∈ s, e u)
+      exact (exteriorPower.ιMulti R (n + 1)).toMultilinearMap.cons_add v (e a) (∑ u ∈ s, e u)
 
 /-- The degree-zero case of the Koszul identity with coefficients: on `(⋀[R]^0 M) ⊗[R] N` the
 contraction after wedging with `e` is multiplication by `φ e`. -/
@@ -98,3 +100,4 @@ theorem rTensor_contraction_rTensor_wedgeLeft_zero (φ : M →ₗ[R] R) (e : M) 
 end exteriorPower
 
 end
+end Stacks

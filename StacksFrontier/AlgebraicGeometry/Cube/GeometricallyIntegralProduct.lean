@@ -29,6 +29,7 @@ varieties (or varieties) over `k`.
 * [Stacks Project, Tag 038F](https://stacks.math.columbia.edu/tag/038F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -36,19 +37,21 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Cube
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibre product over a field `k` of two geometrically integral `k`-schemes is
 geometrically integral over `k`: it is geometrically reduced (Stacks 035Z) and geometrically
 irreducible (Stacks 038F), the structure morphisms to `Spec k` being universally open. -/
 @[ega "IV 4.5.8" "(ii), special case", ega "IV 4.6.5"]
-instance geometricallyIntegral_fst_comp {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [GeometricallyIntegral f] [GeometricallyIntegral g] :
-    GeometricallyIntegral (pullback.fst f g ≫ f) :=
+instance geometricallyIntegral_fst_comp {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyIntegral f] [AlgebraicGeometry.GeometricallyIntegral g] :
+    AlgebraicGeometry.GeometricallyIntegral (pullback.fst f g ≫ f) :=
   have := geometricallyReduced_pullback_over_field f g
-  have := GeometricallyIrreducible.comp (pullback.fst f g) f
-  GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
+  have := AlgebraicGeometry.GeometricallyIrreducible.comp (pullback.fst f g) f
+  AlgebraicGeometry.GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
 
 end AlgebraicGeometry.Cube
 
 end
+end Stacks

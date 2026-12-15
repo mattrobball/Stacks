@@ -48,10 +48,11 @@ which `AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex` is stated.
 * [Stacks Project, Lemma 36.35.3 (Tag 0DI2)](https://stacks.math.columbia.edu/tag/0DI2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite StrictlyPerfect
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite StrictlyPerfect
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -60,16 +61,17 @@ section StandardModel
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) [IsAffine X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X]
 
 /-- **The complex of quasi-coherent sheaves attached to a complex of `Γ(X, ⊤)`-modules** on an
 affine scheme `X`, Stacks 06Z0: `M ↦ M^~` on `Spec Γ(X, ⊤)`, carried to `X` along
 `X ≅ Spec Γ(X, ⊤)`. -/
 abbrev affineDerivedTilde (M : DerivedCategory (ModuleCat.{u} Γ(X, ⊤))) :
     DerivedCategory X.Modules :=
-  (Modules.restrictFunctor X.isoSpec.hom).mapDerivedCategory.obj
-    ((tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj M)
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor X.isoSpec.hom).mapDerivedCategory.obj
+    ((AlgebraicGeometry.tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj M)
 
 /-- `M^~` has quasi-coherent cohomology sheaves. -/
 theorem isQuasicoherent_homology_affineDerivedTilde
@@ -81,51 +83,52 @@ theorem isQuasicoherent_homology_affineDerivedTilde
 
 /-- The three restrictions `Spec Γ(X, ⊤) ⟶ ⊤ ⟶ X ⟶ Spec Γ(X, ⊤)` compose to the identity. -/
 theorem isoSpec_inv_ι_isoSpec_hom :
-    (isAffineOpen_top X).isoSpec.inv ≫ (⊤ : X.Opens).ι ≫ X.isoSpec.hom = 𝟙 _ := by
-  rw [← Category.assoc, IsAffineOpen.isoSpec_inv_ι, IsAffineOpen.fromSpec_top, Iso.inv_hom_id]
+    (AlgebraicGeometry.isAffineOpen_top X).isoSpec.inv ≫ (⊤ : X.Opens).ι ≫ X.isoSpec.hom = 𝟙 _ := by
+  rw [← Category.assoc, AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι, AlgebraicGeometry.IsAffineOpen.fromSpec_top, Iso.inv_hom_id]
 
 /-- **Stacks 06Z0: `RΓ(X, M^~) ≅ M`** on an affine scheme, for every object `M` of
 `D(Γ(X, ⊤))`. -/
 theorem nonempty_derivedSectionsUnbounded_affineDerivedTilde_iso
     (M : DerivedCategory (ModuleCat.{u} Γ(X, ⊤))) :
     Nonempty ((derivedSectionsUnbounded X ⊤).obj (affineDerivedTilde X M) ≅ M) := by
-  let hU := isAffineOpen_top X
-  obtain ⟨e₁⟩ := hU.nonempty_iso_derivedSectionsSpec (affineDerivedTilde X M)
-  let T := (tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj M
+  let hU := AlgebraicGeometry.isAffineOpen_top X
+  obtain ⟨e₁⟩ := (IsAffineOpen.nonempty_iso_derivedSectionsSpec hU (affineDerivedTilde X M))
+  let T := (AlgebraicGeometry.tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj M
   let a := hU.isoSpec.inv
   let b := (⊤ : X.Opens).ι
   let c := X.isoSpec.hom
-  have eF : Modules.restrictFunctor c ⋙ Modules.restrictFunctor b ⋙ Modules.restrictFunctor a ≅
+  have eF : AlgebraicGeometry.Scheme.Modules.restrictFunctor c ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor b ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor a ≅
       𝟭 _ :=
     (Functor.associator _ _ _).symm ≪≫
-    (Functor.isoWhiskerRight (Modules.restrictFunctorComp b c) _).symm ≪≫
-    (Modules.restrictFunctorComp a (b ≫ c)).symm ≪≫
-    Modules.restrictFunctorCongr (isoSpec_inv_ι_isoSpec_hom X) ≪≫
-    Modules.restrictFunctorId
-  have e₂ : hU.derivedRestrictSpec (affineDerivedTilde X M) ≅ T :=
+    (Functor.isoWhiskerRight (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp b c) _).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp a (b ≫ c)).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (isoSpec_inv_ι_isoSpec_hom X) ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorId
+  have e₂ : (IsAffineOpen.derivedRestrictSpec hU (affineDerivedTilde X M)) ≅ T :=
     ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
-        (Modules.restrictFunctor c ⋙ Modules.restrictFunctor b)
-        (Modules.restrictFunctor a)).app T ≪≫
-      (Modules.restrictFunctor a).mapDerivedCategory.mapIso
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor c ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor b)
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor a)).app T ≪≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor a).mapDerivedCategory.mapIso
         ((Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso
-          (Modules.restrictFunctor c) (Modules.restrictFunctor b)).app T)).symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.restrictFunctor c) (AlgebraicGeometry.Scheme.Modules.restrictFunctor b)).app T)).symm ≪≫
     (Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (Functor.associator _ _ _ ≪≫ eF)).app T ≪≫
     Stacks.Homology.mapDerivedCategoryIdIso.app T
   have hunit := isIso_derivedTildeGlobalSectionsAdjunction_unit Γ(X, ⊤)
-  have e₃ : (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, ⊤)))).obj T ≅ M :=
-    (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, ⊤)))).mapIso
+  have e₃ : (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, ⊤)))).obj T ≅ M :=
+    (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, ⊤)))).mapIso
       ((derivedTildeCompι Γ(X, ⊤)).app M).symm ≪≫
     (asIso ((derivedTildeGlobalSectionsAdjunction Γ(X, ⊤)).val.unit.app M)).symm
-  exact ⟨e₁.symm ≪≫ (derivedGlobalSectionsOver (𝟙 (Spec Γ(X, ⊤)))).mapIso e₂ ≪≫ e₃⟩
+  exact ⟨e₁.symm ≪≫ (derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec Γ(X, ⊤)))).mapIso e₂ ≪≫ e₃⟩
 
 end AlgebraicGeometry.Scheme
 
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (g : X ⟶ S) [IsAffine X] [IsAffine S] [Flat g]
-  [LocallyOfFinitePresentation g]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ S) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Flat g]
+  [AlgebraicGeometry.LocallyOfFinitePresentation g]
 
 /-- **Relative perfectness of `M^~`**, Stacks 0DI2 on the single chart `X ⟶ S`: for a flat,
 locally finitely presented morphism of affine schemes, if `M` is `Γ(S, ⊤)`-perfect then the
@@ -133,9 +136,9 @@ object `M^~` of `D(𝒪_X)` is `S`-perfect. -/
 theorem isPerfectRelativeTo_affineDerivedTilde (M : DerivedCategory (ModuleCat.{u} Γ(X, ⊤)))
     (hM : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (g.appLE ⊤ ⊤ le_top).hom.toAlgebra
       letI : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-        moduleFlat_appLE g (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        moduleFlat_appLE g (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       letI : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-        algebraFinitePresentation_appLE g (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        algebraFinitePresentation_appLE g (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       PseudoCoherence.IsRelativelyPerfect
         (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct Γ(S, ⊤)).tensor
         (StacksDraft.TorAmplitude.canonicalTensorComparison Γ(S, ⊤))
@@ -145,16 +148,16 @@ theorem isPerfectRelativeTo_affineDerivedTilde (M : DerivedCategory (ModuleCat.{
         (RingedSpace.inverseImage S.toRingedSpace g.base)) (affineDerivedTilde X M) := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (g.appLE ⊤ ⊤ le_top).hom.toAlgebra
   let : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-    moduleFlat_appLE g (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    moduleFlat_appLE g (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   let : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-    algebraFinitePresentation_appLE g (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    algebraFinitePresentation_appLE g (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   obtain ⟨eΓ⟩ := nonempty_derivedSectionsUnbounded_affineDerivedTilde_iso X M
   have h31 := (isPerfectRelativeTo_tfae g (affineDerivedTilde X M)
     (isQuasicoherent_homology_affineDerivedTilde X M)).out 3 1
-  refine h31.1 ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top S⟩, ?_, fun _ =>
-    ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top X⟩, fun _ => le_top, ?_, fun _ => ?_⟩⟩
+  refine h31.1 ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩, ?_, fun _ =>
+    ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, fun _ => le_top, ?_, fun _ => ?_⟩⟩
   · exact top_le_iff.mp (le_iSup_of_le PUnit.unit le_rfl)
-  · exact (top_le_iff.mp (le_iSup_of_le PUnit.unit le_rfl)).trans (Scheme.Hom.preimage_top g).symm
+  · exact (top_le_iff.mp (le_iSup_of_le PUnit.unit le_rfl)).trans (AlgebraicGeometry.Scheme.Hom.preimage_top g).symm
   · exact Dualizing.isRelativelyPerfect_of_iso
       (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct Γ(S, ⊤)).tensor
       (StacksDraft.TorAmplitude.canonicalTensorComparison Γ(S, ⊤))
@@ -174,9 +177,9 @@ theorem exists_isPerfectRelativeTo_diagonalExactSupport_iso (D : DiagonalOpen g)
       Nonempty (D.diagonalExactSupport K ≅ structureSingle X) := by
   let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (g.appLE ⊤ ⊤ le_top).hom.toAlgebra
   let : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-    moduleFlat_appLE g (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    moduleFlat_appLE g (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   let : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-    algebraFinitePresentation_appLE g (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    algebraFinitePresentation_appLE g (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   obtain ⟨KA, hKA⟩ := Dualizing.exists_isRelativeDualizingComplex_of_flat Γ(S, ⊤) Γ(X, ⊤)
   obtain ⟨eΓ⟩ := nonempty_derivedSectionsUnbounded_affineDerivedTilde_iso X KA
   have hK : Dualizing.IsRelativeDualizingComplex Γ(S, ⊤) Γ(X, ⊤)
@@ -184,7 +187,7 @@ theorem exists_isPerfectRelativeTo_diagonalExactSupport_iso (D : DiagonalOpen g)
     Dualizing.isRelativeDualizingComplex_of_iso _ _ hKA eΓ.symm
   refine ⟨affineDerivedTilde X KA,
     isPerfectRelativeTo_affineDerivedTilde g KA hKA.relativelyPerfect, ?_⟩
-  exact D.nonempty_diagonalExactSupport_iso_of_top (isAffineOpen_top X) (isAffineOpen_top S)
+  exact D.nonempty_diagonalExactSupport_iso_of_top (AlgebraicGeometry.isAffineOpen_top X) (AlgebraicGeometry.isAffineOpen_top S)
     le_top rfl _ (isQuasicoherent_homology_affineDerivedTilde X KA) hK
 
 end AlgebraicGeometry.Scheme.Hom
@@ -225,3 +228,4 @@ theorem isIso_of_leftInverse_of_generator {C : Type*} [Category C] [Preadditive 
 end CategoryTheory
 
 end
+end Stacks

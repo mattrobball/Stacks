@@ -195,19 +195,19 @@ This is the engine behind [Stacks, Tag 0BMB]: flatness of the stalk map is mirac
 `𝒪_{X,x}` be normal enters only through Cohen–Macaulayness, which Serre's criterion supplies for
 a normal local ring of dimension at most two. -/
 @[sga "1 X 3.1" "partial, special case"]
-public theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_isMaximalCohenMacaulay
+public theorem _root_.Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_isMaximalCohenMacaulay
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
-    (hX : Module.IsMaximalCohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x))
+    (hX : Stacks.Module.IsMaximalCohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
-    (hqf : quasiFiniteAt f x)
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)))
     (hone : 1 ≤ ringKrullDim (X.presheaf.stalk x))
-    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → UnramifiedAt f x') :
-    EtaleAt f x := by
-  refine etaleAt_of_isFlatAt_of_unramifiedAt_codimensionOne f x hqf
+    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → Stacks.AlgebraicGeometry.UnramifiedAt f x') :
+    Stacks.AlgebraicGeometry.EtaleAt f x := by
+  refine Stacks.AlgebraicGeometry.etaleAt_of_isFlatAt_of_unramifiedAt_codimensionOne f x hqf
     (Stacks.PurityBranchLocus.flat_of_quasiFinite_of_isMaximalCohenMacaulay
       (f.stalkMap x).hom hY hX hdim hqf.2) (fun hmem => ?_) hunr
-  rw [(ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X x).mpr hmem] at hone
+  rw [(Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_zero_iff_mem_genericPoints X x).mpr hmem] at hone
   norm_num at hone
 
 /-- **Purity of the branch locus, [Stacks, Tag 0BMB], in dimension at most two.** Let
@@ -229,17 +229,17 @@ exactly the flatness of `𝒪_{Y,f x} → 𝒪_{X,x}`, which is tag 0BMA clause 
 dimension. See the module docstring.",
   ega "IV 21.12.14" "(v), (v), special case",
   sga "1 X 3.1" "partial, special case"]
-public theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_le_two
+public theorem _root_.Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_le_two
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] (x : X)
-    (hX : IsNormalRing (X.presheaf.stalk x))
+    (hX : Stacks.IsNormalRing (X.presheaf.stalk x))
     (hY : IsRegularLocalRing (Y.presheaf.stalk (f x)))
-    (hqf : quasiFiniteAt f x)
+    (hqf : Stacks.AlgebraicGeometry.quasiFiniteAt f x)
     (hdim : ringKrullDim (X.presheaf.stalk x) = ringKrullDim (Y.presheaf.stalk (f x)))
     (hone : 1 ≤ ringKrullDim (X.presheaf.stalk x))
     (hle : ringKrullDim (X.presheaf.stalk x) ≤ 2)
-    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → UnramifiedAt f x') :
-    EtaleAt f x :=
-  etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_isMaximalCohenMacaulay f x
+    (hunr : ∀ x' : X, x' ⤳ x → ringKrullDim (X.presheaf.stalk x') = 1 → Stacks.AlgebraicGeometry.UnramifiedAt f x') :
+    Stacks.AlgebraicGeometry.EtaleAt f x :=
+  Stacks.AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_isMaximalCohenMacaulay f x
     (Stacks.PurityBranchLocus.isMaximalCohenMacaulay_of_isNormalRing_of_le_two _ hX hone hle)
     hY hqf hdim hone hunr
 

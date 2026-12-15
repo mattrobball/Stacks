@@ -67,10 +67,10 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoethe
 /-- **The restrictions of a global section to the infinitesimal neighbourhoods are compatible.** -/
 public theorem pullbackGlobalSections_nthInfinitesimalNeighbourhood_compatible
     (t : Γ(F.obj, (⊤ : X.Opens))) {n m : ℕ} (h : n ≤ m) :
-    pullbackSectionsMap F.obj (nthInfinitesimalNeighbourhoodTransition i h)
-        (pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i m) F.obj t) =
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t :=
-  (congrArg (pullbackSectionsMap F.obj (nthInfinitesimalNeighbourhoodTransition i h))
+    AlgebraicGeometry.pullbackSectionsMap F.obj (nthInfinitesimalNeighbourhoodTransition i h)
+        (AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i m) F.obj t) =
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t :=
+  (congrArg (AlgebraicGeometry.pullbackSectionsMap F.obj (nthInfinitesimalNeighbourhoodTransition i h))
       (completionTermSectionsEquiv_projection i F m t).symm).trans
     ((completionTermSectionsEquiv_transition i F h _).trans
       ((congrArg (completionTermSectionsEquiv i F n)
@@ -90,7 +90,7 @@ public theorem completionTermSectionsEquiv_globalSectionsToLimit (n : ℕ)
         ((limit.π (C := ModuleCat.{u} Γ(X, ⊤))
             (Stacks.Coherent.globalSectionsSystem ((completionFunctor X i.ker).obj F))
             (op n)).hom ((globalSectionsToLimit i.ker F).hom t)) =
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t :=
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t :=
   (congrArg (completionTermSectionsEquiv i F n)
       (ConcreteCategory.congr_hom (globalSectionsToLimit_π i.ker F (op n)) t)).trans
     (completionTermSectionsEquiv_projection i F n t)
@@ -101,7 +101,7 @@ public theorem completionTermSectionsEquiv_limit_π_compatible
     (z : limit (C := ModuleCat.{u} Γ(X, ⊤))
       (Stacks.Coherent.globalSectionsSystem ((completionFunctor X i.ker).obj F)))
     {n m : ℕ} (h : n ≤ m) :
-    pullbackSectionsMap F.obj (nthInfinitesimalNeighbourhoodTransition i h)
+    AlgebraicGeometry.pullbackSectionsMap F.obj (nthInfinitesimalNeighbourhoodTransition i h)
         (completionTermSectionsEquiv i F m
           ((limit.π (C := ModuleCat.{u} Γ(X, ⊤))
             (Stacks.Coherent.globalSectionsSystem ((completionFunctor X i.ker).obj F))
@@ -187,7 +187,7 @@ private theorem globalSectionsToLimit_eq_iff
     (z : limit (C := ModuleCat.{u} Γ(X, ⊤))
       (Stacks.Coherent.globalSectionsSystem ((completionFunctor X i.ker).obj F))) :
     (globalSectionsToLimit i.ker F).hom t = z ↔ ∀ n : ℕ,
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t =
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t =
         completionTermSectionsEquiv i F n
           ((limit.π (C := ModuleCat.{u} Γ(X, ⊤))
             (Stacks.Coherent.globalSectionsSystem ((completionFunctor X i.ker).obj F))
@@ -212,12 +212,12 @@ public theorem isIso_globalSectionsToLimit_of_isInfinitesimalSectionsComplete
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hF : IsInfinitesimalSectionsComplete i F.obj) :
     IsIso (globalSectionsToLimit i.ker F) := by
-  have hcoh : F.obj.IsCoherent := F.property
+  have hcoh : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have hqc : F.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
   refine (ConcreteCategory.isIso_iff_bijective _).2 ⟨fun t t' ht => ?_, fun z => ?_⟩
   · obtain ⟨t₀, -, huniq⟩ := hF
-      (fun n => pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t)
+      (fun n => AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t)
       (fun n m h => pullbackGlobalSections_nthInfinitesimalNeighbourhood_compatible i F t h)
     exact (huniq t fun n => rfl).trans (huniq t' fun n =>
       ((globalSectionsToLimit_eq_iff i F t' _).1 rfl n).trans
@@ -238,7 +238,7 @@ public theorem isInfinitesimalSectionsComplete_of_isIso_globalSectionsToLimit
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hiso : IsIso (globalSectionsToLimit i.ker F)) :
     IsInfinitesimalSectionsComplete i F.obj := by
-  have hcoh : F.obj.IsCoherent := F.property
+  have hcoh : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   have hqc : F.obj.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F.obj).1
   have hbij := (ConcreteCategory.isIso_iff_bijective (globalSectionsToLimit i.ker F)).1 hiso
@@ -258,12 +258,12 @@ public theorem isInfinitesimalSectionsComplete_of_isIso_globalSectionsToLimit
         (Subsingleton.elim f (homOfLE hle).op)) ?_
     refine (completionTermSectionsEquiv i F j'.unop).injective ?_
     refine (completionTermSectionsEquiv_transition i F hle (x j)).symm.trans ?_
-    exact ((congrArg (pullbackSectionsMap F.obj
+    exact ((congrArg (AlgebraicGeometry.pullbackSectionsMap F.obj
         (nthInfinitesimalNeighbourhoodTransition i hle)) (hx j)).trans
       (hs j'.unop j.unop hle)).trans (hx j').symm
   obtain ⟨t, htz⟩ := hbij.2 (sectionsFamilyLimitElement i F x hxc)
   have htn : ∀ n : ℕ,
-      pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t = s n := fun n =>
+      AlgebraicGeometry.pullbackGlobalSections (nthInfinitesimalNeighbourhoodι i n) F.obj t = s n := fun n =>
     ((globalSectionsToLimit_eq_iff i F t _).1 htz n).trans
       ((congrArg (completionTermSectionsEquiv i F n)
         (limit_π_sectionsFamilyLimitElement i F x hxc (op n))).trans (hx (op n)))

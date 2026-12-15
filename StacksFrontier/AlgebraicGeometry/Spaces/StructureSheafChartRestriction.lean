@@ -55,17 +55,19 @@ are propositions, so which term is used is immaterial.
 * [Stacks Project, Tag 03G6](https://stacks.math.columbia.edu/tag/03G6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inverse image of the structure sheaf is the structure sheaf.**  For a morphism
 `h : X' ⟶ X` of algebraic spaces, the inverse image of Stacks 03LU carries `𝒪_X` to `𝒪_{X'}`. -/
-def modulePullbackUnitIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def modulePullbackUnitIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (h : X' ⟶ X) :
     (modulePullback B S hS h).obj
         (SheafOfModules.unit
@@ -77,7 +79,7 @@ def modulePullbackUnitIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
   (Stacks.Sheaves.RingedToposModules.pullbackModulesObjUnitIso
     (smallEtaleRingedToposModulesHom B S hS h)).symm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **The restriction of the structure sheaf to an étale chart's scheme is the structure sheaf of
@@ -94,7 +96,7 @@ def restrictToChartSchemeUnitIso (hF : IsAlgebraicSpace B S hS F) (V : SmallEtal
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   haveI : IsIso (chartSchemeRestrictionRingHom B S hS F V) :=
     inferInstanceAs (IsIso (Functor.whiskerRight
-      (Scheme.restrictFunctorΓ (X := chartScheme V)).inv
+      (AlgebraicGeometry.Scheme.restrictFunctorΓ (X := chartScheme V)).inv
       (forget₂ CommRingCat.{u} RingCat.{u})))
   have e : (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u}
         (SheafOfModules.unit
@@ -113,3 +115,4 @@ def restrictToChartSchemeUnitIso (hF : IsAlgebraicSpace B S hS F) (V : SmallEtal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

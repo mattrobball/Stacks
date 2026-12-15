@@ -73,18 +73,20 @@ reading of it at one site, in one universe.
 * [Stacks Project, Tag 0GNC](https://stacks.math.columbia.edu/tag/0GNC)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two constructions agree -/
 
@@ -125,9 +127,9 @@ along the lift. -/
 theorem isQuasicoherentOnSite_internalHomSheaf_of_isFiniteLocallyFree
     (F G : SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O))
-    [F.IsQuasicoherentOnSite] [G.IsQuasicoherentOnSite]
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite F)] [(Stacks.SheafOfModules.IsQuasicoherentOnSite G)]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F] :
-    (internalHomSheaf B S hS F G).IsQuasicoherentOnSite :=
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (internalHomSheaf B S hS F G)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_uliftForPresentation'.{u + 1, u, u, u, u + 1}
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
       (moduleULiftInternalHomSheafIso B S hS F G).symm
@@ -136,3 +138,4 @@ theorem isQuasicoherentOnSite_internalHomSheaf_of_isFiniteLocallyFree
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

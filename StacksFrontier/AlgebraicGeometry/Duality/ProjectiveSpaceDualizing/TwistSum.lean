@@ -42,7 +42,7 @@ biproduct and the shift.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -115,7 +115,7 @@ theorem derivedCategoryB_biproduct_singleFunctor {X : Scheme.{u}} {r : ℕ} (F :
 /-- **`E = 𝒪_X ⊕ 𝒪_X(-1) ⊕ ⋯ ⊕ 𝒪_X(-n)`**, placed in degree zero, as an object of `D_QCoh(𝒪_X)`
 for `X = ℙⁿ_S`. Each summand is quasi-coherent and `D_QCoh(𝒪_X)` is closed under finite direct
 sums. -/
-def twistGenerator : quasiCoherentDerivedCategory (projectiveSpaceOver (m + 1) S) :=
+def twistGenerator : quasiCoherentDerivedCategory (AlgebraicGeometry.projectiveSpaceOver (m + 1) S) :=
   ⟨⨁ fun k : Fin (m + 2) => (DerivedCategory.singleFunctor _ 0).obj
       (twistOver (m + 1) S (-(k : ℤ))),
     derivedCategoryB_biproduct_singleFunctor _ fun _ => inferInstance⟩
@@ -127,10 +127,10 @@ variable [CompactSpace S]
 theorem bijective_comp_traceDualizing_shift_twistGenerator (j : ℤ) :
     Function.Bijective (fun s : (twistGenerator m S)⟦j⟧ ⟶ twistDualizing m S =>
       s ≫ traceDualizing m S) := by
-  set P := DerivedCategoryB.derivedCategoryB (A := (projectiveSpaceOver (m + 1) S).Modules)
-    (SheafOfModules.isQuasicoherent (projectiveSpaceOver (m + 1) S).ringCatSheaf)
+  set P := DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules)
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).ringCatSheaf)
   rw [bijective_comp_iff_map (ObjectProperty.fullyFaithfulι P)]
-  let Y : Fin (m + 2) → DerivedCategory (projectiveSpaceOver (m + 1) S).Modules := fun k =>
+  let Y : Fin (m + 2) → DerivedCategory (AlgebraicGeometry.projectiveSpaceOver (m + 1) S).Modules := fun k =>
     (DerivedCategory.singleFunctor _ (-j)).obj (twistOver (m + 1) S (-(k : ℤ)))
   let e : P.ι.obj ((twistGenerator m S)⟦j⟧) ≅ ⨁ Y :=
     (P.ι.commShiftIso j).app (twistGenerator m S) ≪≫

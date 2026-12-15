@@ -18,19 +18,21 @@ estimate for `A_k^∧ ⟶ A^∧ × C_k^∧` (the "more algebra arguments" of the
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary FormalRing ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -39,7 +41,7 @@ variable {c : ContractionSituation B S hS} {I : Type u} [Category.{u} I] [IsCofi
   {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D} {ξ : Triple c κ.pt.obj}
   {w : CompatibilityWitness c κ.pt.obj ξ.Z ξ.u ξ.xhat} {k₀ : I}
   (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+  [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
 
 section Generic
 
@@ -141,13 +143,13 @@ include hκ in
 theorem exists_stage_appTop_eq (a : Γ((BigFppfOver.toScheme B S hS).obj κ.pt.obj, ⊤)) :
     ∃ (k : Over k₀) (t : Γ((BigFppfOver.toScheme B S hS).obj (D.obj k.left).obj, ⊤)),
       ((BigFppfOver.toScheme B S hS).map (limitMap κ k)).appTop.hom t = a := by
-  have : ∀ i, IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj i) := hD
-  obtain ⟨i, t, ht⟩ := exists_appTop_π_eq_of_isAffine_of_isLimit
+  have : ∀ i, AlgebraicGeometry.IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj i) := hD
+  obtain ⟨i, t, ht⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isAffine_of_isLimit
     (D ⋙ LocallyNoetherianOver.toScheme B S hS) _ hκ a
   let j := IsCofiltered.min i k₀
   refine ⟨Over.mk (IsCofiltered.minToRight i k₀),
     ((BigFppfOver.toScheme B S hS).map (D.map (IsCofiltered.minToLeft i k₀)).hom).appTop.hom t, ?_⟩
-  rw [← ht, ← RingHom.comp_apply, ← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop,
+  rw [← ht, ← RingHom.comp_apply, ← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
     ← Functor.map_comp]
   change ((BigFppfOver.toScheme B S hS).map ((κ.π.app j).hom ≫
     (D.map (IsCofiltered.minToLeft i k₀)).hom)).appTop.hom t = _
@@ -161,8 +163,8 @@ theorem exists_stage_appTop_eq_zero {k : Over k₀}
     (ht : ((BigFppfOver.toScheme B S hS).map (limitMap κ k)).appTop.hom t = 0) :
     ∃ (k' : Over k₀) (f : k' ⟶ k),
       ((BigFppfOver.toScheme B S hS).map (D.map f.left).hom).appTop.hom t = 0 := by
-  have : ∀ i, IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj i) := hD
-  obtain ⟨j, g, hg⟩ := exists_appTop_map_eq_zero_of_isAffine_of_isLimit
+  have : ∀ i, AlgebraicGeometry.IsAffine ((D ⋙ LocallyNoetherianOver.toScheme B S hS).obj i) := hD
+  obtain ⟨j, g, hg⟩ := AlgebraicGeometry.exists_appTop_map_eq_zero_of_isAffine_of_isLimit
     (D ⋙ LocallyNoetherianOver.toScheme B S hS) _ hκ k.left t ht
   exact ⟨Over.mk (g ≫ k.hom), Over.homMk g, hg⟩
 
@@ -219,7 +221,7 @@ omit [IsCofiltered I] hD in
 /-- The restriction `A_k ⟶ A` factors as `A_k ⟶ A_{k'} ⟶ A`. -/
 theorem resL_comp_res {k k' : Over k₀} (f : k' ⟶ k) :
     (resL κ k').comp (res D f) = resL κ k := by
-  rw [res, resL, ← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop, ← Functor.map_comp]
+  rw [res, resL, ← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← Functor.map_comp]
   change ((BigFppfOver.toScheme B S hS).map
     ((κ.π.app k'.left).hom ≫ (D.map f.left).hom)).appTop.hom = _
   rw [cone_π_hom_comp]
@@ -289,7 +291,7 @@ end Restrictions
 
 section Inputs
 
-variable (W : StageWitness c κ ξ w k₀) [hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+variable (W : StageWitness c κ ξ w k₀) [hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
   {I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)}
   (hZI₀ : ∀ x, x ∈ W.Z ↔ Space.pointsToScheme B S hS (D.obj k₀).obj x ∈
     ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj).zeroLocus
@@ -344,7 +346,7 @@ omit [IsCofiltered I] hD in
 /-- Every fibre space of `spaceHom κ.pt.obj (limitP w)` along `limitIdeal I₀` is
 quasi-compact. -/
 theorem limit_hqc (n : ℕ) :
-    IsQuasiCompactSpace B S hS (fibreSpace κ.pt.obj (limitIdeal (κ := κ) I₀)
+    Space.IsQuasiCompactSpace B S hS (fibreSpace κ.pt.obj (limitIdeal (κ := κ) I₀)
       (spaceHom κ.pt.obj (limitP w)) n).obj :=
   isQuasiCompactSpace_fibreSpace _ _ _ w.isProper_p n
 
@@ -352,7 +354,7 @@ theorem limit_hqc (n : ℕ) :
 omit [IsCofiltered I] hpt in
 /-- Every fibre space of `spaceHom _ (stageQ W k)` along `stageIdeal I₀ k` is quasi-compact. -/
 theorem stage_hqc (k : Over k₀) (n : ℕ) :
-    IsQuasiCompactSpace B S hS (fibreSpace (D.obj k.left).obj (stageIdeal I₀ k)
+    Space.IsQuasiCompactSpace B S hS (fibreSpace (D.obj k.left).obj (stageIdeal I₀ k)
       (spaceHom _ (stageQ W k)) n).obj :=
   isQuasiCompactSpace_fibreSpace _ _ _ (isProper_stageQ W k) n
 
@@ -445,3 +447,4 @@ end Inputs
 end AlgebraicGeometry.Artin.LimitStages
 
 end
+end Stacks

@@ -55,9 +55,10 @@ of their counterparts on the opposite category, Mathlib's
 `shiftFunctorAdd'_op_hom_app`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open scoped CategoryTheory.Pretriangulated.Opposite
 
 namespace AlgebraicGeometry.RingedSite
@@ -162,3 +163,4 @@ def commShift_sheafHomComplexFlip
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

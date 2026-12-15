@@ -48,15 +48,17 @@ product `X_{T_j} ×_{T_j} T_i`, while the statement asks about its pullback to `
 * [Stacks Project, Tag 0CWZ](https://stacks.math.columbia.edu/tag/0CWZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Flatness of a pulled back module does not depend on the cartesian square.**  Two cartesian
 squares on the same cospan `P ⟶ T₀ ⟵ T` differ by an isomorphism of their apexes compatible with
@@ -66,7 +68,7 @@ theorem isFlatOver_modulePullback_congr_of_isPullback
     {P T₀ T P₁ P₂ : AlgebraicSpaces B S hS} {q : P ⟶ T₀} {b : T ⟶ T₀}
     {a₁ : P₁ ⟶ P} {q₁ : P₁ ⟶ T} {a₂ : P₂ ⟶ P} {q₂ : P₂ ⟶ T}
     (h₁ : IsPullback a₁ q₁ q b) (h₂ : IsPullback a₂ q₂ q b)
-    (N : Modules.{u, u} B S hS P.obj P.property) (hN : N.IsQuasicoherentOnSite) :
+    (N : Modules.{u, u} B S hS P.obj P.property) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     IsFlatOver B S hS P₁.property q₁.hom ((modulePullback B S hS a₁).obj N) ↔
       IsFlatOver B S hS P₂.property q₂.hom ((modulePullback B S hS a₂).obj N) := by
   obtain ⟨e, rfl, rfl⟩ : ∃ e : P₁ ≅ P₂, e.hom ≫ a₂ = a₁ ∧ e.hom ≫ q₂ = q₁ :=
@@ -101,7 +103,7 @@ and a quasi-coherent module `N` on `X_{T₀}`, the situation of Stacks 0CWX for 
 `X_{T₀} ⟶ T₀` and the module `N`. -/
 def stageFlatnessSituation (T₀ : SchemesOver D.Y)
     (N : Modules.{u, u} B S hS (D.space T₀).obj
-        (D.space T₀).property) (hN : N.IsQuasicoherentOnSite) :
+        (D.space T₀).property) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     FlatnessSituation B S hS where
   X := D.space T₀
   Y := (schemeSpaceFunctor B S hS).obj T₀.left
@@ -115,7 +117,7 @@ test scheme `A` over `T₀`, the stage situation tests the pullback of `N` to th
 along the morphism of base changes: both squares over `A ⟶ T₀` are cartesian. -/
 theorem stageFlatnessSituation_isFlatAfterBaseChange_iff (T₀ : SchemesOver D.Y)
     (N : Modules.{u, u} B S hS (D.space T₀).obj
-        (D.space T₀).property) (hN : N.IsQuasicoherentOnSite)
+        (D.space T₀).property) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (A : Over T₀) :
     (D.stageFlatnessSituation T₀ N hN).IsFlatAfterBaseChange ((schemesOverStage T₀).obj A) ↔
       IsFlatOver B S hS (D.space A.left).property (D.projection A.left).hom
@@ -138,16 +140,16 @@ base change of `f`. -/
 theorem exists_isFlatOver_modulePullback_relativeMap
     (hqc : IsQuasiCompact B S hS D.f.hom) (hlfp : IsLocallyOfFinitePresentation B S hS D.f.hom)
     {I : Type u} [Category.{u} I] [IsCofiltered I] (E : I ⥤ SchemesOver D.Y) (c : Cone E)
-    (hc : IsLimit (D.testScheme.mapCone c)) (hE : ∀ i, IsAffine (D.testScheme.obj (E.obj i)))
-    (hpt : IsAffine (D.testScheme.obj c.pt)) (j : I)
+    (hc : IsLimit (D.testScheme.mapCone c)) (hE : ∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i)))
+    (hpt : AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt)) (j : I)
     (N : Modules.{u, u} B S hS (D.space (E.obj j)).obj (D.space (E.obj j)).property)
-    (hN : N.IsFinitePresentationOnSite)
+    (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (hflat : IsFlatOver B S hS (D.space c.pt).property (D.projection c.pt).hom
       ((modulePullback B S hS (D.relativeMap (c.π.app j))).obj N)) :
     ∃ (j' : I) (e : j' ⟶ j), IsFlatOver B S hS (D.space (E.obj j')).property
       (D.projection (E.obj j')).hom ((modulePullback B S hS (D.relativeMap (E.map e))).obj N) := by
   have := hN
-  have hNq : N.IsQuasicoherentOnSite := inferInstance
+  have hNq : (SheafOfModules.IsQuasicoherentOnSite N) := inferInstance
   let D₀ := D.stageFlatnessSituation (E.obj j) N hNq
   have hqc₀ : IsQuasiCompact B S hS D₀.f.hom :=
     isQuasiCompact_pullback_snd_of_isQuasiCompact B S hS hqc (E.obj j).left (E.obj j).hom.hom
@@ -180,3 +182,4 @@ end QuotientSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

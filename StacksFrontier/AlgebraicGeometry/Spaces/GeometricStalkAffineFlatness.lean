@@ -23,27 +23,29 @@ geometric stalks with strict henselizations of the local rings, Stacks 04KF), an
 * `AlgebraicGeometry.Space.exists_mem_range_comap_representedAffineStalkRingHom`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Flat
 
-variable {V' V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (g : V' ⟶ V)
+variable {V' V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')] (g : V' ⟶ V)
   (y : GeometricPoint B S hS (yoneda.obj V'))
 
 /-- The stalk ring map `A ⟶ 𝒪_{x̄}` of an affine representable factors through the local ring of
 the identity chart, by the map of Stacks 05VP. -/
 theorem representedAffineStalkRingHom_eq_chartLocalRing (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (x : GeometricPoint B S hS (yoneda.obj U))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (x : GeometricPoint B S hS (yoneda.obj U))
     (a : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     representedAffineGlobalStalkRingHom B S hS U x a =
       (pointStalkRingEquiv B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ x).symm
@@ -68,7 +70,7 @@ private theorem isHenselization_geometricStalkRing_chart (U : BigFppfOver B S hS
       algebraMap ↥(yonedaChartLocalRing B S hS U x)
         (geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x) r) :
     letI := isLocalRing_geometricStalkRing B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ x
-    IsHenselization ↥(yonedaChartLocalRing B S hS U x)
+    IsLocalRing.IsHenselization ↥(yonedaChartLocalRing B S hS U x)
       (separableClosure (ResidueField ↥(yonedaChartLocalRing B S hS U x))
         (chartGeometricPoint (yonedaIdentityNeighborhood U x)).residueField)
       (geometricStalkRing B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩) x) := by
@@ -79,7 +81,7 @@ private theorem isHenselization_geometricStalkRing_chart (U : BigFppfOver B S hS
   let : Algebra ↥(yonedaChartLocalRing B S hS U x) ↥(etaleLocalRing B S hS (yoneda.obj U) x) :=
     (chartLocalRingToEtaleLocalRing B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)
       (yonedaIdentityNeighborhood U x)).toAlgebra
-  exact IsHenselization.of_ringEquiv
+  exact IsLocalRing.IsHenselization.of_ringEquiv
     (pointStalkRingEquiv B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ x).symm h
 
 /-- **Stacks 08HV for affine representables, global against stalk.** For a morphism `g : V' ⟶ V`
@@ -162,7 +164,7 @@ theorem flat_baseChangeTensorRingMap_representedAffineStalk :
         (((BigFppfOver.toScheme B S hS).map g).appLE ⊤ ⊤ hUW).hom r := by
     intro r
     change (((BigFppfOver.toScheme B S hS).map g).app ⊤).hom r = _
-    rw [Scheme.Hom.app_eq_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     rfl
   let := isLocalRing_geometricStalkRing B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
     (geometricPointMap (representedSpaceMap B S hS g).hom y)
@@ -203,16 +205,16 @@ theorem flat_baseChangeTensorRingMap_representedAffineStalk :
           (halg r)).symm
   have : IsLocalization.AtPrime
       ↥(yonedaChartLocalRing B S hS V (geometricPointMap (representedSpaceMap B S hS g).hom y))
-      ((isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)).primeIdealOf
+      ((AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)).primeIdealOf
         ⟨((BigFppfOver.toScheme B S hS).map g).base
           (chartPoint B S hS (yoneda.obj V') (yonedaIdentityNeighborhood V' y)), hUW hu⟩).asIdeal :=
-    (isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)).isLocalization_stalk
+    (AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V)).isLocalization_stalk
       ⟨((BigFppfOver.toScheme B S hS).map g).base
         (chartPoint B S hS (yoneda.obj V') (yonedaIdentityNeighborhood V' y)), hUW hu⟩
   have : IsLocalization.AtPrime ↥(yonedaChartLocalRing B S hS V' y)
-      ((isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V')).primeIdealOf
+      ((AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj V')).primeIdealOf
         ⟨(chartPoint B S hS (yoneda.obj V') (yonedaIdentityNeighborhood V' y)), hu⟩).asIdeal :=
-    (isAffineOpen_top _).isLocalization_stalk ⟨_, hu⟩
+    (AlgebraicGeometry.isAffineOpen_top _).isLocalization_stalk ⟨_, hu⟩
   -- the chart local rings to the geometric stalks
   let : Algebra
       ↥(yonedaChartLocalRing B S hS V (geometricPointMap (representedSpaceMap B S hS g).hom y))
@@ -272,7 +274,7 @@ theorem flat_baseChangeTensorRingMap_representedAffineStalk :
     (geometricPointMap (representedSpaceMap B S hS g).hom y) fun _ => rfl
   have := isHenselization_geometricStalkRing_chart B S hS V' y fun _ => rfl
   have hflat := flat_tensorProduct_lift_chart ((BigFppfOver.toScheme B S hS).map g)
-    (isAffineOpen_top _) (isAffineOpen_top _) hUW hu
+    (AlgebraicGeometry.isAffineOpen_top _) (AlgebraicGeometry.isAffineOpen_top _) hUW hu
     (Rp := ↥(yonedaChartLocalRing B S hS V
       (geometricPointMap (representedSpaceMap B S hS g).hom y)))
     (Sq := ↥(yonedaChartLocalRing B S hS V' y))
@@ -322,11 +324,11 @@ theorem flat_baseChangeTensorRingMap_representedAffineStalk :
 `q ∈ Spec Γ(U)` there is a geometric point `x̄` of `yoneda.obj U` with `q` in the image of
 `Spec 𝒪_{x̄} → Spec Γ(U)`. -/
 theorem exists_mem_range_comap_representedAffineStalkRingHom (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (q : PrimeSpectrum Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
     ∃ x : GeometricPoint B S hS (yoneda.obj U),
       q ∈ Set.range (PrimeSpectrum.comap (representedAffineGlobalStalkRingHom B S hS U x)) := by
-  have hU := isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj U)
+  have hU := AlgebraicGeometry.isAffineOpen_top ((BigFppfOver.toScheme B S hS).obj U)
   obtain ⟨u, hu⟩ : ∃ u : (⊤ : ((BigFppfOver.toScheme B S hS).obj U).Opens), hU.primeIdealOf u = q :=
     ⟨hU.isoSpec.inv q, by
       change (hU.isoSpec.inv ≫ hU.isoSpec.hom) q = q
@@ -371,3 +373,4 @@ end Flat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

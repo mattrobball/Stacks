@@ -53,6 +53,7 @@ and the valuation of an element of `R` is the same computed in `R` or in `A`.
 * [Stacks Project, Tag 00PD](https://stacks.math.columbia.edu/tag/00PD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -60,6 +61,7 @@ universe u
 open IsLocalRing
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
@@ -67,7 +69,7 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 0BBY for the flat module `A`, read as a statement about ideals. -/
 theorem map_inf_of_flat [Module.Flat R A] (I J : Ideal R) :
     (I ⊓ J).map (algebraMap R A) = I.map (algebraMap R A) ⊓ J.map (algebraMap R A) := by
-  refine le_antisymm (le_inf (map_mono inf_le_left) (map_mono inf_le_right)) fun x hx => ?_
+  refine le_antisymm (le_inf (_root_.Ideal.map_mono inf_le_left) (_root_.Ideal.map_mono inf_le_right)) fun x hx => ?_
   have hx' : x ∈ (I • (⊤ : Submodule R A)) ⊓ (J • (⊤ : Submodule R A)) := by
     rw [Ideal.smul_top_eq_map, Ideal.smul_top_eq_map]
     exact ⟨hx.1, hx.2⟩
@@ -146,7 +148,7 @@ theorem IsDiscreteValuationRing.addVal_algebraMap {R A : Type u} [CommRing R] [I
     [Algebra R A] [FaithfulSMul R A]
     (h : (maximalIdeal R).map (algebraMap R A) = maximalIdeal A) (x : R) :
     haveI := isDiscreteValuationRing_of_maximalIdeal_eq_map h
-    addVal A (algebraMap R A x) = addVal R x := by
+    IsDiscreteValuationRing.addVal A (algebraMap R A x) = IsDiscreteValuationRing.addVal R x := by
   have := isDiscreteValuationRing_of_maximalIdeal_eq_map (R := R) (A := A) h
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
   obtain ⟨hspan, hπ0⟩ := maximalIdeal_eq_span_algebraMap h hπ
@@ -155,7 +157,8 @@ theorem IsDiscreteValuationRing.addVal_algebraMap {R A : Type u} [CommRing R] [I
   rcases eq_or_ne x 0 with rfl | hx
   · simp
   obtain ⟨n, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hx hπ
-  rw [addVal_def' u hπ n, map_mul, map_pow]
-  exact addVal_def _ (Units.map (algebraMap R A : R →* A) u) hirr n (by simp)
+  rw [IsDiscreteValuationRing.addVal_def' u hπ n, map_mul, map_pow]
+  exact IsDiscreteValuationRing.addVal_def _ (Units.map (algebraMap R A : R →* A) u) hirr n (by simp)
 
 end
+end Stacks

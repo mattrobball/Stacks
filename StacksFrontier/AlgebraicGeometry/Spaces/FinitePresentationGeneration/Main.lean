@@ -65,19 +65,21 @@ by the source's proof of that lemma; see
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [-instance] CategoryTheory.Limits.Types.instHasPushoutsType in
 /-- **Local generation by modules of finite presentation on a quasi-compact quasi-separated
@@ -87,11 +89,11 @@ to it.  Proved by the induction principle of Stacks 08GP. -/
 theorem isLocallyFpGenerated_of_isQuasiCompactSpace
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     IsLocallyFpGenerated B S hS hX F := by
   refine qcqs_induction_on_self B S hS hZ ⟨X, hX⟩ hqc hqs
     (fun Y _ => ∀ (hY : IsAlgebraicSpace B S hS Y) (K : Modules.{u, u} B S hS Y hY),
-      K.IsQuasicoherentOnSite → IsLocallyFpGenerated B S hS hY K) ?_ ?_ hX F hF
+      (SheafOfModules.IsQuasicoherentOnSite K) → IsLocallyFpGenerated B S hS hY K) ?_ ?_ hX F hF
   · intro V hVaff hY K hK
     exact isLocallyFpGenerated_of_isAffineSpace B S hS (V := ⟨V.obj.left.obj, hY⟩) hVaff K hK
   · intro W V U f _ hsq _ hWqs hUqc hVaff hPU _ _ hY K hK
@@ -111,12 +113,12 @@ rendering of Stacks 03DL(7)"]
 theorem exists_isFilteredColimit_isFinitePresentationOnSite
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (I : Type u) (inst : SmallCategory I),
       let _ := inst
       ∃ (_ : IsFiltered I) (D : I ⥤ Modules.{u, u} B S hS X hX)
         (φ : D ⟶ (Functor.const I).obj F),
-        (∀ i, (D.obj i).IsFinitePresentationOnSite) ∧ Nonempty (IsColimit (Cocone.mk F φ)) :=
+        (∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.obj i))) ∧ Nonempty (IsColimit (Cocone.mk F φ)) :=
   exists_small_isFilteredColimit_isFinitePresentationOnSite_of_isLocallyFpGenerated B S hS hZ hX
     hqc hqs (isLocallyFpGenerated_of_isQuasiCompactSpace B S hS hZ hX hqc hqs)
     F hF
@@ -129,7 +131,7 @@ sense of Mathlib's `SheafOfModules.IsFinitePresentation`), with none of its carr
 theorem exists_isFilteredColimit_isFinitePresentation
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (F : Modules.{u, u} B S hS X hX) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X hX) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ∃ (K : Type (u + 1)) (inst : Category.{u} K),
       let _ := inst
       ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS X hX)
@@ -149,11 +151,11 @@ colimit, as in the scheme-level counterpart Stacks 086M. -/
 theorem exists_directed_isFinitePresentation_epi
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
-    (M : Modules.{u, u} B S hS X hX) [M.IsQuasicoherentOnSite] [M.IsFiniteTypeOnSite] :
+    (M : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsFiniteTypeOnSite M)] :
     ∃ (I : Type (u + 1)) (_ : PartialOrder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
       (D : I ⥤ Modules.{u, u} B S hS X hX) (φ : D ⟶ (Functor.const I).obj M)
       (_ : IsColimit (Cocone.mk M φ)),
-      (∀ i, (D.obj i).IsFinitePresentationOnSite) ∧
+      (∀ i, (SheafOfModules.IsFinitePresentationOnSite (D.obj i))) ∧
         ∀ (i j : I) (h : i ≤ j), Epi (D.map (homOfLE h)) :=
   exists_directed_isFinitePresentation_epi_of_isLocallyFpGenerated B S hS hZ hX hqc hqs
     (isLocallyFpGenerated_of_isQuasiCompactSpace B S hS hZ hX hqc hqs) M
@@ -161,3 +163,4 @@ theorem exists_directed_isFinitePresentation_epi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

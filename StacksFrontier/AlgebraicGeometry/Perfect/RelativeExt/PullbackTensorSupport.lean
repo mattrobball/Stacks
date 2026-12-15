@@ -34,7 +34,7 @@ hypothesis of `Stacks.Cohomology.RelativeExt.bijective_derivedPullback_map_of_su
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace
 
 universe u

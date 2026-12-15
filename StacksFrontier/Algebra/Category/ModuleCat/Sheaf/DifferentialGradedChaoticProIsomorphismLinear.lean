@@ -34,7 +34,8 @@ equivalences of the proof of Proposition 24.35.4 (Tag 0GZK).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe u
 
@@ -53,7 +54,7 @@ equivalence of `R`-linear triangulated categories**: its functor, the derived pu
 representative `A_{F₁ i} → B_i`, commutes with the translations, is triangulated and is
 `R`-linear. -/
 def qcLinearTriangulatedEquivalence (e : SystemProIso A B) :
-    LinearTriangulatedEquivalence R (Chaotic.QC (systemSheaf A)).FullSubcategory
+    CategoryTheory.LinearTriangulatedEquivalence R (Chaotic.QC (systemSheaf A)).FullSubcategory
       (Chaotic.QC (systemSheaf B)).FullSubcategory where
   equivalence := e.qcEquivalence
   commShift := chaoticQCPullback_commShift (systemInverseImageHom e.F₁ e.hom)
@@ -78,7 +79,7 @@ isomorphism of pro-objects, an equivalence by Tag 0GZH; it is the derived pullba
 quasi-coherent objects, which commutes with the translations, is triangulated and is
 `R`-linear. -/
 def qcLinearTriangulatedEquivalence (φ : SystemProHom A B) (hφ : φ.IsProIso) :
-    LinearTriangulatedEquivalence R (Chaotic.QC (systemSheaf A)).FullSubcategory
+    CategoryTheory.LinearTriangulatedEquivalence R (Chaotic.QC (systemSheaf A)).FullSubcategory
       (Chaotic.QC (systemSheaf B)).FullSubcategory where
   equivalence :=
     haveI := φ.isEquivalence_qcPullback hφ
@@ -96,3 +97,4 @@ theorem qcLinearTriangulatedEquivalence_functor (φ : SystemProHom A B) (hφ : �
 end SystemProHom
 
 end DifferentialGradedAlgebra
+end Stacks

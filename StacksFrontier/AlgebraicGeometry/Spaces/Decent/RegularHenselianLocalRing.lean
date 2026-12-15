@@ -32,36 +32,38 @@ regularity of the henselian local ring.
 * [Stacks Project, Tag 06LN](https://stacks.math.columbia.edu/tag/06LN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An algebraic space which is decent and locally Noetherian is regular at a point exactly when
 its henselian local ring there is a regular local ring: that ring is a henselization of the local
 ring of an elementary étale neighborhood at its distinguished point, and regularity of a
 Noetherian local ring is invariant under henselization. -/
 theorem isRegularAt_iff_isRegularLocalRing_henselianLocalRing
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hDecent : IsDecentSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hN : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (x : points B S hS X) :
     IsRegularAt B S hS X x ↔
       IsRegularLocalRing
         (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)) := by
   obtain ⟨E, -, -, -⟩ := exists_affine_elementaryEtaleNeighborhood' B S hS hX hDecent x
   have hEetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf E.toSpace :=
     (isEtale_iff_presheaf_of_yoneda B S hS E.toSpace).1 E.etale_toSpace
-  have hENoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
+  have hENoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj E.scheme) :=
     (exists_atlas_iff_forall_etale B S hS X
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) hX).mp hN E.scheme E.toSpace hEetale
-  let : IsLocallyNoetherian E.scheme.left.obj := hENoeth
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) hX).mp hN E.scheme E.toSpace hEetale
+  let : AlgebraicGeometry.IsLocallyNoetherian E.scheme.left.obj := hENoeth
   let : IsLocalRing (henselianLocalRing B S hS X hX x hDecent : Type (u + 1)) :=
     henselianLocalRing_isLocalRing B S hS X hX x hDecent
   let := stalkAlgebra B S hS X hX x hDecent E
@@ -88,3 +90,4 @@ theorem isRegularAt_iff_isRegularLocalRing_henselianLocalRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

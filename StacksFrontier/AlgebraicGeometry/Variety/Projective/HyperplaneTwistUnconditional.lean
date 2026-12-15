@@ -84,10 +84,11 @@ the inverse image of a coherent — hence quasi-coherent — module and `𝒪_H(
 * [Stacks Project, Tag 0B8M](https://stacks.math.columbia.edu/tag/0B8M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
 open Stacks.AlgebraicGeometry.HyperplaneTwistSequence
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor)
@@ -100,6 +101,7 @@ open Stacks.ProjectiveCohomology (polyGrading)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -120,20 +122,20 @@ degree is `Stacks.AlgebraicGeometry.HyperplaneTwistSequence.pullbackTwistOverIso
 this chapter's own [Stacks, Tag 089Z] on the base-change model"]
 theorem exists_iso_pullbackTwistOver_zeroScheme (k : Type u) [Field k] (m : ℕ)
     (f : MvPolynomial (Fin (m + 2)) k) (hf : f ∈ polyGrading k (m + 1) 1) (hf0 : f ≠ 0)
-    (v : Γ(twistOver (m + 1) (Spec (CommRingCat.of k)) 1, ⊤))
+    (v : Γ(twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1, ⊤))
     (hv : ConcreteCategory.hom (twistGammaTopIso k (m + 1)).hom v
-      = degreeSection (polyGrading k (m + 1)) 1 ⟨f, hf⟩) :
+      = ProjectiveSpectrum.Proj.degreeSection (polyGrading k (m + 1)) 1 ⟨f, hf⟩) :
     ∃ φ : projectiveSpaceOverRing m (CommRingCat.of k) ≅
         (AlgebraicGeometry.zeroScheme (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) v).subscheme,
-      ∀ d : ℤ, Nonempty ((Scheme.Modules.pullback (φ.hom ≫
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) v).subscheme,
+      ∀ d : ℤ, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (φ.hom ≫
           (AlgebraicGeometry.zeroScheme (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-            (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) v).subschemeι)).obj
-        (twistOver (m + 1) (Spec (CommRingCat.of k)) d)
-          ≅ twistOver m (Spec (CommRingCat.of k)) d) := by
+            (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) v).subschemeι)).obj
+        (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) d)
+          ≅ twistOver m (AlgebraicGeometry.Spec (CommRingCat.of k)) d) := by
   obtain ⟨φ, ⟨e⟩, -⟩ := exists_iso_zeroScheme_projectiveSpaceOverRing k m f hf hf0 v hv
   exact ⟨φ, fun d => ⟨Stacks.AlgebraicGeometry.HyperplaneTwistSequence.pullbackTwistOverIso
-    m (Spec (CommRingCat.of k)) _ φ e d⟩⟩
+    m (AlgebraicGeometry.Spec (CommRingCat.of k)) _ φ e d⟩⟩
 
 /-- **The hyperplane of [Stacks, Tag 08A0] carries the twist comparisons of [Stacks, Tag 0EGK]
 in every degree.** Let `k` be an infinite field and let `ℱ` be a coherent sheaf on `ℙ^{m+1}_k`.
@@ -148,19 +150,19 @@ composite `φ.hom ≫ (AlgebraicGeometry.zeroScheme …).subschemeι` is the hyp
 `j : ℙᵐ_k ⟶ ℙ^{m+1}_k`; it is a closed immersion and affine by instance search, an isomorphism
 followed by a closed immersion being both. -/
 theorem exists_hyperplane_pullbackTwistOver (k : Type u) [Field k] [Infinite k] (m : ℕ)
-    (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) (hFc : F.IsCoherent) :
-    ∃ (v : Γ(twistOver (m + 1) (Spec (CommRingCat.of k)) 1, ⊤))
+    (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) (hFc : (Root.SheafOfModules.IsCoherent F)) :
+    ∃ (v : Γ(twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1, ⊤))
       (φ : projectiveSpaceOverRing m (CommRingCat.of k) ≅
         (AlgebraicGeometry.zeroScheme (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) v).subscheme),
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) v).subscheme),
       Stacks.Divisors.associatedPoints F ⊆
-          Stacks.Ample.nonvanishingLocus (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) v ∧
-        ∀ d : ℤ, Nonempty ((Scheme.Modules.pullback (φ.hom ≫
+          Stacks.Ample.nonvanishingLocus (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) v ∧
+        ∀ d : ℤ, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (φ.hom ≫
             (AlgebraicGeometry.zeroScheme (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-              (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) v).subschemeι)).obj
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) d)
-            ≅ twistOver m (Spec (CommRingCat.of k)) d) := by
-  have : F.IsCoherent := hFc
+              (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) v).subschemeι)).obj
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) d)
+            ≅ twistOver m (AlgebraicGeometry.Spec (CommRingCat.of k)) d) := by
+  have : (Root.SheafOfModules.IsCoherent F) := hFc
   obtain ⟨f, hf, v, hf0, hv, hsub⟩ := exists_form_section_nonvanishing k (m + 1) F
   obtain ⟨φ, he⟩ := exists_iso_pullbackTwistOver_zeroScheme k m f hf hf0 v hv
   exact ⟨v, φ, hsub, he⟩
@@ -174,15 +176,15 @@ the module `(i^*ℱ)(d) = i^*ℱ ⊗_{𝒪_H} (i^*L)^{⊗ d}` is quasi-coherent 
 The inverse image `i^*ℱ` is quasi-coherent by [Stacks, Tag 01BG], the power `(i^*L)^{⊗ d}` is
 quasi-coherent because `i^*L` is invertible ([Stacks, Tag 0B8M]), and a tensor product of
 quasi-coherent modules is quasi-coherent ([Stacks, Tag 01CE]). -/
-theorem isQuasicoherent_twistModule_pullback {Hy X : Scheme.{u}} (i : Hy ⟶ X)
+theorem isQuasicoherent_twistModule_pullback {Hy X : AlgebraicGeometry.Scheme.{u}} (i : Hy ⟶ X)
     (L : X.Modules) [IsInvertibleModule X L] (F : X.Modules) (hF : F.IsQuasicoherent)
     (d : ℤ) :
-    (twistModule Hy ((Scheme.Modules.pullback i).obj L)
-      ((Scheme.Modules.pullback i).obj F) d).IsQuasicoherent :=
+    (twistModule Hy ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj F) d).IsQuasicoherent :=
   @AlgebraicGeometry.tensorSheaf_isQuasicoherent Hy.toRingedSpace _ _
     (@Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback Hy X i F hF)
     (Stacks.AmpleGlobalGeneration.isQuasicoherent_tensorPowModule
-      ((Scheme.Modules.pullback i).obj L) d)
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj L) d)
 
 /-! ### The remark -/
 
@@ -196,7 +198,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
   Stacks.SheafInternalHom.schemeMonoidalCategory
   Stacks.SectionRingGeometric.schemeBraidedCategory
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 /-! #### The steps of the proof
 
@@ -225,41 +227,41 @@ The section is `AlgebraicGeometry.exists_form_section_nonvanishing`, read across
 the identification of the hyperplane is `exists_iso_pullbackTwistOver_zeroScheme` above. -/
 private theorem exists_section_hyperplaneIso_nonvanishing (k : Type u) [Field k] [Infinite k]
     (m : ℕ) (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules)
-    [F.IsCoherent] :
-    ∃ s : (twistOver (m + 1) (Spec (CommRingCat.of k)) 1).sections,
+    [(Root.SheafOfModules.IsCoherent F)] :
+    ∃ s : (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).sections,
       PresheafOfModules.sections.eval s (op ⊤) ≠ 0 ∧
       (∃ φ : projectiveSpaceOverRing m (CommRingCat.of k) ≅
-          (hyperplane (m + 1) (Spec (CommRingCat.of k)) s).subscheme,
-        ∀ d : ℤ, Nonempty ((Scheme.Modules.pullback
-              (φ.hom ≫ hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj
-            (twistOver (m + 1) (Spec (CommRingCat.of k)) d)
-              ≅ twistOver m (Spec (CommRingCat.of k)) d)) ∧
+          (hyperplane (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s).subscheme,
+        ∀ d : ℤ, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback
+              (φ.hom ≫ hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj
+            (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) d)
+              ≅ twistOver m (AlgebraicGeometry.Spec (CommRingCat.of k)) d)) ∧
       ∀ x ∈ Stacks.Divisors.associatedPoints
           (Stacks.RelativeVeryAmple.tensorModules
             (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) F
-            (twistOver (m + 1) (Spec (CommRingCat.of k)) (-1))),
+            (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) (-1))),
         ∃ W : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Opens, x ∈ W ∧ ∀ y ∈ W,
           y ∈ Stacks.SheafOfModules.nonvanishingLocus
-            (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) s := by
-  have : IsLocallyNoetherian (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) :=
-    projectiveSpaceOver_isLocallyNoetherian (m + 1) (Spec (CommRingCat.of k))
-  have : (projectiveTwist (m + 1) F (-1)).IsCoherent :=
+            (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) s := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) :=
+    projectiveSpaceOver_isLocallyNoetherian (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k))
+  have : (Root.SheafOfModules.IsCoherent (projectiveTwist (m + 1) F (-1))) :=
     isCoherent_projectiveTwist (m + 1) F (-1)
   obtain ⟨f, hf, v, hf0, hv, hsub⟩ :=
     exists_form_section_nonvanishing k (m + 1) (projectiveTwist (m + 1) F (-1))
   set s := (Stacks.NonvanishingSpelling.sectionsEquiv
     (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-    (twistOver (m + 1) (Spec (CommRingCat.of k)) 1)).symm v with hs
+    (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)).symm v with hs
   have hsv : PresheafOfModules.sections.eval s (op ⊤) = v := by
     rw [hs, ← Stacks.NonvanishingSpelling.sectionsEquiv_apply, Equiv.apply_symm_apply]
   rw [← hsv] at hv hsub
   have hnv : Stacks.SheafOfModules.nonvanishingLocus
-        (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) s
-      = Stacks.Ample.nonvanishingLocus (twistOver (m + 1) (Spec (CommRingCat.of k)) 1)
+        (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) s
+      = Stacks.Ample.nonvanishingLocus (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)
         (PresheafOfModules.sections.eval s (op ⊤)) :=
     Stacks.NonvanishingSpelling.stalkNonvanishingLocus_eq
       (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-      (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) s
+      (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) s
   obtain ⟨φ, htw⟩ := exists_iso_pullbackTwistOver_zeroScheme k m f hf hf0 _ hv
   refine ⟨s, ?_, ⟨φ, htw⟩, fun x hx => ?_⟩
   · intro h0
@@ -268,7 +270,7 @@ private theorem exists_section_hyperplaneIso_nonvanishing (k : Type u) [Field k]
     exact map_zero _
   · refine ⟨Stacks.NonvanishingOpen.nonvanishingOpen
       (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-      (twistOver (m + 1) (Spec (CommRingCat.of k)) 1)
+      (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)
       (PresheafOfModules.sections.eval s (op ⊤)), hsub hx, fun y hy => ?_⟩
     rw [hnv]
     exact hy
@@ -285,47 +287,47 @@ short complexes keeps it short exact. The quasi-coherence hypotheses of that tag
 `ℱ` is coherent, by [Stacks, Tag 0GQM] for `ℱ ⊗ 𝒪(-1)` and by [Stacks, Tag 01CE] for its further
 tensor product with `𝒪(1)`. -/
 private theorem exists_shortExact_twistModule_hyperplaneUnit (k : Type u) [Field k] (m : ℕ)
-    (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) [F.IsCoherent]
-    (s : (twistOver (m + 1) (Spec (CommRingCat.of k)) 1).sections)
+    (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (s : (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).sections)
     (hW : ∀ x ∈ Stacks.Divisors.associatedPoints
         (Stacks.RelativeVeryAmple.tensorModules
           (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) F
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) (-1))),
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) (-1))),
       ∃ W : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Opens, x ∈ W ∧ ∀ y ∈ W,
         y ∈ Stacks.SheafOfModules.nonvanishingLocus
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) s) :
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) s) :
     ∃ (a : twistModule (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-        (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
-      (w : a ≫ hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s = 0),
+        (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
+      (w : a ≫ hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s = 0),
       (ShortComplex.mk a
-        (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w).ShortExact := by
-  have : IsLocallyNoetherian (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) :=
-    projectiveSpaceOver_isLocallyNoetherian (m + 1) (Spec (CommRingCat.of k))
+        (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w).ShortExact := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) :=
+    projectiveSpaceOver_isLocallyNoetherian (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k))
   have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have : (Stacks.RelativeVeryAmple.tensorModules
           (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) F
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) (-1))
-      ⊗ twistOver (m + 1) (Spec (CommRingCat.of k)) 1).IsQuasicoherent :=
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) (-1))
+      ⊗ twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).IsQuasicoherent :=
     (SheafOfModules.isQuasicoherent
         (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).ringCatSheaf).prop_of_iso
       (Stacks.AmplePullbackPart1.tensorIsoTensorModules
         (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
         (Stacks.RelativeVeryAmple.tensorModules
           (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) F
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) (-1)))
-        (twistOver (m + 1) (Spec (CommRingCat.of k)) 1)).symm
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) (-1)))
+        (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1)).symm
       inferInstance
   obtain ⟨w, hSE⟩ :=
-    shortExact_hyperplaneUnit_of_nonvanishing (m + 1) (Spec (CommRingCat.of k)) F s hW
+    shortExact_hyperplaneUnit_of_nonvanishing (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s hW
   set τ := Stacks.RelativeVeryAmple.tensorModulesMapIso
     (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)) (Iso.refl F)
-    (tensorPowModuleProjectiveTwistIso (m + 1) (Spec (CommRingCat.of k)) (-1)) with hτ
-  set a := τ.hom ≫ twistSectionMulNegOne (m + 1) (Spec (CommRingCat.of k)) F s with ha
-  have wa : a ≫ hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s = 0 := by
+    (tensorPowModuleProjectiveTwistIso (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) (-1)) with hτ
+  set a := τ.hom ≫ twistSectionMulNegOne (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s with ha
+  have wa : a ≫ hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s = 0 := by
     rw [ha, Category.assoc, w, comp_zero]
-  have hiso : (ShortComplex.mk (twistSectionMulNegOne (m + 1) (Spec (CommRingCat.of k)) F s)
-        (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w)
-      ≅ ShortComplex.mk a (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) wa :=
+  have hiso : (ShortComplex.mk (twistSectionMulNegOne (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s)
+        (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w)
+      ≅ ShortComplex.mk a (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) wa :=
     ShortComplex.isoMk τ.symm (Iso.refl _) (Iso.refl _) (by simp [ha]) (by simp)
   exact ⟨a, wa, ShortComplex.shortExact_of_iso hiso hSE⟩
 
@@ -335,18 +337,18 @@ immersion `i : V(s) ⟶ ℙ^{m+1}_k`, the invertible module `𝒪(1)`, the restr
 the unit `g : ℱ ⟶ i_*𝒢`, with all of its arguments written out. -/
 private theorem shortExact_twistedSequence_hyperplane (k : Type u) [Field k] (m : ℕ)
     (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules)
-    (s : (twistOver (m + 1) (Spec (CommRingCat.of k)) 1).sections)
+    (s : (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).sections)
     (a : twistModule (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-      (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
-    (w : a ≫ hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s = 0)
+      (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
+    (w : a ≫ hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s = 0)
     (hS : (ShortComplex.mk a
-      (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w).ShortExact) (d : ℤ) :
-    (twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-      (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-      ((Scheme.Modules.pullback (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-      (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w d).ShortExact :=
-  shortExact_twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-    (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F _ a _ w hS d
+      (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w).ShortExact) (d : ℤ) :
+    (twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+      (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+      ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+      (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w d).ShortExact :=
+  shortExact_twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+    (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F _ a _ w hS d
 
 /-- **The long exact cohomology sequence of the twisted sequence at a hyperplane of `ℙ^{m+1}_k`.**
 `Stacks.AlgebraicGeometry.HyperplaneTwistSequence.exact_cohomology_twistedSequence` at the same
@@ -354,53 +356,53 @@ data as `shortExact_twistedSequence_hyperplane`, its quasi-coherence hypothesis 
 one `isQuasicoherent_twistModule_pullback` supplies for a quasi-coherent `ℱ`. -/
 private theorem exact_cohomology_twistedSequence_hyperplane (k : Type u) [Field k] (m : ℕ)
     (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules)
-    (s : (twistOver (m + 1) (Spec (CommRingCat.of k)) 1).sections)
+    (s : (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).sections)
     (a : twistModule (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-      (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
-    (w : a ≫ hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s = 0)
+      (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
+    (w : a ≫ hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s = 0)
     (hS : (ShortComplex.mk a
-      (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w).ShortExact) (d : ℤ)
-    (hG : (twistModule (hyperplane (m + 1) (Spec (CommRingCat.of k)) s).subscheme
-      ((Scheme.Modules.pullback (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj
-        (twistOver (m + 1) (Spec (CommRingCat.of k)) 1))
-      ((Scheme.Modules.pullback
-        (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) d).IsQuasicoherent)
+      (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w).ShortExact) (d : ℤ)
+    (hG : (twistModule (hyperplane (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s).subscheme
+      ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj
+        (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+        (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) d).IsQuasicoherent)
     (j : ℕ) :
     Function.Exact
         (((cohomologyDeltaFunctor
             (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))).functor j).map
-          (twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-            (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-            ((Scheme.Modules.pullback
-              (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-            (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w d).f)
-        (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-          ((Scheme.Modules.pullback (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-          (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w d hG j) ∧
+          (twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+            (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+            ((AlgebraicGeometry.Scheme.Modules.pullback
+              (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+            (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w d).f)
+        (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+          ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+          (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w d hG j) ∧
       Function.Exact
-        (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-          ((Scheme.Modules.pullback (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-          (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w d hG j)
-        (cohomologyConnectingMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-          ((Scheme.Modules.pullback (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-          (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w hS d hG j) ∧
+        (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+          ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+          (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w d hG j)
+        (cohomologyConnectingMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+          ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+          (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w hS d hG j) ∧
       Function.Exact
-        (cohomologyConnectingMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-          ((Scheme.Modules.pullback (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-          (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w hS d hG j)
+        (cohomologyConnectingMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+          ((AlgebraicGeometry.Scheme.Modules.pullback (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+          (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w hS d hG j)
         (((cohomologyDeltaFunctor
             (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))).functor (j + 1)).map
-          (twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-            (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F
-            ((Scheme.Modules.pullback
-              (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F) a
-            (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w d).f) :=
-  exact_cohomology_twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-    (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F _ a _ w hS d hG j
+          (twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+            (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F
+            ((AlgebraicGeometry.Scheme.Modules.pullback
+              (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F) a
+            (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w d).f) :=
+  exact_cohomology_twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+    (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F _ a _ w hS d hG j
 
 /-- **[Stacks, Tag 0EGK] in full.** Let `k` be an infinite field and let `ℱ` be a coherent sheaf
 on `ℙ^{m+1}_k`. Then there are a nonzero global section `s` of `𝒪(1)`, an isomorphism
@@ -433,47 +435,47 @@ P^m_k with O_H(d) = i^*O(d) in every degree, the twisted sequence \
 sequence has H^j(H, G(d)) as its third term"]
 theorem exists_hyperplane_twistedSequence_cohomology (k : Type u) [Field k] [Infinite k]
     (m : ℕ) (F : (projectiveSpaceOverRing (m + 1) (CommRingCat.of k)).Modules)
-    [F.IsCoherent] :
-    ∃ (s : (twistOver (m + 1) (Spec (CommRingCat.of k)) 1).sections)
+    [(Root.SheafOfModules.IsCoherent F)] :
+    ∃ (s : (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1).sections)
       (φ : projectiveSpaceOverRing m (CommRingCat.of k) ≅
-        (hyperplane (m + 1) (Spec (CommRingCat.of k)) s).subscheme)
+        (hyperplane (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s).subscheme)
       (a : twistModule (projectiveSpaceOverRing (m + 1) (CommRingCat.of k))
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
-      (w : a ≫ hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s = 0)
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F (-1) ⟶ F)
+      (w : a ≫ hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s = 0)
       (hS : (ShortComplex.mk a
-        (hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s) w).ShortExact),
+        (hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s) w).ShortExact),
       let X := projectiveSpaceOverRing (m + 1) (CommRingCat.of k)
-      let G := (Scheme.Modules.pullback
-        (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj F
-      let g := hyperplaneUnit (m + 1) (Spec (CommRingCat.of k)) F s
+      let G := (AlgebraicGeometry.Scheme.Modules.pullback
+        (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj F
+      let g := hyperplaneUnit (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) F s
       let hG := fun d : ℤ => isQuasicoherent_twistModule_pullback
-        (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-        (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F (isQuasicoherent_of_isCoherent F) d
+        (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+        (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F (isQuasicoherent_of_isCoherent F) d
       PresheafOfModules.sections.eval s (op ⊤) ≠ 0 ∧
-      (∀ d : ℤ, Nonempty ((Scheme.Modules.pullback
-            (φ.hom ≫ hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)).obj
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) d)
-            ≅ twistOver m (Spec (CommRingCat.of k)) d)) ∧
+      (∀ d : ℤ, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback
+            (φ.hom ≫ hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)).obj
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) d)
+            ≅ twistOver m (AlgebraicGeometry.Spec (CommRingCat.of k)) d)) ∧
       ∀ d : ℤ,
-        (twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-          (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w d).ShortExact ∧
+        (twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+          (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w d).ShortExact ∧
         ∀ j : ℕ,
           Function.Exact (((cohomologyDeltaFunctor X).functor j).map
-              (twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-                (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w d).f)
-            (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-              (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w d (hG d) j) ∧
+              (twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+                (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w d).f)
+            (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+              (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w d (hG d) j) ∧
           Function.Exact
-              (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-                (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w d (hG d) j)
-              (cohomologyConnectingMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-                (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w hS d (hG d) j) ∧
+              (cohomologyToHyperplaneMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+                (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w d (hG d) j)
+              (cohomologyConnectingMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+                (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w hS d (hG d) j) ∧
           Function.Exact
-              (cohomologyConnectingMap (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-                (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w hS d (hG d) j)
+              (cohomologyConnectingMap (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+                (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w hS d (hG d) j)
               (((cohomologyDeltaFunctor X).functor (j + 1)).map
-                (twistedSequence (hyperplaneι (m + 1) (Spec (CommRingCat.of k)) s)
-                  (twistOver (m + 1) (Spec (CommRingCat.of k)) 1) F G a g w d).f) := by
+                (twistedSequence (hyperplaneι (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) s)
+                  (twistOver (m + 1) (AlgebraicGeometry.Spec (CommRingCat.of k)) 1) F G a g w d).f) := by
   obtain ⟨s, h0, ⟨φ, htw⟩, hW⟩ := exists_section_hyperplaneIso_nonvanishing k m F
   obtain ⟨a, w, hS⟩ := exists_shortExact_twistModule_hyperplaneUnit k m F s hW
   exact ⟨s, φ, a, w, hS, h0, htw, fun d =>
@@ -485,3 +487,4 @@ end Remark
 end AlgebraicGeometry
 
 end
+end Stacks

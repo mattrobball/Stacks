@@ -83,6 +83,7 @@ for the computation itself.
 * [Stacks Project, Tag 00M1](https://stacks.math.columbia.edu/tag/00M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing
@@ -308,6 +309,7 @@ def IsLocalRing.quotientIsoResidueField {R : Type u} [CommRing R] [IsLocalRing R
   (Submodule.quotEquivOfEq _ _ hI).toModuleIso
 
 namespace IsRegularLocalRing
+open scoped _root_.IsRegularLocalRing
 
 open Koszul
 
@@ -347,7 +349,7 @@ private def torQuotientResidueFieldIso {I : Ideal R} (hI : I = maximalIdeal R) (
         (ModuleCat.of R (ResidueField R)) ≅
       ((Tor' (ModuleCat.{u} R) n).obj (ModuleCat.of R (ResidueField R))).obj
         (ModuleCat.of R (ResidueField R)) :=
-  ((Tor' (ModuleCat.{u} R) n).mapIso (quotientIsoResidueField hI)).app _
+  ((Tor' (ModuleCat.{u} R) n).mapIso (Stacks.IsLocalRing.quotientIsoResidueField hI)).app _
 
 /-- **The length of `Tor_n^R(κ, κ)` for a regular local ring.** If `R` is a regular local ring of
 dimension `c` with residue field `κ`, then `length_R Torₙ^R(κ, κ) = c choose n`. -/
@@ -388,3 +390,4 @@ theorem sum_range_neg_one_pow_mul_length_tor_residueField_residueField {c : ℕ}
 end IsRegularLocalRing
 
 end
+end Stacks

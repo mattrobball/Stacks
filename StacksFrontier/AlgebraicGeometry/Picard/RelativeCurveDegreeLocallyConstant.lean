@@ -21,16 +21,18 @@ degree.
   class is locally constant.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y T : Scheme.{u}} (π : Y ⟶ T) [Flat π] (hfp : FinitePresentation π) [IsProper π]
+variable {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T) [AlgebraicGeometry.Flat π] (hfp : FinitePresentation π) [AlgebraicGeometry.IsProper π]
   (hdim : ∀ t : T, topologicalKrullDim ↥(π.fiber t) ≤ 1)
 
 include hfp in
@@ -53,11 +55,11 @@ theorem isLocallyConstant_relativeInvertibleDegreeHom (c : Stacks.Picard.ofSchem
       invertibleCurveDegreeHom_apply, Pi.sub_apply]
     obtain ⟨e₁⟩ := Stacks.RigidifiedPicard.nonempty_iso_pullback_picardRepresentative (π.fiberι t) c
     change _ = eulerSum (T.residueField t) (π.fiberToSpecResidueField t)
-        ((Scheme.Modules.pullback (π.fiberι t)).obj L) -
+        ((AlgebraicGeometry.Scheme.Modules.pullback (π.fiberι t)).obj L) -
       eulerSum (T.residueField t) (π.fiberToSpecResidueField t)
-        ((Scheme.Modules.pullback (π.fiberι t)).obj (SheafOfModules.unit Y.ringCatSheaf))
+        ((AlgebraicGeometry.Scheme.Modules.pullback (π.fiberι t)).obj (SheafOfModules.unit Y.ringCatSheaf))
     have h₂ : eulerSum (T.residueField t) (π.fiberToSpecResidueField t)
-        ((Scheme.Modules.pullback (π.fiberι t)).obj (SheafOfModules.unit Y.ringCatSheaf)) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback (π.fiberι t)).obj (SheafOfModules.unit Y.ringCatSheaf)) =
         eulerSum (T.residueField t) (π.fiberToSpecResidueField t)
           (SheafOfModules.unit (π.fiber t).ringCatSheaf) :=
       eulerSum_congr _ _ (Scheme.Modules.pullbackUnitIso (π.fiberι t))
@@ -69,3 +71,4 @@ theorem isLocallyConstant_relativeInvertibleDegreeHom (c : Stacks.Picard.ofSchem
 end AlgebraicGeometry
 
 end
+end Stacks

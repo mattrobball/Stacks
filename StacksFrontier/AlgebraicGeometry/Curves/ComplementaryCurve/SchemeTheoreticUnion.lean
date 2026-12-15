@@ -66,7 +66,7 @@ namespace Stacks.Curves
 /-- The reduced attaching point of a rational tail, as a closed subscheme of the ambient curve:
 the vanishing ideal sheaf of the closed singleton consisting of that point. -/
 abbrev tailAttachingPointIdeal {k : Type u} [Field k] {X : Scheme.{u}}
-    [X.Over (Spec (.of k))] {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
+    [X.Over (Spec (.of k))] {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
     X.IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal
     ⟨{C.subschemeι hC.attachingPoint}, hC.attachingPoint_isClosed⟩
@@ -74,13 +74,13 @@ abbrev tailAttachingPointIdeal {k : Type u} [Field k] {X : Scheme.{u}}
 /-- On a reduced scheme, a closed subscheme and the scheme-theoretic closure of its complement
 have scheme-theoretic union the whole scheme: the two supports cover `X`, so a section of the
 intersection of the two ideal sheaves is nilpotent, hence zero. -/
-theorem inf_complementaryCurveIdeal_eq_bot {X : Scheme.{u}} [IsReduced X]
+theorem inf_complementaryCurveIdeal_eq_bot {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (C : X.IdealSheafData) :
-    C ⊓ complementaryCurveIdeal C = ⊥ := by
+    C ⊓ AlgebraicGeometry.complementaryCurveIdeal C = ⊥ := by
   rw [← Scheme.IdealSheafData.support_eq_top_iff]
   refine le_antisymm le_top ?_
   have hrange : ((C.support.compl : X.Opens) : Set X) ⊆
-      ((complementaryCurveIdeal C).support : Set X) := by
+      ((AlgebraicGeometry.complementaryCurveIdeal C).support : Set X) := by
     rw [← Scheme.Opens.range_ι]
     exact Scheme.Hom.range_subset_ker_support _
   intro x _
@@ -98,7 +98,7 @@ theorem not_mem_support_iff_exists_mem_basicOpen {X : Scheme.{u}} {C : X.IdealSh
   exact Iff.rfl
 
 /-- On a reduced scheme, a section whose basic open has no points is zero. -/
-private theorem eq_zero_of_forall_not_mem_basicOpen {X : Scheme.{u}} [IsReduced X]
+private theorem eq_zero_of_forall_not_mem_basicOpen {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     {U : X.Opens} {a : Γ(X, U)} (h : ∀ x, x ∉ X.basicOpen a) : a = 0 := by
   refine eq_zero_of_basicOpen_eq_bot _ ?_
   ext x
@@ -108,10 +108,10 @@ private theorem eq_zero_of_forall_not_mem_basicOpen {X : Scheme.{u}} [IsReduced 
 lies in the support.** On a reduced scheme, a section over an affine open restricts to zero on
 the open complement of the support of `C` exactly when it vanishes at every point off that
 support. -/
-theorem mem_complementaryCurveIdeal_ideal_iff {X : Scheme.{u}} [IsReduced X]
+theorem mem_complementaryCurveIdeal_ideal_iff {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (C : X.IdealSheafData) [QuasiCompact (Scheme.Opens.ι C.support.compl)]
     (U : X.affineOpens) (a : Γ(X, U.val)) :
-    a ∈ (complementaryCurveIdeal C).ideal U ↔ ∀ x ∈ X.basicOpen a, x ∈ C.support := by
+    a ∈ (AlgebraicGeometry.complementaryCurveIdeal C).ideal U ↔ ∀ x ∈ X.basicOpen a, x ∈ C.support := by
   set W : X.Opens := C.support.compl
   have hW : ∀ x : X, x ∈ W ↔ x ∉ C.support := fun x => Iff.rfl
   rw [Scheme.Hom.ker_apply, RingHom.mem_ker]
@@ -129,10 +129,10 @@ theorem mem_complementaryCurveIdeal_ideal_iff {X : Scheme.{u}} [IsReduced X]
 `C`.** Over every affine open `U`, the ideal of the scheme-theoretic closure of the complement of
 the support of `C` is the annihilator of `C(U)`: both consist of the sections whose basic open
 lies in the support. -/
-theorem complementaryCurveIdeal_ideal_eq_annihilator {X : Scheme.{u}} [IsReduced X]
+theorem complementaryCurveIdeal_ideal_eq_annihilator {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     (C : X.IdealSheafData) [QuasiCompact (Scheme.Opens.ι C.support.compl)]
     (U : X.affineOpens) :
-    (complementaryCurveIdeal C).ideal U = Submodule.annihilator (C.ideal U) := by
+    (AlgebraicGeometry.complementaryCurveIdeal C).ideal U = Submodule.annihilator (C.ideal U) := by
   ext a
   rw [mem_complementaryCurveIdeal_ideal_iff, Submodule.mem_annihilator]
   constructor
@@ -160,9 +160,9 @@ theorem tail_inf_complementaryCurveIdeal_eq_bot (k : Type u) [Field k] (X : Sche
     (_hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X) (C : X.IdealSheafData)
-    (_hC : IsRationalTail k X C) :
-    C ⊓ complementaryCurveIdeal C = ⊥ := by
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+    (_hC : AlgebraicGeometry.IsRationalTail k X C) :
+    C ⊓ AlgebraicGeometry.complementaryCurveIdeal C = ⊥ := by
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   exact inf_complementaryCurveIdeal_eq_bot C
 
 end Stacks.Curves

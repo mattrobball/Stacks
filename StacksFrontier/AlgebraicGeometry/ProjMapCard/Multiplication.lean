@@ -82,7 +82,7 @@ maps are not proved here; neither is the statement that `θ` is an isomorphism.
 
 open AlgebraicGeometry HomogeneousLocalization TopologicalSpace CategoryTheory Opposite
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 open Stacks.AlgebraicGeometry.ProjTwistCompare Stacks.AlgebraicGeometry.ProjTwistTheta
 open Stacks.AlgebraicGeometry.TwistTensor Stacks.AlgebraicGeometry.ProjInvertibleLocus
@@ -205,11 +205,11 @@ adjoint form of the comparison followed by the identification of restriction wit
 
 This is `Stacks.AlgebraicGeometry.ProjTwistTheta.unit_comp_map_twistMap` read on a section. -/
 public theorem twistMap_pullbackUnit (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
-    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (w : (twistingSheaf 𝒜 n).val.obj (op U)) :
+    (U : (AlgebraicGeometry.Proj 𝒜).Opens) (w : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) :
     Hom.app (twistMap 𝒜 ℬ ψ n).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))
-        (pullbackUnit (mapHom 𝒜 ℬ ψ).toLRSHom.toShHom (twistingSheaf 𝒜 n) (op U) w) =
+        (pullbackUnit (mapHom 𝒜 ℬ ψ).toLRSHom.toShHom (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (op U) w) =
       Hom.app ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-          (twistingSheaf ℬ n)).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))
         (Hom.app (twistPushforwardMap 𝒜 ℬ ψ n).val (op U) w) :=
   congrArg (fun φ => Hom.app (SheafOfModules.Hom.val φ) (op U) w)
     (unit_comp_map_twistMap 𝒜 ℬ ψ n)
@@ -224,21 +224,21 @@ This is the mathematical content of the clause:
 pointwise, and the two values agree because the fibre comparison is a ring homomorphism. -/
 public theorem twistPushforwardMap_twistMultiplicationMap (ψ : 𝒜 →+*ᵍ ℬ) (n m : ℤ)
     (U : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (s : (twistingSheaf 𝒜 n).val.obj (op U)) (t : (twistingSheaf 𝒜 m).val.obj (op U)) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op U)) (t : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m).val.obj (op U)) :
     Hom.app (twistPushforwardMap 𝒜 ℬ ψ (n + m)).val (op U)
         (Hom.app (twistMultiplicationMap 𝒜 n m).val (op U)
           (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
             ⟨((AlgebraicGeometry.Proj 𝒜).toRingedSpace).presheaf,
              ((AlgebraicGeometry.Proj 𝒜).toRingedSpace).IsSheaf⟩).unit.app
             (PresheafOfModules.tensorObj (O := ((AlgebraicGeometry.Proj 𝒜).toRingedSpace).presheaf)
-            ((twistingSheaf 𝒜 n)).val ((twistingSheaf 𝒜 m)).val)) (op U) (s ⊗ₜ t))) =
+            ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)).val ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)).val)) (op U) (s ⊗ₜ t))) =
       Hom.app (twistMultiplicationMap ℬ n m).val
           (op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)))
         (Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
           ⟨((AlgebraicGeometry.Proj ℬ).toRingedSpace).presheaf,
            ((AlgebraicGeometry.Proj ℬ).toRingedSpace).IsSheaf⟩).unit.app
           (PresheafOfModules.tensorObj (O := ((AlgebraicGeometry.Proj ℬ).toRingedSpace).presheaf)
-          ((twistingSheaf ℬ n)).val ((twistingSheaf ℬ m)).val))
+          ((ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).val ((ProjectiveSpectrum.Proj.twistingSheaf ℬ m)).val))
           (op ((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)))
           (Hom.app (twistPushforwardMap 𝒜 ℬ ψ n).val (op U) s ⊗ₜ
             Hom.app (twistPushforwardMap 𝒜 ℬ ψ m).val (op U) t)) :=
@@ -256,10 +256,10 @@ public theorem twistMap_comp_pullbackTwistMultiplication (ψ : 𝒜 →+*ᵍ ℬ
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨(((mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace)).presheaf,
         (((mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace)).IsSheaf⟩)).map
-        (X := ((Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (twistingSheaf 𝒜 n),
-        (Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (twistingSheaf 𝒜 m)))
-        (Y := ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n),
-        (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ m)))
+        (X := ((Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n),
+        (Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)))
+        (Y := ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n),
+        (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ m)))
         (((twistMap 𝒜 ℬ ψ n), (twistMap 𝒜 ℬ ψ m)) : (_, _) ⟶ (_, _))) ≫
         pullbackTwistMultiplication ℬ (mapDomain 𝒜 ℬ ψ).ι n m := by
   have tensorMapUnit := tensorSheaf_map_unit_tmul (mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace
@@ -268,19 +268,19 @@ public theorem twistMap_comp_pullbackTwistMultiplication (ψ : 𝒜 →+*ᵍ ℬ
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨(mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace.presheaf,
         (mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace.IsSheaf⟩)).map
-      (X := ((Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (twistingSheaf 𝒜 n),
-        (Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (twistingSheaf 𝒜 m)))
-      (Y := ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n),
-        (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ m)))
+      (X := ((Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n),
+        (Scheme.Modules.pullback (mapHom 𝒜 ℬ ψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)))
+      (Y := ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n),
+        (Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ m)))
       ((twistMap 𝒜 ℬ ψ n, twistMap 𝒜 ℬ ψ m) : (_, _) ⟶ (_, _)) = tensorMap
   refine (cancel_epi ((Stacks.PullbackTensorIso.pullbackTensorIso
     (mapHom 𝒜 ℬ ψ).toLRSHom.toShHom).hom.app
-      (twistingSheaf 𝒜 n, twistingSheaf 𝒜 m))).mp ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m))).mp ?_
   refine Eq.trans (Eq.trans (Category.assoc _ _ _).symm
     (congrArg (fun k => k ≫ twistMap 𝒜 ℬ ψ (n + m))
       (comparison_comp_pullbackTwistMultiplication 𝒜 (mapHom 𝒜 ℬ ψ) n m))) ?_
   refine pullbackTensor_hom_ext (mapHom 𝒜 ℬ ψ).toLRSHom.toShHom
-    (twistingSheaf 𝒜 n) (twistingSheaf 𝒜 m) _ _ fun U s t => ?_
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) _ _ fun U s t => ?_
   -- the left-hand side: push the unit through the multiplication map, then use `θ`'s
   -- adjoint description
   refine Eq.trans (congrArg (Hom.app (twistMap 𝒜 ℬ ψ (n + m)).val
@@ -290,12 +290,12 @@ public theorem twistMap_comp_pullbackTwistMultiplication (ψ : 𝒜 →+*ᵍ ℬ
         ⟨((AlgebraicGeometry.Proj 𝒜).toRingedSpace).presheaf,
          ((AlgebraicGeometry.Proj 𝒜).toRingedSpace).IsSheaf⟩).unit.app
         (PresheafOfModules.tensorObj (O := ((AlgebraicGeometry.Proj 𝒜).toRingedSpace).presheaf)
-        ((twistingSheaf 𝒜 n)).val ((twistingSheaf 𝒜 m)).val)) (op U) (s ⊗ₜ t)))) ?_
+        ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)).val ((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)).val)) (op U) (s ⊗ₜ t)))) ?_
   refine Eq.trans (twistMap_pullbackUnit 𝒜 ℬ ψ (n + m) U _) ?_
   -- the mathematical content
   refine Eq.trans (congrArg (Hom.app
     ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-      (twistingSheaf ℬ (n + m))).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)))
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n + m))).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)))
     (twistPushforwardMap_twistMultiplicationMap 𝒜 ℬ ψ n m U s t)) ?_
   -- the right-hand side, read backwards
   refine Eq.trans (restrictFunctorIsoPullback_hom_app_naturality (mapDomain 𝒜 ℬ ψ).ι
@@ -303,19 +303,19 @@ public theorem twistMap_comp_pullbackTwistMultiplication (ψ : 𝒜 →+*ᵍ ℬ
   refine congrArg (Hom.app ((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).map
     (twistMultiplicationMap ℬ n m)).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) ?_
   refine Eq.trans (restrictFunctorIsoPullback_tensorSheafUnit_eq (mapDomain 𝒜 ℬ ψ).ι
-    (twistingSheaf ℬ n) (twistingSheaf ℬ m) (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)
+    (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) (ProjectiveSpectrum.Proj.twistingSheaf ℬ m) (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)
     (Hom.app (twistPushforwardMap 𝒜 ℬ ψ n).val (op U) s)
     (Hom.app (twistPushforwardMap 𝒜 ℬ ψ m).val (op U) t)).symm ?_
   refine congrArg (Hom.app ((Stacks.PullbackTensorIso.pullbackTensorIso
     (mapDomain 𝒜 ℬ ψ).ι.toLRSHom.toShHom).inv.app
-      (twistingSheaf ℬ n, twistingSheaf ℬ m)).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ n, ProjectiveSpectrum.Proj.twistingSheaf ℬ m)).val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) ?_
   refine Eq.trans (congrArg₂ (fun a b => Hom.app
     ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
       ⟨((mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace).presheaf,
        ((mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace).IsSheaf⟩).unit.app
     (PresheafOfModules.tensorObj (O := ((mapDomain 𝒜 ℬ ψ).toScheme.toRingedSpace).presheaf)
-    (((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n))).val
-    (((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ m))).val))
+    (((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))).val
+    (((Scheme.Modules.pullback (mapDomain 𝒜 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ m))).val))
         (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)) (a ⊗ₜ b))
     (twistMap_pullbackUnit 𝒜 ℬ ψ n U s).symm
     (twistMap_pullbackUnit 𝒜 ℬ ψ m U t).symm) ?_
@@ -325,7 +325,7 @@ public theorem twistMap_comp_pullbackTwistMultiplication (ψ : 𝒜 →+*ᵍ ℬ
     (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)) _) ?_
   exact congrArg (Hom.app tensorMap.val (op (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)))
     (comparison_pullbackUnit_tensorSheafUnit (mapHom 𝒜 ℬ ψ).toLRSHom.toShHom
-      (twistingSheaf 𝒜 n) (twistingSheaf 𝒜 m) U s t).symm
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m) U s t).symm
 
 /-- **Tag 01MY, graded-algebra multiplication, on the canonical bundle.** The tagged
 statement's spelling of `twistMap_comp_pullbackTwistMultiplication`: the morphism and the twist

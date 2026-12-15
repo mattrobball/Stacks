@@ -62,11 +62,13 @@ are discharged by underscores.
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -78,12 +80,12 @@ The same diagram witnesses both: its top horizontal morphism is a morphism of al
 and has the first property, hence the second. -/
 @[stacks 06PS]
 theorem hasPropertyOnSomeSmoothDiagram_mono
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P P' : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))
     (hPP' : ∀ {U V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u},
       IsAlgebraicSpace B S hS U → IsAlgebraicSpace B S hS V →
       ∀ (g : U ⟶ V), P g → P' g)
-    {𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴)
     (hf : HasPropertyOnSomeSmoothDiagram B S hS P f) :
     HasPropertyOnSomeSmoothDiagram B S hS P' f := by
@@ -102,7 +104,7 @@ Stacks 06FM — whose smooth-locality hypothesis is the local-finite-presentatio
 Stacks 06FC — gives the universal criterion, which is Stacks 06Q2 part (1). -/
 @[stacks 0DNP]
 theorem isLocallyOfFinitePresentation_of_isSmooth
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
     (hf : IsSmooth B S hS f) :
     IsLocallyOfFinitePresentation B S hS f :=
@@ -119,3 +121,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

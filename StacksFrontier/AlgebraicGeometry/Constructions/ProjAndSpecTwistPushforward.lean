@@ -67,7 +67,7 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 positive-degree standard opens, a degree being chosen for each, with their compatibility with
 restriction. -/
 def twistPushforwardStandardOpenHomData (i m : ℤ) (him : i ≤ m) :
-    StandardOpenHomData 𝒜 (twistGrading (S := A) 𝒜 m) (twistPushforward 𝒜 i) where
+    StandardOpenHomData 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 m) (twistPushforward 𝒜 i) where
   app p :=
       twistPushforwardApp 𝒜 i m him (Classical.choose p.property)
       (Classical.choose_spec p.property).2
@@ -82,8 +82,8 @@ def twistPushforwardStandardOpenHomData (i m : ℤ) (him : i ≤ m) :
 @[stacks 0EKF "the inclusion O_P(m) to pi_* O_L(i), for m ≥ i, as a morphism of sheaves of \
 O_P-modules, for the truncation cone"]
 def twistPushforwardHom (i m : ℤ) (him : i ≤ m) :
-    twistingSheaf 𝒜 m ⟶ twistPushforward 𝒜 i :=
-  homOfStandardOpenHomData 𝒜 (twistGrading (S := A) 𝒜 m) (twistPushforward 𝒜 i)
+    ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m ⟶ twistPushforward 𝒜 i :=
+  homOfStandardOpenHomData 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 m) (twistPushforward 𝒜 i)
     (twistPushforwardStandardOpenHomData 𝒜 i m him)
 
 /-- The glued inclusion restricts on a positive-degree standard open to the local map. -/
@@ -92,7 +92,7 @@ theorem twistPushforwardHom_app (i m : ℤ) (him : i ≤ m) (p : PositiveElem �
       twistPushforwardApp 𝒜 i m him (Classical.choose p.property)
           (Classical.choose_spec p.property).2
         (Classical.choose_spec p.property).1 :=
-  homOfStandardOpenHomData_app 𝒜 (twistGrading (S := A) 𝒜 m) (twistPushforward 𝒜 i)
+  homOfStandardOpenHomData_app 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 m) (twistPushforward 𝒜 i)
     (twistPushforwardStandardOpenHomData 𝒜 i m him) p
 
 /-! ### The comparison out of the direct sum -/
@@ -102,23 +102,23 @@ direct sum.** -/
 @[stacks 0EKF "the inclusions O_P(m) to pi_* O_L(i), m ≥ i, as one morphism out of the \
 objectwise direct sum, for the truncation cone"]
 def twistPushforwardDirectSumHom (i : ℤ) :
-    Stacks.directSum (fun m : {m : ℤ // i ≤ m} => (twistingSheaf 𝒜 m.val).val) ⟶
+    Stacks.directSum (fun m : {m : ℤ // i ≤ m} => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val) ⟶
       (twistPushforward 𝒜 i).val :=
   Stacks.directSumDesc _ fun m => (twistPushforwardHom 𝒜 i m.val m.property).val
 
 /-- On a standard open of the basis the comparison sends the `m`-th summand to the local
 inclusion. -/
 theorem twistPushforwardDirectSumHom_app_of (i : ℤ) (m : {m : ℤ // i ≤ m}) (p : PositiveElem 𝒜)
-    (s : (twistingSheaf 𝒜 m.val).val.obj (op (positiveBasicOpen 𝒜 p))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val.obj (op (positiveBasicOpen 𝒜 p))) :
     (twistPushforwardDirectSumHom 𝒜 i).app (op (positiveBasicOpen 𝒜 p)) (DirectSum.of _ m s) =
       (twistPushforwardApp 𝒜 i m.val m.property (Classical.choose p.property)
           (Classical.choose_spec p.property).2
         (Classical.choose_spec p.property).1).hom s := by
-  refine (congrArg (fun q : (twistingSheaf 𝒜 m.val).val ⟶ (twistPushforward 𝒜 i).val =>
+  refine (congrArg (fun q : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val ⟶ (twistPushforward 𝒜 i).val =>
       q.app (op (positiveBasicOpen 𝒜 p)) s)
-    (Stacks.inclHom_directSumDesc (fun k : {m : ℤ // i ≤ m} => (twistingSheaf 𝒜 k.val).val)
+    (Stacks.inclHom_directSumDesc (fun k : {m : ℤ // i ≤ m} => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k.val).val)
       (fun k => (twistPushforwardHom 𝒜 i k.val k.property).val) m)).trans ?_
-  exact congrArg (fun φ : (twistingSheaf 𝒜 m.val).val.obj (op (positiveBasicOpen 𝒜 p)) ⟶
+  exact congrArg (fun φ : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val.obj (op (positiveBasicOpen 𝒜 p)) ⟶
       (twistPushforward 𝒜 i).val.obj (op (positiveBasicOpen 𝒜 p)) => φ.hom s)
     (twistPushforwardHom_app 𝒜 i m.val m.property p)
 
@@ -130,19 +130,19 @@ description of the sections of `𝒪_L(i)` over `D₊(ψ f)`. -/
 ⨁_{m ≥ i} of the sections of O_P(m) over D+(f)"]
 def twistSectionsEquiv (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (DirectSum {m : ℤ // i ≤ m} fun m =>
-        ↥((twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)))) ≃+
-      ↥((twistingSheaf (grading 𝒜) i).val.obj
-        (op (ProjectiveSpectrum.basicOpen (grading 𝒜) (psi 𝒜 f)))) :=
+        ↥((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)))) ≃+
+      ↥((ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.obj
+        (op (ProjectiveSpectrum.basicOpen (Truncation.grading 𝒜) (psi 𝒜 f)))) :=
   (((DFinsupp.mapRange.addEquiv fun m : {m : ℤ // i ≤ m} =>
       Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m.val).trans
     (twistPieceSumEquiv 𝒜 hf hd i)).trans
-    (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (grading 𝒜)
+    (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (Truncation.grading 𝒜)
       ((psi 𝒜).map_mem hf) hd i).symm)
 
 /-- On the `m`-th summand, `twistSectionsEquiv` is `twistLift`. -/
 theorem twistSectionsEquiv_of (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (m : {m : ℤ // i ≤ m})
-    (s : (twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     twistSectionsEquiv 𝒜 i hf hd (DirectSum.of _ m s) = twistLift 𝒜 m.property hf hd s := by
   have h0 : (DFinsupp.mapRange.addEquiv fun m : {m : ℤ // i ≤ m} =>
       Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m.val)
@@ -151,7 +151,7 @@ theorem twistSectionsEquiv_of (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) (h
           (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading 𝒜 hf hd m.val s) :=
     DFinsupp.mapRange_single (hf := fun k => map_zero _)
   simp only [twistSectionsEquiv, AddEquiv.trans_apply, h0]
-  exact congrArg (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (grading 𝒜)
+  exact congrArg (Stacks.ProjectiveCohomology.sectionsTwistEquivAwayGrading (Truncation.grading 𝒜)
     ((psi 𝒜).map_mem hf) hd i).symm (twistPieceSum_of 𝒜 hf hd i m _)
 
 /-- A restriction map of a presheaf of modules along an equality of opens is bijective. -/
@@ -161,18 +161,18 @@ theorem bijective_map_eqToHom_op {X : TopCat.{u}}
     Function.Bijective (M.map (eqToHom h).op) := by
   subst h
   rw [eqToHom_refl, op_id]
-  exact ⟨fun x y hxy => (M.map_id_apply_ungraded _ x).symm.trans
-      (hxy.trans (M.map_id_apply_ungraded _ y)),
-    fun y => ⟨y, M.map_id_apply_ungraded _ y⟩⟩
+  exact ⟨fun x y hxy => ((PresheafOfModules.map_id_apply_ungraded M _ x)).symm.trans
+      (hxy.trans ((PresheafOfModules.map_id_apply_ungraded M _ y))),
+    fun y => ⟨y, (PresheafOfModules.map_id_apply_ungraded M _ y)⟩⟩
 
 /-- The standard-open description of the sections of `π_* 𝒪_L(i)`, as an additive map
 `⨁_{m ≥ i} Γ(D₊(f), 𝒪_P(m)) → Γ(D₊(f), π_* 𝒪_L(i))`: `twistSectionsEquiv` followed by the
 transport along `π⁻¹(D₊(f)) = D₊(ψ f)`. -/
 def twistPushforwardSectionsHom (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (DirectSum {m : ℤ // i ≤ m} fun m =>
-        ↥((twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)))) →+
+        ↥((ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f)))) →+
       ↥((twistPushforward 𝒜 i).val.obj (op (AlgebraicGeometry.Proj.basicOpen 𝒜 f))) :=
-  ((twistingSheaf (grading 𝒜) i).val.map
+  ((ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
     (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op).hom.toAddMonoidHom.comp
       (twistSectionsEquiv 𝒜 i hf hd).toAddMonoidHom
 
@@ -181,17 +181,17 @@ def twistPushforwardSectionsHom (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) 
 of P is bijective, with the summands written as the sections of the twisting sheaves"]
 theorem bijective_twistPushforwardSectionsHom (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d)
     (hd : 0 < d) : Function.Bijective (twistPushforwardSectionsHom 𝒜 i hf hd) :=
-  (bijective_map_eqToHom_op (twistingSheaf (grading 𝒜) i).val
+  (bijective_map_eqToHom_op (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val
     (pi_preimage_basicOpen 𝒜 f d hf hd)).comp
       (twistSectionsEquiv 𝒜 i hf hd).bijective
 
 /-- On the `m`-th summand the standard-open description is the local inclusion. -/
 theorem twistPushforwardSectionsHom_of (i : ℤ) {d : ℕ} {f : A} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (m : {m : ℤ // i ≤ m})
-    (s : (twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
+    (s : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val.obj (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
     twistPushforwardSectionsHom 𝒜 i hf hd (DirectSum.of _ m s) =
       (twistPushforwardApp 𝒜 i m.val m.property d hf hd).hom s :=
-  (congrArg (fun z => (twistingSheaf (grading 𝒜) i).val.map
+  (congrArg (fun z => (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i).val.map
     (eqToHom (pi_preimage_basicOpen 𝒜 f d hf hd)).op z)
       (twistSectionsEquiv_of 𝒜 i hf hd m s)).trans
     (twistPushforwardApp_apply 𝒜 i m.val m.property d hf hd s).symm
@@ -209,7 +209,7 @@ theorem bijective_twistPushforwardDirectSumHom_app (i : ℤ) (p : PositiveElem �
   have happ : ∀ z, (twistPushforwardDirectSumHom 𝒜 i).app (op (positiveBasicOpen 𝒜 p)) z =
       twistPushforwardSectionsHom 𝒜 i hmem hdpos z := by
     refine DFunLike.congr_fun (DirectSum.addHom_ext
-      (f := Stacks.homToAddMonoidHom (fun k : {m : ℤ // i ≤ m} => (twistingSheaf 𝒜 k.val).val)
+      (f := Stacks.homToAddMonoidHom (fun k : {m : ℤ // i ≤ m} => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 k.val).val)
         (twistPushforwardDirectSumHom 𝒜 i) (op (positiveBasicOpen 𝒜 p)))
       (g := twistPushforwardSectionsHom 𝒜 i hmem hdpos) fun k s => ?_)
     exact (twistPushforwardDirectSumHom_app_of 𝒜 i k p s).trans
@@ -221,7 +221,7 @@ theorem bijective_twistPushforwardDirectSumHom_app (i : ℤ) (p : PositiveElem �
 /-- `π_* 𝒪_L(i)` is the sheafification of the objectwise direct sum of the `𝒪_P(m)`, `m ≥ i`. -/
 def twistPushforwardSheafifyIso (i : ℤ) :
     (PresheafOfModules.sheafification (𝟙 _)).obj
-        (Stacks.directSum fun m : {m : ℤ // i ≤ m} => (twistingSheaf 𝒜 m.val).val) ≅
+        (Stacks.directSum fun m : {m : ℤ // i ≤ m} => (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val).val) ≅
       twistPushforward 𝒜 i :=
   Stacks.sheafifyIsoOfLocallyBijective (twistPushforwardDirectSumHom 𝒜 i)
     (Stacks.AlgebraicGeometry.MeromorphicConstantModule.isLocallyInjective_of_injective_basis
@@ -238,10 +238,10 @@ for every integer i, the direct sum being the coproduct. The footnote of the sou
 m ≥ -i; the correct range, given by the section's own formula (B[1/g])_{m'} = ⨁_{m ≥ m'} \
 (A[1/f])_m at m' = i, is m ≥ i, and that is the range stated here"]
 def twistPushforwardCoproductIso (i : ℤ) :
-    (Scheme.Modules.pushforward (pi 𝒜)).obj (twistingSheaf (grading 𝒜) i) ≅
-      ∐ fun m : {m : ℤ // i ≤ m} => twistingSheaf 𝒜 m.val :=
+    (Scheme.Modules.pushforward (ProjAndSpecTruncation.pi 𝒜)).obj (ProjectiveSpectrum.Proj.twistingSheaf (Truncation.grading 𝒜) i) ≅
+      ∐ fun m : {m : ℤ // i ≤ m} => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val :=
   (twistPushforwardSheafifyIso 𝒜 i).symm ≪≫
-    Stacks.sheafifyDirectSumIso fun m : {m : ℤ // i ≤ m} => twistingSheaf 𝒜 m.val
+    Stacks.sheafifyDirectSumIso fun m : {m : ℤ // i ≤ m} => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m.val
 
 end Stacks.AlgebraicGeometry.ProjAndSpecTwistPushforward
 

@@ -37,10 +37,10 @@ rational function on `ℙ¹_S` has principal divisor of degree zero, then for a 
 delta-dimension one over the base and an invertible rational function `f` on `X`, the proper
 pushforward of `div(f)` to the base is zero. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_of_projectiveLine
-    (k : Type u) [Field k] (C : ChowSituation.{u}) [IsIntegral C.S]
+    (k : Type u) [Field k] (C : ChowSituation.{u}) [AlgebraicGeometry.IsIntegral C.S]
     (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ C.S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension C c = (1 : EInt))
     (hP : ∀ h : (relativeProjectiveLine C.S).functionField, h ≠ 0 →
       principalDivisorDegree (relativeProjectiveLine C.S ↘ C.S) h = 0)
@@ -48,7 +48,7 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_projectiveLine
     properPushforward C c (𝟙 C.S) c (by simp) 0
       (principalDivisorCycle C c hdim ((rationalFunctionsEquivFunctionField X).val ↑f)) = 0 := by
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian c
-  have hPint : IsIntegral (relativeProjectiveLine C.S) :=
+  have hPint : AlgebraicGeometry.IsIntegral (relativeProjectiveLine C.S) :=
     isIntegral_relativeProjectiveLine C.S
   have hPdim : schemeDeltaDimension C (relativeProjectiveLine C.S ↘ C.S) = (1 : EInt) :=
     schemeDeltaDimension_relativeProjectiveLine_eq_one k C hS hδ
@@ -58,13 +58,13 @@ theorem properPushforward_principalDivisorCycle_eq_zero_of_projectiveLine
       U.property f hg
       hPint hPdim hP hdom
   · have hd : GraphPreimageDense c U.val ↑g := dense_graphPreimage c U.val ↑g
-    have hYint : IsIntegral (graphClosure c U.val ↑g) :=
+    have hYint : AlgebraicGeometry.IsIntegral (graphClosure c U.val ↑g) :=
         isIntegral_graphClosure c U.val ↑g U.property
     have hYft : LocallyOfFiniteType (graphBaseMorphism c U.val ↑g) :=
       locallyOfFiniteType_graphBaseMorphism c U.val ↑g
     have hYdim : schemeDeltaDimension C (graphBaseMorphism c U.val ↑g) = (1 : EInt) :=
       schemeDeltaDimension_graphClosure C c U.val g 1 hdim U.property hYft
-    have _ : IsIntegral (relativeProjectiveLine C.S) := hPint
+    have _ : AlgebraicGeometry.IsIntegral (relativeProjectiveLine C.S) := hPint
     rw [principalDivisorCycle_eq_zero_of_not_isDominant C hδ c hPdim U.val g 1 hdim f
         U.property hg hd
       hYint hYft (graphProjection_isProper c U.val ↑g) hYdim hdom]

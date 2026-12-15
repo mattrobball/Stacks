@@ -101,14 +101,14 @@ public theorem finiteEtaleColimitEquivalence_zeroScheme_of_depth
     (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : DepthAddDimGtTwoOutsideSupport X (zeroScheme X L s)) :
-    FiniteEtaleColimitFullyFaithful X (zeroScheme X L s) ∧
-      ∀ A : FiniteEtaleOver (zeroScheme X L s).subscheme,
-        ∃ (W : Neighborhood X (zeroScheme X L s))
-          (U : FiniteEtaleOver (Neighborhood.open X (zeroScheme X L s) W).toScheme),
-          Nonempty ((finiteEtaleBaseChange
-            (Neighborhood.toSchemeHom X (zeroScheme X L s) W)).obj U ≅ A) := by
-  have : IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
+    (hdepth : DepthAddDimGtTwoOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    FiniteEtaleColimitFullyFaithful X (AlgebraicGeometry.zeroScheme X L s) ∧
+      ∀ A : AlgebraicGeometry.FiniteEtaleOver (AlgebraicGeometry.zeroScheme X L s).subscheme,
+        ∃ (W : Neighborhood X (AlgebraicGeometry.zeroScheme X L s))
+          (U : AlgebraicGeometry.FiniteEtaleOver (Neighborhood.open X (AlgebraicGeometry.zeroScheme X L s) W).toScheme),
+          Nonempty ((AlgebraicGeometry.finiteEtaleBaseChange
+            (Neighborhood.toSchemeHom X (AlgebraicGeometry.zeroScheme X L s) W)).obj U ≅ A) := by
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isProper_of_isAmple k g L hL
   obtain ⟨-, hff, hess⟩ :=
     completionEquivalence_finiteLocallyFree_of_two_lt_depth_add_dimClosure k X g L
       ((Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mp hL) s

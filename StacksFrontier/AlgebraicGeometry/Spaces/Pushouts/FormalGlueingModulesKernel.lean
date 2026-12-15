@@ -162,18 +162,20 @@ The module universe is the universe `u` of the schemes, because
 * [Stacks Project, Tag 03G9](https://stacks.math.columbia.edu/tag/03G9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03M9 for a single morphism of algebraic spaces**, as a property of it: the direct
 image along `f` of every quasi-coherent `𝒪_X`-module is a quasi-coherent `𝒪_Y`-module.
@@ -182,22 +184,23 @@ The direct image is `AlgebraicGeometry.Space.modulePushforward`, the one of Stac
 `𝒪`-coefficients; the variant with coefficients in `f_*𝒪_X` is
 `AlgebraicGeometry.Space.DirectImagePreservesQuasicoherence`. -/
 def ModulePushforwardPreservesQuasicoherence {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) : Prop :=
-  ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
-    ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite
+  ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F))
 
 /-- **The kernel clause of Stacks 03M1 for a single algebraic space**, as a property of it: the
 kernel of a morphism of quasi-coherent `𝒪_F`-modules on the small étale site of `F` is
 quasi-coherent. -/
 def HasQuasicoherentKernels (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) : Prop :=
-  ∀ {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N), M.IsQuasicoherentOnSite →
-    N.IsQuasicoherentOnSite → (kernel φ).IsQuasicoherentOnSite
+  ∀ {M N : Modules.{u, u} B S hS F hF} (φ : M ⟶ N), (SheafOfModules.IsQuasicoherentOnSite M) →
+    (SheafOfModules.IsQuasicoherentOnSite N) → (SheafOfModules.IsQuasicoherentOnSite (kernel φ))
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (D : FormalGlueingSituation B S hS)
 
 /-! ### The three direct images attached to a glueing triple -/
@@ -327,8 +330,8 @@ component of a glueing triple is quasi-coherent. -/
 theorem isQuasicoherentOnSite_restrictionDirectImage_obj
     (quasicoherentPushforward_openImmersion :
       ModulePushforwardPreservesQuasicoherence B S hS D.openImmersion)
-    (t : D.moduleGlueingComma) (ht : t.left.IsQuasicoherentOnSite) :
-    (D.restrictionDirectImage.obj t).IsQuasicoherentOnSite :=
+    (t : D.moduleGlueingComma) (ht : (SheafOfModules.IsQuasicoherentOnSite t.left)) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.restrictionDirectImage.obj t)) :=
   quasicoherentPushforward_openImmersion t.left ht
 
 /-- **Stacks 03M9 for `f`.**  The direct image `f_*G` of the quasi-coherent `𝒪_Y`-module
@@ -336,8 +339,8 @@ component of a glueing triple is quasi-coherent. -/
 theorem isQuasicoherentOnSite_ambientDirectImage_obj
     (quasicoherentPushforward_ambientMorphism :
       ModulePushforwardPreservesQuasicoherence B S hS D.ambientMorphism)
-    (t : D.moduleGlueingComma) (ht : t.right.IsQuasicoherentOnSite) :
-    (D.ambientDirectImage.obj t).IsQuasicoherentOnSite :=
+    (t : D.moduleGlueingComma) (ht : (SheafOfModules.IsQuasicoherentOnSite t.right)) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.ambientDirectImage.obj t)) :=
   quasicoherentPushforward_ambientMorphism t.right ht
 
 /-- **Stacks 03M9 for `f ∘ j'`, on a source supplied by Stacks 03GA for `j'`.**  The direct image
@@ -348,8 +351,8 @@ theorem isQuasicoherentOnSite_overlapDirectImage_obj
       ModulePushforwardPreservesQuasicoherence B S hS D.overlapImmersion)
     (quasicoherentPullback_openImmersionOver :
       HasLocalInverseImagePresentations B S hS D.openImmersionOver)
-    (t : D.moduleGlueingComma) (ht : t.right.IsQuasicoherentOnSite) :
-    (D.overlapDirectImage.obj t).IsQuasicoherentOnSite :=
+    (t : D.moduleGlueingComma) (ht : (SheafOfModules.IsQuasicoherentOnSite t.right)) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.overlapDirectImage.obj t)) :=
   quasicoherentPushforward_overlapImmersion _
     (isQuasicoherentOnSite_modulePullback B S hS D.openImmersionOver
       quasicoherentPullback_openImmersionOver t.right ht)
@@ -362,9 +365,9 @@ theorem isQuasicoherentOnSite_directImageSum_obj
       ModulePushforwardPreservesQuasicoherence B S hS D.openImmersion)
     (quasicoherentPushforward_ambientMorphism :
       ModulePushforwardPreservesQuasicoherence B S hS D.ambientMorphism)
-    (t : D.moduleGlueingComma) (hleft : t.left.IsQuasicoherentOnSite)
-    (hright : t.right.IsQuasicoherentOnSite) :
-    ((D.restrictionDirectImage ⊞ D.ambientDirectImage).obj t).IsQuasicoherentOnSite :=
+    (t : D.moduleGlueingComma) (hleft : (SheafOfModules.IsQuasicoherentOnSite t.left))
+    (hright : (SheafOfModules.IsQuasicoherentOnSite t.right)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((D.restrictionDirectImage ⊞ D.ambientDirectImage).obj t)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (D.directImageSumObjIso t).symm
     (SheafOfModules.isQuasicoherentOnSite_biprod
       (D.isQuasicoherentOnSite_restrictionDirectImage_obj
@@ -385,9 +388,9 @@ theorem isQuasicoherentOnSite_glueingKernelDiagram_obj
     (quasicoherentPullback_openImmersionOver :
       HasLocalInverseImagePresentations B S hS D.openImmersionOver)
     (quasicoherentKernels : HasQuasicoherentKernels B S hS D.spaceX.obj D.spaceX.property)
-    (t : D.moduleGlueingComma) (hleft : t.left.IsQuasicoherentOnSite)
-    (hright : t.right.IsQuasicoherentOnSite) :
-    (D.glueingKernelDiagram.obj t).IsQuasicoherentOnSite :=
+    (t : D.moduleGlueingComma) (hleft : (SheafOfModules.IsQuasicoherentOnSite t.left))
+    (hright : (SheafOfModules.IsQuasicoherentOnSite t.right)) :
+    (SheafOfModules.IsQuasicoherentOnSite (D.glueingKernelDiagram.obj t)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (D.glueingKernelDiagramObjIso t).symm
     (quasicoherentKernels (D.glueingKernelMap.app t)
       (D.isQuasicoherentOnSite_directImageSum_obj quasicoherentPushforward_openImmersion
@@ -452,3 +455,4 @@ theorem glueingKernelModules_map_hom {t s : D.moduleGlueingData} (a : t ⟶ s) :
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

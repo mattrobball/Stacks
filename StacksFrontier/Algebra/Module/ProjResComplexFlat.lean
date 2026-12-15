@@ -28,9 +28,10 @@ that both forms are assembled from one proof. The only import is
 import closure.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory StacksDraft.TorAmplitude
+open _root_.CategoryTheory StacksDraft.TorAmplitude
 
 universe u
 
@@ -64,10 +65,11 @@ public lemma projResComplex_flat (M : ModuleCat.{u} R) (i : ℤ) :
 /-- **The chosen projective resolution of a module is K-flat.** It is a complex of projective,
 hence flat, modules concentrated in nonpositive degrees, and such a complex is K-flat. -/
 public lemma projResComplex_kFlat (M : ModuleCat.{u} R) :
-    (projResComplex M).KFlat := by
+    CochainComplex.KFlat.{u, u} (projResComplex M) := by
   have := projResComplex_isStrictlyLE M
   exact kFlat_of_isStrictlyLE_projective _ 0 (projResComplex_projective M)
 
 end StacksDraft.TorAmplitude.FaithfullyFlat
 
 end
+end Stacks

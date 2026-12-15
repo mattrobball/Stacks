@@ -30,9 +30,11 @@ the division being exact because the diagonal sum is even.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 private lemma sum_symmetric_zmod_two {ι : Type*}
     (s : Finset ι) (f : ι → ι → ZMod 2)
@@ -99,3 +101,4 @@ public lemma cast_genus (T : NumericalType) :
   ring
 
 end AlgebraicGeometry.NumericalType
+end Stacks

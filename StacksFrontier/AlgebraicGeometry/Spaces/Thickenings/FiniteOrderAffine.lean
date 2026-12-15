@@ -23,15 +23,17 @@ by induction on `k` (`AlgebraicGeometry.Space.isAffineSpace_of_isFirstOrderThick
 * [Stacks Project, Tag 05ZR](https://stacks.math.columbia.edu/tag/05ZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An `n`th order thickening of an affine algebraic space is affine.**  Let `G ⊂ X` be an
 `n`th order thickening of algebraic spaces over `S` whose closed member `G` is affine.  Then `X`
@@ -59,3 +61,4 @@ theorem isAffineSpace_of_isNthOrderThickening {X : AlgebraicSpaces B S hS} {G : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

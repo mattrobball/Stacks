@@ -104,13 +104,13 @@ private lemmas here, each stated for an arbitrary index rather than for the ring
 open Module IsLocalRing KaehlerDifferential TensorProduct
 
 /-- The structure map onto a quotient ring is surjective. -/
-private lemma Ideal.Quotient.algebraMap_surjective {R : Type*} [CommRing R] (I : Ideal R) :
+private lemma _root_.Stacks.Ideal.Quotient.algebraMap_surjective {R : Type*} [CommRing R] (I : Ideal R) :
     Function.Surjective (algebraMap R (R ⧸ I)) := by
   rw [Ideal.Quotient.algebraMap_eq]; exact Ideal.Quotient.mk_surjective
 
 /-- Characteristic zero, in the form the argument uses it: every `n + 1` is invertible in an
 algebra over a field of characteristic zero. -/
-private lemma isUnit_natCast_add_one (k R : Type*) [Field k] [CharZero k] [CommRing R]
+private lemma _root_.Stacks.isUnit_natCast_add_one (k R : Type*) [Field k] [CharZero k] [CommRing R]
     [Algebra k R] (n : ℕ) : IsUnit ((n : R) + 1) := by
   have h : ((n : R) + 1) = algebraMap k R ((n : k) + 1) := by push_cast; ring
   rw [h]
@@ -120,14 +120,14 @@ private lemma isUnit_natCast_add_one (k R : Type*) [Field k] [CharZero k] [CommR
 characteristic zero taking the value `1` at `f`. Differentiating `f ^ (n + 1) * b = 0` gives
 `(n + 1) * b * f ^ n = -f ^ (n + 1) * θ b`, so dividing by the unit `n + 1` shows that `b * f ^ n`
 is again divisible by `f ^ (n + 1)`. -/
-private lemma mem_span_singleton_pow_succ_of_derivation_apply_eq_one {k R : Type*} [Field k]
+private lemma _root_.Stacks.mem_span_singleton_pow_succ_of_derivation_apply_eq_one {k R : Type*} [Field k]
     [CharZero k] [CommRing R] [Algebra k R] (θ : Derivation k R R) {f b : R} {n : ℕ}
     (hθ : θ f = 1) (h : f ^ (n + 1) * b = 0) : b * f ^ n ∈ Ideal.span {f ^ (n + 1)} := by
   have hd : θ (f ^ (n + 1) * b) = 0 := by rw [h, map_zero]
   rw [Derivation.leibniz, Derivation.leibniz_pow] at hd
   simp only [hθ, smul_eq_mul, Nat.add_sub_cancel, mul_one, nsmul_eq_mul, Nat.cast_add,
     Nat.cast_one] at hd
-  obtain ⟨u, hu⟩ := isUnit_natCast_add_one k R n
+  obtain ⟨u, hu⟩ := Stacks.isUnit_natCast_add_one k R n
   have hkey : (u : R) * (b * f ^ n) = f ^ (n + 1) * (-(θ b)) := by
     rw [hu]; linear_combination hd
   refine Ideal.mem_span_singleton'.mpr ⟨(↑u⁻¹ : R) * (-(θ b)), ?_⟩
@@ -138,7 +138,7 @@ private lemma mem_span_singleton_pow_succ_of_derivation_apply_eq_one {k R : Type
 /-- **Stacks 00TW (2).** Let `R` be a Noetherian local algebra over a field of characteristic zero.
 If some `k`-derivation of `R` takes the value `1` at `f`, then `f` is a nonzerodivisor: an `a` with
 `a * f = 0` lies in every power of `(f)`, hence in `⋂ (f) ^ n = 0`. -/
-private lemma mem_nonZeroDivisors_of_derivation_apply_eq_one
+private lemma _root_.Stacks.mem_nonZeroDivisors_of_derivation_apply_eq_one
     {k R : Type*} [Field k] [CharZero k] [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [Algebra k R] (θ : Derivation k R R) {f : R} (hθ : θ f = 1) :
     f ∈ nonZeroDivisors R := by
@@ -153,7 +153,7 @@ private lemma mem_nonZeroDivisors_of_derivation_apply_eq_one
       | succ n ih =>
         rw [Ideal.span_singleton_pow] at ih ⊢
         obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.mp ih
-        exact mem_span_singleton_pow_succ_of_derivation_apply_eq_one θ hθ (by rw [← ha]; ring)
+        exact Stacks.mem_span_singleton_pow_succ_of_derivation_apply_eq_one θ hθ (by rw [← ha]; ring)
     have hmem : a ∈ (⨅ i, Ideal.span ({f} : Set R) ^ i) := Ideal.mem_iInf.mpr hpow
     rw [Ideal.iInf_pow_eq_bot_of_isLocalRing _
       (fun h => hu (Ideal.span_singleton_eq_top.mp h))] at hmem
@@ -162,7 +162,7 @@ private lemma mem_nonZeroDivisors_of_derivation_apply_eq_one
 
 /-- **Nakayama, Stacks 00DV.** In a Noetherian local ring with nonzero maximal ideal `𝔪 ≠ 𝔪²`: some
 element of `𝔪` has nonzero class in `𝔪/𝔪²`. -/
-private lemma exists_mem_maximalIdeal_notMem_sq {R : Type*} [CommRing R] [IsLocalRing R]
+private lemma _root_.Stacks.exists_mem_maximalIdeal_notMem_sq {R : Type*} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (hm : maximalIdeal R ≠ ⊥) :
     ∃ f ∈ maximalIdeal R, f ∉ maximalIdeal R ^ 2 := by
   by_contra hc
@@ -173,7 +173,7 @@ private lemma exists_mem_maximalIdeal_notMem_sq {R : Type*} [CommRing R] [IsLoca
 
 /-- A functional taking the value `1` at `x` splits `R ∙ x` off as a direct summand, with
 complement its kernel. -/
-private lemma isCompl_span_singleton_ker {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+private lemma _root_.Stacks.isCompl_span_singleton_ker {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     {φ : M →ₗ[R] R} {x : M} (hx : φ x = 1) : IsCompl (R ∙ x) (LinearMap.ker φ) := by
   constructor
   · rw [disjoint_iff, Submodule.eq_bot_iff]
@@ -190,11 +190,11 @@ private lemma isCompl_span_singleton_ker {R M : Type*} [CommRing R] [AddCommGrou
 /-- If a functional on a finite free module over a local ring takes the value `1` at `x`, then
 `M ⧸ R ∙ x` is free of rank one less: it is the kernel of the functional, a direct summand of `M`
 and hence projective, and a projective module over a local ring is free. -/
-private lemma free_and_finrank_quotient_span_singleton_of_apply_eq_one
+private lemma _root_.Stacks.free_and_finrank_quotient_span_singleton_of_apply_eq_one
     {R M : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M] [Module.Free R M]
     [Module.Finite R M] {φ : M →ₗ[R] R} {x : M} (hx : φ x = 1) :
     Module.Free R (M ⧸ R ∙ x) ∧ finrank R (M ⧸ R ∙ x) + 1 = finrank R M := by
-  have hcompl := isCompl_span_singleton_ker hx
+  have hcompl := Stacks.isCompl_span_singleton_ker hx
   have e : (M ⧸ R ∙ x) ≃ₗ[R] LinearMap.ker φ := Submodule.quotientEquivOfIsCompl _ _ hcompl
   have : Module.Finite R (LinearMap.ker φ) := Module.Finite.equiv e
   have : Module.Projective R (LinearMap.ker φ) :=
@@ -220,7 +220,7 @@ private lemma free_and_finrank_quotient_span_singleton_of_apply_eq_one
 /-- **Nakayama, Stacks 00DV.** In a finite free module over a local ring, an element whose image in
 the fibre `κ ⊗ M` is nonzero is the value `1` of some functional: otherwise every functional is a
 nonunit at it, so all of its coordinates lie in the maximal ideal. -/
-private lemma exists_apply_eq_one_of_tmul_ne_zero
+private lemma _root_.Stacks.exists_apply_eq_one_of_tmul_ne_zero
     {R κ M : Type*} [CommRing R] [IsLocalRing R] [Field κ] [Algebra R κ]
     (hsurj : Function.Surjective (algebraMap R κ))
     [AddCommGroup M] [Module R M] [Module.Free R M] [Module.Finite R M] {x : M}
@@ -246,7 +246,7 @@ private lemma exists_apply_eq_one_of_tmul_ne_zero
 
 /-- The conormal module `I/I²` of a principal ideal `I = (f)` is generated by the class of `f`. -/
 @[sga "7 VIII 2.1.14" "Epimorphism clause"]
-private lemma Ideal.span_toCotangent_eq_top {R : Type*} [CommRing R] {I : Ideal R} {f : R}
+private lemma _root_.Stacks.Ideal.span_toCotangent_eq_top {R : Type*} [CommRing R] {I : Ideal R} {f : R}
     (hI : I = Ideal.span {f}) (hf : f ∈ I) :
     Submodule.span R {I.toCotangent ⟨f, hf⟩} = ⊤ := by
   subst hI
@@ -261,11 +261,11 @@ private lemma Ideal.span_toCotangent_eq_top {R : Type*} [CommRing R] {I : Ideal 
 `I = (f)` a principal ideal. Then the kernel of the base change map
 `R/I ⊗_R Ω_{R/k} → Ω_{(R/I)/k}` is the line spanned by `1 ⊗ df`: by Stacks 00RU that kernel is the
 image of `I/I²`, and `I/I²` is generated by the class of `f`. -/
-private lemma KaehlerDifferential.ker_mapBaseChange_quotient (k R : Type*) [Field k] [CommRing R]
+private lemma _root_.Stacks.KaehlerDifferential.ker_mapBaseChange_quotient (k R : Type*) [Field k] [CommRing R]
     [Algebra k R] (I : Ideal R) {f : R} (hI : I = Ideal.span {f}) :
     LinearMap.ker (mapBaseChange k R (R ⧸ I)) =
       Submodule.span (R ⧸ I) {(1 : R ⧸ I) ⊗ₜ[R] D k R f} := by
-  have hsurj := Ideal.Quotient.algebraMap_surjective I
+  have hsurj := Stacks.Ideal.Quotient.algebraMap_surjective I
   have hker : RingHom.ker (algebraMap R (R ⧸ I)) = I := by
     rw [Ideal.Quotient.algebraMap_eq, Ideal.mk_ker]
   have hfk : f ∈ RingHom.ker (algebraMap R (R ⧸ I)) := by
@@ -273,11 +273,11 @@ private lemma KaehlerDifferential.ker_mapBaseChange_quotient (k R : Type*) [Fiel
   refine Submodule.restrictScalars_injective R _ _ ?_
   rw [Submodule.restrictScalars_span R (R ⧸ I) hsurj,
     ← range_kerCotangentToTensor k R (R ⧸ I) hsurj, ← Submodule.map_top,
-    ← Ideal.span_toCotangent_eq_top (hker.trans hI) hfk, Submodule.map_span, Set.image_singleton,
+    ← Stacks.Ideal.span_toCotangent_eq_top (hker.trans hI) hfk, Submodule.map_span, Set.image_singleton,
     kerCotangentToTensor_toCotangent]
 
 /-- The quotient of a local ring by the principal ideal of a nonunit is local. -/
-private lemma isLocalRing_quotient_span_singleton {R : Type*} [CommRing R] [IsLocalRing R] {f : R}
+private lemma _root_.Stacks.isLocalRing_quotient_span_singleton {R : Type*} [CommRing R] [IsLocalRing R] {f : R}
     (hf : ¬ IsUnit f) : IsLocalRing (R ⧸ Ideal.span ({f} : Set R)) :=
   have : Nontrivial (R ⧸ Ideal.span ({f} : Set R)) := Ideal.Quotient.nontrivial_iff.mpr
     (fun hc => hf (Ideal.span_singleton_eq_top.mp hc))
@@ -285,11 +285,11 @@ private lemma isLocalRing_quotient_span_singleton {R : Type*} [CommRing R] [IsLo
 
 /-- The differentials of a quotient are finite whenever those of the ring are: the base change map
 of Stacks 00RU is surjective. -/
-private lemma KaehlerDifferential.finite_quotient (k R : Type*) [Field k] [CommRing R] [Algebra k R]
+private lemma _root_.Stacks.KaehlerDifferential.finite_quotient (k R : Type*) [Field k] [CommRing R] [Algebra k R]
     [Module.Finite R Ω[R⁄k]] (I : Ideal R) : Module.Finite (R ⧸ I) Ω[R ⧸ I⁄k] :=
   have : Module.Finite (R ⧸ I) ((R ⧸ I) ⊗[R] Ω[R⁄k]) := Module.Finite.base_change _ _ _
   Module.Finite.of_surjective _
-    (mapBaseChange_surjective k R (R ⧸ I) (Ideal.Quotient.algebraMap_surjective I))
+    (mapBaseChange_surjective k R (R ⧸ I) (Stacks.Ideal.Quotient.algebraMap_surjective I))
 
 /-- **The differentials of a principal quotient are free of rank one less.** Let `R` be a local
 `k`-algebra whose module of differentials is finite free, and let `f : R` be a nonunit on which
@@ -297,16 +297,16 @@ some functional takes the differential `d f` to `1`. By
 `KaehlerDifferential.ker_mapBaseChange_quotient`, `Ω_{(R/fR)/k}` is the fibre `R/fR ⊗_R Ω_{R/k}`
 modulo the line spanned by `1 ⊗ d f`, and the base change of the functional splits that line
 off. -/
-private lemma free_and_finrank_kaehlerDifferential_quotient_span_singleton (k R : Type*) [Field k]
+private lemma _root_.Stacks.free_and_finrank_kaehlerDifferential_quotient_span_singleton (k R : Type*) [Field k]
     [CommRing R] [Algebra k R] [IsLocalRing R] [Module.Free R Ω[R⁄k]] [Module.Finite R Ω[R⁄k]]
     {f : R} (hf : ¬ IsUnit f) (φ : Ω[R⁄k] →ₗ[R] R) (hφ : φ (D k R f) = 1) :
     Module.Free (R ⧸ Ideal.span ({f} : Set R)) Ω[R ⧸ Ideal.span ({f} : Set R)⁄k] ∧
       finrank (R ⧸ Ideal.span ({f} : Set R)) Ω[R ⧸ Ideal.span ({f} : Set R)⁄k] + 1
         = finrank R Ω[R⁄k] := by
-  have : IsLocalRing (R ⧸ Ideal.span ({f} : Set R)) := isLocalRing_quotient_span_singleton hf
+  have : IsLocalRing (R ⧸ Ideal.span ({f} : Set R)) := Stacks.isLocalRing_quotient_span_singleton hf
   have : Module.Finite (R ⧸ Ideal.span ({f} : Set R))
       ((R ⧸ Ideal.span ({f} : Set R)) ⊗[R] Ω[R⁄k]) := Module.Finite.base_change _ _ _
-  obtain ⟨hfree, hrank⟩ := free_and_finrank_quotient_span_singleton_of_apply_eq_one
+  obtain ⟨hfree, hrank⟩ := Stacks.free_and_finrank_quotient_span_singleton_of_apply_eq_one
     (φ := (AlgebraTensorModule.rid R (R ⧸ Ideal.span ({f} : Set R))
         (R ⧸ Ideal.span ({f} : Set R))).toLinearMap ∘ₗ
       LinearMap.baseChange (R ⧸ Ideal.span ({f} : Set R)) φ)
@@ -317,9 +317,9 @@ private lemma free_and_finrank_kaehlerDifferential_quotient_span_singleton (k R 
       ((R ⧸ Ideal.span ({f} : Set R)) ⊗[R] Ω[R⁄k]) ⧸
         ((R ⧸ Ideal.span ({f} : Set R)) ∙ (1 : R ⧸ Ideal.span ({f} : Set R)) ⊗ₜ[R] D k R f) :=
     ((Submodule.quotEquivOfEq _ _
-      (KaehlerDifferential.ker_mapBaseChange_quotient k R _ (f := f) rfl).symm).trans
+      (Stacks.KaehlerDifferential.ker_mapBaseChange_quotient k R _ (f := f) rfl).symm).trans
       (LinearMap.quotKerEquivOfSurjective _ (mapBaseChange_surjective k R _
-        (Ideal.Quotient.algebraMap_surjective _)))).symm
+        (Stacks.Ideal.Quotient.algebraMap_surjective _)))).symm
   refine ⟨Module.Free.of_equiv e.symm, ?_⟩
   rw [e.finrank_eq, hrank]
   exact Module.finrank_baseChange ..
@@ -327,7 +327,7 @@ private lemma free_and_finrank_kaehlerDifferential_quotient_span_singleton (k R 
 /-- **Stacks 00TU**, in the form the induction uses. Let `R` be a local `k`-algebra with a
 surjection onto a field `κ` which is a finitely generated separable extension of `k`. If `f ∈ 𝔪`
 has nonzero class in `𝔪/𝔪²`, then `1 ⊗ d f` is nonzero in the fibre `κ ⊗_R Ω_{R/k}`. -/
-private lemma one_tmul_D_ne_zero_of_notMem_sq (k R κ : Type*) [Field k] [CommRing R] [Algebra k R]
+private lemma _root_.Stacks.one_tmul_D_ne_zero_of_notMem_sq (k R κ : Type*) [Field k] [CommRing R] [Algebra k R]
     [IsLocalRing R] [Field κ] [Algebra R κ] [Algebra k κ] [IsScalarTower k R κ]
     [Algebra.EssFiniteType k κ] [Algebra.IsTranscendentalSeparable k κ]
     (hsurj : Function.Surjective (algebraMap R κ)) {f : R} (hfm : f ∈ maximalIdeal R)
@@ -336,7 +336,7 @@ private lemma one_tmul_D_ne_zero_of_notMem_sq (k R κ : Type*) [Field k] [CommRi
   have hfk : f ∈ RingHom.ker (algebraMap R κ) := hker ▸ hfm
   intro hc
   have h0 : (RingHom.ker (algebraMap R κ)).toCotangent ⟨f, hfk⟩ = 0 := by
-    refine KaehlerDifferential.kerCotangentToTensor_injective_of_isTranscendentalSeparable
+    refine Stacks.KaehlerDifferential.kerCotangentToTensor_injective_of_isTranscendentalSeparable
       k R κ hsurj ?_
     rw [map_zero, kerCotangentToTensor_toCotangent]
     exact hc
@@ -344,7 +344,7 @@ private lemma one_tmul_D_ne_zero_of_notMem_sq (k R κ : Type*) [Field k] [CommRi
   exact hfm2 (hker ▸ h1)
 
 /-- Two ideals containing `I` with the same image in `R ⧸ I` are equal. -/
-private lemma Ideal.eq_of_map_quotientMk_eq {R : Type*} [CommRing R] {I J K : Ideal R}
+private lemma _root_.Stacks.Ideal.eq_of_map_quotientMk_eq {R : Type*} [CommRing R] {I J K : Ideal R}
     (hJ : I ≤ J) (hK : I ≤ K)
     (h : J.map (Ideal.Quotient.mk I) = K.map (Ideal.Quotient.mk I)) : J = K := by
   have h' := congrArg (Ideal.comap (Ideal.Quotient.mk I)) h
@@ -354,7 +354,7 @@ private lemma Ideal.eq_of_map_quotientMk_eq {R : Type*} [CommRing R] {I J K : Id
 /-- An element `f` of an ideal `J` of a Noetherian ring, together with lifts of a minimal system of
 generators of `J/(f)`, generates `J`; so `J` needs at most one generator more than its image in
 `R/(f)`. -/
-private lemma Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one
+private lemma _root_.Stacks.Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one
     {R : Type*} [CommRing R] [IsNoetherianRing R] {f : R} {J : Ideal R} (hf : f ∈ J) :
     J.spanFinrank ≤ (J.map (Ideal.Quotient.mk (Ideal.span {f}))).spanFinrank + 1 := by
   classical
@@ -372,7 +372,7 @@ private lemma Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.subset_span (Set.mem_insert _ _)
   have hspanu : Ideal.span u = J := by
-    refine Ideal.eq_of_map_quotientMk_eq hIu hIJ ?_
+    refine Stacks.Ideal.eq_of_map_quotientMk_eq hIu hIJ ?_
     rw [hu, Ideal.map_span, ← hspan, Set.image_insert_eq, Set.image_image]
     simp only [hgspec, Set.image_id', hf0]
     change Submodule.span (R ⧸ Ideal.span ({f} : Set R))
@@ -392,13 +392,13 @@ private lemma Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one
 /-- **Stacks 00NU.** If `f` is a nonzerodivisor in the maximal ideal of a Noetherian local ring `R`
 and `R/fR` is a regular local ring, then so is `R`: the maximal ideal of `R` needs at most one
 generator more than that of `R/fR`, and the Krull dimension drops by exactly one. -/
-private lemma isRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton
+private lemma _root_.Stacks.isRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton
     {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] {f : R}
     (hreg : f ∈ nonZeroDivisors R) (hfm : f ∈ maximalIdeal R)
     (h : IsRegularLocalRing (R ⧸ Ideal.span {f})) : IsRegularLocalRing R := by
   have := h
   refine IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ ?_
-  have h1 := Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one (f := f) hfm
+  have h1 := Stacks.Ideal.spanFinrank_le_spanFinrank_map_quotient_add_one (f := f) hfm
   rw [IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective] at h1
   calc ((maximalIdeal R).spanFinrank : WithBot ℕ∞)
       ≤ (((maximalIdeal (R ⧸ Ideal.span ({f} : Set R))).spanFinrank + 1 : ℕ) : WithBot ℕ∞) := by
@@ -412,7 +412,7 @@ private lemma isRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton
 essentially of finite type over `k`. A Noetherian local `k`-algebra with residue field `κ` whose
 module of differentials over `k` is finite free is a regular local ring. The proof is the source's
 induction on the rank of the differentials. -/
-private lemma isRegularLocalRing_of_free_kaehlerDifferential
+private lemma _root_.Stacks.isRegularLocalRing_of_free_kaehlerDifferential
     (k : Type u) [Field k] [CharZero k] (κ : Type v) [Field κ] [Algebra k κ]
     [Algebra.EssFiniteType k κ] (n : ℕ) :
     ∀ (R : Type w) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Algebra k R] [Algebra R κ]
@@ -422,25 +422,25 @@ private lemma isRegularLocalRing_of_free_kaehlerDifferential
   | _ n ih =>
   intro R _ _ _ _ _ _ _ _ hsurj hn
   have : Algebra.IsTranscendentalSeparable k κ :=
-    Algebra.isTranscendentalSeparable_of_perfectField k κ
+    Stacks.Algebra.isTranscendentalSeparable_of_perfectField k κ
   by_cases hm : maximalIdeal R = ⊥
   · have hfield : IsField R := IsLocalRing.isField_iff_maximalIdeal_eq.mpr hm
     let _ := hfield.toField
     exact IsRegularLocalRing.of_spanFinrank_maximalIdeal_le _ (by simp [hm])
   -- pick `f ∈ 𝔪` with nonzero class in `𝔪/𝔪²`, and a functional taking `d f` to `1`
-  obtain ⟨f, hfm, hfm2⟩ := exists_mem_maximalIdeal_notMem_sq (R := R) hm
+  obtain ⟨f, hfm, hfm2⟩ := Stacks.exists_mem_maximalIdeal_notMem_sq (R := R) hm
   have hfnu : ¬ IsUnit f := (mem_maximalIdeal f).mp hfm
-  obtain ⟨φ, hφ⟩ := exists_apply_eq_one_of_tmul_ne_zero (κ := κ) hsurj
-    (one_tmul_D_ne_zero_of_notMem_sq k R κ hsurj hfm hfm2)
+  obtain ⟨φ, hφ⟩ := Stacks.exists_apply_eq_one_of_tmul_ne_zero (κ := κ) hsurj
+    (Stacks.one_tmul_D_ne_zero_of_notMem_sq k R κ hsurj hfm hfm2)
   have hfreg : f ∈ nonZeroDivisors R :=
-    mem_nonZeroDivisors_of_derivation_apply_eq_one (φ.compDer (D k R)) (by simpa using hφ)
+    Stacks.mem_nonZeroDivisors_of_derivation_apply_eq_one (φ.compDer (D k R)) (by simpa using hφ)
   obtain ⟨hfree, hrank⟩ :=
-    free_and_finrank_kaehlerDifferential_quotient_span_singleton k R hfnu φ hφ
-  refine isRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton hfreg hfm ?_
+    Stacks.free_and_finrank_kaehlerDifferential_quotient_span_singleton k R hfnu φ hφ
+  refine Stacks.isRegularLocalRing_of_isRegularLocalRing_quotient_span_singleton hfreg hfm ?_
   -- the residue field of `R/fR` is again `κ`, so the induction hypothesis applies to it
   set I := Ideal.span ({f} : Set R) with hI
-  have : IsLocalRing (R ⧸ I) := isLocalRing_quotient_span_singleton hfnu
-  have : Module.Finite (R ⧸ I) Ω[R ⧸ I⁄k] := KaehlerDifferential.finite_quotient k R I
+  have : IsLocalRing (R ⧸ I) := Stacks.isLocalRing_quotient_span_singleton hfnu
+  have : Module.Finite (R ⧸ I) Ω[R ⧸ I⁄k] := Stacks.KaehlerDifferential.finite_quotient k R I
   have hIker : I ≤ RingHom.ker (algebraMap R κ) := by
     rw [hI, Ideal.span_le, Set.singleton_subset_iff]
     exact (IsLocalRing.ker_eq_maximalIdeal _ hsurj).ge hfm
@@ -605,7 +605,7 @@ pinned by `IsLocalization.AtPrime Sq q` and `IsScalarTower k S Sq`, as in the si
   sga "1 II 5.5" "char 0, affine, k'=k",
   sga "1 II 5.9" "characteristic zero",
   sga "1 III 5.2" "special case"]
-public theorem Algebra.isSmoothAt_tfae_free_kaehlerDifferential_isRegularLocalRing
+public theorem _root_.Stacks.Algebra.isSmoothAt_tfae_free_kaehlerDifferential_isRegularLocalRing
     {k S : Type*} [Field k] [CharZero k] [CommRing S] [Algebra k S] [Algebra.FiniteType k S]
     (q : Ideal S) [q.IsPrime] (Sq : Type*) [CommRing Sq] [Algebra k Sq] [Algebra S Sq]
     [IsScalarTower k S Sq] [IsLocalization.AtPrime Sq q] :

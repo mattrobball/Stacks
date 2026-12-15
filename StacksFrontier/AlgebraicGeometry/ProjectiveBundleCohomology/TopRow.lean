@@ -77,9 +77,9 @@ include hn hfree
 /-- **The row `q = n` at `d = -n - 1`**:
 `Rⁿ π_* 𝒪(-n-1) ≅ SheafHom(Sym⁰(E) ⊗ ⋀ⁿ⁺¹ E, 𝒪_S)`. -/
 public def topRowIsoOfEq {d : ℤ} (hd : d = -(n : ℤ) - 1) :
-    ((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).obj (D.algebra.piece d) ≅
+    ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).obj (D.algebra.piece d) ≅
       topRowTarget E hqc n d :=
-  ((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).mapIso
+  ((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).mapIso
       (eqToIso (congrArg D.algebra.piece (by rw [hd]; push_cast; ring))) ≪≫
     ((Stacks.DerivedIndexing.rightDerivedIso (bundlePushforward E hqc) n).app _).symm ≪≫
     topTwistIsoDualDet E hqc D hn hfree ≪≫
@@ -88,7 +88,7 @@ public def topRowIsoOfEq {d : ℤ} (hd : d = -(n : ℤ) - 1) :
 /-- **The row `q = n` for `d ≥ -n`**: both `Rⁿ π_* 𝒪(d)` and
 `SheafHom(Sym^{-n-1-d}(E) ⊗ ⋀ⁿ⁺¹ E, 𝒪_S)` vanish. -/
 public theorem isZero_topRow_of_le {d : ℤ} (hd : -(n : ℤ) ≤ d) :
-    IsZero (((bundlePushforward E hqc).rightDerivedPlus (n : ℤ)).obj (D.algebra.piece d)) ∧
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (bundlePushforward E hqc) (n : ℤ))).obj (D.algebra.piece d)) ∧
       IsZero (topRowTarget E hqc n d) := by
   refine ⟨isZero_rightDerivedPlus_pushforward_twist_top E hqc hn hfree D d hd,
     isZero_dualSheaf_of_isZero ?_⟩

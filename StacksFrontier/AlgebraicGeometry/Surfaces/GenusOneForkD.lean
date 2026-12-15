@@ -33,9 +33,11 @@ the branch vertex leaves a single Diophantine condition on the level `k`:
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Sequences satisfying the three-term recurrence -/
 
@@ -482,3 +484,4 @@ public lemma affine_system_solved_D {t : ℕ} (ht : 4 ≤ t) (m : Fin t → ℤ)
   · exact ⟨a, ha, Or.inr (Or.inl h)⟩
 
 end AlgebraicGeometry
+end Stacks

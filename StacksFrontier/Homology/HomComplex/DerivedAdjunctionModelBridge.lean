@@ -63,9 +63,10 @@ and covers no tag.
 * [Stacks Project, Tag 0A63](https://stacks.math.columbia.edu/tag/0A63)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -88,7 +89,7 @@ comparison absorbed into `StacksDraft.DerivedHom.derivedTensorModelIso`; unlike
 transpose standing, so it can be used where that transpose is inverted. -/
 theorem homEquiv_symm_derivedTensorModelIso
     (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
-    (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
+    (hL : (CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I) :
     ((derivedHomAdjunctionOverRing.{u, v, w} R).homEquiv
         ((derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj K))
         ((derivedScalarEquivalence.{u, v, w} R).functor.obj (DerivedCategory.Q.obj L))
@@ -123,7 +124,7 @@ theorem homEquiv_symm_derivedTensorModelIso
 transpose composed with an isomorphism of bifunctors. -/
 instance isIso_homEquiv_symm_derivedTensorModelIso
     (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
-    (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I)
+    (hL : (CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I)
     [IsIso (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).homEquiv
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I)).symm
       (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).tensorIso K L hL).hom ≫
@@ -142,7 +143,7 @@ inverse of the model transpose, read through
 `StacksDraft.DerivedHom.derivedHomULiftIso`. -/
 theorem inv_homEquiv_symm_derivedTensorModelIso
     (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
-    (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I)
+    (hL : (CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I)
     [IsIso (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).homEquiv
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I)).symm
       (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).tensorIso K L hL).hom ≫
@@ -176,7 +177,7 @@ side: this is the form in which a chain-level computation carried out in the mod
 read in the [stacks 0A63] bundle on `D(R)`. -/
 theorem derivedHomModelIso_inv_comp_inv_homEquiv_symm
     (K L I : CochainComplex (ModuleCat.{max u v} (ULift.{v} R)) ℤ)
-    (hL : L.KFlat) [I.IsKInjective] (h : K ⊗ L ⟶ I)
+    (hL : (CochainComplex.KFlat L)) [I.IsKInjective] (h : K ⊗ L ⟶ I)
     [IsIso (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).homEquiv
         (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L) (DerivedCategory.Q.obj I)).symm
       (((derivedHomAdjunctionULift.{u, v, max u v + 1} (R := R)).tensorIso K L hL).hom ≫
@@ -206,3 +207,4 @@ theorem derivedHomModelIso_inv_comp_inv_homEquiv_symm
 end StacksDraft.DerivedHom
 
 end
+end Stacks

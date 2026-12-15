@@ -62,9 +62,10 @@ implementation notes of
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -105,8 +106,9 @@ theorem pushforwardTerminalHomEquiv_terminal_comp {C : Type*} [Category* C]
 end MorphismOfTopoi
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The unit section of the structure sheaf -/
 
@@ -115,15 +117,15 @@ terminal sheaf of sets on its small étale site. -/
 noncomputable def structureUnitSection (X : AlgebraicSpaces B S hS) :
     ⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) ⟶
       moduleSetSheaf B S hS X (SheafOfModules.unit (structureRingSheaf B S hS X)) :=
-  unitTerminalHomEquiv (structureRingSheaf B S hS X)
+  CategoryTheory.Sheaf.unitTerminalHomEquiv (structureRingSheaf B S hS X)
     (SheafOfModules.unit (structureRingSheaf B S hS X)) (𝟙 _)
 
 /-- The unit section takes the value `1` over every étale scheme chart. -/
 theorem sectionsFunctor_map_structureUnitSection (X : AlgebraicSpaces B S hS)
     (Z : (SmallEtale B S hS X.obj)ᵒᵖ)
-    (p : (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) Z).obj
+    (p : (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) Z).obj
       (⊤_ (Sheaf (SmallEtale.topology B S hS X.obj) (Type u)))) :
-    (sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) Z).map
+    (CategoryTheory.Sheaf.sectionsFunctor.{u} (SmallEtale.topology B S hS X.obj) Z).map
         (structureUnitSection B S hS X) p =
       (1 : (structureRingSheaf B S hS X).obj.obj Z) :=
   rfl
@@ -144,12 +146,12 @@ theorem isIso_structureModulePullbackMap_of_unitSection
           (structureModulePullbackMap B S hS g)) =
       structureUnitSection B S hS X) :
     IsIso (structureModulePullbackMap B S hS g) :=
-  isIso_of_coyoneda_corepresentableBy
+  CategoryTheory.isIso_of_coyoneda_corepresentableBy
     (pullbackModulesObjUnitCorepresentableBy (smallEtaleRingedToposModulesHom B S hS g))
     (structureModulePullbackMap B S hS g)
-    ((congrArg (unitTerminalHomEquiv (structureRingSheaf B S hS X)
+    ((congrArg (CategoryTheory.Sheaf.unitTerminalHomEquiv (structureRingSheaf B S hS X)
         (SheafOfModules.unit (structureRingSheaf B S hS X))).symm h).trans
-      ((unitTerminalHomEquiv (structureRingSheaf B S hS X)
+      ((CategoryTheory.Sheaf.unitTerminalHomEquiv (structureRingSheaf B S hS X)
         (SheafOfModules.unit (structureRingSheaf B S hS X))).symm_apply_apply (𝟙 _)))
 
 /-! ### The fibre product square -/
@@ -205,3 +207,4 @@ theorem isIso_conormalMap_preimage_of_mono
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,13 +49,15 @@ supplies. The hypothesis-minimal statement is the one this specializes,
 * [Stacks Project, Tag 03RR](https://stacks.math.columbia.edu/tag/03RR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 03RQ, the case `q = 0`.** Let `X` be a smooth projective curve over an
 algebraically closed field `k` and let `n` be invertible in `k`. Pullback along the structure
@@ -64,8 +66,8 @@ morphism is a bijection from the `n`-th roots of unity of `k` onto `H⁰_étale(
 etaleCohomology_rootsOfUnity_smoothProjectiveCurve_of_genus"]
 public theorem baseRootsToEtaleH0_bijective_of_isCurve
     (B : BigEtaleSite.{u}) (k : Type u) [Field k] [IsAlgClosed k]
-    (X : Scheme.{u}) (hX : B.Contains X) (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProjectiveVariety k f] (n : ℕ) (hn : IsUnit (n : k))
+    (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.Smooth f] [IsProjectiveVariety k f] (n : ℕ) (hn : IsUnit (n : k))
     [HasSheafify (SmallEtale.topology B X hX) AddCommGrpCat.{u}]
     [HasExt.{w} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})] :
     Function.Bijective (baseRootsToEtaleH0 B k X hX f n) := by
@@ -76,3 +78,4 @@ public theorem baseRootsToEtaleH0_bijective_of_isCurve
 end AlgebraicGeometry
 
 end
+end Stacks

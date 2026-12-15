@@ -29,23 +29,25 @@ by [Stacks, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM) part (3).
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace DescentDatum
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Two action-like morphisms over the triple fibre product have equal base changes exactly
 when they agree on the universal point of that base change.** -/
-lemma overPullback_map_triOverHom_eq_iff {Z : Scheme.{u}}
-    (p : Z ⟶ pullback (pullback.fst f f ≫ f) f) (V : Over X)
-    (w w' : pullback V.hom (tripleBaseFst f) ⟶ V.left)
+lemma overPullback_map_triOverHom_eq_iff {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ Limits.pullback (pullback.fst f f ≫ f) f) (V : Over X)
+    (w w' : Limits.pullback V.hom (tripleBaseFst f) ⟶ V.left)
     (hw : w ≫ V.hom = pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f)
     (hw' : w' ≫ V.hom = pullback.snd V.hom (tripleBaseFst f) ≫ tripleBaseThd f) :
     (Over.pullback p).map (triOverHom f V w hw) =
@@ -68,7 +70,7 @@ end DescentDatum
 
 namespace LimitDatum
 
-variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
+variable {I : Type u} [Category.{u} I] {𝒳 𝒮 : I ⥤ AlgebraicGeometry.Scheme.{u}} (φ : 𝒳 ⟶ 𝒮)
   {cX : Cone 𝒳} {cS : Cone 𝒮} (f : cX.pt ⟶ cS.pt)
   (hf : ∀ i, cX.π.app i ≫ φ.app i = f ≫ cS.π.app i)
 
@@ -79,7 +81,7 @@ through the first projection, is the action of the original one. -/
 lemma actPullback_sqReindexIso {i j : I} (m : j ⟶ i) (V : Over (𝒳.obj i))
     (ψ : (Over.pullback (pullback.fst (φ.app i) (φ.app i))).obj V ≅
       (Over.pullback (pullback.snd (φ.app i) (φ.app i))).obj V)
-    {Z : Scheme.{u}} (v : Z ⟶ ((Over.pullback (𝒳.map m)).obj V).left) (x : Z ⟶ 𝒳.obj j)
+    {Z : AlgebraicGeometry.Scheme.{u}} (v : Z ⟶ ((Over.pullback (𝒳.map m)).obj V).left) (x : Z ⟶ 𝒳.obj j)
     (hvx : v ≫ ((Over.pullback (𝒳.map m)).obj V).hom ≫ φ.app j = x ≫ φ.app j)
     (hvx' : (v ≫ pullback.fst V.hom (𝒳.map m)) ≫ V.hom ≫ φ.app i =
       (x ≫ 𝒳.map m) ≫ φ.app i) :
@@ -118,19 +120,19 @@ lemma actPullback_sqReindexIso {i j : I} (m : j ⟶ i) (V : Over (𝒳.obj i))
 /-- `triAct_comp_comparison`, with the generalized points `G` and `H` of the two triple fibre
 products given by the universal point of the base change along `q` and an isomorphism `θ` of
 iterated base changes. -/
-private theorem triAct_comp_comparison_of_iso {T₀ B₀ T B : Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
+private theorem triAct_comp_comparison_of_iso {T₀ B₀ T B : AlgebraicGeometry.Scheme.{u}} (a : T₀ ⟶ B₀) (b : T ⟶ B)
     (r : T ⟶ T₀) (s : B ⟶ B₀) (comm : r ≫ a = b ≫ s) (V : Over T₀) (W : Over T)
     (ε : W.left ⟶ V.left) (hε : ε ≫ V.hom = W.hom ≫ r)
-    (τ : pullback (V.hom ≫ a) a ⟶ pullback a (V.hom ≫ a))
+    (τ : Limits.pullback (V.hom ≫ a) a ⟶ Limits.pullback a (V.hom ≫ a))
     (hτ : τ ≫ pullback.snd a (V.hom ≫ a) ≫ V.hom = pullback.snd (V.hom ≫ a) a)
-    (ι : pullback (W.hom ≫ b) b ⟶ pullback b (W.hom ≫ b))
+    (ι : Limits.pullback (W.hom ≫ b) b ⟶ Limits.pullback b (W.hom ≫ b))
     (hι : ι ≫ pullback.snd b (W.hom ≫ b) ≫ W.hom = pullback.snd (W.hom ≫ b) b)
-    (hequiv : ∀ {Y : Scheme.{u}} (v : Y ⟶ W.left) (x : Y ⟶ T)
+    (hequiv : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (v : Y ⟶ W.left) (x : Y ⟶ T)
       (hvx : v ≫ W.hom ≫ b = x ≫ b)
       (hvx' : (v ≫ ε) ≫ V.hom ≫ a = (x ≫ r) ≫ a),
       DescentDatum.actPullback V τ (v ≫ ε) (x ≫ r) hvx' =
         DescentDatum.actPullback W ι v x hvx ≫ ε)
-    (q : pullback (pullback.fst b b ≫ b) b ⟶ pullback (pullback.fst a a ≫ a) a)
+    (q : Limits.pullback (pullback.fst b b ≫ b) b ⟶ Limits.pullback (pullback.fst a a ≫ a) a)
     (hq₂ : q ≫ DescentDatum.tripleBaseSnd a = DescentDatum.tripleBaseSnd b ≫ r)
     (hq₃ : q ≫ DescentDatum.tripleBaseThd a = DescentDatum.tripleBaseThd b ≫ r)
     (θ : (Over.pullback q).obj ((Over.pullback (DescentDatum.tripleBaseFst a)).obj V) ≅
@@ -224,7 +226,7 @@ lemma triAct_eq_of_isStageModel (D : DescentDatum f) (i : I) (V : Over (𝒳.obj
 /-- **The candidate gluing isomorphism of a stage model satisfies the cocycle condition after
 passing to a later stage.** -/
 theorem exists_stage_actPullbackLaw [IsCofiltered I] [EssentiallySmall.{u} I]
-    [∀ i, IsAffine (𝒳.obj i)] [∀ i, IsAffine (𝒮.obj i)]
+    [∀ i, AlgebraicGeometry.IsAffine (𝒳.obj i)] [∀ i, AlgebraicGeometry.IsAffine (𝒮.obj i)]
     (hX : IsLimit cX) (hS : IsLimit cS) (D : DescentDatum f) (i : I) (V : Over (𝒳.obj i))
     (ψ : (Over.pullback (pullback.fst (φ.app i) (φ.app i))).obj V ≅
       (Over.pullback (pullback.snd (φ.app i) (φ.app i))).obj V)
@@ -234,7 +236,7 @@ theorem exists_stage_actPullbackLaw [IsCofiltered I] [EssentiallySmall.{u} I]
       DescentDatum.ActPullbackLaw ((Over.pullback (𝒳.map m)).obj V)
         (DescentDatum.pullbackIsoOfBaseChangeIso (φ.app k) ((Over.pullback (𝒳.map m)).obj V)
           (sqReindexIso φ m V ψ)).hom := by
-  have {p q : I} (n : p ⟶ q) : IsAffineHom ((triDiagram φ).map n) := inferInstance
+  have {p q : I} (n : p ⟶ q) : AlgebraicGeometry.IsAffineHom ((triDiagram φ).map n) := inferInstance
   have (p : I) : CompactSpace ((triDiagram φ).obj p) := inferInstance
   have (p : I) : QuasiSeparatedSpace ((triDiagram φ).obj p) := inferInstance
   obtain ⟨k, m, hLR⟩ := eventually_eq_of_baseChange_eq (triDiagram φ) (triCone φ f hf)
@@ -306,3 +308,4 @@ end LimitDatum
 end AlgebraicGeometry
 
 end
+end Stacks

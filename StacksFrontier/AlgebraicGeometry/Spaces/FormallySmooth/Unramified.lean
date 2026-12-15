@@ -53,13 +53,15 @@ first transformation; neither is needed for the conclusion drawn here.
 * [Stacks Project, Tag 04CY](https://stacks.math.columbia.edu/tag/04CY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposition by the Yoneda image of a morphism evaluates a transformation from a
 representable functor at that morphism. -/
@@ -82,7 +84,7 @@ private theorem yonedaEquiv_symm_comp_eq_of_app_eq.{v, w} {C : Type w} [Category
 `T'` lifting `x`, and the lifts of the square for `a` correspond to the sections through `t` of
 the projection, by evaluation of the map to the functor. -/
 private theorem exists_lift_equiv_of_isPullback
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     {T T' P : BigFppfOver B S hS} (i : T ⟶ T') (x : F.obj (op T)) (y : G.obj (op T'))
     (hxy : a.app (op T) x = G.map i.op y)
@@ -133,7 +135,7 @@ private theorem exists_lift_equiv_of_isPullback
 and lifts of a compatible square correspond to lifts to that scheme over the larger test
 object. -/
 public theorem exists_representing_scheme_lift_equiv
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (ha : yoneda.relativelyRepresentable a)
     (T T' : BigFppfOver B S hS)
@@ -158,7 +160,7 @@ public structure RepresentableSurjectiveEtaleSituation where
   /-- A chosen big fppf site. -/
   B : BigFppfSite.{u}
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme belongs to the chosen site. -/
   hS : B.Contains S
   /-- The source presheaf. -/
@@ -176,22 +178,22 @@ public structure RepresentableSurjectiveEtaleSituation where
   /-- Every represented base change of the first transformation is surjective. -/
   surjective_a :
     (MorphismProperty.inverseImage
-      (@Surjective : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a
   /-- Every represented base change of the first transformation is étale. -/
   etale_a :
     (MorphismProperty.inverseImage
-      (@Etale : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a
 
 /-- **Stacks Project, Tag 04AL.** An unramified representable transformation is
 formally unramified. -/
 @[stacks 04AL "unramified_implies_formally_unramified"]
 public theorem formallyUnramified_of_unramified
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : (MorphismProperty.inverseImage
-      (@Unramified.{u} : MorphismProperty Scheme.{u})
+      (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     FormallyUnramified a := by
   intro T T' hT hT' i hi x y hxy z₁ z₂ hz₁ hz₂
@@ -204,7 +206,7 @@ public theorem formallyUnramified_of_unramified
   suffices s₁ = s₂ from congrArg Subtype.val (e.injective this)
   apply Subtype.ext
   apply Functor.map_injective (F := BigFppfOver.toScheme B S hS)
-  have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := hi.1
+  have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i) := hi.1
   have : _root_.AlgebraicGeometry.FormallyUnramified
       ((BigFppfOver.toScheme B S hS).map p) :=
     ((unramified_iff_locallyOfFiniteType_and_formallyUnramified _).mp ‹_›).2
@@ -218,11 +220,11 @@ public theorem formallyUnramified_of_unramified
 precomposition with an étale transformation. -/
 @[stacks 04CY "compose_formally_unramified"]
 public theorem formallyUnramified_comp_of_etale
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (b : G ⟶ H)
-    (ha : (MorphismProperty.inverseImage (@Etale :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale :
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : FormallyUnramified b) :
     FormallyUnramified (a ≫ b) :=
   formallyUnramified_comp a b (formallyUnramified_of_unramified B S hS a
@@ -233,3 +235,4 @@ public theorem formallyUnramified_comp_of_etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -34,15 +34,17 @@ collects what the construction of the structure sheaf needs about such charts an
   objects of the site, hence surjective on points.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : FppfSheaf B S hS}
 
 /-! ### Morphisms of charts -/
 
@@ -59,9 +61,9 @@ theorem isRepresentableEtale_hom_left {U V : AffineEtaleFormalCharts B S hS X} (
 /-- A morphism of affine étale formal charts over `X` is representable by schemes and affine
 over every object of the site (Stacks 0AKN). -/
 theorem relative_isAffineHom_hom_left {U V : AffineEtaleFormalCharts B S hS X} (g : U ⟶ V) :
-    (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g.hom.left :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g.hom.left :=
   relative_isAffineHom_of_isRepresentableByAlgebraicSpaces B S hS g.hom.left U.property.1
     V.property.1 (isRepresentableEtale_hom_left g).1
 
@@ -76,8 +78,8 @@ noncomputable def pullbackChart : AffineEtaleFormalCharts B S hS X :=
       U₂.property.1
       (by
         have := MorphismProperty.relative_isStableUnderBaseChange
-          (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
-          (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+          (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+          (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))
         exact MorphismProperty.pullback_snd _ _ (relative_isAffineHom_hom_left g₁)),
     IsRepresentableEtale.comp B S hS
@@ -125,15 +127,15 @@ property of the square of `V`, read in the site by full faithfulness of the shea
 embedding. -/
 theorem exists_affineEtale_hom_of_isPullback {U V : AffineEtaleFormalCharts B S hS X}
     {W W' : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left}
-    {a' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
+    {a' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
       V.obj.left}
     (ha : IsPullback a (R.affineChartMap W) U.obj.hom R.inclusion)
     (ha' : IsPullback a' (R.affineChartMap W') V.obj.hom R.inclusion) (g : U ⟶ V) :
-    ∃ h : W ⟶ W', (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    ∃ h : W ⟶ W', (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h) ≫ a' = a ≫ g.hom.left := by
-  let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have hw : (a ≫ g.hom.left) ≫ V.obj.hom = R.affineChartMap W ≫ R.inclusion := by
     rw [Category.assoc, Over.w g.hom]
     exact ha.w
@@ -158,20 +160,20 @@ theorem exists_affineEtale_hom_of_isPullback {U V : AffineEtaleFormalCharts B S 
 /-- The morphism of reductions induced by a morphism of charts is unique. -/
 theorem affineEtale_hom_ext_of_isPullback {U V : AffineEtaleFormalCharts B S hS X}
     {W W' : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left}
-    {a' : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
+    {a' : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W') ⟶
       V.obj.left}
     (ha' : IsPullback a' (R.affineChartMap W') V.obj.hom R.inclusion) (g : U ⟶ V)
     {h₁ h₂ : W ⟶ W'}
-    (hh₁ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hh₁ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h₁) ≫ a' = a ≫ g.hom.left)
-    (hh₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (hh₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h₂) ≫ a' = a ≫ g.hom.left) :
     h₁ = h₂ := by
-  have hsY : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+  have hsY : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((Space.AffineEtale.toOver B S hS R.space.obj).map h₁) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((Space.AffineEtale.toOver B S hS R.space.obj).map h₂) :=
     ha'.hom_ext (hh₁.trans hh₂.symm)
       ((R.map_affineChartMap h₁).trans (R.map_affineChartMap h₂).symm)
@@ -183,10 +185,10 @@ theorem affineEtale_hom_ext_of_isPullback {U V : AffineEtaleFormalCharts B S hS 
 morphism `a : W ⟶ U` of a reduction square is a base change of the inclusion `X_red ⟶ X`, which is
 bijective on the sections over a reduced object of the site. -/
 theorem bijective_app_of_isPullback {U : AffineEtaleFormalCharts B S hS X} {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left}
     (ha : IsPullback a (R.affineChartMap W) U.obj.hom R.inclusion) (T : BigFppfOver B S hS)
-    (hT : IsReduced ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T)) :
     Function.Bijective (a.hom.app (op T)) := by
   let ev := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ⋙
     (evaluation _ _).obj (op T)
@@ -197,16 +199,17 @@ theorem bijective_app_of_isPullback {U : AffineEtaleFormalCharts B S hS X} {W : 
 /-- The morphism from the reduction of a chart to the chart is surjective on points. -/
 theorem surjective_pointsMapULift_of_isPullback {U : AffineEtaleFormalCharts B S hS X}
     {W : R.AffineEtale}
-    {a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
+    {a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj (R.affineChartObj W) ⟶
       U.obj.left}
     (ha : IsPullback a (R.affineChartMap W) U.obj.hom R.inclusion) :
     Function.Surjective (Space.pointsMapULift.{u + 1} B S hS _ a.hom) :=
   (bijective_pointsMapULift_of_bijective_app B S hS a.hom fun K _ _ _ =>
     R.bijective_app_of_isPullback ha _
-      (inferInstanceAs (IsReduced (Spec (.of K))))).2
+      (inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of K))))).2
 
 end Reduction
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

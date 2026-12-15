@@ -48,11 +48,13 @@ through `CategoryTheory.Limits.IsColimit.equivOfNatIsoOfIso` rather than
 `IsColimit.ofIsoColimit`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe w v₁ u₁ v₂ u₂
 
@@ -122,3 +124,4 @@ noncomputable def coproductIsoOfIsLimitFan [HasCoproduct L'] : (∐ L') ≅ L :=
 end CategoryTheory.Adjunction
 
 end
+end Stacks

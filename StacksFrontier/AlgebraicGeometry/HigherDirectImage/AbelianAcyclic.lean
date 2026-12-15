@@ -91,8 +91,8 @@ with the underlying abelian sheaf of `R^n f_*`, and the forgetful functor, being
 carries a zero object to a zero object. -/
 theorem rightAcyclic_abelianPushforward_toSheaf (M : X.Modules)
     (hM : ∀ n : ℕ, 0 < n → IsZero (((Scheme.Modules.pushforward f).rightDerived n).obj M)) :
-    (abelianPushforward f).rightAcyclic
-      ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj M) := by
+    (CategoryTheory.Functor.rightAcyclic (abelianPushforward f)
+      ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj M)) := by
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived
     (abelianPushforward f) _).2 fun n hn => ?_
   exact IsZero.of_iso ((SheafOfModules.toSheaf.{u} Y.ringCatSheaf).map_isZero (hM n hn))
@@ -107,8 +107,8 @@ image of sheaves of modules, and it is the form that a complex of abelian sheave
 along `f` — such as the de Rham complex — needs in order to identify `f_*` with `Rf_*`. -/
 theorem rightAcyclic_abelianPushforward_toSheaf_of_isAffineHom (M : X.Modules) [IsAffineHom f]
     [M.IsQuasicoherent] :
-    (abelianPushforward f).rightAcyclic
-      ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj M) :=
+    (CategoryTheory.Functor.rightAcyclic (abelianPushforward f)
+      ((SheafOfModules.toSheaf.{u} X.ringCatSheaf).obj M)) :=
   rightAcyclic_abelianPushforward_toSheaf f M fun n hn =>
     (Stacks.DerivedIndexing.isZero_rightDerived_obj_iff _ n M).2
       (Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom

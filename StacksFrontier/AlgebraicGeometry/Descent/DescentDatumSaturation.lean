@@ -54,9 +54,10 @@ enters only through the openness of the chart in the two closed and locally clos
 * [Stacks Project, Tag 03I2](https://stacks.math.columbia.edu/tag/03I2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -86,8 +87,9 @@ theorem IsOpenMap.isLocallyClosed_image_of_preimage_image_eq {X Y : Type*} [Topo
   exact hT.isOpen_coborder
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace Space
 
@@ -107,7 +109,7 @@ of a set is the image under one projection of the preimage under the other, by
 image is surjective, being a base change of `q`. No property of `r` is involved. -/
 theorem preimage_image_range_eq_range (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hrep : yoneda.relativelyRepresentable r)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q)) :
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q)) :
     ((BigFppfOver.toScheme B S hS).map q).base ⁻¹'
         (((BigFppfOver.toScheme B S hS).map q).base ''
           Set.range ((BigFppfOver.toScheme B S hS).map
@@ -117,9 +119,9 @@ theorem preimage_image_range_eq_range (sq : IsPullback m r f (yoneda.map q ≫ h
       ((BigFppfOver.toScheme B S hS).map (pullback.snd q q))
       ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map q) :=
     (IsPullback.of_hasPullback q q).map (BigFppfOver.toScheme B S hS)
-  have hsnd : Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd q q)) :=
+  have hsnd : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (pullback.snd q q)) :=
     MorphismProperty.of_isPullback sqD hqs
-  rw [← Scheme.image_preimage_eq_of_isPullback sqD,
+  rw [← AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback sqD,
     preimage_range_eq_preimage_range sq hrep, Set.image_preimage_eq _ hsnd.surj]
 
 /-- **The underlying closed set of a closed-immersion descent datum descends.** Let `(m, r)`
@@ -128,10 +130,10 @@ relatively representable with closed-immersion represented base changes. Then th
 subset of the underlying scheme of `a` whose preimage under `q` is the range of the datum. -/
 theorem exists_isClosed_preimage_eq_range_of_isClosedImmersion
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (hr : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r) :
     ∃ V : Set ((BigFppfOver.toScheme B S hS).obj a), IsClosed V ∧
       ((BigFppfOver.toScheme B S hS).map q).base ⁻¹' V =
@@ -143,10 +145,10 @@ theorem exists_isClosed_preimage_eq_range_of_isClosedImmersion
   have := hqe
   have hsat := preimage_image_range_eq_range sq hr.rep hqs
   refine ⟨_, ?_, hsat⟩
-  exact ((BigFppfOver.toScheme B S hS).map q).isOpenMap.isClosed_image_of_preimage_image_eq
+  exact (Stacks.IsOpenMap.isClosed_image_of_preimage_image_eq ((BigFppfOver.toScheme B S hS).map q).isOpenMap
     ((BigFppfOver.toScheme B S hS).map q).continuous hqs.surj hsat
     (((BigFppfOver.toScheme B S hS).map
-      (hr.rep.snd (𝟙 (yoneda.obj c)))).isClosedEmbedding).isClosed_range
+      (hr.rep.snd (𝟙 (yoneda.obj c)))).isClosedEmbedding).isClosed_range)
 
 /-- **The underlying locally closed set of an immersion descent datum descends.** Let `(m, r)`
 present `A` as the base change of `f` along `yoneda.map q ≫ h`, with `q` surjective étale and `r`
@@ -154,10 +156,10 @@ relatively representable with immersion represented base changes. Then there is 
 subset of the underlying scheme of `a` whose preimage under `q` is the range of the datum. -/
 theorem exists_isLocallyClosed_preimage_eq_range_of_isImmersion
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     (hr : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r) :
     ∃ V : Set ((BigFppfOver.toScheme B S hS).obj a), IsLocallyClosed V ∧
       ((BigFppfOver.toScheme B S hS).map q).base ⁻¹' V =
@@ -169,13 +171,14 @@ theorem exists_isLocallyClosed_preimage_eq_range_of_isImmersion
   have := hqe
   have hsat := preimage_image_range_eq_range sq hr.rep hqs
   refine ⟨_, ?_, hsat⟩
-  exact ((BigFppfOver.toScheme B S hS).map q).isOpenMap.isLocallyClosed_image_of_preimage_image_eq
+  exact (Stacks.IsOpenMap.isLocallyClosed_image_of_preimage_image_eq ((BigFppfOver.toScheme B S hS).map q).isOpenMap
     ((BigFppfOver.toScheme B S hS).map q).continuous hqs.surj hsat
     (((BigFppfOver.toScheme B S hS).map
-      (hr.rep.snd (𝟙 (yoneda.obj c)))).isLocallyClosed_range)
+      (hr.rep.snd (𝟙 (yoneda.obj c)))).isLocallyClosed_range))
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

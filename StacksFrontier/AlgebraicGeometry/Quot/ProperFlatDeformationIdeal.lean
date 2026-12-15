@@ -36,28 +36,30 @@ along `X₀ ⟶ Spec k`, hence `𝒪_{X₀} ⊗_k (k ⊗_A I)` with `I = 𝔪_A`
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Range
 
 variable {T T' : BigFppfOver B S hS} (j : T ⟶ T')
   (hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j))
-  (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) {X : AlgebraicSpaces B S hS}
+  (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) {X : AlgebraicSpaces B S hS}
   (q : X ⟶ schemeSpace T)
 
 /-- The `Γ(T, 𝒪_T)`-module `Γ(T, 𝒪_T) ⊗_{R'} I` attached to a closed immersion `j : T ⟶ T'`,
 `I = Ker(R' → Γ(T, 𝒪_T))`: the module `I/I²`. -/
 abbrev rangeConormalBaseModule : ModuleCat.{u} (baseRing B S hS T) :=
   (ModuleCat.extendScalars.{u, u, u}
-    (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
+    (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom).obj
     (ModuleCat.of (baseRing B S hS T') (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)))
 
 /-- The base-ring datum of `j : T ⟶ T'` on `T` is the identity datum of `T` precomposed with
@@ -65,7 +67,7 @@ pullback of functions along `j`. -/
 theorem baseRingHomOfMap_schemeSpaceMap :
     baseRingHomOfMap (schemeSpaceMap j) =
       (baseRingHomOfMap (𝟙 (schemeSpace T))).comp
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom := by
   rw [← baseRingHomOfMap_comp]
   exact congrArg baseRingHomOfMap (Category.id_comp _).symm
 
@@ -85,7 +87,7 @@ def conormalModuleRangePullbackIso :
             (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))))
           (baseRingHomOfMap_schemeSpaceMap B S hS j)) ≪≫
         ((baseRingTensorModuleCompIso B S hS (schemeSpace T)
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map j).op).hom
           (baseRingHomOfMap (𝟙 (schemeSpace T)))).app _).symm) ≪≫
     (baseRingTensorModulePullbackIso B S hS q).app _
 
@@ -95,20 +97,20 @@ section Deformation
 
 open Deformation.Artin
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {y₀ : CartesianProperFlatSpaces B S hS}
   {hy₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
   (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀)
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
 /-- The base `Spec A` of a deformation is affine. -/
 theorem isAffine_deformationBase :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj ((cartesianProperFlatProjection B S hS).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((cartesianProperFlatProjection B S hS).obj
       x.point)) :=
   let e : (BigFppfOver.toScheme B S hS).obj ((cartesianProperFlatProjection B S hS).obj x.point) ≅
-      Spec (.of x.algebra) := eqToIso (congrArg Over.left x.base)
-  IsAffine.of_isIso e.hom
+      AlgebraicGeometry.Spec (.of x.algebra) := eqToIso (congrArg Over.left x.base)
+  AlgebraicGeometry.IsAffine.of_isIso e.hom
 
 /-- The closed immersion `Spec k ⟶ Spec A` under the arrow of a deformation. -/
 abbrev deformationBaseImmersion :
@@ -209,3 +211,4 @@ end Deformation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

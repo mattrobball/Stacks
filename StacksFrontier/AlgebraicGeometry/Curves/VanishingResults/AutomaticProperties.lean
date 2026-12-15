@@ -54,17 +54,19 @@ the properness and dimension-one hypotheses.
 * [Stacks Project, Tag 0BY5](https://stacks.math.columbia.edu/tag/0BY5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.CoherentSubquotients
 
-private theorem one_ne_zero_sections_of_nonempty_open (X : Scheme.{u})
+private theorem one_ne_zero_sections_of_nonempty_open (X : AlgebraicGeometry.Scheme.{u})
     (U : X.Opens) (hU : (U : Set X).Nonempty) :
     (1 : Γ(X, U)) ≠ 0 := by
   intro h
@@ -74,7 +76,7 @@ private theorem one_ne_zero_sections_of_nonempty_open (X : Scheme.{u})
   exact one_ne_zero hzero
 
 private theorem connectedSpace_of_globalSections_no_idempotents
-    (X : Scheme.{u}) [Nonempty X]
+    (X : AlgebraicGeometry.Scheme.{u}) [Nonempty X]
     (hidem : ∀ s : Γ(X, ⊤), s * s = s → s = 0 ∨ s = 1) :
     ConnectedSpace X := by
   rw [connectedSpace_iff_clopen]
@@ -193,12 +195,12 @@ private theorem false_of_topologicalKrullDim_univ_le_zero {X : Type u} [Topologi
   rw [IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ X).isHomeomorph, hX] at h
   norm_num at h
 
-private noncomputable def structureModuleSheaf (X : Scheme.{u}) :
+private noncomputable def structureModuleSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     RingedSpace.ModuleSheaf X.toRingedSpace :=
   ⟨(SheafOfModules.unit X.ringCatSheaf).val,
     (SheafOfModules.unit X.ringCatSheaf).isSheaf⟩
 
-private lemma sections_eq_of_eval_top_eq {X : Scheme.{u}} (L : X.Modules)
+private lemma sections_eq_of_eval_top_eq {X : AlgebraicGeometry.Scheme.{u}} (L : X.Modules)
     (a b : L.sections) (h : a.eval (op ⊤) = b.eval (op ⊤)) : a = b := by
   apply PresheafOfModules.sections_ext
   intro U
@@ -212,7 +214,7 @@ private lemma sections_eq_of_eval_top_eq {X : Scheme.{u}} (L : X.Modules)
   rw [← ha, ← hb]
   exact congrArg (L.val.map (homOfLE (show U.unop ≤ ⊤ from le_top)).op) h
 
-private theorem structureModuleSheaf_support_eq_univ (X : Scheme.{u}) :
+private theorem structureModuleSheaf_support_eq_univ (X : AlgebraicGeometry.Scheme.{u}) :
     (structureModuleSheaf X).supp = Set.univ := by
   let M := structureModuleSheaf X
   ext x
@@ -244,7 +246,7 @@ private noncomputable def subtypeHomeomorphOfEqUniv {X : Type u}
   exact continuous_id.subtype_mk hmem
 
 private theorem subobject_support_dim_le_zero_of_nowhereDense
-    {X : Scheme.{u}} [NoetherianSpace X]
+    {X : AlgebraicGeometry.Scheme.{u}} [NoetherianSpace X]
     (hX : topologicalKrullDim X ≤ 1) (F : X.Modules) (K : Subobject F)
     (hK : IsNowhereDenseCoherentSubobject F K)
     (hFsupp : (⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf X.toRingedSpace).supp =
@@ -290,7 +292,7 @@ private theorem subobject_support_dim_le_zero_of_nowhereDense
       hinc.topologicalKrullDim_le
     _ ≤ 0 := hCdim
 
-private theorem moduleSheaf_supp_eq_sheafOfModules_supp {X : Scheme.{u}}
+private theorem moduleSheaf_supp_eq_sheafOfModules_supp {X : AlgebraicGeometry.Scheme.{u}}
     (F : X.Modules) :
     (⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf X.toRingedSpace).supp =
       SheafOfModules.supp F := by
@@ -310,7 +312,7 @@ private theorem associatedPrimeStacks_subset_of_injective
   rw [← hm, Submodule.mem_colon_span_singleton]
   simp only [Submodule.mem_bot]
 
-theorem associatedPoints_subset_of_moduleIso {X : Scheme.{u}} {F G : X.Modules}
+theorem associatedPoints_subset_of_moduleIso {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (e : F ≅ G) : Stacks.Divisors.associatedPoints F ⊆ Stacks.Divisors.associatedPoints G := by
   intro x hx
   rw [Stacks.Divisors.mem_associatedPoints_iff] at hx ⊢
@@ -328,7 +330,7 @@ theorem associatedPoints_subset_of_moduleIso {X : Scheme.{u}} {F G : X.Modules}
     (OXModule.stalkLinearMap F G e.hom x)
     (OXModule.inj_of_mono_val F G e.hom hmono x) hx
 
-private theorem hasNoEmbeddedAssociatedPoints_of_moduleIso {X : Scheme.{u}}
+private theorem hasNoEmbeddedAssociatedPoints_of_moduleIso {X : AlgebraicGeometry.Scheme.{u}}
     {F G : X.Modules} (e : F ≅ G)
     (hF : HasNoEmbeddedAssociatedPoints F) :
     HasNoEmbeddedAssociatedPoints G := by
@@ -341,7 +343,7 @@ private theorem hasNoEmbeddedAssociatedPoints_of_moduleIso {X : Scheme.{u}}
   · rw [← Stacks.Divisors.mem_associatedPoints_iff, hp]
     exact hy
 
-private theorem structureSection_unit_support_eq_univ (X : Scheme.{u})
+private theorem structureSection_unit_support_eq_univ (X : AlgebraicGeometry.Scheme.{u})
     (s t : Γ(X, ⊤)) (hst : s * t = 1) :
     (structureModuleSheaf X).suppSection ⊤ s = Set.univ := by
   ext x
@@ -350,7 +352,7 @@ private theorem structureSection_unit_support_eq_univ (X : Scheme.{u})
   simp only [iff_true]
   refine ⟨by simp, ?_⟩
   intro hz
-  let R := X.toRingedSpace.presheafRing
+  let R := (RingedSpace.presheafRing X.toRingedSpace)
   let hx : x ∈ (⊤ : X.Opens) := by simp
   obtain ⟨V, hxV, i, hsi⟩ :=
     ((structureModuleSheaf X).sectionGerm_eq_zero_iff ⊤ x hx s).mp hz
@@ -365,7 +367,7 @@ private theorem structureSection_unit_support_eq_univ (X : Scheme.{u})
   rw [zero_mul] at hstV
   exact one_ne_zero_sections_of_nonempty_open X V ⟨x, hxV⟩ hstV.symm
 
-private theorem scheme_unitHomEquiv_comp_apply {X : Scheme.{u}} {M N : X.Modules}
+private theorem scheme_unitHomEquiv_comp_apply {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules}
     (f : SheafOfModules.unit X.ringCatSheaf ⟶ M) (p : M ⟶ N) :
     N.unitHomEquiv (f ≫ p) = SheafOfModules.sectionsMap p (M.unitHomEquiv f) := by
   rfl
@@ -376,8 +378,8 @@ private theorem scheme_unitHomEquiv_comp_apply {X : Scheme.{u}} {M N : X.Modules
 are constants is connected. -/
 @[stacks 0BY5 "connectedness", sga "3 VIB 12.3" "connectedness of N"]
 theorem connectedSpace_of_isIso_globalSections
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     ConnectedSpace X := by
   have : Nonempty X := by
     by_contra hne
@@ -389,7 +391,7 @@ theorem connectedSpace_of_isIso_globalSections
     have : Subsingleton (Γ(X, ⊤)) := by
       rw [htop]
       infer_instance
-    let g := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+    let g := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
     let φ : k →+* Γ(X, ⊤) := g.hom
     have hφ : φ 1 = φ 0 := Subsingleton.elim _ _
     have h10 : (1 : k) = 0 := by
@@ -399,8 +401,8 @@ theorem connectedSpace_of_isIso_globalSections
     exact one_ne_zero h10
   apply connectedSpace_of_globalSections_no_idempotents X
   intro s hs
-  let φ : k →+* Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
-  have hbij := ConcreteCategory.bijective_of_isIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)
+  let φ : k →+* Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
+  have hbij := ConcreteCategory.bijective_of_isIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)
   have hφinj : Function.Injective φ := hbij.1
   obtain ⟨a, hφa⟩ := hbij.2 s
   have ha : a * a = a := by
@@ -428,22 +430,22 @@ theorem connectedSpace_of_isIso_globalSections
 global regular functions are constants is Cohen–Macaulay. -/
 @[stacks 0BY5 "Cohen–Macaulayness"]
 theorem isCohenMacaulay_of_isIso_globalSections_of_dimension_one
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     IsCohenMacaulay X := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   let : NoetherianSpace X := inferInstance
   have hdimle : topologicalKrullDim X ≤ 1 := by rw [hdim]
   let R : TopCat.Sheaf RingCat.{u} X := X.ringCatSheaf
   let F : X.Modules := SheafOfModules.unit R
-  let : F.IsCoherent := Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
+  let : (Root.SheafOfModules.IsCoherent F) := Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent X
   obtain ⟨K, hK, hmax⟩ :=
     exists_greatest_isNowhereDenseCoherentSubobject F
   let Kobj : X.Modules := Subobject.underlying.obj K
-  let : Kobj.IsCoherent := hK.1
+  let : (Root.SheafOfModules.IsCoherent Kobj) := hK.1
   have hFsupp : (⟨F.val, F.isSheaf⟩ : RingedSpace.ModuleSheaf X.toRingedSpace).supp =
       Set.univ := by
     exact structureModuleSheaf_support_eq_univ X
@@ -462,7 +464,7 @@ theorem isCohenMacaulay_of_isIso_globalSections_of_dimension_one
     let t : Γ(X, ⊤) := (SheafOfModules.sectionsMap K.arrow (gs.s i)).eval (op ⊤)
     let s : ↑(KM.toPresheaf.obj (op (⊤ : X.Opens))) := (gs.s i).eval (op ⊤)
     have htopzero : t = 0 := by
-      let g := (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
+      let g := (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop
       let φ : k →+* Γ(X, ⊤) := g.hom
       obtain ⟨a, hta⟩ := (ConcreteCategory.bijective_of_isIso g).2 t
       by_contra ht
@@ -646,12 +648,12 @@ private theorem irreducibleComponent_dim_one_of_connected_dim_one
 global regular functions are constants is equidimensional. -/
 @[stacks 0BY5 "equidimensionality"]
 theorem equidimensional_of_isIso_globalSections_of_dimension_one
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] (hdim : topologicalKrullDim X = 1)
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X = 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] :
     TopologicalSpace.Equidimensional X := by
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
   let : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   let : NoetherianSpace X := inferInstance
   let : ConnectedSpace X := connectedSpace_of_isIso_globalSections k f
@@ -662,3 +664,4 @@ theorem equidimensional_of_isIso_globalSections_of_dimension_one
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -24,29 +24,32 @@ of `𝒪_{X₁}`-modules, then `φ` is already an isomorphism.
 * [Stacks Project, Tag 02VW](https://stacks.math.columbia.edu/tag/02VW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **Invertibility of a homomorphism of sheaves of modules descends along a flat surjection.**
 Let `ε : X₁ ⟶ X` be a flat morphism of schemes which is surjective on points.  A homomorphism
 `φ : F ⟶ G` of `𝒪_X`-modules whose inverse image `ε^*φ` is an isomorphism is itself an
 isomorphism. -/
 @[ega "IV 2.2.9" "special case"]
-public theorem isIso_of_isIso_pullback_of_flat_surjective {X X₁ : Scheme.{u}} (ε : X₁ ⟶ X)
-    [Flat ε] [Surjective ε] {F G : X.Modules} (φ : F ⟶ G)
-    (h : IsIso ((Scheme.Modules.pullback ε).map φ)) : IsIso φ := by
+public theorem isIso_of_isIso_pullback_of_flat_surjective {X X₁ : AlgebraicGeometry.Scheme.{u}} (ε : X₁ ⟶ X)
+    [AlgebraicGeometry.Flat ε] [AlgebraicGeometry.Surjective ε] {F G : X.Modules} (φ : F ⟶ G)
+    (h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback ε).map φ)) : IsIso φ := by
   refine (AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap φ).2 fun x => ?_
   obtain ⟨x₁, rfl⟩ := ε.surjective x
   have hx₁ := (AlgebraicGeometry.SheafOfModules.isIso_iff_bijective_stalkMap
-    ((Scheme.Modules.pullback ε).map φ)).1 h x₁
+    ((AlgebraicGeometry.Scheme.Modules.pullback ε).map φ)).1 h x₁
   exact ⟨(injective_stalkMap_modulePullback_iff ε φ x₁).1 hx₁.1,
     (surjective_stalkMap_modulePullback_iff ε φ x₁).1 hx₁.2⟩
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

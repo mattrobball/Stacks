@@ -42,7 +42,7 @@ themselves, and here these differ by the content of the two elementary compariso
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.AbelianSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.AbelianSheaf Opposite
 
 universe u u₁ u₂ v₁ v₂
 
@@ -56,7 +56,7 @@ namespace CategoryTheory.Sites.AbelianSheaf
 
 /-- Reading a morphism of internal commutative groups in sheaves of sets as a morphism of abelian
 sheaves and then forgetting the addition gives back the morphism of sheaves of sets. -/
-theorem externalSheaf_map_forget {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
+theorem _root_.Stacks.CategoryTheory.Sites.AbelianSheaf.externalSheaf_map_forget {C : Type u} [Category.{u} C] (J : GrothendieckTopology C)
     {X Y : CommGrp (Sheaf J (Type u))} (f : X ⟶ Y) :
     (sheafCompose J (forget AddCommGrpCat.{u})).map ((externalSheaf J).map f) =
       f.hom.hom.hom := rfl

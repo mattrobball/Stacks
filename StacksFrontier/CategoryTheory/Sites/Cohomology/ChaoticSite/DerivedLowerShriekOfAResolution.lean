@@ -159,7 +159,7 @@ variable (C : Type u) [SmallCategory C]
 presheaves, which do. -/
 instance trivialSheafEnoughProjectives :
     EnoughProjectives (Sheaf (GrothendieckTopology.trivial C) AddCommGrpCat.{u}) :=
-  Equivalence.enoughProjectives
+  CategoryTheory.Equivalence.enoughProjectives
     (sheafToPresheaf (GrothendieckTopology.trivial C) AddCommGrpCat.{u}).asEquivalence.symm
 
 /-- `π_!` on abelian sheaves for the chaotic topology on a small category, with coefficients in
@@ -200,11 +200,11 @@ def leftDerivedPointLowerShriekNatIso (U : CosimplicialObject C) (hU : IsPointRe
       sheafToPresheaf (GrothendieckTopology.trivial C) AddCommGrpCat.{u} ⋙
         cosimplicialMooreComplex U ⋙
           HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.down ℕ) n :=
-  (Functor.leftDerivedCompIso (abelianPointLowerShriek C)
+  (CategoryTheory.Functor.leftDerivedCompIso (abelianPointLowerShriek C)
         (pointSections.{u, u + 1, u} AddCommGrpCat.{u}) n).symm ≪≫
-    Functor.leftDerivedIsoOfNatIso
+    CategoryTheory.Functor.leftDerivedIsoOfNatIso
       (lowerShriek_pointSections_colimitIso AddCommGrpCat.{u} C) n ≪≫
-    Functor.compLeftDerivedIso
+    CategoryTheory.Functor.compLeftDerivedIso
       (sheafToPresheaf (GrothendieckTopology.trivial C) AddCommGrpCat.{u}) colim n ≪≫
     Functor.isoWhiskerLeft (sheafToPresheaf (GrothendieckTopology.trivial C) AddCommGrpCat.{u})
       (leftDerivedColimitNatIso U hU n)

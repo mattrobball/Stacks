@@ -98,7 +98,7 @@ variable {R K : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-- A scheme of finite type and quasi-compact over a Noetherian scheme is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType_of_quasiCompact {X Y : Scheme.{u}}
-    [IsNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] : IsNoetherian X := by
+    [AlgebraicGeometry.IsNoetherian Y] (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f] : AlgebraicGeometry.IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   exact ⟨⟩
@@ -107,12 +107,12 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
 /-- Projective space `ℙⁿ_R` over a discrete valuation ring, together with the identification of
 its generic fibre with `ℙⁿ_K` given by base change, is a model of `ℙⁿ_K`. -/
 theorem isModel_projectiveSpaceOver (n : ℕ) :
-    IsModel (projectiveSpaceOver n (Spec (.of K)) ↘ Spec (.of K))
-      (projectiveSpaceOver n (Spec (.of R)) ↘ Spec (.of R))
-      (projectiveSpaceOverBaseChangeIso n
+    IsModel (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of K)) ↘ Spec (.of K))
+      (AlgebraicGeometry.projectiveSpaceOver n (Spec (.of R)) ↘ Spec (.of R))
+      (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso n
         (Spec.map (CommRingCat.ofHom (algebraMap R K)))).symm := by
   refine ⟨inferInstance, inferInstance, inferInstance, ?_⟩
-  rw [Iso.symm_hom, Iso.inv_comp_eq, projectiveSpaceOverBaseChangeIso_hom_over]
+  rw [Iso.symm_hom, Iso.inv_comp_eq, AlgebraicGeometry.projectiveSpaceOverBaseChangeIso_hom_over]
 
 /-! ### The total space of a model -/
 
@@ -125,27 +125,27 @@ generic fibre is reduced and scheme-theoretically dense, flatness making the bas
 scheme-theoretically dominant morphism `Spec K ⟶ Spec R` scheme-theoretically dominant; it is
 irreducible because, flatness making the structure morphism generalizing, every point specializes
 from a point of the irreducible generic fibre. -/
-theorem isIntegral_of_isModel (c : C ⟶ Spec (.of K)) [IsIntegral C] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hX : IsModel c p e) : IsIntegral X := by
+theorem isIntegral_of_isModel (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsIntegral C] (p : X ⟶ Spec (.of R))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hX : IsModel c p e) : AlgebraicGeometry.IsIntegral X := by
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
   let j := pullback.fst p i₀
   have : Flat p := hX.1
   have : IsOpenImmersion i₀ := genericFiberSpec_isOpenImmersion
-  have : IsIntegral (pullback p i₀) := IsIntegral.of_isIso e.hom
+  have : AlgebraicGeometry.IsIntegral (Limits.pullback p i₀) := IsIntegral.of_isIso e.hom
   have : IsDominant i₀ := by
     rw [isDominant_iff]
     exact (IsOpenImmersion.isOpen_range i₀).dense (Set.range_nonempty _)
   have : IsSchemeTheoreticallyDominant i₀ := .of_isDominant i₀
-  have : IsReduced X := IsSchemeTheoreticallyDominant.isReduced j
+  have : AlgebraicGeometry.IsReduced X := IsSchemeTheoreticallyDominant.isReduced j
   have hdense : closure (Set.range j) = Set.univ := by
     refine Set.eq_univ_iff_forall.mpr fun x => ?_
     obtain ⟨z, hzx, hz⟩ := Flat.generalizingMap p (genericPoint_specializes (p x))
     have hzj : z ∈ Set.range j := by
       rw [Scheme.Pullback.range_fst]
-      exact ⟨genericPoint _, (map_genericPoint_of_isDominant i₀).trans hz.symm⟩
+      exact ⟨genericPoint _, (AlgebraicGeometry.map_genericPoint_of_isDominant i₀).trans hz.symm⟩
     exact hzx.mem_closed isClosed_closure (subset_closure hzj)
-  have hirr := (IrreducibleSpace.isIrreducible_univ (pullback p i₀ : Scheme.{u})).image j
+  have hirr := (IrreducibleSpace.isIrreducible_univ (Limits.pullback p i₀ : Scheme.{u})).image j
     j.continuous.continuousOn
   rw [Set.image_univ] at hirr
   have huniv : IsIrreducible (Set.univ : Set X) := hdense ▸ hirr.closure
@@ -156,17 +156,17 @@ omit [IsFractionRing R K] in
 /-- The total space of a model is Noetherian: it is of finite type over the Noetherian scheme
 `Spec R`. -/
 theorem isNoetherian_of_isModel (c : C ⟶ Spec (.of K)) (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hX : IsModel c p e) : IsNoetherian X := by
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hX : IsModel c p e) : AlgebraicGeometry.IsNoetherian X := by
   have : LocallyOfFiniteType p := hX.2.1
   have : QuasiCompact p := hX.2.2.1
   exact isNoetherian_of_locallyOfFiniteType_of_quasiCompact p
 
 /-- The fibre of a model of a curve over the generic point of `Spec R` is one-dimensional: it is
 homeomorphic to the generic fibre, which is the curve. -/
-private theorem topologicalKrullDim_fiber_eq_one (c : C ⟶ Spec (.of K)) [IsCurve K c]
+private theorem topologicalKrullDim_fiber_eq_one (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c]
     (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (s : Spec (.of R))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (s : Spec (.of R))
     (hs : s ∈ Set.range (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
     topologicalKrullDim (p.fiber s) = 1 := by
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
@@ -184,15 +184,15 @@ private theorem topologicalKrullDim_fiber_eq_one (c : C ⟶ Spec (.of K)) [IsCur
   rw [(p.fiberHomeo s).isHomeomorph.topologicalKrullDim_eq, hpre,
     ← j.isOpenEmbedding.isEmbedding.toHomeomorph.isHomeomorph.topologicalKrullDim_eq,
     ← (TopCat.homeoOfIso (asIso e.hom.base)).isHomeomorph.topologicalKrullDim_eq]
-  exact IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)
+  exact AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := K) (f := c)
 
 /-- In a model of a curve the structure morphism sends the generic point to a point of the
 generic fibre of `Spec R`, and the residue field extension there has transcendence degree one. -/
 private theorem residueFieldTranscendenceDegree_genericPoint_eq_one (c : C ⟶ Spec (.of K))
-    [IsCurve K c] (p : X ⟶ Spec (.of R)) [IsIntegral X] [LocallyOfFiniteType p]
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
+    [AlgebraicGeometry.IsCurve K c] (p : X ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral X] [LocallyOfFiniteType p]
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))) :
     p (genericPoint X) ∈ Set.range (Spec.map (CommRingCat.ofHom (algebraMap R K))) ∧
-      residueFieldTranscendenceDegree p (genericPoint X) = 1 := by
+      AlgebraicGeometry.residueFieldTranscendenceDegree p (genericPoint X) = 1 := by
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
   let j := pullback.fst p i₀
   have : IsOpenImmersion i₀ := genericFiberSpec_isOpenImmersion
@@ -205,26 +205,26 @@ private theorem residueFieldTranscendenceDegree_genericPoint_eq_one (c : C ⟶ S
     rw [Scheme.Pullback.range_fst] at hη
     exact hη
   refine ⟨hs, ?_⟩
-  have h := toENat_trdeg_eq_topologicalKrullDim_fiber p (genericPoint X)
-    p.isGenericPoint_asFiber_genericPoint
+  have h := AlgebraicGeometry.toENat_trdeg_eq_topologicalKrullDim_fiber p (genericPoint X)
+    (AlgebraicGeometry.Scheme.Hom.isGenericPoint_asFiber_genericPoint p)
   rw [topologicalKrullDim_fiber_eq_one c p e _ hs] at h
   exact_mod_cast h
 
-variable (c : C ⟶ Spec (.of K)) [IsCurve K c] (p : X ⟶ Spec (.of R))
-  (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+variable (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] (p : X ⟶ Spec (.of R))
+  (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
 
 /-- **The total space of a model of a curve has dimension at most two.** By Tag 0BAG its
 dimension is at most the dimension one of `Spec R` plus the transcendence degree of the residue
 field extension at its generic point, which is the dimension one of the generic fibre. -/
 theorem topologicalKrullDim_le_two_of_isModel (hX : IsModel c p e) :
     topologicalKrullDim X ≤ 2 := by
-  have : IsIntegral X := isIntegral_of_isModel c p e hX
+  have : AlgebraicGeometry.IsIntegral X := isIntegral_of_isModel c p e hX
   have : LocallyOfFiniteType p := hX.2.1
   have hR : topologicalKrullDim (Spec (.of R)) = 1 := by
     change topologicalKrullDim (PrimeSpectrum R) = 1
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim,
       IsDiscreteValuationRing.ringKrullDim_eq_one]
-  have hsup : (⨆ ξ : genericPoints X, residueFieldTranscendenceDegree p ξ.val) ≤ 1 := by
+  have hsup : (⨆ ξ : genericPoints X, AlgebraicGeometry.residueFieldTranscendenceDegree p ξ.val) ≤ 1 := by
     refine iSup_le fun ξ => ?_
     obtain ⟨ξ, hξ⟩ := ξ
     rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hξ
@@ -232,8 +232,8 @@ theorem topologicalKrullDim_le_two_of_isModel (hX : IsModel c p e) :
     exact (residueFieldTranscendenceDegree_genericPoint_eq_one c p e).2.le
   calc topologicalKrullDim X
       ≤ topologicalKrullDim (Spec (.of R)) +
-        ((⨆ ξ : genericPoints X, residueFieldTranscendenceDegree p ξ.val : ℕ∞) : WithBot ℕ∞) :=
-        topologicalKrullDim_le_add_iSup_residueFieldTrdeg p
+        ((⨆ ξ : genericPoints X, AlgebraicGeometry.residueFieldTranscendenceDegree p ξ.val : ℕ∞) : WithBot ℕ∞) :=
+        AlgebraicGeometry.topologicalKrullDim_le_add_iSup_residueFieldTrdeg p
     _ ≤ 1 + ((1 : ℕ∞) : WithBot ℕ∞) := by
         rw [hR]
         gcongr
@@ -242,7 +242,7 @@ theorem topologicalKrullDim_le_two_of_isModel (hX : IsModel c p e) :
 /-- **The local rings of the total space of a model of a curve have dimension at most two.** -/
 theorem ringKrullDim_stalk_le_two_of_isModel (hX : IsModel c p e) (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ 2 :=
-  (ringKrullDim_stalk_le_topologicalKrullDim x).trans
+  (AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x).trans
     (topologicalKrullDim_le_two_of_isModel c p e hX)
 
 /-- **A model of a curve with nonempty special fibre is two-dimensional.** At a closed point `x`
@@ -255,8 +255,8 @@ theorem topologicalKrullDim_eq_two_of_isModel (hX : IsModel c p e)
     topologicalKrullDim X = 2 := by
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
   have : IsOpenImmersion i₀ := genericFiberSpec_isOpenImmersion
-  have : IsIntegral X := isIntegral_of_isModel c p e hX
-  have : IsNoetherian X := isNoetherian_of_isModel c p e hX
+  have : AlgebraicGeometry.IsIntegral X := isIntegral_of_isModel c p e hX
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isModel c p e hX
   have : LocallyOfFiniteType p := hX.2.1
   have : Flat p := hX.1
   have : IsDominant p := by
@@ -264,21 +264,21 @@ theorem topologicalKrullDim_eq_two_of_isModel (hX : IsModel c p e)
     intro s _
     obtain ⟨z, -, hz⟩ := Flat.generalizingMap p (genericPoint_specializes (p (genericPoint X)))
     exact (genericPoint_specializes s).mem_closed isClosed_closure (subset_closure ⟨z, hz⟩)
-  have hUC : Scheme.IsUniversallyCatenary (Spec (.of R)) :=
-    Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_dimOneDomain R
+  have hUC : AlgebraicGeometry.Scheme.IsUniversallyCatenary (Spec (.of R)) :=
+    AlgebraicGeometry.Scheme.isUniversallyCatenary_of_locallyOfFiniteType_over_dimOneDomain R
       (IsDiscreteValuationRing.ringKrullDim_eq_one R) (𝟙 _)
   -- A closed point of the total space in the special fibre.
   obtain ⟨x, hx, hxc⟩ := IsClosed.exists_closed_singleton
     ((IsOpenImmersion.isOpen_range i₀).isClosed_compl.preimage p.continuous) hk
   -- The dimension formula at `x` and at the generic point.
-  have hfx := ringKrullDim_stalk_add_trdeg_residueField_eq p hUC x
-  have hfη := ringKrullDim_stalk_add_trdeg_residueField_eq p hUC (genericPoint X)
+  have hfx := AlgebraicGeometry.ringKrullDim_stalk_add_trdeg_residueField_eq p hUC x
+  have hfη := AlgebraicGeometry.ringKrullDim_stalk_add_trdeg_residueField_eq p hUC (genericPoint X)
   obtain ⟨hsη, htη⟩ := residueFieldTranscendenceDegree_genericPoint_eq_one c p e
   -- The residue field at `x` is algebraic over that of `p x`.
   have htx : (Cardinal.toNat (@Algebra.trdeg ((Spec (.of R)).residueField (p x))
       (X.residueField x) _ _ (p.residueFieldMap x).hom.toAlgebra)) = 0 := by
     let := (p.residueFieldMap x).hom.toAlgebra
-    have := finite_residueField_of_isClosed p hxc
+    have := AlgebraicGeometry.finite_residueField_of_isClosed p hxc
     rw [trdeg_eq_zero, map_zero]
   have htη' : (Cardinal.toNat (@Algebra.trdeg ((Spec (.of R)).residueField (p (genericPoint X)))
       (X.residueField (genericPoint X)) _ _
@@ -332,7 +332,7 @@ theorem topologicalKrullDim_eq_two_of_isModel (hX : IsModel c p e)
   calc (2 : WithBot ℕ∞) = ringKrullDim (X.presheaf.stalk x) := by
         rw [hfx]
         rfl
-    _ ≤ topologicalKrullDim X := ringKrullDim_stalk_le_topologicalKrullDim x
+    _ ≤ topologicalKrullDim X := AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x
 
 end TotalSpace
 
@@ -343,28 +343,28 @@ of Lipman's theorem holds: the normalization is finite and has normal completed 
 Tag 0C2T, and it has finitely many singular points because it is a normal Noetherian scheme of
 dimension at most two whose regular locus is open, `R` being J-2 (Tag 07PJ). -/
 theorem exists_isResolution_of_isModel_of_topologicalKrullDim_eq_two {C X : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [Smooth c] [IsCurve K c] (p : X ⟶ Spec (.of R)) [IsIntegral X]
-    [IsNoetherian X] (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (c : C ⟶ Spec (.of K)) [Smooth c] [AlgebraicGeometry.IsCurve K c] (p : X ⟶ Spec (.of R)) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsNoetherian X] (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsModel c p e) (hdim : topologicalKrullDim X = 2) :
-    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), IsResolution f := by
-  have hgn := isGeometricallyNormal_of_smooth c
-  let hfin := finite_irreducibleComponents_of_isCompact X
-  have hν : IsFinite (Scheme.normalization X hfin) :=
+    ∃ (Y : Scheme.{u}) (f : Y ⟶ X), AlgebraicGeometry.IsResolution f := by
+  have hgn := AlgebraicGeometry.isGeometricallyNormal_of_smooth c
+  let hfin := AlgebraicGeometry.finite_irreducibleComponents_of_isCompact X
+  have hν : IsFinite (AlgebraicGeometry.Scheme.normalization X hfin) :=
     isFinite_normalization_of_isModel c hgn p e hX hfin
-  refine ((tfae_exists_isAlteration_isRegular X hdim).out 4 2).mp ?_
+  refine ((AlgebraicGeometry.tfae_exists_isAlteration_isRegular X hdim).out 4 2).mp ?_
   refine ⟨hfin, hν, ?_, fun y _ => isNormalRing_adicCompletion_stalk_normalization_of_isModel
     c hgn p e hX hfin y⟩
-  let ν := Scheme.normalization X hfin
+  let ν := AlgebraicGeometry.Scheme.normalization X hfin
   have : LocallyOfFiniteType p := hX.2.1
-  have : IsNoetherian (X.normalizationScheme hfin) :=
+  have : AlgebraicGeometry.IsNoetherian ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) :=
     isNoetherian_of_locallyOfFiniteType_of_quasiCompact ν
-  have : IsNormal (X.normalizationScheme hfin) := Scheme.isNormal_normalizationScheme X hfin
-  have hdimν : topologicalKrullDim (X.normalizationScheme hfin) ≤ 2 :=
-    hdim ▸ topologicalKrullDim_le_of_isIntegralHom ν
-  have hJ2 : Scheme.IsJ2 (X.normalizationScheme hfin) :=
-    Scheme.isJ2_of_locallyOfFiniteType_over_localRing_of_dim_one R
+  have : AlgebraicGeometry.IsNormal ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) := AlgebraicGeometry.Scheme.isNormal_normalizationScheme X hfin
+  have hdimν : topologicalKrullDim ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) ≤ 2 :=
+    hdim ▸ AlgebraicGeometry.topologicalKrullDim_le_of_isIntegralHom ν
+  have hJ2 : AlgebraicGeometry.Scheme.IsJ2 ((AlgebraicGeometry.Scheme.normalizationScheme X hfin)) :=
+    AlgebraicGeometry.Scheme.isJ2_of_locallyOfFiniteType_over_localRing_of_dim_one R
       (IsDiscreteValuationRing.ringKrullDim_eq_one R) (ν ≫ p)
-  exact finite_singularLocus_of_isJ2 _ hdimν hJ2
+  exact AlgebraicGeometry.finite_singularLocus_of_isJ2 _ hdimν hJ2
 
 /-- **Stacks Project, Tag 0C2U (existence of a resolution).** Let `X` be a model over a discrete
 valuation ring `R` of a smooth curve `C` over the fraction field `K`. Then `X` is integral and
@@ -375,12 +375,12 @@ the identity is a resolution. Otherwise `X` is two-dimensional and Lipman's theo
 `exists_isResolution_of_isModel_of_topologicalKrullDim_eq_two`. -/
 @[stacks 0C2U "existence of a resolution"]
 theorem exists_isResolution_of_isModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K)) [Smooth c]
-    [IsCurve K c] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    [AlgebraicGeometry.IsCurve K c] (p : X ⟶ Spec (.of R))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
     (hX : IsModel c p e) :
-    ∃ (_ : IsIntegral X) (_ : IsNoetherian X) (Y : Scheme.{u}) (f : Y ⟶ X), IsResolution f := by
-  have hI : IsIntegral X := isIntegral_of_isModel c p e hX
-  have hN : IsNoetherian X := isNoetherian_of_isModel c p e hX
+    ∃ (_ : AlgebraicGeometry.IsIntegral X) (_ : AlgebraicGeometry.IsNoetherian X) (Y : Scheme.{u}) (f : Y ⟶ X), AlgebraicGeometry.IsResolution f := by
+  have hI : AlgebraicGeometry.IsIntegral X := isIntegral_of_isModel c p e hX
+  have hN : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_isModel c p e hX
   refine ⟨hI, hN, ?_⟩
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
   by_cases hk : ∃ x : X, p x ∉ Set.range i₀
@@ -395,9 +395,9 @@ theorem exists_isResolution_of_isModel {C X : Scheme.{u}} (c : C ⟶ Spec (.of K
       rw [Scheme.Pullback.range_fst]
       exact hk x
     have : IsIso j := isIso_of_isOpenImmersion_of_opensRange_eq_top j hrange
-    have hreg : IsRegular X :=
-      IsRegular.of_iso ((asIso j).symm ≪≫ e.symm) (isRegular_of_smooth_over_field c)
-    have hbir : IsBirational (𝟙 X) := by
+    have hreg : AlgebraicGeometry.IsRegular X :=
+      AlgebraicGeometry.IsRegular.of_iso ((asIso j).symm ≪≫ e.symm) (AlgebraicGeometry.isRegular_of_smooth_over_field c)
+    have hbir : AlgebraicGeometry.IsBirational (𝟙 X) := by
       refine ⟨?_, fun x _ => ?_⟩
       · simpa using Set.bijOn_id (genericPoints X)
       · simp only [Scheme.Hom.stalkMap]
@@ -412,25 +412,25 @@ This is the part of the proof of [Stacks, Tag 0C2W] preceding the contraction of
 curves: the scheme-theoretic image `X₀` of `C` in `ℙⁿ_R` is a model of `C` by Tag 0C2S, proper
 over `R` as it is closed in `ℙⁿ_R`; a resolution of singularities of `X₀` exists and is again a
 model of `C` by Tag 0C2U, and it is proper over `R` as a composition of proper morphisms. -/
-theorem exists_isModel_isProper_isRegular {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c]
+theorem exists_isModel_isProper_isRegular {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c]
     [Smooth c] (hproj : Stacks.HProjective.IsHProjective c) :
     ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsModel c p e ∧ IsProper p ∧ IsRegular X ∧ IsIntegral X := by
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsModel c p e ∧ IsProper p ∧ AlgebraicGeometry.IsRegular X ∧ AlgebraicGeometry.IsIntegral X := by
   obtain ⟨n, ι, hι, hιc⟩ := hproj
   let i₀ := Spec.map (CommRingCat.ofHom (algebraMap R K))
-  let pR := projectiveSpaceOver n (Spec (.of R)) ↘ Spec (.of R)
-  let vK := projectiveSpaceOver n (Spec (.of K)) ↘ Spec (.of K)
-  let eP := (projectiveSpaceOverBaseChangeIso n i₀).symm
+  let pR := AlgebraicGeometry.projectiveSpaceOver n (Spec (.of R)) ↘ Spec (.of R)
+  let vK := AlgebraicGeometry.projectiveSpaceOver n (Spec (.of K)) ↘ Spec (.of K)
+  let eP := (AlgebraicGeometry.projectiveSpaceOverBaseChangeIso n i₀).symm
   have hP : IsModel vK pR eP := isModel_projectiveSpaceOver n
   obtain ⟨e₀, he₀⟩ := schemeTheoreticImage_isModel c vK ι hιc pR eP hP
   let g := ι ≫ eP.hom ≫ pullback.fst pR i₀
   let p := g.imageι ≫ pR
   have : IsProper p := by
-    have := isProper_projectiveSpaceOver n (Spec (.of R))
+    have := AlgebraicGeometry.isProper_projectiveSpaceOver n (Spec (.of R))
     exact inferInstanceAs (IsProper (g.imageι ≫ pR))
   obtain ⟨_, _, Y, f, hf⟩ := exists_isResolution_of_isModel c p e₀ he₀
-  obtain ⟨eY, heY⟩ := isModel_comp_of_isResolution c p e₀ he₀ f hf
+  obtain ⟨eY, heY⟩ := AlgebraicGeometry.isModel_comp_of_isResolution c p e₀ he₀ f hf
   have : IsProper f := hf.1.2.1
   exact ⟨Y, f ≫ p, eY, heY, inferInstance, hf.2, hf.1.2.2⟩
 

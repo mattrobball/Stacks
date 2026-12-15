@@ -27,6 +27,7 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * `baseChangeStageExt_naturality`: `baseChangeStageExt` is natural in `ℱ'`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
@@ -39,16 +40,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **`𝒢^• ⊗^L Lf^*(ℱ[0][i]) ≅ (𝒢^• ⊗ f^*ℱ)[i]`** for `𝒢^•` bounded with terms flat over `Y`, as
 an isomorphism of functors of the module `ℱ`: the shift commutes with `Lf^*` and with
@@ -247,7 +249,7 @@ def baseChangeStageExt (sq : IsPullback g' f' f g)
     (hGb : ∃ b : ℤ, ∀ i, b < i →
       IsZero (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X i))
     (hq : ∀ n,
-      (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n).IsQuasicoherentOnSite)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n)))
     (hfl : ∀ n, IsFlatOver B S hS (edsEtale B S hS hsq).property (edsEtaleHom B S hS hsq ≫ f).hom
       (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n))
     (a b : ℤ) (hGab : ∀ q : ℤ, q < a ∨ b < q → IsZero (((pullbackComplexSmallEtale
@@ -274,7 +276,7 @@ def baseChangeStageExt (sq : IsPullback g' f' f g)
       ((smallEtaleDerivedModulePushforward B S hS (edsEtaleHom B S hS hsq ≫ f)).obj
         (((smallEtaleDerivedTensor B S hS _).obj (smallEtaleDerivedDual B S hS _ P)).obj
           (DerivedCategory.Q.obj ((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G)))))
-    (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (hF' : F'.IsQuasicoherentOnSite)
+    (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hN : CohomologySupportedOn B S hS X'.obj X'.property (edsComplementPoints B S hS Uo')
       (tensorPullbackComplexDerived f' ((pullbackComplexSmallEtale g').obj G)
         ((CochainComplex.singleFunctor _ 0).obj F')))
@@ -308,7 +310,7 @@ theorem baseChangeStageExt_apply (sq : IsPullback g' f' f g)
     (hGb : ∃ b : ℤ, ∀ i, b < i →
       IsZero (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X i))
     (hq : ∀ n,
-      (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n).IsQuasicoherentOnSite)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n)))
     (hfl : ∀ n, IsFlatOver B S hS (edsEtale B S hS hsq).property (edsEtaleHom B S hS hsq ≫ f).hom
       (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n))
     (a b : ℤ) (hGab : ∀ q : ℤ, q < a ∨ b < q → IsZero (((pullbackComplexSmallEtale
@@ -335,7 +337,7 @@ theorem baseChangeStageExt_apply (sq : IsPullback g' f' f g)
       ((smallEtaleDerivedModulePushforward B S hS (edsEtaleHom B S hS hsq ≫ f)).obj
         (((smallEtaleDerivedTensor B S hS _).obj (smallEtaleDerivedDual B S hS _ P)).obj
           (DerivedCategory.Q.obj ((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G)))))
-    (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (hF' : F'.IsQuasicoherentOnSite)
+    (F' : Modules.{u, u} B S hS Y'.obj Y'.property) (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
     (hN : CohomologySupportedOn B S hS X'.obj X'.property (edsComplementPoints B S hS Uo')
       (tensorPullbackComplexDerived f' ((pullbackComplexSmallEtale g').obj G)
         ((CochainComplex.singleFunctor _ 0).obj F')))
@@ -366,7 +368,7 @@ theorem baseChangeStageExt_naturality (sq : IsPullback g' f' f g)
     (hGb : ∃ b : ℤ, ∀ i, b < i →
       IsZero (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X i))
     (hq : ∀ n,
-      (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n).IsQuasicoherentOnSite)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n)))
     (hfl : ∀ n, IsFlatOver B S hS (edsEtale B S hS hsq).property (edsEtaleHom B S hS hsq ≫ f).hom
       (((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G).X n))
     (a b : ℤ) (hGab : ∀ q : ℤ, q < a ∨ b < q → IsZero (((pullbackComplexSmallEtale
@@ -393,8 +395,8 @@ theorem baseChangeStageExt_naturality (sq : IsPullback g' f' f g)
       ((smallEtaleDerivedModulePushforward B S hS (edsEtaleHom B S hS hsq ≫ f)).obj
         (((smallEtaleDerivedTensor B S hS _).obj (smallEtaleDerivedDual B S hS _ P)).obj
           (DerivedCategory.Q.obj ((pullbackComplexSmallEtale (edsEtaleHom B S hS hsq)).obj G)))))
-    {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : F'.IsQuasicoherentOnSite)
-    (hF'' : F''.IsQuasicoherentOnSite) (q : F' ⟶ F'')
+    {F' F'' : Modules.{u, u} B S hS Y'.obj Y'.property} (hF' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'))
+    (hF'' : (Stacks.SheafOfModules.IsQuasicoherentOnSite F'')) (q : F' ⟶ F'')
     (hN : CohomologySupportedOn B S hS X'.obj X'.property (edsComplementPoints B S hS Uo')
       (tensorPullbackComplexDerived f' ((pullbackComplexSmallEtale g').obj G)
         ((CochainComplex.singleFunctor _ 0).obj F')))
@@ -450,3 +452,4 @@ end Stage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

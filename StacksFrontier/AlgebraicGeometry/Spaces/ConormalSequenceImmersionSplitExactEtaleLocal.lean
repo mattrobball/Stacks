@@ -84,11 +84,12 @@ pinned by their composite with the inclusion into the structure sheaf, which is 
 * [Stacks Project, Tag 041E](https://stacks.math.columbia.edu/tag/041E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.preservesZeroMorphisms_modulePullback
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -168,8 +169,9 @@ theorem Iso.symm_trans_eqToIso_inv {C : Type*} [Category C] {X Y Z : C} (a : Y �
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] preservesZeroMorphisms_modulePullback
 
@@ -276,8 +278,8 @@ theorem modulePullbackCompIso_inv_app_comp_map_submoduleTranspose_comp (a : Z' �
 /-- **A morphism of `𝒪_X`-modules is determined by its underlying morphism of sheaves of
 sets.**  Stated at plain variables. -/
 theorem eq_of_moduleSheafFunctor_map_eq {M N : Modules.{u, u} B S hS X.obj X.property} {f g : M ⟶ N}
-    (h : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map f =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map g) :
+    (h : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map f =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map g) :
     f = g := by
   ext U x
   exact val_app_apply_of_moduleSheafFunctor_map_eq B S hS h U x
@@ -308,26 +310,26 @@ theorem kernelIdealUnitDifferential_comp_modulePushforward_map_homEquiv (a : Z' 
         ((modulePullbackCompIso B S hS a i).hom.app (sheafOfDifferentials B S hS b))))
     ((modulePushforwardCompIso B S hS a i).hom.app _)
     (universalDerivationHom B S hS b ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS (a ≫ i)).unit.app (sheafOfDifferentials B S hS b)))
     ((Category.assoc _ _ _).trans (whisker_eq _
-      (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm.trans
-        (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm.trans
+        (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (unit_comp_modulePushforward_map_homEquiv_modulePullbackCompIso_hom_app B S hS a i
             (sheafOfDifferentials B S hS b))))))
-  have hR : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+  have hR : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       (incl ≫ kernelIdealUnitDifferential B S hS (a ≫ i) b) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (kernelIdealSheaf B S hS i).ι ≫
         universalDerivationHom B S hS b ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
             ((modulePullbackAdjunction B S hS (a ≫ i)).unit.app
               (sheafOfDifferentials B S hS b)) :=
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).trans
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).trans
       ((whisker_eq _ (moduleSheafFunctor_map_kernelIdealUnitDifferential B S hS (a ≫ i) b)).trans
         ((Category.assoc _ _ _).symm.trans (eq_whisker
-          (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm.trans
-            (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map hincl)) _)))
+          (((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm.trans
+            (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map hincl)) _)))
   exact (Category.assoc _ _ _).symm.trans
     (eq_of_moduleSheafFunctor_map_eq B S hS (hT.trans hR.symm))
 
@@ -391,7 +393,7 @@ theorem modulePullbackCompIso_hom_app_comp_eqToHom_comp_map_kernelConormalFirstM
           (modulePullback B S hS r).obj (sheafOfDifferentials B S hS b)) h) ≫ t := by
   subst h
   simp only [eqToHom_refl, Category.id_comp]
-  exact Iso.hom_comp_comp_comp_eq_of_inv_comp
+  exact CategoryTheory.Iso.hom_comp_comp_comp_eq_of_inv_comp
     ((modulePullbackCompIso B S hS a i).app (kernelIdealSheaf B S hS i).toSheafOfModules) _ _ _ _ t
     (modulePullbackCompIso_inv_app_comp_map_kernelConormalFirstMap B S hS a i b incl hincl)
 
@@ -482,7 +484,7 @@ theorem squarePullbackCompIso_hom_app_comp_map_kernelConormalFirstMap (i : Z ⟶
       (modulePullback B S hS a).map (kernelConormalFirstMap B S hS i b) ≫
         (squarePullbackCompIso B S hS i' i a φ hsq).hom.app (sheafOfDifferentials B S hS b) ≫
           (modulePullback B S hS i').map (pullbackDifferentialsMap B S hS φ b) :=
-  comp_comp_eq_of_square_chain _ _ _ _
+  CategoryTheory.comp_comp_eq_of_square_chain _ _ _ _
     (squarePullbackCompIso_hom_app_eq_congrArg B S hS i i' a φ hsq _) _ _ _
     ((modulePullback B S hS i').map_comp _ _) _ _ _
     ((modulePullbackCompIso B S hS i' φ).inv.naturality
@@ -520,7 +522,7 @@ theorem conormalModuleOfImmersionKernelPullbackIso_hom_eq (i : Z ⟶ X)
               (modulePullback B S hS i).obj N.toSheafOfModules)
             (kernelIdealSheafZPow_one B S hS i)) :=
   (congrArg Iso.hom (conormalModuleOfImmersionKernelPullbackIso_eq_zPowIso B S hS i hi)).trans
-    (Iso.symm_trans_eqToIso_hom (conormalModuleOfImmersionZPowIso B S hS i hi) _)
+    (CategoryTheory.Iso.symm_trans_eqToIso_hom (conormalModuleOfImmersionZPowIso B S hS i hi) _)
 
 /-- `AlgebraicGeometry.Space.conormalModuleOfImmersionKernelPullbackIso_eq_zPowIso` on the
 inverse morphisms. -/
@@ -533,7 +535,7 @@ theorem conormalModuleOfImmersionKernelPullbackIso_inv_eq (i : Z ⟶ X)
           (kernelIdealSheafZPow_one B S hS i)).symm ≫
         (conormalModuleOfImmersionZPowIso B S hS i hi).hom :=
   (congrArg Iso.inv (conormalModuleOfImmersionKernelPullbackIso_eq_zPowIso B S hS i hi)).trans
-    (Iso.symm_trans_eqToIso_inv (conormalModuleOfImmersionZPowIso B S hS i hi) _)
+    (CategoryTheory.Iso.symm_trans_eqToIso_inv (conormalModuleOfImmersionZPowIso B S hS i hi) _)
 
 /-- **The canonical map of [Stacks Project, Tag 04CP], read at the kernel ideal sheaves.**  For a
 commutative square `i' ≫ φ = a ≫ i` of immersions, the canonical map
@@ -581,7 +583,7 @@ theorem conormalMapOfImmersions_eq_kernelIdeal (i : Z ⟶ X) (i' : Z' ⟶ X') (a
         (modulePullback B S hS i').obj N.toSheafOfModules)
       (kernelIdealSheafZPow_one B S hS i'))
   refine (conormalMapOfImmersions_eq_kernelIdealZPowSquareMap B S hS i' i a φ hi' hi hsq).trans ?_
-  refine (Functor.map_comp_comp_comp_eq_of_eqToHom (modulePullback B S hS a)
+  refine (CategoryTheory.Functor.map_comp_comp_comp_eq_of_eqToHom (modulePullback B S hS a)
     (conormalModuleOfImmersionZPowIso B S hS i hi).inv
     (eqToHom (congrArg
       (fun N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule =>
@@ -691,7 +693,7 @@ theorem nonempty_map_conormalSequenceOfImmersion_splitting_of_isPullback (i : Z 
           pullbackDifferentialsMap B S hS i' (φ ≫ b) =
       (modulePullback B S hS a).map (pullbackDifferentialsMap B S hS i b) ≫
         sheafOfDifferentialsMap B S hS a (i ≫ b) (i' ≫ φ ≫ b) (𝟙 Bb) hpath'
-    exact Iso.comp_comp_eq_of_hom_comp
+    exact CategoryTheory.Iso.comp_comp_eq_of_hom_comp
       ((modulePullbackCompIso B S hS a i).app (sheafOfDifferentials B S hS b)) _ _ _
       (squarePullbackCompIso_hom_app_eq_congrArg B S hS i i' a φ hsq _) _ _ _ _ hsecond
 
@@ -740,3 +742,4 @@ end EtaleLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

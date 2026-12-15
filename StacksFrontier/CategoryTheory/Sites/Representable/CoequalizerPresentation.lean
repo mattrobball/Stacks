@@ -80,6 +80,6 @@ theorem exists_isColimit_cofork_sigma_sheafifiedYoneda {E : Set C} (hE : IsCover
     simp only [Category.assoc, pullback.condition]
   refine ⟨index J E F00WS, index J E (pullback p₀ p₀), fun q => q.1, fun q => q.1,
     q₁ ≫ pullback.fst p₀ p₀, q₁ ≫ pullback.snd p₀ p₀, p₀, w, ⟨?_⟩⟩
-  exact @Sheaf.isColimitCoforkOfEpiOfEpi _ _ _ _ _ _ _ p₀ hp₀ _ (pullbackIsPullback p₀ p₀) q₁ hq₁
+  exact @CategoryTheory.Sheaf.isColimitCoforkOfEpiOfEpi _ _ _ _ _ _ _ p₀ hp₀ _ (pullbackIsPullback p₀ p₀) q₁ hq₁
 
 end Stacks.Sites.CoveredByRepresentables

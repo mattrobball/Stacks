@@ -35,9 +35,10 @@ factors is the final object.
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -81,10 +82,11 @@ lemma IsPullback.of_diag_prodLift_isTerminal {Y X One P : C} (hOne : IsTerminal 
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F₁ F₂ Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Let `F₁` and `F₂` be algebraic spaces over `S`, let `g : F₁ ⟶ F₂`, let `T` be a final
@@ -106,9 +108,9 @@ theorem isAlgebraicSpace_of_isPullback_isTerminal
   obtain ⟨U, f, hsurj, hetale⟩ := h₁.exists_atlas
   obtain ⟨V, s₀, k₀, hpb⟩ :=
     h₂.diagonal_representable (prod.lift (f ≫ g) (hTerm.from (yoneda.obj U) ≫ σ))
-  have hsmall := (IsPullback.of_diag_prodLift_isTerminal hTerm hpb).of_bot' hZ
+  have hsmall := (CategoryTheory.Limits.IsPullback.of_diag_prodLift_isTerminal hTerm hpb).of_bot' hZ
   exact ⟨hsheaf, MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_diag_of_mono m) h₁.diagonal_representable, V, _,
+      (CategoryTheory.Limits.isPullback_diag_of_mono m) h₁.diagonal_representable, V, _,
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _).of_isPullback
       hsmall hsurj,
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda) _).of_isPullback
@@ -141,3 +143,4 @@ theorem isAlgebraicSpace_pullback_mkId
 end AlgebraicGeometry
 
 end
+end Stacks

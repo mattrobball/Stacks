@@ -76,7 +76,7 @@ in the statements.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 namespace Stacks.Cohomology.DerivedBaseChange

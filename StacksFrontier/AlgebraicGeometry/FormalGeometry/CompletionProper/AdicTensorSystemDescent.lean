@@ -49,9 +49,10 @@ binder it is the bare equation `AlgebraicGeometry.tensorSquareProperOver_obj_obj
 * [Stacks Project, Tag 09ZT](https://stacks.math.columbia.edu/tag/09ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Algebraization (HasProperSupport)
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.RelativeSpec.AlgebraSheaf (multiplication)
@@ -60,18 +61,19 @@ open Stacks.AffineAlgebraEquivalence (algebraPullback)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Descent
 
-variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f]
-  (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+variable (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f]
+  (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
     AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
   (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
   (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
   (hBtrans : ∀ n, Nonempty
     ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-  (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+  (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
   (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
     (AlgebraSheaf.underlyingModule (B 0)))
   (P : Stacks.Algebraization.CoherentModulesProperOver f)
@@ -98,7 +100,7 @@ public abbrev adicAlgebraMulApp (n : ℕ) :
 /-- The family `AlgebraicGeometry.adicAlgebraMulApp` commutes with the transitions of the two
 completions. -/
 public theorem adicAlgebraMulApp_comm (n : ℕ) :
-    (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
           (adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e (n + 1)) ≫
         (adicThickeningCompletionTransition A I f P.obj.obj n).hom =
       (adicThickeningCompletionTransition A I f
@@ -132,7 +134,7 @@ public def homOfAdicThickeningFamily
     (m : ∀ n : ℕ, adicThickeningCompletion A I f T n ⟶
       adicThickeningCompletion A I f Q.obj.obj n)
     (hm : ∀ n : ℕ,
-      (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
           (adicThickeningCompletionTransition A I f Q.obj.obj n).hom =
         (adicThickeningCompletionTransition A I f T n).hom ≫ m n) :
     (adicThickeningCompletionFunctor A I f).obj Pt ⟶
@@ -148,11 +150,11 @@ public theorem existsUnique_hom_of_adicThickeningCompletion_of_eq
     (m : ∀ n : ℕ, adicThickeningCompletion A I f T n ⟶
       adicThickeningCompletion A I f Q.obj.obj n)
     (hm : ∀ n : ℕ,
-      (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (m (n + 1)) ≫
           (adicThickeningCompletionTransition A I f Q.obj.obj n).hom =
         (adicThickeningCompletionTransition A I f T n).hom ≫ m n) :
     ∃! μ : T ⟶ Q.obj.obj, ∀ n : ℕ,
-      (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ = m n := by
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ = m n := by
   subst hT
   exact existsUnique_hom_of_adicThickeningCompletion A I f h088F Pt Q m hm
 
@@ -201,7 +203,7 @@ public theorem adicAlgebraMulAppOfEq_comm {T : X.Modules}
     (hT : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (P.obj.obj)).obj (P.obj.obj)) = T)
     (n : ℕ) :
-    (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map
           (adicAlgebraMulAppOfEq A I f hpullback B hqc hBtrans hMcoh hM0 P e hT (n + 1)) ≫
         (adicThickeningCompletionTransition A I f P.obj.obj n).hom =
       (adicThickeningCompletionTransition A I f T n).hom ≫
@@ -246,7 +248,7 @@ public theorem existsUnique_multiplication_of_adicAlgebraModuleSystem
     ∃! μ : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj (P.obj.obj)).obj
         (P.obj.obj)) ⟶ P.obj.obj, ∀ n : ℕ,
-      (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
+      (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ =
         adicAlgebraMulApp A I f hpullback B hqc hBtrans hMcoh hM0 P e n :=
   existsUnique_hom_of_adicThickeningCompletion_of_eq A I f
     (T := (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
@@ -269,7 +271,7 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace (toTensorSheafSection)
 `AlgebraicGeometry.Scheme.presheaf`, as
 `Stacks.SheafOfModules.TensorStalkRingedSpace.presheafTensor` writes it; instance search does not
 find it through `AlgebraicGeometry.Scheme.ringCatSheaf`. -/
-local instance moduleOnSectionsAtSchemePresheaf {Y : Scheme.{u}} (E : Y.Modules)
+local instance moduleOnSectionsAtSchemePresheaf {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (U : (Y.Opens)ᵒᵖ) : Module (Y.presheaf.obj U) (E.val.obj U) :=
   inferInstanceAs (Module (Y.ringCatSheaf.obj.obj U) (E.val.obj U))
 
@@ -279,7 +281,7 @@ a morphism `μ` out of the sheafified tensor square: its composite with the unit
 `sheafTensor`.
 This is the reverse of `Stacks.RelativeSpec.AlgebraSheaf.multiplication`, which transposes a
 presheaf-level multiplication to a sheaf-level one along the same adjunction. -/
-public def mulPresheafOfHom {Y : Scheme.{u}} (E : Y.Modules)
+public def mulPresheafOfHom {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ E) :
     (PresheafOfModules.tensorObj (O := Y.toRingedSpace.presheaf) E.val E.val) ⟶ E.val :=
@@ -289,7 +291,7 @@ public def mulPresheafOfHom {Y : Scheme.{u}} (E : Y.Modules)
 
 /-- `AlgebraicGeometry.mulPresheafOfHom` on local sections is `μ` evaluated at the
 sheafification-unit image `Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection`. -/
-public theorem mulPresheafOfHom_app {Y : Scheme.{u}} (E : Y.Modules)
+public theorem mulPresheafOfHom_app {Y : AlgebraicGeometry.Scheme.{u}} (E : Y.Modules)
     (μ : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       ⟨Y.toRingedSpace.presheaf, Y.toRingedSpace.IsSheaf⟩).obj (E)).obj (E)) ⟶ E)
     (U : (Y.Opens)ᵒᵖ)
@@ -306,3 +308,4 @@ end Field
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -24,21 +24,23 @@ in the proof of [Stacks, Tag 0BGY].
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : AlgebraicSpaces B S hS}
 
 /-- Shortcut instance: instance search for products of presheaves on the big fppf site times
 out in Lean v4.35.0. -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_excisionAlgebraic
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (J : Type) : HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   functorCategoryHasLimitsOfShape
 
@@ -79,3 +81,4 @@ theorem isAlgebraicSpace_of_excisionBaseSource (f : V ⟶ W) (hf : IsEtale B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

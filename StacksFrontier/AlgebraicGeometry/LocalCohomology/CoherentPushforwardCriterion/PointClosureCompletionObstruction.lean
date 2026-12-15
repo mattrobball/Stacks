@@ -97,9 +97,9 @@ The source `A` is isomorphic to `f.opensRange` over `B`, and the direct image of
 sheaf along an isomorphism of schemes is a structure sheaf. -/
 theorem isCoherent_pushforward_unit_opensRange {A B : Scheme.{u}} (f : A ⟶ B)
     [IsOpenImmersion f]
-    (hf : ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf)).IsCoherent) :
-    ((Scheme.Modules.pushforward f.opensRange.ι).obj
-      (SheafOfModules.unit f.opensRange.toScheme.ringCatSheaf)).IsCoherent := by
+    (hf : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit A.ringCatSheaf)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f.opensRange.ι).obj
+      (SheafOfModules.unit f.opensRange.toScheme.ringCatSheaf))) := by
   have := hf
   set e := f.isoOpensRange with he
   have : IsOpenImmersion e.inv := IsOpenImmersion.of_isIso e.inv
@@ -133,26 +133,26 @@ theorem not_isCoherent_pushforward_of_isAssociatedPrime_completedStalk {U X : Sc
     {I : X.IdealSheafData}
     (hI : I = Scheme.IdealSheafData.vanishingIdeal (Closeds.closure ({j x} : Set X)))
     (z : I.subscheme) (hz : I.subschemeι z ∉ j.opensRange)
-    {p : PrimeSpectrum (I.subscheme.completedLocalRingCat z)}
-    (hp : IsAssociatedPrimeStacks (I.subscheme.completedLocalRingCat z)
-      (I.subscheme.completedLocalRingCat z) p.asIdeal)
-    (hdim : ringKrullDim (I.subscheme.completedLocalRingCat z ⧸ p.asIdeal) = 1) :
-    ¬ ((Scheme.Modules.pushforward j).obj F).IsCoherent := by
+    {p : PrimeSpectrum ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z))}
+    (hp : IsAssociatedPrimeStacks ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z))
+      ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z)) p.asIdeal)
+    (hdim : ringKrullDim ((AlgebraicGeometry.Scheme.completedLocalRingCat I.subscheme z) ⧸ p.asIdeal) = 1) :
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj F)) := by
   subst hI
   intro hF
   have : IsLocallyNoetherian U := isLocallyNoetherian_of_isOpenImmersion j
   -- The closure of `{x}` in `X` is integral and locally Noetherian.
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure _
   have : IsLocallyNoetherian (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({j x} : Set X))).subscheme :=
     Scheme.IdealSheafData.isLocallyNoetherian_subscheme _
-  have : IsIntegral (Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.IsIntegral (Scheme.IdealSheafData.vanishingIdeal
       (Closeds.closure ({x} : Set U))).subscheme :=
     Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure _
   -- Step 1, [Stacks, Tag 0BJZ]: coherence descends along the monomorphism.
-  have h1 : ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x)).IsCoherent :=
+  have h1 : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (pointClosureStructureSheaf x))) :=
     isCoherent_pushforward_pointClosure_of_mono j x φ hF
   -- The commutative square of point closures.
   obtain ⟨j', hj', comm⟩ := Scheme.IdealSheafData.exists_isOpenImmersion_pointClosure j x

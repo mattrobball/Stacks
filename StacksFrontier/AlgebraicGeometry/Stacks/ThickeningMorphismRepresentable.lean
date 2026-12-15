@@ -42,16 +42,18 @@ thickening of the scheme `T'`, hence equivalent to a scheme `T`, and the base ch
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒳' 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
   {i : 𝒳 ⟶ 𝒳'} {j : 𝒴 ⟶ 𝒴'} {hi : IsThickening i} {hj : IsThickening j}
@@ -61,9 +63,9 @@ change of `f` along a scheme-valued point `g : U ⟶ 𝒴` is a thickening of th
 along `g ≫ j`, which is a scheme; so it is a scheme by **Stacks 0BPW** clause (2). -/
 theorem isRepresentableMorphism_inner_of_outer (m : ThickeningMorphism i j hi hj)
     (h : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p 𝒴'.val.val.p
-      (CatFiberedInGroupoids.homFunctor m.outer.hom)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom)) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor m.inner.hom) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom) := by
   classical
   intro U G hG
   let g : schemeStack B S hS U ⟶ 𝒴 :=
@@ -71,14 +73,14 @@ theorem isRepresentableMorphism_inner_of_outer (m : ThickeningMorphism i j hi hj
       { toFunctor := G, w := hG })
   refine (Stacks.RepresentableMorphism.isRepresentableCFG_iff_of_comp_forget
     (AlgebraicStacks.twoFibreProductSquare B S hS g m.inner).pt.val.property _
-    TwoFibreProductOver.fst_comp_eq).2 ?_
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq).2 ?_
   obtain ⟨c, hc, -⟩ := exists_isThickening_baseChange_comp B S hS m g
   exact (isRepresentableCFG_iff_of_isThickening B S hS c hc).2
     ((Stacks.RepresentableMorphism.isRepresentableCFG_iff_of_comp_forget
       (AlgebraicStacks.twoFibreProductSquare B S hS (g ≫ j) m.outer).pt.val.property _
-      TwoFibreProductOver.fst_comp_eq).1
-      (h U (CatFiberedInGroupoids.homFunctor (g ≫ j).hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p (g ≫ j).hom)))
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq).1
+      (h U (CategoryTheory.CatFiberedInGroupoids.homFunctor (g ≫ j).hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (g ≫ j).hom)))
 
 /-- **Stacks 0CJ9, part (11), from the restricted 1-morphism to the ambient one.** For a
 scheme-valued point `g : U ⟶ 𝒴'`, the base change `U ×_{𝒴'} 𝒴` is a thickening of `U`, hence
@@ -87,9 +89,9 @@ equivalent to a scheme `X` by **Stacks 0BPW** clause (2); the base change of `f`
 `g`, which is therefore a scheme by Stacks 0BPW clause (2) once more. -/
 theorem isRepresentableMorphism_outer_of_inner (m : ThickeningMorphism i j hi hj)
     (h : Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-      (CatFiberedInGroupoids.homFunctor m.inner.hom)) :
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom)) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p 𝒴'.val.val.p
-      (CatFiberedInGroupoids.homFunctor m.outer.hom) := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom) := by
   classical
   intro U G hG
   let g : schemeStack B S hS U ⟶ 𝒴' :=
@@ -97,7 +99,7 @@ theorem isRepresentableMorphism_outer_of_inner (m : ThickeningMorphism i j hi hj
       { toFunctor := G, w := hG })
   refine (Stacks.RepresentableMorphism.isRepresentableCFG_iff_of_comp_forget
     (AlgebraicStacks.twoFibreProductSquare B S hS g m.outer).pt.val.property _
-    TwoFibreProductOver.fst_comp_eq).2 ?_
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq).2 ?_
   -- `U ×_{𝒴'} 𝒴` is a thickening of `U`, hence a scheme
   let W := AlgebraicStacks.twoFibreProductSquare B S hS g j
   have hWfst : IsThickening W.fst := isThickening_fst_of_isTwoFibreProduct B S hS hj W
@@ -108,7 +110,7 @@ theorem isRepresentableMorphism_outer_of_inner (m : ThickeningMorphism i j hi hj
   let e : schemeStack B S hS X ⟶ W.pt :=
     Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
       { toFunctor := Einv, w := hEinv.comm })
-  have : (CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence :=
+  have : (CategoryTheory.CatFiberedInGroupoids.homFunctor e.hom).IsEquivalence :=
     (CategoryTheory.Equivalence.mk E Einv ε.symm η).isEquivalence_inverse
   let θ : (e ≫ W.fst) ≫ g ≅ (e ≫ W.snd) ≫ j :=
     Bicategory.associator e W.fst g ≪≫ Bicategory.whiskerLeftIso e W.iso ≪≫
@@ -120,9 +122,9 @@ theorem isRepresentableMorphism_outer_of_inner (m : ThickeningMorphism i j hi hj
   exact (isRepresentableCFG_iff_of_isThickening B S hS c hc).1
     ((Stacks.RepresentableMorphism.isRepresentableCFG_iff_of_comp_forget
       (AlgebraicStacks.twoFibreProductSquare B S hS (e ≫ W.snd) m.inner).pt.val.property _
-      TwoFibreProductOver.fst_comp_eq).1
-      (h X (CatFiberedInGroupoids.homFunctor (e ≫ W.snd).hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p (e ≫ W.snd).hom)))
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq).1
+      (h X (CategoryTheory.CatFiberedInGroupoids.homFunctor (e ≫ W.snd).hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (e ≫ W.snd).hom)))
 
 /-- **Stacks 0CJ9, part (11).** In a morphism of thickenings `(f, f') : (𝒳 ⊂ 𝒳') → (𝒴 ⊂ 𝒴')` of
 algebraic stacks over `S`, the restricted 1-morphism `f` is representable (by schemes,
@@ -130,11 +132,12 @@ algebraic stacks over `S`, the restricted 1-morphism `f` is representable (by sc
 @[stacks 0CJ9 "part (11): representable"]
 theorem isRepresentableMorphism_inner_iff_outer (m : ThickeningMorphism i j hi hj) :
     Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳.val.val.p 𝒴.val.val.p
-        (CatFiberedInGroupoids.homFunctor m.inner.hom) ↔
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor m.inner.hom) ↔
       Stacks.RepresentableMorphism.IsRepresentableMorphism 𝒳'.val.val.p 𝒴'.val.val.p
-        (CatFiberedInGroupoids.homFunctor m.outer.hom) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor m.outer.hom) :=
   ⟨isRepresentableMorphism_outer_of_inner B S hS m, isRepresentableMorphism_inner_of_outer B S hS m⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -76,9 +76,10 @@ image of the defining square of `fiberOverField` is what produces
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
@@ -122,10 +123,11 @@ theorem isPullback_map_relocalizeRestrictCounit {X Y : (Over U)ᵒᵖ ⥤ Type v
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The fibre over a field-valued point, read over that field -/
@@ -134,10 +136,10 @@ variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 big fppf site over the field of `p`: the fibre product, formed there, of the base change of `f`
 with the tautological section of the base change of `G`. -/
 noncomputable def fiberOverField (f : F ⟶ G) (p : FieldValuedPoint B S hS G) :
-    (BigFppfOver B (Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u :=
-  pullback ((OverShriek.relocalizeRestrict p.siteObject.hom).map f)
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained)ᵒᵖ ⥤ Type u :=
+  pullback ((CategoryTheory.OverShriek.relocalizeRestrict p.siteObject.hom).map f)
     (yonedaEquiv.symm
-      (show ((OverShriek.relocalizeRestrict p.siteObject.hom).obj G).obj
+      (show ((CategoryTheory.OverShriek.relocalizeRestrict p.siteObject.hom).obj G).obj
           (op (Over.mk (𝟙 (B.obj p.contained)))) from p.value))
 
 /-- The fibre of a morphism of algebraic spaces over a field-valued point of the target is an
@@ -145,30 +147,30 @@ algebraic space over that field: it is a fibre product of base changes of algebr
 a representable presheaf. -/
 theorem fiberOverField_isAlgebraicSpace (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (p : FieldValuedPoint B S hS G) :
-    IsAlgebraicSpace B (Spec (.of p.carrier)) p.contained (fiberOverField B S hS f p) :=
-  isAlgebraicSpace_pullback B (Spec (.of p.carrier)) p.contained _ _
-    (isAlgebraicSpace_relocalizeRestrict B (Spec (.of p.carrier)) S p.contained hS
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained (fiberOverField B S hS f p) :=
+  isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained _ _
+    (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
       p.siteObject.hom F hF)
-    (isAlgebraicSpace_yoneda B (Spec (.of p.carrier)) p.contained
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
       (Over.mk (𝟙 (B.obj p.contained))))
-    (isAlgebraicSpace_relocalizeRestrict B (Spec (.of p.carrier)) S p.contained hS
+    (isAlgebraicSpace_relocalizeRestrict B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS
       p.siteObject.hom G hG)
 
 /-- **The fibre over a field-valued point, viewed again over `S`, is the fibre.** The
 lower-shriek extension of `AlgebraicGeometry.Space.fiberOverField` along the structure morphism
 of the point is the fibre product of `f` with the morphism represented by the point. -/
 noncomputable def extendFiberOverFieldIso (f : F ⟶ G) (p : FieldValuedPoint B S hS G) :
-    (OverShriek.relocalizePresheafFunctor p.siteObject.hom).obj (fiberOverField B S hS f p) ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor p.siteObject.hom).obj (fiberOverField B S hS f p) ≅
       pullback f (yonedaEquiv.symm p.value) := by
   let g : B.obj p.contained ⟶ B.obj hS := p.siteObject.hom
-  let R := OverShriek.relocalizeRestrict g
-  let L := OverShriek.relocalizePresheafFunctor g
-  let T : BigFppfOver B (Spec (.of p.carrier)) p.contained := Over.mk (𝟙 (B.obj p.contained))
+  let R := CategoryTheory.OverShriek.relocalizeRestrict g
+  let L := CategoryTheory.OverShriek.relocalizePresheafFunctor g
+  let T : BigFppfOver B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained := Over.mk (𝟙 (B.obj p.contained))
   let β : yoneda.obj T ⟶ R.obj G :=
     yonedaEquiv.symm (show (R.obj G).obj (op T) from p.value)
   let i : yoneda.obj p.siteObject ≅ L.obj (yoneda.obj T) :=
     (relocalizedYonedaRepresentableBy B (B.obj p.contained) (B.obj hS) g T).toIso
-  have hi : i.hom ≫ L.map β ≫ OverShriek.relocalizeRestrictCounit g G =
+  have hi : i.hom ≫ L.map β ≫ CategoryTheory.OverShriek.relocalizeRestrictCounit g G =
       yonedaEquiv.symm p.value := by
     ext W x
     change G.map _ (G.map _ p.value) = G.map _ p.value
@@ -176,13 +178,13 @@ noncomputable def extendFiberOverFieldIso (f : F ⟶ G) (p : FieldValuedPoint B 
       (congrArg (fun m => G.map m p.value) ?_)
     exact Quiver.Hom.unop_inj (Over.OverMorphism.ext (Category.id_comp x.left))
   have h := ((IsPullback.of_hasPullback (R.map f) β).map L).paste_horiz
-    (OverShriek.isPullback_map_relocalizeRestrictCounit g f)
+    (CategoryTheory.OverShriek.isPullback_map_relocalizeRestrictCounit g f)
   have h' : IsPullback
-      (L.map (pullback.fst (R.map f) β) ≫ OverShriek.relocalizeRestrictCounit g F)
+      (L.map (pullback.fst (R.map f) β) ≫ CategoryTheory.OverShriek.relocalizeRestrictCounit g F)
       (L.map (pullback.snd (R.map f) β) ≫ i.inv) f (yonedaEquiv.symm p.value) := by
     refine h.of_iso (Iso.refl _) (Iso.refl _) i.symm (Iso.refl _) (by simp) (by simp) (by simp) ?_
-    calc (L.map β ≫ OverShriek.relocalizeRestrictCounit g G) ≫ 𝟙 G
-        = i.inv ≫ i.hom ≫ L.map β ≫ OverShriek.relocalizeRestrictCounit g G := by simp
+    calc (L.map β ≫ CategoryTheory.OverShriek.relocalizeRestrictCounit g G) ≫ 𝟙 G
+        = i.inv ≫ i.hom ≫ L.map β ≫ CategoryTheory.OverShriek.relocalizeRestrictCounit g G := by simp
       _ = i.symm.hom ≫ yonedaEquiv.symm p.value := by rw [hi]; rfl
   exact h'.isoPullback
 
@@ -192,11 +194,11 @@ theorem geometricFiberComponentCount_eq_overField (hF : IsAlgebraicSpace B S hS 
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (p : FieldValuedPoint B S hS G) :
     geometricFiberComponentCount B S hS f p =
       Cardinal.toENat (Cardinal.mk (ConnectedComponents
-        (points B (Spec (.of p.carrier)) p.contained (fiberOverField B S hS f p)))) := by
+        (points B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained (fiberOverField B S hS f p)))) := by
   have he := Cardinal.mk_congr
-    (relocalizedPointsHomeo B (Spec (.of p.carrier)) S p.contained hS p.siteObject.hom
+    (Homeomorph.connectedComponentsCongr (relocalizedPointsHomeo B (AlgebraicGeometry.Spec (.of p.carrier)) S p.contained hS p.siteObject.hom
       (fiberOverField B S hS f p)
-      (fiberOverField_isAlgebraicSpace B S hS hF hG f p)).connectedComponentsCongr.toEquiv
+      (fiberOverField_isAlgebraicSpace B S hS hF hG f p))).toEquiv
   have hi := cardinalMk_connectedComponents_eq_of_iso B S hS
     (extendFiberOverFieldIso B S hS f p)
   exact congrArg Cardinal.toENat (he.trans hi).symm
@@ -210,12 +212,12 @@ noncomputable def fiberOverFieldBaseChangeIso (f : F ⟶ G) (p q : FieldValuedPo
     (t : B.obj q.contained ⟶ B.obj p.contained)
     (ht : t ≫ p.siteObject.hom = q.siteObject.hom)
     (hv : G.map (Over.homMk t ht).op p.value = q.value) :
-    (OverShriek.relocalizeRestrict t).obj (fiberOverField B S hS f p) ≅
+    (CategoryTheory.OverShriek.relocalizeRestrict t).obj (fiberOverField B S hS f p) ≅
       fiberOverField B S hS f q := by
   dsimp [fiberOverField]
-  let R := OverShriek.relocalizeRestrict t
-  let Rp := OverShriek.relocalizeRestrict p.siteObject.hom
-  let Rq := OverShriek.relocalizeRestrict q.siteObject.hom
+  let R := CategoryTheory.OverShriek.relocalizeRestrict t
+  let Rp := CategoryTheory.OverShriek.relocalizeRestrict p.siteObject.hom
+  let Rq := CategoryTheory.OverShriek.relocalizeRestrict q.siteObject.hom
   let α : Rp.obj F ⟶ Rp.obj G := Rp.map f
   let T := Over.mk (𝟙 (B.obj p.contained))
   let pval : (Rp.obj G).obj (Opposite.op T) := p.value
@@ -228,7 +230,7 @@ noncomputable def fiberOverFieldBaseChangeIso (f : F ⟶ G) (p q : FieldValuedPo
       NatIso.op (Over.mapComp t p.siteObject.hom) ≪≫
         eqToIso (congrArg (fun m => (Over.map m).op) ht)
   let ecomp : Rp ⋙ R ≅ Rq := by
-    dsimp [Rp, R, Rq, OverShriek.relocalizeRestrict]
+    dsimp [Rp, R, Rq, CategoryTheory.OverShriek.relocalizeRestrict]
     refine NatIso.ofComponents (fun X => ?_) ?_
     · exact (Functor.associator (Over.map t).op (Over.map p.siteObject.hom).op X).symm ≪≫
         Functor.isoWhiskerRight eop X
@@ -279,7 +281,7 @@ noncomputable def fiberOverFieldBaseChangeIso (f : F ⟶ G) (p q : FieldValuedPo
         exact hv.symm
       refine hstep.trans ?_
       simp [NatTrans.comp_app, β, eG, ecomp, Rp, R, Rq,
-        OverShriek.relocalizeRestrict, Functor.associator]
+        CategoryTheory.OverShriek.relocalizeRestrict, Functor.associator]
       rfl
     rw [hβ', Iso.hom_inv_id_assoc]
   exact e₁.trans (HasLimit.isoOfNatIso (cospanExt eF eT eG hα hβ))
@@ -296,15 +298,15 @@ theorem geometricFiberComponentCount_eq_of_dominates (hF : IsAlgebraicSpace B S 
     geometricFiberComponentCount B S hS f p.val =
       geometricFiberComponentCount B S hS f q := by
   let _ : Algebra p.val.carrier q.carrier :=
-    (Spec.homEquiv (B.inclusion.map t.left)).hom.toAlgebra
-  have hα : (Spec.homEquiv (B.inclusion.map t.left)).hom =
+    (AlgebraicGeometry.Spec.homEquiv (B.inclusion.map t.left)).hom.toAlgebra
+  have hα : (AlgebraicGeometry.Spec.homEquiv (B.inclusion.map t.left)).hom =
       algebraMap p.val.carrier q.carrier :=
     (RingHom.algebraMap_toAlgebra _).symm
   let g : B.obj q.contained ⟶ B.obj p.val.contained :=
     fieldExtensionMap B p.val.carrier q.carrier p.val.contained q.contained
   have hscheme : B.inclusion.map t.left =
-      Spec.map (CommRingCat.ofHom (algebraMap p.val.carrier q.carrier)) := by
-    apply Spec.homEquiv.injective
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap p.val.carrier q.carrier)) := by
+    apply AlgebraicGeometry.Spec.homEquiv.injective
     exact CommRingCat.hom_ext (hα.trans (by simp))
   have htMap : t.left = g := by
     apply B.inclusion.map_injective
@@ -320,10 +322,10 @@ theorem geometricFiberComponentCount_eq_of_dominates (hF : IsAlgebraicSpace B S 
     rw [show (Over.homMk t.left ht : q.siteObject ⟶ p.val.siteObject) = t from
       Over.OverMorphism.ext rfl]
     exact hv
-  have hIsoG : (OverShriek.relocalizeRestrict g).obj Xp ≅ fiberOverField B S hS f q :=
-    (eqToIso (congrArg (fun m => (OverShriek.relocalizeRestrict m).obj Xp) htMap.symm)).trans
+  have hIsoG : (CategoryTheory.OverShriek.relocalizeRestrict g).obj Xp ≅ fiberOverField B S hS f q :=
+    (eqToIso (congrArg (fun m => (CategoryTheory.OverShriek.relocalizeRestrict m).obj Xp) htMap.symm)).trans
       (fiberOverFieldBaseChangeIso B S hS f p.val q t.left ht hv')
-  have hcardIso := cardinalMk_connectedComponents_eq_of_iso B (Spec (.of q.carrier))
+  have hcardIso := cardinalMk_connectedComponents_eq_of_iso B (AlgebraicGeometry.Spec (.of q.carrier))
     q.contained hIsoG
   rw [geometricFiberComponentCount_eq_overField B S hS hF hG f p.val,
     geometricFiberComponentCount_eq_overField B S hS hF hG f q]
@@ -387,3 +389,4 @@ theorem numberGeometricConnectedComponents_baseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,11 +44,13 @@ carry the additional hypothesis `[CompactSpace X]`; they are negated at every un
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ReducedFibreCurveCounterexample
 
@@ -98,22 +100,22 @@ field the normalized base change fails to be smooth at a generic point of the fi
 above the `[L : K]`-th origin
 (`AlgebraicGeometry.ReducedFibreCurveCounterexample.exists_not_smoothAt`). -/
 theorem not_forall_exists_finiteExtension_smoothAt_genericPoints_fiber_normalization :
-    ¬ ∀ {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFiniteType f] [QuasiCompact f]
-      [IsIntegral S], IsNagataScheme S → IsRegular S → topologicalKrullDim S = 1 →
+    ¬ ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+      [AlgebraicGeometry.IsIntegral S], IsNagataScheme S → IsRegular S → topologicalKrullDim S = 1 →
       ∃ (L : Type u) (_ : Field L) (_ : Algebra S.functionField L)
         (_ : FiniteDimensional S.functionField L),
-        ∃ hW : ∀ V : (pullback f (S.genericExtensionHom L).fromNormalization : Scheme.{u}).Opens,
-          IsCompact (V : Set (pullback f (S.genericExtensionHom L).fromNormalization :
-            Scheme.{u})) → (irreducibleComponents V).Finite,
-        ∀ b : (S.genericExtensionHom L).normalization,
+        ∃ hW : ∀ V : (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization : AlgebraicGeometry.Scheme.{u}).Opens,
+          IsCompact (V : Set (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization :
+            AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents V).Finite,
+        ∀ b : ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).normalization,
         ∀ y : (Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b,
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b,
         y ∈ genericPoints ↥((Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b) →
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b) →
         InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫
-            pullback.snd f (S.genericExtensionHom L).fromNormalization)
+            pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization)
           ((Scheme.normalization _ hW ≫
-            pullback.snd f (S.genericExtensionHom L).fromNormalization).fiberι b y) := by
+            pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiberι b y) := by
   intro H
   obtain ⟨L, _, _, _, hW, hsm⟩ := H (totalMap (ULift.{u} ℚ)) (isNagataScheme_base _)
     (isRegular_base _) (topologicalKrullDim_base _)
@@ -133,26 +135,26 @@ The counterexample is that of Tag 0BRQ
 over `ℚ`: in characteristic zero every residue field extension is separable, and the conclusion of
 Tag 0BRS contains that of Tag 0BRQ. -/
 theorem not_forall_exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_normalization :
-    ¬ ∀ {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFiniteType f] [QuasiCompact f]
-      [IsIntegral S], IsNagataScheme S → IsRegular S → topologicalKrullDim S = 1 →
+    ¬ ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+      [AlgebraicGeometry.IsIntegral S], IsNagataScheme S → IsRegular S → topologicalKrullDim S = 1 →
       (∀ x : X, x ∈ genericPoints X →
         letI : Algebra (S.residueField (f.base x)) (X.residueField x) :=
           (f.residueFieldMap x).hom.toAlgebra
         Algebra.IsTranscendentalSeparable (S.residueField (f.base x)) (X.residueField x)) →
       ∃ (L : Type u) (_ : Field L) (_ : Algebra S.functionField L)
         (_ : FiniteDimensional S.functionField L) (_ : Algebra.IsSeparable S.functionField L),
-        ∃ hW : ∀ V : (pullback f (S.genericExtensionHom L).fromNormalization : Scheme.{u}).Opens,
-          IsCompact (V : Set (pullback f (S.genericExtensionHom L).fromNormalization :
-            Scheme.{u})) → (irreducibleComponents V).Finite,
-        ∀ b : (S.genericExtensionHom L).normalization,
+        ∃ hW : ∀ V : (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization : AlgebraicGeometry.Scheme.{u}).Opens,
+          IsCompact (V : Set (Limits.pullback f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization :
+            AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents V).Finite,
+        ∀ b : ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).normalization,
         ∀ y : (Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b,
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b,
         y ∈ genericPoints ↥((Scheme.normalization _ hW ≫
-          pullback.snd f (S.genericExtensionHom L).fromNormalization).fiber b) →
+          pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiber b) →
         InfinitesimalLifting.SmoothAt (Scheme.normalization _ hW ≫
-            pullback.snd f (S.genericExtensionHom L).fromNormalization)
+            pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization)
           ((Scheme.normalization _ hW ≫
-            pullback.snd f (S.genericExtensionHom L).fromNormalization).fiberι b y) := by
+            pullback.snd f ((AlgebraicGeometry.Scheme.genericExtensionHom S L)).fromNormalization).fiberι b y) := by
   intro H
   obtain ⟨L, _, _, _, _, hW, hsm⟩ := H (totalMap (ULift.{u} ℚ)) (isNagataScheme_base _)
     (isRegular_base _) (topologicalKrullDim_base _)
@@ -161,3 +163,4 @@ theorem not_forall_exists_finiteSeparableExtension_smoothAt_genericPoints_fiber_
   exact hns (hsm b y hy)
 
 end AlgebraicGeometry
+end Stacks

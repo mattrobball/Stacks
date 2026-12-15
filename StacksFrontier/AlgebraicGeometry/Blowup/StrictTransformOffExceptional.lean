@@ -190,7 +190,7 @@ theorem locallyOfFinitePresentation_strictTransformMap_of_flat_of_dense
     [LocallyOfFinitePresentation f] [Flat (strictTransformMap f ℐ)] (W : (blowUp ℐ).Opens)
     (hW : W ≤ (exceptionalIdeal ℐ).support.compl)
     (hretro : IsRetrocompact (W : Set (blowUp ℐ)))
-    (hdense : Scheme.Opens.IsSchemeTheoreticallyDense W) :
+    (hdense : AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense W) :
     LocallyOfFinitePresentation (strictTransformMap f ℐ) :=
   have _ : LocallyOfFiniteType (strictTransformMap f ℐ) :=
     locallyOfFiniteType_strictTransformMap f ℐ
@@ -216,7 +216,7 @@ theorem isRetrocompact_compl_support_exceptionalIdeal :
 exceptional divisor is an effective Cartier divisor ([Stacks, Tag 02OS] (2)) and the complement
 of such is scheme-theoretically dense ([Stacks, Tag 07ZU]). -/
 theorem isSchemeTheoreticallyDense_compl_support_exceptionalIdeal :
-    Scheme.Opens.IsSchemeTheoreticallyDense
+    AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense
       ((exceptionalIdeal ℐ).support.compl : (blowUp ℐ).Opens) :=
   Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor _
     (isEffectiveCartierDivisor_exceptionalIdeal_reesData ℐ)

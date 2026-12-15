@@ -14,7 +14,9 @@ coefficients in `𝔮`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {Q : Type*} [CommRing Q]
 
@@ -113,3 +115,4 @@ theorem exists_minimal_generators_at_prime (I : Ideal Q) (hI : I.FG) (q : Ideal 
     omega
 
 end Ideal
+end Stacks

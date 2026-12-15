@@ -68,11 +68,13 @@ universe is `max u₁ u₂ v a`, as for `CategoryTheory.Functor.derivedPresheafD
 * [Stacks Project, Tag 07A0](https://stacks.math.columbia.edu/tag/07A0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Opposite
+open _root_.CategoryTheory Category Limits Opposite
 
 namespace CategoryTheory.Functor.DirectImageFibre
+open scoped _root_.CategoryTheory.Functor
 
 universe u₁ u₂ v a
 
@@ -166,8 +168,8 @@ def ranEvaluationIsoLimStructuredArrow :
     apply limit.hom_ext
     intro f
     simp only [Functor.comp_obj, evaluation_obj_obj, Functor.comp_map, evaluation_obj_map,
-      whiskeringLeft_obj_obj, lim_obj, whiskeringLeft_obj_map, lim_map, assoc,
-      ranObjObjIsoLimit_hom_π, ranObjObjIsoLimit_hom_π_assoc, limMap_π, Functor.whiskerLeft_app]
+      Functor.whiskeringLeft_obj_obj, lim_obj, Functor.whiskeringLeft_obj_map, lim_map, assoc,
+      Functor.ranObjObjIsoLimit_hom_π, Functor.ranObjObjIsoLimit_hom_π_assoc, limMap_π, Functor.whiskerLeft_app]
     rw [← NatTrans.naturality_assoc]
     congr 1
     simpa using congr_app (F.op.ranCounit.naturality η) f.right)
@@ -266,3 +268,4 @@ end Derived
 end CategoryTheory.Functor.DirectImageFibre
 
 end
+end Stacks

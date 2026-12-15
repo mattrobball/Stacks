@@ -54,9 +54,10 @@ with.
 * [Stacks Project, Tag 0DJR](https://stacks.math.columbia.edu/tag/0DJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 open Stacks.SheafOfModules (derivedSheafHom derivedDual)
@@ -64,6 +65,7 @@ open Stacks.SheafOfModules (derivedSheafHom derivedDual)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -76,7 +78,7 @@ attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTenso
 
 section DualTensor
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- `R𝓗om_{𝒪_X}(E, M) ≅ M ⊗^L_{𝒪_X} E^∨` for a perfect `E`: the third assertion of
 [Stacks, Tag 08DQ] at the scheme `X`, with `E^∨` in the right slot of
@@ -126,10 +128,10 @@ of finitely presented `𝒪_X`-modules, flat over `S`, with support proper over 
 
 By [Stacks, Tag 08DQ], `R𝓗om(E, 𝒢^•) ≅ E^∨ ⊗^L 𝒢^•` with `E^∨` perfect, and
 `Rf_*(E^∨ ⊗^L 𝒢^•)` is perfect by [Stacks, Tag 0A1H]. -/
-theorem isPerfect_derivedPushforward_derivedSheafHom_of_finitePresentation {X S : Scheme.{u}}
+theorem isPerfect_derivedPushforward_derivedSheafHom_of_finitePresentation {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (hf : FinitePresentation f) (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPerfect (X := X.toRingedSpace) E) (G : CochainComplex X.Modules ℤ)
-    (hG : letI : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+    (hG : letI : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
       FlatProperSupportFinitelyPresented f G) :
     RingedSpace.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforward f.toLRSHom.toShHom).obj
@@ -142,3 +144,4 @@ theorem isPerfect_derivedPushforward_derivedSheafHom_of_finitePresentation {X S 
 end AlgebraicGeometry
 
 end
+end Stacks

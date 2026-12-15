@@ -53,7 +53,8 @@ condition of the given morphism by pasting on the localization square
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w uι
 
@@ -296,3 +297,4 @@ public theorem piDeformationFunctor_faithful
     simpa only [Pi.single_eq_same] using he
 
 end Deformation.Examples
+end Stacks

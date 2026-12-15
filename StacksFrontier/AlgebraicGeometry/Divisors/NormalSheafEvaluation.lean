@@ -39,7 +39,7 @@ determined by its value on sections: a functional `φ` on the ideal sheaf `ℐ_D
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory Opposite RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory MonoidalCategory Opposite _root_.Stacks.RingedSpaceModuleAdjunction
   TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)
 open scoped TensorProduct

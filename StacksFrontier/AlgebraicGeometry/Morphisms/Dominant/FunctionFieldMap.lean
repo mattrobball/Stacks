@@ -45,6 +45,7 @@ read the coordinate projection of [Stacks, Tag 0CD1] on the sections of a chart.
 * [Stacks Project, Tag 0CC1](https://stacks.math.columbia.edu/tag/0CC1)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -52,21 +53,22 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The extension of function fields induced by a dominant morphism of integral schemes: the
 stalk map at the generic point of the source, transported along the identification of its image
 with the generic point of the target. -/
 @[ega "II 6.3.9", ega "II 6.4.9" "partial"]
-noncomputable def dominantFunctionFieldMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsIntegral X] [IsIntegral S] [IsDominant f] :
+noncomputable def dominantFunctionFieldMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f] :
     S.functionField →+* X.functionField := by
   let hgen : f (genericPoint X) = genericPoint S :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
   exact (hgen ▸ f.stalkMap (genericPoint X)).hom
 
 /-- Transporting a stalk map along an equality of its base point commutes with taking germs. -/
 private theorem stalkMap_germ_transport
-    {X S : Scheme.{u}} (f : X ⟶ S) (x : X) (U : S.Opens)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) (U : S.Opens)
     {z : S} (h : f x = z) (hz : z ∈ U) (a : Γ(S, U)) :
     (h ▸ f.stalkMap x) (S.presheaf.germ U z hz a) =
       f.stalkMap x (S.presheaf.germ U (f x) (h.symm ▸ hz) a) := by
@@ -76,30 +78,30 @@ private theorem stalkMap_germ_transport
 /-- **For a dominant morphism of integral schemes, the square relating the map on sections over
 `V ≤ f ⁻¹ U` to the map on function fields commutes.** -/
 theorem appLE_germToFunctionField_commutes
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral X] [IsIntegral S] [IsDominant f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (x : X) (U : S.Opens) [Nonempty U] (hx : f x ∈ U)
     (V : X.Opens) [Nonempty V] (hy : x ∈ V)
     (hVU : V ≤ f ⁻¹ᵁ U) :
     RingHom.comp (X.germToFunctionField V).hom (f.appLE U V hVU).hom =
       RingHom.comp (dominantFunctionFieldMap f) (S.germToFunctionField U).hom := by
   have hηS : f (genericPoint X) = genericPoint S :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
   have hηV : genericPoint X ∈ V :=
     ((genericPoint_spec X).mem_open_set_iff V.is_open').mpr (by simpa using ⟨x, hy⟩)
   have hηU : genericPoint S ∈ U :=
     ((genericPoint_spec S).mem_open_set_iff U.is_open').mpr (by simpa using ⟨f x, hx⟩)
   ext a
-  dsimp [Scheme.germToFunctionField, dominantFunctionFieldMap]
-  simp only [Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.coe_comp,
+  dsimp [AlgebraicGeometry.Scheme.germToFunctionField, dominantFunctionFieldMap]
+  simp only [AlgebraicGeometry.Scheme.Hom.appLE, CommRingCat.hom_comp, RingHom.coe_comp,
     Function.comp_apply, X.presheaf.germ_res_apply]
-  rw [← Scheme.Hom.germ_stalkMap_apply (f := f) U (genericPoint X) (hηS.symm ▸ hηU)]
+  rw [← AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply (f := f) U (genericPoint X) (hηS.symm ▸ hηU)]
   exact (stalkMap_germ_transport f (genericPoint X) U hηS hηU a).symm
 
 /-- **The map on function fields, read on a section over an open containing the generic point.**
 The germ at the generic point of the pullback of a function along a dominant morphism is the
 image of its germ under `dominantFunctionFieldMap`. -/
 theorem dominantFunctionFieldMap_germToFunctionField_of_mem
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegral X] [IsIntegral S] [IsDominant f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (x : X) (U : S.Opens) [Nonempty U] (hx : f x ∈ U)
     (V : X.Opens) [Nonempty V] (hy : x ∈ V)
     (hVU : V ≤ f ⁻¹ᵁ U) (s : Γ(S, U)) :
@@ -110,3 +112,4 @@ theorem dominantFunctionFieldMap_germToFunctionField_of_mem
 end AlgebraicGeometry
 
 end
+end Stacks

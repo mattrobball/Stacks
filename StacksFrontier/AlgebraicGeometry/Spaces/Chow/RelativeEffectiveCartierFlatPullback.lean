@@ -81,13 +81,15 @@ The divisor `D` enters through the pair `(𝒪_X(D), 1_D)` of Stacks 0841, whose
 * [Stacks Project, Tag 0847](https://stacks.math.columbia.edu/tag/0847)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -235,7 +237,7 @@ theorem isEffectiveCartierDivisor_preimage_ι_preimage
       (ObjectProperty.homMk p : (⟨X, hX.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) ⟶
         ⟨Y, hY.1⟩) :=
     IsPullback.of_map_of_faithful (F := ObjectProperty.ι _)
-      (Subfunctor.isPullback_preimage p W.subspace)
+      (CategoryTheory.Subfunctor.isPullback_preimage p W.subspace)
   exact isPullbackDefined_of_isPullback_of_isFlat D.site D.base D.base_mem _ _ hsq E hE.1 hE.2
 
 section Section
@@ -397,8 +399,8 @@ theorem finsum_flatPullbackMult_mul_gysinComponentCycle_sectionGysinRule (k : �
     have key := congrFun (congrArg Subtype.val
       (cycleGroupClosedPushforward_closedSubspaceCycle_eq_of_iso D sX hX Zc.property.2
         (vanishingLocus D sX hX L s).property.2 _ hZg _ hEg rfl rfl _ _ _ _
-        (Subfunctor.preimageιIso Zc.val (vanishingLocus D sX hX L s).val)
-        (Subfunctor.preimageιIso_hom_comp_ι Zc.val (vanishingLocus D sX hX L s).val) (k + r + 1)
+        (CategoryTheory.Subfunctor.preimageιIso Zc.val (vanishingLocus D sX hX L s).val)
+        (CategoryTheory.Subfunctor.preimageιIso_hom_comp_ι Zc.val (vanishingLocus D sX hX L s).val) (k + r + 1)
         hd₁ hd₂)) T'
     refine Eq.trans ?_ key
     rw [cycleCoeffOfClosedSubspace_congr_subfunctor D _ hZg _ _ _ (congrArg Subtype.val hZ0)]
@@ -847,3 +849,4 @@ end RelativeDimensionZero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

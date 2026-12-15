@@ -35,15 +35,17 @@ coincide, as they must for `StrictlyPerfect.OXMod` to exist.
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- **Stacks 08CN.** Every complex representing a perfect object of the derived category of
 `𝒪_X`-modules is itself a perfect complex.
@@ -66,3 +68,4 @@ theorem isPerfectComplex_of_isPerfect_representation
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -110,20 +110,22 @@ coherence instances of [Stacks, Tag 08AA] are found at the spellings that lemma 
 * [Stacks Project, Tag 0B3J](https://stacks.math.columbia.edu/tag/0B3J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
 variable {S : CohenMacaulayCurveSituation.{u}}
 
 /-- On the one-dimensional `X`, the Euler characteristic of a coherent module is `h⁰ - h¹`. -/
-private theorem eulerCharacteristic_eq_sub_finrank (M : S.X.Modules) [M.IsCoherent] :
+private theorem eulerCharacteristic_eq_sub_finrank (M : S.X.Modules) [(Root.SheafOfModules.IsCoherent M)] :
     eulerCharacteristic S.k S.f M =
       (Module.finrank S.k (cohomologyOverField S.k S.f M 0) : ℤ) -
         (Module.finrank S.k (cohomologyOverField S.k S.f M 1) : ℤ) :=
@@ -181,7 +183,7 @@ coherence of `ω_X` be dispensed with too — is
 `AlgebraicGeometry.CohenMacaulayCurveSituation`
 `.finsum_alternating_finrank_unit_eq_neg_dualizingSheaf`, where the tags sit for that sheaf. -/
 public theorem eulerCharacteristic_unit_eq_neg_eulerCharacteristic_of_unitDual
-    {ω : S.X.Modules} [ω.IsCoherent] [(SheafOfModules.unit S.X.ringCatSheaf).IsCoherent]
+    {ω : S.X.Modules} [(Root.SheafOfModules.IsCoherent ω)] [(Root.SheafOfModules.IsCoherent (SheafOfModules.unit S.X.ringCatSheaf))]
     (e₁ : cohomologyOverField S.k S.f ω 1 ≃ₗ[S.k]
       (cohomologyOverField S.k S.f (SheafOfModules.unit S.X.ringCatSheaf) 0 →ₗ[S.k] S.k))
     (e₀ : cohomologyOverField S.k S.f ω 0 ≃ₗ[S.k]
@@ -218,13 +220,13 @@ This is the count `dim_k H⁰(X, 𝒬) = deg(ℒ)` of the field
 reduced to a difference of Euler characteristics; see the module documentation for what
 [Stacks, Tag 0AYV] then evaluates that difference as. -/
 public theorem finrank_cohomologyOverField_zero_eq_eulerCharacteristic_sub
-    {T : ShortComplex S.X.Modules} [T.X₁.IsCoherent] [T.X₂.IsCoherent] [T.X₃.IsCoherent]
+    {T : ShortComplex S.X.Modules} [(Root.SheafOfModules.IsCoherent T.X₁)] [(Root.SheafOfModules.IsCoherent T.X₂)] [(Root.SheafOfModules.IsCoherent T.X₃)]
     (hT : T.ShortExact) (hdim : topologicalKrullDim (SheafOfModules.supp T.X₃) ≤ 0) :
     (Module.finrank S.k (cohomologyOverField S.k S.f T.X₃ 0) : ℤ) =
       eulerCharacteristic S.k S.f T.X₂ - eulerCharacteristic S.k S.f T.X₁ := by
   have hone : Module.finrank S.k (cohomologyOverField S.k S.f T.X₃ 1) = 0 :=
     have := ModuleCat.subsingleton_of_isZero
-      (isZero_firstCohomology_of_supp_dim_le_zero ‹T.X₃.IsCoherent› hdim)
+      (isZero_firstCohomology_of_supp_dim_le_zero ‹(Root.SheafOfModules.IsCoherent T.X₃)› hdim)
     Module.finrank_zero_of_subsingleton
   have hadd := eulerCharacteristic_add_of_shortExact S.k S.f hT
   have hthree := eulerCharacteristic_eq_sub_finrank (S := S) T.X₃
@@ -236,3 +238,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

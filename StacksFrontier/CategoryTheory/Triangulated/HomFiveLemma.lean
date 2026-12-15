@@ -31,6 +31,7 @@ component of a morphism of triangles whose other two components are the comparis
   third and first vertices, for all shifts of a test object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -38,6 +39,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.Pretriangulated
+open scoped _root_.CategoryTheory.Pretriangulated
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasShift C ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
@@ -113,7 +115,7 @@ morphism of distinguished triangles and `Y` an object. Read on the exact sequenc
 `Hom(Y, T.obj₁) → Hom(Y, T.obj₂) → Hom(Y, T.obj₃) → Hom(Y, T.obj₁⟦1⟧) → Hom(Y, T.obj₂⟦1⟧)`, if
 composition with `φ.hom₁` is surjective, with `φ.hom₂` and with `φ.hom₁⟦1⟧'` is bijective and with
 `φ.hom₂⟦1⟧'` is injective, then composition with `φ.hom₃` is bijective. -/
-theorem bijective_comp_hom₃_of_triangle {T T' : Triangle C} (hT : T ∈ distTriang C)
+theorem bijective_comp_hom₃_of_triangle {T T' : Pretriangulated.Triangle C} (hT : T ∈ distTriang C)
     (hT' : T' ∈ distTriang C) (φ : T ⟶ T') (Y : C)
     (h₁ : Function.Surjective (fun a : Y ⟶ T.obj₁ => a ≫ φ.hom₁))
     (h₂ : Function.Bijective (fun a : Y ⟶ T.obj₂ => a ≫ φ.hom₂))
@@ -126,27 +128,27 @@ theorem bijective_comp_hom₃_of_triangle {T T' : Triangle C} (hT : T ∈ distTr
       dsimp only
       rw [Category.assoc, φ.comm₃, reassoc_of% hc]
       simp only [zero_comp]
-    obtain ⟨b, rfl⟩ := Triangle.coyoneda_exact₃ _ hT c hc₃
+    obtain ⟨b, rfl⟩ := Pretriangulated.Triangle.coyoneda_exact₃ _ hT c hc₃
     have hb : (b ≫ φ.hom₂) ≫ T'.mor₂ = 0 := by
       rw [Category.assoc, ← φ.comm₂, ← Category.assoc, hc]
-    obtain ⟨a', ha'⟩ := Triangle.coyoneda_exact₂ _ hT' _ hb
+    obtain ⟨a', ha'⟩ := Pretriangulated.Triangle.coyoneda_exact₂ _ hT' _ hb
     obtain ⟨a, rfl⟩ := h₁ a'
     have hab : b = a ≫ T.mor₁ := by
       apply h₂.1
       dsimp only at ha' ⊢
       rw [ha', Category.assoc, Category.assoc, φ.comm₁]
-    rw [hab, Category.assoc, comp_distTriang_mor_zero₁₂ _ hT, comp_zero]
+    rw [hab, Category.assoc, Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT, comp_zero]
   · obtain ⟨d, hd⟩ := h₄.2 (c' ≫ T'.mor₃)
     dsimp only at hd
     have hd₁ : d ≫ T.mor₁⟦(1 : ℤ)⟧' = 0 := by
       apply h₅
       dsimp only
       rw [Category.assoc, ← Functor.map_comp, φ.comm₁, Functor.map_comp, ← Category.assoc, hd,
-        Category.assoc, comp_distTriang_mor_zero₃₁ _ hT', comp_zero, zero_comp]
-    obtain ⟨c, rfl⟩ := Triangle.coyoneda_exact₁ _ hT d hd₁
+        Category.assoc, Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT', comp_zero, zero_comp]
+    obtain ⟨c, rfl⟩ := Pretriangulated.Triangle.coyoneda_exact₁ _ hT d hd₁
     have hdiff : (c' - c ≫ φ.hom₃) ≫ T'.mor₃ = 0 := by
       rw [Preadditive.sub_comp, Category.assoc, ← φ.comm₃, ← hd, Category.assoc, sub_self]
-    obtain ⟨b', hb'⟩ := Triangle.coyoneda_exact₃ _ hT' _ hdiff
+    obtain ⟨b', hb'⟩ := Pretriangulated.Triangle.coyoneda_exact₃ _ hT' _ hdiff
     obtain ⟨b, rfl⟩ := h₂.2 b'
     refine ⟨c + b ≫ T.mor₂, ?_⟩
     dsimp only at hb' ⊢
@@ -156,7 +158,7 @@ theorem bijective_comp_hom₃_of_triangle {T T' : Triangle C} (hT : T ∈ distTr
 /-- **The five lemma at the third vertex, for maps out of all shifts of an object.** If
 composition with `φ.hom₁` and with `φ.hom₂` is bijective on morphisms out of every shift of `X`,
 then so is composition with `φ.hom₃`. -/
-theorem bijective_comp_hom₃_of_forall_shift {T T' : Triangle C} (hT : T ∈ distTriang C)
+theorem bijective_comp_hom₃_of_forall_shift {T T' : Pretriangulated.Triangle C} (hT : T ∈ distTriang C)
     (hT' : T' ∈ distTriang C) (φ : T ⟶ T') (X : C)
     (h₁ : ∀ k : ℤ, Function.Bijective (fun a : X⟦k⟧ ⟶ T.obj₁ => a ≫ φ.hom₁))
     (h₂ : ∀ k : ℤ, Function.Bijective (fun a : X⟦k⟧ ⟶ T.obj₂ => a ≫ φ.hom₂)) (k : ℤ) :
@@ -168,15 +170,16 @@ theorem bijective_comp_hom₃_of_forall_shift {T T' : Triangle C} (hT : T ∈ di
 composition with `φ.hom₂` and with `φ.hom₃` is bijective on morphisms out of every shift of `X`,
 then so is composition with `φ.hom₁`. This is the third-vertex statement for the rotated
 morphism of triangles, whose third component is `φ.hom₁⟦1⟧'`. -/
-theorem bijective_comp_hom₁_of_forall_shift {T T' : Triangle C} (hT : T ∈ distTriang C)
+theorem bijective_comp_hom₁_of_forall_shift {T T' : Pretriangulated.Triangle C} (hT : T ∈ distTriang C)
     (hT' : T' ∈ distTriang C) (φ : T ⟶ T') (X : C)
     (h₂ : ∀ k : ℤ, Function.Bijective (fun a : X⟦k⟧ ⟶ T.obj₂ => a ≫ φ.hom₂))
     (h₃ : ∀ k : ℤ, Function.Bijective (fun a : X⟦k⟧ ⟶ T.obj₃ => a ≫ φ.hom₃)) (k : ℤ) :
     Function.Bijective (fun a : X⟦k⟧ ⟶ T.obj₁ => a ≫ φ.hom₁) :=
   bijective_comp_of_forall_shift_map 1
-    (bijective_comp_hom₃_of_forall_shift (rot_of_distTriang _ hT) (rot_of_distTriang _ hT')
-      ((rotate C).map φ) X h₂ h₃) k
+    (bijective_comp_hom₃_of_forall_shift (Pretriangulated.rot_of_distTriang _ hT) (Pretriangulated.rot_of_distTriang _ hT')
+      ((Pretriangulated.rotate C).map φ) X h₂ h₃) k
 
 end CategoryTheory.Pretriangulated
 
 end
+end Stacks

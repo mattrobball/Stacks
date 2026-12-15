@@ -62,11 +62,13 @@ object and morphism universes of `A`, `B` and `C`; the statements are therefore 
 * [Stacks Project, Tag 003R](https://stacks.math.columbia.edu/tag/003R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe v u
 
@@ -89,7 +91,7 @@ variable {A B C : Cat.{v, max u v}} (F : A ⟶ C) (G : B ⟶ C)
 apex is the category of triples `(a, b, φ)` with `φ : F a ≅ G b`, its legs are the two projections
 and its filler is the tautological isomorphism. -/
 @[implicit_reducible]
-def categoricalPullbackSq : TwoCommSq F G where
+def categoricalPullbackSq : Bicategory.TwoCommSq F G where
   pt := Cat.of (CategoricalPullback F.toFunctor G.toFunctor)
   fst := (CategoricalPullback.π₁ F.toFunctor G.toFunctor).toCatHom
   snd := (CategoricalPullback.π₂ F.toFunctor G.toFunctor).toCatHom
@@ -103,7 +105,7 @@ variable {F G}
 product: an object `x` of the apex goes to the triple `(fst x, snd x, φ_x)` built from the filler
 of the square. -/
 @[implicit_reducible]
-def toCategoricalPullbackFunctor (P : TwoCommSq F G) :
+def toCategoricalPullbackFunctor (P : Bicategory.TwoCommSq F G) :
     (P.pt : Type (max u v)) ⥤ CategoricalPullback F.toFunctor G.toFunctor where
   obj x :=
     { fst := P.fst.toFunctor.obj x
@@ -118,26 +120,26 @@ def toCategoricalPullbackFunctor (P : TwoCommSq F G) :
 
 /-- `CategoryTheory.Cat.toCategoricalPullbackFunctor` as a 1-morphism of `Cat`. -/
 @[implicit_reducible]
-def toCategoricalPullback (P : TwoCommSq F G) : P.pt ⟶ (categoricalPullbackSq F G).pt :=
+def toCategoricalPullback (P : Bicategory.TwoCommSq F G) : P.pt ⟶ (categoricalPullbackSq F G).pt :=
   (toCategoricalPullbackFunctor P).toCatHom
 
 /-- The comparison into the explicit 2-fibre product followed by its first projection is the first
 leg of the square. -/
 @[simp]
-lemma toCategoricalPullback_comp_fst (P : TwoCommSq F G) :
+lemma toCategoricalPullback_comp_fst (P : Bicategory.TwoCommSq F G) :
     toCategoricalPullback P ≫ (categoricalPullbackSq F G).fst = P.fst := rfl
 
 /-- The comparison into the explicit 2-fibre product followed by its second projection is the
 second leg of the square. -/
 @[simp]
-lemma toCategoricalPullback_comp_snd (P : TwoCommSq F G) :
+lemma toCategoricalPullback_comp_snd (P : Bicategory.TwoCommSq F G) :
     toCategoricalPullback P ≫ (categoricalPullbackSq F G).snd = P.snd := rfl
 
 /-- The comparison functor as a morphism of 2-commutative squares: its two comparison 2-cells are
 identities, and its compatibility square holds because the structural isomorphism of the triple
 `(fst x, snd x, φ_x)` is the component of the filler of the square at `x`. -/
-def preHomCategoricalPullback (P : TwoCommSq F G) :
-    TwoCommSq.PreHom P (categoricalPullbackSq F G) where
+def preHomCategoricalPullback (P : Bicategory.TwoCommSq F G) :
+    Bicategory.TwoCommSq.PreHom P (categoricalPullbackSq F G) where
   hom := toCategoricalPullback P
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
@@ -151,8 +153,8 @@ def preHomCategoricalPullback (P : TwoCommSq F G) :
 /-- **The compatibility square of Stacks 003O for a comparison into the explicit 2-fibre
 product**, read at an object: the filler of the explicit square at the image of `x` is pinned to
 the filler of the source square at `x` by the two comparison 2-cells. -/
-lemma preHom_compat_app {P : TwoCommSq F G}
-    (K : TwoCommSq.PreHom P (categoricalPullbackSq F G)) (x : P.pt) :
+lemma preHom_compat_app {P : Bicategory.TwoCommSq F G}
+    (K : Bicategory.TwoCommSq.PreHom P (categoricalPullbackSq F G)) (x : P.pt) :
     F.toFunctor.map ((Cat.Hom.toNatIso K.isoFst).app x).hom ≫
         ((Cat.Hom.toNatIso (categoricalPullbackSq F G).iso).app
           (K.hom.toFunctor.obj x)).hom =
@@ -163,9 +165,9 @@ lemma preHom_compat_app {P : TwoCommSq F G}
 
 /-- **Any two morphisms of 2-commutative squares into the explicit 2-fibre product agree.** The
 isomorphism identifying them is assembled componentwise from their comparison 2-cells. -/
-theorem preHom_rel {P : TwoCommSq F G}
-    (L M : TwoCommSq.PreHom P (categoricalPullbackSq F G)) :
-    TwoCommSq.PreHom.Rel L M := by
+theorem preHom_rel {P : Bicategory.TwoCommSq F G}
+    (L M : Bicategory.TwoCommSq.PreHom P (categoricalPullbackSq F G)) :
+    Bicategory.TwoCommSq.PreHom.Rel L M := by
   let e₁ := Cat.Hom.toNatIso (L.isoFst.symm ≪≫ M.isoFst)
   let e₂ := Cat.Hom.toNatIso (L.isoSnd.symm ≪≫ M.isoSnd)
   have he₁ : ∀ x : P.pt, e₁.hom.app x =
@@ -220,7 +222,7 @@ squares over the cospan (`CategoryTheory.Bicategory.IsTwoFibreProduct`). The ful
 Stacks 02X9, with the uniqueness of the 2-isomorphism of Stacks 003P (2), is
 `CategoryTheory.Cat.isFinalTwoCommSq_categoricalPullbackSq`. -/
 def isTwoFibreProduct_categoricalPullbackSq (F : A ⟶ C) (G : B ⟶ C) :
-    IsTwoFibreProduct (categoricalPullbackSq F G) :=
+    Bicategory.IsTwoFibreProduct (categoricalPullbackSq F G) :=
   IsTerminal.ofUniqueHom
     (fun P => Quotient.mk _ (preHomCategoricalPullback P))
     (fun P m => Quotient.inductionOn m fun L =>
@@ -229,13 +231,13 @@ def isTwoFibreProduct_categoricalPullbackSq (F : A ⟶ C) (G : B ⟶ C) :
 /-- **The comparison functor out of a 2-cartesian square of categories is an equivalence.** A
 quasi-inverse is the 1-morphism that terminality of the square supplies for the explicit 2-fibre
 product, and the two 2-cells are the ones identifying each composite with an identity. -/
-theorem isEquivalence_toCategoricalPullbackFunctor {P : TwoCommSq F G}
-    (hP : IsTwoFibreProduct P) : (toCategoricalPullbackFunctor P).IsEquivalence := by
+theorem isEquivalence_toCategoricalPullbackFunctor {P : Bicategory.TwoCommSq F G}
+    (hP : Bicategory.IsTwoFibreProduct P) : (toCategoricalPullbackFunctor P).IsEquivalence := by
   let a := preHomCategoricalPullback P
-  let b := twoFibreProductPreHom hP (categoricalPullbackSq F G)
-  obtain ⟨e₁, -, -⟩ := twoFibreProductPreHom_rel hP (a.comp b) (TwoCommSq.PreHom.id P)
+  let b := Bicategory.twoFibreProductPreHom hP (categoricalPullbackSq F G)
+  obtain ⟨e₁, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hP (a.comp b) (Bicategory.TwoCommSq.PreHom.id P)
   obtain ⟨e₂, -, -⟩ :=
-    preHom_rel (b.comp a) (TwoCommSq.PreHom.id (categoricalPullbackSq F G))
+    preHom_rel (b.comp a) (Bicategory.TwoCommSq.PreHom.id (categoricalPullbackSq F G))
   exact (CategoryTheory.Equivalence.mk (toCategoricalPullbackFunctor P) b.hom.toFunctor
     (Cat.Hom.toNatIso e₁).symm (Cat.Hom.toNatIso e₂)).isEquivalence_functor
 
@@ -261,8 +263,8 @@ square are isomorphic by a *unique* 2-morphism. -/
 @[stacks 02X9 "the explicit construction is a 2-fibre product in the sense of Stacks 003Q, \
 with the uniqueness of the 2-isomorphism of Stacks 003P (2)"]
 noncomputable def isFinalTwoCommSq_categoricalPullbackSq (F : A ⟶ C) (G : B ⟶ C) :
-    IsFinalTwoCommSq (categoricalPullbackSq F G) :=
-  isFinalTwoCommSq_of_legsDetect (isTwoFibreProduct_categoricalPullbackSq F G)
+    Bicategory.IsFinalTwoCommSq (categoricalPullbackSq F G) :=
+  Bicategory.isFinalTwoCommSq_of_legsDetect (isTwoFibreProduct_categoricalPullbackSq F G)
     legsDetect_categoricalPullbackSq
 
 /-- **In the 2-category of categories the two notions of 2-fibre product agree.** A terminal
@@ -270,11 +272,12 @@ object of the quotient category of 2-commutative squares over a cospan of catego
 object of the 2-category of 2-commutative diagrams (Stacks 003Q): the legs of the explicit
 2-fibre product detect 2-cells, and detection passes to every 1-truncated 2-fibre product of the
 cospan. -/
-noncomputable def isFinalTwoCommSq_of_isTwoFibreProduct {P : TwoCommSq F G}
-    (hP : IsTwoFibreProduct P) : IsFinalTwoCommSq P :=
-  isFinalTwoCommSq_of_isTwoFibreProduct_of_legsDetect hP
+noncomputable def isFinalTwoCommSq_of_isTwoFibreProduct {P : Bicategory.TwoCommSq F G}
+    (hP : Bicategory.IsTwoFibreProduct P) : Bicategory.IsFinalTwoCommSq P :=
+  Bicategory.isFinalTwoCommSq_of_isTwoFibreProduct_of_legsDetect hP
     (isTwoFibreProduct_categoricalPullbackSq F G) legsDetect_categoricalPullbackSq
 
 end CategoryTheory.Cat
 
 end
+end Stacks

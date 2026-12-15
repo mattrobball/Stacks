@@ -16,7 +16,9 @@ A linear map `f : M → N` with `f ∘ A = B ∘ f` for endomorphisms `A` of `M`
 
 @[expose] public section
 
+namespace Stacks
 namespace LinearMap
+open scoped _root_.LinearMap
 
 open Polynomial
 
@@ -47,3 +49,4 @@ end Algebra
 
 end LinearMap
 
+end Stacks

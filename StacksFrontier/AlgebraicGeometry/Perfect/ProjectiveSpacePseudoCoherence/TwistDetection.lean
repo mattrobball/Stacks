@@ -43,48 +43,50 @@ The proof runs through the derived direct image `Rπ_*` to the affine base rathe
 * [Stacks Project, Tag 08EU](https://stacks.math.columbia.edu/tag/08EU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveSpacePseudoCoherence
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-open DerivedChow (ofScheme)
+open _root_.Stacks.AlgebraicGeometry.DerivedChow (ofScheme)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver)
 
 /-- `K ⊗^𝐋 -` on a scheme. -/
-abbrev tensorObj {X : Scheme.{u}} (K : DerivedCategory X.Modules) :
+abbrev tensorObj {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory X.Modules) :
     DerivedCategory X.Modules ⥤ DerivedCategory X.Modules :=
   (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.toRingedSpace.sheaf).obj K
 
 /-- `Rf_*` on schemes. -/
-abbrev pushM {X Y : Scheme.{u}} (f : X ⟶ Y) :
+abbrev pushM {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules :=
   derivedPushforward f.toLRSHom.toShHom
 
 /-- The functor `K ⊗^𝐋 -` commutes with the shift. -/
-local instance {X : Scheme.{u}} (K : DerivedCategory X.Modules) : (tensorObj K).CommShift ℤ :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory X.Modules) : (tensorObj K).CommShift ℤ :=
   (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
     X.toRingedSpace.sheaf).commShift_right K
 
 /-- The functor `K ⊗^𝐋 -` is triangulated. -/
-local instance {X : Scheme.{u}} (K : DerivedCategory X.Modules) : (tensorObj K).IsTriangulated :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory X.Modules) : (tensorObj K).IsTriangulated :=
   (Stacks.DerivedTensor.RingedSite.canonicalDerivedTensorProduct
     X.toRingedSpace.sheaf).exact_right K
 
 /-- The derived pushforward `Rh_*` along a morphism of ringed spaces commutes with the shift. -/
-local instance commShift_dp {X' Y' : RingedSpace.{u, u}} (h : X' ⟶ Y') :
+local instance commShift_dp {X' Y' : AlgebraicGeometry.RingedSpace.{u, u}} (h : X' ⟶ Y') :
     (derivedPushforward h).CommShift ℤ :=
   Functor.IsRightDerivedFunctor.commShift (derivedPushforward h) (derivedPushforwardUnit h)
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X')) (ComplexShape.up ℤ)) ℤ
 
 /-- The derived pushforward `Rh_*` along a morphism of ringed spaces is triangulated. -/
-local instance isTriangulated_dp {X' Y' : RingedSpace.{u, u}} (h : X' ⟶ Y') :
+local instance isTriangulated_dp {X' Y' : AlgebraicGeometry.RingedSpace.{u, u}} (h : X' ⟶ Y') :
     (derivedPushforward h).IsTriangulated := by
   have _ := SheafOfModules.isGrothendieckAbelianU (structureSheafRing X')
   exact Stacks.Injectives.rightDerivedFunctor_isTriangulated
@@ -92,29 +94,29 @@ local instance isTriangulated_dp {X' Y' : RingedSpace.{u, u}} (h : X' ⟶ Y') :
     (derivedPushforwardUnit h)
 
 /-- The derived pushforward `Rf_*` along a morphism of schemes commutes with the shift. -/
-local instance {X Y : Scheme.{u}} (f : X ⟶ Y) : (pushM f).CommShift ℤ := commShift_dp _
+local instance {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : (pushM f).CommShift ℤ := commShift_dp _
 
 /-- The derived pushforward `Rf_*` along a morphism of schemes is triangulated. -/
-local instance {X Y : Scheme.{u}} (f : X ⟶ Y) : (pushM f).IsTriangulated := isTriangulated_dp _
+local instance {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : (pushM f).IsTriangulated := isTriangulated_dp _
 
 variable {A : Type u} [CommRing A]
 
 /-- Over an affine base, vanishing of `H^i RΓ_A(X, N)` gives vanishing of `H^i(Rf_*N)`. -/
-theorem isZero_homology_pushM_of_derivedGlobalSectionsOver {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) [QuasiCompact f] [QuasiSeparated f]
+theorem isZero_homology_pushM_of_derivedGlobalSectionsOver {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of A)) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (N : DerivedCategory X.Modules)
     (hN : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj N).IsQuasicoherent) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
       ((derivedGlobalSectionsOver f).obj N))) :
-    IsZero ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules i).obj
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules i).obj
       ((pushM f).obj N)) := by
-  have hM : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Spec (CommRingCat.of A)).Modules j).obj
+  have hM : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules j).obj
       ((pushM f).obj N)).IsQuasicoherent := fun j =>
     AnyModel.isQuasicoherent_homologyFunctor_derivedPushforward_of_qcqs f N hN j
   have e := (derivedGlobalSectionsQuasicoherentCompHomologyIso (CommRingCat.of A) i).app
     ⟨(pushM f).obj N, hM⟩
   have h' : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).obj
-      ((derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).obj ((pushM f).obj N))) :=
+      ((derivedGlobalSectionsOver (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A)))).obj ((pushM f).obj N))) :=
     h.of_iso ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) i).mapIso
       ((derivedGlobalSectionsOverPushforwardIso f).app N)).symm
   have := hM i
@@ -129,8 +131,8 @@ variable (n : ℕ)
 
 /-- The twist `𝒪(d)` on `ℙⁿ_A`, as an object of the derived category placed in degree zero. -/
 abbrev twistSingle (d : ℤ) :
-    DerivedCategory (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules :=
-  (DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (CommRingCat.of A)) d)
+    DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules :=
+  (DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) d)
 
 /-- The cohomology sheaves of `𝒪(d)` placed in degree zero are quasi-coherent. -/
 theorem isQuasicoherent_twistSingle (d : ℤ) (j : ℤ) :
@@ -140,18 +142,18 @@ theorem isQuasicoherent_twistSingle (d : ℤ) (j : ℤ) :
 /-- If `H^i RΓ_A(ℙⁿ_A, K ⊗^𝐋 𝒪(d)) = 0` for `i ≥ m` and `0 ≤ d ≤ n`, then
 `H^i(Rπ_*(K ⊗^𝐋 𝒪(d))) = 0` for `i ≥ m` and every `d ≥ 0`. -/
 theorem isZero_homology_pushM_tensor_twist
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules)
     (hK : ∀ i, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent) (m : ℤ)
     (h : ∀ d : ℕ, d ≤ n → ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat A) i).obj
-      ((derivedGlobalSectionsOver (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((derivedGlobalSectionsOver (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj (twistSingle n d))))) :
     ∀ d : ℕ, ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj (twistSingle n d)))) := by
-  have : IsProper (projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A)) :=
+  have : AlgebraicGeometry.IsProper (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     isProper_projectiveSpaceOver n _
   exact isZero_homology_obj_twist_of_window
-    (F := tensorObj K ⋙ pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))) m
+    (F := tensorObj K ⋙ pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) m
     fun d _ i hi => isZero_homology_pushM_of_derivedGlobalSectionsOver _ _
       (TorFormula.isQuasicoherent_homology_derivedTensor _ K _ hK
         (isQuasicoherent_twistSingle n _)) i (h d ‹_› i hi)
@@ -159,77 +161,77 @@ theorem isZero_homology_pushM_tensor_twist
 /-- If `H^i(Rπ_*(K ⊗ 𝒪(d))) = 0` for `i ≥ m` and every `d ≥ 0`, then the same holds with `𝒪(d)`
 replaced by `j_*𝒪` of a standard chart, the colimit of `𝒪 → 𝒪(1) → ⋯`. -/
 theorem isZero_homology_pushM_tensor_coconePt
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules)
     (hK : ∀ i, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent) (m : ℤ)
     (hB : ∀ d : ℕ, ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj (twistSingle n d)))))
     (j : Fin (n + 1)) :
     ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj
-          (coconeP n (Spec (CommRingCat.of A)) j).pt)))) := by
-  have : IsProper (projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A)) :=
+          (coconeP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).pt)))) := by
+  have : AlgebraicGeometry.IsProper (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     isProper_projectiveSpaceOver n _
-  let M' : ULift.{u} ℕ → (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules :=
-    fun k => (seqP n (Spec (CommRingCat.of A)) j).obj k.down
+  let M' : ULift.{u} ℕ → (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules :=
+    fun k => (seqP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).obj k.down
   let eM : ∀ k : ULift.{u} ℕ, (tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj (M' k)) ≅
       (tensorObj K).obj (twistSingle n (k.down : ℤ)) := fun k =>
     (tensorObj K).mapIso ((DerivedCategory.singleFunctor _ 0).mapIso
-      (seqPObjIso n (Spec (CommRingCat.of A)) j k.down))
+      (seqPObjIso n (AlgebraicGeometry.Spec (CommRingCat.of A)) j k.down))
   have hM' : ∀ k, ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj (M' k))))) :=
     fun k i hi => (hB k.down i hi).of_iso ((DerivedCategory.homologyFunctor _ i).mapIso
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).mapIso (eM k)))
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).mapIso (eM k)))
   have hqc : ∀ k (i : ℤ), ((DerivedCategory.homologyFunctor
-      (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules i).obj
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules i).obj
       ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj (M' k)))).IsQuasicoherent :=
     fun k i => (SheafOfModules.isQuasicoherent
-      (projectiveSpaceOver n (Spec (CommRingCat.of A))).ringCatSheaf).prop_of_iso
-      ((DerivedCategory.homologyFunctor (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).ringCatSheaf).prop_of_iso
+      ((DerivedCategory.homologyFunctor (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules
         i).mapIso (eM k).symm)
       (TorFormula.isQuasicoherent_homology_derivedTensor
-        (projectiveSpaceOver n (Spec (CommRingCat.of A))) K _ hK
+        (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))) K _ hK
         (isQuasicoherent_twistSingle n _) i)
   have h1 : PreservesColimitsOfShape (Discrete (ULift.{u} ℕ))
-      (DerivedCategory.singleFunctor (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules 0) :=
+      (DerivedCategory.singleFunctor (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules 0) :=
     Stacks.Duality.DerivedPushforward.preservesColimitsOfShape_discrete_singleFunctor 0 _
   have h2 : PreservesColimitsOfShape (Discrete (ULift.{u} ℕ)) (tensorObj K) :=
     Stacks.Cohomology.ProjectionFormulaQCohCoproducts.preservesColimitsOfShape_derivedTensor_obj
-      (projectiveSpaceOver n (Spec (CommRingCat.of A))).toRingedSpace _ K
-  have h3 : IsIso (sigmaComparison (pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A)))
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).toRingedSpace _ K
+  have h3 : IsIso (sigmaComparison (pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)))
       (fun k => (tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj (M' k)))) :=
     Stacks.Duality.DerivedPushforward.isIso_sigmaComparison_of_isQuasicoherent
-      (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A)) _ hqc
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)) _ hqc
   have h3' := PreservesCoproduct.of_iso_comparison
-      (pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A)))
+      (pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A)))
       (fun k => (tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj (M' k)))
-  let e0 : ∐ (seqP n (Spec (CommRingCat.of A)) j).obj ≅ ∐ M' :=
-    Sigma.whiskerEquiv (f := (seqP n (Spec (CommRingCat.of A)) j).obj) (g := M')
+  let e0 : ∐ (seqP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).obj ≅ ∐ M' :=
+    Sigma.whiskerEquiv (f := (seqP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).obj) (g := M')
       Equiv.ulift.symm fun _ => Iso.refl _
-  let e : (pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+  let e : (pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
       ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj
-      (∐ (seqP n (Spec (CommRingCat.of A)) j).obj))) ≅
-      ∐ fun k => (pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      (∐ (seqP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).obj))) ≅
+      ∐ fun k => (pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj (M' k))) :=
-    (pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).mapIso
+    (pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).mapIso
       ((tensorObj K).mapIso ((DerivedCategory.singleFunctor _ 0).mapIso e0 ≪≫
         PreservesCoproduct.iso
           (DerivedCategory.singleFunctor
-            (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules 0)
+            (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules 0)
           M') ≪≫
       PreservesCoproduct.iso (tensorObj K) _) ≪≫
-        PreservesCoproduct.iso (pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))) _
+        PreservesCoproduct.iso (pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))) _
   have hX : ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj
-        (∐ (seqP n (Spec (CommRingCat.of A)) j).obj))))) := fun i hi =>
+        (∐ (seqP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).obj))))) := fun i hi =>
     (Stacks.Duality.isZero_homologyFunctor_sigmaObj _ _ i fun k => hM' k i hi).of_iso
       ((DerivedCategory.homologyFunctor _ i).mapIso e)
-  have hT := (shortExact_telescopeP n (Spec (CommRingCat.of A)) j).singleTriangle_distinguished
+  have hT := (shortExact_telescopeP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).singleTriangle_distinguished
   have hd := (tensorObj K ⋙
-    pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).map_distinguished _ hT
+    pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).map_distinguished _ hT
   intro i hi
   exact (DerivedCategory.HomologySequence.exact₃ _ hd i (i + 1) rfl).isZero_of_both_zeros
     ((hX i hi).eq_of_src _ _) ((hX (i + 1) (by omega)).eq_of_tgt _ _)
@@ -237,44 +239,44 @@ theorem isZero_homology_pushM_tensor_coconePt
 /-- The composite of a standard chart `U ⟶ ℙⁿ_A` with the structure morphism to `Spec A` is
 affine. -/
 instance isAffineHom_chartP_ι (j : Fin (n + 1)) :
-    IsAffineHom ((chartP n (Spec (CommRingCat.of A)) j).ι ≫
-      (projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))) :=
+    AlgebraicGeometry.IsAffineHom ((chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι ≫
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))) :=
   Stacks.ChartDictionary.isAffineHom_standardChart_over n _ j
 
 /-- The inclusion of a standard chart `U ⟶ ℙⁿ_A` is affine. -/
 instance isAffineHom_chartP_ι' (j : Fin (n + 1)) :
-    IsAffineHom (chartP n (Spec (CommRingCat.of A)) j).ι :=
-  have : IsProper (projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A)) :=
+    AlgebraicGeometry.IsAffineHom (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι :=
+  have : AlgebraicGeometry.IsProper (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     isProper_projectiveSpaceOver n _
-  IsAffineHom.of_comp (f := (chartP n (Spec (CommRingCat.of A)) j).ι)
-    (g := projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))
+  AlgebraicGeometry.IsAffineHom.of_comp (f := (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι)
+    (g := projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))
 
 /-- Vanishing for `j_*𝒪` of a chart is vanishing of the cohomology of the restriction of
 `K` to the chart: `K ⊗ j_*𝒪 ≅ Rj_*(j^*K)` and `Rπ_* ∘ Rj_* = R(π ∘ j)_*` with `π ∘ j` affine. -/
 theorem isZero_homology_derivedPullback_chart
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules)
     (hK : ∀ i, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent) (j : Fin (n + 1))
     (i : ℤ) (h : IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         ((tensorObj K).obj ((DerivedCategory.singleFunctor _ 0).obj
-          (coconeP n (Spec (CommRingCat.of A)) j).pt))))) :
+          (coconeP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).pt))))) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((derivedPullback (ofScheme (chartP n (Spec (CommRingCat.of A)) j).ι)).obj K)) := by
+      ((derivedPullback (ofScheme (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι)).obj K)) := by
   have hcoh : ∀ i', ((DerivedCategory.homologyFunctor _ i').obj
-      ((derivedPullback (ofScheme (chartP n (Spec (CommRingCat.of A)) j).ι)).obj
+      ((derivedPullback (ofScheme (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι)).obj
         K)).IsQuasicoherent :=
     fun i' => Stacks.Duality.isQuasicoherent_homology_derivedPullback_anyModel _ K hK i'
   refine
     (Stacks.AlgebraicGeometry.AffinePushforwardTExactness.isZero_homology_derivedPushforward_iff
-      ((chartP n (Spec (CommRingCat.of A)) j).ι ≫
-        (projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A))) _ hcoh i).1 ?_
-  let U := chartP n (Spec (CommRingCat.of A)) j
+      ((chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι ≫
+        (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A))) _ hcoh i).1 ?_
+  let U := chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j
   have : (SheafOfModules.unit U.toScheme.ringCatSheaf).IsQuasicoherent := inferInstance
   let e1 : (DerivedCategory.singleFunctor
-      (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules 0).obj
-      (coconeP n (Spec (CommRingCat.of A)) j).pt ≅
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules 0).obj
+      (coconeP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).pt ≅
       (derivedPushforward (ofScheme U.ι)).obj (DerivedChow.structureSheafSingle U.toScheme) :=
-    (DerivedCategory.singleFunctor _ 0).mapIso (coconePPtIso n (Spec (CommRingCat.of A)) j) ≪≫
+    (DerivedCategory.singleFunctor _ 0).mapIso (coconePPtIso n (AlgebraicGeometry.Spec (CommRingCat.of A)) j) ≪≫
       (derivedPushforwardSingleIsoOfIsAffineHom U.ι
         (SheafOfModules.unit U.toScheme.ringCatSheaf)).symm
   let e2 : (tensorObj K).obj ((derivedPushforward (ofScheme U.ι)).obj
@@ -282,29 +284,29 @@ theorem isZero_homology_derivedPullback_chart
       (derivedPushforward (ofScheme U.ι)).obj ((derivedPullback (ofScheme U.ι)).obj K) :=
     derivedProjectionFormulaUnitRightIso U.ι K hK
   let e3 := (derivedPushforwardCompIso (ofScheme U.ι)
-      (ofScheme (projectiveSpaceOver n (Spec (CommRingCat.of A)) ↘ Spec (CommRingCat.of A)))).app
+      (ofScheme (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A)) ↘ AlgebraicGeometry.Spec (CommRingCat.of A)))).app
     ((derivedPullback (ofScheme U.ι)).obj K)
   exact h.of_iso ((DerivedCategory.homologyFunctor _ i).mapIso
-    ((pushM (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).mapIso
+    ((pushM (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).mapIso
       ((tensorObj K).mapIso e1 ≪≫ e2) ≪≫ e3)).symm
 
 /-- A cohomology sheaf of `K` whose restriction to every standard chart vanishes is zero. -/
 theorem isZero_homology_of_derivedPullback_chart
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (CommRingCat.of A))).Modules) (i : ℤ)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (CommRingCat.of A))).Modules) (i : ℤ)
     (h : ∀ j : Fin (n + 1), IsZero ((DerivedCategory.homologyFunctor _ i).obj
-      ((derivedPullback (ofScheme (chartP n (Spec (CommRingCat.of A)) j).ι)).obj K))) :
+      ((derivedPullback (ofScheme (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι)).obj K))) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj K) := by
-  have hcov : TopologicalSpace.IsOpenCover (chartP n (Spec (CommRingCat.of A))) :=
+  have hcov : TopologicalSpace.IsOpenCover (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A))) :=
     TopologicalSpace.IsOpenCover.mk (projectiveSpaceOver.iSup_standardChart n _)
   have hiso : IsIso (0 : (DerivedCategory.homologyFunctor _ i).obj K ⟶
       (DerivedCategory.homologyFunctor _ i).obj K) := by
     refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict _ _ hcov fun j => ?_
-    let ι := (chartP n (Spec (CommRingCat.of A)) j).ι
-    have hz : IsZero ((Scheme.Modules.restrictFunctor ι).obj
+    let ι := (chartP n (AlgebraicGeometry.Spec (CommRingCat.of A)) j).ι
+    have hz : IsZero ((AlgebraicGeometry.Scheme.Modules.restrictFunctor ι).obj
         ((DerivedCategory.homologyFunctor _ i).obj K)) :=
-      (h j).of_iso (((Scheme.Modules.restrictFunctorIsoPullback ι).app _) ≪≫
+      (h j).of_iso (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback ι).app _) ≪≫
         ((StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-          (Scheme.Modules.pullback ι) i).app K).symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullback ι) i).app K).symm ≪≫
         (DerivedCategory.homologyFunctor _ i).mapIso
           ((Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackOpenImmersionIso
             (ofScheme ι)).app K).symm)
@@ -324,12 +326,12 @@ and cohomology commute with the direct sums, so `H^i(Rπ_*(K ⊗^𝐋 j_*𝒪_U)
 projection formula ([Stacks, Tag 08EU]) this is `H^i(R(π ∘ j)_*(K|_U))`, and `π ∘ j` is affine,
 so `H^i(K)|_U = 0`. The charts cover `ℙⁿ_A`. -/
 theorem isZero_homology_of_twists
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules)
     (hK : ∀ i, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent) (m : ℤ)
     (h : ∀ d : ℕ, d ≤ n → ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat A) i).obj
-      ((derivedGlobalSectionsOver (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((derivedGlobalSectionsOver (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor _).obj K).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) d)))))) :
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) d)))))) :
     ∀ i, m ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj K) := fun i hi =>
   isZero_homology_of_derivedPullback_chart n K i fun j =>
     isZero_homology_derivedPullback_chart n K hK j i
@@ -339,12 +341,12 @@ theorem isZero_homology_of_twists
 /-- **The twists `𝒪, 𝒪(-1), …, 𝒪(-n)` generate `D_QCoh(𝒪_{ℙⁿ_A})`**, in the form: an object `K`
 of `D_QCoh(𝒪_{ℙⁿ_A})` with `RΓ_A(ℙⁿ_A, K ⊗^𝐋 𝒪(d))` acyclic for `0 ≤ d ≤ n` is zero. -/
 theorem isZero_of_twists
-    (K : DerivedCategory (projectiveSpaceOver n (Spec (.of A))).Modules)
+    (K : DerivedCategory (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A))).Modules)
     (hK : ∀ i, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherent)
     (h : ∀ d : ℕ, d ≤ n → ∀ i, IsZero ((DerivedCategory.homologyFunctor (ModuleCat A) i).obj
-      ((derivedGlobalSectionsOver (projectiveSpaceOver n (Spec (.of A)) ↘ Spec (.of A))).obj
+      ((derivedGlobalSectionsOver (projectiveSpaceOver n (AlgebraicGeometry.Spec (.of A)) ↘ AlgebraicGeometry.Spec (.of A))).obj
         (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor _).obj K).obj
-          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (Spec (.of A)) d)))))) :
+          ((DerivedCategory.singleFunctor _ 0).obj (twistOver n (AlgebraicGeometry.Spec (.of A)) d)))))) :
     IsZero K := by
   have hz : ∀ i, IsZero ((DerivedCategory.homologyFunctor _ i).obj K) := fun i =>
     isZero_homology_of_twists n K hK i (fun d hd i' _ => h d hd i') i le_rfl
@@ -358,3 +360,4 @@ theorem isZero_of_twists
 end AlgebraicGeometry.ProjectiveSpacePseudoCoherence
 
 end
+end Stacks

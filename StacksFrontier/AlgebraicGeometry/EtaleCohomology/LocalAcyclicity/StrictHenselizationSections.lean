@@ -52,10 +52,11 @@ of the degreewise action of the exact stalk functor
 * [Stacks Project, Tag 03QO](https://stacks.math.columbia.edu/tag/03QO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -92,7 +93,7 @@ theorem vanishingCyclesMap_comp :
         (Functor.associator
             (smallEtaleDerivedPullbackAb (q ≫ strictHenselizationToBase B X hX x))
             (smallEtaleDerivedPullbackAb c) (smallEtaleDerivedGlobalSections T')).inv ≫
-          Functor.whiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso
+          Functor.whiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
               (etaleStalkSectionsRestrictionCompIso B X hX x q c)).hom
             (smallEtaleDerivedGlobalSections T') := by
   rw [Stacks.DerivedFunctor.whiskerLeft_compIso_eq_exactDerivedDesc
@@ -170,3 +171,4 @@ end Dependence
 end AlgebraicGeometry
 
 end
+end Stacks

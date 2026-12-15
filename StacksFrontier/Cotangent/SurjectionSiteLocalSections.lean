@@ -63,13 +63,15 @@ recorded as a statement about an arbitrary morphism of functors on the site.
 * [Stacks Project, Tag 08RE](https://stacks.math.columbia.edu/tag/08RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable (A : Type u) [CommRing A] (σ : Type u) (T : Type u) [AddCommGroup T] [Module A T]
 
@@ -82,7 +84,7 @@ in which `A[σ]` acts through the left factor, hence the one the sections of `�
 one `Tor'` over `A[σ]` is taken in, while `B ⊗_A 𝔪ᵐ` is the orientation in which the normal form
 of the sections is a `B`-linear equivalence. -/
 def variableIdealPowTensorComm (m : ℕ) :
-    (↥(Ideal.span (Set.range (X : σ → MvPolynomial σ A)) ^ m) ⊗[A] T) ≃ₗ[A]
+    (↥(Ideal.span (Set.range (_root_.MvPolynomial.X : σ → MvPolynomial σ A)) ^ m) ⊗[A] T) ≃ₗ[A]
       T ⊗[A] (degreeGE σ A m) :=
   (TensorProduct.comm A _ _).trans
     (TensorProduct.congr (LinearEquiv.refl A T)
@@ -92,13 +94,14 @@ def variableIdealPowTensorComm (m : ℕ) :
 `MvPolynomial.degreeGE σ A m`. -/
 @[simp]
 lemma variableIdealPowTensorComm_tmul (m : ℕ)
-    (p : ↥(Ideal.span (Set.range (X : σ → MvPolynomial σ A)) ^ m)) (t : T) :
+    (p : ↥(Ideal.span (Set.range (_root_.MvPolynomial.X : σ → MvPolynomial σ A)) ^ m)) (t : T) :
     variableIdealPowTensorComm A σ T m (p ⊗ₜ t) =
       t ⊗ₜ (LinearEquiv.ofEq _ _ (restrictScalars_span_range_X_pow σ A m) p) := rfl
 
 end MvPolynomial
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
@@ -407,3 +410,4 @@ theorem app_eq_zero_of_forall_smallSitePoint_eq_zero
 end CommAlgCat
 
 end
+end Stacks

@@ -97,11 +97,13 @@ bootstrap is unconditional, so no hypothesis is carried here.
 * [Stacks Project, Tag 04ZM](https://stacks.math.columbia.edu/tag/04ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -110,8 +112,8 @@ add_to_stacks 045H "parts (1) and (2), the general inertia criterion"
 add_to_stacks 045H "inverse over the base in part (2)"
   CategoryTheory.RelativeInertia.π_comp_neutralSection_eq_id
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- **Stacks 045H, the implication (3) ⟹ (1).** A category fibred in groupoids over the big fppf
 site of `S` which is representable by an algebraic space over `S` is a Deligne-Mumford stack and
@@ -123,7 +125,7 @@ The first conjunct is Stacks 03YS part (1) and the second is the implication (3)
 theorem isDeligneMumfordStack_and_isStackInSetoids_of_isRepresentableByAlgebraicSpace
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsDeligneMumfordStack.{u, w} B S hS 𝒳.val ∧
-      𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) :=
+      (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) :=
   ⟨isDeligneMumfordStack_of_isRepresentableByAlgebraicSpace.{u, w} B S hS 𝒳 h,
     isStackInSetoids_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h⟩
 
@@ -137,8 +139,8 @@ the implication (3) ⟹ (2) of Stacks 04SZ. -/
 theorem isDeligneMumfordStack_and_inertiaProjection_isEquivalence_of_isRepresentableByAlgebraicSpace
     (h : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsDeligneMumfordStack.{u, w} B S hS 𝒳.val ∧
-      (RelativeInertia.π 𝒳.val.p :
-        AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
+      (CategoryTheory.RelativeInertia.π 𝒳.val.p :
+        CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
   ⟨isDeligneMumfordStack_of_isRepresentableByAlgebraicSpace.{u, w} B S hS 𝒳 h,
     isEquivalence_inertiaProjection_of_isRepresentableByAlgebraicSpace B S hS 𝒳 h⟩
 
@@ -153,14 +155,14 @@ the Deligne-Mumford conjunct is then common to both sides. -/
 @[stacks 045H "the equivalence of parts (1) and (2)"]
 theorem isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isDeligneMumfordStack
     (h𝒳 : IsDeligneMumfordStack.{u, w} B S hS 𝒳.val) :
-    𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) ↔
-      (RelativeInertia.π 𝒳.val.p :
-        AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)) ↔
+      (CategoryTheory.RelativeInertia.π 𝒳.val.p :
+        CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence :=
   isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isAlgebraicStack.{u, w} B S hS 𝒳 h𝒳.1
 
 section EtalePresentation
 
-variable {𝒰 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒰 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **A stack in setoids with an étale presentation is representable by an algebraic space.**
 
@@ -175,7 +177,7 @@ into a morphism of sheaves with the same three properties whose source is an alg
 Stacks 03Y3 then makes the target an algebraic space. Algebraicity of `𝒴` is not used, only the
 presentation data. -/
 theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_etalePresentation (f : 𝒰 ⟶ 𝒴)
-    (h𝒴 : 𝒴.val.p.IsStackInSetoids (BigFppfOver.topology B S hS))
+    (h𝒴 : (CategoryTheory.Functor.IsStackInSetoids 𝒴.val.p (BigFppfOver.topology B S hS)))
     (hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (𝒴.val.p.Fiber V))
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -185,24 +187,24 @@ theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_etalePresentation
       (Space.etaleMorphisms B S hS) f hf) :
     IsRepresentableByAlgebraicSpace B S hS 𝒴 := by
   obtain ⟨h𝒰set, h𝒰iso⟩ := (isRepresentableByAlgebraicSpace_iff B S hS 𝒰).1 h𝒰
-  have h𝒴set : 𝒴.val.p.IsFiberedInSetoids := ⟨𝒴.isFiberedInGroupoids, h𝒴.fiber_isThin⟩
+  have h𝒴set : (CategoryTheory.Functor.IsFiberedInSetoids 𝒴.val.p) := ⟨𝒴.isFiberedInGroupoids, h𝒴.fiber_isThin⟩
   have : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   have : 𝒰.val.p.IsFibered := 𝒰.isFiberedInGroupoids.isFibered
-  have : CategoryTheory.FunctorToTypes.Small.{u} 𝒴.val.p.isoClassPresheaf :=
+  have : CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf 𝒴.val.p) :=
     small_isoClassPresheaf_of_isThin_fiber B S hS 𝒴.val.p h𝒴.fiber_isThin hess
-  have : CategoryTheory.FunctorToTypes.Small.{u} 𝒰.val.p.isoClassPresheaf :=
+  have : CategoryTheory.FunctorToTypes.Small.{u} (CategoryTheory.Functor.isoClassPresheaf 𝒰.val.p) :=
     small_isoClassPresheaf_of_isAlgebraicSpaceIsoClassPresheaf B S hS _ h𝒰iso
   have h𝒰model : IsAlgebraicSpace B S hS
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒰.val.p) :=
     (isAlgebraicSpaceIsoClassPresheaf_iff_isAlgebraicSpace_isoClassPresheafModel B S hS _).1
       h𝒰iso
-  let 𝒴s : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk 𝒴.val h𝒴set
-  let 𝒰s : CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInSetoids.mk 𝒰.val h𝒰set
+  let 𝒴s : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk 𝒴.val h𝒴set
+  let 𝒰s : CategoryTheory.CatFiberedInSetoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInSetoids.mk 𝒰.val h𝒰set
   let fs : 𝒰s ⟶ 𝒴s := Bicategory.InducedBicategory.mkHom f.hom
   let a := CategoryTheory.Functor.isoClassPresheafModelMap.{u} 𝒰s.val.p 𝒴s.val.p
-    (CatFiberedInGroupoids.homFunctor_comp_p fs)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p fs)
   have ha : IsoClassCompatible B S hS fs
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒰s.val.p)
       (CategoryTheory.Functor.isoClassPresheafModel.{u} 𝒴s.val.p)
@@ -210,7 +212,7 @@ theorem isRepresentableByAlgebraicSpace_of_isStackInSetoids_of_etalePresentation
       (CategoryTheory.Functor.isoClassPresheafModelEquiv.{u} 𝒴s.val.p) a := fun W z =>
     CategoryTheory.Functor.isoClassPresheafModelMap_app_isoClassMk.{u} 𝒰s.val.p 𝒴s.val.p _ z
   have hfrep : IsRepresentableByAlgebraicSpaces B S hS
-      (CatFiberedInSetoids.inclusion.map fs).hom := hf
+      (CategoryTheory.CatFiberedInSetoids.inclusion.map fs).hom := hf
   refine (isRepresentableByAlgebraicSpace_iff_isAlgebraicSpace_isoClassPresheafModel B S hS
     𝒴).2 ⟨h𝒴set, ?_⟩
   exact Space.isAlgebraicSpace_of_isRepresentableByAlgebraicSpaces_surjective_etale
@@ -233,7 +235,7 @@ small. -/
 @[stacks 045H "the implication (1) ⟹ (3)"]
 theorem isRepresentableByAlgebraicSpace_of_isDeligneMumfordStack_isStackInSetoids
     (h𝒳 : IsDeligneMumfordStack.{u, w} B S hS 𝒳.val)
-    (hset : 𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS)) :
+    (hset : (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS))) :
     IsRepresentableByAlgebraicSpace B S hS 𝒳 := by
   have hess : ∀ V : BigFppfOver B S hS, EssentiallySmall.{u} (𝒳.val.p.Fiber V) :=
     essentiallySmall_fiber_algebraicStack B S hS ⟨𝒳, h𝒳.1⟩
@@ -255,10 +257,10 @@ the first two parts, and the third implies it by Stacks 03YS part (1). -/
 theorem isDeligneMumfordStack_isStackInSetoids_tfae :
     List.TFAE
       [IsDeligneMumfordStack.{u, w} B S hS 𝒳.val ∧
-          𝒳.val.p.IsStackInSetoids (BigFppfOver.topology B S hS),
+          (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.p (BigFppfOver.topology B S hS)),
         IsDeligneMumfordStack.{u, w} B S hS 𝒳.val ∧
-          (RelativeInertia.π 𝒳.val.p :
-            AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence,
+          (CategoryTheory.RelativeInertia.π 𝒳.val.p :
+            CategoryTheory.AbsoluteInertia 𝒳.val.p ⥤ 𝒳.val.obj).IsEquivalence,
         IsRepresentableByAlgebraicSpace B S hS 𝒳] := by
   tfae_have 1 ↔ 2 := and_congr_right
     (isStackInSetoids_iff_inertiaProjection_isEquivalence_of_isDeligneMumfordStack.{u, w} B S hS 𝒳)
@@ -272,3 +274,4 @@ theorem isDeligneMumfordStack_isStackInSetoids_tfae :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

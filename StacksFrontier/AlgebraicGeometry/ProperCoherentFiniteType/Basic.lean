@@ -119,10 +119,11 @@ tag lacks, so attaching either label here would record as proved something that 
 * [Stacks Project, Tag 01BV](https://stacks.math.columbia.edu/tag/01BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -139,21 +140,21 @@ because that declaration is an `instance` which instance search does not find th
 `Scheme.Modules`. -/
 theorem isQuasicoherent_rightDerivedPlus {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
     [QuasiSeparated f] (F : X.Modules) (hF : F.IsQuasicoherent) (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsQuasicoherent :=
+    (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsQuasicoherent :=
   @Stacks.AlgebraicGeometry.Tag01XJQcohInduction.higherDirectImage_isQuasicoherent
     X S f ‹_› ‹_› F hF p
 
 /-! ### Coherence of a higher direct image is finite type of it -/
 
 /-- A coherent module is quasi-coherent. -/
-private theorem isQuasicoherent_of_isCoherent {X : Scheme.{u}} (F : X.Modules) [F.IsCoherent] :
+private theorem isQuasicoherent_of_isCoherent {X : Scheme.{u}} (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F.IsQuasicoherent :=
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
 
 /-- On a locally Noetherian scheme, a quasi-coherent module of finite type is coherent. -/
 private theorem isCoherent_of_isQuasicoherent_of_isFiniteType {S : Scheme.{u}}
     [IsLocallyNoetherian S] {M : S.Modules} (hM : M.IsQuasicoherent) (h : M.IsFiniteType) :
-    M.IsCoherent :=
+    (Root.SheafOfModules.IsCoherent M) :=
   @Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType
     S ‹_› _ hM h
 
@@ -166,8 +167,8 @@ quasi-coherent plus finite type is coherent, which is (2) ⇒ (1) of [Stacks, Ta
 theorem isCoherent_rightDerivedPlus_of_isFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
     [IsLocallyNoetherian S] [QuasiCompact f] [QuasiSeparated f] (F : X.Modules)
     (hF : F.IsQuasicoherent) (p : ℤ)
-    (h : (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsFiniteType) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent :=
+    (h : (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsFiniteType) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) :=
   isCoherent_of_isQuasicoherent_of_isFiniteType (isQuasicoherent_rightDerivedPlus f F hF p) h
 
 /-- **Coherence of a higher direct image is exactly finite type of it.** Under the hypotheses of
@@ -180,16 +181,16 @@ The forward implication is the `isFiniteType` field of coherence; the reverse is
 theorem isCoherent_rightDerivedPlus_iff_isFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
     [IsLocallyNoetherian S] [QuasiCompact f] [QuasiSeparated f] (F : X.Modules)
     (hF : F.IsQuasicoherent) (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent ↔
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsFiniteType :=
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) ↔
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsFiniteType :=
   ⟨fun h => h.isFiniteType, isCoherent_rightDerivedPlus_of_isFiniteType f F hF p⟩
 
 /-- **The same equivalence under the hypotheses of Tag 02O5.** For `f` proper, `S` locally
 Noetherian and `F` coherent, coherence of `R ᵖ f_* F` is finite type of `R ᵖ f_* F`. -/
 theorem isCoherent_rightDerivedPlus_iff_isFiniteType_of_isProper {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [F.IsCoherent] (p : ℤ) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent ↔
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsFiniteType :=
+    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℤ) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) ↔
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).IsFiniteType :=
   isCoherent_rightDerivedPlus_iff_isFiniteType f F (isQuasicoherent_of_isCoherent F) p
 
 /-! ### The ordinary direct image -/
@@ -214,15 +215,15 @@ coherent, `f_* F` is coherent if and only if it is of finite type. -/
 theorem isCoherent_pushforward_iff_isFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
     [IsLocallyNoetherian S] [QuasiCompact f] [QuasiSeparated f] (F : X.Modules)
     (hF : F.IsQuasicoherent) :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent ↔
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) ↔
       ((Scheme.Modules.pushforward f).obj F).IsFiniteType :=
   ⟨fun h => h.isFiniteType, isCoherent_of_isQuasicoherent_of_isFiniteType
     (isQuasicoherent_pushforward f F hF)⟩
 
 /-- **The same under the hypotheses of Tag 02O5**, for `f` proper and `F` coherent. -/
 theorem isCoherent_pushforward_iff_isFiniteType_of_isProper {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [F.IsCoherent] :
-    ((Scheme.Modules.pushforward f).obj F).IsCoherent ↔
+    [IsLocallyNoetherian S] [IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F)) ↔
       ((Scheme.Modules.pushforward f).obj F).IsFiniteType :=
   isCoherent_pushforward_iff_isFiniteType f F (isQuasicoherent_of_isCoherent F)
 
@@ -233,8 +234,8 @@ proper morphism to a locally Noetherian scheme and every coherent module on its 
 higher direct image in nonnegative degree is of finite type. -/
 def HigherDirectImageIsFiniteType : Prop :=
   ∀ (X S : Scheme.{u}) (f : X ⟶ S), IsLocallyNoetherian S → IsProper f →
-    ∀ F : X.Modules, F.IsCoherent → ∀ i : ℕ,
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (i : ℤ)).obj F).IsFiniteType
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → ∀ i : ℕ,
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (i : ℤ))).obj F).IsFiniteType
 
 /-- **[Stacks, Tag 02O5]'s first assertion is equivalent to its finite-type form.** Pointwise
 `isCoherent_rightDerivedPlus_iff_isFiniteType_of_isProper`, so the tag asks nothing beyond
@@ -249,9 +250,9 @@ theorem higherDirectImageIsCoherent_iff_isFiniteType :
 
 /-- **A zero sheaf of modules is coherent.** Coherence is a weak Serre class, so it holds on any
 object isomorphic to zero. -/
-theorem isCoherent_of_isZero {S : Scheme.{u}} {M : S.Modules} (hM : IsZero M) : M.IsCoherent :=
+theorem isCoherent_of_isZero {S : Scheme.{u}} {M : S.Modules} (hM : IsZero M) : (Root.SheafOfModules.IsCoherent M) :=
   ObjectProperty.prop_of_isZero
-    (P := fun N : SheafOfModules.{u} S.ringCatSheaf => N.IsCoherent) hM
+    (P := fun N : SheafOfModules.{u} S.ringCatSheaf => (Root.SheafOfModules.IsCoherent N)) hM
 
 /-- **Over a quasi-compact base, all sufficiently high higher direct images are coherent, with no
 conditional hypothesis at all.** For `f : X ⟶ S` quasi-compact and quasi-separated and `S`
@@ -266,7 +267,7 @@ object is coherent outright rather than through [Stacks, Tag 01XZ]. -/
 theorem exists_isCoherent_rightDerivedPlus_of_le {X S : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
     [QuasiSeparated f] [CompactSpace S] :
     ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ F : X.Modules, F.IsQuasicoherent →
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent := by
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) := by
   obtain ⟨n, hn⟩ :=
     Stacks.AlgebraicGeometry.Tag01XJUniformVanishing.exists_isZero_rightDerived_pushforward f
   exact ⟨n, fun p hp F hF => isCoherent_of_isZero (@hn p hp F hF)⟩
@@ -277,8 +278,8 @@ module.** This is the configuration of
 remaining content of that statement lives in a bounded range of degrees. -/
 theorem exists_isCoherent_rightDerivedPlus_of_le_of_isProper {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffine S] [IsProper f] :
-    ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ F : X.Modules, F.IsCoherent →
-      (((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).IsCoherent := by
+    ∃ n : ℤ, ∀ p : ℤ, n ≤ p → ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) →
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F)) := by
   obtain ⟨n, hn⟩ := exists_isCoherent_rightDerivedPlus_of_le f
   exact ⟨n, fun p hp F _ => hn p hp F (isQuasicoherent_of_isCoherent F)⟩
 
@@ -316,7 +317,7 @@ reverse is `ProperCoherentImage.higherDirectImageIsCoherentOverAffineBase_of_int
 So the dévissage of `ProperCoherentImage.Devissage` loses nothing: whoever proves the
 integral-ideal case proves the first assertion of Tag 02O5, and conversely. -/
 theorem higherDirectImageIsCoherentOverAffineBase_iff_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y) :
     ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u} ↔
       ProperCoherentImage.HigherDirectImageIsCoherentOnIntegralIdeals.{u} :=
@@ -328,7 +329,7 @@ irreducible case of [Stacks, Tag 01YF]. Composed from
 `higherDirectImageIsCoherentOverAffineBase_iff_integralIdeals` and the lossless affine reduction
 `AlgebraicGeometry.ProperCoherentImage.higherDirectImageIsCoherent_iff_overAffineBase`. -/
 theorem higherDirectImageIsCoherent_iff_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y) :
     ProperCoherentImage.HigherDirectImageIsCoherent.{u} ↔
       ProperCoherentImage.HigherDirectImageIsCoherentOnIntegralIdeals.{u} :=
@@ -341,7 +342,7 @@ theorem higherDirectImageIsCoherent_iff_integralIdeals
 [Stacks, Tag 01YF], the whole of [Stacks, Tag 02O5]'s first assertion is equivalent to finite
 generation of the higher direct images of the ideal sheaves on integral closed subschemes. -/
 theorem higherDirectImageIsFiniteType_iff_integralIdeals
-    (hirr : ∀ Y : Scheme.{u}, IsNoetherian Y →
+    (hirr : ∀ Y : Scheme.{u}, AlgebraicGeometry.IsNoetherian Y →
       Stacks.AlgebraicGeometry.DevissageNoetherian.HasIrreducibleDevissage Y) :
     HigherDirectImageIsFiniteType.{u} ↔
       ProperCoherentImage.HigherDirectImageIsCoherentOnIntegralIdeals.{u} :=
@@ -351,3 +352,4 @@ theorem higherDirectImageIsFiniteType_iff_integralIdeals
 end AlgebraicGeometry.ProperCoherentFiniteType
 
 end
+end Stacks

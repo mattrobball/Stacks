@@ -102,9 +102,10 @@ elaborated, rather than inside every hypothesis.
 * [Stacks Project, Tag 0GWK](https://stacks.math.columbia.edu/tag/0GWK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -155,8 +156,9 @@ theorem comp_bridge_transport {C : Type*} [Category C]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The transport of étale restriction along an equality of étale morphisms, at a module. -/
@@ -192,15 +194,16 @@ theorem modulePullbackIsoEtaleModulePullback_transportApp {A' Y' : AlgebraicSpac
       (modulePullbackIsoEtaleModulePullback B S hS n hn).hom.app M ≫
         etaleModulePullbackTransportApp B S hS hn hn' e M :=
   (Stacks.CategoryTheory.proj_congr
-      (eqToIso_hom_app (congrArg (fun z : A' ⟶ Y' => modulePullback B S hS z) e) M)
+      (CategoryTheory.eqToIso_hom_app (congrArg (fun z : A' ⟶ Y' => modulePullback B S hS z) e) M)
       (fun z => z ≫ (modulePullbackIsoEtaleModulePullback B S hS n' hn').hom.app M)).trans
     (eqToHom_comp_modulePullbackIsoEtaleModulePullback B S hS hn hn' e M)
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The second factor of `AlgebraicGeometry.Space.chartModuleRestrictionSliceIso`. -/
@@ -782,7 +785,7 @@ theorem chartModuleRestrictionComp_hom_app_eq {V U : SmallEtale B S hS X.obj} (f
           (chartMap_comp_chartToSpace B S hS X f))).hom.app F :=
   (Stacks.CategoryTheory.proj_congr (chartModuleRestrictionComp_eq_trans B S hS X f)
       (fun z => z.hom.app F)).trans
-    (iso_trans_hom_app
+    (CategoryTheory.iso_trans_hom_app
       (modulePullbackCompIso B S hS (chartMap B S hS X f) (chartToSpace B S hS X U))
       (eqToIso (congrArg (fun z : chartSpace B S hS X V ⟶ X => modulePullback B S hS z)
         (chartMap_comp_chartToSpace B S hS X f))) F)
@@ -848,7 +851,7 @@ theorem chartModuleRestrictionSliceIso_comp
         (chartModuleRestrictionSliceIso_hom_app_eq B S hS X U F)
         (fun m => (modulePullback B S hS (chartMap B S hS X f)).map m)).trans
       ((modulePullback B S hS (chartMap B S hS X f)).map_comp _ _)
-  refine comp_bridge_transport
+  refine CategoryTheory.comp_bridge_transport
     ((chartModuleInverseImage B S hS X f).map
       ((chartModuleRestrictionSliceIso B S hS X U).hom.app F))
     ((modulePullback B S hS (chartMap B S hS X f)).map
@@ -924,3 +927,4 @@ theorem chartModuleRestrictionSliceIso_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

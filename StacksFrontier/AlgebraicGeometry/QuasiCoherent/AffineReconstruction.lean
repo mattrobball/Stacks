@@ -49,57 +49,59 @@ read as a `Γ(Y, ⊤)`-module.
 * [Stacks Project, Lemma 56.6.1 (Tag 0GP0)](https://stacks.math.columbia.edu/tag/0GP0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **For an affine scheme `X`, modules over `Γ(X, ⊤)` are the quasi-coherent
 `𝒪_X`-modules.** This is the tilde equivalence on `Spec Γ(X, ⊤)` followed by transport along
 the isomorphism `X.isoSpec`. -/
-noncomputable def affineQuasicoherentModulesEquiv (X : Scheme.{u}) [IsAffine X] :
+noncomputable def affineQuasicoherentModulesEquiv (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     ModuleCat.{u} Γ(X, ⊤) ≌ (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory :=
-  tildeEquiv.trans (quasicoherentModulesEquivOfSchemeIso X.isoSpec).symm
+  AlgebraicGeometry.tildeEquiv.trans (quasicoherentModulesEquivOfSchemeIso X.isoSpec).symm
 
 /-- Forgetting quasi-coherence, the affine comparison is the tilde functor followed by
 restriction along `X.isoSpec.hom`. -/
-lemma affineQuasicoherentModulesEquiv_functor_comp_ι (X : Scheme.{u}) [IsAffine X] :
+lemma affineQuasicoherentModulesEquiv_functor_comp_ι (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     (affineQuasicoherentModulesEquiv X).functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) =
-      tilde.functor Γ(X, ⊤) ⋙
-        Scheme.Modules.restrictFunctor (f := X.isoSpec.hom) := rfl
+      AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (f := X.isoSpec.hom) := rfl
 
 /-- Forgetting quasi-coherence, the affine comparison is the tilde functor followed by inverse
 image along `X.isoSpec.hom`. -/
-noncomputable def affineQuasicoherentModulesEquivCompι (X : Scheme.{u}) [IsAffine X] :
+noncomputable def affineQuasicoherentModulesEquivCompι (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] :
     (affineQuasicoherentModulesEquiv X).functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ≅
-      tilde.functor Γ(X, ⊤) ⋙ Scheme.Modules.pullback X.isoSpec.hom :=
+      AlgebraicGeometry.tilde.functor Γ(X, ⊤) ⋙ AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.hom :=
   eqToIso (affineQuasicoherentModulesEquiv_functor_comp_ι X) ≪≫
-    Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorIsoPullback X.isoSpec.hom)
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback X.isoSpec.hom)
 
 /-- Forgetting quasi-coherence, the inverse of the equivalence attached to an isomorphism of
 schemes `f : Y ≅ X` is restriction along `f.hom`. -/
-lemma quasicoherentModulesEquivOfSchemeIso_symm_functor_comp_ι {X Y : Scheme.{u}} (f : Y ≅ X) :
+lemma quasicoherentModulesEquivOfSchemeIso_symm_functor_comp_ι {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ≅ X) :
     (quasicoherentModulesEquivOfSchemeIso f).symm.functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) =
       ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ⋙
-        Scheme.Modules.restrictFunctor (f := f.hom) := rfl
+        AlgebraicGeometry.Scheme.Modules.restrictFunctor (f := f.hom) := rfl
 
 /-- Forgetting quasi-coherence, the inverse of the equivalence attached to an isomorphism of
 schemes `f : Y ≅ X` is inverse image along `f.hom`. -/
-noncomputable def quasicoherentPullbackIsoCompι {X Y : Scheme.{u}} (f : Y ≅ X) :
+noncomputable def quasicoherentPullbackIsoCompι {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ≅ X) :
     (quasicoherentModulesEquivOfSchemeIso f).symm.functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ≅
       ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ⋙
-        Scheme.Modules.pullback f.hom :=
+        AlgebraicGeometry.Scheme.Modules.pullback f.hom :=
   eqToIso (quasicoherentModulesEquivOfSchemeIso_symm_functor_comp_ι f) ≪≫
-    Functor.isoWhiskerLeft _ (Scheme.Modules.restrictFunctorIsoPullback f.hom)
+    Functor.isoWhiskerLeft _ (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f.hom)
 
-variable {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
 
 /-- An isomorphism of the rings of global sections, read as an isomorphism in `CommRingCat`. -/
 @[simps]
@@ -112,13 +114,13 @@ noncomputable def ΓIsoOfRingEquiv (e : Γ(X, ⊤) ≃+* Γ(Y, ⊤)) : Γ(X, ⊤
 /-- **An isomorphism of the rings of global sections of two affine schemes induces an
 isomorphism of the schemes**, namely `Y ≅ Spec Γ(Y, ⊤) ≅ Spec Γ(X, ⊤) ≅ X`. -/
 noncomputable def schemeIsoOfΓRingEquiv (e : Γ(X, ⊤) ≃+* Γ(Y, ⊤)) : Y ≅ X :=
-  Y.isoSpec ≪≫ asIso (Spec.map (ΓIsoOfRingEquiv e).hom) ≪≫ X.isoSpec.symm
+  Y.isoSpec ≪≫ asIso (AlgebraicGeometry.Spec.map (ΓIsoOfRingEquiv e).hom) ≪≫ X.isoSpec.symm
 
 /-- `AlgebraicGeometry.schemeIsoOfΓRingEquiv` is, after the two comparisons with spectra, the
 morphism of spectra induced by the ring isomorphism. -/
 lemma schemeIsoOfΓRingEquiv_hom_comp (e : Γ(X, ⊤) ≃+* Γ(Y, ⊤)) :
     (schemeIsoOfΓRingEquiv e).hom ≫ X.isoSpec.hom =
-      Y.isoSpec.hom ≫ Spec.map (ΓIsoOfRingEquiv e).hom := by
+      Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (ΓIsoOfRingEquiv e).hom := by
   simp [schemeIsoOfΓRingEquiv]
 
 open Stacks.Descent in
@@ -129,20 +131,20 @@ comparisons of the affine equivalence with the tilde functor. -/
 noncomputable def pullbackCompAffineQuasicoherentEquiv (e : Γ(X, ⊤) ≃+* Γ(Y, ⊤)) :
     ((affineQuasicoherentModulesEquiv X).functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf)) ⋙
-        Scheme.Modules.pullback (schemeIsoOfΓRingEquiv e).hom ≅
+        AlgebraicGeometry.Scheme.Modules.pullback (schemeIsoOfΓRingEquiv e).hom ≅
       ModuleCat.extendScalars (ΓIsoOfRingEquiv e).hom.hom ⋙
         (affineQuasicoherentModulesEquiv Y).functor ⋙
           ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) :=
   Functor.isoWhiskerRight (affineQuasicoherentModulesEquivCompι X)
-      (Scheme.Modules.pullback (schemeIsoOfΓRingEquiv e).hom) ≪≫
-    Functor.isoWhiskerLeft (tilde.functor Γ(X, ⊤))
-      (Scheme.Modules.pullbackComp (schemeIsoOfΓRingEquiv e).hom X.isoSpec.hom) ≪≫
-    Functor.isoWhiskerLeft (tilde.functor Γ(X, ⊤))
-      (Scheme.Modules.pullbackCongr (schemeIsoOfΓRingEquiv_hom_comp e)) ≪≫
-    Functor.isoWhiskerLeft (tilde.functor Γ(X, ⊤))
-      (Scheme.Modules.pullbackComp Y.isoSpec.hom (Spec.map (ΓIsoOfRingEquiv e).hom)).symm ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (schemeIsoOfΓRingEquiv e).hom) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor Γ(X, ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (schemeIsoOfΓRingEquiv e).hom X.isoSpec.hom) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor Γ(X, ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (schemeIsoOfΓRingEquiv_hom_comp e)) ≪≫
+    Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor Γ(X, ⊤))
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp Y.isoSpec.hom (AlgebraicGeometry.Spec.map (ΓIsoOfRingEquiv e).hom)).symm ≪≫
     Functor.isoWhiskerRight (extendScalarsCompTildeIso (ΓIsoOfRingEquiv e).hom).symm
-      (Scheme.Modules.pullback Y.isoSpec.hom) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback Y.isoSpec.hom) ≪≫
     Functor.isoWhiskerLeft (ModuleCat.extendScalars (ΓIsoOfRingEquiv e).hom.hom)
       (affineQuasicoherentModulesEquivCompι Y).symm
 
@@ -161,7 +163,7 @@ noncomputable def extendScalarsCompAffineQuasicoherentEquiv (e : Γ(X, ⊤) ≃+
 
 /-- **Tensoring with a `Γ(Y, ⊤)`-module `L`, read as an endofunctor of the quasi-coherent
 `𝒪_Y`-modules** through `AlgebraicGeometry.affineQuasicoherentModulesEquiv`. -/
-noncomputable def affineTensorFunctor (Y : Scheme.{u}) [IsAffine Y] (L : ModuleCat.{u} Γ(Y, ⊤)) :
+noncomputable def affineTensorFunctor (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (L : ModuleCat.{u} Γ(Y, ⊤)) :
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory :=
   (affineQuasicoherentModulesEquiv Y).inverse ⋙
@@ -253,12 +255,12 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.
 `𝒪_T`-modules `Λ` into tensoring with `f^*Λ`: `f^*(Λ ⊗_{𝒪_T} -) ≅ f^*Λ ⊗_{𝒪_S} f^*(-)`,
 naturally in the second argument, with components those of
 `Stacks.RingedSpace.comparisonBifunctorIso`. -/
-noncomputable def tensorLeftFunctorCompPullback {S T : RingedSpace.{u, u}} (f : S ⟶ T)
+noncomputable def tensorLeftFunctorCompPullback {S T : AlgebraicGeometry.RingedSpace.{u, u}} (f : S ⟶ T)
     (hS : Presheaf.IsSheaf (Opens.grothendieckTopology S.carrier)
       (structureRingPresheaf S.presheaf))
     (hT : Presheaf.IsSheaf (Opens.grothendieckTopology T.carrier)
       (structureRingPresheaf T.presheaf))
-    (Λ : SheafOfModules.{u} (structureSheaf T.presheaf hT)) :
+    (Λ : SheafOfModules.{u} (Stacks.SheafOfModules.TensorSheafification.structureSheaf T.presheaf hT)) :
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨T.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ T.presheaf (forget₂ CommRingCat RingCat)
           hT⟩).obj Λ ⋙ Stacks.RingedSpace.pullbackFunctor f ≅
@@ -297,35 +299,35 @@ noncomputable def tensorLeftFunctorCompPullback {S T : RingedSpace.{u, u}} (f : 
 `L₀^~`: `(- ⊗_R L₀)^~ ≅ L₀^~ ⊗_{𝒪_{Spec R}} (-)^~`, with components the braiding of
 `ModuleCat R` followed by `AlgebraicGeometry.tildeTensorIso`. -/
 noncomputable def tildeTensorFunctorIso (R : CommRingCat.{u}) (L₀ : ModuleCat.{u} R) :
-    (tensoringRight (ModuleCat.{u} R)).obj L₀ ⋙ tilde.functor R ≅
-      tilde.functor R ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ⟨(Spec R).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf
+    (tensoringRight (ModuleCat.{u} R)).obj L₀ ⋙ AlgebraicGeometry.tilde.functor R ≅
+      AlgebraicGeometry.tilde.functor R ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
+        ⟨(AlgebraicGeometry.Spec R).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Spec R).presheaf
           (forget₂ CommRingCat RingCat) (isSheaf_specStructureRingPresheaf R)⟩).obj
-        (tilde L₀) :=
+        (AlgebraicGeometry.tilde L₀) :=
   NatIso.ofComponents
-    (fun M => (tilde.functor R).mapIso (β_ M L₀) ≪≫ tildeTensorIso R L₀ M) (by
+    (fun M => (AlgebraicGeometry.tilde.functor R).mapIso (β_ M L₀) ≪≫ tildeTensorIso R L₀ M) (by
       intro M M' φ
       have hb : φ ▷ L₀ ≫ (β_ M' L₀).hom = (β_ M L₀).hom ≫ L₀ ◁ φ :=
         BraidedCategory.braiding_naturality_left φ L₀
-      have hn : tilde.map (L₀ ◁ φ) ≫ (tildeTensorIso R L₀ M').hom =
+      have hn : AlgebraicGeometry.tilde.map (L₀ ◁ φ) ≫ (tildeTensorIso R L₀ M').hom =
           (tildeTensorIso R L₀ M).hom ≫ tildeTensorSheafMap R (𝟙 L₀) φ := by
         rw [← MonoidalCategory.id_tensorHom]
         exact tildeTensorIso_natural R (𝟙 L₀) φ
       have hid : tildeTensorSheafMap R (𝟙 L₀) φ =
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            ⟨(Spec R).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf
+            ⟨(AlgebraicGeometry.Spec R).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Spec R).presheaf
               (forget₂ CommRingCat RingCat) (isSheaf_specStructureRingPresheaf R)⟩).obj
-            (tilde L₀)).map (tilde.map φ) := by
+            (AlgebraicGeometry.tilde L₀)).map (AlgebraicGeometry.tilde.map φ) := by
         dsimp only [tildeTensorSheafMap]
-        rw [tilde.map_id]
+        rw [AlgebraicGeometry.tilde.map_id]
         rfl
-      have key : tilde.map (φ ▷ L₀) ≫
-            (tilde.map (β_ M' L₀).hom ≫ (tildeTensorIso R L₀ M').hom) =
-          (tilde.map (β_ M L₀).hom ≫ (tildeTensorIso R L₀ M).hom) ≫
+      have key : AlgebraicGeometry.tilde.map (φ ▷ L₀) ≫
+            (AlgebraicGeometry.tilde.map (β_ M' L₀).hom ≫ (tildeTensorIso R L₀ M').hom) =
+          (AlgebraicGeometry.tilde.map (β_ M L₀).hom ≫ (tildeTensorIso R L₀ M).hom) ≫
             tildeTensorSheafMap R (𝟙 L₀) φ := by
-        rw [← Category.assoc, ← tilde.map_comp, hb, tilde.map_comp, Category.assoc, hn]
+        rw [← Category.assoc, ← AlgebraicGeometry.tilde.map_comp, hb, AlgebraicGeometry.tilde.map_comp, Category.assoc, hn]
         exact (Category.assoc _ _ _).symm
-      exact key.trans (congrArg (fun t => (tilde.map (β_ M L₀).hom ≫
+      exact key.trans (congrArg (fun t => (AlgebraicGeometry.tilde.map (β_ M L₀).hom ≫
         (tildeTensorIso R L₀ M).hom) ≫ t) hid))
 
 /-- **The associated sheaf of an invertible module is an invertible sheaf.**  If `L₀` is an
@@ -333,22 +335,22 @@ invertible `R`-module then `L₀^~` is an invertible sheaf of `𝒪_{Spec R}`-mo
 Tag 01CS. -/
 theorem isInvertible_tilde (R : CommRingCat.{u}) (L₀ : ModuleCat.{u} R)
     [Module.Invertible R L₀] :
-    Stacks.SheafOfModules.IsInvertible (Spec R).presheaf
-      (isSheaf_specStructureRingPresheaf R) (tilde L₀) := by
+    Stacks.SheafOfModules.IsInvertible (AlgebraicGeometry.Spec R).presheaf
+      (isSheaf_specStructureRingPresheaf R) (AlgebraicGeometry.tilde L₀) := by
   refine (Stacks.SheafOfModules.isInvertible_iff_exists_tensor_iso_unit _).mpr
-    ⟨tilde (ModuleCat.of R (Module.Dual R L₀)), ⟨?_⟩⟩
+    ⟨AlgebraicGeometry.tilde (ModuleCat.of R (Module.Dual R L₀)), ⟨?_⟩⟩
   refine (tildeTensorIso R L₀ (ModuleCat.of R (Module.Dual R L₀))).symm ≪≫ ?_
-  exact (tilde.functor R).mapIso
+  exact (AlgebraicGeometry.tilde.functor R).mapIso
     (((TensorProduct.comm R L₀ (Module.Dual R L₀)).trans
       (Module.Invertible.linearEquiv R L₀)).toModuleIso)
 
 /-- `AlgebraicGeometry.affineQuasicoherentModulesEquivCompι` with the inverse image typed as the
 module pullback of the underlying morphism of ringed spaces. -/
-noncomputable def affineQuasicoherentModulesEquivCompModulePullback (Y : Scheme.{u})
-    [IsAffine Y] :
+noncomputable def affineQuasicoherentModulesEquivCompModulePullback (Y : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsAffine Y] :
     (affineQuasicoherentModulesEquiv Y).functor ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ≅
-      tilde.functor Γ(Y, ⊤) ⋙
+      AlgebraicGeometry.tilde.functor Γ(Y, ⊤) ⋙
         Stacks.RingedSpace.pullbackFunctor Y.isoSpec.hom.toLRSHom.toShHom :=
   affineQuasicoherentModulesEquivCompι Y
 
@@ -356,7 +358,7 @@ noncomputable def affineQuasicoherentModulesEquivCompModulePullback (Y : Scheme.
 Forgetting quasi-coherence, `AlgebraicGeometry.affineTensorFunctor Y L₀` is
 `- ⊗_{𝒪_Y} L`, where `L` is the inverse image along `Y ≅ Spec Γ(Y, ⊤)` of the associated sheaf
 of `L₀`. -/
-noncomputable def affineTensorFunctorCompι (Y : Scheme.{u}) [IsAffine Y]
+noncomputable def affineTensorFunctorCompι (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
     (L₀ : ModuleCat.{u} Γ(Y, ⊤)) :
     affineTensorFunctor Y L₀ ⋙
         ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf) ≅
@@ -365,18 +367,18 @@ noncomputable def affineTensorFunctorCompι (Y : Scheme.{u}) [IsAffine Y]
           ⟨Y.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ Y.presheaf
             (forget₂ CommRingCat RingCat) Y.ringCatSheaf.property⟩).obj
           ((Stacks.RingedSpace.pullbackFunctor
-            Y.isoSpec.hom.toLRSHom.toShHom).obj (tilde L₀)) :=
+            Y.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L₀)) :=
   let E := affineQuasicoherentModulesEquiv Y
   let incl := ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)
-  let til := tilde.functor Γ(Y, ⊤)
+  let til := AlgebraicGeometry.tilde.functor Γ(Y, ⊤)
   let pb := Stacks.RingedSpace.pullbackFunctor Y.isoSpec.hom.toLRSHom.toShHom
   let tr := (tensoringRight (ModuleCat.{u} Γ(Y, ⊤))).obj L₀
   let tenSpec := (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-    ⟨(Spec Γ(Y, ⊤)).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (Spec Γ(Y, ⊤)).presheaf
-      (forget₂ CommRingCat RingCat) (isSheaf_specStructureRingPresheaf Γ(Y, ⊤))⟩).obj (tilde L₀)
+    ⟨(AlgebraicGeometry.Spec Γ(Y, ⊤)).presheaf, Presheaf.isSheaf_of_isSheaf_comp _ (AlgebraicGeometry.Spec Γ(Y, ⊤)).presheaf
+      (forget₂ CommRingCat RingCat) (isSheaf_specStructureRingPresheaf Γ(Y, ⊤))⟩).obj (AlgebraicGeometry.tilde L₀)
   let tenY := (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
     ⟨Y.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ Y.presheaf
-      (forget₂ CommRingCat RingCat) Y.ringCatSheaf.property⟩).obj (pb.obj (tilde L₀))
+      (forget₂ CommRingCat RingCat) Y.ringCatSheaf.property⟩).obj (pb.obj (AlgebraicGeometry.tilde L₀))
   let inner : (tr ⋙ E.functor) ⋙ incl ≅ E.functor ⋙ (incl ⋙ tenY) :=
     Functor.associator tr E.functor incl ≪≫
     Functor.isoWhiskerLeft tr (affineQuasicoherentModulesEquivCompModulePullback Y) ≪≫
@@ -385,7 +387,7 @@ noncomputable def affineTensorFunctorCompι (Y : Scheme.{u}) [IsAffine Y]
     Functor.associator til tenSpec pb ≪≫
     Functor.isoWhiskerLeft til (tensorLeftFunctorCompPullback
       Y.isoSpec.hom.toLRSHom.toShHom Y.ringCatSheaf.property
-      (isSheaf_specStructureRingPresheaf Γ(Y, ⊤)) (tilde L₀)) ≪≫
+      (isSheaf_specStructureRingPresheaf Γ(Y, ⊤)) (AlgebraicGeometry.tilde L₀)) ≪≫
     (Functor.associator til pb tenY).symm ≪≫
     Functor.isoWhiskerRight (affineQuasicoherentModulesEquivCompModulePullback Y).symm tenY ≪≫
     Functor.associator E.functor incl tenY
@@ -397,12 +399,12 @@ noncomputable def affineTensorFunctorCompι (Y : Scheme.{u}) [IsAffine Y]
 
 /-- **Inverse image of a quasi-coherent module along `f`, tensored with a fixed sheaf `L` of
 `𝒪_Y`-modules**, as a functor into all `𝒪_Y`-modules. -/
-noncomputable def pullbackTensorFunctor {X Y : Scheme.{u}} (f : Y ⟶ X)
+noncomputable def pullbackTensorFunctor {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (L : SheafOfModules.{u} Y.ringCatSheaf) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       SheafOfModules.{u} Y.ringCatSheaf :=
   ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ⋙
-    Scheme.Modules.pullback f ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback f ⋙
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         ⟨Y.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ Y.presheaf
           (forget₂ CommRingCat RingCat) Y.ringCatSheaf.property⟩).obj L
@@ -420,9 +422,9 @@ theorem exists_schemeIso_invertibleSheaf_of_quasicoherentEquivalence
   obtain ⟨f, L₀, hL₀, ⟨i⟩⟩ := exists_schemeIso_invertible_of_quasicoherentEquivalence F
   have : Module.Invertible Γ(Y, ⊤) L₀ := hL₀
   refine ⟨f, (Stacks.RingedSpace.pullbackFunctor
-    Y.isoSpec.hom.toLRSHom.toShHom).obj (tilde L₀), ?_, ⟨?_⟩⟩
+    Y.isoSpec.hom.toLRSHom.toShHom).obj (AlgebraicGeometry.tilde L₀), ?_, ⟨?_⟩⟩
   · exact @Stacks.RingedSpace.modulePullback_isInvertible _ _
-      Y.isoSpec.hom.toLRSHom.toShHom (tilde L₀) (isInvertible_tilde _ _)
+      Y.isoSpec.hom.toLRSHom.toShHom (AlgebraicGeometry.tilde L₀) (isInvertible_tilde _ _)
   · exact Functor.isoWhiskerRight i
         (ObjectProperty.ι (SheafOfModules.isQuasicoherent Y.ringCatSheaf)) ≪≫
       Functor.associator _ _ _ ≪≫
@@ -437,3 +439,4 @@ end SheafLevel
 end AlgebraicGeometry
 
 end
+end Stacks

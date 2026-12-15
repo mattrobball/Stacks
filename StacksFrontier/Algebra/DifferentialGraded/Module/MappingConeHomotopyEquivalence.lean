@@ -39,6 +39,7 @@ it is supplied locally rather than registered as an instance.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -205,3 +206,4 @@ theorem isIso_mappingConeMap_of_isIso
   exact isIso_of_mono_of_isSplitEpi _
 
 end DifferentialGradedModule
+end Stacks

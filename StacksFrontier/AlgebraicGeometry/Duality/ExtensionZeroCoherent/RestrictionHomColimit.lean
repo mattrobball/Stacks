@@ -33,9 +33,10 @@ and Stacks 0G4Q.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -143,3 +144,4 @@ end Main
 end CategoryTheory
 
 end
+end Stacks

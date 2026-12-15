@@ -46,6 +46,7 @@ No declaration here carries a `stacks` attribute: these are steps of the proof o
 The derived categories are those of the standard model, fixed by `letI` inside the statements.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
@@ -54,7 +55,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,13 +84,14 @@ theorem isZero_homology_fibreComplex_comp_ringEquiv {A A' K : Type u} [CommRing 
 end StacksDraft.Perfect
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The residue field point of an affine object at a prime -/
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
   (p : Ideal Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) [p.IsPrime]
 
 /-- `U ⟶ S` read through `U ≅ Spec Γ(U)`, as a scheme over `S`. -/
@@ -101,8 +103,8 @@ abbrev primeSpecPoint : (primeSpecOver B S hS U).left := ⟨p, inferInstance⟩
 
 /-- The spectrum of the residue field of `Spec Γ(U)` at `𝔭` lies in the big fppf site. -/
 theorem contains_spec_residueField_primeSpecPoint :
-    B.Contains (Spec ((primeSpecOver B S hS U).left.residueField (primeSpecPoint B S hS U p))) := by
-  have hT : ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff := U.left.property
+    B.Contains (AlgebraicGeometry.Spec ((primeSpecOver B S hS U).left.residueField (primeSpecPoint B S hS U p))) := by
+  have hT : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff := U.left.property
   rw [Scheme.size_congr ((BigFppfOver.toScheme B S hS).obj U).isoSpec] at hT
   exact B.residueField_spec_contains hT _
 
@@ -115,8 +117,8 @@ abbrev primeResidueObject : BigFppfOver B S hS :=
 
 /-- The residue field point `Spec κ(𝔭)` is an affine scheme. -/
 instance isAffine_toScheme_primeResidueObject :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (primeResidueObject B S hS U p)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (primeResidueObject B S hS U p)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- **The map `Spec κ(𝔭) ⟶ U`** of the big fppf site, for a prime `𝔭` of `Γ(U)`. -/
 def primeResidueMap : primeResidueObject B S hS U p ⟶ U :=
@@ -126,7 +128,7 @@ def primeResidueMap : primeResidueObject B S hS U p ⟶ U :=
 /-- **The global functions of `Spec κ(𝔭)` are `κ(𝔭)`.** -/
 def primeResidueRingEquiv :
     Γ((BigFppfOver.toScheme B S hS).obj (primeResidueObject B S hS U p), ⊤) ≃+* p.ResidueField :=
-  (Scheme.ΓSpecIso _ ≪≫ Scheme.Spec.residueFieldIso _ _).commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso _ _).commRingCatIsoToRingEquiv
 
 /-- The composite `Γ(U) ⟶ Γ(Spec κ(𝔭)) ≅ κ(𝔭)` of the map induced by `Spec κ(𝔭) ⟶ U` with
 `primeResidueRingEquiv` is the residue map `Γ(U) ⟶ κ(𝔭)`. -/
@@ -135,19 +137,19 @@ theorem primeResidueRingEquiv_comp :
         (representedAffineCommRingCatHom B S hS (primeResidueMap B S hS U p)).hom =
       algebraMap _ p.ResidueField := by
   have h : representedAffineCommRingCatHom B S hS (primeResidueMap B S hS U p) ≫
-      (Scheme.ΓSpecIso _ ≪≫ Scheme.Spec.residueFieldIso _ _).hom =
+      (AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫ AlgebraicGeometry.Scheme.Spec.residueFieldIso _ _).hom =
         CommRingCat.ofHom (algebraMap _ p.ResidueField) := by
-    have hrw := Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField
+    have hrw := AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField
       Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) (primeSpecPoint B S hS U p)
-    change ((Spec Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).fromSpecResidueField
+    change ((AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)).fromSpecResidueField
       (primeSpecPoint B S hS U p) ≫
       ((BigFppfOver.toScheme B S hS).obj U).isoSpec.inv).appTop ≫
-      (Scheme.ΓSpecIso _ ≪≫
-        Scheme.Spec.residueFieldIso _ (primeSpecPoint B S hS U p)).hom = _
-    rw [← hrw, ← Spec.map_comp,
-      Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop, Category.assoc, Iso.trans_hom,
-      Scheme.ΓSpecIso_naturality_assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-    exact Iso.inv_hom_id_assoc (Scheme.ΓSpecIso _) _
+      (AlgebraicGeometry.Scheme.ΓSpecIso _ ≪≫
+        AlgebraicGeometry.Scheme.Spec.residueFieldIso _ (primeSpecPoint B S hS U p)).hom = _
+    rw [← hrw, ← AlgebraicGeometry.Spec.map_comp,
+      AlgebraicGeometry.Scheme.Hom.comp_appTop, Stacks.Modules.isoSpec_inv_appTop, Category.assoc, Iso.trans_hom,
+      AlgebraicGeometry.Scheme.ΓSpecIso_naturality_assoc, Category.assoc, Iso.inv_hom_id, Category.comp_id]
+    exact Iso.inv_hom_id_assoc (AlgebraicGeometry.Scheme.ΓSpecIso _) _
   exact congrArg CommRingCat.Hom.hom h
 
 end Space
@@ -176,7 +178,7 @@ isomorphism, `V` an étale chart of the base with affine scheme `Spec A`, on whi
 theorem isZero_homology_derivedExtension_primeResidueMap_of_splitting {X : CurveFamily B hZ}
     (hbc : X.HasDerivedStructureSheafBaseChange)
     (V : Space.SmallEtale B integerBase hZ (schemeSpace X.base).obj)
-    [IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
       (X.chartObject V))]
     (P : CochainComplex (Space.Modules.{u, u} B integerBase hZ
       (Space.chartSpace B integerBase hZ (schemeSpace X.base) V).obj
@@ -299,13 +301,13 @@ theorem isZero_homology_derivedExtension_primeResidueMap_of_splitting {X : Curve
     (Space.Modules.{u, u} B integerBase hZ (schemeSpace (X.baseChange h).base).obj (schemeSpace
         (X.baseChange h).base).property)
   have : Subsingleton ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange h).base) :=
-    inferInstanceAs (Subsingleton (Spec ((Space.primeSpecOver B integerBase hZ
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec ((Space.primeSpecOver B integerBase hZ
       (X.chartObject V)).left.residueField (Space.primeSpecPoint B integerBase hZ
         (X.chartObject V) p))))
-  have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange h).base) :=
-    inferInstanceAs (IsAffine (Spec _))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange h).base) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec ((Space.primeSpecOver B integerBase hZ
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange h).base) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj (X.baseChange h).base) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec ((Space.primeSpecOver B integerBase hZ
       (X.chartObject V)).left.residueField (Space.primeSpecPoint B integerBase hZ
         (X.chartObject V) p))))
   have : ((Space.smallEtaleDerivedModulePushforward B integerBase hZ (X.baseChange h).toBase).obj
@@ -386,8 +388,8 @@ theorem isZero_homology_derivedExtension_primeResidueMap_of_splitting {X : Curve
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ((BigFppfOver.toScheme B integerBase
         hZ).obj (Space.primeResidueObject B integerBase hZ (X.chartObject V) p), ⊤)) n).obj
         ((Space.representedAffineDerivedExtension B integerBase hZ g).functor.obj M))) :=
-    hZΦ.of_iso (((Space.representedAffineAssociated B integerBase hZ (Space.primeResidueObject B
-        integerBase hZ (X.chartObject V) p)).mapDerivedCategoryHomologyIso
+    hZΦ.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Space.representedAffineAssociated B integerBase hZ (Space.primeResidueObject B
+        integerBase hZ (X.chartObject V) p)))
       n).app _).symm
   refine (IsZero.iff_id_eq_zero _).2
     ((Space.representedAffineAssociatedFullyFaithful B integerBase hZ
@@ -400,3 +402,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,27 +62,29 @@ space of a scheme is T0.
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullback along a morphism of schemes of the subobject cut out by an open subscheme is
 the subobject cut out by the preimage of that open. -/
-theorem subobjectPullback_mk_opens_ι {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) :
+theorem subobjectPullback_mk_opens_ι {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) :
     (Subobject.pullback f).obj (Subobject.mk W.ι) = Subobject.mk (f ⁻¹ᵁ W).ι :=
-  Subobject.pullback_obj_mk (isPullback_morphismRestrict f W)
+  Subobject.pullback_obj_mk (AlgebraicGeometry.isPullback_morphismRestrict f W)
 
 /-- The arrow of the subobject of a scheme cut out by an open subscheme is an open
 immersion. -/
-theorem isOpenImmersion_subobjectMk_opens_arrow {X : Scheme.{u}} (W : X.Opens) :
-    IsOpenImmersion (Subobject.mk W.ι).arrow := by
-  have hRI : MorphismProperty.RespectsIso (@IsOpenImmersion.{u}) :=
+theorem isOpenImmersion_subobjectMk_opens_arrow {X : AlgebraicGeometry.Scheme.{u}} (W : X.Opens) :
+    AlgebraicGeometry.IsOpenImmersion (Subobject.mk W.ι).arrow := by
+  have hRI : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsOpenImmersion.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  refine (MorphismProperty.cancel_left_of_respectsIso (@IsOpenImmersion.{u})
+  refine (MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.IsOpenImmersion.{u})
     (Subobject.underlyingIso W.ι).inv _).1 ?_
   rw [Subobject.underlyingIso_arrow]
   infer_instance
@@ -93,12 +95,12 @@ is contained in an affine open has an invariant affine open neighbourhood, invar
 that an arrow of the relation has its source in the open exactly when it has its target
 there. -/
 @[sga "1 V 1.8" "special case"]
-theorem exists_isAffineOpen_invariant_of_isFiniteLocallyFree {S : Scheme.{u}} {R U : Over S}
+theorem exists_isAffineOpen_invariant_of_isFiniteLocallyFree {S : AlgebraicGeometry.Scheme.{u}} {R U : Over S}
     (t s : R ⟶ U) [Stacks.Morphisms.IsFiniteLocallyFree s.left]
     [Stacks.Morphisms.IsFiniteLocallyFree t.left] [IsEquivalenceRelation t s] (x : U.left)
-    (W : U.left.Opens) (hW : IsAffineOpen W)
+    (W : U.left.Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
     (horbit : ∀ r : R.left, s.left.base r = x → t.left.base r ∈ W) :
-    ∃ V : U.left.Opens, IsAffineOpen V ∧ x ∈ V ∧
+    ∃ V : U.left.Opens, AlgebraicGeometry.IsAffineOpen V ∧ x ∈ V ∧
       ∀ r : R.left, (s.left.base r ∈ V ↔ t.left.base r ∈ V) := by
   classical
   set j : Stacks.Groupoids.PreRelation R U := prod.lift t s with hj
@@ -128,7 +130,7 @@ theorem exists_isAffineOpen_invariant_of_isFiniteLocallyFree {S : Scheme.{u}} {R
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A point of an étale scheme chart lying above a point of codimension zero is the generic
@@ -157,7 +159,7 @@ theorem exists_isAffineOpen_fiber_subset (hF : IsAlgebraicSpace B S hS F)
     (hqcsnd : IsQuasiCompact B S hS (pullback.snd q q))
     (hUqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj U))
     {x : points B S hS F} (hx : localRingDimension B S hS x = 0) :
-    ∃ W : ((BigFppfOver.toScheme B S hS).obj U).Opens, IsAffineOpen W ∧
+    ∃ W : ((BigFppfOver.toScheme B S hS).obj U).Opens, AlgebraicGeometry.IsAffineOpen W ∧
       ∀ a : points B S hS (yoneda.obj U), pointsMap B S hS (yoneda.obj U) q a = x →
         pointsToScheme B S hS U a ∈ W := by
   classical
@@ -197,3 +199,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

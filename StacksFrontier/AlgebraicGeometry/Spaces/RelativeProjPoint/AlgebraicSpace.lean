@@ -58,15 +58,17 @@ sheaf of graded algebras: `AlgebraicGeometry.Space.RelativeProjSituation.shrinkP
 * [Stacks Project, Tag 084B](https://stacks.math.columbia.edu/tag/084B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u m
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -174,3 +176,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

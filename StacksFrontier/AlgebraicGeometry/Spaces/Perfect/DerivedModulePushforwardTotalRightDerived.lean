@@ -18,6 +18,7 @@ the same functor on the homotopy category, so they are canonically isomorphic.
 * `AlgebraicGeometry.Space.totalRightDerivedModulePushforwardIso`: the isomorphism.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isRightDerivedFunctor_derivedModulePushforward
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -25,16 +26,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS}
 
 /-- **The two spellings of `Rf_*` agree**: the total right derived functor of the direct image of
 modules is the derived direct image of the morphism of small étale ringed topoi, both being right
@@ -51,3 +53,4 @@ def totalRightDerivedModulePushforwardIso (f : X ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

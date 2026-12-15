@@ -25,16 +25,18 @@ have, and are kept in a module of their own so that its header is unchanged.
 * `isLimitPreservingOverTerminal_product`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w uC vC vI wI v₂ u₂
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-! ### The self-product at free universes -/
 
@@ -47,7 +49,7 @@ target of the structure morphism being the site itself. This is the converse of
 universes of `𝒴` free, because neither condition names the target as an object of the
 2-category. -/
 theorem isLimitPreservingOverTerminal_of_descentObj
-    (𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS))
     (h : ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
       (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
       IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
@@ -85,15 +87,15 @@ a pair of objects of `𝒴` there together with a vertical comparison of their b
 it is descending the two components, which is `Deformation.Artin.descentObj_twoFibreProduct` over
 the identity functor of the site. -/
 theorem isLimitPreservingOverTerminal_product
-    (𝒴 : CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₂, u + 1, u₂} (BigFppfOver B S hS))
     (h𝒴 : Deformation.Artin.IsLimitPreserving.{u, v, w, u₂, v₂} B S hS 𝒴) :
     IsLimitPreservingOverTerminal.{u, v, w} B S hS
-      (CatFiberedInGroupoids.product 𝒴 𝒴) := by
+      (CategoryTheory.CatFiberedInGroupoids.product 𝒴 𝒴) := by
   apply isLimitPreservingOverTerminal_of_descentObj
   intro I _ _ D c hc
   let : 𝒴.val.p.IsFibered := 𝒴.isFiberedInGroupoids.isFibered
   let : Functor.IsFibered (𝟭 (BigFppfOver B S hS)) :=
-    Functor.isFiberedInGroupoids_id.isFibered
+    CategoryTheory.Functor.isFiberedInGroupoids_id.isFibered
   let := h𝒴 I D c hc
   let : (Deformation.Artin.colimitComparison (𝟭 (BigFppfOver B S hS))
       (D ⋙ BigAffineFppf.inclusion B S hS)
@@ -104,7 +106,7 @@ theorem isLimitPreservingOverTerminal_product
       ((BigAffineFppf.inclusion B S hS).mapCone c) :=
     Deformation.Artin.descentObj_of_essSurj 𝒴.val.p _ _
   exact Deformation.Artin.descentObj_twoFibreProduct 𝒴.val.p
-    (𝟭 (BigFppfOver B S hS)) 𝒴.val.p Functor.isFiberedInGroupoids_id
+    (𝟭 (BigFppfOver B S hS)) 𝒴.val.p CategoryTheory.Functor.isFiberedInGroupoids_id
     𝒴.val.p 𝒴.val.p (Functor.comp_id _) (Functor.comp_id _)
     (D ⋙ BigAffineFppf.inclusion B S hS)
     ((BigAffineFppf.inclusion B S hS).mapCone c) hobj hobj
@@ -112,3 +114,4 @@ theorem isLimitPreservingOverTerminal_product
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -53,10 +53,11 @@ differential, so that `H⁰(NL^∧_{A/B}) ⊗_A (A')^ = H⁰(NL^∧_{(A')^/B})`;
 * [Stacks Project, Tag 0AJU](https://stacks.math.columbia.edu/tag/0AJU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TopologicalRing Rig.CompletedPolynomialPresentation
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -659,3 +660,4 @@ public theorem rigEtale_propertyIsLocalNoetherian :
 end Rig
 
 end
+end Stacks

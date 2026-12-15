@@ -61,20 +61,22 @@ groupoids, so `CategoryTheory.Functor.IsFiberedInGroupoids.fiber_isGroupoid` app
 * [Stacks Project, Tag 0EX9](https://stacks.math.columbia.edu/tag/0EX9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigHOver
 
-variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigHSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {𝒳 : Type t} [Category.{v} 𝒳] {p : 𝒳 ⥤ BigHOver B S hS} [p.IsFibered]
 variable {U : BigHOver B S hS} {I : Type (u + 1)} {V : I → BigHOver B S hS} {f : ∀ i, V i ⟶ U}
-variable {D : (Functor.IsFibered.pullbackPseudofunctor p).DescentData f}
+variable {D : (CategoryTheory.Functor.IsFibered.pullbackPseudofunctor p).DescentData f}
 variable {W : BigHOver B S hS} {F : W ⟶ U} {K : Type (u + 1)} {Wc : K → BigHOver B S hS}
   {γ : ∀ c, Wc c ⟶ W} {Fc : ∀ c, Wc c ⟶ U}
 
@@ -90,22 +92,22 @@ identification of `y` with the object of the solution over `W c`, and then the i
 solution carries. -/
 public def glueLocalMor {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W}
     (hFc : ∀ c, γ c ≫ F = Fc c)
-    (β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (c : K) ⦃T : BigHOver B S hS⦄
+    (β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (c : K) ⦃T : BigHOver B S hS⦄
     (ε : T ⟶ Wc c) (r : T ⟶ W) (hr : ε ≫ γ c = r) (i : I) (ζ : T ⟶ V i) (qq : T ⟶ U)
     (hqq : r ≫ F = qq) (hζ : ζ ≫ f i = qq) :
-    Functor.pullbackFiber p y r ⟶ Functor.pullbackFiber p (descentObj D i) ζ :=
-  (Functor.pullbackFiberCompIso' y (γ c) ε r hr).inv ≫ Functor.pullbackFiberHom (β c).hom ε ≫
+    CategoryTheory.Functor.pullbackFiber p y r ⟶ CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ :=
+  (CategoryTheory.Functor.pullbackFiberCompIso' y (γ c) ε r hr).inv ≫ CategoryTheory.Functor.pullbackFiberHom (β c).hom ε ≫
     ((s c).iso i ε ζ qq (by rw [← hFc c, ← Category.assoc, hr]; exact hqq) hζ).hom
 
 /-- `AlgebraicGeometry.BigHOver.DescentSolution.glueLocalMor` unfolded, with the factorization of
 the composite into `U` through the member of the covering supplied explicitly. -/
 public theorem glueLocalMor_eq {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W}
     (hFc : ∀ c, γ c ≫ F = Fc c)
-    (β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (c : K) ⦃T : BigHOver B S hS⦄
+    (β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (c : K) ⦃T : BigHOver B S hS⦄
     (ε : T ⟶ Wc c) (r : T ⟶ W) (hr : ε ≫ γ c = r) (i : I) (ζ : T ⟶ V i) (qq : T ⟶ U)
     (hqq : r ≫ F = qq) (hζ : ζ ≫ f i = qq) (hεq : ε ≫ Fc c = qq) :
     glueLocalMor hFc β c ε r hr i ζ qq hqq hζ =
-      (Functor.pullbackFiberCompIso' y (γ c) ε r hr).inv ≫ Functor.pullbackFiberHom (β c).hom ε ≫
+      (CategoryTheory.Functor.pullbackFiberCompIso' y (γ c) ε r hr).inv ≫ CategoryTheory.Functor.pullbackFiberHom (β c).hom ε ≫
         ((s c).iso i ε ζ qq hεq hζ).hom := rfl
 
 /-- Factoring a composite through `g` and then through a member `Fc` of the covering. -/
@@ -123,21 +125,21 @@ private theorem pullback_fst_comp_comp_comp_eq {C : Type*} [Category C] {X Y Z Z
 /-- **The local comparisons are compatible with base change.** -/
 public theorem glueLocalMor_baseChange {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W}
     (hFc : ∀ c, γ c ≫ F = Fc c)
-    (β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (c : K) ⦃T T' : BigHOver B S hS⦄
+    (β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (c : K) ⦃T T' : BigHOver B S hS⦄
     (ε : T ⟶ Wc c) (r : T ⟶ W) (hr : ε ≫ γ c = r) (i : I) (ζ : T ⟶ V i) (qq : T ⟶ U)
     (hqq : r ≫ F = qq) (hζ : ζ ≫ f i = qq) (μ : T' ⟶ T) (ε' : T' ⟶ Wc c) (hε' : μ ≫ ε = ε')
     (r' : T' ⟶ W) (hr' : μ ≫ r = r') (hrr : ε' ≫ γ c = r') (ζ' : T' ⟶ V i) (hζ' : μ ≫ ζ = ζ')
     (qq' : T' ⟶ U) (hqq' : r' ≫ F = qq') (hζq : ζ' ≫ f i = qq') :
-    Functor.baseChangeFiberMor (glueLocalMor hFc β c ε r hr i ζ qq hqq hζ) μ r' hr' ζ' hζ' =
+    CategoryTheory.Functor.baseChangeFiberMor (glueLocalMor hFc β c ε r hr i ζ qq hqq hζ) μ r' hr' ζ' hζ' =
       glueLocalMor hFc β c ε' r' hrr i ζ' qq' hqq' hζq := by
   have hεq := comp_eq_of_comp_comp_eq (hFc c) hr hqq
   have hεq' := comp_eq_of_comp_comp_eq (hFc c) hrr hqq'
   rw [glueLocalMor_eq hFc β c ε r hr i ζ qq hqq hζ hεq,
     glueLocalMor_eq hFc β c ε' r' hrr i ζ' qq' hqq' hζq hεq',
-    Functor.baseChangeFiberMor_comp _ _ μ r' hr' ε' hε' ζ' hζ',
-    Functor.baseChangeFiberMor_comp _ _ μ ε' hε' ε' hε' ζ' hζ',
+    CategoryTheory.Functor.baseChangeFiberMor_comp _ _ μ r' hr' ε' hε' ζ' hζ',
+    CategoryTheory.Functor.baseChangeFiberMor_comp _ _ μ ε' hε' ε' hε' ζ' hζ',
     baseChangeFiberMor_pullbackFiberCompIso'_inv y (γ c) ε r hr μ ε' hε' r' hrr hr',
-    ← Functor.pullbackFiberHom_eq_baseChangeFiberMor (β c).hom ε μ ε' hε',
+    ← CategoryTheory.Functor.pullbackFiberHom_eq_baseChangeFiberMor (β c).hom ε μ ε' hε',
     (s c).iso_baseChange i ε ζ qq hεq hζ μ ε' hε' ζ' hζ' qq' hεq' hζq]
 
 /-! ### The glued morphisms -/
@@ -148,25 +150,25 @@ pullback of `y` along `δ : Z ⟶ W` and the chosen pullback of the object of `D
 to a member of the covering is the local comparison read through that member. -/
 public def IsGlueMor {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W}
     (hFc : ∀ c, γ c ≫ F = Fc c)
-    (β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (i : I) ⦃Z : BigHOver B S hS⦄
+    (β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj) (i : I) ⦃Z : BigHOver B S hS⦄
     (δ : Z ⟶ W) (ζ : Z ⟶ V i) (_q : Z ⟶ U)
-    (M : Functor.pullbackFiber p y δ ⟶ Functor.pullbackFiber p (descentObj D i) ζ) : Prop :=
+    (M : CategoryTheory.Functor.pullbackFiber p y δ ⟶ CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ) : Prop :=
   ∀ (c : K) ⦃T : BigHOver B S hS⦄ (σ : T ⟶ Wc c) (π : T ⟶ Z) (r : T ⟶ W) (hσ : σ ≫ γ c = r)
     (hπ : π ≫ δ = r) (ζ' : T ⟶ V i) (hζ' : π ≫ ζ = ζ') (qq : T ⟶ U) (hqq : r ≫ F = qq)
     (hζq : ζ' ≫ f i = qq),
-    Functor.baseChangeFiberMor M π r hπ ζ' hζ' = glueLocalMor hFc β c σ r hσ i ζ' qq hqq hζq
+    CategoryTheory.Functor.baseChangeFiberMor M π r hπ ζ' hζ' = glueLocalMor hFc β c σ r hσ i ζ' qq hqq hζq
 
 /-- **A base change of a glued morphism glues the local comparisons.** -/
 public theorem IsGlueMor.baseChange {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W}
     {hFc : ∀ c, γ c ≫ F = Fc c}
-    {β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj} {i : I} ⦃Z Z' : BigHOver B S hS⦄
+    {β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj} {i : I} ⦃Z Z' : BigHOver B S hS⦄
     {δ : Z ⟶ W} {ζ : Z ⟶ V i} {q : Z ⟶ U}
-    {M : Functor.pullbackFiber p y δ ⟶ Functor.pullbackFiber p (descentObj D i) ζ}
+    {M : CategoryTheory.Functor.pullbackFiber p y δ ⟶ CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ}
     (hM : IsGlueMor hFc β i δ ζ q M) (κ : Z' ⟶ Z) (δ' : Z' ⟶ W) (hδ' : κ ≫ δ = δ')
     (ζ' : Z' ⟶ V i) (hζ' : κ ≫ ζ = ζ') (q' : Z' ⟶ U) :
-    IsGlueMor hFc β i δ' ζ' q' (Functor.baseChangeFiberMor M κ δ' hδ' ζ' hζ') := by
+    IsGlueMor hFc β i δ' ζ' q' (CategoryTheory.Functor.baseChangeFiberMor M κ δ' hδ' ζ' hζ') := by
   intro c T σ π r hσ hπ ζ'' hζ'' qq hqq hζq
-  rw [Functor.baseChangeFiberMor_baseChangeFiberMor M κ δ' hδ' ζ' hζ' π r hπ ζ'' hζ'']
+  rw [CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor M κ δ' hδ' ζ' hζ' π r hπ ζ'' hζ'']
   exact hM c σ (π ≫ κ) r hσ (by rw [Category.assoc, hδ']; exact hπ) ζ''
     (by rw [Category.assoc, hζ']; exact hζ'') qq hqq hζq
 
@@ -189,9 +191,9 @@ public theorem IsGlueMor.eq
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     (hcov : Sieve.ofArrows Wc γ ∈ BigHOver.topology B S hS W)
     {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W} {hFc : ∀ c, γ c ≫ F = Fc c}
-    {β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj} {i : I} ⦃Z : BigHOver B S hS⦄
+    {β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj} {i : I} ⦃Z : BigHOver B S hS⦄
     {δ : Z ⟶ W} {ζ : Z ⟶ V i} {q : Z ⟶ U} (h₁ : δ ≫ F = q) (h₂ : ζ ≫ f i = q)
-    {M M' : Functor.pullbackFiber p y δ ⟶ Functor.pullbackFiber p (descentObj D i) ζ}
+    {M M' : CategoryTheory.Functor.pullbackFiber p y δ ⟶ CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ}
     (hM : IsGlueMor hFc β i δ ζ q M) (hM' : IsGlueMor hFc β i δ ζ q M') : M = M' := by
   refine eq_of_pullbackFiberHom_eq_of_covering h1 h2 h3 h4 M M'
     (fun c ↦ Limits.pullback.snd (γ c) δ)
@@ -220,14 +222,14 @@ public theorem exists_isGlueMor
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     (hcov : Sieve.ofArrows Wc γ ∈ BigHOver.topology B S hS W)
     {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W} (hFc : ∀ c, γ c ≫ F = Fc c)
-    (β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj)
+    (β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj)
     (hβ : ∀ (c c' : K) (T : BigHOver B S hS) (ε : T ⟶ Wc c) (ε' : T ⟶ Wc c') (r : T ⟶ W)
       (hr : ε ≫ γ c = r) (hr' : ε' ≫ γ c' = r) (i : I) (ζ : T ⟶ V i) (qq : T ⟶ U)
       (hqq : r ≫ F = qq) (hζ : ζ ≫ f i = qq),
       glueLocalMor hFc β c ε r hr i ζ qq hqq hζ = glueLocalMor hFc β c' ε' r hr' i ζ qq hqq hζ)
     (i : I) ⦃Z : BigHOver B S hS⦄ (δ : Z ⟶ W) (ζ : Z ⟶ V i) (q : Z ⟶ U) (h₁ : δ ≫ F = q)
     (h₂ : ζ ≫ f i = q) :
-    ∃ M : Functor.pullbackFiber p y δ ⟶ Functor.pullbackFiber p (descentObj D i) ζ,
+    ∃ M : CategoryTheory.Functor.pullbackFiber p y δ ⟶ CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ,
       IsGlueMor hFc β i δ ζ q M := by
   classical
   have hπ : ∀ c, Limits.pullback.snd (γ c) δ ≫ δ = Limits.pullback.fst (γ c) δ ≫ γ c :=
@@ -237,29 +239,29 @@ public theorem exists_isGlueMor
     fun c ↦ by rw [Category.assoc, h₂]
   -- the prescribed morphism over the canonical fibre product `W c ×_W Z`, read between the
   -- iterated chosen pullbacks
-  let ψ : ∀ c, Functor.pullbackFiber p (Functor.pullbackFiber p y δ)
+  let ψ : ∀ c, CategoryTheory.Functor.pullbackFiber p (CategoryTheory.Functor.pullbackFiber p y δ)
         (Limits.pullback.snd (γ c) δ) ⟶
-      Functor.pullbackFiber p (Functor.pullbackFiber p (descentObj D i) ζ)
+      CategoryTheory.Functor.pullbackFiber p (CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ)
         (Limits.pullback.snd (γ c) δ) := fun c ↦
-    (Functor.pullbackFiberCompIso' y δ (Limits.pullback.snd (γ c) δ) _ (hπ c)).hom ≫
+    (CategoryTheory.Functor.pullbackFiberCompIso' y δ (Limits.pullback.snd (γ c) δ) _ (hπ c)).hom ≫
       glueLocalMor hFc β c (Limits.pullback.fst (γ c) δ) _ rfl i _ _ (hqq c) (hζq c) ≫
-        (Functor.pullbackFiberCompIso' (descentObj D i) ζ (Limits.pullback.snd (γ c) δ)
+        (CategoryTheory.Functor.pullbackFiberCompIso' (descentObj D i) ζ (Limits.pullback.snd (γ c) δ)
           _ rfl).inv
-  have hψ : ∀ c, ψ c = (Functor.pullbackFiberCompIso' y δ (Limits.pullback.snd (γ c) δ)
+  have hψ : ∀ c, ψ c = (CategoryTheory.Functor.pullbackFiberCompIso' y δ (Limits.pullback.snd (γ c) δ)
         _ (hπ c)).hom ≫
       glueLocalMor hFc β c (Limits.pullback.fst (γ c) δ) _ rfl i _ _ (hqq c) (hζq c) ≫
-        (Functor.pullbackFiberCompIso' (descentObj D i) ζ (Limits.pullback.snd (γ c) δ)
+        (CategoryTheory.Functor.pullbackFiberCompIso' (descentObj D i) ζ (Limits.pullback.snd (γ c) δ)
           _ rfl).inv := fun c ↦ rfl
   -- the base change of a prescribed morphism to an arbitrary further object
   have key : ∀ (c : K) (T : BigHOver B S hS) (μ : T ⟶ Limits.pullback (γ c) δ) (ρ : T ⟶ Z)
       (hρ : μ ≫ Limits.pullback.snd (γ c) δ = ρ) (hrρ : (ρ ≫ δ) ≫ F = ρ ≫ q)
       (hζρ : (ρ ≫ ζ) ≫ f i = ρ ≫ q)
       (hμσ : (μ ≫ Limits.pullback.fst (γ c) δ) ≫ γ c = ρ ≫ δ),
-      Functor.baseChangeFiberMor (ψ c) μ ρ hρ ρ hρ =
-        (Functor.pullbackFiberCompIso' y δ ρ (ρ ≫ δ) rfl).hom ≫
+      CategoryTheory.Functor.baseChangeFiberMor (ψ c) μ ρ hρ ρ hρ =
+        (CategoryTheory.Functor.pullbackFiberCompIso' y δ ρ (ρ ≫ δ) rfl).hom ≫
           glueLocalMor hFc β c (μ ≫ Limits.pullback.fst (γ c) δ) (ρ ≫ δ) hμσ i (ρ ≫ ζ) (ρ ≫ q)
               hrρ hζρ ≫
-            (Functor.pullbackFiberCompIso' (descentObj D i) ζ ρ (ρ ≫ ζ) rfl).inv := by
+            (CategoryTheory.Functor.pullbackFiberCompIso' (descentObj D i) ζ ρ (ρ ≫ ζ) rfl).inv := by
     intro c T μ ρ hρ hrρ hζρ hμσ
     have hmid : μ ≫ Limits.pullback.fst (γ c) δ ≫ γ c = ρ ≫ δ := by
       rw [← Category.assoc]; exact hμσ
@@ -275,8 +277,8 @@ public theorem exists_isGlueMor
       (μ' : T ⟶ Limits.pullback (γ c') δ) (ρ : T ⟶ Z)
       (hρ : μ ≫ Limits.pullback.snd (γ c) δ = ρ)
       (hρ' : μ' ≫ Limits.pullback.snd (γ c') δ = ρ),
-      Functor.baseChangeFiberMor (ψ c) μ ρ hρ ρ hρ =
-        Functor.baseChangeFiberMor (ψ c') μ' ρ hρ' ρ hρ' := by
+      CategoryTheory.Functor.baseChangeFiberMor (ψ c) μ ρ hρ ρ hρ =
+        CategoryTheory.Functor.baseChangeFiberMor (ψ c') μ' ρ hρ' ρ hρ' := by
     intro c c' T μ μ' ρ hρ hρ'
     have hrρ : (ρ ≫ δ) ≫ F = ρ ≫ q := by rw [Category.assoc, h₁]
     have hζρ : (ρ ≫ ζ) ≫ f i = ρ ≫ q := by rw [Category.assoc, h₂]
@@ -291,10 +293,10 @@ public theorem exists_isGlueMor
     (sieve_ofArrows_pullback_mem_topology_covering hcov δ) (ψ := ψ)
     (fun c c' T μ μ' ρ hρ hρ' ↦ hcompat c c' T μ μ' ρ hρ hρ')
   -- the gluing property at the canonical fibre products
-  have hweak : ∀ c, Functor.baseChangeFiberMor M (Limits.pullback.snd (γ c) δ) _ (hπ c) _ rfl =
+  have hweak : ∀ c, CategoryTheory.Functor.baseChangeFiberMor M (Limits.pullback.snd (γ c) δ) _ (hπ c) _ rfl =
       glueLocalMor hFc β c (Limits.pullback.fst (γ c) δ) _ rfl i _ _ (hqq c) (hζq c) := by
     intro c
-    rw [Functor.baseChangeFiberMor, hMψ c, hψ c, ← Category.assoc, ← Category.assoc,
+    rw [CategoryTheory.Functor.baseChangeFiberMor, hMψ c, hψ c, ← Category.assoc, ← Category.assoc,
       Iso.inv_hom_id, Category.id_comp, Category.assoc,
       Iso.inv_hom_id, Category.comp_id]
   refine ⟨M, fun c T σ π r hσ hπ' ζ' hζ' qq hqq' hζq' ↦ ?_⟩
@@ -309,9 +311,9 @@ public theorem exists_isGlueMor
   have hmid' : Limits.pullback.lift σ π hlift ≫ Limits.pullback.snd (γ c) δ ≫ ζ = ζ' := by
     rw [← Category.assoc, hls, hζ']
   have hstep := congrArg
-    (fun ξ ↦ Functor.baseChangeFiberMor ξ (Limits.pullback.lift σ π hlift) r hmid ζ' hmid')
+    (fun ξ ↦ CategoryTheory.Functor.baseChangeFiberMor ξ (Limits.pullback.lift σ π hlift) r hmid ζ' hmid')
     (hweak c)
-  rw [Functor.baseChangeFiberMor_baseChangeFiberMor M (Limits.pullback.snd (γ c) δ) _ (hπ c)
+  rw [CategoryTheory.Functor.baseChangeFiberMor_baseChangeFiberMor M (Limits.pullback.snd (γ c) δ) _ (hπ c)
       _ rfl (Limits.pullback.lift σ π hlift) r hmid ζ' hmid',
     glueLocalMor_baseChange hFc β c (Limits.pullback.fst (γ c) δ) _ rfl i _ _ (hqq c) (hζq c)
       (Limits.pullback.lift σ π hlift) σ hlf r hmid hσ ζ' hmid' qq hqq' hζq'] at hstep
@@ -319,7 +321,7 @@ public theorem exists_isGlueMor
     rw [hls]; exact hπ'
   have hmid3 : (Limits.pullback.lift σ π hlift ≫ Limits.pullback.snd (γ c) δ) ≫ ζ = ζ' := by
     rw [hls]; exact hζ'
-  rw [Functor.baseChangeFiberMor_congr M hls.symm hπ' hmid2 hζ' hmid3]
+  rw [CategoryTheory.Functor.baseChangeFiberMor_congr M hls.symm hπ' hmid2 hζ' hmid3]
   exact hstep
 
 end DescentSolution
@@ -344,7 +346,7 @@ public theorem nonempty_descentSolution_of_covering
     (h4 : IsTwoGeneratorAlmostBlowUpStack B S hS p)
     (hcov : Sieve.ofArrows Wc γ ∈ BigHOver.topology B S hS W)
     {s : ∀ c, DescentSolution D (Fc c)} {y : p.Fiber W} (hFc : ∀ c, γ c ≫ F = Fc c)
-    (β : ∀ c, Functor.pullbackFiber p y (γ c) ≅ (s c).obj)
+    (β : ∀ c, CategoryTheory.Functor.pullbackFiber p y (γ c) ≅ (s c).obj)
     (hβ : ∀ (c c' : K) (T : BigHOver B S hS) (ε : T ⟶ Wc c) (ε' : T ⟶ Wc c') (r : T ⟶ W)
       (hr : ε ≫ γ c = r) (hr' : ε' ≫ γ c' = r) (i : I) (ζ : T ⟶ V i) (qq : T ⟶ U)
       (hqq : r ≫ F = qq) (hζ : ζ ≫ f i = qq),
@@ -355,7 +357,7 @@ public theorem nonempty_descentSolution_of_covering
     h1.isFiberedInGroupoids.fiber_isGroupoid
   have hex : ∀ (i : I) (Z : BigHOver B S hS) (δ : Z ⟶ W) (ζ : Z ⟶ V i) (q : Z ⟶ U)
       (h₁ : δ ≫ F = q) (h₂ : ζ ≫ f i = q),
-      ∃ e : Functor.pullbackFiber p y δ ≅ Functor.pullbackFiber p (descentObj D i) ζ,
+      ∃ e : CategoryTheory.Functor.pullbackFiber p y δ ≅ CategoryTheory.Functor.pullbackFiber p (descentObj D i) ζ,
         IsGlueMor hFc β i δ ζ q e.hom := by
     intro i Z δ ζ q h₁ h₂
     obtain ⟨M, hM⟩ := exists_isGlueMor h1 h2 h3 h4 hcov hFc β hβ i δ ζ q h₁ h₂
@@ -373,7 +375,7 @@ public theorem nonempty_descentSolution_of_covering
     have hζ₁ : (π ≫ ζ) ≫ f i = qq := by
       rw [Category.assoc, h', ← hqq, ← hπ, Category.assoc, h]
     have hεq := comp_eq_of_comp_comp_eq (hFc c) hσ hqq
-    rw [Functor.baseChangeFiberMor_comp _ _ π r hπ (π ≫ ζ) rfl ζ₂ hζ₂,
+    rw [CategoryTheory.Functor.baseChangeFiberMor_comp _ _ π r hπ (π ≫ ζ) rfl ζ₂ hζ₂,
       he i Z δ ζ q h h' c σ π r hσ hπ (π ≫ ζ) rfl qq hqq hζ₁,
       descentIso_baseChange i j ζ ζ' q h' h'' π (π ≫ ζ) rfl ζ₂ hζ₂ qq hζ₁ hζq,
       glueLocalMor_eq hFc β c σ r hσ i (π ≫ ζ) qq hqq hζ₁ hεq,
@@ -388,3 +390,4 @@ end BigHOver
 end AlgebraicGeometry
 
 end
+end Stacks

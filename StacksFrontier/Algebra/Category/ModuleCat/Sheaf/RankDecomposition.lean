@@ -144,7 +144,7 @@ theorem isClopen_rankStratum (i : ℕ) : IsClopen (rankStratum F hO i : Set X) :
 
 /-- The rank loci are pairwise disjoint. -/
 theorem rankStratum_disjoint :
-    Pairwise (Function.onFun Disjoint fun i : ℕ => (rankStratum F hO i : Set X)) := by
+    _root_.Pairwise (Function.onFun Disjoint fun i : ℕ => (rankStratum F hO i : Set X)) := by
   intro i j hij
   refine Set.disjoint_left.mpr fun x hxi hxj => hij ?_
   exact (mem_rankStratum F hO |>.mp hxi).symm.trans (mem_rankStratum F hO |>.mp hxj)
@@ -187,7 +187,7 @@ the tag is `Stacks.SheafOfModules.rank_and_determinant_of_vect`. -/
 theorem rankDecomposition :
     IsLocallyConstant (⇑(finiteLocallyFreeRank F hO)) ∧
       (∀ i : ℕ, IsClopen (rankStratum F hO i : Set X)) ∧
-      Pairwise (Function.onFun Disjoint fun i : ℕ => (rankStratum F hO i : Set X)) ∧
+      _root_.Pairwise (Function.onFun Disjoint fun i : ℕ => (rankStratum F hO i : Set X)) ∧
       (⨆ i : ℕ, rankStratum F hO i) = ⊤ ∧
       ∀ (i : ℕ) (x : X), x ∈ rankStratum F hO i →
         ∃ (V : Opens X) (_ : x ∈ V) (_ : V ≤ rankStratum F hO i) (I : Type u),

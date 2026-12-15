@@ -57,13 +57,15 @@ reason.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -73,7 +75,7 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (hf : (B.inclusion.map f).appTop =
     g.globalSectionsMap (SmallEtale.finalIsTerminal B X.obj X.property)
       (SmallEtale.finalIsTerminal B Y.obj Y.property))
-  [IsAffine Y.obj]
+  [AlgebraicGeometry.IsAffine Y.obj]
 
 include hf in
 /-- **The comparison of step (3) of Stacks 04I6, read at an object of the small affine
@@ -91,7 +93,7 @@ include hf in
 /-- `AlgebraicGeometry.affineComparisonSheafHom` is `AlgebraicGeometry.comparisonSheafHom`, for
 any affineness instance on the underlying chart. -/
 theorem affineComparisonSheafHom_eq (V₀ : SmallAffineEtale B Y.obj Y.property)
-    [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V₀.obj)] :
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V₀.obj)] :
     affineComparisonSheafHom B g f hf V₀ = comparisonSheafHom B g f hf V₀.obj :=
   rfl
 
@@ -110,9 +112,9 @@ theorem affineComparisonSheafHom_naturality {V₀ V₀' : SmallAffineEtale B Y.o
             ((SmallAffineEtale.inclusion B Y.obj Y.property).map k)) :=
   have := V₀.property
   have := V₀'.property
-  have : IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj
       ((SmallAffineEtale.inclusion B Y.obj Y.property).obj V₀)) := V₀.property
-  have : IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj
+  have : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj
       ((SmallAffineEtale.inclusion B Y.obj Y.property).obj V₀')) := V₀'.property
   comparisonSheafHom_naturality_chart B g f hf V₀.obj
     ((SmallAffineEtale.inclusion B Y.obj Y.property).map k)
@@ -149,3 +151,4 @@ def affineRepresentableComparisonOfIsIso
 end AlgebraicGeometry
 
 end
+end Stacks

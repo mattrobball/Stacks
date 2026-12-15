@@ -89,7 +89,7 @@ below keeps the zero morphism, nothing stated about it asking for more.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AssociatedSheaf
 open Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.DerivedSectionsLeray

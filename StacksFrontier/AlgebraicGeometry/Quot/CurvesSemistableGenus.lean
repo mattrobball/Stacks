@@ -106,11 +106,13 @@ field-valued point depend only on the underlying point of the base.
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -124,7 +126,7 @@ theorem isProper_toScheme_map_of_isPullback (X : CurveFamily B hZ)
     {W V : BigFppfOver B integerBase hZ} (z : yoneda.obj W ⟶ (schemeSpace X.base).obj)
     (v : V ⟶ W) (q : yoneda.obj V ⟶ X.total.obj)
     (h : IsPullback q (yoneda.map v) X.toBase.hom z) :
-    IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := by
+    AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := by
   have h₁ : Space.IsProper B integerBase hZ (yoneda.map v) :=
     (Space.isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback
       (Space.isPullback_homMk B integerBase hZ X.total.property
@@ -179,11 +181,11 @@ theorem genus_eq_of_dominates (X : CurveFamily B hZ)
     IsPullback.of_right (h₁₂ := q) (h₂₂ := yonedaEquiv.symm p.value)
       (v₁₃ := X.toBase.hom) (by rwa [hl₁, ← hr]) (by rw [hl₂, Functor.map_comp]) hV
   have hsqS := isPullback_toScheme_map_preimage hsq
-  have hFf : F.map f = Spec.map (CommRingCat.ofHom (Spec.preimage (F.map f)).hom) := by
+  have hFf : F.map f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Spec.preimage (F.map f)).hom) := by
     simp
   have := X.isProper_toScheme_map_of_isPullback _ v q hV
   rw [hFf] at hsqS
-  exact genus_eq_of_isPullback p.carrier r.carrier (Spec.preimage (F.map f)).hom
+  exact genus_eq_of_isPullback p.carrier r.carrier (AlgebraicGeometry.Spec.preimage (F.map f)).hom
     _ (F.map w) (F.map v) hsqS
 
 /-- **The genus of a fibre does not depend on its presentation.** Two schemes presenting the
@@ -220,7 +222,7 @@ theorem isPullback_comp_totalMap {X Y : CurveFamily B hZ} (φ : X ⟶ Y)
 satisfies `P` then so does the fibre of `Y` at the image of `p`: the fibre of `X` at `p` is the
 fibre of `Y` at the image point. -/
 theorem hasFibreSatisfying_map
-    {P : ∀ (k : Type u) [Field k] {V : Scheme.{u}}, (V ⟶ Spec (.of k)) → Prop}
+    {P : ∀ (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}, (V ⟶ AlgebraicGeometry.Spec (.of k)) → Prop}
     {X Y : CurveFamily B hZ} (φ : X ⟶ Y)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
     (hX : X.HasFibreSatisfying B hZ P p) :
@@ -233,7 +235,7 @@ theorem hasFibreSatisfying_map
 of curves, the fibre of `X` at a field-valued point of its base satisfies `P` exactly when the
 fibre of `Y` at the image point does. -/
 theorem hasFibreSatisfying_map_iff
-    {P : ∀ (k : Type u) [Field k] {V : Scheme.{u}}, (V ⟶ Spec (.of k)) → Prop}
+    {P : ∀ (k : Type u) [Field k] {V : AlgebraicGeometry.Scheme.{u}}, (V ⟶ AlgebraicGeometry.Spec (.of k)) → Prop}
     {X Y : CurveFamily B hZ} (φ : X ⟶ Y)
     (p : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj) :
     Y.HasFibreSatisfying B hZ P
@@ -348,7 +350,7 @@ noncomputable def residueFieldPoint (X : CurveFamily B hZ)
 theorem schemePoint_residueFieldPoint (X : CurveFamily B hZ)
     (x : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
     Space.schemePoint B integerBase hZ X.base (X.residueFieldPoint x) = x :=
-  Scheme.fromSpecResidueField_apply _ _
+  AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
 
 /-- **The genus of a fibre depends only on the underlying point of the base.** If the fibres of a
 family of curves are presented by schemes at every field-valued point of the base, then the
@@ -425,9 +427,9 @@ theorem genusLocus_eq_preimage {X Y : CurveFamily B hZ} (φ : X ⟶ Y)
 /-- The fibres of the family of curves of a morphism of schemes are presented by schemes: the
 fibre product of the source with a field spectrum over the target. -/
 theorem curveFamilyOfSchemeMorphism_exists_isPullback {T U : BigFppfOver B integerBase hZ}
-    (g : T ⟶ U) (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (g : T ⟶ U) (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -439,7 +441,7 @@ theorem curveFamilyOfSchemeMorphism_exists_isPullback {T U : BigFppfOver B integ
         IsPullback q (yoneda.map v)
           (curveFamilyOfSchemeMorphism B hZ g hflat hproper hlfp hqc hsep hqsep hdim).toBase.hom
           (yonedaEquiv.symm p.value) :=
-  ⟨pullback g p.value, pullback.snd _ _, yoneda.map (pullback.fst _ _),
+  ⟨Limits.pullback g p.value, pullback.snd _ _, yoneda.map (pullback.fst _ _),
     (IsPullback.of_hasPullback g p.value).map yoneda⟩
 
 /-- **The genus of a fibre of the family of curves of a proper scheme over a field.** Let
@@ -449,10 +451,10 @@ field of `p`, the genus of `T` over `k`: it is the base change of `T` along the 
 and genus is unchanged by extension of the ground field (Stacks 0BY9). -/
 theorem genus_eq_of_isPullback_curveFamilyOfSchemeMorphism {T U : BigFppfOver B integerBase hZ}
     (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -475,10 +477,10 @@ theorem genus_eq_of_isPullback_curveFamilyOfSchemeMorphism {T U : BigFppfOver B 
     hS₀.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _)
       (eqToIso hU) (by simp) (by simp) (by simp) (by simp)
   have hφ : F.map pv ≫ eqToHom hU =
-      Spec.map (CommRingCat.ofHom (Spec.preimage (F.map pv ≫ eqToHom hU)).hom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AlgebraicGeometry.Spec.preimage (F.map pv ≫ eqToHom hU)).hom) := by
     simp
   rw [hφ] at hS
-  have : IsProper (F.map g ≫ eqToHom hU) := by
+  have : AlgebraicGeometry.IsProper (F.map g ≫ eqToHom hU) := by
     have := hproper
     infer_instance
   exact genus_eq_of_isPullback k p.carrier _ _ _ _ hS
@@ -488,8 +490,8 @@ site whose target is the spectrum of a field `k` and whose source has dimension 
 fibres of its family of curves have genus `n` exactly when `T` has genus `n` over `k`. -/
 theorem hasFibresOfGenus_curveFamilyOfSchemeMorphism_iff {T U : BigFppfOver B integerBase hZ}
     (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) (n : ℕ) :
     (curveFamilyOfSchemeMorphism B hZ g
         (flat_of_eq_spec_field _ k hU) hproper
@@ -651,8 +653,8 @@ most one. Its family of curves is semistable of genus `n` exactly when it is sem
 has genus `n` over `k`. -/
 theorem isSemistableCurveFamilyOfFibreGenus_curveFamilyOfSchemeMorphism_iff
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1) (n : ℕ) :
     IsSemistableCurveFamilyOfFibreGenus B hZ n (curveFamilyOfSchemeMorphism B hZ g
         (flat_of_eq_spec_field _ k hU) hproper
@@ -673,3 +675,4 @@ theorem isSemistableCurveFamilyOfFibreGenus_curveFamilyOfSchemeMorphism_iff
 end AlgebraicGeometry
 
 end
+end Stacks

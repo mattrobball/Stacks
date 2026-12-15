@@ -26,11 +26,13 @@ functor is an equivalence of categories *is* a 2-fibre product (**Stacks 003Q**)
 * [Stacks Project, Tag 02X9](https://stacks.math.columbia.edu/tag/02X9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe v u
 
@@ -40,21 +42,22 @@ variable {A B C : Cat.{v, max u v}} {F : A ⟶ C} {G : B ⟶ C}
 2-commutative square of `Cat` whose comparison functor into the explicit 2-fibre product of
 Stacks 003R is an equivalence of categories is itself a 2-fibre product of the cospan. -/
 noncomputable def isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor
-    (P : TwoCommSq F G) (h : (toCategoricalPullbackFunctor P).IsEquivalence) :
-    IsTwoFibreProduct P :=
+    (P : Bicategory.TwoCommSq F G) (h : (toCategoricalPullbackFunctor P).IsEquivalence) :
+    Bicategory.IsTwoFibreProduct P :=
   letI := h
   let e := (toCategoricalPullbackFunctor P).asEquivalence
-  isTwoFibreProduct_of_section (isTwoFibreProduct_categoricalPullbackSq F G)
+  Bicategory.isTwoFibreProduct_of_section (isTwoFibreProduct_categoricalPullbackSq F G)
     ((preHomCategoricalPullback P).ofSection e.inverse.toCatHom (Cat.Hom.isoMk e.counitIso))
     (toCategoricalPullback P) (Cat.Hom.isoMk e.unitIso.symm)
 
 /-- A 2-commutative square of `Cat` whose comparison functor into the explicit 2-fibre product is
 an equivalence of categories admits a structure of 2-fibre product. -/
 theorem nonempty_isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor
-    (P : TwoCommSq F G) (h : (toCategoricalPullbackFunctor P).IsEquivalence) :
-    Nonempty (IsTwoFibreProduct P) :=
+    (P : Bicategory.TwoCommSq F G) (h : (toCategoricalPullbackFunctor P).IsEquivalence) :
+    Nonempty (Bicategory.IsTwoFibreProduct P) :=
   ⟨isTwoFibreProduct_of_isEquivalence_toCategoricalPullbackFunctor P h⟩
 
 end CategoryTheory.Cat
 
 end
+end Stacks

@@ -47,10 +47,11 @@ is what makes it canonical.  Flatness of the glued module is reduced to injectiv
 * [Stacks Project, Tag 0D2I](https://stacks.math.columbia.edu/tag/0D2I)
 -/
 
+namespace Stacks
 section
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open Submodule LinearEquiv
 open scoped ChangeOfRings
@@ -274,7 +275,7 @@ section
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open scoped ChangeOfRings TensorProduct
 
@@ -833,7 +834,7 @@ private theorem rTensor_submodule_conductor_injective
       rfl
   have ht : Function.Injective (j.rTensor M) := by
     apply (LinearMap.rTensor_injective_iff_subtype hj (LinearEquiv.refl R Q)).mpr
-    exact _root_.rTensor_subtype_injective_of_tor1_vanishes (LinearMap.range j)
+    exact rTensor_subtype_injective_of_tor1_vanishes (LinearMap.range j)
       (htor _ hann)
   have hiQ : Function.Injective ((i.comp Q.subtype).restrictScalars R |>.rTensor M) :=
     rTensor_restrictScalars_injective_of_flat _ (hi.comp Subtype.val_injective)
@@ -1079,3 +1080,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

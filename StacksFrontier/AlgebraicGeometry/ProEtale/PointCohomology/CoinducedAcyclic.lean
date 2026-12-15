@@ -36,7 +36,8 @@ profinite spaces, which is exact in positive degrees.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Topology ContinuousMap
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.Topology ContinuousMap
 open Stacks.ProfiniteCech
 
 universe u r w
@@ -263,7 +264,7 @@ def cechCosimplicialIso :
     apply ULift.ext
     ext z
     change cechCochainFun X hX E ((cechCosimplicial X E).map θ x) (nervePointHomeo E _ z) =
-      cechCochainFun X hX E x (nervePointHomeo E _ (nerveMap _ θ z))
+      cechCochainFun X hX E x (nervePointHomeo E _ (ProfiniteCech.nerveMap _ θ z))
     simp only [cechCochainFun]
     refine (congrArg (fun y ↦ cechFactorEquiv X hX E _ y _)
       (cechCosimplicial_map_π X E θ x (nervePointHomeo E _ z).1)).trans ?_
@@ -368,3 +369,4 @@ theorem isZero_rightDerived_coindAbSheaf [NonarchimedeanAddGroup X] [T2Space X]
 end Acyclic
 
 end AlgebraicGeometry.GaloisSheaf
+end Stacks

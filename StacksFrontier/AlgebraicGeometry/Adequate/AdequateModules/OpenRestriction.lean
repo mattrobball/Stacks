@@ -49,7 +49,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {T : Scheme.{u}} (C : BigSite τ T)
+variable {τ : AlgebraicGeometry.CoveringTopology} {T : Scheme.{u}} (C : BigSite τ T)
 
 /-! ### The objects and the morphisms -/
 
@@ -58,8 +58,8 @@ It is below the cutoff because open immersions do not increase size, and it lies
 through `Y`. -/
 public def BigSite.restrictOpen (Y : C.category) (V : Y.left.obj.Opens) : C.category :=
   Over.mk (ObjectProperty.homMk
-    (X := (⟨(V : Scheme.{u}), Scheme.size_lt_of_isOpenImmersion V.ι Y.left.property⟩ :
-      SchemeBelow C.cutoff)) (V.ι ≫ Y.hom.hom))
+    (X := (⟨(V : Scheme.{u}), AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion V.ι Y.left.property⟩ :
+      AlgebraicGeometry.SchemeBelow C.cutoff)) (V.ι ≫ Y.hom.hom))
 
 /-- The scheme underlying `C.restrictOpen Y V` is the open subscheme `V`. -/
 @[simp] public theorem BigSite.restrictOpen_left_obj (Y : C.category) (V : Y.left.obj.Opens) :
@@ -226,9 +226,9 @@ public theorem BigSite.ofTwoArrows_mem_topology (Y : C.category) (V₁ V₂ : Y.
   refine sieve_generate_mem_topology_of_coveringMorphismProperty C _ _ (fun j => ?_)
     (fun x => ?_)
   · cases j
-    · exact isOpenImmersion_le_coveringMorphismProperty τ _
+    · exact AlgebraicGeometry.isOpenImmersion_le_coveringMorphismProperty τ _
         (inferInstanceAs (IsOpenImmersion (Y.left.obj.homOfLE (le_sup_left : V₁ ≤ V₁ ⊔ V₂))))
-    · exact isOpenImmersion_le_coveringMorphismProperty τ _
+    · exact AlgebraicGeometry.isOpenImmersion_le_coveringMorphismProperty τ _
         (inferInstanceAs (IsOpenImmersion (Y.left.obj.homOfLE (le_sup_right : V₂ ≤ V₁ ⊔ V₂))))
   · obtain ⟨x, hx⟩ := x
     rcases hx with hx | hx

@@ -113,7 +113,7 @@ that of the structure morphism `v` of the descent datum, which is what Tag 0245 
 def EtaleDescentAlongFpqcAffineCover : Prop :=
   ∀ {X Y W WX U V T : Scheme.{u}} (f : X ⟶ Y) (w : W ⟶ Y) (πW : WX ⟶ W) (πX : WX ⟶ X)
       (p : U ⟶ X) (v : V ⟶ W) (α : T ⟶ V) (τ : T ⟶ WX) (β : T ⟶ U),
-    UniversalHomeomorphism f → Etale w → Surjective w → QuasiCompact w → Etale p → Etale v →
+    AlgebraicGeometry.UniversalHomeomorphism f → Etale w → Surjective w → QuasiCompact w → Etale p → Etale v →
       IsAffineHom v → IsPullback πW πX w f → IsPullback α τ v πW → IsPullback β τ p πX →
         ∃ (V₀ : Scheme.{u}) (q : V₀ ⟶ Y) (_ : Etale q) (δ : U ⟶ V₀), IsPullback δ p q f
 
@@ -131,7 +131,7 @@ theorem range_pullback_snd_subset_preimage {W X Y : Scheme.{u}} (w : W ⟶ Y) (f
   rw [Scheme.Opens.range_ι]
   rintro x ⟨t, rfl⟩
   refine hO _ ⟨(pullback.fst w f).base t, ?_⟩
-  simpa using congrArg (fun m : (pullback w f : Scheme.{u}) ⟶ Y ↦ m.base t)
+  simpa using congrArg (fun m : (Limits.pullback w f : Scheme.{u}) ⟶ Y ↦ m.base t)
     (pullback.condition (f := w) (g := f))
 
 /-- If `w` factors through the open `O` as `w₀`, then `W ×_Y X` is the fibre product of `w₀`
@@ -165,9 +165,9 @@ over `Y`. -/
 theorem etaleDescentAlongAffineCover_of_fpqc
     (h : EtaleDescentAlongFpqcAffineCover.{u}) : EtaleDescentAlongAffineCover.{u} := by
   intro X Y f _ _ _ W w _ _ U p hp _ hrange V'' v'' hv'' _ e he
-  obtain ⟨O, w₀, hOmem, _, _, hw₀ι⟩ := exists_surjective_etale_onto_openImage w
+  obtain ⟨O, w₀, hOmem, _, _, hw₀ι⟩ := AlgebraicGeometry.exists_surjective_etale_onto_openImage w
   have _ : QuasiCompact w₀ := prop_of_comp_mono_eq (P := @QuasiCompact) hw₀ι inferInstance
-  have _ : UniversalHomeomorphism (f ∣_ O) := universalHomeomorphism_morphismRestrict f O
+  have _ : AlgebraicGeometry.UniversalHomeomorphism (f ∣_ O) := universalHomeomorphism_morphismRestrict f O
   have hXsub := range_pullback_snd_subset_preimage w f hOmem
   have hpsub : Set.range p.base ⊆ Set.range (f ⁻¹ᵁ O).ι.base := hrange.trans hXsub
   have hp₀ι : IsOpenImmersion.lift (f ⁻¹ᵁ O).ι p hpsub ≫ (f ⁻¹ᵁ O).ι = p :=
@@ -185,7 +185,7 @@ theorem etaleDescentAlongAffineCover_of_fpqc
       (pullback.snd v'' (pullback.fst w f))
       (IsOpenImmersion.lift (f ⁻¹ᵁ O).ι p hpsub)
       (IsOpenImmersion.lift (f ⁻¹ᵁ O).ι (pullback.snd w f) hXsub) := by
-    refine IsPullback.of_bot (v₂₁ := 𝟙 (pullback w f : Scheme.{u})) ?_ ?_
+    refine IsPullback.of_bot (v₂₁ := 𝟙 (Limits.pullback w f : Scheme.{u})) ?_ ?_
       (IsPullback.of_vert_isIso_mono ⟨by rw [Category.id_comp, hπι]⟩)
     · rw [Category.comp_id, hp₀ι]
       exact hsqβ₀
@@ -218,7 +218,7 @@ injective and surjective morphism of schemes is an equivalence from the schemes 
 target to the schemes étale over the source. -/
 theorem etalePullback_isEquivalence_of_etaleDescentAlongFpqcAffineCover
     (h : EtaleDescentAlongFpqcAffineCover.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f]
-    [UniversallyInjective f] [Surjective f] :
+    [AlgebraicGeometry.UniversallyInjective f] [Surjective f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong

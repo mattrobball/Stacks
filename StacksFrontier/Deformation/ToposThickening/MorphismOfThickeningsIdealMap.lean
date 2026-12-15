@@ -89,11 +89,12 @@ required of the two upper topoi, and none at all of the two lower ones.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
-open AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry.RingedToposHom (unitStructureMap pullbackUnitStructureMap
   pushforwardModules pullbackAdjPushforwardModules)
 
 universe v u w v' u' w' v'' u'' w'' v''' u''' w'''
@@ -346,3 +347,4 @@ end MorphismOfThickenings
 end Deformation.ToposThickening
 
 end
+end Stacks

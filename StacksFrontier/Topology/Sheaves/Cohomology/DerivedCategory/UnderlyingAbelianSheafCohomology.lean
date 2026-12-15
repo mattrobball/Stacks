@@ -86,8 +86,8 @@ of modules and abelian sheaves on a space being Grothendieck abelian.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -163,7 +163,7 @@ private lemma acyclic_mapCoyoneda_of_zero_hom
   rw [Category.assoc, ← he']
   exact Iso.inv_hom_id_assoc _ _
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 private lemma hom_cone_eq_zero
     {A : Type*} [Category A] [Preadditive A] [HasZeroObject A]
     [HasShift A ℤ] [∀ n : ℤ, (shiftFunctor A n).Additive] [Pretriangulated A]
@@ -284,7 +284,7 @@ public theorem hasRightDerivedFunctor_of_abelianSheafKInjectives (X : TopCat.{u}
   have : S.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso
         (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u, v₂, v₁, u + 1, v₁, u + 1} S
       (enoughKInjectives
         (C := Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}))).1
@@ -379,7 +379,7 @@ private lemma sections_quasiIso_of_moduleKInjective {X : TopCat.{u}}
     intro i
     exact (exactAt_iff_of_quasiIsoAt (e.app (CochainComplex.mappingCone q)).hom i).mpr
       (hcone i)
-  apply Functor.quasiIso_of_acyclic_mappingCone
+  apply CategoryTheory.Functor.quasiIso_of_acyclic_mappingCone
   intro i
   exact (exactAt_iff_of_quasiIsoAt
     (CochainComplex.mappingCone.mapHomologicalComplexIso q

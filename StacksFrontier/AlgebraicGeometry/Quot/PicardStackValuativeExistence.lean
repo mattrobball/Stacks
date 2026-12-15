@@ -53,15 +53,17 @@ properness and finite presentation are binders: flatness follows from the smooth
 * [Stacks Project, Section 0DM9](https://stacks.math.columbia.edu/tag/0DM9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Let `f : X ⟶ B` be a morphism of algebraic spaces over `S` which is proper, of finite
 presentation and smooth. Then the structure morphism `Picardstack_{X/B} ⟶ B` satisfies the
@@ -77,10 +79,10 @@ theorem liftedValuativeCriterionExistence_picardToBase (s : PicardSituation B S 
   let : Category.{u + 1} (PicardObject s) :=
     (picardCategoryData (modulePushforwardCoherence B S hS) s).category
   let U' : BigFppfOver B S hS := siteObject B S hS q.field_mem
-    (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
-      Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)
   let V' : BigFppfOver B S hS := siteObject B S hS q.ring_mem
-    (Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom q.trivialRingMap) ≫ q.base)
   let r : U' ⟶ V' := q.trivialGenericMap B S hS
   let e := q.trivialExtension B S hS
   let x' := e.k ≫ q.x
@@ -95,16 +97,16 @@ theorem liftedValuativeCriterionExistence_picardToBase (s : PicardSituation B S 
   let c1 := e.inducedGamma.hom.app oneK
   have hc1 : (baseCFG s.base).val.p.IsHomLift (𝟙 U') c1 := e.inducedGamma.hom.isHomLift' oneK
   have hc1iso : IsIso c1 :=
-    Functor.isIso_of_fiber_isGroupoid
+    CategoryTheory.Functor.isIso_of_fiber_isGroupoid
       ((baseCFG s.base).isFiberedInGroupoids.fiber_isGroupoid U') c1 hc1
   have hc1inv : (baseCFG s.base).val.p.IsHomLift (𝟙 U') (inv c1) :=
     have := hc1
     IsHomLift.lift_id_inv_isIso (baseCFG s.base).val.p U' c1
-  let H : BasedCategory.slice V' ⥤ᵇ BasedCategory.ofFunctor (baseCFG s.base).val.p :=
+  let H : CategoryTheory.BasedCategory.slice V' ⥤ᵇ BasedCategory.ofFunctor (baseCFG s.base).val.p :=
     BasedFunctor.comp (Stack.liftedRepresentableUp.{u, u + 1} B S hS V') y'.hom
-  let c2 := H.map (Over.mkIdTerminal.from (Functor.TwoYoneda.unitOver r))
+  let c2 := H.map (Over.mkIdTerminal.from (CategoryTheory.Functor.TwoYoneda.unitOver r))
   have hc2 : (baseCFG s.base).val.p.IsHomLift r c2 :=
-    Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_unitOver (baseCFG s.base).val.p r
+    CategoryTheory.Functor.TwoYoneda.isHomLift_map_from_mkIdTerminal_unitOver (baseCFG s.base).val.p r
   let φ : (picardToBase (modulePushforwardCoherence B S hS) s).hom.obj A ⟶ Yv :=
     @inv _ _ _ _ c1 hc1iso ≫ c2
   have hφ : (baseCFG s.base).val.p.IsHomLift r φ :=
@@ -113,15 +115,15 @@ theorem liftedValuativeCriterionExistence_picardToBase (s : PicardSituation B S 
   let g : A.T ⟶ TR := φ.down
   have hgl : g.left = eqToHom hTK ≫ r ≫ eqToHom hTR.symm :=
     IsHomLift.fac' (baseCFG s.base).val.p r φ
-  have hTK' : (BigFppfOver.toScheme B S hS).obj A.T.left = Spec (.of q.K) :=
+  have hTK' : (BigFppfOver.toScheme B S hS).obj A.T.left = AlgebraicGeometry.Spec (.of q.K) :=
     congrArg (BigFppfOver.toScheme B S hS).obj hTK
-  have hTR' : (BigFppfOver.toScheme B S hS).obj TR.left = Spec (.of q.R) :=
+  have hTR' : (BigFppfOver.toScheme B S hS).obj TR.left = AlgebraicGeometry.Spec (.of q.R) :=
     congrArg (BigFppfOver.toScheme B S hS).obj hTR
   have hr : (BigFppfOver.toScheme B S hS).map r =
-      Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) :=
     q.trivialGenericMap_left B S hS
   have hgs : (BigFppfOver.toScheme B S hS).map g.left =
-      eqToHom hTK' ≫ Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ eqToHom hTR'.symm := by
+      eqToHom hTK' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ eqToHom hTR'.symm := by
     rw [hgl, Functor.map_comp, Functor.map_comp, eqToHom_map, eqToHom_map, hr]
   obtain ⟨M, hM, ⟨eM⟩⟩ := exists_isInvertibleModule_modulePullback_iso_of_valuationRing s hfp
     hproper hsmooth g hTK' hTR' hgs A.lineBundle A.invertible
@@ -135,3 +137,4 @@ theorem liftedValuativeCriterionExistence_picardToBase (s : PicardSituation B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

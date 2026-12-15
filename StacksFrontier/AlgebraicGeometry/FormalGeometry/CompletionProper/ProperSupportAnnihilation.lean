@@ -116,7 +116,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -131,11 +131,11 @@ coherent module on a locally Noetherian scheme the subsheaf `𝒦 F` vanishes ex
 contained in `AlgebraicGeometry.annihilatorIdeal F`, since the ideal of the latter on an affine
 open is the annihilator of the sections there with nothing lost. -/
 public theorem le_annihilatorIdeal_iff_idealPowerMultiple_one_eq_bot
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent.{u} F] (K : X.IdealSheafData) :
-    K ≤ annihilatorIdeal F ↔ idealPowerMultiple K 1 F = ⊥ := by
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent.{u} F] (K : X.IdealSheafData) :
+    K ≤ AlgebraicGeometry.annihilatorIdeal F ↔ idealPowerMultiple K 1 F = ⊥ := by
   rw [idealPowerMultiple_eq_bot_iff_affine_smul_top, Scheme.IdealSheafData.le_def]
   refine forall_congr' fun U => ?_
-  rw [pow_one, ideal_annihilatorIdeal, ← Submodule.annihilator_top,
+  rw [pow_one, AlgebraicGeometry.ideal_annihilatorIdeal, ← Submodule.annihilator_top,
     Submodule.le_annihilator_iff]
 
 /-! ### The annihilator ideal sheaf of a coherent adic system -/
@@ -149,15 +149,15 @@ is *not* the sectionwise intersection of the annihilators, which is not an ideal
 module docstring. -/
 public def systemAnnihilatorIdeal {I : X.IdealSheafData}
     (𝓖 : Stacks.Coherent.CoherentAdicSystems I) : X.IdealSheafData :=
-  ⨅ n : ℕ, haveI : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
-    annihilatorIdeal (𝓖.obj.obj (op n))
+  ⨅ n : ℕ, haveI : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
+    AlgebraicGeometry.annihilatorIdeal (𝓖.obj.obj (op n))
 
 /-- `systemAnnihilatorIdeal` is below the annihilator ideal sheaf of every term. -/
 public theorem systemAnnihilatorIdeal_le_annihilatorIdeal {I : X.IdealSheafData}
     (𝓖 : Stacks.Coherent.CoherentAdicSystems I) (n : ℕ) :
     systemAnnihilatorIdeal 𝓖 ≤
-      haveI : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
-      annihilatorIdeal (𝓖.obj.obj (op n)) :=
+      haveI : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
+      AlgebraicGeometry.annihilatorIdeal (𝓖.obj.obj (op n)) :=
   iInf_le _ n
 
 /-- **The universal property of `systemAnnihilatorIdeal`.** A quasi-coherent ideal sheaf kills
@@ -167,11 +167,11 @@ public theorem le_systemAnnihilatorIdeal_iff {I : X.IdealSheafData}
     (𝓖 : Stacks.Coherent.CoherentAdicSystems I) (K : X.IdealSheafData) :
     K ≤ systemAnnihilatorIdeal 𝓖 ↔ IsSystemAnnihilatedBy K 𝓖.obj := by
   have key : ∀ n : ℕ,
-      have : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
-      (K ≤ annihilatorIdeal (𝓖.obj.obj (op n)) ↔
+      have : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
+      (K ≤ AlgebraicGeometry.annihilatorIdeal (𝓖.obj.obj (op n)) ↔
         idealPowerMultiple K 1 (𝓖.obj.obj (op n)) = ⊥) := by
     intro n
-    have : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
+    have : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
     exact le_annihilatorIdeal_iff_idealPowerMultiple_one_eq_bot _ K
   rw [systemAnnihilatorIdeal, le_iInf_iff]
   exact forall_congr' key
@@ -187,10 +187,10 @@ public theorem isSystemAnnihilatedBy_systemAnnihilatorIdeal {I : X.IdealSheafDat
 support of each of its terms. -/
 public theorem supp_subset_support_systemAnnihilatorIdeal {I : X.IdealSheafData}
     (𝓖 : Stacks.Coherent.CoherentAdicSystems I) (n : ℕ) :
-    _root_.SheafOfModules.supp (𝓖.obj.obj (op n)) ⊆
+    SheafOfModules.supp (𝓖.obj.obj (op n)) ⊆
       ((systemAnnihilatorIdeal 𝓖).support : Set X) := by
-  have : _root_.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
-  rw [supp_eq_support_annihilatorIdeal (𝓖.obj.obj (op n))]
+  have : Root.SheafOfModules.IsCoherent.{u} (𝓖.obj.obj (op n)) := 𝓖.property.1 n
+  rw [AlgebraicGeometry.supp_eq_support_annihilatorIdeal (𝓖.obj.obj (op n))]
   exact Scheme.IdealSheafData.support_antitone
     (systemAnnihilatorIdeal_le_annihilatorIdeal 𝓖 n)
 
@@ -199,9 +199,9 @@ public theorem supp_subset_support_systemAnnihilatorIdeal {I : X.IdealSheafData}
 /-- If the closed subset cut out by an ideal sheaf is proper over the base, so is its closed
 subscheme. -/
 private theorem isProper_subschemeι_comp_of_isProperOver {Y S : Scheme.{u}} (f : Y ⟶ S)
-    [LocallyOfFiniteType f] {K : Y.IdealSheafData} (hp : IsProperOver f K.support) :
+    [LocallyOfFiniteType f] {K : Y.IdealSheafData} (hp : AlgebraicGeometry.IsProperOver f K.support) :
     IsProper (K.subschemeι ≫ f) :=
-  (exists_isProper_iff_forall_isProper f _).1 ((isProperOver_iff_exists_isProper f _).1 hp) _ rfl
+  (AlgebraicGeometry.exists_isProper_iff_forall_isProper f _).1 ((AlgebraicGeometry.isProperOver_iff_exists_isProper f _).1 hp) _ rfl
 
 omit [IsLocallyNoetherian X] in
 /-- **A uniform power suffices.** If one fixed positive power of an ideal sheaf whose closed
@@ -219,9 +219,9 @@ public theorem exists_isProper_isSystemAnnihilatedBy_of_pow {S : Scheme.{u}} (f 
     (hm : IsSystemAnnihilatedBy (K ^ (m + 1)) 𝓖.obj) :
     ∃ J : X.IdealSheafData, IsProper (J.subschemeι ≫ f) ∧ IsSystemAnnihilatedBy J 𝓖.obj := by
   refine ⟨K ^ (m + 1), ?_, hm⟩
-  have hp : IsProperOver f (K ^ (m + 1)).support := by
+  have hp : AlgebraicGeometry.IsProperOver f (K ^ (m + 1)).support := by
     rw [Scheme.IdealSheafData.support_pow_succ]
-    exact (isProperOver_iff_exists_isProper f _).2 ⟨K, rfl, hK⟩
+    exact (AlgebraicGeometry.isProperOver_iff_exists_isProper f _).2 ⟨K, rfl, hK⟩
   exact isProper_subschemeι_comp_of_isProperOver f hp
 
 /-- **The reduction of `hSupp` to one canonical ideal sheaf.** A closed subscheme of `X` proper
@@ -240,10 +240,10 @@ public theorem exists_isProper_isSystemAnnihilatedBy_iff {S : Scheme.{u}} (f : X
       IsProper ((systemAnnihilatorIdeal 𝓖).subschemeι ≫ f) := by
   refine ⟨?_, fun h => ⟨_, h, isSystemAnnihilatedBy_systemAnnihilatorIdeal 𝓖⟩⟩
   rintro ⟨J, hJ, hann⟩
-  have hp : IsProperOver f (systemAnnihilatorIdeal 𝓖).support :=
-    isProperOver_of_le f
+  have hp : AlgebraicGeometry.IsProperOver f (systemAnnihilatorIdeal 𝓖).support :=
+    AlgebraicGeometry.isProperOver_of_le f
       (Scheme.IdealSheafData.support_antitone ((le_systemAnnihilatorIdeal_iff 𝓖 J).2 hann))
-      ((isProperOver_iff_exists_isProper f J.support).2 ⟨J, rfl, hJ⟩)
+      ((AlgebraicGeometry.isProperOver_iff_exists_isProper f J.support).2 ⟨J, rfl, hJ⟩)
   exact isProper_subschemeι_comp_of_isProperOver f hp
 
 end Stacks.Algebraization

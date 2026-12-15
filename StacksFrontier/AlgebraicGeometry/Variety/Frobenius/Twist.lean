@@ -48,6 +48,7 @@ with the structure morphisms.
 * [Stacks Project, Tag 0CCA](https://stacks.math.columbia.edu/tag/0CCA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -56,6 +57,7 @@ open CategoryTheory CategoryTheory.Limits
 open Stacks.Frobenius
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CC9.** Frobenius twisting is base change along the absolute
 Frobenius of the base scheme. Its value at `X : Over S` is `X ×_S S`, regarded as an
@@ -66,25 +68,25 @@ Frobenius of the base scheme. Its value at `X : Over S` is `X ×_S S`, regarded 
   sga "3 VIIA 4.3.2",
   sga "3 VIIB 4.1.1",
   sga "3 XVII 4.3.2" "partial"]
-public noncomputable def frobeniusTwist (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public noncomputable def frobeniusTwist (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) : Over S ⥤ Over S :=
   Over.pullback (absoluteFrobenius S p hS)
 
 /-- The underlying scheme of the Frobenius twist is the stated fibre product. -/
 @[simp]
-public lemma frobeniusTwist_obj_left (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public lemma frobeniusTwist_obj_left (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) :
     ((frobeniusTwist S p hS).obj X).left =
-      (pullback X.hom (absoluteFrobenius S p hS) : Scheme.{u}) := rfl
+      (pullback X.hom (absoluteFrobenius S p hS) : AlgebraicGeometry.Scheme.{u}) := rfl
 
 /-- The structure morphism of the Frobenius twist is the second projection. -/
 @[simp]
-public lemma frobeniusTwist_obj_hom (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public lemma frobeniusTwist_obj_hom (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) :
     ((frobeniusTwist S p hS).obj X).hom = pullback.snd X.hom (absoluteFrobenius S p hS) := rfl
 
 /-- A scheme over a scheme of characteristic `p` is itself of characteristic `p`. -/
-public lemma isInCharacteristic_of_hom {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ)
+public lemma isInCharacteristic_of_hom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (p : ℕ)
     (hS : IsInCharacteristic S p) : IsInCharacteristic X p := by
   simpa only [map_natCast, map_zero] using congrArg f.appTop.hom hS
 
@@ -92,7 +94,7 @@ public lemma isInCharacteristic_of_hom {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ
 whose first projection is the absolute Frobenius of `X` and whose second projection is the
 structure morphism of `X`. -/
 @[stacks 0CC9 "relative_frobenius_characterization"]
-public theorem relativeFrobenius_existsUnique (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem relativeFrobenius_existsUnique (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) :
     ∃! g : X ⟶ (frobeniusTwist S p hS).obj X,
       (g.left ≫ pullback.fst X.hom (absoluteFrobenius S p hS) =
@@ -111,26 +113,26 @@ public theorem relativeFrobenius_existsUnique (S : Scheme.{u}) (p : ℕ) [Fact p
   sga "3 VIIA 4.1" "Fr(X/S) for S-schemes",
   sga "3 VIIA 4.1.3" "Case n=1",
   sga "5 XII 7.3"]
-public noncomputable def relativeFrobenius (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public noncomputable def relativeFrobenius (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) : X ⟶ (frobeniusTwist S p hS).obj X :=
   Classical.choose (relativeFrobenius_existsUnique S p hS X)
 
 /-- The first projection of the relative Frobenius is the absolute Frobenius of `X`. -/
-public theorem relativeFrobenius_fst (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem relativeFrobenius_fst (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) :
     (relativeFrobenius S p hS X).left ≫ pullback.fst X.hom (absoluteFrobenius S p hS) =
       absoluteFrobenius X.left p (isInCharacteristic_of_hom X.hom p hS) :=
   (Classical.choose_spec (relativeFrobenius_existsUnique S p hS X)).1.1
 
 /-- The second projection of the relative Frobenius is the structure morphism of `X`. -/
-public theorem relativeFrobenius_snd (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem relativeFrobenius_snd (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) :
     (relativeFrobenius S p hS X).left ≫ pullback.snd X.hom (absoluteFrobenius S p hS) =
       X.hom :=
   (Classical.choose_spec (relativeFrobenius_existsUnique S p hS X)).1.2
 
 /-- The projection equations characterize the relative Frobenius. -/
-public theorem eq_relativeFrobenius (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public theorem eq_relativeFrobenius (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) (X : Over S) (g : X ⟶ (frobeniusTwist S p hS).obj X)
     (hfst : g.left ≫ pullback.fst X.hom (absoluteFrobenius S p hS) =
       absoluteFrobenius X.left p (isInCharacteristic_of_hom X.hom p hS))
@@ -144,7 +146,7 @@ public theorem eq_relativeFrobenius (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
   sga "3 VIIA 4.1.3" "special case",
   sga "4½ Rapport 1.3" "special case",
   sga "5 XV 1.Proposition1" "partial"]
-public lemma relativeFrobenius_naturality (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+public lemma relativeFrobenius_naturality (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) {X Y : Over S} (f : X ⟶ Y) :
     relativeFrobenius S p hS X ≫ (frobeniusTwist S p hS).map f =
       f ≫ relativeFrobenius S p hS Y := by
@@ -157,3 +159,4 @@ public lemma relativeFrobenius_naturality (S : Scheme.{u}) (p : ℕ) [Fact p.Pri
 end AlgebraicGeometry
 
 end
+end Stacks

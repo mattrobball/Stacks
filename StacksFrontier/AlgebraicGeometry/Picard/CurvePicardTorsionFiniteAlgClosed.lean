@@ -59,7 +59,7 @@ theorem finite_setOf_mul_nsmul_eq_zero {A : Type*} [AddCommGroup A] {a b : ℕ}
 /-- **`Pic(X)[n]` is finite for every `n ≥ 1`.** Let `X` be a smooth proper curve over an
 algebraically closed field `k`; then for every positive integer `n` there are only finitely many
 classes `c ∈ Pic(X)` with `n c = 0`, whatever the characteristic of `k`. -/
-theorem finite_setOf_nsmul_eq_zero_of_isCurve [IsAlgClosed k] [IsCurve k f] [Smooth f]
+theorem finite_setOf_nsmul_eq_zero_of_isCurve [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [Smooth f]
     [IsProper f] (n : ℕ) (hn : 0 < n) : {c : ofScheme X | n • c = 0}.Finite := by
   have hunit : ∀ m : ℕ, IsUnit (m : k) → {c : ofScheme X | m • c = 0}.Finite := by
     intro m hm
@@ -82,10 +82,10 @@ theorem finite_setOf_nsmul_eq_zero_of_isCurve [IsAlgClosed k] [IsCurve k f] [Smo
     · refine (Set.finite_singleton (0 : ofScheme X)).subset fun c hc => ?_
       rw [Set.mem_ofPred_eq, pow_zero, one_nsmul] at hc
       exact hc
-    have : IsProjectiveVariety k f :=
-      (isProjectiveVariety_iff k f).mpr ⟨IsCurve.toIsVariety,
+    have : AlgebraicGeometry.IsProjectiveVariety k f :=
+      (AlgebraicGeometry.isProjectiveVariety_iff k f).mpr ⟨AlgebraicGeometry.IsCurve.toIsVariety,
         isProjectiveMorphism_of_isProper_of_topologicalKrullDim_le_one f
-          (IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le⟩
+          (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := k) (f := f)).le⟩
     obtain ⟨r, -, hr⟩ :=
       exists_rank_torsionBy_prime_pow_addEquiv_pi_zmod_of_smoothProjectiveCurve k f p
         hpprime.pos

@@ -85,12 +85,12 @@ theorem topologicalKrullDim_coe_eq (K : Type u) [Field K] {Z : Scheme.{u}}
 varieties over a field with `dim X = dim Y + e`, the inverse image of a closed subset of
 dimension at most `n` has dimension at most `n + e`. -/
 theorem topologicalKrullDim_preimage_le (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞))
     (T : Closeds Y) (n : ℕ) (hTn : topologicalKrullDim (T : Set Y) ≤ (n : WithBot ℕ∞)) :
     topologicalKrullDim (f.base ⁻¹' (T : Set Y)) ≤ ((n + e : ℕ) : WithBot ℕ∞) := by
-  have hlft : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  have hlft : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
   have hlnY : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have hlnX : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   set I := Scheme.IdealSheafData.vanishingIdeal T with hI
@@ -99,13 +99,13 @@ theorem topologicalKrullDim_preimage_le (K : Type u) [Field K] {X Y : Scheme.{u}
   have hsuppM : SheafOfModules.supp M = (T : Set Y) := by
     rw [hM, Stacks.Chow.supp_pushforwardStructureSheaf]
     exact (Scheme.IdealSheafData.range_subschemeι I).trans (by simp [hI])
-  have hcohM : M.IsCoherent := by rw [hM]; infer_instance
+  have hcohM : (Root.SheafOfModules.IsCoherent M) := by rw [hM]; infer_instance
   have hftM : M.IsFiniteType := isFiniteType_of_isCoherent M
   have hdelta := schemeDeltaDimension_reducedSupport_le_of_topologicalKrullDim_le K sY M n
     (by rw [hsuppM]; exact hTn)
   have hdelta' := schemeDeltaDimension_support_pullback_le (fieldChowSituation K) sX sY f hbase e
-    (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) M (n : ℤ) hdelta
-  have hcohP : ((Scheme.Modules.pullback f).obj M).IsCoherent :=
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) M (n : ℤ) hdelta
+  have hcohP : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj M)) :=
     AlgebraicGeometry.isCoherent_pullback f M
   have hsuppP : SheafOfModules.supp ((Scheme.Modules.pullback f).obj M) =
       f.base ⁻¹' (T : Set Y) := by rw [Stacks.Modules.supp_pullback, hsuppM]
@@ -123,32 +123,32 @@ unconditionally and without assuming nonsingularity; the second conclusion \
 `f^*(α · β) = f^*α · f^*β` is neither proved nor stated, needing the Tor formula of Stacks \
 0B0W — see the implementation notes"]
 theorem intersectProperly_flatPullback (K : Type u) [Field K] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [IsVariety K sX] [IsVariety K sY]
+    (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K)) [AlgebraicGeometry.IsVariety K sX] [AlgebraicGeometry.IsVariety K sY]
     (f : X ⟶ Y) [Flat f] (hbase : f ≫ sY = sX) (e : ℕ)
     (he : topologicalKrullDim X = topologicalKrullDim Y + (e : WithBot ℕ∞)) (r s : ℕ)
     (α : CycleGroup (fieldChowSituation K) sY (r : ℤ))
     (β : CycleGroup (fieldChowSituation K) sY (s : ℤ))
-    (hαβ : AlgebraicCycle.IntersectProperly α.val β.val) :
-    haveI : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
-    AlgebraicCycle.IntersectProperly
+    (hαβ : AlgebraicGeometry.AlgebraicCycle.IntersectProperly α.val β.val) :
+    haveI : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+    AlgebraicGeometry.AlgebraicCycle.IntersectProperly
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).val
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).val
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val := by
-  have hlft : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
-  obtain ⟨dY, hdY⟩ := exists_topologicalKrullDim_eq_natCast_of_isVariety K sY
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).val := by
+  have hlft : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
+  obtain ⟨dY, hdY⟩ := AlgebraicGeometry.exists_topologicalKrullDim_eq_natCast_of_isVariety K sY
   have hdX : topologicalKrullDim X = ((dY + e : ℕ) : WithBot ℕ∞) := by
     rw [he, hdY]; push_cast; rfl
   intro W' V' hW' hV'
   have hdW' : deltaDimension (fieldChowSituation K) sX W' = ((r + e : ℕ) : ℤ) := by
     have h := (mem_cyclesOfDimension (fieldChowSituation K) sX ((r : ℤ) + (e : ℤ)) _).1
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).property W' hW'
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (r : ℤ) α).property W' hW'
     rw [h]; push_cast; ring
   have hdV' : deltaDimension (fieldChowSituation K) sX V' = ((s + e : ℕ) : ℤ) := by
     have h := (mem_cyclesOfDimension (fieldChowSituation K) sX ((s : ℤ) + (e : ℤ)) _).1
       (flatPullback (fieldChowSituation K) sX sY f hbase e
-        (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).property V' hV'
+        (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) (s : ℤ) β).property V' hV'
     rw [h]; push_cast; ring
   have hdimW' := topologicalKrullDim_coe_eq K sX W' (r + e) hdW'
   have hdimV' := topologicalKrullDim_coe_eq K sX V' (s + e) hdV'

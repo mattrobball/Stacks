@@ -77,9 +77,10 @@ by that equivalence as well.
 * [Stacks Project, Tag 00XS](https://stacks.math.columbia.edu/tag/00XS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 section SheafPullback
 
@@ -96,7 +97,7 @@ private theorem preservesLimitsOfShape_sheafPullback_of_essentiallySmall
     [PreservesLimitsOfShape WalkingCospan u] [PreservesLimitsOfShape WalkingParallelPair u]
     [HasSheafify K (Type w)] [EssentiallySmall.{w} C] [LocallySmall.{w} D]
     [(u.sheafPushforwardContinuous (Type w) J K).IsRightAdjoint]
-    (I : Type t) [SmallCategory I] [FinCategory I] [IsConnected I] :
+    (I : Type t) [SmallCategory I] [FinCategory I] [CategoryTheory.IsConnected I] :
     PreservesLimitsOfShape I (u.sheafPullback (Type w) J K) := by
   set ε := equivSmallModel.{w} C
   set J₀ := ε.inverse.inducedTopology J
@@ -106,7 +107,7 @@ private theorem preservesLimitsOfShape_sheafPullback_of_essentiallySmall
   let : HasEqualizers (SmallModel.{w} C) :=
     Adjunction.hasLimitsOfShape_of_equivalence ε.inverse
   have h0 : PreservesLimitsOfShape I ((ε.inverse ⋙ u).sheafPullback (Type w) J₀ K) :=
-    Functor.preservesLimitsOfShape_sheafPullback (ε.inverse ⋙ u) J₀ K I
+    CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback (ε.inverse ⋙ u) J₀ K I
   let Ψ : Sheaf J₀ (Type w) ≌ Sheaf J (Type w) := (ε.sheafCongr J J₀ (Type w)).symm
   let adj : (Ψ.functor ⋙ u.sheafPullback (Type w) J K) ⊣
       (u.sheafPushforwardContinuous (Type w) J K ⋙ Ψ.inverse) :=
@@ -155,7 +156,7 @@ private theorem preservesTerminal_sheafPullback
     [K.WEqualsLocallyBijective (Type w)]
     [∀ P : Cᵒᵖ ⥤ Type w, u.op.HasPointwiseLeftKanExtension P]
     [∀ X : D, IsCofilteredOrEmpty (StructuredArrow X u)]
-    (hmem : ∀ X : D, u.structuredArrowSieve X ∈ K X) :
+    (hmem : ∀ X : D, (CategoryTheory.Functor.structuredArrowSieve u X) ∈ K X) :
     PreservesLimitsOfShape (Discrete.{0} PEmpty.{1}) (u.sheafPullback (Type w) J K) := by
   have : HasLimitsOfShape (Discrete PEmpty.{1}) (Cᵒᵖ ⥤ Type w) := inferInstance
   have : HasLimitsOfShape (Discrete PEmpty.{1}) (Dᵒᵖ ⥤ Type w) := inferInstance
@@ -186,7 +187,7 @@ private theorem preservesTerminal_sheafPullback
     exact ⟨(u.op.lan.obj P).map Z.hom ((u.op.lanUnit.app P).app Z.left PUnit.unit),
       Subsingleton.elim (α := PUnit.{w + 1}) _ _⟩
   have : IsIso ((presheafToSheaf K (Type w)).map (hR.from (u.op.lan.obj P))) :=
-    Presheaf.isIso_presheafToSheaf_map_of_subsingleton K
+    CategoryTheory.Presheaf.isIso_presheafToSheaf_map_of_subsingleton K
       (hR.from (u.op.lan.obj P)) hsub hτ
   have i₁ : (sheafToPresheaf J (Type w)).obj (⊤_ (Sheaf J (Type w))) ≅ P :=
     (IsTerminal.isTerminalObj (sheafToPresheaf J (Type w)) _ terminalIsTerminal).uniqueUpToIso hP
@@ -208,12 +209,13 @@ private theorem preservesTerminal_sheafPullback
 end SheafPullback
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 
@@ -221,10 +223,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 left exact. Fibre products and equalizers are inherited from the small étale site of `F`, which
 the functor preserves, and the final sheaf is carried to the final sheaf because the comma
 categories of the functor are cofiltered and locally nonempty. -/
-theorem preservesFiniteLimits_restrictionSheafPullback (hp : p.IsFiberedInGroupoids)
+theorem preservesFiniteLimits_restrictionSheafPullback (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     letI : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_equivalenceOver B S hS F p e
     letI : HasSheafify (BigFppfOver.associatedTopology B S hS p .etale) (Type u) :=
@@ -272,10 +274,10 @@ functor `F_étale ⥤ 𝒳`, its inverse image is the left adjoint `g_!` of that
 left exact, and its structure map is the identification of the restricted structure sheaf of
 `𝒳` with the structure sheaf of `F`. -/
 @[stacks 073M "the morphism of ringed topoi pi_F"]
-noncomputable def projectionRingedToposHom (hp : p.IsFiberedInGroupoids)
+noncomputable def projectionRingedToposHom (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     RingedToposHom (FibredSite.associatedRingedTopos B S hS p hp .etale)
       (smallEtaleRingedTopos B S hS ⟨F, hF⟩) :=
   letI := restrictionFunctor_isContinuous B S hS F p hp e
@@ -311,10 +313,10 @@ right-hand side here is the term that `AlgebraicGeometry.Space.restrictionSheafF
 `AlgebraicGeometry.Space.restrictionToposHom_inverseImage`; together they give the chain. -/
 @[simp, stacks 075K "the identification `ℱ|_{F_étale} = π_{F, *}ℱ`", stacks 073M "the direct \
 image of pi_F is restriction along the functor"]
-theorem projectionRingedToposHom_pushforward (hp : p.IsFiberedInGroupoids)
+theorem projectionRingedToposHom_pushforward (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := restrictionFunctor_isContinuous B S hS F p hp e
     (projectionRingedToposHom B S hS F p hp hF e).toToposHom.pushforward =
       (restrictionFunctor B S hS F p e).sheafPushforwardContinuous (Type u)
@@ -324,10 +326,10 @@ theorem projectionRingedToposHom_pushforward (hp : p.IsFiberedInGroupoids)
 
 /-- The direct image `π_{F,*} : Sh(𝒳_étale) ⥤ Sh(F_étale)` of the morphism of
 ringed topoi `π_F`, read on sheaves of sets. -/
-noncomputable abbrev projectionPushforward (hp : p.IsFiberedInGroupoids)
+noncomputable abbrev projectionPushforward (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u) ⥤
       Sheaf (SmallEtale.topology B S hS F) (Type u) :=
   (projectionRingedToposHom B S hS F p hp hF e).toToposHom.pushforward
@@ -335,10 +337,10 @@ noncomputable abbrev projectionPushforward (hp : p.IsFiberedInGroupoids)
 /-- The leg of equation 075K `ℱ|_{F_étale} = π_{F,*}ℱ`. The restriction of a sheaf on the
 inherited étale site of `𝒳` to the small étale site of the algebraic space `F` representing it
 is the direct image along `π_F`. -/
-theorem restrictionSheafFunctor_eq_projectionPushforward (hp : p.IsFiberedInGroupoids)
+theorem restrictionSheafFunctor_eq_projectionPushforward (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     restrictionSheafFunctor B S hS F p hp e = projectionPushforward B S hS F p hp hF e :=
   rfl
 
@@ -350,9 +352,9 @@ it is supplied by `AlgebraicGeometry.Space.hasPointwiseRightKanExtension_restric
 from the representability datum alone, exactly as in the source, where `i_F` is produced by the
 lemma itself and no smallness condition is in force. -/
 theorem restrictionSheafFunctor_eq_restrictionToposHom_inverseImage
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     letI := hasPointwiseRightKanExtension_restrictionFunctor_op B S hS F p e
     restrictionSheafFunctor B S hS F p hp e =
       (restrictionToposHom B S hS F p hp e).inverseImage :=
@@ -361,10 +363,10 @@ theorem restrictionSheafFunctor_eq_restrictionToposHom_inverseImage
 /-- The displayed computation of equation 075K, `π_{F,*}ℱ(U) = ℱ(u(U))` which the notation
 abbreviates: the sections of the direct image over an étale chart `U` of `F` are the sections of
 `ℱ` over the object `u(U)` of `𝒳`. -/
-theorem projectionPushforward_obj_obj (hp : p.IsFiberedInGroupoids)
+theorem projectionPushforward_obj_obj (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (𝓕 : Sheaf (BigFppfOver.associatedTopology B S hS p .etale) (Type u))
     (U : SmallEtale B S hS F) :
     ((projectionPushforward B S hS F p hp hF e).obj 𝓕).obj.obj (Opposite.op U) =
@@ -376,3 +378,4 @@ end RingedTopoi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

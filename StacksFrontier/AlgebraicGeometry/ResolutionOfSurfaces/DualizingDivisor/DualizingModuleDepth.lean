@@ -26,15 +26,17 @@ in one degree, and its cohomology in degree `-2` has support the whole spectrum
 * [Stacks Project, Tag 0AWE](https://stacks.math.columbia.edu/tag/0AWE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
 /-- **A dualizing module of a two-dimensional Noetherian local domain has depth at least two**
 ([Stacks, Tag 0AWE] for the normalized shift of `ω_A[n]`). -/
@@ -84,3 +86,4 @@ theorem two_le_depth_of_isDualizingRingModule {A : Type u} [CommRing A] [IsNoeth
 end AlgebraicGeometry.DualizingDivisor
 
 end
+end Stacks

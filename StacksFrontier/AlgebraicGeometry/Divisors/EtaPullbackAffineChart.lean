@@ -130,7 +130,7 @@ theorem bcTop_hom_naturality {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : Y
     (Stacks.AlgebraicGeometry.ModuleLimits.bcTop_hom_one_tmul f F m)).trans ?_
   refine Eq.trans ?_ (Stacks.AlgebraicGeometry.ModuleLimits.bcTop_hom_one_tmul f G
     (appTopHom χ m)).symm
-  exact Scheme.Modules.pullbackSection_naturality f χ ⊤ ⊤ _ m
+  exact AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality f χ ⊤ ⊤ _ m
 
 /-- A quasi-coherent module on an affine scheme with no nonzero global section is zero. -/
 theorem isZero_of_subsingleton_sections_top {X : Scheme.{u}} [IsAffine X] (M : X.Modules)
@@ -358,7 +358,7 @@ theorem kFlat_etaObj_of_isAffine :
             (isIdealTorsionFree_X D N hN)).X i)) :=
       (Module.isFiniteLocallyFree_iff_finite_projective _ _).mpr ⟨hfin, hproj⟩
     exact AlgebraicGeometry.SheafOfModules.isFlat_of_isFiniteLocallyFree _
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mp
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp
         (@Stacks.BlowUpComplexes.isFiniteLocallyFree_of_module_affineOpens U _ (hηqc i)
           fun _ => ⟨⟨⊤, isAffineOpen_top U⟩, trivial, hlf⟩))
 

@@ -57,13 +57,13 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
 section Helpers
 
-variable (B : BigEtaleSite.{u}) {Λ : Type} [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {Λ : Type} [CommRing Λ] [IsNoetherianRing Λ]
 
 omit [IsNoetherianRing Λ] in
 /-- **A constructible sheaf is finite type locally constant near a generic point**, on Mathlib's
@@ -71,17 +71,17 @@ small étale site: the transport of
 `exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_isConstructibleModuleSheaf'` (in
 `AlgebraicGeometry`) along the identification of the two small étale sites. -/
 theorem exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_isConstructibleEtaleModule
-    (X : B.Scheme) [IsReduced X.obj] (F : EtaleModules.{u, 0} Λ X.obj)
+    (X : B.Scheme) [AlgebraicGeometry.IsReduced X.obj] (F : EtaleModules.{u, 0} Λ X.obj)
     (hF : IsBigSiteConstructibleEtaleModule B X Λ F) {η : X.obj} (hη : η ∈ genericPoints X.obj) :
     ∃ (O : B.Scheme) (o : O ⟶ X), IsOpenImmersion (B.inclusion.map o) ∧
       η ∈ Set.range (B.inclusion.map o).base ∧
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ O.obj.smallEtaleTopology
         ((etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map o)).obj F) := by
   obtain ⟨O, o, ho, hηO, hc⟩ :=
-    exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_isConstructibleModuleSheaf' B Λ X
+    AlgebraicGeometry.exists_isOpenImmersion_isFiniteTypeLocallyConstant_of_isConstructibleModuleSheaf' B Λ X
       ((etaleModulesToSmallEtale B X Λ).obj F) hF hη
   refine ⟨O, o, ho, hηO, ?_⟩
-  refine (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B O Λ _).mp ?_
+  refine (AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B O Λ _).mp ?_
   exact Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ Λ
     (etaleModulesToSmallEtalePullbackIso B Λ o F).symm hc
 
@@ -105,12 +105,12 @@ omit [IsNoetherianRing Λ] in
 placed in degree `0`. -/
 theorem nonempty_restriction_singleFunctor_iso {X U : Scheme.{u}} (o : U ⟶ X) [Etale o]
     (F : EtaleModules.{u, 0} Λ X) :
-    Nonempty ((etaleModuleRestriction.{u, 0} Λ o).mapDerivedCategoryPlus.obj
+    Nonempty ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ o)).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj F) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleInverseImage.{u, 0} Λ o).obj F)) := by
   let e₁ : DerivedCategory.Plus.ι.obj
-        ((etaleModuleRestriction.{u, 0} Λ o).mapDerivedCategoryPlus.obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ o)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj F)) ≅
       DerivedCategory.Plus.ι.obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleRestriction.{u, 0} Λ o).obj F)) :=
@@ -125,10 +125,10 @@ theorem isConstructibleEtaleModule_homology_inverseImage_singleFunctor {X Z : B.
     (g : Z ⟶ X) {F : EtaleModules.{u, 0} Λ X.obj} (hF : IsBigSiteConstructibleEtaleModule B X Λ F)
     (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0) (q : ℤ) :
     IsBigSiteConstructibleEtaleModule B Z Λ ((DerivedCategory.Plus.homologyFunctor _ q).obj
-        ((etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map g)).mapDerivedCategoryPlus.obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map g))).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj F))) ∧
       IsTorsionEtaleModule Λ Z.obj ((DerivedCategory.Plus.homologyFunctor _ q).obj
-        ((etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map g)).mapDerivedCategoryPlus.obj
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ (B.inclusion.map g))).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj F))) := by
   obtain ⟨e⟩ := nonempty_homology_etaleModuleDerivedInverseImagePlus_iso Λ (B.inclusion.map g)
     ((DerivedCategory.Plus.singleFunctor _ 0).obj F) q
@@ -170,7 +170,7 @@ omit [IsNoetherianRing Λ] in
 `0`. -/
 theorem nonempty_inverseImage_singleFunctor_iso {X U : Scheme.{u}} (g : U ⟶ X)
     (F : EtaleModules.{u, 0} Λ X) :
-    Nonempty ((etaleModuleInverseImage.{u, 0} Λ g).mapDerivedCategoryPlus.obj
+    Nonempty ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ g)).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj F) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleInverseImage.{u, 0} Λ g).obj F)) :=
@@ -179,7 +179,7 @@ theorem nonempty_inverseImage_singleFunctor_iso {X U : Scheme.{u}} (g : U ⟶ X)
 
 end Helpers
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- **`Rf_! F` when `F` is finite type locally constant on a fibrewise dense, irreducible,
 geometrically unibranch open.** Let `f : X ⟶ T` be separated of finite presentation with fibres
@@ -190,16 +190,16 @@ cohomology sheaf of `Rf_! F` is constructible: by the triangle of Stacks 0GKP fo
 Stacks 0GK3 for the closed complement, which is quasi-finite over `T`, and Stacks 0GKY for `O`.
 `h0GKV` is Stacks 0GKV. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_dense_isFiniteTypeLocallyConstant
-    (T : B.Scheme) [IsNoetherian T.obj] (X : B.Scheme) (f : X.obj ⟶ T.obj) [IsSeparated f]
-    (hf : FinitePresentation f) (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1)
-    (j : CompactificationOf (Over.mk f)) (O : B.Scheme) (o : O ⟶ X)
+    (T : B.Scheme) [AlgebraicGeometry.IsNoetherian T.obj] (X : B.Scheme) (f : X.obj ⟶ T.obj) [IsSeparated f]
+    (hf : AlgebraicGeometry.FinitePresentation f) (hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1)
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (O : B.Scheme) (o : O ⟶ X)
     (ho : IsOpenImmersion (B.inclusion.map o))
     (hd : ∀ s, Dense ((f.fiberι s) ⁻¹' Set.range (B.inclusion.map o).base))
-    [IrreducibleSpace O.obj] (hO : IsGeometricallyUnibranch O.obj)
+    [IrreducibleSpace O.obj] (hO : AlgebraicGeometry.IsGeometricallyUnibranch O.obj)
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F)
     (hFO : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ O.obj.smallEtaleTopology
@@ -216,7 +216,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_dense_isFinite
   have : IsLocallyNoetherian T.obj := IsNoetherian.toIsLocallyNoetherian
   have : IsLocallyNoetherian X.obj := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X.obj := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X.obj := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X.obj := ⟨⟩
   have : QuasiCompact o' := inferInstance
   let K := (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ X.obj) 0).obj F
   let i := closedComplementι o'
@@ -230,14 +230,14 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_dense_isFinite
   have : LocallyOfFiniteType i := IsProper.toLocallyOfFiniteType
   have : QuasiCompact i := inferInstance
   have hZB : B.Contains (closedComplement o') :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact i X.property
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact i X.property
   let ZB : B.Scheme := B.obj (closedComplement o') hZB
   let iB : ZB ⟶ X := ObjectProperty.homMk i
   have : IsLocallyNoetherian (closedComplement o') := LocallyOfFiniteType.isLocallyNoetherian i
   have : CompactSpace ZB.obj := QuasiCompact.compactSpace_of_compactSpace i
   have : QuasiSeparatedSpace ZB.obj := inferInstanceAs (QuasiSeparatedSpace (closedComplement o'))
   have : LocallyQuasiFinite (i ≫ f) :=
-    locallyQuasiFinite_comp_of_dense_fiber_of_isClosedImmersion f hdim
+    AlgebraicGeometry.locallyQuasiFinite_comp_of_dense_fiber_of_isClosedImmersion f hdim
       o'.isOpenEmbedding.isOpen_range hd i (by
         rintro _ ⟨z, rfl⟩ hz
         have hr : Set.range o'.base = (Set.range i.base)ᶜ :=
@@ -254,7 +254,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_of_dense_isFinite
       (fun q' => isConstructibleEtaleModule_homology_inverseImage_singleFunctor iB hF m hm hΛ q') q
   -- the open part, through Stacks 0GKY over a unibranch source
   have : LocallyQuasiFinite o' := inferInstance
-  have hfO : FinitePresentation (o' ≫ f) :=
+  have hfO : AlgebraicGeometry.FinitePresentation (o' ≫ f) :=
     ⟨inferInstance, inferInstance, MorphismProperty.comp_mem @QuasiSeparated _ _ inferInstance ‹_›⟩
   have hdimO := topologicalKrullDim_fiber_comp_le_of_locallyQuasiFinite o' f (d := 1) hdim
   have : IsSeparated (o' ≫ f) := inferInstance
@@ -278,13 +278,13 @@ then base change (Stacks 0F7L) to `W` and
 `isConstructibleEtaleModule_homology_derivedLowerShriek_of_dense_isFiniteTypeLocallyConstant`.
 `h0GKV` is Stacks 0GKV. -/
 theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_isNormal
-    (T : B.Scheme) [IsNoetherian T.obj] [IsIntegral T.obj] [IsNormal T.obj] (X : B.Scheme)
+    (T : B.Scheme) [AlgebraicGeometry.IsNoetherian T.obj] [AlgebraicGeometry.IsIntegral T.obj] [AlgebraicGeometry.IsNormal T.obj] (X : B.Scheme)
     (ι : X.obj ⟶ AffineSpace (ULift.{u} (Fin 1)) T.obj) [IsOpenImmersion ι]
-    (j : CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) T.obj ↘ T.obj)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) T.obj ↘ T.obj)))
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F) :
     ∃ (W : B.Scheme) (w : W ⟶ T), IsOpenImmersion (B.inclusion.map w) ∧ Nonempty W.obj ∧
@@ -298,23 +298,23 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
   let f : X.obj ⟶ T.obj := ι ≫ π
   have : SmoothOfRelativeDimension 1 π :=
     Stacks.Chow.smoothOfRelativeDimension_affineSpaceOver T.obj 1
-  have : Smooth π := smooth_affineSpace_over _ _
+  have : Smooth π := AlgebraicGeometry.smooth_affineSpace_over _ _
   have : IsAffineHom π := inferInstance
   have : IsSeparated π := inferInstance
   have : LocallyOfFinitePresentation π := inferInstance
   have : LocallyOfFiniteType π := inferInstance
   have : QuasiCompact π := inferInstance
-  have : IsNoetherian A := isNoetherian_of_locallyOfFiniteType π
+  have : AlgebraicGeometry.IsNoetherian A := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType π
   have : QuasiCompact ι := inferInstance
-  have : IsNoetherian X.obj := isNoetherian_of_locallyOfFiniteType (ι ≫ π)
+  have : AlgebraicGeometry.IsNoetherian X.obj := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (ι ≫ π)
   have : Smooth f := inferInstance
   have : IsSeparated f := inferInstance
-  have hf : FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
+  have hf : AlgebraicGeometry.FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
   have hdimπ : ∀ s, topologicalKrullDim (π.fiber s) ≤ 1 := fun s => by
-    rw [topologicalKrullDim_eq_iSup_localKrullDim]
+    rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
     refine iSup_le fun z => ?_
-    rw [← topologicalKrullDimAt_eq_localKrullDim,
-      topologicalKrullDimAt_fiber_eq_of_smoothOfRelativeDimension π 1 s z]
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
+      AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_of_smoothOfRelativeDimension π 1 s z]
     simp
   have hdim : ∀ s, topologicalKrullDim (f.fiber s) ≤ 1 :=
     topologicalKrullDim_fiber_comp_le_of_locallyQuasiFinite ι π (d := 1) hdimπ
@@ -332,9 +332,9 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
       (Functor.map_isZero _ (Functor.map_isZero _ hz))))
   -- `X` is irreducible and normal; `F` is locally constant near its generic point
   have : IrreducibleSpace X.obj := ι.isOpenEmbedding.irreducibleSpace
-  have : IsReduced X.obj := isReduced_of_isOpenImmersion ι
-  have : IsNormal A := isNormal_of_smooth π
-  have : IsNormal X.obj := isNormal_of_etale ι
+  have : AlgebraicGeometry.IsReduced X.obj := isReduced_of_isOpenImmersion ι
+  have : AlgebraicGeometry.IsNormal A := AlgebraicGeometry.isNormal_of_smooth π
+  have : AlgebraicGeometry.IsNormal X.obj := AlgebraicGeometry.isNormal_of_etale ι
   have hξ : genericPoint X.obj ∈ genericPoints X.obj := by
     rw [genericPoints_eq_singleton]; rfl
   obtain ⟨O, o, ho, ⟨z₀, -⟩, hFO⟩ :=
@@ -343,13 +343,13 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
   have : IsOpenImmersion o' := ho
   have : Nonempty O.obj := ⟨z₀⟩
   have : IrreducibleSpace O.obj := o'.isOpenEmbedding.irreducibleSpace
-  have : IsNormal O.obj := isNormal_of_etale o'
+  have : AlgebraicGeometry.IsNormal O.obj := AlgebraicGeometry.isNormal_of_etale o'
   -- the open image `W = f(O)` and the base change to it
   let W : T.obj.Opens :=
     ⟨f.base '' Set.range o'.base, f.isOpenMap _ o'.isOpenEmbedding.isOpen_range⟩
   have : QuasiCompact W.ι := inferInstance
   have hWB : B.Contains W.toScheme :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact W.ι T.property
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact W.ι T.property
   let WB : B.Scheme := B.obj W.toScheme hWB
   let wB : WB ⟶ T := ObjectProperty.homMk W.ι
   let P : X.obj.Opens := f ⁻¹ᵁ W
@@ -357,18 +357,18 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
   have sq : IsPullback P.ι f' f W.ι := (isPullback_morphismRestrict f W).flip
   have : QuasiCompact P.ι := inferInstance
   have hPB : B.Contains P.toScheme :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact P.ι X.property
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact P.ι X.property
   let PB : B.Scheme := B.obj P.toScheme hPB
   let pB : PB ⟶ X := ObjectProperty.homMk P.ι
   have : IsSeparated f' := MorphismProperty.of_isPullback sq ‹IsSeparated f›
-  have hf' : FinitePresentation f' := FinitePresentation.of_isPullback sq hf
+  have hf' : AlgebraicGeometry.FinitePresentation f' := AlgebraicGeometry.FinitePresentation.of_isPullback sq hf
   have hdim' : ∀ s, topologicalKrullDim (f'.fiber s) ≤ 1 := fun s => by
-    change f'.fiberDimension s ≤ 1
-    rw [Scheme.Hom.fiberDimension_eq_of_isPullback sq]
+    change (AlgebraicGeometry.Scheme.Hom.fiberDimension f' s) ≤ 1
+    rw [AlgebraicGeometry.Scheme.Hom.fiberDimension_eq_of_isPullback sq]
     exact hdim _
   have : CompactSpace W.toScheme := isCompact_iff_compactSpace.mp (NoetherianSpace.isCompact _)
   have : IsLocallyNoetherian W.toScheme := inferInstance
-  have : IsNoetherian WB.obj := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian WB.obj := ⟨⟩
   -- `O ⊆ P`
   have hOP : Set.range o'.base ⊆ Set.range P.ι.base := by
     rintro _ ⟨y, rfl⟩
@@ -407,7 +407,7 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
   have hKX :=
     isConstructibleEtaleModule_homology_derivedLowerShriek_of_dense_isFiniteTypeLocallyConstant
       B WB PB f' hf' hdim' (j.baseChange sq) O κB (inferInstanceAs (IsOpenImmersion κ)) hd
-      isGeometricallyUnibranch_of_isNormal Λ m hm hΛ h0GKV _ hFP hFO'
+      AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal Λ m hm hΛ h0GKV _ hFP hFO'
   -- base change along `W ⊆ T` (Stacks 0F7L)
   let K := (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ X.obj) 0).obj F
   have hKt : isTorsionPlus.{u, 0} Λ X.obj K := fun _ =>
@@ -436,13 +436,13 @@ By Noetherian induction through normalizations
 `exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_isNormal`.
 `h0GKV` is Stacks 0GKV. -/
 theorem isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_isNagataScheme
-    (Y : B.Scheme) [IsNoetherian Y.obj] (hY : IsNagataScheme Y.obj) (X : B.Scheme)
+    (Y : B.Scheme) [AlgebraicGeometry.IsNoetherian Y.obj] (hY : IsNagataScheme Y.obj) (X : B.Scheme)
     (ι : X.obj ⟶ AffineSpace (ULift.{u} (Fin 1)) Y.obj) [IsOpenImmersion ι]
-    (j : CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (ι ≫ AffineSpace (ULift.{u} (Fin 1)) Y.obj ↘ Y.obj)))
     (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ] (m : ℕ) (hm : 0 < m) (hΛ : (m : Λ) = 0)
     (h0GKV : ∀ (X S : B.Scheme) (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
       [GeometricallyConnected f], (∀ s, topologicalKrullDim (f.fiber s) ≤ 1) →
-      ∀ [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
+      ∀ [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ),
         IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)))
     (F : EtaleModules.{u, 0} Λ X.obj) (hF : IsBigSiteConstructibleEtaleModule B X Λ F) (k : ℤ) :
     IsBigSiteConstructibleEtaleModule B Y Λ ((DerivedCategory.Plus.homologyFunctor _ k).obj
@@ -453,7 +453,7 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_isN
   let w' : T.obj ⟶ Y.obj := B.inclusion.map w
   have : LocallyOfFiniteType w' := hw
   have : QuasiCompact w' := hwq
-  have : IsNoetherian T.obj := isNoetherian_of_locallyOfFiniteType w'
+  have : AlgebraicGeometry.IsNoetherian T.obj := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType w'
   let AY := AffineSpace (ULift.{u} (Fin 1)) Y.obj
   let AT := AffineSpace (ULift.{u} (Fin 1)) T.obj
   let a : AT ⟶ AY := AffineSpace.map (ULift.{u} (Fin 1)) w'
@@ -464,9 +464,9 @@ theorem isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine_of_isN
   have : QuasiCompact a := MorphismProperty.of_isPullback hsqA.flip ‹_›
   have : LocallyOfFiniteType (pullback.fst ι a) := MorphismProperty.of_isPullback hsqι.flip ‹_›
   have : QuasiCompact (pullback.fst ι a) := MorphismProperty.of_isPullback hsqι.flip ‹_›
-  have hXT : B.Contains (pullback ι a) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.fst ι a) X.property
-  let XT : B.Scheme := B.obj (pullback ι a) hXT
+  have hXT : B.Contains (Limits.pullback ι a) :=
+    AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (pullback.fst ι a) X.property
+  let XT : B.Scheme := B.obj (Limits.pullback ι a) hXT
   let gB : XT ⟶ X := ObjectProperty.homMk (pullback.fst ι a)
   have : IsOpenImmersion (pullback.snd ι a) := inferInstance
   have hFT := isConstructibleEtaleModule_inverseImage B Λ gB hF

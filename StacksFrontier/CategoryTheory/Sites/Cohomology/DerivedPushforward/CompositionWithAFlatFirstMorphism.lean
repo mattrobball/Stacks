@@ -49,9 +49,10 @@ discharged here concerns only `f`.
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -124,3 +125,4 @@ theorem derivedPushforwardComparison_isIso_of_flat
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

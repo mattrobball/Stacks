@@ -99,11 +99,11 @@ public theorem free_completedStalk_of_isFiniteLocallyFreeAdic [IsLocallyNoetheri
     (I : X.IdealSheafData) (F : Stacks.Coherent.CoherentAdicSystems I)
     (hF : IsFiniteLocallyFreeAdic I F) {y : X} (hy : y ∈ I.support) :
     Module.Free (completedLocalRing I y) (completedStalk I F y) := by
-  have hI : IdealSheafData.stalk I y ≠ ⊤ := fun hc =>
-    (IdealSheafData.stalk_eq_top_iff_notMem_support I y).mp hc hy
-  have hle : IdealSheafData.stalk I y ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk y) :=
+  have hI : AlgebraicGeometry.IdealSheafData.stalk I y ≠ ⊤ := fun hc =>
+    (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support I y).mp hc hy
+  have hle : AlgebraicGeometry.IdealSheafData.stalk I y ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk y) :=
     IsLocalRing.le_maximalIdeal hI
-  have hfg : (IdealSheafData.stalk I y).FG := Ideal.fg_of_isNoetherianRing _
+  have hfg : (AlgebraicGeometry.IdealSheafData.stalk I y).FG := Ideal.fg_of_isNoetherianRing _
   have : IsNoetherianRing (completedLocalRing I y) := AdicCompletion.isNoetherianRing _
   have : IsLocalRing (completedLocalRing I y) :=
     Stacks.AdicCompletionDimension.isLocalRing_adicCompletion_of_le_maximalIdeal _ hle
@@ -111,9 +111,9 @@ public theorem free_completedStalk_of_isFiniteLocallyFreeAdic [IsLocallyNoetheri
     finite_completedStalk I F y
   have hK : completedLocalIdeal I y ≠ ⊤ := by
     intro htop
-    have hker := AdicCompletion.ker_evalOneₐ_eq_map (IdealSheafData.stalk I y) hfg
+    have hker := AdicCompletion.ker_evalOneₐ_eq_map (AlgebraicGeometry.IdealSheafData.stalk I y) hfg
     have h1 : (1 : completedLocalRing I y) ∈
-        RingHom.ker (AdicCompletion.evalOneₐ (IdealSheafData.stalk I y)).toRingHom := by
+        RingHom.ker (AdicCompletion.evalOneₐ (AlgebraicGeometry.IdealSheafData.stalk I y)).toRingHom := by
       rw [hker]
       change (1 : completedLocalRing I y) ∈ completedLocalIdeal I y
       rw [htop]
@@ -122,7 +122,7 @@ public theorem free_completedStalk_of_isFiniteLocallyFreeAdic [IsLocallyNoetheri
     exact hI (Ideal.Quotient.zero_eq_one_iff.mp h1.symm)
   refine Stacks.FreeOfAdicQuotients.free_of_forall_free_quotient_pow_smul_top hK fun n => ?_
   obtain ⟨N, hN, ⟨eN⟩⟩ := hF n
-  have hcoh : _root_.SheafOfModules.IsCoherent.{u} (F.obj.obj (op n)) := F.property.1 n
+  have hcoh : Root.SheafOfModules.IsCoherent.{u} (F.obj.obj (op n)) := F.property.1 n
   have : (F.obj.obj (op n)).IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
   have hiso := isIso_cokernel_π_of_idealPowerMultiple_eq_bot I (n + 1) _ (F.property.2.1 n)
@@ -148,8 +148,8 @@ public theorem exists_isFiniteLocallyFree_restrict_of_completion_iso [IsLocallyN
     ∃ V : X.Opens, (I.support : Set X) ⊆ (V : Set X) ∧
       AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
         (Scheme.Modules.restrict (show X.Modules from G.obj) V.ι) := by
-  have hfp := _root_.isFinitePresentation_of_isCoherent G.obj
-  have hqc := _root_.isQuasicoherent_of_isFinitePresentation G.obj
+  have hfp := isFinitePresentation_of_isCoherent G.obj
+  have hqc := isQuasicoherent_of_isFinitePresentation G.obj
   refine AlgebraicGeometry.Scheme.Modules.exists_isFiniteLocallyFree_restrict_of_free_stalks
     G.obj G.property _ fun y hy => ?_
   exact free_stalk_of_forall_pushforward_iso I (show X.Modules from G.obj) hy fun n => by

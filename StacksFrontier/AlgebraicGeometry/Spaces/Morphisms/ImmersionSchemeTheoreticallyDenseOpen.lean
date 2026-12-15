@@ -45,15 +45,17 @@ the points of `Z̄`.
 * [Stacks Project, Tag 088G](https://stacks.math.columbia.edu/tag/088G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -84,7 +86,7 @@ of algebraic spaces over `S` which is quasi-compact or whose source is reduced. 
 theorem schemeTheoreticImageSubfunctor_pullback_snd_of_isEtale_of_qc_or_reduced
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X) (f : Z ⟶ X)
     (hq_or_hr : IsQuasiCompact B S hS f ∨
-      HasEtaleLocalProperty B S hS Z (fun W : Scheme.{u} => IsReduced W))
+      HasEtaleLocalProperty B S hS Z (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (g : V ⟶ X) (hV : IsAlgebraicSpace B S hS V)
     (hg : IsEtale B S hS g) :
     schemeTheoreticImageSubfunctor B S hS (pullback.snd f g) =
@@ -132,21 +134,21 @@ private theorem ker_eq_bot_of_schemeTheoreticImageSubfunctor_yoneda_eq_top
   have hle := ker_le_of_mem_schemeTheoreticImageSubfunctor B S hS m (𝟙 U) hmem
   have hid : ((BigFppfOver.toScheme B S hS).map (𝟙 U)).ker = ⊥ := by
     rw [CategoryTheory.Functor.map_id]
-    exact Scheme.Hom.ker_eq_bot_of_isIso _
+    exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
   rw [hid] at hle
   exact le_bot_iff.1 hle
 
 /-- **An immersion of schemes with vanishing kernel ideal sheaf which is quasi-compact or has
 reduced source is an open immersion.** -/
-private theorem isOpenImmersion_of_ker_eq_bot {V W : Scheme.{u}} (m : V ⟶ W)
+private theorem isOpenImmersion_of_ker_eq_bot {V W : AlgebraicGeometry.Scheme.{u}} (m : V ⟶ W)
     [AlgebraicGeometry.IsImmersion m]
-    (hq_or_hr : QuasiCompact m ∨ IsReduced V) (hker : m.ker = ⊥) :
+    (hq_or_hr : AlgebraicGeometry.QuasiCompact m ∨ AlgebraicGeometry.IsReduced V) (hker : m.ker = ⊥) :
     AlgebraicGeometry.IsOpenImmersion m := by
   have : IsIso m.imageι := by
-    rwa [AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot, Scheme.Hom.imageι,
-      Scheme.IdealSheafData.ker_subschemeι]
+    rwa [AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot, AlgebraicGeometry.Scheme.Hom.imageι,
+      AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
   have : AlgebraicGeometry.IsOpenImmersion m.toImage := isOpenImmersion_toImage m hq_or_hr
-  rw [← Scheme.Hom.toImage_imageι m]
+  rw [← AlgebraicGeometry.Scheme.Hom.toImage_imageι m]
   infer_instance
 
 /-- **An immersion of algebraic spaces over `S` which is quasi-compact or has reduced source and
@@ -155,7 +157,7 @@ theorem isOpenImmersion_of_full_schemeTheoreticImage_of_qc_or_reduced
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X) (f : Z ⟶ X)
     (hf : IsImmersion B S hS f)
     (hq_or_hr : IsQuasiCompact B S hS f ∨
-      HasEtaleLocalProperty B S hS Z (fun W : Scheme.{u} => IsReduced W))
+      HasEtaleLocalProperty B S hS Z (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hfull : schemeTheoreticImageSubfunctor B S hS f = ⊤) :
     IsOpenImmersion B S hS f := by
   obtain ⟨U, φ, hs, he⟩ := hX.exists_atlas
@@ -173,16 +175,16 @@ theorem isOpenImmersion_of_full_schemeTheoreticImage_of_qc_or_reduced
     rw [schemeTheoreticImageSubfunctor_eq_of_isPullback B S hS hsq, hbc]
   have hker := ker_eq_bot_of_schemeTheoreticImageSubfunctor_yoneda_eq_top B S hS (hrep.snd φ)
     hfullm
-  have hcond : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd φ)) ∨
-      IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback φ)) := by
+  have hcond : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd φ)) ∨
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (hrep.pullback φ)) := by
     rcases hq_or_hr with hq | hr
     · exact Or.inl ((presheaf_quasiCompact_of_isQuasiCompact B S hS hrep hq).property_snd φ)
     · refine Or.inr ?_
       have _hsbc : MorphismProperty.IsStableUnderBaseChange
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) :=
+            (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) :=
         MorphismProperty.relative_isStableUnderBaseChange _
-      exact (exists_atlas_iff_forall_etale B S hS Z (fun W : Scheme.{u} => IsReduced W) hZ).1 hr
+      exact (exists_atlas_iff_forall_etale B S hS Z (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) hZ).1 hr
         (hrep.pullback φ) (hrep.fst φ)
         (MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip he)
   have hopen : AlgebraicGeometry.IsOpenImmersion
@@ -191,8 +193,8 @@ theorem isOpenImmersion_of_full_schemeTheoreticImage_of_qc_or_reduced
   have _hsbc : MorphismProperty.IsStableUnderBaseChange
       (@AlgebraicGeometry.IsOpenImmersion.{u}) := inferInstance
   have _hlat : MorphismProperty.IsLocalAtTarget
-      (@AlgebraicGeometry.IsOpenImmersion.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+      (@AlgebraicGeometry.IsOpenImmersion.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   exact (presheaf_inverseImage_iff_atlas_snd B S hS
     (@AlgebraicGeometry.IsOpenImmersion.{u}) f hrep U φ hs he).2 hopen
 
@@ -217,7 +219,7 @@ theorem isSchemeTheoreticallyDense_of_schemeTheoreticClosure_eq_top
   intro V hV φ hφ
   have htop' : schemeTheoreticImageSubfunctor B S hS U.ι = ⊤ := htop
   change schemeTheoreticImageSubfunctor B S hS (U.preimage φ).ι = ⊤
-  rw [schemeTheoreticImageSubfunctor_eq_of_isPullback B S hS (Subfunctor.isPullback_preimage φ U),
+  rw [schemeTheoreticImageSubfunctor_eq_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage φ U),
     h3 V φ hV hφ, htop', Subfunctor.preimage_eq_top_iff]
   exact le_top
 
@@ -228,7 +230,7 @@ everything, and which is quasi-compact or has reduced source, is scheme-theoreti
 theorem isSchemeTheoreticallyDense_range_of_qc_or_reduced
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X) (g : Z ⟶ X) [Mono g]
     (hq_or_hr : IsQuasiCompact B S hS g ∨
-      HasEtaleLocalProperty B S hS Z (fun W : Scheme.{u} => IsReduced W))
+      HasEtaleLocalProperty B S hS Z (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
     (hfull : schemeTheoreticImageSubfunctor B S hS g = ⊤) :
     IsSchemeTheoreticallyDense B S hS (Subfunctor.range g) := by
   have hrangeAlg : IsAlgebraicSpace B S hS (Subfunctor.range g).toFunctor :=
@@ -237,7 +239,7 @@ theorem isSchemeTheoreticallyDense_range_of_qc_or_reduced
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, asIso_toRange_inv_comp]⟩
   have hcond : IsQuasiCompact B S hS (Subfunctor.range g).ι ∨
       HasEtaleLocalProperty B S hS (Subfunctor.range g).toFunctor
-        (fun W : Scheme.{u} => IsReduced W) :=
+        (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
     hq_or_hr.imp (isQuasiCompact_of_isPullback B S hS hsq)
       (hasEtaleLocalProperty_of_isEtale B S hS hrangeAlg hZ
         (isEtale_of_isIso B S hS (asIso (Subfunctor.toRange g)).inv))
@@ -260,7 +262,7 @@ variable {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hZ : IsAlgebraicSpace B S hS Z) (hX : IsAlgebraicSpace B S hS X) (h : Z ⟶ X)
     (hh : IsImmersion B S hS h)
     (hq_or_hr : IsQuasiCompact B S hS h ∨
-      HasEtaleLocalProperty B S hS Z (fun W : Scheme.{u} => IsReduced W))
+      HasEtaleLocalProperty B S hS Z (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
 
 include hZ hX hh hq_or_hr
 
@@ -276,7 +278,7 @@ theorem isOpenImmersion_toSchemeTheoreticImage_of_qc_or_reduced :
     isPullback_lift B S hS h (range_le_schemeTheoreticImageSubfunctor B S hS h)
   have _hsbc : MorphismProperty.IsStableUnderBaseChange
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact isOpenImmersion_of_full_schemeTheoreticImage_of_qc_or_reduced B S hS hZ
@@ -330,3 +332,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

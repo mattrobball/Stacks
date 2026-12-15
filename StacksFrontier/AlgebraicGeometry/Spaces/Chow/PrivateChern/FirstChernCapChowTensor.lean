@@ -37,13 +37,15 @@ tensor product is that of the monoidal structure
 * [Stacks Project, Tag 0EQY](https://stacks.math.columbia.edu/tag/0EQY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -86,3 +88,4 @@ theorem firstChernCapChow_tensorUnit
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

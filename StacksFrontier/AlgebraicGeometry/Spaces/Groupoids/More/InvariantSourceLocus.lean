@@ -51,15 +51,17 @@ inclusion is extracted from it.
 * [Stacks Project, Tag 06R2](https://stacks.math.columbia.edu/tag/06R2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Restricting two morphisms with a common target along a third morphism into that target
 gives the same property, provided the two differ by an isomorphism of their sources: the
@@ -76,8 +78,9 @@ theorem pullback_snd_iff_of_isoOver (P : MorphismProperty (AlgebraicSpaces B S h
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The largest open locus of a target-local property depends on the morphism only up to an
@@ -130,3 +133,4 @@ theorem isInvariantOpen_largestOpenSubspace_source (G : GroupoidInAlgebraicSpace
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

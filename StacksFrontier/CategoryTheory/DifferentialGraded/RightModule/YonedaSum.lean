@@ -50,13 +50,14 @@ components are taken is therefore introduced at the direct-sum type by an `obtai
 the component maps are reflexivity.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe w v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Preadditive Opposite DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.Preadditive Opposite DirectSum
 
 variable {R : Type r} [CommRing R] {C : DGCategory.{v, u} R}
 
@@ -199,19 +200,19 @@ that element. -/
 its composite with the inclusion of that summand. -/
 private theorem cofanMap_of_mk (a : α)
     (φ : (rightModuleCategory.{v} C).Cocycle (yonedaRightModule C B) (M a : _)) :
-    cofanMap (yonedaObjK B) (coprodCofan M).inj (DirectSum.of _ a (Quotient.mk _ φ)) =
+    CategoryTheory.cofanMap (yonedaObjK B) (coprodCofan M).inj (DirectSum.of _ a (Quotient.mk _ φ)) =
       Quotient.mk _ ((rightModuleCategory.{v} C).compCocycle (coprodιCocycle M a) φ) := by
-  rw [cofanMap_of, coprodCofan_inj, comp_mk]
+  rw [CategoryTheory.cofanMap_of, coprodCofan_inj, comp_mk]
 
 /-- **A morphism from a representable module into a direct sum factors through a finite subsum,
 in exactly one way.** This is the compactness of `h_B = C(-, B)` in `K(Mod^dg(C))`, stated as
 the bijectivity of the canonical map out of the direct sum of the morphism groups. -/
 theorem bijective_cofanMap_coprodCofan :
-    Function.Bijective (cofanMap (yonedaObjK B) (coprodCofan M).inj) := by
+    Function.Bijective (CategoryTheory.cofanMap (yonedaObjK B) (coprodCofan M).inj) := by
   classical
   constructor
   · refine (injective_iff_map_eq_zero _).2 fun x hx => ?_
-    have hxs : cofanMap (yonedaObjK B) (coprodCofan M).inj x =
+    have hxs : CategoryTheory.cofanMap (yonedaObjK B) (coprodCofan M).inj x =
         (∑ a ∈ x.support, Quotient.mk _ ((rightModuleCategory.{v} C).compCocycle
           (coprodιCocycle M a) (Quotient.out (x a))) : yonedaObjK B ⟶ (coprodCofan M).pt) := by
       conv_lhs => rw [← DirectSum.sum_support_of x, map_sum]
@@ -286,3 +287,4 @@ end RightModule
 end DGCategory
 
 end
+end Stacks

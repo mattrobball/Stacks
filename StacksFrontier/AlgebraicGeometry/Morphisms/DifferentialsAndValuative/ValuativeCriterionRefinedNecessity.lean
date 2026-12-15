@@ -40,11 +40,13 @@ would be unique and the refined criterion would make it universally closed.
 * [Stacks Project, Tag 0895](https://stacks.math.columbia.edu/tag/0895)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,26 +55,26 @@ unique: every valuative square for `f` whose generic-point map factors through `
 lift as soon as it has one. -/
 @[stacks 0895 "uniqueness of the dotted arrows is guaranteed when f is separated"]
 public theorem refinedValuative_unique_iff_hasLift_of_isSeparated
-    {U X S : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) [IsSeparated f] :
-    (∀ (D : ValuativeCommSq f) (g : Spec (.of D.K) ⟶ U),
+    {U X S : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] :
+    (∀ (D : AlgebraicGeometry.ValuativeCommSq f) (g : AlgebraicGeometry.Spec (.of D.K) ⟶ U),
       g ≫ h = D.i₁ → Nonempty (Unique D.commSq.LiftStruct)) ↔
-    (∀ (D : ValuativeCommSq f) (g : Spec (.of D.K) ⟶ U),
+    (∀ (D : AlgebraicGeometry.ValuativeCommSq f) (g : AlgebraicGeometry.Spec (.of D.K) ⟶ U),
       g ≫ h = D.i₁ → D.commSq.HasLift) := by
   refine ⟨fun H D g hg => ?_, fun H D g hg => ?_⟩
   · obtain ⟨l⟩ := H D g hg
     exact ⟨⟨l.default⟩⟩
-  · have : Subsingleton D.commSq.LiftStruct := IsSeparated.valuativeCriterion f D
+  · have : Subsingleton D.commSq.LiftStruct := AlgebraicGeometry.IsSeparated.valuativeCriterion f D
     obtain ⟨⟨l⟩⟩ := H D g hg
     exact ⟨uniqueOfSubsingleton l⟩
 
 /-- For a separated morphism the refined valuative criterion needs only the existence of the
 lifts. -/
 public theorem universallyClosed_of_hasLift_of_denseRange_of_isSeparated
-    {U X S : Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) [QuasiCompact f] [QuasiCompact h]
-    [IsSeparated f] (hdense : DenseRange h)
-    (hlift : ∀ (D : ValuativeCommSq f) (g : Spec (.of D.K) ⟶ U),
+    {U X S : AlgebraicGeometry.Scheme.{u}} (h : U ⟶ X) (f : X ⟶ S) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiCompact h]
+    [AlgebraicGeometry.IsSeparated f] (hdense : DenseRange h)
+    (hlift : ∀ (D : AlgebraicGeometry.ValuativeCommSq f) (g : AlgebraicGeometry.Spec (.of D.K) ⟶ U),
       g ≫ h = D.i₁ → D.commSq.HasLift) :
-    UniversallyClosed f :=
+    AlgebraicGeometry.UniversallyClosed f :=
   universallyClosed_of_unique_lift_of_denseRange h f hdense
     ((refinedValuative_unique_iff_hasLift_of_isSeparated h f).2 hlift)
 
@@ -82,7 +84,7 @@ open Stacks.Examples
 
 attribute [local instance] SectionCoverData.isOpenImmersion_chart
 
-variable (Y : Scheme.{u}) (V W : Y.Opens)
+variable (Y : AlgebraicGeometry.Scheme.{u}) (V W : Y.Opens)
 
 /-- In two copies of `Y` glued along `V`, the open subscheme formed by the first copy and the
 image of `W` in the second copy. -/
@@ -96,15 +98,15 @@ public noncomputable def proj : (opens Y V W).toScheme ⟶ Y :=
 
 /-- The first copy of `Y`, as a section of `proj`. -/
 public noncomputable def sec : Y ⟶ (opens Y V W).toScheme :=
-  IsOpenImmersion.lift (opens Y V W).ι ((doubleSectionCover Y V).chart false) (by
-    rw [Scheme.Opens.range_ι]
+  AlgebraicGeometry.IsOpenImmersion.lift (opens Y V W).ι ((doubleSectionCover Y V).chart false) (by
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     intro x hx
-    exact Opens.mem_sup.2 (Or.inl (Scheme.Hom.mem_opensRange.2 hx)))
+    exact Opens.mem_sup.2 (Or.inl (AlgebraicGeometry.Scheme.Hom.mem_opensRange.2 hx)))
 
 /-- The section followed by the inclusion of the open subscheme is the first copy of `Y`. -/
 @[reassoc (attr := simp)]
 public lemma sec_ι : sec Y V W ≫ (opens Y V W).ι = (doubleSectionCover Y V).chart false :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The section is a section of `proj`. -/
 @[reassoc (attr := simp)]
@@ -118,10 +120,10 @@ public lemma mem_range_sec_iff (z : (opens Y V W).toScheme) :
       (opens Y V W).ι z ∈ Set.range ((doubleSectionCover Y V).chart false) := by
   constructor
   · rintro ⟨y, rfl⟩
-    exact ⟨y, by rw [← Scheme.Hom.comp_apply, sec_ι]⟩
+    exact ⟨y, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sec_ι]⟩
   · rintro ⟨y, hy⟩
     refine ⟨y, (opens Y V W).ι.isOpenEmbedding.injective ?_⟩
-    rw [← Scheme.Hom.comp_apply, sec_ι, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sec_ι, hy]
 
 /-- A point of the open subscheme lies in the image of the section or over a point of `W` in the
 second copy. -/
@@ -129,15 +131,15 @@ private lemma mem_range_sec_or (z : (opens Y V W).toScheme) :
     z ∈ Set.range (sec Y V W) ∨
       ∃ w ∈ W, (doubleSectionCover Y V).chart true w = (opens Y V W).ι z := by
   rcases Opens.mem_sup.1 z.property with h0 | h1
-  · exact Or.inl ((mem_range_sec_iff Y V W z).2 (Scheme.Hom.mem_opensRange.1 h0))
-  · rw [← SetLike.mem_coe, Scheme.Hom.coe_image] at h1
+  · exact Or.inl ((mem_range_sec_iff Y V W z).2 (AlgebraicGeometry.Scheme.Hom.mem_opensRange.1 h0))
+  · rw [← SetLike.mem_coe, AlgebraicGeometry.Scheme.Hom.coe_image] at h1
     obtain ⟨w, hw, hwz⟩ := h1
     exact Or.inr ⟨w, hw, hwz⟩
 
 /-- The two copies of a point of `V` are the same point of the glued scheme. -/
 public lemma chart_true_apply_eq (v : V.toScheme) :
     (doubleSectionCover Y V).chart true (V.ι v) = (doubleSectionCover Y V).chart false (V.ι v) := by
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, doubleSectionCover_chart_agree]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, doubleSectionCover_chart_agree]
 
 /-- A point lying on both copies lies over `V`. -/
 public lemma mem_of_chart_true_eq_chart_false {y y' : Y}
@@ -147,13 +149,13 @@ public lemma mem_of_chart_true_eq_chart_false {y y' : Y}
   have hx : (doubleSectionCover Y V).chart true y ∈ Set.range
       (pullback.fst ((doubleSectionCover Y V).chart true) ((doubleSectionCover Y V).chart false) ≫
         (doubleSectionCover Y V).chart true) := by
-    rw [IsOpenImmersion.range_pullback_to_base_of_left]
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullback_to_base_of_left]
     exact ⟨⟨y, rfl⟩, ⟨y', e.symm⟩⟩
   obtain ⟨q, hq⟩ := hx
-  rw [← hp.isoPullback_inv_fst, Category.assoc, Scheme.Hom.comp_apply,
-    Scheme.Hom.comp_apply] at hq
+  rw [← hp.isoPullback_inv_fst, Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    AlgebraicGeometry.Scheme.Hom.comp_apply] at hq
   have hy := ((doubleSectionCover Y V).chart true).isOpenEmbedding.injective hq
-  rw [← hy, ← SetLike.mem_coe, ← Scheme.Opens.range_ι]
+  rw [← hy, ← SetLike.mem_coe, ← AlgebraicGeometry.Scheme.Opens.range_ι]
   exact Set.mem_range_self _
 
 /-- The complement of the section maps onto `W \ V`. -/
@@ -165,7 +167,7 @@ public lemma proj_image_compl_range_sec :
     rcases mem_range_sec_or Y V W z with h0 | ⟨w, hw, hwz⟩
     · exact absurd h0 hz
     · have hproj : proj Y V W z = w := by
-        rw [proj, Scheme.Hom.comp_apply, ← hwz, ← Scheme.Hom.comp_apply,
+        rw [proj, AlgebraicGeometry.Scheme.Hom.comp_apply, ← hwz, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
           (doubleSectionCover Y V).chart_comp_proj]
         rfl
       rw [hproj]
@@ -175,20 +177,20 @@ public lemma proj_image_compl_range_sec :
   · rintro ⟨hyW, hyV⟩
     have hmem : (doubleSectionCover Y V).chart true y ∈ opens Y V W :=
       Opens.mem_sup.2 (Or.inr (by
-        rw [← SetLike.mem_coe, Scheme.Hom.coe_image]
+        rw [← SetLike.mem_coe, AlgebraicGeometry.Scheme.Hom.coe_image]
         exact ⟨y, hyW, rfl⟩))
     let z : (opens Y V W).toScheme := ⟨(doubleSectionCover Y V).chart true y, hmem⟩
     refine ⟨z, fun hz => hyV ?_, ?_⟩
     · obtain ⟨y', hy'⟩ := (mem_range_sec_iff Y V W z).1 hz
       exact mem_of_chart_true_eq_chart_false Y V hy'.symm
     · change (doubleSectionCover Y V).proj ((doubleSectionCover Y V).chart true y) = y
-      rw [← Scheme.Hom.comp_apply, (doubleSectionCover Y V).chart_comp_proj]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, (doubleSectionCover Y V).chart_comp_proj]
       rfl
 
 /-- If `W \ V` is not closed in `Y`, the morphism is not universally closed: it is not even
 closed. -/
 public theorem not_universallyClosed_proj (hWV : ¬ IsClosed ((W : Set Y) \ V)) :
-    ¬ UniversallyClosed (proj Y V W) := by
+    ¬ AlgebraicGeometry.UniversallyClosed (proj Y V W) := by
   intro _
   have hrange : Set.range (sec Y V W) =
       (opens Y V W).ι ⁻¹' Set.range ((doubleSectionCover Y V).chart false) :=
@@ -217,7 +219,7 @@ public theorem denseRange_sec (hV : Dense (V : Set Y)) : DenseRange (sec Y V W) 
 
 /-- Every valuative square for `proj` whose generic-point map factors through the section has a
 lift, since the section splits `proj`. -/
-public theorem hasLift (D : ValuativeCommSq (proj Y V W)) (g : Spec (.of D.K) ⟶ Y)
+public theorem hasLift (D : AlgebraicGeometry.ValuativeCommSq (proj Y V W)) (g : AlgebraicGeometry.Spec (.of D.K) ⟶ Y)
     (hg : g ≫ sec Y V W = D.i₁) : D.commSq.HasLift := by
   refine ⟨⟨⟨D.i₂ ≫ sec Y V W, ?_, by simp⟩⟩⟩
   rw [← Category.assoc, ← D.commSq.w, ← hg]
@@ -225,30 +227,30 @@ public theorem hasLift (D : ValuativeCommSq (proj Y V W)) (g : Spec (.of D.K) �
 
 section Noetherian
 
-variable [IsNoetherian Y]
+variable [AlgebraicGeometry.IsNoetherian Y]
 
 /-- Two copies of a noetherian scheme glued along an open form a locally noetherian scheme. -/
-instance isLocallyNoetherian_total : IsLocallyNoetherian (doubleSectionCover Y V).total := by
-  rw [isLocallyNoetherian_iff_openCover (doubleSectionCover Y V).cover]
+instance isLocallyNoetherian_total : AlgebraicGeometry.IsLocallyNoetherian (doubleSectionCover Y V).total := by
+  rw [AlgebraicGeometry.isLocallyNoetherian_iff_openCover (doubleSectionCover Y V).cover]
   intro _
-  change IsLocallyNoetherian Y
+  change AlgebraicGeometry.IsLocallyNoetherian Y
   infer_instance
 
 /-- Two copies of a noetherian scheme glued along an open form a noetherian scheme. -/
-instance isNoetherian_total : IsNoetherian (doubleSectionCover Y V).total where
+instance isNoetherian_total : AlgebraicGeometry.IsNoetherian (doubleSectionCover Y V).total where
   toCompactSpace := (doubleSectionCover Y V).compactSpace_total
 
 /-- The open subscheme `opens Y V W` is quasi-compact when `Y` is noetherian. -/
 instance compactSpace_opens : CompactSpace (opens Y V W).toScheme := by
   rw [← isCompact_univ_iff, (opens Y V W).ι.isOpenEmbedding.isCompact_iff, Set.image_univ,
-    Scheme.Opens.range_ι]
+    AlgebraicGeometry.Scheme.Opens.range_ι]
   exact NoetherianSpace.isCompact _
 
 /-- For noetherian `Y`, the morphism `proj` is quasi-compact. -/
-public lemma quasiCompact_proj : QuasiCompact (proj Y V W) := quasiCompact_of_compactSpace _
+public lemma quasiCompact_proj : AlgebraicGeometry.QuasiCompact (proj Y V W) := AlgebraicGeometry.quasiCompact_of_compactSpace _
 
 /-- For noetherian `Y`, the section `sec` is quasi-compact. -/
-public lemma quasiCompact_sec : QuasiCompact (sec Y V W) := quasiCompact_of_compactSpace _
+public lemma quasiCompact_sec : AlgebraicGeometry.QuasiCompact (sec Y V W) := AlgebraicGeometry.quasiCompact_of_compactSpace _
 
 end Noetherian
 
@@ -259,16 +261,16 @@ section Plane
 variable (k : Type u) [Field k]
 
 /-- The open subscheme `D(xy)` of the affine plane. -/
-public noncomputable def planeBasicOpenXY : (Spec (.of (MvPolynomial (Fin 2) k))).Opens :=
+public noncomputable def planeBasicOpenXY : (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))).Opens :=
   PrimeSpectrum.basicOpen (MvPolynomial.X 0 * MvPolynomial.X 1)
 
 /-- The open subscheme `D(y)` of the affine plane. -/
-public noncomputable def planeBasicOpenY : (Spec (.of (MvPolynomial (Fin 2) k))).Opens :=
+public noncomputable def planeBasicOpenY : (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))).Opens :=
   PrimeSpectrum.basicOpen (MvPolynomial.X 1)
 
 /-- `D(xy)` is dense in the affine plane. -/
 public theorem dense_planeBasicOpenXY :
-    Dense (planeBasicOpenXY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) := by
+    Dense (planeBasicOpenXY k : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) := by
   refine (planeBasicOpenXY k).is_open'.dense ⟨⟨⊥, Ideal.isPrime_bot⟩, ?_⟩
   change MvPolynomial.X 0 * MvPolynomial.X 1 ∉ (⊥ : Ideal (MvPolynomial (Fin 2) k))
   rw [Ideal.mem_bot]
@@ -277,7 +279,7 @@ public theorem dense_planeBasicOpenXY :
 /-- `D(y) \ D(xy) = D(y) ∩ V(x)` is not closed in the affine plane: the point `(x)` lies in it and
 specialises to the origin, which does not. -/
 public theorem not_isClosed_planeBasicOpenY_sdiff :
-    ¬ IsClosed ((planeBasicOpenY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) \
+    ¬ IsClosed ((planeBasicOpenY k : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) \
       planeBasicOpenXY k) := by
   let φ : MvPolynomial (Fin 2) k →+* Polynomial k :=
     MvPolynomial.eval₂Hom Polynomial.C ![0, Polynomial.X]
@@ -290,23 +292,23 @@ public theorem not_isClosed_planeBasicOpenY_sdiff :
     ⟨RingHom.ker φ, RingHom.ker_isPrime φ⟩
   let m : PrimeSpectrum (↑(CommRingCat.of (MvPolynomial (Fin 2) k))) :=
     ⟨RingHom.ker ε, RingHom.ker_isPrime ε⟩
-  have hpY : p ∈ (planeBasicOpenY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) := by
+  have hpY : p ∈ (planeBasicOpenY k : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) := by
     change MvPolynomial.X 1 ∉ RingHom.ker φ
     simp [φ]
-  have hpXY : p ∉ (planeBasicOpenXY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) := by
+  have hpXY : p ∉ (planeBasicOpenXY k : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) := by
     change ¬ (MvPolynomial.X 0 * MvPolynomial.X 1 ∉ RingHom.ker φ)
     simp [φ]
-  have hmY : m ∉ (planeBasicOpenY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) := by
+  have hmY : m ∉ (planeBasicOpenY k : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) := by
     change ¬ (MvPolynomial.X 1 ∉ RingHom.ker ε)
     simp [ε]
-  have hpm : m ∈ closure ({p} : Set (Spec (.of (MvPolynomial (Fin 2) k)))) := by
+  have hpm : m ∈ closure ({p} : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) := by
     change m ∈ closure ({p} : Set (PrimeSpectrum (↑(CommRingCat.of (MvPolynomial (Fin 2) k)))))
     rw [← PrimeSpectrum.le_iff_mem_closure]
     intro q hq
     change ε q = 0
     rw [← hcomp, RingHom.comp_apply, RingHom.mem_ker.1 hq, map_zero]
   intro hcl
-  have hp : p ∈ (planeBasicOpenY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) \
+  have hp : p ∈ (planeBasicOpenY k : Set (AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k)))) \
       planeBasicOpenXY k := ⟨hpY, hpXY⟩
   exact hmY (closure_minimal (Set.singleton_subset_iff.2 hp) hcl hpm).1
 
@@ -318,18 +320,18 @@ and quasi-separated, the section given by the plane is quasi-compact with dense 
 valuative square through the section has a lift, and the morphism is neither universally closed
 nor separated. -/
 public theorem RefinedValuativeNecessity.plane_counterexample (k : Type u) [Field k] :
-    QuasiCompact (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
-      QuasiCompact (RefinedValuativeNecessity.sec _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
-      QuasiSeparated (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
+    AlgebraicGeometry.QuasiCompact (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
+      AlgebraicGeometry.QuasiCompact (RefinedValuativeNecessity.sec _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
+      AlgebraicGeometry.QuasiSeparated (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
       DenseRange (RefinedValuativeNecessity.sec _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
-      (∀ (D : ValuativeCommSq
+      (∀ (D : AlgebraicGeometry.ValuativeCommSq
           (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)))
-        (g : Spec (.of D.K) ⟶ Spec (.of (MvPolynomial (Fin 2) k))),
+        (g : AlgebraicGeometry.Spec (.of D.K) ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin 2) k))),
         g ≫ RefinedValuativeNecessity.sec _ (planeBasicOpenXY k) (planeBasicOpenY k) = D.i₁ →
           D.commSq.HasLift) ∧
-      ¬ UniversallyClosed
+      ¬ AlgebraicGeometry.UniversallyClosed
         (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)) ∧
-      ¬ IsSeparated
+      ¬ AlgebraicGeometry.IsSeparated
         (RefinedValuativeNecessity.proj _ (planeBasicOpenXY k) (planeBasicOpenY k)) := by
   have hqcf := RefinedValuativeNecessity.quasiCompact_proj _ (planeBasicOpenXY k)
     (planeBasicOpenY k)
@@ -353,13 +355,14 @@ field `K`) whose top map factors through `h` admits a dotted arrow, while `f` is
 universally closed nor separated. -/
 @[stacks 0895 "the uniqueness assumption of Lemma 0894 is necessary"]
 public theorem exists_hasLift_of_denseRange_not_universallyClosed_not_isSeparated :
-    ∃ (U X S : Scheme.{u}) (h : U ⟶ X) (f : X ⟶ S),
-      QuasiCompact f ∧ QuasiCompact h ∧ QuasiSeparated f ∧ DenseRange h ∧
-      (∀ (D : ValuativeCommSq f) (g : Spec (.of D.K) ⟶ U),
+    ∃ (U X S : AlgebraicGeometry.Scheme.{u}) (h : U ⟶ X) (f : X ⟶ S),
+      AlgebraicGeometry.QuasiCompact f ∧ AlgebraicGeometry.QuasiCompact h ∧ AlgebraicGeometry.QuasiSeparated f ∧ DenseRange h ∧
+      (∀ (D : AlgebraicGeometry.ValuativeCommSq f) (g : AlgebraicGeometry.Spec (.of D.K) ⟶ U),
         g ≫ h = D.i₁ → D.commSq.HasLift) ∧
-      ¬ UniversallyClosed f ∧ ¬ IsSeparated f :=
+      ¬ AlgebraicGeometry.UniversallyClosed f ∧ ¬ AlgebraicGeometry.IsSeparated f :=
   ⟨_, _, _, _, _, RefinedValuativeNecessity.plane_counterexample (ULift.{u} ℚ)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

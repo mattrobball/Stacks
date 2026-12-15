@@ -109,7 +109,7 @@ the same assertion.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -146,7 +146,7 @@ relative differentials consumes;
 `Stacks.AlgebraicGeometry.AffineDifferentialsIso.toStructuralDerivation` transports the
 vanishing condition. -/
 noncomputable def structuralDerivation :
-    SheafOfModules.SheafDerivation (inverseImageStructureMap f)
+    AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap f)
       (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) :=
   Stacks.AlgebraicGeometry.AffineDifferentialsIso.toStructuralDerivation f
     (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) (comorphismDerivation f)
@@ -159,18 +159,18 @@ theorem structuralDerivation_d (U : X.Opens) (b : Γ(X, U)) :
 /-- The universal property of the relative differentials, applied to the canonical
 derivation. -/
 theorem existsUnique_toConormal :
-    ∃! g : Scheme.Hom.relativeDifferentials f ⟶
+    ∃! g : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶
         Stacks.Conormal.conormalSheaf (pullback.diagonal f),
-      ((Scheme.Hom.universalRelativeDerivation f).postcomp g.val :
-          SheafOfModules.SheafDerivation (inverseImageStructureMap f)
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).postcomp g.val :
+          AlgebraicGeometry.SheafOfModules.SheafDerivation (AlgebraicGeometry.inverseImageStructureMap f)
             (Stacks.Conormal.conormalSheaf (pullback.diagonal f))) =
         structuralDerivation f :=
-  SheafOfModules.universalDerivation_isUniversal (inverseImageStructureMap f)
+  AlgebraicGeometry.SheafOfModules.universalDerivation_isUniversal (AlgebraicGeometry.inverseImageStructureMap f)
     (Stacks.Conormal.conormalSheaf (pullback.diagonal f)) (structuralDerivation f)
 
 /-- **The canonical morphism `Ω_{X/S} ⟶ C_Δ` of [Stacks, Tag 08S2].** -/
 noncomputable def toConormal :
-    Scheme.Hom.relativeDifferentials f ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶
       Stacks.Conormal.conormalSheaf (pullback.diagonal f) :=
   (existsUnique_toConormal f).choose
 
@@ -178,15 +178,15 @@ noncomputable def toConormal :
 `p₂^♯ b - p₁^♯ b`. -/
 theorem toConormal_d (U : X.Opens) (b : Γ(X, U)) :
     ((toConormal f).val.app (.op U)).hom
-        ((Scheme.Hom.universalRelativeDerivation f).d b) = cls f U b :=
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) = cls f U b :=
   PresheafOfModulesOfCommRing.Derivation.congr_d (existsUnique_toConormal f).choose_spec.1 b
 
 /-- **`toConormal` is the unique morphism with that property.** -/
 theorem eq_toConormal
-    (g : Scheme.Hom.relativeDifferentials f ⟶
+    (g : AlgebraicGeometry.Scheme.Hom.relativeDifferentials f ⟶
       Stacks.Conormal.conormalSheaf (pullback.diagonal f))
     (hg : ∀ (U : X.Opens) (b : Γ(X, U)), ((g.val.app (.op U)).hom)
-      ((Scheme.Hom.universalRelativeDerivation f).d b) = cls f U b) :
+      ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) = cls f U b) :
     g = toConormal f :=
   (existsUnique_toConormal f).choose_spec.2 g
     (PresheafOfModulesOfCommRing.Derivation.ext
@@ -282,7 +282,7 @@ theorem toConormal_d_eq_quotientMap
         (pullback.diagonal f).liftCoborder.toLRSHom.toShHom))).val.app (.op V) x =
       ((pullback.snd f f).appLE _ _ h₂).hom b - ((pullback.fst f f).appLE _ _ h₁).hom b) :
     ((toConormal f).val.app (.op ((pullback.diagonal f).liftCoborder ⁻¹ᵁ V))).hom
-        ((Scheme.Hom.universalRelativeDerivation f).d b) =
+        ((AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d b) =
       (Stacks.Conormal.conormalQuotientMap (pullback.diagonal f)
         (pullback.diagonal f).coborderRange (pullback.diagonal f).liftCoborder
         (pullback.diagonal f).liftCoborder_ι).val.app (.op V) x := by

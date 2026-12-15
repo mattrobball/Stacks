@@ -43,13 +43,15 @@ hypothesis `h09Y9`.
 * [Stacks Project, Tag 0738](https://stacks.math.columbia.edu/tag/0738)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A sheaf of sets on the small étale site of `X` presented as a coequalizer of two maps between
 finite coproducts of sheaves represented by quasi-compact quasi-separated étale objects is
@@ -65,7 +67,7 @@ public theorem isFinitelyPresentable_of_hasFiniteQCSRepresentableCoequalizerPres
     (hqc : ∀ W : SmallEtale B X.obj X.property,
       CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj W) →
       QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj W) →
-      (SmallEtale.topology B X.obj X.property).HasFiniteQuasiCompactCoverings W)
+      (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings (SmallEtale.topology B X.obj X.property) W))
     (hF : HasFiniteQCSRepresentableCoequalizerPresentation B X F) :
     IsFinitelyPresentable.{u + 1} F := by
   let : HasFiniteColimits
@@ -76,7 +78,7 @@ public theorem isFinitelyPresentable_of_hasFiniteQCSRepresentableCoequalizerPres
       (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :=
     HasFiniteColimits.out _
   have : IsFinitelyPresentable.{u + 1} (coequalizer f g) :=
-    Sheaf.isFinitelyPresentable_coequalizer_sigmaSheafifiedYoneda _ U V
+    CategoryTheory.Sheaf.isFinitelyPresentable_coequalizer_sigmaSheafifiedYoneda _ U V
       (fun i ↦ hqc (U i) (hU i).1 (hU i).2) (fun j ↦ hqc (V j) (hV j).1 (hV j).2) f g
   exact isCardinalPresentable_of_iso e _
 
@@ -102,3 +104,4 @@ public theorem isFinitelyPresentable_of_isConstructibleSetSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

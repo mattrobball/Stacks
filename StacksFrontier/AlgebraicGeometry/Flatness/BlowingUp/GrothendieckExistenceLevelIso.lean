@@ -28,15 +28,17 @@ canonical map on sections over `Uₙ` is read off from this identification.
 * [Stacks Project, Tag 0CTG](https://stacks.math.columbia.edu/tag/0CTG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Stacks.AlgebraicGeometry.CoherentTFAE (isQuasicoherent_isFiniteType_of_isFinitePresentation)
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 /-- Along a surjective ring map `A ⟶ B`, every element of `B ⊗_A M` is `1 ⊗ m`. -/
 theorem exists_unit_app_eq_of_surjective {A B : Type u} [CommRing A] [CommRing B]
@@ -147,14 +149,14 @@ immersion `i : Y ⟶ X`, a quasi-coherent `𝒪_X`-module `F` and an affine open
 section of `i^*F` over `i⁻¹U` is the image of a section of `F` over `U` under the unit of
 `i^* ⊣ i_*`: `Γ(i⁻¹U, i^*F) = Γ(i⁻¹U, 𝒪_Y) ⊗_{Γ(U, 𝒪_X)} Γ(U, F)` and `Γ(U, 𝒪_X) ⟶ Γ(i⁻¹U, 𝒪_Y)`
 is surjective. -/
-theorem surjective_unit_app_of_isClosedImmersion {X Y : Scheme.{u}} (i : Y ⟶ X)
-    [IsClosedImmersion i] (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens)
-    (hU : IsAffineOpen U) :
+theorem surjective_unit_app_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (F : X.Modules) [F.IsQuasicoherent] (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Surjective
-      (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F).val.app (op U)) := by
-  have hV : IsAffineOpen (i ⁻¹ᵁ U) := hU.preimage i
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app F).val.app (op U)) := by
+  have hV : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ U) := hU.preimage i
   have hs : Function.Surjective (i.appLE U (i ⁻¹ᵁ U) le_rfl).hom := by
-    rw [← Scheme.Hom.app_eq_appLE]
+    rw [← AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
     exact i.app_surjective U hU
   have hsurj : Function.Surjective
       (Scheme.Modules.pullbackSection i F U (i ⁻¹ᵁ U) le_rfl) := by
@@ -171,32 +173,32 @@ theorem surjective_unit_app_of_isClosedImmersion {X Y : Scheme.{u}} (i : Y ⟶ X
 opens.** Let `i : Y ⟶ X` be affine with image inside an open `W`. A map `c` of quasi-coherent
 `𝒪_Y`-modules which is bijective on sections over `i⁻¹U` for every affine open `U ⊆ W` is an
 isomorphism: these preimages are affine and cover `Y`. -/
-theorem isIso_of_bijective_app_preimage {X Y : Scheme.{u}} (i : Y ⟶ X) [IsAffineHom i]
+theorem isIso_of_bijective_app_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (i : Y ⟶ X) [AlgebraicGeometry.IsAffineHom i]
     {M N : Y.Modules} [M.IsQuasicoherent] [N.IsQuasicoherent] (c : M ⟶ N) (W : X.Opens)
     (hW : Set.range i ⊆ W)
-    (h : ∀ U : X.Opens, IsAffineOpen U → U ≤ W →
+    (h : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → U ≤ W →
       Function.Bijective (c.val.app (op (i ⁻¹ᵁ (U.ι ''ᵁ ⊤))))) : IsIso c := by
   let I := {U : X.affineOpens // U.val ≤ W}
   let V : I → Y.Opens := fun u => i ⁻¹ᵁ (u.val.val.ι ''ᵁ ⊤)
   have hV : IsOpenCover V := by
     refine top_unique fun y _ => Opens.mem_iSup.2 ?_
     obtain ⟨U, hU, hyU, hUW⟩ :=
-      exists_isAffineOpen_mem_and_subset (x := i y) (U := W) (hW ⟨y, rfl⟩)
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := i y) (U := W) (hW ⟨y, rfl⟩)
     refine ⟨⟨⟨U, hU⟩, hUW⟩, ?_⟩
     change i y ∈ U.ι ''ᵁ ⊤
-    rwa [Scheme.Opens.ι_image_top]
+    rwa [AlgebraicGeometry.Scheme.Opens.ι_image_top]
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict c V hV fun u => ?_
-  have hVa : IsAffineOpen (V u) := by
-    change IsAffineOpen (i ⁻¹ᵁ (u.val.val.ι ''ᵁ ⊤))
-    rw [Scheme.Opens.ι_image_top]
+  have hVa : AlgebraicGeometry.IsAffineOpen (V u) := by
+    change AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ (u.val.val.ι ''ᵁ ⊤))
+    rw [AlgebraicGeometry.Scheme.Opens.ι_image_top]
     exact u.val.property.preimage i
-  have : IsAffine (V u).toScheme := hVa
+  have : AlgebraicGeometry.IsAffine (V u).toScheme := hVa
   have := isQuasicoherent_restrict M (V u)
   have := isQuasicoherent_restrict N (V u)
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_app_top _ ?_
   rw [ConcreteCategory.isIso_iff_bijective]
   change Function.Bijective (c.val.app (op ((V u).ι ''ᵁ ⊤)))
-  rw [Scheme.Opens.ι_image_top]
+  rw [AlgebraicGeometry.Scheme.Opens.ι_image_top]
   exact h u.val.val u.val.property u.property
 
 namespace ExistenceSituation
@@ -221,7 +223,7 @@ theorem surjective_limit_π (n : ℕ) : Function.Surjective (limit.π S.system (
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **The affine edge isomorphism is natural**: `Hⁱ(RΓ(U, -)) = Γ(U, Hⁱ(-))` commutes with the
 maps induced by a morphism of bounded below objects with quasi-coherent cohomology. -/
-theorem homologySectionsOverIso_naturality (U : S.X.left.Opens) (hU : IsAffineOpen U)
+theorem homologySectionsOverIso_naturality (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     {E E' : DerivedCategory S.X.left.Modules} (φ : E ⟶ E') (n : ℤ) [E.IsGE n] [E'.IsGE n]
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor S.X.left.Modules j).obj E).IsQuasicoherent)
     (hqc' : ∀ j : ℤ,
@@ -230,19 +232,19 @@ theorem homologySectionsOverIso_naturality (U : S.X.left.Opens) (hU : IsAffineOp
     (DerivedCategory.homologyFunctor _ i).map ((S.sectionsOver U).map φ) ≫
         (S.homologySectionsOverIso U hU E' n hqc' i).hom =
       (S.homologySectionsOverIso U hU E n hqc i).hom ≫
-        (globalSectionsOver (U.ι ≫ S.X.hom)).map ((Scheme.Modules.restrictFunctor U.ι).map
+        (globalSectionsOver (U.ι ≫ S.X.hom)).map ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
           ((DerivedCategory.homologyFunctor S.X.left.Modules i).map φ)) := by
   let edge := Stacks.Cohomology.HypercohomologyEdge.HomologyComparison.derivedHomologyComparison
     (globalSectionsOver (U.ι ≫ S.X.hom)) (derivedGlobalSectionsOver (U.ι ≫ S.X.hom))
     (derivedGlobalSectionsOverUnit (U.ι ≫ S.X.hom))
     (Scheme.Modules.exists_quasiIso_isKInjective U) i
-  let ψ := (Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map φ
+  let ψ := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.map φ
   have h1 : (DerivedCategory.homologyFunctor (ModuleCat.{u} ↑(limit S.system)) i).map
         ((derivedGlobalSectionsOver (U.ι ≫ S.X.hom)).map ψ) ≫ edge.app _ =
       edge.app _ ≫ (globalSectionsOver (U.ι ≫ S.X.hom)).map
         ((DerivedCategory.homologyFunctor _ i).map ψ) :=
     edge.naturality ψ
-  have h2 := ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategoryHomologyIso i).hom.naturality φ
+  have h2 := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι) i)).hom.naturality φ
   simp only [Functor.comp_map] at h2
   simp only [homologySectionsOverIso, affineEdgeIso, Iso.trans_hom, asIso_hom,
     Functor.mapIso_hom, Functor.comp_map]
@@ -256,17 +258,17 @@ are the `Aₙ`-linear global sections of `G|_{Uₙ}` by restriction of scalars. 
 def sectionsRestrictPushforwardIso (U : S.X.left.Opens) (n : ℕ)
     (G : (schemeAt S.system S.X n).Modules) [G.IsQuasicoherent] :
     (globalSectionsOver (U.ι ≫ S.X.hom)).obj
-        ((Scheme.Modules.restrictFunctor U.ι).obj
-          ((Scheme.Modules.pushforward (S.closedImmersion n)).obj G)) ≅
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
+          ((AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n)).obj G)) ≅
       (ModuleCat.restrictScalars (limit.π S.system (op n)).hom).obj
         ((globalSectionsOver ((S.levelOpen U n).ι ≫
           pullback.snd S.X.hom (baseProjection S.system n))).obj
           (G.restrict (S.levelOpen U n).ι)) :=
   haveI := S.closedSchemeProjection n
   (globalSectionsOver (U.ι ≫ S.X.hom)).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app _ ≪≫
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).app _ ≪≫
         restrictPushforwardIso (S.closedImmersion n) G U (S.levelOpen U n) rfl ≪≫
-        (Scheme.Modules.pushforwardCongr (S.resLE_eq_levelOpenImmersion U n)).app _) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (S.resLE_eq_levelOpenImmersion U n)).app _) ≪≫
     (pushforwardGlobalSectionsOverRestrictScalarsIso (S.levelOpenImmersion U n)
       (U.ι ≫ S.X.hom) ((S.levelOpen U n).ι ≫ pullback.snd S.X.hom (baseProjection S.system n))
       (limit.π S.system (op n)).hom (S.levelOpenImmersion_comp U n)).app _
@@ -298,14 +300,14 @@ theorem homologyFunctor_map_levelMap (d : S.DerivedLimitQCoh)
 
 /-- **Sections over an affine open of the unit `F ⟶ iₙ,* iₙ^* F` are surjective**, the projection
 `A ⟶ Aₙ` being surjective. -/
-theorem surjective_map_unit_app (U : S.X.left.Opens) (hU : IsAffineOpen U) (n : ℕ)
+theorem surjective_map_unit_app (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ)
     (F : S.X.left.Modules) [F.IsQuasicoherent] :
     Function.Surjective ((globalSectionsOver (U.ι ≫ S.X.hom)).map
-      ((Scheme.Modules.restrictFunctor U.ι).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).unit.app F))) := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).unit.app F))) := by
   have := S.closedSchemeProjection n
   exact surjective_unit_app_of_isClosedImmersion (S.closedImmersion n) F _
-    (by rwa [Scheme.Opens.ι_image_top])
+    (by rwa [AlgebraicGeometry.Scheme.Opens.ι_image_top])
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **Part (3) of [Stacks, Tag 0CTH] over an affine open.** Let `U` be an affine open on which `K`
@@ -316,14 +318,14 @@ level `n` over `U` is invertible. Then the canonical map `iₙ^* H⁰(K) ⟶ ℱ
 `Γ(U, H⁰(K)) ⊗_A Aₙ ⟶ Γ(Uₙ, iₙ^* H⁰(K))`. -/
 theorem bijective_app_levelAdjoint (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (U : S.X.left.Opens) (hU : IsAffineOpen U) (n : ℕ)
+    (U : S.X.left.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (n : ℕ)
     (hvan : ∀ j : ℤ, j ≠ 0 →
       IsZero (((DerivedCategory.homologyFunctor S.X.left.Modules j).obj d.K).restrict U.ι))
     (hG : IsIso (S.sectionsOverComparison d p U n)) :
     Function.Bijective
-      ((((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
+      ((((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
         (S.zerothLevelMap d p n)).val.app (op ((S.closedImmersion n) ⁻¹ᵁ (U.ι ''ᵁ ⊤)))) := by
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)
   let F := (DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K
   have : F.IsQuasicoherent := d.quasicoherent 0
   have : d.K.IsGE 0 := d.isGE_zero_and_exists_isLE.1
@@ -333,7 +335,7 @@ theorem bijective_app_levelAdjoint (d : S.DerivedLimitQCoh)
   let c := (adj.homEquiv _ _).symm (S.zerothLevelMap d p n)
   let f := (limit.π S.system (op n)).hom
   let Γ := globalSectionsOver (U.ι ≫ S.X.hom)
-  let R := Scheme.Modules.restrictFunctor U.ι
+  let R := AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι
   let e1 := S.homologySectionsOverIso U hU d.K 0 d.quasicoherent 0
   let E2 := S.derivedPushforwardSystemOfModel.obj ⟨n⟩
   have hqc2 : ∀ j : ℤ,
@@ -343,15 +345,15 @@ theorem bijective_app_levelAdjoint (d : S.DerivedLimitQCoh)
     (((DerivedCategory.singleFunctor S.X.left.Modules 0).obj (S.pushforwardSystem.obj (op n))).IsGE
         0)
   let e2 := S.homologySectionsOverIso U hU E2 0 hqc2 0
-  let rsI := ((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso 0).app
+  let rsI := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) 0)).app
     (S.levelSectionsOver U n)
   let ψ := Γ.map (R.map (adj.unit.app F))
-  let ζ := Γ.map (R.map ((Scheme.Modules.pushforward (S.closedImmersion n)).map c))
+  let ζ := Γ.map (R.map ((AlgebraicGeometry.Scheme.Modules.pushforward (S.closedImmersion n)).map c))
   let σ := Γ.mapIso (R.mapIso ((DerivedCategory.singleFunctorCompHomologyFunctorIso
       S.X.left.Modules 0).app (S.pushforwardSystem.obj (op n))).symm) ≪≫ e2.symm ≪≫
     (DerivedCategory.homologyFunctor _ 0).mapIso (S.sectionsOverPushforwardIso U n) ≪≫ rsI
   let τ := S.sectionsRestrictPushforwardIso U n
-    ((Scheme.Modules.pullback (S.closedImmersion n)).obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (S.closedImmersion n)).obj F)
   -- the comparison in degree zero is `ψ ≫ ζ ≫ σ`
   have hz : adj.homEquiv _ _ c = S.zerothLevelMap d p n := Equiv.apply_symm_apply _ _
   have hnat := S.homologySectionsOverIso_naturality U hU (S.levelMap d p n) 0 d.quasicoherent
@@ -374,7 +376,7 @@ theorem bijective_app_levelAdjoint (d : S.DerivedLimitQCoh)
       (S.sectionsOverToLevel d p U n) 0
     rw [← hrel, Adjunction.homEquiv_naturality_left_symm]
     change IsIso (_ ≫ ((ModuleCat.extendRestrictScalarsAdj f).homEquiv _ _).symm
-      (_ ≫ ((ModuleCat.restrictScalars f).mapDerivedCategoryHomologyIso 0).hom.app _))
+      (_ ≫ ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.restrictScalars f) 0)).hom.app _))
     rw [← hc]
     have := S.isLE_sectionsOver d U hU 0 fun i hi => hvan i (by omega)
     have := StacksDraft.TopDegreeExtendScalars.isIso_topDegreeComparison f
@@ -398,8 +400,8 @@ The canonical maps are adjoint to the maps `H⁰(K) ⟶ iₙ,* ℱₙ` induced b
 theorem exists_open_of_isPseudoCoherent_of_isIso_sectionsOverComparison
     (d : S.DerivedLimitQCoh)
     (p : d.L ⟶ ∏ᶜ fun n : ℕ => S.derivedPushforwardSystemOfModel.obj ⟨n⟩)
-    (hpc : S.X.hom.IsPseudoCoherent d.K)
-    (hG : ∀ U : S.X.left.Opens, IsAffineOpen U → ∀ n : ℕ,
+    (hpc : (AlgebraicGeometry.Scheme.Hom.IsPseudoCoherent S.X.hom d.K))
+    (hG : ∀ U : S.X.left.Opens, AlgebraicGeometry.IsAffineOpen U → ∀ n : ℕ,
       IsIso (S.sectionsOverComparison d p U n)) :
     ∃ W : S.X.left.Opens, Set.range (S.closedImmersion 0) ⊆ W ∧
       (∀ j : ℤ, j ≠ 0 →
@@ -407,7 +409,7 @@ theorem exists_open_of_isPseudoCoherent_of_isIso_sectionsOverComparison
       (((DerivedCategory.homologyFunctor S.X.left.Modules 0).obj d.K).restrict
         W.ι).IsFinitePresentation ∧
       ∀ n : ℕ, IsIso
-        (((Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
+        (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (S.closedImmersion n)).homEquiv _ _).symm
           (S.zerothLevelMap d p n)) := by
   obtain ⟨W, hW, hvan, hfp⟩ := S.exists_open_isZero_homology_restrict_and_isFinitePresentation
     d p hpc fun U hU => hG U hU 0
@@ -430,3 +432,4 @@ end ExistenceSituation
 end AlgebraicGeometry.GrothendieckExistence
 
 end
+end Stacks

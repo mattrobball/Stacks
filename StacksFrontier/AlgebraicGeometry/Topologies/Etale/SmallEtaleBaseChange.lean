@@ -87,11 +87,13 @@ inverse of an equivalence, and an isomorphic functor.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
@@ -104,7 +106,7 @@ private lemma isCovering_of_isPullback {X Y : B.Scheme}
     B.IsCovering ⟨Y, ⟨E.I₀, P, p₁⟩⟩ := by
   refine ⟨?_, hE.2⟩
   change (PreZeroHypercover.mk E.I₀ P p₁ |>.map B.inclusion).presieve₀ ∈
-    Scheme.etalePrecoverage (B.inclusion.obj Y)
+    AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj Y)
   apply Precoverage.mem_coverings_of_isPullback
     (f := fun i => B.inclusion.map (E.f i))
     (hR := hE.1) (g := B.inclusion.map g)
@@ -129,7 +131,7 @@ private lemma isCovering_overPullback {S T : B.Scheme} (f : T ⟶ S)
     (pullback.lift (pullback.fst (E.X i).hom f ≫ (E.f i).left)
       (pullback.snd (E.X i).hom f) _)
     (pullback.fst (E.X i).hom f) (pullback.fst X.hom f) (E.f i).left
-  exact baseChange_square (E.f i).left X.hom (E.X i).hom f (Over.w (E.f i))
+  exact CategoryTheory.baseChange_square (E.f i).left X.hom (E.X i).hom f (Over.w (E.f i))
 
 /-- Base change along `f : T ⟶ S` sends an étale scheme over `S` to its fibre product
 with `T` over `S`, regarded as an étale scheme over `T`. -/
@@ -138,7 +140,7 @@ public noncomputable def smallEtaleBaseChange {S T : B.Scheme} (f : T ⟶ S) :
   refine (BigEtaleOver.IsEtaleOver B T.obj T.property).lift
     (SmallEtale.inclusion B S.obj S.property ⋙ Over.pullback f) ?_
   intro X
-  change Etale (B.inclusion.map (pullback.snd X.obj.hom f))
+  change AlgebraicGeometry.Etale (B.inclusion.map (pullback.snd X.obj.hom f))
   exact MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback X.obj.hom f).map B.inclusion) X.property
 
@@ -231,7 +233,7 @@ add_to_stacks 03PX "direct image of a sheaf"
 public theorem smallEtaleBaseChange_coverPreserving {S T : B.Scheme} (f : T ⟶ S) :
     CoverPreserving (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B T.obj T.property) (smallEtaleBaseChange B f) := by
-  apply coverPreserving_of_generators
+  apply CategoryTheory.coverPreserving_of_generators
     (smallEtaleBaseChange B f) (SmallEtale.precoverage B S.obj S.property)
     (SmallEtale.topology B T.obj T.property)
   intro X R hR
@@ -279,17 +281,17 @@ public instance smallEtaleBaseChange_isMorphismOfSites {S T : B.Scheme} (f : T �
     Functor.isContinuous_comp eC.inverse F J' J K
   have : F'.IsContinuous J' K' :=
     Functor.isContinuous_comp (eC.inverse ⋙ F) eD.functor J' K K'
-  have hF' : F'.IsMorphismOfSites J' K' :=
-    Functor.isMorphismOfSites_of_representablyFlat F' J' K'
-  have hF'root : _root_.IsMorphismOfSites.{u + 1} F' J' K' :=
+  have hF' : (CategoryTheory.Functor.IsMorphismOfSites F' J' K') :=
+    CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat F' J' K'
+  have hF'root : IsMorphismOfSites.{u + 1} F' J' K' :=
     rootMorphismOfSites_of_small F' J' K' hF'
-  have hC : _root_.IsMorphismOfSites.{u + 1} eC.functor J J' :=
+  have hC : IsMorphismOfSites.{u + 1} eC.functor J J' :=
     rootMorphismOfSites_of_equivalence eC J J'
-  have hD : _root_.IsMorphismOfSites.{u + 1} eD.inverse K' K :=
+  have hD : IsMorphismOfSites.{u + 1} eD.inverse K' K :=
     rootMorphismOfSites_of_equivalence_inverse eD K K'
-  have hMid : _root_.IsMorphismOfSites.{u + 1} (F' ⋙ eD.inverse) J' K :=
+  have hMid : IsMorphismOfSites.{u + 1} (F' ⋙ eD.inverse) J' K :=
     isMorphismOfSites_comp K K' J' F' eD.inverse
-  have hAll : _root_.IsMorphismOfSites.{u + 1} (eC.functor ⋙ (F' ⋙ eD.inverse)) J K :=
+  have hAll : IsMorphismOfSites.{u + 1} (eC.functor ⋙ (F' ⋙ eD.inverse)) J K :=
     isMorphismOfSites_comp K J' J eC.functor (F' ⋙ eD.inverse)
   let i : eC.functor ⋙ (F' ⋙ eD.inverse) ≅ F := by
     dsimp [F']
@@ -385,9 +387,9 @@ public noncomputable def smallEtaleToBigEtaleMorphism_comp_inverseImageIso :
     dsimp [F, G, H, smallEtaleToBigEtaleFunctor]
     rw [Over.mapId_eq]
     rfl
-  let hF := Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  let hF := CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
     F (Type (u + 1)) J K
-  let hH := Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
+  let hH := CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous
     H (Type (u + 1)) J L
   let hG := bigEtaleMorphismInverseImageIso B T S f
   exact hH ≪≫
@@ -451,3 +453,4 @@ add_to_stacks 021I "small_site_pushforward"
   CategoryTheory.Functor.sheafPushforwardContinuous_obj_obj_obj
 
 end AlgebraicGeometry
+end Stacks

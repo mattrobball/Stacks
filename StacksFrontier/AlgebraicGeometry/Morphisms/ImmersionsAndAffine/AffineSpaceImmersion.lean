@@ -49,6 +49,7 @@ as an algebra is surjective.
 * [Stacks Project, Tag 01M0](https://stacks.math.columbia.edu/tag/01M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -56,22 +57,23 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A chart of the covering used in `AlgebraicGeometry.exists_immersion_affineSpace`: an affine
 open `base` of the target, a global function `basic` on the source whose nonvanishing locus is
 affine, and the containment making that locus lie over `base`. -/
-private structure AffineBasicChart {X S : Scheme.{u}} (f : X ⟶ S) where
+private structure AffineBasicChart {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) where
   base : S.Opens
-  base_affine : IsAffineOpen base
+  base_affine : AlgebraicGeometry.IsAffineOpen base
   basic : Γ(X, ⊤)
-  source_affine : IsAffineOpen (X.basicOpen basic)
+  source_affine : AlgebraicGeometry.IsAffineOpen (X.basicOpen basic)
   mapsTo : X.basicOpen basic ≤ f ⁻¹ᵁ base
 
 /-- A quasi-affine scheme over `S` is covered by finitely many charts: the nonvanishing loci of
 global functions are a basis of affine opens, the preimages of the affine opens of `S` are open,
 and the space is quasi-compact. -/
 private theorem exists_finite_affineBasicChart_cover
-    {X S : Scheme.{u}} (f : X ⟶ S) [X.IsQuasiAffine] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [X.IsQuasiAffine] :
     ∃ (J : Type u) (_ : Fintype J) (c : J → AffineBasicChart f),
       ∀ x : X, ∃ j, x ∈ X.basicOpen (c j).basic := by
   classical
@@ -81,10 +83,10 @@ private theorem exists_finite_affineBasicChart_cover
     exact ⟨⟨V, hV⟩, hxV⟩
   let V (x : X) : S.affineOpens := Classical.choose (hV x)
   have hxV (x : X) : f x ∈ (V x).val := Classical.choose_spec (hV x)
-  let hU (x : X) : ∃ r : Γ(X, ⊤), IsAffineOpen (X.basicOpen r) ∧
+  let hU (x : X) : ∃ r : Γ(X, ⊤), AlgebraicGeometry.IsAffineOpen (X.basicOpen r) ∧
       x ∈ X.basicOpen r ∧ X.basicOpen r ≤ f ⁻¹ᵁ (V x).val := by
     obtain ⟨W, hW, hxr, hrV⟩ :=
-      (Scheme.IsQuasiAffine.isBasis_basicOpen X).exists_subset_of_mem_open (hxV x)
+      (AlgebraicGeometry.Scheme.IsQuasiAffine.isBasis_basicOpen X).exists_subset_of_mem_open (hxV x)
         (f ⁻¹ᵁ (V x).val).is_open'
     rcases hW with ⟨U, hUmem, hUW⟩
     rcases hUmem with ⟨r, hr, hUr⟩
@@ -160,9 +162,9 @@ private theorem surjective_of_adjoin_eq_top_of_range
 over `S`, an immersion into a finite-dimensional relative affine space. -/
 @[stacks 04II]
 theorem exists_immersion_affineSpace
-    {X S : Scheme.{u}} (f : X ⟶ S) [X.IsQuasiAffine] [LocallyOfFiniteType f] :
-    ∃ (n : ℕ) (i : X ⟶ AffineSpace (ULift.{u} (Fin n)) S),
-      IsImmersion i ∧ i ≫ (AffineSpace (ULift.{u} (Fin n)) S ↘ S) = f := by
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [X.IsQuasiAffine] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    ∃ (n : ℕ) (i : X ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S),
+      AlgebraicGeometry.IsImmersion i ∧ i ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin n)) S ↘ S) = f := by
   classical
   obtain ⟨J, hJ, c, hcover⟩ := exists_finite_affineBasicChart_cover f
   let _ : Fintype J := hJ
@@ -175,7 +177,7 @@ theorem exists_immersion_affineSpace
   let _algAB (j : J) : Algebra A (B j) :=
     (X.presheaf.map (homOfLE (X.basicOpen_le (c j).basic)).op).hom.toAlgebra
   let _locB (j : J) : IsLocalization.Away (c j).basic (B j) :=
-    isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ (c j).basic
+    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs isCompact_univ isQuasiSeparated_univ (c j).basic
   have hgens (j : J) :=
     exists_generators_away_by_numerators (R := Γ(S, (c j).base))
       (A := A) (B := B j) (c j).basic
@@ -183,28 +185,28 @@ theorem exists_immersion_affineSpace
   let α := Σ j : J, Fin (n j + 1)
   let coord : α → Γ(X, ⊤) := fun z =>
     Fin.cases (c z.1).basic (a z.1) z.2
-  let i0 : X ⟶ AffineSpace α S := AffineSpace.homOfVector f coord
+  let i0 : X ⟶ AlgebraicGeometry.AffineSpace α S := AlgebraicGeometry.AffineSpace.homOfVector f coord
   let count := Fintype.card α
   let idx : α ≃ ULift.{u} (Fin count) :=
     (Fintype.equivFin α).trans (Equiv.ulift.{u, 0}.symm)
   let ek : ULift.{u, 0} (Fin count) ≃ α := idx.symm
-  let e : AffineSpace α S ≅ AffineSpace (ULift.{u, 0} (Fin count)) S :=
-    (AffineSpace.functor.mapIso ek.toIso.op).app S
-  let Y := AffineSpace α S
-  let π : Y ⟶ S := (AffineSpace.over α S).hom
-  have : IsAffineHom π := by change IsAffineHom (AffineSpace α S ↘ S); infer_instance
-  have hproj : i0 ≫ π = f := AffineSpace.homOfVector_over f coord
+  let e : AlgebraicGeometry.AffineSpace α S ≅ AlgebraicGeometry.AffineSpace (ULift.{u, 0} (Fin count)) S :=
+    (AlgebraicGeometry.AffineSpace.functor.mapIso ek.toIso.op).app S
+  let Y := AlgebraicGeometry.AffineSpace α S
+  let π : Y ⟶ S := (AlgebraicGeometry.AffineSpace.over α S).hom
+  have : AlgebraicGeometry.IsAffineHom π := by change AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.AffineSpace α S ↘ S); infer_instance
+  have hproj : i0 ≫ π = f := AlgebraicGeometry.AffineSpace.homOfVector_over f coord
   let O (j : J) : Y.Opens := π ⁻¹ᵁ (c j).base
-  have hO (j : J) : IsAffineOpen (O j) := (c j).base_affine.preimage π
+  have hO (j : J) : AlgebraicGeometry.IsAffineOpen (O j) := (c j).base_affine.preimage π
   let k (j : J) : α := ⟨j, 0⟩
-  let q (z : α) : Γ(Y, ⊤) := AffineSpace.coord S z
+  let q (z : α) : Γ(Y, ⊤) := AlgebraicGeometry.AffineSpace.coord S z
   let qj (j : J) : Γ(Y, ⊤) := q (k j)
   let qO (j : J) : Γ(Y, O j) :=
     Y.presheaf.map (homOfLE (le_top : O j ≤ ⊤)).op (qj j)
   let W (j : J) : Y.Opens := Y.basicOpen (qO j)
-  have hW (j : J) : IsAffineOpen (W j) := (hO j).basicOpen (qO j)
+  have hW (j : J) : AlgebraicGeometry.IsAffineOpen (W j) := (hO j).basicOpen (qO j)
   have hbaseW (j : J) : W j ≤ π ⁻¹ᵁ (c j).base :=
-    Scheme.basicOpen_le Y (qO j)
+    AlgebraicGeometry.Scheme.basicOpen_le Y (qO j)
   let _algW (j : J) : Algebra (Γ(S, (c j).base)) (Γ(Y, W j)) :=
     (π.appLE (c j).base (W j) (hbaseW j)).hom.toAlgebra
   let _locW (j : J) : IsLocalization.Away (qO j) (Γ(Y, W j)) :=
@@ -212,14 +214,14 @@ theorem exists_immersion_affineSpace
   have hcoord (j : J) : (i0.appTop).hom (qj j) = (c j).basic := by
     simp [qj, q, k, i0, coord]
   have hpreCoord (j : J) : i0 ⁻¹ᵁ Y.basicOpen (qj j) = X.basicOpen (c j).basic := by
-    rw [Scheme.Hom.preimage_basicOpen_top, hcoord]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_basicOpen_top, hcoord]
   have hW_eq (j : J) : W j = O j ⊓ Y.basicOpen (qj j) :=
-    Scheme.basicOpen_res Y (qj j) (homOfLE (le_top : O j ≤ ⊤)).op
+    AlgebraicGeometry.Scheme.basicOpen_res Y (qj j) (homOfLE (le_top : O j ≤ ⊤)).op
   have hpreW (j : J) : i0 ⁻¹ᵁ W j = X.basicOpen (c j).basic := by
-    rw [hW_eq, Scheme.Hom.preimage_inf, hpreCoord]
+    rw [hW_eq, AlgebraicGeometry.Scheme.Hom.preimage_inf, hpreCoord]
     exact inf_eq_right.mpr (by
       change X.basicOpen (c j).basic ≤ i0 ⁻¹ᵁ (π ⁻¹ᵁ (c j).base)
-      rw [← Scheme.Hom.comp_preimage, hproj]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hproj]
       exact (c j).mapsTo)
   have hUW (j : J) : X.basicOpen (c j).basic ≤ i0 ⁻¹ᵁ W j :=
     le_of_eq (hpreW j).symm
@@ -242,17 +244,17 @@ theorem exists_immersion_affineSpace
       π.appLE (c j).base (W j) (hbaseW j) ≫
         i0.appLE (W j) (X.basicOpen (c j).basic) (hUW j) =
       f.appLE (c j).base (X.basicOpen (c j).basic) (c j).mapsTo := by
-    simpa [hproj] using Scheme.Hom.appLE_comp_appLE i0 π (c j).base (W j)
+    simpa [hproj] using AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE i0 π (c j).base (W j)
       (X.basicOpen (c j).basic) (hbaseW j) (hUW j)
-  have hImm0 : IsImmersion i0 := by
-    let _ : MorphismProperty.RespectsRight @IsImmersion @IsOpenImmersion :=
+  have hImm0 : AlgebraicGeometry.IsImmersion i0 := by
+    let _ : MorphismProperty.RespectsRight @AlgebraicGeometry.IsImmersion @AlgebraicGeometry.IsOpenImmersion :=
       ⟨fun g hg f hf => by
-        let _ : IsImmersion g := inferInstance
-        exact IsImmersion.comp f g⟩
-    let _ : MorphismProperty.HasOfPostcompProperty @IsImmersion @IsOpenImmersion :=
-      MorphismProperty.HasOfPostcompProperty.of_le @IsImmersion ⊤
+        let _ : AlgebraicGeometry.IsImmersion g := inferInstance
+        exact AlgebraicGeometry.IsImmersion.comp f g⟩
+    let _ : MorphismProperty.HasOfPostcompProperty @AlgebraicGeometry.IsImmersion @AlgebraicGeometry.IsOpenImmersion :=
+      MorphismProperty.HasOfPostcompProperty.of_le @AlgebraicGeometry.IsImmersion ⊤
         (by intro X Y f hf; trivial)
-    apply IsZariskiLocalAtTarget.of_forall_source_exists_preimage i0
+    apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_forall_source_exists_preimage i0
     intro x
     obtain ⟨j, hxj⟩ := hcover x
     refine ⟨W j, ?_, ?_⟩
@@ -304,24 +306,25 @@ theorem exists_immersion_affineSpace
             exact ⟨t, hinvmap⟩
       have hsurj : Function.Surjective φ :=
         surjective_of_adjoin_eq_top_of_range φ hscalar _ (hgen j) hrange
-      have : IsAffine ((W j).toScheme) := hW j
-      have : IsAffine ((X.basicOpen (c j).basic).toScheme) := (c j).source_affine
-      let _ : IsClosedImmersion g :=
-        IsClosedImmersion.of_surjective_of_isAffine g
+      have : AlgebraicGeometry.IsAffine ((W j).toScheme) := hW j
+      have : AlgebraicGeometry.IsAffine ((X.basicOpen (c j).basic).toScheme) := (c j).source_affine
+      let _ : AlgebraicGeometry.IsClosedImmersion g :=
+        AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine g
           ((RingHom.surjective_respectsIso.arrow_mk_iso_iff
-            (arrowResLEAppIso i0 (W j) (X.basicOpen (c j).basic) (hUW j))).mpr hsurj)
-      rw [← Scheme.Hom.resLE_comp_ι i0 (hUW j)]
+            (AlgebraicGeometry.arrowResLEAppIso i0 (W j) (X.basicOpen (c j).basic) (hUW j))).mpr hsurj)
+      rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι i0 (hUW j)]
       infer_instance
   refine ⟨count, i0 ≫ e.hom, ?_, ?_⟩
-  · let _ : IsImmersion i0 := hImm0
+  · let _ : AlgebraicGeometry.IsImmersion i0 := hImm0
     infer_instance
-  · change i0 ≫ AffineSpace.reindex (ek.toIso.hom) S ≫
-      (AffineSpace.over (ULift.{u, 0} (Fin count)) S).hom = f
-    have hp : AffineSpace.reindex (ek.toIso.hom) S ≫
-        (AffineSpace.over (ULift.{u, 0} (Fin count)) S).hom =
-          (AffineSpace.over α S).hom := AffineSpace.reindex_over _ _
+  · change i0 ≫ AlgebraicGeometry.AffineSpace.reindex (ek.toIso.hom) S ≫
+      (AlgebraicGeometry.AffineSpace.over (ULift.{u, 0} (Fin count)) S).hom = f
+    have hp : AlgebraicGeometry.AffineSpace.reindex (ek.toIso.hom) S ≫
+        (AlgebraicGeometry.AffineSpace.over (ULift.{u, 0} (Fin count)) S).hom =
+          (AlgebraicGeometry.AffineSpace.over α S).hom := AlgebraicGeometry.AffineSpace.reindex_over _ _
     rw [hp, hproj]
 
 end AlgebraicGeometry
 
 end
+end Stacks

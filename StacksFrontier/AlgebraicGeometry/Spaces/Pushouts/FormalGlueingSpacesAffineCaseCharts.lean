@@ -30,13 +30,15 @@ Stacks 083K for `q^*M`, followed by `c` and by the identification of the section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Q Q' : AlgebraicSpaces B S hS}
 
 /-- **The chart computation**, on the sections of `M` over `Z₀`.  For a quasi-coherent `M` with
@@ -44,12 +46,12 @@ an isomorphism `c : q^*M ≅ g_*𝒪_{Q'}` and an affine étale chart `W` of `Q`
 `Γ(W) ⊗_{Γ(Z₀)} M(Z₀) ⟶ Γ(W ×_Q Q')`, `w ⊗ m ↦ w · c(m)`, is an additive bijection. -/
 theorem exists_tensorChartEquiv (q : Q ⟶ X) (g : Q' ⟶ Q)
     (hg : yoneda.relativelyRepresentable g.hom) (Z₀ : SmallEtale B S hS X.obj) [IsIso Z₀.obj.hom]
-    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (c : (modulePullback B S hS q).obj M ⟶
       (modulePushforward B S hS g).obj (SheafOfModules.unit (structureRingSheaf B S hS Q')))
     [IsIso c] (W : SmallEtale B S hS Q.obj)
-    (hW : IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W))
-    (hZ : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Q.obj ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj Z₀)) :
     letI : Algebra (chartRing B S hS X.obj X.property Z₀) (chartRing B S hS Q.obj Q.property W) :=
       chartDiagramAlgebra B S hS q (isoChartDiagram B S hS q Z₀ W)
     ∃ e : TensorProduct (chartRing B S hS X.obj X.property Z₀) (chartRing B S hS Q.obj Q.property W)
@@ -96,3 +98,4 @@ theorem exists_tensorChartEquiv (q : Q ⟶ X) (g : Q' ⟶ Q)
         (modulePullbackHomFMap_app B S hS q M _ c (isoChartDiagram B S hS q Z₀ W) m).symm))
 
 end AlgebraicGeometry.Space
+end Stacks

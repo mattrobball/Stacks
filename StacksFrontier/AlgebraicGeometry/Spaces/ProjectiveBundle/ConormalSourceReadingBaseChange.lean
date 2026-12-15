@@ -38,15 +38,17 @@ with the kernel inclusion, where it is the naturality of the two comparisons at 
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparison of kernels of a kernel-preserving functor, followed by the kernel inclusion,
 with every instance argument read off from the term. -/
@@ -60,12 +62,12 @@ theorem preservesKernel_iso_hom_comp_ι {C D : Type*} [Category C] [Category D]
 section Kernel
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (Stacks.SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
 
 include hE in
 /-- The kernel of the quotient map of an invertible quotient of a quasi-coherent module is
 quasi-coherent. -/
-theorem isQuasicoherentOnSite_kernel_q : (kernel Q.q).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_kernel_q : (Stacks.SheafOfModules.IsQuasicoherentOnSite (kernel Q.q)) :=
   isQuasicoherentOnSite_kernel_of_isQuasicoherentOnSite X Q.q hE
     (isQuasicoherentOnSite_of_isInvertibleModule X Q.L Q.invertible)
 
@@ -110,7 +112,7 @@ theorem kernelPointReadingIso_hom_comp_ι (T : BigFppfOver B S hS) (x : yoneda.o
 /-- The identification `(x'^*ℳ)_Zar ≅ τ^*(x^*ℳ)_Zar`, spelled out: the reading of the inverse
 composition comparison followed by the inverse of the base change of the Zariski reading. -/
 theorem pointZariskiModuleBaseChangeIso_hom_eq
-    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : M.IsQuasicoherentOnSite)
+    (M : SheafOfModules.{u} (structureRingSheaf B S hS X)) (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M))
     {T T' : BigFppfOver B S hS} (x : yoneda.obj T ⟶ X.obj) (h : T' ⟶ T)
     (hI : IsIso ((zariskiReadingPullbackHom h).app ((modulePullback B S hS (pointHom x)).obj M))) :
     (pointZariskiModuleBaseChangeIso X M hM x h).hom =
@@ -142,7 +144,7 @@ theorem map_kernel_ι_comp_inv_eq {T T' : BigFppfOver B S hS}
             ((modulePullback B S hS (pointHom x)).obj (kernel Q.q)))
           (isIso_zariskiReadingPullbackHom_app h _ (isQuasicoherentOnSite_pointPullback X
             (kernel Q.q) (isQuasicoherentOnSite_kernel_q X E hE Q) T x))) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           ((zariskiReadingFunctor T).map ((modulePullback B S hS (pointHom x)).map
             (kernel.ι Q.q))) := by
   have k := map_comp_map_inv_app_comp_inv_eq (modulePullback B S hS (pointHom x)) rfl
@@ -169,7 +171,7 @@ theorem map_kernel_ι_comp_pointZariskiModuleBaseChangeIso_hom {T T' : BigFppfOv
             ((modulePullback B S hS (pointHom x)).obj (kernel Q.q)))
           (isIso_zariskiReadingPullbackHom_app h _ (isQuasicoherentOnSite_pointPullback X
             (kernel Q.q) (isQuasicoherentOnSite_kernel_q X E hE Q) T x))) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           ((zariskiReadingFunctor T).map ((modulePullback B S hS (pointHom x)).map
             (kernel.ι Q.q))) :=
   map_kernel_ι_comp_inv_eq X E hE Q x h
@@ -186,7 +188,7 @@ theorem kernelPointReadingIso_baseChange {T T' : BigFppfOver B S hS} (x : yoneda
             ((modulePullback B S hS (pointHom x)).obj (kernel Q.q)))
           (isIso_zariskiReadingPullbackHom_app h _ (isQuasicoherentOnSite_pointPullback X
             (kernel Q.q) (isQuasicoherentOnSite_kernel_q X E hE Q) T x))) ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         (kernelPointReadingIso X E hE Q T x hx).hom ≫
       (Stacks.Divisors.quotientKernelBaseChange ((BigFppfOver.toScheme B S hS).map h)
         (pointZariskiModule X E T x) (pointZariskiModule X E T' (yoneda.map h ≫ x))
@@ -205,8 +207,8 @@ theorem kernelPointReadingIso_baseChange {T T' : BigFppfOver B S hS} (x : yoneda
         (sectionPointQuotientBaseChangeL X E hE Q x h)
         (sectionPointQuotient_baseChange_q X E hE Q x h)).property))).trans ?_
   refine (congrArg (_ ≫ ·) ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _)
-    (((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map_comp _ _).symm.trans
-      (congrArg (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+    (((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map_comp _ _).symm.trans
+      (congrArg (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         (kernelPointReadingIso_hom_comp_ι X E hE Q T x hx)))))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ (pointZariskiModuleBaseChangeIso X E hE x h).inv)
@@ -220,3 +222,4 @@ end Kernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

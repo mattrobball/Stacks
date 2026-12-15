@@ -119,14 +119,14 @@ prescribed derived tensor product, on the nose: the structure
 `CategoryTheory.MonoidalCategory.reseat`. -/
 @[instance_reducible]
 def reseatedDerivedMonoidal : MonoidalCategory (DerivedModules R) :=
-  @reseat (DerivedModules R) _ (derivedMonoidal R) _ _
+  @CategoryTheory.MonoidalCategory.reseat (DerivedModules R) _ (derivedMonoidal R) _ _
     (derivedTensorMonoidalIso R T) (canonicalUnitIso R)
 
 /-- The tensor product of `Stacks.SheafOfModules.DerivedMonoidal.reseatedDerivedMonoidal` is the
 prescribed derived tensor bifunctor, as an equality of bifunctors. -/
 theorem curriedTensor_reseatedDerivedMonoidal :
     @curriedTensor (DerivedModules R) _ (reseatedDerivedMonoidal R T) = T.tensor :=
-  @curriedTensor_reseat (DerivedModules R) _ (derivedMonoidal R) _ _
+  @CategoryTheory.MonoidalCategory.curriedTensor_reseat (DerivedModules R) _ (derivedMonoidal R) _ _
     (derivedTensorMonoidalIso R T) (canonicalUnitIso R)
 
 /-- Associativity of the derived tensor product: `(K ⊗^L L) ⊗^L M ≅ K ⊗^L (L ⊗^L M)`, the

@@ -51,7 +51,7 @@ namespace Stacks.Cohomology.ModulePushforwardComparison
 
 section CochainLevel
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C₁ : Type*} {C₂ : Type*} [Category* C₁] [Category* C₂] [Abelian C₁] [Abelian C₂]
   (T : C₁ ⥤ C₂) [T.Additive]
@@ -107,7 +107,7 @@ end CochainLevel
 
 section HomotopyLevel
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 variable {C₁ : Type*} {C₂ : Type*} [Category* C₁] [Category* C₂] [Abelian C₁] [Abelian C₂]
   (T : C₁ ⥤ C₂) [T.Additive]
@@ -116,7 +116,7 @@ variable {C₁ : Type*} {C₂ : Type*} [Category* C₁] [Category* C₂] [Abelia
 `CategoryTheory.HomologicalComplex.singleMapHomologicalComplex` read in the homotopy
 category. -/
 theorem mapHomotopyCategorySingleFunctor_hom_app (M : C₁) :
-    (T.mapHomotopyCategorySingleFunctor 0).hom.app M =
+    ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor T 0)).hom.app M =
       (HomotopyCategory.quotient C₂ (ComplexShape.up ℤ)).map
         ((singleMapHomologicalComplex T (ComplexShape.up ℤ) 0).hom.app M) := by
   have h1 : (HomotopyCategory.singleFunctorPostcompQuotientIso C₁ 0).hom.app M = 𝟙 _ := rfl
@@ -124,7 +124,7 @@ theorem mapHomotopyCategorySingleFunctor_hom_app (M : C₁) :
       ((CochainComplex.singleFunctor C₁ 0).obj M) = 𝟙 _ := rfl
   have h3 : (HomotopyCategory.singleFunctorPostcompQuotientIso C₂ 0).inv.app (T.obj M)
       = 𝟙 _ := rfl
-  dsimp only [Functor.mapHomotopyCategorySingleFunctor]
+  dsimp only [CategoryTheory.Functor.mapHomotopyCategorySingleFunctor]
   simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom,
     Functor.whiskerRight_app, Functor.associator_hom_app, Functor.isoWhiskerLeft_hom,
     Functor.whiskerLeft_app, Functor.associator_inv_app, Iso.symm_hom, h1, h2, h3]
@@ -218,11 +218,11 @@ derived functor has an invertible unit, that is, an exact `T`. -/
 noncomputable def singleFunctorPlusRightDerivedIso [IsIso T.rightDerivedFunctorPlusUnith] :
     DerivedCategory.Plus.singleFunctor C₁ 0 ⋙ T.rightDerivedFunctorPlus ≅
       T ⋙ DerivedCategory.Plus.singleFunctor C₂ 0 :=
-  Functor.isoWhiskerRight (Functor.singleFunctorPlusIsoCompQh 0)
+  Functor.isoWhiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh 0)
       T.rightDerivedFunctorPlus ≪≫
     Functor.isoWhiskerLeft (HomotopyCategory.Plus.singleFunctor C₁ 0)
       (asIso T.rightDerivedFunctorPlusUnith).symm ≪≫
-    Functor.mapSingleFunctorCompQhIso T
+    CategoryTheory.Functor.mapSingleFunctorCompQhIso T
 
 /-- Three applications of a functor to morphisms whose composite is the identity cancel. -/
 private theorem map_collapse_three {Ca Cb : Type*} [Category* Ca] [Category* Cb] (F : Ca ⥤ Cb)
@@ -278,20 +278,20 @@ theorem rightDerivedFunctorPlusUnit_comp_singleFunctorIso_eq
       (T.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.quotient C₁).obj (resolutionCochainPlus I)))
   have hB : DerivedCategory.Plus.Qh.map g ≫ (resolutionDerivedIso I).inv =
-      (Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).inv.app M := by
-    refine (cancel_epi ((Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).hom.app M)).1 ?_
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).inv.app M := by
+    refine (cancel_epi ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).hom.app M)).1 ?_
     rw [← Category.assoc, ← resolutionDerivedIso_hom_eq I, Iso.hom_inv_id,
       Iso.hom_inv_id_app]
   have hB2 : DerivedCategory.Plus.Qh.map g ≫ (resolutionDerivedIso I).inv ≫
-      (Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).hom.app M = 𝟙 _ := by
+      (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).hom.app M = 𝟙 _ := by
     rw [← Category.assoc, hB, Iso.inv_hom_id_app]
     rfl
   have hts : (singleFunctorPlusRightDerivedIso T).hom.app M =
       T.rightDerivedFunctorPlus.map
-          ((Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).hom.app M) ≫
+          ((CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := C₁) 0).hom.app M) ≫
         (asIso T.rightDerivedFunctorPlusUnith).inv.app
           ((HomotopyCategory.Plus.singleFunctor C₁ 0).obj M) ≫
-          (Functor.mapSingleFunctorCompQhIso T).hom.app M := rfl
+          (CategoryTheory.Functor.mapSingleFunctorCompQhIso T).hom.app M := rfl
   have hu : T.rightDerivedFunctorPlusUnith.app
         ((HomotopyCategory.Plus.singleFunctor C₁ 0).obj M) ≫
       (asIso T.rightDerivedFunctorPlusUnith).inv.app

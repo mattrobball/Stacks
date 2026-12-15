@@ -55,9 +55,10 @@ identified with the disjoint union of the base changes first, and nothing downst
 * [Stacks Project, Tag 02KA](https://stacks.math.columbia.edu/tag/02KA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe v u
 
@@ -197,3 +198,4 @@ theorem isFiniteLocallyFreeOfRank_sigmaDesc_of_isIso {X : Scheme.{u}} [IsAffine 
 end AlgebraicGeometry
 
 end
+end Stacks

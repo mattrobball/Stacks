@@ -78,15 +78,17 @@ are therefore supplied as explicitly typed `have`s and composed by `calc`, which
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u
 
 /-! ### The formal half -/
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
@@ -100,15 +102,15 @@ an isomorphism on `H^q`, and let `Y` be an object for which every morphism `H^q(
 (`DerivedCategory.bijective_homologyFromSingle_of_projective`), so a factorisation through `u` is
 a factorisation of `Hom_𝒜(P, H^q(Y))` through `H^q(u)`, which is invertible. -/
 theorem exists_comp_eq_of_surjective_homologyMap {P : 𝒜} [Projective P] {q : ℤ}
-    {C Y : DerivedCategory 𝒜} (u : (singleFunctor 𝒜 q).obj P ⟶ C)
-    (hu : IsIso ((homologyFunctor 𝒜 q).map u))
-    (hsurj : Function.Surjective fun w : C ⟶ Y ↦ (homologyFunctor 𝒜 q).map w)
-    (s : (singleFunctor 𝒜 q).obj P ⟶ Y) : ∃ w : C ⟶ Y, u ≫ w = s := by
+    {C Y : DerivedCategory 𝒜} (u : (_root_.DerivedCategory.singleFunctor 𝒜 q).obj P ⟶ C)
+    (hu : IsIso ((_root_.DerivedCategory.homologyFunctor 𝒜 q).map u))
+    (hsurj : Function.Surjective fun w : C ⟶ Y ↦ (_root_.DerivedCategory.homologyFunctor 𝒜 q).map w)
+    (s : (_root_.DerivedCategory.singleFunctor 𝒜 q).obj P ⟶ Y) : ∃ w : C ⟶ Y, u ≫ w = s := by
   have := hu
-  obtain ⟨w, hw⟩ := hsurj (inv ((homologyFunctor 𝒜 q).map u) ≫
-    (singleFunctorCompHomologyFunctorIso 𝒜 q).hom.app P ≫ homologyFromSingle P Y q s)
-  have hw' : (homologyFunctor 𝒜 q).map w = inv ((homologyFunctor 𝒜 q).map u) ≫
-      (singleFunctorCompHomologyFunctorIso 𝒜 q).hom.app P ≫ homologyFromSingle P Y q s := hw
+  obtain ⟨w, hw⟩ := hsurj (inv ((_root_.DerivedCategory.homologyFunctor 𝒜 q).map u) ≫
+    (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 q).hom.app P ≫ homologyFromSingle P Y q s)
+  have hw' : (_root_.DerivedCategory.homologyFunctor 𝒜 q).map w = inv ((_root_.DerivedCategory.homologyFunctor 𝒜 q).map u) ≫
+      (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 q).hom.app P ≫ homologyFromSingle P Y q s := hw
   refine ⟨w, (bijective_homologyFromSingle_of_projective P Y q).1 ?_⟩
   rw [homologyFromSingle_comp, hw']
   simp [homologyFromSingle_apply]
@@ -272,3 +274,4 @@ end Derived
 end AlgebraicGeometry
 
 end
+end Stacks

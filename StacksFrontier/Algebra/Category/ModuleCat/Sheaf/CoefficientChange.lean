@@ -140,7 +140,7 @@ theorem hasGlobalPresentation_of_map {R : Sheaf J RingCat.{r}} {S : Sheaf J Ring
       SheafOfModules.uliftForPresentation.{w, v, s, s, max w v r s m} (SheafOfModules.unit S))
     (ηM : Φ.obj (SheafOfModules.uliftForPresentation.{w, v, r, max r s m, max w v r} M) ≅
       SheafOfModules.uliftForPresentation.{w, v, s, max r s m, max w v s} N)
-    (hM : M.HasGlobalPresentation) : N.HasGlobalPresentation := by
+    (hM : (HasGlobalPresentation M)) : (HasGlobalPresentation N) := by
   classical
   have : PreservesColimitsOfSize.{0, 0} Φ := preservesColimitsOfSize_shrink Φ
   obtain ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, hc⟩ := hM
@@ -241,9 +241,9 @@ def restrictCoefficientsUliftIso (M : SheafOfModules.{max r s m} R) :
 /-- **Quasi-coherence is carried by restriction of coefficients along a compatible family of
 ring isomorphisms**, the two sheaves of rings having sections in possibly different universes. -/
 theorem isQuasicoherentOnSite_restrictCoefficients (M : SheafOfModules.{max r s m} R)
-    (hM : M.IsQuasicoherentOnSite) :
-    ((restrictCoefficients.{w, v, r, s, max r s m} R S (fun U => (e U).toRingHom) he).obj
-      M).IsQuasicoherentOnSite := by
+    (hM : (IsQuasicoherentOnSite M)) :
+    (IsQuasicoherentOnSite ((restrictCoefficients.{w, v, r, s, max r s m} R S (fun U => (e U).toRingHom) he).obj
+      M)) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨I, V, f, hcover, hpres⟩ := hM.locally_hasGlobalPresentation U
   refine ⟨I, V, f, hcover, fun i => ?_⟩

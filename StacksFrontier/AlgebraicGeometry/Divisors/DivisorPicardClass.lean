@@ -120,7 +120,7 @@ instance IsEffectiveCartierDivisor.top : IsEffectiveCartierDivisor (⊤ : X.Idea
 product `ℐ_D ℐ_{D'}` of their ideal sheaves, is an effective Cartier divisor. -/
 instance IsEffectiveCartierDivisor.mul [h : IsEffectiveCartierDivisor D]
     [h' : IsEffectiveCartierDivisor D'] : IsEffectiveCartierDivisor (D * D') :=
-  isEffectiveCartierDivisor_mul D D' h h'
+  AlgebraicGeometry.isEffectiveCartierDivisor_mul D D' h h'
 
 /-- The `n`-fold sum `nD` of an effective Cartier divisor is an effective Cartier divisor. -/
 instance IsEffectiveCartierDivisor.pow [h : IsEffectiveCartierDivisor D] (n : ℕ) :

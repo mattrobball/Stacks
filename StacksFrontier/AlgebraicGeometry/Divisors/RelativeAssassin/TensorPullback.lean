@@ -73,11 +73,13 @@ the span of a singleton, and `mem_exactAssPrimes_iff` is the bridge.
 
 @[expose] public section
 
-open CategoryTheory Limits TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Associated primes in the exact-annihilator form -/
 
@@ -336,7 +338,7 @@ noncomputable def quotientBaseChangeStalkEquiv
 
 /-- The module structure on the stalk of a sheaf of modules used by the tensor-stalk
 comparison of Stacks 01CB is the one typeclass resolution finds. -/
-lemma stalkModule_eq_moduleStalk {X : Scheme.{u}} (F : X.Modules) (x : X) :
+lemma stalkModule_eq_moduleStalk {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (x : X) :
     Stacks.SheafOfModules.TensorStalkRingedSpace.stalkModule X.toRingedSpace F.val x =
       Scheme.Modules.moduleStalk F x :=
   rfl
@@ -374,7 +376,7 @@ typeclass resolution finds on the stalk of the latter is the Stacks 01CB one and
   past `sheafCompose`,
 beyond `instances` transparency. -/
 @[ega "I 9.1.12" "special case"]
-noncomputable def tensorSheafStalkEquiv {X : Scheme.{u}} (F G T : X.Modules)
+noncomputable def tensorSheafStalkEquiv {X : AlgebraicGeometry.Scheme.{u}} (F G T : X.Modules)
     (hT : T = (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj (G))) (x : X)
       :
@@ -394,10 +396,10 @@ noncomputable def tensorSheafStalkEquiv {X : Scheme.{u}} (F G T : X.Modules)
 
 /-- The point of the fibre corresponding to `x` is associated to the restriction of `F` to the
 fibre exactly when the maximal ideal of `𝒪_{X, x}` is associated to `F_x / 𝔪_{f x} F_x`. -/
-private lemma mem_associatedPoints_fiber_iff {X S : Scheme.{u}}
+private lemma mem_associatedPoints_fiber_iff {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (F : X.Modules) (x : X) :
     f.asFiber x ∈ Stacks.Divisors.associatedPoints
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) ↔
       IsLocalRing.maximalIdeal (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))) ∈
         exactAssPrimes (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
           (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf
@@ -413,12 +415,12 @@ private lemma mem_associatedPoints_fiber_iff {X S : Scheme.{u}}
     ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom.toAlgebra
   let : Module (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
     Module.compHom _ ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
   let : IsScalarTower (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
     IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   have hsurj : Function.Surjective
       (algebraMap (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
@@ -429,7 +431,7 @@ private lemma mem_associatedPoints_fiber_iff {X S : Scheme.{u}}
         ((f.fiber (f x)).presheaf.stalk (f.asFiber x))) :=
     (f.fiberι (f x)).toLRSHom.prop (f.asFiber x)
   have eL : TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)
       ≃ₗ[(f.fiber (f x)).presheaf.stalk (f.asFiber x)]
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
         ⊗[X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))]
@@ -453,21 +455,21 @@ private lemma mem_associatedPoints_fiber_iff {X S : Scheme.{u}}
 `F ⊗_{𝒪_X} f^* G` as soon as `f x` is associated to `G` and the corresponding point of the
 fibre is associated to the restriction of `F`; over a Noetherian base stalk the converse holds
 as well. -/
-private lemma mem_associatedPoints_tensor_criterion {X S : Scheme.{u}}
+private lemma mem_associatedPoints_tensor_criterion {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (F : X.Modules) (G : S.Modules) (T : X.Modules)
     (hT : T = (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-          (((Scheme.Modules.pullback f).obj G))))
+          (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G))))
     (hF : IsFlatOver f.toLRSHom.toShHom F) (x : X) :
     ((f x ∈ Stacks.Divisors.associatedPoints G ∧
         f.asFiber x ∈ Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) →
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) →
       x ∈ Stacks.Divisors.associatedPoints T) ∧
     (IsNoetherianRing (S.presheaf.stalk (f x)) →
       x ∈ Stacks.Divisors.associatedPoints T →
         f x ∈ Stacks.Divisors.associatedPoints G ∧
           f.asFiber x ∈ Stacks.Divisors.associatedPoints
-            ((Scheme.Modules.pullback (f.fiberι (f x))).obj F)) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F)) := by
   let : Algebra (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     (f.stalkMap x).hom.toAlgebra
   let : Module (S.presheaf.stalk (f x))
@@ -482,7 +484,7 @@ private lemma mem_associatedPoints_tensor_criterion {X S : Scheme.{u}}
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) := hF x
   -- The stalk of the pullback of `G`, as a base change of the stalk of `G`.
   have eP : TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback f).obj G).val.presheaf x ≃ₗ[X.presheaf.stalk x]
+        ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G).val.presheaf x ≃ₗ[X.presheaf.stalk x]
       (X.presheaf.stalk x) ⊗[S.presheaf.stalk (f x)]
         TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f x) :=
     Classical.choose (RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
@@ -494,7 +496,7 @@ private lemma mem_associatedPoints_tensor_criterion {X S : Scheme.{u}}
         ⊗[S.presheaf.stalk (f x)]
         TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f x)) :=
     tensorCancelBaseChangeEquiv
-      (tensorSheafStalkEquiv F ((Scheme.Modules.pullback f).obj G) T hT x) eP
+      (tensorSheafStalkEquiv F ((AlgebraicGeometry.Scheme.Modules.pullback f).obj G) T hT x) eP
   have hTmem := mem_exactAssPrimes_iff
     (R := X.presheaf.stalk x)
     (M := TopCat.Presheaf.stalk (C := Ab.{u}) T.val.presheaf x)
@@ -505,7 +507,7 @@ private lemma mem_associatedPoints_tensor_criterion {X S : Scheme.{u}}
     (M := TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf (f x))
     (p := IsLocalRing.maximalIdeal (S.presheaf.stalk (f x)))
   have hfib := mem_associatedPoints_fiber_iff f F x
-  rw [Scheme.Hom.fiberι_asFiber f x] at hfib
+  rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber f x] at hfib
   constructor
   · rintro ⟨hGx, hXx⟩
     exact hassoc.2 (exact_associated_primes_tensor_flat_fiber_subset
@@ -526,18 +528,18 @@ of `F` on scheme-theoretic fibres over associated points of `G`. -/
   ega "IV 3.3.1" "inclusion (3.3.1.1)",
   ega "IV 3.3.6" "⊇ only, one factor ="]
 theorem relativeAssassin_subset_associatedPoints_tensor_pullback
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hF : IsFlatOver f.toLRSHom.toShHom F) :
     (⋃ s ∈ Stacks.Divisors.associatedPoints G,
       f.fiberι s ''
         Stacks.Divisors.associatedPoints
-          ((Scheme.Modules.pullback (f.fiberι s)).obj F)) ⊆
+          ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F)) ⊆
     Stacks.Divisors.associatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
             ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-              (((Scheme.Modules.pullback f).obj G)))) := by
+              (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)))) := by
   intro x hx
   simp only [Set.mem_iUnion, Set.mem_image] at hx
   obtain ⟨s, hsG, y, hy, hxy⟩ := hx
@@ -551,7 +553,7 @@ theorem relativeAssassin_subset_associatedPoints_tensor_pullback
     apply (f.fiberι (f x)).isEmbedding.injective
     calc
       (f.fiberι (f x)) y = x := hxy
-      _ = (f.fiberι (f x)) (f.asFiber x) := (Scheme.Hom.fiberι_asFiber f x).symm
+      _ = (f.fiberι (f x)) (f.asFiber x) := (AlgebraicGeometry.Scheme.Hom.fiberι_asFiber f x).symm
   subst y
   exact (mem_associatedPoints_tensor_criterion f F G _ rfl hF x).1 ⟨hsG, hy⟩
 
@@ -562,24 +564,25 @@ associated points of `F` on fibres over associated points of `G`. -/
   ega "IV 3.3.1" "equality (Noetherian)",
   ega "IV 3.3.6" "one factor = base"]
 theorem associatedPoints_tensor_pullback_eq_relativeAssassin
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent]
     (hF : IsFlatOver f.toLRSHom.toShHom F)
-    [IsLocallyNoetherian S] :
+    [AlgebraicGeometry.IsLocallyNoetherian S] :
     Stacks.Divisors.associatedPoints
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((X.toLocallyRingedSpace.toRingedSpace)).presheaf,
             ((X.toLocallyRingedSpace.toRingedSpace)).IsSheaf⟩).obj (F)).obj
-              (((Scheme.Modules.pullback f).obj G)))) =
+              (((AlgebraicGeometry.Scheme.Modules.pullback f).obj G)))) =
       ⋃ s ∈ Stacks.Divisors.associatedPoints G,
         f.fiberι s ''
           Stacks.Divisors.associatedPoints
-            ((Scheme.Modules.pullback (f.fiberι s)).obj F) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) := by
   refine Set.Subset.antisymm (fun x hx => ?_)
     (relativeAssassin_subset_associatedPoints_tensor_pullback f F G hF)
   obtain ⟨hG, hXx⟩ :=
     (mem_associatedPoints_tensor_criterion f F G _ rfl hF x).2 inferInstance hx
   simp only [Set.mem_iUnion, Set.mem_image]
-  exact ⟨f x, hG, f.asFiber x, hXx, Scheme.Hom.fiberι_asFiber f x⟩
+  exact ⟨f x, hG, f.asFiber x, hXx, AlgebraicGeometry.Scheme.Hom.fiberι_asFiber f x⟩
 
 end AlgebraicGeometry
+end Stacks

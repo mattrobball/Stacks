@@ -31,7 +31,7 @@ is invertible at `K` as soon as that comparison map is. This is the reduction be
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -121,7 +121,7 @@ theorem rightAdjointTensorComparison_eq_compareWithPullbackTensor
       IsIso (projectionFormulaMap f hpush α E K)]
     {a : quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory X}
     (adj : quasiCoherentDerivedPushforward f hpush ⊣ a) (K H : quasiCoherentDerivedCategory Y) :
-    haveI : IsIso (adjunctionTensorMap
+    haveI : IsIso (CategoryTheory.adjunctionTensorMap
         (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f) hpush)
         (quasiCoherentDerivedTensorSwap Y) (quasiCoherentDerivedTensorSwap X) α (a.obj K) H) :=
       inferInstanceAs (IsIso (projectionFormulaMap f hpush α (a.obj K) H))
@@ -140,7 +140,7 @@ quasi-separated schemes with `g` affine and `f`, `g` Tor independent, the base c
 `L(g')^* a(K) ⟶ a'(Lg^*K)` of [Stacks, Tag 0AA6] is invertible at `K` as soon as the comparison
 map `Lf^*J ⊗ᴸ a(K) ⟶ a(J ⊗ᴸ K)` of [Stacks, Tag 0A9S] is, for `J = Rg_*𝒪_{Y'}`. -/
 theorem isIso_twistedInverseImageBaseChangeMap_app_of_isIso_compareWithPullbackTensor
-    (sq : IsPullback g' f' f g) [IsAffineHom g] (hTor : TorIndependent f g)
+    (sq : IsPullback g' f' f g) [IsAffineHom g] (hTor : AlgebraicGeometry.TorIndependent f g)
     (K : quasiCoherentDerivedCategory Y)
     (hK : IsIso (compareWithPullbackTensor f
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -183,19 +183,19 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isIso_compareWithPullbackT
   have := Stacks.CategoryTheory.BaseChange.isIso_rightAdjointSquare adjf adjf' adjg adjg' eg ef
     adja adja'
   have hPf : ∀ (E : quasiCoherentDerivedCategory X) (H : quasiCoherentDerivedCategory Y),
-      IsIso (adjunctionTensorMap adjf (quasiCoherentDerivedTensorSwap Y)
+      IsIso (CategoryTheory.adjunctionTensorMap adjf (quasiCoherentDerivedTensorSwap Y)
         (quasiCoherentDerivedTensorSwap X) (quasiCoherentDerivedPullbackTensorIso f).hom E H) :=
     fun E H => isIso_projectionFormulaMap_of_qcqs f E H
   have hPg : ∀ (M : quasiCoherentDerivedCategory Y),
-      IsIso (adjunctionTensorMap adjg (quasiCoherentDerivedTensorSwap Y)
+      IsIso (CategoryTheory.adjunctionTensorMap adjg (quasiCoherentDerivedTensorSwap Y)
         (quasiCoherentDerivedTensorSwap Y')
-        (Functor.Monoidal.swapTensorIso (quasiCoherentDerivedPullback' g) eY eY').hom
+        (CategoryTheory.Functor.Monoidal.swapTensorIso (quasiCoherentDerivedPullback' g) eY eY').hom
         (𝟙_ (quasiCoherentDerivedCategory Y')) M) :=
     fun M => isIso_projectionFormulaMap_of_qcqs g _ M
   have hPg' : ∀ (M : quasiCoherentDerivedCategory X),
-      IsIso (adjunctionTensorMap adjg' (quasiCoherentDerivedTensorSwap X)
+      IsIso (CategoryTheory.adjunctionTensorMap adjg' (quasiCoherentDerivedTensorSwap X)
         (quasiCoherentDerivedTensorSwap X')
-        (Functor.Monoidal.swapTensorIso (quasiCoherentDerivedPullback' g') eX eX').hom
+        (CategoryTheory.Functor.Monoidal.swapTensorIso (quasiCoherentDerivedPullback' g') eX eX').hom
         (𝟙_ (quasiCoherentDerivedCategory X')) M) :=
     fun M => isIso_projectionFormulaMap_of_qcqs g' _ M
   have := isIso_quasiCoherentTransposedUnitBaseChange hpg' hpg sq hTor

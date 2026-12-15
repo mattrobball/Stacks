@@ -151,7 +151,7 @@ theorem exists_isAffineOpen_isRegularClosedImmersionOfCodim_integralComponentAt
     rw [hlen]
     exact_mod_cast h1.trans h2
   obtain ⟨V, hwV, hV⟩ := exists_isRegularClosedImmersionOfCodim_of_isRegular_stalk j w s.toList
-    hlenr (hgen.trans (ker_stalkMap_genericPoint_eq_maximalIdeal j).symm) hreg
+    hlenr (hgen.trans (AlgebraicGeometry.ker_stalkMap_genericPoint_eq_maximalIdeal j).symm) hreg
   obtain ⟨V', hV', hξV', hle⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp Y.isBasis_affineOpens
     (show ξ ∈ V from hw ▸ hwV)
   change Y.Opens at V'
@@ -160,7 +160,7 @@ theorem exists_isAffineOpen_isRegularClosedImmersionOfCodim_integralComponentAt
   have hι : ι ≫ V.ι = V'.ι := Y.homOfLE_ι hle
   have hP := IsPullback.of_hasPullback V.ι j
   have hreg₀ := hV (pullback.fst V.ι j) (pullback.snd V.ι j) hP
-  set a : W' ⟶ pullback V.ι j := pullback.lift (j' ≫ ι) h' (by
+  set a : W' ⟶ Limits.pullback V.ι j := pullback.lift (j' ≫ ι) h' (by
     rw [Category.assoc, hι]; exact H.w)
   have sq : IsPullback a j' (pullback.fst V.ι j) ι := by
     refine IsPullback.of_right (h₁₂ := pullback.snd V.ι j) (v₁₃ := j) (h₂₂ := V.ι) ?_
@@ -266,7 +266,7 @@ theorem capFundamentalClassDegreePart_id_eq_of_opens (P : Finset ℕ) (q : ℕ �
     capFundamentalClassDegreePart C G sZ sY i hi P q c (𝟙 Y) k =
       (1 : ℚ) ⊗ₜ[ℤ] fundamentalChowClass C (pullback.fst i (𝟙 Y) ≫ sZ) k := by
   have hm : V.ι ≫ 𝟙 Y = V.ι := Category.comp_id _
-  have hδ : ∀ w : (pullback i (𝟙 Y) : Scheme.{u}),
+  have hδ : ∀ w : (Limits.pullback i (𝟙 Y) : Scheme.{u}),
       relativeDimension C.dimensionFunction (pullback.fst i (𝟙 Y) ≫ sZ) w =
         relativeDimension C.dimensionFunction sZ (pullback.fst i (𝟙 Y) w) :=
     fun w => relativeDimension_comp_isOpenImmersion _ _ _ w
@@ -328,7 +328,7 @@ theorem capFundamentalClassDegreePart_bivariantRestriction
     (chowPushforwardOfIso_heq _ _ _ rfl hstr.symm (by ring)
       (chowGroupDegreeEquiv_heq C _ _ _).symm))))
 
-variable [IsNoetherian Y]
+variable [AlgebraicGeometry.IsNoetherian Y]
 
 /-- **The degree `j` part of `q (c ∩ [Y])`** for `c ∈ A^p(Z ⟶ Y)` is `q (c ∩ [Y]_{j+p})`. -/
 theorem rationalCapFundamentalClass_tmul_apply (p : ℤ) (q : ℚ)
@@ -380,7 +380,7 @@ theorem chowGroupPullbackIdEquiv_cap_properPushforwardChowCohomology {p : ℤ}
   set b := bivariantPushforwardBaseChange i (𝟙 X) (𝟙 X)
   have hw : (e ≫ b ≫ pullback.fst (𝟙 X) (𝟙 X)) = pullback.fst i (𝟙 X) ≫ i := by
     simp [e, b]
-  have key : ∀ (w w' : pullback i (𝟙 X) ⟶ X) [IsProper w] [IsProper w'] (h : w = w')
+  have key : ∀ (w w' : Limits.pullback i (𝟙 X) ⟶ X) [IsProper w] [IsProper w'] (h : w = w')
       (hw : w ≫ sX = pullback.fst i (𝟙 X) ≫ i ≫ sX)
       (hw' : w' ≫ sX = pullback.fst i (𝟙 X) ≫ i ≫ sX)
       (x : chowGroup C (pullback.fst i (𝟙 X) ≫ i ≫ sX) (n - p)),
@@ -404,8 +404,8 @@ proper `i : Z ⟶ X`.** If `P_p(α) = i_* ∘ d_p` with `d_p ∈ A^p(Z ⟶ X)` f
 lies between `lo` and `lo + N`, then the degree `k` part of `ch(α) ∩ [X]` is the pushforward along
 `Z ×_X X ≅ Z ⟶ X` of the degree `k` part of `∑_{p ≤ N} (d_p ∩ [X])/p!`. For `d_p` the localized
 classes `P_p(Z ⟶ X, E)` this is `ch(α) ∩ [X] = i_*(ch(Z ⟶ X, E) ∩ [X])`. -/
-theorem chernCharacterCapFundamentalClass_apply_eq_lTensor [IsNoetherian X]
-    (a : VectorBundleKZero X) (lo : ℤ)
+theorem chernCharacterCapFundamentalClass_apply_eq_lTensor [AlgebraicGeometry.IsNoetherian X]
+    (a : AlgebraicGeometry.VectorBundleKZero X) (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x) (N : ℕ)
     (hN : ∀ x : X, relativeDimension C.dimensionFunction sX x - lo ≤ N)
     (d : ∀ p : ℕ, BivariantClass C (gysinSystemOfInvertible C) sZ sX i hi p)
@@ -569,7 +569,7 @@ character of Stacks 0FB5 capped with `[V]`, is `[Z_ξ ∩ V]` in `CH_{δ(ξ)}(Z_
 running over any range `p ≤ N` of degrees large enough for `X`. When `Z_ξ ∩ V ⟶ V` is a regular
 immersion (`Stacks.Chow.exists_isAffineOpen_isRegularClosedImmersionOfCodim_integralComponentAt`)
 and `V` is irreducible, this is the content of Stacks 0FEH. -/
-def IsDiagonalOnIntegralNear [IsNoetherian X] (ξ : X) : Prop :=
+def IsDiagonalOnIntegralNear [AlgebraicGeometry.IsNoetherian X] (ξ : X) : Prop :=
   ∀ (K : PerfectDerivedCategory X)
     (eK : K.obj ≅ (DerivedCategory.singleFunctor X.Modules 0).obj (integralComponentModule ξ)),
     ∃ V : X.Opens, ξ ∈ V ∧ ∀ N : ℕ,
@@ -593,8 +593,8 @@ of `ch([𝒪_{Z_ξ}]) ∩ [X]` is the pushforward of the degree `k` part of
 (`Stacks.Chow.chernCharacterCapFundamentalClass_apply_eq_lTensor`). In `CH_k(Z_ξ) = 𝐙 [Z_ξ]` that
 class is determined by its restriction to `Z_ξ ∩ V`, which is the hypothesis
 (`Stacks.Chow.capFundamentalClassDegreePart_id_eq_of_opens`). -/
-theorem isDiagonalOnIntegral_coherentChernCharacterCapFundamentalClass_of_near [IsNoetherian X]
-    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : IsRegular X) (lo : ℤ)
+theorem isDiagonalOnIntegral_coherentChernCharacterCapFundamentalClass_of_near [AlgebraicGeometry.IsNoetherian X]
+    [IsAffineHom (pullback.diagonal (terminal.from X))] (hX : AlgebraicGeometry.IsRegular X) (lo : ℤ)
     (hlo : ∀ x : X, lo ≤ relativeDimension C.dimensionFunction sX x)
     (hnear : ∀ ξ : X, IsDiagonalOnIntegralNear C sX ξ) :
     IsDiagonalOnIntegral C sX (coherentChernCharacterCapFundamentalClass C sX hX) := by
@@ -603,9 +603,9 @@ theorem isDiagonalOnIntegral_coherentChernCharacterCapFundamentalClass_of_near [
   obtain ⟨K, E, ⟨eK⟩, hE, ⟨eE⟩, heq⟩ :=
     exists_regularVectorBundleKZeroAddEquiv_symm_mk X hX
       (integralComponentDimLE C sX _ ξ rfl).obj
-  have heq' : (regularVectorBundleKZeroAddEquiv X hX).symm
+  have heq' : (AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm
       (KZero.mk _ (integralComponentDimLE C sX _ ξ rfl).obj) = eulerCharComplex X E := heq
-  change chernCharacterCapFundamentalClass C sX ((regularVectorBundleKZeroAddEquiv X hX).symm
+  change chernCharacterCapFundamentalClass C sX ((AlgebraicGeometry.regularVectorBundleKZeroAddEquiv X hX).symm
     (KZero.mk _ (integralComponentDimLE C sX _ ξ rfl).obj)) _ = _
   rw [heq']
   obtain ⟨hi, hhi⟩ := exists_relativeDimension_le C sX

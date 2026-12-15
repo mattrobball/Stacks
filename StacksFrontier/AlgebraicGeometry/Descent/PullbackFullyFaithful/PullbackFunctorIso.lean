@@ -30,18 +30,20 @@ of `D`.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- The canonical comparison between two specified pullback functors. The
 `comparisonSourceMap` is the map to `V ×_S X` induced by `(v, x') ↦ (v, f₁ x')`; the last
 equation says that the component is obtained by applying the original gluing isomorphism to
 this map. -/
 structure PullbackFunctorIso
-    {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
+    {S S' X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
     (f₀ f₁ : X' ⟶ X) (comm₀ : f₀ ≫ a = a' ≫ h) (comm₁ : f₁ ≫ a = a' ≫ h)
     (P₀ : PullbackFunctor a a' h f₀ comm₀) (P₁ : PullbackFunctor a a' h f₁ comm₁) where
   /-- The natural isomorphism between the two pullback functors. -/
@@ -64,7 +66,7 @@ structure PullbackFunctorIso
 
 section Comparison
 
-variable {S S' X X' : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {hS : S' ⟶ S}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S'} {hS : S' ⟶ S}
   {f₀ f₁ : X' ⟶ X} {comm₀ : f₀ ≫ a = a' ≫ hS} {comm₁ : f₁ ≫ a = a' ≫ hS}
   (P₀ : PullbackFunctor a a' hS f₀ comm₀) (P₁ : PullbackFunctor a a' hS f₁ comm₁)
   (D : DescentData (fun _ : Unit ↦ a))
@@ -246,7 +248,7 @@ end Comparison
 /-- The canonical natural isomorphism between the pullback functors associated to two morphisms
 which complete the same commutative square. Its components are the pullbacks of the original
 gluing isomorphisms along the maps induced by `(f₀, f₁)`. -/
-def pullbackFunctorIso {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
+def pullbackFunctorIso {S S' X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S)
     (f₀ f₁ : X' ⟶ X) (comm₀ : f₀ ≫ a = a' ≫ h) (comm₁ : f₁ ≫ a = a' ≫ h) :
     PullbackFunctorIso a a' h f₀ f₁ comm₀ comm₁
       (pullbackFunctor a a' h f₀ comm₀) (pullbackFunctor a a' h f₁ comm₁) :=
@@ -256,7 +258,7 @@ def pullbackFunctorIso {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (
 every `f : X' ⟶ X` completing the commutative square gives a pullback functor from descent
 data relative to `a` to descent data relative to `a'`, and any two such morphisms `f₀, f₁` give
 canonically isomorphic functors. -/
-structure PullbackFunctors {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S')
+structure PullbackFunctors {S S' X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S')
     (h : S' ⟶ S) where
   /-- The pullback functor along a morphism completing the square. -/
   functor (f : X' ⟶ X) (comm : f ≫ a = a' ≫ h) : PullbackFunctor a a' h f comm
@@ -267,9 +269,10 @@ structure PullbackFunctors {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S
 /-- The pullback functors on descent data along the morphisms completing a commutative square
 over `h`, together with the canonical isomorphisms between any two of them. -/
 @[stacks 023Y]
-def pullbackFunctors {S S' X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S) :
+def pullbackFunctors {S S' X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S') (h : S' ⟶ S) :
     PullbackFunctors a a' h where
   functor f comm := pullbackFunctor a a' h f comm
   iso f₀ f₁ comm₀ comm₁ := pullbackFunctorIso a a' h f₀ f₁ comm₀ comm₁
 
 end AlgebraicGeometry.DescentData
+end Stacks

@@ -53,22 +53,24 @@ of `F`, which inherits quasi-coherence and finite type.
 * [Stacks Project, Tag 08KS](https://stacks.math.columbia.edu/tag/08KS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+variable {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 
 /-- **Stacks Project, Tag 0CYX, part (1).** The scheme-theoretic support of a finite type
 quasi-coherent module is a closed subscheme of the one cut out by its zeroth Fitting ideal:
 over every affine open the zeroth Fitting ideal is contained in the annihilator. -/
 @[stacks 0CYX "scheme_theoretic_inclusion"]
 theorem fittingIdeal_zero_le_annihilatorIdeal : fittingIdeal F 0 ≤ annihilatorIdeal' F := by
-  rw [Scheme.IdealSheafData.le_def]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.le_def]
   intro U
   let : Module.Finite Γ(S, U.val) Γ(F, U.val) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F U.property
@@ -85,7 +87,7 @@ private theorem zeroLocus_fittingIdeal_zero_eq_zeroLocus_annihilatorIdeal (U : S
   let : Module.Finite Γ(S, U.val) Γ(F, U.val) :=
     Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F U.property
   have hz : PrimeSpectrum.zeroLocus
-        ((_root_.fittingIdeal (M := Γ(F, U.val)) (0 : ℤ) : Ideal Γ(S, U.val)) : Set Γ(S, U.val)) =
+        ((Stacks.fittingIdeal (M := Γ(F, U.val)) (0 : ℤ) : Ideal Γ(S, U.val)) : Set Γ(S, U.val)) =
       PrimeSpectrum.zeroLocus
         ((Module.annihilator Γ(S, U.val) Γ(F, U.val) : Ideal Γ(S, U.val)) : Set Γ(S, U.val)) :=
     ((fittingIdeal_basic_properties.{u, u, u, u}
@@ -109,8 +111,8 @@ theorem fittingIdeal_zero_support_eq_supp :
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
   rw [SetLike.mem_coe, SetLike.mem_coe,
-    Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU,
-    Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU]
+    AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU,
+    AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨U, hU⟩) hxU]
   exact zeroLocus_fittingIdeal_zero_eq_zeroLocus_annihilatorIdeal F ⟨U, hU⟩ hxU
 
 /-- The kernel of the comorphism of the closed immersion of the zeroth Fitting subscheme
@@ -132,11 +134,11 @@ private theorem smul_eq_zero_of_subschemeι_app_eq_zero
     rw [ha, map_zero] at hnat
     exact hnat
   have hmem : S.presheaf.map (homOfLE hVU').op a ∈ (fittingIdeal F 0).ideal ⟨V, hV⟩ := by
-    rw [← Scheme.IdealSheafData.ker_subschemeι_app]
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι_app]
     exact hker
   have hann : S.presheaf.map (homOfLE hVU').op a ∈ Module.annihilator Γ(S, V) Γ(F, V) := by
     rw [← annihilatorIdeal_ideal F ⟨V, hV⟩]
-    exact Scheme.IdealSheafData.le_def.mp (fittingIdeal_zero_le_annihilatorIdeal F) _ hmem
+    exact AlgebraicGeometry.Scheme.IdealSheafData.le_def.mp (fittingIdeal_zero_le_annihilatorIdeal F) _ hmem
   calc F.presheaf.map (homOfLE hVU').op (a • m)
       = S.presheaf.map (homOfLE hVU').op a • F.presheaf.map (homOfLE hVU').op m :=
         F.map_smul (homOfLE hVU') a m
@@ -149,19 +151,20 @@ Fitting ideal, namely of its own pullback there. -/
 @[stacks 0CYX "module_on_fitting_subscheme"]
 theorem exists_module_on_fittingSubscheme :
     ∃ (G : (fittingIdeal F 0).subscheme.Modules)
-      (_ : (Scheme.Modules.pushforward (fittingIdeal F 0).subschemeι).obj G ≅ F),
+      (_ : (AlgebraicGeometry.Scheme.Modules.pushforward (fittingIdeal F 0).subschemeι).obj G ≅ F),
       G.IsFiniteType ∧ G.IsQuasicoherent := by
   have hiso := Stacks.ClosedImmersion.isIso_unit_app_of_smul_eq_zero
     (fittingIdeal F 0).subschemeι F (smul_eq_zero_of_subschemeι_app_eq_zero F)
-  have hft : ((Scheme.Modules.pullback (fittingIdeal F 0).subschemeι).obj F).IsFiniteType :=
+  have hft : ((AlgebraicGeometry.Scheme.Modules.pullback (fittingIdeal F 0).subschemeι).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType
       (fittingIdeal F 0).subschemeι.toLRSHom.toShHom F
-  have hqc : ((Scheme.Modules.pullback (fittingIdeal F 0).subschemeι).obj F).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback (fittingIdeal F 0).subschemeι).obj F).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback
       (fittingIdeal F 0).subschemeι F
-  exact ⟨(Scheme.Modules.pullback (fittingIdeal F 0).subschemeι).obj F,
+  exact ⟨(AlgebraicGeometry.Scheme.Modules.pullback (fittingIdeal F 0).subschemeι).obj F,
     (@asIso _ _ _ _ _ hiso).symm, hft, hqc⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,6 +30,7 @@ large degrees because `U₀` is quasi-compact.
 * [Stacks Project, Tag 03E3](https://stacks.math.columbia.edu/tag/03E3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -43,13 +44,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -92,10 +94,10 @@ theorem exists_cohomologySupportedOnFrom_compl_range {X Y : AlgebraicSpaces B S 
     have h₁ : IsZero ((DerivedCategory.homologyFunctor _ i).obj
         ((representedDerivedAssociatedModule B S hS U₀).obj E₀)) :=
       ((representedAssociatedModule B S hS U₀ (isAlgebraicSpace_yoneda B S hS U₀)).map_isZero
-        h₀).of_iso (((representedAssociatedModule B S hS U₀
-          (isAlgebraicSpace_yoneda B S hS U₀)).mapDerivedCategoryHomologyIso i).app E₀)
+        h₀).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (representedAssociatedModule B S hS U₀
+          (isAlgebraicSpace_yoneda B S hS U₀)) i)).app E₀)
     exact (h₁.of_iso ((DerivedCategory.homologyFunctor _ i).mapIso eE).symm).of_iso
-      (((etaleModulePullback.{u, u} B S hS c hc).mapDerivedCategoryHomologyIso i).app E.obj).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS c hc) i)).app E.obj).symm
   have hsupp := cohomologySupportedOnFrom_compl_range_of_isZero B S hS c hc (b + 1) E.obj hzero
   have hrange : Set.range (pointsMap B S hS _ c.hom) = Set.range (pointsMap B S hS Y.obj
       g.hom) := by
@@ -105,3 +107,5 @@ theorem exists_cohomologySupportedOnFrom_compl_range {X Y : AlgebraicSpaces B S 
   rwa [hrange] at hsupp
 
 end AlgebraicGeometry.Space
+end
+end Stacks

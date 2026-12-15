@@ -72,7 +72,7 @@ variable {r : ℕ} {f : Fin r → A} (hf : ∀ i, f i ∈ 𝒜 1)
 `Stacks.Truncation.truncationRingEquivReesAlgebra`, for `A` generated over `A_0` by
 `f_1, …, f_r ∈ A_1`. -/
 def projTruncationIsoProjRees :
-    AlgebraicGeometry.Proj (grading 𝒜) ≅
+    AlgebraicGeometry.Proj (Truncation.grading 𝒜) ≅
       AlgebraicGeometry.Proj
         (Stacks.Blowup.reesGrading (HomogeneousIdeal.irrelevant 𝒜).toIdeal) :=
   projIsoOfGradedSections _ _
@@ -99,7 +99,7 @@ theorem projTruncationIsoProjRees_hom_toSpec :
     coe_zeroHom_apply]
   change (reesEquivOfPowEq (irrelevant_pow_eq_truncationIdeal hf hgen)).symm
     (algebraMap A (Stacks.Blowup.reesGrading (HomogeneousIdeal.irrelevant 𝒜).toIdeal 0) a) =
-      ((sigma 𝒜 a : grading 𝒜 0) : TruncationRing 𝒜)
+      ((sigma 𝒜 a : Truncation.grading 𝒜 0) : TruncationRing 𝒜)
   rw [RingEquiv.symm_apply_eq, coe_sigma_apply _ a (mem_truncation_zero 𝒜 a), coe_degreeEquiv]
   refine Subtype.ext ?_
   rw [coe_reesEquivOfPowEq_of, Polynomial.monomial_zero_left, SetLike.GradeZero.coe_algebraMap]
@@ -112,7 +112,7 @@ ideal sheaf of the closed subscheme `Z = V(A_+)`. It is an isomorphism over `X` 
 @[stacks 0EKF "L → X is the blowup of X along Z when A is generated over A₀ by \
 f₁, …, f_r ∈ A₁"]
 def truncationProjIsoBlowUp :
-    AlgebraicGeometry.Proj (grading 𝒜) ≅ blowUp (ProjAndSpec.zToX 𝒜).ker :=
+    AlgebraicGeometry.Proj (Truncation.grading 𝒜) ≅ blowUp (ProjAndSpec.zToX 𝒜).ker :=
   projTruncationIsoProjRees hf hgen ≪≫ specProjIso _ ≪≫
     eqToIso (congrArg (blowUp (X := Spec (CommRingCat.of A))) (ker_zToX 𝒜).symm)
 

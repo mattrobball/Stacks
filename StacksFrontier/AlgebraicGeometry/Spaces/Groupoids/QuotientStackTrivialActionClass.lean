@@ -196,176 +196,176 @@ namespace AlgebraicGeometry.Space
 open Stacks.Cohomology.Torsors
 open scoped MonoidalCategory CategoryTheory.MonObj
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
 
 /-- The morphism of presheaves over `S` induced by a morphism of the big fppf site of `S`
 between the representable presheaves. -/
-def overBaseSYonedaMap {V W : BigFppfOver 𝒞 S hS} (g : W ⟶ V) :
-    overBaseS (yoneda.obj W) ⟶ overBaseS (yoneda.obj V) :=
-  Over.homMk (yoneda.map g) (baseS_ext _ _)
+def _root_.Stacks.AlgebraicGeometry.Space.overBaseSYonedaMap {V W : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (g : W ⟶ V) :
+    Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W) ⟶ Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) :=
+  Over.homMk (yoneda.map g) (Stacks.AlgebraicGeometry.Space.baseS_ext _ _)
 
 @[simp]
-theorem overBaseSYonedaMap_left {V W : BigFppfOver 𝒞 S hS} (g : W ⟶ V) :
-    (overBaseSYonedaMap g).left = yoneda.map g :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.overBaseSYonedaMap_left {V W : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (g : W ⟶ V) :
+    (Stacks.AlgebraicGeometry.Space.overBaseSYonedaMap g).left = yoneda.map g :=
   rfl
 
 /-! ### The abelian sheaf of points of a commutative group algebraic space over `S` -/
 
 namespace GroupAlgebraicSpace
 
-variable (G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS))
+variable (G : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS))
 
 /-- A group algebraic space over `S` is *commutative* when its group of points over every
 object over `S` is commutative. -/
-class IsCommutative : Prop where
-  mul_comm : ∀ (Z : Over (baseS 𝒞 S hS)) (x y : Z ⟶ G.obj.X), x * y = y * x
+class _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.IsCommutative : Prop where
+  mul_comm : ∀ (Z : Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)) (x y : Z ⟶ G.obj.X), x * y = y * x
 
 /-- The sections of `G` over an object `V` of the big fppf site of `S`, with the group law of
 the points `V ⟶ G` over `S`. -/
-def Sections (V : BigFppfOver 𝒞 S hS) : Type u :=
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.Sections (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) : Type u :=
   G.obj.X.left.obj (op V)
 
 /-- A morphism `V ⟶ G` over `S` is a section of `G` over `V`. -/
-def overBaseSHomEquiv (V : BigFppfOver 𝒞 S hS) :
-    (overBaseS (yoneda.obj V) ⟶ G.obj.X) ≃ G.Sections V where
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    (Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) ⟶ G.obj.X) ≃ G.Sections V where
   toFun x := yonedaEquiv x.left
-  invFun s := Over.homMk (yonedaEquiv.symm s) (baseS_ext _ _)
+  invFun s := Over.homMk (yonedaEquiv.symm s) (Stacks.AlgebraicGeometry.Space.baseS_ext _ _)
   left_inv x := Over.OverMorphism.ext (yonedaEquiv.symm_apply_apply x.left)
   right_inv s := yonedaEquiv.apply_symm_apply s
 
 /-- Restricting a section of `G` along a morphism of the site is precomposing the morphism to
 `G` it is. -/
-theorem overBaseSHomEquiv_naturality {V W : BigFppfOver 𝒞 S hS} (g : W ⟶ V)
-    (x : overBaseS (yoneda.obj V) ⟶ G.obj.X) :
-    G.obj.X.left.map g.op (overBaseSHomEquiv G V x) =
-      overBaseSHomEquiv G W (overBaseSYonedaMap g ≫ x) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_naturality {V W : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (g : W ⟶ V)
+    (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) ⟶ G.obj.X) :
+    G.obj.X.left.map g.op (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V x) =
+      Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G W (Stacks.AlgebraicGeometry.Space.overBaseSYonedaMap g ≫ x) :=
   yonedaEquiv_naturality _ _
 
 /-- The commutative group of points of a commutative group algebraic space over an object over
 `S`. -/
-abbrev homCommGroup [G.IsCommutative] (Z : Over (baseS 𝒞 S hS)) : CommGroup (Z ⟶ G.obj.X) :=
-  { (inferInstance : Group (Z ⟶ G.obj.X)) with mul_comm := IsCommutative.mul_comm Z }
+abbrev _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.homCommGroup [G.IsCommutative] (Z : Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)) : CommGroup (Z ⟶ G.obj.X) :=
+  { (inferInstance : Group (Z ⟶ G.obj.X)) with mul_comm := Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.IsCommutative.mul_comm Z }
 
-instance [G.IsCommutative] (V : BigFppfOver 𝒞 S hS) : CommGroup (G.Sections V) :=
-  letI := homCommGroup G (overBaseS (yoneda.obj V))
-  (overBaseSHomEquiv G V).symm.commGroup
+instance _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.instCommGroupSectionsOfIsCommutative [G.IsCommutative] (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) : CommGroup (G.Sections V) :=
+  letI := Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.homCommGroup G (Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V))
+  (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V).symm.commGroup
 
 /-- The group law on the sections of `G` is the group law of the points `V ⟶ G`. -/
-theorem overBaseSHomEquiv_mul [G.IsCommutative] (V : BigFppfOver 𝒞 S hS)
-    (a c : overBaseS (yoneda.obj V) ⟶ G.obj.X) :
-    overBaseSHomEquiv G V (a * c) = overBaseSHomEquiv G V a * overBaseSHomEquiv G V c := by
-  let := homCommGroup G (overBaseS (yoneda.obj V))
-  refine Eq.trans ?_ (Equiv.mul_def (overBaseSHomEquiv G V).symm _ _).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_mul [G.IsCommutative] (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)
+    (a c : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) ⟶ G.obj.X) :
+    Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V (a * c) = Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V a * Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V c := by
+  let := Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.homCommGroup G (Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V))
+  refine Eq.trans ?_ (Equiv.mul_def (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V).symm _ _).symm
   simp only [Equiv.symm_symm, Equiv.symm_apply_apply]
 
 /-- The group of sections of `G` over `V` is the group of points `V ⟶ G` over `S`. -/
-def sectionsMulEquiv [G.IsCommutative] (V : BigFppfOver 𝒞 S hS) :
-    G.Sections V ≃* (overBaseS (yoneda.obj V) ⟶ G.obj.X) :=
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv [G.IsCommutative] (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    G.Sections V ≃* (Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) ⟶ G.obj.X) :=
   MulEquiv.symm
-    { toEquiv := overBaseSHomEquiv G V
-      map_mul' := overBaseSHomEquiv_mul G V }
+    { toEquiv := Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V
+      map_mul' := Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_mul G V }
 
-theorem sectionsMulEquiv_symm_apply [G.IsCommutative] (V : BigFppfOver 𝒞 S hS)
-    (x : overBaseS (yoneda.obj V) ⟶ G.obj.X) :
-    (sectionsMulEquiv G V).symm x = overBaseSHomEquiv G V x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv_symm_apply [G.IsCommutative] (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)
+    (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) ⟶ G.obj.X) :
+    (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G V).symm x = Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V x :=
   rfl
 
 @[simp]
-theorem sectionsMulEquiv_overBaseSHomEquiv [G.IsCommutative] (V : BigFppfOver 𝒞 S hS)
-    (x : overBaseS (yoneda.obj V) ⟶ G.obj.X) :
-    sectionsMulEquiv G V (overBaseSHomEquiv G V x) = x :=
-  (overBaseSHomEquiv G V).symm_apply_apply x
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv_overBaseSHomEquiv [G.IsCommutative] (V : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)
+    (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj V) ⟶ G.obj.X) :
+    Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G V (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V x) = x :=
+  (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V).symm_apply_apply x
 
 /-! ### The acting group of a torsor is the restricted sheaf of points -/
 
 /-- The presentation over `S` of a test object of the localized site `(Sch/U)_fppf` is the
 object over `S` given by the composite with a section `b` of `S` over `U`. -/
-def overBaseSIso {U : BigFppfOver 𝒞 S hS} (b : yoneda.obj U ⟶ baseS 𝒞 S hS) (W : Over U) :
-    (Over.mk (yoneda.map W.hom ≫ b) : Over (baseS 𝒞 S hS)) ≅ overBaseS (yoneda.obj W.left) :=
-  Over.isoMk (Iso.refl _) (baseS_ext _ _)
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSIso {U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (W : Over U) :
+    (Over.mk (yoneda.map W.hom ≫ b) : Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)) ≅ Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W.left) :=
+  Over.isoMk (Iso.refl _) (Stacks.AlgebraicGeometry.Space.baseS_ext _ _)
 
 /-- **The points of `G_U = U ×_{b, S} G` over a test object `W` of `(Sch/U)_fppf` are the points
 of `G` over `W`**, as groups. -/
-def pointsSliceMulEquiv (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS)
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)
     (W : Over U) :
-    (overBaseS (yoneda.obj W.left) ⟶ G.obj.X) ≃*
-      (sliceOver W ⟶ (pullbackGroup (isAlgebraicSpace_baseS 𝒞 S hS) G U b).obj.X) :=
-  ((yonedaGrpObj G.obj.X).mapIso (overBaseSIso b W).op).groupIsoToMulEquiv.trans
-    (baseChangePts G U b W).symm
+    (Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W.left) ⟶ G.obj.X) ≃*
+      (Stacks.AlgebraicGeometry.Space.sliceOver W ⟶ (Stacks.AlgebraicGeometry.Space.pullbackGroup (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G U b).obj.X) :=
+  ((yonedaGrpObj G.obj.X).mapIso (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSIso b W).op).groupIsoToMulEquiv.trans
+    (Stacks.AlgebraicGeometry.Space.baseChangePts G U b W).symm
 
-theorem pointsSliceMulEquiv_left (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS)
-    (W : Over U) (x : overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
-    (pointsSliceMulEquiv G U b W x).left =
-      pullback.lift x.left (yoneda.map W.hom) (baseS_ext _ _) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv_left (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)
+    (W : Over U) (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
+    (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W x).left =
+      pullback.lift x.left (yoneda.map W.hom) (Stacks.AlgebraicGeometry.Space.baseS_ext _ _) :=
   rfl
 
-theorem pbLeft_pointsSliceMulEquiv_fst (U : BigFppfOver 𝒞 S hS)
-    (b : yoneda.obj U ⟶ baseS 𝒞 S hS) (W : Over U) (x : overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
-    pbLeft G (pointsSliceMulEquiv G U b W x) ≫ pullback.fst G.obj.X.hom b = x.left :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_fst (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)
+    (b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (W : Over U) (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
+    Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W x) ≫ pullback.fst G.obj.X.hom b = x.left :=
   pullback.lift_fst _ _ _
 
-theorem pbLeft_pointsSliceMulEquiv_snd (U : BigFppfOver 𝒞 S hS)
-    (b : yoneda.obj U ⟶ baseS 𝒞 S hS) (W : Over U) (x : overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
-    pbLeft G (pointsSliceMulEquiv G U b W x) ≫ pullback.snd G.obj.X.hom b = yoneda.map W.hom :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_snd (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)
+    (b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (W : Over U) (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
+    Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W x) ≫ pullback.snd G.obj.X.hom b = yoneda.map W.hom :=
   pullback.lift_snd _ _ _
 
 /-- A point of `G_U` over a test object of `(Sch/U)_fppf` is determined by its component in
 `G`. -/
-theorem pointsSlice_ext {U : BigFppfOver 𝒞 S hS} {b : yoneda.obj U ⟶ baseS 𝒞 S hS} {W : Over U}
-    {k k' : sliceOver W ⟶ (pullbackGroup (isAlgebraicSpace_baseS 𝒞 S hS) G U b).obj.X}
-    (h : pbLeft G k ≫ pullback.fst G.obj.X.hom b = pbLeft G k' ≫ pullback.fst G.obj.X.hom b) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSlice_ext {U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} {b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS} {W : Over U}
+    {k k' : Stacks.AlgebraicGeometry.Space.sliceOver W ⟶ (Stacks.AlgebraicGeometry.Space.pullbackGroup (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G U b).obj.X}
+    (h : Stacks.AlgebraicGeometry.Space.pbLeft G k ≫ pullback.fst G.obj.X.hom b = Stacks.AlgebraicGeometry.Space.pbLeft G k' ≫ pullback.fst G.obj.X.hom b) :
     k = k' :=
-  (baseChangePts G U b W).injective (Over.OverMorphism.ext h)
+  (Stacks.AlgebraicGeometry.Space.baseChangePts G U b W).injective (Over.OverMorphism.ext h)
 
 /-- The product of two sections of the sheaf of groups of sections of a group object over the
 representable presheaf of `U` is the section of the product of the morphisms they are. -/
-theorem _root_.AlgebraicGeometry.Space.sliceSheafOfGroups_mul_sliceSectionEquiv
-    {U : BigFppfOver 𝒞 S hS} (Gr : Over (yoneda.obj U)) [GrpObj Gr]
-    (hGr : Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS) Gr.left) (W : (Over U)ᵒᵖ)
-    (x y : sliceOver W.unop ⟶ Gr) :
-    @HMul.hMul ((sliceSheafOfGroups Gr hGr).presheaf.obj W)
-        ((sliceSheafOfGroups Gr hGr).presheaf.obj W) ((sliceSheafOfGroups Gr hGr).presheaf.obj W)
-        _ (Space.sliceSectionEquiv Gr W.unop x) (Space.sliceSectionEquiv Gr W.unop y) =
-      Space.sliceSectionEquiv Gr W.unop (x * y) :=
-  (sliceSheafOfGroups_mul Gr hGr W _ _).trans (by
+theorem _root_.Stacks.AlgebraicGeometry.Space.sliceSheafOfGroups_mul_sliceSectionEquiv
+    {U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (Gr : Over (yoneda.obj U)) [GrpObj Gr]
+    (hGr : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS) Gr.left) (W : (Over U)ᵒᵖ)
+    (x y : Stacks.AlgebraicGeometry.Space.sliceOver W.unop ⟶ Gr) :
+    @HMul.hMul ((Stacks.AlgebraicGeometry.Space.sliceSheafOfGroups Gr hGr).presheaf.obj W)
+        ((Stacks.AlgebraicGeometry.Space.sliceSheafOfGroups Gr hGr).presheaf.obj W) ((Stacks.AlgebraicGeometry.Space.sliceSheafOfGroups Gr hGr).presheaf.obj W)
+        _ (Stacks.AlgebraicGeometry.Space.sliceSectionEquiv Gr W.unop x) (Stacks.AlgebraicGeometry.Space.sliceSectionEquiv Gr W.unop y) =
+      Stacks.AlgebraicGeometry.Space.sliceSectionEquiv Gr W.unop (x * y) :=
+  (Stacks.AlgebraicGeometry.Space.sliceSheafOfGroups_mul Gr hGr W _ _).trans (by
     rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply])
 
 /-- The identification of the acting groups is compatible with base change along a morphism
 `f : U ⟶ U'` over `S`: the point of `G_{U'}` attached to a point of `G` over `W` is the base
 change of the point of `G_U` attached to it. -/
-theorem pointsSliceMulEquiv_baseChange {U U' : BigFppfOver 𝒞 S hS}
-    {b : yoneda.obj U ⟶ baseS 𝒞 S hS} {b' : yoneda.obj U' ⟶ baseS 𝒞 S hS} (f : U ⟶ U')
-    (hf : yoneda.map f ≫ b' = b) (W : Over U) (x : overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
-    pbLeft G (pointsSliceMulEquiv G U' b' ((Over.map f).obj W) x) =
-      pbLeft G (pointsSliceMulEquiv G U b W x) ≫
-        baseChangeGroupHom (isAlgebraicSpace_baseS 𝒞 S hS) G f hf := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv_baseChange {U U' : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS}
+    {b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS} {b' : yoneda.obj U' ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS} (f : U ⟶ U')
+    (hf : yoneda.map f ≫ b' = b) (W : Over U) (x : Stacks.AlgebraicGeometry.Space.overBaseS (yoneda.obj W.left) ⟶ G.obj.X) :
+    Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U' b' ((Over.map f).obj W) x) =
+      Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W x) ≫
+        Stacks.AlgebraicGeometry.Space.baseChangeGroupHom (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G f hf := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, baseChangeGroupHom_fst, pbLeft_pointsSliceMulEquiv_fst,
-      pbLeft_pointsSliceMulEquiv_fst]
-  · rw [Category.assoc, baseChangeGroupHom_snd, ← Category.assoc,
-      pbLeft_pointsSliceMulEquiv_snd, pbLeft_pointsSliceMulEquiv_snd]
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Space.baseChangeGroupHom_fst, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_fst,
+      Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_fst]
+  · rw [Category.assoc, Stacks.AlgebraicGeometry.Space.baseChangeGroupHom_snd, ← Category.assoc,
+      Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_snd, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_snd]
     exact Functor.map_comp _ _ _
 
 variable [G.IsCommutative]
 
 /-- The restriction of sections of `G` along a morphism of the site, as a group homomorphism. -/
-def sectionsMap {V W : BigFppfOver 𝒞 S hS} (g : W ⟶ V) : G.Sections V →* G.Sections W :=
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMap {V W : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (g : W ⟶ V) : G.Sections V →* G.Sections W :=
   MonoidHom.mk' (G.obj.X.left.map g.op) (by
     intro x y
-    obtain ⟨a, rfl⟩ := (overBaseSHomEquiv G V).surjective x
-    obtain ⟨c, rfl⟩ := (overBaseSHomEquiv G V).surjective y
-    rw [← overBaseSHomEquiv_mul, overBaseSHomEquiv_naturality, overBaseSHomEquiv_naturality,
-      overBaseSHomEquiv_naturality, MonObj.comp_mul, overBaseSHomEquiv_mul])
+    obtain ⟨a, rfl⟩ := (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V).surjective x
+    obtain ⟨c, rfl⟩ := (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V).surjective y
+    rw [← Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_mul, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_naturality, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_naturality,
+      Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_naturality, MonObj.comp_mul, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_mul])
 
-theorem sectionsMap_apply {V W : BigFppfOver 𝒞 S hS} (g : W ⟶ V) (x : G.Sections V) :
-    sectionsMap G g x = G.obj.X.left.map g.op x :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMap_apply {V W : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS} (g : W ⟶ V) (x : G.Sections V) :
+    Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMap G g x = G.obj.X.left.map g.op x :=
   rfl
 
 /-- The presheaf of sections of a commutative group algebraic space `G` over `S` on the big
 fppf site of `S`, as abelian groups written additively. -/
-def pointsPresheaf : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ AddCommGrpCat.{u} where
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheaf : (Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj V := AddCommGrpCat.of (Additive (G.Sections V.unop))
-  map g := AddCommGrpCat.ofHom (sectionsMap G g.unop).toAdditive
+  map g := AddCommGrpCat.ofHom (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMap G g.unop).toAdditive
   map_id V := by
     refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x => ?_)
     exact ConcreteCategory.congr_hom (G.obj.X.left.map_id _) (Additive.toMul x)
@@ -374,62 +374,62 @@ def pointsPresheaf : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ AddCommGrpCat.{u} where
     exact ConcreteCategory.congr_hom (G.obj.X.left.map_comp f g) (Additive.toMul x)
 
 /-- The underlying presheaf of sets of the sections of `G` is `G` itself. -/
-def pointsPresheafForgetIso : pointsPresheaf G ⋙ forget AddCommGrpCat ≅ G.obj.X.left :=
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheafForgetIso : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheaf G ⋙ forget AddCommGrpCat ≅ G.obj.X.left :=
   NatIso.ofComponents (fun V => Equiv.toIso (Additive.toMul (α := G.Sections V.unop)))
     (fun _ => rfl)
 
 /-- The sections of `G` form an abelian sheaf on the big fppf site of `S`: the underlying
 presheaf of sets is `G`, which is a sheaf since it is an algebraic space. -/
-theorem pointsPresheaf_isSheaf :
-    Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS) (pointsPresheaf G) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheaf_isSheaf :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS) (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheaf G) :=
   Presheaf.isSheaf_of_isSheaf_comp _ _ (forget AddCommGrpCat.{u})
-    ((Presheaf.isSheaf_of_iso_iff (pointsPresheafForgetIso G)).mpr G.property.isSheaf)
+    ((Presheaf.isSheaf_of_iso_iff (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheafForgetIso G)).mpr G.property.isSheaf)
 
 /-- **The abelian sheaf of points of a commutative group algebraic space over `S`** on the big
 fppf site of `S`. -/
-def pointsSheaf : Sheaf (BigFppfOver.topology 𝒞 S hS) AddCommGrpCat.{u} :=
-  ⟨pointsPresheaf G, pointsPresheaf_isSheaf G⟩
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf : Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS) AddCommGrpCat.{u} :=
+  ⟨Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheaf G, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsPresheaf_isSheaf G⟩
 
 /-- The sections of the restriction of the abelian sheaf of points of `G` to `(Sch/U)_fppf`,
 read multiplicatively, are the sections of `G`, with their group law. -/
-def pointsOverMulEquiv (U : BigFppfOver 𝒞 S hS) (W : (Over U)ᵒᵖ) :
-    (abelianSheafAsGroupSheaf ((pointsSheaf G).over U)).presheaf.obj W ≃* G.Sections W.unop.left
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsOverMulEquiv (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) (W : (Over U)ᵒᵖ) :
+    (abelianSheafAsGroupSheaf ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over U)).presheaf.obj W ≃* G.Sections W.unop.left
     where
   toEquiv := Equiv.refl _
   map_mul' _ _ := rfl
 
 /-- **The sheaf of groups acting on a torsor over `U` is the restriction of the abelian sheaf of
 points of `G` to `(Sch/U)_fppf`**, read multiplicatively. -/
-def actingGroupSectionEquiv (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ baseS 𝒞 S hS) :
-    SheafOfGroups.SectionEquiv (abelianSheafAsGroupSheaf ((pointsSheaf G).over U))
-      (baseGroupSheaf (isAlgebraicSpace_baseS 𝒞 S hS) G U b) where
-  equiv W := ((pointsOverMulEquiv G U W).trans ((sectionsMulEquiv G W.unop.left).trans
-    (pointsSliceMulEquiv G U b W.unop))).toEquiv.trans (Space.sliceSectionEquiv _ W.unop)
+def _root_.Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.actingGroupSectionEquiv (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) :
+    Stacks.SheafOfGroups.SectionEquiv (abelianSheafAsGroupSheaf ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over U))
+      (Stacks.AlgebraicGeometry.Space.baseGroupSheaf (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G U b) where
+  equiv W := ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsOverMulEquiv G U W).trans ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G W.unop.left).trans
+    (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W.unop))).toEquiv.trans (Stacks.AlgebraicGeometry.Space.sliceSectionEquiv _ W.unop)
   map_mul W g h := by
-    let m := (pointsOverMulEquiv G U W).trans ((sectionsMulEquiv G W.unop.left).trans
-      (pointsSliceMulEquiv G U b W.unop))
-    change Space.sliceSectionEquiv _ W.unop (m (g * h)) =
-      @HMul.hMul ((baseGroupSheaf (isAlgebraicSpace_baseS 𝒞 S hS) G U b).presheaf.obj W)
-        ((baseGroupSheaf (isAlgebraicSpace_baseS 𝒞 S hS) G U b).presheaf.obj W)
-        ((baseGroupSheaf (isAlgebraicSpace_baseS 𝒞 S hS) G U b).presheaf.obj W) _
-        (Space.sliceSectionEquiv _ W.unop (m g)) (Space.sliceSectionEquiv _ W.unop (m h))
-    rw [sliceSheafOfGroups_mul_sliceSectionEquiv, map_mul]
+    let m := (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsOverMulEquiv G U W).trans ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G W.unop.left).trans
+      (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W.unop))
+    change Stacks.AlgebraicGeometry.Space.sliceSectionEquiv _ W.unop (m (g * h)) =
+      @HMul.hMul ((Stacks.AlgebraicGeometry.Space.baseGroupSheaf (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G U b).presheaf.obj W)
+        ((Stacks.AlgebraicGeometry.Space.baseGroupSheaf (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G U b).presheaf.obj W)
+        ((Stacks.AlgebraicGeometry.Space.baseGroupSheaf (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G U b).presheaf.obj W) _
+        (Stacks.AlgebraicGeometry.Space.sliceSectionEquiv _ W.unop (m g)) (Stacks.AlgebraicGeometry.Space.sliceSectionEquiv _ W.unop (m h))
+    rw [Stacks.AlgebraicGeometry.Space.sliceSheafOfGroups_mul_sliceSectionEquiv, map_mul]
   naturality {V W} f g := by
-    obtain ⟨a, rfl⟩ := (overBaseSHomEquiv G V.unop.left).surjective g
-    change Space.sliceSectionEquiv _ W.unop (pointsSliceMulEquiv G U b W.unop
-      (sectionsMulEquiv G W.unop.left (G.obj.X.left.map f.unop.left.op
-        (overBaseSHomEquiv G V.unop.left a)))) =
-      (sliceSection _).map f (Space.sliceSectionEquiv _ V.unop (pointsSliceMulEquiv G U b V.unop
-        (sectionsMulEquiv G V.unop.left (overBaseSHomEquiv G V.unop.left a))))
-    rw [overBaseSHomEquiv_naturality, sliceSectionEquiv_map, sectionsMulEquiv_overBaseSHomEquiv,
-      sectionsMulEquiv_overBaseSHomEquiv]
+    obtain ⟨a, rfl⟩ := (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V.unop.left).surjective g
+    change Stacks.AlgebraicGeometry.Space.sliceSectionEquiv _ W.unop (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W.unop
+      (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G W.unop.left (G.obj.X.left.map f.unop.left.op
+        (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V.unop.left a)))) =
+      (Stacks.AlgebraicGeometry.Space.sliceSection _).map f (Stacks.AlgebraicGeometry.Space.sliceSectionEquiv _ V.unop (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b V.unop
+        (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G V.unop.left (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv G V.unop.left a))))
+    rw [Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.overBaseSHomEquiv_naturality, Stacks.AlgebraicGeometry.Space.sliceSectionEquiv_map, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv_overBaseSHomEquiv,
+      Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv_overBaseSHomEquiv]
     congr 1
-    refine pointsSlice_ext G ?_
-    change pbLeft G (pointsSliceMulEquiv G U b W.unop (overBaseSYonedaMap f.unop.left ≫ a)) ≫
+    refine Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSlice_ext G ?_
+    change Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b W.unop (Stacks.AlgebraicGeometry.Space.overBaseSYonedaMap f.unop.left ≫ a)) ≫
         pullback.fst G.obj.X.hom b =
-      yoneda.map f.unop.left ≫ pbLeft G (pointsSliceMulEquiv G U b V.unop a) ≫
+      yoneda.map f.unop.left ≫ Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G U b V.unop a) ≫
         pullback.fst G.obj.X.hom b
-    rw [pbLeft_pointsSliceMulEquiv_fst, pbLeft_pointsSliceMulEquiv_fst]
+    rw [Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_fst, Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pbLeft_pointsSliceMulEquiv_fst]
     rfl
 
 end GroupAlgebraicSpace
@@ -438,34 +438,34 @@ end GroupAlgebraicSpace
 
 namespace TorsorObj
 
-variable {G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS)}
+variable {G : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)}
   [G.IsCommutative]
 
 /-- **The torsor on `(Sch/U)_fppf` attached to an fppf `G`-torsor over `U`**: the sections of
 its total space, a torsor under the sections of `G_U`
 (`AlgebraicGeometry.Space.slicePseudoTorsor`, the relative form of Stacks 04TZ), read as a
 torsor under the restriction to `(Sch/U)_fppf` of the abelian sheaf of points of `G`. -/
-def abelianTorsor (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
-    AbelianTorsor ((GroupAlgebraicSpace.pointsSheaf G).over T.U) :=
-  ⟨(slicePseudoTorsor T.group T.total
-      (pullbackGroup (isAlgebraicSpace_baseS 𝒞 S hS) G T.U T.b).property.isSheaf
+def _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.abelianTorsor (T : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G) :
+    AbelianTorsor ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over T.U) :=
+  ⟨(Stacks.AlgebraicGeometry.Space.slicePseudoTorsor T.group T.total
+      (Stacks.AlgebraicGeometry.Space.pullbackGroup (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G T.U T.b).property.isSheaf
       T.isAlgebraicSpace.isSheaf T.isFppfTorsor.1).transport
-      (GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b),
+      (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b),
     by
-      refine PseudoTorsor.transport_isTorsor _ _ ?_
+      refine Stacks.PseudoTorsor.transport_isTorsor _ _ ?_
       obtain ⟨I, Bi, f, -, hcov, hsec⟩ := T.isFppfTorsor.2
-      exact isTorsor_slicePseudoTorsor 𝒞 S hS T.group T.total _ _ T.isFppfTorsor.1 Bi f hcov
+      exact Stacks.AlgebraicGeometry.Space.isTorsor_slicePseudoTorsor 𝒞 S hS T.group T.total _ _ T.isFppfTorsor.1 Bi f hcov
         hsec⟩
 
 /-- The sections of the torsor attached to an fppf `G`-torsor are the sections of its total
 space lying over the tautological section. -/
-theorem abelianTorsor_presheaf (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
-    T.abelianTorsor.val.presheaf = sliceSection T.total :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.abelianTorsor_presheaf (T : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G) :
+    T.abelianTorsor.val.presheaf = Stacks.AlgebraicGeometry.Space.sliceSection T.total :=
   rfl
 
 /-- A morphism of fppf `G`-torsors identifies the sections of the source over a test object `W`
 of `(Sch/U)_fppf` with the sections of the target over `f_* W`. -/
-def Hom.sliceSectionsMap {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T ⟶ T') :
+def _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap {T T' : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T ⟶ T') :
     T.abelianTorsor.val.presheaf ⟶ (Over.map m.f).op ⋙ T'.abelianTorsor.val.presheaf where
   app W := ↾fun s => ⟨m.g.app (op W.unop.left) s.val,
     (ConcreteCategory.congr_hom (NatTrans.congr_app m.isPullback.w _) s.val).trans
@@ -477,17 +477,17 @@ def Hom.sliceSectionsMap {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
       T'.total.left.map k.unop.left.op (m.g.app (op W.unop.left) s.val)
     exact NatTrans.naturality_apply m.g k.unop.left.op s.val
 
-theorem Hom.sliceSectionsMap_app_val {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap_app_val {T T' : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G}
     (m : T ⟶ T') (W : (Over T.U)ᵒᵖ) (s : T.abelianTorsor.val.presheaf.obj W) :
-    ((Hom.sliceSectionsMap m).app W s).val = m.g.app (op W.unop.left) s.val :=
+    ((Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap m).app W s).val = m.g.app (op W.unop.left) s.val :=
   rfl
 
 /-- The identification of sections along a morphism of fppf `G`-torsors is bijective: the total
 space of the source is the pullback of that of the target. -/
-theorem Hom.sliceSectionsMap_bijective {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
-    (m : T ⟶ T') (W : (Over T.U)ᵒᵖ) : Function.Bijective ((Hom.sliceSectionsMap m).app W) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap_bijective {T T' : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G}
+    (m : T ⟶ T') (W : (Over T.U)ᵒᵖ) : Function.Bijective ((Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap m).app W) := by
   have hpb := m.isPullback.map
-    ((evaluation (BigFppfOver 𝒞 S hS)ᵒᵖ (Type u)).obj (op W.unop.left))
+    ((evaluation (Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)ᵒᵖ (Type u)).obj (op W.unop.left))
   refine ⟨fun s s' h => Subtype.ext (Types.ext_of_isPullback hpb (congrArg Subtype.val h)
     (s.property.trans s'.property.symm)), fun y => ?_⟩
   obtain ⟨s, hs1, hs2⟩ := Types.exists_of_isPullback hpb y.val W.unop.hom y.property
@@ -495,56 +495,56 @@ theorem Hom.sliceSectionsMap_bijective {T T' : TorsorObj (isAlgebraicSpace_baseS
 
 /-- The identification of the acting groups commutes with base change along a morphism of fppf
 `G`-torsors. -/
-theorem Hom.actingGroupSectionEquiv_baseChange
-    {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T ⟶ T') (W : (Over T.U)ᵒᵖ)
-    (h : ((GroupAlgebraicSpace.pointsSheaf G).over T'.U).obj.obj ((Over.map m.f).op.obj W)) :
-    ((GroupAlgebraicSpace.actingGroupSectionEquiv G T'.U T'.b).equiv ((Over.map m.f).op.obj W)
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.actingGroupSectionEquiv_baseChange
+    {T T' : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G} (m : T ⟶ T') (W : (Over T.U)ᵒᵖ)
+    (h : ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over T'.U).obj.obj ((Over.map m.f).op.obj W)) :
+    ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.actingGroupSectionEquiv G T'.U T'.b).equiv ((Over.map m.f).op.obj W)
         (Multiplicative.ofAdd h)).val =
-      (groupBaseChange m.f m.comp_b).app (op W.unop.left)
-        ((GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b).equiv W
+      (Stacks.AlgebraicGeometry.Space.groupBaseChange m.f m.comp_b).app (op W.unop.left)
+        ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b).equiv W
           (Multiplicative.ofAdd h)).val := by
-  let x := GroupAlgebraicSpace.sectionsMulEquiv G W.unop.left
-    (GroupAlgebraicSpace.pointsOverMulEquiv G T.U W (Multiplicative.ofAdd h))
-  change yonedaEquiv (pbLeft G (GroupAlgebraicSpace.pointsSliceMulEquiv G T'.U T'.b
+  let x := Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.sectionsMulEquiv G W.unop.left
+    (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsOverMulEquiv G T.U W (Multiplicative.ofAdd h))
+  change yonedaEquiv (Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G T'.U T'.b
       ((Over.map m.f).obj W.unop) x)) =
-    (baseChangeGroupHom (isAlgebraicSpace_baseS 𝒞 S hS) G m.f m.comp_b).app (op W.unop.left)
-      (yonedaEquiv (pbLeft G (GroupAlgebraicSpace.pointsSliceMulEquiv G T.U T.b W.unop x)))
-  rw [GroupAlgebraicSpace.pointsSliceMulEquiv_baseChange G m.f m.comp_b, yonedaEquiv_comp]
+    (Stacks.AlgebraicGeometry.Space.baseChangeGroupHom (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G m.f m.comp_b).app (op W.unop.left)
+      (yonedaEquiv (Stacks.AlgebraicGeometry.Space.pbLeft G (Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv G T.U T.b W.unop x)))
+  rw [Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSliceMulEquiv_baseChange G m.f m.comp_b, yonedaEquiv_comp]
   rfl
 
 /-- The identification of sections along a morphism of fppf `G`-torsors is equivariant. -/
-theorem Hom.sliceSectionsMap_act {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap_act {T T' : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G}
     (m : T ⟶ T') (W : (Over T.U)ᵒᵖ)
-    (h : ((GroupAlgebraicSpace.pointsSheaf G).over T'.U).obj.obj ((Over.map m.f).op.obj W))
+    (h : ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over T'.U).obj.obj ((Over.map m.f).op.obj W))
     (s : T.abelianTorsor.val.presheaf.obj W) :
-    (Hom.sliceSectionsMap m).app W (T.abelianTorsor.val.act W (Multiplicative.ofAdd h) s) =
+    (Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap m).app W (T.abelianTorsor.val.act W (Multiplicative.ofAdd h) s) =
       T'.abelianTorsor.val.act ((Over.map m.f).op.obj W) (Multiplicative.ofAdd h)
-        ((Hom.sliceSectionsMap m).app W s) := by
+        ((Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap m).app W s) := by
   refine Subtype.ext ?_
-  refine (Hom.map_smulSection m _ _
-    ((((GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b).equiv W
+  refine (Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.map_smulSection m _ _
+    ((((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.actingGroupSectionEquiv G T.U T.b).equiv W
       (Multiplicative.ofAdd h)).property).trans s.property.symm)).trans ?_
-  exact smulSection_congr (h' := (((GroupAlgebraicSpace.actingGroupSectionEquiv G T'.U T'.b).equiv
+  exact Stacks.AlgebraicGeometry.Space.smulSection_congr (h' := (((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.actingGroupSectionEquiv G T'.U T'.b).equiv
       ((Over.map m.f).op.obj W) (Multiplicative.ofAdd h)).property).trans
-        ((Hom.sliceSectionsMap m).app W s).property.symm) _ _
-    (Hom.actingGroupSectionEquiv_baseChange m W h).symm rfl
+        ((Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap m).app W s).property.symm) _ _
+    (Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.actingGroupSectionEquiv_baseChange m W h).symm rfl
 
-variable [∀ U : BigFppfOver 𝒞 S hS,
-    HasSheafify ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
+variable [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasSheafify ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
+  [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasExt.{w} (Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
 
 /-- **The first cohomology class of an fppf `G`-torsor over `U`**: the class in
 `H¹(U, G) = H¹((Sch/U)_fppf, G|_U)` of its torsor of sections (Stacks 03AJ). -/
-def h1Class (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
-    Sheaf.H.{w} ((GroupAlgebraicSpace.pointsSheaf G).over T.U) 1 :=
+def _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.h1Class (T : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G) :
+    Sheaf.H.{w} ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over T.U) 1 :=
   torsorIsoClassesEquivH1 _ (Quotient.mk (torsorSetoid _) T.abelianTorsor)
 
 /-- **The class of an fppf `G`-torsor over `U` vanishes exactly when the torsor is trivial**,
 that is, when its total space has a section over `U`. -/
-theorem h1Class_eq_zero_iff (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.h1Class_eq_zero_iff (T : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G) :
     T.h1Class = 0 ↔ ∃ s : T.total.left.obj (op T.U), T.total.hom.app (op T.U) s = 𝟙 T.U := by
-  rw [h1Class, torsorIsoClassesEquivH1_eq_zero_iff, nonempty_globalSections_iff_sectionFamily]
+  rw [Stacks.AlgebraicGeometry.Space.TorsorObj.h1Class, torsorIsoClassesEquivH1_eq_zero_iff, nonempty_globalSections_iff_sectionFamily]
   constructor
   · rintro ⟨s, -⟩
     exact ⟨(s (op (Over.mk (𝟙 T.U)))).val, (s (op (Over.mk (𝟙 T.U)))).property⟩
@@ -561,18 +561,18 @@ theorem h1Class_eq_zero_iff (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G)
 
 attribute [local instance] Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overMapPullback
 
-variable [∀ U : BigFppfOver 𝒞 S hS,
-  ((BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+  ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The first cohomology class of an fppf `G`-torsor is compatible with pullback**: for a
 morphism `m : T ⟶ T'` of fppf `G`-torsors over `f : U ⟶ U'`, the class of `T` is the
 restriction along `f` of the class of `T'`. -/
-theorem h1Class_eq_overMapH1Restrict {T T' : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G}
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.h1Class_eq_overMapH1Restrict {T T' : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G}
     (m : T ⟶ T') :
-    T.h1Class = overMapH1Restrict (BigFppfOver.topology 𝒞 S hS) m.f
-      ((GroupAlgebraicSpace.pointsSheaf G).over T'.U) 1 T'.h1Class :=
+    T.h1Class = overMapH1Restrict (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS) m.f
+      ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over T'.U) 1 T'.h1Class :=
   torsorIsoClassesEquivH1_eq_overMapH1Restrict _ m.f _ T'.abelianTorsor T.abelianTorsor
-    (Hom.sliceSectionsMap m) (Hom.sliceSectionsMap_bijective m) (Hom.sliceSectionsMap_act m)
+    (Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap m) (Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap_bijective m) (Stacks.AlgebraicGeometry.Space.TorsorObj.Hom.sliceSectionsMap_act m)
 
 end TorsorObj
 
@@ -580,120 +580,120 @@ end TorsorObj
 
 section Stack
 
-variable {G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS)}
+variable {G : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)}
   [G.IsCommutative]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasSheafify ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
+  [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasSheafify ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
+  [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasExt.{w} (Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
 
-variable {𝒳 : Type*} [Category* 𝒳] (p : 𝒳 ⥤ BigFppfOver 𝒞 S hS)
-  (Φ : 𝒳 ⥤ TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G)
-  (hΦ : Φ ⋙ torsorProjection (isAlgebraicSpace_baseS 𝒞 S hS) G = p)
+variable {𝒳 : Type*} [Category* 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS)
+  (Φ : 𝒳 ⥤ Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G)
+  (hΦ : Φ ⋙ Stacks.AlgebraicGeometry.Space.torsorProjection (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G = p)
 
 /-- The first cohomology class of an object `x` of a category over the big fppf site of `S`
 which a functor `Φ` over the site sends to fppf `G`-torsors: the class of the torsor `Φ x`, in
 `H¹(p x, G)`. -/
-def torsorH1Class (x : 𝒳) :
-    Sheaf.H.{w} ((GroupAlgebraicSpace.pointsSheaf G).over (p.obj x)) 1 :=
-  cast (congrArg (fun U => Sheaf.H.{w} ((GroupAlgebraicSpace.pointsSheaf G).over U) 1)
+def _root_.Stacks.AlgebraicGeometry.Space.torsorH1Class (x : 𝒳) :
+    Sheaf.H.{w} ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over (p.obj x)) 1 :=
+  cast (congrArg (fun U => Sheaf.H.{w} ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over U) 1)
     (Functor.congr_obj hΦ x)) (Φ.obj x).h1Class
 
 /-- The class of an object vanishes exactly when the class of its torsor does. -/
-theorem torsorH1Class_eq_zero_iff (x : 𝒳) :
-    torsorH1Class p Φ hΦ x = 0 ↔ (Φ.obj x).h1Class = 0 := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.torsorH1Class_eq_zero_iff (x : 𝒳) :
+    Stacks.AlgebraicGeometry.Space.torsorH1Class p Φ hΦ x = 0 ↔ (Φ.obj x).h1Class = 0 := by
   subst hΦ
   rfl
 
 attribute [local instance] Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overMapPullback
 
-variable [∀ U : BigFppfOver 𝒞 S hS,
-  ((BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+  ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The first cohomology class is compatible with pullback**: for a morphism `φ : x ⟶ y` of
 the category over the site, the class of `x` is the restriction along `p φ` of the class of
 `y`. -/
-theorem torsorH1Class_map {x y : 𝒳} (φ : x ⟶ y) :
-    torsorH1Class p Φ hΦ x = overMapH1Restrict (BigFppfOver.topology 𝒞 S hS) (p.map φ)
-      ((GroupAlgebraicSpace.pointsSheaf G).over (p.obj y)) 1 (torsorH1Class p Φ hΦ y) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.torsorH1Class_map {x y : 𝒳} (φ : x ⟶ y) :
+    Stacks.AlgebraicGeometry.Space.torsorH1Class p Φ hΦ x = overMapH1Restrict (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS) (p.map φ)
+      ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over (p.obj y)) 1 (Stacks.AlgebraicGeometry.Space.torsorH1Class p Φ hΦ y) := by
   subst hΦ
-  exact TorsorObj.h1Class_eq_overMapH1Restrict (Φ.map φ)
+  exact Stacks.AlgebraicGeometry.Space.TorsorObj.h1Class_eq_overMapH1Restrict (Φ.map φ)
 
 end Stack
 
 section QuotientStack
 
-variable (G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS))
+variable (G : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS))
 
 /-- The functor from `[S/G]`, the quotient stack of the trivial action of `G` on `S`, to the
 category of fppf `G`-torsors: Stacks 04WM (`AlgebraicGeometry.Space.quotientStackTorsorEquivalence`)
 at `X = S`, followed by forgetting the equivariant map to `S`. -/
-def quotientStackToTorsors :
-    (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-        (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).obj ⥤
-      TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G :=
-  (quotientStackTorsorEquivalence (isAlgebraicSpace_baseS 𝒞 S hS) G
-      (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).val.hom.functor ⋙
-    TorsorWithMap.forget (isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (baseS 𝒞 S hS)))
+def _root_.Stacks.AlgebraicGeometry.Space.quotientStackToTorsors :
+    (Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+        (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).obj ⥤
+      Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G :=
+  (Stacks.AlgebraicGeometry.Space.quotientStackTorsorEquivalence (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G
+      (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).val.hom.functor ⋙
+    Stacks.AlgebraicGeometry.Space.TorsorWithMap.forget (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)))
 
 /-- The functor from `[S/G]` to fppf `G`-torsors lies over the big fppf site. -/
-theorem quotientStackToTorsors_comp_torsorProjection :
-    quotientStackToTorsors G ⋙ torsorProjection (isAlgebraicSpace_baseS 𝒞 S hS) G =
-      (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-        (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p :=
-  (quotientStackTorsorEquivalence (isAlgebraicSpace_baseS 𝒞 S hS) G
-    (𝟙_ (Over (baseS 𝒞 S hS))) (isAlgebraicSpace_baseS 𝒞 S hS)).val.hom.w
+theorem _root_.Stacks.AlgebraicGeometry.Space.quotientStackToTorsors_comp_torsorProjection :
+    Stacks.AlgebraicGeometry.Space.quotientStackToTorsors G ⋙ Stacks.AlgebraicGeometry.Space.torsorProjection (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G =
+      (Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+        (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).p :=
+  (Stacks.AlgebraicGeometry.Space.quotientStackTorsorEquivalence (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G
+    (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).val.hom.w
 
 variable [G.IsCommutative]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasSheafify ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
+  [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasSheafify ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
+  [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasExt.{w} (Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
 
 /-- **The first cohomology class of an object of `[S/G]`.** For a commutative group algebraic
 space `G` over `S` and an object `x` of the quotient stack `[S/G]` of the trivial action of `G`
 on `S` (Stacks 044Q) lying over `U`, the class in `H¹(U, G) = H¹((Sch/U)_fppf, G|_U)` of the
 fppf `G`-torsor that `x` corresponds to under Stacks 04WM. -/
-def quotientStackTrivialActionClass
-    (x : (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-      (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).obj) :
-    Sheaf.H.{w} ((GroupAlgebraicSpace.pointsSheaf G).over
-      ((Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-        (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p.obj x)) 1 :=
-  torsorH1Class _ (quotientStackToTorsors G) (quotientStackToTorsors_comp_torsorProjection G) x
+def _root_.Stacks.AlgebraicGeometry.Space.quotientStackTrivialActionClass
+    (x : (Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+      (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).obj) :
+    Sheaf.H.{w} ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over
+      ((Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+        (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).p.obj x)) 1 :=
+  Stacks.AlgebraicGeometry.Space.torsorH1Class _ (Stacks.AlgebraicGeometry.Space.quotientStackToTorsors G) (Stacks.AlgebraicGeometry.Space.quotientStackToTorsors_comp_torsorProjection G) x
 
 /-- **The class of an object of `[S/G]` vanishes exactly when its torsor is trivial**, that is,
 when the total space of the fppf `G`-torsor it corresponds to has a section over its base. -/
-theorem quotientStackTrivialActionClass_eq_zero_iff
-    (x : (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-      (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).obj) :
-    quotientStackTrivialActionClass G x = 0 ↔
-      ∃ s : ((quotientStackToTorsors G).obj x).total.left.obj
-          (op ((quotientStackToTorsors G).obj x).U),
-        ((quotientStackToTorsors G).obj x).total.hom.app _ s = 𝟙 _ :=
-  (torsorH1Class_eq_zero_iff _ _ _ x).trans (TorsorObj.h1Class_eq_zero_iff _)
+theorem _root_.Stacks.AlgebraicGeometry.Space.quotientStackTrivialActionClass_eq_zero_iff
+    (x : (Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+      (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).obj) :
+    Stacks.AlgebraicGeometry.Space.quotientStackTrivialActionClass G x = 0 ↔
+      ∃ s : ((Stacks.AlgebraicGeometry.Space.quotientStackToTorsors G).obj x).total.left.obj
+          (op ((Stacks.AlgebraicGeometry.Space.quotientStackToTorsors G).obj x).U),
+        ((Stacks.AlgebraicGeometry.Space.quotientStackToTorsors G).obj x).total.hom.app _ s = 𝟙 _ :=
+  (Stacks.AlgebraicGeometry.Space.torsorH1Class_eq_zero_iff _ _ _ x).trans (Stacks.AlgebraicGeometry.Space.TorsorObj.h1Class_eq_zero_iff _)
 
 attribute [local instance] Stacks.Cohomology.LocalizedSite.preservesFiniteColimits_overMapPullback
 
-variable [∀ U : BigFppfOver 𝒞 S hS,
-  ((BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+  ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The first cohomology class of an object of `[S/G]` is compatible with pullback**: for a
 morphism `φ : x ⟶ y` of `[S/G]`, the class of `x` is the restriction of the class of `y` along
 the morphism `p φ` of the big fppf site under it. -/
-theorem quotientStackTrivialActionClass_map
-    {x y : (Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-      (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.quotientStackTrivialActionClass_map
+    {x y : (Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+      (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).obj}
     (φ : x ⟶ y) :
-    quotientStackTrivialActionClass G x =
-      overMapH1Restrict (BigFppfOver.topology 𝒞 S hS)
-        ((Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-          (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p.map φ)
-        ((GroupAlgebraicSpace.pointsSheaf G).over
-          ((Stack.quotientStackOfAction ⟨baseS 𝒞 S hS, isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
-            (𝟙_ (Over (baseS 𝒞 S hS))) G.property (isAlgebraicSpace_baseS 𝒞 S hS)).p.obj y))
-        1 (quotientStackTrivialActionClass G y) :=
-  torsorH1Class_map _ _ _ φ
+    Stacks.AlgebraicGeometry.Space.quotientStackTrivialActionClass G x =
+      overMapH1Restrict (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS)
+        ((Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+          (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).p.map φ)
+        ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over
+          ((Stacks.AlgebraicGeometry.Stack.quotientStackOfAction ⟨Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS, Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS⟩ G.obj.X
+            (𝟙_ (Over (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS))) G.property (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)).p.obj y))
+        1 (Stacks.AlgebraicGeometry.Space.quotientStackTrivialActionClass G y) :=
+  Stacks.AlgebraicGeometry.Space.torsorH1Class_map _ _ _ φ
 
 end QuotientStack
 
@@ -702,60 +702,60 @@ end QuotientStack
 section ObjScheme
 
 
-variable {G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS) (isAlgebraicSpace_baseS 𝒞 S hS)}
+variable {G : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS) (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)}
   [G.IsCommutative]
 
 /-- The restriction of the abelian sheaf of points of `G` from `(Sch/S)_fppf` to the big fppf
 site of the scheme `W` of an object `U` of the site, through the localization at `U` and the
 equivalence `AlgebraicGeometry.BigFppfOver.objEquiv` of Stacks 06WI. -/
-abbrev pointsSheafOnObjScheme (G : GroupAlgebraicSpace 𝒞 S hS (baseS 𝒞 S hS)
-    (isAlgebraicSpace_baseS 𝒞 S hS)) [G.IsCommutative] (U : BigFppfOver 𝒞 S hS) :
-    Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS U)
-      (BigFppfOver.contains_objScheme 𝒞 S hS U)) AddCommGrpCat.{u} :=
-  ((BigFppfOver.objEquiv 𝒞 S hS U).functor.sheafPushforwardContinuous AddCommGrpCat.{u}
-    (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS U)
-      (BigFppfOver.contains_objScheme 𝒞 S hS U))
-    ((BigFppfOver.topology 𝒞 S hS).over U)).obj ((GroupAlgebraicSpace.pointsSheaf G).over U)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.pointsSheafOnObjScheme (G : Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace 𝒞 S hS (Stacks.AlgebraicGeometry.Space.baseS 𝒞 S hS)
+    (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS)) [G.IsCommutative] (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS U)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS U)) AddCommGrpCat.{u} :=
+  ((Stacks.AlgebraicGeometry.BigFppfOver.objEquiv 𝒞 S hS U).functor.sheafPushforwardContinuous AddCommGrpCat.{u}
+    (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS U)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS U))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U)).obj ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over U)
 
 /-- Restriction of sheaves along the equivalence of sites of Stacks 06WI between the big fppf
 site of the scheme of `U` and the localization at `U` is an equivalence of categories: it is the
 inverse of `CategoryTheory.Equivalence.sheafCongr`. -/
-instance isEquivalence_objEquiv_sheafPushforwardContinuous (U : BigFppfOver 𝒞 S hS) :
-    ((BigFppfOver.objEquiv 𝒞 S hS U).functor.sheafPushforwardContinuous AddCommGrpCat.{u}
-      (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS U)
-        (BigFppfOver.contains_objScheme 𝒞 S hS U))
-      ((BigFppfOver.topology 𝒞 S hS).over U)).IsEquivalence :=
-  inferInstanceAs ((BigFppfOver.objEquiv 𝒞 S hS U).sheafCongr
-    (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS U)
-      (BigFppfOver.contains_objScheme 𝒞 S hS U))
-    ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}).inverse.IsEquivalence
+instance _root_.Stacks.AlgebraicGeometry.Space.isEquivalence_objEquiv_sheafPushforwardContinuous (U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS) :
+    ((Stacks.AlgebraicGeometry.BigFppfOver.objEquiv 𝒞 S hS U).functor.sheafPushforwardContinuous AddCommGrpCat.{u}
+      (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS U)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS U))
+      ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U)).IsEquivalence :=
+  inferInstanceAs ((Stacks.AlgebraicGeometry.BigFppfOver.objEquiv 𝒞 S hS U).sheafCongr
+    (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS U)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS U))
+    ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}).inverse.IsEquivalence
 
 /-- **The torsor of an fppf `G`-torsor over `U`, on the big fppf site of the scheme `W` of
 `U`**: the torsor of sections `AlgebraicGeometry.Space.TorsorObj.abelianTorsor` on
 `(Sch/U)_fppf`, restricted along the equivalence of sites
 `AlgebraicGeometry.BigFppfOver.objEquiv` between `(Sch/W)_fppf` and `(Sch/S)_fppf / U`. -/
-def TorsorObj.objSchemeTorsor (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G) :
-    AbelianTorsor (pointsSheafOnObjScheme G T.U) :=
-  T.abelianTorsor.restrict _ _ (BigFppfOver.objEquiv 𝒞 S hS T.U).functor
+def _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.objSchemeTorsor (T : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G) :
+    AbelianTorsor (Stacks.AlgebraicGeometry.Space.pointsSheafOnObjScheme G T.U) :=
+  T.abelianTorsor.restrict _ _ (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv 𝒞 S hS T.U).functor
 
-variable [∀ U : BigFppfOver 𝒞 S hS,
-    HasSheafify ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
-  [∀ U : BigFppfOver 𝒞 S hS,
-    HasExt.{w} (Sheaf ((BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
+variable [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasSheafify ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u}]
+  [∀ U : Stacks.AlgebraicGeometry.BigFppfOver 𝒞 S hS,
+    HasExt.{w} (Sheaf ((Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 S hS).over U) AddCommGrpCat.{u})]
 
 /-- **The class of an fppf `G`-torsor over `U`, read on the big fppf site of the scheme of
 `U`.** The comparison `H¹((Sch/S)_fppf / U, G|_U) ≅ H¹((Sch/W)_fppf, G|_W)` of cohomology along
 the equivalence of sites (`Stacks.Cohomology.DenseSubsite.hAddEquiv`, Stacks 00XU) carries the
 class of the torsor to the class of the torsor carried to `(Sch/W)_fppf`. -/
-theorem TorsorObj.hAddEquiv_h1Class (T : TorsorObj (isAlgebraicSpace_baseS 𝒞 S hS) G)
-    [HasSheafify (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS T.U)
-      (BigFppfOver.contains_objScheme 𝒞 S hS T.U)) AddCommGrpCat.{u}]
-    [HasExt.{w} (Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS T.U)
-      (BigFppfOver.contains_objScheme 𝒞 S hS T.U)) AddCommGrpCat.{u})]
-    [EnoughInjectives (Sheaf (BigFppfOver.topology 𝒞 (BigFppfOver.objScheme 𝒞 S hS T.U)
-      (BigFppfOver.contains_objScheme 𝒞 S hS T.U)) AddCommGrpCat.{u})] :
-    Stacks.Cohomology.DenseSubsite.hAddEquiv _ _ (BigFppfOver.objEquiv 𝒞 S hS T.U).functor
-        ((GroupAlgebraicSpace.pointsSheaf G).over T.U) 1 T.h1Class =
+theorem _root_.Stacks.AlgebraicGeometry.Space.TorsorObj.hAddEquiv_h1Class (T : Stacks.AlgebraicGeometry.Space.TorsorObj (Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_baseS 𝒞 S hS) G)
+    [HasSheafify (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS T.U)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS T.U)) AddCommGrpCat.{u}]
+    [HasExt.{w} (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS T.U)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS T.U)) AddCommGrpCat.{u})]
+    [EnoughInjectives (Sheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology 𝒞 (Stacks.AlgebraicGeometry.BigFppfOver.objScheme 𝒞 S hS T.U)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme 𝒞 S hS T.U)) AddCommGrpCat.{u})] :
+    Stacks.Cohomology.DenseSubsite.hAddEquiv _ _ (Stacks.AlgebraicGeometry.BigFppfOver.objEquiv 𝒞 S hS T.U).functor
+        ((Stacks.AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsSheaf G).over T.U) 1 T.h1Class =
       torsorIsoClassesEquivH1 _ (Quotient.mk (torsorSetoid _) T.objSchemeTorsor) :=
   Stacks.Cohomology.DenseSubsite.hAddEquiv_torsorIsoClassesEquivH1 _ _ _ _ _
 

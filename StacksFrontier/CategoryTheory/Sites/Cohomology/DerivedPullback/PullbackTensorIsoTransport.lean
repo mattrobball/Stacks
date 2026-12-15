@@ -33,7 +33,7 @@ universe w w' v u v' u'
 
 namespace Stacks.SheafOfModules
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -61,7 +61,7 @@ topoi to the comparison of the other morphism.** For `g₁ = g₂`, the uncurrie
 the uncurried comparison of `g₂`. -/
 theorem tensorIsoOfNatIsoRight_eqToIso_pullbackTensorIso {g₁ g₂ : RingedToposHom X Y}
     (hg : g₁ = g₂) :
-    PullbackInternalHom.tensorIsoOfNatIsoRight (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
+    CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight (Stacks.SheafOfModules.Tensor.sheafTensor Y.O)
         (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
         (eqToIso (congrArg (fun g : RingedToposHom X Y ↦ RingedToposHom.pullbackModules g) hg)).symm
         (NatIso.ofComponents
@@ -79,7 +79,7 @@ theorem tensorIsoOfNatIsoRight_eqToIso_pullbackTensorIso {g₁ g₂ : RingedTopo
           (fun AB ↦ (pullbackTensorIso g₂).app AB)
           (pullbackTensorIso_hom_naturality_uncurry g₂) := by
   subst hg
-  exact PullbackInternalHom.tensorIsoOfNatIsoRight_refl _ _ _
+  exact CategoryTheory.PullbackInternalHom.tensorIsoOfNatIsoRight_refl _ _ _
 
 end Stacks.SheafOfModules
 

@@ -84,40 +84,40 @@ namespace AlgebraicGeometry.Scheme
 variable (X : Scheme.{u})
 
 /-- The ring of sections of the structure sheaf of `X` over `U` is commutative. -/
-local instance commRingRingCatSheafObj (U : (X.Opens)ᵒᵖ) :
+local instance _root_.Stacks.AlgebraicGeometry.Scheme.commRingRingCatSheafObj (U : (X.Opens)ᵒᵖ) :
     CommRing (X.ringCatSheaf.obj.obj U) :=
   inferInstanceAs (CommRing Γ(X, U.unop))
 
 /-- The ring of global functions of `X`, in the spelling used by its sheaf of rings. -/
-abbrev sectionsRing : Type u := X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.sectionsRing : Type u := X.ringCatSheaf.obj.obj (op (⊤ : X.Opens))
 
-variable (b : sectionsRing X)
+variable (b : Stacks.AlgebraicGeometry.Scheme.sectionsRing X)
 
 /-- Multiplication by a global function of `X` on every sheaf of modules at once. -/
-abbrev smulEnd : End (𝟭 (SheafOfModules.{u} X.ringCatSheaf)) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.smulEnd : End (𝟭 (SheafOfModules.{u} X.ringCatSheaf)) :=
   Stacks.SheafOfModules.terminalSectionToEnd X.ringCatSheaf ⊤ isTerminalTop b
 
 /-- Multiplication by `b` on an injective resolution of `M` lifts multiplication by `b` on `M`
 along the augmentation `P.ι`. -/
-lemma ι_comp_endComplex {M : SheafOfModules.{u} X.ringCatSheaf} (P : InjectiveResolution M) :
-    P.ι ≫ (Stacks.Cohomology.endComplex (smulEnd X b) P.cocomplex).asHom
-      = (CochainComplex.single₀ _).map ((smulEnd X b).asHom.app M) ≫ P.ι := by
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.ι_comp_endComplex {M : SheafOfModules.{u} X.ringCatSheaf} (P : InjectiveResolution M) :
+    P.ι ≫ (Stacks.Cohomology.endComplex (Stacks.AlgebraicGeometry.Scheme.smulEnd X b) P.cocomplex).asHom
+      = (CochainComplex.single₀ _).map ((Stacks.AlgebraicGeometry.Scheme.smulEnd X b).asHom.app M) ≫ P.ι := by
   apply (CochainComplex.fromSingle₀Equiv _ _).injective
   apply Subtype.ext
   simp only [CochainComplex.fromSingle₀Equiv_apply_coe, HomologicalComplex.comp_f,
     Stacks.Cohomology.endComplex_f, CochainComplex.single₀_map_f_zero]
-  exact (smulEnd X b).asHom.naturality (P.ι.f 0)
+  exact (Stacks.AlgebraicGeometry.Scheme.smulEnd X b).asHom.naturality (P.ι.f 0)
 
 /-- Global sections of a sheaf of modules on `X`. -/
-abbrev sectionsFunctor : SheafOfModules.{u} X.ringCatSheaf ⥤ ModuleCat.{u} (sectionsRing X) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.sectionsFunctor : SheafOfModules.{u} X.ringCatSheaf ⥤ ModuleCat.{u} (Stacks.AlgebraicGeometry.Scheme.sectionsRing X) :=
   SheafOfModules.evaluation.{u} X.ringCatSheaf (op (⊤ : X.Opens))
 
 /-- The global sections functor is additive. -/
-instance : (sectionsFunctor X).Additive := {}
+instance _root_.Stacks.AlgebraicGeometry.Scheme.instAdditiveSheafOfModulesOpensCarrierCarrierCommRingCatRingCatSheafModuleCatSectionsRingSectionsFunctor : (Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).Additive := {}
 
 /-- Global sections send multiplication by `b` on `N` to multiplication by `b` on `Γ(X, N)`. -/
-lemma sectionsFunctor_map_smulEnd (N : SheafOfModules.{u} X.ringCatSheaf) :
-    (sectionsFunctor X).map ((smulEnd X b).asHom.app N) = b • 𝟙 ((sectionsFunctor X).obj N) := by
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.sectionsFunctor_map_smulEnd (N : SheafOfModules.{u} X.ringCatSheaf) :
+    (Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).map ((Stacks.AlgebraicGeometry.Scheme.smulEnd X b).asHom.app N) = b • 𝟙 ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).obj N) := by
   ext x
   change X.ringCatSheaf.obj.map (isTerminalTop.from (⊤ : X.Opens)).op b • x = _
   rw [show isTerminalTop.from (⊤ : X.Opens) = 𝟙 _ by subsingleton]
@@ -126,25 +126,25 @@ lemma sectionsFunctor_map_smulEnd (N : SheafOfModules.{u} X.ringCatSheaf) :
 
 /-- Applying global sections degreewise to multiplication by `b` on a cochain complex of sheaves
 of modules gives multiplication by `b` on the resulting complex of modules. -/
-lemma mapHomologicalComplex_map_endComplex
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.mapHomologicalComplex_map_endComplex
     (K : CochainComplex (SheafOfModules.{u} X.ringCatSheaf) ℕ) :
-    ((sectionsFunctor X).mapHomologicalComplex (ComplexShape.up ℕ)).map
-        (Stacks.Cohomology.endComplex (smulEnd X b) K).asHom
-      = b • 𝟙 (((sectionsFunctor X).mapHomologicalComplex (ComplexShape.up ℕ)).obj K) :=
-  HomologicalComplex.hom_ext _ _ fun _ => sectionsFunctor_map_smulEnd X b _
+    ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).mapHomologicalComplex (ComplexShape.up ℕ)).map
+        (Stacks.Cohomology.endComplex (Stacks.AlgebraicGeometry.Scheme.smulEnd X b) K).asHom
+      = b • 𝟙 (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).mapHomologicalComplex (ComplexShape.up ℕ)).obj K) :=
+  HomologicalComplex.hom_ext _ _ fun _ => Stacks.AlgebraicGeometry.Scheme.sectionsFunctor_map_smulEnd X b _
 
 /-- **The derived functors of global sections send multiplication by a global function to
 multiplication by that function.** -/
-lemma rightDerived_sectionsFunctor_map_smulEnd (n : ℕ)
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd (n : ℕ)
     (M : SheafOfModules.{u} X.ringCatSheaf) :
-    ((sectionsFunctor X).rightDerived n).map ((smulEnd X b).asHom.app M)
-      = b • 𝟙 ((((sectionsFunctor X).rightDerived n)).obj M) := by
+    ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived n).map ((Stacks.AlgebraicGeometry.Scheme.smulEnd X b).asHom.app M)
+      = b • 𝟙 ((((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived n)).obj M) := by
   let P : InjectiveResolution M := injectiveResolution M
-  rw [Functor.rightDerived_map_eq (sectionsFunctor X) n ((smulEnd X b).asHom.app M)
-      (P := P) (Q := P) (Stacks.Cohomology.endComplex (smulEnd X b) P.cocomplex).asHom
-      (ι_comp_endComplex X b P)]
+  rw [Functor.rightDerived_map_eq (Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X) n ((Stacks.AlgebraicGeometry.Scheme.smulEnd X b).asHom.app M)
+      (P := P) (Q := P) (Stacks.Cohomology.endComplex (Stacks.AlgebraicGeometry.Scheme.smulEnd X b) P.cocomplex).asHom
+      (Stacks.AlgebraicGeometry.Scheme.ι_comp_endComplex X b P)]
   dsimp only [Functor.comp_map]
-  rw [mapHomologicalComplex_map_endComplex, Functor.map_smul, CategoryTheory.Functor.map_id,
+  rw [Stacks.AlgebraicGeometry.Scheme.mapHomologicalComplex_map_endComplex, Functor.map_smul, CategoryTheory.Functor.map_id,
     Linear.smul_comp, Linear.comp_smul]
   congr 1
   rw [Category.id_comp]
@@ -152,82 +152,82 @@ lemma rightDerived_sectionsFunctor_map_smulEnd (n : ℕ)
 
 /-- The element-level form of `rightDerived_sectionsFunctor_map_smulEnd`, which does not mention
 the scalar action on morphisms. -/
-lemma rightDerived_sectionsFunctor_map_smulEnd_apply (n : ℕ)
+lemma _root_.Stacks.AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd_apply (n : ℕ)
     (M : SheafOfModules.{u} X.ringCatSheaf)
-    (x : ((sectionsFunctor X).rightDerived n).obj M) :
-    (((sectionsFunctor X).rightDerived n).map ((smulEnd X b).asHom.app M)).hom x = b • x := by
-  rw [rightDerived_sectionsFunctor_map_smulEnd]
+    (x : ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived n).obj M) :
+    (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived n).map ((Stacks.AlgebraicGeometry.Scheme.smulEnd X b).asHom.app M)).hom x = b • x := by
+  rw [Stacks.AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd]
   rfl
 
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry
 
-attribute [local instance] Scheme.commRingRingCatSheafObj HasDerivedCategory.standard
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.commRingRingCatSheafObj HasDerivedCategory.standard
 
 variable {A : Type u} [CommRing A] (X : Scheme.{u}) (f : X ⟶ Spec (.of A))
 
 /-- The global sections of a sheaf of modules on `X`, regarded as a module over the base ring of
 a morphism `X ⟶ Spec A`. -/
-def globalSectionsAsBaseModule (F : SheafOfModules.{u} X.ringCatSheaf) : ModuleCat.{u} A :=
+def _root_.Stacks.AlgebraicGeometry.globalSectionsAsBaseModule (F : SheafOfModules.{u} X.ringCatSheaf) : ModuleCat.{u} A :=
   (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).obj
-    ((Scheme.sectionsFunctor X).obj F)
+    ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).obj F)
 
 /-- The map on global sections induced by a morphism of sheaves of modules, as a map of modules
 over the base ring. -/
-def globalSectionsMapAsBaseModule {F G : SheafOfModules.{u} X.ringCatSheaf} (π : F ⟶ G) :
-    globalSectionsAsBaseModule X f F ⟶ globalSectionsAsBaseModule X f G :=
+def _root_.Stacks.AlgebraicGeometry.globalSectionsMapAsBaseModule {F G : SheafOfModules.{u} X.ringCatSheaf} (π : F ⟶ G) :
+    Stacks.AlgebraicGeometry.globalSectionsAsBaseModule X f F ⟶ Stacks.AlgebraicGeometry.globalSectionsAsBaseModule X f G :=
   (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
-    ((Scheme.sectionsFunctor X).map π)
+    ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).map π)
 
 /-- The image of an element of the base ring in the global functions of `X`. -/
-def baseSection (a : A) : Scheme.sectionsRing X :=
+def _root_.Stacks.AlgebraicGeometry.baseSection (a : A) : Stacks.AlgebraicGeometry.Scheme.sectionsRing X :=
   ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom a
 
 /-- Multiplication by an element of the base ring, as an endomorphism of a sheaf of modules on
 `X`. -/
-def baseSmulModules (a : A) (M : SheafOfModules.{u} X.ringCatSheaf) : M ⟶ M :=
-  (Scheme.smulEnd X (baseSection X f a)).asHom.app M
+def _root_.Stacks.AlgebraicGeometry.baseSmulModules (a : A) (M : SheafOfModules.{u} X.ringCatSheaf) : M ⟶ M :=
+  (Stacks.AlgebraicGeometry.Scheme.smulEnd X (Stacks.AlgebraicGeometry.baseSection X f a)).asHom.app M
 
 /-- An element of `H¹(X, 𝒪_X)` is `a`-torsion iff `R¹Γ` of multiplication by `a` kills it. -/
-lemma mem_torsionBy_firstCohomologyAsBaseModule_iff (a : A)
-    (y : firstCohomologyAsBaseModule X f) :
-    y ∈ Submodule.torsionBy A (firstCohomologyAsBaseModule X f) a ↔
-      (((Scheme.sectionsFunctor X).rightDerived 1).map
-        (baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))).hom y = 0 := by
-  rw [Submodule.mem_torsionBy_iff, baseSmulModules,
-    Scheme.rightDerived_sectionsFunctor_map_smulEnd]
+lemma _root_.Stacks.AlgebraicGeometry.mem_torsionBy_firstCohomologyAsBaseModule_iff (a : A)
+    (y : Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X f) :
+    y ∈ Submodule.torsionBy A (Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X f) a ↔
+      (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 1).map
+        (Stacks.AlgebraicGeometry.baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))).hom y = 0 := by
+  rw [Submodule.mem_torsionBy_iff, Stacks.AlgebraicGeometry.baseSmulModules,
+    Stacks.AlgebraicGeometry.Scheme.rightDerived_sectionsFunctor_map_smulEnd]
   exact Iff.rfl
 
 /-- **The connecting map of a short exact sequence `0 ⟶ 𝒪_X ⟶ 𝒪_X ⟶ 𝒞 ⟶ 0` whose first map is
 multiplication by `a` has the image of `Γ(X, 𝒪_X)` as its kernel and the `a`-torsion of
 `H¹(X, 𝒪_X)` as its image.** -/
-theorem exists_connecting_firstCohomology (a : A)
+theorem _root_.Stacks.AlgebraicGeometry.exists_connecting_firstCohomology (a : A)
     (C : SheafOfModules.{u} X.ringCatSheaf) (π : SheafOfModules.unit X.ringCatSheaf ⟶ C)
-    (hz : baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf) ≫ π = 0)
-    (hS : (ShortComplex.mk (baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))
+    (hz : Stacks.AlgebraicGeometry.baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf) ≫ π = 0)
+    (hS : (ShortComplex.mk (Stacks.AlgebraicGeometry.baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))
       π hz).ShortExact) :
-    ∃ δ : globalSectionsAsBaseModule X f C →ₗ[A] firstCohomologyAsBaseModule X f,
-      LinearMap.ker δ = LinearMap.range (globalSectionsMapAsBaseModule X f π).hom ∧
-      LinearMap.range δ = Submodule.torsionBy A (firstCohomologyAsBaseModule X f) a := by
+    ∃ δ : Stacks.AlgebraicGeometry.globalSectionsAsBaseModule X f C →ₗ[A] Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X f,
+      LinearMap.ker δ = LinearMap.range (Stacks.AlgebraicGeometry.globalSectionsMapAsBaseModule X f π).hom ∧
+      LinearMap.range δ = Submodule.torsionBy A (Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X f) a := by
   let D := Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives
-    (Scheme.sectionsFunctor X)
-  let δ' : ((Scheme.sectionsFunctor X).rightDerived 0).obj C ⟶
-      ((Scheme.sectionsFunctor X).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf) :=
+    (Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X)
+  let δ' : ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 0).obj C ⟶
+      ((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 1).obj (SheafOfModules.unit X.ringCatSheaf) :=
     D.δ hS 0
-  let u : Scheme.sectionsFunctor X ⟶ (Scheme.sectionsFunctor X).rightDerived 0 :=
-    (Scheme.sectionsFunctor X).toRightDerivedZero
-  have e1 : LinearMap.range (((Scheme.sectionsFunctor X).rightDerived 0).map π).hom
+  let u : Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X ⟶ (Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 0 :=
+    (Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).toRightDerivedZero
+  have e1 : LinearMap.range (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 0).map π).hom
       = LinearMap.ker δ'.hom := (D.exact_δ₁ hS 0).moduleCat_range_eq_ker
   have e2 : LinearMap.range δ'.hom
-      = LinearMap.ker (((Scheme.sectionsFunctor X).rightDerived 1).map
-        (baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))).hom :=
+      = LinearMap.ker (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 1).map
+        (Stacks.AlgebraicGeometry.baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))).hom :=
     (D.exact_δ₂ hS 0).moduleCat_range_eq_ker
   have hbijC : Function.Bijective (u.app C).hom :=
     ConcreteCategory.bijective_of_isIso (u.app C)
-  have hnat : ∀ z, (((Scheme.sectionsFunctor X).rightDerived 0).map π).hom
+  have hnat : ∀ z, (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).rightDerived 0).map π).hom
       ((u.app (SheafOfModules.unit X.ringCatSheaf)).hom z)
-        = (u.app C).hom (((Scheme.sectionsFunctor X).map π).hom z) :=
+        = (u.app C).hom (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).map π).hom z) :=
     fun _ => by simp
   refine ⟨((ModuleCat.restrictScalars _).map (u.app C ≫ δ')).hom, ?_, ?_⟩
   · ext x
@@ -237,11 +237,11 @@ theorem exists_connecting_firstCohomology (a : A)
       obtain ⟨z, rfl⟩ := (ConcreteCategory.bijective_of_isIso (u.app _)).2 y
       exact ⟨z, hbijC.1 ((hnat z).symm.trans hy)⟩
     · rintro ⟨z, rfl⟩
-      change δ'.hom ((u.app C).hom (((Scheme.sectionsFunctor X).map π).hom z)) = 0
+      change δ'.hom ((u.app C).hom (((Stacks.AlgebraicGeometry.Scheme.sectionsFunctor X).map π).hom z)) = 0
       rw [← hnat z]
       exact e1.le ⟨_, rfl⟩
   · ext y
-    rw [mem_torsionBy_firstCohomologyAsBaseModule_iff X f a y]
+    rw [Stacks.AlgebraicGeometry.mem_torsionBy_firstCohomologyAsBaseModule_iff X f a y]
     constructor
     · rintro ⟨x, rfl⟩
       exact e2.le ⟨(u.app C).hom x, rfl⟩
@@ -253,15 +253,15 @@ theorem exists_connecting_firstCohomology (a : A)
 /-- The `a`-torsion of `H¹(X, 𝒪_X)` and the cokernel of `Γ(X, 𝒪_X) ⟶ Γ(X, 𝒞)` have the same
 length, for a short exact sequence `0 ⟶ 𝒪_X ⟶ 𝒪_X ⟶ 𝒞 ⟶ 0` whose first map is multiplication
 by `a`. -/
-theorem length_torsionBy_firstCohomology_eq (a : A)
+theorem _root_.Stacks.AlgebraicGeometry.length_torsionBy_firstCohomology_eq (a : A)
     (C : SheafOfModules.{u} X.ringCatSheaf) (π : SheafOfModules.unit X.ringCatSheaf ⟶ C)
-    (hz : baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf) ≫ π = 0)
-    (hS : (ShortComplex.mk (baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))
+    (hz : Stacks.AlgebraicGeometry.baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf) ≫ π = 0)
+    (hS : (ShortComplex.mk (Stacks.AlgebraicGeometry.baseSmulModules X f a (SheafOfModules.unit X.ringCatSheaf))
       π hz).ShortExact) :
-    Module.length A (Submodule.torsionBy A (firstCohomologyAsBaseModule X f) a)
-      = Module.length A (globalSectionsAsBaseModule X f C ⧸
-          LinearMap.range (globalSectionsMapAsBaseModule X f π).hom) := by
-  obtain ⟨δ, hker, hrange⟩ := exists_connecting_firstCohomology X f a C π hz hS
+    Module.length A (Submodule.torsionBy A (Stacks.AlgebraicGeometry.firstCohomologyAsBaseModule X f) a)
+      = Module.length A (Stacks.AlgebraicGeometry.globalSectionsAsBaseModule X f C ⧸
+          LinearMap.range (Stacks.AlgebraicGeometry.globalSectionsMapAsBaseModule X f π).hom) := by
+  obtain ⟨δ, hker, hrange⟩ := Stacks.AlgebraicGeometry.exists_connecting_firstCohomology X f a C π hz hS
   rw [← hrange, ← hker]
   exact δ.quotKerEquivRange.length_eq.symm
 

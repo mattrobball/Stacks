@@ -49,13 +49,15 @@ transformations, i.e. an isomorphism of categories `SimplicialObject C ≅
 * [Stacks, Tag 0168](https://stacks.math.columbia.edu/tag/0168)
 -/
 
+namespace Stacks
 section
 
-open CategoryTheory Opposite Simplicial SimplexCategoryGenRel
+open CategoryTheory Opposite Simplicial _root_.SimplexCategoryGenRel
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 /-- **Stacks 016B** (parts (2) and (3), via the presented category `SimplexCategoryGenRel`).
 Restriction along the canonical functor `SimplexCategoryGenRel.toSimplexCategory` from the
@@ -75,10 +77,10 @@ public theorem bijective_comp_toSimplexCategory_op_and_whiskerLeft (C : Type u)
     Function.Bijective (fun X : SimplicialObject C => toSimplexCategory.op ⋙ X) ∧
       ∀ X Y : SimplicialObject C,
         Function.Bijective (fun f : X ⟶ Y => Functor.whiskerLeft toSimplexCategory.op f) := by
-  have hfaithful : toSimplexCategory.Faithful := toSimplexCategory_faithful
-  have hfull : toSimplexCategory.Full := toSimplexCategory_full
+  have hfaithful : toSimplexCategory.Faithful := SimplexCategoryGenRel.toSimplexCategory_faithful
+  have hfull : toSimplexCategory.Full := SimplexCategoryGenRel.toSimplexCategory_full
   have hiso : toSimplexCategory.op.IsIso :=
-    { bijective_obj := toSimplexCategory_op_bijective_obj }
+    { bijective_obj := SimplexCategoryGenRel.toSimplexCategory_op_bijective_obj }
   obtain ⟨G, hunit, hcounit⟩ :
       ∃ G : SimplexCategoryᵒᵖ ⥤ SimplexCategoryGenRelᵒᵖ,
         𝟭 _ = toSimplexCategory.op ⋙ G ∧ G ⋙ toSimplexCategory.op = 𝟭 _ :=
@@ -123,11 +125,12 @@ particular a monomorphism.
 
 section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -174,11 +177,12 @@ a morphism `U ⟶ U'` is the same thing as a family of morphisms `U_n ⟶ U'_n` 
 
 section
 
-open CategoryTheory Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory Opposite Simplicial
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -260,9 +264,10 @@ section
 
 universe v u
 
-open CategoryTheory Simplicial
+open CategoryTheory _root_.CategoryTheory Simplicial
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 section Naturality
 
@@ -361,9 +366,10 @@ section
 
 universe v u
 
-open CategoryTheory Simplicial
+open CategoryTheory _root_.CategoryTheory Simplicial
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -447,11 +453,12 @@ Let `C` be a category and let `X` be a cosimplicial object of `C`. Each coface m
 
 section
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe v u
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -509,11 +516,12 @@ dually `⦋n⦌ ↦ C[n]` is the *simplicial object in cosimplicial sets* `ulift
 
 section
 
-open CategoryTheory Opposite Simplicial
+open CategoryTheory _root_.CategoryTheory Opposite Simplicial
 
 universe u
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 /-- **Stacks 0B13** (with `C[n]` as `uliftCoyoneda.obj (op n)`).
 For every object `n` of `Δ` the cosimplicial set `C[n] = uliftCoyoneda.obj (op n)` is
@@ -539,3 +547,4 @@ public theorem uliftCoyoneda_spec :
 end CategoryTheory.CosimplicialObject
 
 end
+end Stacks

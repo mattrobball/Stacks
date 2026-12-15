@@ -49,25 +49,27 @@ morphism `ξ : V ⟶ X` from a locally Noetherian scheme, the third component of
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_ContractionSolutionModification
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_ContractionSolutionModification
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_ContractionSolutionModification.has_limit _
@@ -75,17 +77,17 @@ local instance (priority := high) hasPullback_presheaf_ContractionSolutionModifi
 /-- Pullbacks of fppf sheaves in `Type (u + 1)` on `BigFppfOver B S hS`: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionSolutionModification
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks (Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))) := by
   infer_instance
 
 local instance (priority := high) hasLimit_cospan_sheaf_ContractionSolutionModification
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (α : contractionFunctor c ≅ morOnLocallyNoetherian B S hS X)
 
@@ -105,7 +107,7 @@ theorem isLocallyNoetherian_of_isLocallyOfFiniteType_base
 the isomorphism `a : X_{/T} ≅ W`. -/
 noncomputable def contractionModification (hX : IsAlgebraicSpace B S hS X)
     (hft : Space.IsLocallyOfFiniteType B S hS (terminal.from X)) :
-    pullback c.g (completionSheafIsoWExt c α hX hft).hom ⟶
+    Limits.pullback c.g (completionSheafIsoWExt c α hX hft).hom ⟶
       Space.completionSheaf B S hS X (contractedLocus c α) :=
   pullback.snd c.g (completionSheafIsoWExt c α hX hft).hom
 
@@ -166,7 +168,7 @@ theorem tripleOfMor_xhat (hX : IsAlgebraicSpace B S hS X)
       Space.completionSheafRestrict B S hS ξ (tripleOfMor c α V ξ).Z (contractedLocus c α)
         (preimage_contractedLocus c α V ξ).symm.subset ≫
         (completionSheafIsoWExt c α hX hft).hom := by
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.obj) := V.property
   refine FormalSpace.completionSheaf_yoneda_hom_ext_of_isLocallyNoetherian B S hS
     (tripleOfMor c α V ξ).isClosed_Z (fun N hN x hx => ?_)
   let t := tripleOfMor c α V ξ
@@ -232,3 +234,4 @@ theorem tripleOfMor_xhat (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

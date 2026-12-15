@@ -206,9 +206,9 @@ an instance so that the base-change instances of `AlgebraicGeometry.IsProper` fi
 library's model. The statement is `AlgebraicGeometry.ProjectiveSpace.isProper_terminal_from`,
 which is phrased at `AlgebraicGeometry.ProjectiveSpace.ProjectiveSpaceZ`; the two models of the
 integral projective space are the same term. -/
-instance isProper_terminal_from_projectiveSpaceAtUniverse (n : ℕ) :
-    IsProper (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
-  AlgebraicGeometry.ProjectiveSpace.isProper_terminal_from.{u} n
+instance _root_.Stacks.AlgebraicGeometry.isProper_terminal_from_projectiveSpaceAtUniverse (n : ℕ) :
+    IsProper (terminal.from (Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
+  Stacks.AlgebraicGeometry.ProjectiveSpace.isProper_terminal_from.{u} n
 
 end AlgebraicGeometry
 
@@ -232,7 +232,7 @@ def projModelRightDerivedCechIso (n : ℕ)
         (op (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens))).rightDerived p).obj F ≅
       (cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens)
         (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm F).homology p :=
-  rightDerivedEvaluationCechHomologyIso (AlgebraicGeometry.Proj (polyGrading R n)) ⊤
+  AlgebraicGeometry.rightDerivedEvaluationCechHomologyIso (AlgebraicGeometry.Proj (polyGrading R n)) ⊤
     (basicOpenXAtUniverse R n) (iSup_basicOpenXAtUniverse_eq_top R n).symm
     (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse R n r s) F p
 
@@ -248,12 +248,12 @@ theorem finiteDimensional_cohomologyOverField_projModel_of_finiteDimensional_cec
     (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules) [F.IsQuasicoherent] (p : ℕ)
     (hfd : FiniteDimensional k
       ((ModuleCat.restrictScalars
-        (cohomologyOverFieldSectionRingHom k (projModelToSpec k n))).obj
+        (AlgebraicGeometry.cohomologyOverFieldSectionRingHom k (projModelToSpec k n))).obj
         ((cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.Proj (polyGrading k n)).Opens)
           (basicOpenXAtUniverse k n) (iSup_basicOpenXAtUniverse_eq_top k n).symm
           F).homology p))) :
-    FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) F p) :=
-  finiteDimensional_cohomologyOverField_of_finiteDimensional_cechHomology k
+    FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) F p) :=
+  AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_finiteDimensional_cechHomology k
     (projModelToSpec k n) (basicOpenXAtUniverse k n)
     (iSup_basicOpenXAtUniverse_eq_top k n).symm
     (fun r s => isAffineOpen_iInf_basicOpenXAtUniverse k n r s) F p hfd
@@ -265,9 +265,9 @@ degrees, it is finite-dimensional in all of them: above degree `n` it vanishes, 
 theorem forall_finiteDimensional_cohomologyOverField_projModel_of_le
     (k : Type u) [Field k] (n : ℕ)
     (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules) [F.IsQuasicoherent]
-    (hle : ∀ q ≤ n, FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) F q)) :
-    ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) F q) :=
-  forall_finiteDimensional_cohomologyOverField_of_le_of_isZero_Hgroup_of_lt k
+    (hle : ∀ q ≤ n, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) F q)) :
+    ∀ q : ℕ, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) F q) :=
+  AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_le_of_isZero_Hgroup_of_lt k
     (projModelToSpec k n) F n hle fun q hq => isZero_Hgroup_proj_of_lt k n F q hq
 
 /-- **The explicit Čech complex in degrees `≤ n` decides every degree.** The hypothesis mentions
@@ -279,11 +279,11 @@ theorem forall_finiteDimensional_cohomologyOverField_projModel_of_cechHomology
     (F : (AlgebraicGeometry.Proj (polyGrading k n)).Modules) [F.IsQuasicoherent]
     (hfd : ∀ q ≤ n, FiniteDimensional k
       ((ModuleCat.restrictScalars
-        (cohomologyOverFieldSectionRingHom k (projModelToSpec k n))).obj
+        (AlgebraicGeometry.cohomologyOverFieldSectionRingHom k (projModelToSpec k n))).obj
         ((cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.Proj (polyGrading k n)).Opens)
           (basicOpenXAtUniverse k n) (iSup_basicOpenXAtUniverse_eq_top k n).symm
           F).homology q))) :
-    ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) F q) :=
+    ∀ q : ℕ, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) F q) :=
   forall_finiteDimensional_cohomologyOverField_projModel_of_le k n F fun q hq =>
     finiteDimensional_cohomologyOverField_projModel_of_finiteDimensional_cechHomology
       k n F q (hfd q hq)
@@ -302,14 +302,14 @@ theorem forall_finiteDimensional_cohomologyOverField_twistingSheaf_of_cechHomolo
     (k : Type u) [Field k] (n : ℕ) (d : ℤ)
     (hfd : ∀ q ≤ n, FiniteDimensional k
       ((ModuleCat.restrictScalars
-        (cohomologyOverFieldSectionRingHom k (projModelToSpec k n))).obj
+        (AlgebraicGeometry.cohomologyOverFieldSectionRingHom k (projModelToSpec k n))).obj
         ((cechComplex.{u, u, u, u} (⊤ : (AlgebraicGeometry.Proj (polyGrading k n)).Opens)
           (basicOpenXAtUniverse k n) (iSup_basicOpenXAtUniverse_eq_top k n).symm
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)).homology q))) :
-    ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k (projModelToSpec k n)
-      (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d) q) :=
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)).homology q))) :
+    ∀ q : ℕ, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n)
+      (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d) q) :=
   @forall_finiteDimensional_cohomologyOverField_projModel_of_cechHomology k _ n
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k n) d)
     (isQuasicoherent_twistingSheaf k n d) hfd
 
 /-! ### The dévissage of [Stacks, Tag 02O6] on the `Proj` model -/
@@ -330,26 +330,26 @@ now available. -/
 theorem forall_finiteDimensional_cohomologyOverField_projModel_of_epi_biprodPow
     (k : Type u) [Field k] (n : ℕ)
     (T : ℕ → (AlgebraicGeometry.Proj (polyGrading k n)).Modules)
-    (hTcoh : ∀ d : ℕ, _root_.SheafOfModules.IsCoherent (T d))
+    (hTcoh : ∀ d : ℕ, Root.SheafOfModules.IsCoherent (T d))
     (hTle : ∀ (d : ℕ), ∀ q ≤ n,
-      FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) (T d) q))
+      FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) (T d) q))
     (hgen : ∀ G : (AlgebraicGeometry.Proj (polyGrading k n)).Modules,
-      _root_.SheafOfModules.IsCoherent G →
-      ∃ d r : ℕ, ∃ φ : (T d).biprodPow r ⟶ G, Epi φ) :
+      Root.SheafOfModules.IsCoherent G →
+      ∃ d r : ℕ, ∃ φ : (AlgebraicGeometry.Scheme.Modules.biprodPow (T d) r) ⟶ G, Epi φ) :
     ∀ G : (AlgebraicGeometry.Proj (polyGrading k n)).Modules,
-      _root_.SheafOfModules.IsCoherent G →
-      ∀ q : ℕ, FiniteDimensional k (cohomologyOverField k (projModelToSpec k n) G q) := by
+      Root.SheafOfModules.IsCoherent G →
+      ∀ q : ℕ, FiniteDimensional k (AlgebraicGeometry.cohomologyOverField k (projModelToSpec k n) G q) := by
   have hTq : ∀ d : ℕ, (T d).IsQuasicoherent :=
-    fun d => @_root_.isQuasicoherent_of_isCoherent _ _ _ (T d) (hTcoh d)
-  refine forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le_of_isZero_Hgroup
+    fun d => @isQuasicoherent_of_isCoherent _ _ _ (T d) (hTcoh d)
+  refine AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_of_epi_biprodPow_of_le_of_isZero_Hgroup
     k (projModelToSpec k n) T (n + 1) (fun G hG q hq => ?_) hTcoh (fun d q _ => ?_)
     (fun d q hq => ?_) hgen
-  · have hGq := @_root_.isQuasicoherent_of_isCoherent _ _ _ G hG
-    exact finiteDimensional_cohomologyOverField_of_isZero_Hgroup k (projModelToSpec k n) G q
+  · have hGq := @isQuasicoherent_of_isCoherent _ _ _ G hG
+    exact AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isZero_Hgroup k (projModelToSpec k n) G q
       (@isZero_Hgroup_proj_of_lt k _ n G hGq q (by omega))
   · rcases le_or_gt q n with h | h
     · exact hTle d q h
-    · exact finiteDimensional_cohomologyOverField_of_isZero_Hgroup k (projModelToSpec k n)
+    · exact AlgebraicGeometry.finiteDimensional_cohomologyOverField_of_isZero_Hgroup k (projModelToSpec k n)
         (T d) q (@isZero_Hgroup_proj_of_lt k _ n (T d) (hTq d) q h)
   · exact @isZero_Hgroup_proj_of_lt k _ n (T d) (hTq d) q (by omega)
 

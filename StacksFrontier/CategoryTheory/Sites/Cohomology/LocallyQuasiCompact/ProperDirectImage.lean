@@ -95,7 +95,7 @@ def slicePushforwardIso :
       (Over.pullback f).sheafPushforwardContinuous (Type (max u v))
         (S.zariskiTopology.over Y) (S.zariskiTopology.over X) :=
   letI := hasPointwiseRightKanExtension_overMap.{u, w, v} S f
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (max u v))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (max u v)))
 
 /-- The composite of the two isomorphisms through which the base-change map factors: the
 invertible unit of the `X`-side comparison adjunction, followed by the commutative square on

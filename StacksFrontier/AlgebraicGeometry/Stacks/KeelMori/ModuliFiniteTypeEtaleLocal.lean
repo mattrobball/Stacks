@@ -39,17 +39,19 @@ locally of finite type.
 * [Stacks Project, Tag 0DUX](https://stacks.math.columbia.edu/tag/0DUX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Local finite type descends along a jointly surjective family of étale morphisms.** -/
 theorem isLocallyOfFiniteType_of_isEtale_cover {ι : Type v} {X Y : AlgebraicSpaces B S hS}
@@ -71,7 +73,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An étale 1-morphism of algebraic stacks representable by algebraic spaces is locally of
 finite type.** -/
@@ -143,7 +145,7 @@ representable by algebraic spaces, jointly surjective on points, with categorica
 `f ≫ q ≅ p` is locally of finite type. -/
 theorem isLocallyOfFiniteType_of_wellNighAffine_etale_moduli_cover {ι : Type v}
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {Y : AlgebraicSpaces B S hS}
-    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (hp : AlgebraicStacks.IsLocallyOfFiniteType B S hS p) {M : AlgebraicSpaces B S hS}
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
@@ -180,7 +182,7 @@ categorical moduli space `f'_i : 𝒳_i ⟶ M'_i`, a uniform categorical moduli 
 `f₀ : 𝒳 ⟶ M₀` and an étale morphism `M'_i ⟶ M₀` with `f'_i ≫ (M'_i ⟶ M₀) = g_i ≫ f₀`. -/
 theorem isLocallyOfFiniteType_of_wellNighAffine_etale_moduli_squares {ι : Type v}
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {Y : AlgebraicSpaces B S hS}
-    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hY : Space.HasEtaleLocalProperty B S hS Y.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (p : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
     (hp : AlgebraicStacks.IsLocallyOfFiniteType B S hS p) {M : AlgebraicSpaces B S hS}
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS M.obj M.property)
@@ -223,3 +225,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -127,22 +127,22 @@ derived comparison `RU₁ ⋙ RU₂ ≅ RU`, is the comparison for `U₂`, then 
 `U₁`, then `c`. -/
 theorem exactRightDerivedPlusHomologyIso_comp_hom_app (n : ℤ) (K : DerivedCategory.Plus C₀) :
     (DerivedCategory.Plus.homologyFunctor C₂ n).map
-          ((Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app K) ≫
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app K) ≫
         (exactRightDerivedPlusHomologyIso U n).hom.app K =
       (exactRightDerivedPlusHomologyIso U₂ n).hom.app (U₁.rightDerivedFunctorPlus.obj K) ≫
         U₂.map ((exactRightDerivedPlusHomologyIso U₁ n).hom.app K) ≫
           c.hom.app ((DerivedCategory.Plus.homologyFunctor C₀ n).obj K) := by
   have hA : (exactMapDerivedCategoryPlusIso U₂).inv.app
-        (U₁.mapDerivedCategoryPlus.obj K) ≫
-      (exactMapDerivedCategoryPlusIso U₂).hom.app (U₁.mapDerivedCategoryPlus.obj K) = 𝟙 _ :=
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus U₁).obj K) ≫
+      (exactMapDerivedCategoryPlusIso U₂).hom.app ((CategoryTheory.Functor.mapDerivedCategoryPlus U₁).obj K) = 𝟙 _ :=
     (exactMapDerivedCategoryPlusIso U₂).inv_hom_id_app _
   have hB : U₂.rightDerivedFunctorPlus.map ((exactMapDerivedCategoryPlusIso U₁).inv.app K) ≫
       U₂.rightDerivedFunctorPlus.map ((exactMapDerivedCategoryPlusIso U₁).hom.app K) = 𝟙 _ := by
     rw [← Functor.map_comp, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id]
-  have hcomb : (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app K ≫
+  have hcomb : (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).hom.app K ≫
         (exactMapDerivedCategoryPlusIso U).inv.app K =
       (exactMapDerivedCategoryPlusIso U₂).inv.app (U₁.rightDerivedFunctorPlus.obj K) ≫
-        U₂.mapDerivedCategoryPlus.map ((exactMapDerivedCategoryPlusIso U₁).inv.app K) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus U₂).map ((exactMapDerivedCategoryPlusIso U₁).inv.app K) ≫
           (mapDerivedCategoryPlusCompNatTrans U₁ U₂ U c).app K := by
     rw [solve_inv hA hB ((exactMapDerivedCategoryPlusIso U).hom_inv_id_app K)
         (exactMapDerivedCategoryPlusIso_compNatTrans U₁ U₂ U c K), ← Category.assoc,
@@ -172,9 +172,9 @@ theorem exactRightDerivedPlusHomologyIso_comp_hom_app (n : ℤ) (K : DerivedCate
       (DerivedCategory.Plus.homologyFunctor C₂ n).map_comp]
     exact split_comp hnt
   have h₅ : (DerivedCategory.Plus.homologyFunctor C₂ n).map
-          (U₂.mapDerivedCategoryPlus.map ((exactMapDerivedCategoryPlusIso U₁).inv.app K)) ≫
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus U₂).map ((exactMapDerivedCategoryPlusIso U₁).inv.app K)) ≫
         (derivedHomologyIso U₂ n).hom.app
-          (DerivedCategory.Plus.ι.obj (U₁.mapDerivedCategoryPlus.obj K)) =
+          (DerivedCategory.Plus.ι.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus U₁).obj K)) =
       (derivedHomologyIso U₂ n).hom.app
           (DerivedCategory.Plus.ι.obj (U₁.rightDerivedFunctorPlus.obj K)) ≫
         U₂.map ((DerivedCategory.Plus.homologyFunctor C₁ n).map
@@ -198,14 +198,14 @@ comparisons for `U₁` and for `U₂`, read through `c`. Every comparison is inv
 form a descent along a derived-functor unit consumes. -/
 theorem exactRightDerivedPlusHomologyIso_comp (n : ℤ) :
     (exactRightDerivedPlusHomologyIso U n).inv ≫
-        Functor.whiskerRight (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).inv
+        Functor.whiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c).inv
           (DerivedCategory.Plus.homologyFunctor C₂ n) =
       Functor.whiskerLeft (DerivedCategory.Plus.homologyFunctor C₀ n) c.inv ≫
         Functor.whiskerRight (exactRightDerivedPlusHomologyIso U₁ n).inv U₂ ≫
           Functor.whiskerLeft U₁.rightDerivedFunctorPlus
             (exactRightDerivedPlusHomologyIso U₂ n).inv := by
   have hPQ : Functor.isoWhiskerRight
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c)
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact U₁ U₂ U c)
           (DerivedCategory.Plus.homologyFunctor C₂ n) ≪≫
         exactRightDerivedPlusHomologyIso U n =
       Functor.isoWhiskerLeft U₁.rightDerivedFunctorPlus

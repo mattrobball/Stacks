@@ -58,23 +58,25 @@ on each piece `j : U ⟶ X`, the hypotheses under which `j⁻¹F` is a completed
 * [Stacks Project, Tag 09C3](https://stacks.math.columbia.edu/tag/09C3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite MonoidalCategory
 
 universe u w w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Sheaves on the small pro-étale site of an empty scheme vanish**: every object of the site
 has empty underlying scheme, so it is covered by the empty sieve and every sheaf has zero
 sections over it. -/
-theorem Scheme.ProEt.isZero_sheaf_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y] {R : Type*} [Ring R]
-    (F : Sheaf (Scheme.ProEt.topology Y) (ModuleCat.{w'} R)) : IsZero F := by
+theorem Scheme.ProEt.isZero_sheaf_of_isEmpty {Y : AlgebraicGeometry.Scheme.{u}} [IsEmpty Y] {R : Type*} [Ring R]
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{w'} R)) : IsZero F := by
   have h (Z : Y.ProEt) : IsZero (F.obj.obj (op Z)) := by
     have : IsEmpty Z.left := ⟨fun z => (IsEmpty.false : Y → False) (Z.hom z)⟩
     exact (F.isTerminalOfBotCover Z (Scheme.ProEt.bot_mem_topology_of_isEmpty Z this)).isZero
@@ -87,12 +89,12 @@ namespace ProEtale
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   Stacks.ModuleSheaf.derivedMonoidal Stacks.ModuleSheaf.derivedSymmetric
 
-variable {X : Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ]
 
 /-- Sheafification of presheaves of modules on the slices of the small pro-étale site. -/
 local instance hasSheafify_proEt_over_moduleCat_of_clopenPieces (R : Type (max (u + 1) w))
-    [CommRing R] {Y : Scheme.{u}} (V : Y.ProEt) :
-    HasSheafify ((Scheme.ProEt.topology Y).over V) (ModuleCat.{max (u + 1) w} R) :=
+    [CommRing R] {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.ProEt) :
+    HasSheafify ((AlgebraicGeometry.Scheme.ProEt.topology Y).over V) (ModuleCat.{max (u + 1) w} R) :=
   hasSheafify_moduleCat.{u + 1, u, max (u + 1) w, max (u + 1) w} _ _
 
 section Bridge
@@ -111,31 +113,31 @@ restriction of `G` along composition with `j`, which is `j⁻¹G`
 (`AlgebraicGeometry.ProEtale.proetaleModuleInverseImageIsoRestriction`). Transport along an
 equivalence of sites carries constant sheaves to constant sheaves, both being left adjoint to
 sections over a final object (`Stacks.ConstantSheaf.constantSheafIsoOfPushforward`). -/
-def constantSheafIsoProetaleModuleInverseImageOfOverPullback {U : Scheme.{u}} (j : U ⟶ X)
-    [WeaklyEtale j] (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+def constantSheafIsoProetaleModuleInverseImageOfOverPullback {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.WeaklyEtale j] (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (M : ModuleCat.{max (u + 1) w} Λ)
-    (c : (constantSheaf ((Scheme.ProEt.topology X).over (Scheme.ProEt.mk j))
+    (c : (constantSheaf ((AlgebraicGeometry.Scheme.ProEt.topology X).over (AlgebraicGeometry.Scheme.ProEt.mk j))
         (ModuleCat.{max (u + 1) w} Λ)).obj M ≅
-      ((Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} Λ)
-        (Scheme.ProEt.mk j)).obj G) :
-    (constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M ≅
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).overPullback (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.Scheme.ProEt.mk j)).obj G) :
+    (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M ≅
       (proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ).obj G := by
-  let W := Scheme.ProEt.mk j
+  let W := AlgebraicGeometry.Scheme.ProEt.mk j
   let e := localizationEquivalence W
-  let JW := Scheme.ProEt.topology W.left
-  let JO := (Scheme.ProEt.topology X).over W
+  let JW := AlgebraicGeometry.Scheme.ProEt.topology W.left
+  let JO := (AlgebraicGeometry.Scheme.ProEt.topology X).over W
   have : e.functor.IsDenseSubsite JW JO := by
-    change e.functor.IsDenseSubsite (Scheme.ProEt.topology W.left) _
+    change e.functor.IsDenseSubsite (AlgebraicGeometry.Scheme.ProEt.topology W.left) _
     rw [localizationEquivalence_inducedTopology]
     infer_instance
   have : e.symm.inverse.IsDenseSubsite JW JO := this
   have : e.inverse.IsDenseSubsite JO JW := by
-    change e.symm.functor.IsDenseSubsite _ (Scheme.ProEt.topology W.left)
+    change e.symm.functor.IsDenseSubsite _ (AlgebraicGeometry.Scheme.ProEt.topology W.left)
     rw [localizationEquivalence_inducedTopology]
     exact (inferInstance : e.symm.functor.IsDenseSubsite JO (e.symm.inverse.inducedTopology JO))
-  let _ : MorphismProperty.ContainsIdentities @WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
+  let _ : MorphismProperty.ContainsIdentities @AlgebraicGeometry.WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
   let E := e.symm.sheafCongr JO JW (ModuleCat.{max (u + 1) w} Λ)
-  have hT : IsTerminal (Scheme.ProEt.mk (𝟙 W.left)) := MorphismProperty.Over.mkIdTerminal _ _
+  have hT : IsTerminal (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 W.left)) := MorphismProperty.Over.mkIdTerminal _ _
   let i := Stacks.ConstantSheaf.constantSheafIsoOfPushforward JO JW (ModuleCat.{max (u + 1) w} Λ)
     e.inverse E.toAdjunction (Iso.refl _)
     Over.mkIdTerminal hT ((Over.mkIdTerminal.isTerminalObj e.inverse).uniqueUpToIso hT)
@@ -146,12 +148,12 @@ def constantSheafIsoProetaleModuleInverseImageOfOverPullback {U : Scheme.{u}} (j
 restriction of `G` to the slice site over the object `j : U ⟶ X` of `X_proét` is the constant
 sheaf on a finitely generated module, then so is `j⁻¹G` on `U_proét`, with the same value. -/
 theorem exists_constantSheaf_iso_proetaleModuleInverseImage_of_isConstantFGOver
-    {U : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j]
-    {G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)}
-    (hG : Stacks.ConstantSheaf.IsConstantFGOver (Scheme.ProEt.topology X) Λ
-      (Scheme.ProEt.mk j) G) :
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j]
+    {G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)}
+    (hG : Stacks.ConstantSheaf.IsConstantFGOver (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
+      (AlgebraicGeometry.Scheme.ProEt.mk j) G) :
     ∃ M : ModuleCat.{max (u + 1) w} Λ, Module.Finite Λ M ∧
-      Nonempty ((constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M ≅
+      Nonempty ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M ≅
         (proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ).obj G) := by
   obtain ⟨M, hM, ⟨c⟩⟩ := hG
   exact ⟨M, (ModuleCat.isFG_iff _).mp hM,
@@ -174,17 +176,17 @@ A trivializing covering of the final object of `X_proét` is refined by a clopen
 of `X` (Stacks 098H,
 `AlgebraicGeometry.Scheme.ProEt.exists_clopenDecomposition_of_isWContractible`),
 and the images of its members are the opens. -/
-theorem exists_opens_isConstantFGOver_of_isFiniteTypeLocallyConstantModuleSheaf [IsAffine X]
+theorem exists_opens_isConstantFGOver_of_isFiniteTypeLocallyConstantModuleSheaf [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X)
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
-      max (u + 1) w, max (u + 1) w} (Scheme.ProEt.topology X) Λ G) :
-    ∃ (n : ℕ) (U : Fin n → X.Opens), Pairwise (fun i j => Disjoint (U i) (U j)) ∧
+      max (u + 1) w, max (u + 1) w} (AlgebraicGeometry.Scheme.ProEt.topology X) Λ G) :
+    ∃ (n : ℕ) (U : Fin n → X.Opens), _root_.Pairwise (fun i j => Disjoint (U i) (U j)) ∧
       ⨆ i, U i = ⊤ ∧ (∀ i, IsClopen (U i : Set X)) ∧
-      ∀ i, Stacks.ConstantSheaf.IsConstantFGOver (Scheme.ProEt.topology X) Λ
-        (Scheme.ProEt.mk (U i).ι) G := by
-  let W := Scheme.ProEt.mk (𝟙 X)
-  have : IsAffine W.left := inferInstanceAs (IsAffine X)
+      ∀ i, Stacks.ConstantSheaf.IsConstantFGOver (AlgebraicGeometry.Scheme.ProEt.topology X) Λ
+        (AlgebraicGeometry.Scheme.ProEt.mk (U i).ι) G := by
+  let W := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)
+  have : AlgebraicGeometry.IsAffine W.left := inferInstanceAs (AlgebraicGeometry.IsAffine X)
   obtain ⟨ι, V, f, hf, hV⟩ := hG W
   obtain ⟨n, Us, g, hdec, hg, hR⟩ := Scheme.ProEt.exists_clopenDecomposition_of_isWContractible W
     (isWContractible_of_isWeaklyContractible X hX) _ hf
@@ -201,12 +203,12 @@ theorem exists_opens_isConstantFGOver_of_isFiniteTypeLocallyConstantModuleSheaf 
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨i, hi⟩
   · have hi := hdec.openImmersion i
     obtain ⟨k, h, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp (hR i)
-    let q : Scheme.ProEt.mk (g i).opensRange.ι ⟶ Scheme.ProEt.clopenDecompositionObj W g hg i :=
-      MorphismProperty.Over.homMk (IsOpenImmersion.lift (H := hi) (g i) (g i).opensRange.ι
+    let q : AlgebraicGeometry.Scheme.ProEt.mk (g i).opensRange.ι ⟶ Scheme.ProEt.clopenDecompositionObj W g hg i :=
+      MorphismProperty.Over.homMk (AlgebraicGeometry.IsOpenImmersion.lift (H := hi) (g i) (g i).opensRange.ι
         (by rintro _ ⟨y, rfl⟩; exact y.property)) (by
-          change IsOpenImmersion.lift (H := hi) _ _ _ ≫ g i ≫ 𝟙 X = _
-          exact (congrArg (IsOpenImmersion.lift (H := hi) _ _ _ ≫ ·) (Category.comp_id (g i))).trans
-            (IsOpenImmersion.lift_fac _ _ _))
+          change AlgebraicGeometry.IsOpenImmersion.lift (H := hi) _ _ _ ≫ g i ≫ 𝟙 X = _
+          exact (congrArg (AlgebraicGeometry.IsOpenImmersion.lift (H := hi) _ _ _ ≫ ·) (Category.comp_id (g i))).trans
+            (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _))
     exact (Stacks.ConstantSheaf.IsConstantFGOver.restrict h (hV k)).restrict q
 
 end Decomposition
@@ -222,13 +224,13 @@ along `I·\underline{Λ}`: derived completeness is invariant under shifts, and r
 immersion preserves it
 (`AlgebraicGeometry.ProEtale.isDerivedComplete_mapDerivedCategory_proetaleModuleInverseImage`). -/
 theorem isDerivedComplete_singleFunctor_zero_proetaleModuleInverseImage
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)} {a : ℤ}
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)} {a : ℤ}
     (hF : RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ)
       (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} X Λ I)
       ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).functor.obj
         ((DerivedCategory.singleFunctor _ a).obj F)))
-    {U : Scheme.{u}} (j : U ⟶ X) [IsImmersion j] :
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsImmersion j] :
     RingedSite.IsDerivedComplete.{u + 1, u, max (u + 1) w, w}
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} U Λ)
       (constantCoefficientIdealSheaf.{u, max (u + 1) w, w} U Λ I)
@@ -258,15 +260,15 @@ theorem isDerivedComplete_singleFunctor_zero_proetaleModuleInverseImage
 
 omit [IsNoetherianRing Λ] in
 /-- A constant sheaf on a module killed by `I` is killed by `I`. -/
-theorem smul_id_constantSheaf_eq_zero {Y : Scheme.{u}} {N : ModuleCat.{max (u + 1) w} Λ}
+theorem smul_id_constantSheaf_eq_zero {Y : AlgebraicGeometry.Scheme.{u}} {N : ModuleCat.{max (u + 1) w} Λ}
     (hN : ∀ x ∈ I, ∀ n : N, x • n = 0) {x : Λ} (hx : x ∈ I) :
-    x • 𝟙 ((constantSheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ)).obj N) =
+    x • 𝟙 ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ)).obj N) =
       0 := by
   have h : x • 𝟙 N = 0 := by
     ext n
     exact hN x hx n
-  rw [← (constantSheaf (Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ)).map_id]
-  refine (Stacks.ModuleSheaf.constantSheaf_map_smul (J := Scheme.ProEt.topology Y) x
+  rw [← (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology Y) (ModuleCat.{max (u + 1) w} Λ)).map_id]
+  refine (Stacks.ModuleSheaf.constantSheaf_map_smul (J := AlgebraicGeometry.Scheme.ProEt.topology Y) x
     (𝟙 N)).symm.trans ?_
   rw [h, CategoryTheory.Functor.map_zero]
 
@@ -277,27 +279,27 @@ omit [IsNoetherianRing Λ] in
 `H^{a-1}(j⁻¹F[-a] ⊗_Λ^L \underline{N}) ≅ j⁻¹H^{a-1}(F[-a] ⊗_Λ^L \underline{N})`
 (`nonempty_homology_tensor_constantSheaf_proetaleModuleInverseImage_iso`). -/
 theorem HasBoundedLocallyConstantReduction.isZero_homology_tensor_proetaleModuleInverseImage
-    {F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)} {a : ℤ}
+    {F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)} {a : ℤ}
     (hF : HasBoundedLocallyConstantReduction X Λ I ((DerivedCategory.singleFunctor _ a).obj F) a a)
-    {U : Scheme.{u}} (j : U ⟶ X) (N : ModuleCat.{max (u + 1) w} Λ)
+    {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) (N : ModuleCat.{max (u + 1) w} Λ)
     (hN : ∀ x ∈ I, ∀ n : N, x • n = 0) :
     IsZero ((DerivedCategory.homologyFunctor _ (-1)).obj
       ((DerivedCategory.singleFunctor _ 0).obj
           ((proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ).obj F) ⊗
         (DerivedCategory.singleFunctor _ 0).obj
-          ((constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj N))) := by
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj N))) := by
   let jΛ := proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ
-  have h₀ := hF.2.2.1 ((constantSheaf (Scheme.ProEt.topology X) _).obj N)
+  have h₀ := hF.2.2.1 ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj N)
     (fun x hx => smul_id_constantSheaf_eq_zero I hN hx) (a - 1) (by simp)
   obtain ⟨c⟩ := nonempty_homology_tensor_constantSheaf_proetaleModuleInverseImage_iso j
     ((DerivedCategory.singleFunctor _ a).obj F) N (a - 1)
   obtain ⟨s⟩ := Stacks.ModuleSheaf.nonempty_homology_singleFunctor_tensor_iso (jΛ.obj F)
     ((DerivedCategory.singleFunctor _ 0).obj
-      ((constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj N)) a (a - 1)
+      ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj N)) a (a - 1)
   have h₁ : IsZero ((DerivedCategory.homologyFunctor _ (a - 1 - a)).obj
       ((DerivedCategory.singleFunctor _ 0).obj (jΛ.obj F) ⊗
         (DerivedCategory.singleFunctor _ 0).obj
-          ((constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj N))) :=
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj N))) :=
     (jΛ.map_isZero h₀).of_iso (s.symm ≪≫ (DerivedCategory.homologyFunctor _ (a - 1)).mapIso
       (whiskerRightIso ((jΛ.mapDerivedCategorySingleFunctor a).app F).symm _) ≪≫ c.symm)
   rwa [show a - 1 - a = -1 by omega] at h₁
@@ -310,7 +312,7 @@ sheaf of a derived tensor product
 (`Stacks.ModuleSheaf.nonempty_homology_tensor_single_iso_of_isLE`),
 and inverse image commutes with the cohomology of derived tensor products with constant sheaves. -/
 theorem nonempty_proetaleModuleInverseImage_tensor_iso
-    (F : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) {U : Scheme.{u}}
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) {U : AlgebraicGeometry.Scheme.{u}}
     (j : U ⟶ X) (a : ℤ) :
     Nonempty ((proetaleModuleInverseImage.{u, max (u + 1) w, w} j Λ).obj F ⊗
         quotientConstantSheaf U Λ I ≅
@@ -331,7 +333,7 @@ theorem nonempty_proetaleModuleInverseImage_tensor_iso
 
 omit [IsNoetherianRing Λ] in
 /-- The constant sheaf `\underline{Λ/I}` is killed by `I`. -/
-theorem smul_id_quotientConstantSheaf_eq_zero (Y : Scheme.{u}) {x : Λ} (hx : x ∈ I) :
+theorem smul_id_quotientConstantSheaf_eq_zero (Y : AlgebraicGeometry.Scheme.{u}) {x : Λ} (hx : x ∈ I) :
     x • 𝟙 (quotientConstantSheaf Y Λ I) = 0 :=
   smul_id_constantSheaf_eq_zero I (fun y hy q => by
     change Ideal.Quotient.mk I y • (show Λ ⧸ I from q) = 0
@@ -342,27 +344,27 @@ omit [IsNoetherianRing Λ] in
 `F ⊗_Λ \underline{Λ/I}` is the constant sheaf `\underline{M}`, then `I` kills `M`: the constant
 sheaf functor is faithful over a nonempty site
 (`Stacks.ConstantSheaf.eq_of_constantSheaf_map_app_eq`). -/
-theorem smul_eq_zero_of_tensor_quotientConstantSheaf_iso {U : Scheme.{u}} [Nonempty U]
-    (F : Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ))
+theorem smul_eq_zero_of_tensor_quotientConstantSheaf_iso {U : AlgebraicGeometry.Scheme.{u}} [Nonempty U]
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ))
     (M : ModuleCat.{max (u + 1) w} Λ)
     (e : F ⊗ quotientConstantSheaf U Λ I ≅
-      (constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M) :
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M) :
     ∀ x ∈ I, ∀ m : M, x • m = 0 := by
   intro x hx m
   obtain ⟨y⟩ := ‹Nonempty U›
   have hT : x • 𝟙 (F ⊗ quotientConstantSheaf U Λ I) = 0 := by
-    refine (Stacks.ModuleSheaf.whiskerLeft_smul_id (J := Scheme.ProEt.topology U) x F
+    refine (Stacks.ModuleSheaf.whiskerLeft_smul_id (J := AlgebraicGeometry.Scheme.ProEt.topology U) x F
       (quotientConstantSheaf U Λ I)).symm.trans ?_
     rw [smul_id_quotientConstantSheaf_eq_zero I U hx, MonoidalPreadditive.whiskerLeft_zero]
   have h : x • 𝟙 M = 0 := by
-    refine Stacks.ConstantSheaf.eq_of_constantSheaf_map_app_eq (Scheme.ProEt.topology U) _ _
-      (U := Scheme.ProEt.mk (𝟙 U))
-      (Scheme.ProEt.bot_notMem_topology_of_nonempty (X := U) (V := Scheme.ProEt.mk (𝟙 U)) y)
+    refine Stacks.ConstantSheaf.eq_of_constantSheaf_map_app_eq (AlgebraicGeometry.Scheme.ProEt.topology U) _ _
+      (U := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U))
+      (Scheme.ProEt.bot_notMem_topology_of_nonempty (X := U) (V := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U)) y)
       ?_
-    refine congrArg (fun φ => φ.hom.app (op (Scheme.ProEt.mk (𝟙 U))))
-      ((Stacks.ModuleSheaf.constantSheaf_map_smul (J := Scheme.ProEt.topology U) x (𝟙 M)).trans ?_)
+    refine congrArg (fun φ => φ.hom.app (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U))))
+      ((Stacks.ModuleSheaf.constantSheaf_map_smul (J := AlgebraicGeometry.Scheme.ProEt.topology U) x (𝟙 M)).trans ?_)
     rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
-    have : x • 𝟙 ((constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M) =
+    have : x • 𝟙 ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).obj M) =
         e.inv ≫ (x • 𝟙 (F ⊗ quotientConstantSheaf U Λ I)) ≫ e.hom := by
       rw [Linear.smul_comp, Linear.comp_smul, Category.id_comp, e.inv_hom_id]
     rw [this, hT, zero_comp, comp_zero]
@@ -376,41 +378,41 @@ whose ring of global sections is w-contractible. For every sheaf `F` of `Λ`-mod
 epimorphism, as the tensor product is right exact and `\underline{Λ} → \underline{Λ/I}` is an
 epimorphism, and sections over `U` are exact
 (`AlgebraicGeometry.Scheme.ProEt.surjective_app_of_isWContractible_of_concrete`). -/
-theorem surjective_app_mk_id_reduction_of_isWContractible {U : Scheme.{u}} [IsAffine U]
+theorem surjective_app_mk_id_reduction_of_isWContractible {U : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U]
     (hU : ProetaleWContractible.IsWContractible.{u, u} Γ(U, ⊤))
-    (F : Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)) :
-    Function.Surjective (((ρ_ F).inv ≫ F ◁ (constantSheaf (Scheme.ProEt.topology U)
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)) :
+    Function.Surjective (((ρ_ F).inv ≫ F ◁ (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U)
         (ModuleCat.{max (u + 1) w} Λ)).map (ModuleCat.ofHom
-          ((Ideal.Quotient.mkₐ Λ I).toLinearMap))).hom.app (op (Scheme.ProEt.mk (𝟙 U)))) := by
-  have : IsAffine (Scheme.ProEt.mk (𝟙 U)).left := inferInstanceAs (IsAffine U)
+          ((Ideal.Quotient.mkₐ Λ I).toLinearMap))).hom.app (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U)))) := by
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U)).left := inferInstanceAs (AlgebraicGeometry.IsAffine U)
   have h₁ : Epi (ModuleCat.ofHom.{max (u + 1) w} (Ideal.Quotient.mkₐ Λ I).toLinearMap) :=
     (ModuleCat.epi_iff_surjective _).2 Ideal.Quotient.mk_surjective
-  have _ : MorphismProperty.ContainsIdentities @WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
-  have h₂ : Epi ((constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).map
+  have _ : MorphismProperty.ContainsIdentities @AlgebraicGeometry.WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
+  have h₂ : Epi ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)).map
       (ModuleCat.ofHom (Ideal.Quotient.mkₐ Λ I).toLinearMap)) := by
-    have := (constantSheafAdj (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)
+    have := (constantSheafAdj (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)
       (MorphismProperty.Over.mkIdTerminal _ _)).isLeftAdjoint
     infer_instance
-  have h₃ : Epi ((MonoidalCategory.tensorLeft F).map ((constantSheaf (Scheme.ProEt.topology U)
+  have h₃ : Epi ((MonoidalCategory.tensorLeft F).map ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U)
       (ModuleCat.{max (u + 1) w} Λ)).map (ModuleCat.ofHom
         ((Ideal.Quotient.mkₐ Λ I).toLinearMap)))) := inferInstance
-  have h₄ : Epi ((ρ_ F).inv ≫ F ◁ (constantSheaf (Scheme.ProEt.topology U)
+  have h₄ : Epi ((ρ_ F).inv ≫ F ◁ (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology U)
       (ModuleCat.{max (u + 1) w} Λ)).map (ModuleCat.ofHom
         ((Ideal.Quotient.mkₐ Λ I).toLinearMap))) := @epi_comp _ _ _ _ _ _ inferInstance _ h₃
-  exact Scheme.ProEt.surjective_app_of_isWContractible_of_concrete (Scheme.ProEt.mk (𝟙 U)) hU _
+  exact Scheme.ProEt.surjective_app_of_isWContractible_of_concrete (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 U)) hU _
     ((Sheaf.isLocallySurjective_iff_epi' (ModuleCat.{max (u + 1) w} Λ) _).2 h₄)
 
 /-- **A clopen open of an affine scheme with w-contractible global sections** is an affine scheme
 with w-contractible global sections: its inclusion is a closed immersion whose open complement,
 closed in the quasi-compact space `X`, is quasi-compact
 (`AlgebraicGeometry.ProEtale.isWContractible_of_isClosedImmersion_of_isCompact_compl_range`). -/
-theorem isAffine_and_isWContractible_of_isClopen [IsAffine X]
+theorem isAffine_and_isWContractible_of_isClopen [AlgebraicGeometry.IsAffine X]
     (hX : ProetaleWContractible.IsWContractible.{u, u} Γ(X, ⊤)) (V : X.Opens)
     (hV : IsClopen (V : Set X)) :
-    IsAffine V.toScheme ∧ ProetaleWContractible.IsWContractible.{u, u} Γ(V.toScheme, ⊤) := by
+    AlgebraicGeometry.IsAffine V.toScheme ∧ ProetaleWContractible.IsWContractible.{u, u} Γ(V.toScheme, ⊤) := by
   have hr : Set.range V.ι.base = (V : Set X) := V.range_ι
-  have : IsClosedImmersion V.ι := IsClosedImmersion.of_isPreimmersion _ (hr ▸ hV.isClosed)
-  exact ⟨isAffine_of_isAffineHom V.ι,
+  have : AlgebraicGeometry.IsClosedImmersion V.ι := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion _ (hr ▸ hV.isClosed)
+  exact ⟨AlgebraicGeometry.isAffine_of_isAffineHom V.ι,
     isWContractible_of_isClosedImmersion_of_isCompact_compl_range V.ι hX
       (hr ▸ hV.isOpen.isClosed_compl.isCompact)⟩
 
@@ -419,3 +421,5 @@ end Pieces
 end ProEtale
 
 end AlgebraicGeometry
+end
+end Stacks

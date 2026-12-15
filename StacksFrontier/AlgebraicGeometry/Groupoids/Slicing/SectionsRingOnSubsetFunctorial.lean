@@ -60,33 +60,35 @@ readings of a sheaf are proved in term mode rather than by `rw`.
 * [Stacks Project, Tag 0API](https://stacks.math.columbia.edu/tag/0API)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The restriction of a morphism to a pair of subsets -/
 
 /-- The restriction of the continuous map underlying a morphism of schemes `f : X ⟶ Y` to a
 subset `E' ⊆ X` mapping into a subset `E ⊆ Y`. -/
-def subsetBaseMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
+def subsetBaseMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
     (h : E' ⊆ f.base ⁻¹' E) : TopCat.of E' ⟶ TopCat.of E :=
   TopCat.ofHom ⟨fun x ↦ ⟨f.base x.val, h x.property⟩, by fun_prop⟩
 
 /-- Restricting a composition of morphisms of schemes to subsets is composing the restrictions. -/
-lemma subsetBaseMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (EZ : Set Z) (EY : Set Y)
+lemma subsetBaseMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (EZ : Set Z) (EY : Set Y)
     (EX : Set X) (h₁ : EY ⊆ g.base ⁻¹' EZ) (h₂ : EX ⊆ f.base ⁻¹' EY) :
     subsetBaseMap f EY EX h₂ ≫ subsetBaseMap g EZ EY h₁ =
       subsetBaseMap (f ≫ g) EZ EX (fun _ hx ↦ h₁ (h₂ hx)) :=
   rfl
 
 /-- Restricting the identity to a subset and itself is the identity. -/
-lemma subsetBaseMap_id {X : Scheme.{u}} (E : Set X) (h : E ⊆ (𝟙 X : X ⟶ X).base ⁻¹' E) :
+lemma subsetBaseMap_id {X : AlgebraicGeometry.Scheme.{u}} (E : Set X) (h : E ⊆ (𝟙 X : X ⟶ X).base ⁻¹' E) :
     subsetBaseMap (𝟙 X) E E h = 𝟙 _ :=
   rfl
 
@@ -94,7 +96,7 @@ lemma subsetBaseMap_id {X : Scheme.{u}} (E : Set X) (h : E ⊆ (𝟙 X : X ⟶ X
 
 /-- The comparison map `𝒪_Y ⟶ f_* 𝒪_X` of a morphism of schemes, read as a morphism of sheaves of
 commutative rings on `Y`. -/
-def schemeSheafHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
+def schemeSheafHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     Y.toSheafedSpace.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj X.toSheafedSpace.sheaf :=
   ObjectProperty.homMk f.c
@@ -104,7 +106,7 @@ def schemeSheafHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
 inverse-image adjunction on `E'`, pushed forward along `f`. The target is the sheaf
 `f_* (i_{E'})_* (i_{E'})^* 𝒪_X`, read through the definitional identity
 `r ≫ i_E = i_{E'} ≫ f`. -/
-def inverseImageAdjointHom {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
+def inverseImageAdjointHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
     (h : E' ⊆ f.base ⁻¹' E) :
     Y.toSheafedSpace.sheaf ⟶
       (TopCat.Sheaf.pushforward CommRingCat.{u}
@@ -120,7 +122,7 @@ def inverseImageAdjointHom {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Se
 /-- The map of sheaves on `E` from the inverse image of `𝒪_Y` to the pushforward along the
 restriction `r : E' ⟶ E` of the inverse image of `𝒪_X`, adjoint to
 `AlgebraicGeometry.inverseImageAdjointHom`. -/
-def inverseImageSheafMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
+def inverseImageSheafMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
     (h : E' ⊆ f.base ⁻¹' E) :
     (TopCat.Sheaf.pullback CommRingCat.{u}
         (Stacks.subsetInclusion (TopCat.of Y) E)).obj Y.toSheafedSpace.sheaf ⟶
@@ -137,7 +139,7 @@ def inverseImageSheafMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set 
 /-- The defining property of `AlgebraicGeometry.inverseImageSheafMap`: composing it, pushed
 forward to `Y`, with the unit of the inverse-image adjunction on `E` gives
 `AlgebraicGeometry.inverseImageAdjointHom`. -/
-lemma unit_comp_inverseImageSheafMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
+lemma unit_comp_inverseImageSheafMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
     (h : E' ⊆ f.base ⁻¹' E) :
     (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
           (Stacks.subsetInclusion (TopCat.of Y) E)).unit.app Y.toSheafedSpace.sheaf ≫
@@ -153,7 +155,7 @@ lemma unit_comp_inverseImageSheafMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y
 
 /-- The adjoint morphisms compose: the comparison map of `g` followed by the pushforward along
 `g` of the map of sheaves for `f` is the comparison map of `f ≫ g`. -/
-lemma inverseImageAdjointHom_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (EZ : Set Z)
+lemma inverseImageAdjointHom_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (EZ : Set Z)
     (EY : Set Y) (EX : Set X) (h₁ : EY ⊆ g.base ⁻¹' EZ) (h₂ : EX ⊆ f.base ⁻¹' EY) :
     inverseImageAdjointHom g EZ EY h₁ ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u}
@@ -166,7 +168,7 @@ lemma inverseImageAdjointHom_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ 
       (unit_comp_inverseImageSheafMap f EY EX h₂))
 
 /-- The maps of sheaves compose. -/
-lemma inverseImageSheafMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (EZ : Set Z)
+lemma inverseImageSheafMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (EZ : Set Z)
     (EY : Set Y) (EX : Set X) (h₁ : EY ⊆ g.base ⁻¹' EZ) (h₂ : EX ⊆ f.base ⁻¹' EY) :
     inverseImageSheafMap g EZ EY h₁ ≫
         (TopCat.Sheaf.pushforward CommRingCat.{u} (subsetBaseMap g EZ EY h₁)).map
@@ -189,7 +191,7 @@ lemma inverseImageSheafMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
       (inverseImageAdjointHom_comp f g EZ EY EX h₁ h₂))
 
 /-- The map of sheaves attached to an identity is an identity. -/
-lemma inverseImageSheafMap_id {X : Scheme.{u}} (E : Set X)
+lemma inverseImageSheafMap_id {X : AlgebraicGeometry.Scheme.{u}} (E : Set X)
     (h : E ⊆ (𝟙 X : X ⟶ X).base ⁻¹' E) :
     inverseImageSheafMap (𝟙 X) E E h = 𝟙 _ :=
   Adjunction.homEquiv_symm_unit
@@ -201,13 +203,13 @@ lemma inverseImageSheafMap_id {X : Scheme.{u}} (E : Set X)
 /-- The map on sections over a subset induced by a morphism of schemes `f : X ⟶ Y` and subsets
 `E ⊆ Y` and `E' ⊆ X` with `E' ⊆ f⁻¹(E)`: the restriction along `f` of a section of the inverse
 image of `𝒪_Y` on `E` to a section of the inverse image of `𝒪_X` on `E'`. -/
-def Scheme.sectionsRingOnSubsetMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
-    (h : E' ⊆ f.base ⁻¹' E) : Y.sectionsRingOnSubset E ⟶ X.sectionsRingOnSubset E' :=
+def Scheme.sectionsRingOnSubsetMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : Set Y) (E' : Set X)
+    (h : E' ⊆ f.base ⁻¹' E) : (sectionsRingOnSubset Y E) ⟶ (sectionsRingOnSubset X E') :=
   (inverseImageSheafMap f E E' h).hom.app (op ⊤)
 
 /-- The induced map does not depend on the morphism beyond its value, so a provable equality of
 morphisms may be substituted even though the containment hypotheses differ. -/
-lemma Scheme.sectionsRingOnSubsetMap_congr {X Y : Scheme.{u}} {f f' : X ⟶ Y} (e : f = f')
+lemma Scheme.sectionsRingOnSubsetMap_congr {X Y : AlgebraicGeometry.Scheme.{u}} {f f' : X ⟶ Y} (e : f = f')
     (E : Set Y) (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E' ⊆ f'.base ⁻¹' E) :
     Scheme.sectionsRingOnSubsetMap f E E' h = Scheme.sectionsRingOnSubsetMap f' E E' h' := by
   subst e
@@ -215,15 +217,15 @@ lemma Scheme.sectionsRingOnSubsetMap_congr {X Y : Scheme.{u}} {f f' : X ⟶ Y} (
 
 /-- The map on the sections over `E` induced by the identity of `X` is the identity. -/
 @[simp]
-lemma Scheme.sectionsRingOnSubsetMap_id {X : Scheme.{u}} (E : Set X)
+lemma Scheme.sectionsRingOnSubsetMap_id {X : AlgebraicGeometry.Scheme.{u}} (E : Set X)
     (h : E ⊆ (𝟙 X : X ⟶ X).base ⁻¹' E) :
-    Scheme.sectionsRingOnSubsetMap (𝟙 X) E E h = 𝟙 (X.sectionsRingOnSubset E) :=
+    Scheme.sectionsRingOnSubsetMap (𝟙 X) E E h = 𝟙 ((sectionsRingOnSubset X E)) :=
   congrArg (fun z ↦ z.hom.app (op ⊤)) (inverseImageSheafMap_id E h)
 
 /-- The map on the sections over subsets induced by a composite `f ≫ g` is the composite of the
 maps induced by `g` and by `f`. -/
 @[reassoc]
-lemma Scheme.sectionsRingOnSubsetMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+lemma Scheme.sectionsRingOnSubsetMap_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (EZ : Set Z) (EY : Set Y) (EX : Set X) (h₁ : EY ⊆ g.base ⁻¹' EZ)
     (h₂ : EX ⊆ f.base ⁻¹' EY) :
     Scheme.sectionsRingOnSubsetMap g EZ EY h₁ ≫ Scheme.sectionsRingOnSubsetMap f EY EX h₂ =
@@ -234,8 +236,8 @@ lemma Scheme.sectionsRingOnSubsetMap_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g 
 
 /-- The restriction of a global function to a subset is the value at `⊤` of the unit of the
 inverse-image adjunction. -/
-lemma Scheme.topToSubset_eq_unit_app (X : Scheme.{u}) (E : Set X) :
-    X.topToSubset E =
+lemma Scheme.topToSubset_eq_unit_app (X : AlgebraicGeometry.Scheme.{u}) (E : Set X) :
+    (topToSubset X E) =
       ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
         (Stacks.subsetInclusion (TopCat.of X) E)).unit.app
           X.toSheafedSpace.sheaf).hom.app (op ⊤) := by
@@ -253,11 +255,11 @@ lemma Scheme.topToSubset_eq_unit_app (X : Scheme.{u}) (E : Set X) :
 /-- Pulling a global function of `Y` back along `f` and restricting it to `E'` is restricting it
 to `E` and then applying the induced map. -/
 @[reassoc]
-lemma Scheme.topToSubset_comp_sectionsRingOnSubsetMap {X Y : Scheme.{u}} (f : X ⟶ Y) (E : Set Y)
+lemma Scheme.topToSubset_comp_sectionsRingOnSubsetMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (E : Set Y)
     (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) :
-    Y.topToSubset E ≫ Scheme.sectionsRingOnSubsetMap f E E' h =
-      f.appTop ≫ X.topToSubset E' := by
-  rw [Y.topToSubset_eq_unit_app E, X.topToSubset_eq_unit_app E']
+    (topToSubset Y E) ≫ Scheme.sectionsRingOnSubsetMap f E E' h =
+      f.appTop ≫ (topToSubset X E') := by
+  rw [(topToSubset_eq_unit_app Y E), (topToSubset_eq_unit_app X E')]
   exact congrArg (fun z ↦ z.hom.app (op ⊤)) (unit_comp_inverseImageSheafMap f E E' h)
 
 /-- A composite of a naturality square with a commuting triangle. -/
@@ -270,12 +272,12 @@ private lemma comp_assoc_of_naturality {C : Type*} [Category C] {A M N N' B D : 
 /-- The induced map is compatible with the restrictions from a family of opens containing the
 subset: restricting a function on a member `U i` of such a family to `E` and then applying the
 induced map is pulling it back to `f⁻¹(U i)` and restricting that to `E'`. -/
-lemma Scheme.stageToSubset_comp_sectionsRingOnSubsetMap {X Y : Scheme.{u}} (f : X ⟶ Y)
+lemma Scheme.stageToSubset_comp_sectionsRingOnSubsetMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {I : Type u} (U : I → Y.Opens) (E : Set Y) (hE : ∀ i, E ⊆ U i) (E' : Set X)
     (h : E' ⊆ f.base ⁻¹' E) (i : intersectionIndex U) :
-    Y.stageToSubset U E hE i ≫ Scheme.sectionsRingOnSubsetMap f E E' h =
+    (stageToSubset Y U E hE i) ≫ Scheme.sectionsRingOnSubsetMap f E E' h =
       f.appLE (U i.val) (f ⁻¹ᵁ U i.val) le_rfl ≫
-        X.stageToSubset (fun j ↦ f ⁻¹ᵁ U j) E' (fun j _ hx ↦ hE j (h hx)) ⟨i.val⟩ := by
+        (stageToSubset X (fun j ↦ f ⁻¹ᵁ U j) E' (fun j _ hx ↦ hE j (h hx)) ⟨i.val⟩) := by
   have hnat := (inverseImageSheafMap f E E' h).hom.naturality
     (homOfLE (show (⊤ : TopologicalSpace.Opens (TopCat.of E)) ≤
         (TopologicalSpace.Opens.map (Stacks.subsetInclusion (TopCat.of Y) E)).obj (U i.val) from
@@ -291,7 +293,7 @@ lemma Scheme.stageToSubset_comp_sectionsRingOnSubsetMap {X Y : Scheme.{u}} (f : 
           ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
               (Stacks.subsetInclusion (TopCat.of X) E')).unit.app
             X.toSheafedSpace.sheaf).hom.app (op (f ⁻¹ᵁ U i.val)) := by
-    rw [Scheme.Hom.appLE_eq_app]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
     exact congrArg (fun z ↦ z.hom.app (op (U i.val))) (unit_comp_inverseImageSheafMap f E E' h)
   exact comp_assoc_of_naturality hnat key
 
@@ -299,17 +301,17 @@ lemma Scheme.stageToSubset_comp_sectionsRingOnSubsetMap {X Y : Scheme.{u}} (f : 
 
 /-- If `f : X ⟶ Y` is an isomorphism and `E' = f⁻¹(E)`, then `E` is contained in the preimage of
 `E'` under the inverse of `f`. -/
-lemma subset_preimage_inv_base {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
+lemma subset_preimage_inv_base {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
     (E' : Set X) (he : E' = f.base ⁻¹' E) : E ⊆ (inv f).base ⁻¹' E' := fun y hy ↦ by
-  simpa [he, ← Scheme.Hom.comp_apply] using hy
+  simpa [he, ← AlgebraicGeometry.Scheme.Hom.comp_apply] using hy
 
 /-- If `g ≫ f` is the identity, the induced map of `f` followed by the induced map of `g` is the
 identity. -/
-private lemma sectionsRingOnSubsetMap_comp_eq_id {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
+private lemma sectionsRingOnSubsetMap_comp_eq_id {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ X)
     (hgf : g ≫ f = 𝟙 Y) (E : Set Y) (E' : Set X) (h : E' ⊆ f.base ⁻¹' E)
     (h' : E ⊆ g.base ⁻¹' E') :
     Scheme.sectionsRingOnSubsetMap f E E' h ≫ Scheme.sectionsRingOnSubsetMap g E' E h' =
-      𝟙 (Y.sectionsRingOnSubset E) :=
+      𝟙 ((AlgebraicGeometry.Scheme.sectionsRingOnSubset Y E)) :=
   have h₀ : E ⊆ (𝟙 Y : Y ⟶ Y).base ⁻¹' E := fun _ hx ↦ hx
   (Scheme.sectionsRingOnSubsetMap_comp g f E E' E h h').trans
     ((Scheme.sectionsRingOnSubsetMap_congr hgf E E _ h₀).trans
@@ -317,25 +319,25 @@ private lemma sectionsRingOnSubsetMap_comp_eq_id {X Y : Scheme.{u}} (f : X ⟶ Y
 
 /-- For an isomorphism `f` the induced map on sections over `E` followed by the induced map of
 `inv f` is the identity. -/
-lemma Scheme.sectionsRingOnSubsetMap_comp_inv {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+lemma Scheme.sectionsRingOnSubsetMap_comp_inv {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     (E : Set Y) (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E ⊆ (inv f).base ⁻¹' E') :
     Scheme.sectionsRingOnSubsetMap f E E' h ≫ Scheme.sectionsRingOnSubsetMap (inv f) E' E h' =
-      𝟙 (Y.sectionsRingOnSubset E) :=
+      𝟙 ((sectionsRingOnSubset Y E)) :=
   sectionsRingOnSubsetMap_comp_eq_id f (inv f) (IsIso.inv_hom_id f) E E' h h'
 
 /-- For an isomorphism `f` the induced map of `inv f` followed by the induced map of `f` is the
 identity. -/
-lemma Scheme.sectionsRingOnSubsetMap_inv_comp {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+lemma Scheme.sectionsRingOnSubsetMap_inv_comp {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     (E : Set Y) (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E ⊆ (inv f).base ⁻¹' E') :
     Scheme.sectionsRingOnSubsetMap (inv f) E' E h' ≫ Scheme.sectionsRingOnSubsetMap f E E' h =
-      𝟙 (X.sectionsRingOnSubset E') :=
+      𝟙 ((sectionsRingOnSubset X E')) :=
   sectionsRingOnSubsetMap_comp_eq_id (inv f) f (IsIso.hom_inv_id f) E' E h' h
 
 /-- An isomorphism of schemes carrying `E'` into `E` and `E` into `E'` the other way induces an
 isomorphism of the rings of sections over the two subsets. -/
-def Scheme.sectionsRingOnSubsetIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
+def Scheme.sectionsRingOnSubsetIso {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
     (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E ⊆ (inv f).base ⁻¹' E') :
-    Y.sectionsRingOnSubset E ≅ X.sectionsRingOnSubset E' where
+    (sectionsRingOnSubset Y E) ≅ (sectionsRingOnSubset X E') where
   hom := Scheme.sectionsRingOnSubsetMap f E E' h
   inv := Scheme.sectionsRingOnSubsetMap (inv f) E' E h'
   hom_inv_id := Scheme.sectionsRingOnSubsetMap_comp_inv f E E' h h'
@@ -344,7 +346,7 @@ def Scheme.sectionsRingOnSubsetIso {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E
 /-- The forward map of `Scheme.sectionsRingOnSubsetIso f E E' h h'` is the map on the sections
 induced by `f`. -/
 @[simp]
-lemma Scheme.sectionsRingOnSubsetIso_hom {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
+lemma Scheme.sectionsRingOnSubsetIso_hom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
     (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E ⊆ (inv f).base ⁻¹' E') :
     (Scheme.sectionsRingOnSubsetIso f E E' h h').hom =
       Scheme.sectionsRingOnSubsetMap f E E' h :=
@@ -353,14 +355,14 @@ lemma Scheme.sectionsRingOnSubsetIso_hom {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso
 /-- The inverse map of `Scheme.sectionsRingOnSubsetIso f E E' h h'` is the map on the sections
 induced by `inv f`. -/
 @[simp]
-lemma Scheme.sectionsRingOnSubsetIso_inv {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
+lemma Scheme.sectionsRingOnSubsetIso_inv {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
     (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E ⊆ (inv f).base ⁻¹' E') :
     (Scheme.sectionsRingOnSubsetIso f E E' h h').inv =
       Scheme.sectionsRingOnSubsetMap (inv f) E' E h' :=
   rfl
 
 /-- The map on sections induced by an isomorphism of schemes is an isomorphism. -/
-lemma Scheme.isIso_sectionsRingOnSubsetMap {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
+lemma Scheme.isIso_sectionsRingOnSubsetMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f] (E : Set Y)
     (E' : Set X) (h : E' ⊆ f.base ⁻¹' E) (h' : E ⊆ (inv f).base ⁻¹' E') :
     IsIso (Scheme.sectionsRingOnSubsetMap f E E' h) :=
   (Scheme.sectionsRingOnSubsetIso f E E' h h').isIso_hom
@@ -370,3 +372,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

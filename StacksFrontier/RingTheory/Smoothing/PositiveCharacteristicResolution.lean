@@ -102,7 +102,7 @@ def ArtinianApproximationDataAt (k Λ : Type u) [Field k] [CommRing Λ] [Algebra
         (_ : IsLocalRing (primePowerQuotient 𝔮 n))
         (_ : IsArtinianRing (primePowerQuotient 𝔮 n))
         (_ : IsLocalRing D) (_ : IsArtinianRing D),
-        a.IsEssentiallySmooth ∧ D.subtype.Flat
+        (RingHom.IsEssentiallySmooth a) ∧ D.subtype.Flat
 
 /-- **Stacks 07FT in full generality.** For every field `k` of characteristic `p > 0`, every
 Noetherian geometrically regular `k`-algebra `Λ`, every prime `𝔮` of `Λ`, every `n ≥ 1` and
@@ -324,7 +324,7 @@ def TwistedQuotientResolvable : Prop :=
       (_ : IsArtinianRing (primePowerQuotient (Ideal.comap φ.toRingHom q) n))
       (_ : IsLocalRing (primePowerQuotient q n)) (_ : IsArtinianRing (primePowerQuotient q n))
       (_ : IsLocalRing D) (_ : IsArtinianRing D),
-    aD.IsEssentiallySmooth → D.subtype.Flat →
+    (RingHom.IsEssentiallySmooth aD) → D.subtype.Flat →
     -- items (10) and (12): the regular system of parameters and its rescaling
     ringKrullDim (Localization.AtPrime (Ideal.comap φ.toRingHom q)) = (d : WithBot ℕ∞) →
     (∀ i, π i ∈ Ideal.comap φ.toRingHom q) →
@@ -335,7 +335,7 @@ def TwistedQuotientResolvable : Prop :=
       = IsLocalRing.maximalIdeal (Localization.AtPrime q) →
     -- item (13): the essentially smooth Artinian enlargement `D'` and the units `δ_i`
     ∀ (_ : IsLocalHom cc) (_ : IsLocalHom b'),
-    cc.IsEssentiallySmooth → b'.Flat → b'.comp cc = D.subtype →
+    (RingHom.IsEssentiallySmooth cc) → b'.Flat → b'.comp cc = D.subtype →
     (∀ i, δ i ∈ q.primeCompl) →
     ∀ hrel : ∀ i, (δ i * φ (π i)) ^ (2 * N) = ∑ j, algebraMap A Λ (a j) * lam i j,
     (∀ i j, ∃ w : D', b' w = algebraMap Λ (primePowerQuotient q n) (lam i j)) →

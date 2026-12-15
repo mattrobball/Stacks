@@ -67,10 +67,11 @@ that transfers along isomorphisms of the target without naming a zero element.
 * [Stacks Project, Tag 09RA](https://stacks.math.columbia.edu/tag/09RA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 namespace DifferentialGradedModule
 
@@ -250,7 +251,7 @@ sum and there factors through a finite subsum; the coordinates outside that subs
 the vanishing of the crossed composites. -/
 private lemma finite_setOf_ne_zero_of_isColimit_of_isLimit {D : Type u₁} [Category.{v₁} D]
     [Preadditive D] {ι : Type u} {X : ι → D} {S T E : D}
-    (hE : IsCompactObject.{u} E) (j : ∀ i, X i ⟶ S) (p : ∀ i, T ⟶ X i) (q : S ⟶ T) [IsIso q]
+    (hE : CategoryTheory.IsCompactObject.{u} E) (j : ∀ i, X i ⟶ S) (p : ∀ i, T ⟶ X i) (q : S ⟶ T) [IsIso q]
     (hc : IsColimit (Cofan.mk S j)) (hp : IsLimit (Fan.mk T p))
     (hcross : ∀ i k, k ≠ i → j i ≫ q ≫ p k = 0)
     (g : ∀ i, E ⟶ X i) : {i | g i ≠ 0}.Finite := by
@@ -282,13 +283,13 @@ and a product there (**Tag 09QI**), and a compact object only maps into a finite
 theorem finite_setOf_ne_zero_of_isCompactObject {ι : Type u}
     (f : ι → DifferentialGradedModule.{u, u, u} A)
     (h : ∀ n : ℤ, ∃ s : Finset ι, ∀ i ∉ s, IsZero ((f i).toCochainComplex.homology n))
-    (E : derivedCategory' A) [IsCompactObject.{u} E]
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E]
     (g : ∀ i, E ⟶ (toHomotopyCategory A ⋙ (quasiIsomorphisms' A).Q).obj (f i)) :
     {i | g i ≠ 0}.Finite := by
   classical
   have : IsIso ((toHomotopyCategory.{u, u, u} A ⋙ (quasiIsomorphisms' A).Q).map
     (directSumToProduct f)) := isIso_q_map_directSumToProduct f h
-  refine finite_setOf_ne_zero_of_isColimit_of_isLimit ‹IsCompactObject.{u} E›
+  refine finite_setOf_ne_zero_of_isColimit_of_isLimit ‹CategoryTheory.IsCompactObject.{u} E›
     (fun i => (toHomotopyCategory.{u, u, u} A ⋙ (quasiIsomorphisms' A).Q).map
       (directSumInj f i))
     (fun i => (toHomotopyCategory.{u, u, u} A ⋙ (quasiIsomorphisms' A).Q).map (product.π f i))
@@ -313,7 +314,7 @@ of the `Mₙ` have nonvanishing cohomology, so
 contradicts the fact that all of the chosen morphisms are nonzero. -/
 @[stacks 09RA]
 theorem exists_subsingleton_hom_of_isZero_homology (A : DifferentialGradedAlgebra.{u, u} R)
-    (E : derivedCategory' A) [IsCompactObject.{u} E] :
+    (E : derivedCategory' A) [CategoryTheory.IsCompactObject.{u} E] :
     ∃ a b : ℤ, a ≤ b ∧ ∀ M : derivedCategory' A,
       (∀ i : ℤ, a ≤ i → i ≤ b →
         IsZero (((Localization.Construction.objEquiv _).symm M).as.toCochainComplex.homology i)) →
@@ -347,3 +348,4 @@ theorem exists_subsingleton_hom_of_isZero_homology (A : DifferentialGradedAlgebr
 end DifferentialGradedModule
 
 end
+end Stacks

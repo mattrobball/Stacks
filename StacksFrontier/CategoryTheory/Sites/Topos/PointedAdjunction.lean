@@ -61,7 +61,7 @@ namespace Pointed
 /-- The forgetful functor `Pointed ⥤ Type` reflects limits of every size: if the underlying
 cone of types of a cone of pointed sets is a limit, the induced map of the underlying types
 sends the point to the point, because both have the same projections. -/
-instance reflectsLimitsOfSize_forget : ReflectsLimitsOfSize.{a, b} (forget Pointed.{w}) where
+instance _root_.Stacks.Pointed.reflectsLimitsOfSize_forget : ReflectsLimitsOfSize.{a, b} (forget Pointed.{w}) where
   reflectsLimitsOfShape {_} _ :=
     { reflectsLimit :=
         { reflects {c} hc :=

@@ -46,15 +46,17 @@ pullback, because composing with an identity changes nothing.
 * [Stacks Project, Tag 069P](https://stacks.math.columbia.edu/tag/069P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, given directly: instance search for
 them times out under Lean v4.35.0. -/
@@ -92,11 +94,11 @@ This is `AlgebraicGeometry.Space.setOf_koszulAt_pullbackMap` read at one point, 
 theorem koszulLocusStableUnderBaseChange : KoszulLocusStableUnderBaseChange B S hS := by
   intro X Y Z hX hY hZ f p q hfq hpflat hplfp hqflat hqlfp Z' hZ' g x'
   have h := setOf_koszulAt_pullbackMap B S hS
-    _root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
+    isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
     hX hY hZ hZ' f p q hfq hpflat hplfp hqflat hqlfp g
   rw [baseChangeOverBase_eq_pullbackMap B S hS f p q hfq g]
   exact Iff.of_eq
-    (congrArg (fun t : Set (points B S hS (pullback p g)) => x' ∈ t) h)
+    (congrArg (fun t : Set (points B S hS (Limits.pullback p g)) => x' ∈ t) h)
 
 variable {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -118,7 +120,7 @@ theorem factorsThrough_koszulLocusOnBase_iff
         r ≫ (koszulLocusOnBase B S hS f p).ι = g) ↔
       IsLocalCompleteIntersection B S hS (baseChangeOverBase B S hS f p q hfq g) :=
   factorsThrough_koszulLocusOnBase_iff_isLocalCompleteIntersection B S hS
-    _root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
+    isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
     (koszulLocusStableUnderBaseChange B S hS) hX hY hZ f p q hfq hpflat hplfp hpc hqflat hqlfp
     Z' hZ' g
 
@@ -143,9 +145,10 @@ theorem exists_isOpenSubspace_factorsThrough_iff_isLocalCompleteIntersection
         (∃ r : Z' ⟶ W.toFunctor, r ≫ W.ι = g) ↔
           IsLocalCompleteIntersection B S hS (baseChangeOverBase B S hS f p q hfq g) :=
   exists_isOpenSubspace_iff_isLocalCompleteIntersection_baseChange B S hS
-    _root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
+    isLocalCompleteIntersectionMorphism_isLocalAtSource_etale
     (koszulLocusStableUnderBaseChange B S hS) hX hY hZ f p q hfq hpflat hplfp hpc hqflat hqlfp
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

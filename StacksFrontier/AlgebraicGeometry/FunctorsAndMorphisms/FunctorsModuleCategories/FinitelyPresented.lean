@@ -39,11 +39,13 @@ The module universe is `max u v` for a ring in `Type u`, so that free modules on
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (A : Type u) [Ring A]
 
@@ -95,3 +97,4 @@ public lemma ind_finitelyPresentedModule (X : ModuleCat.{max u v} A) :
   exact ⟨ι, inferInstance, inferInstance, p.ofIso e.symm.toModuleIso, hfp⟩
 
 end ModuleCat
+end Stacks

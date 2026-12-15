@@ -62,7 +62,7 @@ attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.
 
 section MulHom
 
-variable {O hO} (A : _root_.SheafOfModules.GradedAlgebra.{w, w} (structureSheaf O hO))
+variable {O hO} (A : SheafOfModules.GradedAlgebra.{w, w} (TensorSheafification.structureSheaf O hO))
 
 /-- **The product of a sheaf of graded algebras, as a morphism out of the tensor product
 sheaf**: the bilinear map on sections extends uniquely over the sheafification. -/
@@ -94,10 +94,10 @@ end MulHom
 
 section Segre
 
-variable {O hO} (A B : _root_.SheafOfModules.GradedAlgebra.{w, w} (structureSheaf O hO))
+variable {O hO} (A B : SheafOfModules.GradedAlgebra.{w, w} (TensorSheafification.structureSheaf O hO))
 
 /-- The piece of degree `n` of the degreewise tensor product. -/
-abbrev segrePiece (n : ℤ) : _root_.SheafOfModules.{w} (structureSheaf O hO) :=
+abbrev segrePiece (n : ℤ) : _root_.SheafOfModules.{w} (TensorSheafification.structureSheaf O hO) :=
   (((Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨O, Presheaf.isSheaf_of_isSheaf_comp _ (O) (forget₂ CommRingCat RingCat) (hO)⟩).obj
       ((A.piece n))).obj ((B.piece n)))
@@ -268,7 +268,7 @@ theorem segreMulSection_add_right (i j : ℤ) (U : Cᵒᵖ) (a : (segrePiece A B
   rw [tensorSectionsAt_add_right]
   exact map_add _ _ _
 
-theorem segreMulSection_smul_left (i j : ℤ) (U : Cᵒᵖ) (r : (structureSheaf O hO).obj.obj U)
+theorem segreMulSection_smul_left (i j : ℤ) (U : Cᵒᵖ) (r : (TensorSheafification.structureSheaf O hO).obj.obj U)
     (a : (segrePiece A B i).val.obj U) (b : (segrePiece A B j).val.obj U) :
     segreMulSection A B i j U (r • a) b = r • segreMulSection A B i j U a b := by
   change (segreMulMor A B i j).val.app U
@@ -278,7 +278,7 @@ theorem segreMulSection_smul_left (i j : ℤ) (U : Cᵒᵖ) (r : (structureSheaf
       map_smul _ r (ptmul O hO (segrePiece A B i).val (segrePiece A B j).val U a b)]
   exact map_smul _ _ _
 
-theorem segreMulSection_smul_right (i j : ℤ) (U : Cᵒᵖ) (r : (structureSheaf O hO).obj.obj U)
+theorem segreMulSection_smul_right (i j : ℤ) (U : Cᵒᵖ) (r : (TensorSheafification.structureSheaf O hO).obj.obj U)
     (a : (segrePiece A B i).val.obj U) (b : (segrePiece A B j).val.obj U) :
     segreMulSection A B i j U a (r • b) = r • segreMulSection A B i j U a b := by
   change (segreMulMor A B i j).val.app U
@@ -306,7 +306,7 @@ theorem segreMulSection_naturality (i j : ℤ) {U V : Cᵒᵖ} (f : U ⟶ V)
 
 /-- **The degreewise tensor product of two sheaves of `ℤ`-graded algebras**: the piece of degree
 `n` is `𝒜_n ⊗ ℬ_n`, and the product of `a ⊗ b` and `a' ⊗ b'` is `a a' ⊗ b b'`. -/
-def segre : _root_.SheafOfModules.GradedAlgebra.{w, w} (structureSheaf O hO) where
+def segre : SheafOfModules.GradedAlgebra.{w, w} (TensorSheafification.structureSheaf O hO) where
   piece n := segrePiece A B n
   mul i j :=
     { app := fun U => AddMonoidHom.mk'

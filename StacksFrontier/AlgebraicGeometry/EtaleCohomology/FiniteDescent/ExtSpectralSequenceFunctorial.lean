@@ -92,11 +92,12 @@ functoriality.
 * [Stacks Project, Tag 09Z2](https://stacks.math.columbia.edu/tag/09Z2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open HomologicalComplex ComplexShape StacksDraft.StupidTruncation
+open _root_.HomologicalComplex ComplexShape StacksDraft.StupidTruncation
 
 
 namespace StacksDraft.ExtSpectralSequenceFunctorial
@@ -105,7 +106,7 @@ universe u v w
 
 section Precomp
 
-open CategoryTheory.Triangulated CategoryTheory.Pretriangulated CategoryTheory.ComposableArrows
+open _root_.CategoryTheory.Triangulated _root_.CategoryTheory.Pretriangulated CategoryTheory.ComposableArrows
 
 variable {D : Type*} [Category* D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
   [∀ (n : ℤ), (shiftFunctor D n).Additive] [Pretriangulated D]
@@ -226,7 +227,7 @@ noncomputable def extComplexSpectralSequenceFunctor (M : C) :
     CochainComplex C ℤ ⥤ CohomologicalSpectralSequence AddCommGrpCat.{w} 1 :=
   stupidTruncTowerFunctor ⋙
     towerExtSpectralObjectFunctor ((DerivedCategory.singleFunctor C 0).obj M) ⋙
-      Abelian.SpectralObject.spectralSequenceFunctor spectralSequenceDataCoreE₁
+      CategoryTheory.Abelian.SpectralObject.spectralSequenceFunctor spectralSequenceDataCoreE₁
 
 /-- **The short exact sequence `0 ⟶ σ^{≥p+1}K ⟶ σ^{≥p}K ⟶ Kᵖ[-p] ⟶ 0` is natural in `K`.** The
 morphism induced by `φ : K ⟶ L` is the pair of truncated maps together with `φᵖ` in degree
@@ -359,7 +360,7 @@ noncomputable def zExtXFunctor (M : C) (p q : ℤ) :
 
 /-- The value of `zExtXFunctor` is the Ext group it is named for. -/
 lemma zExtXFunctor_obj (M : C) (p q : ℤ) (K : CochainComplex C ℤ) :
-    (zExtXFunctor.{u, v, w} M p q).obj K = AddCommGrpCat.of (Abelian.zExt M (K.X p) q) := rfl
+    (zExtXFunctor.{u, v, w} M p q).obj K = AddCommGrpCat.of (CategoryTheory.Abelian.zExt M (K.X p) q) := rfl
 
 /-- **The first page in bidegree `(p, q)`, naturally in `K`, as derived `Hom` out of `M` of the
 successive cone of the tower.** This is
@@ -371,12 +372,12 @@ noncomputable def firstPageNatIsoCone (M : C) (p q : ℤ) :
           HomologicalComplex.eval AddCommGrpCat.{w} _ (p, q) ≅
       (stupidTruncTowerFunctor ⋙
           towerExtSpectralObjectFunctor ((DerivedCategory.singleFunctor C 0).obj M)) ⋙
-        Abelian.SpectralObject.HObjFunctor (p + q)
+        CategoryTheory.Abelian.SpectralObject.HObjFunctor (p + q)
           (ComposableArrows.mk₁ (homOfLE (spectralSequenceDataCoreE₁.le₁₂' (p, q) rfl rfl))) :=
   Functor.isoWhiskerLeft
     (stupidTruncTowerFunctor ⋙
       towerExtSpectralObjectFunctor ((DerivedCategory.singleFunctor C 0).obj M))
-    (Abelian.SpectralObject.spectralSequenceFirstPageXNatIso
+    (CategoryTheory.Abelian.SpectralObject.spectralSequenceFirstPageXNatIso
       spectralSequenceDataCoreE₁ (p, q) (-p - 1) (-p) rfl rfl (p + q) rfl)
 
 /-- Evaluating the spectral object of the tower at the arrow `-p-1 ⟶ -p` *is* derived `Hom` out
@@ -385,7 +386,7 @@ of `M` of `mappingConeTowerFunctor p`: the two functors agree by definition, whi
 noncomputable def firstPageSrcIso (M : C) (p q : ℤ) :
     (stupidTruncTowerFunctor ⋙
         towerExtSpectralObjectFunctor ((DerivedCategory.singleFunctor C 0).obj M)) ⋙
-      Abelian.SpectralObject.HObjFunctor (p + q)
+      CategoryTheory.Abelian.SpectralObject.HObjFunctor (p + q)
         (ComposableArrows.mk₁ (homOfLE (spectralSequenceDataCoreE₁.le₁₂' (p, q) rfl rfl))) ≅
       mappingConeTowerFunctor p ⋙ HomotopyCategory.quotient C (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⋙
@@ -401,7 +402,7 @@ are: the localisation of the homotopy category is the derived category
 noncomputable def firstPageNatIsoZExt (M : C) (p q : ℤ) :
     (stupidTruncTowerFunctor ⋙
         towerExtSpectralObjectFunctor ((DerivedCategory.singleFunctor C 0).obj M)) ⋙
-      Abelian.SpectralObject.HObjFunctor (p + q)
+      CategoryTheory.Abelian.SpectralObject.HObjFunctor (p + q)
         (ComposableArrows.mk₁ (homOfLE (spectralSequenceDataCoreE₁.le₁₂' (p, q) rfl rfl))) ≅
       zExtXFunctor.{u, v, w} M p q :=
   firstPageSrcIso M p q ≪≫
@@ -433,7 +434,7 @@ isomorphism `E₁^{p,q} ≅ Extʲ(M, Kᵖ)` of [Stacks, Tag 0AVI], obtained here
 noncomputable def extComplexSpectralSequenceFirstPageIso (M : C)
     (K : CochainComplex C ℤ) (p q : ℤ) :
     (((extComplexSpectralSequenceFunctor.{u, v, w} M).obj K).page 1).X (p, q) ≅
-      AddCommGrpCat.of (Abelian.zExt M (K.X p) q) :=
+      AddCommGrpCat.of (CategoryTheory.Abelian.zExt M (K.X p) q) :=
   (extComplexSpectralSequenceFirstPageNatIso.{u, v, w} M p q).app K
 
 /-- **The spectral sequence built here is the one [Stacks, Tag 0AVI] produces.** Both are the
@@ -458,7 +459,7 @@ noncomputable def zExtAbutmentFunctor (M : C) (n : ℤ) : CochainComplex C ℤ �
 /-- The value of `zExtAbutmentFunctor` is the abutment group it is named for. -/
 lemma zExtAbutmentFunctor_obj (M : C) (n : ℤ) (K : CochainComplex C ℤ) :
     (zExtAbutmentFunctor.{u, v, w} M n).obj K =
-      AddCommGrpCat.of (DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj M)
+      AddCommGrpCat.of (CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj M)
         (DerivedCategory.Q.obj K) n) :=
   rfl
 
@@ -478,7 +479,7 @@ lemma exists_extComplexFiltration_le {K L : CochainComplex C ℤ} (φ : K ⟶ L)
     (Subobject.«exists» ((zExtAbutmentFunctor.{u, v, w} M n).map φ)).obj
         (hyperExtFiltration K M p n) ≤ hyperExtFiltration L M p n := by
   rw [extComplexFiltration_eq_imageSubobject, extComplexFiltration_eq_imageSubobject,
-    ← Subobject.imageSubobject_comp_eq_exists, ← Functor.map_comp,
+    ← CategoryTheory.Subobject.imageSubobject_comp_eq_exists, ← Functor.map_comp,
     ← ιStupidTrunc_naturality, Functor.map_comp]
   exact imageSubobject_comp_le _ _
 
@@ -532,3 +533,4 @@ def zExtAbutmentPageIsoFiltration (M : C) (K : CochainComplex C ℤ) (a : ℤ)
 end StacksDraft.ExtSpectralSequenceFunctorial
 
 end
+end Stacks

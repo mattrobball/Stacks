@@ -51,7 +51,8 @@ a bijection whose members have the same closures.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -117,15 +118,15 @@ private structure IrredCover {ι : Type*} (R : ι → Set T) (W : Set T) : Prop 
   /-- Each member is irreducible, in particular nonempty. -/
   isIrreducible : ∀ i, IsIrreducible (R i)
   /-- Distinct members are disjoint. -/
-  disjoint : Pairwise (Function.onFun Disjoint R)
+  disjoint : _root_.Pairwise (Function.onFun Disjoint R)
   /-- The members cover `W`. -/
   iUnion_eq : ⋃ i, R i = W
 
 /-- A nonempty preconnected subset of a set covered by pairwise disjoint open sets is contained
 in a single member of the cover. -/
 private theorem exists_subset_of_isPreconnected {ι : Type*} {R : ι → Set T} {W : Set T}
-    (hopen : ∀ i, IsOpen (R i)) (hdisj : Pairwise (Function.onFun Disjoint R))
-    (hcover : W ⊆ ⋃ i, R i) {S : Set T} (hS : IsPreconnected S) (hSW : S ⊆ W)
+    (hopen : ∀ i, IsOpen (R i)) (hdisj : _root_.Pairwise (Function.onFun Disjoint R))
+    (hcover : W ⊆ ⋃ i, R i) {S : Set T} (hS : _root_.IsPreconnected S) (hSW : S ⊆ W)
     (hSne : S.Nonempty) : ∃ i, S ⊆ R i := by
   obtain ⟨s, hs⟩ := hSne
   obtain ⟨i, hi⟩ := Set.mem_iUnion.1 (hcover (hSW hs))
@@ -176,7 +177,7 @@ private theorem IrredCover.exists_eq_closure {ι : Type*} {R : ι → Set T} {W 
 distinct closures. -/
 private theorem injective_closure_of_disjoint {ι : Type*} {R : ι → Set T}
     (hopen : ∀ i, IsOpen (R i)) (hirr : ∀ i, IsIrreducible (R i))
-    (hdisj : Pairwise (Function.onFun Disjoint R)) :
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint R)) :
     Function.Injective fun i ↦ closure (R i) := by
   intro i j (h : closure (R i) = closure (R j))
   by_contra hij
@@ -270,13 +271,14 @@ end IrredCover
 /-! ### Decomposing an open subscheme as a coproduct -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The images of the summands of a decomposition of an open subscheme as a coproduct of
 irreducible schemes cover that open by pairwise disjoint irreducible opens. -/
-private theorem exists_irredCover_of_iso_sigma {X : Scheme.{u}} (V : X.Opens) {ι : Type u}
-    (Z : ι → Scheme.{u}) (hZ : ∀ i, IrreducibleSpace (Z i)) (e : V.toScheme ≅ ∐ Z) :
+private theorem exists_irredCover_of_iso_sigma {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) {ι : Type u}
+    (Z : ι → AlgebraicGeometry.Scheme.{u}) (hZ : ∀ i, IrreducibleSpace (Z i)) (e : V.toScheme ≅ ∐ Z) :
     ∃ R : ι → Set X, IrredCover R (V : Set X) := by
-  let φ : (∐ Z : Scheme.{u}) ⟶ X := e.inv ≫ V.ι
+  let φ : (∐ Z : AlgebraicGeometry.Scheme.{u}) ⟶ X := e.inv ≫ V.ι
   have hbase : ∀ i, IsIrreducible (Set.range (Sigma.ι Z i).base) := by
     intro i
     have := hZ i
@@ -287,27 +289,27 @@ private theorem exists_irredCover_of_iso_sigma {X : Scheme.{u}} (V : X.Opens) {�
   · exact (hbase i).image _ φ.continuous.continuousOn
   · intro i j hij
     refine Set.disjoint_image_of_injective φ.isOpenEmbedding.injective ?_
-    exact Opens.coe_disjoint.2 (disjoint_opensRange_sigmaι Z i j hij)
-  · have huniv : ⋃ i, Set.range (Sigma.ι Z i).base = (Set.univ : Set (∐ Z : Scheme.{u})) := by
+    exact Opens.coe_disjoint.2 (AlgebraicGeometry.disjoint_opensRange_sigmaι Z i j hij)
+  · have huniv : ⋃ i, Set.range (Sigma.ι Z i).base = (Set.univ : Set (∐ Z : AlgebraicGeometry.Scheme.{u})) := by
       refine Set.eq_univ_of_forall fun x ↦ ?_
-      obtain ⟨⟨i, z⟩, rfl⟩ := (sigmaMk Z).surjective x
-      exact Set.mem_iUnion.2 ⟨i, z, (sigmaMk_mk Z i z).symm⟩
+      obtain ⟨⟨i, z⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk Z).surjective x
+      exact Set.mem_iUnion.2 ⟨i, z, (AlgebraicGeometry.sigmaMk_mk Z i z).symm⟩
     rw [← Set.image_iUnion, huniv, Set.image_univ, ← V.range_ι]
     have hsurj : Function.Surjective e.inv.base := e.inv.homeomorph.surjective
     ext x
     simp only [Set.mem_range]
     constructor
     · rintro ⟨z, rfl⟩
-      exact ⟨e.inv.base z, (Scheme.Hom.comp_apply _ _ _).symm⟩
+      exact ⟨e.inv.base z, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).symm⟩
     · rintro ⟨w, rfl⟩
       obtain ⟨z, hz⟩ := hsurj w
-      exact ⟨z, by rw [Scheme.Hom.comp_apply, hz]⟩
+      exact ⟨z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz]⟩
 
 /-- A coproduct of nonempty schemes whose underlying space is quasi-compact has a finite index
 type. -/
-private theorem finite_of_compactSpace_sigma {ι : Type u} (Z : ι → Scheme.{u})
-    [CompactSpace (∐ Z : Scheme.{u})] (hZ : ∀ i, Nonempty (Z i)) : Finite ι := by
-  have : CompactSpace (Σ i, Z i) := (sigmaMk Z).symm.compactSpace
+private theorem finite_of_compactSpace_sigma {ι : Type u} (Z : ι → AlgebraicGeometry.Scheme.{u})
+    [CompactSpace (∐ Z : AlgebraicGeometry.Scheme.{u})] (hZ : ∀ i, Nonempty (Z i)) : Finite ι := by
+  have : CompactSpace (Σ i, Z i) := (AlgebraicGeometry.sigmaMk Z).symm.compactSpace
   obtain ⟨s, t, hs, -, heq⟩ :=
     (isCompact_univ : IsCompact (Set.univ : Set (Σ i, Z i))).sigma_exists_finite_sigma_eq Set.univ
   refine Set.finite_univ_iff.mp (hs.subset fun i _ ↦ ?_)
@@ -316,15 +318,15 @@ private theorem finite_of_compactSpace_sigma {ι : Type u} (Z : ι → Scheme.{u
 
 /-- The ring of global sections of a coproduct of finitely many schemes is the product of the
 rings of global sections of the summands. -/
-private theorem nonempty_ringEquiv_pi_of_iso_sigma {W : Scheme.{u}} {ι : Type u} [Finite ι]
-    (Z : ι → Scheme.{u}) (e : W ≅ ∐ Z) : Nonempty (Γ(W, ⊤) ≃+* ∀ i, Γ(Z i, ⊤)) := by
+private theorem nonempty_ringEquiv_pi_of_iso_sigma {W : AlgebraicGeometry.Scheme.{u}} {ι : Type u} [Finite ι]
+    (Z : ι → AlgebraicGeometry.Scheme.{u}) (e : W ≅ ∐ Z) : Nonempty (Γ(W, ⊤) ≃+* ∀ i, Γ(Z i, ⊤)) := by
   classical
-  let hΓ : IsColimit (Cofan.mk (Scheme.Γ.rightOp.obj (∐ Z))
-      (fun i ↦ Scheme.Γ.rightOp.map (Sigma.ι Z i))) :=
-    isColimitCofanMkObjOfIsColimit Scheme.Γ.rightOp Z (Sigma.ι Z) (coproductIsCoproduct Z)
-  let cPi : Cofan (fun i ↦ Scheme.Γ.rightOp.obj (Z i)) :=
+  let hΓ : IsColimit (Cofan.mk (AlgebraicGeometry.Scheme.Γ.rightOp.obj (∐ Z))
+      (fun i ↦ AlgebraicGeometry.Scheme.Γ.rightOp.map (Sigma.ι Z i))) :=
+    isColimitCofanMkObjOfIsColimit AlgebraicGeometry.Scheme.Γ.rightOp Z (Sigma.ι Z) (coproductIsCoproduct Z)
+  let cPi : Cofan (fun i ↦ AlgebraicGeometry.Scheme.Γ.rightOp.obj (Z i)) :=
     Cofan.mk (Opposite.op (CommRingCat.of (∀ i, Γ(Z i, ⊤))))
-      (fun i ↦ show Scheme.Γ.rightOp.obj (Z i) ⟶
+      (fun i ↦ show AlgebraicGeometry.Scheme.Γ.rightOp.obj (Z i) ⟶
           Opposite.op (CommRingCat.of (∀ i, Γ(Z i, ⊤))) from
         (CommRingCat.ofHom (Pi.evalRingHom (fun i ↦ Γ(Z i, ⊤)) i)).op)
   let hPi : IsColimit cPi := by
@@ -339,7 +341,7 @@ private theorem nonempty_ringEquiv_pi_of_iso_sigma {W : Scheme.{u}} {ι : Type u
       ext x
       funext i
       exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (congrArg Quiver.Hom.unop (hm i))) x
-  exact ⟨((Scheme.Γ.mapIso e.op).symm ≪≫
+  exact ⟨((AlgebraicGeometry.Scheme.Γ.mapIso e.op).symm ≪≫
     ((hΓ.coconePointUniqueUpToIso hPi).unop).symm).commRingCatIsoToRingEquiv⟩
 
 /-- If a ring is, as an `A`-algebra, isomorphic to a product of finitely many normal domains,
@@ -358,14 +360,14 @@ private theorem exists_ringEquiv_pi_integralClosure {A B : Type u} [CommRing A] 
       integralClosurePiAlgEquiv).toRingEquiv⟩⟩
 
 /-- Normality transports backwards along an isomorphism of schemes. -/
-private theorem isNormal_of_iso_aux {W W' : Scheme.{u}} (e : W ≅ W') (h : IsNormal W') :
+private theorem isNormal_of_iso_aux {W W' : AlgebraicGeometry.Scheme.{u}} (e : W ≅ W') (h : IsNormal W') :
     IsNormal W :=
   isNormal_of_openCover
-    (Scheme.coverOfIsIso.{u, u} (P := @IsOpenImmersion) e.inv) fun _ ↦ h
+    (AlgebraicGeometry.Scheme.coverOfIsIso.{u, u} (P := @AlgebraicGeometry.IsOpenImmersion) e.inv) fun _ ↦ h
 
 /-! ### The local structure of the relative normalization -/
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
 
 /-- Over an affine open `U` of `Y`, the preimage of `U` in `X` and the preimage of `U` in the
 normalization of `Y` in `X` are both covered by pairwise disjoint irreducible opens indexed by
@@ -391,7 +393,7 @@ private theorem exists_irredCover_pair [IsNormal X]
   obtain ⟨ι, Z, hZn, hZi, ⟨eV⟩⟩ := (isNormal_iff_exists_iso_coproduct hVfin).mp inferInstance
   have hZirr : ∀ i, IrreducibleSpace (Z i) := fun i ↦ have := hZi i; inferInstance
   have : CompactSpace (f ⁻¹ᵁ U.val).toScheme := isCompact_iff_compactSpace.1 hVc
-  have : CompactSpace (∐ Z : Scheme.{u}) := eV.hom.homeomorph.compactSpace
+  have : CompactSpace (∐ Z : AlgebraicGeometry.Scheme.{u}) := eV.hom.homeomorph.compactSpace
   have hιfin : Finite ι := finite_of_compactSpace_sigma Z fun i ↦ (hZirr i).toNonempty
   obtain ⟨R, hR⟩ := exists_irredCover_of_iso_sigma (f ⁻¹ᵁ U.val) Z hZirr eV
   obtain ⟨eB0⟩ := nonempty_ringEquiv_pi_of_iso_sigma Z eV
@@ -400,7 +402,7 @@ private theorem exists_irredCover_pair [IsNormal X]
     have := hZi i
     have := hZn i
     have : Nonempty (⊤ : (Z i).Opens) := ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
-    have : IsDomain Γ(Z i, ⊤) := IsIntegral.component_integral ⊤
+    have : IsDomain Γ(Z i, ⊤) := AlgebraicGeometry.IsIntegral.component_integral ⊤
     exact ⟨inferInstance, normal_globalSections (Z i)⟩
   obtain ⟨D, hDring, hDnormal, ⟨eD⟩⟩ :=
     exists_ringEquiv_pi_integralClosure (A := Γ(Y, U.val)) (B := Γ(X, f ⁻¹ᵁ U.val))
@@ -409,13 +411,13 @@ private theorem exists_irredCover_pair [IsNormal X]
   let := hDring
   have hDdom : ∀ i, IsDomain (D i) := fun i ↦ (hDnormal i).isDomain
   have hDic : ∀ i, IsIntegrallyClosed (D i) := fun i ↦ (hDnormal i).isIntegrallyClosed
-  let eU' : (f.fromNormalization ⁻¹ᵁ U.val).toScheme ≅ (∐ fun i ↦ Spec (CommRingCat.of (D i))) :=
+  let eU' : (f.fromNormalization ⁻¹ᵁ U.val).toScheme ≅ (∐ fun i ↦ AlgebraicGeometry.Spec (CommRingCat.of (D i))) :=
     relativeNormalizationPreimageIso f U.val U.property ≪≫
-      (Scheme.Spec.mapIso eD.toCommRingCatIso.op).symm ≪≫
-      (asIso (sigmaSpec fun i ↦ CommRingCat.of (D i))).symm
-  have hSpecIrr : ∀ i, IrreducibleSpace (Spec (CommRingCat.of (D i))) := by
+      (AlgebraicGeometry.Scheme.Spec.mapIso eD.toCommRingCatIso.op).symm ≪≫
+      (asIso (AlgebraicGeometry.sigmaSpec fun i ↦ CommRingCat.of (D i))).symm
+  have hSpecIrr : ∀ i, IrreducibleSpace (AlgebraicGeometry.Spec (CommRingCat.of (D i))) := by
     intro i
-    have : AlgebraicGeometry.IsIntegral (Spec (CommRingCat.of (D i))) := inferInstance
+    have : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (CommRingCat.of (D i))) := inferInstance
     infer_instance
   obtain ⟨S, hS⟩ := exists_irredCover_of_iso_sigma (f.fromNormalization ⁻¹ᵁ U.val) _ hSpecIrr eU'
   exact ⟨ι, hιfin, R, S, hR, hS, isNormal_of_iso_aux eU' (isNormal_sigma _ fun i ↦
@@ -447,7 +449,7 @@ theorem isNormal_normalization [IsNormal X]
 private theorem toNormalization_mem_preimage_iff (V : Y.Opens) (x : X) :
     f.toNormalization.base x ∈ f.fromNormalization ⁻¹ᵁ V ↔ x ∈ f ⁻¹ᵁ V := by
   change f.fromNormalization (f.toNormalization x) ∈ V ↔ f.base x ∈ V
-  rw [← Scheme.Hom.comp_apply, f.toNormalization_fromNormalization]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, f.toNormalization_fromNormalization]
 
 /-- Over an affine open `U` of `Y`, the two covers by pairwise disjoint irreducible opens can be
 indexed so that the closure of the image of each member in `X` is the closure of the
@@ -517,7 +519,7 @@ normal schemes. -/
 @[stacks 035L "disjoint union of integral normal schemes"]
 theorem exists_iso_sigma_normalization [IsNormal X]
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
-    ∃ (ι : Type u) (Z : ι → Scheme.{u}) (_ : ∀ i, IsNormal (Z i))
+    ∃ (ι : Type u) (Z : ι → AlgebraicGeometry.Scheme.{u}) (_ : ∀ i, IsNormal (Z i))
         (_ : ∀ i, AlgebraicGeometry.IsIntegral (Z i)), Nonempty (f.normalization ≅ ∐ Z) :=
   (isNormal_iff_exists_iso_coproduct (finite_irreducibleComponents_normalization f hX)).mp
     (isNormal_normalization f hX)
@@ -574,3 +576,4 @@ theorem bijOn_irreducibleComponents_toNormalization [IsNormal X]
     exact hDeq.symm
 
 end AlgebraicGeometry
+end Stacks

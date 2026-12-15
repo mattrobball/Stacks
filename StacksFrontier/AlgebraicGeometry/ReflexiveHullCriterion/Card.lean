@@ -57,7 +57,7 @@ structure Situation where
   /-- The ambient scheme. -/
   X : Scheme.{u}
   /-- Integrality of the ambient scheme. -/
-  [integral : IsIntegral X]
+  [integral : AlgebraicGeometry.IsIntegral X]
   /-- Local Noetherianity of the ambient scheme. -/
   [locallyNoetherian : IsLocallyNoetherian X]
 
@@ -78,11 +78,11 @@ theorem form_eq (S : Situation.{u}) :
       { p : (Σ L : CoherentModules S.X ⥤
           ObjectProperty.FullSubcategory
             (C := ObjectProperty.FullSubcategory
-              (C := SheafOfModules.{u} (structureSheaf S.X.sheaf)) (fun M => M.IsCoherent))
+              (C := SheafOfModules.{u} (structureSheaf S.X.sheaf)) (fun M => (Root.SheafOfModules.IsCoherent M)))
             (fun F => IsReflexiveOf toRH S.X F.obj),
           L ⊣ ObjectProperty.ι _) //
         ∀ F : ObjectProperty.FullSubcategory
-            (C := SheafOfModules.{u} (structureSheaf S.X.sheaf)) (fun M => M.IsCoherent),
+            (C := SheafOfModules.{u} (structureSheaf S.X.sheaf)) (fun M => (Root.SheafOfModules.IsCoherent M)),
           ∃ h : (p.1.obj F).obj.obj = dualSheaf (dualSheaf F.obj),
             (p.2.unit.app F).hom ≫ eqToHom h = (toRH S.X F.obj).val } :=
   rfl
@@ -91,8 +91,8 @@ theorem form_eq (S : Situation.{u}) :
 the coherent modules reflexive with respect to `toRH` has a left adjoint whose value on `F` is
 `F^∨∨` and whose unit at `F` is the map chosen by `toRH`. -/
 noncomputable def cardReflexiveHullAdjunction (S : Situation.{u})
-    (H : ∀ F : S.X.Modules, F.IsCoherent →
-      (dualSheaf F).IsCoherent ∧ IsReflexive (dualSheaf F)) :
+    (H : ∀ F : S.X.Modules, (Root.SheafOfModules.IsCoherent F) →
+      (Root.SheafOfModules.IsCoherent (dualSheaf F)) ∧ IsReflexive (dualSheaf F)) :
     Form S.X (fun F => IsReflexiveOf toRH S.X F.obj) (fun F => (toRH S.X F).val) := by
   have hpred : (fun F : CoherentModules S.X => IsReflexiveOf toRH S.X F.obj) =
       reflexiveProperty S.X :=

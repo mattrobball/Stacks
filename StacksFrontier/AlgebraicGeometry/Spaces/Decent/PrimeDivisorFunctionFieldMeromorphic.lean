@@ -52,21 +52,23 @@ the two routes out of `𝒦_X(U)` into `Q(𝒪^h_{X, ξ})` agree on such a fract
 * [Stacks Project, Tag 0EPT](https://stacks.math.columbia.edu/tag/0EPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hdec : IsDecentSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-- **The two routes from `R(X)` into `Q(𝒪^h_{X, ξ})` agree**, for an arbitrary rational
 function and at a given presentation `P` of the schematic locus at the codimension-zero points:
@@ -93,11 +95,11 @@ theorem genericStalkMeromorphicToGeneric_rationalToMeromorphic_eq_emb
           (meromorphicFunctionEval B S hS hX (W.genericEtaleChart B S hS hX hdec)
             (rationalToMeromorphic (X := (⟨X, hX⟩ : AlgebraicSpaces B S hS)) P hwa hfin x))) =
       (genericFractionEmbedding B S hS hX hdec hInt hN).emb W x := by
-  have : IsAffine (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
+  have : AlgebraicGeometry.IsAffine (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
     W.isAffine_genericChart B S hS hX hdec
-  have : IsReduced (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
+  have : AlgebraicGeometry.IsReduced (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
     W.isReduced_genericChart B S hS hX hdec hInt
-  have : IsLocallyNoetherian (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
     W.isLocallyNoetherian_genericChart B S hS hX hdec hN
   have : IsLocalRing ↥(W.genericHenselianLocalRing B S hS hX hdec) :=
     henselianLocalRing_isLocalRing B S hS X hX (W.genericPoint B S hS X) hdec
@@ -112,7 +114,7 @@ theorem genericStalkMeromorphicToGeneric_rationalToMeromorphic_eq_emb
 /-- The inputs of Stacks 0ENA on an integral, locally Noetherian, decent space. -/
 private theorem exists_inputs_codimensionZeroPresentation
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y)) :
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y)) :
     (∀ z ∈ weaklyAssociatedPointsOfSpace B S hS (⟨X, hX⟩ : AlgebraicSpaces B S hS),
       localRingDimension B S hS z = 0) ∧ HasLocallyFiniteIrreducibleComponents B S hS X ∧
       Nonempty (CodimensionZeroPresentation B S hS X) := by
@@ -232,3 +234,4 @@ theorem exists_isRegularMeromorphicSection_canonicalLocalRatio_eq_genericEmb_mul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

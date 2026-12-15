@@ -79,7 +79,7 @@ namespace Deformation.GroupoidInFunctors
 
 /-- An arrow of a groupoid in functors whose source and target are both a given object and
 which composes with itself to itself is the identity arrow at that object. -/
-theorem identity_eq_of_idempotent {J : Type u} [Category.{v} J] (G : GroupoidInFunctors J)
+theorem _root_.Stacks.Deformation.GroupoidInFunctors.identity_eq_of_idempotent {J : Type u} [Category.{v} J] (G : Stacks.Deformation.GroupoidInFunctors J)
     (T : J) (x : G.Evaluation T) (a : G.arrows.obj T)
     (hs : G.source.app T a = x) (ht : G.target.app T a = x)
     (ha : G.compose T a a (hs.trans ht.symm) = a) : G.identity T x = a := by
@@ -100,8 +100,8 @@ end Deformation.GroupoidInFunctors
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
-  {B : AlgebraicSpaces C S hS}
+variable {C : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+  {B : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- **An open finite subgroupoid contains the identity arrow at every point of the object
 space.**
@@ -109,12 +109,12 @@ space.**
 The identity arrow of the subgroupoid at the point is an arrow of the ambient groupoid with both
 endpoints at the point which composes with itself to itself, hence is the ambient identity arrow
 there; so the subgroupoid contains it. -/
-theorem contains_identityOnPoints_of_openFiniteSubgroupoid
-    (G : GroupoidInAlgebraicSpaces C S hS B)
-    (H : OpenFiniteSubgroupoid G) (p : Space.points C S hS G.objects.obj) :
-    ∃ q : Space.points C S hS H.arrows.toFunctor,
-      Space.pointsMap C S hS H.arrows.toFunctor H.arrows.ι q = identityOnPoints G p := by
-  let F : Deformation.GroupoidInFunctors ((BigFppfOver C S hS)ᵒᵖ) :=
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.contains_identityOnPoints_of_openFiniteSubgroupoid
+    (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+    (H : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid G) (p : Stacks.AlgebraicGeometry.Space.points C S hS G.objects.obj) :
+    ∃ q : Stacks.AlgebraicGeometry.Space.points C S hS H.arrows.toFunctor,
+      Stacks.AlgebraicGeometry.Space.pointsMap C S hS H.arrows.toFunctor H.arrows.ι q = Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.identityOnPoints G p := by
+  let F : Stacks.Deformation.GroupoidInFunctors ((Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) :=
     { objects := G.objects.obj
       arrows := H.arrows.toFunctor
       source := H.arrows.ι ≫ G.source.hom
@@ -134,14 +134,14 @@ theorem contains_identityOnPoints_of_openFiniteSubgroupoid
     rw [Category.id_comp] at hh
     exact hh.symm
   have hid : G.toGroupoidInFunctors.identity T p.value = a.val :=
-    Deformation.GroupoidInFunctors.identity_eq_of_idempotent G.toGroupoidInFunctors T
+    Stacks.Deformation.GroupoidInFunctors.identity_eq_of_idempotent G.toGroupoidInFunctors T
       p.value a.val hs ht
       ((H.comp_restricts T ⟨(a, a), hs.trans ht.symm⟩).symm.trans
         (congrArg Subtype.val haa))
-  refine ⟨Space.FieldValuedPoint.class C S hS H.arrows.toFunctor
+  refine ⟨Stacks.AlgebraicGeometry.Space.FieldValuedPoint.«class» C S hS H.arrows.toFunctor
     { carrier := p.carrier, field := p.field, contained := p.contained,
       toBase := p.toBase, value := a }, ?_⟩
-  change Space.FieldValuedPoint.class C S hS G.arrows.obj
+  change Stacks.AlgebraicGeometry.Space.FieldValuedPoint.«class» C S hS G.arrows.obj
     { carrier := p.carrier, field := p.field, contained := p.contained,
       toBase := p.toBase, value := a.val } = _
   rw [← hid]
@@ -149,11 +149,11 @@ theorem contains_identityOnPoints_of_openFiniteSubgroupoid
 
 /-- An open finite subgroupoid of a groupoid in algebraic spaces is a quasi-splitting at every
 point of the object space: it contains the identity arrow there. -/
-theorem isQuasiSplitAt_of_openFiniteSubgroupoid (G : GroupoidInAlgebraicSpaces C S hS B)
-    (H : OpenFiniteSubgroupoid G) (p : Space.points C S hS G.objects.obj) :
-    IsQuasiSplitAt G p :=
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.isQuasiSplitAt_of_openFiniteSubgroupoid (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B)
+    (H : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid G) (p : Stacks.AlgebraicGeometry.Space.points C S hS G.objects.obj) :
+    Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsQuasiSplitAt G p :=
   ⟨{ H with
-    contains_identity := contains_identityOnPoints_of_openFiniteSubgroupoid G H p }⟩
+    contains_identity := Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.contains_identityOnPoints_of_openFiniteSubgroupoid G H p }⟩
 
 /-- The output of Stacks 04RU in the form its consumers use: an algebraic space with an étale
 morphism to the object space of the given groupoid, together with an open subspace of the arrow
@@ -167,40 +167,40 @@ the given one — in the same file at line 2036 and in
 `StacksFrontier/AlgebraicGeometry/Spaces/Groupoids/More/FinitePart/GroupoidStructure.lean` at
 line 655.  This structure packages what the
 consumers below use, and `AlgebraicGeometry.Space.finitePartSubgroupoid` builds it. -/
-structure FinitePartSubgroupoid (G : GroupoidInAlgebraicSpaces C S hS B) where
+structure _root_.Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.FinitePartSubgroupoid (G : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B) where
   /-- The new space of objects `U'`. -/
-  objects : AlgebraicSpaces C S hS
+  objects : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS
   /-- The projection `g : U' ⟶ U`. -/
   objectProjection : objects ⟶ G.objects
   /-- The projection is étale. -/
-  objectProjection_etale : Space.IsEtale C S hS objectProjection.hom
+  objectProjection_etale : Stacks.AlgebraicGeometry.Space.IsEtale C S hS objectProjection.hom
   /-- The finite part, as an open finite subgroupoid of the restriction `R|_{U'}`. -/
-  restrictedSubgroupoid : OpenFiniteSubgroupoid (restrict G objectProjection).groupoid
+  restrictedSubgroupoid : Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid (Stacks.AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict G objectProjection).groupoid
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace Stacks.Groupoids.GroupoidScheme
 
-open AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open _root_.AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 /-- In the quasi-splitting situation of Stacks 04RV, given the finite part of the realized
 groupoid as an open finite subgroupoid of a restriction along an étale morphism, there is an
 algebraic space `U'`, an étale morphism `g : U' ⟶ U` of algebraic spaces, and the restriction
 `R|_{U'}` is quasi-split at every point of `U'`. -/
 theorem exists_etale_quasiSplitting (D : AlgebraicGeometry.Space.QuasiSplittingSituation.{u})
-    (C : BigFppfSite.{u}) (hS : C.Contains D.S)
+    (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains D.S)
     (hU : C.Contains D.groupoid.objects.left)
     (hR : C.Contains D.groupoid.arrows.left)
     (hP : C.Contains (pullback D.groupoid.source D.groupoid.target).left)
-    (F : FinitePartSubgroupoid (D.groupoid.realization C hS hU hR hP)) :
-    ∃ (U' : AlgebraicSpaces C D.S hS)
+    (F : AlgebraicGeometry.GroupoidInAlgebraicSpaces.FinitePartSubgroupoid (D.groupoid.realization C hS hU hR hP)) :
+    ∃ (U' : AlgebraicGeometry.AlgebraicSpaces C D.S hS)
       (g : U' ⟶ (D.groupoid.realization C hS hU hR hP).objects),
       AlgebraicGeometry.Space.IsEtale C D.S hS g.hom ∧
       ∀ u' : AlgebraicGeometry.Space.points C D.S hS
-          (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid.objects.obj,
-        IsQuasiSplitAt (restrict (D.groupoid.realization C hS hU hR hP) g).groupoid u' :=
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid.objects.obj,
+        AlgebraicGeometry.GroupoidInAlgebraicSpaces.IsQuasiSplitAt (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (D.groupoid.realization C hS hU hR hP) g).groupoid u' :=
   ⟨F.objects, F.objectProjection, F.objectProjection_etale,
-    fun u' => isQuasiSplitAt_of_openFiniteSubgroupoid _ F.restrictedSubgroupoid u'⟩
+    fun u' => AlgebraicGeometry.GroupoidInAlgebraicSpaces.isQuasiSplitAt_of_openFiniteSubgroupoid _ F.restrictedSubgroupoid u'⟩
 
 end Stacks.Groupoids.GroupoidScheme
 

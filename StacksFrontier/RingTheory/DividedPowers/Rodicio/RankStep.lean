@@ -61,6 +61,7 @@ another, so that no transport between the two spellings of the residue field is 
 * [Stacks Project, Tag 09PV](https://stacks.math.columbia.edu/tag/09PV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace StacksDraft.Rodicio
@@ -210,3 +211,4 @@ public theorem rank_residue_eq_of_injective_mapQ
 end StacksDraft.Rodicio
 
 end
+end Stacks

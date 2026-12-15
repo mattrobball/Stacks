@@ -17,4 +17,4 @@ point, the standard zero-simplex `Δ[0]`: every morphism `Δ[m] ⟶ Δ[0]` is a 
 
 @[expose] public section
 
-add_to_stacks 08QD "simplex_contractible" SSet.stdSimplex.homotopyEquivalences_hom_obj₀
+add_to_stacks 08QD "simplex_contractible" Stacks.SSet.stdSimplex.homotopyEquivalences_hom_obj₀

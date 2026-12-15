@@ -48,11 +48,13 @@ isomorphism; `etale_of_ringEquiv_comp` cancels it.
 * [Stacks Project, Tag 0AN8](https://stacks.math.columbia.edu/tag/0AN8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring map whose composite with a ring isomorphism is étale is itself étale: the isomorphism
 is one of algebras over the source, and being étale is transported along those. -/
@@ -181,3 +183,4 @@ end CompletionOver
 end TopologicalRing
 
 end
+end Stacks

@@ -237,19 +237,19 @@ variable {Λ : Type} [CommRing Λ] [IsNoetherianRing Λ]
 /-- **A subsheaf of a constructible sheaf is constructible.** On a Noetherian scheme a subsheaf of
 a constructible sheaf of `Λ`-modules is constructible, for a Noetherian coefficient ring
 `Λ : Type` ([Stacks, Tag 09BH] (3)). -/
-theorem isConstructibleEtaleModule_of_mono_small {X : Scheme.{u}} [IsNoetherian X]
+theorem isConstructibleEtaleModule_of_mono_small {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {G F : EtaleModules.{u, 0} Λ X} (i : G ⟶ F) [Mono i]
     (hF : IsConstructibleEtaleModule Λ F) : IsConstructibleEtaleModule Λ G := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  have : IsNoetherian (B.obj X hX).obj := ‹IsNoetherian X›
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  have : AlgebraicGeometry.IsNoetherian (B.obj X hX).obj := ‹AlgebraicGeometry.IsNoetherian X›
   have : HasLimitsOfSize.{u + 1, u + 1} (ModuleCat.{u + 1} Λ) :=
     ModuleCat.hasLimitsOfSize.{u + 1, u + 1, u + 1, 0}
-  have : HasSheafify (SmallEtale.topology B X hX) (ModuleCat.{u + 1} Λ) :=
+  have : HasSheafify (AlgebraicGeometry.SmallEtale.topology B X hX) (ModuleCat.{u + 1} Λ) :=
     Stacks.ConstantSheaf.hasSheafify_moduleCat.{u + 1, u, 0, u + 1} _ Λ
   have : Mono ((etaleModuleToBoundedSite.{u, 0} Λ B hX).map i) :=
     (etaleModuleToBoundedSite.{u, 0} Λ B hX).map_mono i
-  exact isConstructibleModuleSheaf_of_mono' B Λ (B.obj X hX)
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_of_mono' B Λ (B.obj X hX)
     ((etaleModuleToBoundedSite.{u, 0} Λ B hX).map i) hF
 
 end Constructible
@@ -342,14 +342,14 @@ submodule of the monodromy module `M` of `j⁻¹G` at `v̄`. Then there is a sho
 `0 ⟶ A ⟶ G ⟶ Q ⟶ 0` with `j⁻¹A`, `j⁻¹Q` locally constant with finite values, `Q ⟶ j_* j⁻¹ Q`
 a monomorphism, such that every `e : ℕ` killing `A` kills `W` and every `e` killing `Q` maps `M`
 into `W`. -/
-theorem exists_shortExact_of_monodromy_submodule (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+theorem exists_shortExact_of_monodromy_submodule (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}}
     (VB : B.Scheme) [ConnectedSpace VB.obj] (jV : VB.obj ⟶ X) [IsOpenImmersion jV]
-    (v : GeometricPoint VB.obj) (G : EtaleModules.{u, 0} Λ X)
+    (v : AlgebraicGeometry.GeometricPoint VB.obj) (G : EtaleModules.{u, 0} Λ X)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ jV).obj G))
-    (W : Submodule Λ ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
+    (W : Submodule Λ ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
       Λ).functor.obj ⟨_, hG⟩).obj.obj.obj.V)
-    (hW : ∀ h, ∀ x ∈ W, (((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
+    (hW : ∀ h, ∀ x ∈ W, (((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
       Λ).functor.obj ⟨_, hG⟩).obj.obj.obj.ρ h).asHom.hom x ∈ W) :
     ∃ (A Q : EtaleModules.{u, 0} Λ X) (α : A ⟶ G) (β : G ⟶ Q) (w : α ≫ β = 0),
       (ShortComplex.mk α β w).ShortExact ∧
@@ -359,12 +359,12 @@ theorem exists_shortExact_of_monodromy_submodule (B : BigEtaleSite.{u}) {X : Sch
         (fun E => Module.Finite Λ E) ((etaleModuleInverseImage.{u, 0} Λ jV).obj Q) ∧
       Mono ((etaleModuleInverseImageAdj.{u, 0} Λ jV).unit.app Q) ∧
       (∀ e : ℕ, e • 𝟙 A = 0 → e • finiteTypeContinuousModuleOfStableι
-        ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
+        ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
         W hW = 0) ∧
       (∀ e : ℕ, e • 𝟙 Q = 0 → e • finiteTypeContinuousModuleQuotientπ
-        ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
+        ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ).functor.obj ⟨_, hG⟩)
         W hW = 0) := by
-  generalize finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ = EV at W hW ⊢
+  generalize AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ = EV at W hW ⊢
   let Xs : ObjectProperty.FullSubcategory
       (fun F : EtaleModules.{u, 0} Λ VB.obj =>
         Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology F) :=

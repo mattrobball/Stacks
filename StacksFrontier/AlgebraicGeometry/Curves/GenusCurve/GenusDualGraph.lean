@@ -150,16 +150,18 @@ scheme-theoretic intersection in place of an intersection number.
 * [Stacks Project, Tag 01XB](https://stacks.math.columbia.edu/tag/01XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.Scheme.IdealSheafData
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The identity for many pieces -/
 
@@ -170,8 +172,8 @@ private lemma inf_range_succ_succ (Z : ℕ → X.IdealSheafData) (j : ℕ) :
 
 /-- Properness of the whole union passes to the union of the first `j + 2` pieces. -/
 private lemma isProper_inf_range_succ_inf (Z : ℕ → X.IdealSheafData) {j m : ℕ}
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f)) (hj : j + 1 ≤ m) :
-    IsProper ((((Finset.range (j + 1)).inf Z ⊓ Z (j + 1)).subschemeι ≫ f)) := by
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f)) (hj : j + 1 ≤ m) :
+    AlgebraicGeometry.IsProper ((((Finset.range (j + 1)).inf Z ⊓ Z (j + 1)).subschemeι ≫ f)) := by
   have hle : (Finset.range (m + 1)).inf Z ≤ (Finset.range (j + 1 + 1)).inf Z :=
     Finset.inf_mono (Finset.range_subset_range.mpr (by omega))
   rw [← inf_range_succ_succ]
@@ -194,7 +196,7 @@ on each of the `m` intersections that occur.  There is no connectedness, no redu
 dimension hypothesis, and no subtraction: the `h⁰` terms are carried explicitly because `genus`
 is `ℕ`-valued. -/
 theorem genus_finsetInf_range (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1)) :
     genus (((Finset.range (m + 1)).inf Z).subschemeι ≫ f)
@@ -215,7 +217,7 @@ theorem genus_finsetInf_range (Z : ℕ → X.IdealSheafData) (m : ℕ)
     have heq := inf_range_succ_succ Z m
     have hle : (Finset.range (m + 2)).inf Z ≤ (Finset.range (m + 1)).inf Z :=
       Finset.inf_mono (Finset.range_subset_range.mpr (by omega))
-    have hpW : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f) :=
+    have hpW : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f) :=
       isProper_subschemeι_comp_of_le k f hle
     have := isProper_inf_range_succ_inf k f Z hp (le_refl (m + 1))
     have key := genus_union k f ((Finset.range (m + 1)).inf Z) (Z (m + 1)) (hint m (by omega))
@@ -237,7 +239,7 @@ This is the classical `g = ∑ gᵢ + (number of nodes) - (number of components)
 subtraction moved to the other side of the equality, which is how it is stated in `ℕ` without
 truncation. -/
 theorem genus_finsetInf_range_add_card (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : Module.finrank k
@@ -264,7 +266,7 @@ and it is what makes `∑ⱼ deg (W (j+1) ∩ Z (j+1)) - m` a nonnegative Betti 
 truncated difference. -/
 theorem zero_lt_finrank_structureSheafCohomology_zero_sup_finsetInf_range
     (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hU : ∀ j ≤ m, Module.finrank k
       (structureSheafCohomology (((Finset.range (j + 1)).inf Z).subschemeι ≫ f) 0) = 1)
     (hZ : ∀ i ≤ m,
@@ -305,7 +307,7 @@ private lemma eq_one_of_sum_le_card {ι : Type*} {c : ι → ℕ} :
 step degrees sum to `m`.  Both summands of the genus formula being nonnegative, the formula
 forces each; the two public corollaries read off one component each. -/
 private lemma sum_genus_eq_zero_and_sum_finrank_eq (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : ∀ j ≤ m, Module.finrank k
@@ -333,7 +335,7 @@ zero.  For two pieces this is `AlgebraicGeometry.genus_add_le_genus_union`; the 
 that the hypothesis `h⁰ = 1` at every stage, which the two-piece inequality does not need, is
 available for the partial unions of a connected enumeration. -/
 theorem genus_eq_zero_of_genus_finsetInf_range_eq_zero (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : ∀ j ≤ m, Module.finrank k
@@ -352,7 +354,7 @@ tree-ness of the dual graph in the form in which the genus formula produces it; 
 `SimpleGraph.IsTree` is `AlgebraicGeometry.isTree_dualGraph_of_genus_eq_zero`. -/
 theorem finrank_structureSheafCohomology_zero_sup_finsetInf_range_eq_one
     (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : ∀ j ≤ m, Module.finrank k
@@ -390,7 +392,7 @@ subschemes are pairwise disjoint and exhaust the intersection, which is what a t
 a non-reduced intersection, breaks. -/
 theorem genus_finsetInf_range_add_card_eq_sum_genus_add_nodeCount
     (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : Module.finrank k
@@ -424,7 +426,7 @@ here, each of the `m` step degrees being at least one
 (`AlgebraicGeometry.zero_lt_finrank_structureSheafCohomology_zero_sup_finsetInf_range`), but the
 `ℤ` form is the one in which the Betti number is a single quantity. -/
 theorem genus_finsetInf_range_cast (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : Module.finrank k
@@ -449,6 +451,7 @@ end AlgebraicGeometry
 /-! ### A graph in which every vertex but the first has exactly one earlier neighbour -/
 
 namespace SimpleGraph
+open scoped _root_.SimpleGraph
 
 /-- **A graph on `Fin (m+1)` in which every vertex other than `0` has exactly one neighbour
 below it is a tree.**  Connectedness is an induction on the value of the vertex: the unique
@@ -469,7 +472,7 @@ theorem isTree_of_existsUnique_lt_adj {m : ℕ} (G : SimpleGraph (Fin (m + 1)))
     | zero =>
       intro j hj
       have hj0 : j = 0 := Fin.val_eq_zero_iff.mp (by omega)
-      exact hj0 ▸ Reachable.rfl
+      exact hj0 ▸ SimpleGraph.Reachable.rfl
     | succ d ih =>
       intro j hj
       rcases Nat.lt_or_ge (j : ℕ) (d + 1) with hlt | hge
@@ -536,14 +539,15 @@ theorem isTree_of_existsUnique_lt_adj {m : ℕ} (G : SimpleGraph (Fin (m + 1)))
           exact ⟨hab, hadj.symm⟩
   have hedge : Nat.card G.edgeSet = m := by
     rw [Nat.card_eq_fintype_card, ← SimpleGraph.edgeFinset_card, ← hbij, Finset.card_sigma, hsum]
-  refine isTree_iff_connected_and_card.mpr ⟨hconn, ?_⟩
+  refine SimpleGraph.isTree_iff_connected_and_card.mpr ⟨hconn, ?_⟩
   rw [hedge, Nat.card_eq_fintype_card, Fintype.card_fin]
 
 end SimpleGraph
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### The dual graph -/
 
@@ -611,7 +615,7 @@ The proof is the genus formula: at genus zero each step degree is one
 `hnode` the pairwise degrees against the earlier pieces sum to one and exactly one of them is
 nonzero; `SimpleGraph.isTree_of_existsUnique_lt_adj` turns that into tree-ness. -/
 theorem isTree_dualGraph_of_genus_eq_zero (Z : ℕ → X.IdealSheafData) (m : ℕ)
-    (hp : IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
+    (hp : AlgebraicGeometry.IsProper (((Finset.range (m + 1)).inf Z).subschemeι ≫ f))
     (hint : ∀ j < m, IsZero (structureSheafCohomology
       (((Finset.range (j + 1)).inf Z ⊔ Z (j + 1)).subschemeι ≫ f) 1))
     (hU : ∀ j ≤ m, Module.finrank k
@@ -654,3 +658,4 @@ theorem isTree_dualGraph_of_genus_eq_zero (Z : ℕ → X.IdealSheafData) (m : �
 end AlgebraicGeometry
 
 end
+end Stacks

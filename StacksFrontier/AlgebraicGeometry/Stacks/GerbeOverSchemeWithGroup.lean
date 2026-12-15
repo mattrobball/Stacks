@@ -43,16 +43,18 @@ compatibility with conjugation. So the condition says that the inertia of `𝒳`
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over `S` *is a gerbe over a scheme* when there are an object `T` of the
 big fppf site of `S` and a 1-morphism `𝒳 ⟶ (Sch/T)_fppf` making `𝒳` a gerbe over
@@ -77,12 +79,13 @@ section attached to `b`. -/
 def IsGerbeOverSchemeWithGroup (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (G : Over S)
     [GrpObj G] : Prop :=
   IsGerbeOverScheme B S hS 𝒳 ∧
-    ∃ band : ∀ x : 𝒳.val.val.obj, 𝒳.val.val.p.verticalAut x ≃* (baseOver x ⟶ G),
-      ∀ (x y : 𝒳.val.val.obj) (f : x ⟶ y) (a : 𝒳.val.val.p.verticalAut x)
-        (b : 𝒳.val.val.p.verticalAut y),
+    ∃ band : ∀ x : 𝒳.val.val.obj, (CategoryTheory.Functor.verticalAut 𝒳.val.val.p x) ≃* (baseOver x ⟶ G),
+      ∀ (x y : 𝒳.val.val.obj) (f : x ⟶ y) (a : (CategoryTheory.Functor.verticalAut 𝒳.val.val.p x))
+        (b : (CategoryTheory.Functor.verticalAut 𝒳.val.val.p y)),
         (a : Aut x).asIso.hom ≫ f = f ≫ (b : Aut y).asIso.hom →
           (band x a).left = (𝒳.val.val.p.map f).left.hom ≫ (band y b).left
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -39,33 +39,35 @@ pushforward of [Stacks, Tag 0FDL].
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.ParityEulerClass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- **`Rf_*` preserves locally bounded coherent cohomology along a proper morphism to a locally
 Noetherian scheme.** -/
-theorem IsLocallyBoundedCoherent.derivedPushforward [IsLocallyNoetherian Y] [IsProper f]
+theorem IsLocallyBoundedCoherent.derivedPushforward [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     {K : DerivedCategory X.Modules} (hK : IsLocallyBoundedCoherent K) :
     IsLocallyBoundedCoherent ((derivedPushforwardModules f).obj K) := by
   refine isLocallyBoundedCoherent_of_local _ fun y => ?_
   obtain ⟨_, ⟨V₀, hV, rfl⟩, hyV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ y) isOpen_univ
   let V : Y.Opens := V₀
-  have : IsAffine V.toScheme := hV
-  have : IsNoetherian V.toScheme := IsNoetherian.mk
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := AlgebraicGeometry.IsNoetherian.mk
   have hcpt : IsCompact ((f ⁻¹ᵁ V : X.Opens) : Set X) :=
-    f.isCompact_preimage (IsAffineOpen.isCompact hV)
+    f.isCompact_preimage (AlgebraicGeometry.IsAffineOpen.isCompact hV)
   have hfin := hK.2.finite_nonempty_inter_compact hcpt
   obtain ⟨a, ha⟩ := hfin.bddBelow
   obtain ⟨b, hb⟩ := hfin.bddAbove
-  let RK := (Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).mapDerivedCategory.obj K
+  let RK := (AlgebraicGeometry.Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).mapDerivedCategory.obj K
   have hz : ∀ q : ℤ, (q < a ∨ b < q) →
       IsZero ((DerivedCategory.homologyFunctor _ q).obj RK) := by
     intro q hq
@@ -76,8 +78,9 @@ theorem IsLocallyBoundedCoherent.derivedPushforward [IsLocallyNoetherian Y] [IsP
     have := ha hmem
     have := hb hmem
     omega
-  have hcoh : ∀ q : ℤ, ((DerivedCategory.homologyFunctor _ q).obj RK).IsCoherent := fun q =>
-    ObjectProperty.prop_of_iso (P := SheafOfModules.IsCoherent)
+  have hcoh (q : ℤ) : Root.SheafOfModules.IsCoherent
+      ((DerivedCategory.homologyFunctor (f ⁻¹ᵁ V).toScheme.Modules q).obj RK) :=
+    ObjectProperty.prop_of_iso (P := Root.SheafOfModules.IsCoherent)
       (restrictHomologyIso (f ⁻¹ᵁ V) K q) (Modules.isCoherent_restrict (hM := hK.1 q) _ _)
   have hGE : RK.IsGE a := (DerivedCategory.isGE_iff RK a).2 fun q hq => hz q (Or.inl hq)
   have hLE : RK.IsLE b := (DerivedCategory.isLE_iff RK b).2 fun q hq => hz q (Or.inr hq)
@@ -86,17 +89,17 @@ theorem IsLocallyBoundedCoherent.derivedPushforward [IsLocallyNoetherian Y] [IsP
       (f ∣_ V) RK hcoh (fun j => ?_) a b hGE hLE, fun q =>
       ⟨restrictHomologyIso V _ q ≪≫ (DerivedCategory.homologyFunctor _ q).mapIso
         (schemeDerivedPushforwardRestrictOpensIso f V K)⟩⟩
-  change IsProper ((Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ (f ∣_ V))
+  change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ (f ∣_ V))
   infer_instance
 
 /-- **`Rf_*` commutes with direct sums of objects with locally bounded coherent cohomology**,
 which have quasi-coherent cohomology: [Stacks, Tag 08DZ]. -/
-theorem isIso_sigmaComparison_derivedPushforward [QuasiCompact f] [QuasiSeparated f]
+theorem isIso_sigmaComparison_derivedPushforward [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     {α : Type u} (K : α → DerivedCategory X.Modules) (hK : ∀ k, IsLocallyBoundedCoherent (K k)) :
     IsIso (sigmaComparison (derivedPushforwardModules f) K) :=
   Stacks.Duality.DerivedPushforward.isIso_sigmaComparison_of_isQuasicoherent f K fun k i =>
     have := (hK k).1 i
-    _root_.isQuasicoherent_of_isCoherent _
+    isQuasicoherent_of_isCoherent _
 
 /-- **The parity sums of `Rf_*(ℱ[0])` are the parity sums of the higher direct images.** The
 cohomology of `Rf_*(ℱ[0])` in degree `n` is `R ⁿ f_* ℱ`, which vanishes for `n < 0`. -/
@@ -106,7 +109,7 @@ def paritySumDerivedPushforwardIso (F : X.Modules) (r : ℕ) (hr : r ≤ 1) :
       ProperPushforwardKZero.parityDirectImageSum f F r := by
   let K := (derivedPushforwardModules f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F)
   have e : ∀ n : ℤ, (DerivedCategory.homologyFunctor Y.Modules n).obj K ≅
-      ((Scheme.Modules.pushforward f).rightDerivedPlus n).obj F := fun n =>
+      ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) n)).obj F := fun n =>
     (Stacks.AlgebraicGeometry.ProperSupportCoherent.nonempty_homology_derivedPushforward_single_zero
       f F n).some
   have hz : IsZero (∐ fun k : ULift.{u} ℕ =>
@@ -118,16 +121,16 @@ def paritySumDerivedPushforwardIso (F : X.Modules) (r : ℕ) (hr : r ≤ 1) :
     Limits.Sigma.reindex (Equiv.ulift : ULift.{u} ℕ ≃ ℕ)
       (fun i : ℕ => (DerivedCategory.homologyFunctor Y.Modules (2 * (i : ℤ) + r)).obj K) ≪≫
     Limits.Sigma.mapIso fun i => e _ ≪≫ eqToIso (congrArg
-      (fun n : ℤ => ((Scheme.Modules.pushforward f).rightDerivedPlus n).obj F) (by push_cast; ring))
+      (fun n : ℤ => ((CategoryTheory.Functor.rightDerivedPlus (AlgebraicGeometry.Scheme.Modules.pushforward f) n)).obj F) (by push_cast; ring))
 
 /-- **[Stacks, Tag 0FDL] read through the parity Euler class**: `f_*[ℱ] = χ(Rf_*(ℱ[0]))` for a
 coherent `𝒪_X`-module `ℱ`. -/
-theorem properPushforward_mk_eq [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [IsProper f]
+theorem properPushforward_mk_eq [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper f]
     (F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
     ProperPushforwardKZero.properPushforward f (KZero.mk _ F) =
       parityEulerClass ((derivedPushforwardModules f).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj F.obj)) := by
-  have hF : F.obj.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
+  have hF : (Root.SheafOfModules.IsCoherent F.obj) := CoherentAbelian.isCoherent_of_stacksIsCoherent F.property
   have hK := (isLocallyBoundedCoherent_single F.obj hF).derivedPushforward f
   rw [parityEulerClass_eq hK]
   exact ProperPushforwardKZero.properPushforward_mk f F _ _
@@ -138,8 +141,8 @@ theorem properPushforward_mk_eq [IsLocallyNoetherian X] [IsLocallyNoetherian Y] 
 For `K` with locally bounded coherent cohomology, `f_* χ(K) = χ(Rf_* K)`: the dévissage of
 `χ ∘ Rf_*` reduces it to the parity sums of `K`, placed in degree `0`, where it is
 `properPushforward_mk_eq`. -/
-theorem properPushforward_parityEulerClass [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [IsProper f] (K : DerivedCategory X.Modules) (hK : IsLocallyBoundedCoherent K) :
+theorem properPushforward_parityEulerClass [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.IsProper f] (K : DerivedCategory X.Modules) (hK : IsLocallyBoundedCoherent K) :
     ProperPushforwardKZero.properPushforward f (parityEulerClass K) =
       parityEulerClass ((derivedPushforwardModules f).obj K) := by
   rw [parityEulerClass_map_eq (derivedPushforwardModules f)
@@ -150,3 +153,4 @@ theorem properPushforward_parityEulerClass [IsLocallyNoetherian X] [IsLocallyNoe
   rfl
 
 end AlgebraicGeometry.ParityEulerClass
+end Stacks

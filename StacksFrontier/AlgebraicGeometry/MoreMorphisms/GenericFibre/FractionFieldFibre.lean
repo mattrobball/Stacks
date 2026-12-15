@@ -51,9 +51,10 @@ the restriction of an isomorphism to an open is an isomorphism and an isomorphis
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -69,6 +70,7 @@ theorem CategoryTheory.IsPullback.comp_isIso_right {C : Type*} [Category C] {P X
   exact hpaste.flip
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The fibre over the generic point of the spectrum of a domain is the base change to the
 fraction field.** For `A` a domain with fraction field `K` and any `g : Y ⟶ Spec A`, the two legs
@@ -82,28 +84,28 @@ fractions `K` and `κ(η)` of `A`, the latter being a field of fractions by
 `Spec κ(η)` is the spectrum of the structure map by
 `AlgebraicGeometry.fromSpecResidueField_eq_specMap`. -/
 theorem exists_isIso_isPullback_fiberι_genericPoint {A : Type u} [CommRing A] [IsDomain A]
-    (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of A)) :
-    ∃ i : Spec ((Spec (.of A)).residueField (genericPoint (Spec (.of A)))) ⟶ Spec (.of K),
+    (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) :
+    ∃ i : AlgebraicGeometry.Spec ((AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A)))) ⟶ AlgebraicGeometry.Spec (.of K),
       IsIso i ∧
-      IsPullback (g.fiberι (genericPoint (Spec (.of A))))
-        (g.fiberToSpecResidueField (genericPoint (Spec (.of A))) ≫ i) g
-        (Spec.map (CommRingCat.ofHom (algebraMap A K))) := by
+      IsPullback (g.fiberι (genericPoint (AlgebraicGeometry.Spec (.of A))))
+        (g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A))) ≫ i) g
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))) := by
   have _ : IsDomain (CommRingCat.of A) := inferInstanceAs (IsDomain A)
-  let κ := (Spec (.of A)).residueField (genericPoint (Spec (.of A)))
+  let κ := (AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A)))
   let _ : Algebra (CommRingCat.of A) κ :=
-    specResidueFieldAlgebra (CommRingCat.of A) (genericPoint (Spec (.of A)))
+    specResidueFieldAlgebra (CommRingCat.of A) (genericPoint (AlgebraicGeometry.Spec (.of A)))
   have _ : IsFractionRing (CommRingCat.of A) κ :=
     isFractionRing_specResidueField_genericPoint (CommRingCat.of A)
   let ψ : K ≃ₐ[A] κ := IsLocalization.algEquiv (nonZeroDivisors A) K κ
   let ι : CommRingCat.of K ≅ CommRingCat.of κ := ψ.toRingEquiv.toCommRingCatIso
-  refine ⟨Spec.map ι.hom, inferInstance, IsPullback.comp_isIso_right ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map ι.hom, inferInstance, CategoryTheory.IsPullback.comp_isIso_right ?_⟩
   have hcomp : CommRingCat.ofHom (algebraMap A K) ≫ ι.hom =
       CommRingCat.ofHom (algebraMap (CommRingCat.of A) κ) := by
     ext a
     exact ψ.commutes a
-  rw [← Spec.map_comp, hcomp, ← fromSpecResidueField_eq_specMap]
-  exact isPullback_fiberι_fiberToSpecResidueField g (genericPoint (Spec (.of A)))
+  rw [← AlgebraicGeometry.Spec.map_comp, hcomp, ← fromSpecResidueField_eq_specMap]
+  exact isPullback_fiberι_fiberToSpecResidueField g (genericPoint (AlgebraicGeometry.Spec (.of A)))
 
 /-- **A dense smooth open on a base change to the fraction field gives one on the fibre over the
 generic point.** Let `A` be a domain with fraction field `K`, let `g : Y ⟶ Spec A` and let
@@ -115,24 +117,25 @@ This is the bridge between the two presentations of the generic fibre used in th
 reduced fibre theorem: the first paragraph produces its dense smooth open on a base change along
 `Spec L ⟶ Spec A`, while the later paragraphs read it on `g.fiber (genericPoint (Spec A))`. -/
 theorem exists_dense_open_smooth_fiber_genericPoint_of_isPullback {A : Type u} [CommRing A]
-    [IsDomain A] (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] {Y XK : Scheme.{u}}
-    (g : Y ⟶ Spec (.of A)) {p : XK ⟶ Y} {q : XK ⟶ Spec (.of K)}
-    (sq : IsPullback p q g (Spec.map (CommRingCat.ofHom (algebraMap A K))))
-    (U : XK.Opens) (hU : Dense (U : Set XK)) (hsmooth : Smooth (U.ι ≫ q)) :
-    ∃ V : (g.fiber (genericPoint (Spec (.of A)))).Opens,
-      Dense (V : Set (g.fiber (genericPoint (Spec (.of A))))) ∧
-      Smooth (V.ι ≫ g.fiberToSpecResidueField (genericPoint (Spec (.of A)))) := by
+    [IsDomain A] (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K] {Y XK : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of A)) {p : XK ⟶ Y} {q : XK ⟶ AlgebraicGeometry.Spec (.of K)}
+    (sq : IsPullback p q g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))))
+    (U : XK.Opens) (hU : Dense (U : Set XK)) (hsmooth : AlgebraicGeometry.Smooth (U.ι ≫ q)) :
+    ∃ V : (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of A)))).Opens,
+      Dense (V : Set (g.fiber (genericPoint (AlgebraicGeometry.Spec (.of A))))) ∧
+      AlgebraicGeometry.Smooth (V.ι ≫ g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A)))) := by
   obtain ⟨i, _, sq'⟩ := exists_isIso_isPullback_fiberι_genericPoint K g
-  let e : XK ≅ g.fiber (genericPoint (Spec (.of A))) := sq.isoIsPullback _ _ sq'
-  have hq : e.inv ≫ q = g.fiberToSpecResidueField (genericPoint (Spec (.of A))) ≫ i :=
+  let e : XK ≅ g.fiber (genericPoint (AlgebraicGeometry.Spec (.of A))) := sq.isoIsPullback _ _ sq'
+  have hq : e.inv ≫ q = g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A))) ≫ i :=
     e.inv_comp_eq.2 (sq.isoIsPullback_hom_snd _ _ sq').symm
-  refine ⟨e.inv ⁻¹ᵁ U, hU.preimage (Scheme.homeoOfIso e.symm).isOpenMap, ?_⟩
-  have hsm : Smooth ((e.inv ⁻¹ᵁ U).ι ≫
-      g.fiberToSpecResidueField (genericPoint (Spec (.of A))) ≫ i) := by
-    rw [← hq, ← Category.assoc, ← morphismRestrict_ι e.inv U, Category.assoc]
+  refine ⟨e.inv ⁻¹ᵁ U, hU.preimage (AlgebraicGeometry.Scheme.homeoOfIso e.symm).isOpenMap, ?_⟩
+  have hsm : AlgebraicGeometry.Smooth ((e.inv ⁻¹ᵁ U).ι ≫
+      g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of A))) ≫ i) := by
+    rw [← hq, ← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι e.inv U, Category.assoc]
     exact MorphismProperty.comp_mem _ _ _ inferInstance hsmooth
-  simpa using MorphismProperty.comp_mem @Smooth _ _ hsm (inferInstance : Smooth (inv i))
+  simpa using MorphismProperty.comp_mem @AlgebraicGeometry.Smooth _ _ hsm (inferInstance : AlgebraicGeometry.Smooth (inv i))
 
 end AlgebraicGeometry
 
 end
+end Stacks

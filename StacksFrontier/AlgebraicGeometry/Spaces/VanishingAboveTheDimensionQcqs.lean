@@ -68,14 +68,15 @@ from (1) and (2) by the long exact sequence of the pair, as in the source.
 * [Stacks Project, Tag 0A4R](https://stacks.math.columbia.edu/tag/0A4R)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_restrictPushGlobalSectionsAb
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -89,7 +90,7 @@ attribute [local instance] pointTopology
 
 /-- An algebraic space whose dimension is `⊥` has no points: by Stacks 0A4J its dimension is
 the Krull dimension of its point space, which is at least `0` on a nonempty space. -/
-theorem isEmpty_points_of_dimension_le_bot (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isEmpty_points_of_dimension_le_bot (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X)
     (hdim : dimension B S hS X hX ≤ ⊥) : IsEmpty (points B S hS X) := by
@@ -120,11 +121,11 @@ cohomology is that of the module over the global functions, and it vanishes exac
 underlying abelian group does. -/
 @[stacks 0A4R "part (1)"]
 theorem isZero_rightDerived_globalSectionsFunctor_of_dimension_le (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj) (d : WithBot ℕ∞)
     (hdim : dimension B S hS X.obj X.property ≤ d) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (q : ℕ) (hq : d < q) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (q : ℕ) (hq : d < q) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived q).obj F) := by
   rw [← isZero_rightDerived_globalSectionsAb_iff]
@@ -162,12 +163,12 @@ induction of Stacks 08GP with the Mayer–Vietoris sequence of Stacks 08GW in pl
 excision of Stacks 0A4P. -/
 @[stacks 0A4R "part (2)"]
 theorem surjective_cohomologyRestriction_of_dimension_le (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj) (d : ℕ)
     (hdim : dimension B S hS X.obj X.property ≤ d) {U : AlgebraicSpaces B S hS} (j : U ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom) (hUqc : IsQuasiCompactSpace B S hS U.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Function.Surjective
       (cohomologyRestriction B S hS j (isEtale_of_isOpenImmersion B S hS hj) F d) :=
   (AddCommGrpCat.epi_iff_surjective _).1 ((epi_cohomologyRestriction_iff B S hS j _ F d).2
@@ -193,13 +194,13 @@ clause (1), and the first map is onto, by clause (2) when `q - 1 = d` and becaus
 vanishes by clause (1) on the quasi-compact quasi-separated space `U` when `q - 1 > d`. -/
 @[stacks 0A4R "part (3)"]
 theorem isZero_rightDerived_globalSectionsAbRestrictionKer_of_dimension_le (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj) (d : WithBot ℕ∞)
     (hdim : dimension B S hS X.obj X.property ≤ d) {U : AlgebraicSpaces B S hS} (j : U ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom) (hUqc : IsQuasiCompactSpace B S hS U.obj)
     (F : Modules.{u, u} B S hS X.obj
-        X.property) (hF : F.IsQuasicoherentOnSite) (q : ℕ) (hq : d < q) :
+        X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (q : ℕ) (hq : d < q) :
     IsZero (((globalSectionsAbRestrictionKer B S hS j
       (isEtale_of_isOpenImmersion B S hS hj)).rightDerived q).obj F) := by
   induction d using WithBot.recBotCoe with
@@ -236,3 +237,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

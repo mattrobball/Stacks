@@ -55,11 +55,13 @@ products, built with `TensorProduct.liftAddHom`.
 * [Stacks Project, Tag 023N](https://stacks.math.columbia.edu/tag/023N)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable {A B C D : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing D] [Algebra A B]
   {K L P : Type*} [AddCommGroup K] [Module A K] [Module B K] [IsScalarTower A B K]
@@ -251,3 +253,4 @@ theorem exists_sub_eq_of_cocycle [Module.FaithfullyFlat A B]
 end Module.Descent
 
 end
+end Stacks

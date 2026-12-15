@@ -40,9 +40,10 @@ the direct image followed by the inverse image along the localization morphism `
 * [Stacks Project, Tag 0D8E](https://stacks.math.columbia.edu/tag/0D8E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 universe u
 
@@ -911,7 +912,7 @@ end Descent
 /-- **Restriction of sheaves of sets along a cover-dense functor reflects isomorphisms.** No local
 fullness is needed: a morphism that is bijective on the sections over every object in the image
 is locally injective and locally surjective. -/
-theorem _root_.CategoryTheory.Functor.IsCoverDense.isIso_of_isIso_whiskerLeft_totalSiteDescent.{w,
+theorem _root_.Stacks.CategoryTheory.Functor.IsCoverDense.isIso_of_isIso_whiskerLeft_totalSiteDescent.{w,
     v₁, u₁}
     {C' : Type u₁} [Category.{v₁} C'] {D : Type w} [SmallCategory D] (G : C' ⥤ D)
     (K : GrothendieckTopology D) [G.IsCoverDense K] {F F' : Sheaf K (Type w)} (α : F ⟶ F')
@@ -1170,3 +1171,4 @@ end Sections
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

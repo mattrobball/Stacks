@@ -52,23 +52,25 @@ apply with no transport. The invertibility of the pullbacks is the instance
 * [Stacks Project, Tag 0B8L](https://stacks.math.columbia.edu/tag/0B8L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The pullback of a relatively ample module to a cartesian square over an affine scheme is
 ample.** For a cartesian square with sides `q : Z ⟶ V`, `g : Z ⟶ S'`, `f : V ⟶ Y` and
 `y : S' ⟶ Y`, with `S'` affine, if `𝓗` is ample relative to `f` then `q^* 𝓗` is ample. -/
 theorem Scheme.Modules.isAmple_pullback_of_isRelativelyAmple_of_isPullback
-    {V Y Z S' : Scheme.{u}} {f : V ⟶ Y} {y : S' ⟶ Y} {q : Z ⟶ V} {g : Z ⟶ S'} [IsAffine S']
+    {V Y Z S' : AlgebraicGeometry.Scheme.{u}} {f : V ⟶ Y} {y : S' ⟶ Y} {q : Z ⟶ V} {g : Z ⟶ S'} [AlgebraicGeometry.IsAffine S']
     (hsq : IsPullback q g f y) (H : V.Modules)
     [SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property H]
     (hH : Stacks.RelativeAmple.IsRelativelyAmple f H) :
-    Scheme.Modules.IsAmple Z ((Scheme.Modules.pullback q).obj H) :=
+    Scheme.Modules.IsAmple Z ((AlgebraicGeometry.Scheme.Modules.pullback q).obj H) :=
   Scheme.Modules.isAmple_of_isRelativelyAmple g _
     (Stacks.AmpleBridge.isRelativelyAmple_pullbackModule_of_isPullback hsq H hH)
 
@@ -77,21 +79,21 @@ every closed subscheme of a fibre.** For `f : V ⟶ Y` projective there is an in
 `𝓗` on `V` such that for every field `K`, every point `y : Spec K ⟶ Y` and every cartesian square
 `Z = V ×_Y Spec K` with projection `q : Z ⟶ V`, the pullback `q^* 𝓗` is invertible and ample on
 `Z`, and so is its pullback along every closed immersion `j : W ⟶ Z`. -/
-theorem IsProjective.exists_isAmple_pullback_of_isPullback {V Y : Scheme.{u}} {f : V ⟶ Y}
+theorem IsProjective.exists_isAmple_pullback_of_isPullback {V Y : AlgebraicGeometry.Scheme.{u}} {f : V ⟶ Y}
     (hf : IsProjective f) :
     ∃ (H : V.Modules) (hH : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property H),
       letI := hH
-      ∀ (K : Type u) [Field K] (y : Spec (.of K) ⟶ Y) {Z : Scheme.{u}} (q : Z ⟶ V)
-        (g : Z ⟶ Spec (.of K)), IsPullback q g f y →
+      ∀ (K : Type u) [Field K] (y : AlgebraicGeometry.Spec (.of K) ⟶ Y) {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ V)
+        (g : Z ⟶ AlgebraicGeometry.Spec (.of K)), IsPullback q g f y →
         SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
-            ((Scheme.Modules.pullback q).obj H) ∧
-          Scheme.Modules.IsAmple Z ((Scheme.Modules.pullback q).obj H) ∧
-          ∀ {W : Scheme.{u}} (j : W ⟶ Z) [IsClosedImmersion j],
+            ((AlgebraicGeometry.Scheme.Modules.pullback q).obj H) ∧
+          Scheme.Modules.IsAmple Z ((AlgebraicGeometry.Scheme.Modules.pullback q).obj H) ∧
+          ∀ {W : AlgebraicGeometry.Scheme.{u}} (j : W ⟶ Z) [AlgebraicGeometry.IsClosedImmersion j],
             Scheme.Modules.IsAmple W
-              ((Scheme.Modules.pullback j).obj ((Scheme.Modules.pullback q).obj H)) := by
+              ((AlgebraicGeometry.Scheme.Modules.pullback j).obj ((AlgebraicGeometry.Scheme.Modules.pullback q).obj H)) := by
   obtain ⟨H, hH, hamp⟩ := hf.isQuasiProjective.exists_isRelativelyAmple
   refine ⟨H, hH, fun K _ y Z q g hsq => ?_⟩
-  have hZ : Scheme.Modules.IsAmple Z ((Scheme.Modules.pullback q).obj H) :=
+  have hZ : Scheme.Modules.IsAmple Z ((AlgebraicGeometry.Scheme.Modules.pullback q).obj H) :=
     Scheme.Modules.isAmple_pullback_of_isRelativelyAmple_of_isPullback hsq H hamp
   exact ⟨inferInstance, hZ, fun j _ =>
     Scheme.Modules.isAmple_modulePullback_of_isClosedImmersion j _ hZ⟩
@@ -99,3 +101,4 @@ theorem IsProjective.exists_isAmple_pullback_of_isPullback {V Y : Scheme.{u}} {f
 end AlgebraicGeometry
 
 end
+end Stacks

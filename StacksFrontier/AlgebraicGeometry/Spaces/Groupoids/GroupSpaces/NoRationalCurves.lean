@@ -116,31 +116,33 @@ so is `f`.
 * [Stacks Project, Tag 0AEN](https://stacks.math.columbia.edu/tag/0AEN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open scoped CategoryTheory.MonObj
 
 universe w v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The projective line on the big fppf site over a field -/
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- The functor of points of the projective line over `k`, restricted to the big fppf site
 over `Spec k`. -/
 noncomputable abbrev projectiveLineFunctor :
-    (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
+    (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
   (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
-    (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)))
+    (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- The power of the projective line indexed by a small type. -/
 noncomputable abbrev projectiveLinePower (α : Type v) [Small.{u} α] :
-    (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
+    (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u :=
   ∏ᶜ (fun _ : α => projectiveLineFunctor k B hk)
 
 /-- The projection of a finite power of the projective line onto the coordinates indexed by a
@@ -172,24 +174,24 @@ noncomputable def projectiveLinePowerOverBase (n : ℕ) :
 /-- Projective space over a field has a rational point, hence its structure morphism has a
 section. -/
 private theorem exists_projectiveSpace_section (n : ℕ) :
-    ∃ s : Spec (CommRingCat.of k) ⟶ projectiveSpaceOverRing n (CommRingCat.of k),
-      s ≫ (projectiveSpaceOverRing n (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) = 𝟙 _ :=
-  ⟨pullback.lift (𝟙 _) (allOnesPointAtUniverse (Spec (CommRingCat.of k)) n)
+    ∃ s : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ projectiveSpaceOverRing n (CommRingCat.of k),
+      s ≫ (projectiveSpaceOverRing n (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) = 𝟙 _ :=
+  ⟨pullback.lift (𝟙 _) (allOnesPointAtUniverse (AlgebraicGeometry.Spec (CommRingCat.of k)) n)
     (terminal.hom_ext _ _), pullback.lift_fst _ _ _⟩
 
 /-- The projective line over a field is not finite over that field: a finite morphism to a
 discrete space has discrete source, whereas `ℙ¹_k` has topological Krull dimension `1`. -/
 private theorem not_isFinite_projectiveLine :
     ¬ _root_.AlgebraicGeometry.IsFinite
-      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) := by
+      (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) := by
   intro hf
   let := hf
-  let p := projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)
+  let p := projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)
   have hd : _root_.IsDiscrete
       (Set.univ : Set (projectiveSpaceOverRing 1 (CommRingCat.of k))) := by
     simpa only [Set.preimage_univ] using p.isDiscrete_preimage
       (isDiscrete_univ_iff.mpr
-        (inferInstance : DiscreteTopology (Spec (CommRingCat.of k))))
+        (inferInstance : DiscreteTopology (AlgebraicGeometry.Spec (CommRingCat.of k))))
   let := isDiscrete_univ_iff.mp hd
   have h := topologicalKrullDim_zero_of_discreteTopology
     (projectiveSpaceOverRing 1 (CommRingCat.of k))
@@ -201,23 +203,23 @@ include hk in
 containing `Spec k`: it is proper, hence of finite type and quasi-compact, over `Spec k`. -/
 theorem projectiveLine_mem_site :
     B.Contains (projectiveSpaceOverRing 1 (CommRingCat.of k)) := by
-  let S := Spec (CommRingCat.of k)
+  let S := AlgebraicGeometry.Spec (CommRingCat.of k)
   let P := projectiveSpaceOverRing 1 (CommRingCat.of k)
   let : _root_.AlgebraicGeometry.IsProper (P ↘ S) := inferInstance
-  change P.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size P) < B.cutoff
   exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (P ↘ S) hk
 
 /-- The projective line over `k`, as an object of the big fppf site over `Spec k`. -/
 noncomputable def projectiveLineSiteObject :
-    BigFppfOver B (Spec (CommRingCat.of k)) hk :=
+    BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk :=
   Over.mk (ObjectProperty.homMk
-    (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) :
+    (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) :
     B.obj (projectiveLine_mem_site k B hk) ⟶ B.obj hk)
 
 /-- A finite power of the projective line, as an object of the big fppf site over `Spec k`. -/
 noncomputable def projectiveLinePowerSiteObject (n : ℕ) :
-    BigFppfOver B (Spec (CommRingCat.of k)) hk := by
-  let C := BigFppfOver B (Spec (CommRingCat.of k)) hk
+    BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk := by
+  let C := BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
   letI : HasBinaryProducts C := hasBinaryProducts_of_hasTerminal_and_pullbacks C
   letI : HasFiniteProducts C := hasFiniteProducts_of_has_binary_and_terminal
   exact ∏ᶜ (fun _ : Fin n => projectiveLineSiteObject k B hk)
@@ -260,7 +262,7 @@ private theorem comp_eq_id_of_conj {C : Type*} [Category C] {A A' D : C}
 
 section SiteProducts
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an object of the big fppf site factors through any morphism
 out of it. -/
@@ -314,14 +316,14 @@ composite with that retraction lands in a fibre over the base, then `X` is finit
 
 The retraction exhibits `X` as a closed subspace of the base change, which is finite
 over `S`. -/
-private theorem isFinite_of_retract_in_finite_fiber [IsAffine S] (X : BigFppfOver B S hS)
+private theorem isFinite_of_retract_in_finite_fiber [AlgebraicGeometry.IsAffine S] (X : BigFppfOver B S hS)
     {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Y ⟶ Z) (hg : IsFinite B S hS g)
     (d : yoneda.obj X ⟶ Y) (r : Y ⟶ yoneda.obj X) (hdr : d ≫ r = 𝟙 _)
     (c : yoneda.obj (Over.mk (𝟙 (B.obj hS))) ⟶ Z)
     (hdg : d ≫ g = yoneda.map (Over.homMk X.hom) ≫ c) :
     _root_.AlgebraicGeometry.IsFinite (B.inclusion.map X.hom) := by
   obtain ⟨V, p, i, _, hp, hpb⟩ := hg (Over.mk (𝟙 (B.obj hS)))
-    (inferInstance : IsAffine S) c
+    (inferInstance : AlgebraicGeometry.IsAffine S) c
   let l := hpb.lift d (yoneda.map (Over.homMk X.hom)) hdg
   let a : X ⟶ V := yoneda.preimage l
   let b : V ⟶ X := yoneda.preimage (i ≫ r)
@@ -357,7 +359,7 @@ end SiteProducts
 corresponding object of the big fppf site over `Spec k`. -/
 noncomputable def projectiveLineRestrictedYonedaIso :
     projectiveLineFunctor k B hk ≅ yoneda.obj (projectiveLineSiteObject k B hk) := by
-  let F : BigFppfOver B (Spec (CommRingCat.of k)) hk ⥤ Over (Spec (CommRingCat.of k)) :=
+  let F : BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk ⥤ Over (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     Over.post (X := B.obj hk) B.inclusion
   letI : B.inclusion.Full := by infer_instance
   letI : B.inclusion.Faithful := by infer_instance
@@ -377,7 +379,7 @@ by the corresponding finite power in the big fppf site over `Spec k`. -/
 noncomputable def projectiveLinePowerRepresentationIso (n : ℕ) :
     projectiveLinePower k B hk (Fin n) ≅
       yoneda.obj (projectiveLinePowerSiteObject k B hk n) := by
-  let C := BigFppfOver B (Spec (CommRingCat.of k)) hk
+  let C := BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
   letI : HasBinaryProducts C := hasBinaryProducts_of_hasTerminal_and_pullbacks C
   letI : HasFiniteProducts C := hasFiniteProducts_of_has_binary_and_terminal
   let D : Discrete (Fin n) ⥤ C := Discrete.functor fun _ => projectiveLineSiteObject k B hk
@@ -429,36 +431,36 @@ private theorem pairCoordinates_proj
 /-- The structure morphism of a finite power of the projective line, as a morphism in the big
 fppf site, is proper. -/
 private theorem isProper_yoneda_map_power (n : ℕ) :
-    IsProper B (Spec (CommRingCat.of k)) hk
+    IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.map (Over.homMk (projectiveLinePowerSiteObject k B hk n).hom :
         projectiveLinePowerSiteObject k B hk n ⟶ Over.mk (𝟙 (B.obj hk)))) := by
-  let : HasBinaryProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  let : HasBinaryProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  let : HasFiniteProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  let : HasFiniteProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasFiniteProducts_of_has_binary_and_terminal
-  exact isProper_yoneda_map B (Spec (CommRingCat.of k)) hk _
-    (isProper_site_power B (Spec (CommRingCat.of k)) hk (projectiveLineSiteObject k B hk)
+  exact isProper_yoneda_map B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
+    (isProper_site_power B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLineSiteObject k B hk)
       (inferInstance : _root_.AlgebraicGeometry.IsProper
-        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))) n)
+        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))) n)
 
 /-- A separated morphism between algebraic spaces over `Spec k` is decent. -/
-private theorem isDecent_of_isSeparated {X Y : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤
-      Type u} (hX : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Y) (f : X ⟶ Y)
-    (hf : IsSeparated B (Spec (CommRingCat.of k)) hk f) :
-    IsDecent B (Spec (CommRingCat.of k)) hk f :=
-  isDecent_of_isReasonable B (Spec (CommRingCat.of k)) hk hX hY f
-    (isReasonable_of_isVeryReasonable B (Spec (CommRingCat.of k)) hk hX hY
-      (isVeryReasonable_of_isQuasiSeparated B (Spec (CommRingCat.of k)) hk hX hY
-        (isQuasiSeparated_of_isSeparated B (Spec (CommRingCat.of k)) hk hf)))
+private theorem isDecent_of_isSeparated {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤
+      Type u} (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Y) (f : X ⟶ Y)
+    (hf : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk f) :
+    IsDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk f :=
+  isDecent_of_isReasonable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hY f
+    (isReasonable_of_isVeryReasonable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hY
+      (isVeryReasonable_of_isQuasiSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hY
+        (isQuasiSeparated_of_isSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hf)))
 
 /-- Composing a finite morphism with an isomorphism on the left gives a finite morphism. -/
-private theorem isFinite_iso_hom_comp {X Y Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤
-      Type u} (e : X ≅ Y) {g : Y ⟶ Z} (hg : IsFinite B (Spec (CommRingCat.of k)) hk g) :
-    IsFinite B (Spec (CommRingCat.of k)) hk (e.hom ≫ g) :=
-  isFinite_comp B (Spec (CommRingCat.of k)) hk
-    (isFinite_of_isClosedImmersion B (Spec (CommRingCat.of k)) hk e.hom
-      (isClosedImmersion_of_isIso B (Spec (CommRingCat.of k)) hk e.hom)) hg
+private theorem isFinite_iso_hom_comp {X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤
+      Type u} (e : X ≅ Y) {g : Y ⟶ Z} (hg : IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g) :
+    IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (e.hom ≫ g) :=
+  isFinite_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (isFinite_of_isClosedImmersion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e.hom
+      (isClosedImmersion_of_isIso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e.hom)) hg
 
 /-! ### Finite fibres make a morphism out of a power of the projective line finite -/
 
@@ -487,62 +489,62 @@ means that `w` is quasi-finite at every point above it — these are the implica
 point, so `w` is quasi-finite at every point of its source, hence locally quasi-finite by
 Stacks 040Z and finite by Stacks 0A4X. -/
 private theorem isFinite_of_finite_fibres_fin (n : ℕ)
-    (Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (w : projectiveLinePower k B hk (Fin n) ⟶ Z)
-    (hfib : ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-      {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) |
-        pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) w x =
+    (hfib : ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) w x =
           y}.Finite) :
-    IsFinite B (Spec (CommRingCat.of k)) hk w := by
+    IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w := by
   classical
-  let : HasBinaryProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  let : HasBinaryProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  let : HasFiniteProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  let : HasFiniteProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasFiniteProducts_of_has_binary_and_terminal
   let X := projectiveLinePower k B hk (Fin n)
   let XO := projectiveLinePowerSiteObject k B hk n
   let e : X ≅ yoneda.obj XO := projectiveLinePowerRepresentationIso k B hk n
   let pX : XO ⟶ Over.mk (𝟙 (B.obj hk)) := Over.homMk XO.hom
-  have hT : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+  have hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (Over.mk (𝟙 (B.obj hk)))) :=
-    isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _
-  have hX : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk X :=
-    isAlgebraicSpace_of_iso B (Spec (CommRingCat.of k)) hk e.symm
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk XO)
-  have hpX : IsProper B (Spec (CommRingCat.of k)) hk (yoneda.map pX) :=
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _
+  have hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X :=
+    isAlgebraicSpace_of_iso B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e.symm
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk XO)
+  have hpX : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (yoneda.map pX) :=
     isProper_yoneda_map_power k B hk n
   have hbase : w ≫ z = e.hom ≫ yoneda.map pX := (base_isTerminal k B hk).hom_ext _ _
-  have hwz : IsProper B (Spec (CommRingCat.of k)) hk (w ≫ z) := by
+  have hwz : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (w ≫ z) := by
     rw [hbase]
-    exact (isProper_isIso_comp_iff B (Spec (CommRingCat.of k)) hk e.hom (yoneda.map pX)).2 hpX
-  have hwproper : IsProper B (Spec (CommRingCat.of k)) hk w :=
-    isProper_of_comp_of_isSeparated B (Spec (CommRingCat.of k)) hk hX hZ hT w z hwz hsep
-  have hwlft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk w := hwproper.2.1.1
-  have hwdecent : IsDecent B (Spec (CommRingCat.of k)) hk w :=
+    exact (isProper_isIso_comp_iff B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk e.hom (yoneda.map pX)).2 hpX
+  have hwproper : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w :=
+    isProper_of_comp_of_isSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ hT w z hwz hsep
+  have hwlft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w := hwproper.2.1.1
+  have hwdecent : IsDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w :=
     isDecent_of_isSeparated k B hk hX hZ w hwproper.1
-  have hzdecent : IsDecent B (Spec (CommRingCat.of k)) hk z :=
+  have hzdecent : IsDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z :=
     isDecent_of_isSeparated k B hk hZ hT z hsep
-  have hZdec : IsDecentSpace B (Spec (CommRingCat.of k)) hk Z :=
-    isDecentSpace_of_isDecent B (Spec (CommRingCat.of k)) hk hZ hT z
-      (isDecentSpace_yoneda B (Spec (CommRingCat.of k)) hk _) hzdecent
-  have hXdec : IsDecentSpace B (Spec (CommRingCat.of k)) hk X :=
-    isDecentSpace_of_isDecent B (Spec (CommRingCat.of k)) hk hX hZ w hZdec hwdecent
-  have hlqf : IsLocallyQuasiFinite B (Spec (CommRingCat.of k)) hk w := by
-    refine (isLocallyQuasiFinite_iff_forall_isQuasiFiniteAt B (Spec (CommRingCat.of k)) hk
+  have hZdec : IsDecentSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z :=
+    isDecentSpace_of_isDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hZ hT z
+      (isDecentSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) hzdecent
+  have hXdec : IsDecentSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X :=
+    isDecentSpace_of_isDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ w hZdec hwdecent
+  have hlqf : IsLocallyQuasiFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w := by
+    refine (isLocallyQuasiFinite_iff_forall_isQuasiFiniteAt B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       hX hZ w).2 fun x ↦ ?_
-    obtain ⟨p, hp⟩ := Quot.exists_rep (pointsMap B (Spec (CommRingCat.of k)) hk X w x)
-    have hx : x ∈ setFibre B (Spec (CommRingCat.of k)) hk w p := hp.symm
+    obtain ⟨p, hp⟩ := Quot.exists_rep (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X w x)
+    have hx : x ∈ setFibre B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w p := hp.symm
     have hfieldfin := finite_univ_points_fieldFibre_of_finite_setFibre_of_isDecent B
-      (Spec (CommRingCat.of k)) hk hX hZ w p hwlft hXdec hZdec
-      (hfib (p.class B (Spec (CommRingCat.of k)) hk Z))
+      (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ w p hwlft hXdec hZdec
+      (hfib (p.class B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z))
     exact (isDiscreteFieldFibrePoints_iff_isQuasiFiniteAboveFieldValuedPoint B
-        (Spec (CommRingCat.of k)) hk hX hZ hwlft p).mp
-      (discreteTopology_points_fieldFibre_of_finite_of_isDecent B (Spec (CommRingCat.of k)) hk
+        (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ hwlft p).mp
+      (discreteTopology_points_fieldFibre_of_finite_of_isDecent B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
         hX hZ w p hwlft hwdecent hfieldfin) x hx
-  exact isFinite_of_isProper_of_isLocallyQuasiFinite B (Spec (CommRingCat.of k)) hk hX hZ w
+  exact isFinite_of_isProper_of_isLocallyQuasiFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX hZ w
     hwproper hlqf
 
 /-- A morphism `w` from the power of the projective line indexed by a finite type `α` to an
@@ -550,41 +552,41 @@ algebraic space `Z` which is separated over `k` and all of whose fibres on point
 finite: reindex the power by `Fin (Nat.card α)`, which multiplies `w` by an isomorphism and so
 changes neither the fibres nor the finiteness, and apply the case of an index `Fin n`. -/
 private theorem isFinite_of_finite_fibres (α : Type v) [Small.{u} α] [Finite α]
-    (Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (w : projectiveLinePower k B hk α ⟶ Z)
-    (hfib : ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-      {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
-        pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) w x =
+    (hfib : ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) w x =
           y}.Finite) :
-    IsFinite B (Spec (CommRingCat.of k)) hk w := by
+    IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk w := by
   let e : projectiveLinePower k B hk α ≅ projectiveLinePower k B hk (Fin (Nat.card α)) :=
     projectiveLinePowerReindexIso k B hk (Finite.equivFin α)
-  have hcomp := pointsMap_comp B (Spec (CommRingCat.of k)) hk
+  have hcomp := pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
     (projectiveLinePower k B hk (Fin (Nat.card α))) e.inv e.hom
   rw [e.inv_hom_id, pointsMap_id] at hcomp
-  have hinj : Function.Injective (pointsMap B (Spec (CommRingCat.of k)) hk
+  have hinj : Function.Injective (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (projectiveLinePower k B hk (Fin (Nat.card α))) e.inv) :=
     (Function.leftInverse_iff_comp.2 hcomp.symm).injective
-  have hfib' : ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-      {x : points B (Spec (CommRingCat.of k)) hk
+  have hfib' : ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (projectiveLinePower k B hk (Fin (Nat.card α))) |
-        pointsMap B (Spec (CommRingCat.of k)) hk
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (projectiveLinePower k B hk (Fin (Nat.card α))) (e.inv ≫ w) x = y}.Finite := by
     intro y
-    have hset : {x : points B (Spec (CommRingCat.of k)) hk
+    have hset : {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (projectiveLinePower k B hk (Fin (Nat.card α))) |
-        pointsMap B (Spec (CommRingCat.of k)) hk
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
           (projectiveLinePower k B hk (Fin (Nat.card α))) (e.inv ≫ w) x = y} =
-        pointsMap B (Spec (CommRingCat.of k)) hk
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
             (projectiveLinePower k B hk (Fin (Nat.card α))) e.inv ⁻¹'
-          {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
-            pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) w x = y} := by
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk α) w x = y} := by
       ext x
       simp only [Set.mem_ofPred_eq, Set.mem_preimage,
-        pointsMap_comp B (Spec (CommRingCat.of k)) hk _ e.inv w, Function.comp_apply]
+        pointsMap_comp B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ e.inv w, Function.comp_apply]
     rw [hset]
     exact (hfib y).preimage hinj.injOn
   have hfin := isFinite_of_finite_fibres_fin k B hk (Nat.card α) Z hZ z hsep (e.inv ≫ w) hfib'
@@ -607,33 +609,33 @@ finite. That such a second morphism is then finite — the rest of 0AEM — is p
 This is the component carrying no tag; Stacks 0AEN itself, with `h0AEMfibres` discharged, is
 `AlgebraicGeometry.Space.morphism_projectiveLine_constant`. -/
 theorem morphism_projectiveLine_eq_constant
-    (G : GroupAlgebraicSpace B (Spec (CommRingCat.of k)) hk
+    (G : GroupAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
       (yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-      (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _))
-    (hsep : IsSeparatedOver B (Spec (CommRingCat.of k)) hk G.obj.X.left)
-    (hft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk G.obj.X.hom)
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _))
+    (hsep : IsSeparatedOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G.obj.X.left)
+    (hft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G.obj.X.hom)
     (h0AEMfibres : ∀ n : ℕ, 0 < n →
-      ∀ Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u,
-        IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z →
+      ∀ Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u,
+        IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z →
         ∀ z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))),
-          IsSeparated B (Spec (CommRingCat.of k)) hk z →
-          IsFiniteType B (Spec (CommRingCat.of k)) hk z →
+          IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z →
+          IsFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z →
           ∀ w : projectiveLinePower k B hk (Fin n) ⟶ Z,
             ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
               w = coordinateProjection k B hk n I ≫ g ∧
-                ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-                  {x : points B (Spec (CommRingCat.of k)) hk
+                ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+                  {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
                       (projectiveLinePower k B hk I) |
-                    pointsMap B (Spec (CommRingCat.of k)) hk
+                    pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
                       (projectiveLinePower k B hk I) g x = y}.Finite)
     (f : projectiveLineOverBase k B hk ⟶ G.obj.X) :
     ∃ c : yoneda.obj (Over.mk (𝟙 (B.obj hk))) ⟶ G.obj.X.left,
       c ≫ G.obj.X.hom = 𝟙 _ ∧
         f.left = (projectiveLineOverBase k B hk).hom ≫ c := by
   classical
-  let : HasBinaryProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  let : HasBinaryProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  let : HasFiniteProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  let : HasFiniteProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasFiniteProducts_of_has_binary_and_terminal
   let L := projectiveLineOverBase k B hk
   let T := yoneda.obj (Over.mk (𝟙 (B.obj hk)))
@@ -658,31 +660,31 @@ theorem morphism_projectiveLine_eq_constant
     simp [q, d, MonObj.comp_mul, GrpObj.comp_inv, ← Category.assoc, pairCoordinates_proj]
   let X := projectiveLinePowerSiteObject k B hk 2
   let e := projectiveLinePowerRepresentationIso k B hk 2
-  let hX := isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk X
-  let hT := isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk (Over.mk (𝟙 (B.obj hk)))
+  let hX := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X
+  let hT := isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (Over.mk (𝟙 (B.obj hk)))
   let pX : X ⟶ Over.mk (𝟙 (B.obj hk)) := Over.homMk X.hom
-  have hp : IsProper B (Spec (CommRingCat.of k)) hk (yoneda.map pX) :=
+  have hp : IsProper B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (yoneda.map pX) :=
     isProper_yoneda_map_power k B hk 2
-  have hsep' : IsSeparated B (Spec (CommRingCat.of k)) hk G.obj.X.hom :=
-    (isSeparatedOver_iff_isSeparated_of_isTerminal B (Spec (CommRingCat.of k)) hk ht
+  have hsep' : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G.obj.X.hom :=
+    (isSeparatedOver_iff_isSeparated_of_isTerminal B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk ht
       G.obj.X.hom).mp hsep
   let F := e.inv ≫ q.left
-  let Zsub := schemeTheoreticImageSubfunctor B (Spec (CommRingCat.of k)) hk F
-  let qZ := toSchemeTheoreticImage B (Spec (CommRingCat.of k)) hk F
+  let Zsub := schemeTheoreticImageSubfunctor B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk F
+  let qZ := toSchemeTheoreticImage B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk F
   let q2Z := e.hom ≫ qZ
-  have hZalg : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Zsub.toFunctor :=
-    (isClosedSubspace_schemeTheoreticImageSubfunctor B (Spec (CommRingCat.of k)) hk F
+  have hZalg : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Zsub.toFunctor :=
+    (isClosedSubspace_schemeTheoreticImageSubfunctor B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk F
       G.property).1
   have hqZ : q2Z ≫ Zsub.ι = q.left := by
     have hassoc : q2Z ≫ Zsub.ι = e.hom ≫ (qZ ≫ Zsub.ι) := Category.assoc _ _ _
     rw [hassoc, toSchemeTheoreticImage_ι]
     exact e.hom_inv_id_assoc q.left
   have hz := isProper_schemeTheoreticImageSubfunctor_inclusion_comp B
-    (Spec (CommRingCat.of k)) hk hX G.property hT F (yoneda.map pX) G.obj.X.hom
+    (AlgebraicGeometry.Spec (CommRingCat.of k)) hk hX G.property hT F (yoneda.map pX) G.obj.X.hom
     (ht.hom_ext _ _) hp hsep' hft
   obtain ⟨I, g, hfac, hgfib⟩ := h0AEMfibres 2 (by decide) Zsub.toFunctor hZalg
     (Zsub.ι ≫ G.obj.X.hom) hz.1 hz.2.1 q2Z
-  have hg : IsFinite B (Spec (CommRingCat.of k)) hk g :=
+  have hg : IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g :=
     isFinite_of_finite_fibres k B hk I Zsub.toFunctor hZalg (Zsub.ι ≫ G.obj.X.hom) hz.1 g hgfib
   have hI : I = ∅ := by
     by_contra hi
@@ -734,7 +736,7 @@ theorem morphism_projectiveLine_eq_constant
             ((Category.assoc _ _ _).trans
               ((congrArg (fun z => d.left ≫ z) hfac.symm).trans hdconst))).trans
           ((Category.assoc _ _ _).symm.trans (congrArg (fun z => z ≫ cZ) ht')))
-    have hfinite := isFinite_of_retract_in_finite_fiber B (Spec (CommRingCat.of k)) hk X1
+    have hfinite := isFinite_of_retract_in_finite_fiber B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk X1
       g hg δ r hdr cZ hδ
     have hfiniteP : _root_.AlgebraicGeometry.IsFinite
         (B.inclusion.map (projectiveLineSiteObject k B hk).hom) := by
@@ -769,40 +771,40 @@ theorem morphism_projectiveLine_eq_constant
 its powers and the group algebraic space written out in full. -/
 example
     (G : ObjectProperty.FullSubcategory
-      ((fun G => IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk G.X.left :
+      ((fun G => IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk G.X.left :
         ObjectProperty (Grp (Over (yoneda.obj (Over.mk (𝟙 (B.obj hk)))))))))
-    (hsep : IsClosedImmersion B (Spec (CommRingCat.of k)) hk (diag G.obj.X.left))
-    (hft : HoldsOnEveryEtaleChart B (Spec (CommRingCat.of k)) hk
-      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (hsep : IsClosedImmersion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (diag G.obj.X.left))
+    (hft : HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+      (@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       G.obj.X.hom)
     (h0AEMfibres : ∀ n : ℕ, 0 < n →
-      ∀ Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u,
-        IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z →
+      ∀ Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u,
+        IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z →
         ∀ z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))),
-          IsSeparated B (Spec (CommRingCat.of k)) hk z →
-          IsFiniteType B (Spec (CommRingCat.of k)) hk z →
+          IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z →
+          IsFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z →
           ∀ w : (∏ᶜ fun _ : Fin n => (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
               (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘
-                Spec (CommRingCat.of k)))) ⟶ Z,
+                AlgebraicGeometry.Spec (CommRingCat.of k)))) ⟶ Z,
             ∃ (I : Finset (Fin n))
               (g : (∏ᶜ fun _ : I => (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
                 (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘
-                  Spec (CommRingCat.of k)))) ⟶ Z),
+                  AlgebraicGeometry.Spec (CommRingCat.of k)))) ⟶ Z),
               w = Pi.map' (fun i : I => (i : Fin n)) (fun _ => 𝟙 _) ≫ g ∧
-                ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-                  {x : points B (Spec (CommRingCat.of k)) hk
+                ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+                  {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
                       (∏ᶜ fun _ : I => (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
                         (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘
-                          Spec (CommRingCat.of k)))) |
-                    pointsMap B (Spec (CommRingCat.of k)) hk
+                          AlgebraicGeometry.Spec (CommRingCat.of k)))) |
+                    pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
                       (∏ᶜ fun _ : I => (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
                         (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘
-                          Spec (CommRingCat.of k)))) g x = y}.Finite)
+                          AlgebraicGeometry.Spec (CommRingCat.of k)))) g x = y}.Finite)
     (f : Over.mk
         (((Over.mkIdTerminal : IsTerminal (Over.mk (𝟙 (B.obj hk)))).isTerminalObj yoneda
             (Over.mk (𝟙 (B.obj hk)))).from
           (∏ᶜ fun _ : Fin 1 => (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
-            (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))))) ⟶
+            (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))))) ⟶
       G.obj.X) :
     ∃ c : yoneda.obj (Over.mk (𝟙 (B.obj hk))) ⟶ G.obj.X.left,
       c ≫ G.obj.X.hom = 𝟙 (yoneda.obj (Over.mk (𝟙 (B.obj hk)))) ∧
@@ -811,7 +813,7 @@ example
               (Over.mk (𝟙 (B.obj hk)))).from
             (∏ᶜ fun _ : Fin 1 => (Over.post B.inclusion).op ⋙ yoneda.obj (Over.mk
               (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘
-                Spec (CommRingCat.of k))))) ≫ c :=
+                AlgebraicGeometry.Spec (CommRingCat.of k))))) ≫ c :=
   morphism_projectiveLine_eq_constant k B hk G hsep hft h0AEMfibres f
 
 /-! ### Factoring a morphism out of a finite power of the projective line -/
@@ -851,19 +853,19 @@ by `w`, which is finite because an isomorphism is a closed immersion and therefo
 This is a component carrying no tag; Stacks 0AEM itself is
 `AlgebraicGeometry.Space.exists_coordinateProjection_isFinite`. -/
 theorem exists_coordinateProjection_isFinite_of_finite_fibres (n : ℕ) (_hn : 0 < n)
-    (Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (_hft : IsFiniteType B (Spec (CommRingCat.of k)) hk z)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (_hft : IsFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (w : projectiveLinePower k B hk (Fin n) ⟶ Z)
-    (hfib : ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-      {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) |
-        pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) w x =
+    (hfib : ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+      {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) |
+        pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk (Fin n)) w x =
           y}.Finite) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       w = coordinateProjection k B hk n I ≫ g ∧
-        IsFinite B (Spec (CommRingCat.of k)) hk g := by
+        IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g := by
   classical
   -- the projection onto all `n` coordinates is an isomorphism
   let eu := coordinateProjectionUnivIso k B hk n
@@ -886,21 +888,21 @@ This is a component carrying no tag; Stacks 0AEM itself, with the contraction st
 is `AlgebraicGeometry.Space.exists_coordinateProjection_isFinite`. -/
 theorem exists_coordinateProjection_isFinite_of_exists_finite_fibres
     (n : ℕ) (_hn : 0 < n)
-    (Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
+    (Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
     (z : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hk))))
-    (hsep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (_hft : IsFiniteType B (Spec (CommRingCat.of k)) hk z)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (_hft : IsFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     (w : projectiveLinePower k B hk (Fin n) ⟶ Z)
     (hcontraction : ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       w = coordinateProjection k B hk n I ≫ g ∧
-        ∀ y : points B (Spec (CommRingCat.of k)) hk Z,
-          {x : points B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
-            pointsMap B (Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
+        ∀ y : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z,
+          {x : points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) |
+            pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (projectiveLinePower k B hk I) g x =
               y}.Finite) :
     ∃ (I : Finset (Fin n)) (g : projectiveLinePower k B hk I ⟶ Z),
       w = coordinateProjection k B hk n I ≫ g ∧
-        IsFinite B (Spec (CommRingCat.of k)) hk g := by
+        IsFinite B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk g := by
   obtain ⟨I, g, hfac, hfib⟩ := hcontraction
   exact ⟨I, g, hfac, isFinite_of_finite_fibres k B hk I Z hZ z hsep g hfib⟩
 
@@ -909,3 +911,4 @@ end Factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

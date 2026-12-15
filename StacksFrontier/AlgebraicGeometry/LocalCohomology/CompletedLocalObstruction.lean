@@ -147,8 +147,8 @@ def sectionsTopPushforwardOpensLinearEquiv (R : CommRingCat.{u}) (V : (Spec R).O
 sheaf of an open `V` of `Spec R` is coherent, then `Γ(Spec R, V)` is a finite `R`-module. -/
 theorem module_finite_sections_of_isCoherent (R : CommRingCat.{u}) [IsNoetherianRing R]
     (V : (Spec R).Opens)
-    (h : ((Scheme.Modules.pushforward V.ι).obj
-      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)).IsCoherent) :
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward V.ι).obj
+      (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)))) :
     Module.Finite (ToType R) Γ(Spec R, V) := by
   have hqc := Stacks.AlgebraicGeometry.FlatBaseChange.isQuasicoherent_pushforward_of_qcqs V.ι
     (SheafOfModules.unit.{u} V.toScheme.ringCatSheaf)
@@ -168,8 +168,8 @@ theorem not_isCoherent_pushforward_structureSheaf_puncturedSpectrum (R : CommRin
     [IsNoetherianRing R] [IsLocalRing R] {p : Ideal (ToType R)} [p.IsPrime]
     (hp : IsAssociatedPrimeStacks (ToType R) (ToType R) p)
     (hdim : ringKrullDim (ToType R ⧸ p) = 1) :
-    ¬ ((Scheme.Modules.pushforward (puncturedSpectrum R).ι).obj
-      (SheafOfModules.unit.{u} (puncturedSpectrum R).toScheme.ringCatSheaf)).IsCoherent :=
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (puncturedSpectrum R).ι).obj
+      (SheafOfModules.unit.{u} (puncturedSpectrum R).toScheme.ringCatSheaf))) :=
   fun h => not_module_finite_sections_puncturedSpectrum R hp hdim
     (module_finite_sections_of_isCoherent R (puncturedSpectrum R) h)
 
@@ -184,7 +184,7 @@ Noetherian scheme, if `F` is coherent and `W` is an affine open, then `Γ(F, W)`
 `Γ(X, W)`-module. -/
 @[ega "I 10.10.1" "partial"]
 theorem module_finite_sections_affineOpen {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) (hF : F.IsCoherent) {W : X.Opens} (hW : IsAffineOpen W) :
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) {W : X.Opens} (hW : IsAffineOpen W) :
     Module.Finite Γ(X, W) Γ(F, W) := by
   have : IsOpenImmersion hW.fromSpec := hW.isOpenImmersion_fromSpec
   obtain ⟨hqc, hft⟩ :=
@@ -205,7 +205,7 @@ open `W` of `X` the sections of `j_*𝒪_U` over `W` — which are, by definitio
 `j ⁻¹ᵁ W` — are a finite `Γ(X, W)`-module. -/
 theorem module_finite_sections_pushforward_affineOpen {X Y : Scheme.{u}} [IsLocallyNoetherian X]
     (j : Y ⟶ X)
-    (h : ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} Y.ringCatSheaf)).IsCoherent)
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} Y.ringCatSheaf))))
     {W : X.Opens} (hW : IsAffineOpen W) :
     Module.Finite Γ(X, W)
       Γ((Scheme.Modules.pushforward j).obj (SheafOfModules.unit.{u} Y.ringCatSheaf), W) :=
@@ -230,21 +230,21 @@ Stacks sense such that `dim(R ⧸ 𝔭) = 1` — in the tag, `R = 𝒪^∧_{X,z}
   sections over the punctured spectrum of `R`.
 
 Then `j_*𝒪_Y` is not coherent. -/
-theorem not_isCoherent_pushforward_structureSheaf_of_baseChange {X Y : Scheme.{u}} [IsIntegral X]
+theorem not_isCoherent_pushforward_structureSheaf_of_baseChange {X Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     [IsLocallyNoetherian X] (j : Y ⟶ X) [IsOpenImmersion j] (z : X)
     (hz : z ∉ j.opensRange) (hne : (j.opensRange : Set X).Nonempty)
     (R : CommRingCat.{u}) [IsNoetherianRing R] [IsLocalRing R] {p : Ideal (ToType R)} [p.IsPrime]
     (hp : IsAssociatedPrimeStacks (ToType R) (ToType R) p)
     (hdim : ringKrullDim (ToType R ⧸ p) = 1)
-    (hbc₁ : ((Scheme.Modules.pushforward j).obj
-          (SheafOfModules.unit.{u} Y.ringCatSheaf)).IsCoherent →
+    (hbc₁ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
+          (SheafOfModules.unit.{u} Y.ringCatSheaf))) →
       Module.Finite (ToType (X.presheaf.stalk z))
         Γ(Spec (X.presheaf.stalk z), X.fromSpecStalk z ⁻¹ᵁ j.opensRange))
     (hbc₂ : Module.Finite (ToType (X.presheaf.stalk z))
           Γ(Spec (X.presheaf.stalk z), puncturedSpectrum (X.presheaf.stalk z)) →
       Module.Finite (ToType R) Γ(Spec R, puncturedSpectrum R)) :
-    ¬ ((Scheme.Modules.pushforward j).obj
-      (SheafOfModules.unit.{u} Y.ringCatSheaf)).IsCoherent :=
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
+      (SheafOfModules.unit.{u} Y.ringCatSheaf))) :=
   fun h => not_module_finite_sections_puncturedSpectrum R hp hdim
     (hbc₂ (module_finite_sections_puncturedSpectrum_of_preimage z j.opensRange hne hz (hbc₁ h)))
 
@@ -364,8 +364,8 @@ then the sections of `𝒪` over the preimage of the image of `j` in `Spec 𝒪_
 `𝒪_{X,z}`-module, for every point `z` of `X`. -/
 theorem module_finite_sections_preimage_fromSpecStalk {X Y : Scheme.{u}} [IsLocallyNoetherian X]
     (j : Y ⟶ X) [IsOpenImmersion j] (z : X)
-    (h : ((Scheme.Modules.pushforward j).obj
-      (SheafOfModules.unit.{u} Y.ringCatSheaf)).IsCoherent) :
+    (h : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
+      (SheafOfModules.unit.{u} Y.ringCatSheaf)))) :
     Module.Finite (ToType (X.presheaf.stalk z))
       Γ(Spec (X.presheaf.stalk z), X.fromSpecStalk z ⁻¹ᵁ j.opensRange) := by
   obtain ⟨W, hW, hzW, -⟩ := exists_isAffineOpen_mem_and_subset
@@ -400,7 +400,7 @@ This is the second paragraph of the remark, its `completed_local_ring_obstructio
 converse to [Stacks, Tag 0E9I]. -/
 @[stacks 0AWC "completed_local_ring_obstruction", ega "IV 7.2.4" "(e) ⇒ (f)"]
 theorem not_isCoherent_pushforward_structureSheaf {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] [IsIntegral U] [IsIntegral X] [IsLocallyNoetherian X]
+    [IsOpenImmersion j] [AlgebraicGeometry.IsIntegral U] [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
     (h : ∃ (z : X) (p : Ideal (AdicCompletion
         (IsLocalRing.maximalIdeal (ToType (X.presheaf.stalk z)))
         (ToType (X.presheaf.stalk z)))),
@@ -412,8 +412,8 @@ theorem not_isCoherent_pushforward_structureSheaf {U X : Scheme.{u}} (j : U ⟶ 
           (ToType (X.presheaf.stalk z))) p ∧
       ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal (ToType (X.presheaf.stalk z)))
         (ToType (X.presheaf.stalk z)) ⧸ p) = 1) :
-    ¬ ((Scheme.Modules.pushforward j).obj
-      (SheafOfModules.unit.{u} U.ringCatSheaf)).IsCoherent := by
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward j).obj
+      (SheafOfModules.unit.{u} U.ringCatSheaf))) := by
   obtain ⟨z, p, hz, hp, hdim⟩ := h
   have : p.IsPrime := hp.1
   have hne : (j.opensRange : Set X).Nonempty :=

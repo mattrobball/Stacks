@@ -65,7 +65,8 @@ arrows of the thin index category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -86,6 +87,7 @@ theorem CommRingCat.essentiallySmall_cardinalMk_lt (κ : Cardinal.{u}) :
     ⟨e.symm.ringEquiv.symm.toCommRingCatIso⟩⟩
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The schemes of size strictly below an uncountable cardinal `κ` form an essentially small
 property of objects of `Scheme.{u}`. -/
@@ -93,15 +95,15 @@ theorem essentiallySmall_schemeSizeBelow (κ : Cardinal.{u}) (hκ : Cardinal.ale
     ObjectProperty.EssentiallySmall.{u} (schemeSizeBelow κ) := by
   let P : ObjectProperty CommRingCat.{u} := fun R ↦ Cardinal.mk R < κ
   have : ObjectProperty.EssentiallySmall.{u} P := CommRingCat.essentiallySmall_cardinalMk_lt κ
-  let Q := P.op.map Scheme.Spec
+  let Q := P.op.map AlgebraicGeometry.Scheme.Spec
   refine ObjectProperty.EssentiallySmall.of_le (Q := Q.colimitsCardinalClosure κ) fun X hX ↦ ?_
   have hI : HasCardinalLT (Arrow X.AffineZariskiSite) κ := by
     rw [hasCardinalLT_arrow_iff_of_isThin _ _ hκ, hasCardinalLT_iff_cardinal_mk_lt]
-    exact X.mk_affineOpens_le_size.trans_lt hX
+    exact (AlgebraicGeometry.Scheme.mk_affineOpens_le_size X).trans_lt hX
   have := Q.isClosedUnderColimitsOfShape_colimitsCardinalClosure κ X.AffineZariskiSite hI
   exact (Q.colimitsCardinalClosure κ).prop_of_isColimit
-    (Scheme.AffineZariskiSite.isColimitCocone X) fun U ↦ Q.le_colimitsCardinalClosure κ _
-      ⟨Opposite.op Γ(X, U.val), X.mk_sections_le_size U |>.trans_lt hX, ⟨Iso.refl _⟩⟩
+    (AlgebraicGeometry.Scheme.AffineZariskiSite.isColimitCocone X) fun U ↦ Q.le_colimitsCardinalClosure κ _
+      ⟨Opposite.op Γ(X, U.val), (AlgebraicGeometry.Scheme.mk_sections_le_size X U) |>.trans_lt hX, ⟨Iso.refl _⟩⟩
 
 /-- **Stacks 000I** (Lemma 3.9.1). For every cardinal `κ` there is a set of schemes such that
 every scheme `S` with `size S ≤ κ` is isomorphic to a member of it: here the set is a family
@@ -112,7 +114,7 @@ No hypothesis on `κ` is needed: the schemes of size at most `κ` are among thos
 @[stacks 000I "The set `A` of schemes is a family indexed by a type in the universe of the
 schemes, and `X ≅ S` is an isomorphism of schemes."]
 theorem exists_family_iso_of_size_le (κ : Cardinal.{u}) :
-    ∃ (ι : Type u) (A : ι → Scheme.{u}), ∀ S : Scheme.{u}, S.size ≤ κ →
+    ∃ (ι : Type u) (A : ι → AlgebraicGeometry.Scheme.{u}), ∀ S : AlgebraicGeometry.Scheme.{u}, (AlgebraicGeometry.Scheme.size S) ≤ κ →
       ∃ i, Nonempty (A i ≅ S) := by
   have hκ : Cardinal.aleph0 ≤ Order.succ (max κ Cardinal.aleph0) :=
     (le_max_right _ _).trans (Order.le_succ _)
@@ -141,3 +143,4 @@ theorem essentiallySmall_schemeBelow (κ : Cardinal.{u}) :
   inferInstance
 
 end AlgebraicGeometry
+end Stacks

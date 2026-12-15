@@ -56,21 +56,23 @@ holds for an algebraic space presented by a scheme, through the presentation.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The `𝒪`-module on the small étale site of `schemeSpace T` attached to a quasi-coherent module
 `L` on the scheme underlying `T` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_associatedModule_schemeSpace (T : BigFppfOver B S hS)
     (L : ((BigFppfOver.toScheme B S hS).obj T).Modules) (hL : L.IsQuasicoherent) :
-    ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj L)).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj L))) :=
   ((representedQuasicoherentSchemeEquivalence B S hS T).functor.obj ⟨L, hL⟩).property
 
 /-- **The reading of the transferred module on a scheme over `T` is the Zariski pullback.** For a
@@ -87,13 +89,13 @@ def baseChangeModuleAssociatedModuleIso (T : BigFppfOver B S hS)
     (hp : yoneda.map r = p) :
     baseChangeModule B S hS (X := schemeSpace T)
         ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj L)) U p ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj L :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map r)).obj L :=
   eqToIso (by rw [← hp]; rfl) ≪≫
     (baseChangeModuleIsoPullbackRestrictToChart B S hS (X := schemeSpace T) _
       (isQuasicoherentOnSite_associatedModule_schemeSpace T L hL) (selfChart B S hS T) r).symm ≪≫
-    (Scheme.Modules.pullback _).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback _).mapIso
       (restrictToChart_selfChart_representedQuasicoherentIso B S hS T L hL)
 
 /-- **Stacks 0D32, clause (2) implies clause (1), up to isomorphism of the reading.** Let
@@ -129,11 +131,11 @@ private def baseChangeModuleAssociatedModuleIsoSelf (T : BigFppfOver B S hS)
     (p : yoneda.obj T ⟶ (schemeSpace T).obj) (hp : yoneda.map (𝟙 T) = p) :
     baseChangeModule B S hS (X := schemeSpace T)
         ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj L)) T p ≅ L :=
   baseChangeModuleAssociatedModuleIso T L
       (Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule L) (𝟙 T) p hp ≪≫
-    (Scheme.Modules.pullbackCongr (by simp)).app L ≪≫ (Scheme.Modules.pullbackId _).app L
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (by simp)).app L ≪≫ (AlgebraicGeometry.Scheme.Modules.pullbackId _).app L
 
 /-- **The transfer carries relative ampleness to relative ampleness.** Let `q : T ⟶ V` be a
 morphism of the site and `L` an invertible module on the scheme underlying `T`, ample relative to
@@ -150,7 +152,7 @@ theorem isRelativelyAmple_schemeSpaceMap_associatedModule {T V : BigFppfOver B S
     (hamp : Stacks.RelativeAmple.IsRelativelyAmple ((BigFppfOver.toScheme B S hS).map q) L) :
     IsRelativelyAmple B S hS (schemeSpaceMap q)
       ((representedSmallEtaleModuleEquivalence B S hS T).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T) T.left.property).obj L)) := by
   have hq : yoneda.preimage ((Iso.refl (yoneda.obj T)).hom ≫ (schemeSpaceMap q).hom ≫
       (Iso.refl (yoneda.obj V)).hom) = q := by
@@ -183,7 +185,7 @@ theorem exists_isInvertibleModule_isRelativelyAmple_of_presentation
   let p : X ⟶ schemeSpace U := ObjectProperty.homMk eX.inv
   have hN : IsInvertibleModule X ((modulePullback B S hS p).obj
       ((representedSmallEtaleModuleEquivalence B S hS U).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj L))) :=
     modulePullbackInvertible p _
       (isInvertible_representedSmallEtaleModuleEquivalence_functor_obj_associatedModule
@@ -193,3 +195,4 @@ theorem exists_isInvertibleModule_isRelativelyAmple_of_presentation
   exact ⟨_, hN, isRelativelyAmple_of_baseChangeModule_iso f _ hN V eY U eX L e hamp, ⟨e⟩⟩
 
 end AlgebraicGeometry.Space
+end Stacks

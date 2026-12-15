@@ -37,7 +37,7 @@ quasi-isomorphisms.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
   Stacks.Cohomology.PerfectComplexes
 
 universe u

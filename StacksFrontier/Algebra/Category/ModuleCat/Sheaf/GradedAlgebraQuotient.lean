@@ -38,11 +38,13 @@ homomorphism, an epimorphism in each degree, with kernel `I`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe v u v' u'
 
 namespace PresheafOfModules.Submodule
+open scoped _root_.PresheafOfModules _root_.PresheafOfModules.Submodule
 
 variable {C : Type u'} [Category.{v'} C] {R : Cᵒᵖ ⥤ RingCat.{u}} {M : PresheafOfModules.{v} R}
   (N : M.Submodule)
@@ -62,31 +64,31 @@ def quotientPresheaf : Cᵒᵖ ⥤ AddCommGrpCat.{v} where
     | H m => exact congrArg Submodule.Quotient.mk (M.map_comp_apply f g m)
 
 /-- The sections `M(X) ⧸ N(X)` of the quotient presheaf are an `R(X)`-module. -/
-instance (X : Cᵒᵖ) : Module (R.obj X) (N.quotientPresheaf.obj X) :=
+instance (X : Cᵒᵖ) : Module (R.obj X) ((Submodule.quotientPresheaf N).obj X) :=
   inferInstanceAs (Module (R.obj X) (M.obj X ⧸ N.obj X))
 
 /-- The quotient `M ⧸ N` of a presheaf of modules by a submodule, computed sectionwise. -/
 def quotient : PresheafOfModules.{v} R :=
-  ofPresheaf N.quotientPresheaf fun X Y f r x ↦ by
+  PresheafOfModules.ofPresheaf (Submodule.quotientPresheaf N) fun X Y f r x ↦ by
     induction x using Submodule.Quotient.induction_on with
     | H m => exact congrArg Submodule.Quotient.mk (M.map_smul f r m)
 
 /-- The quotient map `M ⟶ M ⧸ N`. -/
-def mkQ : M ⟶ N.quotient where
+def mkQ : M ⟶ (Submodule.quotient N) where
   app X := ModuleCat.ofHom (N.obj X).mkQ
   naturality _ := rfl
 
 /-- On sections over `X`, the quotient map sends `m` to its class in `M(X) ⧸ N(X)`. -/
 @[simp]
 theorem mkQ_app_apply (X : Cᵒᵖ) (m : M.obj X) :
-    N.mkQ.app X m = Submodule.Quotient.mk (p := N.obj X) m := rfl
+    (Submodule.mkQ N).app X m = Submodule.Quotient.mk (p := N.obj X) m := rfl
 
 /-- The quotient map `M ⟶ M ⧸ N` is surjective on sections over every object. -/
-theorem mkQ_app_surjective (X : Cᵒᵖ) : Function.Surjective (N.mkQ.app X) :=
+theorem mkQ_app_surjective (X : Cᵒᵖ) : Function.Surjective ((Submodule.mkQ N).app X) :=
   (N.obj X).mkQ_surjective
 
 /-- The map `M ⧸ N ⟶ M ⧸ N'` of quotients by nested submodules. -/
-def quotientMapOfLE {N N' : M.Submodule} (h : N ≤ N') : N.quotient ⟶ N'.quotient where
+def quotientMapOfLE {N N' : M.Submodule} (h : N ≤ N') : (Submodule.quotient N) ⟶ (Submodule.quotient N') where
   app X := ModuleCat.ofHom ((N.obj X).mapQ (N'.obj X) LinearMap.id
     fun _ hx ↦ (PresheafOfModules.Submodule.le_iff.1 h X) hx)
   naturality f := by
@@ -97,11 +99,12 @@ def quotientMapOfLE {N N' : M.Submodule} (h : N ≤ N') : N.quotient ⟶ N'.quot
 /-- The map of quotients for `N ≤ N'` carries the quotient map of `N` to that of `N'`. -/
 @[reassoc (attr := simp)]
 theorem mkQ_comp_quotientMapOfLE {N N' : M.Submodule} (h : N ≤ N') :
-    N.mkQ ≫ quotientMapOfLE h = N'.mkQ := rfl
+    (Submodule.mkQ N) ≫ quotientMapOfLE h = (Submodule.mkQ N') := rfl
 
 end PresheafOfModules.Submodule
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type u'} [Category.{v'} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -123,11 +126,11 @@ variable {A : GradedAlgebra.{u, v} R} (I : Ideal A)
 
 /-- The homogeneous pieces of the presheaf quotient `A ⧸ I`, computed sectionwise. -/
 abbrev presheafPiece (n : ℤ) : PresheafOfModules.{v} R.obj :=
-  (I.piece n).toSubmodule.quotient
+  (PresheafOfModules.Submodule.quotient (I.piece n).toSubmodule)
 
 /-- The quotient map `A_n ⟶ A_n ⧸ I_n` of presheaves of modules. -/
 abbrev presheafMkQ (n : ℤ) : (A.piece n).val ⟶ I.presheafPiece n :=
-  (I.piece n).toSubmodule.mkQ
+  (PresheafOfModules.Submodule.mkQ (I.piece n).toSubmodule)
 
 /-- Left multiplication by a fixed homogeneous section, on the quotient. -/
 def quotientMulLeft (i j : ℤ) (X : Cᵒᵖ) (a : (A.piece i).val.obj X) :
@@ -261,7 +264,7 @@ instance epi_quotientMapApp (n : ℤ) : Epi (I.quotientMapApp n) := by
   have : Presheaf.IsLocallySurjective J
       ((PresheafOfModules.toPresheaf R.obj).map (I.presheafMkQ n)) :=
     Presheaf.isLocallySurjective_of_surjective J _ fun X ↦
-      (I.piece n).toSubmodule.mkQ_app_surjective X
+      (PresheafOfModules.Submodule.mkQ_app_surjective (I.piece n).toSubmodule X)
   change Presheaf.IsLocallySurjective J ((PresheafOfModules.toPresheaf R.obj).map
     (I.presheafMkQ n) ≫ (PresheafOfModules.toPresheaf R.obj).map
       (PresheafOfModules.sheafifyUnit (𝟙 R.obj) (I.presheafPiece n)))
@@ -347,3 +350,4 @@ theorem quotientMap_comp_quotientMapOfLE {J : Ideal A} (h : ∀ n, J.piece n ≤
 end Ideal
 
 end SheafOfModules.GradedAlgebra
+end Stacks

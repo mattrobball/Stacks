@@ -102,15 +102,17 @@ an étale chart, not an assertion of any tag.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-! ### The chart restriction on the small étale site of the chart scheme -/
@@ -123,7 +125,7 @@ This is `AlgebraicGeometry.Space.chartSmallEtaleQcoh` read across the comparison
 restriction before Descent, Proposition 03DX (2) is applied to it. -/
 noncomputable abbrev chartSchemeEtaleQcoh
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :=
   (representedQuasicoherentEquivalence B S hS ((SmallEtale.toOver B S hS X.obj).obj A)).inverse.obj
     (chartSmallEtaleQcoh B S hS X M hM A)
 
@@ -131,7 +133,7 @@ noncomputable abbrev chartSchemeEtaleQcoh
 chart, as a sheaf of modules. -/
 noncomputable abbrev chartSchemeEtaleModule
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :=
   (chartSchemeEtaleQcoh B S hS X M hM A).obj
 
 /-- The associated module of the chart restriction is the restriction to the small étale site of
@@ -139,9 +141,9 @@ the chart scheme: this is the counit of the equivalence of Descent, Proposition 
 chart. -/
 noncomputable def associatedModuleChartSchemeModuleIso
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :=
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :=
   (ObjectProperty.ι _).mapIso
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
+    ((AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
       (associatedBigEtaleSite B) (chartScheme A)
       ((SmallEtale.toOver B S hS X.obj).obj A).left.property).counitIso.app
         (chartSchemeEtaleQcoh B S hS X M hM A))
@@ -156,20 +158,20 @@ replaces it by the right adjoint of the associated-module functor, which is a pu
 computes its sections at an object of the site. -/
 noncomputable def chartSchemeModuleIsoRestrictModule
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj) :
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj) :
     chartSchemeModule B S hS X M hM A ≅
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A) :=
-  have := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
+  have := AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent
     (associatedBigEtaleSite B) (chartScheme A)
     ((SmallEtale.toOver B S hS X.obj).obj A).left.property
     (chartSchemeQcoh B S hS X M hM A)
-  (asIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+  (asIso ((AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) (chartScheme A)
       ((SmallEtale.toOver B S hS X.obj).obj A).left.property).unit.app
         (chartSchemeQcoh B S hS X M hM A).obj)).trans
-    ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    ((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
       (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property).mapIso
         (associatedModuleChartSchemeModuleIso B S hS X M hM A))
 
@@ -188,7 +190,7 @@ theorem openChart_eq_chartLocalization_opensObj
     ((SmallEtale.chartLocalizationEquivalence B S hS X.obj A).functor.obj
         ((representedSmallEtaleEquivalence B S hS
           ((SmallEtale.toOver B S hS X.obj).obj A)).inverse.obj
-            (_root_.AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
+            (AlgebraicGeometry.SmallEtale.opensObj (associatedBigEtaleSite B)
               (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property V))).left =
       openChart B S hS X.obj A V :=
   CategoryTheory.ObjectProperty.FullSubcategory.ext
@@ -200,20 +202,20 @@ theorem openChart_eq_chartLocalization_opensObj
 
 /-- The sections of a sheaf of modules restricted along the inclusion of the small Zariski site
 of a scheme are its sections over the open read as an object of the small étale site. -/
-theorem restrictModule_obj_val_obj (B' : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B'.Contains T)
-    (N : SheafOfModules.{u} (_root_.AlgebraicGeometry.SmallEtale.structureSheaf B' T hT))
+theorem restrictModule_obj_val_obj (B' : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B'.Contains T)
+    (N : SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf B' T hT))
     (V : T.Opens) :
-    ((((_root_.AlgebraicGeometry.SmallEtale.restrictModule B' T hT).obj N).val.obj
+    ((((AlgebraicGeometry.SmallEtale.restrictModule B' T hT).obj N).val.obj
         (op V) : Type u)) =
-      (N.val.obj (op (_root_.AlgebraicGeometry.SmallEtale.opensObj B' T hT V)) : Type u) := rfl
+      (N.val.obj (op (AlgebraicGeometry.SmallEtale.opensObj B' T hT V)) : Type u) := rfl
 
 /-- The sections of the restriction of `M` to the small étale site of the chart scheme are the
 sections, over the corresponding object of the small étale site of the chart space, of the
 restriction of `M` to that site. -/
 theorem chartSchemeEtaleModule_obj
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
-    (T : _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) (chartScheme A)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj)
+    (T : AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B) (chartScheme A)
       ((SmallEtale.toOver B S hS X.obj).obj A).left.property) :
     (((chartSchemeEtaleModule B S hS X M hM A).val.obj (op T) : Type u)) =
       ((chartSmallEtaleRestriction B S hS X M A).val.obj
@@ -236,9 +238,9 @@ This is the whole point of the module: the chart restriction is defined through 
 equivalence obtained from essential surjectivity, and this is a formula for its sections. -/
 theorem restrictModule_chartSchemeEtaleModule_obj
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
+    (hM : (Stacks.SheafOfModules.IsQuasicoherentOnSite M)) (A : SmallEtale B S hS X.obj)
     (V : (chartScheme A).Opens) :
-    ((((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    ((((AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme A) ((SmallEtale.toOver B S hS X.obj).obj A).left.property).obj
           (chartSchemeEtaleModule B S hS X M hM A)).val.obj (op V) : Type u)) =
       (M.val.obj (op (openChart B S hS X.obj A V)) : Type u) :=
@@ -253,3 +255,4 @@ theorem restrictModule_chartSchemeEtaleModule_obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

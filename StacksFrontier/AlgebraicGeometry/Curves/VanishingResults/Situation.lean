@@ -29,11 +29,13 @@ identification of the global sections of `Spec k` with `k` is included explicitl
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0B5D.** The standing situation of a proper one-dimensional scheme
 over a field whose canonical ring of global sections is the base field. -/
@@ -43,17 +45,18 @@ over a field whose canonical ring of global sections is the base field. -/
   /-- The field structure on the base. -/
   [field : Field k]
   /-- The proper curve. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The structure morphism to the spectrum of the base field. -/
-  f : X ⟶ Spec (.of k)
+  f : X ⟶ AlgebraicGeometry.Spec (.of k)
   /-- The structure morphism is proper. -/
-  [proper : IsProper f]
+  [proper : AlgebraicGeometry.IsProper f]
   /-- The scheme has dimension one. -/
   dimension_one : topologicalKrullDim X = 1
   /-- The canonical homomorphism from the base field to the ring of global sections is an
   isomorphism. -/
-  [isIso_globalSections : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+  [isIso_globalSections : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 open CohenMacaulayCurveSituation in attribute [instance] field proper isIso_globalSections
 
 end AlgebraicGeometry
+end Stacks

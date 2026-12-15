@@ -53,7 +53,7 @@ sheaf of rings to the open subspace has two definitionally equal but semireducib
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
 open CategoryTheory.Limits
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.PushforwardRestriction (extensionByZeroToDerivedPushforward)
 open Stacks.Cohomology.ClosedSupportPerfect
   (isIso_extensionByZeroToDerivedPushforward_app_of_supported'
@@ -84,11 +84,11 @@ theorem isPerfect_jShriek_of_closedSupport
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (resRing U (structureSheafRing X)))
         (ComplexShape.up ℤ)))
     (E : DerivedCategory (SheafOfModules.{u} (resRing U (structureSheafRing X))))
-    (hE : RingedSpace.IsPerfect (X := X.restrict U.isOpenEmbedding) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.restrict U.isOpenEmbedding) E)
     (hET : AlgebraicGeometry.CohomologySupportedOn (resRing U (structureSheafRing X))
       ((fun x : Usp U ↦ x.val) ⁻¹' T) E) :
     IsIso ((extensionByZeroToDerivedPushforward (structureSheafRing X) U Rj αj).app E) ∧
-      RingedSpace.IsPerfect (X := X)
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := X)
         ((jShriek U (structureSheafRing X)).mapDerivedCategory.obj E) := by
   have hiso := isIso_extensionByZeroToDerivedPushforward_app_of_supported'
     (structureSheafRing X) U T hT hTU Rj αj hRj E hET
@@ -128,11 +128,11 @@ theorem isPerfect_jShriek_of_closedSupport_and_restrict
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (resRing U (structureSheafRing X)))
         (ComplexShape.up ℤ)))
     (E : DerivedCategory (SheafOfModules.{u} (resRing U (structureSheafRing X))))
-    (hE : RingedSpace.IsPerfect (X := X.restrict U.isOpenEmbedding) E)
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfect (X := X.restrict U.isOpenEmbedding) E)
     (hET : AlgebraicGeometry.CohomologySupportedOn (resRing U (structureSheafRing X))
       ((fun x : Usp U ↦ x.val) ⁻¹' T) E) :
     IsIso ((extensionByZeroToDerivedPushforward (structureSheafRing X) U Rj αj).app E) ∧
-      RingedSpace.IsPerfect (X := X)
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := X)
         ((jShriek U (structureSheafRing X)).mapDerivedCategory.obj E) ∧
       AlgebraicGeometry.CohomologySupportedOn (structureSheafRing X) T
         ((jShriek U (structureSheafRing X)).mapDerivedCategory.obj E) ∧
@@ -144,7 +144,7 @@ theorem isPerfect_jShriek_of_closedSupport_and_restrict
     (structureSheafRing X) U T E hET,
     ⟨(Stacks.Cohomology.SupportedComplexes.exactFunctorDerivedCompIsoId
       (jShriek U (structureSheafRing X)) (jStar U (structureSheafRing X))
-      (asIso (jShriekAdjunction U (structureSheafRing X)).unit).symm).app E⟩⟩
+      (asIso (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing X)).unit).symm).app E⟩⟩
 
 end Stacks.Cohomology.ExtensionByZeroClosedSupport
 

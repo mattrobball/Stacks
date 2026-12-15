@@ -48,6 +48,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DHY](https://stacks.math.columbia.edu/tag/0DHY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_additive
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteLimits
@@ -57,19 +58,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.TorAmplitude
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section SchemeStalks
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The stalk of `E ∈ D(𝒪_X)` at `x`, read over the local ring `𝒪_{Y, r(x)}` along the stalk
 map of `r : X ⟶ Y`, has Tor amplitude in `[a, b]`. -/
@@ -121,10 +123,10 @@ theorem relStalkTorAmp_comp_openImmersion_iff (r : X ⟶ Y) (k : Y ⟶ Z)
 induced by degreewise inverse image
 (`Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackOpenImmersionIso`), which is
 restriction (`AlgebraicGeometry.Scheme.Modules.mapDerivedCategoryRestrictFunctorIsoPullback`). -/
-def derivedPullbackObjIsoRestrictFunctorOfIsOpenImmersion {U : Scheme.{u}} (j : U ⟶ X)
+def derivedPullbackObjIsoRestrictFunctorOfIsOpenImmersion {U : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
     [_root_.AlgebraicGeometry.IsOpenImmersion j] (E : DerivedCategory X.Modules) :
     (derivedPullback j.toLRSHom.toShHom).obj E ≅
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E :=
   (Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackOpenImmersionIso
       j.toLRSHom.toShHom).app E ≪≫
     ((Scheme.Modules.mapDerivedCategoryRestrictFunctorIsoPullback j).app E).symm
@@ -133,11 +135,11 @@ def derivedPullbackObjIsoRestrictFunctorOfIsOpenImmersion {U : Scheme.{u}} (j : 
 open immersions with `j ≫ r = t ≫ k`, and let `L ≅ E|_U`.  At a point `q` of `U` the stalk of `L`
 read over `𝒪_{V, t(q)}` has Tor amplitude in `[a, b]` exactly when the stalk of `E` at `j(q)` read
 over `𝒪_{Y, r(j(q))}` has. -/
-theorem relStalkTorAmp_openImmersionSquare_iff {U V : Scheme.{u}} (r : X ⟶ Y) (j : U ⟶ X)
+theorem relStalkTorAmp_openImmersionSquare_iff {U V : AlgebraicGeometry.Scheme.{u}} (r : X ⟶ Y) (j : U ⟶ X)
     [_root_.AlgebraicGeometry.IsOpenImmersion j] (t : U ⟶ V) (k : V ⟶ Y)
     [_root_.AlgebraicGeometry.IsOpenImmersion k] (h : j ≫ r = t ≫ k)
     (E : DerivedCategory X.Modules) (L : DerivedCategory U.Modules)
-    (eL : (Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E ≅ L) (q : U) (a b : ℤ) :
+    (eL : (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory.obj E ≅ L) (q : U) (a b : ℤ) :
     RelStalkTorAmp t L q a b ↔ RelStalkTorAmp r E (j.base q) a b := by
   refine Iff.trans ⟨fun H => relStalkTorAmp_of_iso t eL.symm q a b H,
     fun H => relStalkTorAmp_of_iso t eL q a b H⟩ ?_
@@ -182,7 +184,7 @@ variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 /-- **The relative stalk bound on `Spec A ⟶ Spec R` of `M~`** is the Tor amplitude over
 `R_{q ∩ R}` of the localisation of `M` at `q` (Stacks 0DHY at a prime). -/
 theorem relStalkTorAmp_specMap_iff (M : CochainComplex (ModuleCat.{u} A) ℤ)
-    (L : DerivedCategory (Spec (CommRingCat.of A)).Modules)
+    (L : DerivedCategory (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules)
     (eM : L ≅ DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex M)) (q : PrimeSpectrum A)
     (a b : ℤ) :
     RelStalkTorAmp (AffineRelativeTorAmplitude.specMap R A) L q a b ↔
@@ -197,7 +199,7 @@ end SchemeStalks
 
 section ChartPiece
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An affine chart of a morphism `g : T ⟶ T'` of the big fppf site.**  Objects `Spec A` and
 `Spec R` of the site with open immersions `α : Spec A ⟶ T` and `κ : Spec R ⟶ T'` on underlying
@@ -211,15 +213,15 @@ structure RepresentedAffineChartPiece {T T' : BigFppfOver B S hS} (g : T ⟶ T')
   [instCommRingA : CommRing A]
   [instAlgebra : Algebra R A]
   /-- `Spec R` lies in the site. -/
-  hR : B.Contains (Spec (CommRingCat.of R))
+  hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R))
   /-- The structure morphism of `Spec R`. -/
   gR : B.obj hR ⟶ B.obj hS
   /-- `Spec A` lies in the site. -/
-  hA : B.Contains (Spec (CommRingCat.of A))
+  hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))
   /-- The structure morphism of `Spec A`. -/
   gA : B.obj hA ⟶ B.obj hS
   /-- `Spec A ⟶ Spec R` lies over `S`. -/
-  w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+  w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     B.obj hA ⟶ B.obj hR) ≫ gR = gA
   /-- The chart of the source. -/
   α : specFppfOver B S hS hA gA ⟶ T
@@ -244,28 +246,28 @@ theorem exists_representedAffineChartPiece {T T' : BigFppfOver B S hS} (g : T �
       x ∈ Set.range ((BigFppfOver.toScheme B S hS).map c.α) ∧
         Set.range ((BigFppfOver.toScheme B S hS).map c.α) ⊆ N := by
   let r := (BigFppfOver.toScheme B S hS).map g
-  obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hyV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show r x ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T').Opens) from trivial)
-  obtain ⟨U, hU, hxU, hUN⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, hUN⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := N ⊓ r ⁻¹ᵁ V) ⟨hx, hyV⟩
   have e : U ≤ r ⁻¹ᵁ V := fun z hz => (hUN hz).2
   let : Algebra Γ((BigFppfOver.toScheme B S hS).obj T', V)
       Γ((BigFppfOver.toScheme B S hS).obj T, U) := (r.appLE V U e).hom.toAlgebra
-  have hA : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, U))) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T, U))) :=
     Scheme.size_lt_of_isOpenImmersion hU.fromSpec T.left.property
-  have hR : B.Contains (Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T', V))) :=
+  have hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Γ((BigFppfOver.toScheme B S hS).obj T', V))) :=
     Scheme.size_lt_of_isOpenImmersion hV.fromSpec T'.left.property
   have hg : r ≫ B.inclusion.map T'.hom = B.inclusion.map T.hom :=
     (B.inclusion.map_comp g.left T'.hom).symm.trans (congrArg B.inclusion.map (Over.w g))
   let gA : B.obj hA ⟶ B.obj hS := ObjectProperty.homMk (hU.fromSpec ≫ B.inclusion.map T.hom)
   let gR : B.obj hR ⟶ B.obj hS := ObjectProperty.homMk (hV.fromSpec ≫ B.inclusion.map T'.hom)
-  have hsq : Spec.map (r.appLE V U e) ≫ hV.fromSpec = hU.fromSpec ≫ r :=
-    IsAffineOpen.SpecMap_appLE_fromSpec r hV hU e
-  have w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap
+  have hsq : AlgebraicGeometry.Spec.map (r.appLE V U e) ≫ hV.fromSpec = hU.fromSpec ≫ r :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec r hV hU e
+  have w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
       Γ((BigFppfOver.toScheme B S hS).obj T', V) Γ((BigFppfOver.toScheme B S hS).obj T, U)))) :
       B.obj hA ⟶ B.obj hR) ≫ gR = gA := by
     apply ObjectProperty.hom_ext
-    change Spec.map (r.appLE V U e) ≫ hV.fromSpec ≫ B.inclusion.map T'.hom =
+    change AlgebraicGeometry.Spec.map (r.appLE V U e) ≫ hV.fromSpec ≫ B.inclusion.map T'.hom =
       hU.fromSpec ≫ B.inclusion.map T.hom
     rw [← Category.assoc, hsq, Category.assoc, hg]
   let α : specFppfOver B S hS hA gA ⟶ T :=
@@ -284,9 +286,9 @@ theorem exists_representedAffineChartPiece {T T' : BigFppfOver B S hS} (g : T �
     exact hsq.symm
   refine ⟨⟨_, _, hR, gR, hA, gA, w, α, κ, inferInstance, inferInstance, comm⟩, ?_, ?_⟩
   · change x ∈ Set.range hU.fromSpec
-    rwa [IsAffineOpen.range_fromSpec]
+    rwa [AlgebraicGeometry.IsAffineOpen.range_fromSpec]
   · change Set.range hU.fromSpec ⊆ N
-    rw [IsAffineOpen.range_fromSpec]
+    rw [AlgebraicGeometry.IsAffineOpen.range_fromSpec]
     exact fun z hz => (hUN hz).1
 
 end ChartPiece
@@ -298,7 +300,7 @@ section SpaceStalks
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The geometric-stalk Tor bound does not see an étale morphism of the base**: for `ψ` étale,
 the geometric stalk of `E` at `x̄` has Tor amplitude in `[a, b]` over the stalk of
@@ -325,10 +327,10 @@ theorem geometricStalkTorAmplitude_comp_etale_iff {X Y Y' : AlgebraicSpaces B S 
     stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap, smallEtaleStalkPullbackRingMap_comp_eq]
   rfl
 
-variable {R : Type u} [CommRing R] (hR : B.Contains (Spec (CommRingCat.of R)))
+variable {R : Type u} [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
   (gR : B.obj hR ⟶ B.obj hS) {A : Type u} [CommRing A] [Algebra R A]
-  (hA : B.Contains (Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
-  (w : (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))) :
+  (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A))) (gA : B.obj hA ⟶ B.obj hS)
+  (w : (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     B.obj hA ⟶ B.obj hR) ≫ gR = gA)
 
 /-- **The geometric-stalk Tor bound on `h_{Spec A} ⟶ h_{Spec R}`.**  For `E ≅ ε^*(P~)`, the
@@ -341,7 +343,7 @@ theorem geometricStalkTorAmplitude_specFppfOverMap_iff
       (isAlgebraicSpace_yoneda B S hS _)))
     (P : CochainComplex (ModuleCat.{u} A) ℤ)
     (eP : E ≅ (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-      ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor (Iso.refl
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor (Iso.refl
         ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom).mapDerivedCategory.obj
           (DerivedCategory.Q.obj P)))
     (ū : GeometricPoint B S hS (yoneda.obj (specFppfOver B S hS hA gA))) (a b : ℤ) :
@@ -364,8 +366,8 @@ section TildeModel
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {A : Type u} [CommRing A] (hA : B.Contains (Spec (CommRingCat.of A)))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {A : Type u} [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)))
   (gA : B.obj hA ⟶ B.obj hS)
 
 /-- **An object of `D_QCoh(𝒪_{Spec A})` is `M~`** (Stacks 06Z0), read both on the Zariski site and,
@@ -380,24 +382,24 @@ theorem exists_tildeModel_specFppfOver
       Nonempty (L ≅ DerivedCategory.Q.obj (Stacks.AffineTilde.tildeComplex M)) ∧
         Nonempty ((zariskiEtaleDerived B S hS _).obj L ≅
           (representedDerivedAssociatedModule B S hS (specFppfOver B S hS hA gA)).obj
-            ((tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+            ((AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
               (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom
               ).mapDerivedCategory.obj (DerivedCategory.Q.obj M))) := by
   obtain ⟨M, ⟨eM⟩⟩ := AlgebraicGeometry.exists_tildeComplex_iso (CommRingCat.of A) L hLqc
   let T : ModuleCat.{u} A ⥤
       ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA)).Modules :=
-    tilde.functor (CommRingCat.of A) ⋙ Scheme.Modules.restrictFunctor
+    AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor
       (Iso.refl ((BigFppfOver.toScheme B S hS).obj (specFppfOver B S hS hA gA))).hom
   let c : (T.mapHomologicalComplex (ComplexShape.up ℤ)).obj M ≅
-      ((tilde.functor (CommRingCat.of A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj M :=
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapHomologicalComplex (ComplexShape.up ℤ)).obj M :=
     HomologicalComplex.Hom.isoOfComponents
-      (fun i => (Scheme.Modules.restrictFunctorId (X := Spec (CommRingCat.of A))).app
-        ((tilde.functor (CommRingCat.of A)).obj (M.X i)))
-      (fun i j _ => (Scheme.Modules.restrictFunctorId
-        (X := Spec (CommRingCat.of A))).hom.naturality
-        ((tilde.functor (CommRingCat.of A)).map (M.d i j)))
+      (fun i => (AlgebraicGeometry.Scheme.Modules.restrictFunctorId (X := AlgebraicGeometry.Spec (CommRingCat.of A))).app
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).obj (M.X i)))
+      (fun i j _ => (AlgebraicGeometry.Scheme.Modules.restrictFunctorId
+        (X := AlgebraicGeometry.Spec (CommRingCat.of A))).hom.naturality
+        ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).map (M.d i j)))
   let eT : T.mapDerivedCategory.obj (DerivedCategory.Q.obj M) ≅
-      DerivedCategory.Q.obj (((tilde.functor (CommRingCat.of A)).mapHomologicalComplex
+      DerivedCategory.Q.obj (((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M) :=
     T.mapDerivedCategoryFactors.app M ≪≫ DerivedCategory.Q.mapIso c
   exact ⟨M, ⟨eM⟩, ⟨(zariskiEtaleDerived B S hS _).mapIso (eM ≪≫ eT.symm)⟩⟩
@@ -410,7 +412,7 @@ section ChartTor
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The represented morphism of a morphism of the site which is an open immersion on underlying
 schemes is étale. -/
@@ -516,7 +518,7 @@ theorem exists_relStalkTorAmp_representedAffineChartPiece (b : yoneda.obj T' ⟶
     isEtale_comp B S hS (isEtale_yoneda_map_of_isOpenImmersion c.κ) hb
   obtain ⟨a₀, b₀, hbound⟩ := exists_geometricStalkTorAmplitude_of_hasLocallyFiniteTorDimensionAlong
     _ _ hE (specFppfOver B S hS c.hA c.gA)
-    (inferInstanceAs (IsAffine (Spec (CommRingCat.of c.A)))) a.hom ha
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of c.A)))) a.hom ha
   refine ⟨a₀, b₀, fun q => ?_⟩
   obtain ⟨ū, hū⟩ := exists_chartPoint_yonedaIdentityNeighborhood_eq B S hS
     (specFppfOver B S hS c.hA c.gA) q
@@ -601,3 +603,4 @@ end ChartTor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

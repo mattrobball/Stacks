@@ -58,11 +58,11 @@ namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 open Stacks.Sites Stacks.SheafOfModules Stacks.RegularSequence
 open Stacks.AlgebraicGeometry.QuasiRegular
 open Stacks.RingedSpace
-open _root_.SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
   [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier,

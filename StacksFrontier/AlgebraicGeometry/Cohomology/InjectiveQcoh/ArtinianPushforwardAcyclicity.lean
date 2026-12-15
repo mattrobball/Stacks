@@ -62,12 +62,13 @@ abelian group is.
 * [Stacks Project, Tag 03LX](https://stacks.math.columbia.edu/tag/03LX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules
 
 noncomputable section
@@ -75,8 +76,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, supplied directly: instance search
 for them now times out. -/
@@ -93,11 +95,11 @@ theorem isZero_of_isZero_forget₂_addCommGrpCat {R : Type*} [Ring R] {M : Modul
 /-- An affine object of the site whose ring of global functions is Artinian is a locally
 Artinian scheme. -/
 theorem isLocallyArtinian_of_isArtinianRing_globalSections (Z : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
     [IsArtinianRing Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)] :
-    IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj Z) :=
-  have : IsLocallyArtinian (Spec Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)) :=
-    Scheme.isLocallyArtinianScheme_Spec.mpr inferInstance
+    AlgebraicGeometry.IsLocallyArtinian ((BigFppfOver.toScheme B S hS).obj Z) :=
+  have : AlgebraicGeometry.IsLocallyArtinian (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤)) :=
+    AlgebraicGeometry.Scheme.isLocallyArtinianScheme_Spec.mpr inferInstance
   .of_isImmersion ((BigFppfOver.toScheme B S hS).obj Z).isoSpec.hom
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules in
@@ -111,8 +113,8 @@ cohomology on the affine `T` by
 `AlgebraicGeometry.Space.isZero_rightDerived_globalSectionsFunctor_of_isAffine`. -/
 theorem isZero_rightDerived_globalSectionsFunctor_of_iso_schemeSpace
     {P : AlgebraicSpaces B S hS} (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (ε : P ≅ schemeSpace T)
-    (M : Modules.{u, u} B S hS P.obj P.property) (hM : M.IsQuasicoherentOnSite) (n : ℕ)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (ε : P ≅ schemeSpace T)
+    (M : Modules.{u, u} B S hS P.obj P.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (n : ℕ)
         (hn : 0 < n) :
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -132,7 +134,7 @@ algebraic space, `g : U ⟶ X` an étale morphism from a quasi-compact and quasi
 space and `ℱ` a quasi-coherent `𝒪_X`-module of the form `(Z ⟶ X)_*𝒢` with `Z` the spectrum of
 an Artinian ring and `𝒢` coherent.  Then `H^p(U, ℱ|_U) = 0` for `p > 0`. -/
 theorem isZero_etaleRestrictionCohomology_of_isArtinianPushforward
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X U : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X U : AlgebraicSpaces B S hS}
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
     (hUqc : IsQuasiCompactSpace B S hS U.obj) (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj)
@@ -164,7 +166,7 @@ theorem isZero_etaleRestrictionCohomology_of_isArtinianPushforward
     P.property fst.hom hfst hPqc hPqs
   let ε : P ≅ schemeSpace T := (ObjectProperty.fullyFaithfulι _).preimageIso eT
   -- the restriction of `𝒢` to `P` is quasi-coherent
-  have hG' : ((etaleModulePullback B S hS fst hfst).obj G).IsQuasicoherentOnSite :=
+  have hG' : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS fst hfst).obj G)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS fst hfst G hG.toIsQuasicoherentOnSite
   -- étale base change identifies `ℱ|_U` with the direct image of that restriction
   let b : (etaleModulePullback B S hS g hg).obj M.obj ≅
@@ -182,7 +184,7 @@ theorem isZero_etaleRestrictionCohomology_of_isArtinianPushforward
 /-- **The hypothesis `hartin` of the conditional Stacks 09TL, part (1), discharged**, for a
 quasi-separated `X` and a quasi-compact and quasi-separated `U` étale over it. -/
 theorem isZeroEtaleRestrictionCohomologyOfArtinian
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X U : AlgebraicSpaces B S hS}
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X U : AlgebraicSpaces B S hS}
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (g : U ⟶ X) (hg : IsEtale B S hS g.hom)
     (hUqc : IsQuasiCompactSpace B S hS U.obj) (hUqs : IsAbsolutelyQuasiSeparated B S hS hZ U.obj)
@@ -196,3 +198,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

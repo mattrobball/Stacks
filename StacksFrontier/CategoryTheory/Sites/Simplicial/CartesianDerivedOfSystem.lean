@@ -39,10 +39,11 @@ All names are in the namespace `CategoryTheory.SimplicialSiteSituation`.
 * [Stacks Project, Tag 0D9L](https://stacks.math.columbia.edu/tag/0D9L)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pretriangulated
 open CategoryTheory.SimplicialSiteSituation
 open scoped Simplicial
 
@@ -135,7 +136,7 @@ theorem exists_realization (T : SimplicialDerivedSystem S)
         (fun n : ℕ => (realizationComplex T hT).d (n + 1) n))
       (K : DerivedCategory (Sheaf S.totalTopology Ab.{u})),
       letI := derivedSheafHasCountableCoproducts S.totalTopology
-      IsHomotopyColimit P.sequence K := by
+      Pretriangulated.IsHomotopyColimit P.sequence K := by
   let _ := derivedSheafHasCountableCoproducts S.totalTopology
   obtain ⟨P⟩ := nonempty_sequentialPostnikovSystem_realizationComplex S T hT hHom
   exact ⟨P, Triangulated.exists_isHomotopyColimit P.sequence⟩
@@ -356,7 +357,7 @@ theorem exists_isCartesianDerived_of_simplicialDerivedSystem (T : SimplicialDeri
   let _ := derivedSheafHasCountableCoproducts S.totalTopology
   obtain ⟨P, K, p, q, hp⟩ := exists_realization S T hT hHom
   have := P.isIso_π_zero
-  let i : realizationTerm S T ⦋0⦌ ⟶ K := inv (P.π 0) ≫
+  let i : realizationTerm S T ⦋0⦌ ⟶ K := CategoryTheory.inv (P.π 0) ≫
     (shiftFunctorZero (DerivedCategory (Sheaf S.totalTopology Ab.{u})) ℤ).inv.app (P.obj 0) ≫
       Limits.Sigma.ι P.sequence.obj 0 ≫ p
   have hi : P.π 0 ≫ i =
@@ -376,7 +377,7 @@ theorem exists_isCartesianDerived_of_simplicialDerivedSystem (T : SimplicialDeri
       Category.comp_id]
     rw [associatedComponentIso_naturality]
     simp only [β, Functor.map_comp, Category.assoc]
-    simp only [← Functor.map_comp_assoc, Iso.inv_hom_id, Functor.map_id, Category.id_comp]
+    simp only [← Functor.map_comp_assoc, Iso.inv_hom_id, map_id, Category.id_comp]
     exact realization_vertex_naturality S T hT i γ hγ n ψ
   have hn ⦃m n : SimplexCategory⦄ (φ : m ⟶ n) :
       T.map φ ≫ (γ' n).hom =
@@ -388,3 +389,4 @@ theorem exists_isCartesianDerived_of_simplicialDerivedSystem (T : SimplicialDeri
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

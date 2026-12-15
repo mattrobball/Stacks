@@ -38,19 +38,21 @@ a finite extension of a solution is again a solution.
 * [Stacks Project, Tag 0GLR](https://stacks.math.columbia.edu/tag/0GLR)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Plumbing
 
 variable {A : Type u} [CommRing A] [IsDedekindDomain A]
   (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (x : X) [(f.base x).asIdeal.IsPrime]
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (x : X) [(f.base x).asIdeal.IsPrime]
 
 /-- The fraction field `K` of `A` as an algebra over the localization of `A` at the prime under
 `x`, through the factorization of the structure map of `K` over this localization. -/
@@ -90,12 +92,12 @@ omit [(f.base x).asIdeal.IsPrime] in
 For `X` normal, flat and locally of finite type over a Dedekind domain `A`, and `x` a generic
 point of an irreducible component of its own fibre over a nonzero prime of `A`, the local ring
 `𝒪_{X, x}` is a discrete valuation ring. -/
-lemma isDiscreteValuationRing_stalk_of_mem_genericPoints [Flat f] [LocallyOfFiniteType f]
+lemma isDiscreteValuationRing_stalk_of_mem_genericPoints [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f]
     [IsNormal X] (hs : (f.base x).asIdeal ≠ ⊥)
     (hg : f.asFiber x ∈ genericPoints (f.fiber (f.base x))) :
     IsDiscreteValuationRing (X.presheaf.stalk x) := by
   have : IsNoetherianRing (CommRingCat.of A) := inferInstanceAs (IsNoetherianRing A)
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have h := coheight_fiberι_eq_one_of_isDedekindDomain f hs hg
   rw [f.fiberι_asFiber x] at h
   exact isDiscreteValuationRing_stalk_of_coheight_eq_one h
@@ -103,19 +105,19 @@ lemma isDiscreteValuationRing_stalk_of_mem_genericPoints [Flat f] [LocallyOfFini
 omit [IsDedekindDomain A] in
 /-- **The local ring of `X` at `x` is essentially of finite type over the localization of the
 base**, for `f` locally of finite type. -/
-lemma essFiniteType_stalkAlgebraOfSpecHom [LocallyOfFiniteType f] :
+lemma essFiniteType_stalkAlgebraOfSpecHom [AlgebraicGeometry.LocallyOfFiniteType f] :
     letI := stalkAlgebraOfSpecHom f x
     Algebra.EssFiniteType (Localization.AtPrime (f.base x).asIdeal) (X.presheaf.stalk x) := by
   change RingHom.EssFiniteType (localizationAtPrimeToStalk f x).hom
   rw [localizationAtPrimeToStalk, CommRingCat.hom_comp]
   exact (RingHom.EssFiniteType.respectsIso.cancel_left_isIso
-    (Spec.stalkIso (.of A) (f.base x)).inv (f.stalkMap x)).mpr
-      (LocallyOfFiniteType.stalkMap f x)
+    (AlgebraicGeometry.Spec.stalkIso (.of A) (f.base x)).inv (f.stalkMap x)).mpr
+      (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x)
 
 omit [IsDedekindDomain A] in
 /-- For `f` flat the composite of the structure map `A_x → 𝒪_{X, x}` with the map of
 `𝒪_{X, x}` into its fraction field is injective. -/
-lemma injective_algebraMap_stalkFractionRing [Flat f] [IsNormal X] :
+lemma injective_algebraMap_stalkFractionRing [AlgebraicGeometry.Flat f] [IsNormal X] :
     letI := stalkAlgebraOfSpecHom f x
     Function.Injective
       (algebraMap (Localization.AtPrime (f.base x).asIdeal)
@@ -131,7 +133,7 @@ lemma injective_algebraMap_stalkFractionRing [Flat f] [IsNormal X] :
 /-- The fraction field of `𝒪_{X, x}` is an algebra over `K`: the injection of `A_x` into it
 extends to the fraction field `K` of `A_x`. -/
 @[instance_reducible]
-def algebraStalkFractionRing [Flat f] [IsNormal X] :
+def algebraStalkFractionRing [AlgebraicGeometry.Flat f] [IsNormal X] :
     Algebra K (FractionRing (X.presheaf.stalk x)) :=
   letI := stalkAlgebraOfSpecHom f x
   letI := algebraLocalizationAtPrimeBase K f x
@@ -139,7 +141,7 @@ def algebraStalkFractionRing [Flat f] [IsNormal X] :
   (IsFractionRing.lift (injective_algebraMap_stalkFractionRing f x)).toAlgebra
 
 /-- The map of `A_x` into the fraction field of `𝒪_{X, x}` factors through `K`. -/
-lemma isScalarTower_stalkFractionRing [Flat f] [IsNormal X] :
+lemma isScalarTower_stalkFractionRing [AlgebraicGeometry.Flat f] [IsNormal X] :
     letI := stalkAlgebraOfSpecHom f x
     letI := algebraLocalizationAtPrimeBase K f x
     letI := algebraStalkFractionRing K f x
@@ -156,7 +158,7 @@ end Plumbing
 
 variable {A : Type u} [CommRing A] [IsDedekindDomain A]
   (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [Flat f] [LocallyOfFiniteType f] [IsNormal X]
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFiniteType f] [IsNormal X]
 
 /-- **`K₁` is a solution for the extension of discrete valuation rings at `x`.** For `x` a
 generic point of an irreducible component of its own fibre, that fibre not the generic one, the
@@ -277,3 +279,4 @@ theorem exists_finite_extension_forall_isSolution_stalk {ι : Type} [Finite ι] 
 end AlgebraicGeometry
 
 end
+end Stacks

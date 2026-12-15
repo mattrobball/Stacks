@@ -37,18 +37,20 @@ centre, and it preserves `H¹(𝒪) = 0` (the computation behind [Stacks, Tag 0B
 * [Stacks Project, Tag 0AXF](https://stacks.math.columbia.edu/tag/0AXF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A modification of `Spec(A)` has topological Krull dimension two when `A` has dimension two. -/
 private theorem topologicalKrullDim_eq_two_of_isModification {A : Type u} [CommRing A]
     [IsLocalRing A] [IsDomain A] [IsNoetherianRing A] (hdim : ringKrullDim A = 2)
-    {S : Scheme.{u}} {p : S ⟶ Spec (.of A)} (hp : IsModification p) :
+    {S : AlgebraicGeometry.Scheme.{u}} {p : S ⟶ AlgebraicGeometry.Spec (.of A)} (hp : IsModification p) :
     topologicalKrullDim S = 2 := by
   have := hp.isProper
   have := hp.source_isIntegral
@@ -64,18 +66,18 @@ modification of `Spec(A)`; the blowup is normal with regular local rings over th
 isomorphism elsewhere, so its normalization is an isomorphism, and `H¹(𝒪) = 0` survives. -/
 theorem isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq_of_isModification (A : Type u)
     [CommRing A] [IsLocalRing A] [IsNormalDomain A] (hNagata : IsNagataRing A)
-    (hdim : ringKrullDim A = 2) {S : Scheme.{u}} [IsNormal S] (p : S ⟶ Spec (.of A))
+    (hdim : ringKrullDim A = 2) {S : AlgebraicGeometry.Scheme.{u}} [IsNormal S] (p : S ⟶ AlgebraicGeometry.Spec (.of A))
     (hp : IsModification p)
     (hregS : ∀ s : S, IsClosed ({s} : Set S) → IsRegularLocalRing (S.presheaf.stalk s))
-    (hHS : IsZero (structureSheafH1 S)) {W : Scheme.{u}} {g : W ⟶ S}
+    (hHS : IsZero (structureSheafH1 S)) {W : AlgebraicGeometry.Scheme.{u}} {g : W ⟶ S}
     (hseq : NormalizedBlowUpSeq S W g) :
     (∀ w : W, IsClosed ({w} : Set W) → IsRegularLocalRing (W.presheaf.stalk w)) ∧
       IsZero (structureSheafH1 W) := by
   have : IsNoetherianRing A := hNagata.isNoetherianRing
-  have : IsIntegral S := hp.source_isIntegral
-  have : IsProper p := hp.isProper
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian S := LocallyOfFiniteType.isLocallyNoetherian p
+  have : AlgebraicGeometry.IsIntegral S := hp.source_isIntegral
+  have : AlgebraicGeometry.IsProper p := hp.isProper
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian S := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   have hS : IsNagataScheme S := isNagataScheme_of_isNagataRing p hNagata
   have hdimS := topologicalKrullDim_eq_two_of_isModification hdim hp
   induction hseq with
@@ -84,10 +86,10 @@ theorem isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq_of_isModification (
     obtain ⟨hreg, hH⟩ := ih
     obtain ⟨-, hLN, hN, -⟩ := prev.properties hS
     obtain ⟨hmod, -⟩ := prev.isModification hS hdimS
-    have : IsIntegral X := hmod.source_isIntegral
+    have : AlgebraicGeometry.IsIntegral X := hmod.source_isIntegral
     have hd2 := ringKrullDim_stalk_eq_two_of_isModification A hdim (f ≫ p) (hmod.comp hp) x hx
     have := hreg x hx
-    set M := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
+    set M := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
     obtain ⟨hregB, hBN⟩ := isRegularLocalRing_stalk_blowUp_and_isNormal x hx hd2
     let ν := Scheme.normalization (blowUp M)
       (Stacks.Blowup.finite_irreducibleComponents_blowUp M hX)
@@ -119,51 +121,51 @@ by `isRegularLocalRing_and_isZero_of_normalizedBlowUpSeq_of_isModification`, and
 `H¹(W, 𝒪_W)` ([Stacks, Tag 0AXF]). -/
 theorem definesRationalSingularity_of_isResolution_of_isZero_structureSheafH1 (A : Type u)
     [CommRing A] [IsLocalRing A] [IsNormalDomain A] (hNagata : IsNagataRing A)
-    (hdim : ringKrullDim A = 2) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
+    (hdim : ringKrullDim A = 2) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f)
     (hH : IsZero (structureSheafH1 X)) : DefinesRationalSingularity A := by
   have : IsNoetherianRing A := hNagata.isNoetherianRing
   intro X' hX' f' hf'
-  have : IsIntegral X := hf.1.source_isIntegral
-  have : IsIntegral X' := hf'.source_isIntegral
-  have : IsProper f := hf.1.isProper
-  have : IsProper f' := hf'.isProper
+  have : AlgebraicGeometry.IsIntegral X := hf.1.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X' := hf'.source_isIntegral
+  have : AlgebraicGeometry.IsProper f := hf.1.isProper
+  have : AlgebraicGeometry.IsProper f' := hf'.isProper
   have : IsNormal X := isNormal_of_isRegular X hf.2
-  have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   have hNX : IsNagataScheme X := isNagataScheme_of_isNagataRing f hNagata
-  have hdimSpec : topologicalKrullDim (Spec (.of A)) = 2 :=
+  have hdimSpec : topologicalKrullDim (AlgebraicGeometry.Spec (.of A)) = 2 :=
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A).trans hdim
   have hdimX := topologicalKrullDim_eq_two_of_isModification hdim hf.1
   let V := VanishingSituation.ofModification A hdim f hf.1
   let V' := VanishingSituation.ofModification A hdim f' hf'
-  let U : (Spec (.of A)).Opens := V.puncturedSpectrumOpen
+  let U : (AlgebraicGeometry.Spec (.of A)).Opens := V.puncturedSpectrumOpen
   have : IsIso (f ∣_ U) := V.isIso_morphismRestrict_puncturedSpectrumOpen
   have : IsIso (f' ∣_ U) := V'.isIso_morphismRestrict_puncturedSpectrumOpen
-  let : X.Over (Spec (.of A)) := ⟨f⟩
-  let : X'.Over (Spec (.of A)) := ⟨f'⟩
-  have : IsProper (X' ↘ Spec (.of A)) := hf'.isProper
+  let : X.Over (AlgebraicGeometry.Spec (.of A)) := ⟨f⟩
+  let : X'.Over (AlgebraicGeometry.Spec (.of A)) := ⟨f'⟩
+  have : AlgebraicGeometry.IsProper (X' ↘ AlgebraicGeometry.Spec (.of A)) := hf'.isProper
   have hne : ((f ⁻¹ᵁ U : X.Opens) : Set X).Nonempty := by
     obtain ⟨y, hy⟩ := exists_ne_of_topologicalKrullDim_eq_two hdimSpec
       (IsLocalRing.closedPoint A)
     obtain ⟨x, hx⟩ := surjective_of_isProper_of_isBirational f hf.1.isBirational y
     refine ⟨x, ?_⟩
-    change f x ∈ ({IsLocalRing.closedPoint A}ᶜ : Set (Spec (.of A)))
+    change f x ∈ ({IsLocalRing.closedPoint A}ᶜ : Set (AlgebraicGeometry.Spec (.of A)))
     rw [hx]
     exact hy
   let φ : X.PartialMap X' :=
     { domain := f ⁻¹ᵁ U
       dense_domain := (f ⁻¹ᵁ U).isOpen.dense hne
       hom := (f ∣_ U) ≫ inv (f' ∣_ U) ≫ (f' ⁻¹ᵁ U).ι }
-  have : φ.IsOver (X ↘ Spec (.of A)) (X' ↘ Spec (.of A)) := by
+  have : φ.IsOver (X ↘ AlgebraicGeometry.Spec (.of A)) (X' ↘ AlgebraicGeometry.Spec (.of A)) := by
     refine ⟨?_⟩
     change ((f ∣_ U) ≫ inv (f' ∣_ U) ≫ (f' ⁻¹ᵁ U).ι) ≫ f' = (f ⁻¹ᵁ U).ι ≫ f
-    rw [Category.assoc, Category.assoc, ← morphismRestrict_ι, IsIso.inv_hom_id_assoc,
-      morphismRestrict_ι]
+    rw [Category.assoc, Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, IsIso.inv_hom_id_assoc,
+      AlgebraicGeometry.morphismRestrict_ι]
   obtain ⟨Z, g, h, hchain, hover, -⟩ :=
     Stacks.ResolutionOfSurfaces.exists_normalizedBlowUpChain_resolving_partialMap
-      (S := Spec (.of A)) hNX hdimX φ
+      (S := AlgebraicGeometry.Spec (.of A)) hNX hdimX φ
   change h ≫ f' = g ≫ f at hover
   obtain ⟨W, gW, hpc, e, he⟩ := factorsAsNormalizedPointBlowups_of_normalizedBlowUpChain hchain
   have hseq := normalizedBlowUpSeq_of_normalizedPointBlowupChain hpc
@@ -185,3 +187,4 @@ theorem definesRationalSingularity_of_isResolution_of_isZero_structureSheafH1 (A
 end AlgebraicGeometry
 
 end
+end Stacks

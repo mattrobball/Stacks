@@ -325,7 +325,7 @@ def nodeAlgebraEquivQuadraticQuotient :
   Ideal.quotientEquivAlgOfEq k (span_nodalBinaryQuadratic_zero_one_zero k)
 
 /-- `k[[x, y]]/(xy)` is reduced. -/
-theorem isReduced_nodeAlgebra : IsReduced (nodeAlgebra k) :=
+theorem isReduced_nodeAlgebra : _root_.IsReduced (nodeAlgebra k) :=
   have := isReduced_nodalBinaryQuadratic_quotient (0 : k) 1 0 (by norm_num)
   isReduced_of_injective (nodeAlgebraEquivQuadraticQuotient k)
     (nodeAlgebraEquivQuadraticQuotient k).injective
@@ -391,7 +391,7 @@ theorem X_zero_notMem_span_X_zero_sq :
     (X_mem_maximalIdeal_mvPowerSeries k 0)
 
 /-- `k[[x, y]]/(x²)` is **not** reduced: the class of `x` is a nonzero square root of zero. -/
-theorem not_isReduced_doubleLineAlgebra : ¬ IsReduced (doubleLineAlgebra k) := by
+theorem not_isReduced_doubleLineAlgebra : ¬ _root_.IsReduced (doubleLineAlgebra k) := by
   intro h
   have hnil : IsNilpotent
       ((Ideal.Quotient.mk (Ideal.span {(X 0 : MvPowerSeries (Fin 2) k) ^ 2})) (X 0)) := by
@@ -516,7 +516,7 @@ theorem hasMulticrossCompletion_of_isIso
 
 section BaseChange
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 /-- `Spec k̄[[x, y]]/(xy)` regarded as a scheme over `Spec k`, through the composite
 `k → k̄ → k̄[[x, y]]/(xy)`. -/

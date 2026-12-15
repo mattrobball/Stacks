@@ -89,7 +89,7 @@ statement mentioning a short complex.
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
   TopologicalSpace
 
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -214,21 +214,21 @@ the ambient structure sheaf.** For `D' ≤ D`, the canonical map `𝒪_X ⟶ �
 restriction `𝒪_{D'} ⟶ 𝒪_D` is the canonical map `𝒪_X ⟶ 𝒪_D`. -/
 private lemma ambientToClosedSubscheme_comp_restriction {X : Scheme.{u}}
     {D' D : X.IdealSheafData} (h : D' ≤ D) :
-    Scheme.IdealSheafData.ambientToClosedSubscheme D' ≫
-        Scheme.IdealSheafData.closedSubschemeRestriction h =
-      Scheme.IdealSheafData.ambientToClosedSubscheme D := by
+    AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme D' ≫
+        AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction h =
+      AlgebraicGeometry.Scheme.IdealSheafData.ambientToClosedSubscheme D := by
   apply Scheme.Modules.hom_ext
   intro U
   ext a
-  rw [Scheme.IdealSheafData.closedSubschemeRestriction]
-  refine Eq.trans (Scheme.IdealSheafData.comp_app_apply _ _ U a) ?_
-  refine Eq.trans (Scheme.IdealSheafData.comp_app_apply _ _ U _) ?_
-  refine Eq.trans (Scheme.IdealSheafData.comp_app_apply _ _ U _) ?_
-  refine Scheme.IdealSheafData.eqToHom_app_heq _ U _ _ ?_
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction]
+  refine Eq.trans (AlgebraicGeometry.Scheme.IdealSheafData.comp_app_apply _ _ U a) ?_
+  refine Eq.trans (AlgebraicGeometry.Scheme.IdealSheafData.comp_app_apply _ _ U _) ?_
+  refine Eq.trans (AlgebraicGeometry.Scheme.IdealSheafData.comp_app_apply _ _ U _) ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.eqToHom_app_heq _ U _ _ ?_
   refine HEq.trans (heq_of_eq ?_)
-    (Scheme.IdealSheafData.heq_scheme_app (Scheme.IdealSheafData.inclusion_subschemeι h) U a)
-  refine Eq.trans (Scheme.IdealSheafData.pushforwardComp_app_apply _ _ _ U _) ?_
-  refine Eq.trans (Scheme.IdealSheafData.pushforward_map_app_apply _ _ U _) ?_
+    (AlgebraicGeometry.Scheme.IdealSheafData.heq_scheme_app (Scheme.IdealSheafData.inclusion_subschemeι h) U a)
+  refine Eq.trans (AlgebraicGeometry.Scheme.IdealSheafData.pushforwardComp_app_apply _ _ _ U _) ?_
+  refine Eq.trans (AlgebraicGeometry.Scheme.IdealSheafData.pushforward_map_app_apply _ _ U _) ?_
   refine Eq.trans (unitToPushforward_app_apply (Scheme.IdealSheafData.inclusion h)
     (D'.subschemeι ⁻¹ᵁ U) _) ?_
   refine Eq.trans (congrArg (fun y => (Scheme.IdealSheafData.inclusion h).app
@@ -243,7 +243,7 @@ private lemma ambientToClosedSubscheme_comp_restriction {X : Scheme.{u}}
 private lemma divisorQuotientMap_comp_restriction {X : Scheme.{u}}
     {D' D : X.IdealSheafData} (h : D' ≤ D) :
     Stacks.IdealSheafSequence.divisorQuotientMap D' ≫
-        Scheme.IdealSheafData.closedSubschemeRestriction h =
+        AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction h =
       Stacks.IdealSheafSequence.divisorQuotientMap D :=
   ambientToClosedSubscheme_comp_restriction h
 
@@ -252,7 +252,7 @@ private lemma divisorQuotientMap_comp_restriction {X : Scheme.{u}}
 section IdealTensor
 
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 variable {X : Scheme.{u}}
 
@@ -940,7 +940,7 @@ morphism between the right-hand terms of the two quotient sequences. -/
 private noncomputable def quotientRestriction {I J : X.IdealSheafData} (h : I ≤ J) :
     (toSchemeComplex (idealQuotientComplex I)).X₃ ⟶
       (toSchemeComplex (idealQuotientComplex J)).X₃ :=
-  Scheme.IdealSheafData.closedSubschemeRestriction h
+  AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction h
 
 /-- The quotient maps out of the structure sheaf are compatible with the restriction. -/
 private lemma quotientComplex_g_comp_restriction {I J : X.IdealSheafData} (h : I ≤ J) :
@@ -1036,9 +1036,9 @@ theorem exists_shortExact_mul (D C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : C * D ≤ D) :
     ∃ f : (Scheme.Modules.pushforward C.subschemeι).obj
           ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)) ⟶
-        Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D),
-      ∃ zero : f ≫ Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0,
-        (ShortComplex.mk f (Scheme.IdealSheafData.closedSubschemeRestriction hsub)
+        AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf (C * D),
+      ∃ zero : f ≫ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0,
+        (ShortComplex.mk f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub)
           zero).ShortExact := by
   rw [← Stacks.SchemeCohomology.modulePushforward_hom C.subschemeι,
     AlgebraicGeometry.pullback_scheme_eq C.subschemeι]
@@ -1053,9 +1053,9 @@ theorem addEffectiveCartierDivisor_shortExact (D D' C : X.IdealSheafData)
     (hD : IsEffectiveCartierDivisor D) (hsub : D' ≤ D) (hsum : D' = D * C) :
     ∃ f : (Scheme.Modules.pushforward C.subschemeι).obj
           ((Scheme.Modules.pullback C.subschemeι).obj (negativeTwist D)) ⟶
-        Scheme.IdealSheafData.closedSubschemeStructureSheaf D',
-      ∃ zero : f ≫ Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0,
-        (ShortComplex.mk f (Scheme.IdealSheafData.closedSubschemeRestriction hsub)
+        AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf D',
+      ∃ zero : f ≫ AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub = 0,
+        (ShortComplex.mk f (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub)
           zero).ShortExact := by
   have hprod : D' = C * D := hsum.trans (mul_comm D C)
   clear hsum

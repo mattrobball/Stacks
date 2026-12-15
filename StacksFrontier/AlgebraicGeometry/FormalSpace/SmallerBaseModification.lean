@@ -29,15 +29,17 @@ over `V` of that system is attached to `Spf R'`
 * [Stacks Project, Tag 0GDK](https://stacks.math.columbia.edu/tag/0GDK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 attribute [local instance] bigFppfOver_subcanonical
@@ -48,16 +50,16 @@ attribute [local instance] bigFppfOver_subcanonical
 sheaf of `g` is given by compatible morphisms of the indices to `V`. -/
 theorem exists_smallerBaseHom_of_colimit {I : Type w} [Category.{w'} I]
     [HasColimitsOfShape I (FppfSheaf B S hS)] (F : I ⥤ BigFppfOver B S hS)
-    (c : colimit (F ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ⟶
+    (c : colimit (F ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ⟶
       smallerBaseTarget B V S hV hS g) :
     ∃ (ψ : ∀ i, F.obj i ⟶ Over.mk g) (_ : ∀ ⦃i j : I⦄ (f : i ⟶ j), F.map f ≫ ψ j = ψ i),
-      ∀ i, colimit.ι (F ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ c =
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (ψ i) ≫
-          ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
+      ∀ i, colimit.ι (F ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ c =
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (ψ i) ≫
+          ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
             (Over.mk g)).inv := by
   let rS := (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}
-  let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
-  let ι := Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let ι := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)
   let ψ : ∀ i, F.obj i ⟶ Over.mk g := fun i =>
     rS.preimage ((ι.app (F.obj i)).hom ≫ colimit.ι (F ⋙ sY) i ≫ c)
   have hψ : ∀ i, rS.map (ψ i) = (ι.app (F.obj i)).hom ≫ colimit.ι (F ⋙ sY) i ≫ c :=
@@ -75,10 +77,10 @@ theorem exists_smallerBaseHom_of_colimit {I : Type w} [Category.{w'} I]
 comparison `AlgebraicGeometry.FormalSpace.smallerBaseSheafifiedYonedaIso`. -/
 theorem smallerBaseSheafifiedYonedaIso_hom_app_comp (T : BigFppfOver B V hV) :
     (smallerBaseSheafifiedYonedaIso B V S hV hS g).hom.app T ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (Over.homMk T.hom rfl : (Over.map g).obj T ⟶ Over.mk g) =
-      smallerBaseStr B V S hV hS g ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV)).obj T) ≫
-        ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
+      smallerBaseStr B V S hV hS g ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV)).obj T) ≫
+        ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
           (Over.mk g)).hom := by
   have h1 : ((smallerBaseSheafFunctorYonedaIso B V S hV hS g).app T).hom ≫
       (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}.map
@@ -86,10 +88,10 @@ theorem smallerBaseSheafifiedYonedaIso_hom_app_comp (T : BigFppfOver B V hV) :
       smallerBaseStr B V S hV hS g ((BigFppfOver.topology B V hV).uliftYoneda.{u + 1}.obj T) := by
     ext W p
     exact ULift.ext (Over.OverMorphism.ext (Over.w p.2.down))
-  have h2 := (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).hom.naturality
+  have h2 := (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).hom.naturality
     (Over.homMk T.hom rfl : (Over.map g).obj T ⟶ Over.mk g)
   have h3 := smallerBaseSheafFunctor_map_comp_str B V S hV hS g
-    ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B V hV)).inv.app T)
+    ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B V hV)).inv.app T)
   exact (Category.assoc _ _ _).trans <| (congrArg (_ ≫ ·) ((Category.assoc _ _ _).trans
     ((congrArg (_ ≫ ·) h2.symm).trans (Category.assoc _ _ _).symm))).trans <|
     (congrArg (_ ≫ · ≫ _) h1).trans <| (Category.assoc _ _ _).symm.trans <|
@@ -123,7 +125,7 @@ def smallerBaseDiagramIso (D : QuotientSystem B V hV A) (D' : QuotientSystem B S
       apply ObjectProperty.hom_ext
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
-      change Spec.map _ ≫ 𝟙 _ = 𝟙 _ ≫ Spec.map _
+      change AlgebraicGeometry.Spec.map _ ≫ 𝟙 _ = 𝟙 _ ≫ AlgebraicGeometry.Spec.map _
       rw [Category.comp_id, Category.id_comp])
 
 /-- The attached sheaf of the formal spectrum over `V` of a quotient system is the formal spectrum
@@ -136,7 +138,7 @@ def smallerBaseFormalSpectrumIsoOfCompatible (D : QuotientSystem B V hV A)
     HasColimit.isoOfNatIso (Functor.isoWhiskerLeft (D.diagram ⋙ BigAffineFppf.inclusion B V hV)
       (smallerBaseSheafifiedYonedaIso B V S hV hS g) ≪≫
       Functor.isoWhiskerRight (smallerBaseDiagramIso B V S hV hS g D D' hD)
-        (BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+        (BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
 
 /-- On the image of the inclusion of a quotient stage, the comparison
 `smallerBaseFormalSpectrumIsoOfCompatible` is the sheafified Yoneda comparison followed by the
@@ -149,7 +151,7 @@ theorem smallerBaseFormalSpectrumIsoOfCompatible_ι (D : QuotientSystem B V hV A
         (smallerBaseFormalSpectrumIsoOfCompatible B V S hV hS g D D' hD).hom =
       (smallerBaseSheafifiedYonedaIso B V S hV hS g).hom.app
           ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)) ≫
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (smallerBaseStageIso B V S hV hS g D D' hD (OrderDual.ofDual J)).hom) ≫
         formalSpectrumInclusion D' J :=
@@ -180,7 +182,7 @@ theorem smallerBaseFormalSpectrumIsoOfCompatible_naturality [IsTopologicalRing A
   let m := (BigAffineFppf.inclusion B V hV).map (fV.stageMap J K' hJK)
   let Ψ := smallerBaseSheafFunctor B V S hV hS g
   let N := (smallerBaseSheafifiedYonedaIso B V S hV hS g).hom
-  let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have h1 := ((Ψ.map_comp _ _).symm.trans
     (congrArg Ψ.map (formalSpectrumMap_spec hA fV J K' hJK))).trans (Ψ.map_comp _ _)
   have hN := N.naturality m
@@ -197,7 +199,7 @@ theorem smallerBaseFormalSpectrumIsoOfCompatible_naturality [IsTopologicalRing A
         (BigAffineFppf.inclusion B S hS).map (f.stageMap J K' hJK') := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map _ = 𝟙 _ ≫ Spec.map _
+    change AlgebraicGeometry.Spec.map _ = 𝟙 _ ≫ AlgebraicGeometry.Spec.map _
     rw [Category.id_comp, hq _ _ hf.symm]
   have h3 : sY.map ((Over.map g).map m) = sY.map ((BigAffineFppf.inclusion B S hS).map
       (smallerBaseStageIso B V S hV hS g E E' hE K').hom) ≫
@@ -222,11 +224,11 @@ private theorem smallerBaseSheafifiedYonedaIso_inv_comp_map_inclusion_comp_str
           ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J))).inv ≫
         (smallerBaseSheafFunctor B V S hV hS g).map (formalSpectrumInclusion D J) ≫
           smallerBaseStr B V S hV hS g (formalSpectrum D) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (Over.homMk ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)).hom rfl :
             (Over.map g).obj ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)) ⟶
               Over.mk g) ≫
-        ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
+        ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
           (Over.mk g)).inv := by
   have h2 := smallerBaseSheafFunctor_map_comp_str B V S hV hS g (formalSpectrumInclusion D J)
   have h4 := (Iso.comp_inv_eq _).mpr (smallerBaseSheafifiedYonedaIso_hom_app_comp B V S hV hS g
@@ -242,11 +244,11 @@ theorem formalSpectrumInclusion_smallerBaseFormalSpectrumIso_inv_str
     formalSpectrumInclusion (smallerBaseQuotientSystem B V S hV hS g D) J ≫
         (smallerBaseFormalSpectrumIso B V S hV hS g D).inv ≫
           smallerBaseStr B V S hV hS g (formalSpectrum D) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (Over.homMk ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)).hom rfl :
             (Over.map g).obj ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)) ⟶
               Over.mk g) ≫
-        ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
+        ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
           (Over.mk g)).inv := by
   let T := (BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)
   let N := (smallerBaseSheafifiedYonedaIso B V S hV hS g).app T
@@ -270,20 +272,20 @@ theorem formalSpectrumInclusion_smallerBaseFormalSpectrumIsoOfCompatible_inv_str
     formalSpectrumInclusion D' J ≫
         (smallerBaseFormalSpectrumIsoOfCompatible B V S hV hS g D D' hD).inv ≫
           smallerBaseStr B V S hV hS g (formalSpectrum D) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (smallerBaseStageIso B V S hV hS g D D' hD (OrderDual.ofDual J)).inv ≫
           (Over.homMk ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)).hom rfl :
             (Over.map g).obj ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)) ⟶
               Over.mk g)) ≫
-        ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
+        ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app
           (Over.mk g)).inv := by
   let T := (BigAffineFppf.inclusion B V hV).obj (D.diagram.obj J)
   let N := (smallerBaseSheafifiedYonedaIso B V S hV hS g).app T
-  let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let iso := sY.mapIso ((BigAffineFppf.inclusion B S hS).mapIso
     (smallerBaseStageIso B V S hV hS g D D' hD (OrderDual.ofDual J)))
-  let σ := (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app (Over.mk g)
+  let σ := (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app (Over.mk g)
   have h1 : formalSpectrumInclusion D' J ≫
       (smallerBaseFormalSpectrumIsoOfCompatible B V S hV hS g D D' hD).inv =
       iso.inv ≫ N.inv ≫ (smallerBaseSheafFunctor B V S hV hS g).map (formalSpectrumInclusion D J) :=
@@ -329,8 +331,8 @@ theorem exists_quotientSystem_of_hom_smallerBaseTarget (D' : QuotientSystem B S 
     change (ψ K).left.hom = 𝟙 _ ≫ (ψ K).left.hom
     rw [Category.id_comp]
   exact ⟨D'V, hD'V, colimit.hom_ext fun K => (hψc K).trans <| (congrArg (fun k =>
-    (Sheaf.sheafifiedYoneda _).map k ≫
-      ((Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app (Over.mk g)).inv)
+    (CategoryTheory.Sheaf.sheafifiedYoneda _).map k ≫
+      ((CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app (Over.mk g)).inv)
       (hK K)).trans (formalSpectrumInclusion_smallerBaseFormalSpectrumIsoOfCompatible_inv_str
         B V S hV hS g D'V D' hD'V K).symm⟩
 
@@ -348,10 +350,10 @@ theorem quotientMap_overS_eq_of_smallerBaseStr [IsTopologicalRing A] [IsLinearTo
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
     (K : { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I })
     (hJK : J.val ≤ Ideal.comap e.toRingHom K.val) :
-    Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val e.toRingHom hJK)) ≫ D.overS J =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val e.toRingHom hJK)) ≫ D.overS J =
       D'V.overS K := by
-  let sY := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
-  let σ := (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app (Over.mk g)
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let σ := (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).app (Over.mk g)
   let τ : (Over.map g).obj ((BigAffineFppf.inclusion B V hV).obj
       (D.diagram.obj (OrderDual.toDual J))) ⟶ Over.mk g :=
     Over.homMk ((BigAffineFppf.inclusion B V hV).obj (D.diagram.obj (OrderDual.toDual J))).hom rfl
@@ -481,3 +483,4 @@ theorem isFormalModification_of_smallerBaseSheafFunctor {G G' : FppfSheaf B V hV
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

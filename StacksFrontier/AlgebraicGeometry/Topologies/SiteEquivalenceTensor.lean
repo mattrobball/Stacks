@@ -139,7 +139,7 @@ def reindexBackSharpComm :
       (reindexCommRing J' e O) :=
   ObjectProperty.homMk (Functor.whiskerRight (NatTrans.op e.counit) O.obj)
 
-variable [hmos : _root_.IsMorphismOfSites.{w} e.inverse J J']
+variable [hmos : IsMorphismOfSites.{w} e.inverse J J']
 
 /-- **Reindexing along an equivalence of sites, as a morphism of ringed sites** at independent
 object universes.  The functor is `e.inverse`, which is a morphism of sites by

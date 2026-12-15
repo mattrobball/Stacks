@@ -144,7 +144,7 @@ end Stacks.Cech
 
 namespace Stacks.Cohomology.CechSpectral
 
-open HomologicalComplex₂
+open _root_.HomologicalComplex₂
 
 universe v u
 
@@ -157,14 +157,14 @@ cohomology of its total complex. -/
 theorem abutsTo_totalSpectralSequence₂Functor
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     (hK : ∀ n : ℤ, {pq : ℤ × ℤ | pq.1 + pq.2 = n ∧ ¬ IsZero ((K.X pq.1).X pq.2)}.Finite) :
-    SpectralSequence.AbutsTo ((totalSpectralSequence₂Functor C).obj K)
+    CategoryTheory.SpectralSequence.AbutsTo ((totalSpectralSequence₂Functor C).obj K)
       (fun n => (K.total (ComplexShape.up ℤ)).homology n) := by
   obtain ⟨e, -, -, -, -, -⟩ := CochainComplex.exists_iso_spectralSequence_page
-    K.totalFiltration₂ _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
-  exact CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite K.totalFiltration₂ _
+    (HomologicalComplex₂.totalFiltration₂ K) _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
+  exact CochainComplex.Filtered.abutsTo_of_isDegreewiseFinite (HomologicalComplex₂.totalFiltration₂ K) _
     (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
     ((totalSpectralSequence₂Functor C).obj K) e
-    (K.isDegreewiseFinite_totalFiltration₂ hK)
+    ((HomologicalComplex₂.isDegreewiseFinite_totalFiltration₂ K hK))
 
 end Stacks.Cohomology.CechSpectral
 
@@ -213,14 +213,14 @@ theorem exists_cechSpectralSequence {I : Type u} (U : I → Opens X) (hU : ⊤ =
       (∀ p q : ℤ,
         Nonempty ((E.page 2).X (p, q) ≅
           ((cechTotalComplexFunctor U).obj
-            ((((underlyingPresheafFunctor X R).rightDerivedPlus q).mapHomologicalComplex
+            ((((CategoryTheory.Functor.rightDerivedPlus (underlyingPresheafFunctor X R) q)).mapHomologicalComplex
               (up ℤ)).obj K.obj)).homology p)) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.homologyFunctor AddCommGrpCat.{u} n).obj
           ((derivedGlobalSectionsFunctor X R).obj K)) := by
   classical
   obtain ⟨a, ha⟩ := K.property
-  obtain ⟨CE, hCE⟩ := K.obj.exists_cartanEilenbergResolution a
+  obtain ⟨CE, hCE⟩ := (CochainComplex.exists_cartanEilenbergResolution K.obj a)
   obtain ⟨i₀, hneg, -⟩ := StacksDraft.CartanEilenbergResolutions.exists_bounds_bicomplex CE
   have := StacksDraft.CartanEilenbergResolutions.hasTotal_bicomplex CE
   have hCEfin := StacksDraft.CartanEilenbergResolutions.finite_not_isZero_bicomplex CE
@@ -272,8 +272,8 @@ theorem exists_cechSpectralSequence {I : Type u} (U : I → Opens X) (hU : ⊤ =
           (cechDerivedIsoDerivedGlobalSections X R U hU K Lp f hJinj)
     have heq : (HomologicalComplex₂.e₂SpectralSequence₂Functor AddCommGrpCat.{u}).obj
           (cechCartanEilenbergBicomplex U Lb) =
-        ((Stacks.Cohomology.CechSpectral.totalSpectralSequence₂Functor AddCommGrpCat.{u}).obj
-          (cechCartanEilenbergBicomplex U Lb)).shiftStart (by omega : (0 : ℤ) ≤ 2) := by
+        (CategoryTheory.SpectralSequence.shiftStart ((Stacks.Cohomology.CechSpectral.totalSpectralSequence₂Functor AddCommGrpCat.{u}).obj
+          (cechCartanEilenbergBicomplex U Lb)) (by omega : (0 : ℤ) ≤ 2)) := by
       change (Stacks.Cohomology.CechSpectral.restrictR₀ (by omega : (0 : ℤ) ≤ 2)).obj
         ((HomologicalComplex₂.spectralSequence₂Functor AddCommGrpCat.{u}).obj
           (cechCartanEilenbergBicomplex U Lb)) = _

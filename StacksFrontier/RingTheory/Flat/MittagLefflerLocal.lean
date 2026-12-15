@@ -71,9 +71,10 @@ ring and the module.
 * [Stacks Project, Tag 0AS7](https://stacks.math.columbia.edu/tag/0AS7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits IsLocalRing
 
 universe uR uP uM uM' uQ uN u v w
 
@@ -102,6 +103,7 @@ theorem IsMittagLeffler.of_linearEquiv {R : Type uR} [CommRing R] {M : Type uM} 
     fun N _ _ ↦ (h₂ N).trans (key N).le⟩
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks 05FQ for free modules.** Let `(A, 𝔪)` be a local ring and let `u : M →ₗ[A] N` be a
 map of free `A`-modules. If the induced map `M / 𝔪 M → N / 𝔪 N` is injective, then `u` is
@@ -180,3 +182,4 @@ theorem isMittagLeffler_pt_of_free_of_injective_mapQ_maximalIdeal
 end Module
 
 end
+end Stacks

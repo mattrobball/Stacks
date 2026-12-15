@@ -41,13 +41,15 @@ modules, which is what the closure clauses of **Stacks 0764** part (2) are about
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- A natural transformation `η : Φ ⟶ Ψ` which is an isomorphism at each value of a diagram
 `K : J ⥤ C`, and for which a limit cone of `K` is carried by both `Φ` and `Ψ` to a limit cone, is
@@ -75,7 +77,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 attribute [local irreducible] AlgebraicGeometry.smallEtaleBaseChange CategoryTheory.Over.post
   AlgebraicGeometry.Stack.baseStructureSheaf AlgebraicGeometry.Stack.baseRingStructureSheaf
@@ -292,13 +294,13 @@ theorem hasFlatBaseChangePropertySheaf_of_isLimit_kernelFork
   let := preservesFiniteLimits_restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp z
   have hKpt : IsLocallyQuasicoherent B E h S hS p hp k.pt.val :=
     (locallyQuasicoherent B E h S hS p hp).prop_of_isLimit_kernelFork hk hM hN
-  have hK : ∀ j, ((Limits.parallelPair f 0 ⋙
-      restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).obj j).IsQuasicoherentOnSite := by
+  have hK : ∀ j, (SheafOfModules.IsQuasicoherentOnSite ((Limits.parallelPair f 0 ⋙
+      restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).obj j)) := by
     rintro (_ | _)
     · exact (isLocallyQuasicoherent_iff_restrictModule B E h S hS p hp M).1 hM x
     · exact (isLocallyQuasicoherent_iff_restrictModule B E h S hS p hp N).1 hN x
-  have hpt : (((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).mapCone
-      k).pt).IsQuasicoherentOnSite :=
+  have hpt : (SheafOfModules.IsQuasicoherentOnSite (((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).mapCone
+      k).pt)) :=
     (isLocallyQuasicoherent_iff_restrictModule B E h S hS p hp k.pt).1 hKpt x
   have h₁ : IsLimit ((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp x).mapCone k) :=
     isLimitOfPreserves _ hk
@@ -309,7 +311,7 @@ theorem hasFlatBaseChangePropertySheaf_of_isLimit_kernelFork
       B E h S hS p hp (etaleTopology B) (etaleTopology_le_topology B) φ hK hpt hflat h₁
   have h₃ : IsLimit ((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp z).mapCone k) :=
     isLimitOfPreserves _ hk
-  refine NatTrans.isIso_app_of_isLimit_mapCone _ h₂ h₃ ?_
+  refine CategoryTheory.NatTrans.isIso_app_of_isLimit_mapCone _ h₂ h₃ ?_
   rintro (_ | _)
   · exact hfM φ hflat
   · exact hfN φ hflat
@@ -336,7 +338,7 @@ theorem hasFlatBaseChangePropertySheaf_of_isColimit_cokernelCofork
         (etaleTopology_le_topology B) φ).mapCocone k) := isColimitOfPreserves _ hk
   have h₃ : IsColimit ((restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp z).mapCocone k) :=
     isColimitOfPreserves _ hk
-  refine NatTrans.isIso_app_of_isColimit_mapCocone _ _ h₂ h₃ ?_
+  refine CategoryTheory.NatTrans.isIso_app_of_isColimit_mapCocone _ _ h₂ h₃ ?_
   rintro (_ | _)
   · exact hfM φ hflat
   · exact hfN φ hflat
@@ -352,7 +354,7 @@ theorem hasFlatBaseChangePropertySheaf_of_isInitial
   intro x z φ hflat
   let := preservesFiniteColimits_restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp z
   let := preservesFiniteColimits_restrict_comp_sheafifiedPullbackComparison B E h S hS p hp x φ
-  exact NatTrans.isIso_app_of_isColimit_mapCocone _ _ (isColimitOfPreserves _ hℱ)
+  exact CategoryTheory.NatTrans.isIso_app_of_isColimit_mapCocone _ _ (isColimitOfPreserves _ hℱ)
     (isColimitOfPreserves _ hℱ) (fun i => i.as.elim)
 
 /-- **The extension clause of Stacks 0764 part (2), on sheaves of modules.**  In a short exact
@@ -373,7 +375,7 @@ theorem hasFlatBaseChangePropertySheaf_X₂_of_shortExact
   let := preservesFiniteColimits_restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp z
   let := preservesFiniteLimits_restrictModuleToSmallEtaleSheafFunctor B E h S hS p hp z
   let := preservesFiniteColimits_restrict_comp_sheafifiedPullbackComparison B E h S hS p hp x φ
-  exact ShortComplex.isIso_app_of_shortExact _ _
+  exact CategoryTheory.ShortComplex.isIso_app_of_shortExact _ _
     (sheafifiedRestrictComparisonNatTrans B E h S hS p hp φ) hT (h₁ φ hflat) (h₃ φ hflat)
 
 /-! ### `LQCoh^{fbc}(𝒪_𝒳)` as a weak Serre class in `Mod(𝒳_ét, 𝒪_𝒳)` -/
@@ -431,10 +433,11 @@ instance isClosedUnderExtensions_locallyQuasicoherentFlatBaseChangeSheaf :
 `𝒪_𝒳`-modules on `𝒳_étale` which are locally quasi-coherent and have the flat base change
 property form a weak Serre class in `Mod(𝒳_ét, 𝒪_𝒳)` in the sense of **Stacks 0754**. -/
 instance isWeakSerreClass_locallyQuasicoherentFlatBaseChangeSheaf :
-    (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS p hp).IsWeakSerreClass where
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (locallyQuasicoherentFlatBaseChangeSheaf B E h S hS p hp)) where
 
 end Kernels
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

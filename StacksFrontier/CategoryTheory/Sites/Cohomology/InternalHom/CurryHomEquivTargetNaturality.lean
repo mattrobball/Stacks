@@ -80,10 +80,10 @@ namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  ringSheafOverSectionsCommRing
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.ringSheafOverSectionsCommRing
 
-variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J AddCommGrpCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [HasWeakSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
@@ -102,7 +102,7 @@ variable {D D' : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tenso
 /-- **The induced map of total tensor complexes at a pair of identities is the identity.**  This
 is the collapse that turns the general form of `sheafHomTensorCurryIso_natural` into a statement
 about `homMap (𝟙 Tot(A ⊗_O B)) v`. -/
-private lemma tensorComplex_map_id_app_comp_map_id
+private lemma _root_.Stacks.AlgebraicGeometry.RingedSite.tensorComplex_map_id_app_comp_map_id
     (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).map (𝟙 A)).app B ≫
         ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).map (𝟙 B) =
@@ -113,14 +113,14 @@ private lemma tensorComplex_map_id_app_comp_map_id
 internal Hom complex corresponds to postcomposition with `v` on the tensor side; this is the
 naturality of `sheafHomTensorCurryIso` at `k = 𝟙 A`, `l = 𝟙 B`, `m = v`, with the induced map of
 total tensor complexes collapsed to an identity. -/
-theorem sheafHomTensorCurryIso_natural_target
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso_natural_target
     (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (v : D ⟶ D') :
-    homMap X (𝟙 A) (homMap X (𝟙 B) v) ≫ (sheafHomTensorCurryIso X A B D').hom =
-      (sheafHomTensorCurryIso X A B D).hom ≫
-        homMap X (𝟙 (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)) v := by
-  have h := sheafHomTensorCurryIso_natural X (𝟙 A) (𝟙 B) v
-  rw [tensorComplex_map_id_app_comp_map_id X A B] at h
+    Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v) ≫ (Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso X A B D').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso X A B D).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)) v := by
+  have h := Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso_natural X (𝟙 A) (𝟙 B) v
+  rw [Stacks.AlgebraicGeometry.RingedSite.tensorComplex_map_id_app_comp_map_id X A B] at h
   exact h
 
 /-- **The isomorphism of Stacks 0A90 is natural in its target complex, after global sections.**
@@ -128,47 +128,47 @@ Postcomposition with `homMap (𝟙 B) v` on the iterated side corresponds to pos
 `v` on the tensor side.  The Hom complex is contravariant in its first and covariant in its
 second variable, so both sides are written with `homComplexConj` at an identity in the first
 argument. -/
-theorem curryGlobalIso_natural_target
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.curryGlobalIso_natural_target
     (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (v : D ⟶ D') :
     (AddCommGrpCat.uliftFunctor.{u}.mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (homComplexConj (𝟙 A) (homMap X (𝟙 B) v)) ≫
-        (curryGlobalIso X A B D').hom =
-      (curryGlobalIso X A B D).hom ≫
+          (Stacks.homComplexConj (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v)) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.curryGlobalIso X A B D').hom =
+      (Stacks.AlgebraicGeometry.RingedSite.curryGlobalIso X A B D).hom ≫
         (AddCommGrpCat.uliftFunctor.{u}.mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (homComplexConj
+          (Stacks.homComplexConj
             (𝟙 (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)) v) := by
-  have h₃ := globalSectionsComplexMap_comp X (homMap X (𝟙 A) (homMap X (𝟙 B) v))
-    (sheafHomTensorCurryIso X A B D').hom
-  rw [sheafHomTensorCurryIso_natural_target X A B v,
-    ← globalSectionsComplexMap_comp] at h₃
-  exact paste_two_conjugations
-    (sheafHomComplex X A (sheafHomComplex X B D).obj).globalSectionsIso
-    (sheafHomComplex X A (sheafHomComplex X B D').obj).globalSectionsIso
-    (sheafHomComplex X (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)
+  have h₃ := Stacks.AlgebraicGeometry.RingedSite.globalSectionsComplexMap_comp X (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v))
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso X A B D').hom
+  rw [Stacks.AlgebraicGeometry.RingedSite.sheafHomTensorCurryIso_natural_target X A B v,
+    ← Stacks.AlgebraicGeometry.RingedSite.globalSectionsComplexMap_comp] at h₃
+  exact Stacks.AlgebraicGeometry.RingedSite.paste_two_conjugations
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B D).obj).globalSectionsIso
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X A (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B D').obj).globalSectionsIso
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)
       D).globalSectionsIso
-    (sheafHomComplex X (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)
+    (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)
       D').globalSectionsIso
     _ _ _ _ _ _
-    (globalSectionsIso_homMap X (𝟙 A) (homMap X (𝟙 B) v))
-    (globalSectionsIso_homMap X
+    (Stacks.AlgebraicGeometry.RingedSite.globalSectionsIso_homMap X (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v))
+    (Stacks.AlgebraicGeometry.RingedSite.globalSectionsIso_homMap X
       (𝟙 (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)) v)
     h₃
 
 /-- Currying of cochains is natural in the target complex. -/
-theorem curryCochainEquiv_homComplexConj_target
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.curryCochainEquiv_homComplexConj_target
     (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (v : D ⟶ D') (n : ℤ)
-    (z : Cochain A (sheafHomComplex X B D).obj n) :
-    curryCochainEquiv X A B D' n
-        (AddCommGrpCat.Hom.hom ((homComplexConj (𝟙 A) (homMap X (𝟙 B) v)).f n) z) =
+    (z : Cochain A (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B D).obj n) :
+    Stacks.AlgebraicGeometry.RingedSite.curryCochainEquiv X A B D' n
+        (AddCommGrpCat.Hom.hom ((Stacks.homComplexConj (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v)).f n) z) =
       AddCommGrpCat.Hom.hom
-        ((homComplexConj
+        ((Stacks.homComplexConj
           (𝟙 (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj A).obj B)) v).f n)
-            (curryCochainEquiv X A B D n z) := by
+            (Stacks.AlgebraicGeometry.RingedSite.curryCochainEquiv X A B D n z) := by
   have h := ConcreteCategory.congr_hom
     (congrArg (fun φ => HomologicalComplex.Hom.f φ n)
-      (curryGlobalIso_natural_target X A B v)) (ULift.up z)
+      (Stacks.AlgebraicGeometry.RingedSite.curryGlobalIso_natural_target X A B v)) (ULift.up z)
   exact congrArg ULift.down h
 
 /-- **The currying bijection is natural in the target complex.**  The transpose of `f` followed
@@ -176,22 +176,22 @@ by the map `v : D ⟶ D'` induces on the internal Hom complex is the transpose o
 `v`.  Together with
 `AlgebraicGeometry.RingedSite.curryHomEquiv_naturality_source` this makes the cochain-level
 currying bijection of Stacks 0A90 natural in every variable it has. -/
-theorem curryHomEquiv_naturality_target
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.curryHomEquiv_naturality_target
     (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     (v : D ⟶ D')
-    (f : A ⟶ (sheafHomComplex X B D).obj) :
-    curryHomEquiv X A B D' (f ≫ homMap X (𝟙 B) v) =
-      curryHomEquiv X A B D f ≫ v := by
-  have hz : Cochain.ofHom (f ≫ homMap X (𝟙 B) v) =
-      AddCommGrpCat.Hom.hom ((homComplexConj (𝟙 A) (homMap X (𝟙 B) v)).f 0)
+    (f : A ⟶ (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X B D).obj) :
+    Stacks.AlgebraicGeometry.RingedSite.curryHomEquiv X A B D' (f ≫ Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v) =
+      Stacks.AlgebraicGeometry.RingedSite.curryHomEquiv X A B D f ≫ v := by
+  have hz : Cochain.ofHom (f ≫ Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v) =
+      AddCommGrpCat.Hom.hom ((Stacks.homComplexConj (𝟙 A) (Stacks.AlgebraicGeometry.RingedSite.homMap X (𝟙 B) v)).f 0)
         (Cochain.ofHom f) := by
     refine Cochain.ext _ _ fun p q hpq ↦ ?_
     obtain rfl : p = q := by omega
-    rw [homComplexConj_v, Cochain.ofHom_v, Cochain.ofHom_v, HomologicalComplex.id_f,
+    rw [Stacks.AlgebraicGeometry.RingedSite.homComplexConj_v, Cochain.ofHom_v, Cochain.ofHom_v, HomologicalComplex.id_f,
       Category.id_comp, HomologicalComplex.comp_f]
   refine HomologicalComplex.hom_ext _ _ fun i ↦ ?_
-  rw [curryHomEquiv_f, hz, curryCochainEquiv_homComplexConj_target, homComplexConj_v,
-    HomologicalComplex.comp_f, curryHomEquiv_f, HomologicalComplex.id_f, Category.id_comp]
+  rw [Stacks.AlgebraicGeometry.RingedSite.curryHomEquiv_f, hz, Stacks.AlgebraicGeometry.RingedSite.curryCochainEquiv_homComplexConj_target, Stacks.AlgebraicGeometry.RingedSite.homComplexConj_v,
+    HomologicalComplex.comp_f, Stacks.AlgebraicGeometry.RingedSite.curryHomEquiv_f, HomologicalComplex.id_f, Category.id_comp]
 
 end Target
 

@@ -49,15 +49,17 @@ given one because `X_s → X` is a monomorphism, being a base change of the mono
 * [Stacks Project, Tag 0488](https://stacks.math.columbia.edu/tag/0488)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The base and the residue field spectrum as objects of the site -/
 
@@ -96,17 +98,17 @@ theorem mono_toBaseSiteObject_residueSiteObject (s : S) :
 /-- A morphism `Spec k ⟶ S` from the spectrum of a field of the site whose set-theoretic
 image is the point `s` factors through `Spec κ(s)`; this is the resulting morphism of the
 site. -/
-noncomputable def residueFactor {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S) (s : S) (hs : ∀ y, b y = s) :
+noncomputable def residueFactor {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S) (s : S) (hs : ∀ y, b y = s) :
     (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ residueSiteObject B S hS s :=
   BigFppfOver.homMk B S hS (B.residueField_spec_contains hS s) (S.fromSpecResidueField s)
-    (Spec.map (exists_residueFieldHom_comp_fromSpecResidueField b s hs).choose)
+    (AlgebraicGeometry.Spec.map (exists_residueFieldHom_comp_fromSpecResidueField b s hs).choose)
     (exists_residueFieldHom_comp_fromSpecResidueField b s hs).choose_spec
 
 /-- The point set of the presheaf represented by `Spec κ(s)` has at most one element. -/
 theorem subsingleton_points_yoneda_residueSiteObject (s : S) :
     Subsingleton (points B S hS (yoneda.obj (residueSiteObject B S hS s))) := by
-  have hsub : Subsingleton (Spec (S.residueField s)) := inferInstance
+  have hsub : Subsingleton (AlgebraicGeometry.Spec (S.residueField s)) := inferInstance
   exact @Equiv.subsingleton _ _
     (pointsEquivScheme B S hS (residueSiteObject B S hS s)) hsub
 
@@ -117,7 +119,7 @@ geometric point `s̄` of `S`, paired with the factorisation of `s̄` through `Sp
 `k`-valued point of the fibre `X_s`, hence a point of `X_s`. -/
 noncomputable def fibrePointOfFieldPoint
     {X Xs : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (s : S) (hs : ∀ y, b y = s)
     (pr : Xs ⟶ X) (pr' : Xs ⟶ yoneda.obj (residueSiteObject B S hS s))
     (hpb : IsPullback pr pr' (toBaseSiteMap B S hS X)
@@ -133,7 +135,7 @@ noncomputable def fibrePointOfFieldPoint
 is the point of `X` that the `k`-valued point represents. -/
 theorem pointsMap_fibrePointOfFieldPoint
     {X Xs : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+    {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
     (s : S) (hs : ∀ y, b y = s)
     (pr : Xs ⟶ X) (pr' : Xs ⟶ yoneda.obj (residueSiteObject B S hS s))
     (hpb : IsPullback pr pr' (toBaseSiteMap B S hS X)
@@ -159,14 +161,14 @@ theorem surjective_fibrePointOfFieldPoint
     {X Xs : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X)
     (hp_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hp_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
-    (hlarge : ((BigFppfOver.toScheme B S hS).obj U).lambdaCard < Cardinal.mk k)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
+    (hlarge : (AlgebraicGeometry.Scheme.lambdaCard ((BigFppfOver.toScheme B S hS).obj U)) < Cardinal.mk k)
     (s : S) (hs : ∀ y, b y = s)
     (pr : Xs ⟶ X) (pr' : Xs ⟶ yoneda.obj (residueSiteObject B S hS s))
     (hpb : IsPullback pr pr' (toBaseSiteMap B S hS X)
@@ -206,14 +208,14 @@ theorem surjective_fibrePointOfFieldPoint_pullback
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X)
     (hp_surjective : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
     (hp_etale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) p)
-    (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (Spec (.of k)))
-    (b : Spec (.of k) ⟶ S)
-    (hlarge : ((BigFppfOver.toScheme B S hS).obj U).lambdaCard < Cardinal.mk k)
+    (k : Type u) [Field k] [IsAlgClosed k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
+    (hlarge : (AlgebraicGeometry.Scheme.lambdaCard ((BigFppfOver.toScheme B S hS).obj U)) < Cardinal.mk k)
     (s : S) (hs : ∀ y, b y = s) :
     Function.Surjective (fibrePointOfFieldPoint B S hS hk b s hs
       (pullback.fst (toBaseSiteMap B S hS X)
@@ -227,3 +229,4 @@ theorem surjective_fibrePointOfFieldPoint_pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

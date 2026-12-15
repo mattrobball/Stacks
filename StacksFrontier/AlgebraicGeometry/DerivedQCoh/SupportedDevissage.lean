@@ -72,15 +72,16 @@ by exhibiting adjoints on both sides and are not wanted in the instance cache.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 -- `AlgebraicGeometry` also declares a `CohomologySupportedOn`; this file means the one of
 -- `Stacks.Cohomology.PushforwardRestriction`, opened below, so the other is hidden here.
-open AlgebraicGeometry hiding CohomologySupportedOn
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding CohomologySupportedOn
 open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty
-open CategoryTheory.Pretriangulated TopologicalSpace ExtensionByZeroModules ZeroObject
+open CategoryTheory.Pretriangulated TopologicalSpace _root_.Stacks.ExtensionByZeroModules ZeroObject
 open Stacks.Cohomology.PushforwardRestriction
   (CohomologySupportedOn isZero_sheafOfModules_of_stalk_isZero
     isZero_jStar_obj_of_stalk_isZero isZero_derived_restrict_compl_of_supported)

@@ -62,8 +62,8 @@ groups.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -84,64 +84,64 @@ variable {X S : Scheme.{u}} (p : X ⟶ S)
 
 /-- **The logarithmic differential `d log u = u⁻¹ · d u`** of an invertible local section `u` of
 the structure sheaf, as a local section of `Ω_{X/S}`. -/
-def logarithmicDifferential (U : (X.Opens)ᵒᵖ) (u : (X.sheaf.obj.obj U)ˣ) :
-    (relativeDifferentials p).val.obj U :=
-  (u⁻¹).val • (universalRelativeDerivation p).d u.val
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential (U : (X.Opens)ᵒᵖ) (u : (X.sheaf.obj.obj U)ˣ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p).val.obj U :=
+  (u⁻¹).val • (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d u.val
 
 /-- **Logarithmic differentiation turns multiplication into addition**:
 `d log (u v) = d log u + d log v`. -/
-theorem logarithmicDifferential_mul (U : (X.Opens)ᵒᵖ) (u v : (X.sheaf.obj.obj U)ˣ) :
-    logarithmicDifferential p U (u * v) =
-      logarithmicDifferential p U u + logarithmicDifferential p U v := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential_mul (U : (X.Opens)ᵒᵖ) (u v : (X.sheaf.obj.obj U)ˣ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U (u * v) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U u + Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U v := by
   have h : ∀ a b : (X.sheaf.obj.obj U)ˣ, ((a * b)⁻¹).val * a.val = (b⁻¹).val := fun a b =>
     congrArg Units.val (by simp [mul_comm] : (a * b)⁻¹ * a = b⁻¹)
   have h₂ := h v u
   rw [mul_comm v u] at h₂
-  rw [logarithmicDifferential, logarithmicDifferential, logarithmicDifferential, Units.val_mul,
-    (universalRelativeDerivation p).d_mul, smul_add, smul_smul, smul_smul, h, h₂, add_comm]
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential, Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential, Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential, Units.val_mul,
+    (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d_mul, smul_add, smul_smul, smul_smul, h, h₂, add_comm]
 
 /-- `d log 1 = 0`. -/
-theorem logarithmicDifferential_one (U : (X.Opens)ᵒᵖ) :
-    logarithmicDifferential p U 1 = 0 := by
-  rw [logarithmicDifferential, Units.val_one, (universalRelativeDerivation p).d_one U, smul_zero]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential_one (U : (X.Opens)ᵒᵖ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U 1 = 0 := by
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential, Units.val_one, (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d_one U, smul_zero]
 
 /-- **Logarithmic differentiation commutes with restriction.** -/
-theorem logarithmicDifferential_map {U V : (X.Opens)ᵒᵖ} (i : U ⟶ V)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential_map {U V : (X.Opens)ᵒᵖ} (i : U ⟶ V)
     (u : (X.sheaf.obj.obj U)ˣ) :
-    (relativeDifferentials p).val.map i (logarithmicDifferential p U u) =
-      logarithmicDifferential p V (Units.map (X.sheaf.obj.map i).hom.toMonoidHom u) := by
-  refine ((relativeDifferentials p).val.map_smul i (u⁻¹).val
-    ((universalRelativeDerivation p).d u.val)).trans ?_
-  exact congrArg (fun z => _ • z) ((universalRelativeDerivation p).d_map i u.val).symm
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p).val.map i (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U u) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p V (Units.map (X.sheaf.obj.map i).hom.toMonoidHom u) := by
+  refine ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p).val.map_smul i (u⁻¹).val
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d u.val)).trans ?_
+  exact congrArg (fun z => _ • z) ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d_map i u.val).symm
 
 /-- `Ω_{X/S}`, read as a sheaf of abelian groups. -/
-abbrev relativeDifferentialsAbelian :
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian :
     TopCat.Sheaf AddCommGrpCat.{u} X.toRingedSpace.toPresheafedSpace :=
-  (SheafOfModules.toSheaf X.ringCatSheaf).obj (relativeDifferentials p)
+  (SheafOfModules.toSheaf X.ringCatSheaf).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)
 
 /-- Logarithmic differentiation on the underlying presheaves: the additive map `u ↦ d log u` on
 the units of each ring of local sections. -/
-def logarithmicDifferentialPresheafHom :
-    (unitsSheaf X.toRingedSpace).obj ⟶ (relativeDifferentialsAbelian p).obj where
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialPresheafHom :
+    (unitsSheaf X.toRingedSpace).obj ⟶ (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p).obj where
   app U := AddCommGrpCat.ofHom
-    { toFun := fun g => logarithmicDifferential p U (Additive.toMul g)
-      map_zero' := logarithmicDifferential_one p U
-      map_add' := fun g h => logarithmicDifferential_mul p U _ _ }
+    { toFun := fun g => Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U (Additive.toMul g)
+      map_zero' := Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential_one p U
+      map_add' := fun g h => Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential_mul p U _ _ }
   naturality U V i := by
     ext g
-    exact (logarithmicDifferential_map p i (Additive.toMul g)).symm
+    exact (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential_map p i (Additive.toMul g)).symm
 
 /-- **Logarithmic differentiation as a morphism of sheaves of abelian groups**
 `𝒪_X^* ⟶ Ω_{X/S}`, the sheaf of units being written additively. -/
 @[stacks 0FLE "d log into the sheaf of relative differentials"]
-def logarithmicDifferentialSheafHom :
-    unitsSheaf X.toRingedSpace ⟶ relativeDifferentialsAbelian p :=
-  ObjectProperty.homMk (logarithmicDifferentialPresheafHom p)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom :
+    unitsSheaf X.toRingedSpace ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p :=
+  ObjectProperty.homMk (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialPresheafHom p)
 
 /-- The sheaf morphism of logarithmic differentiation is `u ↦ u⁻¹ · d u` on local sections. -/
-theorem logarithmicDifferentialSheafHom_app (U : (X.Opens)ᵒᵖ) (u : (X.sheaf.obj.obj U)ˣ) :
-    (logarithmicDifferentialSheafHom p).hom.app U (Additive.ofMul u) =
-      logarithmicDifferential p U u := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom_app (U : (X.Opens)ᵒᵖ) (u : (X.sheaf.obj.obj U)ˣ) :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p).hom.app U (Additive.ofMul u) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p U u := rfl
 
 end LogarithmicDifferential
 
@@ -155,57 +155,57 @@ variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') 
 /-- The canonical morphism `Ω_{X/S} ⟶ f_*Ω_{X'/S'}` of a commutative square of schemes: the
 transpose across the pullback-pushforward adjunction of the canonical morphism
 `f^*Ω_{X/S} ⟶ Ω_{X'/S'}` of Stacks Tag 01UV. -/
-def relativeDifferentialsPushforwardMap :
-    relativeDifferentials p ⟶ (Scheme.Modules.pushforward f).obj (relativeDifferentials p') :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p ⟶ (Scheme.Modules.pushforward f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p') :=
   (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _
-    (relativeDifferentialsMap f p p' g hcomm)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f p p' g hcomm)
 
 /-- The canonical morphism `Ω_{X/S} ⟶ f_*Ω_{X'/S'}` carries the universal differential of a
 local section of `𝒪_X` to the universal differential of its pullback along `f`. -/
-theorem relativeDifferentialsPushforwardMap_d (U : X.Opens) (x : Γ(X, U)) :
-    ((relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op U)).hom
-        ((universalRelativeDerivation p).d x) =
-      (universalRelativeDerivation p').d ((f.app U).hom x) :=
-  relativeDifferentialsMap_app_d g hcomm U x
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap_d (U : X.Opens) (x : Γ(X, U)) :
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op U)).hom
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d x) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p').d ((f.app U).hom x) :=
+  Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap_app_d g hcomm U x
 
 /-- **Logarithmic differentiation commutes with pullback**: the canonical morphism
 `Ω_{X/S} ⟶ f_*Ω_{X'/S'}` carries `d log u` to `d log` of the pullback of `u`. -/
-theorem relativeDifferentialsPushforwardMap_logarithmicDifferential (U : X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap_logarithmicDifferential (U : X.Opens)
     (u : (X.sheaf.obj.obj (op U))ˣ) :
-    ((relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op U)).hom
-        (logarithmicDifferential p (op U) u) =
-      logarithmicDifferential p' (op (f ⁻¹ᵁ U)) (Units.map (f.app U).hom.toMonoidHom u) := by
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op U)).hom
+        (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p (op U) u) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferential p' (op (f ⁻¹ᵁ U)) (Units.map (f.app U).hom.toMonoidHom u) := by
   refine Eq.trans
-    (((relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op U)).hom.map_smul
-      (u⁻¹).val ((universalRelativeDerivation p).d u.val)) ?_
+    (((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op U)).hom.map_smul
+      (u⁻¹).val ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation p).d u.val)) ?_
   exact congrArg (fun z => (u⁻¹ : (X.ringCatSheaf.obj.obj (op U))ˣ).val • z)
-    (relativeDifferentialsPushforwardMap_d f p p' g hcomm U u.val)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap_d f p p' g hcomm U u.val)
 
 /-- The canonical morphism `Ω_{X/S} ⟶ f_*Ω_{X'/S'}`, read in sheaves of abelian groups. -/
-abbrev relativeDifferentialsPushforwardSheafHom :
-    relativeDifferentialsAbelian p ⟶
-      (abelianPushforward.{u, u} f.base).obj (relativeDifferentialsAbelian p') :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p ⟶
+      (abelianPushforward.{u, u} f.base).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p') :=
   (SheafOfModules.toSheaf X.ringCatSheaf).map
-    (relativeDifferentialsPushforwardMap f p p' g hcomm)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap f p p' g hcomm)
 
 /-- **The square of sheaves of abelian groups expressing that `d log` commutes with pullback**:
 pullback of units followed by `d log` on `X'` is `d log` on `X` followed by the canonical
 morphism `Ω_{X/S} ⟶ f_*Ω_{X'/S'}`. -/
-theorem logarithmicDifferentialSheafHom_naturality :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom_naturality :
     unitsPushforwardMap f ≫
-        (abelianPushforward.{u, u} f.base).map (logarithmicDifferentialSheafHom p') =
-      logarithmicDifferentialSheafHom p ≫
-        relativeDifferentialsPushforwardSheafHom f p p' g hcomm := by
+        (abelianPushforward.{u, u} f.base).map (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p') =
+      Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom f p p' g hcomm := by
   apply Sheaf.hom_ext
   ext U s
   obtain ⟨V⟩ := U
   obtain ⟨u, rfl⟩ : ∃ u : (X.sheaf.obj.obj (op V))ˣ, Additive.ofMul u = s := ⟨s, rfl⟩
-  change (logarithmicDifferentialSheafHom p').hom.app (op (f ⁻¹ᵁ V))
+  change (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p').hom.app (op (f ⁻¹ᵁ V))
       ((unitsPushforwardMap f).hom.app (op V) (Additive.ofMul u)) =
-    ((relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op V)).hom
-      ((logarithmicDifferentialSheafHom p).hom.app (op V) (Additive.ofMul u))
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap f p p' g hcomm).val.app (op V)).hom
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p).hom.app (op V) (Additive.ofMul u))
   rw [unitsPushforwardMap_app f V u]
-  exact (relativeDifferentialsPushforwardMap_logarithmicDifferential f p p' g hcomm V u).symm
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardMap_logarithmicDifferential f p p' g hcomm V u).symm
 
 end Pullback
 
@@ -214,16 +214,16 @@ end Pullback
 section HodgeFirstChernClass
 
 /-- **The Hodge cohomology group `H¹(X, Ω_{X/S})`** of a morphism of schemes. -/
-abbrev hodgeCohomologyOne {X S : Scheme.{u}} (p : X ⟶ S) : AddCommGrpCat.{u} :=
-  (abelianCohomology.{u, u} _ ⊤ 1).obj (relativeDifferentialsAbelian p)
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOne {X S : Scheme.{u}} (p : X ⟶ S) : AddCommGrpCat.{u} :=
+  (abelianCohomology.{u, u} _ ⊤ 1).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p)
 
 /-- **The first Chern class in Hodge cohomology** `c₁^{Hodge} : Pic(X) ⟶ H¹(X, Ω_{X/S})`: the
 identification `Pic(X) = H¹(X, 𝒪_X^*)` of Stacks Tag 09NU followed by the map on first cohomology
 induced by logarithmic differentiation. -/
 @[stacks 0FLE "the Hodge first Chern class"]
-def hodgeFirstChernClass {X S : Scheme.{u}} (p : X ⟶ S) :
-    Stacks.Picard.ofScheme X →+ hodgeCohomologyOne p :=
-  ((abelianCohomology.{u, u} _ ⊤ 1).map (logarithmicDifferentialSheafHom p)).hom.comp
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass {X S : Scheme.{u}} (p : X ⟶ S) :
+    Stacks.Picard.ofScheme X →+ Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOne p :=
+  ((abelianCohomology.{u, u} _ ⊤ 1).map (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p)).hom.comp
     (Stacks.Picard.FirstCohomology.h1UnitsAddEquivPicard X).symm.toAddMonoidHom
 
 variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') (g : S' ⟶ S)
@@ -232,27 +232,27 @@ variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X) (p : X ⟶ S) (p' : X' ⟶ S') 
 /-- **Pullback on Hodge cohomology** `H¹(X, Ω_{X/S}) ⟶ H¹(X', Ω_{X'/S'})` along a commutative
 square of schemes: the map induced by the canonical morphism `Ω_{X/S} ⟶ f_*Ω_{X'/S'}`, followed
 by the first Leray edge map. -/
-def hodgeCohomologyOnePullback : hodgeCohomologyOne p ⟶ hodgeCohomologyOne p' :=
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback : Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOne p ⟶ Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOne p' :=
   (abelianCohomology.{u, u} _ ⊤ 1).map
-      (relativeDifferentialsPushforwardSheafHom f p p' g hcomm) ≫
-    (abelianEdgeMap.{u, u} f.base 1).app (relativeDifferentialsAbelian p')
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom f p p' g hcomm) ≫
+    (abelianEdgeMap.{u, u} f.base 1).app (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p')
 
 /-- Pullback on first cohomology of the sheaf of units, followed by the map induced by `d log`
 on `X'`, is `d log` on `X` followed by pullback on Hodge cohomology. -/
-theorem hodgeCohomologyOnePullback_comp :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback_comp :
     (abelianCohomology.{u, u} _ ⊤ 1).map (unitsPushforwardMap f) ≫
         (abelianEdgeMap.{u, u} f.base 1).app (unitsSheaf X'.toRingedSpace) ≫
-          (abelianCohomology.{u, u} _ ⊤ 1).map (logarithmicDifferentialSheafHom p') =
-      (abelianCohomology.{u, u} _ ⊤ 1).map (logarithmicDifferentialSheafHom p) ≫
-        hodgeCohomologyOnePullback f p p' g hcomm := by
-  have hn := (abelianEdgeMap.{u, u} f.base 1).naturality (logarithmicDifferentialSheafHom p')
-  have hsq := logarithmicDifferentialSheafHom_naturality f p p' g hcomm
+          (abelianCohomology.{u, u} _ ⊤ 1).map (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p') =
+      (abelianCohomology.{u, u} _ ⊤ 1).map (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p) ≫
+        Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback f p p' g hcomm := by
+  have hn := (abelianEdgeMap.{u, u} f.base 1).naturality (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p')
+  have hsq := Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom_naturality f p p' g hcomm
   have hmap : (abelianCohomology.{u, u} _ ⊤ 1).map (unitsPushforwardMap f) ≫
         (abelianCohomology.{u, u} _ ⊤ 1).map
-          ((abelianPushforward.{u, u} f.base).map (logarithmicDifferentialSheafHom p')) =
-      (abelianCohomology.{u, u} _ ⊤ 1).map (logarithmicDifferentialSheafHom p) ≫
+          ((abelianPushforward.{u, u} f.base).map (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p')) =
+      (abelianCohomology.{u, u} _ ⊤ 1).map (Stacks.AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom p) ≫
         (abelianCohomology.{u, u} _ ⊤ 1).map
-          (relativeDifferentialsPushforwardSheafHom f p p' g hcomm) :=
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsPushforwardSheafHom f p p' g hcomm) :=
     Eq.trans ((abelianCohomology.{u, u} _ ⊤ 1).map_comp _ _).symm
       (Eq.trans (congrArg (abelianCohomology.{u, u} _ ⊤ 1).map hsq)
         ((abelianCohomology.{u, u} _ ⊤ 1).map_comp _ _))
@@ -260,24 +260,24 @@ theorem hodgeCohomologyOnePullback_comp :
     (unitsPushforwardMap f) ≫ m) hn.symm) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg (fun m => m ≫ (abelianEdgeMap.{u, u} f.base 1).app
-    (relativeDifferentialsAbelian p')) hmap) ?_
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsAbelian p')) hmap) ?_
   exact Category.assoc _ _ _
 
 /-- **The Hodge first Chern class commutes with pullback**: for a commutative square of schemes
 with horizontal arrows `f : X' ⟶ X` and `g : S' ⟶ S`, the square formed by `c₁^{Hodge}`, by
 pullback of Picard classes and by pullback on `H¹(-, Ω)` commutes. -/
 @[stacks 0FMD "the Hodge square"]
-theorem hodgeFirstChernClass_schemePullbackClassHom (c : Stacks.Picard.ofScheme X) :
-    hodgeFirstChernClass p' (Stacks.Picard.schemePullbackClassHom f c) =
-      (hodgeCohomologyOnePullback f p p' g hcomm).hom (hodgeFirstChernClass p c) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass_schemePullbackClassHom (c : Stacks.Picard.ofScheme X) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass p' (Stacks.Picard.schemePullbackClassHom f c) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback f p p' g hcomm).hom (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass p c) := by
   obtain ⟨x, rfl⟩ : ∃ x, Stacks.Picard.FirstCohomology.h1UnitsAddEquivPicard X x = c :=
     ⟨_, (Stacks.Picard.FirstCohomology.h1UnitsAddEquivPicard X).apply_symm_apply c⟩
   have hnat := Stacks.Picard.FirstCohomology.h1UnitsAddEquivPicard_naturality f x
   have happ := ConcreteCategory.congr_hom
-    (hodgeCohomologyOnePullback_comp f p p' g hcomm) x
+    (Stacks.AlgebraicGeometry.Scheme.Hom.hodgeCohomologyOnePullback_comp f p p' g hcomm) x
   simp only [ConcreteCategory.comp_apply] at happ
   rw [← hnat]
-  simp only [hodgeFirstChernClass, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
+  simp only [Stacks.AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass, AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom,
     AddEquiv.symm_apply_apply]
   exact happ
 

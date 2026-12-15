@@ -40,7 +40,7 @@ are coherent.  The abstract statement
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -261,7 +261,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius [IsIn
             ((etaleModuleInverseImage.{u, r} Λ
               (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
               M)))))) :
-    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -284,7 +284,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius [IsIn
             ((etaleModuleInverseImage.{u, r} Λ
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map
               δ)))) =
-      perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
         (etaleModuleDirectImage.{u, r} Λ (pullback.snd Z.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, r} Λ (Spec (.of kbar)))
@@ -300,7 +300,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius [IsIn
             (twistedGeometricFrobenius Z σ kbar p q hcard)).mapCochainComplexPlus.obj
             ((etaleModuleInverseImage.{u, r} Λ
               (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj M))
-          (Functor.twistedBaseChangeTwistHC
+          (CategoryTheory.Functor.twistedBaseChangeTwistHC
             (etaleModuleDirectImage.{u, r} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
             (etaleModuleInverseImage.{u, r} Λ (fieldBaseChangeProj Z kbar))
             (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Z kbar p q hcard))
@@ -321,7 +321,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius [IsIn
     ((exactFunctor_iff _).1 hex).2
   have hσ' : i.left = σ.left ≫ i.left := by rw [← Over.comp_left, hσ]
   have hσk := (fieldBaseChangeMap_comp_of_comp_eq i σ hσ kbar).symm
-  exact Functor.perfectDerivedTrace_derivedTwistEndo_twistedBaseChange_eq
+  exact CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_twistedBaseChange_eq
     (etaleModuleDirectImage.{u, r} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
     (etaleModuleDirectImage.{u, r} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
     (etaleModuleDirectImage.{u, r} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
@@ -417,7 +417,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius_of_co
             ((etaleModuleInverseImage.{u, 0} Λ
               (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj
               M)))))) :
-    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -440,7 +440,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius_of_co
             ((etaleModuleInverseImage.{u, 0} Λ
               (fieldBaseChangeProj Y kbar)).mapCochainComplexPlus.map
               δ)))) =
-      perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+      perfectDerivedTrace Λ ⟨_, hZ⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Z.hom (specAlgebraMap k kbar)))
         (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
@@ -456,7 +456,7 @@ theorem perfectDerivedTrace_frobeniusTwist_directImage_eq_twistedFrobenius_of_co
             (twistedGeometricFrobenius Z σ kbar p q hcard)).mapCochainComplexPlus.obj
             ((etaleModuleInverseImage.{u, 0} Λ
               (fieldBaseChangeProj Z kbar)).mapCochainComplexPlus.obj M))
-          (Functor.twistedBaseChangeTwistHC
+          (CategoryTheory.Functor.twistedBaseChangeTwistHC
             (etaleModuleDirectImage.{u, 0} Λ (twistedGeometricFrobenius Z σ kbar p q hcard))
             (etaleModuleInverseImage.{u, 0} Λ (fieldBaseChangeProj Z kbar))
             (etaleModuleDirectImage.{u, 0} Λ (geometricFrobeniusBaseChange Z kbar p q hcard))

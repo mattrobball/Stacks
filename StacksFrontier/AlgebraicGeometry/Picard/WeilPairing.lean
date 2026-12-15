@@ -213,7 +213,7 @@ end TateModule
 
 section Curve
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- No nonzero element of the Tate module of `Pic(X)` is a `σ`-eigenvector for the cyclotomic
 factor, for a smooth projective curve `X` over an algebraically closed field `k`, a prime `ℓ` and
@@ -228,7 +228,7 @@ Then every compatible system `(xₙ)` of `ℓⁿ`-torsion classes with `σxₙ =
 theorem eq_zero_of_smul_eigen_of_weilPairing {k : Type u} [Field k] [IsAlgClosed k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (ℓ : ℕ) (hℓ : ℓ.Prime)
     (hPic : ∀ n : ℕ, Nonempty (Submodule.torsionBy ℤ (Stacks.Picard.ofScheme X) ((ℓ : ℤ) ^ n) ≃+
-      (Fin (2 * genus f) → ZMod (ℓ ^ n))))
+      (Fin (2 * AlgebraicGeometry.genus f) → ZMod (ℓ ^ n))))
     (σ : Stacks.Picard.ofScheme X →+ Stacks.Picard.ofScheme X) (c : ℕ → ℤ)
     (hc : ∀ n, IsUnit (c n : ZMod (ℓ ^ n)))
     (hWeil : ∀ n, ∃ e : Submodule.torsionBy ℤ (Stacks.Picard.ofScheme X) ((ℓ : ℤ) ^ n) →+

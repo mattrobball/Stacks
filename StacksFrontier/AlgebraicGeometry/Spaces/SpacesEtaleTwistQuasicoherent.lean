@@ -39,16 +39,18 @@ functor of sites; here that functor is the identity.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **[Stacks, Tag 072A] on the spaces-étale site.**  If `ℱ` is a quasi-coherent `𝒪_X`-module
@@ -59,8 +61,8 @@ theorem isQuasicoherentOnSite_tensorAbelianModule
     (hL : IsLocallyFreeOfRankOne B S hS X L)
     (M : SheafOfModules.{u + 1}
       (ringSheaf (spacesEtaleRingedSite B S hS X).O))
-    (hM : M.IsQuasicoherentOnSite) :
-    (Stacks.SheafOfModules.tensorAbelianModule M L.obj).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (Stacks.SheafOfModules.tensorAbelianModule M L.obj)) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_locally_iso (M := M) hM fun V => ?_
   obtain ⟨E, hE, he⟩ := hL
   have hcover : E.sieve₀ ∈ (topology B S hS X) (final B S hS X) :=
@@ -94,3 +96,4 @@ theorem isQuasicoherentOnSite_tensorAbelianModule
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

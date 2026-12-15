@@ -141,27 +141,27 @@ attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
   AlgebraicGeometry.preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
   AlgebraicGeometry.additive_smallEtaleSheafPullback_moduleCat
-  SheafOfModules.hasSheafify_commRingCat
-  SheafOfModules.wEqualsLocallyBijective_commRingCat
-  GrothendieckTopology.hasSheafify_addCommGrpCat
-  SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.hasSheafify_commRingCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_commRingCat
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigEtaleSite.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] [IsNoetherianRing Λ]
   [∀ (S S' : B.Scheme) (f : S' ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
-  [∀ (S : B.Scheme) (V : SmallEtale B S.obj S.property),
-    HasWeakSheafify ((SmallEtale.topology B S.obj S.property).over V)
+    ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B S'.obj S'.property)).IsRightAdjoint]
+  [∀ (S : B.Scheme) (V : AlgebraicGeometry.SmallEtale B S.obj S.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B S.obj S.property).over V)
       (ModuleCat.{max (u + 1) w} Λ)]
   [∀ S : B.Scheme, (curriedTensor
-      (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))).Additive]
   [∀ (S : B.Scheme)
-      (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)),
-    ((curriedTensor (Sheaf (SmallEtale.topology B S.obj S.property)
+      (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ)),
+    ((curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
       (ModuleCat.{max (u + 1) w} Λ))).obj F).Additive]
   [∀ (S : B.Scheme) (K : HomologicalComplex₂
-      (Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{max (u + 1) w} Λ))
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)), K.HasTotal (ComplexShape.up ℤ)]
 
 /-! ### The quasi-compact quasi-separated case -/
@@ -177,38 +177,38 @@ comparison map of total complexes is a quasi-isomorphism because both complexes 
 the relevant side, by Tag 06YQ. -/
 public theorem isConstructibleModuleSheaf_homology_mapBifunctor_of_compactSpace
     (X : B.Scheme) [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ) (p q : ℤ)
     (hp : CochainComplex.IsStrictlyLE P p) (hq : CochainComplex.IsStrictlyLE G q)
-    (hGflat : ∀ (i : ℤ) (s : GeometricPoint X.obj), Module.Flat Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj (G.X i)))
-    (hPc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (P.homology i))
-    (hGc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (G.homology i)) (n : ℤ) :
-    IsConstructibleModuleSheaf B X Λ
+    (hGflat : ∀ (i : ℤ) (s : AlgebraicGeometry.GeometricPoint X.obj), Module.Flat Λ
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj (G.X i)))
+    (hPc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (P.homology i))
+    (hGc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (G.homology i)) (n : ℤ) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ
       ((HomologicalComplex.mapBifunctor P G
-        (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+        (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)).homology n) := by
-  have hserre := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, max (u + 1) w} B X Λ
+  have hserre := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, max (u + 1) w} B X Λ
   have hfincop : ObjectProperty.IsClosedUnderFiniteCoproducts
-      (isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ) :=
+      (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ) :=
     Stacks.ConstantSheaf.isClosedUnderFiniteCoproducts_of_isWeakSerreClass _
-  have hshriek : ∀ M : Sheaf (SmallEtale.topology B X.obj X.property)
+  have hshriek : ∀ M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ), IsAffineShriekSum.{u, max (u + 1) w} B X Λ M →
-      IsConstructibleModuleSheaf B X Λ M ∧ ∀ s : GeometricPoint X.obj, Module.Flat Λ
-        ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) := by
+      AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ M ∧ ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Flat Λ
+        ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj M) := by
     intro M hM
     obtain ⟨m, U, hU, ⟨e⟩⟩ := hM
-    have hflatconstr : IsConstructibleFlatModuleSheaf B X Λ M :=
-      isConstructibleFlatModuleSheaf_congr B X Λ e.symm
-        (isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X Λ U hU)
-    refine ⟨isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ hflatconstr,
+    have hflatconstr : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ M :=
+      AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ e.symm
+        (AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X Λ U hU)
+    refine ⟨AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ hflatconstr,
       fun s => ?_⟩
-    have := etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ M hflatconstr s
+    have := AlgebraicGeometry.etaleModuleStalk_projective_of_isConstructibleFlatModuleSheaf B X Λ M hflatconstr s
     infer_instance
   have hres := fun C r (hC : CochainComplex.IsStrictlyLE C r) hCc => by
     have := hC
     exact Stacks.Homology.BoundedAboveResolution.exists_quasiIso_isStrictlyLE_of_coversEpis
-      (isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ)
+      (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ)
       (IsAffineShriekSum.{u, max (u + 1) w} B X Λ) C
       (coversEpis_isAffineShriekSum B X Λ) (isAffineShriekSum_zero B X Λ)
       (fun _ _ => isAffineShriekSum_biprod B X Λ)
@@ -222,16 +222,16 @@ public theorem isConstructibleModuleSheaf_homology_mapBifunctor_of_compactSpace
     (kFlat_of_flat_etaleModuleStalk B X Λ G q hGflat)
     (kFlatLeft_of_flat_etaleModuleStalk B X Λ P' p
       (fun i s => (hshriek _ (hP'term i)).2 s))
-  have hterm : ∀ m : ℤ, IsConstructibleModuleSheaf B X Λ
+  have hterm : ∀ m : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ
       ((HomologicalComplex.mapBifunctor P' G' (curriedTensor _) (ComplexShape.up ℤ)).X m) := by
     intro m
     exact Stacks.ConstantSheaf.prop_mapBifunctor_of_isStrictlyLE (curriedTensor _) P' G' p q
-      (isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ)
+      (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ)
       (fun a' b' => isConstructibleModuleSheaf_tensor B X Λ _ _
         (hshriek _ (hP'term a')).1 (hshriek _ (hG'term b')).1) m
-  set Q := isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ with hQ
+  set Q := AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, max (u + 1) w, max (u + 1) w} B X Λ with hQ
   set M' := HomologicalComplex.mapBifunctor P' G' (curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
     (ComplexShape.up ℤ) with hM'
   have hcyc : Q (M'.cycles n) :=
     Q.prop_of_isLimit_kernelFork (M'.cyclesIsKernel n (n + 1) (by simp)) (hterm n)
@@ -255,51 +255,51 @@ complex and with the total tensor complex, and flat étale stalks and constructi
 both survive it. Flatness is needed of the right factor alone: the left factor is replaced by a
 complex of affine shriek sums, whose terms have flat étale stalks for free. -/
 public theorem isConstructibleModuleSheaf_homology_mapBifunctor (X : B.Scheme)
-    (P G : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+    (P G : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ℤ) (p q : ℤ)
     (hp : CochainComplex.IsStrictlyLE P p) (hq : CochainComplex.IsStrictlyLE G q)
-    (hGflat : ∀ (i : ℤ) (s : GeometricPoint X.obj), Module.Flat Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj (G.X i)))
-    (hPc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (P.homology i))
-    (hGc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (G.homology i)) (n : ℤ) :
-    IsConstructibleModuleSheaf B X Λ
+    (hGflat : ∀ (i : ℤ) (s : AlgebraicGeometry.GeometricPoint X.obj), Module.Flat Λ
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B X Λ s).obj (G.X i)))
+    (hPc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (P.homology i))
+    (hGc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (G.homology i)) (n : ℤ) :
+    AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ
       ((HomologicalComplex.mapBifunctor P G
-        (curriedTensor (Sheaf (SmallEtale.topology B X.obj X.property)
+        (curriedTensor (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
           (ModuleCat.{max (u + 1) w} Λ))) (ComplexShape.up ℤ)).homology n) := by
   let _ : HasProducts.{u} (ModuleCat.{max (u + 1) w} Λ) := ⟨fun _ =>
     ModuleCat.hasLimitsOfShape⟩
-  obtain ⟨I, W, jj, hj, haff, hcov⟩ := exists_affine_openCover_of_bigEtaleSite B X
-  refine isConstructibleModuleSheaf_of_openCover B Λ X _ W jj hj hcov (fun k => ?_)
+  obtain ⟨I, W, jj, hj, haff, hcov⟩ := AlgebraicGeometry.exists_affine_openCover_of_bigEtaleSite B X
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_openCover B Λ X _ W jj hj hcov (fun k => ?_)
   have haffk := haff k
   have hck : CompactSpace (W k).obj := Scheme.compactSpace_of_isAffine _
   have hqk : QuasiSeparatedSpace (W k).obj := quasiSeparatedSpace_of_isAffine _
-  set Phi := (smallEtaleBaseChange B (jj k)).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-    (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B (W k).obj (W k).property) with hPhi
-  have hLE : ∀ (C : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+  set Phi := (AlgebraicGeometry.smallEtaleBaseChange B (jj k)).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.topology B (W k).obj (W k).property) with hPhi
+  have hLE : ∀ (C : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ)) ℤ) (b : ℤ), CochainComplex.IsStrictlyLE C b →
       CochainComplex.IsStrictlyLE ((Phi.mapHomologicalComplex (ComplexShape.up ℤ)).obj C) b := by
     intro C b hb
     rw [CochainComplex.isStrictlyLE_iff]
     intro i hi
     exact Phi.map_isZero ((C.isStrictlyLE_iff b).mp hb i hi)
-  have hhom : ∀ (C : CochainComplex (Sheaf (SmallEtale.topology B X.obj X.property)
+  have hhom : ∀ (C : CochainComplex (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ)) ℤ) (i : ℤ),
       ((Phi.mapHomologicalComplex (ComplexShape.up ℤ)).obj C).homology i ≅
         Phi.obj (C.homology i) :=
     fun C i => (StacksDraft.PseudoCoherence.mapHomologicalComplexCompHomologyFunctorIso
       Phi i).app C
-  have hCck := fun C (hC : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (C.homology i)) (i : ℤ) =>
-    isConstructibleModuleSheaf_congr B Λ (W k) (hhom C i).symm
-      (isConstructibleModuleSheaf_pullback B Λ (jj k) _ (hC i))
-  have hGfk : ∀ (i : ℤ) (s : GeometricPoint (W k).obj), Module.Flat Λ
-      ((etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B (W k) Λ s).obj
+  have hCck := fun C (hC : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (C.homology i)) (i : ℤ) =>
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ (W k) (hhom C i).symm
+      (AlgebraicGeometry.isConstructibleModuleSheaf_pullback B Λ (jj k) _ (hC i))
+  have hGfk : ∀ (i : ℤ) (s : AlgebraicGeometry.GeometricPoint (W k).obj), Module.Flat Λ
+      ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, max (u + 1) w, max (u + 1) w} B (W k) Λ s).obj
         (((Phi.mapHomologicalComplex (ComplexShape.up ℤ)).obj G).X i)) := fun i s =>
-    flat_etaleModuleStalk_smallEtaleSheafPullback.{u, max (u + 1) w, max (u + 1) w}
+    AlgebraicGeometry.flat_etaleModuleStalk_smallEtaleSheafPullback.{u, max (u + 1) w, max (u + 1) w}
       B Λ (jj k) (G.X i) (fun t => hGflat i t) s
   have hconstr := isConstructibleModuleSheaf_homology_mapBifunctor_of_compactSpace B Λ (W k)
     _ _ p q (hLE P p hp) (hLE G q hq) hGfk (hCck P hPc) (hCck G hGc) n
-  refine isConstructibleModuleSheaf_congr B Λ (W k) ?_ hconstr
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ (W k) ?_ hconstr
   exact ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) n).mapIso
     (smallEtaleSheafPullbackMapBifunctorIso B Λ (jj k) P G)).symm ≪≫ hhom _ n
 
@@ -307,11 +307,11 @@ public theorem isConstructibleModuleSheaf_homology_mapBifunctor (X : B.Scheme)
 
 variable (X : B.Scheme)
 
-variable (T : DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+variable (T : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)) ⥤
-    DerivedCategory (Sheaf (SmallEtale.topology B X.obj X.property)
+    DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
 
 /-- **Stacks 0961.** Let `X` be a scheme, `Λ` a Noetherian ring and `K, L ∈ D_c^-(X_étale, Λ)`.
@@ -333,31 +333,31 @@ the bound `a + b`, and constructibility of the cohomology sheaves by
   Stacks 095F"]
 public theorem minus_and_isConstructible_derivedTensor_of_arbitraryScheme
     (hcomp : IsDerivedTensorOnFlatComplexes.{u, w} B X Λ T)
-    (K L : DerivedCategory.Minus (Sheaf (SmallEtale.topology B X.obj X.property)
+    (K L : DerivedCategory.Minus (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B X Λ K.obj) (hL : IsConstructible B X Λ L.obj) :
-    (DerivedCategory.TStructure.t (C := Sheaf (SmallEtale.topology B X.obj X.property)
+    (DerivedCategory.TStructure.t (C := Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.{max (u + 1) w} Λ))).minus ((T.obj K.obj).obj L.obj) ∧
       IsConstructible B X Λ ((T.obj K.obj).obj L.obj) := by
   obtain ⟨a, ha⟩ := K.property
   obtain ⟨b, hb⟩ := L.property
   obtain ⟨P, hPLE, hPflat, ⟨eP⟩⟩ :=
-    exists_isStrictlyLE_flat_etaleModuleStalk_of_isLE.{u, max (u + 1) w} B X Λ K.obj a ha
+    AlgebraicGeometry.exists_isStrictlyLE_flat_etaleModuleStalk_of_isLE.{u, max (u + 1) w} B X Λ K.obj a ha
   obtain ⟨G, hGLE, hGflat, ⟨eG⟩⟩ :=
-    exists_isStrictlyLE_flat_etaleModuleStalk_of_isLE.{u, max (u + 1) w} B X Λ L.obj b hb
+    AlgebraicGeometry.exists_isStrictlyLE_flat_etaleModuleStalk_of_isLE.{u, max (u + 1) w} B X Λ L.obj b hb
   obtain ⟨e⟩ := hcomp P G b hGLE (fun i =>
-    isFlat_moduleSheafOverConstantCoefficients_of_flat_etaleModuleStalk.{u, max (u + 1) w,
+    AlgebraicGeometry.isFlat_moduleSheafOverConstantCoefficients_of_flat_etaleModuleStalk.{u, max (u + 1) w,
       max (u + 1) w} B X Λ (G.X i) (hGflat i))
-  have hPc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (P.homology i) := fun i =>
-    isConstructibleModuleSheaf_congr B Λ X
+  have hPc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (P.homology i) := fun i =>
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X
       (((DerivedCategory.homologyFunctor _ i).mapIso eP).symm ≪≫
         ((DerivedCategory.homologyFunctorFactors _ i).app P)) (hK i)
-  have hGc : ∀ i : ℤ, IsConstructibleModuleSheaf B X Λ (G.homology i) := fun i =>
-    isConstructibleModuleSheaf_congr B Λ X
+  have hGc : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ (G.homology i) := fun i =>
+    AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X
       (((DerivedCategory.homologyFunctor _ i).mapIso eG).symm ≪≫
         ((DerivedCategory.homologyFunctorFactors _ i).app G)) (hL i)
   set M := HomologicalComplex.mapBifunctor P G (curriedTensor
-    (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
+    (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)))
     (ComplexShape.up ℤ) with hM
   have etot : (T.obj K.obj).obj L.obj ≅ DerivedCategory.Q.obj M :=
     (T.mapIso eP).symm.app L.obj ≪≫
@@ -370,7 +370,7 @@ public theorem minus_and_isConstructible_derivedTensor_of_arbitraryScheme
   · have := hMLE
     have h1 : (DerivedCategory.Q.obj M).IsLE (a + b) := inferInstance
     exact DerivedCategory.TStructure.t.isLE_of_iso etot.symm (a + b)
-  · refine isConstructibleModuleSheaf_congr B Λ X ?_
+  · refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X ?_
       (isConstructibleModuleSheaf_homology_mapBifunctor B Λ X P G a b hPLE hGLE hGflat
         hPc hGc i)
     exact (((DerivedCategory.homologyFunctorFactors _ i).app M).symm ≪≫

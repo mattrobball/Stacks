@@ -80,7 +80,7 @@ canonical rather than merely existent; the existential form is the one Stacks 0E
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open TopCat.Presheaf
 
 namespace Stacks.ClosedImmersion

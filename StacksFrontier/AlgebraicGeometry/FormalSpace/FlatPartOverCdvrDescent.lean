@@ -56,13 +56,15 @@ Spaces, Theorem 02WW nor Bootstrap, Lemma 046J is needed.
 * [Stacks Project, Tag 0GHY](https://stacks.math.columbia.edu/tag/0GHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -74,14 +76,14 @@ the surjection `∐ Wₖ ⟶ Q` factors, hence an isomorphism. -/
 theorem exists_comp_eq_of_isLocallySurjective_sigmaDesc
     {Z Y Q : Sheaf J (Type max u v)} (m : Z ⟶ Y) [Mono m] (b : Q ⟶ Y) {K : Type*}
     {W : K → Sheaf J (Type max u v)} [HasCoproduct W]
-    (wk : ∀ k, W k ⟶ Q) (hw : IsLocallySurjective (Limits.Sigma.desc wk))
+    (wk : ∀ k, W k ⟶ Q) (hw : CategoryTheory.Sheaf.IsLocallySurjective (Limits.Sigma.desc wk))
     (h : ∀ k, ∃ r : W k ⟶ Z, r ≫ m = wk k ≫ b) : ∃ r : Q ⟶ Z, r ≫ m = b := by
   choose r hr using h
   have hfac : Limits.Sigma.desc wk =
       Limits.Sigma.desc (fun k ↦ pullback.lift (r k) (wk k) (hr k)) ≫ pullback.snd m b :=
     Limits.Sigma.hom_ext _ _ fun k ↦ by simp only [Limits.Sigma.ι_comp_desc,
       Limits.Sigma.ι_comp_desc_assoc, pullback.lift_snd]
-  have : Epi (Limits.Sigma.desc wk) := (isLocallySurjective_iff_epi _).1 hw
+  have : Epi (Limits.Sigma.desc wk) := (CategoryTheory.Sheaf.isLocallySurjective_iff_epi _).1 hw
   have : Epi (pullback.snd m b) := by
     rw [hfac] at this
     exact epi_of_epi (Limits.Sigma.desc fun k ↦ pullback.lift (r k) (wk k) (hr k)) _
@@ -91,8 +93,9 @@ theorem exists_comp_eq_of_isLocallySurjective_sigmaDesc
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed immersions are monomorphisms, and factorizations through them descend -/
 
@@ -114,7 +117,7 @@ theorem factorizationDescendsAlongAffineEtaleCover :
   intro X' X Y ι q hι J W w hW h
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have := mono_of_isClosedImmersion B S hS ι hι
-  exact Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc ι q w hW.2.2 h
+  exact CategoryTheory.Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc ι q w hW.2.2 h
 
 /-! ### Flatness along representable étale morphisms -/
 
@@ -138,7 +141,7 @@ theorem isLocallyNoetherian_of_isAffine_of_isNoetherian {X : FppfSheaf B S hS}
   refine ⟨isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hX,
     PUnit.{u + 2}, fun _ ↦ X, fun _ ↦ 𝟙 X, fun _ ↦ hX,
     fun _ ↦ isRepresentableEtale_id B S hS X, ?_, fun _ ↦ hXn⟩
-  have : IsSplitEpi (Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 X) :=
+  have : IsSplitEpi (Limits.Sigma.desc fun _ : PUnit.{u + 2} ↦ 𝟙 X) :=
     ⟨⟨Sigma.ι (fun _ : PUnit.{u + 2} ↦ X) PUnit.unit, by simp⟩⟩
   exact (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
 
@@ -150,18 +153,18 @@ theorem isLocallySurjective_sigmaDesc_comp_sigmaDesc {Y : FppfSheaf B S hS} {I :
     {W : ∀ i, K i → FppfSheaf B S hS} (wk : ∀ i k, W i k ⟶ E i)
     (he : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc e))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc e))
     (hw : ∀ i, letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc (wk i))) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc (wk i))) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc fun s : Σ i, K i ↦ wk s.1 s.2 ≫ e s.1) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc fun s : Σ i, K i ↦ wk s.1 s.2 ≫ e s.1) := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hfac : (Sigma.desc fun s : Σ i, K i ↦ wk s.1 s.2 ≫ Sigma.ι E s.1) ≫ Sigma.desc e =
-      Sigma.desc fun s : Σ i, K i ↦ wk s.1 s.2 ≫ e s.1 :=
+  have hfac : (Limits.Sigma.desc fun s : Σ i, K i ↦ wk s.1 s.2 ≫ Sigma.ι E s.1) ≫ Limits.Sigma.desc e =
+      Limits.Sigma.desc fun s : Σ i, K i ↦ wk s.1 s.2 ≫ e s.1 :=
     Sigma.hom_ext _ _ fun s ↦ by simp
   have h₁ := (Sheaf.isLocallySurjective_iff_epi _).1
-    (Sheaf.isLocallySurjective_sigmaDesc_sigma (fun s : Σ i, K i ↦ wk s.1 s.2) hw)
+    (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_sigma (fun s : Σ i, K i ↦ wk s.1 s.2) hw)
   have h₂ := (Sheaf.isLocallySurjective_iff_epi _).1 he
   rw [Sheaf.isLocallySurjective_iff_epi, ← hfac]
   exact epi_comp _ _
@@ -177,9 +180,9 @@ This is the observation of the proof of Stacks 0GD8 that the charts of `X'ᵢ ×
 is representable étale, being a base change of `e`. -/
 theorem exists_noetherian_flat_cover_pullback {G E Y T : FppfSheaf B S hS} (e : E ⟶ Y)
     (g : G ⟶ Y) (c : Y ⟶ T) (he : IsRepresentableEtale B S hS e)
-    (hP : IsFormalAlgebraicSpace B S hS (pullback e g)) (hG : IsLocallyNoetherian B S hS G)
+    (hP : IsFormalAlgebraicSpace B S hS (Limits.pullback e g)) (hG : IsLocallyNoetherian B S hS G)
     (hflat : IsFlat B S hS (g ≫ c)) :
-    ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS) (wk : ∀ k, W k ⟶ pullback e g),
+    ∃ (K : Type (u + 1)) (W : K → FppfSheaf B S hS) (wk : ∀ k, W k ⟶ Limits.pullback e g),
       IsAffineEtaleCover B S hS W wk ∧ (∀ k, IsNoetherian B S hS (W k)) ∧
         (∀ k, IsRepresentableEtale B S hS (wk k ≫ pullback.snd e g)) ∧
         ∀ k, IsFlat B S hS ((wk k ≫ pullback.fst e g) ≫ e ≫ c) := by
@@ -214,7 +217,7 @@ theorem hasFlatAffineCoverOfFlat {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicS
     (p : X ⟶ formalSpectrum D) : HasFlatAffineCoverOfFlat B S hS D p := by
   intro I U u hU Y q hY hqflat
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  have hP : ∀ i, IsFormalAlgebraicSpace B S hS (pullback (u i) q) := fun i ↦
+  have hP : ∀ i, IsFormalAlgebraicSpace B S hS (Limits.pullback (u i) q) := fun i ↦
     isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS (u i) q hX
       (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (hU.1 i)) hY.1
   choose K W wk hWcov hWnoeth hWet hWflat using fun i ↦
@@ -223,7 +226,7 @@ theorem hasFlatAffineCoverOfFlat {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicS
     fun s ↦ s.1, fun s ↦ wk s.1 s.2 ≫ pullback.fst (u s.1) q,
     ⟨fun s ↦ (hWcov s.1).1 s.2, fun s ↦ hWet s.1 s.2,
       isLocallySurjective_sigmaDesc_comp_sigmaDesc B S hS (fun i ↦ pullback.snd (u i) q) wk
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd q u hU.2.2)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd q u hU.2.2)
         (fun i ↦ (hWcov i).2.2)⟩,
     fun s ↦ hWnoeth s.1 s.2, fun s ↦ by simp [pullback.condition],
     fun s ↦ by simpa using hWflat s.1 s.2⟩
@@ -246,7 +249,7 @@ theorem exists_comp_eq_pullback_fst_of_universal {X Ui Uj Zi Zj T : FppfSheaf B 
     (hZjn : IsNoetherian B S hS Zj) [Mono zi] (hflat : IsFlat B S hS (zj ≫ uj ≫ c))
     (huniv : ∀ (W : FppfSheaf B S hS) (w : W ⟶ Ui), IsAffineFormalAlgebraicSpace B S hS W →
       IsNoetherian B S hS W → IsFlat B S hS (w ≫ ui ≫ c) → ∃ r : W ⟶ Zi, r ≫ zi = w) :
-    ∃ r : pullback ui (zj ≫ uj) ⟶ Zi, r ≫ zi = pullback.fst ui (zj ≫ uj) := by
+    ∃ r : Limits.pullback ui (zj ≫ uj) ⟶ Zi, r ≫ zi = pullback.fst ui (zj ≫ uj) := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨K, W, wk, hWcov, hWnoeth, -, hWflat⟩ :=
     exists_noetherian_flat_cover_pullback B S hS ui (zj ≫ uj) c hui
@@ -254,7 +257,7 @@ theorem exists_comp_eq_pullback_fst_of_universal {X Ui Uj Zi Zj T : FppfSheaf B 
         (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hUi)
         (isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS hZj))
       (isLocallyNoetherian_of_isAffine_of_isNoetherian B S hS hZj hZjn) (by simpa using hflat)
-  exact Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc zi _ wk hWcov.2.2 fun k ↦
+  exact CategoryTheory.Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc zi _ wk hWcov.2.2 fun k ↦
     huniv (W k) (wk k ≫ pullback.fst ui (zj ≫ uj)) (hWcov.1 k) (hWnoeth k)
       (by simpa using hWflat k)
 
@@ -279,19 +282,19 @@ theorem flatPartsDescend {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S
   intro I U u hU Z z hZaff hZnoeth hZclosed hZflat hZuniv
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have hzmono : ∀ i, Mono (z i) := fun i ↦ mono_of_isClosedImmersion B S hS (z i) (hZclosed i)
-  let f : ∐ Z ⟶ X := Sigma.desc fun i ↦ z i ≫ u i
+  let f : ∐ Z ⟶ X := Limits.Sigma.desc fun i ↦ z i ≫ u i
   let ι : Sheaf.image f ⟶ X := Sheaf.imageι f
   let ζ : ∀ i, Z i ⟶ Sheaf.image f := fun i ↦ Sigma.ι Z i ≫ Sheaf.toImage f
   have hζι : ∀ i, ζ i ≫ ι = z i ≫ u i := fun i ↦ by simp [ζ, ι, f, Sheaf.toImage_ι]
-  have hsurj : Sheaf.IsLocallySurjective (Sigma.desc ζ) := by
-    rw [show Sigma.desc ζ = Sheaf.toImage f from Sigma.hom_ext _ _ fun i ↦ by simp [ζ],
+  have hsurj : Sheaf.IsLocallySurjective (Limits.Sigma.desc ζ) := by
+    rw [show Limits.Sigma.desc ζ = Sheaf.toImage f from Sigma.hom_ext _ _ fun i ↦ by simp [ζ],
       Sheaf.isLocallySurjective_iff_epi]
     infer_instance
   -- the base change of `ι` along `uᵢ` is `zᵢ`
-  have hfac : ∀ i, ∃ c : pullback ι (u i) ⟶ Z i, c ≫ z i = pullback.snd ι (u i) := fun i ↦ by
-    refine Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc (z i) _
+  have hfac : ∀ i, ∃ c : Limits.pullback ι (u i) ⟶ Z i, c ≫ z i = pullback.snd ι (u i) := fun i ↦ by
+    refine CategoryTheory.Sheaf.exists_comp_eq_of_isLocallySurjective_sigmaDesc (z i) _
       (fun j ↦ pullback.snd (ζ j) (pullback.fst ι (u i)))
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd _ ζ hsurj) fun j ↦ ?_
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd _ ζ hsurj) fun j ↦ ?_
     obtain ⟨c, hc⟩ := exists_comp_eq_pullback_fst_of_universal B S hS hX p (u i) (u j) (z i)
       (z j) (hU.1 i) (hU.2.1 i) (hZaff j) (hZnoeth j) (hZflat j) (hZuniv i)
     refine ⟨pullback.lift (pullback.snd (ζ j) (pullback.fst ι (u i)) ≫ pullback.snd ι (u i))
@@ -299,7 +302,7 @@ theorem flatPartsDescend {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S
     · rw [Category.assoc, ← pullback.condition, ← pullback.condition_assoc, hζι]
     · rw [Category.assoc, hc, pullback.lift_fst]
   choose c hc using hfac
-  let e : ∀ i, Z i ≅ pullback ι (u i) := fun i ↦
+  let e : ∀ i, Z i ≅ Limits.pullback ι (u i) := fun i ↦
     { hom := pullback.lift (ζ i) (z i) (hζι i)
       inv := c i
       hom_inv_id := by
@@ -330,3 +333,4 @@ theorem flatPartsDescend {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

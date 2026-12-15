@@ -26,15 +26,17 @@ the sectionwise form of joint surjectivity,
 `CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Joint surjectivity from étale lifts through every point.** A family `{πₖ : Wₖ ⟶ X}` of
 morphisms of fppf sheaves is jointly surjective as soon as, for every scheme-valued point
@@ -47,17 +49,17 @@ theorem isLocallySurjective_sigmaDesc_of_forall_mem_range
       ∃ (k : K) (P : BigFppfOver B S hS) (p : P ⟶ U)
         (r : uliftYoneda.{u + 1}.obj P ⟶ (W k).obj),
         r ≫ (π k).hom = uliftYoneda.{u + 1}.map p ≫ ξ ∧
-        Etale ((BigFppfOver.toScheme B S hS).map p) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) ∧
         x ∈ Set.range ((BigFppfOver.toScheme B S hS).map p)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-    Sheaf.IsLocallySurjective (Sigma.desc π) := by
+    Sheaf.IsLocallySurjective (Limits.Sigma.desc π) := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  refine (Sheaf.isLocallySurjective_sigmaDesc_iff π).2 fun {U} s ↦ ?_
+  refine (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_iff π).2 fun {U} s ↦ ?_
   obtain ⟨ξ, rfl⟩ := uliftYonedaEquiv.{u + 1}.surjective s
   choose k P p r hr hp hx using h U ξ
   refine ⟨Sieve.ofArrows P p, fppf_ofArrows_mem B S hS P p
-    (fun x ↦ by have : Etale (p x).left.hom := hp x; infer_instance)
-    (fun x ↦ by have : Etale (p x).left.hom := hp x; infer_instance)
+    (fun x ↦ by have : AlgebraicGeometry.Etale (p x).left.hom := hp x; infer_instance)
+    (fun x ↦ by have : AlgebraicGeometry.Etale (p x).left.hom := hp x; infer_instance)
     (fun x ↦ ⟨x, hx x⟩), ?_⟩
   rintro V _ ⟨Z, g, _, ⟨x⟩, rfl⟩
   refine ⟨k x, uliftYonedaEquiv (uliftYoneda.{u + 1}.map g ≫ r x), ?_⟩
@@ -67,3 +69,4 @@ theorem isLocallySurjective_sigmaDesc_of_forall_mem_range
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

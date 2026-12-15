@@ -73,6 +73,7 @@ spelling `AlgebraicGeometry.Space.IsNoetherian`, together with quasi-coherence o
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.mono_stableKernelImageIncl
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -80,17 +81,18 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     (hIcart : IsCartesianOnAffineCharts 𝓘.toSheafOfModules)
     {E E' : CoherentAdicSystems B S hS F hF 𝓘}
 
@@ -218,7 +220,7 @@ theorem stableKernelImageQuotientMap_eventually_isIso (α : E ⟶ E') (n : ℕ) 
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS F hF).1 hN.1
   let U : SmallEtale B S hS F :=
     ⟨CostructuredArrow.mk f₀, presheaf_etale_of_isEtale B S hS hU₀et⟩
-  have hUaff : IsAffine
+  have hUaff : AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) := hU₀aff
   have hUsurj : IsSurjective B S hS U.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U₀ f₀).1 hU₀surj
@@ -251,3 +253,4 @@ theorem stableKernelImageQuotientMap_eventually_isIso (α : E ⟶ E') (n : ℕ) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

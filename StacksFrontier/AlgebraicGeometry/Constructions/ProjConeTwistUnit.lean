@@ -66,15 +66,15 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
 
 /-- The unit of a localization of a ring is the fraction `1 / t` for any denominator `t` equal
 to `1`. -/
-private theorem one_eq_mk_one {R : Type*} [CommRing R] {s : Submonoid R} (t : s)
+private theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.one_eq_mk_one {R : Type*} [CommRing R] {s : Submonoid R} (t : s)
     (ht : (t : R) = 1) : (1 : LocalizedModule s R) = LocalizedModule.mk 1 t :=
   OreLocalization.one_def.trans (congrArg (LocalizedModule.mk 1) (Subtype.ext ht.symm))
 
 /-- **For the regular module the comparison of `A[1/f]` with a fibre is unital.** -/
-theorem moduleToFiber_one (f : S) (x : ProjectiveSpectrum.basicOpen 𝒜 f) :
-    moduleToFiber (M := S) 𝒜 f x 1 = 1 := by
-  rw [one_eq_mk_one (1 : Submonoid.powers f) rfl, moduleToFiber_mk,
-    one_eq_mk_one (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) rfl]
+theorem _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleToFiber_one (f : S) (x : ProjectiveSpectrum.basicOpen 𝒜 f) :
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleToFiber (M := S) 𝒜 f x 1 = 1 := by
+  rw [Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.one_eq_mk_one (1 : Submonoid.powers f) rfl, Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleToFiber_mk,
+    Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj.one_eq_mk_one (1 : x.val.asHomogeneousIdeal.toIdeal.primeCompl) rfl]
   rfl
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
@@ -91,10 +91,10 @@ variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClas
 /-- The constant fraction `1` is a degree-zero fraction of the untwisted module. -/
 theorem one_mem_degreeZeroLocalization_twistGrading {d : ℕ} (hf : f ∈ 𝒜 d) :
     (1 : LocalizedModule.Away f A) ∈
-      GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 0) f := by
-  rw [one_eq_mk_one (⟨f ^ 0, ⟨0, rfl⟩⟩ : Submonoid.powers f) (pow_zero f)]
+      GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) f := by
+  rw [ProjectiveSpectrum.Proj.one_eq_mk_one (⟨f ^ 0, ⟨0, rfl⟩⟩ : Submonoid.powers f) (pow_zero f)]
   refine Stacks.SheafOfModules.mk_mem_degreeZeroLocalization_of_degree 𝒜
-    (twistGrading (S := A) 𝒜 0) hf 0 1 ?_
+    (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) hf 0 1 ?_
   exact mem_twistGrading_of_mem 𝒜 (by simp) (SetLike.one_mem_graded 𝒜)
 
 /-- **The standard-open identification carries the unit section of `𝒪_P(0)` to `1`.** -/
@@ -105,18 +105,18 @@ theorem coe_sectionsTwistEquivAwayGrading_one {d : ℕ} (hf : f ∈ 𝒜 d) (hd 
           ((twistOne 𝒜).eval (op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
         LocalizedModule.Away f A)) = 1 := by
   have hmem := one_mem_degreeZeroLocalization_twistGrading 𝒜 hf
-  have key : degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 0) f
+  have key : ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) f
         ⟨(1 : LocalizedModule.Away f A), hmem⟩ =
       (twistOne 𝒜).eval (op (ProjectiveSpectrum.basicOpen 𝒜 f)) := by
     refine twistSection_ext 𝒜 fun p => ?_
-    change moduleToFiber (M := A) 𝒜 f p (1 : LocalizedModule.Away f A) = 1
-    exact moduleToFiber_one 𝒜 f p
-  have hinj : associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 0) hf hd
+    change ProjectiveSpectrum.Proj.moduleToFiber (M := A) 𝒜 f p (1 : LocalizedModule.Away f A) = 1
+    exact ProjectiveSpectrum.Proj.moduleToFiber_one 𝒜 f p
+  have hinj : ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) hf hd
         ((twistOne 𝒜).eval (op (ProjectiveSpectrum.basicOpen 𝒜 f))) =
       ⟨(1 : LocalizedModule.Away f A), hmem⟩ :=
-    degreeZeroToSection_injective 𝒜 (twistGrading (S := A) 𝒜 0) hf hd
-      ((degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜
-        (twistGrading (S := A) 𝒜 0) hf hd _).trans key.symm)
+    ProjectiveSpectrum.Proj.degreeZeroToSection_injective 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) hf hd
+      ((ProjectiveSpectrum.Proj.degreeZeroToSection_associatedModuleSheafStandardOpenEquiv 𝒜
+        (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 0) hf hd _).trans key.symm)
   exact congrArg Subtype.val hinj
 
 /-- **The degreewise inclusion `Γ(D₊(f), 𝒪_P(0)) → (B[1/ψ f])₀` is unital.** -/
@@ -129,7 +129,7 @@ theorem coneTwistAwayHom_one (d : ℕ) (hf : f ∈ 𝒜 d) (hd : 0 < d) :
   have h1 := awayToLocalization_awayGradingEquivSectionsTwist_symm 𝒜 d hf hd 0
     ((twistOne 𝒜).eval (op (ProjectiveSpectrum.basicOpen 𝒜 f)))
   have h2 := coe_sectionsTwistEquivAwayGrading_one 𝒜 hf hd
-  have h3 : awayToLocalization 𝒜 (1 : HomogeneousLocalization.Away (grading 𝒜) (psi 𝒜 f)) = 1 :=
+  have h3 : awayToLocalization 𝒜 (1 : HomogeneousLocalization.Away (Truncation.grading 𝒜) (psi 𝒜 f)) = 1 :=
     map_one _
   exact (h1.trans h2).trans h3.symm
 
@@ -160,10 +160,10 @@ theorem coneTwistHom_one {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
 /-- **Restriction in the direct image of a structure sheaf preserves `1`.** -/
 theorem pushforwardStructureSheaf_map_one {V U : Opens (ProjectiveSpectrum.top 𝒜)} (h : V ≤ U) :
     (show coneSections 𝒜 V from
-        (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE h).op
+        (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)).val.map (homOfLE h).op
           (1 : coneSections 𝒜 U)) = 1 :=
-  map_one ((AlgebraicGeometry.Proj (grading 𝒜)).presheaf.map
-    ((Opens.map (pi 𝒜).base).map (homOfLE h)).op).hom
+  map_one ((AlgebraicGeometry.Proj (Truncation.grading 𝒜)).presheaf.map
+    ((Opens.map (ProjAndSpecTruncation.pi 𝒜).base).map (homOfLE h)).op).hom
 
 /-- **The inclusion of the degree-zero piece of the algebra of nonnegative twists carries the
 unit of that algebra to the function `1`**, over every open of `P`. With
@@ -175,13 +175,13 @@ theorem coneIota_one (U : Opens (ProjectiveSpectrum.top 𝒜)) :
     (show coneSections 𝒜 U from
         (coneIota 𝒜 0).val.app (op U) ((twistOne 𝒜).eval (op U))) = 1 := by
   refine Stacks.BasisRestriction.moduleSheafSection_ext_onBasis
-    (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)) (positiveBasicOpen 𝒜)
+    (Stacks.Morphisms.pushforwardStructureSheaf (ProjAndSpecTruncation.pi 𝒜)) (positiveBasicOpen 𝒜)
     (isBasis_positiveBasicOpen 𝒜) _ _ fun p hle => ?_
   have hd : 0 < Classical.choose p.property := (Classical.choose_spec p.property).1
   have hf : p.val ∈ 𝒜 (Classical.choose p.property) := (Classical.choose_spec p.property).2
   have hL := PresheafOfModules.naturality_apply (coneTwistHom 𝒜 0).val (homOfLE hle).op
     ((twistOne 𝒜).eval (op U))
-  have hres : (twistingSheaf 𝒜 0).val.map (homOfLE hle).op ((twistOne 𝒜).eval (op U)) =
+  have hres : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 0).val.map (homOfLE hle).op ((twistOne 𝒜).eval (op U)) =
       (twistOne 𝒜).eval (op (positiveBasicOpen 𝒜 p)) := rfl
   have hone := coneTwistHom_one 𝒜 hf hd
   have hring := pushforwardStructureSheaf_map_one 𝒜 hle

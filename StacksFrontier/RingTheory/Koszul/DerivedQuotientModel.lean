@@ -38,9 +38,10 @@ The re-indexing is `HomologicalComplex.extend` along `ComplexShape.embeddingDown
 * [Stacks Project, Tag 062E](https://stacks.math.columbia.edu/tag/062E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -54,7 +55,8 @@ abbrev seqCochainComplex (f : Fin r → R) : CochainComplex (ModuleCat.{u} R) �
   (Koszul.seqComplex f).extend ComplexShape.embeddingDownNat
 
 /-- **The cochain Koszul complex is K-flat.** -/
-theorem kFlat_seqCochainComplex (f : Fin r → R) : (seqCochainComplex f).KFlat :=
+theorem kFlat_seqCochainComplex (f : Fin r → R) :
+    CochainComplex.KFlat.{u, u} (seqCochainComplex f) :=
   CochainComplex.KFlat.kFlat_of_flat (seqCochainComplex f) 0
 
 section Derived
@@ -83,3 +85,4 @@ end Derived
 end Koszul
 
 end
+end Stacks

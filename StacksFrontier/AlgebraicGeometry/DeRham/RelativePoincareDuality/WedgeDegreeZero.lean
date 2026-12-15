@@ -23,6 +23,7 @@ shift.
   `Ω^0 ⊗^L Ω^b[n] ⟶ Ω^c[n]` for `0 + b = c`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -30,19 +31,20 @@ attribute [local instance high]
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- The identification `Ω^0_{X/S} ≅ 𝒪_X` of forms of degree zero with the structure sheaf. -/
 abbrev formsZeroIsoUnit :
     relativeDifferentialForms f 0 ≅
-      SheafOfModules.unit (Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) :=
+      SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf) :=
   (SheafOfModules.algebras _ (relativeDifferentials f)).exteriorPieceZeroIsoUnit
 
 /-- **The wedge product with forms of degree zero is the left unitor**: under
@@ -154,3 +156,4 @@ theorem isIso_formsDerivedWedgeShift_zero (n b c : ℤ) (h : 0 + b = c) :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

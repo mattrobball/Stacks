@@ -53,15 +53,17 @@ Stacks 04UT.
 * [Stacks Project, Tag 03ZZ](https://stacks.math.columbia.edu/tag/03ZZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB}
 
@@ -155,7 +157,7 @@ theorem isHomLift_comparison_map {T T' : FppfTorsors hB G} {V U : BigFppfOver �
     (f : V ⟶ U) (φ : T ⟶ T') (h : (projection hB G).IsHomLift f φ) :
     (SheafTorsors.projection G.obj).IsHomLift f ((comparison hB G).map φ) :=
   let _ := h
-  Functor.isHomLift_map_of_comp_eq (comparison_comp_projection hB G) f φ
+  CategoryTheory.Functor.isHomLift_map_of_comp_eq (comparison_comp_projection hB G) f φ
 
 /-- A morphism of `G-Torsors` whose image under the comparison functor lies over a morphism of the
 site lies over that morphism itself. -/
@@ -164,7 +166,7 @@ theorem isHomLift_of_comparison_map {T T' : FppfTorsors hB G} {V U : BigFppfOver
     (h : (SheafTorsors.projection G.obj).IsHomLift f ((comparison hB G).map φ)) :
     (projection hB G).IsHomLift f φ :=
   let _ := h
-  Functor.isHomLift_of_isHomLift_map (comparison_comp_projection hB G) f φ
+  CategoryTheory.Functor.isHomLift_of_isHomLift_map (comparison_comp_projection hB G) f φ
 
 /-- The image under the comparison functor of a morphism of `G-Torsors` lying over a morphism of
 the site is strongly cartesian. -/
@@ -179,7 +181,7 @@ theorem isStronglyCartesian_comparison_map {T T' : FppfTorsors hB G} {V U : BigF
 /-- Condition (1) of Stacks 02ZI for the functor `p : G-Torsors ⥤ (Sch/S)_fppf` of Stacks 04UR:
 `p` is fibred in groupoids. -/
 @[stacks 04US "condition (1): p is fibred in groupoids"]
-theorem projection_isFiberedInGroupoids : (projection hB G).IsFiberedInGroupoids where
+theorem projection_isFiberedInGroupoids : (CategoryTheory.Functor.IsFiberedInGroupoids (projection hB G)) where
   exists_lift := by
     intro V U f T hT
     obtain ⟨R, φ, hφ⟩ :=
@@ -210,8 +212,8 @@ morphism of the site: the image object with the image of the cartesian morphism,
 cartesian. -/
 private def comparisonRestriction {V U : BigFppfOver 𝒞 S hS} (f : V ⟶ U)
     {T : FppfTorsors hB G} (hx : (projection hB G).obj T = U)
-    (r : Functor.Restriction (projection hB G) f T hx) :
-    Functor.Restriction (SheafTorsors.projection G.obj) f ((comparison hB G).obj T) hx where
+    (r : CategoryTheory.Functor.Restriction (projection hB G) f T hx) :
+    CategoryTheory.Functor.Restriction (SheafTorsors.projection G.obj) f ((comparison hB G).obj T) hx where
   pt := (comparison hB G).obj r.pt
   hpt := r.hpt
   hom := (comparison hB G).map r.hom
@@ -223,19 +225,19 @@ private def comparisonRestriction {V U : BigFppfOver 𝒞 S hS} (f : V ⟶ U)
 private theorem comparisonRestriction_compTo {W V U : BigFppfOver 𝒞 S hS} (g : W ⟶ V)
     (f : V ⟶ U) {m : W ⟶ U} (hm : m = g ≫ f) {T : FppfTorsors hB G}
     {hx : (projection hB G).obj T = U}
-    (r : Functor.Restriction (projection hB G) f T hx)
-    (s : Functor.Restriction (projection hB G) m T hx) :
-    (comparison hB G).map (Functor.Restriction.compTo _ g f hm r s) =
-      Functor.Restriction.compTo _ g f hm (comparisonRestriction f hx r)
+    (r : CategoryTheory.Functor.Restriction (projection hB G) f T hx)
+    (s : CategoryTheory.Functor.Restriction (projection hB G) m T hx) :
+    (comparison hB G).map (CategoryTheory.Functor.Restriction.compTo _ g f hm r s) =
+      CategoryTheory.Functor.Restriction.compTo _ g f hm (comparisonRestriction f hx r)
         (comparisonRestriction m hx s) := by
   let _ := (projection_isFiberedInGroupoids (hB := hB) (G := G)).isFibered
-  refine Functor.Restriction.eq_compTo g f hm (comparisonRestriction f hx r)
+  refine CategoryTheory.Functor.Restriction.eq_compTo g f hm (comparisonRestriction f hx r)
     (comparisonRestriction m hx s)
-    ((comparison hB G).map (Functor.Restriction.compTo _ g f hm r s)) ?_ ?_
-  · exact isHomLift_comparison_map g _ (Functor.Restriction.isHomLift_compTo g f hm r s)
+    ((comparison hB G).map (CategoryTheory.Functor.Restriction.compTo _ g f hm r s)) ?_ ?_
+  · exact isHomLift_comparison_map g _ (CategoryTheory.Functor.Restriction.isHomLift_compTo g f hm r s)
   · exact ((comparison hB G).map_comp _ _).symm.trans
       (congrArg (comparison hB G).map
-        (Functor.Restriction.compTo_hom (projection hB G) g f hm r s))
+        (CategoryTheory.Functor.Restriction.compTo_hom (projection hB G) g f hm r s))
 
 /-- A functor carries an equality of composites of two morphisms to an equality of composites. -/
 private theorem map_comp_eq_map_comp {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
@@ -249,13 +251,13 @@ private theorem comparisonRestriction_isRestrictionOf {W V Ux Uy : BigFppfOver �
     (g : W ⟶ V) {fx : V ⟶ Ux} {fy : V ⟶ Uy} {mx : W ⟶ Ux} {my : W ⟶ Uy}
     (hfx : mx = g ≫ fx) (hfy : my = g ≫ fy) {x y : FppfTorsors hB G}
     {hx : (projection hB G).obj x = Ux} {hy : (projection hB G).obj y = Uy}
-    (xr : Functor.Restriction (projection hB G) fx x hx)
-    (yr : Functor.Restriction (projection hB G) fy y hy)
-    (xs : Functor.Restriction (projection hB G) mx x hx)
-    (ys : Functor.Restriction (projection hB G) my y hy)
+    (xr : CategoryTheory.Functor.Restriction (projection hB G) fx x hx)
+    (yr : CategoryTheory.Functor.Restriction (projection hB G) fy y hy)
+    (xs : CategoryTheory.Functor.Restriction (projection hB G) mx x hx)
+    (ys : CategoryTheory.Functor.Restriction (projection hB G) my y hy)
     (α : xr.pt ⟶ yr.pt) (β : xs.pt ⟶ ys.pt)
-    (h : Functor.IsRestrictionOf _ g hfx hfy xr yr xs ys α β) :
-    Functor.IsRestrictionOf _ g hfx hfy (comparisonRestriction fx hx xr)
+    (h : CategoryTheory.Functor.IsRestrictionOf _ g hfx hfy xr yr xs ys α β) :
+    CategoryTheory.Functor.IsRestrictionOf _ g hfx hfy (comparisonRestriction fx hx xr)
       (comparisonRestriction fy hy yr) (comparisonRestriction mx hx xs)
       (comparisonRestriction my hy ys) ((comparison hB G).map α) ((comparison hB G).map β) := by
   change (comparison hB G).map β ≫ _ = _ ≫ (comparison hB G).map α
@@ -275,11 +277,11 @@ theorem projection_isomIsSheaf
     (Vij : I → I → BigFppfOver 𝒞 S hS)
     (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
-    (xr : ∀ i, Functor.Restriction (projection hB G) (f i) x hx)
-    (yr : ∀ i, Functor.Restriction (projection hB G) (f i) y hy)
-    (xrij : ∀ i j, Functor.Restriction (projection hB G) (pr₁ i j ≫ f i) x hx)
-    (yrij : ∀ i j, Functor.Restriction (projection hB G) (pr₁ i j ≫ f i) y hy) :
-    Functor.IsomIsSheafFor (projection hB G) x y hx hy V f Vij pr₁ pr₂ hVij
+    (xr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G) (f i) x hx)
+    (yr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G) (f i) y hy)
+    (xrij : ∀ i j, CategoryTheory.Functor.Restriction (projection hB G) (pr₁ i j ≫ f i) x hx)
+    (yrij : ∀ i j, CategoryTheory.Functor.Restriction (projection hB G) (pr₁ i j ≫ f i) y hy) :
+    CategoryTheory.Functor.IsomIsSheafFor (projection hB G) x y hx hy V f Vij pr₁ pr₂ hVij
       xr yr xrij yrij := by
   intro φ hφ hφiso hcompat
   let F := comparison hB G
@@ -287,16 +289,16 @@ theorem projection_isomIsSheaf
   let yr' := fun i => comparisonRestriction (f i) hy (yr i)
   let xs' := fun i j => comparisonRestriction (pr₁ i j ≫ f i) hx (xrij i j)
   let ys' := fun i j => comparisonRestriction (pr₁ i j ≫ f i) hy (yrij i j)
-  have hφ' : ∀ i, Functor.FibreHom _ (xr' i).pt (yr' i).pt (xr' i).hpt (yr' i).hpt
+  have hφ' : ∀ i, CategoryTheory.Functor.FibreHom _ (xr' i).pt (yr' i).pt (xr' i).hpt (yr' i).hpt
       (F.map (φ i)) := fun i => isHomLift_comparison_map _ (φ i) (hφ i)
   have hiso : ∀ i, IsIso (F.map (φ i)) := fun i => by
     let _ := hφiso i
     infer_instance
   have hc : ∀ i j, ∃ gam : (xs' i j).pt ⟶ (ys' i j).pt,
-      Functor.FibreHom _ _ _ (xs' i j).hpt (ys' i j).hpt gam ∧
-      Functor.IsRestrictionOf _ (pr₁ i j) rfl rfl (xr' i) (yr' i)
+      CategoryTheory.Functor.FibreHom _ _ _ (xs' i j).hpt (ys' i j).hpt gam ∧
+      CategoryTheory.Functor.IsRestrictionOf _ (pr₁ i j) rfl rfl (xr' i) (yr' i)
         (xs' i j) (ys' i j) (F.map (φ i)) gam ∧
-      Functor.IsRestrictionOf _ (pr₂ i j) (hVij i j).w (hVij i j).w (xr' j) (yr' j)
+      CategoryTheory.Functor.IsRestrictionOf _ (pr₂ i j) (hVij i j).w (hVij i j).w (xr' j) (yr' j)
         (xs' i j) (ys' i j) (F.map (φ j)) gam := by
     intro i j
     obtain ⟨gam, hgam, hi, hj⟩ := hcompat i j
@@ -328,3 +330,4 @@ end FppfTorsors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.Localization.CalculusOfFractions
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor
 public import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Derives
 
+namespace Stacks
 @[expose] public noncomputable section
 
 /-!
@@ -490,3 +491,4 @@ end Resolutions
 end CategoryTheory.LeftDerivedByResolutions
 
 end
+end Stacks

@@ -32,9 +32,10 @@ automatic when the universes of the site and of the sections coincide.
 * [Stacks Project, Tag 04KR](https://stacks.math.columbia.edu/tag/04KR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry
@@ -84,3 +85,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

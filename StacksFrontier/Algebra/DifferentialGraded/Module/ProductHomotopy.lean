@@ -67,9 +67,10 @@ products over an index type in `Type u`, while the telescope of Tag 09KR is a pr
   product.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MulOpposite
+open _root_.CategoryTheory MulOpposite
 
 universe u v
 
@@ -237,3 +238,4 @@ theorem rightOrthogonal_acyclic_of_product (π : ∀ i, P ⟶ Q i)
 end DifferentialGradedModule
 
 end
+end Stacks

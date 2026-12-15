@@ -37,13 +37,15 @@ inverse equivalence of sites, and the localization squares commute on the nose.
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe uX vX uY vY w dX dY
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.InternalHom
 
@@ -167,3 +169,4 @@ theorem isPerfect_mapDerivedCategory_pushforwardEquivalenceOfIsIso
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

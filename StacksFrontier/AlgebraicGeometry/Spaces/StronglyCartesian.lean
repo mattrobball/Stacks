@@ -54,18 +54,20 @@ spaces is Stacks 02X2.
 * [Stacks Project, Tag 04U9](https://stacks.math.columbia.edu/tag/04U9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The projection from algebraic spaces over varying schemes to their bases. -/
-abbrev spacesProjection (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+abbrev spacesProjection (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Comma
       (ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
         IsAlgebraicSpace B S hS F))
@@ -222,3 +224,4 @@ theorem spacesProjection_isStronglyCartesian_iff
 end AlgebraicGeometry
 
 end
+end Stacks

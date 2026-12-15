@@ -128,36 +128,36 @@ open Stacks.Sheaves.ToposPushforward
 
 universe w v u v' u' v'' u''
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
-  {Z : RingedSite.{u'', v'', w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w}}
+  {Z : Stacks.AlgebraicGeometry.RingedSite.{u'', v'', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [Z.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  (F : RingedToposHom Y Z) (G : RingedToposHom X Y)
+  (F : Stacks.AlgebraicGeometry.RingedToposHom Y Z) (G : Stacks.AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The inverse-image form of the structure map of a composite of morphisms of ringed topoi: the
 inverse image of the structure map of the outer morphism, followed by the structure map of the
 inner one, read through the comparison of the iterated inverse image with the inverse image along
 the composite. -/
-noncomputable def compFSharpInverseImage :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.compFSharpInverseImage :
     (inverseImageCommRingFunctor (F.toToposHom.comp G.toToposHom)).obj Z.O ⟶ X.O :=
   (inverseImageCommRingComp F.toToposHom G.toToposHom).inv.app Z.O ≫
     (inverseImageCommRingFunctor G.toToposHom).map F.fSharpInverseImage ≫ G.fSharpInverseImage
 
 /-- The structure map of a composite of morphisms of ringed topoi, in direct-image form: the
 adjunct of `compFSharpInverseImage`. -/
-noncomputable def compFSharp :
+noncomputable def _root_.Stacks.AlgebraicGeometry.RingedToposHom.compFSharp :
     Z.O ⟶ (pushforwardCommRingFunctor (F.toToposHom.comp G.toToposHom)).obj X.O :=
   (commRingImageAdjunction (F.toToposHom.comp G.toToposHom)).homEquiv Z.O X.O
-    (compFSharpInverseImage F G)
+    (Stacks.AlgebraicGeometry.RingedToposHom.compFSharpInverseImage F G)
 
 /-- The inverse-image form of `compFSharp` is `compFSharpInverseImage`. -/
-@[simp] theorem compFSharp_inverseImage :
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.compFSharp_inverseImage :
     ((commRingImageAdjunction (F.toToposHom.comp G.toToposHom)).homEquiv Z.O X.O).symm
-        (compFSharp F G) = compFSharpInverseImage F G :=
+        (Stacks.AlgebraicGeometry.RingedToposHom.compFSharp F G) = Stacks.AlgebraicGeometry.RingedToposHom.compFSharpInverseImage F G :=
   ((commRingImageAdjunction (F.toToposHom.comp G.toToposHom)).homEquiv Z.O X.O).symm_apply_apply _
 
 section Forget
@@ -169,8 +169,8 @@ variable [X.J.HasSheafCompose (forget CommRingCat.{w})]
 /-- The inverse-image form of the structure map of a composite, after forgetting the ring
 operations: the comparison of the iterated inverse image with the inverse image along the
 composite is the identity there, so only the two structure maps remain. -/
-theorem forget_map_compFSharpInverseImage :
-    (sheafCompose X.J (forget CommRingCat.{w})).map (compFSharpInverseImage F G) =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.forget_map_compFSharpInverseImage :
+    (sheafCompose X.J (forget CommRingCat.{w})).map (Stacks.AlgebraicGeometry.RingedToposHom.compFSharpInverseImage F G) =
       G.toToposHom.inverseImage.map
           ((sheafCompose Y.J (forget CommRingCat.{w})).map F.fSharpInverseImage) ≫
         (sheafCompose X.J (forget CommRingCat.{w})).map G.fSharpInverseImage :=
@@ -189,14 +189,14 @@ theorem forget_map_compFSharpInverseImage :
 omit [Y.J.HasSheafCompose (forget CommRingCat.{w})] in
 /-- The structure map of a composite, after forgetting the ring operations: the adjunct of its
 inverse-image form. -/
-theorem forget_map_compFSharp :
-    (sheafCompose Z.J (forget CommRingCat.{w})).map (compFSharp F G) =
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.forget_map_compFSharp :
+    (sheafCompose Z.J (forget CommRingCat.{w})).map (Stacks.AlgebraicGeometry.RingedToposHom.compFSharp F G) =
       (F.toToposHom.comp G.toToposHom).adj.unit.app
           ((sheafCompose Z.J (forget CommRingCat.{w})).obj Z.O) ≫
         (F.toToposHom.comp G.toToposHom).pushforward.map
-          ((sheafCompose X.J (forget CommRingCat.{w})).map (compFSharpInverseImage F G)) :=
+          ((sheafCompose X.J (forget CommRingCat.{w})).map (Stacks.AlgebraicGeometry.RingedToposHom.compFSharpInverseImage F G)) :=
   (forget_map_commRingImageAdjunction_homEquiv (F.toToposHom.comp G.toToposHom) Z.O X.O
-      (compFSharpInverseImage F G)).trans
+      (Stacks.AlgebraicGeometry.RingedToposHom.compFSharpInverseImage F G)).trans
     (Adjunction.homEquiv_apply (F.toToposHom.comp G.toToposHom).adj _ _ _)
 
 end Forget

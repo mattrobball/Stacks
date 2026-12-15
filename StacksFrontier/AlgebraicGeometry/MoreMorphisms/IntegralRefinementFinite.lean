@@ -149,7 +149,7 @@ public theorem exists_isFinite_finitePresentation_surjective_zariskiLocallyFacto
     @_root_.Stacks.AlgebraicGeometry.Tag0817PartTwo.nonempty_integralLimitPresentation
       Y X g hgint ‹_› ‹_›
   obtain ⟨Y', g', hfin, hsurj, hfp, K, W', w', hcover', hfac'⟩ :=
-    @exists_finite_surjective_refinement_of_isLimit PUnit.{1} X inferInstance inferInstance
+    @AlgebraicGeometry.exists_finite_surjective_refinement_of_isLimit PUnit.{1} X inferInstance inferInstance
       (fun _ => U) (fun _ => p) (fun _ => inferInstance) Y g hgint hgsurj J W w hwcover
       (fun a => ⟨PUnit.unit, (hwfac a).choose, (hwfac a).choose_spec⟩)
       P.indexType P.indexPreorder P.indexNonempty P.indexDirected P.diagram P.structureMap

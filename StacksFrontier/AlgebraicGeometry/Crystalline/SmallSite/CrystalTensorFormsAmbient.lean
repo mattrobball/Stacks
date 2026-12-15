@@ -65,6 +65,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Lemma 60.15.1, Tag 07J6](https://stacks.math.columbia.edu/tag/07J6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -74,9 +75,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory Opposite
+open _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe v w u
 
@@ -464,7 +465,7 @@ private theorem powMapₛₗ_symm_powMapₛₗ {R : Type*} [CommRing R]
     (ExteriorAlgebra.powMapₛₗ_eq_self n _ (fun _ ↦ rfl) (fun m ↦ e.symm_apply_apply m) x)
 
 /-- **A linear bijection induces a bijection on exterior powers.** -/
-theorem _root_.ExteriorAlgebra.bijective_powMapₛₗ_id {R : Type*} [CommRing R]
+theorem _root_.Stacks.ExteriorAlgebra.bijective_powMapₛₗ_id {R : Type*} [CommRing R]
     {M₁ M₂ : Type*} [AddCommGroup M₁] [AddCommGroup M₂] [Module R M₁] [Module R M₂]
     (e : M₁ ≃ₗ[R] M₂) (n : ℕ) :
     Function.Bijective (ExteriorAlgebra.powMapₛₗ n (RingHom.id R) e.toLinearMap) := by
@@ -474,7 +475,7 @@ theorem _root_.ExteriorAlgebra.bijective_powMapₛₗ_id {R : Type*} [CommRing R
 
 /-- **The sectionwise exterior power of a morphism of presheaves of modules is bijective where
 the morphism is.** -/
-theorem _root_.PresheafOfModules.bijective_extPowMap_app {C : Type*} [Category C]
+theorem _root_.Stacks.PresheafOfModules.bijective_extPowMap_app {C : Type*} [Category C]
     {O : Cᵒᵖ ⥤ CommRingCat.{u}} (n : ℕ) {M M' : PresheafOfModules.{u} (O ⋙ forget₂ _ RingCat)}
     (α : M ⟶ M') (X : Cᵒᵖ) (h : Function.Bijective (α.app X)) :
     Function.Bijective ((PresheafOfModules.extPowMap n α).app X) := by
@@ -495,7 +496,7 @@ theorem _root_.PresheafOfModules.bijective_extPowMap_app {C : Type*} [Category C
     rw [key, hw]
 
 /-- The components of an isomorphism of presheaves of modules are bijective. -/
-theorem _root_.PresheafOfModules.bijective_app_of_iso {C : Type*} [Category C]
+theorem _root_.Stacks.PresheafOfModules.bijective_app_of_iso {C : Type*} [Category C]
     {R : Cᵒᵖ ⥤ RingCat.{u}} {M M' : PresheafOfModules.{u} R} (e : M ≅ M') (X : Cᵒᵖ) :
     Function.Bijective (e.hom.app X) :=
   ⟨Function.LeftInverse.injective (g := e.inv.app X)
@@ -756,13 +757,13 @@ def tensorFormsAmbientUnitULift :
 instance isLocallyInjective_tensorFormsAmbientUnitULift :
     Presheaf.IsLocallyInjective (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       (tensorFormsAmbientUnitULift F c) :=
-  Presheaf.isLocallyInjective_whiskerRight_uliftFunctor _ _
+  CategoryTheory.Presheaf.isLocallyInjective_whiskerRight_uliftFunctor _ _
 
 /-- The comparison morphism at the coefficient universe `u + 1` is locally surjective. -/
 instance isLocallySurjective_tensorFormsAmbientUnitULift :
     Presheaf.IsLocallySurjective (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       (tensorFormsAmbientUnitULift F c) :=
-  Presheaf.isLocallySurjective_whiskerRight_uliftFunctor _ _
+  CategoryTheory.Presheaf.isLocallySurjective_whiskerRight_uliftFunctor _ _
 
 /-- **`(F ⊗_{𝒪_{X/S}} Ω^i_{X/S})_T ≅ F_T ⊗_{𝒪_T} N`**: the restriction to the ambient scheme of
 `A` of the sheaf `F ⊗ Ω^i_{X/S}` on `Cris(X/S)` is the tensor product sheaf `F_T ⊗ N`, for every
@@ -801,3 +802,5 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end
+end Stacks

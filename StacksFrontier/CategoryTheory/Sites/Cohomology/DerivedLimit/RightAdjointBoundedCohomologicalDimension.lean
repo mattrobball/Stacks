@@ -101,7 +101,7 @@ variable {C : Type w} [Category.{w} C] {J : GrothendieckTopology C} {O : Sheaf J
   [EnoughInjectives (SheafOfModules.{w} O')]
   (A : ObjectProperty (SheafOfModules.{w} O))
   (A' : ObjectProperty (SheafOfModules.{w} O'))
-  [hA : A.IsWeakSerreClass] [hA' : A'.IsWeakSerreClass]
+  [hA : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [hA' : (CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (B : Set C)
   (basisCover : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{w} U,
     𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
@@ -245,7 +245,7 @@ variable {C : Type w} [Category.{w} C] {J : GrothendieckTopology C} {O : Sheaf J
 /-- **The tower of images is eventually constant on `H^i`.** From a stage `k₀` with `N - i ≤ k₀`
 on, every transition map of the tower `(R(τ_{≥ -k}K))ₖ` is an isomorphism on `H^i`. -/
 private theorem isEventuallyConstantTo_homology_truncGETower_comp
-    (A : ObjectProperty (SheafOfModules.{w} O)) [A.IsWeakSerreClass]
+    (A : ObjectProperty (SheafOfModules.{w} O)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass A)]
     (R : DerivedCategory (SheafOfModules.{w} O) ⥤ DerivedCategory (SheafOfModules.{w} O'))
     [R.CommShift ℤ] [R.IsTriangulated]
     (hGE : ∀ (K : DerivedCategory (SheafOfModules.{w} O)) (n : ℤ), K.IsGE n → (R.obj K).IsGE n)
@@ -384,7 +384,7 @@ end Core
 
 section Topoi
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]
@@ -393,10 +393,10 @@ variable {X Y : RingedSite.{w, w, w}}
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
   [EnoughInjectives (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
   (A : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
   (A' : ObjectProperty (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-  [hA : A.IsWeakSerreClass] [hA' : A'.IsWeakSerreClass]
+  [hA : (CategoryTheory.ObjectProperty.IsWeakSerreClass A)] [hA' : (CategoryTheory.ObjectProperty.IsWeakSerreClass A')]
   (B : Set X.C)
   (basisCover : ∀ U : X.C, ∃ 𝒰 : PreZeroHypercover.{w} U,
     𝒰.sieve₀ ∈ X.J U ∧ ∀ i, 𝒰.X i ∈ B)
@@ -438,7 +438,7 @@ omit [EnoughInjectives (SheafOfModules (SheafOfModules.Tensor.ringSheaf X.O))]
 `Stacks.Sheaves.RingedToposDerivedPullback.isGE_derivedPushforward_obj_of_adjunction` at the
 adjunction supplied by `f` being a morphism of sites. -/
 theorem isGE_derivedPushforward_obj_rightAdjointBoundedCohomologicalDimension
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K : DerivedCategory (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (n : ℤ) (hK : K.IsGE n) : ((derivedPushforward f).obj K).IsGE n :=
   have := hasLeftDerivedFunctor_pullbackOnHomotopy f hmos
@@ -456,7 +456,7 @@ include hA' in
 /-- **Stacks 0D6U, the bounded below case.** The derived direct image carries `D⁺_A(O)` into
 `D⁺_{A'}(O')`. -/
 theorem derivedCategoryBPlus_derivedPushforward_obj_rightAdjointBoundedCohomologicalDimension
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (himage : ∀ (p : ℕ) (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)), A F →
       A' ((DerivedCategory.homologyFunctor
           (SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (p : ℤ)).obj

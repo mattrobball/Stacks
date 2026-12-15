@@ -21,13 +21,15 @@ morphisms, and it is quasi-separated because `U` is. This is the hypothesis unde
 * `AlgebraicGeometry.Space.FlatSheafExistenceSituation.isFinitePresentation_comp_hom_of_isEtale`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatSheafExistenceSituation
 
@@ -56,3 +58,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

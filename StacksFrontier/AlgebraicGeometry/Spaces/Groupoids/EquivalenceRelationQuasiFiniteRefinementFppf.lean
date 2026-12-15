@@ -89,9 +89,10 @@ identification of realizations; nothing below uses such an identification.
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -177,8 +178,8 @@ theorem exists_locallyQuasiFinite_refinement_isIso_quotientMap
       (∀ H : Restriction G g,
         IsIso (restrictionQuotientMap (BigFppfOver.topology B S hS)
           (Over.post B.inclusion) G g H)) ∧
-      U₁.left.size ≤ G.objects.left.size ∧
-      U'.left.size ≤ 2 ^ G.objects.left.size := by
+      (AlgebraicGeometry.Scheme.size U₁.left) ≤ (AlgebraicGeometry.Scheme.size G.objects.left) ∧
+      (AlgebraicGeometry.Scheme.size U'.left) ≤ 2 ^ (AlgebraicGeometry.Scheme.size G.objects.left) := by
   have : HasSheafify (BigFppfOver.topology B S hS) (Type u) :=
     BigFppfOver.hasSheafify_type B S hS
   have : (BigFppfOver.topology B S hS).WEqualsLocallyBijective (Type u) :=
@@ -235,3 +236,4 @@ theorem exists_locallyQuasiFinite_refinement_isIso_quotientMap
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

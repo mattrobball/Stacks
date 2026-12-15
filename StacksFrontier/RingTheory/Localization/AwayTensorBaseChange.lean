@@ -43,6 +43,7 @@ the two structure maps, so `IsLocalizedModule.ext` identifies it with
 `A ⊗_R T` is `Algebra.TensorProduct.rightAlgebra`, which is a local instance in Mathlib.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -50,6 +51,7 @@ open scoped TensorProduct
 universe u
 
 namespace IsLocalization.Away
+open scoped _root_.IsLocalization _root_.IsLocalization.Away
 
 variable {R T A B : Type u} [CommRing R] [CommRing T] [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R T] [Algebra T B] [Algebra R B] [IsScalarTower R T B]
@@ -115,3 +117,4 @@ theorem tensorBaseChangeEquiv_apply (x : A ⊗[R] T) :
 end IsLocalization.Away
 
 end
+end Stacks

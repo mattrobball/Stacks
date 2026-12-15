@@ -55,6 +55,7 @@ the completion.
 * [Stacks Project, Equation 88.3.1 (Tag 0AJR)](https://stacks.math.columbia.edu/tag/0AJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -511,3 +512,4 @@ public noncomputable def completedNaiveCotangentComplex
 end Rig
 
 end
+end Stacks

@@ -63,10 +63,11 @@ is `H⁰(f^*𝖭𝖫_{Y/Z}) ≅ f^*Ω_{Y/Z}` with `Scheme.Modules.pullback` and
   of modules and its adjunction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction (twoStepPullback twoStepPullbackAdjunction)
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction (twoStepPullback twoStepPullbackAdjunction)
 open Stacks.SheafOfModules (canonicalConormalSequence inverseImageBaseRingOnMiddle
   ringedSpaceStructureMap)
 
@@ -100,3 +101,4 @@ def twoStepPullbackCokernelConormalIso :
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

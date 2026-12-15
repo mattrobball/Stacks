@@ -67,16 +67,17 @@ of that lemma's condition (2), rather than in the order of the fields of
 * [The Stacks Project, Lemma 29.15.2 (01T2)](https://stacks.math.columbia.edu/tag/01T2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
 universe u
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **Stacks 01T2, on sections.** If `f : X ⟶ S` is locally of finite type and `U ⊆ X`,
 `V ⊆ S` are affine opens with `U ⊆ f ⁻¹ᵁ V`, then `Γ(X, U)` is a finite-type algebra over
@@ -85,8 +86,8 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 This is `AlgebraicGeometry.Scheme.Hom.finiteType_appLE` read through the definition of
 `RingHom.FiniteType`; it is recorded separately because the relative pseudo-coherence conditions
 of Stacks 065I take `Algebra.FiniteType` as an instance argument. -/
-public theorem algebraFiniteType_appLE [LocallyOfFiniteType f]
-    (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+public theorem algebraFiniteType_appLE [AlgebraicGeometry.LocallyOfFiniteType f]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ f ⁻¹ᵁ V) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     Algebra.FiniteType Γ(S, V) Γ(X, U) :=
@@ -95,18 +96,18 @@ public theorem algebraFiniteType_appLE [LocallyOfFiniteType f]
 /-- Conversely, a morphism of schemes whose map on sections over every compatible pair of affine
 opens makes the target a finite-type algebra over the source is locally of finite type. -/
 public theorem locallyOfFiniteType_of_forall_appLE_finiteType
-    (h : ∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V →
+    (h : ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
       ∀ (e : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.FiniteType Γ(S, V) Γ(X, U)) :
-    LocallyOfFiniteType f :=
+    AlgebraicGeometry.LocallyOfFiniteType f :=
   ⟨fun {V} hV {U} hU e ↦ h U hU V hV e⟩
 
 /-- Under `LocallyOfFiniteType f` the ring map `Γ(S, V) ⟶ Γ(X, U)` is of finite type, so it is
 pseudo-coherent exactly when `Γ(X, U)`, as a module over itself, is pseudo-coherent relative to
 `Γ(S, V)` (`Algebra.pseudoCoherent_iff_isModuleRelativelyPseudoCoherent`). -/
-public theorem algebraPseudoCoherent_appLE_iff [LocallyOfFiniteType f]
-    (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+public theorem algebraPseudoCoherent_appLE_iff [AlgebraicGeometry.LocallyOfFiniteType f]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
     (e : U ≤ f ⁻¹ᵁ V) :
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
@@ -127,11 +128,11 @@ from `AlgebraicGeometry.LocallyOfFinitePresentation` to `AlgebraicGeometry.Local
 this theorem states it against the unbundled form of condition (2) used by
 `AlgebraicGeometry.pseudoCoherent_tfae`. -/
 public theorem locallyOfFiniteType_of_forall_appLE_pseudoCoherent
-    (h : ∀ (U : X.Opens), IsAffineOpen U → ∀ (V : S.Opens), IsAffineOpen V →
+    (h : ∀ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U → ∀ (V : S.Opens), AlgebraicGeometry.IsAffineOpen V →
       ∀ (e : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.PseudoCoherent Γ(S, V) Γ(X, U)) :
-    LocallyOfFiniteType f :=
+    AlgebraicGeometry.LocallyOfFiniteType f :=
   locallyOfFiniteType_of_forall_appLE_finiteType f fun U hU V hV e ↦
     letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     have := h U hU V hV e
@@ -147,9 +148,9 @@ the comparison of Stacks 09VF and Stacks 09UJ between that relative condition an
 pseudo-coherence of `𝒪_X` over `S` is still needed to reach condition (3) itself. -/
 public theorem pseudoCoherent_iff_locallyOfFiniteType_and_relative :
     PseudoCoherent f ↔
-      ∃ hft : LocallyOfFiniteType f,
+      ∃ hft : AlgebraicGeometry.LocallyOfFiniteType f,
         letI := hft
-        ∀ (U : X.Opens) (hU : IsAffineOpen U) (V : S.Opens) (hV : IsAffineOpen V)
+        ∀ (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
           (e : U ≤ f ⁻¹ᵁ V),
           letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
           letI : Algebra.FiniteType Γ(S, V) Γ(X, U) := algebraFiniteType_appLE f U hU V hV e
@@ -167,3 +168,4 @@ public theorem pseudoCoherent_iff_locallyOfFiniteType_and_relative :
 end AlgebraicGeometry
 
 end
+end Stacks

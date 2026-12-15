@@ -87,15 +87,15 @@ end Stacks.CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X : AlgebraicSpaces B S hS} (f : X ⟶ X) (hf : f = 𝟙 X)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ X) (hf : f = 𝟙 X)
 
 /-- **The direct image of `𝒪`-modules along a morphism presented as an identity is the identity
 functor.**  The transport along `hf` followed by the unit law
 `AlgebraicGeometry.Space.modulePushforwardIdIso` of [Stacks Project, Tag 03LU]. -/
-def modulePushforwardIdIsoOfEq :
-    modulePushforward B S hS f ≅ 𝟭 (Modules.{u, u} B S hS X.obj X.property) :=
-  eqToIso (congrArg (modulePushforward B S hS) hf) ≪≫ modulePushforwardIdIso B S hS X
+def _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardIdIsoOfEq :
+    Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f ≅ 𝟭 (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :=
+  eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS) hf) ≪≫ Stacks.AlgebraicGeometry.Space.modulePushforwardIdIso B S hS X
 
 /-- **The comparison of the inverse image along a morphism presented as an identity with the
 identity functor is the transport followed by the unit law of [Stacks Project, Tag 03LU].**
@@ -105,13 +105,13 @@ The comparison on the left is `CategoryTheory.Adjunction.leftAdjointIdIso` of th
 mate calculus produces it; the right-hand side is the shape a consumer states its own results
 in.  Substituting `f = 𝟙 X` makes both the definitional
 `AlgebraicGeometry.Space.modulePullbackIdIso_eq`. -/
-theorem leftAdjointIdIso_modulePullbackAdjunction_of_eq :
-    Adjunction.leftAdjointIdIso (modulePullbackAdjunction B S hS f)
-        (modulePushforwardIdIsoOfEq B S hS f hf) =
-      eqToIso (congrArg (modulePullback B S hS) hf) ≪≫ modulePullbackIdIso B S hS X := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.leftAdjointIdIso_modulePullbackAdjunction_of_eq :
+    Adjunction.leftAdjointIdIso (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f)
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardIdIsoOfEq B S hS f hf) =
+      eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) hf) ≪≫ Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X := by
   subst hf
-  rw [modulePushforwardIdIsoOfEq, eqToIso_refl, eqToIso_refl, Iso.refl_trans, Iso.refl_trans,
-    modulePullbackIdIso_eq]
+  rw [Stacks.AlgebraicGeometry.Space.modulePushforwardIdIsoOfEq, eqToIso_refl, eqToIso_refl, Iso.refl_trans, Iso.refl_trans,
+    Stacks.AlgebraicGeometry.Space.modulePullbackIdIso_eq]
 
 /-- **The comparison of the inverse image along a morphism presented as an identity with the
 identity functor, read at a module**: it is the transport along the hypothesis followed by the
@@ -119,16 +119,16 @@ unit law of [Stacks Project, Tag 03LU].
 
 This is the shape a consumer meets, derived from the equation of isomorphisms, which is where it
 is cheap — see the implementation notes. -/
-theorem leftAdjointIdIso_modulePullbackAdjunction_of_eq_hom_app
-    (M : Modules.{u, u} B S hS X.obj X.property) :
-    (Adjunction.leftAdjointIdIso (modulePullbackAdjunction B S hS f)
-          (modulePushforwardIdIsoOfEq B S hS f hf)).hom.app M =
-      (eqToIso (congrArg (modulePullback B S hS) hf)).hom.app M ≫
-        (modulePullbackIdIso B S hS X).hom.app M :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.leftAdjointIdIso_modulePullbackAdjunction_of_eq_hom_app
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :
+    (Adjunction.leftAdjointIdIso (Stacks.AlgebraicGeometry.Space.modulePullbackAdjunction B S hS f)
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardIdIsoOfEq B S hS f hf)).hom.app M =
+      (eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) hf)).hom.app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X).hom.app M :=
   (congr_app (congrArg Iso.hom
-      (leftAdjointIdIso_modulePullbackAdjunction_of_eq B S hS f hf)) M).trans
+      (Stacks.AlgebraicGeometry.Space.leftAdjointIdIso_modulePullbackAdjunction_of_eq B S hS f hf)) M).trans
     (Stacks.CategoryTheory.trans_hom_app
-      (eqToIso (congrArg (modulePullback B S hS) hf)) (modulePullbackIdIso B S hS X) M)
+      (eqToIso (congrArg (Stacks.AlgebraicGeometry.Space.modulePullback B S hS) hf)) (Stacks.AlgebraicGeometry.Space.modulePullbackIdIso B S hS X) M)
 
 end AlgebraicGeometry.Space
 

@@ -85,15 +85,17 @@ section of an arbitrary `𝒪_X`-module.
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The sufficiency half of Stacks 0846 (2), with the vanishing of `f^*s` read chartwise.**
 If for every affine étale scheme chart `U` of `X` and every point of `Y` over an object `a` of
@@ -111,11 +113,11 @@ theorem exists_comp_eq_zeroScheme_of_sectionEvaluationIdealAt_le
     (X Y : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (f : Y ⟶ X)
     (hs : ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         ∀ (a : BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ Y.obj),
           yoneda.map k ≫ U.obj.hom = y ≫ f.hom →
             sectionEvaluationIdealAt B S hS X L s U ≤
-              RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom) :
+              RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom) :
     ∃ g : Y ⟶ (⟨(zeroScheme B S hS X L s).val.toFunctor,
         (zeroScheme B S hS X L s).property.1⟩ : AlgebraicSpaces B S hS),
       g ≫ ObjectProperty.homMk (zeroScheme B S hS X L s).val.ι = f := by
@@ -161,19 +163,19 @@ satisfying it, this shows the hypothesis is neither unsatisfiable nor automatic.
 theorem sectionEvaluationIdealAt_eq_bot_of_id (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (s : L.sections)
     (hs : ∀ U : SmallEtale B S hS X.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         ∀ (a : BigFppfOver B S hS) (k : a ⟶ U.obj.left) (y : yoneda.obj a ⟶ X.obj),
           yoneda.map k ≫ U.obj.hom = y ≫ (𝟙 X : X ⟶ X).hom →
             sectionEvaluationIdealAt B S hS X L s U ≤
-              RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom)
+              RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map k).op).hom)
     (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left)) :
     sectionEvaluationIdealAt B S hS X L s U = ⊥ := by
   have h := hs U hU U.obj.left (𝟙 _) U.obj.hom (by simp)
   refine le_bot_iff.mp (h.trans (le_of_eq ?_))
-  simp only [Functor.comp_obj, Over.forget_obj, ObjectProperty.ι_obj, Scheme.Γ_obj,
+  simp only [Functor.comp_obj, Over.forget_obj, ObjectProperty.ι_obj, AlgebraicGeometry.Scheme.Γ_obj,
     Functor.comp_map, Over.forget_map, Over.id_left, ObjectProperty.ι_map,
-    ObjectProperty.FullSubcategory.id_hom, op_id, Scheme.Γ_map, unop_id, Scheme.Hom.id_app,
+    ObjectProperty.FullSubcategory.id_hom, op_id, AlgebraicGeometry.Scheme.Γ_map, unop_id, AlgebraicGeometry.Scheme.Hom.id_app,
     CommRingCat.hom_id]
   exact (RingHom.injective_iff_ker_eq_bot (RingHom.id _)).mp Function.injective_id
 
@@ -194,3 +196,4 @@ theorem exists_comp_eq_zeroScheme_of_eval_eq_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

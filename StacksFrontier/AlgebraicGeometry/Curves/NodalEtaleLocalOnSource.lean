@@ -70,41 +70,43 @@ hypothesis on the members of the covering gives it for `Sing(f) ⟶ S`.
 * [Stacks Project, Tag 0C5D](https://stacks.math.columbia.edu/tag/0C5D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every member of an étale covering presieve is étale. -/
-private theorem etale_of_mem_etalePrecoverage {X : Scheme.{u}} {R : Presieve X}
-    (hR : R ∈ Scheme.etalePrecoverage X) {U : Scheme.{u}} {g : U ⟶ X} (hg : R g) : Etale g :=
+private theorem etale_of_mem_etalePrecoverage {X : AlgebraicGeometry.Scheme.{u}} {R : Presieve X}
+    (hR : R ∈ AlgebraicGeometry.Scheme.etalePrecoverage X) {U : AlgebraicGeometry.Scheme.{u}} {g : U ⟶ X} (hg : R g) : AlgebraicGeometry.Etale g :=
   hR.2 hg
 
 /-- An étale covering presieve given by an indexed family is jointly surjective. -/
-private theorem exists_mem_range_of_mem_etalePrecoverage {X : Scheme.{u}} {ι : Type*}
-    {U : ι → Scheme.{u}} {k : ∀ i, U i ⟶ X}
-    (hR : Presieve.ofArrows U k ∈ Scheme.etalePrecoverage X) (x : X) :
+private theorem exists_mem_range_of_mem_etalePrecoverage {X : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
+    {U : ι → AlgebraicGeometry.Scheme.{u}} {k : ∀ i, U i ⟶ X}
+    (hR : Presieve.ofArrows U k ∈ AlgebraicGeometry.Scheme.etalePrecoverage X) (x : X) :
     ∃ i, x ∈ Set.range (k i).base :=
-  ((Scheme.ofArrows_mem_precoverage_iff
-    (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).mp hR).1 x
+  ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+    (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp hR).1 x
 
 /-- Being syntomic of relative dimension one may be checked after an étale covering of the
 source: syntomicity is local on the source for the étale topology, and an étale morphism of the
 source induces an étale morphism of fibres, which preserves the local dimension of a fibre. -/
-public theorem syntomicOfRelativeDimension_one_of_forall_comp {X S : Scheme.{u}} (f : X ⟶ S)
-    {R : Presieve X} (hR : R ∈ Scheme.etalePrecoverage X)
-    (h : ∀ ⦃U : Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → SyntomicOfRelativeDimension 1 (g ≫ f)) :
+public theorem syntomicOfRelativeDimension_one_of_forall_comp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {R : Presieve X} (hR : R ∈ AlgebraicGeometry.Scheme.etalePrecoverage X)
+    (h : ∀ ⦃U : AlgebraicGeometry.Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → SyntomicOfRelativeDimension 1 (g ≫ f)) :
     SyntomicOfRelativeDimension 1 f := by
   refine ⟨MorphismProperty.IsLocalAtSource.of_forall_comp (P := @Syntomic) hR
     fun _ _ hg => (h hg).1, fun x => ?_⟩
   obtain ⟨ι, U, k, rfl⟩ := R.exists_eq_ofArrows
   obtain ⟨i, y, hy⟩ := exists_mem_range_of_mem_etalePrecoverage hR x
-  have : Etale (k i) := etale_of_mem_etalePrecoverage hR (Presieve.ofArrows.mk i)
+  have : AlgebraicGeometry.Etale (k i) := etale_of_mem_etalePrecoverage hR (Presieve.ofArrows.mk i)
   have hdim := (h (Presieve.ofArrows.mk i)).2 y
-  have : Etale (fiberMapOfComp (k i) f ((k i ≫ f) y)) :=
+  have : AlgebraicGeometry.Etale (fiberMapOfComp (k i) f ((k i ≫ f) y)) :=
     MorphismProperty.of_isPullback (isPullback_fiberMapOfComp (k i) f ((k i ≫ f) y)).flip
       inferInstance
   rw [topologicalKrullDimAt_eq_of_etale (fiberMapOfComp (k i) f ((k i ≫ f) y))
@@ -122,37 +124,37 @@ base change of `g`, hence étale, and the comparison
 `AlgebraicGeometry.relativeSingularIdeal_comap_etale` identifies its source with
 `Sing(g ≫ f)` compatibly with the morphisms to `S`, so unramifiedness over `S` of `Sing(f)`
 follows because unramifiedness is local on the source for the étale topology. -/
-public theorem isAtWorstNodalOfRelativeDimensionOne_of_forall_comp {X S : Scheme.{u}} (f : X ⟶ S)
-    {R : Presieve X} (hR : R ∈ Scheme.etalePrecoverage X)
-    (h : ∀ ⦃U : Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → IsAtWorstNodalOfRelativeDimensionOne (g ≫ f)) :
+public theorem isAtWorstNodalOfRelativeDimensionOne_of_forall_comp {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {R : Presieve X} (hR : R ∈ AlgebraicGeometry.Scheme.etalePrecoverage X)
+    (h : ∀ ⦃U : AlgebraicGeometry.Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → IsAtWorstNodalOfRelativeDimensionOne (g ≫ f)) :
     IsAtWorstNodalOfRelativeDimensionOne f := by
   have hsyn : SyntomicOfRelativeDimension 1 f :=
     syntomicOfRelativeDimension_one_of_forall_comp f hR fun _ _ hg => (h hg).1
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn.1
-  have : LocallyOfFiniteType f := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation hsyn.1
+  have : AlgebraicGeometry.LocallyOfFiniteType f := inferInstance
   refine ⟨hsyn, ?_⟩
   obtain ⟨ι, U, k, rfl⟩ := R.exists_eq_ofArrows
-  have hEt : ∀ i, Etale (k i) := fun i =>
+  have hEt : ∀ i, AlgebraicGeometry.Etale (k i) := fun i =>
     etale_of_mem_etalePrecoverage hR (Presieve.ofArrows.mk i)
-  have hsnd : ∀ i, Etale (pullback.snd (k i) (relativeSingularIdeal f).subschemeι) := fun i =>
+  have hsnd : ∀ i, AlgebraicGeometry.Etale (pullback.snd (k i) (relativeSingularIdeal f).subschemeι) := fun i =>
     MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback (k i) (relativeSingularIdeal f).subschemeι) (hEt i)
   have hsurj : ∀ z : (relativeSingularIdeal f).subscheme, ∃ i,
       z ∈ Set.range (pullback.snd (k i) (relativeSingularIdeal f).subschemeι).base := fun z => by
     obtain ⟨i, y, hy⟩ := exists_mem_range_of_mem_etalePrecoverage hR
       ((relativeSingularIdeal f).subschemeι z)
-    obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback (f := k i)
+    obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := k i)
       (g := (relativeSingularIdeal f).subschemeι) y z hy
     exact ⟨i, w, hw⟩
   have hcov : Presieve.ofArrows
-      (fun i => pullback (k i) (relativeSingularIdeal f).subschemeι)
+      (fun i => Limits.pullback (k i) (relativeSingularIdeal f).subschemeι)
       (fun i => pullback.snd (k i) (relativeSingularIdeal f).subschemeι) ∈
-        Scheme.etalePrecoverage (relativeSingularIdeal f).subscheme :=
-    (Scheme.ofArrows_mem_precoverage_iff
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).mpr ⟨hsurj, hsnd⟩
+        AlgebraicGeometry.Scheme.etalePrecoverage (relativeSingularIdeal f).subscheme :=
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mpr ⟨hsurj, hsnd⟩
   refine MorphismProperty.IsLocalAtSource.of_forall_comp (P := @Unramified) hcov ?_
   rintro V p ⟨i⟩
-  have : Etale (k i) := hEt i
+  have : AlgebraicGeometry.Etale (k i) := hEt i
   have hu : Unramified
       (((relativeSingularIdeal f).comap (k i)).subschemeι ≫ (k i ≫ f)) := by
     rw [relativeSingularIdeal_comap_etale f (k i)]
@@ -161,7 +163,7 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_of_forall_comp {X S : Scheme
         (relativeSingularIdeal f).subschemeι ≫ f
       = ((relativeSingularIdeal f).comapIso (k i)).inv ≫
         ((relativeSingularIdeal f).comap (k i)).subschemeι ≫ (k i ≫ f) := by
-    rw [Scheme.IdealSheafData.comapIso_inv_subschemeι_assoc, ← Category.assoc, ← Category.assoc,
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.comapIso_inv_subschemeι_assoc, ← Category.assoc, ← Category.assoc,
       pullback.condition]
   rw [key]
   exact MorphismProperty.comp_mem _ _ _ (unramified_of_etale _) hu
@@ -170,11 +172,11 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_of_forall_comp {X S : Scheme
 étale covering presieve of `X`. Then `f` is at-worst-nodal of relative dimension one if and only
 if `g ≫ f` is at-worst-nodal of relative dimension one for every member `g` of `R`. -/
 public theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_mem_etalePrecoverage
-    {X S : Scheme.{u}} (f : X ⟶ S) {R : Presieve X} (hR : R ∈ Scheme.etalePrecoverage X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {R : Presieve X} (hR : R ∈ AlgebraicGeometry.Scheme.etalePrecoverage X) :
     IsAtWorstNodalOfRelativeDimensionOne f ↔
-      ∀ ⦃U : Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → IsAtWorstNodalOfRelativeDimensionOne (g ≫ f) := by
+      ∀ ⦃U : AlgebraicGeometry.Scheme.{u}⦄ ⦃g : U ⟶ X⦄, R g → IsAtWorstNodalOfRelativeDimensionOne (g ≫ f) := by
   refine ⟨fun hf _ g hg => ?_, isAtWorstNodalOfRelativeDimensionOne_of_forall_comp f hR⟩
-  have : Etale g := etale_of_mem_etalePrecoverage hR hg
+  have : AlgebraicGeometry.Etale g := etale_of_mem_etalePrecoverage hR hg
   exact isAtWorstNodalOfRelativeDimensionOne_comp_etale f g hf
 
 /-- **Stacks Project, Tag 0C5D.** Let `f : X ⟶ S` be a morphism of schemes and let
@@ -185,9 +187,9 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_mem_etalePrecoverage
 
 In other words, being at-worst-nodal of relative dimension one is étale local on the source. -/
 @[stacks 0C5D]
-public theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering {X S : Scheme.{u}}
-    (f : X ⟶ S) {ι : Type*} {U : ι → Scheme.{u}} (g : ∀ i, U i ⟶ X)
-    (hg : Presieve.ofArrows U g ∈ Scheme.etalePrecoverage X) :
+public theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) {ι : Type*} {U : ι → AlgebraicGeometry.Scheme.{u}} (g : ∀ i, U i ⟶ X)
+    (hg : Presieve.ofArrows U g ∈ AlgebraicGeometry.Scheme.etalePrecoverage X) :
     IsAtWorstNodalOfRelativeDimensionOne f ↔
       ∀ i, IsAtWorstNodalOfRelativeDimensionOne (g i ≫ f) :=
   (isAtWorstNodalOfRelativeDimensionOne_iff_of_mem_etalePrecoverage f hg).trans
@@ -198,3 +200,4 @@ public theorem isAtWorstNodalOfRelativeDimensionOne_iff_of_etaleCovering {X S : 
 end AlgebraicGeometry
 
 end
+end Stacks

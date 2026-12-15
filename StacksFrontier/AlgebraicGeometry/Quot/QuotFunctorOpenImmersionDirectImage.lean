@@ -79,20 +79,22 @@ proved here from the inverse-image presentations the situation carries.
 * [Stacks Project, Tag 09TR](https://stacks.math.columbia.edu/tag/09TR)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The standing data -/
 
@@ -101,7 +103,7 @@ are separated and of finite presentation over an algebraic space `B`, together w
 quasi-coherent `𝒪_Y`-module `G`: the data along which the direct image induces a morphism
 `Quot_{j^*G/X/B} ⟶ Quot_{G/Y/B}`. -/
 @[stacks 0DP3 "the standing data"]
-structure QuotOpenImmersionSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
+structure QuotOpenImmersionSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) where
   /-- The base algebraic space over which the two spaces live. -/
   base : AlgebraicSpaces B S hS
@@ -120,7 +122,7 @@ structure QuotOpenImmersionSituation (B : BigFppfSite.{u}) (S : Scheme.{u})
   /-- The module on the ambient space. -/
   G : Modules.{u, u} B S hS Y.obj Y.property
   /-- It is quasi-coherent (Stacks 03G9). -/
-  quasicoherent : G.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite G)
   /-- The morphism is an open immersion. -/
   openImmersion : IsOpenImmersion B S hS j.hom
   /-- The inverse-image input of Stacks 03GA along the open immersion, which makes `j^*G`
@@ -147,7 +149,7 @@ def pullbackModule : Modules.{u, u} B S hS D.X.obj D.X.property :=
 
 /-- **Stacks 03GA for the open immersion of the situation**: the restriction `F = j^*G` is
 quasi-coherent, granted the inverse-image presentations the situation carries. -/
-theorem isQuasicoherentOnSite_pullbackModule : D.pullbackModule.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_pullbackModule : (SheafOfModules.IsQuasicoherentOnSite D.pullbackModule) :=
   isQuasicoherentOnSite_modulePullback B S hS D.j D.pullbackPresentations D.G D.quasicoherent
 
 /-- The quotient situation `F/X/B` of Stacks 09TR for `F = j^*G`, whose Quot functor is the
@@ -269,7 +271,7 @@ def directImageQuotientCokernelIso (ν : DirectImageInputs D) (T : SchemesOver D
     D.targetSituation.quotientModule T (D.directImageQuotient ν T K) ≅
       (modulePushforward B S hS (D.baseChangeOfMap T)).obj
         (D.sourceSituation.quotientModule T K) :=
-  Abelian.cokernelKernelSubobjectIso (D.directImageProjection ν T K)
+  CategoryTheory.Abelian.cokernelKernelSubobjectIso (D.directImageProjection ν T K)
 
 /-! ### The inputs the morphism of Quot functors is built from -/
 
@@ -339,3 +341,4 @@ end QuotOpenImmersionSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

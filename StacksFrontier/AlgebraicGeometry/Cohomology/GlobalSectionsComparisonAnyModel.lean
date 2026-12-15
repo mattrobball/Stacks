@@ -73,15 +73,17 @@ another model, not a second realization of the tag.
 * [Stacks Project, Tag 0A0K](https://stacks.math.columbia.edu/tag/0A0K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ w₄ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **The `Γ`-computes-`RΓ` comparison is invertible at one model of the derived category if and
 only if it is at any other.** Let `X` be a scheme over `A`, let `K` be a cochain complex of
@@ -116,12 +118,12 @@ model, that being the one instance search supplies there, and
 `AlgebraicGeometry.isIso_globalSectionsComplexComparison_iff_anyModel` carries it to the given
 one. -/
 theorem isIso_globalSectionsComplexComparison_tilde_anyModel (R : CommRingCat.{u})
-    (h₁ : HasDerivedCategory.{w₁} (Spec R).Modules)
+    (h₁ : HasDerivedCategory.{w₁} (AlgebraicGeometry.Spec R).Modules)
     (h₂ : HasDerivedCategory.{w₂} (ModuleCat.{u} R))
     (M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    IsIso (@globalSectionsComplexComparison _ _ _ (𝟙 (Spec R)) h₁ h₂
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) :=
-  (isIso_globalSectionsComplexComparison_iff_anyModel (𝟙 (Spec R)) _ _ h₁ h₂ _).1
+    IsIso (@globalSectionsComplexComparison _ _ _ (𝟙 (AlgebraicGeometry.Spec R)) h₁ h₂
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) :=
+  (isIso_globalSectionsComplexComparison_iff_anyModel (𝟙 (AlgebraicGeometry.Spec R)) _ _ h₁ h₂ _).1
     (isIso_globalSectionsComplexComparison_tilde R M)
 
 /-- **Unbounded affine vanishing at the standard model of the derived category.**
@@ -134,11 +136,12 @@ statement of `StacksFrontier/AlgebraicGeometry/Cohomology/TildeTruncationTower.l
 applicable. -/
 theorem isIso_globalSectionsComplexComparison_tilde_standard (R : CommRingCat.{u})
     (M : CochainComplex (ModuleCat.{u} R) ℤ) :
-    IsIso (@globalSectionsComplexComparison _ _ _ (𝟙 (Spec R))
+    IsIso (@globalSectionsComplexComparison _ _ _ (𝟙 (AlgebraicGeometry.Spec R))
       (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
-      (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) :=
+      (((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)) :=
   isIso_globalSectionsComplexComparison_tilde_anyModel R _ _ M
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -59,7 +59,7 @@ this is the interchange law for `γ_A` and `γ_D`, which act on disjoint parts o
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -86,8 +86,8 @@ to `γ_D`. -/
 theorem torIndependentTwistedInverseImageBaseChange_grid_interchange_app
     (sqA : IsPullback k' f'' f' l') (sqB : IsPullback k f' f l)
     (sqC : IsPullback l' g'' g' m') (sqD : IsPullback l g' g m)
-    (hB : TorIndependent f l) (hD : TorIndependent g m) (hA : TorIndependent f' l')
-    (hC : TorIndependent g' m') (K : quasiCoherentDerivedCategory Z) :
+    (hB : AlgebraicGeometry.TorIndependent f l) (hD : AlgebraicGeometry.TorIndependent g m) (hA : AlgebraicGeometry.TorIndependent f' l')
+    (hC : AlgebraicGeometry.TorIndependent g' m') (K : quasiCoherentDerivedCategory Z) :
     (quasiCoherentDerivedPullback' k').map
         ((torIndependentTwistedInverseImageBaseChange sqB hB).app
           ((twistedInverseImage g (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).obj K)) ≫
@@ -169,8 +169,8 @@ The base change maps of the rectangles are defined because their `ξ` are invert
 theorem twistedInverseImageBaseChangeMap_grid_app
     (sqA : IsPullback k' f'' f' l') (sqB : IsPullback k f' f l)
     (sqC : IsPullback l' g'' g' m') (sqD : IsPullback l g' g m)
-    (hB : TorIndependent f l) (hD : TorIndependent g m) (hA : TorIndependent f' l')
-    (hC : TorIndependent g' m') (K : quasiCoherentDerivedCategory Z) :
+    (hB : AlgebraicGeometry.TorIndependent f l) (hD : AlgebraicGeometry.TorIndependent g m) (hA : AlgebraicGeometry.TorIndependent f' l')
+    (hC : AlgebraicGeometry.TorIndependent g' m') (K : quasiCoherentDerivedCategory Z) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_paste_vert sqB sqD hB hD
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_paste_vert sqA sqC hA hC
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_paste_horiz sqB sqA hB hA

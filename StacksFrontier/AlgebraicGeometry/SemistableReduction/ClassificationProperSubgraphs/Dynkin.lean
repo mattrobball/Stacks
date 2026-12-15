@@ -47,6 +47,7 @@ outside the subgraph contribute.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry
@@ -121,3 +122,4 @@ public def IsDynkinConfiguration {t : ℕ} (T : NumericalType)
 end NumericalType
 
 end AlgebraicGeometry
+end Stacks

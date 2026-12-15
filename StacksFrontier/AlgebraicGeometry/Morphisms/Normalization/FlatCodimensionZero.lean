@@ -61,10 +61,11 @@ proof.
 * [Stacks Project, Tag 0BB1](https://stacks.math.columbia.edu/tag/0BB1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -79,13 +80,13 @@ lemma genericPoint_mem_fiber_of_genericPoint
     (η : S) (hη : f x = η) :
     (f.fiberHomeo η).symm ⟨x, by simp [hη]⟩ ∈ genericPoints (f.fiber η) := by
   let xη : f.fiber η := (f.fiberHomeo η).symm ⟨x, by simp [hη]⟩
-  apply (mem_genericPoints_iff_forall_specializes_eq xη).2
+  apply (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq xη).2
   intro y hy
   have hxy : f.fiberι η y ⤳ x := by
     have := hy.map (f.fiberι η).continuous
     simpa [xη, Scheme.Hom.fiberι_fiberHomeo_symm] using this
   have heq : f.fiberι η y = x :=
-    (mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hxy
+    (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq x).1 hx _ hxy
   apply (f.fiberι η).isEmbedding.injective
   simpa [xη, Scheme.Hom.fiberι_fiberHomeo_symm] using heq
 
@@ -105,7 +106,7 @@ lemma finite_genericPoints_of_flat_locallyOfFiniteType_affine
       infer_instance
     have : IsLocallyNoetherian (f.fiber η.val) :=
       LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField η.val)
-    have : IsNoetherian (f.fiber η.val) := AlgebraicGeometry.IsNoetherian.mk
+    have : AlgebraicGeometry.IsNoetherian (f.fiber η.val) := AlgebraicGeometry.IsNoetherian.mk
     exact genericPoints.finite finite_irreducibleComponents_of_isNoetherian
   have (η : genericPoints S) : Finite (genericPoints (f.fiber η.val)) := hfg η
   let g : genericPoints T → Σ η : genericPoints S, genericPoints (f.fiber η.val) := fun x =>
@@ -237,3 +238,4 @@ public theorem finite_irreducibleComponents_of_flat_locallyOfFiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

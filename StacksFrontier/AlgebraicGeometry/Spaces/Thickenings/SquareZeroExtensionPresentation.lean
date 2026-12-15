@@ -33,23 +33,25 @@ compatible with the two legs of the relation.
   legs of the thickened relation have the same composite with the structure morphism to `S`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Joint monicity lifts across a thickening of the source of an étale map.** -/
-theorem _root_.AlgebraicGeometry.eq_of_isPullback_thickening {U R U' R' T : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.eq_of_isPullback_thickening {U R U' R' T : AlgebraicGeometry.Scheme.{u}}
     (iU : U ⟶ U') (iR : R ⟶ R') (s t : R ⟶ U) (s' t' : R' ⟶ U') (p : R' ⟶ T)
     (hs : IsPullback iR s s' iU)
-    (ht : iR ≫ t' = t ≫ iU) [FormallyUnramified s']
+    (ht : iR ≫ t' = t ≫ iU) [AlgebraicGeometry.FormallyUnramified s']
     (hiU : Stacks.Thickenings.IsFirstOrderThickening iU)
-    (hst : ∀ ⦃Z : Scheme.{u}⦄ (a b : Z ⟶ R), a ≫ iR ≫ p = b ≫ iR ≫ p → a ≫ s = b ≫ s →
+    (hst : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (a b : Z ⟶ R), a ≫ iR ≫ p = b ≫ iR ≫ p → a ≫ s = b ≫ s →
       a ≫ t = b ≫ t → a = b)
-    {Z : Scheme.{u}} (a b : Z ⟶ R') (hp : a ≫ p = b ≫ p) (has : a ≫ s' = b ≫ s')
+    {Z : AlgebraicGeometry.Scheme.{u}} (a b : Z ⟶ R') (hp : a ≫ p = b ≫ p) (has : a ≫ s' = b ≫ s')
     (hat : a ≫ t' = b ≫ t') : a = b := by
   have := hiU.1
   let z := pullback.fst (a ≫ s') iU
@@ -64,13 +66,13 @@ theorem _root_.AlgebraicGeometry.eq_of_isPullback_thickening {U R U' R' T : Sche
   have eb : b₀ ≫ iR = z ≫ b := hs.lift_fst _ _ _
   have h₂ : a₀ ≫ t = b₀ ≫ t := (cancel_mono iU).mp <| by
     rw [Category.assoc, Category.assoc, ← ht, reassoc_of% ea, reassoc_of% eb, hat]
-  refine FormallyUnramified.hom_ext z ⟨2, hz.2⟩ s' ?_ has
+  refine AlgebraicGeometry.FormallyUnramified.hom_ext z ⟨2, hz.2⟩ s' ?_ has
   rw [← ea, ← eb, hst a₀ b₀ (by rw [reassoc_of% ea, reassoc_of% eb, hp])
     (by rw [hs.lift_snd, hs.lift_snd]) h₂]
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A presentation of a morphism of algebraic spaces**: étale presentations of the source and
 of the target, together with a morphism of their presenting schemes over the morphism. -/
@@ -222,3 +224,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

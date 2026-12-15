@@ -25,7 +25,8 @@ with the transitions in the cartesian condition of Stacks 07TF (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -102,3 +103,4 @@ theorem ranπ_directTransitionB_apply (F : SheafOfModules.{u} ((situation C).tot
     (Sheaf.moduleSheaf.{u, u, u} ((situation C).totalRingSheaf P) F) V j x
 
 end CategoryTheory.CocontinuousSimplicialSite.CartesianSlice
+end Stacks

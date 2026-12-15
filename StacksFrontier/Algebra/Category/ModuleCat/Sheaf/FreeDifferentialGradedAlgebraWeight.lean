@@ -98,19 +98,19 @@ section Order
 variable {I : Type*} [LinearOrder I]
 
 /-- **The colexicographic order of weights is translation invariant.** -/
-theorem wt_add_lt_add_left {a b : I →₀ ℕ} (c : I →₀ ℕ) (h : toColex a < toColex b) :
+theorem _root_.Stacks.SheafOfModules.wt_add_lt_add_left {a b : I →₀ ℕ} (c : I →₀ ℕ) (h : toColex a < toColex b) :
     toColex (c + a) < toColex (c + b) :=
   add_lt_add_right h (toColex c)
 
 /-- Adding a weight on the right preserves the strict colexicographic order of weights. -/
-theorem wt_add_lt_add_right {a b : I →₀ ℕ} (c : I →₀ ℕ) (h : toColex a < toColex b) :
+theorem _root_.Stacks.SheafOfModules.wt_add_lt_add_right {a b : I →₀ ℕ} (c : I →₀ ℕ) (h : toColex a < toColex b) :
     toColex (a + c) < toColex (b + c) := by
   rw [add_comm a, add_comm b]
-  exact wt_add_lt_add_left c h
+  exact SheafOfModules.wt_add_lt_add_left c h
 
 /-- A weight supported on levels `< k` is smaller than the weight of a single letter of level
 `k`. -/
-theorem wt_lt_single_of_support {b : I →₀ ℕ} {k : I} (hb : ∀ j ∈ b.support, j < k) :
+theorem _root_.Stacks.SheafOfModules.wt_lt_single_of_support {b : I →₀ ℕ} {k : I} (hb : ∀ j ∈ b.support, j < k) :
     toColex b < toColex (Finsupp.single k 1) := by
   refine Finsupp.Colex.lt_iff.mpr ⟨k, fun j hj => ?_, ?_⟩
   · have hj' : j ∉ b.support := fun h => absurd (hb j h) (not_lt.mpr hj.le)
@@ -135,15 +135,15 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 variable (𝒮) in
 /-- A presentation element **has weights in `D`** when every word of its support has weight in
 `D`. -/
-def IsPresIn (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ} (a : algSections Osharp 𝒮 n U) : Prop :=
+def _root_.Stacks.SheafOfModules.IsPresIn (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ} (a : SheafOfModules.algSections Osharp 𝒮 n U) : Prop :=
   ∀ w ∈ a.support, wordWt w.val ∈ D
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A presentation element has weights in `D` if and only if it is supported on the words of
 weight in `D`. -/
-theorem isPresIn_iff_mem_supported (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ}
-    (a : algSections Osharp 𝒮 n U) :
-    IsPresIn 𝒮 D a ↔ a ∈ Finsupp.supported (secRing Osharp U) (secRing Osharp U)
+theorem _root_.Stacks.SheafOfModules.isPresIn_iff_mem_supported (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ}
+    (a : SheafOfModules.algSections Osharp 𝒮 n U) :
+    SheafOfModules.IsPresIn 𝒮 D a ↔ a ∈ Finsupp.supported (SheafOfModules.secRing Osharp U) (SheafOfModules.secRing Osharp U)
       {w : WordIdx 𝒮 n U | wordWt w.val ∈ D} := by
   rw [Finsupp.mem_supported]
   exact ⟨fun h w hw => h w hw, fun h w hw => h hw⟩
@@ -152,36 +152,36 @@ namespace IsPresIn
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The zero presentation element has weights in every set. -/
-theorem zero (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ} :
-    IsPresIn 𝒮 D (0 : algSections Osharp 𝒮 n U) := by
+theorem _root_.Stacks.SheafOfModules.IsPresIn.zero (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ} :
+    SheafOfModules.IsPresIn 𝒮 D (0 : SheafOfModules.algSections Osharp 𝒮 n U) := by
   intro w hw
   simp at hw
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A sum of presentation elements with weights in `D` has weights in `D`. -/
-theorem add {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} {a b : algSections Osharp 𝒮 n U}
-    (ha : IsPresIn 𝒮 D a) (hb : IsPresIn 𝒮 D b) : IsPresIn 𝒮 D (a + b) := by
-  rw [isPresIn_iff_mem_supported] at ha hb ⊢
+theorem _root_.Stacks.SheafOfModules.IsPresIn.add {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} {a b : SheafOfModules.algSections Osharp 𝒮 n U}
+    (ha : SheafOfModules.IsPresIn 𝒮 D a) (hb : SheafOfModules.IsPresIn 𝒮 D b) : SheafOfModules.IsPresIn 𝒮 D (a + b) := by
+  rw [SheafOfModules.isPresIn_iff_mem_supported] at ha hb ⊢
   exact Submodule.add_mem _ ha hb
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A scalar multiple of a presentation element with weights in `D` has weights in `D`. -/
-theorem smul {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (r : secRing Osharp U)
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a) : IsPresIn 𝒮 D (r • a) := by
-  rw [isPresIn_iff_mem_supported] at ha ⊢
+theorem _root_.Stacks.SheafOfModules.IsPresIn.smul {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (r : SheafOfModules.secRing Osharp U)
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresIn 𝒮 D a) : SheafOfModules.IsPresIn 𝒮 D (r • a) := by
+  rw [SheafOfModules.isPresIn_iff_mem_supported] at ha ⊢
   exact Submodule.smul_mem _ r ha
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- Having weights in `D` is monotone in `D`. -/
-theorem mono {D E : Set (I →₀ ℕ)} (hDE : D ⊆ E) {n : ℤ} {U : Cᵒᵖ}
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a) : IsPresIn 𝒮 E a :=
+theorem _root_.Stacks.SheafOfModules.IsPresIn.mono {D E : Set (I →₀ ℕ)} (hDE : D ⊆ E) {n : ℤ} {U : Cᵒᵖ}
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresIn 𝒮 D a) : SheafOfModules.IsPresIn 𝒮 E a :=
   fun w hw => hDE (ha w hw)
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A multiple of a single word of weight in `D` has weights in `D`. -/
-theorem algOf {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮 n U)
-    (hw : wordWt w.val ∈ D) (r : secRing Osharp U) :
-    IsPresIn 𝒮 D (SheafOfModules.algOf (Osharp := Osharp) 𝒮 n w r) := by
+theorem _root_.Stacks.SheafOfModules.IsPresIn.algOf {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮 n U)
+    (hw : wordWt w.val ∈ D) (r : SheafOfModules.secRing Osharp U) :
+    SheafOfModules.IsPresIn 𝒮 D (SheafOfModules.algOf (Osharp := Osharp) 𝒮 n w r) := by
   classical
   intro w' hw'
   rw [SheafOfModules.algOf, Finsupp.mem_support_iff, Finsupp.single_apply] at hw'
@@ -191,50 +191,50 @@ theorem algOf {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (w : WordIdx 𝒮
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A finite sum of presentation elements with weights in `D` has weights in `D`. -/
-theorem sum {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} {ι : Type*} (s : Finset ι)
-    (a : ι → algSections Osharp 𝒮 n U) (ha : ∀ i ∈ s, IsPresIn 𝒮 D (a i)) :
-    IsPresIn 𝒮 D (∑ i ∈ s, a i) := by
-  rw [isPresIn_iff_mem_supported]
-  exact Submodule.sum_mem _ fun i hi => (isPresIn_iff_mem_supported D (a i)).mp (ha i hi)
+theorem _root_.Stacks.SheafOfModules.IsPresIn.sum {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} {ι : Type*} (s : Finset ι)
+    (a : ι → SheafOfModules.algSections Osharp 𝒮 n U) (ha : ∀ i ∈ s, SheafOfModules.IsPresIn 𝒮 D (a i)) :
+    SheafOfModules.IsPresIn 𝒮 D (∑ i ∈ s, a i) := by
+  rw [SheafOfModules.isPresIn_iff_mem_supported]
+  exact Submodule.sum_mem _ fun i hi => (SheafOfModules.isPresIn_iff_mem_supported D (a i)).mp (ha i hi)
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- A presentation element is the sum of the summands of its support. -/
-theorem eq_sum {n : ℤ} {U : Cᵒᵖ} (a : algSections Osharp 𝒮 n U) :
+theorem _root_.Stacks.SheafOfModules.IsPresIn.eq_sum {n : ℤ} {U : Cᵒᵖ} (a : SheafOfModules.algSections Osharp 𝒮 n U) :
     a = ∑ w ∈ a.support, SheafOfModules.algOf (Osharp := Osharp) 𝒮 n w (a w) :=
   (Finsupp.sum_single a).symm
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The restriction of a presentation element with weights in `D` has weights in `D`. -/
-theorem algRestrict {D : Set (I →₀ ℕ)} {n : ℤ} {U V : Cᵒᵖ} (f : U ⟶ V)
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a) :
-    IsPresIn 𝒮 D (SheafOfModules.algRestrict 𝒮 n f a) := by
-  rw [eq_sum a, map_sum]
-  refine sum _ _ fun w hw => ?_
-  rw [algRestrict_algOf]
-  exact algOf _ ((wordWt_wordMap f w.val).symm ▸ ha w hw) _
+theorem _root_.Stacks.SheafOfModules.IsPresIn.algRestrict {D : Set (I →₀ ℕ)} {n : ℤ} {U V : Cᵒᵖ} (f : U ⟶ V)
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresIn 𝒮 D a) :
+    SheafOfModules.IsPresIn 𝒮 D (SheafOfModules.algRestrict 𝒮 n f a) := by
+  rw [SheafOfModules.IsPresIn.eq_sum a, map_sum]
+  refine SheafOfModules.IsPresIn.sum _ _ fun w hw => ?_
+  rw [SheafOfModules.algRestrict_algOf]
+  exact SheafOfModules.IsPresIn.algOf _ ((wordWt_wordMap f w.val).symm ▸ ha w hw) _
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- Transporting a presentation element along an equality of degrees preserves its weights. -/
-theorem algCast {D : Set (I →₀ ℕ)} {n n' : ℤ} (h : n = n') {U : Cᵒᵖ}
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a) :
-    IsPresIn 𝒮 D (SheafOfModules.algCast 𝒮 h U a) := by
+theorem _root_.Stacks.SheafOfModules.IsPresIn.algCast {D : Set (I →₀ ℕ)} {n n' : ℤ} (h : n = n') {U : Cᵒᵖ}
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresIn 𝒮 D a) :
+    SheafOfModules.IsPresIn 𝒮 D (SheafOfModules.algCast 𝒮 h U a) := by
   subst h
   exact ha
 
 /-- The sum set of two sets of weights. -/
-def addSet (D E : Set (I →₀ ℕ)) : Set (I →₀ ℕ) := {x | ∃ a ∈ D, ∃ b ∈ E, x = a + b}
+def _root_.Stacks.SheafOfModules.IsPresIn.addSet (D E : Set (I →₀ ℕ)) : Set (I →₀ ℕ) := {x | ∃ a ∈ D, ∃ b ∈ E, x = a + b}
 
 omit [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
 /-- The product of presentation elements with weights in `D` and in `E` has weights in `D + E`. -/
-theorem mulAdd {D E : Set (I →₀ ℕ)} {n i : ℤ} {U : Cᵒᵖ} {a : algSections Osharp 𝒮 n U}
-    {b : algSections Osharp 𝒮 i U} (ha : IsPresIn 𝒮 D a) (hb : IsPresIn 𝒮 E b) :
-    IsPresIn 𝒮 (addSet D E) (SheafOfModules.mulAdd 𝒮 n i U a b) := by
-  rw [eq_sum a, map_sum, AddMonoidHom.finsetSum_apply]
-  refine sum _ _ fun w hw => ?_
-  rw [eq_sum b, map_sum]
-  refine sum _ _ fun w' hw' => ?_
-  rw [mulAdd_algOf]
-  exact algOf _ (show wordWt (w.val ++ w'.val) ∈ addSet D E from
+theorem _root_.Stacks.SheafOfModules.IsPresIn.mulAdd {D E : Set (I →₀ ℕ)} {n i : ℤ} {U : Cᵒᵖ} {a : SheafOfModules.algSections Osharp 𝒮 n U}
+    {b : SheafOfModules.algSections Osharp 𝒮 i U} (ha : SheafOfModules.IsPresIn 𝒮 D a) (hb : SheafOfModules.IsPresIn 𝒮 E b) :
+    SheafOfModules.IsPresIn 𝒮 (SheafOfModules.IsPresIn.addSet D E) (SheafOfModules.mulAdd 𝒮 n i U a b) := by
+  rw [SheafOfModules.IsPresIn.eq_sum a, map_sum, AddMonoidHom.finsetSum_apply]
+  refine SheafOfModules.IsPresIn.sum _ _ fun w hw => ?_
+  rw [SheafOfModules.IsPresIn.eq_sum b, map_sum]
+  refine SheafOfModules.IsPresIn.sum _ _ fun w' hw' => ?_
+  rw [SheafOfModules.mulAdd_algOf]
+  exact SheafOfModules.IsPresIn.algOf _ (show wordWt (w.val ++ w'.val) ∈ SheafOfModules.IsPresIn.addSet D E from
     ⟨_, ha w hw, _, hb w' hw', wordWt_append _ _⟩) _
 
 end IsPresIn
@@ -244,77 +244,77 @@ end IsPresIn
 variable (𝒮) in
 /-- A local section `z` of the degree-`n` piece of `O⟨S⟩` **is locally of weights in `D`** when,
 locally on the site, it is the image of a presentation element with weights in `D`. -/
-def IsLocallyIn (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ}
-    (z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U) : Prop :=
+def _root_.Stacks.SheafOfModules.IsLocallyIn (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ}
+    (z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U) : Prop :=
   ∃ S : Sieve U.unop, S ∈ J U.unop ∧ ∀ ⦃V : C⦄ (f : V ⟶ U.unop), S f →
-    ∃ a : algSections Osharp 𝒮 n (op V), IsPresIn 𝒮 D a ∧
-      (algToSheaf 𝒮 n).app (op V) a = Stacks.sectionRestrict (algPiece 𝒮 n).val f.op z
+    ∃ a : SheafOfModules.algSections Osharp 𝒮 n (op V), SheafOfModules.IsPresIn 𝒮 D a ∧
+      (SheafOfModules.algToSheaf 𝒮 n).app (op V) a = Stacks.sectionRestrict (SheafOfModules.algPiece 𝒮 n).val f.op z
 
 /-- The image of a presentation element with weights in `D` is locally of weights in `D`. -/
-theorem isLocallyIn_algToSheaf {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ}
-    {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a) :
-    IsLocallyIn 𝒮 D ((algToSheaf 𝒮 n).app U a) :=
+theorem _root_.Stacks.SheafOfModules.isLocallyIn_algToSheaf {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ}
+    {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresIn 𝒮 D a) :
+    SheafOfModules.IsLocallyIn 𝒮 D ((SheafOfModules.algToSheaf 𝒮 n).app U a) :=
   ⟨⊤, J.top_mem _, fun _ f _ => ⟨SheafOfModules.algRestrict 𝒮 n f.op a, ha.algRestrict f.op,
-    (algToSheaf_naturality 𝒮 n f.op a).symm⟩⟩
+    (SheafOfModules.algToSheaf_naturality 𝒮 n f.op a).symm⟩⟩
 
 namespace IsLocallyIn
 
 /-- The zero section is locally of weights in every set. -/
-theorem zero (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ} :
-    IsLocallyIn 𝒮 D (0 : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U) := by
-  have h := isLocallyIn_algToSheaf (U := U) (IsPresIn.zero (Osharp := Osharp) (𝒮 := 𝒮) D (n := n))
-  rwa [← algToSheafAdd_apply, map_zero] at h
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.zero (D : Set (I →₀ ℕ)) {n : ℤ} {U : Cᵒᵖ} :
+    SheafOfModules.IsLocallyIn 𝒮 D (0 : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U) := by
+  have h := SheafOfModules.isLocallyIn_algToSheaf (U := U) (SheafOfModules.IsPresIn.zero (Osharp := Osharp) (𝒮 := 𝒮) D (n := n))
+  rwa [← SheafOfModules.algToSheafAdd_apply, map_zero] at h
 
 /-- A sum of local sections locally of weights in `D` is locally of weights in `D`. -/
-theorem add {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ}
-    {z z' : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U}
-    (hz : IsLocallyIn 𝒮 D z) (hz' : IsLocallyIn 𝒮 D z') : IsLocallyIn 𝒮 D (z + z') := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.add {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ}
+    {z z' : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U}
+    (hz : SheafOfModules.IsLocallyIn 𝒮 D z) (hz' : SheafOfModules.IsLocallyIn 𝒮 D z') : SheafOfModules.IsLocallyIn 𝒮 D (z + z') := by
   obtain ⟨S, hS, h⟩ := hz
   obtain ⟨S', hS', h'⟩ := hz'
   refine ⟨S ⊓ S', J.intersection_covering hS hS', fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h f hf.1
   obtain ⟨a', ha', hfa'⟩ := h' f hf.2
   refine ⟨a + a', ha.add ha', ?_⟩
-  refine (map_add (algToSheafAdd 𝒮 n (op V)) a a').trans ?_
-  rw [algToSheafAdd_apply, algToSheafAdd_apply, hfa, hfa']
+  refine (map_add (SheafOfModules.algToSheafAdd 𝒮 n (op V)) a a').trans ?_
+  rw [SheafOfModules.algToSheafAdd_apply, SheafOfModules.algToSheafAdd_apply, hfa, hfa']
   exact (map_add _ z z').symm
 
 /-- A scalar multiple of a local section locally of weights in `D` is locally of weights in `D`. -/
-theorem smul {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (r : secRing Osharp U)
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyIn 𝒮 D z) :
-    IsLocallyIn 𝒮 D (r • z) := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.smul {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (r : SheafOfModules.secRing Osharp U)
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyIn 𝒮 D z) :
+    SheafOfModules.IsLocallyIn 𝒮 D (r • z) := by
   obtain ⟨S, hS, h⟩ := hz
   refine ⟨S, hS, fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h f hf
-  refine ⟨(toRingCat J Osharp).obj.map f.op r • a, ha.smul _, ?_⟩
-  refine (((algToSheaf 𝒮 n).app (op V)).hom.map_smul _ a).trans ?_
-  refine (congrArg (fun y => (toRingCat J Osharp).obj.map f.op r • y) hfa).trans ?_
-  exact (Stacks.sectionRestrict_smul (algPiece (Osharp := Osharp) 𝒮 n).val f.op r z).symm
+  refine ⟨(CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f.op r • a, ha.smul _, ?_⟩
+  refine (((SheafOfModules.algToSheaf 𝒮 n).app (op V)).hom.map_smul _ a).trans ?_
+  refine (congrArg (fun y => (CategoryTheory.Sheaf.toRingCat J Osharp).obj.map f.op r • y) hfa).trans ?_
+  exact (Stacks.sectionRestrict_smul (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val f.op r z).symm
 
 /-- An integer multiple of a local section locally of weights in `D` is locally of weights in
 `D`. -/
-theorem zsmul {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (m : ℤ)
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyIn 𝒮 D z) :
-    IsLocallyIn 𝒮 D (m • z) := by
-  rw [← Int.cast_smul_eq_zsmul (secRing Osharp U)]
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.zsmul {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} (m : ℤ)
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyIn 𝒮 D z) :
+    SheafOfModules.IsLocallyIn 𝒮 D (m • z) := by
+  rw [← Int.cast_smul_eq_zsmul (SheafOfModules.secRing Osharp U)]
   exact hz.smul _
 
 /-- A finite sum of local sections locally of weights in `D` is locally of weights in `D`. -/
-theorem sum {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} {ι : Type*} (s : Finset ι)
-    (z : ι → (algPiece (Osharp := Osharp) 𝒮 n).val.obj U)
-    (hz : ∀ i ∈ s, IsLocallyIn 𝒮 D (z i)) : IsLocallyIn 𝒮 D (∑ i ∈ s, z i) := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.sum {D : Set (I →₀ ℕ)} {n : ℤ} {U : Cᵒᵖ} {ι : Type*} (s : Finset ι)
+    (z : ι → (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U)
+    (hz : ∀ i ∈ s, SheafOfModules.IsLocallyIn 𝒮 D (z i)) : SheafOfModules.IsLocallyIn 𝒮 D (∑ i ∈ s, z i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact zero D
+  | empty => rw [Finset.sum_empty]; exact SheafOfModules.IsLocallyIn.zero D
   | insert i s hi ih =>
     rw [Finset.sum_insert hi]
     exact (hz i (Finset.mem_insert_self i s)).add
       (ih fun j hj => hz j (Finset.mem_insert_of_mem hj))
 
 /-- Being locally of weights in `D` is monotone in `D`. -/
-theorem mono {D E : Set (I →₀ ℕ)} (hDE : D ⊆ E) {n : ℤ} {U : Cᵒᵖ}
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyIn 𝒮 D z) :
-    IsLocallyIn 𝒮 E z := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.mono {D E : Set (I →₀ ℕ)} (hDE : D ⊆ E) {n : ℤ} {U : Cᵒᵖ}
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyIn 𝒮 D z) :
+    SheafOfModules.IsLocallyIn 𝒮 E z := by
   obtain ⟨S, hS, h⟩ := hz
   refine ⟨S, hS, fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h f hf
@@ -322,30 +322,30 @@ theorem mono {D E : Set (I →₀ ℕ)} (hDE : D ⊆ E) {n : ℤ} {U : Cᵒᵖ}
 
 /-- Transporting a local section along an equality of degrees preserves being locally of weights in
 `D`. -/
-theorem castHom {D : Set (I →₀ ℕ)} {n n' : ℤ} (hn : n = n') {U : Cᵒᵖ}
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyIn 𝒮 D z) :
-    IsLocallyIn 𝒮 D (SheafOfModules.castHom (algPiece (Osharp := Osharp) 𝒮) hn U z) := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.castHom {D : Set (I →₀ ℕ)} {n n' : ℤ} (hn : n = n') {U : Cᵒᵖ}
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyIn 𝒮 D z) :
+    SheafOfModules.IsLocallyIn 𝒮 D (SheafOfModules.castHom (SheafOfModules.algPiece (Osharp := Osharp) 𝒮) hn U z) := by
   subst hn
   exact hz
 
 /-- **A product of local sections of weights in `D` and in `E` has weights in `D + E`.** -/
-theorem mulAt {D E : Set (I →₀ ℕ)} {m j n : ℤ} (h : m + j = n) {U : Cᵒᵖ}
-    {x : (algPiece (Osharp := Osharp) 𝒮 m).val.obj U}
-    {y : (algPiece (Osharp := Osharp) 𝒮 j).val.obj U}
-    (hx : IsLocallyIn 𝒮 D x) (hy : IsLocallyIn 𝒮 E y) :
-    IsLocallyIn 𝒮 (IsPresIn.addSet D E) (SheafOfModules.mulAt 𝒮 h U x y) := by
-  refine castHom h ?_
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.mulAt {D E : Set (I →₀ ℕ)} {m j n : ℤ} (h : m + j = n) {U : Cᵒᵖ}
+    {x : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 m).val.obj U}
+    {y : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 j).val.obj U}
+    (hx : SheafOfModules.IsLocallyIn 𝒮 D x) (hy : SheafOfModules.IsLocallyIn 𝒮 E y) :
+    SheafOfModules.IsLocallyIn 𝒮 (SheafOfModules.IsPresIn.addSet D E) (SheafOfModules.mulAt 𝒮 h U x y) := by
+  refine SheafOfModules.IsLocallyIn.castHom h ?_
   obtain ⟨S, hS, hx⟩ := hx
   obtain ⟨S', hS', hy⟩ := hy
   refine ⟨S ⊓ S', J.intersection_covering hS hS', fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := hx f hf.1
   obtain ⟨b, hb, hfb⟩ := hy f hf.2
-  exact ⟨_, ha.mulAdd hb, (algMul_lift 𝒮 m j U x y f.op a b hfa hfb).symm⟩
+  exact ⟨_, ha.mulAdd hb, (SheafOfModules.algMul_lift 𝒮 m j U x y f.op a b hfa hfb).symm⟩
 
 /-- A local section locally below level `k` has weights supported on levels `< k`. -/
-theorem of_isLocallyBelow [LT I] {k : I} {n : ℤ} {U : Cᵒᵖ}
-    {z : (algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : IsLocallyBelow 𝒮 k z) :
-    IsLocallyIn 𝒮 {b | ∀ j ∈ b.support, j < k} z := by
+theorem _root_.Stacks.SheafOfModules.IsLocallyIn.of_isLocallyBelow [LT I] {k : I} {n : ℤ} {U : Cᵒᵖ}
+    {z : (SheafOfModules.algPiece (Osharp := Osharp) 𝒮 n).val.obj U} (hz : SheafOfModules.IsLocallyBelow 𝒮 k z) :
+    SheafOfModules.IsLocallyIn 𝒮 {b | ∀ j ∈ b.support, j < k} z := by
   obtain ⟨S, hS, h⟩ := hz
   refine ⟨S, hS, fun V f hf => ?_⟩
   obtain ⟨a, ha, hfa⟩ := h f hf
@@ -354,58 +354,58 @@ theorem of_isLocallyBelow [LT I] {k : I} {n : ℤ} {U : Cᵒᵖ}
 end IsLocallyIn
 
 /-- The section attached to a word has the weight of the word. -/
-theorem isLocallyIn_algSec {U : Cᵒᵖ} (w : Word 𝒮 U) :
-    IsLocallyIn 𝒮 {wordWt w} (algSec (Osharp := Osharp) 𝒮 w) := by
-  rw [algSec_def]
-  exact isLocallyIn_algToSheaf (IsPresIn.algOf _ (Set.mem_singleton _) _)
+theorem _root_.Stacks.SheafOfModules.isLocallyIn_algSec {U : Cᵒᵖ} (w : Word 𝒮 U) :
+    SheafOfModules.IsLocallyIn 𝒮 {wordWt w} (SheafOfModules.algSec (Osharp := Osharp) 𝒮 w) := by
+  rw [SheafOfModules.algSec_def]
+  exact SheafOfModules.isLocallyIn_algToSheaf (SheafOfModules.IsPresIn.algOf _ (Set.mem_singleton _) _)
 
 /-- The generator attached to a letter has the weight of the letter. -/
-theorem isLocallyIn_algGen {U : Cᵒᵖ} (x : Letter 𝒮 U) :
-    IsLocallyIn 𝒮 {Finsupp.single x.1 1} (algGen (Osharp := Osharp) 𝒮 x) := by
-  rw [algGen_def]
-  exact isLocallyIn_algToSheaf (IsPresIn.algOf _ (by simp [Set.mem_singleton_iff]) _)
+theorem _root_.Stacks.SheafOfModules.isLocallyIn_algGen {U : Cᵒᵖ} (x : Letter 𝒮 U) :
+    SheafOfModules.IsLocallyIn 𝒮 {Finsupp.single x.1 1} (SheafOfModules.algGen (Osharp := Osharp) 𝒮 x) := by
+  rw [SheafOfModules.algGen_def]
+  exact SheafOfModules.isLocallyIn_algToSheaf (SheafOfModules.IsPresIn.algOf _ (by simp [Set.mem_singleton_iff]) _)
 
 /-! ### The differential lowers the weight -/
 
 section Differential
 
-variable [LinearOrder I] (δ : DerivationDatum (Osharp := Osharp) 𝒮)
+variable [LinearOrder I] (δ : SheafOfModules.DerivationDatum (Osharp := Osharp) 𝒮)
 
 /-- **The Leibniz extension of a triangular derivation datum strictly lowers the weight**: on a
 word of weight `w` it is locally a combination of words of weight `< w`. -/
-theorem wordD_isLocallyIn (htri : DerivationDatum.IsTriangular 𝒮 δ) {U : Cᵒᵖ} (w : Word 𝒮 U) :
-    IsLocallyIn 𝒮 {v | toColex v < toColex (wordWt w)} (wordD 𝒮 δ w) := by
+theorem _root_.Stacks.SheafOfModules.wordD_isLocallyIn (htri : SheafOfModules.DerivationDatum.IsTriangular 𝒮 δ) {U : Cᵒᵖ} (w : Word 𝒮 U) :
+    SheafOfModules.IsLocallyIn 𝒮 {v | toColex v < toColex (wordWt w)} (SheafOfModules.wordD 𝒮 δ w) := by
   induction w with
-  | nil => exact IsLocallyIn.zero _
+  | nil => exact SheafOfModules.IsLocallyIn.zero _
   | cons x w ih =>
-    rw [wordD_cons 𝒮 δ x w (by simp only [wordDeg_cons]; omega)
+    rw [SheafOfModules.wordD_cons 𝒮 δ x w (by simp only [wordDeg_cons]; omega)
       (by simp only [wordDeg_cons]; omega)]
-    refine IsLocallyIn.add ?_ (IsLocallyIn.zsmul _ ?_)
-    · refine IsLocallyIn.mono ?_
-        (IsLocallyIn.mulAt _ (IsLocallyIn.of_isLocallyBelow (htri U x)) (isLocallyIn_algSec w))
+    refine SheafOfModules.IsLocallyIn.add ?_ (SheafOfModules.IsLocallyIn.zsmul _ ?_)
+    · refine SheafOfModules.IsLocallyIn.mono ?_
+        (SheafOfModules.IsLocallyIn.mulAt _ (SheafOfModules.IsLocallyIn.of_isLocallyBelow (htri U x)) (SheafOfModules.isLocallyIn_algSec w))
       rintro v ⟨b, hb, c, rfl, rfl⟩
       rw [Set.mem_ofPred_eq, wordWt_cons]
-      exact wt_add_lt_add_right _ (wt_lt_single_of_support hb)
-    · refine IsLocallyIn.mono ?_ (IsLocallyIn.mulAt _ (isLocallyIn_algGen x) ih)
+      exact SheafOfModules.wt_add_lt_add_right _ (SheafOfModules.wt_lt_single_of_support hb)
+    · refine SheafOfModules.IsLocallyIn.mono ?_ (SheafOfModules.IsLocallyIn.mulAt _ (SheafOfModules.isLocallyIn_algGen x) ih)
       rintro v ⟨b, rfl, c, hc, rfl⟩
       rw [Set.mem_ofPred_eq, wordWt_cons]
-      exact wt_add_lt_add_left _ hc
+      exact SheafOfModules.wt_add_lt_add_left _ hc
 
 /-- The weights strictly below some weight of `D`. -/
-def strictBelow (D : Set (I →₀ ℕ)) : Set (I →₀ ℕ) :=
+def _root_.Stacks.SheafOfModules.strictBelow (D : Set (I →₀ ℕ)) : Set (I →₀ ℕ) :=
   {v | ∃ u ∈ D, toColex v < toColex u}
 
 /-- **The differential of `O⟨S⟩` strictly lowers the weight**: on a presentation element with
 weights in `D` it is locally a combination of words of weight strictly below some weight of
 `D`. -/
-theorem algD_isLocallyIn (htri : DerivationDatum.IsTriangular 𝒮 δ) {D : Set (I →₀ ℕ)} {n : ℤ}
-    {U : Cᵒᵖ} {a : algSections Osharp 𝒮 n U} (ha : IsPresIn 𝒮 D a) :
-    IsLocallyIn 𝒮 (strictBelow D) ((algD 𝒮 δ n).val.app U ((algToSheaf 𝒮 n).app U a)) := by
-  rw [algD_toSheaf, ← algDAdd_apply, IsPresIn.eq_sum a, map_sum]
-  refine IsLocallyIn.sum _ _ fun w hw => ?_
-  rw [algDAdd_apply, algDHom_algOf]
-  refine IsLocallyIn.smul _ (IsLocallyIn.castHom _ (IsLocallyIn.mono ?_
-    (wordD_isLocallyIn δ htri w.val)))
+theorem _root_.Stacks.SheafOfModules.algD_isLocallyIn (htri : SheafOfModules.DerivationDatum.IsTriangular 𝒮 δ) {D : Set (I →₀ ℕ)} {n : ℤ}
+    {U : Cᵒᵖ} {a : SheafOfModules.algSections Osharp 𝒮 n U} (ha : SheafOfModules.IsPresIn 𝒮 D a) :
+    SheafOfModules.IsLocallyIn 𝒮 (SheafOfModules.strictBelow D) ((SheafOfModules.algD 𝒮 δ n).val.app U ((SheafOfModules.algToSheaf 𝒮 n).app U a)) := by
+  rw [SheafOfModules.algD_toSheaf, ← SheafOfModules.algDAdd_apply, SheafOfModules.IsPresIn.eq_sum a, map_sum]
+  refine SheafOfModules.IsLocallyIn.sum _ _ fun w hw => ?_
+  rw [SheafOfModules.algDAdd_apply, SheafOfModules.algDHom_algOf]
+  refine SheafOfModules.IsLocallyIn.smul _ (SheafOfModules.IsLocallyIn.castHom _ (SheafOfModules.IsLocallyIn.mono ?_
+    (SheafOfModules.wordD_isLocallyIn δ htri w.val)))
   intro v hv
   exact ⟨_, ha w hw, hv⟩
 

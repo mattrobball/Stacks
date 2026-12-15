@@ -69,17 +69,19 @@ definitions not being reducible.
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hXd : IsDecentSpace B S hS X) (x : points B S hS X)
     (V : ElementaryEtaleNeighborhood B S hS X hX x)
@@ -183,7 +185,7 @@ theorem exists_componentIdealFamily_isReduced_ringKrullDim_eq_one_le_iff {ι : T
     (Y : ι → Subfunctor X) (hY : ∀ i, IsClosedSubspace B S hS (Y i))
     (hYint : ∀ i, IsIntegralSpace B S hS (Y i).toFunctor)
     (hYN : ∀ i, HasEtaleLocalProperty B S hS (Y i).toFunctor
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hYcomp : ∀ i, subspacePointSet B S hS X (Y i) ∈
       irreducibleComponents (points B S hS X))
     (Z : ∀ i, PrimeDivisor B S hS (Y i).toFunctor)
@@ -229,7 +231,7 @@ variable (D : BaseSpaceDimensionSituation.{u})
     (hY : IsAlgebraicSpace D.site D.base D.base_mem Y)
     (hYdec : IsDecentSpace D.site D.base D.base_mem Y)
     (hYN : HasEtaleLocalProperty D.site D.base D.base_mem Y
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (Z : PrimeDivisor D.site D.base D.base_mem Y)
 
 /-- The irreducible components of `|Y|` through the generic point of a prime divisor `Z` of `Y`,
@@ -267,7 +269,7 @@ theorem exists_natCast_ord_sub_eq_finsum_components_mul
     (hNc : ∀ i : Z.genericComponentIndex D Y hY hYdec,
       HasEtaleLocalProperty D.site D.base D.base_mem
         (Z.genericComponentSubspace D Y hY hYdec i).subspace.toFunctor
-        (fun T : Scheme.{u} => IsLocallyNoetherian T))
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (Zc : ∀ i : Z.genericComponentIndex D Y hY hYdec,
       PrimeDivisor D.site D.base D.base_mem
         (Z.genericComponentSubspace D Y hY hYdec i).subspace.toFunctor)
@@ -345,3 +347,4 @@ end Additivity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

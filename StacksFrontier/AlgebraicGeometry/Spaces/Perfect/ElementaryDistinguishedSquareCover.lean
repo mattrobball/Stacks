@@ -44,6 +44,7 @@ points of a representable presheaf with the points of its scheme,
 * [Stacks Project, Tag 08G5](https://stacks.math.columbia.edu/tag/08G5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -52,13 +53,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A family of étale charts covering the points of an algebraic space covers the final object
 of its small étale site.**  For an étale chart `W` the fibre products of `W` with the members of
@@ -78,7 +80,7 @@ theorem SmallEtale.coversTop_of_jointlySurjective (F : (BigFppfOver B S hS)ᵒ�
     intro k
     simp only [p, q, Functor.relativelyRepresentable.map_fst']
     exact (hrep k).w g
-  have hqEtale : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (q k)) := fun k =>
+  have hqEtale : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (q k)) := fun k =>
     (c k).property.property g ((hrep k).fst g) ((hrep k).snd g) ((hrep k).isPullback g)
   let Vc : K → SmallEtale B S hS F := fun k =>
     ⟨CostructuredArrow.mk (yoneda.map (q k) ≫ W.obj.hom),
@@ -88,7 +90,7 @@ theorem SmallEtale.coversTop_of_jointlySurjective (F : (BigFppfOver B S hS)ᵒ�
     ObjectProperty.homMk (CostructuredArrow.homMk (p k) (hw k))
   have hcov : Sieve.ofArrows Vc a ∈ SmallEtale.topology B S hS F W := by
     refine SmallEtale.ofArrows_mem_topology B S hS F Vc a ?_
-    refine (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2 ⟨fun w => ?_, hqEtale⟩
+    refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2 ⟨fun w => ?_, hqEtale⟩
     obtain ⟨k, z, hz⟩ := hc (pointsMap B S hS (yoneda.obj W.obj.left) g
       ((pointsEquivScheme B S hS W.obj.left).symm w))
     obtain ⟨v, -, hv⟩ := exists_point_of_isPullback_presheaf B S hS ((hrep k).isPullback g) z
@@ -201,3 +203,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

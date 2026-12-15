@@ -70,6 +70,7 @@ arbitrary universe rather than only in universe zero.
 * [Stacks Project, Tag 072S](https://stacks.math.columbia.edu/tag/072S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MvPolynomial
@@ -77,6 +78,7 @@ open CategoryTheory MvPolynomial
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -127,7 +129,7 @@ abbrev baseRing : Type u := Localization.Away discriminant.{u}
 
 /-- The Weierstrass scheme `W = Spec(ℤ[a₁, a₂, a₃, a₄, a₆, 1/Δ])`. -/
 @[stacks 072S "the Weierstrass scheme W"]
-abbrev base : Scheme.{u} := Spec (CommRingCat.of baseRing.{u})
+abbrev base : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (CommRingCat.of baseRing.{u})
 
 /-- The generic Weierstrass equation read over `W`. -/
 def curve : WeierstrassCurve baseRing.{u} := generic.{u}.baseChange baseRing.{u}
@@ -181,15 +183,15 @@ abbrev gradingOf : ℕ → AddSubgroup (coordRingOf C) :=
   Stacks.HomogeneousIdeal.quotientGrading (cubicIdealOf C)
 
 /-- The plane cubic `E ⊂ P²_R` cut out by a Weierstrass equation over `R`. -/
-def projOf : Scheme.{u} := Proj (gradingOf C)
+def projOf : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Proj (gradingOf C)
 
 /-- The closed immersion of the plane cubic into `P²_R`. -/
-def embeddingOf : projOf C ⟶ Proj (homogeneousSubmodule (Fin 3) R) :=
-  Proj.map (Stacks.HomogeneousIdeal.quotientMk (cubicIdealOf C))
+def embeddingOf : projOf C ⟶ AlgebraicGeometry.Proj (homogeneousSubmodule (Fin 3) R) :=
+  AlgebraicGeometry.Proj.map (Stacks.HomogeneousIdeal.quotientMk (cubicIdealOf C))
     (Proj.irrelevant_le_map_of_surjective _ (Stacks.HomogeneousIdeal.surjective_quotientMk _))
 
 /-- The morphism from the plane cubic to `P²_R` is a closed immersion. -/
-instance : IsClosedImmersion (embeddingOf C) := Proj.isClosedImmersion_map_quotientMk _
+instance : AlgebraicGeometry.IsClosedImmersion (embeddingOf C) := Proj.isClosedImmersion_map_quotientMk _
 
 /-- The coefficient ring `R` sits in the homogeneous coordinate ring of the plane cubic as the
 degree-zero part, as the classes of the constants. -/
@@ -244,12 +246,12 @@ instance isIso_ofHom_toGradingZeroOf : IsIso (CommRingCat.ofHom (toGradingZeroOf
   infer_instance
 
 /-- The projection `E ⟶ Spec R` of the plane cubic. -/
-def projectionOf : projOf C ⟶ Spec (CommRingCat.of R) :=
-  Proj.toSpecZero (gradingOf C) ≫ Spec.map (CommRingCat.ofHom (toGradingZeroOf C))
+def projectionOf : projOf C ⟶ AlgebraicGeometry.Spec (CommRingCat.of R) :=
+  AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C))
 
 /-- Evaluation at `(0 : 1 : 0)`, as a map to the global sections of `Spec R`. -/
-def evalZeroGlobalOf : coordRingOf C →+* Γ(Spec (CommRingCat.of R), ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).comp (evalZeroOf C)
+def evalZeroGlobalOf : coordRingOf C →+* Γ(AlgebraicGeometry.Spec (CommRingCat.of R), ⊤) :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).comp (evalZeroOf C)
 
 /-- The irrelevant ideal of the homogeneous coordinate ring of the plane cubic generates the unit
 ideal under evaluation at `(0 : 1 : 0)`. -/
@@ -266,27 +268,27 @@ theorem map_irrelevant_eq_top_of :
   exact h1 ▸ Ideal.mem_map_of_mem _ hy
 
 /-- The section `Spec R ⟶ E` at infinity, the point `(0 : 1 : 0)`. -/
-def zeroOf : Spec (CommRingCat.of R) ⟶ projOf C :=
-  Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C) (map_irrelevant_eq_top_of C)
+def zeroOf : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ projOf C :=
+  AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C) (map_irrelevant_eq_top_of C)
 
 /-- The point `(0 : 1 : 0)` is a section of the projection of the plane cubic to `Spec R`. -/
 theorem zeroOf_projectionOf : zeroOf C ≫ projectionOf C = 𝟙 _ := by
   have key : CommRingCat.ofHom (((evalZeroGlobalOf C).comp
       (algebraMap (gradingOf C 0) (coordRingOf C))).comp (toGradingZeroOf C)) =
-      (Scheme.ΓSpecIso (CommRingCat.of R)).inv := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv := by
     refine CommRingCat.hom_ext (RingHom.ext fun a => ?_)
     simpa only [CommRingCat.hom_ofHom, RingHom.comp_apply, SetLike.GradeZero.algebraMap_apply,
       evalZeroGlobalOf] using congrArg
-        (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (evalZeroOf_toGradingZeroOf C a)
-  change Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C)
-      (map_irrelevant_eq_top_of C) ≫ Proj.toSpecZero (gradingOf C) ≫
-      Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) = 𝟙 _
-  rw [Proj.fromOfGlobalSections_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, key]
-  exact toSpecΓ_SpecMap_ΓSpecIso_inv _
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (evalZeroOf_toGradingZeroOf C a)
+  change AlgebraicGeometry.Proj.fromOfGlobalSections (gradingOf C) (evalZeroGlobalOf C)
+      (map_irrelevant_eq_top_of C) ≫ AlgebraicGeometry.Proj.toSpecZero (gradingOf C) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (toGradingZeroOf C)) = 𝟙 _
+  rw [AlgebraicGeometry.Proj.fromOfGlobalSections_toSpecZero_assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, key]
+  exact AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv _
 
 /-- The plane cubic of a Weierstrass equation over `R`, with its section `(0 : 1 : 0)` at
 infinity, as a pointed family over `Spec R`. -/
-def familyOf : PointedFamily (Spec (CommRingCat.of R)) where
+def familyOf : PointedFamily (AlgebraicGeometry.Spec (CommRingCat.of R)) where
   total := projOf C
   map := projectionOf C
   zero := zeroOf C
@@ -307,11 +309,11 @@ abbrev coordRing : Type u := coordRingOf curve.{u}
 abbrev grading : ℕ → AddSubgroup coordRing.{u} := gradingOf curve.{u}
 
 /-- The projective plane `P²_W = Proj W[x, y, z]` over `W`. -/
-def projectivePlane : Scheme.{u} := Proj (homogeneousSubmodule (Fin 3) baseRing.{u})
+def projectivePlane : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Proj (homogeneousSubmodule (Fin 3) baseRing.{u})
 
 /-- The plane cubic `E_W ⊂ P²_W` cut out by the Weierstrass equation over `W`. -/
 @[stacks 072S "the plane cubic E_W"]
-abbrev total : Scheme.{u} := projOf curve.{u}
+abbrev total : AlgebraicGeometry.Scheme.{u} := projOf curve.{u}
 
 /-- The closed immersion of `E_W` into `P²_W`. -/
 @[stacks 072S "E_W is a closed subscheme of P²_W"]
@@ -340,3 +342,4 @@ abbrev family : PointedFamily base.{u} := familyOf curve.{u}
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
 
 end
+end Stacks

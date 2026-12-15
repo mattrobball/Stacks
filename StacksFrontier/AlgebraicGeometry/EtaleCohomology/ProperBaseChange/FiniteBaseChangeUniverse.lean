@@ -49,7 +49,7 @@ drawn from a big étale site. This file removes both restrictions.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -124,12 +124,12 @@ theorem isIso_etaleAbelianBaseChange_app_smallSubpresheafSheaf (h : g' ≫ f = f
         (smallEtaleBaseChange i).op := fun _ ↦ inferInstance
   have : ∀ S : Scheme.{u}, S.smallEtaleTopology.PreservesSheafification
       AddCommGrpCat.uliftFunctor.{v, u + 1} := fun S ↦
-    have := wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
+    have := AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
     have : S.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-      wEqualsLocallyBijective_smallEtaleTopology.{u, 0} S
+      AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} S
     preservesSheafification_uliftFunctor.{u + 1, u, u + 1, v}
   have : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
+    AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
   exact isIso_etaleAbelianBaseChange_app_of_iso_sheafCompose.{u, v, 0} f g g' f'
     AddCommGrpCat.uliftFunctor.{v, u + 1} h
     ((presheafToSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj S.shrinkPresheaf)

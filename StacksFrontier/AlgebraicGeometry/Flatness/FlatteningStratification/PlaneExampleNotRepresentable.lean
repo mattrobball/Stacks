@@ -98,18 +98,20 @@ parenthesis "even by an algebraic space" stated directly on `F_flat`.
 * [Stacks Project, Tag 05P6](https://stacks.math.columbia.edu/tag/05P6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The functor presenting an object of the big fppf category over `S` as a scheme over `S`
 takes a scheme of the site with a chosen morphism to `S` back to that same morphism. -/
-private theorem overPost_siteObject (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {T : Scheme.{u}} (hT : B.Contains T) (b : T ⟶ S) :
+private theorem overPost_siteObject (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (b : T ⟶ S) :
     (Over.post B.inclusion).obj (siteObject B S hS hT b) = Over.mk b := rfl
 
 namespace PlaneFlatteningExample
@@ -162,16 +164,16 @@ public theorem nonempty_flatValue_formalPlane_quotient (E : PlaneFlatteningExamp
 
 /-- The formal plane as a scheme over the affine plane. -/
 public abbrev formalPlaneOver (E : PlaneFlatteningExample.{u}) :
-    Spec (.of E.formalPlane) ⟶ E.X :=
-  Spec.map (CommRingCat.ofHom (algebraMap E.R E.formalPlane))
+    AlgebraicGeometry.Spec (.of E.formalPlane) ⟶ E.X :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R E.formalPlane))
 
 /-- The structure morphism of a quotient of the formal plane over the affine plane is the
 spectrum of its own structure map. -/
 public theorem quotientSpec_comp_formalPlaneOver (E : PlaneFlatteningExample.{u})
     (J : Ideal E.formalPlane) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ E.formalPlaneOver =
-      Spec.map (CommRingCat.ofHom (algebraMap E.R (E.formalPlane ⧸ J))) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ E.formalPlaneOver =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R (E.formalPlane ⧸ J))) := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
 
 /-- **No algebraic space over `Spec k[x, y]` has the values of `F_flat`.**  Only a bijection of
 values at each object of the site is asked for, with no naturality, so this refutes more than
@@ -182,7 +184,7 @@ If `X` had those values it would be a singleton on every `Spec (k[[x, y]] ⧸ J)
 local ring `k[[x, y]]`. -/
 public theorem not_isAlgebraicSpace_of_objEquiv_flatFunctor
     (E : PlaneFlatteningExample.{u}) {B : BigFppfSite.{u}} (hS : B.Contains E.X)
-    (hformal : B.Contains (Spec (.of E.formalPlane)))
+    (hformal : B.Contains (AlgebraicGeometry.Spec (.of E.formalPlane)))
     (X : (BigFppfOver B E.X hS)ᵒᵖ ⥤ Type u)
     (hXval : ∀ T : BigFppfOver B E.X hS,
       X.obj (op T) ≃ E.flatnessSituation.flatFunctor.obj
@@ -192,9 +194,9 @@ public theorem not_isAlgebraicSpace_of_objEquiv_flatFunctor
   have hsub : ∀ T, Subsingleton (X.obj T) := fun T => Equiv.subsingleton (hXval T.unop)
   have hstage : ∀ (n : ℕ) (J : Ideal E.formalPlane),
       IsLocalRing.maximalIdeal E.formalPlane ^ n ≤ J →
-      ∀ hJ : B.Contains (Spec (.of (E.formalPlane ⧸ J))),
+      ∀ hJ : B.Contains (AlgebraicGeometry.Spec (.of (E.formalPlane ⧸ J))),
         Nonempty (X.obj (op (siteObject B E.X hS hJ
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ E.formalPlaneOver)))) := by
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ E.formalPlaneOver)))) := by
     intro n J hle hJ
     refine Nonempty.map (hXval _).symm ?_
     rw [overPost_siteObject, E.quotientSpec_comp_formalPlaneOver J]
@@ -212,7 +214,7 @@ isomorphic to the restriction of `F_flat` to the big fppf site, provided that si
 formal plane. -/
 public theorem not_exists_isAlgebraicSpace_iso_flatFunctor (E : PlaneFlatteningExample.{u})
     {B : BigFppfSite.{u}} (hS : B.Contains E.X)
-    (hformal : B.Contains (Spec (.of E.formalPlane))) :
+    (hformal : B.Contains (AlgebraicGeometry.Spec (.of E.formalPlane))) :
     ¬ ∃ X : (BigFppfOver B E.X hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B E.X hS X ∧
         Nonempty (X ≅ (Over.post B.inclusion).op ⋙
           E.flatnessSituation.flatFunctor ⋙ uliftFunctor) := by
@@ -233,9 +235,9 @@ public theorem not_hasUniversalFlattening (E : PlaneFlatteningExample.{u}) :
   intro h
   obtain ⟨W, ⟨hW⟩⟩ := h.has_representation
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing
-    ({E.X, Spec (.of E.formalPlane), W.left} : Set Scheme.{u})
+    ({E.X, AlgebraicGeometry.Spec (.of E.formalPlane), W.left} : Set AlgebraicGeometry.Scheme.{u})
   have hS : B.Contains E.X := hB _ (by simp)
-  have hformal : B.Contains (Spec (.of E.formalPlane)) := hB _ (by simp)
+  have hformal : B.Contains (AlgebraicGeometry.Spec (.of E.formalPlane)) := hB _ (by simp)
   have hWc : B.Contains W.left := hB _ (by simp)
   refine E.not_isAlgebraicSpace_of_objEquiv_flatFunctor hS hformal
     (yoneda.obj (siteObject B E.X hS hWc W.hom)) (fun T => ?_)
@@ -254,7 +256,7 @@ not representable by a scheme over `S`: the universal flattening of `𝓕` does 
 public theorem flatFunctor_unique_isEmpty_not_representable (E : PlaneFlatteningExample.{u}) :
     (∀ n : ℕ, Nonempty (Unique (E.flatValue (E.R ⧸ Ideal.span ({E.x, E.y} : Set E.R) ^ n)))) ∧
     IsEmpty (E.flatValue E.formalPlane) ∧
-    (∀ (B : BigFppfSite.{u}) (hS : B.Contains E.X), B.Contains (Spec (.of E.formalPlane)) →
+    (∀ (B : BigFppfSite.{u}) (hS : B.Contains E.X), B.Contains (AlgebraicGeometry.Spec (.of E.formalPlane)) →
       ¬ ∃ X : (BigFppfOver B E.X hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B E.X hS X ∧
         Nonempty (X ≅ (Over.post B.inclusion).op ⋙
           E.flatnessSituation.flatFunctor ⋙ uliftFunctor)) ∧
@@ -268,3 +270,4 @@ end PlaneFlatteningExample
 end AlgebraicGeometry
 
 end
+end Stacks

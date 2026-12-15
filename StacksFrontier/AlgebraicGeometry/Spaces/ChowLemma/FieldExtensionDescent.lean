@@ -49,9 +49,10 @@ Nothing about [Stacks, Tag 089J] is proved here; the surjectivity of its cover r
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -93,3 +94,4 @@ theorem injective_comp_of_flat_surjective_quasiCompact {T' T Z : BigFppfOver B S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

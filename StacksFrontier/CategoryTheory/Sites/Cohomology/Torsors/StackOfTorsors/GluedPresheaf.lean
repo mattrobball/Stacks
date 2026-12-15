@@ -24,9 +24,10 @@ the covering family, so the assembled statement is for torsors whose sections li
 `Type (max u v s t)`, that is, under the bound `max u v s ≤ t`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t w v u
 
@@ -51,7 +52,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- The object `D.x i` of a descent datum relative to the covering family `{f i : V i ⟶ U}`
@@ -111,7 +112,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- A morphism `α` of torsors over the same base commuting with two comparison maps `cA`, `cB`
@@ -235,7 +236,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- The cartesian morphism of the restriction of `D.x i` to the triple overlap lies over the
@@ -249,45 +250,45 @@ theorem homBase_wi (i j k : I) : Hom.base (D.wi i j k).hom =
 /-- The composite of `D.αij` with the cartesian morphism of the restriction of `D.x j` to the
 triple overlap is the restriction of the glueing isomorphism over the `(i, j)` overlap. -/
 theorem compTo_alphaIJ (i j k : I) : D.αij i j k ≫ (D.wj i j k).hom =
-    Functor.Restriction.compTo projection (s₁₂ i j k) (pr₁ i j) (hq₁ i j k) (D.xrij i j)
+    CategoryTheory.Functor.Restriction.compTo projection (s₁₂ i j k) (pr₁ i j) (hq₁ i j k) (D.xrij i j)
       (D.wi i j k) ≫ (D.φ i j ≫ (D.xrji i j).hom) := by
   rw [← Category.assoc, ← D.αij_restr i j k, Category.assoc,
-    Functor.Restriction.compTo_hom]
+    CategoryTheory.Functor.Restriction.compTo_hom]
 
 /-- The composite of `D.αjk` with the cartesian morphism of the restriction of `D.x k` to the
 triple overlap is the restriction of the glueing isomorphism over the `(j, k)` overlap. -/
 theorem compTo_alphaJK (i j k : I) : D.αjk i j k ≫ (D.wk i j k).hom =
-    Functor.Restriction.compTo projection (s₂₃ i j k) (pr₁ j k)
+    CategoryTheory.Functor.Restriction.compTo projection (s₂₃ i j k) (pr₁ j k)
         ((hq₂ i j k).trans (hVijk i j k).w) (D.xrij j k) (D.wj i j k) ≫
       (D.φ j k ≫ (D.xrji j k).hom) := by
   rw [← Category.assoc, ← D.αjk_restr i j k, Category.assoc,
-    Functor.Restriction.compTo_hom]
+    CategoryTheory.Functor.Restriction.compTo_hom]
 
 /-- The composite of `D.αik` with the cartesian morphism of the restriction of `D.x k` to the
 triple overlap is the restriction of the glueing isomorphism over the `(i, k)` overlap. -/
 theorem compTo_alphaIK (i j k : I) : D.αik i j k ≫ (D.wk i j k).hom =
-    Functor.Restriction.compTo projection (D.s₁₃ i j k) (pr₁ i k) (D.hs₁₃₁ i j k).symm
+    CategoryTheory.Functor.Restriction.compTo projection (D.s₁₃ i j k) (pr₁ i k) (D.hs₁₃₁ i j k).symm
       (D.xrij i k) (D.wi i j k) ≫ (D.φ i k ≫ (D.xrji i k).hom) := by
   rw [← Category.assoc, ← D.αik_restr i j k, Category.assoc,
-    Functor.Restriction.compTo_hom]
+    CategoryTheory.Functor.Restriction.compTo_hom]
 
 /-- The comparison map between two restrictions of a torsor sends an element lying over `m` to an
 element lying over `m ≫ g` with the same image in the torsor. -/
 private theorem compTo_map_spec {W V U : C} (g : W ⟶ V) (ff : V ⟶ U) {h : W ⟶ U}
     (hh : h = g ≫ ff) {T : Torsors.{t} 𝒢} {hT : projection.obj T = U}
-    (Tr : Functor.Restriction projection ff T hT) (TrW : Functor.Restriction projection h T hT)
+    (Tr : CategoryTheory.Functor.Restriction projection ff T hT) (TrW : CategoryTheory.Functor.Restriction projection h T hT)
     (hTr : Tr.pt.base = V) (hTrW : TrW.pt.base = W) {Z : C} (m : Z ⟶ W)
     (pw : TrW.pt.Total (op Z)) (hpw : pw.1 = m ≫ eqToHom hTrW.symm) :
-    ((Functor.Restriction.compTo projection g ff hh Tr TrW).map (op Z) pw).1 =
+    ((CategoryTheory.Functor.Restriction.compTo projection g ff hh Tr TrW).map (op Z) pw).1 =
         (m ≫ g) ≫ eqToHom hTr.symm ∧
-      Tr.hom.map (op Z) ((Functor.Restriction.compTo projection g ff hh Tr TrW).map (op Z) pw) =
+      Tr.hom.map (op Z) ((CategoryTheory.Functor.Restriction.compTo projection g ff hh Tr TrW).map (op Z) pw) =
         TrW.hom.map (op Z) pw := by
   refine ⟨?_, ?_⟩
   · rw [Hom.fst_map, hpw, base_compTo g ff hh Tr TrW hTr hTrW]
     simp
-  · rw [show Tr.hom.map (op Z) ((Functor.Restriction.compTo projection g ff hh Tr TrW).map (op Z)
-        pw) = (Functor.Restriction.compTo projection g ff hh Tr TrW ≫ Tr.hom).map (op Z) pw
-      from rfl, Functor.Restriction.compTo_hom]
+  · rw [show Tr.hom.map (op Z) ((CategoryTheory.Functor.Restriction.compTo projection g ff hh Tr TrW).map (op Z)
+        pw) = (CategoryTheory.Functor.Restriction.compTo projection g ff hh Tr TrW ≫ Tr.hom).map (op Z) pw
+      from rfl, CategoryTheory.Functor.Restriction.compTo_hom]
 
 /-- **The transition of sections across a glueing isomorphism of a descent datum.** For
 `e : Z ⟶ V i ×_U V j`, the element `p` of the total space of `D.x i` over `Z` and the element
@@ -448,7 +449,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- **A section of the sheaf glued from a descent datum.** Over the object `(W, β)` of the
@@ -580,7 +581,7 @@ variable {U : C} {I : Type s} {V : I → C} {f : ∀ i, V i ⟶ U}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
   {hq₂ : ∀ i j k, q₂ i j k = s₁₂ i j k ≫ pr₂ i j}
   {hq₃ : ∀ i j k, q₃ i j k = s₂₃ i j k ≫ pr₂ j k}
-  (D : Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
+  (D : CategoryTheory.Functor.DescentDatum (projection : Torsors.{t} 𝒢 ⥤ C) V f Vij pr₁ pr₂ hVij
     Vijk s₁₂ s₂₃ hVijk q₁ q₂ q₃ hq₁ hq₂ hq₃)
 
 /-- The comparison from the triple overlap into the `(i, k)` overlap is determined by its two
@@ -716,3 +717,4 @@ end Descent
 end SheafOfGroups.Torsors
 
 end
+end Stacks

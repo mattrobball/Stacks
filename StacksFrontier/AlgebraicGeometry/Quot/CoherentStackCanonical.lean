@@ -46,17 +46,19 @@ Each result is the corresponding statement for an arbitrary
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -78,7 +80,7 @@ isomorphism `(X_h)^*F' ⟶ F`).  The base-change stability the lifting half need
 @[stacks 08W5 "Coh_{X/Y} with the category structure of Stacks 08KB; no hypotheses"]
 theorem projection_isFiberedInGroupoids :
     letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
-    Functor.IsFiberedInGroupoids
+    CategoryTheory.Functor.IsFiberedInGroupoids
       (D.categoryData.projection ⋙ CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y) :=
   coherentProjection_isFiberedInGroupoids' (modulePushforwardCoherence B S hS) D.categoryData
 
@@ -93,7 +95,7 @@ variable {Y' : AlgebraicSpaces B S hS}
 whose top row is the base-change functor, whose two vertical arrows are the projections which
 forget the module, and whose bottom row is the morphism induced by `g : Y' ⟶ Y`. -/
 def canonicalBaseChangeSquare (g : Y' ⟶ D.Y) :
-    @Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
+    @CategoryTheory.Bicategory.TwoCommSq (BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS)) _
       (coherentBasedCategory D.categoryData) (baseBasedCategory (D.baseChange g).Y)
       (baseBasedCategory D.Y) (coherentToBase D.categoryData) (baseBasedMap g) :=
   D.baseChangeSquare' (modulePushforwardCoherence B S hS)
@@ -105,7 +107,7 @@ the base-change functor and the projection forgetting the module, is a 2-fibre p
 projection `Coh_{X/Y} ⟶ 𝒮_Y` with the morphism `𝒮_{Y'} ⟶ 𝒮_Y`. -/
 @[stacks 08LP "the base-change square is 2-cartesian"]
 def canonicalBaseChangeSquare_isTwoFibreProduct (g : Y' ⟶ D.Y) :
-    Bicategory.IsTwoFibreProduct (D.canonicalBaseChangeSquare g) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (D.canonicalBaseChangeSquare g) :=
   D.baseChangeSquare_isTwoFibreProduct' (modulePushforwardCoherence B S hS)
     (modulePullbackStabilityOfFinitePresentation B S hS) g D.categoryData
     (D.baseChange g).categoryData
@@ -115,3 +117,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

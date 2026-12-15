@@ -141,9 +141,10 @@ terminate within the default heartbeat budget.
 * [Stacks Project, Tag 01E5](https://stacks.math.columbia.edu/tag/01E5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
@@ -237,7 +238,7 @@ theorem sheafHomExactSupportRestrictComparison_unique
             (S.modulePushforwardSheafHomExactSupportAdjunction.unit.app G) ≫
           β.app ((modulePushforward S.i).obj G)) :
     S.sheafHomExactSupportRestrictComparison U = β :=
-  mateEquiv_eq_of_unit S.modulePushforwardSheafHomExactSupportAdjunction
+  CategoryTheory.mateEquiv_eq_of_unit S.modulePushforwardSheafHomExactSupportAdjunction
     (S.restrictPushforwardSheafHomExactSupportAdjunction U)
     (S.pushforwardRestrictSquare U) β h
 
@@ -272,7 +273,7 @@ def derivedPushforwardRestrictSquare :
       (modulePushforward (restrictedMorphism S.i U)).mapDerivedCategory
       (moduleRestriction S.X U).mapDerivedCategory :=
   TwoSquare.mk _ _ _ _
-    (Functor.mapDerivedCategorySquareIso (modulePushforwardRestrictIso S.i U)).hom
+    (CategoryTheory.Functor.mapDerivedCategorySquareIso (modulePushforwardRestrictIso S.i U)).hom
 
 /-- **The comparison of derived sheaf Hom with exact support with restriction to an open
 subspace**:
@@ -331,7 +332,7 @@ theorem derivedSheafHomExactSupportRestrictComparison_unique
             (S.derivedModulePushforwardSheafHomExactSupportAdjunction.unit.app L) ≫
           β.app ((modulePushforward S.i).mapDerivedCategory.obj L)) :
     S.derivedSheafHomExactSupportRestrictComparison U = β :=
-  mateEquiv_eq_of_unit S.derivedModulePushforwardSheafHomExactSupportAdjunction
+  CategoryTheory.mateEquiv_eq_of_unit S.derivedModulePushforwardSheafHomExactSupportAdjunction
     (S.restrictDerivedPushforwardSheafHomExactSupportAdjunction U)
     (S.derivedPushforwardRestrictSquare U) β h
 
@@ -355,3 +356,4 @@ theorem derivedSheafHomExactSupportRestrictComparison_counit
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 
 end
+end Stacks

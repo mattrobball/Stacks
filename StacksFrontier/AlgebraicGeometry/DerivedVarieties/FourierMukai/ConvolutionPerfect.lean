@@ -37,32 +37,34 @@ here and no `@[stacks 0G0F]` attribute is attached.
 * [Stacks Project, Tag 09J5](https://stacks.math.columbia.edu/tag/09J5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 section Perfect
 
-variable {S X Y Z : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
+variable {S X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S)
 
 /-- **`pr_{13}` is a base change of the middle morphism `g`**, so it inherits every property of
 morphisms stable under base change. -/
-theorem fourierMukaiPr13_of_isPullback (P : MorphismProperty Scheme.{u})
+theorem fourierMukaiPr13_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] (hg : P g) : P (fourierMukaiPr13 f g h) := by
   have hfst : P (pullback.fst f g) := P.of_isPullback (IsPullback.of_hasPullback f g).flip hg
   exact P.of_isPullback (isPullback_fourierMukaiPr12_fourierMukaiPr13 f g h) hfst
 
 /-- The derived tensor product of two perfect complexes on a scheme is perfect, [Stacks, Tag 09J5],
 in the spelling `AlgebraicGeometry.dtenR` that the convolution kernel is built with. -/
-theorem isPerfect_dtenR {W : Scheme.{u}} (A B : DerivedCategory W.Modules)
+theorem isPerfect_dtenR {W : AlgebraicGeometry.Scheme.{u}} (A B : DerivedCategory W.Modules)
     (hA : IsPerfect (X := W.toRingedSpace) A) (hB : IsPerfect (X := W.toRingedSpace) B) :
     IsPerfect (X := W.toRingedSpace) ((dtenR W B).obj A) :=
   RingedSpace.isPerfect_canonicalDerivedTensorProduct _ A B hA hB
@@ -71,8 +73,8 @@ theorem isPerfect_dtenR {W : Scheme.{u}} (A B : DerivedCategory W.Modules)
 that the convolution kernel is built with: for `p : V ⟶ W` flat, of finite presentation (hence
 perfect) and proper, with `W` Noetherian, the derived direct image of a perfect complex is
 perfect. -/
-theorem isPerfect_dpush_of_perfect_of_isProper {V W : Scheme.{u}} (p : V ⟶ W) [IsNoetherian W]
-    [Flat p] [LocallyOfFinitePresentation p] [IsProper p] (E : DerivedCategory V.Modules)
+theorem isPerfect_dpush_of_perfect_of_isProper {V W : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ W) [AlgebraicGeometry.IsNoetherian W]
+    [AlgebraicGeometry.Flat p] [AlgebraicGeometry.LocallyOfFinitePresentation p] [AlgebraicGeometry.IsProper p] (E : DerivedCategory V.Modules)
     (hE : IsPerfect (X := V.toRingedSpace) E) :
     IsPerfect (X := W.toRingedSpace) ((dpush p).obj E) :=
   Stacks.AlgebraicGeometry.PerfectProperDirectImage.isPerfect_derivedPushforward_of_isPerfect p E hE
@@ -85,19 +87,19 @@ perfect `K` on `X ×_S Y` and `M` on `Y ×_S Z` the convolution
 The two pullbacks are perfect by [Stacks, Tag 09UA], their derived tensor product by
 [Stacks, Tag 09J5], and `pr_{13}`, a base change of `g`, is flat of finite presentation (hence
 perfect) and proper, so [Stacks, Tag 0B6G] applies. -/
-theorem isPerfect_fourierMukaiConvolution_of_isNoetherian [IsNoetherian (pullback f h)]
-    [Flat g] [IsProper g] [LocallyOfFinitePresentation g]
-    {K : DerivedCategory (pullback f g).Modules}
-    (hK : IsPerfect (X := (pullback f g).toRingedSpace) K)
-    {M : DerivedCategory (pullback g h).Modules}
-    (hM : IsPerfect (X := (pullback g h).toRingedSpace) M) :
-    IsPerfect (X := (pullback f h).toRingedSpace) (fourierMukaiConvolution f g h K M) := by
-  have i1 : Flat (fourierMukaiPr13 f g h) :=
-    fourierMukaiPr13_of_isPullback f g h @Flat inferInstance
-  have i2 : IsProper (fourierMukaiPr13 f g h) :=
-    fourierMukaiPr13_of_isPullback f g h @IsProper inferInstance
-  have i3 : LocallyOfFinitePresentation (fourierMukaiPr13 f g h) :=
-    fourierMukaiPr13_of_isPullback f g h @LocallyOfFinitePresentation inferInstance
+theorem isPerfect_fourierMukaiConvolution_of_isNoetherian [AlgebraicGeometry.IsNoetherian (Limits.pullback f h)]
+    [AlgebraicGeometry.Flat g] [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
+    {K : DerivedCategory (Limits.pullback f g).Modules}
+    (hK : IsPerfect (X := (Limits.pullback f g).toRingedSpace) K)
+    {M : DerivedCategory (Limits.pullback g h).Modules}
+    (hM : IsPerfect (X := (Limits.pullback g h).toRingedSpace) M) :
+    IsPerfect (X := (Limits.pullback f h).toRingedSpace) (fourierMukaiConvolution f g h K M) := by
+  have i1 : AlgebraicGeometry.Flat (fourierMukaiPr13 f g h) :=
+    fourierMukaiPr13_of_isPullback f g h @AlgebraicGeometry.Flat inferInstance
+  have i2 : AlgebraicGeometry.IsProper (fourierMukaiPr13 f g h) :=
+    fourierMukaiPr13_of_isPullback f g h @AlgebraicGeometry.IsProper inferInstance
+  have i3 : AlgebraicGeometry.LocallyOfFinitePresentation (fourierMukaiPr13 f g h) :=
+    fourierMukaiPr13_of_isPullback f g h @AlgebraicGeometry.LocallyOfFinitePresentation inferInstance
   exact isPerfect_dpush_of_perfect_of_isProper (fourierMukaiPr13 f g h) _
     (isPerfect_dtenR _ _ (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ K hK)
       (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ M hM))
@@ -107,3 +109,4 @@ end Perfect
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,9 +75,10 @@ module universe is pinned to the universe of the schemes throughout, as the comp
 * [Stacks Project, Tag 07AQ](https://stacks.math.columbia.edu/tag/07AQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -90,7 +91,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 fibred in groupoids which is locally quasi-coherent (**Stacks 06WJ**) and has the flat base
 change property (**Stacks 0762**) for the étale topology. -/
 noncomputable abbrev IsLocallyQuasicoherentWithFlatBaseChange {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj) :
     Prop :=
@@ -101,7 +102,7 @@ noncomputable abbrev IsLocallyQuasicoherentWithFlatBaseChange {𝒳 : Type v} [C
 whose underlying presheaf is locally quasi-coherent and has the flat base change property. This
 is the category **Stacks 07AQ** is about. -/
 noncomputable abbrev locallyQuasicoherentFlatBaseChangeModules {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) :=
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) :=
   ObjectProperty.FullSubcategory
     (fun F : SheafOfModules.{u}
         (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)) =>
@@ -116,7 +117,7 @@ The comparison map of **Stacks 06WC** identifies that inverse image with the res
 arrow's source, which is a sheaf by
 `AlgebraicGeometry.Stack.restrictModuleToSmallEtale_isSheaf`. -/
 theorem isSheaf_modulePullback_restrictModuleToSmallEtale {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.presheaf)
@@ -163,7 +164,7 @@ theorem isLocallyQuasicoherentWithFlatBaseChange_of_isSmooth_jointlySurjective
     (hfbc : HasFlatBaseChangeProperty B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       (etaleTopology B) (etaleTopology_le_topology B) F)
     (hlqc : ∀ j, IsLocallyQuasicoherentWithFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f j).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (f j).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (f j)).obj F)) :
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
@@ -175,3 +176,4 @@ end AlgebraicGeometry.Stack
 
 end
 
+end Stacks

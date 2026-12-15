@@ -106,12 +106,14 @@ discharged in `colim_of_system_KFlat_isKFlat`, the tagged form of Stacks Tag 06Y
 * [The Stacks Project, Tag 07A3](https://stacks.math.columbia.edu/tag/07A3)
 -/
 
-open CategoryTheory CategoryTheory.Limits Pretriangulated
-open ComplexShape HomologicalComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Pretriangulated
+open ComplexShape _root_.HomologicalComplex
 
 noncomputable section
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Preadditive A] [Preadditive B] [HasZeroObject B] [HasBinaryBiproducts B] [Abelian D]
@@ -655,3 +657,4 @@ end BoundedAbove
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

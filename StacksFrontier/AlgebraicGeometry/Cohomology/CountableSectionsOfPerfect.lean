@@ -136,14 +136,14 @@ theorem countable_sections_homology_of_isPerfect_standard [Countable Γ(X, V)] :
   let := HasDerivedCategory.standard V.toScheme.Modules
   let := HasDerivedCategory.standard (ModuleCat.{u} Γ(X, V))
   intro E hE i
-  obtain ⟨ω, hω, ⟨eω⟩⟩ := ComplexAndDivisorSituation.exists_isPerfect_presentation hE ⟨V, hV⟩
+  obtain ⟨ω, hω, ⟨eω⟩⟩ := AlgebraicGeometry.ComplexAndDivisorSituation.exists_isPerfect_presentation hE ⟨V, hV⟩
   let φ : (Scheme.Modules.restrictFunctor V.ι).obj
         ((DerivedCategory.homologyFunctor X.Modules i).obj E) ≅
       (tilde.functor Γ(X, V) ⋙ Scheme.Modules.restrictFunctor hV.isoSpec.hom).obj
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, V)) i).obj ω) :=
-    derivedHomologyMapIso (Scheme.Modules.restrictFunctor V.ι) E i ≪≫
+    AlgebraicGeometry.derivedHomologyMapIso (Scheme.Modules.restrictFunctor V.ι) E i ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso eω ≪≫
-        (derivedHomologyMapIso _ ω i).symm
+        (AlgebraicGeometry.derivedHomologyMapIso _ ω i).symm
   have := countable_sections_tildeRestrict_of_countable hV _
     (countable_homology_of_isPerfect_ring ω hω i)
   have h₁ : Countable Γ((Scheme.Modules.restrictFunctor V.ι).obj

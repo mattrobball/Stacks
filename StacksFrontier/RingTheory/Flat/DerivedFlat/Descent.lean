@@ -37,9 +37,10 @@ descend along a faithfully flat ring map (Stacks 03C4).
 * [Stacks Project, Tag 01JT](https://stacks.math.columbia.edu/tag/01JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -205,3 +206,4 @@ lemma exists_comap_includeLeft_eq {A R' B : Type u} [CommRing A] [CommRing R'] [
 end StacksDraft.DerivedFlat
 
 end
+end Stacks

@@ -69,15 +69,17 @@ Noetherianness is used, and the multiplicity-one computation is
 * [Stacks Project, Tag 02SF](https://stacks.math.columbia.edu/tag/02SF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Order TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The order of vanishing where the section trivializes -/
 
@@ -90,8 +92,8 @@ generic point. Then its order of vanishing along every prime divisor whose gener
 This is the step the proof of [Stacks, Tag 0C5G] performs in the words "viewing `s` as a regular
 meromorphic section of `ℒ`"; `AlgebraicGeometry.orderOfVanishingMeromorphic_ofGenericStalk_germ`
 computes the same order for a *global* section and so does not apply. -/
-theorem orderOfVanishingMeromorphic_eq_zero_of_isStalkBasis [IsIntegral X]
-    [IsLocallyNoetherian X] (L : X.Modules)
+theorem orderOfVanishingMeromorphic_eq_zero_of_isStalkBasis [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [L.IsQuasicoherent] {U : X.Opens} (t : Γ(L, U))
     (ht : ∀ (y : X) (hy : y ∈ U), Stacks.Divisors.IsStalkBasis L y (L.presheaf.germ U y hy t))
@@ -105,11 +107,11 @@ theorem orderOfVanishingMeromorphic_eq_zero_of_isStalkBasis [IsIntegral X]
   rw [orderOfVanishingMeromorphic_eq_ord_of_isCoordinateAt L _ hs Z _ rfl 1
     ⟨L.presheaf.germ U Z.genericPoint hZ t, ht _ hZ, by
       rw [Stacks.Divisors.toGenericStalk_germ hZ hηU, one_smul]⟩]
-  rw [Scheme.ord_one, Pi.zero_apply]
+  rw [AlgebraicGeometry.Scheme.ord_one, Pi.zero_apply]
 
 /-- The section of an invertible module determined on an open `U` by a germ which is a basis of
 the stalk at the generic point is a regular meromorphic section. -/
-theorem isRegularMeromorphicSection_of_isStalkBasis_genericPoint [IsIntegral X]
+theorem isRegularMeromorphicSection_of_isStalkBasis_genericPoint [AlgebraicGeometry.IsIntegral X]
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     {U : X.Opens} (t : Γ(L, U)) (hηU : genericPoint X ∈ U)
@@ -155,13 +157,13 @@ theorem eq_zsmul_toWeilDivisor_of_forall_eq_zero {Z : PrimeDivisor X} (D : WeilD
 
 /-! ### The only prime divisor supported on an integral divisor is that divisor -/
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- The prime divisor carried by an integral effective Cartier divisor has the underlying closed
 subset of that divisor. -/
 theorem PrimeDivisor.support_ofEffectiveCartier (E : X.IdealSheafData)
-    [IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) :
+    [AlgebraicGeometry.IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) :
     ((PrimeDivisor.ofEffectiveCartier E hE).support : Set X) = (E.support : Set X) :=
   rfl
 
@@ -169,7 +171,7 @@ theorem PrimeDivisor.support_ofEffectiveCartier (E : X.IdealSheafData)
 divisor whose generic point lies on `E` has the same underlying closed subset as `E`, and a prime
 divisor is determined by that subset. -/
 theorem eq_ofEffectiveCartier_of_genericPoint_mem {E : X.IdealSheafData}
-    [IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E)
+    [AlgebraicGeometry.IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E)
     (Z : PrimeDivisor X) (hZ : Z.genericPoint ∈ ((E.support : Closeds X) : Set X)) :
     Z = PrimeDivisor.ofEffectiveCartier E hE :=
   PrimeDivisor.eq_of_support_eq
@@ -178,7 +180,7 @@ theorem eq_ofEffectiveCartier_of_genericPoint_mem {E : X.IdealSheafData}
 
 /-! ### The first Chern class of an integral effective Cartier divisor -/
 
-omit [IsIntegral X] in
+omit [AlgebraicGeometry.IsIntegral X] in
 /-- **A generator of the ideal sheaf of an integral effective Cartier divisor is a uniformizer at
 the generic point of the divisor, so has `Ring.ord` equal to one.** The local ring there is a
 discrete valuation ring ([Stacks, Tag 0AG9]) and the ideal sheaf induces its maximal ideal
@@ -188,7 +190,7 @@ The point is taken as a variable equal to the generic point of the divisor rathe
 generic point itself: the discrete valuation ring structure is only available at the latter
 spelling, and substituting a variable is what makes it applicable at the former. -/
 theorem irreducible_and_ringOrd_eq_one_of_stalk_eq_span {E : X.IdealSheafData}
-    [IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) (ξ : X)
+    [AlgebraicGeometry.IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E) (ξ : X)
     (hξ : ξ = E.subschemeι (_root_.genericPoint E.subscheme))
     (hmax : IdealSheafData.stalk E ξ = IsLocalRing.maximalIdeal (X.presheaf.stalk ξ))
     (c : X.presheaf.stalk ξ) (hc : IdealSheafData.stalk E ξ = Ideal.span {c}) :
@@ -205,7 +207,7 @@ theorem irreducible_and_ringOrd_eq_one_of_stalk_eq_span {E : X.IdealSheafData}
 effective Cartier divisor: it is `1` at the divisor itself and `0` at every other prime
 divisor. -/
 theorem ord_eq_toWeilDivisor_val_of_stalk_eq_span {E : X.IdealSheafData}
-    [IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E)
+    [AlgebraicGeometry.IsIntegral E.subscheme] (hE : Stacks.Divisors.IsEffectiveCartierDivisor E)
     (Z : PrimeDivisor X) (c : X.presheaf.stalk Z.genericPoint)
     (hc : IdealSheafData.stalk E Z.genericPoint = Ideal.span {c}) :
     (PrimeDivisor.ofEffectiveCartier E hE).toWeilDivisor.val Z =
@@ -223,14 +225,14 @@ theorem ord_eq_toWeilDivisor_val_of_stalk_eq_span {E : X.IdealSheafData}
   · -- `Z` is a different prime divisor, and `c` is a unit there.
     have hgen : (PrimeDivisor.ofEffectiveCartier E hE).genericPoint ∈
         ((E.support : Closeds X) : Set X) := by
-      rw [← Scheme.IdealSheafData.range_subschemeι E]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι E]
       exact ⟨_root_.genericPoint E.subscheme, rfl⟩
     have hZne : Z ≠ PrimeDivisor.ofEffectiveCartier E hE := fun h => hmem (by rw [h]; exact hgen)
-    have htop : Ideal.span {c} = (⊤ : Ideal (X.presheaf.stalk Z.genericPoint)) := by
+    have htop : Ideal.span {c} = (⊤ : _root_.Ideal (X.presheaf.stalk Z.genericPoint)) := by
       rw [← hc]
       exact (IdealSheafData.stalk_eq_top_iff_notMem_support E Z.genericPoint).2 hmem
     have hunit : IsUnit c := Ideal.span_singleton_eq_top.mp htop
-    rw [PrimeDivisor.toWeilDivisor_val_of_ne hZne, Scheme.ord_algebraMap_eq_zero_of_isUnit hunit]
+    rw [PrimeDivisor.toWeilDivisor_val_of_ne hZne, AlgebraicGeometry.Scheme.ord_algebraMap_eq_zero_of_isUnit hunit]
 
 /-- **The Weil divisor class of `𝒪_X(E)` is the class of `E`,** for an effective Cartier divisor
 whose closed subscheme is integral: the coefficient of the Weil divisor of `E` is `1` at `E`
@@ -238,7 +240,7 @@ itself, because the ideal sheaf of `E` induces the maximal ideal in the local ri
 point of `E` ([Stacks, Tag 0B3T]) and that ring is a discrete valuation ring
 ([Stacks, Tag 0AG9]), and `0` elsewhere. -/
 theorem weilDivisorClassOfInvertibleSheaf_eq_toWeilDivisor (E : X.IdealSheafData)
-    [IsIntegral E.subscheme] [hE : Stacks.Divisors.IsEffectiveCartierDivisor E] :
+    [AlgebraicGeometry.IsIntegral E.subscheme] [hE : Stacks.Divisors.IsEffectiveCartierDivisor E] :
     weilDivisorClassOfInvertibleSheaf X (Stacks.Divisors.modulesInvertibleSheaf E) =
       ((PrimeDivisor.ofEffectiveCartier E hE).toWeilDivisor : weilDivisorClassGroup X) :=
   weilDivisorClassOfInvertibleSheaf_eq_of_forall_ord E _
@@ -247,3 +249,4 @@ theorem weilDivisorClassOfInvertibleSheaf_eq_toWeilDivisor (E : X.IdealSheafData
 end AlgebraicGeometry
 
 end
+end Stacks

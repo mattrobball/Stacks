@@ -70,15 +70,17 @@ so is `x^*`.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The functor `ℱ ↦ x^*ℱ`, the inverse image of sheaves of modules of Stacks 06WE along the
@@ -118,3 +120,4 @@ def quotientPrestackQuasicoherentPullback (G : GroupoidInAlgebraicSpaces C S hS 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

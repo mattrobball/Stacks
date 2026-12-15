@@ -47,13 +47,15 @@ by `size A`.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The size of a quasi-compact scheme étale over an algebraic space is bounded by the size of
 any surjective étale atlas.** Let `a : yoneda.obj A ⟶ X` be surjective and étale, and let
@@ -61,23 +63,23 @@ any surjective étale atlas.** Let `a : yoneda.obj A ⟶ X` be surjective and é
 
 The represented fibre product `V ×_X A` maps to `V` by a surjective étale morphism, a base
 change of `a`, and to `A` by an étale morphism, a base change of `g`. -/
-theorem size_le_of_isEtale_of_atlas (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem size_le_of_isEtale_of_atlas (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {A V : BigFppfOver B S hS} {a : yoneda.obj A ⟶ X}
-    (haSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (haSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haEtale : IsEtale B S hS a)
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj V)]
     {g : yoneda.obj V ⟶ X} (hg : IsEtale B S hS g) :
-    ((BigFppfOver.toScheme B S hS).obj V).size ≤
-      ((BigFppfOver.toScheme B S hS).obj A).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) := by
   let q := BigFppfOver.toScheme B S hS
   have haE := (isEtale_iff_presheaf_of_yoneda B S hS a).1 haEtale
   have hgE := (isEtale_iff_presheaf_of_yoneda B S hS g).1 hg
-  have hs : Surjective (q.map (haSurj.rep.snd g)) := haSurj.property_snd g
-  have he : Etale (q.map (haSurj.rep.snd g)) :=
+  have hs : AlgebraicGeometry.Surjective (q.map (haSurj.rep.snd g)) := haSurj.property_snd g
+  have he : AlgebraicGeometry.Etale (q.map (haSurj.rep.snd g)) :=
     haE.property g (haSurj.rep.fst g) (haSurj.rep.snd g) (haSurj.rep.isPullback g)
-  have hp : Etale (q.map (haSurj.rep.fst' g)) :=
+  have hp : AlgebraicGeometry.Etale (q.map (haSurj.rep.fst' g)) :=
     hgE.property a (yoneda.map (haSurj.rep.snd g)) (haSurj.rep.fst' g)
       (haSurj.rep.isPullback' g).flip
   let E : FppfCovering.{0} (q.obj V) :=
@@ -105,13 +107,13 @@ scheme `V p` of the site with a surjective étale morphism `f p : V p ⟶ U p`, 
 `U (p + 1)`, read as a subfunctor of `U p`, and `f p` form an elementary distinguished square
 on `U p`. Moreover each `U p` is quasi-compact and `size (V p) ≤ max ℵ₀ (size A)`. -/
 theorem exists_finiteFiltration_isElementaryDistinguishedSquare
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X)
     (A : BigFppfOver B S hS) (a : yoneda.obj A ⟶ X)
-    (haSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (haSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (haEtale : IsEtale B S hS a) :
     ∃ (n : ℕ) (U : ℕ → Subfunctor X) (V : Fin n → BigFppfOver B S hS)
@@ -125,13 +127,13 @@ theorem exists_finiteFiltration_isElementaryDistinguishedSquare
         (∃ hW : IsAlgebraicSpace B S hS (U p.val).toFunctor,
           IsElementaryDistinguishedSquare B S hS hW
             ((U (p.val + 1)).preimage (U p.val).ι) (f p)) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (f p) ∧
         IsEtale B S hS (f p) ∧
         CompactSpace ((BigFppfOver.toScheme B S hS).obj (V p)) ∧
-        Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (V p)) ∧
-        ((BigFppfOver.toScheme B S hS).obj (V p)).size ≤
-          max ℵ₀ ((BigFppfOver.toScheme B S hS).obj A).size ∧
+        AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj (V p)) ∧
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V p))) ≤
+          max ℵ₀ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) ∧
         IsQuasiCompactSpace B S hS (U p.val).toFunctor := by
   classical
   obtain ⟨n, U, -, hUzero, hUn, hUopen, hUnested, T, V, f, hdata⟩ :=
@@ -146,8 +148,8 @@ theorem exists_finiteFiltration_isElementaryDistinguishedSquare
     (isAlgebraicSpace_yoneda B S hS (V i)) (U (i.val + 1)) (U i.val) (hUopen (i.val + 1) hp)
     hUp (hUnested i.val hp) (T i) hTclosed hTsupport hTred (f i) hf hpb
   rw [range_homOfLe_eq_preimage] at hsq
-  have hsize : ((BigFppfOver.toScheme B S hS).obj (V i)).size ≤
-      ((BigFppfOver.toScheme B S hS).obj A).size :=
+  have hsize : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V i))) ≤
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj A)) :=
     size_le_of_isEtale_of_atlas B S hS haSurj haEtale
       (isEtale_comp B S hS hf (isEtale_of_isOpenImmersion B S hS hUp.2))
   exact ⟨⟨hUp.1, hsq⟩, hsurj, hf, hVcompact, hVsep, le_max_of_le_right hsize,
@@ -156,3 +158,4 @@ theorem exists_finiteFiltration_isElementaryDistinguishedSquare
 end AlgebraicGeometry.Space
 
 end
+end Stacks

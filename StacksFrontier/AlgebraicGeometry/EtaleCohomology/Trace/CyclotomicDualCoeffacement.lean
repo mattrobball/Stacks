@@ -34,9 +34,10 @@ invertible in `k`, and `D(M) = Hom(M, μ_n(k̄))` the cyclotomic dual
 * [Stacks Project, Tag 03VM](https://stacks.math.columbia.edu/tag/03VM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.Frobenius
 
 universe u
 
@@ -60,13 +61,14 @@ theorem exists_epi_map_eq_zero_of_equivalence {A A' C : Type*} [Category A] [Cat
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (Λ : Type) [Ring Λ] [Finite Λ]
 
-omit [Smooth f] [GeometricallyConnected f] in
+omit [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.GeometricallyConnected f] in
 include f in
 /-- **A curve over a field has a compactification**: an open immersion into a proper (indeed
 projective) curve over `k` (Tag 0BXV). -/
@@ -75,9 +77,9 @@ theorem nonempty_compactificationOf_of_isCurve : Nonempty (CompactificationOf (O
     Stacks.CurveProjectiveCompletion.exists_projective_completion_of_dimension_le_one k f
       (IsCurve.topologicalKrullDim_eq_one (f := f)).le
   exact ⟨⟨StructuredArrow.mk (Y := Over.mk q) (Over.homMk (U := Over.mk f) j hjq),
-    ⟨inferInstanceAs (IsOpenImmersion j), isProper_of_isProjectiveMorphism q hproj⟩⟩⟩
+    ⟨inferInstanceAs (AlgebraicGeometry.IsOpenImmersion j), isProper_of_isProjectiveMorphism q hproj⟩⟩⟩
 
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **The cyclotomic dual `M ↦ Hom(M, μ_n(k̄))`, `n = #Λ`, is an anti-equivalence** from finite
 `Λ`-modules with a continuous action of `π₁(X, η̄)` to finite `Λᵐᵒᵖ`-modules with a continuous
 action: it is the character dual of the Tate twist `M(-1)`, and the Tate twist is an
@@ -115,8 +117,8 @@ theorem finite_geometricRepresentationCohomology_of_elementwiseEffaceable (Λ' :
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) Λ' f kbar).functor q).obj P) := by
   let := connectedSpace_of_isCurve B X f
   let := connectedSpace_fieldBaseChange f kbar
-  let := QuasiCompact.compactSpace_of_compactSpace f
-  let := quasiSeparatedSpace_of_quasiSeparated f
+  let := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  let := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have : IsAlgClosure k kbar := ⟨inferInstance, inferInstance⟩
   let : Fintype Λ' := Fintype.ofFinite Λ'
   have hK := contains_fieldBaseChange_of_isCurve B X f kbar
@@ -125,9 +127,9 @@ theorem finite_geometricRepresentationCohomology_of_elementwiseEffaceable (Λ' :
   have := isUniversal_geometricGroupCohomology B X Λ' f kbar hK y
   have : (geometricRepresentationCohomology.{u, 0} B X
       (y.map (fieldBaseChangeObjProj B X f kbar hK).hom) Λ' f kbar).IsUniversal :=
-    DeltaFunctor.isUniversal_of_elementwiseEffaceable _
+    CategoryTheory.DeltaFunctor.isUniversal_of_elementwiseEffaceable _
   have hcomp : IsIso (geometricComparison B X Λ' f kbar hK y) :=
-    inferInstanceAs (IsIso (DeltaFunctor.IsUniversal.isoOfIso
+    inferInstanceAs (IsIso (CategoryTheory.DeltaFunctor.IsUniversal.isoOfIso
       (geometricComparisonZero B X Λ' f kbar hK y)).hom)
   have hn : IsUnit ((Fintype.card Λ' : ℕ) : kbar) := by
     simpa using hΛ'.map (algebraMap k kbar)
@@ -172,10 +174,11 @@ theorem exists_epi_map_cyclotomicDual_eq_zero (hΛ : IsUnit ((Nat.card Λ : ℕ)
   have := finite_geometricRepresentationCohomology_of_elementwiseEffaceable B X f kbar y Λᵐᵒᵖ hΛop
     hEff (m + 1) (D.obj (Opposite.op N))
   obtain ⟨I, ι, hι, hE⟩ :=
-    DeltaFunctor.ElementwiseEffaceable.exists_mono_map_eq_zero_of_finite (F := E)
+    CategoryTheory.DeltaFunctor.ElementwiseEffaceable.exists_mono_map_eq_zero_of_finite (F := E)
       (D.obj (Opposite.op N)) m
-  exact exists_epi_map_eq_zero_of_equivalence D.asEquivalence (E.functor (m + 1)) N ι hι hE
+  exact CategoryTheory.exists_epi_map_eq_zero_of_equivalence D.asEquivalence (E.functor (m + 1)) N ι hι hE
 
 end AlgebraicGeometry
 
 end
+end Stacks

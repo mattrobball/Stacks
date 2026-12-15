@@ -95,14 +95,16 @@ comparison internal to this development of two readings of [Stacks Project, Tag 
   input of.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Comparing two morphisms through an affine factorization -/
 
@@ -111,29 +113,29 @@ affine scheme, as soon as their maps of regular functions agree on the functions
 affine scheme.**  The target of the two morphisms need not be affine, and neither need the
 ultimate target `Y`: all that is used is the affineness of the intermediate `T`, where
 `AlgebraicGeometry.ext_of_isAffine` applies. -/
-theorem comp_eq_comp_of_appTop_comp_eq_of_isAffine {V' V T Y : Scheme.{u}} [IsAffine T]
+theorem comp_eq_comp_of_appTop_comp_eq_of_isAffine {V' V T Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (p : V ⟶ T) (t : T ⟶ Y) {ψ χ : V' ⟶ V}
     (h : p.appTop ≫ ψ.appTop = p.appTop ≫ χ.appTop) :
     ψ ≫ p ≫ t = χ ≫ p ≫ t := by
   have hp : ψ ≫ p = χ ≫ p :=
-    ext_of_isAffine
-      ((Scheme.Hom.comp_appTop ψ p).trans (h.trans (Scheme.Hom.comp_appTop χ p).symm))
+    AlgebraicGeometry.ext_of_isAffine
+      ((AlgebraicGeometry.Scheme.Hom.comp_appTop ψ p).trans (h.trans (AlgebraicGeometry.Scheme.Hom.comp_appTop χ p).symm))
   rw [← Category.assoc, ← Category.assoc, hp]
 
 /-- **A morphism of schemes whose image lies in an affine open of the target factors through
 that open**, the factorization being a morphism into an affine scheme. -/
-theorem exists_comp_ι_eq_of_mapsTo_isAffineOpen {V Y : Scheme.{u}} (p : V ⟶ Y) (U : Y.Opens)
+theorem exists_comp_ι_eq_of_mapsTo_isAffineOpen {V Y : AlgebraicGeometry.Scheme.{u}} (p : V ⟶ Y) (U : Y.Opens)
     (hran : ∀ x : V, p.base x ∈ U) :
     ∃ q : V ⟶ U.toScheme, q ≫ U.ι = p :=
-  ⟨IsOpenImmersion.lift U.ι p
-      (by rw [Scheme.Opens.range_ι]; exact Set.range_subset_iff.2 hran),
-    IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι p
+      (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact Set.range_subset_iff.2 hran),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A morphism of the big fppf category over `S` commutes, on underlying schemes, with the
 structure morphisms to `S`: that is its own defining triangle, read through the inclusion of
 the site into schemes. -/
 theorem BigFppfOver.toScheme_map_comp_inclusion_map_structureHom (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) {A C : BigFppfOver B S hS} (g : A ⟶ C) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {A C : BigFppfOver B S hS} (g : A ⟶ C) :
     (BigFppfOver.toScheme B S hS).map g ≫ B.inclusion.map C.hom = B.inclusion.map A.hom :=
   (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map (Over.w g))
 
@@ -152,11 +154,11 @@ So the hypothesis of `AlgebraicGeometry.Space.thickeningLiftChartHom_comp_struct
 affine factorization of the structure morphism of the chart — is available on a covering family,
 which is what a gluing argument over the charts of a space needs. -/
 theorem generate_isAffine_hasAffineBaseFactorization_mem_topology
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (A : SmallEtale B S hS F) :
     Sieve.generate (fun (C : SmallEtale B S hS F) (_ : C ⟶ A) ↦
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj C)) ∧
-        ∃ (T : Scheme.{u}) (_ : IsAffine T)
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj C)) ∧
+        ∃ (T : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine T)
           (p : (BigFppfOver.toScheme B S hS).obj
             ((SmallEtale.toOver B S hS F).obj C) ⟶ T) (t : T ⟶ S),
           p ≫ t = B.inclusion.map ((SmallEtale.toOver B S hS F).obj C).hom) ∈
@@ -176,7 +178,7 @@ theorem generate_isAffine_hasAffineBaseFactorization_mem_topology
       N.val.ι =
         B.inclusion.map
           ((SmallEtale.toOver B S hS F).obj (openChart B S hS F A O.val)).hom :=
-    (Scheme.Hom.resLE_comp_ι _ hON).trans
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ hON).trans
       ((congrArg (fun m ↦ m ≫ B.inclusion.map ((SmallEtale.toOver B S hS F).obj A).hom)
         (toScheme_map_toOver_map_openChartInclusion B S hS F A O.val)).symm.trans hstr)
   refine ⟨openChart B S hS F A O.val, openChartInclusion B S hS F A O.val,
@@ -185,7 +187,7 @@ theorem generate_isAffine_hasAffineBaseFactorization_mem_topology
   rw [toScheme_map_toOver_map_openChartInclusion]
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X W : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The map of regular functions depends only on the value of the comorphism over the chart -/
@@ -232,8 +234,8 @@ theorem thickeningLiftChartHom_comp_structureHom
     (a : structureRingSheaf B S hS W ⟶ thickeningLiftRingSheaf B S hS Z c)
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
-    {T : Scheme.{u}} [IsAffine T]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (p : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V) ⟶ T)
     (t : T ⟶ S)
     (hpt : p ≫ t = B.inclusion.map ((SmallEtale.toOver B S hS W.obj).obj V).hom)
@@ -270,8 +272,8 @@ theorem exists_thickeningLiftChartSiteHom
     (a : structureRingSheaf B S hS W ⟶ thickeningLiftRingSheaf B S hS Z c)
     (V : SmallEtale B S hS W.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS c V)) (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
-    {T : Scheme.{u}} [IsAffine T]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V))]
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (p : (BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj V) ⟶ T)
     (t : T ⟶ S)
     (hpt : p ≫ t = B.inclusion.map ((SmallEtale.toOver B S hS W.obj).obj V).hom)
@@ -299,9 +301,9 @@ theorem exists_thickeningLiftChartSiteHom_of_chartDiagram
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ y : ToType ((structureRingSheaf B S hS W').obj.obj (op V')),
       a.hom.app (op m.right.unop) (chartPullbackRingHom B S hS r V' m y) =
         (structureSharpThroughThickening B S hS Z c).hom.app (op m.right.unop)
@@ -334,9 +336,9 @@ theorem exists_thickeningLiftChartSiteHom_of_eq_on_structureSharpRingInverseImag
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ s : ToType ((structureRingSheafInverseImage B S hS r).obj.obj
         (op m.right.unop)),
       a.hom.app (op m.right.unop)
@@ -424,9 +426,9 @@ theorem exists_thickeningLiftChartSiteHom_of_index
       (comparisonFunctor B S hS W).op)
     (j : StructuredArrow (op (chartBaseChange B S hS c m.right.unop))
       (comparisonFunctor B S hS X).op)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS W.obj).obj m.right.unop))]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W'.obj).obj V'))]
     (hbase : ∀ s : ToType ((structureRingSheafInverseImage B S hS r).obj.obj
         (op m.right.unop)),
       a.hom.app (op m.right.unop)
@@ -453,3 +455,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

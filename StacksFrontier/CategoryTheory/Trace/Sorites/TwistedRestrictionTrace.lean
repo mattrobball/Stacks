@@ -39,7 +39,7 @@ there: it computes the trace of `(g⁻¹π)^*` on `RΓ_c(V_k̄, A)` from the tra
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.FilteredDerived
+open CategoryTheory _root_.Stacks.CategoryTheory.FilteredDerived
 open scoped MonoidAlgebra BigOperators
 
 universe u v w

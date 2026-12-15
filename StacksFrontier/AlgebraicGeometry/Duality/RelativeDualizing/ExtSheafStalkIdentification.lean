@@ -88,7 +88,7 @@ function `δ = Stacks.Duality.associatedShiftFunction K`, the stalk at `x` of th
 This is the hypothesis `hstalk` of `Stacks.Duality.isStalkwiseDualExt_extSheafOf`, hence the last
 input the four clauses of [Stacks, Tag 0ECM] were waiting for. -/
 theorem nonempty_stalk_extSheafOf_moduleExtInto {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (F : X.Modules) [_root_.SheafOfModules.IsCoherent F]
+    (F : X.Modules) [Root.SheafOfModules.IsCoherent F]
     {K : DerivedCategory X.Modules} (hK : IsDualizingComplex K)
     (x : X) (i : ℤ) :
     Nonempty ((extSheafOf F K i).presheaf.stalk x ≃ₗ[X.presheaf.stalk x]
@@ -143,13 +143,13 @@ theorem nonempty_stalk_extSheafOf_moduleExtInto {X : Scheme.{u}} [IsLocallyNoeth
       (R := Γ(X, U)) (A := X.presheaf.stalk x) Nmod
   -- Step 3: the affine cohomology module is the affine extension module.
   have e3 : TensorProduct Γ(X, U) (X.presheaf.stalk x) Nmod ≃ₗ[X.presheaf.stalk x]
-      TensorProduct Γ(X, U) (X.presheaf.stalk x) (DerivedCategory.Ext SM ω (-i)) :=
+      TensorProduct Γ(X, U) (X.presheaf.stalk x) (CategoryTheory.DerivedCategory.Ext SM ω (-i)) :=
     LinearEquiv.baseChange Γ(X, U) (X.presheaf.stalk x) Nmod
-      (DerivedCategory.Ext SM ω (-i))
+      (CategoryTheory.DerivedCategory.Ext SM ω (-i))
       (AlgebraicGeometry.AffineExt.extLinearEquivHomologyDerivedHom Γ(X, U) SM ω (-i))
   -- Step 4: [Stacks, Tag 0A6A]: the extension module base changes along the flat map `f`.
-  have e4 : TensorProduct Γ(X, U) (X.presheaf.stalk x) (DerivedCategory.Ext SM ω (-i))
-      ≃ₗ[X.presheaf.stalk x] DerivedCategory.Ext
+  have e4 : TensorProduct Γ(X, U) (X.presheaf.stalk x) (CategoryTheory.DerivedCategory.Ext SM ω (-i))
+      ≃ₗ[X.presheaf.stalk x] CategoryTheory.DerivedCategory.Ext
         ((ModuleCat.extendScalars.{u, u, u}
           (affineGermRingHom hU x hxU)).mapDerivedCategory.obj SM)
         ((ModuleCat.extendScalars.{u, u, u}
@@ -174,20 +174,20 @@ theorem nonempty_stalk_extSheafOf_moduleExtInto {X : Scheme.{u}} [IsLocallyNoeth
       (affineGermRingHom hU x hxU)).mapDerivedCategory.obj ω ≅ Dx :=
     (nonempty_derivedStalkOfComplex_iso_extendScalars (DerivedCategory.Q.objPreimage K)
       ⟨DerivedCategory.Q.objObjPreimageIso K⟩ hU x hxU ω hω).some.symm
-  have e5 : DerivedCategory.Ext
+  have e5 : CategoryTheory.DerivedCategory.Ext
         ((ModuleCat.extendScalars.{u, u, u}
           (affineGermRingHom hU x hxU)).mapDerivedCategory.obj SM)
         ((ModuleCat.extendScalars.{u, u, u}
           (affineGermRingHom hU x hxU)).mapDerivedCategory.obj ω) (-i)
-      ≃ₗ[X.presheaf.stalk x] DerivedCategory.Ext
+      ≃ₗ[X.presheaf.stalk x] CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj Fx) Dx (-i) :=
     StacksDraft.DerivedHom.HomModuleBaseChange.homCongrLinearEquiv (X.presheaf.stalk x) iM
       ((CategoryTheory.shiftFunctor
         (DerivedCategory (ModuleCat.{u} (X.presheaf.stalk x))) (-i)).mapIso iω)
   -- Step 6: move the normalizing shift from the degree onto the target.
-  have e6 : DerivedCategory.Ext
+  have e6 : CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj Fx) Dx (-i)
-      ≃ₗ[X.presheaf.stalk x] DerivedCategory.Ext
+      ≃ₗ[X.presheaf.stalk x] CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj Fx)
         (Dx⟦-associatedShiftFunction K x⟧) (associatedShiftFunction K x + -i) :=
     (Dualizing.nonempty_ext_shift_linearEquiv
@@ -197,19 +197,19 @@ theorem nonempty_stalk_extSheafOf_moduleExtInto {X : Scheme.{u}} [IsLocallyNoeth
   have f2 : ((extSheafOf F K i).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
       TensorProduct Γ(X, U) (X.presheaf.stalk x) Nmod := e1.trans e2
   have f3 : ((extSheafOf F K i).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
-      TensorProduct Γ(X, U) (X.presheaf.stalk x) (DerivedCategory.Ext SM ω (-i)) := f2.trans e3
+      TensorProduct Γ(X, U) (X.presheaf.stalk x) (CategoryTheory.DerivedCategory.Ext SM ω (-i)) := f2.trans e3
   have f4 : ((extSheafOf F K i).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((ModuleCat.extendScalars.{u, u, u}
           (affineGermRingHom hU x hxU)).mapDerivedCategory.obj SM)
         ((ModuleCat.extendScalars.{u, u, u}
           (affineGermRingHom hU x hxU)).mapDerivedCategory.obj ω) (-i) := f3.trans e4
   have f5 : ((extSheafOf F K i).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj Fx) Dx (-i) :=
     f4.trans e5
   have f6 : ((extSheafOf F K i).presheaf.stalk x) ≃ₗ[X.presheaf.stalk x]
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj Fx)
         (Dx⟦-associatedShiftFunction K x⟧) (associatedShiftFunction K x + -i) := f5.trans e6
   exact ⟨f6⟩

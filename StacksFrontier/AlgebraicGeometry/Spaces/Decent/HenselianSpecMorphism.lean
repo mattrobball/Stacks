@@ -74,17 +74,19 @@ produced from the space.
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ElementaryEtaleNeighborhood
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
   {x : points B S hS F} (U : ElementaryEtaleNeighborhood B S hS F hF x)
 
@@ -94,12 +96,12 @@ variable (R : Type u) [CommRing R] [IsLocalRing R]
   [Algebra (U.scheme.left.obj.presheaf.stalk U.point) R]
   [IsLocalRing.IsHenselization (U.scheme.left.obj.presheaf.stalk U.point)
     (IsLocalRing.ResidueField (U.scheme.left.obj.presheaf.stalk U.point)) R]
-  (hR : B.Contains (Spec (.of R)))
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
 
 /-- The canonical morphism of schemes `Spec(R) ⟶ W`: the spectrum of the henselization maps to
 the spectrum of the local ring of `W` at `w`, which maps to `W`. -/
-def specToScheme : Spec (.of R) ⟶ U.scheme.left.obj :=
-  Spec.map (CommRingCat.ofHom (algebraMap (U.scheme.left.obj.presheaf.stalk U.point) R)) ≫
+def specToScheme : AlgebraicGeometry.Spec (.of R) ⟶ U.scheme.left.obj :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (U.scheme.left.obj.presheaf.stalk U.point) R)) ≫
     U.scheme.left.obj.fromSpecStalk U.point
 
 /-- `Spec(R) = Spec(𝒪^h_{X, x})`, as an object of the big fppf site over `S`. -/
@@ -166,18 +168,18 @@ theorem specToScheme_closedPoint :
       (algebraMap (U.scheme.left.obj.presheaf.stalk U.point) R) :=
     IsLocalRing.IsHenselization.isLocalHom
       (L := IsLocalRing.ResidueField (U.scheme.left.obj.presheaf.stalk U.point))
-  have hspec : (Spec.map (CommRingCat.ofHom
+  have hspec : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (U.scheme.left.obj.presheaf.stalk U.point) R)))
           (IsLocalRing.closedPoint R) =
       IsLocalRing.closedPoint (U.scheme.left.obj.presheaf.stalk U.point) := by
     change PrimeSpectrum.comap _ (IsLocalRing.closedPoint R) = _
     exact IsLocalRing.comap_closedPoint _
   change U.scheme.left.obj.fromSpecStalk U.point
-      ((Spec.map (CommRingCat.ofHom
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (U.scheme.left.obj.presheaf.stalk U.point) R)))
           (IsLocalRing.closedPoint R)) = U.point
   rw [hspec]
-  exact Scheme.fromSpecStalk_closedPoint
+  exact AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
 
 /-- The closed point `𝔪^h_x` of `Spec(𝒪^h_{X, x})` lies over the distinguished point of the
 neighborhood under `Spec(R) ⟶ W`. -/
@@ -220,3 +222,4 @@ end ElementaryEtaleNeighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

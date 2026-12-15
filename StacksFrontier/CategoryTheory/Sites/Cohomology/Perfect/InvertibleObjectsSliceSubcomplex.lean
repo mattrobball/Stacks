@@ -50,13 +50,14 @@ section, so the map out of `Fⁿ` is the one sending each basis element to its s
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
 attribute [local instance]
   AlgebraicGeometry.RingedSite.InvertibleDerived.wEqualsLocallyBijective_over'
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Opposite Stacks.SheafOfModules.DerivedMonoidal
 
 universe u
@@ -72,7 +73,7 @@ section Terminal
 variable {W : X.C}
 
 /-- `unitHomOfTerminal` is natural in the module. -/
-theorem unitHomOfTerminal_comp {F G : Mod (X.over W).O} (s : F.val.obj (op (Over.mk (𝟙 W))))
+theorem unitHomOfTerminal_comp {F G : SheafOfModules.DerivedMonoidal.Mod (X.over W).O} (s : F.val.obj (op (Over.mk (𝟙 W))))
     (φ : F ⟶ G) :
     unitHomOfTerminal F s ≫ φ = unitHomOfTerminal G (φ.val.app _ s) :=
   unitHom_ext_of_terminal (by
@@ -82,12 +83,12 @@ theorem unitHomOfTerminal_comp {F G : Mod (X.over W).O} (s : F.val.obj (op (Over
     rw [unitHomOfTerminal_val_app, unitHomOfTerminal_val_app])
 
 /-- `unitHomOfTerminal` of the zero section is zero. -/
-theorem unitHomOfTerminal_zero (F : Mod (X.over W).O) :
+theorem unitHomOfTerminal_zero (F : SheafOfModules.DerivedMonoidal.Mod (X.over W).O) :
     unitHomOfTerminal F 0 = 0 :=
   unitHom_ext_of_terminal (by rw [unitHomOfTerminal_val_app]; rfl)
 
 /-- Equal morphisms agree on every section over the final object. -/
-theorem val_app_eq_of_eq {F G : Mod (X.over W).O} {φ ψ : F ⟶ G} (h : φ = ψ)
+theorem val_app_eq_of_eq {F G : SheafOfModules.DerivedMonoidal.Mod (X.over W).O} {φ ψ : F ⟶ G} (h : φ = ψ)
     (s : F.val.obj (op (Over.mk (𝟙 W)))) : φ.val.app _ s = ψ.val.app _ s := by
   rw [h]
 
@@ -154,7 +155,7 @@ def genSec (n : ℤ) : GenIdx deg n → (L.X n).val.obj (op (Over.mk (𝟙 W)))
 def genMap (n : ℤ) :
     SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O)
       (GenIdx deg n) ⟶ L.X n :=
-  Sigma.desc fun j => unitHomOfTerminal _ (genSec L deg a n j)
+  Limits.Sigma.desc fun j => unitHomOfTerminal _ (genSec L deg a n j)
 
 /-- The map of free modules covering the differential: the generator `aᵢ` goes to the generator
 `d(aᵢ)`, and the generator `d(aᵢ)` goes to zero. -/
@@ -163,7 +164,7 @@ def genShift (n : ℤ) :
         (GenIdx deg n) ⟶
       SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O)
         (GenIdx deg (n + 1)) :=
-  Sigma.desc fun j => match j with
+  Limits.Sigma.desc fun j => match j with
     | ⟨Sum.inl i⟩ => SheafOfModules.ιFree (⟨Sum.inr ⟨i.val, by rw [i.property]⟩⟩ : GenIdx
         deg (n + 1))
     | ⟨Sum.inr _⟩ => 0
@@ -196,7 +197,7 @@ theorem genShift_genMap (n : ℤ) :
 variable {L} {m : ℤ} {E : Complexes (X.over W).O} (e : E ⟶ L)
 
 /-- The generating family: the free module on the generators together with `ℰⁿ`. -/
-abbrev genSrc (n : ℤ) : Mod (X.over W).O :=
+abbrev genSrc (n : ℤ) : SheafOfModules.DerivedMonoidal.Mod (X.over W).O :=
   SheafOfModules.free (R := Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O)
     (GenIdx deg n) ⊞ E.X n
 
@@ -291,15 +292,15 @@ theorem isPseudoCoherentFrom_sliceGenSubcomplex {W : X.C} {L : Complexes (X.over
     (hfree : ∀ i, m ≤ i →
       IsDirectSummandOfFiniteFree (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O) (L.X i))
     (b : ℤ) (hb : ∀ i, b < i → IsZero (L.X i)) :
-    letI : HasDerivedCategory (Mod (X.over W).O) := HasDerivedCategory.standard _
+    letI : HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod (X.over W).O) := HasDerivedCategory.standard _
     (X.over W).IsPseudoCoherentFrom (DerivedCategory.Q.obj (sliceGenSubcomplex deg a e))
       (m - 1) := by
-  let : HasDerivedCategory (Mod (X.over W).O) := HasDerivedCategory.standard _
+  let : HasDerivedCategory (SheafOfModules.DerivedMonoidal.Mod (X.over W).O) := HasDerivedCategory.standard _
   classical
   set K := sliceGenSubcomplex deg a e with hK
   let α := K.ιStupidTrunc (ComplexShape.embeddingUpIntGE (m - 1))
   have hαf : ∀ i, m - 1 ≤ i → IsIso (α.f i) := fun i hi =>
-    K.isIso_ιStupidTrunc_embeddingUpIntGE_f (m - 1) i hi
+    (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f K (m - 1) i hi)
   have hιf : ∀ i, m ≤ i → IsIso ((sliceGenSubcomplexι deg a e).f i) := fun i hi =>
     isIso_sliceGenSubcomplexι_f deg a e i (he i hi)
   obtain ⟨π, hπ⟩ := exists_epi_sliceGenSubcomplex_X deg a e (m - 1)
@@ -337,8 +338,8 @@ theorem isPseudoCoherentFrom_sliceGenSubcomplex {W : X.C} {L : Complexes (X.over
   obtain ⟨P, hP, β, hβiso, hβepi⟩ := exists_isStrictlyPerfect_approximation_of_bottomCover
     (Stacks.SheafOfModules.Tensor.ringSheaf (X.over W).O) (m - 1) hzero hbdd hterm hA
     (π ≫ inv (α.f (m - 1))) inferInstance α
-    (fun j hj => K.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE (m - 1) j hj)
-    (K.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE (m - 1))
+    (fun j hj => (HomologicalComplex.isIso_homologyMap_ιStupidTrunc_embeddingUpIntGE K (m - 1) j hj))
+    ((HomologicalComplex.epi_homologyMap_ιStupidTrunc_embeddingUpIntGE K (m - 1)))
   exact ⟨K, isPseudoCoherentComplexFrom_of_approximation (X.over W) K P (m - 1) hP β hβiso hβepi,
     ⟨Iso.refl _⟩⟩
 
@@ -347,3 +348,4 @@ end Generators
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

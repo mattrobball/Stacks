@@ -136,9 +136,10 @@ through `CategoryTheory.mateEquiv_overMapCommSquare`.
 * [Stacks Project, Tag 0F61](https://stacks.math.columbia.edu/tag/0F61)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -177,11 +178,12 @@ end OverBeckChevalley
 end CategoryTheory
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 section Restrict
 
 variable (B : BigProetaleSite.{u}) {Z T : B.Scheme} (j : Z ⟶ T)
-  (hj : WeaklyEtale (B.inclusion.map j))
+  (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j))
 
 /-- **Restriction to a localization is a left adjoint.** Restriction of small pro-étale sheaves of
 sets along composition with a weakly étale morphism `j : Z ⟶ T` is left adjoint to the direct
@@ -215,7 +217,7 @@ section SiteSquare
 
 variable (B : BigProetaleSite.{u}) {T' T S' S : B.Scheme} (g' : T' ⟶ T) (f' : T' ⟶ S')
   (f : T ⟶ S) (g : S' ⟶ S)
-  (hg : WeaklyEtale (B.inclusion.map g)) (hg' : WeaklyEtale (B.inclusion.map g'))
+  (hg : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g)) (hg' : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g'))
 
 /-- `AlgebraicGeometry.ProEtale.smallProetaleCompose_adj` as a restriction, along the inclusions
 of the two small pro-étale sites into the big slices, of the adjunction
@@ -224,7 +226,7 @@ two commutation isomorphisms are identities, because both the composition functo
 base-change functor of small sites are lifts through a full subcategory of the corresponding
 functor of big slices. -/
 theorem smallProetaleCompose_adj_eq {Z W : B.Scheme} (j : Z ⟶ W)
-    (hj : WeaklyEtale (B.inclusion.map j)) :
+    (hj : AlgebraicGeometry.WeaklyEtale (B.inclusion.map j)) :
     smallProetaleCompose_adj B j hj =
       (Over.mapPullbackAdj j).restrictFullyFaithful
         (Functor.FullyFaithful.ofFullyFaithful
@@ -241,13 +243,13 @@ theorem smallProetaleComposeBaseChangeIso_inv_app_map (h : IsPullback g' f' f g)
     (V : SmallProetale B S'.obj S'.property) :
     (SmallProetale.inclusion B T.obj T.property).map
         ((smallProetaleComposeBaseChangeIso B g' f' f g hg hg' h).inv.app V) =
-      (overPullbackBaseChangeIso g' f' f g h).inv.app
+      (CategoryTheory.overPullbackBaseChangeIso g' f' f g h).inv.app
         ((SmallProetale.inclusion B S'.obj S'.property).obj V) := by
   simp only [smallProetaleComposeBaseChangeIso, Functor.fullyFaithfulCancelRight_inv_app]
   rw [Functor.map_preimage]
   exact Eq.trans (Category.id_comp (obj := BigProetaleOver B T.obj T.property)
     ((Functor.isoWhiskerLeft (SmallProetale.inclusion B S'.obj S'.property)
-      (overPullbackBaseChangeIso g' f' f g h)).inv.app V)) rfl
+      (CategoryTheory.overPullbackBaseChangeIso g' f' f g h)).inv.app V)) rfl
 
 /-- **The Beck–Chevalley comparison of iterated base change of small pro-étale sites.** For a
 cartesian square with weakly étale horizontal arrows, the mate of
@@ -274,11 +276,11 @@ that mate is `CategoryTheory.overPullbackBeckChevalley`, which is invertible. -/
 instance isIso_smallProetaleSiteBaseChangeMate (h : IsPullback g' f' f g) :
     IsIso (smallProetaleSiteBaseChangeMate B g' f' f g hg hg' h) := by
   have hbig : IsIso (mateEquiv (Over.mapPullbackAdj g) (Over.mapPullbackAdj g')
-      (TwoSquare.mk _ _ _ _ (overPullbackBaseChangeIso g' f' f g h).inv)) := by
+      (TwoSquare.mk _ _ _ _ (CategoryTheory.overPullbackBaseChangeIso g' f' f g h).inv)) := by
     rw [← congrArg (mateEquiv (Over.mapPullbackAdj g) (Over.mapPullbackAdj g'))
-      (mateEquiv_overMapCommSquare g' f' f g h)]
-    exact isIso_overPullbackBeckChevalley g' f' f g h.w
-  have key := mateEquiv_restrictFullyFaithful_app
+      (CategoryTheory.mateEquiv_overMapCommSquare g' f' f g h)]
+    exact CategoryTheory.isIso_overPullbackBeckChevalley g' f' f g h.w
+  have key := CategoryTheory.mateEquiv_restrictFullyFaithful_app
     (iC := SmallProetale.inclusion B S'.obj S'.property)
     (iD := SmallProetale.inclusion B S.obj S.property)
     (iE := SmallProetale.inclusion B T'.obj T'.property)
@@ -292,14 +294,14 @@ instance isIso_smallProetaleSiteBaseChangeMate (h : IsPullback g' f' f g) :
     (Over.mapPullbackAdj g) (Over.mapPullbackAdj g')
     (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (smallProetaleComposeBaseChangeIso B g' f' f g hg hg' h).inv
-    (overPullbackBaseChangeIso g' f' f g h).inv
-    (fun V => comp_comp_eq_comp_comp_of_eq_id
+    (CategoryTheory.overPullbackBaseChangeIso g' f' f g h).inv
+    (fun V => CategoryTheory.comp_comp_eq_comp_comp_of_eq_id
       (smallProetaleComposeBaseChangeIso_inv_app_map B g' f' f g hg hg' h V)
       ((Over.map g').map_id _) rfl ((Over.pullback f).map_id _) rfl)
   simp only [smallProetaleSiteBaseChangeMate, smallProetaleCompose_adj_eq]
   refine (NatTrans.isIso_iff_isIso_app _).2 (fun V => ?_)
   refine (isIso_iff_of_reflects_iso _ (SmallProetale.inclusion B T'.obj T'.property)).1 ?_
-  exact isIso_of_comp_comp_eq_comp_comp _ (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ hbig _)
+  exact CategoryTheory.isIso_of_comp_comp_eq_comp_comp _ (@NatIso.isIso_app_of_isIso _ _ _ _ _ _ _ hbig _)
     ((Over.pullback f').map_id _) rfl ((Over.pullback g').map_id _) rfl (key V)
 
 /-- `AlgebraicGeometry.ProEtale.smallProetaleComposeBaseChangePushforwardIso` is the pushforward
@@ -338,7 +340,7 @@ section Square
 
 variable (B : BigProetaleSite.{u}) {T' T S' S : B.Scheme} (g' : T' ⟶ T) (f' : T' ⟶ S')
   (f : T ⟶ S) (g : S' ⟶ S)
-  (hg : WeaklyEtale (B.inclusion.map g)) (hg' : WeaklyEtale (B.inclusion.map g'))
+  (hg : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g)) (hg' : AlgebraicGeometry.WeaklyEtale (B.inclusion.map g'))
 
 /-- **The Beck–Chevalley comparison of composite direct images.** For a cartesian square with
 weakly étale horizontal arrows, the mate of
@@ -369,7 +371,7 @@ theorem isIso_smallProetaleBaseChangePushforwardMate (h : IsPullback g' f' f g) 
   have key : ∀ {Z W : B.Scheme} (j : Z ⟶ W), (smallProetaleBaseChange B Z W j).IsContinuous
       (SmallProetale.topology B W.obj W.property) (SmallProetale.topology B Z.obj Z.property) :=
     fun j => (smallProetaleBaseChange_isMorphismOfSites B _ _ j).toIsContinuous
-  have e := mateEquiv_sheafPushforwardContinuousNatTrans
+  have e := CategoryTheory.mateEquiv_sheafPushforwardContinuousNatTrans
     (adj₁ := smallProetaleCompose_adj B g hg) (adj₂ := smallProetaleCompose_adj B g' hg')
     (A := Type (u + 1))
     (SmallProetale.topology B S'.obj S'.property)
@@ -392,7 +394,7 @@ theorem isIso_smallProetaleBaseChangePushforwardMate (h : IsPullback g' f' f g) 
       (TwoSquare.mk _ _ _ _
         (smallProetaleComposeBaseChangeIso B g' f' f g hg hg' h).inv))) :=
     isIso_smallProetaleSiteBaseChangeMate B g' f' f g hg hg' h
-  exact Eq.mpr (congrArg IsIso e) (isIso_sheafPushforwardContinuousNatTrans _ _ _)
+  exact Eq.mpr (congrArg IsIso e) (CategoryTheory.isIso_sheafPushforwardContinuousNatTrans _ _ _)
 
 /-- **Beck–Chevalley for inverse images.** The Beck–Chevalley comparison
 `AlgebraicGeometry.ProEtale.smallProetaleBaseChangeCounitMate` of inverse images across the square
@@ -463,3 +465,4 @@ end AlgebraicGeometry.ProEtale
 
 end
 
+end Stacks

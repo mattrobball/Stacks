@@ -116,15 +116,17 @@ presentation by its composite with the given one.
 * [Stacks Project, Tag 0316](https://stacks.math.columbia.edu/tag/0316)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport of the affine types along an isomorphism -/
 
@@ -136,7 +138,7 @@ private theorem satisfiesSetTheoreticCondition_of_iso {X Y : FppfSheaf B S hS} (
     SatisfiesSetTheoreticCondition B S hS X := by
   obtain ⟨U, R, hU, hR, hUrep, hRrep, f, hf, g, hg⟩ := hY
   let f' : hU ⟶ X := f ≫ e.inv
-  let t : pullback f f ⟶ pullback f' f' :=
+  let t : Limits.pullback f f ⟶ Limits.pullback f' f' :=
     pullback.map f f f' f' (𝟙 hU) (𝟙 hU) e.inv (by simp [f']) (by simp [f'])
   exact ⟨U, R, hU, hR, hUrep, hRrep, f', epi_comp' hf inferInstance, g ≫ t,
     epi_comp' hg (by dsimp only [t]; infer_instance)⟩
@@ -257,7 +259,7 @@ private theorem isFormalAtlas_completionSubspace
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
     (haff : ∀ i, IsAffineFormalAlgebraicSpace B S hS
       (Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom))) :
     IsFormalAtlas B S hS (Space.completionSubspace B S hS X Z)
@@ -274,26 +276,26 @@ private theorem isFormalAtlas_completionSubspace
   · set φ := Space.completionSubspaceToAmbient B S hS X Z
     set ψ := fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom
     let e : ∀ i, Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom) ≅
-        pullback (ψ i) φ := fun i ↦
+        Limits.pullback (ψ i) φ := fun i ↦
       (Space.isPullback_completionSubspaceMap B S hS (f i) Z).isoPullback
     let t : (∐ fun i ↦ Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom)) ⟶
-        (∐ fun i ↦ pullback (ψ i) φ) :=
-      Sigma.desc fun i ↦ (e i).hom ≫ Sigma.ι (fun j ↦ pullback (ψ j) φ) i
+        (∐ fun i ↦ Limits.pullback (ψ i) φ) :=
+      Limits.Sigma.desc fun i ↦ (e i).hom ≫ Sigma.ι (fun j ↦ Limits.pullback (ψ j) φ) i
     have hts : IsSplitEpi t :=
-      ⟨⟨Sigma.desc fun i ↦ (e i).inv ≫ Sigma.ι
+      ⟨⟨Limits.Sigma.desc fun i ↦ (e i).inv ≫ Sigma.ι
           (fun j ↦ Space.completionSubspace B S hS (Xi j) (Z.preimage (f j).hom)) i,
         Sigma.hom_ext _ _ fun i ↦ by simp [t]⟩⟩
-    have hfac : (Sigma.desc fun i ↦ Space.completionSubspaceMap B S hS (f i) Z) =
-        t ≫ Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
+    have hfac : (Limits.Sigma.desc fun i ↦ Space.completionSubspaceMap B S hS (f i) Z) =
+        t ≫ Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ := by
       apply Sigma.hom_ext
       intro i
       simp only [t, Sigma.ι_comp_desc_assoc, Sigma.ι_comp_desc, Category.assoc]
       exact ((Space.isPullback_completionSubspaceMap B S hS (f i) Z).isoPullback_hom_snd).symm
     rw [hfac, Sheaf.isLocallySurjective_iff_epi]
     let : Epi t := hts.epi
-    let : Epi (Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
+    let : Epi (Limits.Sigma.desc fun i ↦ pullback.snd (ψ i) φ) :=
       (Sheaf.isLocallySurjective_iff_epi _).mp
-        (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ ψ hcov)
+        (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd φ ψ hcov)
     infer_instance
 
 /-- The atlas of the completion, with the type of its members read off, and the completion a
@@ -309,7 +311,7 @@ private theorem isFormalAndHasAffineEtaleAtlasWithProperty_completionSubspace
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
     (haff : ∀ i, IsAffineFormalAlgebraicSpace B S hS
       (Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom)))
     (hset : SatisfiesSetTheoreticCondition B S hS (Space.completionSubspace B S hS X Z))
@@ -344,9 +346,9 @@ theorem isLocallyWeaklyAdic_completionSubspace
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
-    (hchart : ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : Spec (.of A) ⟶ S)
-      (hA : B.Contains (Spec (.of A))) (J : Ideal A),
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
+    (hchart : ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+      (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : Ideal A),
       Nonempty (Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom) ≅
         completionAlongIdeal B S hS str hA J))
     (hset : SatisfiesSetTheoreticCondition B S hS (Space.completionSubspace B S hS X Z)) :
@@ -381,9 +383,9 @@ theorem isLocallyAdicStar_completionSubspace
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
-    (hchart : ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : Spec (.of A) ⟶ S)
-      (hA : B.Contains (Spec (.of A))) (J : Ideal A), J.FG ∧
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
+    (hchart : ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+      (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : Ideal A), J.FG ∧
       Nonempty (Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom) ≅
         completionAlongIdeal B S hS str hA J))
     (hset : SatisfiesSetTheoreticCondition B S hS (Space.completionSubspace B S hS X Z)) :
@@ -409,7 +411,7 @@ of definition `J A^∧` by Stacks 0GXX (2), the ideal `J` being finitely generat
 Noetherian. -/
 @[stacks 0GXX "clause (4): Noetherian", ega "I 10.8.6" "special case"]
 theorem isNoetherian_completionAlongIdeal {A : Type u} [CommRing A] [IsNoetherianRing A]
-    (str : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (J : Ideal A) :
+    (str : AlgebraicGeometry.Spec (.of A) ⟶ S) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : Ideal A) :
     IsNoetherian B S hS (completionAlongIdeal B S hS str hA J) := by
   have hJ : J.FG := IsNoetherian.noetherian J
   obtain ⟨hpres, -, -, -, -, -, hpr, -⟩ :=
@@ -444,9 +446,9 @@ theorem isLocallyNoetherian_completionSubspace
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
           Sheaf.instHasColimitsOfSize
         Sheaf.IsLocallySurjective
-          (Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
-    (hchart : ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : Spec (.of A) ⟶ S)
-      (hA : B.Contains (Spec (.of A))) (J : Ideal A) (_ : IsNoetherianRing A),
+          (Limits.Sigma.desc fun i ↦ Space.sheafifiedULiftMap B S hS (f i).hom))
+    (hchart : ∀ i, ∃ (A : Type u) (_ : CommRing A) (str : AlgebraicGeometry.Spec (.of A) ⟶ S)
+      (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (J : Ideal A) (_ : IsNoetherianRing A),
       Nonempty (Space.completionSubspace B S hS (Xi i) (Z.preimage (f i).hom) ≅
         completionAlongIdeal B S hS str hA J))
     (hset : SatisfiesSetTheoreticCondition B S hS (Space.completionSubspace B S hS X Z)) :
@@ -463,3 +465,4 @@ theorem isLocallyNoetherian_completionSubspace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -38,9 +38,10 @@ fibre product over a terminal object with a product, and transporting along `f �
 direct description of a section of a relocalization is shorter than that chain.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.OverShriek
 
@@ -105,3 +106,4 @@ noncomputable def relocalizeRestrictIsoProduct (F : (Over U)ᵒᵖ ⥤ Type v) :
 end CategoryTheory.OverShriek
 
 end
+end Stacks

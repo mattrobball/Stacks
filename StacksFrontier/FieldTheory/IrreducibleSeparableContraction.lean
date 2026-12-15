@@ -20,9 +20,11 @@ polynomial relatively prime to `Q'`.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 namespace Irreducible
+open scoped _root_.Irreducible
 
 variable {F : Type*} [Field F] {P : F[X]}
 
@@ -54,6 +56,7 @@ theorem isCoprime_derivative_or_eq_expand (hP : Irreducible P) :
       (derivative P = 0 → ∃ p, p.Prime ∧ CharP F p ∧ ∃ m, 1 ≤ m ∧ ∃ Q : F[X],
         Irreducible Q ∧ IsCoprime Q (derivative Q) ∧ expand F (p ^ m) Q = P) :=
   ⟨or_iff_not_imp_right.mpr fun hd ↦ (separable_iff_derivative_ne_zero hP).mpr hd,
-    hP.eq_expand_of_derivative_eq_zero⟩
+    (Stacks.Irreducible.eq_expand_of_derivative_eq_zero hP)⟩
 
 end Irreducible
+end Stacks

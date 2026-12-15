@@ -37,7 +37,8 @@ limit of uncountable cofinality.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -45,12 +46,12 @@ namespace Deformation.Artin.SquareZeroTower
 
 /-- The spectrum of a countable product of rings whose spectra lie in the site lies in the
 site. -/
-public theorem contains_spec_pi (B : BigFppfSite.{u}) {R : ℕ → Type u} [∀ n, CommRing (R n)]
+public theorem contains_spec_pi (B : AlgebraicGeometry.BigFppfSite.{u}) {R : ℕ → Type u} [∀ n, CommRing (R n)]
     (hR : ∀ n, B.Contains (Spec (.of (R n)))) : B.Contains (Spec (.of (∀ n, R n))) := by
-  change (Spec (CommRingCat.of (∀ n, R n))).size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (∀ n, R n)))) < B.cutoff
   have hlt : ∀ n, max Cardinal.aleph0 (Cardinal.mk (R n)) < B.cutoff := fun n => by
-    have h : (Spec (CommRingCat.of (R n))).size < B.cutoff := hR n
-    rwa [Scheme.size_Spec] at h
+    have h : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of (R n)))) < B.cutoff := hR n
+    rwa [AlgebraicGeometry.Scheme.size_Spec] at h
   let lam : Cardinal.{u} := ⨆ n : ULift.{u} ℕ, max Cardinal.aleph0 (Cardinal.mk (R n.down))
   have hlam : lam < B.cutoff := by
     refine Cardinal.iSup_lt_of_lt_cof_ord (f := fun n : ULift.{u} ℕ =>
@@ -67,7 +68,7 @@ public theorem contains_spec_pi (B : BigFppfSite.{u}) {R : ℕ → Type u} [∀ 
         ≤ Cardinal.prod (fun _ : ℕ => lam) := Cardinal.prod_le_prod _ _ hle
       _ = lam ^ Cardinal.aleph0 := by
         rw [Cardinal.prod_const, Cardinal.mk_nat, Cardinal.lift_aleph0, Cardinal.lift_uzero]
-  rw [Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff (hmk.trans_lt (Cardinal.power_aleph0_lt_of_isStrongPrelimit
     B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hlam))
 
@@ -75,7 +76,7 @@ section Rings
 
 variable {R : ℕ → Type u} [∀ n, CommRing (R n)] (f : ∀ n, R (n + 1) →+* R n)
   (hf : ∀ n, Function.Surjective (f n)) (hsq : ∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥)
-  {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {toS : Spec (.of (R 0)) ⟶ S} {hA : B.Contains (Spec (.of (R 0)))}
   (Λ : AugmentedSiteRing (R 0) B S hS toS hA) (β : ∀ n, Λ.ring →+* R n)
   (hβ : ∀ n, (f n).comp (β (n + 1)) = β n) (hβ0 : β 0 = Λ.aug)
@@ -118,7 +119,7 @@ public def augMap (n : ℕ) :
 include hR in
 /-- The spectrum of `R̃` lies in the site. -/
 public theorem contains_sameBase : B.Contains (Spec (.of (sameBase f))) :=
-  Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (sameBase f)
+  AlgebraicGeometry.Scheme.size_Spec_lt_of_subring B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit (sameBase f)
     (contains_spec_pi B hR)
 
 /-- The map from `R` to `R̃`, `r ↦ (β₀ r, β₁ r, …)`. -/
@@ -171,10 +172,10 @@ public theorem isSiteModule_kernelProduct : IsSiteModule (R 0) B (kernelProduct 
       · have h := congrFun hzw (n + 1)
         simp only [ι, Nat.add_one_ne_zero, dite_false] at h
         exact h
-  refine Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _
+  refine AlgebraicGeometry.Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit _
     (contains_spec_pi B hR) ?_
   refine (Cardinal.mk_le_of_injective hι).trans ?_
-  rw [Scheme.size_Spec]
+  rw [AlgebraicGeometry.Scheme.size_Spec]
   exact (le_max_right _ _).trans (Cardinal.self_le_power _ Cardinal.one_le_aleph0)
 
 /-- The module `M = ∏ Mₙ` as a module of the site. -/
@@ -352,3 +353,4 @@ public abbrev twistedProj (n : ℕ) :
 end Rings
 
 end Deformation.Artin.SquareZeroTower
+end Stacks

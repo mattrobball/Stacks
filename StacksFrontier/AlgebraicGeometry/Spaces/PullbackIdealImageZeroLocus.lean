@@ -81,19 +81,21 @@ this file: with it in scope the cokernels below are stuck at an undetermined uni
 * [Stacks Project, Tag 0GV2](https://stacks.math.columbia.edu/tag/0GV2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The zero locus of a sheaf of ideals is the support of the quotient -/
 
@@ -240,13 +242,13 @@ inverse-image ideal is `g^*(𝒪_{X'} / 𝓘)`
 (`AlgebraicGeometry.Space.cokernelPullbackIdealImageIso`), and the support of the pullback of the
 finite type quasi-coherent module `𝒪_{X'} / 𝓘` is the inverse image of its support by
 Stacks 07TZ. -/
-theorem idealZeroLocus_pullbackIdealImage (h : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) :
+theorem idealZeroLocus_pullbackIdealImage (h : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) :
     idealZeroLocus B S hS X (pullbackIdealImage B S hS g 𝓘) =
       pointsMap B S hS X.obj g.hom ⁻¹' idealZeroLocus B S hS X' 𝓘 := by
-  have hO : (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X'.obj X'.property).O))).IsQuasicoherentOnSite :=
+  have hO : (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
+      (smallEtaleRingedSite B S hS X'.obj X'.property).O)))) :=
     isQuasicoherentOnSite_of_isCartesianOnAffineCharts _ isCartesianOnAffineCharts_unit
-  have hqc : (cokernel 𝓘.ι).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel 𝓘.ι)) :=
     have := isClosedUnderCokernels_quasicoherentSheaves B S hS X'.obj X'.property
     ObjectProperty.prop_cokernel _ 𝓘.ι h hO
   have hft : SheafOfModules.IsFiniteTypeOnSite (cokernel 𝓘.ι) :=
@@ -262,3 +264,4 @@ theorem idealZeroLocus_pullbackIdealImage (h : 𝓘.toSheafOfModules.IsQuasicohe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

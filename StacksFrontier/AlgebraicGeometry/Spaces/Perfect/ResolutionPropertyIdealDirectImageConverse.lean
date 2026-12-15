@@ -62,16 +62,18 @@ Stacks 0GV0.  This file carries what that last step needs.
 * [Stacks Project, Tag 0GUY](https://stacks.math.columbia.edu/tag/0GUY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {X : AlgebraicSpaces B S hS}
     {hqc : IsQuasiCompactSpace B S hS X.obj}
     {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
 
@@ -136,7 +138,7 @@ image is the submodule `AlgebraicGeometry.Space.pushforwardSubmodule`, which is 
 `AlgebraicGeometry.Space.exists_ideal_pushforwardSubmodule_eq` produces it. -/
 theorem hasResolutionProperty_of_epi_pushforwardSubmodule_of_isNoetherian
     (hX : IsNoetherian B S hS hZ X.obj)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : yoneda.obj V ⟶ X.obj) (hφs : IsSurjective B S hS φ) (hφe : IsEtale B S hS φ)
     (Y : AlgebraicSpaces B S hS) (j : yoneda.obj V ⟶ Y.obj) (π : Y ⟶ X)
     (hj : IsOpenImmersion B S hS j) (hπ : IsFinite B S hS π.hom) (hcomp : j ≫ π.hom = φ)
@@ -160,7 +162,7 @@ suffices that the direct image `π_*ℐ ⊆ π_*𝒪_Y` is the image of a map `�
 locally free module: `ℰ` surjects onto its image. -/
 theorem hasResolutionProperty_of_pushforwardSubmodule_eq_imageSubmodule_of_isNoetherian
     (hX : IsNoetherian B S hS hZ X.obj)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (φ : yoneda.obj V ⟶ X.obj) (hφs : IsSurjective B S hS φ) (hφe : IsEtale B S hS φ)
     (Y : AlgebraicSpaces B S hS) (j : yoneda.obj V ⟶ Y.obj) (π : Y ⟶ X)
     (hj : IsOpenImmersion B S hS j) (hπ : IsFinite B S hS π.hom) (hcomp : j ≫ π.hom = φ)
@@ -189,23 +191,23 @@ the resolution property then so does `X`: the projection `X ⟶ X_i` is affine
 (`AlgebraicGeometry.Space.isAffineHom_limitπ_of_siteContainsBaseChangeLimits`) and `X_i` is
 quasi-compact and quasi-separated. -/
 theorem hasResolutionProperty_of_hasResolutionProperty_noetherianApproximation_stage
-    {X : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
-    (A : NoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ X.obj)
+    {X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    (A : NoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X.obj)
     (hconv : letI := A.preorder; letI := A.nonempty; letI := A.isDirected
-      SiteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram)
+      SiteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram)
     (i : letI := A.preorder; (A.I)ᵒᵖ)
     (hi : letI := A.preorder
-      HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) hZ (A.diagram.obj i)
+      HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.diagram.obj i)
         (A.isAlgebraicSpace i)) :
-    HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) hZ X.obj X.property := by
+    HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj X.property := by
   let := A.preorder
   let := A.nonempty
   let := A.isDirected
   have := A.isCofiltered_op
-  have haff : IsAffineHom B (⊤_ Scheme.{u}) hZ (A.π.app i) := by
+  have haff : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (A.π.app i) := by
     rw [← A.isLimit.conePointUniqueUpToIso_hom_comp (limit.isLimit A.diagram) i]
-    exact isAffineHom_comp B (⊤_ Scheme.{u}) hZ _ _ (isAffineHom_of_isIso _)
-      (isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ Scheme.{u}) hZ A.diagram hconv
+    exact isAffineHom_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ (isAffineHom_of_isIso _)
+      (isAffineHom_limitπ_of_siteContainsBaseChangeLimits B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ A.diagram hconv
         (fun g => A.isAffineHom_map g) i)
   have hN := A.isNoetherian i
   exact hasResolutionProperty_source_of_isAffineHom hZ
@@ -217,26 +219,26 @@ If the implication from `π_*ℐ` being a quotient of a finite locally free modu
 property holds for every situation of Stacks 0GUY over `Spec ℤ`, it holds over every base
 `S`. -/
 theorem hasResolutionProperty_of_exists_epi_idealDirectImage_of_forall_integers
-    (hTop : ∀ (X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ)
-      (hqc' : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X'.obj)
-      (hqs' : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X'.obj)
-      (sit' : ResolutionPropertyDescentSituation B (⊤_ Scheme.{u}) hZ hZ X' hqc' hqs'),
-      (∃ (E : Modules.{u, u} B (⊤_ Scheme.{u}) hZ X'.obj X'.property)
+    (hTop : ∀ (X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (hqc' : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X'.obj)
+      (hqs' : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X'.obj)
+      (sit' : ResolutionPropertyDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X' hqc' hqs'),
+      (∃ (E : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X'.obj X'.property)
           (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
-          (p : E ⟶ sit'.idealDirectImage B (⊤_ Scheme.{u}) hZ hZ), Epi p) →
-        HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) hZ X'.obj X'.property)
+          (p : E ⟶ sit'.idealDirectImage B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ), Epi p) →
+        HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X'.obj X'.property)
     (sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
     (h : ∃ (E : Modules.{u, u} B S hS X.obj X.property)
         (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
       (p : E ⟶ sit.idealDirectImage B S hS hZ), Epi p) :
     HasResolutionProperty.{u, u} B S hS X.obj X.property := by
-  have hqc' : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (viewOverIntegers B S hS hZ X.obj) :=
+  have hqc' : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (viewOverIntegers B S hS hZ X.obj) :=
     isQuasiCompactSpace_relocalize B S hS hZ (integersMap B S hS hZ) hqc
   have hqs' := isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ X.obj hqs
   obtain ⟨sit', E', hE', p', hp'⟩ :=
     ResolutionPropertyDescentSituation.exists_viewOverIntegers_of_exists_epi_idealDirectImage
       B S hS hZ X hqc hqs sit hqc' hqs' h
-  have hres := hTop ⟨viewOverIntegers B S hS hZ X.obj, isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u})
+  have hres := hTop ⟨viewOverIntegers B S hS hZ X.obj, isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u})
     hS hZ (integersMap B S hS hZ) X.obj X.property⟩ hqc' hqs' sit' ⟨E', hE', p', hp'⟩
   exact (hasResolutionProperty_viewOverIntegers_iff B hS hZ X.obj X.property).1 hres
 
@@ -244,15 +246,15 @@ theorem hasResolutionProperty_of_exists_epi_idealDirectImage_of_forall_integers
 `Spec ℤ` with `π : Y ⟶ X` of finite presentation, if `π_*ℐ` is the quotient of a finite locally
 free `𝒪_X`-module then `X` has the resolution property. -/
 theorem hasResolutionProperty_of_exists_epi_idealDirectImage_of_isFinitePresentation
-    {X : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
-    {hqc : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ X.obj}
-    {hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ X.obj}
-    (sit : ResolutionPropertyDescentSituation B (⊤_ Scheme.{u}) hZ hZ X hqc hqs)
-    (hfp : IsFinitePresentation B (⊤_ Scheme.{u}) hZ sit.π)
-    (h : ∃ (E : Modules.{u, u} B (⊤_ Scheme.{u}) hZ X.obj X.property)
+    {X : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
+    {hqc : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj}
+    {hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X.obj}
+    (sit : ResolutionPropertyDescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ X hqc hqs)
+    (hfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ sit.π)
+    (h : ∃ (E : Modules.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj X.property)
       (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
-      (p : E ⟶ sit.idealDirectImage B (⊤_ Scheme.{u}) hZ hZ), Epi p) :
-    HasResolutionProperty.{u, u} B (⊤_ Scheme.{u}) hZ X.obj X.property := by
+      (p : E ⟶ sit.idealDirectImage B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ), Epi p) :
+    HasResolutionProperty.{u, u} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ X.obj X.property := by
   obtain ⟨A, hconv, i, sit', E', hE', f, hf⟩ :=
     exists_noetherianApproximation_stage_of_isFinitePresentation B hZ sit hfp h
   let := A.preorder
@@ -286,3 +288,4 @@ theorem hasResolutionProperty_iff_exists_epi_idealDirectImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

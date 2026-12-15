@@ -31,6 +31,7 @@ points `σ₀` and `σ₁` is expressed by membership of `s` and `s - 1` in the 
 @[expose] public section
 
 
+namespace Stacks
 private lemma one_add_mul_pow_identity {R : Type*} [CommRing R] (π x : R)
     (h : π * x * (x - 1) = 0) :
     ∀ n : ℕ, (1 + π * x) ^ n = 1 + x * ((1 + π) ^ n - 1) := by
@@ -107,3 +108,4 @@ public theorem exists_isUnit_one_add_mul_of_comaximal
   · rw [show x * (1 - (x - 1) * r) - 1 = (x - 1) * (1 - x * r) by ring]
     exact Ideal.mul_mem_right _ J hxsub
 
+end Stacks

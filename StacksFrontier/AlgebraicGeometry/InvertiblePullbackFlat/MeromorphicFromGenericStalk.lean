@@ -72,15 +72,17 @@ composite by `rfl`, and it is that spelling in which `Iso.inv_hom_id` rewrites.
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
 
 /-- The two halves of the comparison isomorphism of Stacks Tag 01X5 part (2) undo one another on
 the constant-sheaf side, over any open. -/
@@ -195,7 +197,7 @@ scalar `a ∈ 𝒦_X(U)` is the constant section of `r ∈ K(X)` through part (1
 `a • σ` to the constant section of `r • v`. -/
 theorem meromorphicSectionSheafIsoConstant_smul {U : X.Opens}
     (a : (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-      X.totalQuotientSheaf).obj.obj (op U))
+      (AlgebraicGeometry.Scheme.totalQuotientSheaf X)).obj.obj (op U))
     (σ : (meromorphicSectionSheaf X.sheaf F).val.obj (op U))
     {v : F.presheaf.stalk (genericPoint X)} {r : X.functionField}
     (hr : (totalQuotientSheafIsoConstant X).val.hom.hom.app (op U) a =
@@ -254,3 +256,4 @@ theorem isRegularMeromorphicSection_meromorphicSectionOfGenericStalk
 end AlgebraicGeometry
 
 end
+end Stacks

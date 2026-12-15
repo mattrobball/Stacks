@@ -67,22 +67,22 @@ attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 /-- **`Hq(Rf_! K)` vanishes on an open `U` of the base when it vanishes on the geometric fibres
 over `U`**, at the algebraic closures of the residue fields of the points of `U`, for `K` killed by
 a positive integer: proper base change for `Rf_!` on `D⁺_tors` ([Stacks, Tag 0F7L]). -/
-theorem isZero_inverseImage_homology_derivedLowerShriek_of_geometricFibres (Λ : Type) [Ring Λ]
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : CompactificationOf (Over.mk f))
+theorem isZero_inverseImage_homology_derivedLowerShriek_of_geometricFibres (Λ : Type) [_root_.Ring Λ]
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (m : ℕ) (hm : 0 < m) (hK : m • 𝟙 K = 0)
     (q : ℤ) {U : Scheme.{u}} (jU : U ⟶ Y)
     (h : ∀ y : U, IsZero ((DerivedCategory.Plus.homologyFunctor _ q).obj
-      ((derivedLowerShriek.{u, 0} (pullback.snd f ((GeometricPoint.ofPoint U y).hom ≫ jU))
-        (j.baseChange (IsPullback.of_hasPullback f ((GeometricPoint.ofPoint U y).hom ≫ jU))) Λ).obj
+      ((derivedLowerShriek.{u, 0} (pullback.snd f ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU))
+        (j.baseChange (IsPullback.of_hasPullback f ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU))) Λ).obj
         ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ
-          (pullback.fst f ((GeometricPoint.ofPoint U y).hom ≫ jU))).obj K)))) :
+          (pullback.fst f ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU))).obj K)))) :
     IsZero ((etaleModuleInverseImage.{u, 0} Λ jU).obj
       ((DerivedCategory.Plus.homologyFunctor _ q).obj
         ((derivedLowerShriek.{u, 0} f j Λ).obj K))) := by
   refine isZero_of_forall_isZero_etaleModuleInverseImage Λ
-    (fun y : U => (GeometricPoint.ofPoint U y).hom) (iUnion_range_geometricPoint_ofPoint U) _
+    (fun y : U => (AlgebraicGeometry.GeometricPoint.ofPoint U y).hom) (iUnion_range_geometricPoint_ofPoint U) _
     fun y => ?_
-  let s := (GeometricPoint.ofPoint U y).hom ≫ jU
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU
   let sq := IsPullback.of_hasPullback f s
   have := isIso_derivedLowerShriekBaseChange_app Λ sq j K
     (isTorsionPlus_of_nsmul_id_eq_zero K m hm hK)
@@ -90,7 +90,7 @@ theorem isZero_inverseImage_homology_derivedLowerShriek_of_geometricFibres (Λ :
     ((derivedLowerShriek.{u, 0} f j Λ).obj K) q
   exact ((h y).of_iso ((DerivedCategory.Plus.homologyFunctor _ q).mapIso
     (asIso ((derivedLowerShriekBaseChange.{u, 0} Λ sq j).app K)).symm ≪≫ e).symm).of_iso
-    ((etaleModuleInverseImageCompIso Λ (GeometricPoint.ofPoint U y).hom jU).app _).symm
+    ((etaleModuleInverseImageCompIso Λ (AlgebraicGeometry.GeometricPoint.ofPoint U y).hom jU).app _).symm
 
 section Tensor
 
@@ -125,8 +125,8 @@ in the finite ring `Λ`. The group is the module of coinvariants of the twisted 
 representation `M_η̄ ⊗ L_ψ(x s)` of `π₁(V_Ω)`. -/
 def FourierFibreCoinvariantVanishingInput : Prop :=
   ∀ (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-    (B : BigEtaleSite.{u})
-    (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj
       (cover k (Polynomial k) Polynomial.X)),
     ∑ a : k, ψ a = 0 → IsUnit (Fintype.card k : Λ) →
     ∀ {V : Scheme.{u}} (jV : V ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion jV] [Nonempty V]
@@ -134,21 +134,21 @@ def FourierFibreCoinvariantVanishingInput : Prop :=
       Stacks.ConstantSheaf.IsLocallyConstantWith Λ V.smallEtaleTopology
         (fun E => Module.Finite Λ E) M →
       ∃ (U : Scheme.{u}) (jU : U ⟶ Spec (.of (Polynomial k))), IsOpenImmersion jU ∧ Nonempty U ∧
-        ∀ (y : U) (jc : CompactificationOf (Over.mk
+        ∀ (y : U) (jc : AlgebraicGeometry.CompactificationOf (Over.mk
           (pullback.fst (pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-              ((GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV ≫
-            pullback.snd (pullback.snd (𝔸f k) (𝔸f k)) ((GeometricPoint.ofPoint U y).hom ≫ jU)))),
+              ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV ≫
+            pullback.snd (pullback.snd (𝔸f k) (𝔸f k)) ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU)))),
           IsZero ((DerivedCategory.Plus.homologyFunctor _ 2).obj
             ((derivedLowerShriek.{u, 0} _ jc Λ).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
               ((etaleModuleInverseImage.{u, 0} Λ
                   (pullback.snd (pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-                    ((GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k))
+                    ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k))
                       jV)).obj M ⊗
                 (etaleModuleInverseImage.{u, 0} Λ
                   (pullback.fst (pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-                      ((GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV ≫
+                      ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU) ≫ pullback.fst (𝔸f k) (𝔸f k)) jV ≫
                     pullback.fst (pullback.snd (𝔸f k) (𝔸f k))
-                      ((GeometricPoint.ofPoint U y).hom ≫ jU))).obj
+                      ((AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU))).obj
                   ((etaleModuleInverseImage.{u, 0} Λ (affineLineMul k)).obj
                     (affineLineArtinSchreierSheaf k Λ ψ B p₀))))))
 
@@ -185,12 +185,12 @@ theorem fourierExtensionByZeroGenericVanishingInput_of_fibre
           (MonoidalCategory.tensorRight 𝓛) 0).app _)
   refine IsZero.of_iso ?_ ((etaleModuleInverseImage.{u, 0} Λ jU).mapIso
     ((DerivedCategory.Plus.homologyFunctor _ 2).mapIso eT))
-  have : LocallyOfFiniteType (𝔸f k) := locallyOfFiniteType_specPolynomial k
+  have : LocallyOfFiniteType (𝔸f k) := AlgebraicGeometry.locallyOfFiniteType_specPolynomial k
   refine isZero_inverseImage_homology_derivedLowerShriek_of_geometricFibres Λ pr₂ jP _
     (Nat.card Λ) Nat.card_pos ?_ 2 jU fun y => ?_
   · rw [← CategoryTheory.Functor.map_id (DerivedCategory.Plus.singleFunctor _ 0),
       ← Functor.map_nsmul, natCard_nsmul_id_etaleModules Λ G, Functor.map_zero]
-  let s := (GeometricPoint.ofPoint U y).hom ≫ jU
+  let s := (AlgebraicGeometry.GeometricPoint.ofPoint U y).hom ≫ jU
   let f' := pullback.snd pr₂ s
   let u' := pullback.fst pr₂ s
   let j' := jP.baseChange (IsPullback.of_hasPullback pr₂ s)
@@ -218,7 +218,7 @@ theorem fourierExtensionByZeroGenericVanishingInput_of_fibre
       (isZero_etaleModuleInverseImage_extensionByZero_of_disjoint Λ _ jV hdisj M) 𝓛 hNZ).of_iso
       ((etaleModuleInverseImageCompIso Λ iZ u').app G).symm
   have h₃ : IsZero ((derivedLowerShriek.{u, 0} (iZ ≫ f') (j'.restrictClosed iZ) Λ).obj
-      ((etaleModuleInverseImage.{u, 0} Λ iZ).mapDerivedCategoryPlus.obj K')) :=
+      ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ iZ)).obj K')) :=
     (derivedLowerShriek.{u, 0} (iZ ≫ f') (j'.restrictClosed iZ) Λ).map_isZero
       (((DerivedCategory.Plus.singleFunctor _ 0).map_isZero hGZ).of_iso
         ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle
@@ -242,7 +242,7 @@ theorem fourierExtensionByZeroGenericVanishingInput_of_fibre
       MonoidalCategory.whiskerRightIso e₄ _
   have h₁ : IsZero ((DerivedCategory.Plus.homologyFunctor _ 2).obj
       ((derivedLowerShriek.{u, 0} (ι ≫ f') (j'.restrictOpen ι) Λ).obj
-        ((etaleModuleRestriction.{u, 0} Λ ι).mapDerivedCategoryPlus.obj K'))) :=
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, 0} Λ ι)).obj K'))) :=
     (hfib y (j'.restrictOpen ι)).of_iso ((DerivedCategory.Plus.homologyFunctor _ 2).mapIso
       ((derivedLowerShriek.{u, 0} (ι ≫ f') (j'.restrictOpen ι) Λ).mapIso
         ((Stacks.DerivedFunctor.exactMapDerivedCategoryPlusSingle

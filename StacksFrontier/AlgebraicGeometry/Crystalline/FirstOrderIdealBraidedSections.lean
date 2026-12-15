@@ -60,11 +60,12 @@ factors in the original order follows from the corresponding identity about this
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory Opposite
+open _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -190,3 +191,4 @@ end Crystalline
 end
 
 end
+end Stacks

@@ -92,7 +92,7 @@ of homomorphisms of graded rings is the composite of the localizations; this is
 `Localization.localRingHom_comp`, and it is the whole mathematical content of the functoriality of
 the twist comparison. -/
 theorem fibreMap_comp (y : ProjectiveSpectrum 𝒞)
-    (z : ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun (ψ.comp φ) hψφ y)) :
+    (z : AlgebraicGeometry.ProjectiveSpectrum.Proj.ModuleFiber (M := A) 𝒜 (ProjectiveSpectrum.comapFun (ψ.comp φ) hψφ y)) :
     fibreMap (ψ.comp φ) hψφ y z
       = fibreMap ψ hψ y (fibreMap φ hφ (ProjectiveSpectrum.comapFun ψ hψ y) z) :=
   DFunLike.congr_fun (Localization.localRingHom_comp
@@ -107,7 +107,7 @@ homomorphisms of graded rings is, on sections over an open `U` of `Proj 𝒜`, t
 two comparisons; no identification of opens is needed, because the preimage of `U` under
 `Proj.map` of the composite *is* its two-step preimage (`comp_preimage`). -/
 theorem sectionsMap_comp (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 (twistGrading (S := A) 𝒜 n) U) :
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) U) :
     sectionsMap (ψ.comp φ) hψφ n U a
       = sectionsMap ψ hψ n (U.comap (ProjectiveSpectrum.comap φ hφ))
           (sectionsMap φ hφ n U a) :=
@@ -183,7 +183,7 @@ in the sections over the two-step preimage, and those two opens are equal only u
 equation, so the two maps of section modules do not have the same type. -/
 theorem sectionsMap_apply_eq_comp (hχ : 𝒞₊ ≤ 𝒜₊.map χ) (hcomp : χ = ψ.comp φ)
     (U : Opens (ProjectiveSpectrum.top 𝒜))
-    (a : moduleSections 𝒜 (twistGrading (S := A) 𝒜 n) U)
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections 𝒜 (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) U)
     (y : U.comap (ProjectiveSpectrum.comap χ hχ)) :
     (sectionsMap χ hχ n U a).val y
       = (sectionsMap ψ hψ n (U.comap (ProjectiveSpectrum.comap φ hφ))

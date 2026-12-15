@@ -24,16 +24,18 @@ structure in both cases, and states Stacks 05QD in full as
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Localization
 
 open Opposite
 
-variable {C D : Type*} [Category* C] [Category* D] [Preadditive C]
-  (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
+variable {C D : Type*} [Category* C] [Category* D] [CategoryTheory.Preadditive C]
+  (L : C ⥤ D) (W : CategoryTheory.MorphismProperty C) [L.IsLocalization W]
 
 /-- Two preadditive structures on a category are equal if they have the same addition
 of morphisms. -/
-private lemma preadditive_eq_of_add_eq {P₁ P₂ : Preadditive D}
+private lemma preadditive_eq_of_add_eq {P₁ P₂ : CategoryTheory.Preadditive D}
     (h : ∀ ⦃X Y : D⦄ (f g : X ⟶ Y), (letI := P₁; f + g) = (letI := P₂; f + g)) : P₁ = P₂ := by
   rcases P₁ with ⟨G₁, _, _⟩
   rcases P₂ with ⟨G₂, _, _⟩
@@ -46,19 +48,19 @@ of fractions on a preadditive category `C`, then there is at most one preadditiv
 on `D` making `L` additive. -/
 @[stacks 05QD "Uniqueness, for a left multiplicative system."]
 lemma preadditive_eq_of_hasLeftCalculusOfFractions [W.HasLeftCalculusOfFractions]
-    (P₁ P₂ : Preadditive D) (h₁ : @Functor.Additive _ _ _ _ _ P₁ L)
-    (h₂ : @Functor.Additive _ _ _ _ _ P₂ L) : P₁ = P₂ := by
-  have key : @Functor.Additive D D _ _ P₁ P₂ (𝟭 D) :=
-    (@functor_additive_iff _ _ _ _ _ L W _ _ D _ P₂ P₁ h₁ (𝟭 D)).2 ⟨h₂.map_add⟩
+    (P₁ P₂ : CategoryTheory.Preadditive D) (h₁ : @CategoryTheory.Functor.Additive _ _ _ _ _ P₁ L)
+    (h₂ : @CategoryTheory.Functor.Additive _ _ _ _ _ P₂ L) : P₁ = P₂ := by
+  have key : @CategoryTheory.Functor.Additive D D _ _ P₁ P₂ (𝟭 D) :=
+    (@CategoryTheory.Localization.functor_additive_iff _ _ _ _ _ L W _ _ D _ P₂ P₁ h₁ (𝟭 D)).2 ⟨h₂.map_add⟩
   exact preadditive_eq_of_add_eq fun _ _ _ _ ↦ key.map_add
 
 /-- The preadditive structure on `D`, when `L : C ⥤ D` is a localization functor,
 `C` is preadditive and there is a right calculus of fractions. It is obtained by
 applying `Localization.preadditive` to `L.op`. -/
 @[instance_reducible]
-noncomputable def preadditive' [W.HasRightCalculusOfFractions] : Preadditive D :=
-  letI := preadditive L.op W.op
-  { homGroup X Y := Equiv.addCommGroup (opEquiv (op Y) (op X)).symm
+noncomputable def preadditive' [W.HasRightCalculusOfFractions] : CategoryTheory.Preadditive D :=
+  letI := CategoryTheory.Localization.preadditive L.op W.op
+  { homGroup X Y := Equiv.addCommGroup (CategoryTheory.opEquiv (op Y) (op X)).symm
     add_comp _ _ _ f f' g :=
       Quiver.Hom.op_inj (CategoryTheory.Preadditive.comp_add _ _ _ g.op f.op f'.op)
     comp_add _ _ _ f g g' :=
@@ -70,9 +72,9 @@ noncomputable def preadditive' [W.HasRightCalculusOfFractions] : Preadditive D :
 lemma functor_additive' [W.HasRightCalculusOfFractions] :
     letI := preadditive' L W
     L.Additive :=
-  letI := preadditive L.op W.op
-  haveI := functor_additive L.op W.op
-  @Functor.Additive.mk _ _ _ _ _ (preadditive' L W) L fun {_ _ f g} ↦
+  letI := CategoryTheory.Localization.preadditive L.op W.op
+  haveI := CategoryTheory.Localization.functor_additive L.op W.op
+  @CategoryTheory.Functor.Additive.mk _ _ _ _ _ (preadditive' L W) L fun {_ _ f g} ↦
     Quiver.Hom.op_inj (L.op.map_add (f := f.op) (g := g.op))
 
 /-- If `L : C ⥤ D` is a localization functor for a morphism property `W` with a right calculus
@@ -80,14 +82,14 @@ of fractions on a preadditive category `C`, then there is at most one preadditiv
 on `D` making `L` additive. -/
 @[stacks 05QD "Uniqueness, for a right multiplicative system."]
 lemma preadditive_eq_of_hasRightCalculusOfFractions [W.HasRightCalculusOfFractions]
-    (P₁ P₂ : Preadditive D) (h₁ : @Functor.Additive _ _ _ _ _ P₁ L)
-    (h₂ : @Functor.Additive _ _ _ _ _ P₂ L) : P₁ = P₂ := by
-  let Q₁ : Preadditive Dᵒᵖ := @instPreadditiveOpposite D _ P₁
-  let Q₂ : Preadditive Dᵒᵖ := @instPreadditiveOpposite D _ P₂
+    (P₁ P₂ : CategoryTheory.Preadditive D) (h₁ : @CategoryTheory.Functor.Additive _ _ _ _ _ P₁ L)
+    (h₂ : @CategoryTheory.Functor.Additive _ _ _ _ _ P₂ L) : P₁ = P₂ := by
+  let Q₁ : CategoryTheory.Preadditive Dᵒᵖ := @CategoryTheory.instPreadditiveOpposite D _ P₁
+  let Q₂ : CategoryTheory.Preadditive Dᵒᵖ := @CategoryTheory.instPreadditiveOpposite D _ P₂
   have h : Q₁ = Q₂ := preadditive_eq_of_hasLeftCalculusOfFractions L.op W.op Q₁ Q₂
-    (@Functor.op_additive C _ _ D _ P₁ L h₁) (@Functor.op_additive C _ _ D _ P₂ L h₂)
+    (@CategoryTheory.Functor.op_additive C _ _ D _ P₁ L h₁) (@CategoryTheory.Functor.op_additive C _ _ D _ P₂ L h₂)
   refine preadditive_eq_of_add_eq fun X Y f g ↦ ?_
-  exact congrArg (fun P : Preadditive Dᵒᵖ ↦ (letI := P; f.op + g.op).unop) h
+  exact congrArg (fun P : CategoryTheory.Preadditive Dᵒᵖ ↦ (letI := P; f.op + g.op).unop) h
 
 /-- Let `C` be a preadditive category and `W` a morphism property on `C` with a left or a right
 calculus of fractions (i.e. a left or right multiplicative system), and let `L : C ⥤ D` be a
@@ -96,11 +98,12 @@ preadditive structure on `D` such that `L` is additive. -/
 @[stacks 05QD]
 theorem existsUnique_preadditive_functor_additive
     (hW : W.HasLeftCalculusOfFractions ∨ W.HasRightCalculusOfFractions) :
-    ∃! P : Preadditive D, @Functor.Additive _ _ _ _ _ P L := by
+    ∃! P : CategoryTheory.Preadditive D, @CategoryTheory.Functor.Additive _ _ _ _ _ P L := by
   rcases hW with hW | hW
-  · exact ⟨preadditive L W, functor_additive L W, fun P hP ↦
-      preadditive_eq_of_hasLeftCalculusOfFractions L W P _ hP (functor_additive L W)⟩
+  · exact ⟨CategoryTheory.Localization.preadditive L W, CategoryTheory.Localization.functor_additive L W, fun P hP ↦
+      preadditive_eq_of_hasLeftCalculusOfFractions L W P _ hP (CategoryTheory.Localization.functor_additive L W)⟩
   · exact ⟨preadditive' L W, functor_additive' L W, fun P hP ↦
       preadditive_eq_of_hasRightCalculusOfFractions L W P _ hP (functor_additive' L W)⟩
 
 end CategoryTheory.Localization
+end Stacks

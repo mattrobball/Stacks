@@ -65,39 +65,42 @@ used, so no locality of the property for the étale precoverage is needed here.
 * [Stacks Project, Tag 0DMY](https://stacks.math.columbia.edu/tag/0DMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The space of points of a quasi-compact locally Noetherian algebraic space over `S` has
 finitely many connected components, being a Noetherian topological space. -/
 theorem finite_connectedComponents_points (hF : IsAlgebraicSpace B S hS F)
     (hqc : IsQuasiCompactSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T)) :
+    (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)) :
     Finite (ConnectedComponents (points B S hS F)) :=
   have _ : NoetherianSpace (points B S hS F) :=
     noetherianSpace_of_isQuasiCompact_of_isLocallyNoetherian B S hS _ hF hqc hN
-  NoetherianSpace.finite_connectedComponents _
+  TopologicalSpace.NoetherianSpace.finite_connectedComponents _
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Factorization
 
 attribute [local instance] pointTopology
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of k)))
-    (X : (BigFppfOver B (Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hS)ᵒᵖ ⥤ Type u)
 
 /-- **The componentwise factorization of Tag 0DMY, conditional only on artinianness of the
 ring of global functions.**  The global functions of a quasi-compact locally Noetherian
@@ -114,14 +117,14 @@ The remaining hypothesis is artinianness of the whole ring of global functions, 
 Tag 0DMY gets from its own finite-dimensionality clause, part (1); for a proper space over a
 field it is `AlgebraicGeometry.Space.isArtinianRing_globalFunctions_of_isProper_of_field`. -/
 theorem nonempty_componentwiseArtinianFactorization_of_isQuasiCompactSpace
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hS X)
-    (hqc : IsQuasiCompactSpace B (Spec (.of k)) hS X)
-    (hN : HasEtaleLocalProperty B (Spec (.of k)) hS X
-      (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hart : IsArtinianRing (globalFunctions B (Spec (.of k)) hS X)) :
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
+    (hqc : IsQuasiCompactSpace B (AlgebraicGeometry.Spec (.of k)) hS X)
+    (hN : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hS X
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hart : IsArtinianRing (globalFunctions B (AlgebraicGeometry.Spec (.of k)) hS X)) :
     Nonempty (ComponentwiseArtinianFactorization k B hS X) :=
-  have _ : Finite (ConnectedComponents (points B (Spec (.of k)) hS X)) :=
-    finite_connectedComponents_points B (Spec (.of k)) hS hX hqc hN
+  have _ : Finite (ConnectedComponents (points B (AlgebraicGeometry.Spec (.of k)) hS X)) :=
+    finite_connectedComponents_points B (AlgebraicGeometry.Spec (.of k)) hS hX hqc hN
   nonempty_componentwiseArtinianFactorization k B hS X hX hart
 
 end Factorization
@@ -129,3 +132,4 @@ end Factorization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

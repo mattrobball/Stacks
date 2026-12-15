@@ -62,17 +62,19 @@ Chow's lemma for algebraic spaces and the case of schemes, see
 * [Stacks Project, Tag 0AC8](https://stacks.math.columbia.edu/tag/0AC8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
 
 /-- Clopen sets of points of the base changes of `g = pullback.snd f t` along étale morphisms
@@ -80,8 +82,8 @@ descend, when `f_*𝒪_X = 𝒪_Y` and `t : h_W ⟶ Y` is étale. -/
 theorem forall_isClopen_eq_preimage_pullback_snd (f : X ⟶ Y)
     (hf : IsIso (smallEtaleRingedToposHom B S hS f).fSharp) {W : BigFppfOver B S hS}
     (t : yoneda.obj W ⟶ Y.obj) (ht : IsEtale B S hS t) (T : BigFppfOver B S hS) (τ : T ⟶ W)
-    (hτ : Etale ((BigFppfOver.toScheme B S hS).map τ))
-    (A : Set (points B S hS (pullback (pullback.snd f.hom t) (yoneda.map τ))))
+    (hτ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ))
+    (A : Set (points B S hS (Limits.pullback (pullback.snd f.hom t) (yoneda.map τ))))
     (hA : IsClopen A) :
     ∃ D : Set ((BigFppfOver.toScheme B S hS).obj T), ∀ x, x ∈ A ↔
       pointsToScheme B S hS T (pointsMap B S hS _
@@ -91,7 +93,7 @@ theorem forall_isClopen_eq_preimage_pullback_snd (f : X ⟶ Y)
   have sq : IsPullback (chartBaseChange B S hS f V).obj.hom.hom
       (chartBaseChangeProjection B S hS f V).hom f.hom (yoneda.map τ ≫ t) :=
     (isPullback_chartBaseChangeProjection B S hS f V).flip
-  let Φ : pullback (pullback.snd f.hom t) (yoneda.map τ) ≅
+  let Φ : Limits.pullback (pullback.snd f.hom t) (yoneda.map τ) ≅
       (chartBaseChangeSpace B S hS f V).obj :=
     pullbackLeftPullbackSndIso f.hom t (yoneda.map τ) ≪≫ sq.isoPullback.symm
   have hΦ : Φ.hom ≫ (chartBaseChangeProjection B S hS f V).hom =
@@ -128,7 +130,7 @@ theorem connectedPullback_of_isProper_of_isIso_fSharp_unconditional (f : X ⟶ Y
   set t : yoneda.obj W ⟶ Y.obj := e.inv ≫ U.toBase
   have ht : IsEtale B S hS t := isEtale_comp B S hS (isEtale_of_isIso B S hS e.inv) U.etale_toBase
   have hYW := isAlgebraicSpace_yoneda B S hS W
-  set XW := pullback f.hom t
+  set XW := Limits.pullback f.hom t
   set g := pullback.snd f.hom t
   have sqW : IsPullback (pullback.fst f.hom t) g f.hom t := IsPullback.of_hasPullback _ _
   have hXW : IsAlgebraicSpace B S hS XW :=
@@ -139,7 +141,7 @@ theorem connectedPullback_of_isProper_of_isIso_fSharp_unconditional (f : X ⟶ Y
   -- the set-theoretic fibre over `w`
   have hpw : pointsToScheme B S hS W (p.class B S hS (yoneda.obj W)) = w := by
     rw [pointsToScheme_class]
-    exact Scheme.fromSpecResidueField_apply w _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply w _
   have hZ : setFibre B S hS g p =
       {x | pointsToScheme B S hS W (pointsMap B S hS XW g x) = w} := by
     ext x
@@ -224,3 +226,4 @@ theorem steinFactorization_general_complete (f : X ⟶ Y) (hf : IsProper B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

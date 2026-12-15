@@ -182,12 +182,12 @@ perfect object of `D(𝒪_X)`. Then the cohomology sheaves of `E` are coherent a
 `X` is Noetherian, being quasi-compact and locally of finite type over a Noetherian scheme, so
 this is [Stacks, Tag 0FXU] with its two conclusions read as a bound below and a bound above. -/
 @[sga "6 0 3.1" "partial"]
-theorem isCoherent_homology_and_bounds_of_isPerfect [IsNoetherian S] [LocallyOfFiniteType f]
+theorem isCoherent_homology_and_bounds_of_isPerfect [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f]
     [QuasiCompact f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
-    (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent) ∧
+    (∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E))) ∧
       ∃ a b : ℤ, E.IsGE a ∧ E.IsLE b := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   obtain ⟨⟨⟨a, hlo⟩, ⟨b, hhi⟩⟩, hcoh⟩ :=
     Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X E hE
   exact ⟨hcoh, a, b, (DerivedCategory.isGE_iff E a).2 hlo, (DerivedCategory.isLE_iff E b).2 hhi⟩
@@ -215,7 +215,7 @@ of D(𝒪_S), proved under the source's own hypotheses and no others",
 -- where the bare `@[stacks 0B6G]` sits on
 -- `isPerfect_derivedPushforward_of_isPerfect`; this clause is kept because the statement under it
 -- is true, unconditional, and the input that proof consumes.
-theorem isPseudoCoherent_derivedPushforward_of_isPerfect [IsNoetherian S]
+theorem isPseudoCoherent_derivedPushforward_of_isPerfect [AlgebraicGeometry.IsNoetherian S]
     [AlgebraicGeometry.Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
@@ -263,7 +263,7 @@ appeal to [Stacks, Tag 02O5] is discharged here, not assumed. -/
 -- statement, which is where the tag is registered, is
 -- `Stacks.AlgebraicGeometry.PerfectProperDirectImage.isPerfect_derivedPushforward_of_isPerfect`.
 theorem isPerfect_derivedPushforward_of_isPerfect_of_locallyHasFiniteTorDimension
-    [IsNoetherian S] [AlgebraicGeometry.Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (htor : Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension S.toRingedSpace
       ((derivedPushforwardModules f).obj E)) :
@@ -295,7 +295,7 @@ open of the base, which is what the Mayer--Vietoris induction over a finite affi
 -- as `...hasFiniteTorDimension_derivedPushforward_affineOpen`, and this theorem fed with it is the
 -- unconditional `...isPerfect_derivedPushforward_of_isPerfect` registered there.
 theorem isPerfect_derivedPushforward_of_isPerfect_of_forall_affineOpen
-    [IsNoetherian S] [AlgebraicGeometry.Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.Perfect f] [IsProper f] (E : DerivedCategory X.Modules)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E)
     (htor' : ∀ V : S.affineOpens,
       Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension

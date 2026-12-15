@@ -14,6 +14,7 @@ the instance `AlgebraicClosure.isAlgClosure`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- **Stacks 09GT**.
@@ -23,3 +24,4 @@ Every field `k` has an algebraic closure: there is a field `K` with a `k`-algebr
 theorem exists_isAlgClosure (k : Type u) [Field k] :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra k K), IsAlgClosure k K :=
   ⟨AlgebraicClosure k, inferInstance, inferInstance, inferInstance⟩
+end Stacks

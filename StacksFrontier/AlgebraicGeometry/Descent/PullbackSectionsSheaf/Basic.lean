@@ -50,10 +50,11 @@ presieve of `Scheme.{u}`.
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,8 +65,8 @@ fpqc covering family `f i : X i ⟶ S` and all quasi-coherent modules `M` and `N
 morphisms `M ⟶ N` back along the family is a bijection onto the morphisms of the associated
 descent data. -/
 def FpqcDescentOfQuasicoherentHoms : Prop :=
-  ∀ ⦃S : Scheme.{u}⦄ ⦃I : Type (u + 1)⦄ ⦃X : I → Scheme.{u}⦄ (f : ∀ i, X i ⟶ S),
-    Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S →
+  ∀ ⦃S : AlgebraicGeometry.Scheme.{u}⦄ ⦃I : Type (u + 1)⦄ ⦃X : I → AlgebraicGeometry.Scheme.{u}⦄ (f : ∀ i, X i ⟶ S),
+    Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
     ∀ M N : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory,
       Function.Bijective
         (((SheafOfModules.isQuasicoherent S.ringCatSheaf).ι ⋙
@@ -73,7 +74,7 @@ def FpqcDescentOfQuasicoherentHoms : Prop :=
 
 /-- The action on morphisms of the composite of the inclusion of the quasi-coherent modules with
 `CategoryTheory.Pseudofunctor.toDescentData` is the composite of the two actions. -/
-lemma ι_comp_toDescentData_map {S : Scheme.{u}} {I : Type*} {X : I → Scheme.{u}}
+lemma ι_comp_toDescentData_map {S : AlgebraicGeometry.Scheme.{u}} {I : Type*} {X : I → AlgebraicGeometry.Scheme.{u}}
     (f : ∀ i, X i ⟶ S)
     (M N : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
     ((SheafOfModules.isQuasicoherent S.ringCatSheaf).ι ⋙
@@ -85,8 +86,8 @@ lemma ι_comp_toDescentData_map {S : Scheme.{u}} {I : Type*} {X : I → Scheme.{
 descent functor on quasi-coherent modules is fully faithful for every fpqc covering family, then
 morphisms of quasi-coherent modules descend along fpqc covering families. -/
 theorem fpqcDescentOfQuasicoherentHoms_of_fullyFaithful
-    (h : ∀ ⦃S : Scheme.{u}⦄ ⦃I : Type (u + 1)⦄ ⦃X : I → Scheme.{u}⦄ (f : ∀ i, X i ⟶ S),
-      Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S →
+    (h : ∀ ⦃S : AlgebraicGeometry.Scheme.{u}⦄ ⦃I : Type (u + 1)⦄ ⦃X : I → AlgebraicGeometry.Scheme.{u}⦄ (f : ∀ i, X i ⟶ S),
+      Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
       Nonempty (canonicalDescentFunctor f).FullyFaithful) :
     FpqcDescentOfQuasicoherentHoms.{u} := by
   intro S I X f hfpqc M N
@@ -103,9 +104,9 @@ theorem fpqcDescentOfQuasicoherentHoms_of_fullyFaithful
 canonical descent functor on quasi-coherent modules is fully faithful for every fpqc covering
 family. -/
 theorem nonempty_fullyFaithful_of_fpqcDescentOfQuasicoherentHoms
-    (hd : FpqcDescentOfQuasicoherentHoms.{u}) {S : Scheme.{u}} {I : Type (u + 1)}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hfpqc : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S) :
+    (hd : FpqcDescentOfQuasicoherentHoms.{u}) {S : AlgebraicGeometry.Scheme.{u}} {I : Type (u + 1)}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hfpqc : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) :
     Nonempty (canonicalDescentFunctor f).FullyFaithful :=
   Stacks.Descent.nonempty_fullyFaithful_canonicalDescentFunctor (hd f hfpqc)
 
@@ -113,9 +114,9 @@ theorem nonempty_fullyFaithful_of_fpqcDescentOfQuasicoherentHoms
 and `N` and an fpqc covering family `f`, the action of
 `CategoryTheory.Pseudofunctor.toDescentData f` on morphisms `M ⟶ N` is bijective. -/
 theorem bijective_toDescentData_map_of_fpqcDescent
-    (hd : FpqcDescentOfQuasicoherentHoms.{u}) {S : Scheme.{u}} {I : Type (u + 1)}
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fpqcPrecoverage.{u} S)
+    (hd : FpqcDescentOfQuasicoherentHoms.{u}) {S : AlgebraicGeometry.Scheme.{u}} {I : Type (u + 1)}
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (M N : S.Modules) [M.IsQuasicoherent] [N.IsQuasicoherent] :
     Function.Bijective ((modulePullbackPseudofunctor.toDescentData f).map : (M ⟶ N) → _) := by
   have hcomp := hd f hf ⟨M, inferInstance⟩ ⟨N, inferInstance⟩
@@ -126,10 +127,10 @@ theorem bijective_toDescentData_map_of_fpqcDescent
         (SheafOfModules.isQuasicoherent S.ringCatSheaf)).map_bijective
           ⟨M, inferInstance⟩ ⟨N, inferInstance⟩)).1 hcomp
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 private theorem isSheafFor_presheafHom_base (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (R : Presieve S) (hR : R ∈ Scheme.fpqcPrecoverage.{u} S)
+    (R : Presieve S) (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (M N : S.Modules) [M.IsQuasicoherent] [N.IsQuasicoherent] :
     Presieve.IsSheafFor (modulePullbackPseudofunctor.presheafHom M N)
       ((Sieve.overEquiv (Over.mk (𝟙 S))).symm (Sieve.generate R)).arrows := by
@@ -149,13 +150,13 @@ private theorem isSheafFor_presheafHom_base (hd : FpqcDescentOfQuasicoherentHoms
 
 private theorem isSheafFor_presheafHom (hd : FpqcDescentOfQuasicoherentHoms.{u})
     (T : Over S) (R : Presieve T.left)
-    (hR : R ∈ Scheme.fpqcPrecoverage.{u} T.left)
+    (hR : R ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T.left)
     (M N : S.Modules) [M.IsQuasicoherent] [N.IsQuasicoherent] :
     Presieve.IsSheafFor (modulePullbackPseudofunctor.presheafHom M N)
       ((Sieve.overEquiv T).symm (Sieve.generate R)).arrows := by
   obtain ⟨T, a, rfl⟩ := T.mk_surjective
   have h := isSheafFor_presheafHom_base hd R hR
-    ((Scheme.Modules.pullback a).obj M) ((Scheme.Modules.pullback a).obj N)
+    ((AlgebraicGeometry.Scheme.Modules.pullback a).obj M) ((AlgebraicGeometry.Scheme.Modules.pullback a).obj N)
   change Presieve.IsSheafFor
     (modulePullbackPseudofunctor.presheafHom
       ((modulePullbackPseudofunctor.map a.op.toLoc).toFunctor.obj M)
@@ -181,10 +182,10 @@ over `S` sending `T ⟶ S` to the morphisms `T^* M ⟶ T^* N` is a sheaf for the
 topology. -/
 theorem isSheaf_presheafHom (hd : FpqcDescentOfQuasicoherentHoms.{u})
     (M N : S.Modules) [M.IsQuasicoherent] [N.IsQuasicoherent] :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S)
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)
       (modulePullbackPseudofunctor.presheafHom M N) := by
   rw [isSheaf_iff_isSheaf_of_type,
-    show Scheme.fpqcTopology.{u} = Scheme.fpqcPrecoverage.{u}.toGrothendieck from rfl,
+    show AlgebraicGeometry.Scheme.fpqcTopology.{u} = AlgebraicGeometry.Scheme.fpqcPrecoverage.{u}.toGrothendieck from rfl,
     over_toGrothendieck_eq_toGrothendieck_comap_forget,
     ← Precoverage.toGrothendieck_toPretopology_eq_toGrothendieck,
     Presieve.isSheaf_pretopology]
@@ -206,9 +207,9 @@ private theorem isSheaf_over_of_le {C : Type*} [Category* C]
 /-- Under `AlgebraicGeometry.FpqcDescentOfQuasicoherentHoms`, the pullback-sections presheaf of
 a quasi-coherent module satisfies the sheaf condition for every fpqc covering. -/
 theorem quasiCoherentPresheaf_isSheaf_fpqc (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over S) (quasiCoherentPresheafFunctor S F) :=
-  Presheaf.isSheaf_of_isSheaf_comp (Scheme.fpqcTopology.over S)
+    (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over S) (quasiCoherentPresheafFunctor S F) :=
+  Presheaf.isSheaf_of_isSheaf_comp (AlgebraicGeometry.Scheme.fpqcTopology.over S)
     (quasiCoherentPresheafFunctor S F) (CategoryTheory.forget AddCommGrpCat)
     ((Presheaf.isSheaf_of_iso_iff (quasiCoherentPresheafIsoPresheafHom F)).mpr
       (isSheaf_presheafHom hd (Scheme.unitModule S) F))
@@ -216,16 +217,16 @@ theorem quasiCoherentPresheaf_isSheaf_fpqc (hd : FpqcDescentOfQuasicoherentHoms.
 /-- Under `AlgebraicGeometry.FpqcDescentOfQuasicoherentHoms`, the pullback-sections presheaf of
 a quasi-coherent module satisfies the sheaf condition for every Zariski covering. -/
 theorem quasiCoherentPresheaf_isSheaf_zariski (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf (Scheme.zariskiTopology.over S) (quasiCoherentPresheafFunctor S F) :=
-  isSheaf_over_of_le Scheme.zariskiTopology_le_fpqcTopology S _
+    (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.zariskiTopology.over S) (quasiCoherentPresheafFunctor S F) :=
+  isSheaf_over_of_le AlgebraicGeometry.Scheme.zariskiTopology_le_fpqcTopology S _
     (quasiCoherentPresheaf_isSheaf_fpqc hd S F)
 
 /-- Under `AlgebraicGeometry.FpqcDescentOfQuasicoherentHoms`, the pullback-sections presheaf of
 a quasi-coherent module satisfies the sheaf condition for every étale covering. -/
 theorem quasiCoherentPresheaf_isSheaf_etale (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf (Scheme.etaleTopology.over S) (quasiCoherentPresheafFunctor S F) :=
+    (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.etaleTopology.over S) (quasiCoherentPresheafFunctor S F) :=
   isSheaf_over_of_le
     (Precoverage.toGrothendieck_mono Scheme.etalePrecoverage_le_fpqcPrecoverage) S _
     (quasiCoherentPresheaf_isSheaf_fpqc hd S F)
@@ -233,8 +234,8 @@ theorem quasiCoherentPresheaf_isSheaf_etale (hd : FpqcDescentOfQuasicoherentHoms
 /-- Under `AlgebraicGeometry.FpqcDescentOfQuasicoherentHoms`, the pullback-sections presheaf of
 a quasi-coherent module satisfies the sheaf condition for every smooth covering. -/
 theorem quasiCoherentPresheaf_isSheaf_smooth (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf ((Scheme.grothendieckTopology (@Smooth)).over S)
+    (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
+    Presheaf.IsSheaf ((AlgebraicGeometry.Scheme.grothendieckTopology (@AlgebraicGeometry.Smooth)).over S)
       (quasiCoherentPresheafFunctor S F) :=
   isSheaf_over_of_le
     (Precoverage.toGrothendieck_mono Scheme.smoothPrecoverage_le_fpqcPrecoverage) S _
@@ -243,8 +244,8 @@ theorem quasiCoherentPresheaf_isSheaf_smooth (hd : FpqcDescentOfQuasicoherentHom
 /-- Under `AlgebraicGeometry.FpqcDescentOfQuasicoherentHoms`, the pullback-sections presheaf of
 a quasi-coherent module satisfies the sheaf condition for every syntomic covering. -/
 theorem quasiCoherentPresheaf_isSheaf_syntomic (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf ((Scheme.grothendieckTopology (@Syntomic)).over S)
+    (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
+    Presheaf.IsSheaf ((AlgebraicGeometry.Scheme.grothendieckTopology (@Syntomic)).over S)
       (quasiCoherentPresheafFunctor S F) :=
   isSheaf_over_of_le
     (Precoverage.toGrothendieck_mono Scheme.syntomicPrecoverage_le_fpqcPrecoverage) S _
@@ -253,11 +254,12 @@ theorem quasiCoherentPresheaf_isSheaf_syntomic (hd : FpqcDescentOfQuasicoherentH
 /-- Under `AlgebraicGeometry.FpqcDescentOfQuasicoherentHoms`, the pullback-sections presheaf of
 a quasi-coherent module satisfies the sheaf condition for every fppf covering. -/
 theorem quasiCoherentPresheaf_isSheaf_fppf (hd : FpqcDescentOfQuasicoherentHoms.{u})
-    (S : Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf (Scheme.fppfTopology.over S) (quasiCoherentPresheafFunctor S F) :=
-  isSheaf_over_of_le Scheme.fppfTopology_le_fpqcTopology S _
+    (S : AlgebraicGeometry.Scheme.{u}) (F : S.Modules) [F.IsQuasicoherent] :
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fppfTopology.over S) (quasiCoherentPresheafFunctor S F) :=
+  isSheaf_over_of_le AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology S _
     (quasiCoherentPresheaf_isSheaf_fpqc hd S F)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,9 +56,10 @@ bakes that model into its own type; see the note in
 * [Stacks Project, Tag 0C0F](https://stacks.math.columbia.edu/tag/0C0F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -196,3 +197,4 @@ theorem isNormalizedDualizingComplex_derivedHom
 end Dualizing
 
 end
+end Stacks

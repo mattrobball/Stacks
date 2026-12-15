@@ -26,9 +26,10 @@ the `k`-linear form of the second display of [Stacks Project, Tag 0DY9].
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -125,7 +126,7 @@ theorem snd_mul_of_fst_eq_zero (x y : (coordBase (Λ := Λ) V : Type u))
 noncomputable def kerTopLinearEquiv :
     RingHom.ker (topComorphism (residueSpecMap (coordBase (Λ := Λ) V)).toLRSHom.toShHom)
       ≃ₗ[(baseSpec (coordBase (Λ := Λ) V)).presheaf.obj (op ⊤)]
-      ((SheafOfModules.evaluation
+      ((_root_.SheafOfModules.evaluation
         (structureSheafRing (baseSpec (coordBase (Λ := Λ) V)).toRingedSpace) (op ⊤)).obj
         ((RingedSpaceModuleAdjunction.modulePushforward
           (residueSpecMap (coordBase (Λ := Λ) V)).toLRSHom.toShHom).obj (tildeCoeff V))) where
@@ -178,10 +179,11 @@ noncomputable def coordConormalIso :
 /-- **`f^* 𝒥 ≅ 𝒪_X ⊗_k V` for the closed point of `Spec k[V]`.** -/
 noncomputable def coordPulledIdealIso (X : Over (Spec (CommRingCat.of k))) :
     SchemeDeformationCategory.pulledIdeal (coordBase (Λ := Λ) V) X ≅
-      (coefficientSheafFunctor X.hom).obj V :=
+      (AlgebraicGeometry.coefficientSheafFunctor X.hom).obj V :=
   (RingedSpaceModuleAdjunction.modulePullback X.hom.toLRSHom.toShHom).mapIso (coordConormalIso V) ≪≫
     ((Stacks.ProjectiveBundleQuotients.pullbackIso X.hom).app _).symm
 
 end Deformation.Examples
 
 end
+end Stacks

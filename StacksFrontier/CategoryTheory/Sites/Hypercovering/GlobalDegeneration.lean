@@ -109,7 +109,7 @@ variable {D : Type*} {Rel : D → D → Type*}
 
 /-- **A composite of two refinements acts on a page as the composite of what each does**, read on
 an element, for a family of spectral sequences with a composition of refinements. -/
-lemma rel_map_comp_apply (E : D → CohomologicalSpectralSequenceNat AddCommGrpCat.{t} 2)
+lemma _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.rel_map_comp_apply (E : D → CohomologicalSpectralSequenceNat AddCommGrpCat.{t} 2)
     (Φ : ∀ {K L : D}, Rel K L → (E K ⟶ E L))
     (relComp : ∀ {K L M : D}, Rel K L → Rel L M → Rel K M)
     (hrelComp : ∀ {K L M : D} (g₁ : Rel K L) (g₂ : Rel L M),
@@ -138,7 +138,7 @@ The composite to `E_r^{n,0}` is the composite to `E_{r-1}^{n,0}` followed by one
 epimorphism, whose kernel is the image of the differential into `(n, 0)` on the page `r - 1`; the
 source of that differential lies off the bottom row, so it dies, and with it the image on
 `E_{r-1}^{n,0}`. -/
-theorem exists_rel_map_pageTwo_eq_zero
+theorem _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.exists_rel_map_pageTwo_eq_zero
     (E : D → CohomologicalSpectralSequenceNat AddCommGrpCat.{t} 2)
     (Φ : ∀ {K L : D}, Rel K L → (E K ⟶ E L))
     (relComp : ∀ {K L M : D}, Rel K L → Rel L M → Rel K M)
@@ -151,29 +151,29 @@ theorem exists_rel_map_pageTwo_eq_zero
     (k : ℕ) :
     ∀ (r : ℤ) (hr : 2 ≤ r) (_ : 2 + (k : ℤ) = r) (K : D)
       (z : ToType (((E K).page 2 le_rfl).X (n, 0)))
-      (_ : ConcreteCategory.hom ((E K).edgeEpiSteps (n, 0) 2 r hr) z = 0),
+      (_ : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps (E K) (n, 0) 2 r hr)) z = 0),
       ∃ (L : D) (g : Rel K L),
         ConcreteCategory.hom (((Φ g).hom 2 le_rfl).f (n, 0)) z = 0 := by
   induction k with
   | zero =>
     intro r hr hk K z hz
     refine ⟨K, relId K, ?_⟩
-    rw [SpectralSequence.eq_zero_of_edgeEpiSteps_apply_eq_zero (n, 0) 2 r (by omega) z hz,
+    rw [Stacks.CategoryTheory.SpectralSequence.eq_zero_of_edgeEpiSteps_apply_eq_zero (n, 0) 2 r (by omega) z hz,
       map_zero]
   | succ k ih =>
     intro r hr hk K z hz
     have hr' : (2 : ℤ) ≤ r - 1 := by omega
-    have := hasEdgeEpiAt (E K) (n, 0) (r - 1) (by omega) hr'
-    rcases eq_zero_or_exists_d_apply_eq (E K) n (r - 1) r hr' (by omega) hr z hz with
+    have := Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAt (E K) (n, 0) (r - 1) (by omega) hr'
+    rcases Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.eq_zero_or_exists_d_apply_eq (E K) n (r - 1) r hr' (by omega) hr z hz with
       h0 | ⟨p, q, hq, zz, hzz⟩
     · exact ih (r - 1) hr' (by omega) K z h0
     · obtain ⟨L, g, hg⟩ := hdeg q hq (r - 1) hr' p K zz
       obtain ⟨M, g', hg'⟩ := ih (r - 1) hr' (by omega) L
         (ConcreteCategory.hom (((Φ g).hom 2 le_rfl).f (n, 0)) z)
-        (SpectralSequence.edgeEpiSteps_map_apply_eq_zero (Φ g) (p, q) (n, 0) 2
+        (Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_map_apply_eq_zero (Φ g) (p, q) (n, 0) 2
           (r - 1) hr' le_rfl hr' z zz hzz hg)
       exact ⟨M, relComp g g',
-        (rel_map_comp_apply E Φ relComp hrelComp 2 le_rfl g g' (n, 0) z).trans hg'⟩
+        (Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.rel_map_comp_apply E Φ relComp hrelComp 2 le_rfl g g' (n, 0) z).trans hg'⟩
 
 /-- **For a `Rel`-shaped family of first-quadrant spectral sequences of abelian groups whose terms
 off the bottom row all die after a refinement, the kernel of the edge epimorphism
@@ -182,7 +182,7 @@ off the bottom row all die after a refinement, the kernel of the edge epimorphis
 `exists_rel_map_pageTwo_eq_zero` at the page `n + 2`, from which the position `(n, 0)` is stable:
 the differentials into it come from `(n - r, r - 1)` and those out of it go to `(n + r, 1 - r)`,
 both outside the first quadrant for `r > n + 1`. -/
-theorem exists_rel_map_eq_zero_of_edgeEpi_apply_eq_zero
+theorem _root_.Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.exists_rel_map_eq_zero_of_edgeEpi_apply_eq_zero
     (E : D → CohomologicalSpectralSequenceNat AddCommGrpCat.{t} 2)
     (Φ : ∀ {K L : D}, Rel K L → (E K ⟶ E L))
     (relComp : ∀ {K L M : D}, Rel K L → Rel L M → Rel K M)
@@ -193,16 +193,16 @@ theorem exists_rel_map_eq_zero_of_edgeEpi_apply_eq_zero
       (x : ToType (((E K).page r hr).X (p, q))),
       ∃ (L : D) (g : Rel K L), ConcreteCategory.hom (((Φ g).hom r hr).f (p, q)) x = 0)
     (K : D) (z : ToType (((E K).page 2 le_rfl).X (n, 0)))
-    (hz : ConcreteCategory.hom ((E K).edgeEpi (n, 0) 2) z = 0) :
+    (hz : ConcreteCategory.hom ((Stacks.CategoryTheory.SpectralSequence.edgeEpi (E K) (n, 0) 2)) z = 0) :
     ∃ (L : D) (g : Rel K L),
       ConcreteCategory.hom (((Φ g).hom 2 le_rfl).f (n, 0)) z = 0 := by
-  have : (E K).HasEdgeMonoAtFrom (n, 0) ((n : ℤ) + 2) :=
-    hasEdgeMonoAtFrom (E K) (n, 0) ((n : ℤ) + 2)
-  have : (E K).HasEdgeEpiAtFrom (n, 0) ((n : ℤ) + 2) :=
-    hasEdgeEpiAtFrom (E K) (n, 0) ((n : ℤ) + 2)
-  exact exists_rel_map_pageTwo_eq_zero E Φ relComp hrelComp relId n hdeg n ((n : ℤ) + 2)
+  have : (Stacks.CategoryTheory.SpectralSequence.HasEdgeMonoAtFrom (E K) (n, 0) ((n : ℤ) + 2)) :=
+    Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeMonoAtFrom (E K) (n, 0) ((n : ℤ) + 2)
+  have : (Stacks.CategoryTheory.SpectralSequence.HasEdgeEpiAtFrom (E K) (n, 0) ((n : ℤ) + 2)) :=
+    Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.hasEdgeEpiAtFrom (E K) (n, 0) ((n : ℤ) + 2)
+  exact Stacks.CategoryTheory.CohomologicalSpectralSequenceNat.exists_rel_map_pageTwo_eq_zero E Φ relComp hrelComp relId n hdeg n ((n : ℤ) + 2)
     (by omega) (by omega) K z
-    (SpectralSequence.edgeEpiSteps_apply_eq_zero_of_edgeEpi_apply_eq_zero (n, 0) 2
+    (Stacks.CategoryTheory.SpectralSequence.edgeEpiSteps_apply_eq_zero_of_edgeEpi_apply_eq_zero (n, 0) 2
       ((n : ℤ) + 2) (by omega) z hz)
 
 end CategoryTheory.CohomologicalSpectralSequenceNat
@@ -613,7 +613,7 @@ theorem exists_hom_page_apply_eq_zero (q' : ℕ) (hq' : 0 < q') (r : ℤ) (hr : 
 hypercovering of the final presheaf dies after a refinement.** -/
 theorem exists_hom_pageInfinity_apply_eq_zero (q' : ℕ) (hq' : 0 < q') (p : ℕ)
     (K : HypercoveringOfTerminal.{max u v w} J)
-    (x : ToType ((globalSpectralSequenceAt.{max u v w} J F K).pageInfinity (p, q'))) :
+    (x : ToType ((SpectralSequence.pageInfinity (globalSpectralSequenceAt.{max u v w} J F K) (p, q')))) :
     ∃ (L : HypercoveringOfTerminal.{max u v w} J) (ψ : L.Hom K),
       ConcreteCategory.hom (CategoryTheory.SpectralSequence.Hom.mapPageInfinity
         (globalSpectralSequenceAtMap.{max u v w} J F ψ) (p, q')) x = 0 :=
@@ -710,7 +710,7 @@ edge epimorphism `E₂^{i,0} ⟶ E_∞^{i,0}` followed by a monomorphism**: the 
 the abutment, unfolded into its four factors. -/
 lemma cechToPageTwoZero_comp_edgeEpi_comp (K : HypercoveringOfTerminal.{w} J) (i : ℕ) :
     cechToPageTwoZero.{w} J F K i ≫
-        (((globalSpectralSequenceAt.{w} J F K).edgeEpi (i, 0) 2 ≫
+        (((SpectralSequence.edgeEpi (globalSpectralSequenceAt.{w} J F K) (i, 0) 2) ≫
             ((globalAbutment J K).bottomGradedIso i F).hom) ≫
           ((globalAbutment J K).grIsoEval i).hom.app F ≫
             (((globalAbutment J K).evalHomForget i).app F ≫
@@ -744,7 +744,7 @@ omit [HasBinaryProducts C] in
 followed by the edge epimorphism `E₂^{i,0} ⟶ E_∞^{i,0}` followed by a monomorphism.** -/
 lemma cechCohomologyToPageTwoZero_comp_edgeEpi_comp (K : HypercoveringOfTerminal.{w} J) (i : ℕ) :
     cechCohomologyToPageTwoZero.{w} J F K i ≫
-        (((globalSpectralSequenceAt.{w} J F K).edgeEpi (i, 0) 2 ≫
+        (((SpectralSequence.edgeEpi (globalSpectralSequenceAt.{w} J F K) (i, 0) 2) ≫
             ((globalAbutment J K).bottomGradedIso i F).hom) ≫
           ((globalAbutment J K).grIsoEval i).hom.app F ≫
             (((globalAbutment J K).evalHomForget i).app F ≫
@@ -784,7 +784,7 @@ lemma edgeEpi_apply_cechCohomologyToPageTwoZero_apply_eq_zero
     (K : HypercoveringOfTerminal.{w} J) (i : ℕ)
     (ξ : cechCohomology J (⊤_ (Cᵒᵖ ⥤ Type v)) K F i)
     (hξ : ConcreteCategory.hom (cechCohomologyEdge.{w} J K i F) ξ = 0) :
-    ConcreteCategory.hom ((globalSpectralSequenceAt.{w} J F K).edgeEpi (i, 0) 2)
+    ConcreteCategory.hom ((SpectralSequence.edgeEpi (globalSpectralSequenceAt.{w} J F K) (i, 0) 2))
         (ConcreteCategory.hom (cechCohomologyToPageTwoZero.{w} J F K i) ξ) = 0 :=
   hom_apply_eq_zero_of_mono_mono_comp
     (IsIso.mono_of_iso ((globalAbutment J K).bottomGradedIso i F).hom)
@@ -803,7 +803,7 @@ theorem exists_hom_pageTwoZero_apply_eq_zero (i : ℕ)
     (K : HypercoveringOfTerminal.{max u v w} J)
     (z : ToType (((globalSpectralSequenceAt.{max u v w} J F K).page 2 le_rfl).X (i, 0)))
     (hz : ConcreteCategory.hom
-      ((globalSpectralSequenceAt.{max u v w} J F K).edgeEpi (i, 0) 2) z = 0) :
+      ((SpectralSequence.edgeEpi (globalSpectralSequenceAt.{max u v w} J F K) (i, 0) 2)) z = 0) :
     ∃ (L : HypercoveringOfTerminal.{max u v w} J) (ψ : L.Hom K),
       ConcreteCategory.hom
         (((globalSpectralSequenceAtMap.{max u v w} J F ψ).hom 2 le_rfl).f (i, 0)) z = 0 :=

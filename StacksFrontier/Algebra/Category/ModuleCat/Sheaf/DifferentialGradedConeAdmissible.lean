@@ -73,13 +73,15 @@ themselves do.
 * [Stacks Project, Tag 0FSC](https://stacks.math.columbia.edu/tag/0FSC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : DifferentialGradedAlgebra.{t, a} R} {K L : DifferentialGradedModule.{t, a, m} A}
@@ -333,3 +335,4 @@ theorem isAdmissibleShortExact_conePackage (f : K ⟶ L) :
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

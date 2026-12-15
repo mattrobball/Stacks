@@ -87,15 +87,17 @@ in that file, in the namespace `AlgebraicGeometry`.
 * [Stacks Project, Tag 03XA](https://stacks.math.columbia.edu/tag/03XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe w u v
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Coverings for the five standard topologies on `Sch/S` -/
 
@@ -109,14 +111,14 @@ theorem isStableUnderBaseChange_coveringMorphismProperty (τ : CoveringTopology)
   | zariski => infer_instance
 
 /-- The precoverage of `τ`-coverings on `Sch/S`. -/
-def coveringPrecoverage (S : Scheme.{u}) (τ : CoveringTopology) : Precoverage (Over S) :=
-  (Scheme.precoverage (coveringMorphismProperty.{u} τ)).comap (Over.forget S)
+def coveringPrecoverage (S : AlgebraicGeometry.Scheme.{u}) (τ : CoveringTopology) : Precoverage (Over S) :=
+  (AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty.{u} τ)).comap (Over.forget S)
 
-instance isStableUnderBaseChange_coveringPrecoverage (S : Scheme.{u}) (τ : CoveringTopology) :
+instance isStableUnderBaseChange_coveringPrecoverage (S : AlgebraicGeometry.Scheme.{u}) (τ : CoveringTopology) :
     (coveringPrecoverage S τ).IsStableUnderBaseChange := by
   have h := isStableUnderBaseChange_coveringMorphismProperty.{u} τ
-  have : (Scheme.precoverage (coveringMorphismProperty.{u} τ)).IsStableUnderBaseChange := by
-    rw [Scheme.precoverage]; infer_instance
+  have : (AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty.{u} τ)).IsStableUnderBaseChange := by
+    rw [AlgebraicGeometry.Scheme.precoverage]; infer_instance
   rw [coveringPrecoverage]
   infer_instance
 
@@ -126,7 +128,7 @@ lemma ofArrows_mem_coveringPrecoverage_iff (τ : CoveringTopology) {X : Over S} 
       (∀ x : X.left, ∃ i, x ∈ Set.range (f i).left) ∧
         ∀ i, coveringMorphismProperty τ (f i).left := by
   rw [coveringPrecoverage, Precoverage.mem_comap_iff, Presieve.map_ofArrows,
-    Scheme.ofArrows_mem_precoverage_iff]
+    AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   rfl
 
 /-- Base change of a `τ`-covering of `Sch/S` along an arbitrary morphism. -/
@@ -177,7 +179,7 @@ relevant pullbacks — are left to
 tested on every object of the subcategory mapping to two members of the covering. -/
 def IsStandardAffineSheafOnSubcategory (τ : CoveringTopology) (P : ObjectProperty (Over S))
     (F : P.FullSubcategoryᵒᵖ ⥤ Type w) : Prop :=
-  ∀ {ι : Type v} (V : P.FullSubcategory) (hV : IsAffine V.obj.left) (U : S.affineOpens)
+  ∀ {ι : Type v} (V : P.FullSubcategory) (hV : AlgebraicGeometry.IsAffine V.obj.left) (U : S.affineOpens)
     (g : V.obj.left ⟶ U.val.toScheme) (_ : g ≫ U.val.ι = V.obj.hom) (_ : FinitePresentation g)
     (W : ι → P.FullSubcategory) (f : ∀ i, W i ⟶ V),
     @IsStandardCovering τ V.obj.left hV ι (fun i => (W i).obj.left)
@@ -224,15 +226,15 @@ theorem exists_section_of_isSheafFor_ofArrows {C : Type*} [Category C] {G : Cᵒ
 /-! ### Standard coverings are coverings -/
 
 /-- Each member of a standard `τ`-covering has the property of morphisms defining the topology. -/
-lemma coveringMorphismProperty_of_isStandardCovering (τ : CoveringTopology) {T : Scheme.{u}}
-    [IsAffine T] {ι : Type v} {U : ι → Scheme.{u}} {f : ∀ i, U i ⟶ T}
+lemma coveringMorphismProperty_of_isStandardCovering (τ : CoveringTopology) {T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine T] {ι : Type v} {U : ι → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, U i ⟶ T}
     (h : IsStandardCovering τ U f) (i : ι) : coveringMorphismProperty τ (f i) := by
-  have hUi : IsAffine (U i) := h.affine_source i
+  have hUi : AlgebraicGeometry.IsAffine (U i) := h.affine_source i
   cases τ with
   | fppf => exact ⟨(h.standard i).1, (h.standard i).2.1⟩
   | syntomic => exact syntomic_of_standardSyntomic (h.standard i)
   | smooth =>
-      exact (HasRingHomProperty.iff_of_isAffine (P := @Smooth)).2
+      exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).2
         (RingHom.IsStandardSmooth.smooth (h.standard i))
   | etale => exact h.standard i
   | zariski =>
@@ -242,7 +244,7 @@ lemma coveringMorphismProperty_of_isStandardCovering (τ : CoveringTopology) {T 
 
 /-- A standard `τ`-covering of an affine object of `Sch/S` is a `τ`-covering. -/
 lemma ofArrows_mem_coveringPrecoverage_of_isStandardCovering (τ : CoveringTopology) {V : Over S}
-    (hV : IsAffine V.left) {ι : Type v} (W : ι → Over S) (f : ∀ i, W i ⟶ V)
+    (hV : AlgebraicGeometry.IsAffine V.left) {ι : Type v} (W : ι → Over S) (f : ∀ i, W i ⟶ V)
     (h : @IsStandardCovering τ V.left hV ι (fun i => (W i).left) (fun i => (f i).left)) :
     Presieve.ofArrows W f ∈ coveringPrecoverage S τ V := by
   rw [ofArrows_mem_coveringPrecoverage_iff]
@@ -255,7 +257,7 @@ lemma ofArrows_mem_coveringPrecoverage_of_isStandardCovering (τ : CoveringTopol
 standard `τ`-covering, the refinement being recorded as a choice of index and of a morphism over
 the target for each member. -/
 lemma exists_standardCovering_refinement_over (τ : CoveringTopology) {V : Over S}
-    (hV : IsAffine V.left) {ι : Type v} {Y : ι → Over S} (f : ∀ i, Y i ⟶ V)
+    (hV : AlgebraicGeometry.IsAffine V.left) {ι : Type v} {Y : ι → Over S} (f : ∀ i, Y i ⟶ V)
     (hf : Presieve.ofArrows Y f ∈ coveringPrecoverage S τ V) :
     ∃ (κ : Type v) (W : κ → Over S) (g : ∀ j, W j ⟶ V) (a : κ → ι) (c : ∀ j, W j ⟶ Y (a j)),
       (@IsStandardCovering τ V.left hV κ (fun j => (W j).left) (fun j => (g j).left)) ∧
@@ -263,9 +265,9 @@ lemma exists_standardCovering_refinement_over (τ : CoveringTopology) {V : Over 
   have := hV
   let E : PreZeroHypercover.{v} V.left :=
     { I₀ := ι, X := fun i => (Y i).left, f := fun i => (f i).left }
-  have hE : E.presieve₀ ∈ Scheme.precoverage (coveringMorphismProperty τ) V.left := by
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ) V.left := by
     obtain ⟨hsurj, hprop⟩ := (ofArrows_mem_coveringPrecoverage_iff τ Y f).mp hf
-    exact (Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hsurj, hprop⟩
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).mpr ⟨hsurj, hprop⟩
   obtain ⟨Wh, r, hstd⟩ := exists_standardCovering_refinement τ E hE
   refine ⟨Wh.I₀, fun j => Over.mk (Wh.f j ≫ V.hom), fun j => Over.homMk (Wh.f j) rfl,
     fun j => r.s₀ j, fun j => Over.homMk (r.h₀ j) ?_, hstd, fun j => ?_⟩
@@ -412,7 +414,7 @@ theorem isCoveringSheaf_of_isStandardAffineSheaf (τ : CoveringTopology)
   obtain ⟨i⟩ := hh
   -- the glued section restricts to the given family over each member of the covering
   refine zariskiSheaf_ext haG (fun k : κ₀ => (f i).left ⁻¹ᵁ V k) ?_ _ _ fun k => ?_
-  · rw [← Scheme.Hom.preimage_iSup, hVcov, Scheme.Hom.preimage_top]
+  · rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcov, AlgebraicGeometry.Scheme.Hom.preimage_top]
   have hr : Set.range (⇑(overOpenι (Yc i) ((f i).left ⁻¹ᵁ V k) ≫ f i).left)
       ⊆ ((V k : X.left.Opens) : Set X.left) := by
     rintro _ ⟨y, rfl⟩
@@ -461,3 +463,4 @@ theorem isCoveringSheaf_extension (τ : CoveringTopology) (P : ObjectProperty (O
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

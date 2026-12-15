@@ -56,6 +56,7 @@ action is characterized by `germ (r • m) = germ r • germ m` (`germ_smul_eq`)
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopCat TopologicalSpace Opposite
 
 universe u
@@ -86,3 +87,4 @@ theorem mu_x_eq_smul (r : ↑(R.stalk x)) (m : ↑(TopCat.Presheaf.stalk M.presh
     muStalk R M x (r, m) = r • m :=
   rfl
 
+end Stacks

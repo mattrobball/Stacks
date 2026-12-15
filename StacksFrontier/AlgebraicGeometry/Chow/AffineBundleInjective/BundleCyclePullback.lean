@@ -53,8 +53,8 @@ theorem flatPullbackWeight_eq_one_of_isAffineSpaceBundle {ξ : X}
       relativeDimension C.dimensionFunction sY (f.base ξ) + r) :
     flatPullbackWeight C sX f (relativeDimension C.dimensionFunction sX ξ) ξ = 1 := by
   set W := integralComponentAt (f.base ξ) with hW
-  have : IsIntegral W.subscheme := isIntegral_integralComponentAt _
-  have : IsIntegral (W.comap f).subscheme :=
+  have : AlgebraicGeometry.IsIntegral W.subscheme := isIntegral_integralComponentAt _
+  have : AlgebraicGeometry.IsIntegral (W.comap f).subscheme :=
     isIntegral_of_isAffineSpaceBundle (comapRestrict W f) r
       (isAffineSpaceBundle_comapRestrict f hb W)
   -- `ξ` lies in the inverse image

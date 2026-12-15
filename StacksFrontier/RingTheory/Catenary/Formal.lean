@@ -107,6 +107,7 @@ since excellence itself is not part of the conceptual tree.
 * [Ratliff]
 -/
 
+namespace Stacks
 universe u
 
 /-- A local ring `A` is formally catenary if, for every minimal prime `p` of `A`, the spectrum
@@ -122,8 +123,8 @@ def IsFormallyCatenary (A : Type*) [CommRing A] [IsLocalRing A] : Prop :=
 
 section FormallyCatenaryIsUniversallyCatenary
 
-open TopologicalSpace IrreducibleClosedsCodim
-open scoped TensorProduct
+open _root_.TopologicalSpace IrreducibleClosedsCodim
+open scoped _root_.TensorProduct
 
 /-! ### Translating between the catenarity predicates -/
 
@@ -387,8 +388,8 @@ theorem nonempty_ringEquiv_quotient_adicCompletion
 private theorem equidimensional_adicCompletion_quotient_iff
     (R : Type*) [CommRing R] [IsNoetherianRing R] [IsLocalRing R] (I : Ideal R)
     [IsLocalRing (R ⧸ I)] :
-    Equidimensional (PrimeSpectrum (AdicCompletion (IsLocalRing.maximalIdeal (R ⧸ I)) (R ⧸ I))) ↔
-      Equidimensional (PrimeSpectrum
+    TopologicalSpace.Equidimensional (PrimeSpectrum (AdicCompletion (IsLocalRing.maximalIdeal (R ⧸ I)) (R ⧸ I))) ↔
+      TopologicalSpace.Equidimensional (PrimeSpectrum
         (AdicCompletion (IsLocalRing.maximalIdeal R) R ⧸
           I.map (algebraMap R (AdicCompletion (IsLocalRing.maximalIdeal R) R)))) := by
   obtain ⟨e⟩ := nonempty_ringEquiv_quotient_adicCompletion R I
@@ -399,7 +400,7 @@ private theorem equidimensional_adicCompletion_quotient_of_isFormallyCatenary
     (A : Type*) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (hA : IsFormallyCatenary A) (p : Ideal A) (hp : p ∈ minimalPrimes A)
     [IsLocalRing (A ⧸ p)] :
-    Equidimensional (PrimeSpectrum
+    TopologicalSpace.Equidimensional (PrimeSpectrum
       (AdicCompletion (IsLocalRing.maximalIdeal (A ⧸ p)) (A ⧸ p))) := by
   exact (equidimensional_adicCompletion_quotient_iff A p).mpr (hA p hp)
 
@@ -515,10 +516,10 @@ private theorem ringKrullDim_localization_mvPolynomial_quotient
 
 private theorem equidimensional_localization_mvPolynomial
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    (hR : Equidimensional (PrimeSpectrum R)) (n : ℕ)
+    (hR : TopologicalSpace.Equidimensional (PrimeSpectrum R)) (n : ℕ)
     (m : Ideal (MvPolynomial (Fin n) R)) [m.IsMaximal]
     [m.LiesOver (IsLocalRing.maximalIdeal R)] :
-    Equidimensional (PrimeSpectrum (Localization.AtPrime m)) := by
+    TopologicalSpace.Equidimensional (PrimeSpectrum (Localization.AtPrime m)) := by
   apply specEquidimensional_iff_equidimensional.mp
   intro q hq q' hq'
   obtain ⟨p, hp, rfl⟩ := exists_minimalPrimes_map_mvPolynomial_localization (Fin n) m q hq
@@ -546,7 +547,7 @@ private theorem flat_mvPolynomial_map {R S : Type*} [CommRing R] [CommRing S]
 private theorem isCatenary_localization_mvPolynomial_of_flat
     {A B : Type u} [CommRing A] [CommRing B] [IsNoetherianRing A] [IsNoetherianRing B]
     [IsLocalRing B] [Algebra A B] [Module.Flat A B]
-    (hB : Ring.IsUniversallyCatenary B) (hequi : Equidimensional (PrimeSpectrum B))
+    (hB : Ring.IsUniversallyCatenary B) (hequi : TopologicalSpace.Equidimensional (PrimeSpectrum B))
     (n : ℕ) (m : Ideal (MvPolynomial (Fin n) A)) [m.IsPrime]
     (m' : Ideal (MvPolynomial (Fin n) B)) [m'.IsMaximal]
     [m'.LiesOver (IsLocalRing.maximalIdeal B)]
@@ -627,7 +628,7 @@ private theorem isUniversallyCatenary_of_mvPolynomial
   ega "IV 7.1.4" "Clause (i)"]
 private theorem isUniversallyCatenary_of_equidimensional_adicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (hequi : Equidimensional
+    (hequi : TopologicalSpace.Equidimensional
       (PrimeSpectrum (AdicCompletion (IsLocalRing.maximalIdeal A) A))) :
     Ring.IsUniversallyCatenary A := by
   let B := AdicCompletion (IsLocalRing.maximalIdeal A) A
@@ -664,7 +665,7 @@ end FormallyCatenaryIsUniversallyCatenary
 
 section UniversalCatenarityImpliesFormalCatenarity
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-! ### Reduction to a local domain with a nonequidimensional completion -/
 
@@ -782,7 +783,7 @@ private theorem exists_minimalPrime_adicCompletion_ringKrullDim_quotient_min
         ∀ q ∈ minimalPrimes (AdicCompletion (IsLocalRing.maximalIdeal A) A),
           (d : WithBot ℕ∞) ≤
             ringKrullDim (AdicCompletion (IsLocalRing.maximalIdeal A) A ⧸ q) := by
-  rw [_root_.ringKrullDim_adicCompletion_maximalIdeal]
+  rw [ringKrullDim_adicCompletion_maximalIdeal]
   exact exists_minimalPrime_ringKrullDim_quotient_min _ hA
 
 /-! ### Algebraizing a one-dimensional component of the completion -/
@@ -1152,7 +1153,7 @@ private theorem equidimensional_adicCompletion_of_isFormallyCatenary
     ringKrullDim (C ⧸ q) = ringKrullDim (C ⧸ I) := hdim
     _ = ringKrullDim (AdicCompletion (maximalIdeal (A ⧸ p)) (A ⧸ p)) :=
       ringKrullDim_eq_of_ringEquiv e
-    _ = ringKrullDim (A ⧸ p) := _root_.ringKrullDim_adicCompletion_maximalIdeal.symm
+    _ = ringKrullDim (A ⧸ p) := ringKrullDim_adicCompletion_maximalIdeal.symm
     _ = ringKrullDim A := ringKrullDim_quotient_minimalPrime_eq_of_equidimensional hequi p hp
 
 /-- In a catenary local domain all components of a nonzero principal section
@@ -1165,7 +1166,7 @@ private theorem ringKrullDim_quotient_add_one_of_mem_minimalPrimes_span
   have hcov := covBy_of_mem_minimalPrimes_sup_span (⊥ : Ideal R) p
     (by simpa using hf) (by simpa using hp)
   have hstep := coheight_covby_of_catenary
-    (_root_.isCatenaryRingSaturated_of_isCatenary hcat) (⊥ : PrimeSpectrum R)
+    (isCatenaryRingSaturated_of_isCatenary hcat) (⊥ : PrimeSpectrum R)
       (⟨p, hp.isPrime⟩ : PrimeSpectrum R) hcov
   have hcast := congrArg (fun n : ℕ∞ => (n : WithBot ℕ∞)) hstep
   rw [WithBot.coe_add, Order.coheight_bot_eq_krullDim,
@@ -1229,7 +1230,7 @@ private theorem exists_not_isFormallyCatenary_quotient_span
     exact ringKrullDim_quotient_minimalPrime_eq_of_equidimensional hCJ Q hQ
   have hdimquot : ringKrullDim (C ⧸ J) = ringKrullDim (A ⧸ I) :=
     (ringKrullDim_eq_of_ringEquiv e).trans
-      _root_.ringKrullDim_adicCompletion_maximalIdeal.symm
+      ringKrullDim_adicCompletion_maximalIdeal.symm
   have hsum := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim_of_mem_nonZeroDivisors
     (show f ∈ nonZeroDivisors A by simpa using hf0) hfm
   rw [hdimq, hdimquot] at hqdim
@@ -1492,7 +1493,7 @@ private theorem height_eq_add_one_of_height_one_quotient
     rw [hsl, Ideal.comap_map_mk hpq]
   let t' := t.cons ⊥ (hth.symm ▸ hcov)
   obtain ⟨v, hvh, hvl, hvlen⟩ := exists_covChain_bot_length_eq_height q
-  have heq := (_root_.isCatenaryRingSaturated_of_isCatenary hcat ⊥ ⟨q, inferInstance⟩ bot_le).2
+  have heq := (isCatenaryRingSaturated_of_isCatenary hcat ⊥ ⟨q, inferInstance⟩ bot_le).2
     t' v (by simp [t']) (by simpa [t'] using htl) hvh (PrimeSpectrum.ext hvl)
   rw [← hvlen, ← heq]
   simpa [t', t, Nat.cast_add, Nat.cast_one] using hslen
@@ -1751,3 +1752,4 @@ theorem isUniversallyCatenary_iff_isFormallyCatenary
   · exact isUniversallyCatenary_of_isFormallyCatenary A
 
 end UniversalCatenarityImpliesFormalCatenarity
+end Stacks

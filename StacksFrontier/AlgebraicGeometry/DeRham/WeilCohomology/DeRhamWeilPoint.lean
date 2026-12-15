@@ -33,14 +33,14 @@ isomorphism.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.DerivedGlobalCupProduct (sectionsComplex globalClass)
 open scoped Stacks.StandardDerivedModel
 
@@ -53,8 +53,8 @@ the structure map `f^{-1}𝒪_S ⟶ 𝒪_X`. -/
 theorem deRhamComplexNat_X_zero_smul {X S : Scheme.{u}} (p : X ⟶ S) (U : (X.Opens)ᵒᵖ)
     (a : (structureSheafRing (inverseImageBase p)).obj.obj U)
     (ω : ((deRhamComplexNat p).X 0).val.obj U) :
-    a • ω = (show X.sheaf.obj.obj U from ((inverseImageStructureMap p).hom.app U).hom a) •
-      (show ((Scheme.Hom.deRhamAlgebras p).exterior.piece 0).val.obj U from ω) :=
+    a • ω = (show X.sheaf.obj.obj U from ((AlgebraicGeometry.inverseImageStructureMap p).hom.app U).hom a) •
+      (show ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p).exterior.piece 0).val.obj U from ω) :=
   rfl
 
 variable {k : Type u} [Field k] (X : (SmoothProjectiveScheme k).FullSubcategory)
@@ -66,21 +66,21 @@ theorem subsingleton_of_isIso : Subsingleton ((toScheme k).obj X) :=
 
 /-- `H^n_{dR}(X/k) = 0` for `n ≠ 0` when `X ≅ Spec k`. -/
 theorem subsingleton_piece_of_ne_zero (n : ℤ) (hn : n ≠ 0) : Subsingleton (piece X n) := by
-  have := (isProjective X).isProper
-  change Subsingleton (Scheme.Hom.deRhamCohomologyBaseModule X.obj.hom n)
+  have := (SmoothProjectiveScheme.isProjective X).isProper
+  change Subsingleton (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule X.obj.hom n)
   refine ModuleCat.subsingleton_of_isZero ?_
   rcases lt_or_gt_of_ne hn with h | h
-  · exact Scheme.Hom.isZero_deRhamCohomologyBaseModule_of_neg X.obj.hom n h
+  · exact AlgebraicGeometry.Scheme.Hom.isZero_deRhamCohomologyBaseModule_of_neg X.obj.hom n h
   · obtain ⟨q, rfl⟩ := Int.eq_ofNat_of_zero_le h.le
     have := subsingleton_of_isIso X
     have : Finite ((toScheme k).obj X) := Finite.of_subsingleton
     have := AlgebraicGeometry.DeRhamTypeComplex.isAffineHom_diagonal_of_isProper X.obj.hom
-    have hΩ : ∀ m : ℕ, 0 < m → IsZero (Scheme.Hom.relativeDifferentialForms X.obj.hom (m : ℤ)) :=
-      fun m hm => Scheme.Hom.isZero_relativeDifferentialForms_of_lt _ 0 _
+    have hΩ : ∀ m : ℕ, 0 < m → IsZero (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms X.obj.hom (m : ℤ)) :=
+      fun m hm => AlgebraicGeometry.Scheme.Hom.isZero_relativeDifferentialForms_of_lt _ 0 _
         (by exact_mod_cast hm)
     have hdim : topologicalKrullDim ((toScheme k).obj X) ≤ ((0 : ℕ) : WithBot ℕ∞) :=
       topologicalKrullDim_zero_of_discreteTopology _
-    exact Scheme.Hom.isZero_deRhamCohomologyBaseModule_of_isZero X.obj.hom hΩ q
+    exact AlgebraicGeometry.Scheme.Hom.isZero_deRhamCohomologyBaseModule_of_isZero X.obj.hom hΩ q
       (Stacks.Cech.Hypercohomology.isZero_hypercohomology_singlePlus_zero_of_lt _ _ hdim
         (by exact_mod_cast h))
 
@@ -114,31 +114,31 @@ theorem extendXIso_hom_iCycles_smul_oneCycle (c : k) :
     ((deRhamComplexNat X.obj.hom).extendXIso ComplexShape.embeddingUpNat (i := 0) rfl).hom.val.app
         (op ⊤) ((sectionsComplex (inverseImageBase X.obj.hom)
           (deRhamComplexInt X.obj.hom)).iCycles 0 (cohScalar X c • oneCycleZero X)) =
-      formScalar X c • (Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤) := by
+      formScalar X c • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤) := by
   let E := (deRhamComplexNat X.obj.hom).extendXIso ComplexShape.embeddingUpNat (i := 0) rfl
   have h2 : E.hom.val.app (op ⊤)
       ((sectionsComplex (inverseImageBase X.obj.hom) (deRhamComplexInt X.obj.hom)).iCycles 0
         (oneCycleZero X)) =
-      (Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤) :=
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤) :=
     eq_of_heq ((extendXIso_hom_val_app_heq _ 0 (op ⊤) _).trans
       ((heq_of_eq (AlgebraicGeometry.SheafOfModules.iCycles_deRhamOneCycle (algebras X)
         (differential X))).trans
       (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra_one _ _ (op ⊤))))
-  have h3 : ((inverseImageStructureMap X.obj.hom).hom.app (op ⊤)).hom (cohScalar X c) =
+  have h3 : ((AlgebraicGeometry.inverseImageStructureMap X.obj.hom).hom.app (op ⊤)).hom (cohScalar X c) =
       formScalar X c :=
     congrArg (fun g => g.hom ((Scheme.ΓSpecIso (.of k)).inv.hom c))
-      (Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app X.obj.hom)
+      (AlgebraicGeometry.Scheme.Hom.inverseImageGlobalSections_comp_inverseImageStructureMap_app X.obj.hom)
   rw [map_smul]
   refine (map_smul (E.hom.val.app (op ⊤)).hom (cohScalar X c) _).trans ?_
   rw [h2]
   refine (deRhamComplexNat_X_zero_smul X.obj.hom (op ⊤) (cohScalar X c) _).trans ?_
-  exact congrArg (· • (Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤)) h3
+  exact congrArg (· • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤)) h3
 
 /-- **`H⁰_{dR}(X/k) = k`** for `X ≅ Spec k`: `c ↦ c · 1` is bijective. -/
 theorem bijective_smul_oneClass :
     Function.Bijective (fun c : k =>
       c • AlgebraicGeometry.SheafOfModules.deRhamOneClass (algebras X) (differential X)) := by
-  have := (isProjective X).isProper
+  have := (SmoothProjectiveScheme.isProjective X).isProper
   let E := (deRhamComplexNat X.obj.hom).extendXIso ComplexShape.embeddingUpNat (i := 0) rfl
   let eE := Equiv.ofBijective _ (bijective_iso_hom_val_app E (op ⊤))
   let eC := Equiv.ofBijective _ (bijective_iCycles_zero X.obj.hom)
@@ -149,7 +149,7 @@ theorem bijective_smul_oneClass :
       c • AlgebraicGeometry.SheafOfModules.deRhamOneClass (algebras X) (differential X)) =
       globalClass (deRhamComplexInt X.obj.hom) 0 ∘ eC.symm ∘ eE.symm ∘
         (fun r : X.obj.left.sheaf.obj.obj (op ⊤) =>
-          r • (Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤)) ∘ formScalar X := by
+          r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤)) ∘ formScalar X := by
     funext c
     simp only [Function.comp_apply]
     rw [smul_oneClass_eq_globalClass]
@@ -158,7 +158,7 @@ theorem bijective_smul_oneClass :
     rw [Equiv.apply_symm_apply]
     apply eE.injective
     change _ = eE (eE.symm ((fun r : X.obj.left.sheaf.obj.obj (op ⊤) =>
-      r • (Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤)) (formScalar X c)))
+      r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras X.obj.hom).exterior.one.eval (op ⊤)) (formScalar X c)))
     exact (extendXIso_hom_iCycles_smul_oneCycle X c).trans (eE.apply_symm_apply _).symm
   rw [e]
   exact (bijective_globalClass_zero X.obj.hom).comp (eC.symm.bijective.comp

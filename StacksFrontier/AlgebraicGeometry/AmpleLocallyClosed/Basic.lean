@@ -59,7 +59,7 @@ Stacks Tag 01CU, and invertibility is `Stacks.Ample.IsInvertibleModule`, an `abb
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Ample Stacks.AmpleTheory
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Ample Stacks.AmpleTheory
 
 universe u
 

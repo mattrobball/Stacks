@@ -52,17 +52,19 @@ of morphisms along an étale covering (Stacks 04W6).
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open QuasiCoherentDescent (reprSpaceMap)
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (reprSpaceMap)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Transport along the composition comparison commutes with restriction**, for arbitrary
 morphisms (the form of `AlgebraicGeometry.Space.transportHom_modulePullbackTriangle` without
@@ -72,10 +74,10 @@ theorem transportHom_restrictPullbackHom {X W Z Z' : AlgebraicSpaces B S hS} (w 
     (hm : m ≫ zh = z'h) (h' : m ≫ zh ≫ w = z'h ≫ w)
     (α : (modulePullback B S hS zh).obj ((modulePullback B S hS w).obj F) ⟶
       (modulePullback B S hS zh).obj ((modulePullback B S hS w).obj G)) :
-    Functor.transportHom (modulePullbackTriangle B S hS (rfl : z'h ≫ w = z'h ≫ w))
-        (Functor.conjHom (modulePullbackTriangle B S hS hm) α) =
+    CategoryTheory.Functor.transportHom (modulePullbackTriangle B S hS (rfl : z'h ≫ w = z'h ≫ w))
+        (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS hm) α) =
       restrictPullbackHom m h'
-        (Functor.transportHom (modulePullbackTriangle B S hS (rfl : zh ≫ w = zh ≫ w)) α) :=
+        (CategoryTheory.Functor.transportHom (modulePullbackTriangle B S hS (rfl : zh ≫ w = zh ≫ w)) α) :=
   transportHom_modulePullbackTriangle (modulePushforwardCoherence B S hS) w F G
     (Z := Over.mk zh) (Z' := Over.mk z'h) (Over.homMk m hm) α
 
@@ -86,28 +88,28 @@ private theorem transportHom_conjHom_transportHomEquiv_symm {X W Z Z' : Algebrai
         W) (m : Z' ⟶ Z)
     (hm : m ≫ zh = z'h) (h' : m ≫ zh ≫ w = z'h ≫ w)
     (ψ : (modulePullback B S hS (zh ≫ w)).obj F ⟶ (modulePullback B S hS (zh ≫ w)).obj G) :
-    Functor.transportHom (modulePullbackTriangle B S hS (rfl : z'h ≫ w = z'h ≫ w))
-        (Functor.conjHom (modulePullbackTriangle B S hS hm)
-          ((Functor.transportHomEquiv
+    CategoryTheory.Functor.transportHom (modulePullbackTriangle B S hS (rfl : z'h ≫ w = z'h ≫ w))
+        (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS hm)
+          ((CategoryTheory.Functor.transportHomEquiv
             (modulePullbackTriangle B S hS (rfl : zh ≫ w = zh ≫ w)) F G).symm ψ)) =
       restrictPullbackHom m h' ψ :=
   (transportHom_restrictPullbackHom B S hS w F G zh z'h m hm h' _).trans
-    (congrArg _ ((Functor.transportHomEquiv
+    (congrArg _ ((CategoryTheory.Functor.transportHomEquiv
       (modulePullbackTriangle B S hS (rfl : zh ≫ w = zh ≫ w)) F G).apply_symm_apply ψ))
 
 /-- **The affine represented case, for modules pulled back from a further algebraic space.** -/
 theorem exists_restrict_eq_of_reprFamily {X : AlgebraicSpaces B S hS}
     {F G : Modules.{u, u} B S hS X.obj X.property} {T : BigFppfOver B S hS}
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (w : representedAlgebraicSpace B S hS T ⟶ X)
-    (hF : ((modulePullback B S hS w).obj F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS w).obj G).IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS w).obj F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS w).obj G)))
     {ι : Type*} [Finite ι] {U : ι → BigFppfOver B S hS}
-    (hU : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (U j))) (g : ∀ j, U j ⟶ T)
+    (hU : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (U j))) (g : ∀ j, U j ⟶ T)
     (hff : letI := reprFamilyAlgebra B S hS g
       Module.FaithfullyFlat (reprRing B S hS T) (∀ j, reprRing B S hS (U j)))
     (P : ι → ι → BigFppfOver B S hS)
-    (hP : ∀ j k, IsAffine ((BigFppfOver.toScheme B S hS).obj (P j k)))
+    (hP : ∀ j k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (P j k)))
     (p : ∀ j k, P j k ⟶ U j) (q : ∀ j k, P j k ⟶ U k)
     (hpq : ∀ j k, q j k ≫ g k = p j k ≫ g j)
     (hpush : ∀ j k, letI := reprAlgebra B S hS (g j); letI := reprAlgebra B S hS (g k)
@@ -127,11 +129,11 @@ theorem exists_restrict_eq_of_reprFamily {X : AlgebraicSpaces B S hS}
             reprSpaceMap B S hS (p j k ≫ g j) ≫ w) (α k)) :
     ∃ β : (modulePullback B S hS w).obj F ⟶ (modulePullback B S hS w).obj G,
       ∀ j, restrictPullbackHom (reprSpaceMap B S hS (g j)) rfl β = α j := by
-  let e : ∀ j, _ := fun j => Functor.transportHomEquiv
+  let e : ∀ j, _ := fun j => CategoryTheory.Functor.transportHomEquiv
     (modulePullbackTriangle B S hS (rfl : reprSpaceMap B S hS (g j) ≫ w = _)) F G
   obtain ⟨β, hβ⟩ := exists_hom_of_reprFamily B S hS hT hU g hff P hP p q hpq hpush hF hG
     (fun j => (e j).symm (α j)) fun j k => by
-      refine (Functor.transportHomEquiv (modulePullbackTriangle B S hS
+      refine (CategoryTheory.Functor.transportHomEquiv (modulePullbackTriangle B S hS
         (rfl : reprSpaceMap B S hS (p j k ≫ g j) ≫ w = _)) F G).injective ?_
       exact (transportHom_conjHom_transportHomEquiv_symm B S hS w F G _ _ _
         (reprSpaceMap_comp_eq B S hS (p j k) (g j) rfl) _ (α j)).trans
@@ -164,8 +166,8 @@ theorem canonicalComparison_eq_of_conjHom_eq {A P Q R : AlgebraicSpaces B S hS} 
     {M N : Modules.{u, u} B S hS A.obj A.property}
     (wi : (modulePullback B S hS fi).obj M ⟶ (modulePullback B S hS fi).obj N)
     (wj : (modulePullback B S hS fj).obj M ⟶ (modulePullback B S hS fj).obj N)
-    (hw : Functor.conjHom (modulePullbackTriangle B S hS (rfl : a ≫ fi = a ≫ fi)) wi =
-      Functor.conjHom (modulePullbackTriangle B S hS h.symm) wj) :
+    (hw : CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (rfl : a ≫ fi = a ≫ fi)) wi =
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS h.symm) wj) :
     (modulePullback B S hS a).map wi ≫
         (QuasiCoherentDescent.canonicalComparison a b fi fj h N).hom =
       (QuasiCoherentDescent.canonicalComparison a b fi fj h M).hom ≫
@@ -277,11 +279,11 @@ include hq in
 /-- **A compatible homomorphism exists over an affine represented algebraic space.** -/
 theorem exists_isCompatibleAt_repr (hc : IsFpqcCovering B S hS fun i => (c i).hom)
     (hα : ∀ i, IsCompatibleAt B S hS w c q α (c i) (q i) (hq i) (α i))
-    {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (b : representedAlgebraicSpace B S hS T ⟶ W) (y : representedAlgebraicSpace B S hS T ⟶ X)
     (hy : b ≫ w = y)
-    (hF : ((modulePullback B S hS y).obj F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS y).obj G).IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS y).obj F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS y).obj G))) :
     ∃ δ, IsCompatibleAt B S hS w c q α b y hy δ := by
   classical
   subst hy
@@ -292,13 +294,13 @@ theorem exists_isCompatibleAt_repr (hc : IsFpqcCovering B S hS fun i => (c i).ho
   have hmem' : Presieve.ofArrows
       (fun j => (BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj (E.X j)))
       (fun j => (BigFppfOver.toScheme B S hS).map (g j)) ∈
-      Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T) := by
     have := hmem
     rw [Presieve.map_ofArrows] at this
     exact this
-  have hprec := (Scheme.ofArrows_mem_precoverage_iff (P := @Flat)).1
-    (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) _ hmem')
-  have hU : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have hprec := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat)).1
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) _ hmem')
+  have hU : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((BigAffineFppf.inclusion B S hS).obj (E.X j))) := fun j => (E.X j).property
   let a' : ∀ j, representedAlgebraicSpace B S hS ((BigAffineFppf.inclusion B S hS).obj (E.X j)) ⟶
       Zi (i j) := fun j => ObjectProperty.homMk (a j)
@@ -315,7 +317,7 @@ theorem exists_isCompatibleAt_repr (hc : IsFpqcCovering B S hS fun i => (c i).ho
     obtain ⟨j, y, hy⟩ := hprec.1 x
     exact ⟨j, y, hy⟩
   obtain ⟨β, hβ⟩ := exists_restrict_eq_of_reprFamily B S hS hT (b ≫ w) hF hG hU g hff
-    (fun j k => pullback (g j) (g k))
+    (fun j k => Limits.pullback (g j) (g k))
     (fun j k => isAffine_pullback_bigFppfOver B S hS (g j) (g k) hT (hU j) (hU k))
     (fun j k => pullback.fst (g j) (g k)) (fun j k => pullback.snd (g j) (g k))
     (fun j k => pullback.condition.symm)
@@ -340,15 +342,15 @@ include hq in
 theorem exists_isCompatibleAt (hc : IsFpqcCovering B S hS fun i => (c i).hom)
     (hα : ∀ i, IsCompatibleAt B S hS w c q α (c i) (q i) (hq i) (α i))
     {Y : AlgebraicSpaces B S hS} (y₀ : Y ⟶ W) (y : Y ⟶ X) (hy : y₀ ≫ w = y)
-    (hF : ((modulePullback B S hS y).obj F).IsQuasicoherentOnSite)
-    (hG : ((modulePullback B S hS y).obj G).IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS y).obj F)))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS y).obj G))) :
     ∃ δ, IsCompatibleAt B S hS w c q α y₀ y hy δ := by
   classical
   obtain ⟨Yx, bx, hYaff, hbet, -, hcov⟩ := exists_isEtaleCovering_affine B S hS Y.obj Y.property
   let b' : ∀ x, representedAlgebraicSpace B S hS (Yx x) ⟶ Y := fun x => ObjectProperty.homMk (bx x)
   have hqc : ∀ x (M : Modules.{u, u} B S hS X.obj X.property),
-      ((modulePullback B S hS y).obj M).IsQuasicoherentOnSite →
-      ((modulePullback B S hS ((b' x ≫ y₀) ≫ w)).obj M).IsQuasicoherentOnSite := by
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS y).obj M)) →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS ((b' x ≫ y₀) ≫ w)).obj M)) := by
     intro x M hM
     have h1 := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (b' x) _ hM
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -356,17 +358,17 @@ theorem exists_isCompatibleAt (hc : IsFpqcCovering B S hS fun i => (c i).hom)
         b' x ≫ y = (b' x ≫ y₀) ≫ w)).app M).symm h1
   have hy' : ∀ x, (b' x ≫ y₀) ≫ w = b' x ≫ y := fun x => by rw [Category.assoc, hy]
   have hqc' : ∀ x (M : Modules.{u, u} B S hS X.obj X.property),
-      ((modulePullback B S hS y).obj M).IsQuasicoherentOnSite →
-      ((modulePullback B S hS (b' x ≫ y)).obj M).IsQuasicoherentOnSite := fun x M hM => by
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS y).obj M)) →
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (b' x ≫ y)).obj M)) := fun x M hM => by
     rw [← hy' x]; exact hqc x M hM
   choose ψ hψ using fun x => exists_isCompatibleAt_repr B S hS (hq := hq) hc hα (hYaff x)
     (b' x ≫ y₀) (b' x ≫ y) (hy' x) (hqc' x F hF) (hqc' x G hG)
-  let e : ∀ x, _ := fun x => Functor.transportHomEquiv
+  let e : ∀ x, _ := fun x => CategoryTheory.Functor.transportHomEquiv
     (modulePullbackTriangle B S hS (rfl : b' x ≫ y = b' x ≫ y)) F G
   let wx : ∀ x, (modulePullback B S hS (b' x)).obj ((modulePullback B S hS y).obj F) ⟶
       (modulePullback B S hS (b' x)).obj ((modulePullback B S hS y).obj G) :=
     fun x => (e x).symm (ψ x)
-  have hwx : ∀ x, Functor.transportHom (modulePullbackTriangle B S hS
+  have hwx : ∀ x, CategoryTheory.Functor.transportHom (modulePullbackTriangle B S hS
       (rfl : b' x ≫ y = b' x ≫ y)) (wx x) = ψ x := fun x => (e x).apply_symm_apply (ψ x)
   have hpair : QuasiCoherentDescent.IsPairwiseCompatible B S hS
       (fun x => representedAlgebraicSpace B S hS (Yx x)) b' wx := by
@@ -377,9 +379,9 @@ theorem exists_isCompatibleAt (hc : IsFpqcCovering B S hS fun i => (c i).hom)
       (fun x => representedAlgebraicSpace B S hS (Yx x)) b' x x'
     refine canonicalComparison_eq_of_conjHom_eq B S hS _ _ _ _ _ _ _ ?_
     have hc' : a ≫ b' x = a' ≫ b' x' := QuasiCoherentDescent.pair_condition B S hS _ b' x x'
-    let er := Functor.transportHomEquiv (modulePullbackTriangle B S hS
+    let er := CategoryTheory.Functor.transportHomEquiv (modulePullbackTriangle B S hS
       (rfl : (a ≫ b' x) ≫ y = (a ≫ b' x) ≫ y)) F G
-    have inj : Function.Injective (Functor.transportHom (modulePullbackTriangle B S hS
+    have inj : Function.Injective (CategoryTheory.Functor.transportHom (modulePullbackTriangle B S hS
         (rfl : (a ≫ b' x) ≫ y = (a ≫ b' x) ≫ y)) (M := F) (N := G)) := er.injective
     refine inj ?_
     refine (transportHom_conjHom_transportHomEquiv_symm B S hS y F G (b' x) _ a rfl
@@ -398,7 +400,7 @@ theorem exists_isCompatibleAt (hc : IsFpqcCovering B S hS fun i => (c i).hom)
     (isFpqcCovering_of_isEtaleCovering B S hS _ _ hcov) fun x => ?_⟩
   have h1 : restrictPullbackHom (b' x) rfl β = ψ x := by
     refine Eq.trans ?_ (hwx x)
-    change Functor.transportHom (modulePullbackTriangle B S hS (rfl : b' x ≫ y = b' x ≫ y))
+    change CategoryTheory.Functor.transportHom (modulePullbackTriangle B S hS (rfl : b' x ≫ y = b' x ≫ y))
       ((modulePullback B S hS (b' x)).map β) = _
     rw [hβ x]
   rw [h1]
@@ -416,9 +418,10 @@ theorem restrictPullbackHom_along_id {Z W : AlgebraicSpaces B S hS} {p : Z ⟶ W
     {M N : Modules.{u, u} B S hS W.obj W.property}
     (α : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N) :
     restrictPullbackHom (𝟙 Z) h α = α :=
-  Functor.conjHom_id _ _
+  CategoryTheory.Functor.conjHom_id _ _
     ((modulePushforwardCoherence B S hS).modulePullbackTriangle_id h) α
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

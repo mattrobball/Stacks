@@ -39,28 +39,30 @@ None of these is registered: the conormal input is a step of the proof of Stacks
 * [Stacks Project, Tag 0CXU](https://stacks.math.columbia.edu/tag/0CXU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin
 
 universe w u
 
 namespace AlgebraicGeometry.ProperFlatFibre
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
   {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ}
   (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
   (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
   (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-    Spec (.of (R.obj (.op n))))
+    AlgebraicGeometry.Spec (.of (R.obj (.op n))))
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map ((ξ ⋙ cartesianProperFlatProjection B S hS).map f) ≫
-      (e j).hom = (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e j).hom = (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+  (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
   (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 include he in
 /-- **The square-zero tower is effective, on the conormal input alone.** This is
@@ -73,7 +75,7 @@ and its limit comparison on the sections `1 ⊗ m` by
 The remaining input `hconormal` is the invertibility of the conormal map of every realized
 solution of the tower problem. -/
 theorem isEffectiveSystem_of_towerConormal
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     [HasProduct fun n : ℕ => (Space.baseRingTensorModule B S hS (towerSpace ξ 0)
       (Space.baseRingHomOfMap (towerStructureMap ξ 0))).obj
         ((towerBaseKernelSystem ξ hsurj hsq e).obj ⟨n⟩)]
@@ -105,10 +107,11 @@ theorem isEffectiveSystem_of_towerConormal
 end AlgebraicGeometry.ProperFlatFibre
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatFibre
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`Spaces'_{fp, flat, proper}` satisfies hypothesis (4) of Stacks 0CXU, on the conormal
 input alone**: `AlgebraicGeometry.ProperFlatFibre.isEffectiveSystem_of_towerConormal` applied to
@@ -119,11 +122,11 @@ theorem isSquareZeroEffective_cartesianProperFlat_of_towerConormal
       (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), RingHom.ker (R.map f).hom.toRingHom ^ 2 = ⊥)
       (ξ : ℕ ⥤ CartesianProperFlatSpaces B S hS)
       (e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (towerBase ξ n) ≅
-        Spec (.of (R.obj (.op n))))
+        AlgebraicGeometry.Spec (.of (R.obj (.op n))))
       (cR : Cone R) (hcR : IsLimit cR) (c : Cocone (ξ ⋙ cartesianProperFlatProjection B S hS))
-      (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt))
+      (eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt))
       (hc : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-        (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+        (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
       (P' : (towerProblem ξ hsurj hsq e cR hcR c eLimit hc).CompatibleFirstOrderThickening)
       (Rz : Space.EtaleSquareZeroExtension.Realization
         (towerSolutionSquareZeroExtension ξ hsurj hsq e cR hcR c eLimit hc P')),
@@ -145,3 +148,4 @@ theorem isSquareZeroEffective_cartesianProperFlat_of_towerConormal
 end AlgebraicGeometry
 
 end
+end Stacks

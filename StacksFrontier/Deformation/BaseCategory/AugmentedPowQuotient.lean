@@ -71,6 +71,7 @@ the file records that the small extension does land in the shape — all three u
 * [Stacks Project, Tag 07YM](https://stacks.math.columbia.edu/tag/07YM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### A simple ideal stays simple in a quotient meeting it trivially -/
@@ -104,7 +105,7 @@ namespace ArtinianLocalAlgCat
 
 section
 
-open CategoryTheory IsLocalRing
+open CategoryTheory _root_.IsLocalRing
 
 universe u v w
 
@@ -333,3 +334,4 @@ end ArtinianLocalAlgCat
 end Deformation
 
 end
+end Stacks

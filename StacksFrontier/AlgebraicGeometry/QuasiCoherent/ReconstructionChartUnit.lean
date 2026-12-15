@@ -57,15 +57,17 @@ unfolding a definition inside a term whose size makes `rw` time out.
 * [Stacks Project, Lemma 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.CategoryTheory.MonoidalCategory
 
 universe v u w
 
 namespace AlgebraicGeometry.ReconstructionUnitor
+open scoped _root_.AlgebraicGeometry
 
 section Sealed
 
@@ -188,7 +190,7 @@ end Site
 
 section Aux
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -235,6 +237,7 @@ end Aux
 end AlgebraicGeometry.ReconstructionUnitor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- One object is named through two chains of definitions — the structure sheaf of a scheme as
 `AlgebraicGeometry.Scheme.ringCatSheaf` and as
@@ -254,7 +257,7 @@ commutes with the two unitors.
 The library has the unitor and its transport only objectwise, so neither is a natural
 transformation whose naturality could be quoted; this is that naturality, proved from the
 naturality of the braiding and of `𝒪 ⊗ - ≅ 𝟭`. -/
-theorem tensorLeftFunctorObjUnitSchemeIso_naturality {Y : Scheme.{u}} {N N' : Y.Modules}
+theorem tensorLeftFunctorObjUnitSchemeIso_naturality {Y : AlgebraicGeometry.Scheme.{u}} {N N' : Y.Modules}
     (e : N ≅ N') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).mapIso
       (X := N) (Y := N') e).hom.app
@@ -273,37 +276,37 @@ Both sides transpose along `f^* ⊣ f_*` to the canonical morphism `𝒪_X ⟶ f
 restriction side by `CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app`, the inverse-image
 side by `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv`.  On sections both are the
 restriction map of `𝒪_X` followed by `AlgebraicGeometry.Scheme.Hom.appIso`. -/
-theorem restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso' {W X : Scheme.{u}}
-    (f : W ⟶ X) [IsOpenImmersion f] :
-    (Scheme.Modules.restrictFunctorIsoPullback f).inv.app (SheafOfModules.unit X.ringCatSheaf) ≫
-        (Scheme.Modules.restrictUnitIso f).hom = (Scheme.Modules.pullbackUnitIso f).hom := by
-  change (Scheme.Modules.restrictFunctorIsoPullback f).inv.app (Scheme.unitModule X) ≫
-      (Scheme.Modules.restrictUnitIso f).hom = (Scheme.Modules.pullbackUnitIso f).hom
-  apply ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
+theorem restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso' {W X : AlgebraicGeometry.Scheme.{u}}
+    (f : W ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app (SheafOfModules.unit X.ringCatSheaf) ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom = (Scheme.Modules.pullbackUnitIso f).hom := by
+  change (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app (Scheme.unitModule X) ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso f).hom = (Scheme.Modules.pullbackUnitIso f).hom
+  apply ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
     (Scheme.unitModule X) (Scheme.unitModule W)).injective
   rw [Scheme.Modules.pullbackUnitIso_homEquiv]
-  have key : (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (Scheme.unitModule X) ≫
-      (Scheme.Modules.pushforward f).map
-        ((Scheme.Modules.restrictFunctorIsoPullback f).inv.app (Scheme.unitModule X)) =
-      (Scheme.Modules.restrictAdjunction f).unit.app (Scheme.unitModule X) := by
-    rw [← Adjunction.unit_leftAdjointUniq_hom_app (Scheme.Modules.restrictAdjunction f)
-      (Scheme.Modules.pullbackPushforwardAdjunction f) (Scheme.unitModule X),
+  have key : (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (Scheme.unitModule X) ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward f).map
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback f).inv.app (Scheme.unitModule X)) =
+      (AlgebraicGeometry.Scheme.Modules.restrictAdjunction f).unit.app (Scheme.unitModule X) := by
+    rw [← Adjunction.unit_leftAdjointUniq_hom_app (AlgebraicGeometry.Scheme.Modules.restrictAdjunction f)
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f) (Scheme.unitModule X),
       Category.assoc, ← Functor.map_comp]
-    simp [Scheme.Modules.restrictFunctorIsoPullback]
+    simp [AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback]
   rw [Adjunction.homEquiv_unit, Functor.map_comp, ← Category.assoc, key]
   ext U x
   have hring : X.presheaf.map (homOfLE (f.image_preimage_le U)).op ≫
       (f.appIso (f ⁻¹ᵁ U)).hom = f.app U := by
-    rw [Scheme.Hom.appIso_hom', Scheme.Hom.map_appLE, Scheme.Hom.app_eq_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.map_appLE, AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
   exact congr($hring x)
 
 /-- For an open `U` of `X`, identifying `(U.ι)^*𝒪_X` with `𝒪_X|_U` and then with `𝒪_U` is the
 canonical identification `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso U.ι`. -/
-theorem restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso {X : Scheme.{u}}
+theorem restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso {X : AlgebraicGeometry.Scheme.{u}}
     (U : X.Opens) :
-    (Scheme.Modules.restrictFunctorIsoPullback U.ι).inv.app
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).inv.app
           (SheafOfModules.unit X.ringCatSheaf) ≫
-        (Scheme.Modules.restrictUnitIso U.ι).hom =
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι).hom =
       (Scheme.Modules.pullbackUnitIso U.ι).hom :=
   restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso' U.ι
 
@@ -312,7 +315,7 @@ theorem restrictFunctorIsoPullback_inv_app_unit_comp_restrictUnitIso {X : Scheme
 left unitor, and `Stacks.RingedSpace.tensorSheafUnitRightIso` is the sheafified presheaf right
 unitor.  This is `ReconstructionUnitor.braidedLeftUnitor_eq_tensorSheafUnitRightIso` read at
 the ringed site of a scheme. -/
-theorem tensorLeftFunctorObjUnitSchemeIso_hom {Y : Scheme.{u}} (L : Y.Modules) :
+theorem tensorLeftFunctorObjUnitSchemeIso_hom {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules) :
     (tensorLeftFunctorObjUnitSchemeIso L).hom =
       (Stacks.RingedSpace.tensorSheafUnitRightIso Y.toRingedSpace L).hom :=
   ReconstructionUnitor.braidedLeftUnitor_eq_tensorSheafUnitRightIso Y.presheaf
@@ -332,129 +335,129 @@ bifunctor, applied to the pair `(𝟙, ν)`, whereas the statement here uses the
 are the same morphism, by `Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map` and
 `Stacks.SheafOfModules.Tensor.sheafTensor_obj_map`, which both compute it as the sheafification
 of one presheaf-level `tensorHom`; that identification is `bifunctor` below. -/
-theorem tensorLeftFunctorCompPullback_hom_app_unit {V W : Scheme.{u}} (q : W ⟶ V)
+theorem tensorLeftFunctorCompPullback_hom_app_unit {V W : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ V)
     (M : V.Modules) :
     ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
         V.ringCatSheaf.property
             M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj
-            ((Scheme.Modules.pullback q).obj M)).map
+            ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M)).map
           (Scheme.Modules.pullbackUnitIso q).hom ≫
-        (tensorLeftFunctorObjUnitSchemeIso ((Scheme.Modules.pullback q).obj M)).hom =
-      (Scheme.Modules.pullback q).map (tensorLeftFunctorObjUnitSchemeIso M).hom := by
+        (tensorLeftFunctorObjUnitSchemeIso ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M)).hom =
+      (AlgebraicGeometry.Scheme.Modules.pullback q).map (tensorLeftFunctorObjUnitSchemeIso M).hom := by
   have bifunctor := (Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map.{u, u, u, u, u} W.sheaf
-      (𝟙 ((Scheme.Modules.pullback q).obj M)) (Scheme.Modules.pullbackUnitIso q).hom).trans
+      (𝟙 ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M)) (Scheme.Modules.pullbackUnitIso q).hom).trans
     (Stacks.SheafOfModules.Tensor.sheafTensor_obj_map.{u, u, u, u, u} W.sheaf
-      ((Scheme.Modules.pullback q).obj M) (Scheme.Modules.pullbackUnitIso q).hom).symm
+      ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M) (Scheme.Modules.pullbackUnitIso q).hom).symm
   exact (congrArg
       (fun k ↦ ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
             V.ringCatSheaf.property M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj
-              ((Scheme.Modules.pullback q).obj M)).map
+              ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M)).map
             (Scheme.Modules.pullbackUnitIso q).hom ≫ k)
-      (tensorLeftFunctorObjUnitSchemeIso_hom ((Scheme.Modules.pullback q).obj M))).trans
+      (tensorLeftFunctorObjUnitSchemeIso_hom ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M))).trans
     ((congrArg
         (fun k ↦ ((tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
               V.ringCatSheaf.property M).hom.app (SheafOfModules.unit V.ringCatSheaf)) ≫ k ≫
             (Stacks.RingedSpace.tensorSheafUnitRightIso W.toRingedSpace
-              ((Scheme.Modules.pullback q).obj M)).hom)
+              ((AlgebraicGeometry.Scheme.Modules.pullback q).obj M)).hom)
         bifunctor.symm).trans
       ((Stacks.RingedSpace.comparison_rightUnitor q.toLRSHom.toShHom M).trans
-        (congrArg (fun k ↦ (Scheme.Modules.pullback q).map k)
+        (congrArg (fun k ↦ (AlgebraicGeometry.Scheme.Modules.pullback q).map k)
           (tensorLeftFunctorObjUnitSchemeIso_hom M).symm)))
 
 /-- The underlying sheaf of modules of the quasi-coherent unit `quasicoherentUnit X` is the
 structure sheaf of `X`. -/
 @[simp]
-theorem quasicoherentUnit_obj (X : Scheme.{u}) :
+theorem quasicoherentUnit_obj (X : AlgebraicGeometry.Scheme.{u}) :
     (quasicoherentUnit X).obj = SheafOfModules.unit X.ringCatSheaf :=
   rfl
 
 /-- The component at `A` of the inverse of `quasicoherentRestrictionCompIotaIsoPullback V` is the
 component at the underlying sheaf of `A` of the inverse of
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι`. -/
-theorem quasicoherentRestrictionCompIotaIsoPullback_inv_app {Y : Scheme.{u}} (V : Y.Opens)
+theorem quasicoherentRestrictionCompIotaIsoPullback_inv_app {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.Opens)
     (A : (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory) :
     (quasicoherentRestrictionCompIotaIsoPullback V).inv.app A =
-      (Scheme.Modules.restrictFunctorIsoPullback V.ι).inv.app A.obj := by
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).inv.app A.obj := by
   rfl
 
 /-- The component at `A` of `pullbackTensorFunctorQuasicoherentRestrictIso U b N` is `N ⊗ -`
 applied to `b^*` of the identification of `A|_U` with `(U.ι)^*A`, followed by `N ⊗ -` applied to
 the identification of `b^*(U.ι)^*A` with `(b ≫ U.ι)^*A`. -/
-theorem pullbackTensorFunctorQuasicoherentRestrictIso_hom_app {W S : Scheme.{u}} (U : S.Opens)
+theorem pullbackTensorFunctorQuasicoherentRestrictIso_hom_app {W S : AlgebraicGeometry.Scheme.{u}} (U : S.Opens)
     (b : W ⟶ U.toScheme) (N : SheafOfModules.{u} W.ringCatSheaf)
     (A : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
     (pullbackTensorFunctorQuasicoherentRestrictIso U b N).hom.app A =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj N).map
-          ((Scheme.Modules.pullback b).map
-            ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app A.obj)) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).map
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app A.obj)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj N).map
-          ((Scheme.Modules.pullbackComp b U.ι).hom.app A.obj) := by
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp b U.ι).hom.app A.obj) := by
   have h : (pullbackTensorFunctorQuasicoherentRestrictIso U b N).hom.app A =
-      (Scheme.Modules.pullback b ⋙
+      (AlgebraicGeometry.Scheme.Modules.pullback b ⋙
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj N).map
-          (𝟙 ((Scheme.Modules.restrictFunctor U.ι).obj A.obj)) ≫
+          (𝟙 ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj A.obj)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj N).map
-          ((Scheme.Modules.pullback b).map
-            ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app A.obj)) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).map
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app A.obj)) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj N).map
-          ((Scheme.Modules.pullbackComp b U.ι).hom.app A.obj) := rfl
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp b U.ι).hom.app A.obj) := rfl
   rw [h, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- The component at `A` of `pullbackTensorFunctorPullbackIso g q L` is the comparison
 `q^*(L ⊗ g^*A) ≅ q^*L ⊗ q^*g^*A` followed by `q^*L ⊗ -` applied to the identification of
 `q^*g^*A` with `(q ≫ g)^*A`. -/
-theorem pullbackTensorFunctorPullbackIso_hom_app {S V W : Scheme.{u}} (g : V ⟶ S) (q : W ⟶ V)
+theorem pullbackTensorFunctorPullbackIso_hom_app {S V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ S) (q : W ⟶ V)
     (L : SheafOfModules.{u} V.ringCatSheaf)
     (A : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
     (pullbackTensorFunctorPullbackIso g q L).hom.app A =
       (tensorLeftFunctorCompPullback q.toLRSHom.toShHom W.ringCatSheaf.property
           V.ringCatSheaf.property
-            L).hom.app ((Scheme.Modules.pullback g).obj A.obj) ≫
+            L).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A.obj) ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj
-            ((Scheme.Modules.pullback q).obj L)).map
-          ((Scheme.Modules.pullbackComp q g).hom.app A.obj) := by
+            ((AlgebraicGeometry.Scheme.Modules.pullback q).obj L)).map
+          ((AlgebraicGeometry.Scheme.Modules.pullbackComp q g).hom.app A.obj) := by
   rfl
 
 /-- The component at `A` of `pullbackTensorFunctorIsoOfSheafIso g e` is the morphism
 `N ⊗ g^*A ≅ N' ⊗ g^*A` induced by `e : N ≅ N'`. -/
-theorem pullbackTensorFunctorIsoOfSheafIso_hom_app {X W : Scheme.{u}} (g : W ⟶ X)
+theorem pullbackTensorFunctorIsoOfSheafIso_hom_app {X W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X)
     {N N' : SheafOfModules.{u} W.ringCatSheaf} (e : N ≅ N')
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (pullbackTensorFunctorIsoOfSheafIso g e).hom.app A =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).mapIso
-        (X := N) (Y := N') e).hom.app ((Scheme.Modules.pullback g).obj A.obj) := by
+        (X := N) (Y := N') e).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback g).obj A.obj) := by
   rfl
 
 /-- The component at `A` of `pullbackTensorFunctorCongr h N` is `N ⊗ -` applied to the
 identification of `g^*A` with `g'^*A` induced by `h : g = g'`. -/
-theorem pullbackTensorFunctorCongr_hom_app {X W : Scheme.{u}} {g g' : W ⟶ X} (h : g = g')
+theorem pullbackTensorFunctorCongr_hom_app {X W : AlgebraicGeometry.Scheme.{u}} {g g' : W ⟶ X} (h : g = g')
     (N : SheafOfModules.{u} W.ringCatSheaf)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (pullbackTensorFunctorCongr h N).hom.app A =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.sheaf).obj N).map
-        ((Scheme.Modules.pullbackCongr h).hom.app A.obj) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullbackCongr h).hom.app A.obj) :=
   rfl
 
 /-- The component at `A` of `moduleChartPullbackIso g M f L hg hres` is the composite of the
 components at `A` of `pullbackTensorFunctorPullbackIso`, `pullbackTensorFunctorCongr hg` and
 `pullbackTensorFunctorIsoOfSheafIso` applied to the identification of `(V.ι)^*M` with `L`. -/
-theorem moduleChartPullbackIso_hom_app {X Y : Scheme.{u}} (g : Y ≅ X) (M : Y.Modules)
+theorem moduleChartPullbackIso_hom_app {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ≅ X) (M : Y.Modules)
     {V : Y.Opens} {U : X.Opens} (f : V.toScheme ≅ U.toScheme)
     (L : SheafOfModules.{u} V.toScheme.ringCatSheaf)
-    (hg : V.ι ≫ g.hom = f.hom ≫ U.ι) (hres : Scheme.Modules.restrict M V.ι ≅ L)
+    (hg : V.ι ≫ g.hom = f.hom ≫ U.ι) (hres : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (moduleChartPullbackIso g M f L hg hres).hom.app A =
       (pullbackTensorFunctorPullbackIso g.hom V.ι M).hom.app A ≫
-        (pullbackTensorFunctorCongr hg ((Scheme.Modules.pullback V.ι).obj M)).hom.app A ≫
+        (pullbackTensorFunctorCongr hg ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj M)).hom.app A ≫
         (pullbackTensorFunctorIsoOfSheafIso (f.hom ≫ U.ι)
-          (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm ≪≫ hres)).hom.app A :=
+          (((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm ≪≫ hres)).hom.app A :=
   rfl
 
 /-- The component at `A` of `chartComparisonPullbackIso` is the component at `A` of
 `chartPullbackIso E f L α β` followed by that of the inverse of `moduleChartPullbackIso`. -/
-theorem chartComparisonPullbackIso_hom_app {X Y : Scheme.{u}}
+theorem chartComparisonPullbackIso_hom_app {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     (g : Y ≅ X) (M : Y.Modules) {V : Y.Opens} {U : X.Opens}
@@ -464,7 +467,7 @@ theorem chartComparisonPullbackIso_hom_app {X Y : Scheme.{u}}
     (α : E ⋙ quasicoherentRestriction V.ι ≅ quasicoherentRestriction U.ι ⋙ F)
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L)
-    (hg : V.ι ≫ g.hom = f.hom ≫ U.ι) (hres : Scheme.Modules.restrict M V.ι ≅ L)
+    (hg : V.ι ≫ g.hom = f.hom ≫ U.ι) (hres : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (chartComparisonPullbackIso E g M f L α β hg hres).hom.app A =
       (chartPullbackIso E f L α β).hom.app A ≫
@@ -474,7 +477,7 @@ theorem chartComparisonPullbackIso_hom_app {X Y : Scheme.{u}}
 /-- The component at `A` of `chartComparisonIso` is the component at `A` of
 `chartComparisonPullbackIso`, conjugated by the identifications of restriction to `V` with
 inverse image along `V.ι`. -/
-theorem chartComparisonIso_hom_app {X Y : Scheme.{u}}
+theorem chartComparisonIso_hom_app {X Y : AlgebraicGeometry.Scheme.{u}}
     (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
       (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
     (g : Y ≅ X) (M : Y.Modules) {V : Y.Opens} {U : X.Opens}
@@ -484,28 +487,28 @@ theorem chartComparisonIso_hom_app {X Y : Scheme.{u}}
     (α : E ⋙ quasicoherentRestriction V.ι ≅ quasicoherentRestriction U.ι ⋙ F)
     (β : F ⋙ ObjectProperty.ι (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf) ≅
       pullbackTensorFunctor f.hom L)
-    (hg : V.ι ≫ g.hom = f.hom ≫ U.ι) (hres : Scheme.Modules.restrict M V.ι ≅ L)
+    (hg : V.ι ≫ g.hom = f.hom ≫ U.ι) (hres : AlgebraicGeometry.Scheme.Modules.restrict M V.ι ≅ L)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     (chartComparisonIso E g M f L α β hg hres).hom.app A =
-      (Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app (E.obj A).obj ≫
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app (E.obj A).obj ≫
         (chartComparisonPullbackIso E g M f L α β hg hres).hom.app A ≫
-        (Scheme.Modules.restrictFunctorIsoPullback V.ι).inv.app
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).inv.app
           ((pullbackTensorFunctor g.hom M).obj A) :=
   rfl
 
 /-- The chart's identification of `(f ≫ U.ι)^*𝒪_X` with `𝒪_V` is the canonical one. -/
-theorem chartUnitChain {X Y : Scheme.{u}} {V : Y.Opens} {U : X.Opens}
+theorem chartUnitChain {X Y : AlgebraicGeometry.Scheme.{u}} {V : Y.Opens} {U : X.Opens}
     (f : V.toScheme ≅ U.toScheme) :
-    (Scheme.Modules.pullback f.hom).map
-          ((Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app
+    (AlgebraicGeometry.Scheme.Modules.pullback f.hom).map
+          ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback U.ι).hom.app
             (SheafOfModules.unit X.ringCatSheaf)) ≫
-        (Scheme.Modules.pullbackComp f.hom U.ι).hom.app (SheafOfModules.unit X.ringCatSheaf) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp f.hom U.ι).hom.app (SheafOfModules.unit X.ringCatSheaf) ≫
         (Scheme.Modules.pullbackUnitIso (f.hom ≫ U.ι)).hom =
-      (Scheme.Modules.pullback f.hom).map (Scheme.Modules.restrictUnitIso U.ι).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback f.hom).map (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι).hom ≫
         (Scheme.Modules.pullbackUnitIso f.hom).hom := by
-  have hcomp : (Scheme.Modules.pullbackComp f.hom U.ι).inv.app
+  have hcomp : (AlgebraicGeometry.Scheme.Modules.pullbackComp f.hom U.ι).inv.app
         (SheafOfModules.unit X.ringCatSheaf) ≫
-        (Scheme.Modules.pullback f.hom).map (Scheme.Modules.pullbackUnitIso U.ι).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback f.hom).map (Scheme.Modules.pullbackUnitIso U.ι).hom ≫
         (Scheme.Modules.pullbackUnitIso f.hom).hom =
       (Scheme.Modules.pullbackUnitIso (f.hom ≫ U.ι)).hom :=
     Scheme.Modules.pullbackUnitIso_comp f.hom U.ι
@@ -515,7 +518,7 @@ theorem chartUnitChain {X Y : Scheme.{u}} {V : Y.Opens} {U : X.Opens}
 
 section Chart
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
   (E : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory ⥤
     (SheafOfModules.isQuasicoherent Y.ringCatSheaf).FullSubcategory)
   {V : Y.Opens} {U : X.Opens}
@@ -549,7 +552,7 @@ theorem restrictMapUnitIsoOfChartIso_hom :
           (α.app (quasicoherentUnit X)).hom ≫
         (β.app ((quasicoherentRestriction U.ι).obj (quasicoherentUnit X))).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} V.toScheme.sheaf).obj L).map
-          ((Scheme.Modules.pullback f.hom).map (Scheme.Modules.restrictUnitIso U.ι).hom ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback f.hom).map (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι).hom ≫
             (Scheme.Modules.pullbackUnitIso f.hom).hom) ≫
         (tensorLeftFunctorObjUnitSchemeIso L).hom :=
   rfl
@@ -559,3 +562,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

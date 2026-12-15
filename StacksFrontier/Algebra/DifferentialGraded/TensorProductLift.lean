@@ -40,6 +40,7 @@ graded algebras over `R` with Koszul-anticommuting images.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -188,3 +189,4 @@ theorem tensorHom_ext {u v : (tensorProduct C D).Hom E}
 end Lift
 
 end DifferentialGradedAlgebra
+end Stacks

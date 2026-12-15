@@ -27,12 +27,14 @@ scheme, `Coh_{X/Y}` is an algebraic stack, given the finite presentation part of
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,11 +53,11 @@ presentation over `Spec ℤ` are Stacks 08W8
 locally Noetherian, and `Y = V₀` is locally of finite presentation over it
 (`AlgebraicGeometry.Space.CoherentSituation.isLocallyOfFinitePresentation_terminal_from_yoneda`). -/
 theorem isAlgebraicStack_of_finitePresentationHom_existence.{w} {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
     (hsep : IsSeparated B S hS D.f.hom)
-    (h08K6 : ∀ (s' : HomSituation B (⊤_ Scheme.{u}) B.contains_terminal)
+    (h08K6 : ∀ (s' : HomSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
       (hfp' : IsFinitePresentation B _ B.contains_terminal s'.f.hom),
-      s'.F.IsFinitePresentationOnSite → s'.G.IsFinitePresentationOnSite →
+      (SheafOfModules.IsFinitePresentationOnSite s'.F) → (SheafOfModules.IsFinitePresentationOnSite s'.G) →
       IsFlatOver B _ B.contains_terminal s'.X.property s'.f.hom s'.G →
       HasProperSupport B _ B.contains_terminal s'.X.property s'.base.property s'.f.hom
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ B.contains_terminal hfp'.1)
@@ -65,7 +67,7 @@ theorem isAlgebraicStack_of_finitePresentationHom_existence.{w} {B : BigFppfSite
     (h0CXB : ∀ s : InverseSystemExistenceSituation.{u},
       ∃ F : Modules.{u, u} s.B (limitBase s.system) s.containsLimitBase s.X.left.obj
           s.X.left.property,
-          F.IsFinitePresentationOnSite ∧
+          (SheafOfModules.IsFinitePresentationOnSite F) ∧
             IsFlatOver s.B (limitBase s.system) s.containsLimitBase s.X.left.property
                 s.X.hom.hom F ∧
             ∃ hcl : IsClosed
@@ -112,3 +114,4 @@ theorem isAlgebraicStack_of_finitePresentationHom_existence.{w} {B : BigFppfSite
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

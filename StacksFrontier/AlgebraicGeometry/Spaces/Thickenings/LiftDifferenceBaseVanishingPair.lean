@@ -61,16 +61,18 @@ second consumer of it needs it without this module's large closure.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8), the structure map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The descended difference of two morphisms over a base -/
 
@@ -189,3 +191,4 @@ theorem descend_restrictedLiftDifferenceData_structureSharpInverseImage_eq_zero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

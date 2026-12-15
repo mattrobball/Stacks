@@ -54,35 +54,37 @@ every point of `X` lies in exactly one part.
 * [Stacks Project, Tag 01KP](https://stacks.math.columbia.edu/tag/01KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The separated case -/
 
 /-- The image of a quasi-compact immersion is retrocompact. -/
-private lemma isRetrocompact_range_of_isImmersion_of_quasiCompact {T S : Scheme.{u}}
-    (i : T ⟶ S) [IsImmersion i] [QuasiCompact i] : IsRetrocompact (Set.range i.base) := by
+private lemma isRetrocompact_range_of_isImmersion_of_quasiCompact {T S : AlgebraicGeometry.Scheme.{u}}
+    (i : T ⟶ S) [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.QuasiCompact i] : IsRetrocompact (Set.range i.base) := by
   intro K hKcompact hKopen
   have hpre : IsCompact (i.base ⁻¹' K) :=
-    (Scheme.Hom.isSpectralMap i).isCompact_preimage_of_isOpen hKopen hKcompact
+    (AlgebraicGeometry.Scheme.Hom.isSpectralMap i).isCompact_preimage_of_isOpen hKopen hKcompact
   have himg : IsCompact (i.base '' (i.base ⁻¹' K)) := hpre.image i.continuous
   rwa [Set.image_preimage_eq_inter_range, Set.inter_comm] at himg
 
 /-- The case of a separated `f`: the strata are the loci of constant fibre degree,
 [Stacks Project, Tag 07RZ]. -/
 private theorem exists_constructible_partition_finite_etale_of_isSeparated
-    {U X : Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U]
-    [CompactSpace X] [QuasiSeparatedSpace X] (f : U ⟶ X) [Etale f] [IsSeparated f] :
+    {U X : AlgebraicGeometry.Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U]
+    [CompactSpace X] [QuasiSeparatedSpace X] (f : U ⟶ X) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.IsSeparated f] :
     ∃ P : Set (Set X), IsTopologicalPartition P ∧
       (∀ S ∈ P, Topology.IsConstructible S) ∧
-      (∀ S ∈ P, ∃ (Y : Scheme.{u}) (i : Y ⟶ X),
-        IsImmersion i ∧ Set.range i.base = S ∧
-          IsFinite (pullback.fst i f) ∧ Etale (pullback.fst i f)) := by
+      (∀ S ∈ P, ∃ (Y : AlgebraicGeometry.Scheme.{u}) (i : Y ⟶ X),
+        AlgebraicGeometry.IsImmersion i ∧ Set.range i.base = S ∧
+          AlgebraicGeometry.IsFinite (pullback.fst i f) ∧ AlgebraicGeometry.Etale (pullback.fst i f)) := by
   classical
   obtain ⟨_, _⟩ := locallyQuasiFinite_of_etale f
   obtain ⟨N, hN⟩ := hasUniversallyBoundedFibers_of_locallyQuasiFinite f
@@ -93,7 +95,7 @@ private theorem exists_constructible_partition_finite_etale_of_isSeparated
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank (f.fiberToSpecResidueField x) r ↔
         x ∈ Z (r + 1) \ Z r := by
     intro x r
-    have h := huniv r (Spec (X.residueField x)) (X.fromSpecResidueField x)
+    have h := huniv r (AlgebraicGeometry.Spec (X.residueField x)) (X.fromSpecResidueField x)
     rwa [show Set.range (X.fromSpecResidueField x).base = {x} from
       X.range_fromSpecResidueField x, Set.singleton_subset_iff] at h
   have hcov : ∀ x : X, ∃ r : ℕ, r ≤ N.toNat ∧ x ∈ Z (r + 1) \ Z r := by
@@ -158,7 +160,7 @@ private theorem exists_constructible_partition_finite_etale_of_isSeparated
 
 /-- A closed-map property can be checked on a finite open cover of the source. -/
 private theorem isClosedMap_of_finite_openCover
-    {U X : Scheme.{u}} (f : U ⟶ X) (𝒰 : U.OpenCover) [Finite 𝒰.I₀]
+    {U X : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (𝒰 : U.OpenCover) [Finite 𝒰.I₀]
     (hclosed : ∀ i, IsClosedMap (𝒰.f i ≫ f).base) : IsClosedMap f.base := by
   intro C hC
   have himage : f.base '' C = ⋃ i, (𝒰.f i ≫ f).base '' ((𝒰.f i).base ⁻¹' C) := by
@@ -172,56 +174,56 @@ private theorem isClosedMap_of_finite_openCover
       exact ⟨𝒰.f i z, hzC, hzx⟩
   rw [himage]
   exact isClosed_iUnion_of_finite fun i => hclosed i _
-    (hC.preimage (Scheme.Hom.continuous (𝒰.f i)))
+    (hC.preimage (AlgebraicGeometry.Scheme.Hom.continuous (𝒰.f i)))
 
 /-- Universal closedness can be checked on a finite open cover of the source. -/
 private theorem universallyClosed_of_finite_openCover
-    {U X : Scheme.{u}} (f : U ⟶ X) (𝒰 : U.OpenCover) [Finite 𝒰.I₀]
-    (hfinite : ∀ i, IsFinite (𝒰.f i ≫ f)) : UniversallyClosed f := by
-  rw [universallyClosed_eq]
+    {U X : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (𝒰 : U.OpenCover) [Finite 𝒰.I₀]
+    (hfinite : ∀ i, AlgebraicGeometry.IsFinite (𝒰.f i ≫ f)) : AlgebraicGeometry.UniversallyClosed f := by
+  rw [AlgebraicGeometry.universallyClosed_eq]
   intro U' X' i₁ i₂ f' hpb
   let 𝒱 := 𝒰.pullback₁ i₁
   have : Finite 𝒱.I₀ := inferInstanceAs (Finite 𝒰.I₀)
-  have (i : 𝒱.I₀) : IsFinite (𝒱.f i ≫ f') := by
+  have (i : 𝒱.I₀) : AlgebraicGeometry.IsFinite (𝒱.f i ≫ f') := by
     have hpb₁ : IsPullback (𝒱.f i) (pullback.snd i₁ (𝒰.f i)) i₁ (𝒰.f i) :=
       IsPullback.of_hasPullback i₁ (𝒰.f i)
     exact MorphismProperty.of_isPullback (hpb₁.paste_horiz hpb).flip (hfinite i)
-  exact isClosedMap_of_finite_openCover f' 𝒱 fun i => Scheme.Hom.isClosedMap _
+  exact isClosedMap_of_finite_openCover f' 𝒱 fun i => AlgebraicGeometry.Scheme.Hom.isClosedMap _
 
 /-- A morphism with quasi-compact source has a finite open cover of its source on which the
 restrictions are separated. The members of the cover are chosen affine and over affine opens of
 the target. -/
 private theorem exists_finite_openCover_separated_restrictions
-    {U X : Scheme.{u}} [CompactSpace U] (f : U ⟶ X) :
-    ∃ 𝒰 : Scheme.OpenCover.{u} U, Finite 𝒰.I₀ ∧
-      (∀ i, IsAffine (𝒰.X i)) ∧ ∀ i, IsSeparated (𝒰.f i ≫ f) := by
+    {U X : AlgebraicGeometry.Scheme.{u}} [CompactSpace U] (f : U ⟶ X) :
+    ∃ 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u} U, Finite 𝒰.I₀ ∧
+      (∀ i, AlgebraicGeometry.IsAffine (𝒰.X i)) ∧ ∀ i, AlgebraicGeometry.IsSeparated (𝒰.f i ≫ f) := by
   classical
   let V := X.affineCover
   let C := V.pullback₁ f
-  let A := Scheme.OpenCover.affineRefinement C
+  let A := AlgebraicGeometry.Scheme.OpenCover.affineRefinement C
   let B := A.openCover
   let 𝒰 := B.finiteSubcover
-  let e := Scheme.OpenCover.fromAffineRefinement C
+  let e := AlgebraicGeometry.Scheme.OpenCover.fromAffineRefinement C
   refine ⟨𝒰, inferInstance, ?_, ?_⟩
   · intro i
     let l := B.idx i.val
-    change IsAffine (B.X l)
-    exact Scheme.isAffine_affineOpenCover _ A l
+    change AlgebraicGeometry.IsAffine (B.X l)
+    exact AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ A l
   · intro i
     let l := B.idx i.val
     let j : V.I₀ := e.s₀ l
     let h : B.X l ⟶ V.X j := e.h₀ l ≫ V.pullbackHom f j
     have hfactor : h ≫ V.f j = 𝒰.f i ≫ f := by
       dsimp [h]
-      rw [Category.assoc, Scheme.Cover.pullbackHom_map, ← Category.assoc, e.w₀ l]
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Cover.pullbackHom_map, ← Category.assoc, e.w₀ l]
       rfl
-    have : IsAffine (B.X l) := Scheme.isAffine_affineOpenCover _ A _
-    have : IsAffine (V.X j) := Scheme.isAffine_affineOpenCover X X.affineOpenCover j
-    have : IsSeparated h := IsSeparated.of_isAffineHom h
-    have : IsSeparated (X.affineCover.f j) := inferInstance
-    have : IsSeparated (V.f j) := inferInstance
+    have : AlgebraicGeometry.IsAffine (B.X l) := AlgebraicGeometry.Scheme.isAffine_affineOpenCover _ A _
+    have : AlgebraicGeometry.IsAffine (V.X j) := AlgebraicGeometry.Scheme.isAffine_affineOpenCover X X.affineOpenCover j
+    have : AlgebraicGeometry.IsSeparated h := AlgebraicGeometry.IsSeparated.of_isAffineHom h
+    have : AlgebraicGeometry.IsSeparated (X.affineCover.f j) := inferInstance
+    have : AlgebraicGeometry.IsSeparated (V.f j) := inferInstance
     rw [← hfactor]
-    exact (IsSeparated.comp_iff (f := h) (g := V.f j)).2 inferInstance
+    exact (AlgebraicGeometry.IsSeparated.comp_iff (f := h) (g := V.f j)).2 inferInstance
 
 /-- The common refinement of a finite family of partitions, omitting empty intersections. -/
 private def topologicalCommonRefinement {T : Type*} [TopologicalSpace T]
@@ -260,10 +262,10 @@ private theorem isTopologicalPartition_topologicalCommonRefinement
 /-- A finite intersection of immersion ranges is represented by an immersion, with its canonical
 maps to all the factors. -/
 private theorem exists_common_intersection_immersion
-    {X : Scheme.{u}} {ι : Type*} (T : ι → Set X) (Y : ι → Scheme.{u})
-    (j : ∀ i, Y i ⟶ X) (hj : ∀ i, IsImmersion (j i))
+    {X : AlgebraicGeometry.Scheme.{u}} {ι : Type*} (T : ι → Set X) (Y : ι → AlgebraicGeometry.Scheme.{u})
+    (j : ∀ i, Y i ⟶ X) (hj : ∀ i, AlgebraicGeometry.IsImmersion (j i))
     (hrange : ∀ i, Set.range (j i).base = T i) (I : Finset ι) :
-    ∃ (Z : Scheme.{u}) (k : Z ⟶ X), IsImmersion k ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (k : Z ⟶ X), AlgebraicGeometry.IsImmersion k ∧
       Set.range k.base = Set.iInter (fun i : {i // i ∈ I} => T i.val) ∧
       ∀ i, i ∈ I → ∃ h : Z ⟶ Y i, h ≫ j i = k := by
   classical
@@ -279,7 +281,7 @@ private theorem exists_common_intersection_immersion
       let k' : Z' ⟶ X := pullback.fst k (j a) ≫ k
       refine ⟨Z', k', inferInstance, ?_, ?_⟩
       · change Set.range (pullback.fst k (j a) ≫ k).base = _
-        rw [Scheme.Pullback.range_fst_comp, hr, hrange a]
+        rw [AlgebraicGeometry.Scheme.Pullback.range_fst_comp, hr, hrange a]
         ext x
         simp only [Set.mem_inter_iff, Set.mem_iInter]
         constructor
@@ -304,8 +306,8 @@ private theorem exists_common_intersection_immersion
 
 /-- Pullback along a composite agrees with the iterated pullback for finiteness. -/
 private lemma isFinite_pullback_comp
-    {A B C D : Scheme.{u}} (f : A ⟶ C) (g : B ⟶ C) (h : D ⟶ B)
-    [IsFinite (pullback.fst g f)] : IsFinite (pullback.fst (h ≫ g) f) := by
+    {A B C D : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ C) (g : B ⟶ C) (h : D ⟶ B)
+    [AlgebraicGeometry.IsFinite (pullback.fst g f)] : AlgebraicGeometry.IsFinite (pullback.fst (h ≫ g) f) := by
   let q := pullback.fst h (pullback.fst g f)
   let r := pullback.snd h (pullback.fst g f) ≫ pullback.snd g f
   have H : IsPullback q r (h ≫ g) f :=
@@ -313,9 +315,9 @@ private lemma isFinite_pullback_comp
       (IsPullback.of_hasPullback g f)
   let e := H.isoPullback
   have he : e.hom ≫ pullback.fst (h ≫ g) f = q := H.isoPullback_hom_fst
-  have hq : IsFinite q := inferInstance
-  have : IsFinite e.inv := inferInstance
-  have hcomp : IsFinite (e.inv ≫ q) := inferInstance
+  have hq : AlgebraicGeometry.IsFinite q := inferInstance
+  have : AlgebraicGeometry.IsFinite e.inv := inferInstance
+  have hcomp : AlgebraicGeometry.IsFinite (e.inv ≫ q) := inferInstance
   have he' : e.inv ≫ q = pullback.fst (h ≫ g) f := by
     rw [← he]
     simp
@@ -324,9 +326,9 @@ private lemma isFinite_pullback_comp
 /-- Finiteness of the pullback over an open chart gives finiteness of the corresponding member
 of the pulled-back open cover. -/
 private lemma isFinite_openPullback_chart
-    {U X Z : Scheme.{u}} (f : U ⟶ X) (k : Z ⟶ X) (V : U.Opens)
-    [IsFinite (pullback.fst k (V.ι ≫ f))] :
-    IsFinite (pullback.fst (pullback.snd k f) V.ι ≫ pullback.fst k f) := by
+    {U X Z : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (k : Z ⟶ X) (V : U.Opens)
+    [AlgebraicGeometry.IsFinite (pullback.fst k (V.ι ≫ f))] :
+    AlgebraicGeometry.IsFinite (pullback.fst (pullback.snd k f) V.ι ≫ pullback.fst k f) := by
   let qP := pullback.fst (pullback.snd k f) V.ι
   let qV := pullback.snd (pullback.snd k f) V.ι
   let qZ := qP ≫ pullback.fst k f
@@ -335,23 +337,23 @@ private lemma isFinite_openPullback_chart
       (IsPullback.of_hasPullback k f).flip).flip
   let e := H.isoPullback
   have he : e.hom ≫ pullback.fst k (V.ι ≫ f) = qZ := H.isoPullback_hom_fst
-  have hcomp : IsFinite (e.hom ≫ pullback.fst k (V.ι ≫ f)) := inferInstance
+  have hcomp : AlgebraicGeometry.IsFinite (e.hom ≫ pullback.fst k (V.ι ≫ f)) := inferInstance
   rwa [he] at hcomp
 
 /-- An open chart inside a finite scheme over the same base is closed in that chart: the finite
 map to the base cancels across the finite, hence separated, chart map. -/
 private lemma isClosedImmersion_of_isOpenImmersion_of_finite_comp
-    {A B C : Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C)
-    [IsOpenImmersion g] [IsFinite (g ≫ h)] [IsSeparated h] :
-    IsClosedImmersion g :=
-  (IsClosedImmersion.iff_isFinite_and_mono g).2 ⟨IsFinite.of_comp g h, inferInstance⟩
+    {A B C : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) (h : B ⟶ C)
+    [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsFinite (g ≫ h)] [AlgebraicGeometry.IsSeparated h] :
+    AlgebraicGeometry.IsClosedImmersion g :=
+  (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono g).2 ⟨AlgebraicGeometry.IsFinite.of_comp g h, inferInstance⟩
 
 /-- If all pairwise overlaps of an open cover are finite over the base, so is each member. -/
 private lemma isFinite_pullback_opensRange_of_pairwise
-    {U X T : Scheme.{u}} (f : U ⟶ X) (k : T ⟶ X) (𝒰 : U.OpenCover)
-    (hfinite : ∀ i j, IsFinite
+    {U X T : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (k : T ⟶ X) (𝒰 : U.OpenCover)
+    (hfinite : ∀ i j, AlgebraicGeometry.IsFinite
       (pullback.fst k (((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι ≫ f))) (i : 𝒰.I₀) :
-    IsFinite (pullback.fst k ((𝒰.f i).opensRange.ι ≫ f)) := by
+    AlgebraicGeometry.IsFinite (pullback.fst k ((𝒰.f i).opensRange.ι ≫ f)) := by
   rw [← inf_idem (𝒰.f i).opensRange]
   exact hfinite i i
 
@@ -359,11 +361,11 @@ private lemma isFinite_pullback_opensRange_of_pairwise
 intersections are finite over the base, hence closed in each finite chart, and the
 affine-intersection criterion then applies. -/
 private lemma separated_of_pairwise_finite_affineTarget
-    {U X T : Scheme.{u}} (f : U ⟶ X) (k : T ⟶ X)
-    (𝒰 : U.OpenCover) [Finite 𝒰.I₀] [IsAffine T]
-    (hfinite : ∀ i j, IsFinite
+    {U X T : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (k : T ⟶ X)
+    (𝒰 : U.OpenCover) [Finite 𝒰.I₀] [AlgebraicGeometry.IsAffine T]
+    (hfinite : ∀ i j, AlgebraicGeometry.IsFinite
       (pullback.fst k (((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι ≫ f))) :
-    IsSeparated (pullback.fst k f) := by
+    AlgebraicGeometry.IsSeparated (pullback.fst k f) := by
   classical
   let V := pullback k f
   let p := pullback.fst k f
@@ -377,74 +379,74 @@ private lemma separated_of_pairwise_finite_affineTarget
   let A' : V.Opens := q ⁻¹ᵁ A
   let B' : V.Opens := q ⁻¹ᵁ B
   let C' : V.Opens := A' ⊓ B'
-  have hfi : IsFinite (pullback.fst k (A.ι ≫ f)) :=
+  have hfi : AlgebraicGeometry.IsFinite (pullback.fst k (A.ι ≫ f)) :=
     isFinite_pullback_opensRange_of_pairwise f k 𝒰 hfinite i
-  have hfj : IsFinite (pullback.fst k (B.ι ≫ f)) :=
+  have hfj : AlgebraicGeometry.IsFinite (pullback.fst k (B.ι ≫ f)) :=
     isFinite_pullback_opensRange_of_pairwise f k 𝒰 hfinite j
-  have hfij : IsFinite (pullback.fst k ((A ⊓ B).ι ≫ f)) := hfinite i j
-  have hfinι : ∀ {Y : Scheme.{u}} (a : Y ⟶ V) [IsOpenImmersion a], IsFinite (a ≫ p) →
-      ∀ {W : V.Opens}, a.opensRange = W → IsFinite (W.ι ≫ p) := by
+  have hfij : AlgebraicGeometry.IsFinite (pullback.fst k ((A ⊓ B).ι ≫ f)) := hfinite i j
+  have hfinι : ∀ {Y : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ V) [AlgebraicGeometry.IsOpenImmersion a], AlgebraicGeometry.IsFinite (a ≫ p) →
+      ∀ {W : V.Opens}, a.opensRange = W → AlgebraicGeometry.IsFinite (W.ι ≫ p) := by
     intro Y a _ hfin W ha
     have hrange : Set.range a.base = Set.range W.ι.base := by
-      rw [← Scheme.Hom.coe_opensRange, ha]
+      rw [← AlgebraicGeometry.Scheme.Hom.coe_opensRange, ha]
       simp
-    let e := IsOpenImmersion.isoOfRangeEq a W.ι hrange
-    have he : e.hom ≫ W.ι = a := IsOpenImmersion.isoOfRangeEq_hom_fac a W.ι hrange
-    have : IsFinite (e.hom ≫ W.ι ≫ p) := by
+    let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq a W.ι hrange
+    have he : e.hom ≫ W.ι = a := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac a W.ι hrange
+    have : AlgebraicGeometry.IsFinite (e.hom ≫ W.ι ≫ p) := by
       rwa [← Category.assoc, he]
-    simpa using (inferInstance : IsFinite (e.inv ≫ e.hom ≫ W.ι ≫ p))
-  have hpre : ∀ O : U.Opens, IsFinite (pullback.fst k (O.ι ≫ f)) →
-      IsAffineOpen (q ⁻¹ᵁ O) ∧ IsFinite ((q ⁻¹ᵁ O).ι ≫ p) := by
+    simpa using (inferInstance : AlgebraicGeometry.IsFinite (e.inv ≫ e.hom ≫ W.ι ≫ p))
+  have hpre : ∀ O : U.Opens, AlgebraicGeometry.IsFinite (pullback.fst k (O.ι ≫ f)) →
+      AlgebraicGeometry.IsAffineOpen (q ⁻¹ᵁ O) ∧ AlgebraicGeometry.IsFinite ((q ⁻¹ᵁ O).ι ≫ p) := by
     intro O _
     let a := pullback.fst q O.ι
     have ha : a.opensRange = q ⁻¹ᵁ O := by
-      simp [a, Scheme.Hom.opensRange_pullbackFst]
-    have hfin : IsFinite (a ≫ p) := isFinite_openPullback_chart f k O
-    have : IsAffineHom (a ≫ p) := inferInstance
-    have : IsAffine (pullback q O.ι) := isAffine_of_isAffineHom (a ≫ p)
+      simp [a, AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst]
+    have hfin : AlgebraicGeometry.IsFinite (a ≫ p) := isFinite_openPullback_chart f k O
+    have : AlgebraicGeometry.IsAffineHom (a ≫ p) := inferInstance
+    have : AlgebraicGeometry.IsAffine (pullback q O.ι) := AlgebraicGeometry.isAffine_of_isAffineHom (a ≫ p)
     refine ⟨?_, hfinι a hfin ha⟩
     rw [← ha]
-    exact isAffineOpen_opensRange a
-  have hA : IsAffineOpen A' ∧ IsFinite (A'.ι ≫ p) := hpre A hfi
-  have hBaff : IsAffineOpen B' := (hpre B hfj).1
-  have hC : IsAffineOpen C' ∧ IsFinite (C'.ι ≫ p) := hpre (A ⊓ B) hfij
+    exact AlgebraicGeometry.isAffineOpen_opensRange a
+  have hA : AlgebraicGeometry.IsAffineOpen A' ∧ AlgebraicGeometry.IsFinite (A'.ι ≫ p) := hpre A hfi
+  have hBaff : AlgebraicGeometry.IsAffineOpen B' := (hpre B hfj).1
+  have hC : AlgebraicGeometry.IsAffineOpen C' ∧ AlgebraicGeometry.IsFinite (C'.ι ≫ p) := hpre (A ⊓ B) hfij
   let g : C'.toScheme ⟶ A'.toScheme := V.homOfLE (U := C') (V := A') inf_le_left
   let h : A'.toScheme ⟶ T := A'.ι ≫ p
-  have hcomp : IsFinite (g ≫ h) := by
+  have hcomp : AlgebraicGeometry.IsFinite (g ≫ h) := by
     have hgh : g ≫ A'.ι = C'.ι := V.homOfLE_ι inf_le_left
     have hgh' : g ≫ h = C'.ι ≫ p := by
       simpa [h] using congrArg (fun t => t ≫ p) hgh
     rw [hgh']
     exact hC.2
-  have : IsFinite (A'.ι ≫ p) := hA.2
-  have : IsSeparated h := by infer_instance
-  have hgClosed : IsClosedImmersion g :=
+  have : AlgebraicGeometry.IsFinite (A'.ι ≫ p) := hA.2
+  have : AlgebraicGeometry.IsSeparated h := by infer_instance
+  have hgClosed : AlgebraicGeometry.IsClosedImmersion g :=
     isClosedImmersion_of_isOpenImmersion_of_finite_comp g h
   have hclosed : IsClosed ((A'.ι ⁻¹ᵁ C' : A'.toScheme.Opens) : Set A'.toScheme) := by
-    rw [← Scheme.opensRange_homOfLE]
-    simpa [Scheme.Hom.coe_opensRange] using hgClosed.isClosedEmbedding.isClosed_range
+    rw [← AlgebraicGeometry.Scheme.opensRange_homOfLE]
+    simpa [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hgClosed.isClosedEmbedding.isClosed_range
   have hsec : Function.Surjective (sectionTensorMap V A' B') :=
     sectionTensorMap_surjective_of_isClosed_inf V hA.1 hC.1 hclosed
-  exact ⟨A', B', ⊤, 𝒰.covers (q x), 𝒰.covers (q y), hA.1, hBaff, isAffineOpen_top T, le_top,
+  exact ⟨A', B', ⊤, 𝒰.covers (q x), 𝒰.covers (q y), hA.1, hBaff, AlgebraicGeometry.isAffineOpen_top T, le_top,
     le_top, hC.1, hsec⟩
 
 /-- The affine-base separatedness argument is local on the target. -/
 private lemma separated_of_pairwise_finite
-    {U X T : Scheme.{u}} (f : U ⟶ X) (k : T ⟶ X)
+    {U X T : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (k : T ⟶ X)
     (𝒰 : U.OpenCover) [Finite 𝒰.I₀]
-    (hfinite : ∀ i j, IsFinite
+    (hfinite : ∀ i j, AlgebraicGeometry.IsFinite
       (pullback.fst k (((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι ≫ f))) :
-    IsSeparated (pullback.fst k f) := by
-  rw [IsZariskiLocalAtTarget.iff_of_iSup_eq_top
-    (P := @IsSeparated) (fun W : T.affineOpens => W.val) (iSup_affineOpens_eq_top T)]
+    AlgebraicGeometry.IsSeparated (pullback.fst k f) := by
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_iSup_eq_top
+    (P := @AlgebraicGeometry.IsSeparated) (fun W : T.affineOpens => W.val) (AlgebraicGeometry.iSup_affineOpens_eq_top T)]
   intro W
   let kW := W.val.ι ≫ k
-  have hfiniteW (i j : 𝒰.I₀) : IsFinite
+  have hfiniteW (i j : 𝒰.I₀) : AlgebraicGeometry.IsFinite
       (pullback.fst kW (((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι ≫ f)) := by
     let g := ((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι ≫ f
-    have : IsFinite (pullback.fst k g) := hfinite i j
+    have : AlgebraicGeometry.IsFinite (pullback.fst k g) := hfinite i j
     exact isFinite_pullback_comp g k W.val.ι
-  have hsep : IsSeparated (pullback.fst kW f) :=
+  have hsep : AlgebraicGeometry.IsSeparated (pullback.fst kW f) :=
     separated_of_pairwise_finite_affineTarget f kW 𝒰 hfiniteW
   let p := pullback.fst k f
   let q := pullback.snd k f
@@ -454,28 +456,28 @@ private lemma separated_of_pairwise_finite
     (IsPullback.of_hasPullback W.val.ι p).paste_vert (IsPullback.of_hasPullback k f)
   let e₂ : Arrow.mk (pullback.fst W.val.ι p) ≅ Arrow.mk (pullback.fst kW f) :=
     Arrow.isoMk H.isoPullback (Iso.refl _) H.isoPullback_hom_fst
-  let e₃ := morphismRestrictOpensRange p W.val.ι
+  let e₃ := AlgebraicGeometry.morphismRestrictOpensRange p W.val.ι
   have hEq : W.val.ι.opensRange = W.val := by
     ext x
     simp
-  let e₄ := morphismRestrictEq p hEq
-  have hlocalRange : IsSeparated (p ∣_ W.val.ι.opensRange) :=
-    (MorphismProperty.arrow_mk_iso_iff (P := @IsSeparated)
+  let e₄ := AlgebraicGeometry.morphismRestrictEq p hEq
+  have hlocalRange : AlgebraicGeometry.IsSeparated (p ∣_ W.val.ι.opensRange) :=
+    (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsSeparated)
       (e₃.trans (e₁.trans e₂))).mpr hsep
-  exact (MorphismProperty.arrow_mk_iso_iff (P := @IsSeparated) e₄).mp hlocalRange
+  exact (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.IsSeparated) e₄).mp hlocalRange
 
 /-- Simultaneously stratify all the affine source charts and their pairwise intersections so
 that each chart intersection becomes finite over every stratum. -/
 private theorem exists_pairwise_finite_partition
-    {U X : Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U]
-    [CompactSpace X] [QuasiSeparatedSpace X] (f : U ⟶ X) [Etale f] :
-    ∃ 𝒰 : Scheme.OpenCover.{u} U, Finite 𝒰.I₀ ∧
-      (∀ i, IsAffine (𝒰.X i)) ∧
+    {U X : AlgebraicGeometry.Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U]
+    [CompactSpace X] [QuasiSeparatedSpace X] (f : U ⟶ X) [AlgebraicGeometry.Etale f] :
+    ∃ 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u} U, Finite 𝒰.I₀ ∧
+      (∀ i, AlgebraicGeometry.IsAffine (𝒰.X i)) ∧
       ∃ P : Set (Set X), IsTopologicalPartition P ∧
         (∀ S ∈ P, Topology.IsConstructible S) ∧
-        ∀ S ∈ P, ∃ (T : Scheme.{u}) (k : T ⟶ X), IsImmersion k ∧
+        ∀ S ∈ P, ∃ (T : AlgebraicGeometry.Scheme.{u}) (k : T ⟶ X), AlgebraicGeometry.IsImmersion k ∧
           Set.range k.base = S ∧
-          ∀ i j, IsFinite
+          ∀ i j, AlgebraicGeometry.IsFinite
             (pullback.fst k ((((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι) ≫ f)) := by
   classical
   obtain ⟨𝒰, hfinite, haffine, hsep⟩ := exists_finite_openCover_separated_restrictions f
@@ -484,33 +486,33 @@ private theorem exists_pairwise_finite_partition
   let W (a : κ) : U.Opens := (𝒰.f a.1).opensRange ⊓ (𝒰.f a.2).opensRange
   let g (a : κ) : (W a).toScheme ⟶ X := (W a).ι ≫ f
   have hcompactRange (i : 𝒰.I₀) : IsCompact ((𝒰.f i).opensRange : Set U) := by
-    have : IsAffine (𝒰.X i) := haffine i
-    have : CompactSpace (𝒰.X i) := Scheme.compactSpace_of_isAffine _
-    simpa only [Scheme.Hom.coe_opensRange] using isCompact_range (𝒰.f i).continuous
+    have : AlgebraicGeometry.IsAffine (𝒰.X i) := haffine i
+    have : CompactSpace (𝒰.X i) := AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_opensRange] using isCompact_range (𝒰.f i).continuous
   have hlocal (a : κ) :
       CompactSpace (W a).toScheme ∧ QuasiSeparatedSpace (W a).toScheme ∧
-        IsSeparated (g a) ∧ Etale (g a) := by
+        AlgebraicGeometry.IsSeparated (g a) ∧ AlgebraicGeometry.Etale (g a) := by
     have : CompactSpace (W a).toScheme := isCompact_iff_compactSpace.mp <|
       QuasiSeparatedSpace.inter_isCompact _ _ (𝒰.f a.1).opensRange.is_open'
         (hcompactRange a.1) (𝒰.f a.2).opensRange.is_open' (hcompactRange a.2)
-    have : QuasiSeparatedSpace (W a).toScheme := quasiSeparatedSpace_of_quasiSeparated (W a).ι
+    have : QuasiSeparatedSpace (W a).toScheme := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (W a).ι
     have hrange : Set.range ((W a).ι).base ⊆ Set.range (𝒰.f a.1).base := by
       rintro y ⟨w, rfl⟩
-      exact Scheme.Hom.mem_opensRange.mp w.property.1
-    let h : (W a).toScheme ⟶ 𝒰.X a.1 := IsOpenImmersion.lift (𝒰.f a.1) (W a).ι hrange
-    have hfac : h ≫ 𝒰.f a.1 = (W a).ι := IsOpenImmersion.lift_fac _ _ _
+      exact AlgebraicGeometry.Scheme.Hom.mem_opensRange.mp w.property.1
+    let h : (W a).toScheme ⟶ 𝒰.X a.1 := AlgebraicGeometry.IsOpenImmersion.lift (𝒰.f a.1) (W a).ι hrange
+    have hfac : h ≫ 𝒰.f a.1 = (W a).ι := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have hg : g a = h ≫ (𝒰.f a.1 ≫ f) := by
       dsimp [g]
       rw [← hfac, Category.assoc]
-    have : IsSeparated (𝒰.f a.1 ≫ f) := hsep a.1
-    have : IsSeparated (g a) := by rw [hg]; infer_instance
-    have : Etale (g a) := by rw [hg]; infer_instance
+    have : AlgebraicGeometry.IsSeparated (𝒰.f a.1 ≫ f) := hsep a.1
+    have : AlgebraicGeometry.IsSeparated (g a) := by rw [hg]; infer_instance
+    have : AlgebraicGeometry.Etale (g a) := by rw [hg]; infer_instance
     exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
   have hP (a : κ) : ∃ P : Set (Set X), IsTopologicalPartition P ∧
       (∀ S ∈ P, Topology.IsConstructible S) ∧
-      ∀ S ∈ P, ∃ (Y : Scheme.{u}) (j : Y ⟶ X), IsImmersion j ∧
-        Set.range j.base = S ∧ IsFinite (pullback.fst j (g a)) ∧
-          Etale (pullback.fst j (g a)) := by
+      ∀ S ∈ P, ∃ (Y : AlgebraicGeometry.Scheme.{u}) (j : Y ⟶ X), AlgebraicGeometry.IsImmersion j ∧
+        Set.range j.base = S ∧ AlgebraicGeometry.IsFinite (pullback.fst j (g a)) ∧
+          AlgebraicGeometry.Etale (pullback.fst j (g a)) := by
     obtain ⟨_, _, _, _⟩ := hlocal a
     exact exists_constructible_partition_finite_etale_of_isSeparated (g a)
   choose P hPpart hPcons hPdata using hP
@@ -528,57 +530,57 @@ private theorem exists_pairwise_finite_partition
     simp
   let a : κ := (i, j')
   obtain ⟨z, hz⟩ := hfactor a (Finset.mem_univ a)
-  have : IsFinite (pullback.fst (j a) (g a)) := (hjfinite a).1
+  have : AlgebraicGeometry.IsFinite (pullback.fst (j a) (g a)) := (hjfinite a).1
   have hfin := isFinite_pullback_comp (g a) (j a) z
   rwa [hz] at hfin
 
 /-- If all pairwise overlaps of a finite open chart cover are finite over the base, then the
 whole étale pullback is finite over the base. -/
 private theorem isFinite_of_pairwise_finite_chart_intersections
-    {U X T : Scheme.{u}} (f : U ⟶ X) [Etale f] (k : T ⟶ X)
+    {U X T : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) [AlgebraicGeometry.Etale f] (k : T ⟶ X)
     (𝒰 : U.OpenCover) [Finite 𝒰.I₀]
-    (hfinite : ∀ i j, IsFinite
+    (hfinite : ∀ i j, AlgebraicGeometry.IsFinite
       (pullback.fst k (((𝒰.f i).opensRange ⊓ (𝒰.f j).opensRange).ι ≫ f))) :
-    IsFinite (pullback.fst k f) := by
+    AlgebraicGeometry.IsFinite (pullback.fst k f) := by
   classical
   let p := pullback.fst k f
-  have : IsSeparated p := separated_of_pairwise_finite f k 𝒰 hfinite
+  have : AlgebraicGeometry.IsSeparated p := separated_of_pairwise_finite f k 𝒰 hfinite
   let A : 𝒰.I₀ → U.Opens := fun i => (𝒰.f i).opensRange
   let W : U.OpenCover := U.openCoverOfIsOpenCover A 𝒰.isOpenCover_opensRange
   have hWf (i : 𝒰.I₀) : W.f i = (A i).ι := by
     dsimp [W]
-    exact Scheme.openCoverOfIsOpenCover_f U A 𝒰.isOpenCover_opensRange i
-  let V : (pullback k f).OpenCover := Scheme.Pullback.openCoverOfRight W k f
+    exact AlgebraicGeometry.Scheme.openCoverOfIsOpenCover_f U A 𝒰.isOpenCover_opensRange i
+  let V : (pullback k f).OpenCover := AlgebraicGeometry.Scheme.Pullback.openCoverOfRight W k f
   have : Finite W.I₀ := inferInstanceAs (Finite 𝒰.I₀)
-  have hidx : V.I₀ = W.I₀ := Scheme.Pullback.openCoverOfRight_I₀ W k f
+  have hidx : V.I₀ = W.I₀ := AlgebraicGeometry.Scheme.Pullback.openCoverOfRight_I₀ W k f
   have : Finite V.I₀ := Finite.of_equiv W.I₀ (Equiv.cast hidx).symm
   have hchart := isFinite_pullback_opensRange_of_pairwise f k 𝒰 hfinite
-  have hVfinite : ∀ i : W.I₀, IsFinite (V.f i ≫ p) := by
+  have hVfinite : ∀ i : W.I₀, AlgebraicGeometry.IsFinite (V.f i ≫ p) := by
     intro i
     have hcomp : V.f i ≫ p = pullback.fst k (W.f i ≫ f) := by
-      simp only [V, p, Scheme.Pullback.openCoverOfRight_f]
+      simp only [V, p, AlgebraicGeometry.Scheme.Pullback.openCoverOfRight_f]
       exact (pullback.lift_fst _ _ _).trans (Category.comp_id _)
     rw [hcomp]
     exact hchart i
-  have : Etale p := inferInstanceAs (Etale (pullback.fst k f))
-  have : LocallyOfFiniteType p := inferInstance
-  have : LocallyQuasiFinite p := (locallyQuasiFinite_of_etale p).2
-  have : UniversallyClosed p := universallyClosed_of_finite_openCover p V hVfinite
-  have : IsProper p := IsProper.mk
-  exact IsFinite.of_isProper_of_locallyQuasiFinite p
+  have : AlgebraicGeometry.Etale p := inferInstanceAs (AlgebraicGeometry.Etale (pullback.fst k f))
+  have : AlgebraicGeometry.LocallyOfFiniteType p := inferInstance
+  have : AlgebraicGeometry.LocallyQuasiFinite p := (locallyQuasiFinite_of_etale p).2
+  have : AlgebraicGeometry.UniversallyClosed p := universallyClosed_of_finite_openCover p V hVfinite
+  have : AlgebraicGeometry.IsProper p := AlgebraicGeometry.IsProper.mk
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite p
 
 /-- Let `f : U ⟶ X` be an étale morphism of quasi-compact and quasi-separated schemes. Then `X`
 has a partition into constructible locally closed subschemes over each of which the base change
 of `f` is finite étale. -/
 @[stacks 03S0]
 public theorem exists_constructible_partition_finite_etale
-    {U X : Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U]
-    [CompactSpace X] [QuasiSeparatedSpace X] (f : U ⟶ X) [Etale f] :
+    {U X : AlgebraicGeometry.Scheme.{u}} [CompactSpace U] [QuasiSeparatedSpace U]
+    [CompactSpace X] [QuasiSeparatedSpace X] (f : U ⟶ X) [AlgebraicGeometry.Etale f] :
     ∃ P : Set (Set X), IsTopologicalPartition P ∧
       (∀ S ∈ P, Topology.IsConstructible S) ∧
-      (∀ S ∈ P, ∃ (Y : Scheme.{u}) (i : Y ⟶ X),
-        IsImmersion i ∧ Set.range i.base = S ∧
-          IsFinite (pullback.fst i f) ∧ Etale (pullback.fst i f)) := by
+      (∀ S ∈ P, ∃ (Y : AlgebraicGeometry.Scheme.{u}) (i : Y ⟶ X),
+        AlgebraicGeometry.IsImmersion i ∧ Set.range i.base = S ∧
+          AlgebraicGeometry.IsFinite (pullback.fst i f) ∧ AlgebraicGeometry.Etale (pullback.fst i f)) := by
   obtain ⟨𝒰, _, -, P, hP, hconstructible, hfiniteCharts⟩ := exists_pairwise_finite_partition f
   refine ⟨P, hP, hconstructible, fun S hS => ?_⟩
   obtain ⟨T, k, hkimm, hkrange, hpairwise⟩ := hfiniteCharts S hS
@@ -588,3 +590,4 @@ public theorem exists_constructible_partition_finite_etale
 end AlgebraicGeometry
 
 end
+end Stacks

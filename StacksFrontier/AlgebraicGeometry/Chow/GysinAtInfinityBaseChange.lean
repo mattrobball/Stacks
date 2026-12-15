@@ -126,7 +126,7 @@ theorem chowPushforwardOfIso_comp_eq (C : ChowSituation.{u}) {A B D : Scheme.{u}
 lies over the base. -/
 private theorem pullbackLeftPullbackSndIso_inv_comp_transport_comp_base (C : ChowSituation.{u})
     {X X' A A' : Scheme.{u}} (f : X ⟶ C.S) (q : X' ⟶ X) (p : A ⟶ X) (p' : A' ⟶ X')
-    (θ : pullback p q ≅ A') (hθ : θ.hom ≫ p' = pullback.snd p q) {T : Scheme.{u}} (g : T ⟶ X') :
+    (θ : Limits.pullback p q ≅ A') (hθ : θ.hom ≫ p' = pullback.snd p q) {T : Scheme.{u}} (g : T ⟶ X') :
     (pullbackLeftPullbackSndIso p q g).inv ≫
         (transportPullbackIso (pullback.snd p q) p' θ hθ g).hom ≫
           (pullback.fst p' g ≫ p' ≫ q ≫ f) =
@@ -146,7 +146,7 @@ variable (C : ChowSituation.{u}) {X W X' W' : Scheme.{u}} (f : X ⟶ C.S)
 test scheme `g : T ⟶ X'`, obtained from a witness `η : W ×_X X' ≅ W'` that `W'` is the base
 change of `W`: paste `W ×_X T ≅ (W ×_X X') ×_{X'} T` with the transport of `η`. -/
 def modificationBaseChangeComparison
-    (η : pullback (modificationProjection f b) q ≅ W')
+    (η : Limits.pullback (modificationProjection f b) q ≅ W')
     (hη : η.hom ≫ modificationProjection (q ≫ f) b' =
       pullback.snd (modificationProjection f b) q)
     {T : Scheme.{u}} (g : T ⟶ X') :
@@ -158,7 +158,7 @@ def modificationBaseChangeComparison
 /-- The identification of the two base changes of the modification is an isomorphism, being a
 composite of two isomorphisms. -/
 instance isIso_modificationBaseChangeComparison
-    (η : pullback (modificationProjection f b) q ≅ W')
+    (η : Limits.pullback (modificationProjection f b) q ≅ W')
     (hη : η.hom ≫ modificationProjection (q ≫ f) b' =
       pullback.snd (modificationProjection f b) q)
     {T : Scheme.{u}} (g : T ⟶ X') :
@@ -168,7 +168,7 @@ instance isIso_modificationBaseChangeComparison
 
 /-- The identification of the two base changes of the modification lies over the base. -/
 theorem modificationBaseChangeComparison_comp_base
-    (η : pullback (modificationProjection f b) q ≅ W')
+    (η : Limits.pullback (modificationProjection f b) q ≅ W')
     (hη : η.hom ≫ modificationProjection (q ≫ f) b' =
       pullback.snd (modificationProjection f b) q)
     {T : Scheme.{u}} (g : T ⟶ X') :
@@ -182,13 +182,13 @@ theorem modificationBaseChangeComparison_comp_base
 infinity by a test scheme `g : T ⟶ X'`, obtained from a witness `θ : W_∞ ×_X X' ≅ W'_∞` that
 `W'_∞` is the base change of `W_∞`. -/
 def modificationInfinityBaseChangeComparison
-    (θ : pullback (modificationProjectionAtInfinity f b) q ≅
+    (θ : Limits.pullback (modificationProjectionAtInfinity f b) q ≅
       modificationFibreAtInfinity (q ≫ f) b')
     (hθ : θ.hom ≫ modificationProjectionAtInfinity (q ≫ f) b' =
       pullback.snd (modificationProjectionAtInfinity f b) q)
     {T : Scheme.{u}} (g : T ⟶ X') :
-    pullback (modificationProjectionAtInfinity f b) (g ≫ q) ⟶
-      pullback (modificationProjectionAtInfinity (q ≫ f) b') g :=
+    Limits.pullback (modificationProjectionAtInfinity f b) (g ≫ q) ⟶
+      Limits.pullback (modificationProjectionAtInfinity (q ≫ f) b') g :=
   (pullbackLeftPullbackSndIso (modificationProjectionAtInfinity f b) q g).inv ≫
     (transportPullbackIso (pullback.snd (modificationProjectionAtInfinity f b) q)
       (modificationProjectionAtInfinity (q ≫ f) b') θ hθ g).hom
@@ -196,7 +196,7 @@ def modificationInfinityBaseChangeComparison
 /-- The identification of the two base changes of the fibre at infinity is an isomorphism, being a
 composite of two isomorphisms. -/
 instance isIso_modificationInfinityBaseChangeComparison
-    (θ : pullback (modificationProjectionAtInfinity f b) q ≅
+    (θ : Limits.pullback (modificationProjectionAtInfinity f b) q ≅
       modificationFibreAtInfinity (q ≫ f) b')
     (hθ : θ.hom ≫ modificationProjectionAtInfinity (q ≫ f) b' =
       pullback.snd (modificationProjectionAtInfinity f b) q)
@@ -207,7 +207,7 @@ instance isIso_modificationInfinityBaseChangeComparison
 
 /-- The identification of the two base changes of the fibre at infinity lies over the base. -/
 theorem modificationInfinityBaseChangeComparison_comp_base
-    (θ : pullback (modificationProjectionAtInfinity f b) q ≅
+    (θ : Limits.pullback (modificationProjectionAtInfinity f b) q ≅
       modificationFibreAtInfinity (q ≫ f) b')
     (hθ : θ.hom ≫ modificationProjectionAtInfinity (q ≫ f) b' =
       pullback.snd (modificationProjectionAtInfinity f b) q)
@@ -222,7 +222,7 @@ theorem modificationInfinityBaseChangeComparison_comp_base
 pasting isomorphism with the transport of `θ`: the form in which the pushforward along it splits
 into the restriction step of Remark 0F9Z and the transport step. -/
 theorem modificationInfinityBaseChangeComparison_eq
-    (θ : pullback (modificationProjectionAtInfinity f b) q ≅
+    (θ : Limits.pullback (modificationProjectionAtInfinity f b) q ≅
       modificationFibreAtInfinity (q ≫ f) b')
     (hθ : θ.hom ≫ modificationProjectionAtInfinity (q ≫ f) b' =
       pullback.snd (modificationProjectionAtInfinity f b) q)
@@ -252,10 +252,10 @@ variable {C : ChowSituation.{u}} {G : GysinSystem C} {X W X' W' : Scheme.{u}} {f
   [LocallyOfFiniteType (modificationProjectionAtInfinity (q ≫ f) b')]
   {D' : GysinAtInfinityData C G (q ≫ f) b' hA'}
   (P' : GysinAtInfinityCapPresentation C G (q ≫ f) b' hA' D')
-  (η : pullback (modificationProjection f b) q ≅ W')
+  (η : Limits.pullback (modificationProjection f b) q ≅ W')
   (hη : η.hom ≫ modificationProjection (q ≫ f) b' =
     pullback.snd (modificationProjection f b) q)
-  (θ : pullback (modificationProjectionAtInfinity f b) q ≅
+  (θ : Limits.pullback (modificationProjectionAtInfinity f b) q ≅
     modificationFibreAtInfinity (q ≫ f) b')
   (hθ : θ.hom ≫ modificationProjectionAtInfinity (q ≫ f) b' =
     pullback.snd (modificationProjectionAtInfinity f b) q)

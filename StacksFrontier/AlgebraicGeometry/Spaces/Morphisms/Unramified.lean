@@ -103,21 +103,23 @@ immersion followed by an open immersion; the monomorphism argument needs neither
 * [Stacks Project, Tag 06G6](https://stacks.math.columbia.edu/tag/06G6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u u₁ v₁ u₂ v₂
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- G-unramifiedness of a morphism of schemes is unramifiedness together with being locally
 of finite presentation.
 
 Both sides are split by [Stacks Project, Tag 02HE]; the only thing to check is that a
 morphism which is locally of finite presentation is locally of finite type. -/
-private lemma gUnramified_iff_unramified_and_locallyOfFinitePresentation {X Y : Scheme.{u}}
-    (f : X ⟶ Y) : GUnramified f ↔ (Unramified f ∧ LocallyOfFinitePresentation f) := by
+private lemma gUnramified_iff_unramified_and_locallyOfFinitePresentation {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) : GUnramified f ↔ (Unramified f ∧ AlgebraicGeometry.LocallyOfFinitePresentation f) := by
   constructor
   · intro hg
     obtain ⟨hpres, hform⟩ :=
@@ -133,14 +135,14 @@ private lemma gUnramified_iff_unramified_and_locallyOfFinitePresentation {X Y : 
 An immersion is a monomorphism, so its relative diagonal is an isomorphism and it is formally
 unramified, and it is locally of finite type; now apply [Stacks Project, Tag 02HE]. -/
 @[ega "IV 17.1.3" "(i), special case", sga "1 I 3.5" "more general"]
-private lemma unramified_of_isImmersion {X Y : Scheme.{u}} (g : X ⟶ Y) [IsImmersion g] :
+private lemma unramified_of_isImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) [AlgebraicGeometry.IsImmersion g] :
     Unramified g :=
   (unramified_iff_locallyOfFiniteType_and_formallyUnramified g).mpr
     ⟨inferInstance, inferInstance⟩
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -167,7 +169,7 @@ theorem isUnramified_comp (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpac
     (hf : IsUnramified B S hS f) (hg : IsUnramified B S hS g) :
     IsUnramified B S hS (f ≫ g) :=
   holdsOnEveryEtaleChart_comp B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget hX hY hZ f g hf hg
 
 /-- Unramifiedness, as a property of morphisms of the category of algebraic spaces over `S`, is
@@ -189,7 +191,7 @@ theorem isUnramified_isStableUnderBaseChange :
     MorphismProperty.IsStableUnderBaseChange
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsUnramified B S hS f.hom) :=
   holdsOnEveryEtaleChart_isStableUnderBaseChange B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget
 
 /-- **Stacks 06G6.** If a composite of morphisms of algebraic spaces over `S` is unramified,
@@ -211,15 +213,15 @@ theorem isUnramified_of_comp (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicS
   have hcomm : yoneda.map (β ≫ α) ≫ qW = pU ≫ (f ≫ g) := by
     simp only [Functor.map_comp, Category.assoc, ← hV]
     rw [← Category.assoc, ← hU, Category.assoc]
-  have hβ : _root_.AlgebraicGeometry.Unramified
+  have hβ : Unramified
       ((BigFppfOver.toScheme B S hS).map β) := by
-    have : _root_.AlgebraicGeometry.Unramified
+    have : Unramified
         ((BigFppfOver.toScheme B S hS).map β ≫ (BigFppfOver.toScheme B S hS).map α) := by
       simpa only [Functor.map_comp] using hfg U W pU qW (β ≫ α) hUEtale hWEtale hcomm
     exact unramified_of_comp ((BigFppfOver.toScheme B S hS).map β)
       ((BigFppfOver.toScheme B S hS).map α)
   exact (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget hX hY f).2
       ⟨U, V, pU, qV, β, hUEtale, hVEtale, hUSurj, hU.symm, hβ⟩
 
@@ -235,10 +237,10 @@ theorem isUnramified_of_isImmersion (hX : IsAlgebraicSpace B S hS X)
   let T := BigFppfOver.toScheme B S hS
   let QSurj : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let QEtale : MorphismProperty (BigFppfOver B S hS) :=
     MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have : QSurj.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have : QEtale.IsStableUnderBaseChange :=
@@ -257,7 +259,7 @@ theorem isUnramified_of_isImmersion (hX : IsAlgebraicSpace B S hS X)
   have haEtale : QEtale.presheaf a :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hbEtale
   exact (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget hX hY f).2
       ⟨U, V, a, b, α, haEtale, hbEtale, haSurj, hpb.w.symm, unramified_of_isImmersion (T.map α)⟩
 
@@ -309,7 +311,7 @@ private theorem etale_map_of_isEtale_yoneda_map {U V : BigFppfOver B S hS} (α :
   simp only [Category.id_comp] at hmap
   exact MorphismProperty.of_relative_map
     (P := MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) hmap
 
 /-- Étaleness of a morphism of algebraic spaces over `S` which is relatively representable is
@@ -325,16 +327,16 @@ private theorem presheaf_etale_of_relativelyRepresentable (hX : IsAlgebraicSpace
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hrep : yoneda.relativelyRepresentable f) (hf : IsEtale B S hS f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   let _ := _root_.AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u}
   let P := (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   let _ := isMultiplicative_presheaf_etale B S hS
   refine (holdsOnEveryEtaleChart_iff_relative B S hS
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-    _root_.AlgebraicGeometry.etale_isEtaleLocalOnSourceAndTarget hX hY f hrep).mp ?_
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    etale_isEtaleLocalOnSourceAndTarget hX hY f hrep).mp ?_
   intro U V a b α ha hb heq
   exact etale_map_of_isEtale_yoneda_map B S hS α
     (isEtale_of_isEtale_over B S hS (isAlgebraicSpace_yoneda B S hS U)
@@ -351,11 +353,11 @@ diagonal is a morphism over that composite with étale legs, so
 private theorem isEtale_pullbackDiagonal_of_presheaf_etale
     (hY : IsAlgebraicSpace B S hS Y) (V : BigFppfOver B S hS) (v : yoneda.obj V ⟶ Y)
     (hv : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v) :
     IsEtale B S hS (pullback.diagonal v) := by
   let P := (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   let _ := isMultiplicative_presheaf_etale B S hS
   let _ : P.IsStableUnderBaseChange :=
@@ -400,7 +402,7 @@ to the fibre product of `f` with itself. -/
 private noncomputable def diagonalChartMap (f : X ⟶ Y) {U V : BigFppfOver B S hS}
     (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (α : U ⟶ V)
     (h : p ≫ f = yoneda.map α ≫ q) :
-    yoneda.obj (pullback α α) ⟶ pullback f f :=
+    yoneda.obj (Limits.pullback α α) ⟶ Limits.pullback f f :=
   pullback.lift (yoneda.map (pullback.fst α α) ≫ p) (yoneda.map (pullback.snd α α) ≫ p)
     (by
       calc (yoneda.map (pullback.fst α α) ≫ p) ≫ f
@@ -420,16 +422,16 @@ private theorem presheaf_etale_diagonalChartMap (hY : IsAlgebraicSpace B S hS Y)
     {U V : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (α : U ⟶ V)
     (h : p ≫ f = yoneda.map α ≫ q)
     (hp : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p)
     (hq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (diagonalChartMap B S hS f p q α h) := by
   let P := (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   let _ := isMultiplicative_presheaf_etale B S hS
   let _ : P.IsStableUnderBaseChange :=
@@ -487,13 +489,13 @@ private theorem exists_etale_chart_square (hX : IsAlgebraicSpace B S hS X)
     ∃ (U V : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X) (q : yoneda.obj V ⟶ Y) (α : U ⟶ V),
       p ≫ f = yoneda.map α ≫ q ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf q := by
   obtain ⟨V, q, hqSurj, hqEtale⟩ := hY.exists_atlas
   obtain ⟨U, p, α, h, hpSurj, hpEtale⟩ :=
@@ -520,7 +522,7 @@ theorem isUnramified_of_isOpenImmersion_pullbackDiagonal (hX : IsAlgebraicSpace 
     exists_etale_chart_square B S hS hX hY f
   set T := BigFppfOver.toScheme B S hS
   let P := (MorphismProperty.inverseImage
-    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf
   let _ := isMultiplicative_presheaf_etale B S hS
   let _ : _root_.AlgebraicGeometry.LocallyOfFiniteType (T.map α) :=
@@ -528,9 +530,9 @@ theorem isUnramified_of_isOpenImmersion_pullbackDiagonal (hX : IsAlgebraicSpace 
   have hdiagEtale : P (pullback.diagonal f) :=
     MorphismProperty.relative_monotone (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T)
+        (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)
       (P' := MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T)
+        (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T)
       (by
         intro A C g hg
         have : _root_.AlgebraicGeometry.IsOpenImmersion (T.map g) := hg
@@ -539,7 +541,7 @@ theorem isUnramified_of_isOpenImmersion_pullbackDiagonal (hX : IsAlgebraicSpace 
   have hbEtale := presheaf_etale_diagonalChartMap B S hS hY f p q α h hpEtale hqEtale
   have hMapSpace : IsEtale B S hS (yoneda.map (pullback.diagonal α)) :=
     isEtale_of_isEtale_over B S hS (isAlgebraicSpace_yoneda B S hS U)
-      (isAlgebraicSpace_yoneda B S hS (pullback α α))
+      (isAlgebraicSpace_yoneda B S hS (Limits.pullback α α))
       (isAlgebraicSpace_pullback B S hS f f hX hX hY)
       (yoneda.map (pullback.diagonal α)) (p ≫ pullback.diagonal f)
       (diagonalChartMap B S hS f p q α h)
@@ -551,13 +553,13 @@ theorem isUnramified_of_isOpenImmersion_pullbackDiagonal (hX : IsAlgebraicSpace 
     ⟨⟨⟨T.map (pullback.fst α α), by rw [← T.map_comp, pullback.diagonal_fst, T.map_id]⟩⟩⟩
   let _ : _root_.AlgebraicGeometry.IsOpenImmersion (pullback.diagonal (T.map α)) :=
     (isOpenImmersion_diagonal_map_iff B S hS α).mpr
-      (_root_.AlgebraicGeometry.isOpenImmersion_of_etale_universallyInjective
+      (isOpenImmersion_of_etale_universallyInjective
         (T.map (pullback.diagonal α)))
   exact (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget hX hY f).2
       ⟨U, V, p, q, α, hpEtale, hqEtale, hpSurj, h.symm,
-        _root_.AlgebraicGeometry.Unramified.of_isOpenImmersion_diagonal (T.map α)⟩
+        Unramified.of_isOpenImmersion_diagonal (T.map α)⟩
 
 /-! ### The local criteria -/
 
@@ -583,7 +585,7 @@ theorem isUnramified_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpac
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
         IsUnramified B S hS (pullback.fst g f),
       ∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) → IsUnramified B S hS (pullback.fst g f),
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) → IsUnramified B S hS (pullback.fst g f),
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         IsSurjective B S hS g ∧ IsEtale B S hS g ∧ IsUnramified B S hS (pullback.fst g f),
       ∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ X),
@@ -595,14 +597,14 @@ theorem isUnramified_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpac
         IsEtale B S hS p ∧ IsEtale B S hS q ∧ IsSurjective B S hS p ∧
           p ≫ f = yoneda.map a ≫ q ∧ IsUnramified B S hS (yoneda.map a),
       ∃ (I : Type u) (Yopen : I → Subfunctor Y) (J : I → Type u)
-        (Xopen : ∀ i, J i → Subfunctor (pullback f (Yopen i).ι)),
+        (Xopen : ∀ i, J i → Subfunctor (Limits.pullback f (Yopen i).ι)),
         IsZariskiCover B S hS I Yopen ∧ (∀ i, IsZariskiCover B S hS (J i) (Xopen i)) ∧
           ∀ i j, IsUnramified B S hS ((Xopen i j).ι ≫ pullback.snd f (Yopen i).ι)
     ] :=
   holdsOnEveryEtaleChart_tfae B S hS
-    (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+    (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     unramified_isEtaleLocalOnSourceAndTarget inferInstance inferInstance
-    (fun g _ => _root_.AlgebraicGeometry.unramified_of_etale g) hX hY f
+    (fun g _ => unramified_of_etale g) hX hY f
 
 /-! ### The unramified locus -/
 
@@ -663,3 +665,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

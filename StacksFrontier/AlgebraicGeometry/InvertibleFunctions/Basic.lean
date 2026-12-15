@@ -57,7 +57,8 @@ tag is `AlgebraicGeometry.fg_units_quotient_of_isOpenImmersion_into_properVariet
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite Order
+namespace Stacks
+open CategoryTheory _root_.TopologicalSpace Opposite Order
 
 universe u
 
@@ -80,11 +81,12 @@ theorem Group.fg_quotient_of_ker_eq {G A : Type*} [CommGroup G] [CommGroup A] [G
   exact Group.fg_of_injective (ψ := QuotientGroup.kerLift ψ) (QuotientGroup.kerLift_injective ψ)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a Noetherian irreducible scheme only finitely many points outside a given nonempty open have
 codimension one.  Such a point has no proper generalization inside the complement, since a proper
 one would sit strictly between it and the generic point of the whole space. -/
-theorem finite_coheight_eq_one_of_notMem {X : Scheme.{u}} [IrreducibleSpace X]
+theorem finite_coheight_eq_one_of_notMem {X : AlgebraicGeometry.Scheme.{u}} [IrreducibleSpace X]
     [NoetherianSpace X] (U : X.Opens) (hU : (U : Set X).Nonempty) :
     {z : X | z ∉ U ∧ coheight z = 1}.Finite := by
   classical
@@ -98,30 +100,30 @@ theorem finite_coheight_eq_one_of_notMem {X : Scheme.{u}} [IrreducibleSpace X]
   refine Set.Finite.subset (hfinZ.image Subtype.val) ?_
   rintro z ⟨hzU, hzc⟩
   refine ⟨⟨z, hzU⟩, ?_, rfl⟩
-  refine (mem_genericPoints_iff_forall_specializes_eq _).2 fun y hy => ?_
+  refine (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq _).2 fun y hy => ?_
   by_contra hne
   have hspec : (y : X) ⤳ z := hy.map continuous_subtypeVal
   have hzy : z < (y : X) := by
-    refine lt_iff_le_not_ge.mpr ⟨Scheme.le_iff_specializes.mpr hspec, fun hge => ?_⟩
-    exact hne (Subtype.ext (hspec.antisymm (Scheme.le_iff_specializes.mp hge)).eq)
+    refine lt_iff_le_not_ge.mpr ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mpr hspec, fun hge => ?_⟩
+    exact hne (Subtype.ext (hspec.antisymm (AlgebraicGeometry.Scheme.le_iff_specializes.mp hge)).eq)
   have hylt : (y : X) < genericPoint X := by
     refine lt_iff_le_not_ge.mpr
-      ⟨Scheme.le_iff_specializes.mpr (genericPoint_specializes _), fun hge => ?_⟩
+      ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mpr (genericPoint_specializes _), fun hge => ?_⟩
     exact y.property (((genericPoint_specializes (y : X)).antisymm
-      (Scheme.le_iff_specializes.mp hge)).eq ▸ hgen)
+      (AlgebraicGeometry.Scheme.le_iff_specializes.mp hge)).eq ▸ hgen)
   have h₁ : 1 ≤ coheight (y : X) := le_add_self.trans (Order.coheight_add_one_le hylt)
   have h₂ : coheight (y : X) + 1 ≤ 1 := hzc ▸ Order.coheight_add_one_le hzy
   have h₃ : (1 + 1 : ℕ∞) ≤ 1 := le_trans (by gcongr) h₂
   exact absurd h₃ (by decide)
 
 /-- The germ at the generic point of a unit section over a nonempty open is nonzero. -/
-private theorem germ_genericPoint_unit_ne_zero {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+private theorem germ_genericPoint_unit_ne_zero {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hgen : genericPoint X ∈ U) (a : Γ(X, U)ˣ) :
     X.presheaf.germ U (genericPoint X) hgen (a : Γ(X, U)) ≠ 0 := by
   have : Nonempty U := ⟨⟨_, hgen⟩⟩
-  simp [map_ne_zero_iff, germ_injective_of_isIntegral X (U := U) (genericPoint X) hgen]
+  simp [map_ne_zero_iff, AlgebraicGeometry.germ_injective_of_isIntegral X (U := U) (genericPoint X) hgen]
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **The claim of Stacks Tag 04L4.** Let `X` be a normal integral locally Noetherian scheme and
 let `U` be a nonempty open.  An invertible section over `U` whose order of vanishing is zero at
@@ -147,17 +149,17 @@ theorem exists_units_germ_top_eq_of_forall_ord_eq_zero
   have hordu : ∀ z : X, coheight z = 1 → X.ord gu z = 0 := by
     intro z hz
     by_cases hzU : z ∈ U
-    · exact Scheme.ord_of_isUnit u.isUnit hzU
+    · exact AlgebraicGeometry.Scheme.ord_of_isUnit u.isUnit hzU
     · exact h z hzU hz
   have hordv : ∀ z : X, coheight z = 1 → X.ord gv z = 0 := by
     intro z hz
-    have hmul := Scheme.ord_mul (x := z) hu0 hv0
-    rw [hprod, Scheme.ord_one, Pi.zero_apply, hordu z hz] at hmul
+    have hmul := AlgebraicGeometry.Scheme.ord_mul (x := z) hu0 hv0
+    rw [hprod, AlgebraicGeometry.Scheme.ord_one, Pi.zero_apply, hordu z hz] at hmul
     omega
   obtain ⟨s, hs⟩ := exists_germ_top_eq_of_forall_zero_le_ord hnorm fun z hz => (hordu z hz).ge
   obtain ⟨t, ht⟩ := exists_germ_top_eq_of_forall_zero_le_ord hnorm fun z hz => (hordv z hz).ge
   have hst : s * t = 1 := by
-    refine germ_injective_of_isIntegral X (U := (⊤ : X.Opens)) (genericPoint X) trivial ?_
+    refine AlgebraicGeometry.germ_injective_of_isIntegral X (U := (⊤ : X.Opens)) (genericPoint X) trivial ?_
     rw [map_mul, map_one, hs, ht, hprod]
   exact ⟨⟨s, t, hst, by rwa [mul_comm]⟩, hs⟩
 
@@ -198,7 +200,7 @@ theorem fg_units_quotient_of_constant_globalUnits [NoetherianSpace X]
       have : γ ((a * b : Γ(X, U)ˣ) : Γ(X, U)) = γ (a : Γ(X, U)) * γ (b : Γ(X, U)) := by
         rw [Units.val_mul, map_mul]
       simp only [this, Pi.mul_apply]
-      rw [Scheme.ord_mul (hγ0 a) (hγ0 b)]
+      rw [AlgebraicGeometry.Scheme.ord_mul (hγ0 a) (hγ0 b)]
       rfl) with hv
   refine Group.fg_quotient_of_ker_eq v ?_
   ext a
@@ -218,7 +220,7 @@ theorem fg_units_quotient_of_constant_globalUnits [NoetherianSpace X]
         = X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (φ (c : k)) := rfl
       _ = X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (s : Γ(X, ⊤)) := by
             rw [show φ (c : k) = (s : Γ(X, ⊤)) from congrArg Units.val hc]
-      _ = (a : Γ(X, U)) := germ_injective_of_isIntegral X (U := U) (genericPoint X) hgen
+      _ = (a : Γ(X, U)) := AlgebraicGeometry.germ_injective_of_isIntegral X (U := U) (genericPoint X) hgen
             (by rwa [X.presheaf.germ_res_apply (homOfLE (le_top : U ≤ ⊤)) (genericPoint X) hgen])
   · rintro ⟨c, rfl⟩
     funext j
@@ -228,7 +230,7 @@ theorem fg_units_quotient_of_constant_globalUnits [NoetherianSpace X]
       change X.presheaf.germ U (genericPoint X) hgen
           (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (φ (c : k))) = _
       rw [X.presheaf.germ_res_apply (homOfLE (le_top : U ≤ ⊤)) (genericPoint X) hgen]
-    have h3 := Scheme.ord_of_isUnit (U := (⊤ : X.Opens))
+    have h3 := AlgebraicGeometry.Scheme.ord_of_isUnit (U := (⊤ : X.Opens))
       (⟨Units.map φ.toMonoidHom c, rfl⟩ : IsUnit (φ (c : k))) (x := j.val) trivial
     simp only [hv, MonoidHom.mk'_apply, h2]
     rw [show X.presheaf.germ ⊤ (genericPoint X) trivial (φ (c : k))
@@ -236,3 +238,4 @@ theorem fg_units_quotient_of_constant_globalUnits [NoetherianSpace X]
     rfl
 
 end AlgebraicGeometry
+end Stacks

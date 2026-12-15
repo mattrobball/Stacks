@@ -43,23 +43,25 @@ of `f⁻¹A` with the sheaves being pushed forward.
   of an immersion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry.SheafOfModules
 
 variable {X Y : TopCat.{u}} (f : Y ⟶ X) (O : TopCat.Sheaf CommRingCat.{u} X)
-  (A : _root_.SheafOfModules.GradedAlgebra.{u, u} (underlyingRingSheaf O))
+  (A : SheafOfModules.GradedAlgebra.{u, u} (underlyingRingSheaf O))
 
 /-- **The inverse image of a sheaf of graded algebras along a continuous map.** The homogeneous
 pieces are the inverse images `f⁻¹(A_n)`, and the multiplication and the unit are those of `A`
 conjugated by the tensorator of the monoidal inverse-image functor: it is the pullback of `A`
 along the canonical morphism of ringed spaces `(Y, f⁻¹O) ⟶ (X, O)`. -/
 noncomputable def inverseImageGradedAlgebra :
-    _root_.SheafOfModules.GradedAlgebra.{u, u}
+    SheafOfModules.GradedAlgebra.{u, u}
       (underlyingRingSheaf ((TopCat.Sheaf.pullback CommRingCat.{u} f).obj O)) :=
   Stacks.PullbackGradedAlgebra.pullbackGradedAlgebra
     (AlgebraicGeometry.RingedSpace.inverseImageProjection (ringedSpaceOfSheaf O) f) A
@@ -117,3 +119,4 @@ noncomputable def inverseImageGradedAlgebraPieceIsoRestrictScalars
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

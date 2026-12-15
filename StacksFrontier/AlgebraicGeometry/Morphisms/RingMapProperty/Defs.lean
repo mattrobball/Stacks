@@ -57,11 +57,13 @@ determines the induced map `f.appLE V U h` on sections.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory TopologicalSpace
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A property of commutative-ring homomorphisms is local if it is preserved
 by simultaneous principal localization, passes from a map `R_f → A` to the
@@ -112,3 +114,4 @@ the induced homomorphism satisfies `P`. -/
       f ⁻¹ᵁ V.val), P (f.appLE V U h).hom
 
 end AlgebraicGeometry
+end Stacks

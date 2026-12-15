@@ -45,13 +45,15 @@ change of the parameters.
 * [Stacks Project, Tag 0G4F](https://stacks.math.columbia.edu/tag/0G4F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-! ### Invertible linear substitutions in a polynomial ring -/
 
@@ -61,7 +63,7 @@ variable {A : Type*} [CommRing A]
 
 /-- The image of a pair of mutually inverse matrices under a ring map is again a pair of
 mutually inverse matrices. -/
-theorem _root_.Matrix.map_mul_eq_one {R S : Type*} [CommRing R] [CommRing S] {ρ σ : Type*}
+theorem _root_.Stacks.Matrix.map_mul_eq_one {R S : Type*} [CommRing R] [CommRing S] {ρ σ : Type*}
     [Fintype σ] [DecidableEq ρ] {b : Matrix ρ σ R} {c : Matrix σ ρ R} (φ : R →+* S)
     (h : b * c = 1) : b.map φ * c.map φ = 1 := by
   rw [← Matrix.map_mul, h]
@@ -71,12 +73,12 @@ theorem _root_.Matrix.map_mul_eq_one {R S : Type*} [CommRing R] [CommRing S] {ρ
 `A[xⱼ : j ∈ σ] → A[xᵢ : i ∈ ρ]` substituting `∑ᵢ bᵢⱼxᵢ` for `xⱼ`. -/
 def linearSubst {ρ : Type v} {σ : Type w} [Fintype ρ] (b : Matrix ρ σ A) :
     MvPolynomial σ A →ₐ[A] MvPolynomial ρ A :=
-  aeval fun j ↦ ∑ i, C (b i j) * X i
+  aeval fun j ↦ ∑ i, C (b i j) * _root_.MvPolynomial.X i
 
 /-- The linear substitution along `b` sends `xⱼ` to `∑ᵢ bᵢⱼxᵢ`. -/
 @[simp]
 theorem linearSubst_X {ρ : Type v} {σ : Type w} [Fintype ρ] (b : Matrix ρ σ A) (j : σ) :
-    linearSubst b (X j) = ∑ i, C (b i j) * X i := by
+    linearSubst b (_root_.MvPolynomial.X j) = ∑ i, C (b i j) * _root_.MvPolynomial.X i := by
   simp [linearSubst]
 
 /-- A linear substitution fixes the constants. -/
@@ -89,16 +91,16 @@ theorem linearSubst_C {ρ : Type v} {σ : Type w} [Fintype ρ] (b : Matrix ρ σ
 coefficients `b a`. -/
 private theorem linearSubst_sum_C_mul_X {ρ σ : Type*} [Fintype ρ] [Fintype σ]
     (b : Matrix ρ σ A) (a : σ → A) :
-    linearSubst b (∑ j, C (a j) * X j) = ∑ i, C (∑ j, b i j * a j) * X i := by
-  calc linearSubst b (∑ j, C (a j) * X j)
-      = ∑ j, ∑ i, C (b i j * a j) * X i := by
+    linearSubst b (∑ j, C (a j) * _root_.MvPolynomial.X j) = ∑ i, C (∑ j, b i j * a j) * _root_.MvPolynomial.X i := by
+  calc linearSubst b (∑ j, C (a j) * _root_.MvPolynomial.X j)
+      = ∑ j, ∑ i, C (b i j * a j) * _root_.MvPolynomial.X i := by
         rw [map_sum]
         refine Finset.sum_congr rfl fun j _ ↦ ?_
         rw [map_mul, linearSubst_C, linearSubst_X, Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         rw [← mul_assoc, ← C_mul, mul_comm (a j) (b i j)]
-    _ = ∑ i, ∑ j, C (b i j * a j) * X i := Finset.sum_comm
-    _ = ∑ i, C (∑ j, b i j * a j) * X i := by
+    _ = ∑ i, ∑ j, C (b i j * a j) * _root_.MvPolynomial.X i := Finset.sum_comm
+    _ = ∑ i, C (∑ j, b i j * a j) * _root_.MvPolynomial.X i := by
         refine Finset.sum_congr rfl fun i _ ↦ ?_
         rw [map_sum, Finset.sum_mul]
 
@@ -107,7 +109,7 @@ theorem linearSubst_comp {ρ σ τ : Type*} [Fintype ρ] [Fintype σ] (b : Matri
     (c : Matrix σ τ A) :
     (linearSubst b).comp (linearSubst c) = linearSubst (b * c) := by
   refine MvPolynomial.algHom_ext fun j ↦ ?_
-  change linearSubst b (linearSubst c (X j)) = linearSubst (b * c) (X j)
+  change linearSubst b (linearSubst c (_root_.MvPolynomial.X j)) = linearSubst (b * c) (_root_.MvPolynomial.X j)
   rw [linearSubst_X c j, linearSubst_X (b * c) j, linearSubst_sum_C_mul_X]
   simp only [Matrix.mul_apply]
 
@@ -289,13 +291,13 @@ private theorem universalDivisorChartMap_X_linearSubst
       universalDivisorChartMap A Ω f (C a)) :
     letI := linearSubstChartAlgebra A Ω f (b.map (algebraMap k A)) (c.map (algebraMap k A))
       (Matrix.map_mul_eq_one _ hbc) (Matrix.map_mul_eq_one _ hcb)
-    (∀ j : σ, universalDivisorChartMap A Ω f (X j) =
+    (∀ j : σ, universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j) =
         ∑ i, algebraMap k Ω (b i j) *
           universalDivisorChartMap A Ω
-            (fun i => ∑ j, (b.map (algebraMap k A)) i j * f j) (X i)) ∧
+            (fun i => ∑ j, (b.map (algebraMap k A)) i j * f j) (_root_.MvPolynomial.X i)) ∧
       ∀ i : Fin (n + 1), universalDivisorChartMap A Ω
-          (fun i => ∑ j, (b.map (algebraMap k A)) i j * f j) (X i) =
-        ∑ j, algebraMap k Ω (c j i) * universalDivisorChartMap A Ω f (X j) := by
+          (fun i => ∑ j, (b.map (algebraMap k A)) i j * f j) (_root_.MvPolynomial.X i) =
+        ∑ j, algebraMap k Ω (c j i) * universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j) := by
   let := linearSubstChartAlgebra A Ω f (b.map (algebraMap k A)) (c.map (algebraMap k A))
     (Matrix.map_mul_eq_one _ hbc) (Matrix.map_mul_eq_one _ hcb)
   have hmap := universalDivisorChartMap_linearSubstChartAlgebra A Ω f
@@ -305,8 +307,8 @@ private theorem universalDivisorChartMap_X_linearSubst
   refine ⟨fun j ↦ ?_, fun i ↦ ?_⟩
   · have hpf : universalDivisorChartMap A Ω
         (fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j)
-          (linearSubst (b.map (algebraMap k A)) (X j)) =
-        universalDivisorChartMap A Ω f (X j) := by
+          (linearSubst (b.map (algebraMap k A)) (_root_.MvPolynomial.X j)) =
+        universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j) := by
       rw [hmap, linearSubst_linearSubst _ _ (Matrix.map_mul_eq_one (algebraMap k A) hcb)]
     rw [← hpf, linearSubst_X, map_sum]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -334,10 +336,10 @@ theorem isGeometricallyIrreducible_universalDivisorChart_of_linearSubst (hn : 2 
         ringKrullDim (A ⧸ p) + 2 = ringKrullDim A) :
     letI F : IntermediateField k Ω :=
       IntermediateField.adjoin k
-        (Set.range fun j : σ => universalDivisorChartMap A Ω f (X j))
+        (Set.range fun j : σ => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j))
     letI : Algebra F Ω := F.toSubalgebra.toAlgebra
     Algebra.IsGeometricallyIrreducible F Ω := by
-  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := funext hg
+  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := _root_.funext hg
   let := linearSubstChartAlgebra A Ω f (b.map (algebraMap k A)) (c.map (algebraMap k A))
     (Matrix.map_mul_eq_one _ hbc) (Matrix.map_mul_eq_one _ hcb)
   have := isFractionRing_linearSubstChart A Ω f (b.map (algebraMap k A))
@@ -365,8 +367,8 @@ theorem algebraicIndependent_universalDivisorChartMap_X_of_linearSubst (hn : 2 �
     (hcodim : ∃ p : Ideal A,
       p ∈ (Ideal.span {g ⟨1, by omega⟩, g ⟨2, by omega⟩}).minimalPrimes ∧
         ringKrullDim (A ⧸ p) + 2 = ringKrullDim A) :
-    AlgebraicIndependent k fun j : σ => universalDivisorChartMap A Ω f (X j) := by
-  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := funext hg
+    AlgebraicIndependent k fun j : σ => universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j) := by
+  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := _root_.funext hg
   let := linearSubstChartAlgebra A Ω f (b.map (algebraMap k A)) (c.map (algebraMap k A))
     (Matrix.map_mul_eq_one _ hbc) (Matrix.map_mul_eq_one _ hcb)
   have := isFractionRing_linearSubstChart A Ω f (b.map (algebraMap k A))
@@ -379,10 +381,10 @@ theorem algebraicIndependent_universalDivisorChartMap_X_of_linearSubst (hn : 2 �
     (fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j) hw (fun a ↦ by
       rw [hmap, linearSubst_C]; exact hcompat a) hcodim
   rw [algebraicIndependent_iff_injective_aeval] at hbase ⊢
-  have heq : (MvPolynomial.aeval fun j : σ ↦ universalDivisorChartMap A Ω f (X j) :
+  have heq : (MvPolynomial.aeval fun j : σ ↦ universalDivisorChartMap A Ω f (_root_.MvPolynomial.X j) :
         MvPolynomial σ k →ₐ[k] Ω) =
       (MvPolynomial.aeval fun i : Fin (n + 1) ↦ universalDivisorChartMap A Ω
-        (fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j) (X i)).comp (linearSubst b) := by
+        (fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j) (_root_.MvPolynomial.X i)).comp (linearSubst b) := by
     refine MvPolynomial.algHom_ext fun j ↦ ?_
     rw [MvPolynomial.aeval_X, AlgHom.comp_apply, linearSubst_X, map_sum, hx j]
     refine Finset.sum_congr rfl fun i _ ↦ ?_
@@ -406,7 +408,7 @@ theorem isDomain_quotient_span_universalLinearForm_of_linearSubst
     (hcb : c * b = 1) (g : Fin (n + 1) → A)
     (hg : ∀ i, g i = ∑ j, algebraMap k A (b i j) * f j) {w : A} (hw : w * g 0 = 1) :
     IsDomain (MvPolynomial σ A ⧸ Ideal.span {universalLinearForm f}) := by
-  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := funext hg
+  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := _root_.funext hg
   have := isDomain_quotient_span_universalLinearForm
     (fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j) hw
   have e := quotientLinearSubstEquiv f (b.map (algebraMap k A)) (c.map (algebraMap k A))
@@ -424,7 +426,7 @@ theorem injective_algebraMap_quotient_span_universalLinearForm_of_linearSubst
     (hg : ∀ i, g i = ∑ j, algebraMap k A (b i j) * f j) {w : A} (hw : w * g 0 = 1) :
     Function.Injective
       (algebraMap A (MvPolynomial σ A ⧸ Ideal.span {universalLinearForm f})) := by
-  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := funext hg
+  obtain rfl : g = fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j := _root_.funext hg
   have hinj := injective_algebraMap_quotient_span_universalLinearForm
     (fun i ↦ ∑ j, (b.map (algebraMap k A)) i j * f j) hw
   have e := quotientLinearSubstEquiv f (b.map (algebraMap k A)) (c.map (algebraMap k A))
@@ -436,3 +438,4 @@ end Domain
 end Algebra
 
 end
+end Stacks

@@ -31,15 +31,17 @@ quasi-compact. Then `x` has a *monomorphic* field-valued representative.
 * [Stacks Project, Tag 03BM](https://stacks.math.columbia.edu/tag/03BM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Descending a morphism along the quotient of its kernel pair -/
 
@@ -71,8 +73,8 @@ theorem exists_mono_yoneda_of_isPullback
     {U R U' : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F) (t s : R ⟶ U)
     (hR : IsPullback (yoneda.map t) (yoneda.map s) f f)
     (π : (Over.post B.inclusion).obj U ⟶ (Over.post B.inclusion).obj U')
-    (hflat : Flat π.left) (hlfp : LocallyOfFinitePresentation π.left)
-    (hsurjπ : Surjective π.left)
+    (hflat : AlgebraicGeometry.Flat π.left) (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation π.left)
+    (hsurjπ : AlgebraicGeometry.Surjective π.left)
     (hπ : IsPullback ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s) π π) :
     ∃ (m : U ⟶ U') (d : yoneda.obj U' ⟶ F),
       (Over.post B.inclusion).map m = π ∧ Mono d ∧ yoneda.map m ≫ d = f := by
@@ -118,7 +120,7 @@ theorem exists_mono_yoneda_of_isPullback
     refine exists_comp_eq_of_isPullback_map H t s hπ x y ?_
     rw [← hmπ, ← Functor.map_comp, ← Functor.map_comp]
     exact congrArg H.map (show x ≫ m = y ≫ m from hxy)
-  obtain ⟨hcolim⟩ := Sheaf.nonempty_isColimitCoforkOfKernelPair tf sf mf hwm hkerm hlocm
+  obtain ⟨hcolim⟩ := CategoryTheory.Sheaf.nonempty_isColimitCoforkOfKernelPair tf sf mf hwm hkerm hlocm
   let d : U'F ⟶ FF := hcolim.desc (Cofork.ofπ ff hwf)
   have hfac : mf ≫ d = ff := by
     simpa only [Cofork.π_ofπ] using Cofork.IsColimit.π_desc hcolim (t := Cofork.ofπ ff hwf)
@@ -128,7 +130,7 @@ theorem exists_mono_yoneda_of_isPullback
   refine (NatTrans.mono_iff_mono_app _).2 fun V ↦ (CategoryTheory.mono_iff_injective _).2 ?_
   obtain ⟨T⟩ := V
   intro a b hab
-  refine Sheaf.eq_of_eq_on_sieve (X := U'F)
+  refine CategoryTheory.Sheaf.eq_of_eq_on_sieve (X := U'F)
     (J.intersection_covering (Presheaf.imageSieve_mem J (yoneda.map m) a)
       (Presheaf.imageSieve_mem J (yoneda.map m) b)) a b ?_
   rintro W k ⟨⟨a', ha'⟩, ⟨b', hb'⟩⟩
@@ -161,11 +163,11 @@ private theorem etale_and_quasiCompact_of_isPullback_fst
     {f : yoneda.obj U ⟶ K} {g : G ⟶ K} (a : R ⟶ U) (b : yoneda.obj R ⟶ G)
     (sq : IsPullback (yoneda.map a) b f g)
     (h : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      ((@Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (BigFppfOver.toScheme B S hS))) (pullback.fst f g)) :
-    Etale ((BigFppfOver.toScheme B S hS).map a) ∧
-      QuasiCompact ((BigFppfOver.toScheme B S hS).map a) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a) ∧
+      AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map a) :=
   h.property (𝟙 _) sq.isoPullback.hom a
     (IsPullback.of_horiz_isIso ⟨by simp [sq.isoPullback_hom_fst]⟩)
 
@@ -190,26 +192,26 @@ theorem hasMonomorphicFieldRepresentative_of_hasEtaleQuasiCompactFieldRepresenta
     etale_and_quasiCompact_of_isPullback_fst B S hS t (yoneda.map s) hR hfst
   obtain ⟨hsE, hsQ⟩ :=
     etale_and_quasiCompact_of_isPullback_fst B S hS s (yoneda.map t) hR.flip hfst
-  have _ : IsAffine (Q.obj p.siteObject) := inferInstanceAs (IsAffine (Spec (.of p.carrier)))
-  have hRaff : IsAffine (Q.obj R) := by
+  have _ : AlgebraicGeometry.IsAffine (Q.obj p.siteObject) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of p.carrier)))
+  have hRaff : AlgebraicGeometry.IsAffine (Q.obj R) := by
     obtain ⟨hft, hur⟩ := (etale_iff_unramified_over_field p.carrier (Q.map t)).mp htE
     exact isAffine_of_unramified_quasiCompact p.carrier (Q.map t)
-  have hfl : ∀ u : R ⟶ p.siteObject, Etale (Q.map u) → QuasiCompact (Q.map u) →
+  have hfl : ∀ u : R ⟶ p.siteObject, AlgebraicGeometry.Etale (Q.map u) → AlgebraicGeometry.QuasiCompact (Q.map u) →
       Stacks.Morphisms.IsFiniteLocallyFree (Q.map u) := fun u hE hQ ↦
     (Stacks.Morphisms.isFiniteLocallyFree_iff_of_specTarget (Q.map u)).mpr
       ⟨isFinite_of_isAffine_of_etale_over_field p.carrier (Q.map u), inferInstance,
         inferInstance⟩
   have hflft := hfl t htE htQ
   have hflfs := hfl s hsE hsQ
-  have _ : IsAffine (H.obj p.siteObject).left := ‹IsAffine (Q.obj p.siteObject)›
-  have _ : IsAffine (H.obj R).left := hRaff
+  have _ : AlgebraicGeometry.IsAffine (H.obj p.siteObject).left := ‹AlgebraicGeometry.IsAffine (Q.obj p.siteObject)›
+  have _ : AlgebraicGeometry.IsAffine (H.obj R).left := hRaff
   have _ : Stacks.Morphisms.IsFiniteLocallyFree (H.map t).left := hflft
   have _ : Stacks.Morphisms.IsFiniteLocallyFree (H.map s).left := hflfs
   have _ : IsEquivalenceRelation (H.map t) (H.map s) :=
     isEquivalenceRelation_of_isPullback B S hS f t s hR
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S (H.map t) (H.map s)
-  have hk' : B.Contains (Spec (CommRingCat.of A)) :=
+  have hk' : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of A)) :=
     lt_of_le_of_lt hsize p.siteObject.left.property
   obtain ⟨m, d, hmπ, hmono, hfd⟩ :=
     exists_mono_yoneda_of_isPullback B S hS hF.isSheaf f t s hR
@@ -248,3 +250,4 @@ theorem hasEtaleQuasiCompactFieldRepresentative_iff_hasMonomorphicFieldRepresent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

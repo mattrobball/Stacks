@@ -30,24 +30,26 @@ schemes over `Λ B` coming from test schemes over `B`, is the relative Hom funct
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). Public, not private: the public statement of
 `isPullback_relocalizeHom_fiberProduct` needs it, and a private instance is not usable there. -/
 instance (priority := high) hasPullback_presheaf_relativeHomRelocalizeSituation
-    {B : BigFppfSite.{u}} {W : Scheme.{u}} {hW : B.Contains W}
+    {B : BigFppfSite.{u}} {W : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W}
     {X Y Z : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- The comparison `h_{j U} ⟶ Λ h_U` of the algebraic space of a scheme over `W` viewed over `S`
@@ -55,7 +57,7 @@ with the extension of the algebraic space of the scheme. -/
 def relocalizeSchemeSpaceIso (U : BigFppfOver B W hW) :
     (schemeSpaceFunctor B S hS).obj ((Over.map h).obj U) ≅
       relocalizeSpaceSE B W S hW hS h ((schemeSpaceFunctor B W hW).obj U) :=
-  ObjectProperty.isoMk _ ((OverShriek.relocalizeYonedaIso h).app U).symm
+  ObjectProperty.isoMk _ ((CategoryTheory.OverShriek.relocalizeYonedaIso h).app U).symm
 
 /-- The forward direction of `AlgebraicGeometry.Space.relocalizeSchemeSpaceIso`. -/
 abbrev relocalizeSchemeSpaceHom (U : BigFppfOver B W hW) :
@@ -69,7 +71,7 @@ theorem relocalizeSchemeSpaceHom_naturality {U V : BigFppfOver B W hW} (g : U �
         relocalizeSchemeSpaceHom B W S hW hS h V =
       relocalizeSchemeSpaceHom B W S hW hS h U ≫
         relocalizeHomSE B W S hW hS h ((schemeSpaceFunctor B W hW).map g) :=
-  ObjectProperty.hom_ext _ ((OverShriek.relocalizeYonedaIso h).inv.naturality g)
+  ObjectProperty.hom_ext _ ((CategoryTheory.OverShriek.relocalizeYonedaIso h).inv.naturality g)
 
 /-- **The test schemes across relocalization**: a scheme `T` over `W` with a morphism to `Y` is
 the scheme `T` over `S` with the morphism `h_T ⟶ Λ h_T ⟶ Λ Y`. -/
@@ -99,7 +101,7 @@ theorem isPullback_relocalizeHom_fiberProduct {X Y Z : AlgebraicSpaces B W hW} (
       (relocalizeHomSE B W S hW hS h f) (relocalizeHomSE B W S hW hS h g) :=
   have hp := (AlgebraicSpaces.isPullback_hom B W hW
     (AlgebraicSpaces.isPullback_fiberProduct B W hW f g)).map
-      (OverShriek.relocalizePresheafFunctor h)
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor h)
   IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hp.w) hp
 
 /-- `Λ` of a base change along an algebraic space over the target. -/
@@ -243,3 +245,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

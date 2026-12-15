@@ -38,7 +38,7 @@ purity of the representation `τ` of `G|_V` in Laumon's degeneration argument
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix Stacks.Frobenius
 
 open scoped IsMulCommutative
 
@@ -48,23 +48,23 @@ namespace Stacks.EtaleCohomology
 
 section Trivialization
 
-variable {B : BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X : B.Scheme} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **A `ℤ_ℓ`-linear map of ℓ-adic stalks which is multiplication by an integral matrix `M` in
 trivialisations is multiplication by `M` over `ℚ_ℓ` on the rational stalks.** -/
 public theorem LAdicSheaf.LevelTrivialization.rationalStalkEquiv_baseChange
-    {F G : LAdicSheaf.{u, u + 1} B X ℓ} {s s' : GeometricPoint X.obj} {r r' : ℕ}
+    {F G : LAdicSheaf.{u, u + 1} B X ℓ} {s s' : AlgebraicGeometry.GeometricPoint X.obj} {r r' : ℕ}
     (T : LAdicSheaf.LevelTrivialization F s r) (T' : LAdicSheaf.LevelTrivialization G s' r')
     (L : LAdicSheaf.stalk B X ℓ F s →ₗ[ℤ_[ℓ]] LAdicSheaf.stalk B X ℓ G s')
     (M : Matrix (Fin r') (Fin r) ℤ_[ℓ]) (hM : ∀ v, T'.stalkEquiv (L v) = M *ᵥ T.stalkEquiv v)
@@ -93,31 +93,31 @@ end Trivialization
 
 section Frobenius
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O)
-  {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+  {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
   (φ : F.toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B X x ρ hρ)
   (ψ : LAdicSheaf.representationSheaf B X x ρ hρ ⟶ F.toLAdicSheaf) (N : ℕ)
   (hφψ : φ ≫ ψ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _)
 
 /-- **The rational stalk of `F` at `s̄` is `ℚ_ℓ^r`**, through the isogeny `φ : F → ℱ_ρ` and the
 trivialisation of the stalk of `ℱ_ρ` along a path `t : s̄ ⇝ x̄`. -/
-public def isogenyRationalStalkEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) :
+public def isogenyRationalStalkEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf s ≃ₗ[ℚ_[ℓ]] (Fin r → ℚ_[ℓ]) :=
-  haveI := compactSpace_etaleFundamentalGroup X.obj x
+  haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   (LinearEquiv.ofBijective (LAdicSheaf.rationalStalkMap φ s)
     (LAdicSheaf.bijective_rationalStalkMap_of_isogeny φ ψ N hφψ hψφ s)).trans
     (representationLevelTrivialization B X x (integralModel ρ hρ)
@@ -125,10 +125,10 @@ public def isogenyRationalStalkEquiv {s : GeometricPoint X.obj}
 
 /-- `isogenyRationalStalkEquiv` is the rational stalk map of `φ` followed by the trivialisation of
 the rational stalk of `ℱ_ρ` along `t`. -/
-public theorem isogenyRationalStalkEquiv_apply {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+public theorem isogenyRationalStalkEquiv_apply {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (v : LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf s) :
-    haveI := compactSpace_etaleFundamentalGroup X.obj x
+    haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
     isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t v =
       (representationLevelTrivialization B X x (integralModel ρ hρ)
         (continuous_integralModel ρ hρ) t).rationalStalkEquiv
@@ -137,19 +137,19 @@ public theorem isogenyRationalStalkEquiv_apply {s : GeometricPoint X.obj}
 
 include hφψ hψφ in
 /-- **The rational stalk of a sheaf isogenous to `ℱ_ρ` is finite-dimensional.** -/
-public theorem finite_rationalStalkLeft_of_isogeny (s : GeometricPoint X.obj) :
+public theorem finite_rationalStalkLeft_of_isogeny (s : AlgebraicGeometry.GeometricPoint X.obj) :
     Module.Finite ℚ_[ℓ] (LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf s) :=
   Module.Finite.equiv (isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ
-    (nonempty_finiteEtaleFiberFunctorIso X.obj s x).some).symm
+    (AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X.obj s x).some).symm
 
 /-- **The action of `o ∈ O` on the trivialised rational stalk is `ℓ⁻ᴺ (ψ ∘ o ∘ φ)`.** -/
-public theorem isogenyRationalStalkEquiv_rationalStalkIntegralRingHom {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (o : O)
+public theorem isogenyRationalStalkEquiv_rationalStalkIntegralRingHom {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (o : O)
     (v : LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf s) :
     isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t (F.rationalStalkIntegralRingHom s o v) =
       isogenyCoefficientRingHom B X x F ρ hρ φ ψ N hφψ hψφ o *ᵥ
         isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t v := by
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   set T := representationLevelTrivialization B X x (integralModel ρ hρ)
     (continuous_integralModel ρ hρ) t
   have hcomp : LAdicSheaf.rationalStalkMap (ψ ≫ (F.act o).asHom ≫ φ) s
@@ -196,8 +196,8 @@ variable (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [Algebra O E]
 
 /-- **The action of `e ∈ E` on the trivialised rational stalk is `α(e)`**
 (`Stacks.EtaleCohomology.isogenyCoefficientAlgHom`). -/
-public theorem isogenyRationalStalkEquiv_rationalStalkRingHom {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (e : E)
+public theorem isogenyRationalStalkEquiv_rationalStalkRingHom {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (e : E)
     (v : LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf s) :
     isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t (F.rationalStalkRingHom s E e v) =
       isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE e *ᵥ
@@ -225,18 +225,18 @@ public theorem isogenyRationalStalkEquiv_rationalStalkRingHom {s : GeometricPoin
 geometric Frobenius element transported along the path `t`. -/
 public theorem isogenyRationalStalkEquiv_rationalStalkFrobenius (y : closedPoints X.obj)
     [Finite (X.obj.residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ finiteEtaleFiberFunctor x)
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (v : LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf (geometricPointAt X.obj y.val)) :
-    haveI := compactSpace_etaleFundamentalGroup X.obj x
+    haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
     isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t
         (LAdicSheaf.rationalStalkFrobenius B X ℓ F.toLAdicSheaf y.val inferInstance v) =
       (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ (frobeniusDataOfPath x y t).element⁻¹)).val *ᵥ
         isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t v := by
-  have he : etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
+  have he : AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
       (frobeniusDataOfPath x y t).element⁻¹ :=
-    (etaleFundamentalGroupMulEquiv t).map_inv _
-  have := compactSpace_etaleFundamentalGroup X.obj x
+    (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t).map_inv _
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   have hnat := LinearMap.congr_fun (LAdicSheaf.rationalStalkEnd_comp_rationalStalkMap φ
     (frobeniusPointHom X.obj y.val)) v
   simp only [LinearMap.comp_apply] at hnat
@@ -263,17 +263,17 @@ characteristic polynomial of `τ(F_y)`**, for the data
 `ρ, φ, ψ, N, τ, P, Q` of `Stacks.EtaleCohomology.exists_restrictScalarsRep_of_isLisse` and the
 geometric Frobenius element `F_y` transported along any path `t : ȳ ⇝ x̄`. -/
 public theorem charpoly_rationalStalkFrobenius_eq_restrictScalarsRep {m : ℕ}
-    (τ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
     (P : Matrix (Fin r) (Fin (m * d)) ℚ_[ℓ]) (Q : Matrix (Fin (m * d)) (Fin r) ℚ_[ℓ])
     (hPQ : P * Q = 1)
     (hα : ∀ e : E, Q * isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE e * P =
       restrictScalarsMatrix b (Matrix.scalar (Fin m) e))
-    (hτ : ∀ g : EtaleFundamentalGroup X.obj x,
-      haveI := compactSpace_etaleFundamentalGroup X.obj x
+    (hτ : ∀ g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x,
+      haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
       Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
         (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val)
     (hQP : Q * P = 1) (y : closedPoints X.obj) [Finite (X.obj.residueField y.val)]
-    (t : finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ finiteEtaleFiberFunctor x) :
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt X.obj y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) :
     letI := F.rationalStalkModule (geometricPointAt X.obj y.val) E
     haveI := F.rationalStalkModule_isScalarTower (geometricPointAt X.obj y.val) E hOE
     haveI := finite_rationalStalkLeft_of_isogeny B X x F ρ hρ φ ψ N hφψ hψφ
@@ -288,7 +288,7 @@ public theorem charpoly_rationalStalkFrobenius_eq_restrictScalarsRep {m : ℕ}
     (geometricPointAt X.obj y.val)
   have : Module.Finite E (LAdicSheaf.rationalStalkLeft B X ℓ F.toLAdicSheaf
       (geometricPointAt X.obj y.val)) := Module.Finite.of_restrictScalars_finite ℚ_[ℓ] E _
-  have := compactSpace_etaleFundamentalGroup X.obj x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
   set Φ := isogenyRationalStalkEquiv B X x F ρ hρ φ ψ N hφψ hψφ t
   let Ψ := Φ.trans (Matrix.toLin'OfInv hPQ hQP)
   have hΨ : ∀ w, Ψ w = Q *ᵥ Φ w := fun _ => rfl
@@ -308,13 +308,13 @@ geometric Frobenius elements `Stacks.EtaleCohomology.geometricFrobeniusFamily`**
 points of a scheme of finite type over a finite field. -/
 public theorem charpoly_rationalStalkFrobenius_eq_restrictScalarsRep_family {k : Type u}
     [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f] {m : ℕ}
-    (τ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
+    (τ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
     (P : Matrix (Fin r) (Fin (m * d)) ℚ_[ℓ]) (Q : Matrix (Fin (m * d)) (Fin r) ℚ_[ℓ])
     (hPQ : P * Q = 1)
     (hα : ∀ e : E, Q * isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE e * P =
       restrictScalarsMatrix b (Matrix.scalar (Fin m) e))
-    (hτ : ∀ g : EtaleFundamentalGroup X.obj x,
-      haveI := compactSpace_etaleFundamentalGroup X.obj x
+    (hτ : ∀ g : AlgebraicGeometry.EtaleFundamentalGroup X.obj x,
+      haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup X.obj x
       Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
         (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val)
     (hQP : Q * P = 1) (y : closedPoints X.obj) :

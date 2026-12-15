@@ -20,7 +20,7 @@ everywhere.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -31,26 +31,26 @@ universe u
 
 namespace Stacks.Duality
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsNoetherian X] [IsNoetherian Y] [Perfect f] [IsProper f]
+variable {X Y : Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsNoetherian Y] [AlgebraicGeometry.Perfect f] [IsProper f]
 
 /-- **The comparison map `Lf^*K ⊗ a(𝒪_Y) ⟶ a(K ⊗ 𝒪_Y)` for `K` bounded below**, `f` perfect and
 proper and `Y` Noetherian: invertibility is local on `Y`, and holds over affine opens. -/
 theorem isIso_comparisonMap_structureSheaf_of_isBoundedBelow
     (K : quasiCoherentDerivedCategory Y) (hK : DerivedCategoryB.IsBoundedBelow K.obj) :
-    IsIso ((quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
-      (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).comparisonMap
+    IsIso ((CategoryTheory.Adjunction.comparisonMap (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
+      (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
       (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
-        K (derivedStructureSheaf Y)) := by
+        K (derivedStructureSheaf Y))) := by
   have hO := Stacks.Duality.KoszulRegular.isBoundedBelow_singleFunctor_obj
     (SheafOfModules.unit Y.ringCatSheaf)
   refine isIso_of_forall_isIso_quasiCoherentDerivedPullback (fun V : Y.affineOpens => f ⁻¹ᵁ V.val)
     (TopologicalSpace.IsOpenCover.comap (iSup_affineOpens_eq_top Y) f.base.hom') _ fun V => ?_
   have : IsAffine V.val.toScheme := V.property
-  have : IsNoetherian V.val.toScheme := isNoetherian_of_isOpenImmersion V.val.ι
+  have : AlgebraicGeometry.IsNoetherian V.val.toScheme := isNoetherian_of_isOpenImmersion V.val.ι
   have sq := (isPullback_morphismRestrict f V.val).flip
   have : IsProper (f ∣_ V.val) := MorphismProperty.of_isPullback sq inferInstance
-  have : Perfect (f ∣_ V.val) := perfect_of_isPullback_of_flat sq
-  have : IsNoetherian (f ⁻¹ᵁ V.val).toScheme := isNoetherian_of_isProper (f ∣_ V.val)
+  have : AlgebraicGeometry.Perfect (f ∣_ V.val) := AlgebraicGeometry.perfect_of_isPullback_of_flat sq
+  have : AlgebraicGeometry.IsNoetherian (f ⁻¹ᵁ V.val).toScheme := isNoetherian_of_isProper (f ∣_ V.val)
   exact (isIso_map_comparisonMap_baseChange_iff (f ⁻¹ᵁ V.val).ι (f ∣_ V.val) f V.val.ι sq (𝟭 _) K
     (derivedStructureSheaf Y) hO (isBoundedBelow_tensor_derivedStructureSheaf K hK)).2
     (isIso_comparisonMap_of_isAffine (f ∣_ V.val) _ _)
@@ -93,15 +93,15 @@ theorem isIso_twistedInverseImageCompareWithPullback_of_perfect_of_isProper
     have := hsum J
     preservesColimitsOfShape_of_natIso e
   obtain ⟨ι, E, hEc, hE⟩ := QcqsGeneration.isCompactlyGenerated_quasiCoherentDerivedCategory Y
-  have : ObjectProperty.IsTriangulated (IsCompactObject.{u, _, _}
+  have : ObjectProperty.IsTriangulated (CategoryTheory.IsCompactObject.{u, _, _}
       (C := quasiCoherentDerivedCategory Y)) :=
-    (isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
+    (CategoryTheory.isClosedUnderIsomorphisms_isTriangulated_isSaturated_and_isIdempotentComplete_isCompactObject
       (D := quasiCoherentDerivedCategory Y)).2.1
   have h₁ : IsIso (compareWithPullbackTensor f hpush α adj K (derivedStructureSheaf Y)) := by
     refine isIso_compareWithPullbackTensor_of_forall_shift f hpush α adj
       (derivedStructureSheaf Y) E hEc hE (fun i n => ?_) K
-    have hc : IsCompactObject.{u} ((E i)⟦n⟧) := ObjectProperty.le_shift
-      (IsCompactObject.{u, _, _} (C := quasiCoherentDerivedCategory Y)) n _ (hEc i)
+    have hc : CategoryTheory.IsCompactObject.{u} ((E i)⟦n⟧) := ObjectProperty.le_shift
+      (CategoryTheory.IsCompactObject.{u, _, _} (C := quasiCoherentDerivedCategory Y)) n _ (hEc i)
     have h := isIso_comparisonMap_structureSheaf_of_isBoundedBelow f ((E i)⟦n⟧)
       (isBoundedBelow_of_isCompactObject _ hc)
     rw [compareWithPullbackTensor_eq_comparisonMap f hpush α hα adj]

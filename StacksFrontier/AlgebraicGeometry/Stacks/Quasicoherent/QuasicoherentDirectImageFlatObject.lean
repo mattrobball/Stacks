@@ -112,9 +112,10 @@ rings does not depend on the name.
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
@@ -146,13 +147,13 @@ section DirectImage
 variable (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} [EssentiallySmall.{u} 𝒴.val.val.obj] (f : 𝒳 ⟶ 𝒴)
   (hincX : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom),
     IsLocallyQuasicoherentWithFlatBaseChange B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
       ((FibredSite.toSiteModules.{u, u + 1, u, u} B S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) .etale).obj F).val)
   (hinc : ∀ F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids,
@@ -179,12 +180,12 @@ canonical comparison from the sections of the quasi-coherent direct image to the
 étale one, rather than an arbitrary map between them. -/
 theorem quasicoherentToFlatBaseChange_quasicoherentDirectImageOfEtale_obj
     (D : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ⥤
       locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids)
     (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)) :
     (quasicoherentToFlatBaseChange B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids hinc).obj
         ((quasicoherentDirectImageOfEtale B E h S hS f hincX hinc hclosed hpres hls hlsD hwp
@@ -193,7 +194,7 @@ theorem quasicoherentToFlatBaseChange_quasicoherentDirectImageOfEtale_obj
         ((flatBaseChangeQuasicoherator B E h S hS 𝒴.val.val.p 𝒴.val.isFiberedInGroupoids hinc
             hclosed hpres hls hlsD hwp hsep).obj
           (D.obj ((quasicoherentToFlatBaseChange B E h S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) hincX).obj F))) :=
   rfl
 
@@ -225,30 +226,30 @@ theorem isIso_app_quasicoherentDirectImageOfEtale_counit
     (_hqc : IsQuasiCompactMorphism B S hS f)
     (_hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
     (D : locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS
-        (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ⥤
       locallyQuasicoherentFlatBaseChangeModules.{u, u + 1, u} B E h S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids)
     (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom))
     (hker : IsParasitic B S hS 𝒴 .etale
       (kernel ((flatBaseChangeQuasicoheratorAdjunction B E h S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids hinc hclosed hpres hls hlsD hwp hsep).counit.app
           (D.obj ((quasicoherentToFlatBaseChange B E h S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) hincX).obj F))).hom.val))
     (hcoker : IsParasitic B S hS 𝒴 .etale
       (cokernel ((flatBaseChangeQuasicoheratorAdjunction B E h S hS 𝒴.val.val.p
         𝒴.val.isFiberedInGroupoids hinc hclosed hpres hls hlsD hwp hsep).counit.app
           (D.obj ((quasicoherentToFlatBaseChange B E h S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) hincX).obj F))).hom.val))
     (y : 𝒴.val.val.obj) (hy : flatObject B S hS 𝒴.val y) :
     IsIso (((flatBaseChangeQuasicoheratorAdjunction B E h S hS 𝒴.val.val.p
       𝒴.val.isFiberedInGroupoids hinc hclosed hpres hls hlsD hwp hsep).counit.app
         (D.obj ((quasicoherentToFlatBaseChange B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) hincX).obj F))).hom.val.app
             (op y)) :=
   isIso_app_of_isParasitic B S hS _ hker hcoker y hy
@@ -258,3 +259,4 @@ end DirectImage
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

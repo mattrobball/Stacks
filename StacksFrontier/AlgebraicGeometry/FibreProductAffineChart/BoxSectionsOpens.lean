@@ -60,10 +60,11 @@ therefore a parameter, with the two inclusions as hypotheses — exactly as in
 * [Stacks Project, Tag 0G46](https://stacks.math.columbia.edu/tag/0G46)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
-open AlgebraicGeometry CommRingCat RingHomClass
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct
+open _root_.AlgebraicGeometry _root_.CommRingCat RingHomClass
 open Stacks.Tag01VSPullbackTensor
 
 universe u
@@ -85,23 +86,23 @@ private theorem appLE_comp_sectionsScalars {Z : Scheme.{u}} (g : Z ⟶ X) (U : X
 
 /-- The first projection carries the `k`-structure of `U` to that of `W`, for any name of the
 composite structure morphism. -/
-theorem appLE_fst_comp_sectionsScalars (U : X.Opens) (W : (pullback a b).Opens)
-    (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) {f : pullback a b ⟶ Spec (.of k)}
+theorem appLE_fst_comp_sectionsScalars (U : X.Opens) (W : (Limits.pullback a b).Opens)
+    (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) {f : Limits.pullback a b ⟶ Spec (.of k)}
     (hf : pullback.fst a b ≫ a = f) :
     sectionsScalars k a U ≫ (pullback.fst a b).appLE U W hW₁ = sectionsScalars k f W :=
   appLE_comp_sectionsScalars k a _ U W hW₁ hf
 
 /-- The second projection carries the `k`-structure of `V` to that of `W`, for any name of the
 composite structure morphism. -/
-theorem appLE_snd_comp_sectionsScalars (V : Y.Opens) (W : (pullback a b).Opens)
-    (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) {f : pullback a b ⟶ Spec (.of k)}
+theorem appLE_snd_comp_sectionsScalars (V : Y.Opens) (W : (Limits.pullback a b).Opens)
+    (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) {f : Limits.pullback a b ⟶ Spec (.of k)}
     (hf : pullback.snd a b ≫ b = f) :
     sectionsScalars k b V ≫ (pullback.snd a b).appLE V W hW₂ = sectionsScalars k f W :=
   appLE_comp_sectionsScalars k b _ V W hW₂ hf
 
 /-- **The box section of a pair of local sections is `k`-linear in its first argument.** -/
 theorem externalTensorSection_smul_left {U : X.Opens} {V : Y.Opens}
-    (W : (pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
+    (W : (Limits.pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) (c : k) (s : ↑Γ(P, U)) (t : ↑Γ(Q, V)) :
     externalTensorSection a b P Q (sectionsScalars k a U c • s) t W hW₁ hW₂
       = sectionsScalars k (boxBase k a b) W c • externalTensorSection a b P Q s t W hW₁ hW₂ := by
@@ -112,7 +113,7 @@ theorem externalTensorSection_smul_left {U : X.Opens} {V : Y.Opens}
 
 /-- **The box section of a pair of local sections is `k`-linear in its second argument.** -/
 theorem externalTensorSection_smul_right {U : X.Opens} {V : Y.Opens}
-    (W : (pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
+    (W : (Limits.pullback a b).Opens) (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U)
     (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) (c : k) (s : ↑Γ(P, U)) (t : ↑Γ(Q, V)) :
     externalTensorSection a b P Q s (sectionsScalars k b V c • t) W hW₁ hW₂
       = sectionsScalars k (boxBase k a b) W c • externalTensorSection a b P Q s t W hW₁ hW₂ := by
@@ -123,7 +124,7 @@ theorem externalTensorSection_smul_right {U : X.Opens} {V : Y.Opens}
       pullback.condition.symm) c
 
 /-- **The canonical pairing of local sections into the sections of a box product over an open.** -/
-def boxSectionBilinOpens (U : X.Opens) (V : Y.Opens) (W : (pullback a b).Opens)
+def boxSectionBilinOpens (U : X.Opens) (V : Y.Opens) (W : (Limits.pullback a b).Opens)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
     ↑(sectionsOverField k a P U) →ₗ[k] ↑(sectionsOverField k b Q V) →ₗ[k]
       ↑(sectionsOverField k (boxBase k a b) (externalTensorProduct a b P Q) W) :=
@@ -137,14 +138,14 @@ def boxSectionBilinOpens (U : X.Opens) (V : Y.Opens) (W : (pullback a b).Opens)
     (fun c s t => externalTensorSection_smul_right k a b P Q W hW₁ hW₂ c s t)
 
 /-- **The comparison map `Γ(P, U) ⊗_k Γ(Q, V) ⟶ Γ(P ⊠ Q, W)`.** -/
-def boxSectionMapOpens (U : X.Opens) (V : Y.Opens) (W : (pullback a b).Opens)
+def boxSectionMapOpens (U : X.Opens) (V : Y.Opens) (W : (Limits.pullback a b).Opens)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V) :
     TensorProduct k ↑(sectionsOverField k a P U) ↑(sectionsOverField k b Q V) →ₗ[k]
       ↑(sectionsOverField k (boxBase k a b) (externalTensorProduct a b P Q) W) :=
   TensorProduct.lift (boxSectionBilinOpens k a b P Q U V W hW₁ hW₂)
 
 /-- The comparison map sends a pure tensor `s ⊗ t` to the box section `s ⊠ t` on `W`. -/
-@[simp] theorem boxSectionMapOpens_tmul (U : X.Opens) (V : Y.Opens) (W : (pullback a b).Opens)
+@[simp] theorem boxSectionMapOpens_tmul (U : X.Opens) (V : Y.Opens) (W : (Limits.pullback a b).Opens)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V)
     (s : ↑(sectionsOverField k a P U)) (t : ↑(sectionsOverField k b Q V)) :
     boxSectionMapOpens k a b P Q U V W hW₁ hW₂ (s ⊗ₜ[k] t)
@@ -160,7 +161,7 @@ theorem globalBoxSectionMap_eq_boxSectionMapOpens :
 tensor to a smaller triple is the box section of the restricted tensor. -/
 theorem sectionsOverFieldRestrict_boxSectionMapOpens
     {U U' : X.Opens} (hU : U' ≤ U) {V V' : Y.Opens} (hV : V' ≤ V)
-    {W W' : (pullback a b).Opens} (hW : W' ≤ W)
+    {W W' : (Limits.pullback a b).Opens} (hW : W' ≤ W)
     (hW₁ : W ≤ pullback.fst a b ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd a b ⁻¹ᵁ V)
     (hW'₁ : W' ≤ pullback.fst a b ⁻¹ᵁ U') (hW'₂ : W' ≤ pullback.snd a b ⁻¹ᵁ V')
     (z : TensorProduct k ↑(sectionsOverField k a P U) ↑(sectionsOverField k b Q V)) :
@@ -182,3 +183,4 @@ theorem sectionsOverFieldRestrict_boxSectionMapOpens
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -56,15 +56,17 @@ statements on the sections over every object `U` and on the presheaf models
 * [Stacks Project, Tag 08SY](https://stacks.math.columbia.edu/tag/08SY)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 universe u
 
@@ -131,6 +133,7 @@ theorem quasiIso_biprodLift_cotangentComplexAbMap {D B C : CommAlgCat.{u} A}
 end CommAlgCat
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -180,6 +183,7 @@ theorem quasiIso_sectionsProdComparison (U : Cᵒᵖ) :
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ u₁ v₂ u₂
 
@@ -203,6 +207,7 @@ lemma map_biprod_map_comp_mapBiprod_hom {X X' Y Y' : D} (u : X ⟶ X') (v : Y �
 end CategoryTheory.Functor
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w t
 
@@ -351,7 +356,7 @@ theorem evalComplex_map_sectionwiseProdComparison (U : Cᵒᵖ)
         (biprod.mapIso (evalSectionwiseCotangentIso J f U)
           (evalSectionwiseCotangentIso J f' U)).hom := by
   rw [sectionwiseProdComparison, biprod.map_lift_mapBiprod, biprod.mapIso_hom,
-    biprod.lift_map, biprod.comp_lift, sectionwiseProdFst, sectionwiseProdSnd,
+    Limits.biprod.lift_map, Limits.biprod.comp_lift, sectionwiseProdFst, sectionwiseProdSnd,
     ← evalComplex_map_sectionwiseSquareMap, ← evalComplex_map_sectionwiseSquareMap]
 
 /-- Evaluated at `U`, the comparison map of Tag 08SY on the presheaf models is a
@@ -432,9 +437,9 @@ theorem isIso_sheafify_sectionwiseProdTargetComparison
   have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have := isIso_sheafify_sectionwiseCotangentPresheafComplexComparison J f
   have := isIso_sheafify_sectionwiseCotangentPresheafComplexComparison J f'
-  have h := (sheafifyComplex.{u, v, w} J).map_biprod_map_comp_mapBiprod_hom
+  have h := (Functor.map_biprod_map_comp_mapBiprod_hom (sheafifyComplex.{u, v, w} J)
     (sectionwiseCotangentPresheafComplexComparison J f)
-    (sectionwiseCotangentPresheafComplexComparison J f')
+    (sectionwiseCotangentPresheafComplexComparison J f'))
   rw [← Iso.eq_comp_inv] at h
   have : IsIso (biprod.map
       ((sheafifyComplex.{u, v, w} J).map (sectionwiseCotangentPresheafComplexComparison J f))
@@ -484,10 +489,10 @@ theorem sectionwiseProdComparison_comp_targetComparison
         (toPresheafComplex.{u, v, w} J).map (prodCotangentComparisonAb J f f') ≫
           ((toPresheafComplex.{u, v, w} J).mapBiprod (cotangentComplexAb J f)
             (cotangentComplexAb J f')).hom := by
-    rw [sectionwiseProdComparison, biprod.lift_map, sectionwiseProdFst_comp_comparison,
+    rw [sectionwiseProdComparison, Limits.biprod.lift_map, sectionwiseProdFst_comp_comparison,
       sectionwiseProdSnd_comp_comparison, prodCotangentComparisonAb]
     erw [biprod.map_lift_mapBiprod]
-    exact (biprod.comp_lift _ _ _).symm
+    exact (Limits.biprod.comp_lift _ _ _).symm
   rw [sectionwiseProdTargetComparison, ← Category.assoc, hcomm', Category.assoc, Category.assoc,
     Iso.hom_inv_id, Category.comp_id]
 
@@ -610,3 +615,4 @@ theorem isIso_prodCotangentComparisonDerived
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -59,7 +59,7 @@ namespace Stacks.Smoothing
 
 section Retraction
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-- For a presentation of a formally smooth algebra the Jacobian matrix of the relations has a
 left inverse, obtained from a splitting of the conormal sequence of the presentation. -/
@@ -263,7 +263,7 @@ private theorem jacobianPresentation_eval_jacobiMatrix
         aeval (Sum.elim (fun _ : σ ↦ (0 : S)) P.val) (pderiv a p) := by
     rw [pderiv_rename Sum.inl_injective, comp_aeval_apply, aeval_rename]
     congr 1
-    exact congrArg MvPolynomial.aeval (funext he)
+    exact congrArg MvPolynomial.aeval (_root_.funext he)
   have hcoord (a : σ ⊕ ι) (l : ι) :
       e (aeval (jacobianPresentation P K).val (pderiv (Sum.inl a)
         (rename Sum.inl (jacobianCoordinates P K l) - X (Sum.inr l)))) =
@@ -322,7 +322,7 @@ theorem exists_smooth_retract_isStandardSmooth_of_smooth :
     exists_smooth_retract_isRelativeGlobalCompleteIntersection R A
   have : Algebra.Smooth R C := Algebra.Smooth.comp R A C
   obtain ⟨n, c, P, _⟩ := hGci.out
-  obtain ⟨b, hb⟩ := P.exists_basis_cotangent_relation
+  obtain ⟨b, hb⟩ := (Stacks.Algebra.Presentation.exists_basis_cotangent_relation P)
   obtain ⟨K, hK⟩ := exists_jacobian_leftInverse P b hb
   let Q := jacobianPresentation P K
   let B := Localization.Away Q.jacobian
@@ -356,7 +356,7 @@ end Retraction
 
 section Colimit
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- **A filtered colimit of smooth algebras is a filtered colimit of standard smooth algebras.**
 Let `R → Λ` be a ring map. If `Λ` is a filtered colimit of smooth `R`-algebras, then `Λ` is a

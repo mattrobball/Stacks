@@ -26,13 +26,15 @@ open.
 * [Stacks Project, Tag 04NT](https://stacks.math.columbia.edu/tag/04NT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- For a value of `WithBot ℕ∞` which is at least `0`, being the image of some `d : ℕ∞` with
 `d ≤ m` is the inequality `≤ m`. -/
@@ -46,7 +48,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- For a morphism of algebraic spaces over `S` which is locally of finite type, the set of
@@ -64,7 +66,7 @@ theorem isOpen_setOf_hasRelativeDimensionAt_le (hF : IsAlgebraicSpace B S hS F)
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U a).mp haSurjective
   have hquot := isQuotientMap_pointsMap_of_presheafEtale B S hS a haEtale hsurj
   rw [← hquot.isOpen_preimage]
-  have hft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map α) :=
     hf U V a b α haEtale hbEtale hcomm.symm
   have hcast : ((n : ℕ∞) : WithBot ℕ∞) = (n : WithBot ℕ∞) := by simp
   have hpre : pointsMap B S hS (yoneda.obj U) a ⁻¹'
@@ -93,3 +95,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

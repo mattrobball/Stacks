@@ -130,7 +130,7 @@ instance : Flat (snd (part X d) (part Y m)).hom.left :=
 def pullbackBlock (β : codimensionChowGroup k Y.obj.hom d) :
     Correspondence (fieldChowSituation k) (part X d).obj.hom (part Y m).obj.hom m 0 :=
   (1 : ℚ) ⊗ₜ[ℤ] chowGroupDegreeEquiv _ _ (by ring)
-    (flatPullbackChow (fieldChowSituation k) (prod (part X d) (part Y m)).obj.hom
+    (flatPullbackChow (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)).obj.hom
       (part Y m).obj.hom (snd (part X d) (part Y m)).hom.left (Over.w (snd _ _).hom) d
       relativeDimension_snd_part ((m : ℤ) - d)
       (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)
@@ -220,7 +220,7 @@ theorem blockAct_pull_of_isIso (hA : W.PoincareDuality) (hB : W.Kunneth)
     {d e : ℕ} (φ : X' ⟶ X) (ψ : Y' ⟶ Y) [IsIso φ.hom.left] [IsIso ψ.hom.left]
     (hX : IsNonemptyEquidimensional X d) (hX' : IsNonemptyEquidimensional X' d)
     (hY : IsNonemptyEquidimensional Y e) (hY' : IsNonemptyEquidimensional Y' e)
-    (z : W.H (prod X Y)) (i : ℤ) (a : W.grade X i) :
+    (z : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y)) (i : ℤ) (a : W.grade X i) :
     W.blockAct hA.perfectPairing hX' hY' (W.pull (prodMap φ ψ) z) i (W.pullDeg φ i a) =
       W.pullDeg ψ i (W.blockAct hA.perfectPairing hX hY z i a) := by
   refine ((eq_blockAct_iff hA.perfectPairing hX' hY' _ _ _).2 fun b' ↦ ?_).symm
@@ -256,17 +256,17 @@ theorem corrMap_pullbackCorr {X Y : (SmoothProjectiveScheme k).FullSubcategory} 
   have := isIso_partι_hom_left X hX.relativeDimension
   have hXd' := isNonemptyEquidimensional_part X hXd
   have hYm' := isNonemptyEquidimensional_part Y hYm
-  have e₁ : chowGroupToCodimension (prod (part X d) (part Y m)).obj.hom ((m : ℤ) - 0) d
-      (chowGroupDegreeEquiv (fieldChowSituation k) (prod (part X d) (part Y m)).obj.hom
-        (by ring) (flatPullbackChow (fieldChowSituation k) (prod (part X d) (part Y m)).obj.hom
+  have e₁ : chowGroupToCodimension (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)).obj.hom ((m : ℤ) - 0) d
+      (chowGroupDegreeEquiv (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)).obj.hom
+        (by ring) (flatPullbackChow (fieldChowSituation k) (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)).obj.hom
           (part Y m).obj.hom (snd (part X d) (part Y m)).hom.left (Over.w (snd _ _).hom) d
           relativeDimension_snd_part ((m : ℤ) - d)
           (flatPullbackFactorsThroughRationalEquivalence_general _ _ _ _ _ _ _ _)
           (pullbackCorrDim β))) =
-      codimensionGysin (prod (part X d) (part Y m)).obj.hom (part Y m).obj.hom
+      codimensionGysin (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)).obj.hom (part Y m).obj.hom
         (Over.w (snd (part X d) (part Y m)).hom) d (pullbackCorrRestrict β) := by
     rw [chowGroupToCodimension_chowGroupDegreeEquiv,
-      ← codimensionGysin_chowGroupToCodimension_of_flat' (prod (part X d) (part Y m)).obj.hom
+      ← codimensionGysin_chowGroupToCodimension_of_flat' (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)).obj.hom
         (part Y m).obj.hom (Over.w (snd (part X d) (part Y m)).hom)
         (isNonemptyEquidimensional_prod hXd' hYm').relativeDimension
         (relativeDimension_partBase Y.obj.hom m) relativeDimension_snd_part rfl _ _ rfl,
@@ -274,7 +274,7 @@ theorem corrMap_pullbackCorr {X Y : (SmoothProjectiveScheme k).FullSubcategory} 
   have hcc : W.corrClass (part X d) (part Y m) m 0 d (pullbackBlock (X := X) (m := m) β) =
       W.pull (snd (part X d) (part Y m)) (W.pull (partι Y m) (W.cycleClassRing Y d β)) := by
     rw [pullbackBlock, corrClass_tmul, Rat.cast_one, one_smul]
-    refine (congrArg (W.cycleClassRing (prod (part X d) (part Y m)) d) e₁).trans ?_
+    refine (congrArg (W.cycleClassRing (WeilCohomology.SmoothProjectiveScheme.prod (part X d) (part Y m)) d) e₁).trans ?_
     rw [cycleClassRing_codimensionGysin hC.pullback, pullbackCorrRestrict,
       cycleClassRing_codimensionGysin hC.pullback]
   rw [pullbackCorr, corrMap_lof_lof, LinearEquiv.apply_symm_apply,

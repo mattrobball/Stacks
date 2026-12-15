@@ -56,6 +56,7 @@ would be an extra identification for the consumer to discharge.
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace TensorProduct
@@ -79,6 +80,7 @@ theorem Module.FaithfullyFlat.of_isPushout' (R A C₀ C : Type u) [CommRing R] [
   Module.FaithfullyFlat.of_linearEquiv _ _ h.equiv.symm.toLinearEquiv
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03N0 for the spectrum of a faithfully flat ring map.**  Let `f : R' ⟶ B` be a
 faithfully flat map of commutative rings and let `W' ⊆ Spec B` be an open subscheme whose two
@@ -90,15 +92,15 @@ covering morphism there is the base change `Spec (R' ⊗_R A) → Spec R'` of a 
 map, which is affine, hence quasi-compact, and surjective and flat because the ring map is
 faithfully flat. -/
 theorem existsUnique_opens_preimage_eq_of_faithfullyFlat {R' B : CommRingCat.{u}} (f : R' ⟶ B)
-    (hf : f.hom.FaithfullyFlat) (W' : (Spec B).Opens)
-    (hcompat : (pullback.fst (Spec.map f) (Spec.map f)).base ⁻¹' (W' : Set (Spec B)) =
-      (pullback.snd (Spec.map f) (Spec.map f)).base ⁻¹' (W' : Set (Spec B))) :
-    ∃! W : (Spec R').Opens, Spec.map f ⁻¹ᵁ W = W' := by
-  obtain ⟨hflat, hsurj⟩ := (flat_and_surjective_SpecMap_iff f).mpr hf
+    (hf : f.hom.FaithfullyFlat) (W' : (AlgebraicGeometry.Spec B).Opens)
+    (hcompat : (pullback.fst (AlgebraicGeometry.Spec.map f) (AlgebraicGeometry.Spec.map f)).base ⁻¹' (W' : Set (AlgebraicGeometry.Spec B)) =
+      (pullback.snd (AlgebraicGeometry.Spec.map f) (AlgebraicGeometry.Spec.map f)).base ⁻¹' (W' : Set (AlgebraicGeometry.Spec B))) :
+    ∃! W : (AlgebraicGeometry.Spec R').Opens, AlgebraicGeometry.Spec.map f ⁻¹ᵁ W = W' := by
+  obtain ⟨hflat, hsurj⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff f).mpr hf
   have := hflat
   have := hsurj
   exact existsUnique_opens_preimage_eq_of_flat_of_quasiCompact_of_surjective
-    (Spec.map f) W' hcompat
+    (AlgebraicGeometry.Spec.map f) W' hcompat
 
 /-- **Stacks 03N0 along the base change of a faithfully flat ring map.**  Let `R → A` be
 faithfully flat, let `C₀` be an `R`-algebra and let `C` be the base change `A ⊗[R] C₀`, in the
@@ -112,16 +114,16 @@ theorem existsUnique_opens_preimage_eq_of_isPushout (R A C₀ C : Type u) [CommR
     [CommRing C₀] [CommRing C] [Algebra R A] [Algebra R C₀] [Algebra R C] [Algebra A C]
     [Algebra C₀ C] [IsScalarTower R A C] [IsScalarTower R C₀ C]
     [Algebra.IsPushout R A C₀ C] [Module.FaithfullyFlat R A]
-    (W' : (Spec (CommRingCat.of C)).Opens)
+    (W' : (AlgebraicGeometry.Spec (CommRingCat.of C)).Opens)
     (hcompat :
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
-            (Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))).base ⁻¹'
-          (W' : Set (Spec (CommRingCat.of C))) =
-        (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
-            (Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))).base ⁻¹'
-          (W' : Set (Spec (CommRingCat.of C)))) :
-    ∃! W : (Spec (CommRingCat.of C₀)).Opens,
-      Spec.map (CommRingCat.ofHom (algebraMap C₀ C)) ⁻¹ᵁ W = W' := by
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))).base ⁻¹'
+          (W' : Set (AlgebraicGeometry.Spec (CommRingCat.of C))) =
+        (pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)))).base ⁻¹'
+          (W' : Set (AlgebraicGeometry.Spec (CommRingCat.of C)))) :
+    ∃! W : (AlgebraicGeometry.Spec (CommRingCat.of C₀)).Opens,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ C)) ⁻¹ᵁ W = W' := by
   have : Module.FaithfullyFlat C₀ C := Module.FaithfullyFlat.of_isPushout' R A C₀ C
   refine existsUnique_opens_preimage_eq_of_faithfullyFlat
     (CommRingCat.ofHom (algebraMap C₀ C)) ?_ W' hcompat
@@ -131,3 +133,4 @@ theorem existsUnique_opens_preimage_eq_of_isPushout (R A C₀ C : Type u) [CommR
 end AlgebraicGeometry
 
 end
+end Stacks

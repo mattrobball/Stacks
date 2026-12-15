@@ -33,40 +33,43 @@ degrees `≤ a`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **Right t-exactness of the transform by a module supported over an affine open.** -/
-theorem isZero_homology_fibreTransform_of_isLE [IsAffine S] {U : X.Opens} (hU : IsAffineOpen U)
+theorem isZero_homology_fibreTransform_of_isLE [AlgebraicGeometry.IsAffine S] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {Z : Set X} (hZ : IsClosed Z) (hZU : Z ⊆ U) (𝓕 : X.Modules) (h𝓕 : SheafOfModules.supp 𝓕 ⊆ Z)
-    (h𝓕qc : 𝓕.IsQuasicoherent) (N : DerivedCategory (pullback f g).Modules)
-    (hN : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (pullback f g).Modules j).obj
+    (h𝓕qc : 𝓕.IsQuasicoherent) (N : DerivedCategory (Limits.pullback f g).Modules)
+    (hN : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
       N).IsQuasicoherent) (a : ℤ) (ha : N.IsLE a) (i : ℤ) (hi : a < i) :
     IsZero ((DerivedCategory.homologyFunctor Y.Modules i).obj (fibreTransform f g N 𝓕)) := by
-  let M := (Scheme.Modules.pullback (pullback.fst f g)).obj 𝓕
-  let A := (DerivedCategory.singleFunctor (pullback f g).Modules 0).obj M
+  let M := (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj 𝓕
+  let A := (DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj M
   have hA : A.IsLE 0 := inferInstanceAs
-    (((DerivedCategory.singleFunctor (pullback f g).Modules 0).obj M).IsLE 0)
+    (((DerivedCategory.singleFunctor (Limits.pullback f g).Modules 0).obj M).IsLE 0)
   have hE : (((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
-      (pullback f g).toRingedSpace.sheaf).obj A).obj N).IsLE (0 + a) :=
+      (Limits.pullback f g).toRingedSpace.sheaf).obj A).obj N).IsLE (0 + a) :=
     @Stacks.DerivedTensor.RingedSite.isLE_derivedTensorProductFunctor _ _ _
-      (pullback f g).toRingedSpace.sheaf _ _ _ _ _ _ _ _ 0 a hA ha
+      (Limits.pullback f g).toRingedSpace.sheaf _ _ _ _ _ _ _ _ 0 a hA ha
   rw [zero_add] at hE
   open Stacks.AlgebraicGeometry.SupportedPushforwardReflect in
   exact isZero_homology_derivedPushforward_pullback_snd
     f g hU hZ hZU _
-    (TorFormula.isQuasicoherent_homology_derivedTensor (pullback f g) A N
-      (isQuasicoherent_homology_singleFunctor_obj (pullback f g) M
+    (TorFormula.isQuasicoherent_homology_derivedTensor (Limits.pullback f g) A N
+      (isQuasicoherent_homology_singleFunctor_obj (Limits.pullback f g) M
         (Stacks.Modules.isQuasicoherent_pullback _ 𝓕 h𝓕qc)) hN)
     (cohomologySupportedOn_fourierMukaiTensor_singleFunctor_pullback f g N 𝓕 Z h𝓕)
     (@DerivedCategory.isZero_of_isLE _ _ _ _ _ a i hi hE)
 
 end AlgebraicGeometry
+end Stacks

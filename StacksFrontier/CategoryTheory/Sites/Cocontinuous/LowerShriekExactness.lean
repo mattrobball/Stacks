@@ -59,7 +59,7 @@ theorem hasExactColimitsOfShape_of_span_and_coequalizer
   let e := (ShrinkHoms.equivalence J).trans
     (Shrink.equivalence.{vA, vA} (ShrinkHoms.{uC} J))
   have : HasExactColimitsOfShape (Shrink.{vA} (ShrinkHoms.{uC} J)) A :=
-    hasExactColimitsOfShape_of_isPseudofiltered (hasSpanCocone_of_equivalence e hspan)
+    CategoryTheory.hasExactColimitsOfShape_of_isPseudofiltered (hasSpanCocone_of_equivalence e hspan)
       (hasCoequalizingHom_of_equivalence e hpar)
   exact HasExactColimitsOfShape.of_domain_equivalence A e.symm
 
@@ -97,8 +97,8 @@ private theorem preservesFiniteLimits_lan_ab
       max w (max (max uC vD) vC), max w (max (max uC vD) vC)} E
     have : HasExactColimitsOfShape (StructuredArrow (Y.unop) u)ᵒᵖ E :=
       hasExactColimitsOfShape_of_span_and_coequalizer (A := E)
-        (structuredArrow_op_span_and_parallelPair_completion u Y.unop).1
-          (structuredArrow_op_span_and_parallelPair_completion u Y.unop).2
+        (CategoryTheory.structuredArrow_op_span_and_parallelPair_completion u Y.unop).1
+          (CategoryTheory.structuredArrow_op_span_and_parallelPair_completion u Y.unop).2
     have : HasExactColimitsOfShape (CostructuredArrow u.op Y) E :=
       HasExactColimitsOfShape.of_domain_equivalence _
         (structuredArrowOpEquivalence u Y.unop)

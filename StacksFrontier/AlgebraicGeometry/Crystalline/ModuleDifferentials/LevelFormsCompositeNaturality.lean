@@ -98,6 +98,7 @@ construction needs for each transition map.
 * [Stacks Project, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -529,3 +530,4 @@ end CompositeNaturality
 end Crystalline
 
 end
+end Stacks

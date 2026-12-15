@@ -29,23 +29,25 @@ made a local instance here.
 * [Stacks Project, Tag 0EE5](https://stacks.math.columbia.edu/tag/0EE5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- The irreducible components of a closed subset of the space of points of a locally Noetherian
 algebraic space over `S` form a locally finite collection. -/
 @[stacks 0EE5]
-theorem locallyFinite_irreducibleComponents_of_isClosed (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem locallyFinite_irreducibleComponents_of_isClosed (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
-    (hN : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} ↦ IsLocallyNoetherian X))
+    (hN : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian X))
     (T : Set (points B S hS F)) (hT : IsClosed T) :
     LocallyFinite fun C : irreducibleComponents T ↦ Subtype.val '' (C : Set T) :=
   (isLocallyNoetherianSpace_of_isLocallyNoetherian B S hS F hF
@@ -54,3 +56,4 @@ theorem locallyFinite_irreducibleComponents_of_isClosed (B : BigFppfSite.{u}) (S
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,17 +58,19 @@ being forced by `CategoryTheory.Functor.IsFibredOneMorphism.morPresheafMap`.
 * [Stacks 04WM](https://stacks.math.columbia.edu/tag/04WM).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor.Stackification
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v} 𝒮]
-  {𝒮' : Type u₃} [Category.{v} 𝒮'] {𝒮'' : Type u₄} [Category.{v} 𝒮'']
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v} 𝒮]
+  {𝒮' : Type u₃} [CategoryTheory.Category.{v} 𝒮'] {𝒮'' : Type u₄} [CategoryTheory.Category.{v} 𝒮'']
   {p : 𝒮 ⥤ 𝒞} {q : 𝒮' ⥤ 𝒞} {r : 𝒮'' ⥤ 𝒞}
   [p.IsFibered] [q.IsFibered] [r.IsFibered]
-  {J : GrothendieckTopology 𝒞} {F : 𝒮 ⥤ 𝒮'}
+  {J : CategoryTheory.GrothendieckTopology 𝒞} {F : 𝒮 ⥤ 𝒮'}
 
 omit [p.IsFibered] [q.IsFibered] in
 /-- **The essential image of a 1-morphism, read in a fibre.** Let `F` be a functor strictly over
@@ -77,41 +79,41 @@ underlying object lies in the essential image of `F` lies in the essential image
 `F` induces on the fibres over `U`: an isomorphism `F.obj z ≅ x.val` in the total category can be
 straightened to a vertical one, by transporting `z` into the fibre over `U` along the isomorphism
 of `𝒞` that the given one covers. -/
-theorem essImage_fiberFunctor_of_essImage (hp : p.IsFiberedInGroupoids)
+theorem essImage_fiberFunctor_of_essImage (hp : (IsFiberedInGroupoids p))
     (hF : F ⋙ q = p) {U : 𝒞} (x : q.Fiber U) (hx : F.essImage x.val) :
     (fiberFunctorOfCompEq hF U).essImage x := by
   obtain ⟨z, ⟨β⟩⟩ := hx
   have hpgz : q.obj (F.obj z) = p.obj z := CategoryTheory.Functor.congr_obj hF z
-  let c : p.obj z ≅ U := eqToIso hpgz.symm ≪≫ q.mapIso β ≪≫ eqToIso x.property
+  let c : p.obj z ≅ U := CategoryTheory.eqToIso hpgz.symm ≪≫ q.mapIso β ≪≫ CategoryTheory.eqToIso x.property
   obtain ⟨y, hy, βzy, hlift⟩ := hp.exists_iso_lift c
   let e : F.obj y ≅ x.val := (F.mapIso βzy).symm ≪≫ β
   have hβ : q.IsHomLift c.hom β.hom :=
-    IsHomLift.of_fac' q c.hom β.hom hpgz x.property (by simp [c])
+    CategoryTheory.IsHomLift.of_fac' q c.hom β.hom hpgz x.property (by simp [c])
   have hmap : q.IsHomLift c.hom (F.mapIso βzy).hom :=
     isHomLift_map_of_comp_eq hF c.hom βzy.hom
   have hinv : q.IsHomLift c.inv (F.mapIso βzy).inv :=
-    IsHomLift.inv_lift_inv q c (F.mapIso βzy)
+    CategoryTheory.IsHomLift.inv_lift_inv q c (F.mapIso βzy)
   have he : q.IsHomLift (𝟙 U) e.hom := by
     have h : q.IsHomLift (c.inv ≫ c.hom) ((F.mapIso βzy).inv ≫ β.hom) := inferInstance
     simpa [e] using h
   exact ⟨⟨y, hy⟩, ⟨{ hom := ⟨e.hom, he⟩
-                     inv := ⟨e.inv, IsHomLift.lift_id_inv q U e⟩
-                     hom_inv_id := Fiber.hom_ext e.hom_inv_id
-                     inv_hom_id := Fiber.hom_ext e.inv_hom_id }⟩⟩
+                     inv := ⟨e.inv, CategoryTheory.IsHomLift.lift_id_inv q U e⟩
+                     hom_inv_id := CategoryTheory.Functor.Fiber.hom_ext e.hom_inv_id
+                     inv_hom_id := CategoryTheory.Functor.Fiber.hom_ext e.inv_hom_id }⟩⟩
 
 /-- **Extending a vertical isomorphism along a stackification.** Let `F` exhibit `q` as a
 stackification of `p` in the sense of Stacks 02ZN, and let `K`, `L` be two 1-morphisms from `q`
 to a stack `r`. A vertical natural isomorphism `F ⋙ K ≅ F ⋙ L` of the restrictions extends to a
 vertical natural isomorphism `K ≅ L`, because restriction along `F` is fully faithful on morphism
 categories by Stacks 04W9. -/
-def liftVerticalIso (hF : p.IsFibredOneMorphism q F)
+def liftVerticalIso (hF : (IsFibredOneMorphism p q F))
     (hmor : ∀ U (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap x y))
     (hobj : ∀ U (y : q.Fiber U), ∃ R ∈ J U, ∀ ⦃V⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hF.comp_eq V).essImage (pullbackFiber q y f))
-    (hr : r.IsStack J) {K L : 𝒮' ⥤ 𝒮''}
-    (hK : q.IsFibredOneMorphism r K) (hL : q.IsFibredOneMorphism r L)
+    (hr : (IsStack r J)) {K L : 𝒮' ⥤ 𝒮''}
+    (hK : (IsFibredOneMorphism q r K)) (hL : (IsFibredOneMorphism q r L))
     (α : F ⋙ K ≅ F ⋙ L)
     (hα : ∀ a, r.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) :
     {e : K ≅ L // ∀ a, r.IsHomLift (𝟙 (q.obj a)) (e.hom.app a)} := by
@@ -133,20 +135,20 @@ groupoids. Given a 1-morphism `H : 𝒮' ⥤ 𝒮''` over `𝒞` and a vertical 
 extensions along `F` respectively `G` of the vertical isomorphisms `α` and the comparison
 `G ⋙ K ≅ F` supply after restriction. -/
 def equivalenceOverOfStackifications
-    (hq : q.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
-    (sq : q.IsStack J) (sr : r.IsStack J)
-    {G : 𝒮 ⥤ 𝒮''} (hF : p.IsFibredOneMorphism q F) (hG : p.IsFibredOneMorphism r G)
+    (hq : (IsFiberedInGroupoids q)) (hr : (IsFiberedInGroupoids r))
+    (sq : (IsStack q J)) (sr : (IsStack r J))
+    {G : 𝒮 ⥤ 𝒮''} (hF : (IsFibredOneMorphism p q F)) (hG : (IsFibredOneMorphism p r G))
     (hmorF : ∀ U (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hF.morPresheafMap x y) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hF.morPresheafMap x y))
     (hmorG : ∀ U (x y : p.Fiber U),
-      Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
-      Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
+      CategoryTheory.Presheaf.IsLocallyInjective (J.over U) (hG.morPresheafMap x y) ∧
+      CategoryTheory.Presheaf.IsLocallySurjective (J.over U) (hG.morPresheafMap x y))
     (hobjF : ∀ U (y : q.Fiber U), ∃ R ∈ J U, ∀ ⦃V⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hF.comp_eq V).essImage (pullbackFiber q y f))
     (hobjG : ∀ U (y : r.Fiber U), ∃ R ∈ J U, ∀ ⦃V⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq hG.comp_eq V).essImage (pullbackFiber r y f))
-    (H : 𝒮' ⥤ 𝒮'') (hH : q.IsFibredOneMorphism r H) (α : F ⋙ H ≅ G)
+    (H : 𝒮' ⥤ 𝒮'') (hH : (IsFibredOneMorphism q r H)) (α : F ⋙ H ≅ G)
     (hα : ∀ a, r.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) :
     StacksRepresentableCFG.EquivalenceOver q r := by
   let R := restrictMor (q := q) hG
@@ -157,8 +159,8 @@ def equivalenceOverOfStackifications
   let β : G ⋙ K.functor ≅ F := fibredMorNatIso β₀
   have hβ : ∀ a, q.IsHomLift (𝟙 (p.obj a)) (β.hom.app a) := β₀.hom.isHomLift
   let u : F ⋙ (H ⋙ K.functor) ≅ F ⋙ 𝟭 𝒮' :=
-    (Functor.associator F H K.functor).symm ≪≫ Functor.isoWhiskerRight α K.functor ≪≫
-      β ≪≫ (Functor.rightUnitor F).symm
+    (CategoryTheory.Functor.associator F H K.functor).symm ≪≫ CategoryTheory.Functor.isoWhiskerRight α K.functor ≪≫
+      β ≪≫ (CategoryTheory.Functor.rightUnitor F).symm
   have hu (a : 𝒮) : q.IsHomLift (𝟙 (p.obj a)) (u.hom.app a) := by
     have := hα a
     have := isHomLift_map_of_comp_eq K.isFibredOneMorphism.comp_eq
@@ -168,10 +170,10 @@ def equivalenceOverOfStackifications
         (K.functor.map (α.hom.app a) ≫ β.hom.app a) := inferInstance
     simpa [u] using h
   let unit := liftVerticalIso hF hmorF hobjF sq (hH.comp K.isFibredOneMorphism)
-    (hq.isFibredOneMorphism (Functor.id_comp q)) u hu
+    (hq.isFibredOneMorphism (CategoryTheory.Functor.id_comp q)) u hu
   let c : G ⋙ (K.functor ⋙ H) ≅ G ⋙ 𝟭 𝒮'' :=
-    (Functor.associator G K.functor H).symm ≪≫ Functor.isoWhiskerRight β H ≪≫
-      α ≪≫ (Functor.rightUnitor G).symm
+    (CategoryTheory.Functor.associator G K.functor H).symm ≪≫ CategoryTheory.Functor.isoWhiskerRight β H ≪≫
+      α ≪≫ (CategoryTheory.Functor.rightUnitor G).symm
   have hc (a : 𝒮) : r.IsHomLift (𝟙 (p.obj a)) (c.hom.app a) := by
     have := hβ a
     have := isHomLift_map_of_comp_eq hH.comp_eq (𝟙 (p.obj a)) (β.hom.app a)
@@ -180,7 +182,7 @@ def equivalenceOverOfStackifications
         (H.map (β.hom.app a) ≫ α.hom.app a) := inferInstance
     simpa [c] using h
   let counit := liftVerticalIso hG hmorG hobjG sr (K.isFibredOneMorphism.comp hH)
-    (hr.isFibredOneMorphism (Functor.id_comp r)) c hc
+    (hr.isFibredOneMorphism (CategoryTheory.Functor.id_comp r)) c hc
   exact equivalenceOverOfFibredMor ⟨H, hH⟩ K
     (FibredMor.isoMk unit.val unit.property).symm
     (FibredMor.isoMk counit.val counit.property)
@@ -188,3 +190,4 @@ def equivalenceOverOfStackifications
 end CategoryTheory.Functor.Stackification
 
 end
+end Stacks

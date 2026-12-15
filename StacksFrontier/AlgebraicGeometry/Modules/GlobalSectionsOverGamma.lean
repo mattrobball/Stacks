@@ -63,17 +63,20 @@ at this pin by instance search, so they are not restated here.
 * [Stacks Project, Tag 01XK](https://stacks.math.columbia.edu/tag/01XK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`A`-linear global sections is global sections followed by restriction of scalars.** For a
 scheme `f : X ⟶ Spec A`, the functor `AlgebraicGeometry.globalSectionsOver f` of
@@ -82,9 +85,9 @@ scheme `f : X ⟶ Spec A`, the functor `AlgebraicGeometry.globalSectionsOver f` 
 appears in Stacks 01XK and 02O6 is a derived functor of `moduleGlobalSections` and is restricted
 *after*. Underived the two agree, by this identity. -/
 theorem globalSectionsOver_eq_moduleGlobalSections_comp {A : Type u} [CommRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) :
     globalSectionsOver f = moduleGlobalSections X ⋙
-      ModuleCat.restrictScalars (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :=
+      ModuleCat.restrictScalars (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :=
   rfl
 
 /-- **Cohomology of a sheaf of modules vanishes in negative degrees.** The right derived
@@ -93,12 +96,13 @@ identification `H^q(X, ℱ) = H⁰(S, R^qf_*ℱ)` of Stacks 01XK, where both sid
 
 The derived-category model is a free binder, so this holds at whichever model the consumer
 chooses. -/
-theorem isZero_moduleGlobalSections_rightDerivedPlus_of_neg (X : Scheme.{u})
+theorem isZero_moduleGlobalSections_rightDerivedPlus_of_neg (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory X.Modules] [HasDerivedCategory (ModuleCat.{u} Γ(X, ⊤))]
     (F : X.Modules) (q : ℤ) (hq : q < 0) :
-    IsZero (((moduleGlobalSections X).rightDerivedPlus q).obj F) :=
-  (moduleGlobalSections X).isZero_rightDerivedPlus_of_neg F q hq
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections X) q)).obj F) :=
+  (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (moduleGlobalSections X) F q hq)
 
 end AlgebraicGeometry
 
 end
+end Stacks

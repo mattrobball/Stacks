@@ -30,7 +30,7 @@ pure tensor.  This file identifies it with the transpose along `τ^* ⊣ τ_*` o
 open CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct
 open _root_.AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open scoped CategoryTheory.Prod
 

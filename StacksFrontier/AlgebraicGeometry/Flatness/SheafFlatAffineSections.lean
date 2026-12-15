@@ -52,36 +52,38 @@ to the tag's coverage.
 * [Stacks Project, Tag 08KT](https://stacks.math.columbia.edu/tag/08KT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A flat quasi-coherent module has flat sections over every affine open.** The stalkwise
 flatness of `F` is flatness over the identity morphism of `X`, and the affine-local criterion of
 Stacks Tag 01U4 for the identity reads off flatness of `Γ(F, U)` over `Γ(X, U)`. -/
-theorem flat_sections_of_isFlat {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+theorem flat_sections_of_isFlat {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (hF : AlgebraicGeometry.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) F)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Module.Flat Γ(X, U) Γ(F, U) :=
   flat_sections_of_isFlatOver_id F ((isFlatOver_id_iff_isFlat F).mpr hF) U hU
 
 /-- **A quasi-coherent module with flat sections over every affine open is flat.** The affine
 opens of `X` cover it, and each is covered by itself, so the affine-covering clause of Stacks
 Tag 01U4 for the identity morphism is exactly the hypothesis. -/
-theorem isFlat_of_forall_flat_sections {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
-    (h : ∀ U : X.Opens, IsAffineOpen U → Module.Flat Γ(X, U) Γ(F, U)) :
+theorem isFlat_of_forall_flat_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+    (h : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Module.Flat Γ(X, U) Γ(F, U)) :
     AlgebraicGeometry.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) F := by
   rw [← isFlatOver_id_iff_isFlat]
   refine ((isFlatOver_tfae (𝟙 X : X ⟶ X) F).out 4 1).mp ?_
-  refine ⟨X.affineOpens, fun V => V.val, iSup_affineOpens_eq_top X, fun V => V.property,
+  refine ⟨X.affineOpens, fun V => V.val, AlgebraicGeometry.iSup_affineOpens_eq_top X, fun V => V.property,
       fun V => ?_⟩
   refine ⟨PUnit.{u + 1}, fun _ => V.val, by simp, fun _ => V.property, fun _ => ?_⟩
   intro hUV
@@ -92,15 +94,15 @@ theorem isFlat_of_forall_flat_sections {X : Scheme.{u}} (F : X.Modules) [F.IsQua
 
 /-- **Stacks Tag 01U4 for the identity morphism.** A quasi-coherent `𝒪_X`-module is flat exactly
 when its module of sections over every affine open is flat over the functions on that open. -/
-theorem isFlat_iff_forall_flat_sections {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] :
+theorem isFlat_iff_forall_flat_sections {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] :
     AlgebraicGeometry.SheafOfModules.IsFlat
         (C := TopologicalSpace.Opens X.toTopCat)
         (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) F ↔
-      ∀ U : X.Opens, IsAffineOpen U → Module.Flat Γ(X, U) Γ(F, U) :=
+      ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Module.Flat Γ(X, U) Γ(F, U) :=
   ⟨fun hF _ hU => flat_sections_of_isFlat F hF hU, isFlat_of_forall_flat_sections F⟩
 
 /-- The structure sheaf of a scheme, read as a module over itself, is flat. -/
-theorem isFlat_structureSheafModule (X : Scheme.{u}) :
+theorem isFlat_structureSheafModule (X : AlgebraicGeometry.Scheme.{u}) :
     AlgebraicGeometry.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) (structureSheafModule X) :=
@@ -109,8 +111,8 @@ theorem isFlat_structureSheafModule (X : Scheme.{u}) :
 /-- A named inhabitant of `AlgebraicGeometry.flat_sections_of_isFlat`: the structure sheaf of a
 scheme, read as a module over itself, is flat and quasi-coherent, so its sections over an affine
 open are a flat module. -/
-theorem flat_sections_structureSheafModule {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) :
+theorem flat_sections_structureSheafModule {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     Module.Flat Γ(X, U) Γ(structureSheafModule X, U) :=
   flat_sections_of_isFlat (structureSheafModule X) (isFlat_structureSheafModule X) hU
 
@@ -118,12 +120,13 @@ theorem flat_sections_structureSheafModule {X : Scheme.{u}} {U : X.Opens}
 flatness it asserts is not the zero module. Over `Spec ℤ` the sections of the structure sheaf
 module over the whole space are the integers. -/
 theorem nontrivial_sections_structureSheafModule_specInt :
-    Nontrivial Γ(structureSheafModule (Spec (CommRingCat.of ℤ)),
-      (⊤ : (Spec (CommRingCat.of ℤ)).Opens)) :=
-  have : Nontrivial Γ(Spec (CommRingCat.of ℤ), (⊤ : (Spec (CommRingCat.of ℤ)).Opens)) :=
-    (Scheme.ΓSpecIso (CommRingCat.of ℤ)).commRingCatIsoToRingEquiv.toEquiv.nontrivial
+    Nontrivial Γ(structureSheafModule (AlgebraicGeometry.Spec (CommRingCat.of ℤ)),
+      (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of ℤ)).Opens)) :=
+  have : Nontrivial Γ(AlgebraicGeometry.Spec (CommRingCat.of ℤ), (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of ℤ)).Opens)) :=
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of ℤ)).commRingCatIsoToRingEquiv.toEquiv.nontrivial
   ‹_›
 
 end AlgebraicGeometry
 
 end
+end Stacks

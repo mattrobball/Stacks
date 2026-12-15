@@ -49,7 +49,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
-variable {U S : Scheme.{u}} (f : U ⟶ S) (jf : CompactificationOf (Over.mk f)) (N : ℕ) [NeZero N]
+variable {U S : Scheme.{u}} (f : U ⟶ S) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (N : ℕ) [NeZero N]
   (hf : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ 1)
 
 include hf in
@@ -84,7 +84,7 @@ def lowerShriekTopTrace (X : EtaleModules.{u, 0} (ZMod N) S) :
 `β ∈ Ext^m_S(X, Y)`, `t_Y[m] ∘ Rf_!(f⁻¹ β) = β[-2] ∘ t_X` as morphisms
 `Rf_!(f⁻¹ X) ⟶ Y[m - 2]`. -/
 theorem map_comp_lowerShriekTopTrace {X Y : EtaleModules.{u, 0} (ZMod N) S} {m : ℕ}
-    (β : Ext X Y m) (c : ℤ) (h₁ : -2 + (m : ℤ) = c) (h₂ : (m : ℤ) + -2 = c) :
+    (β : Abelian.Ext X Y m) (c : ℤ) (h₁ : -2 + (m : ℤ) = c) (h₂ : (m : ℤ) + -2 = c) :
     ((Stacks.TopTruncationExt.extPlus
         (β.mapExactFunctor (etaleModuleInverseImage.{u, 0} (ZMod N) f))).map
           (derivedLowerShriek.{u, 0} f jf (ZMod N) ⋙ DerivedCategory.Plus.ι)).comp

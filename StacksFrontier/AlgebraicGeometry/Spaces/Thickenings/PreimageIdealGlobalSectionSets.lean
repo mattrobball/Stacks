@@ -31,17 +31,19 @@ In the namespace `AlgebraicGeometry.Space`:
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Discrete limits indexed by `Type` of presheaves of sets on the small étale site (instance
 search times out without this shortcut). -/
@@ -107,23 +109,23 @@ theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_inclSheafSets_of_co
     {r : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
       SheafOfModules.unit (structureRingSheaf B S hS X)}
     (hs : s ≫ (definingIdealSheaf B S hS X Z).ι = r) :
-    ringOneHom (structureRingSheaf B S hS
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS
         (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
           (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS X Z) s :
             SheafOfModules.unit _ ⟶ conormalModule B S hS X Z) ≫
         (firstOrderAlgebraExtension B S hS Z hZ h).inclSheafSets =
-      (thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-        (ringOneHom (structureRingSheaf B S hS X) ≫
-          (moduleSheafFunctor (structureRingSheaf B S hS X)).map r) :=
+      (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+        (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map r)) :=
   (ringOneHom_comp_map_comp_firstOrderAlgebraExtension_inclSheafSets B S hS Z hZ h _).trans
     ((ringOneHom_comp_map_conormalInverseImageι_modulePullbackGlobalSection B S hS Z hZ s).trans
       (congrArg (fun m : SheafOfModules.unit (structureRingSheaf B S hS X) ⟶
           SheafOfModules.unit (structureRingSheaf B S hS X) =>
-        (thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-          (ringOneHom (structureRingSheaf B S hS X) ≫
-            (moduleSheafFunctor (structureRingSheaf B S hS X)).map m)) hs))
+        (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+          (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS X) ≫
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map m))) hs))
 
 variable {W Y : AlgebraicSpaces B S hS} {T : BigFppfOver B S hS} (g : W ⟶ schemeSpace T)
   (Z : ClosedSubspaces B S hS (schemeSpace T).obj)
@@ -135,9 +137,9 @@ ideal of the extension into `i⁻¹𝒪_W` is the image along `i⁻¹` of the gl
 theorem ringOneHom_comp_map_modulePullbackGlobalSection_preimageIdealSection_comp_inclSheafSets
     (hZ : IsFirstOrderThickening B S hS W (preimageSubspace B S hS g Z).val) (h : W ⟶ Y)
     (a : closedSubspaceBaseIdeal B S hS Z) :
-    ringOneHom (structureRingSheaf B S hS (⟨(preimageSubspace B S hS g Z).val.toFunctor,
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (⟨(preimageSubspace B S hS g Z).val.toFunctor,
         (preimageSubspace B S hS g Z).property.1⟩ : AlgebraicSpaces B S hS)) ≫
-        (moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             (structureRingSheaf B S hS (⟨(preimageSubspace B S hS g Z).val.toFunctor,
           (preimageSubspace B S hS g Z).property.1⟩ : AlgebraicSpaces B S hS))).map
           (modulePullbackGlobalSection B S hS
@@ -145,10 +147,10 @@ theorem ringOneHom_comp_map_modulePullbackGlobalSection_preimageIdealSection_com
             (preimageIdealSection B S hS g Z a) :
             SheafOfModules.unit _ ⟶ conormalModule B S hS W (preimageSubspace B S hS g Z)) ≫
         (firstOrderAlgebraExtension B S hS (preimageSubspace B S hS g Z) hZ h).inclSheafSets =
-      (thickeningToposHom B S hS (preimageSubspace B S hS g Z)).inverseImage.globalSectionMap
-        (ringOneHom (structureRingSheaf B S hS W) ≫
-          (moduleSheafFunctor (structureRingSheaf B S hS W)).map
-            (unitModuleMul B S hS W (globalFunctionsOfMap g a.val))) :=
+      (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS (preimageSubspace B S hS g Z)).inverseImage
+        (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS W) ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS W)).map
+            (unitModuleMul B S hS W (globalFunctionsOfMap g a.val)))) :=
   ringOneHom_comp_map_modulePullbackGlobalSection_comp_inclSheafSets_of_comp_ι B S hS
     (preimageSubspace B S hS g Z) hZ h (preimageIdealSection B S hS g Z a)
     (preimageIdealSection_ι B S hS g Z a)
@@ -184,9 +186,9 @@ global function `c`. -/
 theorem ringOneHom_comp_map_rangeConormalSection_comp_inclSheafSets
     (hZ : IsFirstOrderThickening B S hS (schemeSpace T') (rangeSubspace B S hS j hj).val)
     (h : schemeSpace T' ⟶ Y) (c : closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj)) :
-    ringOneHom (structureRingSheaf B S hS (⟨(rangeSubspace B S hS j hj).val.toFunctor,
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (⟨(rangeSubspace B S hS j hj).val.toFunctor,
         (rangeSubspace B S hS j hj).property.1⟩ : AlgebraicSpaces B S hS)) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS (⟨(rangeSubspace B S hS j hj).val.toFunctor,
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (⟨(rangeSubspace B S hS j hj).val.toFunctor,
           (rangeSubspace B S hS j hj).property.1⟩ : AlgebraicSpaces B S hS))).map
           (modulePullbackGlobalSection B S hS
             (subspaceInclusion B S hS (schemeSpace T') (rangeSubspace B S hS j hj))
@@ -194,11 +196,11 @@ theorem ringOneHom_comp_map_rangeConormalSection_comp_inclSheafSets
             SheafOfModules.unit _ ⟶
               conormalModule B S hS (schemeSpace T') (rangeSubspace B S hS j hj)) ≫
         (firstOrderAlgebraExtension B S hS (rangeSubspace B S hS j hj) hZ h).inclSheafSets =
-      (thickeningToposHom B S hS (rangeSubspace B S hS j hj)).inverseImage.globalSectionMap
-        (ringOneHom (structureRingSheaf B S hS (schemeSpace T')) ≫
-          (moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T'))).map
+      (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS (rangeSubspace B S hS j hj)).inverseImage
+        (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS (schemeSpace T')) ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace T'))).map
             (unitModuleMul B S hS (schemeSpace T')
-              (globalFunctionsOfMap (𝟙 (schemeSpace T')) c.val))) :=
+              (globalFunctionsOfMap (𝟙 (schemeSpace T')) c.val)))) :=
   ringOneHom_comp_map_modulePullbackGlobalSection_comp_inclSheafSets_of_comp_ι B S hS
     (rangeSubspace B S hS j hj) hZ h (rangeIdealSection B S hS j hj c)
     (rangeIdealSection_comp_ι B S hS j hj c)
@@ -206,3 +208,4 @@ theorem ringOneHom_comp_map_rangeConormalSection_comp_inclSheafSets
 end AlgebraicGeometry.Space
 
 end
+end Stacks

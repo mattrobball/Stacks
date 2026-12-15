@@ -51,14 +51,14 @@ right-hand case is not covered there at all.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSite
 
 universe u
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] RingedSite.ringSheafSectionsCommRing RingedSite.presheafOfModulesMonoidalCategory
+  RingedSite.curriedTensorPreservesZeroMorphisms RingedSite.curriedTensorObjPreservesZeroMorphisms
 
 variable (X : RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -74,7 +74,7 @@ variable (X : RingedSite.{u, u, u})
 
 /-- **The one-sided K-flat comparison, read on total complexes, is natural in the arbitrary
 right complex.** No K-flatness is assumed of `B` or `B'`. -/
-theorem comparisonLeft_tensorTotal_naturality_right
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.comparisonLeft_tensorTotal_naturality_right
     (A : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {B B' : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (g : B ⟶ B')
@@ -82,10 +82,10 @@ theorem comparisonLeft_tensorTotal_naturality_right
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
             (DerivedCategory.Q.obj A)).map (DerivedCategory.Q.map g) ≫
         ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A B' hA).hom ≫
-          DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B').inv =
+          DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B').inv =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A B hA).hom ≫
-        DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B).inv ≫
-        DerivedCategory.Q.map (tensorTotalMap X (𝟙 A) g) := by
+        DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B).inv ≫
+        DerivedCategory.Q.map (RingedSite.tensorTotalMap X (𝟙 A) g) := by
   have sq3 : ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
             (DerivedCategory.Q.obj A)).map (DerivedCategory.Q.map g) ≫
         ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A B' hA).hom =
@@ -96,41 +96,41 @@ theorem comparisonLeft_tensorTotal_naturality_right
       (𝟙 A) g hA hA
   have sq4 : DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 A) g
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≫
-        DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B').inv =
-      DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B).inv ≫
-        DerivedCategory.Q.map (tensorTotalMap X (𝟙 A) g) := by
+        DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B').inv =
+      DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B).inv ≫
+        DerivedCategory.Q.map (RingedSite.tensorTotalMap X (𝟙 A) g) := by
     refine Eq.trans (Eq.trans (DerivedCategory.Q.map_comp _ _).symm ?_)
       (DerivedCategory.Q.map_comp _ _)
     exact congrArg DerivedCategory.Q.map
-      (tensorTotalIsoTensorComplex_naturality X (𝟙 A) g).symm
-  exact square_comp' sq3 sq4
+      (RingedSite.tensorTotalIsoTensorComplex_naturality X (𝟙 A) g).symm
+  exact Stacks.CategoryTheory.square_comp' sq3 sq4
 
 /-- **Tensoring on the left with a K-flat complex preserves quasi-isomorphy in the right
 slot.** -/
-theorem isIso_Q_map_tensorTotalMap_right
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_Q_map_tensorTotalMap_right
     (A : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
     {B B' : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (g : B ⟶ B')
     (hA : Stacks.SheafOfModules.IsKFlat X.O A) (hg : IsIso (DerivedCategory.Q.map g)) :
-    IsIso (DerivedCategory.Q.map (tensorTotalMap X (𝟙 A) g)) := by
+    IsIso (DerivedCategory.Q.map (RingedSite.tensorTotalMap X (𝟙 A) g)) := by
   have := hg
-  have h := comparisonLeft_tensorTotal_naturality_right X A g hA
-  have h2 : IsIso (DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B).inv ≫
-      DerivedCategory.Q.map (tensorTotalMap X (𝟙 A) g)) := by
+  have h := RingedSite.comparisonLeft_tensorTotal_naturality_right X A g hA
+  have h2 : IsIso (DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B).inv ≫
+      DerivedCategory.Q.map (RingedSite.tensorTotalMap X (𝟙 A) g)) := by
     refine IsIso.of_isIso_fac_left
       (f := ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A B hA).hom)
       (h := ((Stacks.SheafOfModules.derivedTensorProductFunctor X).obj
           (DerivedCategory.Q.obj A)).map (DerivedCategory.Q.map g) ≫
         (((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A B'
           hA).hom ≫
-        DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B').inv)) (Eq.symm ?_)
+        DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B').inv)) (Eq.symm ?_)
     simpa using h
   exact IsIso.of_isIso_comp_left
-    (DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A B).inv) _
+    (DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A B).inv) _
 
 /-- **The one-sided K-flat comparison, read on total complexes, is natural in the K-flat left
 complex.** Both complexes must be K-flat, the comparison being available only there. -/
-theorem comparisonLeft_tensorTotal_naturality_left
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.comparisonLeft_tensorTotal_naturality_left
     {A A₀ : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (hA : Stacks.SheafOfModules.IsKFlat X.O A)
     (hA₀ : Stacks.SheafOfModules.IsKFlat X.O A₀)
@@ -139,10 +139,10 @@ theorem comparisonLeft_tensorTotal_naturality_left
     ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map
             (DerivedCategory.Q.map c)).app (DerivedCategory.Q.obj Z) ≫
         ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A₀ Z hA₀).hom ≫
-          DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A₀ Z).inv =
+          DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A₀ Z).inv =
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A Z hA).hom ≫
-        DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A Z).inv ≫
-        DerivedCategory.Q.map (tensorTotalMap X c (𝟙 Z)) := by
+        DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A Z).inv ≫
+        DerivedCategory.Q.map (RingedSite.tensorTotalMap X c (𝟙 Z)) := by
   have sq3 : ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map
             (DerivedCategory.Q.map c)).app (DerivedCategory.Q.obj Z) ≫
         ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A₀ Z hA₀).hom =
@@ -153,38 +153,38 @@ theorem comparisonLeft_tensorTotal_naturality_left
       c (𝟙 Z) hA hA₀
   have sq4 : DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap c (𝟙 Z)
           (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≫
-        DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A₀ Z).inv =
-      DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A Z).inv ≫
-        DerivedCategory.Q.map (tensorTotalMap X c (𝟙 Z)) := by
+        DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A₀ Z).inv =
+      DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A Z).inv ≫
+        DerivedCategory.Q.map (RingedSite.tensorTotalMap X c (𝟙 Z)) := by
     refine Eq.trans (Eq.trans (DerivedCategory.Q.map_comp _ _).symm ?_)
       (DerivedCategory.Q.map_comp _ _)
     exact congrArg DerivedCategory.Q.map
-      (tensorTotalIsoTensorComplex_naturality X c (𝟙 Z)).symm
-  exact square_comp' sq3 sq4
+      (RingedSite.tensorTotalIsoTensorComplex_naturality X c (𝟙 Z)).symm
+  exact Stacks.CategoryTheory.square_comp' sq3 sq4
 
 /-- **A quasi-isomorphism of K-flat complexes stays one after tensoring with an arbitrary
 complex on the right.** -/
-theorem isIso_Q_map_tensorTotalMap_left
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isIso_Q_map_tensorTotalMap_left
     {A A₀ : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (hA : Stacks.SheafOfModules.IsKFlat X.O A)
     (hA₀ : Stacks.SheafOfModules.IsKFlat X.O A₀)
     (c : A ⟶ A₀) (hc : IsIso (DerivedCategory.Q.map c))
     (Z : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    IsIso (DerivedCategory.Q.map (tensorTotalMap X c (𝟙 Z))) := by
+    IsIso (DerivedCategory.Q.map (RingedSite.tensorTotalMap X c (𝟙 Z))) := by
   have := hc
-  have h := comparisonLeft_tensorTotal_naturality_left X hA hA₀ c Z
-  have h2 : IsIso (DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A Z).inv ≫
-      DerivedCategory.Q.map (tensorTotalMap X c (𝟙 Z))) := by
+  have h := RingedSite.comparisonLeft_tensorTotal_naturality_left X hA hA₀ c Z
+  have h2 : IsIso (DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A Z).inv ≫
+      DerivedCategory.Q.map (RingedSite.tensorTotalMap X c (𝟙 Z))) := by
     refine IsIso.of_isIso_fac_left
       (f := ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A Z hA).hom)
       (h := ((Stacks.SheafOfModules.derivedTensorProductFunctor X).map
           (DerivedCategory.Q.map c)).app (DerivedCategory.Q.obj Z) ≫
         (((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).comparisonLeft A₀ Z
           hA₀).hom ≫
-        DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A₀ Z).inv)) (Eq.symm ?_)
+        DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A₀ Z).inv)) (Eq.symm ?_)
     simpa using h
   exact IsIso.of_isIso_comp_left
-    (DerivedCategory.Q.map (tensorTotalIsoTensorComplex X A Z).inv) _
+    (DerivedCategory.Q.map (RingedSite.tensorTotalIsoTensorComplex X A Z).inv) _
 
 end AlgebraicGeometry.RingedSite
 

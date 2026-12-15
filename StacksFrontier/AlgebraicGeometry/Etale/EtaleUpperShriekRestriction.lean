@@ -34,15 +34,17 @@ universe at which Stacks 0F6Q is available; the upper shriek of Stacks 0F59, sta
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- Extension by zero along an étale morphism `j : U ⟶ X` is the direct image with compact
 support of `j`: the comparison map `j_{p!} ⟶ f_{p!}` of Stacks 0F6Q is an isomorphism after
@@ -72,3 +74,4 @@ public def etaleUpperShriekIsoRestriction :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

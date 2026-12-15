@@ -222,15 +222,15 @@ variable {T S : Scheme.{u}} (k : T ⟶ S)
 
 /-- **The preimage of an open subscheme is its base change, read in the small étale sites.** -/
 public def opensToEtaleBaseChangeIso (W : S.Opens) :
-    (opensToEtale T).obj (k ⁻¹ᵁ W) ≅
-      (smallEtaleBaseChange k).obj ((opensToEtale S).obj W) :=
+    (AlgebraicGeometry.opensToEtale T).obj (k ⁻¹ᵁ W) ≅
+      (smallEtaleBaseChange k).obj ((AlgebraicGeometry.opensToEtale S).obj W) :=
   MorphismProperty.Over.isoMk (isPullback_morphismRestrict k W).isoPullback
     (show (isPullback_morphismRestrict k W).isoPullback.hom ≫ pullback.snd W.ι k =
       (k ⁻¹ᵁ W).ι from (isPullback_morphismRestrict k W).isoPullback_hom_snd)
 
 /-- The structure morphism of the base change of an open subscheme is a monomorphism. -/
 public theorem mono_hom_smallEtaleBaseChange_opensToEtale (W : S.Opens) :
-    Mono ((smallEtaleBaseChange k).obj ((opensToEtale S).obj W)).hom :=
+    Mono ((smallEtaleBaseChange k).obj ((AlgebraicGeometry.opensToEtale S).obj W)).hom :=
   show Mono (pullback.snd W.ι k) from
     (isPullback_morphismRestrict k W).isoPullback_inv_snd ▸
       mono_comp (isPullback_morphismRestrict k W).isoPullback.inv (k ⁻¹ᵁ W).ι
@@ -238,8 +238,8 @@ public theorem mono_hom_smallEtaleBaseChange_opensToEtale (W : S.Opens) :
 /-- The isomorphism `opensToEtaleBaseChangeIso` is natural in the open subscheme. -/
 public theorem opensToEtaleBaseChangeIso_naturality {W W' : S.Opens} (h : W ≤ W') :
     (opensToEtaleBaseChangeIso k W).hom ≫
-        (smallEtaleBaseChange k).map ((opensToEtale S).map (homOfLE h)) =
-      (opensToEtale T).map (homOfLE (k.preimage_mono h)) ≫ (opensToEtaleBaseChangeIso k W').hom :=
+        (smallEtaleBaseChange k).map ((AlgebraicGeometry.opensToEtale S).map (homOfLE h)) =
+      (AlgebraicGeometry.opensToEtale T).map (homOfLE (k.preimage_mono h)) ≫ (opensToEtaleBaseChangeIso k W').hom :=
   etale_hom_ext_of_mono (mono_hom_smallEtaleBaseChange_opensToEtale k W') _ _
 
 end OpensBaseChange
@@ -267,20 +267,20 @@ public theorem etaleTransposeSection_naturality (ι : (etaleAbelianInverseImage.
 
 /-- **The leg on sections over an open subscheme.** -/
 public def etaleOpensLeg (ι : (etaleAbelianInverseImage.{u, v} k).obj G ⟶ 𝒢) (W : S.Opens) :
-    G.obj.obj (op ((opensToEtale S).obj W)) ⟶
-      𝒢.obj.obj (op ((opensToEtale T).obj (k ⁻¹ᵁ W))) :=
-  etaleTransposeSection k ι ((opensToEtale S).obj W) ≫
+    G.obj.obj (op ((AlgebraicGeometry.opensToEtale S).obj W)) ⟶
+      𝒢.obj.obj (op ((AlgebraicGeometry.opensToEtale T).obj (k ⁻¹ᵁ W))) :=
+  etaleTransposeSection k ι ((AlgebraicGeometry.opensToEtale S).obj W) ≫
     𝒢.obj.map (opensToEtaleBaseChangeIso k W).hom.op
 
 omit [HasSheafify S.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}] in
 /-- **The leg on sections commutes with restriction along an inclusion of opens.** -/
 public theorem etaleOpensLeg_restrict (ι : (etaleAbelianInverseImage.{u, v} k).obj G ⟶ 𝒢)
     {W W' : S.Opens} (h : W ≤ W') :
-    G.obj.map ((opensToEtale S).map (homOfLE h)).op ≫ etaleOpensLeg k ι W =
+    G.obj.map ((AlgebraicGeometry.opensToEtale S).map (homOfLE h)).op ≫ etaleOpensLeg k ι W =
       etaleOpensLeg k ι W' ≫
-        𝒢.obj.map ((opensToEtale T).map (homOfLE (k.preimage_mono h))).op := by
+        𝒢.obj.map ((AlgebraicGeometry.opensToEtale T).map (homOfLE (k.preimage_mono h))).op := by
   rw [etaleOpensLeg, etaleOpensLeg, ← Category.assoc,
-    etaleTransposeSection_naturality k ι ((opensToEtale S).map (homOfLE h)),
+    etaleTransposeSection_naturality k ι ((AlgebraicGeometry.opensToEtale S).map (homOfLE h)),
     Category.assoc, Category.assoc, ← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp,
     opensToEtaleBaseChangeIso_naturality k h]
 
@@ -428,7 +428,7 @@ public theorem sectionsDifference_of_surjective_opensLeg [QuasiSeparatedSpace c.
             (conePi_preimage_map_preimage c a W).le τ)
     (U V : (c.pt).Opens) (hU : IsCompact (U : Set c.pt)) (hV : IsAffineOpen V) :
     SectionsDifference ((MayerVietoris.mayerVietorisRestrict c.pt).obj 𝒢) U V := by
-  obtain ⟨k, U', V', hU', hV'⟩ := exists_preimage_eq_pair D c hc U V hU hV.isCompact
+  obtain ⟨k, U', V', hU', hV'⟩ := AlgebraicGeometry.exists_preimage_eq_pair D c hc U V hU hV.isCompact
   have hUV : IsCompact ((U ⊓ V : (c.pt).Opens) : Set c.pt) :=
     QuasiSeparatedSpace.inter_isCompact (U : Set c.pt) (V : Set c.pt) U.isOpen hU V.isOpen
       hV.isCompact

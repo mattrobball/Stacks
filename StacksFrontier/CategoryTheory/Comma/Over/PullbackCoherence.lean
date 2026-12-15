@@ -54,11 +54,13 @@ cocycle law therefore carries one `CategoryTheory.Over.pullbackCongr'`, which is
 whenever associativity in the base category holds definitionally.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -116,8 +118,9 @@ theorem rightAdjointCompNatTrans_assoc
 end CategoryTheory.Adjunction
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
-open CategoryTheory.Adjunction
+open CategoryTheory.Adjunction _root_.CategoryTheory.Adjunction
 
 universe v u
 
@@ -132,25 +135,25 @@ image along the right-hand morphism to the one along the left-hand morphism; bot
 `StacksFrontier.CategoryTheory.Sites.RelocalizationMorphism`, which assumes all pullbacks in the
 base and runs in the other direction. -/
 noncomputable def pullbackCongr' {X Y : T} {a b : X ⟶ Y} (e : a = b) [HasPullbacksAlong a]
-    [HasPullbacksAlong b] : pullback b ≅ pullback a :=
-  conjugateIsoEquiv (mapPullbackAdj b) (mapPullbackAdj a) (Over.mapCongr a b e)
+    [HasPullbacksAlong b] : Over.pullback b ≅ Over.pullback a :=
+  conjugateIsoEquiv (Over.mapPullbackAdj b) (Over.mapPullbackAdj a) (Over.mapCongr a b e)
 
 /-- `CategoryTheory.Over.pullbackComp` is the mate of `CategoryTheory.Over.mapComp`. -/
 theorem pullbackComp_hom {W X Y : T} (f : W ⟶ X) (g : X ⟶ Y) [HasPullbacksAlong f]
     [HasPullbacksAlong g] :
-    (pullbackComp f g).hom =
-      rightAdjointCompNatTrans (mapPullbackAdj f) (mapPullbackAdj g)
-        (mapPullbackAdj (f ≫ g)) (Over.mapComp f g).inv :=
+    (Over.pullbackComp f g).hom =
+      rightAdjointCompNatTrans (Over.mapPullbackAdj f) (Over.mapPullbackAdj g)
+        (Over.mapPullbackAdj (f ≫ g)) (Over.mapComp f g).inv :=
   rfl
 
 /-- **The cocycle law for `CategoryTheory.Over.mapComp`.**  The two ways of comparing
 `map f ⋙ map g ⋙ map h` with `map (f ≫ g ≫ h)` agree.  Both sides are the identity on the
 underlying objects, so this holds componentwise. -/
 theorem mapComp_assoc {W X Y Z : T} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶ Z) :
-    whiskerRight (Over.mapComp f g).inv (map h) ≫
+    whiskerRight (Over.mapComp f g).inv (Over.map h) ≫
         (Over.mapComp (f ≫ g) h).inv ≫ (Over.mapCongr _ _ (Category.assoc f g h)).hom =
-      (associator (map f) (map g) (map h)).hom ≫
-        whiskerLeft (map f) (Over.mapComp g h).inv ≫ (Over.mapComp f (g ≫ h)).inv := by
+      (associator (Over.map f) (Over.map g) (Over.map h)).hom ≫
+        whiskerLeft (Over.map f) (Over.mapComp g h).inv ≫ (Over.mapComp f (g ≫ h)).inv := by
   ext A
   simp [Over.mapComp, Over.mapCongr]
 
@@ -171,20 +174,20 @@ theorem pullbackComp_assoc' {W X Y Z : T} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶
     [HasPullbacksAlong f] [HasPullbacksAlong g] [HasPullbacksAlong h]
     [HasPullbacksAlong (f ≫ g)] [HasPullbacksAlong (g ≫ h)]
     [HasPullbacksAlong ((f ≫ g) ≫ h)] [HasPullbacksAlong (f ≫ g ≫ h)] :
-    (pullbackCongr' (Category.assoc f g h)).hom ≫ (pullbackComp (f ≫ g) h).hom ≫
-        whiskerLeft (pullback h) (pullbackComp f g).hom =
-      (pullbackComp f (g ≫ h)).hom ≫
-        whiskerRight (pullbackComp g h).hom (pullback f) ≫
-          (associator (pullback h) (pullback g) (pullback f)).hom := by
-  have key := rightAdjointCompNatTrans_assoc (mapPullbackAdj f) (mapPullbackAdj g)
-    (mapPullbackAdj h) (mapPullbackAdj (f ≫ g)) (mapPullbackAdj (g ≫ h))
-    (mapPullbackAdj (f ≫ g ≫ h)) (Over.mapComp f g).inv (Over.mapComp g h).inv
+    (pullbackCongr' (Category.assoc f g h)).hom ≫ (Over.pullbackComp (f ≫ g) h).hom ≫
+        whiskerLeft (Over.pullback h) (Over.pullbackComp f g).hom =
+      (Over.pullbackComp f (g ≫ h)).hom ≫
+        whiskerRight (Over.pullbackComp g h).hom (Over.pullback f) ≫
+          (associator (Over.pullback h) (Over.pullback g) (Over.pullback f)).hom := by
+  have key := rightAdjointCompNatTrans_assoc (Over.mapPullbackAdj f) (Over.mapPullbackAdj g)
+    (Over.mapPullbackAdj h) (Over.mapPullbackAdj (f ≫ g)) (Over.mapPullbackAdj (g ≫ h))
+    (Over.mapPullbackAdj (f ≫ g ≫ h)) (Over.mapComp f g).inv (Over.mapComp g h).inv
     (Over.mapComp f (g ≫ h)).inv
     ((Over.mapComp (f ≫ g) h).inv ≫ (Over.mapCongr _ _ (Category.assoc f g h)).hom)
     (mapComp_assoc f g h)
-  rw [rightAdjointCompNatTrans, ← conjugateEquiv_comp (mapPullbackAdj (f ≫ g ≫ h))
-      (mapPullbackAdj ((f ≫ g) ≫ h))
-      ((mapPullbackAdj (f ≫ g)).comp (mapPullbackAdj h))] at key
+  rw [rightAdjointCompNatTrans, ← conjugateEquiv_comp (Over.mapPullbackAdj (f ≫ g ≫ h))
+      (Over.mapPullbackAdj ((f ≫ g) ≫ h))
+      ((Over.mapPullbackAdj (f ≫ g)).comp (Over.mapPullbackAdj h))] at key
   simpa only [pullbackComp_hom, pullbackCongr', conjugateIsoEquiv_apply_hom,
     rightAdjointCompNatTrans, Category.assoc] using key
 
@@ -196,9 +199,10 @@ theorem pullbackComp_assoc' {W X Y Z : T} (f : W ⟶ X) (g : X ⟶ Y) (h : Y ⟶
 Mathlib carries this for `CategoryTheory.Over.map` and not for
 `CategoryTheory.Over.pullback`, so this is what lets instance synthesis find the latter. -/
 instance isEquivalence_pullback_of_isIso {X Y : T} (f : X ⟶ Y) [IsIso f]
-    [HasPullbacksAlong f] : (pullback f).IsEquivalence :=
-  (mapPullbackAdj f).isEquivalence_right_of_isEquivalence_left
+    [HasPullbacksAlong f] : (Over.pullback f).IsEquivalence :=
+  (Over.mapPullbackAdj f).isEquivalence_right_of_isEquivalence_left
 
 end CategoryTheory.Over
 
 end
+end Stacks

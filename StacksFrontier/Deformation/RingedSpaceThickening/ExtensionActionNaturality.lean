@@ -88,9 +88,10 @@ thousand heartbeats or more than the budget, at each of those five sites.
 * [Stacks Project, Tag 01CD](https://stacks.math.columbia.edu/tag/01CD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.SheafOfModules.TensorPresentations (tensorSheafMap_epi_of_epi_of_epi)
@@ -297,3 +298,4 @@ end ExtensionPair
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

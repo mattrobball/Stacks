@@ -73,8 +73,8 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 the sequence generates an ideal contained in `I`, so `M/(f₁, …, f_r)M ≠ 0` comes for free. -/
 private theorem isRegular_iff_isWeaklyRegular_of_smul_top_ne_top {I : Ideal R}
     (hI : I • (⊤ : Submodule R M) ≠ ⊤) {rs : List R} (hmem : ∀ r ∈ rs, r ∈ I) :
-    IsRegular M rs ↔ IsWeaklyRegular M rs := by
-  rw [isRegular_iff]
+    RingTheory.Sequence.IsRegular M rs ↔ IsWeaklyRegular M rs := by
+  rw [RingTheory.Sequence.isRegular_iff]
   refine and_iff_left fun hc => hI (le_antisymm le_top ?_)
   calc (⊤ : Submodule R M) = Ideal.ofList rs • ⊤ := hc
     _ ≤ I • ⊤ := Submodule.smul_mono_left (Ideal.span_le.mpr hmem)
@@ -200,9 +200,9 @@ namespace Module
 nonvanishing requirement `M/(f₁, …, f_r)M ≠ 0` on regular sequences and the case distinction
 `I • M = M` in the definition of the depth may be dropped together. -/
 @[stacks 0AUI, ega "0 16.4.5" "more general"]
-public theorem depth_eq_iSup_isWeaklyRegular_length (R : Type*) [CommRing R] (I : Ideal R)
+public theorem _root_.Stacks.Module.depth_eq_iSup_isWeaklyRegular_length (R : Type*) [CommRing R] (I : Ideal R)
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    depth R I M =
+    Stacks.Module.depth R I M =
       ⨆ rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsWeaklyRegular M rs},
         (rs.length : ℕ∞) :=
   Stacks.Depth.WeaklyRegularLength.solution R I M
@@ -275,7 +275,7 @@ they are run at a fixed universe for the module and instantiated once, at the en
 
 namespace Stacks.Depth.ModNonzerodivisor
 
-open Ideal IsLocalRing Module Pointwise RingTheory.Sequence
+open Ideal IsLocalRing _root_.Module Pointwise RingTheory.Sequence
 
 
 
@@ -286,7 +286,7 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] (I :
 
 /-- A weakly `M`-regular sequence with all terms in `I` has length at most `depth_I(M)`. -/
 public theorem length_le_depth_of_isWeaklyRegular {rs : List R}
-    (hmem : ∀ r ∈ rs, r ∈ I) (hreg : IsWeaklyRegular M rs) : (rs.length : ℕ∞) ≤ depth R I M :=
+    (hmem : ∀ r ∈ rs, r ∈ I) (hreg : IsWeaklyRegular M rs) : (rs.length : ℕ∞) ≤ Stacks.Module.depth R I M :=
   Module.depth_eq_iSup_isWeaklyRegular_length R I M ▸
     le_biSup (fun l : List R => (l.length : ℕ∞)) (show rs ∈ _ from ⟨hmem, hreg⟩)
 
@@ -294,12 +294,12 @@ public theorem length_le_depth_of_isWeaklyRegular {rs : List R}
 `depth_I(M)`, which is their supremum. -/
 public theorem depth_le_of_forall_isWeaklyRegular_length_le {d : ℕ∞}
     (h : ∀ rs : List R, (∀ r ∈ rs, r ∈ I) → IsWeaklyRegular M rs → (rs.length : ℕ∞) ≤ d) :
-    depth R I M ≤ d :=
+    Stacks.Module.depth R I M ≤ d :=
   Module.depth_eq_iSup_isWeaklyRegular_length R I M ▸ iSup₂_le fun rs hrs => h rs hrs.1 hrs.2
 
 /-- A module of nonzero `I`-depth admits a nonzerodivisor in `I`: the first term of a weakly
 regular sequence in `I` of positive length. -/
-public theorem exists_mem_isSMulRegular_of_depth_ne_zero (h : depth R I M ≠ 0) :
+public theorem exists_mem_isSMulRegular_of_depth_ne_zero (h : Stacks.Module.depth R I M ≠ 0) :
     ∃ x ∈ I, IsSMulRegular M x := by
   by_contra hc
   refine h (nonpos_iff_eq_zero.mp (depth_le_of_forall_isWeaklyRegular_length_le I ?_))
@@ -339,9 +339,9 @@ variable {R : Type*} [CommRing R] [IsNoetherianRing R] {M : Type*} [AddCommGroup
 dimension of the support (Stacks 00LK), hence at most the Krull dimension of the ring, which is
 finite by Krull's height theorem. -/
 private theorem depth_maximalIdeal_ne_top [IsLocalRing R] [Nontrivial M] :
-    depth R (maximalIdeal R) M ≠ ⊤ := fun h =>
+    Stacks.Module.depth R (maximalIdeal R) M ≠ ⊤ := fun h =>
   ringKrullDim_ne_top (R := R) <| top_le_iff.mp <|
-    calc (⊤ : WithBot ℕ∞) = ((depth R (maximalIdeal R) M : ℕ∞) : WithBot ℕ∞) := by simp [h]
+    calc (⊤ : WithBot ℕ∞) = ((Stacks.Module.depth R (maximalIdeal R) M : ℕ∞) : WithBot ℕ∞) := by simp [h]
       _ ≤ supportDim R M := Module.depth_le_supportDim R _ M fun hm =>
           Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator
             (maximalIdeal_le_jacobson _) hm.symm
@@ -363,7 +363,7 @@ omit [IsNoetherianRing R] in
 /-- Localizing at a prime `𝔭 ⊇ I` does not decrease the depth: a weakly `M`-regular sequence in
 `I` localizes to a weakly `M_𝔭`-regular sequence in `𝔭R_𝔭`. -/
 private theorem depth_le_depth_localizedModule {I p : Ideal R} [p.IsPrime] (hIp : I ≤ p) :
-    depth R I M ≤ depth (Localization.AtPrime p) (maximalIdeal (Localization.AtPrime p))
+    Stacks.Module.depth R I M ≤ Stacks.Module.depth (Localization.AtPrime p) (maximalIdeal (Localization.AtPrime p))
       (LocalizedModule p.primeCompl M) := by
   refine depth_le_of_forall_isWeaklyRegular_length_le I fun rs hmem hreg => ?_
   have hmem' : ∀ r ∈ rs.map (algebraMap R (Localization.AtPrime p)),
@@ -380,8 +380,8 @@ omit [IsNoetherianRing R] in
 the maximal ideal: `depth_𝔪(M) ≤ depth_{𝔪R_𝔪}(M_𝔪)`. This is the case `I = 𝔭 = 𝔪` of the
 localization inequality above. -/
 public theorem depth_maximalIdeal_le_depth_localizedModule_maximalIdeal [IsLocalRing R] :
-    depth R (maximalIdeal R) M ≤
-      depth (Localization.AtPrime (maximalIdeal R))
+    Stacks.Module.depth R (maximalIdeal R) M ≤
+      Stacks.Module.depth (Localization.AtPrime (maximalIdeal R))
         (maximalIdeal (Localization.AtPrime (maximalIdeal R)))
         (LocalizedModule (maximalIdeal R).primeCompl M) :=
   depth_le_depth_localizedModule le_rfl
@@ -389,7 +389,7 @@ public theorem depth_maximalIdeal_le_depth_localizedModule_maximalIdeal [IsLocal
 /-- The `I`-depth of a finite module `M` with `I • M ≠ M` is finite: a maximal ideal `𝔭` above
 `I` and `Ann(M)` puts `M_𝔭` in the support, and the depth of `M_𝔭` is finite. -/
 private theorem depth_ne_top (I : Ideal R) (hIM : I • (⊤ : Submodule R M) ≠ ⊤) :
-    depth R I M ≠ ⊤ := by
+    Stacks.Module.depth R I M ≠ ⊤ := by
   obtain ⟨p, hpmax, hple⟩ := Ideal.exists_le_maximal _ (sup_annihilator_ne_top hIM)
   have : p.IsPrime := hpmax.isPrime
   have : Nontrivial (LocalizedModule p.primeCompl M) :=
@@ -411,22 +411,22 @@ omit [IsNoetherianRing R] in
 `M/xM`-regular sequence in `I` gives a weakly `M`-regular sequence in `I` one longer, and `x`
 alone already shows `1 ≤ depth_I(M)`. -/
 private theorem depth_quotSMulTop_add_one_le (hx : x ∈ I) (hreg : IsSMulRegular M x) :
-    depth R I (QuotSMulTop x M) + 1 ≤ depth R I M := by
-  have h1 : (1 : ℕ∞) ≤ depth R I M := by
+    Stacks.Module.depth R I (QuotSMulTop x M) + 1 ≤ Stacks.Module.depth R I M := by
+  have h1 : (1 : ℕ∞) ≤ Stacks.Module.depth R I M := by
     simpa using length_le_depth_of_isWeaklyRegular I (rs := [x]) (by simpa using hx)
       ((isWeaklyRegular_singleton_iff M x).mpr hreg)
-  have h2 : depth R I (QuotSMulTop x M) ≤ depth R I M - 1 :=
+  have h2 : Stacks.Module.depth R I (QuotSMulTop x M) ≤ Stacks.Module.depth R I M - 1 :=
     depth_le_of_forall_isWeaklyRegular_length_le I fun rs hmem hrs =>
       ENat.le_sub_of_add_le_right ENat.one_ne_top <| by
         simpa using length_le_depth_of_isWeaklyRegular I (rs := x :: rs)
           (List.forall_mem_cons.mpr ⟨hx, hmem⟩) (IsWeaklyRegular.cons hreg hrs)
-  calc depth R I (QuotSMulTop x M) + 1 ≤ depth R I M - 1 + 1 := add_le_add h2 le_rfl
-    _ = depth R I M := tsub_add_cancel_of_le h1
+  calc Stacks.Module.depth R I (QuotSMulTop x M) + 1 ≤ Stacks.Module.depth R I M - 1 + 1 := add_le_add h2 le_rfl
+    _ = Stacks.Module.depth R I M := tsub_add_cancel_of_le h1
 
 /-- The depth drops by at most one: the short exact sequence `0 → M →(x·) M → M/xM → 0` and
 Stacks 00LX. -/
 private theorem depth_le_depth_quotSMulTop_add_one (hreg : IsSMulRegular M x) :
-    depth R I M ≤ depth R I (QuotSMulTop x M) + 1 := by
+    Stacks.Module.depth R I M ≤ Stacks.Module.depth R I (QuotSMulTop x M) + 1 := by
   have h := (Module.min_depth_le_depth_of_exact I (LinearMap.exact_lsmul_mkQ_smul_top M x) hreg
     (Submodule.mkQ_surjective _)).2.1
   rw [min_eq_right tsub_le_self] at h
@@ -435,7 +435,7 @@ private theorem depth_le_depth_quotSMulTop_add_one (hreg : IsSMulRegular M x) :
 /-- **Stacks 090R(1).** Dividing a finite module by a nonzerodivisor in `I` drops the `I`-depth
 by exactly one. -/
 private theorem depth_quotSMulTop_succ_eq (hx : x ∈ I) (hreg : IsSMulRegular M x) :
-    depth R I (QuotSMulTop x M) + 1 = depth R I M :=
+    Stacks.Module.depth R I (QuotSMulTop x M) + 1 = Stacks.Module.depth R I M :=
   le_antisymm (depth_quotSMulTop_add_one_le I hx hreg) (depth_le_depth_quotSMulTop_add_one I hreg)
 
 end PartOne
@@ -448,8 +448,8 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R] (I : Ideal R)
 with all terms in `I`. The module varies along the induction on the depth, so it is quantified
 inside. -/
 private theorem exists_isRegular_length_eq (k : ℕ) : ∀ (M : Type v) [AddCommGroup M] [Module R M]
-    [Module.Finite R M], I • (⊤ : Submodule R M) ≠ ⊤ → depth R I M = (k : ℕ∞) →
-    ∃ ss : List R, (∀ s ∈ ss, s ∈ I) ∧ IsRegular M ss ∧ ss.length = k := by
+    [Module.Finite R M], I • (⊤ : Submodule R M) ≠ ⊤ → Stacks.Module.depth R I M = (k : ℕ∞) →
+    ∃ ss : List R, (∀ s ∈ ss, s ∈ I) ∧ RingTheory.Sequence.IsRegular M ss ∧ ss.length = k := by
   induction k with
   | zero =>
     intro M _ _ _ hIM _
@@ -458,7 +458,7 @@ private theorem exists_isRegular_length_eq (k : ℕ) : ∀ (M : Type v) [AddComm
   | succ k ih =>
     intro M _ _ _ hIM hd
     obtain ⟨x, hxI, hxreg⟩ := exists_mem_isSMulRegular_of_depth_ne_zero I (by rw [hd]; simp)
-    have hd' : depth R I (QuotSMulTop x M) + 1 = (k : ℕ∞) + 1 := by
+    have hd' : Stacks.Module.depth R I (QuotSMulTop x M) + 1 = (k : ℕ∞) + 1 := by
       rw [depth_quotSMulTop_succ_eq I hxI hxreg, hd, Nat.cast_add, Nat.cast_one]
     obtain ⟨ss, hmem, hreg, hlen⟩ :=
       ih (QuotSMulTop x M) ((smul_top_quotSMulTop_eq_top_iff I hxI).not.mpr hIM)
@@ -470,8 +470,8 @@ private theorem exists_isRegular_length_eq (k : ℕ) : ∀ (M : Type v) [AddComm
 `depth_I(M)`, by induction along the given sequence. -/
 private theorem exists_isRegular_append : ∀ (rs : List R) (M : Type v) [AddCommGroup M]
     [Module R M] [Module.Finite R M], I • (⊤ : Submodule R M) ≠ ⊤ → (∀ r ∈ rs, r ∈ I) →
-    IsRegular M rs → ∃ ss : List R, (∀ s ∈ ss, s ∈ I) ∧ IsRegular M (rs ++ ss) ∧
-      ((rs ++ ss).length : ℕ∞) = depth R I M := by
+    RingTheory.Sequence.IsRegular M rs → ∃ ss : List R, (∀ s ∈ ss, s ∈ I) ∧ RingTheory.Sequence.IsRegular M (rs ++ ss) ∧
+      ((rs ++ ss).length : ℕ∞) = Stacks.Module.depth R I M := by
   intro rs
   induction rs with
   | nil =>
@@ -497,11 +497,11 @@ by a nonzerodivisor in `I` drops the `I`-depth by exactly one, and, when `I • 
 `M`-regular sequence with all terms in `I` extends to one of length `depth_I(M)`. -/
 public theorem solution {R : Type*} [CommRing R] [IsNoetherianRing R] (I : Ideal R) (M : Type*)
     [AddCommGroup M] [Module R M] [Module.Finite R M] :
-    (∀ x ∈ I, IsSMulRegular M x → depth R I (QuotSMulTop x M) + 1 = depth R I M) ∧
+    (∀ x ∈ I, IsSMulRegular M x → Stacks.Module.depth R I (QuotSMulTop x M) + 1 = Stacks.Module.depth R I M) ∧
       (I • (⊤ : Submodule R M) ≠ ⊤ → ∀ rs : List R, (∀ r ∈ rs, r ∈ I) →
         RingTheory.Sequence.IsRegular M rs →
           ∃ ss : List R, (∀ s ∈ ss, s ∈ I) ∧ RingTheory.Sequence.IsRegular M (rs ++ ss) ∧
-            ((rs ++ ss).length : ℕ∞) = depth R I M) :=
+            ((rs ++ ss).length : ℕ∞) = Stacks.Module.depth R I M) :=
   ⟨fun _ hx hreg => depth_quotSMulTop_succ_eq I hx hreg,
     fun hIM rs hmem hreg => exists_isRegular_append I rs M hIM hmem hreg⟩
 
@@ -610,14 +610,14 @@ sharper form in `ℕ∞`, where subtraction is truncated. -/
 @[stacks 090R "Stated for an arbitrary ideal of a Noetherian ring; `M` nonzero is used only as \
   `I • M ≠ M`, and only by part (2), so both parameters are bound inside the conclusion.",
   sga "2 III 2.6"]
-public theorem depth_quotSMulTop_succ_eq_depth_and_exists_isRegular_append {R : Type*}
+public theorem _root_.Stacks.Module.depth_quotSMulTop_succ_eq_depth_and_exists_isRegular_append {R : Type*}
     [CommRing R] [IsNoetherianRing R] (I : Ideal R) (M : Type*) [AddCommGroup M] [Module R M]
     [Module.Finite R M] :
-    (∀ x ∈ I, IsSMulRegular M x → depth R I (QuotSMulTop x M) + 1 = depth R I M) ∧
+    (∀ x ∈ I, IsSMulRegular M x → Stacks.Module.depth R I (QuotSMulTop x M) + 1 = Stacks.Module.depth R I M) ∧
       (I • (⊤ : Submodule R M) ≠ ⊤ → ∀ rs : List R, (∀ r ∈ rs, r ∈ I) →
         RingTheory.Sequence.IsRegular M rs →
           ∃ ss : List R, (∀ s ∈ ss, s ∈ I) ∧ RingTheory.Sequence.IsRegular M (rs ++ ss) ∧
-            ((rs ++ ss).length : ℕ∞) = depth R I M) :=
+            ((rs ++ ss).length : ℕ∞) = Stacks.Module.depth R I M) :=
   Stacks.Depth.ModNonzerodivisor.solution I M
 
 end Module
@@ -679,7 +679,7 @@ lies in no associated prime of `M`. A module of positive depth has a nonzerodivi
 
 namespace Stacks.Depth.AssociatedPrimeBound
 
-open Ideal IsLocalRing Module RingTheory.Sequence
+open Ideal IsLocalRing _root_.Module RingTheory.Sequence
 
 
 
@@ -700,8 +700,8 @@ finite. -/
 @[ega "0 16.5.9" "special case", sga "2 III 2.6" "special case"]
 private theorem exists_isRegular_length_eq_depth [IsNoetherianRing R] [IsLocalRing R]
     [Module.Finite R M] [Nontrivial M] :
-    ∃ rs : List R, (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ IsRegular M rs ∧
-      (rs.length : ℕ∞) = depth R (maximalIdeal R) M := by
+    ∃ rs : List R, (∀ r ∈ rs, r ∈ maximalIdeal R) ∧ RingTheory.Sequence.IsRegular M rs ∧
+      (rs.length : ℕ∞) = Stacks.Module.depth R (maximalIdeal R) M := by
   obtain ⟨rs, hmem, hreg, hlen⟩ :=
     (Module.depth_quotSMulTop_succ_eq_depth_and_exists_isRegular_append (maximalIdeal R) M).2
       (Module.maximalIdeal_smul_top_ne_top _) [] (by simp) (IsRegular.nil R M)
@@ -726,9 +726,9 @@ zerodivisors; any prime `𝔮` minimal over `𝔭 + (x)` — one exists since `�
 0CN5, a module whose depth is one less by Stacks 090R(1). The witness is `y = xᵏ`. -/
 private theorem exists_lt_mem_associatedPrimes_quotSMulTop [IsNoetherianRing R] [IsLocalRing R]
     [Module.Finite R M] {p : Ideal R} (hp : p ∈ associatedPrimes R M)
-    (hd : 1 ≤ depth R (maximalIdeal R) M) :
+    (hd : 1 ≤ Stacks.Module.depth R (maximalIdeal R) M) :
     ∃ (q : Ideal R) (y : R), p < q ∧ q ∈ associatedPrimes R (QuotSMulTop y M) ∧
-      depth R (maximalIdeal R) (QuotSMulTop y M) + 1 = depth R (maximalIdeal R) M := by
+      Stacks.Module.depth R (maximalIdeal R) (QuotSMulTop y M) + 1 = Stacks.Module.depth R (maximalIdeal R) M := by
   obtain ⟨x, hxm, hxreg⟩ := Stacks.Depth.ModNonzerodivisor.exists_mem_isSMulRegular_of_depth_ne_zero
     (maximalIdeal R) (M := M) (zero_lt_one.trans_le hd).ne'
   obtain ⟨q, hq, -⟩ := Ideal.exists_minimalPrimes_le (J := maximalIdeal R)
@@ -750,7 +750,7 @@ quantified over inside, while the ring stays fixed. -/
 private theorem le_coheight_of_le_depth {R : Type u} [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] (n : ℕ) :
     ∀ (M : Type v) [AddCommGroup M] [Module R M] [Module.Finite R M] (p : Ideal R)
-      (hp : p ∈ associatedPrimes R M), (n : ℕ∞) ≤ depth R (maximalIdeal R) M →
+      (hp : p ∈ associatedPrimes R M), (n : ℕ∞) ≤ Stacks.Module.depth R (maximalIdeal R) M →
       (n : ℕ∞) ≤ Order.coheight (⟨p, hp.isPrime⟩ : PrimeSpectrum R) := by
   induction n with
   | zero =>
@@ -760,7 +760,7 @@ private theorem le_coheight_of_le_depth {R : Type u} [CommRing R] [IsNoetherianR
     intro M _ _ _ p hp hd
     obtain ⟨q, y, hpq, hqass, hdrop⟩ := exists_lt_mem_associatedPrimes_quotSMulTop hp
       (le_trans (by simp) hd)
-    have hn : (n : ℕ∞) ≤ depth R (maximalIdeal R) (QuotSMulTop y M) := by
+    have hn : (n : ℕ∞) ≤ Stacks.Module.depth R (maximalIdeal R) (QuotSMulTop y M) := by
       rw [← hdrop] at hd
       push_cast at hd
       exact (WithTop.add_le_add_iff_right (z := (1 : ℕ∞)) ENat.one_ne_top).mp hd
@@ -863,10 +863,10 @@ is an associated prime of `M`, then `depth(M) ≤ dim(R/𝔭)`, the depth being 
 
 The source states this as `dim(R/𝔭) ≥ depth(M)`. -/
 @[stacks 0BK4, ega "0 16.4.6" "(iii), first inequality"]
-public theorem depth_le_ringKrullDim_quotient_of_mem_associatedPrimes {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes {R : Type*} [CommRing R]
     [IsNoetherianRing R] [IsLocalRing R] {M : Type*} [AddCommGroup M] [Module R M]
     [Module.Finite R M] {p : Ideal R} (hp : p ∈ associatedPrimes R M) :
-    (depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) ≤ ringKrullDim (R ⧸ p) :=
+    (Stacks.Module.depth R (IsLocalRing.maximalIdeal R) M : WithBot ℕ∞) ≤ ringKrullDim (R ⧸ p) :=
   Stacks.Depth.AssociatedPrimeBound.solution hp
 
 end Module

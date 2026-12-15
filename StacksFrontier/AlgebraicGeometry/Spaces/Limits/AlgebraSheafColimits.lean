@@ -206,24 +206,24 @@ available as `AlgebraicGeometry.Space.AffineEtale.inclusion_isSpecialCocontinuou
 only geometric input, and the rest is
 `Stacks.SheafSectionsColimit.isColimit_of_sheafSections_denseSubsite`.  No hypothesis on `F`
 beyond being an algebraic space is used, and no colimit is assumed to exist. -/
-def isColimit_sheaf_of_affineChartSections {A : Type u₂} [Category.{v₂} A]
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-    {J : Type w} [Category.{v} J] {Φ : J ⥤ Sheaf (SmallEtale.topology B S hS F) A}
+def _root_.Stacks.AlgebraicGeometry.Space.isColimit_sheaf_of_affineChartSections {A : Type u₂} [Category.{v₂} A]
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+    {J : Type w} [Category.{v} J] {Φ : J ⥤ Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) A}
     (c : Cocone Φ)
-    (h : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        IsColimit (((sheafSections (SmallEtale.topology B S hS F) A).obj (op U)).mapCocone c)) :
+    (h : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        IsColimit (((sheafSections (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) A).obj (op U)).mapCocone c)) :
     IsColimit c :=
-  have : (AffineEtale.inclusion B S hS F).IsDenseSubsite
-      (AffineEtale.topology B S hS F) (SmallEtale.topology B S hS F) :=
-    (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
+  have : (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS F).IsDenseSubsite
+      (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) :=
+    (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
   Stacks.SheafSectionsColimit.isColimit_of_sheafSections_denseSubsite
-    (AffineEtale.topology B S hS F) (AffineEtale.inclusion B S hS F) c
+    (Stacks.AlgebraicGeometry.Space.AffineEtale.topology B S hS F) (Stacks.AlgebraicGeometry.Space.AffineEtale.inclusion B S hS F) c
     fun U => h U.obj U.property
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 namespace AlgebraSheaf
 
@@ -235,21 +235,21 @@ namespace AlgebraSheaf
 `CategoryTheory.Under.forget` creates — hence reflects — colimits of connected shape; the
 composite of the two *is* `AlgebraicGeometry.Space.AlgebraSheaf.forget`, by
 `AlgebraicGeometry.Space.AlgebraSheaf.toUnder_comp_forget`. -/
-instance reflectsColimitsOfShape_forget (J : Type w) [Category.{v} J] [IsConnected J] :
+instance _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.reflectsColimitsOfShape_forget (J : Type w) [Category.{v} J] [CategoryTheory.IsConnected J] :
     ReflectsColimitsOfShape J
-      (forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF) :
-        AlgebraSheaf.{u, u} B S hS F hF ⥤ _) := by
-  rw [← toUnder_comp_forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF)]
+      (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF) :
+        Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF ⥤ _) := by
+  rw [← Stacks.AlgebraicGeometry.Space.AlgebraSheaf.toUnder_comp_forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF)]
   infer_instance
 
 /-- **A cocone of algebra sheaves over a connected diagram is colimiting as soon as the
 underlying cocone of sheaves of rings is.**  This is the algebraic-space analogue of
 `Stacks.RelativeSpec.AlgebraSheaf.isColimit_of_isColimit_forget`, whose unavailability here was
 the recorded obstruction to the colimit assertions of Stacks 082A and Stacks 086Z. -/
-def isColimit_of_isColimit_forget {J : Type w} [Category.{v} J] [IsConnected J]
-    {Φ : J ⥤ AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
-    (hc : IsColimit (forget.mapCocone c)) : IsColimit c :=
-  isColimitOfReflects forget hc
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_isColimit_forget {J : Type w} [Category.{v} J] [CategoryTheory.IsConnected J]
+    {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
+    (hc : IsColimit (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget.mapCocone c)) : IsColimit c :=
+  isColimitOfReflects Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget hc
 
 /-- **Forgetting the algebra structure preserves connected colimits.**  The same two inputs as
 `AlgebraicGeometry.Space.AlgebraSheaf.reflectsColimitsOfShape_forget`: an equivalence preserves
@@ -259,52 +259,52 @@ Together with the existence of connected colimits
 (`AlgebraicGeometry.Space.hasColimitsOfShape_algebraSheaf`) this says that the underlying sheaf
 of rings of a connected colimit of algebra sheaves is the colimit of the underlying sheaves of
 rings. -/
-instance preservesColimitsOfShape_forget (J : Type w) [Category.{v} J] [IsConnected J] :
+instance _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.preservesColimitsOfShape_forget (J : Type w) [Category.{v} J] [CategoryTheory.IsConnected J] :
     PreservesColimitsOfShape J
-      (forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF) :
-        AlgebraSheaf.{u, u} B S hS F hF ⥤ _) := by
-  rw [← toUnder_comp_forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF)]
+      (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF) :
+        Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF ⥤ _) := by
+  rw [← Stacks.AlgebraicGeometry.Space.AlgebraSheaf.toUnder_comp_forget (B := B) (S := S) (hS := hS) (F := F) (hF := hF)]
   infer_instance
 
 /-- A cocone of algebra sheaves over a connected diagram is colimiting exactly when the
 underlying cocone of sheaves of commutative rings is. -/
-theorem nonempty_isColimit_forget_iff {J : Type w} [Category.{v} J] [IsConnected J]
-    {Φ : J ⥤ AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ) :
-    Nonempty (IsColimit c) ↔ Nonempty (IsColimit (forget.mapCocone c)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.nonempty_isColimit_forget_iff {J : Type w} [Category.{v} J] [CategoryTheory.IsConnected J]
+    {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ) :
+    Nonempty (IsColimit c) ↔ Nonempty (IsColimit (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget.mapCocone c)) :=
   ⟨fun ⟨hc⟩ => ⟨isColimitOfPreserves _ hc⟩,
-    fun ⟨hc⟩ => ⟨isColimit_of_isColimit_forget c hc⟩⟩
+    fun ⟨hc⟩ => ⟨Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_isColimit_forget c hc⟩⟩
 
 /-! ### Sections over an étale chart -/
 
 /-- The sections of an algebra sheaf over a fixed étale chart, as a functor on algebra
 sheaves. -/
-def chartSectionsFunctor (U : SmallEtale B S hS F) :
-    AlgebraSheaf.{u, u} B S hS F hF ⥤ CommRingCat.{u} :=
-  forget ⋙ (sheafSections (SmallEtale.topology B S hS F) CommRingCat.{u}).obj (op U)
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) :
+    Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF ⥤ CommRingCat.{u} :=
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.forget ⋙ (sheafSections (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) CommRingCat.{u}).obj (op U)
 
 /-- The value of `chartSectionsFunctor U` at an algebra sheaf is its ring of sections over `U`. -/
 @[simp]
-theorem chartSectionsFunctor_obj (U : SmallEtale B S hS F) (A : AlgebraSheaf.{u, u} B S hS F hF) :
-    (chartSectionsFunctor (hF := hF) U).obj A = A.right.obj.obj (op U) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor_obj (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (A : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF) :
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor (hF := hF) U).obj A = A.right.obj.obj (op U) :=
   rfl
 
 /-- The image under `chartSectionsFunctor U` of a morphism of algebra sheaves is its component
 at `U`. -/
 @[simp]
-theorem chartSectionsFunctor_map (U : SmallEtale B S hS F)
-    {A C : AlgebraSheaf.{u, u} B S hS F hF} (f : A ⟶ C) :
-    (chartSectionsFunctor (hF := hF) U).map f = f.right.hom.app (op U) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor_map (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    {A C : Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (f : A ⟶ C) :
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor (hF := hF) U).map f = f.right.hom.app (op U) :=
   rfl
 
 /-! ### The sectionwise criteria -/
 
 /-- **A cocone of algebra sheaves over a connected diagram is colimiting as soon as its cocones
 of sections over every étale chart are colimiting.** -/
-def isColimit_of_chartSections {J : Type w} [Category.{v} J] [IsConnected J]
-    {Φ : J ⥤ AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
-    (h : ∀ U : SmallEtale B S hS F, IsColimit ((chartSectionsFunctor U).mapCocone c)) :
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_chartSections {J : Type w} [Category.{v} J] [CategoryTheory.IsConnected J]
+    {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
+    (h : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F, IsColimit ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).mapCocone c)) :
     IsColimit c :=
-  isColimit_of_isColimit_forget c
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_isColimit_forget c
     (Stacks.SheafSectionsColimit.isColimit_of_sheafSections _ fun U => h U.unop)
 
 /-- **A cocone of algebra sheaves over a connected diagram is colimiting as soon as its cocones
@@ -315,14 +315,14 @@ is Stacks 04JS, available as
 `AlgebraicGeometry.Space.AffineEtale.inclusion_isSpecialCocontinuous`; this is the only
 geometric input of the criterion.  It is the algebraic-space analogue of
 `Stacks.QuasiCompactColimit.nonempty_isColimit_of_affineOpens`. -/
-def isColimit_of_affineChartSections {J : Type w} [Category.{v} J] [IsConnected J]
-    {Φ : J ⥤ AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
-    (h : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        IsColimit ((chartSectionsFunctor U).mapCocone c)) :
+def _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_affineChartSections {J : Type w} [Category.{v} J] [CategoryTheory.IsConnected J]
+    {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
+    (h : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        IsColimit ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).mapCocone c)) :
     IsColimit c :=
-  isColimit_of_isColimit_forget c
-    (isColimit_sheaf_of_affineChartSections B S hS F hF _ h)
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_isColimit_forget c
+    (Stacks.AlgebraicGeometry.Space.isColimit_sheaf_of_affineChartSections B S hS F hF _ h)
 
 /-- **A cocone of algebra sheaves over a filtered diagram is colimiting as soon as, over every
 affine étale chart, its components are jointly surjective on sections and two sections with the
@@ -335,22 +335,22 @@ The elementwise recognition of a filtered colimit of commutative rings is
 asked, so the criterion applies to a diagram which is not one of subalgebras of the vertex —
 which is the situation of Stacks 082A, where the approximating algebras are quotients of a
 symmetric algebra and the maps to the vertex are injective only in the limit. -/
-theorem nonempty_isColimit_of_affineChartSections {J : Type w} [Category.{v} J] [IsFiltered J]
-    {Φ : J ⥤ AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
-    (hsurj : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        ∀ x : (chartSectionsFunctor U).obj c.pt,
-          ∃ (k : J) (y : (chartSectionsFunctor U).obj (Φ.obj k)),
-            (chartSectionsFunctor U).map (c.ι.app k) y = x)
-    (hinj : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        ∀ (k : J) (x y : (chartSectionsFunctor U).obj (Φ.obj k)),
-          (chartSectionsFunctor U).map (c.ι.app k) x = (chartSectionsFunctor U).map (c.ι.app k) y →
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.nonempty_isColimit_of_affineChartSections {J : Type w} [Category.{v} J] [IsFiltered J]
+    {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
+    (hsurj : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        ∀ x : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).obj c.pt,
+          ∃ (k : J) (y : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).obj (Φ.obj k)),
+            (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map (c.ι.app k) y = x)
+    (hinj : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (k : J) (x y : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).obj (Φ.obj k)),
+          (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map (c.ι.app k) x = (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map (c.ι.app k) y →
             ∃ (l : J) (f : k ⟶ l),
-              (Φ ⋙ chartSectionsFunctor U).map f x = (Φ ⋙ chartSectionsFunctor U).map f y) :
+              (Φ ⋙ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map f x = (Φ ⋙ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map f y) :
     Nonempty (IsColimit c) :=
   let := IsFiltered.isConnected (C := J)
-  ⟨isColimit_of_affineChartSections c fun U hU =>
+  ⟨Stacks.AlgebraicGeometry.Space.AlgebraSheaf.isColimit_of_affineChartSections c fun U hU =>
     Stacks.QuasiCompactColimit.isColimitOfJointlySurjective _ (hsurj U hU) (hinj U hU)⟩
 
 /-- **A filtered family of subalgebras of an algebra sheaf is colimiting as soon as every
@@ -362,18 +362,18 @@ subalgebras: with the components injective on the sections over each affine
 chart the eventual-injectivity hypothesis is discharged at the same index by the identity.  This
 is the shape the colimit assertions of Stacks 082B and Stacks 082C(1) supply, the diagram there
 being one of subobjects of the ambient algebra. -/
-theorem nonempty_isColimit_of_affineChartSections_of_injective {J : Type w} [Category.{v} J]
-    [IsFiltered J] {Φ : J ⥤ AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
-    (hinj : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        ∀ k : J, Function.Injective ((chartSectionsFunctor U).map (c.ι.app k)))
-    (hsurj : ∀ U : SmallEtale B S hS F,
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        ∀ x : (chartSectionsFunctor U).obj c.pt,
-          ∃ (k : J) (y : (chartSectionsFunctor U).obj (Φ.obj k)),
-            (chartSectionsFunctor U).map (c.ι.app k) y = x) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.AlgebraSheaf.nonempty_isColimit_of_affineChartSections_of_injective {J : Type w} [Category.{v} J]
+    [IsFiltered J] {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF} (c : Cocone Φ)
+    (hinj : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        ∀ k : J, Function.Injective ((Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map (c.ι.app k)))
+    (hsurj : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        ∀ x : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).obj c.pt,
+          ∃ (k : J) (y : (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).obj (Φ.obj k)),
+            (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U).map (c.ι.app k) y = x) :
     Nonempty (IsColimit c) :=
-  nonempty_isColimit_of_affineChartSections c hsurj fun U hU k _ _ h =>
+  Stacks.AlgebraicGeometry.Space.AlgebraSheaf.nonempty_isColimit_of_affineChartSections c hsurj fun U hU k _ _ h =>
     ⟨k, 𝟙 k, hinj U hU k h ▸ rfl⟩
 
 end AlgebraSheaf
@@ -389,11 +389,11 @@ Stated as a theorem rather than an instance for the reason recorded in
 `StacksFrontier.AlgebraicGeometry.Spaces.AlgebraSheafUnder`: a shape-indexed limit instance for
 sheaves on this site is cheap at a universe variable and expensive at the universe `u` of the
 schemes, so it is elaborated once here and read from the environment at the point of use. -/
-theorem hasColimitsOfShape_algebraSheaf (J : Type u) [SmallCategory J] [IsConnected J] :
-    HasColimitsOfShape J (AlgebraSheaf.{u, u} B S hS F hF) :=
-  let : HasColimitsOfShape J (Under (structureSheaf B S hS F hF)) := inferInstance
+theorem _root_.Stacks.AlgebraicGeometry.Space.hasColimitsOfShape_algebraSheaf (J : Type u) [SmallCategory J] [CategoryTheory.IsConnected J] :
+    HasColimitsOfShape J (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.{u, u} B S hS F hF) :=
+  let : HasColimitsOfShape J (Under (Stacks.AlgebraicGeometry.Space.structureSheaf B S hS F hF)) := inferInstance
   Adjunction.hasColimitsOfShape_of_equivalence
-    (AlgebraSheaf.toUnder (B := B) (S := S) (hS := hS) (F := F) (hF := hF))
+    (Stacks.AlgebraicGeometry.Space.AlgebraSheaf.toUnder (B := B) (S := S) (hS := hS) (F := F) (hF := hF))
 
 /-! ### The criterion for quasi-coherent algebras
 
@@ -405,31 +405,31 @@ the criteria above apply there verbatim.
 
 /-- A cocone of quasi-coherent algebras is colimiting as soon as its image in all algebra
 sheaves is: the inclusion is fully faithful, hence reflects colimits. -/
-def isColimit_of_isColimit_quasicoherentAlgebraInclusion {X : AlgebraicSpaces B S hS}
-    {J : Type w} [Category.{v} J] {Φ : J ⥤ QuasicoherentAlgebra B S hS X} (c : Cocone Φ)
-    (hc : IsColimit ((quasicoherentAlgebraInclusion B S hS X).mapCocone c)) :
+def _root_.Stacks.AlgebraicGeometry.Space.isColimit_of_isColimit_quasicoherentAlgebraInclusion {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {J : Type w} [Category.{v} J] {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS X} (c : Cocone Φ)
+    (hc : IsColimit ((Stacks.AlgebraicGeometry.Space.quasicoherentAlgebraInclusion B S hS X).mapCocone c)) :
     IsColimit c :=
   isColimitOfReflects _ hc
 
 /-- The sections of a quasi-coherent algebra over a fixed étale chart, as a functor. -/
-def qcohChartSectionsFunctor {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.obj) :
-    QuasicoherentAlgebra B S hS X ⥤ CommRingCat.{u} :=
-  quasicoherentAlgebraInclusion B S hS X ⋙ AlgebraSheaf.chartSectionsFunctor U
+def _root_.Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
+    Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS X ⥤ CommRingCat.{u} :=
+  Stacks.AlgebraicGeometry.Space.quasicoherentAlgebraInclusion B S hS X ⋙ Stacks.AlgebraicGeometry.Space.AlgebraSheaf.chartSectionsFunctor U
 
 /-- The value of `qcohChartSectionsFunctor U` at a quasi-coherent algebra is its ring of sections
 over `U`. -/
 @[simp]
-theorem qcohChartSectionsFunctor_obj {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.obj)
-    (A : QuasicoherentAlgebra B S hS X) :
-    (qcohChartSectionsFunctor U).obj A = A.obj.right.obj.obj (op U) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor_obj {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    (A : Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS X) :
+    (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).obj A = A.obj.right.obj.obj (op U) :=
   rfl
 
 /-- The image under `qcohChartSectionsFunctor U` of a morphism of quasi-coherent algebras is its
 component at `U`. -/
 @[simp]
-theorem qcohChartSectionsFunctor_map {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.obj)
-    {A C : QuasicoherentAlgebra B S hS X} (f : A ⟶ C) :
-    (qcohChartSectionsFunctor U).map f = f.hom.right.hom.app (op U) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor_map {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
+    {A C : Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS X} (f : A ⟶ C) :
+    (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).map f = f.hom.right.hom.app (op U) :=
   rfl
 
 /-- **A cocone of quasi-coherent algebras over a filtered diagram is colimiting as soon as, over
@@ -439,25 +439,25 @@ with the same image already agree at a later index.**
 This is the shape in which Stacks 082A and Stacks 086Z state their colimit assertion, produced
 from a statement about the sections over the affine étale charts.  The implication runs one way
 only; see the module documentation. -/
-theorem nonempty_isColimit_quasicoherentAlgebra_of_affineChartSections
-    {X : AlgebraicSpaces B S hS} {J : Type w} [Category.{v} J] [IsFiltered J]
-    {Φ : J ⥤ QuasicoherentAlgebra B S hS X} (c : Cocone Φ)
-    (hsurj : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        ∀ x : (qcohChartSectionsFunctor U).obj c.pt,
-          ∃ (k : J) (y : (qcohChartSectionsFunctor U).obj (Φ.obj k)),
-            (qcohChartSectionsFunctor U).map (c.ι.app k) y = x)
-    (hinj : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
-        ∀ (k : J) (x y : (qcohChartSectionsFunctor U).obj (Φ.obj k)),
-          (qcohChartSectionsFunctor U).map (c.ι.app k) x =
-              (qcohChartSectionsFunctor U).map (c.ι.app k) y →
+theorem _root_.Stacks.AlgebraicGeometry.Space.nonempty_isColimit_quasicoherentAlgebra_of_affineChartSections
+    {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {J : Type w} [Category.{v} J] [IsFiltered J]
+    {Φ : J ⥤ Stacks.AlgebraicGeometry.Space.QuasicoherentAlgebra B S hS X} (c : Cocone Φ)
+    (hsurj : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        ∀ x : (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).obj c.pt,
+          ∃ (k : J) (y : (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).obj (Φ.obj k)),
+            (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).map (c.ι.app k) y = x)
+    (hinj : ∀ U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj,
+      IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS X.obj ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (k : J) (x y : (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).obj (Φ.obj k)),
+          (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).map (c.ι.app k) x =
+              (Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).map (c.ι.app k) y →
             ∃ (l : J) (f : k ⟶ l),
-              (Φ ⋙ qcohChartSectionsFunctor U).map f x = (Φ ⋙ qcohChartSectionsFunctor U).map f y) :
+              (Φ ⋙ Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).map f x = (Φ ⋙ Stacks.AlgebraicGeometry.Space.qcohChartSectionsFunctor U).map f y) :
     Nonempty (IsColimit c) := by
-  obtain ⟨hc⟩ := AlgebraSheaf.nonempty_isColimit_of_affineChartSections
-    ((quasicoherentAlgebraInclusion B S hS X).mapCocone c) hsurj hinj
-  exact ⟨isColimit_of_isColimit_quasicoherentAlgebraInclusion c hc⟩
+  obtain ⟨hc⟩ := Stacks.AlgebraicGeometry.Space.AlgebraSheaf.nonempty_isColimit_of_affineChartSections
+    ((Stacks.AlgebraicGeometry.Space.quasicoherentAlgebraInclusion B S hS X).mapCocone c) hsurj hinj
+  exact ⟨Stacks.AlgebraicGeometry.Space.isColimit_of_isColimit_quasicoherentAlgebraInclusion c hc⟩
 
 end AlgebraicGeometry.Space
 

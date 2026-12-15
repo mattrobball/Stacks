@@ -67,10 +67,11 @@ through the local ring of `X` at `x`.
 * [Stacks Project, Tag 0F0U](https://stacks.math.columbia.edu/tag/0F0U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry IsLocalRing
+open AlgebraicGeometry _root_.IsLocalRing
 
 universe u
 
@@ -480,7 +481,7 @@ private theorem sepClosure_is_ind_etale (F E : Type u) [Field F] [Field E]
     [Algebra F E] [IsSepClosure F E] :
     (CommAlgCat.etale.{u} F).ind.{u} (CommAlgCat.of F E) := by
   classical
-  let hF : IsHenselization F (IsLocalRing.ResidueField F) F := by
+  let hF : Stacks.IsLocalRing.IsHenselization F (IsLocalRing.ResidueField F) F := by
     apply IsLocalRing.IsHenselization.of_ind_etale inferInstance
       ((CommAlgCat.etale F).le_ind _ (inferInstanceAs (Algebra.Etale F F)))
     exact ⟨RingEquiv.refl _, fun _ => rfl⟩
@@ -666,7 +667,7 @@ theorem exists_strictHenselization_map_of_finiteType
     (CommAlgCat.isoMk (ULift.algEquiv.symm : E ≃ₐ[F] ULift.{u} E))
     (sepClosure_is_ind_etale F E)
   obtain ⟨eF, ⟨heLocal, heRes⟩, _⟩ :=
-    _root_.StacksDraft.existsUnique_isLocalHom_comp_residue_of_indEtale
+    StacksDraft.existsUnique_isLocalHom_comp_residue_of_indEtale
       hindE φres hφres
   have hresMap : (IsLocalRing.residue Rsh).comp eF.toRingHom =
       εL.toRingHom.comp g.toRingHom := by
@@ -725,3 +726,4 @@ theorem exists_strictHenselization_map_of_finiteType
 end AlgebraicGeometry
 
 end
+end Stacks

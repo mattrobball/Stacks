@@ -36,6 +36,7 @@ implementation notes are the module docstring of
 `StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.Noetherian`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-! ### Generic freeness for a finitely presented module (051S) -/
@@ -221,6 +222,7 @@ private theorem free_of_isBaseChange {R₀ R M₀ M : Type*}
   exact Module.Free.of_equiv hbc.equiv
 
 namespace Module.FinitePresentation
+open scoped _root_.Module _root_.Module.FinitePresentation
 
 set_option synthInstance.maxHeartbeats 400000 in
 -- The descent carries the module structures of four rings — `R₀`, `R`, `R₀[x]`, `R[x]` — at once:
@@ -360,3 +362,4 @@ end Module.FinitePresentation
 end
 
 end
+end Stacks

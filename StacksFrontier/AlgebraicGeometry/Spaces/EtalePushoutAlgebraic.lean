@@ -35,13 +35,15 @@ the fppf sheaves of sets, is an algebraic space, and the map `F ⨿ V ⟶ Q` is 
 * [Stacks Project, Tag 05W1](https://stacks.math.columbia.edu/tag/05W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Adhesive
+open scoped _root_.CategoryTheory.Adhesive
 
 variable {C : Type*} [Category* C] [Adhesive C]
 
@@ -167,8 +169,9 @@ theorem isPullback_inr_of_isPushout [HasPullbacks C] {A F V Q H : C} {a : A ⟶ 
 end CategoryTheory.Adhesive
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -278,8 +281,8 @@ theorem mem_range_pointsMap_or_of_isColimit_binaryCofan
     isOpenSubspace_range_of_isAlgebraicSpace B S hS (hA z) (ι z).hom (hι z)
   have hloc := coproduct_locallySurjective J A ι hc'
   let k : (∐ fun z ↦ (A z).obj) ⟶ (∐ fun z ↦ (O z).toFunctor) :=
-    Sigma.desc fun z ↦ Subfunctor.toRange (ι z).hom ≫ Sigma.ι (fun z ↦ (O z).toFunctor) z
-  have hfac : k ≫ Sigma.desc (fun z ↦ (O z).ι) = Sigma.desc (fun z ↦ (ι z).hom) := by
+    Limits.Sigma.desc fun z ↦ Subfunctor.toRange (ι z).hom ≫ Sigma.ι (fun z ↦ (O z).toFunctor) z
+  have hfac : k ≫ Limits.Sigma.desc (fun z ↦ (O z).ι) = Limits.Sigma.desc (fun z ↦ (ι z).hom) := by
     apply Sigma.hom_ext
     intro z
     simp [k, O, Subfunctor.toRange_ι]
@@ -477,8 +480,8 @@ theorem exists_isPullback_coprodDesc_of_isPushout
     isAlgebraicSpace_finiteCoproduct B S hS (fun k ↦ (RParts k).obj) hRParts
       R (Sigma.ι RParts) (coproductIsCoproduct RParts)
   let xs : ∀ c, XParts c ⟶ X := fun c ↦ WalkingPair.casesOn c coprod.inl coprod.inr
-  let s : R ⟶ X := Sigma.desc (fun k ↦ r₁ k.1 k.2 ≫ xs k.1)
-  let t : R ⟶ X := Sigma.desc (fun k ↦ r₂ k.1 k.2 ≫ xs k.2)
+  let s : R ⟶ X := Limits.Sigma.desc (fun k ↦ r₁ k.1 k.2 ≫ xs k.1)
+  let t : R ⟶ X := Limits.Sigma.desc (fun k ↦ r₂ k.1 k.2 ≫ xs k.2)
   have hXc : IsColimit (Cofan.mk X xs) := by
     refine (coprodIsCoprod F V).ofIsoColimit (Cocone.ext (Iso.refl _) ?_)
     rintro ⟨c⟩
@@ -540,7 +543,7 @@ private theorem isAlgebraicSpace_of_isPushout_of_isEtale_kernelPair
       IsSurjective B S hS (coprod.desc g i).hom := by
   obtain ⟨R, s, t, hR, hker, hs, ht⟩ :=
     exists_isPullback_coprodDesc_of_isPushout B S hS h hK hA hF hV hKa ha hb hk₁ hk₂
-  have : Epi (coprod.desc g i) := Adhesive.epi_coprodDesc_of_isPushout h
+  have : Epi (coprod.desc g i) := CategoryTheory.Adhesive.epi_coprodDesc_of_isPushout h
   exact isAlgebraicSpace_of_isPullback_of_isEtale B S hS
     (isAlgebraicSpace_binaryCoproduct B S hS hF hV coprod.inl coprod.inr (coprodIsCoprod _ _))
     hR hker hs ht
@@ -581,9 +584,9 @@ theorem isAlgebraicSpace_of_isPushout_of_isOpenImmersion_of_isEtale
   let J := BigFppfOver.topology B S hS
   have : Mono a := mono_of_isOpenImmersion_sheaf B S hS ha
   have haEt : IsEtale B S hS a.hom := isEtale_of_isOpenImmersion B S hS ha
-  have hDalg : IsAlgebraicSpace B S hS (pullback b.hom b.hom) :=
+  have hDalg : IsAlgebraicSpace B S hS (Limits.pullback b.hom b.hom) :=
     isAlgebraicSpace_pullback B S hS b.hom b.hom hA hA hV
-  let D : Sheaf J (Type u) := ⟨pullback b.hom b.hom, hDalg.isSheaf⟩
+  let D : Sheaf J (Type u) := ⟨Limits.pullback b.hom b.hom, hDalg.isSheaf⟩
   let p₁ : D ⟶ A := ObjectProperty.homMk (pullback.fst b.hom b.hom)
   let p₂ : D ⟶ A := ObjectProperty.homMk (pullback.snd b.hom b.hom)
   have hD : IsPullback p₁ p₂ b b :=
@@ -599,11 +602,11 @@ theorem isAlgebraicSpace_of_isPushout_of_isOpenImmersion_of_isEtale
     hD.flip hb
   have hp₂ : IsEtale B S hS p₂.hom := isEtale_sheafPullback B S hS hDalg hA hA hV _ _ _ _
     hD hb
-  let K := pullback g g
+  let K := Limits.pullback g g
   let d : D ⟶ K := pullback.lift (p₁ ≫ a) (p₂ ≫ a) (by
     rw [Category.assoc, h.w, ← Category.assoc, hD.w, Category.assoc, ← h.w, Category.assoc])
   have hglue : IsPushout a δ (pullback.diagonal g) d :=
-    Adhesive.isPushout_of_isPushout_of_isKernelPair h hD (IsPullback.of_hasPullback g g) δ hδ₁
+    CategoryTheory.Adhesive.isPushout_of_isPushout_of_isKernelPair h hD (IsPullback.of_hasPullback g g) δ hδ₁
       hδ₂ (pullback.diagonal g) (pullback.diagonal_fst g) (pullback.diagonal_snd g) d
       (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
   obtain ⟨hKalg, hqK, hqKs⟩ := isAlgebraicSpace_of_isPushout_of_isOpenImmersion B S hS hglue
@@ -629,3 +632,4 @@ theorem isAlgebraicSpace_of_isPushout_of_isOpenImmersion_of_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

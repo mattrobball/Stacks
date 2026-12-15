@@ -25,11 +25,13 @@ descent data bundled as an `AlgebraicGeometry.DescentSituation`. The form here u
 supplies the situation's chosen index from `Nonempty I`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -38,13 +40,13 @@ affine transition morphisms is separated over a quasi-separated scheme `S`, then
 sufficiently late stage of the system is separated over `S`. -/
 theorem eventually_isSeparated_of_isLimit
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)] [EssentiallySmall.{u} I]
-    {S : Scheme.{u}} [QuasiSeparatedSpace S]
-    (D : Iᵒᵖ ⥤ Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
+    {S : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace S]
+    (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (t : D ⟶ (Functor.const Iᵒᵖ).obj S)
     (c : Cone D) (hc : IsLimit c) (f : c.pt ⟶ S)
     (hf : c.π ≫ t = (Functor.const Iᵒᵖ).map f)
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
-    [∀ {i j} (g : i ⟶ j), IsAffineHom (D.map g)] [IsSeparated f] :
-    ∃ i₀ : I, ∀ i : I, i₀ ≤ i → IsSeparated (t.app (Opposite.op i)) := by
+    [∀ {i j} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [AlgebraicGeometry.IsSeparated f] :
+    ∃ i₀ : I, ∀ i : I, i₀ ≤ i → AlgebraicGeometry.IsSeparated (t.app (Opposite.op i)) := by
   classical
   have h : ∀ j : Iᵒᵖ, c.π.app j ≫ t.app j = f := fun j ↦ by
     simpa using congrArg (fun α ↦ α.app j) hf
@@ -56,8 +58,9 @@ theorem eventually_isSeparated_of_isLimit
       limitCone := c
       isLimit := hc
       base := Classical.choice ‹Nonempty I› } t ?_
-  simpa only [h] using (inferInstance : IsSeparated f)
+  simpa only [h] using (inferInstance : AlgebraicGeometry.IsSeparated f)
 
 end AlgebraicGeometry
 
 end
+end Stacks

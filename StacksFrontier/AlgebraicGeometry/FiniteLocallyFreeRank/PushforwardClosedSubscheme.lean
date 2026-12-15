@@ -103,7 +103,7 @@ pushed forward along its closed immersion and viewed as a sheaf of modules on th
 scheme. The free sheaf of rank `n` is the `n`-fold direct sum of `𝒪_D` and the direct image is
 additive, so this is the `n`-fold direct sum of
 `AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeStructureSheaf`, which is `𝒪_X ⧸ I`. -/
-abbrev closedSubschemeFreeSheaf (I : X.IdealSheafData) (n : ℕ) : X.Modules :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeFreeSheaf (I : X.IdealSheafData) (n : ℕ) : X.Modules :=
   (Scheme.Modules.pushforward I.subschemeι).obj
     (_root_.SheafOfModules.free.{u} (ULift.{u, 0} (Fin n)))
 
@@ -144,13 +144,13 @@ theorem isFiniteLocallyFreeOfRank_iff_locally_pushforward_iso :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G n ↔
       ∀ x : X, ∃ U : X.Opens, x ∈ U ∧
         Nonempty (((Scheme.Modules.pushforward I.subschemeι).obj G).restrict U.ι ≅
-          (I.closedSubschemeFreeSheaf n).restrict U.ι) := by
+          ((AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeFreeSheaf I n)).restrict U.ι) := by
   constructor
   · intro h x
     by_cases hx : x ∈ (I.support : Set X)
     · rw [← I.range_subschemeι] at hx
       obtain ⟨y, rfl⟩ := hx
-      obtain ⟨V, hyV, ⟨ε⟩⟩ := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff G n).mpr h y
+      obtain ⟨V, hyV, ⟨ε⟩⟩ := (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff G n).mpr h y
       obtain ⟨t, ht, htV⟩ := I.subschemeι.isEmbedding.isInducing.isOpen_iff.mp V.is_open'
       obtain rfl : V = I.subschemeι ⁻¹ᵁ (⟨t, ht⟩ : X.Opens) := TopologicalSpace.Opens.ext htV.symm
       exact ⟨⟨t, ht⟩, hyV, restrict_pushforward_iso_of_restrict_iso I G _ _
@@ -168,7 +168,7 @@ theorem isFiniteLocallyFreeOfRank_iff_locally_pushforward_iso :
         ⟨{ hom := 0, inv := 0, hom_inv_id := Subsingleton.elim _ _,
            inv_hom_id := Subsingleton.elim _ _ }⟩
   · intro h
-    rw [← Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
+    rw [← AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_iff]
     intro y
     obtain ⟨U, hxU, ⟨e⟩⟩ := h (I.subschemeι.base y)
     refine ⟨I.subschemeι ⁻¹ᵁ U, hxU, ⟨?_⟩⟩

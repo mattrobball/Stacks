@@ -28,7 +28,8 @@ projection formulas are compatible at every object of `D(R)`, in each of the for
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits StacksDraft.DerivedHom
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
 open scoped ChangeOfRings
 
@@ -169,3 +170,4 @@ theorem PolynomialPresentation.projectionCompatibility {R A R' : Type u} [CommRi
   PolynomialPresentation.projectionCompatibility_of_kFlatAlgebraActionEq kFlatAlgebraActionEq p
 
 end Dualizing
+end Stacks

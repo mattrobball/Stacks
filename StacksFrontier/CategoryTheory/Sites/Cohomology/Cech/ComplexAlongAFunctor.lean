@@ -72,7 +72,7 @@ universe w v v₂ v' u u₂ u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 -- The index type of the formal coproduct of the iterated fibre products of a family is, by
 -- definition, the type of tuples of indices, and the image family shares its index type and

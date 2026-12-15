@@ -43,17 +43,19 @@ presentation and being a closed immersion all descend along Construction A.
 * [Stacks Project, Tag 04X5](https://stacks.math.columbia.edu/tag/04X5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section ChangeOfBase
 
-variable (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+variable (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
   (g : B.obj hS ⟶ B.obj hS')
 
 /-! ### Properties descending along Construction A -/
@@ -91,8 +93,8 @@ theorem isLocallyOfFinitePresentation_of_changeBase
     (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S' hS') _ _
     (isAlgebraicSpace_viewOver B S S' hS hS' g U hU)
     (isAlgebraicSpace_viewOver B S S' hS hS' g Y hY)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g U)
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g U)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
     (changeBaseHom B S S' hS hS' g (a ≫ f.hom))
     ((hasPropertyOnEverySmoothDiagram_iff_some.{u, w} B S' hS' _
       (Space.isSmoothLocalOnSourceAndTarget_locallyOfFinitePresentation B S' hS')
@@ -215,13 +217,13 @@ theorem exists_descent_changeBase {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f
     intro P 𝒜₁ 𝒜₂ ℬ₁ ℬ₂ h𝒜 hℬ a₁ a₂ ha h
     subst h𝒜 hℬ
     obtain rfl : a₁ = a₂ := Bicategory.InducedBicategory.hom_ext
-      (Bicategory.InducedBicategory.hom_ext (BasedCategory.BasedFunctor.ext' (eq_of_heq ha)))
+      (Bicategory.InducedBicategory.hom_ext (CategoryTheory.BasedCategory.BasedFunctor.ext' (eq_of_heq ha)))
     exact h
   refine ⟨𝒲₀, φ₀, ι₀, ⟨?_⟩, fun P h => transport P h𝒲 rfl _ _ HEq.rfl h,
     fun P h => transport P rfl h𝒲 _ _ HEq.rfl h⟩
   refine Bicategory.InducedBicategory.isoMk (Bicategory.InducedBicategory.isoMk
     (BasedNatIso.mkNatIso he fun x => ?_))
-  exact (Functor.isHomLift_overMap_iff 𝒴.val.val.p g (𝟙 (𝒳.val.val.p.obj x)) (he.hom.app x)
+  exact (CategoryTheory.Functor.isHomLift_overMap_iff 𝒴.val.val.p g (𝟙 (𝒳.val.val.p.obj x)) (he.hom.app x)
     (Functor.congr_obj hw x) (BasedFunctor.w_obj f.hom.hom x)).1
     (e.hom.hom.hom.isHomLift' x)
 
@@ -246,55 +248,55 @@ quasi-compact and quasi-separated; the factorization obtained there descends to 
 and being a closed immersion descend along Construction A. -/
 @[stacks 0CQ2]
 theorem closedImmersionIntoFinitePresentationStatement_holds_overScheme (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     ClosedImmersionIntoFinitePresentationStatement.{u, w} B S hS := by
   intro Y hY 𝒳 f hft hsep hYqc hYqs
   let hZ := B.contains_terminal
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
-  have hY' := isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g Y hY
+  have hY' := isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY
   obtain ⟨hΦ, hΦm, hΨ, hΨm⟩ :=
-    isFinitePresentation_viewAlgebraicSpaceStackComparisons.{u, w} B S (⊤_ Scheme.{u}) hS hZ g
+    isFinitePresentation_viewAlgebraicSpaceStackComparisons.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
       Y hY
-  have hlft := isLocallyOfFiniteType_comp B (⊤_ Scheme.{u}) hZ _ _
-    (isLocallyOfFiniteType_changeBaseHomAlgebraicStacks B S (⊤_ Scheme.{u}) hS hZ g Y hY 𝒳 f
+  have hlft := isLocallyOfFiniteType_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _
+    (isLocallyOfFiniteType_changeBaseHomAlgebraicStacks B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY 𝒳 f
       hft.1)
     (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hZ hΦ.1)
-  have h𝒳qc := (isQuasiCompactStack_changeBaseAlgebraicStacks_iff B S (⊤_ Scheme.{u}) hS hZ g
+  have h𝒳qc := (isQuasiCompactStack_changeBaseAlgebraicStacks_iff B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
     𝒳).2 (isQuasiCompactStack_of_isQuasiCompactMorphism.{u, w} B S hS f hft.2
       (isQuasiCompactStack_fibredCategory.{u, w} B S hS Y hY hYqc _))
   obtain ⟨𝒳'', f'', ι, hsep'', hfp, hι, ⟨e⟩⟩ :=
     exists_separated_finitePresentation_closedImmersion_overIntegers hZ
-      ((OverShriek.relocalizePresheafFunctor g).obj Y) hY'
-      (changeBaseAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS hZ g 𝒳)
-      (changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS hZ g f ≫
-        viewAlgebraicSpaceStackToRelocalized.{u, w} B S (⊤_ Scheme.{u}) hS hZ g Y hY) hlft h𝒳qc
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Y) hY'
+      (changeBaseAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g 𝒳)
+      (changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f ≫
+        viewAlgebraicSpaceStackToRelocalized.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY) hlft h𝒳qc
       (isSeparated_comp B _ hZ _ _
-        (isProper_relativeDiagonal_changeBase B S (⊤_ Scheme.{u}) hS hZ g _ _ f.hom hsep)
+        (isProper_relativeDiagonal_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g _ _ f.hom hsep)
         (isSeparated_of_isMonomorphism B _ hZ _ hΦm))
-      (Space.isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ Scheme.{u}) hS hZ g Y
+      (Space.isQuasiCompactSpace_relocalizePresheafFunctor_obj B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y
         hYqc)
       (Space.isAbsolutelyQuasiSeparated_viewOverIntegers B S hS hZ Y hYqs)
-  have e' : ι ≫ (f'' ≫ relocalizedToViewAlgebraicSpaceStack.{u, w} B S (⊤_ Scheme.{u}) hS hZ g
-      Y hY) ≅ changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS hZ g f :=
+  have e' : ι ≫ (f'' ≫ relocalizedToViewAlgebraicSpaceStack.{u, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
+      Y hY) ≅ changeBaseHomAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f :=
     (Bicategory.associator _ _ _).symm ≪≫ Bicategory.whiskerRightIso e _ ≪≫
       Bicategory.associator _ _ _ ≪≫
       Bicategory.whiskerLeftIso _
-        (viewAlgebraicSpaceStackRoundTripIso B S (⊤_ Scheme.{u}) hS hZ g Y hY) ≪≫
+        (viewAlgebraicSpaceStackRoundTripIso B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY) ≪≫
       Bicategory.rightUnitor _
   obtain ⟨𝒳', f', i, ⟨eiso⟩, hPf, hPi⟩ :=
-    exists_descent_changeBase B S (⊤_ Scheme.{u}) hS hZ g f 𝒳'' _ ι e'
+    exists_descent_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f 𝒳'' _ ι e'
   have hfp' := isFinitePresentation_comp B _ hZ _ _ hfp hΨ
   have hsep' := isSeparated_comp B _ hZ _ _ hsep'' (isSeparated_of_isMonomorphism B _ hZ _ hΨm)
   refine ⟨𝒳', f', i, ?_, ⟨?_, ?_, ?_⟩, ?_, ⟨eiso⟩⟩
-  · exact isSeparated_of_changeBase B S (⊤_ Scheme.{u}) hS hZ g f'
+  · exact isSeparated_of_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f'
       (hPf (fun φ => IsSeparated B _ hZ φ) hsep')
-  · exact isLocallyOfFinitePresentation_of_changeBase B S (⊤_ Scheme.{u}) hS hZ g Y hY 𝒳' f'
+  · exact isLocallyOfFinitePresentation_of_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY 𝒳' f'
       (hPf (fun φ => IsLocallyOfFinitePresentation B _ hZ φ) hfp'.1)
-  · exact isQuasiCompactMorphism_of_changeBase B S (⊤_ Scheme.{u}) hS hZ g f'
+  · exact isQuasiCompactMorphism_of_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f'
       (hPf (fun φ => IsQuasiCompactMorphism B _ hZ φ) hfp'.2.1)
-  · exact isQuasiSeparated_of_changeBase B S (⊤_ Scheme.{u}) hS hZ g f'
+  · exact isQuasiSeparated_of_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g f'
       (hPf (fun φ => IsQuasiSeparated B _ hZ φ) hfp'.2.2)
-  · exact isClosedImmersion_of_changeBase B S (⊤_ Scheme.{u}) hS hZ g i
+  · exact isClosedImmersion_of_changeBase B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g i
       (hPi (fun φ => IsClosedImmersion B _ hZ φ) hι)
 
 end AlgebraicStacks
@@ -302,3 +304,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

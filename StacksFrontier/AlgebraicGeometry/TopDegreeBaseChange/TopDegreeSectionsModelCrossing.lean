@@ -59,7 +59,7 @@ read at `(d : ℤ)`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.DerivedSectionsLeray (derivedPreimageSections sectionsOverOpen)
@@ -181,7 +181,7 @@ def topDegreeSectionsModelCrossing (f : X ⟶ Y) (hqc : QuasiCompact f) (hqs : Q
           ((derivedPushforward f.toLRSHom.toShHom).obj
             ((singleFunctor X.Modules 0).obj F))) ≅
       ModuleCat.of Γ(Y, V)
-        Γ(((Scheme.Modules.pushforward f).rightDerivedPlus (d : ℤ)).obj F, V) :=
+        Γ(((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (d : ℤ))).obj F, V) :=
   topDirectImageSectionsIsoAffineOpenCohomology f hqc hqs hV F hF d hLE ≪≫
     affineOpenCohomologyIsoSectionsOf f hqc hqs hV F hF d
 

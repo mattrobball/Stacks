@@ -120,17 +120,19 @@ components.
 * [Stacks Project, Tag 0BBH](https://stacks.math.columbia.edu/tag/0BBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **A birational morphism of decent algebraic spaces preserves codimension zero.** On a decent
@@ -340,15 +342,15 @@ theorem bijOn_genericPoints_lift_normalization (hX : IsAlgebraicSpace B S hS X)
 /-- A morphism of schemes `κ : P ⟶ M` induces an isomorphism on the stalks at `t` when the stalk
 of `M` at `κ t` is a field and `κ` fits in a square `φ ≫ ψ = κ ≫ μ` with `φ` surjective on the
 stalks at `t` and `ψ` an isomorphism on the stalks at `φ t`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_comp_eq_of_isField
-    {P Q R M : Scheme.{u}} (φ : P ⟶ Q) (ψ : Q ⟶ R) (κ : P ⟶ M) (μ : M ⟶ R)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_comp_eq_of_isField
+    {P Q R M : AlgebraicGeometry.Scheme.{u}} (φ : P ⟶ Q) (ψ : Q ⟶ R) (κ : P ⟶ M) (μ : M ⟶ R)
     (hsq : φ ≫ ψ = κ ≫ μ) {t : P} (hφ : Function.Surjective (φ.stalkMap t).hom)
     (hψ : IsIso (ψ.stalkMap (φ t))) (hfield : IsField (M.presheaf.stalk (κ t))) :
     IsIso (κ.stalkMap t) := by
   have h : Function.Surjective ((φ ≫ ψ).stalkMap t).hom := by
-    rw [Scheme.Hom.stalkMap_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact hφ.comp (ConcreteCategory.bijective_of_isIso (ψ.stalkMap (φ t))).2
-  rw [hsq, Scheme.Hom.stalkMap_comp] at h
+  rw [hsq, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at h
   let := hfield.toField
   exact (ConcreteCategory.isIso_iff_bijective _).mpr
     ⟨(κ.stalkMap t).hom.injective, Function.Surjective.of_comp h⟩
@@ -562,3 +564,4 @@ theorem exists_factorization_normalization_of_isIntegralHom_of_isBirational
 end AlgebraicGeometry.Space
 
 end
+end Stacks

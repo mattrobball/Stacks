@@ -64,16 +64,18 @@ points, **Stacks 04YB**), are invariant under such identifications.
 * [Stacks Project, Tag 0CJ9](https://stacks.math.columbia.edu/tag/0CJ9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Comparison
 
@@ -106,12 +108,12 @@ theorem exists_isThickening_baseChange_comp (m : ThickeningMorphism i j hi hj)
   set T := AlgebraicStacks.twoFibreProductSquare B S hS E.snd i
   have hT := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS E.snd i
   have hTfst : IsThickening T.fst := isThickening_fst_of_isTwoFibreProduct B S hS hi T hT
-  have hA := Bicategory.isTwoFibreProduct_reindexSnd (P := E.pasteSnd T) m.comm.symm
-    (Bicategory.isTwoFibreProduct_pasteSnd E hE T hT)
+  have hA := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd (P := E.pasteSnd T) m.comm.symm
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd E hE T hT)
   set C := AlgebraicStacks.twoFibreProductSquare B S hS (d ≫ j) (m.inner ≫ j)
   have hC := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (d ≫ j)
     (m.inner ≫ j)
-  let a := Bicategory.twoFibreProductPreHom hA C
+  let a := CategoryTheory.Bicategory.twoFibreProductPreHom hA C
   have := isEquivalence_homFunctor_preHom B S hS hC hA a
   have := isEquivalence_enlargeTargetComparison B S hS d m.inner hjff
   refine ⟨enlargeTargetComparison B S hS d m.inner j ≫ a.hom ≫ T.fst,
@@ -164,11 +166,11 @@ theorem exists_isThickening_baseChange_of_twoIso (m : ThickeningMorphism i j hi 
   set V := AlgebraicStacks.twoFibreProductSquare B S hS q Q.fst
   have hV := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS q Q.fst
   have hVsnd : IsThickening V.snd := isThickening_snd_of_isTwoFibreProduct B S hS hq V hV
-  have hR := Bicategory.isTwoFibreProduct_reindexFst θ
-    (Bicategory.isTwoFibreProduct_pasteFst Q hQ V hV)
+  have hR := CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst θ
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ V hV)
   set E := AlgebraicStacks.twoFibreProductSquare B S hS (d ≫ j) m.outer
   have hE := AlgebraicStacks.isTwoFibreProduct_twoFibreProductSquare B S hS (d ≫ j) m.outer
-  let e := Bicategory.twoFibreProductPreHom hR E
+  let e := CategoryTheory.Bicategory.twoFibreProductPreHom hR E
   have := isEquivalence_homFunctor_preHom B S hS hE hR e
   obtain ⟨c₁, hc₁, hpm₁⟩ := exists_isThickening_baseChange_comp B S hS m d
   refine ⟨c₁ ≫ e.hom ≫ V.snd, isThickening_comp c₁ _ hc₁
@@ -221,7 +223,7 @@ theorem exists_isThickening_baseChange_outer (m : ThickeningMorphism i j hi hj)
 
 /-- If `g ∘ c = q ∘ f` with `c` and `q` homeomorphisms, then `g` is a closed map as soon as `f`
 is. -/
-theorem _root_.IsClosedMap.of_comp_eq_comp_isHomeomorph {X Y X' Y' : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.IsClosedMap.of_comp_eq_comp_isHomeomorph {X Y X' Y' : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace X'] [TopologicalSpace Y'] {f : X → Y} {g : X' → Y'}
     {c : X → X'} {q : Y → Y'} (hf : IsClosedMap f) (hc : IsHomeomorph c) (hq : IsHomeomorph q)
     (h : g ∘ c = q ∘ f) : IsClosedMap g := by
@@ -231,7 +233,7 @@ theorem _root_.IsClosedMap.of_comp_eq_comp_isHomeomorph {X Y X' Y' : Type*} [Top
 
 /-- If `g ∘ c = q ∘ f` with `c` and `q` homeomorphisms, then `g` is an open map as soon as `f`
 is. -/
-theorem _root_.IsOpenMap.of_comp_eq_comp_isHomeomorph {X Y X' Y' : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.IsOpenMap.of_comp_eq_comp_isHomeomorph {X Y X' Y' : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [TopologicalSpace X'] [TopologicalSpace Y'] {f : X → Y} {g : X' → Y'}
     {c : X → X'} {q : Y → Y'} (hf : IsOpenMap f) (hc : IsHomeomorph c) (hq : IsHomeomorph q)
     (h : g ∘ c = q ∘ f) : IsOpenMap g := by
@@ -389,3 +391,4 @@ end Items
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

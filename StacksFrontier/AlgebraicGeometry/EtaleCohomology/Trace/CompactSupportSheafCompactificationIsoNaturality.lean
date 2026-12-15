@@ -34,7 +34,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (kbar : Type u) [Field kbar] [Algebra k kbar] (j₁ j₂ : CompactificationOf (Over.mk f))
+  (kbar : Type u) [Field kbar] [Algebra k kbar] (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- Two squares pasted along an inverse; stated on variables. -/
 private theorem paste_inv_hom {C : Type*} [Category* C] {a b d a' b' d' : C}

@@ -102,8 +102,8 @@ that the transports below can all be made in `D(𝒪_X)` while the statement of 
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -126,28 +126,28 @@ the morphisms. The inclusion of `A` is fully faithful and commutes with the shif
 the vanishing both ways —
 `CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_ι` in one direction and
 faithfulness in the other — and it reflects the zero object. -/
-theorem isWeakTriangulatedGenerator_singleton_iff {C : Type*} [Category C] [Preadditive C]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff {C : Type*} [Category C] [Preadditive C]
     [HasShift C ℤ] (A : ObjectProperty C) [A.IsStableUnderShift ℤ] (E : A.FullSubcategory) :
-    (ObjectProperty.singleton E).IsWeakTriangulatedGenerator ↔
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)) ↔
       ∀ M : C, A M → (∀ (n : ℤ) (g : E.obj⟦n⟧ ⟶ M), g = 0) → IsZero M := by
   constructor
   · intro h M hM hzero
     have hz : IsZero (⟨M, hM⟩ : A.FullSubcategory) := by
-      refine h _ ((rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero E _).2 ?_)
+      refine h _ ((Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero E _).2 ?_)
       intro n g
       refine A.fullyFaithfulι.map_injective ?_
       rw [A.ι.map_zero, ← cancel_epi ((A.ι.commShiftIso (A := ℤ) n).inv.app E), comp_zero]
       exact hzero n _
     exact A.ι.map_isZero hz
   · exact fun h K hK => Stacks.Duality.isZero_of_isZero_ι_obj A K
-      (h K.obj K.property ((rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).1
-        (rightOrthogonal_shiftClosure_singleton_ι A hK)))
+      (h K.obj K.property ((Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_iff_forall_hom_eq_zero _ _).1
+        (Stacks.CategoryTheory.ObjectProperty.rightOrthogonal_shiftClosure_singleton_ι A hK)))
 
 /-- **A retract in a full subcategory, from a retract of the underlying objects.** The morphisms
 of a full subcategory are the morphisms of the ambient category, but the identification is not
 available to unification across the inclusion, so the two maps are transported by
 `CategoryTheory.Functor.FullyFaithful.preimage` and the equation by faithfulness. -/
-def retractOfι {C : Type*} [Category C] (A : ObjectProperty C) {X Y : A.FullSubcategory}
+def _root_.Stacks.CategoryTheory.ObjectProperty.retractOfι {C : Type*} [Category C] (A : ObjectProperty C) {X Y : A.FullSubcategory}
     (i : A.ι.obj X ⟶ A.ι.obj Y) (p : A.ι.obj Y ⟶ A.ι.obj X) (h : i ≫ p = 𝟙 (A.ι.obj X)) :
     Retract X Y where
   i := A.fullyFaithfulι.preimage i
@@ -168,7 +168,7 @@ This is the property [Stacks, Tag 09IS] asserts of a quasi-compact quasi-separat
 def HasPerfectGenerator (X : Scheme.{u}) : Prop :=
   ∃ E : Stacks.Duality.quasiCoherentDerivedCategory X,
     IsPerfect (X := X.toRingedSpace) E.obj ∧
-      (ObjectProperty.singleton E).IsWeakTriangulatedGenerator
+      (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E))
 
 /-- `D_QCoh(𝒪_Y)` is a triangulated subcategory of `D(𝒪_Y)`. -/
 private instance isTriangulated_derivedCategoryB_isQuasicoherent (Y : Scheme.{u}) :
@@ -240,7 +240,7 @@ theorem hasPerfectGenerator_of_iso_spec {Y : Scheme.{u}} {A : Type u} [CommRing 
     Stacks.Koszul.TwoOpens.isPerfect_derivedRestrict_koszulObject _ e.hom
   refine ⟨⟨_, Stacks.DerivedQCoh.AnyModel.isDQCoh_of_isPerfect
     (AlgebraicGeometry.Scheme.Modules.hasDerivedCategory Y) _ hEperf⟩, hEperf, ?_⟩
-  exact (ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _).2
+  exact (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ _).2
     (isZero_of_forall_hom_derivedRestrict_of_iso e _
       (Stacks.Duality.Affine.isZero_of_forall_hom_koszulObject_empty_eq_zero
         (fun i : Fin 0 => i.elim0)))
@@ -293,7 +293,7 @@ theorem hasPerfectGenerator_of_two_opens {Y : Scheme.{u}} [CompactSpace Y]
       (fun _ => inferInstance)
       (Stacks.Koszul.TwoOpens.isZero_of_rightOrthogonal_derivedPushforward_koszulObjectOn
         U V e f hf hUV)
-    exact ObjectProperty.retractOfι _ i p hip
+    exact CategoryTheory.ObjectProperty.retractOfι _ i p hip
 
 /-! ### The induction -/
 
@@ -437,7 +437,7 @@ theorem exists_isPerfect_isZero_iff_forall_hom_eq_zero (X : Scheme.{u}) [Compact
           (IsZero E ↔ ∀ (n : ℤ) (g : P⟦n⟧ ⟶ E), g = 0) := by
   obtain ⟨E, hEperf, hEgen⟩ := hasPerfectGenerator_of_qcqs X
   exact ⟨E.obj, hEperf, fun M hM => ⟨fun hz n g => hz.eq_of_tgt _ _,
-    (ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ E).1 hEgen M hM⟩⟩
+    (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_singleton_iff _ E).1 hEgen M hM⟩⟩
 
 end Stacks.DerivedQCoh.AnyModel
 

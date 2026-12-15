@@ -17,19 +17,21 @@ so it is the transpose of the identity followed by `R𝓗om(K, φ)`, and it is a
 * `AlgebraicGeometry.homTranspose_surjective`: `homTranspose` is surjective.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 
-variable (k : Type u) [Field k] (V : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (V : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **`homTranspose` is natural in the target**: `t_{φ ≫ χ} = t_φ ≫ R𝓗om(K, χ)`.  Both sides have
 the same class, by the naturality of [Stacks, Tag 08DK]
@@ -64,3 +66,4 @@ theorem homTranspose_eq_comp (K K' : DerivedCategory V.left.Modules) (φ : K ⟶
 end AlgebraicGeometry
 
 end
+end Stacks

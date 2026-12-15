@@ -36,7 +36,7 @@ open Stacks.Homology.HomologyRep in
 by the identification with the chart inverting `T₀` to the value of that cochain. -/
 theorem rep_zeroDimHomologyIso (R : Type u) [CommRing R] {d : ℤ}
     {h : (laurentCechComplex R 0 d).homology 0} {v : (laurentCechComplex R 0 d).X 0}
-    (H : Rep (laurentCechComplex R 0 d) 0 h v) :
+    (H : Homology.HomologyRep.Rep (laurentCechComplex R 0 d) 0 h v) :
     ConcreteCategory.hom (zeroDimHomologyIso R d).hom h = zeroDimCochainEquiv R d v := by
   obtain ⟨z, rfl, rfl⟩ := H
   have e1 : ConcreteCategory.hom ((laurentCechComplex R 0 d).isoHomologyπ 0 0 (by simp)
@@ -108,8 +108,8 @@ base change. -/
 theorem twistCohomologyIsoChartUnivZeroDim_baseChange (d : ℤ) (x : twistCohomology R 0 d 0) :
     ConcreteCategory.hom (twistCohomologyIsoChartUnivZeroDim S d).hom
         (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap 0 φ)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S 0) d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 0) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S 0) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 0) d)
           (twistBaseChangeFMap φ 0 d) 0) x) =
       baseChangeChart φ 0 d Set.univ
         (ConcreteCategory.hom (twistCohomologyIsoChartUnivZeroDim R d).hom x) := by
@@ -218,8 +218,8 @@ theorem zeroDim_degreeZero_baseChange (d : ℤ) (hd : 0 ≤ d) (x : twistCohomol
     LinearEquiv.ofEq _ _ (twistChart_univ_eq_empty_zeroDim S hd)
         (ConcreteCategory.hom (twistCohomologyIsoChartUnivZeroDim S d).hom
           (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap 0 φ)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S 0) d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 0) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S 0) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 0) d)
           (twistBaseChangeFMap φ 0 d) 0) x)) =
       baseChangeChart φ 0 d ∅ (LinearEquiv.ofEq _ _ (twistChart_univ_eq_empty_zeroDim R hd)
         (ConcreteCategory.hom (twistCohomologyIsoChartUnivZeroDim R d).hom x)) :=
@@ -236,8 +236,8 @@ theorem zeroDim_degreeTop_baseChange (d : ℤ) (hd : d < 0) (x : twistCohomology
     topDualEquiv S 0 d (LinearEquiv.ofEq _ _ (twistChart_univ_eq_negativeTwistPart_zeroDim S hd)
         (ConcreteCategory.hom (twistCohomologyIsoChartUnivZeroDim S d).hom
           (ConcreteCategory.hom (Stacks.Cohomology.CechIso.fMapCohomology (projModelMap 0 φ)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S 0) d)
-          (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 0) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading S 0) d)
+          (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R 0) d)
           (twistBaseChangeFMap φ 0 d) 0) x)))
         (baseChangeChart φ 0 (-d - (((0 : ℕ) : ℤ) + 1)) ∅ h) =
       φ (topDualEquiv R 0 d (LinearEquiv.ofEq _ _

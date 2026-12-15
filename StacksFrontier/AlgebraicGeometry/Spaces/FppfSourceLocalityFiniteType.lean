@@ -42,15 +42,17 @@ separately; see the introduction.
 * [Stacks Project, Tag 06EW](https://stacks.math.columbia.edu/tag/06EW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06EW.** Being locally of finite type, as a property of morphisms of algebraic spaces
 over `S`, is local on the source for the fppf topology. -/
@@ -61,9 +63,10 @@ instance isLocallyOfFiniteType_isLocalAtSource_fppf :
         IsLocallyOfFiniteType B S hS f.hom)
       (Topology.precoverage.{u, v} .fppf B S hS) :=
   isLocalAtSource_fppf_of_schemes B S hS
-    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

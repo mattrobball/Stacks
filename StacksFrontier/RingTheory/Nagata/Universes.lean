@@ -32,6 +32,7 @@ universe, and transporting along the resulting isomorphism.
 * [Stacks Project, Tag 032U](https://stacks.math.columbia.edu/tag/032U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -66,3 +67,4 @@ theorem IsNagataRing.of_essFiniteType {A : Type u} {B : Type v} [CommRing A] [Co
     (Algebra.EssFiniteType.submonoid A B) B hC
 
 end
+end Stacks

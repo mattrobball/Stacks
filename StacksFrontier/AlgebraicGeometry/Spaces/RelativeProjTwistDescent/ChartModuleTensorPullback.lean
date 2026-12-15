@@ -53,13 +53,15 @@ explicit, as for `AlgebraicGeometry.Space.representedSchemeTransition_naturality
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -168,7 +170,7 @@ private theorem map_comp_eq_of_inv_comp_eq {E D : Type*} [Category E] [Category 
     G.map et.hom ≫ G.map q ≫ G.map es.inv ≫ G.map ms = G.map mt ≫ G.map κ := by
   rw [← G.map_comp, ← G.map_comp, ← G.map_comp, ← G.map_comp, ← hm, Iso.hom_inv_id_assoc]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03EL for the inverse image along a morphism of the site**: for a morphism
 `g : V ⟶ U` of the big fppf site and quasi-coherent modules `M`, `N` on the scheme underlying
@@ -707,3 +709,4 @@ end Descent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

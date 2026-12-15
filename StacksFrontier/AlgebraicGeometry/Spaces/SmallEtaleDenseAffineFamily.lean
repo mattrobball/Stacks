@@ -38,26 +38,28 @@ cardinality at most `ℵ₀ * 2 ^ max ℵ₀ #Γ(U₀, ⊤)`, each of whose memb
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The chart of an étale morphism to a chart**: an object `W` of the site with an étale
 morphism `w : W ⟶ U₀` to the object underlying a chart `U₀` is a chart, through `U₀`. -/
 def SmallEtale.ofEtaleMap (U₀ : SmallEtale B S hS F) {W : BigFppfOver B S hS}
-    (w : W ⟶ U₀.obj.left) (hw : Etale ((BigFppfOver.toScheme B S hS).map w)) :
+    (w : W ⟶ U₀.obj.left) (hw : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w)) :
     SmallEtale B S hS F :=
   ⟨CostructuredArrow.mk (yoneda.map w ≫ U₀.obj.hom),
     etale_comp_of_scheme B S hS w U₀.obj.hom hw U₀.property⟩
 
 /-- The morphism of charts from the chart of an étale morphism to a chart to that chart. -/
 def SmallEtale.ofEtaleMapHom (U₀ : SmallEtale B S hS F) {W : BigFppfOver B S hS}
-    (w : W ⟶ U₀.obj.left) (hw : Etale ((BigFppfOver.toScheme B S hS).map w)) :
+    (w : W ⟶ U₀.obj.left) (hw : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w)) :
     SmallEtale.ofEtaleMap U₀ w hw ⟶ U₀ :=
   ObjectProperty.homMk (CostructuredArrow.homMk w rfl)
 
@@ -93,7 +95,7 @@ family `c`**, as soon as every affine chart with a morphism to `U₀` is isomorp
 `c`: the charts cut out by its affine opens cover it, and each maps to `U₀`. -/
 theorem SmallEtale.coverByImage_mem_of_hom {ι : Type*} (c : ι → SmallEtale B S hS F)
     (U₀ : SmallEtale B S hS F)
-    (hc : ∀ (W : SmallEtale B S hS F), (W ⟶ U₀) → IsAffine (chartScheme W) →
+    (hc : ∀ (W : SmallEtale B S hS F), (W ⟶ U₀) → AlgebraicGeometry.IsAffine (chartScheme W) →
       ∃ i, Nonempty (W ≅ c i))
     (V : SmallEtale B S hS F) (β : V ⟶ U₀) :
     Sieve.coverByImage (inducedFunctor c) V ∈ SmallEtale.topology B S hS F V := by
@@ -113,7 +115,7 @@ of `c`.  A chart whose structure morphism is surjective covers the final object
 theorem SmallEtale.isCoverDense_of_coversTop {ι : Type*}
     (c : ι → SmallEtale B S hS F) (U₀ : SmallEtale B S hS F)
     (hcov : (SmallEtale.topology B S hS F).CoversTop (fun _ : PUnit.{u + 2} => U₀))
-    (hc : ∀ (W : SmallEtale B S hS F), (W ⟶ U₀) → IsAffine (chartScheme W) →
+    (hc : ∀ (W : SmallEtale B S hS F), (W ⟶ U₀) → AlgebraicGeometry.IsAffine (chartScheme W) →
       ∃ i, Nonempty (W ≅ c i)) :
     (inducedFunctor c).IsCoverDense (SmallEtale.topology B S hS F) where
   is_cover W := by
@@ -129,33 +131,33 @@ theorem SmallEtale.isCoverDense_of_coversTop {ι : Type*}
 site, the small étale site of `F` has a dense family of affine charts, each of finite type over
 `U₀`, indexed by a type of cardinality at most `ℵ₀ * 2 ^ max ℵ₀ #Γ(U₀, ⊤)`. -/
 theorem SmallEtale.exists_denseAffineFamily
-    (U₀ : SmallEtale B S hS F) [IsAffine (chartScheme U₀)]
+    (U₀ : SmallEtale B S hS F) [AlgebraicGeometry.IsAffine (chartScheme U₀)]
     (hcov : (SmallEtale.topology B S hS F).CoversTop (fun _ : PUnit.{u + 2} => U₀)) :
     ∃ (ι : Type u) (c : ι → SmallEtale B S hS F),
       (inducedFunctor c).IsCoverDense (SmallEtale.topology B S hS F) ∧
       #ι ≤ ℵ₀ * 2 ^ max ℵ₀ #Γ(chartScheme U₀, ⊤) ∧
-      ∀ i, IsAffine (chartScheme (c i)) ∧
-        ∃ f : chartScheme (c i) ⟶ chartScheme U₀, LocallyOfFiniteType f := by
+      ∀ i, AlgebraicGeometry.IsAffine (chartScheme (c i)) ∧
+        ∃ f : chartScheme (c i) ⟶ chartScheme U₀, AlgebraicGeometry.LocallyOfFiniteType f := by
   obtain ⟨I, V, hI, hV⟩ := exists_index_affineFiniteTypeOver (chartScheme U₀)
-  let ι := {x : I // B.Contains (V x).obj ∧ Etale (V x).hom}
+  let ι := {x : I // B.Contains (V x).obj ∧ AlgebraicGeometry.Etale (V x).hom}
   let W : ι → BigFppfOver B S hS := fun x =>
     siteObject B S hS x.property.1 ((V x.val).hom ≫ B.inclusion.map U₀.obj.left.hom)
   have hw : ∀ x : ι, ∃ w : W x ⟶ U₀.obj.left,
       (BigFppfOver.toScheme B S hS).map w = (V x.val).hom := fun x =>
     BigFppfOver.exists_hom_of_comp_eq B S hS (X := W x) (Y := U₀.obj.left) (V x.val).hom rfl
   choose w hw using hw
-  have hetW : ∀ x : ι, Etale ((BigFppfOver.toScheme B S hS).map (w x)) := fun x => by
+  have hetW : ∀ x : ι, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (w x)) := fun x => by
     rw [hw x]
     exact x.property.2
   let c : ι → SmallEtale B S hS F := fun x => SmallEtale.ofEtaleMap U₀ (w x) (hetW x)
   refine ⟨ι, c, ?_, (Cardinal.mk_subtype_le _).trans hI, fun x => ⟨(V x.val).isAffine,
     (V x.val).hom, (V x.val).locallyOfFiniteType⟩⟩
   refine SmallEtale.isCoverDense_of_coversTop c U₀ hcov (fun W' β hW' => ?_)
-  have hβet : Etale (chartSchemeMap β) := etale_toScheme_toOver_map B S hS F β
+  have hβet : AlgebraicGeometry.Etale (chartSchemeMap β) := etale_toScheme_toOver_map B S hS F β
   obtain ⟨x, e, he⟩ := hV ⟨chartScheme W', chartSchemeMap β, hW', inferInstance⟩
   have hcont : B.Contains (V x).obj :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact e.hom) W'.obj.left.left.property
-  have het : Etale (V x).hom := by
+  have het : AlgebraicGeometry.Etale (V x).hom := by
     rw [← he]
     infer_instance
   let x' : ι := ⟨x, hcont, het⟩
@@ -171,3 +173,4 @@ theorem SmallEtale.exists_denseAffineFamily
   exacts [e.inv_hom_id, e.hom_inv_id]
 
 end AlgebraicGeometry.Space
+end Stacks

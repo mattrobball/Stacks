@@ -54,17 +54,19 @@ it is infrastructure inside the instantiation of Stacks 0BGY used by Stacks 0BHB
 * [Stacks Project, Tag 0BGU](https://stacks.math.columbia.edu/tag/0BGU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ClosedPointNeighborhoods
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {n : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {n : ℕ}
     (D : ClosedPointNeighborhoods B S hS n)
 
 /-- Precomposing a closed immersion of algebraic spaces with an isomorphism gives a closed
@@ -73,22 +75,22 @@ private theorem isClosedImmersion_comp_of_isIso {X Y Z : (BigFppfOver B S hS)ᵒ
     (g : X ⟶ Y) [IsIso g] {f : Y ⟶ Z} (hf : IsClosedImmersion B S hS f) :
     IsClosedImmersion B S hS (g ≫ f) := by
   have _ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   exact MorphismProperty.RespectsIso.precomp
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g _ hf
 
 /-- The canonical morphism `Spec κ(uᵢ) ⟶ X` is étale-locally reduced on its source. -/
 private theorem hasEtaleLocalProperty_isReduced_residualObject (i : Fin n) :
     HasEtaleLocalProperty B S hS (yoneda.obj (D.residualObject i))
-      (fun Y : Scheme.{u} => IsReduced Y) :=
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) :=
   hasEtaleLocalProperty_of_representable B S hS (yoneda.obj (D.residualObject i))
-    (fun Y : Scheme.{u} => IsReduced Y) (D.residualObject i) (Iso.refl _)
-    (inferInstanceAs (IsReduced
-      (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point)))))
+    (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) (D.residualObject i) (Iso.refl _)
+    (inferInstanceAs (AlgebraicGeometry.IsReduced
+      (AlgebraicGeometry.Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point)))))
 
 /-- **The residue-field point of the distinguished point of the `i`th chosen neighborhood is a
 residual space of the space at the `i`th chosen point.** The morphism `Spec κ(uᵢ) ⟶ X` is a
@@ -99,9 +101,9 @@ theorem isResidualSpaceAt_residualToSpace (i : Fin n) :
   ⟨isAlgebraicSpace_yoneda B S hS _, (D.neighborhood i).mono_residueField,
     D.hasEtaleLocalProperty_isReduced_residualObject i,
     hasEtaleLocalProperty_of_representable B S hS (yoneda.obj (D.residualObject i))
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y) (D.residualObject i) (Iso.refl _)
-      (inferInstanceAs (IsLocallyNoetherian
-        (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))),
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) (D.residualObject i) (Iso.refl _)
+      (inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian
+        (AlgebraicGeometry.Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point))))),
     D.nonempty_points_residualObject i, D.subsingleton_points_residualObject i,
     D.pointsMap_residualToSpace i⟩
 
@@ -215,13 +217,14 @@ theorem pointSubspace_eq_reducedClosedSubspace (i : Fin n) :
     (D.isClosed_point i) (D.pointSubspace i) (D.isClosedSubspace_pointSubspace i)
     (D.range_pointsMap_ι_pointSubspace i) <|
     hasEtaleLocalProperty_of_representable B S hS (D.pointSubspace i).toFunctor
-      (fun Y : Scheme.{u} => IsReduced Y) (D.residualObject i)
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) (D.residualObject i)
       (asIso (Subfunctor.toRange (D.residualToSpace i))).symm
-      (inferInstanceAs (IsReduced
-        (Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point)))))
+      (inferInstanceAs (AlgebraicGeometry.IsReduced
+        (AlgebraicGeometry.Spec (.of ((D.neighborhood i).scheme.left.obj.residueField (D.neighborhood i).point)))))
 
 end ClosedPointNeighborhoods
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

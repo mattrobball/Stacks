@@ -24,9 +24,9 @@ injectives and any tower of short exact sequences.
 * `AlgebraicGeometry.Space.idealPowTowerShortComplex`: the tower of `F/IⁿF`, and its exactness.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -69,38 +69,38 @@ namespace AlgebraicGeometry.Space
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
-  (I : IdealSheaves B S hS X.obj X.property) (M : Modules.{u, u} B S hS X.obj X.property)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (I : Stacks.AlgebraicGeometry.Space.IdealSheaves B S hS X.obj X.property) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
 
 /-- **The tower `0 → IⁿM/Iⁿ⁺¹M → M/Iⁿ⁺¹M → M/IⁿM → 0`**, as the third-isomorphism short
 complex of `Iⁿ⁺¹M ⊆ IⁿM ⊆ M`. -/
-abbrev idealPowTowerShortComplex (n : ℕ) : ShortComplex (Modules.{u, u} B S hS X.obj X.property) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex (n : ℕ) : ShortComplex (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :=
   Stacks.Abelian.cokernelCompShortComplex
-    (Stacks.SheafOfModules.Submodule.homOfLE (idealPowSubmodule_succ_le I n M))
-    (idealPowSubmodule I n M).ι
+    (Stacks.SheafOfModules.Submodule.homOfLE (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_succ_le I n M))
+    (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I n M).ι
 
 /-- The sequence `0 → IⁿM/Iⁿ⁺¹M → M/Iⁿ⁺¹M → M/IⁿM → 0` is short exact. -/
-theorem idealPowTowerShortComplex_shortExact (n : ℕ) :
-    (idealPowTowerShortComplex I M n).ShortExact :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex_shortExact (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex I M n).ShortExact :=
   Stacks.Abelian.cokernelCompShortComplex_shortExact _ _
 
 /-- The left term of the tower is the graded piece. -/
-theorem idealPowTowerShortComplex_X₁ (n : ℕ) :
-    (idealPowTowerShortComplex I M n).X₁ = idealPowGradedPiece I M n :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex_X₁ (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex I M n).X₁ = Stacks.AlgebraicGeometry.Space.idealPowGradedPiece I M n :=
   rfl
 
 /-- The right term of the `n + 1`-st stage is the middle term of the `n`-th. -/
-def idealPowTowerShortComplexX₃Iso (n : ℕ) :
-    (idealPowTowerShortComplex I M (n + 1)).X₃ ≅ (idealPowTowerShortComplex I M n).X₂ :=
+def _root_.Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplexX₃Iso (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex I M (n + 1)).X₃ ≅ (Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex I M n).X₂ :=
   (cokernelIsoOfEq (Stacks.SheafOfModules.Submodule.homOfLE_comp_ι
-    (idealPowSubmodule_succ_le I n M))).symm
+    (Stacks.AlgebraicGeometry.Space.idealPowSubmodule_succ_le I n M))).symm
 
 /-- `M/I⁰M = 0`. -/
-theorem isZero_idealPowTowerShortComplex_zero_X₃ : IsZero (idealPowTowerShortComplex I M 0).X₃ := by
-  have : Epi (idealPowSubmodule I 0 M).ι := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_idealPowTowerShortComplex_zero_X₃ : IsZero (Stacks.AlgebraicGeometry.Space.idealPowTowerShortComplex I M 0).X₃ := by
+  have : Epi (Stacks.AlgebraicGeometry.Space.idealPowSubmodule I 0 M).ι := by
     refine ⟨fun {Z} g h hgh => ?_⟩
-    rw [← Category.id_comp g, ← idealPowZeroSection_ι I M, Category.assoc, hgh,
-      ← Category.assoc, idealPowZeroSection_ι, Category.id_comp]
+    rw [← Category.id_comp g, ← Stacks.AlgebraicGeometry.Space.idealPowZeroSection_ι I M, Category.assoc, hgh,
+      ← Category.assoc, Stacks.AlgebraicGeometry.Space.idealPowZeroSection_ι, Category.id_comp]
   exact isZero_cokernel_of_epi _
 
 end AlgebraicGeometry.Space

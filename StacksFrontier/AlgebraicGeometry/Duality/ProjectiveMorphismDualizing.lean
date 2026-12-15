@@ -46,7 +46,7 @@ H-projective `X` over `k`.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -69,14 +69,14 @@ For `K ∈ D_QCoh(𝒪_{Spec A})` isomorphic to `ω̃_A[0]`, the twisted inverse
 dualizing complex on `X`. -/
 theorem isDualizingComplex_twistedInverseImage_of_isProjectiveMorphism {A : CommRingCat.{u}}
     [IsNoetherianRing A] (ωA : ModuleCat.{u} A) (hωA : IsDualizingRingModule A ωA)
-    {X : Scheme.{u}} (f : X ⟶ Spec A) [IsProper f] (hf : IsProjectiveMorphism f)
+    {X : Scheme.{u}} (f : X ⟶ Spec A) [IsProper f] (hf : AlgebraicGeometry.IsProjectiveMorphism f)
     (K : quasiCoherentDerivedCategory (Spec A))
     (e : K.obj ≅ (DerivedCategory.singleFunctor _ 0).obj ((tilde.functor A).obj ωA)) :
-    letI := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
+    letI := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     IsDualizingComplex ((twistedInverseImage f
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)).obj K).obj := by
-  let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
+  let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward f
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   -- reduce to `K = ω̃_A[0]` on the nose
   let K' : quasiCoherentDerivedCategory (Spec A) :=
@@ -95,24 +95,24 @@ theorem isDualizingComplex_twistedInverseImage_of_isProjectiveMorphism {A : Comm
   subst hip
   rcases n with _ | m
   · -- `ℙ⁰_A ⟶ Spec(A)` is an isomorphism, so `f` is a closed immersion
-    have : IsClosedImmersion (i ≫ (projectiveSpaceOver 0 (Spec A) ↘ Spec A)) := inferInstance
+    have : IsClosedImmersion (i ≫ (AlgebraicGeometry.projectiveSpaceOver 0 (Spec A) ↘ Spec A)) := inferInstance
     exact isDualizingComplex_rightAdjoint_of_isClosedImmersion _
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _) _
       (twistedInverseImageAdjunction _ (isQuasicoherent_homology_derivedPushforward_of_qcqs _))
       K' (isBoundedBelow_of_isDualizingComplex _ hK') hK'
-  · set p := projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A
-    have : IsProper p := isProper_projectiveSpaceOver _ _
-    have : IsLocallyNoetherian (projectiveSpaceOver (m + 1) (Spec A)) :=
+  · set p := AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec A) ↘ Spec A
+    have : IsProper p := AlgebraicGeometry.isProper_projectiveSpaceOver _ _
+    have : IsLocallyNoetherian (AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec A)) :=
       LocallyOfFiniteType.isLocallyNoetherian p
-    have : CompactSpace (projectiveSpaceOver (m + 1) (Spec A)) :=
+    have : CompactSpace (AlgebraicGeometry.projectiveSpaceOver (m + 1) (Spec A)) :=
       QuasiCompact.compactSpace_of_compactSpace p
-    let := isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
+    let := AlgebraicGeometry.isLeftAdjoint_qcqsQuasiCoherentDerivedPushforward p
     obtain ⟨e₁⟩ :=
-      RationalSingularitySituation.nonempty_twistedInverseImage_iso_tensor_of_hasRightDual
+      AlgebraicGeometry.RationalSingularitySituation.nonempty_twistedInverseImage_iso_tensor_of_hasRightDual
         A m (fun L hL => nonempty_hasRightDual_of_isCompactObject (Spec A) L hL) K'
     obtain ⟨E₀, hE₀, ⟨e₂⟩⟩ :=
-      RationalSingularitySituation.exists_twistedInverseImage_derivedStructureSheaf_iso_shift A m
-    open RationalSingularitySituation in
+      AlgebraicGeometry.RationalSingularitySituation.exists_twistedInverseImage_derivedStructureSheaf_iso_shift A m
+    open _root_.Stacks.AlgebraicGeometry.RationalSingularitySituation in
     have hP := isDualizingComplex_twistedInverseImage_projectiveSpaceOver_of_isos
       m ωA hωA K' rfl E₀ hE₀ e₁ e₂
     exact isDualizingComplex_twistedInverseImage_comp_of_isClosedImmersion i p K'
@@ -122,7 +122,7 @@ theorem isDualizingComplex_twistedInverseImage_of_isProjectiveMorphism {A : Comm
 dualizing complex** ([Stacks, Tag 0A87]). -/
 theorem isDualizingComplex_dualizingComplexOverField_of_isProjectiveMorphism {k : Type u}
     [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) [IsProper f]
-    (hf : IsProjectiveMorphism f) :
+    (hf : AlgebraicGeometry.IsProjectiveMorphism f) :
     haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
     IsDualizingComplex (dualizingComplexOverField f).obj :=
   isDualizingComplex_twistedInverseImage_of_isProjectiveMorphism

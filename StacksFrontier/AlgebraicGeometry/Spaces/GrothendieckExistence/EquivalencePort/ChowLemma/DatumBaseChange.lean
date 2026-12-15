@@ -7,11 +7,15 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.PointsBaseChange
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointTopologyEtaleOpen
 public import StacksFrontier.AlgebraicGeometry.SectionRatioNoAmple.Pullback
 
+namespace Stacks
 namespace CategoryTheory.Limits.IsPullback.C1573
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 end CategoryTheory.Limits.IsPullback.C1573
 namespace CategoryTheory.Limits.C1573
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 end CategoryTheory.Limits.C1573
 namespace AlgebraicGeometry.Space.C1573.ChowDatum
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573.ChowDatum
 
 /-!
@@ -30,13 +34,13 @@ Noetherian approximation to `X ⟶ Y` itself.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u
 
 namespace CategoryTheory.Limits
 
-open _root_.CategoryTheory.Limits.C1573 _root_.AlgebraicGeometry.C1573
+open _root_.Stacks.CategoryTheory.Limits.C1573 _root_.Stacks.AlgebraicGeometry.C1573
 /-- **Base change commutes with fibre products.** Let `p : X ⟶ X₀` and let `P₀ = B₀ ×_{X₀} C₀`.
 If `B`, `C` and `P` are the base changes of `B₀`, `C₀` and `P₀` along `p`, then `P = B ×_X C`. -/
 theorem IsPullback.C1573.of_baseChange {C' : Type*} [Category C'] {X X₀ B₀ C₀ P₀ B C P : C'}
@@ -86,7 +90,7 @@ theorem C1573.isPullback_pullbackMap_left {C' : Type*} [Category C'] [HasPullbac
 /-- A square over the base change `pullback.map` of a fibre product, given by a lift into it. -/
 private theorem isPullback_lift_pullbackMap {C' : Type*} [Category C'] [HasPullbacks C']
     {V V₀ Z T E E₀ : C'} (g : V ⟶ V₀) (pV₀ : V₀ ⟶ T) (pZ : Z ⟶ T) (pV : V ⟶ T)
-    (hg : pV = g ≫ pV₀) (e : E ⟶ E₀) (c₀ : E₀ ⟶ pullback pV₀ pZ) (a : E ⟶ V)
+    (hg : pV = g ≫ pV₀) (e : E ⟶ E₀) (c₀ : E₀ ⟶ Limits.pullback pV₀ pZ) (a : E ⟶ V)
     (h : a ≫ pV = (e ≫ c₀ ≫ pullback.snd _ _) ≫ pZ)
     (hsq : IsPullback a e g (c₀ ≫ pullback.fst _ _)) :
     IsPullback (pullback.lift a (e ≫ c₀ ≫ pullback.snd _ _) h) e
@@ -103,8 +107,8 @@ end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-  _root_.CategoryTheory.Limits.C1573
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+  _root_.Stacks.CategoryTheory.Limits.C1573
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- **Base change of a Chow datum along an affine morphism.** Let `X ⟶ X₀` be the base change of
@@ -288,7 +292,7 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
     rw [Category.assoc, Category.assoc, ← pullback.condition, reassoc_of% d₀.hc1, hVw]
     exact (reassoc_of% hTVVsch.w) _
   set cS : (BigFppfOver.toScheme B S hS).obj TV ⟶
-      pullback (B.inclusion.map V.hom) (B.inclusion.map d₀.Z₂.hom) :=
+      Limits.pullback (B.inclusion.map V.hom) (B.inclusion.map d₀.Z₂.hom) :=
     pullback.lift _ _ hcw with hcSdef
   set mVZ := pullback.map (B.inclusion.map V.hom) (B.inclusion.map d₀.Z₂.hom)
     (B.inclusion.map d₀.V.hom) (B.inclusion.map d₀.Z₂.hom) ((BigFppfOver.toScheme B S hS).map vV)
@@ -328,3 +332,4 @@ theorem C1573.ChowDatum.baseChange [IsAffine S] {X₀ X : AlgebraicSpaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

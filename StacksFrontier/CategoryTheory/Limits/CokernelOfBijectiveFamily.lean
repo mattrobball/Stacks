@@ -38,6 +38,7 @@ available one `Z₁` at a time.
   them.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -160,3 +161,4 @@ noncomputable def isColimitCokernelCoforkOfDescent {D : Type*} [Category* D] [Ha
 end CategoryTheory.Limits
 
 end
+end Stacks

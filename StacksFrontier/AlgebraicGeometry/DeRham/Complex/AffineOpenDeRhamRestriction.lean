@@ -203,7 +203,7 @@ theorem formsSectionsIso_inv_restrict (e : U ≤ f ⁻¹ᵁ V) (e' : U' ≤ f �
       |>.homogeneousProdLeft_naturality (homOfLE h).op p _).trans ?_
     congr 1
     funext i
-    exact _root_.AlgebraicGeometry.SheafOfModules.exactOne_map (Scheme.Hom.deRhamAlgebras f)
+    exact SheafOfModules.exactOne_map (Scheme.Hom.deRhamAlgebras f)
       (homOfLE h).op (c i)
   refine eq_of_smul_ιMulti_d (f.appLE V U e) p
     (fun y ↦ (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).presheaf.map (homOfLE h).op

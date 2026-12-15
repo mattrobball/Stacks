@@ -31,8 +31,8 @@ in degree zero.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ abbrev derivedTensorProduct :
 /-- `L[-n] ⊗ᴸ L'[n] ≅ 𝒪_X` when `L ⊗ L' ≅ 𝒪_X` and `L'` is finite locally free. -/
 def derivedTensorSingleShiftIso (L L' : X.Modules)
     (hL' : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) L')
-    (e : Scheme.Modules.tensorObjRingedSpace X L L' ≅ SheafOfModules.unit X.ringCatSheaf)
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L' ≅ SheafOfModules.unit X.ringCatSheaf)
     (n : ℤ) :
     ((derivedTensor X).obj ((DerivedCategory.singleFunctor X.Modules n).obj L)).obj
         ((DerivedCategory.singleFunctor X.Modules (-n)).obj L') ≅
@@ -72,7 +72,7 @@ def derivedTensorSingleShiftIso (L L' : X.Modules)
     (shiftFunctor _ (-n)).mapIso
       ((Functor.commShiftIso (self := T.commShift_right A) (T.tensor.obj A) n).app B) ≪≫
     (shiftFunctorCompIsoId (DerivedCategory X.Modules) n (-n) (add_neg_cancel n)).app _ ≪≫
-    (nonempty_derivedTensorSingleIso X T L L' hL').some ≪≫
+    (AlgebraicGeometry.nonempty_derivedTensorSingleIso X T L L' hL').some ≪≫
     (DerivedCategory.singleFunctor X.Modules 0).mapIso e
 
 /-- `L[-m] ⊗ᴸ L'[-n] ≅ (L ⊗ L')[-(m + n)]` when `L'` is finite locally free. -/
@@ -82,7 +82,7 @@ def derivedTensorSingleSingleIso (L L' : X.Modules)
     ((derivedTensor X).obj ((DerivedCategory.singleFunctor X.Modules m).obj L)).obj
         ((DerivedCategory.singleFunctor X.Modules n).obj L') ≅
       (DerivedCategory.singleFunctor X.Modules (m + n)).obj
-        (Scheme.Modules.tensorObjRingedSpace X L L') :=
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L') :=
   let T := derivedTensorProduct (X := X)
   let A := (DerivedCategory.singleFunctor X.Modules 0).obj L
   let B := (DerivedCategory.singleFunctor X.Modules 0).obj L'
@@ -96,19 +96,19 @@ def derivedTensorSingleSingleIso (L L' : X.Modules)
     (shiftFunctor _ (-m)).mapIso
       ((Functor.commShiftIso (self := T.commShift_right A) (T.tensor.obj A) (-n)).app B) ≪≫
     ((shiftFunctorAdd' (DerivedCategory X.Modules) (-n) (-m) (-(m + n)) (by lia)).app _).symm ≪≫
-    (shiftFunctor _ (-(m + n))).mapIso (nonempty_derivedTensorSingleIso X T L L' hL').some ≪≫
+    (shiftFunctor _ (-(m + n))).mapIso (AlgebraicGeometry.nonempty_derivedTensorSingleIso X T L L' hL').some ≪≫
     ((DerivedCategory.singleFunctors X.Modules).shiftIso (-(m + n)) (m + n) 0 (by lia)).app _
 
 /-- **Cancellation of a shifted invertible module.** If `ω ⊗ᴸ L[-n] ≅ 𝒪_X` in `D(𝒪_X)`, where
 `L ⊗ L' ≅ 𝒪_X` with `L'` finite locally free, then `ω ≅ L'[n]`. -/
 def isoSingleFunctorOfDerivedTensorIso (ω : DerivedCategory X.Modules) (L L' : X.Modules)
     (hL' : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) L')
-    (e : Scheme.Modules.tensorObjRingedSpace X L L' ≅ SheafOfModules.unit X.ringCatSheaf)
+    (e : AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X L L' ≅ SheafOfModules.unit X.ringCatSheaf)
     (n : ℤ)
     (h : ((derivedTensor X).obj ω).obj ((DerivedCategory.singleFunctor X.Modules n).obj L) ≅
       (DerivedCategory.singleFunctor X.Modules 0).obj (SheafOfModules.unit X.ringCatSheaf)) :
     ω ≅ (DerivedCategory.singleFunctor X.Modules (-n)).obj L' :=
-  letI := Scheme.Modules.canonicalDerivedMonoidal X
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X
   let A := (DerivedCategory.singleFunctor X.Modules n).obj L
   let B := (DerivedCategory.singleFunctor X.Modules (-n)).obj L'
   have e' : A ⊗ B ≅ 𝟙_ (DerivedCategory X.Modules) := derivedTensorSingleShiftIso L L' hL' e n

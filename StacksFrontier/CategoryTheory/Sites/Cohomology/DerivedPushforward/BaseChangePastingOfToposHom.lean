@@ -133,9 +133,9 @@ theorem squareComparison_paste {DY DY' DY'' DX DX' DX'' : Type*}
 
 section Paste
 
-variable {X : RingedSite.{uC, vC, wC}} {X' : RingedSite.{uC', vC', wC'}}
-  {X'' : RingedSite.{uC'', vC'', wC''}} {Y : RingedSite.{uD, vD, wD}}
-  {Y' : RingedSite.{uD', vD', wD'}} {Y'' : RingedSite.{uD'', vD'', wD''}}
+variable {X : AlgebraicGeometry.RingedSite.{uC, vC, wC}} {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}}
+  {X'' : AlgebraicGeometry.RingedSite.{uC'', vC'', wC''}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
+  {Y' : AlgebraicGeometry.RingedSite.{uD', vD', wD'}} {Y'' : AlgebraicGeometry.RingedSite.{uD'', vD'', wD''}}
   [X.J.HasSheafCompose (forget RingCat.{wC})]
   [X'.J.HasSheafCompose (forget RingCat.{wC'})]
   [X''.J.HasSheafCompose (forget RingCat.{wC''})]
@@ -262,7 +262,7 @@ end Paste
 
 section TwoIso
 
-variable {X' : RingedSite.{uC', vC', wC'}} {Y : RingedSite.{uD, vD, wD}}
+variable {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
   [X'.J.HasSheafCompose (forget RingCat.{wC'})] [Y.J.HasSheafCompose (forget RingCat.{wD})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{wC'} RingCat.{wC'})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{wD} RingCat.{wD})]
@@ -274,8 +274,8 @@ variable {X' : RingedSite.{uC', vC', wC'}} {Y : RingedSite.{uD, vD, wD}}
 
 /-- The inverse of the derived pullback isomorphism of the inverse of a 2-isomorphism is the
 derived pullback isomorphism of the 2-isomorphism. -/
-theorem derivedPullbackIsoOfTwoIso_symm_inv_app {m₁ m₂ : RingedToposHom X' Y}
-    (s : RingedToposHom.TwoIso m₁ m₂) (N :
+theorem derivedPullbackIsoOfTwoIso_symm_inv_app {m₁ m₂ : AlgebraicGeometry.RingedToposHom X' Y}
+    (s : AlgebraicGeometry.RingedToposHom.TwoIso m₁ m₂) (N :
       DerivedCategory (SheafOfModules.{wD} (SheafOfModules.Tensor.ringSheaf Y.O))) :
     (derivedPullbackIsoOfTwoIso s.symm).inv.app N = (derivedPullbackIsoOfTwoIso s).hom.app N := by
   rw [derivedPullbackIsoOfTwoIso_symm]
@@ -285,9 +285,9 @@ end TwoIso
 
 section Horizontal
 
-variable {X : RingedSite.{uC, vC, wC}} {X' : RingedSite.{uC', vC', wC'}}
-  {X'' : RingedSite.{uC'', vC'', wC''}} {Y : RingedSite.{uD, vD, wD}}
-  {Y' : RingedSite.{uD', vD', wD'}} {Y'' : RingedSite.{uD'', vD'', wD''}}
+variable {X : AlgebraicGeometry.RingedSite.{uC, vC, wC}} {X' : AlgebraicGeometry.RingedSite.{uC', vC', wC'}}
+  {X'' : AlgebraicGeometry.RingedSite.{uC'', vC'', wC''}} {Y : AlgebraicGeometry.RingedSite.{uD, vD, wD}}
+  {Y' : AlgebraicGeometry.RingedSite.{uD', vD', wD'}} {Y'' : AlgebraicGeometry.RingedSite.{uD'', vD'', wD''}}
   [X.J.HasSheafCompose (forget RingCat.{wC})]
   [X'.J.HasSheafCompose (forget RingCat.{wC'})]
   [X''.J.HasSheafCompose (forget RingCat.{wC''})]
@@ -318,9 +318,9 @@ variable {X : RingedSite.{uC, vC, wC}} {X' : RingedSite.{uC', vC', wC'}}
   [IsGrothendieckAbelian.{wC'} (SheafOfModules.{wC'} (SheafOfModules.Tensor.ringSheaf X'.O))]
   [IsGrothendieckAbelian.{wC''} (SheafOfModules.{wC''} (SheafOfModules.Tensor.ringSheaf X''.O))]
 
-variable (f : RingedToposHom X Y) (f' : RingedToposHom X' Y') (f'' : RingedToposHom X'' Y'')
-  (g : RingedToposHom X' X) (g' : RingedToposHom X'' X') (h : RingedToposHom Y' Y)
-  (h' : RingedToposHom Y'' Y')
+variable (f : AlgebraicGeometry.RingedToposHom X Y) (f' : AlgebraicGeometry.RingedToposHom X' Y') (f'' : AlgebraicGeometry.RingedToposHom X'' Y'')
+  (g : AlgebraicGeometry.RingedToposHom X' X) (g' : AlgebraicGeometry.RingedToposHom X'' X') (h : AlgebraicGeometry.RingedToposHom Y' Y)
+  (h' : AlgebraicGeometry.RingedToposHom Y'' Y')
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{wC})]
   [X'.J.HasSheafCompose (forget AddCommGrpCat.{wC'})]
@@ -339,16 +339,16 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat.{wC})]
 inverse of the rectangle's 2-isomorphism: it is the composite of the derived pullback isomorphisms
 of the five pieces the rectangle's 2-isomorphism is pasted from. -/
 theorem derivedPullbackIsoOfTwoIso_pasteHorizontal_symm_inv_app
-    (s : RingedToposHom.TwoIso (h.comp f') (f.comp g))
-    (s' : RingedToposHom.TwoIso (h'.comp f'') (f'.comp g')) (N :
+    (s : AlgebraicGeometry.RingedToposHom.TwoIso (h.comp f') (f.comp g))
+    (s' : AlgebraicGeometry.RingedToposHom.TwoIso (h'.comp f'') (f'.comp g')) (N :
       DerivedCategory (SheafOfModules.{wD} (SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.pasteHorizontal s s').symm).inv.app N =
-      (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator f'' h' h)).inv.app N ≫
+    (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal s s').symm).inv.app N =
+      (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator f'' h' h)).inv.app N ≫
         (derivedPullbackIsoOfTwoIso (s'.whiskerRight h)).hom.app N ≫
-        (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator g' f' h)).hom.app N ≫
+        (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator g' f' h)).hom.app N ≫
         (derivedPullbackIsoOfTwoIso (s.whiskerLeft g')).hom.app N ≫
-        (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator g' g f)).inv.app N := by
-  rw [derivedPullbackIsoOfTwoIso_symm_inv_app, RingedToposHom.TwoIso.pasteHorizontal,
+        (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator g' g f)).inv.app N := by
+  rw [derivedPullbackIsoOfTwoIso_symm_inv_app, AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal,
     derivedPullbackIsoOfTwoIso_trans, derivedPullbackIsoOfTwoIso_trans,
     derivedPullbackIsoOfTwoIso_trans, derivedPullbackIsoOfTwoIso_trans,
     derivedPullbackIsoOfTwoIso_symm, derivedPullbackIsoOfTwoIso_symm]
@@ -386,15 +386,15 @@ unbounded `Rf_*` exist at free universes (see the implementation notes of
 `StacksFrontier/CategoryTheory/Sites/Cohomology/DerivedPushforward/Existence.lean`). -/
 @[stacks 0E47]
 theorem derivedBaseChangeMapOfTwoIso_horizontal
-    (s : RingedToposHom.TwoIso (h.comp f') (f.comp g))
-    (s' : RingedToposHom.TwoIso (h'.comp f'') (f'.comp g')) (K :
+    (s : AlgebraicGeometry.RingedToposHom.TwoIso (h.comp f') (f.comp g))
+    (s' : AlgebraicGeometry.RingedToposHom.TwoIso (h'.comp f'') (f'.comp g')) (K :
       DerivedCategory (SheafOfModules.{wC} (SheafOfModules.Tensor.ringSheaf X.O))) :
     (derivedPullbackCompIso h' h).inv.app ((derivedPushforward f).obj K) ≫
         (derivedPullback h').map (derivedBaseChangeMapOfTwoIso f g f' h s K) ≫
         derivedBaseChangeMapOfTwoIso f' g' f'' h' s' ((derivedPullback g).obj K) ≫
         (derivedPushforward f'').map ((derivedPullbackCompIso g' g).hom.app K) =
       derivedBaseChangeMapOfTwoIso f (g.comp g') f'' (h.comp h')
-        (RingedToposHom.TwoIso.pasteHorizontal s s') K :=
+        (AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal s s') K :=
   derivedBaseChangeMap_paste_of_iso (derivedAdjunction f) (derivedAdjunction f')
     (derivedAdjunction f'') (derivedPullbackCompIso h' h) (derivedPullbackCompIso g' g)
     (derivedPullbackCompIsoLeft f'' h') (derivedPullbackIsoOfTwoIso s'.symm)
@@ -402,15 +402,15 @@ theorem derivedBaseChangeMapOfTwoIso_horizontal
     (derivedPullbackCompIsoLeft f' h) (derivedPullbackIsoOfTwoIso s.symm)
     (derivedPullbackCompIso g f)
     (derivedPullbackCompIsoLeft f'' (h.comp h'))
-    (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.pasteHorizontal s s').symm)
+    (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal s s').symm)
     (derivedPullbackCompIso (g.comp g') f)
     (derivedPullbackCompIso (h'.comp f'') h) (derivedPullbackCompIso (f'.comp g') h)
     (derivedPullbackCompIso g' (h.comp f')) (derivedPullbackCompIso g' (f.comp g))
-    (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator f'' h' h))
+    (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator f'' h' h))
     (derivedPullbackIsoOfTwoIso (s'.whiskerRight h))
-    (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator g' f' h))
+    (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator g' f' h))
     (derivedPullbackIsoOfTwoIso (s.whiskerLeft g'))
-    (derivedPullbackIsoOfTwoIso (RingedToposHom.TwoIso.associator g' g f))
+    (derivedPullbackIsoOfTwoIso (AlgebraicGeometry.RingedToposHom.TwoIso.associator g' g f))
     (derivedPullbackCompComparison_assoc_associator f'' h' h)
     (fun N => by
       rw [derivedPullbackIsoOfTwoIso_symm_inv_app]
@@ -425,7 +425,7 @@ theorem derivedBaseChangeMapOfTwoIso_horizontal
     (derivedBaseChangeMapOfTwoIso_adjoint f g f' h s K)
     (derivedBaseChangeMapOfTwoIso_adjoint f' g' f'' h' s' ((derivedPullback g).obj K))
     (derivedBaseChangeMapOfTwoIso_adjoint f (g.comp g') f'' (h.comp h')
-      (RingedToposHom.TwoIso.pasteHorizontal s s') K)
+      (AlgebraicGeometry.RingedToposHom.TwoIso.pasteHorizontal s s') K)
 
 end Horizontal
 

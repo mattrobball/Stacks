@@ -20,23 +20,25 @@ distinguished triangles) apply to it.
 * [Stacks Project, Tag 09RI](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance high] HasDerivedCategory.standard
 attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Derived pullback along a morphism of models of spaces-étale sites is additive (it is exact,
 Stacks 06YY). -/
@@ -48,8 +50,8 @@ theorem additive_derivedPullback_spacesEtaleModelHom (B S hS) {X Y : AlgebraicSp
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-- **Raising a morphism twice is raising it once**: from the stage `k` to `m` and then to `n` is
@@ -167,3 +169,5 @@ theorem stageHomSystem_isColimitAt_iff {i : I}
 end DescentSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

@@ -46,6 +46,7 @@ The hypothesis is phrased as preservation of finite colimits by the two tensor f
 is what a closed monoidal structure supplies.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory Category Limits
@@ -53,6 +54,7 @@ open CategoryTheory MonoidalCategory Category Limits
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
   [MonoidalPreadditive C] [CategoryWithHomology C]
@@ -290,3 +292,4 @@ end Naturality
 end CochainComplex
 
 end
+end Stacks

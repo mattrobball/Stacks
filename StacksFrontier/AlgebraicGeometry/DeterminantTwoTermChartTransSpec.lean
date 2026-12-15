@@ -86,15 +86,17 @@ statements hold in every such universe.
 * [Stacks Project, Lemma 26.7.3 (Tag 01I9)](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TwoTermDeterminant
-open scoped TensorProduct
-open TensorProduct.AlgebraTensorModule (cancelBaseChange)
+open _root_.CategoryTheory TwoTermDeterminant
+open scoped _root_.TensorProduct
+open _root_.TensorProduct.AlgebraTensorModule (cancelBaseChange)
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -234,15 +236,15 @@ end Rings
 
 /-- The comparison of the pullbacks along two morphisms of schemes, at a proof that a morphism is
 equal to itself, is the identity. -/
-private theorem pullbackCongr_eq_refl {Y Z : Scheme.{u}} {p : Y ⟶ Z} (hp : p = p) :
-    Scheme.Modules.pullbackCongr hp = Iso.refl _ :=
+private theorem pullbackCongr_eq_refl {Y Z : AlgebraicGeometry.Scheme.{u}} {p : Y ⟶ Z} (hp : p = p) :
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr hp = Iso.refl _ :=
   rfl
 
 /-- The comparisons of the pullbacks along two equal morphisms of schemes, in the two directions,
 cancel. -/
-private theorem pullbackCongr_trans {Y Z : Scheme.{u}} {p q : Y ⟶ Z} (hpq : p = q)
+private theorem pullbackCongr_trans {Y Z : AlgebraicGeometry.Scheme.{u}} {p q : Y ⟶ Z} (hpq : p = q)
     (hqp : q = p) :
-    Scheme.Modules.pullbackCongr hpq ≪≫ Scheme.Modules.pullbackCongr hqp = Iso.refl _ := by
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr hpq ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackCongr hqp = Iso.refl _ := by
   subst hpq
   rw [pullbackCongr_eq_refl, Iso.refl_trans]
 
@@ -254,10 +256,10 @@ along `Spec k`.
 This is `AlgebraicGeometry.Scheme.Modules.pullbackComp` at the factorisation; it is the
 functor-level form of `AlgebraicGeometry.DeterminantTwoTerm.chartSpecPullbackCompIso`. -/
 def specCompFunIso {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) (k : R ⟶ T)
-    (hs : Spec.map g ≫ Spec.map f = Spec.map k) :
-    Scheme.Modules.pullback (Spec.map f) ⋙ Scheme.Modules.pullback (Spec.map g) ≅
-      Scheme.Modules.pullback (Spec.map k) :=
-  Scheme.Modules.pullbackComp (Spec.map g) (Spec.map f) ≪≫ Scheme.Modules.pullbackCongr hs
+    (hs : AlgebraicGeometry.Spec.map g ≫ AlgebraicGeometry.Spec.map f = AlgebraicGeometry.Spec.map k) :
+    AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map f) ⋙ AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map g) ≅
+      AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map k) :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map g) (AlgebraicGeometry.Spec.map f) ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackCongr hs
 
 /-- **The two factorisations of the pullback along `Spec (f ≫ g)` are inverse.**
 `AlgebraicGeometry.DeterminantTwoTerm.specCompFunIso` at the composite cancels against
@@ -269,15 +271,15 @@ Both are composites of `AlgebraicGeometry.Scheme.Modules.pullbackComp` with a
 `CategoryTheory.Iso.self_symm_id`. The statement is about functors: evaluating either side at a
 module is what the kernel cannot afford. -/
 theorem specCompFunIso_trans {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T)
-    (hs : Spec.map g ≫ Spec.map f = Spec.map (f ≫ g)) :
+    (hs : AlgebraicGeometry.Spec.map g ≫ AlgebraicGeometry.Spec.map f = AlgebraicGeometry.Spec.map (f ≫ g)) :
     specCompFunIso f g (f ≫ g) hs ≪≫ pullbackSpecMapCompIso R S T f g = Iso.refl _ := by
   have e : pullbackSpecMapCompIso R S T f g =
-      Scheme.Modules.pullbackCongr (Spec.map_comp f g) ≪≫
-        (Scheme.Modules.pullbackComp (Spec.map g) (Spec.map f)).symm := rfl
+      AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.Spec.map_comp f g) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map g) (AlgebraicGeometry.Spec.map f)).symm := rfl
   have e' : specCompFunIso f g (f ≫ g) hs =
-      Scheme.Modules.pullbackComp (Spec.map g) (Spec.map f) ≪≫
-        Scheme.Modules.pullbackCongr hs := rfl
-  rw [e, e', Iso.trans_assoc, ← Iso.trans_assoc (Scheme.Modules.pullbackCongr hs),
+      AlgebraicGeometry.Scheme.Modules.pullbackComp (AlgebraicGeometry.Spec.map g) (AlgebraicGeometry.Spec.map f) ≪≫
+        AlgebraicGeometry.Scheme.Modules.pullbackCongr hs := rfl
+  rw [e, e', Iso.trans_assoc, ← Iso.trans_assoc (AlgebraicGeometry.Scheme.Modules.pullbackCongr hs),
     pullbackCongr_trans, Iso.refl_trans, Iso.self_symm_id]
 
 /-- **The affine pullback comparison of [Stacks, Tag 01I9] composes along a factorisation.** For
@@ -292,24 +294,24 @@ This is `AlgebraicGeometry.pullbackTildeIso_app_comp`, which is the case `k = f 
 `specCompFunIso_trans` cancels. Like its input it is an equality of isomorphisms, not of their
 `hom`s. -/
 theorem pullbackTildeIso_app_comp_of_eq {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T)
-    (k : R ⟶ T) (hk : f ≫ g = k) (hs : Spec.map g ≫ Spec.map f = Spec.map k)
+    (k : R ⟶ T) (hk : f ≫ g = k) (hs : AlgebraicGeometry.Spec.map g ≫ AlgebraicGeometry.Spec.map f = AlgebraicGeometry.Spec.map k)
     (M : ModuleCat.{u} R) :
-    (specCompFunIso f g k hs).app ((tilde.functor R).obj M) ≪≫
+    (specCompFunIso f g k hs).app ((AlgebraicGeometry.tilde.functor R).obj M) ≪≫
         (pullbackTildeIso R T k).app M =
-      (Scheme.Modules.pullback (Spec.map g)).mapIso ((pullbackTildeIso R S f).app M) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map g)).mapIso ((pullbackTildeIso R S f).app M) ≪≫
         (pullbackTildeIso S T g).app ((ModuleCat.extendScalars f.hom).obj M) ≪≫
-        (tilde.functor T).mapIso ((extendScalarsCompOf f.hom g.hom k.hom
+        (AlgebraicGeometry.tilde.functor T).mapIso ((extendScalarsCompOf f.hom g.hom k.hom
           (congrArg CommRingCat.Hom.hom hk)).app M).symm := by
   subst hk
-  refine isoCancelLeft _ ((pullbackSpecMapCompIso R S T f g).app ((tilde.functor R).obj M)) ?_
+  refine isoCancelLeft _ ((pullbackSpecMapCompIso R S T f g).app ((AlgebraicGeometry.tilde.functor R).obj M)) ?_
     (pullbackTildeIso_app_comp R S T f g M)
-  exact ((isoAppTrans _ _ ((tilde.functor R).obj M)).symm.trans
-    (isoAppCongr ((tilde.functor R).obj M) (specCompFunIso_trans f g hs))).trans
-    (isoAppRefl _ ((tilde.functor R).obj M))
+  exact ((isoAppTrans _ _ ((AlgebraicGeometry.tilde.functor R).obj M)).symm.trans
+    (isoAppCongr ((AlgebraicGeometry.tilde.functor R).obj M) (specCompFunIso_trans f g hs))).trans
+    (isoAppRefl _ ((AlgebraicGeometry.tilde.functor R).obj M))
 
 /-! ### The chart comparison over the rings, as a morphism of modules -/
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The chart comparison of the determinant over the rings composes, as an identity of
 morphisms of modules.** This is
@@ -350,7 +352,7 @@ of their `hom`s: expanding the `hom` of either side forces the kernel to reconci
 spellings of the component of `AlgebraicGeometry.Scheme.Modules.pullbackCongr`, and it does not
 terminate. -/
 private theorem chartSpecPullbackCompIso_eq_app {V V' W : X.affineOpens} (h : V ≤ V')
-    (h' : V' ≤ W) (M : (Spec Γ(X, (W.val : X.Opens))).Modules) :
+    (h' : V' ≤ W) (M : (AlgebraicGeometry.Spec Γ(X, (W.val : X.Opens))).Modules) :
     chartSpecPullbackCompIso h h' M =
       (specCompFunIso (affineRestriction X h') (affineRestriction X h)
         (affineRestriction X (h.trans h'))
@@ -403,13 +405,13 @@ naturality in the module, and the cocycle
 by `AlgebraicGeometry.DeterminantTwoTerm.specChaseIso`. -/
 theorem chartDetSpecPullbackIso_trans (L : PerfectTwoTermAmplitude X)
     {V V' W : X.affineOpens} (h : V ≤ V') (h' : V' ≤ W) :
-    (Scheme.Modules.pullback (Spec.map (affineRestriction X h))).map
+    (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h))).map
           (chartDetSpecPullbackIso L h').hom ≫
         (chartDetSpecPullbackIso L h).hom =
       (chartSpecPullbackCompIso h h' (chartDetSpec L W)).hom ≫
         (chartDetSpecPullbackIso L (h.trans h')).hom := by
-  refine specChaseIso (Scheme.Modules.pullback (Spec.map (affineRestriction X h)))
-    (tilde.functor Γ(X, (V'.val : X.Opens))) (tilde.functor Γ(X, (V.val : X.Opens)))
+  refine specChaseIso (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h)))
+    (AlgebraicGeometry.tilde.functor Γ(X, (V'.val : X.Opens))) (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens)))
     (ModuleCat.extendScalars (affineRestriction X h).hom)
     ((pullbackTildeIso Γ(X, (W.val : X.Opens)) Γ(X, (V'.val : X.Opens))
       (affineRestriction X h')).app
@@ -432,8 +434,8 @@ theorem chartDetSpecPullbackIso_trans (L : PerfectTwoTermAmplitude X)
       (affineRestriction X (h.trans h'))).app
         ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
     ?_ ?_ ?_
-  · exact natComp (Scheme.Modules.pullback (Spec.map (affineRestriction X h)))
-      (tilde.functor Γ(X, (V'.val : X.Opens))) (tilde.functor Γ(X, (V.val : X.Opens)))
+  · exact natComp (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map (affineRestriction X h)))
+      (AlgebraicGeometry.tilde.functor Γ(X, (V'.val : X.Opens))) (AlgebraicGeometry.tilde.functor Γ(X, (V.val : X.Opens)))
       (ModuleCat.extendScalars (affineRestriction X h).hom)
       (pullbackTildeIso Γ(X, (V'.val : X.Opens)) Γ(X, (V.val : X.Opens))
         (affineRestriction X h)).hom
@@ -453,3 +455,4 @@ theorem chartDetSpecPullbackIso_trans (L : PerfectTwoTermAmplitude X)
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

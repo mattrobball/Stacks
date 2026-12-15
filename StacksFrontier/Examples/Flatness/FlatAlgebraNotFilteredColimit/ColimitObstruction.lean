@@ -66,8 +66,8 @@ universe u v
 
 namespace Stacks.Examples.FlatAlgebraNotFilteredColimit
 
-open scoped TensorProduct IntermediateField.algebraAdjoinAdjoin
-open scoped RatFunc LaurentSeries
+open scoped _root_.TensorProduct IntermediateField.algebraAdjoinAdjoin
+open scoped _root_.RatFunc LaurentSeries
 
 /-- An algebra-linear functional sends an extended ideal into the original ideal. -/
 private lemma linearMap_mem_ideal_of_mem_map
@@ -99,7 +99,7 @@ private lemma mem_ideal_of_nilpotent_sub_algebraMap_mem
 
 /-- Forgetting the algebra structure preserves connected colimits. -/
 lemma preservesColimitsOfShape_forget₂_commAlgCat
-    (R : Type u) [CommRing R] (J : Type v) [Category J] [IsConnected J] :
+    (R : Type u) [CommRing R] (J : Type v) [Category J] [CategoryTheory.IsConnected J] :
     PreservesColimitsOfShape J (forget₂ (CommAlgCat.{u} R) CommRingCat.{u}) := by
   change PreservesColimitsOfShape J
     ((commAlgCatEquivUnder (CommRingCat.of R)).functor ⋙ Under.forget (CommRingCat.of R))
@@ -380,7 +380,7 @@ lemma exists_stage_hom_of_finitePresentation {A : Type u} [CommRing A]
     (S : CommAlgCat.{u} A) [Algebra.FinitePresentation A S] (g : S ⟶ c.pt) :
     ∃ i : J, Nonempty (S ⟶ F.obj i) := by
   let G := forget₂ (CommAlgCat.{u} A) CommRingCat.{u}
-  have : IsConnected J := IsFiltered.isConnected J
+  have : CategoryTheory.IsConnected J := IsFiltered.isConnected J
   have : PreservesColimitsOfShape J G := preservesColimitsOfShape_forget₂_commAlgCat A J
   obtain ⟨i, g', hg', -⟩ := RingHom.EssFiniteType.exists_eq_comp_ι_app_of_isColimit
     (CommRingCat.of A) (F ⋙ G) (constAlgebraMap F)

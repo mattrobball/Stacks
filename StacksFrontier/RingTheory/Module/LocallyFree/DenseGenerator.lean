@@ -44,7 +44,9 @@ contained in no minimal prime, which by prime avoidance contains an element outs
 
 @[expose] public section
 
+namespace Stacks
 namespace Module
+open scoped _root_.Module
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M]
 
@@ -325,3 +327,4 @@ theorem exists_isFreeGeneratorAway_forall_notMem_minimalPrimes [IsNoetherianRing
     exact ⟨1, a, by rw [pow_one, ha]⟩
 
 end Module
+end Stacks

@@ -127,19 +127,19 @@ variable (G : GroupoidScheme S) {U₀ : Over S} (g : U₀ ⟶ G.objects)
 projection to the quotient presheaf: an arrow of `G` identifies its source with its target. -/
 theorem whiskerLeft_reach_toQuotientPresheaf (F : C ⥤ Over S) :
     F.op.whiskerLeft (yoneda.map (pullback.fst g G.target ≫ g)) ≫
-        toQuotientPresheaf F (groupoidPreRelation G) =
+        toQuotientPresheaf F (AlgebraicGeometry.groupoidPreRelation G) =
       F.op.whiskerLeft (yoneda.map (AlgebraicGeometry.GroupoidScheme.restrictionReachMap G g)) ≫
-        toQuotientPresheaf F (groupoidPreRelation G) := by
-  have hsrc : pullback.snd g G.target ≫ (groupoidPreRelation G).source =
+        toQuotientPresheaf F (AlgebraicGeometry.groupoidPreRelation G) := by
+  have hsrc : pullback.snd g G.target ≫ (AlgebraicGeometry.groupoidPreRelation G).source =
       AlgebraicGeometry.GroupoidScheme.restrictionReachMap G g :=
     congrArg (fun m => pullback.snd g G.target ≫ m)
-      (show (groupoidPreRelation G).source = G.source from prod.lift_snd _ _)
-  have htgt : pullback.snd g G.target ≫ (groupoidPreRelation G).target =
+      (show (AlgebraicGeometry.groupoidPreRelation G).source = G.source from prod.lift_snd _ _)
+  have htgt : pullback.snd g G.target ≫ (AlgebraicGeometry.groupoidPreRelation G).target =
       pullback.fst g G.target ≫ g := by
-    rw [show (groupoidPreRelation G).target = G.target from prod.lift_fst _ _]
+    rw [show (AlgebraicGeometry.groupoidPreRelation G).target = G.target from prod.lift_fst _ _]
     exact pullback.condition.symm
   rw [← hsrc, ← htgt]
-  exact (whiskerLeft_comp_toQuotientPresheaf_eq F (groupoidPreRelation G) _).symm
+  exact (whiskerLeft_comp_toQuotientPresheaf_eq F (AlgebraicGeometry.groupoidPreRelation G) _).symm
 
 end Groupoid
 

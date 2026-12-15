@@ -53,17 +53,19 @@ of the fibres `F_{Ψ_i}`, which is a morphism out of their coproduct.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v₁ v₂ v' u₁ u₂ u'
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
   {A : Type u'} [Category.{v'} A] [HasProducts.{w} A] [HasColimitsOfSize.{w, w} A]
   (G : D ⥤ C) [G.IsContinuous K J]
-  (Φ : Point.{w} J) {ι : Type w} (Ψ : ι → Point.{w} K)
+  (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J) {ι : Type w} (Ψ : ι → CategoryTheory.GrothendieckTopology.Point.{w} K)
   (e : ∀ W : D, (Σ i, (Ψ i).fiber.obj W) ≃ Φ.fiber.obj (G.obj W))
   (he : ∀ ⦃W V : D⦄ (f : W ⟶ V) (i : ι) (w : (Ψ i).fiber.obj W),
     Φ.fiber.map (G.map f) (e W ⟨i, w⟩) = e V ⟨i, (Ψ i).fiber.map f w⟩)
@@ -212,7 +214,7 @@ def sigmaSheafFiberHomEquiv :
     (fiberFamilyPushforwardSkyscraperEquiv e he F M)
 
 /-- The germ of a section of a sheaf at a point, with target the fibre of the sheaf. -/
-abbrev sheafFiberGerm (Ψ' : Point.{w} K) (F : Sheaf K A) (W : D) (w : Ψ'.fiber.obj W) :
+abbrev sheafFiberGerm (Ψ' : CategoryTheory.GrothendieckTopology.Point.{w} K) (F : Sheaf K A) (W : D) (w : Ψ'.fiber.obj W) :
     F.obj.obj (op W) ⟶ Ψ'.sheafFiber.obj F :=
   Ψ'.toPresheafFiber W w F.obj
 
@@ -288,3 +290,4 @@ def sheafFiberLeftAdjointIso (L : Sheaf K A ⥤ Sheaf J A)
   (adj.comp Φ.skyscraperSheafAdjunction).leftAdjointUniq (sigmaSheafFiberAdjunction G Φ Ψ e he)
 
 end CategoryTheory.GrothendieckTopology.Point
+end Stacks

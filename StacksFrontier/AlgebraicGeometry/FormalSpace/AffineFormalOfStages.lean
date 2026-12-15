@@ -33,13 +33,15 @@ lifted morphism itself.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A directed colimit of affine stages along representable thickenings is an affine formal
 algebraic space.** Let `G : Λ ⥤ FppfSheaf` be a nonempty directed system whose terms are
@@ -49,20 +51,20 @@ set-theoretic condition of Stacks 0AIS is an affine formal algebraic space. -/
 theorem isAffineFormalAlgebraicSpace_of_isColimit_of_isAffine_stages
     (Λ : Type (u + 1)) [Preorder Λ] [Nonempty Λ] [IsDirected Λ (· ≤ ·)]
     (G : Λ ⥤ FppfSheaf B S hS)
-    (hG : ∀ μ, ∃ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
-      Nonempty (G.obj μ ≅ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T))
+    (hG : ∀ μ, ∃ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      Nonempty (G.obj μ ≅ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T))
     (hthick : ∀ ⦃μ ν : Λ⦄ (g : μ ⟶ ν),
       Space.IsRepresentableThickeningULift.{u + 1} B S hS (G.map g).hom)
     (c : Cocone G) (hc : IsColimit c) (hset : SatisfiesSetTheoreticCondition B S hS c.pt) :
     IsAffineFormalAlgebraicSpace B S hS c.pt := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let ι := BigAffineFppf.inclusion B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let F' := ι ⋙ F
   let hF' : F'.FullyFaithful :=
-    (ObjectProperty.fullyFaithfulι _).comp (Sheaf.fullyFaithfulSheafifiedYoneda J)
+    (ObjectProperty.fullyFaithfulι _).comp (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J)
   choose T hTaff hTe using hG
   let T' : Λ → BigAffineFppf B S hS := fun μ ↦ ⟨T μ, hTaff μ⟩
   let e : ∀ μ, G.obj μ ≅ F'.obj (T' μ) := fun μ ↦ (hTe μ).some
@@ -102,3 +104,4 @@ theorem isAffineFormalAlgebraicSpace_of_isColimit_of_isAffine_stages
     ⟨(colimit.isoColimitCocone ⟨c, hc⟩).symm.trans (HasColimit.isoOfNatIso α).symm⟩⟩
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

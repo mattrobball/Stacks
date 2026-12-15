@@ -74,25 +74,27 @@ transparency. Writing any of those types out instead exhausts the `whnf` heartbe
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `D⁺_QCoh(𝒪_{Spec R})` is closed under isomorphisms. -/
 private theorem derivedCategoryBPlus_of_iso {R : CommRingCat.{u}}
-    {X Y : DerivedCategory (Spec R).Modules} (e : X ≅ Y)
-    (h : DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) X) :
-    DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) Y :=
+    {X Y : DerivedCategory (AlgebraicGeometry.Spec R).Modules} (e : X ≅ Y)
+    (h : DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf) X) :
+    DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf) Y :=
   ⟨DerivedCategoryB.isBoundedBelow_of_iso e h.1, fun n =>
-    (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
+    (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
       ((DerivedCategory.homologyFunctor _ n).mapIso e) (h.2 n)⟩
 
 /-- **Part (1) of [Stacks, Tag 0A6H] on an affine scheme, for a pseudo-coherent object of
@@ -108,26 +110,26 @@ then puts `R𝓗om_{𝒪_{Spec R}}(K̃, L̃)` in `D⁺_QCoh(𝒪_{Spec R})`, and
 the derived internal Hom carries `K̃ ≅ E` to an isomorphism onto
 `R𝓗om_{𝒪_{Spec R}}(E, L̃)`, across which both halves transport. -/
 theorem derivedCategoryBPlus_affineDerivedSheafHom_of_isPseudoCoherent (R : CommRingCat.{u})
-    (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E)
+    (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E)
     (L : DerivedCategory (ModuleCat.{u} R))
     (hL : DerivedCategoryB.IsBoundedBelow L) :
-    DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op E)).obj
-        ((tilde.functor R).mapDerivedCategory.obj L)) := by
+    DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj (op E)).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)) := by
   obtain ⟨K, ⟨eK⟩⟩ := StandardModel.exists_iso_mapDerivedCategory R E
-    (isQuasicoherentDerived_of_isPseudoCoherent (Spec R) E hE)
+    (isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec R) E hE)
   have hK := (isPseudoCoherent_mapDerivedCategory_tilde_iff K).1
     ((Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
-      (X := (Spec R).toRingedSpace) ((tilde.functor R).mapDerivedCategory.obj K)).2
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K)).2
         (hE.of_iso eK.symm))
   have hL' : (DerivedCategory.TStructure.t).plus L := by
     obtain ⟨n, hn⟩ := hL
     exact ⟨n, (DerivedCategory.isGE_iff L n).2 hn⟩
   have h := derivedCategoryBPlus_affinePseudoCoherentDerivedSheafHom R K L hK hL'
-  have e := ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).mapIso eK.symm.op).app
-    ((tilde.functor R).mapDerivedCategory.obj L)
+  have e := ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).mapIso eK.symm.op).app
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)
   exact derivedCategoryBPlus_of_iso e h
 
 /-- **Stacks Project, Tag 0A6H, part (1), on an affine scheme.** For a pseudo-coherent object
@@ -139,19 +141,20 @@ The second argument is arbitrary in `D⁺_QCoh(𝒪_{Spec R})`, not of the form 
 `D⁺_QCoh(𝒪_{Spec R})` is isomorphic to `L̃` for a *bounded-below* `L` in `D(R)`, and both halves
 of the conclusion transport across that isomorphism. -/
 theorem derivedCategoryBPlus_affineDerivedSheafHom_of_isPseudoCoherent_of_derivedCategoryBPlus
-    (R : CommRingCat.{u}) (E : DerivedCategory (Spec R).Modules)
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec R).toRingedSpace) E)
-    (F : DerivedCategory (Spec R).Modules)
-    (hF : DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf) F) :
-    DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op E)).obj F) := by
+    (R : CommRingCat.{u}) (E : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec R).toRingedSpace) E)
+    (F : DerivedCategory (AlgebraicGeometry.Spec R).Modules)
+    (hF : DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf) F) :
+    DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj (op E)).obj F) := by
   obtain ⟨L, hL, ⟨e⟩⟩ := StandardModel.exists_isBoundedBelow_iso_mapDerivedCategory R F hF
   have h := derivedCategoryBPlus_affineDerivedSheafHom_of_isPseudoCoherent R E hE L hL
-  have e' := ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj (op E)).mapIso e
+  have e' := ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj (op E)).mapIso e
   exact derivedCategoryBPlus_of_iso e' h
 
 end AlgebraicGeometry
 
 end
+end Stacks

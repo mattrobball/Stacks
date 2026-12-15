@@ -31,9 +31,10 @@ image is the zero scheme `D = Z(s)`**, the effective Cartier divisor of Stacks 0
 * [Stacks Project, Tag 0845](https://stacks.math.columbia.edu/tag/0845)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -42,8 +43,9 @@ attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
 
@@ -95,3 +97,4 @@ theorem range_projectiveCompletionInfinityImmersion_eq_zeroScheme :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

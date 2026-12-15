@@ -15,7 +15,9 @@ In a local ring the only idempotents are `0` and `1`.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- In a local ring the only idempotents are `0` and `1`: an idempotent unit is `1`, and if
 `1 - e` is a unit then `e = 0`. -/
@@ -26,3 +28,4 @@ theorem isIdempotentElem_eq_zero_or_one {R : Type*} [CommRing R] [IsLocalRing R]
   · exact Or.inl (sub_eq_self.mp ((IsIdempotentElem.iff_eq_one_of_isUnit h).mp he.one_sub))
 
 end IsLocalRing
+end Stacks

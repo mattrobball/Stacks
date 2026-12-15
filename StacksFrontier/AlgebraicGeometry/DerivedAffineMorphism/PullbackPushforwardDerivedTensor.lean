@@ -55,7 +55,7 @@ open Stacks.Cohomology.DerivedProjectionFormula (projectionFormulaMap singleUnit
   derivedPushforwardDerivedPullbackIsoOfIsIso
   derivedPushforwardDerivedPullbackIsoOfIsIso_hom_natural)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 
 universe u
 
@@ -159,7 +159,7 @@ theorem derivedPushforwardDerivedPullbackTensorIso_hom_naturality (f : X ⟶ S) 
       (derivedPushforwardDerivedPullbackTensorIso f E hE).hom ≫
         (derivedPushforward f.toLRSHom.toShHom).map
           ((derivedPullback f.toLRSHom.toShHom).map e) :=
-  iso_trans_chain_square _ _ _ _
+  CategoryTheory.iso_trans_chain_square _ _ _ _
     (((derivedTensorProductFunctor S.toRingedSpace.sheaf).map
       (derivedPushforwardSingleIso f 0 (SheafOfModules.unit (structureSheafRing X.toRingedSpace))
         (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit X)).hom).naturality e)

@@ -24,15 +24,17 @@ these slices cover.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- **A quasi-coherent module with finitely presented sections over enough affine charts is of
@@ -40,14 +42,14 @@ finite presentation** (Stacks 03DL(7)): if the étale charts satisfying `P` are 
 finitely presented sections, and every sieve containing all the arrows out of such charts
 covers, the module is of finite presentation on the small étale site. -/
 theorem isFinitePresentationOnSite_of_finitePresentation_sections (G : Modules.{u, u} B S hS F hF)
-    (hG : G.IsQuasicoherentOnSite) (P : SmallEtale B S hS F → Prop)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (P : SmallEtale B S hS F → Prop)
     (hP : ∀ W, P W →
-      IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
+      AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
         Module.FinitePresentation (chartRing B S hS F hF W) (G.val.obj (op W)))
     (hcov : ∀ (U : SmallEtale B S hS F) (R : Sieve U),
       (∀ ⦃W : SmallEtale B S hS F⦄ (a : W ⟶ U), P W → R a) →
         R ∈ SmallEtale.topology B S hS F U) :
-    G.IsFinitePresentationOnSite := by
+    (SheafOfModules.IsFinitePresentationOnSite G) := by
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF G hG
   refine ⟨fun U => ?_⟩
   refine ⟨Σ W : SmallEtale B S hS F, {a : W ⟶ U // P W}, fun i => i.1, fun i => i.2.val, ?_,
@@ -61,3 +63,4 @@ theorem isFinitePresentationOnSite_of_finitePresentation_sections (G : Modules.{
 end AlgebraicGeometry.Space
 
 end
+end Stacks

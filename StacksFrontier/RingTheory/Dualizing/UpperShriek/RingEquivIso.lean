@@ -44,9 +44,10 @@ The isomorphisms for `RHom` and for derived extension of scalars are obtained by
 adjoints from `StacksDraft.DerivedRingEquivIso.derivedRestrictionRingEquivIso`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Dualizing
 
 attribute [local instance] HasDerivedCategory.standard
@@ -239,3 +240,4 @@ noncomputable def derivedExtensionRingEquivIsoRight
 end StacksDraft.DerivedRingEquivIso
 
 end
+end Stacks

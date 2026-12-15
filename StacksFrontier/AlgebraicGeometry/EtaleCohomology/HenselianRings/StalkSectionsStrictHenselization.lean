@@ -185,7 +185,7 @@ category. This generalizes `Stacks.EtaleCohomology.sectionsToPresheafFiberClosed
 stated for presheaves of sets. -/
 def sectionsToPresheafFiberClosedPoint' (A : Type u') [Category.{v'} A]
     [HasColimitsOfSize.{u, u} A] :
-    (evaluation (Spec (.of R)).Etaleᵒᵖ A).obj
+    (CategoryTheory.evaluation (Spec (.of R)).Etaleᵒᵖ A).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of R))))) ⟶
       (pointSmallEtale x).presheafFiber :=
   (pointSmallEtale x).toPresheafFiberNatTrans
@@ -198,7 +198,7 @@ attained there. This generalizes `Stacks.EtaleCohomology.presheafFiberClosedPoin
 which is stated for presheaves of sets. -/
 def presheafFiberClosedPointIsoSections' (A : Type u') [Category.{v'} A]
     [HasColimitsOfSize.{u, u} A] :
-    (evaluation (Spec (.of R)).Etaleᵒᵖ A).obj
+    (CategoryTheory.evaluation (Spec (.of R)).Etaleᵒᵖ A).obj
         (op (Scheme.Etale.mk (𝟙 (Spec (.of R))))) ≅
       (pointSmallEtale x).presheafFiber := by
   let : ∀ P, IsIso ((sectionsToPresheafFiberClosedPoint' x A).app P) := fun P ↦

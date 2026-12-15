@@ -28,30 +28,32 @@ Stacks 04AM from smoothness to formal smoothness
 * [Stacks Project, Tag 04AM](https://stacks.math.columbia.edu/tag/04AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The spectrum of a finite algebra over a local ring with nilpotent maximal ideal has global
 sections finite over that ring. -/
 theorem hasFiniteLocalNilpotentSections_specOver {A' : Type u} [CommRing A']
-    (s₀ : Spec (.of A') ⟶ S) (R₀ : Type u) [CommRing R₀] [IsLocalRing R₀]
+    (s₀ : AlgebraicGeometry.Spec (.of A') ⟶ S) (R₀ : Type u) [CommRing R₀] [IsLocalRing R₀]
     (hR₀ : IsNilpotent (maximalIdeal R₀)) (R : Type u) [CommRing R] [Algebra A' R]
-    [Algebra R₀ R] [Module.Finite R₀ R] (hR : B.Contains (Spec (.of R))) :
+    [Algebra R₀ R] [Module.Finite R₀ R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) :
     HasFiniteLocalNilpotentSections B S hS (specOver B S hS s₀ R hR) := by
-  change ∃ (R₁ : Type u) (_ : CommRing R₁) (_ : IsLocalRing R₁) (_ : Algebra R₁ Γ(Spec (.of R), ⊤)),
-    IsNilpotent (maximalIdeal R₁) ∧ Module.Finite R₁ Γ(Spec (.of R), ⊤)
-  let e : R ≃+* Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv
-  let : Algebra R₀ Γ(Spec (.of R), ⊤) := ((e : R →+* Γ(Spec (.of R), ⊤)).comp
+  change ∃ (R₁ : Type u) (_ : CommRing R₁) (_ : IsLocalRing R₁) (_ : Algebra R₁ Γ(AlgebraicGeometry.Spec (.of R), ⊤)),
+    IsNilpotent (maximalIdeal R₁) ∧ Module.Finite R₁ Γ(AlgebraicGeometry.Spec (.of R), ⊤)
+  let e : R ≃+* Γ(AlgebraicGeometry.Spec (.of R), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv
+  let : Algebra R₀ Γ(AlgebraicGeometry.Spec (.of R), ⊤) := ((e : R →+* Γ(AlgebraicGeometry.Spec (.of R), ⊤)).comp
     (algebraMap R₀ R)).toAlgebra
-  let e' : R ≃ₐ[R₀] Γ(Spec (.of R), ⊤) := AlgEquiv.ofCommutes e (fun _ => rfl)
-  exact ⟨R₀, inferInstance, inferInstance, (inferInstance : Algebra R₀ Γ(Spec (.of R), ⊤)), hR₀,
+  let e' : R ≃ₐ[R₀] Γ(AlgebraicGeometry.Spec (.of R), ⊤) := AlgEquiv.ofCommutes e (fun _ => rfl)
+  exact ⟨R₀, inferInstance, inferInstance, (inferInstance : Algebra R₀ Γ(AlgebraicGeometry.Spec (.of R), ⊤)), hR₀,
     Module.Finite.equiv e'.toLinearEquiv⟩
 
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -79,3 +81,4 @@ theorem formallySmoothOn_hasLocalNilpotentSections_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

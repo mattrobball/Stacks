@@ -57,6 +57,7 @@ consider the double complex `(n, a) ↦ lim_e I^a(T(n)_e)` (`...SmallSite.cechDo
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,7 +70,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial
 
 universe w w' u
 
@@ -266,3 +267,4 @@ end Tag
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

@@ -110,18 +110,18 @@ the local ring of `Z` there being its function field; and [Stacks, Tag 0FD0] ext
 resulting isomorphism `(⨁_{j < r} 𝒪_Z)|_V ≅ 𝒢₀|_V` to a coherent submodule of `⨁_{j < r} 𝒪_Z`
 equipped with a morphism to `𝒢₀`, still invertible over `V`. -/
 theorem exists_free_comparison_near_genericPoint [IsLocallyNoetherian X] {Z : Scheme.{u}}
-    (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z] (ξ : Z)
+    (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z] (ξ : Z)
     (hξ : IsGenericPoint ξ (Set.univ : Set Z)) (G : X.Modules)
-    [_root_.SheafOfModules.IsCoherent G]
+    [Root.SheafOfModules.IsCoherent G]
     (hG : StalkKilledByMaximalIdeal G (i.base ξ)) :
-    ∃ (r : ℕ) (M : X.Modules) (_ : _root_.SheafOfModules.IsCoherent M)
+    ∃ (r : ℕ) (M : X.Modules) (_ : Root.SheafOfModules.IsCoherent M)
       (jm : M ⟶ ∐ fun _ : Fin r ↦
         (Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))
       (β : M ⟶ G) (U : X.Opens), i.base ξ ∈ U ∧
       SheafOfModules.supp M ⊆ Set.range i.base ∧
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map jm) ∧
       IsIso ((Scheme.Modules.restrictFunctor U.ι).map β) := by
-  have hZln : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have hZln : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   -- the annihilator submodule of the ideal sheaf of `Z`, which agrees with `G` near `i ξ`
   obtain ⟨A, hAcoh, hAkill, U₁, hU₁, hAiso⟩ :=
     exists_coherent_annihilator_submodule_isIso_near_of_isLocallyNoetherian i ξ hξ G hG
@@ -131,7 +131,7 @@ theorem exists_free_comparison_near_genericPoint [IsLocallyNoetherian X] {Z : Sc
   have hG₀ := hG₀coh
   -- `G₀` is free on a neighbourhood of `ξ`
   obtain ⟨r, V, hV, ⟨eF⟩⟩ := exists_isIso_restrictFunctor_free_near_genericPoint G₀ ξ hξ
-  have hNcoh : _root_.SheafOfModules.IsCoherent
+  have hNcoh : Root.SheafOfModules.IsCoherent
       (∐ fun _ : Fin r ↦ SheafOfModules.unit Z.ringCatSheaf) :=
     isCoherent_of_iso' (freeCoproductIso Z r) (isCoherent_free_ulift r)
   -- the isomorphism `(⨁_{j < r} 𝒪_Z)|_V ≅ (G₀)|_V`
@@ -175,10 +175,10 @@ theorem exists_isIso_restrict_desc {J : Type u} (F : J → X.Modules) (Zc : J �
     (hx : ∀ j, j ≠ j₀ → x ∉ Zc j) (W : X.Opens) (hxW : x ∈ W)
     (hW : IsIso ((Scheme.Modules.restrictFunctor W.ι).map (g j₀))) :
     ∃ W' : X.Opens, x ∈ W' ∧
-      IsIso ((Scheme.Modules.restrictFunctor W'.ι).map (Sigma.desc g)) := by
+      IsIso ((Scheme.Modules.restrictFunctor W'.ι).map (Limits.Sigma.desc g)) := by
   obtain ⟨V, hxV, hι⟩ := exists_isIso_restrict_sigmaι F Zc hsupp hclosed hLF x j₀ hx
   refine ⟨V ⊓ W, ⟨hxV, hxW⟩, ?_⟩
-  refine isIso_map_of_comp _ (Sigma.ι F j₀) (Sigma.desc g) (g j₀) (Sigma.ι_comp_desc _ _) ?_ ?_
+  refine isIso_map_of_comp _ (Sigma.ι F j₀) (Limits.Sigma.desc g) (g j₀) (Sigma.ι_comp_desc _ _) ?_ ?_
   · exact isIso_restrictFunctor_map_of_le _ inf_le_left hι
   · exact isIso_restrictFunctor_map_of_le _ inf_le_right hW
 

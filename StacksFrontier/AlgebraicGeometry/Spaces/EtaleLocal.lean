@@ -41,21 +41,23 @@ The statement therefore covers the source one.
 * [Stacks Project, Tag 02X1](https://stacks.math.columbia.edu/tag/02X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stability of the chart conditions under composition -/
 
 /-- A multiplicative property of morphisms of schemes, tested on the charts of presheaves on the
 big fppf site of `S`, is stable under composition. -/
-theorem isStableUnderComposition_presheaf_inverseImage (Q : MorphismProperty Scheme.{u})
+theorem isStableUnderComposition_presheaf_inverseImage (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.IsMultiplicative] :
     MorphismProperty.IsStableUnderComposition
       ((MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf) :=
@@ -78,21 +80,21 @@ theorem exists_surjective_etale_chart_lift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
     (hF : IsAlgebraicSpace B S hS F) (a : F ⟶ G) (V : BigFppfOver B S hS)
     (q : yoneda.obj V ⟶ G)
     (hq_surjective : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (hq_etale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q) :
     ∃ (U : BigFppfOver B S hS) (p : yoneda.obj U ⟶ F) (α : U ⟶ V),
       p ≫ a = yoneda.map α ≫ q ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p ∧
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf p := by
   obtain ⟨W, p₀, hp₀_surjective, hp₀_etale⟩ := hF.exists_atlas
-  have key : ∀ (Q : MorphismProperty Scheme.{u}) [Q.IsMultiplicative] [Q.IsStableUnderBaseChange],
+  have key : ∀ (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsMultiplicative] [Q.IsStableUnderBaseChange],
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf q →
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf p₀ →
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf
@@ -113,3 +115,4 @@ theorem exists_surjective_etale_chart_lift {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Space
 
 end
+end Stacks

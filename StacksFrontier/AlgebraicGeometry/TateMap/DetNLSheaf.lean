@@ -53,18 +53,20 @@ the relative dualizing module, no Noetherian hypothesis is needed.
 * [Stacks Project, Tag 00AM](https://stacks.math.columbia.edu/tag/00AM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 open Stacks.Discriminant Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (hf : IsQuasiFiniteSyntomic f)
 
 /-- The determinant of the naive cotangent complex of the coordinate-ring map of an adapted open
 of `f`, as a module over the functions on its source open. -/
@@ -160,7 +162,7 @@ theorem detNLHub_chartSection (k i : AdaptedOpen f) (hki : k.Good i.source i.bas
   rw [hbc.equiv_symm_apply m]
 
 /-- Restriction maps of functions along a chain of opens `W ≤ V ≤ U` compose. -/
-private theorem presheaf_map_hom_comp {Z : Scheme.{u}} {U V W : Z.Opens} (hVU : V ≤ U)
+private theorem presheaf_map_hom_comp {Z : AlgebraicGeometry.Scheme.{u}} {U V W : Z.Opens} (hVU : V ≤ U)
     (hWV : W ≤ V) (hWU : W ≤ U) :
     (Z.presheaf.map (homOfLE hWU).op).hom =
       (Z.presheaf.map (homOfLE hWV).op).hom.comp (Z.presheaf.map (homOfLE hVU).op).hom := by
@@ -244,7 +246,7 @@ theorem detNLHub_restrict (k l i : AdaptedOpen f) (hki : k.Good i.source i.base)
     exact this.map _
   refine hr.smul_left_cancel.mp ?_
   have h₁ := hgen m
-  rw [← hs, Scheme.Modules.map_smul, map_smul, map_smul, TensorProduct.tmul_smul] at h₁
+  rw [← hs, AlgebraicGeometry.Scheme.Modules.map_smul, map_smul, map_smul, TensorProduct.tmul_smul] at h₁
   rw [h₁, ← map_smul]
   congr 1
 
@@ -266,10 +268,10 @@ theorem detNLComparison_trans (k i j m : AdaptedOpen f) (hi : k.Good i.source i.
 
 /-- A principal open of an affine open `V'` contained in a smaller affine open `V` is a
 principal open of `V`. -/
-private theorem exists_basicOpen_eq_of_le {Z : Scheme.{u}} {V' V : Z.Opens} (g : Γ(Z, V'))
+private theorem exists_basicOpen_eq_of_le {Z : AlgebraicGeometry.Scheme.{u}} {V' V : Z.Opens} (g : Γ(Z, V'))
     {W : Z.Opens} (hW : Z.basicOpen g = W) (hWV : W ≤ V) (hVV' : V ≤ V') :
     ∃ g' : Γ(Z, V), Z.basicOpen g' = W :=
-  ⟨Z.presheaf.map (homOfLE hVV').op g, by rw [Scheme.basicOpen_res, hW, inf_eq_right.mpr hWV]⟩
+  ⟨Z.presheaf.map (homOfLE hVV').op g, by rw [AlgebraicGeometry.Scheme.basicOpen_res, hW, inf_eq_right.mpr hWV]⟩
 
 /-- **The comparison commutes with restriction**, along any nesting of adapted opens good for
 both charts. -/
@@ -376,7 +378,7 @@ theorem detNLBaseChange_one_tmul_of_eq_id {A B : Type u} [CommRing A] [CommRing 
   exact (TensorProduct.lid_tmul _ _).trans (one_smul _ _)
 
 /-- Restriction of functions along an equality of opens is the identity algebra structure. -/
-theorem presheaf_map_toAlgebra_eq_id {Z : Scheme.{u}} {W : Z.Opens} (h : W ≤ W) :
+theorem presheaf_map_toAlgebra_eq_id {Z : AlgebraicGeometry.Scheme.{u}} {W : Z.Opens} (h : W ≤ W) :
     (Z.presheaf.map (homOfLE h).op).hom.toAlgebra = Algebra.id Γ(Z, W) := by
   refine Algebra.algebra_ext _ _ fun r ↦ ?_
   change (Z.presheaf.map (homOfLE h).op).hom r = r
@@ -515,7 +517,7 @@ theorem isCompatible_localDeltaNL :
     TopCat.Presheaf.IsCompatible (detNL f hf).presheaf (fun i : AdaptedOpen f ↦ i.source.val)
       (localDeltaNL f hf) := by
   intro i j
-  refine (Scheme.Modules.isSheaf (detNL f hf)).section_ext fun y hy ↦ ?_
+  refine (AlgebraicGeometry.Scheme.Modules.isSheaf (detNL f hf)).section_ext fun y hy ↦ ?_
   obtain ⟨k, hki, hkj, hyk, hkW⟩ := AdaptedOpen.exists_good_pair (f := f)
     (fun m : AdaptedOpen f ↦ m.source) (fun m : AdaptedOpen f ↦ m.base) (fun m ↦ m.source_le)
     i j (i.source.val ⊓ j.source.val) le_rfl y hy
@@ -558,3 +560,4 @@ theorem detNLChartEquiv_deltaNL (U : X.affineOpens) (V : Y.affineOpens) (hVU : V
 end AlgebraicGeometry.TateMap
 
 end
+end Stacks

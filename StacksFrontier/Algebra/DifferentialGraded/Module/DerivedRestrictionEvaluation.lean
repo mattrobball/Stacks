@@ -68,9 +68,10 @@ declaration here claims that clause.
   [Tag 0FQQ](https://stacks.math.columbia.edu/tag/0FQQ).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DifferentialGradedModule
 
@@ -161,3 +162,4 @@ theorem derivedHom_comparison_eq_evaluationAtOne (φ : A.Hom B)
 end DifferentialGradedModule
 
 end
+end Stacks

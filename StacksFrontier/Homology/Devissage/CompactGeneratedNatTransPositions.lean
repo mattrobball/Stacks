@@ -17,9 +17,10 @@ first vertex there.
 * `StacksDraft.CompactDevissage.isIso_app_obj₁`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 universe u₁ u₂ v₁ v₂
 
@@ -62,3 +63,4 @@ end FiveLemma
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

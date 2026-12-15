@@ -54,10 +54,10 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- A representing scheme of a Hilbert functor of a geometrically irreducible smooth proper curve
 is a smooth proper variety of dimension `d`. -/
-private theorem isVariety_and_smooth_and_isProper_and_krullDim [IsProper f] [IsCurve k f]
-    [Smooth f] [GeometricallyIrreducible f] (d : ℕ) (H : Over (Spec (.of k)))
+private theorem isVariety_and_smooth_and_isProper_and_krullDim [IsProper f] [AlgebraicGeometry.IsCurve k f]
+    [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] (d : ℕ) (H : Over (Spec (.of k)))
     (hH : RepresentsHilbertFunctorOfRank (Over.mk f) H d) :
-    IsVariety k H.hom ∧ SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧
+    AlgebraicGeometry.IsVariety k H.hom ∧ SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧
       topologicalKrullDim H.left = d := by
   obtain ⟨hv, hdim⟩ := isVariety_and_topologicalKrullDim_of_isCurve k f d H hH
   obtain ⟨hs, hp⟩ := smoothOfRelativeDimension_and_isProper_of_isCurve k f d H hH
@@ -67,10 +67,10 @@ private theorem isVariety_and_smooth_and_isProper_and_krullDim [IsProper f] [IsC
 over a field `k`. For every `d` the degree-`d` Hilbert functor of `X` is representable by a
 smooth proper variety of dimension `d` over `k`. -/
 @[stacks 0B9I "(1)"]
-theorem exists_representsHilbertFunctorOfRank_isVariety_of_isCurve [IsProper f] [IsCurve k f]
-    [Smooth f] [GeometricallyIrreducible f] (d : ℕ) :
+theorem exists_representsHilbertFunctorOfRank_isVariety_of_isCurve [IsProper f] [AlgebraicGeometry.IsCurve k f]
+    [Smooth f] [AlgebraicGeometry.GeometricallyIrreducible f] (d : ℕ) :
     ∃ (H : Over (Spec (.of k))) (_ : RepresentsHilbertFunctorOfRank (Over.mk f) H d),
-      IsVariety k H.hom ∧ SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧
+      AlgebraicGeometry.IsVariety k H.hom ∧ SmoothOfRelativeDimension d H.hom ∧ IsProper H.hom ∧
         topologicalKrullDim H.left = d := by
   obtain ⟨⟨H, hH⟩⟩ := nonempty_representsHilbertFunctorOfRank_of_isCurve k f d
   exact ⟨H, hH, isVariety_and_smooth_and_isProper_and_krullDim k f d H hH⟩
@@ -81,19 +81,19 @@ and `d₁ + d₂`. The addition morphism `H₁ ×_k H₂ ⟶ H`, `(D₁, D₂) �
 the two families, and is finite locally free of degree `(d₁ + d₂).choose d₁`. -/
 @[stacks 0B9I "(3), for every choice of representing schemes; geometric irreducibility of X is \
 not needed"]
-theorem isFiniteLocallyFreeOfRank_addDivisors_of_isCurve [IsProper f] [IsCurve k f] [Smooth f]
+theorem isFiniteLocallyFreeOfRank_addDivisors_of_isCurve [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f]
     {d₁ d₂ : ℕ} {H₁ H₂ H : Over (Spec (.of k))}
     (h₁ : RepresentsHilbertFunctorOfRank (Over.mk f) H₁ d₁)
     (h₂ : RepresentsHilbertFunctorOfRank (Over.mk f) H₂ d₂)
     (h : RepresentsHilbertFunctorOfRank (Over.mk f) H (d₁ + d₂)) :
     haveI : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-      smoothOfRelativeDimension_one_of_isCurve k f
+      AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
     (∀ {T : Over (Spec (.of k))} (g : T ⟶ H₁ ⨯ H₂),
         h.family (g ≫ addDivisors h₁ h₂ h) =
           (h₁.family (g ≫ prod.fst)).add (h₂.family (g ≫ prod.snd))) ∧
       Morphisms.IsFiniteLocallyFreeOfRank (addDivisors h₁ h₂ h).left ((d₁ + d₂).choose d₁) := by
   have : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-    smoothOfRelativeDimension_one_of_isCurve k f
+    AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
   have : IsSeparated (Over.mk f).hom := inferInstanceAs (IsSeparated f)
   exact ⟨family_comp_addDivisors h₁ h₂ h, isFiniteLocallyFreeOfRank_addDivisors h₁ h₂ h
     fun d ↦ (nonempty_representsHilbertFunctorOfRank_of_isCurve k f d).some.2⟩
@@ -108,13 +108,13 @@ a field `k`. There are schemes `H d` representing the Hilbert functors `Hilb^d_{
 3. for `d₁, d₂ ≥ 0` the addition morphism `H d₁ ×_k H d₂ ⟶ H (d₁ + d₂)`,
    `(D₁, D₂) ↦ D₁ + D₂`, is finite locally free of degree `(d₁ + d₂).choose d₁`. -/
 @[stacks 0B9I]
-theorem exists_hilbertSchemes_of_isCurve [IsProper f] [IsCurve k f] [Smooth f]
-    [GeometricallyIrreducible f] :
+theorem exists_hilbertSchemes_of_isCurve [IsProper f] [AlgebraicGeometry.IsCurve k f] [Smooth f]
+    [AlgebraicGeometry.GeometricallyIrreducible f] :
     haveI : SmoothOfRelativeDimension 1 (Over.mk f).hom :=
-      smoothOfRelativeDimension_one_of_isCurve k f
+      AlgebraicGeometry.smoothOfRelativeDimension_one_of_isCurve k f
     ∃ (H : ℕ → Over (Spec (.of k)))
       (hH : ∀ d, RepresentsHilbertFunctorOfRank (Over.mk f) (H d) d),
-      (∀ d, IsVariety k (H d).hom ∧ SmoothOfRelativeDimension d (H d).hom ∧
+      (∀ d, AlgebraicGeometry.IsVariety k (H d).hom ∧ SmoothOfRelativeDimension d (H d).hom ∧
           IsProper (H d).hom ∧ topologicalKrullDim (H d).left = d) ∧
       (∀ (d : ℕ) (k' : Type u) [Field k'] [Algebra k k'],
         Nonempty ((fieldExtOver k k' ⟶ H d) ≃

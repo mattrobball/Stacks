@@ -113,13 +113,14 @@ carried, while Stacks 073H itself is now registered, with no qualifier, on
 * [Stacks Project, Tag 073H](https://stacks.math.columbia.edu/tag/073H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
@@ -127,8 +128,9 @@ attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 alias smallBaseChangeModulePushforward_additive :=
@@ -154,7 +156,7 @@ theorem isZero_rightDerived_modulePushforward_iff_smallBaseChange (f : X ⟶ Y)
     (IsZero (((modulePushforward B S hS f).rightDerived n).obj G) ↔
       IsZero (((smallBaseChangeModulePushforward.{u, u} B S hS f hf).rightDerived n).obj G)) := by
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
-  exact Functor.isZero_rightDerived_natIso_iff (hG := ⟨rfl⟩)
+  exact CategoryTheory.Functor.isZero_rightDerived_natIso_iff (hG := ⟨rfl⟩)
     (modulePushforwardChartIso B S hS f hf) n G
 
 /-- **The presieve criterion for the vanishing of a higher direct image, on the small étale
@@ -177,7 +179,7 @@ theorem isZero_rightDerived_smallBaseChangeModulePushforward_of_presieve (f : X 
     (∀ V : SmallEtale B S hS Y.obj, ∃ R : Presieve V,
         Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj V ∧
           ∀ ⦃W : SmallEtale B S hS Y.obj⦄ (g : W ⟶ V), R g →
-            IsZero (((SheafOfModules.evaluation.{u} (smallEtaleRingSheaf B S hS X.obj X.property)
+            IsZero (((_root_.SheafOfModules.evaluation.{u} (smallEtaleRingSheaf B S hS X.obj X.property)
               (op ((smallBaseChange B S hS f hf).obj W))).rightDerived p).obj G)) →
       IsZero (((smallBaseChangeModulePushforward.{u, u} B S hS f hf).rightDerived p).obj G) := by
   intro _ h
@@ -203,7 +205,7 @@ theorem isZero_rightDerived_modulePushforward_of_presieve (f : X ⟶ Y)
     (∀ V : SmallEtale B S hS Y.obj, ∃ R : Presieve V,
         Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj V ∧
           ∀ ⦃W : SmallEtale B S hS Y.obj⦄ (g : W ⟶ V), R g →
-            IsZero (((SheafOfModules.evaluation.{u} (smallEtaleRingSheaf B S hS X.obj X.property)
+            IsZero (((_root_.SheafOfModules.evaluation.{u} (smallEtaleRingSheaf B S hS X.obj X.property)
               (op ((smallBaseChange B S hS f hf).obj W))).rightDerived p).obj G)) →
       IsZero (((modulePushforward B S hS f).rightDerived p).obj G) := by
   intro _ _ h
@@ -225,8 +227,8 @@ def AffineChartModuleSectionsVanishing : Prop :=
   ∀ (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F),
     have := hasInjectiveResolutions_modules B S hS F hF
     ∀ W : SmallEtale B S hS F, IsAffineChart B S hS F W →
-      ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
-        IsZero (((SheafOfModules.evaluation.{u}
+      ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
+        IsZero (((_root_.SheafOfModules.evaluation.{u}
           (ringSheaf (smallEtaleRingedSite B S hS F hF).O)
           (op W)).rightDerived p).obj M)
 
@@ -245,7 +247,7 @@ the presieve criterion above; and the carried vanishing, applied on the chart sp
 `AlgebraicGeometry.Space.isQuasicoherentOnSite_etaleModulePullback`. -/
 theorem chartwiseIsZeroHigherDirectImage_of_affineChartVanishing (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) (hn : 0 < n)
     (h03F9 : AffineChartModuleSectionsVanishing B S hS) :
     ChartwiseIsZeroHigherDirectImage B S hS f
       (relativelyRepresentable_of_isAffineHom B S hS f haff) F n := by
@@ -272,7 +274,7 @@ def AffineChartSheafCohomologyVanishing : Prop :=
     have : HasExt.{u + 1} (Sheaf (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u}) :=
       hasExt_sheaf_smallEtale B S hS F
     ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
+      ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
         IsZero (Sheaf.H'.{u + 1} ((SheafOfModules.toSheaf.{u}
           (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M) p U)
 
@@ -291,7 +293,7 @@ previous composite with the change of level already performed, so that a Čech-t
 vanishing of `CategoryTheory.Sheaf.H'` over affine charts discharges it outright. -/
 theorem chartwiseIsZeroHigherDirectImage_of_isZero_H' (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) (hn : 0 < n)
     (hab : AffineChartSheafCohomologyVanishing B S hS) :
     ChartwiseIsZeroHigherDirectImage B S hS f
       (relativelyRepresentable_of_isAffineHom B S hS f haff) F n :=
@@ -312,7 +314,7 @@ Stacks 073H, with no hypothesis beyond the source's, is
 `AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_isAffineHom`. -/
 theorem isZero_rightDerived_modulePushforward_of_isZero_H' (f : X ⟶ Y)
     (haff : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (n : ℕ) (hn : 0 < n)
     (hab : AffineChartSheafCohomologyVanishing B S hS) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((modulePushforward B S hS f).rightDerived n).obj F) :=
@@ -322,3 +324,4 @@ theorem isZero_rightDerived_modulePushforward_of_isZero_H' (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

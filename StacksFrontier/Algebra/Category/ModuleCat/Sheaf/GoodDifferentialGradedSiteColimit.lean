@@ -84,11 +84,13 @@ discrete index category it is AB4 and for a filtered one AB5, and both hold at e
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u m₁ v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- Coproducts of sheaves of modules, indexed in the module universe. Instance search times out
 looking for them through the `Discrete` shape, so they are taken from `HasColimitsOfSize`. -/
@@ -105,7 +107,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- An auxiliary variant of goodness: a right differential graded `A`-module is flat as a graded
 module, K-flat, and stays so after every base change along a morphism of ringed sites, that is
@@ -126,8 +128,8 @@ def IsGoodSiteBaseChange (P : DifferentialGradedModule.{t, m, m} A) : Prop :=
         [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
         [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
         {Osharp₁ : Sheaf J₁ CommRingCat.{t}} (u : C ⥤ C₁) [u.IsContinuous J J₁]
-        (σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj)
-        (A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁))
+        (σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj)
+        (A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁))
         (φ : DifferentialGradedAlgebra.SemilinearHom u σ A A₁)
         (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ),
         RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (PD.obj P)) ∧
@@ -154,8 +156,8 @@ theorem baseChange (hP : IsGoodSiteBaseChange.{t, m, v, u, m₁, v₁, u₁} P)
     [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
     [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] [HasSheafify J₁ AddCommGrpCat.{m₁}]
     {Osharp₁ : Sheaf J₁ CommRingCat.{t}} (u : C ⥤ C₁) [u.IsContinuous J J₁]
-    (σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj)
-    (A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁))
+    (σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj)
+    (A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁))
     (φ : DifferentialGradedAlgebra.SemilinearHom u σ A A₁)
     (PD : PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ) :
     RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded (PD.obj P)) ∧
@@ -200,12 +202,12 @@ theorem isGoodSiteBaseChange_of_isColimitCofan {ι : Type m}
     {P : ι → DifferentialGradedModule.{t, m, m} A} {c : Cofan P} (hc : IsColimit c)
     (hP : ∀ i, IsGoodSiteBaseChange.{t, m, v, u, m, v₁, u₁} (P i)) :
     IsGoodSiteBaseChange.{t, m, v, u, m, v₁, u₁} c.pt := by
-  have := ab4OfSize.{t, m} (toRingCat J Osharp)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)
   have h₁ := isGradedFlat_and_isKFlat_of_isColimit hc
     fun i ↦ ⟨(hP i.as).isGradedFlat, (hP i.as).isKFlat⟩
   refine ⟨h₁.1, h₁.2, ?_⟩
   intro C₁ _ J₁ _ _ _ Osharp₁ u _ σ A₁ φ PD
-  have := ab4OfSize.{t, m} (toRingCat J₁ Osharp₁)
+  have := ab4OfSize.{t, m} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)
   exact isGradedFlat_and_isKFlat_of_isColimit (c := PD.functor.mapCocone c)
     (PD.isColimit_functor_mapCocone hc) fun i ↦ (hP i.as).baseChange u σ A₁ φ PD
 
@@ -228,3 +230,4 @@ theorem isGoodSiteBaseChange_of_isColimit_isFiltered {D : Type m} [SmallCategory
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

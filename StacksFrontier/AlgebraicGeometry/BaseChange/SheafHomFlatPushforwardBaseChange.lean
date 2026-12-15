@@ -96,9 +96,10 @@ of Stacks 0DJA (2) asks for neither of the other two.
 * [Stacks Project, Tag 0DJA](https://stacks.math.columbia.edu/tag/0DJA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeSheafHomComparison)
@@ -108,6 +109,7 @@ open Stacks.SheafOfModules (derivedSheafHom)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -132,7 +134,7 @@ base-change map of Stacks 08HY at R𝓗om(E, 𝒢^•), followed by Rf'_* of the
 comparison of Stacks 0DJA taken at the derived-to-ordinary comparison L(g')^*𝒢^• ⟶ \
 (g')^*𝒢^•. The target uses the ORDINARY pullback (g')^*𝒢^•, which the source sets in bold, \
 and the derived-to-ordinary comparison is not assumed invertible"]
-public def sheafHomFlatBaseChangeMap {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+public def sheafHomFlatBaseChangeMap {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (f' : X' ⟶ S') (g' : X' ⟶ X)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -168,7 +170,7 @@ library's form of conclusion (2),
 for a cartesian square, and that is the form
 `AlgebraicGeometry.isIso_sheafHomFlatBaseChangeMap_of_perfect` uses. -/
 public def PointwiseBaseChangeSheafHomOfPerfect : Prop :=
-  ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+  ∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (w : g' ≫ f = f' ≫ g) (E K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K'),
@@ -190,7 +192,7 @@ Boundedness below of `K` is read as the existence of a representative complex va
 degrees below some integer. The two quasi-coherence hypotheses on `K` and `K'` are again the
 standing hypotheses of Stacks 0DJA. -/
 public def PointwiseBaseChangeSheafHomOfPseudoCoherent : Prop :=
-  ∀ {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+  ∀ {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (w : g' ≫ f = f' ≫ g) (E K : DerivedCategory X.Modules)
     (K' : DerivedCategory X'.Modules)
     (φ : (derivedPullback g'.toLRSHom.toShHom).obj K ⟶ K'),
@@ -231,8 +233,8 @@ Case (1) of Stacks 08IE itself, with no hypothesis beyond the source's, is
 `AlgebraicGeometry.isIso_sheafHomFlatBaseChangeMap_of_isPerfect`; the corrected case (2) is
 `AlgebraicGeometry.isIso_sheafHomFlatBaseChangeMap_of_isPseudoCoherent_of_hasFiniteTorDimension`. -/
 public theorem isIso_sheafHomFlatBaseChangeMap_of_perfect
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
-    (hsq : IsPullback g' f' f g) (hqc : QuasiCompact f) (hqs : QuasiSeparated f)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    (hsq : IsPullback g' f' f g) (hqc : AlgebraicGeometry.QuasiCompact f) (hqs : AlgebraicGeometry.QuasiSeparated f)
     (w : g' ≫ f = f' ≫ g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -258,3 +260,4 @@ public theorem isIso_sheafHomFlatBaseChangeMap_of_perfect
 end AlgebraicGeometry
 
 end
+end Stacks

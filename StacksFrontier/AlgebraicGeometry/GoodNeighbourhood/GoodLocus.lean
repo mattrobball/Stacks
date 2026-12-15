@@ -30,49 +30,51 @@ cut of SGA 4, Exposé XI, 3.3.
   of `X`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.GoodNeighbourhood
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0B6Y] in the spelling `AlgebraicGeometry.zeroScheme`**: the zero scheme of a
 pulled-back section is the inverse image of the zero scheme. This is
 `Stacks.Divisors.zeroScheme_pullback`, whose statement uses the definitionally equal
 `Stacks.Divisors.zeroScheme`. -/
-theorem zeroScheme_pullback_eq_comap {X X' : Scheme.{u}} (g : X' ⟶ X) (L : X.Modules)
+theorem zeroScheme_pullback_eq_comap {X X' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ X) (L : X.Modules)
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L] (s : Γ(L, ⊤)) :
-    zeroScheme X' ((Scheme.Modules.pullback g).obj L) (pullbackGlobalSections g L s) =
+    zeroScheme X' ((AlgebraicGeometry.Scheme.Modules.pullback g).obj L) (pullbackGlobalSections g L s) =
       (zeroScheme X L s).comap g :=
   Stacks.Divisors.zeroScheme_pullback g L s
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (T : X.IdealSheafData) (r : ℕ)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (T : X.IdealSheafData) (r : ℕ)
 
 /-- **The good locus of `T`**: the union of the opens of the closed subscheme `T` on which `T` is
 smooth of relative dimension `r` over the base. -/
 noncomputable def goodLocus : T.subscheme.Opens :=
-  ⨆ (U : T.subscheme.Opens) (_ : SmoothOfRelativeDimension r (U.ι ≫ T.subschemeι ≫ f)), U
+  ⨆ (U : T.subscheme.Opens) (_ : AlgebraicGeometry.SmoothOfRelativeDimension r (U.ι ≫ T.subschemeι ≫ f)), U
 
 /-- An open of `T` that is smooth of relative dimension `r` lies in the good locus. -/
 private theorem le_goodLocus_of_smoothOfRelativeDimension {U : T.subscheme.Opens}
-    (hU : SmoothOfRelativeDimension r (U.ι ≫ T.subschemeι ≫ f)) : U ≤ goodLocus f T r :=
+    (hU : AlgebraicGeometry.SmoothOfRelativeDimension r (U.ι ≫ T.subschemeι ≫ f)) : U ≤ goodLocus f T r :=
   le_iSup₂_of_le (f := fun (V : T.subscheme.Opens)
-    (_ : SmoothOfRelativeDimension r (V.ι ≫ T.subschemeι ≫ f)) => V) U hU le_rfl
+    (_ : AlgebraicGeometry.SmoothOfRelativeDimension r (V.ι ≫ T.subschemeι ≫ f)) => V) U hU le_rfl
 
 /-- **`T` is smooth of relative dimension `r` on its good locus.** Smoothness of a given
 relative dimension is local on the source. -/
 theorem smoothOfRelativeDimension_goodLocus :
-    SmoothOfRelativeDimension r ((goodLocus f T r).ι ≫ T.subschemeι ≫ f) := by
-  let : IsZariskiLocalAtSource (@SmoothOfRelativeDimension.{u} r) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @SmoothOfRelativeDimension.{u} r)
+    AlgebraicGeometry.SmoothOfRelativeDimension r ((goodLocus f T r).ι ≫ T.subschemeι ≫ f) := by
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.SmoothOfRelativeDimension.{u} r) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.SmoothOfRelativeDimension.{u} r)
   set G := goodLocus f T r
-  let ι := {U : T.subscheme.Opens // SmoothOfRelativeDimension r (U.ι ≫ T.subschemeι ≫ f)}
+  let ι := {U : T.subscheme.Opens // AlgebraicGeometry.SmoothOfRelativeDimension r (U.ι ≫ T.subschemeι ≫ f)}
   have hle : ∀ U : ι, U.val ≤ G :=
     fun U => le_goodLocus_of_smoothOfRelativeDimension f T r U.property
   let 𝒰 : G.toScheme.OpenCover :=
-    Scheme.Cover.mkOfCovers ι (fun U => U.val.toScheme) (fun U => T.subscheme.homOfLE (hle U))
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers ι (fun U => U.val.toScheme) (fun U => T.subscheme.homOfLE (hle U))
       (fun y => by
         have hy : G.ι y ∈ G := y.property
         obtain ⟨U, hyU⟩ := TopologicalSpace.Opens.mem_iSup.mp hy
@@ -80,12 +82,12 @@ theorem smoothOfRelativeDimension_goodLocus :
         refine ⟨⟨U, hU⟩, ⟨G.ι y, hyU⟩, ?_⟩
         apply G.ι.isOpenEmbedding.injective
         change (T.subscheme.homOfLE (hle ⟨U, hU⟩) ≫ G.ι) _ = _
-        rw [Scheme.homOfLE_ι]
+        rw [AlgebraicGeometry.Scheme.homOfLE_ι]
         rfl)
-  refine IsZariskiLocalAtSource.of_openCover (P := @SmoothOfRelativeDimension.{u} r) 𝒰
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_openCover (P := @AlgebraicGeometry.SmoothOfRelativeDimension.{u} r) 𝒰
     fun U => ?_
-  change SmoothOfRelativeDimension r (T.subscheme.homOfLE (hle U) ≫ G.ι ≫ T.subschemeι ≫ f)
-  rw [← Category.assoc, Scheme.homOfLE_ι]
+  change AlgebraicGeometry.SmoothOfRelativeDimension r (T.subscheme.homOfLE (hle U) ≫ G.ι ≫ T.subschemeι ≫ f)
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
   exact U.property
 
 /-- **A point where `T` is smooth of relative dimension `r` comes from the good locus.** -/
@@ -99,7 +101,7 @@ theorem exists_mem_goodLocus_of_subschemeSmoothAt {z : X} (h : SubschemeSmoothAt
 of relative dimension `r` over the base, then `T ⊔ E` is smooth of relative dimension `r` at
 every point of `G` lying on `E`. -/
 theorem subschemeSmoothAt_sup_of_comap (E : X.IdealSheafData) (G : T.subscheme.Opens)
-    (hsm : SmoothOfRelativeDimension r
+    (hsm : AlgebraicGeometry.SmoothOfRelativeDimension r
       (((E.comap T.subschemeι).comap G.ι).subschemeι ≫ G.ι ≫ T.subschemeι ≫ f))
     (y : G.toScheme) (hy : T.subschemeι (G.ι y) ∈ E.support) :
     SubschemeSmoothAt f (T ⊔ E) r (T.subschemeι (G.ι y)) := by
@@ -107,27 +109,27 @@ theorem subschemeSmoothAt_sup_of_comap (E : X.IdealSheafData) (G : T.subscheme.O
   set K := J.comap G.ι
   obtain ⟨e', he'⟩ := Stacks.ChernCap42.exists_iso_comap_sup T E T.subschemeι (Iso.refl _)
     (by simp)
-  set m := Scheme.IdealSheafData.subschemeMap K J G.ι (J.le_map_comap G.ι)
-  have : IsOpenImmersion m := isOpenImmersion_subschemeMap_comap_of_isOpenImmersion J G.ι
+  set m := AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap K J G.ι (J.le_map_comap G.ι)
+  have : AlgebraicGeometry.IsOpenImmersion m := isOpenImmersion_subschemeMap_comap_of_isOpenImmersion J G.ι
   have hm : m ≫ J.subschemeι = K.subschemeι ≫ G.ι :=
-    Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
   set φ := m ≫ e'.hom
   have hφ : φ ≫ (T ⊔ E).subschemeι = K.subschemeι ≫ G.ι ≫ T.subschemeι := by
     simp only [φ, Category.assoc, he']
     rw [← Category.assoc, hm, Category.assoc]
   -- the point of `K` over `y`
   have hyK : y ∈ (K.support : Set G.toScheme) := by
-    rw [Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.support_comap]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
     exact hy
-  rw [← Scheme.IdealSheafData.range_subschemeι] at hyK
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι] at hyK
   obtain ⟨y', hy'⟩ := hyK
   refine ⟨φ y', ?_, φ.opensRange, ⟨y', rfl⟩, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, hφ, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hy']
-  · have hiso : φ.opensRange.ι = (Scheme.Hom.isoOpensRange φ).inv ≫ φ := by
-      rw [Iso.eq_inv_comp, Scheme.Hom.isoOpensRange_hom_ι]
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hφ, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hy']
+  · have hiso : φ.opensRange.ι = (AlgebraicGeometry.Scheme.Hom.isoOpensRange φ).inv ≫ φ := by
+      rw [Iso.eq_inv_comp, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
     rw [hiso, Category.assoc, ← Category.assoc φ, hφ]
-    have : SmoothOfRelativeDimension r (K.subschemeι ≫ G.ι ≫ T.subschemeι ≫ f) := hsm
-    have h0 : SmoothOfRelativeDimension (0 + r) ((Scheme.Hom.isoOpensRange φ).inv ≫
+    have : AlgebraicGeometry.SmoothOfRelativeDimension r (K.subschemeι ≫ G.ι ≫ T.subschemeι ≫ f) := hsm
+    have h0 : AlgebraicGeometry.SmoothOfRelativeDimension (0 + r) ((AlgebraicGeometry.Scheme.Hom.isoOpensRange φ).inv ≫
         K.subschemeι ≫ G.ι ≫ T.subschemeι ≫ f) := inferInstance
     rw [zero_add] at h0
     simpa only [Category.assoc] using h0
@@ -135,3 +137,4 @@ theorem subschemeSmoothAt_sup_of_comap (E : X.IdealSheafData) (G : T.subscheme.O
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

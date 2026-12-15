@@ -33,31 +33,31 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
 
 /-- **[Stacks, Tag 0B9Y]** for a smooth projective curve over a separably closed field, in the
 form used by the gluing step. -/
 theorem twistToNormalized_of_isSepClosed_of_isProjectiveVariety [IsSepClosed k]
-    [IsCurve k (B.inclusion.map f)]
-    [GeometricallyIrreducible (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
-    [IsProper (B.inclusion.map f)] [IsProjectiveVariety k (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsCurve k (B.inclusion.map f)]
+    [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+    [IsProper (B.inclusion.map f)] [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] :
     TwistToNormalized B hX hk f := fun K _ _ _ f' p hp L hL =>
   have := hL
-  exists_invertible_baseChangeTwist_finrank_eq_one_of_isSepClosed k K
-    (B.inclusion.map f) f' p hp (IsProjectiveVariety.isProjective.isProjective) L
+  AlgebraicGeometry.exists_invertible_baseChangeTwist_finrank_eq_one_of_isSepClosed k K
+    (B.inclusion.map f) f' p hp (AlgebraicGeometry.IsProjectiveVariety.isProjective.isProjective) L
 
 /-- **Stacks Project, Tag 0B9Z.** Let `k` be a separably closed field and `X` a smooth projective
 curve over `k`. The Picard functor `Pic_{X/k}` is representable. -/
 @[stacks 0B9Z]
 theorem isRepresentable_picardFunctor_of_isSepClosed [IsSepClosed k]
-    [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
-    [IsProjectiveVariety k (B.inclusion.map f)] :
+    [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)] :
     (picardFunctor B hX hk f).IsRepresentable := by
   have : IsProper (B.inclusion.map f) := inferInstance
   have : IrreducibleSpace X := inferInstance
-  have : GeometricallyIrreducible (B.inclusion.map f) :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X (B.inclusion.map f)
+  have : AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f) :=
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X (B.inclusion.map f)
   have : Nonempty X := inferInstance
   obtain ⟨σ, hσ⟩ := Stacks.AbelMap.exists_section_of_isSepClosed (B.inclusion.map f)
   exact isRepresentable_picardFunctor_of_twistToNormalized B hX hk f σ hσ

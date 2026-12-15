@@ -21,9 +21,11 @@ the bijections of Stacks 005Y.
 
 @[expose] public section
 
+namespace Stacks
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
-open Topology
+open _root_.Topology
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
@@ -32,16 +34,16 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 ideal is a field of finite type over `R`, hence finite over `R` by the Jacobson property, so the
 kernel `φ⁻¹(𝔪)` of `R → S/𝔪` is maximal. -/
 theorem mapsTo_comap_closedPoints [IsJacobsonRing R] {φ : R →+* S} (hφ : φ.FiniteType) :
-    Set.MapsTo (comap φ) (closedPoints (PrimeSpectrum S)) (closedPoints (PrimeSpectrum R)) := by
+    Set.MapsTo (_root_.PrimeSpectrum.comap φ) (closedPoints (PrimeSpectrum S)) (closedPoints (PrimeSpectrum R)) := by
   intro y hy
-  rw [mem_closedPoints_iff, isClosed_singleton_iff_isMaximal] at hy ⊢
+  rw [mem_closedPoints_iff, _root_.PrimeSpectrum.isClosed_singleton_iff_isMaximal] at hy ⊢
   let : Field (S ⧸ y.asIdeal) := @Ideal.Quotient.field _ _ y.asIdeal hy
   have hψ : ((Ideal.Quotient.mk y.asIdeal).comp φ).FiniteType :=
     hφ.comp_surjective Ideal.Quotient.mk_surjective
   have hint := (RingHom.finite_iff_finiteType_of_isJacobsonRing.mpr hψ).to_isIntegral
   have hmax := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal _ hint ⊥
   rw [← Ideal.comap_comap, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker] at hmax
-  rw [comap_asIdeal]
+  rw [_root_.PrimeSpectrum.comap_asIdeal]
   exact hmax
 
 /-- For a finite-type ring map `φ : R → S` out of a Jacobson ring and a constructible
@@ -54,19 +56,19 @@ contains a locally closed neighbourhood of `y`, which contains a closed point of
 space `Spec S`. -/
 theorem restrictToClosedPoints_comap_image [IsJacobsonRing R] {φ : R →+* S}
     (hφ : φ.FiniteType) {E : Set (PrimeSpectrum S)} (hE : IsConstructible E) :
-    JacobsonSpace.restrictToClosedPoints (comap φ '' E) =
-      (mapsTo_comap_closedPoints hφ).restrict (comap φ) _ _ ''
+    JacobsonSpace.restrictToClosedPoints (_root_.PrimeSpectrum.comap φ '' E) =
+      (mapsTo_comap_closedPoints hφ).restrict (_root_.PrimeSpectrum.comap φ) _ _ ''
         JacobsonSpace.restrictToClosedPoints E := by
   have : IsJacobsonRing S := hφ.isJacobsonRing
   ext ⟨x, hx⟩
   simp only [JacobsonSpace.restrictToClosedPoints, Set.mem_preimage]
   constructor
   · rintro ⟨y, hyE, rfl⟩
-    have hfib : IsLocallyClosed (comap φ ⁻¹' {comap φ y}) :=
-      ((mem_closedPoints_iff.mp hx).preimage (continuous_comap φ)).isLocallyClosed
+    have hfib : IsLocallyClosed (_root_.PrimeSpectrum.comap φ ⁻¹' {_root_.PrimeSpectrum.comap φ y}) :=
+      ((mem_closedPoints_iff.mp hx).preimage (_root_.PrimeSpectrum.continuous_comap φ)).isLocallyClosed
     obtain ⟨W, hWlc, hyW, hWfib, hW⟩ :=
-      hE.exists_isLocallyClosed_subset_or_subset_compl _ hfib y
-        (Set.mem_preimage.2 (Set.mem_singleton _))
+      (Topology.IsConstructible.exists_isLocallyClosed_subset_or_subset_compl hE _ hfib y
+        (Set.mem_preimage.2 (Set.mem_singleton _)))
     have hWE : W ⊆ E := hW.resolve_right fun h => h hyW hyE
     obtain ⟨z, hzW, hz⟩ := nonempty_inter_closedPoints ⟨y, hyW⟩ hWlc
     exact ⟨⟨z, hz⟩, hWE hzW, Subtype.ext (hWfib hzW)⟩
@@ -110,24 +112,24 @@ theorem exists_commSq_constructible_restrictToClosedPoints [IsNoetherianRing R]
           {F : Set (closedPoints (PrimeSpectrum S)) // IsConstructible F})
       (bot : {E : Set (PrimeSpectrum R) // IsConstructible E} →
           {F : Set (closedPoints (PrimeSpectrum R)) // IsConstructible F}),
-      (∀ E, (left E).val = comap φ '' E.val) ∧
-      (∀ F, (right F).val = (mapsTo_comap_closedPoints hφ).restrict (comap φ) _ _ '' F.val) ∧
+      (∀ E, (left E).val = _root_.PrimeSpectrum.comap φ '' E.val) ∧
+      (∀ F, (right F).val = (mapsTo_comap_closedPoints hφ).restrict (_root_.PrimeSpectrum.comap φ) _ _ '' F.val) ∧
       (∀ E, (top E).val = JacobsonSpace.restrictToClosedPoints E.val) ∧
       (∀ E, (bot E).val = JacobsonSpace.restrictToClosedPoints E.val) ∧
       Function.Bijective top ∧ Function.Bijective bot ∧
       right ∘ top = bot ∘ left := by
   have : IsJacobsonRing S := hφ.isJacobsonRing
   have hleft (E : Set (PrimeSpectrum S)) (hE : IsConstructible E) :
-      IsConstructible (comap φ '' E) :=
+      IsConstructible (_root_.PrimeSpectrum.comap φ '' E) :=
     isConstructible_comap_image_of_finiteType φ hφ hE
   have hright (F : Set (closedPoints (PrimeSpectrum S))) (hF : IsConstructible F) :
-      IsConstructible ((mapsTo_comap_closedPoints hφ).restrict (comap φ) _ _ '' F) := by
+      IsConstructible ((mapsTo_comap_closedPoints hφ).restrict (_root_.PrimeSpectrum.comap φ) _ _ '' F) := by
     obtain ⟨⟨E, hE⟩, hEF⟩ :=
       (JacobsonSpace.restrictToClosedPoints_bijective (X := PrimeSpectrum S)).2 ⟨F, hF⟩
     have hEF' : JacobsonSpace.restrictToClosedPoints E = F := congrArg Subtype.val hEF
     rw [← hEF', ← restrictToClosedPoints_comap_image hφ hE]
     exact JacobsonSpace.isConstructible_restrictToClosedPoints (hleft E hE)
-  refine ⟨fun E => ⟨comap φ '' E.val, hleft E.val E.property⟩,
+  refine ⟨fun E => ⟨_root_.PrimeSpectrum.comap φ '' E.val, hleft E.val E.property⟩,
     fun F => ⟨_, hright F.val F.property⟩,
     fun E => ⟨JacobsonSpace.restrictToClosedPoints E.val,
       JacobsonSpace.isConstructible_restrictToClosedPoints E.property⟩,
@@ -140,3 +142,4 @@ theorem exists_commSq_constructible_restrictToClosedPoints [IsNoetherianRing R]
   exact Subtype.ext (restrictToClosedPoints_comap_image hφ E.property).symm
 
 end PrimeSpectrum
+end Stacks

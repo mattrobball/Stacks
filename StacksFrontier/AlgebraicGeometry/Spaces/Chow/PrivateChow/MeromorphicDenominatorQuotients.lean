@@ -18,21 +18,23 @@ ratio `c`, their sections are `𝒪(V) / 𝓘(V)` and `𝒪(V) / c 𝓘(V)`.
 * `AlgebraicGeometry.Space.meromorphicNumeratorQuotient`: `ℒ / t 𝓘`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.chartRing_commRing
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (L : Modules.{u, u} B S hS X.obj X.property)
   (t : MeromorphicSection.{u, u} B S hS X.obj X.property L)
   (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
@@ -52,7 +54,7 @@ variable (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimen
 include hwa hfin in
 /-- **The sections of `𝒪_X / 𝓘` over an affine chart** are `𝒪(V) / 𝓘(V)`. -/
 noncomputable def meromorphicDenominatorQuotientSectionsEquiv (V : SmallEtale B S hS X.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     (meromorphicDenominatorQuotient B S hS X L t hL).val.obj (op V) ≃ₗ[chartRing B S hS X.obj
         X.property V]
       chartRing B S hS X.obj X.property V ⧸ meromorphicDenominatorIdealAt B S hS X L t V := by
@@ -99,7 +101,7 @@ include hwa hfin in
 /-- **The sections of `ℒ / t 𝓘` over an affine chart trivializing `ℒ`** are `𝒪(V) / c 𝓘(V)`. -/
 noncomputable def meromorphicNumeratorQuotientSectionsEquiv
     (ht : IsRegularMeromorphicSection.{u, u} B S hS X.obj X.property L t)
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V)) :
     (meromorphicNumeratorQuotient B S hS X L t hL).val.obj (op V) ≃ₗ[chartRing B S hS X.obj
         X.property V]
       chartRing B S hS X.obj X.property V ⧸
@@ -133,3 +135,4 @@ end FreeChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -98,9 +98,10 @@ ring. On the sheaf side the object property is
 * [Stacks Project, Tag 01XZ](https://stacks.math.columbia.edu/tag/01XZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
@@ -108,6 +109,7 @@ attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive
   Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorObjAdditive
@@ -143,11 +145,11 @@ variable (R : CommRingCat.{u})
 /-- The degree-`n` cohomology sheaf of a derived sheafification is the sheaf associated with the
 degree-`n` cohomology module: sheafification is exact, so it commutes with taking cohomology. -/
 private def homologyTildeDerivedIso (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
-    (DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        ((tilde.functor R).mapDerivedCategory.obj M) ≅
-      tilde ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) :=
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ≅
+      AlgebraicGeometry.tilde ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M) :=
   (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
-    (tilde.functor R) n).app M
+    (AlgebraicGeometry.tilde.functor R) n).app M
 
 /-- **The cohomology sheaves of a derived sheafification are coherent as soon as the cohomology
 modules are finite.** Over a Noetherian ring the sheaf associated with a finite module is
@@ -157,38 +159,38 @@ theorem isCoherent_homology_tildeDerived [IsNoetherianRing R]
     (M : DerivedCategory (ModuleCat.{u} R)) (n : ℤ)
     (h : Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj M)) :
     Stacks.SheafOfModules.IsCoherent
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        ((tilde.functor R).mapDerivedCategory.obj M)) :=
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) :=
   have := h
-  (Stacks.SheafOfModules.coherentModules (Spec R).ringCatSheaf).prop_of_iso
+  (Stacks.SheafOfModules.coherentModules (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
     (homologyTildeDerivedIso R M n).symm
     (Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_tilde _)
 
 /-- The cohomology sheaf of a derived sheafification vanishes where the cohomology module does. -/
 private theorem isZero_homology_tildeDerived (M : DerivedCategory (ModuleCat.{u} R)) (i : ℤ)
     (h : IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj M)) :
-    IsZero ((DerivedCategory.homologyFunctor (Spec R).Modules i).obj
-      ((tilde.functor R).mapDerivedCategory.obj M)) :=
-  ((homologyTildeDerivedIso R M i).isZero_iff).2 ((tilde.functor R).map_isZero h)
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules i).obj
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M)) :=
+  ((homologyTildeDerivedIso R M i).isZero_iff).2 ((AlgebraicGeometry.tilde.functor R).map_isZero h)
 
 /-- A derived sheafification has no cohomology above a bound of the sheafified object: the
 cohomology sheaves are the sheaves associated with the cohomology modules, and sheafification is
 additive. -/
 theorem isBoundedAbove_tildeDerived (M : DerivedCategory (ModuleCat.{u} R)) (d : ℤ)
     (hM : ∀ i : ℤ, d < i → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj M)) :
-    DerivedCategoryB.IsBoundedAbove ((tilde.functor R).mapDerivedCategory.obj M) :=
+    DerivedCategoryB.IsBoundedAbove ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) :=
   ⟨d, fun i hi =>
     isZero_homology_tildeDerived R M i (hM i hi)⟩
 
 /-- A derived sheafification has no cohomology below a bound of the sheafified object. -/
 theorem isBoundedBelow_tildeDerived (M : DerivedCategory (ModuleCat.{u} R)) (b : ℤ)
     (hM : ∀ i : ℤ, i < b → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj M)) :
-    DerivedCategoryB.IsBoundedBelow ((tilde.functor R).mapDerivedCategory.obj M) :=
+    DerivedCategoryB.IsBoundedBelow ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) :=
   ⟨b, fun i hi =>
     isZero_homology_tildeDerived R M i (hM i hi)⟩
 
-variable [HasSheafify (Opens.grothendieckTopology (Spec R)) AddCommGrpCat.{u}]
-  [(Opens.grothendieckTopology (Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable [HasSheafify (Opens.grothendieckTopology (AlgebraicGeometry.Spec R)) AddCommGrpCat.{u}]
+  [(Opens.grothendieckTopology (AlgebraicGeometry.Spec R)).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- **The coherence clause of [Stacks, Tag 0D0C] on an affine scheme, for sheafified arguments.**
 Let `R` be a Noetherian ring, let `K` be an object of `D(R)` vanishing in degrees above `d` with
@@ -208,10 +210,10 @@ theorem isCoherent_homology_affineDerivedSheafHom [IsNoetherianRing R]
     (hL : ∀ k : ℤ, Module.Finite R
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) k).obj L)) (n : ℤ) :
     Stacks.SheafOfModules.IsCoherent
-      ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
-        (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-            (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-              ((tilde.functor R).mapDerivedCategory.obj L))) := by
+      ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
+        (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+            (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+              ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L))) := by
   have hKpc : StacksDraft.PseudoCoherence.IsPseudoCoherent K := by
     have := hKle
     refine ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_boundedAbove_finite_homology
@@ -220,8 +222,8 @@ theorem isCoherent_homology_affineDerivedSheafHom [IsNoetherianRing R]
   have hLplus : (DerivedCategory.TStructure.t).plus L := ⟨b, hLge⟩
   have hfin := StacksDraft.DerivedHom.finite_homology_derivedHom
     (StacksDraft.DerivedHom.derivedHomAdjunction (R := (R : Type u))) K L d b hKle hLge hK hL n
-  exact (Stacks.SheafOfModules.coherentModules (Spec R).ringCatSheaf).prop_of_iso
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso
+  exact (Stacks.SheafOfModules.coherentModules (AlgebraicGeometry.Spec R).ringCatSheaf).prop_of_iso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).mapIso
       (affinePseudoCoherentDerivedSheafHomIso R K L hKpc hLplus)).symm
     (isCoherent_homology_tildeDerived R _ n hfin)
 
@@ -245,17 +247,17 @@ theorem derivedCategoryBPlus_coherent_affineDerivedSheafHom [IsNoetherianRing R]
       (fun M : ModuleCat.{u} R => Module.Finite R M) K)
     (hL : DerivedCategoryB.derivedCategoryBPlus
       (fun M : ModuleCat.{u} R => Module.Finite R M) L) :
-    DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (Stacks.SheafOfModules.coherentModules (Spec R).ringCatSheaf)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-          (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-            ((tilde.functor R).mapDerivedCategory.obj L)) := by
+    DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (Stacks.SheafOfModules.coherentModules (AlgebraicGeometry.Spec R).ringCatSheaf)
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+          (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)) := by
   obtain ⟨d, hd⟩ := hK.1
   obtain ⟨b, hb⟩ := hL.1
   have hKle : K.IsLE (d + 1) :=
     (DerivedCategory.isLE_iff K (d + 1)).mpr fun i hi => hd i (by omega)
   have hLge : L.IsGE b := (DerivedCategory.isGE_iff L b).mpr hb
-  refine ⟨Stacks.SheafOfModules.isBoundedBelow_derivedSheafHom (Spec R).sheaf _ _
+  refine ⟨Stacks.SheafOfModules.isBoundedBelow_derivedSheafHom (AlgebraicGeometry.Spec R).sheaf _ _
     (isBoundedAbove_tildeDerived R K d hd) (isBoundedBelow_tildeDerived R L b hb), fun n => ?_⟩
   exact isCoherent_homology_affineDerivedSheafHom R K L (d + 1) b hKle hLge hK.2 hL.2 n
 
@@ -273,14 +275,15 @@ theorem derivedCategoryBPlus_isCoherent_affineDerivedSheafHom [IsNoetherianRing 
       (fun M : ModuleCat.{u} R => Module.Finite R M) K)
     (hL : DerivedCategoryB.derivedCategoryBPlus
       (fun M : ModuleCat.{u} R => Module.Finite R M) L) :
-    DerivedCategoryB.derivedCategoryBPlus (A := (Spec R).Modules)
-      (fun M : (Spec R).Modules => M.IsCoherent)
-      (((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
-          (op ((tilde.functor R).mapDerivedCategory.obj K))).obj
-            ((tilde.functor R).mapDerivedCategory.obj L)) := by
+    DerivedCategoryB.derivedCategoryBPlus (A := (AlgebraicGeometry.Spec R).Modules)
+      (fun M : (AlgebraicGeometry.Spec R).Modules => (Root.SheafOfModules.IsCoherent M))
+      (((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
+          (op ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj K))).obj
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj L)) := by
   obtain ⟨hbd, hcoh⟩ := derivedCategoryBPlus_coherent_affineDerivedSheafHom R K L hK hL
   exact ⟨hbd, fun n => CoherentAbelian.isCoherent_of_stacksIsCoherent (hcoh n)⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

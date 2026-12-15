@@ -51,22 +51,24 @@ cutoff need not lie in the site.
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SmallEtale
 
 /-- The size of the scheme underlying an étale chart. -/
 noncomputable abbrev chartSize {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (A : SmallEtale B S hS F) : Cardinal.{u} :=
-  ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj A)).size
+  (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS F).obj A)))
 
 variable {B S hS}
 
@@ -78,23 +80,23 @@ quasi-compact and étale over `Y₀`, the other projection being a base change o
 `V`, so Stacks 04T7 bounds its size by `size Y₀`. -/
 theorem exists_ofArrows_size_le_mem_topology {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Y₀ : BigFppfOver B S hS} (a₀ : yoneda.obj Y₀ ⟶ F)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀)
-    (het : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (het : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a₀)
     (V : SmallEtale B S hS F) :
     ∃ (ι : Type u) (A : ι → SmallEtale B S hS F) (π : ∀ i, A i ⟶ V),
-      (∀ i, chartSize B S hS (A i) ≤ ((BigFppfOver.toScheme B S hS).obj Y₀).size) ∧
+      (∀ i, chartSize B S hS (A i) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y₀))) ∧
         Sieve.ofArrows A π ∈ SmallEtale.topology B S hS F V := by
   have hV := V.property
   let p₁ : hV.rep.pullback a₀ ⟶ V.obj.left := hV.rep.fst' a₀
   let p₂ : hV.rep.pullback a₀ ⟶ Y₀ := hV.rep.snd a₀
   have hpb : IsPullback (yoneda.map p₂) (yoneda.map p₁) a₀ V.obj.hom :=
     (hV.rep.isPullback' a₀).flip
-  have hp₂ : Etale ((BigFppfOver.toScheme B S hS).map p₂) := hV.property_snd a₀
-  have hp₁e : Etale ((BigFppfOver.toScheme B S hS).map p₁) :=
+  have hp₂ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p₂) := hV.property_snd a₀
+  have hp₁e : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p₁) :=
     het.property V.obj.hom (yoneda.map p₂) p₁ hpb
-  have hp₁s : Surjective ((BigFppfOver.toScheme B S hS).map p₁) :=
+  have hp₁s : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p₁) :=
     hsurj.property V.obj.hom (yoneda.map p₂) p₁ hpb
   let Pc : SmallEtale B S hS F := ⟨CostructuredArrow.mk (yoneda.map p₁ ≫ V.obj.hom),
     etale_comp_of_scheme B S hS p₁ V.obj.hom hp₁e V.property⟩
@@ -102,22 +104,22 @@ theorem exists_ofArrows_size_le_mem_topology {F : (BigFppfOver B S hS)ᵒᵖ ⥤
   let P := (BigFppfOver.toScheme B S hS).obj (hV.rep.pullback a₀)
   refine ⟨P.affineOpens, fun O ↦ openChart B S hS F Pc O.val,
     fun O ↦ openChartInclusion B S hS F Pc O.val ≫ π, fun O ↦ ?_, ?_⟩
-  · have : IsAffine (O.val : Scheme.{u}) := O.property
+  · have : AlgebraicGeometry.IsAffine (O.val : AlgebraicGeometry.Scheme.{u}) := O.property
     have : _root_.AlgebraicGeometry.Smooth (O.val.ι ≫ (BigFppfOver.toScheme B S hS).map p₂) :=
       inferInstance
     have : _root_.AlgebraicGeometry.LocallyOfFinitePresentation
       (O.val.ι ≫ (BigFppfOver.toScheme B S hS).map p₂) := inferInstance
     have hlft : _root_.AlgebraicGeometry.LocallyOfFiniteType
       (O.val.ι ≫ (BigFppfOver.toScheme B S hS).map p₂) := inferInstance
-    have hc : CompactSpace (O.val : Scheme.{u}) := inferInstance
-    exact @Scheme.size_le_of_locallyOfFiniteType (O.val : Scheme.{u}) _
+    have hc : CompactSpace (O.val : AlgebraicGeometry.Scheme.{u}) := inferInstance
+    exact @Scheme.size_le_of_locallyOfFiniteType (O.val : AlgebraicGeometry.Scheme.{u}) _
       (O.val.ι ≫ (BigFppfOver.toScheme B S hS).map p₂) hlft hc
   · refine ofArrows_mem_topology B S hS F _ _ ?_
     rw [Scheme.ofArrows_mem_etalePrecoverage_iff]
     refine ⟨fun x ↦ ?_, fun O ↦ etale_toScheme_toOver_map B S hS F _⟩
     obtain ⟨p, rfl⟩ := hp₁s.surj x
     have hp : p ∈ (⊤ : P.Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hp
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hp
     obtain ⟨O, hO⟩ := TopologicalSpace.Opens.mem_iSup.mp hp
     refine ⟨O, ⟨p, hO⟩, ?_⟩
     rw [Functor.map_comp, Functor.map_comp, toScheme_map_toOver_map_openChartInclusion]
@@ -145,9 +147,9 @@ theorem exists_sigma_of_size_le {X : AlgebraicSpaces B S hS} {I : Type u}
     (fun _ ↦ 𝟙 Xs) (f := fun i ↦ (A i).obj.hom) hsite
   have hv' : ∀ i, yoneda.map (jj i) ≫ v = (A i).obj.hom :=
     fun i ↦ (hv i).trans (Category.comp_id _)
-  have hloc : IsZariskiLocalAtSource
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @_root_.AlgebraicGeometry.Etale.{u})
+  have hloc : AlgebraicGeometry.IsZariskiLocalAtSource
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @_root_.AlgebraicGeometry.Etale.{u})
   have hvet : IsEtaleChart B S hS X.obj (CostructuredArrow.mk v) :=
     presheaf_inverseImage_of_openCover_source hloc
       (X.property.diagonal_representable.of_diag v) jj hjjoi hjjcov
@@ -202,9 +204,9 @@ theorem exists_boundedSieve_mem (Y : AlgebraicSpaces B S hS) :
   let JY := SpacesEtale.topology B S hS Y
   let Φ := comparisonFunctor B S hS Y
   have := Functor.IsDenseSubsite.isCoverDense (SmallEtale.topology B S hS Y.obj) JY Φ
-  refine ⟨((BigFppfOver.toScheme B S hS).obj Y₀).size, Y₀.left.property, ?_⟩
+  refine ⟨(AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y₀)), Y₀.left.property, ?_⟩
   have hchart : ∀ V : SmallEtale B S hS Y.obj,
-      boundedSieve ((BigFppfOver.toScheme B S hS).obj Y₀).size (Φ.obj V) ∈ JY _ := by
+      boundedSieve (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Y₀)) (Φ.obj V) ∈ JY _ := by
     intro V
     obtain ⟨ι, A, π, hA, hmem⟩ :=
       SmallEtale.exists_ofArrows_size_le_mem_topology a₀ hsurj het V
@@ -256,3 +258,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

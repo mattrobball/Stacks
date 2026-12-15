@@ -39,9 +39,9 @@ namespace Stacks.EtaleCohomology
 morphism `t : Spec E' ⟶ W` over `Spec E` through which `s` factors. -/
 theorem exists_finiteDimensional_factorization_of_isFinite {E L : Type u} [Field E] [Field L]
     [Algebra E L] {W : Scheme.{u}} (h : W ⟶ Spec (.of E)) [IsFinite h]
-    (s : Spec (.of L) ⟶ W) (hs : s ≫ h = spectrumMap E L) :
+    (s : Spec (.of L) ⟶ W) (hs : s ≫ h = AlgebraicGeometry.spectrumMap E L) :
     ∃ (E' : IntermediateField E L) (_ : FiniteDimensional E E') (t : Spec (.of E') ⟶ W),
-      t ≫ h = spectrumMap E E' ∧ spectrumMap E' L ≫ t = s := by
+      t ≫ h = AlgebraicGeometry.spectrumMap E E' ∧ AlgebraicGeometry.spectrumMap E' L ≫ t = s := by
   have : IsAffine W := isAffine_of_isAffineHom h
   let φh : CommRingCat.of E ⟶ Γ(W, ⊤) := Spec.preimage (W.isoSpec.inv ≫ h)
   let φs : Γ(W, ⊤) ⟶ CommRingCat.of L := Spec.preimage (s ≫ W.isoSpec.hom)

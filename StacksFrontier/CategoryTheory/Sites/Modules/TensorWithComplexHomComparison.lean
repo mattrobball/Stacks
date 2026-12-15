@@ -32,12 +32,13 @@ derived Hom (Tag 09LY). On a differential graded module `M` it is induced by
 * [Stacks Project, Tag 0DK9](https://stacks.math.columbia.edu/tag/0DK9)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 universe u v w t s
 
@@ -130,7 +131,7 @@ instance tensorWithComplexDerived_comp_derivedHomWithComplexOver_isLeftDerivedFu
         (tensorWithComplexDerivedCounit.{u, v, w, t, s, max u v w t s} X R K)
         (derivedHomWithComplexOver.{u, v, w, t, s, max u v w t s} X R L))
       (quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra) :=
-  Functor.isLeftDerivedFunctor_comp_of_resolutions
+  CategoryTheory.Functor.isLeftDerivedFunctor_comp_of_resolutions
     (L := (quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra).Q)
     (W := quasiIsomorphisms (Rep.{u, v, w, t, s, max u v w t s} X R K).algebra)
     (tensorWithComplexDerivedCounit.{u, v, w, t, s, max u v w t s} X R K)
@@ -216,13 +217,13 @@ theorem isIso_derivedHomWithComplexOverUnit_app_of_isKInjective
     IsIso ((derivedHomWithComplexUnitOver.{u, v, w, t, s, max u v w t s} X R L).app
       ((HomotopyCategory.quotient _ _).obj I)) := by
   let : HasDerivedCategory (TensorModO.{u, v, w, t, s} X) := HasDerivedCategory.standard _
-  have := Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
+  have := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_of_coresolutions
     (L := DerivedCategory.Qh)
     (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ))
     (homWithComplexToDerivedCategoryOver.{u, v, w, t, s, max u v w t s} X R L)
     (exists_coresolution_map_bijective_sheaf.{u, v, w, t, s} X)
-  exact (Functor.LeftExtension.mk _ (derivedHomWithComplexUnitOver.{u, v, w, t, s, max u v w t s}
-      X R L)).isIso_hom_app_of_bijective
+  exact (CategoryTheory.Functor.LeftExtension.isIso_hom_app_of_bijective (Functor.LeftExtension.mk _ (derivedHomWithComplexUnitOver.{u, v, w, t, s, max u v w t s}
+      X R L)))
     (Functor.isPointwiseLeftKanExtensionOfHasPointwiseRightDerivedFunctor _ _
       (HomotopyCategory.quasiIso (TensorModO.{u, v, w, t, s} X) (ComplexShape.up ℤ)) _)
     (fun Z => CochainComplex.IsKInjective.Qh_map_bijective Z I)
@@ -309,3 +310,5 @@ theorem isIso_tensorHomComparisonDerived_app_shift
       ((tensorWithComplexDerivedCounit.{u, v, w, t, s, max u v w t s} X R K).app P)) h₅ hAux
 
 end AlgebraicGeometry.RingedSite
+end
+end Stacks

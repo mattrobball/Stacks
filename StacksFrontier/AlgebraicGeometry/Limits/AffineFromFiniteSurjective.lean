@@ -78,11 +78,11 @@ scheme may be replaced by one which is in addition of finite presentation. -/
 theorem exists_isAffine_finitePresentation_of_isFinite_surjective {X S : Scheme.{u}} (f : X ⟶ S)
     [IsFinite f] [Surjective f] [IsAffine X] [CompactSpace S] [QuasiSeparatedSpace S] :
     ∃ (X' : Scheme.{u}) (f' : X' ⟶ S),
-      IsAffine X' ∧ IsFinite f' ∧ FinitePresentation f' ∧ Surjective f' := by
+      IsAffine X' ∧ IsFinite f' ∧ AlgebraicGeometry.FinitePresentation f' ∧ Surjective f' := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨I, _, _, _, D, t, p, hlim, hcompat, hstage, htrans, hproj⟩ :=
-    exists_isLimit_finitePresentation_closedImmersion f
+    AlgebraicGeometry.exists_isLimit_finitePresentation_closedImmersion f
   have hfac : ∀ i : I, p.app (Opposite.op i) ≫ t.app (Opposite.op i) = f := fun i => by
     simpa using congrArg (fun η => η.app (Opposite.op i)) hcompat
   have hcs : ∀ i : I, CompactSpace (D.obj (Opposite.op i)) := fun i => (hstage _).2.1
@@ -92,7 +92,7 @@ theorem exists_isAffine_finitePresentation_of_isFinite_surjective {X S : Scheme.
       (hstage _).1.locallyOfFinitePresentation
     infer_instance
   obtain ⟨i₀, hi₀⟩ := Filter.eventually_atTop.mp
-    (eventually_isFinite_of_isLimit_of_isIntegral D t (Cone.mk X p) hlim f
+    (AlgebraicGeometry.eventually_isFinite_of_isLimit_of_isIntegral D t (Cone.mk X p) hlim f
       (fun i => (hfac i).symm)
       (fun {_ _} h => by have := htrans (homOfLE h).op; infer_instance)
       (fun {_ _} h => by have := htrans (homOfLE h).op; infer_instance))
@@ -119,10 +119,10 @@ theorem exists_isLimit_isNoetherian (S : Scheme.{u}) [CompactSpace S] [QuasiSepa
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (A : Jᵒᵖ ⥤ Scheme.{u}) (pS : (Functor.const Jᵒᵖ).obj S ⟶ A)
       (_ : IsLimit (Cone.mk S pS)),
-      (∀ {i j : Jᵒᵖ} (g : i ⟶ j), IsAffineHom (A.map g)) ∧ ∀ i, IsNoetherian (A.obj i) := by
-  let Q := LimitFPObjectDescent.finiteTypeSchemeApproximation S
+      (∀ {i j : Jᵒᵖ} (g : i ⟶ j), IsAffineHom (A.map g)) ∧ ∀ i, AlgebraicGeometry.IsNoetherian (A.obj i) := by
+  let Q := AlgebraicGeometry.LimitFPObjectDescent.finiteTypeSchemeApproximation S
   exact ⟨Q.indexType, Q.indexPreorder, Q.indexNonempty, Q.indexDirected, Q.stages, Q.projection,
-    Q.limit, Q.transition_affine, fun i ↦ isNoetherian_of_locallyOfFiniteType_terminalFrom _
+    Q.limit, Q.transition_affine, fun i ↦ AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminalFrom _
       (Q.stage_locallyOfFiniteType i) (Q.stage_quasiCompact i)⟩
 
 /-! ### Affineness of the target -/
@@ -134,7 +134,7 @@ theorem isAffine_of_finite_surjective {X S : Scheme.{u}} (f : X ⟶ S)
     [IsFinite f] [Surjective f] [IsAffine X] : IsAffine S := by
   have : IsIntegralHom f :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType f).mp inferInstance).1
-  have : QuasiSeparatedSpace S := quasiSeparatedSpace_of_surjective_universallyClosed f
+  have : QuasiSeparatedSpace S := AlgebraicGeometry.quasiSeparatedSpace_of_surjective_universallyClosed f
   have : CompactSpace S := ⟨f.surjective.range_eq ▸ isCompact_range f.continuous⟩
   obtain ⟨X', f', hX'aff, hf'fin, hf'fp, hf'surj⟩ :=
     exists_isAffine_finitePresentation_of_isFinite_surjective f
@@ -147,7 +147,7 @@ theorem isAffine_of_finite_surjective {X S : Scheme.{u}} (f : X ⟶ S)
     infer_instance
   let X₀ : Over S := Over.mk f'
   obtain ⟨j, Xj, hfpj, hXj⟩ :=
-    LimitFPObjectDescent.exists_model_of_finitePresentation A cS hcS X₀ hf'fp
+    AlgebraicGeometry.LimitFPObjectDescent.exists_model_of_finitePresentation A cS hcS X₀ hf'fp
   have : LocallyOfFinitePresentation Xj.hom := hfpj.1
   have : QuasiCompact Xj.hom := hfpj.2.1
   have : QuasiSeparated Xj.hom := hfpj.2.2
@@ -176,9 +176,9 @@ theorem isAffine_of_finite_surjective {X S : Scheme.{u}} (f : X ⟶ S)
       ((Q.cancel_left_of_respectsIso eX.hom.left (M.left ≫ Ylim.hom)).mp (hcmp ▸ h))
   have : IsFinite M.left := hM @IsFinite hf'fin
   have : Surjective M.left := hM @Surjective hf'surj
-  obtain ⟨k, g, hfinite⟩ := exists_isFinite_baseChange_of_isLimit A cS hcS j Xj Yj fj
+  obtain ⟨k, g, hfinite⟩ := AlgebraicGeometry.exists_isFinite_baseChange_of_isLimit A cS hcS j Xj Yj fj
   obtain ⟨l, h, hsurj⟩ :=
-    exists_surjective_baseChange_of_surjective_limitBaseChange A cS hcS j Xj Yj fj
+    AlgebraicGeometry.exists_surjective_baseChange_of_surjective_limitBaseChange A cS hcS j Xj Yj fj
   let qIndex : Bool → Jᵒᵖ := fun
     | true => k
     | false => l

@@ -99,9 +99,10 @@ of `u' = Over.post u` comes from `f.isMorphismOfSites` through
 * [Stacks Project, Tag 04J8](https://stacks.math.columbia.edu/tag/04J8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -118,7 +119,7 @@ private theorem isPullback_app_comp_map_of_isIso {C D E : Type*} [Category C] [C
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance] Functor.isContinuous_overPost_of_isContinuous
+attribute [local instance] CategoryTheory.Functor.isContinuous_overPost_of_isContinuous
 
 variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
 
@@ -132,7 +133,7 @@ identity `f'_* j_U^{-1} = j_V^{-1} f_*` of clause (d). What carries one adjunct 
 naturality of the mate together with the identity it satisfies at a direct image. -/
 theorem Hom.fSharpSet_localizedRingedToposHom (V : Y.C) :
     RingedToposHom.fSharpSet (f.localizedRingedToposHom V) =
-      (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+      (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
             f.isMorphismOfSites).hom.app ((ringedTopos Y).forgetRing.obj Y.O) ≫
         (X.J.overPullback (Type u) (f.u.obj V)).map
           (RingedToposHom.fSharpSet f.ringedToposHom) := by
@@ -156,7 +157,7 @@ theorem Hom.fSharpSet_localizedRingedToposHom (V : Y.C) :
         f.ringedToposHom.toToposHom.adj.counit.app ((ringedTopos X).forgetRing.obj X.O) :=
     Adjunction.homEquiv_counit _ _ _ _
   -- Naturality of clause (b) at the structure map of `f`.
-  have hnat : (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+  have hnat : (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
             f.isMorphismOfSites).hom.app ((ringedTopos Y).forgetRing.obj Y.O) ≫
         (X.J.overPullback (Type u) (f.u.obj V)).map
           (f.ringedToposHom.toToposHom.inverseImage.map
@@ -164,23 +165,23 @@ theorem Hom.fSharpSet_localizedRingedToposHom (V : Y.C) :
       (f.localizedRingedToposHom V).toToposHom.inverseImage.map
             ((Y.overMorphismOfTopoi V).inverseImage.map
               (RingedToposHom.forgetFSharp f.ringedToposHom)) ≫
-          (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+          (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
             f.isMorphismOfSites).hom.app
             (f.ringedToposHom.toToposHom.pushforward.obj
               ((ringedTopos X).forgetRing.obj X.O)) :=
-    ((SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+    ((CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
       f.isMorphismOfSites).hom.naturality
         (RingedToposHom.forgetFSharp f.ringedToposHom)).symm
   -- Clause (b) at a direct image, in terms of the two counits.
-  have hcounit := SliceTopos.overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
+  have hcounit := CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso_hom_app_comp_counit
     Y.J X.J f.u V f.isMorphismOfSites ((ringedTopos X).forgetRing.obj X.O)
   refine hLHS.trans (Eq.symm ?_)
   refine Eq.trans (congrArg (fun z =>
-    (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+    (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
           f.isMorphismOfSites).hom.app ((ringedTopos Y).forgetRing.obj Y.O) ≫
       (X.J.overPullback (Type u) (f.u.obj V)).map z) hA) ?_
   refine Eq.trans (congrArg (fun z =>
-    (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+    (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
           f.isMorphismOfSites).hom.app ((ringedTopos Y).forgetRing.obj Y.O) ≫ z)
     ((X.J.overPullback (Type u) (f.u.obj V)).map_comp _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
@@ -205,12 +206,12 @@ theorem Hom.localizedRingedToposHom_isLocallyRinged (V : Y.C)
     (f.localizedRingedToposHom V).IsLocallyRinged := by
   obtain ⟨t, ht⟩ := hf
   have := (X.overMorphismOfTopoi (f.u.obj V)).preservesFiniteLimits
-  refine ⟨(SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+  refine ⟨(CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
       f.isMorphismOfSites).hom.app (RingedSite.units (ringedTopos Y)) ≫
     (X.J.overPullback (Type u) (f.u.obj V)).map t, ?_⟩
   rw [f.fSharpSet_localizedRingedToposHom V]
   exact isPullback_app_comp_map_of_isIso
-    (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V f.isMorphismOfSites).hom
+    (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V f.isMorphismOfSites).hom
     (RingedSite.unitsι (ringedTopos Y)) ht
 
 /-- **Stacks 04IH (4).** The relocalized morphism `(f_c, f_c♯)` of Stacks 04J1 is a morphism of
@@ -307,3 +308,4 @@ theorem relocalized_isLocallyRinged {F : X.Topos}
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

@@ -20,15 +20,17 @@ algebra, imposed on the closed subspace of finite presentation, make it finite.
 * `AlgebraicGeometry.Space.range_yoneda_map_le_idealPoints`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the site lands in the closed subscheme cut out by an ideal sheaf contained in its
 kernel. -/
@@ -37,9 +39,9 @@ theorem range_yoneda_map_le_idealPoints {W Z : BigFppfOver B S hS} (f : W ⟶ Z)
     (hJ : J ≤ ((BigFppfOver.toScheme B S hS).map f).ker) :
     Subfunctor.range (yoneda.map f) ≤ idealPoints B S hS J := by
   have key : (((BigFppfOver.toScheme B S hS).map f).toImage ≫
-      Scheme.IdealSheafData.inclusion hJ) ≫ J.subschemeι = (BigFppfOver.toScheme B S hS).map f := by
-    rw [Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι]
-    exact Scheme.Hom.toImage_imageι _
+      AlgebraicGeometry.Scheme.IdealSheafData.inclusion hJ) ≫ J.subschemeι = (BigFppfOver.toScheme B S hS).map f := by
+    rw [Category.assoc, AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι]
+    exact AlgebraicGeometry.Scheme.Hom.toImage_imageι _
   have hf : f ∈ (idealPoints B S hS J).obj (op W) := by
     rw [mem_subschemePoints_iff]
     exact (Subobject.mk_factors_iff _ _).2 ⟨_, key⟩
@@ -49,42 +51,42 @@ theorem range_yoneda_map_le_idealPoints {W Z : BigFppfOver B S hS} (f : W ⟶ Z)
 /-- A closed subspace whose ideal on a chart contains an ideal with finite quotient is finite. -/
 theorem isFinite_ι_comp_of_ofIdealTop_le_chartKer {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (P : AlgebraicSpaces B S hS) (q : P.obj ⟶ X)
-    {V Z : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    {V Z : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     (v : yoneda.obj V ⟶ X) (hvs : IsSurjective B S hS v) (hve : IsEtale B S hS v)
     (ψ : yoneda.obj Z ⟶ P.obj) (π : Z ⟶ V) (hsq : IsPullback ψ (yoneda.map π) q v)
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj Z, ⊤))
     (hI : RingHom.Finite ((Ideal.Quotient.mk I).comp
       ((BigFppfOver.toScheme B S hS).map π).appTop.hom))
     (T : ClosedSubspaces B S hS P.obj)
-    (hT : Scheme.IdealSheafData.ofIdealTop I ≤ chartKer B S hS P T ψ) :
+    (hT : AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I ≤ chartKer B S hS P T ψ) :
     IsFinite B S hS (T.val.ι ≫ q) := by
   let G := BigFppfOver.toScheme B S hS
   let R := T.property.2.rep
   let i := R.snd ψ
   have : _root_.AlgebraicGeometry.IsClosedImmersion (G.map i) := T.property.2.property_snd ψ
-  have : IsAffine (G.obj (R.pullback ψ)) := isAffine_of_isAffineHom (G.map i)
+  have : AlgebraicGeometry.IsAffine (G.obj (R.pullback ψ)) := AlgebraicGeometry.isAffine_of_isAffineHom (G.map i)
   -- `I` is killed on the base change of `T`.
   have hker : I ≤ RingHom.ker (G.map i).appTop.hom := by
-    have h : Scheme.IdealSheafData.ofIdealTop I ≤ (G.map i).ker := hT
-    rw [Scheme.ker_of_isAffine] at h
-    exact (map_le_map_iff (Scheme.IdealSheafData.equivOfIsAffine (X := G.obj Z)).symm).1 h
+    have h : AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop I ≤ (G.map i).ker := hT
+    rw [AlgebraicGeometry.Scheme.ker_of_isAffine] at h
+    exact (map_le_map_iff (AlgebraicGeometry.Scheme.IdealSheafData.equivOfIsAffine (X := G.obj Z)).symm).1 h
   let lift := Ideal.Quotient.lift I (G.map i).appTop.hom hker
   have hfin : RingHom.Finite (G.map (i ≫ π)).appTop.hom := by
     have : (G.map (i ≫ π)).appTop.hom =
         lift.comp ((Ideal.Quotient.mk I).comp (G.map π).appTop.hom) := by
-      rw [Functor.map_comp, Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+      rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
       ext x
       rfl
     rw [this]
     exact (RingHom.Finite.of_surjective lift (Ideal.Quotient.lift_surjective_of_surjective I hker
-      ((G.map i).app_surjective ⊤ (isAffineOpen_top _)))).comp hI
+      ((G.map i).app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top _)))).comp hI
   have hschfin : _root_.AlgebraicGeometry.IsFinite (G.map (i ≫ π)) := by
     have : MorphismProperty.RespectsIso
-        (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+        (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.respectsIso
-    exact (MorphismProperty.arrow_mk_iso_iff _ (arrowIsoSpecΓOfIsAffine (G.map (i ≫ π)))).2
-      ((IsFinite.SpecMap_iff _).2 hfin)
+    exact (MorphismProperty.arrow_mk_iso_iff _ (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (G.map (i ≫ π)))).2
+      ((AlgebraicGeometry.IsFinite.SpecMap_iff _).2 hfin)
   have big := (R.isPullback ψ).paste_vert hsq
   refine isFinite_of_surjectiveEtaleChart B S hS T.property.1 hX _ hvs hve ?_
   have h : pullback.snd (T.val.ι ≫ q) v = big.isoPullback.inv ≫ (yoneda.map i ≫ yoneda.map π) :=
@@ -120,3 +122,4 @@ theorem finite_comp_quotient_span_eval₂ {R A : Type u} [CommRing R] [CommRing 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

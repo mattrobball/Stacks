@@ -44,11 +44,13 @@ to `k`. The base change `X_{ksep'}` is the fibre product over `Spec k`, on which
 * [Stacks Project, Tag 038J](https://stacks.math.columbia.edu/tag/038J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,11 +61,11 @@ the two base changes (Tag 038H). -/
 public noncomputable def irreducibleComponentsBaseChangeComparisonEquiv
     (k ksep ksep' : Type u) [Field k] [Field ksep] [Field ksep']
     [Algebra k ksep] [Algebra ksep ksep'] [Algebra k ksep'] [IsScalarTower k ksep ksep']
-    [hsep : IsSepClosed ksep] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    [hsep : IsSepClosed ksep] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     irreducibleComponents
-        (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k ksep')))) ≃
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep')))) ≃
       irreducibleComponents
-        (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))) :=
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))) :=
   (bijOn_image_baseChangeComparison k ksep ksep'
     (IntermediateField.eq_bot_of_isSepClosed_of_isSeparable _) X f).equiv _
 
@@ -73,9 +75,9 @@ map. -/
 public theorem irreducibleComponentsBaseChangeComparisonEquiv_apply_coe
     (k ksep ksep' : Type u) [Field k] [Field ksep] [Field ksep']
     [Algebra k ksep] [Algebra ksep ksep'] [Algebra k ksep'] [IsScalarTower k ksep ksep']
-    [IsSepClosed ksep] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    [IsSepClosed ksep] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     (Z : irreducibleComponents
-      (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k ksep'))))) :
+      (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep'))))) :
     (irreducibleComponentsBaseChangeComparisonEquiv k ksep ksep' X f Z : Set _) =
       (baseChangeComparison k ksep ksep' X f).base '' (Z : Set _) :=
   rfl
@@ -96,27 +98,27 @@ Geometric irreducibility of `T` is that of its reduced induced closed subscheme 
 @[stacks 038J, ega "IV 4.5.21" "more general"]
 public theorem galoisActionOnGeometricIrreducibleComponents_fixed_iff_and_compatible
     (k ksep : Type u) [Field k] [Field ksep] [Algebra k ksep] [IsSepClosure k ksep]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     (∀ Tbar : (galoisActionOnGeometricIrreducibleComponents k ksep (Over.mk f)).V,
       (∀ σ : MulOpposite (ksep ≃ₐ[k] ksep),
         ConcreteCategory.hom
           ((galoisActionOnGeometricIrreducibleComponents k ksep (Over.mk f)).ρ σ).asHom Tbar =
             Tbar) ↔
         ∃ T : irreducibleComponents X,
-          GeometricallyIrreducible
-            ((Scheme.IdealSheafData.vanishingIdeal
+          AlgebraicGeometry.GeometricallyIrreducible
+            ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
                 ⟨(T : Set X),
                     isClosed_of_mem_irreducibleComponents T.val T.property⟩).subschemeι ≫ f) ∧
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep)))).base ⁻¹'
             (T : Set X) = Tbar.val) ∧
     ∀ (k' ksep' : Type u) [Field k'] [Field ksep']
       [Algebra k k'] [Algebra k' ksep'] [Algebra k ksep'] [Algebra ksep ksep']
       [IsScalarTower k k' ksep'] [IsScalarTower k ksep ksep'] [IsSepClosure k' ksep'],
       Set.BijOn (fun Z ↦ (baseChangeComparison k ksep ksep' X f).base '' Z)
           (irreducibleComponents
-            (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k ksep')))))
+            (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep')))))
           (irreducibleComponents
-            (pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k ksep))))) ∧
+            (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k ksep))))) ∧
         ∀ (σ : MulOpposite (ksep' ≃ₐ[k'] ksep'))
           (Z : (galoisActionOnGeometricIrreducibleComponents k ksep' (Over.mk f)).V),
           irreducibleComponentsBaseChangeComparisonEquiv k ksep ksep' (hsep :=
@@ -140,3 +142,4 @@ public theorem galoisActionOnGeometricIrreducibleComponents_fixed_iff_and_compat
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -84,7 +84,7 @@ variable {X Y : Scheme.{u}} {n : ℕ}
 
 /-- Every point of `ℙⁿ_ℤ` lies in the nonvanishing locus of one of the homogeneous
 coordinates `T₀, …, Tₙ`. -/
-theorem exists_mem_nonvanishingLocus_coordGlobalSection (p : projectiveSpaceAtUniverse.{u} n) :
+theorem exists_mem_nonvanishingLocus_coordGlobalSection (p : AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     ∃ i, p ∈ Stacks.Ample.nonvanishingLocus
         (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} n)
         (Stacks.TwistPullbackPinned.coordGlobalSection.{u} n i) := by
@@ -93,7 +93,7 @@ theorem exists_mem_nonvanishingLocus_coordGlobalSection (p : projectiveSpaceAtUn
     AlgebraicGeometry.Proj.iSup_basicOpen_eq_top _ _
       (AlgebraicGeometry.projectiveSpaceOver.irrelevant_coordGrading_le_span_X n)
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hint.ge
-    (show p ∈ (⊤ : (projectiveSpaceAtUniverse.{u} n).Opens) from trivial))
+    (show p ∈ (⊤ : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n).Opens) from trivial))
   exact ⟨i, Stacks.TwistPullbackPinned.mem_nonvanishingLocus_coordGlobalSection i hi⟩
 
 /-- The stalk maps of an open immersion are injective. -/
@@ -108,7 +108,7 @@ theorem GeneratingTuple.exists_mem_nonvanishingLocus (t : GeneratingTuple X n) (
 
 /-- **The coordinates of the tautological pair of a morphism** `g : X ⟶ ℙⁿ_ℤ` at `x` are the
 images under `g^♯` of the coordinates of the homogeneous coordinates at `g x`. -/
-theorem stalkCoord_tautological_coord (g : X ⟶ projectiveSpaceAtUniverse.{u} n) {x : X}
+theorem stalkCoord_tautological_coord (g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) {x : X}
     {j : Fin (n + 1)}
     (hp : g x ∈ Stacks.Ample.nonvanishingLocus
       (Stacks.AmpleProjectiveImmersion.twistingSheafAtUniverse.{u} n)
@@ -131,7 +131,7 @@ def familyPullbackTuple (f : Y ⟶ X) (s : Fin (n + 1) → Γ(L, ⊤))
     (hs : ∀ y : Y, ∃ i, f y ∈ Stacks.Ample.nonvanishingLocus L (s i)) : GeneratingTuple Y n where
   bundle := (Scheme.Modules.pullback f).obj L
   isInvertible := inferInstance
-  coord i := pullbackGlobalSections f L (s i)
+  coord i := AlgebraicGeometry.pullbackGlobalSections f L (s i)
   generates := Stacks.AmpleImmersionReduction.generatesStalks_of_forall_exists_mem _ fun y =>
     (hs y).elim fun i hi => ⟨i, mem_nonvanishingLocus_pullbackGlobalSections f hi⟩
 
@@ -168,8 +168,8 @@ theorem CrossMultiplies.pullbackGlobalSections {s : ι → Γ(M, ⊤)} {s' : ι 
     (hM : ∀ x : X, ∃ e : Γ(M, ⊤), x ∈ Stacks.Ample.nonvanishingLocus M e)
     (hN : ∀ x : X, ∃ e : Γ(N, ⊤), x ∈ Stacks.Ample.nonvanishingLocus N e)
     (h : CrossMultiplies s s') (f : Y ⟶ X) :
-    CrossMultiplies (fun i => pullbackGlobalSections f M (s i))
-      (fun i => pullbackGlobalSections f N (s' i)) := by
+    CrossMultiplies (fun i => Stacks.AlgebraicGeometry.pullbackGlobalSections f M (s i))
+      (fun i => Stacks.AlgebraicGeometry.pullbackGlobalSections f N (s' i)) := by
   intro y
   obtain ⟨e, he⟩ := hM (f y)
   obtain ⟨e', he'⟩ := hN (f y)
@@ -187,8 +187,8 @@ theorem crossMultiplies_at_of_pullbackGlobalSections (f : Y ⟶ X) {y : Y}
     (hinj : Function.Injective (f.stalkMap y).hom) {e : Γ(M, ⊤)} {e' : Γ(N, ⊤)}
     (he : f y ∈ Stacks.Ample.nonvanishingLocus M e)
     (he' : f y ∈ Stacks.Ample.nonvanishingLocus N e') {s : ι → Γ(M, ⊤)} {s' : ι → Γ(N, ⊤)}
-    (h : CrossMultiplies (fun i => pullbackGlobalSections f M (s i))
-      (fun i => pullbackGlobalSections f N (s' i))) :
+    (h : CrossMultiplies (fun i => AlgebraicGeometry.pullbackGlobalSections f M (s i))
+      (fun i => AlgebraicGeometry.pullbackGlobalSections f N (s' i))) :
     ∀ i j, (M.presheaf.Γgerm (f y)).hom (s i) ⊗ₜ[X.presheaf.stalk (f y)]
         (N.presheaf.Γgerm (f y)).hom (s' j) =
       (M.presheaf.Γgerm (f y)).hom (s j) ⊗ₜ[X.presheaf.stalk (f y)]
@@ -495,7 +495,7 @@ variable (c : GeneratingTuple T 2) (t : GeneratingTuple T 1)
 `(A, B, C) = c` — global sections of an invertible module `M` — and a point `t = (L, (z₀, z₁))`,
 the global section `A z₀² + B z₀ z₁ + C z₁²` of `(M ⊗ L) ⊗ L`. -/
 @[sga "7 XII 1.1" "partial"]
-def eval : Γ(Scheme.Modules.tensorObj (Scheme.Modules.tensorObj c.bundle t.bundle) t.bundle, ⊤) :=
+def eval : Γ(AlgebraicGeometry.Scheme.Modules.tensorObj (AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle) t.bundle, ⊤) :=
   tsa (tsa (c.coord 0) (t.coord 0)) (t.coord 0) + tsa (tsa (c.coord 1) (t.coord 0)) (t.coord 1) +
     tsa (tsa (c.coord 2) (t.coord 1)) (t.coord 1)
 
@@ -504,12 +504,12 @@ def IsRoot : Prop := eval c t = 0
 
 /-- The homogeneous coordinates `(-(B z₁ + A z₀), A z₁)` of the other root, the form used where
 `z₁` does not vanish. -/
-def otherRootPairA : Fin 2 → Γ(Scheme.Modules.tensorObj c.bundle t.bundle, ⊤) :=
+def otherRootPairA : Fin 2 → Γ(AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle, ⊤) :=
   ![-(tsa (c.coord 1) (t.coord 1) + tsa (c.coord 0) (t.coord 0)), tsa (c.coord 0) (t.coord 1)]
 
 /-- The homogeneous coordinates `(C z₀, -(B z₀ + C z₁))` of the other root, the form used where
 `z₀` does not vanish. -/
-def otherRootPairC : Fin 2 → Γ(Scheme.Modules.tensorObj c.bundle t.bundle, ⊤) :=
+def otherRootPairC : Fin 2 → Γ(AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle, ⊤) :=
   ![tsa (c.coord 2) (t.coord 0), -(tsa (c.coord 1) (t.coord 0) + tsa (c.coord 2) (t.coord 1))]
 
 /-! ### Coordinates -/
@@ -615,7 +615,7 @@ theorem isRoot_of_forall_quadPoly
 
 /-- The two pairs of homogeneous coordinates of the other root, `otherRootPairA` and
 `otherRootPairC`. -/
-def otherRootPair : Fin 2 → Fin 2 → Γ(Scheme.Modules.tensorObj c.bundle t.bundle, ⊤) :=
+def otherRootPair : Fin 2 → Fin 2 → Γ(AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle, ⊤) :=
   ![otherRootPairA c t, otherRootPairC c t]
 
 section Coordinates
@@ -639,7 +639,7 @@ end Coordinates
 /-- The module `M ⊗ L` carrying the coordinates of the other root has a global section not
 vanishing at any given point. -/
 theorem exists_mem_nonvanishingLocus_tensorObj (x : T) :
-    ∃ e : Γ(Scheme.Modules.tensorObj c.bundle t.bundle, ⊤),
+    ∃ e : Γ(AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle, ⊤),
       x ∈ Stacks.Ample.nonvanishingLocus _ e := by
   obtain ⟨i₀, hc⟩ := c.exists_mem_nonvanishingLocus x
   obtain ⟨j₀, ht⟩ := t.exists_mem_nonvanishingLocus x
@@ -676,7 +676,7 @@ variable (c t) in
 /-- The `a`-th chart of the other root: the open where the `a`-th pair of its homogeneous
 coordinates generates. -/
 def otherRootChart (a : Fin 2) : T.Opens :=
-  ⨆ i, nvOpen (Scheme.Modules.tensorObj c.bundle t.bundle) (otherRootPair c t a i)
+  ⨆ i, nvOpen (AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle) (otherRootPair c t a i)
 
 /-- **The two charts of the other root cover the zero locus.** -/
 theorem isOpenCover_otherRootChart (h : IsRoot c t) : IsOpenCover (otherRootChart c t) := by
@@ -722,7 +722,7 @@ theorem crossMultiplies_otherRootChartTuple (h : IsRoot c t) (a b : Fin 2) :
 /-- The other root exists and is unique as a morphism to `ℙ¹_ℤ` with the chartwise
 descriptions. -/
 theorem existsUnique_otherRoot (h : IsRoot c t) :
-    ∃! g : T ⟶ projectiveSpaceAtUniverse.{u} 1,
+    ∃! g : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1,
       ∀ a, pointsOfHom ((otherRootChart c t a).ι ≫ g) = ⟦otherRootChartTuple c t a⟧ :=
   exists_unique_hom_of_crossMultiplies _ (isOpenCover_otherRootChart h) _
     (crossMultiplies_otherRootChartTuple h)
@@ -730,7 +730,7 @@ theorem existsUnique_otherRoot (h : IsRoot c t) :
 /-- **The other root** of the binary quadratic form `c` at its root `t`: the morphism
 `T ⟶ ℙ¹_ℤ` given by `(-(B z₁ + A z₀) : A z₁)` where this pair generates and by
 `(C z₀ : -(B z₀ + C z₁))` where that pair generates. -/
-def otherRoot (h : IsRoot c t) : T ⟶ projectiveSpaceAtUniverse.{u} 1 :=
+def otherRoot (h : IsRoot c t) : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
   (existsUnique_otherRoot h).exists.choose
 
 /-- **The chartwise description of the other root.** -/
@@ -750,10 +750,10 @@ variable {x : T} {i₀ : Fin 3} {j₀ : Fin 2}
 theorem crossMultiplies_at_otherRootPair_iff (s : GeneratingTuple T 1) {j : Fin 2}
     (hs : x ∈ Stacks.Ample.nonvanishingLocus s.bundle (s.coord j)) (a : Fin 2) :
     (∀ i k, (s.bundle.presheaf.Γgerm x).hom (s.coord i) ⊗ₜ[T.presheaf.stalk x]
-        ((Scheme.Modules.tensorObj c.bundle t.bundle).presheaf.Γgerm x).hom
+        ((AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle).presheaf.Γgerm x).hom
           (otherRootPair c t a k) =
       (s.bundle.presheaf.Γgerm x).hom (s.coord k) ⊗ₜ[T.presheaf.stalk x]
-        ((Scheme.Modules.tensorObj c.bundle t.bundle).presheaf.Γgerm x).hom
+        ((AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle).presheaf.Γgerm x).hom
           (otherRootPair c t a i)) ↔
       Cross (tupleCoord s hs) (pairPoly (tupleCoord c hc) (tupleCoord t ht) a) := by
   refine (crossMultiplies_at_iff_stalkCoord hs (mem_nonvanishingLocus_tensorSectionsAt hc ht)
@@ -799,7 +799,7 @@ theorem crossMultiplies_otherRoot (h : IsRoot c t) (a : Fin 2) :
 
 /-- **The other root is the only morphism whose tautological pair cross-multiplies with both
 pairs of homogeneous coordinates of the other root.** -/
-theorem eq_otherRoot_of_crossMultiplies (h : IsRoot c t) {g : T ⟶ projectiveSpaceAtUniverse.{u} 1}
+theorem eq_otherRoot_of_crossMultiplies (h : IsRoot c t) {g : T ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1}
     (hg : ∀ a, CrossMultiplies (tautological g).coord (otherRootPair c t a)) :
     g = otherRoot h := by
   refine pointsOfHom_injective (Quotient.sound (isomorphic_of_crossMultiplies fun x => ?_))
@@ -952,8 +952,8 @@ variable (h : IsRoot c t)
 /-- The sections `T'₀ ⊗ z₀², T'₁ ⊗ z₀², T'₀ ⊗ z₁², T'₁ ⊗ z₁²` of `N ⊗ L²`, for `N` the pullback
 of `𝒪(1)` along the other root with its sections `T'ᵢ`, and `L` with sections `zᵢ` the root. -/
 def otherRootTwistTuple : GeneratingTuple T 3 where
-  bundle := Scheme.Modules.tensorObj (tautological (otherRoot h)).bundle
-    (Scheme.Modules.tensorObj t.bundle t.bundle)
+  bundle := AlgebraicGeometry.Scheme.Modules.tensorObj (tautological (otherRoot h)).bundle
+    (AlgebraicGeometry.Scheme.Modules.tensorObj t.bundle t.bundle)
   isInvertible := inferInstance
   coord := ![tsa ((tautological (otherRoot h)).coord 0) (tsa (t.coord 0) (t.coord 0)),
     tsa ((tautological (otherRoot h)).coord 1) (tsa (t.coord 0) (t.coord 0)),
@@ -974,7 +974,7 @@ def otherRootTwistTuple : GeneratingTuple T 3 where
 /-- The four homogeneous coordinates `C z₀, -(B z₀ + C z₁), -(B z₁ + A z₀), A z₁` of the other
 root, as generating sections of `M ⊗ L`. -/
 def otherRootPairTuple : GeneratingTuple T 3 where
-  bundle := Scheme.Modules.tensorObj c.bundle t.bundle
+  bundle := AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle
   isInvertible := inferInstance
   coord := ![otherRootPair c t 1 0, otherRootPair c t 1 1, otherRootPair c t 0 0,
     otherRootPair c t 0 1]
@@ -1037,9 +1037,9 @@ theorem isomorphic_otherRootTwistTuple :
 /-- **The pullback of `𝒪(1)` along the other root**, as an isomorphism `N ⊗ L² ≅ M ⊗ L` of
 invertible modules: see `Stacks.BinaryQuadric.isomorphic_otherRootTwistTuple`. -/
 def otherRootTwistIso :
-    Scheme.Modules.tensorObj (tautological (otherRoot h)).bundle
-        (Scheme.Modules.tensorObj t.bundle t.bundle) ≅
-      Scheme.Modules.tensorObj c.bundle t.bundle :=
+    AlgebraicGeometry.Scheme.Modules.tensorObj (tautological (otherRoot h)).bundle
+        (AlgebraicGeometry.Scheme.Modules.tensorObj t.bundle t.bundle) ≅
+      AlgebraicGeometry.Scheme.Modules.tensorObj c.bundle t.bundle :=
   (isomorphic_otherRootTwistTuple h).choose
 
 end Twist

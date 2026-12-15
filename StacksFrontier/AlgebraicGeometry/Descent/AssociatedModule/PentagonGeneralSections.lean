@@ -93,15 +93,17 @@ one application of the generic lemma.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The comparison of Stacks 03DV read on the right adjoints -/
 
@@ -124,7 +126,7 @@ are absorbed into the mate. -/
 public noncomputable abbrev objRestrictSectionsIso (T : BigFppfOver B S hS) :=
   conjugateIsoEquiv ((associatedModuleAdjunction B S hS).comp
       (objRestrictOverPullbackAdjunction B S hS T))
-    ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T)).comp
       (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)))
     (associatedModuleObjRestrictNatIso B S hS T)
 
@@ -146,21 +148,21 @@ public abbrev SectionsCocycle {T T' : BigFppfOver B S hS} (g : T' ⟶ T) : Prop 
   Functor.isoWhiskerLeft
         (restrictModule B (objScheme B S hS T') (contains_objScheme B S hS T'))
         (eqToIso (congrArg
-              (fun k : objScheme B S hS T' ⟶ S => Scheme.Modules.pushforward k)
+              (fun k : objScheme B S hS T' ⟶ S => AlgebraicGeometry.Scheme.Modules.pushforward k)
               (objHom_comp B S hS g)).symm ≪≫
-            (Scheme.Modules.pushforwardComp
+            (AlgebraicGeometry.Scheme.Modules.pushforwardComp
               (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
               (objHom B S hS T)).symm).symm ≪≫
       (objRestrictSectionsIso B S hS T').symm =
     (Functor.associator
           (restrictModule B (objScheme B S hS T') (contains_objScheme B S hS T'))
-          (Scheme.Modules.pushforward
+          (AlgebraicGeometry.Scheme.Modules.pushforward
             (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left)))
-          (Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm ≪≫
       Functor.isoWhiskerRight
           (objRestrictSectionsIso B (objScheme B S hS T) (contains_objScheme B S hS T)
             (Over.mk g.left)).symm
-          (Scheme.Modules.pushforward (objHom B S hS T)) ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T)) ≪≫
         (Functor.isoWhiskerRight
               (Stacks.SheafOfModules.overPullbackCongr B.structureSheaf (Over.w g).symm ≪≫
                 Stacks.SheafOfModules.overPullbackComp B.structureSheaf T.hom g.left)
@@ -172,7 +174,7 @@ public abbrev SectionsCocycle {T T' : BigFppfOver B S hS} (g : T' ⟶ T) : Prop 
                   (objRestrictSectionsIso B S hS T) ≪≫
                 (Functor.associator (SheafOfModules.overPullback.{u} B.structureSheaf g.left)
                   (restrictModule B (objScheme B S hS T) (contains_objScheme B S hS T))
-                  (Scheme.Modules.pushforward (objHom B S hS T))).symm).symm
+                  (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS T))).symm).symm
 
 /-! ### The square and the pseudonaturality -/
 
@@ -193,10 +195,10 @@ public theorem natIsoCompSquare_of_sectionsCocycle {T T' : BigFppfOver B S hS} (
     (h : SectionsCocycle B S hS g) :
     NatIsoCompSquare B hS g :=
   Stacks.Mates.trans_assoc_of_conjugate_of_mates
-    (Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T))
-    (Scheme.Modules.pullbackPushforwardAdjunction
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left)))
-    (Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T'))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (objHom B S hS T'))
     (associatedModuleAdjunction B S hS)
     (associatedModuleAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T))
     (associatedModuleAdjunction B (objScheme B S hS T') (contains_objScheme B S hS T'))
@@ -204,10 +206,10 @@ public theorem natIsoCompSquare_of_sectionsCocycle {T T' : BigFppfOver B S hS} (
     (objRestrictOverPullbackAdjunction B (objScheme B S hS T) (contains_objScheme B S hS T)
       (Over.mk g.left))
     (objRestrictOverPullbackAdjunction B S hS T')
-    (Scheme.Modules.pullbackComp
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp
         (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g.left))
         (objHom B S hS T) ≪≫
-      Scheme.Modules.pullbackCongr (objHom_comp B S hS g))
+      AlgebraicGeometry.Scheme.Modules.pullbackCongr (objHom_comp B S hS g))
     (associatedModuleObjRestrictNatIso B S hS T)
     (associatedModuleObjRestrictNatIso B (objScheme B S hS T) (contains_objScheme B S hS T)
       (Over.mk g.left))
@@ -228,14 +230,15 @@ square supplied at every base by
 quantified over an arbitrary base of the site because the instance the assembly consumes is at the
 base `AlgebraicGeometry.BigFppfOver.objScheme` of `T`. -/
 public theorem localComparisonPseudonatural_of_sectionsCocycle
-    (h : ∀ {X : Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W),
+    (h : ∀ {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W),
       SectionsCocycle B X hX g)
     (G : SheafOfModules.{u} (structureSheaf B S hS)) :
     LocalComparisonPseudonatural B S hS G :=
   localComparisonPseudonatural_of_natIsoCompSquare B S hS
-    (fun {X : Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W) =>
+    (fun {X : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W) =>
       natIsoCompSquare_of_sectionsCocycle B X hX g (h hX g)) G
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

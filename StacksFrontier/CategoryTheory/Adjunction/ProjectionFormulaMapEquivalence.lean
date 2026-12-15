@@ -36,7 +36,7 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 /-- **The mate of an isomorphism along equivalences is invertible.** For an isomorphism
 `β : P ⋙ L ≅ L ⋙ P'`, with `P` an equivalence and `P'` fully faithful, the transpose
 `P(R G) ⟶ R(P' G)` of `β_{R G} ≫ P'(ε_G)` is an isomorphism. -/
-theorem isIso_homEquiv_comp_map_counit {P : C ⥤ C} {P' : D ⥤ D} (β : P ⋙ L ≅ L ⋙ P')
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_homEquiv_comp_map_counit {P : C ⥤ C} {P' : D ⥤ D} (β : P ⋙ L ≅ L ⋙ P')
     (hP : P.FullyFaithful) [P.EssSurj] (hP' : P'.FullyFaithful) (G : D) :
     IsIso (adj.homEquiv _ _ (β.hom.app (R.obj G) ≫ P'.map (adj.counit.app G))) := by
   refine (isIso_iff_yoneda_map_bijective _).mpr fun T => ?_
@@ -64,12 +64,12 @@ theorem isIso_homEquiv_comp_map_counit {P : C ⥤ C} {P' : D ⥤ D} (β : P ⋙ 
 
 /-- The mate of a natural family `e Z : L (P Z) ≅ P' (L Z)` along equivalences `P`, `P'` is
 invertible. -/
-private theorem isIso_homEquiv_comp_map_counit_of_natural {P : C ⥤ C} {P' : D ⥤ D}
+private theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_homEquiv_comp_map_counit_of_natural {P : C ⥤ C} {P' : D ⥤ D}
     [P.IsEquivalence] [P'.IsEquivalence] (e : ∀ Z, L.obj (P.obj Z) ≅ P'.obj (L.obj Z))
     (he : ∀ {Z Z'} (g : Z ⟶ Z'), L.map (P.map g) ≫ (e Z').hom = (e Z).hom ≫ P'.map (L.map g))
     (G : D) : IsIso (adj.homEquiv _ _ ((e (R.obj G)).hom ≫ P'.map (adj.counit.app G))) :=
-  adj.isIso_homEquiv_comp_map_counit (NatIso.ofComponents e he)
-    (.ofFullyFaithful _) (.ofFullyFaithful _) G
+  (Stacks.CategoryTheory.Adjunction.isIso_homEquiv_comp_map_counit adj (NatIso.ofComponents e he)
+    (.ofFullyFaithful _) (.ofFullyFaithful _) G)
 
 end CategoryTheory.Adjunction
 
@@ -97,9 +97,9 @@ theorem isIso_adjunctionTensorMapSnd_of_isEquivalence [IsIso α] (H : C) (G : D)
     [((Functor.curry.obj A).obj H).IsEquivalence]
     [((Functor.curry.obj B).obj (L.obj H)).IsEquivalence] :
     IsIso (adjunctionTensorMapSnd adj A B α H G) := by
-  exact adj.isIso_homEquiv_comp_map_counit_of_natural (P := (Functor.curry.obj A).obj H)
+  exact (CategoryTheory.Adjunction.isIso_homEquiv_comp_map_counit_of_natural adj (P := (Functor.curry.obj A).obj H)
     (P' := (Functor.curry.obj B).obj (L.obj H)) (fun Z => asIso (α.app (H, Z)))
-    (fun {Z Z'} g => by simpa using α.naturality ((𝟙 H, g) : ((H, Z) : C × C) ⟶ (H, Z'))) G
+    (fun {Z Z'} g => by simpa using α.naturality ((𝟙 H, g) : ((H, Z) : C × C) ⟶ (H, Z'))) G)
 
 end Stacks.ProjectionFormula
 
@@ -111,24 +111,24 @@ variable {C : Type*} [Category* C] {D : Type*} [Category* D]
 
 /-- **The projection-formula map with the counit in the first factor is invertible at `K`** as
 soon as `α` is invertible and tensoring with `K` and with `L K` on the right are equivalences. -/
-theorem isIso_adjunctionTensorMap_of_isEquivalence [IsIso α] (G : D) (K : C)
+theorem _root_.Stacks.CategoryTheory.isIso_adjunctionTensorMap_of_isEquivalence [IsIso α] (G : D) (K : C)
     [((Functor.curry.obj A).flip.obj K).IsEquivalence]
     [((Functor.curry.obj B).flip.obj (L.obj K)).IsEquivalence] :
-    IsIso (adjunctionTensorMap adj A B α G K) := by
-  exact adj.isIso_homEquiv_comp_map_counit_of_natural (P := (Functor.curry.obj A).flip.obj K)
+    IsIso (Stacks.CategoryTheory.adjunctionTensorMap adj A B α G K) := by
+  exact (Stacks.CategoryTheory.Adjunction.isIso_homEquiv_comp_map_counit_of_natural adj (P := (Functor.curry.obj A).flip.obj K)
     (P' := (Functor.curry.obj B).flip.obj (L.obj K)) (fun Z => asIso (α.app (Z, K)))
-    (fun {Z Z'} g => by simpa using α.naturality ((g, 𝟙 K) : ((Z, K) : C × C) ⟶ (Z', K))) G
+    (fun {Z Z'} g => by simpa using α.naturality ((g, 𝟙 K) : ((Z, K) : C × C) ⟶ (Z', K))) G)
 
 /-- Tensoring with `H` on the left through the uncurried bifunctor is an equivalence when it
 is one through the curried bifunctor. -/
-theorem isEquivalence_curry_uncurry_obj {E : Type*} [Category* E] (F : E ⥤ E ⥤ E) (H : E)
+theorem _root_.Stacks.CategoryTheory.isEquivalence_curry_uncurry_obj {E : Type*} [Category* E] (F : E ⥤ E ⥤ E) (H : E)
     [(F.obj H).IsEquivalence] :
     ((Functor.curry.obj (Functor.uncurry.obj F)).obj H).IsEquivalence :=
   Functor.isEquivalence_of_iso (F := F.obj H) (NatIso.ofComponents (fun _ => Iso.refl _) (by simp))
 
 /-- Tensoring with `K` on the right through the uncurried bifunctor is an equivalence when it
 is one through the curried bifunctor. -/
-theorem isEquivalence_curry_uncurry_flip_obj {E : Type*} [Category* E] (F : E ⥤ E ⥤ E) (K : E)
+theorem _root_.Stacks.CategoryTheory.isEquivalence_curry_uncurry_flip_obj {E : Type*} [Category* E] (F : E ⥤ E ⥤ E) (K : E)
     [(F.flip.obj K).IsEquivalence] :
     ((Functor.curry.obj (Functor.uncurry.obj F)).flip.obj K).IsEquivalence :=
   Functor.isEquivalence_of_iso (F := F.flip.obj K)

@@ -38,13 +38,15 @@ every local section of `f^{-1}𝒪_S`, because those are locally of the form `f^
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **An `𝒪_X`-module read as an `f^{-1}𝒪_S`-module**, by restriction of scalars along the
 structural map `f^{-1}𝒪_S ⟶ 𝒪_X`. This is how the terms of the relative de Rham complex are read
@@ -109,7 +111,7 @@ underlying abelian presheaves of two `𝒪_X`-modules which commutes with multip
 `f^♯ s = f.appLE V W s` for every local section `s` of `𝒪_S` commutes with multiplication by the
 image of every local section of `f^{-1}𝒪_S`. -/
 theorem map_smul_of_appLE {M N : X.Modules}
-    (ψ : Scheme.Modules.presheaf M ⟶ Scheme.Modules.presheaf N)
+    (ψ : AlgebraicGeometry.Scheme.Modules.presheaf M ⟶ AlgebraicGeometry.Scheme.Modules.presheaf N)
     (hψ : ∀ (V : S.Opens) (W : X.Opens) (hWV : W ≤ f ⁻¹ᵁ V) (s : Γ(S, V)) (m : Γ(M, W)),
       ψ.app (op W) ((f.appLE V W hWV).hom s • m) = (f.appLE V W hWV).hom s • ψ.app (op W) m)
     (U : X.Opens) (a : ((TopCat.Sheaf.pullback CommRingCat.{u} f.base).obj S.sheaf).obj.obj (op U))
@@ -126,15 +128,15 @@ theorem map_smul_of_appLE {M N : X.Modules}
     refine h.symm.trans ?_
     rw [hW]
     exact inverseImageStructureMap_baseUnitSection f V W hWV s
-  have nat : ∀ (y : Γ(M, U)), (Scheme.Modules.presheaf N).map (homOfLE hWU).op (ψ.app (op U) y) =
-      ψ.app (op W) ((Scheme.Modules.presheaf M).map (homOfLE hWU).op y) := fun y =>
+  have nat : ∀ (y : Γ(M, U)), (AlgebraicGeometry.Scheme.Modules.presheaf N).map (homOfLE hWU).op (ψ.app (op U) y) =
+      ψ.app (op W) ((AlgebraicGeometry.Scheme.Modules.presheaf M).map (homOfLE hWU).op y) := fun y =>
     (ConcreteCategory.congr_hom (ψ.naturality (homOfLE hWU).op) y).symm
-  rw [nat, Scheme.Modules.map_smul, Scheme.Modules.map_smul, hφ, hψ, nat]
+  rw [nat, AlgebraicGeometry.Scheme.Modules.map_smul, AlgebraicGeometry.Scheme.Modules.map_smul, hφ, hψ, nat]
 
 /-- **An additive map of `𝒪_X`-modules commuting with `f^♯` of the local sections of `𝒪_S`, as
 a morphism of sheaves of `f^{-1}𝒪_S`-modules** between the two modules read over `f^{-1}𝒪_S`. -/
 def baseLinearHom {M N : X.Modules}
-    (ψ : Scheme.Modules.presheaf M ⟶ Scheme.Modules.presheaf N)
+    (ψ : AlgebraicGeometry.Scheme.Modules.presheaf M ⟶ AlgebraicGeometry.Scheme.Modules.presheaf N)
     (hψ : ∀ (V : S.Opens) (W : X.Opens) (hWV : W ≤ f ⁻¹ᵁ V) (s : Γ(S, V)) (m : Γ(M, W)),
       ψ.app (op W) ((f.appLE V W hWV).hom s • m) = (f.appLE V W hWV).hom s • ψ.app (op W) m) :
     (toBaseModules f).obj M ⟶ (toBaseModules f).obj N :=
@@ -142,7 +144,7 @@ def baseLinearHom {M N : X.Modules}
 
 /-- On sections, the lifted morphism is the given additive map. -/
 theorem baseLinearHom_app {M N : X.Modules}
-    (ψ : Scheme.Modules.presheaf M ⟶ Scheme.Modules.presheaf N)
+    (ψ : AlgebraicGeometry.Scheme.Modules.presheaf M ⟶ AlgebraicGeometry.Scheme.Modules.presheaf N)
     (hψ : ∀ (V : S.Opens) (W : X.Opens) (hWV : W ≤ f ⁻¹ᵁ V) (s : Γ(S, V)) (m : Γ(M, W)),
       ψ.app (op W) ((f.appLE V W hWV).hom s • m) = (f.appLE V W hWV).hom s • ψ.app (op W) m)
     (U : X.Opens) (m : Γ(M, U)) :
@@ -151,7 +153,7 @@ theorem baseLinearHom_app {M N : X.Modules}
 
 /-- **The underlying morphism of abelian sheaves of the lifted morphism is the given one.** -/
 theorem toSheaf_map_baseLinearHom {M N : X.Modules}
-    (ψ : Scheme.Modules.presheaf M ⟶ Scheme.Modules.presheaf N)
+    (ψ : AlgebraicGeometry.Scheme.Modules.presheaf M ⟶ AlgebraicGeometry.Scheme.Modules.presheaf N)
     (hψ : ∀ (V : S.Opens) (W : X.Opens) (hWV : W ≤ f ⁻¹ᵁ V) (s : Γ(S, V)) (m : Γ(M, W)),
       ψ.app (op W) ((f.appLE V W hWV).hom s • m) = (f.appLE V W hWV).hom s • ψ.app (op W) m) :
     (_root_.SheafOfModules.toSheaf (baseRingSheaf f)).map (baseLinearHom f ψ hψ) =
@@ -183,7 +185,7 @@ theorem toSheaf_map_deRhamComplex_d (p : ℕ) :
 
 /-- **The relative de Rham differential is linear over the base**: it commutes with
 multiplication by `h^♯ s` for a local section `s` of `𝒪_S`. -/
-theorem deRhamD_appLE_smul {T : Scheme.{u}} (h : T ⟶ S) (p : ℕ) (V : S.Opens) (W : T.Opens)
+theorem deRhamD_appLE_smul {T : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ S) (p : ℕ) (V : S.Opens) (W : T.Opens)
     (hWV : W ≤ h ⁻¹ᵁ V) (s : Γ(S, V)) (ω : Γ(relativeDifferentialForms h (p : ℤ), W)) :
     deRhamD h p W ((h.appLE V W hWV).hom s • ω) = (h.appLE V W hWV).hom s • deRhamD h p W ω := by
   rw [← inverseImageStructureMap_baseUnitSection h V W hWV s]
@@ -191,14 +193,14 @@ theorem deRhamD_appLE_smul {T : Scheme.{u}} (h : T ⟶ S) (p : ℕ) (V : S.Opens
 
 /-- **The direct image of the relative de Rham differential of `T/S` along `g : T ⟶ X` is linear
 over `f^{-1}𝒪_S`**, for `f : X ⟶ S`: it commutes with multiplication by `f^♯ s`. -/
-theorem pushforwardDeRham_appLE_smul {T : Scheme.{u}} (g : T ⟶ X) (p : ℕ) (V : S.Opens)
+theorem pushforwardDeRham_appLE_smul {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ X) (p : ℕ) (V : S.Opens)
     (W : X.Opens) (hWV : W ≤ f ⁻¹ᵁ V) (s : Γ(S, V))
-    (ω : Γ((Scheme.Modules.pushforward g).obj (relativeDifferentialForms (g ≫ f) (p : ℤ)), W)) :
+    (ω : Γ((AlgebraicGeometry.Scheme.Modules.pushforward g).obj (relativeDifferentialForms (g ≫ f) (p : ℤ)), W)) :
     (pushforwardDeRhamDifferentialPresheafHom g f p).app (op W) ((f.appLE V W hWV).hom s • ω) =
       (f.appLE V W hWV).hom s • (pushforwardDeRhamDifferentialPresheafHom g f p).app (op W) ω := by
   have hle : g ⁻¹ᵁ W ≤ (g ≫ f) ⁻¹ᵁ V := fun x hx => hWV hx
   have key : (g.app W).hom ((f.appLE V W hWV).hom s) = ((g ≫ f).appLE V (g ⁻¹ᵁ W) hle).hom s := by
-    rw [Scheme.Hom.app_eq_appLE, ← Scheme.Hom.appLE_comp_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.app_eq_appLE, ← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
     rfl
   let ω' : Γ(relativeDifferentialForms (g ≫ f) (p : ℤ), g ⁻¹ᵁ W) := ω
   change deRhamD (g ≫ f) p (g ⁻¹ᵁ W) ((g.app W).hom ((f.appLE V W hWV).hom s) • ω') =
@@ -207,3 +209,4 @@ theorem pushforwardDeRham_appLE_smul {T : Scheme.{u}} (g : T ⟶ X) (p : ℕ) (V
   exact deRhamD_appLE_smul (g ≫ f) p V (g ⁻¹ᵁ W) hle s ω'
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

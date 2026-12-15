@@ -80,8 +80,8 @@ such that `C_{K'}` has semistable reduction over `R'`. More precisely:
 @[stacks 0CDN]
 theorem semistableReduction
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
-    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
-    (hproj : IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] :
+    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
+    (hproj : AlgebraicGeometry.IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)] :
     haveI : IsProper c := hproj.isProper
     (∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
@@ -91,23 +91,23 @@ theorem semistableReduction
         HasSemistableReduction R'
           (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
           (hproj.pullback_snd _)) ∧
-    (genus c = 0 →
+    (AlgebraicGeometry.genus c = 0 →
       ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
         (_ : IsScalarTower R K K'),
         FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧ Module.finrank K K' = 2 ∧
         Nonempty (Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
-          Over.mk (projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K'))) ∧
+          Over.mk (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of K')) ↘ Spec (.of K'))) ∧
         IsFractionRing (integralClosure R K') K' ∧
-        Smooth (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
+        Smooth (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
           Spec (.of (integralClosure R K'))) ∧
-        IsProjective (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
+        AlgebraicGeometry.IsProjective (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
           Spec (.of (integralClosure R K'))) ∧
         Nonempty (Over.mk (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ≅
           Over.mk (pullback.snd (C := Scheme.{u})
-            (projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
+            (AlgebraicGeometry.projectiveSpaceOver 1 (Spec (.of (integralClosure R K'))) ↘
               Spec (.of (integralClosure R K')))
             (Spec.map (CommRingCat.ofHom (algebraMap (integralClosure R K') K')))))) ∧
-    (genus c = 1 →
+    (AlgebraicGeometry.genus c = 1 →
       ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
         (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
         HasSemistableReductionAtMaximalIdeals R K'
@@ -115,11 +115,11 @@ theorem semistableReduction
           (hproj.pullback_snd _) ∧
         HasGenusOneMinimalFibresAtMaximalIdeals R K'
           (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))) ∧
-    (2 ≤ genus c →
+    (2 ≤ AlgebraicGeometry.genus c →
       ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
         (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
         Module.finrank K K' ≤
-          AlgebraicGeometry.SemistableReduction.semistableReductionDegreeBound (genus c) ∧
+          AlgebraicGeometry.SemistableReduction.semistableReductionDegreeBound (AlgebraicGeometry.genus c) ∧
         HasSemistableReductionAtMaximalIdeals R K'
           (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
           (hproj.pullback_snd _)) :=
@@ -128,11 +128,11 @@ theorem semistableReduction
       Stacks.Picard.exists_finite_separable_torsionBy_of_genus_eq_one f hg hn.ne_zero)
     (fun _ _ _ f _ _ _ _ _ hn hg =>
       Stacks.Picard.exists_finite_separable_torsionBy_of_two_le_genus f hg hn.ne_zero)
-    (fun k _ _ g _ hdim ℓ _ hℓ => finrank_picardTorsion_le_genus_add_geometricGenus k g hdim ℓ hℓ)
+    (fun k _ _ g _ hdim ℓ _ hℓ => AlgebraicGeometry.finrank_picardTorsion_le_genus_add_geometricGenus k g hdim ℓ hℓ)
     (fun k _ _ X _ _ _ hdim ℓ _ hℓ =>
-      finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one k X hdim ℓ hℓ)
+      AlgebraicGeometry.finrank_picardTorsion_le_genus_add_geometricGenus_of_isReduced_dim_one k X hdim ℓ hℓ)
     (fun k _ _ X _ _ _ hdim ℓ _ hℓ =>
-      finrank_picardTorsion_eq_iff_forall_isMulticrossSingularity_of_isReduced_dim_one k X hdim ℓ
+      AlgebraicGeometry.finrank_picardTorsion_eq_iff_forall_isMulticrossSingularity_of_isReduced_dim_one k X hdim ℓ
         hℓ)
     R K c hproj
 
@@ -145,9 +145,9 @@ curves. -/
 @[stacks 0CDN "(2), genus one"]
 theorem exists_genusOne_semistableReduction
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
-    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
-    (hproj : IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (hg : genus c = 1) :
+    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
+    (hproj : AlgebraicGeometry.IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
+    (hg : AlgebraicGeometry.genus c = 1) :
     haveI : IsProper c := hproj.isProper
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
@@ -166,14 +166,14 @@ fraction field `K` and `C` a smooth projective curve over `K` with `H⁰(C, 𝒪
 @[stacks 0CDN "(3), genus at least two"]
 theorem exists_hasSemistableReductionAtMaximalIdeals_of_two_le_genus
     (R K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K] [Algebra R K]
-    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
-    (hproj : IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
-    (hg : 2 ≤ genus c) :
+    [IsFractionRing R K] {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
+    (hproj : AlgebraicGeometry.IsProjective c) [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)]
+    (hg : 2 ≤ AlgebraicGeometry.genus c) :
     haveI : IsProper c := hproj.isProper
     ∃ (K' : Type u) (_ : Field K') (_ : Algebra K K') (_ : Algebra R K')
       (_ : IsScalarTower R K K'), FiniteDimensional K K' ∧ Algebra.IsSeparable K K' ∧
       Module.finrank K K' ≤ AlgebraicGeometry.SemistableReduction.semistableReductionDegreeBound
-        (genus c) ∧
+        (AlgebraicGeometry.genus c) ∧
       HasSemistableReductionAtMaximalIdeals R K'
         (pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
         (hproj.pullback_snd _) :=

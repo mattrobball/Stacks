@@ -59,23 +59,23 @@ def pullbackExteriorPowerIsoConormalTensor {Z X S : Scheme.{u}} (i : Z ⟶ X) [I
     (p : X ⟶ S) (m : ℕ) [SmoothOfRelativeDimension (m + 2) p]
     [SmoothOfRelativeDimension (m + 1) (i ≫ p)] :
     (Scheme.Modules.pullback i).obj
-        (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials p) ((m + 2 : ℕ) : ℤ)) ≅
+        (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) ((m + 2 : ℕ) : ℤ)) ≅
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩).obj
           (Stacks.ConormalSequenceRight.conormalShortComplex i p).X₁).obj
-            (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials (i ≫ p))
+            (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ p))
               ((m + 1 : ℕ) : ℤ))) :=
   have : Smooth (i ≫ p) := SmoothOfRelativeDimension.smooth (m + 1) (i ≫ p)
   have hS := Stacks.ConormalSequenceRight.conormalShortComplex_shortExact i p inferInstance
-  Scheme.Modules.exteriorPowerPullbackIso i _ _ ≪≫
+  AlgebraicGeometry.Scheme.Modules.exteriorPowerPullbackIso i _ _ ≪≫
     (eqToIso (by rw [show m + 2 = 1 + (m + 1) by omega])) ≪≫
-    (Scheme.Modules.exteriorPowerTensorExteriorPowerIso _ _ _ hS 1 m
+    (AlgebraicGeometry.Scheme.Modules.exteriorPowerTensorExteriorPowerIso _ _ _ hS 1 m
       (hE' := isFiniteLocallyFreeOfRank_conormalShortComplex_X₁ i p m)
       (hE'' := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials (i ≫ p)
         (m + 1))).symm ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨Z.toRingedSpace.presheaf, Z.toRingedSpace.IsSheaf⟩).mapIso
-        (Scheme.Modules.exteriorPowerOneIsoSelf _)).app _
+        (AlgebraicGeometry.Scheme.Modules.exteriorPowerOneIsoSelf _)).app _
 
 end Stacks.Conormal
 

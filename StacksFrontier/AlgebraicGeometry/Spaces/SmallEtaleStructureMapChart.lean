@@ -49,11 +49,13 @@ pullbacks of regular functions by
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁
 
@@ -76,10 +78,11 @@ theorem iso_inv_hom_app_apply (e : P ≅ Q) (W : Cᵒᵖ) (x : P.obj.obj W) :
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Every sheaf of sets on the small étale site of an algebraic space is the restriction of its
 right Kan extension along the comparison functor of Stacks 03G1: the comparison restriction is
@@ -220,7 +223,7 @@ theorem counit_app_structureMapApp (U : SmallEtale B S hS X.obj) (V : SmallEtale
     ((comparisonAdjunction B S hS X).counit.app (structureSetSheaf B S hS X)).hom.app (op U)
         (((smallEtaleComparisonRan B S hS X).obj (structureSetSheaf B S hS X)).obj.map k.op
           (structureMapApp B S hS f V s)) =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g)) s := by
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map g)) s := by
   subst hkg
   exact chartProjection_structureMapApp B S hS f V (StructuredArrow.mk (Y := op U) k.op) s
 
@@ -229,7 +232,7 @@ regular functions along the vertical morphism of schemes of the diagram of chart
 theorem structureFMap_app (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (s : (structureSetSheaf B S hS Y).obj.obj (op d.V)) :
     (structureFMap B S hS f).app d s =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s := by
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s := by
   have hsec : fMapDescendedSectionTypeU B S hS f (structureSetSheaf B S hS X)
         (structureSetSheaf B S hS Y)
         ((smallEtaleComparisonRan B S hS X).obj (structureSetSheaf B S hS X))
@@ -254,12 +257,12 @@ theorem structureFMap_app (d : ChartDiagram B S hS X.obj Y.obj f.hom)
   have hpull := counit_app_structureMapApp B S hS f d.U d.V
     (baseChangeArrowOfChartDiagram B S hS f d) d.g
     (chartDiagramOfBaseChangeArrow_baseChangeArrow_g B S hS f d) s
-  refine ((Sheaf.iso_inv_hom_app_apply (comparisonRanPresentation B S hS X
+  refine ((CategoryTheory.Sheaf.iso_inv_hom_app_apply (comparisonRanPresentation B S hS X
       (structureSetSheaf B S hS X)) (op d.U)
       ((structureFMap B S hS f).app d s)).symm.trans (congrArg (fun y ↦
     (comparisonRanPresentation B S hS X (structureSetSheaf B S hS X)).inv.hom.app (op d.U) y)
       hres).symm).trans ?_
-  exact Eq.trans (Sheaf.hom_congr_app_apply
+  exact Eq.trans (CategoryTheory.Sheaf.hom_congr_app_apply
     (comparisonRanPresentation_inv B S hS X (structureSetSheaf B S hS X)) (op d.U) _) hpull
 
 /-- **Stacks 03G8, the chartwise formula for the structure homomorphism.** Read through the
@@ -276,9 +279,10 @@ theorem smallEtaleRingedToposHom_chart (d : ChartDiagram B S hS X.obj Y.obj f.ho
       (RX.forgetRing.obj RX.O) (RY.forgetRing.obj RY.O)).symm
         (RY.forgetRing.map (smallEtaleRingedToposHom B S hS f).fSharp)
     ξ.app d s =
-      Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s :=
+      AlgebraicGeometry.Scheme.Γ.map (op ((BigFppfOver.toScheme B S hS).map d.g)) s :=
   structureFMap_app B S hS f d s
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

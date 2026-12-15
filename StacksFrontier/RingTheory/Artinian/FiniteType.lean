@@ -102,7 +102,7 @@ with `Sq` compatibly with the localization map.
 
 namespace Stacks.Artinian.IsolatedPoint
 
-open PrimeSpectrum TopologicalSpace
+open PrimeSpectrum _root_.TopologicalSpace
 
 section Topology
 
@@ -368,7 +368,7 @@ the localization map. The tagged statement, with `S_𝔮 = Localization.AtPrime 
 `PrimeSpectrum.isOpen_singleton_tfae_localizationAtPrime_of_finiteType`. -/
 @[ega "0 14.1.10" "(1)⇔(4), Spec f.t. alg",
   ega "II 6.2.2" "affine, base a field"]
-public theorem isOpen_singleton_tfae_and_exists_algEquiv_prod_of_finiteType (k : Type u)
+public theorem _root_.Stacks.PrimeSpectrum.isOpen_singleton_tfae_and_exists_algEquiv_prod_of_finiteType (k : Type u)
     {S : Type v} [CommRing k] [IsArtinianRing k] [CommRing S] [Algebra k S]
     [Algebra.FiniteType k S] (𝔮 : Ideal S) [𝔮.IsPrime] (Sq : Type w) [CommRing Sq]
     [Algebra S Sq] [IsLocalization.AtPrime Sq 𝔮] [Algebra k Sq] [IsScalarTower k S Sq] :
@@ -376,7 +376,7 @@ public theorem isOpen_singleton_tfae_and_exists_algEquiv_prod_of_finiteType (k :
         [IsOpen {(⟨𝔮, ‹_›⟩ : PrimeSpectrum S)},
           Module.Finite k Sq,
           ∃ g ∉ 𝔮, (basicOpen g : Set (PrimeSpectrum S)) = {⟨𝔮, ‹_›⟩},
-          topologicalKrullDimAt (PrimeSpectrum S) ⟨𝔮, ‹_›⟩ = 0,
+          Stacks.topologicalKrullDimAt (PrimeSpectrum S) ⟨𝔮, ‹_›⟩ = 0,
           IsClosed {(⟨𝔮, ‹_›⟩ : PrimeSpectrum S)} ∧ 𝔮.height = 0,
           Module.Finite k 𝔮.ResidueField ∧ 𝔮.height = 0] ∧
       (IsOpen {(⟨𝔮, ‹_›⟩ : PrimeSpectrum S)} →
@@ -397,14 +397,14 @@ the source's statement. `S_𝔮` is `Localization.AtPrime 𝔮`, `κ(𝔮)` is `
 `ringKrullDim (Localization.AtPrime 𝔮)`. The splitting `S = S_𝔮 × S'` is a `k`-algebra
 equivalence whose first component is `algebraMap S S_𝔮`, and `S_𝔮 = S_g` is stated as
 `IsLocalization.Away g (Localization.AtPrime 𝔮)` for every `g ∉ 𝔮` with `D(g) = {𝔮}`."]
-public theorem isOpen_singleton_tfae_localizationAtPrime_of_finiteType (k : Type u)
+public theorem _root_.Stacks.PrimeSpectrum.isOpen_singleton_tfae_localizationAtPrime_of_finiteType (k : Type u)
     {S : Type v} [CommRing k] [IsArtinianRing k] [CommRing S] [Algebra k S]
     [Algebra.FiniteType k S] (𝔮 : Ideal S) [𝔮.IsPrime] :
     List.TFAE
         [IsOpen {(⟨𝔮, ‹_›⟩ : PrimeSpectrum S)},
           Module.Finite k (Localization.AtPrime 𝔮),
           ∃ g ∉ 𝔮, (basicOpen g : Set (PrimeSpectrum S)) = {⟨𝔮, ‹_›⟩},
-          topologicalKrullDimAt (PrimeSpectrum S) ⟨𝔮, ‹_›⟩ = 0,
+          Stacks.topologicalKrullDimAt (PrimeSpectrum S) ⟨𝔮, ‹_›⟩ = 0,
           IsClosed {(⟨𝔮, ‹_›⟩ : PrimeSpectrum S)} ∧ ringKrullDim (Localization.AtPrime 𝔮) = 0,
           Module.Finite k 𝔮.ResidueField ∧ ringKrullDim (Localization.AtPrime 𝔮) = 0] ∧
       (IsOpen {(⟨𝔮, ‹_›⟩ : PrimeSpectrum S)} →
@@ -417,7 +417,7 @@ public theorem isOpen_singleton_tfae_localizationAtPrime_of_finiteType (k : Type
     rw [IsLocalization.AtPrime.ringKrullDim_eq_height 𝔮 (Localization.AtPrime 𝔮)]
     exact WithBot.coe_eq_zero
   obtain ⟨h₁, h₂⟩ :=
-    isOpen_singleton_tfae_and_exists_algEquiv_prod_of_finiteType k 𝔮 (Localization.AtPrime 𝔮)
+    Stacks.PrimeSpectrum.isOpen_singleton_tfae_and_exists_algEquiv_prod_of_finiteType k 𝔮 (Localization.AtPrime 𝔮)
   rw [hdim]
   exact ⟨h₁, h₂, fun g _ hg ↦
     (isLocalization_away_iff_atPrime_of_basicOpen_eq_singleton hg).mpr inferInstance⟩
@@ -477,20 +477,20 @@ sibling.
 /-- In a Jacobson ring the Jacobson radical coincides with the nilradical. This is the
 `IsJacobsonRing` sibling of `Ring.jacobson_eq_nilradical_of_krullDimLE_zero`. -/
 @[ega "IV 10.10.3" "partial"]
-private theorem Ring.jacobson_eq_nilradical_of_isJacobsonRing (R : Type*) [CommRing R]
+private theorem _root_.Stacks.Ring.jacobson_eq_nilradical_of_isJacobsonRing (R : Type*) [CommRing R]
     [IsJacobsonRing R] : Ring.jacobson R = nilradical R :=
   Ideal.jacobson_bot.symm.trans (Ideal.radical_eq_jacobson ⊥).symm
 
 /-- A Jacobson ring with only finitely many maximal ideals has discrete prime spectrum.
 This is the ring-theoretic form of "a finite Jacobson space is discrete". -/
-private theorem PrimeSpectrum.discreteTopology_of_isJacobsonRing_of_finite_maximalSpectrum
+private theorem _root_.Stacks.PrimeSpectrum.discreteTopology_of_isJacobsonRing_of_finite_maximalSpectrum
     (R : Type*) [CommRing R] [IsJacobsonRing R] [Finite (MaximalSpectrum R)] :
     DiscreteTopology (PrimeSpectrum R) := by
   rw [PrimeSpectrum.discreteTopology_iff_finite_isMaximal_and_sInf_le_nilradical]
   refine ⟨Finite.of_injective (fun I : {I : Ideal R | I.IsMaximal} ↦
     (⟨I.val, I.property⟩ : MaximalSpectrum R))
     fun I J h ↦ Subtype.ext (congrArg MaximalSpectrum.asIdeal h), ?_⟩
-  rw [← Ring.jacobson_eq_sInf_isMaximal, Ring.jacobson_eq_nilradical_of_isJacobsonRing]
+  rw [← Ring.jacobson_eq_sInf_isMaximal, Stacks.Ring.jacobson_eq_nilradical_of_isJacobsonRing]
 
 namespace Stacks.Artinian.ZeroDimFiniteType
 
@@ -615,7 +615,7 @@ disconnected. Over a field `R = k` the fifth condition says that `S` is finite d
 as a `k`-vector space. -/
 @[stacks 0ALW "Items (1)-(8); (4) via 04MG's Hausdorff and totally disconnected conditions.",
   ega "I 6.4.4" "affine case"]
-public theorem krullDimLE_zero_tfae (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+public theorem _root_.Stacks.Algebra.FiniteType.krullDimLE_zero_tfae (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [IsArtinianRing R] [Algebra.FiniteType R S] :
     List.TFAE
       [ Ring.KrullDimLE 0 S,

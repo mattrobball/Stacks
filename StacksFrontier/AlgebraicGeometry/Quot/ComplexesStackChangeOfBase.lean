@@ -47,13 +47,14 @@ derived pullbacks of `AlgebraicGeometry.Space.smallerBaseDerivedPullbackIso`, an
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u z
 
@@ -61,7 +62,7 @@ attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 /-- Pasting a commutative square onto a factorization: from `l ≫ c = c' ≫ l'` and
 `p ≫ c' = f₁ ≫ f₂ ≫ f₃`, `p ≫ l ≫ c ≫ r = f₁ ≫ f₂ ≫ f₃ ≫ l' ≫ r`. -/
-theorem _root_.CategoryTheory.Category.square_paste_of_eq {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.Category.square_paste_of_eq {𝒞 : Type*} [Category* 𝒞]
     {P₁ P₂ P₃ P₄ P₅ Q₁ Q₂ Z : 𝒞} (p : P₁ ⟶ P₂) (l : P₂ ⟶ P₃) (c : P₃ ⟶ P₄) (c' : P₂ ⟶ P₅)
     (l' : P₅ ⟶ P₄) (r : P₄ ⟶ Z) (f₁ : P₁ ⟶ Q₁) (f₂ : Q₁ ⟶ Q₂) (f₃ : Q₂ ⟶ P₅)
     (hsq : l ≫ c = c' ≫ l') (hf : p ≫ c' = f₁ ≫ f₂ ≫ f₃) :
@@ -70,7 +71,7 @@ theorem _root_.CategoryTheory.Category.square_paste_of_eq {𝒞 : Type*} [Catego
 
 /-- A morphism of objects over `Z` between two equal objects, whose underlying morphism is the
 identification of the underlying objects, is the identification. -/
-theorem _root_.CategoryTheory.Over.id_eq_eqToHom_comp_of_left_eq {𝒞 : Type*} [Category* 𝒞]
+theorem _root_.Stacks.CategoryTheory.Over.id_eq_eqToHom_comp_of_left_eq {𝒞 : Type*} [Category* 𝒞]
     {Z : 𝒞} {X Y : Over Z} (h : X = Y) (β : X ⟶ Y)
     (hβ : β.left = eqToHom (congrArg (fun W : Over Z => W.left) h)) :
     𝟙 Y = eqToHom h.symm ≫ β ≫ 𝟙 Y := by
@@ -79,8 +80,9 @@ theorem _root_.CategoryTheory.Over.id_eq_eqToHom_comp_of_left_eq {𝒞 : Type*} 
   simp [hβ]
 
 namespace AlgebraicGeometry.Space.ComplexesSituation.ChangeOfBaseDatum
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {T S : Scheme.{u}} {hT : B.Contains T} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {T S : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T} {hS : B.Contains S}
   {g : B.obj hT ⟶ B.obj hS} (C : ChangeOfBaseDatum B hT hS g)
 
 attribute [local instance] complexesCategory
@@ -143,7 +145,7 @@ theorem testSchemeMap_comp {A A' A'' : SchemesOver C.D.Y} (k : A ⟶ A') (k' : A
 
 /-- Two morphisms into the inverse image of an object under an equivalence agree when they agree
 after the functor and the counit. -/
-theorem _root_.CategoryTheory.Equivalence.eq_of_functor_map_comp_counit {𝒜 ℬ : Type*}
+theorem _root_.Stacks.CategoryTheory.Equivalence.eq_of_functor_map_comp_counit {𝒜 ℬ : Type*}
     [Category* 𝒜] [Category* ℬ] (F : 𝒜 ≌ ℬ) {Y : 𝒜} {E : ℬ} {f f' : Y ⟶ F.inverse.obj E}
     (h : F.functor.map f ≫ F.counit.app E = F.functor.map f' ≫ F.counit.app E) : f = f' := by
   have : IsIso (F.counit.app E) := inferInstanceAs (IsIso (F.counitIso.hom.app E))
@@ -161,7 +163,7 @@ def comparisonFibreIsoComp {X X' X'' : ComplexesObject C.D} (m : ComplexesHom X 
     _ X.E
     (((smallEtaleDerivedPullbackData B T hT).pull (C.D.relativeMap (m.base ≫ n.base))).mapIso
       ((smallerBaseDerivedEquivalence B g (Match.refl C X''.T).spaceIso).counitIso.app X''.E) ≪≫
-      asIso (Functor.fibreComp (C.D.compComparison m.base n.base) m.fibre n.fibre))
+      asIso (CategoryTheory.Functor.fibreComp (C.D.compComparison m.base n.base) m.fibre n.fibre))
 
 variable {C} in
 /-- The fibre isomorphism of the image of `m.comp n`, read along the composite of the images of the
@@ -169,17 +171,17 @@ base maps, is the composite of the fibres of the images of `m` and `n`. -/
 theorem comparisonFibreIsoComp_eq {X X' X'' : ComplexesObject C.D} (m : ComplexesHom X X')
     (n : ComplexesHom X' X'') :
     (comparisonFibreIsoComp m n).hom =
-      Functor.fibreComp (C.D₁.compComparison (C.testSchemeMap m.base) (C.testSchemeMap n.base))
+      CategoryTheory.Functor.fibreComp (C.D₁.compComparison (C.testSchemeMap m.base) (C.testSchemeMap n.base))
         (comparisonFibreIso m.base (asIso m.fibre)).hom
         (comparisonFibreIso n.base (asIso n.fibre)).hom := by
-  refine Equivalence.eq_of_functor_map_comp_counit
+  refine CategoryTheory.Equivalence.eq_of_functor_map_comp_counit
     (smallerBaseDerivedEquivalence B g (Match.refl C X.T).spaceIso) (E := X.E) ?_
   have hmn := Match.transpose_spec
     ((Match.compatible_refl C m.base).comp (Match.compatible_refl C n.base))
     (C.comparisonObj X'').E X.E
     (((smallEtaleDerivedPullbackData B T hT).pull (C.D.relativeMap (m.base ≫ n.base))).map
       ((smallerBaseDerivedEquivalence B g (Match.refl C X''.T).spaceIso).counit.app X''.E) ≫
-      Functor.fibreComp (C.D.compComparison m.base n.base) m.fibre n.fibre)
+      CategoryTheory.Functor.fibreComp (C.D.compComparison m.base n.base) m.fibre n.fibre)
   have hm := comparisonFibreIso_spec m.base (asIso m.fibre)
   have hn := comparisonFibreIso_spec n.base (asIso n.fibre)
   have htri := Match.pullbackIso_triangle (Match.compatible_refl C m.base)
@@ -196,7 +198,7 @@ theorem comparisonFibreIsoComp_eq {X X' X'' : ComplexesObject C.D} (m : Complexe
   rw [Functor.comp_map] at hcc
   rw [asIso_hom] at hm hn
   rw [comparisonFibreIsoComp, Match.transposeIso_hom, Iso.trans_hom, Functor.mapIso_hom, asIso_hom,
-    Iso.app_hom, hmn, Functor.fibreComp, Functor.fibreComp, Functor.map_comp, Functor.map_comp,
+    Iso.app_hom, hmn, CategoryTheory.Functor.fibreComp, CategoryTheory.Functor.fibreComp, Functor.map_comp, Functor.map_comp,
     Category.assoc, Category.assoc, hm, reassoc_of% hnat]
   have hn' : ((smallEtaleDerivedPullbackData B T hT).pull (C.D.relativeMap m.base)).map
         ((smallerBaseDerivedEquivalence B g (Match.refl C X'.T).spaceIso).functor.map
@@ -214,7 +216,7 @@ theorem comparisonFibreIsoComp_eq {X X' X'' : ComplexesObject C.D} (m : Complexe
     rw [← Functor.map_comp_assoc, hn, Functor.map_comp, Functor.map_comp, Category.assoc,
       Category.assoc]
   rw [hn']
-  exact Category.square_paste_of_eq _ _ _ _ _ _ _ _ _ hcc htri
+  exact CategoryTheory.Category.square_paste_of_eq _ _ _ _ _ _ _ _ _ hcc htri
 
 variable {C} in
 /-- **The comparison respects composition.** -/
@@ -360,20 +362,21 @@ theorem isHomLift_preimageIso (y : ComplexesObject C.D₁) :
     congrArg (fun f => Over.mk f) (Over.w (C.targetPoint y.T))
   refine IsHomLift.of_fac (p := complexesFunctor C.D₁) _ _ ha rfl ?_
   rw [eqToHom_refl]
-  exact Over.id_eq_eqToHom_comp_of_left_eq ha _ (eqToHom_refl _ _).symm
+  exact CategoryTheory.Over.id_eq_eqToHom_comp_of_left_eq ha _ (eqToHom_refl _ _).symm
 
 /-- **Construction A of `Complexes_{X/T}` is equivalent over `(Sch/S)_fppf` to
 `Complexes_{X₁/T}`.** -/
 def equivalence :
-    BasedCategory.Equivalence (Stack.changeBase B T S hT hS g (complexesBasedCategory C.D))
+    CategoryTheory.BasedCategory.Equivalence (Stack.changeBase B T S hT hS g (complexesBasedCategory C.D))
       (complexesBasedCategory C.D₁) :=
-  BasedCategory.Equivalence.ofFullyFaithfulLift C.comparison
+  CategoryTheory.BasedCategory.Equivalence.ofFullyFaithfulLift C.comparison
     (Functor.FullyFaithful.ofFullyFaithful _) C.preimageObj C.preimageIso
     C.isHomLift_preimageIso
 
 end AlgebraicGeometry.Space.ComplexesSituation.ChangeOfBaseDatum
 
 namespace AlgebraicGeometry.Space.ComplexesSituation
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}}
 
@@ -382,19 +385,19 @@ attribute [local instance] complexesCategory
 /-- **Stacks 04X5 for `Complexes`.** For `g : T ⟶ S` and a situation `D` over `T`,
 `Complexes_{X/T}` is an algebraic stack over `T` exactly when its image under Construction A is
 one over `S`. -/
-theorem isAlgebraicStack_changeBase_complexes_iff {T S : Scheme.{u}} {hT : B.Contains T}
+theorem isAlgebraicStack_changeBase_complexes_iff {T S : AlgebraicGeometry.Scheme.{u}} {hT : B.Contains T}
     {hS : B.Contains S} (g : B.obj hT ⟶ B.obj hS) (D : ComplexesSituation B T hT) :
     Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B T hT (complexesBasedCategory D) ↔
       Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS
         (Stack.changeBase B T S hT hS g (complexesBasedCategory D)) := by
   let 𝒳 := complexesBasedCategory D
-  have hfib : 𝒳.p.IsFiberedInGroupoids := complexesFunctor_isFiberedInGroupoids D
+  have hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p) := complexesFunctor_isFiberedInGroupoids D
   have key : LocallySmall.{u} 𝒳.obj → (Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B T hT 𝒳 ↔
       Stack.IsAlgebraicStack.{u, z, u + 1, u + 1} B S hS (Stack.changeBase B T S hT hS g 𝒳)) := by
     intro _
-    let e := BasedCategory.shrinkHomsEquivalenceOver 𝒳
-    let 𝒳s : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B T hT) :=
-      CatFiberedInGroupoids.mk 𝒳.shrinkHoms
+    let e := CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒳
+    let 𝒳s : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B T hT) :=
+      CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒳)
         (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e.symm hfib)
     constructor
     · intro h
@@ -425,3 +428,4 @@ theorem changeOfBaseComparison_proved : ChangeOfBaseComparison.{u, z} B := by
 end AlgebraicGeometry.Space.ComplexesSituation
 
 end
+end Stacks

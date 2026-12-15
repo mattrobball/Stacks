@@ -58,17 +58,19 @@ quasi-finite over the base stalk, hence over the base residue field by
 * [Stacks Project, Tag 02JU](https://stacks.math.columbia.edu/tag/02JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A local ring which is a field is its own residue field: the residue map is then injective,
 because its kernel is the maximal ideal, which is zero. -/
-private noncomputable def stalkRingEquivResidueField (X : Scheme.{u}) (x : X)
+private noncomputable def stalkRingEquivResidueField (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hfield : IsField (X.presheaf.stalk x)) :
     X.presheaf.stalk x ≃+* X.residueField x := by
   letI : Field (X.presheaf.stalk x) := hfield.toField
@@ -80,12 +82,12 @@ private noncomputable def stalkRingEquivResidueField (X : Scheme.{u}) (x : X)
     ⟨(RingHom.injective_iff_ker_eq_bot _).mpr hker, X.residue_surjective x⟩
 
 /-- `stalkRingEquivResidueField` is the residue map. -/
-private theorem stalkRingEquivResidueField_toRingHom (X : Scheme.{u}) (x : X)
+private theorem stalkRingEquivResidueField_toRingHom (X : AlgebraicGeometry.Scheme.{u}) (x : X)
     (hfield : IsField (X.presheaf.stalk x)) :
     (stalkRingEquivResidueField X x hfield).toRingHom = (X.residue x).hom := rfl
 
 /-- On an integral scheme the function field is the residue field of the generic point. -/
-private noncomputable def genericStalkRingEquivResidueField (X : Scheme.{u}) [IsIntegral X] :
+private noncomputable def genericStalkRingEquivResidueField (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     X.functionField ≃+* X.residueField (genericPoint X) :=
   stalkRingEquivResidueField X (genericPoint X) (Field.toIsField _)
 
@@ -99,10 +101,10 @@ private theorem commRingCatIso_toRingEquiv_toRingHom {R T : CommRingCat.{u}} (e 
 /-- The residue field map at the generic point of the source agrees with
 `dominantFunctionFieldMap` under the identifications of the two function fields with the residue
 fields of the generic points. -/
-private theorem residueFieldMap_genericPoint_comp_eq {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsIntegral X] [IsIntegral S] [IsDominant f] :
+private theorem residueFieldMap_genericPoint_comp_eq {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f] :
     letI hgen : f (genericPoint X) = genericPoint S :=
-      ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+      ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
     letI hfieldS : IsField (S.presheaf.stalk (f (genericPoint X))) := by
       rw [hgen]
       exact Field.toIsField _
@@ -113,20 +115,20 @@ private theorem residueFieldMap_genericPoint_comp_eq {X S : Scheme.{u}} (f : X �
       (genericStalkRingEquivResidueField X).toRingHom.comp (dominantFunctionFieldMap f) := by
   dsimp only
   have hnatural := congrArg CommRingCat.Hom.hom
-    (Scheme.residue_residueFieldMap f (genericPoint X))
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap f (genericPoint X))
   change (f.residueFieldMap (genericPoint X)).hom.comp
       (S.residue (f (genericPoint X))).hom =
     (X.residue (genericPoint X)).hom.comp
       (f.stalkMap (genericPoint X)).hom at hnatural
   have hgen : f (genericPoint X) = genericPoint S :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
   have hcast : (dominantFunctionFieldMap f) =
       ((S.presheaf.stalkCongr (Inseparable.of_eq hgen.symm)).hom ≫
         f.stalkMap (genericPoint X)).hom := by
     change (hgen ▸ f.stalkMap (genericPoint X)).hom = _
     rw [congrArg CommRingCat.Hom.hom (stalkMap_cast_target f (genericPoint X) hgen)]
   rw [hcast]
-  simpa only [RingEquiv.toRingHom_trans, RingEquiv.toRingHom_trans', Scheme.functionField,
+  simpa only [RingEquiv.toRingHom_trans, RingEquiv.toRingHom_trans', AlgebraicGeometry.Scheme.functionField,
     genericStalkRingEquivResidueField, stalkRingEquivResidueField_toRingHom,
     commRingCatIso_toRingEquiv_toRingHom, TopCat.Presheaf.stalkCongr_hom,
     ← CommRingCat.hom_comp, Category.assoc, RingHom.comp_assoc, RingHom.comp_apply] using
@@ -139,7 +141,7 @@ field of the source is a quotient of the source stalk, and a quasi-finite algebr
 finite. -/
 @[stacks 01TG "the hypothesis is the stalk half `Scheme.Hom.QuasiFiniteAt` of
 `AlgebraicGeometry.quasiFiniteAt`, so the finite-type half is not used"]
-theorem Scheme.Hom.finite_residueField_of_quasiFiniteAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+theorem Scheme.Hom.finite_residueField_of_quasiFiniteAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (h : f.QuasiFiniteAt x) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Module.Finite (S.residueField (f x)) (X.residueField x) := by
@@ -163,14 +165,14 @@ theorem Scheme.Hom.finite_residueField_of_quasiFiniteAt {X S : Scheme.{u}} (f : 
     change (f.residueFieldMap x).hom ((S.residue (f x)).hom a) =
       (X.residue x).hom (φ a)
     simpa [CommRingCat.hom_comp, φ] using
-      congrArg (fun g : CommRingCat.Hom R L => g.hom a) (Scheme.residue_residueFieldMap (f := f) x))
+      congrArg (fun g : CommRingCat.Hom R L => g.hom a) (AlgebraicGeometry.Scheme.residue_residueFieldMap (f := f) x))
   have : Algebra.QuasiFinite K L := Algebra.QuasiFinite.of_restrictScalars R K L
   exact Module.Finite.of_quasiFinite
 
 /-- If the residue field extension at the generic point is finite, the induced extension of
 function fields is algebraic. -/
-theorem isAlgebraic_functionField_of_finite_residueField_genericPoint {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsIntegral X] [IsIntegral S] [IsDominant f]
+theorem isAlgebraic_functionField_of_finite_residueField_genericPoint {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (hfd : letI := (f.residueFieldMap (genericPoint X)).hom.toAlgebra;
       Module.Finite (S.residueField (f (genericPoint X))) (X.residueField (genericPoint X))) :
     letI : Algebra S.functionField X.functionField := (dominantFunctionFieldMap f).toAlgebra
@@ -180,7 +182,7 @@ theorem isAlgebraic_functionField_of_finite_residueField_genericPoint {X S : Sch
   let : Algebra K L := (f.residueFieldMap (genericPoint X)).hom.toAlgebra
   have : Module.Finite K L := hfd
   have hgen : f (genericPoint X) = genericPoint S :=
-    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : IsDominant f)
+    ((tfae_isDominant_of_isIntegral f).out 1 2).mp (inferInstance : AlgebraicGeometry.IsDominant f)
   have hfieldS : IsField (S.presheaf.stalk (f (genericPoint X))) := by
     rw [hgen]
     exact Field.toIsField _
@@ -193,8 +195,8 @@ theorem isAlgebraic_functionField_of_finite_residueField_genericPoint {X S : Sch
 
 /-- **Stacks 02JU.** When both transcendence degrees in the dimension formula vanish, the local
 rings at a point and at its image have the same Krull dimension. -/
-theorem ringKrullDim_stalk_eq_of_trdeg_zero {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian S] [IsIntegral X] [IsIntegral S] [IsDominant f]
+theorem ringKrullDim_stalk_eq_of_trdeg_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (hS : Scheme.IsUniversallyCatenary S)
     (hres : ∀ x : X, letI := (f.residueFieldMap x).hom.toAlgebra;
       Algebra.trdeg (S.residueField (f x)) (X.residueField x) = 0)
@@ -213,19 +215,20 @@ and the same at the generic point kills the function-field term of the dimension
 @[ega "IV 13.2.5" "(iv), special case",
   ega "IV 13.3.4" "special case",
   ega "IV 5.6.5" "special case"]
-theorem ringKrullDim_stalk_eq_of_locallyQuasiFinite {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [IsLocallyNoetherian S]
-    [IsIntegral X] [IsIntegral S] [IsDominant f]
+theorem ringKrullDim_stalk_eq_of_locallyQuasiFinite {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [AlgebraicGeometry.IsLocallyNoetherian S]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral S] [AlgebraicGeometry.IsDominant f]
     (hS : Scheme.IsUniversallyCatenary S) (x : X) :
     ringKrullDim (X.presheaf.stalk x) = ringKrullDim (S.presheaf.stalk (f x)) := by
   refine ringKrullDim_stalk_eq_of_trdeg_zero f hS (fun y => ?_) ?_ x
   · let := (f.residueFieldMap y).hom.toAlgebra
-    have := f.finite_residueField_of_quasiFiniteAt y (f.quasiFiniteAt y)
+    have := (AlgebraicGeometry.Scheme.Hom.finite_residueField_of_quasiFiniteAt f y (f.quasiFiniteAt y))
     exact trdeg_eq_zero_iff.mpr (Algebra.IsAlgebraic.of_finite _ _)
   · let := (dominantFunctionFieldMap f).toAlgebra
     exact trdeg_eq_zero_iff.mpr (isAlgebraic_functionField_of_finite_residueField_genericPoint f
-      (f.finite_residueField_of_quasiFiniteAt _ (f.quasiFiniteAt _)))
+      ((AlgebraicGeometry.Scheme.Hom.finite_residueField_of_quasiFiniteAt f _ (f.quasiFiniteAt _))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

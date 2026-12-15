@@ -69,13 +69,15 @@ composition law for bounded fibre degrees (Tag 03J6) is not needed here.
 * [Stacks Project, Tag 03J4](https://stacks.math.columbia.edu/tag/03J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A pullback square whose right-hand leg is composed with a monomorphism on both sides is
 again a pullback square. This holds in any category; it is stated here because that is where it
@@ -92,40 +94,40 @@ theorem isPullback_comp_mono {C : Type*} [Category C] {P T V Y S : C} {a : P ⟶
 
 /-- Precomposition with a morphism carries the algebra structure that a morphism to the spectrum
 of a ring puts on the global sections of its source to the one its composite puts there. -/
-theorem appTop_algebraMap_comp {K : Type u} [Field K] {Z Z' : Scheme.{u}}
-    (p : Z ⟶ Spec (.of K)) (ι : Z' ⟶ Z) :
-    letI : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+theorem appTop_algebraMap_comp {K : Type u} [Field K] {Z Z' : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (ι : Z' ⟶ Z) :
+    letI : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
     letI : Algebra K ↑Γ(Z', ⊤) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
     ∀ a : K, ι.appTop.hom (algebraMap K ↑Γ(Z, ⊤) a) = algebraMap K ↑Γ(Z', ⊤) a := by
   intro a
-  change (((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop) ≫ ι.appTop).hom _ =
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom _
-  rw [Scheme.Hom.comp_appTop, Category.assoc]
+  change (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop) ≫ ι.appTop).hom _ =
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom _
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
 
 /-- Precomposition with `ι` as a linear map between the global sections, which are algebras over a
 field in the base. -/
-private noncomputable def appTopLinearMap {K : Type u} [Field K] {Z Z' : Scheme.{u}}
-    (p : Z ⟶ Spec (.of K)) (ι : Z' ⟶ Z) :
-    letI : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+private noncomputable def appTopLinearMap {K : Type u} [Field K] {Z Z' : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (ι : Z' ⟶ Z) :
+    letI : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
     letI : Algebra K ↑Γ(Z', ⊤) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
     ↑Γ(Z, ⊤) →ₗ[K] ↑Γ(Z', ⊤) := by
-  let : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
-  let : Algebra K ↑Γ(Z', ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z', ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
   exact AlgHom.toLinearMap { ι.appTop.hom with commutes' := appTop_algebraMap_comp p ι }
 
 /-- A morphism that is surjective on global sections does not increase the dimension of the
 global sections over a field in the base. -/
-theorem finrank_le_of_surjective_appTop {K : Type u} [Field K] {Z Z' : Scheme.{u}}
-    (p : Z ⟶ Spec (.of K)) (ι : Z' ⟶ Z) (hι : Function.Surjective ι.appTop.hom) (n : ℕ)
-    (h : letI : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+theorem finrank_le_of_surjective_appTop {K : Type u} [Field K] {Z Z' : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (ι : Z' ⟶ Z) (hι : Function.Surjective ι.appTop.hom) (n : ℕ)
+    (h : letI : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
       Module.Finite K ↑Γ(Z, ⊤) ∧ Module.finrank K ↑Γ(Z, ⊤) ≤ n) :
     letI : Algebra K ↑Γ(Z', ⊤) :=
-      ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
     Module.Finite K ↑Γ(Z', ⊤) ∧ Module.finrank K ↑Γ(Z', ⊤) ≤ n := by
-  let : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
-  let : Algebra K ↑Γ(Z', ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z', ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
   obtain ⟨hfin, hle⟩ := h
   let L := appTopLinearMap p ι
   have hLsurj : Function.Surjective L := hι
@@ -140,34 +142,34 @@ over a field in the base is affine, and its global sections have no larger dimen
 
 The affine scheme is Artinian, hence discrete, so the open immersion is also a closed immersion
 and is therefore surjective on global sections. -/
-theorem isAffine_and_finrank_le_of_isOpenImmersion {K : Type u} [Field K] {Z Z' : Scheme.{u}}
-    [IsAffine Z] (p : Z ⟶ Spec (.of K)) (ι : Z' ⟶ Z) [IsOpenImmersion ι] (n : ℕ)
-    (h : letI : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+theorem isAffine_and_finrank_le_of_isOpenImmersion {K : Type u} [Field K] {Z Z' : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Z] (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (ι : Z' ⟶ Z) [AlgebraicGeometry.IsOpenImmersion ι] (n : ℕ)
+    (h : letI : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
       Module.Finite K ↑Γ(Z, ⊤) ∧ Module.finrank K ↑Γ(Z, ⊤) ≤ n) :
-    IsAffine Z' ∧
+    AlgebraicGeometry.IsAffine Z' ∧
       letI : Algebra K ↑Γ(Z', ⊤) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (ι ≫ p).appTop).hom.toAlgebra
       Module.Finite K ↑Γ(Z', ⊤) ∧ Module.finrank K ↑Γ(Z', ⊤) ≤ n := by
-  let : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   have hfin : Module.Finite K ↑Γ(Z, ⊤) := h.1
   have : IsArtinianRing ↑Γ(Z, ⊤) := IsArtinianRing.of_finite K ↑Γ(Z, ⊤)
-  have : IsLocallyArtinian Z := IsLocallyArtinian.of_isImmersion Z.isoSpec.hom
-  have : IsClosedImmersion ι := IsClosedImmersion.of_isPreimmersion ι (isClosed_discrete _)
-  exact ⟨isAffine_of_isAffineHom ι, finrank_le_of_surjective_appTop p ι
-    (Scheme.Hom.app_surjective ι ⊤ (isAffineOpen_top Z)) n h⟩
+  have : AlgebraicGeometry.IsLocallyArtinian Z := AlgebraicGeometry.IsLocallyArtinian.of_isImmersion Z.isoSpec.hom
+  have : AlgebraicGeometry.IsClosedImmersion ι := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion ι (isClosed_discrete _)
+  exact ⟨AlgebraicGeometry.isAffine_of_isAffineHom ι, finrank_le_of_surjective_appTop p ι
+    (AlgebraicGeometry.Scheme.Hom.app_surjective ι ⊤ (AlgebraicGeometry.isAffineOpen_top Z)) n h⟩
 
 /-- The global sections of a scheme over a field have dimension at most the sum of bounds on the
 dimensions of the global sections of the members of a finite open cover. -/
-theorem finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : Scheme.{u}}
-    (p : Z ⟶ Spec (.of K)) (𝒰 : Z.OpenCover) [Fintype 𝒰.I₀] (n : 𝒰.I₀ → ℕ)
+theorem finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}}
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) (𝒰 : Z.OpenCover) [Fintype 𝒰.I₀] (n : 𝒰.I₀ → ℕ)
     (h : ∀ i, letI : Algebra K ↑Γ(𝒰.X i, ⊤) :=
-        ((Scheme.ΓSpecIso (.of K)).inv ≫ (𝒰.f i ≫ p).appTop).hom.toAlgebra
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (𝒰.f i ≫ p).appTop).hom.toAlgebra
       Module.Finite K ↑Γ(𝒰.X i, ⊤) ∧ Module.finrank K ↑Γ(𝒰.X i, ⊤) ≤ n i) :
-    letI : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+    letI : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
     Module.Finite K ↑Γ(Z, ⊤) ∧ Module.finrank K ↑Γ(Z, ⊤) ≤ ∑ i, n i := by
-  let : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   let : ∀ i, Algebra K ↑Γ(𝒰.X i, ⊤) := fun i =>
-    ((Scheme.ΓSpecIso (.of K)).inv ≫ (𝒰.f i ≫ p).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (𝒰.f i ≫ p).appTop).hom.toAlgebra
   have : ∀ i, Module.Finite K ↑Γ(𝒰.X i, ⊤) := fun i => (h i).1
   let L : ↑Γ(Z, ⊤) →ₗ[K] (∀ i, ↑Γ(𝒰.X i, ⊤)) :=
     LinearMap.pi fun i => appTopLinearMap p (𝒰.f i)
@@ -180,11 +182,11 @@ theorem finrank_le_sum_of_openCover {K : Type u} [Field K] {Z : Scheme.{u}}
     _ ≤ ∑ i, n i := Finset.sum_le_sum fun i _ => (h i).2
 
 /-- A scheme with no points has global sections of dimension zero over any field in the base. -/
-theorem finrank_eq_zero_of_isEmpty {K : Type u} [Field K] {Z : Scheme.{u}} [IsEmpty Z]
-    (p : Z ⟶ Spec (.of K)) :
-    letI : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+theorem finrank_eq_zero_of_isEmpty {K : Type u} [Field K] {Z : AlgebraicGeometry.Scheme.{u}} [IsEmpty Z]
+    (p : Z ⟶ AlgebraicGeometry.Spec (.of K)) :
+    letI : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
     Module.Finite K ↑Γ(Z, ⊤) ∧ Module.finrank K ↑Γ(Z, ⊤) = 0 := by
-  let : Algebra K ↑Γ(Z, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
+  let : Algebra K ↑Γ(Z, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ p.appTop).hom.toAlgebra
   have : Subsingleton ↑Γ(Z, ⊤) :=
     PrimeSpectrum.isEmpty_iff_subsingleton.mp
       ⟨fun q ↦ (isEmptyElim (Z.isoSpec.inv q : Z) : False)⟩
@@ -197,50 +199,50 @@ the global sections of the target.
 The square of global sections is a pushout of commutative rings, so the global sections of the
 base change are the tensor product of those of the source with the field, and the images of the
 generators span it. -/
-theorem finrank_le_of_isPullback_of_isFinite {T V P : Scheme.{u}} {K : Type u} [Field K]
-    (π : T ⟶ V) [IsFinite π] [IsAffine V] {c : Spec (.of K) ⟶ V}
-    {fst : P ⟶ T} {snd : P ⟶ Spec (.of K)} (sq : IsPullback fst snd π c)
+theorem finrank_le_of_isPullback_of_isFinite {T V P : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (π : T ⟶ V) [AlgebraicGeometry.IsFinite π] [AlgebraicGeometry.IsAffine V] {c : AlgebraicGeometry.Spec (.of K) ⟶ V}
+    {fst : P ⟶ T} {snd : P ⟶ AlgebraicGeometry.Spec (.of K)} (sq : IsPullback fst snd π c)
     {n : ℕ} (s : Fin n → ↑Γ(T, ⊤))
     (hs : letI := π.appTop.hom.toAlgebra
       Submodule.span ↑Γ(V, ⊤) (Set.range s) = ⊤) :
-    letI := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
+    letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
     Module.Finite K ↑Γ(P, ⊤) ∧ Module.finrank K ↑Γ(P, ⊤) ≤ n := by
-  have : IsAffine T := isAffine_of_isAffineHom π
-  have : IsAffine P := IsAffine.of_isPullback sq
-  have hpush := (isPushout_appTop_of_isPullback sq).flip
+  have : AlgebraicGeometry.IsAffine T := AlgebraicGeometry.isAffine_of_isAffineHom π
+  have : AlgebraicGeometry.IsAffine P := AlgebraicGeometry.IsAffine.of_isPullback sq
+  have hpush := (AlgebraicGeometry.isPushout_appTop_of_isPullback sq).flip
   algebraize [π.appTop.hom, c.appTop.hom, fst.appTop.hom, snd.appTop.hom,
     snd.appTop.hom.comp c.appTop.hom]
   have htower : IsScalarTower ↑Γ(V, ⊤) ↑Γ(T, ⊤) ↑Γ(P, ⊤) :=
     .of_algebraMap_eq' (congrArg CommRingCat.Hom.hom hpush.toCommSq.w)
-  have hpush' : Algebra.IsPushout ↑Γ(V, ⊤) ↑Γ(Spec (.of K), ⊤) ↑Γ(T, ⊤) ↑Γ(P, ⊤) :=
+  have hpush' : Algebra.IsPushout ↑Γ(V, ⊤) ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤) ↑Γ(T, ⊤) ↑Γ(P, ⊤) :=
     CommRingCat.isPushout_iff_isPushout.mp hpush
-  set e := (Algebra.IsPushout.equiv ↑Γ(V, ⊤) ↑Γ(Spec (.of K), ⊤) ↑Γ(T, ⊤)
+  set e := (Algebra.IsPushout.equiv ↑Γ(V, ⊤) ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤) ↑Γ(T, ⊤)
     ↑Γ(P, ⊤)).toLinearEquiv with he
-  have hspanT : Submodule.span ↑Γ(Spec (.of K), ⊤)
-      (Set.range (fun i : Fin n => (1 : ↑Γ(Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i)) = ⊤ := by
-    have h0 : Submodule.baseChange ↑Γ(Spec (.of K), ⊤)
+  have hspanT : Submodule.span ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)
+      (Set.range (fun i : Fin n => (1 : ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i)) = ⊤ := by
+    have h0 : Submodule.baseChange ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)
         (Submodule.span ↑Γ(V, ⊤) (Set.range s)) = ⊤ := by
       rw [hs, Submodule.baseChange_top]
     rw [Submodule.baseChange_span] at h0
-    have himg : (TensorProduct.mk ↑Γ(V, ⊤) ↑Γ(Spec (.of K), ⊤) ↑Γ(T, ⊤) 1) '' Set.range s =
-        Set.range (fun i : Fin n => (1 : ↑Γ(Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i) := by
+    have himg : (TensorProduct.mk ↑Γ(V, ⊤) ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤) ↑Γ(T, ⊤) 1) '' Set.range s =
+        Set.range (fun i : Fin n => (1 : ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i) := by
       rw [← Set.range_comp]
       rfl
     rwa [himg] at h0
-  have hspanP : Submodule.span ↑Γ(Spec (.of K), ⊤)
-      (Set.range (fun i : Fin n => e ((1 : ↑Γ(Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i))) = ⊤ := by
+  have hspanP : Submodule.span ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)
+      (Set.range (fun i : Fin n => e ((1 : ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i))) = ⊤ := by
     have h1 := congrArg (Submodule.map e.toLinearMap) hspanT
     rw [Submodule.map_span, Submodule.map_top, LinearMap.range_eq_top.mpr e.surjective] at h1
     rw [← h1, ← Set.range_comp]
     rfl
-  let algK : Algebra K ↑Γ(Spec (.of K), ⊤) := (Scheme.ΓSpecIso (.of K)).inv.hom.toAlgebra
-  let algKP : Algebra K ↑Γ(P, ⊤) := ((Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
-  have htowerK : IsScalarTower K ↑Γ(Spec (.of K), ⊤) ↑Γ(P, ⊤) := .of_algebraMap_eq' rfl
-  have hsurjK : Function.Surjective (algebraMap K ↑Γ(Spec (.of K), ⊤)) :=
-    ((ConcreteCategory.isIso_iff_bijective (Scheme.ΓSpecIso (.of K)).inv).1 inferInstance).2
+  let algK : Algebra K ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom.toAlgebra
+  let algKP : Algebra K ↑Γ(P, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ snd.appTop).hom.toAlgebra
+  have htowerK : IsScalarTower K ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤) ↑Γ(P, ⊤) := .of_algebraMap_eq' rfl
+  have hsurjK : Function.Surjective (algebraMap K ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)) :=
+    ((ConcreteCategory.isIso_iff_bijective (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv).1 inferInstance).2
   have hspanK : Submodule.span K
-      (Set.range (fun i : Fin n => e ((1 : ↑Γ(Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i))) = ⊤ := by
-    rw [← Submodule.restrictScalars_span K ↑Γ(Spec (.of K), ⊤) hsurjK, hspanP]
+      (Set.range (fun i : Fin n => e ((1 : ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤)) ⊗ₜ[↑Γ(V, ⊤)] s i))) = ⊤ := by
+    rw [← Submodule.restrictScalars_span K ↑Γ(AlgebraicGeometry.Spec (.of K), ⊤) hsurjK, hspanP]
     rfl
   refine ⟨Module.finite_def.mpr
     (Submodule.fg_iff_exists_fin_generating_family.mpr ⟨n, _, hspanK⟩), ?_⟩
@@ -248,19 +250,19 @@ theorem finrank_le_of_isPullback_of_isFinite {T V P : Scheme.{u}} {K : Type u} [
 
 /-- If the image of `U` under `f` lies in `V` and the point `q` misses `V`, then any scheme
 completing `U.ι ≫ f` and `q` to a commutative square has no points. -/
-private theorem isEmpty_of_commSq_of_not_range_subset {X Y W : Scheme.{u}} {K : Type u} [Field K]
-    (f : X ⟶ Y) {U : X.Opens} {V : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) {q : Spec (.of K) ⟶ Y}
-    {w₁ : W ⟶ U.toScheme} {w₂ : W ⟶ Spec (.of K)} (sq : CommSq w₁ w₂ (U.ι ≫ f) q)
+private theorem isEmpty_of_commSq_of_not_range_subset {X Y W : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (f : X ⟶ Y) {U : X.Opens} {V : Y.Opens} (hUV : U ≤ f ⁻¹ᵁ V) {q : AlgebraicGeometry.Spec (.of K) ⟶ Y}
+    {w₁ : W ⟶ U.toScheme} {w₂ : W ⟶ AlgebraicGeometry.Spec (.of K)} (sq : CommSq w₁ w₂ (U.ι ≫ f) q)
     (hran : ¬ Set.range q.base ⊆ Set.range V.ι.base) : IsEmpty W := by
   refine ⟨fun x => hran ?_⟩
   rintro _ ⟨t, rfl⟩
   have hzx : q.base t = (w₂ ≫ q).base x := by
-    rw [Scheme.Hom.comp_base]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_base]
     exact congrArg q.base (Subsingleton.elim _ _)
   have hmem : (U.ι (w₁ x) : X) ∈ (U : Set X) := by
-    rw [← Scheme.Opens.range_ι U]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι U]
     exact Set.mem_range_self _
-  rw [Scheme.Opens.range_ι, hzx, ← sq.w]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, hzx, ← sq.w]
   simpa using hUV hmem
 
 /-- For a quasi-finite morphism `f` and a pair of affine opens `U` of the source and `V` of the
@@ -271,17 +273,17 @@ is affine.
 The bound is the number of generators of the finite subalgebra produced for the restriction of
 `f` to `U` over `V` by Zariski's main theorem, Tag 03GU. A base change along a point of `V` is
 the base change of the finite half of that factorization, restricted to an open subscheme. -/
-theorem exists_finrank_fibre_bound_of_affine_pair {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] {U : X.Opens} {V : Y.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
-    ∃ n : ℕ, ∀ (K : Type u) (_ : Field K) (q : Spec (.of K) ⟶ Y) (W : Scheme.{u})
-      (w₁ : W ⟶ U.toScheme) (w₂ : W ⟶ Spec (.of K)), IsPullback w₁ w₂ (U.ι ≫ f) q →
-      IsAffine W ∧
+theorem exists_finrank_fibre_bound_of_affine_pair {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] {U : X.Opens} {V : Y.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
+    ∃ n : ℕ, ∀ (K : Type u) (_ : Field K) (q : AlgebraicGeometry.Spec (.of K) ⟶ Y) (W : AlgebraicGeometry.Scheme.{u})
+      (w₁ : W ⟶ U.toScheme) (w₂ : W ⟶ AlgebraicGeometry.Spec (.of K)), IsPullback w₁ w₂ (U.ι ≫ f) q →
+      AlgebraicGeometry.IsAffine W ∧
         letI : Algebra K ↑Γ(W, ⊤) :=
-          ((Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
         Module.Finite K ↑Γ(W, ⊤) ∧ Module.finrank K ↑Γ(W, ⊤) ≤ n := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   obtain ⟨T, _, j, π, _, _, hfac⟩ :=
     exists_isOpenImmersion_isFinite_factorization (f.resLE V U hUV)
   let algVT : Algebra ↑Γ(V.toScheme, ⊤) ↑Γ(T, ⊤) := π.appTop.hom.toAlgebra
@@ -290,23 +292,23 @@ theorem exists_finrank_fibre_bound_of_affine_pair {X Y : Scheme.{u}} (f : X ⟶ 
     (Module.finite_def.mp hmodfin)
   refine ⟨n, fun K _ q W w₁ w₂ sq => ?_⟩
   have hcomp : U.ι ≫ f = j ≫ π ≫ V.ι := by
-    rw [← Category.assoc, hfac, Scheme.Hom.resLE_comp_ι]
+    rw [← Category.assoc, hfac, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   by_cases hran : Set.range q.base ⊆ Set.range V.ι.base
   · -- the base point lies in `V`, so `q` factors through `V`
-    set q' := IsOpenImmersion.lift V.ι q hran
-    have hq'fac : q' ≫ V.ι = q := IsOpenImmersion.lift_fac V.ι q hran
+    set q' := AlgebraicGeometry.IsOpenImmersion.lift V.ι q hran
+    have hq'fac : q' ≫ V.ι = q := AlgebraicGeometry.IsOpenImmersion.lift_fac V.ι q hran
     -- base change of the finite half
     have sqD : IsPullback (pullback.fst π q') (pullback.snd π q') π q' :=
       IsPullback.of_hasPullback π q'
     have sqD' : IsPullback (pullback.fst π q') (pullback.snd π q') (π ≫ V.ι) q := by
       simpa only [hq'fac] using isPullback_comp_mono sqD V.ι
-    have : IsAffine (pullback π q') := IsAffine.of_isPullback sqD
+    have : AlgebraicGeometry.IsAffine (pullback π q') := AlgebraicGeometry.IsAffine.of_isPullback sqD
     have hDbound := finrank_le_of_isPullback_of_isFinite π sqD s hs
     -- base change of the open-immersion half
     have sqE : IsPullback (pullback.fst j (pullback.fst π q'))
         (pullback.snd j (pullback.fst π q')) j (pullback.fst π q') :=
       IsPullback.of_hasPullback _ _
-    have hEopen : IsOpenImmersion (pullback.snd j (pullback.fst π q')) :=
+    have hEopen : AlgebraicGeometry.IsOpenImmersion (pullback.snd j (pullback.fst π q')) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback sqE inferInstance
     have sqE' : IsPullback (pullback.fst j (pullback.fst π q'))
         (pullback.snd j (pullback.fst π q') ≫ pullback.snd π q') (U.ι ≫ f) q := by
@@ -315,14 +317,14 @@ theorem exists_finrank_fibre_bound_of_affine_pair {X Y : Scheme.{u}} (f : X ⟶ 
     obtain ⟨hEaff, hEbound⟩ := isAffine_and_finrank_le_of_isOpenImmersion
       (pullback.snd π q') (pullback.snd j (pullback.fst π q')) n hDbound
     -- transport along the canonical isomorphism of the two pullbacks
-    set i := IsPullback.isoIsPullback U.toScheme (Spec (.of K)) sqE' sq with hi
+    set i := IsPullback.isoIsPullback U.toScheme (AlgebraicGeometry.Spec (.of K)) sqE' sq with hi
     have hileg : i.inv ≫ (pullback.snd j (pullback.fst π q') ≫ pullback.snd π q') = w₂ := by
-      rw [← IsPullback.isoIsPullback_hom_snd U.toScheme (Spec (.of K)) sqE' sq, ← hi,
+      rw [← IsPullback.isoIsPullback_hom_snd U.toScheme (AlgebraicGeometry.Spec (.of K)) sqE' sq, ← hi,
         ← Category.assoc, i.inv_hom_id, Category.id_comp]
     have hisurj : Function.Surjective i.inv.appTop.hom :=
       ((ConcreteCategory.isIso_iff_bijective
-        (Scheme.Hom.appTop i.inv)).1 (Functor.map_isIso Scheme.Γ i.inv.op)).2
-    refine ⟨isAffine_of_isAffineHom i.inv, ?_⟩
+        (AlgebraicGeometry.Scheme.Hom.appTop i.inv)).1 (Functor.map_isIso AlgebraicGeometry.Scheme.Γ i.inv.op)).2
+    refine ⟨AlgebraicGeometry.isAffine_of_isAffineHom i.inv, ?_⟩
     have hres := finrank_le_of_surjective_appTop
       (pullback.snd j (pullback.fst π q') ≫ pullback.snd π q') i.inv hisurj n hEbound
     rwa [hileg] at hres
@@ -333,8 +335,8 @@ theorem exists_finrank_fibre_bound_of_affine_pair {X Y : Scheme.{u}} (f : X ⟶ 
 
 /-- The affine neighbourhood data used to cover the source: for every point of the source there
 is an affine open containing it whose image lies in an affine open of the target. -/
-private theorem exists_affine_pair {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    ∃ (U : X.Opens) (V : Y.Opens), IsAffineOpen U ∧ IsAffineOpen V ∧ x ∈ U ∧ U ≤ f ⁻¹ᵁ V := by
+private theorem exists_affine_pair {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
+    ∃ (U : X.Opens) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen U ∧ AlgebraicGeometry.IsAffineOpen V ∧ x ∈ U ∧ U ≤ f ⁻¹ᵁ V := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hfxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
@@ -342,23 +344,23 @@ private theorem exists_affine_pair {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
   exact ⟨U, V, hU, hV, hxU, hUV⟩
 
 /-- A choice of affine neighbourhood data at each point of the source. -/
-private noncomputable def affinePair {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    {p : X.Opens × Y.Opens // IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ x ∈ p.1 ∧ p.1 ≤ f ⁻¹ᵁ p.2} :=
+private noncomputable def affinePair {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
+    {p : X.Opens × Y.Opens // AlgebraicGeometry.IsAffineOpen p.1 ∧ AlgebraicGeometry.IsAffineOpen p.2 ∧ x ∈ p.1 ∧ p.1 ≤ f ⁻¹ᵁ p.2} :=
   Classical.choice (show Nonempty _ from by
     obtain ⟨U, V, hU, hV, hxU, hUV⟩ := exists_affine_pair f x
     exact ⟨⟨(U, V), hU, hV, hxU, hUV⟩⟩)
 
 /-- The open cover of the source by the chosen affine neighbourhoods. -/
-private noncomputable def affinePairCover {X Y : Scheme.{u}} (f : X ⟶ Y) : X.OpenCover :=
-  Scheme.Cover.mkOfCovers (J := X) (obj := fun x => (affinePair f x).val.1.toScheme)
+private noncomputable def affinePairCover {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : X.OpenCover :=
+  AlgebraicGeometry.Scheme.Cover.mkOfCovers (J := X) (obj := fun x => (affinePair f x).val.1.toScheme)
     (map := fun x => (affinePair f x).val.1.ι)
     (fun x => ⟨x, ⟨x, (affinePair f x).property.2.2.1⟩, rfl⟩)
 
 /-- The `i`-th member of the open cover of a pullback induced by an open cover of the left factor
 lies over the right factor through the second projection of the corresponding pullback. -/
-private theorem openCoverOfLeft_f_snd {X Y Z : Scheme.{u}} (𝒰 : X.OpenCover)
+private theorem openCoverOfLeft_f_snd {X Y Z : AlgebraicGeometry.Scheme.{u}} (𝒰 : X.OpenCover)
     (f : X ⟶ Z) (g : Y ⟶ Z) (i : 𝒰.I₀) :
-    (Scheme.Pullback.openCoverOfLeft 𝒰 f g).f i ≫ pullback.snd f g =
+    (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f g).f i ≫ pullback.snd f g =
       pullback.snd (𝒰.f i ≫ f) g := by
   change pullback.map (𝒰.f i ≫ f) g f g (𝒰.f i) (𝟙 _) (𝟙 _) (Category.comp_id _)
       (by rw [Category.comp_id, Category.id_comp]) ≫ pullback.snd f g = _
@@ -372,36 +374,36 @@ The fibre over a point is covered by the base changes of the members of the cove
 sections are finite dimensional of dimension at most that sum; being quasi-compact and locally
 quasi-finite over the Artinian spectrum of the residue field, the fibre is a finite scheme and
 its degree is exactly that dimension. -/
-theorem boundsFiberDegrees_of_openCover_of_finrank_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyQuasiFinite f]
+theorem boundsFiberDegrees_of_openCover_of_finrank_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyQuasiFinite f]
     (𝒰 : X.OpenCover) [Fintype 𝒰.I₀] (n : 𝒰.I₀ → ℕ)
-    (h : ∀ (i : 𝒰.I₀) (K : Type u) (_ : Field K) (q : Spec (.of K) ⟶ Y) (W : Scheme.{u})
-      (w₁ : W ⟶ 𝒰.X i) (w₂ : W ⟶ Spec (.of K)), IsPullback w₁ w₂ (𝒰.f i ≫ f) q →
-      IsAffine W ∧
+    (h : ∀ (i : 𝒰.I₀) (K : Type u) (_ : Field K) (q : AlgebraicGeometry.Spec (.of K) ⟶ Y) (W : AlgebraicGeometry.Scheme.{u})
+      (w₁ : W ⟶ 𝒰.X i) (w₂ : W ⟶ AlgebraicGeometry.Spec (.of K)), IsPullback w₁ w₂ (𝒰.f i ≫ f) q →
+      AlgebraicGeometry.IsAffine W ∧
         letI : Algebra K ↑Γ(W, ⊤) :=
-          ((Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
         Module.Finite K ↑Γ(W, ⊤) ∧ Module.finrank K ↑Γ(W, ⊤) ≤ n i) :
     BoundsFiberDegrees f (∑ i, n i : ℕ) := by
   classical
   intro y
-  let : Fintype (Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).I₀ :=
+  let : Fintype (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).I₀ :=
     inferInstanceAs (Fintype 𝒰.I₀)
   have hleg : ∀ i : 𝒰.I₀,
-      (Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).f i ≫
+      (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).f i ≫
           f.fiberToSpecResidueField y =
         pullback.snd (𝒰.f i ≫ f) (Y.fromSpecResidueField y) :=
     openCoverOfLeft_f_snd 𝒰 f _
   have hchart : ∀ i : 𝒰.I₀,
-      IsAffine ((Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i) ∧
+      AlgebraicGeometry.IsAffine ((AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i) ∧
       let : Algebra ↑(Y.residueField y)
-          ↑Γ((Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i, ⊤) :=
-        ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
-          ((Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).f i ≫
+          ↑Γ((AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i, ⊤) :=
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+          ((AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).f i ≫
             f.fiberToSpecResidueField y).appTop).hom.toAlgebra
       Module.Finite ↑(Y.residueField y)
-          ↑Γ((Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i, ⊤) ∧
+          ↑Γ((AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i, ⊤) ∧
         Module.finrank ↑(Y.residueField y)
-          ↑Γ((Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i, ⊤) ≤ n i := by
+          ↑Γ((AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i, ⊤) ≤ n i := by
     intro i
     have hi := h i ↑(Y.residueField y) inferInstance (Y.fromSpecResidueField y)
       (pullback (𝒰.f i ≫ f) (Y.fromSpecResidueField y))
@@ -410,20 +412,20 @@ theorem boundsFiberDegrees_of_openCover_of_finrank_le {X Y : Scheme.{u}} (f : X 
       (IsPullback.of_hasPullback _ _)
     rwa [← hleg i] at hi
   have hsections := finrank_le_sum_of_openCover (f.fiberToSpecResidueField y)
-    (Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)) n fun i => (hchart i).2
+    (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)) n fun i => (hchart i).2
   have : ∀ i, CompactSpace
-      ((Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i) := fun i => by
+      ((AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f (Y.fromSpecResidueField y)).X i) := fun i => by
     have := (hchart i).1
     infer_instance
   have : CompactSpace (f.fiber y) :=
-    Scheme.OpenCover.compactSpace (Scheme.Pullback.openCoverOfLeft 𝒰 f
+    AlgebraicGeometry.Scheme.OpenCover.compactSpace (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft 𝒰 f
       (Y.fromSpecResidueField y))
-  have : LocallyQuasiFinite (f.fiberToSpecResidueField y) :=
-    inferInstanceAs (LocallyQuasiFinite (pullback.snd f (Y.fromSpecResidueField y)))
-  have : IsFinite (f.fiberToSpecResidueField y) :=
-    IsFinite.of_locallyQuasiFinite (f.fiberToSpecResidueField y)
+  have : AlgebraicGeometry.LocallyQuasiFinite (f.fiberToSpecResidueField y) :=
+    inferInstanceAs (AlgebraicGeometry.LocallyQuasiFinite (pullback.snd f (Y.fromSpecResidueField y)))
+  have : AlgebraicGeometry.IsFinite (f.fiberToSpecResidueField y) :=
+    AlgebraicGeometry.IsFinite.of_locallyQuasiFinite (f.fiberToSpecResidueField y)
   let : Algebra ↑(Y.residueField y) ↑Γ(f.fiber y, ⊤) :=
-    ((Scheme.ΓSpecIso (Y.residueField y)).inv ≫
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (Y.residueField y)).inv ≫
       (f.fiberToSpecResidueField y).appTop).hom.toAlgebra
   have hfin : Module.Finite ↑(Y.residueField y) ↑Γ(f.fiber y, ⊤) := hsections.1
   exact ⟨_, by exact_mod_cast hsections.2,
@@ -434,17 +436,17 @@ theorem boundsFiberDegrees_of_openCover_of_finrank_le {X Y : Scheme.{u}} (f : X 
 /-- **Stacks 03JA.** A locally quasi-finite morphism of finite type whose source is quasi-compact
 has universally bounded fibres. -/
 @[stacks 03JA]
-theorem hasUniversallyBoundedFibers_of_locallyQuasiFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [LocallyQuasiFinite f] [CompactSpace X] :
+theorem hasUniversallyBoundedFibers_of_locallyQuasiFinite {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] [CompactSpace X] :
     HasUniversallyBoundedFibers f := by
   classical
   have hbound : ∀ i : (affinePairCover f).finiteSubcover.I₀, ∃ m : ℕ,
-      ∀ (K : Type u) (_ : Field K) (q : Spec (.of K) ⟶ Y) (W : Scheme.{u})
-      (w₁ : W ⟶ (affinePairCover f).finiteSubcover.X i) (w₂ : W ⟶ Spec (.of K)),
+      ∀ (K : Type u) (_ : Field K) (q : AlgebraicGeometry.Spec (.of K) ⟶ Y) (W : AlgebraicGeometry.Scheme.{u})
+      (w₁ : W ⟶ (affinePairCover f).finiteSubcover.X i) (w₂ : W ⟶ AlgebraicGeometry.Spec (.of K)),
       IsPullback w₁ w₂ ((affinePairCover f).finiteSubcover.f i ≫ f) q →
-      IsAffine W ∧
+      AlgebraicGeometry.IsAffine W ∧
         let : Algebra K ↑Γ(W, ⊤) :=
-          ((Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
+          ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ w₂.appTop).hom.toAlgebra
         Module.Finite K ↑Γ(W, ⊤) ∧ Module.finrank K ↑Γ(W, ⊤) ≤ m := fun i =>
     exists_finrank_fibre_bound_of_affine_pair f
       (affinePair f ((affinePairCover f).idx i.val)).property.1
@@ -457,3 +459,4 @@ theorem hasUniversallyBoundedFibers_of_locallyQuasiFinite {X Y : Scheme.{u}} (f 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -72,15 +72,17 @@ All names are in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 06BF](https://stacks.math.columbia.edu/tag/06BF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The forward map of `e ≪≫ F.mapIso i` is `e.hom ≫ F.map j` once `i.hom = j`. -/
 private theorem trans_mapIso_hom_eq {C D : Type*} [Category C] [Category D] (F : C ⥤ D)
@@ -151,12 +153,12 @@ theorem chartModulePullbackDefiningIdealSheafIsoIdealSheaf_hom_comp_idealSheafι
             (isEtale_chartToSchemeSpace B S hS X U)).hom ≫
         (representedAssociatedModule B S hS U.obj.left
             (isAlgebraicSpace_yoneda B S hS U.obj.left)).map
-          (_root_.AlgebraicGeometry.SheafOfModules.Submodule.ιModules
-            (schemeSpaceIdeal B S hS U.obj.left
+          (SheafOfModules.Submodule.ιModules
+            (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (schemeSpaceIdeal B S hS U.obj.left
               ⟨Z.val.preimage (chartToSchemeSpace B S hS X U).hom,
                 isClosedSubspace_preimage B S hS (chartToSchemeSpace B S hS X U).hom Z.val
                     X.property
-                  (isAlgebraicSpace_yoneda B S hS U.obj.left) Z.property⟩).unitSubmodule) := by
+                  (isAlgebraicSpace_yoneda B S hS U.obj.left) Z.property⟩))) := by
   have hiso : chartModulePullbackDefiningIdealSheafIsoIdealSheaf B S hS Z U =
       chartModulePullbackDefiningIdealSheafIso B S hS Z U.obj.left
           (isAlgebraicSpace_yoneda B S hS U.obj.left) (chartToSchemeSpace B S hS X U)
@@ -416,3 +418,4 @@ theorem modulePullbackSubspaceChartDefiningIdealSheafIsoIdealSheaf_hom_eq_idealS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

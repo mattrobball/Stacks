@@ -35,13 +35,15 @@ smooth locus is the maximal open substack of Stacks 0DZR on which `Curves → Sp
 * [Stacks Project, Tag 0DZR](https://stacks.math.columbia.edu/tag/0DZR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin Deformation.Examples
+open _root_.CategoryTheory Deformation Deformation.Artin Deformation.Examples
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -83,7 +85,7 @@ projection to `𝒞_Λ` (Stacks 06HG). -/
 theorem curvesSmoothLocus_property_iff_isSmooth_schemeDeformation
     {k Λ : Type u} [Field k] [CommRing Λ] [IsDomain Λ] [IsCohenRing Λ] [Algebra Λ k]
     (hsurj : Function.Surjective (algebraMap Λ k))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hk : B.Contains (Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (hdim : topologicalKrullDim X.left ≤ 1) :
     (curvesSmoothLocus.{u, w} B hZ).property (curvesSmallPoint B hZ X hk hdim) ↔
       IsSmooth (baseProjection (schemeDeformationCategoryProjection (Λ := Λ) X)) :=
@@ -94,3 +96,4 @@ theorem curvesSmoothLocus_property_iff_isSmooth_schemeDeformation
 end AlgebraicGeometry
 
 end
+end Stacks

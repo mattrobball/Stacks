@@ -41,11 +41,13 @@ units; no further input is assumed.
 * [Stacks Project, Tag 0GUA](https://stacks.math.columbia.edu/tag/0GUA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -100,3 +102,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

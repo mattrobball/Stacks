@@ -113,13 +113,15 @@ factorization of length `m`, and is the exact inverse of
 * [Stacks Project, Tag 0BHF](https://stacks.math.columbia.edu/tag/0BHF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -151,7 +153,7 @@ private theorem isIso_pullback_snd_comp_of_isIso_left {C : Type*} [Category C] [
     (h : IsIso (pullback.snd f g)) : IsIso (pullback.snd (f' ≫ f) g) :=
   isIso_pullback_snd_comp_left f g f' h (isIso_pullback_snd_of_isIso _ _ inferInstance)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A blowing up is an isomorphism over any subspace of the base avoiding the centre.**  The
 subspace is contained in the open complement of the centre by Stacks 03BZ, and the blowing up is
@@ -261,7 +263,7 @@ theorem isIso_pullback_snd_proj {Z : AlgebraicSpaces B S hS}
         refine Set.disjoint_left.1 hdisj ?_ hzT
         refine ⟨pointsMap B S hS _ (W₀.fromPreimage t.proj.hom) y, ?_⟩
         rw [← pointsMap_comp_apply, Subfunctor.fromPreimage_ι, pointsMap_comp_apply, hy]
-      have hp := (Subfunctor.isPullback_preimage t.proj.hom W₀).flip
+      have hp := (CategoryTheory.Subfunctor.isPullback_preimage t.proj.hom W₀).flip
       rw [proj_step, ObjectProperty.FullSubcategory.comp_hom]
       exact isIso_pullback_snd_comp_left t.proj.hom W₀.ι b.hom (ih hc)
         (isIso_pullback_snd_of_factor _ hp.isoPullback.inv
@@ -456,3 +458,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

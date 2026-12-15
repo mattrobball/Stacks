@@ -31,27 +31,29 @@ the closed point, hence is the direct image `i_*𝓗` along `i : Spec κ(η) ⟶
 * `AlgebraicGeometry.Scheme.localSectionsAtPoint`: **the local-sections input**.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Stacks.EtaleCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TopologicalSpace Stacks.EtaleCohomology
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (U : X.Opens) (η : X)
+variable {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (η : X)
 
 /-- The canonical morphism `Spec 𝒪_{X,η} ⟶ X` carries the image of `Spec κ(η)` to `η`. -/
-theorem fromSpecStalk_residue_apply (z : Spec (X.residueField η)) :
-    X.fromSpecStalk η (Spec.map (X.residue η) z) = η := by
+theorem fromSpecStalk_residue_apply (z : AlgebraicGeometry.Spec (X.residueField η)) :
+    X.fromSpecStalk η (AlgebraicGeometry.Spec.map (X.residue η) z) = η := by
   have hz : X.fromSpecResidueField η z ∈ ({η} : Set X) :=
-    Scheme.range_fromSpecResidueField η ▸ Set.mem_range_self z
+    AlgebraicGeometry.Scheme.range_fromSpecResidueField η ▸ Set.mem_range_self z
   exact hz
 
 /-- A point of `Spec 𝒪_{X,η}` lying over `η` is the image of `Spec κ(η)`. -/
-theorem mem_range_residue_of_fromSpecStalk_eq (y : Spec (X.presheaf.stalk η))
-    (hy : X.fromSpecStalk η y = η) : y ∈ Set.range (Spec.map (X.residue η)) := by
-  let z : Spec (X.residueField η) := IsLocalRing.closedPoint (X.residueField η)
+theorem mem_range_residue_of_fromSpecStalk_eq (y : AlgebraicGeometry.Spec (X.presheaf.stalk η))
+    (hy : X.fromSpecStalk η y = η) : y ∈ Set.range (AlgebraicGeometry.Spec.map (X.residue η)) := by
+  let z : AlgebraicGeometry.Spec (X.residueField η) := IsLocalRing.closedPoint (X.residueField η)
   exact ⟨z, (X.fromSpecStalk η).isEmbedding.injective
     ((fromSpecStalk_residue_apply η z).trans hy.symm)⟩
 
@@ -59,25 +61,25 @@ theorem mem_range_residue_of_fromSpecStalk_eq (y : Spec (X.presheaf.stalk η))
 `Spec 𝒪_{X,η}` outside the image of `Spec κ(η)` maps into `U`: it maps to a generalization of `η`
 distinct from `η`. -/
 theorem fromSpecStalk_mem_of_notMem_range
-    (hmax : ∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) (y : Spec (X.presheaf.stalk η))
-    (hy : y ∉ Set.range (Spec.map (X.residue η))) : X.fromSpecStalk η y ∈ U := by
+    (hmax : ∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) (y : AlgebraicGeometry.Spec (X.presheaf.stalk η))
+    (hy : y ∉ Set.range (AlgebraicGeometry.Spec.map (X.residue η))) : X.fromSpecStalk η y ∈ U := by
   by_contra hU
   have hsp : X.fromSpecStalk η y ⤳ η := by
     have h : X.fromSpecStalk η y ∈ Set.range (X.fromSpecStalk η) := Set.mem_range_self y
-    rw [Scheme.range_fromSpecStalk] at h
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at h
     exact h
   exact hy (mem_range_residue_of_fromSpecStalk_eq η y
     (hmax _ (specializes_iff_mem_closure.1 hsp) hU))
 
 /-- The geometric point of `X` obtained by composing with `X.fromSpecStalk η`. -/
-def localSchemeGeometricPoint (t : GeometricPoint (Spec (X.presheaf.stalk η))) :
+def localSchemeGeometricPoint (t : GeometricPoint (AlgebraicGeometry.Spec (X.presheaf.stalk η))) :
     GeometricPoint X where
   residueField := t.residueField
   hom := t.hom ≫ X.fromSpecStalk η
 
 /-- The stalk of `g⁻¹𝓖` at a geometric point is the stalk of `𝓖` at its image. -/
 def localSchemeStalkIso (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (t : GeometricPoint (Spec (X.presheaf.stalk η))) :
+    (t : GeometricPoint (AlgebraicGeometry.Spec (X.presheaf.stalk η))) :
     (smallEtaleStalkAb t.hom).obj ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G) ≅
       (smallEtaleStalkAb (localSchemeGeometricPoint η t).hom).obj G :=
   (smallEtaleStalkPullbackAbIso (X.fromSpecStalk η) t.hom).app G
@@ -90,8 +92,8 @@ theorem isZero_stalk_localSchemePullback_of_notMem_range
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hGU : ∀ s : GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∈ U →
       IsZero ((smallEtaleStalkAb s.hom).obj G))
-    (t : GeometricPoint (Spec (X.presheaf.stalk η)))
-    (ht : t.hom (IsLocalRing.closedPoint t.residueField) ∉ Set.range (Spec.map (X.residue η))) :
+    (t : GeometricPoint (AlgebraicGeometry.Spec (X.presheaf.stalk η)))
+    (ht : t.hom (IsLocalRing.closedPoint t.residueField) ∉ Set.range (AlgebraicGeometry.Spec.map (X.residue η))) :
     IsZero ((smallEtaleStalkAb t.hom).obj ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G)) :=
   (hGU (localSchemeGeometricPoint η t)
     (fromSpecStalk_mem_of_notMem_range U η hmax _ ht)).of_iso (localSchemeStalkIso η G t)
@@ -101,20 +103,20 @@ theorem isZero_stalk_localSchemePullback_of_notMem_range
 `H^p(Spec 𝒪_{X,η}, g⁻¹𝓖) = 0` for `p > c`. -/
 theorem subsingleton_sheafH_localSchemePullback_of_isZero_stalk {n : ℕ}
     (hmax : ∀ x : X, η ∈ closure ({x} : Set X) → x ∉ U → x = η) {c : WithBot ℕ∞}
-    (hc : IsTorsionVanishingBound (Spec (.of (X.residueField η))) n c)
+    (hc : IsTorsionVanishingBound (AlgebraicGeometry.Spec (.of (X.residueField η))) n c)
     (G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hGn : ∀ (T : X.Etale) (x : G.obj.obj (op T)), n • x = 0)
     (hGU : ∀ s : GeometricPoint X, s.hom (IsLocalRing.closedPoint s.residueField) ∈ U →
       IsZero ((smallEtaleStalkAb s.hom).obj G))
     (p : ℕ) (hp : c < p) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((smallEtalePullbackAb (X.fromSpecStalk η)).obj G) p) := by
-  let i := Spec.map (X.residue η)
+  let i := AlgebraicGeometry.Spec.map (X.residue η)
   let G' := (smallEtalePullbackAb (X.fromSpecStalk η)).obj G
   have : IsIso ((smallEtaleAdjunctionAb i).unit.app G') :=
     isIso_smallEtaleAdjunctionAb_unit_app_of_isZero_stalk i G'
       (isZero_stalk_localSchemePullback_of_notMem_range U η hmax G hGU)
   let H := (smallEtalePullbackAb i).obj G'
-  have hH : ∀ (T : (Spec (.of (X.residueField η))).Etale) (x : H.obj.obj (op T)), n • x = 0 :=
+  have hH : ∀ (T : (AlgebraicGeometry.Spec (.of (X.residueField η))).Etale) (x : H.obj.obj (op T)), n • x = 0 :=
     (forall_nsmul_eq_zero_iff_nsmul_id_eq_zero H).2
       (nsmul_id_obj_eq_zero (smallEtalePullbackAb (X.fromSpecStalk η) ⋙ smallEtalePullbackAb i)
         ((forall_nsmul_eq_zero_iff_nsmul_id_eq_zero G).1 hGn))
@@ -133,7 +135,7 @@ theorem isZero_localSchemePullback_of_isZero_stalk
   refine isZero_of_forall_isZero_smallEtaleStalkAb _ fun t => ?_
   refine (hG (localSchemeGeometricPoint η t) ?_).of_iso (localSchemeStalkIso η G t)
   by_cases ht : t.hom (IsLocalRing.closedPoint t.residueField) ∈
-      Set.range (Spec.map (X.residue η))
+      Set.range (AlgebraicGeometry.Spec.map (X.residue η))
   · obtain ⟨z, hz⟩ := ht
     refine Or.inr ?_
     change X.fromSpecStalk η (t.hom (IsLocalRing.closedPoint t.residueField)) = η
@@ -142,7 +144,7 @@ theorem isZero_localSchemePullback_of_isZero_stalk
   · exact Or.inl (fromSpecStalk_mem_of_notMem_range U η hmax _ ht)
 
 /-- The étale cohomology of a zero sheaf vanishes in every degree. -/
-theorem subsingleton_sheafH_of_isZero_of_localScheme {Y : Scheme.{u}}
+theorem subsingleton_sheafH_of_isZero_of_localScheme {Y : AlgebraicGeometry.Scheme.{u}}
     (Z : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) (hZ : IsZero Z) (p : ℕ) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} Z p) :=
   ⟨fun x y ↦ by
@@ -170,3 +172,4 @@ theorem localSectionsAtPoint (n : ℕ) : LocalSectionsAtPoint.{u} n := by
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

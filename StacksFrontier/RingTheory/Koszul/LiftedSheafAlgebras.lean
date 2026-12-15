@@ -104,8 +104,8 @@ variable {R : Type u} [CommRing R] {A B : ℕᵒᵖ ⥤ DifferentialGradedAlgebr
 
 /-- A pro-isomorphism of inverse systems indexed by `ℕ`, read over `LiftedNat`: the reindexings
 are conjugated by the order isomorphism, and the representatives are unchanged. -/
-def lift (e : SystemProIso A B) :
-    SystemProIso (LiftedNat.liftDiagram.{u} A) (LiftedNat.liftDiagram.{u} B) where
+def _root_.Stacks.DifferentialGradedAlgebra.SystemProIso.lift (e : DifferentialGradedAlgebra.SystemProIso A B) :
+    DifferentialGradedAlgebra.SystemProIso (LiftedNat.liftDiagram.{u} A) (LiftedNat.liftDiagram.{u} B) where
   F₁ := LiftedNat.toNat ⋙ e.F₁ ⋙ LiftedNat.ofNat
   F₂ := LiftedNat.toNat ⋙ e.F₂ ⋙ LiftedNat.ofNat
   hom := { app := fun i => e.hom.app (op i.unop.down)
@@ -127,30 +127,30 @@ variable {R : Type u} [CommRing R] {r : ℕ}
 
 /-- **The sheaf `ℬ` of Proposition 0GZK**: the Koszul algebras on `f₁ ^ n, …, f_r ^ n`, on the
 chaotic site `LiftedNat.{u}`. -/
-def liftedPowSheafAlgebra (f : Fin r → R) :
+def _root_.Stacks.Koszul.liftedPowSheafAlgebra (f : Fin r → R) :
     SheafOfModules.DifferentialGradedAlgebra.{u, u}
       (Stacks.PresheafOfModules.constRingSheaf (C := LiftedNat.{u}) R) :=
-  Stacks.ChaoticSite.systemAlgebra (LiftedNat.liftDiagram (powAlgebraDiagram f))
+  Stacks.ChaoticSite.systemAlgebra (LiftedNat.liftDiagram (Koszul.powAlgebraDiagram f))
 
 /-- **The sheaf `𝒜'`**: the quotients `R / (f₁ ^ n, …, f_r ^ n)`, on the chaotic site
 `LiftedNat.{u}`. -/
-def liftedPowQuotientSheafAlgebra (f : Fin r → R) :
+def _root_.Stacks.Koszul.liftedPowQuotientSheafAlgebra (f : Fin r → R) :
     SheafOfModules.DifferentialGradedAlgebra.{u, u}
       (Stacks.PresheafOfModules.constRingSheaf (C := LiftedNat.{u}) R) :=
-  Stacks.ChaoticSite.systemAlgebra (LiftedNat.liftDiagram (powQuotientAlgebraDiagram f))
+  Stacks.ChaoticSite.systemAlgebra (LiftedNat.liftDiagram (Koszul.powQuotientAlgebraDiagram f))
 
 /-- **The sheaf `𝒜` of Proposition 0GZK and Remark 0H1E**: the quotients `R / I ^ n`, on the
 chaotic site `LiftedNat.{u}`. -/
-def liftedIdealPowSheafAlgebra (I : Ideal R) :
+def _root_.Stacks.Koszul.liftedIdealPowSheafAlgebra (I : Ideal R) :
     SheafOfModules.DifferentialGradedAlgebra.{u, u}
       (Stacks.PresheafOfModules.constRingSheaf (C := LiftedNat.{u}) R) :=
-  Stacks.ChaoticSite.systemAlgebra (LiftedNat.liftDiagram (idealPowQuotientAlgebraDiagram I))
+  Stacks.ChaoticSite.systemAlgebra (LiftedNat.liftDiagram (Koszul.idealPowQuotientAlgebraDiagram I))
 
 /-- The quotient systems by the powers of `I = (f₁, …, f_r)` and by the ideals of powers of the
 generators are pro-isomorphic, over `LiftedNat.{u}`. -/
-def liftedPowQuotientIdealPowProIso (f : Fin r → R) :
-    DifferentialGradedAlgebra.SystemProIso (LiftedNat.liftDiagram.{u} (powQuotientAlgebraDiagram f))
-      (LiftedNat.liftDiagram.{u} (idealPowQuotientAlgebraDiagram (Ideal.span (Set.range f)))) :=
-  (powQuotientIdealPowProIso f).lift
+def _root_.Stacks.Koszul.liftedPowQuotientIdealPowProIso (f : Fin r → R) :
+    DifferentialGradedAlgebra.SystemProIso (LiftedNat.liftDiagram.{u} (Koszul.powQuotientAlgebraDiagram f))
+      (LiftedNat.liftDiagram.{u} (Koszul.idealPowQuotientAlgebraDiagram (Ideal.span (Set.range f)))) :=
+  (Koszul.powQuotientIdealPowProIso f).lift
 
 end Koszul

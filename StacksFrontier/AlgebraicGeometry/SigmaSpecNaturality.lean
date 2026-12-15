@@ -20,9 +20,11 @@ form with the two comparison morphisms commutes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The comparison morphism `AlgebraicGeometry.sigmaSpec` from a coproduct of spectra to the
 spectrum of the product is natural in the family of rings: for ring maps `φ i : R i ⟶ R' i` the
@@ -30,11 +32,12 @@ square formed by the induced morphism of coproducts, the induced morphism of spe
 products, and the two comparison morphisms commutes. -/
 @[reassoc]
 theorem sigmaSpec_naturality {ι : Type*} (R R' : ι → CommRingCat) (φ : ∀ i, R i ⟶ R' i) :
-    Limits.Sigma.map (fun i ↦ Spec.map (φ i)) ≫ sigmaSpec R =
-      sigmaSpec R' ≫ Spec.map (CommRingCat.ofHom
+    Limits.Sigma.map (fun i ↦ AlgebraicGeometry.Spec.map (φ i)) ≫ AlgebraicGeometry.sigmaSpec R =
+      AlgebraicGeometry.sigmaSpec R' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (RingHom.pi fun i ↦ (φ i).hom.comp (Pi.evalRingHom (fun i ↦ (R i : Type _)) i))) := by
   refine Sigma.hom_ext _ _ fun i ↦ ?_
-  rw [ι_sigmaSpec_assoc, Sigma.ι_map_assoc, ι_sigmaSpec, ← Spec.map_comp, ← Spec.map_comp]
+  rw [AlgebraicGeometry.ι_sigmaSpec_assoc, Sigma.ι_map_assoc, AlgebraicGeometry.ι_sigmaSpec, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 end AlgebraicGeometry
+end Stacks

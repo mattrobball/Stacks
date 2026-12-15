@@ -102,7 +102,7 @@ variable {X : Scheme.{u}} {F : X.Modules}
 /-- **A section of a finite type quasi-coherent submodule of `F` is a section of any larger one.**
 The inclusion of the smaller one into `F` factors through the larger one by
 `CategoryTheory.Subobject.underlying_arrow`, and the witness is the image of the original one. -/
-theorem mem_range_arrow_app_of_hom {G H : FiniteTypeQuasicoherentSubobject F}
+theorem mem_range_arrow_app_of_hom {G H : AlgebraicGeometry.FiniteTypeQuasicoherentSubobject F}
     (u : G ⟶ H) (U : X.Opens) {s : Γ(F, U)}
     (hs : s ∈ Set.range (G.obj.arrow.app U)) :
     s ∈ Set.range (H.obj.arrow.app U) := by
@@ -131,7 +131,7 @@ need not cover `X` nor be distinct. -/
 theorem exists_subobject_forall_mem_range (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
     {ι : Type*} [Finite ι] (V : ι → X.affineOpens) (s : (k : ι) → Γ(F, (V k).val)) :
-    ∃ G : FiniteTypeQuasicoherentSubobject F,
+    ∃ G : AlgebraicGeometry.FiniteTypeQuasicoherentSubobject F,
       ∀ k, s k ∈ Set.range (G.obj.arrow.app (V k).val) := by
   classical
   have : Fintype ι := Fintype.ofFinite ι
@@ -150,7 +150,7 @@ theorem exists_subobject_forall_mem_range_sigma (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
     {J : Type*} [Finite J] (V : J → X.affineOpens) {n : J → Type*} [∀ j, Finite (n j)]
     (s : (j : J) → (t : n j) → Γ(F, (V j).val)) :
-    ∃ G : FiniteTypeQuasicoherentSubobject F,
+    ∃ G : AlgebraicGeometry.FiniteTypeQuasicoherentSubobject F,
       ∀ (j : J) (t : n j), s j t ∈ Set.range (G.obj.arrow.app (V j).val) := by
   obtain ⟨G, hG⟩ :=
     exists_subobject_forall_mem_range F (fun p : Σ j, n j => V p.1) (fun p => s p.1 p.2)

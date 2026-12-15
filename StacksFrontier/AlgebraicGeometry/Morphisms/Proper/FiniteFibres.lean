@@ -42,6 +42,7 @@ hypothesis that does nothing.
 * [Stacks Project, Tag 02OG](https://stacks.math.columbia.edu/tag/02OG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -49,6 +50,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 02LS.** For a morphism of schemes `f : X ⟶ S` the following are
 equivalent:
@@ -59,14 +61,14 @@ equivalent:
 
 The equivalence of the first two conditions is **Stacks Project, Tag 02OG**, stated there over a
 locally Noetherian base; no hypothesis on the base is needed. -/
-theorem IsFinite.tfae_isProper_finite_preimage_singleton {X S : Scheme.{u}} (f : X ⟶ S) :
-    List.TFAE [IsFinite f,
-      IsProper f ∧ ∀ s, (f ⁻¹' {s}).Finite,
-      IsProper f ∧ LocallyQuasiFinite f,
-      UniversallyClosed f ∧ IsSeparated f ∧ LocallyOfFiniteType f ∧ ∀ s, (f ⁻¹' {s}).Finite] := by
+theorem IsFinite.tfae_isProper_finite_preimage_singleton {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
+    List.TFAE [AlgebraicGeometry.IsFinite f,
+      AlgebraicGeometry.IsProper f ∧ ∀ s, (f ⁻¹' {s}).Finite,
+      AlgebraicGeometry.IsProper f ∧ AlgebraicGeometry.LocallyQuasiFinite f,
+      AlgebraicGeometry.UniversallyClosed f ∧ AlgebraicGeometry.IsSeparated f ∧ AlgebraicGeometry.LocallyOfFiniteType f ∧ ∀ s, (f ⁻¹' {s}).Finite] := by
   tfae_have 1 → 2 := fun _ ↦ ⟨inferInstance, f.finite_preimage_singleton⟩
   tfae_have 2 → 3 := fun ⟨_, h⟩ ↦ ⟨inferInstance, .of_finite_preimage_singleton f h⟩
-  tfae_have 3 → 1 := (IsFinite.iff_isProper_and_locallyQuasiFinite f).mpr
+  tfae_have 3 → 1 := (AlgebraicGeometry.IsFinite.iff_isProper_and_locallyQuasiFinite f).mpr
   tfae_have 2 → 4 := fun ⟨_, h⟩ ↦ ⟨inferInstance, inferInstance, inferInstance, h⟩
   tfae_have 4 → 2 := fun ⟨_, _, _, h⟩ ↦ ⟨⟨⟩, h⟩
   tfae_finish
@@ -74,3 +76,4 @@ theorem IsFinite.tfae_isProper_finite_preimage_singleton {X S : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

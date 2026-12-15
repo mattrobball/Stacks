@@ -44,9 +44,10 @@ Quasi-coherence and the mapping property are Mathlib's quasi-coherence instance 
 * [Stacks Project, Tag 01I7](https://stacks.math.columbia.edu/tag/01I7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.AssociatedSheaf
 
 universe u
@@ -113,3 +114,4 @@ add_to_stacks 01I7 "mapping property" AlgebraicGeometry.tilde.adjunction
 end AlgebraicGeometry
 
 end
+end Stacks

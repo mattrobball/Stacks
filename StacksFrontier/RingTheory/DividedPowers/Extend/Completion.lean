@@ -46,7 +46,9 @@ and continuity is stated in the directly usable congruence form.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 section Completion
 
@@ -415,3 +417,4 @@ public theorem dpow_congr_pAdic (n e : ℕ) {x y : A} (hx : x ∈ I) (_hy : y �
 end Completion
 
 end DividedPowers
+end Stacks

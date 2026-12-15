@@ -46,11 +46,12 @@ presheaf `Fᵃ` of [Stacks, Tag 03DS] vanishes.
 * [Stacks Project, Tag 03OZ](https://stacks.math.columbia.edu/tag/03OZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicTopology Stacks.CechSite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.AlgebraicTopology Stacks.CechSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,28 +63,28 @@ namespace AlgebraicGeometry
 @[sga "4 VII 4.2" "partial"]
 public theorem grothendieckTopology_coveringMorphismProperty_le_fpqcTopology
     (τ : CoveringTopology) :
-    Scheme.grothendieckTopology (coveringMorphismProperty τ) ≤ Scheme.fpqcTopology.{u} :=
-  le_trans (Scheme.grothendieckTopology_monotone
+    AlgebraicGeometry.Scheme.grothendieckTopology (coveringMorphismProperty τ) ≤ AlgebraicGeometry.Scheme.fpqcTopology.{u} :=
+  le_trans (AlgebraicGeometry.Scheme.grothendieckTopology_monotone
       (coveringMorphismProperty_le_flat_inf_locallyOfFinitePresentation τ))
-    Scheme.fppfTopology_le_fpqcTopology
+    AlgebraicGeometry.Scheme.fppfTopology_le_fpqcTopology
 
 /-- The presheaf `Fᵃ` is a sheaf on the big `τ`-site of `S`, for each of the five topologies. -/
-public theorem isSheaf_over_quasiCoherentPresheafFunctor (τ : CoveringTopology) (S : Scheme.{u})
+public theorem isSheaf_over_quasiCoherentPresheafFunctor (τ : CoveringTopology) (S : AlgebraicGeometry.Scheme.{u})
     (F : S.Modules) [F.IsQuasicoherent] :
-    Presheaf.IsSheaf ((Scheme.grothendieckTopology (coveringMorphismProperty τ)).over S)
+    Presheaf.IsSheaf ((AlgebraicGeometry.Scheme.grothendieckTopology (coveringMorphismProperty τ)).over S)
       (quasiCoherentPresheafFunctor S F) :=
   Stacks.EtaleCohomology.isSheaf_associatedPresheaf_of_le S F
     (grothendieckTopology_coveringMorphismProperty_le_fpqcTopology τ)
 
 /-! ### The fibre powers of an affine object of the slice are affine -/
 
-variable {S : Scheme.{u}} (U : Over S) [IsAffine U.left]
+variable {S : AlgebraicGeometry.Scheme.{u}} (U : Over S) [AlgebraicGeometry.IsAffine U.left]
 
 /-- The fibre powers over `U` of the spectrum of an algebra over the coordinate ring of `U.left`
 have affine total space. -/
 public theorem isAffine_cechNerveTerminalFrom_overAffineAlgSpec
     (a : CommAlgCat.{u} (ULift.{u} (Γ(U.left, ⊤) : Type u))) (n : SimplexCategory) :
-    IsAffine ((cechNerveTerminalFrom ((overAffineAlgSpec U).obj (op a))).obj (op n)).left.left :=
+    AlgebraicGeometry.IsAffine ((cechNerveTerminalFrom ((overAffineAlgSpec U).obj (op a))).obj (op n)).left.left :=
   (essImage_overAffineAlgSpec U).mp
     ⟨∏ᶜ (fun _ : Fin (n.len + 1) ↦ (op a : (CommAlgCat.{u}
         (ULift.{u} (Γ(U.left, ⊤) : Type u)))ᵒᵖ)),
@@ -98,7 +99,7 @@ public theorem isAffine_cechNerveTerminalFrom_overAffineAlgSpec
 with the presheaf `Fᵃ` of [Stacks, Tag 03DS] as coefficients, given an identification `hpow` of
 the power sections of the slice module with the Amitsur coefficients. -/
 public theorem isZero_cechCohomology_singleton_succ_quasiCoherentPresheaf_of_powerSections
-    (F : S.Modules) [F.IsQuasicoherent] {W : Over S} (f : W ⟶ U) [IsAffine W.left]
+    (F : S.Modules) [F.IsQuasicoherent] {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left]
     (hff : letI := overAffineSliceAlgebra U f
       Module.FaithfullyFlat (Γ(U.left, ⊤) : Type u) (Γ(W.left, ⊤) : Type u))
     (hpow : letI := overAffineSliceAlgebra U f
@@ -131,7 +132,7 @@ with the presheaf `Fᵃ` of [Stacks, Tag 03DS] as coefficients. -/
 @[stacks 03FJ "the `Cech^p = 0 for p >= 1` clause, for the one-member covering 03FI reduces \
 to; unconditional -- hcoeff, harrow and hcolim are all three discharged"]
 public theorem isZero_cechCohomology_singleton_succ_quasiCoherentPresheaf
-    (F : S.Modules) [F.IsQuasicoherent] {W : Over S} (f : W ⟶ U) [IsAffine W.left]
+    (F : S.Modules) [F.IsQuasicoherent] {W : Over S} (f : W ⟶ U) [AlgebraicGeometry.IsAffine W.left]
     (hff : letI := overAffineSliceAlgebra U f
       Module.FaithfullyFlat (Γ(U.left, ⊤) : Type u) (Γ(W.left, ⊤) : Type u))
     (p : ℕ) :
@@ -152,7 +153,7 @@ public theorem isZero_cechCohomology_succ_quasiCoherentPresheaf_of_singleton
     (τ : CoveringTopology) (F : S.Modules) [F.IsQuasicoherent] (𝒱 : PreZeroHypercover.{u} U)
     (h : IsStandardCovering τ (fun i ↦ (𝒱.X i).left) (fun i ↦ (𝒱.f i).left))
     (hone : letI : Finite 𝒱.I₀ := h.finite_index
-      ∀ q : ℕ, IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Sigma.desc 𝒱.f))
+      ∀ q : ℕ, IsZero (cechCohomology (PreZeroHypercover.singleton.{u} (Limits.Sigma.desc 𝒱.f))
         (quasiCoherentPresheafFunctor S F) (q + 1)))
     (p : ℕ) (hp : 0 < p) :
     IsZero (cechCohomology 𝒱 (quasiCoherentPresheafFunctor S F) p) := by
@@ -173,11 +174,12 @@ public theorem isZero_cechCohomology_succ_quasiCoherentPresheaf (τ : CoveringTo
     (p : ℕ) (hp : 0 < p) :
     IsZero (cechCohomology 𝒱 (quasiCoherentPresheafFunctor S F) p) := by
   have : Finite 𝒱.I₀ := h.finite_index
-  have : IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
+  have : AlgebraicGeometry.IsAffine (∐ 𝒱.X).left := h.isAffine_left_sigmaObj τ S 𝒱
   exact isZero_cechCohomology_succ_quasiCoherentPresheaf_of_singleton U τ F 𝒱 h
-    (isZero_cechCohomology_singleton_succ_quasiCoherentPresheaf U F (Sigma.desc 𝒱.f)
+    (isZero_cechCohomology_singleton_succ_quasiCoherentPresheaf U F (Limits.Sigma.desc 𝒱.f)
       (h.faithfullyFlat_left_sigmaDesc τ S 𝒱)) p hp
 
 end AlgebraicGeometry
 
 end
+end Stacks

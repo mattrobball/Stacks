@@ -25,6 +25,7 @@ target makes the resulting descent along the faithfully flat map `B → B[r]` le
 
 @[expose] public section
 
+namespace Stacks
 namespace AdequateFunctor.Laurent
 
 section
@@ -177,3 +178,4 @@ public theorem naturalTransformation_lifts_of_units_of_flatBaseChange_large
 end
 
 end AdequateFunctor.Laurent
+end Stacks

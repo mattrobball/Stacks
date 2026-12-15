@@ -103,7 +103,7 @@ theorem exists_isAffineOpen_basis_sections {X : Scheme.{u}} (E : X.Modules) [E.I
     (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] (x : X) :
     ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧
       Nonempty (Module.Basis (Fin r) Γ(X, V) Γ(E, V)) := by
-  obtain ⟨U, hxU, ⟨e⟩⟩ := Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf E r x
+  obtain ⟨U, hxU, ⟨e⟩⟩ := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_sheaf E r x
   obtain ⟨V, hV, hxV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hxU
   have hr : Set.range hV.fromSpec.base ⊆ Set.range U.ι.base := by
     rw [← Scheme.Hom.coe_opensRange, hV.opensRange_fromSpec, Scheme.Opens.range_ι]
@@ -142,23 +142,23 @@ theorem exists_iso_affineSpace_of_mvPolynomialSections {X : Scheme.{u}}
       CommRingCat.ofHom
         (MvPolynomial.C (σ := Fin r) (R := Γ(X, (V.val : X.Opens)))) :=
     CommRingCat.hom_ext (RingHom.ext hψ)
-  have hover : (AffineSpace.isoSpecFinOfIso r V.property.isoSpec).inv ≫
+  have hover : (AlgebraicGeometry.AffineSpace.isoSpecFinOfIso r V.property.isoSpec).inv ≫
       (𝔸(ULift.{u} (Fin r); (V.val : X.Opens).toScheme) ↘ (V.val : X.Opens).toScheme) =
       Spec.map (CommRingCat.ofHom
         (MvPolynomial.C (σ := Fin r) (R := Γ(X, (V.val : X.Opens))))) ≫ V.property.isoSpec.inv :=
-    AffineSpace.isoSpecFinOfIso_inv_over r V.property.isoSpec
+    AlgebraicGeometry.AffineSpace.isoSpecFinOfIso_inv_over r V.property.isoSpec
   have hC : CommRingCat.ofHom
       (MvPolynomial.C (σ := Fin r) (R := Γ(X, (V.val : X.Opens)))) ≫ φ.inv =
       A.hom.hom.app (op (V.val : X.Opens)) := φ.comp_inv_eq.mpr hφ.symm
   set e₂₃ : (relativeSpecGluingData A).functor.obj V ≅
       𝔸(ULift.{u} (Fin r); (V.val : X.Opens).toScheme) :=
     Scheme.Spec.mapIso φ.symm.op ≪≫
-        (AffineSpace.isoSpecFinOfIso r V.property.isoSpec).symm with he₂₃
+        (AlgebraicGeometry.AffineSpace.isoSpecFinOfIso r V.property.isoSpec).symm with he₂₃
   have hstep : e₂₃.hom ≫
       (𝔸(ULift.{u} (Fin r); (V.val : X.Opens).toScheme) ↘ (V.val : X.Opens).toScheme) =
       (specSectionsToBase A).app V := by
     rw [he₂₃]
-    change Spec.map φ.inv ≫ (AffineSpace.isoSpecFinOfIso r V.property.isoSpec).inv ≫ _ = _
+    change Spec.map φ.inv ≫ (AlgebraicGeometry.AffineSpace.isoSpecFinOfIso r V.property.isoSpec).inv ≫ _ = _
     rw [hover, ← Spec.map_comp_assoc, hC]
     rfl
   refine ⟨h1.isoIsPullback _ _ h2 ≪≫ e₂₃, ?_⟩
@@ -174,7 +174,7 @@ polynomial algebra on its basis. -/
 def symmetricAlgebraSectionsMvPolynomialEquiv {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] {V : X.Opens} (hV : IsAffineOpen V) {r : ℕ}
     (b : Module.Basis (Fin r) Γ(X, V) Γ(E, V)) :
-    (Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op V) ≃+*
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op V) ≃+*
       MvPolynomial (Fin r) Γ(X, V) :=
   (Stacks.SymAlgSections.symSectionsRingEquiv E hV).symm.trans
     (SymmetricAlgebra.equivMvPolynomial b).toRingEquiv
@@ -185,7 +185,7 @@ theorem symmetricAlgebraSectionsMvPolynomialEquiv_app {X : Scheme.{u}} (E : X.Mo
     [E.IsQuasicoherent] {V : X.Opens} (hV : IsAffineOpen V) {r : ℕ}
     (b : Module.Basis (Fin r) Γ(X, V) Γ(E, V)) (s : Γ(X, V)) :
     symmetricAlgebraSectionsMvPolynomialEquiv E hV b
-        (((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom s) =
+        (((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom s) =
       MvPolynomial.C s := by
   rw [← Stacks.SymAlgSections.symSectionsRingEquiv_algebraMap E hV s]
   change (SymmetricAlgebra.equivMvPolynomial b)
@@ -203,11 +203,11 @@ the sections of `Sym(ℰ)` form a polynomial ring in `r` variables, whose spectr
 theorem isAffineSpaceBundle_vectorBundleToBase {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    IsAffineSpaceBundle (Scheme.Modules.vectorBundleToBase X E) r := by
+    IsAffineSpaceBundle (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) r := by
   intro y
   obtain ⟨V, hV, hyV, ⟨b⟩⟩ := exists_isAffineOpen_basis_sections E r y
   obtain ⟨e, he⟩ := exists_iso_affineSpace_of_mvPolynomialSections
-    (Scheme.Modules.symmetricAlgebraSheaf X E) ⟨V, hV⟩ r
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E) ⟨V, hV⟩ r
     (symmetricAlgebraSectionsMvPolynomialEquiv E hV b)
     (symmetricAlgebraSectionsMvPolynomialEquiv_app E hV b)
   exact ⟨V, hyV, e, he⟩
@@ -217,14 +217,14 @@ type. -/
 theorem locallyOfFiniteType_vectorBundleToBase {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    LocallyOfFiniteType (Scheme.Modules.vectorBundleToBase X E) :=
+    LocallyOfFiniteType (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) :=
   locallyOfFiniteType_of_isAffineSpaceBundle _ r (isAffineSpaceBundle_vectorBundleToBase E r)
 
 /-- The projection of the vector bundle of a finite locally free sheaf is flat. -/
 theorem flat_vectorBundleToBase {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
-    AlgebraicGeometry.Flat (Scheme.Modules.vectorBundleToBase X E) :=
+    AlgebraicGeometry.Flat (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) :=
   flat_of_isAffineSpaceBundle _ r (isAffineSpaceBundle_vectorBundleToBase E r)
 
 /-- The projection of the vector bundle of a finite locally free sheaf of rank `r` has relative
@@ -233,7 +233,7 @@ theorem relativeDimension_vectorBundleToBase {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r] :
     letI _ := locallyOfFiniteType_vectorBundleToBase E r
-    AlgebraicGeometry.RelativeDimension (Scheme.Modules.vectorBundleToBase X E) r :=
+    AlgebraicGeometry.RelativeDimension (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) r :=
   let _ := locallyOfFiniteType_vectorBundleToBase E r
   relativeDimension_of_isAffineSpaceBundle _ r (isAffineSpaceBundle_vectorBundleToBase E r)
 
@@ -242,7 +242,7 @@ isomorphism. -/
 theorem isIso_vectorBundleToBase_zero {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E 0] :
-    IsIso (Scheme.Modules.vectorBundleToBase X E) :=
+    IsIso (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) :=
   isIso_of_isAffineSpaceBundle_zero _ (isAffineSpaceBundle_vectorBundleToBase E 0)
 
 /-- **Stacks 02TY in rank zero, for the relative spectrum of the symmetric algebra.** Let `X` be
@@ -268,18 +268,18 @@ theorem flatPullbackChow_bijective_vectorBundleToBase_zero (C : ChowSituation.{u
     letI _ := flat_vectorBundleToBase E 0
     letI _ := isIso_vectorBundleToBase_zero E
     Function.Bijective (flatPullbackChow C
-      (Scheme.Modules.vectorBundleToBase X E ≫ sX) sX
-      (Scheme.Modules.vectorBundleToBase X E) rfl 0
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) sX
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) rfl 0
       (relativeDimension_vectorBundleToBase E 0) k
       (flatPullbackFactorsThroughRationalEquivalence_of_isIso C
-        (Scheme.Modules.vectorBundleToBase X E ≫ sX) sX
-        (Scheme.Modules.vectorBundleToBase X E) rfl
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) sX
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) rfl
         (relativeDimension_vectorBundleToBase E 0) k)) :=
   let _ := locallyOfFiniteType_vectorBundleToBase E 0
   let _ := flat_vectorBundleToBase E 0
   let _ := isIso_vectorBundleToBase_zero E
   flatPullbackChow_bijective_of_isAffineSpaceBundle_zero C
-    (Scheme.Modules.vectorBundleToBase X E ≫ sX) sX (Scheme.Modules.vectorBundleToBase X E) rfl
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E ≫ sX) sX (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) rfl
     (relativeDimension_vectorBundleToBase E 0)
     (isAffineSpaceBundle_vectorBundleToBase E 0) k _
 

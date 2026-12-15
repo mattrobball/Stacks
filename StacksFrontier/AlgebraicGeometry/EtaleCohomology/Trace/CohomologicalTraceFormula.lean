@@ -58,7 +58,7 @@ are defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe w u
 
@@ -74,7 +74,7 @@ variable (Λ : Type) [Ring Λ]
 `s̄` are perfect complexes of `Λ`-modules. -/
 abbrev HasPerfectStalks [HasDerivedCategory.{w} (ModuleCat.{u + 1} Λ)] {X : Scheme.{u}}
     (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) : Prop :=
-  ∀ s : GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+  ∀ s : AlgebraicGeometry.GeometricPoint X, StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
     (((Scheme.pointSmallEtale s.hom).sheafFiber
       (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex (ComplexShape.up ℤ) |>.obj C.obj))
 
@@ -110,7 +110,7 @@ theorem hasPerfectStalks_extensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [IsOpe
   intro s
   by_cases hs : s.hom.base default ∈ Set.range j.base
   · obtain ⟨t, ht⟩ := hs
-    obtain ⟨s', hs'⟩ := exists_lift_of_isPreimmersion j s.hom t ht
+    obtain ⟨s', hs'⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion j s.hom t ht
     let E : etaleModuleExtensionByZero.{u, 0} Λ j ⋙
           (Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ) ≅
         (Scheme.pointSmallEtale s').sheafFiber (A := ModuleCat.{u + 1} Λ) :=
@@ -256,7 +256,7 @@ theorem cohomologicalTraceFormula_of_openClosed {Z Y : Over (Spec (.of k))} (i :
       ((etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))).obj
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar))).obj
           (fieldBaseChangeRestriction.{u, 0} Λ Y kbar C)))) :=
-    Functor.isPerfect_twistDerivedObj_X₂.{0, u + 1}
+    CategoryTheory.Functor.isPerfect_twistDerivedObj_X₂.{0, u + 1}
       (etaleModuleDirectImage.{u, 0} Λ (pullback.snd Y.hom (specAlgebraMap k kbar)))
       (etaleModuleGlobalSections.{u, 0} Λ (Spec (.of kbar)))
       (fieldBaseChangeRestriction_shortExact.{u, 0} Λ Y kbar hS)
@@ -303,7 +303,7 @@ theorem cohomologicalTraceFormula_directImage {Z Y : Over (Spec (.of k))} (i : Z
     refine Functor.map_isZero DerivedCategory.Q
       (isZero_rationalPointStalkComplex_directImage Λ i.left kbar y.val ?_ G)
     rintro ⟨t, ht⟩
-    obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion i.left y.val t ht
+    obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion i.left y.val t ht
     exact hy ⟨⟨g, by rw [← Over.w i, ← Category.assoc, hg]; exact y.property⟩, Subtype.ext hg⟩
   · intro z
     exact (perfectDerivedTrace_rationalPointStalkFrobenius_directImage Λ i.left kbar z.val _ rfl

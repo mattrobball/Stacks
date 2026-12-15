@@ -40,7 +40,7 @@ namespace Stacks.Flatness.FibrewiseCriterionEssFP
 
 universe u v w
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 /-- Two submodules `P`
 and `Q` of the same additive group `M`, one over `A` and one over `A'`, with the same underlying
@@ -190,7 +190,7 @@ private theorem fg_of_forall_flat_quotient {R B : Type*} [CommRing R] [CommRing 
 presentation. -/
 private theorem essFP_of_surjective_of_fg_ker {B : Type v} {S : Type w} [CommRing B] [CommRing S]
     (g : B →+* S) (hsurj : Function.Surjective g) (hfg : (RingHom.ker g).FG) :
-    g.EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation g) := by
   rw [RingHom.EssentiallyOfFinitePresentation]
   let instBS : Algebra B S := g.toAlgebra
   have : Algebra.FinitePresentation B (B ⧸ RingHom.ker g) :=
@@ -205,10 +205,10 @@ private theorem essFP_of_surjective_of_fg_ker {B : Type v} {S : Type w} [CommRin
 generated kernel, then `S` is essentially of finite presentation over `R`. -/
 private theorem essentiallyOfFinitePresentation_of_surjective_of_fg_ker {R B S : Type*}
     [CommRing R] [CommRing B] [CommRing S] [Algebra R B] [Algebra B S] [Algebra R S]
-    [IsScalarTower R B S] (hB : (algebraMap R B).EssentiallyOfFinitePresentation)
+    [IsScalarTower R B S] (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap R B)))
     (hsurj : Function.Surjective (algebraMap B S))
     (hfg : (RingHom.ker (algebraMap B S)).FG) :
-    (algebraMap R S).EssentiallyOfFinitePresentation := by
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap R S)) := by
   rw [IsScalarTower.algebraMap_eq R B S]
   exact essFinitePresentation_comp hB (essFP_of_surjective_of_fg_ker _ hsurj hfg)
 
@@ -217,7 +217,7 @@ over `R`. -/
 private theorem essFP_of_isLocalization {R : Type u} {Pₘ : Type w} [CommRing R] [CommRing Pₘ]
     [Algebra R Pₘ] (P : Type (max u w)) [CommRing P] [Algebra R P] [Algebra P Pₘ]
     [IsScalarTower R P Pₘ] [Algebra.FinitePresentation R P] (M : Submonoid P)
-    [IsLocalization M Pₘ] : (algebraMap R Pₘ).EssentiallyOfFinitePresentation := by
+    [IsLocalization M Pₘ] : (RingHom.EssentiallyOfFinitePresentation (algebraMap R Pₘ)) := by
   rw [RingHom.EssentiallyOfFinitePresentation]
   exact ⟨P, inferInstance, inferInstance, inferInstance,
     @IsScalarTower.of_algebraMap_eq R P Pₘ _ _ _ _ _ (algebraMap R Pₘ).toAlgebra
@@ -251,7 +251,7 @@ private theorem exists_essFP_surjective_of_essFiniteType (R : Type u) (S : Type 
     [Algebra.EssFiniteType R S] :
     ∃ (B : Type u) (_ : CommRing B) (_ : IsLocalRing B) (_ : Algebra R B) (_ : Algebra B S)
       (_ : IsScalarTower R B S),
-      (algebraMap R B).EssentiallyOfFinitePresentation ∧
+      (RingHom.EssentiallyOfFinitePresentation (algebraMap R B)) ∧
       Function.Surjective (algebraMap B S) ∧
       (maximalIdeal R).map (algebraMap R B) ≤ maximalIdeal B ∧
       IsNoetherianRing (B ⧸ (maximalIdeal R).map (algebraMap R B)) := by
@@ -371,8 +371,8 @@ private theorem flat_quotient_of_flat_fibre {R B S S' M : Type*} [CommRing R] [C
     [Module.FinitePresentation S' M] [Nontrivial M] [Module.Flat R M]
     [Module.Flat (S ⧸ (maximalIdeal R).map (algebraMap R S))
       (M ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S M)))]
-    (hB : (algebraMap R B).EssentiallyOfFinitePresentation)
-    (hS' : (algebraMap R S').EssentiallyOfFinitePresentation)
+    (hB : (RingHom.EssentiallyOfFinitePresentation (algebraMap R B)))
+    (hS' : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S')))
     (hsurj : Function.Surjective (algebraMap B S))
     (hmle : (maximalIdeal R).map (algebraMap R B) ≤ maximalIdeal B)
     (J : Ideal B) (hJfg : J.FG) (hJle : J ≤ RingHom.ker (algebraMap B S))
@@ -430,7 +430,7 @@ private theorem flat_quotient_of_flat_fibre {R B S S' M : Type*} [CommRing R] [C
   have hfloc : IsLocalHom (algebraMap (B ⧸ J) S) := Function.Surjective.isLocalHom _ hfsurj
   have hTS' : IsLocalHom (algebraMap (B ⧸ J) S') :=
     RingHom.isLocalHom_comp (algebraMap S S') (algebraMap (B ⧸ J) S)
-  have hefpT : (algebraMap R (B ⧸ J)).EssentiallyOfFinitePresentation :=
+  have hefpT : (RingHom.EssentiallyOfFinitePresentation (algebraMap R (B ⧸ J))) :=
     essentiallyOfFinitePresentation_of_surjective_of_fg_ker hB Ideal.Quotient.mk_surjective
       (by rwa [Ideal.Quotient.algebraMap_eq, Ideal.mk_ker])
   exact (Module.flat_algebra_and_flat_of_flat_quotient_maximalIdeal (R := R) (S := B ⧸ J)
@@ -461,7 +461,7 @@ module over the fibre ring `S/𝔪S`. -/
   sga "3 VIB 2.5" "flatness clause",
   sga "3 X 3.5" "Flat case"]
 public theorem
-    Module.essentiallyOfFinitePresentation_and_flat_and_flat_of_flat_quotient_maximalIdeal
+    _root_.Stacks.Module.essentiallyOfFinitePresentation_and_flat_and_flat_of_flat_quotient_maximalIdeal
     {R S S' M : Type*} [CommRing R] [CommRing S] [CommRing S']
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing S']
     [Algebra R S] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
@@ -471,9 +471,9 @@ public theorem
     [Algebra.EssFiniteType R S] [Module.FinitePresentation S' M] [Nontrivial M] [Module.Flat R M]
     [Module.Flat (S ⧸ (maximalIdeal R).map (algebraMap R S))
       (M ⧸ ((maximalIdeal R).map (algebraMap R S) • (⊤ : Submodule S M)))]
-    (hS' : (algebraMap R S').EssentiallyOfFinitePresentation) :
-    (algebraMap R S).EssentiallyOfFinitePresentation ∧ Module.Flat R S ∧ Module.Flat S M := by
-  have hS : (algebraMap R S).EssentiallyOfFinitePresentation := by
+    (hS' : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S'))) :
+    (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S)) ∧ Module.Flat R S ∧ Module.Flat S M := by
+  have hS : (Stacks.RingHom.EssentiallyOfFinitePresentation (algebraMap R S)) := by
     obtain ⟨B, instB, instLocB, instRB, instBS, instTower, hB, hsurj, hmle, hNoeth⟩ :=
       exists_essFP_surjective_of_essFiniteType R S
     let := instB; let := instLocB; let := instRB; let := instBS; let := instTower
@@ -483,4 +483,4 @@ public theorem
         (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]; exact hmle) _
         fun J hJle hJfg hJsup => flat_quotient_of_flat_fibre (M := M) hB hS' hsurj hmle J hJfg hJle
           hJsup)
-  exact ⟨hS, Module.flat_algebra_and_flat_of_flat_quotient_maximalIdeal (S' := S') (M := M) hS hS'⟩
+  exact ⟨hS, Stacks.Module.flat_algebra_and_flat_of_flat_quotient_maximalIdeal (S' := S') (M := M) hS hS'⟩

@@ -51,7 +51,7 @@ All names below are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -67,16 +67,16 @@ private lemma natCard_residueField_eq_pow_liftResidueDegree {X Y : Scheme.{u}} (
   have : Module.Finite (Y.residueField (f.base x)) (X.residueField x) := Module.Finite.of_finite
   exact Module.natCard_eq_pow_finrank
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The Gysin input of `R² g_!` from its Gysin morphism** (Weil II 1.5 and 3.3, for the
@@ -97,13 +97,13 @@ theorem LAdicSheaf.higherDirectImageTopGysinInput_of_gysinMorphismInput
   classical
   intro k _ _ p n _ _ hcard hℓ U W _ _ _ g _ _ _ _ _ fW _ _ _ hW hU
   have : IrreducibleSpace (B.inclusion.obj W) := hW
-  have : IsReduced (B.inclusion.obj W) := ‹IsReduced W.obj›
+  have : AlgebraicGeometry.IsReduced (B.inclusion.obj W) := ‹AlgebraicGeometry.IsReduced W.obj›
   have : AlgebraicGeometry.IsIntegral (B.inclusion.obj W) :=
     isIntegral_of_irreducibleSpace_of_isReduced _
   have : AlgebraicGeometry.IsIntegral W.obj := ‹AlgebraicGeometry.IsIntegral (B.inclusion.obj W)›
-  have hNW : IsNoetherian (B.inclusion.obj W) := ‹IsNoetherian W.obj›
+  have hNW : AlgebraicGeometry.IsNoetherian (B.inclusion.obj W) := ‹AlgebraicGeometry.IsNoetherian W.obj›
   have : IsLocallyNoetherian (B.inclusion.obj W) := hNW.toIsLocallyNoetherian
-  obtain ⟨Wa, S, hWa, hSfin, hdiv⟩ := exists_etale_divisor_pullback_of_smoothOfRelativeDimension_one
+  obtain ⟨Wa, S, hWa, hSfin, hdiv⟩ := AlgebraicGeometry.exists_etale_divisor_pullback_of_smoothOfRelativeDimension_one
     (B.inclusion.map g) k p fW (Classical.arbitrary U.obj)
   -- the divisor over each point, and the residue degrees
   let Zs : W.obj → Set (closedPoints U.obj) := fun w =>
@@ -117,7 +117,7 @@ theorem LAdicSheaf.higherDirectImageTopGysinInput_of_gysinMorphismInput
     hL U W g G hG ⟨(B.inclusion.map g).base (Classical.arbitrary U.obj)⟩
   let O : (B.inclusion.obj W).Opens :=
     Wa ⊓ fW.smoothLocus ⊓ (B.inclusion.map j₃).opensRange
-  have hOB : B.Contains O.toScheme := (Scheme.size_le_of_isOpenImmersion O.ι).trans_lt W.property
+  have hOB : B.Contains O.toScheme := (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion O.ι).trans_lt W.property
   let V : B.Scheme := B.obj O.toScheme hOB
   let jV : V ⟶ W := ObjectProperty.homMk O.ι
   have hjV : B.inclusion.map jV = O.ι := rfl
@@ -158,14 +158,14 @@ theorem LAdicSheaf.higherDirectImageTopGysinInput_of_gysinMorphismInput
     (B.inclusion.map jU) (B.inclusion.map g') (fun _ hx => (hrangeO hx).1.1) hpb
   have := hcl
   have hZB : B.Contains Z' :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact i').trans_lt U'.property
+    (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact i').trans_lt U'.property
   let ZB : B.Scheme := B.obj Z' hZB
   let iB : ZB ⟶ U' := ObjectProperty.homMk i'
   have : IsClosedImmersion (B.inclusion.map iB) := hcl
   have : IsFinite (B.inclusion.map (iB ≫ g')) := hfin
   have : AlgebraicGeometry.Etale (B.inclusion.map (iB ≫ g')) := het
-  have : IsNoetherian ZB.obj := by
-    have hNU' : IsNoetherian (B.inclusion.obj U') := ‹IsNoetherian U'.obj›
+  have : AlgebraicGeometry.IsNoetherian ZB.obj := by
+    have hNU' : AlgebraicGeometry.IsNoetherian (B.inclusion.obj U') := ‹AlgebraicGeometry.IsNoetherian U'.obj›
     have : IsLocallyNoetherian (B.inclusion.obj U') := hNU'.toIsLocallyNoetherian
     have : CompactSpace (B.inclusion.obj U') := hNU'.toCompactSpace
     have : IsLocallyNoetherian Z' := LocallyOfFiniteType.isLocallyNoetherian i'

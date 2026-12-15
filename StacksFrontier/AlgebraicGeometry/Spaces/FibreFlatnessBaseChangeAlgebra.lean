@@ -76,9 +76,10 @@ the statement so that no instance has to be in scope at the call site.
 * [Stacks Project, Tag 0584](https://stacks.math.columbia.edu/tag/0584)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 section Quotient
 
@@ -207,3 +208,4 @@ theorem Module.Flat.quotSMul_iff_tensor_of_isPushout
     (M := M ⧸ (J • (⊤ : Submodule A M)))).mp (Module.Flat.trans (R ⧸ I) R' _)
 
 end
+end Stacks

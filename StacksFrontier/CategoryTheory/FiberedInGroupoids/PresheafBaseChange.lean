@@ -57,16 +57,18 @@ unopposed direction.
 * [Stacks Project, Tag 075B](https://stacks.math.columbia.edu/tag/075B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄ t
 
-variable {C : Type u₁} [Category.{v₁} C]
-variable {X : Type u₂} [Category.{v₂} X]
-variable {Y' : Type u₃} [Category.{v₃} Y']
-variable {Y : Type u₄} [Category.{v₄} Y]
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C]
+variable {X : Type u₂} [CategoryTheory.Category.{v₂} X]
+variable {Y' : Type u₃} [CategoryTheory.Category.{v₃} Y']
+variable {Y : Type u₄} [CategoryTheory.Category.{v₄} Y]
 
 /-- The canonical 2-cartesian square of categories fibred in groupoids is Guitart exact.
 
@@ -76,10 +78,10 @@ it, which is where the source's equivalence of slice 2-fibre products enters. -/
 theorem guitartExact_twoFibreProductSquare
     (pX : X ⥤ C) (pY' : Y' ⥤ C) (pY : Y ⥤ C)
     (f : X ⥤ Y) (g : Y' ⥤ Y)
-    (hX : pX.IsFiberedInGroupoids) (hY' : pY'.IsFiberedInGroupoids)
-    (hY : pY.IsFiberedInGroupoids)
+    (hX : (Functor.IsFiberedInGroupoids pX)) (hY' : (Functor.IsFiberedInGroupoids pY'))
+    (hY : (Functor.IsFiberedInGroupoids pY))
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pY') :
-    (TwoSquare.mk (TwoFibreProductOver.fst pX pY' pY f g)
+    (CategoryTheory.TwoSquare.mk (TwoFibreProductOver.fst pX pY' pY f g)
       (TwoFibreProductOver.snd pX pY' pY f g) f g
       (TwoFibreProductOver.psiIso pX pY' pY f g).hom).GuitartExact := by
   cases hf
@@ -89,34 +91,34 @@ theorem guitartExact_twoFibreProductSquare
   let : Functor.IsFiberedInGroupoids pX0 := hX
   let : Functor.IsFiberedInGroupoids pY0 := hY'
   let : Functor.IsFiberedInGroupoids pY := hY
-  let w := TwoSquare.mk (TwoFibreProductOver.fst pX0 pY0 pY f g)
+  let w := CategoryTheory.TwoSquare.mk (TwoFibreProductOver.fst pX0 pY0 pY f g)
     (TwoFibreProductOver.snd pX0 pY0 pY f g) f g
     (TwoFibreProductOver.psiIso pX0 pY0 pY f g).hom
-  rw [TwoSquare.guitartExact_iff_isConnected_rightwards]
+  rw [CategoryTheory.TwoSquare.guitartExact_iff_isConnected_rightwards]
   intro x y' α
   let q := pY.map α
   obtain ⟨z, β, hβ⟩ := hY'.exists_lift q y' rfl
   let : pY.IsHomLift q (g.map β) := hY.isFibredOneMorphism rfl |>.map_isHomLift q β
   let : pY.IsStronglyCartesian q (g.map β) := hY.isStronglyCartesian_homLift q (g.map β)
   let : pY.IsStronglyCartesian q α := hY.isStronglyCartesian_homLift q α
-  have hq : q = (Iso.refl (pY.obj (f.obj x))).hom ≫ q := by simp
+  have hq : q = (CategoryTheory.Iso.refl (pY.obj (f.obj x))).hom ≫ q := by simp
   let e : f.obj x ≅ g.obj z :=
-    Functor.IsStronglyCartesian.domainIsoOfBaseIso
-      (p := pY) (f := q) (f' := q) (g := Iso.refl (pY.obj (f.obj x)))
+    CategoryTheory.Functor.IsStronglyCartesian.domainIsoOfBaseIso
+      (p := pY) (f := q) (f' := q) (g := CategoryTheory.Iso.refl (pY.obj (f.obj x)))
       hq (g.map β) α
   have he : pY.IsHomLift (𝟙 (pY.obj (f.obj x))) e.hom := by
     simpa [e] using
-      (Functor.IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift pY hq (g.map β) α)
+      (CategoryTheory.Functor.IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift pY hq (g.map β) α)
   let P₀ : TwoFibreProductOver pX0 pY0 pY f g :=
-    ⟨pY.obj (f.obj x), x, z, rfl, IsHomLift.domain_eq pY0 q β, e, he⟩
-  have hefac : e.hom ≫ g.map β = α := Functor.IsStronglyCartesian.fac pY q (g.map β) hq α
+    ⟨pY.obj (f.obj x), x, z, rfl, CategoryTheory.IsHomLift.domain_eq pY0 q β, e, he⟩
+  have hefac : e.hom ≫ g.map β = α := CategoryTheory.Functor.IsStronglyCartesian.fac pY q (g.map β) hq α
   let z₀ : w.StructuredArrowRightwards α :=
-    TwoSquare.StructuredArrowRightwards.mk w α P₀ (𝟙 x) β (by
+    CategoryTheory.TwoSquare.StructuredArrowRightwards.mk w α P₀ (𝟙 x) β (by
       change f.map (𝟙 x) ≫ e.hom ≫ g.map β = α
-      rw [f.map_id, Category.id_comp, hefac])
+      rw [f.map_id, CategoryTheory.Category.id_comp, hefac])
   have hfrom (z₁ : w.StructuredArrowRightwards α) : z₀ ⟶ z₁ := by
     refine Classical.choice ?_
-    obtain ⟨P, a, b, hab, rfl⟩ := TwoSquare.StructuredArrowRightwards.mk_surjective z₁
+    obtain ⟨P, a, b, hab, rfl⟩ := CategoryTheory.TwoSquare.StructuredArrowRightwards.mk_surjective z₁
     change x ⟶ P.x at a
     change P.y ⟶ y' at b
     have hab' : f.map a ≫ P.iso.hom ≫ g.map b = α := hab
@@ -125,56 +127,56 @@ theorem guitartExact_twoFibreProductSquare
       calc
         q = pY.map α := rfl
         _ = pY.map (f.map a ≫ P.iso.hom) ≫ pY.map (g.map b) := by
-          rw [← Functor.map_comp, Category.assoc, hab']
+          rw [← CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, hab']
         _ = δ ≫ pY0.map b := rfl
     let : pY0.IsHomLift q β := hβ
     let : pY0.IsStronglyCartesian q β := hY'.isStronglyCartesian_homLift q β
     let : pY0.IsStronglyCartesian (pY0.map b) b :=
       hY'.isStronglyCartesian_homLift (pY0.map b) b
-    let c := Functor.IsStronglyCartesian.map pY0 (pY0.map b) b hδ β
+    let c := CategoryTheory.Functor.IsStronglyCartesian.map pY0 (pY0.map b) b hδ β
     let : pY0.IsHomLift δ c :=
-      Functor.IsStronglyCartesian.map_isHomLift pY0 (pY0.map b) b hδ β
-    have hcb : c ≫ b = β := Functor.IsStronglyCartesian.fac pY0 (pY0.map b) b hδ β
-    have hcb' : pY0.map c = eqToHom P₀.hy ≫ δ := by
-      simpa [P₀, pY0, Category.assoc] using IsHomLift.fac' pY0 δ c
+      CategoryTheory.Functor.IsStronglyCartesian.map_isHomLift pY0 (pY0.map b) b hδ β
+    have hcb : c ≫ b = β := CategoryTheory.Functor.IsStronglyCartesian.fac pY0 (pY0.map b) b hδ β
+    have hcb' : pY0.map c = CategoryTheory.eqToHom P₀.hy ≫ δ := by
+      simpa [P₀, pY0, CategoryTheory.Category.assoc] using CategoryTheory.IsHomLift.fac' pY0 δ c
     let : pY.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
-    have hvP : pY.map P.iso.hom = eqToHom P.hx ≫ 𝟙 P.base ≫ eqToHom P.hy.symm :=
-      IsHomLift.fac' pY (𝟙 P.base) P.iso.hom
+    have hvP : pY.map P.iso.hom = CategoryTheory.eqToHom P.hx ≫ 𝟙 P.base ≫ CategoryTheory.eqToHom P.hy.symm :=
+      CategoryTheory.IsHomLift.fac' pY (𝟙 P.base) P.iso.hom
     have hcbase :
-        eqToHom P₀.hy.symm ≫ pY0.map c ≫ eqToHom P.hy =
-          eqToHom P₀.hx.symm ≫ pX0.map a ≫ eqToHom P.hx := by
+        CategoryTheory.eqToHom P₀.hy.symm ≫ pY0.map c ≫ CategoryTheory.eqToHom P.hy =
+          CategoryTheory.eqToHom P₀.hx.symm ≫ pX0.map a ≫ CategoryTheory.eqToHom P.hx := by
       calc
-        eqToHom P₀.hy.symm ≫ pY0.map c ≫ eqToHom P.hy = δ ≫ eqToHom P.hy := by
+        CategoryTheory.eqToHom P₀.hy.symm ≫ pY0.map c ≫ CategoryTheory.eqToHom P.hy = δ ≫ CategoryTheory.eqToHom P.hy := by
           rw [hcb']
-          simp [Category.assoc]
-        _ = eqToHom P₀.hx.symm ≫ pX0.map a ≫ eqToHom P.hx := by
+          simp [CategoryTheory.Category.assoc]
+        _ = CategoryTheory.eqToHom P₀.hx.symm ≫ pX0.map a ≫ CategoryTheory.eqToHom P.hx := by
           dsimp [δ, pX0]
-          rw [Functor.map_comp, hvP]
-          simp [P₀, Category.assoc]
+          rw [CategoryTheory.Functor.map_comp, hvP]
+          simp [P₀, CategoryTheory.Category.assoc]
     have hsquare : f.map a ≫ P.iso.hom = e.hom ≫ g.map c := by
       have hmapEq : pY.map (f.map a ≫ P.iso.hom) = pY.map (e.hom ≫ g.map c) := by
         let : pY.IsHomLift (𝟙 P₀.base) e.hom := he
-        have hv₀ : pY.map e.hom = eqToHom P₀.hy.symm := by
-          simpa [Category.id_comp] using IsHomLift.fac' pY (𝟙 P₀.base) e.hom
+        have hv₀ : pY.map e.hom = CategoryTheory.eqToHom P₀.hy.symm := by
+          simpa [CategoryTheory.Category.id_comp] using CategoryTheory.IsHomLift.fac' pY (𝟙 P₀.base) e.hom
         have hc' : pY.map (g.map c) = pY0.map c := rfl
-        simp [Functor.map_comp, hv₀, hc', hcb', hvP, δ, P₀]
+        simp [CategoryTheory.Functor.map_comp, hv₀, hc', hcb', hvP, δ, P₀]
       let : pY.IsHomLift (pY.map (e.hom ≫ g.map c)) (f.map a ≫ P.iso.hom) :=
         hmapEq ▸ inferInstance
       let : pY.IsHomLift (pY.map (e.hom ≫ g.map c)) (e.hom ≫ g.map c) := inferInstance
       have : pY.IsStronglyCartesian (pY.map (g.map b)) (g.map b) :=
         hY.isStronglyCartesian (g.map b)
-      apply Functor.IsStronglyCartesian.ext pY (pY.map (g.map b)) (g.map b)
+      apply CategoryTheory.Functor.IsStronglyCartesian.ext pY (pY.map (g.map b)) (g.map b)
         (pY.map (e.hom ≫ g.map c))
       calc
-        (f.map a ≫ P.iso.hom) ≫ g.map b = α := by rw [Category.assoc, hab']
+        (f.map a ≫ P.iso.hom) ≫ g.map b = α := by rw [CategoryTheory.Category.assoc, hab']
         _ = e.hom ≫ g.map β := hefac.symm
         _ = e.hom ≫ g.map (c ≫ b) := by rw [hcb]
-        _ = (e.hom ≫ g.map c) ≫ g.map b := by rw [Functor.map_comp, Category.assoc]
+        _ = (e.hom ≫ g.map c) ≫ g.map b := by rw [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
     let χ : P₀ ⟶ P := TwoFibreProductOver.Hom.mk' a c hcbase hsquare
-    exact ⟨StructuredArrow.homMk (CostructuredArrow.homMk χ hcb)
-      (CostructuredArrow.hom_ext _ _ (Category.id_comp a))⟩
+    exact ⟨CategoryTheory.StructuredArrow.homMk (CategoryTheory.CostructuredArrow.homMk χ hcb)
+      (CategoryTheory.CostructuredArrow.hom_ext _ _ (CategoryTheory.Category.id_comp a))⟩
   have : Nonempty (w.StructuredArrowRightwards α) := ⟨z₀⟩
-  exact zigzag_isConnected fun z₁ z₂ => Zigzag.of_inv_hom (hfrom z₁) (hfrom z₂)
+  exact CategoryTheory.zigzag_isConnected fun z₁ z₂ => CategoryTheory.Zigzag.of_inv_hom (hfrom z₁) (hfrom z₂)
 
 /-- **Stacks 075B**: in a 2-cartesian square of categories fibred in groupoids, the canonical
 base-change transformation `g⁻¹ f_* ⟶ f'_* (g')⁻¹` for presheaves is an isomorphism, naturally in
@@ -183,18 +185,18 @@ the presheaf. -/
 theorem isIso_presheafRanBaseChange
     (pX : X ⥤ C) (pY' : Y' ⥤ C) (pY : Y ⥤ C)
     (f : X ⥤ Y) (g : Y' ⥤ Y)
-    (hX : pX.IsFiberedInGroupoids) (hY' : pY'.IsFiberedInGroupoids)
-    (hY : pY.IsFiberedInGroupoids)
+    (hX : (Functor.IsFiberedInGroupoids pX)) (hY' : (Functor.IsFiberedInGroupoids pY'))
+    (hY : (Functor.IsFiberedInGroupoids pY))
     (hf : f ⋙ pY = pX) (hg : g ⋙ pY = pY')
     [∀ (F : Xᵒᵖ ⥤ Type t), f.op.HasPointwiseRightKanExtension F]
     [∀ (F : (TwoFibreProductOver pX pY' pY f g)ᵒᵖ ⥤ Type t),
       (TwoFibreProductOver.snd pX pY' pY f g).op.HasPointwiseRightKanExtension F] :
-    IsIso ((TwoSquare.mk
+    CategoryTheory.IsIso ((CategoryTheory.TwoSquare.mk
       (TwoFibreProductOver.fst pX pY' pY f g)
       (TwoFibreProductOver.snd pX pY' pY f g) f g
       (TwoFibreProductOver.psiIso pX pY' pY f g).hom).op.ranBaseChange
         (D := Type t)) :=
-  let w := TwoSquare.mk
+  let w := CategoryTheory.TwoSquare.mk
     (TwoFibreProductOver.fst pX pY' pY f g)
     (TwoFibreProductOver.snd pX pY' pY f g) f g
     (TwoFibreProductOver.psiIso pX pY' pY f g).hom
@@ -206,3 +208,4 @@ theorem isIso_presheafRanBaseChange
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

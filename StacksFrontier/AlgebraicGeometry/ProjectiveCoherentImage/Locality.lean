@@ -113,10 +113,11 @@ and where no such transport arises.
 * [Stacks Project, Tag 01BV](https://stacks.math.columbia.edu/tag/01BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -135,12 +136,12 @@ closure of coherence under isomorphism, which is
 `AlgebraicGeometry.CoherentAbelian.coherentModules_isClosedUnderIsomorphisms`. No hypothesis on
 `f`, on `F` or on the base is used. -/
 theorem isCoherent_restrict_higherDirectImage (V : S.Opens)
-    (h : (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).IsCoherent) :
-    ((Scheme.Modules.restrictFunctor V.ι).obj
-      (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F)).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj
+      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor V.ι).obj
+      (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F))) :=
   ObjectProperty.prop_of_iso
-    (P := fun M : SheafOfModules.{u} V.toScheme.ringCatSheaf => M.IsCoherent)
+    (P := fun M : SheafOfModules.{u} V.toScheme.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     (higherDirectImageRestrictObjIso f V F p) h
 
 /-- **The locality step in the proof of [Stacks, Tag 02O4].** Let `V` be a family of opens
@@ -152,10 +153,10 @@ of a sheaf of modules on a scheme is local on the scheme. Everything else is pro
 theorem isCoherent_higherDirectImage_of_cover {I : Type u} (V : I → S.Opens)
     (hV : iSup V = ⊤)
     (hglue : ∀ (T : Scheme.{u}) (M : T.Modules) (J : Type u) (W : J → T.Opens), iSup W = ⊤ →
-      (∀ j, ((Scheme.Modules.restrictFunctor (W j).ι).obj M).IsCoherent) → M.IsCoherent)
-    (h : ∀ i, (((Scheme.Modules.pushforward (f ∣_ V i)).rightDerivedPlus (p : ℤ)).obj
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V i).ι).obj F)).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent :=
+      (∀ j, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (W j).ι).obj M))) → (Root.SheafOfModules.IsCoherent M))
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V i)) (p : ℤ))).obj
+      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V i).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) :=
   hglue S _ I V hV fun i => isCoherent_restrict_higherDirectImage f F p (V i) (h i)
 
 /-- **The locality step, from an open cover of the base.** This is the shape in which
@@ -170,11 +171,11 @@ projectivity, that morphism is isomorphic *as an arrow* to the projective `pullb
 `h` is owed at `f ∣_ (𝒰.f j).opensRange` itself. -/
 theorem isCoherent_higherDirectImage_of_openCover (𝒰 : Scheme.OpenCover.{u} S)
     (hglue : ∀ (T : Scheme.{u}) (M : T.Modules) (J : Type u) (W : J → T.Opens), iSup W = ⊤ →
-      (∀ j, ((Scheme.Modules.restrictFunctor (W j).ι).obj M).IsCoherent) → M.IsCoherent)
+      (∀ j, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (W j).ι).obj M))) → (Root.SheafOfModules.IsCoherent M))
     (h : ∀ j : 𝒰.I₀,
-      (((Scheme.Modules.pushforward (f ∣_ (𝒰.f j).opensRange)).rightDerivedPlus (p : ℤ)).obj
-        ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (𝒰.f j).opensRange).ι).obj F)).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent :=
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ (𝒰.f j).opensRange)) (p : ℤ))).obj
+        ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (𝒰.f j).opensRange).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) :=
   isCoherent_higherDirectImage_of_cover f F p (fun j => (𝒰.f j).opensRange)
     𝒰.iSup_opensRange hglue h
 
@@ -196,20 +197,21 @@ What is proved here is the reduction: the locality of the source's step 2, which
 under isomorphism. Nothing about the local projectivity of `f` is used beyond producing the
 cover, and no hypothesis on the base is needed: local Noetherianness of `S` is consumed entirely
 inside `hproj`. -/
-theorem isCoherent_higherDirectImage_of_locallyProjective [F.IsCoherent]
+theorem isCoherent_higherDirectImage_of_locallyProjective [(Root.SheafOfModules.IsCoherent F)]
     (Proj : ∀ {A B : Scheme.{u}}, (A ⟶ B) → Prop)
     (hf : ∃ 𝒰 : Scheme.OpenCover.{u} S, ∀ j : 𝒰.I₀, Proj (f ∣_ (𝒰.f j).opensRange))
     (hglue : ∀ (T : Scheme.{u}) (M : T.Modules) (J : Type u) (W : J → T.Opens), iSup W = ⊤ →
-      (∀ j, ((Scheme.Modules.restrictFunctor (W j).ι).obj M).IsCoherent) → M.IsCoherent)
-    (hres : ∀ (T : Scheme.{u}) (M : T.Modules), M.IsCoherent → ∀ U : T.Opens,
-      ((Scheme.Modules.restrictFunctor U.ι).obj M).IsCoherent)
-    (hproj : ∀ V : S.Opens, Proj (f ∣_ V) → ∀ G : (f ⁻¹ᵁ V).toScheme.Modules, G.IsCoherent →
-      (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj G).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerivedPlus (p : ℤ)).obj F).IsCoherent := by
+      (∀ j, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor (W j).ι).obj M))) → (Root.SheafOfModules.IsCoherent M))
+    (hres : ∀ (T : Scheme.{u}) (M : T.Modules), (Root.SheafOfModules.IsCoherent M) → ∀ U : T.Opens,
+      (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor U.ι).obj M)))
+    (hproj : ∀ V : S.Opens, Proj (f ∣_ V) → ∀ G : (f ⁻¹ᵁ V).toScheme.Modules, (Root.SheafOfModules.IsCoherent G) →
+      (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj G))) :
+    (Root.SheafOfModules.IsCoherent (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (p : ℤ))).obj F)) := by
   obtain ⟨𝒰, h𝒰⟩ := hf
   refine isCoherent_higherDirectImage_of_openCover f F p 𝒰 hglue fun j => ?_
-  exact hproj _ (h𝒰 j) _ (hres X F ‹F.IsCoherent› _)
+  exact hproj _ (h𝒰 j) _ (hres X F ‹(Root.SheafOfModules.IsCoherent F)› _)
 
 end AlgebraicGeometry.ProjectiveCoherentImage
 
 end
+end Stacks

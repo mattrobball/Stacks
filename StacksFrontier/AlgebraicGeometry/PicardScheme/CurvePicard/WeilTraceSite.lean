@@ -31,11 +31,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k]
 
@@ -44,13 +44,13 @@ attribute [local instance] isAbelianVariety_jacobian
 /-- **The Jacobian of a curve of genus `g` has dimension `g`.** -/
 theorem abelianVarietyDimension_jacobian :
     Stacks.Groupoids.abelianVarietyDimension (jacobianGrp B hX hk f σ hσ).X =
-      genus (B.inclusion.map f) := by
+      AlgebraicGeometry.genus (B.inclusion.map f) := by
   set A := (jacobianGrp B hX hk f σ hσ).X
-  have : SmoothOfRelativeDimension (genus (B.inclusion.map f)) A.hom :=
+  have : SmoothOfRelativeDimension (AlgebraicGeometry.genus (B.inclusion.map f)) A.hom :=
     smoothOfRelativeDimension_picardSchemeDegreeComponent B hX hk f σ hσ 0
   have : Nonempty A.left := ⟨(η[A]).left (IsLocalRing.closedPoint k)⟩
-  have h1 := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
-    (genus (B.inclusion.map f)) A.hom
+  have h1 := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field
+    (AlgebraicGeometry.genus (B.inclusion.map f)) A.hom
   have h2 := Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension A
   rw [h1] at h2
   exact_mod_cast h2.symm
@@ -69,9 +69,9 @@ theorem abelianVarietyTrace_eq_zero_of_dimension_eq_zero {A : Over (Spec (.of k)
 /-- **Weil's formula in genus zero**: `V(φ) = 1 + deg φ`, since `J` is a point. -/
 theorem fixedPointIntersection_eq_of_dimension_eq_zero
     (h : Stacks.Groupoids.abelianVarietyDimension (jacobianGrp B hX hk f σ hσ).X = 0) :
-    CurveGraph.fixedPointIntersection (B.inclusion.map f)
+    AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f)
         (topologicalKrullDim_left_le_one (curveOver B hX hk f)) φ w =
-      1 + (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) := by
+      1 + (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) := by
   set J := (jacobianGrp B hX hk f σ hσ).X
   have : IsIso J.hom := Stacks.Groupoids.isIso_hom_of_topologicalKrullDim_eq_zero J (by
     rw [Stacks.Groupoids.topologicalKrullDim_eq_abelianVarietyDimension J, h]
@@ -94,19 +94,19 @@ theorem fixedPointIntersection_eq_of_abelianVarietyTrace
     (hdim : topologicalKrullDim X ≤ 1)
     (htr : Stacks.Groupoids.abelianVarietyTrace (jacobianGrp B hX hk f σ hσ).X
         (jacobianPullback B hX hk f φ w σ hσ) =
-      ((1 + (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) -
-        CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℚ))
+      ((1 + (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) -
+        AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℚ))
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
-        (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
+    ((AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
+        (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
   have h1 := Stacks.Groupoids.trace_tateModuleMap_eq_abelianVarietyTrace
     (jacobianGrp B hX hk f σ hσ).X ℓ (jacobianPullback B hX hk f φ w σ hσ) hℓ
   have h2 := trace_tateModuleMap_jacobianPullback B hX hk f φ w σ hσ hdim ℓ
   rw [h2, htr] at h1
-  have h3 : CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ =
-      ((1 + (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) -
-        CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) := by
+  have h3 : AlgebraicGeometry.CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ =
+      ((1 + (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) -
+        AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) := by
     apply Subtype.ext
     rw [h1, PadicInt.coe_intCast, Rat.cast_intCast]
   rw [h3]
@@ -118,7 +118,7 @@ theorem fixedPointIntersection_eq_of_abelianVarietyTrace
 variable {L : SheafOfModules.{u}
     (structureSheafRing (jacobianGrp B hX hk f σ hσ).X.left.toRingedSpace)}
   {hL : Stacks.SheafOfModules.IsInvertible (jacobianGrp B hX hk f σ hσ).X.left.presheaf
-    (jacobianGrp B hX hk f σ hσ).X.left.ringCatIsSheaf L}
+    (AlgebraicGeometry.Scheme.ringCatIsSheaf (jacobianGrp B hX hk f σ hσ).X.left) L}
 
 /-- **The polarization condition can be checked at rational points.** If for every `k`-point `y`
 of `J` the fibre of `Λ_L` at `y`, the class `aj^*(t_y^* L) - aj^* L` on `X`, has degree zero and
@@ -141,7 +141,7 @@ theorem exists_classifyingMap_polarizationClass_eq_of_points
       (picardSchemeDegreeComponent B hX hk f σ hσ 0)
       (toPicardFunctorHom B hX hk f _ (polarizationClass B hX hk f σ hσ L hL))
     obtain ⟨-, -, hirr⟩ := universallyClosed_picardSchemeDegreeComponent_zero B hX hk f σ hσ
-    have : PreconnectedSpace ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj
+    have : PreconnectedSpace ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of k)) hk).obj
         (picardSchemeDegreeComponent B hX hk f σ hσ 0)) :=
       ⟨(@IrreducibleSpace.isIrreducible_univ _ _ hirr).2.isPreconnected⟩
     obtain ⟨h1, -⟩ := hpt 1
@@ -160,10 +160,10 @@ theorem exists_classifyingMap_polarizationClass_eq_of_points
       (powerHomJac B hX hk f σ hσ (m := 0) 1).left (IsLocalRing.closedPoint k))]
     exact h0
   refine ⟨hΛ, ?_⟩
-  have hV : IsVariety k (jacobianGrp B hX hk f σ hσ).X.hom :=
+  have hV : AlgebraicGeometry.IsVariety k (jacobianGrp B hX hk f σ hσ).X.hom :=
     (isAbelianVariety_jacobian B hX hk f σ hσ).toIsProperVariety.toIsVariety
-  have : IsIntegral (jacobianGrp B hX hk f σ hσ).X.left := hV.toIsIntegral
-  have : IsReduced (jacobianGrp B hX hk f σ hσ).X.left := inferInstance
+  have : AlgebraicGeometry.IsIntegral (jacobianGrp B hX hk f σ hσ).X.left := hV.toIsIntegral
+  have : AlgebraicGeometry.IsReduced (jacobianGrp B hX hk f σ hσ).X.left := inferInstance
   have : LocallyOfFiniteType (jacobianGrp B hX hk f σ hσ).X.hom := hV.toLocallyOfFiniteType
   have : IsSeparated (jacobianGrp B hX hk f σ hσ).X.hom := hV.toIsSeparated
   refine Stacks.Varieties.overHom_ext_of_points (X := (jacobianGrp B hX hk f σ hσ).X)
@@ -181,14 +181,14 @@ theorem exists_classifyingMap_polarizationClass_eq_of_points
 theorem fixedPointIntersection_eq_of_dimension_eq_zero_padic (hdim : topologicalKrullDim X ≤ 1)
     (h : Stacks.Groupoids.abelianVarietyDimension (jacobianGrp B hX hk f σ hσ).X = 0)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
-        (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
+    ((AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
+        (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
   refine fixedPointIntersection_eq_of_abelianVarietyTrace B hX hk f σ hσ φ w hdim ?_ ℓ hℓ
   rw [abelianVarietyTrace_eq_zero_of_dimension_eq_zero h]
   have hV := fixedPointIntersection_eq_of_dimension_eq_zero B hX hk f σ hσ φ w h
-  change _ = (((1 + (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) -
-    CurveGraph.fixedPointIntersection (B.inclusion.map f)
+  change _ = (((1 + (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ) -
+    AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f)
       (topologicalKrullDim_left_le_one (curveOver B hX hk f)) φ w : ℤ)) : ℚ)
   rw [hV, sub_self, Int.cast_zero]
 
@@ -207,9 +207,9 @@ theorem fixedPointIntersection_eq_of_points (hdim : topologicalKrullDim X ≤ 1)
           (Additive.ofMul (coord (curveOver B hX hk f) 1 0 ≫ abelJacobi B hX hk f σ hσ))) =
       Stacks.Groupoids.abelianVarietyDimension (jacobianGrp B hX hk f σ hσ).X)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
-        (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
+    ((AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
+        (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
   obtain ⟨hΛ, hcl⟩ := exists_classifyingMap_polarizationClass_eq_of_points B hX hk f σ hσ hpt
   exact fixedPointIntersection_eq_of_abelianVarietyTrace B hX hk f σ hσ φ w hdim
     (abelianVarietyTrace_jacobianPullback B hX hk f σ hσ φ w hΛ hcl hg hq) ℓ hℓ

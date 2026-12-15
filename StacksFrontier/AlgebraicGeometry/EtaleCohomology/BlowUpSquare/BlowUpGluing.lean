@@ -44,9 +44,10 @@ Stacks 0A3U).
 * [Stacks Project, Tag 0DDE](https://stacks.math.columbia.edu/tag/0DDE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
@@ -54,14 +55,15 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The complement of the exceptional divisor is the image of the open immersion of the preimage
 of the complement of the centre. -/
-public theorem range_preimage_compl_support_ι_eq_compl {X : Scheme.{u}} (I : X.IdealSheafData) :
+public theorem range_preimage_compl_support_ι_eq_compl {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     Set.range (blowUpToBase I ⁻¹ᵁ I.support.compl).ι.base =
       (Set.range (exceptionalIdeal I).subschemeι.base)ᶜ := by
-  rw [Scheme.Opens.range_ι, Scheme.IdealSheafData.range_subschemeι, exceptionalIdeal,
-    Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, exceptionalIdeal,
+    AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   rfl
 
 /-- **Stacks Project, Tag 0EW6.** Let `X` be a scheme and `Z ⊆ X` the closed subscheme cut out by
@@ -89,7 +91,7 @@ typos for `α ∘ f : K|_{X'} ⟶ M|_{X'}` and `β ∘ g : K|_Z ⟶ M|_Z`, which
 `K ⟶ M`, the direction of the morphism of triangles in the source's proof. The source's
 hypothesis that `L` has torsion cohomology sheaves is not needed and is omitted. -/
 @[stacks 0EW6]
-public theorem exists_gluing_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem exists_gluing_blowUp {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (hI : ∀ U : X.affineOpens, (I.ideal U).FG)
     (K' : DerivedCategory (Sheaf (blowUp I).smallEtaleTopology AddCommGrpCat.{u + 1})) (n₁ : ℤ)
     (hK' : K'.IsGE n₁)
@@ -125,7 +127,7 @@ public theorem exists_gluing_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
   have : L.IsGE n₂ := hL
   exact exists_gluing_of_isPullback_of_cohomologyCommutesWithBaseChange.{u, 0}
     I.subschemeι (blowUpToBase I) (exceptionalIdeal I).subschemeι (exceptionalDivisorToCenter I)
-    _ (isPullback_exceptionalDivisor I).w rfl (Scheme.Opens.ι I.support.compl)
+    _ (isPullback_exceptionalDivisor I).w rfl (AlgebraicGeometry.Scheme.Opens.ι I.support.compl)
     (range_subschemeι_compl_eq I) (isPullback_exceptionalDivisor I)
     _ (range_preimage_compl_support_ι_eq_compl I) _
     (isPullback_blowUpToBase_restrict_compl_support I)
@@ -136,3 +138,4 @@ public theorem exists_gluing_blowUp {X : Scheme.{u}} (I : X.IdealSheafData)
 end AlgebraicGeometry
 
 end
+end Stacks

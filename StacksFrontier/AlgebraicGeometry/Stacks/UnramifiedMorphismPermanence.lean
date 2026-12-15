@@ -83,15 +83,17 @@ the algebraic-space notion of Stacks 03ZH is written out qualified.
 * [Stacks Project, Tag 0CIV](https://stacks.math.columbia.edu/tag/0CIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A composite of unramified 1-morphisms of algebraic stacks over `S` is unramified, given the
 containment `hT` of the terminal scheme in the site and the implication (1) ⇒ (2) of
@@ -105,7 +107,7 @@ This is **Stacks 0CIH** at unramifiedness of morphisms of algebraic spaces: that
 under composition by **Stacks 03ZI**, and unramifiedness of a 1-morphism of algebraic stacks is
 exactly the property of Deligne–Mumford 1-morphisms that **Stacks 0CIG** induces from it. -/
 theorem isUnramified_comp
-    (hT : B.Contains (⊤_ Scheme.{u}))
+    (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hForward : ExistsEtalePresentationOfIsAbsolutelyDM.{u, w} B S hS hT)
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsUnramified B S hS f) (hg : IsUnramified B S hS g) :
@@ -131,7 +133,7 @@ an argument and the library proves as
 **Stacks 0CIV** itself, for an arbitrary 2-fibre product square, is
 `AlgebraicGeometry.Stack.isUnramified_baseChange_of_isUnramifiedOnEveryEtaleDiagram`. -/
 theorem isUnramified_baseChange
-    (hT : B.Contains (⊤_ Scheme.{u}))
+    (hT : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (_hForward : ExistsEtalePresentationOfIsAbsolutelyDM.{u, w} B S hS hT)
     {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴)
     (hf : IsUnramified B S hS f) :
@@ -144,3 +146,4 @@ theorem isUnramified_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

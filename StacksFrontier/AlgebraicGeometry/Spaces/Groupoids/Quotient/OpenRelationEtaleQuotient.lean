@@ -131,19 +131,21 @@ the site, which this file does not address.
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_bigFppfOver
 
 namespace Space
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Y : AlgebraicSpaces C S hS}
 
 /-! ### The relative square of the object space -/
@@ -343,12 +345,12 @@ end OpenRelation
 section FpqcLocal
 
 /-- Open immersions of algebraic spaces are stable under isomorphisms. -/
-private theorem openImmersionProperty_respectsIso (C : BigFppfSite.{u}) (S : Scheme.{u})
+private theorem openImmersionProperty_respectsIso (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : C.Contains S) :
     (openImmersionProperty C S hS).RespectsIso :=
   MorphismProperty.RespectsIso.inverseImage
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)))
     (ObjectProperty.ι (IsAlgebraicSpace C S hS))
 
@@ -402,7 +404,7 @@ its only forms on base,
 are themselves conditional on
 `AlgebraicGeometry.Space.IsBootstrapAlgebraicSpaceAlongFlatSurjection`, which is condition (3)
 of the tag.  Deliberately untagged, for the same reason that condition (3) is. -/
-abbrev Theorem04S6Quotient (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+abbrev Theorem04S6Quotient (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
     [HasSheafify (BigFppfOver.topology C S hS) (Type u)] : Prop :=
   ∀ (B : AlgebraicSpaces C S hS) (H : GroupoidInAlgebraicSpaces C S hS B),
     CategoryTheory.IsEquivalenceRelation (groupoidPreRelation H).target
@@ -557,7 +559,7 @@ theorem isEtale_quotientSheafToBase_of_isOpenImmersion_of_isAlgebraicSpace
       rw [← hdiageq]
       exact MorphismProperty.RespectsIso.postcomp
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme C S hS))) hsq.isoPullback.hom _ hd
     exact hdp
   exact isEtale_of_isFlat_of_isUnramified C S hS hX Y.property f hlfpBase hflatBase hunr
@@ -589,7 +591,7 @@ namespace Stack
 
 section Comparison
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {Y : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS Y)
   (hflat : Space.IsFlat C S hS G.objectsToBase.hom)
   (hlfp : Space.IsLocallyOfFinitePresentation C S hS G.objectsToBase.hom)
@@ -702,7 +704,7 @@ theorem quotientStackToQuotientSheaf_unique
   have h := congrArg
     (fun θ : (fibredCategory C S hS G.objects.obj).val ⥤ᵇ
         (fibredCategory C S hS (quotientSheafSpace G hflat hlfp hopen).obj).val =>
-      PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w) hf
+      CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ.toFunctor θ.w) hf
   rwa [natTransOfBasedFunctor_associatedMap] at h
 
 end Comparison
@@ -712,3 +714,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

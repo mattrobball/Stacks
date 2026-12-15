@@ -108,7 +108,7 @@ def fromSpecStalkClosurePoint (x'' : X) (q : PrimeSpectrum (X.presheaf.stalk x''
 `Stacks.Chow.integralComponentAt` as the vanishing ideal sheaf of the closure of a point. -/
 theorem stalkIdeal_integralComponentAt_fromSpecStalk (x'' : X)
     (q : PrimeSpectrum (X.presheaf.stalk x'')) :
-    (integralComponentAt (X.fromSpecStalk x'' q)).stalkIdeal x'' = q.asIdeal :=
+    (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt (X.fromSpecStalk x'' q)) x'') = q.asIdeal :=
   stalkIdeal_vanishingIdeal_closure_fromSpecStalk x'' q
 
 /-! ### The identification -/
@@ -129,8 +129,8 @@ def quotStalkEquivClosureStalk (x'' : X) (q : PrimeSpectrum (X.presheaf.stalk x'
       (integralComponentAt (X.fromSpecStalk x'' q)).subscheme.presheaf.stalk
         (fromSpecStalkClosurePoint x'' q) :=
   (Ideal.quotEquivOfEq (stalkIdeal_integralComponentAt_fromSpecStalk x'' q).symm).trans
-    ((integralComponentAt (X.fromSpecStalk x'' q)).subschemeStalkRingEquiv
-      (fromSpecStalkClosurePoint x'' q))
+    ((AlgebraicGeometry.Scheme.IdealSheafData.subschemeStalkRingEquiv (integralComponentAt (X.fromSpecStalk x'' q))
+      (fromSpecStalkClosurePoint x'' q)))
 
 /-- The identification carries the class of a germ to the image of that germ under the stalk map
 of the closed immersion, so it is the canonical one. -/

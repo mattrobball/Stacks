@@ -72,8 +72,8 @@ variable {X : Scheme.{u}}
 by a vanishing ideal sheaf. -/
 @[ega "I 5.2.1" "existence", ega "I 5.5.4" "more general"]
 instance isReduced_reducedInducedScheme (T : Set X) (hT : IsLocallyClosed T) :
-    IsReduced (reducedInducedScheme T hT) :=
-  inferInstanceAs (IsReduced
+    AlgebraicGeometry.IsReduced (reducedInducedScheme T hT) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced
     (Scheme.IdealSheafData.vanishingIdeal (reducedInducedClosed T hT)).subscheme)
 
 /-- The canonical morphism of the reduced induced scheme on a locally closed subset is a
@@ -85,21 +85,21 @@ instance isPreimmersion_reducedInducedInclusion (T : Set X) (hT : IsLocallyClose
 
 section Lift
 
-variable {Y : Scheme.{u}} [IsReduced Y] (T : Set X) (hT : IsLocallyClosed T) (f : Y ⟶ X)
+variable {Y : Scheme.{u}} [AlgebraicGeometry.IsReduced Y] (T : Set X) (hT : IsLocallyClosed T) (f : Y ⟶ X)
   (hf : Set.range f ⊆ T)
 
 /-- **The universal property of the reduced induced scheme on a locally closed subset.** A
 morphism `f` from a reduced scheme whose image lies in `T` factors through the reduced induced
 scheme on `T`; this is the factorization. -/
 noncomputable def reducedInducedLift : Y ⟶ reducedInducedScheme T hT :=
-  (exists_lift_reducedInduced T hT f hf).choose
+  (AlgebraicGeometry.exists_lift_reducedInduced T hT f hf).choose
 
 /-- The lift `reducedInducedLift T hT f hf` composed with the canonical immersion into `X` is `f`.
 -/
 @[reassoc (attr := simp)]
 theorem reducedInducedLift_inclusion :
     reducedInducedLift T hT f hf ≫ reducedInducedInclusion T hT = f :=
-  (exists_lift_reducedInduced T hT f hf).choose_spec
+  (AlgebraicGeometry.exists_lift_reducedInduced T hT f hf).choose_spec
 
 /-- The canonical immersion sends the image of a point `y` under the lift to `f y`. -/
 @[simp]

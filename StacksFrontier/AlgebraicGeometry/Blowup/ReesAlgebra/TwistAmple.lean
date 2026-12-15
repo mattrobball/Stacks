@@ -90,7 +90,7 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 /-- **The twisting sheaves of a blowup chart are invertible.** The Rees algebra is generated in
 degree one over an affine open of the base, so on the chart there every `𝒪(n)` is trivialized by
 the ratios of degree-one sections, whose standard opens cover the chart. -/
-public instance isInvertibleModule_twistingSheaf_reesSituation (W : X.affineOpens) (n : ℤ) :
+public instance _root_.Stacks.AlgebraicGeometry.isInvertibleModule_twistingSheaf_reesSituation (W : X.affineOpens) (n : ℤ) :
     Stacks.Ample.IsInvertibleModule (Proj ((reesSituation I).sectionRingGrading W.val))
       (ProjectiveSpectrum.Proj.twistingSheaf ((reesSituation I).sectionRingGrading W.val) n) :=
   TwistMapsInvertible.isInvertibleModule_twistingSheaf_of_adjoin _
@@ -100,7 +100,7 @@ public instance isInvertibleModule_twistingSheaf_reesSituation (W : X.affineOpen
 /-- **`𝒪(1)` is ample on a blowup chart over an affine open on which the ideal is finitely
 generated.** The chart is quasi-compact, and a degree-one section nonvanishing at a given point
 has an affine standard open as its nonvanishing locus. -/
-public theorem isAmple_twistingSheaf_reesSituation (W : X.affineOpens) (hfg : (I.ideal W).FG) :
+public theorem _root_.Stacks.AlgebraicGeometry.isAmple_twistingSheaf_reesSituation (W : X.affineOpens) (hfg : (I.ideal W).FG) :
     Stacks.Ample.IsAmple (Proj ((reesSituation I).sectionRingGrading W.val))
       (ProjectiveSpectrum.Proj.twistingSheaf ((reesSituation I).sectionRingGrading W.val) 1) := by
   have hgen := Situation.adjoin_sectionRingGrading_one_eq_top_of_isGeneratedInDegreeOne
@@ -114,7 +114,7 @@ public theorem isAmple_twistingSheaf_reesSituation (W : X.affineOpens) (hfg : (I
 /-- **The twisting sheaf `𝒪_{X'}(n)` of a blowup is invertible.** It restricts on the chart over
 an affine open of the base to the absolute `𝒪(n)` there, which is invertible, and the charts
 cover the blowup. -/
-public instance isInvertibleModule_twist_reesSituation {n : ℤ}
+public instance _root_.Stacks.AlgebraicGeometry.isInvertibleModule_twist_reesSituation {n : ℤ}
     (t : (reesSituation I).TwistTransition n) :
     Stacks.Ample.IsInvertibleModule (blowUp I) (Situation.twist t) := by
   refine TwistMapsInvertible.isInvertibleModule_of_forall_exists_isoUnit_openImmersion _
@@ -140,7 +140,7 @@ public instance isInvertibleModule_twist_reesSituation {n : ℤ}
 of finite type, glued along a transition datum `t`, is a relatively ample invertible sheaf for the
 blowup morphism: over an affine open `V` of the base the blowup is the `Proj` of the Rees
 algebra of `ℐ(V)`, the twist restricts there to the absolute `𝒪(1)`, and that is ample. -/
-public theorem isRelativelyAmple_twist_reesSituation (hI : I.IsFiniteType)
+public theorem _root_.Stacks.AlgebraicGeometry.isRelativelyAmple_twist_reesSituation (hI : (Stacks.AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I))
     (t : (reesSituation I).TwistTransition 1) :
     Stacks.RelativeAmple.IsRelativelyAmple (blowUpToBase I) (Situation.twist t) := by
   refine ⟨Stacks.Blowup.quasiCompact_blowUpToBase hI, fun V hV => ?_⟩

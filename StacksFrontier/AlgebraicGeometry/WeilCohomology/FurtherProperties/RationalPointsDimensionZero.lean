@@ -78,14 +78,14 @@ Stacks Tag 0CKV; properness and geometric integrality make `k ⟶ Γ(X, 𝒪_X)`
 clause (8) of Stacks Tag 0BUG. Both `X` and `Spec k` being affine, the naturality square
 `AlgebraicGeometry.Scheme.isoSpec_hom_naturality` writes `f` as an isomorphism composed with
 `Spec` of that isomorphism composed with an isomorphism. -/
-theorem isIso_of_topologicalKrullDim_eq_zero (k : Type u) [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isIso_of_topologicalKrullDim_eq_zero (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] [GeometricallyIntegral f]
     (hdim : topologicalKrullDim X = 0) : IsIso f := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have : IsAffine X := isAffine_of_topologicalKrullDim_eq_zero X hdim
+  have : IsAffine X := Stacks.AlgebraicGeometry.isAffine_of_topologicalKrullDim_eq_zero X hdim
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop) :=
-    isIso_globalSections_of_geometricallyIntegral k f
+    Stacks.AlgebraicGeometry.isIso_globalSections_of_geometricallyIntegral k f
   have : IsIso f.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of k)).inv f.appTop
   have hnat := Scheme.isoSpec_hom_naturality (X := X) (Y := Spec (.of k)) f
   have : IsIso (f ≫ (Spec (.of k)).isoSpec.hom) := by rw [← hnat]; infer_instance
@@ -111,10 +111,10 @@ theorem rationalPointDifferenceDivisible_zero (k : Type u) [Field k] (n : ℤ) :
     RationalPointDifferenceDivisible k n 0 := by
   unfold RationalPointDifferenceDivisible
   intro X f _ _ _ hdim x x' hx hx'
-  have : GeometricallyReduced f := geometricallyReduced_of_smooth f
+  have : GeometricallyReduced f := AlgebraicGeometry.geometricallyReduced_of_smooth f
   have : GeometricallyIntegral f :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible f
-  have : IsIso f := isIso_of_topologicalKrullDim_eq_zero k f (by simpa using hdim)
+  have : IsIso f := AlgebraicGeometry.isIso_of_topologicalKrullDim_eq_zero k f (by simpa using hdim)
   obtain rfl : x = x' := (cancel_mono f).mp (hx.trans hx'.symm)
   exact ⟨0, by rw [smul_zero]; exact sub_self _⟩
 

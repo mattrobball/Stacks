@@ -59,14 +59,16 @@ transports from the source of its argument to the target.
 * [The Stacks Project, Tag 08QB](https://stacks.math.columbia.edu/tag/08QB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open CategoryTheory.Localization CochainComplex.KFlatBifunctor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -97,7 +99,7 @@ def derivedMonoidal_commShift₂Int :
   letI := kFlatQ_isLocalization (curriedTensor A) hres
   letI := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
   letI := derivedMonoidal A hres
-  exact Functor.CommShift₂.ofIsoInt (derivedMonoidalTensorIso A hres).symm
+  exact CategoryTheory.Functor.CommShift₂.ofIsoInt (derivedMonoidalTensorIso A hres).symm
 
 include hres in
 /-- **The action of the tensor product of `D(A)` on morphisms is compatible with the commutations
@@ -113,13 +115,14 @@ theorem derivedMonoidal_tensorCommShift :
     letI := derivedMonoidal A hres
     letI := fun K : DerivedCategory A => derivedMonoidal_tensorLeft_commShift A hres K
     letI := fun L : DerivedCategory A => derivedMonoidal_tensorRight_commShift A hres L
-    TensorCommShift (DerivedCategory A) ℤ := by
+    CategoryTheory.MonoidalCategory.TensorCommShift (DerivedCategory A) ℤ := by
   let := kFlatQ_isLocalization (curriedTensor A) hres
   let := kFlatQLeft_isLocalization (curriedTensor A) (exists_kFlatLeft_quasiIso A hres)
   let := derivedMonoidal A hres
   let := derivedMonoidal_commShift₂Int A hres
-  exact TensorCommShift.of_commShift₂ (DerivedCategory A) CommShift₂Setup.int
+  exact CategoryTheory.MonoidalCategory.TensorCommShift.of_commShift₂ (DerivedCategory A) CommShift₂Setup.int
 
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

@@ -33,13 +33,15 @@ explicitly rather than as instances, so that the diagonal of the family does not
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe y z v u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{z}}
 
@@ -116,9 +118,10 @@ theorem exists_familyCechDiff₀_eq_of_baseChange {N : PresheafOfModules.{y} R} 
   obtain ⟨eW, eV, eV₃, -, -, heV, heV₃, hd₀, hd₁⟩ :=
     exists_amitsurDiff₁_data g pr₁ pr₂ s₁ s₂ s₃ A Bi (fun i => (e i).toAddEquiv) he f f₃
       hf₃ hnat₁ hnat₂ hs₁ hs₂ hs₃
-  exact N.exists_familyCechDiff₀_eq pr₁ pr₂ s₁ s₂ s₃ A (∀ i, Bi i) (N.obj (op T)) eW eV eV₃
-    heV heV₃ hd₀ hd₁ hζ
+  exact (exists_familyCechDiff₀_eq N pr₁ pr₂ s₁ s₂ s₃ A (∀ i, Bi i) (N.obj (op T)) eW eV eV₃
+    heV heV₃ hd₀ hd₁ hζ)
 
 end PresheafOfModules
 
 end
+end Stacks

@@ -173,7 +173,7 @@ index of the open complement vanishes, so the trace formula holds there uncondit
 @[expose] public noncomputable section
 
 open CategoryTheory
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 open CategoryTheory.Limits Opposite
 open scoped ZeroObject
 
@@ -580,29 +580,29 @@ public lemma finiteProjective_biprod {M N : ModuleCat.{max u v} R}
 
 /-- The finite filtered object with underlying module `M`, with `F^q = M` for `q ≤ j` and
 `F^q = 0` for `q > j`; its `j`-th graded piece is `M` and all its other graded pieces vanish. -/
-public def sky (j : ℤ) (M : ModuleCat.{max u v} R) : FiniteFilteredObject (ModuleCat.{max u v} R) :=
-  ⟨FilteredObject.single j M, Filtration.isFinite_single j M⟩
+public def sky (j : ℤ) (M : ModuleCat.{max u v} R) : CategoryTheory.FiniteFilteredObject (ModuleCat.{max u v} R) :=
+  ⟨CategoryTheory.FilteredObject.single j M, CategoryTheory.Filtration.isFinite_single j M⟩
 
 /-- The step `F^{j+1} ⟶ F^j` of a skyscraper is zero, its source being a zero object. -/
 public lemma sky_step_eq_zero (j : ℤ) (M : ModuleCat.{max u v} R) :
-    (sky.{u, v} R j M).obj.filtration.step (FilteredObject.succHom j) = 0 :=
-  (Filtration.isZero_single_obj_of_lt M (lt_add_one j)).eq_of_src _ _
+    (CategoryTheory.Filtration.step (sky.{u, v} R j M).obj.filtration (CategoryTheory.FilteredObject.succHom j)) = 0 :=
+  (CategoryTheory.Filtration.isZero_single_obj_of_lt M (lt_add_one j)).eq_of_src _ _
 
 /-- The `j`-th graded piece of the skyscraper at `j` is its underlying module. -/
 public def grSkySelf (j : ℤ) (M : ModuleCat.{max u v} R) :
-    (FiniteFilteredObject.grP j).obj (sky.{u, v} R j M) ≅ M :=
+    (CategoryTheory.FiniteFilteredObject.grP j).obj (sky.{u, v} R j M) ≅ M :=
   cokernelIsoOfEq (sky_step_eq_zero.{u, v} R j M) ≪≫ cokernelZeroIsoTarget ≪≫
-    @asIso _ _ _ _ ((Filtration.single j M).ι.app (op j))
-      (Filtration.isIso_single_ι_app j M)
+    @asIso _ _ _ _ ((CategoryTheory.Filtration.single j M).ι.app (op j))
+      (CategoryTheory.Filtration.isIso_single_ι_app j M)
 
 /-- Every graded piece of the skyscraper at `j` other than the `j`-th one vanishes. -/
 public lemma isZero_grP_sky_of_ne (j : ℤ) (M : ModuleCat.{max u v} R) (p : ℤ) (h : p ≠ j) :
-    IsZero ((FiniteFilteredObject.grP p).obj (sky.{u, v} R j M)) := by
+    IsZero ((CategoryTheory.FiniteFilteredObject.grP p).obj (sky.{u, v} R j M)) := by
   rcases lt_or_gt_of_ne h with hlt | hgt
-  · exact FilteredObject.isZero_gr_obj_of_isIso_ι_app _ (n := j) (by omega)
-      (Filtration.isIso_single_ι_app j M)
-  · exact FilteredObject.isZero_gr_obj_of_isZero _ (m := j + 1) (by omega)
-      (Filtration.isZero_single_obj_of_lt M (lt_add_one j))
+  · exact CategoryTheory.FilteredObject.isZero_gr_obj_of_isIso_ι_app _ (n := j) (by omega)
+      (CategoryTheory.Filtration.isIso_single_ι_app j M)
+  · exact CategoryTheory.FilteredObject.isZero_gr_obj_of_isZero _ (m := j + 1) (by omega)
+      (CategoryTheory.Filtration.isZero_single_obj_of_lt M (lt_add_one j))
 
 /-! ### The staircase -/
 
@@ -617,7 +617,7 @@ public lemma finiteProjective_freeRankOne :
 
 /-- The finite filtered module which is free of rank `n` with graded pieces free of rank one at
 the filtration indices `1, …, n` and zero at every other index. -/
-public def stair : ℕ → FiniteFilteredObject (ModuleCat.{max u v} R)
+public def stair : ℕ → CategoryTheory.FiniteFilteredObject (ModuleCat.{max u v} R)
   | 0 => 0
   | k + 1 => sky.{u, v} R ((k : ℤ) + 1) (freeRankOne.{u, v} R) ⊞ stair k
 
@@ -630,26 +630,26 @@ public lemma stair_succ (k : ℕ) : stair.{u, v} R (k + 1) =
 
 /-- The graded pieces of `stair R n` vanish outside the filtration indices `1, …, n`. -/
 public lemma isZero_grP_stair (n : ℕ) (p : ℤ) (h : p < 1 ∨ (n : ℤ) < p) :
-    IsZero ((FiniteFilteredObject.grP p).obj (stair.{u, v} R n)) := by
+    IsZero ((CategoryTheory.FiniteFilteredObject.grP p).obj (stair.{u, v} R n)) := by
   induction n with
-  | zero => exact (FiniteFilteredObject.grP p).map_isZero (isZero_zero _)
+  | zero => exact (CategoryTheory.FiniteFilteredObject.grP p).map_isZero (isZero_zero _)
   | succ k ih =>
-    have hsky : IsZero ((FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).obj
+    have hsky : IsZero ((CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).obj
         (sky.{u, v} R ((k : ℤ) + 1) (freeRankOne.{u, v} R))) := by
       refine isZero_grP_sky_of_ne.{u, v} R _ _ p ?_
       push_cast at h
       omega
-    have hrest : IsZero ((FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).obj
+    have hrest : IsZero ((CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).obj
         (stair.{u, v} R k)) := by
       refine ih ?_
       push_cast at h
       omega
     exact (isZero_biprod hsky hrest).of_iso
-      (addBiprodIso (FiniteFilteredObject.grP p) _ _)
+      (addBiprodIso (CategoryTheory.FiniteFilteredObject.grP p) _ _)
 
 /-- The `j`-th graded piece of `stair R n` is free of rank one for `1 ≤ j ≤ n`. -/
 public lemma grP_stair_iso (n : ℕ) (j : ℤ) (h1 : 1 ≤ j) (h2 : j ≤ (n : ℤ)) :
-    Nonempty ((FiniteFilteredObject.grP j).obj (stair.{u, v} R n) ≅ freeRankOne.{u, v} R) := by
+    Nonempty ((CategoryTheory.FiniteFilteredObject.grP j).obj (stair.{u, v} R n) ≅ freeRankOne.{u, v} R) := by
   induction n with
   | zero =>
     exfalso
@@ -659,10 +659,10 @@ public lemma grP_stair_iso (n : ℕ) (j : ℤ) (h1 : 1 ≤ j) (h2 : j ≤ (n : �
     rw [stair_succ]
     by_cases hj : j = (k : ℤ) + 1
     · subst hj
-      exact ⟨addBiprodIso (FiniteFilteredObject.grP ((k : ℤ) + 1)) _ _ ≪≫
+      exact ⟨addBiprodIso (CategoryTheory.FiniteFilteredObject.grP ((k : ℤ) + 1)) _ _ ≪≫
         biprodIsoLeft (isZero_grP_stair.{u, v} R k ((k : ℤ) + 1) (Or.inr (by omega)))
         ≪≫ grSkySelf.{u, v} R ((k : ℤ) + 1) (freeRankOne.{u, v} R)⟩
-    · refine ⟨addBiprodIso (FiniteFilteredObject.grP j) _ _ ≪≫
+    · refine ⟨addBiprodIso (CategoryTheory.FiniteFilteredObject.grP j) _ _ ≪≫
         biprodIsoRight (isZero_grP_sky_of_ne.{u, v} R _ _ j hj) ≪≫ ?_⟩
       refine (ih ?_).some
       push_cast at h2
@@ -676,12 +676,12 @@ public lemma isFilteredFiniteProjective_stair (n : ℕ) :
     intro p
     rw [stair_zero]
     exact finiteProjective_of_isZero.{u, v} R
-      ((FiniteFilteredObject.grP p).map_isZero (isZero_zero _))
+      ((CategoryTheory.FiniteFilteredObject.grP p).map_isZero (isZero_zero _))
   | succ k ih =>
     intro p
     rw [stair_succ]
     refine finiteProjective_of_iso.{u, v} R
-      (addBiprodIso (FiniteFilteredObject.grP p) _ _).symm (finiteProjective_biprod R ?_ (ih p))
+      (addBiprodIso (CategoryTheory.FiniteFilteredObject.grP p) _ _).symm (finiteProjective_biprod R ?_ (ih p))
     by_cases hp : p = (k : ℤ) + 1
     · subst hp
       exact finiteProjective_of_iso.{u, v} R
@@ -692,7 +692,7 @@ public lemma isFilteredFiniteProjective_stair (n : ℕ) :
 /-! ### The filteredPerfect -/
 
 /-- The representing complex: `stair R n` placed in cochain degree `0`. -/
-public def rep (n : ℕ) : CochainComplex (FiniteFilteredObject (ModuleCat.{max u v} R)) ℤ :=
+public def rep (n : ℕ) : CochainComplex (CategoryTheory.FiniteFilteredObject (ModuleCat.{max u v} R)) ℤ :=
   (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj (stair.{u, v} R n)
 
 /-- A complex concentrated in degree `0` is bounded on both sides. -/
@@ -710,15 +710,15 @@ public lemma rep_bounded (n : ℕ) :
 
 /-- A finite filtered object which is a zero object is filtered finite projective. -/
 public lemma isFilteredFiniteProjective_of_isZero
-    {P : FiniteFilteredObject (ModuleCat.{max u v} R)} (h : IsZero P) :
+    {P : CategoryTheory.FiniteFilteredObject (ModuleCat.{max u v} R)} (h : IsZero P) :
     IsFilteredFiniteProjective P := fun p =>
-  finiteProjective_of_isZero.{u, v} R ((FiniteFilteredObject.grP p).map_isZero h)
+  finiteProjective_of_isZero.{u, v} R ((CategoryTheory.FiniteFilteredObject.grP p).map_isZero h)
 
 /-- Filtered finite projectivity is invariant under isomorphism. -/
 public lemma isFilteredFiniteProjective_of_iso
-    {P Q : FiniteFilteredObject (ModuleCat.{max u v} R)} (e : P ≅ Q)
+    {P Q : CategoryTheory.FiniteFilteredObject (ModuleCat.{max u v} R)} (e : P ≅ Q)
     (h : IsFilteredFiniteProjective P) : IsFilteredFiniteProjective Q := fun p =>
-  finiteProjective_of_iso.{u, v} R ((FiniteFilteredObject.grP p).mapIso e) (h p)
+  finiteProjective_of_iso.{u, v} R ((CategoryTheory.FiniteFilteredObject.grP p).mapIso e) (h p)
 
 /-- Every term of the representing complex is filtered finite projective. -/
 public lemma rep_finiteProjective (n : ℕ) (i : ℤ) :
@@ -745,17 +745,17 @@ public def filteredPerfect (n : ℕ) : FilteredPerfectData.{u, v} R where
 category of the complex of `p`-th graded pieces of the representing complex. -/
 public lemma graded_iso (n : ℕ) (p : ℤ) :
     Nonempty (DerivedCategory.Q.obj
-        (((FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomologicalComplex
+        (((CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (rep.{u, v} R n)) ≅
       (CochainComplex.FilteredDerivedCategory.grDF p).obj
         (filteredPerfect.{u, v} R n).obj) := by
-  let P := ((FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomologicalComplex
+  let P := ((CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj (rep.{u, v} R n)
-  let qP := (HomotopyCategory.quotient (FiniteFilteredObject
+  let qP := (HomotopyCategory.quotient (CategoryTheory.FiniteFilteredObject
     (ModuleCat.{max u v} R)) (ComplexShape.up ℤ)).obj (rep.{u, v} R n)
   obtain ⟨e⟩ := (filteredPerfect.{u, v} R n).iso
   let η := CategoryTheory.Localization.fac
-    ((FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomotopyCategory
+    ((CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomotopyCategory
       (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (CochainComplex.FilteredDerivedCategory.grP_inverts p)
     (CochainComplex.FilteredDerivedCategory.Qh (𝒜 := ModuleCat.{max u v} R))
@@ -765,12 +765,12 @@ public lemma graded_iso (n : ℕ) (p : ℤ) :
 /-- The complex of `p`-th graded pieces of the representing complex is the `p`-th graded piece of
 `stair R n` placed in cochain degree `0`. -/
 public def repGradedIso (n : ℕ) (p : ℤ) :
-    ((FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomologicalComplex
+    ((CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (rep.{u, v} R n) ≅
       (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj
-        ((FiniteFilteredObject.grP p).obj (stair.{u, v} R n)) :=
+        ((CategoryTheory.FiniteFilteredObject.grP p).obj (stair.{u, v} R n)) :=
   (HomologicalComplex.singleMapHomologicalComplex
-    (FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p) (ComplexShape.up ℤ)
+    (CategoryTheory.FiniteFilteredObject.grP (𝒜 := ModuleCat.{max u v} R) p) (ComplexShape.up ℤ)
       (0 : ℤ)).app (stair.{u, v} R n)
 
 /-- **The vanishing.** The `p`-th graded piece of the witness in the filtered derived category

@@ -19,6 +19,7 @@ colimits is determined by its restriction to the subcategory.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits ObjectProperty Cardinal
 
 universe w v u
@@ -80,3 +81,4 @@ theorem isDense_ι : P.ι.IsDense := by
     (IsColimit.ofIsoColimit p.isColimit (Cocone.ext (Iso.refl _)))⟩
 
 end CategoryTheory.ObjectProperty
+end Stacks

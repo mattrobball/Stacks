@@ -35,7 +35,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] Stacks.SheafOfModules.preservesColimit_tensorRight_sheafTensor
   monoidalCategoryMod symmetricCategoryMod CochainComplex.symmetricCategory monoidalPreadditiveMod
   monoidalClosedMod hasTensorMod
 
@@ -61,12 +61,12 @@ private lemma comp_comp_eq_of_summand {D : Type*} [Category D] {A B C E M : D}
     ι ≫ t ≫ pt = ι' ≫ 𝟙 E := by
   rw [reassoc_of% h₁, h₂, reassoc_of% h₃, Category.comp_id]
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- `f^*` is right exact, being a left adjoint. -/
 local instance preservesFiniteColimits_pullbackTopos' : PreservesFiniteColimits f.pullbackTopos :=
@@ -108,7 +108,7 @@ theorem derivedPullbackIsoMapDerived_hom_app_Q
       (HomotopyCategory.quasiIso _ _) (pullbackToposMapDerived f)
       f.pullbackTopos.mapDerivedCategoryFactorsh.hom
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K))
-    (Functor.map_quotientCompQhIso_inv_comp_mapDerivedCategoryFactorsh_hom f.pullbackTopos K)
+    (CategoryTheory.Functor.map_quotientCompQhIso_inv_comp_mapDerivedCategoryFactorsh_hom f.pullbackTopos K)
 
 end Comparison
 
@@ -136,7 +136,7 @@ theorem mapHomologicalComplex_μ_pullbackTopos_comp_pullbackToposTensorTotalIso_
   let := pullbackToposMonoidal f hmos
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
   refine HomologicalComplex.mapBifunctor.hom_ext (fun p q hpq => ?_)
-  have h₁ := Functor.ι_mapHomologicalComplexTensorator_hom f.pullbackTopos K L p q n hpq
+  have h₁ := CategoryTheory.Functor.ι_mapHomologicalComplexTensorator_hom f.pullbackTopos K L p q n hpq
   have h₂ := ι_pullbackToposTensorTotalIso_hom f hmos K L p q n hpq
   have h₃ : Functor.LaxMonoidal.μ f.pullbackTopos (K.X p) (L.X q) ≫
       pullbackToposTensorMapDeg f hmos K L p q = 𝟙 _ := by

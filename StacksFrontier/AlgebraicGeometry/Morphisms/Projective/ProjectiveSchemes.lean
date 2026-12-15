@@ -124,13 +124,15 @@ the integral models, and the embedding over `S` is its base change.
 * [Stacks Project, Tag 0891](https://stacks.math.columbia.edu/tag/0891)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -139,7 +141,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- A scheme **has an ample invertible sheaf** when some invertible sheaf of modules on it is
 ample in the sense of [Stacks, Tag 01PS]. This is the hypothesis on the base throughout
 [Stacks, Section 0B44]. -/
-def HasAmpleInvertibleSheaf (S : Scheme.{u}) : Prop :=
+def HasAmpleInvertibleSheaf (S : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∃ (L : S.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible S.toRingedSpace.presheaf
       (structureSheafRing
@@ -153,7 +155,7 @@ which `AlgebraicGeometry.isProjective_tfae_seven_of_exists_isAmple` is stated at
 with no hypothesis by `Stacks.AmpleBridge.isAmple_iff_isAmple`, and the two invertibility
 classes are one constant with proof-irrelevant sheaf conditions, so the witness transports
 unchanged. -/
-theorem hasAmpleInvertibleSheaf_iff (S : Scheme.{u}) : HasAmpleInvertibleSheaf.{u} S ↔
+theorem hasAmpleInvertibleSheaf_iff (S : AlgebraicGeometry.Scheme.{u}) : HasAmpleInvertibleSheaf.{u} S ↔
     ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M := by
@@ -170,7 +172,7 @@ sheaf, a morphism is projective if and only if it is H-projective.
 
 This is `AlgebraicGeometry.isProjective_tfae_seven_of_exists_isAmple`, the unconditional part of
 Tag 0B45, read between its first two entries. -/
-theorem isProjective_iff_isProjectiveMorphism_of_hasAmpleInvertibleSheaf {X S : Scheme.{u}}
+theorem isProjective_iff_isProjectiveMorphism_of_hasAmpleInvertibleSheaf {X S : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (hS : HasAmpleInvertibleSheaf.{u} S) :
     IsProjective f ↔ IsProjectiveMorphism f :=
   (isProjective_tfae_seven_of_exists_isAmple f ((hasAmpleInvertibleSheaf_iff S).mp hS)).out 1 2
@@ -183,9 +185,9 @@ This is `AlgebraicGeometry.isProjective_tfae_seven_of_exists_isAmple` read betwe
 fifth entries, with `AlgebraicGeometry.hasAmpleInvertibleSheaf_iff` putting the ample sheaf on
 the source into the spelling of this file. -/
 @[sga "6 VIII 3.1" "more general"]
-theorem isProjective_iff_isProper_and_hasAmpleInvertibleSheaf {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isProjective_iff_isProper_and_hasAmpleInvertibleSheaf {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hS : HasAmpleInvertibleSheaf.{u} S) :
-    IsProjective f ↔ IsProper f ∧ HasAmpleInvertibleSheaf.{u} X :=
+    IsProjective f ↔ AlgebraicGeometry.IsProper f ∧ HasAmpleInvertibleSheaf.{u} X :=
   ((isProjective_tfae_seven_of_exists_isAmple f
       ((hasAmpleInvertibleSheaf_iff S).mp hS)).out 1 5).trans
     (and_congr_right fun _ => (hasAmpleInvertibleSheaf_iff X).symm)
@@ -197,9 +199,9 @@ H-projective, and if and only if it is proper with source carrying an ample inve
 This is the shape in which the clauses below need the criteria, since each applies them at more
 than one base; `AlgebraicGeometry.projectiveCriteriaOverAmpleBase` proves it. -/
 def ProjectiveCriteriaOverAmpleBase : Prop :=
-  ∀ {X S : Scheme.{u}} (f : X ⟶ S), HasAmpleInvertibleSheaf S →
+  ∀ {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S), HasAmpleInvertibleSheaf S →
     (IsProjective f ↔ IsProjectiveMorphism f) ∧
-      (IsProjective f ↔ IsProper f ∧ HasAmpleInvertibleSheaf X)
+      (IsProjective f ↔ AlgebraicGeometry.IsProper f ∧ HasAmpleInvertibleSheaf X)
 
 /-- **Stacks Project, Tag 0B45, conditions (1), (2) and (5) over a base with an ample invertible
 sheaf, with nothing assumed.** The two criteria above, packaged in the quantified form. -/
@@ -210,18 +212,18 @@ theorem projectiveCriteriaOverAmpleBase : ProjectiveCriteriaOverAmpleBase.{u} :=
 /-! ### The category `P_S` -/
 
 /-- The property, of a scheme over `S`, of being projective over `S`. -/
-def projectiveOver (S : Scheme.{u}) : ObjectProperty (Over S) :=
+def projectiveOver (S : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (Over S) :=
   fun X => IsProjective X.hom
 
 /-- **`P_S` of [Stacks, Tag 0B46]**: the full subcategory of the category of schemes over `S`
 whose objects are projective over `S`. -/
-abbrev ProjectiveSchemesOver (S : Scheme.{u}) :=
+abbrev ProjectiveSchemesOver (S : AlgebraicGeometry.Scheme.{u}) :=
   (projectiveOver S).FullSubcategory
 
 /-- Projectivity over the base is invariant under isomorphism of schemes over the base: an
 isomorphism in `Over S` is an isomorphism of the sources compatible with the structure
 morphisms. -/
-instance projectiveOver_isClosedUnderIsomorphisms (S : Scheme.{u}) :
+instance projectiveOver_isClosedUnderIsomorphisms (S : AlgebraicGeometry.Scheme.{u}) :
     (projectiveOver S).IsClosedUnderIsomorphisms where
   of_iso {X Y} e hX := by
     have : IsIso e.inv.left := (inferInstance : IsIso ((Over.forget S).map e.inv))
@@ -241,7 +243,7 @@ The object part is the first assertion of Tag 02V6,
 assumed. -/
 @[stacks 0B46 "base change"]
 def ProjectiveSchemesOver.baseChange
-    {S S' : Scheme.{u}} (g : S' ⟶ S) : ProjectiveSchemesOver S ⥤ ProjectiveSchemesOver S' :=
+    {S S' : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) : ProjectiveSchemesOver S ⥤ ProjectiveSchemesOver S' :=
   ObjectProperty.lift (projectiveOver S') ((projectiveOver S).ι ⋙ Over.pullback g) fun X =>
     IsProjective.of_isPullback (IsPullback.of_hasPullback X.obj.hom g).flip X.property
 
@@ -257,7 +259,7 @@ condition (5) read backwards at the base `S` returns projectivity of `g ≫ f`. 
 part of the unconditional cycle of Tag 0B45, so nothing is assumed. -/
 @[stacks 0B46 "composition"]
 theorem isProjective_comp_of_hasAmpleInvertibleSheaf
-    {X Y S : Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ S)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X) (f : X ⟶ S)
     (hS : HasAmpleInvertibleSheaf S) (hf : IsProjective f) (hg : IsProjective g) :
     IsProjective (g ≫ f) := by
   obtain ⟨hfproper, hX⟩ := (isProjective_iff_isProper_and_hasAmpleInvertibleSheaf f hS).mp hf
@@ -275,7 +277,7 @@ The source's proof: the projection `X ×_S Y ⟶ Y` is a base change of `f`, hen
 clause (1), and clause (2) composes it with `g`. -/
 @[stacks 0B46 "fibre products"]
 theorem isProjective_pullback_snd_comp
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     (hS : HasAmpleInvertibleSheaf S) (hf : IsProjective f) (hg : IsProjective g) :
     IsProjective (pullback.snd f g ≫ g) :=
   isProjective_comp_of_hasAmpleInvertibleSheaf _ _ hS hg
@@ -291,7 +293,7 @@ degree one over `ℤ` by the `N + 1` elements `T₀, …, Tₙ, 0, …, 0`, so t
 `Proj ℤ[T₀, …, T_N]` is defined everywhere and is a closed immersion. -/
 theorem exists_isClosedImmersion_projectiveSpaceAtUniverse {n N : ℕ} (hnN : n ≤ N) :
     ∃ e : projectiveSpaceAtUniverse.{u} n ⟶ projectiveSpaceAtUniverse.{u} N,
-      IsClosedImmersion e := by
+      AlgebraicGeometry.IsClosedImmersion e := by
   let R := ULift.{u} ℤ
   let x : Fin (N + 1) → MvPolynomial (Fin (n + 1)) R := fun k =>
     MvPolynomial.X ⟨min (k : ℕ) n, by omega⟩
@@ -309,26 +311,26 @@ theorem exists_isClosedImmersion_projectiveSpaceAtUniverse {n N : ℕ} (hnN : n 
 
 /-- **`ℙⁿ_S` is a closed subscheme of `ℙᴺ_S` over `S`** when `n ≤ N`: the base change along
 `S ⟶ Spec ℤ` of the linear embedding of the integral models. -/
-theorem exists_isClosedImmersion_projectiveSpaceOver (S : Scheme.{u}) {n N : ℕ} (hnN : n ≤ N) :
-    ∃ e : projectiveSpaceOver n S ⟶ projectiveSpaceOver N S, IsClosedImmersion e ∧
+theorem exists_isClosedImmersion_projectiveSpaceOver (S : AlgebraicGeometry.Scheme.{u}) {n N : ℕ} (hnN : n ≤ N) :
+    ∃ e : projectiveSpaceOver n S ⟶ projectiveSpaceOver N S, AlgebraicGeometry.IsClosedImmersion e ∧
       e ≫ (projectiveSpaceOver N S ↘ S) = (projectiveSpaceOver n S ↘ S) := by
   obtain ⟨i, hi⟩ := exists_isClosedImmersion_projectiveSpaceAtUniverse.{u} hnN
-  have : MorphismProperty.IsStableUnderComposition @IsClosedImmersion :=
-    ⟨fun a c ha hc => @IsClosedImmersion.comp _ _ _ a c ha hc⟩
+  have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsClosedImmersion :=
+    ⟨fun a c ha hc => @AlgebraicGeometry.IsClosedImmersion.comp _ _ _ a c ha hc⟩
   refine ⟨pullback.map (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n))
       (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} N)) (𝟙 S) i (𝟙 _)
       (by simp) (by simp), ?_, ?_⟩
-  · exact MorphismProperty.pullbackMap (P := @IsClosedImmersion) inferInstance hi
+  · exact MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsClosedImmersion) inferInstance hi
       (Category.id_comp _).symm (by simp)
   · exact (pullback.lift_fst _ _ _).trans (Category.comp_id _)
 
 /-- **A closed immersion into `ℙⁿ_S` over `S` can be enlarged to one into `ℙᴺ_S`** for any
 `N ≥ n`, by composing with the linear embedding. This is what lets the witnesses of
 H-projectivity of two morphisms be compared inside one projective space. -/
-theorem exists_isClosedImmersion_projectiveSpaceOver_of_le {X S : Scheme.{u}} {f : X ⟶ S}
-    {n : ℕ} (i : X ⟶ projectiveSpaceOver n S) (hi : IsClosedImmersion i)
+theorem exists_isClosedImmersion_projectiveSpaceOver_of_le {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    {n : ℕ} (i : X ⟶ projectiveSpaceOver n S) (hi : AlgebraicGeometry.IsClosedImmersion i)
     (hif : i ≫ (projectiveSpaceOver n S ↘ S) = f) {N : ℕ} (hnN : n ≤ N) :
-    ∃ j : X ⟶ projectiveSpaceOver N S, IsClosedImmersion j ∧
+    ∃ j : X ⟶ projectiveSpaceOver N S, AlgebraicGeometry.IsClosedImmersion j ∧
       j ≫ (projectiveSpaceOver N S ↘ S) = f := by
   obtain ⟨e, he, heover⟩ := exists_isClosedImmersion_projectiveSpaceOver S hnN
   exact ⟨i ≫ e, inferInstance, by rw [Category.assoc, heover, hif]⟩
@@ -345,9 +347,9 @@ and quasi-affine, so `𝒪_X` is `f`-ample by Tag 0891 in the form
 condition (6) of Tag 0B45, and condition (6) ⟹ condition (1) belongs to the unconditional cycle
 of that tag. -/
 @[stacks 0B46 "finite morphisms"]
-theorem isProjective_of_isFinite_of_hasAmpleInvertibleSheaf {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsFinite f] (hS : HasAmpleInvertibleSheaf.{u} S) : IsProjective f := by
-  have h6 : IsProper f ∧
+theorem isProjective_of_isFinite_of_hasAmpleInvertibleSheaf {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsFinite f] (hS : HasAmpleInvertibleSheaf.{u} S) : IsProjective f := by
+  have h6 : AlgebraicGeometry.IsProper f ∧
       ∃ (L : X.Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
           X.ringCatSheaf.property L),
         let : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
@@ -363,7 +365,7 @@ theorem isProjective_of_isFinite_of_hasAmpleInvertibleSheaf {X S : Scheme.{u}} (
 
 /-- **The empty disjoint union is projective** over a base carrying an ample invertible sheaf. A
 morphism whose source is empty is finite, so clause (5) applies. -/
-theorem isProjective_of_isEmpty {X S : Scheme.{u}} [IsEmpty X] (f : X ⟶ S)
+theorem isProjective_of_isEmpty {X S : AlgebraicGeometry.Scheme.{u}} [IsEmpty X] (f : X ⟶ S)
     (hS : HasAmpleInvertibleSheaf.{u} S) : IsProjective f :=
   isProjective_of_isFinite_of_hasAmpleInvertibleSheaf f hS
 
@@ -377,7 +379,7 @@ finite; `ℙᴺ_S ⟶ S` is projective by Tag 01W9, so condition (5) of Tag 0B45
 invertible sheaf on `ℙᴺ_S` and clause (5) over that base makes `X ⨿ Y ⟶ ℙᴺ_S` projective; and
 clause (2) composes the two. -/
 theorem isProjective_coprod_desc
-    {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (hS : HasAmpleInvertibleSheaf S)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (hS : HasAmpleInvertibleSheaf S)
     (hf : IsProjective f) (hg : IsProjective g) : IsProjective (coprod.desc f g) := by
   obtain ⟨n, i, hi, hif⟩ :=
     (isProjective_iff_isProjectiveMorphism_of_hasAmpleInvertibleSheaf f hS).mp hf
@@ -400,7 +402,7 @@ theorem isProjective_coprod_desc
       ((isProjective_iff_isProper_and_hasAmpleInvertibleSheaf _ hS).mp hbase).2)
 
 /-- The scheme `∅` over `S` is an initial object of the category of schemes over `S`. -/
-def isInitialOverInitial (S : Scheme.{u}) :
+def isInitialOverInitial (S : AlgebraicGeometry.Scheme.{u}) :
     IsInitial (Over.mk (initial.to S) : Over S) :=
   IsInitial.ofUniqueHom (fun T => Over.homMk (initial.to T.left) (initialIsInitial.hom_ext _ _))
     fun _ _ => Over.OverMorphism.ext (initialIsInitial.hom_ext _ _)
@@ -408,7 +410,7 @@ def isInitialOverInitial (S : Scheme.{u}) :
 /-- **Binary coproducts of schemes over `S` are computed on the sources.** The disjoint union of
 the sources, with the morphism induced by the two structure morphisms, is the coproduct in the
 category of schemes over `S`. -/
-def isColimitOverBinaryCofan {S : Scheme.{u}} (A B : Over S) :
+def isColimitOverBinaryCofan {S : AlgebraicGeometry.Scheme.{u}} (A B : Over S) :
     IsColimit (BinaryCofan.mk
       (Over.homMk coprod.inl (coprod.inl_desc _ _) :
         A ⟶ Over.mk (coprod.desc A.hom B.hom))
@@ -441,7 +443,7 @@ The empty and the binary cases are `AlgebraicGeometry.isProjective_of_isEmpty` a
 `CategoryTheory.ObjectProperty.IsClosedUnderFiniteCoproducts.mk'` assembles them into every
 finite disjoint union. -/
 @[stacks 0B46 "finite disjoint unions", ega "II 5.5.6" "special case"]
-theorem projectiveOver_isClosedUnderFiniteCoproducts (S : Scheme.{u})
+theorem projectiveOver_isClosedUnderFiniteCoproducts (S : AlgebraicGeometry.Scheme.{u})
     (hS : HasAmpleInvertibleSheaf S) :
     (projectiveOver S).IsClosedUnderFiniteCoproducts := by
   have h0 : (projectiveOver S).IsClosedUnderColimitsOfShape (Discrete.{0} PEmpty) := by
@@ -480,3 +482,4 @@ proved under the source's own hypotheses. Clause (5) over the tag's own hypothes
 end AlgebraicGeometry
 
 end
+end Stacks

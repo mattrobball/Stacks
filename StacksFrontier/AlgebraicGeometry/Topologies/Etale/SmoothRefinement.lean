@@ -35,6 +35,7 @@ points of the base, whatever the universe of the original index type.
 * [Stacks Project, Tag 055V](https://stacks.math.columbia.edu/tag/055V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,25 +43,26 @@ open CategoryTheory
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 055V.** Every smooth covering of a scheme is refined by an étale
 covering. -/
 @[stacks 055V]
-public theorem exists_etale_cover_refining_smooth_cover {S : Scheme.{u}}
-    (𝒰 : S.Cover.{v} (Scheme.precoverage (@Smooth.{u}))) :
-    ∃ 𝒱 : S.Cover.{u} (Scheme.precoverage (@Etale.{u})),
+public theorem exists_etale_cover_refining_smooth_cover {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : S.Cover.{v} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}))) :
+    ∃ 𝒱 : S.Cover.{u} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u})),
       Nonempty (𝒱.toPreZeroHypercover.Hom 𝒰.toPreZeroHypercover) := by
   classical
   have hdata (s : S) : ∃ (W : EtaleNeighborhood S s) (i : 𝒰.I₀)
       (g : W.scheme ⟶ 𝒰.X i), g ≫ 𝒰.f i = W.toBase := by
-    obtain ⟨i, hs⟩ := ((Scheme.presieve₀_mem_precoverage_iff (P := @Smooth.{u})
+    obtain ⟨i, hs⟩ := ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Smooth.{u})
       𝒰.toPreZeroHypercover).mp 𝒰.mem₀).1 s
-    have : Smooth (𝒰.f i) := 𝒰.map_prop i
+    have : AlgebraicGeometry.Smooth (𝒰.f i) := 𝒰.map_prop i
     obtain ⟨W, g, hg⟩ := exists_etaleNeighborhood_lift_of_smooth (𝒰.f i) s hs
     exact ⟨W, i, g, hg⟩
   choose W i g hg using hdata
-  let 𝒱 : S.Cover.{u} (Scheme.precoverage (@Etale.{u})) :=
-    Scheme.Cover.mkOfCovers (ULift.{u} S) (fun j => (W j.down).scheme)
+  let 𝒱 : S.Cover.{u} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Etale.{u})) :=
+    AlgebraicGeometry.Scheme.Cover.mkOfCovers (ULift.{u} S) (fun j => (W j.down).scheme)
       (fun j => (W j.down).toBase) (fun s => ⟨⟨s⟩, (W s).point, (W s).map_point⟩)
       (fun j => (W j.down).etale_toBase)
   exact ⟨𝒱, ⟨⟨fun j => i j.down, fun j => g j.down, fun j => hg j.down⟩⟩⟩
@@ -68,10 +70,10 @@ public theorem exists_etale_cover_refining_smooth_cover {S : Scheme.{u}}
 /-- Every smooth covering of a scheme is refined by a jointly surjective family of étale
 morphisms with **affine** sources: replace each member of the étale refinement of Tag 055V by
 its affine open cover. -/
-public theorem exists_affine_etale_refinement_of_smooth_cover {T : Scheme.{u}}
-    (𝒰 : T.Cover.{v} (Scheme.precoverage (@Smooth.{u}))) :
-    ∃ (J : Type u) (A : J → Scheme.{u}) (p : ∀ j, A j ⟶ T),
-      (∀ j, IsAffine (A j)) ∧ (∀ j, Etale (p j)) ∧
+public theorem exists_affine_etale_refinement_of_smooth_cover {T : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : T.Cover.{v} (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}))) :
+    ∃ (J : Type u) (A : J → AlgebraicGeometry.Scheme.{u}) (p : ∀ j, A j ⟶ T),
+      (∀ j, AlgebraicGeometry.IsAffine (A j)) ∧ (∀ j, AlgebraicGeometry.Etale (p j)) ∧
         (∀ x : T, ∃ (j : J) (y : A j), (p j).base y = x) ∧
         ∀ j, ∃ (i : 𝒰.I₀) (h : A j ⟶ 𝒰.X i), h ≫ 𝒰.f i = p j := by
   obtain ⟨𝒱, ⟨H⟩⟩ := exists_etale_cover_refining_smooth_cover 𝒰
@@ -81,14 +83,15 @@ public theorem exists_affine_etale_refinement_of_smooth_cover {T : Scheme.{u}}
     fun q => inferInstance, fun q => ?_, fun x => ?_, fun q => ?_⟩
   · have := 𝒱.map_prop q.1
     infer_instance
-  · obtain ⟨j, y, hy⟩ := ((Scheme.presieve₀_mem_precoverage_iff (P := @Etale.{u})
+  · obtain ⟨j, y, hy⟩ := ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Etale.{u})
       𝒱.toPreZeroHypercover).mp 𝒱.mem₀).1 x
-    obtain ⟨k, z, hz⟩ := ((Scheme.presieve₀_mem_precoverage_iff (P := @IsOpenImmersion.{u})
+    obtain ⟨k, z, hz⟩ := ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion.{u})
       (𝒱.X j).affineCover.toPreZeroHypercover).mp (𝒱.X j).affineCover.mem₀).1 y
-    exact ⟨⟨j, k⟩, z, by rw [Scheme.Hom.comp_apply, hz, hy]⟩
+    exact ⟨⟨j, k⟩, z, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hz, hy]⟩
   · exact ⟨H.s₀ q.1, (𝒱.X q.1).affineCover.f q.2 ≫ H.h₀ q.1, by
       rw [Category.assoc, H.w₀]⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

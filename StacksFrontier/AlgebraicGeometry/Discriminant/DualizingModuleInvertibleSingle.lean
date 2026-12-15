@@ -40,7 +40,7 @@ derived category of `R`-modules.
 
 open CategoryTheory CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open scoped TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -56,7 +56,7 @@ derived category: it is isomorphic to the monoidal unit. -/
 theorem isInvertible_single_of_linearEquiv {R : Type u} [CommRing R]
     (M : ModuleCat.{u} R) (e : M ≃ₗ[R] R) :
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M) := by
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory R).choose
   let j : (DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M ≅ 𝟙_ _ :=

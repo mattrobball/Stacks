@@ -106,15 +106,17 @@ smoothness of the chart supplies.
 * [Stacks Project, Tag 0DRX](https://stacks.math.columbia.edu/tag/0DRX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -136,8 +138,8 @@ private theorem apply_eq_of_isIrreducible {α γ : Type*} [TopologicalSpace α] 
 
 /-- A smooth-local property of schemes that holds for the algebraic stack `𝒳` holds for the scheme
 underlying any smooth chart of `𝒳` by an algebraic space represented by `U`. -/
-private theorem property_of_isSmooth_of_algebraicSpaceStack (P : ObjectProperty Scheme.{u})
-    [ObjectProperty.IsLocal P (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u}))]
+private theorem property_of_isSmooth_of_algebraicSpaceStack (P : ObjectProperty AlgebraicGeometry.Scheme.{u})
+    [ObjectProperty.IsLocal P (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))]
     (𝒳 : AlgebraicStacks.{u, w} B S hS) (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS P 𝒳)
     (U : BigFppfOver B S hS)
     (a : algebraicSpaceStack.{u, w} B S hS (yoneda.obj U)
@@ -200,19 +202,19 @@ theorem dimensionAtPoint_eq_dimensionAtPoint_of_irreducible_chart
   have _ := hUirreducible
   -- The chart is Jacobson by the criteria of Stacks 04YF, that property being smooth-local.
   have hUjacobson : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U) :=
-    property_of_isSmooth_of_algebraicSpaceStack B S hS (fun X : Scheme.{u} => JacobsonSpace X)
+    property_of_isSmooth_of_algebraicSpaceStack B S hS (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
       𝒳 h𝒳Jacobson U a hasm
   have _ := hUjacobson
   -- And locally Noetherian, for the same reason.
-  have hUnoetherian : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
-    have _ : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocallyNoetherian X)
-        (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  have hUnoetherian : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    have _ : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X)
+        (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
       ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
     property_of_isSmooth_of_algebraicSpaceStack B S hS
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) 𝒳 h𝒳 U a hasm
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) 𝒳 h𝒳 U a hasm
   have _ := hUnoetherian
   have hid : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) (𝟙 (yoneda.obj U)) :=
     Space.presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj U))
   have hat : ∀ q : Space.points B S hS (yoneda.obj U),
@@ -270,9 +272,9 @@ theorem isLocallyConstant_of_isLocallyConstant_comp {α β γ : Type*} [Topologi
 
 /-- The local dimension of an irreducible, Jacobson, catenary, locally Noetherian scheme of finite
 dimension is locally constant, being constant by Stacks 0DRT. -/
-theorem isLocallyConstant_topologicalKrullDimAt_of_irreducibleSpace (X : Scheme.{u})
+theorem isLocallyConstant_topologicalKrullDimAt_of_irreducibleSpace (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] [JacobsonSpace X]
-    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [IsLocallyNoetherian X]
+    (hcat : IrreducibleClosedsCodim.IsCatenarySpace X) [AlgebraicGeometry.IsLocallyNoetherian X]
     (d : ℕ) (hX : topologicalKrullDim X = d) :
     IsLocallyConstant fun x : X => topologicalKrullDimAt X x :=
   (IsLocallyConstant.iff_exists_open _).2 fun x =>
@@ -346,7 +348,7 @@ private theorem isConstant_dimensionAtPoint_of_spaceChart
     (U : BigFppfOver B S hS) (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (hfsm : AlgebraicStacks.IsSmooth B S hS f) (hfsurj : IsSurjective B S hS f)
     (hUjac : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U))
-    (hUnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
+    (hUnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U))
     (hUcat : IrreducibleClosedsCodim.IsCatenarySpace ((BigFppfOver.toScheme B S hS).obj U))
     (g : algebraicSpaceStack.{u, w} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U) ⟶ 𝒳)
@@ -464,7 +466,7 @@ theorem isConstant_dimensionAtPoint_of_irreducibleSpace (𝒳 : AlgebraicStacks.
   obtain ⟨U, f, hfsurj, hfsm, hUnoeth, hUcat⟩ := h𝒳Catenary
   have hUjac : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U) :=
     (exists_scheme_atlas_iff_forall_scheme B S hS
-      (fun X : Scheme.{u} => JacobsonSpace X) 𝒳).1 h𝒳Jacobson U f hfsm
+      (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X) 𝒳).1 h𝒳Jacobson U f hfsm
   have hUcatsp : IrreducibleClosedsCodim.IsCatenarySpace
       ((BigFppfOver.toScheme B S hS).obj U) := hUcat.isCatenarySpace (𝟙 _)
   obtain ⟨g, hgsm, hgpt⟩ :=
@@ -478,3 +480,4 @@ theorem isConstant_dimensionAtPoint_of_irreducibleSpace (𝒳 : AlgebraicStacks.
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

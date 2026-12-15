@@ -98,7 +98,7 @@ theorem finite_preimage_singleton_of_specializes_imp_eq {X Y : Scheme.{u}} (f : 
 /-! ### The fibres of a proper dominant morphism over a point of codimension one -/
 
 variable (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral X] [IsIntegral Y] {n : ℤ}
+  (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] {n : ℤ}
 
 /-- For a dominant morphism `p : X ⟶ Y` over the base between integral schemes of the same
 delta-dimension `n`, every point of `X` above a point `y` of `Y` of codimension one has relative
@@ -114,7 +114,7 @@ theorem relativeDimension_eq_sub_one_of_mem_fibre
     {y : Y} (hy : Order.coheight y = 1) {x : X} (hx : p.base x = y) :
     relativeDimension C.dimensionFunction sX x = n - 1 := by
   have hpgen : p.base (genericPoint X) = genericPoint Y :=
-    ((tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
+    ((AlgebraicGeometry.tfae_isDominant_of_isIntegral p).out 1 2).mp (inferInstance : IsDominant p)
   have hne : x ≠ genericPoint X := by
     rintro rfl
     rw [hpgen] at hx

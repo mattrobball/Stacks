@@ -36,27 +36,30 @@ copy in `Spaces/ConstructiblePointsQuasiSeparated.lean` fixed `hZ` to
 anything.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An affine object of the site over `S` represents an absolutely quasi-separated algebraic
 space.** An affine scheme is a quasi-separated topological space, so the represented presheaf
 satisfies condition (iota) of Stacks 03JX, which gives absolute quasi-separatedness. -/
 theorem isAbsolutelyQuasiSeparated_yoneda_of_isAffine
-    (hZ : B.Contains (⊤_ Scheme.{u})) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (T : BigFppfOver B S hS)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsAbsolutelyQuasiSeparated B S hS hZ (yoneda.obj T) :=
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
   isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS (yoneda.obj T) hZ
     ⟨T, inferInstance, ⟨Functor.RepresentableBy.yoneda T⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

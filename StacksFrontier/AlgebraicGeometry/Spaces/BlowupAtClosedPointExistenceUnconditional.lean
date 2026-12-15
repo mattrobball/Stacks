@@ -28,9 +28,10 @@ needs `Stacks.RelativeProj.Situation.IsFiniteType` — is unavailable, and the p
 cardinal-arithmetic bound is what discharges them.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -64,3 +65,4 @@ theorem exists_isBlowupAtClosedPoint_unconditional (z : points B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

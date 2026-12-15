@@ -42,11 +42,13 @@ file transports them to the ring-map formulation used by `RingHom.StacksProperty
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- Local isomorphisms compose. -/
 theorem isLocalIso_stableUnderComposition :
@@ -108,3 +110,4 @@ theorem stacksPropertyIsLocal_isLocalIso :
     rwa [e] at hx'
 
 end RingHom
+end Stacks

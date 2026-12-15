@@ -125,7 +125,7 @@ private alias isSoberSpace_scheme := scheme_t0Space_and_quasiSober
 criterion: the two notions of immediate specialization are the same conjunction, written in a
 different order. -/
 private theorem isDimensionFunctionForCatenary_dimensionFunction {T : Type*}
-    [TopologicalSpace T] (d : DimensionFunction T) : IsDimensionFunctionForCatenary d := by
+    [TopologicalSpace T] (d : Stacks.TopologicalSpace.DimensionFunction T) : IsDimensionFunctionForCatenary d := by
   constructor
   · intro x y hxy hne
     exact d.strictAnti_specializes hxy hne
@@ -242,7 +242,7 @@ theorem isRegular_of_isCohenMacaulayLocalRing_stalk (C : ChowSituation.{u})
       deltaDimension C (g ≫ sX)
         ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set Y) W.property⟩ = n)
     (hZY : schemeDeltaDimension C (pullback.snd i g ≫ (g ≫ sX)) ≤ ((n - r : ℤ) : EInt))
-    (ξ : (pullback i g : Scheme.{u}))
+    (ξ : (Limits.pullback i g : Scheme.{u}))
     (hξ : relativeDimension C.dimensionFunction (g ≫ sX) ((pullback.snd i g).base ξ) = n - r)
     (hCM : letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (g ≫ sX)
       IsCohenMacaulayLocalRing (Y.presheaf.stalk ((pullback.snd i g).base ξ)))
@@ -257,11 +257,11 @@ theorem isRegular_of_isCohenMacaulayLocalRing_stalk (C : ChowSituation.{u})
       hY ((pullback.snd i g).base ξ), hξ]
     norm_num
   -- Hypothesis (3) makes `ξ` a generic point of `Z ×_X Y`, so its local ring has dimension zero.
-  have hgp : ξ ∈ genericPoints (pullback i g : Scheme.{u}) := by
+  have hgp : ξ ∈ genericPoints (Limits.pullback i g : Scheme.{u}) := by
     obtain ⟨W, hW⟩ :=
       isGenericPoint_component_of_relativeDimension_eq C (g ≫ sX) (pullback.snd i g) hZY ξ hξ
-    change closure ({ξ} : Set (pullback i g : Scheme.{u})) ∈
-      irreducibleComponents (pullback i g : Scheme.{u})
+    change closure ({ξ} : Set (Limits.pullback i g : Scheme.{u})) ∈
+      irreducibleComponents (Limits.pullback i g : Scheme.{u})
     rw [hW.def]
     exact W.property
   -- The stalk of `Z ×_X Y` at `ξ` is the quotient of `𝒪_{Y, ξ}` by the ideal.

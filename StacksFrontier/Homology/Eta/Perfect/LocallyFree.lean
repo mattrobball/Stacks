@@ -76,9 +76,9 @@ namespace EtaPow.LocallyFree
 
 open EtaPow Matrix
 
-private theorem maximalMinorIdeal_eq_span_rows
+private theorem _root_.Stacks.EtaPow.LocallyFree.maximalMinorIdeal_eq_span_rows
     {R ι : Type*} [CommRing R] {n : ℕ} (A : Matrix ι (Fin n) R) :
-    minorIdealInjective A n = Ideal.span (Set.range fun r : Fin n → ι =>
+    Stacks.minorIdealInjective A n = Ideal.span (Set.range fun r : Fin n → ι =>
       (A.submatrix r id).det) := by
   classical
   apply le_antisymm
@@ -100,7 +100,7 @@ private theorem maximalMinorIdeal_eq_span_rows
       rw [hzero]
       exact Ideal.zero_mem _
 
-private theorem mul_adjugate_submatrix_apply
+private theorem _root_.Stacks.EtaPow.LocallyFree.mul_adjugate_submatrix_apply
     {R ι : Type*} [CommRing R] {n : ℕ} (A : Matrix ι (Fin n) R)
     (r : Fin n → ι) (i : ι) (j : Fin n) :
     (A * (A.submatrix r id).adjugate) i j =
@@ -128,14 +128,14 @@ private theorem mul_adjugate_submatrix_apply
   intro k _
   rw [Matrix.adjugate_apply]
 
-private theorem regular_smul_pi_injective
+private theorem _root_.Stacks.EtaPow.LocallyFree.regular_smul_pi_injective
     {A ι : Type*} [CommRing A] (f : A) (hf : IsRegular f) :
     Function.Injective (fun x : ι → A => f • x) := by
   intro x y h
   ext j
   exact hf.left (congrFun h j)
 
-private theorem exists_retraction_of_regular_smul
+private theorem _root_.Stacks.EtaPow.LocallyFree.exists_retraction_of_regular_smul
     {R ι : Type*} [CommRing R] (K : Submodule R (ι → R))
     (g : R) (hg : IsRegular g) (H : (ι → R) →ₗ[R] (ι → R))
     (hdiv : ∀ x j, H x j ∈ Ideal.span {g})
@@ -151,7 +151,7 @@ private theorem exists_retraction_of_regular_smul
   have hp (x : ι → R) : g • p x = H x := by
     ext j
     exact (hd x j).choose_spec
-  have hinj := regular_smul_pi_injective (ι := ι) g hg
+  have hinj := Stacks.EtaPow.LocallyFree.regular_smul_pi_injective (ι := ι) g hg
   let P : (ι → R) →ₗ[R] (ι → R) :=
     { toFun := p
       map_add' := fun x y => hinj (by dsimp only; rw [smul_add, hp, hp, hp, map_add])
@@ -160,12 +160,12 @@ private theorem exists_retraction_of_regular_smul
   ext x j
   exact congrFun (hinj ((hp x).trans (hfix x x.property))) j
 
-private theorem exists_retraction_of_maximalMinorIdeal_isPrincipal
+private theorem _root_.Stacks.EtaPow.LocallyFree.exists_retraction_of_maximalMinorIdeal_isPrincipal
     {R ι : Type*} [CommRing R] [Finite ι] {n : ℕ}
     (A : Matrix ι (Fin n) R) (K : Submodule R (ι → R))
     (f : R) (hf : IsRegular f)
-    (hI : (minorIdealInjective A n).IsPrincipal)
-    (hpow : f ^ n ∈ minorIdealInjective A n)
+    (hI : (Stacks.minorIdealInjective A n).IsPrincipal)
+    (hpow : f ^ n ∈ Stacks.minorIdealInjective A n)
     (hAK : LinearMap.range A.mulVecLin ≤ K)
     (hKA : ∀ x ∈ K, f • x ∈ LinearMap.range A.mulVecLin)
     (hsat : ∀ g : R, IsRegular g → ∀ x, g • x ∈ K → x ∈ K) :
@@ -173,15 +173,15 @@ private theorem exists_retraction_of_maximalMinorIdeal_isPrincipal
   classical
   let := hI
   let := Fintype.ofFinite ι
-  let g := Submodule.IsPrincipal.generator (minorIdealInjective A n)
-  have hIg : minorIdealInjective A n = Ideal.span {g} :=
+  let g := Submodule.IsPrincipal.generator (Stacks.minorIdealInjective A n)
+  have hIg : Stacks.minorIdealInjective A n = Ideal.span {g} :=
     (Ideal.span_singleton_generator _).symm
   have hg : IsRegular g := by
     obtain ⟨a, ha⟩ := Ideal.mem_span_singleton.mp (hIg ▸ hpow)
     exact IsRegular.of_mul_left (ha ▸ hf.pow n)
   let Δ (r : Fin n → ι) := (A.submatrix r id).det
   have hspan : Ideal.span (Set.range Δ) = Ideal.span {g} :=
-    (maximalMinorIdeal_eq_span_rows A).symm.trans hIg
+    (Stacks.EtaPow.LocallyFree.maximalMinorIdeal_eq_span_rows A).symm.trans hIg
   have hgm : g ∈ Submodule.span R (Set.range Δ) := by
     change g ∈ Ideal.span (Set.range Δ)
     rw [hspan]
@@ -198,7 +198,7 @@ private theorem exists_retraction_of_maximalMinorIdeal_isPrincipal
       Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mulVec]
     rfl
   let H : (ι → R) →ₗ[R] (ι → R) := ∑ r, c r • L r
-  apply exists_retraction_of_regular_smul K g hg H
+  apply Stacks.EtaPow.LocallyFree.exists_retraction_of_regular_smul K g hg H
   · intro x j
     change (∑ r, c r • L r) x j ∈ _
     simp only [LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply,
@@ -210,7 +210,7 @@ private theorem exists_retraction_of_maximalMinorIdeal_isPrincipal
     apply Ideal.sum_mem
     intro k _
     apply Ideal.mul_mem_right
-    rw [mul_adjugate_submatrix_apply]
+    rw [Stacks.EtaPow.LocallyFree.mul_adjugate_submatrix_apply]
     rw [← hspan]
     exact Ideal.subset_span ⟨Function.update r k j, rfl⟩
   · intro x
@@ -238,40 +238,40 @@ private theorem exists_retraction_of_maximalMinorIdeal_isPrincipal
     have hh := congrFun hHx j
     simpa only [map_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm g f] using hh
 
-private noncomputable def boundary {A U V : Type*} [CommRing A]
+private noncomputable def _root_.Stacks.EtaPow.LocallyFree.boundary {A U V : Type*} [CommRing A]
     [AddCommGroup U] [Module A U] [AddCommGroup V] [Module A V]
     (f : A) (d : U →ₗ[A] V) (i : ℤ) :
-    fpowSub f U i × fpowSub f V (i + 1) →ₗ[A] Loc f V where
-  toFun p := fLoc f d p.1 - p.2
+    Stacks.EtaPow.fpowSub f U i × Stacks.EtaPow.fpowSub f V (i + 1) →ₗ[A] Stacks.EtaPow.Loc f V where
+  toFun p := Stacks.EtaPow.fLoc f d p.1 - p.2
   map_add' p q := by
     simp
     abel
   map_smul' a p := by simp [smul_sub]
 
-private noncomputable def etaKerEquiv {A U V : Type*} [CommRing A]
+private noncomputable def _root_.Stacks.EtaPow.LocallyFree.etaKerEquiv {A U V : Type*} [CommRing A]
     [AddCommGroup U] [Module A U] [AddCommGroup V] [Module A V]
     (f : A) (d : U →ₗ[A] V) (i : ℤ) :
-    fetaTerm f d i ≃ₗ[A] LinearMap.ker (boundary f d i) := by
-  let e : fetaTerm f d i →ₗ[A] fpowSub f U i × fpowSub f V (i + 1) :=
+    Stacks.EtaPow.fetaTerm f d i ≃ₗ[A] LinearMap.ker (Stacks.EtaPow.LocallyFree.boundary f d i) := by
+  let e : Stacks.EtaPow.fetaTerm f d i →ₗ[A] Stacks.EtaPow.fpowSub f U i × Stacks.EtaPow.fpowSub f V (i + 1) :=
     LinearMap.prod
-      (LinearMap.codRestrict (fpowSub f U i) (fetaTerm f d i).subtype
+      (LinearMap.codRestrict (Stacks.EtaPow.fpowSub f U i) (Stacks.EtaPow.fetaTerm f d i).subtype
         (fun x => x.property.1))
-      (LinearMap.codRestrict (fpowSub f V (i + 1))
-        ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.property.2))
-  have he : ∀ x, e x ∈ LinearMap.ker (boundary f d i) := by
+      (LinearMap.codRestrict (Stacks.EtaPow.fpowSub f V (i + 1))
+        ((Stacks.EtaPow.fLoc f d).comp (Stacks.EtaPow.fetaTerm f d i).subtype) (fun x => x.property.2))
+  have he : ∀ x, e x ∈ LinearMap.ker (Stacks.EtaPow.LocallyFree.boundary f d i) := by
     intro x
-    change fLoc f d x.val - fLoc f d x.val = 0
+    change Stacks.EtaPow.fLoc f d x.val - Stacks.EtaPow.fLoc f d x.val = 0
     exact sub_self _
-  let e' := LinearMap.codRestrict (LinearMap.ker (boundary f d i)) e he
+  let e' := LinearMap.codRestrict (LinearMap.ker (Stacks.EtaPow.LocallyFree.boundary f d i)) e he
   have hinj : Function.Injective e' := fun x y h => Subtype.ext <|
-    congrArg (fun z : LinearMap.ker (boundary f d i) =>
-      ((z : fpowSub f U i × fpowSub f V (i + 1)).1 : Loc f U)) h
+    congrArg (fun z : LinearMap.ker (Stacks.EtaPow.LocallyFree.boundary f d i) =>
+      ((z : Stacks.EtaPow.fpowSub f U i × Stacks.EtaPow.fpowSub f V (i + 1)).1 : Stacks.EtaPow.Loc f U)) h
   have hsurj : Function.Surjective e' := by
     intro p
-    let x : fetaTerm f d i :=
-      ⟨(p.val.1 : Loc f U), p.val.1.property, by
-        have hp : fLoc f d (p.val.1 : Loc f U) - (p.val.2 : Loc f V) = 0 := p.property
-        change fLoc f d (p.val.1 : Loc f U) ∈ fpowSub f V (i + 1)
+    let x : Stacks.EtaPow.fetaTerm f d i :=
+      ⟨(p.val.1 : Stacks.EtaPow.Loc f U), p.val.1.property, by
+        have hp : Stacks.EtaPow.fLoc f d (p.val.1 : Stacks.EtaPow.Loc f U) - (p.val.2 : Stacks.EtaPow.Loc f V) = 0 := p.property
+        change Stacks.EtaPow.fLoc f d (p.val.1 : Stacks.EtaPow.Loc f U) ∈ Stacks.EtaPow.fpowSub f V (i + 1)
         rw [sub_eq_zero.mp hp]
         exact p.val.2.property⟩
     refine ⟨x, ?_⟩
@@ -279,11 +279,11 @@ private noncomputable def etaKerEquiv {A U V : Type*} [CommRing A]
     apply Prod.ext
     · exact Subtype.ext rfl
     · apply Subtype.ext
-      have hp : fLoc f d (p.val.1 : Loc f U) - (p.val.2 : Loc f V) = 0 := p.property
+      have hp : Stacks.EtaPow.fLoc f d (p.val.1 : Stacks.EtaPow.Loc f U) - (p.val.2 : Stacks.EtaPow.Loc f V) = 0 := p.property
       exact sub_eq_zero.mp hp
   exact LinearEquiv.ofBijective e' ⟨hinj, hsurj⟩
 
-private theorem finite_projective_of_retraction
+private theorem _root_.Stacks.EtaPow.LocallyFree.finite_projective_of_retraction
     {A E W : Type*} [CommRing A]
     [AddCommGroup E] [Module A E] [AddCommGroup W] [Module A W]
     [Module.Finite A W] [Module.Projective A W]
@@ -296,39 +296,39 @@ private theorem finite_projective_of_retraction
     ⟨inclusion x, by simpa using LinearMap.congr_fun h x⟩
   exact ⟨.of_surjective retraction hr, Module.Projective.of_split inclusion retraction h⟩
 
-private noncomputable def fpowSubEquiv
+private noncomputable def _root_.Stacks.EtaPow.LocallyFree.fpowSubEquiv
     {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
-    (f : A) (i : ℤ) (hinj : Function.Injective (toLoc f M)) :
-    M ≃ₗ[A] fpowSub f M i := by
-  let e : M →ₗ[A] fpowSub f M i :=
-    LinearMap.codRestrict (fpowSub f M i) (fpowMap f M i) (by
+    (f : A) (i : ℤ) (hinj : Function.Injective (Stacks.EtaPow.toLoc f M)) :
+    M ≃ₗ[A] Stacks.EtaPow.fpowSub f M i := by
+  let e : M →ₗ[A] Stacks.EtaPow.fpowSub f M i :=
+    LinearMap.codRestrict (Stacks.EtaPow.fpowSub f M i) (Stacks.EtaPow.fpowMap f M i) (by
       intro x
-      rw [fpowSub_eq_range]
+      rw [Stacks.EtaPow.fpowSub_eq_range]
       exact ⟨x, rfl⟩)
   have heinj : Function.Injective e := fun x y hxy =>
-    hinj (fUnit_zpow_smul_injective i (congrArg Subtype.val hxy))
+    hinj (Stacks.EtaPow.fUnit_zpow_smul_injective i (congrArg Subtype.val hxy))
   have hesurj : Function.Surjective e := fun x =>
-    (mem_fpowSub.mp x.property).imp fun _ hm => Subtype.ext hm
+    (Stacks.EtaPow.mem_fpowSub.mp x.property).imp fun _ hm => Subtype.ext hm
   exact LinearEquiv.ofBijective e ⟨heinj, hesurj⟩
 
 
-private theorem fpowMap_injective
+private theorem _root_.Stacks.EtaPow.LocallyFree.fpowMap_injective
     {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
-    (f : A) (i : ℤ) (hinj : Function.Injective (toLoc f M)) :
-    Function.Injective (fpowMap f M i) :=
-  fun _ _ h => hinj (fUnit_zpow_smul_injective i h)
+    (f : A) (i : ℤ) (hinj : Function.Injective (Stacks.EtaPow.toLoc f M)) :
+    Function.Injective (Stacks.EtaPow.fpowMap f M i) :=
+  fun _ _ h => hinj (Stacks.EtaPow.fUnit_zpow_smul_injective i h)
 
-private theorem fpowMap_add_one
+private theorem _root_.Stacks.EtaPow.LocallyFree.fpowMap_add_one
     {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     (f : A) (i : ℤ) (x : M) :
-    fpowMap f M (i + 1) x = fpowMap f M i (f • x) := by
-  simp only [fpowMap_apply, ← fUnit_zpow_smul_smul,
-    fUnit_zpow_one_smul_toLoc]
+    Stacks.EtaPow.fpowMap f M (i + 1) x = Stacks.EtaPow.fpowMap f M i (f • x) := by
+  simp only [Stacks.EtaPow.fpowMap_apply, ← Stacks.EtaPow.fUnit_zpow_smul_smul,
+    Stacks.EtaPow.fUnit_zpow_one_smul_toLoc]
 
-private theorem mapMatrix_mulVecLin
+private theorem _root_.Stacks.EtaPow.LocallyFree.mapMatrix_mulVecLin
     {A : Type*} [CommRing A] {m n : ℕ} (f : A)
     (d : Matrix (Fin n) (Fin m) A) (x : Fin m → A) :
-    (mapMatrix f d).mulVecLin x = Sum.elim (f • x) (d.mulVecLin x) := by
+    (Stacks.mapMatrix f d).mulVecLin x = Sum.elim (f • x) (d.mulVecLin x) := by
   classical
   ext j
   cases j with
@@ -338,27 +338,27 @@ private theorem mapMatrix_mulVecLin
     rfl
   | inr j => rfl
 
-private theorem pow_mem_maximalMinorIdeal_mapMatrix
+private theorem _root_.Stacks.EtaPow.LocallyFree.pow_mem_maximalMinorIdeal_mapMatrix
     {A : Type*} [CommRing A] {m n : ℕ} (f : A)
     (d : Matrix (Fin n) (Fin m) A) :
-    f ^ m ∈ minorIdealInjective (mapMatrix f d) m := by
+    f ^ m ∈ Stacks.minorIdealInjective (Stacks.mapMatrix f d) m := by
   classical
   apply Ideal.subset_span
   refine ⟨Sum.inl, id, Sum.inl_injective, Function.injective_id, ?_⟩
   change f ^ m = (f • (1 : Matrix (Fin m) (Fin m) A)).det
   simp
 
-private theorem etaTerm_retraction_of_minorIdeal_isPrincipal
+private theorem _root_.Stacks.EtaPow.LocallyFree.etaTerm_retraction_of_minorIdeal_isPrincipal
     {A : Type*} [CommRing A] (f : A) (hf : IsRegular f)
     {m n : ℕ} (D : Matrix (Fin n) (Fin m) A) (i : ℤ)
-    (hI : (minorIdealInjective (mapMatrix f D) m).IsPrincipal) :
+    (hI : (Stacks.minorIdealInjective (Stacks.mapMatrix f D) m).IsPrincipal) :
     let d := D.mulVecLin
-    let E := fetaTerm f d i
-    let P := fpowSub f (Fin m → A) i
-    let Q := fpowSub f (Fin n → A) (i + 1)
+    let E := Stacks.EtaPow.fetaTerm f d i
+    let P := Stacks.EtaPow.fpowSub f (Fin m → A) i
+    let Q := Stacks.EtaPow.fpowSub f (Fin n → A) (i + 1)
     let inclusion : E →ₗ[A] P × Q := LinearMap.prod
       (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
-      (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2))
+      (LinearMap.codRestrict Q ((Stacks.EtaPow.fLoc f d).comp E.subtype) (fun x => x.property.2))
     ∃ retraction : P × Q →ₗ[A] E,
       retraction.comp inclusion = LinearMap.id := by
   classical
@@ -366,38 +366,38 @@ private theorem etaTerm_retraction_of_minorIdeal_isPrincipal
   let V := Fin n → A
   let W := (Fin m ⊕ Fin n) → A
   let d := D.mulVecLin
-  let P := fpowSub f U i
-  let Q := fpowSub f V (i + 1)
-  let E := fetaTerm f d i
-  have hU : Function.Injective (toLoc f U) := toLoc_injective_of_isSMulRegular hf.isSMulRegular
-  have hV : Function.Injective (toLoc f V) := toLoc_injective_of_isSMulRegular hf.isSMulRegular
-  let eP := fpowSubEquiv f i hU
-  let eQ := fpowSubEquiv f (i + 1) hV
+  let P := Stacks.EtaPow.fpowSub f U i
+  let Q := Stacks.EtaPow.fpowSub f V (i + 1)
+  let E := Stacks.EtaPow.fetaTerm f d i
+  have hU : Function.Injective (Stacks.EtaPow.toLoc f U) := Stacks.EtaPow.toLoc_injective_of_isSMulRegular hf.isSMulRegular
+  have hV : Function.Injective (Stacks.EtaPow.toLoc f V) := Stacks.EtaPow.toLoc_injective_of_isSMulRegular hf.isSMulRegular
+  let eP := Stacks.EtaPow.LocallyFree.fpowSubEquiv f i hU
+  let eQ := Stacks.EtaPow.LocallyFree.fpowSubEquiv f (i + 1) hV
   let eW : W ≃ₗ[A] P × Q :=
     (LinearEquiv.sumArrowLequivProdArrow _ _ A A).trans (eP.prodCongr eQ)
-  let B := boundary f d i
+  let B := Stacks.EtaPow.LocallyFree.boundary f d i
   let K := (LinearMap.ker B).comap eW.toLinearMap
   have hB (w : W) : B (eW w) =
-      fpowMap f V i (d (w ∘ Sum.inl) - f • (w ∘ Sum.inr)) := by
-    change fLoc f d (fpowMap f U i (w ∘ Sum.inl)) -
-      fpowMap f V (i + 1) (w ∘ Sum.inr) = _
-    rw [fpowMap_add_one, map_sub]
+      Stacks.EtaPow.fpowMap f V i (d (w ∘ Sum.inl) - f • (w ∘ Sum.inr)) := by
+    change Stacks.EtaPow.fLoc f d (Stacks.EtaPow.fpowMap f U i (w ∘ Sum.inl)) -
+      Stacks.EtaPow.fpowMap f V (i + 1) (w ∘ Sum.inr) = _
+    rw [Stacks.EtaPow.LocallyFree.fpowMap_add_one, map_sub]
     congr 1
-    exact (fLoc_zpow_smul d i _).trans (congrArg _ (fLoc_toLoc d _))
+    exact (Stacks.EtaPow.fLoc_zpow_smul d i _).trans (congrArg _ (Stacks.EtaPow.fLoc_toLoc d _))
   have hK (w : W) : w ∈ K ↔ d (w ∘ Sum.inl) = f • (w ∘ Sum.inr) := by
     change B (eW w) = 0 ↔ _
-    rw [hB, (fpowMap_injective f i hV).eq_iff' (map_zero _), sub_eq_zero]
-  obtain ⟨r, hr⟩ := exists_retraction_of_maximalMinorIdeal_isPrincipal
-    (mapMatrix f D) K f hf hI (pow_mem_maximalMinorIdeal_mapMatrix f D)
+    rw [hB, (Stacks.EtaPow.LocallyFree.fpowMap_injective f i hV).eq_iff' (map_zero _), sub_eq_zero]
+  obtain ⟨r, hr⟩ := Stacks.EtaPow.LocallyFree.exists_retraction_of_maximalMinorIdeal_isPrincipal
+    (Stacks.mapMatrix f D) K f hf hI (Stacks.EtaPow.LocallyFree.pow_mem_maximalMinorIdeal_mapMatrix f D)
     (by
       rintro _ ⟨x, rfl⟩
-      rw [hK, mapMatrix_mulVecLin]
+      rw [hK, Stacks.EtaPow.LocallyFree.mapMatrix_mulVecLin]
       change d (f • x) = f • d x
       exact map_smul d f x)
     (by
       intro w hw
       refine ⟨w ∘ Sum.inl, ?_⟩
-      rw [mapMatrix_mulVecLin]
+      rw [Stacks.EtaPow.LocallyFree.mapMatrix_mulVecLin]
       ext j
       cases j with
       | inl j => rfl
@@ -408,9 +408,9 @@ private theorem etaTerm_retraction_of_minorIdeal_isPrincipal
       have hh : g • d (w ∘ Sum.inl) = g • (f • (w ∘ Sum.inr)) := by
         change d (g • (w ∘ Sum.inl)) = f • (g • (w ∘ Sum.inr)) at hw
         simpa only [map_smul, smul_comm f g] using hw
-      exact regular_smul_pi_injective g hg hh)
+      exact Stacks.EtaPow.LocallyFree.regular_smul_pi_injective g hg hh)
   let eK : K ≃ₗ[A] LinearMap.ker B := eW.ofSubmodule' _
-  let eE : E ≃ₗ[A] K := (etaKerEquiv f d i).trans eK.symm
+  let eE : E ≃ₗ[A] K := (Stacks.EtaPow.LocallyFree.etaKerEquiv f d i).trans eK.symm
   let p : P × Q →ₗ[A] E := eE.symm.toLinearMap.comp (r.comp eW.symm.toLinearMap)
   refine ⟨p, ?_⟩
   apply LinearMap.ext
@@ -419,13 +419,13 @@ private theorem etaTerm_retraction_of_minorIdeal_isPrincipal
   have he : eW.symm
       (LinearMap.prod
         (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
-        (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2)) x) =
+        (LinearMap.codRestrict Q ((Stacks.EtaPow.fLoc f d).comp E.subtype) (fun x => x.property.2)) x) =
       (eE x : W) := rfl
   have hx : r (eE x) = eE x := LinearMap.congr_fun hr (eE x)
   rw [he, hx]
   exact eE.symm_apply_apply x
 
-private theorem rankAtStalk_le_of_injective
+private theorem _root_.Stacks.EtaPow.LocallyFree.rankAtStalk_le_of_injective
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     [AddCommGroup N] [Module A N] [Module.Finite A N]
     (l : M →ₗ[A] N) (hl : Function.Injective l) (p : PrimeSpectrum A) :
@@ -440,16 +440,16 @@ degree-`i` eta term is finite locally free of rank `rank C i`. Its natural map `
 into `fⁱ Cⁱ × fⁱ⁺¹ Cⁱ⁺¹` admits a linear retraction, and hence includes it as a direct
 summand. -/
 @[stacks 0F7W]
-public theorem etaTerm_finite_projective_and_split_of_idealI_isPrincipal
-    {A : Type*} [CommRing A] (C : BoundedComplex A) (f : A) (hf : IsRegular f) (i : ℤ)
-    (hI : (idealI C f i).IsPrincipal) :
+public theorem _root_.Stacks.EtaPow.LocallyFree.etaTerm_finite_projective_and_split_of_idealI_isPrincipal
+    {A : Type*} [CommRing A] (C : Stacks.BoundedComplex A) (f : A) (hf : IsRegular f) (i : ℤ)
+    (hI : (Stacks.idealI C f i).IsPrincipal) :
     let d := (C.d i).mulVecLin
-    let E := fetaTerm f d i
-    let P := fpowSub f (Fin (C.rank i) → A) i
-    let Q := fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1)
+    let E := Stacks.EtaPow.fetaTerm f d i
+    let P := Stacks.EtaPow.fpowSub f (Fin (C.rank i) → A) i
+    let Q := Stacks.EtaPow.fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1)
     let inclusion : E →ₗ[A] P × Q := LinearMap.prod
       (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
-      (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2))
+      (LinearMap.codRestrict Q ((Stacks.EtaPow.fLoc f d).comp E.subtype) (fun x => x.property.2))
     (∃ hfin : Module.Finite A E,
       letI := hfin
       ∃ hproj : Module.Projective A E,
@@ -460,22 +460,22 @@ public theorem etaTerm_finite_projective_and_split_of_idealI_isPrincipal
   let U := Fin (C.rank i) → A
   let V := Fin (C.rank (i + 1)) → A
   let d := (C.d i).mulVecLin
-  let E := fetaTerm f d i
-  let P := fpowSub f U i
-  let Q := fpowSub f V (i + 1)
+  let E := Stacks.EtaPow.fetaTerm f d i
+  let P := Stacks.EtaPow.fpowSub f U i
+  let Q := Stacks.EtaPow.fpowSub f V (i + 1)
   let inclusion : E →ₗ[A] P × Q := LinearMap.prod
     (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
-    (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2))
-  have hU : Function.Injective (toLoc f U) := toLoc_injective_of_isSMulRegular hf.isSMulRegular
-  have hV : Function.Injective (toLoc f V) := toLoc_injective_of_isSMulRegular hf.isSMulRegular
-  let eP := fpowSubEquiv f i hU
-  let eQ := fpowSubEquiv f (i + 1) hV
+    (LinearMap.codRestrict Q ((Stacks.EtaPow.fLoc f d).comp E.subtype) (fun x => x.property.2))
+  have hU : Function.Injective (Stacks.EtaPow.toLoc f U) := Stacks.EtaPow.toLoc_injective_of_isSMulRegular hf.isSMulRegular
+  have hV : Function.Injective (Stacks.EtaPow.toLoc f V) := Stacks.EtaPow.toLoc_injective_of_isSMulRegular hf.isSMulRegular
+  let eP := Stacks.EtaPow.LocallyFree.fpowSubEquiv f i hU
+  let eQ := Stacks.EtaPow.LocallyFree.fpowSubEquiv f (i + 1) hV
   have : Module.Finite A P := Module.Finite.equiv eP
   have : Module.Finite A Q := Module.Finite.equiv eQ
   have : Module.Projective A P := Module.Projective.of_equiv' eP
   have : Module.Projective A Q := Module.Projective.of_equiv' eQ
-  obtain ⟨r, hr⟩ := etaTerm_retraction_of_minorIdeal_isPrincipal f hf (C.d i) i hI
-  obtain ⟨hfin, hproj⟩ := finite_projective_of_retraction inclusion r hr
+  obtain ⟨r, hr⟩ := Stacks.EtaPow.LocallyFree.etaTerm_retraction_of_minorIdeal_isPrincipal f hf (C.d i) i hI
+  obtain ⟨hfin, hproj⟩ := Stacks.EtaPow.LocallyFree.finite_projective_of_retraction inclusion r hr
   let : Module.Finite A E := hfin
   let : Module.Projective A E := hproj
   refine ⟨⟨hfin, hproj, ?_⟩, r, hr⟩
@@ -483,26 +483,26 @@ public theorem etaTerm_finite_projective_and_split_of_idealI_isPrincipal
     (Module.rankAtStalk_eq_of_equiv eP).symm
   let upper : E →ₗ[A] P := LinearMap.codRestrict P E.subtype (fun x => x.property.1)
   have hu : Function.Injective upper := fun x y h =>
-    Subtype.ext (congrArg (fun z : P => (z : Loc f U)) h)
-  have hmem (x : U) : fpowMap f U (i + 1) x ∈ E := by
+    Subtype.ext (congrArg (fun z : P => (z : Stacks.EtaPow.Loc f U)) h)
+  have hmem (x : U) : Stacks.EtaPow.fpowMap f U (i + 1) x ∈ E := by
     constructor
-    · change fpowMap f U (i + 1) x ∈ fpowSub f U i
-      rw [fpowMap_add_one, fpowSub_eq_range]
+    · change Stacks.EtaPow.fpowMap f U (i + 1) x ∈ Stacks.EtaPow.fpowSub f U i
+      rw [Stacks.EtaPow.LocallyFree.fpowMap_add_one, Stacks.EtaPow.fpowSub_eq_range]
       exact ⟨f • x, rfl⟩
-    · change fLoc f d (fpowMap f U (i + 1) x) ∈ fpowSub f V (i + 1)
-      rw [fpowMap_apply, fLoc_zpow_smul, fLoc_toLoc]
-      exact mem_fpowSub.mpr ⟨d x, rfl⟩
-  let lower : U →ₗ[A] E := LinearMap.codRestrict E (fpowMap f U (i + 1)) hmem
+    · change Stacks.EtaPow.fLoc f d (Stacks.EtaPow.fpowMap f U (i + 1) x) ∈ Stacks.EtaPow.fpowSub f V (i + 1)
+      rw [Stacks.EtaPow.fpowMap_apply, Stacks.EtaPow.fLoc_zpow_smul, Stacks.EtaPow.fLoc_toLoc]
+      exact Stacks.EtaPow.mem_fpowSub.mpr ⟨d x, rfl⟩
+  let lower : U →ₗ[A] E := LinearMap.codRestrict E (Stacks.EtaPow.fpowMap f U (i + 1)) hmem
   have hl : Function.Injective lower := fun x y h =>
-    fpowMap_injective f (i + 1) hU (congrArg Subtype.val h)
+    Stacks.EtaPow.LocallyFree.fpowMap_injective f (i + 1) hU (congrArg Subtype.val h)
   funext p
   have : Nontrivial A := p.nontrivial
   have hUrank : Module.rankAtStalk (R := A) U p = C.rank i := by
     rw [Module.rankAtStalk_eq_finrank_of_free]
     exact Module.finrank_fin_fun A
   apply Nat.le_antisymm
-  · simpa only [hP, hUrank] using rankAtStalk_le_of_injective upper hu p
-  · simpa only [hUrank] using rankAtStalk_le_of_injective lower hl p
+  · simpa only [hP, hUrank] using Stacks.EtaPow.LocallyFree.rankAtStalk_le_of_injective upper hu p
+  · simpa only [hUrank] using Stacks.EtaPow.LocallyFree.rankAtStalk_le_of_injective lower hl p
 
 
 end EtaPow.LocallyFree
@@ -521,7 +521,7 @@ open scoped TensorProduct
 
 namespace Stacks.Eta.LocallyFreeTerms
 
-open EtaPow
+open _root_.EtaPow
 
 private lemma baseChange_ker_of_split
     {A B X Y : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -569,30 +569,30 @@ private lemma graph_ker_split
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     [AddCommGroup N] [Module A N] (f : A) (hM : IsSMulRegular M f)
     (hN : IsSMulRegular N f) (d : M →ₗ[A] N) (i : ℤ)
-    (r : fpowSub f M i × fpowSub f N (i + 1) →ₗ[A] fetaTerm f d i)
+    (r : EtaPow.fpowSub f M i × EtaPow.fpowSub f N (i + 1) →ₗ[A] EtaPow.fetaTerm f d i)
     (hr : r.comp (LinearMap.prod
-      (LinearMap.codRestrict (fpowSub f M i) (fetaTerm f d i).subtype (fun x => x.property.1))
-      (LinearMap.codRestrict (fpowSub f N (i + 1))
-        ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.property.2))) = LinearMap.id) :
-    ∃ s : M × N →ₗ[A] LinearMap.ker (graphMap f d),
-      s.comp (LinearMap.ker (graphMap f d)).subtype = LinearMap.id := by
-  let e := LinearEquiv.ofBijective (graphToEta f d i)
-    ⟨graphToEta_injective f hM hN d i, graphToEta_surjective f hN d i⟩
-  let p := (fpowEquiv f hM i).prodCongr (fpowEquiv f hN (i + 1))
+      (LinearMap.codRestrict (EtaPow.fpowSub f M i) (EtaPow.fetaTerm f d i).subtype (fun x => x.property.1))
+      (LinearMap.codRestrict (EtaPow.fpowSub f N (i + 1))
+        ((EtaPow.fLoc f d).comp (EtaPow.fetaTerm f d i).subtype) (fun x => x.property.2))) = LinearMap.id) :
+    ∃ s : M × N →ₗ[A] LinearMap.ker (EtaPow.graphMap f d),
+      s.comp (LinearMap.ker (EtaPow.graphMap f d)).subtype = LinearMap.id := by
+  let e := LinearEquiv.ofBijective (EtaPow.graphToEta f d i)
+    ⟨EtaPow.graphToEta_injective f hM hN d i, EtaPow.graphToEta_surjective f hN d i⟩
+  let p := (EtaPow.fpowEquiv f hM i).prodCongr (EtaPow.fpowEquiv f hN (i + 1))
   refine ⟨e.symm.toLinearMap.comp (r.comp p.toLinearMap), ?_⟩
   refine LinearMap.ext fun x => e.injective ?_
   change e (e.symm (r (p x.val))) = e x
   rw [e.apply_symm_apply]
   have he : p x.val =
-      (⟨(e x : Loc f M), (e x).property.1⟩,
-       ⟨fLoc f d (e x : Loc f M), (e x).property.2⟩) := by
+      (⟨(e x : EtaPow.Loc f M), (e x).property.1⟩,
+       ⟨EtaPow.fLoc f d (e x : EtaPow.Loc f M), (e x).property.2⟩) := by
     apply Prod.ext
     · exact Subtype.ext rfl
     · apply Subtype.ext
-      change fpowMap f N (i + 1) x.val.2 = fLoc f d (fpowMap f M i x.val.1)
-      rw [fpowMap_succ]
+      change EtaPow.fpowMap f N (i + 1) x.val.2 = EtaPow.fLoc f d (EtaPow.fpowMap f M i x.val.1)
+      rw [EtaPow.fpowMap_succ]
       have hx : d x.val.1 = f • x.val.2 := sub_eq_zero.mp x.property
-      simp only [fpowMap_apply, fLoc_zpow_smul, fLoc_toLoc, hx]
+      simp only [EtaPow.fpowMap_apply, EtaPow.fLoc_zpow_smul, EtaPow.fLoc_toLoc, hx]
   rw [he]
   exact LinearMap.congr_fun hr (e x)
 
@@ -600,34 +600,34 @@ private lemma fetaTerm_eq_map_graph
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     [AddCommGroup N] [Module A N] (f : A) (hN : IsSMulRegular N f)
     (d : M →ₗ[A] N) (i : ℤ) :
-    fetaTerm f d i = (LinearMap.ker (graphMap f d)).map
-      ((fpowMap f M i).comp (LinearMap.fst A M N)) := by
+    EtaPow.fetaTerm f d i = (LinearMap.ker (EtaPow.graphMap f d)).map
+      ((EtaPow.fpowMap f M i).comp (LinearMap.fst A M N)) := by
   ext x
   constructor
   · intro hx
-    obtain ⟨y, hy⟩ := graphToEta_surjective f hN d i ⟨x, hx⟩
+    obtain ⟨y, hy⟩ := EtaPow.graphToEta_surjective f hN d i ⟨x, hx⟩
     exact ⟨y.val, y.property, congrArg Subtype.val hy⟩
   · rintro ⟨y, hy, rfl⟩
-    exact (graphToEta f d i ⟨y, hy⟩).property
+    exact (EtaPow.graphToEta f d i ⟨y, hy⟩).property
 
 private lemma ambientMap_fpowMap
     {A B M P : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup M] [Module A M] [AddCommGroup P] [Module A P] [Module B P]
     [IsScalarTower A B P] (f : A) (i : ℤ) (e : B ⊗[A] M →ₗ[B] P) :
     (((LocalizedModule.map (Submonoid.powers (algebraMap A B f)) e).restrictScalars B).comp
-      (Stacks.Eta.BaseChange.psiEquiv f M).toLinearMap).comp ((fpowMap f M i).baseChange B) =
-        (fpowMap (algebraMap A B f) P i).comp e := by
+      (Stacks.Eta.BaseChange.psiEquiv f M).toLinearMap).comp ((EtaPow.fpowMap f M i).baseChange B) =
+        (EtaPow.fpowMap (algebraMap A B f) P i).comp e := by
   apply TensorProduct.AlgebraTensorModule.ext
   intro b m
-  have ht : b ⊗ₜ[A] fpowMap f M i m = b • ((1 : B) ⊗ₜ[A] fpowMap f M i m) := by
+  have ht : b ⊗ₜ[A] EtaPow.fpowMap f M i m = b • ((1 : B) ⊗ₜ[A] EtaPow.fpowMap f M i m) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   simp only [LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_toLinearMap]
   rw [ht, map_smul, ← Stacks.Eta.BaseChange.etaBCPsi_eq_psiEquiv,
     Stacks.Eta.BaseChange.etaBCPsi_fpowMap, map_smul]
-  change b • fLoc (algebraMap A B f) e
-    (fpowMap (algebraMap A B f) (B ⊗[A] M) i ((1 : B) ⊗ₜ[A] m)) = _
-  rw [fpowMap_apply, fLoc_zpow_smul, fLoc_toLoc]
-  change b • fpowMap (algebraMap A B f) P i (e ((1 : B) ⊗ₜ[A] m)) = _
+  change b • EtaPow.fLoc (algebraMap A B f) e
+    (EtaPow.fpowMap (algebraMap A B f) (B ⊗[A] M) i ((1 : B) ⊗ₜ[A] m)) = _
+  rw [EtaPow.fpowMap_apply, EtaPow.fLoc_zpow_smul, EtaPow.fLoc_toLoc]
+  change b • EtaPow.fpowMap (algebraMap A B f) P i (e ((1 : B) ⊗ₜ[A] m)) = _
   rw [← map_smul, ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 /-- A split injection stays injective after base change. -/
@@ -658,10 +658,10 @@ private lemma baseChange_graphMap_apply
     {A M N : Type*} (B : Type*) [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     (f : A) (d : M →ₗ[A] N) (z : B ⊗[A] (M × N)) :
-    LinearMap.baseChange B (graphMap f d) z =
+    LinearMap.baseChange B (EtaPow.graphMap f d) z =
       LinearMap.baseChange B d (LinearMap.baseChange B (LinearMap.fst A M N) z) -
         f • LinearMap.baseChange B (LinearMap.snd A M N) z := by
-  simp only [graphMap, LinearMap.baseChange_sub, LinearMap.baseChange_comp,
+  simp only [EtaPow.graphMap, LinearMap.baseChange_sub, LinearMap.baseChange_comp,
     LinearMap.baseChange_smul, LinearMap.sub_apply, LinearMap.comp_apply,
     LinearMap.smul_apply]
 
@@ -669,9 +669,9 @@ private lemma baseChange_graphMap_apply
 private lemma graphMap_comp_neg_inr
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     (f : A) (d : M →ₗ[A] N) :
-    (graphMap f d).comp (-(LinearMap.inr A M N)) = f • LinearMap.id := by
+    (EtaPow.graphMap f d).comp (-(LinearMap.inr A M N)) = f • LinearMap.id := by
   refine LinearMap.ext fun y => ?_
-  simp only [graphMap, LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.inr_apply, map_neg,
+  simp only [EtaPow.graphMap, LinearMap.comp_apply, LinearMap.neg_apply, LinearMap.inr_apply, map_neg,
     LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, LinearMap.fst_apply,
     LinearMap.snd_apply, map_zero, zero_sub]
   exact neg_neg _
@@ -695,8 +695,8 @@ public theorem eta_baseChange_of_idealI_isPrincipal
             freeBaseChange.toLinearMap).restrictScalars B).comp
           (Stacks.Eta.BaseChange.psiEquiv f (Fin (C.rank i) → A)).toLinearMap
       Submodule.map ambientMap
-          (Submodule.baseChange B (fetaTerm f (C.d i).mulVecLin i)) =
-        fetaTerm (algebraMap A B f)
+          (Submodule.baseChange B (EtaPow.fetaTerm f (C.d i).mulVecLin i)) =
+        EtaPow.fetaTerm (algebraMap A B f)
           ((C.baseChange (algebraMap A B)).d i).mulVecLin i := by
   intro i
   let M := Fin (C.rank i) → A
@@ -710,10 +710,10 @@ public theorem eta_baseChange_of_idealI_isPrincipal
   let eN : B ⊗[A] N ≃ₗ[B] Q := TensorProduct.piScalarRight A B B (Fin (C.rank (i + 1)))
   let e : B ⊗[A] (M × N) ≃ₗ[B] P × Q :=
     (TensorProduct.prodRight A B B M N).trans (eM.prodCongr eN)
-  let L : B ⊗[A] Loc f M →ₗ[B] Loc g P :=
+  let L : B ⊗[A] EtaPow.Loc f M →ₗ[B] EtaPow.Loc g P :=
     ((LocalizedModule.map (Submonoid.powers g) eM.toLinearMap).restrictScalars B).comp
       (Stacks.Eta.BaseChange.psiEquiv f M).toLinearMap
-  change (Submodule.baseChange B (fetaTerm f d i)).map L = fetaTerm g dB i
+  change (Submodule.baseChange B (EtaPow.fetaTerm f d i)).map L = EtaPow.fetaTerm g dB i
   have hM : IsSMulRegular M f := hf.isSMulRegular
   have hN : IsSMulRegular N f := hf.isSMulRegular
   have hQ : IsSMulRegular Q g := hg.isSMulRegular
@@ -727,10 +727,10 @@ public theorem eta_baseChange_of_idealI_isPrincipal
       eN.toLinearMap.comp ((LinearMap.snd A M N).baseChange B) :=
     TensorProduct.AlgebraTensorModule.ext fun _ _ => rfl
   have hd : eN.toLinearMap.comp (d.baseChange B) = dB.comp eM.toLinearMap :=
-    _root_.piScalarRight_mulVec (C.d i)
-  have he_graph : (graphMap g dB).comp e.toLinearMap =
-      eN.toLinearMap.comp ((graphMap f d).baseChange B) := by
-    simp only [graphMap, LinearMap.sub_comp, LinearMap.smul_comp,
+    piScalarRight_mulVec (C.d i)
+  have he_graph : (EtaPow.graphMap g dB).comp e.toLinearMap =
+      eN.toLinearMap.comp ((EtaPow.graphMap f d).baseChange B) := by
+    simp only [EtaPow.graphMap, LinearMap.sub_comp, LinearMap.smul_comp,
       LinearMap.baseChange_sub, LinearMap.baseChange_comp, LinearMap.baseChange_smul,
       LinearMap.comp_sub, LinearMap.comp_smul]
     simp only [LinearMap.comp_assoc, he_fst, he_snd]
@@ -744,27 +744,27 @@ public theorem eta_baseChange_of_idealI_isPrincipal
     exact algebraMap_smul B f _
   have hreg : IsSMulRegular (B ⊗[A] (M × N)) g :=
     .of_injective e e.injective (hg.isSMulRegular : IsSMulRegular (P × Q) g)
-  have hk : Submodule.baseChange B (LinearMap.ker (graphMap f d)) =
-      LinearMap.ker ((graphMap f d).baseChange B) := by
-    exact baseChange_ker_of_split f (graphMap f d) _ (graphMap_comp_neg_inr f d) s hs hreg
-  have hk' : (Submodule.baseChange B (LinearMap.ker (graphMap f d))).map e.toLinearMap =
-      LinearMap.ker (graphMap g dB) := by
+  have hk : Submodule.baseChange B (LinearMap.ker (EtaPow.graphMap f d)) =
+      LinearMap.ker ((EtaPow.graphMap f d).baseChange B) := by
+    exact baseChange_ker_of_split f (EtaPow.graphMap f d) _ (graphMap_comp_neg_inr f d) s hs hreg
+  have hk' : (Submodule.baseChange B (LinearMap.ker (EtaPow.graphMap f d))).map e.toLinearMap =
+      LinearMap.ker (EtaPow.graphMap g dB) := by
     rw [hk]
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      change graphMap g dB (e y) = 0
+      change EtaPow.graphMap g dB (e y) = 0
       have heq := LinearMap.congr_fun he_graph y
-      change graphMap g dB (e y) = eN ((graphMap f d).baseChange B y) at heq
-      rw [heq, show (graphMap f d).baseChange B y = 0 from hy, map_zero]
+      change EtaPow.graphMap g dB (e y) = eN ((EtaPow.graphMap f d).baseChange B y) at heq
+      rw [heq, show (EtaPow.graphMap f d).baseChange B y = 0 from hy, map_zero]
     · intro hx
       refine ⟨e.symm x, ?_, e.apply_symm_apply x⟩
       apply eN.injective
-      change eN ((graphMap f d).baseChange B (e.symm x)) = eN 0
+      change eN ((EtaPow.graphMap f d).baseChange B (e.symm x)) = eN 0
       have heq := LinearMap.congr_fun he_graph (e.symm x)
-      change graphMap g dB (e (e.symm x)) =
-        eN ((graphMap f d).baseChange B (e.symm x)) at heq
-      rw [← heq, e.apply_symm_apply, show graphMap g dB x = 0 from hx, map_zero]
+      change EtaPow.graphMap g dB (e (e.symm x)) =
+        eN ((EtaPow.graphMap f d).baseChange B (e.symm x)) at heq
+      rw [← heq, e.apply_symm_apply, show EtaPow.graphMap g dB x = 0 from hx, map_zero]
   rw [fetaTerm_eq_map_graph f hN d i, Submodule.baseChange_map,
     ← Submodule.map_comp, LinearMap.baseChange_comp, ← LinearMap.comp_assoc,
     ambientMap_fpowMap, LinearMap.comp_assoc, ← he_fst,
@@ -799,7 +799,7 @@ open scoped TensorProduct
 
 namespace Stacks.Eta.LocallyFreeTerms
 
-open EtaPow
+open _root_.EtaPow
 
 universe u
 
@@ -812,8 +812,8 @@ map `B ⊗_A (M^i)_f ⟶ (M^i ⊗_A B)_g`, namely the localization--base-change 
 `Stacks.Eta.BaseChange.psiEquiv` followed by the finite free base-change identification
 `TensorProduct.piScalarRight`.  Tag 0F7X compares the two décalage terms along it. -/
 noncomputable def ambientBaseChangeMap (C : BoundedComplex A) (f : A) (i : ℤ) :
-    B ⊗[A] Loc f (Fin (C.rank i) → A) →ₗ[B]
-      Loc (algebraMap A B f) (Fin (C.rank i) → B) :=
+    B ⊗[A] EtaPow.Loc f (Fin (C.rank i) → A) →ₗ[B]
+      EtaPow.Loc (algebraMap A B f) (Fin (C.rank i) → B) :=
   ((LocalizedModule.map (Submonoid.powers (algebraMap A B f))
       (TensorProduct.piScalarRight A B B (Fin (C.rank i))).toLinearMap).restrictScalars B).comp
     (Stacks.Eta.BaseChange.psiEquiv f (Fin (C.rank i) → A)).toLinearMap
@@ -821,9 +821,9 @@ noncomputable def ambientBaseChangeMap (C : BoundedComplex A) (f : A) (i : ℤ) 
 /-- On a generator `1 ⊗ x` the ambient comparison map is the canonical comparison map `etaBCPsi`
 of `StacksFrontier.Homology.Eta.BaseChange`, followed by the localized free base change. -/
 theorem ambientBaseChangeMap_one_tmul (C : BoundedComplex A) (f : A) (i : ℤ)
-    (x : Loc f (Fin (C.rank i) → A)) :
+    (x : EtaPow.Loc f (Fin (C.rank i) → A)) :
     ambientBaseChangeMap (B := B) C f i ((1 : B) ⊗ₜ[A] x) =
-      fLoc (algebraMap A B f)
+      EtaPow.fLoc (algebraMap A B f)
         (TensorProduct.piScalarRight A B B (Fin (C.rank i))).toLinearMap
         (Stacks.Eta.BaseChange.etaBCPsi f (Fin (C.rank i) → A) x) := by
   rw [Stacks.Eta.BaseChange.etaBCPsi_eq_psiEquiv]
@@ -834,42 +834,42 @@ multiplication by `gⁱ` on `M^i ⊗_A B`.  This is `ambientMap_fpowMap` read at
 change. -/
 theorem ambientBaseChangeMap_comp_fpowMap (C : BoundedComplex A) (f : A) (i : ℤ) :
     (ambientBaseChangeMap (B := B) C f i).comp
-        (LinearMap.baseChange B (fpowMap f (Fin (C.rank i) → A) i)) =
-      (fpowMap (algebraMap A B f) (Fin (C.rank i) → B) i).comp
+        (LinearMap.baseChange B (EtaPow.fpowMap f (Fin (C.rank i) → A) i)) =
+      (EtaPow.fpowMap (algebraMap A B f) (Fin (C.rank i) → B) i).comp
         (TensorProduct.piScalarRight A B B (Fin (C.rank i))).toLinearMap :=
   ambientMap_fpowMap f i (TensorProduct.piScalarRight A B B (Fin (C.rank i))).toLinearMap
 
 /-- On a generator `1 ⊗ x` the ambient comparison map intertwines the localized differential
 `dⁱ` of `M^•` with the localized differential of the base-changed complex. -/
 theorem ambientBaseChangeMap_fLoc_one_tmul (C : BoundedComplex A) (f : A) (i : ℤ)
-    (x : Loc f (Fin (C.rank i) → A)) :
+    (x : EtaPow.Loc f (Fin (C.rank i) → A)) :
     ambientBaseChangeMap (B := B) C f (i + 1)
-        ((1 : B) ⊗ₜ[A] fLoc f (C.d i).mulVecLin x) =
-      fLoc (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin
+        ((1 : B) ⊗ₜ[A] EtaPow.fLoc f (C.d i).mulVecLin x) =
+      EtaPow.fLoc (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin
         (ambientBaseChangeMap (B := B) C f i ((1 : B) ⊗ₜ[A] x)) := by
   rw [ambientBaseChangeMap_one_tmul, ambientBaseChangeMap_one_tmul,
     Stacks.Eta.BaseChange.etaBCPsi_fLoc]
   simp only [EtaComplex.localizedMap_comp_apply]
-  exact congrArg (fun m => fLoc (algebraMap A B f) m
+  exact congrArg (fun m => EtaPow.fLoc (algebraMap A B f) m
     (Stacks.Eta.BaseChange.etaBCPsi f (Fin (C.rank i) → A) x))
-    (_root_.piScalarRight_mulVec (C.d i))
+    (piScalarRight_mulVec (C.d i))
 
 /-- The ambient comparison map intertwines the localized differential `dⁱ` of `M^•` with the
 localized differential of the base-changed complex.  This is the compatibility that makes the
 degreewise comparisons below a map of complexes. -/
 theorem ambientBaseChangeMap_comp_fLoc (C : BoundedComplex A) (f : A) (i : ℤ) :
     (ambientBaseChangeMap (B := B) C f (i + 1)).comp
-        (LinearMap.baseChange B (fLoc f (C.d i).mulVecLin)) =
-      (fLoc (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin).comp
+        (LinearMap.baseChange B (EtaPow.fLoc f (C.d i).mulVecLin)) =
+      (EtaPow.fLoc (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin).comp
         (ambientBaseChangeMap (B := B) C f i) := by
   apply TensorProduct.AlgebraTensorModule.ext
   intro b x
   have hb : b ⊗ₜ[A] x = b • ((1 : B) ⊗ₜ[A] x) := by
     rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
   have e1 := LinearMap.map_smul ((ambientBaseChangeMap (B := B) C f (i + 1)).comp
-    (LinearMap.baseChange B (fLoc f (C.d i).mulVecLin))) b ((1 : B) ⊗ₜ[A] x)
+    (LinearMap.baseChange B (EtaPow.fLoc f (C.d i).mulVecLin))) b ((1 : B) ⊗ₜ[A] x)
   have e2 := LinearMap.map_smul
-    ((fLoc (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin).comp
+    ((EtaPow.fLoc (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin).comp
       (ambientBaseChangeMap (B := B) C f i)) b ((1 : B) ⊗ₜ[A] x)
   rw [hb, e1]
   refine Eq.trans (congrArg (fun t => b • t) ?_) e2.symm
@@ -881,8 +881,8 @@ theorem map_ambientBaseChangeMap_baseChange_fetaTerm (C : BoundedComplex A) (f :
     (hf : IsRegular f) (hg : IsRegular (algebraMap A B f))
     (hI : ∀ i : ℤ, (idealI C f i).IsPrincipal) (i : ℤ) :
     Submodule.map (ambientBaseChangeMap (B := B) C f i)
-        (Submodule.baseChange B (fetaTerm f (C.d i).mulVecLin i)) =
-      fetaTerm (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin i :=
+        (Submodule.baseChange B (EtaPow.fetaTerm f (C.d i).mulVecLin i)) =
+      EtaPow.fetaTerm (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin i :=
   eta_baseChange_of_idealI_isPrincipal C f hf hg hI i
 
 /-- **The canonical comparison map of [Stacks, Tag 0F7X] in degree `i`.** The base change of the
@@ -894,11 +894,11 @@ That the ambient comparison carries the one submodule *onto* the other is exactl
 principality hypothesis is needed already to form the corestriction. -/
 noncomputable def etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsRegular f)
     (hg : IsRegular (algebraMap A B f)) (hI : ∀ i : ℤ, (idealI C f i).IsPrincipal) (i : ℤ) :
-    (B ⊗[A] (fetaTerm f (C.d i).mulVecLin i)) →ₗ[B]
-      fetaTerm (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin i :=
+    (B ⊗[A] (EtaPow.fetaTerm f (C.d i).mulVecLin i)) →ₗ[B]
+      EtaPow.fetaTerm (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin i :=
   LinearMap.codRestrict _
     ((ambientBaseChangeMap C f i).comp
-      (LinearMap.baseChange B (fetaTerm f (C.d i).mulVecLin i).subtype))
+      (LinearMap.baseChange B (EtaPow.fetaTerm f (C.d i).mulVecLin i).subtype))
     fun x => by
       rw [← map_ambientBaseChangeMap_baseChange_fetaTerm C f hf hg hI i]
       exact Submodule.mem_map_of_mem (LinearMap.mem_range_self _ x)
@@ -910,7 +910,7 @@ theorem surjective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsR
     Function.Surjective (etaTermBaseChangeMap C f hf hg hI i) := by
   intro y
   have hy : y.val ∈ Submodule.map (ambientBaseChangeMap (B := B) C f i)
-      (Submodule.baseChange B (fetaTerm f (C.d i).mulVecLin i)) := by
+      (Submodule.baseChange B (EtaPow.fetaTerm f (C.d i).mulVecLin i)) := by
     rw [map_ambientBaseChangeMap_baseChange_fetaTerm C f hf hg hI i]
     exact y.property
   obtain ⟨z, hz, hzy⟩ := hy
@@ -937,7 +937,7 @@ theorem injective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsRe
     TensorProduct.piScalarRight A B B (Fin (C.rank i))
   let eN : B ⊗[A] N ≃ₗ[B] (Fin (C.rank (i + 1)) → B) :=
     TensorProduct.piScalarRight A B B (Fin (C.rank (i + 1)))
-  let K := LinearMap.ker (graphMap f d)
+  let K := LinearMap.ker (EtaPow.graphMap f d)
   have hinj := (bijective_prod_baseChange_fst_snd (A := A) (M := M) (N := N) B).1
   -- `g` is a nonzerodivisor on `B ⊗ N`, which is finite free over `B`
   have hNBreg : IsSMulRegular (B ⊗[A] N) (algebraMap A B f) :=
@@ -952,10 +952,10 @@ theorem injective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsRe
   have hsub := injective_baseChange_subtype_of_split B K.subtype s hs
   -- the graph map kills the base change of its kernel
   have hgraph : ∀ z : B ⊗[A] K,
-      LinearMap.baseChange B (graphMap f d) (LinearMap.baseChange B K.subtype z) = 0 := by
+      LinearMap.baseChange B (EtaPow.graphMap f d) (LinearMap.baseChange B K.subtype z) = 0 := by
     intro z
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp,
-      show (graphMap f d).comp K.subtype = 0 from LinearMap.ext fun w => w.property,
+      show (EtaPow.graphMap f d).comp K.subtype = 0 from LinearMap.ext fun w => w.property,
       LinearMap.baseChange_zero, LinearMap.zero_apply]
   -- the first component of the base-changed graph inclusion is injective
   have hfst : ∀ z w : B ⊗[A] K,
@@ -978,26 +978,26 @@ theorem injective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsRe
     simp only [LinearMap.prod_apply, Function.prod, Prod.mk.injEq]
     exact ⟨hzw, hsnd⟩
   -- the graph description of the décalage term
-  let ge : K ≃ₗ[A] fetaTerm f d i :=
-    LinearEquiv.ofBijective (graphToEta f d i)
-      ⟨graphToEta_injective f hMreg hNreg d i, graphToEta_surjective f hNreg d i⟩
+  let ge : K ≃ₗ[A] EtaPow.fetaTerm f d i :=
+    LinearEquiv.ofBijective (EtaPow.graphToEta f d i)
+      ⟨EtaPow.graphToEta_injective f hMreg hNreg d i, EtaPow.graphToEta_surjective f hNreg d i⟩
   let egbL := LinearMap.baseChange B ge.toLinearMap
   have hegbSurj : Function.Surjective egbL :=
-    (LinearEquiv.baseChange A B K (fetaTerm f d i) ge).surjective
+    (LinearEquiv.baseChange A B K (EtaPow.fetaTerm f d i) ge).surjective
   have hcomp : ∀ w : B ⊗[A] K,
       ambientBaseChangeMap (B := B) C f i
-          (LinearMap.baseChange B (fetaTerm f d i).subtype (egbL w)) =
-        fpowMap (algebraMap A B f) (Fin (C.rank i) → B) i
+          (LinearMap.baseChange B (EtaPow.fetaTerm f d i).subtype (egbL w)) =
+        EtaPow.fpowMap (algebraMap A B f) (Fin (C.rank i) → B) i
           (eM ((LinearMap.baseChange B (LinearMap.fst A M N))
             (LinearMap.baseChange B K.subtype w))) := by
     intro w
     have hge := congrArg (LinearMap.baseChange B)
-      (show (fetaTerm f d i).subtype.comp ge.toLinearMap =
-        (fpowMap f M i).comp ((LinearMap.fst A M N).comp K.subtype) from rfl)
+      (show (EtaPow.fetaTerm f d i).subtype.comp ge.toLinearMap =
+        (EtaPow.fpowMap f M i).comp ((LinearMap.fst A M N).comp K.subtype) from rfl)
     rw [LinearMap.baseChange_comp, LinearMap.baseChange_comp,
       LinearMap.baseChange_comp] at hge
-    have h1 : LinearMap.baseChange B (fetaTerm f d i).subtype (egbL w) =
-        LinearMap.baseChange B (fpowMap f M i)
+    have h1 : LinearMap.baseChange B (EtaPow.fetaTerm f d i).subtype (egbL w) =
+        LinearMap.baseChange B (EtaPow.fpowMap f M i)
           (LinearMap.baseChange B (LinearMap.fst A M N)
             (LinearMap.baseChange B K.subtype w)) := LinearMap.congr_fun hge w
     rw [h1]
@@ -1008,13 +1008,13 @@ theorem injective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsRe
   obtain ⟨w, rfl⟩ := hegbSurj x
   obtain ⟨w', rfl⟩ := hegbSurj y
   have hval : ambientBaseChangeMap (B := B) C f i
-        (LinearMap.baseChange B (fetaTerm f d i).subtype (egbL w)) =
+        (LinearMap.baseChange B (EtaPow.fetaTerm f d i).subtype (egbL w)) =
       ambientBaseChangeMap (B := B) C f i
-        (LinearMap.baseChange B (fetaTerm f d i).subtype (egbL w')) :=
+        (LinearMap.baseChange B (EtaPow.fetaTerm f d i).subtype (egbL w')) :=
     congrArg Subtype.val hxy
   rw [hcomp w, hcomp w'] at hval
   exact congrArg (fun z => egbL z) (hfst w w'
-    (eM.injective (fpowMap_injective (algebraMap A B f) hg.isSMulRegular i hval)))
+    (eM.injective (EtaPow.fpowMap_injective (algebraMap A B f) hg.isSMulRegular i hval)))
 
 /-- **[Stacks, Tag 0F7X] in degree `i`, as an isomorphism.** For a ring map `A → B` under which
 the nonzerodivisor `f` stays a nonzerodivisor, and a bounded complex `M^•` of finite free
@@ -1028,8 +1028,8 @@ ambientBaseChangeMap_comp_fLoc; they are not assembled into one isomorphism of c
 complexes here."]
 noncomputable def etaTermBaseChangeEquiv (C : BoundedComplex A) (f : A) (hf : IsRegular f)
     (hg : IsRegular (algebraMap A B f)) (hI : ∀ i : ℤ, (idealI C f i).IsPrincipal) (i : ℤ) :
-    (B ⊗[A] (fetaTerm f (C.d i).mulVecLin i)) ≃ₗ[B]
-      fetaTerm (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin i :=
+    (B ⊗[A] (EtaPow.fetaTerm f (C.d i).mulVecLin i)) ≃ₗ[B]
+      EtaPow.fetaTerm (algebraMap A B f) ((C.d i).map (algebraMap A B)).mulVecLin i :=
   LinearEquiv.ofBijective (etaTermBaseChangeMap C f hf hg hI i)
     ⟨injective_etaTermBaseChangeMap C f hf hg hI i,
       surjective_etaTermBaseChangeMap C f hf hg hI i⟩
@@ -1065,7 +1065,7 @@ namespace CategoryTheory.Limits
 
 /-- A functor which carries a pullback square to a pullback square preserves the pullback of
 its cospan: the comparison map is an isomorphism. -/
-theorem isIso_pullbackComparison_of_isPullback {C D : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Limits.isIso_pullbackComparison_of_isPullback {C D : Type*} [Category C]
     [Category D] (G : C ⥤ D) {P X Y Z : C} {p : P ⟶ X} {q : P ⟶ Y} {a : X ⟶ Z} {b : Y ⟶ Z}
     (h : IsPullback p q a b) (hG : IsPullback (G.map p) (G.map q) (G.map a) (G.map b))
     [HasPullback a b] [HasPullback (G.map a) (G.map b)] :
@@ -1083,7 +1083,7 @@ end CategoryTheory.Limits
 
 namespace Stacks.Eta.LocallyFreeTerms
 
-open EtaPow
+open _root_.EtaPow
 
 universe u
 
@@ -1115,7 +1115,7 @@ theorem isIso_pullbackComparison_extendScalars_mulVecLin (φ : A →+* B) (C : B
   let M := Fin (C.rank n) → A
   let N := Fin (C.rank (n + 1)) → A
   let d : M →ₗ[A] N := (C.d n).mulVecLin
-  let K := LinearMap.ker (graphMap f d)
+  let K := LinearMap.ker (EtaPow.graphMap f d)
   let p : ModuleCat.of A K ⟶ ModuleCat.of A M :=
     ModuleCat.ofHom ((LinearMap.fst A M N).comp K.subtype)
   let q : ModuleCat.of A K ⟶ ModuleCat.of A N :=
@@ -1150,7 +1150,7 @@ theorem isIso_pullbackComparison_extendScalars_mulVecLin (φ : A →+* B) (C : B
     refine (TensorProduct.prodRight A B B M N).injective (Prod.ext ?_ ?_)
     · exact isSMulRegular_tensor_pi (B := B) (f := f) hg _ (congrArg Prod.fst h1)
     · exact isSMulRegular_tensor_pi (B := B) (f := f) hg _ (congrArg Prod.snd h1)
-  have hker := baseChange_ker_of_split (B := B) f (graphMap f d) _ (graphMap_comp_neg_inr f d)
+  have hker := baseChange_ker_of_split (B := B) f (EtaPow.graphMap f d) _ (graphMap_comp_neg_inr f d)
     s hs hXreg
   refine CategoryTheory.Limits.isIso_pullbackComparison_of_isPullback _ hP ?_
   apply CategoryTheory.IsPullback.of_map (CategoryTheory.forget (ModuleCat B))
@@ -1178,7 +1178,7 @@ theorem isIso_pullbackComparison_extendScalars_mulVecLin (φ : A →+* B) (C : B
     have huv' : LinearMap.baseChange B d u = LinearMap.baseChange B (f • LinearMap.id) v := huv
     rw [LinearMap.baseChange_smul, LinearMap.baseChange_id, LinearMap.smul_apply,
       LinearMap.id_apply] at huv'
-    have hx0 : x ∈ LinearMap.ker (LinearMap.baseChange B (graphMap f d)) := by
+    have hx0 : x ∈ LinearMap.ker (LinearMap.baseChange B (EtaPow.graphMap f d)) := by
       rw [LinearMap.mem_ker, baseChange_graphMap_apply, hxu, hxv, huv', sub_self]
     rw [← hker] at hx0
     obtain ⟨w, hw'⟩ := hx0

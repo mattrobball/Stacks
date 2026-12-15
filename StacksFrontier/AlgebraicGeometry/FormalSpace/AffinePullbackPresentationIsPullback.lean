@@ -24,9 +24,10 @@ supplies for a morphism of affine formal algebraic spaces representable by algeb
 * [Stacks Project, Tag 0AKN](https://stacks.math.columbia.edu/tag/0AKN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -42,46 +43,46 @@ theorem exists_affine_pullback_presentation_of_isPullback
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : ∀ (U : BigAffineFppf B S hS)
-      (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj U) ⟶ Y),
       ∃ (V : BigAffineFppf B S hS)
-        (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj V) ⟶ X)
         (q : (BigAffineFppf.inclusion B S hS).obj V ⟶ (BigAffineFppf.inclusion B S hS).obj U),
-        IsPullback a ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g)
+        IsPullback a ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     (D : I ⥤ BigAffineFppf B S hS)
     (hY : Y ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     ∃ (E : I ⥤ BigAffineFppf B S hS) (p : E ⟶ D)
       (hX : X ≅ colimit
         (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))),
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))),
       (∀ i : I,
         IsPullback
           ((colimit.ι
             (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hX.inv)
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hX.inv)
           ((BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (p.app i))
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (p.app i))
           f
           ((colimit.ι
             (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hY.inv)) := by
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hY.inv)) := by
   classical
   let C := BigFppfOver B S hS
   let J := BigFppfOver.topology B S hS
   let K := BigAffineFppf.inclusion B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let D₀ := D ⋙ K
   let G := D ⋙ K ⋙ F
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let gi (i : I) : F.obj (D₀.obj i) ⟶ Y :=
     colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hY.inv
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hY.inv
   have hgi (i j : I) (g : i ⟶ j) : G.map g ≫ gi j = gi i :=
     congrArg (· ≫ hY.inv) ((colimit.cocone G).w g)
   choose V a q hpb using fun i => hf (D.obj i) (gi i)
@@ -140,7 +141,7 @@ theorem exists_affine_pullback_presentation_of_isPullback
     ι := { app i := gi i, naturality := fun i j g => hgi i j g } }
   have eY : colimit.cocone
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ cY :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ cY :=
     Cocone.ext hY.symm (fun _ => rfl)
   have hcomm : α ≫ cY.ι = cX.ι ≫ (Functor.const I).map f :=
     NatTrans.ext <| funext fun i => (hpb i).w.symm
@@ -154,7 +155,7 @@ theorem exists_affine_pullback_presentation_of_isPullback
     exact IsPullback.of_right houter hsq (hpb j)
   have hpb' (i : I) : IsPullback (cX.ι.app i) (α.app i) f (cY.ι.app i) := hpb i
   have hUY : IsUniversalColimit cY :=
-    (sheaf_filteredColimit_isUniversalColimit (C := C) (J := J) (F := G)).of_iso eY
+    (CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit (C := C) (J := J) (F := G)).of_iso eY
   have hcX : IsColimit cX :=
     (hUY (F' := E ⋙ K ⋙ F) (c' := cX) (α := α) (f := f) hcomm hα hpb').some
   let hX : X ≅ colimit (E ⋙ K ⋙ F) :=
@@ -168,3 +169,4 @@ theorem exists_affine_pullback_presentation_of_isPullback
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

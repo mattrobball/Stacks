@@ -87,7 +87,7 @@ universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 /-- The component at an object of the inverse mates correspondence: the mate of
 `β : R₁ ⋙ G ⟶ H ⋙ R₂` is the unit of the first adjunction, followed by `β` at the image of the
 object, followed by the counit of the second adjunction. -/
-theorem mateEquiv_symm_app {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
+theorem _root_.Stacks.CategoryTheory.mateEquiv_symm_app {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
     [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E] [Category.{v₄} F]
     {G : C ⥤ E} {H : D ⥤ F} {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ : E ⥤ F} {R₂ : F ⥤ E}
     (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) (β : TwoSquare R₁ H G R₂) (c : C) :
@@ -321,7 +321,7 @@ theorem isIso_topologyChangeBaseChangeMap_app
     (G : Sheaf (S.zariskiTopology.over X) (Type (max u t)))
     (hG : IsIso ((qcComparisonAdjunction.{u, w, t} S X).unit.app G)) :
     IsIso ((topologyChangeBaseChangeMap.{u, w, t} S f).app G) := by
-  rw [topologyChangeBaseChangeMap, mateEquiv_symm_app]
+  rw [topologyChangeBaseChangeMap, CategoryTheory.mateEquiv_symm_app]
   infer_instance
 
 /-- The canonical base-change map of the comparison morphisms `a_X`, `a_Y` to sheaves on the

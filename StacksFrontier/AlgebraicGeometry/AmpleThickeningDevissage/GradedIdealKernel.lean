@@ -66,7 +66,7 @@ degree-`n` component of the graded unit is moreover an epimorphism with no hypot
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open Stacks.Algebraization (idealPowerMultiple kernelSubmodule)
 
 universe u
@@ -118,10 +118,10 @@ theorem kernelSubmodule_gradedUnit_app_symmetricAlgebra {V X : Scheme.{u}} (v : 
     [IsClosedImmersion v] (L : X.Modules) [L.IsQuasicoherent] (n : ℕ) :
     kernelSubmodule
         ((Stacks.PushforwardGradedAlgebra.gradedUnit v.toLRSHom.toShHom
-          (Scheme.Modules.symmetricAlgebra X L)).app (n : ℤ)) =
-      idealPowerMultiple v.ker 1 ((Scheme.Modules.symmetricAlgebra X L).piece (n : ℤ)) :=
-  have := Scheme.Modules.isQuasicoherent_symmetricAlgebra_piece X L n
-  kernelSubmodule_gradedUnit_app v (Scheme.Modules.symmetricAlgebra X L) (n : ℤ)
+          (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X L)).app (n : ℤ)) =
+      idealPowerMultiple v.ker 1 ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X L).piece (n : ℤ)) :=
+  have := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebra_piece X L n
+  kernelSubmodule_gradedUnit_app v (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X L) (n : ℤ)
 
 end Stacks.AmpleThickeningDevissage
 

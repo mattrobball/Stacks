@@ -32,13 +32,15 @@ modules at the universe of the structure sheaf, the statement is
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{m}]
@@ -79,3 +81,4 @@ theorem isPseudoCoherentFrom_of_isPerfect_anyModuleUniverse
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

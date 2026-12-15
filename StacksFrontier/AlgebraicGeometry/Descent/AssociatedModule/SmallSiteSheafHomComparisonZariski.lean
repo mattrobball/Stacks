@@ -72,15 +72,17 @@ source's own argument at `τ = Zariski` does not use them either.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pushforward of an internal Hom out of a pullback.**  For `𝒪_S`-modules `𝓕` and an
 `𝒪`-module `𝓖` on the small Zariski site of schemes over `S`,
@@ -99,17 +101,17 @@ def restrictModuleInternalHomIso (𝓕 : S.Modules) :
       restrictModule B S hS ⋙
         Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor.{u, u, u, u}
           (Opens.grothendieckTopology ↥S) S.sheaf 𝓕 :=
-  Adjunction.rightAdjointSquareIso (associatedModuleAdjunction B S hS)
+  CategoryTheory.Adjunction.rightAdjointSquareIso (associatedModuleAdjunction B S hS)
     ((Stacks.SheafOfModules.InternalHom.sheafTensorRightHomAdjunction S.sheaf 𝓕).ofNatIsoLeft
-      (Functor.tensorRightOfBifunctorUncurryIso
+      (CategoryTheory.Functor.tensorRightOfBifunctorUncurryIso
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} S.sheaf) 𝓕).symm)
     ((RingedSite.sheafTensorRightInternalHomSmallAdjunction (smallZariskiRingedSite B S hS)
         ((associatedModule B S hS).obj 𝓕)).ofNatIsoLeft
-      (Functor.tensorRightOfBifunctorUncurryIso
+      (CategoryTheory.Functor.tensorRightOfBifunctorUncurryIso
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (smallZariskiRingedSite B S hS).O)
         ((associatedModule B S hS).obj 𝓕)).symm)
-    (Functor.tensorRightOfBifunctorIso (associatedModule B S hS)
+    (CategoryTheory.Functor.tensorRightOfBifunctorIso (associatedModule B S hS)
       (associatedModuleTensorIsoOfComparison B S hS) 𝓕)
 
 /-- **Stacks 06VE (8) at `τ = Zariski`.**  For `𝒪_S`-modules `𝓕` and `𝓖` on a scheme `S`,
@@ -151,3 +153,4 @@ def associatedModuleInternalHomSheafIso (𝓕 𝓖 : S.Modules) :
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

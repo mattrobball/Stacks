@@ -81,48 +81,48 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.PointedFamily
 
-variable {k : Type u} [Field k] (F : PointedFamily (Spec (.of k))) [IsProper F.map]
+variable {k : Type u} [Field k] (F : Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily (Spec (.of k))) [IsProper F.map]
   [SmoothOfRelativeDimension 1 F.map]
 
 omit [SmoothOfRelativeDimension 1 F.map] in
 /-- Over a field the zero divisor is the reduced point of the zero section. -/
-theorem zeroDivisor_eq_pointDivisor :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroDivisor_eq_pointDivisor :
     F.zeroDivisor = Scheme.IdealSheafData.vanishingIdeal
-      (⟨{GenusOne.point F.zero}, GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
+      (⟨{Stacks.AlgebraicGeometry.GenusOne.point F.zero}, Stacks.AlgebraicGeometry.GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
         Closeds F.total) ^ 1 := by
   rw [pow_one]
   exact F.zeroDivisor_eq_vanishingIdeal _
 
-variable (h0 : Module.finrank k (structureSheafCohomology F.map 0) = 1) (h1 : genus F.map = 1)
+variable (h0 : Module.finrank k (Stacks.AlgebraicGeometry.structureSheafCohomology F.map 0) = 1) (h1 : Stacks.AlgebraicGeometry.genus F.map = 1)
 
 include h0 h1 in
 /-- **The higher cohomology of `O(0)^{⊗ n}` vanishes** for `n ≥ 1`. -/
-theorem subsingleton_cohomologyOverField_zeroSheaf {n : ℕ} (hn : 1 ≤ n) {i : ℕ} (hi : 0 < i) :
-    Subsingleton (cohomologyOverField k F.map (natTensorPow F.zeroSheaf n) i) := by
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.subsingleton_cohomologyOverField_zeroSheaf {n : ℕ} (hn : 1 ≤ n) {i : ℕ} (hi : 0 < i) :
+    Subsingleton (Stacks.AlgebraicGeometry.cohomologyOverField k F.map (natTensorPow F.zeroSheaf n) i) := by
   let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
   have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
   have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
-  have := GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
-  rw [zeroSheaf, F.zeroDivisor_eq_pointDivisor]
+  have := Stacks.AlgebraicGeometry.GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
+  rw [Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSheaf, F.zeroDivisor_eq_pointDivisor]
   exact ModuleCat.isZero_iff_subsingleton.mp
-    (GenusOne.isZero_cohomologyOverField_pointDivisor h0 h1 F.zero F.zero_map 1 one_pos hn hi)
+    (Stacks.AlgebraicGeometry.GenusOne.isZero_cohomologyOverField_pointDivisor h0 h1 F.zero F.zero_map 1 one_pos hn hi)
 
 include h0 h1 in
 /-- **`dim_k Γ(E, O(0)^{⊗ n}) = n`** for `n ≥ 1`. -/
-theorem finrank_sections_zeroSheaf {n : ℕ} (hn : 1 ≤ n) :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.finrank_sections_zeroSheaf {n : ℕ} (hn : 1 ≤ n) :
     letI := Stacks.Cech.sectionsModule F.map (natTensorPow F.zeroSheaf n) ⊤
     Module.finrank k Γ(natTensorPow F.zeroSheaf n, ⊤) = n := by
-  rw [Stacks.Cech.sectionsModule_top_eq_globalSectionsModule, zeroSheaf,
+  rw [Stacks.Cech.sectionsModule_top_eq_globalSectionsModule, Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.zeroSheaf,
     F.zeroDivisor_eq_pointDivisor]
   let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
   have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
   have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
-  have := GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
+  have := Stacks.AlgebraicGeometry.GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
   let := globalSectionsModule k F.total
-    (natTensorPow (GenusOne.pointDivisorSheaf F.zero F.zero_map 1) n)
-  have h := (GenusOne.gradingKEquivSections (GenusOne.pointDivisorSheaf F.zero F.zero_map 1) k
-    n).finrank_eq.symm.trans ((GenusOne.finrank_gradingK _ k n).trans
-      (GenusOne.finrank_cohomologyOverField_zero_pointDivisor h0 h1 F.zero F.zero_map 1 one_pos hn))
+    (natTensorPow (Stacks.AlgebraicGeometry.GenusOne.pointDivisorSheaf F.zero F.zero_map 1) n)
+  have h := (Stacks.AlgebraicGeometry.GenusOne.gradingKEquivSections (Stacks.AlgebraicGeometry.GenusOne.pointDivisorSheaf F.zero F.zero_map 1) k
+    n).finrank_eq.symm.trans ((Stacks.AlgebraicGeometry.GenusOne.finrank_gradingK _ k n).trans
+      (Stacks.AlgebraicGeometry.GenusOne.finrank_cohomologyOverField_zero_pointDivisor h0 h1 F.zero F.zero_map 1 one_pos hn))
   rw [one_mul] at h
   exact h
 
@@ -130,9 +130,9 @@ include h0 h1 in
 /-- **The Weierstrass monomials are a basis of `Γ(O(D)^{⊗ 6})`** for a divisor `D` equal to the
 zero divisor `0(Spec k)`, with `x³` occurring in `y²`, read through the `k`-structure of the
 structure morphism. -/
-theorem weierstrassMonomials_basis_of_eq (D : F.total.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials_basis_of_eq (D : F.total.IdealSheafData)
     (hD : D = Scheme.IdealSheafData.vanishingIdeal
-      (⟨{GenusOne.point F.zero}, GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
+      (⟨{Stacks.AlgebraicGeometry.GenusOne.point F.zero}, Stacks.AlgebraicGeometry.GenusOne.isClosed_point F.map F.zero F.zero_map⟩ :
         Closeds F.total) ^ 1)
     (x : Γ(natTensorPow (invertibleSheaf' D) 2, ⊤))
     (hx : x ∉ Set.range (mulSections (invertibleSheaf' D) (m := 1)
@@ -141,11 +141,11 @@ theorem weierstrassMonomials_basis_of_eq (D : F.total.IdealSheafData)
     (hy : y ∉ Set.range (mulSections (invertibleSheaf' D) (m := 2)
       (twistOneSection (invertibleSheaf' D) ((canonicalSection' D).val (op ⊤))))) :
     letI := Stacks.Cech.sectionsModule F.map (natTensorPow (invertibleSheaf' D) 6) ⊤
-    LinearIndependent k (weierstrassMonomials (invertibleSheaf' D)
+    LinearIndependent k (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials (invertibleSheaf' D)
         (twistOneSection (invertibleSheaf' D) ((canonicalSection' D).val (op ⊤))) x y) ∧
-      Submodule.span k (Set.range (weierstrassMonomials (invertibleSheaf' D)
+      Submodule.span k (Set.range (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials (invertibleSheaf' D)
         (twistOneSection (invertibleSheaf' D) ((canonicalSection' D).val (op ⊤))) x y)) = ⊤ ∧
-      ∀ c : Fin 6 → k, ySq (invertibleSheaf' D) y = ∑ i, c i • weierstrassMonomials
+      ∀ c : Fin 6 → k, Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.ySq (invertibleSheaf' D) y = ∑ i, c i • Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials
         (invertibleSheaf' D) (twistOneSection (invertibleSheaf' D)
           ((canonicalSection' D).val (op ⊤))) x y i → c 5 ≠ 0 := by
   subst hD
@@ -153,25 +153,25 @@ theorem weierstrassMonomials_basis_of_eq (D : F.total.IdealSheafData)
   let : F.total.Over (Spec (.of k)) := ⟨F.map⟩
   have : IsProper (F.total ↘ Spec (.of k)) := ‹IsProper F.map›
   have : SmoothOfRelativeDimension 1 (F.total ↘ Spec (.of k)) := ‹_›
-  have := GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
-  have hσ := GenusOne.globalSection_pointSection
-    (GenusOne.isClosed_point (F.total ↘ Spec (.of k)) F.zero F.zero_map) 1
-  obtain ⟨b, hb, h5⟩ := GenusOne.exists_basis_weierstrassMonomials h0 h1 F.zero F.zero_map x
+  have := Stacks.AlgebraicGeometry.GenusOne.isEffectiveCartierDivisor_pow F.map h0 F.zero F.zero_map 1
+  have hσ := Stacks.AlgebraicGeometry.GenusOne.globalSection_pointSection
+    (Stacks.AlgebraicGeometry.GenusOne.isClosed_point (F.total ↘ Spec (.of k)) F.zero F.zero_map) 1
+  obtain ⟨b, hb, h5⟩ := Stacks.AlgebraicGeometry.GenusOne.exists_basis_weierstrassMonomials h0 h1 F.zero F.zero_map x
     (fun t ht => hx ⟨t, by rw [hσ] at ht; exact ht⟩) y
     (fun t ht => hy ⟨t, by rw [hσ] at ht; exact ht⟩)
   rw [hσ] at hb
   let := globalSectionsModule k F.total
-    (natTensorPow (GenusOne.pointDivisorSheaf F.zero F.zero_map 1) 6)
-  have hb' : (b : Fin 6 → _) = weierstrassMonomials (invertibleSheaf'
-      (Scheme.IdealSheafData.vanishingIdeal (⟨{GenusOne.point F.zero},
-        GenusOne.isClosed_point F.map F.zero F.zero_map⟩ : Closeds F.total) ^ 1))
+    (natTensorPow (Stacks.AlgebraicGeometry.GenusOne.pointDivisorSheaf F.zero F.zero_map 1) 6)
+  have hb' : (b : Fin 6 → _) = Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials (invertibleSheaf'
+      (Scheme.IdealSheafData.vanishingIdeal (⟨{Stacks.AlgebraicGeometry.GenusOne.point F.zero},
+        Stacks.AlgebraicGeometry.GenusOne.isClosed_point F.map F.zero F.zero_map⟩ : Closeds F.total) ^ 1))
       (twistOneSection _ ((canonicalSection' _).val (op ⊤))) x y := funext hb
   refine ⟨?_, ?_, fun c hc hc5 => h5 ?_⟩
   · rw [← hb']
     exact b.linearIndependent
   · rw [← hb']
     exact b.span_eq
-  · have e : mulSections (GenusOne.pointDivisorSheaf F.zero F.zero_map 1) y y =
+  · have e : mulSections (Stacks.AlgebraicGeometry.GenusOne.pointDivisorSheaf F.zero F.zero_map 1) y y =
         ∑ i, c i • b i := by
       rw [hb']
       exact hc
@@ -186,28 +186,28 @@ variable {F} {x : Γ(natTensorPow F.zeroSheaf 2, ⊤)}
 include h0 h1 hx hy in
 /-- **The Weierstrass monomials `s⁶, s⁴x, s³y, s²x², sxy, x³` are linearly independent** in
 `Γ(E, O(0)^{⊗ 6})`, for `x, y` of degrees two and three not multiples of `s`. -/
-theorem linearIndependent_weierstrassMonomials :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.linearIndependent_weierstrassMonomials :
     letI := Stacks.Cech.sectionsModule F.map (natTensorPow F.zeroSheaf 6) ⊤
-    LinearIndependent k (weierstrassMonomials F.zeroSheaf F.zeroSection x y) :=
+    LinearIndependent k (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials F.zeroSheaf F.zeroSection x y) :=
   (F.weierstrassMonomials_basis_of_eq h0 h1 F.zeroDivisor F.zeroDivisor_eq_pointDivisor x hx y
     hy).1
 
 include h0 h1 hx hy in
 /-- **The Weierstrass monomials span `Γ(E, O(0)^{⊗ 6})`**, for `x, y` of degrees two and three
 not multiples of `s`. -/
-theorem span_weierstrassMonomials :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.span_weierstrassMonomials :
     letI := Stacks.Cech.sectionsModule F.map (natTensorPow F.zeroSheaf 6) ⊤
-    Submodule.span k (Set.range (weierstrassMonomials F.zeroSheaf F.zeroSection x y)) = ⊤ :=
+    Submodule.span k (Set.range (Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials F.zeroSheaf F.zeroSection x y)) = ⊤ :=
   (F.weierstrassMonomials_basis_of_eq h0 h1 F.zeroDivisor F.zeroDivisor_eq_pointDivisor x hx y
     hy).2.1
 
 include h0 h1 hx hy in
 /-- **`x³` occurs in `y²`**: in any expression of `y²` in the Weierstrass monomials, the
 coefficient of `x³` is nonzero. -/
-theorem coeff_ySq_ne_zero :
+theorem _root_.Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.coeff_ySq_ne_zero :
     letI := Stacks.Cech.sectionsModule F.map (natTensorPow F.zeroSheaf 6) ⊤
-    ∀ c : Fin 6 → k, ySq F.zeroSheaf y =
-      ∑ i, c i • weierstrassMonomials F.zeroSheaf F.zeroSection x y i → c 5 ≠ 0 :=
+    ∀ c : Fin 6 → k, Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.ySq F.zeroSheaf y =
+      ∑ i, c i • Stacks.AlgebraicGeometry.ModuliEllipticCurves.PointedFamily.weierstrassMonomials F.zeroSheaf F.zeroSection x y i → c 5 ≠ 0 :=
   (F.weierstrassMonomials_basis_of_eq h0 h1 F.zeroDivisor F.zeroDivisor_eq_pointDivisor x hx y
     hy).2.2
 

@@ -61,9 +61,10 @@ first half of the dictionary between lifts in the stack and the extension proble
 * [Stacks Project, Tag 0D17](https://stacks.math.columbia.edu/tag/0D17)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t u v₁ w₁ v₂ w₂ v' u'
 
@@ -71,10 +72,10 @@ universe t u v₁ w₁ v₂ w₂ v' u'
 
 namespace Deformation.ToposThickening
 
-open AlgebraicGeometry RingedToposExtensionProblem
+open _root_.AlgebraicGeometry RingedToposExtensionProblem
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
-variable {X : RingedSite.{v₁, w₁, u}} {B₁ B₂ : RingedSite.{u', v', u}}
+variable {X : AlgebraicGeometry.RingedSite.{v₁, w₁, u}} {B₁ B₂ : AlgebraicGeometry.RingedSite.{u', v', u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [B₁.J.HasSheafCompose (forget RingCat.{u})]
   [B₂.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -83,7 +84,7 @@ variable {X : RingedSite.{v₁, w₁, u}} {B₁ B₂ : RingedSite.{u', v', u}}
   {D : Type v₂} [Category.{w₂} D] (K : GrothendieckTopology D) (e : X.C ≌ D)
   [e.inverse.IsDenseSubsite K X.J]
   [K.HasSheafCompose (forget RingCat.{u})] [K.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
-  (f₁ : RingedToposHom X B₁) (f₂ : RingedToposHom X B₂)
+  (f₁ : AlgebraicGeometry.RingedToposHom X B₁) (f₂ : AlgebraicGeometry.RingedToposHom X B₂)
 
 /-- An identification `f₁⁻¹F₁ ≅ f₂⁻¹F₂` of inverse images of sheaves of rings on the two bases,
 carried to the transported morphisms `f'ᵢ = fᵢ ∘ (Sh(𝒟) ≅ Sh(𝒞))` of `siteTransportHom`. -/
@@ -145,6 +146,7 @@ theorem siteTransportInverseImageRingIso_hom_fSharpInverseImage
 end Deformation.ToposThickening
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
@@ -152,7 +154,7 @@ open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 section CotangentIso
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS} (g : X ⟶ Y) (ρ : Y ≅ Z)
 
 /-- The structure map of the small étale ringed topos morphism of an isomorphism of algebraic
@@ -227,11 +229,12 @@ end CotangentIso
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin Stacks.Cohomology.SiteModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
   (x : CartesianProperFlatSpaces B S hS)
   (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
 
@@ -247,7 +250,7 @@ global functions of `Spec A` pulled back along `X → Spec A`, precomposed with 
 The functor `𝒪_X ⊗_A −` of the source is `AlgebraicGeometry.Space.modelTensorFunctor` of it. -/
 def chartBaseRingHom : A →+* modelGlobalFunctions B S hS x.obj.obj.left :=
   (baseRingHomOfMap (chartStructureMap x hx)).comp
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
 
 /-- The structure morphism of `x` at a chart is flat. -/
 theorem isFlat_chartStructureMap : Space.IsFlat B S hS (chartStructureMap x hx).hom :=
@@ -276,10 +279,10 @@ theorem shortExact_map_modelTensorFunctor_chartBaseRingHom
             (Opposite.op (Vi i))) := by
     intro W
     obtain ⟨I, Vi, g, hS', hfl⟩ := exists_ofArrows_mem_modelTopology_flat (chartStructureMap x hx)
-      (isFlat_chartStructureMap x hx) (inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))) W
+      (isFlat_chartStructureMap x hx) (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))) W
     refine ⟨I, Vi, g, hS', fun i => ?_⟩
     have h := RingHom.Flat.comp (RingHom.Flat.of_bijective
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv)) (hfl i)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv)) (hfl i)
     exact h
   have : Mono (Sq.map (modelTensorFunctor (chartBaseRingHom x hx))).f :=
     Stacks.Cohomology.SiteModules.mono_baseRingTensorFunctor_map (chartBaseRingHom x hx) hcov Sq.f
@@ -376,3 +379,4 @@ theorem nonempty_lift_iff_nonempty_solution :
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

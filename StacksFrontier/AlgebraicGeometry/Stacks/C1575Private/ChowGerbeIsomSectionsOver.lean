@@ -29,21 +29,23 @@ an extension is an isomorphism between the pullbacks of `x_i` and `x_j` along `b
   `x₁(q t) ⟶ x₂(q t)` over the components of `α`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory Opposite CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack.ChowGerbeIsomOver
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {T Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : T ⟶ Z)
-  (F : ((presheafOfCategories (Z ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u)
+  (F : ((CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u)
 
 /-- The pullback `q^*F` of a presheaf on `El Z` to `El T` along the functor of `q : T ⟶ Z`: its
 value at `(V, t)` is `F(V, q t)`. -/
-abbrev elementsPullback : ((presheafOfCategories (T ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u :=
+abbrev elementsPullback : ((CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).obj)ᵒᵖ ⥤ Type u :=
   (associatedMap B S hS q).val.hom.toFunctor.op ⋙ F
 
 /-- **The lift of `q` along `Σ_Z F ⟶ Z` of a global section of `q^*F`**: it sends `t ∈ T(V)` to
@@ -95,7 +97,7 @@ lemma app_eq_of_comp_eq {σ : T ⟶ elementsTotalPresheaf Z F} (hσ : σ ≫ ele
 
 /-- The values of a lift of `q` are compatible with every morphism of `El T`. -/
 lemma valueOver_map {σ : T ⟶ elementsTotalPresheaf Z F} (hσ : σ ≫ elementsTotalProj Z F = q)
-    {P Q : (presheafOfCategories (T ⋙ typeToCat)).obj} (m : P ⟶ Q) :
+    {P Q : (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).obj} (m : P ⟶ Q) :
     (elementsPullback q F).map m.op (valueOver hσ Q.fiber.as) = valueOver hσ P.fiber.as := by
   have hz : P.fiber.as = T.map m.base.op Q.fiber.as := Discrete.eq_of_hom m.fiber
   have h1 : (⟨q.app (op P.base) P.fiber.as,
@@ -145,7 +147,7 @@ def sectionOverEquiv :
 @[simp]
 lemma sectionOverEquiv_apply_coe
     (σ : {σ : T ⟶ elementsTotalPresheaf Z F // σ ≫ elementsTotalProj Z F = q})
-    (P : (presheafOfCategories (T ⋙ typeToCat)).obj) :
+    (P : (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).obj) :
     (sectionOverEquiv q F σ).val P = valueOver σ.property P.fiber.as :=
   rfl
 
@@ -191,7 +193,7 @@ For `q = 𝟙 Z` this is `AlgebraicGeometry.Stack.relativeIsomorphismSectionEqui
 noncomputable def relativeIsomorphismSectionOverEquiv (hZ : IsAlgebraicSpace B S hS Z)
     (f : 𝒳 ⟶ 𝒴) (x₁ x₂ : algebraicSpaceStack.{u, w} B S hS Z hZ ⟶ 𝒳) (α : x₁ ≫ f ⟶ x₂ ≫ f) :
     {σ : T ⟶ relativeIsomorphismTotalPresheaf B S hS Z hZ f x₁ x₂ α //
-      σ ≫ PresheafOfCategories.elementsTotalProj Z
+      σ ≫ CategoryTheory.PresheafOfCategories.elementsTotalProj Z
         (relVertHomPresheaf 𝒴.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
           (relativeIsomorphismTwistedPoint B S hS Z hZ f x₁ x₂ α).w f.hom.hom.w) = q} ≃
       RelVertFamily (fibredCategory B S hS T).val.p (twistedPointOver q hZ f x₁ x₂ α) :=
@@ -257,3 +259,4 @@ end Isom
 end AlgebraicGeometry.Stack.ChowGerbeIsomOver
 
 end
+end Stacks

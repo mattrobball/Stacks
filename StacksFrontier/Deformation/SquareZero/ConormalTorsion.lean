@@ -54,6 +54,7 @@ deformation statements carry it.
 * [Stacks Project, Tag 0DZ4](https://stacks.math.columbia.edu/tag/0DZ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uk uB uN uN' uw uw' uw''
@@ -352,3 +353,4 @@ end Torsion
 end Deformation.Examples
 
 end
+end Stacks

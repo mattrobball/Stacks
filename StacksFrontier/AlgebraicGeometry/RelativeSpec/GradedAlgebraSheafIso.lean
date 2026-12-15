@@ -76,37 +76,37 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable {A B : GradedAlgebra.{w, w} (toRingCat J Osharp)}
+variable {A B : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **Unit preservation in its global form implies unit preservation in the global-sections
 form.** The unit morphism `SheafOfModules.GradedAlgebra.oneHom` is the unit read through the
 bijection `SheafOfModules.unitHomEquiv` between morphisms out of the monoidal unit and global
 sections, and that bijection carries postcomposition to `SheafOfModules.sectionsMap`; so the
 equation of morphisms and the equation of global sections are the same statement. -/
-theorem sectionsMap_one_of_oneHom_comp (f : Hom A B)
-    (h : oneHom A ≫ f.app 0 = oneHom B) :
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.sectionsMap_one_of_oneHom_comp (f : Stacks.SheafOfModules.GradedAlgebra.Hom A B)
+    (h : Stacks.SheafOfModules.GradedAlgebra.oneHom A ≫ f.app 0 = Stacks.SheafOfModules.GradedAlgebra.oneHom B) :
     SheafOfModules.sectionsMap (f.app 0) A.one = B.one :=
-  (congrArg (SheafOfModules.sectionsMap (f.app 0)) (unitHomEquiv_oneHom A).symm).trans
-    ((SheafOfModules.unitHomEquiv_comp_apply (oneHom A) (f.app 0)).symm.trans
-      ((congrArg (B.piece 0).unitHomEquiv h).trans (unitHomEquiv_oneHom B)))
+  (congrArg (SheafOfModules.sectionsMap (f.app 0)) (Stacks.SheafOfModules.GradedAlgebra.unitHomEquiv_oneHom A).symm).trans
+    ((SheafOfModules.unitHomEquiv_comp_apply (Stacks.SheafOfModules.GradedAlgebra.oneHom A) (f.app 0)).symm.trans
+      ((congrArg (B.piece 0).unitHomEquiv h).trans (Stacks.SheafOfModules.GradedAlgebra.unitHomEquiv_oneHom B)))
 
 /-- **A homomorphism of sheaves of graded algebras commuting with the unit morphisms is a unital
 homomorphism.** It is `SheafOfModules.GradedAlgebra.UnitalHom.ofHom` applied with
 `sectionsMap_one_of_oneHom_comp`. -/
-def UnitalHom.ofOneHomComp (f : Hom A B) (h : oneHom A ≫ f.app 0 = oneHom B) :
-    UnitalHom A B :=
-  UnitalHom.ofHom f (sectionsMap_one_of_oneHom_comp f h)
+def _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofOneHomComp (f : Stacks.SheafOfModules.GradedAlgebra.Hom A B) (h : Stacks.SheafOfModules.GradedAlgebra.oneHom A ≫ f.app 0 = Stacks.SheafOfModules.GradedAlgebra.oneHom B) :
+    Stacks.SheafOfModules.GradedAlgebra.UnitalHom A B :=
+  Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofHom f (Stacks.SheafOfModules.GradedAlgebra.sectionsMap_one_of_oneHom_comp f h)
 
 /-- In each degree, `UnitalHom.ofOneHomComp f h` is the component of `f`. -/
-@[simp] theorem UnitalHom.ofOneHomComp_app (f : Hom A B)
-    (h : oneHom A ≫ f.app 0 = oneHom B) (n : ℤ) :
-    (UnitalHom.ofOneHomComp f h).app n = f.app n :=
+@[simp] theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofOneHomComp_app (f : Stacks.SheafOfModules.GradedAlgebra.Hom A B)
+    (h : Stacks.SheafOfModules.GradedAlgebra.oneHom A ≫ f.app 0 = Stacks.SheafOfModules.GradedAlgebra.oneHom B) (n : ℤ) :
+    (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofOneHomComp f h).app n = f.app n :=
   rfl
 
 /-- The underlying homomorphism of `UnitalHom.ofOneHomComp f h` is `f`. -/
-@[simp] theorem UnitalHom.toHom_ofOneHomComp (f : Hom A B)
-    (h : oneHom A ≫ f.app 0 = oneHom B) :
-    (UnitalHom.ofOneHomComp f h).toHom = f :=
+@[simp] theorem _root_.Stacks.SheafOfModules.GradedAlgebra.UnitalHom.toHom_ofOneHomComp (f : Stacks.SheafOfModules.GradedAlgebra.Hom A B)
+    (h : Stacks.SheafOfModules.GradedAlgebra.oneHom A ≫ f.app 0 = Stacks.SheafOfModules.GradedAlgebra.oneHom B) :
+    (Stacks.SheafOfModules.GradedAlgebra.UnitalHom.ofOneHomComp f h).toHom = f :=
   rfl
 
 end Unit

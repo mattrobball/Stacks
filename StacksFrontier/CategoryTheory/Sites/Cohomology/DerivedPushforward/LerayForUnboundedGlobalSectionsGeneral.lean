@@ -110,7 +110,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] AlgebraicGeometry.RingedSite.Hom.pushforwardTopos_additive
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -124,10 +124,10 @@ theorem isFlat_single_unit_X (i : ℤ) :
         (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).X i) := by
   by_cases h : i = 0
   · subst h
-    exact SheafOfModules.IsFlat.of_iso Y.O
+    exact AlgebraicGeometry.SheafOfModules.IsFlat.of_iso Y.O
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _).symm
       (Stacks.SheafOfModules.isFlat_unit Y.O)
-  · exact SheafOfModules.IsFlat.of_isZero Y.O
+  · exact AlgebraicGeometry.SheafOfModules.IsFlat.of_isZero Y.O
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ i h)
 
 section Comparison
@@ -188,7 +188,7 @@ theorem isIso_homologyMap_globalSections_forget_map
       (coyonedaUnitGlobalSectionsIso (J := Y.J) (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (ComplexShape.up ℤ))
     (HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.up ℤ) n)) s).1 ?_
-  have h := isIso_homologyMap_coyonedaComplexMap
+  have h := Stacks.CochainComplex.HomComplex.isIso_homologyMap_coyonedaComplexMap
     (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) s n
   exact h
 

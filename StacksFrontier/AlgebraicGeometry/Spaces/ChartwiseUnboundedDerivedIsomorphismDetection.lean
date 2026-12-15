@@ -43,17 +43,19 @@ arbitrary `HasDerivedCategory` instances, and no particular model is fixed.
 * [Stacks Project, Tag 073C](https://stacks.math.columbia.edu/tag/073C)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Flat
 
@@ -91,7 +93,7 @@ theorem isIso_flatModuleDerivedPullback_map_iff
       (X := smallEtaleRingedTopos B S hS X) (Y := smallEtaleRingedTopos B S hS X') _
   have := h.1
   have := h.2
-  exact (modulePullback B S hS g).isIso_mapDerivedCategory_map_iff φ
+  exact (CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff (modulePullback B S hS g) φ)
 
 end Flat
 
@@ -132,3 +134,5 @@ theorem isIso_iff_forall_isIso_flatModuleDerivedPullback_chartToSpace
 end Charts
 
 end AlgebraicGeometry.Space
+end
+end Stacks

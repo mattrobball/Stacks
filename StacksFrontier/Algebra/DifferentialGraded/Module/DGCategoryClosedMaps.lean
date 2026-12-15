@@ -38,6 +38,7 @@ of boundaries is stated on underlying linear maps, which identifies the degrees 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace DifferentialGradedModule
@@ -175,3 +176,4 @@ theorem homotopic_zero_iff_exists_homogeneousMapDifferential
         simpa using hval.symm }⟩
 
 end DifferentialGradedModule
+end Stacks

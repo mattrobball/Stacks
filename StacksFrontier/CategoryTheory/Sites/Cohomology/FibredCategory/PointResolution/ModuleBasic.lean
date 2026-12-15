@@ -224,7 +224,7 @@ abbrev moduleRestriction :
 variable (hres : ∀ (V : s.base.C) (W : s.p.Fiber V),
   ∃ f : (Functor.Fiber.inducedFunctor (Functor.congr_obj hA V)).op ⋙ yoneda.obj W ⟶
       (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{vC + 1},
-    SimplicialObject.homotopyEquivalences (Type vC) f)
+    CategoryTheory.SimplicialObject.homotopyEquivalences (Type vC) f)
 
 variable {s O}
 

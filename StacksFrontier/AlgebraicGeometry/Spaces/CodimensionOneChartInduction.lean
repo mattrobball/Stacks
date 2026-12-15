@@ -71,22 +71,24 @@ global sections over the field.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two open immersions into `X` have complementary images iff their ranges are complementary
 sets. -/
-private theorem isCompl_opensRange_iff_range_eq_compl {X Y Z : Scheme.{u}} (f : Y ⟶ X) (g : Z ⟶ X)
-    [IsOpenImmersion f] [IsOpenImmersion g] :
+private theorem isCompl_opensRange_iff_range_eq_compl {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (g : Z ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion f] [AlgebraicGeometry.IsOpenImmersion g] :
     IsCompl f.opensRange g.opensRange ↔ Set.range f = (Set.range g)ᶜ := by
   rw [eq_compl_iff_isCompl]
   simp only [isCompl_iff, disjoint_iff, codisjoint_iff, ← SetLike.coe_set_eq,
     TopologicalSpace.Opens.coe_inf, TopologicalSpace.Opens.coe_sup,
-    TopologicalSpace.Opens.coe_bot, TopologicalSpace.Opens.coe_top, Scheme.Hom.coe_opensRange,
+    TopologicalSpace.Opens.coe_bot, TopologicalSpace.Opens.coe_top, AlgebraicGeometry.Scheme.Hom.coe_opensRange,
     Set.bot_eq_empty, Set.top_eq_univ]
 
 /-- **Removing a rational point from a finite locally free scheme over a field lowers the
@@ -100,35 +102,35 @@ coproduct of the two pieces, and the rank over a field is the dimension of the g
 sections (`Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_finrank_sections_eq`). -/
 @[ega "I 6.4.5" "6.4.5.1 with Y ≅ Spec K"]
 theorem exists_add_one_eq_and_isFiniteLocallyFreeOfRank_of_isCompl {K : Type u} [Field K]
-    {X X₁ T : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of K)) (r : ℕ)
+    {X X₁ T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) (r : ℕ)
     (hf : IsFiniteLocallyFreeOfRank f r) (e₁ : X₁ ⟶ X) (e₂ : T ⟶ X)
-    [IsOpenImmersion e₁] [IsOpenImmersion e₂] (hc : IsCompl e₁.opensRange e₂.opensRange)
+    [AlgebraicGeometry.IsOpenImmersion e₁] [AlgebraicGeometry.IsOpenImmersion e₂] (hc : IsCompl e₁.opensRange e₂.opensRange)
     [IsIso (e₂ ≫ f)] :
     ∃ s : ℕ, s + 1 = r ∧ IsFiniteLocallyFreeOfRank (e₁ ≫ f) s := by
   classical
   have hrange := (isCompl_opensRange_iff_range_eq_compl e₁ e₂).1 hc
   have hcl : IsClosed (Set.range e₁) := by
     rw [hrange]; exact e₂.isOpenEmbedding.isOpen_range.isClosed_compl
-  have : IsClosedImmersion e₁ := IsClosedImmersion.of_isPreimmersion e₁ hcl
-  have : IsAffineHom f := hf.toIsAffineHom
+  have : AlgebraicGeometry.IsClosedImmersion e₁ := AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion e₁ hcl
+  have : AlgebraicGeometry.IsAffineHom f := hf.toIsAffineHom
   let a₀ : Algebra K Γ(X, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appTop).hom.toAlgebra
   let a₁ : Algebra K Γ(X₁, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (e₁ ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (e₁ ≫ f).appTop).hom.toAlgebra
   let a₂ : Algebra K Γ(T, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (e₂ ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (e₂ ≫ f).appTop).hom.toAlgebra
   obtain ⟨-, hfin₀, hrank₀⟩ := (isFiniteLocallyFreeOfRank_iff_finrank_sections_eq f r).1 hf
   -- the sections over `T` are one-dimensional
   have : IsIso (e₂ ≫ f).appTop := inferInstanceAs (IsIso ((e₂ ≫ f).app ⊤))
   have hbij₂ : Function.Bijective (algebraMap K Γ(T, ⊤)) :=
     ConcreteCategory.bijective_of_isIso
-      ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (e₂ ≫ f).appTop)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ (e₂ ≫ f).appTop)
   let L₂ : K ≃ₗ[K] Γ(T, ⊤) := LinearEquiv.ofBijective (Algebra.linearMap K Γ(T, ⊤)) hbij₂
   have hfin₂ : Module.Finite K Γ(T, ⊤) := Module.Finite.equiv L₂
   have hrank₂ : Module.finrank K Γ(T, ⊤) = 1 := by
     rw [← L₂.finrank_eq, Module.finrank_self]
   -- the sections over `X` split as a product
-  let hcol := (nonempty_isColimit_binaryCofanMk_of_isCompl e₁ e₂ hc).some
+  let hcol := (AlgebraicGeometry.nonempty_isColimit_binaryCofanMk_of_isCompl e₁ e₂ hc).some
   let c : X₁ ⨿ T ≅ X := (coprodIsCoprod X₁ T).coconePointUniqueUpToIso hcol
   have hc₁ : coprod.inl ≫ c.hom = e₁ :=
     (coprodIsCoprod X₁ T).comp_coconePointUniqueUpToIso_hom hcol ⟨WalkingPair.left⟩
@@ -136,25 +138,25 @@ theorem exists_add_one_eq_and_isFiniteLocallyFreeOfRank_of_isCompl {K : Type u} 
     (coprodIsCoprod X₁ T).comp_coconePointUniqueUpToIso_hom hcol ⟨WalkingPair.right⟩
   have : IsIso c.hom.appTop := inferInstanceAs (IsIso (c.hom.app ⊤))
   let ψi : Γ(X, ⊤) ≅ CommRingCat.of (Γ(X₁, ⊤) × Γ(T, ⊤)) :=
-    asIso c.hom.appTop ≪≫ Scheme.coprodPresheafObjIso ⊤ ≪≫
+    asIso c.hom.appTop ≪≫ AlgebraicGeometry.Scheme.coprodPresheafObjIso ⊤ ≪≫
       limit.isoLimitCone ⟨_, CommRingCat.prodFanIsLimit _ _⟩
   let ψ : Γ(X, ⊤) ⟶ CommRingCat.of (Γ(X₁, ⊤) × Γ(T, ⊤)) := ψi.hom
   have hψ : ∀ x, ψ x = (e₁.appTop x, e₂.appTop x) := by
     intro x
     refine Prod.ext ?_ ?_
     · change ((limit.isoLimitCone ⟨_, CommRingCat.prodFanIsLimit _ _⟩).hom ≫
-          (CommRingCat.prodFan _ _).fst) ((Scheme.coprodPresheafObjIso ⊤).hom
+          (CommRingCat.prodFan _ _).fst) ((AlgebraicGeometry.Scheme.coprodPresheafObjIso ⊤).hom
             (c.hom.appTop x)) = _
       rw [limit.isoLimitCone_hom_π]
-      change ((Scheme.coprodPresheafObjIso ⊤).hom ≫ prod.fst) (c.hom.appTop x) = _
-      rw [Scheme.coprodPresheafObjIso_hom_fst, ← hc₁]
+      change ((AlgebraicGeometry.Scheme.coprodPresheafObjIso ⊤).hom ≫ prod.fst) (c.hom.appTop x) = _
+      rw [AlgebraicGeometry.Scheme.coprodPresheafObjIso_hom_fst, ← hc₁]
       rfl
     · change ((limit.isoLimitCone ⟨_, CommRingCat.prodFanIsLimit _ _⟩).hom ≫
-          (CommRingCat.prodFan _ _).snd) ((Scheme.coprodPresheafObjIso ⊤).hom
+          (CommRingCat.prodFan _ _).snd) ((AlgebraicGeometry.Scheme.coprodPresheafObjIso ⊤).hom
             (c.hom.appTop x)) = _
       rw [limit.isoLimitCone_hom_π]
-      change ((Scheme.coprodPresheafObjIso ⊤).hom ≫ prod.snd) (c.hom.appTop x) = _
-      rw [Scheme.coprodPresheafObjIso_hom_snd, ← hc₂]
+      change ((AlgebraicGeometry.Scheme.coprodPresheafObjIso ⊤).hom ≫ prod.snd) (c.hom.appTop x) = _
+      rw [AlgebraicGeometry.Scheme.coprodPresheafObjIso_hom_snd, ← hc₂]
       rfl
   have hψbij : Function.Bijective ψ := ConcreteCategory.bijective_of_isIso ψ
   let φ : Γ(X, ⊤) →ₐ[K] Γ(X₁, ⊤) × Γ(T, ⊤) :=
@@ -179,9 +181,9 @@ one.** If `g : X ⟶ T` is finite locally free of rank `r`, with `T ≅ Spec K`,
 disjoint union of open subschemes `μ : X₁ ⟶ X` and `σ : T ⟶ X` with `σ` a section of `g`, then
 `μ ≫ g` is finite locally free of rank `s` with `s + 1 = r`. -/
 private theorem exists_add_one_eq_and_isFiniteLocallyFreeOfRank_of_isCompl_section {K : Type u}
-    [Field K] {X X₁ T : Scheme.{u}} (g : X ⟶ T) (e : T ≅ Spec (CommRingCat.of K)) (r : ℕ)
+    [Field K] {X X₁ T : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ T) (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of K)) (r : ℕ)
     (hg : IsFiniteLocallyFreeOfRank g r) (μ : X₁ ⟶ X) (σ : T ⟶ X)
-    [IsOpenImmersion μ] [IsOpenImmersion σ] (hc : IsCompl μ.opensRange σ.opensRange)
+    [AlgebraicGeometry.IsOpenImmersion μ] [AlgebraicGeometry.IsOpenImmersion σ] (hc : IsCompl μ.opensRange σ.opensRange)
     (hσ : σ ≫ g = 𝟙 T) :
     ∃ s : ℕ, s + 1 = r ∧ IsFiniteLocallyFreeOfRank (μ ≫ g) s := by
   have : IsIso (σ ≫ g ≫ e.hom) := by
@@ -196,22 +198,23 @@ private theorem exists_add_one_eq_and_isFiniteLocallyFreeOfRank_of_isCompl_secti
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 instance hasPullbacks_presheaf_CodimensionOneChartInduction
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 instance (priority := high) hasPullback_presheaf_CodimensionOneChartInduction
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The rank of an étale chart at the codimension-zero field points is at most `d`.** For
 every field `K`, every object `T` of the site whose scheme is `Spec K`, every morphism
@@ -221,7 +224,7 @@ of some rank `r ≤ d`. -/
 def ChartRankAtCodimZeroLE {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : BigFppfOver B S hS)
     (v : yoneda.obj V ⟶ Z) (d : ℕ) : Prop :=
   ∀ (K : Type u) (_ : Field K) (T : BigFppfOver B S hS)
-    (_ : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+    (_ : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (ξ : yoneda.obj T ⟶ Z) (Vf : BigFppfOver B S hS) (q : Vf ⟶ T)
     (i : yoneda.obj Vf ⟶ yoneda.obj V),
     IsPullback i (yoneda.map q) v ξ →
@@ -249,7 +252,7 @@ locally quasi-finite over `Z`. -/
 theorem exists_isOpenSubspace_isFinite_schemeTheoreticImage
     {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (hsep : IsAbsolutelySeparated B S hS B.contains_terminal Z)
-    (hnoeth : HasEtaleLocalProperty B S hS Z (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hnoeth : HasEtaleLocalProperty B S hS Z (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (z : points B S hS Z) (hdim : localRingDimension B S hS z ≤ 1)
     (V : BigFppfOver B S hS) (_ : CompactSpace ((BigFppfOver.toScheme B S hS).obj V))
     (v : yoneda.obj V ⟶ Z) (_ : IsEtale B S hS v)
@@ -343,7 +346,7 @@ private theorem exists_yoneda_map_comp_toSchemeTheoreticImage_eq
     {Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hQ : IsAlgebraicSpace B S hS Q)
     {V : BigFppfOver B S hS} {i : yoneda.obj V ⟶ Q} (hi : IsImmersion B S hS i)
     (hiqc : IsQuasiCompact B S hS i) {K : Type u} [Field K] {T : BigFppfOver B S hS}
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     (ξ : yoneda.obj T ⟶ (schemeTheoreticImageSubfunctor B S hS i).toFunctor)
     (hcod : ∀ t, localRingDimension B S hS (pointsMap B S hS _ ξ t) = 0) :
     ∃ a : T ⟶ V, yoneda.map a ≫ toSchemeTheoreticImage B S hS i = ξ := by
@@ -400,7 +403,7 @@ open immersions with complementary images on points, `σ` a section of `qV`. The
 finite locally free of rank at most `d`. -/
 private theorem exists_le_isFiniteLocallyFreeOfRank_of_range_eq_compl {K : Type u} [Field K]
     {T Vf Wf : BigFppfOver B S hS}
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K)) {qV : Vf ⟶ T}
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K)) {qV : Vf ⟶ T}
     {r d : ℕ} (hr : r ≤ d + 1)
     (hflf : IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map qV) r)
     (σ : T ⟶ Vf) (μ : Wf ⟶ Vf)
@@ -490,7 +493,7 @@ private theorem exists_isOpenImmersion_range_eq_compl {V P : BigFppfOver B S hS}
       Set.preimage_image_eq _ (injective_pointsToScheme B S hS P)]
   rw [hrng, hrng, ← Set.preimage_compl]
   congr 1
-  exact Scheme.Opens.range_ι Wo
+  exact AlgebraicGeometry.Scheme.Opens.range_ι Wo
 
 /-- **The base change of an immersion `i : h_V ⟶ Q` along a pullback square over `V` is an
 immersion.** If `fst, snd` form a pullback of `p : Y ⟶ Z` along `v = i ≫ q`, the induced
@@ -517,7 +520,7 @@ that of `γ`. Then the fibre of `ιW ≫ fst` at `ξ` is finite locally free of 
 private theorem exists_le_isFiniteLocallyFreeOfRank_of_isPullback_compl
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {K : Type u} [Field K]
     {V P W T Vf Wf : BigFppfOver B S hS}
-    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of K))
+    (eT : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of K))
     {fst : yoneda.obj P ⟶ Y} {j : yoneda.obj V ⟶ Y} [Mono j] {γ : V ⟶ P}
     (hγfst : yoneda.map γ ≫ fst = j) (hΓopen : IsOpenImmersion B S hS (yoneda.map γ))
     {ιW : W ⟶ P} (hιWo : IsOpenImmersion B S hS (yoneda.map ιW))
@@ -682,7 +685,7 @@ theorem exists_chart_of_complement_graph
   -- its complement `W`, which is quasi-compact
   obtain ⟨W, ιW, hWc, hιWo, hWrange⟩ := exists_isOpenImmersion_range_eq_compl B S hS hPc γ hγo hγc
   -- the proper representable morphism `Q' ⟶ Y` and the immersion of `W` into it
-  refine ⟨W, hWc, yoneda.map ιW ≫ fst, pullback p q,
+  refine ⟨W, hWc, yoneda.map ιW ≫ fst, Limits.pullback p q,
     isAlgebraicSpace_pullback B S hS p q hVbcl.1 hQ hZ, pullback.fst p q,
     yoneda.map ιW ≫ pullback.lift fst (yoneda.map snd ≫ i) (by rw [Category.assoc, hiq, hsq.w]),
     isEtale_comp B S hS (isEtale_of_isOpenImmersion B S hS hιWo) hfst_et,
@@ -724,7 +727,7 @@ theorem exists_isOpenSubspace_isRepresentable_pullback_of_isFinite
         y ∈ Set.range (pointsMap B S hS G.toFunctor G.ι)) :
     ∃ Z₂ : Subfunctor Z, IsOpenSubspace B S hS Z₂ ∧
       z ∈ Set.range (pointsMap B S hS Z₂.toFunctor Z₂.ι) ∧
-      (pullback p Z₂.ι).IsRepresentable := by
+      (Limits.pullback p Z₂.ι).IsRepresentable := by
   obtain ⟨hLopen, hLrep⟩ :=
     isOpenSubspace_and_isRepresentable_schematicLocus_of_isAlgebraicSpace B S hS hY
   set L := schematicLocus B S hS Y
@@ -761,12 +764,13 @@ theorem exists_isOpenSubspace_isRepresentable_pullback_of_isFinite
     isOpenSubspace_preimage B S hS L.ι G hY hLopen.1 hGopen
   have hNrep : N.toFunctor.IsRepresentable :=
     isRepresentable_of_isOpenSubspace B S hS hLrep N hNopen
-  have hsq₁ : IsPullback (G.fromPreimage L.ι) N.ι G.ι L.ι := Subfunctor.isPullback_preimage L.ι G
+  have hsq₁ : IsPullback (G.fromPreimage L.ι) N.ι G.ι L.ι := CategoryTheory.Subfunctor.isPullback_preimage L.ι G
   have hsq₂ : IsPullback (𝟙 G.toFunctor) (Subfunctor.homOfLe hGL) G.ι L.ι :=
     IsPullback.of_horiz_isIso_mono ⟨by rw [Category.id_comp, Subfunctor.homOfLe_ι]⟩
   have e₁ : N.toFunctor ≅ G.toFunctor := hsq₁.isoIsPullback _ _ hsq₂
-  have e₂ : G.toFunctor ≅ pullback p Z₂.ι := (Subfunctor.isPullback_preimage p Z₂).flip.isoPullback
+  have e₂ : G.toFunctor ≅ Limits.pullback p Z₂.ι := (CategoryTheory.Subfunctor.isPullback_preimage p Z₂).flip.isoPullback
   refine ⟨Z₂, hZ₂open, hZ₂range ▸ hzW, ?_⟩
   exact isRepresentable_of_natIso _ (e₁ ≪≫ e₂)
 
 end AlgebraicGeometry.Space
+end Stacks

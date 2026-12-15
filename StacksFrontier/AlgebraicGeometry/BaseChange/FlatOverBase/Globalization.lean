@@ -35,7 +35,8 @@ complex of `𝒪_X`-modules with quasi-coherent cohomology and `G` a complex of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap)
 open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackComplex
@@ -44,10 +45,11 @@ open Stacks.Cohomology.DerivedPullbackTensor (derivedPullbackNatTrans pullbackCo
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- On one Cartesian affine-open chart of the square, on which the complex of sections of `G`
 is K-flat over the ring of the chart of `S`, the base-change composition at the total tensor
@@ -59,18 +61,18 @@ theorem isIso_chart_totalTensor (hsq : IsPullback g' f' f g) (ch : BaseChangeCha
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj
         (DerivedCategory.Q.obj P)).IsQuasicoherent)
     (hG : ∀ n, ((show CochainComplex X.Modules ℤ from G).X n).IsQuasicoherent)
-    (hflat : ((CochainComplex.restrictScalars ch.a.hom).obj
-      (sectionsComplex (show CochainComplex (Spec ch.A).Modules ℤ from
-        (pullbackComplex ch.incU.toLRSHom.toShHom).obj G))).KFlat) :
-    IsIso (derivedBaseChangeMap (Spec.map ch.c).toLRSHom.toShHom (Spec.map ch.d).toLRSHom.toShHom
-        (Spec.map ch.a).toLRSHom.toShHom (Spec.map ch.b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w)
+    (hflat : (CochainComplex.KFlat ((CochainComplex.restrictScalars ch.a.hom).obj
+      (sectionsComplex (show CochainComplex (AlgebraicGeometry.Spec ch.A).Modules ℤ from
+        (pullbackComplex ch.incU.toLRSHom.toShHom).obj G))))) :
+    IsIso (derivedBaseChangeMap (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom (AlgebraicGeometry.Spec.map ch.d).toLRSHom.toShHom
+        (AlgebraicGeometry.Spec.map ch.a).toLRSHom.toShHom (AlgebraicGeometry.Spec.map ch.b).toLRSHom.toShHom
+        (comp_toShHom_of_comm (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ ch.isPushout).w)
         ((derivedPullback ch.incU.toLRSHom.toShHom).obj (DerivedCategory.Q.obj
           (HomologicalComplex.mapBifunctor P G
             (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSpace.sheaf)
             (ComplexShape.up ℤ)))) ≫
-      (derivedPushforward (Spec.map ch.d).toLRSHom.toShHom).map
-        (Stacks.Cohomology.BaseChangeCover.pullDatum (Spec.map ch.c).toLRSHom.toShHom
+      (derivedPushforward (AlgebraicGeometry.Spec.map ch.d).toLRSHom.toShHom).map
+        (Stacks.Cohomology.BaseChangeCover.pullDatum (AlgebraicGeometry.Spec.map ch.c).toLRSHom.toShHom
           ch.incU'.toLRSHom.toShHom ch.incU.toLRSHom.toShHom g'.toLRSHom.toShHom
           (comp_toShHom_of_comm ch.wU'U.symm)
           (DerivedCategory.Q.obj (HomologicalComplex.mapBifunctor P G
@@ -98,15 +100,15 @@ theorem isIso_chart_totalTensor (hsq : IsPullback g' f' f g) (ch : BaseChangeCha
   have hPU := Stacks.SheafOfModules.KFlatPullback.kFlat_modulePullback_unconditional
     ch.incU.toLRSHom.toShHom P hP
   have hPUq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (structureSheafRing (Spec ch.A).toRingedSpace)) n).obj
+      (SheafOfModules.{u} (structureSheafRing (AlgebraicGeometry.Spec ch.A).toRingedSpace)) n).obj
       (DerivedCategory.Q.obj ((pullbackComplex ch.incU.toLRSHom.toShHom).obj P))).IsQuasicoherent :=
     fun n ↦ (SheafOfModules.isQuasicoherent
-        (structureSheafRing (Spec ch.A).toRingedSpace)).prop_of_iso
+        (structureSheafRing (AlgebraicGeometry.Spec ch.A).toRingedSpace)).prop_of_iso
       ((DerivedCategory.homologyFunctor _ n).mapIso
         (@asIso _ _ _ _ _ (hj P)))
       (isQuasicoherent_homology_derivedPullback_of_isOpenImmersion ch.incU
         (DerivedCategory.Q.obj P) hPq n)
-  have hGU : ∀ n, ((show CochainComplex (Spec ch.A).Modules ℤ from
+  have hGU : ∀ n, ((show CochainComplex (AlgebraicGeometry.Spec ch.A).Modules ℤ from
       (pullbackComplex ch.incU.toLRSHom.toShHom).obj G).X n).IsQuasicoherent := fun n ↦
     @Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ _ ch.incU (G.X n) (hG n)
   exact isIso_derivedBaseChangeComp_specMap_tensor ch.isPushout _ _ hPU hPUq hGU hflat
@@ -116,18 +118,18 @@ quasi-coherent cohomology and `G` a complex of quasi-coherent `𝒪_X`-modules. 
 affine-open chart `U ⊆ X` over `V ⊆ S` the complex `Γ(U, G)` is K-flat over `𝒪_S(V)`, then the
 base-change composition `Lg^*Rf_*Tot(P ⊗ G) ⟶ Rf'_*(g')^*Tot(P ⊗ G)` is an isomorphism. -/
 theorem isIso_derivedBaseChangeComp_totalTensor_of_charts (hsq : IsPullback g' f' f g)
-    [QuasiCompact f] [QuasiSeparated f]
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (P G : CochainComplex (RingedSpace.KFlatDerivedPullback.Modules X.toRingedSpace) ℤ)
     (hP : RingedSpace.KFlatDerivedPullback.KFlat X.toRingedSpace P)
     (hPq : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
       (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) n).obj
         (DerivedCategory.Q.obj P)).IsQuasicoherent)
     (hG : ∀ n, ((show CochainComplex X.Modules ℤ from G).X n).IsQuasicoherent)
-    (hflat : ∀ (U : X.Opens) (V : S.Opens) (hU : IsAffineOpen U), IsAffineOpen V →
+    (hflat : ∀ (U : X.Opens) (V : S.Opens) (hU : AlgebraicGeometry.IsAffineOpen U), AlgebraicGeometry.IsAffineOpen V →
       ∀ hUV : U ≤ f ⁻¹ᵁ V,
-      ((CochainComplex.restrictScalars (f.appLE V U hUV).hom).obj
-        (sectionsComplex (show CochainComplex (Spec Γ(X, U)).Modules ℤ from
-          (pullbackComplex hU.fromSpec.toLRSHom.toShHom).obj G))).KFlat) :
+      (CochainComplex.KFlat ((CochainComplex.restrictScalars (f.appLE V U hUV).hom).obj
+        (sectionsComplex (show CochainComplex (AlgebraicGeometry.Spec Γ(X, U)).Modules ℤ from
+          (pullbackComplex hU.fromSpec.toLRSHom.toShHom).obj G))))) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
         g.toLRSHom.toShHom (comp_toShHom_of_comm hsq.w)
         (DerivedCategory.Q.obj (HomologicalComplex.mapBifunctor P G
@@ -143,3 +145,4 @@ theorem isIso_derivedBaseChangeComp_totalTensor_of_charts (hsq : IsPullback g' f
         (isIso_chart_totalTensor hsq _ P G hP hPq hG (hflat U V hU hV hUV))
 
 end AlgebraicGeometry
+end Stacks

@@ -44,13 +44,15 @@ rings, canonically.
   filtered colimits (Stacks 0738 again).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 /-- `TopCommRingCat.{u + 1}` has the limits indexed by categories whose objects form a type in
 `Type (u + 1)` and whose morphisms form types in `Type u`, such as the categories of affine points
@@ -58,7 +60,7 @@ of fppf sheaves over the big fppf site of a scheme. -/
 instance hasLimitsOfSize_topCommRingCat : HasLimitsOfSize.{u, u + 1} TopCommRingCat.{u + 1} :=
   hasLimitsOfSizeShrink.{u, u + 1, u + 1, u + 1} TopCommRingCat.{u + 1}
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The restriction of an fppf sheaf over `S` to the affine objects of the site. -/
 noncomputable def affinePoints :
@@ -238,14 +240,14 @@ variable {U : FppfSheaf B S hS} (P : ThickeningPresentation B S hS U)
 
 /-- The stage inclusion `U_λ ⟶ U`, as an affine point of `U`. -/
 noncomputable def point (i : P.Index) : ((affinePoints B S hS).obj U).obj (op (P.diagram.obj i)) :=
-  Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (P.stageMap i)
+  CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) (P.stageMap i)
 
 /-- The restriction of the stage inclusion `U_j ⟶ U` along a transition morphism `U_i ⟶ U_j` is the
 stage inclusion `U_i ⟶ U`. -/
 theorem point_map {i j : P.Index} (f : i ⟶ j) :
     ((affinePoints B S hS).obj U).map (P.diagram.map f).op (P.point j) = P.point i :=
-  (Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) _ (P.stageMap j)).symm.trans
-    (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) (P.map_stageMap f))
+  (CategoryTheory.Sheaf.sectionEquiv_map_comp (BigFppfOver.topology B S hS) _ (P.stageMap j)).symm.trans
+    (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) (P.map_stageMap f))
 
 /-- The stage inclusions of a presentation, as a functor into the affine points of `U`. -/
 @[simps]
@@ -257,28 +259,28 @@ noncomputable def elementsFunctor : P.Indexᵒᵖ ⥤ ((affinePoints B S hS).obj
 
 /-- The stages of a presentation, as a diagram of fppf sheaves. -/
 noncomputable abbrev sheafDiagram : P.Index ⥤ FppfSheaf B S hS :=
-  P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
 
 /-- The transition morphisms of a presentation are monomorphisms of fppf sheaves: thickenings
 are monomorphisms of schemes, and the sheafified Yoneda embedding preserves monomorphisms. -/
 theorem mono_sheafDiagram_map {i j : P.Index} (f : i ⟶ j) : Mono (P.sheafDiagram.map f) := by
   let J := BigFppfOver.topology B S hS
-  have _ : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (P.diagram.map f)) :=
+  have _ : AlgebraicGeometry.IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (P.diagram.map f)) :=
     (P.isThickening f).1
   have _ : Mono ((BigFppfOver.toScheme B S hS).map
       ((BigAffineFppf.inclusion B S hS).map (P.diagram.map f))) :=
     inferInstanceAs (Mono ((BigAffineFppf.toScheme B S hS).map (P.diagram.map f)))
   have _ : Mono ((BigAffineFppf.inclusion B S hS).map (P.diagram.map f)) :=
     (BigFppfOver.toScheme B S hS).mono_of_mono_map ‹_›
-  have _ : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda J) := by
-    dsimp [Sheaf.sheafifiedYoneda]
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda J) := by
+    dsimp [CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
-  exact (Sheaf.sheafifiedYoneda J).map_mono _
+  exact (CategoryTheory.Sheaf.sheafifiedYoneda J).map_mono _
 
 /-- An affine object of the site is a quasi-compact object of the big fppf site. -/
 theorem isQuasiCompactObject_inclusion (T : BigAffineFppf B S hS) :
-    (BigFppfOver.topology B S hS).IsQuasiCompactObject ((BigAffineFppf.inclusion B S hS).obj T) :=
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj T)) :=
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (BigFppfOver.topology B S hS) ((BigAffineFppf.inclusion B S hS).obj T)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((BigAffineFppf.inclusion B S hS).obj T)) :=
     T.property
   isQuasiCompactObject_over_of_compact_scheme B S hS _
 
@@ -290,10 +292,10 @@ theorem exists_point_factor (T : BigAffineFppf B S hS)
   let J := BigFppfOver.topology B S hS
   obtain ⟨i, g, hg⟩ := compact_map_factors_through_filtered_colimit P.sheafDiagram
     (fun _ _ f => P.mono_sheafDiagram_map f) _ (isQuasiCompactObject_inclusion T)
-    ((Sheaf.sectionEquiv J).symm x ≫ P.iso.hom)
+    ((CategoryTheory.Sheaf.sectionEquiv J).symm x ≫ P.iso.hom)
   obtain ⟨m, rfl⟩ := (sheafifiedYonedaFF B S hS).map_surjective g
   obtain ⟨t, rfl⟩ := (BigAffineFppf.inclusion B S hS).map_surjective m
-  refine ⟨i, t, (Sheaf.sectionEquiv_map_comp J _ (P.stageMap i)).symm.trans ?_⟩
+  refine ⟨i, t, (CategoryTheory.Sheaf.sectionEquiv_map_comp J _ (P.stageMap i)).symm.trans ?_⟩
   rw [Quiver.Hom.unop_op, stageMap, ← Category.assoc, hg, Category.assoc, Iso.hom_inv_id,
     Category.comp_id]
   exact Equiv.apply_symm_apply _ x
@@ -306,35 +308,35 @@ theorem exists_eq_comp_map_of_point_eq {T : BigAffineFppf B S hS} {i : P.Index}
       ((affinePoints B S hS).obj U).map t₂.op (P.point i)) :
     ∃ (j : P.Index) (f : i ⟶ j), t₁ ≫ P.diagram.map f = t₂ ≫ P.diagram.map f := by
   let J := BigFppfOver.topology B S hS
-  let sY := Sheaf.sheafifiedYoneda J
+  let sY := CategoryTheory.Sheaf.sheafifiedYoneda J
   let incl := BigAffineFppf.inclusion B S hS
   let G := (sheafSections J (Type (u + 1))).obj (op (incl.obj T))
   have hι : sY.map (incl.map t₁) ≫ colimit.ι P.sheafDiagram i =
       sY.map (incl.map t₂) ≫ colimit.ι P.sheafDiagram i := by
-    have h' : Sheaf.sectionEquiv J (sY.map (incl.map t₁) ≫ P.stageMap i) =
-        Sheaf.sectionEquiv J (sY.map (incl.map t₂) ≫ P.stageMap i) :=
-      ((Sheaf.sectionEquiv_map_comp J _ (P.stageMap i)).trans h).trans
-        (Sheaf.sectionEquiv_map_comp J _ (P.stageMap i)).symm
-    have h'' := (Sheaf.sectionEquiv J).injective h'
+    have h' : CategoryTheory.Sheaf.sectionEquiv J (sY.map (incl.map t₁) ≫ P.stageMap i) =
+        CategoryTheory.Sheaf.sectionEquiv J (sY.map (incl.map t₂) ≫ P.stageMap i) :=
+      ((CategoryTheory.Sheaf.sectionEquiv_map_comp J _ (P.stageMap i)).trans h).trans
+        (CategoryTheory.Sheaf.sectionEquiv_map_comp J _ (P.stageMap i)).symm
+    have h'' := (CategoryTheory.Sheaf.sectionEquiv J).injective h'
     rw [stageMap, ← Category.assoc, ← Category.assoc] at h''
     exact (cancel_mono P.iso.inv).mp h''
-  have hinj := (Sheaf.injective_and_bijective_colimit_post_sheafSections J P.sheafDiagram
+  have hinj := (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections J P.sheafDiagram
     (incl.obj T)).2.1 (isQuasiCompactObject_inclusion T)
   have hpost (y : (P.sheafDiagram.obj i).obj.obj (op (incl.obj T))) :
       colimit.post P.sheafDiagram G (colimit.ι (P.sheafDiagram ⋙ G) i y) =
         (colimit.ι P.sheafDiagram i).hom.app (op (incl.obj T)) y :=
     ConcreteCategory.congr_hom (colimit.ι_post P.sheafDiagram G i) y
-  have hcol : colimit.ι (P.sheafDiagram ⋙ G) i (Sheaf.sectionEquiv J (sY.map (incl.map t₁))) =
-      colimit.ι (P.sheafDiagram ⋙ G) i (Sheaf.sectionEquiv J (sY.map (incl.map t₂))) := by
+  have hcol : colimit.ι (P.sheafDiagram ⋙ G) i (CategoryTheory.Sheaf.sectionEquiv J (sY.map (incl.map t₁))) =
+      colimit.ι (P.sheafDiagram ⋙ G) i (CategoryTheory.Sheaf.sectionEquiv J (sY.map (incl.map t₂))) := by
     apply hinj
-    rw [hpost, hpost, ← Sheaf.sectionEquiv_comp, ← Sheaf.sectionEquiv_comp, hι]
+    rw [hpost, hpost, ← CategoryTheory.Sheaf.sectionEquiv_comp, ← CategoryTheory.Sheaf.sectionEquiv_comp, hι]
   obtain ⟨j, f, hf⟩ :=
     (Types.FilteredColimit.isColimit_eq_iff' (colimit.isColimit (P.sheafDiagram ⋙ G)) _ _).mp hcol
   refine ⟨j, f, (incl ⋙ sY).map_injective ?_⟩
-  have hf' : Sheaf.sectionEquiv J (sY.map (incl.map t₁) ≫ P.sheafDiagram.map f) =
-      Sheaf.sectionEquiv J (sY.map (incl.map t₂) ≫ P.sheafDiagram.map f) := by
-    rwa [Sheaf.sectionEquiv_comp, Sheaf.sectionEquiv_comp]
-  simpa only [Functor.comp_map, Functor.map_comp] using (Sheaf.sectionEquiv J).injective hf'
+  have hf' : CategoryTheory.Sheaf.sectionEquiv J (sY.map (incl.map t₁) ≫ P.sheafDiagram.map f) =
+      CategoryTheory.Sheaf.sectionEquiv J (sY.map (incl.map t₂) ≫ P.sheafDiagram.map f) := by
+    rwa [CategoryTheory.Sheaf.sectionEquiv_comp, CategoryTheory.Sheaf.sectionEquiv_comp]
+  simpa only [Functor.comp_map, Functor.map_comp] using (CategoryTheory.Sheaf.sectionEquiv J).injective hf'
 
 /-- **The stage inclusions of a presentation are initial among the affine points.** -/
 theorem initial_elementsFunctor : P.elementsFunctor.Initial := by
@@ -379,3 +381,4 @@ end ThickeningPresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

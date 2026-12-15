@@ -186,13 +186,15 @@ eight clauses of [Stacks, Tag 03RQ] on
 * [Stacks Project, Tag 0H1F](https://stacks.math.columbia.edu/tag/0H1F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe t u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Extensions of free `ℤ/nℤ`-modules of finite rank
 
@@ -256,7 +258,7 @@ theorem nonempty_addEquiv_fin_zmod_of_surjective {n : ℕ} {G : Type*} [AddCommG
 /-- **The sheaf of `n`-th roots of unity is annihilated by `n`**: it is the kernel of `n · 𝟙` on
 the sheaf of units, and the kernel inclusion is a monomorphism. -/
 private theorem nsmul_id_rootsOfUnitySheaf_eq_zero {C : Type*} [Category C]
-    (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+    (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
     (hF : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ) :
     n • 𝟙 (rootsOfUnitySheaf J F hF n) = 0 := by
   change n • 𝟙 (Limits.kernel (powerSheaf J F hF n)) = 0
@@ -294,7 +296,7 @@ additive, so `n · 𝟙` vanishes on `H^q` too.
 This is what makes every roots-of-unity cohomology group a `ℤ/nℤ`-module, which is what
 `AlgebraicGeometry.nonempty_addEquiv_fin_zmod_of_surjective` needs of it. -/
 theorem nsmul_sheafH_rootsOfUnitySheaf_eq_zero {C : Type*} [Category C]
-    (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
+    (J : GrothendieckTopology C) (F : C ⥤ AlgebraicGeometry.Scheme.{u})
     (hF : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
     [HasSheafify J AddCommGrpCat.{u}] [HasExt.{t} (Sheaf J AddCommGrpCat.{u})] (q : ℕ)
     (x : Sheaf.H.{t, u} (rootsOfUnitySheaf J F hF n) q) : n • x = 0 := by
@@ -307,7 +309,7 @@ attribute [local instance] AlgebraicGeometry.SmallEtale.zariskiPicardAddCommGrou
 
 section KScheme
 
-variable (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
   (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
@@ -437,12 +439,12 @@ end KScheme
 
 section AffineCurve
 
-variable (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
+variable (k : Type u) [Field k] [IsAlgClosed k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+  [IsCurve k f] [AlgebraicGeometry.Smooth f] (B : BigEtaleSite.{u}) (hX : B.Contains X) (n : ℕ)
   [HasExt.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u})]
 
 include f in
-omit [IsAlgClosed k] [IsCurve k f] [Smooth f] in
+omit [IsAlgClosed k] [IsCurve k f] [AlgebraicGeometry.Smooth f] in
 /-- **`H¹_ét(X, μ_n) ≅ (𝐙/n𝐙)^{2g + r - 1}`**, clause (2) of [Stacks, Tag 03RR], with `g` the
 genus `AlgebraicGeometry.genus` of the smooth projective compactification `X̄` and `r` the number
 of points of `X̄ ∖ X`.
@@ -472,8 +474,8 @@ This is a partial form of [Stacks, Tag 03RR](https://stacks.math.columbia.edu/ta
 statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem nonempty_etaleH1RootsOfUnityAddEquivZModPow (hn : IsUnit (n : k))
-    {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+    {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
     (r : ℕ) {a b : ℕ}
     (hunits : Nonempty (↥(etaleH1RootsOfUnityToPicard X B hX n).ker ≃+ (Fin a → ZMod n)))
     (htors : Nonempty (↥(picardNTorsion X n) ≃+ (Fin b → ZMod n)))
@@ -499,7 +501,7 @@ theorem nonempty_etaleH1RootsOfUnityAddEquivZModPow (hn : IsUnit (n : k))
   exact ⟨hrank ▸ e⟩
 
 include f in
-omit [Smooth f] in
+omit [AlgebraicGeometry.Smooth f] in
 /-- **The étale cohomology of the roots of unity on an affine smooth curve: all three clauses of
 [Stacks, Tag 03RR].** Let `X` be an affine smooth curve over an algebraically closed field `k`,
 let `n` be invertible in `k`, let `X ⊂ X̄` be a smooth projective compactification, let `g` be the
@@ -530,8 +532,8 @@ This is a partial form of [Stacks, Tag 03RR](https://stacks.math.columbia.edu/ta
 statement is
 `AlgebraicGeometry.etaleCohomology_rootsOfUnity_affineSmoothCurve_of_compactification`. -/
 theorem etaleCohomology_rootsOfUnity_affineSmoothCurve (hn : IsUnit (n : k))
-    {Xbar : Scheme.{u}} (fbar : Xbar ⟶ Spec (.of k)) [IsCurve k fbar] [Smooth fbar]
-    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [IsOpenImmersion j]
+    {Xbar : AlgebraicGeometry.Scheme.{u}} (fbar : Xbar ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k fbar] [AlgebraicGeometry.Smooth fbar]
+    [IsProjectiveVariety k fbar] (j : X ⟶ Xbar) [AlgebraicGeometry.IsOpenImmersion j]
     (r : ℕ) {a b : ℕ}
     (hunits : Nonempty (↥(etaleH1RootsOfUnityToPicard X B hX n).ker ≃+ (Fin a → ZMod n)))
     (htors : Nonempty (↥(picardNTorsion X n) ≃+ (Fin b → ZMod n)))
@@ -556,3 +558,4 @@ end AffineCurve
 end AlgebraicGeometry
 
 end
+end Stacks

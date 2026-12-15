@@ -117,8 +117,8 @@ theorem not_isCoherent_pushforward_puncturedSpectrum_of_isAssociatedPrime
     (Λ : CommRingCat.{u}) [IsNoetherianRing Λ] [IsLocalRing Λ] {p : PrimeSpectrum Λ}
     (hp : IsAssociatedPrimeStacks Λ Λ p.asIdeal)
     (hdim : ringKrullDim (Λ ⧸ p.asIdeal) = 1) :
-    ¬ ((Scheme.Modules.pushforward (puncturedSpectrum Λ).ι).obj
-        (SheafOfModules.unit _)).IsCoherent :=
+    ¬ (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (puncturedSpectrum Λ).ι).obj
+        (SheafOfModules.unit _))) :=
   not_isCoherent_pushforward_structureSheaf_of_height_quotient_le_one
     (isAffineOpen_top (Spec Λ)) (x := (p : Spec Λ)) (z := closedPoint Λ) trivial trivial
     (IsLocalRing.specializes_closedPoint p) (height_quotient_primeIdealOf_top_le_one Λ hdim)

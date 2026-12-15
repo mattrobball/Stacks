@@ -52,6 +52,7 @@ Stacks 0DKQ itself is registered on
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -62,12 +63,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pseudo-coherence across `ε^*` -/
 
@@ -75,7 +77,7 @@ section PseudoCoherence
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Pseudo-coherence crosses `ε^*`** (Stacks 08HE, both directions, read on the represented
 algebraic space): `ε^*E₀` is pseudo-coherent on the small étale site of `h_T` exactly when `E₀` is
@@ -102,7 +104,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- A pseudo-coherent object of `D(𝒪_X)` on a scheme has quasi-coherent cohomology sheaves
 (`AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent`), in the spelling of the
 cohomology sheaves of `AlgebraicGeometry.Space.RelativelyPerfectRepresentedChart`. -/
-theorem isQuasicoherent_homology_of_isPseudoCoherent_structureSheafRing (X : Scheme.{u})
+theorem isQuasicoherent_homology_of_isPseudoCoherent_structureSheafRing (X : AlgebraicGeometry.Scheme.{u})
     (E : DerivedCategory (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) (i : ℤ) :
     ((DerivedCategory.homologyFunctor (SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
@@ -117,7 +119,7 @@ section Tor
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T T' : BigFppfOver B S hS} {Y : AlgebraicSpaces B S hS}
 
 /-- **The Tor clause, from the space to the scheme** (the Tor half of (1) ⇒ (2) of Stacks 0DKQ at
@@ -203,7 +205,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   hasSheafCompose_smallEtale_forget₂_ringCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {T T' : BigFppfOver B S hS} {Y : AlgebraicSpaces B S hS}
 
 /-- **The Tor clause, from the scheme to the space** (the Tor half of (2) ⇒ (1) of Stacks 0DKQ at
@@ -257,7 +259,7 @@ attribute [local instance 6000] preadditive_smallEtaleModules_model
 attribute [local instance 20000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
   hasSheafCompose_smallEtale_forget₂_ringCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DKQ, (1) ⇔ (2), at a represented chart**
 (`AlgebraicGeometry.Space.RelativelyPerfectRepresentedChart`).  Let `f = h_g ≫ b : h_T ⟶ Y` be
@@ -291,7 +293,7 @@ namespace RelativeDescentSituation
 
 attribute [local instance] isDirected_laterIndex
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation B S hS hZ I)
 
 /-- **Stacks 0DKW from full faithfulness and the comparison of the Zariski and the small étale
@@ -326,3 +328,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

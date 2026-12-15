@@ -111,9 +111,10 @@ does, so that `D^b_{Coh}` here is the category in which [Stacks, Tag 0G4M] is st
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -246,13 +247,14 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The restriction to `U` of a vertex system of an inverse system of triangles over `X`, when the
 restricted system of triangles is constant at `T`, is the constant system at the corresponding
 vertex of `T`. -/
-private def vertexRestrictIso (j : U ⟶ X) [IsOpenImmersion j] [IsLocallyNoetherian X]
+private def vertexRestrictIso (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsLocallyNoetherian X]
     {TX : ℕᵒᵖ ⥤ Triangle (BoundedCoherentDerived X)} {T : Triangle (BoundedCoherentDerived U)}
     (eR : TX ⋙ (restrictBoundedCoherentLift j).mapTriangle ≅ (Functor.const ℕᵒᵖ).obj T)
     (π : Triangle (BoundedCoherentDerived X) ⥤ BoundedCoherentDerived X)
@@ -274,40 +276,40 @@ systems are Deligne systems, hence satisfy [Stacks, Tag 0G2H]
 (`AlgebraicGeometry.DeligneSystem.restrictionLifting_lift`), and their restrictions to `U` are the
 constant systems at `K`, `L` and `M`; so their pro-objects are `Rj_! K`, `Rj_! L` and `Rj_! M` by
 `CategoryTheory.ProSeq.isoExtensionByZero`. -/
-public theorem DeligneTriangle.exists_extensionByZero_distTriang (j : U ⟶ X) [IsOpenImmersion j]
-    [IsNoetherian X] (A : DeligneSystemAssignment (restrictBoundedCoherentLift j))
+public theorem DeligneTriangle.exists_extensionByZero_distTriang (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    [AlgebraicGeometry.IsNoetherian X] (A : CategoryTheory.DeligneSystemAssignment (restrictBoundedCoherentLift j))
     (T : Triangle (BoundedCoherentDerived U)) (hT : T ∈ distTriang (BoundedCoherentDerived U)) :
     ∃ TX : ℕᵒᵖ ⥤ Triangle (BoundedCoherentDerived X),
       (∀ n, TX.obj n ∈ distTriang (BoundedCoherentDerived X)) ∧
-      Nonempty (ProSeq.of (TX ⋙ Triangle.π₁) ≅
-        (extensionByZero (restrictBoundedCoherentLift j) A).obj T.obj₁) ∧
-      Nonempty (ProSeq.of (TX ⋙ Triangle.π₂) ≅
-        (extensionByZero (restrictBoundedCoherentLift j) A).obj T.obj₂) ∧
-      Nonempty (ProSeq.of (TX ⋙ Triangle.π₃) ≅
-        (extensionByZero (restrictBoundedCoherentLift j) A).obj T.obj₃) := by
+      Nonempty (CategoryTheory.ProSeq.of (TX ⋙ Triangle.π₁) ≅
+        (CategoryTheory.extensionByZero (restrictBoundedCoherentLift j) A).obj T.obj₁) ∧
+      Nonempty (CategoryTheory.ProSeq.of (TX ⋙ Triangle.π₂) ≅
+        (CategoryTheory.extensionByZero (restrictBoundedCoherentLift j) A).obj T.obj₂) ∧
+      Nonempty (CategoryTheory.ProSeq.of (TX ⋙ Triangle.π₃) ≅
+        (CategoryTheory.extensionByZero (restrictBoundedCoherentLift j) A).obj T.obj₃) := by
   obtain ⟨DK, DL, DM, TX, hTX, ⟨eK⟩, ⟨eL⟩, ⟨eM⟩, ⟨eR⟩⟩ :=
     DeligneTriangle.exists_deligneSystem_distTriang_boundedCoherent j T hT
   set R := restrictBoundedCoherentLift j with hR
   have w : ∀ (π : Triangle (BoundedCoherentDerived X) ⥤ BoundedCoherentDerived X)
       (π' : Triangle (BoundedCoherentDerived U) ⥤ BoundedCoherentDerived U)
       (_ : π ⋙ R ≅ R.mapTriangle ⋙ π') (D : DeligneSystem j) (_ : TX ⋙ π ≅ D.system),
-      Nonempty (ProSeq.of (TX ⋙ π) ≅ (extensionByZero R A).obj (π'.obj T)) :=
-    fun π π' w D e => ⟨ProSeq.isoExtensionByZero A (vertexRestrictIso j eR π π' w)
-      (fun N => RestrictionLifting.of_natIso e R N (D.restrictionLifting_lift N))⟩
+      Nonempty (CategoryTheory.ProSeq.of (TX ⋙ π) ≅ (CategoryTheory.extensionByZero R A).obj (π'.obj T)) :=
+    fun π π' w D e => ⟨CategoryTheory.ProSeq.isoExtensionByZero A (vertexRestrictIso j eR π π' w)
+      (fun N => CategoryTheory.RestrictionLifting.of_natIso e R N (D.restrictionLifting_lift N))⟩
   refine ⟨TX, hTX, w Triangle.π₁ Triangle.π₁ ?_ DK eK, w Triangle.π₂ Triangle.π₂ ?_ DL eL,
     w Triangle.π₃ Triangle.π₃ ?_ DM eM⟩ <;>
   exact NatIso.ofComponents (fun _ => Iso.refl _)
     (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm)
 
-variable {X' Y : Scheme.{u}}
+variable {X' Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The ambient scheme of a compactification of a scheme over a Noetherian base is Noetherian: it
 is proper over the base, hence of finite type over it, so locally Noetherian, and quasi-compact
 over a quasi-compact scheme. -/
-public instance CompactificationOf.isNoetherian_space {B : Scheme.{u}} [IsNoetherian B]
-    {X₀ : Over B} (c : CompactificationOf X₀) : IsNoetherian c.space :=
-  have : IsLocallyNoetherian c.space := LocallyOfFiniteType.isLocallyNoetherian (Y := B) c.toBase
-  have : CompactSpace c.space := QuasiCompact.compactSpace_of_compactSpace (Y := B) c.toBase
+public instance CompactificationOf.isNoetherian_space {B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian B]
+    {X₀ : Over B} (c : CompactificationOf X₀) : AlgebraicGeometry.IsNoetherian c.space :=
+  have : AlgebraicGeometry.IsLocallyNoetherian c.space := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (Y := B) c.toBase
+  have : CompactSpace c.space := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (Y := B) c.toBase
   {}
 
 /-- **The compactification attached to an open immersion** `j : X ⟶ X̄` and a proper morphism
@@ -319,9 +321,9 @@ system assignment `AlgebraicGeometry.DeligneSystem.values j` of [Stacks, Tag 0G4
 `AlgebraicGeometry.properPushforwardBoundedCoherent f̄` on bounded coherent derived categories,
 [Stacks, Tag 08E2]. Its functor `CategoryTheory.CompactificationData.shriekImage` is the functor
 `Rf_! = Rf̄_* ∘ Rj_!` of [Stacks, Section 0G4Z]. -/
-public abbrev _root_.CategoryTheory.CompactificationData.ofOpenImmersion (j : X ⟶ X')
-    [IsOpenImmersion j] [IsNoetherian X'] (fbar : X' ⟶ Y) [IsProper fbar] [IsNoetherian Y] :
-    CompactificationData (BoundedCoherentDerived X) (BoundedCoherentDerived Y)
+public abbrev _root_.Stacks.CategoryTheory.CompactificationData.ofOpenImmersion (j : X ⟶ X')
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X'] (fbar : X' ⟶ Y) [AlgebraicGeometry.IsProper fbar] [AlgebraicGeometry.IsNoetherian Y] :
+    CategoryTheory.CompactificationData (BoundedCoherentDerived X) (BoundedCoherentDerived Y)
       (BoundedCoherentDerived X') where
   restrict := restrictBoundedCoherentLift j
   assignment := (DeligneSystem.values j).toAssignment
@@ -329,24 +331,24 @@ public abbrev _root_.CategoryTheory.CompactificationData.ofOpenImmersion (j : X 
 
 /-- **`Rf_! = Rf̄_* ∘ Rj_!`** for the compactification of an open immersion: the extension by zero
 of [Stacks, Tag 0G4N] followed by the termwise derived direct image of pro-objects. -/
-public lemma _root_.CategoryTheory.CompactificationData.shriekImage_ofOpenImmersion (j : X ⟶ X')
-    [IsOpenImmersion j] [IsNoetherian X'] (fbar : X' ⟶ Y) [IsProper fbar] [IsNoetherian Y] :
-    (CompactificationData.ofOpenImmersion j fbar).shriekImage =
-      extensionByZeroOpenImmersion j ⋙ ProSeq.map (properPushforwardBoundedCoherent fbar) :=
+public lemma _root_.Stacks.CategoryTheory.CompactificationData.shriekImage_ofOpenImmersion (j : X ⟶ X')
+    [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X'] (fbar : X' ⟶ Y) [AlgebraicGeometry.IsProper fbar] [AlgebraicGeometry.IsNoetherian Y] :
+    (CategoryTheory.CompactificationData.ofOpenImmersion j fbar).shriekImage =
+      extensionByZeroOpenImmersion j ⋙ CategoryTheory.ProSeq.map (properPushforwardBoundedCoherent fbar) :=
   rfl
 
 /-- **[Stacks, Tag 0G4M] for the open immersion of a compactification**, in the form
 `CategoryTheory.CompactificationData.TriangleExtension`: every distinguished triangle of
 `D^b_{Coh}(𝒪_X)` is given by an inverse system of distinguished triangles of
 `D^b_{Coh}(𝒪_{X̄})` whose vertex systems give `Rj_! K`, `Rj_! L` and `Rj_! M`. -/
-public theorem _root_.CategoryTheory.CompactificationData.triangleExtension_ofOpenImmersion
-    (j : X ⟶ X') [IsOpenImmersion j] [IsNoetherian X'] (fbar : X' ⟶ Y) [IsProper fbar]
-    [IsNoetherian Y] : (CompactificationData.ofOpenImmersion j fbar).TriangleExtension :=
+public theorem _root_.Stacks.CategoryTheory.CompactificationData.triangleExtension_ofOpenImmersion
+    (j : X ⟶ X') [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian X'] (fbar : X' ⟶ Y) [AlgebraicGeometry.IsProper fbar]
+    [AlgebraicGeometry.IsNoetherian Y] : (CategoryTheory.CompactificationData.ofOpenImmersion j fbar).TriangleExtension :=
   fun T hT => DeligneTriangle.exists_extensionByZero_distTriang j _ T hT
 
 section FTS
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X₁ Y₁ : FTS S}
+variable {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X₁ Y₁ : FTS S}
 
 /-- **The functor `Rf_!` of [Stacks, Section 0G4Z].** In Situation [Stacks, Tag 0F42] let
 `f : X ⟶ Y` be a morphism of `FTS_S` and let `c` be a compactification `j : X ⟶ X̄` of `X` over
@@ -358,8 +360,8 @@ where `Rj_!` is the extension by zero of [Stacks, Tag 0G4N] and `Rf̄_*` is the 
 image, applied to pro-objects termwise. A compactification exists by [Stacks, Tag 0F41] and
 [Stacks, Tag 0A9Z]; by [Stacks, Tag 0G50] the functor does not depend on it up to isomorphism. -/
 public abbrev lowerShriek (f : X₁ ⟶ Y₁) (c : CompactificationOf (Over.mk f.left)) :
-    BoundedCoherentDerived X₁.left ⥤ ProSeq (BoundedCoherentDerived Y₁.left) :=
-  (CompactificationData.ofOpenImmersion c.immersion c.toBase).shriekImage
+    BoundedCoherentDerived X₁.left ⥤ CategoryTheory.ProSeq (BoundedCoherentDerived Y₁.left) :=
+  (CategoryTheory.CompactificationData.ofOpenImmersion c.immersion c.toBase).shriekImage
 
 /-- In Situation [Stacks, Tag 0F42] let `f : X ⟶ Y` be a morphism of `FTS_S` and let
 
@@ -392,14 +394,15 @@ public theorem exists_shriekImage_distTriang_system (f : X₁ ⟶ Y₁)
     (hT : T ∈ distTriang (BoundedCoherentDerived X₁.left)) :
     ∃ TY : ℕᵒᵖ ⥤ Triangle (BoundedCoherentDerived Y₁.left),
       (∀ n, TY.obj n ∈ distTriang (BoundedCoherentDerived Y₁.left)) ∧
-      Nonempty (ProSeq.of (TY ⋙ Triangle.π₁) ≅ (lowerShriek f c).obj T.obj₁) ∧
-      Nonempty (ProSeq.of (TY ⋙ Triangle.π₂) ≅ (lowerShriek f c).obj T.obj₂) ∧
-      Nonempty (ProSeq.of (TY ⋙ Triangle.π₃) ≅ (lowerShriek f c).obj T.obj₃) :=
-  (CompactificationData.ofOpenImmersion c.immersion c.toBase).exists_shriekImage_distTriang_system
-    (CompactificationData.triangleExtension_ofOpenImmersion c.immersion c.toBase) T hT
+      Nonempty (CategoryTheory.ProSeq.of (TY ⋙ Triangle.π₁) ≅ (lowerShriek f c).obj T.obj₁) ∧
+      Nonempty (CategoryTheory.ProSeq.of (TY ⋙ Triangle.π₂) ≅ (lowerShriek f c).obj T.obj₂) ∧
+      Nonempty (CategoryTheory.ProSeq.of (TY ⋙ Triangle.π₃) ≅ (lowerShriek f c).obj T.obj₃) :=
+  (CategoryTheory.CompactificationData.ofOpenImmersion c.immersion c.toBase).exists_shriekImage_distTriang_system
+    (CategoryTheory.CompactificationData.triangleExtension_ofOpenImmersion c.immersion c.toBase) T hT
 
 end FTS
 
 end AlgebraicGeometry
 
 end
+end Stacks

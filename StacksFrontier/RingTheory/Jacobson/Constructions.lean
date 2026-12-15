@@ -47,6 +47,7 @@ Jacobson, and its maximal ideals are in order-preserving bijection with the maxi
 base ring that do not contain the element.
 -/
 
+namespace Stacks
 add_to_stacks 00G6 "`R_f` is Jacobson; Mathlib states it for any `S` with \
 `IsLocalization.Away f S`, so `S := Localization.Away f` gives the Stacks form."
   isJacobsonRing_localization
@@ -598,3 +599,5 @@ theorem vCapD_infinite_of_isJacobsonRing {R : Type*} [CommRing R]
   obtain ⟨g, hg, hsingle⟩ := exists_mul_vCapD_singleton_of_finite p f hf hfin
   exact hp (isMaximal_of_jacobson_vCapD_singleton hR p (f * g)
     (p.isPrime.mul_notMem hf hg) hsingle)
+end
+end Stacks

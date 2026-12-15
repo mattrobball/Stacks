@@ -164,7 +164,7 @@ the hypothesis, through
 theorem nonempty_integralLimitPresentation_of_algebraColimit
     (h0817 : IntegralAlgebraHasFiniteFinitePresentationColimit.{u})
     {X S : Scheme.{u}} (f : X ⟶ S) [IsIntegralHom f] [CompactSpace S] [QuasiSeparatedSpace S] :
-    Nonempty (IntegralLimitPresentation f) := by
+    Nonempty (AlgebraicGeometry.IntegralLimitPresentation f) := by
   obtain ⟨I, _, _, _, F, t, hcolim, hF⟩ := h0817 S ‹_› ‹_› (pushforwardAlgebra f)
     (isQuasicoherent_pushforwardAlgebra f) (pushforwardAlgebra_isIntegral f)
   obtain ⟨D, st, π, hlim, hcompat, _, hst, hiso⟩ :=

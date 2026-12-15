@@ -39,15 +39,17 @@ source's hypotheses, and names the gluing half after the predicate it proves.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The gluing half of the full-faithfulness clause of Stacks 04W8**, under the name of the
 predicate it proves: a family of homomorphisms of the inverse images of two quasi-coherent
@@ -104,3 +106,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

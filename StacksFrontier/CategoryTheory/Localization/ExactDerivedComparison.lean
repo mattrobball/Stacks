@@ -41,9 +41,11 @@ identifications `u` with the underived compositors.
   `CategoryTheory.Functor.exactDerivedComparison_app_fac`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 section Comparison
 
@@ -66,10 +68,10 @@ def exactDerivedCompCounit : L₁ ⋙ εD ⋙ Mg ⟶ (gK ⋙ L₁') ⋙ εD' whe
     have h₂ := βg.naturality (εK.map φ)
     have h₃ := u.hom.naturality φ
     have h₄ := e'.inv.naturality (gK.map φ)
-    simp only [Functor.comp_obj, Functor.comp_map] at h₁ h₂ h₃ h₄ ⊢
+    simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at h₁ h₂ h₃ h₄ ⊢
     rw [← Mg.map_comp_assoc, h₁, Mg.map_comp_assoc, reassoc_of% h₂, ← L₂'.map_comp_assoc, h₃,
       L₂'.map_comp_assoc, h₄]
-    simp only [Category.assoc]
+    simp only [CategoryTheory.Category.assoc]
 
 /-- The component of `CategoryTheory.Functor.exactDerivedCompCounit` at `X : C₁` is the composite
 of `Mg.map (e.hom.app X)`, `βg.app (εK.obj X)`, `L₂'.map (u.hom.app X)` and
@@ -83,25 +85,25 @@ theorem exactDerivedCompCounit_app (X : C₁) :
 /-- If `Lg` is a left derived functor of `gK ⋙ L₁'` and `gK ⋙ L₁'` inverts the morphisms of `W₁`
 between objects of a resolving class `P`, then `Lg ⋙ εD'` is a left derived functor of
 `gK ⋙ L₁' ⋙ εD'`. -/
-theorem isLeftDerivedFunctor_comp_of_inverts_on_resolutions (W₁ : MorphismProperty C₁)
+theorem isLeftDerivedFunctor_comp_of_inverts_on_resolutions (W₁ : CategoryTheory.MorphismProperty C₁)
     [L₁.IsLocalization W₁] [W₁.HasRightCalculusOfFractions] [Lg.IsLeftDerivedFunctor αg W₁]
-    (P : ObjectProperty C₁)
+    (P : CategoryTheory.ObjectProperty C₁)
     (hP : ∀ X : C₁, ∃ (Y : C₁) (_ : P Y) (s : Y ⟶ X), W₁ s)
-    (hF : ∀ {X Y : C₁} (s : X ⟶ Y), W₁ s → P X → P Y → IsIso ((gK ⋙ L₁').map s)) :
+    (hF : ∀ {X Y : C₁} (s : X ⟶ Y), W₁ s → P X → P Y → CategoryTheory.IsIso ((gK ⋙ L₁').map s)) :
     (Lg ⋙ εD').IsLeftDerivedFunctor
-      ((Functor.associator L₁ Lg εD').inv ≫ Functor.whiskerRight αg εD') W₁ :=
+      ((CategoryTheory.Functor.associator L₁ Lg εD').inv ≫ CategoryTheory.Functor.whiskerRight αg εD') W₁ :=
   LeftDerivedByResolutions.isLeftDerivedFunctor_postcomp_of_resolutions W₁ P hP (gK ⋙ L₁') hF L₁
     Lg αg εD'
 
-variable (W₁ : MorphismProperty C₁) [L₁.IsLocalization W₁]
+variable (W₁ : CategoryTheory.MorphismProperty C₁) [L₁.IsLocalization W₁]
   [(Lg ⋙ εD').IsLeftDerivedFunctor
-    ((Functor.associator L₁ Lg εD').inv ≫ Functor.whiskerRight αg εD') W₁]
+    ((CategoryTheory.Functor.associator L₁ Lg εD').inv ≫ CategoryTheory.Functor.whiskerRight αg εD') W₁]
 
 /-- **The comparison `εD ⋙ Mg ⟶ Lg ⋙ εD'` induced by an underived identification**
 `u : εK ⋙ hK ≅ gK ⋙ εK'`, through the universal property of the left derived functor
 `Lg ⋙ εD'` of `gK ⋙ L₁' ⋙ εD'`. -/
 def exactDerivedComparison : εD ⋙ Mg ⟶ Lg ⋙ εD' :=
-  (Lg ⋙ εD').leftDerivedLift ((Functor.associator L₁ Lg εD').inv ≫ Functor.whiskerRight αg εD')
+  (Lg ⋙ εD').leftDerivedLift ((CategoryTheory.Functor.associator L₁ Lg εD').inv ≫ CategoryTheory.Functor.whiskerRight αg εD')
     W₁ (εD ⋙ Mg) (exactDerivedCompCounit e e' βg u)
 
 /-- **The characterization of `CategoryTheory.Functor.exactDerivedComparison` on `C₁`.** -/
@@ -110,31 +112,31 @@ theorem exactDerivedComparison_app_fac (X : C₁) :
       Mg.map (e.hom.app X) ≫ βg.app (εK.obj X) ≫ L₂'.map (u.hom.app X) ≫
         e'.inv.app (gK.obj X) := by
   have h := (Lg ⋙ εD').leftDerived_fac_app
-    ((Functor.associator L₁ Lg εD').inv ≫ Functor.whiskerRight αg εD') W₁ (εD ⋙ Mg)
+    ((CategoryTheory.Functor.associator L₁ Lg εD').inv ≫ CategoryTheory.Functor.whiskerRight αg εD') W₁ (εD ⋙ Mg)
     (exactDerivedCompCounit e e' βg u) X
-  simp only [NatTrans.comp_app, Functor.associator_inv_app, Functor.whiskerRight_app,
-    Category.id_comp] at h
+  simp only [CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.associator_inv_app, CategoryTheory.Functor.whiskerRight_app,
+    CategoryTheory.Category.id_comp] at h
   exact h.trans (exactDerivedCompCounit_app e e' βg u X)
 
 /-- **`CategoryTheory.Functor.exactDerivedComparison` is invertible** when `Lg` is computed on a
 resolving class `P` which `εK` carries into objects at which `βg` is invertible. -/
-theorem isIso_exactDerivedComparison [W₁.HasRightCalculusOfFractions] (P : ObjectProperty C₁)
+theorem isIso_exactDerivedComparison [W₁.HasRightCalculusOfFractions] (P : CategoryTheory.ObjectProperty C₁)
     (hP : ∀ X : C₁, ∃ (Y : C₁) (_ : P Y) (s : Y ⟶ X), W₁ s)
-    (hF : ∀ {X Y : C₁} (s : X ⟶ Y), W₁ s → P X → P Y → IsIso ((gK ⋙ L₁').map s))
-    (hβ : ∀ X : C₁, P X → IsIso (βg.app (εK.obj X))) :
-    IsIso (exactDerivedComparison e e' αg βg u W₁) := by
+    (hF : ∀ {X Y : C₁} (s : X ⟶ Y), W₁ s → P X → P Y → CategoryTheory.IsIso ((gK ⋙ L₁').map s))
+    (hβ : ∀ X : C₁, P X → CategoryTheory.IsIso (βg.app (εK.obj X))) :
+    CategoryTheory.IsIso (exactDerivedComparison e e' αg βg u W₁) := by
   have hFG : ∀ {X Y : C₁} (s : X ⟶ Y), W₁ s → P X → P Y →
-      IsIso (((gK ⋙ L₁') ⋙ εD').map s) := fun s hs hX hY => by
+      CategoryTheory.IsIso (((gK ⋙ L₁') ⋙ εD').map s) := fun s hs hX hY => by
     have := hF s hs hX hY
-    exact Functor.map_isIso εD' ((gK ⋙ L₁').map s)
-  have hτ : ∀ X : C₁, P X → IsIso ((exactDerivedCompCounit e e' βg u).app X) := fun X hX => by
+    exact CategoryTheory.Functor.map_isIso εD' ((gK ⋙ L₁').map s)
+  have hτ : ∀ X : C₁, P X → CategoryTheory.IsIso ((exactDerivedCompCounit e e' βg u).app X) := fun X hX => by
     have := hβ X hX
     rw [exactDerivedCompCounit_app]
     infer_instance
   have := LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions W₁ P hP
     ((gK ⋙ L₁') ⋙ εD') hFG L₁ (εD ⋙ Mg) (exactDerivedCompCounit e e' βg u) hτ
   exact ((Lg ⋙ εD').isLeftDerivedFunctor_iff_isIso_leftDerivedLift
-    ((Functor.associator L₁ Lg εD').inv ≫ Functor.whiskerRight αg εD') W₁ (εD ⋙ Mg)
+    ((CategoryTheory.Functor.associator L₁ Lg εD').inv ≫ CategoryTheory.Functor.whiskerRight αg εD') W₁ (εD ⋙ Mg)
     (exactDerivedCompCounit e e' βg u)).1 this
 
 end Comparison
@@ -188,7 +190,7 @@ theorem exactDerivedComparison_comp_app_aux
       Mf.map (φg.app (L₁.obj X)) ≫ φf.app (Lg.obj (L₁.obj X)) ≫
         εD''.map (sA.app (L₁.obj X)) ≫ εD''.map (αk.app X) := by
   have nsE := sE.naturality (e.hom.app X)
-  simp only [Functor.comp_obj, Functor.comp_map] at nsE
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at nsE
   have lhs : sE.app (εD.obj (L₁.obj X)) ≫ φk.app (L₁.obj X) ≫ εD''.map (αk.app X) =
       Mf.map (Mg.map (e.hom.app X)) ≫ Mf.map (βg.app (εK.obj X)) ≫
         βf.app (hgK.obj (εK.obj X)) ≫ L₂''.map (cE.app (εK.obj X)) ≫
@@ -197,14 +199,14 @@ theorem exactDerivedComparison_comp_app_aux
   have nφf := φf.naturality (αg.app X)
   have nβf := βf.naturality (ug.hom.app X)
   have ne'' := e''.inv.naturality (cA.app X)
-  simp only [Functor.comp_obj, Functor.comp_map] at nφf nβf ne''
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at nφf nβf ne''
   have hg' : Mf.map (φg.app (L₁.obj X)) ≫ Mf.map (εD'.map (αg.app X)) ≫
       Mf.map (e'.hom.app (gK.obj X)) =
       Mf.map (Mg.map (e.hom.app X)) ≫ Mf.map (βg.app (εK.obj X)) ≫
         Mf.map (L₂'.map (ug.hom.app X)) := by
-    simp only [← Functor.map_comp, ← Category.assoc]
+    simp only [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Category.assoc]
     rw [hφg X]
-    simp only [Category.assoc, Iso.inv_hom_id_app, Category.comp_id, Functor.comp_obj]
+    simp only [CategoryTheory.Category.assoc, CategoryTheory.Iso.inv_hom_id_app, CategoryTheory.Category.comp_id, CategoryTheory.Functor.comp_obj]
   have rhs : Mf.map (φg.app (L₁.obj X)) ≫ φf.app (Lg.obj (L₁.obj X)) ≫
       εD''.map (sA.app (L₁.obj X)) ≫ εD''.map (αk.app X) =
       Mf.map (Mg.map (e.hom.app X)) ≫ Mf.map (βg.app (εK.obj X)) ≫
@@ -221,7 +223,7 @@ theorem exactDerivedComparison_comp_app_aux
       rw [reassoc_of% hφf', ← ne'']
     rw [hmid, reassoc_of% hg', reassoc_of% nβf]
   rw [lhs, rhs, ← L₂''.map_comp_assoc, hu X]
-  simp only [Functor.map_comp, Category.assoc]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
 
 /-- **Comparisons of left derived functors under exact functors are compatible with
 composition.**  Let `sA : Lg ⋙ Lf ⟶ Lk` and `sE : Mg ⋙ Mf ⟶ Mk` be characterized by underived
@@ -230,9 +232,9 @@ underived identifications `ug`, `uf`, `uk` as in
 `CategoryTheory.Functor.exactDerivedComparison_app_fac`.  If the underived identifications are
 compatible with the underived compositors (`hu`), then so are the derived comparisons with the
 derived compositors. -/
-theorem exactDerivedComparison_comp (W₁ : MorphismProperty C₁) [L₁.IsLocalization W₁]
+theorem exactDerivedComparison_comp (W₁ : CategoryTheory.MorphismProperty C₁) [L₁.IsLocalization W₁]
     [(Lk ⋙ εD'').IsLeftDerivedFunctor
-      ((Functor.associator L₁ Lk εD'').inv ≫ Functor.whiskerRight αk εD'') W₁]
+      ((CategoryTheory.Functor.associator L₁ Lk εD'').inv ≫ CategoryTheory.Functor.whiskerRight αk εD'') W₁]
     (hsA : ∀ X : C₁, sA.app (L₁.obj X) ≫ αk.app X =
       Lf.map (αg.app X) ≫ αf.app (gK.obj X) ≫ L₁''.map (cA.app X))
     (hsE : ∀ X : C₂, sE.app (L₂.obj X) ≫ βk.app X =
@@ -250,23 +252,23 @@ theorem exactDerivedComparison_comp (W₁ : MorphismProperty C₁) [L₁.IsLocal
     (M : D₁) :
     sE.app (εD.obj M) ≫ φk.app M =
       Mf.map (φg.app M) ≫ φf.app (Lg.obj M) ≫ εD''.map (sA.app M) := by
-  let τ₁ : εD ⋙ Mg ⋙ Mf ⟶ Lk ⋙ εD'' := Functor.whiskerLeft εD sE ≫ φk
+  let τ₁ : εD ⋙ Mg ⋙ Mf ⟶ Lk ⋙ εD'' := CategoryTheory.Functor.whiskerLeft εD sE ≫ φk
   let τ₂ : εD ⋙ Mg ⋙ Mf ⟶ Lk ⋙ εD'' :=
     { app := fun M => Mf.map (φg.app M) ≫ φf.app (Lg.obj M) ≫ εD''.map (sA.app M)
       naturality := fun M N ψ => by
         have h₁ := φg.naturality ψ
         have h₂ := φf.naturality (Lg.map ψ)
         have h₃ := sA.naturality ψ
-        simp only [Functor.comp_obj, Functor.comp_map] at h₁ h₂ h₃ ⊢
+        simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.comp_map] at h₁ h₂ h₃ ⊢
         rw [← Mf.map_comp_assoc, h₁, Mf.map_comp_assoc, reassoc_of% h₂, ← εD''.map_comp, h₃,
           εD''.map_comp]
-        simp only [Category.assoc] }
+        simp only [CategoryTheory.Category.assoc] }
   have key : τ₁ = τ₂ := by
     refine (Lk ⋙ εD'').leftDerived_ext
-      ((Functor.associator L₁ Lk εD'').inv ≫ Functor.whiskerRight αk εD'') W₁ _ τ₁ τ₂ ?_
+      ((CategoryTheory.Functor.associator L₁ Lk εD'').inv ≫ CategoryTheory.Functor.whiskerRight αk εD'') W₁ _ τ₁ τ₂ ?_
     ext X
-    simp only [τ₁, τ₂, NatTrans.comp_app, Functor.whiskerLeft_app, Functor.associator_inv_app,
-      Functor.whiskerRight_app, Category.id_comp, Category.assoc]
+    simp only [τ₁, τ₂, CategoryTheory.NatTrans.comp_app, CategoryTheory.Functor.whiskerLeft_app, CategoryTheory.Functor.associator_inv_app,
+      CategoryTheory.Functor.whiskerRight_app, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc]
     exact exactDerivedComparison_comp_app_aux hsA hsE hφg hφf hφk hu X
   exact congrArg (fun τ : εD ⋙ Mg ⋙ Mf ⟶ Lk ⋙ εD'' => τ.app M) key
 
@@ -275,3 +277,4 @@ end Coherence
 end CategoryTheory.Functor
 
 end
+end Stacks

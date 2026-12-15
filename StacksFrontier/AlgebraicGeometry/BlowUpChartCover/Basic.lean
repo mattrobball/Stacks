@@ -72,22 +72,22 @@ abbrev chartRing : Type u :=
 `Spec Γ(X, U)[I/a] ⟶ Bl_I(X)`: the identification of [Stacks, Tag 0804] of the spectrum of the
 blowup algebra with the standard open `D₊(a⁽¹⁾)` of the local Rees projective spectrum, followed
 by the inclusion of that standard open into the blowup. -/
-noncomputable def chart : Spec (.of (chartRing I U a)) ⟶ blowUp I :=
-  letI := (reesSituation I).sectionRingGradedRing U.val
-  letI := (reesSituation I).sectionRingGradingGradedRing U.val
-  (affineBlowupStandardOpenIso I U a).hom ≫
+noncomputable def chart : Spec (.of (chartRing I U a)) ⟶ AlgebraicGeometry.blowUp I :=
+  letI := (AlgebraicGeometry.reesSituation I).sectionRingGradedRing U.val
+  letI := (AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing U.val
+  (AlgebraicGeometry.affineBlowupStandardOpenIso I U a).hom ≫
     Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp I U a
 
 /-- The chart is an open immersion: it is an isomorphism, followed by the inclusion of an open
 subscheme of the local Rees projective spectrum, followed by the relative-`Proj` chart over `U`,
 which is an open immersion because it is the base change of `U ⊆ X`. -/
 instance isOpenImmersion_chart : IsOpenImmersion (chart I U a) := by
-  let := (reesSituation I).sectionRingGradedRing U.val
-  let := (reesSituation I).sectionRingGradingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing U.val
   have hchart : IsOpenImmersion
-      (Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U) :=
+      (Stacks.RelativeProj.Situation.relativeProjChart (AlgebraicGeometry.reesSituation I) U) :=
     MorphismProperty.of_isPullback
-      (Stacks.RelativeProj.Situation.relativeProjChart_isPullback (reesSituation I) U).flip
+      (Stacks.RelativeProj.Situation.relativeProjChart_isPullback (AlgebraicGeometry.reesSituation I) U).flip
       (show IsOpenImmersion U.val.ι from inferInstance)
   dsimp only [chart, Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp]
   infer_instance
@@ -95,37 +95,37 @@ instance isOpenImmersion_chart : IsOpenImmersion (chart I U a) := by
 /-- **The chart lies over `U`.** Composing the chart with the blowup morphism gives `Spec` of the
 canonical map `Γ(X, U) ⟶ Γ(X, U)[I/a]`, followed by the inclusion of the affine open `U`. -/
 theorem chart_blowUpToBase :
-    chart I U a ≫ blowUpToBase I =
+    chart I U a ≫ AlgebraicGeometry.blowUpToBase I =
       Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) (chartRing I U a))) ≫
         U.property.fromSpec := by
-  let := (reesSituation I).sectionRingGradedRing U.val
-  let := (reesSituation I).sectionRingGradingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing U.val
   dsimp only [chart]
   rw [Category.assoc, Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp_blowUpToBase]
   simpa only [Category.assoc, IsAffineOpen.fromSpec] using
-    congrArg (fun k => k ≫ U.val.ι) (affineBlowupStandardOpenIso_over I U a)
+    congrArg (fun k => k ≫ U.val.ι) (AlgebraicGeometry.affineBlowupStandardOpenIso_over I U a)
 
 /-- **The chart's image is the standard open of the local Rees projective spectrum**, included
 into the blowup: the identification of [Stacks, Tag 0804] the chart is composed with is an
 isomorphism, so it changes no image. -/
 theorem range_chart :
     Set.range (chart I U a) =
-      Set.range ((Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
-        (reesDegreeOne I U a).val).ι ≫
-          Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U) := by
-  let := (reesSituation I).sectionRingGradedRing U.val
-  let := (reesSituation I).sectionRingGradingGradedRing U.val
+      Set.range ((Proj.basicOpen ((AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)
+        (AlgebraicGeometry.reesDegreeOne I U a).val).ι ≫
+          Stacks.RelativeProj.Situation.relativeProjChart (AlgebraicGeometry.reesSituation I) U) := by
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing U.val
   ext z
   constructor
   · rintro ⟨w, rfl⟩
-    exact ⟨(affineBlowupStandardOpenIso I U a).hom w, rfl⟩
+    exact ⟨(AlgebraicGeometry.affineBlowupStandardOpenIso I U a).hom w, rfl⟩
   · rintro ⟨w, rfl⟩
-    refine ⟨(affineBlowupStandardOpenIso I U a).inv w, ?_⟩
-    change ((Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
-      (reesDegreeOne I U a).val).ι ≫
-        Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U)
-          ((affineBlowupStandardOpenIso I U a).hom
-            ((affineBlowupStandardOpenIso I U a).inv w)) = _
+    refine ⟨(AlgebraicGeometry.affineBlowupStandardOpenIso I U a).inv w, ?_⟩
+    change ((Proj.basicOpen ((AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)
+      (AlgebraicGeometry.reesDegreeOne I U a).val).ι ≫
+        Stacks.RelativeProj.Situation.relativeProjChart (AlgebraicGeometry.reesSituation I) U)
+          ((AlgebraicGeometry.affineBlowupStandardOpenIso I U a).hom
+            ((AlgebraicGeometry.affineBlowupStandardOpenIso I U a).inv w)) = _
     simp
 
 /-- **The affine blowup charts cover the blowup.** Every point of `Bl_I(X)` lies in the image of
@@ -140,15 +140,15 @@ theorem iUnion_range_chart_eq_univ :
   refine Set.eq_univ_of_forall fun x => ?_
   obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open
-      (Set.mem_univ ((blowUpToBase I) x)) isOpen_univ
+      (Set.mem_univ ((AlgebraicGeometry.blowUpToBase I) x)) isOpen_univ
   set U : X.affineOpens := ⟨U₀, hU₀⟩
-  let := (reesSituation I).sectionRingGradedRing U.val
-  let := (reesSituation I).sectionRingGradingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradedRing U.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing U.val
   have hcover : x ∈ ⋃ b : I.ideal U, Set.range
-      ((Proj.basicOpen ((reesSituation I).sectionRingGrading U.val)
-        (reesDegreeOne I U b).val).ι ≫
-        Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U) := by
-    rwa [blownUpAffine_chart_cover I U]
+      ((Proj.basicOpen ((AlgebraicGeometry.reesSituation I).sectionRingGrading U.val)
+        (AlgebraicGeometry.reesDegreeOne I U b).val).ι ≫
+        Stacks.RelativeProj.Situation.relativeProjChart (AlgebraicGeometry.reesSituation I) U) := by
+    rwa [AlgebraicGeometry.blownUpAffine_chart_cover I U]
   obtain ⟨b, hb⟩ := Set.mem_iUnion.mp hcover
   exact Set.mem_iUnion₂.mpr ⟨U, b, (range_chart I U b).symm ▸ hb⟩
 

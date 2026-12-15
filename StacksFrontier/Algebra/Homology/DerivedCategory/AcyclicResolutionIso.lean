@@ -15,11 +15,13 @@ for `G` (Stacks 015E). Then `RG(A[0])` is `G(R)`: the unit of `RG` is invertible
   `Q(G(R)) ≅ ι(RG(A[0]))` in the derived category of `D`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
@@ -41,7 +43,7 @@ category of `D`. -/
 def rightDerivedFunctorPlusSingleIsoOfAcyclic (A : C) (R : CochainComplex C ℤ) (n₀ : ℤ)
     [R.IsStrictlyGE n₀]
     (q : (HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj A ⟶ R) [hq : QuasiIso q]
-    (hR : ∀ n, G.rightAcyclic (R.X n)) :
+    (hR : ∀ n, (rightAcyclic G (R.X n))) :
     DerivedCategory.Q.obj ((G.mapHomologicalComplex _).obj R) ≅
       DerivedCategory.Plus.ι.obj
         (G.rightDerivedFunctorPlus.obj ((DerivedCategory.Plus.singleFunctor C 0).obj A)) :=
@@ -57,3 +59,4 @@ def rightDerivedFunctorPlusSingleIsoOfAcyclic (A : C) (R : CochainComplex C ℤ)
 end CategoryTheory.Functor
 
 end
+end Stacks

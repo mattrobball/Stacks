@@ -140,13 +140,15 @@ for clause (1) at every `τ`, with clause (2) at its two `τ` in the two small-s
 * [Stacks Project, Tag 06VE](https://stacks.math.columbia.edu/tag/06VE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {A : Type u₃} [Category.{v₃} A] {L : C ⥤ D} {R : D ⥤ C} (h : L ⊣ R)
@@ -166,11 +168,11 @@ public theorem bijective_map_of_isIso_unit_app (X : C) {Y : C} (hY : IsIso (h.un
   have := hY
   refine ⟨fun f g hfg => ?_, fun k => ?_⟩
   · refine (cancel_mono (h.unit.app Y)).mp ?_
-    rw [← h.homEquiv_map_eq_comp_unit f, ← h.homEquiv_map_eq_comp_unit g]
+    rw [← (Adjunction.homEquiv_map_eq_comp_unit h f), ← (Adjunction.homEquiv_map_eq_comp_unit h g)]
     exact congrArg _ hfg
   · refine ⟨h.homEquiv X (L.obj Y) k ≫ inv (h.unit.app Y), ?_⟩
     refine (h.homEquiv X (L.obj Y)).injective ?_
-    rw [h.homEquiv_map_eq_comp_unit, Category.assoc, IsIso.inv_hom_id, Category.comp_id]
+    rw [(Adjunction.homEquiv_map_eq_comp_unit h), Category.assoc, IsIso.inv_hom_id, Category.comp_id]
 
 variable (G : A ⥤ C)
 
@@ -201,19 +203,20 @@ public theorem full_comp_L_of_isIso_unit_app (hG : G.Full)
     (hu : ∀ a : A, IsIso (h.unit.app (G.obj a))) : (G ⋙ L).Full where
   map_surjective {X Y} f := by
     have := hG
-    obtain ⟨β, hβ⟩ := (h.bijective_map_of_isIso_unit_app (G.obj X) (hu Y)).2 f
+    obtain ⟨β, hβ⟩ := ((Adjunction.bijective_map_of_isIso_unit_app h (G.obj X) (hu Y))).2 f
     obtain ⟨γ, hγ⟩ := G.map_surjective β
     exact ⟨γ, by rw [Functor.comp_map, hγ]; exact hβ⟩
 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of sheaves of modules on a scheme is an isomorphism as soon as it is one on
 sections over every affine open.**  The affine opens form a basis of the topology, so the
 underlying morphism of abelian sheaves is an isomorphism, and `SheafOfModules.toSheaf` reflects
 isomorphisms. -/
-public theorem Scheme.Modules.isIso_of_isIso_app_affineOpens {S : Scheme.{u}}
+public theorem Scheme.Modules.isIso_of_isIso_app_affineOpens {S : AlgebraicGeometry.Scheme.{u}}
     {M N : SheafOfModules.{u} S.ringCatSheaf} (f : M ⟶ N)
     (h : ∀ U : S.affineOpens,
       IsIso (((SheafOfModules.toSheaf.{u} S.ringCatSheaf).map f).hom.app (op U.val))) :
@@ -231,14 +234,14 @@ public theorem Scheme.Modules.isIso_of_isIso_app_affineOpens {S : Scheme.{u}}
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An affine open of `S`, as an object of the big fppf site of `S`, is a quasi-compact object
 of that site: its underlying scheme is affine, hence a quasi-compact space. -/
 public theorem isQuasiCompactObject_opensToBig_affineOpen (U : S.affineOpens) :
-    (topology B S hS).IsQuasiCompactObject ((opensToBig B S hS).obj U.val) :=
+    (CategoryTheory.GrothendieckTopology.IsQuasiCompactObject (topology B S hS) ((opensToBig B S hS).obj U.val)) :=
   isQuasiCompactObject_of_compactSpace B S hS _
-    (inferInstanceAs (CompactSpace ↥((U.val : Scheme.{u}))))
+    (inferInstanceAs (CompactSpace ↥((U.val : AlgebraicGeometry.Scheme.{u}))))
 
 /-- **The unit of the associated-module adjunction is an isomorphism at a free module**, for an
 arbitrary scheme `S`.
@@ -293,8 +296,8 @@ free modules, since a free module is quasi-coherent. -/
 public theorem bijective_associatedModule_map_free (M : S.Modules) (I : Type u) :
     Function.Bijective (fun β : M ⟶ SheafOfModules.free (R := S.ringCatSheaf) I =>
       (associatedModule B S hS).map β) :=
-  (associatedModuleAdjunction B S hS).bijective_map_of_isIso_unit_app M
-    (isIso_unit_app_free B S hS I)
+  (CategoryTheory.Adjunction.bijective_map_of_isIso_unit_app (associatedModuleAdjunction B S hS) M
+    (isIso_unit_app_free B S hS I))
 
 /-- **Stacks 0GN7 at the big fppf site of `S`**, as a hypothesis: the unit
 `𝓕 ⟶ (𝓕^a)|_{S_Zar}` of the associated-module adjunction is an isomorphism at every
@@ -315,16 +318,16 @@ public abbrev UnitIsoOnQuasicoherent : Prop :=
 consumes. -/
 public theorem full_associatedModuleQcoh (h : UnitIsoOnQuasicoherent B S hS) :
     (associatedModuleQcoh B S hS).Full :=
-  (associatedModuleAdjunction B S hS).full_comp_L_of_isIso_unit_app
-    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.full_ι _) h
+  (CategoryTheory.Adjunction.full_comp_L_of_isIso_unit_app (associatedModuleAdjunction B S hS)
+    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.full_ι _) h)
 
 /-- **Stacks 0GN7, the faithfulness half**, over
 `AlgebraicGeometry.BigFppfOver.UnitIsoOnQuasicoherent` — of which only the weaker statement that
 the unit is a monomorphism at the quasi-coherent modules is used. -/
 public theorem faithful_associatedModuleQcoh (h : UnitIsoOnQuasicoherent B S hS) :
     (associatedModuleQcoh B S hS).Faithful :=
-  (associatedModuleAdjunction B S hS).faithful_comp_L_of_mono_unit_app
-    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.faithful_ι _) fun M => by
+  (CategoryTheory.Adjunction.faithful_comp_L_of_mono_unit_app (associatedModuleAdjunction B S hS)
+    (SheafOfModules.isQuasicoherent S.ringCatSheaf).ι (ObjectProperty.faithful_ι _)) fun M => by
       have := h M
       exact inferInstanceAs
         (Mono ((associatedModuleAdjunction B S hS).unit.app M.obj))
@@ -343,3 +346,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

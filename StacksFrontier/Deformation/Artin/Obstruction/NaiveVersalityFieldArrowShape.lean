@@ -76,7 +76,8 @@ non-reflexivity step.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -86,7 +87,7 @@ universe u v
 
 section SpecDescriptions
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
 
 /-- The square-zero immersion `Spec A ⟶ Spec A[M]` of the site is the morphism of spectra
@@ -97,7 +98,7 @@ the two actions of `A` on `M` that the square-zero extension ring depends on. -/
 public theorem exists_squareZeroArrow_toScheme_spec (M : SiteModule A B) :
     ∃ q : squareZeroRing A M.obj ⟶ CommRingCat.of A,
       (∀ z : (squareZeroRing A M.obj : Type u), q.hom z = z.fst) ∧
-        (BigFppfOver.toScheme B S hS).map (squareZeroArrow A B S hS toS hA M) = Spec.map q :=
+        (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (squareZeroArrow A B S hS toS hA M) = Spec.map q :=
   ⟨CommRingCat.ofHom (TrivSqZeroExt.fstHom A A M.obj).toRingHom, fun _ => rfl, rfl⟩
 
 /-- The structure morphism to `S` of the object `Spec A[M]` of the site is the morphism of
@@ -121,11 +122,11 @@ end SpecDescriptions
 /-- The arrow `Spec A' ⟶ Spec A` of the site attached to a ring map `A ⟶ A'` is the morphism of
 spectra determined by that ring map. -/
 public theorem algebraOverMapOfRingHom_toScheme_spec {A A' : Type u} [CommRing A] [CommRing A']
-    (f : A →+* A') (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (f : A →+* A') (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (toS : Spec (.of A) ⟶ S) (toS' : Spec (.of A') ⟶ S)
     (hA : B.Contains (Spec (.of A))) (hA' : B.Contains (Spec (.of A')))
     (hf : Spec.map (CommRingCat.ofHom f) ≫ toS = toS') :
-    (BigFppfOver.toScheme B S hS).map (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf) =
+    (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf) =
       Spec.map (CommRingCat.ofHom f) :=
   rfl
 
@@ -143,11 +144,11 @@ private theorem snd_inl_add_inr {R M : Type*} [AddZeroClass R] [AddZeroClass M] 
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
   [Algebra Λ k] [IsScalarTower Λ A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
   (baseMap : Spec (.of Λ) ⟶ S)
@@ -181,7 +182,7 @@ public theorem exists_unique_eq_canonicalDualNumbersArrow [Mono baseMap]
         baseFactorization θ := by
   obtain ⟨r, hr⟩ := Spec.map_surjective (R := CommRingCat.of A)
     (S := squareZeroRing k (ModuleCat.of k k))
-    ((BigFppfOver.toScheme B S hS).map ν)
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν)
   obtain ⟨aug, haugfst, haugspec⟩ := exists_squareZeroArrow_toScheme_spec k B S hS
     (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
     (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)
@@ -190,8 +191,8 @@ public theorem exists_unique_eq_canonicalDualNumbersArrow [Mono baseMap]
     (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)
   -- The restriction of `ν` along the augmentation is the structure map `A ⟶ k`.
   have haug : ∀ a : A, (r.hom a).fst = algebraMap A k a := by
-    have h := congrArg (BigFppfOver.toScheme B S hS).map hν
-    rw [(BigFppfOver.toScheme B S hS).map_comp, haugspec,
+    have h := congrArg (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map hν
+    rw [(AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp, haugspec,
       algebraOverMapOfRingHom_toScheme_spec (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl, ← hr] at h
     have h2 : Spec.map (r ≫ aug) = Spec.map (CommRingCat.ofHom (algebraMap A k)) :=
@@ -269,7 +270,7 @@ public theorem exists_unique_eq_canonicalDualNumbersArrow [Mono baseMap]
       ν = canonicalDualNumbersArrow Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
         baseFactorization θ' := by
     intro θ' hθ'
-    apply (BigFppfOver.toScheme B S hS).map_injective
+    apply (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_injective
     rw [canonicalDualNumbersArrow_spec Λ A k B S hS toS hA p x hx hp hRS hΩ hkk baseMap
       baseFactorization θ', ← hr]
     refine congrArg Spec.map (CommRingCat.hom_ext (RingHom.ext fun a => ?_))
@@ -293,3 +294,4 @@ public theorem exists_unique_eq_canonicalDualNumbersArrow [Mono baseMap]
   exact (hiff a (θ' (KaehlerDifferential.D Λ A a))).mpr hgoal
 
 end Deformation.Artin
+end Stacks

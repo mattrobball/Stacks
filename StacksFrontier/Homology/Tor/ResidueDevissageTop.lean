@@ -41,10 +41,11 @@ documentation of `StacksFrontier.RingTheory.Dualizing.RelativeUniquenessResidueW
 * [Stacks Project, Tag 0E2D](https://stacks.math.columbia.edu/tag/0E2D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -126,3 +127,4 @@ theorem eq_zero_of_isLE_of_iso_of_isTorsionBySet
 end StacksDraft.ResidueDevissage
 
 end
+end Stacks

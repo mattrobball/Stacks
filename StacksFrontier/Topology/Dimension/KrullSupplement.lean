@@ -13,6 +13,7 @@ Further declarations supplementing the module above, kept in their own module.
 
 @[expose] public section
 
+namespace Stacks
 open TopologicalSpace
 
 variable (X : Type*) [TopologicalSpace X]
@@ -75,3 +76,4 @@ section FiniteValue
 end FiniteValue
 
 
+end Stacks

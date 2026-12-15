@@ -33,12 +33,13 @@ of `F` are quasi-isomorphisms, the counit `E(Y|_{C'}) ⟶ Y` is a quasi-isomorph
 * [Stacks Project, Lemma 24.34.1 (Tag 0GZE)](https://stacks.math.columbia.edu/tag/0GZE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits
-open DifferentialGradedModule (restrictScalarsFunctor restrictScalarsIdHom restrictScalarsIdInv
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Limits
+open _root_.Stacks.DifferentialGradedModule (restrictScalarsFunctor restrictScalarsIdHom restrictScalarsIdInv
   forgetToCochainComplex acyclic' toHomotopyCategory)
-open DifferentialGraded.Bimodule (tensorCompFunctor regular tensorPure plainTranspose
+open _root_.Stacks.DifferentialGraded.Bimodule (tensorCompFunctor regular tensorPure plainTranspose
   tensorSquareMap unitHom)
 
 universe u
@@ -172,6 +173,7 @@ end Square
 end DifferentialGraded.Bimodule
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 attribute [local instance] GradedAlgebra.sectionsGOne GradedAlgebra.sectionsGMul
   GradedAlgebra.sectionsGRing Stacks.uliftIntAlgebra
@@ -222,8 +224,8 @@ quasi-isomorphisms**: the filtered colimit is attained at every term. -/
 theorem quasiIso_ι (hgood : Z.IsGood) (hqc : Z.IsQC) {U : Cᵒᵖ}
     (b : StructuredArrow U.unop F) :
     QuasiIso ((forgetToCochainComplex (A.sectionAlgebra U)).map
-      (_root_.DifferentialGradedModule.FilteredColimit.ι (diagram Z U) (Opposite.op b))) :=
-  _root_.DifferentialGradedModule.FilteredColimit.quasiIso_ι _
+      (Stacks.DifferentialGradedModule.FilteredColimit.ι (diagram Z U) (Opposite.op b))) :=
+  Stacks.DifferentialGradedModule.FilteredColimit.quasiIso_ι _
     (fun _ _ g => quasiIso_transition hgood hqc g.unop) _
 
 omit [(⊥ : GrothendieckTopology C).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -244,16 +246,16 @@ theorem quasiIso_counitApp (Y : SectionSystem A)
     refine (quasiIso_iff_comp_right _ (G.map (counitLeg F Y j.unop))).1 ?_
     rw [← G.map_comp, transition_counitLeg F Y g.unop]
     exact hY i.unop
-  have hι := _root_.DifferentialGradedModule.FilteredColimit.quasiIso_ι _ htr (Opposite.op b)
-  have hc : _root_.DifferentialGradedModule.FilteredColimit.ι (diagram (restrictSystem F Y) U)
+  have hι := Stacks.DifferentialGradedModule.FilteredColimit.quasiIso_ι _ htr (Opposite.op b)
+  have hc : Stacks.DifferentialGradedModule.FilteredColimit.ι (diagram (restrictSystem F Y) U)
       (Opposite.op b) ≫ counitApp F Y U = counitLeg F Y b :=
-    _root_.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun z => counitApp_germ F Y b z)
-  have e : G.map (_root_.DifferentialGradedModule.FilteredColimit.ι
+    Stacks.DifferentialGradedModule.Hom.ext (DFunLike.ext _ _ fun z => counitApp_germ F Y b z)
+  have e : G.map (Stacks.DifferentialGradedModule.FilteredColimit.ι
       (diagram (restrictSystem F Y) U) (Opposite.op b)) ≫ G.map (counitApp F Y U) =
         G.map (counitLeg F Y b) := by
     rw [← hc]
     exact (G.map_comp _ _).symm
-  have h3 : QuasiIso (G.map (_root_.DifferentialGradedModule.FilteredColimit.ι
+  have h3 : QuasiIso (G.map (Stacks.DifferentialGradedModule.FilteredColimit.ι
       (diagram (restrictSystem F Y) U) (Opposite.op b)) ≫ G.map (counitApp F Y U)) := by
     rw [e]
     exact hY b
@@ -264,3 +266,4 @@ end DifferentialGradedModule.ChaoticExtension
 end SheafOfModules
 
 end
+end Stacks

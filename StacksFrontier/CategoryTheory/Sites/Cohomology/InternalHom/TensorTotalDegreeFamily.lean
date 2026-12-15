@@ -55,9 +55,10 @@ sheafification being a functor, no lifting is involved, and the value on a pure 
 * [Stacks Project, Lemma 20.49.10 (Tag 0BYR)](https://stacks.math.columbia.edu/tag/0BYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u
 
@@ -192,3 +193,4 @@ lemma tensorTotalDegreeFamilyMap_add (g g' : ∀ q, B.X q ⟶ B'.X q) (n : ℤ) 
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

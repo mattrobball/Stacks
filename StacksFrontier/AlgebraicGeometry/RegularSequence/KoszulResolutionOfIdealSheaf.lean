@@ -90,15 +90,15 @@ generator to `f k`, that is, to the section of `O♯` obtained by restricting `f
 Its Koszul complex is the Koszul complex of the sequence `f₁, …, f_r`. -/
 def koszulHomOfSections :
     koszulFreeSheaf Osharp r ⟶
-      SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
-  (SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv.symm
+      SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
+  (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv.symm
     fun k => Stacks.PresheafOfModules.sectionOfTop _ (f k.down)
 
 /-- **The morphism attached to a sequence of global sections takes the prescribed values on the
 tautological generators.** This is the compatibility hypothesis of the stalk comparison for the
 Koszul complex of a sequence of global sections. -/
 theorem freeHomEquiv_koszulHomOfSections (k : Fin r) :
-    ((SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv
+    ((SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).freeHomEquiv
       (koszulHomOfSections Osharp f) (ULift.up k)).val (op (⊤ : Opens ↥X)) = f k := by
   rw [koszulHomOfSections, Equiv.apply_symm_apply]
   exact Stacks.PresheafOfModules.sectionOfTop_val_top _ _

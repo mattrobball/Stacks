@@ -102,7 +102,7 @@ invertible quotients and the conormal identification; this file supplies one of 
 
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 universe u
 
 namespace Stacks.RingedSpace

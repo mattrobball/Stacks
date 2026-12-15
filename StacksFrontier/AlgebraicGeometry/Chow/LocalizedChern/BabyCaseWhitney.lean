@@ -95,7 +95,7 @@ along `U ⟶ Y`. -/
 private theorem isFiniteLocallyFreeOfRank_pullback_ι {Y : Scheme.{u}} (U : Y.Opens)
     {M : Y.Modules} {r : ℕ}
     (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((RingedSpace.restrictModules Y.toRingedSpace U).obj M) r) :
+      ((AlgebraicGeometry.RingedSpace.restrictModules Y.toRingedSpace U).obj M) r) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback U.ι).obj M) r :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
@@ -108,7 +108,7 @@ private theorem isFiniteLocallyFreeOfRank_restrictModules_of_pullback_ι {Y : Sc
     (h : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback U.ι).obj M) r) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((RingedSpace.restrictModules Y.toRingedSpace U).obj M) r :=
+      ((AlgebraicGeometry.RingedSpace.restrictModules Y.toRingedSpace U).obj M) r :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict Y U).app M ≪≫
       (Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm h
@@ -124,7 +124,7 @@ private theorem isFiniteLocallyFreeOfRank_pullback_ι_of_le {Y : Scheme.{u}} {U 
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     ((Scheme.Modules.pullbackComp (Y.homOfLE hVU) U.ι).app M ≪≫
       (Scheme.Modules.pullbackCongr (Y.homOfLE_ι hVU)).app M)
-    (isFiniteLocallyFreeOfRank_pullback (Y.homOfLE hVU) _ r)
+    (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (Y.homOfLE hVU) _ r)
 
 /-- **A direct sum of finite locally free modules of ranks `< p` and `< q` has rank `< p + q`.** -/
 theorem IsFiniteLocallyFreeOfRankLT.biprod {Y : Scheme.{u}} {M N : Y.Modules} {p q : ℕ}
@@ -206,7 +206,7 @@ theorem exists_isFiniteLocallyFreeOfRankLT_derivedPullback_pullbackSnd {X X₁ X
     (hrank : ∃ M : X₁.Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         i₁.toLRSHom.toShHom).obj E ≅ (DerivedCategory.singleFunctor _ 0).obj M)) :
-    ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -437,7 +437,7 @@ in a degree `i ≥ p` it is the class `c'_i(E|_{X₂}) ∈ A^i(X₂ ⟶ X)` of S
 @[stacks 0FAL "the class c^(p)(E) in A^(p)(X₂ → X)"]
 def closedCoverTotalChernClass {E : DerivedCategory X.Modules} (hE : HasDefinedChernClasses E)
     (p : ℕ)
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -455,7 +455,7 @@ variable {E : DerivedCategory X.Modules} (hE : HasDefinedChernClasses E) {p : �
 
 /-- The components of `c^{(p)}(E)` below the cutoff are the Chern classes of `E`. -/
 theorem closedCoverTotalChernClass_fst
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -468,7 +468,7 @@ theorem closedCoverTotalChernClass_fst
 /-- In a degree `i ≥ p`, the Chern class `c_i(E|_{X₂})` vanishes over `X₁ ×_X X₂` when
 `(E|_{X₂})|_{X₁ ×_X X₂}` has rank `< p`. -/
 theorem vanishesOver_intComponent_perfectChernClass
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -486,7 +486,7 @@ theorem vanishesOver_intComponent_perfectChernClass
 /-- **The components of `c^{(p)}(E)` from the cutoff on are extensions**: in a degree `i ≥ p` the
 component `c'_i(E|_{X₂})` extends `c_i(E|_{X₂})` (Stacks 0F9H). -/
 theorem isClosedCoverExtension_closedCoverTotalChernClass_snd
-    (hrank : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hrank : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.snd i₁ i₂).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback

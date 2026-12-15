@@ -83,12 +83,13 @@ assumptions from the source context are not used by this argument.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Smooth morphisms of categories cofibered in groupoids -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -110,7 +111,7 @@ end
 /-! ### Composition of smooth morphisms of categories -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 
@@ -137,7 +138,7 @@ end
 /-! ### Smoothness and base change -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF uG vG uG' vG'
 
 
@@ -146,11 +147,11 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 
 private noncomputable def isoOfVertical
     {C D : Type*} [Category C] [Category D] (q : C ⥤ D)
-    (hq : q.op.IsFiberedInGroupoids) {A : D} {x y : C}
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q.op)) {A : D} {x y : C}
     (f : x ⟶ y)
     (hf : q.IsHomLift (𝟙 A) f) : x ≅ y := by
   haveI : q.op.IsHomLift (𝟙 (Opposite.op A)) f.op := by
-    simpa using isHomLift_op q (𝟙 A) f (inst := hf)
+    simpa using CategoryTheory.isHomLift_op q (𝟙 A) f (inst := hf)
   haveI := hq.isStronglyCartesian_homLift (𝟙 (Opposite.op A)) f.op
   haveI : IsIso f.op := Functor.IsStronglyCartesian.isIso_of_base_isIso q.op (𝟙 (Opposite.op A))
     f.op
@@ -166,7 +167,7 @@ public def twoFibreProductBasedCategory
     (φ : BasedFunctor 𝓕 𝓖) (θ : BasedFunctor 𝓖' 𝓖) :
     BasedCategory (ArtinianLocalAlgCat.{u, v, w} Λ k) :=
   BasedCategory.ofFunctor
-    (TwoFibreProductOver.structureFunctor 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor)
 
 /-- The second projection from the standard 2-fibre product, as a functor over the
 base. -/
@@ -176,8 +177,8 @@ public def twoFibreProductSnd
     {𝓖' : BasedCategory.{vG', uG'} (ArtinianLocalAlgCat.{u, v, w} Λ k)}
     (φ : BasedFunctor 𝓕 𝓖) (θ : BasedFunctor 𝓖' 𝓖) :
     BasedFunctor (twoFibreProductBasedCategory φ θ) 𝓖' where
-  toFunctor := TwoFibreProductOver.snd 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor
-  w := TwoFibreProductOver.snd_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.snd 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor
+  w := CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- A base change of a smooth morphism of categories cofibered in groupoids is smooth. -/
 @[stacks 06HM "smooth_base_change"]
@@ -189,16 +190,16 @@ public theorem isSmooth_twoFibreProductSnd
     (φ : BasedFunctor 𝓕 𝓖) (θ : BasedFunctor 𝓖' 𝓖)
     (hφ : IsSmooth φ) : IsSmooth (twoFibreProductSnd φ θ) := by
   intro B A f hf y P g hg
-  let pProd := TwoFibreProductOver.structureFunctor 𝓕.p 𝓖'.p 𝓖.p
+  let pProd := CategoryTheory.TwoFibreProductOver.structureFunctor 𝓕.p 𝓖'.p 𝓖.p
     φ.toFunctor θ.toFunctor
-  change TwoFibreProductOver 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor at P
+  change CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor at P
   change y ⟶ P.y at g
   change 𝓖'.p.IsHomLift f g at hg
   let gG : θ.obj y ⟶ φ.obj P.x := θ.toFunctor.map g ≫ P.iso.inv
   have hgG : 𝓖.p.IsHomLift f gG := by
     let : 𝓖'.p.IsHomLift f g := hg
     let : 𝓖.p.IsHomLift f (θ.toFunctor.map g) :=
-      Functor.isHomLift_map_of_comp_eq θ.w f g
+      CategoryTheory.Functor.isHomLift_map_of_comp_eq θ.w f g
     let : 𝓖.p.IsHomLift (𝟙 P.base) P.iso.hom := P.vertical
     let : 𝓖.p.IsHomLift (𝟙 P.base) P.iso.inv :=
       IsHomLift.lift_id_inv 𝓖.p P.base P.iso
@@ -208,7 +209,7 @@ public theorem isSmooth_twoFibreProductSnd
   have hy : 𝓖'.p.obj y = B := IsHomLift.domain_eq 𝓖'.p f g
   let aIso := isoOfVertical 𝓖.p h𝓖 a ha
   have hbase : P.base = A := P.hy.symm.trans (IsHomLift.codomain_eq 𝓖'.p f g)
-  let P' : TwoFibreProductOver 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor :=
+  let P' : CategoryTheory.TwoFibreProductOver 𝓕.p 𝓖'.p 𝓖.p φ.toFunctor θ.toFunctor :=
     { base := B, x := x', y := y, hx := hx', hy := hy, iso := aIso,
       vertical := ha }
   let hbaseArrow : B ⟶ P.base := f ≫ eqToHom hbase.symm
@@ -236,7 +237,7 @@ end
 /-! ### Smoothness after an essentially surjective morphism -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂ u₃ v₃
 
 
@@ -300,7 +301,7 @@ end
 /-! ### Surjectivity of a lift of a surjection -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -328,3 +329,4 @@ theorem surjective_map_of_lift
 end
 
 end Deformation
+end Stacks

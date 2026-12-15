@@ -32,15 +32,17 @@ sense of Stacks 02YY. Then `f` is of finite presentation exactly when each of it
 * [Stacks Project, Tag 03KM](https://stacks.math.columbia.edu/tag/03KM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -84,7 +86,7 @@ theorem isLocallyOfFinitePresentation_of_zariskiCover
   have hmul := isMultiplicative_presheaf_etale B S hS
   refine ((isLocallyOfFinitePresentation_tfae B S hS hX hY f).out 9 1).mp ?_
   refine ⟨I, U, fun _ => PUnit.{u + 1}, fun _ _ => ⊤, hU, fun i => ?_, fun i _ => ?_⟩ <;>
-    have halg : IsAlgebraicSpace B S hS (pullback f (U i).ι) :=
+    have halg : IsAlgebraicSpace B S hS (Limits.pullback f (U i).ι) :=
       isAlgebraicSpace_pullback B S hS f (U i).ι hX (hU.1 i).1 hY
   · exact isZariskiCover_top halg
   · intro V W a b k ha hb hcomm
@@ -163,3 +165,4 @@ theorem isFinitePresentation_iff_union_eq_univ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

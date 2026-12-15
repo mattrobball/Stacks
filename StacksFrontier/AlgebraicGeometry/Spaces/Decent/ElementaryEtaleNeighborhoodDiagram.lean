@@ -57,33 +57,35 @@ one universe up, so their spectra are not objects of the ambient site.
 * [Stacks Project, Tag 0EPL](https://stacks.math.columbia.edu/tag/0EPL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_ElementaryEtaleNeighborhoodDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_ElementaryEtaleNeighborhoodDiagram
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_ElementaryEtaleNeighborhoodDiagram B S hS).has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {x : points B S hS X.obj}
   (V : ElementaryEtaleNeighborhood B S hS Y.obj Y.property
     (pointsMap B S hS X.obj f.hom x))
-  {x' : points B S hS (pullback V.toSpace f.hom)}
-  (U : ElementaryEtaleNeighborhood B S hS (pullback V.toSpace f.hom)
+  {x' : points B S hS (Limits.pullback V.toSpace f.hom)}
+  (U : ElementaryEtaleNeighborhood B S hS (Limits.pullback V.toSpace f.hom)
     (isAlgebraicSpace_pullback B S hS V.toSpace f.hom
       (isAlgebraicSpace_yoneda B S hS V.scheme) X.property Y.property) x')
 
@@ -115,7 +117,7 @@ theorem yoneda_map_neighborhoodOver_comp :
 elementary étale neighborhood to that of the lower one. -/
 @[stacks 0EPL "the morphism of charts is pointed"]
 theorem neighborhoodOver_point
-    (hx' : pointsMap B S hS (pullback V.toSpace f.hom) (pullback.fst V.toSpace f.hom) x' =
+    (hx' : pointsMap B S hS (Limits.pullback V.toSpace f.hom) (pullback.fst V.toSpace f.hom) x' =
       presheafPoint B S hS V.scheme V.point V.residueField_contained) :
     (BigFppfOver.toScheme B S hS).map (neighborhoodOver B S hS f V U) U.point = V.point := by
   have h₁ : pointsMap B S hS (yoneda.obj U.scheme)
@@ -138,19 +140,19 @@ variable {T A Z W R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 into the base has a monomorphic second projection: the factorization exhibits it as a
 monomorphism into the base change of that monomorphism, whose projection is monic. -/
 theorem mono_comp_pullback_snd (α : A ⟶ Z) (β : W ⟶ Z) (r : R ⟶ A) (m : R ⟶ Z)
-    (hm : r ≫ α = m) [Mono m] (a : T ⟶ pullback α β) [Mono a] (c : T ⟶ R)
+    (hm : r ≫ α = m) [Mono m] (a : T ⟶ Limits.pullback α β) [Mono a] (c : T ⟶ R)
     (hc : c ≫ r = a ≫ pullback.fst α β) :
     Mono (a ≫ pullback.snd α β) := by
   have hcomm : c ≫ m = (a ≫ pullback.snd α β) ≫ β := by
     rw [← hm, ← Category.assoc, hc, Category.assoc, Category.assoc, pullback.condition]
   obtain ⟨g, hgfst, hgsnd⟩ :
-      ∃ g : pullback m β ⟶ pullback α β,
+      ∃ g : Limits.pullback m β ⟶ Limits.pullback α β,
         g ≫ pullback.fst α β = pullback.fst m β ≫ r ∧
           g ≫ pullback.snd α β = pullback.snd m β :=
     ⟨pullback.lift _ _ (by rw [Category.assoc, hm]; exact pullback.condition),
       pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   obtain ⟨a', ha'fst, ha'snd⟩ :
-      ∃ a' : T ⟶ pullback m β,
+      ∃ a' : T ⟶ Limits.pullback m β,
         a' ≫ pullback.fst m β = c ∧
           a' ≫ pullback.snd m β = a ≫ pullback.snd α β :=
     ⟨pullback.lift c (a ≫ pullback.snd α β) hcomm,
@@ -176,9 +178,9 @@ Properties of Spaces, Lemma 04KF both ask for an elementary étale neighborhood 
 the space whose local rings are being computed. -/
 @[stacks 0EPL "the upper neighborhood is one of the source"]
 def neighborhoodOverSource
-    (hfst : pointsMap B S hS (pullback V.toSpace f.hom) (pullback.fst V.toSpace f.hom) x' =
+    (hfst : pointsMap B S hS (Limits.pullback V.toSpace f.hom) (pullback.fst V.toSpace f.hom) x' =
       presheafPoint B S hS V.scheme V.point V.residueField_contained)
-    (hsnd : pointsMap B S hS (pullback V.toSpace f.hom) (pullback.snd V.toSpace f.hom) x' = x) :
+    (hsnd : pointsMap B S hS (Limits.pullback V.toSpace f.hom) (pullback.snd V.toSpace f.hom) x' = x) :
     ElementaryEtaleNeighborhood B S hS X.obj X.property x where
   scheme := U.scheme
   point := U.point
@@ -189,7 +191,7 @@ def neighborhoodOverSource
       (isEtale_pullback_snd B S hS X.property Y.property
         (isAlgebraicSpace_yoneda B S hS V.scheme) V.toSpace f.hom V.etale_toSpace)
   map_point := by
-    change pointsMap B S hS (pullback V.toSpace f.hom) (pullback.snd V.toSpace f.hom)
+    change pointsMap B S hS (Limits.pullback V.toSpace f.hom) (pullback.snd V.toSpace f.hom)
         (pointsMap B S hS (yoneda.obj U.scheme) U.toSpace
           (presheafPoint B S hS U.scheme U.point U.residueField_contained)) = x
     rw [U.map_point, hsnd]
@@ -210,8 +212,8 @@ def neighborhoodOverSource
             yoneda.map (residueFieldMap B S hS V.scheme V.point V.residueField_contained) =
           (yoneda.map (residueFieldMap B S hS U.scheme U.point U.residueField_contained) ≫
             U.toSpace) ≫ pullback.fst V.toSpace f.hom := by
-      set qu : FieldValuedPoint B S hS (pullback V.toSpace f.hom) :=
-        neighborhoodFieldPoint B S hS (pullback V.toSpace f.hom)
+      set qu : FieldValuedPoint B S hS (Limits.pullback V.toSpace f.hom) :=
+        neighborhoodFieldPoint B S hS (Limits.pullback V.toSpace f.hom)
           (isAlgebraicSpace_pullback B S hS V.toSpace f.hom
             (isAlgebraicSpace_yoneda B S hS V.scheme) X.property Y.property) x' U with hqu
       set q0 : FieldValuedPoint B S hS (yoneda.obj V.scheme) :=
@@ -220,26 +222,26 @@ def neighborhoodOverSource
           toBase := V.scheme.left.obj.fromSpecResidueField V.point ≫ V.scheme.hom.hom
           value := residueFieldMap B S hS V.scheme V.point V.residueField_contained } with hq0
       set quV : FieldValuedPoint B S hS (yoneda.obj V.scheme) :=
-        FieldValuedPoint.map B S hS (pullback V.toSpace f.hom)
+        FieldValuedPoint.map B S hS (Limits.pullback V.toSpace f.hom)
           (pullback.fst V.toSpace f.hom) qu with hquV
       have hq0mor : fieldMorphism B S hS (yoneda.obj V.scheme) q0 =
           yoneda.map (residueFieldMap B S hS V.scheme V.point V.residueField_contained) :=
         fieldMorphism_yoneda B S hS q0
-      have hqumor : fieldMorphism B S hS (pullback V.toSpace f.hom) qu =
+      have hqumor : fieldMorphism B S hS (Limits.pullback V.toSpace f.hom) qu =
           yoneda.map (residueFieldMap B S hS U.scheme U.point U.residueField_contained) ≫
             U.toSpace :=
-        neighborhoodFieldPoint_morphism B S hS (pullback V.toSpace f.hom) _ x' U
+        neighborhoodFieldPoint_morphism B S hS (Limits.pullback V.toSpace f.hom) _ x' U
       have hquVmor : fieldMorphism B S hS (yoneda.obj V.scheme) quV =
           (yoneda.map (residueFieldMap B S hS U.scheme U.point U.residueField_contained) ≫
             U.toSpace) ≫ pullback.fst V.toSpace f.hom :=
-        (fieldMorphism_map B S hS (pullback V.toSpace f.hom)
+        (fieldMorphism_map B S hS (Limits.pullback V.toSpace f.hom)
           (pullback.fst V.toSpace f.hom) qu).trans
           (congrArg (· ≫ pullback.fst V.toSpace f.hom) hqumor)
       have hclass : q0.class B S hS (yoneda.obj V.scheme) =
           quV.class B S hS (yoneda.obj V.scheme) := by
         have h1 : quV.class B S hS (yoneda.obj V.scheme) =
-            pointsMap B S hS (pullback V.toSpace f.hom) (pullback.fst V.toSpace f.hom)
-              (qu.class B S hS (pullback V.toSpace f.hom)) := rfl
+            pointsMap B S hS (Limits.pullback V.toSpace f.hom) (pullback.fst V.toSpace f.hom)
+              (qu.class B S hS (Limits.pullback V.toSpace f.hom)) := rfl
         rw [h1, neighborhoodFieldPoint_class, hfst]
         rfl
       have : Mono (yonedaEquiv.symm q0.value) := by
@@ -289,14 +291,14 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 local ring `C` factors uniquely through a henselization `H` of `R` by a local ring map. -/
 private theorem existsUnique_isLocalHom_comp_algebraMap {R H C : Type*} [CommRing R]
     [IsLocalRing R] [CommRing H] [IsLocalRing H] [Algebra R H]
-    [IsHenselization R (ResidueField R) H] [CommRing C] [HenselianLocalRing C] (θ : R →+* C)
+    [IsLocalRing.IsHenselization R (ResidueField R) H] [CommRing C] [HenselianLocalRing C] (θ : R →+* C)
     [IsLocalHom θ] :
     ∃! ψ : H →+* C, IsLocalHom ψ ∧ ψ.comp (algebraMap R H) = θ := by
   let := θ.toAlgebra
-  have : IsLocalHom (algebraMap R H) := IsHenselization.isLocalHom (L := ResidueField R)
+  have : IsLocalHom (algebraMap R H) := IsLocalRing.IsHenselization.isLocalHom (L := ResidueField R)
   obtain ⟨f, hf, hu⟩ := StacksDraft.existsUnique_isLocalHom_of_indEtale (A := R) (B := H) (C := C)
     (StacksDraft.indEtale_of_isHenselization (ResidueField R))
-    (IsHenselization.residueField_map_bijective (R := R) (Rh := H)).2
+    (IsLocalRing.IsHenselization.residueField_map_bijective (R := R) (Rh := H)).2
   refine ⟨f.toRingHom, ⟨⟨hf.map_nonunit⟩, RingHom.ext f.commutes⟩, fun g ⟨hg, hgθ⟩ ↦ ?_⟩
   exact congrArg AlgHom.toRingHom
     (hu { g with commutes' := RingHom.congr_fun hgθ } ⟨hg.map_nonunit⟩)
@@ -417,9 +419,9 @@ theorem exists_diagram_of_neighborhood (hzbar : zbar.LiesOver z)
             (etaleLocalRing B S hS Ys.obj wbar : Type (u + 1)) _ _ algHY) =
         (@algebraMap (henselianLocalRing B S hS Xs.obj Xs.property z hXd : Type (u + 1))
             (etaleLocalRing B S hS Xs.obj zbar : Type (u + 1)) _ _ algHX).comp φ ∧
-      @IsHenselization (N.scheme.left.obj.presheaf.stalk N.point : Type u) _ _ κN _ _
+      @IsLocalRing.IsHenselization (N.scheme.left.obj.presheaf.stalk N.point : Type u) _ _ κN _ _
         (etaleLocalRing B S hS Xs.obj zbar : Type (u + 1)) _ _ algN ∧
-      @IsHenselization (M.scheme.left.obj.presheaf.stalk M.point : Type u) _ _ κM _ _
+      @IsLocalRing.IsHenselization (M.scheme.left.obj.presheaf.stalk M.point : Type u) _ _ κM _ _
         (etaleLocalRing B S hS Ys.obj wbar : Type (u + 1)) _ _ algM := by
   let := isLocalRing_henselianLocalRing B S hS Xs.property hXd z
   let := isLocalRing_henselianLocalRing B S hS Ys.property hYd
@@ -557,10 +559,10 @@ theorem exists_diagram (hzbar : zbar.LiesOver z)
             (etaleLocalRing B S hS Ys.obj wbar : Type (u + 1)) _ _ algHY) =
         (@algebraMap (henselianLocalRing B S hS Xs.obj Xs.property z hXd : Type (u + 1))
             (etaleLocalRing B S hS Xs.obj zbar : Type (u + 1)) _ _ algHX).comp φ ∧
-      @IsHenselization (N₀.scheme.left.obj.presheaf.stalk N₀.point : Type u) _ _ (SeparableClosure
+      @IsLocalRing.IsHenselization (N₀.scheme.left.obj.presheaf.stalk N₀.point : Type u) _ _ (SeparableClosure
           (ResidueField (N₀.scheme.left.obj.presheaf.stalk N₀.point : Type u))) _ _
         (etaleLocalRing B S hS Xs.obj zbar : Type (u + 1)) _ _ algN ∧
-      @IsHenselization (M₀.scheme.left.obj.presheaf.stalk M₀.point : Type u) _ _ (SeparableClosure
+      @IsLocalRing.IsHenselization (M₀.scheme.left.obj.presheaf.stalk M₀.point : Type u) _ _ (SeparableClosure
           (ResidueField (M₀.scheme.left.obj.presheaf.stalk M₀.point : Type u))) _ _
         (etaleLocalRing B S hS Ys.obj wbar : Type (u + 1)) _ _ algM := by
   let := isLocalRing_henselianLocalRing B S hS Xs.property hXd z
@@ -585,3 +587,4 @@ end Diagram
 end AlgebraicGeometry.Space
 
 end
+end Stacks

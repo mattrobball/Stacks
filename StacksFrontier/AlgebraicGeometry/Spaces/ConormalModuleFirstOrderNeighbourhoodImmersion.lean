@@ -78,13 +78,15 @@ closed subspace of `X ∖ ∂Z` whose defining ideal sheaf is the square of that
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Immersion
 
@@ -394,3 +396,4 @@ theorem isIso_immersionLiftConormalMap
 end Immersion
 
 end AlgebraicGeometry.Space
+end Stacks

@@ -35,23 +35,25 @@ is closed and contains the dense open `U_T`, so it is an isomorphism.
 * `AlgebraicGeometry.Space.exists_comp_eq_of_isFlat`: `b` factors through `f`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {W T X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The canonical section over `U_T = b⁻¹(U)` of the base change `X ×_W T ⟶ T` of a morphism
 `f : X ⟶ W` which is an isomorphism over `U`. -/
 def modificationSection (f : X ⟶ W) (U : Subfunctor W) [IsIso (pullback.snd f U.ι)]
-    (b : T ⟶ W) : (U.preimage b).toFunctor ⟶ pullback f b :=
+    (b : T ⟶ W) : (U.preimage b).toFunctor ⟶ Limits.pullback f b :=
   pullback.lift (U.fromPreimage b ≫ inv (pullback.snd f U.ι) ≫ pullback.fst f U.ι)
     (U.preimage b).ι (by
       rw [Category.assoc, Category.assoc, pullback.condition, IsIso.inv_hom_id_assoc,
@@ -81,7 +83,7 @@ theorem isIso_ι_comp_snd_of_isFlat (hW : IsAlgebraicSpace B S hS W)
         pullback.snd f b) := by
   set X' := schemeTheoreticImageSubfunctor B S hS (modificationSection f U b) with hX'def
   set φ := X'.ι ≫ pullback.snd f b with hφ
-  have hY : IsAlgebraicSpace B S hS (pullback f b) := isAlgebraicSpace_pullback B S hS f b hX hT hW
+  have hY : IsAlgebraicSpace B S hS (Limits.pullback f b) := isAlgebraicSpace_pullback B S hS f b hX hT hW
   have hX'cl : IsClosedSubspace B S hS X' :=
     isClosedSubspace_schemeTheoreticImageSubfunctor B S hS _ hY
   have hX' : IsAlgebraicSpace B S hS X'.toFunctor := hX'cl.1
@@ -144,3 +146,4 @@ theorem exists_comp_eq_of_isFlat (hW : IsAlgebraicSpace B S hS W)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

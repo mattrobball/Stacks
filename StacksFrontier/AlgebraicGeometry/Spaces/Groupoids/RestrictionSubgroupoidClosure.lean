@@ -87,15 +87,15 @@ namespace Stacks.Groupoids.GroupoidScheme
 
 open AlgebraicGeometry.Space
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
-  (hP : C.Contains (pullback G.source G.target).left) {X : Over S}
-  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicSpaces C S hS)
+  (hP : C.Contains (Limits.pullback G.source G.target).left) {X : Over S}
+  (hX : C.Contains X.left) (p : X ⟶ G.objects) (U' : AlgebraicGeometry.AlgebraicSpaces C S hS)
   (g : U' ⟶ (G.realization C hS hU hR hP).objects)
   (e : yoneda.obj (schemeSiteObject C hS hX) ≅ U'.obj)
   (he : e.hom ≫ g.hom = yoneda.map (schemeSiteMap C hS hX hU p))
-  (hA : C.Contains (pullback p G.target).left)
-  (hB : C.Contains (pullback G.source p).left)
+  (hA : C.Contains (Limits.pullback p G.target).left)
+  (hB : C.Contains (Limits.pullback G.source p).left)
   (hRA : C.Contains (AlgebraicGeometry.restrictionArrows G p).left)
 
 /-! ### Identity arrows in a groupoid in presheaves -/
@@ -132,7 +132,7 @@ end Identity
 
 section Subgroupoid
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicGeometry.AlgebraicSpaces C S hS}
   {H : AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
 
@@ -141,7 +141,7 @@ presheaves on the site: the ambient objects, the subspace of arrows, the restric
 target and the subgroupoid's own composition. -/
 private noncomputable def subgroupoidFunctors
     (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid H) :
-    Deformation.GroupoidInFunctors ((BigFppfOver C S hS)ᵒᵖ) where
+    Deformation.GroupoidInFunctors ((AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) where
   objects := H.objects.obj
   arrows := P.arrows.toFunctor
   source := P.arrows.ι ≫ H.source.hom
@@ -154,7 +154,7 @@ identity arrow there: it is an arrow with both endpoints at that object which co
 itself to itself. -/
 private theorem subgroupoid_identity_eq
     (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid H)
-    (T : (BigFppfOver C S hS)ᵒᵖ) (x : H.objects.obj.obj T) :
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (x : H.objects.obj.obj T) :
     H.toGroupoidInFunctors.identity T x =
       ((subgroupoidFunctors P).identity T x).val := by
   let F := subgroupoidFunctors P
@@ -185,7 +185,7 @@ private noncomputable def subgroupoidHom
 /-- **An open finite subgroupoid contains every identity arrow of the ambient groupoid.** -/
 private theorem mem_identity_of_openFiniteSubgroupoid
     (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid H)
-    (T : (BigFppfOver C S hS)ᵒᵖ) (x : H.objects.obj.obj T) :
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (x : H.objects.obj.obj T) :
     H.toGroupoidInFunctors.identity T x ∈ P.arrows.obj T := by
   rw [subgroupoid_identity_eq P T x]
   exact ((subgroupoidFunctors P).identity T x).property
@@ -193,7 +193,7 @@ private theorem mem_identity_of_openFiniteSubgroupoid
 /-- **An open finite subgroupoid is stable under the inverse of the ambient groupoid.** -/
 private theorem mem_inverseArrow_of_openFiniteSubgroupoid
     (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid H)
-    (T : (BigFppfOver C S hS)ᵒᵖ) (z : H.arrows.obj.obj T) (hz : z ∈ P.arrows.obj T) :
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (z : H.arrows.obj.obj T) (hz : z ∈ P.arrows.obj T) :
     Deformation.inverseArrow H.toGroupoidInFunctors T z ∈ P.arrows.obj T := by
   have key : Deformation.inverseArrow H.toGroupoidInFunctors T z =
       (Deformation.inverseArrow (subgroupoidFunctors P) T ⟨z, hz⟩).val :=
@@ -204,7 +204,7 @@ private theorem mem_inverseArrow_of_openFiniteSubgroupoid
 /-- **An open finite subgroupoid is stable under the composition of the ambient groupoid.** -/
 private theorem mem_compose_of_openFiniteSubgroupoid
     (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid H)
-    (T : (BigFppfOver C S hS)ᵒᵖ) (z₁ z₂ : H.arrows.obj.obj T)
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (z₁ z₂ : H.arrows.obj.obj T)
     (hz₁ : z₁ ∈ P.arrows.obj T) (hz₂ : z₂ ∈ P.arrows.obj T)
     (h : H.source.hom.app T z₁ = H.target.hom.app T z₂) :
     H.toGroupoidInFunctors.compose T z₁ z₂ h ∈ P.arrows.obj T := by
@@ -222,14 +222,14 @@ section RestrictionExt
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicGeometry.AlgebraicSpaces C S hS}
   {K : AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
   {V : AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- A section of the arrow space of a restriction is determined by its source, its underlying
 arrow of the ambient groupoid and its target. -/
-private theorem restrictionArrows_ext (q : V ⟶ K.objects) (T : (BigFppfOver C S hS)ᵒᵖ)
+private theorem restrictionArrows_ext (q : V ⟶ K.objects) (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     {z z' : (restrictionArrows K q).obj.obj T}
     (hs : (restrictionSource K q).hom.app T z = (restrictionSource K q).hom.app T z')
     (ha : (restrictionArrowsToArrows K q).hom.app T z =
@@ -247,7 +247,7 @@ section RestrictFacts
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicGeometry.AlgebraicSpaces C S hS}
   {K : AlgebraicGeometry.GroupoidInAlgebraicSpaces C S hS B}
   {V : AlgebraicGeometry.AlgebraicSpaces C S hS}
@@ -277,12 +277,12 @@ private theorem restrict_mapObjects (q : V ⟶ K.objects) :
 
 /-- Composition in the canonical restriction is the composition law supplied by
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionCompositionData`. -/
-private theorem restrict_compose (q : V ⟶ K.objects) (T : (BigFppfOver C S hS)ᵒᵖ)
+private theorem restrict_compose (q : V ⟶ K.objects) (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (z₁ z₂ : (restrictionArrows K q).obj.obj T)
     (h : (restrictionSource K q).hom.app T z₁ = (restrictionTarget K q).hom.app T z₂) :
     (restrict K q).groupoid.toGroupoidInFunctors.compose T z₁ z₂ h =
       (restrictionCompositionData K q).hom.hom.app T
-        ((composableToPullback (restrictionSource K q).hom
+        ((AlgebraicGeometry.composableToPullback (restrictionSource K q).hom
           (restrictionTarget K q).hom).app T ⟨(z₁, z₂), h⟩) := rfl
 
 end RestrictFacts
@@ -296,8 +296,8 @@ open subspace of the arrow space of the restricted realization, which
 `Stacks.Groupoids.GroupoidScheme.arrowOpens` reads as an open of the arrow scheme of the
 restriction. -/
 noncomputable abbrev subgroupoidOpens
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
     (AlgebraicGeometry.restrictionArrows G p).left.Opens :=
   arrowOpens G C hS hU hR hP hX p U' g e he hA hB hRA P.arrows P.arrows_open
 
@@ -307,8 +307,8 @@ include he in
 /-- **A generalized arrow of the restriction is a section of the open finite subgroupoid
 exactly when it lands pointwise in the open subscheme the subgroupoid cuts out.** -/
 private theorem mem_arrows_iff_forall_mem_subgroupoidOpens
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     {Y : Over S} (hY : C.Contains Y.left)
     (a : Y ⟶ AlgebraicGeometry.restrictionArrows G p) :
     arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
@@ -351,19 +351,19 @@ private theorem yonedaSchemePointEquiv_objectSection {Y : Over S} (hY : C.Contai
 /-- The ambient arrow underlying an identity arrow of the restricted realization is the
 identity arrow of the groupoid scheme at the image of the object. -/
 private theorem yonedaSchemePointEquiv_arrowsToArrows_identity
-    (T : (BigFppfOver C S hS)ᵒᵖ) (x : U'.obj.obj T) :
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ) (x : U'.obj.obj T) :
     yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T
-          ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
             g).groupoid.toGroupoidInFunctors.identity T x)) =
       yonedaSchemePointEquiv C hS hU T (g.hom.app T x) ≫ G.identity := by
-  have h1 : (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+  have h1 : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T
-        ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
           g).groupoid.toGroupoidInFunctors.identity T x) =
       (yoneda.map (schemeSiteMap C hS hU hR G.identity)).app T (g.hom.app T x) :=
-    ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+    ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
       g).hom.toGroupoidHom.map_id T x).trans
       (realization_identity_yonedaMap G C hS hU hR hP T _)
   rw [h1]
@@ -372,50 +372,50 @@ private theorem yonedaSchemePointEquiv_arrowsToArrows_identity
 /-- The ambient arrow underlying the inverse of a section of the arrow space of the restricted
 realization is the inverse of the ambient arrow underlying that section. -/
 private theorem yonedaSchemePointEquiv_arrowsToArrows_inverseArrow
-    (T : (BigFppfOver C S hS)ᵒᵖ)
-    (z : (GroupoidInAlgebraicSpaces.restrictionArrows
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
+    (z : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows
       (G.realization C hS hU hR hP) g).obj.obj T) :
     yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T
-          (Deformation.inverseArrow (GroupoidInAlgebraicSpaces.restrict
+          (Deformation.inverseArrow (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
             (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors T z)) =
       yonedaSchemePointEquiv C hS hR T
-          ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T z) ≫ G.inverse := by
-  have h1 : (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+  have h1 : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T
-        (Deformation.inverseArrow (GroupoidInAlgebraicSpaces.restrict
+        (Deformation.inverseArrow (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
           (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors T z) =
       (yoneda.map (schemeSiteMap C hS hR hR G.inverse)).app T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z) :=
-    ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+    ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
       g).hom.toGroupoidHom.mapArrows_inverseArrow T z).trans
       (realization_inverse G C hS hU hR hP T _)
   rw [h1]
   exact yonedaSchemePointEquiv_map C hS hR hR G.inverse T
-    ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+    ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
       (G.realization C hS hU hR hP) g).hom.app T z)
 
 /-- Two sections of the arrow space of the restricted realization composable for the restricted
 source and target have composable ambient arrows, read as generalized arrows of the groupoid
 scheme. -/
 private theorem realization_composable
-    (T : (BigFppfOver C S hS)ᵒᵖ)
-    (z₁ z₂ : (GroupoidInAlgebraicSpaces.restrictionArrows
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
+    (z₁ z₂ : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows
       (G.realization C hS hU hR hP) g).obj.obj T)
     (w : yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z₁) ≫ G.source =
       yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z₂) ≫ G.target) :
     (G.realization C hS hU hR hP).source.hom.app T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z₁) =
       (G.realization C hS hU hR hP).target.hom.app T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z₂) := by
   refine (yonedaSchemePointEquiv C hS hU T).injective ?_
   exact (yonedaSchemePointEquiv_map C hS hR hU G.source T _).trans
@@ -424,67 +424,67 @@ private theorem realization_composable
 /-- The ambient arrow underlying a composite in the restricted realization is the composite of
 the two ambient arrows underlying its factors. -/
 private theorem yonedaSchemePointEquiv_arrowsToArrows_compose
-    (T : (BigFppfOver C S hS)ᵒᵖ)
-    (z₁ z₂ : (GroupoidInAlgebraicSpaces.restrictionArrows
+    (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
+    (z₁ z₂ : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows
       (G.realization C hS hU hR hP) g).obj.obj T)
-    (h : (GroupoidInAlgebraicSpaces.restrictionSource
+    (h : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource
         (G.realization C hS hU hR hP) g).hom.app T z₁ =
-      (GroupoidInAlgebraicSpaces.restrictionTarget
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget
         (G.realization C hS hU hR hP) g).hom.app T z₂)
     (w : yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z₁) ≫ G.source =
       yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z₂) ≫ G.target) :
     yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T
-          ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
             g).groupoid.toGroupoidInFunctors.compose T z₁ z₂ h)) =
       G.compose
         (yonedaSchemePointEquiv C hS hR T
-          ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T z₁))
         (yonedaSchemePointEquiv C hS hR T
-          ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+          ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T z₂)) w := by
-  have h1 : (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+  have h1 : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T
-        ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
           g).groupoid.toGroupoidInFunctors.compose T z₁ z₂ h) =
-      (composableToPullback (realizationSource G C hS hU hR).hom
+      (AlgebraicGeometry.composableToPullback (realizationSource G C hS hU hR).hom
             (realizationTarget G C hS hU hR).hom ≫
           (realizationComp G C hS hU hR hP).hom).app T
-        ⟨((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ⟨((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T z₁,
-          (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+          (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
             (G.realization C hS hU hR hP) g).hom.app T z₂),
           realization_composable G C hS hU hR hP U' g T z₁ z₂ w⟩ :=
-    ((GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+    ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
       g).hom.toGroupoidHom.map_comp T z₁ z₂ h).symm
   rw [h1]
   exact realizationComp_app G C hS hU hR hP T
-    ⟨((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+    ⟨((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
         (G.realization C hS hU hR hP) g).hom.app T z₁,
-      (GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
         (G.realization C hS hU hR hP) g).hom.app T z₂),
       realization_composable G C hS hU hR hP U' g T z₁ z₂ w⟩ w
 
 /-- A section of the arrow space of the restricted realization is the section of a generalized
 arrow of the restriction as soon as it has the right source, target and underlying ambient
 arrow. -/
-private theorem arrowSection_eq (T : (BigFppfOver C S hS)ᵒᵖ)
+private theorem arrowSection_eq (T : (AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ)
     (a : (siteToOver C hS).obj T.unop ⟶ AlgebraicGeometry.restrictionArrows G p)
-    (z : (GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj.obj T)
+    (z : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrows (G.realization C hS hU hR hP) g).obj.obj T)
     {q q' : _ ⟶ X} (hq : a ≫ AlgebraicGeometry.restrictionSource G p = q)
     (hq' : a ≫ AlgebraicGeometry.restrictionTarget G p = q')
-    (hs : (GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP) g).hom.app
+    (hs : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource (G.realization C hS hU hR hP) g).hom.app
         T z = e.hom.app T ((yonedaSchemePointEquiv C hS hX T).symm q))
-    (ht : (GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP) g).hom.app
+    (ht : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget (G.realization C hS hU hR hP) g).hom.app
         T z = e.hom.app T ((yonedaSchemePointEquiv C hS hX T).symm q'))
     (har : yonedaSchemePointEquiv C hS hR T
-        ((GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
+        ((AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionArrowsToArrows
           (G.realization C hS hU hR hP) g).hom.app T z) =
       a ≫ AlgebraicGeometry.restrictionArrowsToArrows G p) :
     arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA T a = z := by
@@ -504,8 +504,8 @@ ambient arrow is the identity arrow there is a section of every open finite subg
 restricted realization.**  It is the identity arrow of the restricted realization at the
 generalized object its source names, and a subgroupoid contains every identity arrow. -/
 private theorem mem_arrows_of_identity
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     {Y : Over S} (hY : C.Contains Y.left) (q : Y ⟶ X)
     (a : Y ⟶ AlgebraicGeometry.restrictionArrows G p)
     (hs : a ≫ AlgebraicGeometry.restrictionSource G p = q)
@@ -516,16 +516,16 @@ private theorem mem_arrows_of_identity
       P.arrows.obj (Opposite.op (schemeSiteObject C hS hY)) := by
   have heq : arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
         (Opposite.op (schemeSiteObject C hS hY)) a =
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
         g).groupoid.toGroupoidInFunctors.identity (Opposite.op (schemeSiteObject C hS hY))
         (e.hom.app (Opposite.op (schemeSiteObject C hS hY))
           ((yonedaSchemePointEquiv C hS hX
             (Opposite.op (schemeSiteObject C hS hY))).symm q)) := by
     refine arrowSection_eq G C hS hU hR hP hX p U' g e he hA hB hRA
       (Opposite.op (schemeSiteObject C hS hY)) a _ hs ht ?_ ?_ ?_
-    · exact identity_source (GroupoidInAlgebraicSpaces.restrict
+    · exact identity_source (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
         (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors _ _
-    · exact identity_target (GroupoidInAlgebraicSpaces.restrict
+    · exact identity_target (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
         (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors _ _
     · refine (yonedaSchemePointEquiv_arrowsToArrows_identity G C hS hU hR hP
         U' g _ _).trans ?_
@@ -542,8 +542,8 @@ finite subgroupoid of the restricted realization exchanged, and whose underlying
 the inverse of that section's, is again a section of the subgroupoid.**  It is the inverse of
 that section in the restricted realization, and a subgroupoid is stable under the inverse. -/
 private theorem mem_arrows_of_inverse
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     {Y : Over S} (hY : C.Contains Y.left)
     (a b : Y ⟶ AlgebraicGeometry.restrictionArrows G p)
     (hs : a ≫ AlgebraicGeometry.restrictionSource G p =
@@ -560,18 +560,18 @@ private theorem mem_arrows_of_inverse
       P.arrows.obj (Opposite.op (schemeSiteObject C hS hY)) := by
   have heq : arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
         (Opposite.op (schemeSiteObject C hS hY)) a =
-      Deformation.inverseArrow (GroupoidInAlgebraicSpaces.restrict
+      Deformation.inverseArrow (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
           (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors
         (Opposite.op (schemeSiteObject C hS hY))
         (arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
           (Opposite.op (schemeSiteObject C hS hY)) b) := by
     refine arrowSection_eq G C hS hU hR hP hX p U' g e he hA hB hRA
       (Opposite.op (schemeSiteObject C hS hY)) a _ hs ht ?_ ?_ ?_
-    · exact (Deformation.inverseArrow_source (GroupoidInAlgebraicSpaces.restrict
+    · exact (Deformation.inverseArrow_source (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
         (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors _ _).trans
         (arrowSection_target G C hS hU hR hP hX p U' g e he hA hB hRA
           (Opposite.op (schemeSiteObject C hS hY)) b)
-    · exact (Deformation.inverseArrow_target (GroupoidInAlgebraicSpaces.restrict
+    · exact (Deformation.inverseArrow_target (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
         (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors _ _).trans
         (arrowSection_source G C hS hU hR hP hX p U' g e he hA hB hRA
           (Opposite.op (schemeSiteObject C hS hY)) b)
@@ -588,8 +588,8 @@ include he in
 /-- **A generalized arrow of the restriction which is the composite of two sections of an open
 finite subgroupoid of the restricted realization is again a section of the subgroupoid.** -/
 private theorem mem_arrows_of_compose
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     {Y : Over S} (hY : C.Contains Y.left)
     (a b₁ b₂ : Y ⟶ AlgebraicGeometry.restrictionArrows G p)
     (hw : b₁ ≫ AlgebraicGeometry.restrictionSource G p =
@@ -616,12 +616,12 @@ private theorem mem_arrows_of_compose
     (Opposite.op (schemeSiteObject C hS hY)) b₁
   have h₂ := arrowSection_arrowsToArrows G C hS hU hR hP hX p U' g e he hA hB hRA
     (Opposite.op (schemeSiteObject C hS hY)) b₂
-  have hcs : (GroupoidInAlgebraicSpaces.restrictionSource
+  have hcs : (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionSource
           (G.realization C hS hU hR hP) g).hom.app
         (Opposite.op (schemeSiteObject C hS hY))
         (arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
           (Opposite.op (schemeSiteObject C hS hY)) b₁) =
-      (GroupoidInAlgebraicSpaces.restrictionTarget
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrictionTarget
           (G.realization C hS hU hR hP) g).hom.app
         (Opposite.op (schemeSiteObject C hS hY))
         (arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
@@ -634,7 +634,7 @@ private theorem mem_arrows_of_compose
   have hwa := (h₁ =≫ G.source).trans (w.trans (h₂ =≫ G.target).symm)
   have heq : arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
         (Opposite.op (schemeSiteObject C hS hY)) a =
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP)
           g).groupoid.toGroupoidInFunctors.compose
         (Opposite.op (schemeSiteObject C hS hY))
         (arrowSection G C hS hU hR hP hX p U' g e he hA hB hRA
@@ -643,11 +643,11 @@ private theorem mem_arrows_of_compose
           (Opposite.op (schemeSiteObject C hS hY)) b₂) hcs := by
     refine arrowSection_eq G C hS hU hR hP hX p U' g e he hA hB hRA
       (Opposite.op (schemeSiteObject C hS hY)) a _ hs ht ?_ ?_ ?_
-    · exact (compose_source (GroupoidInAlgebraicSpaces.restrict
+    · exact (compose_source (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
         (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors _ _ _ hcs).trans
         (arrowSection_source G C hS hU hR hP hX p U' g e he hA hB hRA
           (Opposite.op (schemeSiteObject C hS hY)) b₂)
-    · exact (compose_target (GroupoidInAlgebraicSpaces.restrict
+    · exact (compose_target (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict
         (G.realization C hS hU hR hP) g).groupoid.toGroupoidInFunctors _ _ _ hcs).trans
         (arrowSection_target G C hS hU hR hP hX p U' g e he hA hB hRA
           (Opposite.op (schemeSiteObject C hS hY)) b₁)
@@ -801,7 +801,7 @@ private theorem openArrowComposables_comp_arrowsToArrows (W : R'.groupoid.arrows
       (openArrowComposables W ≫ pullback.snd R'.groupoid.source R'.groupoid.target) wfg =
       openArrowComposables W :=
     pullback.hom_ext (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
-  have hmc := R'.hom.map_comp (pullback (openArrowSource W) (openArrowTarget W))
+  have hmc := R'.hom.map_comp (Limits.pullback (openArrowSource W) (openArrowTarget W))
     (openArrowComposables W ≫ pullback.fst R'.groupoid.source R'.groupoid.target)
     (openArrowComposables W ≫ pullback.snd R'.groupoid.source R'.groupoid.target) wfg
     (openArrowComposables_mapArrows_source G p R' W)
@@ -835,8 +835,8 @@ private theorem openArrowComposables_comp_arrowsToArrows (W : R'.groupoid.arrows
 /-- A generalized arrow of the restriction factoring through the open, transported from a
 groupoid scheme realizing the restriction, is a section of the subgroupoid. -/
 private theorem mem_arrows_of_factors_openOverι
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     (W : R'.groupoid.arrows.left.Opens)
     (hW : ∀ x, x ∈ W ↔ (eqToHom R'.arrows_eq).left.base x ∈
       subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA P)
@@ -854,8 +854,8 @@ private theorem mem_arrows_of_factors_openOverι
 /-- A generalized arrow of a groupoid scheme realizing the restriction whose transport is a
 section of the subgroupoid lands pointwise in the open. -/
 private theorem forall_mem_of_mem_arrows
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     (W : R'.groupoid.arrows.left.Opens)
     (hW : ∀ x, x ∈ W ↔ (eqToHom R'.arrows_eq).left.base x ∈
       subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA P)
@@ -876,8 +876,8 @@ restriction, read as a generalized arrow of the chosen iterated fibre product, h
 and target and underlying ambient arrow the identity arrow of the groupoid scheme there, so it
 is the identity arrow of the restricted realization and lies in every open finite subgroupoid. -/
 theorem mem_identity_subgroupoidOpens
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     (W : R'.groupoid.arrows.left.Opens)
     (hW : ∀ x, x ∈ W ↔ (eqToHom R'.arrows_eq).left.base x ∈
       subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA P) :
@@ -906,8 +906,8 @@ the open, read as a generalized arrow of the chosen iterated fibre product, has 
 that arrow exchanged and underlying ambient arrow the inverse of its, so it is the inverse of
 the corresponding section in the restricted realization. -/
 theorem mem_inverse_subgroupoidOpens
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     (W : R'.groupoid.arrows.left.Opens)
     (hW : ∀ x, x ∈ W ↔ (eqToHom R'.arrows_eq).left.base x ∈
       subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA P) :
@@ -954,15 +954,15 @@ of the chosen iterated fibre product, has the source of the second, the target o
 underlying ambient arrow the composite of the two underlying ambient arrows, so it is the
 composite of the two corresponding sections in the restricted realization. -/
 theorem mem_comp_subgroupoidOpens
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid)
     (W : R'.groupoid.arrows.left.Opens)
     (hW : ∀ x, x ∈ W ↔ (eqToHom R'.arrows_eq).left.base x ∈
       subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA P) :
     ∀ z, (openArrowComposables W ≫ R'.groupoid.comp).left.base z ∈ W := by
   have hYw : C.Contains (openOver R'.groupoid.arrows W).left :=
     AlgebraicGeometry.BigFppfOver.contains_opens C (by rwa [R'.arrows_eq]) W
-  have hZ : C.Contains (pullback (openArrowSource W) (openArrowTarget W)).left :=
+  have hZ : C.Contains (Limits.pullback (openArrowSource W) (openArrowTarget W)).left :=
     C.contains_pullback_left (openArrowSource W) (openArrowTarget W) hYw hYw
   exact forall_mem_of_mem_arrows G C hS hU hR hP hX p U' g e he hA hB hRA R' P W hW hZ
     (openArrowComposables W ≫ R'.groupoid.comp)
@@ -988,8 +988,8 @@ scheme of a groupoid scheme realizing the restriction, it contains every identit
 stable under the inverse and under the composition of its own composable pairs. -/
 theorem isArrowSubgroupoid_subgroupoidOpens
     (R' : AlgebraicGeometry.GroupoidScheme.Restriction G p)
-    (P : GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
-      (GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
+    (P : AlgebraicGeometry.GroupoidInAlgebraicSpaces.OpenFiniteSubgroupoid
+      (AlgebraicGeometry.GroupoidInAlgebraicSpaces.restrict (G.realization C hS hU hR hP) g).groupoid) :
     Stacks.Groupoids.GroupoidScheme.IsArrowSubgroupoid
       ((eqToHom R'.arrows_eq).left ⁻¹ᵁ
         subgroupoidOpens G C hS hU hR hP hX p U' g e he hA hB hRA P) where

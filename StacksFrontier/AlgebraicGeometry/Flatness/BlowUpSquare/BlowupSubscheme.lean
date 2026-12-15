@@ -55,7 +55,7 @@ This file proves that if `b⁻¹W ↪ X' ⟶ X` is flat, then `b⁻¹W` is conta
 
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory _root_.Stacks.StrictlyPerfect AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -135,8 +135,8 @@ cohomology sheaf has a finite free stalk. -/
 theorem mem_cohomologyFiniteFreeLocus_iff_forall_freeAndFiniteStalk
     [HasDerivedCategory.{d} (OXMod.{u, u} X)] (E : DerivedCategory (OXMod.{u, u} X))
     (x : X.carrier) :
-    x ∈ RingedSpace.cohomologyFiniteFreeLocus E ↔
-      ∀ i : ℤ, RingedSpace.FreeAndFiniteStalk
+    x ∈ AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E ↔
+      ∀ i : ℤ, AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) i).obj E) x :=
   Iff.rfl
 
@@ -145,13 +145,13 @@ private def stalkLinearEquivOfIso {M N : OXMod.{u, u} X} (e : M ≅ N) (x : X.ca
     ToType (TopCat.Presheaf.stalk M.val.presheaf x) ≃ₗ[ToType (X.presheaf.stalk x)]
       ToType (TopCat.Presheaf.stalk N.val.presheaf x) :=
   LinearEquiv.ofBijective
-    (RingedSpace.stalkLinearMapOfHom ((RingedSpace.moduleStalkFunctor X x).map e.hom))
-    ((ConcreteCategory.isIso_iff_bijective ((RingedSpace.moduleStalkFunctor X x).map e.hom)).1
-      (inferInstanceAs (IsIso ((RingedSpace.moduleStalkFunctor X x).mapIso e).hom)))
+    (AlgebraicGeometry.RingedSpace.stalkLinearMapOfHom ((AlgebraicGeometry.RingedSpace.moduleStalkFunctor X x).map e.hom))
+    ((ConcreteCategory.isIso_iff_bijective ((AlgebraicGeometry.RingedSpace.moduleStalkFunctor X x).map e.hom)).1
+      (inferInstanceAs (IsIso ((AlgebraicGeometry.RingedSpace.moduleStalkFunctor X x).mapIso e).hom)))
 
 /-- Finite freeness of a stalk only depends on the isomorphism class of the module. -/
 theorem FreeAndFiniteStalk.of_iso {M N : OXMod.{u, u} X} (e : M ≅ N) {x : X.carrier}
-    (h : RingedSpace.FreeAndFiniteStalk M x) : RingedSpace.FreeAndFiniteStalk N x :=
+    (h : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk M x) : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk N x :=
   have _ := h.1
   have _ := h.2
   ⟨Module.Free.of_equiv (stalkLinearEquivOfIso e x),
@@ -183,7 +183,7 @@ private theorem exists_pullbackStalkLinearEquiv (f : X ⟶ Y) (G : OXMod.{u, u} 
 isomorphic to the pullback `f^*G`. -/
 theorem freeAndFiniteStalk_of_iso_modulePullback (f : X ⟶ Y) (G : OXMod.{u, u} Y)
     {P : OXMod.{u, u} X} (ε : P ≅ (modulePullback f).obj G) (x : X.carrier)
-    (h : RingedSpace.FreeAndFiniteStalk G (f.hom.base x)) : RingedSpace.FreeAndFiniteStalk P x := by
+    (h : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk G (f.hom.base x)) : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk P x := by
   let _ : Algebra (ToType (Y.presheaf.stalk (f.hom.base x))) (ToType (X.presheaf.stalk x)) :=
     (f.hom.stalkMap x).hom.toAlgebra
   obtain ⟨e⟩ := exists_pullbackStalkLinearEquiv f G ε x
@@ -196,8 +196,8 @@ theorem freeAndFiniteStalk_of_iso_modulePullback (f : X ⟶ Y) (G : OXMod.{u, u}
 the pullback `f^*G` is finite free, then the stalk of `G` at `f x` is finite free. -/
 theorem freeAndFiniteStalk_of_freeAndFiniteStalk_of_iso_modulePullback (f : X ⟶ Y)
     (G : OXMod.{u, u} Y) {P : OXMod.{u, u} X} (ε : P ≅ (modulePullback f).obj G) (x : X.carrier)
-    (hbij : Function.Bijective (f.hom.stalkMap x).hom) (h : RingedSpace.FreeAndFiniteStalk P x) :
-    RingedSpace.FreeAndFiniteStalk G (f.hom.base x) := by
+    (hbij : Function.Bijective (f.hom.stalkMap x).hom) (h : AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk P x) :
+    AlgebraicGeometry.RingedSpace.FreeAndFiniteStalk G (f.hom.base x) := by
   let _ : Algebra (ToType (Y.presheaf.stalk (f.hom.base x))) (ToType (X.presheaf.stalk x)) :=
     (f.hom.stalkMap x).hom.toAlgebra
   obtain ⟨e⟩ := exists_pullbackStalkLinearEquiv f G ε x
@@ -216,7 +216,7 @@ variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}}
 /-- The finite free cohomology locus only depends on the isomorphism class of the object. -/
 theorem cohomologyFiniteFreeLocus_congr [HasDerivedCategory.{d} (OXMod.{u, u} X)]
     {E F : DerivedCategory (OXMod.{u, u} X)} (e : E ≅ F) :
-    RingedSpace.cohomologyFiniteFreeLocus E = RingedSpace.cohomologyFiniteFreeLocus F := by
+    AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E = AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus F := by
   ext x
   exact ⟨fun h i => FreeAndFiniteStalk.of_iso
       ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) i).mapIso e) (h i),
@@ -232,14 +232,14 @@ def homologyDerivedPullbackIso (E : DerivedCategory (OXMod.{u, u} Y)) (i : ℤ) 
       (modulePullback f).obj ((DerivedCategory.homologyFunctor (OXMod.{u, u} Y) i).obj E) :=
   (DerivedCategory.homologyFunctor (OXMod.{u, u} X) i).mapIso
       ((Stacks.Cohomology.DerivedOpenImmersion.derivedPullbackIsoMapDerivedCategory f).app E) ≪≫
-    ((modulePullback f).mapDerivedCategoryHomologyIso i).app E
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulePullback f) i)).app E
 
 /-- For a morphism with exact module pullback, the finite free cohomology locus of a derived
 pullback contains the preimage of the finite free cohomology locus. -/
 theorem preimage_subset_cohomologyFiniteFreeLocus_derivedPullback
     (E : DerivedCategory (OXMod.{u, u} Y)) :
-    f.hom.base ⁻¹' RingedSpace.cohomologyFiniteFreeLocus E ⊆
-      RingedSpace.cohomologyFiniteFreeLocus ((derivedPullback f).obj E) := fun x hx i =>
+    f.hom.base ⁻¹' AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E ⊆
+      AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus ((derivedPullback f).obj E) := fun x hx i =>
   freeAndFiniteStalk_of_iso_modulePullback f _ (homologyDerivedPullbackIso f E i) x (hx i)
 
 /-- For a morphism with exact module pullback whose germ map on stalks at `x` is bijective, if `x`
@@ -248,8 +248,8 @@ finite free cohomology locus of `E`. -/
 theorem mem_cohomologyFiniteFreeLocus_of_mem_derivedPullback
     (E : DerivedCategory (OXMod.{u, u} Y)) (x : X.carrier)
     (hbij : Function.Bijective (f.hom.stalkMap x).hom)
-    (hx : x ∈ RingedSpace.cohomologyFiniteFreeLocus ((derivedPullback f).obj E)) :
-    f.hom.base x ∈ RingedSpace.cohomologyFiniteFreeLocus E := fun i =>
+    (hx : x ∈ AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus ((derivedPullback f).obj E)) :
+    f.hom.base x ∈ AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus E := fun i =>
   freeAndFiniteStalk_of_freeAndFiniteStalk_of_iso_modulePullback f _
     (homologyDerivedPullbackIso f E i) x hbij (hx i)
 
@@ -263,68 +263,68 @@ namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
 open Stacks.BlowUpComplexes
 
-variable (S : ComplexAndDivisorSituation.{u, d})
+variable (S : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.{u, d})
 
 /-- The standard model of the derived category of `𝒪_X`-modules on a scheme. -/
-private abbrev standardModel (X : Scheme.{u}) :
+private abbrev _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel (X : Scheme.{u}) :
     HasDerivedCategory.{u + 1} (OXMod.{u, u} X.toRingedSpace) :=
   HasDerivedCategory.standard _
 
 /-- The perfect object of a triple as in Situation 0F8S, carried from the situation's own model
 of the derived category of `𝒪_X`-modules to the standard model by the canonical equivalence of
 two localizations at the quasi-isomorphisms. -/
-private def standardModelObject :
-    @DerivedCategory (OXMod.{u, u} S.X.toRingedSpace) _ _ (standardModel S.X) :=
+private def _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModelObject :
+    @DerivedCategory (OXMod.{u, u} S.X.toRingedSpace) _ _ (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X) :=
   (Localization.uniq
       (@DerivedCategory.Q _ _ _ S.hasDerivedCategory)
-      (@DerivedCategory.Q _ _ _ (standardModel S.X))
+      (@DerivedCategory.Q _ _ _ (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X))
       (HomologicalComplex.quasiIso (OXMod.{u, u} S.X.toRingedSpace)
         (ComplexShape.up ℤ))).functor.obj S.M
 
 /-- The cohomology of the object of a triple, read in the situation's own model of the derived
 category, agrees with the cohomology of `standardModelObject`, read in the standard model. -/
-private def homologyStandardModelObjectIso (i : ℤ) :
+private def _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.homologyStandardModelObjectIso (i : ℤ) :
     (@DerivedCategory.homologyFunctor (OXMod.{u, u} S.X.toRingedSpace) _ _
         S.hasDerivedCategory i).obj S.M ≅
       (@DerivedCategory.homologyFunctor (OXMod.{u, u} S.X.toRingedSpace) _ _
-        (standardModel S.X) i).obj S.standardModelObject :=
+        (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X) i).obj S.standardModelObject :=
   ((@DerivedCategory.homologyFunctor _ _ _ S.hasDerivedCategory i).mapIso
       ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).objObjPreimageIso S.M)).symm ≪≫
     (@DerivedCategory.homologyFunctorFactors _ _ _ S.hasDerivedCategory i).app
       ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).objPreimage S.M) ≪≫
-    ((@DerivedCategory.homologyFunctorFactors _ _ _ (standardModel S.X) i).app
+    ((@DerivedCategory.homologyFunctorFactors _ _ _ (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X) i).app
       ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).objPreimage S.M)).symm ≪≫
-    (@DerivedCategory.homologyFunctor _ _ _ (standardModel S.X) i).mapIso
+    (@DerivedCategory.homologyFunctor _ _ _ (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X) i).mapIso
       (((Localization.compUniqFunctor (@DerivedCategory.Q _ _ _ S.hasDerivedCategory)
-            (@DerivedCategory.Q _ _ _ (standardModel S.X))
+            (@DerivedCategory.Q _ _ _ (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X))
             (HomologicalComplex.quasiIso (OXMod.{u, u} S.X.toRingedSpace)
               (ComplexShape.up ℤ))).app
           ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).objPreimage S.M)).symm ≪≫
         (Localization.uniq (@DerivedCategory.Q _ _ _ S.hasDerivedCategory)
-            (@DerivedCategory.Q _ _ _ (standardModel S.X))
+            (@DerivedCategory.Q _ _ _ (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X))
             (HomologicalComplex.quasiIso (OXMod.{u, u} S.X.toRingedSpace)
               (ComplexShape.up ℤ))).functor.mapIso
           ((@DerivedCategory.Q _ _ _ S.hasDerivedCategory).objObjPreimageIso S.M))
 
 /-- The locally free locus of a triple is contained in the finite free cohomology locus of
 `standardModelObject`. -/
-private theorem subset_cohomologyFiniteFreeLocus_standardModelObject :
+private theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.subset_cohomologyFiniteFreeLocus_standardModelObject :
     (S.locallyFreeLocus : Set S.X) ⊆
-      @RingedSpace.cohomologyFiniteFreeLocus S.X.toRingedSpace (standardModel S.X)
+      @Stacks.AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus S.X.toRingedSpace (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel S.X)
         S.standardModelObject :=
   fun _ hx i => FreeAndFiniteStalk.of_iso (S.homologyStandardModelObjectIso i) (hx i)
 
 /-- Let `j : X'' ⟶ X'` be an open immersion such that `j ≫ b` is flat. If `z : X''` lies over the
 locally free locus of the triple, then the cohomology stalks of `Lb^*M` at `j z` are finite
 free. -/
-private theorem mem_cohomologyFiniteFreeLocus_derivedPullbackObject
+private theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.mem_cohomologyFiniteFreeLocus_derivedPullbackObject
     {X'' X' : Scheme.{u}} (j : X'' ⟶ X') (b : X' ⟶ S.X) [IsOpenImmersion j]
     (hjb : AlgebraicGeometry.Flat (j ≫ b)) (z : X'')
     (hz : (j ≫ b).base z ∈ (S.locallyFreeLocus : Set S.X)) :
-    j.base z ∈ @RingedSpace.cohomologyFiniteFreeLocus X'.toRingedSpace (standardModel X')
+    j.base z ∈ @Stacks.AlgebraicGeometry.RingedSpace.cohomologyFiniteFreeLocus X'.toRingedSpace (Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.standardModel X')
       (S.derivedPullbackObject b) := by
   have hexact : ∀ {A B : AlgebraicGeometry.RingedSpace.{u, u}} (g : A ⟶ B),
-      AlgebraicGeometry.IsFlat g → Limits.PreservesFiniteLimits (modulePullback g) ∧
+      Stacks.AlgebraicGeometry.IsFlat g → Limits.PreservesFiniteLimits (modulePullback g) ∧
         Limits.PreservesFiniteColimits (modulePullback g) := fun g hg =>
     ⟨preservesFiniteLimits_modulePullback_of_isFlat _ hg, preservesFiniteColimits_modulePullback _⟩
   obtain ⟨_, _⟩ := hexact (j.toLRSHom.toShHom ≫ b.toLRSHom.toShHom) (Flat.stalkMap (j ≫ b))
@@ -343,7 +343,7 @@ private theorem mem_cohomologyFiniteFreeLocus_derivedPullbackObject
 the cohomology sheaves of `M` are locally free, and let `b : X' ⟶ X` be a morphism for which the
 pullback of `D` is defined.  If the composite `b⁻¹W ↪ X' ⟶ X` is flat, then `b⁻¹W` is contained in
 the maximal open `W' ⊆ X'` over which the cohomology sheaves of `Lb^*M` are locally free. -/
-theorem le_locallyFreeLocus_pullback {X' : Scheme.{u}} (b : X' ⟶ S.X)
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.le_locallyFreeLocus_pullback {X' : Scheme.{u}} (b : X' ⟶ S.X)
     (hD : Stacks.Divisors.IsPullbackDefined b S.D)
     (hflat : AlgebraicGeometry.Flat ((b ⁻¹ᵁ S.locallyFreeLocus).ι ≫ b)) :
     b ⁻¹ᵁ S.locallyFreeLocus ≤ (S.pullback b hD).locallyFreeLocus := fun x' hx' =>
@@ -372,11 +372,11 @@ AlgebraicGeometry.ComplexAndDivisorSituation.ChartDecalage over and above Tag 08
 being proved in both its parts. The tag over the morphism tag 0GTY produces is \
 AlgebraicGeometry.ComplexAndDivisorSituation.\
 locallyOfFinitePresentation_and_comap_eq_bot_goodBlowupToBase"]
-theorem locallyOfFinitePresentation_and_comap_eq_bot_of_isGoodOver
+theorem _root_.Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.locallyOfFinitePresentation_and_comap_eq_bot_of_isGoodOver
     {X' : Scheme.{u}} (b : X' ⟶ S.X) (hb : S.IsGoodOver b)
     (hflat : AlgebraicGeometry.Flat ((b ⁻¹ᵁ S.locallyFreeLocus).ι ≫ b))
     (T : (S.pullback b hb.pullbackDefined).D.subscheme.IdealSheafData)
-    (hT : ∀ C : AffineChart (S.pullback b hb.pullbackDefined),
+    (hT : ∀ C : Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.AffineChart (S.pullback b hb.pullbackDefined),
       (∀ i : ℤ, (C.determinantalIdeal i).IsPrincipal) →
         T.ideal C.divisorAffineOpen = C.obstructionIdeal) :
     LocallyOfFinitePresentation T.subschemeι ∧
@@ -386,10 +386,10 @@ theorem locallyOfFinitePresentation_and_comap_eq_bot_of_isGoodOver
       (S.pullback b hb.pullbackDefined).D.subschemeι ⁻¹ᵁ
         (S.pullback b hb.pullbackDefined).locallyFreeLocus := fun z hz =>
     S.le_locallyFreeLocus_pullback b hb.pullbackDefined hflat hz
-  refine ⟨locallyOfFinitePresentation_subschemeι_of_ideal_eq_obstructionIdeal _
+  refine ⟨Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.locallyOfFinitePresentation_subschemeι_of_ideal_eq_obstructionIdeal _
       hb.isGoodTriple T hT, Scheme.IdealSheafData.ext (funext fun V => ?_)⟩
   rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
-    ideal_eq_bot_of_le_preimage_locallyFreeLocus _ hb.isGoodTriple T hT _
+    Stacks.AlgebraicGeometry.ComplexAndDivisorSituation.ideal_eq_bot_of_le_preimage_locallyFreeLocus _ hb.isGoodTriple T hT _
       (le_trans (Scheme.Opens.ι_image_le _ V.val) hle),
     ← RingHom.ker_eq_comap_bot]
   exact RingHom.ker_coe_equiv

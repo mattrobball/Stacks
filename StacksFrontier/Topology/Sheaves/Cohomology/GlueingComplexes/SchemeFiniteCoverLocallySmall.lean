@@ -35,13 +35,13 @@ isomorphisms of [Stacks, Tag 0D5S].
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
-attribute [local instance] SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
-open StacksDraft.DerivedModel (derivedPullbackModelIso derivedPullbackCongr)
+open _root_.Stacks.StacksDraft.DerivedModel (derivedPullbackModelIso derivedPullbackCongr)
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
 namespace Stacks.Cohomology.GlueingComplexes

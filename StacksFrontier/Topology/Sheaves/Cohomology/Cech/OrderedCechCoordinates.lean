@@ -37,13 +37,14 @@ algebra.
 * [Stacks Project, Tag 01FJ](https://stacks.math.columbia.edu/tag/01FJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
 
 namespace CechCochains.Coordinates
 
-open ExtendedAlternatingCech (Idx)
+open _root_.Stacks.ExtendedAlternatingCech (Idx)
 
 variable {X : TopCat} {I : Type*} [LinearOrder I] {r : ℕ} (e : I ≃o Fin r)
 
@@ -107,7 +108,7 @@ variable (U : I → Opens X) (ℱ : TopCat.Presheaf Ab X)
 /-- **The comparison map** from the degree-`p` ordered Čech cochains of `ℱ` to the degree-`p + 1`
 term of `C^•(f; M)`: the component at a set `S` of `p + 1` indices is the coordinate of the value
 of the cochain at the enumeration of `S`. -/
-def toCechTerm (p : ℕ) : OrdCochain U ℱ p →+ Cech.cechTerm f M (p + 1) where
+def toCechTerm (p : ℕ) : OrdCochain U ℱ p →+ Root.Cech.cechTerm f M (p + 1) where
   toFun c := DFinsupp.equivFunOnFintype.symm fun s =>
     Cech.cechι f M (supp_tup e s).le (Ψ p (tup e s) (c (tup e s)))
   map_zero' := by
@@ -187,7 +188,7 @@ theorem toCechTerm_injective
   exact (map_eq_zero_iff _ (hinj p i)).1 h
 
 /-- A component of a cochain of `C^•(f; M)`, pushed along an equality of index sets. -/
-theorem cechι_apply_congr {p : ℕ} (w : Cech.cechTerm f M p) {s s' : Idx r p} (h : s' = s)
+theorem cechι_apply_congr {p : ℕ} (w : Root.Cech.cechTerm f M p) {s s' : Idx r p} (h : s' = s)
     (hss : s'.val ⊆ s.val) : Cech.cechι f M hss (w s') = w s := by
   subst h
   rw [Cech.cechι_rfl]
@@ -209,9 +210,9 @@ theorem exists_ordD_eq_of_exists_cechD_eq
     (hsurj : ∀ (p : ℕ) (i : OrdIndex (I := I) p) z, z ∈ Pos (supp e i.val) → ∃ x, Ψ p i x = z)
     (hι : ∀ {s t : Finset (Fin r)} (h : s ⊆ t) z, z ∈ Pos s → Cech.cechι f M h z ∈ Pos t)
     (q : ℕ)
-    (hex : ∀ z : Cech.cechTerm f M (q + 2), (∀ s, z s ∈ Pos s.val) →
+    (hex : ∀ z : Root.Cech.cechTerm f M (q + 2), (∀ s, z s ∈ Pos s.val) →
       Cech.cechD f M (q + 2) z = 0 →
-        ∃ w : Cech.cechTerm f M (q + 1), (∀ s, w s ∈ Pos s.val) ∧ Cech.cechD f M (q + 1) w = z)
+        ∃ w : Root.Cech.cechTerm f M (q + 1), (∀ s, w s ∈ Pos s.val) ∧ Cech.cechD f M (q + 1) w = z)
     (c : OrdCochain U ℱ (q + 1)) (hc : ordD U ℱ (q + 1) c = 0) :
     ∃ b, ordD U ℱ q b = c := by
   have hz : Cech.cechD f M (q + 1 + 1) (toCechTerm e U ℱ f M Ψ (q + 1) c) = 0 := by
@@ -236,3 +237,4 @@ theorem exists_ordD_eq_of_exists_cechD_eq
 end CechCochains.Coordinates
 
 end
+end Stacks

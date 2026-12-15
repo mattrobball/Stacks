@@ -34,20 +34,22 @@ binders of `AlgebraicGeometry.Space.QuasicoherentDerivedCategory` are instances.
 * [Stacks Project, Tag 06UQ](https://stacks.math.columbia.edu/tag/06UQ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- The quasi-coherent modules on the small étale site of `F`, with sections in the universe of
@@ -91,10 +93,11 @@ theorem isTriangulated_quasicoherentDerivedCategory :
   set P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))
   exact DerivedCategoryB.derivedCategoryB_isTriangulated P
-    ⟨inferInstance, P.exists_prop_of_isWeakSerreClass, fun E h₀ h₁ h₃ h₄ =>
-      ObjectProperty.prop_mid_of_exact₄ P.prop_obj₂_of_exact E.zero₀ E.zero₁ E.zero₂
+    ⟨inferInstance, (CategoryTheory.ObjectProperty.exists_prop_of_isWeakSerreClass P), fun E h₀ h₁ h₃ h₄ =>
+      CategoryTheory.ObjectProperty.prop_mid_of_exact₄ (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P) E.zero₀ E.zero₁ E.zero₂
         E.exact₁ E.exact₂ E.exact₃ h₀ h₁ h₃ h₄⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

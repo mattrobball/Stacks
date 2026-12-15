@@ -42,19 +42,21 @@ suitable first-order deformation is nonzero, which is the obstruction to extendi
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Deformation Deformation.Artin
 
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatSpaceOfScheme
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] PredeformationConstruction.category
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-  {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- A nonzero morphism `𝒪_X ⟶ ℒ` has a nonzero global section. -/
 theorem eval_top_unitHomEquiv_ne_zero {ℒ : X.Modules}
@@ -73,11 +75,11 @@ open Stacks.Thickenings.LineBundleLift (conormalModule kodairaSpencerClassOf)
 /-- Transporting a Kodaira–Spencer class along `𝒞 ≅ 𝒪_X` and then `𝒪_X ≅ ω_X`: if the class
 read through `ψ : 𝒞_{X/X'} ≅ 𝒪_X` is `α ∘ σ` for `σ : ω_X ≅ 𝒪_X`, then the class read through
 `ψ ≪≫ σ⁻¹ : 𝒞_{X/X'} ≅ ω_X` is `α`. -/
-theorem kodairaSpencerClassOf_comp_trans_symm {X' : Scheme.{u}} (i : X ⟶ X') [IsImmersion i]
-    (q : X' ⟶ Spec (.of k)) [IsProper f] [Smooth f] (hq : i ≫ q = f)
+theorem kodairaSpencerClassOf_comp_trans_symm {X' : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ X') [AlgebraicGeometry.IsImmersion i]
+    (q : X' ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f] (hq : i ≫ q = f)
     (ψ : conormalModule i ≅ SheafOfModules.unit X.ringCatSheaf)
     (σ : Stacks.Duality.dualizingModule f ≅ SheafOfModules.unit X.ringCatSheaf)
-    (α : Ext.{u} (Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) 1)
+    (α : Abelian.Ext.{u} (Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) 1)
     (h : (kodairaSpencerClassOf f i q hq).comp (Ext.mk₀ ψ.hom) (add_zero 1) =
       α.comp (Ext.mk₀ σ.hom) (add_zero 1)) :
     (kodairaSpencerClassOf f i q hq).comp (Ext.mk₀ (ψ ≪≫ σ.symm).hom) (add_zero 1) = α := by
@@ -101,31 +103,31 @@ dimension `2`, with `X` integral, equidimensional of dimension `2`, `H¹(X, 𝒪
 `ω_X ≅ 𝒪_X`. Let `η` be a versal formal object, over a power series ring `k[[x_1, …, x_n]]`, of
 the predeformation category of the point `[X]` of `p'_{fp, flat, proper}`. Then the formal object
 of `p'_{fp, flat, proper}` given by `η` is not effective. -/
-theorem not_isEffective_ofPredeformation_of_surface [CharZero k] [IsProper f] [Smooth f]
-    [SmoothOfRelativeDimension 2 f] [IsIntegral X] (hproj : IsProjective f)
+theorem not_isEffective_ofPredeformation_of_surface [CharZero k] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 2 f] [AlgebraicGeometry.IsIntegral X] (hproj : IsProjective f)
     (hrel : AlgebraicGeometry.RelativeDimension f 2)
     (hequi : TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = (2 : ℕ))
-    (hH1 : IsZero (((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
+    (hH1 : IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
       (SheafOfModules.unit _)))
     (hω : Nonempty (Stacks.Duality.dualizingModule f ≅ SheafOfModules.unit X.ringCatSheaf))
-    (hfinite : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫
-        𝟙 (Spec (.of k))) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (Spec (.of k))))
-    (η : Deformation.FormalObject (ProperFlatSpaceDeformation.predeformationCat B (Spec (.of k)) hk
+    (hfinite : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫
+        𝟙 (AlgebraicGeometry.Spec (.of k))) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of k))))
+    (η : Deformation.FormalObject (ProperFlatSpaceDeformation.predeformationCat B (AlgebraicGeometry.Spec (.of k)) hk
       (𝟙 _) (point B k hk f) (projection_point B k hk f)).projection)
     (hR : ∃ n : ℕ, Nonempty (η.base ≃ₐ[k] MvPowerSeries (Fin n) k))
     (hη : IsVersal (ProperFlatSpaceDeformation.isDeformationCategory_predeformationCat B
-      (Spec (.of k)) hk (𝟙 _) (point B k hk f) (projection_point B k hk f)
+      (AlgebraicGeometry.Spec (.of k)) hk (𝟙 _) (point B k hk f) (projection_point B k hk f)
         hfinite).predeformation.cofibered η) :
-    ¬ Deformation.Artin.FormalObject.IsEffective B (Spec (.of k)) hk
-      (cartesianProperFlatProjection B (Spec (.of k)) hk)
-      (cartesianProperFlatProjection_isFiberedInGroupoids B (Spec (.of k)) hk)
-      (FormalObject.ofPredeformation B (Spec (.of k)) hk (𝟙 _)
-        (cartesianProperFlatProjection B (Spec (.of k)) hk) (point B k hk f)
+    ¬ Deformation.Artin.FormalObject.IsEffective B (AlgebraicGeometry.Spec (.of k)) hk
+      (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk)
+      (cartesianProperFlatProjection_isFiberedInGroupoids B (AlgebraicGeometry.Spec (.of k)) hk)
+      (FormalObject.ofPredeformation B (AlgebraicGeometry.Spec (.of k)) hk (𝟙 _)
+        (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk) (point B k hk f)
         (projection_point B k hk f) hfinite η) := by
   intro hξ
-  have : IsIntegral ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (siteObj B k hk f)) :=
-    ‹IsIntegral X›
+  have : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (siteObj B k hk f)) :=
+    ‹AlgebraicGeometry.IsIntegral X›
   obtain ⟨𝒴, L, hL, g₀, hnt, ⟨s, hs⟩, hext⟩ :=
     exists_invertibleModule_of_isEffective B k hk f hH1 hfinite η hR hη hξ
   have hM := Space.modulePullbackInvertible g₀ L hL
@@ -163,9 +165,9 @@ theorem not_isEffective_ofPredeformation_of_surface [CharZero k] [IsProper f] [S
 /-- The structure morphism `Spec (k → k) ≫ 𝟙` of `Spec k` over itself is of finite type and
 quasi-compact (it is the identity). -/
 theorem locallyOfFiniteType_and_quasiCompact_specMap_algebraMap_self :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (Spec (.of k))) ∧
-      QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (Spec (.of k))) := by
-  rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id, Category.comp_id]
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of k))) ∧
+      AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) ≫ 𝟙 (AlgebraicGeometry.Spec (.of k))) := by
+  rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.comp_id]
   exact ⟨inferInstance, inferInstance⟩
 
 /-- **A K3-type surface gives a non-effective formal object of `p'_{fp, flat, proper}`**
@@ -174,25 +176,25 @@ and projective of relative dimension `2`, with `X` integral and equidimensional 
 `2`, `H¹(X, 𝒪_X) = 0`, `ω_X ≅ 𝒪_X` and `Ext²(Ω_{X/k}, 𝒪_X) = H²(X, T_X) = 0`. Then the stack
 `p'_{fp, flat, proper}` over `Spec k` has a formal object which is not effective: the image of
 the versal formal deformation of `X` over `k[[x_1, …, x_n]]`. -/
-theorem exists_not_isEffective_of_surface [CharZero k] [IsProper f] [Smooth f]
-    [SmoothOfRelativeDimension 2 f] [IsIntegral X] (hproj : IsProjective f)
+theorem exists_not_isEffective_of_surface [CharZero k] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 2 f] [AlgebraicGeometry.IsIntegral X] (hproj : IsProjective f)
     (hrel : AlgebraicGeometry.RelativeDimension f 2)
     (hequi : TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = (2 : ℕ))
-    (hH1 : IsZero (((SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
+    (hH1 : IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (Opposite.op ⊤)).rightDerived 1).obj
       (SheafOfModules.unit _)))
     (hω : Nonempty (Stacks.Duality.dualizingModule f ≅ SheafOfModules.unit X.ringCatSheaf))
-    (hT : Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials f)
+    (hT : Subsingleton (Abelian.Ext.{u} (Scheme.Hom.relativeDifferentials f)
       (SheafOfModules.unit X.ringCatSheaf) 2)) :
-    ∃ ξ : Deformation.Artin.FormalObject B (Spec (.of k)) hk
-        (cartesianProperFlatProjection B (Spec (.of k)) hk),
-      ¬ Deformation.Artin.FormalObject.IsEffective B (Spec (.of k)) hk
-        (cartesianProperFlatProjection B (Spec (.of k)) hk)
-        (cartesianProperFlatProjection_isFiberedInGroupoids B (Spec (.of k)) hk) ξ := by
+    ∃ ξ : Deformation.Artin.FormalObject B (AlgebraicGeometry.Spec (.of k)) hk
+        (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk),
+      ¬ Deformation.Artin.FormalObject.IsEffective B (AlgebraicGeometry.Spec (.of k)) hk
+        (cartesianProperFlatProjection B (AlgebraicGeometry.Spec (.of k)) hk)
+        (cartesianProperFlatProjection_isFiberedInGroupoids B (AlgebraicGeometry.Spec (.of k)) hk) ξ := by
   have hfinite := locallyOfFiniteType_and_quasiCompact_specMap_algebraMap_self k
   let := HasDerivedCategory.standard (Space.modelModules (point B k hk f).obj.obj.left)
   obtain ⟨ξ, η, n, rfl, ⟨e⟩, hmin, -⟩ :=
     ProperFlatSpaceDeformation.exists_formalObject_powerSeries_of_subsingleton_cotangentExtTwo
-      B (Spec (.of k)) hk (𝟙 _) (point B k hk f) (projection_point B k hk f) hfinite
+      B (AlgebraicGeometry.Spec (.of k)) hk (𝟙 _) (point B k hk f) (projection_point B k hk f) hfinite
       (Deformation.isClassical_self k) (subsingleton_cotangentExtTwo_point B k hk f hT)
   exact ⟨_, not_isEffective_ofPredeformation_of_surface B k hk f hproj hrel hequi hd hH1 hω
     hfinite η ⟨n, ⟨e⟩⟩ hmin.1⟩
@@ -202,3 +204,4 @@ end NotEffective
 end AlgebraicGeometry.ProperFlatSpaceOfScheme
 
 end
+end Stacks

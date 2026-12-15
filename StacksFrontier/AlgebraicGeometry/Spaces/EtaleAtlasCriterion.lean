@@ -32,29 +32,31 @@ covering sieves of the site at the monomorphisms locally of finite type
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0BGQ**, granted effective descent along the covering sieves of the site at the
 monomorphisms locally of finite type. A sheaf `F` on the big fppf site over `S` admitting a
 representable, surjective, étale morphism `f : h_U ⟶ F` from an object `U` of the site is an
 algebraic space over `S`. -/
 theorem isAlgebraicSpace_of_surjective_etale_atlas_of_descent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) f)
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS F := by
   have hrep := hsurj.rep
   let R := hrep.pullback f
@@ -87,8 +89,8 @@ theorem isAlgebraicSpace_of_surjective_etale_atlas_of_descent
 /-- The relative property of a composition stable property pulled back to the site is stable
 under composition. -/
 private theorem presheaf_inverseImage_isStableUnderComposition
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {P : MorphismProperty Scheme.{u}} (hP : P.IsStableUnderComposition) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : P.IsStableUnderComposition) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition := by
   have := Space.inverseImage_isStableUnderComposition B S hS hP
   exact MorphismProperty.relative_isStableUnderComposition _
@@ -98,17 +100,17 @@ monomorphisms locally of finite type. A sheaf `F` on the big fppf site over `S` 
 representable, surjective, étale morphism `a : G ⟶ F` from an algebraic space `G` over `S` is
 an algebraic space over `S`. -/
 theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_descent
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {G F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : IsAlgebraicSpace B S hS G)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (a : G ⟶ F)
     (hs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) a)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) a)
     (he : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) a)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) a)
     (hdesc : Space.IsEffectiveDescentAlongCoveringSieve B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS F := by
   obtain ⟨U, f, hfs, hfe⟩ := hG.exists_atlas
   have := presheaf_inverseImage_isStableUnderComposition B S hS
@@ -121,3 +123,4 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_descent
 end AlgebraicGeometry
 
 end
+end Stacks

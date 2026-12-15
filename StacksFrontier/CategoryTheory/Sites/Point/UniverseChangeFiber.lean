@@ -25,15 +25,17 @@ The isomorphisms of fibre functors are assembled from the objectwise isomorphism
   Φ.sheafFiber`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite
+open _root_.CategoryTheory Limits Opposite
 
 universe w w' v u u' v'
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
   (A : Type u') [Category.{v'} A] [HasColimitsOfSize.{w, w} A]
   [HasColimitsOfSize.{max w w', max w w'} A]
 
@@ -41,29 +43,30 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.
 at the point is compatible with the maps from the sections. -/
 @[reassoc]
 theorem toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom (P : Cᵒᵖ ⥤ A) (X : C)
-    (x : (Φ.ulift.{w'} (J := J)).fiber.obj X) :
-    (Φ.ulift.{w'} (J := J)).toPresheafFiber X x P ≫ (presheafFiberUliftIso.{w, w'} Φ P).hom =
+    (x : ((ulift.{w'} Φ (J := J))).fiber.obj X) :
+    ((ulift.{w'} Φ (J := J))).toPresheafFiber X x P ≫ (presheafFiberUliftIso.{w, w'} Φ P).hom =
       Φ.toPresheafFiber X x.down P := by
   unfold presheafFiberUliftIso
   exact IsColimit.comp_coconePointUniqueUpToIso_inv (Φ.isColimitPresheafFiberCocone P)
     ((Functor.Final.isColimitWhiskerEquiv
         ((Functor.Elements.uliftEquiv.{w', w} Φ.fiber).functor.op)
-        ((Φ.ulift.{w'} (J := J)).presheafFiberCocone P)).symm
-      ((Φ.ulift.{w'} (J := J)).isColimitPresheafFiberCocone P))
+        (((ulift.{w'} Φ (J := J))).presheafFiberCocone P)).symm
+      (((ulift.{w'} Φ (J := J))).isColimitPresheafFiberCocone P))
     (Opposite.op (α := Φ.fiber.Elements) (Φ.fiber.elementsMk X x.down))
 
 /-- **The fibre functor on presheaves of the universe lift of a point is that of the point**,
 with components `CategoryTheory.GrothendieckTopology.Point.presheafFiberUliftIso`. -/
-def presheafFiberUliftNatIso : (Φ.ulift.{w'}).presheafFiber (A := A) ≅ Φ.presheafFiber :=
+def presheafFiberUliftNatIso : ((ulift.{w'} Φ)).presheafFiber (A := A) ≅ Φ.presheafFiber :=
   NatIso.ofComponents (fun P => presheafFiberUliftIso.{w, w'} Φ P) fun {P Q} g => by
-    refine (Φ.ulift.{w'} (J := J)).presheafFiber_hom_ext fun X x => ?_
-    rw [toPresheafFiber_naturality_assoc, toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom,
-      toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom_assoc, toPresheafFiber_naturality]
+    refine ((ulift.{w'} Φ (J := J))).presheafFiber_hom_ext fun X x => ?_
+    rw [CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_naturality_assoc, toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom,
+      toPresheafFiber_ulift_comp_presheafFiberUliftIso_hom_assoc, CategoryTheory.GrothendieckTopology.Point.toPresheafFiber_naturality]
 
 /-- **The fibre functor on sheaves of the universe lift of a point is that of the point.** -/
-def sheafFiberUliftNatIso : (Φ.ulift.{w'}).sheafFiber (A := A) ≅ Φ.sheafFiber :=
+def sheafFiberUliftNatIso : ((ulift.{w'} Φ)).sheafFiber (A := A) ≅ Φ.sheafFiber :=
   Functor.isoWhiskerLeft (sheafToPresheaf J A) (presheafFiberUliftNatIso Φ A)
 
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

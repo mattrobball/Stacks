@@ -59,60 +59,60 @@ abbrev sectionsComplex
   (((sectionsFunctor R).mapHomologicalComplex _).obj K).asFunctor.obj U
 
 variable {R}
-variable {ℬ : _root_.SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
+variable {ℬ : SheafOfModules.DifferentialGradedAlgebra.{u, u} (constRingSheaf (C := C) R)}
 
 /-- Right multiplication by a section `ξ` of degree `-1` of `ℬ` over `U`, with the sign
 `(-1) ^ p` in degree `p`, as a cochain of degree `-1` on the complex of sections over `U` of a
 differential graded `ℬ`-module. -/
-def rightMulCochain (N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) (U : Cᵒᵖ)
+def rightMulCochain (N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ) (U : Cᵒᵖ)
     (ξ : (ℬ.complex.X (-1)).val.obj U) :
     Cochain (sectionsComplex R N.complex U) (sectionsComplex R N.complex U) (-1) :=
   Cochain.mk fun p q hpq => ModuleCat.ofHom
     { toFun := fun x => (p.negOnePow : ℤ) •
-        _root_.SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u)) hpq
+        SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u)) hpq
           ((N.mul p (-1)).app U x ξ)
       map_add' := fun x y => by
-        rw [map_add, AddMonoidHom.add_apply, _root_.SheafOfModules.gradedCast_add, smul_add]
+        rw [map_add, AddMonoidHom.add_apply, SheafOfModules.gradedCast_add, smul_add]
       map_smul' := fun r x => by
         subst hpq
         exact (congrArg (fun y => (p.negOnePow : ℤ) • y)
           ((N.mul p (-1)).map_smul_left U r x ξ)).trans (smul_comm _ _ _) }
 
 /-- The components of `rightMulCochain` are `x ↦ (-1) ^ p x ξ`. -/
-theorem rightMulCochain_v_apply (N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ)
+theorem rightMulCochain_v_apply (N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ)
     (U : Cᵒᵖ) (ξ : (ℬ.complex.X (-1)).val.obj U) (p q : ℤ) (hpq : p + -1 = q)
     (x : (N.complex.X p).val.obj U) :
     ((rightMulCochain N U ξ).v p q hpq).hom x = (p.negOnePow : ℤ) •
-      _root_.SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u)) hpq
+      SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u)) hpq
         ((N.mul p (-1)).app U x ξ) := rfl
 
 /-- The differential of a complex of sheaves of modules commutes with transport along equalities
 of degrees. -/
 theorem d_gradedCast (K : CochainComplex (_root_.SheafOfModules.{u} (constRingSheaf (C := C) R)) ℤ)
     (U : Cᵒᵖ) {a a' b b' : ℤ} (ha : a = a') (hb : b = b') (y : (K.X a).val.obj U) :
-    (K.d a' b').val.app U (_root_.SheafOfModules.gradedCast (fun k => ((K.X k).val.obj U : Type u))
+    (K.d a' b').val.app U (SheafOfModules.gradedCast (fun k => ((K.X k).val.obj U : Type u))
         ha y) =
-      _root_.SheafOfModules.gradedCast (fun k => ((K.X k).val.obj U : Type u)) hb
+      SheafOfModules.gradedCast (fun k => ((K.X k).val.obj U : Type u)) hb
         ((K.d a b).val.app U y) := by
   subst ha hb
   rfl
 
 /-- A transported term heterogeneously equal to `x` is `x`. -/
 theorem gradedCast_eq_of_heq {T : ℤ → Type u} {i j : ℤ} (h : i = j) (y : T i) {x : T j}
-    (hyx : HEq y x) : _root_.SheafOfModules.gradedCast T h y = x :=
-  eq_of_heq ((_root_.SheafOfModules.gradedCast_heq T h y).trans hyx)
+    (hyx : HEq y x) : SheafOfModules.gradedCast T h y = x :=
+  eq_of_heq ((SheafOfModules.gradedCast_heq T h y).trans hyx)
 
 /-- **The Leibniz rule makes right multiplication by `ξ` a null-homotopy of `c`**: if
 `dξ = c · 1`, then `d(h x) + h(dx) = c x` for `h x = (-1) ^ p x ξ` on sections of degree `p`. -/
-theorem d_rightMul_add_rightMul_d (N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ)
+theorem d_rightMul_add_rightMul_d (N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ)
     (U : Cᵒᵖ) (ξ : (ℬ.complex.X (-1)).val.obj U) (c : R)
     (hξ : (ℬ.complex.d (-1) 0).val.app U ξ = c • ℬ.one.eval U) (p : ℤ)
     (x : (N.complex.X p).val.obj U) :
     (N.complex.d (p - 1) p).val.app U ((p.negOnePow : ℤ) •
-        _root_.SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u))
+        SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u))
           (show p + -1 = p - 1 by omega) ((N.mul p (-1)).app U x ξ)) +
       ((p + 1).negOnePow : ℤ) •
-        _root_.SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u))
+        SheafOfModules.gradedCast (fun k => ((N.complex.X k).val.obj U : Type u))
           (show p + 1 + -1 = p by omega)
           ((N.mul (p + 1) (-1)).app U ((N.complex.d p (p + 1)).val.app U x) ξ) = c • x := by
   have hξ' : (ℬ.complex.d (-1) (-1 + 1)).val.app U ξ = c • ℬ.one.eval U := hξ
@@ -123,11 +123,11 @@ theorem d_rightMul_add_rightMul_d (N : _root_.SheafOfModules.DifferentialGradedM
     (N.mul p (-1 + 1)).map_smul_right U c x _
   have h1 : HEq ((N.mul p (-1 + 1)).app U x (ℬ.one.eval U)) x := N.mul_one p U x
   rw [hm]
-  simp only [_root_.SheafOfModules.gradedCast_add, _root_.SheafOfModules.gradedCast_smul,
-    _root_.SheafOfModules.gradedCast_trans]
+  simp only [SheafOfModules.gradedCast_add, SheafOfModules.gradedCast_smul,
+    SheafOfModules.gradedCast_trans]
   rw [gradedCast_eq_of_heq (T := fun k ↦ ((N.complex.X k).val.obj U : Type u))
     (show p + (-1 + 1) = p by omega) _ h1]
-  generalize _root_.SheafOfModules.gradedCast (fun k ↦ ((N.complex.X k).val.obj U : Type u)) _
+  generalize SheafOfModules.gradedCast (fun k ↦ ((N.complex.X k).val.obj U : Type u)) _
     ((N.mul (p + 1) (-1)).app U ((N.complex.d p (p + 1)).val.app U x) ξ) = A
   rw [smul_add, smul_smul, ← Units.val_mul, Int.units_mul_self, Units.val_one, one_smul,
     Int.negOnePow_succ, Units.val_neg, neg_smul]
@@ -136,7 +136,7 @@ theorem d_rightMul_add_rightMul_d (N : _root_.SheafOfModules.DifferentialGradedM
 /-- **Right multiplication by `ξ` is a null-homotopy of `c`** on the complex of sections over `U`
 of a differential graded `ℬ`-module, whenever `ξ` is a section of degree `-1` of `ℬ` with
 `dξ = c · 1`. -/
-def homotopyRightMul (N : _root_.SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ)
+def homotopyRightMul (N : SheafOfModules.DifferentialGradedModule.{u, u, u} ℬ)
     (U : Cᵒᵖ) (ξ : (ℬ.complex.X (-1)).val.obj U) (c : R)
     (hξ : (ℬ.complex.d (-1) 0).val.app U ξ = c • ℬ.one.eval U) :
     Homotopy (c • 𝟙 (sectionsComplex R N.complex U)) 0 :=
@@ -155,7 +155,7 @@ variable {A : Type*} [CommRing A] {D : Type*} [Category D] [Preadditive D] [Line
 
 /-- The scalars acting nilpotently on an object of an `A`-linear category form an ideal: if every
 element of `s` acts nilpotently on `X`, so does every element of the ideal generated by `s`. -/
-theorem isNilpotent_smul_one_of_mem_span (X : D) {s : Set A}
+theorem _root_.Stacks.isNilpotent_smul_one_of_mem_span (X : D) {s : Set A}
     (hs : ∀ a ∈ s, IsNilpotent (a • (1 : End X))) {a : A} (ha : a ∈ Ideal.span s) :
     IsNilpotent (a • (1 : End X)) := by
   induction ha using Submodule.span_induction with
@@ -179,22 +179,22 @@ variable {R : Type u} [CommRing R] {r : ℕ}
 
 /-- The generator `ξᵢ` of the Koszul algebra `K_{n+1}`, as a section of degree `-1` of the sheaf
 `ℬ = (K_{m+1})_m` over the stage `n`. -/
-def liftedPowGenerator (f : Fin r → R) (n : ℕ) (i : Fin r) :
-    ((liftedPowSheafAlgebra f).complex.X (-1)).val.obj (op (LiftedNat.up.{u} n)) :=
-  (⟨ExteriorAlgebra.ι R (Pi.single i 1), ι_mem_powAlgebra_grading f (n + 1) _⟩ :
-    (powAlgebra f (n + 1)).grading (-1))
+def _root_.Stacks.Koszul.liftedPowGenerator (f : Fin r → R) (n : ℕ) (i : Fin r) :
+    ((Koszul.liftedPowSheafAlgebra f).complex.X (-1)).val.obj (op (LiftedNat.up.{u} n)) :=
+  (⟨ExteriorAlgebra.ι R (Pi.single i 1), Koszul.ι_mem_powAlgebra_grading f (n + 1) _⟩ :
+    (Koszul.powAlgebra f (n + 1)).grading (-1))
 
 /-- The differential of `ℬ` sends the generator `ξᵢ` over the stage `n` to `fᵢ ^ (n + 1)`. -/
-theorem d_liftedPowGenerator (f : Fin r → R) (n : ℕ) (i : Fin r) :
-    ((liftedPowSheafAlgebra f).complex.d (-1) 0).val.app (op (LiftedNat.up.{u} n))
-        (liftedPowGenerator f n i) =
-      f i ^ (n + 1) • (liftedPowSheafAlgebra f).one.eval (op (LiftedNat.up.{u} n)) := by
+theorem _root_.Stacks.Koszul.d_liftedPowGenerator (f : Fin r → R) (n : ℕ) (i : Fin r) :
+    ((Koszul.liftedPowSheafAlgebra f).complex.d (-1) 0).val.app (op (LiftedNat.up.{u} n))
+        (Koszul.liftedPowGenerator f n i) =
+      f i ^ (n + 1) • (Koszul.liftedPowSheafAlgebra f).one.eval (op (LiftedNat.up.{u} n)) := by
   apply Subtype.ext
-  have hd := systemComplex_d_val_app (LiftedNat.liftDiagram.{u} (powAlgebraDiagram f)) (-1)
+  have hd := systemComplex_d_val_app (LiftedNat.liftDiagram.{u} (Koszul.powAlgebraDiagram f)) (-1)
     (op (LiftedNat.up.{u} n))
-  rw [show (liftedPowSheafAlgebra f).complex.d (-1) 0 =
-    (systemComplex (LiftedNat.liftDiagram.{u} (powAlgebraDiagram f))).d (-1) (-1 + 1) from rfl, hd]
-  exact (powAlgebra_d_ι f (n + 1) i).trans
+  rw [show (Koszul.liftedPowSheafAlgebra f).complex.d (-1) 0 =
+    (systemComplex (LiftedNat.liftDiagram.{u} (Koszul.powAlgebraDiagram f))).d (-1) (-1 + 1) from rfl, hd]
+  exact (Koszul.powAlgebra_d_ι f (n + 1) i).trans
     (Algebra.algebraMap_eq_smul_one (A := ExteriorAlgebra R (Fin r → R)) _)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -202,19 +202,19 @@ attribute [local instance] HasDerivedCategory.standard
 /-- Over the stage `n`, multiplication by `fᵢ ^ (n + 1)` is zero on the complex of sections of a
 differential graded `ℬ`-module in `D(R)`: it is null-homotopic, by right multiplication with
 `ξᵢ`. -/
-theorem smul_id_sectionsTower_eq_zero (f : Fin r → R)
-    (N : SheafOfModules.DifferentialGradedModule.{u, u, u} (liftedPowSheafAlgebra f)) (n : ℕ)
+theorem _root_.Stacks.Koszul.smul_id_sectionsTower_eq_zero (f : Fin r → R)
+    (N : SheafOfModules.DifferentialGradedModule.{u, u, u} (Koszul.liftedPowSheafAlgebra f)) (n : ℕ)
     (i : Fin r) :
     f i ^ (n + 1) • 𝟙 ((sectionsTower R N.complex ⋙ DerivedCategory.Q).obj (op n)) = 0 := by
   have h := DerivedCategory.Q_map_eq_of_homotopy (h :=
-    homotopyRightMul N _ (liftedPowGenerator f n i) _ (d_liftedPowGenerator f n i))
+    homotopyRightMul N _ (Koszul.liftedPowGenerator f n i) _ (Koszul.d_liftedPowGenerator f n i))
   rw [Functor.map_zero, Functor.Linear.map_smul, CategoryTheory.Functor.map_id] at h
   exact h
 
 /-- Every element of `(f₁, …, f_r)` acts nilpotently, in `D(R)`, on the complex of sections over
 any stage of a differential graded `ℬ`-module. -/
-theorem isNilpotent_smul_one_sectionsTower (f : Fin r → R)
-    (N : SheafOfModules.DifferentialGradedModule.{u, u, u} (liftedPowSheafAlgebra f)) (n : ℕ)
+theorem _root_.Stacks.Koszul.isNilpotent_smul_one_sectionsTower (f : Fin r → R)
+    (N : SheafOfModules.DifferentialGradedModule.{u, u, u} (Koszul.liftedPowSheafAlgebra f)) (n : ℕ)
     {a : R} (ha : a ∈ Ideal.span (Set.range f)) :
     IsNilpotent (a • (1 : End ((sectionsTower R N.complex ⋙ DerivedCategory.Q).obj (op n)))) := by
   refine isNilpotent_smul_one_of_mem_span _ ?_ ha
@@ -222,26 +222,26 @@ theorem isNilpotent_smul_one_sectionsTower (f : Fin r → R)
   refine ⟨n + 1, ?_⟩
   ext
   rw [smul_id_pow, End.zero_asHom]
-  exact smul_id_sectionsTower_eq_zero f N n i
+  exact Koszul.smul_id_sectionsTower_eq_zero f N n i
 
 /-- **Stacks 0GZK, derived completeness of the derived global sections.** Let `ℬ` be the sheaf of
 differential graded algebras on `ℕ` given by the Koszul algebras `K_{n+1}` on
 `f₁ ^ (n + 1), …, f_r ^ (n + 1)`. For every object `M` of `D(ℬ, d)` the derived global sections
 `RΓ(M)` are derived complete with respect to `(f₁, …, f_r)`. -/
-theorem isDerivedComplete_derivedGlobalSections (f : Fin r → R)
+theorem _root_.Stacks.Koszul.isDerivedComplete_derivedGlobalSections (f : Fin r → R)
     (M : SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u}
-      (liftedPowSheafAlgebra f)) :
+      (Koszul.liftedPowSheafAlgebra f)) :
     letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     IsDerivedComplete (Ideal.span (Set.range f))
-      ((derivedGlobalSections R (liftedPowSheafAlgebra f)).obj M) := by
+      ((derivedGlobalSections R (Koszul.liftedPowSheafAlgebra f)).obj M) := by
   let : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} R)) :=
     Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
   obtain ⟨I, -, -, p, δ, hT⟩ := exists_isDerivedLimit_derivedGlobalSections R
-    (liftedPowSheafAlgebra f) M
+    (Koszul.liftedPowSheafAlgebra f) M
   intro a ha
   have hprod := isDerivedCompleteAt_pi fun n =>
-    isDerivedCompleteAt_of_isNilpotent (isNilpotent_smul_one_sectionsTower f I n ha)
+    isDerivedCompleteAt_of_isNilpotent (Koszul.isNilpotent_smul_one_sectionsTower f I n ha)
   exact isDerivedCompleteAt_of_distTriang hT hprod hprod
 
 end Koszul

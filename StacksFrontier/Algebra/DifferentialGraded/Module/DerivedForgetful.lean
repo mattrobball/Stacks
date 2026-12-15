@@ -53,9 +53,10 @@ chosen derived category of those is free.
 * [Stacks Project, Tag 09KX](https://stacks.math.columbia.edu/tag/09KX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -178,3 +179,4 @@ instance derivedForget_reflectsIsomorphisms : (derivedForget A).ReflectsIsomorph
 end DifferentialGradedModule
 
 end
+end Stacks

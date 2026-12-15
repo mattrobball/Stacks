@@ -46,23 +46,26 @@ degree `1` case and the splicing step are both computed through the mapping cone
 
 @[expose] public section
 
+namespace Stacks
 universe w w'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace Abelian
+open scoped _root_.CategoryTheory.Abelian
 
-open Limits ZeroObject ComposableArrows CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory.Limits ZeroObject _root_.CategoryTheory.ComposableArrows CochainComplex CochainComplex.HomComplex
 
 namespace YonedaExtension
 
-variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
+variable {𝒜 : Type*} [CategoryTheory.Category 𝒜] [CategoryTheory.Abelian 𝒜]
 
 /-! ### The cochain complex of a sequence of composable arrows -/
 
 section ArrowsComplex
 
-variable {m : ℕ} (F : ComposableArrows 𝒜 m)
+variable {m : ℕ} (F : CategoryTheory.ComposableArrows 𝒜 m)
 
 /-- The object in degree `j` of the cochain complex `F_0 → F_1 → ⋯ → F_m` placed in degrees
 `-m, …, 0`: it is `F_{j + m}` for `-m ≤ j ≤ 0` and `0` otherwise. -/
@@ -82,14 +85,14 @@ lemma isZero_arrowsComplexX (j : ℤ) (h : j + m < 0 ∨ 0 < j) : IsZero (arrows
 `-m, …, 0`. -/
 noncomputable def arrowsComplexD (i j : ℤ) : arrowsComplexX F i ⟶ arrowsComplexX F j :=
   if h : 0 ≤ i + m ∧ j ≤ 0 ∧ i + 1 = j then
-    eqToHom (arrowsComplexX_eq F i (i + m).toNat (by omega) (by omega)) ≫
+    CategoryTheory.eqToHom (arrowsComplexX_eq F i (i + m).toNat (by omega) (by omega)) ≫
       F.map' (i + m).toNat ((i + m).toNat + 1) (by omega) (by omega) ≫
-        eqToHom (arrowsComplexX_eq F j ((i + m).toNat + 1) (by omega) (by omega)).symm
+        CategoryTheory.eqToHom (arrowsComplexX_eq F j ((i + m).toNat + 1) (by omega) (by omega)).symm
   else 0
 
 lemma arrowsComplexD_eq (i j : ℤ) (k : ℕ) (hk : k + 1 ≤ m) (hi : i + m = k) (hj : i + 1 = j) :
-    arrowsComplexD F i j = eqToHom (arrowsComplexX_eq F i k (by omega) hi) ≫ F.map' k (k + 1) ≫
-      eqToHom (arrowsComplexX_eq F j (k + 1) hk (by omega)).symm := by
+    arrowsComplexD F i j = CategoryTheory.eqToHom (arrowsComplexX_eq F i k (by omega) hi) ≫ F.map' k (k + 1) ≫
+      CategoryTheory.eqToHom (arrowsComplexX_eq F j (k + 1) hk (by omega)).symm := by
   obtain rfl : k = (i + m).toNat := by omega
   rw [arrowsComplexD, dite_eq_left (by omega)]
 
@@ -105,7 +108,7 @@ lemma arrowsComplexD_comp (hF : F.IsComplex) (i j l : ℤ) :
           F.map' ((i + m).toNat + 1) ((i + m).toNat + 1 + 1) = 0 := hF.zero _ (by omega)
       rw [arrowsComplexD_eq F i j (i + m).toNat (by omega) (by omega) h₁.2.2,
         arrowsComplexD_eq F j l ((i + m).toNat + 1) (by omega) (by omega) h₂.2.2]
-      simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
+      simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp,
         reassoc_of% h0, zero_comp, comp_zero]
     · rw [arrowsComplexD_eq_zero F j l h₂, comp_zero]
   · rw [arrowsComplexD_eq_zero F i j h₁, zero_comp]
@@ -123,10 +126,10 @@ interior objects. -/
 lemma arrowsComplex_exactAt (hF : F.Exact) (j : ℤ) (i : ℕ) (hi : i + 2 ≤ m)
     (h : j - 1 + m = i) : (arrowsComplex F hF.toIsComplex).ExactAt j := by
   rw [HomologicalComplex.exactAt_iff' _ (j - 1) j (j + 1) (by simp) (by simp)]
-  refine ShortComplex.exact_of_iso ?_ (hF.exact i hi)
-  refine ShortComplex.isoMk (eqToIso (arrowsComplexX_eq F (j - 1) i (by omega) h).symm)
-    (eqToIso (arrowsComplexX_eq F j (i + 1) (by omega) (by omega)).symm)
-    (eqToIso (arrowsComplexX_eq F (j + 1) (i + 2) hi (by omega)).symm) ?_ ?_
+  refine CategoryTheory.ShortComplex.exact_of_iso ?_ (hF.exact i hi)
+  refine CategoryTheory.ShortComplex.isoMk (CategoryTheory.eqToIso (arrowsComplexX_eq F (j - 1) i (by omega) h).symm)
+    (CategoryTheory.eqToIso (arrowsComplexX_eq F j (i + 1) (by omega) (by omega)).symm)
+    (CategoryTheory.eqToIso (arrowsComplexX_eq F (j + 1) (i + 2) hi (by omega)).symm) ?_ ?_
   · dsimp [arrowsComplex, HomologicalComplex.sc', HomologicalComplex.shortComplexFunctor']
     rw [arrowsComplexD_eq F (j - 1) j i (by omega) h (by omega)]
     simp
@@ -138,21 +141,21 @@ end ArrowsComplex
 
 section ArrowsComplexHom
 
-variable {m : ℕ} (F : ComposableArrows 𝒜 (m + 1)) (G : ComposableArrows 𝒜 m)
+variable {m : ℕ} (F : CategoryTheory.ComposableArrows 𝒜 (m + 1)) (G : CategoryTheory.ComposableArrows 𝒜 m)
   (u : ∀ (i : ℕ) (_ : i ≤ m), F.obj' (i + 1) ⟶ G.obj' i)
 
 /-- The components of `arrowsComplexHom`. -/
 noncomputable def arrowsComplexHomF (j : ℤ) : arrowsComplexX F j ⟶ arrowsComplexX G j :=
   if h : 0 ≤ j + m ∧ j ≤ 0 then
-    eqToHom (arrowsComplexX_eq F j ((j + m).toNat + 1) (by omega) (by omega)) ≫
+    CategoryTheory.eqToHom (arrowsComplexX_eq F j ((j + m).toNat + 1) (by omega) (by omega)) ≫
       u (j + m).toNat (by omega) ≫
-        eqToHom (arrowsComplexX_eq G j (j + m).toNat (by omega) (by omega)).symm
+        CategoryTheory.eqToHom (arrowsComplexX_eq G j (j + m).toNat (by omega) (by omega)).symm
   else 0
 
 lemma arrowsComplexHomF_eq (j : ℤ) (k : ℕ) (hk : k ≤ m) (h : j + m = k) :
     arrowsComplexHomF F G u j =
-      eqToHom (arrowsComplexX_eq F j (k + 1) (by omega) (by omega)) ≫ u k hk ≫
-        eqToHom (arrowsComplexX_eq G j k hk h).symm := by
+      CategoryTheory.eqToHom (arrowsComplexX_eq F j (k + 1) (by omega) (by omega)) ≫ u k hk ≫
+        CategoryTheory.eqToHom (arrowsComplexX_eq G j k hk h).symm := by
   obtain rfl : k = (j + m).toNat := by omega
   rw [arrowsComplexHomF, dite_eq_left (by omega)]
 
@@ -179,12 +182,12 @@ noncomputable def arrowsComplexHom (hF : F.IsComplex) (hG : G.IsComplex)
           arrowsComplexD_eq G i (i + 1) (i + m).toNat (by omega) (by omega) rfl,
           arrowsComplexD_eq F i (i + 1) ((i + m).toNat + 1) (by omega) (by omega) rfl]
         have key := hu (i + m).toNat (by omega)
-        simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
+        simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp,
           reassoc_of% key]
       · rw [arrowsComplexHomF_eq_zero F G u i (by omega), zero_comp,
           arrowsComplexHomF_eq F G u (i + 1) 0 (by omega) (by omega),
           arrowsComplexD_eq F i (i + 1) 0 (by omega) (by omega) rfl]
-        simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
+        simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp,
           reassoc_of% h₀, zero_comp, comp_zero]
     · rw [arrowsComplexHomF_eq_zero F G u (i + 1) hj, comp_zero,
         arrowsComplexD_eq_zero G i (i + 1) (by omega), comp_zero]
@@ -195,8 +198,8 @@ lemma arrowsComplexHom_f (hF : F.IsComplex) (hG : G.IsComplex)
       F.map' (i + 1) (i + 1 + 1) ≫ u (i + 1) hi = u i (by omega) ≫ G.map' i (i + 1))
     (j : ℤ) (k : ℕ) (hk : k ≤ m) (h : j + m = k) :
     (arrowsComplexHom F G u hF hG h₀ hu).f j =
-      eqToHom (arrowsComplexX_eq F j (k + 1) (by omega) (by omega)) ≫ u k hk ≫
-        eqToHom (arrowsComplexX_eq G j k hk h).symm :=
+      CategoryTheory.eqToHom (arrowsComplexX_eq F j (k + 1) (by omega) (by omega)) ≫ u k hk ≫
+        CategoryTheory.eqToHom (arrowsComplexX_eq G j k hk h).symm :=
   arrowsComplexHomF_eq F G u j k hk h
 
 end ArrowsComplexHom
@@ -280,14 +283,14 @@ lemma complex_X_eq (E : YonedaExtension B A n) (j : ℤ) (k : ℕ) (hk : k ≤ n
 
 lemma complex_d_eq (E : YonedaExtension B A n) (i j : ℤ) (k : ℕ) (hk : k + 1 ≤ n + 1)
     (hi : i + (n + 1 : ℕ) = k) (hj : i + 1 = j) :
-    E.complex.d i j = eqToHom (E.complex_X_eq i k (by omega) hi) ≫
-      (E.Z.precomp E.f).map' k (k + 1) ≫ eqToHom (E.complex_X_eq j (k + 1) hk (by omega)).symm :=
+    E.complex.d i j = CategoryTheory.eqToHom (E.complex_X_eq i k (by omega) hi) ≫
+      (E.Z.precomp E.f).map' k (k + 1) ≫ CategoryTheory.eqToHom (E.complex_X_eq j (k + 1) hk (by omega)).symm :=
   arrowsComplexD_eq _ i j k hk hi hj
 
 lemma complex_d_eq' (E : YonedaExtension B A n) (i j : ℤ) (k k' : ℕ) (hk : k' ≤ n + 1)
     (hk' : k + 1 = k') (hi : i + (n + 1 : ℕ) = k) (hj : i + 1 = j) :
-    E.complex.d i j = eqToHom (E.complex_X_eq i k (by omega) hi) ≫
-      (E.Z.precomp E.f).map' k k' ≫ eqToHom (E.complex_X_eq j k' hk (by omega)).symm := by
+    E.complex.d i j = CategoryTheory.eqToHom (E.complex_X_eq i k (by omega) hi) ≫
+      (E.Z.precomp E.f).map' k k' ≫ CategoryTheory.eqToHom (E.complex_X_eq j k' hk (by omega)).symm := by
   subst hk'
   exact E.complex_d_eq i j k hk hi hj
 
@@ -302,15 +305,15 @@ lemma complex_X_bot (E : YonedaExtension B A n) : E.complex.X (-(n : ℤ) - 1) =
 
 lemma complex_d_bot (E : YonedaExtension B A n) :
     E.complex.d (-(n : ℤ) - 1) (-(n : ℤ)) =
-      eqToHom E.complex_X_bot ≫ E.f ≫ eqToHom E.complex_X_left.symm := by
+      CategoryTheory.eqToHom E.complex_X_bot ≫ E.f ≫ CategoryTheory.eqToHom E.complex_X_left.symm := by
   rw [E.complex_d_eq' (-(n : ℤ) - 1) (-(n : ℤ)) 0 1 (by omega) rfl (by omega) (by omega)]
   rfl
 
 lemma complex_d_bot_comp (E : YonedaExtension B A n) {C : 𝒜} (p : E.Z.left ⟶ C)
     (hp : E.f ≫ p = 0) :
-    E.complex.d (-(n : ℤ) - 1) (-(n : ℤ)) ≫ eqToHom E.complex_X_left ≫ p = 0 := by
+    E.complex.d (-(n : ℤ) - 1) (-(n : ℤ)) ≫ CategoryTheory.eqToHom E.complex_X_left ≫ p = 0 := by
   rw [E.complex_d_bot]
-  simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp, hp, comp_zero]
+  simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp, hp, comp_zero]
 
 lemma isZero_complex_X (E : YonedaExtension B A n) (j : ℤ) (h : j + (n + 1 : ℕ) < 0 ∨ 0 < j) :
     IsZero (E.complex.X j) :=
@@ -320,29 +323,29 @@ lemma isZero_complex_X (E : YonedaExtension B A n) (j : ℤ) (h : j + (n + 1 : �
 `0 → A → Z_n → ⋯ → Z_0 → B → 0` to `B[0]`, given by `Z_0 ⟶ B` in degree `0`. -/
 noncomputable def complexπ (E : YonedaExtension B A n) :
     E.complex ⟶ (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B :=
-  HomologicalComplex.mkHomToSingle (eqToHom (E.complex_X_eq 0 (n + 1) le_rfl (by omega)) ≫ E.g)
+  HomologicalComplex.mkHomToSingle (CategoryTheory.eqToHom (E.complex_X_eq 0 (n + 1) le_rfl (by omega)) ≫ E.g)
     (fun i hi => by
       obtain rfl : i = -1 := by simp only [ComplexShape.up_Rel] at hi; omega
       have h0 : (E.Z.precomp E.f).map' n (n + 1) ≫ E.g = 0 := E.exact_g.toIsComplex.zero 0
       rw [E.complex_d_eq (-1) 0 n (by omega) (by omega) (by omega)]
-      simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
+      simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp,
         h0, comp_zero])
 
 lemma complexπ_f_zero (E : YonedaExtension B A n) :
-    E.complexπ.f 0 = (eqToHom (E.complex_X_eq 0 (n + 1) le_rfl (by omega)) ≫ E.g) ≫
+    E.complexπ.f 0 = (CategoryTheory.eqToHom (E.complex_X_eq 0 (n + 1) le_rfl (by omega)) ≫ E.g) ≫
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 B).inv :=
   HomologicalComplex.mkHomToSingle_f _ _
 
 lemma complexπ_f_zero' (E : YonedaExtension B A n) :
-    E.complexπ.f 0 = (eqToHom E.complex_X_right ≫ E.g) ≫
+    E.complexπ.f 0 = (CategoryTheory.eqToHom E.complex_X_right ≫ E.g) ≫
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 B).inv :=
   E.complexπ_f_zero
 
 lemma complexπ_f (E : YonedaExtension B A n) (i : ℤ) (hi : i = 0) :
-    E.complexπ.f i = (E.complex.XIsoOfEq hi).hom ≫ (eqToHom E.complex_X_right ≫ E.g) ≫
+    E.complexπ.f i = (E.complex.XIsoOfEq hi).hom ≫ (CategoryTheory.eqToHom E.complex_X_right ≫ E.g) ≫
       (HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) 0 B i hi).inv := by
   subst hi
-  rw [complexπ_f_zero', HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp]
+  rw [complexπ_f_zero', HomologicalComplex.XIsoOfEq_rfl, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.id_comp]
   rfl
 
 /-- The morphism `f` from the complex of a Yoneda extension `0 → A → Z_n → ⋯ → Z_0 → B → 0` to
@@ -350,7 +353,7 @@ lemma complexπ_f (E : YonedaExtension B A n) (i : ℤ) (hi : i = 0) :
 noncomputable def complexι (E : YonedaExtension B A n) :
     E.complex ⟶ ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A)⟦((n + 1 : ℕ) : ℤ)⟧ :=
   homToShiftSingle E.complex A ((n + 1 : ℕ) : ℤ)
-    (eqToHom (E.complex_X_eq (-((n + 1 : ℕ) : ℤ)) 0 (by omega) (by omega)))
+    (CategoryTheory.eqToHom (E.complex_X_eq (-((n + 1 : ℕ) : ℤ)) 0 (by omega) (by omega)))
     ((E.isZero_complex_X _ (by omega)).eq_of_src _ _)
 
 lemma exactAt_complex (E : YonedaExtension B A n) (j : ℤ) (hj : j ≠ 0) :
@@ -359,11 +362,11 @@ lemma exactAt_complex (E : YonedaExtension B A n) (j : ℤ) (hj : j ≠ 0) :
   · exact HomologicalComplex.ExactAt.of_isZero (E.isZero_complex_X j h₁)
   · by_cases h₂ : j + (n + 1 : ℕ) = 0
     · rw [HomologicalComplex.exactAt_iff' _ (j - 1) j (j + 1) (by simp) (by simp),
-        ShortComplex.exact_iff_mono _ ((E.isZero_complex_X (j - 1) (by omega)).eq_of_src _ _)]
-      change Mono (E.complex.d j (j + 1))
+        CategoryTheory.ShortComplex.exact_iff_mono _ ((E.isZero_complex_X (j - 1) (by omega)).eq_of_src _ _)]
+      change CategoryTheory.Mono (E.complex.d j (j + 1))
       rw [E.complex_d_eq j (j + 1) 0 (by omega) (by omega) rfl]
-      have : Mono ((E.Z.precomp E.f).map' 0 1) := E.mono_f
-      exact mono_comp _ _
+      have : CategoryTheory.Mono ((E.Z.precomp E.f).map' 0 1) := E.mono_f
+      exact CategoryTheory.mono_comp _ _
     · exact arrowsComplex_exactAt _ E.exact j ((j - 1 + (n + 1 : ℕ)).toNat) (by omega) (by omega)
 
 lemma quasiIsoAt_complexπ_of_ne (E : YonedaExtension B A n) (j : ℤ) (hj : j ≠ 0) :
@@ -379,24 +382,24 @@ lemma quasiIsoAt_complexπ_zero (E : YonedaExtension B A n) : QuasiIsoAt E.compl
   have hg₂ : (((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B).sc' (-1) 0 1).g = 0 :=
     HomologicalComplex.single_obj_d (ComplexShape.up ℤ) 0 B 0 1
   rw [quasiIsoAt_iff' _ (-1) 0 1 (by simp) (by simp),
-    ShortComplex.quasiIso_iff_of_zeros' _ hg₁ hf₂ hg₂]
+    CategoryTheory.ShortComplex.quasiIso_iff_of_zeros' _ hg₁ hf₂ hg₂]
   have hc : E.complex.d (-1) 0 ≫ E.complexπ.f 0 = 0 := by
     rw [← E.complexπ.comm, HomologicalComplex.single_obj_d, comp_zero]
-  change (ShortComplex.mk (E.complex.d (-1) 0) (E.complexπ.f 0) hc).Exact ∧ Epi (E.complexπ.f 0)
+  change (CategoryTheory.ShortComplex.mk (E.complex.d (-1) 0) (E.complexπ.f 0) hc).Exact ∧ CategoryTheory.Epi (E.complexπ.f 0)
   have h0 : (E.Z.precomp E.f).map' n (n + 1) ≫ E.g = 0 := E.exact_g.toIsComplex.zero 0
-  have hE : (ShortComplex.mk _ _ h0).Exact :=
-    (ShortComplex.exact_iff_exact_toComposableArrows _).2 E.exact_g
-  refine ⟨ShortComplex.exact_of_iso ?_ hE, by rw [complexπ_f_zero]; exact epi_comp _ _⟩
-  refine ShortComplex.isoMk (eqToIso (E.complex_X_eq (-1) n (by omega) (by omega)).symm)
-    (eqToIso (E.complex_X_eq 0 (n + 1) le_rfl (by omega)).symm)
+  have hE : (CategoryTheory.ShortComplex.mk _ _ h0).Exact :=
+    (CategoryTheory.ShortComplex.exact_iff_exact_toComposableArrows _).2 E.exact_g
+  refine ⟨CategoryTheory.ShortComplex.exact_of_iso ?_ hE, by rw [complexπ_f_zero]; exact CategoryTheory.epi_comp _ _⟩
+  refine CategoryTheory.ShortComplex.isoMk (CategoryTheory.eqToIso (E.complex_X_eq (-1) n (by omega) (by omega)).symm)
+    (CategoryTheory.eqToIso (E.complex_X_eq 0 (n + 1) le_rfl (by omega)).symm)
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 B).symm ?_ ?_
   · dsimp only
     rw [E.complex_d_eq (-1) 0 n (by omega) (by omega) (by omega)]
-    simp only [eqToIso.hom, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
+    simp only [CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp]
   · dsimp only
     rw [complexπ_f_zero]
-    simp only [eqToIso.hom, Iso.symm_hom, Category.assoc, eqToHom_trans_assoc, eqToHom_refl,
-      Category.id_comp]
+    simp only [CategoryTheory.eqToIso.hom, CategoryTheory.Iso.symm_hom, CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl,
+      CategoryTheory.Category.id_comp]
 
 instance quasiIso_complexπ (E : YonedaExtension B A n) : QuasiIso E.complexπ := by
   rw [quasiIso_iff]
@@ -417,15 +420,15 @@ variable {B A : 𝒜} {k : ℕ} (E : YonedaExtension B A k) {C : 𝒜} (p : E.Z.
 
 /-- The short exact sequence `0 → A[0] → Z_k[0] → C[0] → 0` of complexes given by a cokernel
 `p : Z_k ⟶ C` of the first map of a Yoneda extension. -/
-private noncomputable abbrev coneSES : ShortComplex (CochainComplex 𝒜 ℤ) :=
-  (ShortComplex.mk E.f p hp).map (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0)
+private noncomputable abbrev coneSES : CategoryTheory.ShortComplex (CochainComplex 𝒜 ℤ) :=
+  (CategoryTheory.ShortComplex.mk E.f p hp).map (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0)
 
 /-- The `1`-cochain from the complex of `E` to `A[0]⟦k⟧` which is the identity of `A` in degree
 `-(k + 1)`. -/
 private noncomputable def coneαCochain :
     Cochain E.complex (((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A)⟦(k : ℤ)⟧) 1 :=
   Cochain.single (p := -(k : ℤ) - 1) (q := -(k : ℤ))
-    (eqToHom E.complex_X_bot ≫ (shiftSingleXIso A (k : ℤ) (-(k : ℤ)) (by omega)).inv) 1
+    (CategoryTheory.eqToHom E.complex_X_bot ≫ (shiftSingleXIso A (k : ℤ) (-(k : ℤ)) (by omega)).inv) 1
 
 private lemma δ_coneαCochain : δ 1 2 (coneαCochain E) = 0 := by
   unfold coneαCochain
@@ -450,7 +453,7 @@ private noncomputable def coneβ :
     Cochain E.complex (((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj E.Z.left)⟦(k : ℤ)⟧)
       0 :=
   Cochain.single (p := -(k : ℤ)) (q := -(k : ℤ))
-    (eqToHom E.complex_X_left ≫ (shiftSingleXIso E.Z.left (k : ℤ) (-(k : ℤ)) (by omega)).inv) 0
+    (CategoryTheory.eqToHom E.complex_X_left ≫ (shiftSingleXIso E.Z.left (k : ℤ) (-(k : ℤ)) (by omega)).inv) 0
 
 private lemma cone_eq :
     (δ 0 1 (coneβ E) : Cochain E.complex ((coneSES E p hp).X₂⟦(k : ℤ)⟧) 1) + (coneα E).val.comp
@@ -460,7 +463,7 @@ private lemma cone_eq :
   rw [Cochain.δ_single _ 0 1 (zero_add 1) (-(k : ℤ) - 1) (-(k : ℤ) + 1)
     (by omega) (by omega)]
   have hd : (((coneSES E p hp).X₂)⟦(k : ℤ)⟧).d (-(k : ℤ)) (-(k : ℤ) + 1) = 0 := by
-    rw [shiftFunctor_obj_d', ShortComplex.map_X₂, HomologicalComplex.single_obj_d, smul_zero]
+    rw [shiftFunctor_obj_d', CategoryTheory.ShortComplex.map_X₂, HomologicalComplex.single_obj_d, smul_zero]
   rw [hd, comp_zero, Cochain.single_zero, zero_add]
   ext q r hqr
   by_cases hq : q = -(k : ℤ) - 1
@@ -470,9 +473,9 @@ private lemma cone_eq :
       Cochain.single_v, Cochain.single_v,
       Cochain.ofHom_v, Cochain.zero_v, Int.negOnePow_one, Units.neg_smul, one_smul,
       E.complex_d_bot,
-      shiftFunctor_map_f', ShortComplex.map_f, single_map_f_of_eq E.f (-(k : ℤ) + k) (by omega)]
-    simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp,
-      Iso.inv_hom_id_assoc, neg_add_cancel]
+      shiftFunctor_map_f', CategoryTheory.ShortComplex.map_f, single_map_f_of_eq E.f (-(k : ℤ) + k) (by omega)]
+    simp only [CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, CategoryTheory.Category.id_comp,
+      CategoryTheory.Iso.inv_hom_id_assoc, neg_add_cancel]
   · rw [Cochain.add_v, Cochain.units_smul_v, Cochain.comp_zero_cochain_v,
       Cochain.single_v_eq_zero _ _ _ _ _ hq, Cochain.single_v_eq_zero _ _ _ _ _ hq,
       zero_comp, smul_zero, add_zero, Cochain.zero_v]
@@ -486,20 +489,20 @@ private noncomputable def coneπ : E.complex ⟶ (mappingCone (coneSES E p hp).f
 private lemma coneπ_desc :
     coneπ E p hp ≫ (mappingCone.descShortComplex (coneSES E p hp))⟦(k : ℤ)⟧' =
       homToShiftSingle E.complex C (k : ℤ)
-        (eqToHom E.complex_X_left ≫ p) (E.complex_d_bot_comp p hp) := by
-  rw [coneπ, Category.assoc, DerivedCategory.shiftIso_inv_descShortComplex_shift]
+        (CategoryTheory.eqToHom E.complex_X_left ≫ p) (E.complex_d_bot_comp p hp) := by
+  rw [coneπ, CategoryTheory.Category.assoc, DerivedCategory.shiftIso_inv_descShortComplex_shift]
   apply hom_ext_toShiftSingle
   rw [HomologicalComplex.comp_f]
   change (mappingCone.lift ((coneSES E p hp).f⟦(k : ℤ)⟧') (coneα E) (coneβ E)
       (cone_eq E p hp)).f (-(k : ℤ)) ≫ (mappingCone.desc ((coneSES E p hp).f⟦(k : ℤ)⟧') 0
-        ((coneSES E p hp).g⟦(k : ℤ)⟧') (by simp [← Functor.map_comp, hp])).f (-(k : ℤ)) = _
+        ((coneSES E p hp).g⟦(k : ℤ)⟧') (by simp [← CategoryTheory.Functor.map_comp, hp])).f (-(k : ℤ)) = _
   rw [mappingCone.lift_desc_f (n := -(k : ℤ)) (n' := -(k : ℤ) + 1) (hnn' := rfl),
     Cochain.zero_v, comp_zero, zero_add, homToShiftSingle_f _ _ _ _ _ _ rfl]
   unfold coneβ
-  rw [Cochain.single_v, shiftFunctor_map_f', ShortComplex.map_g,
+  rw [Cochain.single_v, shiftFunctor_map_f', CategoryTheory.ShortComplex.map_g,
     single_map_f_of_eq p (-(k : ℤ) + k) (by omega)]
-  simp only [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp, Category.assoc,
-    Iso.inv_hom_id_assoc]
+  simp only [HomologicalComplex.XIsoOfEq_rfl, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc,
+    CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- The third morphism `mappingCone (A[0] ⟶ Z_k[0]) ⟶ A[0]⟦1⟧` of the mapping cone triangle,
 typed with the mapping cone as its source. -/
@@ -514,38 +517,38 @@ private lemma inl_v_coneMor₃_f (q r : ℤ) (h : q + (-1) = r) :
 
 private lemma coneπ_mor₃ :
     coneπ E p hp ≫ (coneMor₃ E p hp)⟦(k : ℤ)⟧' ≫
-      (shiftFunctorAdd' (CochainComplex 𝒜 ℤ) 1 (k : ℤ) ((k + 1 : ℕ) : ℤ)
+      (CategoryTheory.shiftFunctorAdd' (CochainComplex 𝒜 ℤ) 1 (k : ℤ) ((k + 1 : ℕ) : ℤ)
         (by push_cast; ring)).inv.app ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A) =
       (-(k : ℤ).negOnePow) • E.complexι := by
   refine hom_ext_toShiftSingle (K := E.complex) (X := A) (q := ((k + 1 : ℕ) : ℤ)) ?_
   have hj : -((k + 1 : ℕ) : ℤ) = -(k : ℤ) - 1 := by push_cast; ring
   rw [hj]
   simp only [coneπ, mappingCone.shiftIso, HomologicalComplex.comp_f,
-    HomologicalComplex.units_smul_f_apply, Category.assoc]
-  rw [← Category.assoc, mappingCone.lift_desc_f (n := -(k : ℤ) - 1) (n' := -(k : ℤ))
+    HomologicalComplex.units_smul_f_apply, CategoryTheory.Category.assoc]
+  rw [← CategoryTheory.Category.assoc, mappingCone.lift_desc_f (n := -(k : ℤ) - 1) (n' := -(k : ℤ))
     (hnn' := by omega), coneα_coe]
   unfold coneαCochain coneβ complexι
   rw [Cochain.single_v, Cochain.single_v_eq_zero _ _ _ _ _ (by omega), zero_comp, add_zero,
     Cochain.units_smul_v, Cochain.shift_v',
     homToShiftSingle_f _ _ _ _ _ (-(k : ℤ) - 1) (by push_cast; ring), shiftFunctor_map_f']
-  simp only [Linear.comp_units_smul, Linear.units_smul_comp, Category.assoc]
+  simp only [CategoryTheory.Linear.comp_units_smul, CategoryTheory.Linear.units_smul_comp, CategoryTheory.Category.assoc]
   rw [reassoc_of% (inl_v_coneMor₃_f E p hp (-(k : ℤ) + k) (-(k : ℤ) - 1 + k) (by omega)),
     shiftFunctorAdd'_inv_app_f']
-  rw [Preadditive.neg_comp, Preadditive.comp_neg, Preadditive.comp_neg, smul_neg, Units.neg_smul]
+  rw [CategoryTheory.Preadditive.neg_comp, CategoryTheory.Preadditive.comp_neg, CategoryTheory.Preadditive.comp_neg, smul_neg, Units.neg_smul]
   congr 2
-  change eqToHom _ ≫ (HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) 0 A
+  change CategoryTheory.eqToHom _ ≫ (HomologicalComplex.singleObjXIsoOfEq (ComplexShape.up ℤ) 0 A
       (-(k : ℤ) + k) _).inv ≫
     (((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A).XIsoOfEq _).inv ≫
       (((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A).XIsoOfEq _).hom = _
   rw [singleObjXIsoOfEq_inv_comp_XIsoOfEq_inv_assoc, singleObjXIsoOfEq_inv_comp_XIsoOfEq_hom]
-  simp only [HomologicalComplex.XIsoOfEq, eqToIso.hom, eqToHom_trans_assoc]
+  simp only [HomologicalComplex.XIsoOfEq, CategoryTheory.eqToIso.hom, CategoryTheory.eqToHom_trans_assoc]
 
 end Cone
 
-omit [Abelian 𝒜] in
+omit [CategoryTheory.Abelian 𝒜] in
 private lemma eqToHom_comp_comp_aux {X P P' X' B' V : 𝒜} (h₁ : X = P) (u : P ⟶ P') (h₂ : P' = X')
     (h₃ : X' = P') (g : P' ⟶ B') (g' : P ⟶ B') (hw : u ≫ g = g') (v : B' ⟶ V) :
-    (eqToHom h₁ ≫ u ≫ eqToHom h₂) ≫ (eqToHom h₃ ≫ g) ≫ v = (eqToHom h₁ ≫ g') ≫ v := by
+    (CategoryTheory.eqToHom h₁ ≫ u ≫ CategoryTheory.eqToHom h₂) ≫ (CategoryTheory.eqToHom h₃ ≫ g) ≫ v = (CategoryTheory.eqToHom h₁ ≫ g') ≫ v := by
   subst h₂ hw
   simp
 
@@ -572,16 +575,16 @@ private noncomputable def cutComplexHom : E.complex ⟶ E'.complex :=
 
 private lemma cutComplexHom_f_zero :
     (cutComplexHom E E' p h φ w₁).f 0 =
-      eqToHom (E.complex_X_eq 0 (n + 1 + 1) le_rfl (by omega)) ≫
+      CategoryTheory.eqToHom (E.complex_X_eq 0 (n + 1 + 1) le_rfl (by omega)) ≫
         (app' φ.hom n (by omega) :
           (E.Z.precomp E.f).obj' (n + 1 + 1) ⟶ (E'.Z.precomp E'.f).obj' (n + 1)) ≫
-        eqToHom (E'.complex_X_eq 0 (n + 1) le_rfl (by omega)).symm :=
+        CategoryTheory.eqToHom (E'.complex_X_eq 0 (n + 1) le_rfl (by omega)).symm :=
   arrowsComplexHom_f _ _ _ _ _ _ _ 0 (n + 1) le_rfl (by omega)
 
 private lemma cutComplexHom_f_bot :
     (cutComplexHom E E' p h φ w₁).f (-((n + 1 : ℕ) : ℤ)) =
-      eqToHom E.complex_X_left ≫ p ≫
-        eqToHom (E'.complex_X_eq (-((n + 1 : ℕ) : ℤ)) 0 (by omega) (by omega)).symm :=
+      CategoryTheory.eqToHom E.complex_X_left ≫ p ≫
+        CategoryTheory.eqToHom (E'.complex_X_eq (-((n + 1 : ℕ) : ℤ)) 0 (by omega) (by omega)).symm :=
   arrowsComplexHom_f _ _ _ _ _ _ _ _ 0 (by omega) (by omega)
 
 private lemma cutComplexHom_comp_complexπ (w₂ : app' φ.hom n ≫ E'.g = E.g) :
@@ -596,14 +599,14 @@ private lemma cutComplexHom_comp_complexπ (w₂ : app' φ.hom n ≫ E'.g = E.g)
 
 private lemma cutComplexHom_comp_complexι :
     cutComplexHom E E' p h φ w₁ ≫ E'.complexι =
-      homToShiftSingle E.complex C ((n + 1 : ℕ) : ℤ) (eqToHom E.complex_X_left ≫ p)
+      homToShiftSingle E.complex C ((n + 1 : ℕ) : ℤ) (CategoryTheory.eqToHom E.complex_X_left ≫ p)
         (E.complex_d_bot_comp p h) := by
   apply hom_ext_toShiftSingle
   rw [HomologicalComplex.comp_f, homToShiftSingle_f _ _ _ _ _ _ rfl, cutComplexHom_f_bot]
   unfold complexι
   rw [homToShiftSingle_f _ _ _ _ _ _ rfl]
-  simp only [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp, Category.assoc,
-    eqToHom_trans_assoc, eqToHom_refl]
+  simp only [HomologicalComplex.XIsoOfEq_rfl, CategoryTheory.Iso.refl_hom, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc,
+    CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl]
 
 end Cut
 
@@ -611,56 +614,56 @@ end Cut
 
 section Class
 
-variable [HasExt.{w} 𝒜]
+variable [CategoryTheory.HasExt.{w} 𝒜]
 
 private lemma units_smul_ext_hom [HasDerivedCategory.{w'} 𝒜] {X Y : 𝒜} {n : ℕ} (u : ℤˣ)
-    (x : Ext.{w} X Y n) : (u • x).hom = u • x.hom := by
+    (x : CategoryTheory.Abelian.Ext.{w} X Y n) : (u • x).hom = u • x.hom := by
   obtain rfl | rfl := Int.units_eq_one_or u
   · rw [one_smul, one_smul]
-  · rw [Units.neg_smul, one_smul, Units.neg_smul, one_smul, Ext.neg_hom]
+  · rw [Units.neg_smul, one_smul, Units.neg_smul, one_smul, CategoryTheory.Abelian.Ext.neg_hom]
 
-private lemma units_smul_ext_comp {X Y Z : 𝒜} {a b c : ℕ} (u : ℤˣ) (x : Ext.{w} X Y a)
-    (y : Ext.{w} Y Z b) (h : a + b = c) : (u • x).comp y h = u • x.comp y h := by
+private lemma units_smul_ext_comp {X Y Z : 𝒜} {a b c : ℕ} (u : ℤˣ) (x : CategoryTheory.Abelian.Ext.{w} X Y a)
+    (y : CategoryTheory.Abelian.Ext.{w} Y Z b) (h : a + b = c) : (u • x).comp y h = u • x.comp y h := by
   obtain rfl | rfl := Int.units_eq_one_or u
   · rw [one_smul, one_smul]
-  · rw [Units.neg_smul, one_smul, Units.neg_smul, one_smul, Ext.neg_comp]
+  · rw [Units.neg_smul, one_smul, Units.neg_smul, one_smul, CategoryTheory.Abelian.Ext.neg_comp]
 
-omit [HasExt.{w} 𝒜] in
+omit [CategoryTheory.HasExt.{w} 𝒜] in
 /-- The computation behind both the degree `1` case and the splicing step, in the derived
 category: if `δ : C₀ ⟶ A₀⟦1⟧` is `t d⁻¹` for morphisms of complexes `d : M ⟶ C₀` (inverted in the
 derived category) and `t : M ⟶ A₀⟦1⟧`, and a morphism `π : K ⟶ M⟦k⟧` relates `d` and `t` to
 `φ ≫ f'` and `f`, then `(f' s'⁻¹) ∘ δ` is `f s⁻¹` up to the sign `u`, where `s = φ ≫ s'`. -/
 private lemma roof_comp [HasDerivedCategory.{w'} 𝒜] (k : ℕ) {B₀ C₀ A₀ M K K' : CochainComplex 𝒜 ℤ}
-    (d : M ⟶ C₀) (t : M ⟶ A₀⟦(1 : ℤ)⟧) [IsIso (DerivedCategory.Q.map d)]
+    (d : M ⟶ C₀) (t : M ⟶ A₀⟦(1 : ℤ)⟧) [CategoryTheory.IsIso (DerivedCategory.Q.map d)]
     (δ : DerivedCategory.Q.obj C₀ ⟶ (DerivedCategory.Q.obj A₀)⟦(1 : ℤ)⟧)
     (hδ : DerivedCategory.Q.map d ≫ δ =
       DerivedCategory.Q.map t ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app A₀)
-    (s : K ⟶ B₀) (s' : K' ⟶ B₀) [IsIso (DerivedCategory.Q.map s)]
-    [IsIso (DerivedCategory.Q.map s')] (φ : K ⟶ K') (hφ : φ ≫ s' = s)
+    (s : K ⟶ B₀) (s' : K' ⟶ B₀) [CategoryTheory.IsIso (DerivedCategory.Q.map s)]
+    [CategoryTheory.IsIso (DerivedCategory.Q.map s')] (φ : K ⟶ K') (hφ : φ ≫ s' = s)
     (f : K ⟶ A₀⟦((k + 1 : ℕ) : ℤ)⟧) (f' : K' ⟶ C₀⟦(k : ℤ)⟧)
     (π : K ⟶ M⟦(k : ℤ)⟧) (ha : π ≫ d⟦(k : ℤ)⟧' = φ ≫ f') (u : ℤˣ)
-    (hb : π ≫ t⟦(k : ℤ)⟧' ≫ (shiftFunctorAdd' (CochainComplex 𝒜 ℤ) 1 (k : ℤ) ((k + 1 : ℕ) : ℤ)
+    (hb : π ≫ t⟦(k : ℤ)⟧' ≫ (CategoryTheory.shiftFunctorAdd' (CochainComplex 𝒜 ℤ) 1 (k : ℤ) ((k + 1 : ℕ) : ℤ)
         (by push_cast; ring)).inv.app A₀ = u • f) :
-    (inv (DerivedCategory.Q.map s') ≫ DerivedCategory.Q.map f' ≫
+    (CategoryTheory.inv (DerivedCategory.Q.map s') ≫ DerivedCategory.Q.map f' ≫
         (DerivedCategory.Q.commShiftIso (k : ℤ)).hom.app C₀) ≫ δ⟦(k : ℤ)⟧' ≫
-      (shiftFunctorAdd' (DerivedCategory 𝒜) 1 (k : ℤ) ((k + 1 : ℕ) : ℤ)
+      (CategoryTheory.shiftFunctorAdd' (DerivedCategory 𝒜) 1 (k : ℤ) ((k + 1 : ℕ) : ℤ)
         (by push_cast; ring)).inv.app (DerivedCategory.Q.obj A₀) =
-      u • (inv (DerivedCategory.Q.map s) ≫ DerivedCategory.Q.map f ≫
+      u • (CategoryTheory.inv (DerivedCategory.Q.map s) ≫ DerivedCategory.Q.map f ≫
         (DerivedCategory.Q.commShiftIso ((k + 1 : ℕ) : ℤ)).hom.app A₀) := by
-  rw [← cancel_epi (DerivedCategory.Q.map s), Linear.comp_units_smul, IsIso.hom_inv_id_assoc,
+  rw [← CategoryTheory.cancel_epi (DerivedCategory.Q.map s), CategoryTheory.Linear.comp_units_smul, CategoryTheory.IsIso.hom_inv_id_assoc,
     ← hφ]
-  simp only [Functor.map_comp, Category.assoc, IsIso.hom_inv_id_assoc]
-  rw [← Functor.map_comp_assoc, ← ha]
-  simp only [Functor.map_comp, Category.assoc, Functor.commShiftIso_hom_naturality_assoc]
-  rw [← Functor.map_comp_assoc (shiftFunctor (DerivedCategory 𝒜) (k : ℤ)), hδ,
-    ← Linear.units_smul_comp, ← Functor.map_units_smul, ← hb,
-    Functor.commShiftIso_add' DerivedCategory.Q
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.IsIso.hom_inv_id_assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc, ← ha]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, CategoryTheory.Functor.commShiftIso_hom_naturality_assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc (CategoryTheory.shiftFunctor (DerivedCategory 𝒜) (k : ℤ)), hδ,
+    ← CategoryTheory.Linear.units_smul_comp, ← CategoryTheory.Functor.map_units_smul, ← hb,
+    CategoryTheory.Functor.commShiftIso_add' DerivedCategory.Q
       (show (1 : ℤ) + k = ((k + 1 : ℕ) : ℤ) by push_cast; ring),
-    Functor.CommShift.isoAdd'_hom_app]
-  simp only [Functor.map_comp, Category.assoc]
-  slice_rhs 3 4 => rw [← Functor.map_comp, Iso.inv_hom_id_app]
-  simp only [Functor.comp_obj, Functor.map_id, Category.id_comp, Category.assoc,
-    Functor.commShiftIso_hom_naturality_assoc]
+    CategoryTheory.Functor.CommShift.isoAdd'_hom_app]
+  simp only [CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc]
+  slice_rhs 3 4 => rw [← CategoryTheory.Functor.map_comp, CategoryTheory.Iso.inv_hom_id_app]
+  simp only [CategoryTheory.Functor.comp_obj, CategoryTheory.Functor.map_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.assoc,
+    CategoryTheory.Functor.commShiftIso_hom_naturality_assoc]
 
 end Class
 
@@ -674,7 +677,7 @@ lemma shiftFunctorZero'_inv_app_f (K : CochainComplex 𝒜 ℤ) (a : ℤ) (ha : 
 
 section YonedaClass
 
-variable [HasExt.{w} 𝒜] {B A : 𝒜}
+variable [CategoryTheory.HasExt.{w} 𝒜] {B A : 𝒜}
 
 /-- **The class `δ(E) = f s⁻¹` of a Yoneda extension.** For a degree `n + 1` Yoneda extension
 `E : 0 → A → Z_n → ⋯ → Z_0 → B → 0`, it is the element of `Ext^{n + 1}_𝒜(B, A)` given by the
@@ -683,16 +686,16 @@ morphism `f s⁻¹ : B[0] ⟶ A[n + 1]` of the derived category, where
 `f = E.complexι` is the morphism to `A[n + 1]`. The derived category used is the standard one,
 `HasDerivedCategory.standard`. -/
 @[stacks 06XU "the class `δ(E) = f s⁻¹` of a Yoneda extension, defined before the lemma"]
-noncomputable def yonedaClass {n : ℕ} (E : YonedaExtension B A n) : Ext.{w} B A (n + 1) :=
+noncomputable def yonedaClass {n : ℕ} (E : YonedaExtension B A n) : CategoryTheory.Abelian.Ext.{w} B A (n + 1) :=
   letI := HasDerivedCategory.standard 𝒜
-  Ext.homEquiv.symm (inv (DerivedCategory.Q.map E.complexπ) ≫
+  CategoryTheory.Abelian.Ext.homEquiv.symm (CategoryTheory.inv (DerivedCategory.Q.map E.complexπ) ≫
     DerivedCategory.Q.map E.complexι ≫
       (DerivedCategory.Q.commShiftIso ((n + 1 : ℕ) : ℤ)).hom.app
         ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A))
 
 /-- In every model of the derived category, `yonedaClass E` is the morphism `f s⁻¹`. -/
 lemma yonedaClass_hom [HasDerivedCategory 𝒜] {n : ℕ} (E : YonedaExtension B A n) :
-    (yonedaClass.{w} E).hom = inv (DerivedCategory.Q.map E.complexπ) ≫
+    (yonedaClass.{w} E).hom = CategoryTheory.inv (DerivedCategory.Q.map E.complexπ) ≫
       DerivedCategory.Q.map E.complexι ≫
         (DerivedCategory.Q.commShiftIso ((n + 1 : ℕ) : ℤ)).hom.app
           ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A) := by
@@ -702,62 +705,62 @@ lemma yonedaClass_hom [HasDerivedCategory 𝒜] {n : ℕ} (E : YonedaExtension B
   have : E.complex.IsGE 0 := by
     rw [← DerivedCategory.isGE_Q_obj_iff]
     exact DerivedCategory.TStructure.t.isGE_of_iso
-      (asIso (DerivedCategory.Q.map E.complexπ)).symm 0
+      (CategoryTheory.asIso (DerivedCategory.Q.map E.complexπ)).symm 0
   have : E.complex.IsLE 0 := by
     rw [← DerivedCategory.isLE_Q_obj_iff]
     exact DerivedCategory.TStructure.t.isLE_of_iso
-      (asIso (DerivedCategory.Q.map E.complexπ)).symm 0
+      (CategoryTheory.asIso (DerivedCategory.Q.map E.complexπ)).symm 0
   have : ((CochainComplex.singleFunctor 𝒜 0).obj B).IsGE 0 := inferInstance
   have : ((CochainComplex.singleFunctor 𝒜 0).obj B).IsLE 0 := inferInstance
   have : ((CochainComplex.singleFunctor 𝒜 0).obj A).IsGE 0 := inferInstance
   have : ((CochainComplex.singleFunctor 𝒜 0).obj A).IsLE 0 := inferInstance
-  have : Localization.HasSmallLocalizedShiftedHom.{w}
+  have : CategoryTheory.Localization.HasSmallLocalizedShiftedHom.{w}
       (HomologicalComplex.quasiIso 𝒜 (ComplexShape.up ℤ)) ℤ
       ((CochainComplex.singleFunctor 𝒜 0).obj B) E.complex :=
-    HasExt.hasSmallLocalizedShiftedHom_of_isLE_of_isGE _ _ 0 0
-  have : Localization.HasSmallLocalizedShiftedHom.{w}
+    CategoryTheory.HasExt.hasSmallLocalizedShiftedHom_of_isLE_of_isGE _ _ 0 0
+  have : CategoryTheory.Localization.HasSmallLocalizedShiftedHom.{w}
       (HomologicalComplex.quasiIso 𝒜 (ComplexShape.up ℤ)) ℤ
       E.complex ((CochainComplex.singleFunctor 𝒜 0).obj A) :=
-    HasExt.hasSmallLocalizedShiftedHom_of_isLE_of_isGE _ _ 0 0
+    CategoryTheory.HasExt.hasSmallLocalizedShiftedHom_of_isLE_of_isGE _ _ 0 0
   -- the class `f s⁻¹` as a formal roof, which every model of `D(𝒜)` sends to `f s⁻¹`
-  obtain ⟨x, hx⟩ : ∃ x : Ext.{w} B A (n + 1), x =
-      (Localization.SmallShiftedHom.mk₀Inv (0 : ℤ) rfl E.complexπ hπ).comp
-        (Localization.SmallShiftedHom.mk _ E.complexι) (add_zero _) := ⟨_, rfl⟩
+  obtain ⟨x, hx⟩ : ∃ x : CategoryTheory.Abelian.Ext.{w} B A (n + 1), x =
+      (CategoryTheory.Localization.SmallShiftedHom.mk₀Inv (0 : ℤ) rfl E.complexπ hπ).comp
+        (CategoryTheory.Localization.SmallShiftedHom.mk _ E.complexι) (add_zero _) := ⟨_, rfl⟩
   have hyx : yonedaClass.{w} E = x := by
     let := HasDerivedCategory.standard 𝒜
-    apply Ext.homEquiv.injective
+    apply CategoryTheory.Abelian.Ext.homEquiv.injective
     refine (Equiv.apply_symm_apply _ _).trans ?_
     rw [hx]
-    have key := Localization.SmallShiftedHom.equiv_comp
+    have key := CategoryTheory.Localization.SmallShiftedHom.equiv_comp
       (HomologicalComplex.quasiIso 𝒜 (ComplexShape.up ℤ)) DerivedCategory.Q
-      (Localization.SmallShiftedHom.mk₀Inv (0 : ℤ) rfl E.complexπ hπ)
-      (Localization.SmallShiftedHom.mk _ E.complexι) (add_zero _)
-    rw [Localization.SmallShiftedHom.equiv_mk₀Inv, Localization.SmallShiftedHom.equiv_mk,
-      ShiftedHom.mk₀_comp, ShiftedHom.map,
-      IsIso.eq_inv_of_hom_inv_id (Localization.isoOfHom_hom_inv_id _ _ E.complexπ hπ)] at key
+      (CategoryTheory.Localization.SmallShiftedHom.mk₀Inv (0 : ℤ) rfl E.complexπ hπ)
+      (CategoryTheory.Localization.SmallShiftedHom.mk _ E.complexι) (add_zero _)
+    rw [CategoryTheory.Localization.SmallShiftedHom.equiv_mk₀Inv, CategoryTheory.Localization.SmallShiftedHom.equiv_mk,
+      CategoryTheory.ShiftedHom.mk₀_comp, CategoryTheory.ShiftedHom.map,
+      CategoryTheory.IsIso.eq_inv_of_hom_inv_id (CategoryTheory.Localization.isoOfHom_hom_inv_id _ _ E.complexπ hπ)] at key
     exact key.symm
   rw [hyx, hx]
-  have key := Localization.SmallShiftedHom.equiv_comp
+  have key := CategoryTheory.Localization.SmallShiftedHom.equiv_comp
     (HomologicalComplex.quasiIso 𝒜 (ComplexShape.up ℤ)) DerivedCategory.Q
-    (Localization.SmallShiftedHom.mk₀Inv (0 : ℤ) rfl E.complexπ hπ)
-    (Localization.SmallShiftedHom.mk _ E.complexι) (add_zero _)
-  rw [Localization.SmallShiftedHom.equiv_mk₀Inv, Localization.SmallShiftedHom.equiv_mk,
-    ShiftedHom.mk₀_comp, ShiftedHom.map,
-    IsIso.eq_inv_of_hom_inv_id (Localization.isoOfHom_hom_inv_id _ _ E.complexπ hπ)] at key
+    (CategoryTheory.Localization.SmallShiftedHom.mk₀Inv (0 : ℤ) rfl E.complexπ hπ)
+    (CategoryTheory.Localization.SmallShiftedHom.mk _ E.complexι) (add_zero _)
+  rw [CategoryTheory.Localization.SmallShiftedHom.equiv_mk₀Inv, CategoryTheory.Localization.SmallShiftedHom.equiv_mk,
+    CategoryTheory.ShiftedHom.mk₀_comp, CategoryTheory.ShiftedHom.map,
+    CategoryTheory.IsIso.eq_inv_of_hom_inv_id (CategoryTheory.Localization.isoOfHom_hom_inv_id _ _ E.complexπ hπ)] at key
   exact key
 
-omit [HasExt.{w} 𝒜] in
+omit [CategoryTheory.HasExt.{w} 𝒜] in
 private lemma isIso_Q_map_descShortComplex [HasDerivedCategory.{w'} 𝒜] {k : ℕ}
     (E : YonedaExtension B A k) {C : 𝒜} (p : E.Z.left ⟶ C) (hp : E.f ≫ p = 0)
-    (hS : (ShortComplex.mk E.f p hp).ShortExact) :
-    IsIso (DerivedCategory.Q.map (mappingCone.descShortComplex (coneSES E p hp))) := by
+    (hS : (CategoryTheory.ShortComplex.mk E.f p hp).ShortExact) :
+    CategoryTheory.IsIso (DerivedCategory.Q.map (mappingCone.descShortComplex (coneSES E p hp))) := by
   have := mappingCone.quasiIso_descShortComplex
     (hS.map_of_exact (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0))
   infer_instance
 
 private lemma Q_map_descShortComplex_comp_extClass_hom [HasDerivedCategory.{w'} 𝒜] {k : ℕ}
     (E : YonedaExtension B A k) {C : 𝒜} (p : E.Z.left ⟶ C) (hp : E.f ≫ p = 0)
-    (hS : (ShortComplex.mk E.f p hp).ShortExact) :
+    (hS : (CategoryTheory.ShortComplex.mk E.f p hp).ShortExact) :
     DerivedCategory.Q.map (mappingCone.descShortComplex (coneSES E p hp)) ≫ hS.extClass.hom =
       DerivedCategory.Q.map (coneMor₃ E p hp) ≫
         (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app
@@ -766,64 +769,64 @@ private lemma Q_map_descShortComplex_comp_extClass_hom [HasDerivedCategory.{w'} 
   exact DerivedCategory.descShortComplex_triangleOfSESδ _
 
 private lemma yonedaClass_zero_of [h𝒟 : HasDerivedCategory.{w'} 𝒜] (E : YonedaExtension B A 0)
-    (h : E.f ≫ E.g = 0) (hS : (ShortComplex.mk E.f E.g h).ShortExact)
-    (hyc : (yonedaClass.{w} E).hom = inv (DerivedCategory.Q.map E.complexπ) ≫
+    (h : E.f ≫ E.g = 0) (hS : (CategoryTheory.ShortComplex.mk E.f E.g h).ShortExact)
+    (hyc : (yonedaClass.{w} E).hom = CategoryTheory.inv (DerivedCategory.Q.map E.complexπ) ≫
       DerivedCategory.Q.map E.complexι ≫
         (DerivedCategory.Q.commShiftIso ((0 + 1 : ℕ) : ℤ)).hom.app
           ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A)) :
     yonedaClass.{w} E = -hS.extClass := by
   have := isIso_Q_map_descShortComplex E E.g h hS
   have hz : ((0 : ℕ) : ℤ) = 0 := Nat.cast_zero
-  have h0 : (Ext.mk₀ (𝟙 B)).hom =
-      inv (DerivedCategory.Q.map (𝟙 ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B))) ≫
-        DerivedCategory.Q.map ((shiftFunctorZero' (CochainComplex 𝒜 ℤ) ((0 : ℕ) : ℤ) hz).inv.app
+  have h0 : (CategoryTheory.Abelian.Ext.mk₀ (𝟙 B)).hom =
+      CategoryTheory.inv (DerivedCategory.Q.map (𝟙 ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B))) ≫
+        DerivedCategory.Q.map ((CategoryTheory.shiftFunctorZero' (CochainComplex 𝒜 ℤ) ((0 : ℕ) : ℤ) hz).inv.app
           ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B)) ≫
           (DerivedCategory.Q.commShiftIso ((0 : ℕ) : ℤ)).hom.app
             ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B) := by
-    rw [Ext.mk₀_hom, Functor.commShiftIso_zero' DerivedCategory.Q ℤ ((0 : ℕ) : ℤ) hz,
-      Functor.CommShift.isoZero'_hom_app]
-    simp only [ShiftedHom.mk₀, Functor.map_id, IsIso.inv_id, Category.id_comp]
-    rw [← Functor.map_comp_assoc, Iso.inv_hom_id_app]
+    rw [CategoryTheory.Abelian.Ext.mk₀_hom, CategoryTheory.Functor.commShiftIso_zero' DerivedCategory.Q ℤ ((0 : ℕ) : ℤ) hz,
+      CategoryTheory.Functor.CommShift.isoZero'_hom_app]
+    simp only [CategoryTheory.ShiftedHom.mk₀, CategoryTheory.Functor.map_id, CategoryTheory.IsIso.inv_id, CategoryTheory.Category.id_comp]
+    rw [← CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Iso.inv_hom_id_app]
     simp
-  have hπ0 : E.complexπ ≫ (shiftFunctorZero' (CochainComplex 𝒜 ℤ) ((0 : ℕ) : ℤ) hz).inv.app
+  have hπ0 : E.complexπ ≫ (CategoryTheory.shiftFunctorZero' (CochainComplex 𝒜 ℤ) ((0 : ℕ) : ℤ) hz).inv.app
       ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj B) =
-      homToShiftSingle E.complex B ((0 : ℕ) : ℤ) (eqToHom E.complex_X_left ≫ E.g)
+      homToShiftSingle E.complex B ((0 : ℕ) : ℤ) (CategoryTheory.eqToHom E.complex_X_left ≫ E.g)
         (E.complex_d_bot_comp E.g h) := by
     apply hom_ext_toShiftSingle
     rw [HomologicalComplex.comp_f, E.complexπ_f _ (by simp),
-      homToShiftSingle_f _ _ _ _ _ _ rfl, shiftFunctorZero'_inv_app_f, Category.assoc,
-      Category.assoc, singleObjXIsoOfEq_inv_comp_XIsoOfEq_hom]
+      homToShiftSingle_f _ _ _ _ _ _ rfl, shiftFunctorZero'_inv_app_f, CategoryTheory.Category.assoc,
+      CategoryTheory.Category.assoc, singleObjXIsoOfEq_inv_comp_XIsoOfEq_hom]
   have key := roof_comp 0 (A₀ := (HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A)
     (mappingCone.descShortComplex (coneSES E E.g h)) (coneMor₃ E E.g h) hS.extClass.hom
     (Q_map_descShortComplex_comp_extClass_hom E E.g h hS) E.complexπ (𝟙 _) E.complexπ
-    (Category.comp_id _) E.complexι _ (coneπ E E.g h) ((coneπ_desc E E.g h).trans hπ0.symm) _
+    (CategoryTheory.Category.comp_id _) E.complexι _ (coneπ E E.g h) ((coneπ_desc E E.g h).trans hπ0.symm) _
     (coneπ_mor₃ E E.g h)
-  have key2 : ((Ext.mk₀ (𝟙 B)).comp hS.extClass rfl).hom =
+  have key2 : ((CategoryTheory.Abelian.Ext.mk₀ (𝟙 B)).comp hS.extClass rfl).hom =
       (-(((0 : ℕ) : ℤ).negOnePow)) • (yonedaClass.{w} E).hom := by
-    rw [Ext.comp_hom, h0, hyc]
+    rw [CategoryTheory.Abelian.Ext.comp_hom, h0, hyc]
     exact key
-  have e : (Ext.mk₀ (𝟙 B)).comp hS.extClass rfl = hS.extClass := Ext.mk₀_id_comp _
+  have e : (CategoryTheory.Abelian.Ext.mk₀ (𝟙 B)).comp hS.extClass rfl = hS.extClass := CategoryTheory.Abelian.Ext.mk₀_id_comp _
   rw [e] at key2
-  apply Ext.ext
-  rw [Ext.neg_hom, key2]
+  apply CategoryTheory.Abelian.Ext.ext
+  rw [CategoryTheory.Abelian.Ext.neg_hom, key2]
   simp
 
 /-- In degree `1`, the class `f s⁻¹` of a short exact sequence `0 → A → Z_0 → B → 0` is the
 opposite of `CategoryTheory.ShortComplex.ShortExact.extClass`. -/
 lemma yonedaClass_zero (E : YonedaExtension B A 0) (h : E.f ≫ E.g = 0)
-    (hS : (ShortComplex.mk E.f E.g h).ShortExact) : yonedaClass.{w} E = -hS.extClass :=
+    (hS : (CategoryTheory.ShortComplex.mk E.f E.g h).ShortExact) : yonedaClass.{w} E = -hS.extClass :=
   letI := HasDerivedCategory.standard 𝒜
   yonedaClass_zero_of E h hS (yonedaClass_hom E)
 
 private lemma yonedaClass_succ_of [h𝒟 : HasDerivedCategory.{w'} 𝒜] {n : ℕ}
     (E : YonedaExtension B A (n + 1)) {C : 𝒜} (E' : YonedaExtension B C n) (p : E.Z.left ⟶ C)
-    (h : E.f ≫ p = 0) (hS : (ShortComplex.mk E.f p h).ShortExact) (φ : E.Z.δ₀ ≅ E'.Z)
+    (h : E.f ≫ p = 0) (hS : (CategoryTheory.ShortComplex.mk E.f p h).ShortExact) (φ : E.Z.δ₀ ≅ E'.Z)
     (w₁ : E.Z.map' 0 1 ≫ app' φ.hom 0 = p ≫ E'.f) (w₂ : app' φ.hom n ≫ E'.g = E.g)
-    (hyc : (yonedaClass.{w} E).hom = inv (DerivedCategory.Q.map E.complexπ) ≫
+    (hyc : (yonedaClass.{w} E).hom = CategoryTheory.inv (DerivedCategory.Q.map E.complexπ) ≫
       DerivedCategory.Q.map E.complexι ≫
         (DerivedCategory.Q.commShiftIso ((n + 1 + 1 : ℕ) : ℤ)).hom.app
           ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj A))
-    (hyc' : (yonedaClass.{w} E').hom = inv (DerivedCategory.Q.map E'.complexπ) ≫
+    (hyc' : (yonedaClass.{w} E').hom = CategoryTheory.inv (DerivedCategory.Q.map E'.complexπ) ≫
       DerivedCategory.Q.map E'.complexι ≫
         (DerivedCategory.Q.commShiftIso ((n + 1 : ℕ) : ℤ)).hom.app
           ((HomologicalComplex.single 𝒜 (ComplexShape.up ℤ) 0).obj C)) :
@@ -839,9 +842,9 @@ private lemma yonedaClass_succ_of [h𝒟 : HasDerivedCategory.{w'} 𝒜] {n : �
     (coneπ_mor₃ E p h)
   have key2 : ((yonedaClass.{w} E').comp hS.extClass rfl).hom =
       (-(((n + 1 : ℕ) : ℤ).negOnePow)) • (yonedaClass.{w} E).hom := by
-    rw [Ext.comp_hom, hyc', hyc]
+    rw [CategoryTheory.Abelian.Ext.comp_hom, hyc', hyc]
     exact key
-  apply Ext.ext
+  apply CategoryTheory.Abelian.Ext.ext
   rw [units_smul_ext_hom, key2, smul_smul, Int.units_mul_self, one_smul]
 
 /-- For a Yoneda extension of degree `n + 2` cut into a short exact sequence
@@ -849,7 +852,7 @@ private lemma yonedaClass_succ_of [h𝒟 : HasDerivedCategory.{w'} 𝒜] {n : �
 `f s⁻¹` is `(-1)^n` times the composite of the two classes. -/
 lemma yonedaClass_succ {n : ℕ} (E : YonedaExtension B A (n + 1)) {C : 𝒜}
     (E' : YonedaExtension B C n) (p : E.Z.left ⟶ C) (h : E.f ≫ p = 0)
-    (hS : (ShortComplex.mk E.f p h).ShortExact) (φ : E.Z.δ₀ ≅ E'.Z)
+    (hS : (CategoryTheory.ShortComplex.mk E.f p h).ShortExact) (φ : E.Z.δ₀ ≅ E'.Z)
     (w₁ : E.Z.map' 0 1 ≫ app' φ.hom 0 = p ≫ E'.f) (w₂ : app' φ.hom n ≫ E'.g = E.g) :
     yonedaClass.{w} E =
       (-(((n + 1 : ℕ) : ℤ).negOnePow)) • (yonedaClass.{w} E').comp hS.extClass rfl :=
@@ -863,8 +866,8 @@ theorem yonedaClass_eq_units_smul_extClassMap {n : ℕ} (E : YonedaExtension B A
   induction n generalizing A with
   | zero =>
     have h := comp_g_eq_zero E
-    have hS : (ShortComplex.mk E.f E.g h).ShortExact :=
-      { exact := (ShortComplex.exact_iff_exact_toComposableArrows _).2 E.exact_g }
+    have hS : (CategoryTheory.ShortComplex.mk E.f E.g h).ShortExact :=
+      { exact := (CategoryTheory.ShortComplex.exact_iff_exact_toComposableArrows _).2 E.exact_g }
     have e0 : extClassMap.{w} 0 E = hS.extClass := isExtClassMap_extClassMap.1 B A E h hS
     rw [yonedaClass_zero E h hS, e0]
     simp
@@ -910,3 +913,4 @@ end YonedaExtension
 end Abelian
 
 end CategoryTheory
+end Stacks

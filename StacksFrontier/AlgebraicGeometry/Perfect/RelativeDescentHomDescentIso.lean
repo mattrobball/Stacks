@@ -48,7 +48,7 @@ transition and comparison maps of the system of derived morphism sets. Both are 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedAdjunction)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -111,14 +111,14 @@ end Stacks.DerivedPullback
 
 namespace AlgebraicGeometry.RelativeDescentSituation
 
-variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation.{v, u} I)
-  (K₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+variable {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.RelativeDescentSituation.{v, u} I)
+  (K₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
 
-variable {L L' : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace))}
+variable {L L' : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace))}
 
 /-- **The transition maps of the system of derived morphism sets are natural in the second
 argument.** -/
-theorem homTransition_comp_map (ε : L ⟶ L') {i j : D.LaterIndex} (h : i.val ≤ j.val)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homTransition_comp_map (ε : L ⟶ L') {i j : D.LaterIndex} (h : i.val ≤ j.val)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L) :
     D.homTransition K₀ L' h
@@ -130,7 +130,7 @@ theorem homTransition_comp_map (ε : L ⟶ L') {i j : D.LaterIndex} (h : i.val �
 
 /-- **The comparison maps of the system of derived morphism sets are natural in the second
 argument.** -/
-theorem homComparison_comp_map (ε : L ⟶ L') (i : D.LaterIndex)
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homComparison_comp_map (ε : L ⟶ L') (i : D.LaterIndex)
     (φ : (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj K₀ ⟶
       (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).obj L) :
     D.homComparison K₀ L' i (φ ≫ (derivedPullback (D.toFixedStage i).toLRSHom.toShHom).map ε) =
@@ -142,7 +142,7 @@ theorem homComparison_comp_map (ε : L ⟶ L') (i : D.LaterIndex)
 Postcomposition with the derived pullback of `e` is a bijection on derived morphism sets at every
 stage and at the limit, and by `homTransition_comp_map` and `homComparison_comp_map` it is
 compatible with the transition and comparison maps of the system. -/
-theorem homDescent_of_iso (e : L ≅ L') (hd : D.HomDescent K₀ L) : D.HomDescent K₀ L' := by
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_iso (e : L ≅ L') (hd : D.HomDescent K₀ L) : D.HomDescent K₀ L' := by
   obtain ⟨hsurj, hinj⟩ := hd
   refine ⟨fun ψ => ?_, fun i φ φ' hφ => ?_⟩
   · obtain ⟨i, φ, hφ⟩ :=
@@ -162,8 +162,8 @@ theorem homDescent_of_iso (e : L ≅ L') (hd : D.HomDescent K₀ L) : D.HomDesce
 /-- **The family form of Stacks 0DI7 read at the tag's own statement.** The induction proves the
 conclusion of the tag for the family of shifts `L₀⟦n⟧`; at `n = 0` the shift is isomorphic to `L₀`
 itself, so `homDescent_of_iso` returns the conclusion for `L₀`. -/
-theorem homDescent_shiftZero
-    (L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_shiftZero
+    (L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
     (hd : D.HomDescent K₀ (L₀⟦(0 : ℤ)⟧)) : D.HomDescent K₀ L₀ :=
   D.homDescent_of_iso K₀ ((shiftFunctorZero _ ℤ).app L₀) hd
 
@@ -172,8 +172,8 @@ object.** Every stage of the system of derived morphism sets and the group over 
 by `Stacks.DerivedPullback.subsingleton_derivedPullback_hom_of_isZero`, so both clauses are
 witnessed by the zero morphism at the fixed stage. This is the unconditional term of `HomDescent`
 that makes the hypothesis of `homDescent_of_iso` instantiable. -/
-theorem homDescent_of_isZero
-    (L₀ : DerivedCategory (SheafOfModules.{u} (structureSheafRing D.X₀.left.toRingedSpace)))
+theorem _root_.Stacks.AlgebraicGeometry.RelativeDescentSituation.homDescent_of_isZero
+    (L₀ : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing D.X₀.left.toRingedSpace)))
     (hK₀ : IsZero K₀) : D.HomDescent K₀ L₀ := by
   refine ⟨fun _ => ⟨⟨D.descent.base, le_rfl⟩, 0, ?_⟩, fun i _ _ _ => ⟨i, le_rfl, ?_⟩⟩ <;>
     exact (Stacks.DerivedPullback.subsingleton_derivedPullback_hom_of_isZero _ hK₀ L₀).elim _ _

@@ -76,9 +76,9 @@ factorizations of the degreewise actions through the bounded below homotopy cate
 by the inverse of the factorization for the composite. -/
 theorem mapDerivedCategoryPlusCompIso_hom_app_Qh (N : HomotopyCategory.Plus A) :
     (mapDerivedCategoryPlusCompIso F G).hom.app (DerivedCategory.Plus.Qh.obj N) =
-      G.mapDerivedCategoryPlus.map (F.mapDerivedCategoryPlusFactorsh.hom.app N) ≫
-        G.mapDerivedCategoryPlusFactorsh.hom.app (F.mapHomotopyCategoryPlus.obj N) ≫
-          (F ⋙ G).mapDerivedCategoryPlusFactorsh.inv.app N := by
+      (CategoryTheory.Functor.mapDerivedCategoryPlus G).map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app N) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh G).hom.app (F.mapHomotopyCategoryPlus.obj N) ≫
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (F ⋙ G)).inv.app N := by
   apply DerivedCategory.Plus.ι.map_injective
   refine Eq.trans (ι_map_mapDerivedCategoryPlusCompIso_hom_app F G
     (DerivedCategory.Plus.Qh.obj N)) ?_
@@ -91,9 +91,9 @@ homotopy categories does not contribute to the factorization for the composite. 
 theorem Qh_map_mapHomotopyCategoryPlusCompIso_refl_hom_comp (N : HomotopyCategory.Plus A) :
     DerivedCategory.Plus.Qh.map
           ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N) ≫
-        (F ⋙ G).mapDerivedCategoryPlusFactorsh.inv.app N =
-      (F ⋙ G).mapDerivedCategoryPlusFactorsh.inv.app N :=
-  (congrArg (fun t => t ≫ (F ⋙ G).mapDerivedCategoryPlusFactorsh.inv.app N)
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (F ⋙ G)).inv.app N =
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (F ⋙ G)).inv.app N :=
+  (congrArg (fun t => t ≫ (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (F ⋙ G)).inv.app N)
       ((congrArg (fun f => DerivedCategory.Plus.Qh.map f)
         (show (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N =
           𝟙 ((F ⋙ G).mapHomotopyCategoryPlus.obj N) from rfl)).trans
@@ -118,17 +118,17 @@ with composition.** On every object of the bounded below derived category, the c
 `RF ⋙ RG ≅ R(G ∘ F)` read through the identifications for `F`, `G` and `G ∘ F` is the
 comparison of the degreewise actions. -/
 theorem exactMapDerivedCategoryPlusIso_comp_hom_app (K : DerivedCategory.Plus A) :
-    (exactMapDerivedCategoryPlusIso G).hom.app (F.mapDerivedCategoryPlus.obj K) ≫
+    (exactMapDerivedCategoryPlusIso G).hom.app ((CategoryTheory.Functor.mapDerivedCategoryPlus F).obj K) ≫
         G.rightDerivedFunctorPlus.map ((exactMapDerivedCategoryPlusIso F).hom.app K) ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact F G (F ⋙ G)
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact F G (F ⋙ G)
             (Iso.refl (F ⋙ G))).hom.app K =
       (mapDerivedCategoryPlusCompIso F G).hom.app K ≫
         (exactMapDerivedCategoryPlusIso (F ⋙ G)).hom.app K := by
-  have key : Functor.whiskerLeft F.mapDerivedCategoryPlus
+  have key : Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus F)
           (exactMapDerivedCategoryPlusIso G).hom ≫
         Functor.whiskerRight (exactMapDerivedCategoryPlusIso F).hom
             G.rightDerivedFunctorPlus ≫
-          (Functor.rightDerivedFunctorPlusCompIsoOfExact F G (F ⋙ G)
+          (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact F G (F ⋙ G)
             (Iso.refl (F ⋙ G))).hom =
       (mapDerivedCategoryPlusCompIso F G).hom ≫
         (exactMapDerivedCategoryPlusIso (F ⋙ G)).hom := by
@@ -137,33 +137,33 @@ theorem exactMapDerivedCategoryPlusIso_comp_hom_app (K : DerivedCategory.Plus A)
     dsimp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
     -- the derived comparison, on the image of the localization, is the degreewise one
     have glue : (exactMapDerivedCategoryPlusIso G).hom.app
-            (F.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj N)) ≫
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus F).obj (DerivedCategory.Plus.Qh.obj N)) ≫
           G.rightDerivedFunctorPlus.map ((exactMapDerivedCategoryPlusIso F).hom.app
               (DerivedCategory.Plus.Qh.obj N)) ≫
-            (Functor.rightDerivedFunctorPlusCompIsoOfExact F G (F ⋙ G)
+            (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact F G (F ⋙ G)
               (Iso.refl (F ⋙ G))).hom.app (DerivedCategory.Plus.Qh.obj N) =
-        (G.mapDerivedCategoryPlus.map (F.mapDerivedCategoryPlusFactorsh.hom.app N) ≫
-            G.mapDerivedCategoryPlusFactorsh.hom.app (F.mapHomotopyCategoryPlus.obj N) ≫
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus G).map ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app N) ≫
+            (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh G).hom.app (F.mapHomotopyCategoryPlus.obj N) ≫
               DerivedCategory.Plus.Qh.map
                   ((Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (F ⋙ G))).hom.app N) ≫
-                (F ⋙ G).mapDerivedCategoryPlusFactorsh.inv.app N) ≫
+                (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (F ⋙ G)).inv.app N) ≫
           (exactMapDerivedCategoryPlusIso (F ⋙ G)).hom.app
             (DerivedCategory.Plus.Qh.obj N) := by
-      have hfac := Functor.rightDerivedFunctorPlusCompIsoOfExact_fac F G (F ⋙ G)
+      have hfac := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac F G (F ⋙ G)
         (Iso.refl (F ⋙ G)) N
       have hG := exactMapDerivedCategoryPlusIso_hom_app_Qh G (F.mapHomotopyCategoryPlus.obj N)
       simp only [Iso.trans_hom, asIso_hom, NatTrans.comp_app] at hG
       have hnat := (exactMapDerivedCategoryPlusIso G).hom.naturality
-        (F.mapDerivedCategoryPlusFactorsh.hom.app N)
+        ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app N)
       rw [exactMapDerivedCategoryPlusIso_hom_app_Qh (F ⋙ G) N,
         exactMapDerivedCategoryPlusIso_hom_app_Qh F N]
       simp only [Iso.trans_hom, asIso_hom, NatTrans.comp_app, Functor.map_comp,
         Category.assoc, Iso.inv_hom_id_app_assoc]
       rw [← hfac, reassoc_of% hG.symm, reassoc_of% hnat]
     exact glue.trans
-      ((congrArg (fun t => (G.mapDerivedCategoryPlus.map
-              (F.mapDerivedCategoryPlusFactorsh.hom.app N) ≫
-            G.mapDerivedCategoryPlusFactorsh.hom.app
+      ((congrArg (fun t => ((CategoryTheory.Functor.mapDerivedCategoryPlus G).map
+              ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh F).hom.app N) ≫
+            (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh G).hom.app
               (F.mapHomotopyCategoryPlus.obj N) ≫ t) ≫
           (exactMapDerivedCategoryPlusIso (F ⋙ G)).hom.app
             (DerivedCategory.Plus.Qh.obj N))

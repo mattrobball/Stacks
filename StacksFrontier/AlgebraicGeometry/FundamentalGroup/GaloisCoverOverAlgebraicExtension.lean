@@ -55,18 +55,20 @@ square gives connectedness of the stages.
 * [Stacks Project, Tag 0BID](https://stacks.math.columbia.edu/tag/0BID)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicExtensionLimit
 
 variable (K Kbar : Type u) [Field K] [Field Kbar] [Algebra K Kbar]
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
 
 /-- **The projection `X_{Kbar} ⟶ X_{K(s)}` is flat, surjective and quasi-compact.** It is the
 base change along `f` of `Spec Kbar ⟶ Spec K[s]`, and `K[s]` is a field over which `Kbar` is free,
@@ -74,39 +76,39 @@ base change along `f` of `Spec Kbar ⟶ Spec K[s]`, and `K[s]` is a field over w
 conclusions are proved together because they are read off the one cartesian square. -/
 theorem flat_and_surjective_and_quasiCompact_bcProj [Algebra.IsAlgebraic K Kbar]
     (i : (Finset Kbar)ᵒᵖ) :
-    Flat (AdjoinFinset.bcProj K Kbar f i) ∧ Surjective (AdjoinFinset.bcProj K Kbar f i) ∧
-      QuasiCompact (AdjoinFinset.bcProj K Kbar f i) := by
+    AlgebraicGeometry.Flat (AdjoinFinset.bcProj K Kbar f i) ∧ AlgebraicGeometry.Surjective (AdjoinFinset.bcProj K Kbar f i) ∧
+      AlgebraicGeometry.QuasiCompact (AdjoinFinset.bcProj K Kbar f i) := by
   let : Field ↥(Algebra.adjoin K (i.unop : Set Kbar)) := (isField_adjoin K Kbar i.unop).toField
   have : Module.Free ↥(Algebra.adjoin K (i.unop : Set Kbar)) Kbar := Module.Free.of_divisionRing _ _
   -- `Spec Kbar ⟶ Spec K[s]` is flat, surjective and quasi-compact.
-  have hflat : Flat (Spec.map (CommRingCat.ofHom
+  have hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.adjoin K (i.unop : Set Kbar)).val.toRingHom)) := by
-    rw [Flat.SpecMap_iff, CommRingCat.hom_ofHom]
+    rw [AlgebraicGeometry.Flat.SpecMap_iff, CommRingCat.hom_ofHom]
     exact RingHom.flat_algebraMap_iff.mpr Module.Flat.of_free
-  have hsurj : Surjective (Spec.map (CommRingCat.ofHom
+  have hsurj : AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.adjoin K (i.unop : Set Kbar)).val.toRingHom)) := by
     have hint : ((Algebra.adjoin K (i.unop : Set Kbar)).val.toRingHom :
         Algebra.adjoin K (i.unop : Set Kbar) →+* Kbar).IsIntegral := fun x ↦
       (Algebra.IsAlgebraic.isAlgebraic (R := K) x).isIntegral.tower_top
     exact ⟨RingHom.IsIntegral.comap_surjective hint Subtype.val_injective⟩
-  have hqc : QuasiCompact (Spec.map (CommRingCat.ofHom
+  have hqc : AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.adjoin K (i.unop : Set Kbar)).val.toRingHom)) := inferInstance
   -- the projection is the base change of that morphism along `f`
   have hsq : IsPullback (AdjoinFinset.bcProj K Kbar f i)
-      (pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)
-      (pullback.fst (Spec.map (CommRingCat.ofHom
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)
+      (pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (i.unop : Set Kbar))))) f)
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.adjoin K (i.unop : Set Kbar)).val.toRingHom)) := by
-    have hcomp : Spec.map (CommRingCat.ofHom
+    have hcomp : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Algebra.adjoin K (i.unop : Set Kbar)).val.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap K (Algebra.adjoin K (i.unop : Set Kbar)))) =
-        Spec.map (CommRingCat.ofHom (algebraMap K Kbar)) := by
-      rw [← Spec.map_comp]
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar)) := by
+      rw [← AlgebraicGeometry.Spec.map_comp]
       rfl
     refine IsPullback.of_right (h₁₂ := pullback.snd _ f) (v₁₃ := f)
-      (h₂₂ := Spec.map (CommRingCat.ofHom
+      (h₂₂ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (i.unop : Set Kbar)))))
       ?_ (AdjoinFinset.bcProj_fst K Kbar f i) (IsPullback.of_hasPullback _ _).flip
     rw [AdjoinFinset.bcProj_snd, hcomp]
@@ -130,8 +132,8 @@ This is the Galois form of
 theorem exists_finiteEtaleGaloisCover_model_of_isAlgebraic [Algebra.IsAlgebraic K Kbar]
     [CompactSpace X] [QuasiSeparatedSpace X] (G : Type v) [Group G] [Finite G]
     (Z : FiniteEtaleGaloisCover
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f) G) :
-    ∃ (s : Finset Kbar) (V : FiniteEtaleGaloisCover (pullback (Spec.map (CommRingCat.ofHom
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f) G) :
+    ∃ (s : Finset Kbar) (V : FiniteEtaleGaloisCover (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (s : Set Kbar))))) f) G)
       (P : Z.obj.left ⟶ V.obj.left),
       IsPullback P Z.obj.hom V.obj.hom (AdjoinFinset.bcProj K Kbar f (Opposite.op s)) ∧
@@ -141,13 +143,13 @@ theorem exists_finiteEtaleGaloisCover_model_of_isAlgebraic [Algebra.IsAlgebraic 
   have : ∀ i, QuasiSeparatedSpace ((AdjoinFinset.bcDiagram K Kbar f).obj i) :=
     quasiSeparatedSpace_bcDiagram_obj K Kbar f
   have : ∀ {i j : (Finset Kbar)ᵒᵖ} (e : i ⟶ j),
-      IsAffineHom ((AdjoinFinset.bcDiagram K Kbar f).map e) := fun e ↦
+      AlgebraicGeometry.IsAffineHom ((AdjoinFinset.bcDiagram K Kbar f).map e) := fun e ↦
     isAffineHom_bcDiagram_map K Kbar f e
-  have : ∀ i, Flat ((AdjoinFinset.bcCone K Kbar f).π.app i) := fun i ↦
+  have : ∀ i, AlgebraicGeometry.Flat ((AdjoinFinset.bcCone K Kbar f).π.app i) := fun i ↦
     (flat_and_surjective_and_quasiCompact_bcProj K Kbar f i).1
-  have : ∀ i, Surjective ((AdjoinFinset.bcCone K Kbar f).π.app i) := fun i ↦
+  have : ∀ i, AlgebraicGeometry.Surjective ((AdjoinFinset.bcCone K Kbar f).π.app i) := fun i ↦
     (flat_and_surjective_and_quasiCompact_bcProj K Kbar f i).2.1
-  have : ∀ i, QuasiCompact ((AdjoinFinset.bcCone K Kbar f).π.app i) := fun i ↦
+  have : ∀ i, AlgebraicGeometry.QuasiCompact ((AdjoinFinset.bcCone K Kbar f).π.app i) := fun i ↦
     (flat_and_surjective_and_quasiCompact_bcProj K Kbar f i).2.2
   obtain ⟨i, V, P, hP, hact⟩ :=
     GaloisCoverLimits.exists_galoisCover_model (AdjoinFinset.bcDiagram K Kbar f)
@@ -161,8 +163,8 @@ which `Kbar` is an algebraic closure of `K`. -/
 theorem exists_finiteEtaleGaloisCover_model_of_isAlgClosure [IsAlgClosure K Kbar]
     [CompactSpace X] [QuasiSeparatedSpace X] (G : Type v) [Group G] [Finite G]
     (Z : FiniteEtaleGaloisCover
-      (pullback (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f) G) :
-    ∃ (s : Finset Kbar) (V : FiniteEtaleGaloisCover (pullback (Spec.map (CommRingCat.ofHom
+      (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f) G) :
+    ∃ (s : Finset Kbar) (V : FiniteEtaleGaloisCover (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (s : Set Kbar))))) f) G)
       (P : Z.obj.left ⟶ V.obj.left),
       IsPullback P Z.obj.hom V.obj.hom (AdjoinFinset.bcProj K Kbar f (Opposite.op s)) ∧
@@ -187,10 +189,10 @@ quantifies over the Galois objects of the geometric generic fibre, and the exten
 a cover of a generic fibre consume a `AlgebraicGeometry.FiniteEtaleGaloisCover`. -/
 theorem exists_finiteEtaleGaloisCover_model_of_isGalois [Algebra.IsAlgebraic K Kbar]
     [CompactSpace X] [QuasiSeparatedSpace X]
-    [ConnectedSpace ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)]
-    (A : FiniteEtaleOver (pullback (Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f))
+    [ConnectedSpace ↥(pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f)]
+    (A : FiniteEtaleOver (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Kbar))) f))
     [CategoryTheory.PreGaloisCategory.IsGalois A] :
-    ∃ (s : Finset Kbar) (V : FiniteEtaleGaloisCover (pullback (Spec.map (CommRingCat.ofHom
+    ∃ (s : Finset Kbar) (V : FiniteEtaleGaloisCover (pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap K (Algebra.adjoin K (s : Set Kbar))))) f) (Aut A)),
       Nonempty ((finiteEtaleBaseChange
         (AdjoinFinset.bcProj K Kbar f (Opposite.op s))).obj V.obj ≅ A) := by
@@ -209,3 +211,4 @@ end AlgebraicExtensionLimit
 end AlgebraicGeometry
 
 end
+end Stacks

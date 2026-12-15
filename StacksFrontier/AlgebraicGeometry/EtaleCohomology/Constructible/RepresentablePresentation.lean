@@ -35,13 +35,15 @@ produce them.
 * [Stacks Project, Tag 09Y9](https://stacks.math.columbia.edu/tag/09Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `F` is a coequalizer of a pair of maps between finite coproducts of sheaves represented by
 quasi-compact, quasi-separated objects of the small étale site of `X`. -/
@@ -61,10 +63,11 @@ public def HasFiniteQCSRepresentableCoequalizerPresentation
       QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (U i))) ∧
     (∀ j, CompactSpace ((SmallEtale.toScheme B X.obj X.property).obj (V j)) ∧
       QuasiSeparatedSpace ((SmallEtale.toScheme B X.obj X.property).obj (V j))) ∧
-      ∃ (f g : (∐ fun j ↦ (Sheaf.sheafifiedYoneda J).obj (V j)) ⟶
-          (∐ fun i ↦ (Sheaf.sheafifiedYoneda J).obj (U i))),
+      ∃ (f g : (∐ fun j ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (V j)) ⟶
+          (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (U i))),
         Nonempty (coequalizer f g ≅ F)
 
 end AlgebraicGeometry
 
 end
+end Stacks

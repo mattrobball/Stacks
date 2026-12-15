@@ -70,7 +70,7 @@ section PartP1
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 namespace Stacks.NaiveCotangentPulledImmersion
 
@@ -181,7 +181,7 @@ section PartP2
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 
 namespace Stacks.NaiveCotangentPulledImmersion
 
@@ -285,9 +285,9 @@ end PartP2
 
 section PartP3
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 
 namespace Stacks.NaiveCotangentPulledImmersion
 
@@ -618,9 +618,9 @@ end PartP3
 
 section PartP5
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 
 namespace Stacks.NaiveCotangentPulledImmersion
 
@@ -728,9 +728,9 @@ end PartP5
 
 section PartP6
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 
@@ -1009,9 +1009,9 @@ end PartP6
 
 section PartP7
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 
@@ -1201,9 +1201,9 @@ end PartP7
 
 section PartP8
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open TopologicalSpace Opposite Stacks.SheafOfModules Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite inverseImageRingHom)
 open Stacks.NaiveCotangentSixTermSequence (ringedSpaceHom)
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 open Stacks.NaiveCotangentFlatBaseChange

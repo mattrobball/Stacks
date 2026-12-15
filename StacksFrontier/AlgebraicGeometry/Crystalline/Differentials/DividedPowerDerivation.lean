@@ -82,6 +82,7 @@ tensor factor, which is the order carrying Mathlib's standard module structure.
 * [Stacks Project, Tag 07HZ](https://stacks.math.columbia.edu/tag/07HZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -615,3 +616,4 @@ end Quotient
 end Crystalline
 
 end
+end Stacks

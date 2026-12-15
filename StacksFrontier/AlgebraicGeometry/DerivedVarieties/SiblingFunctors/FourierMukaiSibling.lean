@@ -43,14 +43,16 @@ over `X` and with support finite over `Y`, which is a sibling of `F`.
 * [Stacks Project, Tag 0FZU](https://stacks.math.columbia.edu/tag/0FZU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.CoherentKernels RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -59,26 +61,26 @@ attribute [local instance 100000] HasDerivedCategory.standard
 attribute [local instance 100000] CoherentAbelian.coherentModulesAbelian
 
 /-- `D^b_Coh(𝒪_Z)` is a triangulated subcategory of `D(𝒪_Z)`. -/
-lemma isTriangulated_derivedCategoryBBounded_coherentInModules (Z : Scheme.{u}) :
+lemma isTriangulated_derivedCategoryBBounded_coherentInModules (Z : AlgebraicGeometry.Scheme.{u}) :
     (DerivedCategoryB.derivedCategoryBBounded (coherentInModules Z)).IsTriangulated :=
   DerivedCategoryB.isTriangulated_derivedCategoryBBounded _
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
-  [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-  [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom]
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
+  [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+  [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom]
 
-omit [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-  [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] in
+omit [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+  [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] in
 /-- A coherent module on `X ×_k Y`, placed in degree zero, is an object of `D^b_Coh`. -/
-lemma derivedCategoryBBounded_singleFunctor_coherent (K : (pullback X.hom Y.hom).Modules)
-    (hK : K.IsCoherent) :
+lemma derivedCategoryBBounded_singleFunctor_coherent (K : (Limits.pullback X.hom Y.hom).Modules)
+    (hK : (Root.SheafOfModules.IsCoherent K)) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (pullback X.hom Y.hom).Modules => F.IsCoherent)
+      (fun F : (Limits.pullback X.hom Y.hom).Modules => (Root.SheafOfModules.IsCoherent F))
       ((DerivedCategory.singleFunctor _ 0).obj K) := by
   refine ⟨⟨⟨0, fun n hn => DerivedCategory.isZero_of_isGE _ 0 n hn⟩,
     ⟨0, fun n hn => DerivedCategory.isZero_of_isLE _ 0 n hn⟩⟩, fun n => ?_⟩
   obtain rfl | hn := eq_or_ne n 0
-  · have : ((𝟭 (pullback X.hom Y.hom).Modules).obj K).IsCoherent := hK
+  · have : (Root.SheafOfModules.IsCoherent ((𝟭 (Limits.pullback X.hom Y.hom).Modules).obj K)) := hK
     exact Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso _ 0).app K)
   · exact ProperCoherentFiniteType.isCoherent_of_isZero <| (lt_or_gt_of_ne hn).elim
@@ -90,20 +92,20 @@ lemma derivedCategoryBBounded_singleFunctor_coherent (K : (pullback X.hom Y.hom)
 lemma derivedCategoryBBounded_fourierMukai_single
     (K : (finiteFlatCoherentKernel k X Y).FullSubcategory)
     (M : DerivedCategory X.left.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.left.Modules => F.IsCoherent) M) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.left.Modules => N.IsCoherent)
+    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.left.Modules => (Root.SheafOfModules.IsCoherent F)) M) :
+    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.left.Modules => (Root.SheafOfModules.IsCoherent N))
       ((fourierMukai X.hom Y.hom ((DerivedCategory.singleFunctor _ 0).obj K.obj.obj)).obj M) := by
   obtain ⟨hc, hflat, hfin⟩ := K.property
   have : K.obj.obj.IsQuasicoherent := K.obj.property
   have : K.obj.obj.IsFiniteType := hc.isFiniteType
   let I := Scheme.Modules.schemeTheoreticSupport K.obj.obj
-  have hI : IsFinite (I.subschemeι ≫ pullback.snd X.hom Y.hom) := hfin
+  have hI : AlgebraicGeometry.IsFinite (I.subschemeι ≫ pullback.snd X.hom Y.hom) := hfin
   have hZ : IsProperOver (pullback.snd X.hom Y.hom) I.support :=
     (isProperOver_iff_exists_isProper _ I.support).2 ⟨I, rfl, inferInstance⟩
-  let C := (CochainComplex.singleFunctor (pullback X.hom Y.hom).Modules 0).obj K.obj.obj
+  let C := (CochainComplex.singleFunctor (Limits.pullback X.hom Y.hom).Modules 0).obj K.obj.obj
   have hC0 : ∀ i ≠ 0, IsZero (C.X i) := HomologicalComplex.isZero_single_obj_X _ 0 _
   have hC : ∀ i, SheafOfModules.supp (C.X i) ⊆
-      (I.support : Set _) ∧ (C.X i).IsCoherent := by
+      (I.support : Set _) ∧ (Root.SheafOfModules.IsCoherent (C.X i)) := by
     intro i
     obtain rfl | hi := eq_or_ne i 0
     · have := hc
@@ -122,12 +124,12 @@ lemma derivedCategoryBBounded_fourierMukai_single
       isFlatOver_single_X X.hom Y.hom K.obj.obj hflat, ⟨I.support, hZ, fun i => (hC i).1⟩,
       ⟨((DerivedCategory.singleFunctorIsoCompQ _ 0).app K.obj.obj).symm⟩⟩)) M hM
 
-omit [LocallyOfFiniteType X.hom] [QuasiCompact X.hom]
-  [LocallyOfFiniteType Y.hom] [QuasiCompact Y.hom] in
+omit [AlgebraicGeometry.LocallyOfFiniteType X.hom] [AlgebraicGeometry.QuasiCompact X.hom]
+  [AlgebraicGeometry.LocallyOfFiniteType Y.hom] [AlgebraicGeometry.QuasiCompact Y.hom] in
 /-- The first projection `X ×_k Y ⟶ X` is flat, `Y ⟶ Spec k` being flat over a field. -/
 lemma isFlat_fourierMukaiFst_over_field :
     AlgebraicGeometry.IsFlat (fourierMukaiFst X.hom Y.hom) :=
-  fun x => Flat.stalkMap (pullback.fst X.hom Y.hom) x
+  fun x => AlgebraicGeometry.Flat.stalkMap (pullback.fst X.hom Y.hom) x
 
 /-- The Fourier-Mukai functor `Φ_𝒦 : D^b_Coh(𝒪_X) ⥤ D^b_Coh(𝒪_Y)` of a kernel of
 [Stacks, Tag 0FZN]. -/
@@ -154,27 +156,27 @@ instance (K : (finiteFlatCoherentKernel k X Y).FullSubcategory) :
 /-- **On coherent modules the Fourier-Mukai functor of a kernel of [Stacks, Tag 0FZN] is its
 integral transform**: `Φ_𝒦(ℱ[0]) ≅ pr_{2,*}(pr_1^*ℱ ⊗ 𝒦)[0]`, naturally in the coherent module
 `ℱ`, as objects of `D(𝒪_Y)`. -/
-def fourierMukaiOfKernelCoherentIso [IsSeparated X.hom]
+def fourierMukaiOfKernelCoherentIso [AlgebraicGeometry.IsSeparated X.hom]
     (K : (finiteFlatCoherentKernel k X Y).FullSubcategory) :
-    letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+    letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
     letI := quasiSeparatedSpace_left k X
     boundedCoherentSingleFunctor X.left ⋙ fourierMukaiOfKernel k X Y K ⋙
         (DerivedCategoryB.derivedCategoryBBounded (coherentInModules Y.left)).ι ≅
       coherentToQuasicoherent X.left ⋙ quasicoherentIntegralTransform k X Y K.obj ⋙
         (SheafOfModules.isQuasicoherent Y.left.ringCatSheaf).ι ⋙
           DerivedCategory.singleFunctor _ 0 :=
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   let := quasiSeparatedSpace_left k X
-  have : IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
+  have : AlgebraicGeometry.IsNoetherian X.left := isNoetherian_of_locallyOfFiniteType X.hom
   let E := coherentToQuasicoherent X.left ⋙
     (SheafOfModules.isQuasicoherent X.left.ringCatSheaf).ι
   let bridge : modulePullback (fourierMukaiFst X.hom Y.hom) ⋙
       fourierMukaiModuleTensor X.hom Y.hom K.obj.obj ≅
-      Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
+      AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst X.hom Y.hom) ⋙
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
-          ⟨(pullback X.hom Y.hom).presheaf,
-            Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-              (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
+          ⟨(Limits.pullback X.hom Y.hom).presheaf,
+            Presheaf.isSheaf_of_isSheaf_comp _ ((Limits.pullback X.hom Y.hom).presheaf)
+              (forget₂ CommRingCat RingCat) ((Limits.pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
           (K.obj.obj)) :=
     Functor.isoWhiskerLeft _ (fourierMukaiModuleTensorIso X.hom Y.hom K.obj.obj ≪≫
       ((Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight _ _ (K.obj.obj))).symm)
@@ -201,7 +203,7 @@ def fourierMukaiOfKernelCoherentIso [IsSeparated X.hom]
 
 section Siblings
 
-variable [IsSeparated X.hom]
+variable [AlgebraicGeometry.IsSeparated X.hom]
   (F : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X.left)).FullSubcategory ⥤
     (DerivedCategoryB.derivedCategoryBBounded (coherentInModules Y.left)).FullSubcategory)
   [F.CommShift ℤ] [F.IsTriangulated]
@@ -212,14 +214,14 @@ variable [IsSeparated X.hom]
 the restriction of `F`, then the Fourier-Mukai functor of `𝒦` is a sibling of `F`. -/
 theorem areSiblingsCoherent_fourierMukaiOfKernel
     (K : (finiteFlatCoherentKernel k X Y).FullSubcategory)
-    (e : letI : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+    (e : letI : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
       letI := quasiSeparatedSpace_left k X
       letI := isNoetherian_of_locallyOfFiniteType X.hom
       letI := isNoetherian_of_locallyOfFiniteType Y.hom
       coherentToQuasicoherent X.left ⋙ quasicoherentIntegralTransform k X Y K.obj ≅
         coherentRestrictionOfBoundedCoherent F hF ⋙ coherentToQuasicoherent Y.left) :
     AreSiblingsCoherent F (fourierMukaiOfKernel k X Y K) := by
-  let : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   let := quasiSeparatedSpace_left k X
   let := isNoetherian_of_locallyOfFiniteType X.hom
   let := isNoetherian_of_locallyOfFiniteType Y.hom
@@ -266,7 +268,7 @@ module placed in degree zero; `k`-linearity is with respect to the `k`-linear st
 by the structure morphisms. -/
 @[stacks 0G00 "a k-linear exact functor of D^b_Coh sending Coh into Coh has a sibling which is \
 the Fourier-Mukai functor of a coherent kernel flat over X with support finite over Y"]
-theorem exists_fourierMukai_areSiblingsCoherent [IsSeparated X.hom]
+theorem exists_fourierMukai_areSiblingsCoherent [AlgebraicGeometry.IsSeparated X.hom]
     (F : (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X.left)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryBBounded (coherentInModules Y.left)).FullSubcategory)
     [F.CommShift ℤ] [F.IsTriangulated]
@@ -289,3 +291,4 @@ theorem exists_fourierMukai_areSiblingsCoherent [IsSeparated X.hom]
 end AlgebraicGeometry
 
 end
+end Stacks

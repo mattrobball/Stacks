@@ -54,6 +54,7 @@ complexes of finite projective modules; they are not additional assertions of th
 * [The Stacks Project, Tag 0FNJ](https://stacks.math.columbia.edu/tag/0FNJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.MonoidalCategory TensorProduct
@@ -61,6 +62,7 @@ open CategoryTheory CategoryTheory.MonoidalCategory TensorProduct
 universe u v w
 
 namespace ModuleCat.LeftDual
+open scoped _root_.ModuleCat
 
 /-- Contraction of a coevaluation tensor with a functional on its first factor. -/
 def coevaluationContraction (R : Type u) (M : Type v) (N : Type w) [CommRing R]
@@ -406,3 +408,4 @@ theorem finiteProjectiveExactPairing_linearDualToLeftDual (R M : Type u) [CommRi
 end ModuleCat.LeftDual
 
 end
+end Stacks

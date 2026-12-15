@@ -32,7 +32,9 @@ already implies that the difference is nilpotent. The argument also applies in d
 
 @[expose] public section
 
+namespace Stacks
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 private lemma pow_add_eq_pow_of_mul_eq_zero
     {A : Type*} [CommRing A] (a x : A) {n k : ℕ}
@@ -136,3 +138,4 @@ public theorem exists_pow_eq_pow_of_eq_at_minimalPrimes
   exact pow_add_eq_pow_of_mul_eq_zero a₂ x (pow_eq_zero_of_le k₀.le_succ hk₀) ha2x
 
 end IsLocalRing
+end Stacks

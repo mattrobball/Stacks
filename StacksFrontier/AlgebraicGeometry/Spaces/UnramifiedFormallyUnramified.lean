@@ -42,15 +42,17 @@ of Tag 049S is Tag 04G8 and is not part of this file, so nothing here carries a
 * [Stacks Project, Tag 04GA](https://stacks.math.columbia.edu/tag/04GA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism of algebraic spaces is unramified exactly when it is locally of finite type
 and formally unramified on every étale chart.**
@@ -64,10 +66,11 @@ theorem isUnramified_iff_isLocallyOfFiniteType_and_formallyUnramifiedCharts
       (IsLocallyOfFiniteType B S hS f ∧
         HoldsOnEveryEtaleChart B S hS
           (@_root_.AlgebraicGeometry.FormallyUnramified.{u} :
-            MorphismProperty Scheme.{u}) f) := by
+            MorphismProperty AlgebraicGeometry.Scheme.{u}) f) := by
   simp only [IsUnramified, IsLocallyOfFiniteType, HoldsOnEveryEtaleChart,
     unramified_iff_locallyOfFiniteType_and_formallyUnramified, imp_and, forall_and]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

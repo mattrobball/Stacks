@@ -67,11 +67,12 @@ carry.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 open RingTheory.TorIndependence
 
 noncomputable section
@@ -79,20 +80,21 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Tor independence of `f` and `g` read on the rings of sections over a triple of affine opens
 `U ⊆ X`, `V ⊆ Y` lying over `W ⊆ S`. -/
-private theorem affineOpen_ringTorIndependent {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (hTor : TorIndependent f g) (U : X.Opens) (hU : IsAffineOpen U)
-    (V : Y.Opens) (hV : IsAffineOpen V) (W : S.Opens) (hW : IsAffineOpen W)
+private theorem affineOpen_ringTorIndependent {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (hTor : TorIndependent f g) (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (V : Y.Opens) (hV : AlgebraicGeometry.IsAffineOpen V) (W : S.Opens) (hW : AlgebraicGeometry.IsAffineOpen W)
     (hUW : U ≤ f ⁻¹ᵁ W) (hVW : V ≤ g ⁻¹ᵁ W) :
     letI : Algebra Γ(S, W) Γ(X, U) := (f.appLE W U hUW).hom.toAlgebra
     letI : Algebra Γ(S, W) Γ(Y, V) := (g.appLE W V hVW).hom.toAlgebra
     RingTheory.TorIndependence.TorIndependent Γ(S, W) Γ(X, U) Γ(Y, V) := by
   let _ : Algebra Γ(S, W) Γ(X, U) := (f.appLE W U hUW).hom.toAlgebra
   let _ : Algebra Γ(S, W) Γ(Y, V) := (g.appLE W V hVW).hom.toAlgebra
-  have hCrit : ∀ (U₀ : X.Opens) (_ : IsAffineOpen U₀) (V₀ : Y.Opens) (_ : IsAffineOpen V₀)
-      (W₀ : S.Opens) (_ : IsAffineOpen W₀) (h₁ : U₀ ≤ f ⁻¹ᵁ W₀) (h₂ : V₀ ≤ g ⁻¹ᵁ W₀),
+  have hCrit : ∀ (U₀ : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U₀) (V₀ : Y.Opens) (_ : AlgebraicGeometry.IsAffineOpen V₀)
+      (W₀ : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen W₀) (h₁ : U₀ ≤ f ⁻¹ᵁ W₀) (h₂ : V₀ ≤ g ⁻¹ᵁ W₀),
       let : Algebra Γ(S, W₀) Γ(X, U₀) := (f.appLE W₀ U₀ h₁).hom.toAlgebra
       let : Algebra Γ(S, W₀) Γ(Y, V₀) := (g.appLE W₀ V₀ h₂).hom.toAlgebra
       Algebra.TorIndependent Γ(S, W₀) Γ(X, U₀) Γ(Y, V₀) :=
@@ -100,45 +102,45 @@ private theorem affineOpen_ringTorIndependent {S X Y : Scheme.{u}} (f : X ⟶ S)
   exact (RingTheory.TorIndependence.torIndependent_iff_isZero_tor
     Γ(S, W) Γ(X, U) Γ(Y, V)).2 (hCrit U hU V hV W hW hUW hVW)
 
-private lemma appLE_congr_hom {X S : Scheme.{u}} {f₁ f₂ : X ⟶ S} (hf : f₁ = f₂)
+private lemma appLE_congr_hom {X S : AlgebraicGeometry.Scheme.{u}} {f₁ f₂ : X ⟶ S} (hf : f₁ = f₂)
     {U : S.Opens} {V : X.Opens} (h₁ : V ≤ f₁ ⁻¹ᵁ U) (h₂ : V ≤ f₂ ⁻¹ᵁ U) :
     f₁.appLE U V h₁ = f₂.appLE U V h₂ := by
   subst hf
   rfl
 
 /-- Restricting along `j` to the whole of `Y` and then along `k` is restricting along `k ≫ j`. -/
-private lemma appLE_top_comp_appTop {Z Y S : Scheme.{u}} (k : Z ⟶ Y) (j : Y ⟶ S)
+private lemma appLE_top_comp_appTop {Z Y S : AlgebraicGeometry.Scheme.{u}} (k : Z ⟶ Y) (j : Y ⟶ S)
     (W : S.Opens) (h : (⊤ : Y.Opens) ≤ j ⁻¹ᵁ W) (h' : (⊤ : Z.Opens) ≤ (k ≫ j) ⁻¹ᵁ W) :
     j.appLE W ⊤ h ≫ k.appTop = (k ≫ j).appLE W ⊤ h' := by
-  have hc := Scheme.Hom.appLE_comp_appLE k j W ⊤ (k ⁻¹ᵁ ⊤) h le_rfl
-  rwa [Scheme.Hom.appLE_eq_app] at hc
+  have hc := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE k j W ⊤ (k ⁻¹ᵁ ⊤) h le_rfl
+  rwa [AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at hc
 
 /-- A chart square `i ≫ f = Spec.map a ≫ j` sends the open `U = i(⊤)` into `f⁻¹(j(⊤))`. -/
-private lemma chart_image_le {X S : Scheme.{u}} {A R : CommRingCat.{u}}
-    (f : X ⟶ S) (i : Spec A ⟶ X) (j : Spec R ⟶ S)
-    [IsOpenImmersion i] [IsOpenImmersion j] (a : R ⟶ A)
-    (w : i ≫ f = Spec.map a ≫ j) : i ''ᵁ ⊤ ≤ f ⁻¹ᵁ (j ''ᵁ ⊤) := by
+private lemma chart_image_le {X S : AlgebraicGeometry.Scheme.{u}} {A R : CommRingCat.{u}}
+    (f : X ⟶ S) (i : AlgebraicGeometry.Spec A ⟶ X) (j : AlgebraicGeometry.Spec R ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j] (a : R ⟶ A)
+    (w : i ≫ f = AlgebraicGeometry.Spec.map a ≫ j) : i ''ᵁ ⊤ ≤ f ⁻¹ᵁ (j ''ᵁ ⊤) := by
   rintro _ ⟨x, _, rfl⟩
-  exact ⟨(Spec.map a).base x, trivial, congrArg (fun k : Spec A ⟶ S => k.base x) w.symm⟩
+  exact ⟨(AlgebraicGeometry.Spec.map a).base x, trivial, congrArg (fun k : AlgebraicGeometry.Spec A ⟶ S => k.base x) w.symm⟩
 
 /-- On a chart square, the map `Γ(S, j(⊤)) ⟶ Γ(X, i(⊤))` induced by `f` is identified with the
 ring map `a` under the canonical isomorphisms `Γ(X, i(⊤)) ≅ A` and `Γ(S, j(⊤)) ≅ R`. -/
-private lemma chart_sections_square {X S : Scheme.{u}} {A R : CommRingCat.{u}}
-    (f : X ⟶ S) (i : Spec A ⟶ X) (j : Spec R ⟶ S)
-    [IsOpenImmersion i] [IsOpenImmersion j] (a : R ⟶ A)
-    (w : i ≫ f = Spec.map a ≫ j) :
+private lemma chart_sections_square {X S : AlgebraicGeometry.Scheme.{u}} {A R : CommRingCat.{u}}
+    (f : X ⟶ S) (i : AlgebraicGeometry.Spec A ⟶ X) (j : AlgebraicGeometry.Spec R ⟶ S)
+    [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j] (a : R ⟶ A)
+    (w : i ≫ f = AlgebraicGeometry.Spec.map a ≫ j) :
     f.appLE (j ''ᵁ ⊤) (i ''ᵁ ⊤) (chart_image_le f i j a w) ≫
-      (i.appIso ⊤).hom ≫ (Scheme.ΓSpecIso A).hom =
-    (j.appIso ⊤).hom ≫ (Scheme.ΓSpecIso R).hom ≫ a := by
-  rw [← Scheme.ΓSpecIso_naturality a, ← Category.assoc,
-    Scheme.Hom.appIso_hom', Scheme.Hom.appIso_hom',
-    Scheme.Hom.appLE_comp_appLE, ← Category.assoc,
+      (i.appIso ⊤).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso A).hom =
+    (j.appIso ⊤).hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso R).hom ≫ a := by
+  rw [← AlgebraicGeometry.Scheme.ΓSpecIso_naturality a, ← Category.assoc,
+    AlgebraicGeometry.Scheme.Hom.appIso_hom', AlgebraicGeometry.Scheme.Hom.appIso_hom',
+    AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, ← Category.assoc,
     appLE_top_comp_appTop, appLE_congr_hom w]
   simp
 
 namespace BaseChangeChart
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The coordinate rings of a Cartesian affine-open chart are Tor independent.** If `X` and
 `S'` are Tor independent over `S`, then for every chart the ring `A = 𝒪_X(U)` and the ring
@@ -161,17 +163,17 @@ public theorem torIndependent (hTor : TorIndependent f g)
   let _ := ch.a.hom.toAlgebra
   let _ := ch.b.hom.toAlgebra
   exact (torIndependent_congr Γ(S, W) Γ(X, U) Γ(S', V) ch.R ch.A ch.R'
-    ((ch.incV.appIso ⊤) ≪≫ Scheme.ΓSpecIso ch.R).commRingCatIsoToRingEquiv
-    ((ch.incU.appIso ⊤) ≪≫ Scheme.ΓSpecIso ch.A).commRingCatIsoToRingEquiv
-    ((ch.incV'.appIso ⊤) ≪≫ Scheme.ΓSpecIso ch.R').commRingCatIsoToRingEquiv
+    ((ch.incV.appIso ⊤) ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso ch.R).commRingCatIsoToRingEquiv
+    ((ch.incU.appIso ⊤) ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso ch.A).commRingCatIsoToRingEquiv
+    ((ch.incV'.appIso ⊤) ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso ch.R').commRingCatIsoToRingEquiv
     (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp
       (chart_sections_square f ch.incU ch.incV ch.a ch.wU)) r)
     (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp
       (chart_sections_square g ch.incV' ch.incV ch.b ch.wV')) r)).mp
     (affineOpen_ringTorIndependent f g hTor U
-      ((isAffineOpen_top _).image_of_isOpenImmersion ch.incU) V
-      ((isAffineOpen_top _).image_of_isOpenImmersion ch.incV') W
-      ((isAffineOpen_top _).image_of_isOpenImmersion ch.incV) hu hv)
+      ((AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion ch.incU) V
+      ((AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion ch.incV') W
+      ((AlgebraicGeometry.isAffineOpen_top _).image_of_isOpenImmersion ch.incV) hu hv)
 
 /-- **Stacks 0661 on a Cartesian affine-open chart.** If `X` and `S'` are Tor independent over
 `S`, then for every chart the canonical comparison
@@ -227,3 +229,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

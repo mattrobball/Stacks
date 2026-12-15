@@ -60,17 +60,19 @@ Quasi-separatedness of `Δ` follows from separatedness.
 * [Stacks Project, Tag 0D42](https://stacks.math.columbia.edu/tag/0D42)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open PolarizedAlgebraicity
 
 universe u w
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- **The diagonal of `𝒫olarized` is locally of finite presentation**, the local finite
 presentation clause of Stacks 0DPT, read as in Properties of Stacks, Section 04XB: every
@@ -94,13 +96,13 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedAlgebraicStack
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) (polarizedAlgebraicStackOf B hS hT h).val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (polarizedAlgebraicStackOf B hS hT h).val.val.p
         (Stack.AlgebraicStacks.twoFibreProduct B S hS
           (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))
           (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))).val.val.p y
-        (CatFiberedInGroupoids.homFunctor (Stack.AlgebraicStacks.relativeDiagonal B S hS
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (Stack.AlgebraicStacks.relativeDiagonal B S hS
           (Stack.structureMorphism B S hS (polarizedAlgebraicStackOf B hS hT h))).hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     Space.IsLocallyOfFinitePresentation B S hS
       (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -125,7 +127,7 @@ theorem isSeparated_relativeDiagonal_polarizedAlgebraicStack_of_isSeparated_isom
       (υ χ : (polarizedStackUnconditional B hS hT).val.p.Fiber U),
       letI : (polarizedStackUnconditional B hS hT).val.p.IsFibered :=
         (polarizedStackUnconditional B hS hT).isFiberedInGroupoids.isFibered
-      Space.IsSeparated B S hS (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U υ χ))) :
     Stack.IsSeparated B S hS
       (Stack.relativeDiagonal.{u, u, u + 1} B S hS (polarizedAlgebraicStackOf B hS hT h).val
@@ -148,7 +150,7 @@ theorem isQuasiCompact_relativeDiagonal_polarizedAlgebraicStack_of_isomSpace
       (υ χ : (polarizedStackUnconditional B hS hT).val.p.Fiber U),
       letI : (polarizedStackUnconditional B hS hT).val.p.IsFibered :=
         (polarizedStackUnconditional B hS hT).isFiberedInGroupoids.isFibered
-      Space.IsQuasiCompact B S hS (OverShriek.relocalizeToYoneda U.hom
+      Space.IsQuasiCompact B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U υ χ))) :
     Stack.IsQuasiCompact B S hS
       (Stack.relativeDiagonal.{u, u, u + 1} B S hS (polarizedAlgebraicStackOf B hS hT h).val
@@ -178,13 +180,13 @@ theorem isSeparated_and_isRelFinitePresentation_relDiagonal_polarizedAlgebraicSt
       (υ χ : (polarizedStackUnconditional B hS hT).val.p.Fiber U),
       letI : (polarizedStackUnconditional B hS hT).val.p.IsFibered :=
         (polarizedStackUnconditional B hS hT).isFiberedInGroupoids.isFibered
-      Space.IsSeparated B S hS (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U υ χ)))
     (hqc : ∀ (U : BigFppfOver B S hS)
       (υ χ : (polarizedStackUnconditional B hS hT).val.p.Fiber U),
       letI : (polarizedStackUnconditional B hS hT).val.p.IsFibered :=
         (polarizedStackUnconditional B hS hT).isFiberedInGroupoids.isFibered
-      Space.IsQuasiCompact B S hS (OverShriek.relocalizeToYoneda U.hom
+      Space.IsQuasiCompact B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B S hS (polarizedStackUnconditional B hS hT) U υ χ))) :
     Stack.IsSeparated B S hS
         (Stack.relativeDiagonal.{u, u, u + 1} B S hS (polarizedAlgebraicStackOf B hS hT h).val
@@ -227,3 +229,4 @@ theorem isSeparated_and_isRelativelyFinitePresentation_relativeDiagonal_polarize
 end AlgebraicGeometry
 
 end
+end Stacks

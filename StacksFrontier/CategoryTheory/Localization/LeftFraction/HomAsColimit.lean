@@ -48,6 +48,7 @@ holds for `W.Q'` under `MorphismProperty.HasLocalization.{v} W`, in particular (
   [Stacks, Tag 05Q1]; the dual statement is [Stacks, Tag 05Q4].
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MorphismProperty
@@ -62,7 +63,7 @@ variable {C : Type u} [Category.{v} C] (W : MorphismProperty C) [W.HasLeftCalcul
 set `Mor_C(X, Y')`, and a morphism `a : s ⟶ t` of `Y/S` to postcomposition with `a`, viewed as a
 map `Mor_C(X, Y') ⟶ Mor_C(X, Y'')`. -/
 def underHomDiagram (X Y : C) : W.Under ⊤ Y ⥤ Type v :=
-  Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ coyoneda.obj (Opposite.op X)
+  MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ coyoneda.obj (Opposite.op X)
 
 variable {D : Type u₂} [Category.{v} D] (L : C ⥤ D) [L.IsLocalization W]
 
@@ -80,7 +81,7 @@ private lemma map_leftFraction_comp {X Y : C} (A B : W.Under ⊤ Y) (α : A ⟶ 
 
 /-- The cocone on `underHomDiagram W X Y` with vertex `Mor_{W⁻¹C}(X, Y)` whose leg at an object
 `s : Y ⟶ Y'` of `Y/S` sends `f : X ⟶ Y'` to the left fraction `s⁻¹ f`. -/
-noncomputable def underHomCocone (X Y : C) : Cocone (W.underHomDiagram X Y) where
+noncomputable def underHomCocone (X Y : C) : Cocone ((MorphismProperty.underHomDiagram W X Y)) where
   pt := L.obj X ⟶ L.obj Y
   ι :=
     { app := fun A => ↾fun f =>
@@ -93,7 +94,7 @@ noncomputable def underHomCocone (X Y : C) : Cocone (W.underHomDiagram X Y) wher
 /-- The leg of `underHomCocone` at `s : Y ⟶ Y'` sends `f : X ⟶ Y'` to `s⁻¹ f`. -/
 @[simp]
 lemma underHomCocone_ι_app_apply (X Y : C) (A : W.Under ⊤ Y) (f : X ⟶ A.right) :
-    (W.underHomCocone L X Y).ι.app A f =
+    ((MorphismProperty.underHomCocone W L X Y)).ι.app A f =
       (LeftFraction.mk (W := W) (X := X) (Y := Y) f A.hom A.prop).map L
         (Localization.inverts L W) :=
   rfl
@@ -101,16 +102,16 @@ lemma underHomCocone_ι_app_apply (X Y : C) (A : W.Under ⊤ Y) (f : X ⟶ A.rig
 omit [W.HasLeftCalculusOfFractions] in
 /-- The legs of any cocone on `underHomDiagram W X Y` identify two left fractions that are
 `LeftFractionRel`-related. -/
-private lemma cocone_app_eq_of_rel {X Y : C} (c : Cocone (W.underHomDiagram X Y))
+private lemma cocone_app_eq_of_rel {X Y : C} (c : Cocone ((MorphismProperty.underHomDiagram W X Y)))
     (A B : W.Under ⊤ Y) (f : X ⟶ A.right) (g : X ⟶ B.right)
     (h : LeftFractionRel (LeftFraction.mk (W := W) (X := X) (Y := Y) f A.hom A.prop)
       (LeftFraction.mk (W := W) (X := X) (Y := Y) g B.hom B.prop)) :
     c.ι.app A f = c.ι.app B g := by
   obtain ⟨Z, t₁, t₂, hs, hf, hW⟩ := h
   have h₁ := types_congr_hom
-    (c.w (Under.homMk (A := A) (B := Under.mk ⊤ (A.hom ≫ t₁) hW) t₁ rfl)) f
+    (c.w (MorphismProperty.Under.homMk (A := A) (B := MorphismProperty.Under.mk ⊤ (A.hom ≫ t₁) hW) t₁ rfl)) f
   have h₂ := types_congr_hom
-    (c.w (Under.homMk (A := B) (B := Under.mk ⊤ (A.hom ≫ t₁) hW) t₂ hs.symm)) g
+    (c.w (MorphismProperty.Under.homMk (A := B) (B := MorphismProperty.Under.mk ⊤ (A.hom ≫ t₁) hW) t₂ hs.symm)) g
   rw [← h₁, ← h₂]
   exact congrArg _ hf
 
@@ -123,9 +124,9 @@ The index category `Y/S` is filtered by
 `MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions`, so this exhibits the morphisms
 of `W⁻¹C` as a filtered colimit of morphisms of `C`. -/
 @[sga "4 VI 6.5"]
-noncomputable def isColimitUnderHomCocone (X Y : C) : IsColimit (W.underHomCocone L X Y) where
+noncomputable def isColimitUnderHomCocone (X Y : C) : IsColimit ((MorphismProperty.underHomCocone W L X Y)) where
   desc c := ↾fun g =>
-    c.ι.app (Under.mk ⊤ (Localization.exists_leftFraction L W g).choose.s
+    c.ι.app (MorphismProperty.Under.mk ⊤ (Localization.exists_leftFraction L W g).choose.s
       (Localization.exists_leftFraction L W g).choose.hs)
       (Localization.exists_leftFraction L W g).choose.f
   fac c A := by
@@ -135,10 +136,11 @@ noncomputable def isColimitUnderHomCocone (X Y : C) : IsColimit (W.underHomCocon
   uniq c m hm := by
     ext g
     refine (congrArg m (Localization.exists_leftFraction L W g).choose_spec).trans ?_
-    exact types_congr_hom (hm (Under.mk ⊤ (Localization.exists_leftFraction L W g).choose.s
+    exact types_congr_hom (hm (MorphismProperty.Under.mk ⊤ (Localization.exists_leftFraction L W g).choose.s
       (Localization.exists_leftFraction L W g).choose.hs))
       (Localization.exists_leftFraction L W g).choose.f
 
 end CategoryTheory.MorphismProperty
 
 end
+end Stacks

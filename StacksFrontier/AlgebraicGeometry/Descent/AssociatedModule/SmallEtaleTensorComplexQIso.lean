@@ -30,9 +30,10 @@ the proof of `AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_homology_tensor
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -55,9 +56,9 @@ def tensorComplexQIsoEtalePullback
     (P L : CochainComplex (EtaleModules B S hS) ℤ)
     (hP : Stacks.SheafOfModules.IsKFlat (smallEtaleRingedSite B S hS).O P)
     (P₁ L₁ : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
-    (hP₁ : Stacks.SheafOfModules.IsKFlat S.zariskiRingedSite.O P₁)
+    (hP₁ : Stacks.SheafOfModules.IsKFlat (AlgebraicGeometry.Scheme.zariskiRingedSite S).O P₁)
     (hP₁flat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := S.zariskiRingedSite.O) (P₁.X i))
+      (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) (P₁.X i))
     (eP : DerivedCategory.Q.obj ((etalePullbackComplex B S hS).obj P₁) ≅
       (DerivedCategory.Q.obj P : DerivedCategory (EtaleModules B S hS)))
     (eL : DerivedCategory.Q.obj ((etalePullbackComplex B S hS).obj L₁) ≅
@@ -65,7 +66,7 @@ def tensorComplexQIsoEtalePullback
     (DerivedCategory.Q.obj (((Stacks.SheafOfModules.Tensor.tensorComplex
         (smallEtaleRingedSite B S hS).O).obj P).obj L) : DerivedCategory (EtaleModules B S hS)) ≅
       DerivedCategory.Q.obj ((etalePullbackComplex B S hS).obj
-        (((Stacks.SheafOfModules.Tensor.tensorComplex S.zariskiRingedSite.O).obj P₁).obj L₁)) :=
+        (((Stacks.SheafOfModules.Tensor.tensorComplex (AlgebraicGeometry.Scheme.zariskiRingedSite S).O).obj P₁).obj L₁)) :=
   let T := Stacks.SheafOfModules.canonicalDerivedTensorProduct.{u + 1, u, u + 1}
     (smallEtaleRingedSite B S hS)
   (T.comparisonLeft P L hP).symm ≪≫
@@ -78,3 +79,4 @@ def tensorComplexQIsoEtalePullback
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

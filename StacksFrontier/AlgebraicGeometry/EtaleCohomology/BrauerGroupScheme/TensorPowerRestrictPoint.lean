@@ -166,7 +166,7 @@ schemes is an additive functor, being a left adjoint between abelian categories,
 comparison isomorphisms in `AlgebraicGeometry.restrictPoint` are composed with on either side. -/
 theorem restrictPoint_sum {V T S : Scheme.{u}} (ρ : V ⟶ T) (φ : T ⟶ S) (ψ : V ⟶ S)
     (w : ρ ≫ φ = ψ) {M : S.Modules} {κ : Type*} (s : Finset κ)
-    (q : κ → (Scheme.unitModule T ⟶ (Scheme.Modules.pullback φ).obj M)) :
+    (q : κ → (AlgebraicGeometry.Scheme.unitModule T ⟶ (Scheme.Modules.pullback φ).obj M)) :
     AlgebraicGeometry.restrictPoint ρ φ ψ w (∑ i ∈ s, q i)
       = ∑ i ∈ s, AlgebraicGeometry.restrictPoint ρ φ ψ w (q i) := by
   unfold AlgebraicGeometry.restrictPoint

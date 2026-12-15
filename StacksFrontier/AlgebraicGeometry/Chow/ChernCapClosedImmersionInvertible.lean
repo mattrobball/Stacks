@@ -103,7 +103,7 @@ underlying algebraic cycle: both are specified by the order of vanishing at the 
 each prime divisor and by zero at every other point. The two live in different cycle groups, the
 first graded `n - 1` from `dim_δ = n` and the second graded `k` from `dim_δ = k + 1`. -/
 theorem val_meromorphicDivisorCycle_eq_chernComponentCycle {V : Scheme.{u}} (q : V ⟶ C.S)
-    [LocallyOfFiniteType q] [IsIntegral V] [IsLocallyNoetherian V] {m : ℤ}
+    [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral V] [IsLocallyNoetherian V] {m : ℤ}
     (hm : schemeDeltaDimension C q = ((m + 1 : ℤ) : EInt)) {M : V.Modules}
     (hM : ∀ x : V, IsTrivializedNear M x) (s : M.presheaf.stalk (genericPoint V)) :
     ((meromorphicDivisorCycle C q hm hM s).val : AlgebraicCycle V ℤ) =
@@ -152,15 +152,15 @@ module, whose divisor cycle pushes forward to the chosen one by Stacks 02ST; the
 is isomorphic to the restriction of `p^*ℒ`, which does not move the divisor cycle; and the
 divisor cycles of two nonzero sections of one module have the same class, by Stacks 02SJ (2). -/
 theorem rationallyEquivalent_firstChernComponentCycleRule_pullbackComponentRule
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = ((k + 1 : ℤ) : EInt)) :
     RationallyEquivalent C (W.subschemeι ≫ sX) k
       (firstChernComponentCycleRule C sX k ((Scheme.Modules.pullback p).obj L) W hW hDim)
       (pullbackComponentRule C sX sY p hp k (firstChernComponentCycleRule C sY k L) W hW hDim) := by
   classical
   -- the two components and the isomorphism between them
-  have hWi : IsIntegral W.subscheme := hW
-  have hVi : IsIntegral (W.map p).subscheme := isIntegral_subscheme_map p W hW
+  have hWi : AlgebraicGeometry.IsIntegral W.subscheme := hW
+  have hVi : AlgebraicGeometry.IsIntegral (W.map p).subscheme := isIntegral_subscheme_map p W hW
   have _ : IsLocallyNoetherian W.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (W.subschemeι ≫ sX)
   have hDim' : schemeDeltaDimension C ((W.map p).subschemeι ≫ sY) = ((k + 1 : ℤ) : EInt) :=
@@ -187,7 +187,7 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_pullbackComponentRule
   have hσ : σ ≠ 0 := (exists_ne_zero_genericStalk
     (isTrivializedNear_of_isInvertible N (genericPoint (W.map p).subscheme))).choose_spec
   have hσbasis : IsStalkBasis N (genericPoint (W.map p).subscheme) σ :=
-    isStalkBasis_genericPoint_of_ne_zero (W.map p).subscheme N hσ
+    AlgebraicGeometry.isStalkBasis_genericPoint_of_ne_zero (W.map p).subscheme N hσ
   set τ := genericStalkPullback r N σ with hτdef
   have hτbasis : IsStalkBasis ((Scheme.Modules.pullback r).obj N)
       (genericPoint W.subscheme) τ := hσbasis.genericStalkPullback
@@ -199,11 +199,11 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_pullbackComponentRule
       (exists_ne_zero_genericStalk_of_isInvertible ((Scheme.Modules.pullback r).obj N))
   -- the transported section of the restriction of `p^*ℒ`
   set e := imageModuleIso p L W with hedef
-  set t := stalkLinearMap ((Scheme.Modules.pullback r).obj N)
+  set t := Root.AlgebraicGeometry.stalkLinearMap ((Scheme.Modules.pullback r).obj N)
     ((Scheme.Modules.pullback W.subschemeι).obj ((Scheme.Modules.pullback p).obj L)) e.hom
     (genericPoint W.subscheme) τ with htdef
   have ht : t ≠ 0 := fun h =>
-    hτ ((bijective_stalkLinearMap _ _ e.hom (genericPoint W.subscheme)).1
+    hτ ((AlgebraicGeometry.bijective_stalkLinearMap _ _ e.hom (genericPoint W.subscheme)).1
       (h.trans (map_zero _).symm))
   -- Step 1: Stacks 02SJ (2) — the rule's class is the class of the divisor of `t`
   have hstep1 : (QuotientAddGroup.mk
@@ -228,7 +228,7 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_pullbackComponentRule
         (fun x => isTrivializedNear_of_isInvertible _ x) τ =
       pullbackComponentRule C sX sY p hp k (firstChernComponentCycleRule C sY k L) W hW hDim := by
     let _ : Algebra (W.map p).subscheme.functionField W.subscheme.functionField :=
-      (dominantFunctionFieldMap r).toAlgebra
+      (AlgebraicGeometry.dominantFunctionFieldMap r).toAlgebra
     have hdeg :
         Module.finrank (W.map p).subscheme.functionField W.subscheme.functionField = 1 :=
       (finrank_functionField_eq_residueDegree r).trans

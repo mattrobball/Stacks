@@ -134,7 +134,7 @@ with a degree-`n` one is the whole group.
 
 For the symmetric algebra of a sheaf of modules this is the sheaf-level form of the statement that
 `Symⁿ⁺¹` is spanned by the products of a generator with `Symⁿ`. -/
-def IsGeneratedInDegreeOne (A : GradedAlgebra.{t, a} R) (W : Cᵒᵖ) : Prop :=
+def _root_.Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (W : Cᵒᵖ) : Prop :=
   ∀ (n : ℕ) (P : AddSubgroup ((A.piece (1 + (n : ℤ))).val.obj W)),
     (∀ (x : (A.piece 1).val.obj W) (y : (A.piece (n : ℤ)).val.obj W),
       (A.mul 1 n).app W x y ∈ P) → P = ⊤
@@ -143,12 +143,12 @@ def IsGeneratedInDegreeOne (A : GradedAlgebra.{t, a} R) (W : Cᵒᵖ) : Prop :=
 
 section GeneratedInDegreeOne
 
-variable {A B : GradedAlgebra.{t, a} R} {W : Cᵒᵖ}
+variable {A B : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} {W : Cᵒᵖ}
 
 /-- **Degreewise rigidity.** If `A` is generated in degree one over `W`, two homomorphisms out of
 `A` which agree in degree `n` and in degree one agree in degree `1 + n`, on the local sections
 over `W`. -/
-theorem apply_eq_of_isGeneratedInDegreeOne (hA : IsGeneratedInDegreeOne A W) (f g : Hom A B)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.apply_eq_of_isGeneratedInDegreeOne (hA : Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A W) (f g : Stacks.SheafOfModules.GradedAlgebra.Hom A B)
     (n : ℕ) (hn : f.app (n : ℤ) = g.app (n : ℤ)) (h1 : f.app 1 = g.app 1)
     (x : (A.piece (1 + (n : ℤ))).val.obj W) :
     (f.app (1 + (n : ℤ))).val.app W x = (g.app (1 + (n : ℤ))).val.app W x := by
@@ -179,8 +179,8 @@ theorem apply_eq_of_isGeneratedInDegreeOne (hA : IsGeneratedInDegreeOne A W) (f 
 which agree in degrees zero and one agree in every nonnegative degree.** This is the uniqueness
 input for extending an identification of the degree-zero and degree-one pieces of a graded
 algebra generated in degree one. -/
-theorem app_natCast_eq_of_isGeneratedInDegreeOne
-    (hA : ∀ W : Cᵒᵖ, IsGeneratedInDegreeOne A W) (f g : Hom A B)
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.app_natCast_eq_of_isGeneratedInDegreeOne
+    (hA : ∀ W : Cᵒᵖ, Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A W) (f g : Stacks.SheafOfModules.GradedAlgebra.Hom A B)
     (h0 : f.app 0 = g.app 0) (h1 : f.app 1 = g.app 1) (n : ℕ) :
     f.app (n : ℤ) = g.app (n : ℤ) := by
   induction n with
@@ -192,21 +192,21 @@ theorem app_natCast_eq_of_isGeneratedInDegreeOne
       apply PresheafOfModules.Hom.ext
       funext V
       ext x
-      exact apply_eq_of_isGeneratedInDegreeOne (hA V) f g n hn h1 x
+      exact Stacks.SheafOfModules.GradedAlgebra.apply_eq_of_isGeneratedInDegreeOne (hA V) f g n hn h1 x
 
 /-- **Homomorphisms out of an algebra generated in degree one are determined by their degree-zero
 and degree-one components**, once they are known to agree in the negative degrees. When the
 negative pieces of `A` vanish the last hypothesis is supplied by
 `CategoryTheory.Limits.IsZero.eq_of_src`. -/
-theorem Hom.ext_of_isGeneratedInDegreeOne
-    (hA : ∀ W : Cᵒᵖ, IsGeneratedInDegreeOne A W) {f g : Hom A B}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.Hom.ext_of_isGeneratedInDegreeOne
+    (hA : ∀ W : Cᵒᵖ, Stacks.SheafOfModules.GradedAlgebra.IsGeneratedInDegreeOne A W) {f g : Stacks.SheafOfModules.GradedAlgebra.Hom A B}
     (hneg : ∀ n : ℤ, n < 0 → f.app n = g.app n)
     (h0 : f.app 0 = g.app 0) (h1 : f.app 1 = g.app 1) : f = g := by
-  refine Hom.ext fun n => ?_
+  refine Stacks.SheafOfModules.GradedAlgebra.Hom.ext fun n => ?_
   rcases lt_or_ge n 0 with hlt | hge
   · exact hneg n hlt
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hge
-    exact app_natCast_eq_of_isGeneratedInDegreeOne hA f g h0 h1 m
+    exact Stacks.SheafOfModules.GradedAlgebra.app_natCast_eq_of_isGeneratedInDegreeOne hA f g h0 h1 m
 
 end GeneratedInDegreeOne
 

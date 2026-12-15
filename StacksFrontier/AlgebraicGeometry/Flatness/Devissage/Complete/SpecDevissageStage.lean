@@ -107,9 +107,10 @@ only found by instance synthesis for the first spelling.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -120,13 +121,13 @@ namespace AlgebraicGeometry
 /-- **The generic point of the fibre of a morphism with geometrically irreducible fibres.** The
 fibre is an irreducible space, and a scheme is a sober space, so it has a generic point. -/
 public def Scheme.Hom.fiberGenericPoint {X T : Scheme.{u}} (f : X ⟶ T)
-    [GeometricallyIrreducible f] (t : T) : f.fiber t := genericPoint _
+    [AlgebraicGeometry.GeometricallyIrreducible f] (t : T) : f.fiber t := genericPoint _
 
 /-- The fibre of a morphism with geometrically irreducible fibres is the closure of its generic
 point. -/
 public theorem Scheme.Hom.isGenericPoint_fiberGenericPoint {X T : Scheme.{u}} (f : X ⟶ T)
-    [GeometricallyIrreducible f] (t : T) :
-    IsGenericPoint (f.fiberGenericPoint t) Set.univ := genericPoint_spec _
+    [AlgebraicGeometry.GeometricallyIrreducible f] (t : T) :
+    IsGenericPoint ((fiberGenericPoint f t)) Set.univ := genericPoint_spec _
 
 /-- **The prime of `B` at a generic point of the fibre of `Spec B → Spec R` over a prime `q` is
 the extension `qB`**, for `R → B` smooth with geometrically irreducible fibres.
@@ -136,7 +137,7 @@ fibre contracts to `q`, and a point of `Spec B` contracting to `q` lies in the f
 specialization of the generic point and its prime is the larger one. -/
 public theorem asIdeal_fiberι_eq_map (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     [Algebra.Smooth A B]
-    [GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap A B)))] (q : Ideal A)
+    [AlgebraicGeometry.GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap A B)))] (q : Ideal A)
     [q.IsPrime]
     (ξ : (Spec.map (CommRingCat.ofHom (algebraMap A B))).fiber
       (⟨q, ‹q.IsPrime›⟩ : Spec (CommRingCat.of A)))
@@ -215,6 +216,7 @@ public theorem isIso_pullback_map_tilde_comp {B : Type u} [CommRing B]
 end AlgebraicGeometry
 
 namespace Module.DevissageStage
+open scoped _root_.Module
 
 variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
   [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R} [r.IsPrime]
@@ -332,17 +334,17 @@ public def toGeometricStage (st : Module.DevissageStage R S N r)
         ((AlgebraicGeometry.pushforwardTildeIso (CommRingCat.of st.B) (CommRingCat.of st.A)
           (CommRingCat.ofHom st.toLeft.toRingHom)).app
             (ModuleCat.of (CommRingCat.of st.A) st.M)).symm.hom
-  genericPoint := (Spec.map (CommRingCat.ofHom (algebraMap R st.B))).fiberGenericPoint
-    (⟨r, inferInstance⟩ : Spec (CommRingCat.of R))
-  genericPoint_spec := (Spec.map
-    (CommRingCat.ofHom (algebraMap R st.B))).isGenericPoint_fiberGenericPoint
-      (⟨r, inferInstance⟩ : Spec (CommRingCat.of R))
+  genericPoint := (AlgebraicGeometry.Scheme.Hom.fiberGenericPoint (Spec.map (CommRingCat.ofHom (algebraMap R st.B)))
+    (⟨r, inferInstance⟩ : Spec (CommRingCat.of R)))
+  genericPoint_spec := (AlgebraicGeometry.Scheme.Hom.isGenericPoint_fiberGenericPoint (Spec.map
+    (CommRingCat.ofHom (algebraMap R st.B)))
+      (⟨r, inferInstance⟩ : Spec (CommRingCat.of R)))
   genericFiber_isIso := by
     refine AlgebraicGeometry.isIso_pullback_map_tilde_comp _ _ _ _
       (Ideal.map (algebraMap R st.B) r) ?_ ?_
     · exact AlgebraicGeometry.asIdeal_fiberι_eq_map R st.B r _
-        ((Spec.map (CommRingCat.ofHom (algebraMap R st.B))).isGenericPoint_fiberGenericPoint
-          (⟨r, inferInstance⟩ : Spec (CommRingCat.of R)))
+        ((AlgebraicGeometry.Scheme.Hom.isGenericPoint_fiberGenericPoint (Spec.map (CommRingCat.ofHom (algebraMap R st.B)))
+          (⟨r, inferInstance⟩ : Spec (CommRingCat.of R))))
     · exact LinearMap.bijective_baseChange_comp _ st.alpha _
         (Finsupp.domLCongr (M := st.B) (R := st.B)
           (Equiv.ulift.{u, 0} (α := Fin st.multiplicity))) (LinearEquiv.refl st.B st.M) rfl
@@ -361,3 +363,4 @@ public theorem toGeometricStage_rank (st : Module.DevissageStage R S N r) (hdim)
 end Module.DevissageStage
 
 end
+end Stacks

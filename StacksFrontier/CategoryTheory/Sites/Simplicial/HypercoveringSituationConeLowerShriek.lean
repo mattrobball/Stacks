@@ -53,9 +53,10 @@ on the total site appear in it.
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.SimplicialSiteSituation
 
 universe u
 
@@ -126,3 +127,4 @@ theorem inverseImageComputesDerivedPushforward_of_quasiIso_lowerShriek
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

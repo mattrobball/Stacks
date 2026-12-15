@@ -33,29 +33,31 @@ quasi-compact because the stages are quasi-separated.
 * [Stacks Project, Tag 07V7](https://stacks.math.columbia.edu/tag/07V7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_FinitePresentationModuleFullness
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Pullbacks of presheaves on the big fppf site over `S`, as a high-priority shortcut. -/
 local instance (priority := high) hasPullback_presheaf_FinitePresentationModuleFullness
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (hL : HasSiteLimit B S hS D)
@@ -65,7 +67,7 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I]
 one is quasi-compact. -/
 theorem isQuasiCompactSpace_pullback_self {U X : AlgebraicSpaces B S hS} (g : U ⟶ X)
     (hU : IsQuasiCompactSpace B S hS U.obj) (hX : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
-    IsQuasiCompactSpace B S hS (pullback g.hom g.hom) := by
+    IsQuasiCompactSpace B S hS (Limits.pullback g.hom g.hom) := by
   have hg := isQuasiCompact_of_isQuasiCompactSpace B S hS hZ X.property hX hU g.hom
   exact isQuasiCompactSpace_source_of_isQuasiCompact B S hS U.property hU
     (isQuasiCompact_of_isPullback B S hS (IsPullback.of_hasPullback g.hom g.hom).flip hg)
@@ -90,12 +92,12 @@ and finitely presented `𝒪_Z`-modules `M`, `N`, every morphism between the inv
 limit is, at a later stage, the restriction of a morphism between the inverse images there. -/
 theorem exists_homRestrict_eq_of_isAffine_base {J : Type u} [Category.{u} J] [IsCofiltered J]
     (E : J ⥤ BigFppfOver B S hS) (c : Cone E)
-    (hE : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
+    (hE : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj j)))
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) {Z : AlgebraicSpaces B S hS}
     (w : ∀ k, schemeSpace (E.obj k) ⟶ Z)
     (hw : ∀ {k k' : J} (e : k ⟶ k'), schemeSpaceMap (E.map e) ≫ w k' = w k) (b : J)
     {M N : Modules.{u, u} B S hS Z.obj Z.property}
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (v : schemeSpace c.pt ⟶ Z) (hv : schemeSpaceMap (coneLeg B S hS E c b) ≫ w b = v)
     (χ : (modulePullback B S hS v).obj M ⟶ (modulePullback B S hS v).obj N) :
     ∃ (l : J) (e : l ⟶ b) (ψ : (modulePullback B S hS (w l)).obj M ⟶
@@ -237,7 +239,7 @@ variable {i : I} {U₀ : BigAffineFppf B S hS}
 
 /-- The kernel pair `U_l ×_{X_l} U_l` of the chart of a stage. -/
 noncomputable abbrev stageChartPair : AlgebraicSpaces B S hS :=
-  ⟨pullback (chartStageMap B S hS D hD U₀ f₀ C l).hom (chartStageMap B S hS D hD U₀ f₀ C l).hom,
+  ⟨Limits.pullback (chartStageMap B S hS D hD U₀ f₀ C l).hom (chartStageMap B S hS D hD U₀ f₀ C l).hom,
     isAlgebraicSpace_pullback B S hS _ _ (schemeSpace (C.siteDiagram.obj l)).property
       (schemeSpace (C.siteDiagram.obj l)).property (hD l.left)⟩
 
@@ -627,7 +629,7 @@ theorem exists_homRestrict_eq_limitProjection
     (hQs : ∀ i, IsAbsolutelyQuasiSeparated B S hS hZ (D.obj i)) (i : I)
     {M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
       (stageAlgebraicSpace B S hS D hD i).property}
-    (hM : M.IsFinitePresentationOnSite) (hN : N.IsFinitePresentationOnSite)
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsFinitePresentationOnSite N))
     (φ : (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).obj M ⟶
       (modulePullback B S hS (limitSpaceProjection B S hS D hL hD i)).obj N) :
     ∃ (j : I) (e : j ⟶ i) (ψ : (modulePullback B S hS (stageTransition B S hS D hD e)).obj M ⟶
@@ -699,3 +701,4 @@ theorem exists_homRestrict_eq_limitProjection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

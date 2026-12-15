@@ -72,16 +72,18 @@ functions of the same scheme.
 * [Stacks Project, Tag 08VF](https://stacks.math.columbia.edu/tag/08VF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-! ### The site functor and its left adjoint -/
 
@@ -91,7 +93,7 @@ inclusion of the opens of `X₀` into the small étale site of the scheme `X₀`
 inverse of the equivalence of that site with the small étale site of `yoneda.obj T`. -/
 noncomputable def representedOpensToSmallEtale :
     ((BigFppfOver.toScheme B S hS).obj T).Opens ⥤ SmallEtale B S hS (yoneda.obj T) :=
-  _root_.AlgebraicGeometry.SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
+  SmallEtale.opensToSmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property ⋙
     (representedSmallEtaleEquivalence B S hS T).inverse
 
@@ -100,7 +102,7 @@ to the small étale site of `X₀`, where its image is open. -/
 noncomputable def representedImageOpenFunctor :
     SmallEtale B S hS (yoneda.obj T) ⥤ ((BigFppfOver.toScheme B S hS).obj T).Opens :=
   (representedSmallEtaleEquivalence B S hS T).functor ⋙
-    _root_.AlgebraicGeometry.SmallEtale.imageOpenFunctor (associatedBigEtaleSite B)
+    SmallEtale.imageOpenFunctor (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property
 
 /-- **The image open is left adjoint to the site functor of `ε`**: the composite of the
@@ -109,7 +111,7 @@ the scheme `X₀` (openness of étale morphisms, Stacks 03WT). -/
 noncomputable def representedImageOpenAdjunction :
     representedImageOpenFunctor B S hS T ⊣ representedOpensToSmallEtale B S hS T :=
   (representedSmallEtaleEquivalence B S hS T).toAdjunction.comp
-    (_root_.AlgebraicGeometry.SmallEtale.imageOpenAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.imageOpenAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property)
 
 /-- The site functor of `ε` is continuous: it is the composite of two continuous functors. -/
@@ -118,12 +120,12 @@ instance isContinuous_representedOpensToSmallEtale :
       (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T))
       (SmallEtale.topology B S hS (yoneda.obj T)) :=
   Functor.isContinuous_comp _ _ _
-    (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property) _
 
 /-! ### The morphism of topoi -/
 
-open CategoryTheory.Adjunction in
+open _root_.CategoryTheory.Adjunction in
 /-- The direct image of sheaves of sets along the site functor of `ε` has a left adjoint, by
 Stacks 08NH: the sheafification of restriction along the image-open functor. -/
 instance isRightAdjoint_representedOpensToSmallEtale_sheafPushforward :
@@ -131,12 +133,12 @@ instance isRightAdjoint_representedOpensToSmallEtale_sheafPushforward :
       (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T))
       (SmallEtale.topology B S hS (yoneda.obj T))).IsRightAdjoint := by
   obtain ⟨⟨adj⟩, -⟩ :=
-    nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
+    CategoryTheory.Adjunction.nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
       (Type (u + 1)) (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T))
       (SmallEtale.topology B S hS (yoneda.obj T)) (representedImageOpenAdjunction B S hS T)
   exact adj.isRightAdjoint
 
-open CategoryTheory.Adjunction in
+open _root_.CategoryTheory.Adjunction in
 /-- **The inverse image `ε⁻¹` of sheaves of sets is left exact.**  By Stacks 08NH it is the
 sheafification of restriction along the left adjoint image-open functor, and both restriction
 and sheafification are left exact. -/
@@ -145,7 +147,7 @@ instance preservesFiniteLimits_representedOpensToSmallEtale_sheafPullback :
       (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T))
       (SmallEtale.topology B S hS (yoneda.obj T))) := by
   obtain ⟨⟨adj⟩, _, -⟩ :=
-    nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
+    CategoryTheory.Adjunction.nonempty_adjunction_preservesFiniteLimits_isRightAdjoint_and_iso_sheafPushforwardCocontinuous
       (Type (u + 1)) (Opens.grothendieckTopology ((BigFppfOver.toScheme B S hS).obj T))
       (SmallEtale.topology B S hS (yoneda.obj T)) (representedImageOpenAdjunction B S hS T)
   exact preservesFiniteLimits_of_natIso (adj.leftAdjointUniq
@@ -217,7 +219,7 @@ noncomputable def representedZariskiSharp :
           (SmallEtale.topology B S hS (yoneda.obj T))).obj
         (smallEtaleStructureSheafULift B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) :=
   ObjectProperty.homMk (Functor.whiskerRight
-    (_root_.AlgebraicGeometry.SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
+    (SmallEtale.commRingStructureMap (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj T) T.left.property).hom
     SheafOfModules.commRingCatULift.{u, u + 1})
 
@@ -226,7 +228,7 @@ identification `𝒪_{X₀}(W) = Γ(W, 𝒪_W)`. -/
 @[simp]
 theorem representedZariskiSharp_hom_app (W : ((BigFppfOver.toScheme B S hS).obj T).Opens) :
     (representedZariskiSharp B S hS T).hom.app (op W) =
-      SheafOfModules.commRingCatULift.{u, u + 1}.map (Scheme.Opens.topIso W).inv :=
+      SheafOfModules.commRingCatULift.{u, u + 1}.map (AlgebraicGeometry.Scheme.Opens.topIso W).inv :=
   rfl
 
 /-- **`ε : (X_étale, 𝒪_X) ⟶ (X₀,Zar, 𝒪_{X₀})` as a morphism of ringed topoi**, for the
@@ -287,7 +289,7 @@ theorem representedToZariskiRingedToposHom_fSharp_app_apply
     (W : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (x : (representedZariskiRingedTopos B S hS T).O.obj.obj (op W)) :
     (representedToZariskiRingedToposHom B S hS T).fSharp.hom.app (op W) x =
-      (SheafOfModules.commRingCatULift.{u, u + 1}.map (Scheme.Opens.topIso W).inv) x :=
+      (SheafOfModules.commRingCatULift.{u, u + 1}.map (AlgebraicGeometry.Scheme.Opens.topIso W).inv) x :=
   rfl
 
 /-- **The inverse-image form of `ε♯`.**  The structure map
@@ -318,3 +320,4 @@ theorem representedToZariskiRingedToposHom_fSharpInverseImage :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

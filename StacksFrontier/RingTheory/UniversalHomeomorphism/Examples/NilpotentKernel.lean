@@ -30,6 +30,7 @@ fields, and these hypotheses are stable under base change.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 /-- A surjective ring map `φ : R → S` whose kernel is locally nilpotent induces a homeomorphism
@@ -90,3 +91,4 @@ theorem RingHom.isHomeomorph_comap_and_residueFieldMap_bijective_and_baseChange_
       letI := Algebra.TensorProduct.rightAlgebra (R := R) (A := R') (B := S)
       Algebra.IsPushout.surjective_and_ker_le_nilradical_of_surjective
         (R := R) (S := S) (R' := R') (S' := R' ⊗[R] S) hsurj hker⟩
+end Stacks

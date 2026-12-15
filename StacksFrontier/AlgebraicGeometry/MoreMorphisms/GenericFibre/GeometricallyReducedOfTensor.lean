@@ -21,6 +21,7 @@ If `K̄` is an algebraic closure of a field `K` and `L ⊗[K] K̄` is a domain, 
 * [Stacks Project, Tag 030V](https://stacks.math.columbia.edu/tag/030V)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -28,6 +29,7 @@ open scoped TensorProduct
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- If `K̄` is an algebraic closure of `K` and `L ⊗[K] K̄` is a domain, then `L` is geometrically
 reduced over `K`. -/
@@ -44,3 +46,4 @@ theorem isGeometricallyReduced_of_isDomain_tensor_isAlgClosure (K : Type u) [Fie
 end Algebra
 
 end
+end Stacks

@@ -94,12 +94,14 @@ quasi-separated, is not an extra assumption but a consequence of Nagata-ness; si
 * [Stacks Project, Tag 0BXR](https://stacks.math.columbia.edu/tag/0BXR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.Normalization (finite_irreducibleComponents_of_isNagataScheme)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -108,11 +110,11 @@ universe u
 /-- Finiteness of the structural morphism of the relative normalization, from finiteness of the
 integral closures on affine charts of the base. -/
 theorem isFinite_fromNormalization_of_module_finite
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f]
     (H : ∀ U : Y.affineOpens, letI := (f.app U.val).hom.toAlgebra
       Module.Finite Γ(Y, U.val) (integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val))) :
-    IsFinite f.fromNormalization := by
-  rw [isFinite_iff]
+    AlgebraicGeometry.IsFinite f.fromNormalization := by
+  rw [AlgebraicGeometry.isFinite_iff]
   refine ⟨inferInstance, fun U hU => ?_⟩
   let := (f.app U).hom.toAlgebra
   rw [f.fromNormalization_app hU, CommRingCat.hom_comp]
@@ -123,11 +125,11 @@ theorem isFinite_fromNormalization_of_module_finite
 
 /-- A section of a reduced scheme that vanishes at every generic point of the scheme lying in its
 domain of definition is zero. -/
-private theorem eq_zero_of_evaluation_genericPoints_eq_zero {X : Scheme.{u}} [IsReduced X]
+private theorem eq_zero_of_evaluation_genericPoints_eq_zero {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsReduced X]
     {U : X.Opens} (s : Γ(X, U))
     (hs : ∀ (η : genericPoints X) (hη : η.val ∈ U), X.evaluation U η.val hη s = 0) :
     s = 0 := by
-  refine eq_zero_of_basicOpen_eq_bot s ((Opens.not_nonempty_iff_eq_bot _).mp fun h => ?_)
+  refine AlgebraicGeometry.eq_zero_of_basicOpen_eq_bot s ((Opens.not_nonempty_iff_eq_bot _).mp fun h => ?_)
   obtain ⟨η, hηs, hη⟩ := (dense_iff_closure_eq.mpr genericPoints.closure).inter_open_nonempty _
     (X.basicOpen s).isOpen h
   exact (X.evaluation_eq_zero_iff_notMem_basicOpen η (X.basicOpen_le s hηs) s).mp
@@ -135,8 +137,8 @@ private theorem eq_zero_of_evaluation_genericPoints_eq_zero {X : Scheme.{u}} [Is
 
 /-- Evaluating sections over an affine open at a point of it is essentially of finite type: it is
 the germ map, a localization, followed by the surjection onto the residue field. -/
-private theorem essFiniteType_evaluation {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) :
+private theorem essFiniteType_evaluation {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : X) (hx : x ∈ U) :
     (X.evaluation U x hx).hom.EssFiniteType := by
   let := (X.presheaf.germ U x hx).hom.toAlgebra
   have := hU.isLocalization_stalk ⟨x, hx⟩
@@ -147,7 +149,7 @@ private theorem essFiniteType_evaluation {X : Scheme.{u}} {U : X.Opens}
 
 /-- The residue field extension is finitely generated as soon as the residue field map is
 essentially of finite type. -/
-private theorem fg_top_of_essFiniteType_residueFieldMap {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+private theorem fg_top_of_essFiniteType_residueFieldMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
     (h : (f.residueFieldMap x).hom.EssFiniteType) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     (⊤ : IntermediateField (S.residueField (f x)) (X.residueField x)).FG := by
@@ -162,13 +164,13 @@ field extension at every generic point of an irreducible component of `X` is fin
 and `S` is Nagata, then the normalization of `S` in `X` is finite over `S`. -/
 @[stacks 0AVK]
 theorem isFinite_fromNormalization
-    {X S : Scheme.{u}} (f : X ⟶ S) (hS : IsNagataScheme S)
-    [QuasiCompact f] [QuasiSeparated f] [IsReduced X]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (hS : IsNagataScheme S)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (hκ : ∀ x : genericPoints X,
       letI := (f.residueFieldMap x.val).hom.toAlgebra
       (⊤ : IntermediateField (S.residueField (f x.val)) (X.residueField x.val)).FG) :
-    IsFinite f.fromNormalization := by
+    AlgebraicGeometry.IsFinite f.fromNormalization := by
   refine isFinite_fromNormalization_of_module_finite f fun U => ?_
   let := (f.app U.val).hom.toAlgebra
   have hR : IsNagataRing Γ(S, U.val) := hS.isNagataRing_sections U
@@ -189,7 +191,7 @@ theorem isFinite_fromNormalization
     have : Algebra.EssFiniteType Γ(S, U.val) (X.residueField η.val.val) := by
       change ((X.evaluation (f ⁻¹ᵁ U.val) η.val.val η.property).hom.comp
           (f.app U.val).hom).EssFiniteType
-      rw [← CommRingCat.hom_comp, ← Scheme.evaluation_naturality f η.val.val η.property]
+      rw [← CommRingCat.hom_comp, ← AlgebraicGeometry.Scheme.evaluation_naturality f η.val.val η.property]
       let := (f.residueFieldMap η.val.val).hom.toAlgebra
       exact (essFiniteType_evaluation U.property (f η.val.val) η.property).comp
         (IntermediateField.fg_top_iff.mp (hκ η.val))
@@ -206,38 +208,39 @@ theorem isFinite_fromNormalization
 /-- **Stacks Project, Tag 03GR.** Let `f : X ⟶ S` be of finite type with `X` reduced and `S`
 Nagata. Then the normalization of `S` in `X` is finite over `S`. -/
 @[stacks 03GR]
-theorem isFinite_fromNormalization_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    (hS : IsNagataScheme S) [LocallyOfFiniteType f] [QuasiCompact f] [IsReduced X] :
-    haveI : IsLocallyNoetherian S :=
+theorem isFinite_fromNormalization_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    (hS : IsNagataScheme S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsReduced X] :
+    haveI : AlgebraicGeometry.IsLocallyNoetherian S :=
       ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme S).mp hS).1
-    IsFinite f.fromNormalization := by
-  have : IsLocallyNoetherian S :=
+    AlgebraicGeometry.IsFinite f.fromNormalization := by
+  have : AlgebraicGeometry.IsLocallyNoetherian S :=
     ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme S).mp hS).1
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   refine isFinite_fromNormalization f hS (fun U hU => ?_) fun x => ?_
-  · have : IsNoetherian U :=
+  · have : AlgebraicGeometry.IsNoetherian U :=
       { toIsLocallyNoetherian := inferInstance
         toCompactSpace := isCompact_iff_compactSpace.mp hU }
-    exact finite_irreducibleComponents_of_isNoetherian
+    exact AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian
   · exact fg_top_of_essFiniteType_residueFieldMap f x.val
-      (RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f x.val))
+      (RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x.val))
 
 /-! ### The normalization of a Nagata scheme -/
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- The normalization morphism of a Nagata scheme is finite.
 
 The finiteness hypothesis on the irreducible components of the quasi-compact opens serves only
 to form the normalization morphism, and is itself a consequence of the Nagata hypothesis; see
 `AlgebraicGeometry.Scheme.isFinite_normalization_of_isNagataScheme`. -/
-theorem isFinite_normalization {X : Scheme.{u}} (hNagata : IsNagataScheme X)
+theorem isFinite_normalization {X : AlgebraicGeometry.Scheme.{u}} (hNagata : IsNagataScheme X)
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
-    IsFinite (X.normalization hX) := by
+    AlgebraicGeometry.IsFinite ((normalization X hX)) := by
   let f := fromGenericPointResidueFields X
-  let : QuasiCompact f := quasiCompactFromGenericPointResidueFields X hX
-  let : QuasiSeparated f := quasiSeparatedFromGenericPointResidueFields X
-  change IsFinite f.fromNormalization
+  let : AlgebraicGeometry.QuasiCompact f := quasiCompactFromGenericPointResidueFields X hX
+  let : AlgebraicGeometry.QuasiSeparated f := quasiSeparatedFromGenericPointResidueFields X
+  change AlgebraicGeometry.IsFinite f.fromNormalization
   refine isFinite_fromNormalization f hNagata
     (genericPointResidueSpectrum_finite_irreducibleComponents X) fun x => ?_
   exact fg_top_of_essFiniteType_residueFieldMap f x.val (RingHom.FiniteType.of_surjective _
@@ -250,8 +253,8 @@ A Nagata scheme is locally Noetherian, so each of its quasi-compact opens is a N
 and has finitely many irreducible components; the Nagata hypothesis therefore both forms the
 normalization morphism and makes it finite. -/
 @[stacks 035S]
-theorem isFinite_normalization_of_isNagataScheme {X : Scheme.{u}} (hNagata : IsNagataScheme X) :
-    IsFinite (X.normalization (finite_irreducibleComponents_of_isNagataScheme X hNagata)) :=
+theorem isFinite_normalization_of_isNagataScheme {X : AlgebraicGeometry.Scheme.{u}} (hNagata : IsNagataScheme X) :
+    AlgebraicGeometry.IsFinite ((normalization X (finite_irreducibleComponents_of_isNagataScheme X hNagata))) :=
   isFinite_normalization hNagata _
 
 end Scheme
@@ -263,9 +266,9 @@ locally of finite type over a field is finite.
 
 The tag is withheld: part (1) also asserts that the normalization is a disjoint union of normal
 irreducible locally algebraic schemes, which is not proved here. -/
-theorem isFinite_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] :
-    IsFinite (normalizationOverField k p) :=
+theorem isFinite_normalizationOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] :
+    AlgebraicGeometry.IsFinite (normalizationOverField k p) :=
   Scheme.isFinite_normalization (isNagataScheme_of_locallyOfFiniteType_over_field k p)
     (finite_irreducibleComponents_of_locallyOfFiniteType k p)
 
@@ -273,16 +276,17 @@ theorem isFinite_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
 locally of finite type over a field is dominant.
 
 The tag is withheld for the same reason as for `isFinite_normalizationOverField`. -/
-theorem isDominant_normalizationOverField (k : Type u) [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] :
-    IsDominant (normalizationOverField k p) := by
+theorem isDominant_normalizationOverField (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] :
+    AlgebraicGeometry.IsDominant (normalizationOverField k p) := by
   let f := Scheme.fromGenericPointResidueFields X
   let hX := finite_irreducibleComponents_of_locallyOfFiniteType k p
-  let : QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields X hX
-  let : QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields X
-  change IsDominant f.fromNormalization
+  let : AlgebraicGeometry.QuasiCompact f := Scheme.quasiCompactFromGenericPointResidueFields X hX
+  let : AlgebraicGeometry.QuasiSeparated f := Scheme.quasiSeparatedFromGenericPointResidueFields X
+  change AlgebraicGeometry.IsDominant f.fromNormalization
   exact Stacks.AlgebraicGeometry.Normalization.isDominant_fromNormalization f
 
 end AlgebraicGeometry
 
 end
+end Stacks

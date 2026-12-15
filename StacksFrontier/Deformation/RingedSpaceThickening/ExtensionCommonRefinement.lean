@@ -111,11 +111,12 @@ is not asked for again.
 * [Stacks Project, Tag 08U8](https://stacks.math.columbia.edu/tag/08U8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open CategoryTheory.Presheaf (fibreProduct fibreProductFst fibreProductSnd
+open _root_.Stacks.CategoryTheory.Presheaf (fibreProduct fibreProductFst fibreProductSnd
   isPullback_fibreProduct)
 open Stacks.Sites.Conormal (IdealRestriction conormalSheaf kernelIdeal kernelIdeal_le_comap
   hom_of_comp_eq)
@@ -144,7 +145,7 @@ instance isLocallySurjective_generatorsMap (P : AlgebraSquareZeroExtension f G) 
     P.reduction.hom).mp P.reduction_surjective
 
 variable (P : AlgebraSquareZeroExtension f G)
-  {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
 
 /-- **An extension read as a presented extension** for a prescribed family of generators
@@ -222,14 +223,14 @@ end AlgebraSquareZeroExtension
 
 section CommonRefinement
 
-variable (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+variable (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
   (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
   (P : AlgebraSquareZeroExtension f G)
 
 /-- **The common refinement `ℰ ×_{𝒪_X} 𝒪_{X'}` of a family of generators and an extension**: the
 family of generators whose sections are the pairs of a section of `ℰ` and a section of `𝒪_{X'}`
 with the same image in `𝒪_X`. -/
-abbrev commonRefinementGenerators : Functor (Opens X.carrier)ᵒᵖ (Type u) :=
+abbrev commonRefinementGenerators : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u) :=
   fibreProduct α P.generatorsMap
 
 /-- The map `ℰ ×_{𝒪_X} 𝒪_{X'} ⟶ 𝒪_X` of the common refinement: either projection followed by the
@@ -328,7 +329,7 @@ variable (P₁ P₂ : AlgebraSquareZeroExtension f G)
 /-- **The common refinement `𝒪_{X'₁} ×_{𝒪_X} 𝒪_{X'₂}` of two square-zero extensions**, as a
 family of generators of `𝒪_X`: the family underlying the first extension, refined by adjoining
 the second. -/
-abbrev pairRefinementGenerators : Functor (Opens X.carrier)ᵒᵖ (Type u) :=
+abbrev pairRefinementGenerators : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u) :=
   commonRefinementGenerators P₁.generators P₁.generatorsMap P₂
 
 /-- The map `𝒪_{X'₁} ×_{𝒪_X} 𝒪_{X'₂} ⟶ 𝒪_X` of the common refinement of two extensions. -/
@@ -411,7 +412,7 @@ variable (P₁ P₂ P₃ : AlgebraSquareZeroExtension f G)
 
 /-- **The common refinement of three square-zero extensions**, as a family of generators of
 `𝒪_X`: the common refinement of the first two, refined again by adjoining the third. -/
-abbrev tripleRefinementGenerators : Functor (Opens X.carrier)ᵒᵖ (Type u) :=
+abbrev tripleRefinementGenerators : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u) :=
   commonRefinementGenerators (pairRefinementGenerators P₁ P₂) (pairRefinementMap P₁ P₂) P₃
 
 /-- The map to `𝒪_X` of the common refinement of three extensions. -/
@@ -561,3 +562,4 @@ end Triple
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

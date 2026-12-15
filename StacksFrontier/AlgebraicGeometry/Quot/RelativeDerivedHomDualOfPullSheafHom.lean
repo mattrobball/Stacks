@@ -27,11 +27,13 @@ as hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DKY, from its inputs and Stacks 08JF**: granted Stacks 0DKB, Stacks 0DKX,
 Stacks 0DKS (2) and the invertibility of the map of Stacks 08JF for perfect sources, the natural
@@ -48,3 +50,4 @@ theorem relativeDerivedHomDualExistsNaturalCompatible
     (pullSheafHomPerfectSystemIso_of_pullSheafHomComparisonIsIso B S hS hH)
 
 end AlgebraicGeometry.Space
+end Stacks

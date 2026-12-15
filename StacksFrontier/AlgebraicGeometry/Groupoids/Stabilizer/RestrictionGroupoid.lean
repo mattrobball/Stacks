@@ -24,9 +24,10 @@ generalized points is the full subgroupoid induced along `g`.
 * [Stacks Project, Tag 02VB](https://stacks.math.columbia.edu/tag/02VB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
@@ -371,3 +372,4 @@ noncomputable def restrict {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

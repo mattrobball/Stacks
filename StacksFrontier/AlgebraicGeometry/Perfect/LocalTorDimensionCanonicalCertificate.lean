@@ -40,13 +40,15 @@ both spellings of the category of `𝒪_X`-modules are the same type.
 * [Stacks Project, Tag 08C9](https://stacks.math.columbia.edu/tag/08C9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace StrictlyPerfect _root_.AlgebraicGeometry
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### The two spellings of restriction to an open subspace -/
 
@@ -120,3 +122,4 @@ end Local
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -342,11 +342,11 @@ both `⊤` and the trade is free, while in general it is a transport along
 `ι ⁻¹ᵁ (ι ''ᵁ Z) = Z`, which holds for an open immersion but not definitionally. -/
 public theorem twistMap_pullbackSectionOn (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
     (T : (AlgebraicGeometry.Proj 𝒜).Opens)
-    (a : (twistingSheaf 𝒜 n).val.obj (op T)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n).val.obj (op T)) :
     (twistMap 𝒜 ℬ ψ n).val.app (op ((mapHom 𝒜 ℬ ψ) ⁻¹ᵁ T))
-        (PullbackUnit.pullbackSectionOn (mapHom 𝒜 ℬ ψ) (twistingSheaf 𝒜 n) T a) =
+        (PullbackUnit.pullbackSectionOn (mapHom 𝒜 ℬ ψ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) T a) =
       ((Scheme.Modules.restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι).hom.app
-          (twistingSheaf ℬ n)).val.app (op ((mapHom 𝒜 ℬ ψ) ⁻¹ᵁ T))
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).val.app (op ((mapHom 𝒜 ℬ ψ) ⁻¹ᵁ T))
         ((twistPushforwardMap 𝒜 ℬ ψ n).val.app (op T) a) :=
   PullbackUnit.val_app_eq_of_eq (unit_comp_map_twistMap 𝒜 ℬ ψ n) T a
 

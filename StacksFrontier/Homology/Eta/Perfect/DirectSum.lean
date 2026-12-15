@@ -88,7 +88,7 @@ own section headers.
 
 section ReducedDirectSumIdeal
 
-open CategoryTheory TensorProduct EtaPow
+open CategoryTheory TensorProduct _root_.Stacks.EtaPow
 
 noncomputable section
 
@@ -495,7 +495,7 @@ section
 noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits Stacks.EtaComplex.FractionalPowerBockstein
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.EtaComplex.FractionalPowerBockstein
 open scoped TensorProduct
 
 universe u v
@@ -593,7 +593,7 @@ section
 noncomputable section
 
 
-open CategoryTheory Stacks.EtaComplex.FractionalPowerBockstein
+open _root_.CategoryTheory Stacks.EtaComplex.FractionalPowerBockstein
 open scoped TensorProduct
 
 universe u v
@@ -1545,7 +1545,7 @@ private theorem exists_boundary_baseChange_atPrime {A : Type u} [CommRing A]
   let eQ := TensorProduct.piScalarRight A D D (Fin (C.rank (i + 1)))
   have he (x) : eQ ((C.d i).mulVecLin.baseChange D x) =
       ((C.d i).map (algebraMap A D)).mulVecLin (eP x) :=
-    LinearMap.congr_fun (_root_.piScalarRight_mulVec (C.d i)) x
+    LinearMap.congr_fun (piScalarRight_mulVec (C.d i)) x
   obtain ⟨z, w, hz⟩ := exists_boundary_atPrime C f hf p hE i (eP m) (eQ n) (by
     rw [← he, hm, map_smul])
   refine ⟨eP.symm z, eQ.symm w, eQ.injective ?_⟩
@@ -1978,7 +1978,7 @@ private theorem identifiesDirectSum_graph_baseChange_iff {A B : Type u} [CommRin
     (TensorProduct.piScalarRight A B B (Fin (C.rank (i + 1))))
     (TensorProduct.piScalarRight A B B (Fin (C.rank (i + 1))))
     (fun z => graphMap_baseChange_comm f (C.d i).mulVecLin _ _ _
-      (fun x => LinearMap.congr_fun (_root_.piScalarRight_mulVec (C.d i)) x) z)
+      (fun x => LinearMap.congr_fun (piScalarRight_mulVec (C.d i)) x) z)
 
 /-- **The universal property of the degreewise obstruction ideal is insensitive to flat base
 change.**  Let `A → B` be flat, let `f ∈ A` be a nonzerodivisor and let `M^•` be a bounded

@@ -55,14 +55,16 @@ of the example by definition.
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u v
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Groupoids
 
@@ -104,7 +106,7 @@ private def sheafifyProductCoequalizerIso
 /-- The functor of points restricted along a functor into `S`-schemes turns a product of
 `S`-schemes into a product of presheaves. -/
 private def pointsProductIso
-    {C : Type v} [Category.{u} C] {S : Scheme.{u}} (F : C ⥤ Over S) (Y Z : Over S) :
+    {C : Type v} [Category.{u} C] {S : AlgebraicGeometry.Scheme.{u}} (F : C ⥤ Over S) (Y Z : Over S) :
     (points F Y ⨯ points F Z) ≅ points F (Y ⨯ Z) := by
   let W : ((Over S)ᵒᵖ ⥤ Type _) ⥤ (Cᵒᵖ ⥤ Type _) :=
     (Functor.whiskeringLeft Cᵒᵖ (Over S)ᵒᵖ (Type _)).obj F.op
@@ -154,12 +156,12 @@ private def zeroFiberTensorAlgEquiv :
 relation has empty base change to the origin of the base. -/
 private lemma puncturedZeroPullbackIsEmpty :
     IsEmpty ↑(pullback ((puncturedCover K).ι ≫ coverMap k K)
-      (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k))))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k))))) := by
   let f := (puncturedCover K).ι ≫ coverMap k K
-  let g := Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))
   let D : (base k).Opens := PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k)
   have hpre : (coverMap k K) ⁻¹ᵁ D = puncturedCover K := by
-    change (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k K)))) ⁻¹ᵁ
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k K)))) ⁻¹ᵁ
         PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k) =
       PrimeSpectrum.basicOpen (Polynomial.X : Polynomial K)
     rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
@@ -167,32 +169,32 @@ private lemma puncturedZeroPullbackIsEmpty :
     rfl
   have hpre' : f ⁻¹ᵁ D = ⊤ := by
     change ((puncturedCover K).ι ≫ coverMap k K) ⁻¹ᵁ D = ⊤
-    rw [Scheme.Hom.comp_preimage, hpre, (puncturedCover K).ι_preimage_self]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hpre, (puncturedCover K).ι_preimage_self]
   have hf : Set.range f ⊆ D := by
     rintro x ⟨y, rfl⟩
     have hy : y ∈ f ⁻¹ᵁ D := by rw [hpre']; trivial
-    rw [Scheme.Hom.mem_preimage] at hy
+    rw [AlgebraicGeometry.Scheme.Hom.mem_preimage] at hy
     exact hy
   have hg : g ⁻¹ᵁ D = ⊥ := by
-    change (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))) ⁻¹ᵁ
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))) ⁻¹ᵁ
       PrimeSpectrum.basicOpen (Polynomial.X : Polynomial k) = ⊥
     rw [AlgebraicGeometry.SpecMap_preimage_basicOpen]
     simp
     rfl
-  refine Scheme.isEmpty_pullback f g (Set.disjoint_left.2 ?_)
+  refine AlgebraicGeometry.Scheme.isEmpty_pullback f g (Set.disjoint_left.2 ?_)
   rintro _ ⟨x, rfl⟩ ⟨y, hy⟩
   have hyD : y ∈ g ⁻¹ᵁ D := by
-    rw [Scheme.Hom.mem_preimage, hy]
+    rw [AlgebraicGeometry.Scheme.Hom.mem_preimage, hy]
     exact hf ⟨x, rfl⟩
   simp [hg] at hyD
 
 /-- The origin of the base, as a scheme over the base. -/
 abbrev zeroBaseOverBase : Over (base k) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k))))
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k))))
 
 /-- The origin of the chart, `Spec K`, as a scheme over the base. -/
 abbrev zeroCoverOverBase : Over (base k) :=
-  Over.mk (Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))))
+  Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))))
 
 /-- The fibre of the chart over the origin of the base is `Spec K`. -/
 private def zeroFiberSchemeIso :
@@ -201,23 +203,23 @@ private def zeroFiberSchemeIso :
     letI : Algebra (Polynomial K) K := (Polynomial.evalRingHom (0 : K)).toAlgebra
     letI : IsScalarTower k (Polynomial K) K := zeroFiberIsScalarTower k K rfl
     pullback (coverMap k K)
-      (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))) ≅ Spec (.of K) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))) ≅ AlgebraicGeometry.Spec (.of K) := by
   letI : Algebra (Polynomial k) (Polynomial K) := Polynomial.algebra k K
   letI : Algebra (Polynomial k) k := (Polynomial.evalRingHom (0 : k)).toAlgebra
   letI : Algebra (Polynomial K) K := (Polynomial.evalRingHom (0 : K)).toAlgebra
   letI : IsScalarTower k (Polynomial K) K := zeroFiberIsScalarTower k K rfl
   let f := coverMap k K
-  let g := Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))
-  let f' := Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K)))
-  let g' := Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) k))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))
+  let f' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K)))
+  let g' := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) k))
   have hf : f = f' := by
-    change Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k K))) =
-      Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K)))
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k K))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K)))
     congr 1
   have hg : g = g' := rfl
   exact (pullback.congrHom hf hg).trans <|
-    (pullbackSpecIso (Polynomial k) (Polynomial K) k).trans
-      (Scheme.Spec.mapIso (zeroFiberTensorAlgEquiv k K).symm.toRingEquiv.toCommRingCatIso.op)
+    (AlgebraicGeometry.pullbackSpecIso (Polynomial k) (Polynomial K) k).trans
+      (AlgebraicGeometry.Scheme.Spec.mapIso (zeroFiberTensorAlgEquiv k K).symm.toRingEquiv.toCommRingCatIso.op)
 
 /-- The fibre of the chart over the origin of the base is the origin of the chart, as
 schemes over the base. -/
@@ -233,11 +235,11 @@ private def zeroFiberOverIso :
   let e₂ : pullback Y.hom Z.hom ≅ zeroCoverOverBase k K |>.left := zeroFiberSchemeIso k K
   let e : (Y ⨯ Z).left ≅ (zeroCoverOverBase k K).left := e₁.trans e₂
   have hmap :
-      Spec.map (CommRingCat.ofHom (zeroFiberTensorAlgEquiv k K).symm.toRingEquiv.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (zeroFiberTensorAlgEquiv k K).symm.toRingEquiv.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (Polynomial k) (Polynomial K ⊗[Polynomial k] k))) := by
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     apply CommRingCat.Hom.ext
     apply Polynomial.ringHom_ext
@@ -271,19 +273,19 @@ private def zeroFiberOverIso :
       rw [Polynomial.eval_X]
       simp
   have hmap' :
-      Scheme.Spec.map
+      AlgebraicGeometry.Scheme.Spec.map
           (((zeroFiberTensorAlgEquiv k K).symm.toRingEquiv.toCommRingCatIso.hom).op) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) =
-      Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (Polynomial k) (Polynomial K ⊗[Polynomial k] k))) := by
-    change Spec.map (CommRingCat.ofHom
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (zeroFiberTensorAlgEquiv k K).symm.toRingEquiv.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) = _
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom (algebraMap k K) (0 : K))) = _
     exact hmap
   exact Over.isoMk e (by
     dsimp only [e, e₁, e₂, zeroFiberSchemeIso, zeroCoverOverBase]
     simp only [Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, Category.assoc, Over.mk_hom]
-    rw [← Category.assoc, hmap', pullbackSpecIso_hom_base]
+    rw [← Category.assoc, hmap', AlgebraicGeometry.pullbackSpecIso_hom_base]
     simp only [pullback.congrHom_hom, pullback.map, Category.assoc, pullback.lift_fst_assoc,
       Category.comp_id]
     change (Over.prodLeftIsoPullback Y Z).hom ≫ pullback.fst Y.hom Z.hom ≫ Y.hom = (Y ⨯ Z).hom
@@ -297,15 +299,15 @@ private lemma zeroFiberRelationProjectionsEq (σ : K ≃ₐ[k] K) :
         (relationFirst k K).left =
       pullback.fst (relationOverBase k K).hom (zeroBaseOverBase k).hom ≫
         (relationSecond k K σ).left := by
-  let U : Scheme.OpenCover.{u} (relationScheme K) :=
-    coprodOpenCover.{u} (cover K) ((puncturedCover K).toScheme)
+  let U : AlgebraicGeometry.Scheme.OpenCover.{u} (relationScheme K) :=
+    AlgebraicGeometry.coprodOpenCover.{u} (cover K) ((puncturedCover K).toScheme)
   let f := (relationOverBase k K).hom
   let g := (zeroBaseOverBase k).hom
-  let V : Scheme.OpenCover.{u} (pullback f g) :=
+  let V : AlgebraicGeometry.Scheme.OpenCover.{u} (pullback f g) :=
     { I₀ := U.I₀
       X := fun i => pullback (U.f i ≫ f) g
       f := fun i => pullback.map (U.f i ≫ f) g f g (U.f i) (𝟙 _) (𝟙 _) (by simp) (by simp)
-      mem₀ := (Scheme.Pullback.openCoverOfLeft U f g).mem₀ }
+      mem₀ := (AlgebraicGeometry.Scheme.Pullback.openCoverOfLeft U f g).mem₀ }
   apply V.hom_ext
   intro i
   change U.I₀ at i
@@ -334,10 +336,10 @@ private lemma zeroFiberRelationProjectionsEq (σ : K ≃ₐ[k] K) :
       change IsEmpty ↑(pullback
         ((coprod.inr : (puncturedCover K).toScheme ⟶ relationScheme K) ≫
             coprod.desc (coverMap k K) ((puncturedCover K).ι ≫ coverMap k K))
-        (Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.evalRingHom (0 : k)))))
       rw [coprod.inr_desc]
       exact puncturedZeroPullbackIsEmpty (k := k) (K := K)
-    apply Scheme.hom_ext_of_forall
+    apply AlgebraicGeometry.Scheme.hom_ext_of_forall
     intro x
     exact isEmptyElim x
 
@@ -425,3 +427,4 @@ theorem twistedRelationQuotient_zeroFibre (σ : K ≃ₐ[k] K) (B : BigFppfSite.
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

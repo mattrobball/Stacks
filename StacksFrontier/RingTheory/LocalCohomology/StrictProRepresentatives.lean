@@ -68,43 +68,43 @@ variable {C : Type u} [Category.{v} C]
 
 /-- Parallel arrows of an inverse sequence have the same image: `ℕᵒᵖ` is a preorder, so its hom
 types are subsingletons. -/
-public theorem inverseSequence_map_eq (X : Functor ℕᵒᵖ C) {m n : ℕᵒᵖ} (g g' : m ⟶ n) :
+public theorem inverseSequence_map_eq (X : CategoryTheory.Functor ℕᵒᵖ C) {m n : ℕᵒᵖ} (g g' : m ⟶ n) :
     X.map g = X.map g' :=
   congrArg X.map (Subsingleton.elim _ _)
 
 /-- A structural map of an inverse sequence from a level to itself is the identity. -/
-private theorem map_opHomOfLE_self (X : Functor ℕᵒᵖ C) {a : ℕ} (h : a ≤ a) :
+private theorem map_opHomOfLE_self (X : CategoryTheory.Functor ℕᵒᵖ C) {a : ℕ} (h : a ≤ a) :
     X.map (opHomOfLE h) = 𝟙 _ :=
   (inverseSequence_map_eq X _ (𝟙 (op a))).trans (X.map_id _)
 
 /-- A composite of structural maps of an inverse sequence is a structural map. -/
-public theorem map_opHomOfLE_comp' (X : Functor ℕᵒᵖ C) {a b c : ℕ} (hab : b ≤ a) (hbc : c ≤ b)
+public theorem map_opHomOfLE_comp' (X : CategoryTheory.Functor ℕᵒᵖ C) {a b c : ℕ} (hab : b ≤ a) (hbc : c ≤ b)
     (hac : c ≤ a) :
     X.map (opHomOfLE hab) ≫ X.map (opHomOfLE hbc) = X.map (opHomOfLE hac) := by
   rw [← X.map_comp]
   exact inverseSequence_map_eq X _ _
 
 /-- `map_opHomOfLE_comp'`, in the form that applies inside a longer composite. -/
-public theorem map_opHomOfLE_comp (X : Functor ℕᵒᵖ C) {a b c : ℕ} (hab : b ≤ a) (hbc : c ≤ b)
+public theorem map_opHomOfLE_comp (X : CategoryTheory.Functor ℕᵒᵖ C) {a b c : ℕ} (hab : b ≤ a) (hbc : c ≤ b)
     (hac : c ≤ a) {Z : C} (k : X.obj (op c) ⟶ Z) :
     X.map (opHomOfLE hab) ≫ X.map (opHomOfLE hbc) ≫ k =
       X.map (opHomOfLE hac) ≫ k := by
   rw [← Category.assoc, map_opHomOfLE_comp' X hab hbc hac]
 
 /-- The component of the transition between two shifts of an inverse sequence. -/
-public theorem shiftedInverseSequenceTransition_app (X : Functor ℕᵒᵖ C) {c d : ℕ} (h : c ≤ d)
+public theorem shiftedInverseSequenceTransition_app (X : CategoryTheory.Functor ℕᵒᵖ C) {c d : ℕ} (h : c ≤ d)
     (n : ℕ) :
     (shiftedInverseSequenceTransition X h).app (op n) =
       X.map (opHomOfLE (Nat.add_le_add_left h n)) := rfl
 
 /-- The transition of an inverse sequence to its own shift is the identity. -/
-public theorem shiftedInverseSequenceTransition_refl (X : Functor ℕᵒᵖ C) {c : ℕ} (h : c ≤ c)
+public theorem shiftedInverseSequenceTransition_refl (X : CategoryTheory.Functor ℕᵒᵖ C) {c : ℕ} (h : c ≤ c)
     (n : ℕ) : (shiftedInverseSequenceTransition X h).app (op n) = 𝟙 _ := by
   rw [shiftedInverseSequenceTransition_app, map_opHomOfLE_self]
   rfl
 
 /-- The structural maps of a shifted inverse sequence are structural maps of the sequence. -/
-public theorem shiftedInverseSequence_map (X : Functor ℕᵒᵖ C) (c : ℕ) {m n : ℕ} (h : n ≤ m)
+public theorem shiftedInverseSequence_map (X : CategoryTheory.Functor ℕᵒᵖ C) (c : ℕ) {m n : ℕ} (h : n ≤ m)
     (h' : n + c ≤ m + c) :
     (shiftedInverseSequence X c).map (opHomOfLE h) = X.map (opHomOfLE h') := by
   change X.map ((inverseSequenceShift c).map (opHomOfLE h)) = _
@@ -112,7 +112,7 @@ public theorem shiftedInverseSequence_map (X : Functor ℕᵒᵖ C) (c : ℕ) {m
 
 namespace StrictProHomRep
 
-variable {X Y Z W : Functor ℕᵒᵖ C}
+variable {X Y Z W : CategoryTheory.Functor ℕᵒᵖ C}
 
 /-- `Equivalent`, written with the structural maps of `X`. -/
 public theorem equivalent_iff (f g : StrictProHomRep X Y) :
@@ -137,10 +137,10 @@ public theorem comp_shift (f : StrictProHomRep X Y) (g : StrictProHomRep Y Z) :
 
 /-- The shift of the identity representative. -/
 @[simp]
-public theorem id_shift (X : Functor ℕᵒᵖ C) : (StrictProHomRep.id X).shift = 0 := rfl
+public theorem id_shift (X : CategoryTheory.Functor ℕᵒᵖ C) : (StrictProHomRep.id X).shift = 0 := rfl
 
 /-- The component of the identity representative. -/
-public theorem id_hom_app (X : Functor ℕᵒᵖ C) (n : ℕ) :
+public theorem id_hom_app (X : CategoryTheory.Functor ℕᵒᵖ C) (n : ℕ) :
     (StrictProHomRep.id X).hom.app (op n) = 𝟙 _ := rfl
 
 /-- **The component of a composite, cut after `f`.**  A composite representative preceded by a
@@ -233,7 +233,7 @@ public theorem Equivalent.trans {f g k : StrictProHomRep X Y} (h : f.Equivalent 
       (le_trans (le_max_right _ _) hn))
 
 /-- `StrictProHomRep.Equivalent` is an equivalence relation. -/
-public theorem equivalent_equivalence (X Y : Functor ℕᵒᵖ C) :
+public theorem equivalent_equivalence (X Y : CategoryTheory.Functor ℕᵒᵖ C) :
     _root_.Equivalence (fun f g : StrictProHomRep X Y => f.Equivalent g) :=
   ⟨Equivalent.refl, Equivalent.symm, Equivalent.trans⟩
 
@@ -464,7 +464,7 @@ public def toPathsQuotient :
 
 /-- **Faithfulness of the presentation.**  Two representatives give the same morphism of the
 strict pro-category exactly when they are equivalent. -/
-public theorem proHom_eq_iff {X Y : Functor ℕᵒᵖ C} (f g : StrictProHomRep X Y) :
+public theorem proHom_eq_iff {X Y : CategoryTheory.Functor ℕᵒᵖ C} (f g : StrictProHomRep X Y) :
     proHom f = proHom g ↔ f.Equivalent g := by
   refine ⟨fun h => ?_, proHom_eq_of_equivalent⟩
   have hrel : pathsEquivalent (Quiver.Hom.toPath f) (Quiver.Hom.toPath g) :=
@@ -485,7 +485,7 @@ public theorem functor_map_eq_proHom_normalize {X Y : strictProQuiver C}
 
 /-- **Fullness of the presentation.**  Every morphism of the strict pro-category is represented
 by a single representative. -/
-public theorem exists_proHom_eq {X Y : Functor ℕᵒᵖ C} (φ : proObj X ⟶ proObj Y) :
+public theorem exists_proHom_eq {X Y : CategoryTheory.Functor ℕᵒᵖ C} (φ : proObj X ⟶ proObj Y) :
     ∃ f : StrictProHomRep X Y, φ = proHom f := by
   refine Quot.inductionOn (motive := fun ψ => ∃ f : StrictProHomRep X Y, ψ = proHom f) φ ?_
   intro p
@@ -494,7 +494,7 @@ public theorem exists_proHom_eq {X Y : Functor ℕᵒᵖ C} (φ : proObj X ⟶ p
 /-- **Isomorphism in the strict pro-category is interleaving of representatives.**  Two inverse
 sequences are isomorphic in the strict pro-category exactly when there are representatives in
 both directions whose two composites are equivalent to the identity representatives. -/
-public theorem nonempty_iso_iff_exists_rep {X Y : Functor ℕᵒᵖ C} :
+public theorem nonempty_iso_iff_exists_rep {X Y : CategoryTheory.Functor ℕᵒᵖ C} :
     Nonempty (proObj X ≅ proObj Y) ↔
       ∃ (f : StrictProHomRep X Y) (g : StrictProHomRep Y X),
         (f.comp g).Equivalent (StrictProHomRep.id X) ∧

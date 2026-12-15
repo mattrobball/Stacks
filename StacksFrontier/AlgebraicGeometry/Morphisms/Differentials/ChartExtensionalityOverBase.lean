@@ -119,35 +119,35 @@ noncomputable def diffOpEquivOverBase (M M' : (pullback a b).Modules)
         Γ(Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι), ⊤) :=
       IsScalarTower.of_compHom _ _ _
     {D : DiffOp.RawOp M M' c.ι.opensRange //
-        DiffOp.IsDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k D} ≃
+        DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k D} ≃
       {D : Γ(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι), ⊤) →ₗ[Γ(S, c.base)]
           Γ(Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι), ⊤) //
-        D.IsDifferentialOperatorOfOrderLE
-          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k} := by
+        Stacks.LinearMap.IsDifferentialOperatorOfOrderLE
+          (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)) k D} := by
   haveI : IsOpenImmersion c.fromSpecBase := c.isAffineOpen_base.isOpenImmersion_fromSpec
-  refine (diffOpEquivGlobalDiffOpRestrictOfIso (c.specIso hl hr).inv c.ι
+  refine (AlgebraicGeometry.diffOpEquivGlobalDiffOpRestrictOfIso (c.specIso hl hr).inv c.ι
       (pullback.fst a b ≫ a) M M' k).trans
     ((Equiv.subtypeEquivRight ?_).trans
-      (AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
+      (AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv (R := Γ(S, c.base))
         (Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι))
         (Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι)) k).val)
   rw [specIso_inv_ι_comp_fst_comp c hl hr]
-  exact fun E ↦ isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff _ c.fromSpecBase k E
+  exact fun E ↦ AlgebraicGeometry.isGlobalDiffOpOfOrder_comp_isOpenImmersion_iff _ c.fromSpecBase k E
 
 /-- The linear map attached to a differential operator on `X ×_S Y / S` over the opens of a chart
 is the operator's action on the sections over the chart. -/
 theorem diffOpEquivOverBase_apply_coe_apply (M M' : (pullback a b).Modules)
     [(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι)).IsQuasicoherent] (k : ℕ)
     (D : {D : DiffOp.RawOp M M' c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k D})
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k D})
     (x : Γ(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι), ⊤))
     (hV : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤ ≤ c.ι.opensRange) :
     (diffOpEquivOverBase c hl hr M M' k D).val x = D.val (Over.mk (homOfLE hV)) x :=
-  ((AffineDiffOp.globalDiffOpEquiv
+  ((AlgebraicGeometry.AffineDiffOp.globalDiffOpEquiv
       (R := Γ(S, c.base)) (Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι))
       (Scheme.Modules.restrict M' ((c.specIso hl hr).inv ≫ c.ι)) k).property _ x).trans
     (congrArg (fun z ↦ z x)
-      (diffOpEquivGlobalDiffOpRestrictOfIso_coe_apply (c.specIso hl hr).inv c.ι
+      (AlgebraicGeometry.diffOpEquivGlobalDiffOpRestrictOfIso_coe_apply (c.specIso hl hr).inv c.ι
         (pullback.fst a b ≫ a) M M' k D ⊤ hV))
 
 /-- **Two differential operators on `X ×_S Y / S` over a chart which agree on the sections over
@@ -157,7 +157,7 @@ itself. -/
 theorem rawOp_ext_of_chart_sections_overBase (M M' : (pullback a b).Modules)
     [(Scheme.Modules.restrict M ((c.specIso hl hr).inv ≫ c.ι)).IsQuasicoherent] (k : ℕ)
     (D E : {D : DiffOp.RawOp M M' c.ι.opensRange //
-      DiffOp.IsDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k D})
+      DiffOp.IsDiffOpOfOrder (AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k D})
     (hV : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ ⊤ ≤ c.ι.opensRange)
     (h : ∀ x, D.val (Over.mk (homOfLE hV)) x = E.val (Over.mk (homOfLE hV)) x) : D.val = E.val := by
   let _modA (N : (Spec (.of (Γ(X, c.left) ⊗[Γ(S, c.base)] Γ(Y, c.right)))).Modules) :
@@ -187,17 +187,17 @@ open Stacks.FibreProductAffineChart
 affine charts.** Two differential operators of order at most `k` on `X ×_S Y / S`, out of a
 quasi-coherent module, which agree on the sections over every affine chart of `X ×_S Y`, are
 equal. -/
-theorem globalDiffOp_ext_of_chart_sections_overBase {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
-    (k : ℕ) {M M' : (pullback a b).Modules} [M.IsQuasicoherent] (D E : DiffOp.GlobalOp M M')
-    (hD : DiffOp.IsGlobalDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k D)
-    (hE : DiffOp.IsGlobalDiffOpOfOrder (pullback.fst a b ≫ a).relativeStructureSheafMap k E)
+theorem _root_.Stacks.AlgebraicGeometry.globalDiffOp_ext_of_chart_sections_overBase {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
+    (k : ℕ) {M M' : (pullback a b).Modules} [M.IsQuasicoherent] (D E : Stacks.DiffOp.GlobalOp M M')
+    (hD : Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k D)
+    (hE : Stacks.DiffOp.IsGlobalDiffOpOfOrder (Stacks.AlgebraicGeometry.Scheme.Hom.relativeStructureSheafMap (pullback.fst a b ≫ a)) k E)
     (hagree : ∀ (c : Chart a b) (s : Γ(M, c.ι.opensRange)),
       D (op c.ι.opensRange) s = E (op c.ι.opensRange) s) :
     D = E := by
-  refine DiffOp.globalOp_ext_of_cover (fun c : Chart a b ↦ (Chart.ι c).opensRange)
+  refine Stacks.DiffOp.globalOp_ext_of_cover (fun c : Chart a b ↦ (Chart.ι c).opensRange)
     (fun z ↦ (exists_chart_mem a b z).imp fun _ ↦ id) D E
-    (DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hD ⊤))
-    (DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hE ⊤)) fun c ↦ ?_
+    (Stacks.DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hD ⊤))
+    (Stacks.DiffOp.RawOp.isNatural_of_isDiffOpOfOrder _ k _ (hE ⊤)) fun c ↦ ?_
   let := c.algebraLeft
   let := c.algebraRight
   have heq : ((c.specIso (Chart.ofHom_algebraMap_left c)

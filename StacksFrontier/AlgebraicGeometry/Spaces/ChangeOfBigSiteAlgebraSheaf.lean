@@ -48,21 +48,23 @@ the underlying module of the restricted algebra sheaf up to an identity isomorph
 * [Stacks Project, Tag 00XU](https://stacks.math.columbia.edu/tag/00XU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- A scheme of a big fppf site belongs to every big fppf site containing it, with the membership
 stated in the form `AlgebraicGeometry.BigFppfSite.Contains`, which instance search can match. -/
 theorem BigFppfSite.contains_of_isContained {B B' : BigFppfSite.{u}}
-    (h : IsContained (τ := .fppf) B B') {S : Scheme.{u}} (hS : B.Contains S) : B'.Contains S :=
+    (h : IsContained (τ := .fppf) B B') {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) : B'.Contains S :=
   largerContains h hS
 
 /-- The comparison categories of the Comparison Lemma along the transport of charts are
@@ -296,3 +298,4 @@ end AlgebraSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

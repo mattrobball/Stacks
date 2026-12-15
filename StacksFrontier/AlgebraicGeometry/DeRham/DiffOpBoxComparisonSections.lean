@@ -50,8 +50,8 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open scoped TensorProduct
 open Stacks.DeRhamDirectImage
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
-open AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.PullbackUnitGenerators
 open Stacks.Tag01VSPullbackTensor
@@ -123,7 +123,7 @@ theorem relativeInverseImageToPullbackOfFactors_pullbackUnitSection (F : X'.Modu
     (V : X'.Opensᵒᵖ) (s : ((pushforward (toInverseImageBase c)).obj F).val.obj V)
     (t : (((pushforward (relativeInverseImageProjectionOfFactors p c g hg)).obj
         ((pushforward (toInverseImageBase g)).obj
-          ((_root_.pullback p.toLRSHom.toShHom).obj F))).val.obj V))
+          ((pullback p.toLRSHom.toShHom).obj F))).val.obj V))
     (hst : HEq (modulesPullbackUnit p F V.unop s) t) :
     ((relativeInverseImageToPullbackOfFactors p c g hg F).val.app
         ((opensMap (relativeInverseImageProjectionOfFactors p c g hg)).op.obj V)).hom
@@ -149,7 +149,7 @@ theorem comparison_restrict_ofFactors (F : X'.Modules) (U' : X'.Opens) (s : Γ(F
         (pullbackUnitSection (relativeInverseImageProjectionOfFactors p c g hg)
           ((pushforward (toInverseImageBase c)).obj F) (op U') s) = x)
     (z : ((pushforward (toInverseImageBase g)).obj
-        ((_root_.pullback p.toLRSHom.toShHom).obj F)).val.obj (op W₀))
+        ((pullback p.toLRSHom.toShHom).obj F)).val.obj (op W₀))
     (hz : HEq ((((Scheme.Modules.pullback p).obj F).presheaf.map (homOfLE h₁).op).hom
         (modulesPullbackUnit p F U' s)) z) :
     ((relativeInverseImageToPullbackOfFactors p c g hg F).val.app (op W₀)).hom x = z := by
@@ -212,8 +212,8 @@ pullback-unit sections.** For `s` a section of `𝓕` over `U'`, `t` a section o
 `W₀` an open of `X ×_S Y` inside `p⁻¹U' ⊓ q⁻¹V'`, the comparison carries the pure tensor of the
 restrictions to `W₀` of the two unit sections to the section of `𝓕 ⊠ 𝓖` attached to `s` and `t`.
 -/
-theorem relativeBoxComparison_tmul (F : FiniteOrderDifferentialOperatorCategory a)
-    (G : FiniteOrderDifferentialOperatorCategory b)
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeBoxComparison_tmul (F : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+    (G : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b)
     (U' : X.Opens) (s : Γ(F.module, U')) (V' : Y.Opens) (t : Γ(G.module, V'))
     (W₀ : (Limits.pullback a b).Opens)
     (h₁ : W₀ ≤ pullback.fst a b ⁻¹ᵁ U') (h₂ : W₀ ≤ pullback.snd a b ⁻¹ᵁ V')
@@ -226,10 +226,10 @@ theorem relativeBoxComparison_tmul (F : FiniteOrderDifferentialOperatorCategory 
     (hy : (((rightRelativeInverseImage a b).obj G).val.map i₂).hom
         (pullbackUnitSection (sndRelativeInverseImageProjection a b)
           ((toInverseImageModules b).obj G) (op V') t) = y)
-    (zL : ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module)).val.obj (op W₀))
-    (zR : ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)).val.obj (op W₀))
+    (zL : ((Stacks.pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
+        ((Stacks.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module)).val.obj (op W₀))
+    (zR : ((Stacks.pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
+        ((Stacks.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module)).val.obj (op W₀))
     (hzL : HEq ((((Scheme.Modules.pullback (pullback.fst a b)).obj F.module).presheaf.map
         (homOfLE h₁).op).hom (modulesPullbackUnit (pullback.fst a b) F.module U' s)) zL)
     (hzR : HEq ((((Scheme.Modules.pullback (pullback.snd a b)).obj G.module).presheaf.map
@@ -245,25 +245,25 @@ theorem relativeBoxComparison_tmul (F : FiniteOrderDifferentialOperatorCategory 
   have step₁ := Eq.trans
     (tensorSheafMap_app_toTensorSheafSection (inverseImageBase (pullback.fst a b ≫ a))
       ((relativeInverseImage (pullback.fst a b) a).obj
-        ((pushforward (toInverseImageBase a)).obj F.module))
-      ((_root_.pullback (sndRelativeInverseImageProjection a b)).obj
-        ((pushforward (toInverseImageBase b)).obj G.module))
-      ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module))
-      ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module))
+        ((Stacks.pushforward (toInverseImageBase a)).obj F.module))
+      ((Stacks.pullback (sndRelativeInverseImageProjection a b)).obj
+        ((Stacks.pushforward (toInverseImageBase b)).obj G.module))
+      ((Stacks.pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
+        ((Stacks.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module))
+      ((Stacks.pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
+        ((Stacks.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module))
       (relativeInverseImageToPullback (pullback.fst a b) a F.module)
       (sndRelativeInverseImageToPullback a b G.module) W₀ x y)
     (toTensorSheafSection_congr₂
-      ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module))
-      ((pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
-        ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module))
+      ((Stacks.pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
+        ((Stacks.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module))
+      ((Stacks.pushforward (toInverseImageBase (pullback.fst a b ≫ a))).obj
+        ((Stacks.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module))
       (op W₀) hleft hright)
   have step₂ := Eq.trans
     (inverseImageTensorLax_toTensorSheafSection (pullback.fst a b ≫ a)
-      ((_root_.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module)
-      ((_root_.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module) (op W₀)
+      ((Stacks.pullback (pullback.fst a b).toLRSHom.toShHom).obj F.module)
+      ((Stacks.pullback (pullback.snd a b).toLRSHom.toShHom).obj G.module) (op W₀)
       zL zR _ _ hzL.symm hzR.symm)
     (eq_of_heq hw)
   exact comp_val_app_apply_of (relativeBoxComparisonLeg₁ a b F G)
@@ -273,17 +273,17 @@ theorem relativeBoxComparison_tmul (F : FiniteOrderDifferentialOperatorCategory 
 
 /-- The functor to the modules over the inverse image of `𝒪_S` acts on local sections by the
 differential operator itself. -/
-theorem toInverseImageModules_map_val_app {Z S' : Scheme.{u}} {c : Z ⟶ S'}
-    {A B : FiniteOrderDifferentialOperatorCategory c} (D : A ⟶ B) (V : Z.Opensᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules_map_val_app {Z S' : Scheme.{u}} {c : Z ⟶ S'}
+    {A B : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory c} (D : A ⟶ B) (V : Z.Opensᵒᵖ)
     (z : ((toInverseImageModules c).obj A).val.obj V) :
     (((toInverseImageModules c).map D).val.app V).hom z = D.val V z :=
   rfl
 
 /-- **The box product of two operators, read over `f^{-1}𝒪_S`, acts on local sections by the
 operator itself.** -/
-theorem toInverseImageModules_boxHom_val_app
-    {F F' : FiniteOrderDifferentialOperatorCategory a}
-    {G G' : FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G')
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules_boxHom_val_app
+    {F F' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a}
+    {G G' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G')
     (V : (Opens (inverseImageBase (pullback.fst a b ≫ a)).carrier)ᵒᵖ)
     (z : ((boxProductRelative a b).obj (F, G)).val.obj V) :
     (((toInverseImageModules (pullback.fst a b ≫ a)).map (boxHom D E)).val.app V).hom z =
@@ -292,8 +292,8 @@ theorem toInverseImageModules_boxHom_val_app
 
 /-- **The box bifunctor read over `f^{-1}𝒪_S` sends a pair of operators to their box product**,
 read over `f^{-1}𝒪_S`. -/
-theorem boxProductRelative_map {F F' : FiniteOrderDifferentialOperatorCategory a}
-    {G G' : FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G') :
+theorem _root_.Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.boxProductRelative_map {F F' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a}
+    {G G' : Stacks.AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b} (D : F ⟶ F') (E : G ⟶ G') :
     (boxProductRelative a b).map (X := (F, G)) (Y := (F', G')) (D, E) =
       (toInverseImageModules (pullback.fst a b ≫ a)).map (boxHom D E) :=
   CategoryTheory.Functor.comp_map _ _ _

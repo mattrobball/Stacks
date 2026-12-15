@@ -129,8 +129,8 @@ instance isPrime_toIdeal_koszul (x : ProjectiveSpectrum.top (polyGrading A n)) :
 /-- **Multiplication by the coordinate `Xᵢ`**, as a morphism `𝒪_X(d) ⟶ 𝒪_X(e)` of twisting
 sheaves on `X = Proj A[X₀, …, Xₙ]`, for `e` any integer equal to `1 + d`. -/
 def twistMulX (i : Fin (n + 1)) (d e : ℤ) (he : (1 : ℤ) + d = e) :
-    twistingSheaf (polyGrading A n) d ⟶ twistingSheaf (polyGrading A n) e :=
-  twistMulLeftIntOf (polyGrading A n) ⟨MvPolynomial.X i, X_mem_one A n i⟩ d e
+    ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) d ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) e :=
+  ProjectiveSpectrum.Proj.twistMulLeftIntOf (polyGrading A n) ⟨MvPolynomial.X i, X_mem_one A n i⟩ d e
     (by rw [Nat.cast_one]; exact he)
 
 /-- Multiplication by two homogeneous elements of the same degree with the same value agree, the
@@ -138,8 +138,8 @@ degree-comparison proofs being irrelevant. -/
 private theorem twistMulLeftIntOf_congr {k : ℕ} {α β : polyGrading A n k}
     (h : (α : MvPolynomial (Fin (n + 1)) A) = (β : MvPolynomial (Fin (n + 1)) A)) (d e : ℤ)
     (he he' : (k : ℤ) + d = e) :
-    twistMulLeftIntOf (polyGrading A n) α d e he =
-      twistMulLeftIntOf (polyGrading A n) β d e he' := by
+    ProjectiveSpectrum.Proj.twistMulLeftIntOf (polyGrading A n) α d e he =
+      ProjectiveSpectrum.Proj.twistMulLeftIntOf (polyGrading A n) β d e he' := by
   obtain rfl : α = β := Subtype.ext h
   rfl
 
@@ -151,10 +151,10 @@ theorem twistMulX_comp_comm (i i' : Fin (n + 1)) (d e g : ℤ) (he : (1 : ℤ) +
       twistMulX A n i' d e he ≫ twistMulX A n i e g hg :=
   have he' : ((1 : ℕ) : ℤ) + d = e := by rw [Nat.cast_one]; exact he
   have hg' : ((1 : ℕ) : ℤ) + e = g := by rw [Nat.cast_one]; exact hg
-  (twistMulLeftIntOf_comp (polyGrading A n) ⟨MvPolynomial.X i, X_mem_one A n i⟩
+  (ProjectiveSpectrum.Proj.twistMulLeftIntOf_comp (polyGrading A n) ⟨MvPolynomial.X i, X_mem_one A n i⟩
       ⟨MvPolynomial.X i', X_mem_one A n i'⟩ d e g he' hg').trans
     ((twistMulLeftIntOf_congr A n (mul_comm _ _) d g _ _).trans
-      (twistMulLeftIntOf_comp (polyGrading A n) ⟨MvPolynomial.X i', X_mem_one A n i'⟩
+      (ProjectiveSpectrum.Proj.twistMulLeftIntOf_comp (polyGrading A n) ⟨MvPolynomial.X i', X_mem_one A n i'⟩
         ⟨MvPolynomial.X i, X_mem_one A n i⟩ d e g he' hg').symm)
 
 /-! ### The terms and the differential -/
@@ -165,7 +165,7 @@ variable (a : ℤ)
 whose direct sum is the `j`-th term of the Koszul complex. -/
 abbrev koszulFamily (j : ℤ) :
     koszulIndex (n + 1) j → SheafOfModules.{u} (projRingSheaf (polyGrading A n)) :=
-  fun _ => twistingSheaf (polyGrading A n) (a + j)
+  fun _ => ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + j)
 
 /-- **The `j`-th term of the Koszul complex**, the direct sum of copies of `𝒪_X(a+j)` indexed by
 the `j`-element subsets of the coordinates. For `j` outside `[0, n+1]` the index type is empty
@@ -182,7 +182,7 @@ theorem card_koszulIndexFin (j : ℕ) :
 /-- **The matrix entry of the Koszul differential**: multiplication by `Xᵢ` with the Koszul sign
 of `i` in `s` when `t` is `s` with the new element `i`, and zero otherwise. -/
 def koszulCoeff (j : ℤ) (s : koszulIndex (n + 1) j) (t : koszulIndex (n + 1) (j + 1)) :
-    twistingSheaf (polyGrading A n) (a + j) ⟶ twistingSheaf (polyGrading A n) (a + (j + 1)) :=
+    ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + j) ⟶ ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) (a + (j + 1)) :=
   ∑ i : Fin (n + 1), if t.val = insert i s.val ∧ i ∉ s.val then
     koszulSign i s.val • twistMulX A n i (a + j) (a + (j + 1)) (by ring) else 0
 

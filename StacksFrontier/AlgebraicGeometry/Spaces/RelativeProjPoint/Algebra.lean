@@ -71,16 +71,18 @@ Stacks 0FQX is available.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Zariski reading of a sheaf of graded algebras on the small étale site of a represented
 algebraic space. -/
@@ -127,13 +129,13 @@ theorem etalePointAlgebra_eq_zero
     (U : (SmallEtale B S hS (yoneda.obj T))ᵒᵖ)
     (x : ((etalePointAlgebra A T f).piece n).val.obj U) : x = 0 :=
   have := (modulePullbackAdjunction B S hS (pointHom f)).isLeftAdjoint
-  SheafOfModules.eq_zero_of_isZero ((modulePullback B S hS (pointHom f)).map_isZero hn) U x
+  Root.SheafOfModules.eq_zero_of_isZero ((modulePullback B S hS (pointHom f)).map_isZero hn) U x
 
 /-- The Zariski reading of a quasi-coherent module on a represented algebraic space is
 quasi-coherent. -/
 theorem isQuasicoherent_zariskiReading_piece (T : BigFppfOver B S hS)
     (N : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
-    (hN : N.IsQuasicoherentOnSite) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) :
     SheafOfModules.IsQuasicoherent
       ((SheafOfModules.pushforward.{u} (selfOpensStructureMap B S hS T)).obj N :
         (chartScheme (idEtaleChart B S hS T)).Modules) :=
@@ -193,3 +195,4 @@ theorem pointAlgebra_piece (T : BigFppfOver s.site s.base s.containsBase)
 end RelativeProjSituation
 
 end AlgebraicGeometry.Space
+end Stacks

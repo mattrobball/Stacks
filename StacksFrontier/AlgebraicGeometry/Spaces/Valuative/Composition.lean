@@ -32,9 +32,10 @@ rather than only for algebraic spaces.
 * [Stacks Project, Tag 03IZ](https://stacks.math.columbia.edu/tag/03IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -155,3 +156,4 @@ public lemma valuativeCriterion_uniqueness_comp (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

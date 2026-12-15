@@ -38,12 +38,14 @@ over `(s)`.
 * `AlgebraicGeometry.TameMultiplicativeGroup.exists_forall_isUnramifiedAt_of_tame`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.Polynomial _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 /-- The algebra structure of an integral closure over its base, as a local instance with a
 narrow pattern: the general `Subalgebra.algebra` is found only after a slow search when the
@@ -60,11 +62,12 @@ attribute [local instance 20000]
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
 /-- The boundary point `(x)` of `Spec k[x]`. -/
-def originPoint : Spec (CommRingCat.of k[X]) :=
+def originPoint : AlgebraicGeometry.Spec (CommRingCat.of k[X]) :=
   ⟨Ideal.span {X}, (Ideal.span_singleton_prime X_ne_zero).mpr prime_X⟩
 
 /-- The prime ideal of `originPoint k` is `(x)`. -/
@@ -678,7 +681,7 @@ every Kummer level `s^e = u` with `E₀ ∣ e` and `q ∤ e`, the integral closu
 theorem exists_forall_isUnramifiedAt_of_tame (φ : Ring k →+* C) (hfin : φ.Finite)
     (hfu : φ.FormallyUnramified)
     (htame : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne (chartZero k)
-      (Spec.map (CommRingCat.ofHom φ)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
     (ψ : C →+* Ω) {u : Ω} (hu : Transcendental k u)
     (hψ : ∀ r : k[X], ψ (φ (algebraMap k[X] (Ring k) r)) = aeval u r) :
     ∃ E₀ : ℕ, E₀ ≠ 0 ∧ (ringChar k).Coprime E₀ ∧ ∀ e : ℕ, E₀ ∣ e → (ringChar k).Coprime e →
@@ -784,3 +787,4 @@ end Main
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

@@ -149,7 +149,7 @@ private lemma iso_unique_of_local (A B : D.Realization)
 
 section Glueing
 
-open AlgebraicGeometry.Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The comparison of two realizations over the `i`-th chart. -/
 private noncomputable def comparison (A B : D.Realization) (i : 𝒰.I₀) :

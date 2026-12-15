@@ -66,10 +66,10 @@ lemma mapHomotopyCategoryPlus_natTrans_square (e : F ⟶ F₀) (e' : F' ⟶ F₀
     (α : F ⋙ G ⟶ G' ⋙ F') (α₀ : F₀ ⋙ G ⟶ G' ⋙ F₀')
     (h : Functor.whiskerRight e G ≫ α₀ = α ≫ Functor.whiskerLeft G' e')
     (K : HomotopyCategory.Plus A) :
-    G.mapHomotopyCategoryPlus.map ((Functor.mapHomotopyCategoryPlusNatTrans e).app K) ≫
+    G.mapHomotopyCategoryPlus.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e).app K) ≫
         hmap G G' α₀ K =
       hmap G G' α K ≫
-        (Functor.mapHomotopyCategoryPlusNatTrans e').app (G'.mapHomotopyCategoryPlus.obj K) := by
+        (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e').app (G'.mapHomotopyCategoryPlus.obj K) := by
   apply (HomotopyCategory.Plus.ι B').map_injective
   change (NatTrans.mapHomotopyCategory (Functor.whiskerRight e G) (ComplexShape.up ℤ)).app
       K.obj ≫ (NatTrans.mapHomotopyCategory α₀ (ComplexShape.up ℤ)).app K.obj =
@@ -85,42 +85,42 @@ if `e : F ⟶ F₀` and `e' : F' ⟶ F₀'` carry `α` to `α₀`, then the base
 theorem derivedBaseChangePlus_natTrans (e : F ⟶ F₀) (e' : F' ⟶ F₀') (α : F ⋙ G ⟶ G' ⋙ F')
     (α₀ : F₀ ⋙ G ⟶ G' ⋙ F₀')
     (h : Functor.whiskerRight e G ≫ α₀ = α ≫ Functor.whiskerLeft G' e') :
-    Functor.whiskerRight (rightDerivedFunctorPlusNatTrans e) G.mapDerivedCategoryPlus ≫
+    Functor.whiskerRight (rightDerivedFunctorPlusNatTrans e) (CategoryTheory.Functor.mapDerivedCategoryPlus G) ≫
         derivedBaseChangePlus F₀ F₀' G G' α₀ =
       derivedBaseChangePlus F F' G G' α ≫
-        Functor.whiskerLeft G'.mapDerivedCategoryPlus (rightDerivedFunctorPlusNatTrans e') := by
-  refine (F.rightDerivedFunctorPlus ⋙ G.mapDerivedCategoryPlus).rightDerived_ext
+        Functor.whiskerLeft (CategoryTheory.Functor.mapDerivedCategoryPlus G') (rightDerivedFunctorPlusNatTrans e') := by
+  refine (F.rightDerivedFunctorPlus ⋙ (CategoryTheory.Functor.mapDerivedCategoryPlus G)).rightDerived_ext
     (derivedBaseChangePlusUnit F G) (HomotopyCategory.Plus.quasiIso A) _ _ _
     (NatTrans.ext (funext fun K => ?_))
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
-  have hL : G.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K) ≫
-      G.mapDerivedCategoryPlus.map
+  have hL : (CategoryTheory.Functor.mapDerivedCategoryPlus G).map (F.rightDerivedFunctorPlusUnith.app K) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus G).map
         ((rightDerivedFunctorPlusNatTrans e).app (DerivedCategory.Plus.Qh.obj K)) ≫
       (derivedBaseChangePlus F₀ F₀' G G' α₀).app (DerivedCategory.Plus.Qh.obj K) =
-      G.mapDerivedCategoryPlus.map (DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans e).app K)) ≫
+      (CategoryTheory.Functor.mapDerivedCategoryPlus G).map (DerivedCategory.Plus.Qh.map
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e).app K)) ≫
         (derivedBaseChangePlusAux F₀ F₀' G G' α₀).app K := by
     rw [← Category.assoc, ← Functor.map_comp, rightDerivedFunctorPlusNatTrans_app,
       Functor.map_comp, Category.assoc, derivedBaseChangePlus_fac]
-  have hR : G.mapDerivedCategoryPlus.map (F.rightDerivedFunctorPlusUnith.app K) ≫
+  have hR : (CategoryTheory.Functor.mapDerivedCategoryPlus G).map (F.rightDerivedFunctorPlusUnith.app K) ≫
       (derivedBaseChangePlus F F' G G' α).app (DerivedCategory.Plus.Qh.obj K) ≫
       (rightDerivedFunctorPlusNatTrans e').app
-        (G'.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj K)) =
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus G').obj (DerivedCategory.Plus.Qh.obj K)) =
       (derivedBaseChangePlusAux F F' G G' α).app K ≫
       (rightDerivedFunctorPlusNatTrans e').app
-        (G'.mapDerivedCategoryPlus.obj (DerivedCategory.Plus.Qh.obj K)) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus G').obj (DerivedCategory.Plus.Qh.obj K)) := by
     rw [← Category.assoc, derivedBaseChangePlus_fac]
   rw [hL, hR, derivedBaseChangePlusAux_app', derivedBaseChangePlusAux_app']
-  have n₁ := G.mapDerivedCategoryPlusFactorsh.hom.naturality
-    ((Functor.mapHomotopyCategoryPlusNatTrans e).app K)
+  have n₁ := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh G).hom.naturality
+    ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e).app K)
   have n₂ := (rightDerivedFunctorPlusNatTrans e').naturality
-    (G'.mapDerivedCategoryPlusFactorsh.inv.app K)
+    ((CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh G').inv.app K)
   have f₂ := rightDerivedFunctorPlusNatTrans_app e' (G'.mapHomotopyCategoryPlus.obj K)
   have hsq : DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans e).app K)) ≫
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e).app K)) ≫
         DerivedCategory.Plus.Qh.map (hmap G G' α₀ K) =
       DerivedCategory.Plus.Qh.map (hmap G G' α K) ≫ DerivedCategory.Plus.Qh.map
-        ((Functor.mapHomotopyCategoryPlusNatTrans e').app (G'.mapHomotopyCategoryPlus.obj K)) := by
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e').app (G'.mapHomotopyCategoryPlus.obj K)) := by
     rw [← Functor.map_comp, ← Functor.map_comp,
       mapHomotopyCategoryPlus_natTrans_square G G' e e' α α₀ h K]
   simp only [Functor.comp_map, Functor.comp_obj] at n₁ n₂
@@ -144,16 +144,16 @@ theorem mapHomotopyCategoryPlus_paste_app {ζ : E ⋙ R ≅ 𝟭 B} {ε : E ⟶ 
     (h : Functor.whiskerLeft P ζ.inv ≫ Functor.whiskerLeft P (Functor.whiskerRight ε R) ≫
       Functor.whiskerRight e.hom R ≫ α = Functor.whiskerRight ξ.inv P)
     (L : HomotopyCategory.Plus A) :
-    (Functor.mapHomotopyCategoryPlusNatIso ζ).inv.app (P.mapHomotopyCategoryPlus.obj L) ≫
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ζ).inv.app (P.mapHomotopyCategoryPlus.obj L) ≫
         R.mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans ε).app (P.mapHomotopyCategoryPlus.obj L)) ≫
-        R.mapHomotopyCategoryPlus.map ((Functor.mapHomotopyCategoryPlusNatIso e).hom.app L) ≫
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans ε).app (P.mapHomotopyCategoryPlus.obj L)) ≫
+        R.mapHomotopyCategoryPlus.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso e).hom.app L) ≫
         hmap R U α L =
-      P.mapHomotopyCategoryPlus.map ((Functor.mapHomotopyCategoryPlusNatIso ξ).inv.app L) := by
-  have h' := congrArg (fun t => (Functor.mapHomotopyCategoryPlusNatTrans t).app L) h
-  simp only [Functor.mapHomotopyCategoryPlusNatTrans_comp_app,
-    Functor.mapHomotopyCategoryPlusNatTrans_whiskerLeft_app,
-    Functor.mapHomotopyCategoryPlusNatTrans_whiskerRight_app] at h'
+      P.mapHomotopyCategoryPlus.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso ξ).inv.app L) := by
+  have h' := congrArg (fun t => (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans t).app L) h
+  simp only [CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_comp_app,
+    CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_whiskerLeft_app,
+    CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans_whiskerRight_app] at h'
   exact h'
 
 end Restriction
@@ -377,15 +377,15 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
     have s5 := rightDerivedFunctorPlusNatTrans_app
       (etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ i)
       ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L)
-    have s3a := Functor.rightDerivedFunctorPlusNatIso_inv_fac_app
+    have s3a := CategoryTheory.Functor.rightDerivedFunctorPlusNatIso_inv_fac_app
       (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl) L
-    have s3b := Functor.unit_comp_rightDerivedFunctorPlusComp_app
+    have s3b := CategoryTheory.Functor.unit_comp_rightDerivedFunctorPlusComp_app
       (etaleModuleDirectImage.{u, 0} Λ f) (etaleModuleDirectImage.{u, 0} Λ i) L
     have s6 := (etaleModuleDerivedBaseChange_fac Λ (f ≫ i) f i (𝟙 X) (Category.id_comp _).symm
       L).trans (Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlusAux_app' _ _ _ L)
     have s7 := etaleModuleDerivedInverseImagePlusIdIso_hom_app_Qh Λ X L
     have s8 := (etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlusUnith.naturality
-      ((Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ X)).inv.app L)
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso (etaleModuleInverseImageIdIso.{u, 0} Λ X)).inv.app L)
     dsimp only [Functor.comp_obj, Functor.comp_map, Functor.id_map, Functor.id_obj]
       at s1 s2 s3a s3b s4 s5 s6 s7 s8 ⊢
     -- (A) move the unit of `Rf_*` past `ζ⁻¹` and `Rj_! ⟶ Rj_*`
@@ -394,7 +394,7 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
     have hB0 : (etaleModuleDirectImage.{u, 0} Λ (f ≫ i)).rightDerivedFunctorPlusUnith.app L ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl).hom.app
           (DerivedCategory.Plus.Qh.obj L) =
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl)).inv.app L) ≫
           (etaleModuleDirectImage.{u, 0} Λ i).rightDerivedFunctorPlusUnith.app
             ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L) ≫
@@ -408,7 +408,7 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
           ((etaleModuleDirectImage.{u, 0} Λ f).rightDerivedFunctorPlusUnith.app L) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl).inv.app
           (DerivedCategory.Plus.Qh.obj L) =
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl)).hom.app L) ≫
           (etaleModuleDirectImage.{u, 0} Λ (f ≫ i)).rightDerivedFunctorPlusUnith.app L := by
       refine (cancel_mono ((etaleModuleDerivedDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl).hom.app
@@ -427,10 +427,10 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
     have hD : (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ i).inv.app
           (DerivedCategory.Plus.Qh.obj
             ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L)) =
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleExtensionByZeroInverseImageIso Λ i)).inv.app
               ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L)) ≫
-          (etaleModuleInverseImage.{u, 0} Λ i).mapDerivedCategoryPlusFactorsh.inv.app
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ i)).inv.app
             ((etaleModuleExtensionByZero.{u, 0} Λ i).mapHomotopyCategoryPlus.obj
               ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L)) ≫
           (etaleModuleDerivedInverseImagePlus.{u, 0} Λ i).map
@@ -447,9 +447,9 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
     -- (I) the inverse of `(𝟙)^{-1} ≅ 𝟭` at the image of a complex
     have hI : (etaleModuleDerivedInverseImagePlusIdIso Λ X).inv.app
         (DerivedCategory.Plus.Qh.obj L) =
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ X)).inv.app L) ≫
-          (etaleModuleInverseImage.{u, 0} Λ (𝟙 X)).mapDerivedCategoryPlusFactorsh.inv.app L := by
+          (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ (𝟙 X))).inv.app L := by
       refine (cancel_mono ((etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app
         (DerivedCategory.Plus.Qh.obj L))).1 ?_
       refine (Iso.inv_hom_id_app _ _).trans (Eq.symm ((Category.assoc _ _ _).trans
@@ -457,28 +457,28 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
       exact (Functor.map_comp _ _ _).symm.trans ((congrArg _ (Iso.inv_hom_id_app _ _)).trans
         (CategoryTheory.Functor.map_id _ _))
     -- (H) the underived identity on complexes
-    have hH : (Functor.mapHomotopyCategoryPlusNatIso
+    have hH : (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleExtensionByZeroInverseImageIso Λ i)).inv.app
             ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L) ≫
         (etaleModuleInverseImage.{u, 0} Λ i).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ i)).app
               ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L)) ≫
         (etaleModuleInverseImage.{u, 0} Λ i).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl)).hom.app L) ≫
         hmap (etaleModuleInverseImage.{u, 0} Λ i) (etaleModuleInverseImage.{u, 0} Λ (𝟙 X))
           (etaleModuleBaseChange Λ (f ≫ i) f i (𝟙 X) (Category.id_comp _).symm) L =
         (etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ X)).inv.app L) :=
       mapHomotopyCategoryPlus_paste_app _ _ _ _ _ _ h₀ L
-    have s9a := (etaleModuleInverseImage.{u, 0} Λ i).mapDerivedCategoryPlusFactorsh.hom.naturality
-      ((Functor.mapHomotopyCategoryPlusNatTrans
+    have s9a := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ i)).hom.naturality
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ i)).app
           ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L))
-    have s9b := (etaleModuleInverseImage.{u, 0} Λ i).mapDerivedCategoryPlusFactorsh.hom.naturality
-      ((Functor.mapHomotopyCategoryPlusNatIso
+    have s9b := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ i)).hom.naturality
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
         (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl)).hom.app L)
     dsimp only [Functor.comp_map] at s9a s9b
     -- (L3) `i^{-1}` of (C)
@@ -496,11 +496,11 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
           ((etaleModuleDerivedDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl).inv.app
             (DerivedCategory.Plus.Qh.obj L)) =
         (etaleModuleDerivedInverseImagePlus.{u, 0} Λ i).map
-          (DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatTrans
+          (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ i)).app
               ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L))) ≫
         (etaleModuleDerivedInverseImagePlus.{u, 0} Λ i).map
-          (DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+          (DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl)).hom.app L)) ≫
         (etaleModuleDerivedInverseImagePlus.{u, 0} Λ i).map
           ((etaleModuleDirectImage.{u, 0} Λ (f ≫ i)).rightDerivedFunctorPlusUnith.app L) := by
@@ -509,23 +509,23 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
           ((Functor.map_comp _ _ _).symm.trans ((congrArg _ hC).trans ?_)))
       exact (Functor.map_comp _ _ _).trans (whisker_eq _ (Functor.map_comp _ _ _))
     -- (QH) the localization of (H)
-    have hQH : DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+    have hQH : DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleExtensionByZeroInverseImageIso Λ i)).inv.app
             ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L)) ≫
         DerivedCategory.Plus.Qh.map
           ((etaleModuleInverseImage.{u, 0} Λ i).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatTrans
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
             (etaleModuleExtensionByZeroToDirectImage.{u, 0} Λ i)).app
               ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.obj L))) ≫
         DerivedCategory.Plus.Qh.map
           ((etaleModuleInverseImage.{u, 0} Λ i).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleDirectImageComp.{u, 0} Λ f i (f ≫ i) rfl)).hom.app L)) ≫
         DerivedCategory.Plus.Qh.map (hmap (etaleModuleInverseImage.{u, 0} Λ i)
           (etaleModuleInverseImage.{u, 0} Λ (𝟙 X))
           (etaleModuleBaseChange Λ (f ≫ i) f i (𝟙 X) (Category.id_comp _).symm) L) =
         DerivedCategory.Plus.Qh.map ((etaleModuleDirectImage.{u, 0} Λ f).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ X)).inv.app L)) :=
       (whisker_eq _ (whisker_eq _ (Functor.map_comp _ _ _).symm)).trans
         ((whisker_eq _ (Functor.map_comp _ _ _).symm).trans
@@ -544,7 +544,7 @@ theorem etaleModuleDerivedExtensionByZeroToDirectImagePlus_comp_baseChange
     refine (whisker_eq _ (whisker_eq _ (whisker_eq _ ((reassoc_of% s9b) _)))).trans ?_
     refine (whisker_eq _ (whisker_eq _ ((reassoc_of% s9a) _))).trans ?_
     refine (whisker_eq _ (Iso.inv_hom_id_app_assoc
-      (etaleModuleInverseImage.{u, 0} Λ i).mapDerivedCategoryPlusFactorsh _ _)).trans ?_
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ i)) _ _)).trans ?_
     refine ((reassoc_of% hQH) _).trans ?_
     exact hR.symm
   exact NatTrans.congr_app key K
@@ -555,11 +555,11 @@ end Restriction
 
 section Composition
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
-variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : CompactificationOf (Over.mk g))
-  (jX : CompactificationOf (Over.mk (f ≫ jg.immersion)))
+variable {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} (jg : AlgebraicGeometry.CompactificationOf (Over.mk g))
+  (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion)))
 
 /-- **The map `Rf_! ⟶ Rf_*` is compatible with `Ψ : R(f ≫ i)_! ≅ i_! ∘ Rf_!`**, for `i : Y ⟶ Ȳ`
 the compactification of `g` and the compactifications of the proof of [Stacks, Tag 0F7J]:
@@ -570,73 +570,73 @@ theorem derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage
     (derivedLowerShriekRestrictBaseIso Λ jg jX).hom.app K ≫
         (etaleModuleDerivedExtensionByZero.{u, 0} Λ jg.immersion).map
           ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-            (CompactificationOf.restrictBase jg jX)).app K.obj) ≫
+            (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj) ≫
         (etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ jg.immersion).app
           ((etaleModuleDerivedDirectImage.{u, 0} Λ f).obj K.obj) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ f jg.immersion (f ≫ jg.immersion) rfl).inv.app
           K.obj =
       (derivedLowerShriekToDirectImage.{u, 0} Λ (f ≫ jg.immersion)
-        (CompactificationOf.overBar jg jX)).app K.obj := by
-  have hw : (CompactificationOf.restrictBase jg jX).toBase ≫ jg.immersion =
-      CompactificationOf.restrictBaseι jg jX ≫ jX.toBase :=
+        (AlgebraicGeometry.CompactificationOf.overBar jg jX)).app K.obj := by
+  have hw : (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase ≫ jg.immersion =
+      AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX ≫ jX.toBase :=
     (IsPullback.of_hasPullback jX.toBase jg.immersion).w.symm
-  have hab : f ≫ jg.immersion = ((CompactificationOf.restrictBase jg jX).immersion ≫
-      (CompactificationOf.restrictBaseι jg jX)) ≫ jX.toBase :=
-    (CompactificationOf.immersion_toBase (CompactificationOf.overBar jg jX)).symm
-  have haf : f = (CompactificationOf.restrictBase jg jX).immersion ≫
-      (CompactificationOf.restrictBase jg jX).toBase := (CompactificationOf.immersion_toBase _).symm
-  have hc : IsPullback (𝟙 (Over.mk f).left) (CompactificationOf.restrictBase jg jX).immersion
-      ((CompactificationOf.restrictBase jg jX).immersion ≫ (CompactificationOf.restrictBaseι jg jX))
-      (CompactificationOf.restrictBaseι jg jX) := by
-    have h0 := CompactificationOf.isPullback_baseChangeImmersion
-      (CompactificationOf.isPullback_id_comp_immersion jg) jX
-    have e : jX.immersion = (CompactificationOf.restrictBase jg jX).immersion ≫
-        (CompactificationOf.restrictBaseι jg jX) := by
-      simp [CompactificationOf.restrictBase, CompactificationOf.restrictBaseι]
+  have hab : f ≫ jg.immersion = ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)) ≫ jX.toBase :=
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase (AlgebraicGeometry.CompactificationOf.overBar jg jX)).symm
+  have haf : f = (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+      (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase := (AlgebraicGeometry.CompactificationOf.immersion_toBase _).symm
+  have hc : IsPullback (𝟙 (Over.mk f).left) (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+      ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) := by
+    have h0 := AlgebraicGeometry.CompactificationOf.isPullback_baseChangeImmersion
+      (AlgebraicGeometry.CompactificationOf.isPullback_id_comp_immersion jg) jX
+    have e : jX.immersion = (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) := by
+      simp [AlgebraicGeometry.CompactificationOf.restrictBase, AlgebraicGeometry.CompactificationOf.restrictBaseι]
     rw [e] at h0
     exact h0
   have : IsIso ((etaleModuleDerivedBaseChange.{u, 0} Λ (f ≫ jg.immersion) f jg.immersion
       (𝟙 (Over.mk f).left) (Category.id_comp _).symm).app K.obj) :=
     isIso_etaleModuleDerivedBaseChange_of_isOpenImmersion Λ (f ≫ jg.immersion)
-      (CompactificationOf.isPullback_id_comp_immersion jg) K.obj
+      (AlgebraicGeometry.CompactificationOf.isPullback_id_comp_immersion jg) K.obj
   have : IsIso ((etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-      (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-      (CompactificationOf.restrictBaseι jg jX) hw).app
+      (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).app
       ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-      ((CompactificationOf.restrictBase jg jX).immersion ≫
-      (CompactificationOf.restrictBaseι jg jX))).obj K.obj)) :=
+      ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).obj K.obj)) :=
     isIso_etaleModuleDerivedBaseChange_of_isOpenImmersion Λ jX.toBase
       (IsPullback.of_hasPullback jX.toBase jg.immersion) _
   -- the map `Rf_! ⟶ Rf_*` of the induced compactification and the map of `overBar`
   have hτa : (derivedLowerShriekToDirectImage.{u, 0} Λ f
-      (CompactificationOf.restrictBase jg jX)).app K.obj =
-      (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.restrictBase jg jX).toBase).map
+      (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj =
+      (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-              (CompactificationOf.restrictBase jg jX).immersion).app K.obj) ≫
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).app K.obj) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-            (CompactificationOf.restrictBase jg jX).immersion
-            (CompactificationOf.restrictBase jg jX).toBase f haf).inv.app K.obj := rfl
+            (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+            (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase f haf).inv.app K.obj := rfl
   have hτb : (derivedLowerShriekToDirectImage.{u, 0} Λ (f ≫ jg.immersion)
-      (CompactificationOf.overBar jg jX)).app K.obj =
+      (AlgebraicGeometry.CompactificationOf.overBar jg jX)).app K.obj =
       (etaleModuleDerivedDirectImage.{u, 0} Λ jX.toBase).map
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-              ((CompactificationOf.restrictBase jg jX).immersion ≫
-              (CompactificationOf.restrictBaseι jg jX))).app K.obj) ≫
+              ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).app K.obj) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-            (CompactificationOf.restrictBaseι jg jX)) jX.toBase (f ≫ jg.immersion)
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+            (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)) jX.toBase (f ≫ jg.immersion)
           hab).inv.app
             K.obj := rfl
   have hR := derivedLowerShriekRestrictBaseIso_restrict Λ jg jX K
   have hρ : (etaleModuleDerivedExtensionByZeroRestrictIso Λ
-      (CompactificationOf.restrictBase jg jX).immersion
-      (CompactificationOf.restrictBaseι jg jX)).hom.app K.obj ≫
+      (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+      (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).hom.app K.obj ≫
       (etaleModuleDerivedExtensionByZero.{u, 0} Λ
-          (CompactificationOf.restrictBase jg jX).immersion).map
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).map
         ((etaleModuleDerivedInverseImagePlusIdIso Λ (Over.mk f).left).inv.app K.obj) =
       (etaleModuleDerivedExtensionByZeroCubeIso Λ hc).inv.app K.obj := by
     rw [etaleModuleDerivedExtensionByZeroRestrictIso_hom Λ
-        (CompactificationOf.restrictBase jg jX).immersion (CompactificationOf.restrictBaseι jg jX)
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)
         hc]
     simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app,
       Category.assoc]
@@ -644,11 +644,11 @@ theorem derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage
     exact (whisker_eq _ (Category.id_comp _)).trans ((Functor.map_comp _ _ _).symm.trans
       ((congrArg _ (Iso.hom_inv_id_app _ _)).trans (CategoryTheory.Functor.map_id _ _)))
   have hP := NatTrans.congr_app (etaleModuleDerivedBaseChange_comp Λ
-      ((CompactificationOf.restrictBase jg jX).immersion ≫ (CompactificationOf.restrictBaseι jg jX))
+      ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))
       jX.toBase (f ≫ jg.immersion)
-    hab (CompactificationOf.restrictBase jg jX).immersion
-        (CompactificationOf.restrictBase jg jX).toBase f
-    haf (𝟙 (Over.mk f).left) (CompactificationOf.restrictBaseι jg jX) jg.immersion hc.w.symm
+    hab (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase f
+    haf (𝟙 (Over.mk f).left) (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) jg.immersion hc.w.symm
     hw (Category.id_comp _).symm) K.obj
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.associator_hom_app, Functor.associator_inv_app, Category.id_comp,
@@ -661,78 +661,78 @@ theorem derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage
   have hT' : (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jg.immersion).map
       ((etaleModuleDerivedDirectImage.{u, 0} Λ jX.toBase).map
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-              ((CompactificationOf.restrictBase jg jX).immersion ≫
-              (CompactificationOf.restrictBaseι jg jX))).app K.obj) ≫
+              ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).app K.obj) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-            (CompactificationOf.restrictBaseι jg jX)) jX.toBase (f ≫ jg.immersion) hab).inv.app
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+            (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)) jX.toBase (f ≫ jg.immersion) hab).inv.app
             K.obj) ≫
       (etaleModuleDerivedBaseChange.{u, 0} Λ (f ≫ jg.immersion) f jg.immersion (𝟙 (Over.mk f).left)
           (Category.id_comp _).symm).app K.obj =
       (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-          (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-          (CompactificationOf.restrictBaseι jg jX) hw).app
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).app
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-          ((CompactificationOf.restrictBase jg jX).immersion ≫
-          (CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
-        (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.restrictBase jg jX).toBase).map
+          ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
+        (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
           ((etaleModuleDerivedExtensionByZeroRestrictIso Λ
-              (CompactificationOf.restrictBase jg jX).immersion
-              (CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) ≫
-        (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.restrictBase jg jX).toBase).map
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) ≫
+        (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-              (CompactificationOf.restrictBase jg jX).immersion).app K.obj) ≫
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).app K.obj) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-            (CompactificationOf.restrictBase jg jX).immersion
-            (CompactificationOf.restrictBase jg jX).toBase f haf).inv.app K.obj ≫
+            (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+            (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase f haf).inv.app K.obj ≫
         (etaleModuleDerivedDirectImage.{u, 0} Λ f).map
           ((etaleModuleDerivedInverseImagePlusIdIso Λ (Over.mk f).left).inv.app K.obj) := by
     have hP' : (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jg.immersion).map
         ((etaleModuleDerivedDirectImageComp.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-            (CompactificationOf.restrictBaseι jg jX)) jX.toBase (f ≫ jg.immersion)
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+            (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)) jX.toBase (f ≫ jg.immersion)
           hab).inv.app
             K.obj) ≫ (etaleModuleDerivedBaseChange.{u, 0} Λ (f ≫ jg.immersion) f jg.immersion
                 (𝟙 (Over.mk f).left) (Category.id_comp _).symm).app K.obj =
         (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-            (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-            (CompactificationOf.restrictBaseι jg jX) hw).app
+            (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+            (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).app
             ((etaleModuleDerivedDirectImage.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-            (CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+            (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
           (etaleModuleDerivedDirectImage.{u, 0} Λ
-              (CompactificationOf.restrictBase jg jX).toBase).map
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
             ((etaleModuleDerivedBaseChange.{u, 0} Λ
-                ((CompactificationOf.restrictBase jg jX).immersion ≫
-                (CompactificationOf.restrictBaseι jg jX))
-                (CompactificationOf.restrictBase jg jX).immersion
-                (CompactificationOf.restrictBaseι jg jX) (𝟙 (Over.mk f).left) hc.w.symm).app
+                ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+                (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))
+                (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+                (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (𝟙 (Over.mk f).left) hc.w.symm).app
                 K.obj) ≫
           (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-              (CompactificationOf.restrictBase jg jX).immersion
-              (CompactificationOf.restrictBase jg jX).toBase f haf).inv.app
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase f haf).inv.app
               ((etaleModuleDerivedInverseImagePlus.{u, 0} Λ (𝟙 (Over.mk f).left)).obj K.obj) := by
       rw [← cancel_mono ((etaleModuleDerivedDirectImageComp.{u, 0} Λ
-          (CompactificationOf.restrictBase jg jX).immersion
-          (CompactificationOf.restrictBase jg jX).toBase f haf).hom.app _)]
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase f haf).hom.app _)]
       refine (Category.assoc _ _ _).trans ((whisker_eq _ hP).trans ?_)
-      simp only [Over.mk_left, CompactificationOf.baseChange_space,
-        CompactificationOf.baseChange_immersion, Functor.comp_obj,
-        CompactificationOf.baseChange_toBase, ← Functor.map_comp_assoc, Iso.inv_hom_id_app,
+      simp only [Over.mk_left, AlgebraicGeometry.CompactificationOf.baseChange_space,
+        AlgebraicGeometry.CompactificationOf.baseChange_immersion, Functor.comp_obj,
+        AlgebraicGeometry.CompactificationOf.baseChange_toBase, ← Functor.map_comp_assoc, Iso.inv_hom_id_app,
         CategoryTheory.Functor.map_id, Category.id_comp, Category.assoc]
       exact (whisker_eq _ (Category.comp_id _)).symm
     have nB := (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-        (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-        (CompactificationOf.restrictBaseι jg jX) hw).naturality
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).naturality
       ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-          ((CompactificationOf.restrictBase jg jX).immersion ≫
-          (CompactificationOf.restrictBaseι jg jX))).app K.obj)
+          ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).app K.obj)
     have nE := (etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-        (CompactificationOf.restrictBase jg jX).immersion).naturality
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion).naturality
       ((etaleModuleDerivedInverseImagePlusIdIso Λ (Over.mk f).left).inv.app K.obj)
     have nC := (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-        (CompactificationOf.restrictBase jg jX).immersion
-        (CompactificationOf.restrictBase jg jX).toBase f haf).inv.naturality
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase f haf).inv.naturality
         ((etaleModuleDerivedInverseImagePlusIdIso Λ (Over.mk f).left).inv.app K.obj)
     simp only [Functor.comp_map] at nB nC
     rw [Functor.map_comp, Category.assoc, hP']
@@ -745,21 +745,21 @@ theorem derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage
     rfl
   have hT : (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jg.immersion).map
       ((derivedLowerShriekToDirectImage.{u, 0} Λ (f ≫ jg.immersion)
-        (CompactificationOf.overBar jg jX)).app K.obj) ≫
+        (AlgebraicGeometry.CompactificationOf.overBar jg jX)).app K.obj) ≫
       (etaleModuleDerivedBaseChange.{u, 0} Λ (f ≫ jg.immersion) f jg.immersion (𝟙 (Over.mk f).left)
           (Category.id_comp _).symm).app K.obj =
       (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-          (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-          (CompactificationOf.restrictBaseι jg jX) hw).app
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).app
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-          ((CompactificationOf.restrictBase jg jX).immersion ≫
-          (CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
-        (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.restrictBase jg jX).toBase).map
+          ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
+        (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
           ((etaleModuleDerivedExtensionByZeroRestrictIso Λ
-              (CompactificationOf.restrictBase jg jX).immersion
-              (CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) ≫
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) ≫
         (derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj ≫
         (etaleModuleDerivedDirectImage.{u, 0} Λ f).map
           ((etaleModuleDerivedInverseImagePlusIdIso Λ (Over.mk f).left).inv.app K.obj) :=
     hT'.trans (whisker_eq _ (whisker_eq _ (Category.assoc _ _ _).symm))
@@ -771,28 +771,28 @@ theorem derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage
   have hRinv : (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jg.immersion).map
       ((derivedLowerShriekRestrictBaseIso Λ jg jX).inv.app K) ≫
       (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-          (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-          (CompactificationOf.restrictBaseι jg jX) hw).app
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).app
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-          ((CompactificationOf.restrictBase jg jX).immersion ≫
-          (CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
-        (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.restrictBase jg jX).toBase).map
+          ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
+        (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
           ((etaleModuleDerivedExtensionByZeroRestrictIso Λ
-              (CompactificationOf.restrictBase jg jX).immersion
-              (CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) =
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) =
       (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jg.immersion).hom.app
-          ((derivedLowerShriek.{u, 0} f (CompactificationOf.restrictBase jg jX) Λ).obj
+          ((derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ).obj
         K.obj) := by
     have key : (etaleModuleDerivedBaseChange.{u, 0} Λ jX.toBase
-        (CompactificationOf.restrictBase jg jX).toBase jg.immersion
-        (CompactificationOf.restrictBaseι jg jX) hw).app
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase jg.immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) hw).app
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-              ((CompactificationOf.restrictBase jg jX).immersion ≫
-              (CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
-        (etaleModuleDerivedDirectImage.{u, 0} Λ (CompactificationOf.restrictBase jg jX).toBase).map
+              ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX))).obj K.obj) ≫
+        (etaleModuleDerivedDirectImage.{u, 0} Λ (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).toBase).map
           ((etaleModuleDerivedExtensionByZeroRestrictIso Λ
-              (CompactificationOf.restrictBase jg jX).immersion
-              (CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) =
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+              (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).hom.app K.obj) =
         (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jg.immersion).map
           ((derivedLowerShriekRestrictBaseIso Λ jg jX).hom.app K) ≫
         (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jg.immersion).hom.app _ :=
@@ -804,20 +804,20 @@ theorem derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage
   have e1 : (etaleModuleDerivedInverseImagePlus.{u, 0} Λ jg.immersion).map
       ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jg.immersion).map
         ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj)) =
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj)) =
       (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jg.immersion).hom.app _ ≫
           (derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj ≫
               (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jg.immersion).inv.app _ :=
     ((whisker_eq _
       ((etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jg.immersion).inv.naturality
       ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj))).trans
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj))).trans
       (Iso.hom_inv_id_app_assoc _ _ _)).symm
   refine Eq.trans
       (b := (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ jg.immersion).hom.app
-      ((derivedLowerShriek.{u, 0} f (CompactificationOf.restrictBase jg jX) Λ).obj K.obj) ≫
-    (derivedLowerShriekToDirectImage.{u, 0} Λ f (CompactificationOf.restrictBase jg jX)).app K.obj ≫
+      ((derivedLowerShriek.{u, 0} f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) Λ).obj K.obj) ≫
+    (derivedLowerShriekToDirectImage.{u, 0} Λ f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj ≫
     (etaleModuleDerivedDirectImage.{u, 0} Λ f).map
       ((etaleModuleDerivedInverseImagePlusIdIso Λ (Over.mk f).left).inv.app K.obj)) ?_ ?_
   · rw [Functor.map_comp, Functor.map_comp, e1]
@@ -842,13 +842,13 @@ variable {X Y : Scheme.{u}} {f : X ⟶ Y}
 `Stacks.EtaleCohomology.derivedLowerShriekCompactificationIso` of [Stacks, Tag 0F7I]. -/
 theorem derivedLowerShriekCompactificationIso_hom_comp_toDirectImage [CompactSpace Y]
     [QuasiSeparatedSpace Y] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (j₁ j₂ : CompactificationOf (Over.mk f)) :
+    (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     (derivedLowerShriekCompactificationIso f j₁ j₂ Λ).hom ≫
         Functor.whiskerLeft (isTorsionPlus.{u, 0} Λ X).ι
           (derivedLowerShriekToDirectImage.{u, 0} Λ f j₂) =
       Functor.whiskerLeft (isTorsionPlus.{u, 0} Λ X).ι
         (derivedLowerShriekToDirectImage.{u, 0} Λ f j₁) :=
-  IsCofiltered.isoSystemComparison_hom_comp _
+  CategoryTheory.IsCofiltered.isoSystemComparison_hom_comp _
     (fun j => Functor.whiskerLeft (isTorsionPlus.{u, 0} Λ X).ι
       (derivedLowerShriekToDirectImage.{u, 0} Λ f j))
     (fun g => NatTrans.ext (funext fun K =>
@@ -864,8 +864,8 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [CompactSpace X] [Quas
   [CompactSpace Y] [QuasiSeparatedSpace Y] [CompactSpace Z] [QuasiSeparatedSpace Z]
   [IsSeparated f] [LocallyOfFiniteType f] [IsSeparated g] [LocallyOfFiniteType g]
 
-attribute [local instance high] CompactificationOf.etale_restrictBaseι
-  CompactificationOf.etale_overBar_immersion
+attribute [local instance high] AlgebraicGeometry.CompactificationOf.etale_restrictBaseι
+  AlgebraicGeometry.CompactificationOf.etale_overBar_immersion
 
 /-- **[Stacks, Tag 0H6X], compatibility (1), on `D⁺_tors(X_étale, Λ)`**: the map `Rf_! ⟶ Rf_*`
 is compatible with the isomorphism `R(g ∘ f)_! ≅ Rg_! ∘ Rf_!` of [Stacks, Tag 0F7J]
@@ -875,8 +875,8 @@ is compatible with the isomorphism `R(g ∘ f)_! ≅ Rg_! ∘ Rf_!` of [Stacks, 
 `R(g ∘ f)_! K ≅ Rg_! Rf_! K ⟶ Rg_! Rf_* K ⟶ Rg_* Rf_* K ≅ R(g ∘ f)_* K` is the map
 `R(g ∘ f)_! K ⟶ R(g ∘ f)_* K`. -/
 @[stacks 0H6X "(1), on D⁺_tors"]
-theorem derivedLowerShriekCompIso_hom_comp_toDirectImage (jf : CompactificationOf (Over.mk f))
-    (jg : CompactificationOf (Over.mk g)) (j : CompactificationOf (Over.mk (f ≫ g)))
+theorem derivedLowerShriekCompIso_hom_comp_toDirectImage (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g)))
     (K : (isTorsionPlus.{u, 0} Λ X).FullSubcategory) :
     (derivedLowerShriekCompIso Λ f g jf jg j).hom.app K ≫
         (derivedLowerShriek.{u, 0} g jg Λ).map
@@ -889,27 +889,27 @@ theorem derivedLowerShriekCompIso_hom_comp_toDirectImage (jf : CompactificationO
   have : QuasiCompact (f ≫ g) := quasiCompact_of_compactSpace _
   let jX := (nonempty_compactificationOf_comp_immersion f g jg).some
   have hiso : (derivedLowerShriekCompIso Λ f g jf jg j).hom.app K =
-      (derivedLowerShriekCompactificationIso (f ≫ g) j (CompactificationOf.compOver jg jX)
+      (derivedLowerShriekCompactificationIso (f ≫ g) j (AlgebraicGeometry.CompactificationOf.compOver jg jX)
           Λ).hom.app K ≫
         (derivedLowerShriekCompOverIso Λ f g jg jX).hom.app K ≫
         (derivedLowerShriek.{u, 0} g jg Λ).map
-          ((derivedLowerShriekCompactificationIso f (CompactificationOf.restrictBase jg jX) jf
+          ((derivedLowerShriekCompactificationIso f (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) jf
             Λ).hom.app K) := rfl
   have i₁ := NatTrans.congr_app (derivedLowerShriekCompactificationIso_hom_comp_toDirectImage Λ j
-    (CompactificationOf.compOver jg jX)) K
+    (AlgebraicGeometry.CompactificationOf.compOver jg jX)) K
   have i₂ := NatTrans.congr_app (derivedLowerShriekCompactificationIso_hom_comp_toDirectImage Λ
-    (CompactificationOf.restrictBase jg jX) jf) K
+    (AlgebraicGeometry.CompactificationOf.restrictBase jg jX) jf) K
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app] at i₁ i₂
   have hco_app_eq := derivedLowerShriekCompOverIso_hom_app Λ jg jX K
   have core := derivedLowerShriekRestrictBaseIso_hom_comp_toDirectImage Λ jg jX K
   have core' : (derivedLowerShriekRestrictBaseIso Λ jg jX).hom.app K ≫
       (etaleModuleDerivedExtensionByZero.{u, 0} Λ jg.immersion).map
         ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj) ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj) ≫
       (etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ jg.immersion).app
         ((etaleModuleDerivedDirectImage.{u, 0} Λ f).obj K.obj) =
       (derivedLowerShriekToDirectImage.{u, 0} Λ (f ≫ jg.immersion)
-          (CompactificationOf.overBar jg jX)).app K.obj ≫
+          (AlgebraicGeometry.CompactificationOf.overBar jg jX)).app K.obj ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ f jg.immersion (f ≫ jg.immersion) rfl).hom.app
           K.obj := by
     rw [← core]
@@ -918,13 +918,13 @@ theorem derivedLowerShriekCompIso_hom_comp_toDirectImage (jf : CompactificationO
       (whisker_eq _ (Iso.inv_hom_id_app (etaleModuleDerivedDirectImageComp.{u, 0} Λ f jg.immersion
         (f ≫ jg.immersion) rfl) K.obj).symm)))
   have A1 := etaleModuleDerivedDirectImageComp_assoc_univ_app Λ f jg.immersion jg.toBase
-    (f ≫ jg.immersion) rfl g (CompactificationOf.immersion_toBase jg).symm (f ≫ g)
+    (f ≫ jg.immersion) rfl g (AlgebraicGeometry.CompactificationOf.immersion_toBase jg).symm (f ≫ g)
     (by simp) rfl K.obj
   have A1' : (etaleModuleDerivedDirectImage.{u, 0} Λ jg.toBase).map
         ((etaleModuleDerivedDirectImageComp.{u, 0} Λ f jg.immersion (f ≫ jg.immersion)
           rfl).hom.app K.obj) ≫
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ jg.immersion jg.toBase g
-          (CompactificationOf.immersion_toBase jg).symm).inv.app
+          (AlgebraicGeometry.CompactificationOf.immersion_toBase jg).symm).inv.app
         ((etaleModuleDerivedDirectImage.{u, 0} Λ f).obj K.obj) ≫
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g (f ≫ g) rfl).inv.app K.obj =
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ (f ≫ jg.immersion) jg.toBase (f ≫ g)
@@ -937,13 +937,13 @@ theorem derivedLowerShriekCompIso_hom_comp_toDirectImage (jf : CompactificationO
         ((derivedLowerShriekRestrictBaseIso Λ jg jX).hom.app K) ≫
       (derivedLowerShriek.{u, 0} g jg Λ).map
         ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj) ≫
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj) ≫
       (derivedLowerShriekToDirectImage.{u, 0} Λ g jg).app
         ((etaleModuleDerivedDirectImage.{u, 0} Λ f).obj K.obj) ≫
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ f g (f ≫ g) rfl).inv.app K.obj =
       (etaleModuleDerivedDirectImage.{u, 0} Λ jg.toBase).map
         ((derivedLowerShriekToDirectImage.{u, 0} Λ (f ≫ jg.immersion)
-          (CompactificationOf.overBar jg jX)).app K.obj) ≫
+          (AlgebraicGeometry.CompactificationOf.overBar jg jX)).app K.obj) ≫
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ (f ≫ jg.immersion) jg.toBase (f ≫ g)
         (by simp)).inv.app K.obj := by
     have e : (derivedLowerShriekToDirectImage.{u, 0} Λ g jg).app
@@ -952,64 +952,64 @@ theorem derivedLowerShriekCompIso_hom_comp_toDirectImage (jf : CompactificationO
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ jg.immersion).app
             ((etaleModuleDerivedDirectImage.{u, 0} Λ f).obj K.obj)) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ jg.immersion jg.toBase g
-          (CompactificationOf.immersion_toBase jg).symm).inv.app
+          (AlgebraicGeometry.CompactificationOf.immersion_toBase jg).symm).inv.app
             ((etaleModuleDerivedDirectImage.{u, 0} Λ f).obj K.obj) := rfl
     rw [e, Category.assoc, ← A1']
     have e2 : (derivedLowerShriek.{u, 0} g jg Λ).map
         ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-          (CompactificationOf.restrictBase jg jX)).app K.obj) =
+          (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj) =
         (etaleModuleDerivedDirectImage.{u, 0} Λ jg.toBase).map
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ jg.immersion).map
             ((derivedLowerShriekToDirectImage.{u, 0} Λ f
-              (CompactificationOf.restrictBase jg jX)).app K.obj)) := rfl
+              (AlgebraicGeometry.CompactificationOf.restrictBase jg jX)).app K.obj)) := rfl
     rw [e2]
     simp only [← Functor.map_comp_assoc]
     rw [core']
   -- the part over `Z`, in the vocabulary of `X̄`
-  have hab : f ≫ jg.immersion = ((CompactificationOf.restrictBase jg jX).immersion ≫
-      CompactificationOf.restrictBaseι jg jX) ≫ jX.toBase :=
-    (CompactificationOf.immersion_toBase (CompactificationOf.overBar jg jX)).symm
-  have hco : f ≫ g = ((CompactificationOf.restrictBase jg jX).immersion ≫
-      CompactificationOf.restrictBaseι jg jX) ≫ (jX.toBase ≫ jg.toBase) :=
-    (CompactificationOf.immersion_toBase (CompactificationOf.compOver jg jX)).symm
+  have hab : f ≫ jg.immersion = ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+      AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) ≫ jX.toBase :=
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase (AlgebraicGeometry.CompactificationOf.overBar jg jX)).symm
+  have hco : f ≫ g = ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+      AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) ≫ (jX.toBase ≫ jg.toBase) :=
+    (AlgebraicGeometry.CompactificationOf.immersion_toBase (AlgebraicGeometry.CompactificationOf.compOver jg jX)).symm
   have A2 := etaleModuleDerivedDirectImageComp_assoc_univ_app Λ
-    ((CompactificationOf.restrictBase jg jX).immersion ≫ CompactificationOf.restrictBaseι jg jX)
+    ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)
     jX.toBase jg.toBase (f ≫ jg.immersion) hab (jX.toBase ≫ jg.toBase) rfl (f ≫ g) (by simp)
     hco K.obj
   have n₂ := (etaleModuleDerivedDirectImageComp.{u, 0} Λ jX.toBase jg.toBase
     (jX.toBase ≫ jg.toBase) rfl).hom.naturality
       ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-        ((CompactificationOf.restrictBase jg jX).immersion ≫
-          CompactificationOf.restrictBaseι jg jX)).app K.obj)
+        ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).app K.obj)
   simp only [Functor.comp_map] at n₂
   have T2 : (etaleModuleDerivedDirectImageComp.{u, 0} Λ jX.toBase jg.toBase
         (jX.toBase ≫ jg.toBase) rfl).hom.app
         ((etaleModuleDerivedExtensionByZero.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-          CompactificationOf.restrictBaseι jg jX)).obj K.obj) ≫
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).obj K.obj) ≫
       (etaleModuleDerivedDirectImage.{u, 0} Λ jg.toBase).map
         ((etaleModuleDerivedDirectImage.{u, 0} Λ jX.toBase).map
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-              CompactificationOf.restrictBaseι jg jX)).app K.obj) ≫
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+              AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).app K.obj) ≫
           (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-              ((CompactificationOf.restrictBase jg jX).immersion ≫
-            CompactificationOf.restrictBaseι jg jX) jX.toBase (f ≫ jg.immersion) hab).inv.app
+              ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+            AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) jX.toBase (f ≫ jg.immersion) hab).inv.app
                 K.obj) ≫
       (etaleModuleDerivedDirectImageComp.{u, 0} Λ (f ≫ jg.immersion) jg.toBase (f ≫ g)
         (by simp)).inv.app K.obj =
       (etaleModuleDerivedDirectImage.{u, 0} Λ (jX.toBase ≫ jg.toBase)).map
           ((etaleModuleDerivedExtensionByZeroToDirectImagePlus.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-              CompactificationOf.restrictBaseι jg jX)).app K.obj) ≫
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+              AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)).app K.obj) ≫
         (etaleModuleDerivedDirectImageComp.{u, 0} Λ
-            ((CompactificationOf.restrictBase jg jX).immersion ≫
-          CompactificationOf.restrictBaseι jg jX) (jX.toBase ≫ jg.toBase) (f ≫ g) hco).inv.app
+            ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫
+          AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) (jX.toBase ≫ jg.toBase) (f ≫ g) hco).inv.app
             K.obj := by
     rw [Functor.map_comp, Category.assoc, ← reassoc_of% n₂]
     refine whisker_eq _ ?_
     rw [← cancel_epi ((etaleModuleDerivedDirectImageComp.{u, 0} Λ
-      ((CompactificationOf.restrictBase jg jX).immersion ≫ CompactificationOf.restrictBaseι jg jX)
+      ((AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion ≫ AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX)
       (jX.toBase ≫ jg.toBase) (f ≫ g) hco).hom.app K.obj)]
     refine (Category.assoc _ _ _).symm.trans ((eq_whisker A2.symm _).trans ?_)
     simp [← Functor.map_comp_assoc]

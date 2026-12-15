@@ -110,13 +110,15 @@ tag consumes, not a statement of the tag.
 * [Stacks Project, Tag 01CH](https://stacks.math.columbia.edu/tag/01CH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 /-! ### The two conditions on a ringed space -/
 
@@ -124,7 +126,7 @@ section RingedSpace
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+  {F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
 
 /-- **A section of the structure sheaf whose germs annihilate the degree-`k` part of the
@@ -133,7 +135,7 @@ section of a sheaf of modules is tested on germs, and the germ of `a • w` read
 comparison of Tag 01CH is the germ of `a` acting on an element of the degree-`k` exterior power
 of the stalk. -/
 theorem smul_eq_zero_of_germ_smul_exteriorPower (k : ℕ) {W : Opens (X : Type u)}
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
     (ha : ∀ (y : (X : Type u)) (hy : y ∈ W)
       (z : ExteriorAlgebra (ToType (TopCat.Presheaf.stalk Osharp.obj y))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf y))),
@@ -144,7 +146,7 @@ theorem smul_eq_zero_of_germ_smul_exteriorPower (k : ℕ) {W : Opens (X : Type u
     a • w = 0 := by
   refine TopCat.Presheaf.section_ext
     ((_root_.SheafOfModules.toSheaf
-      (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)).obj
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)).obj
         (A.exteriorPower k)) W (a • w) 0 fun y hy => ?_
   refine Eq.trans (A.germ_eq_zero_of_germWedge_eq_zero y k hy (a • w) ?_)
     (Stacks.SheafOfModules.germ_zero (M := A.exteriorPower k) y hy).symm
@@ -161,7 +163,7 @@ over an arbitrary smaller open; the scalar comes out of both the restriction and
 multiplication, and what is left is a section of `⋀ⁿ⁺¹ F` multiplied by a restriction of `a`,
 to which `smul_eq_zero_of_germ_smul_exteriorPower` applies. -/
 theorem isExteriorAnnihilated_smul (n : ℕ) {W : Opens (X : Type u)}
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
     (ha : ∀ (y : (X : Type u)) (hy : y ∈ W)
       (z : ExteriorAlgebra (ToType (TopCat.Presheaf.stalk Osharp.obj y))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf y))),
@@ -178,7 +180,7 @@ theorem isExteriorAnnihilated_smul (n : ℕ) {W : Opens (X : Type u)}
   rw [wedgeGen_smul_right]
   refine A.smul_eq_zero_of_germ_smul_exteriorPower (n + 1) _ (fun y hy z hz => ?_) _
   have hgerm : TopCat.Presheaf.germ Osharp.obj (unop V) y hy
-      ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.map f a) =
+      ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.map f a) =
       TopCat.Presheaf.germ Osharp.obj W y (hVW hy) a := by
     rw [hf]
     exact TopCat.Presheaf.germ_res_apply Osharp.obj (homOfLE hVW) y hy a
@@ -195,7 +197,7 @@ degree-one element of the exterior algebra of the stalk
 (`mul_germWedge_eq_zero_of_isExteriorAnnihilated`), which is the hypothesis the stalk condition
 is read at. -/
 theorem smul_eq_self_of_isExteriorAnnihilated (n : ℕ) {W : Opens (X : Type u)}
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
     (ha : ∀ (y : (X : Type u)) (hy : y ∈ W)
       (v : ⋀[ToType (TopCat.Presheaf.stalk Osharp.obj y)]^n
         (ToType (TopCat.Presheaf.stalk F.val.presheaf y))),
@@ -211,7 +213,7 @@ theorem smul_eq_self_of_isExteriorAnnihilated (n : ℕ) {W : Opens (X : Type u)}
     a • s = s := by
   refine TopCat.Presheaf.section_ext
     ((_root_.SheafOfModules.toSheaf
-      (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)).obj
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)).obj
         (A.exteriorPower n)) W (a • s) s fun y hy => ?_
   refine A.germ_eq_of_germWedge_eq y n hy hy (a • s) s ?_
   rw [A.germWedge_smul y n hy a s]
@@ -227,9 +229,9 @@ section RankIdempotent
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  (F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp))
+  (F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp))
   {W : Opens (X : Type u)}
-  (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
+  (a : ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
   (hfin : ∀ (y : (X : Type u)), y ∈ W →
     Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj y))
       (ToType (TopCat.Presheaf.stalk F.val.presheaf y)))
@@ -297,13 +299,13 @@ section RingedSpaceRankIdempotent
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+  {F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
 
 /-- **The first retract condition on a ringed space, with the stalk hypothesis in the form it is
 produced in**: the germ of `a` at each point of `W` is the rank-`n` idempotent of the stalk. -/
 theorem isExteriorAnnihilated_smul_of_germ_eq_rankIdempotent (n : ℕ) {W : Opens (X : Type u)}
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
     (hfin : ∀ (y : (X : Type u)), y ∈ W →
       Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj y))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf y)))
@@ -325,7 +327,7 @@ theorem isExteriorAnnihilated_smul_of_germ_eq_rankIdempotent (n : ℕ) {W : Open
 /-- **The second retract condition on a ringed space, with the stalk hypothesis in the form it is
 produced in**: the germ of `a` at each point of `W` is the rank-`n` idempotent of the stalk. -/
 theorem smul_eq_self_of_germ_eq_rankIdempotent (n : ℕ) {W : Opens (X : Type u)}
-    (a : ToType ((toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp).obj.obj (op W)))
     (hfin : ∀ (y : (X : Type u)), y ∈ W →
       Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj y))
         (ToType (TopCat.Presheaf.stalk F.val.presheaf y)))
@@ -353,7 +355,7 @@ section Over
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+  {F : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
   (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F)
   (U : Opens (X : Type u))
   [((Opens.grothendieckTopology (X : Type u)).over U).HasSheafCompose
@@ -366,9 +368,9 @@ variable {X : TopCat.{u}}
 /-- The comparison `exteriorOverPieceIso` is linear: its forward map undoes scalar multiplication
 after its inverse. The scalar `a'` is the ambient spelling of the slice scalar `a`. -/
 private theorem exteriorOverPieceIso_hom_smul_inv (n : ℕ) (V : (Over U)ᵒᵖ)
-    (a : ToType ((toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
       (Osharp.over U)).obj.obj V))
-    (a' : ToType (((toRingCat (Opens.grothendieckTopology (X : Type u))
+    (a' : ToType (((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).over U).obj.obj V)) (ha : a' = a)
     (x : ToType ((B.exteriorPower n).val.obj V)) :
     (exteriorOverPieceIso A U B (n : ℤ)).hom.val.app V
@@ -396,7 +398,7 @@ The scalar is written out at the ambient spelling `(toRingCat J O♯).obj.obj (o
 it multiplies an ambient section: the slice spelling and the ambient one are definitionally equal
 but instance search does not cross between them, so a bare `a • ·` there fails to find `HSMul`. -/
 theorem smul_mem_exteriorAnnihilator_over (n : ℕ) (V : (Over U)ᵒᵖ)
-    (a : ToType ((toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
       (Osharp.over U)).obj.obj V))
     (ha : ∀ (y : (X : Type u)) (hy : y ∈ (unop V).left)
       (z : ExteriorAlgebra (ToType (TopCat.Presheaf.stalk Osharp.obj y))
@@ -406,7 +408,7 @@ theorem smul_mem_exteriorAnnihilator_over (n : ℕ) (V : (Over U)ᵒᵖ)
         TopCat.Presheaf.germ Osharp.obj (unop V).left y hy a • z = 0)
     (x : ToType ((B.exteriorPower n).val.obj V)) :
     a • x ∈ (B.exteriorAnnihilator n).obj V := by
-  obtain ⟨a, rfl⟩ : ∃ a₀ : ToType (((toRingCat (Opens.grothendieckTopology (X : Type u))
+  obtain ⟨a, rfl⟩ : ∃ a₀ : ToType (((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).over U).obj.obj V), a₀ = a := ⟨a, rfl⟩
   refine (mem_exteriorAnnihilator_obj B n _).mpr ?_
   have key := isExteriorAnnihilated_over A U B n (V := V)
@@ -424,7 +426,7 @@ Here the annihilation hypothesis crosses the other way, by `isExteriorAnnihilate
 the equality of sections is pushed back along the comparison, which is injective on sections
 because it is an isomorphism. -/
 theorem smul_eq_self_of_mem_exteriorAnnihilator_over (n : ℕ) (V : (Over U)ᵒᵖ)
-    (a : ToType ((toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
+    (a : ToType ((CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
       (Osharp.over U)).obj.obj V))
     (ha : ∀ (y : (X : Type u)) (hy : y ∈ (unop V).left)
       (v : ⋀[ToType (TopCat.Presheaf.stalk Osharp.obj y)]^n
@@ -439,7 +441,7 @@ theorem smul_eq_self_of_mem_exteriorAnnihilator_over (n : ℕ) (V : (Over U)ᵒ�
     (y : (B.exteriorAnnihilator n).obj V) :
     a • (y : ToType ((B.exteriorPower n).val.obj V)) =
       (y : ToType ((B.exteriorPower n).val.obj V)) := by
-  obtain ⟨a, rfl⟩ : ∃ a₀ : ToType (((toRingCat (Opens.grothendieckTopology (X : Type u))
+  obtain ⟨a, rfl⟩ : ∃ a₀ : ToType (((CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u))
       Osharp).over U).obj.obj V), a₀ = a := ⟨a, rfl⟩
   have hann : A.IsExteriorAnnihilated n
       ((exteriorOverPieceIso A U B (n : ℤ)).inv.val.app V
@@ -457,7 +459,7 @@ theorem smul_eq_self_of_mem_exteriorAnnihilator_over (n : ℕ) (V : (Over U)ᵒ�
 section RankIdempotent
 
 variable (n : ℕ) (V : (Over U)ᵒᵖ)
-  (a : ToType ((toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
+  (a : ToType ((CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
     (Osharp.over U)).obj.obj V))
   (hfin : ∀ (y : (X : Type u)), y ∈ (unop V).left →
     Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj y))
@@ -500,7 +502,7 @@ end RankIdempotent
 
 section Sections
 
-variable (f : ℕ → ((toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
+variable (f : ℕ → ((CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U)
     (Osharp.over U)).obj ⋙ CategoryTheory.forget RingCat).sections)
   (hfin : ∀ (V : (Over U)ᵒᵖ) (y : (X : Type u)), y ∈ (unop V).left →
     Module.Finite (ToType (TopCat.Presheaf.stalk Osharp.obj y))
@@ -552,9 +554,9 @@ theorem exists_isFinite_presentation_determinant_over_of_germ_eq_rankIdempotent
     (B' : TensorExteriorSymmetricAlgebras (Osharp := Osharp.over U)
       ((Opens.grothendieckTopology (X : Type u)).over U)
       (_root_.SheafOfModules.free
-        (R := toRingCat ((Opens.grothendieckTopology (X : Type u)).over U) (Osharp.over U)) ι))
+        (R := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U) (Osharp.over U)) ι))
     (ρ : Retract (F.over U) (_root_.SheafOfModules.free
-      (R := toRingCat ((Opens.grothendieckTopology (X : Type u)).over U) (Osharp.over U)) ι))
+      (R := CategoryTheory.Sheaf.toRingCat ((Opens.grothendieckTopology (X : Type u)).over U) (Osharp.over U)) ι))
     (s : Finset ℕ)
     (hz : ∀ n ∉ s, IsZero (B.exteriorAnnihilator n).toSheafOfModules) :
     ∃ p : ((A.determinant).over U).Presentation, p.IsFinite :=
@@ -569,3 +571,4 @@ end Over
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 end
+end Stacks

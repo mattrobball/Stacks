@@ -42,15 +42,17 @@ the restriction map of `M` along a morphism of étale charts.
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The direct-image comparison on sections -/
@@ -125,12 +127,12 @@ of `f^* ⊣ f_*` followed by the direct image of
 `AlgebraicGeometry.Space.restrictToChartSchemePushforwardComparison`. -/
 theorem unit_comp_pushforward_map_restrictToChartSchemePullbackComparison
     (M : Modules.{u, u} B S hS F hF) {U V : SmallEtale B S hS F} (g : V ⟶ U) :
-    (Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).unit.app
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).unit.app
           (restrictToChartScheme B S hS F hF M U) ≫
-        (Scheme.Modules.pushforward (chartSchemeMap g)).map
+        (AlgebraicGeometry.Scheme.Modules.pushforward (chartSchemeMap g)).map
           (restrictToChartSchemePullbackComparison B S hS F hF M g) =
       restrictToChartSchemePushforwardComparison B S hS F hF M g :=
-  (Adjunction.homEquiv_unit (Scheme.Modules.pullbackPushforwardAdjunction
+  (Adjunction.homEquiv_unit (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
       (chartSchemeMap g)) _ _ _).symm.trans (Equiv.apply_symm_apply _ _)
 
 /-- **The inverse-image comparison of the two chart restrictions, on a pulled-back section.**
@@ -150,11 +152,11 @@ theorem restrictToChartSchemePullbackComparison_app_pullbackSection
         ((restrictToChartSchemePushforwardComparison B S hS F hF M g).val.app (op O) a) := by
   refine (PresheafOfModules.naturality_apply
       (restrictToChartSchemePullbackComparison B S hS F hF M g).val (homOfLE hle).op
-      (((Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).unit.app
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (chartSchemeMap g)).unit.app
         (restrictToChartScheme B S hS F hF M U)).val.app (op O) a)).trans ?_
   exact congrArg ((restrictToChartScheme B S hS F hF M V).val.map (homOfLE hle).op)
     (congrArg (fun k : restrictToChartScheme B S hS F hF M U ⟶
-        (Scheme.Modules.pushforward (chartSchemeMap g)).obj
+        (AlgebraicGeometry.Scheme.Modules.pushforward (chartSchemeMap g)).obj
           (restrictToChartScheme B S hS F hF M V) => k.val.app (op O) a)
       (unit_comp_pushforward_map_restrictToChartSchemePullbackComparison B S hS F hF M g))
 
@@ -210,3 +212,4 @@ theorem restrictToChartSchemePullbackComparison_app_pullbackSection_toSheafify
 end AlgebraicGeometry.Space
 
 end
+end Stacks

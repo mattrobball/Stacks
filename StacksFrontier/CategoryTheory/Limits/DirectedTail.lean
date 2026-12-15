@@ -40,6 +40,7 @@ The index universe is left free: the diagrams of this project are indexed by pre
 assumption is made on `Λ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -92,3 +93,4 @@ theorem ι_colimitDirectedTailIso_hom [IsDirected Λ (· ≤ ·)] (lam : Λ)
 end CategoryTheory
 
 end
+end Stacks

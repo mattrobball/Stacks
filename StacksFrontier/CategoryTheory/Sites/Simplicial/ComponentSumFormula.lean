@@ -75,10 +75,11 @@ instance for concrete categories; no separate sheafification hypothesis is neede
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pseudofunctor Opposite
 
 universe u
 
@@ -103,7 +104,7 @@ noncomputable def transitionInverseImageAb (φ : n ⟶ m) :
       sheafPullbackConstruction.sheafPullback ((C.underlying.map φ).toFunctor) Ab.{u}
         (C.coverage n).toGrothendieck (C.coverage m).toGrothendieck
   | ⟨Sum.inr C⟩ =>
-      ((C.underlying.map φ.op).toFunctor).sheafPullbackCocontinuous Ab.{u}
+      (Functor.sheafPullbackCocontinuous ((C.underlying.map φ.op).toFunctor) Ab.{u})
         (topologyOfCoverings (C.coverage (op m))) (topologyOfCoverings (C.coverage (op n)))
 
 end CategoryTheory.SimplicialSiteSituation
@@ -201,3 +202,4 @@ noncomputable def componentLowerShriekRestrictionIsoCoproduct
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

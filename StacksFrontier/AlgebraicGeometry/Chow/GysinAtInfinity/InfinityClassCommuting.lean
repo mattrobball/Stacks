@@ -69,12 +69,12 @@ variable {X W : Scheme.{u}} (π : W ⟶ X) (L : W.Modules)
   (s : Γ(L, ⊤)) {T : Scheme.{u}} (t : T ⟶ X)
 
 /-- The divisor `Z(s)` pulled back to `W ×_X T`: the zero scheme of the pulled-back section. -/
-abbrev testDivisor : (pullback π t).IdealSheafData :=
+abbrev testDivisor : (Limits.pullback π t).IdealSheafData :=
   gysinTripleDivisor L s (pullback.fst π t)
 
 /-- The identification of the zero scheme of the section pulled back to `W ×_X T` with
 `Z(s) ×_X T` (Stacks 0B6Y followed by the associativity of fibre products). -/
-def divisorIso : (testDivisor π L s t).subscheme ⟶ pullback (gysinTripleInclusion L s ≫ π) t :=
+def divisorIso : (testDivisor π L s t).subscheme ⟶ Limits.pullback (gysinTripleInclusion L s ≫ π) t :=
   (gysinDivisorBaseChangeIso L s (pullback.fst π t)).hom ≫
     (pullbackRightPullbackFstIso π t (gysinTripleInclusion L s)).hom
 
@@ -184,15 +184,15 @@ variable (C : ChowSituation.{u}) {X W Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOf
   {T : Scheme.{u}} (t : T ⟶ X) [LocallyOfFiniteType t]
 
 /-- The test morphism `W ×_X T ⟶ X`. -/
-abbrev wTest : pullback π t ⟶ X :=
+abbrev wTest : Limits.pullback π t ⟶ X :=
   pullback.fst π t ≫ π
 
 /-- The test morphism `Z(s) ×_X T ⟶ X`. -/
-abbrev zTest : pullback (gysinTripleInclusion L s ≫ π) t ⟶ X :=
+abbrev zTest : Limits.pullback (gysinTripleInclusion L s ≫ π) t ⟶ X :=
   pullback.fst (gysinTripleInclusion L s ≫ π) t ≫ (gysinTripleInclusion L s ≫ π)
 
 /-- The invertible module of the divisor, pulled back to `Y ×_X (W ×_X T)`. -/
-abbrev capModule : (pullback fY (wTest π t)).Modules :=
+abbrev capModule : (Limits.pullback fY (wTest π t)).Modules :=
   (Scheme.Modules.pullback (pullback.snd fY (wTest π t))).obj
     (gysinTripleModule L (pullback.fst π t))
 
@@ -202,12 +202,12 @@ abbrev capSection : Γ(capModule π L fY t, ⊤) :=
     (gysinTripleModule L (pullback.fst π t)) (gysinTripleSection L s (pullback.fst π t))
 
 /-- The divisor `Z(s)` pulled back to `Y ×_X (W ×_X T)`. -/
-abbrev capDivisor : (pullback fY (wTest π t)).IdealSheafData :=
-  Stacks.Divisors.zeroScheme (pullback fY (wTest π t)) (capModule π L fY t)
+abbrev capDivisor : (Limits.pullback fY (wTest π t)).IdealSheafData :=
+  Stacks.Divisors.zeroScheme (Limits.pullback fY (wTest π t)) (capModule π L fY t)
     (capSection π L s fY t)
 
 /-- The identification of the divisor of `Y ×_X (W ×_X T)` with `Y ×_X (Z(s) ×_X T)`. -/
-def capIso : (capDivisor π L s fY t).subscheme ⟶ pullback fY (zTest π L s t) :=
+def capIso : (capDivisor π L s fY t).subscheme ⟶ Limits.pullback fY (zTest π L s t) :=
   (bivariantDivisorBaseChangeIso fY (wTest π t) (gysinTripleModule L (pullback.fst π t))
       (gysinTripleSection L s (pullback.fst π t))).inv ≫
     (testBaseChangeIso fY (zTest π L s t) (divisorIso π L s t)
@@ -290,7 +290,7 @@ theorem cap_divisorGysin (k : ℤ) (β : chowGroup C (testStr C f π t) (k + 1))
 omit [LocallyOfFiniteType f] [LocallyOfFiniteType π] [LocallyOfFiniteType fY]
   [LocallyOfFiniteType t] in
 /-- Two morphisms into `Y ×_X (Z(s) ×_X T)` agree when their points of `Y`, `W` and `T` do. -/
-theorem capTarget_hom_ext {V : Scheme.{u}} {a a' : V ⟶ pullback fY (zTest π L s t)}
+theorem capTarget_hom_ext {V : Scheme.{u}} {a a' : V ⟶ Limits.pullback fY (zTest π L s t)}
     (hY : a ≫ pullback.fst fY (zTest π L s t) = a' ≫ pullback.fst fY (zTest π L s t))
     (hW : a ≫ pullback.snd fY (zTest π L s t) ≫
         pullback.fst (gysinTripleInclusion L s ≫ π) t ≫ gysinTripleInclusion L s =

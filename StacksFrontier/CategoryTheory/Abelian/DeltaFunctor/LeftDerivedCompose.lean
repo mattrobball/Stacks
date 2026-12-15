@@ -28,13 +28,15 @@ applicable to a morphism of δ-functors, not to a mere family of natural transfo
 * [Stacks Project, Tag 08PH](https://stacks.math.columbia.edu/tag/08PH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe v u v₂ u₂ vT uT
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
   {D : Type u₂} [Category.{v₂} D] [Abelian D] [EnoughProjectives D]
@@ -46,8 +48,8 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [EnoughProjectives C]
 components are `CategoryTheory.Functor.leftDerivedComp` and the compatibility with the connecting
 morphisms is `CategoryTheory.Functor.leftDerivedCompApp_δ`. -/
 def leftDerivedCompDeltaHom :
-    G.leftDerivedHomologicalDeltaFunctor.precomp W ⟶
-      (W ⋙ G).leftDerivedHomologicalDeltaFunctor where
+    (leftDerivedHomologicalDeltaFunctor G).precomp W ⟶
+      (leftDerivedHomologicalDeltaFunctor (W ⋙ G)) where
   app n := leftDerivedComp W G n
   comm hS n := leftDerivedCompApp_δ W G hS n
 
@@ -60,3 +62,4 @@ lemma leftDerivedCompDeltaHom_app (n : ℕ) :
 end CategoryTheory.Functor
 
 end
+end Stacks

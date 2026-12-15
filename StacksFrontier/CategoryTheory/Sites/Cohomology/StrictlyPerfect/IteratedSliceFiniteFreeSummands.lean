@@ -82,7 +82,7 @@ forgetful functor of the slice over `V`.** Both functors carry an object `W` of 
 object `W.left` of `C/U`; the two readings `W.hom.left ≫ V.hom` and `W.left.hom` of its
 structure arrow agree by `CategoryTheory.Over.w`, which is a proof and not a definitional
 equality, so the comparison is an isomorphism rather than an identity. -/
-def iteratedSliceForwardCompMap {C : Type u} [Category.{v} C] {U : C} (V : Over U) :
+def _root_.Stacks.CategoryTheory.Over.iteratedSliceForwardCompMap {C : Type u} [Category.{v} C] {U : C} (V : Over U) :
     V.iteratedSliceForward ⋙ Over.map V.hom ≅ Over.forget V :=
   NatIso.ofComponents
     (fun W => Over.isoMk (Iso.refl _) ((Category.id_comp _).trans (Over.w W.hom).symm))
@@ -92,16 +92,16 @@ def iteratedSliceForwardCompMap {C : Type u} [Category.{v} C] {U : C} (V : Over 
 /-- The underlying arrow of the component at `W` of `iteratedSliceForwardCompMap V` is the
 identity of `W.left.left`. -/
 @[simp]
-theorem iteratedSliceForwardCompMap_hom_app_left {C : Type u} [Category.{v} C] {U : C}
+theorem _root_.Stacks.CategoryTheory.Over.iteratedSliceForwardCompMap_hom_app_left {C : Type u} [Category.{v} C] {U : C}
     (V : Over U) (W : Over V) :
-    ((iteratedSliceForwardCompMap V).hom.app W).left = 𝟙 W.left.left := rfl
+    ((Stacks.CategoryTheory.Over.iteratedSliceForwardCompMap V).hom.app W).left = 𝟙 W.left.left := rfl
 
 /-- The underlying arrow of the component at `W` of the inverse of
 `iteratedSliceForwardCompMap V` is the identity of `W.left.left`. -/
 @[simp]
-theorem iteratedSliceForwardCompMap_inv_app_left {C : Type u} [Category.{v} C] {U : C}
+theorem _root_.Stacks.CategoryTheory.Over.iteratedSliceForwardCompMap_inv_app_left {C : Type u} [Category.{v} C] {U : C}
     (V : Over U) (W : Over V) :
-    ((iteratedSliceForwardCompMap V).inv.app W).left = 𝟙 W.left.left := rfl
+    ((Stacks.CategoryTheory.Over.iteratedSliceForwardCompMap V).inv.app W).left = 𝟙 W.left.left := rfl
 
 end CategoryTheory.Over
 
@@ -182,7 +182,7 @@ def sliceEquivOverMapFunctorIso (R : Sheaf J RingCat.{w}) (U : C) (V : Over U) :
       ((J.over U).over V) (J.over U) :=
     Functor.isContinuous_comp _ _ ((J.over U).over V) (J.over V.left) (J.over U)
   refine SheafOfModules.pushforwardComp (𝟙 _) (Sheaf.pushforwardOverMapIso R V.hom).inv ≪≫
-    (SheafOfModules.pushforwardCongr₂ (𝟙 _) (Over.iteratedSliceForwardCompMap V) ?_).symm
+    (SheafOfModules.pushforwardCongr₂ (𝟙 _) (CategoryTheory.Over.iteratedSliceForwardCompMap V) ?_).symm
   ext W : 3
   exact (R.obj.map_id _).trans (Category.id_comp _).symm
 

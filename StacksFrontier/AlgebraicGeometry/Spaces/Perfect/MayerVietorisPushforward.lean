@@ -265,12 +265,13 @@ are all proved, and part (1) is fed to it from this file.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w w' v v' u u'
 
@@ -353,7 +354,7 @@ lemma conjugateUnit_comp_counit {D : Type*} [Category* D]
   ext M
   rw [conjugateUnit_app]
   simp only [Adjunction.comp_unit_app, Functor.comp_map, Functor.comp_obj, Category.assoc,
-    ← p.map_comp, Adjunction.right_triangle_components, Functor.map_id, Category.comp_id]
+    ← p.map_comp, Adjunction.right_triangle_components, CategoryTheory.Functor.map_id, Category.comp_id]
 
 end Conjugate
 
@@ -615,7 +616,7 @@ lemma epi_conjugate [EnoughInjectives A] (F : A) :
   have hq : biprod.desc (cU.app G) (cV.app G) ≫ q = t ≫ cokernel.π (Injective.ι F) :=
     (hGV G).exact.g_desc _ hzq
   -- kill the obstruction by pulling back along the epimorphism `cokernel.π`
-  set G' : A := pullback (cokernel.π (Injective.ι F)) q with hG'
+  set G' : A := Limits.pullback (cokernel.π (Injective.ι F)) q with hG'
   set v : G' ⟶ G := pullback.snd (cokernel.π (Injective.ι F)) q with hv
   set r : G' ⟶ Injective.under F := pullback.fst (cokernel.π (Injective.ι F)) q with hr
   have hrv : r ≫ cokernel.π (Injective.ι F) = v ≫ q := pullback.condition
@@ -724,11 +725,11 @@ theorem mem_distTriang_unitBiprod_of_natural_shortExact
     fun n => HomologicalComplex.eval A (ComplexShape.up ℤ) n
   have e1 : ∀ n : ℤ, (ev n).map (biprod.lift fU fV) =
       biprod.lift (ηU.app (K.X n)) (ηV.app (K.X n)) ≫
-        ((ev n).biprodIsoOfAdditive AU AV).inv := by
+        ((Functor.biprodIsoOfAdditive (ev n) AU AV)).inv := by
     intro n
     rw [Iso.eq_comp_inv, Functor.biprodIsoOfAdditive_hom_map_lift]
     rfl
-  have e2 : ∀ n : ℤ, ((ev n).biprodIsoOfAdditive AU AV).inv ≫
+  have e2 : ∀ n : ℤ, ((Functor.biprodIsoOfAdditive (ev n) AU AV)).inv ≫
       (ev n).map (biprod.desc gU (-gV)) =
       biprod.desc (a.app (K.X n)) (-(b.app (K.X n))) := by
     intro n
@@ -741,14 +742,14 @@ theorem mem_distTriang_unitBiprod_of_natural_shortExact
   have hS : (ShortComplex.mk _ _ hz').ShortExact := by
     refine HomologicalComplex.shortExact_of_degreewise_shortExact _ (fun n => ?_)
     refine ShortComplex.shortExact_of_iso ?_ (hex (K.X n))
-    refine ShortComplex.isoMk (Iso.refl _) ((ev n).biprodIsoOfAdditive AU AV).symm
+    refine ShortComplex.isoMk (Iso.refl _) ((Functor.biprodIsoOfAdditive (ev n) AU AV)).symm
       (Iso.refl _) ?_ ?_
     · simp only [Iso.refl_hom, id_comp, Iso.symm_hom]
       exact e1 n
     · simp only [Iso.refl_hom, comp_id, Iso.symm_hom]
       exact e2 n
   have comm1 : biprod.lift (DerivedCategory.Q.map fU) (DerivedCategory.Q.map fV) ≫
-      (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm.hom =
+      ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm.hom =
       (Iso.refl (DerivedCategory.Q.obj K)).hom ≫
         DerivedCategory.Q.map (biprod.lift fU fV) := by
     rw [Iso.refl_hom, Category.id_comp, Iso.symm_hom, Iso.comp_inv_eq,
@@ -756,7 +757,7 @@ theorem mem_distTriang_unitBiprod_of_natural_shortExact
   have comm2 : biprod.desc (DerivedCategory.Q.map gU) (-(DerivedCategory.Q.map gV)) ≫
       (Iso.refl (DerivedCategory.Q.obj
         ((ΦP.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))).hom =
-      (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm.hom ≫
+      ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm.hom ≫
         DerivedCategory.Q.map (biprod.desc gU (-gV)) := by
     rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom,
       Functor.biprodIsoOfAdditive_inv_map_desc, Functor.map_neg]
@@ -770,7 +771,7 @@ theorem mem_distTriang_unitBiprod_of_natural_shortExact
   exact ⟨DerivedCategory.triangleOfSESδ hS,
     isomorphic_distinguished _ (DerivedCategory.triangleOfSES_distinguished hS) _
       (Triangle.isoMk _ _ (Iso.refl _)
-        (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm (Iso.refl _) comm1 comm2 comm3)⟩
+        ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm (Iso.refl _) comm1 comm2 comm3)⟩
 
 end DerivedTriangle
 
@@ -831,10 +832,11 @@ end KInjective
 end CategoryTheory.PushforwardMayerVietoris
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -1121,7 +1123,7 @@ theorem hasRightDerivedFunctor_mapHomotopyCategory_modules
     (Φ.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Modules.{u, u} B S hS W.obj W.property) (ComplexShape.up ℤ)) :=
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       u + 1, u + 1, u + 1, u + 1, u + 1, u + 1}
     (Φ.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     (exists_quasiIso_isKInjective_modules B S hS W.obj W.property)).1
@@ -1296,3 +1298,4 @@ end Square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

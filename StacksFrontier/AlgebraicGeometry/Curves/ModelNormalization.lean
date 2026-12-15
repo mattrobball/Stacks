@@ -79,23 +79,25 @@ conclusion of Tag 0BY4(1).
 * [Stacks Project, Tag 035O](https://stacks.math.columbia.edu/tag/035O)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Normalization
 
-variable (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsVariety K sZ]
+variable (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsVariety K sZ]
 
 /-- The normalization morphism of a variety over a field induces an isomorphism of function
 fields: it is birational, so its stalk map at the generic point is an isomorphism. -/
 public theorem isIso_functionFieldMap_normalizationOverField
     [IsVariety K (normalizationOverField K sZ ≫ sZ)]
-    [IsDominant (normalizationOverField K sZ)] :
+    [AlgebraicGeometry.IsDominant (normalizationOverField K sZ)] :
     IsIso (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)) := by
   have hbir : IsBirational (normalizationOverField K sZ) :=
     Scheme.isBirational_normalization Z (finite_irreducibleComponents_of_locallyOfFiniteType K sZ)
@@ -120,10 +122,10 @@ public theorem topologicalKrullDim_normalizationSchemeOverField :
     topologicalKrullDim (normalizationSchemeOverField K sZ) = topologicalKrullDim Z := by
   have hV : IsVariety K (normalizationOverField K sZ ≫ sZ) :=
     isVariety_normalizationOverField K sZ
-  have : IsIntegral (normalizationSchemeOverField K sZ) := hV.toIsIntegral
-  have : IsDominant (normalizationOverField K sZ) := isDominant_normalizationOverField K sZ
-  have : IsFinite (normalizationOverField K sZ) := isFinite_normalizationOverField K sZ
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian sZ
+  have : AlgebraicGeometry.IsIntegral (normalizationSchemeOverField K sZ) := hV.toIsIntegral
+  have : AlgebraicGeometry.IsDominant (normalizationOverField K sZ) := isDominant_normalizationOverField K sZ
+  have : AlgebraicGeometry.IsFinite (normalizationOverField K sZ) := isFinite_normalizationOverField K sZ
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian sZ
   let _ : Algebra Z.functionField (normalizationSchemeOverField K sZ).functionField :=
     (functionFieldMap (normalizationOverField K sZ)).toAlgebra
   have : IsIso (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)) :=
@@ -137,7 +139,7 @@ public theorem topologicalKrullDim_normalizationSchemeOverField :
     obtain ⟨r, rfl⟩ := hbij.surjective a
     exact isAlgebraic_algebraMap r⟩
   rw [topologicalKrullDim_eq_add_trdeg_of_isClosedMap (normalizationOverField K sZ)
-    (Scheme.Hom.isClosedMap (normalizationOverField K sZ)), trdeg_eq_zero]
+    (AlgebraicGeometry.Scheme.Hom.isClosedMap (normalizationOverField K sZ)), trdeg_eq_zero]
   simp
 
 end Normalization
@@ -146,9 +148,9 @@ end Normalization
 field is one of `K`-algebras: the germ description of the map of function fields is compatible
 with the structure morphisms. -/
 public theorem functionFieldMap_normalizationOverField_algebraMap
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
     [IsCurve K (normalizationOverField K sZ ≫ sZ)]
-    [IsDominant (normalizationOverField K sZ)] (a : K) :
+    [AlgebraicGeometry.IsDominant (normalizationOverField K sZ)] (a : K) :
     letI : Algebra K Z.functionField := functionFieldAlgebra K sZ
     letI : Algebra K (normalizationSchemeOverField K sZ).functionField :=
       functionFieldAlgebra K (normalizationOverField K sZ ≫ sZ)
@@ -165,19 +167,19 @@ public theorem functionFieldMap_normalizationOverField_algebraMap
       normalizationOverField K sZ ⁻¹ᵁ (⊤ : Z.Opens) := by simp
   change (Scheme.Hom.functionFieldMap (normalizationOverField K sZ)).hom
       ((Z.germToFunctionField ⊤).hom
-        ((sZ.appTop).hom (((Scheme.ΓSpecIso (.of K)).inv).hom a))) = _
+        ((sZ.appTop).hom (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv).hom a))) = _
   rw [Scheme.Hom.functionFieldMap_germToFunctionField (normalizationOverField K sZ) hle]
   change _ = ((normalizationSchemeOverField K sZ).germToFunctionField ⊤).hom
       (((normalizationOverField K sZ ≫ sZ).appTop).hom
-        (((Scheme.ΓSpecIso (.of K)).inv).hom a))
+        (((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv).hom a))
   have happ : (normalizationOverField K sZ).appLE ⊤ ⊤ hle =
       (normalizationOverField K sZ).appTop := by
-    rw [Scheme.Hom.appLE,
+    rw [AlgebraicGeometry.Scheme.Hom.appLE,
       show (homOfLE hle) = 𝟙 (⊤ : (normalizationSchemeOverField K sZ).Opens) from
         Subsingleton.elim _ _]
     simp only [Opens.map_top, op_id, CategoryTheory.Functor.map_id]
     exact Category.comp_id _
-  rw [Scheme.Hom.comp_appTop]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop]
   exact congrArg _ (congrFun (congrArg _ (congrArg CommRingCat.Hom.hom happ)) _)
 
 /-- **The nonsingular projective model of a proper curve, as its normalization.** The
@@ -185,15 +187,15 @@ normalization of a proper curve `Z` over a field `K` is normal and proper over `
 dimension, hence a regular projective curve with the same function field as `Z`, that is a
 nonsingular projective model of `Z`. -/
 public def normalizationModel
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
-    [IsProper sZ] :
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
+    [AlgebraicGeometry.IsProper sZ] :
     NonsingularProjectiveModel K Z sZ := by
   let hV : IsVariety K (normalizationOverField K sZ ≫ sZ) :=
     isVariety_normalizationOverField K sZ
-  let _ : IsIntegral (normalizationSchemeOverField K sZ) := hV.toIsIntegral
-  let _ : LocallyOfFiniteType (normalizationOverField K sZ ≫ sZ) := hV.toLocallyOfFiniteType
-  let _ : IsDominant (normalizationOverField K sZ) := isDominant_normalizationOverField K sZ
-  let _ : IsProper (normalizationOverField K sZ ≫ sZ) :=
+  let _ : AlgebraicGeometry.IsIntegral (normalizationSchemeOverField K sZ) := hV.toIsIntegral
+  let _ : AlgebraicGeometry.LocallyOfFiniteType (normalizationOverField K sZ ≫ sZ) := hV.toLocallyOfFiniteType
+  let _ : AlgebraicGeometry.IsDominant (normalizationOverField K sZ) := isDominant_normalizationOverField K sZ
+  let _ : AlgebraicGeometry.IsProper (normalizationOverField K sZ ≫ sZ) :=
     isProper_normalizationOverField_comp K sZ
   let _ : IsNormal (normalizationSchemeOverField K sZ) :=
     Scheme.isNormal_normalizationScheme Z
@@ -203,8 +205,8 @@ public def normalizationModel
       (IsCurve.topologicalKrullDim_eq_one (k := K) (f := sZ))
   let hC : IsCurve K (normalizationOverField K sZ ≫ sZ) :=
     { topologicalKrullDim_eq_one := hdim }
-  let _ : IsLocallyNoetherian (normalizationSchemeOverField K sZ) :=
-    LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField K sZ ≫ sZ)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (normalizationSchemeOverField K sZ) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField K sZ ≫ sZ)
   let _ : IsProjectiveVariety K (normalizationOverField K sZ ≫ sZ) :=
     { isProjective := isProjectiveMorphism_of_topologicalKrullDim_le_one
         (normalizationOverField K sZ ≫ sZ) (le_of_eq hdim) }
@@ -236,15 +238,15 @@ H-quasi-projectivity to H-projectivity by [Stacks, Tag 0BCL],
 `AlgebraicGeometry.isProjectiveMorphism_iff_isHQuasiProjective_and_isProper`. So
 [Stacks, Tag 09NZ] is not needed. -/
 public def normalizationModel'
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
-    [IsProper sZ] :
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
+    [AlgebraicGeometry.IsProper sZ] :
     NonsingularProjectiveModel K Z sZ := by
   let hV : IsVariety K (normalizationOverField K sZ ≫ sZ) :=
     isVariety_normalizationOverField K sZ
-  let _ : IsIntegral (normalizationSchemeOverField K sZ) := hV.toIsIntegral
-  let _ : LocallyOfFiniteType (normalizationOverField K sZ ≫ sZ) := hV.toLocallyOfFiniteType
-  let _ : IsDominant (normalizationOverField K sZ) := isDominant_normalizationOverField K sZ
-  let _ : IsProper (normalizationOverField K sZ ≫ sZ) :=
+  let _ : AlgebraicGeometry.IsIntegral (normalizationSchemeOverField K sZ) := hV.toIsIntegral
+  let _ : AlgebraicGeometry.LocallyOfFiniteType (normalizationOverField K sZ ≫ sZ) := hV.toLocallyOfFiniteType
+  let _ : AlgebraicGeometry.IsDominant (normalizationOverField K sZ) := isDominant_normalizationOverField K sZ
+  let _ : AlgebraicGeometry.IsProper (normalizationOverField K sZ ≫ sZ) :=
     isProper_normalizationOverField_comp K sZ
   let _ : IsNormal (normalizationSchemeOverField K sZ) :=
     Scheme.isNormal_normalizationScheme Z
@@ -254,8 +256,8 @@ public def normalizationModel'
       (IsCurve.topologicalKrullDim_eq_one (k := K) (f := sZ))
   let hC : IsCurve K (normalizationOverField K sZ ≫ sZ) :=
     { topologicalKrullDim_eq_one := hdim }
-  let _ : IsLocallyNoetherian (normalizationSchemeOverField K sZ) :=
-    LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField K sZ ≫ sZ)
+  let _ : AlgebraicGeometry.IsLocallyNoetherian (normalizationSchemeOverField K sZ) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField K sZ ≫ sZ)
   let _ : IsProjectiveVariety K (normalizationOverField K sZ ≫ sZ) :=
     { isProjective := (isProjectiveMorphism_iff_isHQuasiProjective_and_isProper
         (f := normalizationOverField K sZ ≫ sZ)).mpr
@@ -282,31 +284,31 @@ public def normalizationModel'
 /-- The scheme underlying `AlgebraicGeometry.normalizationModel` is the normalization. -/
 @[simp]
 public theorem normalizationModel_Y
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
-    [IsProper sZ] :
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
+    [AlgebraicGeometry.IsProper sZ] :
     (normalizationModel K sZ).Y = normalizationSchemeOverField K sZ := rfl
 
 /-- The scheme underlying `AlgebraicGeometry.normalizationModel'` is the normalization. -/
 @[simp]
 public theorem normalizationModel'_Y
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
-    [IsProper sZ] :
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
+    [AlgebraicGeometry.IsProper sZ] :
     (normalizationModel' K sZ).Y = normalizationSchemeOverField K sZ := rfl
 
 /-- The structure morphism of `AlgebraicGeometry.normalizationModel` is the normalization
 morphism followed by the structure morphism. -/
 @[simp]
 public theorem normalizationModel_structureMap
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
-    [IsProper sZ] :
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
+    [AlgebraicGeometry.IsProper sZ] :
     (normalizationModel K sZ).structureMap = normalizationOverField K sZ ≫ sZ := rfl
 
 /-- The structure morphism of `AlgebraicGeometry.normalizationModel'` is the normalization
 morphism followed by the structure morphism. -/
 @[simp]
 public theorem normalizationModel'_structureMap
-    (K : Type u) [Field K] {Z : Scheme.{u}} (sZ : Z ⟶ Spec (.of K)) [IsCurve K sZ]
-    [IsProper sZ] :
+    (K : Type u) [Field K] {Z : AlgebraicGeometry.Scheme.{u}} (sZ : Z ⟶ AlgebraicGeometry.Spec (.of K)) [IsCurve K sZ]
+    [AlgebraicGeometry.IsProper sZ] :
     (normalizationModel' K sZ).structureMap = normalizationOverField K sZ ≫ sZ := rfl
 
 /-- The reduction of the base change of a proper geometrically irreducible curve along a field
@@ -314,37 +316,37 @@ extension is a curve over the larger field: it is reduced by construction, irred
 the base change is geometrically irreducible over a one-point base, and of dimension one because
 extension of the ground field of a proper scheme preserves dimension. -/
 public instance isCurve_reducedBaseChangeStructureMap
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX] [IsProper sX] :
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] [AlgebraicGeometry.IsProper sX] :
     IsCurve K (reducedBaseChangeStructureMap k K sX) := by
-  have hPi : IsProper
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι := inferInstance
-  have hPp : IsProper
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hP : IsProper (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have hL : LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) :=
-    IsProper.toLocallyOfFiniteType
-  have hQi : QuasiCompact
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι := inferInstance
-  have hQp : QuasiCompact
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hQ : QuasiCompact (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have hS : IsSeparated (reducedBaseChangeStructureMap k K sX) := IsProper.toIsSeparated
+  have hPi : AlgebraicGeometry.IsProper
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) := inferInstance
+  have hPp : AlgebraicGeometry.IsProper
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hP : AlgebraicGeometry.IsProper (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hL : AlgebraicGeometry.LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  have hQi : AlgebraicGeometry.QuasiCompact
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) := inferInstance
+  have hQp : AlgebraicGeometry.QuasiCompact
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hQ : AlgebraicGeometry.QuasiCompact (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hS : AlgebraicGeometry.IsSeparated (reducedBaseChangeStructureMap k K sX) := AlgebraicGeometry.IsProper.toIsSeparated
   let _ : IrreducibleSpace (reducedBaseChange k K sX) :=
-    GeometricallyIrreducible.irreducibleSpace_of_subsingleton
+    AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton
       (reducedBaseChangeStructureMap k K sX)
-  let _ : IsIntegral (reducedBaseChange k K sX) :=
-    isIntegral_of_irreducibleSpace_of_isReduced _
+  let _ : AlgebraicGeometry.IsIntegral (reducedBaseChange k K sX) :=
+    AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   have hhomeo : IsHomeomorph
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
     (inferInstance : UniversalHomeomorphism
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
+      (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
       |>.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   have hdim : topologicalKrullDim (reducedBaseChange k K sX) = 1 := by
     rw [IsHomeomorph.topologicalKrullDim_eq _ hhomeo,
       topologicalKrullDim_baseChange k K
-        (pullback.fst sX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-        (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
+        (pullback.fst sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+        (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
         (IsPullback.of_hasPullback _ _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := sX)
   exact { topologicalKrullDim_eq_one := hdim }
@@ -359,43 +361,43 @@ assumed. Separatedness, finite type and quasi-compactness of the structure morph
 the two factors it is composed of: the reduction morphism is a closed immersion, hence proper,
 and the projection is the base change of `sX`. -/
 public instance isCurve_reducedBaseChangeStructureMap'
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX] :
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] :
     IsCurve K (reducedBaseChangeStructureMap k K sX) := by
-  have hPi : IsProper
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι := inferInstance
-  have hLi : LocallyOfFiniteType
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
-    IsProper.toLocallyOfFiniteType
-  have hSi : IsSeparated
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
-    IsProper.toIsSeparated
-  have hLp : LocallyOfFiniteType
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hSp : IsSeparated
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hL : LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have hQi : QuasiCompact
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι := inferInstance
-  have hQp : QuasiCompact
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hQ : QuasiCompact (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have hS : IsSeparated (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hPi : AlgebraicGeometry.IsProper
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) := inferInstance
+  have hLi : AlgebraicGeometry.LocallyOfFiniteType
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
+  have hSi : AlgebraicGeometry.IsSeparated
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
+    AlgebraicGeometry.IsProper.toIsSeparated
+  have hLp : AlgebraicGeometry.LocallyOfFiniteType
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hSp : AlgebraicGeometry.IsSeparated
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hL : AlgebraicGeometry.LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hQi : AlgebraicGeometry.QuasiCompact
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) := inferInstance
+  have hQp : AlgebraicGeometry.QuasiCompact
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hQ : AlgebraicGeometry.QuasiCompact (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hS : AlgebraicGeometry.IsSeparated (reducedBaseChangeStructureMap k K sX) := inferInstance
   have : IrreducibleSpace (reducedBaseChange k K sX) :=
-    GeometricallyIrreducible.irreducibleSpace_of_subsingleton
+    AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton
       (reducedBaseChangeStructureMap k K sX)
-  have : IsIntegral (reducedBaseChange k K sX) :=
-    isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral (reducedBaseChange k K sX) :=
+    AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   have hhomeo : IsHomeomorph
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
     (inferInstance : UniversalHomeomorphism
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
+      (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).nilradical.subschemeι)
       |>.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   have hdim : topologicalKrullDim (reducedBaseChange k K sX) = 1 := by
     rw [IsHomeomorph.topologicalKrullDim_eq _ hhomeo,
       topologicalKrullDim_baseChange k K
-        (pullback.fst sX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-        (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
+        (pullback.fst sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+        (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) sX
         (IsPullback.of_hasPullback _ _)]
     exact IsCurve.topologicalKrullDim_eq_one (k := k) (f := sX)
   exact { topologicalKrullDim_eq_one := hdim }
@@ -403,26 +405,26 @@ public instance isCurve_reducedBaseChangeStructureMap'
 /-- The normalization of the base change `X_K` is isomorphic to that of `(X_K)_red`, compatibly
 with the maps to `X_K`. -/
 private theorem exists_iso_normalization_reducedBaseChange_aux
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX] [IsProper sX]
-    [LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX)] :
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] [AlgebraicGeometry.IsProper sX]
+    [AlgebraicGeometry.LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX)] :
     ∃ e : normalizationSchemeOverField K
-        (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅
+        (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅
           normalizationSchemeOverField K (reducedBaseChangeStructureMap k K sX),
       normalizationOverField K
-          (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
-        pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+          (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
+        pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
           e.hom ≫ normalizationOverField K (reducedBaseChangeStructureMap k K sX) ≫
             reducedBaseChangeStructureMap k K sX := by
   obtain ⟨e, he⟩ := Scheme.exists_normalizationScheme_iso_reduction
-    (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K))))
+    (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
     (finite_irreducibleComponents_of_locallyOfFiniteType K
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))))
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))))
   refine ⟨e, ?_⟩
   have h1 : normalizationOverField K
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) =
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) =
       e.hom ≫ normalizationOverField K (reducedBaseChangeStructureMap k K sX) ≫
-        (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι :=
+        (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) :=
     he.symm
   rw [h1]
   simp only [reducedBaseChangeStructureMap]
@@ -433,23 +435,23 @@ private theorem exists_iso_normalization_reducedBaseChange_aux
 geometrically irreducible curve over `k` and let `K/k` be a field extension. Then `(X_K)_red` has
 a nonsingular projective model whose underlying scheme is the normalization of `X_K` over `K`. -/
 public theorem exists_nonsingularProjectiveModel_iso_normalization_reducedBaseChange
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX] [IsProper sX] :
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] [AlgebraicGeometry.IsProper sX] :
     ∃ M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
         (reducedBaseChangeStructureMap k K sX),
       ∃ e : normalizationSchemeOverField K
-          (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅ M.Y,
+          (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅ M.Y,
         normalizationOverField K
-            (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
-          pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+            (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
+          pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
             e.hom ≫ M.structureMap := by
-  have hPi : IsProper
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι := inferInstance
-  have hPp : IsProper
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hP : IsProper (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have hL : LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) :=
-    IsProper.toLocallyOfFiniteType
+  have hPi : AlgebraicGeometry.IsProper
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) := inferInstance
+  have hPp : AlgebraicGeometry.IsProper
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hP : AlgebraicGeometry.IsProper (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hL : AlgebraicGeometry.LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   refine ⟨normalizationModel K (reducedBaseChangeStructureMap k K sX), ?_⟩
   rw [normalizationModel_structureMap]
   exact exists_iso_normalization_reducedBaseChange_aux k K sX
@@ -467,23 +469,23 @@ is applied to a normalization, which is integral of dimension one, so Tag 0A25 h
 `Stacks.HQuasiProjectiveDimensionOne.isHQuasiProjective_of_isIntegral` and Tag 09NZ is not \
 needed"]
 public theorem exists_nonsingularProjectiveModel_iso_normalization_reducedBaseChange'
-    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) [IsCurve k sX] [GeometricallyIrreducible sX] [IsProper sX] :
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {X : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k sX] [AlgebraicGeometry.GeometricallyIrreducible sX] [AlgebraicGeometry.IsProper sX] :
     ∃ M : NonsingularProjectiveModel K (reducedBaseChange k K sX)
         (reducedBaseChangeStructureMap k K sX),
       ∃ e : normalizationSchemeOverField K
-          (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅ M.Y,
+          (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≅ M.Y,
         normalizationOverField K
-            (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
-          pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K))) =
+            (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ≫
+          pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) =
             e.hom ≫ M.structureMap := by
-  have hPi : IsProper
-      (pullback sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))).reductionι := inferInstance
-  have hPp : IsProper
-      (pullback.snd sX (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
-  have hP : IsProper (reducedBaseChangeStructureMap k K sX) := inferInstance
-  have hL : LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) :=
-    IsProper.toLocallyOfFiniteType
+  have hPi : AlgebraicGeometry.IsProper
+      (AlgebraicGeometry.Scheme.reductionι (Limits.pullback sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))) := inferInstance
+  have hPp : AlgebraicGeometry.IsProper
+      (pullback.snd sX (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) := inferInstance
+  have hP : AlgebraicGeometry.IsProper (reducedBaseChangeStructureMap k K sX) := inferInstance
+  have hL : AlgebraicGeometry.LocallyOfFiniteType (reducedBaseChangeStructureMap k K sX) :=
+    AlgebraicGeometry.IsProper.toLocallyOfFiniteType
   refine ⟨normalizationModel' K (reducedBaseChangeStructureMap k K sX), ?_⟩
   rw [normalizationModel'_structureMap]
   exact exists_iso_normalization_reducedBaseChange_aux k K sX
@@ -491,3 +493,4 @@ public theorem exists_nonsingularProjectiveModel_iso_normalization_reducedBaseCh
 end AlgebraicGeometry
 
 end
+end Stacks

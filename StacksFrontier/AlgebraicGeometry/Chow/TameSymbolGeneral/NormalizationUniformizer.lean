@@ -56,11 +56,11 @@ the maximal ideal, and the fibre is finite. -/
 theorem finite_maximalSpectrum_of_finite (B : Type*) [CommRing B] [Algebra A B]
     [Module.Finite A B] : Finite (MaximalSpectrum B) := by
   have : Algebra.IsIntegral A B := Algebra.IsIntegral.of_finite A B
-  have hfin := Algebra.QuasiFinite.finite_primesOver (R := A) (S := B) (maximalIdeal A)
+  have hfin := Algebra.QuasiFinite.finite_primesOver (R := A) (S := B) (IsLocalRing.maximalIdeal A)
   have := hfin.to_subtype
   exact Finite.of_injective (fun v : MaximalSpectrum B ↦ (⟨v.asIdeal, v.isMaximal.isPrime,
     ⟨(eq_maximalIdeal (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A)
-      v.asIdeal)).symm⟩⟩ : (maximalIdeal A).primesOver B))
+      v.asIdeal)).symm⟩⟩ : (IsLocalRing.maximalIdeal A).primesOver B))
     fun v w h ↦ MaximalSpectrum.ext (congrArg Subtype.val h)
 
 /-- An element of a subalgebra `B` of `K`, viewed in `K`, is the image of its localization at a
@@ -134,9 +134,9 @@ variable [Ring.DimensionLEOne A]
 
 /-- **The valuation `v_𝔪 : F^* → ℤ` of the local ring `A'_𝔪` of the normalization `A'` of `A` at a
 maximal ideal `𝔪`**, computed with the uniformizer the tame symbol of `A'_𝔪` uses. -/
-def normalizationOrd (hA : maximalIdeal A ≠ ⊥) (m : MaximalSpectrum ↥(integralClosure A F))
+def normalizationOrd (hA : IsLocalRing.maximalIdeal A ≠ ⊥) (m : MaximalSpectrum ↥(integralClosure A F))
     (x : Fˣ) : ℤ :=
-  letI := localizationAlgebra A F m.asIdeal
+  letI := Normalization.localizationAlgebra A F m.asIdeal
   haveI := isFractionRing_localization A F m.asIdeal
   haveI := isDiscreteValuationRing_localization A F hA m.asIdeal
   dvrFracOrd (A := Localization.AtPrime m.asIdeal) (F := F)
@@ -145,7 +145,7 @@ def normalizationOrd (hA : maximalIdeal A ≠ ⊥) (m : MaximalSpectrum ↥(inte
 /-- **A uniformizer of `A'_𝔪` inside `A'` which is a unit at the other maximal ideals of `A'`.**
 Clear the denominator of a uniformizer of `A'_𝔪` and correct it, by the Chinese remainder theorem
 in the Dedekind domain `A'`, modulo `𝔪 ^ 2` and modulo the other maximal ideals. -/
-theorem exists_normalizationUniformizer (hA : maximalIdeal A ≠ ⊥)
+theorem exists_normalizationUniformizer (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m : MaximalSpectrum ↥(integralClosure A F)) :
     ∃ t : ↥(integralClosure A F),
       Irreducible (algebraMap ↥(integralClosure A F) (Localization.AtPrime m.asIdeal) t) ∧
@@ -207,13 +207,13 @@ theorem exists_normalizationUniformizer (hA : maximalIdeal A ≠ ⊥)
     exact m'.isMaximal.ne_top ((Ideal.eq_top_iff_one _).mpr h1)
 
 /-- The element `t_𝔪` of `Stacks.Chow.exists_normalizationUniformizer`. -/
-def normalizationUniformizer (hA : maximalIdeal A ≠ ⊥)
+def normalizationUniformizer (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m : MaximalSpectrum ↥(integralClosure A F)) :
     ↥(integralClosure A F) :=
   (exists_normalizationUniformizer A F hA m).choose
 
 /-- The element `t_𝔪` is nonzero in `F`. -/
-theorem normalizationUniformizer_ne_zero (hA : maximalIdeal A ≠ ⊥)
+theorem normalizationUniformizer_ne_zero (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m : MaximalSpectrum ↥(integralClosure A F)) :
     (normalizationUniformizer A F hA m : F) ≠ 0 := by
   intro h
@@ -225,17 +225,17 @@ theorem normalizationUniformizer_ne_zero (hA : maximalIdeal A ≠ ⊥)
   exact not_irreducible_zero h1
 
 /-- `t_𝔪` as a unit of `F`. -/
-def normalizationUniformizerUnit (hA : maximalIdeal A ≠ ⊥)
+def normalizationUniformizerUnit (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m : MaximalSpectrum ↥(integralClosure A F)) : Fˣ :=
   Units.mk0 _ (normalizationUniformizer_ne_zero A F hA m)
 
 /-- **`v_𝔪'(t_𝔪)` is `1` for `𝔪' = 𝔪` and `0` otherwise.** -/
-theorem normalizationOrd_normalizationUniformizerUnit (hA : maximalIdeal A ≠ ⊥)
+theorem normalizationOrd_normalizationUniformizerUnit (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
     (m m' : MaximalSpectrum ↥(integralClosure A F)) :
     open Classical in
     normalizationOrd A F hA m' (normalizationUniformizerUnit A F hA m) =
       if m' = m then 1 else 0 := by
-  let := localizationAlgebra A F m'.asIdeal
+  let := Normalization.localizationAlgebra A F m'.asIdeal
   have := isFractionRing_localization A F m'.asIdeal
   have := isDiscreteValuationRing_localization A F hA m'.asIdeal
   have := isScalarTower_localization A F m'.asIdeal

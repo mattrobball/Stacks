@@ -47,14 +47,14 @@ section Basis
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- The global section of `F` corresponding to an element of `H⁰(X, F)`. -/
-def sectionOf (F : X.Modules) (s : cohomologyOverField k f F 0) : Γ(F, ⊤) :=
-  (cohomologyOverFieldZeroIsoSections k f F).hom s
+def sectionOf (F : X.Modules) (s : AlgebraicGeometry.cohomologyOverField k f F 0) : Γ(F, ⊤) :=
+  (AlgebraicGeometry.cohomologyOverFieldZeroIsoSections k f F).hom s
 
 /-- The basis of `Γ(X, F)` over `Γ(Spec k, 𝒪)` corresponding to a `k`-basis `b` of `H⁰(X, F)`. -/
 def globalSectionsBasis (F : X.Modules) {m : ℕ}
-    (b : Module.Basis (Fin m) k (cohomologyOverField k f F 0)) :
+    (b : Module.Basis (Fin m) k (AlgebraicGeometry.cohomologyOverField k f F 0)) :
     letI := baseModule f F ⊤; Module.Basis (Fin m) Γ(Spec (.of k), ⊤) Γ(F, ⊤) :=
-  let e := (cohomologyOverFieldZeroIsoSections k f F).toLinearEquiv
+  let e := (AlgebraicGeometry.cohomologyOverFieldZeroIsoSections k f F).toLinearEquiv
   letI kmod : Module k Γ(F, ⊤) :=
     Module.compHom _ ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom
   let ι : ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom).obj
@@ -68,21 +68,21 @@ def globalSectionsBasis (F : X.Modules) {m : ℕ}
       change (f.appLE ⊤ ⊤ _).hom ((Scheme.ΓSpecIso (.of k)).inv.hom c) • x =
         ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom c • x
       rw [show f.appLE ⊤ ⊤ (le_preimage_top f ⊤) = f.app ⊤ from
-        Scheme.Hom.appLE_preimage_self f ⊤]
+        AlgebraicGeometry.Scheme.Hom.appLE_preimage_self f ⊤]
       rfl
 
 /-- The `j`-th vector of `globalSectionsBasis k f F b` is the global section of `F` corresponding
 to `b j`. -/
 theorem globalSectionsBasis_apply (F : X.Modules) {m : ℕ}
-    (b : Module.Basis (Fin m) k (cohomologyOverField k f F 0)) (j : Fin m) :
+    (b : Module.Basis (Fin m) k (AlgebraicGeometry.cohomologyOverField k f F 0)) (j : Fin m) :
     globalSectionsBasis k f F b j = sectionOf k f F (b j) := by
   simp [globalSectionsBasis, sectionOf]
   rfl
 
 /-- The section of `s` in the coordinates of `b`. -/
 theorem sectionOf_eq_sum (F : X.Modules) {m : ℕ}
-    (b : Module.Basis (Fin m) k (cohomologyOverField k f F 0))
-    (s : cohomologyOverField k f F 0) :
+    (b : Module.Basis (Fin m) k (AlgebraicGeometry.cohomologyOverField k f F 0))
+    (s : AlgebraicGeometry.cohomologyOverField k f F 0) :
     sectionOf k f F s = ∑ j, f.appTop ((Scheme.ΓSpecIso (.of k)).inv (b.repr s j)) •
       sectionOf k f F (b j) := by
   conv_lhs => rw [← b.sum_repr s]
@@ -104,10 +104,10 @@ theorem zeroScheme_coordSection_of_eq_id (p : X ⟶ X) (hp : p = 𝟙 X) (q : X 
     (c : Fin n → Γ(T, ⊤))
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       ((Scheme.Modules.pullback p).obj L)] :
-    zeroScheme X ((Scheme.Modules.pullback p).obj L) (coordSection p q L w c) =
-      zeroScheme X L (∑ j, q.appTop (c j) • w j) := by
+    AlgebraicGeometry.zeroScheme X ((Scheme.Modules.pullback p).obj L) (coordSection p q L w c) =
+      AlgebraicGeometry.zeroScheme X L (∑ j, q.appTop (c j) • w j) := by
   subst hp
-  refine zeroScheme_eq_of_iso ((Scheme.Modules.pullbackId X).app L) ?_
+  refine AlgebraicGeometry.zeroScheme_eq_of_iso ((Scheme.Modules.pullbackId X).app L) ?_
   simp only [coordSection, Iso.app_hom, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Scheme.Modules.Hom.app_smul, Stacks.Chow.FreeTower.pullbackGlobalSections_id]
@@ -124,7 +124,7 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 theorem comap_coordDivisor_point (c : Fin n → Γ(Spec (.of k), ⊤)) :
     (coordDivisor k f L w (𝟙 (Spec (.of k))) c).comap
         (inv (pullback.fst f (𝟙 (Spec (.of k))))) =
-      zeroScheme X L (∑ j, f.appTop (c j) • w j) := by
+      AlgebraicGeometry.zeroScheme X L (∑ j, f.appTop (c j) • w j) := by
   rw [coordDivisor, comap_zeroScheme_coordSection]
   have hq : inv (pullback.fst f (𝟙 (Spec (.of k)))) ≫ pullback.snd f (𝟙 (Spec (.of k))) = f := by
     rw [IsIso.inv_comp_eq, pullback.condition, Category.comp_id]
@@ -141,7 +141,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] {V : Type u} [AddCommGroup V] [M
 
 /-- The structure morphism `𝐏(V) → Spec k` is locally of finite type. -/
 instance locallyOfFiniteType_projectiveSpaceOfModuleToSpec :
-    LocallyOfFiniteType (projectiveSpaceOfModuleToSpec k V) :=
+    LocallyOfFiniteType (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V) :=
   have := AlgebraicGeometry.ProjectiveSpaceOfModule.isProper_projectiveSpaceOfModuleToSpec k V
   inferInstance
 
@@ -151,41 +151,41 @@ instance locallyOfFiniteType_projectiveSpaceOfModuleToSpec :
 theorem coordMor_comp_inv_eq_pointOfClosedPoint (φ : Module.Dual k V) (hφ : φ ≠ 0)
     (c : Fin (n + 1) → Γ(Spec (.of k), ⊤)) (hc : Ideal.span (Set.range c) = ⊤)
     (hcφ : ∀ j, c j = (Scheme.ΓSpecIso (.of k)).inv (φ (bV j))) :
-    coordMor (𝟙 (Spec (.of k))) c hc ≫ (projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv =
-      pointOfClosedPoint (projectiveSpaceOfModuleToSpec k V)
-        (ProjectiveSpaceOfModule.linearFunctionalPoint k V φ hφ)
-        (ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k V φ hφ) := by
+    coordMor (𝟙 (Spec (.of k))) c hc ≫ (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv =
+      pointOfClosedPoint (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V)
+        (AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint k V φ hφ)
+        (AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k V φ hφ) := by
   have hsec : (coordMor (𝟙 (Spec (.of k))) c hc ≫
-      (projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv) ≫
-        projectiveSpaceOfModuleToSpec k V = 𝟙 _ := by
-    rw [← projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero bV, Category.assoc,
+      (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv) ≫
+        AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V = 𝟙 _ := by
+    rw [← AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial_hom_comp_toSpecZero bV, Category.assoc,
       Iso.inv_hom_id_assoc]
     exact coordMor_comp_projToSpec _ c hc
   have key := congrArg Subtype.val ((pointEquivClosedPoint
-    (projectiveSpaceOfModuleToSpec k V)).symm_apply_apply ⟨_, hsec⟩)
+    (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V)).symm_apply_apply ⟨_, hsec⟩)
   refine key.symm.trans ?_
-  suffices hpt : (pointEquivClosedPoint (projectiveSpaceOfModuleToSpec k V)) ⟨_, hsec⟩ =
-      ⟨ProjectiveSpaceOfModule.linearFunctionalPoint k V φ hφ,
-        ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k V φ hφ⟩ by
+  suffices hpt : (pointEquivClosedPoint (AlgebraicGeometry.projectiveSpaceOfModuleToSpec k V)) ⟨_, hsec⟩ =
+      ⟨AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint k V φ hφ,
+        AlgebraicGeometry.ProjectiveSpaceOfModule.linearFunctionalPoint_isClosed k V φ hφ⟩ by
     rw [hpt]
     rfl
   refine Subtype.ext ?_
   change (coordMor (𝟙 (Spec (.of k))) c hc ≫
-      (projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv) (IsLocalRing.closedPoint k) = _
+      (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv) (IsLocalRing.closedPoint k) = _
   set q := (coordMor (𝟙 (Spec (.of k))) c hc ≫
-      (projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv) (IsLocalRing.closedPoint k)
-  have hq : q ∈ ProjectiveSpaceOfModule.linearSubspace k V (LinearMap.ker φ) := by
-    rw [ProjectiveSpaceOfModule.mem_linearSubspace_iff]
+      (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv) (IsLocalRing.closedPoint k)
+  have hq : q ∈ AlgebraicGeometry.ProjectiveSpaceOfModule.linearSubspace k V (LinearMap.ker φ) := by
+    rw [AlgebraicGeometry.ProjectiveSpaceOfModule.mem_linearSubspace_iff]
     intro v hv
-    rw [ProjectiveSpaceOfModule.mem_pointSubmodule_iff]
+    rw [AlgebraicGeometry.ProjectiveSpaceOfModule.mem_pointSubmodule_iff]
     by_contra hnot
     have hmem : q ∈ Proj.basicOpen (fun i => SymPow.symmetricPower i k V)
         (SymmetricAlgebra.ι k V v) := (Proj.mem_basicOpen _ _ _).2 hnot
     have hmem' : coordMor (𝟙 (Spec (.of k))) c hc (IsLocalRing.closedPoint k) ∈
-        (projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv ⁻¹ᵁ
+        (AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial bV).inv ⁻¹ᵁ
           Proj.basicOpen (fun i => SymPow.symmetricPower i k V) (SymmetricAlgebra.ι k V v) :=
       hmem
-    rw [projectiveSpaceOfModuleIsoProjMvPolynomial_inv, Proj.map_preimage_basicOpen] at hmem'
+    rw [AlgebraicGeometry.projectiveSpaceOfModuleIsoProjMvPolynomial_inv, Proj.map_preimage_basicOpen] at hmem'
     have hpre : IsLocalRing.closedPoint k ∈ coordMor (𝟙 (Spec (.of k))) c hc ⁻¹ᵁ
         Proj.basicOpen (coordGrading k n)
           (SymmetricAlgebra.equivMvPolynomial bV (SymmetricAlgebra.ι k V v)) := hmem'
@@ -216,7 +216,7 @@ theorem coordMor_comp_inv_eq_pointOfClosedPoint (φ : Module.Dual k V) (hφ : φ
       rw [this, LinearMap.mem_ker.mp hv, map_zero]
     rw [hzero, Scheme.basicOpen_zero] at hpre
     exact hpre
-  rw [ProjectiveSpaceOfModule.linearSubspace_ker k V φ hφ] at hq
+  rw [AlgebraicGeometry.ProjectiveSpaceOfModule.linearSubspace_ker k V φ hφ] at hq
   exact hq
 
 end ClosedPoint

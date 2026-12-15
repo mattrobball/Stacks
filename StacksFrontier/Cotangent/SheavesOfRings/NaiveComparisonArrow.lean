@@ -173,9 +173,9 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- The augmentation `P₀ ⟶ B` of the standard resolution is surjective on local sections: the
 variables of the free algebra provide a set-theoretic section. -/
-theorem augSections_surjective (U : Cᵒᵖ) :
-    Function.Surjective ((resolutionAugmentation J f (op ⦋0⦌)).hom.app U) :=
-  fun b => ⟨augSection J f U b, augSections_augSection J f U b⟩
+theorem _root_.Stacks.CategoryTheory.Sheaf.augSections_surjective (U : Cᵒᵖ) :
+    Function.Surjective ((Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom.app U) :=
+  fun b => ⟨Stacks.CategoryTheory.Sheaf.augSection J f U b, Stacks.CategoryTheory.Sheaf.augSections_augSection J f U b⟩
 
 /-- **The augmentation `P_n ⟶ B` of the standard resolution is surjective on local sections in
 every simplicial degree.** The augmentation is a map of simplicial objects into a constant one,
@@ -183,337 +183,337 @@ so its naturality along the unique `⦋n⦌ ⟶ ⦋0⦌` factors the degree-zero
 `P₀ ⟶ P_n ⟶ B`; the degree-zero augmentation is surjective on local sections because the
 variables of the free algebra provide a set-theoretic section, and a composite that is
 surjective has a surjective last factor. -/
-theorem resolutionAugmentation_surjective (n : SimplexCategoryᵒᵖ) (U : Cᵒᵖ) :
-    Function.Surjective ((resolutionAugmentation J f n).hom.app U) := by
-  have hnat : (standardResolution J f).left.map (SimplexCategory.const n.unop ⦋0⦌ 0).op ≫
-      (standardResolution J f).hom.app n = (standardResolution J f).hom.app (op ⦋0⦌) :=
-    ((standardResolution J f).hom.naturality
+theorem _root_.Stacks.CategoryTheory.Sheaf.resolutionAugmentation_surjective (n : SimplexCategoryᵒᵖ) (U : Cᵒᵖ) :
+    Function.Surjective ((Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f n).hom.app U) := by
+  have hnat : (Stacks.CategoryTheory.Sheaf.standardResolution J f).left.map (SimplexCategory.const n.unop ⦋0⦌ 0).op ≫
+      (Stacks.CategoryTheory.Sheaf.standardResolution J f).hom.app n = (Stacks.CategoryTheory.Sheaf.standardResolution J f).hom.app (op ⦋0⦌) :=
+    ((Stacks.CategoryTheory.Sheaf.standardResolution J f).hom.naturality
       (SimplexCategory.const n.unop ⦋0⦌ 0).op).trans (Category.comp_id _)
   intro b
-  refine ⟨((standardResolution J f).left.map
-    (SimplexCategory.const n.unop ⦋0⦌ 0).op).right.hom.app U (augSection J f U b), ?_⟩
-  refine Eq.trans (comp_sections ((standardResolution J f).left.map
-    (SimplexCategory.const n.unop ⦋0⦌ 0).op) ((standardResolution J f).hom.app n) U
-      (augSection J f U b)).symm ?_
+  refine ⟨((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.map
+    (SimplexCategory.const n.unop ⦋0⦌ 0).op).right.hom.app U (Stacks.CategoryTheory.Sheaf.augSection J f U b), ?_⟩
+  refine Eq.trans (Stacks.CategoryTheory.Sheaf.comp_sections ((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.map
+    (SimplexCategory.const n.unop ⦋0⦌ 0).op) ((Stacks.CategoryTheory.Sheaf.standardResolution J f).hom.app n) U
+      (Stacks.CategoryTheory.Sheaf.augSection J f U b)).symm ?_
   rw [hnat]
-  exact augSections_augSection J f U b
+  exact Stacks.CategoryTheory.Sheaf.augSections_augSection J f U b
 
 /-- The augmentation `P₀ ⟶ B` of the standard resolution is locally surjective. -/
-instance augmentation_isLocallySurjective :
-    Presheaf.IsLocallySurjective J (resolutionAugmentation J f (op ⦋0⦌)).hom :=
-  Presheaf.isLocallySurjective_of_surjective J _ fun U => augSections_surjective J f U
+instance _root_.Stacks.CategoryTheory.Sheaf.augmentation_isLocallySurjective :
+    Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom :=
+  Presheaf.isLocallySurjective_of_surjective J _ fun U => Stacks.CategoryTheory.Sheaf.augSections_surjective J f U
 
 /-- The augmentation `P_n ⟶ B` of the standard resolution is locally surjective in every
 simplicial degree, being surjective on sections by
 `CategoryTheory.Sheaf.resolutionAugmentation_surjective`. -/
-instance resolutionAugmentation_isLocallySurjective (n : SimplexCategoryᵒᵖ) :
-    Presheaf.IsLocallySurjective J (resolutionAugmentation J f n).hom :=
-  Presheaf.isLocallySurjective_of_surjective J _ fun U => resolutionAugmentation_surjective J f n U
+instance _root_.Stacks.CategoryTheory.Sheaf.resolutionAugmentation_isLocallySurjective (n : SimplexCategoryᵒᵖ) :
+    Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f n).hom :=
+  Presheaf.isLocallySurjective_of_surjective J _ fun U => Stacks.CategoryTheory.Sheaf.resolutionAugmentation_surjective J f n U
 
 /-- The conormal sequence `I/I² ⟶ B ⊗_{P₀} Ω_{P₀/A} ⟶ Ω_{B/A} ⟶ 0` of the presentation of `B`
 by the degree-zero term of the standard resolution.  Its first two terms, with the left-hand
 map as differential, are the naive cotangent complex of `f`. -/
-noncomputable abbrev naiveSequence : ShortComplex (targetModules J B) :=
+noncomputable abbrev _root_.Stacks.CategoryTheory.Sheaf.naiveSequence : ShortComplex (Stacks.CategoryTheory.Sheaf.targetModules J B) :=
   Stacks.Sites.Conormal.conormalSequence.{v, u, max u v w, u} J A
-    (resolutionTerm J f (op ⦋0⦌)) B (resolutionBase J f (op ⦋0⦌))
-    (resolutionAugmentation J f (op ⦋0⦌))
+    (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌))
+    (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌))
 
 /-! ### Derivations and morphisms out of the base-changed differentials -/
 
 /-- The derivation corepresented by a morphism out of the degree-`n` term of the base-changed
 simplicial module is the universal one followed by that morphism, read on local sections. -/
-theorem derivationEquiv_val_app (n : SimplexCategoryᵒᵖ) (M : targetModules J B)
-    (h : (cotangentSimplicialModule J f).object.obj n ⟶ M) (U : Cᵒᵖ)
-    (x : (resolutionTerm J f n).obj.obj U) :
-    ((cotangentSimplicialModule J f).derivationEquiv n M h).d x =
-      h.val.app U (((cotangentSimplicialModule J f).universalDerivation n).d x) := by
-  rw [CotangentSimplicialModuleData.derivationEquiv_eq_postcomp]
+theorem _root_.Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app (n : SimplexCategoryᵒᵖ) (M : Stacks.CategoryTheory.Sheaf.targetModules J B)
+    (h : (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.obj n ⟶ M) (U : Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f n).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv n M h).d x =
+      h.val.app U (((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).universalDerivation n).d x) := by
+  rw [Stacks.CategoryTheory.Sheaf.CotangentSimplicialModuleData.derivationEquiv_eq_postcomp]
   rfl
 
 /-- Two morphisms out of the degree-`n` term agreeing on derivations are equal. -/
-theorem hom_ext_of_derivationEquiv (n : SimplexCategoryᵒᵖ) {M : targetModules J B}
-    {h₁ h₂ : (cotangentSimplicialModule J f).object.obj n ⟶ M}
-    (hd : ∀ (U : Cᵒᵖ) (x : (resolutionTerm J f n).obj.obj U),
-      ((cotangentSimplicialModule J f).derivationEquiv n M h₁).d x =
-        ((cotangentSimplicialModule J f).derivationEquiv n M h₂).d x) : h₁ = h₂ :=
-  ((cotangentSimplicialModule J f).derivationEquiv n M).injective
+theorem _root_.Stacks.CategoryTheory.Sheaf.hom_ext_of_derivationEquiv (n : SimplexCategoryᵒᵖ) {M : Stacks.CategoryTheory.Sheaf.targetModules J B}
+    {h₁ h₂ : (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.obj n ⟶ M}
+    (hd : ∀ (U : Cᵒᵖ) (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f n).obj.obj U),
+      ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv n M h₁).d x =
+        ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv n M h₂).d x) : h₁ = h₂ :=
+  ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv n M).injective
     (PresheafOfModulesOfCommRing.Derivation.ext (funext fun U => AddMonoidHom.ext (hd U)))
 
 /-- A face of the standard resolution acts on derivations by precomposition. -/
-theorem derivationEquiv_delta (n : ℕ) (M : targetModules J B) (k : Fin (n + 2))
-    (h : (cotangentSimplicialModule J f).object.obj (op ⦋n⦌) ⟶ M) (U : Cᵒᵖ)
-    (x : (resolutionTerm J f (op ⦋n + 1⦌)).obj.obj U) :
-    ((cotangentSimplicialModule J f).derivationEquiv (op ⦋n + 1⦌) M
-        ((cotangentSimplicialModule J f).object.δ k ≫ h)).d x =
-      ((cotangentSimplicialModule J f).derivationEquiv (op ⦋n⦌) M h).d
-        (((standardResolution J f).left.δ k).right.hom.app U x) :=
-  (cotangentSimplicialModule J f).simplex_naturality (SimplexCategory.δ k).op M h U x
+theorem _root_.Stacks.CategoryTheory.Sheaf.derivationEquiv_delta (n : ℕ) (M : Stacks.CategoryTheory.Sheaf.targetModules J B) (k : Fin (n + 2))
+    (h : (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.obj (op ⦋n⦌) ⟶ M) (U : Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋n + 1⦌)).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋n + 1⦌) M
+        ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ k ≫ h)).d x =
+      ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋n⦌) M h).d
+        (((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ k).right.hom.app U x) :=
+  (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).simplex_naturality (SimplexCategory.δ k).op M h U x
 
 /-- A face-composed morphism, read on a pure differential, is the derivation of the original
 morphism at the face of the section. -/
-private theorem delta_comp_val_app (n : ℕ) (M : targetModules J B) (k : Fin (n + 2))
-    (h : (cotangentSimplicialModule J f).object.obj (op ⦋n⦌) ⟶ M) (U : Cᵒᵖ)
-    (x : (resolutionTerm J f (op ⦋n + 1⦌)).obj.obj U) :
-    ((cotangentSimplicialModule J f).object.δ k ≫ h).val.app U
-        (((cotangentSimplicialModule J f).universalDerivation (op ⦋n + 1⦌)).d x) =
-      ((cotangentSimplicialModule J f).derivationEquiv (op ⦋n⦌) M h).d
-        (((standardResolution J f).left.δ k).right.hom.app U x) :=
-  (derivationEquiv_val_app J f (op ⦋n + 1⦌) M _ U x).symm.trans
-    (derivationEquiv_delta J f n M k h U x)
+private theorem _root_.Stacks.CategoryTheory.Sheaf.delta_comp_val_app (n : ℕ) (M : Stacks.CategoryTheory.Sheaf.targetModules J B) (k : Fin (n + 2))
+    (h : (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.obj (op ⦋n⦌) ⟶ M) (U : Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋n + 1⦌)).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ k ≫ h).val.app U
+        (((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).universalDerivation (op ⦋n + 1⦌)).d x) =
+      ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋n⦌) M h).d
+        (((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ k).right.hom.app U x) :=
+  (Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app J f (op ⦋n + 1⦌) M _ U x).symm.trans
+    (Stacks.CategoryTheory.Sheaf.derivationEquiv_delta J f n M k h U x)
 
 /-! ### The degree-zero component -/
 
 /-- The local section `1 ⊗ d p` of the middle term `B ⊗_{P₀} Ω_{P₀/A}` of the conormal
 sequence. -/
-noncomputable abbrev tensorDifferentialSections (U : Cᵒᵖ)
-    (p : (resolutionTerm J f (op ⦋0⦌)).obj.obj U) : (naiveSequence J f).X₂.val.obj U :=
+noncomputable abbrev _root_.Stacks.CategoryTheory.Sheaf.tensorDifferentialSections (U : Cᵒᵖ)
+    (p : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U) : (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂.val.obj U :=
   Stacks.Sites.Conormal.tensorDifferential.{v, u, max u v w, u} J A
-    (resolutionTerm J f (op ⦋0⦌)) B (resolutionBase J f (op ⦋0⦌))
-    (resolutionAugmentation J f (op ⦋0⦌)) U p
+    (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌))
+    (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U p
 
 /-- The local section `1 ⊗ d p` commutes with restriction of local sections. -/
-theorem tensorDifferentialSections_map {U V : Cᵒᵖ} (g : U ⟶ V)
-    (p : (resolutionTerm J f (op ⦋0⦌)).obj.obj U) :
-    tensorDifferentialSections J f V ((resolutionTerm J f (op ⦋0⦌)).obj.map g p) =
-      (naiveSequence J f).X₂.val.map g (tensorDifferentialSections J f U p) := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.tensorDifferentialSections_map {U V : Cᵒᵖ} (g : U ⟶ V)
+    (p : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f V ((Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g p) =
+      (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂.val.map g (Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U p) := by
   refine Eq.trans (congrArg (Stacks.Sites.Conormal.toAssociatedModule.{v, u, max u v w, u} J
-    (resolutionTerm J f (op ⦋0⦌)) B (resolutionAugmentation J f (op ⦋0⦌))
-    (Stacks.Sites.Conormal.tensorPresheaf (resolutionAugmentation J f (op ⦋0⦌)).hom
-      (resolutionBase J f (op ⦋0⦌)).hom) V) ?_)
+    (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌))
+    (Stacks.Sites.Conormal.tensorPresheaf (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom
+      (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)).hom) V) ?_)
     (Stacks.Sites.Conormal.toAssociatedModule_map.{v, u, max u v w, u} J
-      (resolutionTerm J f (op ⦋0⦌)) B (resolutionAugmentation J f (op ⦋0⦌)) _ g _)
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) _ g _)
   refine Eq.trans ?_ (TensorProduct.map_tmul _ _ _ _).symm
   exact congrArg₂ (fun b (ω : (Stacks.Sites.Conormal.differentialsPresheaf
-      (resolutionBase J f (op ⦋0⦌)).hom).obj V) =>
-        b ⊗ₜ[(resolutionTerm J f (op ⦋0⦌)).obj.obj V] ω)
+      (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)).hom).obj V) =>
+        b ⊗ₜ[(Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj V] ω)
     (map_one ((Stacks.Sites.Conormal.quotientPresheaf
-      (resolutionAugmentation J f (op ⦋0⦌)).hom).map g).hom).symm
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom).map g).hom).symm
     (PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials'_map_d
-      (resolutionBase J f (op ⦋0⦌)).hom g p).symm
+      (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)).hom g p).symm
 
 /-- The universal derivation `p ↦ 1 ⊗ d p` of `P₀` with values in the middle term
 `B ⊗_{P₀} Ω_{P₀/A}` of the conormal sequence. -/
-noncomputable def tensorDifferentialDerivation :
-    resolutionDerivations J f (op ⦋0⦌) (naiveSequence J f).X₂ where
-  d {U} := AddMonoidHom.mk' (tensorDifferentialSections J f U) fun x y =>
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.tensorDifferentialDerivation :
+    Stacks.CategoryTheory.Sheaf.resolutionDerivations J f (op ⦋0⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂ where
+  d {U} := AddMonoidHom.mk' (Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U) fun x y =>
     Stacks.Sites.Conormal.tensorDifferential_add.{v, u, max u v w, u} J A
-      (resolutionTerm J f (op ⦋0⦌)) B (resolutionBase J f (op ⦋0⦌))
-      (resolutionAugmentation J f (op ⦋0⦌)) U x y
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌))
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U x y
   d_mul {U} x y := by
-    change tensorDifferentialSections J f U (x * y) =
-      (resolutionAugmentation J f (op ⦋0⦌)).hom.app U x •
-        (show (naiveSequence J f).X₂.val.obj U from tensorDifferentialSections J f U y) +
-      (resolutionAugmentation J f (op ⦋0⦌)).hom.app U y •
-        (show (naiveSequence J f).X₂.val.obj U from tensorDifferentialSections J f U x)
+    change Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U (x * y) =
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom.app U x •
+        (show (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂.val.obj U from Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U y) +
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom.app U y •
+        (show (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂.val.obj U from Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U x)
     exact Stacks.Sites.Conormal.tensorDifferential_mul.{v, u, max u v w, u} J A
-      (resolutionTerm J f (op ⦋0⦌)) B (resolutionBase J f (op ⦋0⦌))
-      (resolutionAugmentation J f (op ⦋0⦌)) U x y
-  d_map {U V} g x := tensorDifferentialSections_map J f g x
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌))
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U x y
+  d_map {U V} g x := Stacks.CategoryTheory.Sheaf.tensorDifferentialSections_map J f g x
   d_app {U} r :=
     Stacks.Sites.Conormal.tensorDifferential_coefficient.{v, u, max u v w, u} J A
-      (resolutionTerm J f (op ⦋0⦌)) B (resolutionBase J f (op ⦋0⦌))
-      (resolutionAugmentation J f (op ⦋0⦌)) U r
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌))
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U r
 
 /-- The degree-zero component of the comparison, `d p ⊗ b ↦ b ⊗ d p`: the morphism
 `Ω_{P₀/A} ⊗_{P₀} B ⟶ B ⊗_{P₀} Ω_{P₀/A}` corepresented by the derivation `p ↦ 1 ⊗ d p`. -/
-noncomputable def naiveComparisonZero :
-    (cotangentSimplicialModule J f).object.obj (op ⦋0⦌) ⟶ (naiveSequence J f).X₂ :=
-  ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) (naiveSequence J f).X₂).symm
-    (tensorDifferentialDerivation J f)
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.naiveComparisonZero :
+    (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.obj (op ⦋0⦌) ⟶ (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂ :=
+  ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂).symm
+    (Stacks.CategoryTheory.Sheaf.tensorDifferentialDerivation J f)
 
 /-- The degree-zero component sends a pure differential `d p` to `1 ⊗ d p`. -/
-theorem derivationEquiv_naiveComparisonZero (U : Cᵒᵖ)
-    (p : (resolutionTerm J f (op ⦋0⦌)).obj.obj U) :
-    ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) (naiveSequence J f).X₂
-        (naiveComparisonZero J f)).d p = tensorDifferentialSections J f U p :=
-  congrArg (fun D : resolutionDerivations J f (op ⦋0⦌) (naiveSequence J f).X₂ => D.d (X := U) p)
-    (Equiv.apply_symm_apply _ (tensorDifferentialDerivation J f))
+theorem _root_.Stacks.CategoryTheory.Sheaf.derivationEquiv_naiveComparisonZero (U : Cᵒᵖ)
+    (p : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂
+        (Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f)).d p = Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U p :=
+  congrArg (fun D : Stacks.CategoryTheory.Sheaf.resolutionDerivations J f (op ⦋0⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂ => D.d (X := U) p)
+    (Equiv.apply_symm_apply _ (Stacks.CategoryTheory.Sheaf.tensorDifferentialDerivation J f))
 
 /-! ### The difference of the two faces -/
 
 /-- Each face `P₁ ⟶ P₀` carries the structure map of `P₁` to the structure map of `P₀`. -/
-theorem faceSections_resolutionBase (k : Fin 2) (U : Cᵒᵖ) (r : A.obj.obj U) :
-    faceSections J f k U ((resolutionBase J f (op ⦋1⦌)).hom.app U r) =
-      (resolutionBase J f (op ⦋0⦌)).hom.app U r :=
-  congrArg (fun t : A ⟶ resolutionTerm J f (op ⦋0⦌) => t.hom.app U r)
-    (Under.w ((standardResolution J f).left.δ k))
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceSections_resolutionBase (k : Fin 2) (U : Cᵒᵖ) (r : A.obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.faceSections J f k U ((Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋1⦌)).hom.app U r) =
+      (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)).hom.app U r :=
+  congrArg (fun t : A ⟶ Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌) => t.hom.app U r)
+    (Under.w ((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ k))
 
 /-- Each face commutes with restriction of local sections. -/
-theorem faceSections_map (k : Fin 2) {U V : Cᵒᵖ} (g : U ⟶ V)
-    (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    faceSections J f k V ((resolutionTerm J f (op ⦋1⦌)).obj.map g x) =
-      (resolutionTerm J f (op ⦋0⦌)).obj.map g (faceSections J f k U x) :=
-  NatTrans.naturality_apply (F := (resolutionTerm J f (op ⦋1⦌)).obj)
-    (G := (resolutionTerm J f (op ⦋0⦌)).obj) ((standardResolution J f).left.δ k).right.hom g x
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceSections_map (k : Fin 2) {U V : Cᵒᵖ} (g : U ⟶ V)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.faceSections J f k V ((Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.map g x) =
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g (Stacks.CategoryTheory.Sheaf.faceSections J f k U x) :=
+  NatTrans.naturality_apply (F := (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj)
+    (G := (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj) ((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ k).right.hom g x
 
 /-- The difference `d₀ x - d₁ x` of the two faces, as a local section of the kernel `I` of the
 augmentation `P₀ ⟶ B`: the two faces have the same composite with the augmentation, so the
 difference is annihilated by it. -/
-noncomputable def faceDifference (U : Cᵒᵖ) (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom U :=
-  ⟨faceSections J f 0 U x - faceSections J f 1 U x, by
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.faceDifference (U : Cᵒᵖ) (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U :=
+  ⟨Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x - Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x, by
     refine RingHom.mem_ker.mpr ?_
-    have hsub : augSections J f U (faceSections J f 0 U x - faceSections J f 1 U x) =
-        augSections J f U (faceSections J f 0 U x) -
-          augSections J f U (faceSections J f 1 U x) := map_sub _ _ _
-    have heq : augSections J f U (faceSections J f 0 U x) =
-        augSections J f U (faceSections J f 1 U x) :=
-      (augSections_faceSections J f 0 U x).trans (augSections_faceSections J f 1 U x).symm
-    change augSections J f U (faceSections J f 0 U x - faceSections J f 1 U x) = 0
+    have hsub : Stacks.CategoryTheory.Sheaf.augSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x - Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) =
+        Stacks.CategoryTheory.Sheaf.augSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x) -
+          Stacks.CategoryTheory.Sheaf.augSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) := map_sub _ _ _
+    have heq : Stacks.CategoryTheory.Sheaf.augSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x) =
+        Stacks.CategoryTheory.Sheaf.augSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) :=
+      (Stacks.CategoryTheory.Sheaf.augSections_faceSections J f 0 U x).trans (Stacks.CategoryTheory.Sheaf.augSections_faceSections J f 1 U x).symm
+    change Stacks.CategoryTheory.Sheaf.augSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x - Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) = 0
     rw [hsub, heq, sub_self]⟩
 
 /-- The underlying local section of `P₀` of the difference of the two faces is `d₀ x - d₁ x`. -/
-theorem faceDifference_coe (U : Cᵒᵖ) (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    ((faceDifference J f U x : Stacks.Sites.Conormal.kernelIdeal
-        (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-      (resolutionTerm J f (op ⦋0⦌)).obj.obj U) =
-      faceSections J f 0 U x - faceSections J f 1 U x := rfl
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_coe (U : Cᵒᵖ) (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.faceDifference J f U x : Stacks.Sites.Conormal.kernelIdeal
+        (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U) =
+      Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x - Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x := rfl
 
 /-- The difference of the two faces is additive. -/
-theorem faceDifference_add (U : Cᵒᵖ) (x y : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    faceDifference J f U (x + y) = faceDifference J f U x + faceDifference J f U y := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_add (U : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.faceDifference J f U (x + y) = Stacks.CategoryTheory.Sheaf.faceDifference J f U x + Stacks.CategoryTheory.Sheaf.faceDifference J f U y := by
   refine Subtype.ext ?_
-  simp only [AddMemClass.coe_add, faceDifference_coe, map_add]
+  simp only [AddMemClass.coe_add, Stacks.CategoryTheory.Sheaf.faceDifference_coe, map_add]
   ring
 
 /-- The difference of the two faces commutes with subtraction. -/
-theorem faceDifference_sub (U : Cᵒᵖ) (x y : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    faceDifference J f U (x - y) = faceDifference J f U x - faceDifference J f U y := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_sub (U : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.faceDifference J f U (x - y) = Stacks.CategoryTheory.Sheaf.faceDifference J f U x - Stacks.CategoryTheory.Sheaf.faceDifference J f U y := by
   refine Subtype.ext ?_
-  simp only [AddSubgroupClass.coe_sub, faceDifference_coe, map_sub]
+  simp only [AddSubgroupClass.coe_sub, Stacks.CategoryTheory.Sheaf.faceDifference_coe, map_sub]
   ring
 
 /-- The Leibniz rule for the difference of the two faces:
 `d₀(xy) - d₁(xy) = d₀x · (d₀y - d₁y) + d₁y · (d₀x - d₁x)`. -/
-theorem faceDifference_mul (U : Cᵒᵖ) (x y : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    faceDifference J f U (x * y) =
-      faceSections J f 0 U x • faceDifference J f U y +
-        faceSections J f 1 U y • faceDifference J f U x := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_mul (U : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.faceDifference J f U (x * y) =
+      Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x • Stacks.CategoryTheory.Sheaf.faceDifference J f U y +
+        Stacks.CategoryTheory.Sheaf.faceSections J f 1 U y • Stacks.CategoryTheory.Sheaf.faceDifference J f U x := by
   refine Subtype.ext ?_
-  simp only [AddMemClass.coe_add, SetLike.val_smul, faceDifference_coe, map_mul, smul_eq_mul]
+  simp only [AddMemClass.coe_add, SetLike.val_smul, Stacks.CategoryTheory.Sheaf.faceDifference_coe, map_mul, smul_eq_mul]
   ring
 
 /-- The difference of the two faces vanishes on the image of the structure map `A ⟶ P₁`. -/
-theorem faceDifference_resolutionBase (U : Cᵒᵖ) (r : A.obj.obj U) :
-    faceDifference J f U ((resolutionBase J f (op ⦋1⦌)).hom.app U r) = 0 := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_resolutionBase (U : Cᵒᵖ) (r : A.obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.faceDifference J f U ((Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋1⦌)).hom.app U r) = 0 := by
   refine Subtype.ext ?_
-  rw [ZeroMemClass.coe_zero, faceDifference_coe, faceSections_resolutionBase,
-    faceSections_resolutionBase, sub_self]
+  rw [ZeroMemClass.coe_zero, Stacks.CategoryTheory.Sheaf.faceDifference_coe, Stacks.CategoryTheory.Sheaf.faceSections_resolutionBase,
+    Stacks.CategoryTheory.Sheaf.faceSections_resolutionBase, sub_self]
 
 /-- The difference of the two faces commutes with restriction of local sections. -/
-theorem faceDifference_map {U V : Cᵒᵖ} (g : U ⟶ V)
-    (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    ((faceDifference J f V ((resolutionTerm J f (op ⦋1⦌)).obj.map g x) :
-        Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom V) :
-      (resolutionTerm J f (op ⦋0⦌)).obj.obj V) =
-      (resolutionTerm J f (op ⦋0⦌)).obj.map g
-        ((faceDifference J f U x : Stacks.Sites.Conormal.kernelIdeal
-          (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-          (resolutionTerm J f (op ⦋0⦌)).obj.obj U) := by
-  rw [faceDifference_coe, faceDifference_coe, faceSections_map, faceSections_map,
-    show (resolutionTerm J f (op ⦋0⦌)).obj.map g
-        (faceSections J f 0 U x - faceSections J f 1 U x) =
-      (resolutionTerm J f (op ⦋0⦌)).obj.map g (faceSections J f 0 U x) -
-        (resolutionTerm J f (op ⦋0⦌)).obj.map g (faceSections J f 1 U x) from map_sub _ _ _]
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_map {U V : Cᵒᵖ} (g : U ⟶ V)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.faceDifference J f V ((Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.map g x) :
+        Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom V) :
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj V) =
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g
+        ((Stacks.CategoryTheory.Sheaf.faceDifference J f U x : Stacks.Sites.Conormal.kernelIdeal
+          (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+          (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U) := by
+  rw [Stacks.CategoryTheory.Sheaf.faceDifference_coe, Stacks.CategoryTheory.Sheaf.faceDifference_coe, Stacks.CategoryTheory.Sheaf.faceSections_map, Stacks.CategoryTheory.Sheaf.faceSections_map,
+    show (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g
+        (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x - Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) =
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x) -
+        (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g (Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) from map_sub _ _ _]
 
 /-! ### The degree `-1` component -/
 
 /-- The conormal class of a local section of the kernel `I` of the augmentation `P₀ ⟶ B`. -/
-noncomputable def conormalClassSection (U : Cᵒᵖ)
-    (y : Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-    (naiveSequence J f).X₁.val.obj U :=
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.conormalClassSection (U : Cᵒᵖ)
+    (y : Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+    (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U :=
   Stacks.Sites.Conormal.conormalClass.{v, u, max u v w, u} J A
-    (resolutionTerm J f (op ⦋0⦌)) B (resolutionBase J f (op ⦋0⦌))
-    (resolutionAugmentation J f (op ⦋0⦌)) U y
+    (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌))
+    (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U y
 
 /-- The conormal class of a local section of `I` is additive. -/
-theorem conormalClassSection_add (U : Cᵒᵖ)
-    (y y' : Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-    conormalClassSection J f U (y + y') =
-      conormalClassSection J f U y + conormalClassSection J f U y' :=
-  Stacks.Sites.Conormal.conormalClass_add J A (resolutionTerm J f (op ⦋0⦌)) B
-    (resolutionBase J f (op ⦋0⦌)) (resolutionAugmentation J f (op ⦋0⦌)) U y y'
+theorem _root_.Stacks.CategoryTheory.Sheaf.conormalClassSection_add (U : Cᵒᵖ)
+    (y y' : Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+    Stacks.CategoryTheory.Sheaf.conormalClassSection J f U (y + y') =
+      Stacks.CategoryTheory.Sheaf.conormalClassSection J f U y + Stacks.CategoryTheory.Sheaf.conormalClassSection J f U y' :=
+  Stacks.Sites.Conormal.conormalClass_add J A (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B
+    (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)) (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U y y'
 
 /-- The conormal class of the zero section of `I` is zero. -/
-theorem conormalClassSection_zero (U : Cᵒᵖ) :
-    conormalClassSection J f U 0 = 0 :=
-  Stacks.Sites.Conormal.conormalClass_zero J A (resolutionTerm J f (op ⦋0⦌)) B
-    (resolutionBase J f (op ⦋0⦌)) (resolutionAugmentation J f (op ⦋0⦌)) U
+theorem _root_.Stacks.CategoryTheory.Sheaf.conormalClassSection_zero (U : Cᵒᵖ) :
+    Stacks.CategoryTheory.Sheaf.conormalClassSection J f U 0 = 0 :=
+  Stacks.Sites.Conormal.conormalClass_zero J A (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B
+    (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)) (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U
 
 /-- The conormal class is semilinear: scaling a section of `I` by a section `p` of `P₀` scales its
 class by the image of `p` in `B`. -/
-theorem conormalClassSection_smul (U : Cᵒᵖ) (p : (resolutionTerm J f (op ⦋0⦌)).obj.obj U)
-    (y : Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-    conormalClassSection J f U (p • y) =
-      augSections J f U p • conormalClassSection J f U y :=
-  Stacks.Sites.Conormal.conormalClass_smul J A (resolutionTerm J f (op ⦋0⦌)) B
-    (resolutionBase J f (op ⦋0⦌)) (resolutionAugmentation J f (op ⦋0⦌)) U p y
+theorem _root_.Stacks.CategoryTheory.Sheaf.conormalClassSection_smul (U : Cᵒᵖ) (p : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U)
+    (y : Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+    Stacks.CategoryTheory.Sheaf.conormalClassSection J f U (p • y) =
+      Stacks.CategoryTheory.Sheaf.augSections J f U p • Stacks.CategoryTheory.Sheaf.conormalClassSection J f U y :=
+  Stacks.Sites.Conormal.conormalClass_smul J A (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B
+    (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)) (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U p y
 
 /-- The conormal class commutes with restriction of local sections. -/
-theorem conormalClassSection_map {U V : Cᵒᵖ} (g : U ⟶ V)
-    (y : Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom U)
-    (y' : Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom V)
-    (h : (y' : (resolutionTerm J f (op ⦋0⦌)).obj.obj V) =
-      (resolutionTerm J f (op ⦋0⦌)).obj.map g (y : (resolutionTerm J f (op ⦋0⦌)).obj.obj U)) :
-    conormalClassSection J f V y' =
-      (naiveSequence J f).X₁.val.map g (conormalClassSection J f U y) :=
-  Stacks.Sites.Conormal.conormalClass_map J A (resolutionTerm J f (op ⦋0⦌)) B
-    (resolutionBase J f (op ⦋0⦌)) (resolutionAugmentation J f (op ⦋0⦌)) g y y' h
+theorem _root_.Stacks.CategoryTheory.Sheaf.conormalClassSection_map {U V : Cᵒᵖ} (g : U ⟶ V)
+    (y : Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U)
+    (y' : Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom V)
+    (h : (y' : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj V) =
+      (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.map g (y : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U)) :
+    Stacks.CategoryTheory.Sheaf.conormalClassSection J f V y' =
+      (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.map g (Stacks.CategoryTheory.Sheaf.conormalClassSection J f U y) :=
+  Stacks.Sites.Conormal.conormalClass_map J A (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B
+    (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)) (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) g y y' h
 
 /-- The conormal class `[d₀ x - d₁ x]` of the difference of the two faces: the value on a local
 section of `P₁` of the degree `-1` component of the comparison. -/
-noncomputable def naiveClass (U : Cᵒᵖ) (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    (naiveSequence J f).X₁.val.obj U :=
-  conormalClassSection J f U (faceDifference J f U x)
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.naiveClass (U : Cᵒᵖ) (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U :=
+  Stacks.CategoryTheory.Sheaf.conormalClassSection J f U (Stacks.CategoryTheory.Sheaf.faceDifference J f U x)
 
 /-- The class `[d₀ x - d₁ x]` is additive in `x`. -/
-theorem naiveClass_add (U : Cᵒᵖ) (x y : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    naiveClass J f U (x + y) = naiveClass J f U x + naiveClass J f U y :=
-  (congrArg (conormalClassSection J f U) (faceDifference_add J f U x y)).trans
-    (conormalClassSection_add J f U _ _)
+theorem _root_.Stacks.CategoryTheory.Sheaf.naiveClass_add (U : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.naiveClass J f U (x + y) = Stacks.CategoryTheory.Sheaf.naiveClass J f U x + Stacks.CategoryTheory.Sheaf.naiveClass J f U y :=
+  (congrArg (Stacks.CategoryTheory.Sheaf.conormalClassSection J f U) (Stacks.CategoryTheory.Sheaf.faceDifference_add J f U x y)).trans
+    (Stacks.CategoryTheory.Sheaf.conormalClassSection_add J f U _ _)
 
 /-- The class `[d₀ x - d₁ x]` vanishes when `d₀ x - d₁ x` does. -/
-theorem naiveClass_eq_zero (U : Cᵒᵖ) (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U)
-    (h : faceDifference J f U x = 0) : naiveClass J f U x = 0 :=
-  (congrArg (conormalClassSection J f U) h).trans (conormalClassSection_zero J f U)
+theorem _root_.Stacks.CategoryTheory.Sheaf.naiveClass_eq_zero (U : Cᵒᵖ) (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U)
+    (h : Stacks.CategoryTheory.Sheaf.faceDifference J f U x = 0) : Stacks.CategoryTheory.Sheaf.naiveClass J f U x = 0 :=
+  (congrArg (Stacks.CategoryTheory.Sheaf.conormalClassSection J f U) h).trans (Stacks.CategoryTheory.Sheaf.conormalClassSection_zero J f U)
 
 /-- The derivation `x ↦ [d₀ x - d₁ x]` of `P₁` with values in the conormal sheaf `I/I²`. -/
-noncomputable def naiveClassDerivation :
-    resolutionDerivations J f (op ⦋1⦌) (naiveSequence J f).X₁ where
-  d {U} := AddMonoidHom.mk' (naiveClass J f U) (naiveClass_add J f U)
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.naiveClassDerivation :
+    Stacks.CategoryTheory.Sheaf.resolutionDerivations J f (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ where
+  d {U} := AddMonoidHom.mk' (Stacks.CategoryTheory.Sheaf.naiveClass J f U) (Stacks.CategoryTheory.Sheaf.naiveClass_add J f U)
   d_mul {U} x y := by
-    change naiveClass J f U (x * y) =
-      (resolutionAugmentation J f (op ⦋1⦌)).hom.app U x •
-        (naiveClass J f U y : (naiveSequence J f).X₁.val.obj U) +
-      (resolutionAugmentation J f (op ⦋1⦌)).hom.app U y •
-        (naiveClass J f U x : (naiveSequence J f).X₁.val.obj U)
-    refine Eq.trans (congrArg (conormalClassSection J f U) (faceDifference_mul J f U x y)) ?_
-    refine Eq.trans (conormalClassSection_add J f U _ _) ?_
-    refine Eq.trans (congrArg₂ (fun s t : (naiveSequence J f).X₁.val.obj U => s + t)
-      (conormalClassSection_smul J f U _ _) (conormalClassSection_smul J f U _ _)) ?_
+    change Stacks.CategoryTheory.Sheaf.naiveClass J f U (x * y) =
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋1⦌)).hom.app U x •
+        (Stacks.CategoryTheory.Sheaf.naiveClass J f U y : (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U) +
+      (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋1⦌)).hom.app U y •
+        (Stacks.CategoryTheory.Sheaf.naiveClass J f U x : (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U)
+    refine Eq.trans (congrArg (Stacks.CategoryTheory.Sheaf.conormalClassSection J f U) (Stacks.CategoryTheory.Sheaf.faceDifference_mul J f U x y)) ?_
+    refine Eq.trans (Stacks.CategoryTheory.Sheaf.conormalClassSection_add J f U _ _) ?_
+    refine Eq.trans (congrArg₂ (fun s t : (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U => s + t)
+      (Stacks.CategoryTheory.Sheaf.conormalClassSection_smul J f U _ _) (Stacks.CategoryTheory.Sheaf.conormalClassSection_smul J f U _ _)) ?_
     exact congrArg₂ (fun s t : B.obj.obj U =>
-        s • (naiveClass J f U y : (naiveSequence J f).X₁.val.obj U) +
-          t • (naiveClass J f U x : (naiveSequence J f).X₁.val.obj U))
-      (augSections_faceSections J f 0 U x) (augSections_faceSections J f 1 U y)
+        s • (Stacks.CategoryTheory.Sheaf.naiveClass J f U y : (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U) +
+          t • (Stacks.CategoryTheory.Sheaf.naiveClass J f U x : (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁.val.obj U))
+      (Stacks.CategoryTheory.Sheaf.augSections_faceSections J f 0 U x) (Stacks.CategoryTheory.Sheaf.augSections_faceSections J f 1 U y)
   d_map {U V} g x :=
-    conormalClassSection_map J f g _ _ (faceDifference_map J f g x)
-  d_app {U} r := naiveClass_eq_zero J f U _ (faceDifference_resolutionBase J f U r)
+    Stacks.CategoryTheory.Sheaf.conormalClassSection_map J f g _ _ (Stacks.CategoryTheory.Sheaf.faceDifference_map J f g x)
+  d_app {U} r := Stacks.CategoryTheory.Sheaf.naiveClass_eq_zero J f U _ (Stacks.CategoryTheory.Sheaf.faceDifference_resolutionBase J f U r)
 
 /-- **The degree `-1` component of the canonical map of Tag 08US**: the morphism
 `Ω_{P₁/A} ⊗_{P₁} B ⟶ I/I²` corepresented by the derivation `x ↦ [d₀ x - d₁ x]`. -/
-noncomputable def naiveComparisonNegOne :
-    (cotangentSimplicialModule J f).object.obj (op ⦋1⦌) ⟶ (naiveSequence J f).X₁ :=
-  ((cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌) (naiveSequence J f).X₁).symm
-    (naiveClassDerivation J f)
+noncomputable def _root_.Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne :
+    (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.obj (op ⦋1⦌) ⟶ (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ :=
+  ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁).symm
+    (Stacks.CategoryTheory.Sheaf.naiveClassDerivation J f)
 
 /-- The degree `-1` component sends a pure differential `d x` to the class of `d₀ x - d₁ x`
 in `I/I²`. -/
-theorem derivationEquiv_naiveComparisonNegOne (U : Cᵒᵖ)
-    (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    ((cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌) (naiveSequence J f).X₁
-        (naiveComparisonNegOne J f)).d x = naiveClass J f U x :=
-  congrArg (fun D : resolutionDerivations J f (op ⦋1⦌) (naiveSequence J f).X₁ => D.d (X := U) x)
-    (Equiv.apply_symm_apply _ (naiveClassDerivation J f))
+theorem _root_.Stacks.CategoryTheory.Sheaf.derivationEquiv_naiveComparisonNegOne (U : Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁
+        (Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f)).d x = Stacks.CategoryTheory.Sheaf.naiveClass J f U x :=
+  congrArg (fun D : Stacks.CategoryTheory.Sheaf.resolutionDerivations J f (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ => D.d (X := U) x)
+    (Equiv.apply_symm_apply _ (Stacks.CategoryTheory.Sheaf.naiveClassDerivation J f))
 
 /-- **Stacks 08US, the degree `-1` component of the canonical map.** On the pure differential
 `d x` of a local section `x` of `P₁`, the comparison is the class of `d₀ x - d₁ x` in `I/I²`;
@@ -526,41 +526,41 @@ term of the standard resolution, and the identification of that presentation wit
 complex with the truncation `τ_{≥ -1} L_{B/A}` is NOT proved: the source proves it by comparison
 with the chaotic topology, and that comparison is not carried. Tag 08TZ, which it uses, IS
 formalized, as `Stacks.SheafOfModules.inverseImageNaiveCotangentComplexIso`"]
-theorem naiveComparisonNegOne_conormalClass (U : Cᵒᵖ)
-    (x : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    (naiveComparisonNegOne J f).val.app U
-        (((cotangentSimplicialModule J f).universalDerivation (op ⦋1⦌)).d x) =
-      conormalClassSection J f U (faceDifference J f U x) :=
-  (derivationEquiv_val_app J f (op ⦋1⦌) (naiveSequence J f).X₁
-    (naiveComparisonNegOne J f) U x).symm.trans
-      (derivationEquiv_naiveComparisonNegOne J f U x)
+theorem _root_.Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne_conormalClass (U : Cᵒᵖ)
+    (x : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    (Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f).val.app U
+        (((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).universalDerivation (op ⦋1⦌)).d x) =
+      Stacks.CategoryTheory.Sheaf.conormalClassSection J f U (Stacks.CategoryTheory.Sheaf.faceDifference J f U x) :=
+  (Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app J f (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁
+    (Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f) U x).symm.trans
+      (Stacks.CategoryTheory.Sheaf.derivationEquiv_naiveComparisonNegOne J f U x)
 
 /-- The conormal class of a local section of `I` commutes with subtraction. -/
-theorem conormalClassSection_sub (U : Cᵒᵖ)
-    (y y' : Stacks.Sites.Conormal.kernelIdeal (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-    conormalClassSection J f U (y - y') =
-      conormalClassSection J f U y - conormalClassSection J f U y' := by
-  refine eq_sub_of_add_eq (Eq.trans (conormalClassSection_add J f U (y - y') y').symm ?_)
-  exact congrArg (conormalClassSection J f U) (sub_add_cancel y y')
+theorem _root_.Stacks.CategoryTheory.Sheaf.conormalClassSection_sub (U : Cᵒᵖ)
+    (y y' : Stacks.Sites.Conormal.kernelIdeal (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+    Stacks.CategoryTheory.Sheaf.conormalClassSection J f U (y - y') =
+      Stacks.CategoryTheory.Sheaf.conormalClassSection J f U y - Stacks.CategoryTheory.Sheaf.conormalClassSection J f U y' := by
+  refine eq_sub_of_add_eq (Eq.trans (Stacks.CategoryTheory.Sheaf.conormalClassSection_add J f U (y - y') y').symm ?_)
+  exact congrArg (Stacks.CategoryTheory.Sheaf.conormalClassSection J f U) (sub_add_cancel y y')
 
 /-- The class `[d₀ x - d₁ x]` commutes with subtraction in `x`. -/
-theorem naiveClass_sub (U : Cᵒᵖ) (x y : (resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
-    naiveClass J f U (x - y) = naiveClass J f U x - naiveClass J f U y :=
-  (congrArg (conormalClassSection J f U) (faceDifference_sub J f U x y)).trans
-    (conormalClassSection_sub J f U _ _)
+theorem _root_.Stacks.CategoryTheory.Sheaf.naiveClass_sub (U : Cᵒᵖ) (x y : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U) :
+    Stacks.CategoryTheory.Sheaf.naiveClass J f U (x - y) = Stacks.CategoryTheory.Sheaf.naiveClass J f U x - Stacks.CategoryTheory.Sheaf.naiveClass J f U y :=
+  (congrArg (Stacks.CategoryTheory.Sheaf.conormalClassSection J f U) (Stacks.CategoryTheory.Sheaf.faceDifference_sub J f U x y)).trans
+    (Stacks.CategoryTheory.Sheaf.conormalClassSection_sub J f U _ _)
 
 /-! ### The two commuting squares -/
 
 /-- Subtraction of morphisms of sheaves of modules is computed on local sections. -/
-theorem sub_val_app {M N : targetModules J B} (h₁ h₂ : M ⟶ N) (U : Cᵒᵖ) (y : M.val.obj U) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.sub_val_app {M N : Stacks.CategoryTheory.Sheaf.targetModules J B} (h₁ h₂ : M ⟶ N) (U : Cᵒᵖ) (y : M.val.obj U) :
     (h₁ - h₂).val.app U y = h₁.val.app U y - h₂.val.app U y := rfl
 
 /-- Addition of morphisms of sheaves of modules is computed on local sections. -/
-theorem add_val_app {M N : targetModules J B} (h₁ h₂ : M ⟶ N) (U : Cᵒᵖ) (y : M.val.obj U) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.add_val_app {M N : Stacks.CategoryTheory.Sheaf.targetModules J B} (h₁ h₂ : M ⟶ N) (U : Cᵒᵖ) (y : M.val.obj U) :
     (h₁ + h₂).val.app U y = h₁.val.app U y + h₂.val.app U y := rfl
 
 /-- The zero morphism of sheaves of modules vanishes on local sections. -/
-theorem zero_val_app {M N : targetModules J B} (U : Cᵒᵖ) (y : M.val.obj U) :
+theorem _root_.Stacks.CategoryTheory.Sheaf.zero_val_app {M N : Stacks.CategoryTheory.Sheaf.targetModules J B} (U : Cᵒᵖ) (y : M.val.obj U) :
     (0 : M ⟶ N).val.app U y = 0 := rfl
 
 /-- **Stacks 08US, the lower commuting square.** Following the degree `-1` component by the
@@ -576,53 +576,53 @@ the conormal sequence of the presentation `P₀ ⟶ B` by the degree-zero term o
 resolution, and the differential of `L_{B/A}` appears as the difference of the two face maps of
 the base-changed simplicial module rather than transported through
 `CategoryTheory.Sheaf.cotangentComplex_degreeIso`"]
-theorem naiveComparisonNegOne_comp_conormal :
-    naiveComparisonNegOne J f ≫ (naiveSequence J f).f =
-      (cotangentSimplicialModule J f).object.δ 0 ≫ naiveComparisonZero J f -
-        (cotangentSimplicialModule J f).object.δ 1 ≫ naiveComparisonZero J f := by
-  refine hom_ext_of_derivationEquiv J f (op ⦋1⦌) fun U x => ?_
-  have hleft : ((cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌)
-      (naiveSequence J f).X₂
-        (naiveComparisonNegOne J f ≫ (naiveSequence J f).f)).d x =
-      tensorDifferentialSections J f U
-        ((faceDifference J f U x : Stacks.Sites.Conormal.kernelIdeal
-          (resolutionAugmentation J f (op ⦋0⦌)).hom U) :
-          (resolutionTerm J f (op ⦋0⦌)).obj.obj U) := by
-    refine Eq.trans (derivationEquiv_val_app J f (op ⦋1⦌) (naiveSequence J f).X₂ _ U x) ?_
-    refine Eq.trans (congrArg ((naiveSequence J f).f.val.app U)
-      (naiveComparisonNegOne_conormalClass J f U x)) ?_
-    exact Stacks.Sites.Conormal.conormalSequence_f_class J A (resolutionTerm J f (op ⦋0⦌)) B
-      (resolutionBase J f (op ⦋0⦌)) (resolutionAugmentation J f (op ⦋0⦌)) U _
+theorem _root_.Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne_comp_conormal :
+    Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f ≫ (Stacks.CategoryTheory.Sheaf.naiveSequence J f).f =
+      (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ 0 ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f -
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ 1 ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f := by
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_of_derivationEquiv J f (op ⦋1⦌) fun U x => ?_
+  have hleft : ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌)
+      (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂
+        (Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f ≫ (Stacks.CategoryTheory.Sheaf.naiveSequence J f).f)).d x =
+      Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U
+        ((Stacks.CategoryTheory.Sheaf.faceDifference J f U x : Stacks.Sites.Conormal.kernelIdeal
+          (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)).hom U) :
+          (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)).obj.obj U) := by
+    refine Eq.trans (Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app J f (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂ _ U x) ?_
+    refine Eq.trans (congrArg ((Stacks.CategoryTheory.Sheaf.naiveSequence J f).f.val.app U)
+      (Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne_conormalClass J f U x)) ?_
+    exact Stacks.Sites.Conormal.conormalSequence_f_class J A (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋0⦌)) B
+      (Stacks.CategoryTheory.Sheaf.resolutionBase J f (op ⦋0⦌)) (Stacks.CategoryTheory.Sheaf.resolutionAugmentation J f (op ⦋0⦌)) U _
   have hface (k : Fin 2) :
-      ((cotangentSimplicialModule J f).object.δ k ≫ naiveComparisonZero J f).val.app U
-          (((cotangentSimplicialModule J f).universalDerivation (op ⦋1⦌)).d x) =
-        tensorDifferentialSections J f U (faceSections J f k U x) :=
-    (delta_comp_val_app J f 0 (naiveSequence J f).X₂ k (naiveComparisonZero J f) U x).trans
-      (derivationEquiv_naiveComparisonZero J f U (faceSections J f k U x))
-  have hright : ((cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌)
-      (naiveSequence J f).X₂
-        ((cotangentSimplicialModule J f).object.δ 0 ≫ naiveComparisonZero J f -
-          (cotangentSimplicialModule J f).object.δ 1 ≫ naiveComparisonZero J f)).d x =
-      tensorDifferentialSections J f U (faceSections J f 0 U x) -
-        tensorDifferentialSections J f U (faceSections J f 1 U x) := by
-    refine Eq.trans (derivationEquiv_val_app J f (op ⦋1⦌) (naiveSequence J f).X₂ _ U x) ?_
-    exact (sub_val_app J _ _ U _).trans (congrArg₂ Sub.sub (hface 0) (hface 1))
+      ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ k ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f).val.app U
+          (((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).universalDerivation (op ⦋1⦌)).d x) =
+        Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f k U x) :=
+    (Stacks.CategoryTheory.Sheaf.delta_comp_val_app J f 0 (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂ k (Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f) U x).trans
+      (Stacks.CategoryTheory.Sheaf.derivationEquiv_naiveComparisonZero J f U (Stacks.CategoryTheory.Sheaf.faceSections J f k U x))
+  have hright : ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋1⦌)
+      (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂
+        ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ 0 ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f -
+          (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ 1 ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonZero J f)).d x =
+      Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x) -
+        Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U (Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x) := by
+    refine Eq.trans (Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app J f (op ⦋1⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₂ _ U x) ?_
+    exact (Stacks.CategoryTheory.Sheaf.sub_val_app J _ _ U _).trans (congrArg₂ Sub.sub (hface 0) (hface 1))
   refine hleft.trans (Eq.trans ?_ hright.symm)
-  refine Eq.trans (congrArg (tensorDifferentialSections J f U)
-    (faceDifference_coe J f U x)) ?_
-  exact map_sub ((tensorDifferentialDerivation J f).d (X := U))
-    (faceSections J f 0 U x) (faceSections J f 1 U x)
+  refine Eq.trans (congrArg (Stacks.CategoryTheory.Sheaf.tensorDifferentialSections J f U)
+    (Stacks.CategoryTheory.Sheaf.faceDifference_coe J f U x)) ?_
+  exact map_sub ((Stacks.CategoryTheory.Sheaf.tensorDifferentialDerivation J f).d (X := U))
+    (Stacks.CategoryTheory.Sheaf.faceSections J f 0 U x) (Stacks.CategoryTheory.Sheaf.faceSections J f 1 U x)
 
 /-- The simplicial identities make the alternating sum of three local sections of `P₁` coming
 from a local section of `P₂` lie in `I²`: its difference of faces vanishes. -/
-theorem faceDifference_alternating (U : Cᵒᵖ)
-    (y₀ y₁ y₂ : (resolutionTerm J f (op ⦋1⦌)).obj.obj U)
-    (h₀ : faceSections J f 0 U y₁ = faceSections J f 0 U y₀)
-    (h₁ : faceSections J f 0 U y₂ = faceSections J f 1 U y₀)
-    (h₂ : faceSections J f 1 U y₂ = faceSections J f 1 U y₁) :
-    faceDifference J f U (y₀ - y₁ + y₂) = 0 := by
+theorem _root_.Stacks.CategoryTheory.Sheaf.faceDifference_alternating (U : Cᵒᵖ)
+    (y₀ y₁ y₂ : (Stacks.CategoryTheory.Sheaf.resolutionTerm J f (op ⦋1⦌)).obj.obj U)
+    (h₀ : Stacks.CategoryTheory.Sheaf.faceSections J f 0 U y₁ = Stacks.CategoryTheory.Sheaf.faceSections J f 0 U y₀)
+    (h₁ : Stacks.CategoryTheory.Sheaf.faceSections J f 0 U y₂ = Stacks.CategoryTheory.Sheaf.faceSections J f 1 U y₀)
+    (h₂ : Stacks.CategoryTheory.Sheaf.faceSections J f 1 U y₂ = Stacks.CategoryTheory.Sheaf.faceSections J f 1 U y₁) :
+    Stacks.CategoryTheory.Sheaf.faceDifference J f U (y₀ - y₁ + y₂) = 0 := by
   refine Subtype.ext ?_
-  simp only [ZeroMemClass.coe_zero, faceDifference_coe, map_add, map_sub]
+  simp only [ZeroMemClass.coe_zero, Stacks.CategoryTheory.Sheaf.faceDifference_coe, map_add, map_sub]
   linear_combination (norm := ring_nf) -h₀ + h₁ - h₂
 
 /-- **Stacks 08US, the upper commuting square.** The degree `-1` component annihilates the
@@ -636,47 +636,47 @@ complex is realized as the conormal sequence of the presentation `P₀ ⟶ B` by
 of the standard resolution, and the differential of `L_{B/A}` appears as the alternating sum of
 the face maps of the base-changed simplicial module rather than transported through
 `CategoryTheory.Sheaf.cotangentComplex_degreeIso`"]
-theorem naiveComparisonNegOne_faceSum :
-    ((cotangentSimplicialModule J f).object.δ (0 : Fin 3) -
-        (cotangentSimplicialModule J f).object.δ (1 : Fin 3) +
-        (cotangentSimplicialModule J f).object.δ (2 : Fin 3)) ≫
-      naiveComparisonNegOne J f = 0 := by
-  refine hom_ext_of_derivationEquiv J f (op ⦋2⦌) fun U x => ?_
-  have hzero : ((cotangentSimplicialModule J f).derivationEquiv (op ⦋2⦌)
-      (naiveSequence J f).X₁ 0).d x = 0 :=
-    (derivationEquiv_val_app J f (op ⦋2⦌) (naiveSequence J f).X₁ 0 U x).trans
-      (zero_val_app J U _)
+theorem _root_.Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne_faceSum :
+    ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (0 : Fin 3) -
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (1 : Fin 3) +
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (2 : Fin 3)) ≫
+      Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f = 0 := by
+  refine Stacks.CategoryTheory.Sheaf.hom_ext_of_derivationEquiv J f (op ⦋2⦌) fun U x => ?_
+  have hzero : ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).derivationEquiv (op ⦋2⦌)
+      (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ 0).d x = 0 :=
+    (Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app J f (op ⦋2⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ 0 U x).trans
+      (Stacks.CategoryTheory.Sheaf.zero_val_app J U _)
   have hface (k : Fin 3) :
-      ((cotangentSimplicialModule J f).object.δ k ≫ naiveComparisonNegOne J f).val.app U
-          (((cotangentSimplicialModule J f).universalDerivation (op ⦋2⦌)).d x) =
-        naiveClass J f U (((standardResolution J f).left.δ k).right.hom.app U x) :=
-    (delta_comp_val_app J f 1 (naiveSequence J f).X₁ k (naiveComparisonNegOne J f) U x).trans
-      (derivationEquiv_naiveComparisonNegOne J f U _)
-  have hcomp : ((cotangentSimplicialModule J f).object.δ (0 : Fin 3) -
-        (cotangentSimplicialModule J f).object.δ (1 : Fin 3) +
-        (cotangentSimplicialModule J f).object.δ (2 : Fin 3)) ≫
-      naiveComparisonNegOne J f =
-      (cotangentSimplicialModule J f).object.δ (0 : Fin 3) ≫ naiveComparisonNegOne J f -
-        (cotangentSimplicialModule J f).object.δ (1 : Fin 3) ≫ naiveComparisonNegOne J f +
-        (cotangentSimplicialModule J f).object.δ (2 : Fin 3) ≫ naiveComparisonNegOne J f := by
+      ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ k ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f).val.app U
+          (((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).universalDerivation (op ⦋2⦌)).d x) =
+        Stacks.CategoryTheory.Sheaf.naiveClass J f U (((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ k).right.hom.app U x) :=
+    (Stacks.CategoryTheory.Sheaf.delta_comp_val_app J f 1 (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ k (Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f) U x).trans
+      (Stacks.CategoryTheory.Sheaf.derivationEquiv_naiveComparisonNegOne J f U _)
+  have hcomp : ((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (0 : Fin 3) -
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (1 : Fin 3) +
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (2 : Fin 3)) ≫
+      Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f =
+      (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (0 : Fin 3) ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f -
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (1 : Fin 3) ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f +
+        (Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).object.δ (2 : Fin 3) ≫ Stacks.CategoryTheory.Sheaf.naiveComparisonNegOne J f := by
     rw [Preadditive.add_comp, Preadditive.sub_comp]
-  refine Eq.trans (derivationEquiv_val_app J f (op ⦋2⦌) (naiveSequence J f).X₁ _ U x) ?_
+  refine Eq.trans (Stacks.CategoryTheory.Sheaf.derivationEquiv_val_app J f (op ⦋2⦌) (Stacks.CategoryTheory.Sheaf.naiveSequence J f).X₁ _ U x) ?_
   refine Eq.trans (congrArg (fun h => h.val.app U
-    (((cotangentSimplicialModule J f).universalDerivation (op ⦋2⦌)).d x)) hcomp) ?_
-  refine Eq.trans ((add_val_app J _ _ U _).trans
-    (congrArg (· + _) (sub_val_app J _ _ U _))) (Eq.trans ?_ hzero.symm)
+    (((Stacks.CategoryTheory.Sheaf.cotangentSimplicialModule J f).universalDerivation (op ⦋2⦌)).d x)) hcomp) ?_
+  refine Eq.trans ((Stacks.CategoryTheory.Sheaf.add_val_app J _ _ U _).trans
+    (congrArg (· + _) (Stacks.CategoryTheory.Sheaf.sub_val_app J _ _ U _))) (Eq.trans ?_ hzero.symm)
   rw [hface 0, hface 1, hface 2]
   have hδ (i j : Fin 2) (hij : i ≤ j) :=
-    congrArg (fun t : (standardResolution J f).left.obj (op ⦋2⦌) ⟶
-        (standardResolution J f).left.obj (op ⦋0⦌) => t.right.hom.app U x)
-      ((standardResolution J f).left.δ_comp_δ hij)
-  refine Eq.trans ?_ (naiveClass_eq_zero J f U _
-    (faceDifference_alternating J f U _ _ _ (hδ 0 0 le_rfl) (hδ 0 1 (by decide))
+    congrArg (fun t : (Stacks.CategoryTheory.Sheaf.standardResolution J f).left.obj (op ⦋2⦌) ⟶
+        (Stacks.CategoryTheory.Sheaf.standardResolution J f).left.obj (op ⦋0⦌) => t.right.hom.app U x)
+      ((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ_comp_δ hij)
+  refine Eq.trans ?_ (Stacks.CategoryTheory.Sheaf.naiveClass_eq_zero J f U _
+    (Stacks.CategoryTheory.Sheaf.faceDifference_alternating J f U _ _ _ (hδ 0 0 le_rfl) (hδ 0 1 (by decide))
       (hδ 1 1 le_rfl)))
-  exact ((naiveClass_add J f U _ _).trans
-    (congrArg (· + naiveClass J f U
-      (((standardResolution J f).left.δ (2 : Fin 3)).right.hom.app U x))
-      (naiveClass_sub J f U _ _))).symm
+  exact ((Stacks.CategoryTheory.Sheaf.naiveClass_add J f U _ _).trans
+    (congrArg (· + Stacks.CategoryTheory.Sheaf.naiveClass J f U
+      (((Stacks.CategoryTheory.Sheaf.standardResolution J f).left.δ (2 : Fin 3)).right.hom.app U x))
+      (Stacks.CategoryTheory.Sheaf.naiveClass_sub J f U _ _))).symm
 
 end CategoryTheory.Sheaf
 

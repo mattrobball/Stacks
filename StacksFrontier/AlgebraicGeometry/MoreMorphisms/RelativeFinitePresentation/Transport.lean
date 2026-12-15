@@ -28,9 +28,11 @@ the finite presentation with `LinearEquiv.finitePresentation_iff`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace Module.FinitePresentationRel
+open scoped _root_.Module
 
 /-- Transport of relative finite presentation along a semilinear equivalence over an algebra
 equivalence. -/
@@ -67,3 +69,4 @@ theorem of_semilinearEquiv {R A B M N : Type u} [CommRing R] [CommRing A] [CommR
   of_semilinearEquiv_aux eA eM he h
 
 end Module.FinitePresentationRel
+end Stacks

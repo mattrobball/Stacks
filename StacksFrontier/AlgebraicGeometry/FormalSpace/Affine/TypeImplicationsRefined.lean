@@ -18,15 +18,17 @@ implications Noetherian ⇒ adic\* ⇒ adic ⇒ weakly adic ⇒ countably indexe
   indexed.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A Noetherian affine formal algebraic space is countably indexed. -/
 theorem isCountablyIndexed_of_isNoetherian {X : FppfSheaf B S hS}
@@ -37,3 +39,4 @@ theorem isCountablyIndexed_of_isNoetherian {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

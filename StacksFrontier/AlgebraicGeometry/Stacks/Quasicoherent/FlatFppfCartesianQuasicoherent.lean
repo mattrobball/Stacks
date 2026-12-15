@@ -85,15 +85,15 @@ theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange_of_isCoverDense
     (H : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O))
     (hH : ∀ ⦃U V : C⦄ (f : U ⟶ V),
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange (R := O.obj) H.val (G.map f).op)) :
-    H.IsQuasicoherentOnSite := by
+    (IsQuasicoherentOnSite H) := by
   let J := G.inducedTopology K
   have : ∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w} := fun U =>
-    (GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{w}
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{w}
         (J.over U)).isRightAdjoint
   have : ∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w} := fun U =>
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   have : ∀ V : D, HasWeakSheafify (K.over V) AddCommGrpCat.{w} := fun V =>
-    (GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{w}
+    (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{w}
         (K.over V)).isRightAdjoint
   have : ∀ V : D, (K.over V).WEqualsLocallyBijective AddCommGrpCat.{w} :=
     fun V => GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
@@ -102,8 +102,8 @@ theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange_of_isCoverDense
     fun _ _ => hasLimitsOfShape_of_essentiallySmall.{w} _ _
   have : ∀ X : Dᵒᵖ, HasLimitsOfShape (StructuredArrow X G.op) AddCommGrpCat.{w} :=
     fun _ => hasLimitsOfShape_of_essentiallySmall.{w} _ _
-  have h1 : ((Stacks.DenseSubsiteModules.moduleRestriction J K G
-      (Stacks.SheafOfModules.Tensor.ringSheaf O)).obj H).IsQuasicoherentOnSite :=
+  have h1 : (IsQuasicoherentOnSite ((Stacks.DenseSubsiteModules.moduleRestriction J K G
+      (Stacks.SheafOfModules.Tensor.ringSheaf O)).obj H)) :=
     isQuasicoherentOnSite_of_canonicalMap_isIso (AlgebraicGeometry.affineRingedSite J K G O)
       ((Stacks.DenseSubsiteModules.moduleRestriction J K G
         (Stacks.SheafOfModules.Tensor.ringSheaf O)).obj H)
@@ -117,24 +117,24 @@ namespace AlgebraicGeometry.Stack.FlatFppf
 
 universe u t
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : Stack.AlgebraicStacks.{u, t} B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS)
 
-attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
+attribute [local instance] Stacks.AlgebraicGeometry.Stack.FlatFppf.isContinuous_inclusion' Stacks.AlgebraicGeometry.Stack.FlatFppf.isCocontinuous_inclusion'
 
 /-- The flat objects of an algebraic stack lying over affine schemes. -/
-abbrev affineObject : ObjectProperty (FlatFppf B S hS 𝒳) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.affineObject : ObjectProperty (Stacks.AlgebraicGeometry.Stack.FlatFppf B S hS 𝒳) :=
   fun y => IsAffine (𝒳.val.val.p.obj y.obj).left.obj
 
 /-- **The flat objects over affine schemes are cover dense in the flat-fppf site**: every flat
 object is covered by flat objects over affine schemes, the lifts of an affine open covering of
 the scheme below it. -/
-instance isCoverDense_affineObject_ι :
-    (affineObject B S hS 𝒳).ι.IsCoverDense (inclusionTopology B S hS 𝒳) where
+instance _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isCoverDense_affineObject_ι :
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.affineObject B S hS 𝒳).ι.IsCoverDense (Stacks.AlgebraicGeometry.Stack.FlatFppf.inclusionTopology B S hS 𝒳) where
   is_cover y := by
-    obtain ⟨R, hR, haff⟩ := isCoveringFamily_isAffine B S hS 𝒳 y
-    rw [← inclusionTopology_eq_topology B S hS 𝒳] at hR
-    refine (inclusionTopology B S hS 𝒳).superset_covering ?_ hR
+    obtain ⟨R, hR, haff⟩ := Stacks.AlgebraicGeometry.Stack.FlatFppf.isCoveringFamily_isAffine B S hS 𝒳 y
+    rw [← Stacks.AlgebraicGeometry.Stack.FlatFppf.inclusionTopology_eq_topology B S hS 𝒳] at hR
+    refine (Stacks.AlgebraicGeometry.Stack.FlatFppf.inclusionTopology B S hS 𝒳).superset_covering ?_ hR
     rintro Z g ⟨W, h, k, hk, rfl⟩
     exact ⟨⟨⟨W, haff hk⟩, h, k, rfl⟩⟩
 
@@ -146,20 +146,20 @@ base-change map `ℋ(y') ⊗_{𝒪(y')} 𝒪(y) ⟶ ℋ(y)` is an isomorphism. T
 Quasi-coherence is detected on the dense subsite of the flat objects over affine schemes
 (Stacks 03DM), where every arrow is cartesian, so that the restriction of `ℋ` is quasi-coherent
 by the core of Stacks 0GZV. -/
-theorem isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine
+theorem _root_.Stacks.AlgebraicGeometry.Stack.FlatFppf.isQuasicoherentOnSite_of_isIso_restrictionBaseChange_affine
     (H : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (subsiteRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
-        (objectProperty B S hS 𝒳)).O))
-    (hH : ∀ ⦃y y' : FlatFppf B S hS 𝒳⦄ (f : y ⟶ y'),
+      (Stacks.AlgebraicGeometry.Stack.subsiteRingedTopos B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
+        (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)).O))
+    (hH : ∀ ⦃y y' : Stacks.AlgebraicGeometry.Stack.FlatFppf B S hS 𝒳⦄ (f : y ⟶ y'),
       IsAffine (𝒳.val.val.p.obj y.obj).left.obj → IsAffine (𝒳.val.val.p.obj y'.obj).left.obj →
       IsIso (Stacks.PresheafOfModules.restrictionBaseChange
-        (R := (subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology
-          le_rfl (objectProperty B S hS 𝒳)).obj) H.val f.op)) :
-    H.IsQuasicoherentOnSite :=
+        (R := (Stacks.AlgebraicGeometry.Stack.subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology
+          le_rfl (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)).obj) H.val f.op)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite H) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_isIso_restrictionBaseChange_of_isCoverDense
-    (affineObject B S hS 𝒳).ι (inclusionTopology B S hS 𝒳)
-    (subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
-      (objectProperty B S hS 𝒳)) H fun U V _ => hH _ U.property V.property
+    (Stacks.AlgebraicGeometry.Stack.FlatFppf.affineObject B S hS 𝒳).ι (Stacks.AlgebraicGeometry.Stack.FlatFppf.inclusionTopology B S hS 𝒳)
+    (Stacks.AlgebraicGeometry.Stack.subsiteStructureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids B.topology le_rfl
+      (Stacks.AlgebraicGeometry.Stack.FlatFppf.objectProperty B S hS 𝒳)) H fun U V _ => hH _ U.property V.property
 
 end AlgebraicGeometry.Stack.FlatFppf
 

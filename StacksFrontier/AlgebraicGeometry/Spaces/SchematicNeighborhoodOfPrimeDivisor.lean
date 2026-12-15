@@ -96,20 +96,22 @@ Stacks 0ENM, at the hypotheses of the source, is
 * [Stacks Project, Tag 0ENM](https://stacks.math.columbia.edu/tag/0ENM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory _root_.Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hInt : IsIntegralSpace B S hS X)
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (Z : PrimeDivisor B S hS X)
 
 include hX hInt hN in
@@ -128,7 +130,7 @@ theorem PrimeDivisor.exists_schematic_neighborhood
     ∃ U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X),
       IsOpenImmersion B S hS U.toSpace ∧
       AlgebraicGeometry.IsIntegral U.scheme.left.obj ∧
-      IsLocallyNoetherian U.scheme.left.obj ∧
+      AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj ∧
       coheight U.point = 1 := by
   classical
   have _ : IrreducibleSpace (points B S hS X) := hInt.2.2
@@ -175,18 +177,18 @@ theorem PrimeDivisor.exists_schematic_neighborhood
   -- `V` is integral and locally Noetherian.
   have _ : Nonempty ((BigFppfOver.toScheme B S hS).obj V) := ⟨v⟩
   have _ : IrreducibleSpace ((BigFppfOver.toScheme B S hS).obj V) := hj.irreducibleSpace
-  have _ : IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} => IsReduced Y) hX).mp
+  have _ : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V) :=
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced Y) hX).mp
       hInt.1 V i hipre
   have hVint : AlgebraicGeometry.IsIntegral ((BigFppfOver.toScheme B S hS).obj V) :=
-    (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
+    (AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
   -- `v` has codimension one, the coheight being preserved by the open embedding `j`.
   have hcodim : coheight v = 1 := by
-    have hmap : IrreducibleCloseds.map j hj.continuous (IrreducibleCloseds.closureSingleton v) =
-        IrreducibleCloseds.closureSingleton (Z.genericPoint B S hS X) := by
+    have hmap : IrreducibleCloseds.map j hj.continuous (TopologicalSpace.IrreducibleCloseds.closureSingleton v) =
+        TopologicalSpace.IrreducibleCloseds.closureSingleton (Z.genericPoint B S hS X) := by
       ext : 1
       simp [closure_image_closure hj.continuous, hv]
-    have hc := hj.coheight_map (IrreducibleCloseds.closureSingleton v)
+    have hc := hj.coheight_map (TopologicalSpace.IrreducibleCloseds.closureSingleton v)
     rw [hmap] at hc
     rw [← coheight_orderIso
       (irreducibleSetEquivPoints (α := ((BigFppfOver.toScheme B S hS).obj V))).symm v]
@@ -204,7 +206,7 @@ theorem PrimeDivisor.exists_schematic_neighborhood
             etale_toSpace := hiet
             map_point := ?_
             mono_residueField := inferInstance }, hi, hVint,
-    (exists_atlas_iff_forall_etale B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y) hX).mp
+    (exists_atlas_iff_forall_etale B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y) hX).mp
       hN V i hipre, hcodim⟩
   have he : presheafPoint B S hS V v hk = E.symm v := by
     refine E.injective ?_
@@ -216,3 +218,4 @@ theorem PrimeDivisor.exists_schematic_neighborhood
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -56,6 +56,7 @@ is the same statement with `ModuleCat R` replaced by `AddCommGrpCat`.
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -63,6 +64,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v' v u' u
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) (R : Type w) [Ring R]
   [HasWeakSheafify J (ModuleCat.{w} R)] [HasWeakSheafify J (Type w)]
@@ -78,11 +80,11 @@ public def composeAndSheafifyFreeSheafPullbackIso {D : Type u'} [Category.{v'} D
     [HasWeakSheafify K (ModuleCat.{w} R)] [HasWeakSheafify K (Type w)]
     [(π.sheafPushforwardContinuous (ModuleCat.{w} R) J K).IsRightAdjoint]
     [(π.sheafPushforwardContinuous (Type w) J K).IsRightAdjoint] :
-    composeAndSheafify J (ModuleCat.free R) ⋙ π.sheafPullback (ModuleCat.{w} R) J K ≅
-      π.sheafPullback (Type w) J K ⋙ composeAndSheafify K (ModuleCat.free R) :=
+    Sheaf.composeAndSheafify J (ModuleCat.free R) ⋙ π.sheafPullback (ModuleCat.{w} R) J K ≅
+      π.sheafPullback (Type w) J K ⋙ Sheaf.composeAndSheafify K (ModuleCat.free R) :=
   Adjunction.leftAdjointUniq
-    ((adjunction J (ModuleCat.adj R)).comp (π.sheafAdjunctionContinuous (ModuleCat.{w} R) J K))
-    ((π.sheafAdjunctionContinuous (Type w) J K).comp (adjunction K (ModuleCat.adj R)))
+    ((Sheaf.adjunction J (ModuleCat.adj R)).comp (π.sheafAdjunctionContinuous (ModuleCat.{w} R) J K))
+    ((π.sheafAdjunctionContinuous (Type w) J K).comp (Sheaf.adjunction K (ModuleCat.adj R)))
 
 /-- **The free module sheaf commutes with restriction to a localized site.** For an object `V` of
 `C`, `Λ_{G|_V} ≅ (Λ_G)|_V`, naturally in the sheaf of sets `G`.
@@ -94,8 +96,8 @@ continuous and cocontinuous. -/
 public def composeAndSheafifyFreeOverPullbackIso (V : C)
     [HasWeakSheafify (J.over V) (ModuleCat.{w} R)] [HasWeakSheafify (J.over V) (Type w)]
     [∀ F : (Over V)ᵒᵖ ⥤ ModuleCat.{w} R, (Over.forget V).op.HasPointwiseRightKanExtension F] :
-    composeAndSheafify J (ModuleCat.free R) ⋙ J.overPullback (ModuleCat.{w} R) V ≅
-      J.overPullback (Type w) V ⋙ composeAndSheafify (J.over V) (ModuleCat.free R) :=
+    Sheaf.composeAndSheafify J (ModuleCat.free R) ⋙ J.overPullback (ModuleCat.{w} R) V ≅
+      J.overPullback (Type w) V ⋙ Sheaf.composeAndSheafify (J.over V) (ModuleCat.free R) :=
   (Functor.isoWhiskerLeft
     (sheafToPresheaf J (Type w) ⋙
       (Functor.whiskeringRight Cᵒᵖ (Type w) (ModuleCat.{w} R)).obj (ModuleCat.free R))
@@ -110,12 +112,13 @@ Both composites are left adjoint to the `R`-module of sections over `T` of a she
 read either as the sections of the underlying sheaf of sets or as the underlying set of the
 sections. -/
 public def constantSheafComposeAndSheafifyFreeIso {T : C} (hT : IsTerminal T) :
-    constantSheaf J (Type w) ⋙ composeAndSheafify J (ModuleCat.free R) ≅
+    constantSheaf J (Type w) ⋙ Sheaf.composeAndSheafify J (ModuleCat.free R) ≅
       ModuleCat.free R ⋙ constantSheaf J (ModuleCat.{w} R) :=
   Adjunction.leftAdjointUniq
-    ((constantSheafAdj J (Type w) hT).comp (adjunction J (ModuleCat.adj R)))
+    ((constantSheafAdj J (Type w) hT).comp (Sheaf.adjunction J (ModuleCat.adj R)))
     ((ModuleCat.adj R).comp (constantSheafAdj J (ModuleCat.{w} R) hT))
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

@@ -38,13 +38,15 @@ so it does not by itself supply the nonzero `c` that the translation to cokernel
 * [Stacks Project, Tag 0AXK](https://stacks.math.columbia.edu/tag/0AXK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A] [IsDomain A]
 
@@ -53,9 +55,9 @@ uniform over the normal modifications `X → Spec A` gives one on the lengths of
 submodules. -/
 theorem exists_bound_length_torsionBy_firstCohomology_of_dvd_pow {a c : A} {n : ℕ}
     (hac : a ∣ c ^ n)
-    (h : ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (h : ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A ↥(Submodule.torsionBy A (firstCohomologyAsBaseModule X f) c) ≤ N) :
-    ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A ↥(Submodule.torsionBy A (firstCohomologyAsBaseModule X f) a) ≤ N := by
   obtain ⟨N, hN⟩ := h
   refine ⟨n * N, fun X _ f hf => ?_⟩
@@ -69,10 +71,10 @@ theorem exists_bound_length_torsionBy_firstCohomology_of_dvd_pow {a c : A} {n : 
 `X → Spec A`, gives one on the lengths of those cokernels for `Z` cut out by `a`. -/
 theorem exists_bound_length_quotient_baseToZeroSchemeSections_of_dvd_pow [IsNormalDomain A]
     {a c : A} (ha : a ≠ 0) (hc : c ≠ 0) {n : ℕ} (hac : a ∣ c ^ n)
-    (h : ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (h : ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f c) ⧸
         LinearMap.range (baseToZeroSchemeSections X f c)) ≤ N) :
-    ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A (globalSectionsAsBaseModule X f (zeroSchemeStructureSheaf X f a) ⧸
         LinearMap.range (baseToZeroSchemeSections X f a)) ≤ N := by
   obtain ⟨N, hN⟩ := h
@@ -89,10 +91,10 @@ with `A ⧸ cA` reduced, uniform over the normal modifications `X → Spec A`, g
 element dividing a power of such a `c`. -/
 theorem exists_bound_length_torsionBy_firstCohomology_of_isReduced_quotient {a : A}
     (hred : ∀ c : A, c ≠ 0 → _root_.IsReduced (A ⧸ Ideal.span {c}) →
-      ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+      ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
         Module.length A ↥(Submodule.torsionBy A (firstCohomologyAsBaseModule X f) c) ≤ N)
     (hc : ∃ c : A, c ≠ 0 ∧ _root_.IsReduced (A ⧸ Ideal.span {c}) ∧ ∃ n : ℕ, a ∣ c ^ n) :
-    ∃ N : ℕ, ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    ∃ N : ℕ, ∀ (X : AlgebraicGeometry.Scheme.{u}) [IsNormal X] (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsModification f →
       Module.length A ↥(Submodule.torsionBy A (firstCohomologyAsBaseModule X f) a) ≤ N := by
   obtain ⟨c, hc0, hcred, n, hac⟩ := hc
   exact exists_bound_length_torsionBy_firstCohomology_of_dvd_pow hac (hred c hc0 hcred)
@@ -100,3 +102,4 @@ theorem exists_bound_length_torsionBy_firstCohomology_of_isReduced_quotient {a :
 end AlgebraicGeometry
 
 end
+end Stacks

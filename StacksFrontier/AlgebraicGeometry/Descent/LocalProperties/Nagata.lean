@@ -35,16 +35,18 @@ characterizations of `AlgebraicGeometry.isLocally_iff_forall_affineOpens`.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {P : (R : Type u) → [CommRing R] → Prop}
 
 /-- Locally satisfying a local property of rings is invariant under isomorphism. -/
-theorem IsLocally.of_iso (hP : CommRing.PropertyIsLocal P) {X Y : Scheme.{u}} (e : X ≅ Y)
+theorem IsLocally.of_iso (hP : CommRing.PropertyIsLocal P) {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (hX : IsLocally P X) : IsLocally P Y := by
   rw [isLocally_iff_forall_affineOpens hP]
   intro V
@@ -54,9 +56,9 @@ theorem IsLocally.of_iso (hP : CommRing.PropertyIsLocal P) {X Y : Scheme.{u}} (e
 /-- Locally satisfying a local property of rings is a Zariski-local condition on
 schemes. -/
 theorem isLocally_isLocal_zariski (hP : CommRing.PropertyIsLocal P) :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsLocally P X)
-      Scheme.zariskiPrecoverage :=
-  have : ObjectProperty.IsClosedUnderIsomorphisms (fun X : Scheme.{u} => IsLocally P X) :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsLocally P X)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage :=
+  have : ObjectProperty.IsClosedUnderIsomorphisms (fun X : AlgebraicGeometry.Scheme.{u} => IsLocally P X) :=
     ⟨fun e hX => IsLocally.of_iso hP e hX⟩
   isLocal_zariskiPrecoverage_of_openCover _ (fun U hX => isLocally_open hP _ hX U)
     fun U hU h => (isLocally_iff_exists_openCover hP _).mpr ⟨_, U, hU, h⟩
@@ -65,43 +67,44 @@ theorem isLocally_isLocal_zariski (hP : CommRing.PropertyIsLocal P) :
 schemes. -/
 @[stacks 036E]
 instance isNagataScheme_isLocal_smooth :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsNagataScheme X)
-      (Scheme.precoverage @Smooth) := by
-  have : ObjectProperty.IsLocal (fun X : Scheme.{u} => IsNagataScheme X)
-      Scheme.zariskiPrecoverage := isLocally_isLocal_zariski CommRing.isNagataRing_propertyIsLocal
-  refine isLocal_smoothPrecoverage_of_affine (fun X : Scheme.{u} => IsNagataScheme X) ?_ ?_
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsNagataScheme X)
+      (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Smooth) := by
+  have : ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsNagataScheme X)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage := isLocally_isLocal_zariski CommRing.isNagataRing_propertyIsLocal
+  refine isLocal_smoothPrecoverage_of_affine (fun X : AlgebraicGeometry.Scheme.{u} => IsNagataScheme X) ?_ ?_
   · intro X S hX hS f hsm hSprop
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    let : Smooth f := hsm
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    let : AlgebraicGeometry.Smooth f := hsm
     exact isNagataScheme_of_locallyOfFiniteType f hSprop
   · intro X S hX hS f hsm hsurj hXprop
-    let : IsAffine X := hX
-    let : IsAffine S := hS
-    let : Smooth f := hsm
+    let : AlgebraicGeometry.IsAffine X := hX
+    let : AlgebraicGeometry.IsAffine S := hS
+    let : AlgebraicGeometry.Smooth f := hsm
     have hff : (f.appTop).hom.FaithfullyFlat :=
-      (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
+      (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨inferInstance, hsurj⟩
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appTop).hom.toAlgebra
     have hmap : (f.appTop).hom.Smooth := by
-      simpa [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE] using
-        hsm.smooth_appLE (isAffineOpen_top S) (isAffineOpen_top X) le_rfl
+      simpa [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.app_eq_appLE] using
+        hsm.smooth_appLE (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_rfl
     let : Algebra.Smooth Γ(S, ⊤) Γ(X, ⊤) := RingHom.smooth_algebraMap.mp hmap
     have hspec : Function.Surjective (PrimeSpectrum.comap (algebraMap Γ(S, ⊤) Γ(X, ⊤))) :=
       (RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mp hff).2
     have hTR : IsNagataRing Γ(X, ⊤) :=
-      hXprop.isNagataRing_sections ⟨⊤, isAffineOpen_top X⟩
-    exact fun s => ⟨⟨⊤, isAffineOpen_top S⟩, Set.mem_univ s,
+      hXprop.isNagataRing_sections ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩
+    exact fun s => ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top S⟩, Set.mem_univ s,
       IsNagataRing.of_smooth_of_comap_surjective hspec hTR⟩
 
 /-- Being Nagata is local for the étale precoverage on schemes: it is smooth local by
 **Stacks 036E**, and every étale morphism is smooth. -/
 instance isNagataScheme_isLocal_etale :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsNagataScheme X) Scheme.etalePrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsNagataScheme X) AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le
-    (Scheme.precoverage_mono (P := (@AlgebraicGeometry.Etale : MorphismProperty Scheme.{u}))
-      (Q := (@AlgebraicGeometry.Smooth : MorphismProperty Scheme.{u}))
+    (AlgebraicGeometry.Scheme.precoverage_mono (P := (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+      (Q := (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       fun _ _ f hf => by
         let _ : AlgebraicGeometry.Etale f := hf
         infer_instance)
 
 end AlgebraicGeometry
+end Stacks

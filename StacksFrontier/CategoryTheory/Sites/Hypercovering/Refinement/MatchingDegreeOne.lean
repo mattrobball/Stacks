@@ -208,7 +208,7 @@ private theorem coveredSumEquiv_inl (k : ℕ) (q : coveredIdx.{w} k) :
       (SimplexCategory.mk 1)) := rfl
 
 /-- Over a discrete index category a limit is the product of the values. -/
-private noncomputable def discreteLimitIso {J : Type a} [Category.{b} J] [IsDiscrete J]
+private noncomputable def discreteLimitIso {J : Type a} [Category.{b} J] [CategoryTheory.IsDiscrete J]
     {D : Type c} [Category.{d} D] (G : J ⥤ D) [HasLimit G] [HasProduct G.obj] :
     limit G ≅ ∏ᶜ G.obj where
   hom := Pi.lift fun j => limit.π G j
@@ -228,7 +228,7 @@ private noncomputable abbrev constPowerTrunc (k : ℕ) {D : Type u} [Category.{v
       ((SimplicialObject.const D).obj T).obj n] :
     SimplicialObject.Truncated D 0 :=
   (SimplicialObject.truncation 0).obj
-    (((SimplicialObject.const D).obj T).power (simplexPowerIndex.{w} k))
+    ((SimplicialObject.power ((SimplicialObject.const D).obj T) (simplexPowerIndex.{w} k)))
 
 /-- In degree one every matching component of `Hom(C[k], T)` is a copy of `T`. -/
 private noncomputable def vertexCompIso (k : ℕ) {D : Type u} [Category.{v} D] (T : D)
@@ -334,7 +334,7 @@ private theorem unit_comp_matchIso (k : ℕ) {D : Type u} [Category.{v} D] (Y : 
       (∏ᶜ fun _ : {a : (simplexPowerIndex.{w} k).obj (SimplexCategory.mk 1) //
         a ∉ coveredIdx.{w} k} => Y)] :
     (((SimplicialObject.coskAdj 0).unit.app
-          (((SimplicialObject.const D).obj Y).power (simplexPowerIndex.{w} k))).app
+          ((SimplicialObject.power ((SimplicialObject.const D).obj Y) (simplexPowerIndex.{w} k)))).app
         degOne) ≫ (matchIso.{w} k Y).hom =
       eqToHom (SimplicialObject.power_obj ((SimplicialObject.const D).obj Y)
           (simplexPowerIndex.{w} k) degOne) ≫
@@ -343,12 +343,12 @@ private theorem unit_comp_matchIso (k : ℕ) {D : Type u} [Category.{v} D] (Y : 
           prod.fst := by
   classical
   let U : CosimplicialObject (Type w) := simplexPowerIndex.{w} k
-  let PY : SimplicialObject D := ((SimplicialObject.const D).obj Y).power U
+  let PY : SimplicialObject D := (SimplicialObject.power ((SimplicialObject.const D).obj Y) U)
   let d1 := degOne
   let L0 := trunc0Incl
   let J0 := VertexOverOne
   let : Unique (SimplexCategory.Truncated 0) := uniqueTrunc0
-  let : IsDiscrete J0 := isDiscrete_verticesOverOne
+  let : CategoryTheory.IsDiscrete J0 := isDiscrete_verticesOverOne
   let : Fintype (SimplexCategory.Truncated 0) := Fintype.ofFinite _
   let : Fintype (SimplexCategory.Truncated 0)ᵒᵖ := Fintype.ofFinite _
   let : ∀ j : (SimplexCategory.Truncated 0)ᵒᵖ, Fintype (d1 ⟶ L0.obj j) := fintypeDegOneHom
@@ -417,7 +417,7 @@ private theorem unit_comp_matchIso (k : ℕ) {D : Type u} [Category.{v} D] (Y : 
             Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) (coord j) := by
       let : Unique (U.obj (L0.obj j.right).unop) :=
         uniqueUliftCoyonedaTrunc0 k j.right
-      change (((SimplicialObject.const D).obj (Y)).power U).map j.hom ≫
+      change ((SimplicialObject.power ((SimplicialObject.const D).obj (Y)) U)).map j.hom ≫
           (CategoryTheory.Limits.productUniqueIso
             (fun _ : U.obj (L0.obj j.right).unop => Y)).hom =
         eqToHom (SimplicialObject.power_obj
@@ -489,16 +489,16 @@ private theorem constPowerMap_matching_prop_zero
     P
       (pullback.lift
         (f := (((SimplicialObject.coskAdj 0).unit.app
-          (((SimplicialObject.const (E)).obj Y).power
-            (simplexPowerIndex.{w} k))).app
+          ((SimplicialObject.power ((SimplicialObject.const (E)).obj Y)
+            (simplexPowerIndex.{w} k)))).app
             (Opposite.op (SimplexCategory.mk (1)))))
         (g := (((SimplicialObject.Truncated.cosk 0).map
           ((SimplicialObject.truncation 0).map (constPowerMap u (simplexPowerIndex.{w} k)))).app
             (Opposite.op (SimplexCategory.mk (1)))))
         ((constPowerMap u (simplexPowerIndex.{w} k)).app (Opposite.op (SimplexCategory.mk (1))))
         (((SimplicialObject.coskAdj 0).unit.app
-          (((SimplicialObject.const (E)).obj Z).power
-            (simplexPowerIndex.{w} k))).app
+          ((SimplicialObject.power ((SimplicialObject.const (E)).obj Z)
+            (simplexPowerIndex.{w} k)))).app
             (Opposite.op (SimplexCategory.mk (1))))
         (NatTrans.congr_app ((SimplicialObject.coskAdj 0).unit.naturality
           (constPowerMap u (simplexPowerIndex.{w} k)))
@@ -508,8 +508,8 @@ private theorem constPowerMap_matching_prop_zero
       Fintype ((simplexPowerIndex.{w} k).obj r.unop) := fun _ => Fintype.ofFinite _
   let D := E
   let U : CosimplicialObject (Type w) := simplexPowerIndex.{w} k
-  let PZ : SimplicialObject D := ((SimplicialObject.const D).obj Z).power U
-  let PY : SimplicialObject D := ((SimplicialObject.const D).obj Y).power U
+  let PZ : SimplicialObject D := (SimplicialObject.power ((SimplicialObject.const D).obj Z) U)
+  let PY : SimplicialObject D := (SimplicialObject.power ((SimplicialObject.const D).obj Y) U)
   let b : PZ ⟶ PY := constPowerMap u U
   change P
       (pullback.lift
@@ -527,7 +527,7 @@ private theorem constPowerMap_matching_prop_zero
   let L0 := trunc0Incl
   let J0 := VertexOverOne
   let : Unique (SimplexCategory.Truncated 0) := uniqueTrunc0
-  let : IsDiscrete J0 := isDiscrete_verticesOverOne
+  let : CategoryTheory.IsDiscrete J0 := isDiscrete_verticesOverOne
   let : Fintype (SimplexCategory.Truncated 0) := Fintype.ofFinite _
   let : Fintype (SimplexCategory.Truncated 0)ᵒᵖ := Fintype.ofFinite _
   let : ∀ j : (SimplexCategory.Truncated 0)ᵒᵖ, Fintype (d1 ⟶ L0.obj j) := fintypeDegOneHom

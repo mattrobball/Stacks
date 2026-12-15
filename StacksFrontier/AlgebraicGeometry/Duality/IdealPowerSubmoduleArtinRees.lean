@@ -50,15 +50,17 @@ discharged by `exact`, since `rw` works at a transparency that does not see thro
 * [Stacks Project, Tag 01YA](https://stacks.math.columbia.edu/tag/01YA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Sections with scalars read on the scheme -/
 
@@ -189,8 +191,8 @@ lemma idealPowerSub_antitone (I : X.IdealSheafData) {L : X.Modules} (N : L.Submo
 
 /-- **Artin-Rees for a coherent sheaf**, as a containment of submodules of `L`: one constant `c`
 works for all `n ≥ c`. -/
-lemma exists_idealPowerSub_artinRees [IsNoetherian X] (I : X.IdealSheafData) (L : X.Modules)
-    (hL : L.IsCoherent) (N : L.Submodule)
+lemma exists_idealPowerSub_artinRees [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) (L : X.Modules)
+    (hL : (Root.SheafOfModules.IsCoherent L)) (N : L.Submodule)
     (hN : (N.toSheafOfModules : X.Modules).IsQuasicoherent) :
     ∃ c : ℕ, 0 < c ∧ ∀ n : ℕ, c ≤ n →
       Stacks.Algebraization.idealPowerMultiple I n L ⊓ N ≤ idealPowerSub I (n - c) N := by
@@ -341,3 +343,4 @@ lemma mono_subqMap {L : X.Modules} {N M N' M' : L.Submodule} (h : N ≤ M) (h' :
 end AlgebraicGeometry
 
 end
+end Stacks

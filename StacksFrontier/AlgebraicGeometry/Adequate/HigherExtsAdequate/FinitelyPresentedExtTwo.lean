@@ -186,9 +186,10 @@ module map needs the source spelled `moduleExtension A (finiteFreeModule A m)`.
 * [Stacks Project, Tag 06ZG](https://stacks.math.columbia.edu/tag/06ZG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t v u w z
 
@@ -289,7 +290,7 @@ lemma subsingleton_ext_two_cokernel (δ : X ⟶ Y) (hY : Projective Y) (Z : C)
 
 /-- `Ext^n(X, Y)` of Mathlib vanishing gives vanishing of the integer-graded `zExt`. -/
 private lemma subsingleton_zExt_of_subsingleton_ext [HasDerivedCategory C] {n : ℕ}
-    (h : Subsingleton (Abelian.Ext.{t} X Y n)) : Subsingleton (Abelian.zExt X Y n) :=
+    (h : Subsingleton (Abelian.Ext.{t} X Y n)) : Subsingleton (CategoryTheory.Abelian.zExt X Y n) :=
   ⟨fun _ _ => (Abelian.Ext.homAddEquiv (X := X) (Y := Y) (n := n)).symm.injective
     (Subsingleton.elim _ _)⟩
 
@@ -816,7 +817,7 @@ in the category of module-valued functors on the commutative `A`-algebras. -/
 @[stacks 06ZG "degree 1, via the universal section over the square-zero extension by the \
 cokernel of the transpose of a presentation"]
 theorem subsingleton_zExt_moduleExtension_one [Module.FinitePresentation A P] :
-    Subsingleton (Abelian.zExt (moduleExtension.{max u v w, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v w, v} A P)
       (moduleExtension.{max u v w, v} A M) 1) := by
   let _ : HasExt.{max (u + 1) (v + 1) (w + 1)}
       (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) :=
@@ -828,7 +829,7 @@ theorem subsingleton_zExt_moduleExtension_one [Module.FinitePresentation A P] :
 category of module-valued functors on the commutative `A`-algebras. -/
 @[stacks 06ZG "degree 2, via Tag 06V0 and projectivity of the free module functors"]
 theorem subsingleton_zExt_moduleExtension_two_large [Module.FinitePresentation A P] :
-    Subsingleton (Abelian.zExt (moduleExtension.{max u v w, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v w, v} A P)
       (moduleExtension.{max u v w, v} A M) 2) := by
   let _ : HasExt.{max (u + 1) (v + 1) (w + 1)}
       (PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) :=
@@ -859,7 +860,7 @@ attribute [local instance] HasDerivedCategory.standard
 category of module-valued functors on the commutative `A`-algebras. -/
 @[stacks 06ZG "degree 2, via Tag 06V0 and projectivity of the free module functors"]
 theorem subsingleton_zExt_moduleExtension_two [Module.FinitePresentation A P] :
-    Subsingleton (Abelian.zExt (moduleExtension.{max u v, v} A P)
+    Subsingleton (CategoryTheory.Abelian.zExt (moduleExtension.{max u v, v} A P)
       (moduleExtension.{max u v, v} A M) 2) := by
   let _ : HasExt.{max (u + 1) (v + 1)} (PresheafOfModules.{max u v} (algebraRingDiagram.{v} A)) :=
     HasExt.standard (PresheafOfModules.{max u v} (algebraRingDiagram.{v} A))
@@ -870,3 +871,4 @@ end VanishingBase
 end AdequateFunctor
 
 end
+end Stacks

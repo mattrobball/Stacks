@@ -54,15 +54,17 @@ still carries a hypothesis.
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559), the first proof
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory MvPolynomial
+open _root_.CategoryTheory _root_.MvPolynomial
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Steps B to F of Stacks Tag 0559 over a domain base.** Let `R` be a domain and let
 `f : X ⟶ Spec R` be a finite type morphism with `X` integral, whose generic point lies over the
@@ -71,30 +73,30 @@ field of `X` at its generic point stays a domain after base change to an algebra
 residue field of `Spec R` at its generic point, then `X` has geometrically irreducible fibres
 over a nonempty open subscheme of `Spec R`. -/
 theorem exists_open_geometricallyIrreducible_of_isDomain_tensor (R : CommRingCat.{u}) [IsDomain R]
-    {X : Scheme.{u}} (f : X ⟶ Spec R) [IsIntegral X] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hgen : f (genericPoint X) = genericPoint (Spec R))
-    (hgi : GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (Spec R))))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
+    (hgi : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))))
     (hdom : letI := residueFieldAlgebraOfEq f hgen
-      IsDomain (X.residueField (genericPoint X) ⊗[(Spec R).residueField (genericPoint (Spec R))]
-        AlgebraicClosure ((Spec R).residueField (genericPoint (Spec R))))) :
-    ∃ V : (Spec R).Opens, Nonempty V ∧ GeometricallyIrreducible (f ∣_ V) := by
-  let _ := specResidueFieldAlgebra R (genericPoint (Spec R))
+      IsDomain (X.residueField (genericPoint X) ⊗[(AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))]
+        AlgebraicClosure ((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))))) :
+    ∃ V : (AlgebraicGeometry.Spec R).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) := by
+  let _ := specResidueFieldAlgebra R (genericPoint (AlgebraicGeometry.Spec R))
   let _ := residueFieldAlgebraOfEq f hgen
-  have _ : IsFractionRing ↥R ↥((Spec R).residueField (genericPoint (Spec R))) :=
+  have _ : IsFractionRing ↥R ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) :=
     isFractionRing_specResidueField_genericPoint R
-  have _ : Algebra.EssFiniteType ↥((Spec R).residueField (genericPoint (Spec R)))
+  have _ : Algebra.EssFiniteType ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))
       ↥(X.residueField (genericPoint X)) :=
     essFiniteType_specResidueField_residueField R f hgen
-  have _ : Algebra.IsGeometricallyReduced ↥((Spec R).residueField (genericPoint (Spec R)))
+  have _ : Algebra.IsGeometricallyReduced ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))
       ↥(X.residueField (genericPoint X)) :=
     Algebra.isGeometricallyReduced_of_isDomain_tensor_isAlgClosure _ _
-      (AlgebraicClosure ↥((Spec R).residueField (genericPoint (Spec R)))) hdom
+      (AlgebraicClosure ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))) hdom
   obtain ⟨a, n, v, ι, P, ha, hιcomp, -, hker, hSdom, hSinj, hSlft, hSgi, hSfrac⟩ :=
-    exists_away_specModel ↥R ↥((Spec R).residueField (genericPoint (Spec R)))
+    exists_away_specModel ↥R ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))
       ↥(X.residueField (genericPoint X))
-      (AlgebraicClosure ↥((Spec R).residueField (genericPoint (Spec R)))) hdom
+      (AlgebraicClosure ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))) hdom
   -- Evaluation at the chosen generators, lifted through the quotient.
-  let E : MvPolynomial (Fin (n + 1)) ↥((Spec R).residueField (genericPoint (Spec R))) →ₐ[_]
+  let E : MvPolynomial (Fin (n + 1)) ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) →ₐ[_]
       ↥(X.residueField (genericPoint X)) := aeval v
   have hPker : Ideal.span {P} ≤ RingHom.ker (E.toRingHom.comp (MvPolynomial.map ι)) := by
     rw [Ideal.span_singleton_le_iff_mem, RingHom.mem_ker]
@@ -116,25 +118,25 @@ theorem exists_open_geometricallyIrreducible_of_isDomain_tensor (R : CommRingCat
   let φ : CommRingCat.of (Localization.Away a) ⟶ S :=
     CommRingCat.ofHom (algebraMap (Localization.Away a)
       (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P}))
-  have _ : LocallyOfFiniteType (Spec.map φ) := hSlft
-  have _ : GeometricallyIrreducible (Spec.map φ) := hSgi
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ) := hSlft
+  have _ : AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map φ) := hSgi
   have hfrac : IsFractionRing ↥S ↥(X.residueField (genericPoint X)) := hSfrac ψ hψcomp
   -- The two `R`-algebra structures on the function field agree.
   have hval : ∀ r : ↥R, ψ (algebraMap (Localization.Away a)
       (MvPolynomial (Fin (n + 1)) (Localization.Away a) ⧸ Ideal.span {P})
       (algebraMap ↥R (Localization.Away a) r)) =
-      algebraMap ↥((Spec R).residueField (genericPoint (Spec R)))
+      algebraMap ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R)))
         ↥(X.residueField (genericPoint X))
-        (algebraMap ↥R ↥((Spec R).residueField (genericPoint (Spec R))) r) := by
+        (algebraMap ↥R ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) r) := by
     intro r
     change E (MvPolynomial.map ι (C (algebraMap ↥R (Localization.Away a) r))) = _
     rw [MvPolynomial.map_C, MvPolynomial.aeval_C,
       show ι (algebraMap ↥R (Localization.Away a) r) =
-        algebraMap ↥R ↥((Spec R).residueField (genericPoint (Spec R))) r from
+        algebraMap ↥R ↥((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))) r from
         RingHom.congr_fun hιcomp r]
   have hmodel : CommRingCat.ofHom (algebraMap ↥R (Localization.Away a)) ≫ φ ≫
       CommRingCat.ofHom (algebraMap ↥S ↥(X.residueField (genericPoint X))) =
-      (Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation (genericPoint X) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation (genericPoint X) := by
     rw [← algebraMap_comp_residueFieldMapOfEq R f hgen]
     exact CommRingCat.hom_ext (RingHom.ext hval)
   exact exists_open_geometricallyIrreducible_of_awayModel f hgen hgi ha φ hSinj hfrac hmodel
@@ -144,14 +146,14 @@ of the tag is applied to: the residue field at the generic point of the source s
 after one base change to an algebraic closure of the residue field at the generic point of the
 base. In the source this is read off the generic fibre being geometrically integral. -/
 def GenericResidueFieldIsDomainTensor : Prop :=
-  ∀ (R : CommRingCat.{u}) [IsDomain R] {X : Scheme.{u}} (f : X ⟶ Spec R) [IsIntegral X]
-    [LocallyOfFiniteType f] [QuasiCompact f]
-    (hgen : f (genericPoint X) = genericPoint (Spec R)),
-      GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (Spec R))) →
-      GeometricallyReduced (f.fiberToSpecResidueField (genericPoint (Spec R))) →
+  ∀ (R : CommRingCat.{u}) [IsDomain R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R)),
+      AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))) →
+      AlgebraicGeometry.GeometricallyReduced (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))) →
       letI := residueFieldAlgebraOfEq f hgen
-      IsDomain (X.residueField (genericPoint X) ⊗[(Spec R).residueField (genericPoint (Spec R))]
-        AlgebraicClosure ((Spec R).residueField (genericPoint (Spec R))))
+      IsDomain (X.residueField (genericPoint X) ⊗[(AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))]
+        AlgebraicClosure ((AlgebraicGeometry.Spec R).residueField (genericPoint (AlgebraicGeometry.Spec R))))
 
 /-- **Stacks Tag 0559 over a domain base, reduced to Step B's input.** The special case of
 Tag 0559 that Step A reduces the tag to follows from
@@ -163,13 +165,13 @@ theorem geometricallyIrreducibleAfterShrinkingOverDomain_of_isDomainTensor
     (H : GenericResidueFieldIsDomainTensor.{u}) :
     GeometricallyIrreducibleAfterShrinkingOverDomain.{u} := by
   intro R _ X f hint hlft hqc _ _ hgi hgr
-  have hint' : IsIntegral X := hint
-  have hlft' : LocallyOfFiniteType f := hlft
-  have hqc' : QuasiCompact f := hqc
-  have hirr : IrreducibleSpace X := irreducibleSpace_of_isIntegral X
-  have hgen : f (genericPoint X) = genericPoint (Spec R) :=
+  have hint' : AlgebraicGeometry.IsIntegral X := hint
+  have hlft' : AlgebraicGeometry.LocallyOfFiniteType f := hlft
+  have hqc' : AlgebraicGeometry.QuasiCompact f := hqc
+  have hirr : IrreducibleSpace X := AlgebraicGeometry.irreducibleSpace_of_isIntegral X
+  have hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R) :=
     map_genericPoint_of_geometricallyIrreducible_fiber f
-      (by simpa using genericPoint_spec (Spec R)) hgi
+      (by simpa using genericPoint_spec (AlgebraicGeometry.Spec R)) hgi
   exact exists_open_geometricallyIrreducible_of_isDomain_tensor R f hgen hgi
     (H R f hgen hgi hgr)
 
@@ -185,3 +187,4 @@ theorem geometricallyIrreducibleAfterShrinking_of_isDomainTensor
 end AlgebraicGeometry
 
 end
+end Stacks

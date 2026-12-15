@@ -290,7 +290,7 @@ end Limits
 private lemma isDerivedLimit_of_iso {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ => F.obj ⟨n⟩]
-    {X Y : D} (hX : IsDerivedLimit F X) (e : X ≅ Y) : IsDerivedLimit F Y := by
+    {X Y : D} (hX : CategoryTheory.Pretriangulated.IsDerivedLimit F X) (e : X ≅ Y) : CategoryTheory.Pretriangulated.IsDerivedLimit F Y := by
   obtain ⟨p, δ, hT⟩ := hX
   exact ⟨e.inv ≫ p, δ ≫ e.hom⟦(1 : ℤ)⟧', isomorphic_distinguished _ hT _
     (Triangle.isoMk _ _ e.symm (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp))⟩
@@ -298,7 +298,7 @@ private lemma isDerivedLimit_of_iso {D : Type*} [Category D] [HasZeroObject D] [
 private lemma isDerivedLimit_of_natIso {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     [HasProductsOfShape ℕ D] (F G : ℕᵒᵖ ⥤ D) (e : F ≅ G)
-    (X : D) (hF : IsDerivedLimit F X) : IsDerivedLimit G X := by
+    (X : D) (hF : CategoryTheory.Pretriangulated.IsDerivedLimit F X) : CategoryTheory.Pretriangulated.IsDerivedLimit G X := by
   let a : (∏ᶜ fun n : ℕ => F.obj ⟨n⟩) ≅ (∏ᶜ fun n : ℕ => G.obj ⟨n⟩) :=
     Pi.mapIso (fun n : ℕ => e.app ⟨n⟩)
   obtain ⟨p, δ, hT⟩ := hF
@@ -325,9 +325,9 @@ private lemma isRightDerivedValueAt_of_terminal
     {D H : Type*} [Category D] [Category H]
     (F : D ⥤ H) (W : MorphismProperty D) (X : D)
     {s : W.Under ⊤ X} (hs : IsTerminal s) :
-    F.IsRightDerivedValueAt W X
+    (CategoryTheory.Functor.IsRightDerivedValueAt F W X
       (coconeOfDiagramTerminal hs
-        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) := by
+        (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))) := by
   refine ⟨s, 𝟙 _, ?_, fun t => ⟨s, hs.from t, hs.from s, ?_⟩⟩
   · simp [coconeOfDiagramTerminal]
   · change F.map (hs.from t).right =
@@ -384,11 +384,11 @@ theorem exists_rightDerivedLimit_isDerivedLimit
           Under.forget (DerivedCategory.Qh.objPreimage K) ⋙
           ((lim : (ℕᵒᵖ ⥤ A) ⥤ A).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
             DerivedCategory.Qh)),
-      (((lim : (ℕᵒᵖ ⥤ A) ⥤ A).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-          DerivedCategory.Qh).IsRightDerivedValueAt
+      ((CategoryTheory.Functor.IsRightDerivedValueAt ((lim : (ℕᵒᵖ ⥤ A) ⥤ A).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+          DerivedCategory.Qh)
         (HomotopyCategory.quasiIso (ℕᵒᵖ ⥤ A) (ComplexShape.up ℤ))
-        (DerivedCategory.Qh.objPreimage K) c) ∧
-      @IsDerivedLimit (DerivedCategory A) _ _ _ _ _ _
+        (DerivedCategory.Qh.objPreimage K) c)) ∧
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory A) _ _ _ _ _ _
         (derivedEvaluationTower K) h c.pt := by
   let J := DerivedCategory.Q.objPreimage K
   let I := (Stacks.Injectives.kInjectiveResolutionFunctor (ℕᵒᵖ ⥤ A)).obj J
@@ -447,7 +447,7 @@ theorem exists_rightDerivedLimit_isDerivedLimit
       (limit.isLimit (evaluationComplexTower I))
   refine ⟨inferInstance, c, isRightDerivedValueAt_of_terminal F W _ hs, ?_⟩
   let T := ((lim : (ℕᵒᵖ ⥤ A) ⥤ A).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
-  change IsDerivedLimit (derivedEvaluationTower K)
+  change CategoryTheory.Pretriangulated.IsDerivedLimit (derivedEvaluationTower K)
     (DerivedCategory.Qh.obj ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj T))
   exact isDerivedLimit_of_iso _
     (isDerivedLimit_of_iso _ (isDerivedLimit_of_natIso _ _ eTower.symm _ hderived)

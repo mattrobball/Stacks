@@ -52,13 +52,13 @@ variable {X Y Z : Scheme.{u}}
 /-- **Invertibility of an inverse image along a composition.** The inverse image of a
 homomorphism of modules along a composition is an isomorphism exactly when the iterated inverse
 image is. -/
-theorem isIso_pullback_comp_map_iff (f : X ⟶ Y) (g : Y ⟶ Z) {M N : Z.Modules} (φ : M ⟶ N) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_comp_map_iff (f : X ⟶ Y) (g : Y ⟶ Z) {M N : Z.Modules} (φ : M ⟶ N) :
     IsIso ((Scheme.Modules.pullback (f ≫ g)).map φ) ↔
       IsIso ((Scheme.Modules.pullback f).map ((Scheme.Modules.pullback g).map φ)) :=
   (NatIso.isIso_map_iff (Scheme.Modules.pullbackComp f g) φ).symm
 
 /-- **Inverse image along an isomorphism detects invertibility.** -/
-theorem isIso_pullback_map_iff_of_isIso (f : X ⟶ Y) [IsIso f] {M N : Y.Modules} (φ : M ⟶ N) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_iff_of_isIso (f : X ⟶ Y) [IsIso f] {M N : Y.Modules} (φ : M ⟶ N) :
     IsIso ((Scheme.Modules.pullback f).map φ) ↔ IsIso φ := by
   let γ : Scheme.Modules.pullback f ⋙ Scheme.Modules.pullback (inv f) ≅ 𝟭 Y.Modules :=
     Scheme.Modules.pullbackComp (inv f) f ≪≫
@@ -69,16 +69,16 @@ theorem isIso_pullback_map_iff_of_isIso (f : X ⟶ Y) [IsIso f] {M N : Y.Modules
 
 /-- **An inverse image which is already invertible stays invertible after a further inverse
 image.** -/
-theorem isIso_pullback_map_of_comp (f : X ⟶ Y) (g : Y ⟶ Z) {M N : Z.Modules} (φ : M ⟶ N)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_of_comp (f : X ⟶ Y) (g : Y ⟶ Z) {M N : Z.Modules} (φ : M ⟶ N)
     (h : IsIso ((Scheme.Modules.pullback g).map φ)) :
     IsIso ((Scheme.Modules.pullback (f ≫ g)).map φ) :=
-  (isIso_pullback_comp_map_iff f g φ).2
+  (Stacks.AlgebraicGeometry.Scheme.Modules.isIso_pullback_comp_map_iff f g φ).2
     (have := h; Functor.map_isIso (Scheme.Modules.pullback f) _)
 
 /-- **Invertibility of a homomorphism of modules is local, in inverse-image form.** A
 homomorphism of sheaves of modules whose inverse image along the inclusion of each member of an
 open cover is an isomorphism is itself an isomorphism. -/
-theorem isIso_of_isIso_pullback_ι {M N : X.Modules} {ι : Type*} (U : ι → X.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι {M N : X.Modules} {ι : Type*} (U : ι → X.Opens)
     (hU : iSup U = ⊤) (φ : M ⟶ N)
     (hlocal : ∀ i, IsIso ((Scheme.Modules.pullback (U i).ι).map φ)) : IsIso φ := by
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict φ U
@@ -104,7 +104,7 @@ theorem pullback_isIso_iff_of_factorsThrough_chart (D : ModuleMapBaseChangeSitua
   calc _ ↔ IsIso ((Scheme.Modules.pullback (Spec.map f)).map (D.chartHom W A eW)) :=
         D.pullback_chartHom_isIso_iff W A R eW f
     _ ↔ IsIso ((Scheme.Modules.pullback (Spec.map f ≫ D.chartInclusion W A eW)).map D.hom) :=
-        (Scheme.Modules.isIso_pullback_comp_map_iff _ _ D.hom).symm
+        (AlgebraicGeometry.Scheme.Modules.isIso_pullback_comp_map_iff _ _ D.hom).symm
     _ ↔ IsIso ((Scheme.Modules.pullback g).map D.hom) := by rw [hg]
 
 /-- **Invertibility of an inverse image on an affine chart descends to a stage.** Let `E` be a
@@ -118,9 +118,9 @@ private theorem exists_stage_chart_isIso_pullback (D : ModuleMapBaseChangeSituat
     (E : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (E.map g)] (cE : Cone E)
     (hcE : IsLimit cE) (i₀ : I) {p : E.obj i₀ ⟶ D.X} {W : D.X.Opens} (hW : IsAffineOpen W)
     (U : (E.obj i₀).Opens) (hU : IsAffineOpen U) (hsub : U ≤ p ⁻¹ᵁ W)
-    (h : IsIso ((Scheme.Modules.pullback (chartLimitMap E cE i₀ U hsub ≫ W.ι)).map D.hom)) :
+    (h : IsIso ((Scheme.Modules.pullback (AlgebraicGeometry.chartLimitMap E cE i₀ U hsub ≫ W.ι)).map D.hom)) :
     ∃ k : Over i₀,
-      IsIso ((Scheme.Modules.pullback (chartStageMap E i₀ U hsub k ≫ W.ι)).map D.hom) := by
+      IsIso ((Scheme.Modules.pullback (AlgebraicGeometry.chartStageMap E i₀ U hsub k ≫ W.ι)).map D.hom) := by
   classical
   let d : Over i₀ ⥤ Scheme.{u} := opensDiagram E i₀ U
   let dc : Cone d := opensCone E cE i₀ U
@@ -132,20 +132,20 @@ private theorem exists_stage_chart_isIso_pullback (D : ModuleMapBaseChangeSituat
   let eW : (W : Scheme.{u}) ≅ Spec A := hW.isoSpec
   let R : (Over i₀)ᵒᵖ ⥤ CommRingCat.{u} := d.op ⋙ Scheme.Γ
   let cΓ : Cocone R := Scheme.Γ.mapCocone dc.op
-  have hcΓ : IsColimit cΓ := isColimitΓMapCoconeOpensConeOp E cE hcE i₀ hU
-  let fstage : ∀ k : Over i₀, A ⟶ R.obj (op k) := chartStageRingMap E i₀ U hsub
-  let flimit : A ⟶ cΓ.pt := chartLimitRingMap E cE i₀ U hsub
+  have hcΓ : IsColimit cΓ := AlgebraicGeometry.isColimitΓMapCoconeOpensConeOp E cE hcE i₀ hU
+  let fstage : ∀ k : Over i₀, A ⟶ R.obj (op k) := AlgebraicGeometry.chartStageRingMap E i₀ U hsub
+  let flimit : A ⟶ cΓ.pt := AlgebraicGeometry.chartLimitRingMap E cE i₀ U hsub
   let _ (k : (Over i₀)ᵒᵖ) : Algebra (A : Type u) (R.obj k : Type u) :=
     (fstage k.unop).hom.toAlgebra
   let _ : Algebra (A : Type u) (cΓ.pt : Type u) := flimit.hom.toAlgebra
   have halgR : ∀ ⦃k l : (Over i₀)ᵒᵖ⦄ (g : k ⟶ l) (a : A),
       (R.map g).hom (algebraMap A (R.obj k) a) = algebraMap A (R.obj l) a := fun _ l g a =>
     congrArg (fun z : A ⟶ R.obj l => z.hom a)
-      (chartStageRingMap_comp_appTop E i₀ U hsub g.unop)
+      (AlgebraicGeometry.chartStageRingMap_comp_appTop E i₀ U hsub g.unop)
   have halgι : ∀ (k : (Over i₀)ᵒᵖ) (a : A),
       (cΓ.ι.app k).hom (algebraMap A (R.obj k) a) = algebraMap A cΓ.pt a := fun k a =>
     congrArg (fun z : A ⟶ cΓ.pt => z.hom a)
-      (chartStageRingMap_comp_π_appTop E cE i₀ U hsub k.unop)
+      (AlgebraicGeometry.chartStageRingMap_comp_π_appTop E cE i₀ U hsub k.unop)
   have hfin : Module.Finite (A : Type u)
       (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (D.chartInclusion W A eW)).obj D.F)) :=
     D.module_finite_moduleSpecΓ_chart W A eW
@@ -159,10 +159,10 @@ private theorem exists_stage_chart_isIso_pullback (D : ModuleMapBaseChangeSituat
         (moduleSpecΓFunctor.map (D.chartHom W A eW)).hom) ↔
           IsIso ((Scheme.Modules.pullback (m ≫ W.ι)).map D.hom) := by
     have hg : V.isoSpec.inv ≫ m ≫ W.ι = Spec.map f ≫ D.chartInclusion W A eW := by
-      rw [← Category.assoc, hW.isoSpec_inv_comp m, Category.assoc, hf]
+      rw [← Category.assoc, (AlgebraicGeometry.IsAffineOpen.isoSpec_inv_comp hW m), Category.assoc, hf]
     rw [D.pullback_isIso_iff_of_factorsThrough_chart W A _ eW f hg,
-      Scheme.Modules.isIso_pullback_comp_map_iff,
-      Scheme.Modules.isIso_pullback_map_iff_of_isIso]
+      AlgebraicGeometry.Scheme.Modules.isIso_pullback_comp_map_iff,
+      AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_iff_of_isIso]
   have hbaseLim : Function.Bijective (LinearMap.baseChange (cΓ.pt : Type u)
       (moduleSpecΓFunctor.map (D.chartHom W A eW)).hom) :=
     (hchart dc.pt _ flimit rfl).2 h
@@ -190,7 +190,7 @@ theorem exists_isIsomorphismAfterBaseChange_of_isColimit (D : ModuleMapBaseChang
   have haff {i j : I} (g : i ⟶ j) : IsAffineHom (E.map g) := by
     have := hT i
     have := hT j
-    exact isAffineHom_overPullback_map_left D.f (T.map g)
+    exact AlgebraicGeometry.isAffineHom_overPullback_map_left D.f (T.map g)
   obtain ⟨i₀⟩ : Nonempty I := IsCofiltered.nonempty
   let p : E.obj i₀ ⟶ D.X := ((Over.pullback D.f).obj (T.obj i₀)).hom
   have hstruct {i j : I} (g : i ⟶ j) :
@@ -203,19 +203,19 @@ theorem exists_isIsomorphismAfterBaseChange_of_isColimit (D : ModuleMapBaseChang
   have : IsAffine (T.obj i₀).left := hT i₀
   have : CompactSpace (E.obj i₀) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.fst (T.obj i₀).hom D.f)
-  obtain ⟨n, W, U, hW, hU, hcover, hsub⟩ := exists_finite_affineOpenCover_subordinate p
+  obtain ⟨n, W, U, hW, hU, hcover, hsub⟩ := AlgebraicGeometry.exists_finite_affineOpenCover_subordinate p
   have hlimiso :
       IsIso ((Scheme.Modules.pullback ((Over.pullback D.f).obj c.pt.unop).hom).map D.hom) := by
     rw [show ((Over.pullback D.f).obj c.pt.unop).hom =
       (pullbackSymmetry c.pt.unop.hom D.f).hom ≫ pullback.fst D.f c.pt.unop.hom from
       (pullbackSymmetry_hom_comp_fst c.pt.unop.hom D.f).symm]
-    exact Scheme.Modules.isIso_pullback_map_of_comp _ _ D.hom h
+    exact AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_of_comp _ _ D.hom h
   have hchart (j : Fin n) : ∃ k : Over i₀,
       IsIso ((Scheme.Modules.pullback
-        (chartStageMap E i₀ (U j) (hsub j) k ≫ (W j).ι)).map D.hom) := by
+        (AlgebraicGeometry.chartStageMap E i₀ (U j) (hsub j) k ≫ (W j).ι)).map D.hom) := by
     refine exists_stage_chart_isIso_pullback D E cE hcE i₀ (hW j) (U j) (hU j) (hsub j) ?_
-    rw [chartLimitMap_comp_ι, hlimstruct i₀]
-    exact Scheme.Modules.isIso_pullback_map_of_comp _ _ D.hom hlimiso
+    rw [AlgebraicGeometry.chartLimitMap_comp_ι, hlimstruct i₀]
+    exact AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_of_comp _ _ D.hom hlimiso
   choose chartStage hchartStage using hchart
   obtain ⟨k₀, hk₀⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image chartStage)
   have hiso (j : Fin n) :
@@ -223,23 +223,23 @@ theorem exists_isIsomorphismAfterBaseChange_of_isColimit (D : ModuleMapBaseChang
         ((E.map k₀.hom ⁻¹ᵁ U j).ι ≫ E.map k₀.hom ≫ p)).map D.hom) := by
     obtain ⟨g⟩ := hk₀ (Finset.mem_image.2 ⟨j, Finset.mem_univ j, rfl⟩)
     have hstage : IsIso ((Scheme.Modules.pullback
-        (chartStageMap E i₀ (U j) (hsub j) k₀ ≫ (W j).ι)).map D.hom) := by
-      rw [← opensDiagram_map_comp_chartStageMap E i₀ (U j) (hsub j) g, Category.assoc]
-      exact Scheme.Modules.isIso_pullback_map_of_comp _ _ D.hom (hchartStage j)
-    rwa [chartStageMap_comp_ι, chartOpensι_eq] at hstage
+        (AlgebraicGeometry.chartStageMap E i₀ (U j) (hsub j) k₀ ≫ (W j).ι)).map D.hom) := by
+      rw [← AlgebraicGeometry.opensDiagram_map_comp_chartStageMap E i₀ (U j) (hsub j) g, Category.assoc]
+      exact AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_of_comp _ _ D.hom (hchartStage j)
+    rwa [AlgebraicGeometry.chartStageMap_comp_ι, AlgebraicGeometry.chartOpensι_eq] at hstage
   have hwhole : IsIso ((Scheme.Modules.pullback (E.map k₀.hom ≫ p)).map D.hom) := by
-    exact Scheme.Modules.isIso_of_isIso_pullback_ι _
+    exact AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι _
       (Scheme.Hom.iSup_preimage_eq_top (E.map k₀.hom) hcover) _ fun j =>
-        (Scheme.Modules.isIso_pullback_comp_map_iff _ _ D.hom).1 (hiso j)
+        (AlgebraicGeometry.Scheme.Modules.isIso_pullback_comp_map_iff _ _ D.hom).1 (hiso j)
   refine ⟨k₀.left, ?_⟩
   rw [show E.map k₀.hom ≫ p = ((Over.pullback D.f).obj (T.obj k₀.left)).hom from
     hstruct k₀.hom, show ((Over.pullback D.f).obj (T.obj k₀.left)).hom =
       (pullbackSymmetry (T.obj k₀.left).hom D.f).hom ≫
         pullback.fst D.f (T.obj k₀.left).hom from
       (pullbackSymmetry_hom_comp_fst (T.obj k₀.left).hom D.f).symm] at hwhole
-  exact (Scheme.Modules.isIso_pullback_map_iff_of_isIso
+  exact (AlgebraicGeometry.Scheme.Modules.isIso_pullback_map_iff_of_isIso
     (pullbackSymmetry (T.obj k₀.left).hom D.f).hom _).1
-    ((Scheme.Modules.isIso_pullback_comp_map_iff _ _ D.hom).1 hwhole)
+    ((AlgebraicGeometry.Scheme.Modules.isIso_pullback_comp_map_iff _ _ D.hom).1 hwhole)
 
 /-- **Stacks Project, Tag 05MJ.** The isomorphism functor of a homomorphism of quasi-coherent
 modules with source of finite type and target of finite presentation, along a quasi-compact

@@ -53,13 +53,15 @@ isomorphism.
 * [Stacks Project, Tag 03SA](https://stacks.math.columbia.edu/tag/03SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
@@ -114,3 +116,4 @@ public theorem setSheavesAreFilteredColimitsOfPresentations :
 end AlgebraicGeometry
 
 end
+end Stacks

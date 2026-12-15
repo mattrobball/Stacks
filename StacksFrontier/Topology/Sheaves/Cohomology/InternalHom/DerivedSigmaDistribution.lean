@@ -110,7 +110,7 @@ theorem preservesCoproductsInt_derivedTensorLeft (K : DerivedModules R) :
     PreservesColimitsOfShape (Discrete ℤ) (MonoidalCategory.tensorLeft K) := by
   let := derivedMonoidal R
   let := preservesColimitsOfShape_derivedTensorLeft R K (ULift.{u} ℤ)
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-- **`- ⊗^𝐋 K` preserves `ℤ`-indexed direct sums**, the variable in which the assembly of
 `(2) ⟹ (1)` of Tag 0FPY distributes over `⨁_n ℋ^n[-n]`. -/
@@ -121,7 +121,7 @@ theorem preservesCoproductsInt_derivedTensorRight (K : DerivedModules R) :
   let := derivedMonoidal R
   let := derivedSymmetric R
   let := preservesColimitsOfShape_derivedTensorRight R K (ULift.{u} ℤ)
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-! ### The distribution isomorphisms -/
 
@@ -208,7 +208,7 @@ theorem preservesColimitsOfShape_singleFunctor (a : ℤ) :
       (DerivedCategory.singleFunctor (Mod R) a) :=
     (preservesColimitsOfShape_iff_of_natIso
       (DerivedCategory.singleFunctorIsoCompQ (Mod R) a)).2 h₃
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ _
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ _
 
 /-- **The direct sum of a family of modules, placed in degree zero**: `(⨁_n G n)[0] ≅ ⨁_n (G n)[0]`
 in `D(O)`, for a `ℤ`-indexed family of `O`-modules.  This is
@@ -253,7 +253,7 @@ def derivedTensorShiftCancelIso (M N : DerivedModules R) (n : ℤ) :
   letI := derivedMonoidal R
   letI := fun K : DerivedModules R => commShift_derivedTensorLeft.{u, d} R K
   letI := fun K : DerivedModules R => commShift_derivedTensorRight.{u, d} R K
-  MonoidalCategory.shiftNegTensorShiftIso M N n
+  CategoryTheory.MonoidalCategory.shiftNegTensorShiftIso M N n
 
 /-- **The cancellation of the shifts in the diagonal term of `(2) ⟹ (1)` of Tag 0FPY**:
 `A[n] ⊗^𝐋 B[-n] ≅ A[0] ⊗^𝐋 B[0]` in `D(O)`, for two `O`-modules `A` and `B`.

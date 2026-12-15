@@ -17,9 +17,10 @@ fully faithful (`Crystalline.completedCrystallineToPro_fullyFaithful`).
 * [Stacks Project, Tag 07KH](https://stacks.math.columbia.edu/tag/07KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -656,3 +657,4 @@ end ProObject
 end Crystalline
 
 end
+end Stacks

@@ -33,15 +33,17 @@ dominant morphism of integral algebraic spaces. Properness of the factor is Stac
 * [Stacks Project, Tag 0BB4](https://stacks.math.columbia.edu/tag/0BB4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace NormalizationData
@@ -50,7 +52,7 @@ namespace NormalizationData
 normalization. -/
 theorem existsUnique_lift_of_isAlteration (D : NormalizationData B S hS Y) (f : X ⟶ Y)
     (hf : IsAlteration B S hS f)
-    (hXreg : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T)) :
+    (hXreg : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T)) :
     ∃! g : X ⟶ D.space, g ≫ D.hom = f :=
   D.existsUnique_lift_hom hf.1 hf.2.2.1 (isNormal_of_isRegular B S hS X hXreg) f
     (localRingDimension_eq_zero_of_isDominant_of_isIntegralSpace B S hS hf.2.2.1 hf.1
@@ -68,3 +70,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

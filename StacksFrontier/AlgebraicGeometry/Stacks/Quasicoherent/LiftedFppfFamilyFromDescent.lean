@@ -45,9 +45,10 @@ added here is the bookkeeping which puts the hypothesis in the shape that transp
 * [Stacks Project, Tag 03DT](https://stacks.math.columbia.edu/tag/03DT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t u v w
 
@@ -55,7 +56,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
 
@@ -97,7 +98,7 @@ theorem isSheafForLiftedFppfFamily (hcoc : LiftedSectionsCocycle B E h S hS p hp
   rw [← hRe] at hR ⊢
   have hbase : Sieve.ofArrows (fun i ↦ p.obj (z i)) (fun i ↦ p.map (φ i)) ∈
       (B.topology.over (B.obj hS)) (p.obj x) :=
-    (Functor.isInheritedTopology_inheritedTopology.{max v w} p (B.topology.over (B.obj hS))
+    (CategoryTheory.Functor.isInheritedTopology_inheritedTopology.{max v w} p (B.topology.over (B.obj hS))
       z φ fun i ↦ hp.isStronglyCartesian (φ i)).1 hR
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows] at hbase
   rw [isSheafFor_ofArrows_iff_overPost B S hS p hp x (F.presheaf ⋙ coyoneda.obj (op M))
@@ -111,3 +112,4 @@ theorem isSheafForLiftedFppfFamily (hcoc : LiftedSectionsCocycle B E h S hS p hp
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -35,6 +35,7 @@ left multiplication `a ↦ x · a`.
 * [Stacks Project, Tag 0FRI](https://stacks.math.columbia.edu/tag/0FRI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -42,6 +43,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -233,3 +235,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

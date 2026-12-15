@@ -6,6 +6,7 @@ public import Mathlib.RingTheory.PowerBasis
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial
 
 /-- If `f` is a monic polynomial of degree `b.dim` annihilating the generator of a power basis
@@ -18,3 +19,4 @@ theorem PowerBasis.minpoly_gen_eq
   nontriviality R
   refine minpoly.eq_of_linearIndependent _ _ hfm hf f.natDegree (degree_eq_natDegree hfm.ne_zero) ?_
   convert b.basis.linearIndependent; simp; grind
+end Stacks

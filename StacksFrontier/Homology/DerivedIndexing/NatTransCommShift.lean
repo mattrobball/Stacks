@@ -63,7 +63,7 @@ lemma natTransCommShift_rightDerivedFunctorPlusNatTrans :
     reassoc_of% hnat, reassoc_of% (rightDerivedFunctorPlusNatTrans_app τ _), key F₂,
     Functor.map_comp, ← assoc, ← assoc]
   exact NatTrans.shift_app_comm
-    (Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans τ) DerivedCategory.Plus.Qh)
+    (Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans τ) DerivedCategory.Plus.Qh)
     a K =≫ _
 
 end Stacks.DerivedIndexing

@@ -193,7 +193,7 @@ public theorem tensorHomToModule_app_eq_overApp (I : X.IdealSheafData) (n : ℕ)
     (t : Γ(tensorModules (idealPow I n) G, V)) :
     (tensorHomToModule ψ).app V t
       = overApp θ hVU ((idealPowTensorToModule I n G).app V t) := by
-  refine sub_eq_zero.mp (eq_zero_of_locally_zero _ fun p hp ↦ ?_)
+  refine sub_eq_zero.mp (IdealPower.eq_zero_of_locally_zero _ fun p hp ↦ ?_)
   obtain ⟨V', hV'V, hpV', k, a, b, heq⟩ :=
     exists_affineOpen_sum_toTensorSheafSection (idealPow I n) G V t p hp
   obtain ⟨r, hrdef⟩ : ∃ r : Fin k → Γ(X, V'.val), ∀ j, ((a j).val : Γ(X, V'.val)) = r j :=
@@ -263,21 +263,21 @@ public theorem homRestrict_transferHom [G.IsQuasicoherent] (I : X.IdealSheafData
 quasi-coherent `𝒪_X`-module and `U = X \ V(I)`. Every morphism `G|_U ⟶ F|_U` is the restriction of
 a morphism `I^k G ⟶ F` for some `k`. -/
 public theorem exists_homRestrict_eq [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData)
-    (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent]
+    (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent]
     (θ : G.over (I.support.compl : X.Opens) ⟶ F.over (I.support.compl : X.Opens)) :
     ∃ (k : ℕ) (φ : idealPowSmul I k G ⟶ F),
       homRestrict I (disjoint_supportCompl_support I) φ = θ := by
-  have hGqc : G.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent G
+  have hGqc : G.IsQuasicoherent := isQuasicoherent_of_isCoherent G
   have := isQuasicoherent_sheafHomModules G F (isFinitePresentation_of_isCoherent' G)
   obtain ⟨n, ψ, hψ⟩ := exists_hom_idealPow_app_oneSection_eq_of_isQuasicoherent I
     (sheafHomModules G F) θ.val
-  obtain ⟨c, hc⟩ := exists_isIso_idealPowSmulTensorToSmul I n G ‹G.IsCoherent›
+  obtain ⟨c, hc⟩ := exists_isIso_idealPowSmulTensorToSmul I n G ‹(Root.SheafOfModules.IsCoherent G)›
   exact ⟨n + c, transferHom I ψ c (hc c le_rfl), homRestrict_transferHom I hψ c (hc c le_rfl)⟩
 
 /-- For `X` Noetherian, `G` coherent and `F` quasi-coherent, the canonical map
 `colim_n Hom_{𝒪_X}(Iⁿ G, F) ⟶ Hom_{𝒪_U}(G|_U, F|_U)` is surjective. -/
 public theorem canonicalMapToHomRestrict_surjective [AlgebraicGeometry.IsNoetherian X]
-    (I : X.IdealSheafData) (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent] :
+    (I : X.IdealSheafData) (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] :
     Function.Surjective (canonicalMapToHomRestrict I G F) := by
   intro θ
   obtain ⟨k, φ, hφ⟩ := exists_homRestrict_eq I G F θ
@@ -293,7 +293,7 @@ map
 is bijective. -/
 @[stacks 01YB "first display", sga "2 II Theorem6" "b)"]
 public theorem canonicalMapToHomRestrict_bijective [AlgebraicGeometry.IsNoetherian X]
-    (I : X.IdealSheafData) (G F : X.Modules) [G.IsCoherent] [F.IsQuasicoherent] :
+    (I : X.IdealSheafData) (G F : X.Modules) [(Root.SheafOfModules.IsCoherent G)] [F.IsQuasicoherent] :
     Function.Bijective (canonicalMapToHomRestrict I G F) :=
   ⟨canonicalMapToHomRestrict_injective I G F, canonicalMapToHomRestrict_surjective I G F⟩
 

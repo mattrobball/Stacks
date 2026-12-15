@@ -24,18 +24,20 @@ localization, cohomology and single-degree functors and the subcategory `D_QCoh(
   `AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The standard model of the derived category of the `𝒪_X`-modules of an algebraic space, as a
 term (no instance is declared). -/
@@ -127,3 +129,4 @@ theorem isTriangulated_spaceQuasicoherentProp (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

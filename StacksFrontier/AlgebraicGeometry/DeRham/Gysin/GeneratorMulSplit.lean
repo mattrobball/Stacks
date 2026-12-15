@@ -68,44 +68,44 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- **Contraction with the `j`-th coordinate of a finite free sheaf of modules**, on the
 objectwise tensor product of the underlying presheaves: `e ⊗ y ↦ e_j · y`. -/
 noncomputable def freeCoordTensorPresheaf {I : Type w} [DecidableEq I]
-    (N : SheafOfModules.{w} (toRingCat J Osharp)) (j : I) :
-    tensorObj (_root_.SheafOfModules.free (R := toRingCat J Osharp) I).val N.val ⟶ N.val :=
-  tensorMk (fun V s y => freeCoord (S := toRingCat J Osharp) V s j • y)
+    (N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (j : I) :
+    tensorObj (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I).val N.val ⟶ N.val :=
+  PresheafOfModules.tensorMk (fun V s y => freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V s j • y)
     (fun V s s' y => by
-      rw [show freeCoord (S := toRingCat J Osharp) V (s + s') j
-          = freeCoord (S := toRingCat J Osharp) V s j
-            + freeCoord (S := toRingCat J Osharp) V s' j from
+      rw [show freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V (s + s') j
+          = freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V s j
+            + freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V s' j from
           ((freeProj j).val.app V).hom.map_add s s', add_smul])
     (fun V r s y => by
-      rw [show freeCoord (S := toRingCat J Osharp) V (r • s) j
-          = r * freeCoord (S := toRingCat J Osharp) V s j from
+      rw [show freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V (r • s) j
+          = r * freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V s j from
           ((freeProj j).val.app V).hom.map_smul r s, mul_smul])
     (fun _ s y y' => smul_add _ y y')
     (fun _ r _ _ => by rw [smul_smul, smul_smul, mul_comm])
     (fun {V _} f s y =>
-      (N.val.map_smul f (freeCoord (S := toRingCat J Osharp) V s j) y).trans
+      (N.val.map_smul f (freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V s j) y).trans
         (congrArg (fun c => c • N.val.restrictₛₗ f y)
-          (restrictₛₗ_naturality_apply (freeProj (S := toRingCat J Osharp) j).val f s).symm))
+          (PresheafOfModules.restrictₛₗ_naturality_apply (freeProj (S := CategoryTheory.Sheaf.toRingCat J Osharp) j).val f s).symm))
 
 /-- **Contraction with the `j`-th coordinate of a finite free sheaf of modules**, as a morphism
 of sheaves of modules `(⊕_I 𝒪) ⊗ N ⟶ N`. -/
 noncomputable def freeCoordTensorHom {I : Type w} [DecidableEq I]
-    (N : SheafOfModules.{w} (toRingCat J Osharp)) (j : I) :
+    (N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (j : I) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp).obj
       (_root_.SheafOfModules.free I)).obj N ⟶ N :=
-  tensorSheafDesc (freeCoordTensorPresheaf N j)
+  PresheafOfModules.tensorSheafDesc (freeCoordTensorPresheaf N j)
 
 /-- The contraction with a coordinate, on the image of a pure tensor. -/
 @[simp]
 theorem freeCoordTensorHom_unit {I : Type w} [DecidableEq I]
-    (N : SheafOfModules.{w} (toRingCat J Osharp)) (j : I) (V : Cᵒᵖ)
-    (s : (_root_.SheafOfModules.free (R := toRingCat J Osharp) I).val.obj V)
+    (N : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) (j : I) (V : Cᵒᵖ)
+    (s : (_root_.SheafOfModules.free (R := CategoryTheory.Sheaf.toRingCat J Osharp) I).val.obj V)
     (y : N.val.obj V) :
     (freeCoordTensorHom N j).val.app V
-        ((tensorSheafUnit (_root_.SheafOfModules.free I) N).app V (s ⊗ₜ y)) =
-      freeCoord (S := toRingCat J Osharp) V s j • y :=
-  (tensorSheafDesc_unit (freeCoordTensorPresheaf N j) V s y).trans
-    (tensorMk_tmul _ _ _ _ _ _ _ _ _)
+        ((PresheafOfModules.tensorSheafUnit (_root_.SheafOfModules.free I) N).app V (s ⊗ₜ y)) =
+      freeCoord (S := CategoryTheory.Sheaf.toRingCat J Osharp) V s j • y :=
+  (PresheafOfModules.tensorSheafDesc_unit (freeCoordTensorPresheaf N j) V s y).trans
+    (PresheafOfModules.tensorMk_tmul _ _ _ _ _ _ _ _ _)
 
 end Stacks.SheafOfModules
 
@@ -121,16 +121,16 @@ sum of the coordinate contractions followed by left multiplication.** For `c : �
 degree-one generator `ι : M₁ ⟶ A_1`, the map `e ⊗ y ↦ (c ≫ ι)(e) · y` is
 `∑_j (e ⊗ y ↦ e_j · y) ≫ (y ↦ γ_j · y)`, where `γ_j` is the global section `(c ≫ ι)(e_j)` of
 `A_1`. -/
-theorem generatorMul_eq_sum {I : Type w} [DecidableEq I] [Fintype I]
-    {M₁ : SheafOfModules.{w} (toRingCat J Osharp)}
-    {A : GradedAlgebra.{w, w} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)}
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.generatorMul_eq_sum {I : Type w} [DecidableEq I] [Fintype I]
+    {M₁ : SheafOfModules.{w} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
+    {A : Stacks.SheafOfModules.GradedAlgebra.{w, w} (Stacks.SheafOfModules.Tensor.ringSheaf Osharp)}
     (c : SheafOfModules.free I ⟶ M₁) (ι : M₁ ⟶ A.piece 1) (k : ℤ) :
-    generatorMul (c ≫ ι) k =
+    Stacks.SheafOfModules.GradedAlgebra.generatorMul (c ≫ ι) k =
       ∑ j : I, Stacks.SheafOfModules.freeCoordTensorHom (A.piece k) j ≫
         A.leftMul 1 k ((A.piece 1).freeHomEquiv (c ≫ ι) j) := by
   classical
-  refine tensorSheaf_hom_ext fun V s y => ?_
-  refine (generatorMul_unit (c ≫ ι) k V s y).trans ?_
+  refine Stacks.PresheafOfModules.tensorSheaf_hom_ext fun V s y => ?_
+  refine (Stacks.SheafOfModules.GradedAlgebra.generatorMul_unit (c ≫ ι) k V s y).trans ?_
   refine Eq.trans ?_ (Stacks.SheafOfModules.app_sum Finset.univ
     (fun j => Stacks.SheafOfModules.freeCoordTensorHom (A.piece k) j ≫
       A.leftMul 1 k ((A.piece 1).freeHomEquiv (c ≫ ι) j)) V _).symm

@@ -24,17 +24,19 @@ at the canonical family.
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 universe d' u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d'}
     (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens
@@ -45,7 +47,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 
 /-- **A relative dualizing complex at a genuine family is one at the canonical family**, and
 conversely: both conditions read `S`-perfectness as Stacks 0DI0. -/
-theorem isRelativeDualizingComplex_iff_canonicalFamily [Flat f] [LocallyOfFinitePresentation f]
+theorem isRelativeDualizingComplex_iff_canonicalFamily [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (Dten : ∀ U : TopologicalSpace.Opens
         (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
       RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -64,3 +66,4 @@ theorem isRelativeDualizingComplex_iff_canonicalFamily [Flat f] [LocallyOfFinite
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

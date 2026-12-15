@@ -33,9 +33,10 @@ commutations of the two quotient functors with the translation.
 * [Stacks Project, Tag 0CS6](https://stacks.math.columbia.edu/tag/0CS6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 namespace DifferentialGradedModule
 
@@ -82,3 +83,4 @@ end General
 end DifferentialGradedModule
 
 end
+end Stacks

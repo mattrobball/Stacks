@@ -64,7 +64,7 @@ def etaleModuleDerivedExtensionByZeroRestrictIso :
     etaleModuleDerivedExtensionByZero.{u, 0} Λ (a ≫ b) ⋙
         etaleModuleDerivedInverseImagePlus.{u, 0} Λ b ≅
       etaleModuleDerivedExtensionByZero.{u, 0} Λ a :=
-  Functor.isoWhiskerRight (Functor.rightDerivedFunctorPlusCompIsoOfExact
+  Functor.isoWhiskerRight (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
     (etaleModuleExtensionByZero.{u, 0} Λ a) (etaleModuleExtensionByZero.{u, 0} Λ b)
     (etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b))
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm).symm _ ≪≫
@@ -130,19 +130,19 @@ lemma conjugateEquiv_etaleModuleExtensionByZeroInverseImageIso_hom_comp_counit :
 
 variable (hc : IsPullback (𝟙 X) a (a ≫ b) b)
 
-open AlgebraicGeometry.Scheme.Etale in
+open _root_.AlgebraicGeometry.Scheme.Etale in
 /-- The identity of morphisms of small étale sites behind
 `Stacks.EtaleCohomology.etaleModuleExtensionByZeroRestrictIso_hom`. -/
 lemma smallEtale_baseChange_composeCompIso_eq (V : X.Etale) :
     (smallEtaleBaseChange b).map ((smallEtaleComposeCompIso a b).hom.app V) =
-      (smallEtaleComposeBaseChangeIsoOfIsPullback hc).hom.app V ≫
-        (smallEtaleCompose a).map ((smallEtaleBaseChangeId X).hom.app V) ≫
-        (smallEtaleComposeBaseChangeAdj b).unit.app ((smallEtaleCompose a).obj V) := by
+      (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeIsoOfIsPullback hc).hom.app V ≫
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose a).map ((smallEtaleBaseChangeId X).hom.app V) ≫
+        (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj b).unit.app ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose a).obj V) := by
   refine MorphismProperty.Over.Hom.ext (pullback.hom_ext ?_ ?_)
   · have h1 := ExtensionByZeroPasting.smallEtaleComposeBaseChangeIsoOfIsPullback_hom_app_left_fst
       hc V
     have h2 := ExtensionByZeroPasting.smallEtaleComposeBaseChangeAdj_unit_app_left_fst b
-      ((smallEtaleCompose a).obj V)
+      ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose a).obj V)
     refine (smallEtaleBaseChange_map_left_fst b _).trans ?_
     refine (Category.comp_id _).trans ?_
     refine Eq.trans ?_ (Category.assoc _ _ _).symm
@@ -246,13 +246,13 @@ theorem etaleModuleDerivedExtensionByZeroRestrictIso_hom_of
         Functor.whiskerRight (etaleModuleDerivedInverseImagePlusIdIso Λ X).hom _ ≫
         (Functor.leftUnitor _).hom := by
   refine ((etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b)).rightDerivedFunctorPlus ⋙
-    (etaleModuleInverseImage.{u, 0} Λ b).mapDerivedCategoryPlus).rightDerived_ext
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ b))).rightDerived_ext
     (derivedBaseChangePlusUnit _ _) (HomotopyCategory.Plus.quasiIso _) _ _ _
     (NatTrans.ext (funext fun K => ?_))
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.leftUnitor_hom_app]
   let N := (etaleModuleExtensionByZero.{u, 0} Λ a).mapHomotopyCategoryPlus.obj K
-  let RCO := Functor.rightDerivedFunctorPlusCompIsoOfExact
+  let RCO := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
     (etaleModuleExtensionByZero.{u, 0} Λ a) (etaleModuleExtensionByZero.{u, 0} Λ b)
     (etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b))
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm
@@ -263,7 +263,7 @@ theorem etaleModuleDerivedExtensionByZeroRestrictIso_hom_of
         (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ b).hom.app
           ((etaleModuleDerivedExtensionByZero.{u, 0} Λ a).obj (DerivedCategory.Plus.Qh.obj K)) := by
     simp [etaleModuleDerivedExtensionByZeroRestrictIso, RCO]
-  have f1 := Functor.rightDerivedFunctorPlusCompIsoOfExact_fac
+  have f1 := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac
     (etaleModuleExtensionByZero.{u, 0} Λ a) (etaleModuleExtensionByZero.{u, 0} Λ b)
     (etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b))
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm K
@@ -278,40 +278,40 @@ theorem etaleModuleDerivedExtensionByZeroRestrictIso_hom_of
           (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm).hom.app K)),
       ← Category.assoc, ← f1]
     simp [RCO, N]
-  have L : (etaleModuleInverseImage.{u, 0} Λ b).mapDerivedCategoryPlus.map
+  have L : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ b)).map
         ((etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b)).rightDerivedFunctorPlusUnith.app K) ≫
       (etaleModuleDerivedExtensionByZeroRestrictIso Λ a b).hom.app (DerivedCategory.Plus.Qh.obj K) =
-      (etaleModuleInverseImage.{u, 0} Λ b).mapDerivedCategoryPlusFactorsh.hom.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ b)).hom.app
           ((etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b)).mapHomotopyCategoryPlus.obj K) ≫
         DerivedCategory.Plus.Qh.map
           ((etaleModuleInverseImage.{u, 0} Λ b).mapHomotopyCategoryPlus.map
           ((Functor.mapHomotopyCategoryPlusCompIso
             (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm).inv.app K)) ≫
-        DerivedCategory.Plus.Qh.map ((Functor.mapHomotopyCategoryPlusNatIso
+        DerivedCategory.Plus.Qh.map ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleExtensionByZeroInverseImageIso Λ b)).hom.app N : _ ⟶ N) ≫
         (etaleModuleExtensionByZero.{u, 0} Λ a).rightDerivedFunctorPlusUnith.app K := by
     rw [hdef, ← Functor.map_comp_assoc, f1', Functor.map_comp_assoc, Functor.map_comp_assoc]
     have n03 := (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ b).hom.naturality
       ((etaleModuleExtensionByZero.{u, 0} Λ a).rightDerivedFunctorPlusUnith.app K)
     have v03 := etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh Λ b N
-    have nfh := (etaleModuleInverseImage.{u, 0} Λ b).mapDerivedCategoryPlusFactorsh.hom.naturality
+    have nfh := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ b)).hom.naturality
       ((Functor.mapHomotopyCategoryPlusCompIso
             (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm).inv.app K)
     simp only [Functor.comp_map, Functor.id_map, Functor.comp_obj, Functor.id_obj] at n03 nfh
     exact restrict_chain_left _ _ _ _ _ _ _ _ _ _ n03 v03 nfh
-  have R : (etaleModuleInverseImage.{u, 0} Λ b).mapDerivedCategoryPlus.map
+  have R : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ b)).map
         ((etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b)).rightDerivedFunctorPlusUnith.app K) ≫
       (etaleModuleDerivedExtensionByZeroCubeIso Λ hc).inv.app (DerivedCategory.Plus.Qh.obj K) ≫
         (etaleModuleDerivedExtensionByZero.{u, 0} Λ a).map
           ((etaleModuleDerivedInverseImagePlusIdIso Λ X).hom.app (DerivedCategory.Plus.Qh.obj K)) =
-      (etaleModuleInverseImage.{u, 0} Λ b).mapDerivedCategoryPlusFactorsh.hom.app
+      (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (etaleModuleInverseImage.{u, 0} Λ b)).hom.app
           ((etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b)).mapHomotopyCategoryPlus.obj K) ≫
         DerivedCategory.Plus.Qh.map (hmap (etaleModuleInverseImage.{u, 0} Λ b)
           (etaleModuleInverseImage.{u, 0} Λ (𝟙 X))
           (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc).inv K) ≫
         DerivedCategory.Plus.Qh.map
           ((etaleModuleExtensionByZero.{u, 0} Λ a).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app K : _ ⟶ K)) ≫
         (etaleModuleExtensionByZero.{u, 0} Λ a).rightDerivedFunctorPlusUnith.app K := by
     have dfac := derivedBaseChangePlus_fac (etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b))
@@ -323,21 +323,21 @@ theorem etaleModuleDerivedExtensionByZeroRestrictIso_hom_of
     simp only [Category.assoc]
     rw [← Functor.map_comp, etaleModuleDerivedInverseImagePlusIdIso_hom_app_Qh]
     have nu := (etaleModuleExtensionByZero.{u, 0} Λ a).rightDerivedFunctorPlusUnith.naturality
-      ((Functor.mapHomotopyCategoryPlusNatIso
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app K : _ ⟶ K)
     simp only [Functor.comp_map, Functor.comp_obj] at nu
     exact restrict_chain_right _ _ _ _ _ _ nu.symm
   have H : ((etaleModuleInverseImage.{u, 0} Λ b).mapHomotopyCategoryPlus.map
         ((Functor.mapHomotopyCategoryPlusCompIso
           (etaleModuleExtensionByZeroCompIso.{u, 0} Λ a b).symm).inv.app K) ≫
-      (Functor.mapHomotopyCategoryPlusNatIso
+      (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleExtensionByZeroInverseImageIso Λ b)).hom.app N :
         (etaleModuleInverseImage.{u, 0} Λ b).mapHomotopyCategoryPlus.obj
           ((etaleModuleExtensionByZero.{u, 0} Λ (a ≫ b)).mapHomotopyCategoryPlus.obj K) ⟶ N) =
       hmap (etaleModuleInverseImage.{u, 0} Λ b) (etaleModuleInverseImage.{u, 0} Λ (𝟙 X))
           (etaleModuleInverseImageExtensionByZeroIso.{u, 0} Λ hc).inv K ≫
         (etaleModuleExtensionByZero.{u, 0} Λ a).mapHomotopyCategoryPlus.map
-          ((Functor.mapHomotopyCategoryPlusNatIso
+          ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
             (etaleModuleInverseImageIdIso.{u, 0} Λ X)).hom.app K : _ ⟶ K) := by
     apply (HomotopyCategory.Plus.ι _).map_injective
     change ((etaleModuleInverseImage.{u, 0} Λ b).mapHomotopyCategory (ComplexShape.up ℤ)).map
@@ -398,11 +398,11 @@ omit [IsOpenImmersion a] [IsOpenImmersion b] in
 `Stacks.EtaleCohomology.etaleModuleDerivedExtensionByZeroRestrictIso` for `a` the open immersion of
 `X` into `X̄ ×_Ȳ Y` and `b` the open immersion `X̄ ×_Ȳ Y ⟶ X̄`. -/
 theorem restrictBaseExtensionByZeroIso_eq {Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (jg : CompactificationOf (Over.mk g)) (jX : CompactificationOf (Over.mk (f ≫ jg.immersion))) :
+    (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) (jX : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ jg.immersion))) :
     restrictBaseExtensionByZeroIso Λ jg jX =
       etaleModuleDerivedExtensionByZeroRestrictIso Λ
-        (CompactificationOf.restrictBase jg jX).immersion
-        (CompactificationOf.restrictBaseι jg jX) :=
+        (AlgebraicGeometry.CompactificationOf.restrictBase jg jX).immersion
+        (AlgebraicGeometry.CompactificationOf.restrictBaseι jg jX) :=
   rfl
 
 end Stacks.EtaleCohomology

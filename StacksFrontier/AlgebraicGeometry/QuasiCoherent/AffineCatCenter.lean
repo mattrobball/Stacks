@@ -49,13 +49,15 @@ sheaf; this file is the statement that such an endomorphism is the identity.
 * [Stacks Project, Proposition 56.6.6 (Tag 0GPJ)](https://stacks.math.columbia.edu/tag/0GPJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace CategoryTheory.CatCenter
+open scoped _root_.CategoryTheory.CatCenter
 
 /-- **An endomorphism of the identity functor is determined at isomorphic objects.**  If it is
 the identity at `A` and `A ≅ B`, then it is the identity at `B`: naturality along the
@@ -69,8 +71,9 @@ theorem app_eq_id_of_iso {C : Type u} [Category.{v} C] (z : CatCenter C) {A B : 
 end CategoryTheory.CatCenter
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (W : Scheme.{u}) [IsAffine W]
+variable (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine W]
 
 /-- **The regular module is the structure sheaf.**  Under the equivalence
 `AlgebraicGeometry.affineQuasicoherentModulesEquiv` between `Γ(W, ⊤)`-modules and quasi-coherent
@@ -85,8 +88,8 @@ structure sheaf to the structure sheaf (`AlgebraicGeometry.Scheme.Modules.restri
 def restrictUnitIsoAffineQuasicoherentModulesEquiv :
     ((affineQuasicoherentModulesEquiv W).functor.obj
         (ModuleCat.of Γ(W, ⊤) Γ(W, ⊤))).obj ≅ SheafOfModules.unit W.ringCatSheaf :=
-  have : IsOpenImmersion W.isoSpec.hom := IsOpenImmersion.of_isIso W.isoSpec.hom
-  Scheme.Modules.restrictUnitIso W.isoSpec.hom
+  have : AlgebraicGeometry.IsOpenImmersion W.isoSpec.hom := AlgebraicGeometry.IsOpenImmersion.of_isIso W.isoSpec.hom
+  AlgebraicGeometry.Scheme.Modules.restrictUnitIso W.isoSpec.hom
 
 /-- **The centre of `QCoh(𝒪_W)` for `W` affine is detected at the structure sheaf.**  An
 endomorphism `z` of the identity functor of the category of quasi-coherent `𝒪_W`-modules which
@@ -105,25 +108,26 @@ theorem catCenter_eq_one_of_app_unit_eq_id
     z = 1 := by
   set E := affineQuasicoherentModulesEquiv W with hE
   -- `z` is the transport of a central element of `ModuleCat Γ(W, ⊤)`, i.e. of a scalar.
-  obtain ⟨w, hw⟩ : ∃ w : CatCenter (ModuleCat.{u} Γ(W, ⊤)), CatCenter.transport E w = z :=
-    ⟨(CatCenter.transportEquiv E).symm z, (CatCenter.transportEquiv E).apply_symm_apply z⟩
+  obtain ⟨w, hw⟩ : ∃ w : CatCenter (ModuleCat.{u} Γ(W, ⊤)), CategoryTheory.CatCenter.transport E w = z :=
+    ⟨(CategoryTheory.CatCenter.transportEquiv E).symm z, (CategoryTheory.CatCenter.transportEquiv E).apply_symm_apply z⟩
   obtain ⟨r, hr⟩ := (ModuleCat.center_toCatCenter_bijective Γ(W, ⊤)).surjective w
   -- Read the hypothesis at the image of the regular module.
   have hiso : A ≅ E.functor.obj (ModuleCat.of Γ(W, ⊤) Γ(W, ⊤)) :=
     (ObjectProperty.fullyFaithfulι (SheafOfModules.isQuasicoherent W.ringCatSheaf)).preimageIso
       (hA.some ≪≫ (restrictUnitIsoAffineQuasicoherentModulesEquiv W).symm)
   have hunit : z.app (E.functor.obj (ModuleCat.of Γ(W, ⊤) Γ(W, ⊤))) = 𝟙 _ :=
-    CatCenter.app_eq_id_of_iso z hiso h
+    CategoryTheory.CatCenter.app_eq_id_of_iso z hiso h
   -- Hence `r • 𝟙` is the identity of the regular module, so `r = 1`.
-  rw [← hw, CatCenter.transport_app_functor] at hunit
+  rw [← hw, CategoryTheory.CatCenter.transport_app_functor] at hunit
   have hmap : w.app (ModuleCat.of Γ(W, ⊤) Γ(W, ⊤)) = 𝟙 _ := E.functor.map_injective (by
     simpa using hunit)
   have hr1 : r = 1 := by
     have := congrArg (fun φ : ModuleCat.of Γ(W, ⊤) Γ(W, ⊤) ⟶ ModuleCat.of Γ(W, ⊤) Γ(W, ⊤) =>
       ConcreteCategory.hom φ (1 : Γ(W, ⊤))) hmap
     simpa [← hr, CategoryTheory.Linear.toCatCenter_apply_asHom_app] using this
-  rw [← hw, ← hr, hr1, map_one, CatCenter.transport_one]
+  rw [← hw, ← hr, hr1, map_one, CategoryTheory.CatCenter.transport_one]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -62,7 +62,7 @@ Tag 01X0.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
@@ -85,8 +85,8 @@ variable {X Y : Scheme.{u}} {f : Y ⟶ X}
 instance isQuasicoherent_different (ω : RelativeDualizingModuleData f)
     (τ : RelativeTraceSection ω) :
     ((different ω τ).toSheafOfModules : Y.Modules).IsQuasicoherent :=
-  haveI : _root_.SheafOfModules.IsCoherent ((different ω τ).toSheafOfModules : Y.Modules) :=
-    (_root_.SheafOfModules.isCoherent_iff _).mpr (isCoherent_different ω τ)
+  haveI : Root.SheafOfModules.IsCoherent ((different ω τ).toSheafOfModules : Y.Modules) :=
+    (SheafOfModules.isCoherent_iff _).mpr (isCoherent_different ω τ)
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     ((different ω τ).toSheafOfModules : Y.Modules)).1
 

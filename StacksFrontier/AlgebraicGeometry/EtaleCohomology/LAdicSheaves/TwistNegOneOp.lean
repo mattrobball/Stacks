@@ -34,13 +34,13 @@ a closed point `x` by `#κ(x)^m`
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
 
 /-- `ℓ` is invertible on `X` through a structure map to the spectrum of a field. -/
 def IsInvertibleOverField (X : Scheme.{u}) (ℓ : ℕ) : Prop :=
@@ -49,7 +49,7 @@ def IsInvertibleOverField (X : Scheme.{u}) (ℓ : ℕ) : Prop :=
 open Classical in
 /-- **The Tate twist as a total operation**: `F(-1)` when `F` is lisse on a scheme over a field in
 which `ℓ` is invertible, and `F` otherwise. -/
-def LAdicSheaf.twistNegOneOp (X : B.Scheme) [IsNoetherian X.obj] (F : LAdicSheaf.{u, u + 1} B X ℓ) :
+def LAdicSheaf.twistNegOneOp (X : B.Scheme) [AlgebraicGeometry.IsNoetherian X.obj] (F : LAdicSheaf.{u, u + 1} B X ℓ) :
     LAdicSheaf.{u, u + 1} B X ℓ :=
   if h : IsInvertibleOverField X.obj ℓ ∧ F.IsLisse then
     letI : Field h.1.choose := h.1.choose_spec.choose
@@ -85,7 +85,7 @@ theorem LAdicSheaf.lAdicTwistInput_twistNegOneOp :
 
 variable {B ℓ} in
 /-- The twisted tower does not depend on the structure map to a field. -/
-theorem LAdicSheaf.twistNegOneTower_eq {X : B.Scheme} [IsNoetherian X.obj] {k k' : Type u} [Field k]
+theorem LAdicSheaf.twistNegOneTower_eq {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k k' : Type u} [Field k]
     [Field k'] (fX : X.obj ⟶ Spec (.of k)) (fX' : X.obj ⟶ Spec (.of k')) [NeZero (ℓ : k)]
     [NeZero (ℓ : k')] (F : LAdicSheaf.{u, u + 1} B X ℓ) :
     LAdicSheaf.twistNegOneTower fX F = LAdicSheaf.twistNegOneTower fX' F :=
@@ -94,7 +94,7 @@ theorem LAdicSheaf.twistNegOneTower_eq {X : B.Scheme} [IsNoetherian X.obj] {k k'
 variable {B ℓ} in
 /-- **The tower of levels of the total twist of a lisse sheaf on a scheme over a field in which `ℓ`
 is invertible is `n ↦ 𝓗om(μ_{ℓⁿ⁺¹}, Fₙ)`.** -/
-def LAdicSheaf.padicTowerTwistNegOneOpIso {X : B.Scheme} [IsNoetherian X.obj] {k : Type u} [Field k]
+def LAdicSheaf.padicTowerTwistNegOneOpIso {X : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field k]
     (fX : X.obj ⟶
         Spec (.of k)) [NeZero (ℓ : k)] {F : LAdicSheaf.{u, u + 1} B X ℓ} (hF : F.IsLisse) :
     LAdicSheaf.padicTower B X ℓ (LAdicSheaf.twistNegOneOp B ℓ X F) ≅

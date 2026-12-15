@@ -28,14 +28,16 @@ subfunctors along a surjective étale chart, the scheme-theoretic image of a mor
 site, and injectivity of the structure-sheaf map over every chart.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Injectivity of the structure-sheaf map of an open immersion of schemes
 
@@ -50,14 +52,14 @@ the image. The general statements are not restated but used directly:
 section Schemes
 
 /-- Injectivity of the map on sections only depends on the open subscheme. -/
-private lemma app_injective_congr_opens {A A' : Scheme.{u}} (f : A ⟶ A') (V W : A'.Opens)
+private lemma app_injective_congr_opens {A A' : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ A') (V W : A'.Opens)
     (h : V = W) :
     Function.Injective (f.app V).hom ↔ Function.Injective (f.app W).hom := by
   subst h
   rfl
 
 /-- Injectivity of the map on sections only depends on the morphism. -/
-private lemma app_injective_congr_hom {A A' : Scheme.{u}} {f g : A ⟶ A'} (h : f = g)
+private lemma app_injective_congr_hom {A A' : AlgebraicGeometry.Scheme.{u}} {f g : A ⟶ A'} (h : f = g)
     (V : A'.Opens) :
     Function.Injective (f.app V).hom ↔ Function.Injective (g.app V).hom := by
   subst h
@@ -65,10 +67,10 @@ private lemma app_injective_congr_hom {A A' : Scheme.{u}} {f g : A ⟶ A'} (h : 
 
 /-- Precomposing with an isomorphism of schemes does not change injectivity of the maps on
 sections. -/
-private lemma app_injective_iso_precomp_iff {A A' A'' : Scheme.{u}} (e : A ≅ A') (f : A' ⟶ A'')
+private lemma app_injective_iso_precomp_iff {A A' A'' : AlgebraicGeometry.Scheme.{u}} (e : A ≅ A') (f : A' ⟶ A'')
     (V : A''.Opens) :
     Function.Injective ((e.hom ≫ f).app V).hom ↔ Function.Injective (f.app V).hom := by
-  rw [Scheme.Hom.comp_app]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_app]
   exact (ConcreteCategory.mono_iff_injective_of_preservesPullback
       (f.app V ≫ e.hom.app (f ⁻¹ᵁ V))).symm.trans
     ((mono_comp_iff_of_mono (f.app V) (e.hom.app (f ⁻¹ᵁ V))).trans
@@ -77,8 +79,8 @@ private lemma app_injective_iso_precomp_iff {A A' A'' : Scheme.{u}} (e : A ≅ A
 /-- For an open immersion of schemes, injectivity on sections over an open subscheme `P` of the
 target is injectivity on global sections of the inclusion of the part of the image lying over
 `P`. -/
-private lemma app_injective_iff_appTop_preimage_opensRange {A Y : Scheme.{u}} (j : A ⟶ Y)
-    [IsOpenImmersion j] (P : Y.Opens) :
+private lemma app_injective_iff_appTop_preimage_opensRange {A Y : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] (P : Y.Opens) :
     Function.Injective (j.app P).hom ↔
       Function.Injective ((P.ι ⁻¹ᵁ j.opensRange).ι.appTop).hom := by
   have hfactor : j.isoOpensRange.hom ≫ j.opensRange.ι = j := by simp
@@ -87,29 +89,29 @@ private lemma app_injective_iff_appTop_preimage_opensRange {A Y : Scheme.{u}} (j
     (app_injective_iff_appTop_inter j.opensRange P)
 
 /-- Two open immersions with the same image are injective on global sections together. -/
-private lemma appTop_injective_iff_of_opensRange_eq {A A' Y : Scheme.{u}} (j : A ⟶ Y)
-    (k : A' ⟶ Y) [IsOpenImmersion j] [IsOpenImmersion k] (h : j.opensRange = k.opensRange) :
+private lemma appTop_injective_iff_of_opensRange_eq {A A' Y : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Y)
+    (k : A' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion k] (h : j.opensRange = k.opensRange) :
     Function.Injective (j.appTop).hom ↔ Function.Injective (k.appTop).hom := by
   have hrange : Set.range ⇑j = Set.range ⇑k := congrArg SetLike.coe h
   exact (app_injective_congr_hom
-      (IsOpenImmersion.isoOfRangeEq_hom_fac j k hrange) ⊤).symm.trans
-    (app_injective_iso_precomp_iff (IsOpenImmersion.isoOfRangeEq j k hrange) k ⊤)
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac j k hrange) ⊤).symm.trans
+    (app_injective_iso_precomp_iff (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j k hrange) k ⊤)
 
 /-- Scheme-theoretic dominance of an open immersion only depends on its image. -/
-lemma isSchemeTheoreticallyDominant_of_opensRange_eq {A A' Y : Scheme.{u}} (j : A ⟶ Y)
-    (k : A' ⟶ Y) [IsOpenImmersion j] [IsOpenImmersion k] (h : j.opensRange = k.opensRange)
-    (hj : IsSchemeTheoreticallyDominant j) : IsSchemeTheoreticallyDominant k := by
+lemma isSchemeTheoreticallyDominant_of_opensRange_eq {A A' Y : AlgebraicGeometry.Scheme.{u}} (j : A ⟶ Y)
+    (k : A' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j] [AlgebraicGeometry.IsOpenImmersion k] (h : j.opensRange = k.opensRange)
+    (hj : AlgebraicGeometry.IsSchemeTheoreticallyDominant j) : AlgebraicGeometry.IsSchemeTheoreticallyDominant k := by
   have hrange : Set.range ⇑j = Set.range ⇑k := congrArg SetLike.coe h
-  let e := IsOpenImmersion.isoOfRangeEq j k hrange
-  have he : e.hom ≫ k = j := IsOpenImmersion.isoOfRangeEq_hom_fac j k hrange
-  have h' : IsSchemeTheoreticallyDominant (e.inv ≫ e.hom ≫ k) := by
+  let e := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j k hrange
+  have he : e.hom ≫ k = j := AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac j k hrange
+  have h' : AlgebraicGeometry.IsSchemeTheoreticallyDominant (e.inv ≫ e.hom ≫ k) := by
     rw [he]
     infer_instance
   simpa using h'
 
 /-- An open subscheme is contained in a second one as soon as the inverse image of the second
 along the inclusion of the first is everything. -/
-private lemma le_of_ι_preimage_eq_top {X : Scheme.{u}} (W W' : X.Opens)
+private lemma le_of_ι_preimage_eq_top {X : AlgebraicGeometry.Scheme.{u}} (W W' : X.Opens)
     (h : W.ι ⁻¹ᵁ W' = ⊤) : W ≤ W' := by
   intro x hx
   obtain ⟨z, rfl⟩ : x ∈ Set.range W.ι := by simpa using hx
@@ -137,12 +139,12 @@ private lemma mem_iff_factors {C : Type*} [Category C] {V R T : C}
 
 /-- A morphism of schemes factors through an open immersion exactly when its set-theoretic
 image lies in the image of that open immersion. -/
-private lemma schemeMap_factors_openImmersion_iff {T R V : Scheme.{u}} (j : R ⟶ V)
-    [IsOpenImmersion j] (g : T ⟶ V) :
+private lemma schemeMap_factors_openImmersion_iff {T R V : AlgebraicGeometry.Scheme.{u}} (j : R ⟶ V)
+    [AlgebraicGeometry.IsOpenImmersion j] (g : T ⟶ V) :
     (∃ k : T ⟶ R, k ≫ j = g) ↔ g ⁻¹ᵁ j.opensRange = ⊤ := by
   constructor
   · rintro ⟨k, rfl⟩
-    rw [Scheme.Hom.comp_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
     simp
   · intro h
     let k₀ : T ⟶ j.opensRange.toScheme :=
@@ -150,19 +152,19 @@ private lemma schemeMap_factors_openImmersion_iff {T R V : Scheme.{u}} (j : R �
     refine ⟨k₀ ≫ j.isoOpensRange.inv, ?_⟩
     dsimp [k₀]
     rw [Category.assoc, j.isoOpensRange_inv_comp]
-    simp [Scheme.Hom.resLE_comp_ι]
+    simp [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
 
 end Site
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Site
 
 /-- A morphism of the site whose underlying morphism of schemes has a base-change stable
 property has that property relatively, as a morphism of representable presheaves. -/
-lemma presheaf_yoneda_map_of_property (P : MorphismProperty Scheme.{u})
+lemma presheaf_yoneda_map_of_property (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {R V : BigFppfOver B S hS} (j : R ⟶ V)
     (hj : P ((BigFppfOver.toScheme B S hS).map j)) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -178,7 +180,7 @@ lemma presheaf_yoneda_map_of_property (P : MorphismProperty Scheme.{u})
   have hbase : P ((BigFppfOver.toScheme B S hS).map (pullback.snd j g₀)) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       ((BigFppfOver.toScheme B S hS).map_isPullback (IsPullback.of_hasPullback j g₀)) hj
-  exact ⟨pullback j g₀, yoneda.map (pullback.fst j g₀), pullback.snd j g₀,
+  exact ⟨Limits.pullback j g₀, yoneda.map (pullback.fst j g₀), pullback.snd j g₀,
     yoneda.map_isPullback (IsPullback.of_hasPullback j g₀), hbase⟩
 
 /-- A morphism of the site factors through an open immersion of the site exactly when the
@@ -292,7 +294,7 @@ noncomputable def preimageIso {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : S
     (hrep : yoneda.relativelyRepresentable U.ι) {V : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ X) :
     yoneda.obj (hrep.pullback φ) ≅ (U.preimage φ).toFunctor :=
-  (hrep.isPullback φ).flip.isoIsPullback _ _ (Subfunctor.isPullback_preimage φ U).flip
+  (hrep.isPullback φ).flip.isoIsPullback _ _ (CategoryTheory.Subfunctor.isPullback_preimage φ U).flip
 
 /-- The representation `AlgebraicGeometry.Space.preimageIso` of the inverse image of an open
 subspace is compatible with the inclusions into the chart. -/
@@ -300,7 +302,7 @@ lemma preimageIso_hom_ι {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : Subfun
     (hrep : yoneda.relativelyRepresentable U.ι) {V : BigFppfOver B S hS}
     (φ : yoneda.obj V ⟶ X) :
     (preimageIso B S hS U hrep φ).hom ≫ (U.preimage φ).ι = yoneda.map (hrep.snd φ) :=
-  (hrep.isPullback φ).flip.isoIsPullback_hom_fst _ _ (Subfunctor.isPullback_preimage φ U).flip
+  (hrep.isPullback φ).flip.isoIsPullback_hom_fst _ _ (CategoryTheory.Subfunctor.isPullback_preimage φ U).flip
 
 /-- A morphism of the site lies in the inverse image of an open subspace along a scheme chart
 exactly when it factors through the representing morphism of that inverse image. -/
@@ -326,19 +328,19 @@ private noncomputable abbrev chartOpenRestriction {X : (BigFppfOver B S hS)ᵒ�
     (W : ((BigFppfOver.toScheme B S hS).obj V.obj.left).Opens) : SmallEtale B S hS X := by
   refine ⟨CostructuredArrow.mk
     (yoneda.map (siteOpenObject_ι B S hS V.obj.left W) ≫ V.obj.hom), ?_⟩
-  have hopen : Etale ((BigFppfOver.toScheme B S hS).map
+  have hopen : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (siteOpenObject_ι B S hS V.obj.left W)) := by
     rw [siteOpenObject_ι_map]
-    exact HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
+    exact AlgebraicGeometry.HasRingHomProperty.of_isOpenImmersion RingHom.Etale.containsIdentities
   have := etale_isStableUnderComposition.{u}
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (BigFppfOver.toScheme B S hS)
-  have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition _
   exact MorphismProperty.comp_mem _ (yoneda.map (siteOpenObject_ι B S hS V.obj.left W))
-    V.obj.hom (presheaf_yoneda_map_of_property B S hS (@Etale.{u}) _ hopen) V.property
+    V.obj.hom (presheaf_yoneda_map_of_property B S hS (@AlgebraicGeometry.Etale.{u}) _ hopen) V.property
 
 /-- The chart of `AlgebraicGeometry.Space.chartOpenRestriction` is the given open subscheme of
 the chart, over `X` through the original chart. -/
@@ -367,7 +369,7 @@ private lemma opensRange_snd_chartOpenRestriction {X : (BigFppfOver B S hS)ᵒ�
         (hU.rep.snd (chartOpenRestriction B S hS V W).obj.hom)).opensRange =
       (W.ι ⁻¹ᵁ ((BigFppfOver.toScheme B S hS).map (hU.rep.snd V.obj.hom)).opensRange).ι.opensRange
         := by
-  rw [Scheme.Opens.opensRange_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   refine opensRange_eq_of_factors_iff B S hS
     (hU.rep.snd (chartOpenRestriction B S hS V W).obj.hom) _ fun Q k => ?_
   have h1 : k ∈ (U.preimage (chartOpenRestriction B S hS V W).obj.hom).obj (op Q) ↔
@@ -377,7 +379,7 @@ private lemma opensRange_snd_chartOpenRestriction {X : (BigFppfOver B S hS)ᵒ�
         ((BigFppfOver.toScheme B S hS).map (hU.rep.snd V.obj.hom)).opensRange =
       ((BigFppfOver.toScheme B S hS).map k) ⁻¹ᵁ (W.ι ⁻¹ᵁ
         ((BigFppfOver.toScheme B S hS).map (hU.rep.snd V.obj.hom)).opensRange) := by
-    rw [(BigFppfOver.toScheme B S hS).map_comp, Scheme.Hom.comp_preimage, siteOpenObject_ι_map]
+    rw [(BigFppfOver.toScheme B S hS).map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage, siteOpenObject_ι_map]
   exact (mem_preimage_iff_factors B S hS U hU.rep
       (chartOpenRestriction B S hS V W).obj.hom Q k).symm.trans
     (h1.trans ((mem_preimage_iff_factors B S hS U hU.rep V.obj.hom Q
@@ -404,10 +406,10 @@ lemma subfunctor_eq_top_of_isSurjective_isEtale_preimage
     (hZ : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Z.toFunctor)
     (V : BigFppfOver B S hS) (f : yoneda.obj V ⟶ Y)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hpre : Z.preimage f = ⊤) : Z = ⊤ := by
   classical
@@ -491,7 +493,7 @@ private lemma exists_schemeImage_site {A V : BigFppfOver B S hS} (f : A ⟶ V) :
         ((BigFppfOver.toScheme B S hS).map f).imageι]
     change ((BigFppfOver.toScheme B S hS).map f).toImage ≫
       ((BigFppfOver.toScheme B S hS).map f).imageι = (BigFppfOver.toScheme B S hS).map f
-    rw [Scheme.Hom.toImage_imageι]
+    rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   refine ⟨Over.mk (qI ≫ V.hom), Over.homMk qI, Over.homMk lI (by
     change lI ≫ (qI ≫ V.hom) = A.hom
     rw [← Category.assoc, hlI, f.w]), eqToIso (by rfl), ?_, ?_⟩
@@ -507,7 +509,7 @@ dominant underlying morphism of schemes. -/
 private lemma isSchemeTheoreticallyDominant_of_schemeTheoreticImageSubfunctor_yoneda_eq_top
     {A V : BigFppfOver B S hS} (f : A ⟶ V)
     (htop : schemeTheoreticImageSubfunctor B S hS (yoneda.map f) = ⊤) :
-    IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f) := by
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f) := by
   classical
   obtain ⟨R, q, l, e, hq, hlq⟩ := exists_schemeImage_site B S hS f
   have hqClosed : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) := by
@@ -532,17 +534,17 @@ private lemma isSchemeTheoreticallyDominant_of_schemeTheoreticImageSubfunctor_yo
   have : IsSplitEpi ((BigFppfOver.toScheme B S hS).map q) :=
     IsSplitEpi.mk' ⟨(BigFppfOver.toScheme B S hS).map a, hqa⟩
   have hkerq : ((BigFppfOver.toScheme B S hS).map q).ker = ⊥ :=
-    IsClosedImmersion.isIso_iff_ker_eq_bot.mp
+    AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mp
       (isIso_of_mono_of_isSplitEpi ((BigFppfOver.toScheme B S hS).map q))
   refine ⟨?_⟩
-  rw [← hkerq, hq, Scheme.Hom.ker_comp_of_isIso, Scheme.Hom.imageι,
-    Scheme.IdealSheafData.ker_subschemeι]
+  rw [← hkerq, hq, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, AlgebraicGeometry.Scheme.Hom.imageι,
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
 
 /-- A morphism of the site whose underlying morphism of schemes is scheme-theoretically dominant
 has scheme-theoretic image everything. -/
 private lemma schemeTheoreticImageSubfunctor_yoneda_eq_top_of_isSchemeTheoreticallyDominant
     {A V : BigFppfOver B S hS} (f : A ⟶ V)
-    (hdom : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f)) :
+    (hdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f)) :
     schemeTheoreticImageSubfunctor B S hS (yoneda.map f) = ⊤ := by
   classical
   obtain ⟨R, j, hj, heq⟩ := exists_closedImmersion_range B S hS
@@ -559,10 +561,10 @@ private lemma schemeTheoreticImageSubfunctor_yoneda_eq_top_of_isSchemeTheoretica
   have hle : ((BigFppfOver.toScheme B S hS).map j).ker ≤
       ((BigFppfOver.toScheme B S hS).map f).ker := by
     rw [← hcompSite, (BigFppfOver.toScheme B S hS).map_comp]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
   rw [hdom.ker_eq_bot, le_bot_iff] at hle
   have : IsIso j := (isIso_iff_of_reflects_iso j (BigFppfOver.toScheme B S hS)).mp
-    (IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hle)
+    (AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hle)
   rw [heq]
   have : IsIso (yoneda.map j) := Functor.map_isIso _ _
   exact @Subfunctor.range_eq_top _ _ _ _ (yoneda.map j) (IsIso.epi_of_iso _)
@@ -582,7 +584,7 @@ vanishes, that closed immersion is an isomorphism. -/
 lemma schemeTheoreticImageSubfunctor_yoneda_eq_top_iff {A V : BigFppfOver B S hS}
     (f : A ⟶ V) :
     schemeTheoreticImageSubfunctor B S hS (yoneda.map f) = ⊤ ↔
-      IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f) :=
+      AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map f) :=
   ⟨isSchemeTheoreticallyDominant_of_schemeTheoreticImageSubfunctor_yoneda_eq_top B S hS f,
     schemeTheoreticImageSubfunctor_yoneda_eq_top_of_isSchemeTheoreticallyDominant B S hS f⟩
 
@@ -594,7 +596,7 @@ lemma schemeTheoreticImageSubfunctor_preimage_eq_top_iff
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U : Subfunctor X}
     (hU : IsOpenImmersion B S hS U.ι) {V : BigFppfOver B S hS} (φ : yoneda.obj V ⟶ X) :
     schemeTheoreticImageSubfunctor B S hS (U.preimage φ).ι = ⊤ ↔
-      IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map (hU.rep.snd φ)) := by
+      AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map (hU.rep.snd φ)) := by
   have hepi : Subfunctor.range (preimageIso B S hS U hU.rep φ).hom = ⊤ :=
     @Subfunctor.range_eq_top _ _ _ _ _ (IsIso.epi_of_iso _)
   have hrange : Subfunctor.range ((U.preimage φ).ι) =
@@ -654,7 +656,7 @@ lemma forall_mono_c_iff_forall_isSchemeTheoreticallyDominant
     (hU : IsOpenImmersion B S hS U.ι) :
     (∀ V : SmallEtale B S hS X,
         Mono ((BigFppfOver.toScheme B S hS).map (hU.rep.snd V.obj.hom)).c) ↔
-      ∀ V : SmallEtale B S hS X, IsSchemeTheoreticallyDominant
+      ∀ V : SmallEtale B S hS X, AlgebraicGeometry.IsSchemeTheoreticallyDominant
         ((BigFppfOver.toScheme B S hS).map (hU.rep.snd V.obj.hom)) := by
   constructor
   · intro h V
@@ -684,3 +686,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

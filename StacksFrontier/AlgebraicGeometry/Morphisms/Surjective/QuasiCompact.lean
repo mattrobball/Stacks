@@ -30,36 +30,39 @@ compact open upstairs with the same image.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `f` is surjective and `f ≫ q` is quasi-compact, then `q` is quasi-compact. -/
 @[stacks 04ZD, ega "IV 1.1.3"]
-public theorem quasiCompact_of_comp_surjective {X Y Z : Scheme.{u}}
-    (f : X ⟶ Y) (q : Y ⟶ Z) [Surjective f] [QuasiCompact (f ≫ q)] :
-    QuasiCompact q := by
+public theorem quasiCompact_of_comp_surjective {X Y Z : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (q : Y ⟶ Z) [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.QuasiCompact (f ≫ q)] :
+    AlgebraicGeometry.QuasiCompact q := by
   refine ⟨fun U hU hc => ?_⟩
-  simpa [Scheme.Hom.comp_base, Set.preimage_comp, Set.image_preimage_eq_inter_range,
-    range_eq_univ] using
-    (QuasiCompact.isCompact_preimage (f := f ≫ q) U hU hc).image f.continuous
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_base, Set.preimage_comp, Set.image_preimage_eq_inter_range,
+    AlgebraicGeometry.range_eq_univ] using
+    (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := f ≫ q) U hU hc).image f.continuous
 
 /-- Quasi-compactness of a morphism of schemes descends along an open,
 surjective morphism of target schemes. -/
 @[stacks 04ZE]
 public theorem quasiCompact_of_isOpenMap_surjective_baseChange
-    {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
-    (hopen : IsOpenMap g.base) [Surjective g]
-    [QuasiCompact (pullback.snd f g)] : QuasiCompact f := by
+    {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y)
+    (hopen : IsOpenMap g.base) [AlgebraicGeometry.Surjective g]
+    [AlgebraicGeometry.QuasiCompact (pullback.snd f g)] : AlgebraicGeometry.QuasiCompact f := by
   refine ⟨fun V hVopen hVcompact => ?_⟩
   obtain ⟨W, hWcompact, hWimage⟩ :=
     hopen.exists_opens_image_eq_of_prespectralSpace g.continuous (fun y _ => g.surjective y)
       hVopen hVcompact
-  rw [← hWimage, ← Scheme.image_preimage_eq_of_isPullback
+  rw [← hWimage, ← AlgebraicGeometry.Scheme.image_preimage_eq_of_isPullback
     (IsPullback.of_isLimit (pullbackIsPullback f g)).flip]
-  exact (QuasiCompact.isCompact_preimage (f := pullback.snd f g) W W.is_open' hWcompact).image
+  exact (AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := pullback.snd f g) W W.is_open' hWcompact).image
     (pullback.fst f g).continuous
 
 end AlgebraicGeometry
+end Stacks

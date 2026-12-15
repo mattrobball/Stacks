@@ -77,9 +77,10 @@ homological-algebra step inside the proof of [Stacks, Tag 07LG], which is
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 
 universe u
 
@@ -94,7 +95,7 @@ variable (K : CochainComplex (CosimplicialObject AddCommGrpCat.{u}) ℕ)
 every cosimplicial degree: the row `b` of `Crystalline.cosimplicialRowComplex` evaluates each
 cosimplicial group at `⦋b⦌`, and a constant one takes the same value in every degree. -/
 public theorem cosimplicialRowComplex_constantCosimplicialCochainComplex (b : ℕ) :
-    cosimplicialRowComplex (constantCosimplicialCochainComplex.obj R) b = R := rfl
+    cosimplicialRowComplex (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) b = R := rfl
 
 /-! ### The columns of the comparison object resolve their degree-zero terms -/
 
@@ -112,20 +113,20 @@ group on `R^a`, which is exact in every positive degree by
 in a degree of the image of the embedding, and in a negative degree the term itself vanishes. -/
 public theorem exactAt_constCosimplicialDoubleComplex_X (a : ℤ) {q : ℤ} (hq : q ≠ 0) :
     ((cosimplicialDoubleComplexFunctor.obj
-      (constantCosimplicialCochainComplex.obj R)).X a).ExactAt q := by
+      (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).X a).ExactAt q := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   by_cases ha : ∃ n : ℕ, (n : ℤ) = a
   · obtain ⟨n, rfl⟩ := ha
     refine IsZero.of_iso ?_
       ((HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.up ℤ) q).mapIso
-        (cosimplicialDoubleComplexColumnIso (constantCosimplicialCochainComplex.obj R) n))
+        (cosimplicialDoubleComplexColumnIso (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) n))
     by_cases hq0 : 0 ≤ q
     · lift q to ℕ using hq0
       refine IsZero.of_iso ?_
-        ((constantAlternatingCofaceMapComplex (R.X n)).extendHomologyIso
+        ((AlgebraicTopology.constantAlternatingCofaceMapComplex (R.X n)).extendHomologyIso
           ComplexShape.embeddingUpNat (j := q) (j' := (q : ℤ)) rfl)
       rw [← HomologicalComplex.exactAt_iff_isZero_homology]
-      exact constantAlternatingCofaceMapComplex_exactAt_of_ne_zero (R.X n) q
+      exact AlgebraicTopology.constantAlternatingCofaceMapComplex_exactAt_of_ne_zero (R.X n) q
         (by exact_mod_cast hq)
     · exact ShortComplex.isZero_homology_of_isZero_X₂ (_ : ShortComplex AddCommGrpCat.{u})
         (HomologicalComplex.isZero_extend_X _ ComplexShape.embeddingUpNat q
@@ -142,14 +143,14 @@ In the Moore complex of a constant cosimplicial object `d⁰ = δ⁰ - δ¹ = 0`
 `ℤ` conjugates it by the identifications of the terms. -/
 public theorem constCosimplicialDoubleComplex_X_d_zero_one (a : ℤ) :
     ((cosimplicialDoubleComplexFunctor.obj
-      (constantCosimplicialCochainComplex.obj R)).X a).d 0 1 = 0 := by
+      (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).X a).d 0 1 = 0 := by
   by_cases ha : ∃ n : ℕ, (n : ℤ) = a
   · obtain ⟨n, rfl⟩ := ha
     refine StacksDraft.TotalRowComparison.d_eq_zero_of_iso
-      (cosimplicialDoubleComplexColumnIso (constantCosimplicialCochainComplex.obj R) n) 0 1 ?_
+      (cosimplicialDoubleComplexColumnIso (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) n) 0 1 ?_
     have h0 : ((alternatingCofaceMapComplex AddCommGrpCat.{u}).obj
-        ((constantCosimplicialCochainComplex.obj R).X n)).d 0 1 = 0 :=
-      constantAlternatingCofaceMapComplex_d_zero_one (R.X n)
+        ((AlgebraicTopology.constantCosimplicialCochainComplex.obj R).X n)).d 0 1 = 0 :=
+      AlgebraicTopology.constantAlternatingCofaceMapComplex_d_zero_one (R.X n)
     rw [HomologicalComplex.extend_d_eq _ ComplexShape.embeddingUpNat
       (i := 0) (j := 1) (show ComplexShape.embeddingUpNat.f 0 = (0 : ℤ) from rfl)
       (show ComplexShape.embeddingUpNat.f 1 = (1 : ℤ) from rfl), h0, zero_comp, comp_zero]
@@ -160,7 +161,7 @@ public theorem constCosimplicialDoubleComplex_X_d_zero_one (a : ℤ) :
 quadrant. -/
 public theorem diagonalFinite_constCosimplicialDoubleComplex :
     DiagonalFinite (cosimplicialDoubleComplexFunctor.obj
-      (constantCosimplicialCochainComplex.obj R)) :=
+      (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)) :=
   StacksDraft.TotalRowComparison.diagonalFinite_of_bounded _ 0
     (fun a _ hb => isZero_cosimplicialDoubleComplex_X_X_of_neg _ a hb)
     (fun _ ha => isZero_cosimplicialDoubleComplex_X_of_neg _ ha)
@@ -170,7 +171,7 @@ vanish there, by `Crystalline.isZero_cosimplicialDoubleComplex_flip_X_X_of_neg`.
 hypothesis of `Crystalline.cosimplicialDoubleComplexRowComparisonHomologyIso`, although stated
 over all of `ℤ`, only ever has content for a `b` in the image of `ℕ`. -/
 public theorem quasiIso_flipMap_cosimplicialDoubleComplexFunctor_map_of_neg
-    (rho : K ⟶ constantCosimplicialCochainComplex.obj R) {b : ℤ} (hb : b < 0) :
+    (rho : K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R) {b : ℤ} (hb : b < 0) :
     QuasiIso ((StacksDraft.TotalRowComparison.flipMap
       (cosimplicialDoubleComplexFunctor.map rho)).f b) := by
   have h (L : CochainComplex (CosimplicialObject AddCommGrpCat.{u}) ℕ) :
@@ -208,7 +209,7 @@ The rows indexed by a negative integer need no hypothesis of their own: both sid
 a quasi-isomorphism; `hrows` is stated over all of `ℤ` only because that is the index the flip of
 the double complex uses. -/
 public def cosimplicialDoubleComplexRowComparisonHomologyIso
-    (rho : K ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (hcol : ∀ n : ℕ, 0 < n → ∀ j : ℕ,
       IsZero (((alternatingCofaceMapComplex AddCommGrpCat.{u}).obj (K.X n)).homology j))
     (hrows : ∀ b : ℤ, QuasiIso ((StacksDraft.TotalRowComparison.flipMap
@@ -231,3 +232,4 @@ public def cosimplicialDoubleComplexRowComparisonHomologyIso
 end Crystalline
 
 end
+end Stacks

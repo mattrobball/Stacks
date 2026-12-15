@@ -51,17 +51,19 @@ form, in which the cokernel is annihilated as a sheaf of modules.
 * [Stacks Project, Tag 0B4N](https://stacks.math.columbia.edu/tag/0B4N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Scheme.commRingRingCatSheafObj HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] (X : Scheme.{u}) (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- An element of the base ring annihilating a sheaf of modules on `X` annihilates its global
 sections. -/
@@ -101,10 +103,10 @@ theorem exists_submodule_firstCohomologySheaf_smul_eq_zero (d : A)
   let u : Scheme.sectionsFunctor X ⟶ (Scheme.sectionsFunctor X).rightDerived 0 :=
     (Scheme.sectionsFunctor X).toRightDerivedZero
   let δ : globalSectionsAsBaseModule X f C →ₗ[A] firstCohomologySheafAsBaseModule X f F :=
-    ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
+    ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
       (u.app C ≫ δ')).hom
   let φ : firstCohomologySheafAsBaseModule X f F →ₗ[A] firstCohomologySheafAsBaseModule X f G :=
-    ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
+    ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom).map
       (((Scheme.sectionsFunctor X).rightDerived 1).map Φ)).hom
   have e2 : LinearMap.range δ'.hom
       = LinearMap.ker (((Scheme.sectionsFunctor X).rightDerived 1).map Φ).hom :=
@@ -127,3 +129,4 @@ theorem exists_submodule_firstCohomologySheaf_smul_eq_zero (d : A)
 end AlgebraicGeometry
 
 end
+end Stacks

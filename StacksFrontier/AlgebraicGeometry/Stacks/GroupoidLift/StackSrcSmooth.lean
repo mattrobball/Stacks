@@ -29,19 +29,21 @@ The lifting problem is posed through
 * `AlgebraicGeometry.Stack.GroupoidLift.stackGroupoid_srcFormallySmooth`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 section Lift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒜 ℬ : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {g : 𝒜 ⟶ ℬ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒜 ℬ : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)} {g : 𝒜 ⟶ ℬ}
 
 /-- **Formal smoothness on objects, without chosen pullbacks.** For a first-order thickening
 `i : U ⟶ U'` of affines, an object `x` over `U` and a morphism `ψ : g(x) ⟶ y'` over `i`, there
@@ -50,55 +52,55 @@ are a morphism `β : x ⟶ x'` over `i` and a morphism `γ' : g(x') ⟶ y'` over
 theorem IsFormallySmoothOnObjects.exists_lift_of_obj_eq
     (hg : IsFormallySmoothOnObjects B S hS 𝒜 ℬ g)
     {U U' : BigFppfOver B S hS} (i : U ⟶ U')
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hU' : IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U'))
     (hi : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map i))
     {x : 𝒜.val.obj} (hx : 𝒜.val.p.obj x = U) {y' : ℬ.val.obj} (hy' : ℬ.val.p.obj y' = U')
-    (ψ : (CatFiberedInGroupoids.homFunctor g).obj x ⟶ y') [ℬ.val.p.IsHomLift i ψ] :
+    (ψ : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj x ⟶ y') [ℬ.val.p.IsHomLift i ψ] :
     ∃ (x' : 𝒜.val.obj) (_ : 𝒜.val.p.obj x' = U') (β : x ⟶ x') (_ : 𝒜.val.p.IsHomLift i β)
-      (γ' : (CatFiberedInGroupoids.homFunctor g).obj x' ⟶ y')
+      (γ' : (CategoryTheory.CatFiberedInGroupoids.homFunctor g).obj x' ⟶ y')
       (_ : ℬ.val.p.IsHomLift (𝟙 U') γ'),
-      (CatFiberedInGroupoids.homFunctor g).map β ≫ γ' = ψ := by
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g).map β ≫ γ' = ψ := by
   have : 𝒜.val.p.IsFibered := 𝒜.isFiberedInGroupoids.isFibered
   have : ℬ.val.p.IsFibered := ℬ.isFiberedInGroupoids.isFibered
-  let F := CatFiberedInGroupoids.homFunctor g
-  have hF := CatFiberedInGroupoids.homFunctor_comp_p g
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor g
+  have hF := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g
   let x₀ : 𝒜.val.p.Fiber U := ⟨x, hx⟩
   let y₀ : ℬ.val.p.Fiber U' := ⟨y', hy'⟩
   have := ℬ.isFiberedInGroupoids.isStronglyCartesian_homLift i ψ
   have hψ : ℬ.val.p.IsCartesian i ψ := inferInstance
-  let γ := Functor.fiberIsoOfCartesian (p := ℬ.val.p)
-    (z := (Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U).obj x₀)
-    (z' := Functor.pullbackFiber ℬ.val.p y₀ i) i ψ
+  let γ := CategoryTheory.Functor.fiberIsoOfCartesian (p := ℬ.val.p)
+    (z := (CategoryTheory.Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U).obj x₀)
+    (z' := CategoryTheory.Functor.pullbackFiber ℬ.val.p y₀ i) i ψ
     (Functor.IsPreFibered.pullbackMap y₀.property i) hψ
     (Functor.IsPreFibered.pullbackMap.IsCartesian y₀.property i)
   obtain ⟨x', β, γ', hsq⟩ := hg U U' i hU hU' hi x₀ y₀ γ
   have hc : ℬ.val.p.IsCartesian i (F.map (Functor.IsPreFibered.pullbackMap x'.property i)) :=
     @Functor.IsStronglyCartesian.isCartesian_of_isStronglyCartesian _ _ _ _ _ _ _ _ _ _ _
-      (CatFiberedInGroupoids.isStronglyCartesian_map g i
+      (CategoryTheory.CatFiberedInGroupoids.isStronglyCartesian_map g i
         (Functor.IsPreFibered.pullbackMap x'.property i))
   let pbF := Functor.IsPreFibered.pullbackMap
-    ((Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U').obj x').property i
+    ((CategoryTheory.Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U').obj x').property i
   let pbX := Functor.IsPreFibered.pullbackMap x'.property i
   let pbY := Functor.IsPreFibered.pullbackMap y₀.property i
-  let comp := Functor.fiberIsoOfCartesian (p := ℬ.val.p)
+  let comp := CategoryTheory.Functor.fiberIsoOfCartesian (p := ℬ.val.p)
     (z :=
-      Functor.pullbackFiber ℬ.val.p ((Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U').obj x') i)
+      CategoryTheory.Functor.pullbackFiber ℬ.val.p ((CategoryTheory.Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U').obj x') i)
     (z' :=
-      (Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U).obj (Functor.pullbackFiber 𝒜.val.p x' i))
+      (CategoryTheory.Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U).obj (CategoryTheory.Functor.pullbackFiber 𝒜.val.p x' i))
     i pbF (F.map pbX) (Functor.IsPreFibered.pullbackMap.IsCartesian _ i) hc
   let fI {V : BigFppfOver B S hS} := (Functor.Fiber.fiberInclusion (p := ℬ.val.p) (S := V))
-  let mU := Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U
+  let mU := CategoryTheory.Functor.Fiber.mapOfComp 𝒜.val.p ℬ.val.p F hF U
   have hhom : fI.map comp.hom ≫ F.map pbX = pbF :=
-    Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   have hγ : fI.map γ.hom ≫ pbY = ψ :=
-    Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
+    CategoryTheory.Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
   let fA := Functor.Fiber.fiberInclusion (p := 𝒜.val.p) (S := U)
   have h1 : (fI.map comp.hom ≫ fI.map (mU.map β.hom) ≫ fI.map γ.hom) ≫ pbY =
       pbF ≫ fI.map γ'.hom := by
     have h := congrArg (fun f => Functor.Fiber.fiberInclusion.map f ≫ pbY) hsq
     simp only [Functor.map_comp, Category.assoc] at h
-    exact h.trans (Functor.pullbackFiberHom_fac (p := ℬ.val.p) γ'.hom i)
+    exact h.trans (CategoryTheory.Functor.pullbackFiberHom_fac (p := ℬ.val.p) γ'.hom i)
   have hββ : fA.map β.hom ≫ fA.map β.inv ≫ pbX = pbX :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ pbX) ((fA.map_comp _ _).symm.trans
       ((congrArg fA.map β.hom_inv_id).trans (fA.map_id _)))).trans (Category.id_comp _))
@@ -126,9 +128,9 @@ end Lift
 
 namespace GroupoidLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
 
@@ -188,3 +190,4 @@ end GroupoidLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

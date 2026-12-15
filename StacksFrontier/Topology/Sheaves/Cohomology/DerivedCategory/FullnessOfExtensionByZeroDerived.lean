@@ -33,7 +33,7 @@ by zero `j_! : Mod(𝒪|_U) ⥤ Mod(𝒪)` is left adjoint to restriction `j^*` 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 
@@ -57,8 +57,8 @@ def fullyFaithful_mapDerivedCategory_of_isIso_unit (F : C₁ ⥤ C₂) [F.Additi
   letI θ : F.mapDerivedCategory ⋙ G.mapDerivedCategory ≅ 𝟭 (DerivedCategory C₁) :=
     mapDerivedCategoryCompIso F G ≪≫ mapDerivedCategoryCongr (asIso adj.unit).symm ≪≫
       Stacks.Homology.mapDerivedCategoryIdIso
-  letI := (Adjunction.mapDerivedCategory adj).isIso_unit_of_iso θ
-  (Adjunction.mapDerivedCategory adj).fullyFaithfulLOfIsIsoUnit
+  letI := (CategoryTheory.Adjunction.mapDerivedCategory adj).isIso_unit_of_iso θ
+  (CategoryTheory.Adjunction.mapDerivedCategory adj).fullyFaithfulLOfIsIsoUnit
 
 /-- An exact left adjoint with exact right adjoint and invertible unit is full on unbounded
 derived categories. -/
@@ -93,7 +93,7 @@ def fullyFaithful_jShriek_mapDerivedCategory (U : Opens T) :
     (jShriek U O).mapDerivedCategory.FullyFaithful :=
   letI := isIso_jShriekAdjunction_unit U O
   fullyFaithful_mapDerivedCategory_of_isIso_unit (jShriek U O) (jStar U O)
-    (jShriekAdjunction U O)
+    (ExtensionByZeroModules.jShriekAdjunction U O)
 
 /-- Extension by zero along an open is full on unbounded derived categories. -/
 theorem full_jShriek_mapDerivedCategory (U : Opens T) :

@@ -18,31 +18,34 @@ is the counit of the isomorphism `b ∣_ U` at `L|_{b⁻¹(U)} ≅ 𝒪`, which 
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
 open VectorBundleCodimensionOne
 
 /-- **The counit of `b^* ⊣ b_*` is invertible on stalks over the locus where `b` is an
 isomorphism**, at a quasi-coherent module trivial over that locus. -/
-theorem isIso_stalk_counit_of_isIso_morphismRestrict {X Y : Scheme.{u}} (b : X ⟶ Y)
-    [QuasiCompact b] [QuasiSeparated b] (U : Y.Opens) [IsIso (b ∣_ U)] (L : X.Modules)
+theorem isIso_stalk_counit_of_isIso_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact b] [AlgebraicGeometry.QuasiSeparated b] (U : Y.Opens) [IsIso (b ∣_ U)] (L : X.Modules)
     [L.IsQuasicoherent]
-    (eU : (Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj L ≅ SheafOfModules.unit _)
+    (eU : (AlgebraicGeometry.Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj L ≅ SheafOfModules.unit _)
     (x : X) (hx : x ∈ b ⁻¹ᵁ U) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((PresheafOfModules.toPresheaf X.ringCatSheaf.obj).map
-        ((Scheme.Modules.pullbackPushforwardAdjunction b).counit.app L).val)) := by
-  have H : IsPullback (b ⁻¹ᵁ U).ι (b ∣_ U) b U.ι := (isPullback_morphismRestrict b U).flip
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b).counit.app L).val)) := by
+  have H : IsPullback (b ⁻¹ᵁ U).ι (b ∣_ U) b U.ι := (AlgebraicGeometry.isPullback_morphismRestrict b U).flip
   have hc : IsIso (b ∣_ U).toLRSHom.toHom.c := inferInstance
   have hu := isIso_unit_app_unit_of_isIso_c (b ∣_ U) hc
   have h1 := isIso_counit_app_of_iso_free (b ∣_ U) hu
-    ((Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj L) PUnit
+    ((AlgebraicGeometry.Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj L) PUnit
     (eU ≪≫ (coproductUniqueIso (fun _ : PUnit => SheafOfModules.unit _)).symm)
   have h2 := isIso_pullback_map_counit_of_isPullback H L h1
   exact isIso_stalk_of_isIso_pullback_map (b ⁻¹ᵁ U).ι _ h2 ⟨x, hx⟩
 
 end AlgebraicGeometry.DualizingDivisor
+end Stacks

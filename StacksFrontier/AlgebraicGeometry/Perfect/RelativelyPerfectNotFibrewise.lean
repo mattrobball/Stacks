@@ -48,13 +48,15 @@ local ring would force the ring to be regular, hence a domain, and `ε² = 0`.
 * [Stacks Project, Lemma 36.35.4 (Tag 0DI3)](https://stacks.math.columbia.edu/tag/0DI3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section SingleObject
 
@@ -63,10 +65,10 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **A coherent module placed in cohomological degree zero lies in `D^b_Coh(𝒪_X)`.** Its
 cohomology is the module itself in degree zero and zero in every other degree, so it is bounded
 on both sides, and the zero module is coherent. -/
-public theorem derivedCategoryBBounded_singleFunctor_obj (X : Scheme.{u})
-    (F : OXMod.{u, u} X.toRingedSpace) (hF : F.IsCoherent) :
+public theorem derivedCategoryBBounded_singleFunctor_obj (X : AlgebraicGeometry.Scheme.{u})
+    (F : OXMod.{u, u} X.toRingedSpace) (hF : (Root.SheafOfModules.IsCoherent F)) :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+      (fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F) := by
   have e : ∀ i : ℤ, (DerivedCategory.homologyFunctor (OXMod.{u, u} X.toRingedSpace) i).obj
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X.toRingedSpace) 0).obj F) ≅
@@ -80,10 +82,10 @@ public theorem derivedCategoryBBounded_singleFunctor_obj (X : Scheme.{u})
   by_cases hn : n = 0
   · subst hn
     exact ObjectProperty.prop_of_iso
-      (P := fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+      (P := fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
       (e 0 ≪≫ HomologicalComplex.singleObjHomologySelfIso _ _ _).symm hF
   · exact ObjectProperty.prop_of_isZero
-      (P := fun M : OXMod.{u, u} X.toRingedSpace => M.IsCoherent) (hzero n hn)
+      (P := fun M : OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)) (hzero n hn)
 
 end SingleObject
 
@@ -91,14 +93,14 @@ end SingleObject
 
 /-- The structure morphism `Spec k[ε] ⟶ Spec k` of the dual numbers over a field. -/
 public def dualNumberStructureMap (k : Type u) [Field k] :
-    Spec (CommRingCat.of (DualNumber k)) ⟶ Spec (CommRingCat.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
+    AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
 
 /-- `Spec k[ε] ⟶ Spec k` is locally of finite presentation: the dual numbers are a finitely
 presented `k`-algebra, by `AlgebraicGeometry.finitePresentation_dualNumber`. -/
 public instance locallyOfFinitePresentation_dualNumberStructureMap (k : Type u) [Field k] :
-    LocallyOfFinitePresentation (dualNumberStructureMap k) := by
-  rw [dualNumberStructureMap, LocallyOfFinitePresentation.SpecMap_iff]
+    AlgebraicGeometry.LocallyOfFinitePresentation (dualNumberStructureMap k) := by
+  rw [dualNumberStructureMap, AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
   exact RingHom.finitePresentation_algebraMap.2 (finitePresentation_dualNumber k)
 
 section Witness
@@ -108,8 +110,8 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **The residue field of the dual numbers, sheafified and placed in degree zero.** This is the
 object of `D(𝒪_{Spec k[ε]})` which is `Spec k`-perfect without being perfect. -/
 public def dualNumberResidueComplex (k : Type u) [Field k] :
-    DerivedCategory (OXMod.{u, u} (Spec (CommRingCat.of (DualNumber k))).toRingedSpace) :=
-  (tilde.functor (CommRingCat.of (DualNumber k))).mapDerivedCategory.obj
+    DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace) :=
+  (AlgebraicGeometry.tilde.functor (CommRingCat.of (DualNumber k))).mapDerivedCategory.obj
     ((DerivedCategory.singleFunctor (ModuleCat.{u} (CommRingCat.of (DualNumber k))) 0).obj
       (ModuleCat.of _ (IsLocalRing.ResidueField (DualNumber k))))
 
@@ -117,23 +119,23 @@ public def dualNumberResidueComplex (k : Type u) [Field k] :
 finite module over a Noetherian ring, placed in a single degree. -/
 public theorem derivedCategoryBBounded_dualNumberResidueComplex (k : Type u) [Field k] :
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : OXMod.{u, u} (Spec (CommRingCat.of (DualNumber k))).toRingedSpace =>
-        M.IsCoherent)
+      (fun M : OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace =>
+        (Root.SheafOfModules.IsCoherent M))
       (dualNumberResidueComplex k) := by
   obtain ⟨hb, hc⟩ := derivedCategoryBBounded_singleFunctor_obj
-    (Spec (CommRingCat.of (DualNumber k)))
-    ((tilde.functor (CommRingCat.of (DualNumber k))).obj
+    (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)))
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of (DualNumber k))).obj
       (ModuleCat.of _ (IsLocalRing.ResidueField (DualNumber k))))
     (CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_tilde _))
-  have e := (((tilde.functor (CommRingCat.of (DualNumber k))).mapDerivedCategorySingleFunctor
+  have e := (((AlgebraicGeometry.tilde.functor (CommRingCat.of (DualNumber k))).mapDerivedCategorySingleFunctor
     0).app (ModuleCat.of _ (IsLocalRing.ResidueField (DualNumber k)))).symm
   refine ⟨DerivedCategoryB.isBounded_of_iso e hb, fun i => ?_⟩
   exact ObjectProperty.prop_of_iso
-    (P := fun M : OXMod.{u, u} (Spec (CommRingCat.of (DualNumber k))).toRingedSpace =>
-      M.IsCoherent)
+    (P := fun M : OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace =>
+      (Root.SheafOfModules.IsCoherent M))
     ((DerivedCategory.homologyFunctor
-      (OXMod.{u, u} (Spec (CommRingCat.of (DualNumber k))).toRingedSpace) i).mapIso e) (hc i)
+      (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace) i).mapIso e) (hc i)
 
 /-- **Stacks 0DI1, the closing warning.** Over a field, relative perfectness is not perfectness
 on the fibres: the residue field of the dual numbers, sheafified and placed in degree zero, is
@@ -148,13 +150,13 @@ module in degree zero. The second is Stacks 08EB,
 @[stacks 0DI1 "relative perfectness over a field is not perfectness on the fibres"]
 public theorem isPerfectRelativeTo_dualNumberResidueComplex_and_not_isPerfect (k : Type u)
     [Field k] :
-    (dualNumberStructureMap k).IsPerfectRelativeTo
+    (Scheme.Hom.IsPerfectRelativeTo (dualNumberStructureMap k)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of k)).toRingedSpace
             (dualNumberStructureMap k).base))
-        (dualNumberResidueComplex k) ∧
+        (dualNumberResidueComplex k)) ∧
       ¬ Stacks.Cohomology.PerfectComplexes.IsPerfect
-          (X := (Spec (CommRingCat.of (DualNumber k))).toRingedSpace)
+          (X := (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace)
           (dualNumberResidueComplex k) := by
   refine ⟨(isPerfectRelativeTo_canonical_iff_boundedCoherent k (dualNumberStructureMap k)
     (dualNumberResidueComplex k)).2 (derivedCategoryBBounded_dualNumberResidueComplex k),
@@ -171,7 +173,7 @@ public theorem not_isZero_dualNumberResidueComplex (k : Type u) [Field k] :
     ¬ IsZero (dualNumberResidueComplex k) := fun h =>
   (isPerfectRelativeTo_dualNumberResidueComplex_and_not_isPerfect k).2
     (RingedSpace.isPerfect_of_isZero.{u, u + 1}
-      (X := (Spec (CommRingCat.of (DualNumber k))).toRingedSpace) h)
+      (X := (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace) h)
 
 /-- **The subcategory of Stacks 0DI3 is not the zero subcategory.** The structure morphism
 `Spec k[ε] ⟶ Spec k` is flat and locally of finite presentation, and the `Spec k`-perfect objects
@@ -190,11 +192,11 @@ facts together should use
 This is not a clause of Stacks 0DI3 and carries no attribute. -/
 public theorem exists_not_isZero_isPerfectRelativeTo_dualNumber (k : Type u) [Field k] :
     ∃ E : DerivedCategory
-        (OXMod.{u, u} (Spec (CommRingCat.of (DualNumber k))).toRingedSpace),
+        (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))).toRingedSpace),
       ¬ IsZero E ∧
         Scheme.Hom.isPerfectRelativeTo (dualNumberStructureMap k)
           (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-            (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace
+            (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of k)).toRingedSpace
               (dualNumberStructureMap k).base)) E :=
   ⟨dualNumberResidueComplex k, not_isZero_dualNumberResidueComplex k,
     (isPerfectRelativeTo_dualNumberResidueComplex_and_not_isPerfect k).1⟩
@@ -204,3 +206,4 @@ end Witness
 end AlgebraicGeometry
 
 end
+end Stacks

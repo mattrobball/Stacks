@@ -50,18 +50,20 @@ at `v := u + 1`.
 * [Stacks Project, Tag 098X](https://stacks.math.columbia.edu/tag/098X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
-  [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)]
+  [AlgebraicGeometry.IsAffine X.obj] [AlgebraicGeometry.IsAffine Z.obj] [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
-omit [IsClosedImmersion (B.inclusion.map i)] in
+omit [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)] in
 /-- **Base change on affine ind-étale subsites is small pro-étale base change.** Restricting an
 affine ind-étale object of `X` and then base changing it along `i` in the small pro-étale site
 of `Z` gives the same object of that site as base changing it in the affine ind-étale subsite
@@ -145,3 +147,4 @@ end
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

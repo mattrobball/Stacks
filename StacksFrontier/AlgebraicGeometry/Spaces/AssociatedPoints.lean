@@ -40,15 +40,17 @@ source are `AlgebraicGeometry.Space.IsWeaklyAssociatedPoint`,
 * [Stacks Project, Tag 0CTX](https://stacks.math.columbia.edu/tag/0CTX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
 
 /-- The set `Ass(F)` of points of an algebraic space `X` associated to an `𝒪_X`-module `F`: the
@@ -72,7 +74,7 @@ a point is associated to an `𝒪_X`-module `F` if and only if it is weakly asso
 @[stacks 0CTX "associated points on a locally Noetherian space"]
 theorem associatedPoints_eq_weaklyAssociatedPoints
     (hX : HasEtaleLocalProperty B S hS X.obj
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)) :
     (∀ (F : Modules.{u, u} B S hS X.obj X.property) (x : points B S hS X.obj),
         IsAssociatedPoint B S hS X F x ↔ IsWeaklyAssociatedPoint B S hS X F x) ∧
       (∀ F : Modules.{u, u} B S hS X.obj X.property,
@@ -86,3 +88,4 @@ theorem associatedPoints_eq_weaklyAssociatedPoints
 end AlgebraicGeometry.Space
 
 end
+end Stacks

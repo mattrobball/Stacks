@@ -108,13 +108,13 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules CategoryTheory.Sheaf
+open _root_.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules _root_.CategoryTheory.Sheaf
 
 universe w w' v u v' u'
 
 section TransposeOfComparison
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -173,20 +173,20 @@ theorem eq_pullbackTensorIso_hom_comp_of_pairing
         ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val) ≫ ((pullbackAdjPushforwardModules f).homEquiv _ _ k).val) =
       prod.map
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).homEquiv _ _ c₁))
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
             ((pullbackAdjPushforwardModules f).homEquiv _ _ c₂)) ≫
         (PreservesLimitPair.iso f.toToposHom.pushforward
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M₁)
-            (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M₂)).inv ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M₁)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O) M₂)).inv ≫
           f.toToposHom.pushforward.map
             (pairingOfTensorHom (hO := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property)
               ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
                   (M₁.val ⊗ M₂.val) ≫ g.val))) :
     k = (pullbackTensorIso f).hom.app (F, G) ≫
       ((Stacks.SheafOfModules.Tensor.sheafification X.O).map
-        (_root_.PresheafOfModules.tensorHom c₁.val c₂.val) ≫ g) := by
+        (PresheafOfModules.tensorHom c₁.val c₂.val) ≫ g) := by
   apply (pullbackTensorHomEquiv f F G N).injective
   rw [pullbackTensorHomEquiv_pullbackTensorIso_hom_comp f F G N, pullbackTensorHomEquiv_apply,
     ← Equiv.eq_symm_apply, ← Equiv.eq_symm_apply]
@@ -194,17 +194,17 @@ theorem eq_pullbackTensorIso_hom_comp_of_pairing
   rw [pullbackTensorBilinEquiv_symm_apply_coe_eq_prodMap_unit, pullbackTensorStep2_apply_coe]
   have hT : ((pullbackTensorStepTarget f F G N).symm
       ((Stacks.SheafOfModules.Tensor.sheafification X.O).map
-        (_root_.PresheafOfModules.tensorHom c₁.val c₂.val) ≫ g)).val =
-      prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₁)
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₂) ≫
+        (PresheafOfModules.tensorHom c₁.val c₂.val) ≫ g)).val =
+      prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₁)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₂) ≫
         pairingOfTensorHom (hO := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property)
           ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
               (M₁.val ⊗ M₂.val) ≫ g.val) :=
     (congrArg Subtype.val (bilinearEquivTensorSheafHom_symm_precomp
         (hA := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property) g c₁ c₂)).trans
-      (congrArg (fun q ↦ prod.map ((moduleSheafFunctor
+      (congrArg (fun q ↦ prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor
           (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₁)
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₂) ≫ q)
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c₂) ≫ q)
         (bilinearEquivTensorSheafHom_symm_apply_coe
           (hA := (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property) g))
   rw [hT]
@@ -212,15 +212,15 @@ theorem eq_pullbackTensorIso_hom_comp_of_pairing
   have h : ∀ {A : _root_.SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)}
       {M : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
       (c : (f.pullbackModules).obj A ⟶ M),
-      (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).homEquiv _ _ c) =
-      (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
           ((pullbackAdjPushforwardModules f).unit.app A) ≫
         f.toToposHom.pushforward.map
-          ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c) :=
-    fun c => (congrArg (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map c) :=
+    fun c => (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
       ((pullbackAdjPushforwardModules f).homEquiv_unit _ _ c)).trans
-      ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp _ _)
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_comp _ _)
   rw [h c₁, h c₂]
   exact (prodMap_comp_preservesLimitPair_iso_inv_map_comp f.toToposHom.pushforward _ _ _ _ _).symm
 
@@ -239,39 +239,39 @@ universe w₀ v₁ u₁ v₂ u₂
 pushforward `H` of sheaves of sets along a continuous functor `G`, the pushforward of a pairing
 `q : A ⨯ B ⟶ Z`, read through the inverse product comparison of `H`, pairs two sections over `U`
 as `q` pairs them over `G(U)`. -/
-theorem sectionsFunctor_map_preservesLimitPair_iso_inv_comp_map {C : Type u₁} [Category.{v₁} C]
+theorem _root_.Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_preservesLimitPair_iso_inv_comp_map {C : Type u₁} [Category.{v₁} C]
     {D : Type u₂} [Category.{v₂} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (G : C ⥤ D) [G.IsContinuous J K] {A B Z : Sheaf K (Type w₀)}
     [PreservesLimit (pair A B) (G.sheafPushforwardContinuous (Type w₀) J K)]
     (q : A ⨯ B ⟶ Z) (U : Cᵒᵖ) (a : A.obj.obj (G.op.obj U)) (b : B.obj.obj (G.op.obj U)) :
-    (sectionsFunctor.{w₀} J U).map
+    (Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U).map
         ((PreservesLimitPair.iso (G.sheafPushforwardContinuous (Type w₀) J K) A B).inv ≫
           (G.sheafPushforwardContinuous (Type w₀) J K).map q)
-        (Functor.prodObjMk (P := sectionsFunctor.{w₀} J U) a b) =
-      (sectionsFunctor.{w₀} K (G.op.obj U)).map q
-        (Functor.prodObjMk (P := sectionsFunctor.{w₀} K (G.op.obj U)) a b) := by
-  have hy : (sectionsFunctor.{w₀} J U).map
+        (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U) a b) =
+      (Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} K (G.op.obj U)).map q
+        (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} K (G.op.obj U)) a b) := by
+  have hy : (Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U).map
       (PreservesLimitPair.iso (G.sheafPushforwardContinuous (Type w₀) J K) A B).inv
-        (Functor.prodObjMk (P := sectionsFunctor.{w₀} J U) a b) =
-      Functor.prodObjMk (P := sectionsFunctor.{w₀} K (G.op.obj U)) a b := by
-    refine Functor.prodObjMk_ext (P := sectionsFunctor.{w₀} K (G.op.obj U)) ?_ ?_
+        (Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U) a b) =
+      Stacks.CategoryTheory.Functor.prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} K (G.op.obj U)) a b := by
+    refine Stacks.CategoryTheory.Functor.prodObjMk_ext (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} K (G.op.obj U)) ?_ ?_
     · refine Eq.trans ?_
-        (Functor.map_fst_prodObjMk (P := sectionsFunctor.{w₀} K (G.op.obj U)) a b).symm
-      refine Eq.trans (((sectionsFunctor.{w₀} J U).map_comp_apply _
+        (Stacks.CategoryTheory.Functor.map_fst_prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} K (G.op.obj U)) a b).symm
+      refine Eq.trans (((Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U).map_comp_apply _
         ((G.sheafPushforwardContinuous (Type w₀) J K).map prod.fst) _).symm) ?_
       rw [PreservesLimitPair.iso_inv_fst]
-      exact Functor.map_fst_prodObjMk (P := sectionsFunctor.{w₀} J U)
+      exact Stacks.CategoryTheory.Functor.map_fst_prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U)
         (A := (G.sheafPushforwardContinuous (Type w₀) J K).obj A)
         (B := (G.sheafPushforwardContinuous (Type w₀) J K).obj B) a b
     · refine Eq.trans ?_
-        (Functor.map_snd_prodObjMk (P := sectionsFunctor.{w₀} K (G.op.obj U)) a b).symm
-      refine Eq.trans (((sectionsFunctor.{w₀} J U).map_comp_apply _
+        (Stacks.CategoryTheory.Functor.map_snd_prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} K (G.op.obj U)) a b).symm
+      refine Eq.trans (((Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U).map_comp_apply _
         ((G.sheafPushforwardContinuous (Type w₀) J K).map prod.snd) _).symm) ?_
       rw [PreservesLimitPair.iso_inv_snd]
-      exact Functor.map_snd_prodObjMk (P := sectionsFunctor.{w₀} J U)
+      exact Stacks.CategoryTheory.Functor.map_snd_prodObjMk (P := Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U)
         (A := (G.sheafPushforwardContinuous (Type w₀) J K).obj A)
         (B := (G.sheafPushforwardContinuous (Type w₀) J K).obj B) a b
-  refine ((sectionsFunctor.{w₀} J U).map_comp_apply _ _ _).trans ?_
+  refine ((Stacks.CategoryTheory.Sheaf.sectionsFunctor.{w₀} J U).map_comp_apply _ _ _).trans ?_
   rw [hy]
   rfl
 
@@ -281,33 +281,33 @@ namespace AlgebraicGeometry.RingedSite
 
 universe uX vX uY vY w
 
-variable {X : RingedSite.{uX, vX, w}} {Y : RingedSite.{uY, vY, w}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{uX, vX, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{uY, vY, w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [Y.J.HasSheafCompose (forget AddCommGrpCat.{w})]
-  (f : HomGeneral X Y)
+  (f : Stacks.AlgebraicGeometry.RingedSite.HomGeneral X Y)
 
 /-- The comparison `AlgebraicGeometry.RingedSite.HomGeneral.pushforwardModulesToposIsoGeneral`
 of the two pushforwards of sheaves of modules is the identity on underlying sheaves of sets. -/
-theorem HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_hom_app_eq_id
-    (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_hom_app_eq_id
+    (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)).map
         (f.pushforwardModulesToposIsoGeneral.hom.app M) = 𝟙 _ :=
-  ((Sheaf.moduleSheafFunctor _).map_comp _ _).trans
+  ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor _).map_comp _ _).trans
     ((congrArg (fun t => t ≫ _)
-      (AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso
+      (Stacks.AlgebraicGeometry.RingedToposHom.moduleSheafFunctor_map_pushforwardModulesIso
         f.toRingedToposHom M)).trans (Category.id_comp _))
 
 /-- The same for the inverse comparison. -/
-theorem HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_inv_app_eq_id
-    (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_inv_app_eq_id
+    (M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)) :
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)).map
         (f.pushforwardModulesToposIsoGeneral.inv.app M) = 𝟙 _ := by
   have hcomp := congrArg
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)).map
     (f.pushforwardModulesToposIsoGeneral.hom_inv_id_app M)
   rw [Functor.map_comp, f.moduleSheafFunctor_map_pushforwardModulesToposIsoGeneral_hom_app_eq_id M,
     CategoryTheory.Functor.map_id] at hcomp
@@ -319,22 +319,22 @@ the pushforward of sheaves of modules along `f`, then transposing `c : L M ⟶ N
 with the comparison of `L` with the pullback of modules given by uniqueness of left adjoints,
 across the adjunction of Stacks 03D7 gives, on underlying sheaves of sets, the transpose of `c`
 across the given adjunction. -/
-theorem HomGeneral.moduleSheafFunctor_map_homEquiv_leftAdjointUniq_hom_app_comp
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.moduleSheafFunctor_map_homEquiv_leftAdjointUniq_hom_app_comp
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    {L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O) ⥤
-      SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)}
+    {L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O) ⥤
+      SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (adj : L ⊣ f.toRingedToposSiteHom.pushforwardTopos)
-    {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)}
-    {N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)}
+    {M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)}
+    {N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (c : L.obj M ⟶ N) :
-    (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+    (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)).map
         ((Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
           f.toRingedToposHom.toRingedToposModulesHom).homEquiv M N
           ((Adjunction.leftAdjointUniq
             (Stacks.Sheaves.RingedToposModules.pullbackAdjPushforwardModules
               f.toRingedToposHom.toRingedToposModulesHom)
             (adj.ofNatIsoRight f.pushforwardModulesToposIsoGeneral.symm)).hom.app M ≫ c)) =
-      (Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)).map
+      (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)).map
         (adj.homEquiv M N c) := by
   rw [Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_leftAdjointUniq_hom_app,
     ← Adjunction.homEquiv_unit, Adjunction.homEquiv_ofNatIsoRight_apply, Iso.symm_hom,
@@ -353,18 +353,18 @@ along the comparison of `L` with the pullback of modules given by uniqueness of 
 the hypothesis on sections identifies, through
 `Stacks.SheafOfModules.eq_pullbackTensorIso_hom_comp_of_pairing`, the transported `c₃` with the
 comparison of Stacks 03EL followed by the tensor product of the transported `c₁` and `c₂`. -/
-theorem HomGeneral.isIso_of_tensor_sections
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.HomGeneral.isIso_of_tensor_sections
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-    {L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O) ⥤
-      SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)}
+    {L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O) ⥤
+      SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (adj : L ⊣ f.toRingedToposSiteHom.pushforwardTopos)
-    {A₁ A₂ A₃ : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)}
-    {N₁ N₂ N₃ : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)}
+    {A₁ A₂ A₃ : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)}
+    {N₁ N₂ N₃ : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
     (ty : ((Stacks.SheafOfModules.Tensor.sheafTensor.{uY, vY, w, w, w}
-      (toRingedTopos Y).O).obj A₁).obj A₂ ≅ A₃)
+      (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).obj A₁).obj A₂ ≅ A₃)
     (tx : ((Stacks.SheafOfModules.Tensor.sheafTensor.{uX, vX, w, w, w}
-      (toRingedTopos X).O).obj N₁).obj N₂ ≅ N₃)
+      (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).obj N₁).obj N₂ ≅ N₃)
     (c₁ : L.obj A₁ ⟶ N₁) (c₂ : L.obj A₂ ⟶ N₂) (c₃ : L.obj A₃ ⟶ N₃)
     (ρ₁ : ∀ U : Y.Cᵒᵖ, A₁.val.obj U → N₁.val.obj (f.u.op.obj U))
     (ρ₂ : ∀ U : Y.Cᵒᵖ, A₂.val.obj U → N₂.val.obj (f.u.op.obj U))
@@ -375,10 +375,10 @@ theorem HomGeneral.isIso_of_tensor_sections
     (hc : ∀ (U : Y.Cᵒᵖ) (a : A₁.val.obj U) (b : A₂.val.obj U),
       ρ₃ U (ty.hom.val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            (toRingedTopos Y).O).unit.app (A₁.val ⊗ A₂.val)).app U (a ⊗ₜ b))) =
+            (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O).unit.app (A₁.val ⊗ A₂.val)).app U (a ⊗ₜ b))) =
         tx.hom.val.app (f.u.op.obj U)
           (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-              (toRingedTopos X).O).unit.app (N₁.val ⊗ N₂.val)).app (f.u.op.obj U)
+              (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).unit.app (N₁.val ⊗ N₂.val)).app (f.u.op.obj U)
               (ρ₁ U a ⊗ₜ ρ₂ U b)))
     (hc₁ : IsIso c₁) (hc₂ : IsIso c₂) : IsIso c₃ := by
   let f₄ := f.toRingedToposHom.toRingedToposModulesHom
@@ -386,8 +386,8 @@ theorem HomGeneral.isIso_of_tensor_sections
   let ι := Adjunction.leftAdjointUniq adj₄
     (adj.ofNatIsoRight f.pushforwardModulesToposIsoGeneral.symm)
   have hmap : ∀ {A : SheafOfModules.{w}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos Y).O)}
-      {N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O)}
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).O)}
+      {N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)}
       (c : L.obj A ⟶ N) (U : Y.Cᵒᵖ) (a : A.val.obj U),
       (adj₄.homEquiv A N (ι.hom.app A ≫ c)).val.app U a = (adj.homEquiv A N c).val.app U a :=
     fun c U a => congrArg (fun t => t.hom.app U a)
@@ -401,13 +401,13 @@ theorem HomGeneral.isIso_of_tensor_sections
       refine Eq.trans ?_ (Stacks.SheafOfModules.pairingApp_eq_map_prodObjMk_of_eq_prodMap_comp
         _ _ _ _ rfl U a b).symm
       refine Eq.trans ?_
-        (CategoryTheory.Sheaf.sectionsFunctor_map_preservesLimitPair_iso_inv_comp_map
-        (J := (toRingedTopos Y).J) (K := (toRingedTopos X).J) f.u
-        (A := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O) N₁)
-        (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (toRingedTopos X).O) N₂)
+        (Stacks.CategoryTheory.Sheaf.sectionsFunctor_map_preservesLimitPair_iso_inv_comp_map
+        (J := (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos Y).J) (K := (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).J) f.u
+        (A := Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O) N₁)
+        (B := Stacks.CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O) N₂)
         (Stacks.SheafOfModules.pairingOfTensorHom
           ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-            (toRingedTopos X).O).unit.app (N₁.val ⊗ N₂.val) ≫ tx.hom.val)) U _ _).symm
+            (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).unit.app (N₁.val ⊗ N₂.val) ≫ tx.hom.val)) U _ _).symm
       refine (Eq.trans ?_ (hc U a b)).trans ?_
       · exact (hmap c₃ U _).trans (hρ₃ U _)
       · rw [← hρ₁ U a, ← hρ₂ U b]
@@ -415,19 +415,19 @@ theorem HomGeneral.isIso_of_tensor_sections
           (congrArg₂ (fun s t => Stacks.SheafOfModules.pairingApp _
               (Stacks.SheafOfModules.pairingOfTensorHom
                 ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-                    (toRingedTopos X).O).unit.app (N₁.val ⊗ N₂.val) ≫ tx.hom.val))
+                    (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).unit.app (N₁.val ⊗ N₂.val) ≫ tx.hom.val))
                 (f.u.op.obj U) s t)
             (hmap c₁ U a).symm (hmap c₂ U b).symm))
   have hR : IsIso ((Stacks.SheafOfModules.pullbackTensorIso f₄).hom.app (A₁, A₂) ≫
-      ((Stacks.SheafOfModules.Tensor.sheafification (toRingedTopos X).O).map
-        (_root_.PresheafOfModules.tensorHom (ι.hom.app A₁ ≫ c₁).val
+      ((Stacks.SheafOfModules.Tensor.sheafification (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).map
+        (Stacks.PresheafOfModules.tensorHom (ι.hom.app A₁ ≫ c₁).val
           (ι.hom.app A₂ ≫ c₂).val) ≫ tx.hom)) := by
-    have h₂ : IsIso ((Stacks.SheafOfModules.Tensor.sheafification (toRingedTopos X).O).map
-        (_root_.PresheafOfModules.tensorHom (ι.hom.app A₁ ≫ c₁).val
+    have h₂ : IsIso ((Stacks.SheafOfModules.Tensor.sheafification (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O).map
+        (Stacks.PresheafOfModules.tensorHom (ι.hom.app A₁ ≫ c₁).val
           (ι.hom.app A₂ ≫ c₂).val)) := by
       rw [← Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map]
       exact ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{uX, vX, w, w, w}
-        (toRingedTopos X).O)).mapIso
+        (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos X).O)).mapIso
           (Iso.prod (asIso (ι.hom.app A₁ ≫ c₁)) (asIso (ι.hom.app A₂ ≫ c₂)))).isIso_hom
     exact IsIso.comp_isIso' (((Stacks.SheafOfModules.pullbackTensorIso f₄).app (A₁, A₂)).isIso_hom)
       (IsIso.comp_isIso' h₂ tx.isIso_hom)
@@ -443,14 +443,14 @@ open Stacks.Sheaves.RingedToposModules CategoryTheory.Sheaf
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 section Restriction
 
-variable [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{u}]
-  [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable [HasWeakSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) AddCommGrpCat.{u}]
+  [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The restriction to the small étale site of the scheme below `z` carries the tensor product
 of `Mod(𝒳_ét, 𝒪_𝒳)` to the tensor product sheaf of the two restrictions.
@@ -465,75 +465,75 @@ The latter is applied
 directly, with its two site instances read off
 `AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_restrictToSmallEtale` by projection,
 so that the composite unfolds definitionally. -/
-noncomputable def restrictSheafTensorIso (z : 𝒳)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso (z : 𝒳)
     (F G : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))) :
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
-        (contains_base B E h S hS p z))).O).obj
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)).obj
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) ≅
-      (restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
-        (etaleTensorSheaf B S hS p hp F G) :=
-  letI := isEquivalence_overPost B S hS p hp z
-  haveI := (isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp z).1
-  haveI := (isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp z).2
+      (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E (p.obj z).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))).O).obj
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)).obj
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) ≅
+      (Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
+        (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G) :=
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp z).1
+  haveI := (Stacks.AlgebraicGeometry.Stack.isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp z).2
   Stacks.SheafOfModules.Tensor.sheafTensorObjIso
-      (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
-        (contains_base B E h S hS p z))).O
-      ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
-      ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) ≪≫
+      (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E (p.obj z).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))).O
+      ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
+      ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) ≪≫
   (PresheafOfModules.sheafification
-      (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
+      (R := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
       (𝟙 _)).mapIso
-      ((PresheafOfModules.uliftObjSelfIso _).symm ≪≫
-        restrictModuleTensorObjIso B S hS p hp E h z F.val G.val) ≪≫
+      ((Stacks.PresheafOfModules.uliftObjSelfIso _).symm ≪≫
+        Stacks.AlgebraicGeometry.Stack.restrictModuleTensorObjIso B S hS p hp E h z F.val G.val) ≪≫
     Stacks.SheafOfModules.sheafificationRestrictScalarsPushforwardIso
-      (SmallEtale.topology E (p.obj z).left.obj (contains_base B E h S hS p z))
-      (associatedTopology B S hS p (etaleTopology B))
-      (smallEtaleInclusion B E h (p.obj z).left.obj (contains_base B E h S hS p z) ⋙
+      (Stacks.AlgebraicGeometry.SmallEtale.topology E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
+      (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B))
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B E h (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z) ⋙
         (Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv ⋙ Over.forget z)
-      (SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))
-      (localStructurePresheafIso B E h S hS p hp z (etaleTopology B)
-        (etaleTopology_le_topology B)).hom
+      (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))
+      (Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B E h S hS p hp z (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).hom
       (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-        (R := (structureSheaf B S hS p hp (etaleTopology B)
-          (etaleTopology_le_topology B)).obj) F.val G.val)
+        (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val)
 
 /-- `AlgebraicGeometry.Stack.restrictSheafTensorIso` is, after
 `Stacks.SheafOfModules.Tensor.sheafTensorObjIso`, the sheafification-adjunct of the restriction of
 the sheafification unit of `𝒳`. -/
-theorem restrictSheafTensorIso_hom_eq (z : 𝒳)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso_hom_eq (z : 𝒳)
     (F G : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B))) :
-    (restrictSheafTensorIso B E h S hS p hp z F G).hom =
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))) :
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso B E h S hS p hp z F G).hom =
       (Stacks.SheafOfModules.Tensor.sheafTensorObjIso
-          (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
-            (contains_base B E h S hS p z))).O
-          ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
-          ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G)).hom ≫
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E (p.obj z).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))).O
+          ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
+          ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G)).hom ≫
       (PresheafOfModules.sheafification
-          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
+          (R := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
           (𝟙 _)).map
-        ((PresheafOfModules.uliftObjSelfIso _).inv ≫
-          (restrictModuleTensorObjIso B S hS p hp E h z F.val G.val).hom) ≫
+        ((Stacks.PresheafOfModules.uliftObjSelfIso _).inv ≫
+          (Stacks.AlgebraicGeometry.Stack.restrictModuleTensorObjIso B S hS p hp E h z F.val G.val).hom) ≫
       (PresheafOfModules.sheafification
-          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
+          (R := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
           (𝟙 _)).map
-          ((restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp (etaleTopology B)
-              (etaleTopology_le_topology B) z).map
+          ((Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) z).map
             ((PresheafOfModules.sheafificationAdjunction
-              (R := ringStructureSheafCore B S hS p hp (etaleTopology B)
-                (etaleTopology_le_topology B)) (𝟙 _)).unit.app
+              (R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+                (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) (𝟙 _)).unit.app
               (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-                (R := (structureSheaf B S hS p hp (etaleTopology B)
-                  (etaleTopology_le_topology B)).obj) F.val G.val))) ≫
+                (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+                  (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val))) ≫
         (PresheafOfModules.sheafificationAdjunction
-          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
+          (R := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
           (𝟙 _)).counit.app
-          ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
-            (etaleTensorSheaf B S hS p hp F G)) :=
+          ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
+            (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G)) :=
   rfl
 
 end Restriction
@@ -544,88 +544,88 @@ variable {x y : 𝒳} (φ : x ⟶ y)
 functors read on the sheaves of modules of the ringed sites of
 `AlgebraicGeometry.smallEtaleRingedSiteHom`
 and its right adjoint read as the site-presented pushforward of that morphism of ringed sites. -/
-noncomputable abbrev sheafifiedPullbackSiteAdjunction :
-    (sheafifiedPullbackComparison B E h S hS p hp (etaleTopology B)
-        (etaleTopology_le_topology B) φ :
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction :
+    (Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparison B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ :
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.toRingedTopos (smallEtaleRingedSite E
-          (E.obj (p.obj y).left.obj (contains_base B E h S hS p y)).obj
-          (E.obj (p.obj y).left.obj (contains_base B E h S hS p y)).property)).O) ⥤
+        (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E
+          (E.obj (p.obj y).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y)).obj
+          (E.obj (p.obj y).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y)).property)).O) ⥤
       SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (RingedSite.toRingedTopos (smallEtaleRingedSite E
-          (E.obj (p.obj x).left.obj (contains_base B E h S hS p x)).obj
-          (E.obj (p.obj x).left.obj (contains_base B E h S hS p x)).property)).O)) ⊣
-      (smallEtaleRingedSiteHom E
-        (smallEtaleBaseMorphism B E h S hS p φ)).toRingedToposSiteHom.pushforwardTopos :=
-  sheafifiedPullbackComparisonAdjunction B E h S hS p hp (etaleTopology B)
-    (etaleTopology_le_topology B) φ
+        (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E
+          (E.obj (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj
+          (E.obj (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).property)).O)) ⊣
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom E
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ)).toRingedToposSiteHom.pushforwardTopos :=
+  Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparisonAdjunction B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+    (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ
 
 /-- The comparison map of Stacks 0761 is the sheafification-adjunct of the presheaf comparison,
 spelled with the sheafification adjunction of the small étale site. -/
-theorem restrictSheafPullbackComparison_eq
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B))) :
-    restrictSheafPullbackComparison B E h S hS p hp φ M =
+theorem _root_.Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison_eq
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))) :
+    Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ M =
       ((PresheafOfModules.sheafificationAdjunction
-          (𝟙 (SmallEtale.structureSheaf E (p.obj x).left.obj
-            (contains_base B E h S hS p x)).obj)).homEquiv
+          (𝟙 (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj x).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj)).homEquiv
           ((PresheafOfModules.pullback.{u}
-            (smallEtaleStructureComparison B E h S hS p hp φ (etaleTopology B)
-              (etaleTopology_le_topology B))).obj
-            ((SheafOfModules.forget (SmallEtale.structureSheaf E (p.obj y).left.obj
-              (contains_base B E h S hS p y))).obj
-              ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)))
-          ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)).symm
-        (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-          (etaleTopology_le_topology B) M.val) := rfl
+            (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).obj
+            ((SheafOfModules.forget (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj y).left.obj
+              (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y))).obj
+              ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)))
+          ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)).symm
+        (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val) := rfl
 
 section C1
 
-attribute [local irreducible] AlgebraicGeometry.smallEtaleBaseChange CategoryTheory.Over.post
+attribute [local irreducible] Stacks.AlgebraicGeometry.smallEtaleBaseChange CategoryTheory.Over.post
 
 
 /-- **The adjunct of the comparison map of Stacks 0761, on sections.** Across the adjunction of
 the sheafified Stacks 06WC pullback with the pushforward along `ε_a`, the comparison map
 `c_φ^{sh}` transposes to the comparison of Stacks 06W2, on sections. -/
-theorem homEquiv_restrictSheafPullbackComparison_val_app
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B)))
-    (U : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
-    (z : ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val.obj U) :
-    (((sheafifiedPullbackComparisonAdjunction B E h S hS p hp (etaleTopology B)
-        (etaleTopology_le_topology B) φ).homEquiv _ _
-        (restrictSheafPullbackComparison B E h S hS p hp φ M))).val.app U z =
-      (restrictionPushforwardComparison B E h S hS p hp φ M.val.presheaf).app U z := by
-  have hval := sheafifiedPullbackComparisonAdjunction_homEquiv_symm_val_at B E h S hS p hp
-    (etaleTopology B) (etaleTopology_le_topology B) φ
-    ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)
-    ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)
-    (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-      (etaleTopology_le_topology B) M.val)
-  rw [restrictSheafPullbackComparison_eq]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.homEquiv_restrictSheafPullbackComparison_val_app
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)))
+    (U : (Stacks.AlgebraicGeometry.SmallEtale E (p.obj y).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y))ᵒᵖ)
+    (z : ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val.obj U) :
+    (((Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparisonAdjunction B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ).homEquiv _ _
+        (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ M))).val.app U z =
+      (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ M.val.presheaf).app U z := by
+  have hval := Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackComparisonAdjunction_homEquiv_symm_val_at B E h S hS p hp
+    (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ
+    ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)
+    ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)
+    (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val)
+  rw [Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison_eq]
   have h2 := congrArg (fun t => t.app U z) hval
   have hadj : (PresheafOfModules.pullbackPushforwardAdjunction.{u}
-      (smallEtaleStructureComparison B E h S hS p hp φ (etaleTopology B)
-        (etaleTopology_le_topology B))).homEquiv
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M).val
-        (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-          (etaleTopology_le_topology B) M.val) =
-      restrictModulePushforwardComparison B E h S hS p hp φ (etaleTopology B)
-        (etaleTopology_le_topology B) M.val :=
-    restrictModulePullbackComparison_adjunct B E h S hS p hp φ (etaleTopology B)
-      (etaleTopology_le_topology B) M.val
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).homEquiv
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M).val
+        (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val) =
+      Stacks.AlgebraicGeometry.Stack.restrictModulePushforwardComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val :=
+    Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison_adjunct B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val
   refine h2.trans ?_
   have h3 := Stacks.PresheafOfModules.comp_eqToIso_pushforward_hom_app_app_apply_anyUniverse
-    (smallEtaleStructureComparison_eq_structureMapRingAt B E h S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B) φ)
+    (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison_eq_structureMapRingAt B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) φ)
     ((PresheafOfModules.pullbackPushforwardAdjunction.{u}
-      (smallEtaleStructureComparison B E h S hS p hp φ (etaleTopology B)
-        (etaleTopology_le_topology B))).homEquiv
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M).val
-        (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
-          (etaleTopology_le_topology B) M.val)) U z
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).homEquiv
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M).val
+        (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val)) U z
   refine h3.trans ?_
   exact congrArg (fun t => t.app U z) hadj
 
@@ -634,28 +634,28 @@ end C1
 
 /-- `AlgebraicGeometry.Stack.homEquiv_restrictSheafPullbackComparison_val_app`
 read through `AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction`. -/
-theorem sheafifiedPullbackSiteAdjunction_homEquiv_val_app
-    (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B)))
-    (U : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
-    (z : ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val.obj U) :
-    (((sheafifiedPullbackSiteAdjunction B E h S hS p hp φ).homEquiv
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)
-        ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)
-        (restrictSheafPullbackComparison B E h S hS p hp φ M))).val.app U z =
-      (restrictionPushforwardComparison B E h S hS p hp φ M.val.presheaf).app U z :=
-  homEquiv_restrictSheafPullbackComparison_val_app
+theorem _root_.Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction_homEquiv_val_app
+    (M : SheafOfModules.{u} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)))
+    (U : (Stacks.AlgebraicGeometry.SmallEtale E (p.obj y).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y))ᵒᵖ)
+    (z : ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M).val.obj U) :
+    (((Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction B E h S hS p hp φ).homEquiv
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp y).obj M)
+        ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x).obj M)
+        (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ M))).val.app U z =
+      (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ M.val.presheaf).app U z :=
+  Stacks.AlgebraicGeometry.Stack.homEquiv_restrictSheafPullbackComparison_val_app
     B E h S hS p hp φ M U z
 
 
 /-- The object of `𝒳` lying over an object `W` of the small étale site of the scheme below `z`:
 the source of the cartesian lift to `z` of the structure morphism of `W`. The restriction of a
 presheaf on `𝒳` to that small étale site has, over `W`, the sections over this object. -/
-noncomputable abbrev smallEtaleCartesianLift (z : 𝒳)
-    (W : (SmallEtale E (p.obj z).left.obj (contains_base B E h S hS p z))ᵒᵖ) : 𝒳ᵒᵖ :=
-  letI := isEquivalence_overPost B S hS p hp z
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift (z : 𝒳)
+    (W : (Stacks.AlgebraicGeometry.SmallEtale E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))ᵒᵖ) : 𝒳ᵒᵖ :=
+  letI := Stacks.AlgebraicGeometry.Stack.isEquivalence_overPost B S hS p hp z
   Opposite.op ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).inv.obj
-    ((smallEtaleInclusion B E h (p.obj z).left.obj (contains_base B E h S hS p z)).obj
+    ((Stacks.AlgebraicGeometry.Stack.smallEtaleInclusion B E h (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z)).obj
       W.unop)).left
 
 /-- **The comparison of Stacks 06W2 on the image of a pure tensor in the tensor product.** On the
@@ -663,72 +663,72 @@ sheafification-unit image of `a ⊗ b`, the comparison for the tensor product of
 sheafification-unit image of the tensor of the comparisons for `F` and for `G`: each is the
 restriction along one arrow `φ'` between the cartesian lifts, and the sheafification unit is
 natural. -/
-theorem restrictionPushforwardComparison_etaleTensorSheaf_unit_tmul
-    [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{u}]
-    [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_etaleTensorSheaf_unit_tmul
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (F G : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (U : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
-    (a : F.val.obj (smallEtaleCartesianLift B E h S hS p hp y U))
-    (b : G.val.obj (smallEtaleCartesianLift B E h S hS p hp y U)) :
-    (restrictionPushforwardComparison B E h S hS p hp φ
-        (etaleTensorSheaf B S hS p hp F G).val.presheaf).app U
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)))
+    (U : (Stacks.AlgebraicGeometry.SmallEtale E (p.obj y).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y))ᵒᵖ)
+    (a : F.val.obj (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp y U))
+    (b : G.val.obj (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp y U)) :
+    (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ
+        (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G).val.presheaf).app U
       (((PresheafOfModules.sheafificationAdjunction
-          (R := ringStructureSheafCore B S hS p hp (etaleTopology B)
-            (etaleTopology_le_topology B)) (𝟙 _)).unit.app
+          (R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) (𝟙 _)).unit.app
           (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-            (R := (structureSheaf B S hS p hp (etaleTopology B)
-              (etaleTopology_le_topology B)).obj) F.val G.val)).app
-        (smallEtaleCartesianLift B E h S hS p hp y U) (a ⊗ₜ b)) =
+            (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val)).app
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp y U) (a ⊗ₜ b)) =
       ((PresheafOfModules.sheafificationAdjunction
-          (R := ringStructureSheafCore B S hS p hp (etaleTopology B)
-            (etaleTopology_le_topology B)) (𝟙 _)).unit.app
+          (R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) (𝟙 _)).unit.app
           (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-            (R := (structureSheaf B S hS p hp (etaleTopology B)
-              (etaleTopology_le_topology B)).obj) F.val G.val)).app
-        (smallEtaleCartesianLift B E h S hS p hp x
-          ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).op.obj U))
-        ((restrictionPushforwardComparison B E h S hS p hp φ F.val.presheaf).app U a ⊗ₜ
-          (restrictionPushforwardComparison B E h S hS p hp φ G.val.presheaf).app U b) := by
-  obtain ⟨φ', hfac, hproj⟩ := exists_restrictionComparisonLift B E h S hS p hp φ U.unop
-  rw [restrictionPushforwardComparison_app B E h S hS p hp φ _ U.unop φ' hfac hproj,
-    restrictionPushforwardComparison_app B E h S hS p hp φ _ U.unop φ' hfac hproj,
-    restrictionPushforwardComparison_app B E h S hS p hp φ _ U.unop φ' hfac hproj]
+            (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val)).app
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp x
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange E (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ)).op.obj U))
+        ((Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ F.val.presheaf).app U a ⊗ₜ
+          (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ G.val.presheaf).app U b) := by
+  obtain ⟨φ', hfac, hproj⟩ := Stacks.AlgebraicGeometry.Stack.exists_restrictionComparisonLift B E h S hS p hp φ U.unop
+  rw [Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_app B E h S hS p hp φ _ U.unop φ' hfac hproj,
+    Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_app B E h S hS p hp φ _ U.unop φ' hfac hproj,
+    Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_app B E h S hS p hp φ _ U.unop φ' hfac hproj]
   exact (PresheafOfModules.naturality_apply
     ((PresheafOfModules.sheafificationAdjunction
-          (R := ringStructureSheafCore B S hS p hp (etaleTopology B)
-            (etaleTopology_le_topology B)) (𝟙 _)).unit.app
+          (R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) (𝟙 _)).unit.app
           (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-            (R := (structureSheaf B S hS p hp (etaleTopology B)
-              (etaleTopology_le_topology B)).obj) F.val G.val)) φ'.op (a ⊗ₜ b)).symm
+            (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val)) φ'.op (a ⊗ₜ b)).symm
 
 /-- A morphism out of Mathlib's sheafification of the objectwise tensor product, preceded by
 `Stacks.SheafOfModules.Tensor.sheafTensorObjIso`, takes on the image of a local section under the
 unit of the sealed sheafification the value it takes on its image under Mathlib's unit. -/
-private theorem sheafTensorObjIso_hom_comp_val_app_unit_apply {C : Type*} [Category C]
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.sheafTensorObjIso_hom_comp_val_app_unit_apply {C : Type*} [Category C]
     {J : GrothendieckTopology C} (R : Sheaf J CommRingCat.{u})
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify J AddCommGrpCat.{u}]
     (F G : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R))
     {N : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R)}
     (g : (PresheafOfModules.sheafification (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).obj
-      (PresheafOfModules.tensorObj (O := R.obj) F.val G.val) ⟶ N) (V : Cᵒᵖ)
-    (m : (PresheafOfModules.tensorObj (O := R.obj) F.val G.val).obj V) :
+      (Stacks.PresheafOfModules.tensorObj (O := R.obj) F.val G.val) ⟶ N) (V : Cᵒᵖ)
+    (m : (Stacks.PresheafOfModules.tensorObj (O := R.obj) F.val G.val).obj V) :
     PresheafOfModules.Hom.app ((Stacks.SheafOfModules.Tensor.sheafTensorObjIso R F G).hom ≫ g).val V
         (PresheafOfModules.Hom.app
           ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction R).unit.app
-            (PresheafOfModules.tensorObj (O := R.obj) F.val G.val)) V m) =
+            (Stacks.PresheafOfModules.tensorObj (O := R.obj) F.val G.val)) V m) =
       PresheafOfModules.Hom.app g.val V (PresheafOfModules.Hom.app
         ((PresheafOfModules.sheafificationAdjunction
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf R).obj)).unit.app
-          (PresheafOfModules.tensorObj (O := R.obj) F.val G.val)) V m) :=
+          (Stacks.PresheafOfModules.tensorObj (O := R.obj) F.val G.val)) V m) :=
   congrArg (fun x => PresheafOfModules.Hom.app g.val V x)
     ((congrArg _ (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply
       R _ V m)).trans
-      (PresheafOfModules.hom_congr_apply'
+      (Stacks.PresheafOfModules.hom_congr_apply'
         (Stacks.SheafOfModules.Tensor.unit_comp_sheafificationIso_inv_app R _) V m))
 
 /-- The adjunct of `L(g₁) ≫ L(g₂) ≫ ε` is `g₁ ≫ g₂`. -/
-private theorem unit_comp_map_map_comp_counit {C D : Type*} [Category C] [Category D]
+private theorem _root_.Stacks.AlgebraicGeometry.Stack.unit_comp_map_map_comp_counit {C D : Type*} [Category C] [Category D]
     {L : C ⥤ D} {Rr : D ⥤ C} (adj : L ⊣ Rr) {P Q : C} {N : D} (g₁ : P ⟶ Q) (g₂ : Q ⟶ Rr.obj N) :
     adj.unit.app P ≫ Rr.map (L.map g₁ ≫ L.map g₂ ≫ adj.counit.app N) = g₁ ≫ g₂ := by
   have e : L.map g₁ ≫ L.map g₂ ≫ adj.counit.app N = (adj.homEquiv P N).symm (g₁ ≫ g₂) := by
@@ -740,50 +740,50 @@ private theorem unit_comp_map_map_comp_counit {C D : Type*} [Category C] [Catego
 of `a ⊗ b` in the tensor product of the restrictions, the comparison
 `AlgebraicGeometry.Stack.restrictSheafTensorIso` takes the value the sheafification unit of `𝒳`
 takes on `a ⊗ b`. -/
-theorem restrictSheafTensorIso_hom_val_app_unit_tmul
-    [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{u}]
-    [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso_hom_val_app_unit_tmul
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (z : 𝒳) (F G : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (V : (SmallEtale E (p.obj z).left.obj (contains_base B E h S hS p z))ᵒᵖ)
-    (a : F.val.obj (smallEtaleCartesianLift B E h S hS p hp z V))
-    (b : G.val.obj (smallEtaleCartesianLift B E h S hS p hp z V)) :
-    (restrictSheafTensorIso B E h S hS p hp z F G).hom.val.app V
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)))
+    (V : (Stacks.AlgebraicGeometry.SmallEtale E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))ᵒᵖ)
+    (a : F.val.obj (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp z V))
+    (b : G.val.obj (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp z V)) :
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso B E h S hS p hp z F G).hom.val.app V
       (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
-          (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
-            (contains_base B E h S hS p z))).O).unit.app
-          (PresheafOfModules.tensorObj
-            (O := localCommStructurePresheaf B S hS p E h z)
-            ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F).val
-            ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G).val)).app V
+          (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E (p.obj z).left.obj
+            (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))).O).unit.app
+          (Stacks.PresheafOfModules.tensorObj
+            (O := Stacks.AlgebraicGeometry.Stack.localCommStructurePresheaf B S hS p E h z)
+            ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F).val
+            ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G).val)).app V
         (a ⊗ₜ b)) =
       ((PresheafOfModules.sheafificationAdjunction
-          (R := ringStructureSheafCore B S hS p hp (etaleTopology B)
-            (etaleTopology_le_topology B)) (𝟙 _)).unit.app
+          (R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+            (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) (𝟙 _)).unit.app
           (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-            (R := (structureSheaf B S hS p hp (etaleTopology B)
-              (etaleTopology_le_topology B)).obj) F.val G.val)).app
-        (smallEtaleCartesianLift B E h S hS p hp z V) (a ⊗ₜ b) := by
-  have hGA := unit_comp_map_map_comp_counit (PresheafOfModules.sheafificationAdjunction
-          (R := SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z))
-          (𝟙 _)) (N := (restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
-            (etaleTensorSheaf B S hS p hp F G))
-    ((PresheafOfModules.uliftObjSelfIso _).inv ≫
-          (restrictModuleTensorObjIso B S hS p hp E h z F.val G.val).hom)
-    ((restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp (etaleTopology B)
-              (etaleTopology_le_topology B) z).map
+            (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val)).app
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleCartesianLift B E h S hS p hp z V) (a ⊗ₜ b) := by
+  have hGA := Stacks.AlgebraicGeometry.Stack.unit_comp_map_map_comp_counit (PresheafOfModules.sheafificationAdjunction
+          (R := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj z).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))
+          (𝟙 _)) (N := (Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj
+            (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G))
+    ((Stacks.PresheafOfModules.uliftObjSelfIso _).inv ≫
+          (Stacks.AlgebraicGeometry.Stack.restrictModuleTensorObjIso B S hS p hp E h z F.val G.val).hom)
+    ((Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFunctor.{u, v, w, u} B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+              (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) z).map
             ((PresheafOfModules.sheafificationAdjunction
-              (R := ringStructureSheafCore B S hS p hp (etaleTopology B)
-                (etaleTopology_le_topology B)) (𝟙 _)).unit.app
+              (R := Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+                (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) (𝟙 _)).unit.app
               (PresheafOfModulesOfCommRing.Monoidal.tensorObj
-                (R := (structureSheaf B S hS p hp (etaleTopology B)
-                  (etaleTopology_le_topology B)).obj) F.val G.val)))
-  rw [restrictSheafTensorIso_hom_eq]
-  refine (sheafTensorObjIso_hom_comp_val_app_unit_apply
-    (RingedSite.toRingedTopos (smallEtaleRingedSite E (p.obj z).left.obj
-      (contains_base B E h S hS p z))).O
-    ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
-    ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) _ V (a ⊗ₜ b)).trans ?_
+                (R := (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+                  (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj) F.val G.val)))
+  rw [Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso_hom_eq]
+  refine (Stacks.AlgebraicGeometry.Stack.sheafTensorObjIso_hom_comp_val_app_unit_apply
+    (Stacks.AlgebraicGeometry.RingedSite.toRingedTopos (Stacks.AlgebraicGeometry.smallEtaleRingedSite E (p.obj z).left.obj
+      (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p z))).O
+    ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
+    ((Stacks.AlgebraicGeometry.Stack.restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G) _ V (a ⊗ₜ b)).trans ?_
   exact congrArg (fun t => t.app V (a ⊗ₜ b)) hGA
 
 /-- **The comparison map of Stacks 0761 for a tensor product.** If the comparison maps
@@ -796,39 +796,39 @@ the two tensor identifications `AlgebraicGeometry.Stack.restrictSheafTensorIso` 
 of `φ`, and the section maps the comparisons of Stacks 06W2; the hypothesis on pure tensors is
 `AlgebraicGeometry.Stack.restrictSheafTensorIso_hom_val_app_unit_tmul` at both ends together with
 `AlgebraicGeometry.Stack.restrictionPushforwardComparison_etaleTensorSheaf_unit_tmul`. -/
-theorem isIso_restrictSheafPullbackComparison_etaleTensorSheaf
-    [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{u}]
-    [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isIso_restrictSheafPullbackComparison_etaleTensorSheaf
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) AddCommGrpCat.{u}]
+    [(Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}]
     (F G : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hF : IsIso (restrictSheafPullbackComparison B E h S hS p hp φ F))
-    (hG : IsIso (restrictSheafPullbackComparison B E h S hS p hp φ G)) :
-    IsIso (restrictSheafPullbackComparison B E h S hS p hp φ (etaleTensorSheaf B S hS p hp F G)) :=
-  (smallEtaleRingedSiteHom E (smallEtaleBaseMorphism B E h S hS p φ)).isIso_of_tensor_sections
-    (sheafifiedPullbackSiteAdjunction B E h S hS p hp φ)
-    (restrictSheafTensorIso B E h S hS p hp y F G)
-    (restrictSheafTensorIso B E h S hS p hp x F G)
-    (restrictSheafPullbackComparison B E h S hS p hp φ F)
-    (restrictSheafPullbackComparison B E h S hS p hp φ G)
-    (restrictSheafPullbackComparison B E h S hS p hp φ (etaleTensorSheaf B S hS p hp F G))
-    (fun U a => (restrictionPushforwardComparison B E h S hS p hp φ F.val.presheaf).app U a)
-    (fun U a => (restrictionPushforwardComparison B E h S hS p hp φ G.val.presheaf).app U a)
-    (fun U a => (restrictionPushforwardComparison B E h S hS p hp φ
-      (etaleTensorSheaf B S hS p hp F G).val.presheaf).app U a)
-    (fun U a => sheafifiedPullbackSiteAdjunction_homEquiv_val_app B E h S hS p hp φ F U a)
-    (fun U a => sheafifiedPullbackSiteAdjunction_homEquiv_val_app B E h S hS p hp φ G U a)
-    (fun U a => sheafifiedPullbackSiteAdjunction_homEquiv_val_app B E h S hS p hp φ
-      (etaleTensorSheaf B S hS p hp F G) U a)
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)))
+    (hF : IsIso (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ F))
+    (hG : IsIso (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ G)) :
+    IsIso (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G)) :=
+  (Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom E (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ)).isIso_of_tensor_sections
+    (Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction B E h S hS p hp φ)
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso B E h S hS p hp y F G)
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso B E h S hS p hp x F G)
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ F)
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ G)
+    (Stacks.AlgebraicGeometry.Stack.restrictSheafPullbackComparison B E h S hS p hp φ (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G))
+    (fun U a => (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ F.val.presheaf).app U a)
+    (fun U a => (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ G.val.presheaf).app U a)
+    (fun U a => (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ
+      (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G).val.presheaf).app U a)
+    (fun U a => Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction_homEquiv_val_app B E h S hS p hp φ F U a)
+    (fun U a => Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction_homEquiv_val_app B E h S hS p hp φ G U a)
+    (fun U a => Stacks.AlgebraicGeometry.Stack.sheafifiedPullbackSiteAdjunction_homEquiv_val_app B E h S hS p hp φ
+      (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G) U a)
     (fun U a b => by
-      refine (congrArg (fun t => (restrictionPushforwardComparison B E h S hS p hp φ
-        (etaleTensorSheaf B S hS p hp F G).val.presheaf).app U t)
-        (restrictSheafTensorIso_hom_val_app_unit_tmul B E h S hS p hp y F G U a b)).trans ?_
-      refine (restrictionPushforwardComparison_etaleTensorSheaf_unit_tmul B E h S hS p hp φ F G U a
+      refine (congrArg (fun t => (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ
+        (Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf B S hS p hp F G).val.presheaf).app U t)
+        (Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso_hom_val_app_unit_tmul B E h S hS p hp y F G U a b)).trans ?_
+      refine (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_etaleTensorSheaf_unit_tmul B E h S hS p hp φ F G U a
         b).trans ?_
-      exact (restrictSheafTensorIso_hom_val_app_unit_tmul B E h S hS p hp x F G
-        ((smallEtaleRingedSiteHom E (smallEtaleBaseMorphism B E h S hS p φ)).u.op.obj U)
-        ((restrictionPushforwardComparison B E h S hS p hp φ F.val.presheaf).app U a)
-        ((restrictionPushforwardComparison B E h S hS p hp φ G.val.presheaf).app U b)).symm) hF hG
+      exact (Stacks.AlgebraicGeometry.Stack.restrictSheafTensorIso_hom_val_app_unit_tmul B E h S hS p hp x F G
+        ((Stacks.AlgebraicGeometry.smallEtaleRingedSiteHom E (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ)).u.op.obj U)
+        ((Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ F.val.presheaf).app U a)
+        ((Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ G.val.presheaf).app U b)).symm) hF hG
 
 /-- **Stacks 0764, part (5).** The tensor product, in `Mod(𝒳_étale, 𝒪_𝒳)`, of two étale sheaves of
 `𝒪_𝒳`-modules with the flat base change property of **Stacks 0762** has the flat base change
@@ -850,21 +850,21 @@ tensor product of the comparison maps. -/
   states it -- and so with a_small^* the inverse image of sheaves of modules: the tensor product \
   in Mod(𝒳_étale, 𝒪_𝒳) of two modules with the flat base change property has the flat base \
   change property"]
-theorem hasFlatBaseChangePropertySheaf_tensor
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertySheaf_tensor
     (F G : SheafOfModules.{u}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
-    (hF : HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp F)
-    (hG : HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp G) :
-    letI := hasSheafify_etaleAssociatedTopology B S hS p hp
-    letI := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
-    HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)))
+    (hF : Stacks.AlgebraicGeometry.Stack.HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp F)
+    (hG : Stacks.AlgebraicGeometry.Stack.HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp G) :
+    letI := Stacks.AlgebraicGeometry.Stack.hasSheafify_etaleAssociatedTopology B S hS p hp
+    letI := Stacks.AlgebraicGeometry.Stack.wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
+    Stacks.AlgebraicGeometry.Stack.HasFlatBaseChangePropertySheafUnivLE B E h S hS p hp
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u}
-        (structureSheaf B S hS p hp (etaleTopology B)
-          (etaleTopology_le_topology B))).obj F).obj G) :=
-  let := hasSheafify_etaleAssociatedTopology B S hS p hp
-  let := wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
-  etaleTensorSheaf_eq B S hS p hp F G ▸ fun ψ hflat =>
-    isIso_restrictSheafPullbackComparison_etaleTensorSheaf B E h S hS p hp ψ F G
+        (Stacks.AlgebraicGeometry.Stack.structureSheaf B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+          (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).obj F).obj G) :=
+  let := Stacks.AlgebraicGeometry.Stack.hasSheafify_etaleAssociatedTopology B S hS p hp
+  let := Stacks.AlgebraicGeometry.Stack.wEqualsLocallyBijective_etaleAssociatedTopology B S hS p hp
+  Stacks.AlgebraicGeometry.Stack.etaleTensorSheaf_eq B S hS p hp F G ▸ fun ψ hflat =>
+    Stacks.AlgebraicGeometry.Stack.isIso_restrictSheafPullbackComparison_etaleTensorSheaf B E h S hS p hp ψ F G
       (hF ψ hflat) (hG ψ hflat)
 
 end AlgebraicGeometry.Stack

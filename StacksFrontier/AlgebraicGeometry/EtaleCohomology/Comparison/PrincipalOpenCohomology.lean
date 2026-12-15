@@ -59,11 +59,11 @@ variable {R : Type u} [CommRing R]
 /-- The principal open `D(f)` as an object of a chosen small étale site of `Spec R`: an open
 immersion is étale. -/
 public def principalOpen
-    (B : BigEtaleSite.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hSpec : B.Contains (Spec (.of R)))
     (hD : ∀ f : R,
       B.Contains (Scheme.Opens.toScheme (X := Spec (.of R)) (PrimeSpectrum.basicOpen f)))
-    (f : R) : SmallEtale B (Spec (.of R)) hSpec := by
+    (f : R) : AlgebraicGeometry.SmallEtale B (Spec (.of R)) hSpec := by
   let U : (Spec (.of R)).Opens := PrimeSpectrum.basicOpen f
   refine ⟨Over.mk (X := B.obj (Spec (.of R)) hSpec)
     (Y := B.obj U.toScheme (hD f)) (ObjectProperty.homMk U.ι), ?_⟩
@@ -73,7 +73,7 @@ public def principalOpen
 /-- An inclusion `D(a) ⊆ D(b)` induces the corresponding morphism in the small étale site of
 `Spec R`. -/
 public def principalOpenHom
-    (B : BigEtaleSite.{u})
+    (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hSpec : B.Contains (Spec (.of R)))
     (hD : ∀ f : R,
       B.Contains (Scheme.Opens.toScheme (X := Spec (.of R)) (PrimeSpectrum.basicOpen f)))
@@ -86,7 +86,7 @@ public def principalOpenHom
 
 section Cohomology
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
     (hSpec : B.Contains (Spec (.of R)))
     (hD : ∀ f : R,
       B.Contains (Scheme.Opens.toScheme (X := Spec (.of R)) (PrimeSpectrum.basicOpen f)))
@@ -94,7 +94,7 @@ variable (B : BigEtaleSite.{u})
 /-- A principal open is subterminal in the small étale site: there is at most one morphism
 into it, because `D(f) ⟶ Spec R` is a monomorphism. -/
 public instance subsingleton_hom_principalOpen (f : R)
-    (Y : SmallEtale B (Spec (.of R)) hSpec) :
+    (Y : AlgebraicGeometry.SmallEtale B (Spec (.of R)) hSpec) :
     Subsingleton (Y ⟶ principalOpen B hSpec hD f) := by
   let U : (Spec (.of R)).Opens := PrimeSpectrum.basicOpen f
   refine ⟨fun a b ↦ ?_⟩
@@ -113,7 +113,7 @@ public instance small_yoneda_principalOpen (f : R) :
 
 /-- The representable presheaf of `D(f)`, shrunk to the coefficient universe. -/
 public def principalOpenPresheaf (f : R) :
-    (SmallEtale B (Spec (.of R)) hSpec)ᵒᵖ ⥤ Type v :=
+    (AlgebraicGeometry.SmallEtale B (Spec (.of R)) hSpec)ᵒᵖ ⥤ Type v :=
   FunctorToTypes.shrink (yoneda.obj (principalOpen B hSpec hD f))
 
 /-- Shrinking does not change the object represented by the principal-open presheaf. -/
@@ -126,12 +126,12 @@ public def principalOpenPresheafRepresentableBy (f : R) :
       equivShrink.{v} _ (a ≫ (equivShrink.{v} _).symm (equivShrink.{v} _ b))
     rw [Equiv.symm_apply_apply]
 
-variable [HasSheafify (SmallEtale.topology B (Spec (.of R)) hSpec) AddCommGrpCat.{v}]
+variable [HasSheafify (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hSpec) AddCommGrpCat.{v}]
 
 /-- The free abelian sheaf represented by a principal open. -/
 @[sga "4 XVIII 1.4.24" "(F), special case"]
 public def principalOpenFreeAbelianSheaf (f : R) :
-    Sheaf (SmallEtale.topology B (Spec (.of R)) hSpec) AddCommGrpCat.{v} :=
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hSpec) AddCommGrpCat.{v} :=
   (presheafToSheaf _ _).obj (principalOpenPresheaf B hSpec hD f ⋙ AddCommGrpCat.free)
 
 /-- An inclusion of principal opens induces a map of their free abelian sheaves. -/
@@ -143,9 +143,9 @@ public def principalOpenFreeAbelianSheafMap {a b : R}
     (FunctorToTypes.shrinkMap (yoneda.map (principalOpenHom B hSpec hD hab)))
     AddCommGrpCat.free)
 
-variable [HasExt.{w} (Sheaf (SmallEtale.topology B (Spec (.of R)) hSpec)
+variable [HasExt.{w} (Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hSpec)
     AddCommGrpCat.{v})]
-    (F : Sheaf (SmallEtale.topology B (Spec (.of R)) hSpec) AddCommGrpCat.{v})
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B (Spec (.of R)) hSpec) AddCommGrpCat.{v})
 
 /-- Cohomology over a principal open, with coefficients in an independently sized abelian
 sheaf. -/

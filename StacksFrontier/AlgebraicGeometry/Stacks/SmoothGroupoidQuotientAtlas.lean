@@ -73,15 +73,17 @@ presentation is built.
 * [Stacks Project, Tag 06FH](https://stacks.math.columbia.edu/tag/06FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.QuotientAtlas
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **Stacks 04X0, smoothness of the projection.** Let `G = (U, R, s, t, c)` be a smooth
@@ -136,3 +138,4 @@ theorem isRelativelySmooth_isSurjective_of_bootstrap04S6 {G : GroupoidInAlgebrai
 end AlgebraicGeometry.Stack.QuotientAtlas
 
 end
+end Stacks

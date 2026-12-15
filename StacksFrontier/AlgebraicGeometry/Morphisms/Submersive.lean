@@ -50,17 +50,19 @@ it through the universal quantifier.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MorphismProperty
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 040H, part (1).** A morphism of schemes is *submersive* when the continuous map of
 underlying topological spaces is a quotient map, that is submersive in the sense of Stacks 0406,
 part (2). This is unrelated to the notion of a submersion of differentiable manifolds. -/
 @[stacks 040H "part (1): submersive", sga "1 IX 2.1" "submersive", ega "IV 15.7.8"]
-def Submersive : MorphismProperty Scheme.{u} := topologically @Topology.IsQuotientMap
+def Submersive : MorphismProperty AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.topologically @Topology.IsQuotientMap
 
 /-- **Stacks 040H, part (2).** A morphism of schemes `f : X ⟶ Y` is *universally submersive*
 when the base change `Y' ×_Y X ⟶ Y'` of `f` along every morphism of schemes `Y' ⟶ Y` is
@@ -68,31 +70,31 @@ submersive. -/
 @[stacks 040H "part (2): universally submersive",
   sga "1 IX 2.1" "univ. submersive",
   ega "IV 15.7.8"]
-def UniversallySubmersive : MorphismProperty Scheme.{u} := Submersive.universally
+def UniversallySubmersive : MorphismProperty AlgebraicGeometry.Scheme.{u} := Submersive.universally
 
 /-- Universal submersiveness is submersiveness after an arbitrary base change. -/
 theorem universallySubmersive_eq : UniversallySubmersive.{u} = Submersive.{u}.universally := rfl
 
 /-- A morphism of schemes is submersive exactly when the map it induces on underlying
 topological spaces is a quotient map. -/
-theorem submersive_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem submersive_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     Submersive f ↔ Topology.IsQuotientMap f.base := Iff.rfl
 
 /-- A morphism of schemes is universally submersive exactly when every morphism fitting into a
 pullback square over it is submersive. -/
-theorem universallySubmersive_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    UniversallySubmersive f ↔ ∀ ⦃X' Y' : Scheme.{u}⦄ (i₁ : X' ⟶ X) (i₂ : Y' ⟶ Y) (f' : X' ⟶ Y'),
+theorem universallySubmersive_iff {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
+    UniversallySubmersive f ↔ ∀ ⦃X' Y' : AlgebraicGeometry.Scheme.{u}⦄ (i₁ : X' ⟶ X) (i₂ : Y' ⟶ Y) (f' : X' ⟶ Y'),
       IsPullback f' i₁ i₂ f → Submersive f' := Iff.rfl
 
 /-- Submersiveness of morphisms of schemes is stable under composition, because a composition of
 quotient maps of topological spaces is a quotient map. -/
 instance submersive_isStableUnderComposition : Submersive.{u}.IsStableUnderComposition :=
-  topologically_isStableUnderComposition _ fun _ _ hf hg ↦ hg.comp hf
+  AlgebraicGeometry.topologically_isStableUnderComposition _ fun _ _ hf hg ↦ hg.comp hf
 
 /-- **Stacks 0CET, submersive morphisms.** The composition of a pair of submersive morphisms of
 schemes is submersive. -/
 @[stacks 0CET "submersive"]
-theorem Submersive.comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+theorem Submersive.comp {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : Submersive f) (hg : Submersive g) : Submersive (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
@@ -105,15 +107,16 @@ instance universallySubmersive_isStableUnderComposition :
 /-- **Stacks 0CET, universally submersive morphisms.** The composition of a pair of universally
 submersive morphisms of schemes is universally submersive. -/
 @[stacks 0CET "universally submersive"]
-theorem UniversallySubmersive.comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+theorem UniversallySubmersive.comp {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : UniversallySubmersive f) (hg : UniversallySubmersive g) :
     UniversallySubmersive (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
 /-- A universally submersive morphism of schemes is submersive: it is its own base change along
 the identity of its target. -/
-theorem submersive_of_universallySubmersive {X Y : Scheme.{u}} {f : X ⟶ Y}
+theorem submersive_of_universallySubmersive {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hf : UniversallySubmersive f) : Submersive f :=
   Submersive.universally_le f hf
 
 end AlgebraicGeometry
+end Stacks

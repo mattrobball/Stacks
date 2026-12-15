@@ -46,7 +46,7 @@ namespace Stacks.EtaleCohomology
 variable (Λ : Type) [CommRing Λ] (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {k : Type u} [Field k]
   {X Y X' : Scheme.{u}} {f : X ⟶ Y} {g : Spec (.of k) ⟶ Y} {g' : X' ⟶ X}
   {f' : X' ⟶ Spec (.of k)} [LocallyOfFiniteType f'] [QuasiCompact f'] [IsSeparated f']
-  (sq : IsPullback g' f' f g) (j : CompactificationOf (Over.mk f))
+  (sq : IsPullback g' f' f g) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **Stacks Project, Tag 0GK0**, the case of `D(X_étale, Λ)` for a torsion ring `Λ`. For a
 cartesian square of schemes with `Y' = Spec k` (for instance a geometric point

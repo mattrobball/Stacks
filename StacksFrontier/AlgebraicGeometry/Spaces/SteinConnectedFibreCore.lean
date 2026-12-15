@@ -52,37 +52,39 @@ the images of the points of `Z ∩ u` and of `Z ∩ v`.  By hypothesis the parti
 * [Stacks Project, Tag 0G7X](https://stacks.math.columbia.edu/tag/0G7X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The object of the big fppf site of `S` given by a scheme `Y` of the site with a morphism
 `m : Y ⟶ W` to the scheme underlying an object `W`, structured over `S` through `W`. -/
-noncomputable def siteObjectOver (W : BigFppfOver B S hS) {Y : Scheme.{u}} (hY : B.Contains Y)
+noncomputable def siteObjectOver (W : BigFppfOver B S hS) {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y)
     (m : Y ⟶ (BigFppfOver.toScheme B S hS).obj W) : BigFppfOver B S hS :=
   Over.mk ((⟨m⟩ : B.obj hY ⟶ W.left) ≫ W.hom)
 
 /-- The morphism of the big fppf site from `AlgebraicGeometry.Space.siteObjectOver` to `W`. -/
-noncomputable def siteObjectOverHom (W : BigFppfOver B S hS) {Y : Scheme.{u}}
+noncomputable def siteObjectOverHom (W : BigFppfOver B S hS) {Y : AlgebraicGeometry.Scheme.{u}}
     (hY : B.Contains Y) (m : Y ⟶ (BigFppfOver.toScheme B S hS).obj W) :
     siteObjectOver W hY m ⟶ W :=
   Over.homMk ⟨m⟩ rfl
 
 /-- `AlgebraicGeometry.exists_etale_isClopen_extension_of_isProper` for an arbitrary cartesian
 square over the étale base change rather than the chosen fibre product. -/
-theorem _root_.AlgebraicGeometry.exists_etale_isClopen_extension_of_isProper_of_isPullback
-    {X T : Scheme.{u}} (ψ : X ⟶ T) [_root_.AlgebraicGeometry.IsProper ψ] (v : T)
+theorem _root_.Stacks.AlgebraicGeometry.exists_etale_isClopen_extension_of_isProper_of_isPullback
+    {X T : AlgebraicGeometry.Scheme.{u}} (ψ : X ⟶ T) [_root_.AlgebraicGeometry.IsProper ψ] (v : T)
     (C : (ψ.fiber v).Opens) (hC : IsClosed (C : Set (ψ.fiber v))) :
-    ∃ (R' : CommRingCat.{u}) (τ : Spec R' ⟶ T) (_ : Etale τ) (v' : Spec R'), τ v' = v ∧
-      ∀ {P : Scheme.{u}} (fst : P ⟶ X) (snd : P ⟶ Spec R'), IsPullback fst snd ψ τ →
+    ∃ (R' : CommRingCat.{u}) (τ : AlgebraicGeometry.Spec R' ⟶ T) (_ : AlgebraicGeometry.Etale τ) (v' : AlgebraicGeometry.Spec R'), τ v' = v ∧
+      ∀ {P : AlgebraicGeometry.Scheme.{u}} (fst : P ⟶ X) (snd : P ⟶ AlgebraicGeometry.Spec R'), IsPullback fst snd ψ τ →
         ∃ A : P.Opens, IsClosed (A : Set P) ∧ ∀ z : P, snd z = v' →
           (z ∈ A ↔ ∃ c ∈ C, ψ.fiberι v c = fst z) := by
   obtain ⟨R', τ, hτ, v', hτv, A, hAcl, hA⟩ :=
@@ -90,15 +92,15 @@ theorem _root_.AlgebraicGeometry.exists_etale_isClopen_extension_of_isProper_of_
   refine ⟨R', τ, hτ, v', hτv, fun {P} fst snd h => ?_⟩
   refine ⟨h.isoPullback.hom ⁻¹ᵁ A, hAcl.preimage h.isoPullback.hom.continuous, fun z hz => ?_⟩
   have hs : Limits.pullback.snd ψ τ (h.isoPullback.hom z) = v' := by
-    rwa [← Scheme.Hom.comp_apply, IsPullback.isoPullback_hom_snd]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_hom_snd]
   have hf : Limits.pullback.fst ψ τ (h.isoPullback.hom z) = fst z := by
-    rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_hom_fst]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsPullback.isoPullback_hom_fst]
   rw [← hf]
   exact hA _ hs
 
 /-- A continuous map into a space covered by two open sets which no point of the image lies in
 both pulls the first back to a clopen set. -/
-theorem _root_.isClopen_preimage_of_forall_mem_iff_notMem {α β : Type*} [TopologicalSpace α]
+theorem _root_.Stacks.isClopen_preimage_of_forall_mem_iff_notMem {α β : Type*} [TopologicalSpace α]
     [TopologicalSpace β] {f : α → β} (hf : Continuous f) {U V : Set β} (hU : IsOpen U)
     (hV : IsOpen V) (h : ∀ a, f a ∈ U ↔ f a ∉ V) : IsClopen (f ⁻¹' U) :=
   ⟨by rw [show f ⁻¹' U = (f ⁻¹' V)ᶜ from Set.ext h]; exact (hV.preimage hf).isClosed_compl,
@@ -107,7 +109,7 @@ theorem _root_.isClopen_preimage_of_forall_mem_iff_notMem {α β : Type*} [Topol
 /-- If `p` is a closed surjection and `A` is clopen, the preimage under a continuous `m` of
 `p '' A` is clopen as soon as no point of the image of `m` lies in both `p '' A` and
 `p '' Aᶜ`. -/
-theorem _root_.isClopen_preimage_image_of_surjective {P Y Z : Type*} [TopologicalSpace P]
+theorem _root_.Stacks.isClopen_preimage_image_of_surjective {P Y Z : Type*} [TopologicalSpace P]
     [TopologicalSpace Y] [TopologicalSpace Z] {p : P → Y} {m : Z → Y}
     (hpS : Function.Surjective p) (hpc : IsClosedMap p) (hm : Continuous m) {A : Set P}
     (hA : IsClopen A) (h : ∀ z, m z ∈ p '' A → m z ∉ p '' Aᶜ) :
@@ -123,7 +125,7 @@ theorem _root_.isClopen_preimage_image_of_surjective {P Y Z : Type*} [Topologica
 
 /-- Given a cartesian square `sq` and a cartesian square over `ψ = p ≫ g₂` and `τ`, the induced
 morphism to the corner of `sq` is a base change of `p`. -/
-theorem _root_.CategoryTheory.IsPullback.exists_isPullback_of_comp {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.IsPullback.exists_isPullback_of_comp {C : Type*} [Category C]
     {P Q X₁ X₂ Y₁ Y₂ : C} {m : X₁ ⟶ X₂} {g₁ : X₁ ⟶ Y₁} {g₂ : X₂ ⟶ Y₂} {τ : Y₁ ⟶ Y₂}
     (sq : IsPullback m g₁ g₂ τ) {p : Q ⟶ X₂} {ψ : Q ⟶ Y₂} (hψ : p ≫ g₂ = ψ)
     {fst : P ⟶ Q} {snd : P ⟶ Y₁} (h : IsPullback fst snd ψ τ) :
@@ -136,24 +138,24 @@ theorem _root_.CategoryTheory.IsPullback.exists_isPullback_of_comp {C : Type*} [
 
 /-- In a cartesian square of schemes, a point `z` over `t` lies over a point `c` of the fibre of
 `ψ` over `w = τ t`; any description of a set of such `z` by fibre points is evaluated at `c`. -/
-theorem _root_.AlgebraicGeometry.exists_fiberι_eq_of_isPullback {P X T W : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_fiberι_eq_of_isPullback {P X T W : AlgebraicGeometry.Scheme.{u}}
     {fst : P ⟶ X} {snd : P ⟶ T} {ψ : X ⟶ W} {τ : T ⟶ W} (sq : IsPullback fst snd ψ τ)
     {w : W} {t : T} (ht : τ t = w) {R : P → Prop} {Q : ψ.fiber w → Prop}
     (hR : ∀ z, snd z = t → (R z ↔ ∃ c, Q c ∧ ψ.fiberι w c = fst z)) {z : P}
     (hz : snd z = t) : ∃ c, ψ.fiberι w c = fst z ∧ (R z ↔ Q c) := by
   obtain ⟨c, hc⟩ : fst z ∈ Set.range (ψ.fiberι w) := by
-    rw [Scheme.Hom.range_fiberι]
+    rw [AlgebraicGeometry.Scheme.Hom.range_fiberι]
     change ψ (fst z) = w
-    rw [← Scheme.Hom.comp_apply, sq.w, Scheme.Hom.comp_apply, hz, ht]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, sq.w, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ht]
   refine ⟨c, hc, (hR z hz).trans ⟨?_, fun h => ⟨c, h, hc⟩⟩⟩
   rintro ⟨c', hc', hc'z⟩
   rwa [← (ψ.fiberι w).isEmbedding.injective (hc'z.trans hc.symm)]
 
 /-- An affine scheme locally of finite type over a scheme of the site is a scheme of the site. -/
-theorem contains_spec_of_locallyOfFiniteType {Y : Scheme.{u}} (hY : B.Contains Y)
-    {R : CommRingCat.{u}} (f : Spec R ⟶ Y) [LocallyOfFiniteType f] : B.Contains (Spec R) :=
+theorem contains_spec_of_locallyOfFiniteType {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y)
+    {R : CommRingCat.{u}} (f : AlgebraicGeometry.Spec R ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] : B.Contains (AlgebraicGeometry.Spec R) :=
   Scheme.size_lt_of_locallyOfFiniteType_of_affineCover B.aleph0_lt_cutoff
-    B.cutoff_isStrongPrelimit f (fun _ : PUnit => ⟨⊤, isAffineOpen_top (Spec R)⟩) (by simp)
+    B.cutoff_isStrongPrelimit f (fun _ : PUnit => ⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)⟩) (by simp)
     ((Cardinal.mk_le_aleph0.trans (Scheme.aleph0_le_size _)).trans
       (Cardinal.self_le_power _ Cardinal.one_le_aleph0)) hY
 
@@ -178,9 +180,9 @@ theorem exists_points_of_isPullback_yoneda_map {P X : (BigFppfOver B S hS)ᵒᵖ
 
 /-- The composite of two morphisms of the site which are étale on underlying schemes is étale. -/
 private theorem etale_map_comp {T U W : BigFppfOver B S hS} {κ : T ⟶ U} {τ : U ⟶ W}
-    (hκ : Etale ((BigFppfOver.toScheme B S hS).map κ))
-    (hτ : Etale ((BigFppfOver.toScheme B S hS).map τ)) :
-    Etale ((BigFppfOver.toScheme B S hS).map (κ ≫ τ)) := by
+    (hκ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map κ))
+    (hτ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ)) :
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (κ ≫ τ)) := by
   rw [Functor.map_comp]
   exact MorphismProperty.comp_mem _ _ _ hκ hτ
 
@@ -192,11 +194,11 @@ soon as it contains one. -/
 theorem mem_of_mem_of_forall_isClopen_eq_preimage
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {W : BigFppfOver B S hS} {g : X ⟶ yoneda.obj W}
     (hdesc : ∀ (T : BigFppfOver B S hS) (τ : T ⟶ W),
-      Etale ((BigFppfOver.toScheme B S hS).map τ) →
-      ∀ A : Set (points B S hS (pullback g (yoneda.map τ))), IsClopen A →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) →
+      ∀ A : Set (points B S hS (Limits.pullback g (yoneda.map τ))), IsClopen A →
         ∃ D : Set ((BigFppfOver.toScheme B S hS).obj T), ∀ x, x ∈ A ↔
           pointsToScheme B S hS T (pointsMap B S hS _ (pullback.snd g (yoneda.map τ)) x) ∈ D)
-    {T : BigFppfOver B S hS} {τ : T ⟶ W} (hτ : Etale ((BigFppfOver.toScheme B S hS).map τ))
+    {T : BigFppfOver B S hS} {τ : T ⟶ W} (hτ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ))
     {X₁ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {ξ : X₁ ⟶ X} {g₁ : X₁ ⟶ yoneda.obj T}
     (sq : IsPullback ξ g₁ g (yoneda.map τ)) (hg₁ : IsClosedMap (pointsMap B S hS X₁ g₁))
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : P ⟶ X₁}
@@ -222,17 +224,17 @@ theorem mem_of_mem_of_forall_isClopen_eq_preimage
   set O : ((BigFppfOver.toScheme B S hS).obj T).Opens := ⟨Lᶜ, hLcl.isOpen_compl⟩
   have hO : B.Contains O.toScheme := Scheme.size_lt_of_isOpenImmersion O.ι T.left.property
   set κ := siteObjectOverHom T hO O.ι
-  obtain ⟨m, hm, -, sqm⟩ := sq.flip.exists_isPullback_of_comp (yoneda.map_comp κ τ).symm
-    (IsPullback.of_hasPullback g (yoneda.map (κ ≫ τ))).flip
+  obtain ⟨m, hm, -, sqm⟩ := (CategoryTheory.IsPullback.exists_isPullback_of_comp sq.flip (yoneda.map_comp κ τ).symm
+    (IsPullback.of_hasPullback g (yoneda.map (κ ≫ τ))).flip)
   have hdisj : ∀ x, pointsMap B S hS _ m x ∈ pointsMap B S hS P p '' A →
       pointsMap B S hS _ m x ∉ pointsMap B S hS P p '' Aᶜ := by
     intro x hxA hxB
     have hmem : pointsToScheme B S hS T (pointsMap B S hS X₁ g₁ (pointsMap B S hS _ m x)) ∈
         (O : Set _) := by
       rw [← pointsMap_comp_apply, hm, pointsMap_comp_apply, pointsToScheme_pointsMap_yoneda]
-      exact (Scheme.Opens.range_ι O).le ⟨_, rfl⟩
+      exact (AlgebraicGeometry.Scheme.Opens.range_ι O).le ⟨_, rfl⟩
     exact hmem ⟨_, ⟨_, ⟨hxA, hxB⟩, rfl⟩, rfl⟩
-  obtain ⟨D, hD⟩ := hdesc _ (κ ≫ τ) (etale_map_comp (inferInstance : Etale O.ι) hτ) _
+  obtain ⟨D, hD⟩ := hdesc _ (κ ≫ τ) (etale_map_comp (inferInstance : AlgebraicGeometry.Etale O.ι) hτ) _
     (isClopen_preimage_image_of_surjective hpS hpc (continuous_pointsMap B S hS m) hA hdisj)
   obtain ⟨x, hxm, hx⟩ := exists_points_of_isPullback_yoneda_map sqm _ (⟨t, htL⟩ : O.toScheme) hat
   obtain ⟨y, hym, hy⟩ := exists_points_of_isPullback_yoneda_map sqm _ (⟨t, htL⟩ : O.toScheme) hbt
@@ -249,22 +251,22 @@ theorem mem_of_mem_of_isClopen_preimage_fiberι
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {W : BigFppfOver B S hS} {g : X ⟶ yoneda.obj W} (hg : IsProper B S hS g)
     (hdesc : ∀ (T : BigFppfOver B S hS) (τ : T ⟶ W),
-      Etale ((BigFppfOver.toScheme B S hS).map τ) →
-      ∀ A : Set (points B S hS (pullback g (yoneda.map τ))), IsClopen A →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) →
+      ∀ A : Set (points B S hS (Limits.pullback g (yoneda.map τ))), IsClopen A →
         ∃ D : Set ((BigFppfOver.toScheme B S hS).obj T), ∀ x, x ∈ A ↔
           pointsToScheme B S hS T (pointsMap B S hS _ (pullback.snd g (yoneda.map τ)) x) ∈ D)
-    {W' : BigFppfOver B S hS} (j : W' ⟶ W) (hj : Etale ((BigFppfOver.toScheme B S hS).map j))
+    {W' : BigFppfOver B S hS} (j : W' ⟶ W) (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j))
     {X'' : BigFppfOver B S hS} (ψ : X'' ⟶ W')
     (hψ : _root_.AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B S hS).map ψ))
-    (p : yoneda.obj X'' ⟶ pullback g (yoneda.map j))
+    (p : yoneda.obj X'' ⟶ Limits.pullback g (yoneda.map j))
     (hpψ : p ≫ pullback.snd g (yoneda.map j) = yoneda.map ψ)
     (hpS : Function.Surjective (pointsMap B S hS _ p)) (hpC : UniversallyClosed B S hS p)
     (w' : (BigFppfOver.toScheme B S hS).obj W')
-    {U : Set (points B S hS (pullback g (yoneda.map j)))}
+    {U : Set (points B S hS (Limits.pullback g (yoneda.map j)))}
     (hU : IsClopen ((fun c : ((BigFppfOver.toScheme B S hS).map ψ).fiber w' =>
       pointsMap B S hS _ p ((schemePointsHomeomorph B S hS X'').symm
         (((BigFppfOver.toScheme B S hS).map ψ).fiberι w' c))) ⁻¹' U))
-    {x y : points B S hS (pullback g (yoneda.map j))}
+    {x y : points B S hS (Limits.pullback g (yoneda.map j))}
     (hx : pointsToScheme B S hS W' (pointsMap B S hS _ (pullback.snd g (yoneda.map j)) x) = w')
     (hy : pointsToScheme B S hS W' (pointsMap B S hS _ (pullback.snd g (yoneda.map j)) y) = w')
     (hxU : x ∈ U) : y ∈ U := by
@@ -273,17 +275,17 @@ theorem mem_of_mem_of_isClopen_preimage_fiberι
     (isAlgebraicSpace_yoneda B S hS W') hYW
   obtain ⟨R', τs, hτs, v', hτv, hext⟩ :=
     exists_etale_isClopen_extension_of_isProper_of_isPullback _ w' ⟨_, hU.isOpen⟩ hU.isClosed
-  have hT' : B.Contains (Spec R') := contains_spec_of_locallyOfFiniteType W'.left.property τs
+  have hT' : B.Contains (AlgebraicGeometry.Spec R') := contains_spec_of_locallyOfFiniteType W'.left.property τs
   set τ := siteObjectOverHom W' hT' τs
   have hYT' := isAlgebraicSpace_yoneda B S hS (siteObjectOver W' hT' τs)
   have hX₁ := isAlgebraicSpace_pullback B S hS g (yoneda.map (τ ≫ j)) hX hYT' hYW
   have sqX₁ := IsPullback.of_hasPullback g (yoneda.map (τ ≫ j))
   have hg₁ := isProper_of_isPullback B S hS hX₁ hX hYT' hYW sqX₁ hg
   obtain ⟨m, -, -, sqm⟩ :=
-    (IsPullback.of_hasPullback g (yoneda.map j)).flip.exists_isPullback_of_comp
-      (yoneda.map_comp τ j).symm sqX₁.flip
+    (CategoryTheory.IsPullback.exists_isPullback_of_comp (IsPullback.of_hasPullback g (yoneda.map j)).flip
+      (yoneda.map_comp τ j).symm sqX₁.flip)
   have sqP := IsPullback.of_hasPullback ψ τ
-  obtain ⟨p₁, hp₁m, hp₁g, sqp₁⟩ := sqm.exists_isPullback_of_comp hpψ (sqP.map yoneda)
+  obtain ⟨p₁, hp₁m, hp₁g, sqp₁⟩ := (CategoryTheory.IsPullback.exists_isPullback_of_comp sqm hpψ (sqP.map yoneda))
   obtain ⟨A, hAcl, hA⟩ := hext _ _ (sqP.map (BigFppfOver.toScheme B S hS))
   have hkey : ∀ a, pointsToScheme B S hS _
       (pointsMap B S hS _ (yoneda.map (Limits.pullback.snd ψ τ)) a) = v' →
@@ -343,12 +345,12 @@ theorem mem_of_mem_of_isOpen_separating_fibre
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {W : BigFppfOver B S hS} {g : X ⟶ yoneda.obj W} (hg : IsProper B S hS g)
     (hdesc : ∀ (T : BigFppfOver B S hS) (τ : T ⟶ W),
-      Etale ((BigFppfOver.toScheme B S hS).map τ) →
-      ∀ A : Set (points B S hS (pullback g (yoneda.map τ))), IsClopen A →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) →
+      ∀ A : Set (points B S hS (Limits.pullback g (yoneda.map τ))), IsClopen A →
         ∃ D : Set ((BigFppfOver.toScheme B S hS).obj T), ∀ x, x ∈ A ↔
           pointsToScheme B S hS T (pointsMap B S hS _ (pullback.snd g (yoneda.map τ)) x) ∈ D)
-    {R : CommRingCat.{u}} (hR : B.Contains (Spec R)) (h : B.obj hR ⟶ B.obj hS)
-    (j : Over.mk h ⟶ W) (hj : Etale ((BigFppfOver.toScheme B S hS).map j))
+    {R : CommRingCat.{u}} (hR : B.Contains (AlgebraicGeometry.Spec R)) (h : B.obj hR ⟶ B.obj hS)
+    (j : Over.mk h ⟶ W) (hj : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j))
     (w' : (BigFppfOver.toScheme B S hS).obj (Over.mk h)) {u v : Set (points B S hS X)}
     (hu : IsOpen u) (hv : IsOpen v)
     (huv : ∀ x, pointsToScheme B S hS W (pointsMap B S hS X g x) =
@@ -411,8 +413,8 @@ theorem isPreconnected_fibre_of_forall_isClopen_eq_preimage
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {W : BigFppfOver B S hS} (g : X ⟶ yoneda.obj W) (hg : IsProper B S hS g)
     (hdesc : ∀ (T : BigFppfOver B S hS) (τ : T ⟶ W),
-      Etale ((BigFppfOver.toScheme B S hS).map τ) →
-      ∀ A : Set (points B S hS (pullback g (yoneda.map τ))), IsClopen A →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map τ) →
+      ∀ A : Set (points B S hS (Limits.pullback g (yoneda.map τ))), IsClopen A →
         ∃ D : Set ((BigFppfOver.toScheme B S hS).obj T), ∀ x, x ∈ A ↔
           pointsToScheme B S hS T (pointsMap B S hS _ (pullback.snd g (yoneda.map τ)) x) ∈ D)
     (w : (BigFppfOver.toScheme B S hS).obj W) :
@@ -428,18 +430,19 @@ theorem isPreconnected_fibre_of_forall_isClopen_eq_preimage
     ⟨fun hzu hzv => (Set.eq_empty_iff_forall_notMem.mp hZ0 z) ⟨hz, hzu, hzv⟩,
       fun hzv => (hZuv hz).resolve_right hzv⟩
   obtain ⟨W₀, hW₀, hwW₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (show w ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj W).Opens) from trivial)
-  have hA : B.Contains (Spec Γ((BigFppfOver.toScheme B S hS).obj W, W₀)) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec Γ((BigFppfOver.toScheme B S hS).obj W, W₀)) :=
     Scheme.size_lt_of_isOpenImmersion hW₀.fromSpec W.left.property
   have hjw : hW₀.fromSpec (hW₀.primeIdealOf ⟨w, hwW₀⟩) = w :=
     hW₀.fromSpec_primeIdealOf ⟨w, hwW₀⟩
   exact hy₀u (mem_of_mem_of_isOpen_separating_fibre hX hg hdesc hA
     ((⟨hW₀.fromSpec⟩ : B.obj hA ⟶ W.left) ≫ W.hom) (siteObjectOverHom W hA hW₀.fromSpec)
-    (inferInstance : Etale hW₀.fromSpec) (hW₀.primeIdealOf ⟨w, hwW₀⟩) hu hv
+    (inferInstance : AlgebraicGeometry.Etale hW₀.fromSpec) (hW₀.primeIdealOf ⟨w, hwW₀⟩) hu hv
     (fun z hz => hsep z (hz.trans hjw)) (hx₀Z.trans hjw.symm) (hy₀Z.trans hjw.symm)
     ((hsep x₀ hx₀Z).2 hx₀v))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

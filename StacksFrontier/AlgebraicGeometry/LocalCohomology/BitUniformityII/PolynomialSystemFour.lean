@@ -43,7 +43,7 @@ case is `R₀ = ℤ` (or `ULift ℤ`, when the rings live in a universe other th
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.InverseSequence
+open CategoryTheory CategoryTheory.Limits Opposite _root_.Stacks.CategoryTheory.InverseSequence
 
 attribute [local instance 2000] HasDerivedCategory.standard
 attribute [local instance] MvPolynomial.algebraMvPolynomial

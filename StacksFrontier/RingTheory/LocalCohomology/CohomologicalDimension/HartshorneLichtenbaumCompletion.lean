@@ -51,7 +51,7 @@ cohomological dimension of `I` in `A` is strictly less than `dim(A)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open Dualizing (localCohomology quotientPowerSucc extPowers)
+open _root_.Stacks.Dualizing (localCohomology quotientPowerSucc extPowers)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -67,7 +67,7 @@ private def localCohomologyDerivedHomologyIso (A : Type u) [CommRing A] [IsNoeth
     (I : Ideal A) (hI : I.FG) (K : DerivedCategory (ModuleCat.{u} A)) (q : ℤ) :
     (DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
         ((localCohomologyDerived A I hI).obj K) ≅
-      (DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj (localCohomology A I K) := by
+      (DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj (Dualizing.localCohomology A I K) := by
   have := isIso_compareSectionsWithSupportLocalCohomology_app.{u, 0} A I hI K
   exact ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).mapIso
       (asIso ((compareSectionsWithSupportLocalCohomology.{u, 0} A I hI).app K))).symm ≪≫
@@ -82,7 +82,7 @@ private theorem isZero_homology_localCohomologyDerived_of_isZero_colimit
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj
       ((localCohomologyDerived A I hI).obj K)) := by
   have hlift : IsZero ((ModuleCat.uliftFunctor.{u + 1} A).obj
-      ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj (localCohomology A I K))) :=
+      ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) q).obj (Dualizing.localCohomology A I K))) :=
     IsZero.of_iso h (localCohomologyHomologyIsoColimitExt A I K q)
   rw [ModuleCat.isZero_iff_subsingleton] at hlift
   refine IsZero.of_iso ?_ (localCohomologyDerivedHomologyIso A I hI K q)
@@ -109,7 +109,7 @@ private lemma extPowers_map_apply
     {A : Type u} [CommRing A] (I : Ideal A)
     (K : DerivedCategory (ModuleCat.{u} A)) (q : ℤ)
     {n j : ℕ} (h : n ≤ j)
-    (x : DerivedCategory.Ext
+    (x : CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
         (ModuleCat.of A (A ⧸ I ^ n))) K q) :
     (extPowers A I K q).map (homOfLE h) x =
@@ -140,7 +140,7 @@ private lemma extPowers_map_apply
           homOfLE hnj ≫ homOfLE (Nat.le_succ j) := Subsingleton.elim _ _
       have hmapeq : (extPowers A I K q).map (homOfLE (Nat.le_succ j)) =
           ModuleCat.ofHom
-            { toFun := fun z : DerivedCategory.Ext
+            { toFun := fun z : CategoryTheory.DerivedCategory.Ext
                   ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
                     (ModuleCat.of A (A ⧸ I ^ j))) K q =>
                 (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).map
@@ -148,7 +148,7 @@ private lemma extPowers_map_apply
               map_add' := fun z w => by simp
               map_smul' := fun r z => by simp } :=
         Functor.ofSequence_map_homOfLE_succ _ j
-      have hsucc : ∀ y : DerivedCategory.Ext
+      have hsucc : ∀ y : CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               (ModuleCat.of A (A ⧸ I ^ j))) K q,
           (extPowers A I K q).map (homOfLE (Nat.le_succ j)) y =
@@ -216,7 +216,7 @@ private theorem subsingleton_ext_quotient_symbolicPower
     (hp : ringKrullDim (A ⧸ p) = 1)
     (K : DerivedCategory (ModuleCat.{u} A))
     (hK : Dualizing.IsNormalizedDualizingComplex.{u, u} K) :
-    Subsingleton (DerivedCategory.Ext
+    Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
         (ModuleCat.of A (A ⧸ Ideal.symbolicPower p n))) K 0) := by
   set M := A ⧸ Ideal.symbolicPower p n with hM

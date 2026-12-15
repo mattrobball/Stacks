@@ -68,7 +68,7 @@ chain complex, so no transport is needed there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.RingedSite HomologicalComplex
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSite HomologicalComplex
 open scoped ExteriorAlgebra
 
 universe u
@@ -104,7 +104,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
   {A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (koszulFreeSheaf Osharp r)}
   {φ : koszulFreeSheaf Osharp r ⟶
-    SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (K : KoszulChainData.{u, u, u} A φ)
 
 /-- **A morphism into `O♯/I` kills the Koszul differential of an ordered exterior product of
@@ -180,7 +180,7 @@ theorem app_dNat_eq_zero (n : ℕ) (U : Opens ↥X)
 differential presented through equalities, so that the degree transports of the associated chain
 complex can be substituted away. -/
 theorem app_dNat_eq_zero_transport (n : ℕ) (U : Opens ↥X)
-    {M₀ M₁ : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {M₀ M₁ : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (h₀ : M₀ = A.exteriorPower n) (h₁ : M₁ = A.exteriorPower (n + 1))
     (β : M₀.over U ⟶ (koszulQuotient φ).over U) (δ : M₁ ⟶ M₀)
     (hδ : δ = eqToHom h₁ ≫ K.dNat n ≫ eqToHom h₀.symm)
@@ -224,11 +224,11 @@ variable [HasSheafify (Opens.grothendieckTopology ↥X) AddCommGrpCat.{u}]
 differential is precomposition with the differential of the Koszul complex, and that is killed
 by every morphism into the quotient. -/
 theorem sheafHomComplex_d_eq_zero (n : ℤ) :
-    (RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Osharp)
+    (AlgebraicGeometry.RingedSite.sheafHomComplex (Stacks.SheafOfModules.ringedSite Osharp)
         (asCochain K.chain)
         ((single (Stacks.SheafOfModules.StructureSheafModules Osharp)
           (ComplexShape.up ℤ) 0).obj (koszulQuotient.{u, u, u} φ))).obj.d n (n + 1) = 0 := by
-  refine RingedSite.SheafHomComplex.d_eq_zero_of_single
+  refine SheafHomComplex.d_eq_zero_of_single
     (Stacks.SheafOfModules.ringedSite Osharp) (koszulQuotient.{u, u, u} φ) _
     (fun U V i m p hp f y => ?_) n
   exact app_chain_d_eq_zero K U (-(p + 1)) (-p) (by omega) _ V i y

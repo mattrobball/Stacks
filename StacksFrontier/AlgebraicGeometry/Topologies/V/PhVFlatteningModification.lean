@@ -114,43 +114,45 @@ point, are the two places where injectivity and locality of `R ⊆ W` are used.
 * [Stacks Project, Tag 02OS](https://stacks.math.columbia.edu/tag/02OS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Flatness of a projection out of a coproduct -/
 
 /-- Flatness of a projection `X ×_T W ⟶ W` only depends on the morphism `X ⟶ T` up to
 equality, a dependence `CategoryTheory.Limits.pullback.snd` hides from `rw`. -/
-theorem flat_pullback_snd_of_eq {X W T : Scheme.{u}} {f f' : X ⟶ T} (hf : f = f') (g : W ⟶ T)
-    [Flat (pullback.snd f' g)] : Flat (pullback.snd f g) := by
+theorem flat_pullback_snd_of_eq {X W T : AlgebraicGeometry.Scheme.{u}} {f f' : X ⟶ T} (hf : f = f') (g : W ⟶ T)
+    [AlgebraicGeometry.Flat (pullback.snd f' g)] : AlgebraicGeometry.Flat (pullback.snd f g) := by
   subst hf
   infer_instance
 
 /-- Flatness of the projection `(∐ A_κ) ×_T W ⟶ W` follows from flatness of each
 `A_κ ×_T W ⟶ W`: the base changes of the coproduct inclusions form an open cover of the
 coproduct's base change, and flatness is local at the source. -/
-theorem flat_pullback_snd_sigmaDesc {T W : Scheme.{u}} {K : Type v} [Small.{u} K]
-    {A : K → Scheme.{u}} (a : ∀ κ, A κ ⟶ T) (g : W ⟶ T)
-    (h : ∀ κ, Flat (pullback.snd (a κ) g)) : Flat (pullback.snd (Sigma.desc a) g) := by
-  have : MorphismProperty.RespectsIso (@Flat.{u}) :=
+theorem flat_pullback_snd_sigmaDesc {T W : AlgebraicGeometry.Scheme.{u}} {K : Type v} [Small.{u} K]
+    {A : K → AlgebraicGeometry.Scheme.{u}} (a : ∀ κ, A κ ⟶ T) (g : W ⟶ T)
+    (h : ∀ κ, AlgebraicGeometry.Flat (pullback.snd (a κ) g)) : AlgebraicGeometry.Flat (pullback.snd (Limits.Sigma.desc a) g) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  let : IsZariskiLocalAtSource (@Flat.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource
-  rw [IsZariskiLocalAtSource.iff_of_openCover (P := @Flat.{u})
-    ((sigmaOpenCover A).pullback₁ (pullback.fst (Sigma.desc a) g))]
+  let : AlgebraicGeometry.IsZariskiLocalAtSource (@AlgebraicGeometry.Flat.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_of_openCover (P := @AlgebraicGeometry.Flat.{u})
+    ((AlgebraicGeometry.sigmaOpenCover A).pullback₁ (pullback.fst (Limits.Sigma.desc a) g))]
   intro κ
-  change Flat (pullback.fst (pullback.fst (Sigma.desc a) g) (Sigma.ι A κ) ≫
-    pullback.snd (Sigma.desc a) g)
-  rw [← pullbackSymmetry_hom_comp_snd (pullback.fst (Sigma.desc a) g) (Sigma.ι A κ),
+  change AlgebraicGeometry.Flat (pullback.fst (pullback.fst (Limits.Sigma.desc a) g) (Sigma.ι A κ) ≫
+    pullback.snd (Limits.Sigma.desc a) g)
+  rw [← pullbackSymmetry_hom_comp_snd (pullback.fst (Limits.Sigma.desc a) g) (Sigma.ι A κ),
     Category.assoc,
-    ← pullbackRightPullbackFstIso_hom_snd (Sigma.desc a) g (Sigma.ι A κ)]
-  have _ : Flat (pullback.snd (a (κ : K)) g) := h κ
-  have _ : Flat (pullback.snd (Sigma.ι A (κ : K) ≫ Sigma.desc a) g) :=
+    ← pullbackRightPullbackFstIso_hom_snd (Limits.Sigma.desc a) g (Sigma.ι A κ)]
+  have _ : AlgebraicGeometry.Flat (pullback.snd (a (κ : K)) g) := h κ
+  have _ : AlgebraicGeometry.Flat (pullback.snd (Sigma.ι A (κ : K) ≫ Limits.Sigma.desc a) g) :=
     flat_pullback_snd_of_eq (Sigma.ι_comp_desc _ _) g
   infer_instance
 
@@ -161,17 +163,17 @@ target to the generic point of the spectrum of its source: both are the zero ide
 preimage of the zero ideal is the kernel. -/
 theorem Spec_map_base_genericPoint_eq {R S : Type u} [CommRing R] [IsDomain R] [CommRing S]
     [IsDomain S] (φ : R →+* S) (hφ : Function.Injective φ) :
-    (Spec.map (CommRingCat.ofHom φ)).base (genericPoint (Spec (.of S))) =
-      genericPoint (Spec (.of R)) := by
-  rw [genericPoint_eq_bot_of_affine (.of S), genericPoint_eq_bot_of_affine (.of R)]
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).base (genericPoint (AlgebraicGeometry.Spec (.of S))) =
+      genericPoint (AlgebraicGeometry.Spec (.of R)) := by
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of S), AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of R)]
   exact PrimeSpectrum.ext ((RingHom.injective_iff_ker_eq_bot φ).mp hφ)
 
 /-- The spectrum of a field has one point, so every point of it is carried to the generic point
 of the spectrum of a domain injecting into that field. -/
 theorem Spec_map_base_eq_genericPoint {R L : Type u} [CommRing R] [IsDomain R] [Field L]
-    (φ : R →+* L) (hφ : Function.Injective φ) (z : Spec (.of L)) :
-    (Spec.map (CommRingCat.ofHom φ)).base z = genericPoint (Spec (.of R)) := by
-  rw [show z = genericPoint (Spec (.of L)) from Subsingleton.elim _ _]
+    (φ : R →+* L) (hφ : Function.Injective φ) (z : AlgebraicGeometry.Spec (.of L)) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).base z = genericPoint (AlgebraicGeometry.Spec (.of R)) := by
+  rw [show z = genericPoint (AlgebraicGeometry.Spec (.of L)) from Subsingleton.elim _ _]
   exact Spec_map_base_genericPoint_eq φ hφ
 
 /-- The inclusion of the generic point of the spectrum of a domain — the morphism `Spec K ⟶
@@ -180,14 +182,14 @@ scheme-theoretically dominant: `R` injects into `K`, so the kernel ideal sheaf i
 theorem isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing
     (R : Type u) [CommRing R] [IsDomain R] (F : Type u) [Field F] [Algebra R F]
     [IsFractionRing R F] :
-    IsSchemeTheoreticallyDominant (Spec.map (CommRingCat.ofHom (algebraMap R F))) := by
-  have hdom : IsDominant (Spec.map (CommRingCat.ofHom (algebraMap R F))) := by
-    rw [isDominant_iff]
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R F))) := by
+  have hdom : AlgebraicGeometry.IsDominant (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R F))) := by
+    rw [AlgebraicGeometry.isDominant_iff]
     change DenseRange (PrimeSpectrum.comap (algebraMap R F))
     rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical,
       (RingHom.injective_iff_ker_eq_bot _).mp (IsFractionRing.injective R F)]
     exact bot_le
-  exact IsSchemeTheoreticallyDominant.of_isDominant _
+  exact AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant _
 
 /-! ### The valuative step -/
 
@@ -215,69 +217,69 @@ whole base change over the complement of the exceptional divisor
 (`Stacks.Blowup.isIso_strictTransformι_restrict`), and that complement is
 scheme-theoretically dense with no hypothesis at all. -/
 theorem exists_mem_range_strictTransformMap_sigmaDesc_of_isStandardVCovering
-    {T : Scheme.{u}} (hT : IsAffine T) {K : Type u} (hK : Finite K) {A : K → Scheme.{u}}
-    (hA : ∀ κ, IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T)
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : AlgebraicGeometry.IsAffine T) {K : Type u} (hK : Finite K) {A : K → AlgebraicGeometry.Scheme.{u}}
+    (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T)
     (hstd : @IsStandardVCovering T hT K hK A hA a) (I : T.IdealSheafData)
     (t : Stacks.Blowup.blowUp I) :
-    t ∈ Set.range (Stacks.Blowup.strictTransformMap (Sigma.desc a) I).base := by
+    t ∈ Set.range (Stacks.Blowup.strictTransformMap (Limits.Sigma.desc a) I).base := by
   classical
   set Ω : (Stacks.Blowup.blowUp I).Opens :=
     (Stacks.Blowup.exceptionalIdeal I).support.compl with hΩ
   -- The complement of the exceptional divisor is a scheme-theoretically dense open whose
   -- inclusion is quasi-compact.
-  have _ : IsAffineHom (Scheme.Opens.ι Ω) :=
+  have _ : AlgebraicGeometry.IsAffineHom (AlgebraicGeometry.Scheme.Opens.ι Ω) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal_reesData I)
-  have _ : IsSchemeTheoreticallyDominant (Scheme.Opens.ι Ω) :=
+  have _ : AlgebraicGeometry.IsSchemeTheoreticallyDominant (AlgebraicGeometry.Scheme.Opens.ι Ω) :=
     Stacks.SchemeTheoreticImage.isSchemeTheoreticallyDominant_of_dense Ω
       (Stacks.Blowup.isSchemeTheoreticallyDense_compl_support_exceptionalIdeal I)
-  have ht : t ∈ (Scheme.Opens.ι Ω).ker.support := by
-    rw [IsSchemeTheoreticallyDominant.ker_eq_bot (Scheme.Opens.ι Ω)]
+  have ht : t ∈ (AlgebraicGeometry.Scheme.Opens.ι Ω).ker.support := by
+    rw [AlgebraicGeometry.IsSchemeTheoreticallyDominant.ker_eq_bot (AlgebraicGeometry.Scheme.Opens.ι Ω)]
     exact trivial
   -- A valuation ring reaching `t` whose generic point lands in that open.
   obtain ⟨R, _, _, _, F, _, _, _, g', h', hsq, hclosed⟩ :=
-    exists_valuationRing_diagram_of_mem_support_ker (Scheme.Opens.ι Ω) t ht
-  have hgenR : h'.base (genericPoint (Spec (.of R))) ∈ (Ω : Set (Stacks.Blowup.blowUp I)) := by
+    exists_valuationRing_diagram_of_mem_support_ker (AlgebraicGeometry.Scheme.Opens.ι Ω) t ht
+  have hgenR : h'.base (genericPoint (AlgebraicGeometry.Spec (.of R))) ∈ (Ω : Set (Stacks.Blowup.blowUp I)) := by
     have h1 := congrArg
-      (fun k : Spec (.of F) ⟶ Stacks.Blowup.blowUp I ↦ k.base (genericPoint (Spec (.of F)))) hsq
-    simp only [Scheme.Hom.comp_apply,
+      (fun k : AlgebraicGeometry.Spec (.of F) ⟶ Stacks.Blowup.blowUp I ↦ k.base (genericPoint (AlgebraicGeometry.Spec (.of F)))) hsq
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply,
       Spec_map_base_genericPoint_eq (algebraMap R F) (IsFractionRing.injective R F)] at h1
-    rw [← h1, ← Scheme.Opens.range_ι Ω]
+    rw [← h1, ← AlgebraicGeometry.Scheme.Opens.range_ι Ω]
     exact Set.mem_range_self _
   -- The standard V covering lifts the valuation ring, after an extension of it.
   obtain ⟨Wv, _, _, _, e, ⟨heinj, helocal⟩, κ, q, hq⟩ :=
     hstd R (h' ≫ Stacks.Blowup.blowUpToBase I)
-  have _ : IsSchemeTheoreticallyDominant
-      (Spec.map (CommRingCat.ofHom (algebraMap Wv (FractionRing Wv)))) :=
+  have _ : AlgebraicGeometry.IsSchemeTheoreticallyDominant
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Wv (FractionRing Wv)))) :=
     isSchemeTheoreticallyDominant_Spec_map_algebraMap_of_isFractionRing Wv (FractionRing Wv)
   -- The induced morphism to the base change `(∐ A_κ) ×_T T'`.
-  set ψ : Spec (.of Wv) ⟶ Stacks.Blowup.blowUp I := Spec.map (CommRingCat.ofHom e) ≫ h' with hψ
-  have hcond : (q ≫ Sigma.ι A κ) ≫ Sigma.desc a = ψ ≫ Stacks.Blowup.blowUpToBase I := by
+  set ψ : AlgebraicGeometry.Spec (.of Wv) ⟶ Stacks.Blowup.blowUp I := AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫ h' with hψ
+  have hcond : (q ≫ Sigma.ι A κ) ≫ Limits.Sigma.desc a = ψ ≫ Stacks.Blowup.blowUpToBase I := by
     rw [Category.assoc, Sigma.ι_comp_desc, hψ, Category.assoc]
     exact hq.symm
   set p := pullback.lift (q ≫ Sigma.ι A κ) ψ hcond with hp
-  have hmsnd : p ≫ Stacks.Blowup.blowUpPullbackToBlowUp (Sigma.desc a) I = ψ :=
+  have hmsnd : p ≫ Stacks.Blowup.blowUpPullbackToBlowUp (Limits.Sigma.desc a) I = ψ :=
     pullback.lift_snd _ _ _
   -- Its generic point lands away from the inverse image of the exceptional divisor.
-  have hi : Set.range (Spec.map (CommRingCat.ofHom (algebraMap Wv (FractionRing Wv))) ≫ p) ⊆
-      (Stacks.Blowup.exceptionalPullbackCompl (Sigma.desc a) I :
-        Set (Stacks.Blowup.blowUpPullback (Sigma.desc a) I)) := by
+  have hi : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Wv (FractionRing Wv))) ≫ p) ⊆
+      (Stacks.Blowup.exceptionalPullbackCompl (Limits.Sigma.desc a) I :
+        Set (Stacks.Blowup.blowUpPullback (Limits.Sigma.desc a) I)) := by
     rintro _ ⟨z, rfl⟩
-    refine Stacks.Blowup.preimage_le_exceptionalPullbackCompl (Sigma.desc a) I
+    refine Stacks.Blowup.preimage_le_exceptionalPullbackCompl (Limits.Sigma.desc a) I
       (W := Ω) le_rfl ?_
-    change (Stacks.Blowup.blowUpPullbackToBlowUp (Sigma.desc a) I) _ ∈ Ω
-    rw [← Scheme.Hom.comp_apply, Category.assoc, hmsnd, hψ, Scheme.Hom.comp_apply,
-      Scheme.Hom.comp_apply,
+    change (Stacks.Blowup.blowUpPullbackToBlowUp (Limits.Sigma.desc a) I) _ ∈ Ω
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, hmsnd, hψ, AlgebraicGeometry.Scheme.Hom.comp_apply,
+      AlgebraicGeometry.Scheme.Hom.comp_apply,
       Spec_map_base_eq_genericPoint (algebraMap Wv (FractionRing Wv))
         (IsFractionRing.injective Wv (FractionRing Wv)) z,
       Spec_map_base_genericPoint_eq e heinj]
     exact hgenR
   -- Hence it factors through the strict transform, and the closed point goes to `t`.
-  obtain ⟨l, hl, -⟩ := Stacks.Blowup.exists_unique_lift_strictTransformι (Sigma.desc a) I _ _ hi
+  obtain ⟨l, hl, -⟩ := Stacks.Blowup.exists_unique_lift_strictTransformι (Limits.Sigma.desc a) I _ _ hi
   refine ⟨l (IsLocalRing.closedPoint Wv), ?_⟩
-  have hfac : l ≫ Stacks.Blowup.strictTransformMap (Sigma.desc a) I = ψ := by
+  have hfac : l ≫ Stacks.Blowup.strictTransformMap (Limits.Sigma.desc a) I = ψ := by
     rw [Stacks.Blowup.strictTransformMap, ← Category.assoc, hl, hmsnd]
-  have h3 := congrArg (fun k : Spec (.of Wv) ⟶ Stacks.Blowup.blowUp I ↦
+  have h3 := congrArg (fun k : AlgebraicGeometry.Spec (.of Wv) ⟶ Stacks.Blowup.blowUp I ↦
     k (IsLocalRing.closedPoint Wv)) hfac
   refine h3.trans ((congrArg _ (IsLocalRing.comap_closedPoint e)).trans hclosed)
 
@@ -298,41 +300,41 @@ jointly surjective because the strict transform itself is, by
 Taking the strict transform of the *coproduct* is what makes one blowup serve all the members at
 once; the source applies its flattening theorem to `∐ f_i` for the same reason. -/
 theorem hasFlatFppfModification_of_flat_strictTransformMap_sigmaDesc
-    {T : Scheme.{u}} (hT : IsAffine T) {K : Type u} (hK : Finite K) {A : K → Scheme.{u}}
-    (hA : ∀ κ, IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T)
+    {T : AlgebraicGeometry.Scheme.{u}} (hT : AlgebraicGeometry.IsAffine T) {K : Type u} (hK : Finite K) {A : K → AlgebraicGeometry.Scheme.{u}}
+    (hA : ∀ κ, AlgebraicGeometry.IsAffine (A κ)) (a : ∀ κ, A κ ⟶ T)
     (hstd : @IsStandardVCovering T hT K hK A hA a) (I : T.IdealSheafData)
-    (hbproper : IsProper (Stacks.Blowup.blowUpToBase I))
-    (hbsurj : Surjective (Stacks.Blowup.blowUpToBase I))
-    [LocallyOfFinitePresentation (Sigma.desc a)]
-    [Flat (Stacks.Blowup.strictTransformMap (Sigma.desc a) I)] :
+    (hbproper : AlgebraicGeometry.IsProper (Stacks.Blowup.blowUpToBase I))
+    (hbsurj : AlgebraicGeometry.Surjective (Stacks.Blowup.blowUpToBase I))
+    [AlgebraicGeometry.LocallyOfFinitePresentation (Limits.Sigma.desc a)]
+    [AlgebraicGeometry.Flat (Stacks.Blowup.strictTransformMap (Limits.Sigma.desc a) I)] :
     HasFlatFppfModification a := by
   classical
-  have _ : LocallyOfFinitePresentation (Stacks.Blowup.strictTransformMap (Sigma.desc a) I) :=
-    Stacks.Blowup.locallyOfFinitePresentation_strictTransformMap_of_flat (Sigma.desc a) I
-  set X' : Scheme.{u} := Stacks.Blowup.strictTransform (Sigma.desc a) I with hX'
-  set c : X' ⟶ Stacks.Blowup.blowUp I := Stacks.Blowup.strictTransformMap (Sigma.desc a) I
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (Stacks.Blowup.strictTransformMap (Limits.Sigma.desc a) I) :=
+    Stacks.Blowup.locallyOfFinitePresentation_strictTransformMap_of_flat (Limits.Sigma.desc a) I
+  set X' : AlgebraicGeometry.Scheme.{u} := Stacks.Blowup.strictTransform (Limits.Sigma.desc a) I with hX'
+  set c : X' ⟶ Stacks.Blowup.blowUp I := Stacks.Blowup.strictTransformMap (Limits.Sigma.desc a) I
     with hc
-  set s : X' ⟶ ∐ A := Stacks.Blowup.strictTransformToSource (Sigma.desc a) I with hs
+  set s : X' ⟶ ∐ A := Stacks.Blowup.strictTransformToSource (Limits.Sigma.desc a) I with hs
   set W : K → X'.Opens := fun κ ↦ s ⁻¹ᵁ (Sigma.ι A κ).opensRange with hW
   have hrange : ∀ κ, Set.range ((W κ).ι ≫ s).base ⊆ Set.range (Sigma.ι A κ).base := by
     rintro κ _ ⟨x, rfl⟩
     exact x.property
   set d : ∀ κ, (W κ).toScheme ⟶ A κ := fun κ ↦
-    IsOpenImmersion.lift (Sigma.ι A κ) ((W κ).ι ≫ s) (hrange κ) with hd
+    AlgebraicGeometry.IsOpenImmersion.lift (Sigma.ι A κ) ((W κ).ι ≫ s) (hrange κ) with hd
   have hdfac : ∀ κ, d κ ≫ Sigma.ι A κ = (W κ).ι ≫ s := fun κ ↦
-    IsOpenImmersion.lift_fac _ _ _
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   refine ⟨Stacks.Blowup.blowUp I, Stacks.Blowup.blowUpToBase I, hbproper, hbsurj,
     fun κ ↦ (W κ).toScheme, fun κ ↦ (W κ).ι ≫ c, d,
     fun κ ↦ inferInstance, fun κ ↦ inferInstance, fun κ ↦ ?_, fun t ↦ ?_⟩
-  · calc d κ ≫ a κ = d κ ≫ Sigma.ι A κ ≫ Sigma.desc a := by rw [Sigma.ι_comp_desc]
-      _ = ((W κ).ι ≫ s) ≫ Sigma.desc a := by rw [← Category.assoc, hdfac κ]
-      _ = (W κ).ι ≫ s ≫ Sigma.desc a := Category.assoc _ _ _
+  · calc d κ ≫ a κ = d κ ≫ Sigma.ι A κ ≫ Limits.Sigma.desc a := by rw [Sigma.ι_comp_desc]
+      _ = ((W κ).ι ≫ s) ≫ Limits.Sigma.desc a := by rw [← Category.assoc, hdfac κ]
+      _ = (W κ).ι ≫ s ≫ Limits.Sigma.desc a := Category.assoc _ _ _
       _ = (W κ).ι ≫ c ≫ Stacks.Blowup.blowUpToBase I := by
           rw [hs, hc, Stacks.Blowup.strictTransformToSource_comp]
       _ = ((W κ).ι ≫ c) ≫ Stacks.Blowup.blowUpToBase I := (Category.assoc _ _ _).symm
   · obtain ⟨z, hz⟩ := exists_mem_range_strictTransformMap_sigmaDesc_of_isStandardVCovering
       hT hK hA a hstd I t
-    obtain ⟨κ, y, hy⟩ := (sigmaOpenCover A).exists_eq (s z)
+    obtain ⟨κ, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover A).exists_eq (s z)
     exact ⟨κ, ⟨z, ⟨y, hy⟩⟩, hz⟩
 
 /-! ### Steps 4 and 5 of Stacks 0ETR -/
@@ -355,42 +357,42 @@ theorem standardVCoveringDenseFlatHasModification_of_flatteningBlowup
     (H : FinitePresentationHasFlatteningBlowup.{u}) :
     StandardVCoveringDenseFlatHasModification.{u} := by
   intro T hT K hK A hA a hlfp hstd V j _ _ _ hflat
-  have _ : IsAffine T := hT
+  have _ : AlgebraicGeometry.IsAffine T := hT
   have _ : Finite K := hK
-  have _ : ∀ κ, IsAffine (A κ) := hA
-  have _ : ∀ κ, LocallyOfFinitePresentation (a κ) := hlfp
-  have _ : IsAffine (∐ A) := inferInstance
-  have _ : LocallyOfFinitePresentation (Sigma.desc a) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc fun κ ↦ hlfp κ
-  have _ : MorphismProperty.RespectsIso (@Flat.{u}) :=
+  have _ : ∀ κ, AlgebraicGeometry.IsAffine (A κ) := hA
+  have _ : ∀ κ, AlgebraicGeometry.LocallyOfFinitePresentation (a κ) := hlfp
+  have _ : AlgebraicGeometry.IsAffine (∐ A) := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation (Limits.Sigma.desc a) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource.sigmaDesc fun κ ↦ hlfp κ
+  have _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have _ : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace j
+  have _ : CompactSpace V := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace j
   -- The range of `j` is a quasi-compact topologically dense open of the base.
   have hUcompact : IsCompact ((j.opensRange : T.Opens) : Set T) := isCompact_range j.continuous
   have hdenseU : Dense ((j.opensRange : T.Opens) : Set T) := by
-    have hs := Scheme.Hom.support_ker j
-    rw [IsSchemeTheoreticallyDominant.ker_eq_bot j] at hs
+    have hs := AlgebraicGeometry.Scheme.Hom.support_ker j
+    rw [AlgebraicGeometry.IsSchemeTheoreticallyDominant.ker_eq_bot j] at hs
     rw [dense_iff_closure_eq]
     change closure (Set.range j.base) = Set.univ
     rw [← hs]
     simp
   -- The coproduct of the family is flat over it.
-  have hVflat : ∀ κ, Flat (pullback.snd (a κ) (Scheme.Opens.ι j.opensRange)) := by
+  have hVflat : ∀ κ, AlgebraicGeometry.Flat (pullback.snd (a κ) (AlgebraicGeometry.Scheme.Opens.ι j.opensRange)) := by
     intro κ
     have _ := hflat κ
-    rw [← Scheme.Hom.isoOpensRange_inv_comp j]
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp j]
     exact flat_pullback_snd_comp (a κ) j _
-  have hUflat : Flat ((Sigma.desc a).resLE j.opensRange
-      ((Sigma.desc a) ⁻¹ᵁ j.opensRange) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict,
-      ← MorphismProperty.cancel_left_of_respectsIso @Flat
-        (pullbackRestrictIsoRestrict (Sigma.desc a) j.opensRange).hom
-        ((Sigma.desc a) ∣_ j.opensRange),
-      pullbackRestrictIsoRestrict_hom_morphismRestrict]
+  have hUflat : AlgebraicGeometry.Flat ((Limits.Sigma.desc a).resLE j.opensRange
+      ((Limits.Sigma.desc a) ⁻¹ᵁ j.opensRange) le_rfl) := by
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict,
+      ← MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.Flat
+        (AlgebraicGeometry.pullbackRestrictIsoRestrict (Limits.Sigma.desc a) j.opensRange).hom
+        ((Limits.Sigma.desc a) ∣_ j.opensRange),
+      AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict]
     exact flat_pullback_snd_sigmaDesc a _ hVflat
   -- Stacks 0815 supplies the flattening centre.
-  obtain ⟨I, hIfp, hIdisj, hIflat⟩ := H (Sigma.desc a) j.opensRange hUcompact hUflat
-  have _ : Flat (Stacks.Blowup.strictTransformMap (Sigma.desc a) I) := hIflat
+  obtain ⟨I, hIfp, hIdisj, hIflat⟩ := H (Limits.Sigma.desc a) j.opensRange hUcompact hUflat
+  have _ : AlgebraicGeometry.Flat (Stacks.Blowup.strictTransformMap (Limits.Sigma.desc a) I) := hIflat
   exact hasFlatFppfModification_of_flat_strictTransformMap_sigmaDesc hT hK hA a hstd I
     (Stacks.Blowup.isProper_blowUpToBase I
       ((Stacks.Flatness.finitePresentation_subschemeι_iff I).mp hIfp))
@@ -414,9 +416,9 @@ Raynaud–Gruson flattening theorem of [Stacks, Tag 0815] and nothing else.
 Every other input of the Stacks proof is unconditional in this development; see the module
 documentation of `StacksFrontier.AlgebraicGeometry.Topologies.V.PhVTfae` for the inventory. -/
 theorem isPHCovering_iff_isVCovering_of_flatteningBlowup
-    (H : FinitePresentationHasFlatteningBlowup.{u}) {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+    (H : FinitePresentationHasFlatteningBlowup.{u}) {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   isPHCovering_iff_isVCovering_of_standardVCoveringHasPHRefinement
     (standardVCoveringHasPHRefinement_of_flatteningBlowup H) X f hfp
@@ -431,9 +433,9 @@ Every reduction between 0ETR and that induction is a theorem of this development
 records where the mathematical content sits rather than an outstanding dependency; the predicate
 itself holds, and 0ETR with it — see `AlgebraicGeometry.isPHCovering_iff_isVCovering` below. -/
 theorem isPHCovering_iff_isVCovering_of_affineChartFlatteningCentre
-    (H : FinitePresentationHasAffineChartFlatteningCentre.{u}) {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+    (H : FinitePresentationHasAffineChartFlatteningCentre.{u}) {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   isPHCovering_iff_isVCovering_of_flatteningBlowup
     (finitePresentationHasFlatteningBlowup_of_affineChartFlatteningCentre H) X f hfp
@@ -449,9 +451,9 @@ induction of [Stacks, Tag 0815] on the maximum fibre-support dimension
 (`finitePresentationHasAffineChartFlatteningCentre_of_genericFibreFlatteningBlowup`), and the
 six steps of the proof of 0ETR. -/
 theorem isPHCovering_iff_isVCovering_of_genericFibreFlatteningBlowup
-    (H : FinitePresentationHasGenericFibreFlatteningBlowup.{u}) {T : Scheme.{u}} {I : Type v}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ T)
-    (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+    (H : FinitePresentationHasGenericFibreFlatteningBlowup.{u}) {T : AlgebraicGeometry.Scheme.{u}} {I : Type v}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ T)
+    (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   isPHCovering_iff_isVCovering_of_affineChartFlatteningCentre
     (finitePresentationHasAffineChartFlatteningCentre_of_genericFibreFlatteningBlowup H) X f hfp
@@ -490,8 +492,8 @@ scheme by a standard ph covering, `AlgebraicGeometry.StandardVCoveringHasPHRefin
 `AlgebraicGeometry.standardVCoveringHasPHRefinement` above. -/
 @[stacks 0ETR "the equivalence of (1) and (2) for a family locally of finite presentation, \
 which is the whole of the lemma"]
-theorem isPHCovering_iff_isVCovering {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})
-    (f : ∀ i, X i ⟶ T) (hfp : ∀ i, LocallyOfFinitePresentation (f i)) :
+theorem isPHCovering_iff_isVCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u})
+    (f : ∀ i, X i ⟶ T) (hfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) :
     IsPHCovering X f ↔ IsVCovering X f :=
   isPHCovering_iff_isVCovering_of_standardVCoveringHasPHRefinement
     standardVCoveringHasPHRefinement.{u} X f hfp
@@ -500,12 +502,13 @@ theorem isPHCovering_iff_isVCovering {T : Scheme.{u}} {I : Type v} (X : I → Sc
 which is a V covering**, the form in which the source states the definition of an h covering.
 This is `AlgebraicGeometry.isPHCovering_iff_isVCovering`, Stacks 0ETR, with the local finite
 presentation of the members carried along. -/
-theorem isHCovering_iff_isVCovering {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})
+theorem isHCovering_iff_isVCovering {T : AlgebraicGeometry.Scheme.{u}} {I : Type v} (X : I → AlgebraicGeometry.Scheme.{u})
     (f : ∀ i, X i ⟶ T) :
-    IsHCovering X f ↔ (∀ i, LocallyOfFinitePresentation (f i)) ∧ IsVCovering X f :=
+    IsHCovering X f ↔ (∀ i, AlgebraicGeometry.LocallyOfFinitePresentation (f i)) ∧ IsVCovering X f :=
   isHCovering_iff_isVCovering_of_standardVCoveringHasPHRefinement
     standardVCoveringHasPHRefinement.{u} X f
 
 end AlgebraicGeometry
 
 end
+end Stacks

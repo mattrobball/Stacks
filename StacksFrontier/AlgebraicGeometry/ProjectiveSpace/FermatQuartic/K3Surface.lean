@@ -39,24 +39,26 @@ unconditional statements that make `X` a K3 surface:
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
 universe u
 
 namespace AlgebraicGeometry.FermatQuartic
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k] [NeZero (2 : k)]
 
 /-- **The Fermat quartic is smooth of relative dimension two over `k`**: it is smooth, and it is
 equidimensional of dimension two. -/
-instance smoothOfRelativeDimension_toSpec : SmoothOfRelativeDimension 2 (toSpec k) :=
+instance smoothOfRelativeDimension_toSpec : AlgebraicGeometry.SmoothOfRelativeDimension 2 (toSpec k) :=
   smoothOfRelativeDimension_of_equidimensional k (toSpec k) (equidimensional_fermatQuartic k) 2
     (topologicalKrullDim_fermatQuartic k)
 
 /-- **The Fermat quartic is integral**: it is connected and smooth over `k`. -/
-instance isIntegral_fermatQuartic : IsIntegral (fermatQuartic k) :=
+instance isIntegral_fermatQuartic : AlgebraicGeometry.IsIntegral (fermatQuartic k) :=
   isIntegral_fermatQuartic_of_smooth k inferInstance
 
 /-- **`ω_X ≅ 𝒪_X`**: the dualizing module of the Fermat quartic is trivial. -/
@@ -73,7 +75,7 @@ theorem subsingleton_unit_hom_relativeDifferentials :
 
 /-- **`Ext²(Ω_{X/k}, ω_X) = 0`** for the Fermat quartic. -/
 theorem subsingleton_ext_relativeDifferentials_dualizingModule :
-    Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
+    Subsingleton (Abelian.Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
       (Stacks.Duality.dualizingModule (toSpec k)) 2) :=
   subsingleton_ext_relativeDifferentials_dualizingModule_of_vanishing k
     (equidimensional_fermatQuartic k) (topologicalKrullDim_fermatQuartic k)
@@ -81,7 +83,7 @@ theorem subsingleton_ext_relativeDifferentials_dualizingModule :
 
 /-- **`H²(X, T_X) = Ext²(Ω_{X/k}, 𝒪_X) = 0`** for the Fermat quartic. -/
 theorem subsingleton_ext_relativeDifferentials_unit :
-    Subsingleton (Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
+    Subsingleton (Abelian.Ext.{u} (Scheme.Hom.relativeDifferentials (toSpec k))
       (SheafOfModules.unit (fermatQuartic k).ringCatSheaf) 2) :=
   subsingleton_ext_relativeDifferentials_unit_of_vanishing k
     (equidimensional_fermatQuartic k) (topologicalKrullDim_fermatQuartic k)
@@ -90,3 +92,4 @@ theorem subsingleton_ext_relativeDifferentials_unit :
 end AlgebraicGeometry.FermatQuartic
 
 end
+end Stacks

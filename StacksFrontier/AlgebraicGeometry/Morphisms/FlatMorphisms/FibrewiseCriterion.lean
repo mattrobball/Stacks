@@ -63,23 +63,25 @@ itself is free of rank one over the local ring, which is nontrivial.
 * [Stacks Project, Tag 05VJ](https://stacks.math.columbia.edu/tag/05VJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure sheaf of a scheme, as a module over itself, is of finite presentation. -/
-private theorem unit_isFinitePresentation (X : Scheme.{u}) :
+private theorem unit_isFinitePresentation (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.unit X.ringCatSheaf).IsFinitePresentation :=
   inferInstance
 
 /-- The stalk of the structure sheaf, viewed as a module over itself, is nonzero: it is free of
 rank one over the local ring at the point. -/
-theorem exists_ne_zero_unitStalk (X : Scheme.{u}) (x : X) :
+theorem exists_ne_zero_unitStalk (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     ∃ a : TopCat.Presheaf.stalk (C := AddCommGrpCat.{u})
       (SheafOfModules.unit X.ringCatSheaf).val.presheaf x, a ≠ 0 := by
   refine ⟨Stacks.SheafOfModules.unitStalkLinearEquiv X.toSheafedSpace x 1, fun h => ?_⟩
@@ -87,27 +89,27 @@ theorem exists_ne_zero_unitStalk (X : Scheme.{u}) (x : X) :
     (h.trans (map_zero _).symm))
 
 /-- The structure sheaf of `X` is flat over the base of a flat morphism `h : X ⟶ S`. -/
-private theorem isFlatOver_unit_of_flat {X S : Scheme.{u}} (h : X ⟶ S) [Flat h] :
+private theorem isFlatOver_unit_of_flat {X S : AlgebraicGeometry.Scheme.{u}} (h : X ⟶ S) [AlgebraicGeometry.Flat h] :
     IsFlatOver h.toLRSHom.toShHom (SheafOfModules.unit X.ringCatSheaf) :=
-  fun x => (isFlatOverAt_unit_iff_isFlatAt h x).mpr (Flat.stalkMap h x)
+  fun x => (isFlatOverAt_unit_iff_isFlatAt h x).mpr (AlgebraicGeometry.Flat.stalkMap h x)
 
 /-- The relative flatness of the structure sheaf of `X` on the fibre of `X ⟶ S`, read off from
 flatness of the induced morphism of fibres. -/
-private theorem isFlatOverAt_modulePullback_unit_fiber {X Y S : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ S) (x : X) (hfib : Flat (Stacks.Flatness.fiberHom f g (g (f x)))) :
+private theorem isFlatOverAt_modulePullback_unit_fiber {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ S) (x : X) (hfib : AlgebraicGeometry.Flat (Stacks.Flatness.fiberHom f g (g (f x)))) :
     IsFlatOverAt (Stacks.Flatness.fiberHom f g (g (f x))).toLRSHom.toShHom
       ((modulePullback ((f ≫ g).fiberι (g (f x))).toLRSHom.toShHom).obj
         (SheafOfModules.unit X.ringCatSheaf)) ((f ≫ g).asFiber x) := by
   exact (isFlatOverAt_iff_of_moduleIso _
     (modulePullbackObjUnitIso ((f ≫ g).fiberι (g (f x))).toLRSHom.toShHom) _).mpr <|
       (isFlatOverAt_unit_iff_isFlatAt (Stacks.Flatness.fiberHom f g (g (f x)))
-        ((f ≫ g).asFiber x)).mpr (Flat.stalkMap _ _)
+        ((f ≫ g).asFiber x)).mpr (AlgebraicGeometry.Flat.stalkMap _ _)
 
 /-- The pointwise content of the Noetherian fibrewise criterion for the structure sheaf: at every
 point of `X` the intermediate scheme is flat over the base and `f` is flat. -/
-private theorem flat_stalkMap_and_flat_stalkMap_of_flat_fiberHom {X Y S : Scheme.{u}} (f : X ⟶ Y)
-    (g : Y ⟶ S) [IsLocallyNoetherian S] [IsLocallyNoetherian X] [IsLocallyNoetherian Y]
-    [Flat (f ≫ g)] (hfib : ∀ s : S, Flat (Stacks.Flatness.fiberHom f g s)) (x : X) :
+private theorem flat_stalkMap_and_flat_stalkMap_of_flat_fiberHom {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (g : Y ⟶ S) [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    [AlgebraicGeometry.Flat (f ≫ g)] (hfib : ∀ s : S, AlgebraicGeometry.Flat (Stacks.Flatness.fiberHom f g s)) (x : X) :
     (g.stalkMap (f x)).hom.Flat ∧ (f.stalkMap x).hom.Flat := by
   let F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace) :=
     SheafOfModules.unit X.ringCatSheaf
@@ -127,22 +129,22 @@ private theorem flat_stalkMap_and_flat_stalkMap_of_flat_fiberHom {X Y S : Scheme
 by `g : Y ⟶ S`. If `S`, `X`, `Y` are locally Noetherian, `X` is flat over `S` and every induced
 morphism of fibres `X_s ⟶ Y_s` is flat, then `f` is flat. -/
 @[stacks 039D "flatness of the morphism"]
-public theorem flat_of_flat_fiberHom {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [IsLocallyNoetherian S] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat (f ≫ g)]
-    (hfib : ∀ s : S, Flat (Stacks.Flatness.fiberHom f g s)) :
-    Flat f :=
-  Flat.of_stalkMap f fun x =>
+public theorem flat_of_flat_fiberHom {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat (f ≫ g)]
+    (hfib : ∀ s : S, AlgebraicGeometry.Flat (Stacks.Flatness.fiberHom f g s)) :
+    AlgebraicGeometry.Flat f :=
+  AlgebraicGeometry.Flat.of_stalkMap f fun x =>
     (flat_stalkMap_and_flat_stalkMap_of_flat_fiberHom f g hfib x).2
 
 /-- **Stacks Project, Tag 039D.** In the situation of
 `AlgebraicGeometry.flat_of_flat_fiberHom`, if `f` is in addition surjective then `Y` is flat over
 the base. -/
 @[stacks 039D "flatness of the intermediate scheme over the base"]
-public theorem flat_of_flat_fiberHom_of_surjective {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [IsLocallyNoetherian S] [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Flat (f ≫ g)]
-    [Surjective f] (hfib : ∀ s : S, Flat (Stacks.Flatness.fiberHom f g s)) :
-    Flat g :=
-  Flat.of_stalkMap g fun y => by
+public theorem flat_of_flat_fiberHom_of_surjective {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.Flat (f ≫ g)]
+    [AlgebraicGeometry.Surjective f] (hfib : ∀ s : S, AlgebraicGeometry.Flat (Stacks.Flatness.fiberHom f g s)) :
+    AlgebraicGeometry.Flat g :=
+  AlgebraicGeometry.Flat.of_stalkMap g fun y => by
     obtain ⟨x, rfl⟩ := f.surjective y
     exact (flat_stalkMap_and_flat_stalkMap_of_flat_fiberHom f g hfib x).1
 
@@ -156,10 +158,10 @@ hypotheses already make `f` locally of finite presentation, so Tag 0399 applies 
   sga "3 VIB 1.3" "partial",
   sga "3 X 4.4" "partial",
   sga "3 XV 7.2" "partial"]
-public theorem isOpen_setOf_isFlatAt_of_locallyOfFinitePresentation_comp {X Y S : Scheme.{u}}
-    (f : X ⟶ Y) (pY : Y ⟶ S) [LocallyOfFinitePresentation (f ≫ pY)] [LocallyOfFiniteType pY] :
+public theorem isOpen_setOf_isFlatAt_of_locallyOfFinitePresentation_comp {X Y S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (pY : Y ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ pY)] [AlgebraicGeometry.LocallyOfFiniteType pY] :
     IsOpen {x : X | IsFlatAt f.toLRSHom.toShHom x} :=
-  have : LocallyOfFinitePresentation f := locallyOfFinitePresentation_of_comp f pY
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := locallyOfFinitePresentation_of_comp f pY
   isOpen_setOf_isFlatAt f
 
 /-- **Stacks Project, Tag 05VK (base change).** For a morphism `f : X ⟶ Y` of schemes over a base
@@ -170,10 +172,10 @@ the corresponding locus upstairs is the preimage of the original one. -/
   ega "IV 20.5.7" "more general",
   sga "3 VIB 2.5" "flatness clause",
   sga "3 XV 7.2" "partial"]
-public theorem setOf_isFlatAt_baseChange {X Y S S' X' Y' : Scheme.{u}} {f : X ⟶ Y} {pY : Y ⟶ S}
+public theorem setOf_isFlatAt_baseChange {X Y S S' X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {pY : Y ⟶ S}
     {g : S' ⟶ S} {qY : Y' ⟶ Y} {pY' : Y' ⟶ S'} {qX : X' ⟶ X} {f' : X' ⟶ Y'}
     (hY : IsPullback qY pY' pY g) (hX : IsPullback qX f' f qY)
-    [LocallyOfFinitePresentation (f ≫ pY)] [LocallyOfFiniteType pY] [Flat (f ≫ pY)] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation (f ≫ pY)] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.Flat (f ≫ pY)] :
     {x' : X' | IsFlatAt f'.toLRSHom.toShHom x'} =
       qX ⁻¹' {x : X | IsFlatAt f.toLRSHom.toShHom x} := by
   let F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace) :=
@@ -196,3 +198,4 @@ public theorem setOf_isFlatAt_baseChange {X Y S S' X' Y' : Scheme.{u}} {f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

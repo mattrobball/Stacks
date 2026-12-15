@@ -248,7 +248,7 @@ This is the one square of [Stacks Project, Tag 0FLW] that is matched; the differ
 positive degree is not. -/
 @[stacks 0FLW "the degree-zero differential square only; no differential in positive degree"]
 theorem deRhamComplex_d_zero_one_apply (b : ↥((Spec A).sheaf.obj.obj (op ⊤))) :
-    (((Spec.map φ).deRhamComplex).d 0 1).val.app (op ⊤)
+    (((Scheme.Hom.deRhamComplex (Spec.map φ))).d 0 1).val.app (op ⊤)
         (b • (Scheme.Hom.deRhamAlgebras (Spec.map φ)).exterior.one.eval (op ⊤)) =
       (oneFormsSectionsIso φ).hom.hom
         (CommRingCat.KaehlerDifferential.d ((Scheme.ΓSpecIso A).hom b)) := by

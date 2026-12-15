@@ -145,8 +145,8 @@ namespace AlgebraicGeometry
 
 /-- A composite of four morphisms of the small étale site, read on the underlying morphisms of
 the bounded category of schemes. -/
-theorem smallEtale_comp4_hom_left (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
-    {A₁ A₂ A₃ A₄ A₅ : SmallEtale B X hX} (x : A₁ ⟶ A₂) (y : A₂ ⟶ A₃) (z : A₃ ⟶ A₄)
+theorem _root_.Stacks.AlgebraicGeometry.smallEtale_comp4_hom_left (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+    {A₁ A₂ A₃ A₄ A₅ : Stacks.AlgebraicGeometry.SmallEtale B X hX} (x : A₁ ⟶ A₂) (y : A₂ ⟶ A₃) (z : A₃ ⟶ A₄)
     (u : A₄ ⟶ A₅) :
     (x ≫ y ≫ z ≫ u).hom.left =
       x.hom.left ≫ y.hom.left ≫ z.hom.left ≫ u.hom.left :=
@@ -154,69 +154,69 @@ theorem smallEtale_comp4_hom_left (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : 
 
 /-- Base change of a morphism of the small étale site, followed by the cartesian projection to
 the original chart, is that projection followed by the morphism. -/
-theorem smallEtaleBaseChange_map_left_comp_fst (B : BigEtaleSite.{u}) {S T : B.Scheme}
-    (p : T ⟶ S) {A A' : SmallEtale B S.obj S.property} (a : A ⟶ A') :
-    ((smallEtaleBaseChange B p).map a).hom.left ≫ pullback.fst A'.obj.hom p =
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleBaseChange_map_left_comp_fst (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme}
+    (p : T ⟶ S) {A A' : Stacks.AlgebraicGeometry.SmallEtale B S.obj S.property} (a : A ⟶ A') :
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B p).map a).hom.left ≫ pullback.fst A'.obj.hom p =
       pullback.fst A.obj.hom p ≫ a.hom.left := by
-  rw [smallEtaleBaseChange_map_left]
+  rw [Stacks.AlgebraicGeometry.smallEtaleBaseChange_map_left]
   exact pullback.lift_fst _ _ _
 
 namespace Space
 
-attribute [local instance] BigFppfSite.hasPullbacks_schemes
+attribute [local instance] Stacks.AlgebraicGeometry.BigFppfSite.hasPullbacks_schemes
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change of étale scheme charts along a factorised composite -/
 
 section FactoredComp
 
-variable {X Y Z : AlgebraicSpaces B S hS}
+variable {X Y Z : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
 
 /-- `AlgebraicGeometry.Space.smallBaseChange_comp` for a composite presented by a separate
 morphism `fg` together with a factorisation `f ≫ g = fg`. -/
-noncomputable def smallBaseChange_factoredComp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg) :
-    smallBaseChange B S hS g hg ⋙ smallBaseChange B S hS f hf ≅
-      smallBaseChange B S hS fg hfg := by
+    Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hg ⋙ Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS f hf ≅
+      Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS fg hfg := by
   subst w
-  exact smallBaseChange_comp B S hS f g hf hg hfg
+  exact Stacks.AlgebraicGeometry.Space.smallBaseChange_comp B S hS f g hf hg hfg
 
 /-- At the literal composite the factorised comparison is
 `AlgebraicGeometry.Space.smallBaseChange_comp`. -/
-theorem smallBaseChange_factoredComp_rfl (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp_rfl (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable (f ≫ g).hom) :
-    smallBaseChange_factoredComp B S hS f g (f ≫ g) hf hg hfg rfl =
-      smallBaseChange_comp B S hS f g hf hg hfg :=
+    Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS f g (f ≫ g) hf hg hfg rfl =
+      Stacks.AlgebraicGeometry.Space.smallBaseChange_comp B S hS f g hf hg hfg :=
   rfl
 
 /-- The inverse of the factorised composition comparison, read on the underlying morphism of the
 big fppf category over `S`. -/
-theorem smallBaseChange_factoredComp_inv_app_hom_left (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp_inv_app_hom_left (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg)
-    (V : SmallEtale B S hS Z.obj) :
-    ((smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv.app V).hom.left =
-      Functor.relativelyRepresentable.pullbackCompInv hf hg hfg
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Z.obj) :
+    ((Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv.app V).hom.left =
+      Stacks.CategoryTheory.Functor.relativelyRepresentable.pullbackCompInv hf hg hfg
         (congrArg (fun m : X ⟶ Z => m.hom) w) V.obj.hom := by
   subst w
-  exact smallBaseChange_comp_inv_app_hom_left B S hS f g hf hg hfg V
+  exact Stacks.AlgebraicGeometry.Space.smallBaseChange_comp_inv_app_hom_left B S hS f g hf hg hfg V
 
 /-- The inverse of the factorised composition comparison carries the composite of the two
 cartesian projections of the iterated base change to the cartesian projection of the base change
 along the composite, read on the underlying morphisms of the bounded category of schemes. -/
-theorem smallBaseChange_factoredComp_inv_left_snd (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp_inv_left_snd (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
     (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
     (hfg : yoneda.relativelyRepresentable fg.hom) (w : f ≫ g = fg)
-    (V : SmallEtale B S hS Z.obj) :
-    ((smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv.app V).hom.left.left ≫
-        (hf.snd ((smallBaseChange B S hS g hg).obj V).obj.hom).left ≫ (hg.snd V.obj.hom).left =
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Z.obj) :
+    ((Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS f g fg hf hg hfg w).inv.app V).hom.left.left ≫
+        (hf.snd ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS g hg).obj V).obj.hom).left ≫ (hg.snd V.obj.hom).left =
       (hfg.snd V.obj.hom).left := by
   subst w
   exact congrArg (fun m : hfg.pullback V.obj.hom ⟶ V.obj.left => m.left)
-    (Functor.relativelyRepresentable.pullbackCompInv_snd hf hg hfg rfl V.obj.hom)
+    (Stacks.CategoryTheory.Functor.relativelyRepresentable.pullbackCompInv_snd hf hg hfg rfl V.obj.hom)
 
 end FactoredComp
 
@@ -224,146 +224,146 @@ end FactoredComp
 
 section RepresentedComp
 
-variable {T'' T' T : BigFppfOver B S hS}
+variable {T'' T' T : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- The identification of the small étale site of a representable algebraic space with the small
 étale site of the underlying scheme acts on morphisms by the underlying morphism of the bounded
 category of schemes. -/
-theorem representedSmallEtaleEquivalence_functor_map_hom_left (U : BigFppfOver B S hS)
-    {V W : SmallEtale B S hS (yoneda.obj U)} (k : V ⟶ W) :
-    ((representedSmallEtaleEquivalence B S hS U).functor.map k).hom.left = k.hom.left.left :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence_functor_map_hom_left (U : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+    {V W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U)} (k : V ⟶ W) :
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).functor.map k).hom.left = k.hom.left.left :=
   rfl
 
 /-- Passing to represented algebraic spaces carries a factorisation of a composite to a
 factorisation of the composite of the represented morphisms.  This is
 `AlgebraicGeometry.Space.representedSpaceMap_comp` in factorised form, and holds for the same
 reason: by `rfl`. -/
-theorem representedSpaceMap_comp_eq (h : T'' ⟶ T') (g : T' ⟶ T) (hgc : T'' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq (h : T'' ⟶ T') (g : T' ⟶ T) (hgc : T'' ⟶ T)
     (w : h ≫ g = hgc) :
-    representedSpaceMap B S hS h ≫ representedSpaceMap B S hS g =
-      representedSpaceMap B S hS hgc := by
+    Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h ≫ Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g =
+      Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc := by
   subst w
   rfl
 
 /-- `AlgebraicGeometry.Space.smallBaseChange_factoredComp_inv_left_snd` for the represented
 morphisms, with the comparison read through the identification of the two sites — the spelling in
 which the composition law at a chart meets it. -/
-theorem representedSmallBaseChange_factoredComp_inv_left_snd (h : T'' ⟶ T') (g : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallBaseChange_factoredComp_inv_left_snd (h : T'' ⟶ T') (g : T' ⟶ T)
     (hgc : T'' ⟶ T) (w : h ≫ g = hgc)
     (hh : yoneda.relativelyRepresentable (yoneda.map h))
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
     (hc : yoneda.relativelyRepresentable (yoneda.map hgc))
-    (V : SmallEtale B S hS (yoneda.obj T)) :
-    ((representedSmallEtaleEquivalence B S hS T'').functor.map
-            ((smallBaseChange_factoredComp B S hS (representedSpaceMap B S hS h)
-              (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
-              (representedSpaceMap_comp_eq B S hS h g hgc w)).inv.app V)).hom.left ≫
-        (hh.snd ((smallBaseChange B S hS (representedSpaceMap B S hS g) hg).obj V).obj.hom).left ≫
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj T)) :
+    ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T'').functor.map
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc) hh hg hc
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq B S hS h g hgc w)).inv.app V)).hom.left ≫
+        (hh.snd ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).obj V).obj.hom).left ≫
           (hg.snd V.obj.hom).left =
       (hc.snd V.obj.hom).left :=
-  smallBaseChange_factoredComp_inv_left_snd B S hS (representedSpaceMap B S hS h)
-    (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
-    (representedSpaceMap_comp_eq B S hS h g hgc w) V
+  Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp_inv_left_snd B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc) hh hg hc
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq B S hS h g hgc w) V
 
 /-- **The sites-level composition law, at a single étale chart.**  The comparison of the two base
 changes along `hgc` is the composition comparison of chart base change, the comparison along `h`,
 the comparison along `g` base changed along `h`, and the composition comparison of base change of
 schemes. -/
-theorem representedSmallEtaleBaseChangeComponent_comp (h : T'' ⟶ T') (g : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent_comp (h : T'' ⟶ T') (g : T' ⟶ T)
     (hgc : T'' ⟶ T) (w : h ≫ g = hgc)
     (hh : yoneda.relativelyRepresentable (yoneda.map h))
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
     (hc : yoneda.relativelyRepresentable (yoneda.map hgc))
-    (V : SmallEtale B S hS (yoneda.obj T)) :
-    (representedSmallEtaleBaseChangeComponent B S hS hgc hc V).hom =
-      (representedSmallEtaleEquivalence B S hS T'').functor.map
-          ((smallBaseChange_factoredComp B S hS (representedSpaceMap B S hS h)
-              (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
-              (representedSpaceMap_comp_eq B S hS h g hgc w)).inv.app V) ≫
-        (representedSmallEtaleBaseChangeComponent B S hS h hh
-            ((smallBaseChange B S hS (representedSpaceMap B S hS g) hg).obj V)).hom ≫
-          (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) h.left).map
-              (representedSmallEtaleBaseChangeComponent B S hS g hg V).hom ≫
-            (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
-                (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj T)) :
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent B S hS hgc hc V).hom =
+      (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T'').functor.map
+          ((Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc) hh hg hc
+              (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq B S hS h g hgc w)).inv.app V) ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent B S hS h hh
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).obj V)).hom ≫
+          (Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left).map
+              (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent B S hS g hg V).hom ≫
+            (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
+                (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
                 (congrArg (fun m : T'' ⟶ T => m.left) w)).hom.app
-              ((representedSmallEtaleEquivalence B S hS T).functor.obj V) := by
+              ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj V) := by
   have key := Stacks.CategoryTheory.comp_four_comp_projection
-        (_root_.AlgebraicGeometry.smallEtale_comp4_hom_left (associatedBigEtaleSite B)
-          ((BigFppfOver.toScheme B S hS).obj T'') T''.left.property
-          ((representedSmallEtaleEquivalence B S hS T'').functor.map
-            ((smallBaseChange_factoredComp B S hS (representedSpaceMap B S hS h)
-                (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
-                (representedSpaceMap_comp_eq B S hS h g hgc w)).inv.app V))
-          (representedSmallEtaleBaseChangeComponent B S hS h hh
-            ((smallBaseChange B S hS (representedSpaceMap B S hS g) hg).obj V)).hom
-          ((_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) h.left).map
-            (representedSmallEtaleBaseChangeComponent B S hS g hg V).hom)
-          ((_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
-              (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
+        (Stacks.AlgebraicGeometry.smallEtale_comp4_hom_left (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T'') T''.left.property
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T'').functor.map
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+                (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc) hh hg hc
+                (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq B S hS h g hgc w)).inv.app V))
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent B S hS h hh
+            ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).obj V)).hom
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left).map
+            (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent B S hS g hg V).hom)
+          ((Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
+              (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
               (congrArg (fun m : T'' ⟶ T => m.left) w)).hom.app
-            ((representedSmallEtaleEquivalence B S hS T).functor.obj V)))
-        (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_hom_app_fst
-          (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
+            ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj V)))
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso_hom_app_fst
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
           (congrArg (fun m : T'' ⟶ T => m.left) w)
-          ((representedSmallEtaleEquivalence B S hS T).functor.obj V))
-        (_root_.AlgebraicGeometry.smallEtaleBaseChange_map_left_comp_fst
-          (associatedBigEtaleSite B) h.left
-          (representedSmallEtaleBaseChangeComponent B S hS g hg V).hom)
-        (representedSmallEtaleBaseChangeComponent_hom_comp_fst B S hS h hh
-          ((smallBaseChange B S hS (representedSpaceMap B S hS g) hg).obj V))
-        (representedSmallEtaleBaseChangeComponent_hom_comp_fst B S hS g hg V)
-        (representedSmallBaseChange_factoredComp_inv_left_snd B S hS h g hgc w hh hg hc V)
+          ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor.obj V))
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange_map_left_comp_fst
+          (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent B S hS g hg V).hom)
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent_hom_comp_fst B S hS h hh
+          ((Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg).obj V))
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent_hom_comp_fst B S hS g hg V)
+        (Stacks.AlgebraicGeometry.Space.representedSmallBaseChange_factoredComp_inv_left_snd B S hS h g hgc w hh hg hc V)
   refine ObjectProperty.hom_ext _ (Over.OverMorphism.ext (pullback.hom_ext ?_ ?_))
-  · exact (representedSmallEtaleBaseChangeComponent_hom_comp_fst B S hS hgc hc V).trans key.symm
+  · exact (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent_hom_comp_fst B S hS hgc hc V).trans key.symm
   · exact (Over.w _).trans (Over.w _).symm
 
 /-- **The sites-level composition law**, for the natural transformations. -/
-theorem representedSmallEtaleBaseChangeIso_hom_comp (h : T'' ⟶ T') (g : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_comp (h : T'' ⟶ T') (g : T' ⟶ T)
     (hgc : T'' ⟶ T) (w : h ≫ g = hgc)
     (hh : yoneda.relativelyRepresentable (yoneda.map h))
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
     (hc : yoneda.relativelyRepresentable (yoneda.map hgc)) :
-    (representedSmallEtaleBaseChangeIso B S hS hgc hc).hom =
+    (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS hgc hc).hom =
       Functor.whiskerRight
-          (smallBaseChange_factoredComp B S hS (representedSpaceMap B S hS h)
-            (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
-            (representedSpaceMap_comp_eq B S hS h g hgc w)).inv
-          (representedSmallEtaleEquivalence B S hS T'').functor ≫
-        Functor.whiskerLeft (smallBaseChange B S hS (representedSpaceMap B S hS g) hg)
-            (representedSmallEtaleBaseChangeIso B S hS h hh).hom ≫
-          Functor.whiskerRight (representedSmallEtaleBaseChangeIso B S hS g hg).hom
-              (_root_.AlgebraicGeometry.smallEtaleBaseChange
-                (associatedBigEtaleSite B) h.left) ≫
-            Functor.whiskerLeft (representedSmallEtaleEquivalence B S hS T).functor
-              (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
-                (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
+          (Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc) hh hg hc
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq B S hS h g hgc w)).inv
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T'').functor ≫
+        Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg)
+            (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS h hh).hom ≫
+          Functor.whiskerRight (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg).hom
+              (Stacks.AlgebraicGeometry.smallEtaleBaseChange
+                (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left) ≫
+            Functor.whiskerLeft (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor
+              (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
+                (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
                 (congrArg (fun m : T'' ⟶ T => m.left) w)).hom :=
   NatTrans.ext (funext fun V =>
-    representedSmallEtaleBaseChangeComponent_comp B S hS h g hgc w hh hg hc V)
+    Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeComponent_comp B S hS h g hgc w hh hg hc V)
 
 /-- **The sites-level composition law**, for the natural isomorphisms. -/
-theorem representedSmallEtaleBaseChangeIso_eq_factoredComp (h : T'' ⟶ T') (g : T' ⟶ T)
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_eq_factoredComp (h : T'' ⟶ T') (g : T' ⟶ T)
     (hgc : T'' ⟶ T) (w : h ≫ g = hgc)
     (hh : yoneda.relativelyRepresentable (yoneda.map h))
     (hg : yoneda.relativelyRepresentable (yoneda.map g))
     (hc : yoneda.relativelyRepresentable (yoneda.map hgc)) :
-    representedSmallEtaleBaseChangeIso B S hS hgc hc =
+    Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS hgc hc =
       (Functor.isoWhiskerRight
-          (smallBaseChange_factoredComp B S hS (representedSpaceMap B S hS h)
-            (representedSpaceMap B S hS g) (representedSpaceMap B S hS hgc) hh hg hc
-            (representedSpaceMap_comp_eq B S hS h g hgc w))
-          (representedSmallEtaleEquivalence B S hS T'').functor).symm ≪≫
-        Functor.isoWhiskerLeft (smallBaseChange B S hS (representedSpaceMap B S hS g) hg)
-            (representedSmallEtaleBaseChangeIso B S hS h hh) ≪≫
-          Functor.isoWhiskerRight (representedSmallEtaleBaseChangeIso B S hS g hg)
-              (_root_.AlgebraicGeometry.smallEtaleBaseChange
-                (associatedBigEtaleSite B) h.left) ≪≫
-            Functor.isoWhiskerLeft (representedSmallEtaleEquivalence B S hS T).functor
-              (_root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
-                (associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
+          (Stacks.AlgebraicGeometry.Space.smallBaseChange_factoredComp B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS h)
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS hgc) hh hg hc
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp_eq B S hS h g hgc w))
+          (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T'').functor).symm ≪≫
+        Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.smallBaseChange B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g) hg)
+            (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS h hh) ≪≫
+          Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso B S hS g hg)
+              (Stacks.AlgebraicGeometry.smallEtaleBaseChange
+                (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) h.left) ≪≫
+            Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS T).functor
+              (Stacks.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso
+                (Stacks.AlgebraicGeometry.associatedBigEtaleSite B) T''.left T'.left T.left h.left g.left hgc.left
                 (congrArg (fun m : T'' ⟶ T => m.left) w)) :=
-  Iso.ext (representedSmallEtaleBaseChangeIso_hom_comp B S hS h g hgc w hh hg hc)
+  Iso.ext (Stacks.AlgebraicGeometry.Space.representedSmallEtaleBaseChangeIso_hom_comp B S hS h g hgc w hh hg hc)
 
 end RepresentedComp
 

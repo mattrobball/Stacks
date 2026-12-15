@@ -33,7 +33,7 @@ attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.TensorSheafification.toSheafify
   _root_.SheafOfModules.forget _root_.PresheafOfModules.restrictScalars
   _root_.PresheafOfModules.toPresheaf _root_.PresheafOfModulesOfCommRing.Monoidal.tensorObj
-  _root_.PresheafOfModules.tensorObj
+  PresheafOfModules.tensorObj
 
 variable (X : RingedSpace.{u, u}) {R : Type u} [CommRing R] (α : R →+* X.presheaf.obj (op ⊤))
 

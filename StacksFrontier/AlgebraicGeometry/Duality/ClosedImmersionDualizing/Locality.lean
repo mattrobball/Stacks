@@ -54,12 +54,12 @@ elaboration compare the two `HasDerivedCategory` instances and time out.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.ClosedImmersion (closedQuotientOfClosedImmersion)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -97,7 +97,7 @@ def derivedSquareIso
         (Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
       (Scheme.Modules.restrictFunctor j').mapDerivedCategory ⋙
         (Scheme.Modules.pushforward i').mapDerivedCategory :=
-  Functor.mapDerivedCategorySquareIso κ
+  CategoryTheory.Functor.mapDerivedCategorySquareIso κ
 
 /-- The right adjoints of the two sides of the square agree:
 `R ℰom(𝒪_Z, -) ∘ Rj_* ≅ Rj'_* ∘ R ℰom(𝒪_{Z'}, -)`. -/
@@ -205,19 +205,19 @@ theorem isZero_restrict_rhom_of_isZero (V : W.Opens)
       (closedQuotientOfClosedImmersion i)).app C)
   have e3 := Stacks.SheafOfModules.derivedSheafHomSchemeRestrictionIso V
     ((modulePushforward (closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-      (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite
+      (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite
         (closedQuotientOfClosedImmersion i).Z.sheaf))) C
-  have hadd := RingedSite.additive_derivedSheafHom_obj
+  have hadd := AlgebraicGeometry.RingedSite.additive_derivedSheafHom_obj
     (Stacks.SheafOfModules.ringedSite (V : W.Opens).toScheme.sheaf)
     ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
         ((modulePushforward (closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite
             (closedQuotientOfClosedImmersion i).Z.sheaf))))
-  have h3 := Functor.map_isZero ((RingedSite.derivedSheafHomBifunctor
+  have h3 := Functor.map_isZero ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor
     (Stacks.SheafOfModules.ringedSite (V : W.Opens).toScheme.sheaf)).obj
       (Opposite.op ((Scheme.Modules.restrictFunctor V.ι).mapDerivedCategory.obj
         ((modulePushforward (closedQuotientOfClosedImmersion i).i).mapDerivedCategory.obj
-          (RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (Stacks.SheafOfModules.ringedSite
             (closedQuotientOfClosedImmersion i).Z.sheaf)))))) hC
   exact h3.of_iso (e1 ≪≫ e2 ≪≫ e3)
 
@@ -255,7 +255,7 @@ theorem isZero_of_isZero_restrict_iso {X Y : Scheme.{u}} (e : X ≅ Y)
     (Scheme.Modules.restrictFunctorComp e.inv e.hom).symm ≪≫
       Scheme.Modules.restrictFunctorCongr e.inv_hom_id ≪≫ Scheme.Modules.restrictFunctorId
   exact (Functor.map_isZero (Scheme.Modules.restrictFunctor e.inv).mapDerivedCategory hC).of_iso
-    ((Functor.mapDerivedCategoryCompIsoOfCompIso r ≪≫ Functor.mapDerivedCategoryId _).app C).symm
+    ((CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso r ≪≫ CategoryTheory.Functor.mapDerivedCategoryId _).app C).symm
 
 /-- The base-change isomorphism `j^* i_* ≅ i'_* j'^*` for a commutative square whose two
 horizontal arrows are isomorphisms. -/

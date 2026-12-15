@@ -75,7 +75,7 @@ namespace Stacks.Chow
 /-- A morphism `φ : Y ⟶ 𝐏¹_S`, restricted to the inverse image of the image of a constant section
 `σ` of `𝐏¹_S ⟶ S`, is the composite of its image in `S` with `σ`. -/
 theorem comap_ker_subschemeι_comp_eq {S Y : Scheme.{u}}
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) (φ : Y ⟶ relativeProjectiveLine S) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) (φ : Y ⟶ relativeProjectiveLine S) :
     (((lineConstantSection S e).ker.comap φ).subschemeι ≫ φ) =
       (((lineConstantSection S e).ker.comap φ).subschemeι ≫ φ ≫ (relativeProjectiveLine S ↘ S)) ≫
         lineConstantSection S e := by
@@ -152,7 +152,7 @@ variable (C : ChowSituation.{u}) {X W T : Scheme.{u}} (f : X ⟶ C.S) [LocallyOf
 /-- A constant section of a family of projective lines is the constant section of `𝐏¹_S` on the
 second factor. -/
 theorem constantSection_comp_snd_eq {Y S : Scheme.{u}} (q : Y ⟶ S)
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ)) :
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) :
     constantSection q e ≫ pullback.snd q (relativeProjectiveLine S ↘ S) =
       q ≫ lineConstantSection S e := by
   rw [constantSection_comp_snd]
@@ -180,7 +180,7 @@ section `σ_e` of `𝐏¹_S`, and let `σ` be the corresponding section of the f
 `𝒪(D)`. Then the Gysin map of the family at `σ`, applied to the pushforward of `β` along the graph,
 is the pushforward to `W ×_X T` of the Gysin map of `W ×_X T` at the pulled-back divisor. -/
 theorem chowPushforwardOfIso_gysin_eq_gysin_modificationGraph
-    (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+    (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
     (D : (relativeProjectiveLine C.S).IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (hD : D = (lineConstantSection C.S e).ker)
     (ε : modificationBaseChange f b g ≅
@@ -378,7 +378,7 @@ that `D ⟶ Y` is an isomorphism. Then the Gysin map of `t` is a left inverse of
 theorem gysinSystemOfInvertible_onChow_flatPullbackChow_of_isIso {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (p : X ⟶ Y) [LocallyOfFiniteType p] [Flat p] (hbase : p ≫ sY = sX)
-    (hp : RelativeDimension p 1) (L : X.Modules)
+    (hp : AlgebraicGeometry.RelativeDimension p 1) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (t : Γ(L, ⊤))
     (hD : Stacks.Divisors.IsRelativeEffectiveCartierDivisor p (Stacks.Divisors.zeroScheme X L t))
@@ -390,7 +390,7 @@ theorem gysinSystemOfInvertible_onChow_flatPullbackChow_of_isIso {X Y : Scheme.{
         (inv ((Stacks.Divisors.zeroScheme X L t).subschemeι ≫ p))
         (by rw [IsIso.inv_comp_eq, Category.assoc, hbase]) (k + 1) α := by
   obtain ⟨σ, rfl⟩ := exists_sections_eval_eq L t
-  have hq : RelativeDimension ((Stacks.Divisors.zeroScheme X L (σ.eval (.op ⊤))).subschemeι ≫ p)
+  have hq : AlgebraicGeometry.RelativeDimension ((Stacks.Divisors.zeroScheme X L (σ.eval (.op ⊤))).subschemeι ≫ p)
       0 := relativeDimension_of_isIso _
   induction α using QuotientAddGroup.induction_on with
   | H a =>

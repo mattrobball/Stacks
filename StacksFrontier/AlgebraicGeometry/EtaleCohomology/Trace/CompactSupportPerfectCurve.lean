@@ -32,20 +32,20 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u
 
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 /-- **`Hⁿ(RΓ(Spec k, Rg_* G))` is finite** for a constructible torsion sheaf `G` of modules over a
 Noetherian ring on a proper scheme `Y` of dimension at most one over an algebraically closed field
 `k`, in every degree `n ≥ 0` (Tag 0GJK). -/
 @[sga "4 XVII 5.3.6" "special case", sga "5 I 3.1.6" "clause a), special case"]
 theorem module_finite_homology_derivedDirectImageSections_of_isProper {k : Type u} [Field k]
-    [IsAlgClosed k] (B : BigEtaleSite.{u}) (Y : B.Scheme) (g : Y.obj ⟶ Spec (.of k))
+    [IsAlgClosed k] (B : AlgebraicGeometry.BigEtaleSite.{u}) (Y : B.Scheme) (g : Y.obj ⟶ Spec (.of k))
     [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g] [IsProper g]
     (hdim : topologicalKrullDim Y.obj ≤ 1) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
     (G : EtaleModules.{u, 0} Λ Y.obj) (hc : IsBigSiteConstructibleEtaleModule B Y Λ G)

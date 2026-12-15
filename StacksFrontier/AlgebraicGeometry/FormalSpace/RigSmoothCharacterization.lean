@@ -58,15 +58,17 @@ Conditions (2), (3) and (4) are the three conditions of Stacks 0ANG for the clas
 * [Stacks Project, Tag 0ANI](https://stacks.math.columbia.edu/tag/0ANI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GCQ.** For a morphism `f : X ⟶ Y` of locally Noetherian formal algebraic spaces
 over `S`, the following are equivalent: `f` is rig-smooth (Definition 0GCP); every commutative
@@ -104,3 +106,4 @@ theorem isRigSmooth_tfae {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

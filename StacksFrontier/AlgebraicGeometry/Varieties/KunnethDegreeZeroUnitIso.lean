@@ -39,16 +39,18 @@ monoidal structure of [Stacks, Tag 0FPT]), so the right inverse is two-sided.
 * [Stacks Project, Tag 0FLQ](https://stacks.math.columbia.edu/tag/0FLQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Cohomology.GlobalKunneth (baseRing sectionsOverBase)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
@@ -56,7 +58,7 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
 
 section OneScheme
 
-variable (k : Type u) [Field k] (V : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (V : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- `𝒪_V` in degree zero has quasi-coherent cohomology sheaves. -/
 theorem isQCohAll_structureSheafObj : IsQCohAll (structureSheafObj k V) := by
@@ -84,7 +86,7 @@ theorem isQCohAll_structureSheafObj : IsQCohAll (structureSheafObj k V) := by
 /-- `RΓ(V, 𝒪_V)` has no cohomology in negative degrees. -/
 theorem isZero_homology_structureSheafObj (i : ℤ) (hi : i < 0) :
     IsZero ((DerivedCategory.homologyFunctor
-      (ModuleCat.{u} (baseRing (Spec (.of k)).toRingedSpace)) i).obj
+      (ModuleCat.{u} (baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace)) i).obj
         ((sectionsOverBase V.hom.toLRSHom.toShHom).obj (structureSheafObj k V))) :=
   isZero_homology_sectionsOverBase V.hom i hi (SheafOfModules.unit V.left.ringCatSheaf)
 
@@ -94,19 +96,19 @@ monoidal category commute. -/
 theorem structureSheafObj_endo_comm (f g : structureSheafObj k V ⟶ structureSheafObj k V) :
     f ≫ g = g ≫ f := by
   let := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal V.left.sheaf
-  exact comp_comm_tensorUnit
+  exact CategoryTheory.MonoidalCategory.comp_comm_tensorUnit
     (C := Stacks.SheafOfModules.DerivedMonoidal.DerivedModules V.left.sheaf) f g
 
 end OneScheme
 
 section TwoSchemes
 
-variable (k : Type u) [Field k] (X Y : Over (Spec (.of k)))
+variable (k : Type u) [Field k] (X Y : Over (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Every morphism `𝒪_W ⟶ Lp^*𝒪_X ⊗^𝐋 Lq^*𝒪_Y` factors through the unit `u` of the
 degree-zero Künneth map on classes.** -/
 theorem exists_eq_degreeZeroKunnethUnit_comp
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom]
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom]
     (z : structureSheafObj k (fibreProductOver k X Y) ⟶
       boxDerived k X.hom Y.hom (structureSheafObj k X) (structureSheafObj k Y)) :
     ∃ m : boxDerived k X.hom Y.hom (structureSheafObj k X) (structureSheafObj k Y) ⟶
@@ -136,7 +138,7 @@ theorem exists_eq_degreeZeroKunnethUnit_comp
       exact congrArg (fun w => μ.hom w)
         (congrArg₂ (fun (x : degreeZeroSections k X.hom (structureSheafObj k X))
           (y : degreeZeroSections k Y.hom (structureSheafObj k Y)) =>
-            x ⊗ₜ[baseRing (Spec (.of k)).toRingedSpace] y) ha hb).symm
+            x ⊗ₜ[baseRing (AlgebraicGeometry.Spec (.of k)).toRingedSpace] y) ha hb).symm
     | add x y hx hy =>
       obtain ⟨m₁, h₁⟩ := hx
       obtain ⟨m₂, h₂⟩ := hy
@@ -182,7 +184,7 @@ def boxDerivedStructureSheafIso :
 quasi-compact and quasi-separated over the field `k`:
 `AlgebraicGeometry.degreeZeroKunnethUnit k X Y : 𝒪_W ⟶ Lp^*𝒪_X ⊗^𝐋 Lq^*𝒪_Y` is invertible. -/
 theorem isIso_degreeZeroKunnethUnit
-    [QuasiCompact X.hom] [QuasiSeparated X.hom] [QuasiCompact Y.hom] [QuasiSeparated Y.hom] :
+    [AlgebraicGeometry.QuasiCompact X.hom] [AlgebraicGeometry.QuasiSeparated X.hom] [AlgebraicGeometry.QuasiCompact Y.hom] [AlgebraicGeometry.QuasiSeparated Y.hom] :
     IsIso (degreeZeroKunnethUnit k X Y) := by
   set c := boxDerivedStructureSheafIso k X Y
   set u := degreeZeroKunnethUnit k X Y
@@ -205,3 +207,4 @@ end TwoSchemes
 end AlgebraicGeometry
 
 end
+end Stacks

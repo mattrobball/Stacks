@@ -60,7 +60,7 @@ theorem isIso_of_isPullback_of_isPullback {S₀ S : Scheme.{u}} (i : S₀ ⟶ S)
   have hF : F.IsEquivalence :=
     etalePullback_isEquivalence_of_surjective_isClosedImmersion i hi
   let φ' : Scheme.Etale.mk p ⟶ Scheme.Etale.mk q := MorphismProperty.Over.homMk φ hφ
-  let e : pullback p i ≅ pullback q i := h₁.isoPullback.symm ≪≫ h₂.isoPullback
+  let e : Limits.pullback p i ≅ Limits.pullback q i := h₁.isoPullback.symm ≪≫ h₂.isoPullback
   have hefst : e.hom ≫ pullback.fst q i = pullback.fst p i ≫ φ := by
     simp only [e, Iso.trans_hom, Iso.symm_hom, Category.assoc, IsPullback.isoPullback_hom_fst]
     rw [← Category.assoc, IsPullback.isoPullback_inv_fst]
@@ -83,21 +83,21 @@ end Stacks.Etale
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : Stacks.AlgebraicGeometry.Space.SquareZeroExtension B S hS f)
 
 /-- The inclusion of an étale chart into its chart thickening is a closed immersion. -/
-instance isClosedImmersion_chartInclusion (U : SmallEtale B S hS X.obj) :
+instance _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.isClosedImmersion_chartInclusion (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     AlgebraicGeometry.IsClosedImmersion (E.chartInclusion U) :=
   (E.isFirstOrderThickening_chartInclusion U).1
 
 /-- The inclusion of an étale chart into its chart thickening is the identity on points. -/
-theorem surjective_chartInclusion_base (U : SmallEtale B S hS X.obj) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.surjective_chartInclusion_base (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     Function.Surjective (E.chartInclusion U).base :=
   fun x ↦ ⟨x, rfl⟩
 
 /-- The inclusion of an étale chart into its chart thickening is surjective. -/
-instance surjective_chartInclusion (U : SmallEtale B S hS X.obj) :
+instance _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.surjective_chartInclusion (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) :
     AlgebraicGeometry.Surjective (E.chartInclusion U) :=
   ⟨E.surjective_chartInclusion_base U⟩
 
@@ -105,7 +105,7 @@ instance surjective_chartInclusion (U : SmallEtale B S hS X.obj) :
 `a, b : T ⟶ V'` with the same composite `u : T ⟶ U'` agree as soon as they agree on
 `T ×_{U'} U`, by uniqueness of sections of the étale morphism `V' ⟶ U'` over the thickening
 `T ×_{U'} U ⊂ T` (Stacks 039R). -/
-theorem eq_of_comp_chartRealizedSchemeMap_eq {U V : SmallEtale B S hS X.obj} (g : V ⟶ U)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.eq_of_comp_chartRealizedSchemeMap_eq {U V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (g : V ⟶ U)
     {T : Scheme.{u}} (a b : T ⟶ E.chartRealizedScheme V)
     (hab : a ≫ E.chartRealizedSchemeMap g = b ≫ E.chartRealizedSchemeMap g)
     (h₀ : pullback.fst (a ≫ E.chartRealizedSchemeMap g) (E.chartInclusion U) ≫ a =
@@ -131,9 +131,9 @@ theorem eq_of_comp_chartRealizedSchemeMap_eq {U V : SmallEtale B S hS X.obj} (g 
 
 /-- **`U ↦ U'` preserves jointly monic pairs**: if the scheme morphisms of chart morphisms
 `t, s : R ⟶ U` are jointly monic, so are `t', s' : R' ⟶ U'`. -/
-theorem eq_of_comp_chartRealizedSchemeMap_eq_of_eq {R U : SmallEtale B S hS X.obj} (t s : R ⟶ U)
-    (hts : ∀ {T : Scheme.{u}} (a b : T ⟶ chartScheme R), a ≫ chartSchemeMap t =
-      b ≫ chartSchemeMap t → a ≫ chartSchemeMap s = b ≫ chartSchemeMap s → a = b)
+theorem _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.eq_of_comp_chartRealizedSchemeMap_eq_of_eq {R U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (t s : R ⟶ U)
+    (hts : ∀ {T : Scheme.{u}} (a b : T ⟶ Stacks.AlgebraicGeometry.Space.chartScheme R), a ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap t =
+      b ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap t → a ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap s = b ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap s → a = b)
     {T : Scheme.{u}} (a b : T ⟶ E.chartRealizedScheme R)
     (ht : a ≫ E.chartRealizedSchemeMap t = b ≫ E.chartRealizedSchemeMap t)
     (hs : a ≫ E.chartRealizedSchemeMap s = b ≫ E.chartRealizedSchemeMap s) : a = b := by
@@ -147,7 +147,7 @@ theorem eq_of_comp_chartRealizedSchemeMap_eq_of_eq {R U : SmallEtale B S hS X.ob
     rw [Category.assoc, ← ht]; exact hca
   let a₀ := pb.lift (i ≫ a) p hca
   let b₀ := pb.lift (i ≫ b) p hcb
-  have hs₀ : a₀ ≫ chartSchemeMap s = b₀ ≫ chartSchemeMap s := by
+  have hs₀ : a₀ ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap s = b₀ ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap s := by
     rw [← cancel_mono (E.chartInclusion U), Category.assoc, Category.assoc,
       ← E.chartInclusion_comp_chartRealizedSchemeMap s, ← Category.assoc, ← Category.assoc,
       pb.lift_fst, pb.lift_fst, Category.assoc, Category.assoc, hs]
@@ -160,39 +160,39 @@ morphisms `a : P ⟶ W`, `b : P ⟶ V`, `c : W ⟶ U`, `e : V ⟶ U` is cartesia
 chart thickenings. The comparison `P' ⟶ W' ×_{U'} V'` is a morphism of schemes étale over `U'`
 whose base change to `U` is the identification `P = W ×_U V`, hence an isomorphism (Stacks
 039R). -/
-theorem isPullback_chartRealizedSchemeMap_of_isPullback {P W V U : SmallEtale B S hS X.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.isPullback_chartRealizedSchemeMap_of_isPullback {P W V U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
     (a : P ⟶ W) (b : P ⟶ V) (c : W ⟶ U) (e : V ⟶ U)
-    (h : IsPullback (chartSchemeMap a) (chartSchemeMap b) (chartSchemeMap c) (chartSchemeMap e)) :
+    (h : IsPullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap a) (Stacks.AlgebraicGeometry.Space.chartSchemeMap b) (Stacks.AlgebraicGeometry.Space.chartSchemeMap c) (Stacks.AlgebraicGeometry.Space.chartSchemeMap e)) :
     IsPullback (E.chartRealizedSchemeMap a) (E.chartRealizedSchemeMap b)
       (E.chartRealizedSchemeMap c) (E.chartRealizedSchemeMap e) := by
-  have hcomm : a ≫ c = b ≫ e := hom_ext_of_toScheme_map_eq B S hS
-    (((BigFppfOver.toScheme B S hS).map_comp _ _).trans
-      (h.w.trans ((BigFppfOver.toScheme B S hS).map_comp _ _).symm))
+  have hcomm : a ≫ c = b ≫ e := Stacks.AlgebraicGeometry.Space.hom_ext_of_toScheme_map_eq B S hS
+    (((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).trans
+      (h.w.trans ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_comp _ _).symm))
   have := @E.etale_chartRealizedSchemeMap
   have hw : E.chartRealizedSchemeMap a ≫ E.chartRealizedSchemeMap c =
       E.chartRealizedSchemeMap b ≫ E.chartRealizedSchemeMap e := by
-    rw [← chartRealizedSchemeMap_comp, ← chartRealizedSchemeMap_comp, hcomm]
+    rw [← Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, ← Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, hcomm]
   let φ : E.chartRealizedScheme P ⟶
       pullback (E.chartRealizedSchemeMap c) (E.chartRealizedSchemeMap e) :=
     pullback.lift _ _ hw
   have sqQ :=
     (IsPullback.of_hasPullback (E.chartRealizedSchemeMap c) (E.chartRealizedSchemeMap e)).flip
   -- `P = W ×_{U'} V'`.
-  have big : IsPullback ((E.chartInclusion P ≫ φ) ≫ pullback.snd _ _) (chartSchemeMap a)
+  have big : IsPullback ((E.chartInclusion P ≫ φ) ≫ pullback.snd _ _) (Stacks.AlgebraicGeometry.Space.chartSchemeMap a)
       (E.chartRealizedSchemeMap e) (E.chartInclusion W ≫ E.chartRealizedSchemeMap c) := by
     have h0 := h.flip.paste_horiz (E.isPullback_chartRealizedSchemeMap e)
     rwa [Category.assoc, pullback.lift_snd, E.chartInclusion_comp_chartRealizedSchemeMap,
       E.chartInclusion_comp_chartRealizedSchemeMap]
-  have top : IsPullback (E.chartInclusion P ≫ φ) (chartSchemeMap a)
+  have top : IsPullback (E.chartInclusion P ≫ φ) (Stacks.AlgebraicGeometry.Space.chartSchemeMap a)
       (pullback.fst (E.chartRealizedSchemeMap c) (E.chartRealizedSchemeMap e))
       (E.chartInclusion W) :=
     IsPullback.of_right big (by
       rw [Category.assoc, pullback.lift_fst, E.chartInclusion_comp_chartRealizedSchemeMap]) sqQ
   have h₂ := top.paste_vert (E.isPullback_chartRealizedSchemeMap c)
-  have h₁ : IsPullback (E.chartInclusion P) (chartSchemeMap a ≫ chartSchemeMap c)
+  have h₁ : IsPullback (E.chartInclusion P) (Stacks.AlgebraicGeometry.Space.chartSchemeMap a ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap c)
       (E.chartRealizedSchemeMap a ≫ E.chartRealizedSchemeMap c) (E.chartInclusion U) := by
     have := E.isPullback_chartRealizedSchemeMap (a ≫ c)
-    rwa [chartRealizedSchemeMap_comp, chartSchemeMap_comp] at this
+    rwa [Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, Stacks.AlgebraicGeometry.Space.chartSchemeMap_comp] at this
   have : IsIso φ := Stacks.Etale.isIso_of_isPullback_of_isPullback (E.chartInclusion U)
     (E.surjective_chartInclusion_base U) _ _ φ (pullback.lift_fst_assoc _ _ _ _) _ _ h₁ h₂
   exact IsPullback.of_iso_pullback ⟨hw⟩ (asIso φ) (pullback.lift_fst _ _ _)
@@ -204,26 +204,26 @@ a reflexivity `r`, a symmetry `σ`, and a transitivity `c : R ×_{s, U, t} R ⟶
 whose scheme square is cartesian. Then `t', s' : R' ⟶ U'` form an equivalence relation, with
 the thickenings of `r`, `σ` and `c`. This is the assertion of the proof of Stacks 05ZT that
 applying `U ↦ U'` to a presentation `X = U/R` gives an equivalence relation `R' ⇉ U'`. -/
-noncomputable def chartRealizedSchemeEquivalenceRelation {R U R₂ : SmallEtale B S hS X.obj}
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeEquivalenceRelation {R U R₂ : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
     (t s : R ⟶ U)
-    (hts : ∀ {T : Scheme.{u}} (a b : T ⟶ chartScheme R), a ≫ chartSchemeMap t =
-      b ≫ chartSchemeMap t → a ≫ chartSchemeMap s = b ≫ chartSchemeMap s → a = b)
+    (hts : ∀ {T : Scheme.{u}} (a b : T ⟶ Stacks.AlgebraicGeometry.Space.chartScheme R), a ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap t =
+      b ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap t → a ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap s = b ≫ Stacks.AlgebraicGeometry.Space.chartSchemeMap s → a = b)
     (r : U ⟶ R) (hr₁ : r ≫ t = 𝟙 U) (hr₂ : r ≫ s = 𝟙 U)
     (σ : R ⟶ R) (hσ₁ : σ ≫ t = s) (hσ₂ : σ ≫ s = t)
     (p₁ p₂ c : R₂ ⟶ R)
-    (hpb : IsPullback (chartSchemeMap p₁) (chartSchemeMap p₂) (chartSchemeMap s)
-      (chartSchemeMap t))
+    (hpb : IsPullback (Stacks.AlgebraicGeometry.Space.chartSchemeMap p₁) (Stacks.AlgebraicGeometry.Space.chartSchemeMap p₂) (Stacks.AlgebraicGeometry.Space.chartSchemeMap s)
+      (Stacks.AlgebraicGeometry.Space.chartSchemeMap t))
     (hc₁ : c ≫ t = p₁ ≫ t) (hc₂ : c ≫ s = p₂ ≫ s) :
     EquivalenceRelation (E.chartRealizedSchemeMap t) (E.chartRealizedSchemeMap s) :=
   have hpb' := E.isPullback_chartRealizedSchemeMap_of_isPullback p₁ p₂ s t hpb
   { right_cancellation := fun _ a b h₁ h₂ ↦
       E.eq_of_comp_chartRealizedSchemeMap_eq_of_eq t s hts a b h₁ h₂
     r := E.chartRealizedSchemeMap r
-    reflexivity₁ := by rw [← chartRealizedSchemeMap_comp, hr₁, chartRealizedSchemeMap_id]
-    reflexivity₂ := by rw [← chartRealizedSchemeMap_comp, hr₂, chartRealizedSchemeMap_id]
+    reflexivity₁ := by rw [← Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, hr₁, Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_id]
+    reflexivity₂ := by rw [← Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, hr₂, Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_id]
     s := E.chartRealizedSchemeMap σ
-    symmetry₁ := by rw [← chartRealizedSchemeMap_comp, hσ₁]
-    symmetry₂ := by rw [← chartRealizedSchemeMap_comp, hσ₂]
+    symmetry₁ := by rw [← Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, hσ₁]
+    symmetry₂ := by rw [← Stacks.AlgebraicGeometry.Space.SquareZeroExtension.chartRealizedSchemeMap_comp, hσ₂]
     c := hpb'.cone
     isLimit := hpb'.isLimit
     t := E.chartRealizedSchemeMap c

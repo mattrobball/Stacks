@@ -28,9 +28,10 @@ abelian groups. For sheaves of abelian groups the condition is stated with the a
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -82,3 +83,4 @@ theorem isCartesianAbSheaf_iff_faces (F : Sheaf S.totalTopology Ab.{u}) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

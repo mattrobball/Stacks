@@ -28,28 +28,31 @@ as compactness of its underlying subset.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is ind-quasi-affine if each quasi-compact open subscheme is quasi-affine. -/
 @[stacks 0AP6 "schemes"]
-class IsIndQuasiAffine (X : Scheme.{u}) : Prop where
+class IsIndQuasiAffine (X : AlgebraicGeometry.Scheme.{u}) : Prop where
   isQuasiAffine (U : X.Opens) (hU : IsCompact (U : Set X)) : U.toScheme.IsQuasiAffine
 
-mk_iff_of_inductive_prop AlgebraicGeometry.IsIndQuasiAffine
-  AlgebraicGeometry.isIndQuasiAffine_iff
+mk_iff_of_inductive_prop Stacks.AlgebraicGeometry.IsIndQuasiAffine
+  Stacks.AlgebraicGeometry.isIndQuasiAffine_iff
 
 /-- A morphism of schemes is ind-quasi-affine if the inverse image of every affine open subscheme
 of its target is an ind-quasi-affine scheme. -/
 @[stacks 0AP6 "morphisms"]
-class IsIndQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
-  isIndQuasiAffine_preimage (U : Y.Opens) (hU : IsAffineOpen U) :
+class IsIndQuasiAffineHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop where
+  isIndQuasiAffine_preimage (U : Y.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     IsIndQuasiAffine (f ⁻¹ᵁ U).toScheme
 
-mk_iff_of_inductive_prop AlgebraicGeometry.IsIndQuasiAffineHom
-  AlgebraicGeometry.isIndQuasiAffineHom_iff
+mk_iff_of_inductive_prop Stacks.AlgebraicGeometry.IsIndQuasiAffineHom
+  Stacks.AlgebraicGeometry.isIndQuasiAffineHom_iff
 
 end AlgebraicGeometry
+end Stacks

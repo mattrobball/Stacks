@@ -54,7 +54,7 @@ namespace Stacks.PicardFibreTrivial
 
 /-- **Grothendieck vanishing on a Noetherian scheme** ([Stacks, Tag 02UZ]): the cohomology of
 every module vanishes in degrees above the dimension. -/
-theorem isZero_coh_of_topologicalKrullDim_le (W : Scheme.{u}) [IsNoetherian W] {d i : ℕ}
+theorem isZero_coh_of_topologicalKrullDim_le (W : Scheme.{u}) [AlgebraicGeometry.IsNoetherian W] {d i : ℕ}
     (hdim : topologicalKrullDim W ≤ (d : WithBot ℕ∞)) (hi : d < i) (G : W.Modules) :
     IsZero ((coh W i).obj G) := by
   have hsub := (Stacks.Cohomology.TerminalCohomology.subsingleton_H_iff_subsingleton_H'_top
@@ -79,23 +79,23 @@ variable {X Z : Scheme.{u}}
 
 /-- **A global function vanishing on `Z` acts by zero on every direct image from `Z`.** -/
 theorem globalSmul_pushforward_eq_zero (i : Z ⟶ X) (G : Z.Modules) (c : Γ(X, ⊤))
-    (hc : i.appTop c = 0) : globalSmul c ((Scheme.Modules.pushforward i).obj G) = 0 := by
+    (hc : i.appTop c = 0) : AlgebraicGeometry.globalSmul c ((Scheme.Modules.pushforward i).obj G) = 0 := by
   ext U x
-  rw [globalSmul_app]
-  have h : i.app U (restrictTop c U) = 0 := by
+  rw [AlgebraicGeometry.globalSmul_app]
+  have h : i.app U (AlgebraicGeometry.restrictTop c U) = 0 := by
     have hn := ConcreteCategory.congr_hom (i.naturality (homOfLE (le_top : U ≤ ⊤)).op) c
     rw [CommRingCat.comp_apply, CommRingCat.comp_apply] at hn
     change (i.app U) (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op c) = 0
     rw [hn]
     change (Z.presheaf.map _) (i.appTop c) = 0
     rw [hc, map_zero]
-  change ((i.app U (restrictTop c U)) • (show Γ(G, i ⁻¹ᵁ U) from x) : Γ(G, i ⁻¹ᵁ U)) = 0
+  change ((i.app U (AlgebraicGeometry.restrictTop c U)) • (show Γ(G, i ⁻¹ᵁ U) from x) : Γ(G, i ⁻¹ᵁ U)) = 0
   rw [h, zero_smul]
 
 /-- Acting by zero transports along an isomorphism. -/
 theorem globalSmul_eq_zero_of_iso {M N : X.Modules} (e : M ≅ N) (c : Γ(X, ⊤))
-    (h : globalSmul c N = 0) : globalSmul c M = 0 := by
-  have hc := comp_globalSmul c e.hom
+    (h : AlgebraicGeometry.globalSmul c N = 0) : AlgebraicGeometry.globalSmul c M = 0 := by
+  have hc := AlgebraicGeometry.comp_globalSmul c e.hom
   rw [h, comp_zero] at hc
   rw [← cancel_mono e.hom, ← hc, zero_comp]
 
@@ -121,7 +121,7 @@ theorem isZero_coh_pushforward_iff (i : Z ⟶ X) [IsClosedImmersion i] (G : Z.Mo
 
 /-- **`H²` vanishes on a submodule of a direct image from a Noetherian closed subscheme of
 dimension at most one.** -/
-theorem isZero_coh_two_of_mono (j : Z ⟶ X) [IsClosedImmersion j] [IsNoetherian Z]
+theorem isZero_coh_two_of_mono (j : Z ⟶ X) [IsClosedImmersion j] [AlgebraicGeometry.IsNoetherian Z]
     (hZ : topologicalKrullDim Z ≤ 1) (M : X.Modules) (G : Z.Modules)
     (e : (Scheme.Modules.pushforward j).obj G ≅ M) (K : X.Modules)
     (ι : K ⟶ M) [Mono ι] : IsZero ((coh X 2).obj K) := by
@@ -183,7 +183,7 @@ theorem surjective_unit_app_top_of_isProper (m : Ideal R) (F : X.Modules) [F.IsQ
     rw [baseIdeal, ← hgens, Ideal.map_span, ← Set.range_comp]
     rfl
   have hgen : ∀ U : X.affineOpens,
-      𝓘.ideal U ≤ Ideal.span (Set.range fun l => restrictTop (a l) U.val) := by
+      𝓘.ideal U ≤ Ideal.span (Set.range fun l => AlgebraicGeometry.restrictTop (a l) U.val) := by
     intro U
     rw [h𝓘, baseIdealSheaf_ideal, ← hJ, Ideal.map_span, ← Set.range_comp]
     rfl
@@ -203,14 +203,14 @@ theorem surjective_unit_app_top_of_isProper (m : Ideal R) (F : X.Modules) [F.IsQ
     appTop_baseRingHom_eq_zero R g (m ^ k) j (pullback.snd g q) pullback.condition hx
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian g
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
-  have : IsLocallyNoetherian (pullback g q) := isLocallyNoetherian_of_isClosedImmersion j
-  have : CompactSpace ↑(pullback g q : Scheme.{u}) := QuasiCompact.compactSpace_of_compactSpace j
-  have : IsNoetherian (pullback g q) := {}
+  have : IsLocallyNoetherian (Limits.pullback g q) := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion j
+  have : CompactSpace ↑(Limits.pullback g q : Scheme.{u}) := QuasiCompact.compactSpace_of_compactSpace j
+  have : AlgebraicGeometry.IsNoetherian (Limits.pullback g q) := {}
   have hrng : Set.range j = Set.range i := by
     rw [← j.isClosedEmbedding.isClosed_range.closure_eq,
       ← i.isClosedEmbedding.isClosed_range.closure_eq, ← Scheme.Hom.support_ker,
       ← Scheme.Hom.support_ker, hj, hi, Scheme.IdealSheafData.support_pow _ _ (by omega)]
-  have hdimk : topologicalKrullDim ↑(pullback g q : Scheme.{u}) ≤ 1 := by
+  have hdimk : topologicalKrullDim ↑(Limits.pullback g q : Scheme.{u}) ≤ 1 := by
     rw [IsHomeomorph.topologicalKrullDim_eq _
         j.isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph, hrng,
       ← IsHomeomorph.topologicalKrullDim_eq _
@@ -222,11 +222,11 @@ theorem surjective_unit_app_top_of_isProper (m : Ideal R) (F : X.Modules) [F.IsQ
   let eQ1 := (idealQuotientPushforwardIso 𝓘 1 F i hi1).symm
   -- A function vanishing on a closed subscheme `V(𝓘 ^ n)` kills the quotient `ℱ / 𝓘 ⁿ ℱ`.
   have hz : ∀ (n : ℕ) {W : Scheme.{u}} (v : W ⟶ X) [IsClosedImmersion v] (hv : v.ker = 𝓘 ^ n)
-      (x : Γ(X, ⊤)), v.appTop x = 0 → globalSmul x (idealPowerQuotient 𝓘 n F) = 0 :=
+      (x : Γ(X, ⊤)), v.appTop x = 0 → AlgebraicGeometry.globalSmul x (idealPowerQuotient 𝓘 n F) = 0 :=
     fun n W v _ hv x hx => globalSmul_eq_zero_of_iso (idealQuotientPushforwardIso 𝓘 n F v hv) x
       (globalSmul_pushforward_eq_zero v _ x hx)
   have hkill : ∀ x ∈ Ideal.span (Set.range a) ^ k,
-      globalSmul x (idealPowerQuotient 𝓘 k F) = 0 := by
+      AlgebraicGeometry.globalSmul x (idealPowerQuotient 𝓘 k F) = 0 := by
     intro x hx
     rw [hJ, ← baseIdeal_pow] at hx
     exact hz k j hj x ((Ideal.map_le_iff_le_comap (K := RingHom.ker j.appTop.hom)).2 hj0 hx)

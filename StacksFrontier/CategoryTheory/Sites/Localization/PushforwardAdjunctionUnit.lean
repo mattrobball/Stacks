@@ -41,17 +41,19 @@ Mathlib's `CategoryTheory.Adjunction.sheafPushforwardContinuous` is the same adj
 directly from the whiskered opposite adjunction, where this computation is `simp`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
 universe v₁ v₂ u₁ u₂ v' u'
 
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-  (A : Type u') [Category.{v'} A] {u : C ⥤ D} {v : D ⥤ C}
+variable {C : Type u₁} [CategoryTheory.Category.{v₁} C] {D : Type u₂} [CategoryTheory.Category.{v₂} D]
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D}
+  (A : Type u') [CategoryTheory.Category.{v'} A] {u : C ⥤ D} {v : D ⥤ C}
   (adj : u ⊣ v) [u.IsContinuous J K] [v.IsContinuous K J]
 
 /-- **The unit of the restricted adjunction is restriction along the counit.** For an adjoint
@@ -61,18 +63,18 @@ pair `u ⊣ v` of continuous functors between sites, a sheaf `Z` on the target o
 
 This is not available from the definition: restricting the presheaf-level adjunction to sheaves
 wraps the unit in a `CategoryTheory.Functor.FullyFaithful.preimage`. -/
-theorem Adjunction.sheafPushforwardAdjunction_unit_hom_app (Z : Sheaf K A) (X : Dᵒᵖ) :
-    ((adj.sheafPushforwardAdjunction (J := J) (K := K) A).unit.app Z).hom.app X =
+theorem Adjunction.sheafPushforwardAdjunction_unit_hom_app (Z : CategoryTheory.Sheaf K A) (X : Dᵒᵖ) :
+    (((sheafPushforwardAdjunction (adj := adj) (J := J) (K := K) A)).unit.app Z).hom.app X =
       Z.obj.map (adj.counit.app X.unop).op := by
-  have hu := Adjunction.map_restrictFullyFaithful_unit_app
+  have hu := CategoryTheory.Adjunction.map_restrictFullyFaithful_unit_app
     (Functor.whiskeringLeftAdjunctionOfAdjunction A adj)
-    (fullyFaithfulSheafToPresheaf K A) (fullyFaithfulSheafToPresheaf J A)
+    (CategoryTheory.fullyFaithfulSheafToPresheaf K A) (CategoryTheory.fullyFaithfulSheafToPresheaf J A)
     (u.sheafPushforwardContinuousCompSheafToPresheafIso A J K).symm
     (v.sheafPushforwardContinuousCompSheafToPresheafIso A K J).symm Z
-  refine (NatTrans.congr_app hu X).trans ?_
-  simp only [Functor.whiskeringLeftAdjunctionOfAdjunction, NatTrans.comp_app,
-    Adjunction.whiskerLeft_unit_app_app, Iso.symm_hom,
-    Functor.whiskeringLeft_obj_map, Functor.whiskerLeft_app]
+  refine (CategoryTheory.NatTrans.congr_app hu X).trans ?_
+  simp only [Functor.whiskeringLeftAdjunctionOfAdjunction, CategoryTheory.NatTrans.comp_app,
+    CategoryTheory.Adjunction.whiskerLeft_unit_app_app, CategoryTheory.Iso.symm_hom,
+    CategoryTheory.Functor.whiskeringLeft_obj_map, CategoryTheory.Functor.whiskerLeft_app]
   change Z.obj.map (adj.counit.app X.unop).op ≫
       𝟙 (Z.obj.obj (Opposite.op (u.obj (v.obj X.unop)))) ≫
       𝟙 (Z.obj.obj (Opposite.op (u.obj (v.obj X.unop)))) = _
@@ -81,3 +83,4 @@ theorem Adjunction.sheafPushforwardAdjunction_unit_hom_app (Z : Sheaf K A) (X : 
 end CategoryTheory
 
 end
+end Stacks

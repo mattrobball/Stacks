@@ -73,10 +73,11 @@ this file.
 * [Stacks Project, Tag 09QI](https://stacks.math.columbia.edu/tag/09QI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.DirectSum
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -731,3 +732,4 @@ instance derivedCategoryQ_preservesCoproducts (A : DifferentialGradedAlgebra R) 
 end DifferentialGradedModule
 
 end
+end Stacks

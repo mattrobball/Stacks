@@ -34,7 +34,7 @@ with restriction to a smaller open.
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.AlgebraicGeometry.ProjChartFromRatios (secOf)
 open Stacks.AlgebraicGeometry.ProjChartFullGraded (GradedSections)
 open Stacks.AlgebraicGeometry.ProjChartGradedDivision (chartSection chartSectionOf chartSection_mk

@@ -41,16 +41,18 @@ checking that the two maps agree on pure tensors.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : p.IsFiberedInGroupoids}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} {hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)}
 
 /-- **A quasi-coherent module is cartesian between affine objects.**  For an arrow `f : y ⟶ y'`
 of `𝒳` between objects lying over affine schemes, the base-change comparison
@@ -59,9 +61,9 @@ isomorphism.  This is `AlgebraicGeometry.FibredSite.bijective_liftBaseChange_of_
 read through `Stacks.PresheafOfModules.restrictionBaseChange`. -/
 theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) {y y' : 𝒳} (f : y ⟶ y')
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
-    (hy' : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y'))) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) {y y' : 𝒳} (f : y ⟶ y')
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)))
+    (hy' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y'))) :
     IsIso (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
       (R := (structureSheaf B S hS p hp .fppf).obj) M.val f.op) := by
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -87,10 +89,11 @@ theorem isIso_restrictionBaseChange_of_isQuasicoherentOnSite
 end AlgebraicGeometry.FibredSite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A quasi-coherent module is locally quasi-coherent** (**Stacks 06WK**, forward direction of
 clause (1)).  A quasi-coherent module `F` on the fppf site of `𝒳` (**Stacks 06WG**) is a sheaf
@@ -103,7 +106,7 @@ of affine objects of `U_ét` to an arrow of `𝒳` between objects over affine s
 cartesian sheaf on the small étale site is quasi-coherent (Descent, Proposition 03DX). -/
 theorem isLocallyQuasicoherent_of_isQuasicoherentOnSite
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .fppf))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     IsLocallyQuasicoherent B E h S hS p hp M.val := by
   have hFet : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) M.val.presheaf :=
     isSheaf_etale_of_isQuasicoherent B S hS p hp M.val ⟨M.isSheaf, hM⟩
@@ -121,3 +124,4 @@ theorem isLocallyQuasicoherent_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

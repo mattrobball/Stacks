@@ -78,15 +78,17 @@ of the ambient category of schemes, which has joint surjectivity built in.
 * [Stacks Project, Tag 022C](https://stacks.math.columbia.edu/tag/022C)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Covering sieves of the small étale site are jointly surjective -/
 
@@ -136,15 +138,15 @@ public theorem exists_mem_range_structureMorphism_of_coversTop {I : Type w}
 /-- The members of `AlgebraicGeometry.SmallEtale.coveringHypercover` are flat: they are the
 structure morphisms of objects of the small étale site, which are étale. -/
 public instance flat_coveringHypercover_f {I : Type w} (X : I → SmallEtale B S hS) (i : I) :
-    Flat ((coveringHypercover B S hS X).f i) :=
-  inferInstanceAs (Flat (B.inclusion.map (X i).obj.hom))
+    AlgebraicGeometry.Flat ((coveringHypercover B S hS X).f i) :=
+  inferInstanceAs (AlgebraicGeometry.Flat (B.inclusion.map (X i).obj.hom))
 
 /-- The members of `AlgebraicGeometry.SmallEtale.coveringHypercover` are locally of finite
 presentation, being étale. -/
 public instance locallyOfFinitePresentation_coveringHypercover_f {I : Type w}
     (X : I → SmallEtale B S hS) (i : I) :
-    LocallyOfFinitePresentation ((coveringHypercover B S hS X).f i) :=
-  inferInstanceAs (LocallyOfFinitePresentation (B.inclusion.map (X i).obj.hom))
+    AlgebraicGeometry.LocallyOfFinitePresentation ((coveringHypercover B S hS X).f i) :=
+  inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (X i).obj.hom))
 
 /-! ### The family is an fppf, hence an fpqc, covering family -/
 
@@ -153,8 +155,8 @@ The structure morphisms are étale, hence flat and locally of finite presentatio
 jointly surjective. -/
 public theorem presieve₀_mem_fppfPrecoverage_coveringHypercover {I : Type w}
     (X : I → SmallEtale B S hS) (hX : (topology B S hS).CoversTop X) :
-    (coveringHypercover B S hS X).presieve₀ ∈ Scheme.fppfPrecoverage.{u} S :=
-  (Scheme.ofArrows_mem_precoverage_iff (P := @Flat ⊓ @LocallyOfFinitePresentation)).mpr
+    (coveringHypercover B S hS X).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.{u} S :=
+  (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr
     ⟨exists_mem_range_structureMorphism_of_coversTop B S hS X hX,
       fun i ↦ ⟨flat_coveringHypercover_f B S hS X i,
         locallyOfFinitePresentation_coveringHypercover_f B S hS X i⟩⟩
@@ -164,8 +166,8 @@ An fppf covering family is an fpqc covering family, flat morphisms locally of fi
 presentation being open. -/
 public theorem presieve₀_mem_fpqcPrecoverage_coveringHypercover {I : Type w}
     (X : I → SmallEtale B S hS) (hX : (topology B S hS).CoversTop X) :
-    (coveringHypercover B S hS X).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S :=
-  Scheme.fppfPrecoverage_le_fpqcPrecoverage _
+    (coveringHypercover B S hS X).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S :=
+  AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _
     (presieve₀_mem_fppfPrecoverage_coveringHypercover B S hS X hX)
 
 /-! ### The Stacks 023T input of the globalization step -/
@@ -188,3 +190,4 @@ public theorem isEffective_coveringHypercover {I : Type w} (X : I → SmallEtale
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -53,33 +53,33 @@ universe independent of that of `D(O_X)`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open TopologicalSpace _root_.Stacks.StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 universe u
 
 /-- Restriction to an open subspace preserves finite limits. -/
-instance instPreservesFiniteLimitsRestrictModules (X : RingedSpace.{u, u})
-    (U : Opens X.carrier) : PreservesFiniteLimits (restrictModules.{u} X U) :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.instPreservesFiniteLimitsRestrictModules (X : RingedSpace.{u, u})
+    (U : Opens X.carrier) : PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X U) :=
   Stacks.StrictlyPerfect.LocalRepresentation.restrictModules_preservesFiniteLimits X U
 
 /-- Restriction to an open subspace preserves finite colimits. -/
-instance instPreservesFiniteColimitsRestrictModules (X : RingedSpace.{u, u})
-    (U : Opens X.carrier) : PreservesFiniteColimits (restrictModules.{u} X U) :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.instPreservesFiniteColimitsRestrictModules (X : RingedSpace.{u, u})
+    (U : Opens X.carrier) : PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X U) :=
   Stacks.StrictlyPerfect.LocalRepresentation.restrictModules_preservesFiniteColimits X U
 
-instance {X Y : RingedSpace.{u, u}} (e : X ≅ Y) : (moduleEquivOfIso e).inverse.Additive :=
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.instAdditiveOXModInverseModuleEquivOfIso {X Y : RingedSpace.{u, u}} (e : X ≅ Y) : (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivOfIso e).inverse.Additive :=
   ⟨by intros; ext U x; rfl⟩
 
 
-instance instPreservesFiniteLimitsModuleEquivInverse {X Y : RingedSpace.{u, u}} (e : X ≅ Y) :
-    PreservesFiniteLimits (moduleEquivOfIso e).inverse :=
-  moduleEquivOfIso_preservesFiniteLimits e.symm
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.instPreservesFiniteLimitsModuleEquivInverse {X Y : RingedSpace.{u, u}} (e : X ≅ Y) :
+    PreservesFiniteLimits (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivOfIso e).inverse :=
+  Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivOfIso_preservesFiniteLimits e.symm
 
-instance instPreservesFiniteColimitsModuleEquivInverse {X Y : RingedSpace.{u, u}} (e : X ≅ Y) :
-    PreservesFiniteColimits (moduleEquivOfIso e).inverse :=
-  moduleEquivOfIso_preservesFiniteColimits e.symm
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.instPreservesFiniteColimitsModuleEquivInverse {X Y : RingedSpace.{u, u}} (e : X ≅ Y) :
+    PreservesFiniteColimits (Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivOfIso e).inverse :=
+  Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence.moduleEquivOfIso_preservesFiniteColimits e.symm
 
 end AlgebraicGeometry.RingedSpace.PseudoCoherence
 
@@ -178,7 +178,7 @@ theorem image_preimage_of_le {U V : Opens X.carrier} (hVU : V ≤ U) :
   · intro hx
     exact ⟨⟨x, hVU hx⟩, hx, rfl⟩
 
-open AlgebraicGeometry.RingedSpace.PseudoCoherence in
+open _root_.AlgebraicGeometry.RingedSpace.PseudoCoherence in
 /-- **A local strict model restricts to a smaller open**, in any models of the derived categories
 of the open subspaces. The model `P` over `U` and the restriction to `U` of a representative of
 `K` are joined by a roof of quasi-isomorphisms (`CochainComplex.quasiIsoRoof_iff_nonempty_iso`),
@@ -188,24 +188,24 @@ theorem strict_model_of_le [HasDerivedCategory.{d} (OXMod.{u} X)]
     {U V : Opens X.carrier} (hVU : V ≤ U) (K : DerivedCategory (OXMod.{u} X))
     (P : CochainComplex (OXMod.{u} (X.restrict U.isOpenEmbedding)) ℤ)
     (hP : IsStrictlyPerfect P)
-    (eP : DerivedCategory.Q.obj P ≅ (restrictModules.{u} X U).mapDerivedCategory.obj K) :
+    (eP : DerivedCategory.Q.obj P ≅ (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X U).mapDerivedCategory.obj K) :
     ∃ P' : CochainComplex (OXMod.{u} (X.restrict V.isOpenEmbedding)) ℤ,
       IsStrictlyPerfect P' ∧ Nonempty (DerivedCategory.Q.obj P' ≅
-        (restrictModules.{u} X V).mapDerivedCategory.obj K) := by
+        (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X V).mapDerivedCategory.obj K) := by
   let E := DerivedCategory.Q.objPreimage K
   let e : DerivedCategory.Q.obj E ≅ K := DerivedCategory.Q.objObjPreimageIso K
-  have hr : CochainComplex.QuasiIsoRoof P (restrictComplex.{u} E U) :=
+  have hr : CochainComplex.QuasiIsoRoof P (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictComplex.{u} E U) :=
     (CochainComplex.quasiIsoRoof_iff_nonempty_iso _ _).2
-      ⟨eP ≪≫ (restrictModules.{u} X U).mapDerivedCategory.mapIso e.symm ≪≫
-        (restrictModules.{u} X U).mapDerivedCategoryFactors.app E⟩
+      ⟨eP ≪≫ (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X U).mapDerivedCategory.mapIso e.symm ≪≫
+        (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X U).mapDerivedCategoryFactors.app E⟩
   obtain ⟨i⟩ := (CochainComplex.quasiIsoRoof_iff_nonempty_iso _ _).1
     ((hr.map (AlgebraicGeometry.RingedSpace.restrictModulesOfLE X hVU)).precomp_right_iso
       (AlgebraicGeometry.RingedSpace.restrictComplexOfLEIso X hVU E).symm)
   exact ⟨_, AlgebraicGeometry.RingedSpace.isStrictlyPerfect_restrictModulesOfLE hVU hP,
-    ⟨i ≪≫ ((restrictModules.{u} X V).mapDerivedCategoryFactors.app E).symm ≪≫
-      (restrictModules.{u} X V).mapDerivedCategory.mapIso e⟩⟩
+    ⟨i ≪≫ ((AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X V).mapDerivedCategoryFactors.app E).symm ≪≫
+      (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X V).mapDerivedCategory.mapIso e⟩⟩
 
-open AlgebraicGeometry.RingedSpace.PseudoCoherence in
+open _root_.AlgebraicGeometry.RingedSpace.PseudoCoherence in
 /-- A shift of a perfect derived object is perfect. -/
 theorem isPerfect_shift [HasDerivedCategory.{d} (OXMod.{u} X)]
     {K : DerivedCategory (OXMod.{u} X)} (hK : Stacks.Cohomology.PerfectComplexes.IsPerfect K) (n :
@@ -217,7 +217,7 @@ theorem isPerfect_shift [HasDerivedCategory.{d} (OXMod.{u} X)]
   obtain ⟨I, U, hcover, hU⟩ := (Stacks.Cohomology.PerfectComplexes.isPerfectComplex_iff E).mp hE
   refine (Stacks.Cohomology.PerfectComplexes.isPerfectComplex_iff _).mpr ⟨I, U, hcover, fun i => ?_⟩
   obtain ⟨P, hP, f, hf⟩ := hU i
-  let F := (restrictModules.{u} X (U i)).mapHomologicalComplex (ComplexShape.up ℤ)
+  let F := (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictModules.{u} X (U i)).mapHomologicalComplex (ComplexShape.up ℤ)
   refine ⟨P⟦n⟧, isStrictlyPerfect_shift hP n, f⟦n⟧' ≫ ((F.commShiftIso n).app E).inv, ?_⟩
   infer_instance
 

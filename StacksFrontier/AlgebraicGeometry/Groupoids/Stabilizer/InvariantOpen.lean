@@ -21,6 +21,7 @@ nonempty family of quasi-compact opens.
 * [Stacks Project, Tag 0APA](https://stacks.math.columbia.edu/tag/0APA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
@@ -74,3 +75,4 @@ theorem target_image_source_preimage_eq_iInter_compact_open
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

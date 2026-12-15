@@ -189,14 +189,14 @@ theorem quasiIso_moduleGlobalSections_map_pushforwardResolution {F : Modules X}
           (HomotopyCategory.Plus.quasiIso (Modules Y)) :=
       (HomotopyCategory.Plus.localizerMorphism_derives _).hasPointwiseRightDerivedFunctor
     exact Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
-  refine (moduleGlobalSections Y).quasiIso_mapHomologicalComplex_of_rightAcyclic J'.ι
+  refine (CategoryTheory.Functor.quasiIso_mapHomologicalComplex_of_rightAcyclic (moduleGlobalSections Y) J'.ι
     (CochainComplex.plus_mapHomologicalComplex_obj
       (RingedSpaceModuleAdjunction.modulePushforward f) I.boundedBelow) J'.boundedBelow
-    (fun n => ?_) (fun n => ?_)
+    (fun n => ?_) (fun n => ?_))
   · exact DerivedPushforwardSections.rightAcyclic_modulePushforward_obj f ⊤
       (I.cocomplex.X n) (I.injective n)
   · have : Injective (J'.cocomplex.X n) := J'.injective n
-    exact (moduleGlobalSections Y).rightAcyclic_of_injective (J'.cocomplex.X n)
+    exact (CategoryTheory.Functor.rightAcyclic_of_injective (moduleGlobalSections Y) (J'.cocomplex.X n))
 
 variable [EnoughInjectives (Modules X)] [EnoughInjectives (Modules Y)]
   [HasSheafify (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat]
@@ -246,8 +246,8 @@ variable {A B C D : Type*} [Category* A] [Category* B] [Category* C] [Category* 
   (F₁ : A ⥤ B) (G₁ : B ⥤ D) (F₂ : A ⥤ C) (G₂ : C ⥤ D)
   [F₁.Additive] [G₁.Additive] [F₂.Additive] [G₂.Additive]
   (e : F₁ ⋙ G₁ ≅ F₂ ⋙ G₂)
-  (h₁ : ∀ I : A, Injective I → G₁.rightAcyclic (F₁.obj I))
-  (h₂ : ∀ I : A, Injective I → G₂.rightAcyclic (F₂.obj I))
+  (h₁ : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G₁ (F₁.obj I)))
+  (h₂ : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G₂ (F₂.obj I)))
 
 /-- **The composite of the canonical comparison of [Stacks, Tag 015M] with the derived square
 of a commutative square of additive functors is pinned down by the derived-functor units.**
@@ -273,7 +273,7 @@ theorem rightDerivedFunctorPlusUnit_comp_compIso_trans_squareIso_hom_app
   subst hw
   rw [Iso.trans_hom, NatTrans.comp_app, ← Category.assoc,
     DerivedPushforwardSections.compIso_hom,
-    Functor.rightDerivedFunctorPlusComp_fac_app]
+    CategoryTheory.Functor.rightDerivedFunctorPlusComp_fac_app]
   simp only [Category.assoc]
   rw [DerivedPushforwardSections.squareIso_hom_app, ← Category.assoc, ← Functor.map_comp]
 
@@ -338,29 +338,29 @@ noncomputable def derivedModuleGlobalSectionsAlongResolutionIso {F : Modules X}
         ((DerivedCategory.Plus.singleFunctor (Modules X) 0).obj F)) ≅
       DerivedCategory.Q.obj
         (moduleGlobalSectionsComplex Y (modulePushforwardComplex f I.cocomplex)) :=
-  (moduleGlobalSections X ⋙
-    restrictGlobalScalars f).rightDerivedFunctorPlusInjectiveResolutionIso F I
+  (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (moduleGlobalSections X ⋙
+    restrictGlobalScalars f) F I)
 
 /-- **The comparison of the global sections of a pushed-forward bounded-below complex with the
 right derived functor factors through the derived pushforward.** This is the form in which the
 comparison of [Stacks, Tag 01EZ] enters the identification of [Stacks, Tag 01FB]. -/
 theorem mapHomologicalComplexDerivedUnit_comp_alongIso_hom
     {K : CochainComplex (Modules X) ℤ} (hK : CochainComplex.plus (Modules X) K) :
-    (moduleGlobalSections X ⋙ restrictGlobalScalars f).mapHomologicalComplexDerivedUnit hK ≫
+    (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections X ⋙ restrictGlobalScalars f) hK) ≫
         DerivedCategory.Plus.ι.map ((derivedModuleGlobalSectionsAlongIso f).hom.app
           (DerivedCategory.Plus.Qh.obj
             ((HomotopyCategory.Plus.quotient (Modules X)).obj ⟨K, hK⟩))) =
-      (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
+      (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
           (CochainComplex.plus_mapHomologicalComplex_obj
-            (RingedSpaceModuleAdjunction.modulePushforward f) hK) ≫
+            (RingedSpaceModuleAdjunction.modulePushforward f) hK)) ≫
         DerivedCategory.Plus.ι.map ((moduleGlobalSections Y).rightDerivedFunctorPlus.map
           ((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.quotient (Modules X)).obj ⟨K, hK⟩))) := by
-  have hQ : ((moduleGlobalSections X ⋙
-        restrictGlobalScalars f).mapHomologicalComplexQhIso hK).inv =
-      ((moduleGlobalSections Y).mapHomologicalComplexQhIso
+  have hQ : ((CategoryTheory.Functor.mapHomologicalComplexQhIso (moduleGlobalSections X ⋙
+        restrictGlobalScalars f) hK)).inv =
+      ((CategoryTheory.Functor.mapHomologicalComplexQhIso (moduleGlobalSections Y)
         (CochainComplex.plus_mapHomologicalComplex_obj
-          (RingedSpaceModuleAdjunction.modulePushforward f) hK)).inv :=
+          (RingedSpaceModuleAdjunction.modulePushforward f) hK))).inv :=
     rfl
   have hiota : DerivedCategory.Plus.ι.map
           ((moduleGlobalSections X ⋙ restrictGlobalScalars f).rightDerivedFunctorPlusUnith.app
@@ -379,12 +379,12 @@ theorem mapHomologicalComplexDerivedUnit_comp_alongIso_hom
           (rightDerivedFunctorPlusUnit_comp_derivedModuleGlobalSectionsAlongIso_hom f
             ((HomotopyCategory.Plus.quotient (Modules X)).obj ⟨K, hK⟩)))).trans
       (DerivedCategory.Plus.ι.map_comp _ _)
-  dsimp only [Functor.mapHomologicalComplexDerivedUnit]
+  dsimp only [CategoryTheory.Functor.mapHomologicalComplexDerivedUnit]
   rw [hQ]
   exact (Category.assoc _ _ _).trans
-    ((congrArg (fun z => ((moduleGlobalSections Y).mapHomologicalComplexQhIso
+    ((congrArg (fun z => ((CategoryTheory.Functor.mapHomologicalComplexQhIso (moduleGlobalSections Y)
         (CochainComplex.plus_mapHomologicalComplex_obj
-          (RingedSpaceModuleAdjunction.modulePushforward f) hK)).inv ≫ z) hiota).trans
+          (RingedSpaceModuleAdjunction.modulePushforward f) hK))).inv ≫ z) hiota).trans
       (Category.assoc _ _ _).symm)
 
 section SingleResolution
@@ -403,7 +403,7 @@ unit; `Stacks.Cohomology.derivedPushforwardSingleNatTrans` is that transformatio
 pushforward of sheaves of modules. -/
 theorem mapSingleFunctorPlusCompQhIso_inv_app_comp_map_qhHom (Z : A)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor A 0).obj Z)) :
-    (T.mapSingleFunctorPlusCompQhIso.inv.app Z ≫
+    ((CategoryTheory.Functor.mapSingleFunctorPlusCompQhIso T).inv.app Z ≫
           T.rightDerivedFunctorPlusUnith.app
             ((HomotopyCategory.Plus.singleFunctor A 0).obj Z) ≫
           T.rightDerivedFunctorPlus.map
@@ -439,9 +439,9 @@ theorem mapSingleFunctorPlusCompQhIso_inv_app_comp_map_qhHom (Z : A)
           (HomotopyCategory.Plus.quotientHomMk
             (CochainComplex.plus_singleFunctor_obj Z) I.boundedBelow I.ι)) :=
     T.rightDerivedFunctorPlusUnith.naturality _
-  have hmhc := T.mapHomotopyCategoryPlus_map_quotientHomMk
-    (CochainComplex.plus_singleFunctor_obj Z) I.boundedBelow I.ι
-  have hmS := T.mapSingleFunctorPlusCompQhIso_inv_app_eq_qhHomMk Z
+  have hmhc := (CategoryTheory.Functor.mapHomotopyCategoryPlus_map_quotientHomMk T
+    (CochainComplex.plus_singleFunctor_obj Z) I.boundedBelow I.ι)
+  have hmS := (CategoryTheory.Functor.mapSingleFunctorPlusCompQhIso_inv_app_eq_qhHomMk T Z)
   have hqc := DerivedCategory.Plus.qhHomMk_comp (T.obj Z)
     (CochainComplex.plus_mapHomologicalComplex_obj T (CochainComplex.plus_singleFunctor_obj Z))
     (CochainComplex.plus_mapHomologicalComplex_obj T I.boundedBelow)
@@ -604,16 +604,16 @@ every term is right acyclic. -/
 private lemma isIso_mapHomologicalComplexDerivedUnit_of_rightAcyclic
     {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
     [HasDerivedCategory A] [HasDerivedCategory B] [EnoughInjectives A] (T : A ⥤ B) [T.Additive]
-    {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K) (h : ∀ n, T.rightAcyclic (K.X n)) :
-    IsIso (T.mapHomologicalComplexDerivedUnit hK) := by
+    {K : CochainComplex A ℤ} (hK : CochainComplex.plus A K) (h : ∀ n, (CategoryTheory.Functor.rightAcyclic T (K.X n))) :
+    IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit T hK)) := by
   have hderives : (T.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).HasRightDerivedFunctor
       (HomotopyCategory.Plus.quasiIso A) :=
     Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor _ _
   have hunit : IsIso (T.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩)) :=
     isIso_rightDerivedFunctorPlusUnith_app_of_isIso_totalRightDerivedUnit T _
-      (T.isIso_totalRightDerivedUnit_app_of_rightAcyclic K hK h)
-  exact inferInstanceAs (IsIso ((T.mapHomologicalComplexQhIso hK).inv ≫
+      ((CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic T K hK h))
+  exact inferInstanceAs (IsIso (((CategoryTheory.Functor.mapHomologicalComplexQhIso T hK)).inv ≫
     DerivedCategory.Plus.ι.map (T.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient A).obj ⟨K, hK⟩))))
 
@@ -624,8 +624,8 @@ pushed-forward resolution have right acyclic global sections. -/
 private lemma isIso_mapHomologicalComplexDerivedUnit_pushforward {F : Modules X}
     (I : CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor (Modules X) 0).obj F)) :
-    IsIso ((moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-      (plus_modulePushforwardComplex f I.boundedBelow)) :=
+    IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+      (plus_modulePushforwardComplex f I.boundedBelow))) :=
   isIso_mapHomologicalComplexDerivedUnit_of_rightAcyclic _ _
     (fun n => DerivedPushforwardSections.rightAcyclic_modulePushforward_obj f ⊤
       (I.cocomplex.X n) (I.injective n))
@@ -639,12 +639,12 @@ sections. -/
 private lemma isIso_mapHomologicalComplexDerivedUnit_along {F : Modules X}
     (I : CochainComplex.InjectiveResolution
       ((CochainComplex.singleFunctor (Modules X) 0).obj F)) :
-    IsIso ((moduleGlobalSections X ⋙
-      restrictGlobalScalars f).mapHomologicalComplexDerivedUnit I.boundedBelow) :=
+    IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections X ⋙
+      restrictGlobalScalars f) I.boundedBelow)) :=
   isIso_mapHomologicalComplexDerivedUnit_of_rightAcyclic _ _ (fun n => by
     have : Injective (I.cocomplex.X n) := I.injective n
-    exact (moduleGlobalSections X ⋙ restrictGlobalScalars f).rightAcyclic_of_injective
-      (I.cocomplex.X n))
+    exact (CategoryTheory.Functor.rightAcyclic_of_injective (moduleGlobalSections X ⋙ restrictGlobalScalars f)
+      (I.cocomplex.X n)))
 
 /-- The derived global sections on `Y` of the unit of the derived pushforward at a complex of
 injective sheaves of modules is invertible. It is read off the comparison of
@@ -658,8 +658,8 @@ private lemma isIso_iotaMap_map_derivedPushforwardUnit {F : Modules X}
           ⟨I.cocomplex, I.boundedBelow⟩)))) := by
   have h1 := isIso_mapHomologicalComplexDerivedUnit_along f I
   have h2 := isIso_mapHomologicalComplexDerivedUnit_pushforward f I
-  have hiso : IsIso ((moduleGlobalSections X ⋙
-      restrictGlobalScalars f).mapHomologicalComplexDerivedUnit I.boundedBelow ≫
+  have hiso : IsIso ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections X ⋙
+      restrictGlobalScalars f) I.boundedBelow) ≫
     DerivedCategory.Plus.ι.map ((derivedModuleGlobalSectionsAlongIso f).hom.app
       (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient (Modules X)).obj
         ⟨I.cocomplex, I.boundedBelow⟩)))) :=
@@ -667,19 +667,19 @@ private lemma isIso_iotaMap_map_derivedPushforwardUnit {F : Modules X}
       ((derivedModuleGlobalSectionsAlongIso f).hom.app
         (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient (Modules X)).obj
           ⟨I.cocomplex, I.boundedBelow⟩))))))
-  have hm : (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-        (plus_modulePushforwardComplex f I.boundedBelow) ≫
+  have hm : (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+        (plus_modulePushforwardComplex f I.boundedBelow)) ≫
       DerivedCategory.Plus.ι.map ((moduleGlobalSections Y).rightDerivedFunctorPlus.map
         ((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlusUnith.app
           ((HomotopyCategory.Plus.quotient (Modules X)).obj ⟨I.cocomplex, I.boundedBelow⟩))) =
-    (moduleGlobalSections X ⋙ restrictGlobalScalars f).mapHomologicalComplexDerivedUnit
-        I.boundedBelow ≫
+    (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections X ⋙ restrictGlobalScalars f)
+        I.boundedBelow) ≫
       DerivedCategory.Plus.ι.map ((derivedModuleGlobalSectionsAlongIso f).hom.app
         (DerivedCategory.Plus.Qh.obj ((HomotopyCategory.Plus.quotient (Modules X)).obj
           ⟨I.cocomplex, I.boundedBelow⟩))) :=
     (mapHomologicalComplexDerivedUnit_comp_alongIso_hom f I.boundedBelow).symm
-  refine (isIso_comp_left_iff ((moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-    (plus_modulePushforwardComplex f I.boundedBelow)) _).1 ?_
+  refine (isIso_comp_left_iff ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+    (plus_modulePushforwardComplex f I.boundedBelow))) _).1 ?_
   exact (congrArg (fun g => IsIso g) hm).mpr hiso
 
 /-- **The canonical functorial map of [Stacks, Tag 01F9], read through the resolution
@@ -695,23 +695,23 @@ private lemma iotaMap_derivedModuleGlobalSectionsMap_comp_alongResolutionIso_hom
       ((CochainComplex.singleFunctor (Modules X) 0).obj F)) :
     DerivedCategory.Plus.ι.map (derivedModuleGlobalSectionsMap f φ) ≫
         (derivedModuleGlobalSectionsAlongResolutionIso f I).hom ≫
-        (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-          (plus_modulePushforwardComplex f I.boundedBelow) =
+        (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+          (plus_modulePushforwardComplex f I.boundedBelow)) =
       DerivedCategory.Plus.ι.map ((moduleGlobalSections Y).rightDerivedFunctorPlus.map
         (pushforwardResolutionHom f (RingedSpaceModuleAdjunction.homEquiv f F G φ) I)) := by
   have hepsK := isIso_iotaMap_map_derivedPushforwardUnit f I
   have hm := mapHomologicalComplexDerivedUnit_comp_alongIso_hom f I.boundedBelow
   have hA : (derivedModuleGlobalSectionsAlongResolutionIso f I).hom ≫
-      (moduleGlobalSections X ⋙ restrictGlobalScalars f).mapHomologicalComplexDerivedUnit
-        I.boundedBelow =
+      (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections X ⋙ restrictGlobalScalars f)
+        I.boundedBelow) =
     DerivedCategory.Plus.ι.map
       ((moduleGlobalSections X ⋙ restrictGlobalScalars f).rightDerivedFunctorPlus.map
         (CochainComplex.InjectiveResolution.qhHom F I)) :=
-    (moduleGlobalSections X ⋙
-      restrictGlobalScalars f).rightDerivedFunctorPlusInjectiveResolutionIso_hom_comp F I
+    (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso_hom_comp (moduleGlobalSections X ⋙
+      restrictGlobalScalars f) F I)
   have hBig : (derivedModuleGlobalSectionsAlongResolutionIso f I).hom ≫
-        (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-            (plus_modulePushforwardComplex f I.boundedBelow) ≫
+        (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+            (plus_modulePushforwardComplex f I.boundedBelow)) ≫
           DerivedCategory.Plus.ι.map ((moduleGlobalSections Y).rightDerivedFunctorPlus.map
             ((RingedSpaceModuleAdjunction.modulePushforward f).rightDerivedFunctorPlusUnith.app
               ((HomotopyCategory.Plus.quotient (Modules X)).obj
@@ -773,7 +773,7 @@ theorem derivedModuleGlobalSectionsMap_eq_injectiveResolutionGlobalSectionsMap
             (ComplexShape.up ℤ) 0).inv.app F ≫
         ((RingedSpaceModuleAdjunction.modulePushforward f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map I.ι ≫ J'.ι) :
-    ((moduleGlobalSections Y).rightDerivedFunctorPlusInjectiveResolutionIso G J).hom ≫
+    ((CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (moduleGlobalSections Y) G J)).hom ≫
         injectiveResolutionGlobalSectionsMap f φ I J J' β hβ =
       DerivedCategory.Plus.ι.map (derivedModuleGlobalSectionsMap f φ) ≫
         (derivedModuleGlobalSectionsAlongResolutionIso f I).hom := by
@@ -818,15 +818,15 @@ theorem derivedModuleGlobalSectionsMap_eq_injectiveResolutionGlobalSectionsMap
         inv (DerivedCategory.Q.map (((moduleGlobalSections Y).mapHomologicalComplex
           (ComplexShape.up ℤ)).map J'.ι)) :=
     rfl
-  have hnβ := (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit_naturality
-    J.boundedBelow J'.boundedBelow β
-  have hnJ' := (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit_naturality
-    (plus_modulePushforwardComplex f I.boundedBelow) J'.boundedBelow J'.ι
-  have hJ := (moduleGlobalSections Y).rightDerivedFunctorPlusInjectiveResolutionIso_hom_comp G J
+  have hnβ := (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit_naturality (moduleGlobalSections Y)
+    J.boundedBelow J'.boundedBelow β)
+  have hnJ' := (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit_naturality (moduleGlobalSections Y)
+    (plus_modulePushforwardComplex f I.boundedBelow) J'.boundedBelow J'.ι)
+  have hJ := (CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso_hom_comp (moduleGlobalSections Y) G J)
   have hsub := iotaMap_derivedModuleGlobalSectionsMap_comp_alongResolutionIso_hom f φ I
   rw [hroof]
-  refine (cancel_mono ((moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-    (plus_modulePushforwardComplex f I.boundedBelow) ≫
+  refine (cancel_mono ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+    (plus_modulePushforwardComplex f I.boundedBelow)) ≫
       DerivedCategory.Plus.ι.map ((moduleGlobalSections Y).rightDerivedFunctorPlus.map
         (DerivedCategory.Plus.Qh.map (HomotopyCategory.Plus.quotientHomMk
           (plus_modulePushforwardComplex f I.boundedBelow) J'.boundedBelow J'.ι))))).1 ?_
@@ -834,14 +834,14 @@ theorem derivedModuleGlobalSectionsMap_eq_injectiveResolutionGlobalSectionsMap
             (ComplexShape.up ℤ)).map β) ≫
           inv (DerivedCategory.Q.map (((moduleGlobalSections Y).mapHomologicalComplex
             (ComplexShape.up ℤ)).map J'.ι))) ≫
-        ((moduleGlobalSections Y).mapHomologicalComplexDerivedUnit
-            (plus_modulePushforwardComplex f I.boundedBelow) ≫
+        ((CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y)
+            (plus_modulePushforwardComplex f I.boundedBelow)) ≫
           DerivedCategory.Plus.ι.map ((moduleGlobalSections Y).rightDerivedFunctorPlus.map
             (DerivedCategory.Plus.Qh.map (HomotopyCategory.Plus.quotientHomMk
               (plus_modulePushforwardComplex f I.boundedBelow) J'.boundedBelow J'.ι)))) =
       DerivedCategory.Q.map (((moduleGlobalSections Y).mapHomologicalComplex
           (ComplexShape.up ℤ)).map β) ≫
-        (moduleGlobalSections Y).mapHomologicalComplexDerivedUnit J'.boundedBelow :=
+        (CategoryTheory.Functor.mapHomologicalComplexDerivedUnit (moduleGlobalSections Y) J'.boundedBelow) :=
     (congrArg (fun z => (DerivedCategory.Q.map
             (((moduleGlobalSections Y).mapHomologicalComplex (ComplexShape.up ℤ)).map β) ≫
           inv (DerivedCategory.Q.map (((moduleGlobalSections Y).mapHomologicalComplex
@@ -852,7 +852,7 @@ theorem derivedModuleGlobalSectionsMap_eq_injectiveResolutionGlobalSectionsMap
           (IsIso.inv_hom_id_assoc _ _)))
   refine Eq.trans ((Category.assoc _ _ _).trans
     ((congrArg (fun z =>
-        ((moduleGlobalSections Y).rightDerivedFunctorPlusInjectiveResolutionIso G J).hom ≫ z)
+        ((CategoryTheory.Functor.rightDerivedFunctorPlusInjectiveResolutionIso (moduleGlobalSections Y) G J)).hom ≫ z)
       (hinner.trans hnβ)).trans
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun z => z ≫ DerivedCategory.Plus.ι.map

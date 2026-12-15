@@ -62,11 +62,11 @@ inductive ExceptionalContractionSequence {C : Scheme.{u}} (c : C ⟶ Spec (.of K
   model `X'` of `C`, followed by a sequence of contractions starting at `X'`. -/
   | step {X X' Y : Scheme.{u}} {p : X ⟶ Spec (.of R)} {p' : X' ⟶ Spec (.of R)}
       {q : Y ⟶ Spec (.of R)} {g : X' ⟶ Y} (b : X ⟶ X') (D : X.IdealSheafData) (k : Type u)
-      [Field k] (eE : projectiveLineProj k ≅ D.subscheme)
-      (hE : D.IsExceptionalCurveOfFirstKind k eE) (hb : IsContractionOfExceptionalCurve D b)
+      [Field k] (eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme)
+      (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k eE)) (hb : AlgebraicGeometry.IsContractionOfExceptionalCurve D b)
       (hbp : b ≫ p' = p)
-      (e' : C ≅ pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-      (hmod : IsModel c p' e') (hproper : IsProper p') (hreg : IsRegular X')
+      (e' : C ≅ Limits.pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+      (hmod : IsModel c p' e') (hproper : IsProper p') (hreg : AlgebraicGeometry.IsRegular X')
       (rest : ExceptionalContractionSequence c p' q g) :
       ExceptionalContractionSequence c p q (b ≫ g)
 
@@ -78,37 +78,37 @@ regular proper model `X'` of `C`, with `μ X' < μ X` for some natural number `�
 every regular proper model of `C` is contracted to a minimal model by a sequence of contractions
 of exceptional curves of the first kind. -/
 theorem exists_exceptionalContractionSequence_of_step {C : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     (hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop))
     (μ : ∀ {X : Scheme.{u}}, (X ⟶ Spec (.of R)) → ℕ)
     (step : ∀ {X : Scheme.{u}} (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      IsModel c p e → IsProper p → IsRegular X →
-      ∀ (D : X.IdealSheafData) (k : Type u) [Field k] (eE : projectiveLineProj k ≅ D.subscheme),
-        D.IsExceptionalCurveOfFirstKind k eE →
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      IsModel c p e → IsProper p → AlgebraicGeometry.IsRegular X →
+      ∀ (D : X.IdealSheafData) (k : Type u) [Field k] (eE : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme),
+        (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k eE) →
         ∃ (X' : Scheme.{u}) (b : X ⟶ X') (p' : X' ⟶ Spec (.of R))
-          (e' : C ≅ pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-          IsContractionOfExceptionalCurve D b ∧ b ≫ p' = p ∧ IsModel c p' e' ∧ IsProper p' ∧
-            IsRegular X' ∧ μ p' < μ p)
+          (e' : C ≅ Limits.pullback p' (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+          AlgebraicGeometry.IsContractionOfExceptionalCurve D b ∧ b ≫ p' = p ∧ IsModel c p' e' ∧ IsProper p' ∧
+            AlgebraicGeometry.IsRegular X' ∧ μ p' < μ p)
     {X : Scheme.{u}} (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c p e) [IsProper p] (hreg : IsRegular X) :
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c p e) [IsProper p] (hreg : AlgebraicGeometry.IsRegular X) :
     ∃ (X₀ : Scheme.{u}) (p₀ : X₀ ⟶ Spec (.of R))
-      (e₀ : C ≅ pullback p₀ (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (g : X ⟶ X₀),
+      (e₀ : C ≅ Limits.pullback p₀ (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (g : X ⟶ X₀),
       ExceptionalContractionSequence c p p₀ g ∧ IsMinimalModel c p₀ e₀ := by
   -- strong induction on `μ p`
   suffices H : ∀ (n : ℕ) {X : Scheme.{u}} (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-      μ p = n → IsModel c p e → IsProper p → IsRegular X →
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      μ p = n → IsModel c p e → IsProper p → AlgebraicGeometry.IsRegular X →
       ∃ (X₀ : Scheme.{u}) (p₀ : X₀ ⟶ Spec (.of R))
-        (e₀ : C ≅ pullback p₀ (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (g : X ⟶ X₀),
+        (e₀ : C ≅ Limits.pullback p₀ (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (g : X ⟶ X₀),
         ExceptionalContractionSequence c p p₀ g ∧ IsMinimalModel c p₀ e₀ from
     H _ p e rfl hmod inferInstance hreg
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
     intro X p e hn hmod hprop hreg
-    by_cases hX : X.HasExceptionalCurveOfFirstKind
+    by_cases hX : (AlgebraicGeometry.Scheme.HasExceptionalCurveOfFirstKind X)
     · obtain ⟨k, hk, D, eE, hE⟩ := hX
       let := hk
       obtain ⟨X', b, p', e', hb, hbp, hmod', hprop', hreg', hlt⟩ :=
@@ -120,10 +120,10 @@ theorem exists_exceptionalContractionSequence_of_step {C : Scheme.{u}} (c : C �
 /-- **A regular proper model is projective over `R`.** Its total space has dimension at most two
 (`Stacks.Models.topologicalKrullDim_le_two_of_isModel`), so this is [Stacks, Tag 0C5P]. -/
 theorem isProjective_of_isModel_of_isRegular {C X : Scheme.{u}} (c : C ⟶ Spec (.of K))
-    [IsCurve K c] (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c p e) [IsProper p] (hreg : IsRegular X) : IsProjective p :=
-  isProjective_of_isRegular_of_topologicalKrullDim_le_two p hreg
+    [AlgebraicGeometry.IsCurve K c] (p : X ⟶ Spec (.of R))
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c p e) [IsProper p] (hreg : AlgebraicGeometry.IsRegular X) : AlgebraicGeometry.IsProjective p :=
+  AlgebraicGeometry.isProjective_of_isRegular_of_topologicalKrullDim_le_two p hreg
     (topologicalKrullDim_le_two_of_isModel c p e hmod)
 
 /-- **Stacks Project, Tag 0CD9.** Let `C` be a smooth projective curve over `K` with
@@ -137,12 +137,12 @@ curve of the first kind on it can be contracted onto a regular projective model
 ring — the generic points of the irreducible components of the special fibre — drops by one. -/
 @[stacks 0CD9]
 theorem exists_exceptionalContractionSequence_isMinimalModel {C X : Scheme.{u}}
-    (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
+    (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c] (hproj : Stacks.HProjective.IsHProjective c)
     (hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)) (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
-    (hmod : IsModel c p e) [IsProper p] (hreg : IsRegular X) :
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K))))
+    (hmod : IsModel c p e) [IsProper p] (hreg : AlgebraicGeometry.IsRegular X) :
     ∃ (X₀ : Scheme.{u}) (p₀ : X₀ ⟶ Spec (.of R))
-      (e₀ : C ≅ pullback p₀ (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (g : X ⟶ X₀),
+      (e₀ : C ≅ Limits.pullback p₀ (Spec.map (CommRingCat.ofHom (algebraMap R K)))) (g : X ⟶ X₀),
       ExceptionalContractionSequence c p p₀ g ∧ IsMinimalModel c p₀ e₀ :=
   exists_exceptionalContractionSequence_of_step c hproj hH0
     (fun {_} q => codimOneSpecialFibreCard q)
@@ -162,11 +162,11 @@ projective model, a resolution of its singularities is a regular proper model
 (`Stacks.Models.exists_isModel_isProper_isRegular`, through [Stacks, Tag 0C2S] and
 [Stacks, Tag 0C2U]), and [Stacks, Tag 0CD9] contracts it to a minimal model. -/
 @[stacks 0C2W, sga "7 I 3.5" "partial"]
-theorem exists_isMinimalModel {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [IsCurve K c] [Smooth c]
+theorem exists_isMinimalModel {C : Scheme.{u}} (c : C ⟶ Spec (.of K)) [AlgebraicGeometry.IsCurve K c] [Smooth c]
     (hproj : Stacks.HProjective.IsHProjective c)
     (hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ c.appTop)) :
     ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-      (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+      (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
       IsMinimalModel c p e := by
   obtain ⟨X, p, e, hmod, hprop, hreg, -⟩ := exists_isModel_isProper_isRegular (R := R) c hproj
   have := hprop

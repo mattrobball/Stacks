@@ -52,20 +52,22 @@ The elided prefix throughout is `AlgebraicGeometry`.
 * [Stacks Project, Tag 08AA](https://stacks.math.columbia.edu/tag/08AA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Integral curves, and additivity of `χ(X, 𝒲 ⊗ −)` -/
 
 /-- **A proper integral scheme of dimension one over a field is a curve over that field.** -/
-theorem isCurve_of_topologicalKrullDim_eq_one (k : Type u) [Field k] {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (.of k))
-    [IsIntegral Z] [IsProper g] (h : topologicalKrullDim Z = 1) : IsCurve k g :=
+theorem isCurve_of_topologicalKrullDim_eq_one (k : Type u) [Field k] {Z : AlgebraicGeometry.Scheme.{u}}
+    (g : Z ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral Z] [AlgebraicGeometry.IsProper g] (h : topologicalKrullDim Z = 1) : IsCurve k g :=
   (isCurve_iff k g).2
     ⟨{ toIsIntegral := ‹_›
        toIsSeparated := inferInstance
@@ -75,18 +77,18 @@ theorem isCurve_of_topologicalKrullDim_eq_one (k : Type u) [Field k] {Z : Scheme
 /-- **Additivity of `χ(X, 𝒲 ⊗ −)` along a short exact sequence of coherent modules on a proper
 scheme over a field**, for `𝒲` finite locally free of constant rank. -/
 theorem eulerCharacteristic_tensorSheaf_add_of_shortExact_of_isProper (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (W : X.Modules) (r : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} W r]
     (S : ShortComplex X.Modules) (hS : S.ShortExact)
-    (h₁ : SheafOfModules.IsCoherent S.X₁) (h₂ : SheafOfModules.IsCoherent S.X₂)
-    (h₃ : SheafOfModules.IsCoherent S.X₃)
-    (c₁ : SheafOfModules.IsCoherent
+    (h₁ : Root.SheafOfModules.IsCoherent S.X₁) (h₂ : Root.SheafOfModules.IsCoherent S.X₂)
+    (h₃ : Root.SheafOfModules.IsCoherent S.X₃)
+    (c₁ : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (W)).obj (S.X₁))))
-    (c₂ : SheafOfModules.IsCoherent
+    (c₂ : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (W)).obj (S.X₂))))
-    (c₃ : SheafOfModules.IsCoherent
+    (c₃ : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (W)).obj (S.X₃)))) :
     @eulerCharacteristic k _ X f _
@@ -98,8 +100,8 @@ theorem eulerCharacteristic_tensorSheaf_add_of_shortExact_of_isProper (k : Type 
         @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (W)).obj (S.X₃))) c₃ := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hW : SheafOfModules.IsCoherent W := isCoherent_of_isFiniteLocallyFreeOfRank W r
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hW : Root.SheafOfModules.IsCoherent W := isCoherent_of_isFiniteLocallyFreeOfRank W r
   have hfl :=
     @Stacks.InvertibleLocallyFree.finiteLocallyFree_isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank
       _ _ _ X.presheaf X.ringCatSheaf.property _ _ W r (by assumption)
@@ -127,18 +129,18 @@ constant ranks `n` and `m` and `ℱ` coherent on a proper curve over a field,
 
 `χ((ℰ ⊗ 𝒱) ⊗ ℱ) + nm·χ(ℱ) = m·χ(ℰ ⊗ ℱ) + n·χ(𝒱 ⊗ ℱ)`. -/
 theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCurve (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsCurve k f] [IsProper f] (E V G : X.Modules) (n m : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsCurve k f] [AlgebraicGeometry.IsProper f] (E V G : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m]
-    (hG : SheafOfModules.IsCoherent G)
-    (hEG : SheafOfModules.IsCoherent
+    (hG : Root.SheafOfModules.IsCoherent G)
+    (hEG : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))))
-    (hVG : SheafOfModules.IsCoherent
+    (hVG : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (G))))
-    (hEVG : SheafOfModules.IsCoherent
+    (hEVG : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj
           (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
@@ -225,19 +227,19 @@ proper scheme over a field and with no dimension hypothesis on the scheme:
 
 `χ((ℰ ⊗ 𝒱) ⊗ 𝒢) + nm·χ(𝒢) = m·χ(ℰ ⊗ 𝒢) + n·χ(𝒱 ⊗ 𝒢)`. -/
 theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_supp_le_zero (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] (E V G : X.Modules) (n m : ℕ)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] (E V G : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m]
-    (hG : SheafOfModules.IsCoherent G)
-    (hsupp : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0)
-    (hEG : SheafOfModules.IsCoherent
+    (hG : Root.SheafOfModules.IsCoherent G)
+    (hsupp : topologicalKrullDim (SheafOfModules.supp G) ≤ 0)
+    (hEG : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (G))))
-    (hVG : SheafOfModules.IsCoherent
+    (hVG : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (G))))
-    (hEVG : SheafOfModules.IsCoherent
+    (hEVG : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj
           (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
@@ -292,11 +294,11 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_supp_le_zero (k : Typ
 
 /-- Finite locally free modules `ℰ`, `𝒱` on a locally Noetherian scheme, and `ℰ ⊗ 𝒱`, are
 coherent. -/
-private theorem isCoherent_and_isCoherent_and_isCoherent_tensorSheaf (X : Scheme.{u})
-    [IsLocallyNoetherian X] (E V : X.Modules) (n m : ℕ)
+private theorem isCoherent_and_isCoherent_and_isCoherent_tensorSheaf (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m] :
-    SheafOfModules.IsCoherent E ∧ SheafOfModules.IsCoherent V ∧ SheafOfModules.IsCoherent
+    Root.SheafOfModules.IsCoherent E ∧ Root.SheafOfModules.IsCoherent V ∧ Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) :=
   ⟨isCoherent_of_isFiniteLocallyFreeOfRank E n, isCoherent_of_isFiniteLocallyFreeOfRank V m,
@@ -306,59 +308,59 @@ private theorem isCoherent_and_isCoherent_and_isCoherent_tensorSheaf (X : Scheme
 /-- **The tensor Euler identity at a module pushed forward from an integral closed subscheme** of
 a proper scheme of dimension at most one over a field. -/
 theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_pushforward (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdimX : topologicalKrullDim X ≤ 1) (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m]
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
-    (G : Z.Modules) (hG : SheafOfModules.IsCoherent G)
-    (hF : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj G))
-    (hEF : SheafOfModules.IsCoherent
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
+    (G : Z.Modules) (hG : Root.SheafOfModules.IsCoherent G)
+    (hF : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))
+    (hEF : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-          ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (((Scheme.Modules.pushforward i).obj G)))))
-    (hVF : SheafOfModules.IsCoherent
+          ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))))
+    (hVF : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-          ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (((Scheme.Modules.pushforward i).obj G)))))
-    (hEVF : SheafOfModules.IsCoherent
+          ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))))
+    (hEVF : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj
           (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))))).obj
-          (((Scheme.Modules.pushforward i).obj G))))) :
+          (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))))) :
     @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj
               (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))))).obj
-              (((Scheme.Modules.pushforward i).obj G)))) hEVF +
+              (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))) hEVF +
         ((n * m : ℕ) : ℤ) * @eulerCharacteristic k _ X f _
-          ((Scheme.Modules.pushforward i).obj G) hF =
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) hF =
       (m : ℤ) * @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj
-              (((Scheme.Modules.pushforward i).obj G)))) hEF +
+              (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))) hEF +
         (n : ℤ) * @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj
-              (((Scheme.Modules.pushforward i).obj G)))) hVF := by
-  have hXLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hZLN : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
-  have hproper : IsProper (i ≫ f) := inferInstance
+              (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))) hVF := by
+  have hXLN : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hZLN : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have hproper : AlgebraicGeometry.IsProper (i ≫ f) := inferInstance
   have hdimZ : topologicalKrullDim Z ≤ 1 :=
-    le_trans (IsClosedImmersion.isClosedEmbedding i).isInducing.topologicalKrullDim_le hdimX
+    le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).isInducing.topologicalKrullDim_le hdimX
   let hEV : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) (n * m) :=
     SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E V n m
   let hEp : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback i).obj E) n := isFiniteLocallyFreeOfRank_pullback i E n
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) n := isFiniteLocallyFreeOfRank_pullback i E n
   let hVp : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback i).obj V) m := isFiniteLocallyFreeOfRank_pullback i V m
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj V) m := isFiniteLocallyFreeOfRank_pullback i V m
   obtain ⟨hEpc, hVpc, -⟩ := isCoherent_and_isCoherent_and_isCoherent_tensorSheaf Z
-    ((Scheme.Modules.pullback i).obj E) ((Scheme.Modules.pullback i).obj V) n m
+    ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) ((AlgebraicGeometry.Scheme.Modules.pullback i).obj V) n m
   obtain ⟨hEc, hVc, hEVc⟩ := isCoherent_and_isCoherent_and_isCoherent_tensorSheaf X E V n m
-  have hEVpc : SheafOfModules.IsCoherent
-      ((Scheme.Modules.pullback i).obj
+  have hEVpc : Root.SheafOfModules.IsCoherent
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V)))) :=
     @isCoherent_of_isFiniteLocallyFreeOfRank Z hZLN _ (n * m)
@@ -370,18 +372,18 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_pushforward (k : Type
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z.toRingedSpace)).presheaf,
               ((Z.toRingedSpace)).IsSheaf⟩).obj (((((Stacks.SheafOfModules.Tensor.sheafTensor
               ⟨((Z.toRingedSpace)).presheaf, ((Z.toRingedSpace)).IsSheaf⟩).obj
-              (((Scheme.Modules.pullback i).obj E))).obj (((Scheme.Modules.pullback i).obj
+              (((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj
               V)))))).obj (G)))
           (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ G
             (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ _ hEpc hVpc) hG) +
         ((n * m : ℕ) : ℤ) * @eulerCharacteristic k _ Z (i ≫ f) hproper G hG =
       (m : ℤ) * @eulerCharacteristic k _ Z (i ≫ f) hproper
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z.toRingedSpace)).presheaf,
-              ((Z.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback i).obj E))).obj (G)))
+              ((Z.toRingedSpace)).IsSheaf⟩).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))).obj (G)))
           (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ G hEpc hG) +
         (n : ℤ) * @eulerCharacteristic k _ Z (i ≫ f) hproper
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z.toRingedSpace)).presheaf,
-              ((Z.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback i).obj V))).obj (G)))
+              ((Z.toRingedSpace)).IsSheaf⟩).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj V))).obj (G)))
           (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ G hVpc hG) := by
     by_cases hc : topologicalKrullDim Z = 1
     · have hcurve : IsCurve k (i ≫ f) :=
@@ -390,64 +392,64 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_pushforward (k : Type
         hproper _ _ G n m hEp hVp hG _ _ _
     · have h0 : topologicalKrullDim Z ≤ 0 :=
         StacksTag09NX.le_zero_of_lt_one (lt_of_le_of_ne hdimZ hc)
-      have hsupp : topologicalKrullDim (_root_.SheafOfModules.supp G) ≤ 0 :=
+      have hsupp : topologicalKrullDim (SheafOfModules.supp G) ≤ 0 :=
         le_trans Topology.IsInducing.subtypeVal.topologicalKrullDim_le h0
       exact @eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_supp_le_zero k _ Z (i ≫ f)
         hproper _ _ G n m hEp hVp hG hsupp _ _ _
-  have t4 : @eulerCharacteristic k _ X f _ ((Scheme.Modules.pushforward i).obj G) hF =
+  have t4 : @eulerCharacteristic k _ X f _ ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) hF =
       @eulerCharacteristic k _ Z (i ≫ f) hproper G hG :=
     eulerCharacteristic_pushforward_of_isClosedImmersion k i f G hG hF
   have t2 : @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-            ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (((Scheme.Modules.pushforward i).obj G))))
+            ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))))
             hEF =
       @eulerCharacteristic k _ Z (i ≫ f) hproper
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z.toRingedSpace)).presheaf,
-            ((Z.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback i).obj E))).obj (G)))
+            ((Z.toRingedSpace)).IsSheaf⟩).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))).obj (G)))
         (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ G hEpc hG) :=
-    (@eulerCharacteristic_tensorSheaf_comm k _ X f _ E ((Scheme.Modules.pushforward i).obj G)
+    (@eulerCharacteristic_tensorSheaf_comm k _ X f _ E ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)
         hEc hF).trans
       ((eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion k i f G E hG hEc hF
           hEpc).trans
         (@eulerCharacteristic_tensorSheaf_comm k _ Z (i ≫ f) hproper G
-          ((Scheme.Modules.pullback i).obj E) hG hEpc))
+          ((AlgebraicGeometry.Scheme.Modules.pullback i).obj E) hG hEpc))
   have t3 : @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
-            ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (((Scheme.Modules.pushforward i).obj G))))
+            ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G))))
             hVF =
       @eulerCharacteristic k _ Z (i ≫ f) hproper
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z.toRingedSpace)).presheaf,
-            ((Z.toRingedSpace)).IsSheaf⟩).obj (((Scheme.Modules.pullback i).obj V))).obj (G)))
+            ((Z.toRingedSpace)).IsSheaf⟩).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj V))).obj (G)))
         (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ G hVpc hG) :=
-    (@eulerCharacteristic_tensorSheaf_comm k _ X f _ V ((Scheme.Modules.pushforward i).obj G)
+    (@eulerCharacteristic_tensorSheaf_comm k _ X f _ V ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)
         hVc hF).trans
       ((eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion k i f G V hG hVc hF
           hVpc).trans
         (@eulerCharacteristic_tensorSheaf_comm k _ Z (i ≫ f) hproper G
-          ((Scheme.Modules.pullback i).obj V) hG hVpc))
+          ((AlgebraicGeometry.Scheme.Modules.pullback i).obj V) hG hVpc))
   have t1 : @eulerCharacteristic k _ X f _
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))))).obj
-            (((Scheme.Modules.pushforward i).obj G)))) hEVF =
+            (((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G)))) hEVF =
       @eulerCharacteristic k _ Z (i ≫ f) hproper
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((Z.toRingedSpace)).presheaf,
             ((Z.toRingedSpace)).IsSheaf⟩).obj (((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((Z.toRingedSpace)).presheaf, ((Z.toRingedSpace)).IsSheaf⟩).obj
-            (((Scheme.Modules.pullback i).obj E))).obj (((Scheme.Modules.pullback i).obj V)))))).obj
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).obj E))).obj (((AlgebraicGeometry.Scheme.Modules.pullback i).obj V)))))).obj
             (G)))
         (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ G
           (@SheafOfModules.tensorSheaf_isCoherent Z.toRingedSpace _ _ hEpc hVpc) hG) :=
     (@eulerCharacteristic_tensorSheaf_comm k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V)))
-          ((Scheme.Modules.pushforward i).obj G) hEVc hF).trans
+          ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj G) hEVc hF).trans
       ((eulerCharacteristic_tensorSheaf_pushforward_of_isClosedImmersion k i f G
             ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
                 ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) hG hEVc
             hF hEVpc).trans
         ((@eulerCharacteristic_tensorSheaf_comm k _ Z (i ≫ f) hproper G
-              ((Scheme.Modules.pullback i).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
                 ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
                     ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))))
               hG hEVpc).trans
@@ -465,18 +467,18 @@ most one over a field:
 `χ((ℰ ⊗ 𝒱) ⊗ ℱ) + nm·χ(ℱ) = m·χ(ℰ ⊗ ℱ) + n·χ(𝒱 ⊗ ℱ)`. -/
 @[sga "6 X 4.4" "special case"]
 theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCoherent (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdimX : topologicalKrullDim X ≤ 1) (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m]
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F)
-    (hEF : SheafOfModules.IsCoherent
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
+    (hEF : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F))))
-    (hVF : SheafOfModules.IsCoherent
+    (hVF : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (F))))
-    (hEVF : SheafOfModules.IsCoherent
+    (hEVF : Root.SheafOfModules.IsCoherent
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj
           (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
@@ -494,23 +496,23 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCoherent (k : Type 
         (n : ℤ) * @eulerCharacteristic k _ X f _
           ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
               ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (F))) hVF := by
-  have hXN : IsNoetherian X :=
+  have hXN : AlgebraicGeometry.IsNoetherian X :=
     Stacks.AlgebraicGeometry.ComponentDegrees.isNoetherian_of_isProper_over_field k f
-  have hXLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have hXLN : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   let hEV : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) (n * m) :=
     SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E V n m
   obtain ⟨hEc, hVc, hEVc⟩ := isCoherent_and_isCoherent_and_isCoherent_tensorSheaf X E V n m
   refine Stacks.AlgebraicGeometry.CoherentDevissage.property_of_isCoherent X
-    (fun F' => ∀ (hF' : _root_.SheafOfModules.IsCoherent F')
-      (hEF' : _root_.SheafOfModules.IsCoherent
+    (fun F' => ∀ (hF' : Root.SheafOfModules.IsCoherent F')
+      (hEF' : Root.SheafOfModules.IsCoherent
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (F'))))
-      (hVF' : _root_.SheafOfModules.IsCoherent
+      (hVF' : Root.SheafOfModules.IsCoherent
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (V)).obj (F'))))
-      (hEVF' : _root_.SheafOfModules.IsCoherent
+      (hEVF' : Root.SheafOfModules.IsCoherent
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))))).obj
@@ -531,7 +533,7 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCoherent (k : Type 
     ?_ ?_ ?_ F hF hF hEF hVF hEVF
   · intro hF' hEF' hVF' hEVF'
     have hz : IsZero (⊤_ X.Modules) := IsTerminal.isZero terminalIsTerminal
-    have hzero : ∀ (W : X.Modules) (hW : SheafOfModules.IsCoherent
+    have hzero : ∀ (W : X.Modules) (hW : Root.SheafOfModules.IsCoherent
         ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
             ((X.toRingedSpace)).IsSheaf⟩).obj (W)).obj ((⊤_ X.Modules))))),
         @eulerCharacteristic k _ X f _
@@ -580,9 +582,9 @@ theorem eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCoherent (k : Type 
     rw [a1, a2, a3, a4]
     linarith [e1, e3]
   · intro Z i hi hZint I hI hF' hEF' hVF' hEVF'
-    have hZLN : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    have hZLN : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
     have hmono : Mono I.ι := SheafOfModules.Submodule.instMonoι I
-    have hGc : _root_.SheafOfModules.IsCoherent I.toSheafOfModules :=
+    have hGc : Root.SheafOfModules.IsCoherent I.toSheafOfModules :=
       @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_mono Z hZLN
         (SheafOfModules.unit Z.ringCatSheaf) I.toSheafOfModules
         (Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Z) hI I.ι hmono
@@ -597,7 +599,7 @@ dimension at most one over a field `k`,
 `deg(ℰ ⊗ 𝒱) = m · deg(ℰ) + n · deg(𝒱)`. -/
 @[stacks 0AYX]
 theorem curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (E V : X.Modules) (n m : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} V m] :
@@ -610,8 +612,8 @@ theorem curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one (k : Type u
       ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X.toRingedSpace)).presheaf,
           ((X.toRingedSpace)).IsSheaf⟩).obj (E)).obj (V))) (n * m) :=
     SheafOfModules.isFiniteLocallyFreeOfRank_tensorSheaf X E V n m
-  have hXLN : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have hO : SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
+  have hXLN : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have hO : Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   obtain ⟨hEc, hVc, hEVc⟩ := isCoherent_and_isCoherent_and_isCoherent_tensorSheaf X E V n m
   have key := eulerCharacteristic_tensorSheaf_tensorSheaf_add_of_isCoherent k f hdim E V n m
@@ -631,3 +633,4 @@ theorem curveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one (k : Type u
 end AlgebraicGeometry
 
 end
+end Stacks

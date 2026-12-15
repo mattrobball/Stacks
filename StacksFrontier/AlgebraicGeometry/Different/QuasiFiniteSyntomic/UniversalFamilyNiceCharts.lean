@@ -58,19 +58,21 @@ presentation of a quasi-finite algebra is a relative global complete intersectio
 * [Stacks Project, Tag 0FK9](https://stacks.math.columbia.edu/tag/0FK9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 /-- The determinant of the Jacobian matrix of a square presentation is the image in `B` of the
 Jacobian determinant `det (∂ fⱼ / ∂ xᵢ)` of its relations. -/
 theorem relationJacobiMatrix_det_eq {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     {n : ℕ} (P : Algebra.Presentation A B (Fin n) (Fin n)) :
-    P.relationJacobiMatrix.det =
+    (relationJacobiMatrix P).det =
       algebraMap P.Ring B (AlgebraicGeometry.FullRankJacobianSituation.jacobianDet P.relation) := by
   rw [AlgebraicGeometry.FullRankJacobianSituation.jacobianDet, RingHom.map_det,
     ← Matrix.det_transpose]
@@ -105,7 +107,7 @@ def tensorEquivOfRelation {A₀ B₀ A B : Type*} [CommRing A₀] [CommRing B₀
 private theorem quotientEquiv_mk_X {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     {ι σ : Type*} (P : Algebra.Presentation A B ι σ) (i : ι) :
     P.quotientEquiv (Ideal.Quotient.mk _ (MvPolynomial.X i)) = P.val i := by
-  rw [quotientEquiv_mk, Algebra.Generators.algebraMap_apply, MvPolynomial.aeval_X]
+  rw [_root_.Algebra.Presentation.quotientEquiv_mk, Algebra.Generators.algebraMap_apply, MvPolynomial.aeval_X]
 
 /-- The base change equivalence of `Algebra.Presentation.tensorEquivOfRelation` is compatible
 with the presentations: it carries `1 ⊗ xᵢ` to `xᵢ`. -/
@@ -113,7 +115,7 @@ theorem tensorEquivOfRelation_one_tmul_val {A₀ B₀ A B : Type*} [CommRing A�
     [CommRing A] [CommRing B] [Algebra A₀ B₀] [Algebra A₀ A] [Algebra A B] {ι σ : Type*}
     (P₀ : Algebra.Presentation A₀ B₀ ι σ) (P : Algebra.Presentation A B ι σ)
     (hrel : ∀ i, MvPolynomial.map (algebraMap A₀ A) (P₀.relation i) = P.relation i) (i : ι) :
-    P₀.tensorEquivOfRelation P hrel (1 ⊗ₜ P₀.val i) = P.val i := by
+    (Presentation.tensorEquivOfRelation P₀ P hrel (1 ⊗ₜ P₀.val i)) = P.val i := by
   rw [tensorEquivOfRelation, show (1 : A) ⊗ₜ[A₀] P₀.val i = _ from
     (quotientEquiv_mk_X (P₀.baseChange A) i).symm]
   change P.quotientEquiv (Ideal.quotientEquivAlgOfEq _ (ker_baseChange_eq_of_relation P₀ P hrel)
@@ -136,13 +138,14 @@ theorem syntomic_localizationAway {A B : Type*} [CommRing A] [CommRing B] [Algeb
   have _ : Algebra.IsRelativeGlobalCompleteIntersection A
       (Localization.Away (algebraMap P.Ring B c)) :=
     ⟨⟨n + 1, n + 1,
-      (P.localizationAwayComp c (Localization.Away (algebraMap P.Ring B c))).reindex e e,
+      ((localizationAwayComp P c (Localization.Away (algebraMap P.Ring B c)))).reindex e e,
       isRelativeGlobalCompleteIntersection_of_quasiFinite _ rfl⟩⟩
   exact Algebra.Syntomic.of_isRelativeGlobalCompleteIntersection _ _
 
 end Algebra.Presentation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The universal family in an arbitrary universe -/
 
@@ -220,11 +223,11 @@ theorem exists_universalChart_of_quasiFiniteAt {A B : Type u} [CommRing A] [Comm
       (φ : MvPolynomial σ ℤ →+* A)
       (hφ : ∀ i, MvPolynomial.map φ (P₀.relation i) = P.relation i) (h : B₀),
       IsDomain (Localization.Away h) ∧
-        algebraMap B₀ (Localization.Away h) P₀.relationJacobiMatrix.det ≠ 0 ∧
+        algebraMap B₀ (Localization.Away h) (Stacks.Algebra.Presentation.relationJacobiMatrix P₀).det ≠ 0 ∧
         Algebra.QuasiFinite (MvPolynomial σ ℤ) (Localization.Away h) ∧
         Algebra.Syntomic (MvPolynomial σ ℤ) (Localization.Away h) ∧
         letI : Algebra (MvPolynomial σ ℤ) A := φ.toAlgebra
-        P₀.tensorEquivOfRelation P hφ (1 ⊗ₜ h) ∉ q := by
+        (Stacks.Algebra.Presentation.tensorEquivOfRelation P₀ P hφ (1 ⊗ₜ h)) ∉ q := by
   classical
   obtain ⟨d, hd, φ₀, hφ₀⟩ := exists_universalCoefficientSpecialization n P.relation
   let A₀ := MvPolynomial (LiftedVars.{u} n d) ℤ
@@ -236,7 +239,7 @@ theorem exists_universalChart_of_quasiFiniteAt {A B : Type u} [CommRing A] [Comm
     rw [Algebra.Presentation.naive_relation_apply, liftedPolynomial, MvPolynomial.map_map,
       RingHom.comp_assoc, RingEquiv.toRingHom_eq_coe, RingEquiv.symm_comp, RingHom.comp_id, hφ₀]
   let _ : Algebra A₀ A := φ.toAlgebra
-  let E := P₀.tensorEquivOfRelation P hφ
+  let E := (Stacks.Algebra.Presentation.tensorEquivOfRelation P₀ P hφ)
   -- the prime of `B₀` below `q`, at which `B₀` is quasi-finite over `A₀` by Stacks 00PP
   let q' : Ideal (A ⊗[A₀] B₀) := q.comap E.toRingHom
   let q₀ : Ideal B₀ := q'.comap Algebra.TensorProduct.includeRight.toRingHom
@@ -258,11 +261,12 @@ theorem exists_universalChart_of_quasiFiniteAt {A B : Type u} [CommRing A] [Comm
   have hdom : IsDomain (Localization.Away (r : B₀)) :=
     IsLocalization.isDomain_of_le_nonZeroDivisors (M := Submonoid.powers (r : B₀)) _ hle
   refine ⟨LiftedVars.{u} n d, B₀, inferInstance, inferInstance, P₀, φ, hφ, r, hdom, ?_, hqf,
-    P₀.syntomic_localizationAway r, hr⟩
-  rw [P₀.relationJacobiMatrix_det_eq]
+    (Stacks.Algebra.Presentation.syntomic_localizationAway P₀ r), hr⟩
+  rw [(Stacks.Algebra.Presentation.relationJacobiMatrix_det_eq P₀)]
   exact (map_ne_zero_iff _ (IsLocalization.injective (Localization.Away (r : B₀)) hle)).mpr
     (liftedJacobian_ne_zero.{u} n d)
 
 end AlgebraicGeometry
 
 end
+end Stacks

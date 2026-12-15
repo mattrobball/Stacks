@@ -35,19 +35,21 @@ closed points of `P` to closed points.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {K : Type u} [Field K] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of K))
-  (g : Y ⟶ Spec (.of K)) [LocallyOfFiniteType f] [LocallyOfFiniteType g]
+variable {K : Type u} [Field K] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K))
+  (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyOfFiniteType g]
 
 /-- A point of a scheme finite over a scheme with one point, such as the spectrum of a field, is
 closed. -/
-theorem isClosed_singleton_of_isFinite_of_subsingleton {S P : Scheme.{u}} [Subsingleton S]
-    (π : P ⟶ S) [IsFinite π] (t : P) : IsClosed ({t} : Set P) := by
+theorem isClosed_singleton_of_isFinite_of_subsingleton {S P : AlgebraicGeometry.Scheme.{u}} [Subsingleton S]
+    (π : P ⟶ S) [AlgebraicGeometry.IsFinite π] (t : P) : IsClosed ({t} : Set P) := by
   have hd := π.isDiscrete_preimage_singleton (π t)
   have huniv : π ⁻¹' {π t} = Set.univ := Set.eq_univ_of_forall fun s =>
     Subsingleton.elim (α := S) (π s) (π t)
@@ -61,32 +63,32 @@ theorem isClosed_singleton_of_isFinite_of_subsingleton {S P : Scheme.{u}} [Subsi
 immersion, finite over the field. -/
 private theorem isClosedImmersion_and_isFinite_fromSpecResidueField {x : X}
     (hx : IsClosed ({x} : Set X)) :
-    IsClosedImmersion (X.fromSpecResidueField x) ∧ IsFinite (X.fromSpecResidueField x ≫ f) := by
-  have := LocallyOfFiniteType.jacobsonSpace f
-  have := isClosed_singleton_iff_isClosedImmersion.mp hx
-  exact ⟨this, isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance⟩
+    AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) ∧ AlgebraicGeometry.IsFinite (X.fromSpecResidueField x ≫ f) := by
+  have := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
+  have := AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+  exact ⟨this, AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr inferInstance⟩
 
 /-- A point of `X ×_K Y` whose images in `X` and in `Y` are closed is closed. -/
 theorem isClosed_singleton_of_isClosed_singleton_fst_snd (z : ↥(pullback f g))
     (hx : IsClosed ({pullback.fst f g z} : Set X))
     (hy : IsClosed ({pullback.snd f g z} : Set Y)) : IsClosed ({z} : Set ↥(pullback f g)) := by
-  have : JacobsonSpace ↥(pullback f g) := LocallyOfFiniteType.jacobsonSpace (pullback.fst f g ≫ f)
+  have : JacobsonSpace ↥(pullback f g) := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace (pullback.fst f g ≫ f)
   let ix := X.fromSpecResidueField (pullback.fst f g z)
   let iy := Y.fromSpecResidueField (pullback.snd f g z)
   obtain ⟨_, _⟩ := isClosedImmersion_and_isFinite_fromSpecResidueField f hx
   obtain ⟨_, _⟩ := isClosedImmersion_and_isFinite_fromSpecResidueField g hy
   let m := pullback.map (ix ≫ f) (iy ≫ g) f g ix iy (𝟙 _) (by simp) (by simp)
   obtain ⟨t, htz⟩ : z ∈ Set.range m := by
-    rw [Scheme.Pullback.range_map]
-    exact ⟨by simp [ix, Scheme.range_fromSpecResidueField],
-      by simp [iy, Scheme.range_fromSpecResidueField]⟩
-  have : IsFinite (pullback.fst (ix ≫ f) (iy ≫ g)) :=
+    rw [AlgebraicGeometry.Scheme.Pullback.range_map]
+    exact ⟨by simp [ix, AlgebraicGeometry.Scheme.range_fromSpecResidueField],
+      by simp [iy, AlgebraicGeometry.Scheme.range_fromSpecResidueField]⟩
+  have : AlgebraicGeometry.IsFinite (pullback.fst (ix ≫ f) (iy ≫ g)) :=
     MorphismProperty.of_isPullback (IsPullback.of_hasPullback (ix ≫ f) (iy ≫ g)).flip
-      (inferInstanceAs (IsFinite (iy ≫ g)))
-  have : LocallyOfFiniteType (m ≫ pullback.fst f g ≫ f) := by
+      (inferInstanceAs (AlgebraicGeometry.IsFinite (iy ≫ g)))
+  have : AlgebraicGeometry.LocallyOfFiniteType (m ≫ pullback.fst f g ≫ f) := by
     rw [pullback.lift_fst_assoc]
     infer_instance
-  have : LocallyOfFiniteType m := locallyOfFiniteType_of_comp m (pullback.fst f g ≫ f)
+  have : AlgebraicGeometry.LocallyOfFiniteType m := AlgebraicGeometry.locallyOfFiniteType_of_comp m (pullback.fst f g ≫ f)
   rw [← htz]
   exact m.closedPoints_subset_preimage_closedPoints
     (isClosed_singleton_of_isFinite_of_subsingleton (pullback.fst (ix ≫ f) (iy ≫ g)) t)
@@ -96,10 +98,11 @@ for `X` and `Y` locally of finite type over a field `K`. -/
 theorem isClosed_singleton_pullback_iff (z : ↥(pullback f g)) :
     IsClosed ({z} : Set ↥(pullback f g)) ↔
       IsClosed ({pullback.fst f g z} : Set X) ∧ IsClosed ({pullback.snd f g z} : Set Y) := by
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
-  have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace g
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
+  have : JacobsonSpace Y := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace g
   exact ⟨fun hz => ⟨(pullback.fst f g).closedPoints_subset_preimage_closedPoints hz,
     (pullback.snd f g).closedPoints_subset_preimage_closedPoints hz⟩,
     fun ⟨hx, hy⟩ => isClosed_singleton_of_isClosed_singleton_fst_snd f g z hx hy⟩
 
 end AlgebraicGeometry
+end Stacks

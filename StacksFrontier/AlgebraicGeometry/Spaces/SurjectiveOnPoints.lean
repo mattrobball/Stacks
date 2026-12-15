@@ -51,17 +51,19 @@ stable under base change.
 * [Stacks Project, Tag 03MH](https://stacks.math.columbia.edu/tag/03MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] preservesLimitsOfShape_walkingCospan_toScheme
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Points of a represented presheaf -/
 
@@ -93,7 +95,7 @@ noncomputable def schemePointRepresentative (T : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj T) :
     FieldValuedPoint B S hS (yoneda.obj T) := by
   let Z := (BigFppfOver.toScheme B S hS).obj T
-  let hK : B.Contains (Spec (Z.residueField x)) :=
+  let hK : B.Contains (AlgebraicGeometry.Spec (Z.residueField x)) :=
     B.residueField_spec_contains T.left.property x
   let kobj : B.Schemes := B.obj hK
   let f : kobj ⟶ T.left :=
@@ -112,7 +114,7 @@ theorem schemePointRepresentative_point (T : BigFppfOver B S hS)
   change (B.inclusion.map (B.inclusion.preimage (X := kobj) (Y := T.left)
     (Z.fromSpecResidueField x))) _ = x
   rw [B.inclusion.map_preimage]
-  exact Scheme.fromSpecResidueField_apply x _
+  exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
 
 /-- The canonical representative above the image of a field-valued point represents the same
 point of the presheaf. -/
@@ -127,7 +129,7 @@ theorem schemePointRepresentative_class (U : BigFppfOver B S hS)
   let hp := toSchemeFieldValuedPoint B S hS U p
   have hpx : hp.point = x := rfl
   have hcx : (AlgebraicGeometry.FieldValuedPoint.canonical X x).point = x :=
-    Scheme.fromSpecResidueField_apply x _
+    AlgebraicGeometry.Scheme.fromSpecResidueField_apply x _
   obtain ⟨φ, hφ, -⟩ :=
     (AlgebraicGeometry.FieldValuedPoint.canonical_isSmallest x) hp (hpx.trans hcx.symm)
   let q := schemePointRepresentative B S hS U x
@@ -139,7 +141,7 @@ theorem schemePointRepresentative_class (U : BigFppfOver B S hS)
     rw [B.inclusion.map_preimage]
   let φ' : B.inclusion.obj (p.siteObject B S hS (yoneda.obj U)).left ⟶
       B.inclusion.obj (q.siteObject B S hS (yoneda.obj U)).left := by
-    change Spec (.of p.carrier) ⟶ Spec (.of q.carrier)
+    change AlgebraicGeometry.Spec (.of p.carrier) ⟶ AlgebraicGeometry.Spec (.of q.carrier)
     exact φ
   let fbase : (p.siteObject B S hS (yoneda.obj U)).left ⟶
       (q.siteObject B S hS (yoneda.obj U)).left := B.inclusion.preimage φ'
@@ -192,7 +194,7 @@ theorem jointlySurjective_yoneda_of_scheme {I : Type v} {T : BigFppfOver B S hS}
 /-- A morphism of presheaves on the big fppf site of `S` which is surjective after every
 represented base change is surjective on points. -/
 theorem isSurjective_of_presheafSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
-    (hf : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsSurjective B S hS f := by
   intro y
@@ -200,10 +202,10 @@ theorem isSurjective_of_presheafSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
   set A : BigFppfOver B S hS := FieldValuedPoint.siteObject B S hS G q
   set g : yoneda.obj A ⟶ G := yonedaEquiv.symm q.value with hg
   have hgv : yonedaEquiv g = q.value := by rw [hg, Equiv.apply_symm_apply]
-  have hsurj : Surjective ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g)) :=
+  have hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g)) :=
     hf.property_snd g
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj A) :=
-    inferInstanceAs (Nonempty (Spec (CommRingCat.of q.carrier)))
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   obtain ⟨z, -⟩ := hsurj.surj (Classical.arbitrary _)
   obtain ⟨Ω, instΩ, hΩ, ρ, -⟩ :=
     exists_fieldSpec_at_point B (hf.rep.pullback g).left.property z
@@ -229,9 +231,9 @@ theorem isSurjective_of_presheafSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
 surjective on points is surjective after every represented base change. -/
 theorem presheafSurjective_of_isSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hrep : yoneda.relativelyRepresentable f) (hf : IsSurjective B S hS f) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
-  have : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  have : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hrep fun a g => ?_
@@ -252,7 +254,7 @@ theorem presheafSurjective_of_isSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
         G.map α.op (f.app (Opposite.op Wm) v) = val ∧
         G.map β.op (yonedaEquiv (yoneda.map σ ≫ g)) = val :=
     ⟨_, _, m.value, hrm.choose, hrp.choose, r.value,
-      inferInstanceAs (Nonempty (Spec (CommRingCat.of r.carrier))),
+      inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of r.carrier))),
       hrm.choose_spec, hrp.choose_spec⟩
   have hA : yonedaEquiv (yonedaEquiv.symm (F.map α.op v) ≫ f) = val := by
     rwa [yonedaEquiv_comp, Equiv.apply_symm_apply, NatTrans.naturality_apply]
@@ -271,7 +273,7 @@ theorem presheafSurjective_of_isSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
     rfl
   refine ⟨(BigFppfOver.toScheme B S hS).map
     (hrep.lift (yonedaEquiv.symm (F.map α.op v)) (β ≫ σ) hsq) t, ?_⟩
-  rw [← Scheme.Hom.comp_apply, hcomp, Scheme.Hom.comp_apply, hρ]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp, AlgebraicGeometry.Scheme.Hom.comp_apply, hρ]
 
 /-! ### Tags 03MD and 03H5 -/
 
@@ -281,7 +283,7 @@ induced map on points is surjective. -/
 theorem presheafSurjective_iff_isSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (_hF : IsAlgebraicSpace B S hS F) (_hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     (hrep : yoneda.relativelyRepresentable f) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔ IsSurjective B S hS f :=
   ⟨isSurjective_of_presheafSurjective B S hS f,
     presheafSurjective_of_isSurjective B S hS f hrep⟩
@@ -292,7 +294,7 @@ induced map on points is surjective. -/
 @[stacks 03H5]
 theorem presheafSurjective_iff_isSurjective_yoneda (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ F) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔ IsSurjective B S hS f :=
   ⟨isSurjective_of_presheafSurjective B S hS f,
     presheafSurjective_of_isSurjective B S hS f (hF.diagonal_representable.of_diag f)⟩
@@ -304,7 +306,7 @@ theorem surjective_iff_pointsMap_surjective
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (f : F ⟶ G) (hf : yoneda.relativelyRepresentable f) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔
       Function.Surjective (pointsMap B S hS F f) :=
   presheafSurjective_iff_isSurjective B S hS hF hG f hf
@@ -315,7 +317,7 @@ theorem surjective_iff_surjective_pointsMap
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ F) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f ↔
       Function.Surjective (pointsMap B S hS (yoneda.obj T) f) :=
   presheafSurjective_iff_isSurjective_yoneda B S hS F hF T f
@@ -326,7 +328,7 @@ theorem surjective_iff_surjective_pointsMap
 schemes, is stable under base change in the big fppf site over `S`. -/
 private instance surjectiveProperty_isStableUnderBaseChange :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   ⟨by
     intro X Y Y' Z f g f' g' hs hg
@@ -337,13 +339,13 @@ private instance surjectiveProperty_isStableUnderBaseChange :
 change exactly when it is surjective on the points of the represented presheaves. -/
 theorem surjective_yonedaMap_iff_surjective_pointsMap {U V : BigFppfOver B S hS} (h : U ⟶ V) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map h) ↔
       Function.Surjective (pointsMap B S hS (yoneda.obj U) (yoneda.map h)) := by
   have : HasPullbacks (BigFppfOver B S hS) := inferInstance
   refine (MorphismProperty.relative_map_iff (F := yoneda)
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).trans ?_
   refine (AlgebraicGeometry.surjective_iff ((BigFppfOver.toScheme B S hS).map h)).trans ?_
   constructor
@@ -365,7 +367,7 @@ theorem isSurjective_yoneda_map {U V : BigFppfOver B S hS} (h : U ⟶ V)
   (surjective_yonedaMap_iff_surjective_pointsMap B S hS h).mp
     ((MorphismProperty.relative_map_iff (F := yoneda)
       (P := MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))).mpr hh)
 
 /-- A base change of a morphism of algebraic spaces surjective on points is surjective on
@@ -383,3 +385,4 @@ theorem isSurjective_of_isPullback {W Z X Y : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

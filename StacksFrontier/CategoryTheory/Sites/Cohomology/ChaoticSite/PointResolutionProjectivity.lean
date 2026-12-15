@@ -82,16 +82,16 @@ theorem projective_restrict_freeYoneda {U : CosimplicialObject C} (hU : IsPointR
   obtain ⟨a, ha⟩ := hU W
   let T : Type u ⥤ D := sigmaConst.obj P
   have hobj : ∀ m : SimplexCategoryᵒᵖ, Projective (((U.op ⋙ yoneda.obj W) ⋙ T).obj m) :=
-    fun m ↦ projective_sigma (X := fun _ : (U.op ⋙ yoneda.obj W).obj m ↦ P)
+    fun m ↦ CategoryTheory.Limits.projective_sigma (X := fun _ : (U.op ⋙ yoneda.obj W).obj m ↦ P)
   have hpt : Projective (T.obj PUnit.{u + 1}) :=
-    projective_sigma (X := fun _ : PUnit.{u + 1} ↦ P)
+    CategoryTheory.Limits.projective_sigma (X := fun _ : PUnit.{u + 1} ↦ P)
   let e : (Functor.const SimplexCategoryᵒᵖ).obj PUnit.{u + 1} ⋙ T ≅
       (SimplicialObject.const D).obj (T.obj PUnit.{u + 1}) :=
     NatIso.ofComponents (fun _ ↦ Iso.refl _)
-  exact SimplicialObject.projective_of_homotopyEquivalence_const
+  exact CategoryTheory.SimplicialObject.projective_of_homotopyEquivalence_const
     ((U.op ⋙ yoneda.obj W) ⋙ T) (T.obj PUnit.{u + 1}) (Functor.whiskerRight a T ≫ e.hom)
-    (SimplicialObject.homotopyEquivalences_comp_iso
-      (SimplicialObject.homotopyEquivalences_whiskerRight T ha) e)
+    (CategoryTheory.SimplicialObject.homotopyEquivalences_comp_iso
+      (CategoryTheory.SimplicialObject.homotopyEquivalences_whiskerRight T ha) e)
 
 section Presentation
 
@@ -111,7 +111,7 @@ def freeYonedaPresentation : freeYonedaPresentationSrc Z ⟶ Z :=
 
 /-- **A coproduct of free diagrams on projective covers is projective.** -/
 instance projective_freeYonedaPresentationSrc : Projective (freeYonedaPresentationSrc Z) :=
-  projective_sigma
+  CategoryTheory.Limits.projective_sigma
     (X := fun W : C ↦ Presheaf.freeYoneda W (Projective.over (Z.obj (op W))))
 
 /-- **Every diagram is a quotient of a coproduct of free diagrams on projective covers.** At the
@@ -150,7 +150,7 @@ theorem preservesProjectiveObjects_restrictAlongPointResolution [EnoughProjectiv
         (r.obj (Presheaf.freeYoneda W (Projective.over (Z.obj (op W))))) :=
       fun W ↦ projective_restrict_freeYoneda hU W _
     exact Projective.of_iso (PreservesCoproduct.iso r
-      (fun W : C ↦ Presheaf.freeYoneda W (Projective.over (Z.obj (op W))))).symm projective_sigma
+      (fun W : C ↦ Presheaf.freeYoneda W (Projective.over (Z.obj (op W))))).symm CategoryTheory.Limits.projective_sigma
   exact Retract.projective
     { i := r.map (Projective.factorThru (𝟙 Z) (freeYonedaPresentation Z))
       r := r.map (freeYonedaPresentation Z)

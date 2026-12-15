@@ -65,7 +65,7 @@ theorem exists_algebraization_of_tower :
     ∃ (X : Scheme.{u}) (g : X ⟶ Spec (limit T.R)) (ℒ : X.Modules) (_ : IsInvertibleModule X ℒ)
       (j : ∀ n : ℕ, T.X n ⟶ X) (hj : ∀ n : ℕ, T.i n ≫ j (n + 1) = j n)
       (e : ∀ n : ℕ, (Scheme.Modules.pullback (j n)).obj ℒ ⟶ T.L n),
-      IsProper g ∧ Flat g ∧ _root_.AlgebraicGeometry.FinitePresentation g ∧ IsAmple X ℒ ∧
+      IsProper g ∧ Flat g ∧ AlgebraicGeometry.FinitePresentation g ∧ IsAmple X ℒ ∧
       (∀ n : ℕ, IsPullback (j n) (T.f n) g (Spec.map (limit.π T.R (op n)))) ∧
       (∀ n : ℕ, IsIso (e n)) ∧
       ∀ n : ℕ, (Scheme.Modules.pullbackComp (T.i n) (j (n + 1))).hom.app ℒ ≫
@@ -123,12 +123,12 @@ theorem exists_algebraization (R : ℕᵒᵖ ⥤ CommRingCat.{u})
     (L : ∀ n : ℕ, (X n).Modules) [hL : ∀ n : ℕ, IsInvertibleModule (X n) (L n)]
     (φ : ∀ n : ℕ, (Scheme.Modules.pullback (i n)).obj (L (n + 1)) ≅ L n)
     [hproper : ∀ n : ℕ, IsProper (f n)] [hflat : ∀ n : ℕ, Flat (f n)]
-    (hfp : ∀ n : ℕ, _root_.AlgebraicGeometry.FinitePresentation (f n))
+    (hfp : ∀ n : ℕ, AlgebraicGeometry.FinitePresentation (f n))
     (hample : IsAmple (X 0) (L 0)) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (limit R)) (ℒ : Y.Modules) (_ : IsInvertibleModule Y ℒ)
       (j : ∀ n : ℕ, X n ⟶ Y) (hj : ∀ n : ℕ, i n ≫ j (n + 1) = j n)
       (e : ∀ n : ℕ, (Scheme.Modules.pullback (j n)).obj ℒ ⟶ L n),
-      IsProper g ∧ Flat g ∧ _root_.AlgebraicGeometry.FinitePresentation g ∧ IsAmple Y ℒ ∧
+      IsProper g ∧ Flat g ∧ AlgebraicGeometry.FinitePresentation g ∧ IsAmple Y ℒ ∧
       (∀ n : ℕ, IsPullback (j n) (f n) g (Spec.map (limit.π R (op n)))) ∧
       (∀ n : ℕ, IsIso (e n)) ∧
       ∀ n : ℕ, (Scheme.Modules.pullbackComp (i n) (j (n + 1))).hom.app ℒ ≫

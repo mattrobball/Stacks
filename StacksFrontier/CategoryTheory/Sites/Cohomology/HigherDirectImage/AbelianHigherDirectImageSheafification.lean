@@ -145,9 +145,9 @@ in the sheaf. -/
 def rightDerivedPushforwardIso (p : ℕ) :
     (u.sheafPushforwardContinuous A J K).rightDerived p ≅
       (pushforwardCohomologyPresheaf (K := K) A u).rightDerived p ⋙ presheafToSheaf J A :=
-  (Functor.rightDerivedIsoOfNatIso
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (pushforwardCohomologyPresheafCompSheafification A u) p).symm ≪≫
-    Functor.rightDerivedCompIso (pushforwardCohomologyPresheaf (K := K) A u)
+    CategoryTheory.Functor.rightDerivedCompIso (pushforwardCohomologyPresheaf (K := K) A u)
       (presheafToSheaf J A) p
 
 /-- **The cohomology presheaf computes cohomology over `u(V)`.** The value at `V` of the `p`-th
@@ -164,7 +164,7 @@ def pushforwardCohomologyPresheafEvaluationIso (p : ℕ) (V : D) :
         (evaluation Dᵒᵖ A).obj (op V) :=
   letI : ((evaluation Dᵒᵖ A).obj (op V)).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  Functor.rightDerivedCompIso (pushforwardCohomologyPresheaf (K := K) A u)
+  CategoryTheory.Functor.rightDerivedCompIso (pushforwardCohomologyPresheaf (K := K) A u)
     ((evaluation Dᵒᵖ A).obj (op V)) p
 
 end Pushforward

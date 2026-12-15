@@ -59,7 +59,8 @@ are supplied from local finite presentation by
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits
 
 universe u
 
@@ -206,7 +207,7 @@ private theorem flatAt_chartSpecMap_iff {X Y : Scheme.{u}} {P A : Type u}
 
 section FiberFlatness
 
-open IsLocalRing Algebra.TensorProduct TensorProduct
+open _root_.IsLocalRing _root_.Algebra.TensorProduct _root_.TensorProduct
 
 section FiberLocalization
 
@@ -217,7 +218,7 @@ end FiberLocalization
 
 section Core
 
-open Localization.AtPrime
+open _root_.Localization.AtPrime
 
 variable {R T : Type*} [CommRing R] [CommRing T] [Algebra R T] {σ : Type*} [Finite σ]
   [Algebra (MvPolynomial σ R) T] [IsScalarTower R (MvPolynomial σ R) T]
@@ -1037,3 +1038,4 @@ public theorem isCohenMacaulayAt_tfae {X S : Scheme.{u}} (f : X ⟶ S)
   tfae_finish
 
 end AlgebraicGeometry
+end Stacks

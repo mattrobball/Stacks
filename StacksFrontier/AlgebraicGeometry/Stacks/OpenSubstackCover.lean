@@ -95,11 +95,13 @@ under isomorphism.
 * [Stacks Project, Tag 05UQ](https://stacks.math.columbia.edu/tag/05UQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -131,10 +133,11 @@ theorem Fiber.hom_eq_of_objectProperty_fiber_isThin (p : 𝒳 ⥤ 𝒮) {P : Obj
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A family of open substacks of an algebraic stack `𝒳` *covers* `𝒳` when every object of every
 fibre of `𝒳` restricts, over the members of some covering sieve of the fppf topology, into one of
@@ -150,7 +153,7 @@ def IsOpenSubstackCover (𝒳 : AlgebraicStacks.{u, w} B S hS) {I : Type*}
   haveI : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   ∀ (T : BigFppfOver B S hS) (x : 𝒳.val.val.p.Fiber T),
     ∃ R ∈ BigFppfOver.topology B S hS T, ∀ ⦃V : BigFppfOver B S hS⦄ (f : V ⟶ T), R f →
-      ∃ i, (𝒰 i).property (Functor.pullbackFiber 𝒳.val.val.p x f).val
+      ∃ i, (𝒰 i).property (CategoryTheory.Functor.pullbackFiber 𝒳.val.val.p x f).val
 
 /-- The fibres of an open substack of `𝒳` which is representable by an algebraic space are thin.
 
@@ -186,11 +189,11 @@ theorem eq_id_of_isOpenSubstackCover (𝒳 : AlgebraicStacks.{u, w} B S hS) {I :
     γ = 𝟙 y := by
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   obtain ⟨R, hR, hRmem⟩ := hcover T y
-  refine Functor.eq_of_pullbackFiberHom_locally_eq 𝒳.val.val.p
+  refine CategoryTheory.Functor.eq_of_pullbackFiberHom_locally_eq 𝒳.val.val.p
     ((isStack_of_isAlgebraicStack B S hS 𝒳.property).isMorSheaf T y y) hR fun V f hf ↦ ?_
-  rw [Functor.pullbackFiberHom_id]
+  rw [CategoryTheory.Functor.pullbackFiberHom_id]
   obtain ⟨i, hi⟩ := hRmem f hf
-  exact Functor.Fiber.hom_eq_of_objectProperty_fiber_isThin 𝒳.val.val.p
+  exact CategoryTheory.Functor.Fiber.hom_eq_of_objectProperty_fiber_isThin 𝒳.val.val.p
     (fiber_isThin_of_isRepresentableByAlgebraicSpace_openSubstack (𝒰 i) (hspace i)) hi hi _ _
 
 /-- **The first step of the proof of Stacks 05WE.** An algebraic stack covered by open substacks
@@ -205,7 +208,7 @@ theorem isStackInSetoids_of_isOpenSubstackCover (𝒳 : AlgebraicStacks.{u, w} B
     (𝒰 : I → OpenSubstack 𝒳) (hcover : IsOpenSubstackCover 𝒳 𝒰)
     (hspace : ∀ i, IsRepresentableByAlgebraicSpace B S hS
       (fullSubcategoryAlgebraicStack 𝒳 (𝒰 i).property (𝒰 i).isAlgebraic).val) :
-    𝒳.val.val.p.IsStackInSetoids (BigFppfOver.topology B S hS) where
+    (CategoryTheory.Functor.IsStackInSetoids 𝒳.val.val.p (BigFppfOver.topology B S hS)) where
   isStack := isStack_of_isAlgebraicStack B S hS 𝒳.property
   fiber_isGroupoid := 𝒳.val.isFiberedInGroupoids.fiber_isGroupoid
   fiber_isThin T y y' := by
@@ -236,3 +239,4 @@ theorem isRepresentableByAlgebraicSpace_of_isOpenSubstackCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -154,7 +154,7 @@ natural. -/
 noncomputable def homFreeAbelianSheafComplexFunctorIsoSectionsComplexFunctor
     (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{max u v w}] {X : C}
     (K : SimplicialObject (FormalCoproduct.{w} (Over X))) :
-    freeAbelianSheafHomCx J (associatedAugmentedSimplicialPresheafOver.{w} K) ≅
+    CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J (associatedAugmentedSimplicialPresheafOver.{w} K) ≅
       sectionsComplexFunctor J K := by
   refine NatIso.ofComponents
     (fun F ↦ (sectionsComplexIsoHomFreeAbelianSheafComplex J K F).symm) ?_
@@ -184,7 +184,7 @@ noncomputable abbrev sectionsComplexFunctorIsoHomFreeAbelianSheafComplexFunctor
     (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{max u v w}] {X : C}
     (K : SimplicialObject (FormalCoproduct.{w} (Over X))) :
     sectionsComplexFunctor J K ≅
-      freeAbelianSheafHomCx J (associatedAugmentedSimplicialPresheafOver.{w} K) :=
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J (associatedAugmentedSimplicialPresheafOver.{w} K) :=
   (homFreeAbelianSheafComplexFunctorIsoSectionsComplexFunctor J K).symm
 
 end SectionsOver
@@ -217,7 +217,7 @@ instance hypercoverCochainIntFunctor_additive :
 hypercovering cochain complex functor of [Stacks, Tag 01GY]. -/
 noncomputable def homFreeAbelianSheafComplexFunctorIsoHypercoverCochain
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}] :
-    freeAbelianSheafHomCx J.toGrothendieck
+    CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J.toGrothendieck
         (associatedAugmentedSimplicialPresheafOver.{w} K) ≅
       hypercoverCochainNatFunctor.{w} J X K :=
   SectionsOver.homFreeAbelianSheafComplexFunctorIsoSectionsComplexFunctor J.toGrothendieck K
@@ -227,7 +227,7 @@ complex functor of [Stacks, Tag 01GY] to the Hom complex out of the free abelian
 noncomputable abbrev hypercoverCochainIsoHomFreeAbelianSheafComplexFunctor
     [HasSheafify J.toGrothendieck AddCommGrpCat.{max u v w}] :
     hypercoverCochainNatFunctor.{w} J X K ≅
-      freeAbelianSheafHomCx J.toGrothendieck
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafHomCx J.toGrothendieck
         (associatedAugmentedSimplicialPresheafOver.{w} K) :=
   (homFreeAbelianSheafComplexFunctorIsoHypercoverCochain J X K).symm
 
@@ -268,7 +268,7 @@ noncomputable def evaluationIsoFreeAbelianSheafSections (J : GrothendieckTopolog
     (K : SimplicialObject (FormalCoproduct.{w} (Over X))) :
     sheafToPresheaf J AddCommGrpCat.{max u v w} ⋙
         (evaluation Cᵒᵖ AddCommGrpCat.{max u v w}).obj (op X) ≅
-      freeAbelianSheafSections J (associatedAugmentedSimplicialPresheafOver.{w} K) := by
+      CategoryTheory.SimplicialObject.Augmented.freeAbelianSheafSections J (associatedAugmentedSimplicialPresheafOver.{w} K) := by
   refine (NatIso.ofComponents (fun F ↦ (((sheafificationAdjunction J
       AddCommGrpCat.{max u v w}).homAddEquiv
         (uliftYoneda.{max u w}.obj X ⋙ AddCommGrpCat.free.{max u v w}) F).trans

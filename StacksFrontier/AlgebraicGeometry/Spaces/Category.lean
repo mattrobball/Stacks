@@ -130,9 +130,10 @@ take it from there directly.
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
@@ -141,6 +142,7 @@ namespace CategoryTheory
 /-! ### Diagonals of fibre products -/
 
 namespace MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type u} [Category.{v} C] [Limits.HasTerminal C] [Limits.HasBinaryProducts C]
   [Limits.HasPullbacks C]
@@ -170,19 +172,20 @@ theorem diag_pullback (P : MorphismProperty C) [P.IsMultiplicative] [P.IsStableU
   have hmd : P.diagonal m := by
     rw [MorphismProperty.diagonal_iff]
     exact P.of_isIso _
-  refine (P.diag_iff_diagonal_terminal _).mpr ?_
+  refine ((CategoryTheory.MorphismProperty.diag_iff_diagonal_terminal P _)).mpr ?_
   rw [show terminal.from (pullback f g)
       = m ≫ (pullback.fst (terminal.from X) (terminal.from Y) ≫ terminal.from X) from
     terminal.hom_ext _ _]
   exact P.diagonal.comp_mem _ _ hmd (P.diagonal.comp_mem _ _
-    (P.diagonal.pullback_fst _ _ ((P.diag_iff_diagonal_terminal Y).mp hY))
-    ((P.diag_iff_diagonal_terminal X).mp hX))
+    (P.diagonal.pullback_fst _ _ (((CategoryTheory.MorphismProperty.diag_iff_diagonal_terminal P Y)).mp hY))
+    (((CategoryTheory.MorphismProperty.diag_iff_diagonal_terminal P X)).mp hX))
 
 end MorphismProperty
 
 /-! ### Initial objects of a slice category -/
 
 namespace Over
+open scoped _root_.CategoryTheory.Over
 
 /-- An object of a slice category whose underlying object is initial is itself initial. -/
 noncomputable def isInitialOfIsInitialLeft {C : Type*} [Category C] {T : C} {Y : Over T}
@@ -197,6 +200,7 @@ end Over
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Initial objects of a big fppf site -/
 
@@ -213,7 +217,7 @@ noncomputable def isInitial_schemeBelow (B : BigFppfSite.{u}) {X : B.Schemes}
 
 /-- A property of morphisms of the big fppf site which holds for all isomorphisms is inherited,
 in the sense of `CategoryTheory.MorphismProperty.presheaf`, by any isomorphism of presheaves. -/
-private theorem presheaf_of_isIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+private theorem presheaf_of_isIso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (BigFppfOver B S hS))
     (hP : ∀ ⦃X Y⦄ (f : X ⟶ Y), IsIso f → P f) {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (e : X ⟶ Y) [IsIso e] : P.presheaf e := by
@@ -225,7 +229,7 @@ private theorem presheaf_of_isIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B
 /-- A property of morphisms of the big fppf site of `S` which holds for all isomorphisms is
 inherited, in the sense of `CategoryTheory.MorphismProperty.presheaf`, by the identity of a
 representable presheaf. -/
-theorem presheaf_id_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem presheaf_id_of_iso (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (BigFppfOver B S hS))
     (hP : ∀ ⦃X Y⦄ (f : X ⟶ Y), IsIso f → P f) (T : BigFppfOver B S hS) :
     P.presheaf (𝟙 (yoneda.obj T)) :=
@@ -234,7 +238,7 @@ theorem presheaf_id_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contai
 /-- **Stacks 025Z.** The representable presheaf of a scheme over `S` is an algebraic space
 over `S`. -/
 @[stacks 025Z]
-theorem isAlgebraicSpace_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem isAlgebraicSpace_yoneda (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS) : IsAlgebraicSpace B S hS (yoneda.obj T) := by
   let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
   let _ : (BigFppfOver.topology B S hS).Subcanonical := inferInstance
@@ -263,7 +267,7 @@ theorem isAlgebraicSpace_yoneda (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.C
 the full subcategory of presheaves on the big fppf site of `S` whose objects are algebraic
 spaces over `S`. -/
 @[stacks 02X2 "the category of algebraic spaces over the base"]
-abbrev AlgebraicSpaces (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :=
+abbrev AlgebraicSpaces (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :=
   ObjectProperty.FullSubcategory
     (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F)
 
@@ -273,7 +277,7 @@ packaged as an object of `AlgebraicGeometry.AlgebraicSpaces`.
 The canonical home for this one-line wrapper: it sits beside
 `AlgebraicGeometry.isAlgebraicSpace_yoneda`, which every consumer of the wrapper already uses,
 so no consumer needs a new import. -/
-public noncomputable abbrev yonedaSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
+public noncomputable abbrev yonedaSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (T : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
   ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
 
@@ -281,7 +285,7 @@ public noncomputable abbrev yonedaSpace (B : BigFppfSite.{u}) (S : Scheme.{u})
 algebraic spaces over `S'` endowed with a morphism to the representable algebraic space of
 `S`. -/
 @[stacks 04SG "the category of algebraic spaces with a morphism to the smaller base"]
-abbrev SpacesOverSmallerBase (B : BigFppfSite.{u}) (S S' : Scheme.{u})
+abbrev SpacesOverSmallerBase (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (hS' : B.Contains S') (g : B.obj hS ⟶ B.obj hS') :=
   ObjectProperty.FullSubcategory
     (fun X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S' hS')ᵒᵖ ⥤ Type u) =>
@@ -289,7 +293,7 @@ abbrev SpacesOverSmallerBase (B : BigFppfSite.{u}) (S S' : Scheme.{u})
 
 /-- The structural morphism to `U` of an algebraic space over `U`, read as a morphism of
 algebraic spaces over `S`. -/
-abbrev algebraicSpaceMap (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev algebraicSpaceMap (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (Fy : SpacesOverSmallerBase B U.left.obj S U.left.property hS U.hom) :
     (⟨Fy.obj.left, Fy.property⟩ : AlgebraicSpaces B S hS) ⟶
@@ -301,21 +305,21 @@ abbrev algebraicSpaceMap (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
 
 section FibreProduct
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! #### Structural properties of the representable surjective and étale properties -/
 
 /-- Surjective morphisms of schemes are stable under composition. -/
 @[ega "I 2.2.7"]
 private instance surjectiveIsStableUnderComposition : MorphismProperty.IsStableUnderComposition
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Morphisms of the big fppf site of `S` with surjective underlying scheme morphism are
 stable under composition. -/
 public instance siteSurjectiveIsStableUnderComposition :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.inverseImage _
 
@@ -323,7 +327,7 @@ public instance siteSurjectiveIsStableUnderComposition :
 under composition. -/
 public instance siteEtaleIsStableUnderComposition :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.inverseImage _
 
@@ -331,7 +335,7 @@ public instance siteEtaleIsStableUnderComposition :
 of `S` is stable under base change. -/
 private instance presheafSurjectiveIsStableUnderBaseChange :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -339,7 +343,7 @@ private instance presheafSurjectiveIsStableUnderBaseChange :
 is stable under base change. -/
 private instance presheafEtaleIsStableUnderBaseChange :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -353,9 +357,9 @@ theorem isAlgebraicSpace_pullback {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hH : IsAlgebraicSpace B S hS H) :
     IsAlgebraicSpace B S hS (pullback f g) where
   isSheaf :=
-    Presheaf.isSheaf_pullback _ f g hF.isSheaf hG.isSheaf hH.isSheaf
+    CategoryTheory.Presheaf.isSheaf_pullback _ f g hF.isSheaf hG.isSheaf hH.isSheaf
   diagonal_representable :=
-    MorphismProperty.diag_pullback yoneda.relativelyRepresentable f g
+    CategoryTheory.MorphismProperty.diag_pullback yoneda.relativelyRepresentable f g
       hF.diagonal_representable hG.diagonal_representable
   exists_atlas := by
     obtain ⟨U, a, haS, haE⟩ := hF.exists_atlas
@@ -376,7 +380,7 @@ namespace Space
 /-- An isomorphism of presheaves on the big fppf site of `S` is an étale chart: every
 represented base change of it is an isomorphism of schemes, hence étale. -/
 theorem presheaf_etale_of_iso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X ≅ Y) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf e.hom := by
   refine presheaf_of_isIso B S hS _ (fun X Y f _ => ?_) e.hom
   dsimp only [MorphismProperty.inverseImage]
@@ -384,7 +388,7 @@ theorem presheaf_etale_of_iso {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e :
 
 /-- The algebraic space over `S` represented by an object of the big fppf site of `S`: its
 underlying presheaf is syntactically the presheaf the scheme represents. -/
-abbrev representedAlgebraicSpace (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev representedAlgebraicSpace (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS) : AlgebraicSpaces B S hS :=
   ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
 
@@ -440,3 +444,4 @@ end FibreProduct
 end AlgebraicGeometry
 
 end
+end Stacks

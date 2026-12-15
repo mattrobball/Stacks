@@ -11,11 +11,13 @@ Declarations extending `StacksFrontier.CategoryTheory.Adjunction.UniqueComp`
 (`leftAdjointUniq_symm_trans_leftAdjointUniq_ofNatIsoRight`), kept in their own module.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory CategoryTheory.Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ C₃ : Type*} [Category* C₀] [Category* C₁] [Category* C₂] [Category* C₃]
 
@@ -31,6 +33,7 @@ variable {CX : Type u₁} [Category.{v₁} CX] {DX : Type u₂} [Category.{v₂}
 end CategoryTheory
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {C₀ C₁ C₂ : Type*} [Category* C₀] [Category* C₁] [Category* C₂]
   {F₀₁ : C₀ ⥤ C₁} {F₁₂ : C₁ ⥤ C₂} {Fc Ft : C₀ ⥤ C₂}
@@ -46,7 +49,7 @@ theorem leftAdjointUniq_symm_trans_leftAdjointUniq_ofNatIsoRight (adj₀₁ : F�
     (T : Gc ≅ Gt) :
     ((adjc.ofNatIsoRight PC).leftAdjointUniq (adj₀₁.comp adj₁₂)).symm ≪≫
         adjc.leftAdjointUniq (adjt.ofNatIsoRight T.symm) =
-      leftAdjointCompIso adj₀₁ adj₁₂ adjt (PC.symm ≪≫ T) := by
+      Adjunction.leftAdjointCompIso adj₀₁ adj₁₂ adjt (PC.symm ≪≫ T) := by
   refine Iso.ext ((conjugateEquiv adjt (adj₀₁.comp adj₁₂)).injective ?_)
   rw [Iso.trans_hom, Iso.symm_hom, ← conjugateEquiv_comp adjt adjc (adj₀₁.comp adj₁₂)]
   have key : ∀ {L₁ L₂ : C₀ ⥤ C₂} {R₁ R₂ : C₂ ⥤ C₀} (a : L₁ ⊣ R₁) (b : L₂ ⊣ R₂) (e : L₁ ≅ L₂)
@@ -58,13 +61,14 @@ theorem leftAdjointUniq_symm_trans_leftAdjointUniq_ofNatIsoRight (adj₀₁ : F�
   have hi : (adjc.leftAdjointUniq (adjt.ofNatIsoRight T.symm)).hom =
       ((adjt.ofNatIsoRight T.symm).leftAdjointUniq adjc).inv := by
     ext K
-    exact (leftAdjointUniq_inv_app _ _ K).symm
+    exact (Adjunction.leftAdjointUniq_inv_app _ _ K).symm
   rw [key adjc (adj₀₁.comp adj₁₂) _ PC
       (Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _), hi,
     key adjt adjc _ T.symm
       (Stacks.CategoryTheory.conjugateEquiv_leftAdjointUniq_ofNatIsoRight_hom _ _ _)]
-  simp [leftAdjointCompIso]
+  simp [Adjunction.leftAdjointCompIso]
 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

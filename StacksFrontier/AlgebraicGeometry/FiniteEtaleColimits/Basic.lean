@@ -91,25 +91,25 @@ namespace Stacks.FundamentalGroup
 /-- A finite étale cover of `X` is affine over `X`: the forgetful functor from the finite étale
 covers of `X` to the schemes affine over `X`. -/
 def affineOfFiniteEtale (X : Scheme.{u}) :
-    FiniteEtaleOver X ⥤ AffineOver X :=
-  (IsAffineHomOver X).lift (MorphismProperty.Over.forget finiteEtale ⊤ X) fun Y ↦ by
+    AlgebraicGeometry.FiniteEtaleOver X ⥤ AlgebraicGeometry.AffineOver X :=
+  (AlgebraicGeometry.IsAffineHomOver X).lift (MorphismProperty.Over.forget AlgebraicGeometry.finiteEtale ⊤ X) fun Y ↦ by
     have : IsFinite Y.hom := Y.prop.1
     exact inferInstanceAs (IsAffineHom Y.hom)
 
 /-- The forgetful functor to the schemes affine over `X` is full. -/
 instance full_affineOfFiniteEtale (X : Scheme.{u}) : (affineOfFiniteEtale X).Full :=
-  inferInstanceAs (((IsAffineHomOver X).lift
-    (MorphismProperty.Over.forget finiteEtale ⊤ X) _).Full)
+  inferInstanceAs (((AlgebraicGeometry.IsAffineHomOver X).lift
+    (MorphismProperty.Over.forget AlgebraicGeometry.finiteEtale ⊤ X) _).Full)
 
 /-- The forgetful functor to the schemes affine over `X` is faithful. -/
 instance faithful_affineOfFiniteEtale (X : Scheme.{u}) : (affineOfFiniteEtale X).Faithful :=
-  inferInstanceAs (((IsAffineHomOver X).lift
-    (MorphismProperty.Over.forget finiteEtale ⊤ X) _).Faithful)
+  inferInstanceAs (((AlgebraicGeometry.IsAffineHomOver X).lift
+    (MorphismProperty.Over.forget AlgebraicGeometry.finiteEtale ⊤ X) _).Faithful)
 
 /-- The contravariant functor `Y ↦ Y_* 𝒪` from the finite étale covers of `X` to the
 quasi-coherent `𝒪_X`-algebras, the restriction of the anti-equivalence of Stacks Tag 01SA. -/
 def finiteEtalePushforwardFunctor (X : Scheme.{u}) :
-    (FiniteEtaleOver X)ᵒᵖ ⥤ QuasicoherentAlgebra X :=
+    (AlgebraicGeometry.FiniteEtaleOver X)ᵒᵖ ⥤ QuasicoherentAlgebra X :=
   (affineOfFiniteEtale X).op ⋙ affineQuasicoherentPushforwardFunctor X
 
 /-- The pushforward functor on finite étale covers is full. -/
@@ -123,13 +123,13 @@ instance faithful_finiteEtalePushforwardFunctor (X : Scheme.{u}) :
   inferInstanceAs (((affineOfFiniteEtale X).op ⋙ _).Faithful)
 
 /-- The algebra attached to a finite étale cover is the pushforward of its structure sheaf. -/
-theorem obj_finiteEtalePushforwardFunctor {X : Scheme.{u}} (Y : FiniteEtaleOver X) :
+theorem obj_finiteEtalePushforwardFunctor {X : Scheme.{u}} (Y : AlgebraicGeometry.FiniteEtaleOver X) :
     ((finiteEtalePushforwardFunctor X).obj (op Y)).obj = pushforwardAlgebra Y.hom :=
   rfl
 
 /-! ### The equalizer of the two induced maps of algebras -/
 
-variable {X : Scheme.{u}} {Y Z : FiniteEtaleOver X} (a b : Y ⟶ Z)
+variable {X : Scheme.{u}} {Y Z : AlgebraicGeometry.FiniteEtaleOver X} (a b : Y ⟶ Z)
 
 /-- The equalizer `Eq(a^♯, b^♯)` of the two maps of quasi-coherent `𝒪_X`-algebras induced by a
 pair of morphisms `a, b : Y ⟶ Z` of finite étale covers of `X`. -/
@@ -162,7 +162,7 @@ This is
 `Stacks.QuasicoherentAlgebraEqualizer.isFinite_and_etale_relativeSpecToBase_of_finiteEtale`
 for the two algebra maps induced by `a` and `b`. -/
 theorem finiteEtale_relativeSpecToBase_equalizerPushforwardAlgebra :
-    finiteEtale (@relativeSpecToBase X (equalizerPushforwardAlgebra a b).obj
+    AlgebraicGeometry.finiteEtale (@relativeSpecToBase X (equalizerPushforwardAlgebra a b).obj
       (equalizerPushforwardAlgebra a b).property) := by
   obtain ⟨_, _⟩ := Z.prop
   obtain ⟨_, _⟩ := Y.prop
@@ -172,7 +172,7 @@ theorem finiteEtale_relativeSpecToBase_equalizerPushforwardAlgebra :
 
 /-- The relative spectrum of `Eq(a^♯, b^♯)`, as a finite étale cover of `X`. This is the
 coequalizer of `a` and `b`. -/
-def finiteEtaleCoequalizer : FiniteEtaleOver X :=
+def finiteEtaleCoequalizer : AlgebraicGeometry.FiniteEtaleOver X :=
   MorphismProperty.Over.mk ⊤
     (@relativeSpecToBase X (equalizerPushforwardAlgebra a b).obj
       (equalizerPushforwardAlgebra a b).property)
@@ -254,7 +254,7 @@ instance hasCoequalizer_finiteEtaleOver : HasCoequalizer a b :=
 
 /-- **Stacks 0BN9**, the coequalizer half of right exactness: the category of schemes finite
 étale over a scheme has coequalizers. -/
-instance hasCoequalizers_finiteEtaleOver (X : Scheme.{u}) : HasCoequalizers (FiniteEtaleOver X) :=
+instance hasCoequalizers_finiteEtaleOver (X : Scheme.{u}) : HasCoequalizers (AlgebraicGeometry.FiniteEtaleOver X) :=
   hasCoequalizers_of_hasColimit_parallelPair _
 
 /-- **Stacks 0BN9**, right exactness: the category of schemes finite étale over a scheme has
@@ -272,7 +272,7 @@ relative spectra of the equalizer algebras of
 -- `Stacks.FundamentalGroup.preservesFiniteColimits_finiteEtaleBaseChange_geometricPoint` for a
 -- geometric point.
 instance hasFiniteColimits_finiteEtaleOver (X : Scheme.{u}) :
-    HasFiniteColimits (FiniteEtaleOver X) :=
+    HasFiniteColimits (AlgebraicGeometry.FiniteEtaleOver X) :=
   hasFiniteColimits_of_hasCoequalizers_and_finite_coproducts
 
 end Stacks.FundamentalGroup

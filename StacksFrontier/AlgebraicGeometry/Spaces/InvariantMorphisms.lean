@@ -52,9 +52,10 @@ taken in `Over S` for a scheme `S`.
 * [Stacks Project, Tag 048S](https://stacks.math.columbia.edu/tag/048S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -106,3 +107,4 @@ noncomputable abbrev IsGroupInvariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

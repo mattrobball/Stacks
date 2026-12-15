@@ -34,9 +34,10 @@ on the factors.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open TopologicalSpace Topology
+open TopologicalSpace _root_.Topology
 
 /-- Spectrality is a homeomorphism invariant. -/
 theorem Homeomorph.spectralSpace {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -508,7 +509,7 @@ theorem spectralSpace_of_isClosed_withConstructibleTopology (I : Type u)
 instance spectralSpace_sierpinskiProduct (I : Type u) : SpectralSpace (SierpinskiProduct I) :=
   have := spectralSpace_of_isClosed_withConstructibleTopology I Set.univ
     (@isClosed_univ _ (constructibleTopology (SierpinskiProduct I)))
-  (Homeomorph.Set.univ (SierpinskiProduct I)).symm.spectralSpace
+  (Homeomorph.spectralSpace (Homeomorph.Set.univ (SierpinskiProduct I)).symm)
 
 /-! ### Spectral spaces embed constructibly closed into a Sierpinski product -/
 
@@ -582,6 +583,7 @@ theorem spectralSpace_iff_exists_isClosed_withConstructibleTopology (X : Type u)
   refine ⟨fun _ => exists_isClosed_withConstructibleTopology_of_spectralSpace X, ?_⟩
   rintro ⟨I, S, hS, ⟨e⟩⟩
   have := spectralSpace_of_isClosed_withConstructibleTopology I S hS
-  exact e.spectralSpace
+  exact (Homeomorph.spectralSpace e)
 
 end Topology
+end Stacks

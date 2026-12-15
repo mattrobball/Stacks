@@ -37,9 +37,10 @@ Stacks 04DY/039R), and the lifts form the covering.
   statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w u
 
@@ -69,7 +70,7 @@ theorem exists_mem_topology_cohomologyPresheaf_map_baseChange_eq_zero
     [HasExt.{w} (Sheaf (BigFppfOver.topology B S hS) AddCommGrpCat.{u})]
     (G : Over S) [GrpObj G] [IsCommMonObj G] [Smooth G.hom] (hG : B.Contains G.left)
     (U : BigFppfOver B S hS)
-    (hU : Stacks.Thickenings.IsThickening (B.inclusion.map (Sheaf.baseChangeFst z U).left))
+    (hU : Stacks.Thickenings.IsThickening (B.inclusion.map (CategoryTheory.Sheaf.baseChangeFst z U).left))
     (c : Sheaf.H' (pointsSheaf B S hS G hG) 1 ((Over.map z).obj ((Over.pullback z).obj U))) :
     ∃ R ∈ BigFppfOver.topology B S hS U, ∀ ⦃T : BigFppfOver B S hS⦄ (t : T ⟶ U), R t →
       ((pointsSheaf B S hS G hG).cohomologyPresheaf 1).map
@@ -120,7 +121,7 @@ theorem exists_mem_topology_cohomologyPresheaf_map_baseChange_eq_zero
     obtain ⟨T, t, k, ht, hu, hk⟩ :=
       BigFppfOver.exists_etale_lift_baseChange_of_isThickening B S hS hZ z U hU e he v
     refine ⟨T, t, P.map k.op l, ht, ?_, ?_⟩
-    · have : (BigFppfOver.toScheme B S hS).map (e ≫ Sheaf.baseChangeFst z U) v = u := by
+    · have : (BigFppfOver.toScheme B S hS).map (e ≫ CategoryTheory.Sheaf.baseChangeFst z U) v = u := by
         rw [Functor.map_comp, Scheme.Hom.comp_apply, hv]
         exact hx
       rwa [this] at hu
@@ -139,3 +140,4 @@ theorem exists_mem_topology_cohomologyPresheaf_map_baseChange_eq_zero
 end AlgebraicGeometry
 
 end
+end Stacks

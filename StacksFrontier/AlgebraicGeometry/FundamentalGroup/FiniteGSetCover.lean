@@ -24,14 +24,16 @@ finite étale cover (`exists_stabilizer_eq_of_isOpen`, Stacks 03VF (2)).
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 open scoped FintypeCatDiscrete
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (x : GeometricPoint X)
 
 /-- The identification of a finite type `S` with a finite type in universe `u`. -/
 def finiteShrinkEquiv (S : Type w) [Finite S] : S ≃ ULift.{u, 0} (Fin (Nat.card S)) :=
@@ -262,3 +264,4 @@ theorem connectedSpace_left_of_isPretransitive (Y : FiniteEtaleOver X)
   exact absurd hlt (not_lt.2 hle)
 
 end AlgebraicGeometry
+end Stacks

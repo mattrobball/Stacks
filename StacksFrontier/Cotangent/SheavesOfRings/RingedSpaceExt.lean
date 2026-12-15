@@ -106,7 +106,7 @@ is ambiguous.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (moduleOfDifferentials)
 
 universe u
@@ -142,7 +142,7 @@ variable (f : X ⟶ S) (G : SheafOfModules.{u} (structureSheafRing X))
 cotangent complex of a morphism of ringed spaces `f : X ⟶ S` (**Stacks 08UU**) by an
 `𝒪_X`-module `𝒢`. -/
 noncomputable abbrev cotangentExt (i : ℤ) : Type _ :=
-  DerivedCategory.Ext (cotangentComplexDerived.{u, u + 1} f)
+  CategoryTheory.DerivedCategory.Ext (cotangentComplexDerived.{u, u + 1} f)
     ((DerivedCategory.singleFunctor _ 0).obj G) i
 
 /-- `H⁰` of the cotangent complex `L_{X/S}` of a morphism of ringed spaces, read in the derived
@@ -196,7 +196,7 @@ noncomputable def extZeroCotangentHom :
         rw [Functor.shiftMap, Functor.map_add, Preadditive.add_comp]
         rfl
       rw [hadd]
-      exact Preadditive.comp_add_comp_assoc _ _ _ _
+      exact CategoryTheory.Preadditive.comp_add_comp_assoc _ _ _ _
 
 /-- `extZeroCotangentHom` is the map on `H⁰`, conjugated by `H⁰(L_{X/S}) ≅ Ω_{X/S}` and
 `H⁰(𝒢[0]) ≅ 𝒢`. -/

@@ -66,15 +66,17 @@ that tag type-check.
 * [Stacks Project, Tag 0A0G](https://stacks.math.columbia.edu/tag/0A0G)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedToposHom.isIso_denseReplacementHom_j'
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X Y : RingedSite.{u, u, u}} (f : RingedToposHom.{u, u, u, u, u, u} X Y)
   {C' : Type u} [SmallCategory C'] (J' : GrothendieckTopology C') (v : X.C ⥤ C')
@@ -142,3 +144,4 @@ theorem inverseImageIdealSheaf_denseSquare :
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

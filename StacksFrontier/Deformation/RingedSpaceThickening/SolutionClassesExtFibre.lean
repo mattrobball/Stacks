@@ -57,9 +57,10 @@ are isomorphic exactly when their extensions are.
 * [Stacks Project, Tag 0GQ1](https://stacks.math.columbia.edu/tag/0GQ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -172,7 +173,7 @@ def isomorphicSetoid : Setoid (ExtensionSolution ht f G c) where
   iseqv := ⟨fun _ => ⟨Iso.refl _⟩, fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ ⟨e'⟩ => ⟨e ≪≫ e'⟩⟩
 
 /-- The set of isomorphism classes of solutions. -/
-abbrev IsomorphismClasses : Type (u + 1) := Quotient (isomorphicSetoid ht f G c)
+abbrev IsomorphismClasses : Type (u + 1) := _root_.Quotient (isomorphicSetoid ht f G c)
 
 /-- The class `ζ ∈ Ext¹_{𝒪_X}(𝖭𝖫_{X/S'}, 𝒢)` of a solution: the image of the class of its
 extension under the bijection of **Stacks 0GPZ** for `X ⟶ S'`. -/
@@ -271,3 +272,4 @@ theorem isomorphismClassesEquivExtFibre_apply (s : ExtensionSolution.Isomorphism
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

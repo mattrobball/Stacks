@@ -38,7 +38,7 @@ Mathlib's instance for a morphism with open-immersion diagonal already applies.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

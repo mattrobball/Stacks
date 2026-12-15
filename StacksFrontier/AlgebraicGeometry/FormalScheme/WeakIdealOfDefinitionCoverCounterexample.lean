@@ -51,6 +51,7 @@ the witness here shows that this refinement cannot be dropped.
 * [Stacks Project, Tag 0AMV](https://stacks.math.columbia.edu/tag/0AMV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Filter
@@ -58,12 +59,14 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace Filter
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The ideal of sections at the level of the scheme -/
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) (x : X)
+variable (X : AlgebraicGeometry.Scheme.{u}) (x : X)
 
 /-- The ideal of the sections of `𝒪_X` over `U` whose germ at the point `x` vanishes; it is the
 unit ideal when `U` does not contain `x`. -/
@@ -74,19 +77,19 @@ variable {X x}
 
 /-- A section lies in `X.germVanishingAtIdeal x U` exactly when its germ at `x` vanishes. -/
 theorem mem_germVanishingAtIdeal {U : X.Opens} {s : Γ(X, U)} :
-    s ∈ X.germVanishingAtIdeal x U ↔ ∀ hx : x ∈ U, X.presheaf.germ U x hx s = 0 := by
+    s ∈ (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x U) ↔ ∀ hx : x ∈ U, X.presheaf.germ U x hx s = 0 := by
   simp only [germVanishingAtIdeal, Ideal.mem_iInf, RingHom.mem_ker]
 
 /-- Over an open missing `x`, `X.germVanishingAtIdeal x U` is the unit ideal. -/
 theorem germVanishingAtIdeal_eq_top {U : X.Opens} (hx : x ∉ U) :
-    X.germVanishingAtIdeal x U = ⊤ :=
+    (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x U) = ⊤ :=
   eq_top_iff.mpr fun _ _ => mem_germVanishingAtIdeal.mpr fun h => absurd h hx
 
 /-- Restriction carries `X.germVanishingAtIdeal x U` into the ideal over a smaller open, the
 germ of a restriction being a germ of the section. -/
 theorem map_mem_germVanishingAtIdeal {U V : X.Opens} (h : V ≤ U) {s : Γ(X, U)}
-    (hs : s ∈ X.germVanishingAtIdeal x U) :
-    X.presheaf.map (homOfLE h).op s ∈ X.germVanishingAtIdeal x V := by
+    (hs : s ∈ (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x U)) :
+    X.presheaf.map (homOfLE h).op s ∈ (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x V) := by
   rw [mem_germVanishingAtIdeal] at hs ⊢
   intro hx
   rw [TopCat.Presheaf.germ_res_apply]
@@ -95,8 +98,8 @@ theorem map_mem_germVanishingAtIdeal {U V : X.Opens} (h : V ≤ U) {s : Γ(X, U)
 /-- Membership in `X.germVanishingAtIdeal x U` is local, the condition being on a germ. -/
 theorem mem_germVanishingAtIdeal_of_locally {U : X.Opens} {s : Γ(X, U)}
     (hlocal : ∀ y ∈ U, ∃ (V : X.Opens) (h : V ≤ U),
-      y ∈ V ∧ X.presheaf.map (homOfLE h).op s ∈ X.germVanishingAtIdeal x V) :
-    s ∈ X.germVanishingAtIdeal x U := by
+      y ∈ V ∧ X.presheaf.map (homOfLE h).op s ∈ (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x V)) :
+    s ∈ (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x U) := by
   rw [mem_germVanishingAtIdeal]
   intro hx
   obtain ⟨V, hVU, hxV, hV⟩ := hlocal x hx
@@ -109,12 +112,12 @@ namespace LocallyTopologicallyRingedSpace.IdealSheaf
 
 /-! ### The ideal sheaf -/
 
-variable (X : Scheme.{u}) (x : X)
+variable (X : AlgebraicGeometry.Scheme.{u}) (x : X)
 
 /-- The ideal sheaf on the pseudo-discretisation of a scheme `X` of the sections whose germ at a
 given point `x` vanishes. -/
 noncomputable def germVanishingAt : IdealSheaf (schemeToLTRSObj X) where
-  ideal U := X.germVanishingAtIdeal x U
+  ideal U := (AlgebraicGeometry.Scheme.germVanishingAtIdeal X x U)
   map_mem h _ hs := Scheme.map_mem_germVanishingAtIdeal h hs
   mem_of_locally_mem hlocal := Scheme.mem_germVanishingAtIdeal_of_locally hlocal
 
@@ -131,13 +134,13 @@ zero ideal of global sections: a global section with vanishing germ at the close
 on an open neighbourhood of it, and every open neighbourhood of the closed point of a local
 spectrum is everything. -/
 theorem germVanishingAt_closedPoint_ideal_top :
-    (germVanishingAt (Spec R) (IsLocalRing.closedPoint R)).ideal ⊤ = ⊥ := by
+    (germVanishingAt (AlgebraicGeometry.Spec R) (IsLocalRing.closedPoint R)).ideal ⊤ = ⊥ := by
   refine eq_bot_iff.mpr fun s hs => ?_
   have h0 := (mem_germVanishingAt (U := ⊤)).mp hs trivial
-  obtain ⟨W, hxW, iU, iV, h⟩ := (Spec R).presheaf.germ_eq (U := ⊤) (V := ⊤)
+  obtain ⟨W, hxW, iU, iV, h⟩ := (AlgebraicGeometry.Spec R).presheaf.germ_eq (U := ⊤) (V := ⊤)
     (IsLocalRing.closedPoint R) trivial trivial s 0 (h0.trans (map_zero _).symm)
   obtain rfl : W = ⊤ := (IsLocalRing.closedPoint_mem_iff W).mp hxW
-  rw [show iU = 𝟙 _ from Subsingleton.elim _ _, op_id, (Spec R).presheaf.map_id, map_zero] at h
+  rw [show iU = 𝟙 _ from Subsingleton.elim _ _, op_id, (AlgebraicGeometry.Spec R).presheaf.map_id, map_zero] at h
   exact h
 
 /-- On the spectrum of a local ring, the ideal sheaf of sections vanishing at the closed point is
@@ -145,9 +148,9 @@ a weak ideal of definition over the whole space: its global sections are zero, a
 sections of the pseudo-discretised structure sheaf are discrete. -/
 theorem isWeakIdealOfDefinition_germVanishingAt_closedPoint_ideal_top :
     TopologicalRing.IsWeakIdealOfDefinition
-      ((germVanishingAt (Spec R) (IsLocalRing.closedPoint R)).ideal ⊤) := by
-  have : DiscreteTopology ((schemeToLTRSObj (Spec R)).presheaf.obj (op ⊤)).α :=
-    isPseudoDiscrete_pseudoDiscrete (Spec R).presheaf ⊤
+      ((germVanishingAt (AlgebraicGeometry.Spec R) (IsLocalRing.closedPoint R)).ideal ⊤) := by
+  have : DiscreteTopology ((schemeToLTRSObj (AlgebraicGeometry.Spec R)).presheaf.obj (op ⊤)).α :=
+    isPseudoDiscrete_pseudoDiscrete (AlgebraicGeometry.Spec R).presheaf ⊤
       (isWeakAffineFormalOpen_top_Spec R).isCompact
   refine ⟨isOpen_discrete _, fun s hs => ?_⟩
   rw [germVanishingAt_closedPoint_ideal_top, Ideal.mem_bot] at hs
@@ -163,25 +166,25 @@ is the unit ideal of `R_t`, which is discrete and non-zero, so that `1` is not t
 nilpotent there. -/
 theorem not_isWeakIdealOfDefinitionOn_germVanishingAt_closedPoint {t ε : R}
     (ht : t ∈ IsLocalRing.maximalIdeal R) (htε : ∀ n : ℕ, t ^ n * ε ≠ 0) :
-    ¬ (germVanishingAt (Spec R) (IsLocalRing.closedPoint R)).IsWeakIdealOfDefinitionOn
-      (IsWeakAffineFormalOpen (schemeToLTRSObj (Spec R))) := by
+    ¬ (germVanishingAt (AlgebraicGeometry.Spec R) (IsLocalRing.closedPoint R)).IsWeakIdealOfDefinitionOn
+      (IsWeakAffineFormalOpen (schemeToLTRSObj (AlgebraicGeometry.Spec R))) := by
   intro hI
-  have hcx : IsLocalRing.closedPoint R ∉ (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv t) :=
+  have hcx : IsLocalRing.closedPoint R ∉ (AlgebraicGeometry.Spec R).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv t) :=
     fun hx => by
-      rw [basicOpen_eq_of_affine] at hx
+      rw [AlgebraicGeometry.basicOpen_eq_of_affine] at hx
       exact (PrimeSpectrum.mem_basicOpen _ _).mp hx ht
-  set D := (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv t)
-  have hD : IsWeakAffineFormalOpen (schemeToLTRSObj (Spec R)) D :=
-    ((isAffineOpen_top (Spec R)).basicOpen _).isWeakAffineFormalOpen
-  have : DiscreteTopology ((schemeToLTRSObj (Spec R)).presheaf.obj (op D)).α :=
-    isPseudoDiscrete_pseudoDiscrete (Spec R).presheaf D hD.isCompact
+  set D := (AlgebraicGeometry.Spec R).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv t)
+  have hD : IsWeakAffineFormalOpen (schemeToLTRSObj (AlgebraicGeometry.Spec R)) D :=
+    (IsAffineOpen.isWeakAffineFormalOpen ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec R)).basicOpen _))
+  have : DiscreteTopology ((schemeToLTRSObj (AlgebraicGeometry.Spec R)).presheaf.obj (op D)).α :=
+    isPseudoDiscrete_pseudoDiscrete (AlgebraicGeometry.Spec R).presheaf D hD.isCompact
   have h1 := (hI D hD).2 1 (by
-    change (1 : Γ(Spec R, D)) ∈ (Spec R).germVanishingAtIdeal _ D
+    change (1 : Γ(AlgebraicGeometry.Spec R, D)) ∈ (AlgebraicGeometry.Scheme.germVanishingAtIdeal (AlgebraicGeometry.Spec R) _ D)
     rw [Scheme.germVanishingAtIdeal_eq_top hcx]
     exact Submodule.mem_top)
-  have h10 : (1 : ((schemeToLTRSObj (Spec R)).presheaf.obj (op D)).α) = 0 := by
+  have h10 : (1 : ((schemeToLTRSObj (AlgebraicGeometry.Spec R)).presheaf.obj (op D)).α) = 0 := by
     simpa only [IsTopologicallyNilpotent, one_pow, tendsto_const_nhds_iff] using h1
-  have h01 : (0 : Γ(Spec R, D)) = 1 := h10.symm
+  have h01 : (0 : Γ(AlgebraicGeometry.Spec R, D)) = 1 := h10.symm
   have := subsingleton_of_zero_eq_one h01
   exact map_basicOpen_ne_zero htε (Subsingleton.elim _ _)
 
@@ -216,8 +219,8 @@ theorem exists_not_isWeakIdealOfDefinitionOn_of_cover :
       DualNumber.fst_eps, TrivSqZeroExt.snd_inl, smul_zero, add_zero, smul_eq_mul, mul_one,
       TrivSqZeroExt.snd_zero] at h'
     exact pow_ne_zero n (Nat.cast_ne_zero.mpr two_ne_zero) h'
-  exact ⟨schemeToLTRSObj (Spec R), isMcQuillanFormalScheme_schemeToLTRSObj _,
-    germVanishingAt (Spec R) (IsLocalRing.closedPoint R), isWeakAffineFormalOpen_top_Spec R,
+  exact ⟨schemeToLTRSObj (AlgebraicGeometry.Spec R), isMcQuillanFormalScheme_schemeToLTRSObj _,
+    germVanishingAt (AlgebraicGeometry.Spec R) (IsLocalRing.closedPoint R), isWeakAffineFormalOpen_top_Spec R,
     isWeakIdealOfDefinition_germVanishingAt_closedPoint_ideal_top R,
     not_isWeakIdealOfDefinitionOn_germVanishingAt_closedPoint ht htε⟩
 
@@ -271,12 +274,12 @@ theorem not_forall_isFundamentalSystemOfWeakIdealsOfDefinitionOn_of_cover :
       DualNumber.fst_eps, TrivSqZeroExt.snd_inl, smul_zero, add_zero, smul_eq_mul, mul_one,
       TrivSqZeroExt.snd_zero] at h'
     exact pow_ne_zero n (Nat.cast_ne_zero.mpr two_ne_zero) h'
-  let 𝒥 := germVanishingAt (Spec R) (IsLocalRing.closedPoint R)
-  have : DiscreteTopology ((schemeToLTRSObj (Spec R)).presheaf.obj (op ⊤)).α :=
-    isPseudoDiscrete_pseudoDiscrete (Spec R).presheaf ⊤
+  let 𝒥 := germVanishingAt (AlgebraicGeometry.Spec R) (IsLocalRing.closedPoint R)
+  have : DiscreteTopology ((schemeToLTRSObj (AlgebraicGeometry.Spec R)).presheaf.obj (op ⊤)).α :=
+    isPseudoDiscrete_pseudoDiscrete (AlgebraicGeometry.Spec R).presheaf ⊤
       (isWeakAffineFormalOpen_top_Spec R).isCompact
   have hbot : 𝒥.ideal ⊤ = ⊥ := germVanishingAt_closedPoint_ideal_top R
-  have hfund := h (schemeToLTRSObj (Spec R)) (isMcQuillanFormalScheme_schemeToLTRSObj _) {𝒥} {⊤}
+  have hfund := h (schemeToLTRSObj (AlgebraicGeometry.Spec R)) (isMcQuillanFormalScheme_schemeToLTRSObj _) {𝒥} {⊤}
     ⟨𝒥, rfl⟩ (by rintro _ rfl _ rfl; exact ⟨𝒥, rfl, fun _ => ⟨le_rfl, le_rfl⟩⟩)
     (by rintro V rfl; exact isWeakAffineFormalOpen_top_Spec R) sSup_singleton
     (by
@@ -324,35 +327,36 @@ theorem not_forall_isFundamentalSystemOfWeakIdealsOfDefinitionOn_of_hasBasis_cov
       IsFundamentalSystemOfWeakIdealsOfDefinitionOn 𝒮 (IsWeakAffineFormalOpen X) := by
   intro h
   obtain ⟨n, z, hz⟩ := exists_not_mem_basicOpen_factorial
-  have hreg := fun (a : Γ(scheme, ⊤)) (ha : ¬ IsNilpotent a) =>
-    mem_nonZeroDivisors_of_not_isNilpotent_global ha
-  let P : ∀ z : scheme, Ideal (scheme.presheaf.stalk z) :=
-    fun z => Ideal.span {scheme.presheaf.Γgerm z squareZeroSection}
-  let 𝒥 := IdealSheaf.germsVanishingOff scheme P (n.factorial : Γ(scheme, ⊤))
-  have hfund := h (schemeToLTRSObj scheme) (isMcQuillanFormalScheme_schemeToLTRSObj scheme) {𝒥}
+  have hreg := fun (a : Γ(TruncatedPolynomialCounterexample.scheme, ⊤)) (ha : ¬ IsNilpotent a) =>
+    TruncatedPolynomialCounterexample.mem_nonZeroDivisors_of_not_isNilpotent_global ha
+  let P : ∀ z : TruncatedPolynomialCounterexample.scheme, Ideal (TruncatedPolynomialCounterexample.scheme.presheaf.stalk z) :=
+    fun z => Ideal.span {TruncatedPolynomialCounterexample.scheme.presheaf.Γgerm z TruncatedPolynomialCounterexample.squareZeroSection}
+  let 𝒥 := IdealSheaf.germsVanishingOff TruncatedPolynomialCounterexample.scheme P (n.factorial : Γ(TruncatedPolynomialCounterexample.scheme, ⊤))
+  have hfund := h (schemeToLTRSObj TruncatedPolynomialCounterexample.scheme) (isMcQuillanFormalScheme_schemeToLTRSObj TruncatedPolynomialCounterexample.scheme) {𝒥}
     {⊤} ⟨𝒥, rfl⟩ (by rintro _ rfl _ rfl; exact ⟨𝒥, rfl, fun _ => ⟨le_rfl, le_rfl⟩⟩)
-    (by rintro V rfl; exact (isAffineOpen_top scheme).isWeakAffineFormalOpen)
+    (by rintro V rfl; exact (IsAffineOpen.isWeakAffineFormalOpen (AlgebraicGeometry.isAffineOpen_top TruncatedPolynomialCounterexample.scheme)))
     sSup_singleton
     (by
       rintro _ rfl W hW
       exact TopologicalRing.isWeakIdealOfDefinition_of_isIdealOfDefinition
-        (isIdealOfDefinition_germsVanishingOff_span scheme squareZeroSection_sq _ hW.isCompact))
+        (isIdealOfDefinition_germsVanishingOff_span TruncatedPolynomialCounterexample.scheme TruncatedPolynomialCounterexample.squareZeroSection_sq _ hW.isCompact))
     (by
       rintro V rfl
-      have : DiscreteTopology ((schemeToLTRSObj scheme).presheaf.obj (op ⊤)).α :=
-        discreteTopology_schemeToLTRSObj scheme (W := ⊤) isCompact_univ
+      have : DiscreteTopology ((schemeToLTRSObj TruncatedPolynomialCounterexample.scheme).presheaf.obj (op ⊤)).α :=
+        discreteTopology_schemeToLTRSObj TruncatedPolynomialCounterexample.scheme (W := ⊤) isCompact_univ
       have hI : 𝒥.ideal ⊤ = ⊥ :=
-        germsVanishingOffIdeal_eq_bot scheme hreg P (n.factorial : Γ(scheme, ⊤)) (W := ⊤) trivial hz
+        germsVanishingOffIdeal_eq_bot TruncatedPolynomialCounterexample.scheme hreg P (n.factorial : Γ(TruncatedPolynomialCounterexample.scheme, ⊤)) (W := ⊤) trivial hz
       refine ⟨fun t => ⟨fun ht => ⟨𝒥, rfl, ?_⟩, fun ⟨J, _, hJt⟩ => ?_⟩⟩
       · rw [hI, Submodule.bot_coe, Set.singleton_subset_iff]
         exact mem_of_mem_nhds ht
       · exact Filter.mem_of_superset ((isOpen_discrete _).mem_nhds (Submodule.zero_mem _)) hJt)
-  exact not_hasBasis_germsVanishingOff_span scheme squareZeroSection_ne_zero
-    (hreg _ (not_isNilpotent_factorial_global n))
-    (hfund.2 _ ((isAffineOpen_top _).basicOpen _).isWeakAffineFormalOpen)
+  exact not_hasBasis_germsVanishingOff_span TruncatedPolynomialCounterexample.scheme TruncatedPolynomialCounterexample.squareZeroSection_ne_zero
+    (hreg _ (TruncatedPolynomialCounterexample.not_isNilpotent_factorial_global n))
+    (hfund.2 _ (IsAffineOpen.isWeakAffineFormalOpen ((AlgebraicGeometry.isAffineOpen_top _).basicOpen _)))
 
 end LocallyTopologicallyRingedSpace
 
 end AlgebraicGeometry
 
 end
+end Stacks

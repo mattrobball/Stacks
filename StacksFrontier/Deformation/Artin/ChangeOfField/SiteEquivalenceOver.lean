@@ -19,9 +19,10 @@ are compared.
 * `Deformation.Artin.Site.changeOfFieldEquivalenceOver`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -44,7 +45,7 @@ variable (η : xₗ ⟶ x₀)
 along a Cartesian arrow `η : x_l ⟶ x₀` over `Spec l ⟶ Spec k` is an equivalence over `𝒞_{Λ,l}`
 from the change of residue field of `𝓕_{𝒳,k,x₀}` to `𝓕_{𝒳,l,x_l}`. -/
 noncomputable def changeOfFieldEquivalenceOver [IsLocallyNoetherian S]
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hη : p.IsCartesian (p.map η) η)
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((p ⋙ Over.post B.inclusion).map η).left ≫
@@ -77,3 +78,4 @@ noncomputable def changeOfFieldEquivalenceOver [IsLocallyNoetherian S]
 end Deformation.Artin.Site
 
 end
+end Stacks

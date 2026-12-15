@@ -202,12 +202,12 @@ instance sourceProjective_isTriangulated :
 saturated. -/
 @[stacks 09R0 "triangulated_saturated"]
 instance sourceProjective_isSaturated :
-    (sourceProjective.{u, v, w} A).IsSaturated := by
+    (CategoryTheory.ObjectProperty.IsSaturated (sourceProjective.{u, v, w} A)) := by
   rw [sourceProjective_eq_acyclic_leftOrthogonal A]
   have h₂ : ObjectProperty.IsStableUnderRetracts
       (DifferentialGradedModule.acyclic.{u, v, w} A).leftOrthogonal.isoClosure := by
     rw [ObjectProperty.isoClosure_eq_self]
-    exact (ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal
+    exact (CategoryTheory.ObjectProperty.isStableUnderRetracts_rightOrthogonal_and_leftOrthogonal
       (DifferentialGradedModule.acyclic.{u, v, w} A)).2
   exact
     { isoClosure_of_biprod_left := fun h =>

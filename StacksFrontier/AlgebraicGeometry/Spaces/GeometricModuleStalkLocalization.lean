@@ -42,22 +42,24 @@ Stacks 03DX (2).
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
 
 /-- Two small étale neighbourhoods of a geometric point have a common refinement whose chart is
 affine. -/
 theorem exists_affine_smallEtaleNeighborhood_over_two (N N₀ : SmallEtaleNeighborhood x) :
     ∃ (M : SmallEtaleNeighborhood x) (_ : M ⟶ N) (_ : M ⟶ N₀),
-      IsAffine (chartScheme M.chart) := by
+      AlgebraicGeometry.IsAffine (chartScheme M.chart) := by
   have := isCofiltered_smallEtaleNeighborhood B S hS X.obj X.property x
   obtain ⟨M₀, a, b, -⟩ := IsCofilteredOrEmpty.cone_objs N N₀
   obtain ⟨M, g, hM⟩ := exists_smallEtaleNeighborhoodHom_isAffine B S hS X x M₀
@@ -103,8 +105,8 @@ private theorem app_map_eq_zero_of_app_eq_zero {A A' : SmallEtale B S hS X.obj} 
 /-- **Injectivity half.**  If `φ` is injective on the basic-open charts of `g` over affine
 neighbourhoods, then an element of `K_x̄` killed by `φ` is killed by a power of the germ of `g`. -/
 theorem exists_pow_smul_eq_zero_of_geometricModuleStalkMap_eq_zero
-    (hK : K.IsQuasicoherentOnSite)
-    (hφ : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), IsAffine (chartScheme M.chart) →
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K))
+    (hφ : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), AlgebraicGeometry.IsAffine (chartScheme M.chart) →
       Function.Injective (φ.val.app (op (basicOpenChartOver B S hS X x N₀ g d))))
     (z : geometricModuleStalk B S hS X x K) (hz : geometricModuleStalkMap B S hS X x φ z = 0) :
     ∃ k : ℕ, (etaleLocalRingGerm B S hS X.obj x (op N₀) g) ^ k • z = 0 := by
@@ -131,8 +133,8 @@ theorem exists_pow_smul_eq_zero_of_geometricModuleStalkMap_eq_zero
 neighbourhoods, then every element of `K'_x̄` times some power of the germ of `g` is in the image
 of `φ`. -/
 theorem exists_pow_smul_eq_geometricModuleStalkMap
-    (hK : K.IsQuasicoherentOnSite) (hK' : K'.IsQuasicoherentOnSite)
-    (hφ : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), IsAffine (chartScheme M.chart) →
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (hK' : (SheafOfModules.IsQuasicoherentOnSite K'))
+    (hφ : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), AlgebraicGeometry.IsAffine (chartScheme M.chart) →
       Function.Surjective (φ.val.app (op (basicOpenChartOver B S hS X x N₀ g d))))
     (z' : geometricModuleStalk B S hS X x K') :
     ∃ (k : ℕ) (z : geometricModuleStalk B S hS X x K),
@@ -184,8 +186,8 @@ If `φ` is bijective on the basic-open chart of (the restriction of) `g` over ev
 neighbourhood lying over `N₀`, then the map `K_x̄ → K'_x̄` becomes bijective after inverting the
 germ of `g`. -/
 theorem bijective_localizedMap_geometricModuleStalkLinearMap
-    (hK : K.IsQuasicoherentOnSite) (hK' : K'.IsQuasicoherentOnSite)
-    (hφ : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), IsAffine (chartScheme M.chart) →
+    (hK : (SheafOfModules.IsQuasicoherentOnSite K)) (hK' : (SheafOfModules.IsQuasicoherentOnSite K'))
+    (hφ : ∀ (M : SmallEtaleNeighborhood x) (d : M ⟶ N₀), AlgebraicGeometry.IsAffine (chartScheme M.chart) →
       Function.Bijective (φ.val.app (op (basicOpenChartOver B S hS X x N₀ g d)))) :
     Function.Bijective (LocalizedModule.map
       (Submonoid.powers (etaleLocalRingGerm B S hS X.obj x (op N₀) g))
@@ -225,3 +227,4 @@ theorem bijective_localizedMap_geometricModuleStalkLinearMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

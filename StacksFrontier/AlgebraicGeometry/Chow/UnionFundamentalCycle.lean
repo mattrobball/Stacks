@@ -56,18 +56,18 @@ variable {X : Scheme.{u}}
 
 /-- The stalk of an ideal sheaf at a point is monotone in the ideal sheaf. -/
 theorem idealStalk_mono {I J : X.IdealSheafData} (h : I ≤ J) (x : X) :
-    IdealSheafData.stalk I x ≤ IdealSheafData.stalk J x := by
+    AlgebraicGeometry.IdealSheafData.stalk I x ≤ AlgebraicGeometry.IdealSheafData.stalk J x := by
   obtain ⟨V, hxV⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  rw [IdealSheafData.stalk_eq_map_germ I x V hxV, IdealSheafData.stalk_eq_map_germ J x V hxV]
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x V hxV, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ J x V hxV]
   exact Ideal.map_mono (h V)
 
 /-- The stalk of a product of ideal sheaves is the product of the stalks. -/
 theorem idealStalk_mul (I J : X.IdealSheafData) (x : X) :
-    IdealSheafData.stalk (I * J) x =
-      IdealSheafData.stalk I x * IdealSheafData.stalk J x := by
+    AlgebraicGeometry.IdealSheafData.stalk (I * J) x =
+      AlgebraicGeometry.IdealSheafData.stalk I x * AlgebraicGeometry.IdealSheafData.stalk J x := by
   obtain ⟨V, hxV⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  rw [IdealSheafData.stalk_eq_map_germ (I * J) x V hxV,
-    IdealSheafData.stalk_eq_map_germ I x V hxV, IdealSheafData.stalk_eq_map_germ J x V hxV,
+  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ (I * J) x V hxV,
+    AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x V hxV, AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ J x V hxV,
     show (I * J).ideal V = I.ideal V * J.ideal V from rfl, Ideal.map_mul]
 
 /-- The product of two ideal sheaves is below their meet. -/
@@ -81,17 +81,17 @@ theorem mul_le_inf (I J : X.IdealSheafData) : I * J ≤ I ⊓ J := by
 whenever `x` is outside the support of `J`. -/
 theorem idealStalk_inf_eq_of_notMem_support (I J : X.IdealSheafData) {x : X}
     (hx : x ∉ (J.support : Set X)) :
-    IdealSheafData.stalk (I ⊓ J) x = IdealSheafData.stalk I x := by
+    AlgebraicGeometry.IdealSheafData.stalk (I ⊓ J) x = AlgebraicGeometry.IdealSheafData.stalk I x := by
   refine le_antisymm (idealStalk_mono inf_le_left x) ?_
-  calc IdealSheafData.stalk I x = IdealSheafData.stalk (I * J) x := by
+  calc AlgebraicGeometry.IdealSheafData.stalk I x = AlgebraicGeometry.IdealSheafData.stalk (I * J) x := by
         rw [idealStalk_mul, idealStalk_eq_top_of_notMem_support J hx, Ideal.mul_top]
-    _ ≤ IdealSheafData.stalk (I ⊓ J) x := idealStalk_mono (mul_le_inf I J) x
+    _ ≤ AlgebraicGeometry.IdealSheafData.stalk (I ⊓ J) x := idealStalk_mono (mul_le_inf I J) x
 
 /-- The ideal sheaf `I ⊓ J` of the scheme-theoretic union has the same stalk at `x` as `J`
 whenever `x` is outside the support of `I`. -/
 theorem idealStalk_inf_eq_of_notMem_support' (I J : X.IdealSheafData) {x : X}
     (hx : x ∉ (I.support : Set X)) :
-    IdealSheafData.stalk (I ⊓ J) x = IdealSheafData.stalk J x := by
+    AlgebraicGeometry.IdealSheafData.stalk (I ⊓ J) x = AlgebraicGeometry.IdealSheafData.stalk J x := by
   rw [inf_comm]
   exact idealStalk_inf_eq_of_notMem_support J I hx
 
@@ -105,13 +105,13 @@ end Stalk
 theorem componentMultiplicity_eq_of_idealStalk_eq {X : Scheme.{u}} {I J : X.IdealSheafData}
     {x : X} (ξ : genericPoints I.subscheme) (η : genericPoints J.subscheme)
     (hξ : I.subschemeι.base ξ.val = x) (hη : J.subschemeι.base η.val = x)
-    (h : IdealSheafData.stalk I x = IdealSheafData.stalk J x) :
+    (h : AlgebraicGeometry.IdealSheafData.stalk I x = AlgebraicGeometry.IdealSheafData.stalk J x) :
     componentMultiplicity I.subschemeι ξ = componentMultiplicity J.subschemeι η := by
   have hlen : ∀ {K : X.IdealSheafData} (ζ : genericPoints K.subscheme),
       componentMultiplicity K.subschemeι ζ =
       ((Module.length (X.presheaf.stalk (K.subschemeι.base ζ.val))
         (X.presheaf.stalk (K.subschemeι.base ζ.val) ⧸
-          IdealSheafData.stalk K (K.subschemeι.base ζ.val))).toNat : ℤ) := fun {K} ζ ↦ by
+          AlgebraicGeometry.IdealSheafData.stalk K (K.subschemeι.base ζ.val))).toNat : ℤ) := fun {K} ζ ↦ by
     rw [componentMultiplicity_eq_length_stalk,
       ← Stacks.Blowup.Colength.length_idealStalk_quotient_eq_subschemeStalk K ζ.val]
   rw [hlen ξ, hlen η, hξ, hη, h]

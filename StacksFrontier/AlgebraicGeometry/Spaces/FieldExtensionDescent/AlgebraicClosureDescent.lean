@@ -42,31 +42,33 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/FieldExtensionDescent/MorphismDescen
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Two morphisms agreeing after base change to the algebraic closure are equal.** Let
 `a, b : X ⟶ Y` be morphisms of algebraic spaces over a field `k` with `X` reduced and `Y`
 separated over `T` along `q`. If the base changes of `a` and `b` to the algebraic closure of `k`
 agree, then `a = b`. -/
 theorem eq_of_relocalizeRestrict_algebraicClosure_eq
-    {T X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (q : Y ⟶ T) (hq : IsSeparated B (Spec (.of k)) hk q)
+    {T X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (q : Y ⟶ T) (hq : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk q)
     (a b : X ⟶ Y) (hab : a ≫ q = b ≫ q)
-    (h : (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map a =
-      (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map b) :
+    (h : (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map a =
+      (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map b) :
     a = b :=
   eq_of_relocalizeRestrict_map_eq B k (AlgebraicClosure k) hk
     (B.contains_spec_algebraicClosure k hk) (algebraicClosureMap B k hk)
@@ -85,21 +87,21 @@ factorization it produces through a coordinate projection is then descended. A c
 projection of a finite power has a section as soon as the factor has a rational point, which the
 projective line does. -/
 theorem exists_factorization_of_relocalizeRestrict_algebraicClosure
-    {T X Y Z : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    {T X Y Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
     (hTterm : IsTerminal T)
-    (hT : IsAlgebraicSpace B (Spec (.of k)) hk T)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hk Z)
-    (hXred : HasEtaleLocalProperty B (Spec (.of k)) hk X
-      (fun W : Scheme.{u} => IsReduced W))
-    (qZ : Z ⟶ T) (hqZ : IsSeparated B (Spec (.of k)) hk qZ)
+    (hT : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk T)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Z)
+    (hXred : HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of k)) hk X
+      (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W))
+    (qZ : Z ⟶ T) (hqZ : IsSeparated B (AlgebraicGeometry.Spec (.of k)) hk qZ)
     (p : X ⟶ Y) (s : Y ⟶ X) (hsp : s ≫ p = 𝟙 Y) (f : X ⟶ Z)
-    (u : (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Y ⟶
-      (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z)
-    (hfac : (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f =
-      (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map p ≫ u) :
+    (u : (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Y ⟶
+      (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).obj Z)
+    (hfac : (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map f =
+      (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map p ≫ u) :
     ∃ v : Y ⟶ Z, f = p ≫ v ∧
-      (OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map v = u ∧
+      (CategoryTheory.OverShriek.relocalizeRestrict (algebraicClosureMap B k hk)).map v = u ∧
       ∀ w : Y ⟶ Z, f = p ≫ w → w = v :=
   exists_factorization_of_relocalizeRestrict_factorization B k (AlgebraicClosure k) hk
     (B.contains_spec_algebraicClosure k hk) (algebraicClosureMap B k hk)
@@ -108,3 +110,4 @@ theorem exists_factorization_of_relocalizeRestrict_algebraicClosure
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,13 +37,15 @@ the same; chart independence (`AlgebraicGeometry.Space.holdsOnEveryEtaleChartAtP
 does the rest.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etale_scheme_respectsIso
 
@@ -54,7 +56,7 @@ property of morphisms of germs which is étale local on source and target, and w
 for the structural morphism of `F` to the terminal object over `S`, holds at `y` for the structural
 morphism of the image to the representable algebraic space of `S` over `S'`. -/
 theorem exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor
-    {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+    {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
     (g : B.obj hS ⟶ B.obj hS') (F : AlgebraicSpaces B S hS)
     (y : points B S' hS' ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.left) :
     ∃ x : points B S hS F.obj,
@@ -64,9 +66,9 @@ theorem exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor
         HoldsOnEveryEtaleChartAtPoint B S' hS' Q
           ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom y := by
   let E := ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.left
-  let φ : (OverShriek.relocalizePresheafFunctor g).obj F.obj ⟶ E :=
+  let φ : (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj ⟶ E :=
     (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).inv.app F
-  let ψ : E ⟶ (OverShriek.relocalizePresheafFunctor g).obj F.obj :=
+  let ψ : E ⟶ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj F.obj :=
     (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).hom.app F
   have hψφ : ψ ≫ φ = 𝟙 E := (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).hom_inv_id_app F
   obtain ⟨x, hx⟩ := pointsRelocalize_surjective B S S' hS hS' g F.obj (pointsMap B S' hS' _ ψ y)
@@ -91,10 +93,10 @@ theorem exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor
       maps_to := hx' }
   -- The pointed chart over `S'` of the structural morphism of the image.
   let a' := relocalizeChart B S S' hS hS' g c.a ≫ φ
-  have ha' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf a' :=
     MorphismProperty.RespectsIso.postcomp _ φ _
-      ((presheaf_relocalizeChart_iff B S S' hS hS' g (@Etale.{u}) c.a).mpr c.a_etale)
+      ((presheaf_relocalizeChart_iff B S S' hS hS' g (@AlgebraicGeometry.Etale.{u}) c.a).mpr c.a_etale)
   have hcomm : yoneda.map (relocalizeOverHom B S S' hS hS' g c.U) ≫ 𝟙 _ =
       a' ≫ ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom := by
     rw [Category.comp_id, Category.assoc, relocalizeToYoneda_eq,
@@ -127,7 +129,7 @@ object has fibre dimension `e ≤ 1` on every pointed étale chart, then so does
 its image under `AlgebraicGeometry.spacesOverSmallerBaseFunctor`, the structural morphism to the
 representable algebraic space of `S` over `S'`. -/
 theorem relativeDimensionLE_spacesOverSmallerBaseFunctor
-    {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
+    {B : BigFppfSite.{u}} {S S' : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
     (g : B.obj hS ⟶ B.obj hS') (F : AlgebraicSpaces B S hS)
     (h : ∀ x : points B S hS F.obj, ∃ e : ℕ, e ≤ 1 ∧
       HoldsOnEveryEtaleChartAtPoint B S hS (@HasFiberDimensionAt.{u} (e : ℕ∞))
@@ -143,3 +145,4 @@ theorem relativeDimensionLE_spacesOverSmallerBaseFunctor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

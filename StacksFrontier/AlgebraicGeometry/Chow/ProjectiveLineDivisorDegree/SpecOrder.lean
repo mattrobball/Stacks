@@ -92,7 +92,7 @@ The localization is a discrete valuation ring, because a principal ideal domain 
 domain, and the image of `ϖ` generates its maximal ideal, hence is a uniformizer; the image of
 `b` is a unit because `b` lies outside the prime. -/
 theorem ord_localization_eq_of_eq_pow_mul {R : Type u} [CommRing R] [IsDomain R]
-    [IsPrincipalIdealRing R] (P : Ideal R) [P.IsPrime] (L : Type u) [CommRing L] [IsDomain L]
+    [IsPrincipalIdealRing R] (P : _root_.Ideal R) [P.IsPrime] (L : Type u) [CommRing L] [IsDomain L]
     [Algebra R L] [IsLocalization.AtPrime L P] {ϖ : R} (hϖ : Irreducible ϖ)
     (hP : P = Ideal.span {ϖ}) {a b : R} (n : ℕ) (hab : a = ϖ ^ n * b) (hb : ¬ ϖ ∣ b) :
     Ring.ord L (algebraMap R L a) = n := by
@@ -181,7 +181,7 @@ theorem exists_irreducible_eq_irreduciblePoint (y : Spec A) (hy : coheight y = 1
   have hne : y.asIdeal ≠ ⊥ := by
     intro h
     rw [← AlgebraicGeometry.idealHeight_eq_coheight, h,
-      (Ideal.height_eq_zero_iff_eq_bot (I := (⊥ : Ideal ↑A))).2 rfl] at hy
+      (Ideal.height_eq_zero_iff_eq_bot (I := (⊥ : _root_.Ideal ↑A))).2 rfl] at hy
     exact absurd hy (by decide)
   obtain ⟨q, hq⟩ := Submodule.IsPrincipal.principal y.asIdeal
   have hq0 : q ≠ 0 := by

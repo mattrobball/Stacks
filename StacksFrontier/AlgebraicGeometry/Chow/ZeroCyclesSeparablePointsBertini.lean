@@ -103,7 +103,7 @@ theorem isClosed_and_hasSeparableResidueField_of_smoothOffSupport (k : Type u) [
 
 /-- On an integral scheme over `k` every point has `δ`-dimension at most that of the generic
 point. -/
-theorem dimBoundOff_bot (k : Type u) [Field k] {X : Scheme.{u}} [IsIntegral X]
+theorem dimBoundOff_bot (k : Type u) [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] (I : X.IdealSheafData) (d : ℕ)
     (hd : relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint X) = d) :
     DimBoundOff p I ⊥ d := by
@@ -147,7 +147,7 @@ theorem integralComplementaryCycles (k : Type u) [Field k] : IntegralComplementa
     exact hsepx (hasSeparableResidueField_of_isClosed_of_perfectField k p hx)
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  have : IsNoetherian X := {}
+  have : AlgebraicGeometry.IsNoetherian X := {}
   -- the dimension `d` of `X`, and the regular local ring at `x`
   obtain ⟨d, hd⟩ : ∃ d : ℕ,
       relativeDimension (fieldChowSituation k).dimensionFunction p (genericPoint X) = d :=
@@ -293,9 +293,9 @@ Properness, needed there for finiteness of supports, follows from projectivity. 
 @[stacks 0FH5]
 theorem mem_closure_separablePointClasses_of_isProjectiveMorphism (k : Type u) [Field k]
     {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [Smooth p]
-    (hproj : IsProjectiveMorphism p) (α : chowGroup (fieldChowSituation k) p 0) :
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism p) (α : chowGroup (fieldChowSituation k) p 0) :
     α ∈ AddSubgroup.closure (separablePointClasses k p) :=
-  have : IsProper p := isProper_of_isProjectiveMorphism p hproj
+  have : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hproj
   mem_closure_separablePointClasses k p hproj (separablePointComplementaryCycles k) α
 
 end Stacks.Chow

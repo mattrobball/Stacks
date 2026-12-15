@@ -39,24 +39,27 @@ composites and does not terminate.
   shift-compatible `G ⋙ L₂ ⟶ L₁ ⋙ H`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category CategoryTheory.Functor Adjunction
+open _root_.CategoryTheory.Category CategoryTheory.Functor _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 variable {A : Type*} [AddMonoid A]
   {C : Type u₁} {D : Type u₂} {E : Type u₃} {F : Type u₄}
-  [Category.{v₁} C] [Category.{v₂} D] [Category.{v₃} E] [Category.{v₄} F]
-  [HasShift C A] [HasShift D A] [HasShift E A] [HasShift F A]
+  [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} D] [CategoryTheory.Category.{v₃} E] [CategoryTheory.Category.{v₄} F]
+  [CategoryTheory.HasShift C A] [CategoryTheory.HasShift D A] [CategoryTheory.HasShift E A] [CategoryTheory.HasShift F A]
   {G : C ⥤ E} {H : D ⥤ F} {L₁ : C ⥤ D} {R₁ : D ⥤ C} {L₂ : E ⥤ F} {R₂ : F ⥤ E}
   [G.CommShift A] [H.CommShift A] [L₁.CommShift A] [R₁.CommShift A]
   [L₂.CommShift A] [R₂.CommShift A]
   (adj₁ : L₁ ⊣ R₁) (adj₂ : L₂ ⊣ R₂) [adj₁.CommShift A] [adj₂.CommShift A]
 
 namespace NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- **A shift-compatible transformation stays shift-compatible when its target is read as a
 composite with the identity.** The two `CategoryTheory.Functor.CommShift` structures on `X` and
@@ -65,13 +68,13 @@ is not found for the other; this is the bridge. It is needed because a 2-square 
 side is the identity functor has its target spelled `𝟭 ⋙ R₂` inside
 `CategoryTheory.TwoSquare`, while the transformation handed to it is stated with target `R₂`. -/
 instance commShift_id_comp_target {X Y : C ⥤ D} [X.CommShift A] [Y.CommShift A] (τ : X ⟶ Y)
-    [NatTrans.CommShift τ A] :
-    NatTrans.CommShift (show X ⟶ 𝟭 C ⋙ Y from τ) A := by
-  apply NatTrans.CommShift.of_core
+    [CategoryTheory.NatTrans.CommShift τ A] :
+    CategoryTheory.NatTrans.CommShift (show X ⟶ 𝟭 C ⋙ Y from τ) A := by
+  apply CategoryTheory.NatTrans.CommShift.of_core
   intro a
   constructor
   ext Z
-  simpa [Functor.commShiftIso_comp_hom_app] using NatTrans.shift_app_comm τ a Z
+  simpa [commShiftIso_comp_hom_app] using CategoryTheory.NatTrans.shift_app_comm τ a Z
 
 /-- **The mate of a shift-compatible 2-square is shift-compatible.** The mate is
 `adj₁.unit`, then the given square whiskered with `L₁` and `L₂`, then `adj₂.counit`, with
@@ -82,18 +85,18 @@ The square is taken as a bare natural transformation rather than as a term of ty
 `CategoryTheory.TwoSquare`: `TwoSquare` is an ordinary definition, so a hypothesis
 `NatTrans.CommShift β A` on a `β : TwoSquare R₁ H G R₂` is not matched by instance search
 against the whiskering of `β` that occurs in the mate. -/
-instance commShift_mateEquiv_symm (β : R₁ ⋙ G ⟶ H ⋙ R₂) [NatTrans.CommShift β A] :
-    NatTrans.CommShift
-      ((mateEquiv adj₁ adj₂).symm (TwoSquare.mk _ _ _ _ β)) A := by
-  rw [mateEquiv_symm_apply]
-  dsimp only [TwoSquare.mk]
+instance commShift_mateEquiv_symm (β : R₁ ⋙ G ⟶ H ⋙ R₂) [CategoryTheory.NatTrans.CommShift β A] :
+    CategoryTheory.NatTrans.CommShift
+      ((CategoryTheory.mateEquiv adj₁ adj₂).symm (CategoryTheory.TwoSquare.mk _ _ _ _ β)) A := by
+  rw [CategoryTheory.mateEquiv_symm_apply]
+  dsimp only [CategoryTheory.TwoSquare.mk]
   infer_instance
 
 /-- **The mate in the other direction of a shift-compatible 2-square is shift-compatible.** -/
-instance commShift_mateEquiv (α : G ⋙ L₂ ⟶ L₁ ⋙ H) [NatTrans.CommShift α A] :
-    NatTrans.CommShift (mateEquiv adj₁ adj₂ (TwoSquare.mk _ _ _ _ α)) A := by
-  rw [mateEquiv_apply]
-  dsimp only [TwoSquare.mk]
+instance commShift_mateEquiv (α : G ⋙ L₂ ⟶ L₁ ⋙ H) [CategoryTheory.NatTrans.CommShift α A] :
+    CategoryTheory.NatTrans.CommShift (CategoryTheory.mateEquiv adj₁ adj₂ (CategoryTheory.TwoSquare.mk _ _ _ _ α)) A := by
+  rw [CategoryTheory.mateEquiv_apply]
+  dsimp only [CategoryTheory.TwoSquare.mk]
   infer_instance
 
 end NatTrans
@@ -101,3 +104,4 @@ end NatTrans
 end CategoryTheory
 
 end
+end Stacks

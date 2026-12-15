@@ -77,7 +77,7 @@ variable {X : TopCat.{v}} {F G : X.Presheaf C}
 
 /-- A locally injective morphism of presheaves with values in a concrete category on a
 topological space is injective on every stalk. -/
-theorem injective_stalkFunctor_map_of_isLocallyInjective (φ : F ⟶ G)
+theorem _root_.Stacks.TopCat.Presheaf.injective_stalkFunctor_map_of_isLocallyInjective (φ : F ⟶ G)
     [CategoryTheory.Presheaf.IsLocallyInjective (Opens.grothendieckTopology X) φ] (x : X) :
     Function.Injective ((stalkFunctor C x).map φ) := by
   intro ξ₁ ξ₂ h
@@ -103,11 +103,11 @@ theorem injective_stalkFunctor_map_of_isLocallyInjective (φ : F ⟶ G)
 /-- A local isomorphism of presheaves with values in a concrete category on a topological space,
 that is, a morphism which is both locally injective and locally surjective, is bijective on
 every stalk. -/
-theorem bijective_stalkFunctor_map_of_isLocallyBijective (φ : F ⟶ G)
+theorem _root_.Stacks.TopCat.Presheaf.bijective_stalkFunctor_map_of_isLocallyBijective (φ : F ⟶ G)
     [CategoryTheory.Presheaf.IsLocallyInjective (Opens.grothendieckTopology X) φ]
     [CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) φ] (x : X) :
     Function.Bijective ((stalkFunctor C x).map φ) :=
-  ⟨injective_stalkFunctor_map_of_isLocallyInjective φ x,
+  ⟨Stacks.TopCat.Presheaf.injective_stalkFunctor_map_of_isLocallyInjective φ x,
     (locally_surjective_iff_surjective_on_stalks φ).mp
       (inferInstanceAs (CategoryTheory.Presheaf.IsLocallySurjective
         (Opens.grothendieckTopology X) φ)) x⟩
@@ -120,7 +120,7 @@ section Site
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] (A : Sheaf J CommRingCat.{w})
-  {E₁ E₂ : Functor Cᵒᵖ (Type w)}
+  {E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)}
 
 /-- The morphism of `A`-algebras `A[E₁] ⟶ A[E₂]` induced by a morphism `e : E₁ ⟶ E₂` of
 presheaves of sets, sending the variable `[t]` to the variable `[e t]`. -/
@@ -280,7 +280,7 @@ instance isIso_freeAlgebraSheafMap
   (isIso_iff_stalkFunctor_map_iso _).mpr fun x =>
     (ConcreteCategory.isIso_iff_bijective _).mpr
       (bijective_stalkFunctor_map_freeAlgebraSheafMap A e x
-        (bijective_stalkFunctor_map_of_isLocallyBijective e x))
+        (Stacks.TopCat.Presheaf.bijective_stalkFunctor_map_of_isLocallyBijective e x))
 
 /-- The isomorphism `A[E₁] ≅ A[E₂]` induced by a local isomorphism `e : E₁ ⟶ E₂` of presheaves
 of sets. -/

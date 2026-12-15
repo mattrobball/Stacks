@@ -29,9 +29,10 @@ composition.  This action makes the arrows a pseudo-torsor over the pair scheme.
 * [Stacks Project, Tag 04Q2](https://stacks.math.columbia.edu/tag/04Q2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 open Stacks.Groupoids
 
@@ -789,3 +790,4 @@ theorem stabilizerActionOverPairs_pseudoTorsor {S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

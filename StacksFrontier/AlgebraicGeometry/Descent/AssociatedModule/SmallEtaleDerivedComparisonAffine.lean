@@ -31,17 +31,19 @@ search for the abelian structure on the modules of the small étale site of a sc
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 /-! ### The small étale site of an affine scheme -/
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
 
 /-- The modules on the small étale site of `T` are abelian at the universe of `T`.  This is
 `SheafOfModules.instAbelian`, named so that it can be installed as a local instance of high
@@ -79,3 +81,4 @@ theorem isEquivalence_derivedQcohOnSiteComparison_of_isAffine :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

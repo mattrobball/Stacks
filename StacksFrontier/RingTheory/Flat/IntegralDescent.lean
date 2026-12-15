@@ -70,7 +70,8 @@ integral extension is replaced by a `ULift` copy before the system of subalgebra
 * [Stacks Project, Tag 0H7R](https://stacks.math.columbia.edu/tag/0H7R)
 -/
 
-open scoped TensorProduct
+namespace Stacks
+open scoped _root_.TensorProduct
 
 universe u v w uB uS
 
@@ -720,3 +721,4 @@ theorem Module.Flat.of_integral_injective_baseChange
   flat_of_flat_baseChange_of_finitePresentation (T := MvPolynomial (Fin n) R) hRS hM
 
 end Integral
+end Stacks

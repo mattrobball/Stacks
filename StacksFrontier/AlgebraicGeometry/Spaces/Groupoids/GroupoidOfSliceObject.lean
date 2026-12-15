@@ -28,9 +28,10 @@ This file supplies three conveniences for producing and comparing groupoids in a
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace Deformation.GroupoidObject
 
@@ -126,10 +127,11 @@ noncomputable def ofUniversalLaws (objects arrows pairs triples : C)
 end Deformation.GroupoidObject
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **A groupoid in algebraic spaces as a groupoid object of presheaves.** The groupoid object
@@ -254,3 +256,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

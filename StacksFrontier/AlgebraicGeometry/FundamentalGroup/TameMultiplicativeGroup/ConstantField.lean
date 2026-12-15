@@ -30,9 +30,10 @@ constant field extension.
 * `AlgebraicGeometry.TameMultiplicativeGroup.span_integralClosure_eq_top`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial Module
+open _root_.Polynomial Module
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
 
@@ -209,3 +210,4 @@ theorem span_integralClosure_eq_top (hs : Transcendental F s)
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

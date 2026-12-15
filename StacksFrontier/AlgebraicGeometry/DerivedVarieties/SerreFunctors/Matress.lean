@@ -38,9 +38,11 @@ which the periodic identifications commute with both differentials.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 universe u v w
 
@@ -108,3 +110,4 @@ structure Matress (K : HomologicalComplex₂.DoubleComplex C) where
             (p + q).negOnePow • ConcreteCategory.hom (K.d₁ p q) alpha
 
 end HomologicalComplex₂
+end Stacks

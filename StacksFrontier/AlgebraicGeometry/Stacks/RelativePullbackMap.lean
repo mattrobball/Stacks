@@ -63,13 +63,15 @@ which is **Stacks 0771** part (3).
 * [Stacks Project, Tag 0GRN](https://stacks.math.columbia.edu/tag/0GRN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {ℬ : Type u₁} [Category.{v₁} ℬ] {𝒞 : Type u₂} [Category.{v₂} 𝒞]
   {𝒟 : Type u₃} [Category.{v₃} 𝒟]
@@ -137,8 +139,8 @@ section Pullback
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒴 : Type (u + 1)} [Category.{u} 𝒴] {𝒲 : Type (u + 1)} [Category.{u} 𝒲]
-  (w : 𝒲 ⥤ BigFppfOver B S hS) (hw : w.IsFiberedInGroupoids)
-  (y : 𝒴 ⥤ BigFppfOver B S hS) (hy : y.IsFiberedInGroupoids)
+  (w : 𝒲 ⥤ BigFppfOver B S hS) (hw : (CategoryTheory.Functor.IsFiberedInGroupoids w))
+  (y : 𝒴 ⥤ BigFppfOver B S hS) (hy : (CategoryTheory.Functor.IsFiberedInGroupoids y))
   (pr : 𝒲 ⥤ 𝒴) (hpr : pr ⋙ y = w)
 
 /-- **The inverse image of modules in `LQCoh^fbc`.**  The inverse image of sheaves of modules on
@@ -169,9 +171,9 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (hE : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] {𝒴 : Type (u + 1)} [Category.{u} 𝒴]
   {𝒲 : Type (u + 1)} [Category.{u} 𝒲]
-  (x : 𝒳 ⥤ BigFppfOver B S hS) (hx : x.IsFiberedInGroupoids)
-  (y : 𝒴 ⥤ BigFppfOver B S hS) (hy : y.IsFiberedInGroupoids)
-  (w : 𝒲 ⥤ BigFppfOver B S hS) (hw : w.IsFiberedInGroupoids)
+  (x : 𝒳 ⥤ BigFppfOver B S hS) (hx : (CategoryTheory.Functor.IsFiberedInGroupoids x))
+  (y : 𝒴 ⥤ BigFppfOver B S hS) (hy : (CategoryTheory.Functor.IsFiberedInGroupoids y))
+  (w : 𝒲 ⥤ BigFppfOver B S hS) (hw : (CategoryTheory.Functor.IsFiberedInGroupoids w))
 
 /-- **The relative pullback map between direct images on `LQCoh^fbc` along the two legs of a
 factorization.**  Let `pr : 𝒲 ⥤ 𝒴` and let `a : 𝒴 ⥤ 𝒳`, `f : 𝒲 ⥤ 𝒳` be 1-morphisms of
@@ -199,10 +201,11 @@ def locallyQuasicoherentFlatBaseChangeRelativePullback
     (cmp : prStar ⋙ aStar ≅ fStar) :
     aStar ⟶
       locallyQuasicoherentFlatBaseChangePullback B E hE S hS w hw y hy pr hpr hlq ⋙ fStar :=
-  Adjunction.relativePullback adjPr aStar fStar cmp
+  CategoryTheory.Adjunction.relativePullback adjPr aStar fStar cmp
 
 end RelativePullback
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

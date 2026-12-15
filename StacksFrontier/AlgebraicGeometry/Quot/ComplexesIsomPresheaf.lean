@@ -63,17 +63,19 @@ negative self-extensions of `E` on every fibre of `X_T ⟶ T` in the form
 * [Stacks Project, Tag 02ZB](https://stacks.math.columbia.edu/tag/02ZB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ComplexesSituation
 
@@ -83,7 +85,7 @@ variable {D : ComplexesSituation B S hS} (T : SchemesOver D.Y)
 objects `T' ⟶ T` of `(Sch/T)`: the family of
 `AlgebraicGeometry.Space.relativeDerivedIsomFunctor`, restricted to `(Sch/T)`. -/
 abbrev overSchemesCone :=
-  (PullbackData.ConeTo.ofOver (baseChangeOver (D.projection T))).precomp (overSchemeTest T.left)
+  (CategoryTheory.PullbackData.ConeTo.ofOver (baseChangeOver (D.projection T))).precomp (overSchemeTest T.left)
 
 /-- The square presenting `X ×_Y T'` as the fibre product of `X_T ⟶ T` and `T' ⟶ T`. -/
 theorem isPullback_overTest (g : Over T.left) :
@@ -148,7 +150,7 @@ theorem overTestSpaceNatIso_hom_app_leg (g : Over T.left) :
 /-! ### Condition (2) of Stacks 0DLD on the test schemes over `T` -/
 
 /-- A fully faithful functor commuting with the shifts reflects the vanishing of `Ext^i`. -/
-theorem _root_.CategoryTheory.Functor.subsingleton_shift_of_fullyFaithful {C : Type*}
+theorem _root_.Stacks.CategoryTheory.Functor.subsingleton_shift_of_fullyFaithful {C : Type*}
     {C' : Type*} [Category* C] [Category* C'] [HasShift C ℤ] [HasShift C' ℤ] (F : C ⥤ C')
     (hF : F.FullyFaithful) [F.CommShift ℤ] (X : C) (i : ℤ)
     (h : Subsingleton (F.obj X ⟶ (F.obj X)⟦i⟧)) : Subsingleton (X ⟶ X⟦i⟧) :=
@@ -192,7 +194,7 @@ theorem hasNoNegativeFibreExtOver_of_hasNoNegativeFibreExt (E : derivedModules B
   have h := hE ((overTest T).obj g) hT₀ (overTestHom T g) i hi
   let e := overTestSpaceIso T g
   let c := (smallEtaleDerivedPullbackData B S hS).triangle (overTestSpaceIso_hom_projection T g)
-  refine @Functor.subsingleton_shift_of_fullyFaithful _ _ _ _ _ _ _
+  refine @CategoryTheory.Functor.subsingleton_shift_of_fullyFaithful _ _ _ _ _ _ _
     ((smallEtaleDerivedPullbackData B S hS).pullFullyFaithfulOfIso e) inferInstance _ i ?_
   exact Equiv.subsingleton ((c.app E).homCongr ((shiftFunctor _ i).mapIso (c.app E))).symm
 
@@ -327,7 +329,7 @@ family of base changes `X ×_Y T' ⟶ X_T`. -/
 def complexesMorPresheafIso :
     (smallEtaleDerivedPullbackData B S hS).relIsoFunctor (overTestCone A.T)
         (smallEtaleDerivedPullbackData_isCoherent B S hS) E' A.E ≅
-      Functor.morPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ :=
+      CategoryTheory.Functor.morPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ :=
   (overTestLiftSystem A).morPresheafIso ⟨sameTest A E' h₁ h₂, rfl⟩ _
     (isomEquivHomOver A E' h₁ h₂) (fun h q => isomToHomOver_relHomMap A E' h₁ h₂ h q)
 
@@ -335,10 +337,10 @@ def complexesMorPresheafIso :
 family of base changes `X ×_Y T' ⟶ X_T`: the fibres of `Complexes_{X/Y}` are groupoids, so
 `Isom = Mor`, and `Mor` is computed on the explicit pullbacks. -/
 def complexesIsomPresheafIso :
-    (complexesFunctor D).isomPresheaf ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ ≅
+    (CategoryTheory.Functor.isomPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩) ≅
       (smallEtaleDerivedPullbackData B S hS).relIsoFunctor (overTestCone A.T)
         (smallEtaleDerivedPullbackData_isCoherent B S hS) E' A.E :=
-  Functor.isomPresheafIsoMorPresheafOfGroupoid _ (isGroupoid_fiber_complexesFunctor D) _ _ ≪≫
+  CategoryTheory.Functor.isomPresheafIsoMorPresheafOfGroupoid _ (isGroupoid_fiber_complexesFunctor D) _ _ ≪≫
     (complexesMorPresheafIso A E' h₁ h₂).symm
 
 /-- **The fibres of the diagonal of `Complexes_{X/Y}`, read on `(Sch/T)`, are the relative
@@ -347,15 +349,15 @@ over the same test scheme, `Isom(x, y)` is the functor
 `(T' ⟶ T) ↦ {isomorphisms E_{T'} ⟶ E'_{T'} in D(𝒪_{X_T ×_T T'})}`.  This is the identification
 with which the proofs of Stacks 0DLG and Stacks 0DPW begin. -/
 def complexesIsomPresheafIsoRelativeDerivedIsomFunctor :
-    (complexesFunctor D).isomPresheaf ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩ ≅
+    (CategoryTheory.Functor.isomPresheaf (complexesFunctor D) ⟨A, rfl⟩ ⟨sameTest A E' h₁ h₂, rfl⟩) ≅
       (overSchemeTest A.T.left).op ⋙ relativeDerivedIsomFunctor (D.projection A.T) A.E E' :=
   complexesIsomPresheafIso A E' h₁ h₂ ≪≫
-    (PullbackData.relIsoFunctorConeChangeIso (overTestCone A.T) (overSchemesCone A.T)
+    (CategoryTheory.PullbackData.relIsoFunctorConeChangeIso (overTestCone A.T) (overSchemesCone A.T)
       (overTestSpaceNatIso A.T) (overTestSpaceNatIso_hom_app_leg A.T)
       (smallEtaleDerivedPullbackData_isCoherent B S hS) E' A.E).symm ≪≫
-    PullbackData.relIsoFunctorSymmIso (overSchemesCone A.T)
+    CategoryTheory.PullbackData.relIsoFunctorSymmIso (overSchemesCone A.T)
       (smallEtaleDerivedPullbackData_isCoherent B S hS) E' A.E ≪≫
-    PullbackData.relIsoFunctorPrecompIso _ (smallEtaleDerivedPullbackData_isCoherent B S hS)
+    CategoryTheory.PullbackData.relIsoFunctorPrecompIso _ (smallEtaleDerivedPullbackData_isCoherent B S hS)
       (overSchemeTest A.T.left) A.E E'
 
 end IsomPresheaf
@@ -366,3 +368,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

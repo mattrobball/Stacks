@@ -49,9 +49,10 @@ during term elaboration rather than by instance search.
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -76,7 +77,7 @@ simplicial semi-representable object is of case (B), where the summand is the sh
 restriction along the cocontinuous transition functor. -/
 theorem transitionInverseImageAb_eq {m n : SimplexCategory} (φ : m ⟶ n) :
     SimplicialSiteSituation.transitionInverseImageAb (situation J K) φ =
-      (componentTransitionFunctor J K φ).sheafPullbackCocontinuous Ab.{u}
+      (Functor.sheafPullbackCocontinuous (componentTransitionFunctor J K φ) Ab.{u})
         ((situation J K).componentTopology n) ((situation J K).componentTopology m) :=
   rfl
 
@@ -95,9 +96,10 @@ def situationTransitionInverseImageAbIso {m n : SimplexCategory} (φ : m ⟶ n) 
       (componentTransitionFunctor J K φ).sheafPushforwardContinuous Ab.{u}
         ((situation J K).componentTopology n) ((situation J K).componentTopology m) :=
   haveI := componentTransitionFunctor_isCocontinuous J K φ
-  (componentTransitionFunctor J K φ).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-    Ab.{u} ((situation J K).componentTopology n) ((situation J K).componentTopology m)
+  (Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (componentTransitionFunctor J K φ)
+    Ab.{u}) ((situation J K).componentTopology n) ((situation J K).componentTopology m)
 
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

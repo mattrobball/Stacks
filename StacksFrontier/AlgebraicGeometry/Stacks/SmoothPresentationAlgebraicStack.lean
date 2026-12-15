@@ -64,23 +64,25 @@ being a consequence of its representability by an algebraic space (Stacks 04SZ).
 * [Stacks Project, Tag 05XW](https://stacks.math.columbia.edu/tag/05XW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒰 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒰 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Stacks 05UL.** A stack in groupoids over the big fppf site of `S` which receives a
 1-morphism from a category representable by an algebraic space that is representable by
 algebraic spaces, surjective and smooth is an algebraic stack. -/
 @[stacks 05UL]
 theorem isAlgebraicStack_of_smoothPresentation (v : 𝒰 ⟶ 𝒳)
-    (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
     (hsurj : HasRelativeProperty.{u, u, u + 1, u + 1} B S hS
@@ -125,7 +127,7 @@ atlas, and the composite of that atlas with `v` is representable, surjective and
 Stacks 0301 and Stacks 045B. It is the diagonal clause alone that
 `AlgebraicGeometry.Stack.isAlgebraicStack_of_smoothPresentation` obtains from Stacks 05XW. -/
 theorem isAlgebraicStack_of_smoothPresentation_of_hasRepresentableDiagonal (v : 𝒰 ⟶ 𝒳)
-    (h𝒳 : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hv : IsRepresentableByAlgebraicSpaces B S hS v.hom)
@@ -158,3 +160,4 @@ theorem isAlgebraicStack_of_smoothPresentation_of_hasRepresentableDiagonal (v : 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

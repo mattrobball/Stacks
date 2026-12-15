@@ -57,9 +57,10 @@ of a point of a scheme locally of finite type, which is finite dimensional.
 * [Stacks Project, Tag 056U](https://stacks.math.columbia.edu/tag/056U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w v z y z₂ y₂ u₁ v₁ u₂ v₂
 
@@ -194,7 +195,7 @@ end Deformation
 
 namespace Deformation.Artin
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A smooth 1-morphism from a scheme to an algebraic stack is smooth on predeformation
 categories.** This is case (3) of Tag 07WK at a presentation: the 1-morphism is representable
@@ -202,27 +203,27 @@ by algebraic spaces because the diagonal of an algebraic stack is (Tag 045G), it
 relative smoothness property by Tag 06FM, and the implication from smoothness to formal
 smoothness of Tag 04AM holds for morphisms of algebraic spaces. -/
 theorem isSmoothOnPredeformationCategories_of_isSmooth [IsLocallyNoetherian S]
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a) :
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a) :
     IsSmoothOnPredeformationCategories B S hS
-      (Stack.schemeStack.{u, w} B S hS U).val.val.p 𝒳.val.val.p
-      (CatFiberedInGroupoids.homFunctor a.hom) (CatFiberedInGroupoids.homFunctor_comp_p a.hom) := by
-  have hdiag : Stack.HasRepresentableDiagonal B S hS 𝒳.val :=
-    Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property
-  have hrep : Stack.IsRepresentableByAlgebraicSpaces B S hS a.hom.hom :=
-    Stack.isRepresentableFromSchemes_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒳.val
-      ((Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳.val).1 hdiag)
+      (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).val.val.p 𝒳.val.val.p
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom) := by
+  have hdiag : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳.val :=
+    AlgebraicGeometry.Stack.SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property
+  have hrep : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS a.hom.hom :=
+    AlgebraicGeometry.Stack.isRepresentableFromSchemes_of_isAlgebraicSpaceIsomPresheaf B S hS 𝒳.val
+      ((AlgebraicGeometry.Stack.hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒳.val).1 hdiag)
       U a.hom.hom
-  have _ : (Stack.spaceProperty B S hS (fun _ _ h => Space.IsSmooth B S hS h)).IsLocalAtTarget
-      (Space.Topology.fppf.precoverage.{u, u + 1} B S hS) := inferInstance
-  have hrel := (Stack.hasPropertyOnSomeSmoothDiagram_iff_relative B S hS
-      (fun _ _ h => Space.IsSmooth B S hS h)
-      (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
-      (Stack.schemeStack.{u, w} B S hS U).property 𝒳.property a.hom hrep).1 hsm
-  have hFS : ∀ {X Y : AlgebraicSpaces B S hS} (m : X ⟶ Y),
-      Space.IsSmooth B S hS m.hom → Space.FormallySmooth m.hom :=
-    fun {X Y} m hm => Space.formallySmooth_of_isSmooth_unconditional X.property Y.property m.hom hm
+  have _ : (AlgebraicGeometry.Stack.spaceProperty B S hS (fun _ _ h => AlgebraicGeometry.Space.IsSmooth B S hS h)).IsLocalAtTarget
+      (AlgebraicGeometry.Space.Topology.fppf.precoverage.{u, u + 1} B S hS) := inferInstance
+  have hrel := (AlgebraicGeometry.Stack.hasPropertyOnSomeSmoothDiagram_iff_relative B S hS
+      (fun _ _ h => AlgebraicGeometry.Space.IsSmooth B S hS h)
+      (AlgebraicGeometry.Space.isSmoothLocalOnSourceAndTarget_smooth B S hS)
+      (AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U).property 𝒳.property a.hom hrep).1 hsm
+  have hFS : ∀ {X Y : AlgebraicGeometry.AlgebraicSpaces B S hS} (m : X ⟶ Y),
+      AlgebraicGeometry.Space.IsSmooth B S hS m.hom → AlgebraicGeometry.Space.FormallySmooth m.hom :=
+    fun {X Y} m hm => AlgebraicGeometry.Space.formallySmooth_of_isSmooth_unconditional X.property Y.property m.hom hm
   intro Λ k _ _ _ iΛ x₀ hx₀ h1 h2 h3
   exact @isSmoothOnPredeformationCategories_of_isRelativelySmooth B S hS _
     _ _ a.hom ⟨hrep, hrel⟩ hFS Λ k _ _ _ iΛ x₀ hx₀ h1 h2 h3
@@ -261,10 +262,10 @@ over `S`, and `η` an arrow from the image of `u₀` under a smooth 1-morphism `
 `x₀`, lying over `Spec l ⟶ Spec k`. Then the tangent space of `𝓕_{𝒳,k,x₀}` is finite
 dimensional over `k`. -/
 theorem finiteDimensional_artinianTangentSpace_of_chartPoint [IsLocallyNoetherian S]
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map U.hom)]
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a)
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a)
     (T : ChangeOfFieldsSituation.{u, u, u}) (iΛ : Spec (.of T.Λ) ⟶ S) [IsOpenImmersion iΛ]
     (x₀ : 𝒳.val.val.obj)
     (hx₀ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -275,9 +276,9 @@ theorem finiteDimensional_artinianTangentSpace_of_chartPoint [IsLocallyNoetheria
     (hu₀ : (Over.forget U ⋙ Over.post B.inclusion).obj u₀ =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
     (hxₗ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj
-        ((CatFiberedInGroupoids.homFunctor a.hom).obj u₀) =
+        ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀) =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap T.Λ T.l)) ≫ iΛ))
-    (η : (CatFiberedInGroupoids.homFunctor a.hom).obj u₀ ⟶ x₀)
+    (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀ ⟶ x₀)
     (hηbase : eqToHom (congrArg Over.left hxₗ).symm ≫
       ((𝒳.val.val.p ⋙ Over.post B.inclusion).map η).left ≫
       eqToHom (congrArg Over.left hx₀) =
@@ -298,8 +299,8 @@ theorem finiteDimensional_artinianTangentSpace_of_chartPoint [IsLocallyNoetheria
   obtain ⟨hfinl, hqcl⟩ :=
     locallyOfFiniteType_quasiCompact_extendedPoint S T iΛ hfinite hqc
   let p := 𝒳.val.val.p
-  let hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
-  let F := CatFiberedInGroupoids.homFunctor a.hom
+  let hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := 𝒳.val.isFiberedInGroupoids
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom
   let xₗ := F.obj u₀
   -- the deformation category at the point over `l`
   let Dₗ := predeformationCategory iΛ (p ⋙ Over.post B.inclusion) xₗ hxₗ
@@ -354,18 +355,18 @@ theorem isHomLift_of_map_eq_comp_eqToHom {C D : Type*} [Category C] [Category D]
 /-- The morphism of schemes underlying an arrow of a category over the big site, read between
 identified sources, is the morphism it lies over. -/
 theorem postInclusion_map_left_eq_of_isHomLift {𝒳 : Type*} [Category 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) {a b : 𝒳}
-    {A A' : BigFppfOver B S hS} (g : A ⟶ A') (η : a ⟶ b) [p.IsHomLift g η]
+    (p : 𝒳 ⥤ AlgebraicGeometry.BigFppfOver B S hS) {a b : 𝒳}
+    {A A' : AlgebraicGeometry.BigFppfOver B S hS} (g : A ⟶ A') (η : a ⟶ b) [p.IsHomLift g η]
     {Ya Yb : Scheme.{u}} {fa : Ya ⟶ S} {fb : Yb ⟶ S}
     (ha : (p ⋙ Over.post B.inclusion).obj a = Over.mk fa)
     (hb : (p ⋙ Over.post B.inclusion).obj b = Over.mk fb) :
     eqToHom (congrArg Comma.left ha).symm ≫ ((p ⋙ Over.post B.inclusion).map η).left ≫
         eqToHom (congrArg Comma.left hb) =
       eqToHom ((congrArg Comma.left ha).symm.trans
-          (congrArg (fun X : BigFppfOver B S hS => B.inclusion.obj X.left)
+          (congrArg (fun X : AlgebraicGeometry.BigFppfOver B S hS => B.inclusion.obj X.left)
             (IsHomLift.domain_eq p g η))) ≫
         B.inclusion.map g.left ≫
-        eqToHom ((congrArg (fun X : BigFppfOver B S hS => B.inclusion.obj X.left)
+        eqToHom ((congrArg (fun X : AlgebraicGeometry.BigFppfOver B S hS => B.inclusion.obj X.left)
             (IsHomLift.codomain_eq p g η)).symm.trans (congrArg Comma.left hb)) := by
   obtain rfl := IsHomLift.domain_eq p g η
   obtain rfl := IsHomLift.codomain_eq p g η
@@ -378,9 +379,9 @@ finite extension `l / k`, an object `u₀` of `(Sch/U)` over `Spec l`, and an ar
 image to `x₀` lying over `Spec l ⟶ Spec k`. The pullback of the presentation to `Spec k` is
 smooth and surjective, so it has a point with values in a finite separable extension of `k`
 (Tag 056U). -/
-theorem exists_chartPoint (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsurj : Stack.IsSurjective B S hS a) (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a)
+theorem exists_chartPoint (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsurj : AlgebraicGeometry.Stack.IsSurjective B S hS a) (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] (iΛ : Spec (.of Λ) ⟶ S)
     (x₀ : 𝒳.val.val.obj)
     (hx₀ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj x₀ =
@@ -389,22 +390,22 @@ theorem exists_chartPoint (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigF
       ∃ (u₀ : Over U) (_ : (Over.forget U ⋙ Over.post B.inclusion).obj u₀ =
           Over.mk (Spec.map (CommRingCat.ofHom ((algebraMap k l).comp (algebraMap Λ k))) ≫ iΛ))
         (hxₗ : (𝒳.val.val.p ⋙ Over.post B.inclusion).obj
-            ((CatFiberedInGroupoids.homFunctor a.hom).obj u₀) =
+            ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀) =
           Over.mk (Spec.map (CommRingCat.ofHom ((algebraMap k l).comp (algebraMap Λ k))) ≫ iΛ))
-        (η : (CatFiberedInGroupoids.homFunctor a.hom).obj u₀ ⟶ x₀),
+        (η : (CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj u₀ ⟶ x₀),
         eqToHom (congrArg Over.left hxₗ).symm ≫
           ((𝒳.val.val.p ⋙ Over.post B.inclusion).map η).left ≫
           eqToHom (congrArg Over.left hx₀) = Spec.map (CommRingCat.ofHom (algebraMap k l)) := by
   let p := 𝒳.val.val.p
-  let F := CatFiberedInGroupoids.homFunctor a.hom
-  let Xk : BigFppfOver B S hS := p.obj x₀
+  let F := CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom
+  let Xk : AlgebraicGeometry.BigFppfOver B S hS := p.obj x₀
   obtain ⟨Tm, m, hm, hms, x, α, hα⟩ :=
-    Stack.exists_scheme_lift_of_isSurjective_isSmooth B S hS a hsurj hsm Xk ⟨x₀, rfl⟩
+    AlgebraicGeometry.Stack.exists_scheme_lift_of_isSurjective_isSmooth B S hS a hsurj hsm Xk ⟨x₀, rfl⟩
   have hk : B.inclusion.obj Xk.left = Spec (.of k) := congrArg Over.left hx₀
   let m' : B.inclusion.obj Tm ⟶ Spec (.of k) := B.inclusion.map m ≫ eqToHom hk
   have : Smooth m' := by have := hm; infer_instance
   have : Surjective m' := by have := hms; infer_instance
-  obtain ⟨l, _, _, hfin, -, pt, hpt⟩ := exists_finite_separable_point_of_smooth m'
+  obtain ⟨l, _, _, hfin, -, pt, hpt⟩ := AlgebraicGeometry.exists_finite_separable_point_of_smooth m'
   refine ⟨l, inferInstance, inferInstance, hfin, ?_⟩
   have hptm : pt ≫ B.inclusion.map m =
       Spec.map (CommRingCat.ofHom (algebraMap k l)) ≫ eqToHom hk.symm := by
@@ -416,11 +417,11 @@ theorem exists_chartPoint (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigF
     infer_instance
   have hcont : B.Contains (Spec (.of l)) :=
     contains_of_locallyOfFiniteType B (U := Xk.left) (pt ≫ B.inclusion.map m)
-  let Tobj : BigFppfOver B S hS := Over.mk (m ≫ Xk.hom)
-  let L : BigFppfOver B S hS :=
+  let Tobj : AlgebraicGeometry.BigFppfOver B S hS := Over.mk (m ≫ Xk.hom)
+  let L : AlgebraicGeometry.BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (P := B.Contains) (X := B.obj hcont) pt ≫ Tobj.hom)
   let gL : L ⟶ Tobj := Over.homMk (ObjectProperty.homMk pt) rfl
-  have hFp := CatFiberedInGroupoids.homFunctor_comp_p a.hom
+  have hFp := CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p a.hom
   have := hα
   have hxleft : (Over.forget U).obj x = Tobj :=
     (Functor.congr_obj hFp x).symm.trans (IsHomLift.domain_eq p (Over.homMk m rfl) α)
@@ -456,10 +457,10 @@ theorem exists_chartPoint (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigF
 dimensional** (the tangent space half of Tag 07X1), for the vector space structure of
 Tag 06IH. -/
 theorem finiteDimensional_artinianTangentSpace_of_isAlgebraicStack [IsLocallyNoetherian S]
-    (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS) (U : BigFppfOver B S hS)
+    (𝒳 : AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS) (U : AlgebraicGeometry.BigFppfOver B S hS)
     [LocallyOfFiniteType (B.inclusion.map U.hom)]
-    (a : Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hsurj : Stack.IsSurjective B S hS a) (hsm : Stack.AlgebraicStacks.IsSmooth B S hS a)
+    (a : AlgebraicGeometry.Stack.schemeStack.{u, w} B S hS U ⟶ 𝒳)
+    (hsurj : AlgebraicGeometry.Stack.IsSurjective B S hS a) (hsm : AlgebraicGeometry.Stack.AlgebraicStacks.IsSmooth B S hS a)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
     (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
     (x₀ : 𝒳.val.val.obj)
@@ -492,3 +493,4 @@ theorem finiteDimensional_artinianTangentSpace_of_isAlgebraicStack [IsLocallyNoe
 end Deformation.Artin
 
 end
+end Stacks

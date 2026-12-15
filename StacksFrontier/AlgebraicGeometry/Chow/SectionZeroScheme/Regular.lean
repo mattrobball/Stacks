@@ -65,15 +65,15 @@ theorem stalkIdeal_congr {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I = J) {
 
 /-- The ideal that a closed subscheme cuts out at a point is the stalk of its ideal sheaf. -/
 theorem stalkIdeal_eq_stalk {X : Scheme.{u}} (I : X.IdealSheafData) (x : X) (hx : x ∈ I.support) :
-    Stacks.AlgebraicGeometry.stalkIdeal I x hx = IdealSheafData.stalk I x :=
-  IdealSheafData.ker_stalkMap_subschemeι I ⟨x, hx⟩
+    Stacks.AlgebraicGeometry.stalkIdeal I x hx = AlgebraicGeometry.IdealSheafData.stalk I x :=
+  AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι I ⟨x, hx⟩
 
 /-- The kernel of the stalk map of the closed immersion of a closed subscheme is the stalk of its
 ideal sheaf. -/
-theorem _root_.AlgebraicGeometry.IdealSheafData.ker_subschemeι_stalkMap_eq {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.ker_subschemeι_stalkMap_eq {X : Scheme.{u}}
     (I : X.IdealSheafData) (z : I.subscheme) :
-    RingHom.ker (I.subschemeι.stalkMap z).hom = IdealSheafData.stalk I (I.subschemeι z) :=
-  IdealSheafData.ker_stalkMap_subschemeι I z
+    RingHom.ker (I.subschemeι.stalkMap z).hom = AlgebraicGeometry.IdealSheafData.stalk I (I.subschemeι z) :=
+  AlgebraicGeometry.IdealSheafData.ker_stalkMap_subschemeι I z
 
 /-- Larger ideal sheaves have larger stalks. -/
 alias stalk_mono := Stacks.Chow.idealStalk_mono
@@ -91,11 +91,11 @@ theorem isRegularZeroSchemeSequence_liftSection (C : ChowSituation.{u}) {X P : S
     (hreg : IsRegularZeroSchemeSequence C q F s (r + 2) (k - d)) :
     haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback π F (r + 2)
     IsRegularZeroSchemeSequence C
-      ((hyperplane τ (pullbackGlobalSections π F s)).subschemeι ≫ π ≫ q)
-      (liftModule τ (pullbackGlobalSections π F s)) (liftSection τ (pullbackGlobalSections π F s))
+      ((hyperplane τ (AlgebraicGeometry.pullbackGlobalSections π F s)).subschemeι ≫ π ≫ q)
+      (liftModule τ (AlgebraicGeometry.pullbackGlobalSections π F s)) (liftSection τ (AlgebraicGeometry.pullbackGlobalSections π F s))
       (r + 1) k := by
   have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback π F (r + 2)
-  set σ := pullbackGlobalSections π F s with hσdef
+  set σ := AlgebraicGeometry.pullbackGlobalSections π F s with hσdef
   have := isFiniteLocallyFreeOfRank_liftModule τ σ r
   set D := hyperplane τ σ with hDdef
   set j := D.subschemeι with hjdef
@@ -145,14 +145,14 @@ theorem isRegularZeroSchemeSequence_liftSection (C : ChowSituation.{u}) {X P : S
         AlgebraicGeometry.SheafOfModules.IsInvertible P.sheaf.obj P.ringCatSheaf.property L))
   obtain ⟨g, hg⟩ := exists_stalk_eq_span L 1 (τ.app ⊤ σ) y
   have hker : RingHom.ker (j.stalkMap z).hom = Ideal.span {g 0} := by
-    rw [IdealSheafData.ker_subschemeι_stalkMap_eq D z]
+    rw [AlgebraicGeometry.IdealSheafData.ker_subschemeι_stalkMap_eq D z]
     exact hg.trans (by rw [Set.range_unique]; rfl)
   have hsurj : Function.Surjective (j.stalkMap z).hom := j.stalkMap_surjective z
   have hgJ : g 0 ∈ J := by
     have hle := stalk_mono (hyperplane_le_zeroSchemeOfSection τ σ (r + 2)) y
     rw [hJdef, stalkIdeal_eq_stalk]
     refine hle ?_
-    change g 0 ∈ IdealSheafData.stalk (zeroSchemeOfSection P L (τ.app ⊤ σ)) y
+    change g 0 ∈ AlgebraicGeometry.IdealSheafData.stalk (zeroSchemeOfSection P L (τ.app ⊤ σ)) y
     rw [hg]
     exact Ideal.subset_span ⟨0, rfl⟩
   obtain ⟨h, hh⟩ := exists_stalk_eq_span (liftModule τ σ) (r + 1) (liftSection τ σ) z
@@ -164,7 +164,7 @@ theorem isRegularZeroSchemeSequence_liftSection (C : ChowSituation.{u}) {X P : S
     (by rwa [List.length_map, List.length_ofFn]) hmapJ
   refine ⟨List.ofFn h, List.length_ofFn, hreg', ?_⟩
   change Ideal.ofList (List.ofFn h) = _
-  rw [Ideal.ofList_ofFn, ← hh, IdealSheafData.ker_subschemeι_stalkMap_eq I' ξ'.val]
+  rw [Ideal.ofList_ofFn, ← hh, AlgebraicGeometry.IdealSheafData.ker_subschemeι_stalkMap_eq I' ξ'.val]
 
 end Stacks.Chow.SectionZeroScheme
 

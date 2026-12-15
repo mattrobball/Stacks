@@ -61,18 +61,20 @@ for algebraic spaces (Stacks 0CXB), which the algebraicity of `Coh_{X/B}` consum
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space.QuotSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
 
 /-- **Stacks 09TU.** Let `f : X ⟶ B` be a morphism of algebraic spaces over `S` which is of finite
 presentation (a field of the standing datum `D` of Situation 09TR) and separated, and let `F` be
@@ -97,7 +99,7 @@ theorem isAlgebraicSpace_and_isLocallyOfFinitePresentation_quot
     ((∃ μ < B.cutoff, IsEtaleLocallyGeneratedBelow B S hS μ D.F) →
         Nonempty (QuotSitePresheafModel D) ∧
           ∀ N : QuotSitePresheafModel D, IsAlgebraicSpace B S hS N.presheaf) ∧
-      (D.F.IsFinitePresentationOnSite →
+      ((SheafOfModules.IsFinitePresentationOnSite D.F) →
         ∀ N : QuotSitePresheafModel D,
           IsAlgebraicSpace B S hS N.presheaf ∧ IsLocallyOfFinitePresentation B S hS N.toBase) :=
   ⟨fun hF => ⟨⟨D.exists_quotSitePresheafModel.choose⟩,
@@ -121,3 +123,4 @@ end Space.QuotSituation
 end AlgebraicGeometry
 
 end
+end Stacks

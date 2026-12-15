@@ -87,19 +87,21 @@ statement never forms a tensor product.
 * [Stacks Project, Tag 080W](https://stacks.math.columbia.edu/tag/080W)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Over a diagram of affine charts, injectivity of the base change of a map of modules on
 sections gives injectivity of the extension of scalars of its sections**, for a source module
@@ -114,10 +116,10 @@ source module enters. -/
 theorem injective_lTensor_of_injective_val_app
     {X' Y' : AlgebraicSpaces B S hS} (g : X' ⟶ Y')
     {M M' : Modules.{u, u} B S hS Y'.obj Y'.property}
-    (hM : M.IsQuasicoherentOnSite) (P : M.Presentation) (u : M ⟶ M')
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (P : M.Presentation) (u : M ⟶ M')
     (e : ChartDiagram B S hS X'.obj Y'.obj g.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y'.obj ⋙ BigFppfOver.toScheme B S hS).obj e.V))
     (hgen : Function.Surjective (P.generators.π.val.app (op e.V)))
     (hex : Function.Exact ((P.relations.π ≫ kernel.ι P.generators.π).val.app (op e.V))
       (P.generators.π.val.app (op e.V)))
@@ -188,11 +190,11 @@ conversion exceeds the heartbeat limit; see the implementation notes of this fil
 `AlgebraicGeometry.Space.exists_eq_smul_of_injective_of_ker_eq_span` for the consequence stated
 with no tensor product in it. -/
 theorem injective_lTensor_val_app_of_injective (f : X ⟶ Y)
-    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-    (_hG : G.IsQuasicoherentOnSite) (u : F ⟶ G)
+    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (_hG : (SheafOfModules.IsQuasicoherentOnSite G)) (u : F ⟶ G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hinj : Function.Injective (((modulePullback B S hS f).map u).val.app (op d.U))) :
     letI := chartDiagramAlgebra B S hS (chartSpaceMapOver B S hS d.g)
       (chartSpaceIdChartDiagram B S hS f d)
@@ -225,11 +227,11 @@ chart-space spelling, in which the extension of scalars is available; since the 
 mentions no tensor product, only plain module and ring structures have to be identified with
 their spellings at `f` and `d`, and each of those identifications is definitional and cheap. -/
 theorem exists_eq_smul_of_injective_of_ker_eq_span (f : X ⟶ Y)
-    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : F.IsQuasicoherentOnSite)
-    (hG : G.IsQuasicoherentOnSite) (u : F ⟶ G)
+    {F G : Modules.{u, u} B S hS Y.obj Y.property} (hF : (SheafOfModules.IsQuasicoherentOnSite F))
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (u : F ⟶ G)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hinj : Function.Injective (((modulePullback B S hS f).map u).val.app (op d.U)))
     (hsurj : Function.Surjective (chartDiagramRestrict B S hS f d))
     (c : chartRing B S hS Y.obj Y.property d.V)
@@ -253,3 +255,4 @@ theorem exists_eq_smul_of_injective_of_ker_eq_span (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

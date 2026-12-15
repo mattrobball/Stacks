@@ -67,11 +67,13 @@ global-sections map was constructed with.
 * [Stacks Project, Tag 01MP](https://stacks.math.columbia.edu/tag/01MP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
+open AlgebraicGeometry _root_.AlgebraicGeometry _root_.CategoryTheory Opposite TopologicalSpace DirectSum
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 open scoped Stacks.GradedLocalization
 
@@ -410,3 +412,4 @@ public noncomputable def globalSectionsRingMap : GlobalSectionsRingMap 𝒮 :=
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

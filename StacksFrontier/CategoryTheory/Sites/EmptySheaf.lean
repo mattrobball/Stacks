@@ -25,6 +25,7 @@ sheafification nor a colimit is involved.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
@@ -79,3 +80,4 @@ theorem hasInitialSheafOfTypes : HasInitial (Sheaf J (Type w)) :=
 end EmptySheaf
 
 end CategoryTheory
+end Stacks

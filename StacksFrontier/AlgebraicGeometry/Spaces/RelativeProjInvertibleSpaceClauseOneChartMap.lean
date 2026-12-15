@@ -46,13 +46,15 @@ equalities `…pointLaurentPieceQcoh_obj_eq_tensorPowerModule` and
 * [Stacks Project, Tag 01NR](https://stacks.math.columbia.edu/tag/01NR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A composite heterogeneously equal to a composite of heterogeneously equal morphisms.**  If
 `a' ≫ b' = g'` and `a`, `b` are heterogeneously equal to `a'`, `b'` (through objects `Y = Y'`,
@@ -76,16 +78,17 @@ theorem comp_eq_eqToHom_comp_comp_eqToHom_of_heq {C : Type*} [Category C] {X Y Z
 
 /-- The contraction `q^*(g^*F) ≅ (q ≫ g)^*F = π^*F` followed by a morphism is the canonical
 identification `Stacks.AlgebraicGeometry.ModuleLimits.canHom` followed by it. -/
-theorem pullbackComp_hom_app_comp_pullbackCongr_hom_app_comp_eq_canHom_comp {W Z X : Scheme.{u}}
+theorem pullbackComp_hom_app_comp_pullbackCongr_hom_app_comp_eq_canHom_comp {W Z X : AlgebraicGeometry.Scheme.{u}}
     (q : W ⟶ Z) (g : Z ⟶ X) {π : W ⟶ X} (hπ : q ≫ g = π) (F : X.Modules) {N : W.Modules}
-    (θ : (Scheme.Modules.pullback π).obj F ⟶ N) :
-    (Scheme.Modules.pullbackComp q g).hom.app F ≫ (Scheme.Modules.pullbackCongr hπ).hom.app F ≫ θ =
+    (θ : (AlgebraicGeometry.Scheme.Modules.pullback π).obj F ⟶ N) :
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp q g).hom.app F ≫ (AlgebraicGeometry.Scheme.Modules.pullbackCongr hπ).hom.app F ≫ θ =
       Stacks.AlgebraicGeometry.ModuleLimits.canHom q g π hπ F ≫ θ :=
   (Category.assoc _ _ _).symm
 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -223,3 +226,4 @@ theorem quasicoherentPullbackMap_fibrePsiQcohHom_comp_chartSchemeTheta :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

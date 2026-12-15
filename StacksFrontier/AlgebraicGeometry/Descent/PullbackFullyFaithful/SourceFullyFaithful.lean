@@ -31,22 +31,24 @@ presieve in `AlgebraicGeometry.Scheme.fpqcPrecoverage`.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- A base change of an fpqc covering by a single morphism is again one. -/
-lemma singleton_pullback_snd_mem_fpqcPrecoverage {S X X' : Scheme.{u}}
+lemma singleton_pullback_snd_mem_fpqcPrecoverage {S X X' : AlgebraicGeometry.Scheme.{u}}
     (a : X ⟶ S) (a' : X' ⟶ S)
-    (hcover : Presieve.singleton a ∈ Scheme.fpqcPrecoverage S) :
-    Presieve.singleton (pullback.snd a a') ∈ Scheme.fpqcPrecoverage X' := by
+    (hcover : Presieve.singleton a ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
+    Presieve.singleton (pullback.snd a a') ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage X' := by
   have hc : Presieve.ofArrows (fun _ : PUnit.{u + 2} ↦ X) (fun _ ↦ a) ∈
-      Scheme.fpqcPrecoverage S := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage S := by
     simpa only [Presieve.ofArrows_pUnit.{u + 1}] using hcover
   have hb := Precoverage.IsStableUnderBaseChange.mem_coverings_of_isPullback
-    (J := Scheme.fpqcPrecoverage.{u}) (ι := PUnit.{u + 2}) (S := S)
+    (J := AlgebraicGeometry.Scheme.fpqcPrecoverage.{u}) (ι := PUnit.{u + 2}) (S := S)
     (X := fun _ ↦ X) (f := fun _ ↦ a) hc (Y := X') a'
     (P := fun _ ↦ pullback a a')
     (p₁ := fun _ ↦ pullback.snd a a') (p₂ := fun _ ↦ pullback.fst a a')
@@ -57,8 +59,8 @@ lemma singleton_pullback_snd_mem_fpqcPrecoverage {S X X' : Scheme.{u}}
 faithful on descent data if `X ⟶ S` is an fpqc covering. -/
 @[stacks 040K, sga "1 VIII 5.2"]
 lemma pullbackFunctor_fullyFaithful_of_source_fpqc
-    {S X X' : Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S) (f : X ⟶ X') (comm : f ≫ a' = a)
-    (hcover : Presieve.singleton a ∈ Scheme.fpqcPrecoverage S) :
+    {S X X' : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S) (a' : X' ⟶ S) (f : X ⟶ X') (comm : f ≫ a' = a)
+    (hcover : Presieve.singleton a ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) :
     Nonempty
       (DescentData.pullbackFunctor a' a (𝟙 S) f
         (by simpa using comm)).functor.FullyFaithful := by
@@ -84,3 +86,4 @@ lemma pullbackFunctor_fullyFaithful_of_source_fpqc
     (directIso.iso.trans (DescentData.pullbackFactorizationIso P₀ P₂ Pⱼ)).symm⟩
 
 end AlgebraicGeometry
+end Stacks

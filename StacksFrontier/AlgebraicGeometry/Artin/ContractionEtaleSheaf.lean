@@ -95,17 +95,19 @@ which this file does not prove.
 * [Stacks Project, Tag 0GHG](https://stacks.math.columbia.edu/tag/0GHG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LocallyNoetherianOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A family of locally Noetherian objects over `S` is an *étale covering* exactly when its
 underlying family is a chosen étale covering family of the ambient big fppf site, that is one
@@ -156,7 +158,7 @@ theorem ofArrows_mem_etalePrecoverage_of_isEtaleCovering
     {E : Covering (LocallyNoetherianOver B S hS)} (hE : IsEtaleCovering B S hS E) :
     Presieve.ofArrows (fun i => (toScheme B S hS).obj (E.2.X i))
         (fun i => (toScheme B S hS).map (E.2.f i)) ∈
-      Scheme.etalePrecoverage ((toScheme B S hS).obj E.1) :=
+      AlgebraicGeometry.Scheme.etalePrecoverage ((toScheme B S hS).obj E.1) :=
   hE.2
 
 /-- An étale covering family of the locally Noetherian site over `S` is jointly surjective on
@@ -167,8 +169,8 @@ theorem exists_mem_range_pointsMap_of_isEtaleCovering
     (x : Space.points B S hS (yoneda.obj E.1.obj)) :
     ∃ i : E.2.I₀, x ∈ Set.range (Space.pointsMap B S hS
       (yoneda.obj (E.2.X i).obj) (yoneda.map (E.2.f i).hom)) := by
-  obtain ⟨i, y, hy⟩ := ((Scheme.ofArrows_mem_precoverage_iff
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))).mp
+  obtain ⟨i, y, hy⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))).mp
     (ofArrows_mem_etalePrecoverage_of_isEtaleCovering B S hS hE)).1
       (Space.pointsToScheme B S hS E.1.obj x)
   obtain ⟨z, hz⟩ := Space.surjective_pointsToScheme B S hS (E.2.X i).obj y
@@ -182,7 +184,7 @@ namespace Artin
 
 namespace ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GHG** as a statement: in the situation of Stacks 0GH8 the functor `F` of
 Stacks 0GHA satisfies the sheaf property for every étale covering of locally Noetherian
@@ -244,3 +246,4 @@ end Artin
 end AlgebraicGeometry
 
 end
+end Stacks

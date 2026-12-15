@@ -47,15 +47,17 @@ adjoints are arguments, as there: each consumer uses its own representative (the
 of Mathlib, at whatever sheafification instance it was built with).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v' u' u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
   (A : Type u') [Category.{v'} A]
 
 /-- **Restriction along an étale morphism commutes with the passage between the two models of the
@@ -78,3 +80,4 @@ public def toEtaleSiteRestrictionIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -72,18 +72,18 @@ namespace Stacks.FundamentalGroup.InfinitesimalLift
 /-- The unique finite étale cover of `S'` restricting to a given finite étale cover of `S`, for a
 thickening `S ⟶ S'`. -/
 public def liftAlongThickening {S S' : Scheme.{u}} (j : S ⟶ S') (hj : IsThickening j)
-    (A : FiniteEtaleOver S) : FiniteEtaleOver S' :=
-  letI := finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
-  (finiteEtaleBaseChange j).asEquivalence.inverse.obj A
+    (A : AlgebraicGeometry.FiniteEtaleOver S) : AlgebraicGeometry.FiniteEtaleOver S' :=
+  letI := AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
+  (AlgebraicGeometry.finiteEtaleBaseChange j).asEquivalence.inverse.obj A
 
 /-- The lift restricts to the given cover. -/
 public def liftAlongThickeningIso {S S' : Scheme.{u}} (j : S ⟶ S') (hj : IsThickening j)
-    (A : FiniteEtaleOver S) :
-    (finiteEtaleBaseChange j).obj (liftAlongThickening j hj A) ≅ A :=
-  letI := finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
-  (finiteEtaleBaseChange j).asEquivalence.counitIso.app A
+    (A : AlgebraicGeometry.FiniteEtaleOver S) :
+    (AlgebraicGeometry.finiteEtaleBaseChange j).obj (liftAlongThickening j hj A) ≅ A :=
+  letI := AlgebraicGeometry.finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
+  (AlgebraicGeometry.finiteEtaleBaseChange j).asEquivalence.counitIso.app A
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (A : FiniteEtaleOver Z)
+variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (A : AlgebraicGeometry.FiniteEtaleOver Z)
 
 /-- The structure morphism of an infinitesimal neighbourhood of a closed immersion is a closed
 immersion. -/
@@ -96,34 +96,34 @@ public instance isClosedImmersion_nthOrderToBase (n : ℕ) :
 /-! ### The covers of the infinitesimal neighbourhoods -/
 
 /-- **The finite étale cover `Cₙ` of the `n`-th infinitesimal neighbourhood** lifting `A`. -/
-public def cover : (n : ℕ) → FiniteEtaleOver (nthOrderInfinitesimalNeighbourhood i n)
+public def cover : (n : ℕ) → AlgebraicGeometry.FiniteEtaleOver (nthOrderInfinitesimalNeighbourhood i n)
   | 0 => liftAlongThickening (nthOrderInclusion i 0) (nthOrderInclusion_isThickening i 0) A
   | n + 1 => liftAlongThickening (nthOrderSucc i n) (nthOrderSucc_isThickening i n) (cover n)
 
 /-- The base change of `C₀` to `Z` is `A`. -/
-public def coverZeroIso : (finiteEtaleBaseChange (nthOrderInclusion i 0)).obj (cover i A 0) ≅ A :=
+public def coverZeroIso : (AlgebraicGeometry.finiteEtaleBaseChange (nthOrderInclusion i 0)).obj (cover i A 0) ≅ A :=
   liftAlongThickeningIso _ _ A
 
 /-- The base change of `Cₙ₊₁` to `Zₙ` is `Cₙ`. -/
 public def coverSuccIso (n : ℕ) :
-    (finiteEtaleBaseChange (nthOrderSucc i n)).obj (cover i A (n + 1)) ≅ cover i A n :=
+    (AlgebraicGeometry.finiteEtaleBaseChange (nthOrderSucc i n)).obj (cover i A (n + 1)) ≅ cover i A n :=
   liftAlongThickeningIso _ _ (cover i A n)
 
 /-- The transition `Cₙ ⟶ Cₙ₊₁`. -/
 public def step (n : ℕ) : (cover i A n).left ⟶ (cover i A (n + 1)).left :=
-  (coverSuccIso i A n).inv.left ≫ finiteEtaleBaseChangeProj (nthOrderSucc i n) (cover i A (n + 1))
+  (coverSuccIso i A n).inv.left ≫ AlgebraicGeometry.finiteEtaleBaseChangeProj (nthOrderSucc i n) (cover i A (n + 1))
 
 /-- **The squares of the tower are cartesian:** `Cₙ = Cₙ₊₁ ×_{Zₙ₊₁} Zₙ`. -/
 public theorem isPullback_step (n : ℕ) :
     IsPullback (step i A n) (cover i A n).hom (cover i A (n + 1)).hom (nthOrderSucc i n) := by
   let e := coverSuccIso i A n
-  let e' : (cover i A n).left ≅ pullback (cover i A (n + 1)).hom (nthOrderSucc i n) :=
+  let e' : (cover i A n).left ≅ Limits.pullback (cover i A (n + 1)).hom (nthOrderSucc i n) :=
     { hom := e.inv.left
       inv := e.hom.left
       hom_inv_id := congrArg (fun f => f.left) e.inv_hom_id
       inv_hom_id := congrArg (fun f => f.left) e.hom_inv_id }
   refine IsPullback.of_iso_pullback ⟨?_⟩ e' rfl ?_
-  · rw [step, Category.assoc, finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc]
+  · rw [step, Category.assoc, AlgebraicGeometry.finiteEtaleBaseChangeProj_comp_hom, ← Category.assoc]
     exact congrArg (· ≫ nthOrderSucc i n) (MorphismProperty.Over.w e.inv)
   · exact MorphismProperty.Over.w e.inv
 
@@ -164,7 +164,7 @@ public abbrev algebra (n : ℕ) : AlgebraSheaf X := pushforwardAlgebra (toBase i
 
 /-- The transition morphism of algebras `(Cₙ₊₁ ⟶ X)_* 𝒪 ⟶ (Cₙ ⟶ X)_* 𝒪`. -/
 public def algebraStep (n : ℕ) : algebra i A (n + 1) ⟶ algebra i A n :=
-  AdicFiniteAlgebra.pushforwardAlgebraHomOfEq (toBase i A n) (toBase i A (n + 1)) (step i A n)
+  AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq (toBase i A n) (toBase i A (n + 1)) (step i A n)
     (step_toBase i A n)
 
 /-- The preimage of an open of `X` in `Cₙ` is its preimage in `Cₙ₊₁` pulled back to `Cₙ`. -/
@@ -177,7 +177,7 @@ public theorem algebraStep_app (n : ℕ) (U : X.Opens) :
     (algebraStep i A n).right.hom.app (op U) =
       (step i A n).appLE (toBase i A (n + 1) ⁻¹ᵁ U) (toBase i A n ⁻¹ᵁ U)
         (toBase_preimage i A n U).le :=
-  AdicFiniteAlgebra.pushforwardAlgebraHomOfEq_app _ _ _ _ U
+  AlgebraicGeometry.AdicFiniteAlgebra.pushforwardAlgebraHomOfEq_app _ _ _ _ U
 
 /-- The ideal sheaf cutting out `Zₙ` in `X` is `(ker i) ^ (n + 1)`. -/
 public theorem ker_nthOrderToBase (n : ℕ) : (nthOrderToBase i n).ker = i.ker ^ (n + 1) :=
@@ -190,9 +190,9 @@ public theorem algebraStep_app_surjective_ker (n : ℕ) (U : X.affineOpens) :
       RingHom.ker ((algebraStep i A n).right.hom.app (op U.val)).hom =
         Ideal.map ((toBase i A (n + 1)).app U.val).hom (i.ker.ideal U ^ (n + 1)) := by
   obtain ⟨hs, hk⟩ :=
-    AdicFiniteAlgebra.app_surjective_ker_of_isPullback (isPullback_step_toBase i A n) U
+    AlgebraicGeometry.AdicFiniteAlgebra.app_surjective_ker_of_isPullback (isPullback_step_toBase i A n) U
   rw [ker_nthOrderToBase] at hk
-  have hb := AdicFiniteAlgebra.bijective_presheaf_map_of_eq
+  have hb := AlgebraicGeometry.AdicFiniteAlgebra.bijective_presheaf_map_of_eq
     (Y := (cover i A n).left) (toBase_preimage i A n U.val)
   rw [algebraStep_app, Scheme.Hom.appLE]
   refine ⟨fun y => ?_, ?_⟩
@@ -227,7 +227,7 @@ public theorem moduleFinite_module (n : ℕ) (U : X.affineOpens) :
   IsFinite.finite_app (toBase i A n) U.val U.property
 
 /-- The module `(Cₙ ⟶ X)_* 𝒪_{Cₙ}` is coherent. -/
-public theorem isCoherent_module [IsLocallyNoetherian X] (n : ℕ) : (module i A n).IsCoherent :=
+public theorem isCoherent_module [IsLocallyNoetherian X] (n : ℕ) : (Root.SheafOfModules.IsCoherent (module i A n)) :=
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isFiniteTildeOn _ fun U hU =>
     Stacks.AlgebraicGeometry.FiniteDirectImageCoherent.isFiniteTildeOn_of_moduleFinite_sections
       _ ⟨U, hU⟩ (moduleFinite_module i A n ⟨U, hU⟩)
@@ -282,7 +282,7 @@ public theorem π_moduleQuot (n : ℕ) :
 
 /-- The comparison `ℱₙ₊₁ / I ^ (n+1) ℱₙ₊₁ ⟶ ℱₙ` is an isomorphism. -/
 public instance isIso_moduleQuot (n : ℕ) : IsIso (moduleQuot i A n) :=
-  AdicFiniteAlgebra.isIso_cokernelDesc_of_affine_algebra _ _ (toBase i A (n + 1))
+  AlgebraicGeometry.AdicFiniteAlgebra.isIso_cokernelDesc_of_affine_algebra _ _ (toBase i A (n + 1))
     (algebra i A n) (algebraStep i A n) _ (π_moduleQuot i A n)
     (fun U => (algebraStep_app_surjective_ker i A n U).1)
     (fun U => (algebraStep_app_surjective_ker i A n U).2.le)
@@ -304,7 +304,7 @@ The sequence `M` is a variable: a term `(Functor.ofOpSequence f).obj (op n)` red
 of the powers of the ideal sheaf. -/
 private theorem isCoherentAdicSystem_ofOpSequence {Y : Scheme.{u}} {I : Y.IdealSheafData}
     {M : ℕ → Y.Modules} (f : ∀ n, M (n + 1) ⟶ M n)
-    (hcoh : ∀ n, (M n).IsCoherent)
+    (hcoh : ∀ n, (Root.SheafOfModules.IsCoherent (M n)))
     (hann : ∀ n, Stacks.Algebraization.idealPowerMultiple I (n + 1) (M n) = ⊥)
     (hquot : ∀ n, ∃ e : Stacks.Algebraization.idealPowerQuotient I (n + 1) (M (n + 1)) ≅ M n,
       cokernel.π ((Stacks.Algebraization.idealPowerMultiple I (n + 1) (M (n + 1))).ι) ≫ e.hom =
@@ -356,7 +356,7 @@ public theorem isFiniteLocallyFreeAdic_system [IsLocallyNoetherian X] :
     (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation c).mpr
       ⟨inferInstance, inferInstance, inferInstance⟩
   refine ⟨(Scheme.Modules.pushforward c).obj (SheafOfModules.unit _),
-    (Scheme.Modules.isFiniteLocallyFree_iff _).mpr hc.toIsFiniteLocallyFree, ⟨?_⟩⟩
+    (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr hc.toIsFiniteLocallyFree, ⟨?_⟩⟩
   have hfac : c ≫ (i.ker ^ (n + 1)).subschemeι = toBase i A n := by
     rw [Category.assoc, toSubscheme_subschemeι]
   exact (Scheme.Modules.pushforwardComp c (i.ker ^ (n + 1)).subschemeι).app _ ≪≫

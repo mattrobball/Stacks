@@ -47,7 +47,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 /-- `Mod(O)` is monoidal for `sheafTensor`, at pinned universes, as in
 `StacksFrontier.CategoryTheory.Sites.Cohomology.Monoidal.DerivedCategory`. -/
@@ -56,7 +56,7 @@ attribute [local instance] _root_.SheafOfModules.preservesColimit_tensorRight_sh
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (R : Sheaf J CommRingCat.{u}) :
     MonoidalCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor.{u, u} R
+  SheafOfModules.monoidalCategorySheafTensor.{u, u} R
 
 /-- `Mod(O)` is symmetric monoidal, at pinned universes. -/
 @[instance_reducible] local instance symmetricCategoryMod
@@ -64,7 +64,7 @@ attribute [local instance] _root_.SheafOfModules.preservesColimit_tensorRight_sh
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (R : Sheaf J CommRingCat.{u}) :
     SymmetricCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
-  _root_.SheafOfModules.symmetricCategorySheafTensor.{u, u} R
+  SheafOfModules.symmetricCategorySheafTensor.{u, u} R
 
 attribute [local instance] CochainComplex.symmetricCategory
 
@@ -74,7 +74,7 @@ local instance monoidalPreadditiveMod
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (R : Sheaf J CommRingCat.{u}) :
     MonoidalPreadditive (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor.{u, u} R
+  SheafOfModules.monoidalPreadditiveSheafTensor.{u, u} R
 
 /-- `Mod(O)` is monoidal closed, at pinned universes. -/
 @[instance_reducible] local instance monoidalClosedMod
@@ -82,7 +82,7 @@ local instance monoidalPreadditiveMod
     [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (R : Sheaf J CommRingCat.{u}) :
     MonoidalClosed (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R)) :=
-  _root_.SheafOfModules.monoidalClosedSheafTensor.{u, u} R
+  SheafOfModules.monoidalClosedSheafTensor.{u, u} R
 
 /-- The graded tensor products of `O`-modules exist. -/
 local instance hasTensorMod
@@ -93,24 +93,24 @@ local instance hasTensorMod
       GradedObject.HasTensor A B :=
   fun _ _ => inferInstance
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- The pullback of sheaves of modules along a morphism of ringed topoi is additive, being a
 left adjoint. -/
 instance additive_pullbackTopos : f.pullbackTopos.Additive :=
-  Adjunction.left_adjoint_additive (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f)
+  Adjunction.left_adjoint_additive (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f)
 
 /-- The pullback of sheaves of modules along a morphism of ringed topoi preserves colimits,
 being a left adjoint. -/
 instance preservesColimitsOfSize_pullbackTopos :
     PreservesColimitsOfSize.{0, 0} f.pullbackTopos :=
   Adjunction.leftAdjoint_preservesColimits
-    (RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f)
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackPushforwardAdjunctionTopos f)
 
 variable [PreservesFiniteLimits f.pullbackTopos]
 

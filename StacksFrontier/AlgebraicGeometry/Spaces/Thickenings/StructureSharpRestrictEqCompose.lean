@@ -101,15 +101,17 @@ comparison of [Stacks Project, Tag 05ZM], and the tag stays where
 * [Stacks Project, Tag 0618](https://stacks.math.columbia.edu/tag/0618)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Moving a transport across a composition isomorphism -/
 
@@ -225,3 +227,4 @@ end Restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

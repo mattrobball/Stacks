@@ -43,10 +43,11 @@ adjoints (`CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app`).
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 open Deformation.ToposThickening
 
 universe u
@@ -265,3 +266,4 @@ end MorphismOfThickenings
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

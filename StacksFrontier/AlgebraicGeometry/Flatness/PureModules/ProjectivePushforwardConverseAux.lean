@@ -44,17 +44,19 @@ the chart argument.
 * [Stacks Project, Tag 05MD](https://stacks.math.columbia.edu/tag/05MD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped TensorProduct AlgebraicGeometry
+open scoped _root_.TensorProduct _root_.AlgebraicGeometry
 
 universe u v w
 
 /-! ### The associated-prime bridges -/
 
 namespace Module
+open scoped _root_.Module
 
 /-- An associated prime of the fibre module, in the `IsAssociatedPrimeStacks` spelling, lies in
 the relative assassin of the module over the ring map. The two differ only in annihilating the
@@ -88,22 +90,22 @@ namespace AlgebraicGeometry
 
 /-- The ring map restricting scalars from an open to its tautological preimage is the one the
 direct image uses. -/
-theorem appLE_preimage_self {Y T : Scheme.{u}} (q : Y ⟶ T) (V : T.Opens) :
+theorem appLE_preimage_self {Y T : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ T) (V : T.Opens) :
     q.appLE V (q ⁻¹ᵁ V) le_rfl = q.app V := by
-  simp [Scheme.Hom.appLE]
+  simp [AlgebraicGeometry.Scheme.Hom.appLE]
 
 /-- Sections of a direct image over an open are the sections of the module over the preimage of
 that open, with scalars restricted along the morphism. Hence one is projective exactly when the
 other is. -/
-theorem projective_pushforward_sections_iff {Y T : Scheme.{u}} (q : Y ⟶ T) (G : Y.Modules)
+theorem projective_pushforward_sections_iff {Y T : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ T) (G : Y.Modules)
     (V : T.Opens) :
-    Module.Projective Γ(T, V) Γ((Scheme.Modules.pushforward q).obj G, V) ↔
+    Module.Projective Γ(T, V) Γ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj G, V) ↔
       (letI : Module Γ(T, V) Γ(G, q ⁻¹ᵁ V) := Module.compHom Γ(G, q ⁻¹ᵁ V) (q.app V).hom
        Module.Projective Γ(T, V) Γ(G, q ⁻¹ᵁ V)) := Iff.rfl
 
 /-- The `appLE` spelling of the scalars on the sections over a tautological preimage agrees with
 the `app` spelling that the direct image uses. -/
-theorem projective_sections_appLE_iff_app {Y T : Scheme.{u}} (q : Y ⟶ T) (G : Y.Modules)
+theorem projective_sections_appLE_iff_app {Y T : AlgebraicGeometry.Scheme.{u}} (q : Y ⟶ T) (G : Y.Modules)
     (V : T.Opens) :
     (letI : Module Γ(T, V) Γ(G, q ⁻¹ᵁ V) :=
       Module.compHom Γ(G, q ⁻¹ᵁ V) (q.appLE V (q ⁻¹ᵁ V) le_rfl).hom
@@ -114,38 +116,39 @@ theorem projective_sections_appLE_iff_app {Y T : Scheme.{u}} (q : Y ⟶ T) (G : 
 
 /-- On an affine base, projectivity of the global sections of a quasi-coherent module over an
 affine morphism makes its direct image locally projective. -/
-theorem isLocallyProjective_pushforward_of_projective_sections {Y T : Scheme.{u}} [IsAffine T]
-    (q : Y ⟶ T) [IsAffineHom q] (G : Y.Modules) [G.IsQuasicoherent]
+theorem isLocallyProjective_pushforward_of_projective_sections {Y T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (q : Y ⟶ T) [AlgebraicGeometry.IsAffineHom q] (G : Y.Modules) [G.IsQuasicoherent]
     (hproj : letI : Module Γ(T, ⊤) Γ(G, ⊤) := Module.compHom Γ(G, ⊤) q.appTop.hom
       Module.Projective Γ(T, ⊤) Γ(G, ⊤)) :
-    Scheme.Modules.IsLocallyProjective ((Scheme.Modules.pushforward q).obj G) := by
+    Scheme.Modules.IsLocallyProjective ((AlgebraicGeometry.Scheme.Modules.pushforward q).obj G) := by
   let : Module Γ(T, ⊤) Γ(G, ⊤) := Module.compHom Γ(G, ⊤) q.appTop.hom
   refine (isLocallyProjective_iff_exists_affineOpen_cover _).2
     ⟨PUnit, fun _ => ⊤, TopologicalSpace.IsOpenCover.mk (by simp),
-      fun _ => isAffineOpen_top _, fun _ => ?_⟩
+      fun _ => AlgebraicGeometry.isAffineOpen_top _, fun _ => ?_⟩
   change Module.Projective Γ(T, ⊤) Γ(G, ⊤)
   exact hproj
 
 /-! ### Sections of étale morphisms -/
 
 /-- The pullback of a quasi-coherent module along a morphism of schemes is quasi-coherent. -/
-theorem isQuasicoherent_pullback_obj {A B : Scheme.{u}} (u : A ⟶ B) (G : B.Modules)
-    [G.IsQuasicoherent] : ((Scheme.Modules.pullback u).obj G).IsQuasicoherent :=
+theorem isQuasicoherent_pullback_obj {A B : AlgebraicGeometry.Scheme.{u}} (u : A ⟶ B) (G : B.Modules)
+    [G.IsQuasicoherent] : ((AlgebraicGeometry.Scheme.Modules.pullback u).obj G).IsQuasicoherent :=
   @SheafOfModules.modulePullback_isQuasicoherent A.toRingedSpace B.toRingedSpace
     u.toLRSHom.toShHom G (show G.IsQuasicoherent from inferInstance)
 
 /-- Projectivity of the sections over an open transports along an isomorphism of modules. -/
-theorem projective_sections_of_iso_at {T : Scheme.{u}} {M N : T.Modules} (e : M ≅ N)
+theorem projective_sections_of_iso_at {T : AlgebraicGeometry.Scheme.{u}} {M N : T.Modules} (e : M ≅ N)
     (V : T.Opens) (hM : Module.Projective Γ(T, V) Γ(M, V)) :
     Module.Projective Γ(T, V) Γ(N, V) := by
   have := hM
   let φ : Γ(M, V) →ₗ[Γ(T, V)] Γ(N, V) :=
     { toFun := fun x => e.hom.app V x
       map_add' := fun x y => map_add (e.hom.app V).hom x y
-      map_smul' := fun r x => Scheme.Modules.Hom.app_smul e.hom r x }
+      map_smul' := fun r x => AlgebraicGeometry.Scheme.Modules.Hom.app_smul e.hom r x }
   exact Module.Projective.of_equiv'
     (LinearEquiv.ofBijective φ (ConcreteCategory.bijective_of_isIso (e.hom.app V)))
 
 end AlgebraicGeometry
 
 end
+end Stacks

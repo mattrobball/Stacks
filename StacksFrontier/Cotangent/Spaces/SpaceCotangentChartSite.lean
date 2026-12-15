@@ -56,6 +56,7 @@ sheaf of the cotangent complex of Tag 08VD; so `L_{X/Λ}` needs no further lift.
 * [Stacks Project, Tag 08VG](https://stacks.math.columbia.edu/tag/08VG)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
 attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
 attribute [local instance]
@@ -66,18 +67,19 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation Stacks.Cohomology.DerivedLowerShriek
 
 universe u
 
 namespace AlgebraicGeometry.Space.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
 variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (CommRingCat.of Λ)))
-  (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
+  (hS : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of Λ)))
+  (X : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
+  (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
 
 attribute [local instance] HasDerivedCategory.standard hasSheafify_addCommGrpCat_topology
   wEqualsLocallyBijective_topology
@@ -85,7 +87,7 @@ attribute [local instance] HasDerivedCategory.standard hasSheafify_addCommGrpCat
 /-- `𝒪_X` presented in the coefficient universe of the chart topos, as a sheaf of rings on the
 base site of the fibred category situation of Tag 08P8. -/
 abbrev chartBaseRing : Sheaf (fibredCategorySituation Λ B hS X hX).base.J RingCat.{u + 1} :=
-  ringSheaf (smallEtaleStructureSheafULift B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
+  ringSheaf (smallEtaleStructureSheafULift B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩)
 
 /-- The equivalence between `π⁻¹𝒪_X`-modules in the two presentations of `π⁻¹𝒪_X` on the chart
 site: restriction of scalars along `chartStructureRingIso`. -/
@@ -222,9 +224,9 @@ a complex of sheaves of modules over the base ring of the fibred category situat
 sheafification of the presheaf complex of Tag 08SX over the base `U ↦ Λ`, and is `L_{𝒪_X/Λ̲}` by
 `sheafifiedSectionwiseCotangentComplexConstantIso`. -/
 abbrev chartSheafifiedSectionwiseCotangentComplex
-    (φ : (constantSheaf (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    (φ : (constantSheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
       CommRingCat.{u}).obj (CommRingCat.of Λ) ⟶
-        (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O) :
+        (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O) :
     CochainComplex (SheafOfModules.{u + 1} (chartBaseRing Λ B hS X hX)) ℤ :=
   (chartBaseSheafification Λ B hS X hX).obj (sectionwiseCotangentComplexConstant φ)
 
@@ -234,10 +236,10 @@ abbrev chartSheafifiedSectionwiseCotangentComplex
 `L_{𝒪_X(U)/Λ}`, for any structure map `φ : Λ̲ ⟶ 𝒪_X` restricting on sections to the structure
 maps `Λ → Γ(U, 𝒪_U)` of the étale charts. -/
 def chartModulePointSheafComplexSectionwiseIso
-    (φ : (constantSheaf (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+    (φ : (constantSheaf (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
       CommRingCat.{u}).obj (CommRingCat.of Λ) ⟶
-        (smallEtaleRingedTopos B (Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
-    (hφ : toSheafify (SmallEtale.topology B (Spec (CommRingCat.of Λ)) hS X)
+        (smallEtaleRingedTopos B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS ⟨X, hX⟩).O)
+    (hφ : toSheafify (SmallEtale.topology B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS X)
         ((Functor.const _).obj (CommRingCat.of Λ)) ≫ φ.hom =
       etaleConstantStructurePresheafMap Λ B hS X) :
     modulePointSheafComplex (chartBaseRing Λ B hS X hX)
@@ -267,7 +269,7 @@ charts of an algebraic space X over a ring Λ, with L_{X/Λ} the cotangent compl
 (Tag 08VD, sections lifted to the universe of the site); built from the canonical maps of the
 proof: flatness of Ω, Tag 08VL, Tag 08SX and Tag 08VG"]
 def cotangentComplexIsoDerivedLowerShriekInverseImage :
-    cotangentComplexDerived B (Spec (CommRingCat.of Λ)) hS (structureToSpec Λ B hS ⟨X, hX⟩) ≅
+    cotangentComplexDerived B (AlgebraicGeometry.Spec (CommRingCat.of Λ)) hS (structureToSpec Λ B hS ⟨X, hX⟩) ≅
       (chartDerivedLowerShriek Λ B hS X hX).obj
         ((derivedHorizontalInverseImage Λ B hS X hX).obj
           ((DerivedCategory.singleFunctor _ 0).obj (chartDifferentials Λ B hS X hX))) :=
@@ -284,3 +286,4 @@ def cotangentComplexIsoDerivedLowerShriekInverseImage :
 end AlgebraicGeometry.Space.PolynomialChart
 
 end
+end Stacks

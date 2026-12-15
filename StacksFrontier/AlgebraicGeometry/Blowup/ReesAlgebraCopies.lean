@@ -134,14 +134,14 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData)
 /-- Over an affine open, the sections of the ideal sheaf of `I` are `I`'s own ideal there, in the
 `SheafOfModules.idealAt` spelling that the powers of a sheaf of ideals are stated in. -/
 public theorem idealAt_unitSubmodule_affine (V : X.affineOpens) :
-    SheafOfModules.idealAt I.unitSubmodule (op V.val) = I.ideal V :=
-  I.unitSubmodule_obj_affine V
+    SheafOfModules.idealAt (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (op V.val) = I.ideal V :=
+  (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule_obj_affine I V)
 
 /-- **Over an affine open, the sections of the ideal sheaf of `Iⁿ` are the `n`-th power of the
 sections of the ideal sheaf of `I`.** -/
 public theorem idealAt_unitSubmodule_pow_affine (n : ℕ) (V : X.affineOpens) :
-    SheafOfModules.idealAt (I ^ n).unitSubmodule (op V.val) =
-      SheafOfModules.idealAt I.unitSubmodule (op V.val) ^ n := by
+    SheafOfModules.idealAt (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n)) (op V.val) =
+      SheafOfModules.idealAt (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (op V.val) ^ n := by
   rw [idealAt_unitSubmodule_affine (I ^ n) V, idealAt_unitSubmodule_affine I V]
   exact congrFun (Scheme.IdealSheafData.ideal_pow I n) V
 
@@ -149,12 +149,12 @@ public theorem idealAt_unitSubmodule_pow_affine (n : ℕ) (V : X.affineOpens) :
 section of the ideal sheaf of `Iⁿ`.** The containment is checked on the affine opens, where both
 sides are computed, and carried to an arbitrary open because the target is a sheaf submodule. -/
 public theorem pow_idealAt_unitSubmodule_le (n : ℕ) (U : (Opens X)ᵒᵖ) :
-    SheafOfModules.idealAt I.unitSubmodule U ^ n ≤
-      SheafOfModules.idealAt (I ^ n).unitSubmodule U := by
+    SheafOfModules.idealAt (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) U ^ n ≤
+      SheafOfModules.idealAt (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n)) U := by
   intro a ha
-  refine Stacks.Algebraization.mem_submodule_of_affine (I ^ n).unitSubmodule U.unop a
+  refine Stacks.Algebraization.mem_submodule_of_affine (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n)) U.unop a
     fun V i ↦ ?_
-  change _ ∈ SheafOfModules.idealAt (I ^ n).unitSubmodule (op V.val)
+  change _ ∈ SheafOfModules.idealAt (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n)) (op V.val)
   rw [idealAt_unitSubmodule_pow_affine I n V]
   exact SheafOfModules.map_mem_idealAt_pow i.op n ha
 
@@ -163,52 +163,52 @@ public theorem pow_idealAt_unitSubmodule_le (n : ℕ) (U : (Opens X)ᵒᵖ) :
 open; on the right is `SheafOfModules.idealSheafPow`, given by the covering sieve of opens over
 which a section lies in the `n`-th power of the ideal of sections. -/
 public theorem unitSubmodule_pow (n : ℕ) :
-    (I ^ n).unitSubmodule = SheafOfModules.idealSheafPow I.unitSubmodule n := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n)) = SheafOfModules.idealSheafPow (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n := by
   refine le_antisymm (SheafOfModules.idealSheaf_le fun U a ha ↦ ?_)
     (SheafOfModules.idealSheaf_le fun U a ha ↦ ?_)
   · refine Stacks.Algebraization.mem_submodule_of_affine
-      (SheafOfModules.idealSheafPow I.unitSubmodule n) U.unop a fun V i ↦ ?_
-    change _ ∈ SheafOfModules.idealAt (SheafOfModules.idealSheafPow I.unitSubmodule n) (op V.val)
-    refine SheafOfModules.mem_idealSheafPow_of_mem_pow I.unitSubmodule n ?_
+      (SheafOfModules.idealSheafPow (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n) U.unop a fun V i ↦ ?_
+    change _ ∈ SheafOfModules.idealAt (SheafOfModules.idealSheafPow (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n) (op V.val)
+    refine SheafOfModules.mem_idealSheafPow_of_mem_pow (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n ?_
     rw [← idealAt_unitSubmodule_pow_affine I n V]
-    exact SheafOfModules.map_mem_idealAt (I := (I ^ n).unitSubmodule) i.op ha
-  · exact SheafOfModules.mem_idealAt_of_sieve (I ^ n).unitSubmodule a
-      (SheafOfModules.powSieve I.unitSubmodule n a) ha
+    exact SheafOfModules.map_mem_idealAt (I := (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n))) i.op ha
+  · exact SheafOfModules.mem_idealAt_of_sieve (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ n)) a
+      (SheafOfModules.powSieve (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n a) ha
       fun {W} f hf ↦ pow_idealAt_unitSubmodule_le I n (op W) hf
 
 /-- The degree-`k` piece of the integer-indexed family of powers is the ideal sheaf of `Iᵏ`. -/
 public theorem idealSheafZPow_unitSubmodule_natCast (k : ℕ) :
-    SheafOfModules.idealSheafZPow I.unitSubmodule (k : ℤ) = (I ^ k).unitSubmodule :=
-  (SheafOfModules.idealSheafZPow_natCast I.unitSubmodule k).trans (unitSubmodule_pow I k).symm
+    SheafOfModules.idealSheafZPow (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (k : ℤ) = (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ k)) :=
+  (SheafOfModules.idealSheafZPow_natCast (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) k).trans (unitSubmodule_pow I k).symm
 
 /-- **The degree-`k` pieces of the two Rees algebras agree, for `k ≥ 0`.** On the left the piece
 is a coerced submodule of the structure sheaf, on the right a categorical kernel; the two are
 identified by `AlgebraicGeometry.SheafOfModules.Submodule.kernelIso`. -/
 public def reesPieceIsoOfNat (k : ℕ) :
-    SheafOfModules.reesPiece I.unitSubmodule (k : ℤ) ≅ reesPiece I (k : ℤ) :=
+    SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (k : ℤ) ≅ reesPiece I (k : ℤ) :=
   eqToIso (congrArg SheafOfModules.Submodule.toSheafOfModules
       (idealSheafZPow_unitSubmodule_natCast I k)) ≪≫
     Stacks.ClosedSubscheme.unitSubmoduleIsoKernel (I ^ k)
 
 /-- In a negative degree the underlying section of a local section of copy A's piece is zero. -/
 private theorem reesVal_eq_zero_of_neg {n : ℤ} (hn : n < 0) {U : (Opens X)ᵒᵖ}
-    (z : (SheafOfModules.reesPiece I.unitSubmodule n).val.obj U) :
-    SheafOfModules.reesVal I.unitSubmodule z = 0 :=
-  SheafOfModules.eq_zero_of_mem_idealSheafZPow_neg I.unitSubmodule hn
-    (SheafOfModules.reesVal_mem I.unitSubmodule z)
+    (z : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n).val.obj U) :
+    SheafOfModules.reesVal (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) z = 0 :=
+  SheafOfModules.eq_zero_of_mem_idealSheafZPow_neg (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) hn
+    (SheafOfModules.reesVal_mem (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) z)
 
 /-- In a negative degree the piece of copy A vanishes: the integer-indexed family of powers is
 the zero sheaf of ideals there. -/
 public theorem isZero_reesPiece_unitSubmodule_neg {n : ℤ} (hn : n < 0) :
-    IsZero (SheafOfModules.reesPiece I.unitSubmodule n) := by
+    IsZero (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n) := by
   rw [IsZero.iff_id_eq_zero]
   ext U z
-  exact SheafOfModules.reesPiece_ext I.unitSubmodule (reesVal_eq_zero_of_neg I hn z)
+  exact SheafOfModules.reesPiece_ext (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (reesVal_eq_zero_of_neg I hn z)
 
 /-- **The pieces of the two Rees algebras agree in every integer degree.** In a nonnegative
 degree this is `Stacks.Blowup.reesPieceIsoOfNat`; in a negative degree both pieces vanish. -/
 public def reesPieceIso (n : ℤ) :
-    SheafOfModules.reesPiece I.unitSubmodule n ≅ reesPiece I n :=
+    SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n ≅ reesPiece I n :=
   match n with
   | .ofNat k => reesPieceIsoOfNat I k
   | .negSucc k =>
@@ -230,13 +230,13 @@ public theorem val_eqToIso_hom_val_app
 sides**: copy A reads it with `SheafOfModules.reesVal`, copy B with
 `Stacks.Blowup.reesPieceAmbient`, and the two agree across the identification. -/
 public theorem reesPieceAmbient_reesPieceIso_hom (k : ℕ) (U : (Opens X)ᵒᵖ)
-    (z : (SheafOfModules.reesPiece I.unitSubmodule (k : ℤ)).val.obj U) :
+    (z : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (k : ℤ)).val.obj U) :
     reesPieceAmbient I (k : ℤ) U.unop ((reesPieceIso I (k : ℤ)).hom.val.app U z) =
-      SheafOfModules.reesVal I.unitSubmodule z := by
+      SheafOfModules.reesVal (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) z := by
   have hι := AlgebraicGeometry.SheafOfModules.Submodule.kernelIso_hom_comp_ι
     (Stacks.ClosedSubscheme.structureSheafProjection (I ^ k))
   have hstep := congrArg
-    (fun φ : ((I ^ k).unitSubmodule.toSheafOfModules : X.Modules) ⟶
+    (fun φ : ((AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule (I ^ k)).toSheafOfModules : X.Modules) ⟶
         (SheafOfModules.unit X.ringCatSheaf : X.Modules) =>
       ConcreteCategory.hom (φ.val.app U)
         ((eqToIso (congrArg SheafOfModules.Submodule.toSheafOfModules
@@ -246,9 +246,9 @@ public theorem reesPieceAmbient_reesPieceIso_hom (k : ℕ) (U : (Opens X)ᵒᵖ)
 /-- **The identification of the degree-`n` pieces reads a local section the same way on both
 sides**, in every nonnegative degree. -/
 public theorem reesPieceAmbient_reesPieceIso_hom_of_nonneg {n : ℤ} (hn : 0 ≤ n)
-    (U : (Opens X)ᵒᵖ) (z : (SheafOfModules.reesPiece I.unitSubmodule n).val.obj U) :
+    (U : (Opens X)ᵒᵖ) (z : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) n).val.obj U) :
     reesPieceAmbient I n U.unop ((reesPieceIso I n).hom.val.app U z) =
-      SheafOfModules.reesVal I.unitSubmodule z := by
+      SheafOfModules.reesVal (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) z := by
   obtain ⟨k, rfl⟩ := Int.eq_ofNat_of_zero_le hn
   exact reesPieceAmbient_reesPieceIso_hom I k U z
 
@@ -257,19 +257,19 @@ public theorem reesPieceAmbient_reesPieceIso_hom_of_nonneg {n : ℤ} (hn : 0 ≤
 /-- In a negative first degree copy A's multiplication vanishes: the first factor is a section of
 the zero sheaf of ideals. -/
 public theorem reesMul_app_eq_zero_of_neg_left {i : ℤ} (hi : i < 0) (j : ℤ) (U : (Opens X)ᵒᵖ)
-    (x : (SheafOfModules.reesPiece I.unitSubmodule i).val.obj U)
-    (y : (SheafOfModules.reesPiece I.unitSubmodule j).val.obj U) :
-    (SheafOfModules.reesMul I.unitSubmodule (mul_comm_ringCatSheaf X) i j).app U x y = 0 :=
-  SheafOfModules.reesPiece_ext I.unitSubmodule (by
+    (x : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) i).val.obj U)
+    (y : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) j).val.obj U) :
+    (SheafOfModules.reesMul (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (mul_comm_ringCatSheaf X) i j).app U x y = 0 :=
+  SheafOfModules.reesPiece_ext (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (by
     rw [SheafOfModules.reesVal_reesMul_app, reesVal_eq_zero_of_neg I hi x, zero_mul]
     rfl)
 
 /-- In a negative second degree copy A's multiplication vanishes. -/
 public theorem reesMul_app_eq_zero_of_neg_right (i : ℤ) {j : ℤ} (hj : j < 0) (U : (Opens X)ᵒᵖ)
-    (x : (SheafOfModules.reesPiece I.unitSubmodule i).val.obj U)
-    (y : (SheafOfModules.reesPiece I.unitSubmodule j).val.obj U) :
-    (SheafOfModules.reesMul I.unitSubmodule (mul_comm_ringCatSheaf X) i j).app U x y = 0 :=
-  SheafOfModules.reesPiece_ext I.unitSubmodule (by
+    (x : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) i).val.obj U)
+    (y : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) j).val.obj U) :
+    (SheafOfModules.reesMul (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (mul_comm_ringCatSheaf X) i j).app U x y = 0 :=
+  SheafOfModules.reesPiece_ext (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (by
     rw [SheafOfModules.reesVal_reesMul_app, reesVal_eq_zero_of_neg I hj y, mul_zero]
     rfl)
 
@@ -299,10 +299,10 @@ integer degrees.** In nonnegative degrees both compute the product of the two am
 `Stacks.Blowup.reesMultiplication_ambient` — and a section of a nonnegative piece is determined by
 its ambient section. If either degree is negative both sides vanish. -/
 public theorem reesPieceIso_hom_reesMul (i j : ℤ) (U : (Opens X)ᵒᵖ)
-    (x : (SheafOfModules.reesPiece I.unitSubmodule i).val.obj U)
-    (y : (SheafOfModules.reesPiece I.unitSubmodule j).val.obj U) :
+    (x : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) i).val.obj U)
+    (y : (SheafOfModules.reesPiece (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) j).val.obj U) :
     (reesPieceIso I (i + j)).hom.val.app U
-        ((SheafOfModules.reesMul I.unitSubmodule (mul_comm_ringCatSheaf X) i j).app U x y) =
+        ((SheafOfModules.reesMul (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (mul_comm_ringCatSheaf X) i j).app U x y) =
       (reesMultiplication I i j).app U ((reesPieceIso I i).hom.val.app U x)
         ((reesPieceIso I j).hom.val.app U y) := by
   rcases lt_or_ge i 0 with hi | hi
@@ -333,7 +333,7 @@ pairs them, but their bodies are unrelated — and identifying them would falsif
 `Stacks.Blowup.reesGradedAlgebraIso` below, which asserts only that this algebra is isomorphic to
 `Stacks.Blowup.reesGradedAlgebra`. -/
 public def reesGradedAlgebraUnitSubmodule : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf :=
-  SheafOfModules.reesGradedAlgebra I.unitSubmodule (mul_comm_ringCatSheaf X)
+  SheafOfModules.reesGradedAlgebra (AlgebraicGeometry.Scheme.IdealSheafData.unitSubmodule I) (mul_comm_ringCatSheaf X)
 
 /-- **The two Rees algebras of an ideal sheaf are isomorphic as sheaves of graded algebras.**
 On the left is `SheafOfModules.reesGradedAlgebra`, whose degree-`n` piece is a coerced submodule

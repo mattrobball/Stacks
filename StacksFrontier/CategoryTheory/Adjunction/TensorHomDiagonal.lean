@@ -68,13 +68,15 @@ this development: the commutativity constraint and the associativity constraint 
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
-variable {C : Type u} [Category.{v} C] {T : C ⥤ C ⥤ C} {H : C ⥤ C} {G : C}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {T : C ⥤ C ⥤ C} {H : C ⥤ C} {G : C}
 
 /-- **The tensor–Hom diagonal of an adjunction.** For `adj : T(G, -) ⊣ H` and an interchange
 morphism `ι : T(G, T(K, H L)) ⟶ T(K, T(G, H L))`, the transpose under `adj` of `ι` followed by
@@ -142,8 +144,8 @@ theorem tensorHomDiagonal_natural_right (adj : T.obj G ⊣ H) {K L L' : C} (g : 
       tensorHomDiagonal adj ι ≫ H.map ((T.obj K).map g) := by
   have key : (T.obj G).map ((T.obj K).map (H.map g)) ≫ ι' ≫ (T.obj K).map (adj.counit.app L') =
       (ι ≫ (T.obj K).map (adj.counit.app L)) ≫ (T.obj K).map g := by
-    rw [← Category.assoc, hι, Category.assoc, ← Functor.map_comp, Category.assoc,
-      ← Functor.map_comp]
+    rw [← CategoryTheory.Category.assoc, hι, CategoryTheory.Category.assoc, ← CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+      ← CategoryTheory.Functor.map_comp]
     exact congrArg _ (congrArg _ (adj.counit.naturality g))
   dsimp only [tensorHomDiagonal]
   rw [← adj.homEquiv_naturality_left, ← adj.homEquiv_naturality_right, key]
@@ -151,3 +153,4 @@ theorem tensorHomDiagonal_natural_right (adj : T.obj G ⊣ H) {K L L' : C} (g : 
 end CategoryTheory.Adjunction
 
 end
+end Stacks

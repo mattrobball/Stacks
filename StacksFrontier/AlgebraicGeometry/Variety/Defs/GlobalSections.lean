@@ -35,6 +35,7 @@ reduced local ring of dimension zero.
 * [Stacks Project, Tag 04MI](https://stacks.math.columbia.edu/tag/04MI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,20 +43,21 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The integral closure of the ground field in the global sections of a
 connected reduced scheme over that field is a field. -/
 @[stacks 04MI]
 public lemma integralClosure_globalSections_isField
-    (k : Type u) [Field k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [ConnectedSpace X] [IsReduced X] :
-    letI : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [ConnectedSpace X] [AlgebraicGeometry.IsReduced X] :
+    letI : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     IsField (integralClosure k Γ(X, ⊤)) := by
-  let _ : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
+  let _ : Algebra k Γ(X, ⊤) := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
   let A := integralClosure k Γ(X, ⊤)
   let φ : A →+* Γ(X, ⊤) := A.val
-  let g : X ⟶ Spec (.of A) :=
-    ΓSpec.adjunction.homEquiv X (Opposite.op (.of A)) (CommRingCat.ofHom φ).op
+  let g : X ⟶ AlgebraicGeometry.Spec (.of A) :=
+    AlgebraicGeometry.ΓSpec.adjunction.homEquiv X (Opposite.op (.of A)) (CommRingCat.ofHom φ).op
   have hnoincl : ∀ p q : Ideal A, p.IsPrime → q.IsPrime → p ≤ q → p = q := by
     intro p q _ _ hpq
     by_contra hpqne
@@ -78,12 +80,12 @@ public lemma integralClosure_globalSections_isField
         IsUnit (X.presheaf.germ ⊤ x hx (φ a)) := by
       intro x hx
       rw [← X.mem_basicOpen (φ a) x hx]
-      have happ : g.appTop ((Scheme.ΓSpecIso (.of A)).inv a) = φ a :=
+      have happ : g.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a) = φ a :=
         congrArg (fun h : CommRingCat.of A ⟶ CommRingCat.of Γ(X, ⊤) ↦ h a)
-          (ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (CommRingCat.ofHom φ))
+          (AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv (CommRingCat.ofHom φ))
       rw [← happ, ← g.preimage_basicOpen_top]
-      change g x ∈ (Spec (.of A)).basicOpen ((Scheme.ΓSpecIso (.of A)).inv a)
-      rw [basicOpen_eq_of_affine]
+      change g x ∈ (AlgebraicGeometry.Spec (.of A)).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a)
+      rw [AlgebraicGeometry.basicOpen_eq_of_affine]
       change a ∉ (g x).asIdeal
       simpa [hp x] using ha
     exact IsArtinianRing.isUnit_of_nonZeroDivisor_of_isIntegral' (R := k)
@@ -96,3 +98,4 @@ public lemma integralClosure_globalSections_isField
 end AlgebraicGeometry
 
 end
+end Stacks

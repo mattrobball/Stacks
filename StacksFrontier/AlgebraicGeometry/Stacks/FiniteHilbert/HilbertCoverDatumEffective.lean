@@ -45,21 +45,23 @@ presentation — no affineness of the sources, and at an arbitrary index univers
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] finiteCoverPointObj finiteCoverProjection
   CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {T : BigFppfOver B S hS} {ι : Type v} {X : ι → BigFppfOver B S hS} {g : ∀ i, X i ⟶ T}
-  (D : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).SieveDescentDatum
-    (Sieve.ofArrows X g))
+  (D : (CategoryTheory.Functor.SieveDescentDatum (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+    (Sieve.ofArrows X g)))
 
 /-- The canonical functor to schemes carries the equation `a ≫ fiberCoverHom _ ≫ g i = b ≫ g j`,
 for a point `a` of the cover attached to the `i`-th member of the generating family and a point
@@ -78,14 +80,14 @@ theorem toScheme_comp_fiberCoverHom_comp {i j : ι} {Q : BigFppfOver B S hS}
 /-- A section `σ` of the second projection of a fibre product has first projection lying over
 the second leg. -/
 private theorem section_fst_comp_eq {C : Type*} [Category C] {A B P : C} (c : A ⟶ B)
-    (a : P ⟶ B) [HasPullback c a] (σ : P ⟶ pullback c a) (hσ : σ ≫ pullback.snd c a = 𝟙 P) :
+    (a : P ⟶ B) [HasPullback c a] (σ : P ⟶ Limits.pullback c a) (hσ : σ ≫ pullback.snd c a = 𝟙 P) :
     (σ ≫ pullback.fst c a) ≫ c = a := by
   rw [Category.assoc, pullback.condition, ← Category.assoc, hσ, Category.id_comp]
 
 /-- A morphism `p` with `p ≫ c = a` gives a section of the second projection of `pullback c a`. -/
 private theorem exists_section_of_comp_eq {C : Type*} [Category C] {A B Q : C} (c : A ⟶ B)
     (a : Q ⟶ B) (p : Q ⟶ A) (h : p ≫ c = a) [HasPullback c a] :
-    ∃ σ : Q ⟶ pullback c a, σ ≫ pullback.fst c a = p ∧ σ ≫ pullback.snd c a = 𝟙 Q :=
+    ∃ σ : Q ⟶ Limits.pullback c a, σ ≫ pullback.fst c a = p ∧ σ ≫ pullback.snd c a = 𝟙 Q :=
   ⟨pullback.lift p (𝟙 Q) (by rw [h, Category.id_comp]), pullback.lift_fst _ _ _,
     pullback.lift_snd _ _ _⟩
 
@@ -93,7 +95,7 @@ private theorem exists_section_of_comp_eq {C : Type*} [Category C] {A B Q : C} (
 private theorem exists_pullback_hom_of_eq_comp {C : Type*} [Category C] {A B P Q : C}
     (c : A ⟶ B) (a : P ⟶ B) (b : Q ⟶ B) (γ : P ⟶ Q) (h : a = γ ≫ b) [HasPullback c a]
     [HasPullback c b] :
-    ∃ μ : pullback c a ⟶ pullback c b, μ ≫ pullback.fst c b = pullback.fst c a ∧
+    ∃ μ : Limits.pullback c a ⟶ Limits.pullback c b, μ ≫ pullback.fst c b = pullback.fst c a ∧
       μ ≫ pullback.snd c b = pullback.snd c a ≫ γ :=
   ⟨pullback.lift _ _ (by rw [Category.assoc, ← h]; exact pullback.condition),
     pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
@@ -102,7 +104,7 @@ private theorem exists_pullback_hom_of_eq_comp {C : Type*} [Category C] {A B P Q
 of `toScheme_comp_fiberCoverHom_comp`. -/
 private theorem toScheme_section_comp {i j : ι} {Q : BigFppfOver B S hS} {α : Q ⟶ X i}
     {β : Q ⟶ X j} (hαβ : α ≫ g i = β ≫ g j)
-    (σ : Q ⟶ pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α)
+    (σ : Q ⟶ Limits.pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α)
     (hσ : σ ≫ pullback.snd (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α = 𝟙 Q) :
     (BigFppfOver.toScheme B S hS).map
         (σ ≫ pullback.fst (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α) ≫
@@ -127,7 +129,7 @@ together with the second component `β : Q ⟶ X j` — is acted on by the gluin
 datum at the pair `(α, β)`, where `α` is the first component. -/
 theorem fibreAct_datumSchemeGluing (i j : ι) {Q : BigFppfOver B S hS}
     (α : Q ⟶ X i) (β : Q ⟶ X j) (hαβ : α ≫ g i = β ≫ g j)
-    (σ : Q ⟶ pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α)
+    (σ : Q ⟶ Limits.pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α)
     (hσ : σ ≫ pullback.snd (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α = 𝟙 Q)
     (h : (BigFppfOver.toScheme B S hS).map
             (σ ≫ pullback.fst (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α) ≫
@@ -145,7 +147,7 @@ theorem fibreAct_datumSchemeGluing (i j : ι) {Q : BigFppfOver B S hS}
       (BigFppfOver.toScheme B S hS).map (σ ≫
         (datumGluing D (Sieve.ofArrows_mk X g i) (Sieve.ofArrows_mk X g j) α β hαβ).hom ≫
         pullback.fst (fiberCoverHom (D.obj (g j) (Sieve.ofArrows_mk X g j))) β) := by
-  obtain ⟨γ, hγ₁, hγ₂⟩ : ∃ γ : Q ⟶ pullback (g i) (g j),
+  obtain ⟨γ, hγ₁, hγ₂⟩ : ∃ γ : Q ⟶ Limits.pullback (g i) (g j),
       γ ≫ pullback.fst (g i) (g j) = α ∧ γ ≫ pullback.snd (g i) (g j) = β :=
     ⟨pullback.lift α β hαβ, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
   obtain ⟨μ, hμ₁, hμ₂⟩ := exists_pullback_hom_of_eq_comp
@@ -224,7 +226,7 @@ theorem fibreCocycle_datumSchemeGluing :
   obtain ⟨si, hsi₁, hsi₂⟩ := exists_section_of_comp_eq
     (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α (q₁ ≫ p₁) (by rw [hα, Category.assoc])
   obtain ⟨sj, hsj⟩ : ∃ sj : Q ⟶
-        pullback (fiberCoverHom (D.obj (g j) (Sieve.ofArrows_mk X g j))) β,
+        Limits.pullback (fiberCoverHom (D.obj (g j) (Sieve.ofArrows_mk X g j))) β,
       sj = si ≫ (datumGluing D (Sieve.ofArrows_mk X g i) (Sieve.ofArrows_mk X g j)
         α β hαβ).hom := ⟨_, rfl⟩
   have hsj₂ : sj ≫ pullback.snd (fiberCoverHom (D.obj (g j) (Sieve.ofArrows_mk X g j))) β =
@@ -329,7 +331,7 @@ underlying family of morphisms of schemes is an fpqc covering. -/
 theorem isFamilyEffective_datumSchemeDescentData
     (hcov : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (X i))
       (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T)) :
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T)) :
     (datumSchemeDescentData D).IsFamilyEffective :=
   DescentData.isFamilyEffective_of_isAffineHom_of_anyIndex _ hcov (datumSchemeDescentData D)
     fun i ↦ (isFiniteLocallyFreeOfRank_fiberCoverHom
@@ -343,7 +345,7 @@ along `g i`, compatibly with *every* gluing isomorphism of the datum. -/
 theorem exists_descendedCover_compat
     (hcov : Presieve.ofArrows (fun i ↦ (BigFppfOver.toScheme B S hS).obj (X i))
       (fun i ↦ (BigFppfOver.toScheme B S hS).map (g i)) ∈
-        Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T)) :
+        AlgebraicGeometry.Scheme.fpqcPrecoverage ((BigFppfOver.toScheme B S hS).obj T)) :
     ∃ (W : BigFppfOver B S hS) (w : W ⟶ T)
       (ν : ∀ i, (D.obj (g i) (Sieve.ofArrows_mk X g i)).val.Z ⟶ W),
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank
@@ -365,7 +367,7 @@ theorem exists_descendedCover_compat
   refine ⟨W, w, pr, hw, hsq, ?_⟩
   have hstar : ∀ (i j : ι) {Q : BigFppfOver B S hS} (α : Q ⟶ X i) (β : Q ⟶ X j)
       (hαβ : α ≫ g i = β ≫ g j)
-      (σ : Q ⟶ pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α),
+      (σ : Q ⟶ Limits.pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α),
       σ ≫ pullback.snd (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) α = 𝟙 Q →
         σ ≫ (datumGluing D (Sieve.ofArrows_mk X g i) (Sieve.ofArrows_mk X g j)
               α β hαβ).hom ≫
@@ -402,7 +404,7 @@ theorem exists_descendedCover_compat
       simpa only [(BigFppfOver.toScheme B S hS).map_comp, Category.assoc] using h2
     simpa only [Category.assoc] using h5
   intro i j Z ε ε' heq
-  obtain ⟨γ, hγ⟩ : ∃ γ : pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) ε ⟶ Z,
+  obtain ⟨γ, hγ⟩ : ∃ γ : Limits.pullback (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) ε ⟶ Z,
       γ = pullback.snd (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) ε := ⟨_, rfl⟩
   have hγε : pullback.fst (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) ε ≫
       fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i)) = γ ≫ ε := by
@@ -630,8 +632,8 @@ theorem isEffective_of_isPullback_of_compat {W : BigFppfOver B S hS} {w : W ⟶ 
 /-- **A descent datum of `ℋ_d` relative to the sieve generated by a jointly surjective family of
 flat morphisms locally of finite presentation is effective.** -/
 theorem isEffective_of_flat_of_locallyOfFinitePresentation
-    (hflat : ∀ i, Flat ((BigFppfOver.toScheme B S hS).map (g i)))
-    (hlfp : ∀ i, LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g i)))
+    (hflat : ∀ i, AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (g i)))
+    (hlfp : ∀ i, AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map (g i)))
     (hsurj : ∀ x : (BigFppfOver.toScheme B S hS).obj T,
       ∃ i, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (g i))) :
     D.IsEffective := by
@@ -642,3 +644,4 @@ theorem isEffective_of_flat_of_locallyOfFinitePresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

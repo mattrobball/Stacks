@@ -45,13 +45,15 @@ the hypothesis `IsIso p.appTop`.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Constancy from the global functions.** Let `p : X ⟶ Y` induce an isomorphism on global
 functions.  Then every morphism from `X` to an affine scheme factors through `p`.
@@ -61,14 +63,14 @@ through the unit `X ⟶ Spec Γ(X, 𝒪)` of the `Γ`-`Spec` adjunction; the uni
 `Y` composed with `p`, because `p` is an isomorphism on global functions, and reading the
 morphism off from the unit of `Y` instead gives the factorization.  Neither `Y` nor `X` need be
 affine. -/
-theorem exists_comp_eq_of_isIso_appTop {X Y Y' : Scheme.{u}} [IsAffine Y'] (p : X ⟶ Y)
+theorem exists_comp_eq_of_isIso_appTop {X Y Y' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y'] (p : X ⟶ Y)
     (hp : IsIso p.appTop) (μ : X ⟶ Y') :
     ∃ d : Y ⟶ Y', μ = p ≫ d := by
-  refine ⟨Y.toSpecΓ ≫ Spec.map (inv p.appTop) ≫ Spec.map μ.appTop ≫ Y'.isoSpec.inv, ?_⟩
-  rw [← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc,
-    ← Category.assoc (Spec.map p.appTop), ← Spec.map_comp, IsIso.inv_hom_id, Spec.map_id,
-    Category.id_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-    Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+  refine ⟨Y.toSpecΓ ≫ AlgebraicGeometry.Spec.map (inv p.appTop) ≫ AlgebraicGeometry.Spec.map μ.appTop ≫ Y'.isoSpec.inv, ?_⟩
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    ← Category.assoc (AlgebraicGeometry.Spec.map p.appTop), ← AlgebraicGeometry.Spec.map_comp, IsIso.inv_hom_id, AlgebraicGeometry.Spec.map_id,
+    Category.id_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
 
 open Stacks.AlgebraicGeometry in
 /-- **The global functions on projective space over a ring are the coefficients**: the
@@ -79,7 +81,7 @@ alias isIso_appTop_projectiveSpaceOverRing :=
 /-- **The base change of projective space along an isomorphism of base schemes is an
 isomorphism**: projective space is stable under base change, and in a cartesian square opposite
 an isomorphism stands an isomorphism. -/
-theorem isIso_projectiveSpaceOverMap (n : ℕ) {S' S : Scheme.{u}} (g : S' ⟶ S) [IsIso g] :
+theorem isIso_projectiveSpaceOverMap (n : ℕ) {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) [IsIso g] :
     IsIso (projectiveSpaceOverMap n g) :=
   (isPullback_projectiveSpaceOverMap n g).isIso_fst_of_isIso
 
@@ -93,16 +95,16 @@ one over a ring transported along the induced isomorphism of projective spaces.
 This is the geometric input of a rigidity argument over a base that is affine but not presented
 as the spectrum of a ring: a complete fibre carries no nonconstant functions, so it cannot map
 nontrivially to anything affine. -/
-theorem exists_comp_eq_structureMorphism_of_projectiveSpaceOver (n : ℕ) {Y Y' : Scheme.{u}}
-    [IsAffine Y] [IsAffine Y'] (μ : projectiveSpaceOver n Y ⟶ Y') :
+theorem exists_comp_eq_structureMorphism_of_projectiveSpaceOver (n : ℕ) {Y Y' : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Y'] (μ : projectiveSpaceOver n Y ⟶ Y') :
     ∃ d : Y ⟶ Y', μ = (projectiveSpaceOver n Y ↘ Y) ≫ d := by
   have := isIso_projectiveSpaceOverMap n Y.isoSpec.hom
   obtain ⟨d, hd⟩ := exists_comp_eq_of_isIso_appTop
-    (projectiveSpaceOver n (Spec Γ(Y, ⊤)) ↘ Spec Γ(Y, ⊤))
+    (projectiveSpaceOver n (AlgebraicGeometry.Spec Γ(Y, ⊤)) ↘ AlgebraicGeometry.Spec Γ(Y, ⊤))
     (isIso_appTop_projectiveSpaceOverRing n Γ(Y, ⊤))
     (inv (projectiveSpaceOverMap n Y.isoSpec.hom) ≫ μ)
   have hw : projectiveSpaceOverMap n Y.isoSpec.hom ≫
-      (projectiveSpaceOver n (Spec Γ(Y, ⊤)) ↘ Spec Γ(Y, ⊤)) =
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec Γ(Y, ⊤)) ↘ AlgebraicGeometry.Spec Γ(Y, ⊤)) =
       (projectiveSpaceOver n Y ↘ Y) ≫ Y.isoSpec.hom :=
     (isPullback_projectiveSpaceOverMap n Y.isoSpec.hom).w
   refine ⟨Y.isoSpec.hom ≫ d, ?_⟩
@@ -112,8 +114,8 @@ theorem exists_comp_eq_structureMorphism_of_projectiveSpaceOver (n : ℕ) {Y Y' 
 base is constant**, the identification with projective space being given up to an isomorphism
 over the base.  This is the form a transport along a chain of comparisons consumes: the source
 is some object isomorphic over `Y` to `ℙⁿ_Y`, and `q` is its structure morphism. -/
-theorem exists_comp_eq_of_isoProjectiveSpaceOver (n : ℕ) {X Y Y' : Scheme.{u}}
-    [IsAffine Y] [IsAffine Y'] (q : X ⟶ Y) (α : X ≅ projectiveSpaceOver n Y)
+theorem exists_comp_eq_of_isoProjectiveSpaceOver (n : ℕ) {X Y Y' : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Y'] (q : X ⟶ Y) (α : X ≅ projectiveSpaceOver n Y)
     (hα : α.hom ≫ (projectiveSpaceOver n Y ↘ Y) = q) (μ : X ⟶ Y') :
     ∃ d : Y ⟶ Y', μ = q ≫ d := by
   obtain ⟨d, hd⟩ := exists_comp_eq_structureMorphism_of_projectiveSpaceOver n (α.inv ≫ μ)
@@ -122,3 +124,4 @@ theorem exists_comp_eq_of_isoProjectiveSpaceOver (n : ℕ) {X Y Y' : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

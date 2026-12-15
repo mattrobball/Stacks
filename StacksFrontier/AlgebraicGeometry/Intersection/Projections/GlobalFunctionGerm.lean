@@ -63,9 +63,10 @@ over `Spec k` with the `k`-rational points.
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace Opposite
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -89,11 +90,11 @@ keeps the lemma free of the structure morphism. It is the one step that lets tha
 coefficients are constants, be applied to a section whose coefficients are global functions. -/
 public theorem grpGerm_smul_sub_smul_mem (F : PresheafOfModules.{u} (O T.toRingedSpace))
     (x : T) (U : Opens ↥T) (hxU : x ∈ U) (P rho : T.toRingedSpace.presheaf.obj (op U))
-    (hP : ringGerm T.toRingedSpace x U hxU P - ringGerm T.toRingedSpace x U hxU rho ∈
+    (hP : TensorStalkRingedSpace.ringGerm T.toRingedSpace x U hxU P - TensorStalkRingedSpace.ringGerm T.toRingedSpace x U hxU rho ∈
       IsLocalRing.maximalIdeal (ringStalk T.toRingedSpace x))
     (m : F.obj (op U)) :
     grpGerm T.toRingedSpace F x U hxU (P • m) -
-        ringGerm T.toRingedSpace x U hxU rho • grpGerm T.toRingedSpace F x U hxU m ∈
+        TensorStalkRingedSpace.ringGerm T.toRingedSpace x U hxU rho • grpGerm T.toRingedSpace F x U hxU m ∈
       IsLocalRing.maximalIdeal (ringStalk T.toRingedSpace x) •
         (⊤ : Submodule (ringStalk T.toRingedSpace x) (grpStalk T.toRingedSpace F x)) := by
   rw [stalkModule_germ_smul T.toRingedSpace F x U hxU P m, ← sub_smul]
@@ -106,12 +107,12 @@ affine parameters. -/
 public theorem grpGerm_sum_smul_sub_smul_mem (F : PresheafOfModules.{u} (O T.toRingedSpace))
     (x : T) (U : Opens ↥T) (hxU : x ∈ U) {ι : Type*} [Fintype ι]
     (P rho : ι → T.toRingedSpace.presheaf.obj (op U))
-    (hP : ∀ i, ringGerm T.toRingedSpace x U hxU (P i) -
-      ringGerm T.toRingedSpace x U hxU (rho i) ∈
+    (hP : ∀ i, TensorStalkRingedSpace.ringGerm T.toRingedSpace x U hxU (P i) -
+      TensorStalkRingedSpace.ringGerm T.toRingedSpace x U hxU (rho i) ∈
       IsLocalRing.maximalIdeal (ringStalk T.toRingedSpace x))
     (m : ι → F.obj (op U)) :
     grpGerm T.toRingedSpace F x U hxU (∑ i, P i • m i) -
-        ∑ i, ringGerm T.toRingedSpace x U hxU (rho i) •
+        ∑ i, TensorStalkRingedSpace.ringGerm T.toRingedSpace x U hxU (rho i) •
           grpGerm T.toRingedSpace F x U hxU (m i) ∈
       IsLocalRing.maximalIdeal (ringStalk T.toRingedSpace x) •
         (⊤ : Submodule (ringStalk T.toRingedSpace x) (grpStalk T.toRingedSpace F x)) := by
@@ -144,8 +145,8 @@ public theorem ringGerm_sub_scalarTop_mem_maximalIdeal (τ : T ⟶ Spec (CommRin
     (p : Spec (CommRingCat.of k) ⟶ T) (hp : p ≫ τ = 𝟙 _) (a : Spec (CommRingCat.of k))
     (P : T.toRingedSpace.presheaf.obj (op ⊤)) (r : k)
     (hPr : p.appTop.hom P = (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom r) :
-    ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) P -
-        ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) (scalarTop k τ r) ∈
+    TensorStalkRingedSpace.ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) P -
+        TensorStalkRingedSpace.ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) (scalarTop k τ r) ∈
       IsLocalRing.maximalIdeal (ringStalk T.toRingedSpace (p.base a)) := by
   have hconst : p.appTop.hom (scalarTop k τ r) =
       (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom r := by
@@ -154,9 +155,9 @@ public theorem ringGerm_sub_scalarTop_mem_maximalIdeal (τ : T ⟶ Spec (CommRin
   have hP := Scheme.Hom.germ_stalkMap_apply p ⊤ a (Opens.mem_top _) P
   have hC := Scheme.Hom.germ_stalkMap_apply p ⊤ a (Opens.mem_top _) (scalarTop k τ r)
   have heq : (p.stalkMap a).hom
-        (ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) P) =
+        (TensorStalkRingedSpace.ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) P) =
       (p.stalkMap a).hom
-        (ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) (scalarTop k τ r)) := by
+        (TensorStalkRingedSpace.ringGerm T.toRingedSpace (p.base a) ⊤ (Opens.mem_top _) (scalarTop k τ r)) := by
     exact hP.trans ((congrArg _ (hPr.trans hconst.symm)).trans hC.symm)
   refine (IsLocalRing.mem_maximalIdeal _).mpr (mem_nonunits_iff.mpr fun hu => ?_)
   have hu' := hu.map (p.stalkMap a).hom
@@ -168,3 +169,4 @@ end Value
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

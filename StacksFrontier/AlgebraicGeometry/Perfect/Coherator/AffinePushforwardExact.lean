@@ -46,27 +46,29 @@ exactness instances of the inclusion are supplied as explicit arguments.
 * [Stacks Project, Tag 015D](https://stacks.math.columbia.edu/tag/015D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- **Stacks Project, Tag 08D7.** Pushforward along an affine morphism preserves finite limits
 of quasi-coherent modules. -/
 @[stacks 08D7 "exactness, kernels"]
-public instance affinePushforwardPreservesFiniteLimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] : PreservesFiniteLimits (quasicoherentPushforward f) := by
+public instance affinePushforwardPreservesFiniteLimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] : PreservesFiniteLimits (quasicoherentPushforward f) := by
   have h : PreservesFiniteLimits
       (quasicoherentPushforward f ⋙ (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι) := by
     change PreservesFiniteLimits
-      ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ Scheme.Modules.pushforward f)
+      ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ AlgebraicGeometry.Scheme.Modules.pushforward f)
     exact @comp_preservesFiniteLimits _ _ _ _ _ _
-      (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι (Scheme.Modules.pushforward f)
+      (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι (AlgebraicGeometry.Scheme.Modules.pushforward f)
       (Stacks.AlgebraicGeometry.QuasicoherentDerived.isQuasicoherent_ι_preservesFiniteLimits X)
       (Stacks.SchemeCohomology.pushforward_preservesFiniteLimits f)
   exact preservesFiniteLimits_of_reflects_of_preserves (quasicoherentPushforward f)
@@ -74,31 +76,31 @@ public instance affinePushforwardPreservesFiniteLimits {X Y : Scheme.{u}} (f : X
 
 /-- Every quasi-coherent `𝒪_X`-module is acyclic for pushforward along an affine morphism, its
 higher direct images vanishing by [Stacks, Tag 01XC]. -/
-public theorem rightAcyclic_pushforward_of_isQuasicoherent {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] (M : X.Modules) (hM : M.IsQuasicoherent) :
+public theorem rightAcyclic_pushforward_of_isQuasicoherent {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] (M : X.Modules) (hM : M.IsQuasicoherent) :
     letI : HasDerivedCategory X.Modules := HasDerivedCategory.standard _
     letI : HasDerivedCategory Y.Modules := HasDerivedCategory.standard _
-    (Scheme.Modules.pushforward f).rightAcyclic M := by
+    (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.Scheme.Modules.pushforward f) M) := by
   let : HasDerivedCategory X.Modules := HasDerivedCategory.standard _
   let : HasDerivedCategory Y.Modules := HasDerivedCategory.standard _
   let : EnoughInjectives X.Modules := IsGrothendieckAbelian.enoughInjectives
   let : M.IsQuasicoherent := hM
-  exact ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
-    (Scheme.Modules.pushforward f) M).2
+  exact ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    (AlgebraicGeometry.Scheme.Modules.pushforward f) M).2
       (Stacks.SchemeCohomology.pushforward_preservesFiniteLimits f)).2 fun i hi =>
       Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom f M i hi
 
 /-- **Stacks Project, Tag 08D7.** Pushforward along an affine morphism preserves finite colimits
 of quasi-coherent modules. -/
 @[stacks 08D7 "exactness, cokernels"]
-public instance affinePushforwardPreservesFiniteColimits {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f] : PreservesFiniteColimits (quasicoherentPushforward f) := by
+public instance affinePushforwardPreservesFiniteColimits {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f] : PreservesFiniteColimits (quasicoherentPushforward f) := by
   let P : ObjectProperty X.Modules := SheafOfModules.isQuasicoherent X.ringCatSheaf
   let Q : ObjectProperty Y.Modules := SheafOfModules.isQuasicoherent Y.ringCatSheaf
   let F : P.FullSubcategory ⥤ Q.FullSubcategory := quasicoherentPushforward f
   let I : P.FullSubcategory ⥤ X.Modules := P.ι
   let J : Q.FullSubcategory ⥤ Y.Modules := Q.ι
-  let G : X.Modules ⥤ Y.Modules := Scheme.Modules.pushforward f
+  let G : X.Modules ⥤ Y.Modules := AlgebraicGeometry.Scheme.Modules.pushforward f
   let : Abelian P.FullSubcategory := quasicoherentModules_abelian X
   let : Abelian Q.FullSubcategory := quasicoherentModules_abelian Y
   let : Preadditive P.FullSubcategory := Abelian.toPreadditive
@@ -124,12 +126,12 @@ public instance affinePushforwardPreservesFiniteColimits {X Y : Scheme.{u}} (f :
     apply J.map_injective
     change G.map (I.map (g + h)) = G.map (I.map g) + G.map (I.map h)
     rw [Functor.map_add I, Functor.map_add G]
-  have hAcyclic (M : P.FullSubcategory) : G.rightAcyclic (I.obj M) :=
+  have hAcyclic (M : P.FullSubcategory) : (CategoryTheory.Functor.rightAcyclic G (I.obj M)) :=
     rightAcyclic_pushforward_of_isQuasicoherent f M.obj M.property
   have hShort : ∀ S : ShortComplex P.FullSubcategory, S.ShortExact → (S.map F).ShortExact :=
     fun S hS => CategoryTheory.ShortExact.reflects_shortExact_of_faithful J
       (show ((S.map F).map J).ShortExact from
-        ((Functor.rightAcyclic_and_shortExact_map_of_shortExact G (S.map I)
+        ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact G (S.map I)
           (hS.map_of_exact I)).1 (hAcyclic S.X₁) (hAcyclic S.X₃)).2)
   have hF := ((Functor.exact_tfae F).out 1 4).mp hShort
   exact hF.2
@@ -137,3 +139,4 @@ public instance affinePushforwardPreservesFiniteColimits {X Y : Scheme.{u}} (f :
 end AlgebraicGeometry
 
 end
+end Stacks

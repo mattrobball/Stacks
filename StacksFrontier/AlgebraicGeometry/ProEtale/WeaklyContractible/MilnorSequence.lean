@@ -58,7 +58,7 @@ theorem exists_milnor_shortExact_of_weaklyContractibleObjectsSituation
     (S : WeaklyContractibleObjectsSituation.{w, v, u, t} C J)
     [HasDerivedCategory (SheafOfModules.{t} S.O)]
     (F : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{t} S.O))
-    (L : DerivedCategory (SheafOfModules.{t} S.O)) (hL : IsDerivedLimit F L) :
+    (L : DerivedCategory (SheafOfModules.{t} S.O)) (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) :
     let X : ℕ → DerivedCategory (SheafOfModules.{t} S.O) := fun n ↦ F.obj (Opposite.op n)
     let d : (∏ᶜ X) ⟶ ∏ᶜ X := Pi.lift fun n : ℕ ↦
       Pi.π X n - Pi.π X (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op

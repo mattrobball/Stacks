@@ -38,9 +38,10 @@ multiplication by `s`.
 * [Stacks Project, Tag 0EBP](https://stacks.math.columbia.edu/tag/0EBP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.AlgebraicGeometry.ReflexivePowers
 open Stacks.AlgebraicGeometry.ReflexiveHeightOnePrimes
@@ -48,6 +49,7 @@ open Stacks.AlgebraicGeometry.ReflexiveHeightOnePrimes
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.isNormal_spec
 attribute [local instance] AlgebraicGeometry.tilde_isCoherent_of_finite
@@ -56,15 +58,15 @@ section Systems
 
 variable (R : CommRingCat.{u}) [IsNoetherianRing R] [IsDomain R] [IsIntegrallyClosed R]
   (M : ModuleCat.{u} R) [Module.Finite R M] [Module.IsReflexive R M] (s : M)
-  [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen (Spec R) (tilde M)
+  [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M)
     (tildeGlobalSection M s)).toScheme]
 
 /-- The comparison of the sheaf-level and the module-level reflexive power systems, as a
 natural transformation: at `n` it is `reflexivePowerTildeIso`. -/
 def reflexivePowerSystemTildeHom :
-    reflexivePowerSystem (tilde M) (tildeGlobalSection M s) ⟶
+    reflexivePowerSystem (AlgebraicGeometry.tilde M) (tildeGlobalSection M s) ⟶
       Stacks.AlgebraicGeometry.ModuleReflexivePower.reflexivePowerSystem M s ⋙
-        tilde.functor R :=
+        AlgebraicGeometry.tilde.functor R :=
   NatTrans.ofSequence (fun n => (reflexivePowerTildeIso R M n).hom) (fun n => by
     simp only [reflexivePowerSystem_map_succ, Functor.comp_map,
       Stacks.AlgebraicGeometry.ModuleReflexivePower.reflexivePowerSystem_map_succ]
@@ -81,18 +83,18 @@ instance isIso_reflexivePowerSystemTildeHom :
 /-- The sheaf-level reflexive power system of [Stacks, Tag 0EBN] for `M^~` is isomorphic to the
 associated sheaf of the module-level reflexive power system for `M`. -/
 def reflexivePowerSystemTildeIso :
-    reflexivePowerSystem (tilde M) (tildeGlobalSection M s) ≅
+    reflexivePowerSystem (AlgebraicGeometry.tilde M) (tildeGlobalSection M s) ≅
       Stacks.AlgebraicGeometry.ModuleReflexivePower.reflexivePowerSystem M s ⋙
-        tilde.functor R :=
+        AlgebraicGeometry.tilde.functor R :=
   asIso (reflexivePowerSystemTildeHom R M s)
 
 /-- The module-level reflexive power system is isomorphic to the system of global sections of
 the sheaf-level one. -/
 def reflexivePowerGammaSystemIso :
     Stacks.AlgebraicGeometry.ModuleReflexivePower.reflexivePowerSystem M s ≅
-      reflexivePowerSystem (tilde M) (tildeGlobalSection M s) ⋙ moduleSpecΓFunctor :=
-  (Functor.rightUnitor _).symm ≪≫ Functor.isoWhiskerLeft _ tilde.toTildeΓNatIso ≪≫
-    Functor.isoWhiskerRight (reflexivePowerSystemTildeIso R M s).symm moduleSpecΓFunctor
+      reflexivePowerSystem (AlgebraicGeometry.tilde M) (tildeGlobalSection M s) ⋙ AlgebraicGeometry.moduleSpecΓFunctor :=
+  (Functor.rightUnitor _).symm ≪≫ Functor.isoWhiskerLeft _ AlgebraicGeometry.tilde.toTildeΓNatIso ≪≫
+    Functor.isoWhiskerRight (reflexivePowerSystemTildeIso R M s).symm AlgebraicGeometry.moduleSpecΓFunctor
 
 end Systems
 
@@ -123,8 +125,8 @@ height one primes `𝔭ᵢ` of `A` in the support of `M ⧸ A·s`, and `Γ(U, �
 reflexive powers `M^{[n]}`. -/
 @[stacks 0EBQ]
 theorem objective_0EBQ (hrank : Module.rank R M = 1) {s : M} (hs : s ≠ 0) :
-    ((AlgebraicGeometry.sectionIsomorphismOpen (Spec R) (tilde M)
-          (tildeGlobalSection M s) : Set (Spec R)) =
+    ((AlgebraicGeometry.sectionIsomorphismOpen (AlgebraicGeometry.Spec R) (AlgebraicGeometry.tilde M)
+          (tildeGlobalSection M s) : Set (AlgebraicGeometry.Spec R)) =
         (heightOneSupportZeroLocus R s)ᶜ) ∧
       Nonempty (IsColimit (moduleColimitCocone R M hrank hs)) :=
   ⟨(sectionIsomorphismLocus_tilde_eq M s).trans
@@ -136,3 +138,4 @@ end Objective
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -67,7 +67,7 @@ namespace Stacks.Cohomology.Torsors.Generators
 
 section Site
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     (L M : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
@@ -143,55 +143,55 @@ section
 
 variable {C : Type v} [Category.{u} C] (J : GrothendieckTopology C) (F : C ⥤ Scheme.{u})
     (hO : Presheaf.IsSheaf J (F.op ⋙ Scheme.Γ))
-    (h : Presheaf.IsSheaf J (unitsPresheaf F)) (n : ℕ)
-    [(schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [HasWeakSheafify (schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
-    (hX : RingedSite.IsLocallyRinged (schemeFunctionsRingedSite J F hO))
-    (hroot : LocalRoots (schemeFunctionsRingedSite J F hO) n)
+    (h : Presheaf.IsSheaf J (Stacks.AlgebraicGeometry.unitsPresheaf F)) (n : ℕ)
+    [(Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasWeakSheafify (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).J AddCommGrpCat.{u}]
+    (hX : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO))
+    (hroot : LocalRoots (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) n)
     (L M : SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-    (hL : IsInvertible (schemeFunctionsRingedSite J F hO).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O).property L)
-    (hM : IsInvertible (schemeFunctionsRingedSite J F hO).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O).property M)
-    (al : tpow (schemeFunctionsRingedSite J F hO) L n ≅
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+    (hL : IsInvertible (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O).property L)
+    (hM : IsInvertible (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O.obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O).property M)
+    (al : tpow (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) L n ≅
       SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
-    (bl : tpow (schemeFunctionsRingedSite J F hO) M n ≅
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
+    (bl : tpow (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) M n ≅
       SheafOfModules.unit
-        (Stacks.SheafOfModules.Tensor.ringSheaf (schemeFunctionsRingedSite J F hO).O))
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO).O))
 
 /-- The isomorphism of pairs read as a morphism of the two torsors of trivializations. -/
-def trivializationTorsorHomOfIso (e : L ≅ M)
-    (hcompat : powerMap (schemeFunctionsRingedSite J F hO) e n ≪≫ bl = al) :
-    (trivializationTorsor J F hO h n hX hroot L hL al).val.Hom
-      (trivializationTorsor J F hO h n hX hroot M hM bl).val where
-  hom := (normalizedIsoOfIso (schemeFunctionsRingedSite J F hO) L M n al bl e hcompat).hom
+def _root_.Stacks.AlgebraicGeometry.trivializationTorsorHomOfIso (e : L ≅ M)
+    (hcompat : powerMap (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) e n ≪≫ bl = al) :
+    (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot L hL al).val.Hom
+      (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot M hM bl).val where
+  hom := (normalizedIsoOfIso (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) L M n al bl e hcompat).hom
   map_act U _ s := Subtype.ext <|
-    (congrArg (e.hom.val.app (op U.unop)).hom (rootAct_val J F hO h n L al U _ s)).trans
+    (congrArg (e.hom.val.app (op U.unop)).hom (Stacks.AlgebraicGeometry.rootAct_val J F hO h n L al U _ s)).trans
       ((e.hom.val.app (op U.unop)).hom.map_smul _ s.val)
 
 /-- **Isomorphic pairs have equivariantly isomorphic torsors of trivializations.** -/
-theorem trivializationTorsor_isIsomorphic_of_iso'
+theorem _root_.Stacks.AlgebraicGeometry.trivializationTorsor_isIsomorphic_of_iso'
     (e : L ≅ M)
-    (hcompat : powerMap (schemeFunctionsRingedSite J F hO) e n ≪≫ bl = al) :
-    AbelianTorsor.IsIsomorphic (trivializationTorsor J F hO h n hX hroot L hL al)
-      (trivializationTorsor J F hO h n hX hroot M hM bl) :=
-  ⟨trivializationTorsorHomOfIso J F hO h n hX hroot L M hL hM al bl e hcompat,
+    (hcompat : powerMap (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) e n ≪≫ bl = al) :
+    AbelianTorsor.IsIsomorphic (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot L hL al)
+      (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot M hM bl) :=
+  ⟨Stacks.AlgebraicGeometry.trivializationTorsorHomOfIso J F hO h n hX hroot L M hL hM al bl e hcompat,
     inferInstanceAs (IsIso
-      (normalizedIsoOfIso (schemeFunctionsRingedSite J F hO) L M n al bl e hcompat).hom)⟩
+      (normalizedIsoOfIso (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) L M n al bl e hcompat).hom)⟩
 
 /-- **Isomorphic pairs have the same isomorphism class of torsors of trivializations**, hence the
 same first cohomology class. This is part (2) of the proof of Tag 040Q. -/
-theorem trivializationTorsor_class_eq_of_iso'
+theorem _root_.Stacks.AlgebraicGeometry.trivializationTorsor_class_eq_of_iso'
     (e : L ≅ M)
-    (hcompat : powerMap (schemeFunctionsRingedSite J F hO) e n ≪≫ bl = al) :
-    Quotient.mk (torsorSetoid (rootsOfUnitySheaf J F h n))
-        (trivializationTorsor J F hO h n hX hroot L hL al) =
-      Quotient.mk (torsorSetoid (rootsOfUnitySheaf J F h n))
-        (trivializationTorsor J F hO h n hX hroot M hM bl) :=
+    (hcompat : powerMap (Stacks.AlgebraicGeometry.schemeFunctionsRingedSite J F hO) e n ≪≫ bl = al) :
+    Quotient.mk (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+        (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot L hL al) =
+      Quotient.mk (torsorSetoid (Stacks.AlgebraicGeometry.rootsOfUnitySheaf J F h n))
+        (Stacks.AlgebraicGeometry.trivializationTorsor J F hO h n hX hroot M hM bl) :=
   Quotient.sound
-    (trivializationTorsor_isIsomorphic_of_iso' J F hO h n hX hroot L M hL hM al bl e hcompat)
+    (Stacks.AlgebraicGeometry.trivializationTorsor_isIsomorphic_of_iso' J F hO h n hX hroot L M hL hM al bl e hcompat)
 
 end
 

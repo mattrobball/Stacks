@@ -120,14 +120,14 @@ lemma pushforwardQcoh_comp_ι {X Y : Scheme.{u}} (f : X ⟶ Y) [IsAffineHom f] :
 /-- The morphism obtained from an affine morphism by base change along the square of a
 base-change diagram is affine, affineness of morphisms being stable under base change. -/
 @[ega "II 1.6.2"]
-instance instIsAffineHomBaseChangeDiagramF' (d : BaseChangeDiagram.{u}) [IsAffineHom d.f] :
+instance instIsAffineHomBaseChangeDiagramF' (d : AlgebraicGeometry.BaseChangeDiagram.{u}) [IsAffineHom d.f] :
     IsAffineHom d.f' :=
   MorphismProperty.of_isPullback (P := @IsAffineHom) d.isPullback ‹_›
 
 /-- The source `g^*f_*𝓕` of the base-change morphism of a base-change diagram with affine `f`
 is quasi-coherent: the direct image along the affine `f` is quasi-coherent by Tag 02KG, and
 inverse image preserves quasi-coherence along an arbitrary morphism by Tag 01BG. -/
-instance instIsQuasicoherentPullbackPushforward (d : BaseChangeDiagram.{u}) [IsAffineHom d.f] :
+instance instIsQuasicoherentPullbackPushforward (d : AlgebraicGeometry.BaseChangeDiagram.{u}) [IsAffineHom d.f] :
     ((Scheme.Modules.pullback d.g).obj
       ((Scheme.Modules.pushforward d.f).obj d.F)).IsQuasicoherent :=
   haveI := d.isQuasicoherent
@@ -137,7 +137,7 @@ instance instIsQuasicoherentPullbackPushforward (d : BaseChangeDiagram.{u}) [IsA
 /-- The target `f'_*(g')^*𝓕` of the base-change morphism of a base-change diagram with affine
 `f` is quasi-coherent: the inverse image `𝓕' = (g')^*𝓕` is quasi-coherent by Tag 01BG, and
 `f'` is affine because `f` is. -/
-instance instIsQuasicoherentPushforwardPulledBack (d : BaseChangeDiagram.{u})
+instance instIsQuasicoherentPushforwardPulledBack (d : AlgebraicGeometry.BaseChangeDiagram.{u})
     [IsAffineHom d.f] :
     ((Scheme.Modules.pushforward d.f').obj d.pulledBack).IsQuasicoherent :=
   haveI := d.isQuasicoherent
@@ -148,7 +148,7 @@ library morphism `Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans`
 the diagram's commutative square, recorded as an abbreviation so that the morphism whose
 invertibility is at stake in Tag 02KG has a name; it is not a further construction of a
 base-change map. -/
-abbrev diagramBaseChange (d : BaseChangeDiagram.{u}) :
+abbrev diagramBaseChange (d : AlgebraicGeometry.BaseChangeDiagram.{u}) :
     (Scheme.Modules.pullback d.g).obj ((Scheme.Modules.pushforward d.f).obj d.F) ⟶
       (Scheme.Modules.pushforward d.f').obj d.pulledBack :=
   (Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans d.isPullback.w).app d.F

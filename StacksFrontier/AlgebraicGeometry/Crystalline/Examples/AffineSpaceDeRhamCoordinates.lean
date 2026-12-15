@@ -38,6 +38,7 @@ partial derivatives.
 * [Stacks Project, Tag 07GM](https://stacks.math.columbia.edu/tag/07GM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -328,3 +329,4 @@ end AffineSpaceCrystallineSetup
 end Crystalline
 
 end
+end Stacks

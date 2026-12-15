@@ -24,22 +24,24 @@ Only the direction `tensorLeft ⟹ tensorRight` is declared, and at low priority
 equally true, but the two together would make typeclass inference loop.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' v u
 
 namespace CategoryTheory.BraidedCategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.BraidedCategory
 
-open Limits MonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+variable {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
 
 /-- **Tensoring on the right preserves colimits of shape `K`** whenever tensoring on the left
 does, in a braided category. -/
-instance (priority := 100) preservesColimitsOfShape_tensorRight (K : Type w) [Category.{w'} K]
+instance (priority := 100) preservesColimitsOfShape_tensorRight (K : Type w) [CategoryTheory.Category.{w'} K]
     (X : C) [PreservesColimitsOfShape K (tensorLeft X)] :
     PreservesColimitsOfShape K (tensorRight X) :=
-  preservesColimitsOfShape_of_natIso (tensorLeftIsoTensorRight X)
+  preservesColimitsOfShape_of_natIso (CategoryTheory.BraidedCategory.tensorLeftIsoTensorRight X)
 
 /-- The `PreservesColimitsOfSize` form of
 `CategoryTheory.BraidedCategory.preservesColimitsOfShape_tensorRight`. -/
@@ -57,3 +59,4 @@ instance (priority := 100) preservesFiniteCoproducts_tensorRight (X : C)
 end CategoryTheory.BraidedCategory
 
 end
+end Stacks

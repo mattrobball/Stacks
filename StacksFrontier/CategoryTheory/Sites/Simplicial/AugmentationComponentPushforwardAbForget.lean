@@ -54,14 +54,16 @@ the `rfl`s below are not even type-correct.
 * [Stacks Project, Tag 0D79](https://stacks.math.columbia.edu/tag/0D79)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- An identity composed with a functor applied to an identity is an identity, stated at the
 functor's own objects. Named rather than inlined for the reason
@@ -180,3 +182,4 @@ theorem abelianComponentPushforwardIso_inv_forget
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

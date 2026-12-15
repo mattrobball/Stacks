@@ -84,9 +84,9 @@ coherator is stated in the first spelling.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -111,49 +111,49 @@ for the second, compose the sheafification–sections adjunction `~ ⊣ Γ(X, -)
 natural isomorphism. -/
 @[stacks 08D9 "part (1): the coherator on an affine scheme"]
 def coheratorSpecIso :
-    coherator (Spec R) ≅ moduleSpecΓFunctor (R := R) ⋙ (tildeEquiv (R := R)).functor := by
-  have htilde : (tildeEquiv (R := R)).functor ⋙ quasicoherentModulesι (Spec R) ≅
+    AlgebraicGeometry.coherator (Spec R) ≅ moduleSpecΓFunctor (R := R) ⋙ (tildeEquiv (R := R)).functor := by
+  have htilde : (tildeEquiv (R := R)).functor ⋙ AlgebraicGeometry.quasicoherentModulesι (Spec R) ≅
       tilde.functor R :=
     NatIso.ofComponents (fun _ => Iso.refl _) (fun _ => rfl)
   have hleft : (tildeEquiv (R := R)).inverse ⋙
-      ((tildeEquiv (R := R)).functor ⋙ quasicoherentModulesι (Spec R)) ≅
-      quasicoherentModulesι (Spec R) :=
+      ((tildeEquiv (R := R)).functor ⋙ AlgebraicGeometry.quasicoherentModulesι (Spec R)) ≅
+      AlgebraicGeometry.quasicoherentModulesι (Spec R) :=
     (Functor.associator (tildeEquiv (R := R)).inverse (tildeEquiv (R := R)).functor
-        (quasicoherentModulesι (Spec R))).symm ≪≫
+        (AlgebraicGeometry.quasicoherentModulesι (Spec R))).symm ≪≫
       Functor.isoWhiskerRight (tildeEquiv (R := R)).counitIso
-        (quasicoherentModulesι (Spec R)) ≪≫
+        (AlgebraicGeometry.quasicoherentModulesι (Spec R)) ≪≫
       Functor.leftUnitor _
   exact (Adjunction.rightAdjointUniq
     ((((tildeEquiv (R := R)).symm.toAdjunction).comp
       ((tilde.adjunction (R := R)).ofNatIsoLeft htilde.symm)).ofNatIsoLeft hleft)
-    (coheratorAdjunction (Spec R))).symm
+    (AlgebraicGeometry.coheratorAdjunction (Spec R))).symm
 
 /-! ### Part (2): the derived coherator -/
 
 section Derived
 
 variable [HasDerivedCategory.{w₁} (Spec R).Modules] [HasDerivedCategory.{w₂} (ModuleCat.{u} R)]
-  [HasDerivedCategory.{w₃} (Scheme.QuasicoherentModules (Spec R))]
+  [HasDerivedCategory.{w₃} (AlgebraicGeometry.Scheme.QuasicoherentModules (Spec R))]
 
 /-- The coherator of the affine scheme `Spec R` read on the homotopy category of cochain complexes
 of `𝒪_{Spec R}`-modules, with values in `D(QCoh(𝒪_{Spec R}))`. This is the functor whose right
 derived functor is `Stacks.DerivedQCoh.derivedCoherator`. -/
 def homotopyCoherator : HomotopyCategory (Spec R).Modules (ComplexShape.up ℤ) ⥤
-    DerivedCategory (Scheme.QuasicoherentModules (Spec R)) :=
-  (coherator (Spec R)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules (Spec R)) :=
+  (AlgebraicGeometry.coherator (Spec R)).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- The coherator of an affine scheme has an unbounded right derived functor: `𝒪_X`-modules are
 Grothendieck abelian, so every cochain complex has a K-injective resolution. -/
 instance homotopyCoherator_hasRightDerivedFunctor :
     (homotopyCoherator R).HasRightDerivedFunctor
       (HomotopyCategory.quasiIso (Spec R).Modules (ComplexShape.up ℤ)) :=
-  Scheme.Modules.hasRightDerivedFunctor (Spec R) _
+  AlgebraicGeometry.Scheme.Modules.hasRightDerivedFunctor (Spec R) _
 
 /-- **The derived coherator** `RQ_X : D(𝒪_{Spec R}) ⥤ D(QCoh(𝒪_{Spec R}))` of the affine scheme
 `X = Spec R`: the total right derived functor of the coherator on the whole unbounded derived
 category. -/
 def derivedCoherator : DerivedCategory (Spec R).Modules ⥤
-    DerivedCategory (Scheme.QuasicoherentModules (Spec R)) :=
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules (Spec R)) :=
   (homotopyCoherator R).totalRightDerived DerivedCategory.Qh
     (HomotopyCategory.quasiIso (Spec R).Modules (ComplexShape.up ℤ))
 
@@ -185,14 +185,14 @@ up to a unique natural isomorphism. -/
 @[stacks 08D9 "part (2): the derived coherator"]
 def derivedCoheratorIso :
     derivedCoherator R ≅
-      derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTildeEquiv R).functor := by
-  have e₀ : coherator (Spec R) ≅
-      globalSectionsOver (𝟙 (Spec R)) ⋙ (tildeEquiv (R := R)).functor :=
+      AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTildeEquiv R).functor := by
+  have e₀ : AlgebraicGeometry.coherator (Spec R) ≅
+      AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R)) ⋙ (tildeEquiv (R := R)).functor :=
     coheratorSpecIso R ≪≫
-      Functor.isoWhiskerRight (moduleSpecΓIsoGlobalSectionsOver R)
+      Functor.isoWhiskerRight (AlgebraicGeometry.moduleSpecΓIsoGlobalSectionsOver R)
         (tildeEquiv (R := R)).functor
-  have eHC : (coherator (Spec R)).mapHomotopyCategory (ComplexShape.up ℤ) ≅
-      (globalSectionsOver (𝟙 (Spec R)) ⋙
+  have eHC : (AlgebraicGeometry.coherator (Spec R)).mapHomotopyCategory (ComplexShape.up ℤ) ≅
+      (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R)) ⋙
         (tildeEquiv (R := R)).functor).mapHomotopyCategory (ComplexShape.up ℤ) :=
     { hom := NatTrans.mapHomotopyCategory e₀.hom (ComplexShape.up ℤ)
       inv := NatTrans.mapHomotopyCategory e₀.inv (ComplexShape.up ℤ)
@@ -202,26 +202,26 @@ def derivedCoheratorIso :
       inv_hom_id := by
         rw [← NatTrans.mapHomotopyCategory_comp, e₀.inv_hom_id,
           NatTrans.mapHomotopyCategory_id] }
-  have eComp : (globalSectionsOver (𝟙 (Spec R))).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  have eComp : (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       (tildeEquiv (R := R)).functor.mapHomotopyCategory (ComplexShape.up ℤ) ≅
-      (globalSectionsOver (𝟙 (Spec R)) ⋙
+      (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R)) ⋙
         (tildeEquiv (R := R)).functor).mapHomotopyCategory (ComplexShape.up ℤ) :=
     Functor.mapHomotopyCategoryCompIso
-      (Iso.refl (globalSectionsOver (𝟙 (Spec R)) ⋙ (tildeEquiv (R := R)).functor))
+      (Iso.refl (AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R)) ⋙ (tildeEquiv (R := R)).functor))
       (ComplexShape.up ℤ)
   have eSrc : homotopyCoherator R ≅
-      homotopyGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTildeEquiv R).functor :=
+      AlgebraicGeometry.homotopyGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTildeEquiv R).functor :=
     Functor.isoWhiskerRight eHC DerivedCategory.Qh ≪≫
       Functor.isoWhiskerRight eComp.symm DerivedCategory.Qh ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft
-        ((globalSectionsOver (𝟙 (Spec R))).mapHomotopyCategory (ComplexShape.up ℤ))
+        ((AlgebraicGeometry.globalSectionsOver (𝟙 (Spec R))).mapHomotopyCategory (ComplexShape.up ℤ))
         (tildeEquiv (R := R)).functor.mapDerivedCategoryFactorsh.symm ≪≫
       (Functor.associator _ _ _).symm
   exact Functor.rightDerivedNatIso (derivedCoherator R)
-    (derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTildeEquiv R).functor)
+    (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R)) ⋙ (derivedTildeEquiv R).functor)
     (derivedCoheratorUnit R)
-    (Functor.whiskerRight (derivedGlobalSectionsOverUnit (𝟙 (Spec R)))
+    (Functor.whiskerRight (AlgebraicGeometry.derivedGlobalSectionsOverUnit (𝟙 (Spec R)))
         (derivedTildeEquiv R).functor ≫ (Functor.associator _ _ _).hom)
     (HomotopyCategory.quasiIso (Spec R).Modules (ComplexShape.up ℤ)) eSrc
 
@@ -231,7 +231,7 @@ asserted to be a quasi-inverse to the comparison functor of [Stacks, Tag 06VT]. 
 def derivedCoheratorQCoh :
     (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
-      DerivedCategory (Scheme.QuasicoherentModules (Spec R)) :=
+      DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules (Spec R)) :=
   (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
     (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι ⋙ derivedCoherator R
 
@@ -250,7 +250,7 @@ resulting right adjoint is `RΓ(Spec R, -) ⋙ ~`, which is the restriction of `
 `Stacks.DerivedQCoh.derivedCoheratorIso`. -/
 def derivedCoheratorComparisonAdjunction :
     derivedQuasicoherentComparison.{u} (Spec R) ⊣ derivedCoheratorQCoh R := by
-  have iso₂ : (derivedTildeEquiv.{u, u} R).inverse ⋙ derivedTilde R ≅
+  have iso₂ : (derivedTildeEquiv.{u, u} R).inverse ⋙ AlgebraicGeometry.derivedTilde R ≅
       derivedQuasicoherentComparison.{u} (Spec R) :=
     Functor.isoWhiskerLeft (derivedTildeEquiv.{u, u} R).inverse
         (derivedTildeEquivCompComparisonIso R).symm ≪≫
@@ -260,15 +260,15 @@ def derivedCoheratorComparisonAdjunction :
       Functor.isoWhiskerRight (derivedTildeEquiv.{u, u} R).counitIso
         (derivedQuasicoherentComparison.{u} (Spec R)) ≪≫
       Functor.leftUnitor _
-  have iso₃ : derivedGlobalSectionsQuasicoherent R ⋙ (derivedTildeEquiv.{u, u} R).functor ≅
+  have iso₃ : AlgebraicGeometry.derivedGlobalSectionsQuasicoherent R ⋙ (derivedTildeEquiv.{u, u} R).functor ≅
       derivedCoheratorQCoh R :=
     Functor.associator
         ((DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
           (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι)
-        (derivedGlobalSectionsOver (𝟙 (Spec R))) (derivedTildeEquiv.{u, u} R).functor ≪≫
+        (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec R))) (derivedTildeEquiv.{u, u} R).functor ≪≫
       Functor.isoWhiskerLeft _ (derivedCoheratorIso R).symm
   exact ((((derivedTildeEquiv.{u, u} R).symm.toAdjunction).comp
-    (derivedTildeQuasicoherentAdjunction R)).ofNatIsoLeft iso₂).ofNatIsoRight iso₃
+    (AlgebraicGeometry.derivedTildeQuasicoherentAdjunction R)).ofNatIsoLeft iso₂).ofNatIsoRight iso₃
 
 /-- **[Stacks, Tag 08D9] part (3).** On the affine scheme `X = Spec R` the derived coherator,
 restricted to the complexes with quasi-coherent cohomology, is a quasi-inverse to the comparison
@@ -281,7 +281,7 @@ The comparison functor is an equivalence by
 as its right adjoint; a right adjoint of an equivalence is its quasi-inverse. -/
 @[stacks 08D9 "part (3): quasi-inverse to the comparison functor"]
 def derivedCoheratorEquivalence :
-    DerivedCategory (Scheme.QuasicoherentModules (Spec R)) ≌
+    DerivedCategory (AlgebraicGeometry.Scheme.QuasicoherentModules (Spec R)) ≌
       (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory :=
   have := derivedQuasicoherentComparison_isEquivalence R

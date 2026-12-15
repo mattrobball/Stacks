@@ -71,16 +71,18 @@ Stacks 041Z with no hypothesis left.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An affine algebraic space is a separated algebraic space.** An affine algebraic space is
 isomorphic to the presheaf represented by an object of the site whose underlying scheme is
@@ -108,3 +110,4 @@ theorem DescentSituation.exists_isAbsolutelySeparated_system_obj_of_isAffineSpac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

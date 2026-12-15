@@ -52,6 +52,7 @@ resp. limit, and is carried along a reindexing of the index categories.
 * [Stacks, Tag 05SX](https://stacks.math.columbia.edu/tag/05SX)
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -151,12 +152,13 @@ two is claimed here.
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {D' : Type u₂} [CategoryTheory.Category.{v₂} D']
 
 /-- **Stacks 05S9(1)**. The cocone `c` on the ind-object
 `X/W ⟶ 𝒟'`, `(s : X ⟶ X') ↦ F(X')`
@@ -168,8 +170,8 @@ ind-object factors through `r` after enlarging the index.
 Accordingly, `RF` *is defined at* `X` means `∃ c, F.IsRightDerivedValueAt W X c`, and the value
 `RF(X)` is `c.pt`. -/
 @[stacks 05S9, sga "4 XVII 1.2.1" "(ii)", sga "4 XVII 5.5.5" "right derivable at K"]
-public def IsRightDerivedValueAt (F : D ⥤ D') (W : MorphismProperty D) (X : D)
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) : Prop :=
+public def IsRightDerivedValueAt (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D) (X : D)
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)) : Prop :=
   ∃ (s₀ : W.Under ⊤ X) (r : c.pt ⟶ F.obj s₀.right),
     r ≫ c.ι.app s₀ = 𝟙 c.pt ∧
       ∀ s : W.Under ⊤ X, ∃ (t : W.Under ⊤ X) (u : s ⟶ t) (v : s₀ ⟶ t),
@@ -185,8 +187,8 @@ pro-object factors through `r` after refining the index.
 Accordingly, `LF` *is defined at* `X` means `∃ c, F.IsLeftDerivedValueAt W X c`, and the value
 `LF(X)` is `c.pt`. -/
 @[stacks 05S9, sga "4 XVII 5.5.5" "left derivable at K"]
-public def IsLeftDerivedValueAt (F : D ⥤ D') (W : MorphismProperty D) (X : D)
-    (c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)) : Prop :=
+public def IsLeftDerivedValueAt (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D) (X : D)
+    (c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)) : Prop :=
   ∃ (s₀ : W.Over ⊤ X) (r : F.obj s₀.left ⟶ c.pt),
     c.π.app s₀ ≫ r = 𝟙 c.pt ∧
       ∀ s : W.Over ⊤ X, ∃ (t : W.Over ⊤ X) (u : t ⟶ s) (v : t ⟶ s₀),
@@ -273,26 +275,27 @@ two is claimed here.
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
-variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {D' : Type u₂} [CategoryTheory.Category.{v₂} D']
 
 /-- **Stacks 05SV(1)**. `F` is *right derivable* with respect to `W`, equivalently the right
 derived functor `RF` is *everywhere defined*: `RF` is defined at every object `X` of `𝒟`, i.e.
 every `X` carries a cocone on the ind-object `X/W ⟶ 𝒟'`, `(s : X ⟶ X') ↦ F(X')` exhibiting its
 vertex as a value `RF(X)` in the sense of `CategoryTheory.Functor.IsRightDerivedValueAt`. -/
 @[stacks 05SV, sga "4 XVII 1.2.1" "(iii)"]
-public abbrev IsRightDerivable (F : D ⥤ D') (W : MorphismProperty D) : Prop :=
-  ∀ X : D, ∃ c, F.IsRightDerivedValueAt W X c
+public abbrev IsRightDerivable (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D) : Prop :=
+  ∀ X : D, ∃ c, (Functor.IsRightDerivedValueAt F W X c)
 
 /-- **Stacks 05SV(2)**. `F` is *left derivable* with respect to `W`, equivalently the left
 derived functor `LF` is *everywhere defined*: `LF` is defined at every object `X` of `𝒟`, i.e.
 every `X` carries a cone on the pro-object `W/X ⟶ 𝒟'`, `(s : X' ⟶ X) ↦ F(X')` exhibiting its
 vertex as a value `LF(X)` in the sense of `CategoryTheory.Functor.IsLeftDerivedValueAt`. -/
 @[stacks 05SV]
-public abbrev IsLeftDerivable (F : D ⥤ D') (W : MorphismProperty D) : Prop :=
-  ∀ X : D, ∃ c, F.IsLeftDerivedValueAt W X c
+public abbrev IsLeftDerivable (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D) : Prop :=
+  ∀ X : D, ∃ c, (Functor.IsLeftDerivedValueAt F W X c)
 
 end CategoryTheory.Functor
 
@@ -388,12 +391,13 @@ than as `F.op.ComputesRightDerived W.op (Opposite.op X)`; the two agree through 
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {D' : Type u₂} [CategoryTheory.Category.{v₂} D']
 
 /-- **Stacks 05SX(1)**. The object `X` of `𝒟` *computes* the right derived functor `RF` of
 `F : 𝒟 ⥤ 𝒟'` relative to `W`: the right derived functor is defined at `X`, i.e. some cocone `c`
@@ -401,10 +405,10 @@ on the ind-object `X/W ⟶ 𝒟'`, `(s : X ⟶ X') ↦ F(X')` exhibits its verte
 the canonical map `F(X) ⟶ RF(X)` — the coprojection of `c` at the index `𝟙 X` — is an
 isomorphism. -/
 @[stacks 05SX, sga "4 XVII 1.2.1", sga "4 XVII 5.5.5"]
-public abbrev ComputesRightDerived (F : D ⥤ D') (W : MorphismProperty D)
+public abbrev ComputesRightDerived (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     [W.ContainsIdentities] (X : D) : Prop :=
-  ∃ c, F.IsRightDerivedValueAt W X c ∧
-    IsIso (c.ι.app (MorphismProperty.Under.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X)))
+  ∃ c, (Functor.IsRightDerivedValueAt F W X c) ∧
+    CategoryTheory.IsIso (c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ (𝟙 X) (CategoryTheory.MorphismProperty.id_mem W X)))
 
 /-- **Stacks 05SX(2)**. The object `X` of `𝒟` *computes* the left derived functor `LF` of
 `F : 𝒟 ⥤ 𝒟'` relative to `W`: the left derived functor is defined at `X`, i.e. some cone `c` on
@@ -412,10 +416,10 @@ the pro-object `W/X ⟶ 𝒟'`, `(s : X' ⟶ X) ↦ F(X')` exhibits its vertex a
 the canonical map `LF(X) ⟶ F(X)` — the projection of `c` at the index `𝟙 X` — is an
 isomorphism. -/
 @[stacks 05SX, sga "4 XVII 5.5.5"]
-public abbrev ComputesLeftDerived (F : D ⥤ D') (W : MorphismProperty D)
+public abbrev ComputesLeftDerived (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D)
     [W.ContainsIdentities] (X : D) : Prop :=
-  ∃ c, F.IsLeftDerivedValueAt W X c ∧
-    IsIso (c.π.app (MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X)))
+  ∃ c, (Functor.IsLeftDerivedValueAt F W X c) ∧
+    CategoryTheory.IsIso (c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ (𝟙 X) (CategoryTheory.MorphismProperty.id_mem W X)))
 
 end CategoryTheory.Functor
 
@@ -448,60 +452,61 @@ in `W` (`MorphismProperty.underEquivStructuredArrow`,
 @[expose] public section
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory _root_.CategoryTheory.MorphismProperty
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ u₁
 
-variable {D : Type u₁} [Category.{v₁} D] (W : MorphismProperty D)
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] (W : CategoryTheory.MorphismProperty D)
 
 /-- **Stacks 05Q0**, index category form: `X/W` is filtered when `W` has a left calculus of
 fractions. A cocone on two objects is the Ore condition and a cocone on two parallel arrows is the
 cancellation axiom. -/
 @[sga "4 VI 6.5" "more general"]
 theorem isFiltered_under_of_hasLeftCalculusOfFractions [W.HasLeftCalculusOfFractions] (X : D) :
-    IsFiltered (W.Under ⊤ X) := by
-  have : IsFilteredOrEmpty (W.Under ⊤ X) := by
+    CategoryTheory.IsFiltered (W.Under ⊤ X) := by
+  have : CategoryTheory.IsFilteredOrEmpty (W.Under ⊤ X) := by
     constructor
     · intro A B
-      obtain ⟨q, hq⟩ := (RightFraction.mk A.hom A.prop B.hom).exists_leftFraction
-      exact ⟨Under.mk ⊤ (B.hom ≫ q.s) (W.comp_mem _ _ B.prop q.hs),
-        Under.homMk q.f hq.symm, Under.homMk q.s rfl, trivial⟩
+      obtain ⟨q, hq⟩ := (CategoryTheory.MorphismProperty.RightFraction.mk A.hom A.prop B.hom).exists_leftFraction
+      exact ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ (B.hom ≫ q.s) (W.comp_mem _ _ B.prop q.hs),
+        CategoryTheory.MorphismProperty.Under.homMk q.f hq.symm, CategoryTheory.MorphismProperty.Under.homMk q.s rfl, trivial⟩
     · intro A B a b
-      obtain ⟨V, t, ht, hab⟩ := HasLeftCalculusOfFractions.ext a.right b.right A.hom A.prop
-        (by rw [Under.w a, Under.w b])
-      exact ⟨Under.mk ⊤ (B.hom ≫ t) (W.comp_mem _ _ B.prop ht), Under.homMk t rfl,
-        Under.Hom.ext hab⟩
-  exact { nonempty := ⟨Under.mk ⊤ (𝟙 X) (W.id_mem X)⟩ }
+      obtain ⟨V, t, ht, hab⟩ := CategoryTheory.MorphismProperty.HasLeftCalculusOfFractions.ext a.right b.right A.hom A.prop
+        (by rw [CategoryTheory.MorphismProperty.Under.w a, CategoryTheory.MorphismProperty.Under.w b])
+      exact ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ (B.hom ≫ t) (W.comp_mem _ _ B.prop ht), CategoryTheory.MorphismProperty.Under.homMk t rfl,
+        CategoryTheory.MorphismProperty.Under.Hom.ext hab⟩
+  exact { nonempty := ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ (𝟙 X) (W.id_mem X)⟩ }
 
 /-- If `W` has a left calculus of fractions, then `X/W` is filtered. -/
-instance [W.HasLeftCalculusOfFractions] (X : D) : IsFiltered (W.Under ⊤ X) :=
-  W.isFiltered_under_of_hasLeftCalculusOfFractions X
+instance [W.HasLeftCalculusOfFractions] (X : D) : CategoryTheory.IsFiltered (W.Under ⊤ X) :=
+  (CategoryTheory.MorphismProperty.isFiltered_under_of_hasLeftCalculusOfFractions W X)
 
 /-- `X/W` as Mathlib's `W.Under ⊤ X` maps to the full subcategory of `CategoryTheory.Under X`
 (that is, of `StructuredArrow X (𝟭 D)`) on the arrows lying in `W`; see
 `underEquivStructuredArrow`. -/
 @[simps]
 def underToStructuredArrow (X : D) :
-    W.Under ⊤ X ⥤ ObjectProperty.FullSubcategory (fun f : CategoryTheory.Under X => W f.hom) where
+    W.Under ⊤ X ⥤ CategoryTheory.ObjectProperty.FullSubcategory (fun f : CategoryTheory.Under X => W f.hom) where
   obj t := ⟨CategoryTheory.StructuredArrow.mk t.hom, t.prop⟩
-  map f := ObjectProperty.homMk (CategoryTheory.StructuredArrow.homMk f.right (Under.w f))
+  map f := CategoryTheory.ObjectProperty.homMk (CategoryTheory.StructuredArrow.homMk f.right (CategoryTheory.MorphismProperty.Under.w f))
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The functor `underToStructuredArrow` is an equivalence of categories. -/
-instance (X : D) : (W.underToStructuredArrow X).IsEquivalence where
-  faithful := ⟨fun h => Under.Hom.ext (congrArg (fun g => g.hom.right) h)⟩
-  full := ⟨fun f => ⟨Under.homMk f.hom.right (CategoryTheory.StructuredArrow.w f.hom), rfl⟩⟩
-  essSurj := ⟨fun t => ⟨Under.mk ⊤ t.obj.hom t.property,
-    ⟨ObjectProperty.isoMk _ (CategoryTheory.StructuredArrow.isoMk (Iso.refl _)
-      (Category.comp_id _))⟩⟩⟩
+instance (X : D) : ((CategoryTheory.MorphismProperty.underToStructuredArrow W X)).IsEquivalence where
+  faithful := ⟨fun h => CategoryTheory.MorphismProperty.Under.Hom.ext (congrArg (fun g => g.hom.right) h)⟩
+  full := ⟨fun f => ⟨CategoryTheory.MorphismProperty.Under.homMk f.hom.right (CategoryTheory.StructuredArrow.w f.hom), rfl⟩⟩
+  essSurj := ⟨fun t => ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ t.obj.hom t.property,
+    ⟨CategoryTheory.ObjectProperty.isoMk _ (CategoryTheory.StructuredArrow.isoMk (CategoryTheory.Iso.refl _)
+      (CategoryTheory.Category.comp_id _))⟩⟩⟩
 
 /-- `X/W` as Mathlib's `W.Under ⊤ X` and as the full subcategory of `CategoryTheory.Under X`
 (that is, of `StructuredArrow X (𝟭 D)`) on the arrows lying in `W` are equivalent. -/
 noncomputable def underEquivStructuredArrow (X : D) :
-    W.Under ⊤ X ≌ ObjectProperty.FullSubcategory (fun f : CategoryTheory.Under X => W f.hom) :=
-  (W.underToStructuredArrow X).asEquivalence
+    W.Under ⊤ X ≌ CategoryTheory.ObjectProperty.FullSubcategory (fun f : CategoryTheory.Under X => W f.hom) :=
+  ((CategoryTheory.MorphismProperty.underToStructuredArrow W X)).asEquivalence
 
 /-- `W/X` as Mathlib's `W.Over ⊤ X` maps to the full subcategory of `CategoryTheory.Over X`
 (that is, of `CostructuredArrow (𝟭 D) X`) on the arrows lying in `W`; see
@@ -509,26 +514,26 @@ noncomputable def underEquivStructuredArrow (X : D) :
 @[simps]
 def overToCostructuredArrow (X : D) :
     W.Over ⊤ X ⥤
-      ObjectProperty.FullSubcategory (fun f : CategoryTheory.Over X => W f.hom) where
+      CategoryTheory.ObjectProperty.FullSubcategory (fun f : CategoryTheory.Over X => W f.hom) where
   obj t := ⟨CategoryTheory.CostructuredArrow.mk t.hom, t.prop⟩
-  map f := ObjectProperty.homMk (CategoryTheory.CostructuredArrow.homMk f.left (Over.w f))
+  map f := CategoryTheory.ObjectProperty.homMk (CategoryTheory.CostructuredArrow.homMk f.left (CategoryTheory.MorphismProperty.Over.w f))
   map_id _ := rfl
   map_comp _ _ := rfl
 
 /-- The functor `overToCostructuredArrow` is an equivalence of categories. -/
-instance (X : D) : (W.overToCostructuredArrow X).IsEquivalence where
-  faithful := ⟨fun h => Over.Hom.ext (congrArg (fun g => g.hom.left) h)⟩
-  full := ⟨fun f => ⟨Over.homMk f.hom.left (CategoryTheory.CostructuredArrow.w f.hom), rfl⟩⟩
-  essSurj := ⟨fun t => ⟨Over.mk ⊤ t.obj.hom t.property,
-    ⟨ObjectProperty.isoMk _ (CategoryTheory.CostructuredArrow.isoMk (Iso.refl _)
-      (Category.id_comp _))⟩⟩⟩
+instance (X : D) : ((CategoryTheory.MorphismProperty.overToCostructuredArrow W X)).IsEquivalence where
+  faithful := ⟨fun h => CategoryTheory.MorphismProperty.Over.Hom.ext (congrArg (fun g => g.hom.left) h)⟩
+  full := ⟨fun f => ⟨CategoryTheory.MorphismProperty.Over.homMk f.hom.left (CategoryTheory.CostructuredArrow.w f.hom), rfl⟩⟩
+  essSurj := ⟨fun t => ⟨CategoryTheory.MorphismProperty.Over.mk ⊤ t.obj.hom t.property,
+    ⟨CategoryTheory.ObjectProperty.isoMk _ (CategoryTheory.CostructuredArrow.isoMk (CategoryTheory.Iso.refl _)
+      (CategoryTheory.Category.id_comp _))⟩⟩⟩
 
 /-- `W/X` as Mathlib's `W.Over ⊤ X` and as the full subcategory of `CategoryTheory.Over X`
 (that is, of `CostructuredArrow (𝟭 D) X`) on the arrows lying in `W` are equivalent. -/
 noncomputable def overEquivCostructuredArrow (X : D) :
     W.Over ⊤ X ≌
-      ObjectProperty.FullSubcategory (fun f : CategoryTheory.Over X => W f.hom) :=
-  (W.overToCostructuredArrow X).asEquivalence
+      CategoryTheory.ObjectProperty.FullSubcategory (fun f : CategoryTheory.Over X => W f.hom) :=
+  ((CategoryTheory.MorphismProperty.overToCostructuredArrow W X)).asEquivalence
 
 section Diagrams
 
@@ -536,33 +541,33 @@ variable {X : D}
 
 /-- The target of `MorphismProperty.Under.mk` (Mathlib records only its `hom` and `left`). -/
 @[simp]
-lemma Under.mk_right {A : D} (f : X ⟶ A) (hf : W f) : (Under.mk ⊤ f hf).right = A :=
+lemma Under.mk_right {A : D} (f : X ⟶ A) (hf : W f) : (CategoryTheory.MorphismProperty.Under.mk ⊤ f hf).right = A :=
   rfl
 
-variable {D' : Type*} [Category D'] (F : D ⥤ D')
+variable {D' : Type*} [CategoryTheory.Category D'] (F : D ⥤ D')
 
 /-- The ind-object `(s : X ⟶ X') ↦ F(X')` of Tag 05S9 on objects. -/
 @[simp high]
 lemma Under.forget_comp_forget_comp_obj (t : W.Under ⊤ X) :
-    (Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F).obj t = F.obj t.right :=
+    (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F).obj t = F.obj t.right :=
   rfl
 
 /-- The ind-object `(s : X ⟶ X') ↦ F(X')` of Tag 05S9 on morphisms. -/
 @[simp high]
 lemma Under.forget_comp_forget_comp_map {s t : W.Under ⊤ X} (u : s ⟶ t) :
-    (Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F).map u = F.map u.right :=
+    (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F).map u = F.map u.right :=
   rfl
 
 /-- The pro-object `(s : X' ⟶ X) ↦ F(X')` of Tag 05S9 on objects. -/
 @[simp high]
 lemma Over.forget_comp_forget_comp_obj (t : W.Over ⊤ X) :
-    (Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F).obj t = F.obj t.left :=
+    (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F).obj t = F.obj t.left :=
   rfl
 
 /-- The pro-object `(s : X' ⟶ X) ↦ F(X')` of Tag 05S9 on morphisms. -/
 @[simp high]
 lemma Over.forget_comp_forget_comp_map {s t : W.Over ⊤ X} (u : s ⟶ t) :
-    (Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F).map u = F.map u.left :=
+    (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F).map u = F.map u.left :=
   rfl
 
 end Diagrams
@@ -570,79 +575,81 @@ end Diagrams
 end CategoryTheory.MorphismProperty
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v₁ v₂ u₁ u₂
 
-variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
-  (F : D ⥤ D') (W : MorphismProperty D) (X : D)
+variable {D : Type u₁} [CategoryTheory.Category.{v₁} D] {D' : Type u₂} [CategoryTheory.Category.{v₂} D']
+  (F : D ⥤ D') (W : CategoryTheory.MorphismProperty D) (X : D)
 
 /-- A value of `RF` at `X` is a cocone carrying an essential-constancy witness (Tag 05PU(1)). -/
 theorem isRightDerivedValueAt_iff
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) :
-    F.IsRightDerivedValueAt W X c ↔ ∃ s₀ r, EssentiallyConstantInd.IsEssentiallyConstantWith
-      (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) c s₀ r :=
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)) :
+    (Functor.IsRightDerivedValueAt F W X c) ↔ ∃ s₀ r, EssentiallyConstantInd.IsEssentiallyConstantWith
+      (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F) c s₀ r :=
   ⟨fun ⟨s₀, r, h₁, h₂⟩ => ⟨s₀, r, h₁, fun s => (h₂ s).imp fun _ => exists_comm.1⟩,
     fun ⟨s₀, r, h⟩ => ⟨s₀, r, h.retraction, fun s => (h.cofinal s).imp fun _ => exists_comm.1⟩⟩
 
 /-- `RF` is defined at `X` iff the ind-object `(s : X ⟶ X') ↦ F(X')` is essentially constant. -/
 theorem exists_isRightDerivedValueAt_iff :
-    (∃ c, F.IsRightDerivedValueAt W X c) ↔ EssentiallyConstantInd.IsEssentiallyConstantInd
-      (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) :=
-  ⟨fun ⟨c, hc⟩ => ⟨c, (F.isRightDerivedValueAt_iff W X c).1 hc⟩,
-    fun ⟨c, hc⟩ => ⟨c, (F.isRightDerivedValueAt_iff W X c).2 hc⟩⟩
+    (∃ c, (Functor.IsRightDerivedValueAt F W X c)) ↔ EssentiallyConstantInd.IsEssentiallyConstantInd
+      (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F) :=
+  ⟨fun ⟨c, hc⟩ => ⟨c, ((isRightDerivedValueAt_iff F W X c)).1 hc⟩,
+    fun ⟨c, hc⟩ => ⟨c, ((isRightDerivedValueAt_iff F W X c)).2 hc⟩⟩
 
 /-- A value of `LF` at `X` is a cone carrying an essential-constancy witness (Tag 05PU(2)). -/
 theorem isLeftDerivedValueAt_iff
-    (c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)) :
-    F.IsLeftDerivedValueAt W X c ↔ ∃ s₀ r, EssentiallyConstantPro.IsEssentiallyConstantWith
-      (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F) c s₀ r :=
+    (c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)) :
+    (Functor.IsLeftDerivedValueAt F W X c) ↔ ∃ s₀ r, EssentiallyConstantPro.IsEssentiallyConstantWith
+      (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F) c s₀ r :=
   ⟨fun ⟨s₀, r, h₁, h₂⟩ => ⟨s₀, r, h₁, fun s => (h₂ s).imp fun _ => exists_comm.1⟩,
     fun ⟨s₀, r, h⟩ => ⟨s₀, r, h.retraction, fun s => (h.cofinal s).imp fun _ => exists_comm.1⟩⟩
 
 /-- `LF` is defined at `X` iff the pro-object `(s : X' ⟶ X) ↦ F(X')` is essentially constant. -/
 theorem exists_isLeftDerivedValueAt_iff :
-    (∃ c, F.IsLeftDerivedValueAt W X c) ↔ EssentiallyConstantPro.IsEssentiallyConstantPro
-      (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F) :=
-  ⟨fun ⟨c, hc⟩ => ⟨c, (F.isLeftDerivedValueAt_iff W X c).1 hc⟩,
-    fun ⟨c, hc⟩ => ⟨c, (F.isLeftDerivedValueAt_iff W X c).2 hc⟩⟩
+    (∃ c, (Functor.IsLeftDerivedValueAt F W X c)) ↔ EssentiallyConstantPro.IsEssentiallyConstantPro
+      (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F) :=
+  ⟨fun ⟨c, hc⟩ => ⟨c, ((isLeftDerivedValueAt_iff F W X c)).1 hc⟩,
+    fun ⟨c, hc⟩ => ⟨c, ((isLeftDerivedValueAt_iff F W X c)).2 hc⟩⟩
 
 /-- `X` computes `RF` iff some essentially constant cocone on the ind-object has an invertible
 coprojection at the index `𝟙 X`. -/
 theorem computesRightDerived_iff [W.ContainsIdentities] :
-    F.ComputesRightDerived W X ↔
-      ∃ c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F),
+    (Functor.ComputesRightDerived F W X) ↔
+      ∃ c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F),
         (∃ s₀ r, EssentiallyConstantInd.IsEssentiallyConstantWith _ c s₀ r) ∧
-          IsIso (c.ι.app (MorphismProperty.Under.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X))) :=
-  exists_congr fun c => and_congr_left' (F.isRightDerivedValueAt_iff W X c)
+          CategoryTheory.IsIso (c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ (𝟙 X) (CategoryTheory.MorphismProperty.id_mem W X))) :=
+  exists_congr fun c => and_congr_left' ((isRightDerivedValueAt_iff F W X c))
 
 /-- `X` computes `LF` iff some essentially constant cone on the pro-object has an invertible
 projection at the index `𝟙 X`. -/
 theorem computesLeftDerived_iff [W.ContainsIdentities] :
-    F.ComputesLeftDerived W X ↔
-      ∃ c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F),
+    (Functor.ComputesLeftDerived F W X) ↔
+      ∃ c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F),
         (∃ s₀ r, EssentiallyConstantPro.IsEssentiallyConstantWith _ c s₀ r) ∧
-          IsIso (c.π.app (MorphismProperty.Over.mk ⊤ (𝟙 X) (MorphismProperty.id_mem W X))) :=
-  exists_congr fun c => and_congr_left' (F.isLeftDerivedValueAt_iff W X c)
+          CategoryTheory.IsIso (c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ (𝟙 X) (CategoryTheory.MorphismProperty.id_mem W X))) :=
+  exists_congr fun c => and_congr_left' ((isLeftDerivedValueAt_iff F W X c))
 
 variable {F W X}
 
 /-- A value of `RF` at `X` is a colimit cocone of the ind-object. -/
 noncomputable def IsRightDerivedValueAt.isColimit
-    {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (h : F.IsRightDerivedValueAt W X c) : IsColimit c :=
-  ((F.isRightDerivedValueAt_iff W X c).1 h).choose_spec.choose_spec.isColimit
+    {c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (h : (Functor.IsRightDerivedValueAt F W X c)) : IsColimit c :=
+  (((isRightDerivedValueAt_iff F W X c)).1 h).choose_spec.choose_spec.isColimit
 
 /-- A value of `LF` at `X` is a limit cone of the pro-object. -/
 noncomputable def IsLeftDerivedValueAt.isLimit
-    {c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)}
-    (h : F.IsLeftDerivedValueAt W X c) : IsLimit c :=
+    {c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)}
+    (h : (Functor.IsLeftDerivedValueAt F W X c)) : IsLimit c :=
   isLimitOfOp ((EssentiallyConstantPro.isEssentiallyConstantWith_op
-    ((F.isLeftDerivedValueAt_iff W X c).1 h).choose_spec.choose_spec).isColimit)
+    (((isLeftDerivedValueAt_iff F W X c)).1 h).choose_spec.choose_spec).isColimit)
 
 end CategoryTheory.Functor
 
 end
 
 end
+end Stacks

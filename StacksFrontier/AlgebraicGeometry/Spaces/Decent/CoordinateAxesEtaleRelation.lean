@@ -45,14 +45,16 @@ transported to the slice over the ground field, where the pre-relation lives.
 * [Stacks Project, Tag 0ENU](https://stacks.math.columbia.edu/tag/0ENU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedChangeOfRings
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleRelation
+open scoped _root_.AlgebraicGeometry
 
 /-- The pullbacks of a morphism into a binary coproduct of schemes along the two inclusions
 form a binary coproduct. -/
@@ -97,7 +99,7 @@ private lemma swapRing_symm_involutive (S : CoordinateAxesQuotientSetup.{u}) :
 private lemma coordinateSwap_comp_self (S : CoordinateAxesQuotientSetup.{u}) :
     coordinateSwap S ≫ coordinateSwap S = 𝟙 _ := by
   dsimp [coordinateSwap, coordinateSwapIso]
-  rw [← Spec.map_comp, ← Spec.map_id, Spec.map_injective.eq_iff]
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_injective.eq_iff]
   exact CommRingCat.hom_ext (swapRing_symm_involutive S)
 
 /-- The coordinate swap is an involution on points. -/
@@ -105,7 +107,7 @@ private lemma coordinateSwap_involutive (S : CoordinateAxesQuotientSetup.{u})
     (p : coordinateAxes S) : coordinateSwap S (coordinateSwap S p) = p := by
   have h := congrArg (fun f : coordinateAxes S ⟶ coordinateAxes S => f p)
     (coordinateSwap_comp_self S)
-  simpa [Scheme.Hom.comp_apply] using h
+  simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using h
 
 /-- The coordinate swap preserves the complement of the origin. -/
 private lemma coordinateSwap_ne_origin_of_ne_origin (S : CoordinateAxesQuotientSetup.{u})
@@ -118,12 +120,12 @@ private lemma coordinateSwap_ne_origin_of_ne_origin (S : CoordinateAxesQuotientS
 
 /-- The restriction of the coordinate swap to the punctured coordinate axes. -/
 private def swapPunctured (S : CoordinateAxesQuotientSetup.{u}) :
-    (↑(puncturedCoordinateAxes S) : Scheme) ⟶
-      (↑(puncturedCoordinateAxes S) : Scheme) :=
-  IsOpenImmersion.lift (puncturedCoordinateAxes S).ι
+    (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) ⟶
+      (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) :=
+  AlgebraicGeometry.IsOpenImmersion.lift (puncturedCoordinateAxes S).ι
     ((puncturedCoordinateAxes S).ι ≫ coordinateSwap S) (by
       rintro y ⟨x, rfl⟩
-      apply (Scheme.Hom.mem_opensRange (f := (puncturedCoordinateAxes S).ι)).2
+      apply (AlgebraicGeometry.Scheme.Hom.mem_opensRange (f := (puncturedCoordinateAxes S).ι)).2
       refine ⟨⟨coordinateSwap S ((puncturedCoordinateAxes S).ι x), ?_⟩, rfl⟩
       have hx : ((puncturedCoordinateAxes S).ι x : coordinateAxes S) ≠ origin S := by
         have hm : ((puncturedCoordinateAxes S).ι x : coordinateAxes S) ∈
@@ -140,7 +142,7 @@ private def swapPunctured (S : CoordinateAxesQuotientSetup.{u}) :
 private lemma swapPunctured_comp_ι (S : CoordinateAxesQuotientSetup.{u}) :
     swapPunctured S ≫ (puncturedCoordinateAxes S).ι =
       (puncturedCoordinateAxes S).ι ≫ coordinateSwap S :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The two projections of the relation form an equivalence relation of schemes. -/
 private theorem relation_maps_equivalence (S : CoordinateAxesQuotientSetup.{u}) :
@@ -158,7 +160,7 @@ private theorem relation_maps_equivalence (S : CoordinateAxesQuotientSetup.{u}) 
     pullback.fst a coprod.inl ≫ b
   let d := pullback a coprod.inr
   let dπ : d ⟶ P := pullback.fst a coprod.inr
-  let dι : d ⟶ (↑(puncturedCoordinateAxes S) : Scheme) :=
+  let dι : d ⟶ (↑(puncturedCoordinateAxes S) : AlgebraicGeometry.Scheme) :=
     pullback.snd a coprod.inr
   let q := dπ ≫ b
   let e₀ := pullback q coprod.inl
@@ -355,8 +357,8 @@ private theorem relation_maps_equivalence (S : CoordinateAxesQuotientSetup.{u}) 
   exact EquivalenceRelation.isEquivalenceRelation
     { right_cancellation := fun _ _ _ h₁ h₂ => (cancel_mono (relationMap S)).1 <| by
         apply pullback.hom_ext
-        · simpa only [relationLeft, Scheme.Hom.comp_apply, Category.assoc] using h₁
-        · simpa only [relationRight, Scheme.Hom.comp_apply, Category.assoc] using h₂
+        · simpa only [relationLeft, AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc] using h₁
+        · simpa only [relationRight, AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc] using h₂
       r := r
       reflexivity₁ := by simpa [r] using relationLeft_inl' S
       reflexivity₂ := by simpa [r] using relationRight_inl' S
@@ -371,11 +373,11 @@ private theorem relation_maps_equivalence (S : CoordinateAxesQuotientSetup.{u}) 
 
 /-- The coordinate axes as a scheme over the ground field. -/
 abbrev axesOver (S : CoordinateAxesQuotientSetup.{u}) :
-    Over (Spec (.of S.k)) := Over.mk (baseMap S)
+    Over (AlgebraicGeometry.Spec (.of S.k)) := Over.mk (baseMap S)
 
 /-- The two-component relation scheme over the ground field. -/
 abbrev relationOver (S : CoordinateAxesQuotientSetup.{u}) :
-    Over (Spec (.of S.k)) := Over.mk (relationLeft S ≫ baseMap S)
+    Over (AlgebraicGeometry.Spec (.of S.k)) := Over.mk (relationLeft S ≫ baseMap S)
 
 /-- The diagonal and twisted diagonal give a pre-relation on the coordinate axes. -/
 def relationPreRelation (S : CoordinateAxesQuotientSetup.{u}) :
@@ -485,9 +487,9 @@ private alias etale_coprod := AlgebraicGeometry.etale_coprod
 /-- A projection of the relation is étale when its restrictions to both summands are. -/
 private lemma etale_relationMap_comp (S : CoordinateAxesQuotientSetup.{u})
     (g : pullback (baseMap S) (baseMap S) ⟶ coordinateAxes S)
-    (h₁ : Etale (diagonal S ≫ g))
-    (h₂ : Etale ((puncturedCoordinateAxes S).ι ≫ twistedDiagonal S ≫ g)) :
-    Etale (relationMap S ≫ g) := by
+    (h₁ : AlgebraicGeometry.Etale (diagonal S ≫ g))
+    (h₂ : AlgebraicGeometry.Etale ((puncturedCoordinateAxes S).ι ≫ twistedDiagonal S ≫ g)) :
+    AlgebraicGeometry.Etale (relationMap S ≫ g) := by
   dsimp only [relationMap]
   rw [coprod.desc_comp]
   exact etale_coprod _ _ h₁ (by simpa using h₂)
@@ -496,7 +498,7 @@ private lemma etale_relationMap_comp (S : CoordinateAxesQuotientSetup.{u})
 @[stacks 0ENU "etale_relation"]
 theorem isEtaleEquivalenceRelation (S : CoordinateAxesQuotientSetup.{u}) :
     Stacks.Groupoids.IsEtaleEquivalenceRelation (relationPreRelation S) := by
-  have : Etale (relationLeft S) := by
+  have : AlgebraicGeometry.Etale (relationLeft S) := by
     refine etale_relationMap_comp S _ ?_ ?_
     · have h : diagonal S ≫ pullback.fst (baseMap S) (baseMap S) = 𝟙 _ := by
         simp [diagonal]
@@ -504,7 +506,7 @@ theorem isEtaleEquivalenceRelation (S : CoordinateAxesQuotientSetup.{u}) :
       infer_instance
     · rw [twistedDiagonal, pullback.lift_fst, Category.comp_id]
       infer_instance
-  have : Etale (relationRight S) := by
+  have : AlgebraicGeometry.Etale (relationRight S) := by
     refine etale_relationMap_comp S _ ?_ ?_
     · have h : diagonal S ≫ pullback.snd (baseMap S) (baseMap S) = 𝟙 _ := by
         simp [diagonal]
@@ -518,12 +520,13 @@ theorem isEtaleEquivalenceRelation (S : CoordinateAxesQuotientSetup.{u}) :
     exact relationOver_maps_equivalence S
   refine { etale_source := ?_, etale_target := ?_ }
   · rw [relationPreRelation_source_eq]
-    simpa [relationRightOver] using (inferInstance : Etale (relationRight S))
+    simpa [relationRightOver] using (inferInstance : AlgebraicGeometry.Etale (relationRight S))
   · rw [relationPreRelation_target_eq]
-    simpa [relationLeftOver] using (inferInstance : Etale (relationLeft S))
+    simpa [relationLeftOver] using (inferInstance : AlgebraicGeometry.Etale (relationLeft S))
 
 attribute [instance] isEtaleEquivalenceRelation
 
 end AlgebraicGeometry.Space.EtaleRelation
 
 end
+end Stacks

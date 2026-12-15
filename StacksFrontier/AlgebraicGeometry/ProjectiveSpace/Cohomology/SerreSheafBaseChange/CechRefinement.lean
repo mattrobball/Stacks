@@ -71,13 +71,13 @@ identification of its right derived functor with its degreewise action, is the f
 that action through the homotopy category, conjugated by the comparisons of the two
 localizations. -/
 theorem unit_comp_exactMapDerivedCategoryPlusIso_inv (K : CochainComplex.Plus C) :
-    T.mapCochainComplexPlusDerivedUnit.app K ≫
+    (CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app K ≫
         (exactMapDerivedCategoryPlusIso T).inv.app (DerivedCategory.Plus.Q.obj K) =
       (DerivedCategory.Plus.quotientCompQhIso D).inv.app (T.mapCochainComplexPlus.obj K) ≫
-        T.mapDerivedCategoryPlusFactorsh.inv.app ((HomotopyCategory.Plus.quotient C).obj K) ≫
-        T.mapDerivedCategoryPlus.map ((DerivedCategory.Plus.quotientCompQhIso C).hom.app K) := by
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh T).inv.app ((HomotopyCategory.Plus.quotient C).obj K) ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus T).map ((DerivedCategory.Plus.quotientCompQhIso C).hom.app K) := by
   have : T.PreservesHomology := inferInstance
-  have := T.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology
+  have := (CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_of_preservesHomology T)
   exact comp_cancel_of_eq _ _ _ _ _ _ _ _
     ((exactMapDerivedCategoryPlusIso T).inv.naturality
       ((DerivedCategory.Plus.quotientCompQhIso C).hom.app K))
@@ -87,7 +87,7 @@ theorem unit_comp_exactMapDerivedCategoryPlusIso_inv (K : CochainComplex.Plus C)
 /-- The unit of an exact functor and the comparison with its degreewise action, read in the
 unbounded derived category, invert the factorization of that action through complexes. -/
 theorem ι_map_unit_comp_exactMapDerivedCategoryPlusIso_inv (K : CochainComplex.Plus C) :
-    DerivedCategory.Plus.ι.map (T.mapCochainComplexPlusDerivedUnit.app K ≫
+    DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app K ≫
         (exactMapDerivedCategoryPlusIso T).inv.app (DerivedCategory.Plus.Q.obj K)) =
       T.mapDerivedCategoryFactors.inv.app K.obj := by
   have h := inv_comp_inv_comp_of_comm
@@ -112,7 +112,7 @@ derived-functor unit at `K`, read on `H^q` and followed by the comparison `H^q �
 the comparison of the homology of the complex of `T`-images with the `T`-image of the homology,
 conjugated by the factorizations of `H^q` through complexes. -/
 theorem homology_unit_comp_exactRightDerivedPlusHomologyIso (q : ℤ) (K : CochainComplex.Plus C) :
-    (DerivedCategory.Plus.homologyFunctor D q).map (T.mapCochainComplexPlusDerivedUnit.app K) ≫
+    (DerivedCategory.Plus.homologyFunctor D q).map ((CategoryTheory.Functor.mapCochainComplexPlusDerivedUnit T).app K) ≫
         (exactRightDerivedPlusHomologyIso T q).hom.app (DerivedCategory.Plus.Q.obj K) =
       (DerivedCategory.homologyFunctorFactors D q).hom.app
           ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj K.obj) ≫
@@ -257,7 +257,7 @@ namespace Stacks.Cohomology.CechRefinement
 open Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived
 open Stacks.Cohomology.Basis (res res_app res_res res_zero)
 open Stacks.CategoryTheory.CechComplex (inter)
-open RingedSpaceModuleAdjunction (modulePullback)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePullback)
 
 attribute [local instance 2000] HasDerivedCategory.standard
 

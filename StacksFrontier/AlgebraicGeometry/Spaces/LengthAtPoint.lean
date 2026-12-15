@@ -76,15 +76,17 @@ is `u` for the same reason — Stacks 05VP, which drives the independence, is av
 * [Stacks Project, Tag 05VN](https://stacks.math.columbia.edu/tag/05VN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Stacks 0EE2: `F` has length `d` at `x`.** For a quasi-coherent `𝒪_X`-module `F`, a point
@@ -99,7 +101,7 @@ and is equivalent to conditions (2) and (3), the length of `(F|_U)_u` over `𝒪
 respectively every, étale `U → X` from a scheme and `u ∈ U` over `x`
 (`AlgebraicGeometry.Space.tfae_hasLengthAt`). -/
 @[stacks 0EE2]
-def HasLengthAt (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+def HasLengthAt (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (x : points B S hS X) (d : ℕ∞) : Prop :=
   ∃ xbar : GeometricPoint B S hS X,
     xbar.LiesOver x ∧ geometricLength B S hS ⟨X, hX⟩ xbar F = d
@@ -112,7 +114,7 @@ Two geometric points above `x` give the same length
 (`AlgebraicGeometry.Space.geometricLength_eq_of_image_eq`), and there is one
 (`AlgebraicGeometry.Space.exists_geometricRepresentative`). -/
 theorem hasLengthAt_iff_forall_geometricPoint (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X) (d : ℕ∞) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X) (d : ℕ∞) :
     HasLengthAt B S hS hX F x d ↔
       ∀ xbar : GeometricPoint B S hS X, xbar.LiesOver x →
         geometricLength B S hS ⟨X, hX⟩ xbar F = d := by
@@ -125,7 +127,7 @@ theorem hasLengthAt_iff_forall_geometricPoint (F : Modules.{u, u} B S hS X hX)
 /-- The length of `F` at a geometric point above `x` is `d` iff the stalk at a chart point over `x`
 has length `d`. -/
 private theorem geometricLength_eq_iff_length_stalk_restrictToChart
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite] {x : points B S hS X}
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)] {x : points B S hS X}
     {xbar : GeometricPoint B S hS X} (hxbar : xbar.LiesOver x) {W : SmallEtale B S hS X}
     {u : chartScheme W} (hu : chartSchemeToPoints B S hS X W u = x) {d : ℕ∞} :
     geometricLength B S hS ⟨X, hX⟩ xbar F = d ↔
@@ -146,7 +148,7 @@ Stacks 05VN to see `u` as the point of a neighbourhood of `x̄`); a geometric po
 exists (`AlgebraicGeometry.Space.exists_geometricRepresentative`), and so does a chart point
 above `x` (`AlgebraicGeometry.Space.exists_chartSchemeToPoints_eq`). -/
 theorem hasLengthAt_iff_exists_chartScheme (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X) (d : ℕ∞) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X) (d : ℕ∞) :
     HasLengthAt B S hS hX F x d ↔
       ∃ (W : SmallEtale B S hS X) (u : chartScheme W), chartSchemeToPoints B S hS X W u = x ∧
         Module.length ((chartScheme W).presheaf.stalk u)
@@ -170,7 +172,7 @@ point above `x` exists (`AlgebraicGeometry.Space.exists_chartSchemeToPoints_eq`)
 universal condition implies the existential one of
 `AlgebraicGeometry.Space.hasLengthAt_iff_exists_chartScheme`. -/
 theorem hasLengthAt_iff_forall_chartScheme (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X) (d : ℕ∞) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X) (d : ℕ∞) :
     HasLengthAt B S hS hX F x d ↔
       ∀ (W : SmallEtale B S hS X) (u : chartScheme W), chartSchemeToPoints B S hS X W u = x →
         Module.length ((chartScheme W).presheaf.stalk u)
@@ -197,7 +199,7 @@ Lemma 0EE1", as Stacks 0EE2 has it. Together with
 `AlgebraicGeometry.Space.geometricLength_eq_of_image_eq` (condition (1) does not depend on the
 geometric point chosen above `x`) this is the whole of Stacks 0EE1. -/
 @[stacks 0EE1]
-theorem tfae_hasLengthAt (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+theorem tfae_hasLengthAt (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (x : points B S hS X) (d : ℕ∞) :
     List.TFAE
       [∃ xbar : GeometricPoint B S hS X,
@@ -218,7 +220,7 @@ theorem tfae_hasLengthAt (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSi
 `F` has length `d` at `x` exactly when the Zariski stalk of `φ^* F` has length `d` at the point of
 the chart of some small étale neighbourhood of some geometric point above `x`. -/
 theorem hasLengthAt_iff_exists_etaleChart (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X) (d : ℕ∞) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X) (d : ℕ∞) :
     HasLengthAt B S hS hX F x d ↔
       ∃ xbar : GeometricPoint B S hS X, xbar.LiesOver x ∧
         ∃ V : SmallEtaleNeighborhood xbar,
@@ -231,7 +233,7 @@ theorem hasLengthAt_iff_exists_etaleChart (F : Modules.{u, u} B S hS X hX)
 `F` has length `d` at `x` exactly when the Zariski stalk of `φ^* F` has length `d` at the point of
 the chart of every small étale neighbourhood of every geometric point above `x`. -/
 theorem hasLengthAt_iff_forall_etaleChart (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X) (d : ℕ∞) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X) (d : ℕ∞) :
     HasLengthAt B S hS hX F x d ↔
       ∀ xbar : GeometricPoint B S hS X, xbar.LiesOver x →
         ∀ V : SmallEtaleNeighborhood xbar,
@@ -249,14 +251,14 @@ A geometric point above `x` exists
 which one is chosen (`AlgebraicGeometry.Space.geometricLength_eq_of_image_eq`), so this is the
 unique `d` with `AlgebraicGeometry.Space.HasLengthAt B S hS hX F x d`, by
 `AlgebraicGeometry.Space.hasLengthAt_iff_lengthAt_eq`. -/
-def lengthAt (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+def lengthAt (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (x : points B S hS X) : ℕ∞ :=
   geometricLength B S hS ⟨X, hX⟩ (exists_geometricRepresentative B S hS X x).choose F
 
 /-- The length at `x` is `d` exactly when `F` has length `d` at `x`, so
 `AlgebraicGeometry.Space.lengthAt` is the length of Stacks 0EE2. -/
 theorem hasLengthAt_iff_lengthAt_eq (F : Modules.{u, u} B S hS X hX)
-    [F.IsQuasicoherentOnSite] (x : points B S hS X) (d : ℕ∞) :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : points B S hS X) (d : ℕ∞) :
     HasLengthAt B S hS hX F x d ↔ lengthAt B S hS hX F x = d := by
   refine ⟨fun h => ?_, fun h =>
     ⟨_, (exists_geometricRepresentative B S hS X x).choose_spec, h⟩⟩
@@ -265,7 +267,7 @@ theorem hasLengthAt_iff_lengthAt_eq (F : Modules.{u, u} B S hS X hX)
 
 /-- **`F` has length `d` at `x` for exactly one `d`.** This is the well-posedness of
 Stacks 0EE2 as a statement about the point `x`. -/
-theorem HasLengthAt.unique {F : Modules.{u, u} B S hS X hX} [F.IsQuasicoherentOnSite]
+theorem HasLengthAt.unique {F : Modules.{u, u} B S hS X hX} [(SheafOfModules.IsQuasicoherentOnSite F)]
     {x : points B S hS X} {d d' : ℕ∞} (h : HasLengthAt B S hS hX F x d)
     (h' : HasLengthAt B S hS hX F x d') : d = d' :=
   ((hasLengthAt_iff_lengthAt_eq B S hS hX F x d).1 h).symm.trans
@@ -273,10 +275,11 @@ theorem HasLengthAt.unique {F : Modules.{u, u} B S hS X hX} [F.IsQuasicoherentOn
 
 /-- **`F` has a length at every point of `|X|`**, namely
 `AlgebraicGeometry.Space.lengthAt`. -/
-theorem hasLengthAt_lengthAt (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+theorem hasLengthAt_lengthAt (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (x : points B S hS X) : HasLengthAt B S hS hX F x (lengthAt B S hS hX F x) :=
   (hasLengthAt_iff_lengthAt_eq B S hS hX F x _).2 rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

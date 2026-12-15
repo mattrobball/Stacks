@@ -98,6 +98,7 @@ element of `B` annihilates `T m` — is the same hypothesis
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -107,7 +108,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI v w w'
 
@@ -383,3 +384,4 @@ end Comparison
 end Crystalline
 
 end
+end Stacks

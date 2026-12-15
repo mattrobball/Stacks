@@ -37,10 +37,11 @@ is locally a single member.
 * [Stacks Project, Tag 09NE](https://stacks.math.columbia.edu/tag/09NE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace Opposite
+open _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u v
@@ -781,7 +782,7 @@ public theorem exists_trivialization_of_local_comparison {X Y T : Scheme.{u}}
 with the invertible sheaves. -/
 @[stacks 09NE "existence with prescribed sections"]
 public theorem exists_invertible_with_sections_of_closed_cover_discrete_intersections
-    {ι : Type v} [Finite ι] (X : Scheme.{u}) [IsReduced X]
+    {ι : Type v} [Finite ι] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (Z : ι → Scheme.{u}) (f : ∀ i, Z i ⟶ X)
     [∀ i, IsClosedImmersion (f i)]
     (hcover : ∀ x : X, ∃ i z, f i z = x)
@@ -853,3 +854,4 @@ public theorem exists_invertible_with_sections_of_closed_cover_discrete_intersec
 end StacksTag09NE
 
 end
+end Stacks

@@ -29,7 +29,7 @@ this mate correspondence for the units, in two spellings of the stalk ring.
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 noncomputable section
 
@@ -65,15 +65,15 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
 /-- The stalk at `f x` of the unit of `f^* ⊣ f_*` followed by the `RingCat`-stalk germ map read
 over the local rings is the unit of `extendScalars (f^♯_x) ⊣ restrictScalars (f^♯_x)` followed by
 restriction of scalars of the stalk formula of Tag 0098. -/
-theorem map_unit_comp_restrictScalarsStalkPushforwardMap (N : Y.Modules) :
+theorem _root_.Stacks.AlgebraicGeometry.map_unit_comp_restrictScalarsStalkPushforwardMap (N : Y.Modules) :
     (Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f x)).map
           ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app N) ≫
-        restrictScalarsStalkPushforwardMap f x ((Scheme.Modules.pullback f).obj N) =
+        Stacks.AlgebraicGeometry.restrictScalarsStalkPushforwardMap f x ((Scheme.Modules.pullback f).obj N) =
       (ModuleCat.extendRestrictScalarsAdj (f.stalkMap x).hom).unit.app
           ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y (f x)).obj N) ≫
         (ModuleCat.restrictScalars.{u, u, u} (f.stalkMap x).hom).map
           ((Stacks.ModuleSkyscraper.pullbackStalkIso f x).hom.app N) := by
-  rw [← pushStalkMap_app_eq_restrictScalarsStalkPushforwardMap]
+  rw [← Stacks.AlgebraicGeometry.pushStalkMap_app_eq_restrictScalarsStalkPushforwardMap]
   exact Stacks.ModuleSkyscraper.map_unit_comp_pushStalkMap f x N
 
 end AlgebraicGeometry

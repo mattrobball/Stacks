@@ -157,15 +157,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LW](https://stacks.math.columbia.edu/tag/03LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 section Source
@@ -547,7 +549,7 @@ theorem modulePullbackIsoEtaleModulePullback_hom_modulePullbackChartSection_etal
         (fun m : N ⟶ (modulePushforward B S hS pU).obj
             ((etaleModulePullback.{u, u} B S hS pU hU).obj N) ↦
           m.val.app (op ((smallEtalePostcomp B S hS pU hU).obj W)) t)
-        (Adjunction.ofNatIsoLeft_unit_app (modulePullbackAdjunction B S hS pU)
+        (CategoryTheory.Adjunction.ofNatIsoLeft_unit_app (modulePullbackAdjunction B S hS pU)
           (modulePullbackIsoEtaleModulePullback B S hS pU hU) N)).trans
       (comp_val_app_apply B S hS ((modulePullbackAdjunction B S hS pU).unit.app N)
         ((modulePushforward B S hS pU).map
@@ -794,10 +796,10 @@ holds because `AlgebraicGeometry.Space.chartToSpace` is relatively representable
 algebraic space, and the former is absorbed into the morphism the mixed comparison is taken
 at. -/
 theorem bijective_modulePullbackChartBaseChange_of_bijective_etaleSource (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hcomp : Function.Bijective
       ((modulePullbackEtaleSourceComparison B S hS (chartToSpace B S hS X d.U) f
         (isEtale_chartToSpace B S hS X d.U)
@@ -826,10 +828,10 @@ two equations of `AlgebraicGeometry.Space.ModulePullbackEtaleSourceCoherence` ho
 structure morphism of `d.U` and `f`.  No presentation of `M` is assumed, no square appears, and
 the only unproved input is a pair of equations between sections over a chart. -/
 theorem bijective_modulePullbackChartBaseChange_of_coherence (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
     (hco : ModulePullbackEtaleSourceCoherence B S hS (chartToSpace B S hS X d.U) f
       (isEtale_chartToSpace B S hS X d.U) M) :
     letI := chartDiagramAlgebra B S hS f d
@@ -844,3 +846,4 @@ theorem bijective_modulePullbackChartBaseChange_of_coherence (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

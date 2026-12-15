@@ -28,10 +28,11 @@ an open immersion as `- ⊗^L B`.
   the base change isomorphism above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.DerivedExtensionScalars AlgebraicGeometry
-open scoped TensorProduct
+open _root_.CategoryTheory CochainComplex.DerivedExtensionScalars _root_.AlgebraicGeometry
+open scoped _root_.TensorProduct
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -102,3 +103,4 @@ theorem nonempty_totalDerivedExtensionScalars_upperShriekFunctor_iso_of_isOpenIm
 end Dualizing
 
 end
+end Stacks

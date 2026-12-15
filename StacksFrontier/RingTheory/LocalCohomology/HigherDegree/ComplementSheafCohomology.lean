@@ -85,7 +85,7 @@ positive degrees is below.
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.CechSheaf Stacks.Cohomology.CechDerived
 

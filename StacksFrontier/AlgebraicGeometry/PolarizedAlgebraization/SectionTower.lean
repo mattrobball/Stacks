@@ -133,21 +133,21 @@ presentation, so it is the sheaf associated with its global sections, and [Stack
 [Stacks, Tag 00NX] read finite local freeness off on those. -/
 theorem finite_projective_sections_of_isFiniteLocallyFree {R : CommRingCat.{u}}
     (F : (Spec R).Modules)
-    (hF : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F) :
+    (hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F) :
     Module.Finite Γ(Spec R, ⊤) Γ(F, ⊤) ∧ Module.Projective Γ(Spec R, ⊤) Γ(F, ⊤) := by
   have hfp :=
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation F hF
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation F hF
   have hqc : F.IsQuasicoherent := by
     obtain ⟨σ, -⟩ := _root_.SheafOfModules.IsFinitePresentation.exists_quasicoherentData F
     exact σ.isQuasicoherent
   have hIso : IsIso F.fromTildeΓ := (isQuasicoherent_iff_isIso_fromTildeΓ F).mp hqc
-  have h₁ : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+  have h₁ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (tilde (moduleSpecΓFunctor.obj F)) :=
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := hF)
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := hF)
       (asIso F.fromTildeΓ).symm
   obtain ⟨hfin, hproj⟩ := (Module.isFiniteLocallyFree_iff_finite_projective _ _).mp
     ((tilde_isFiniteLocallyFree_iff ↑R ↑(moduleSpecΓFunctor.obj F)).mp
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mpr h₁))
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr h₁))
   let φ : R ≃+* Γ(Spec R, ⊤) := (Scheme.ΓSpecIso R).symm.commRingCatIsoToRingEquiv
   have := RingHomInvPair.of_ringEquiv φ
   have := RingHomInvPair.of_ringEquiv_symm φ
@@ -186,24 +186,24 @@ theorem exists_pullbackSectionsBaseChangeIso_top {X Y : Scheme.{u}} [IsAffine X]
         ModuleCat.of Γ(Y, ⊤) Γ((Scheme.Modules.pullback f).obj F, ⊤),
       ∀ (r : Γ(Y, ⊤)) (a : Γ(F, ⊤)), β.hom (r ⊗ₜ[Γ(X, ⊤), f.appTop.hom] a) =
         r • (show Γ((Scheme.Modules.pullback f).obj F, ⊤) from
-          Scheme.Modules.pullbackSection f F ⊤ ⊤ (top_le_preimage_top f) a) := by
+          AlgebraicGeometry.Scheme.Modules.pullbackSection f F ⊤ ⊤ (top_le_preimage_top f) a) := by
   have gen : ∀ φ : Γ(X, ⊤) ⟶ Γ(Y, ⊤), φ = f.appTop →
       ∀ β₀ : (ModuleCat.extendScalars φ.hom).obj (ModuleCat.of Γ(X, ⊤) Γ(F, ⊤)) ≅
         ModuleCat.of Γ(Y, ⊤) Γ((Scheme.Modules.pullback f).obj F, ⊤),
       (∀ (r : Γ(Y, ⊤)) (a : Γ(F, ⊤)), β₀.hom (r ⊗ₜ[Γ(X, ⊤), φ.hom] a) =
         r • (show Γ((Scheme.Modules.pullback f).obj F, ⊤) from
-          Scheme.Modules.pullbackSection f F ⊤ ⊤ (top_le_preimage_top f) a)) →
+          AlgebraicGeometry.Scheme.Modules.pullbackSection f F ⊤ ⊤ (top_le_preimage_top f) a)) →
       ∃ β : (ModuleCat.extendScalars f.appTop.hom).obj (ModuleCat.of Γ(X, ⊤) Γ(F, ⊤)) ≅
           ModuleCat.of Γ(Y, ⊤) Γ((Scheme.Modules.pullback f).obj F, ⊤),
         ∀ (r : Γ(Y, ⊤)) (a : Γ(F, ⊤)), β.hom (r ⊗ₜ[Γ(X, ⊤), f.appTop.hom] a) =
           r • (show Γ((Scheme.Modules.pullback f).obj F, ⊤) from
-            Scheme.Modules.pullbackSection f F ⊤ ⊤ (top_le_preimage_top f) a) := by
+            AlgebraicGeometry.Scheme.Modules.pullbackSection f F ⊤ ⊤ (top_le_preimage_top f) a) := by
     rintro φ rfl β₀ hβ₀
     exact ⟨β₀, hβ₀⟩
   refine gen (f.appLE ⊤ ⊤ (top_le_preimage_top f)) (Scheme.Hom.appLE_eq_app f)
-    (affinePullbackSectionsBaseChangeIso f F (isAffineOpen_top _) (isAffineOpen_top _)
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f F (isAffineOpen_top _) (isAffineOpen_top _)
       (top_le_preimage_top f)) fun r a => ?_
-  rw [affinePullbackSectionsBaseChangeIso_tmul, affinePullbackSectionsBaseChangeIso_one_tmul]
+  rw [AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul, AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul]
 
 namespace PolarizedTower
 
@@ -281,7 +281,7 @@ theorem bijective_baseChangeMap (n d : ℕ)
     induction t using TensorProduct.inductionOn with
     | tmul r a =>
       have hρ : (T.sectionTower d₀ hd₀).trPiece n d (e a) =
-          e' ((ψ.app (d : ℤ)).app ⊤ (Scheme.Modules.pullbackSection g _ ⊤ ⊤
+          e' ((ψ.app (d : ℤ)).app ⊤ (AlgebraicGeometry.Scheme.Modules.pullbackSection g _ ⊤ ⊤
             (top_le_preimage_top g) a)) :=
         Subtype.ext <| (congrArg (ψ.sectionHom ⊤)
           (Stacks.AlgebraicGeometry.RelativeProjBaseChangeTwist.sectionBaseChange_of _ g
@@ -309,7 +309,7 @@ truncated section algebra of each level is of finite presentation over the whole
 transitions `φ_n^* 𝒜'_{n + 1} ⟶ 𝒜'_n` are isomorphisms. -/
 theorem isAdmissible_sectionTower
     (hflf : ∀ (n d : ℕ), d₀ ≤ d →
-      _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := (T.deformation n).S'.ringCatSheaf) ((T.deformation n).sectionPiece d))
     (hfp : ∀ n : ℕ, RingHom.FinitePresentation ((T.alg d₀ hd₀ n).strHom ⊤))
     (hiso : ∀ (n : ℕ) (k : ℤ),
@@ -360,7 +360,7 @@ theorem isAdmissible_sectionTower
           ((T.deformation n).isTruncatedSectionAlgebraWithComparison_truncatedSectionAlgebra d₀ hd₀)
           d hdd
         exact finite_projective_sections_of_isFiniteLocallyFree _
-          (_root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := hflf n d hdd)
+          (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.of_iso (h := hflf n d hdd)
             e.symm)
       · have h0 : ∀ a : Γ((T.alg d₀ hd₀ n).piece (d : ℤ), ⊤), a = 0 := fun a =>
           Stacks.AlgebraicGeometry.SectionAlgebra.eq_zero_of_tailPiece

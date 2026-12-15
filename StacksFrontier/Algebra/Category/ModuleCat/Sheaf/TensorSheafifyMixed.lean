@@ -92,15 +92,15 @@ namespace PresheafOfModules
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {O : Cᵒᵖ ⥤ CommRingCat.{w}} {Osharp : Sheaf J CommRingCat.{w}} (a : O ⟶ Osharp.obj)
-  [Presheaf.IsLocallyInjective J (toRingCatMap J a)]
-  [Presheaf.IsLocallySurjective J (toRingCatMap J a)]
+  [Presheaf.IsLocallyInjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
+  [Presheaf.IsLocallySurjective J (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)]
 
 /-- Sheaves of `O♯`-modules read as presheaves of `O`-modules, as a functor. On objects this
 is `PresheafOfModules.restrictSheaf`. -/
-noncomputable abbrev restrictSheafFunctor :
-    SheafOfModules.{z} (toRingCat J Osharp) ⥤
+noncomputable abbrev _root_.Stacks.PresheafOfModules.restrictSheafFunctor :
+    SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⥤
       PresheafOfModules.{z} (O ⋙ forget₂ CommRingCat RingCat) :=
-  SheafOfModules.forget (toRingCat J Osharp) ⋙ restrictScalars (toRingCatMap J a)
+  SheafOfModules.forget (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp) ⋙ restrictScalars (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)
 
 section
 
@@ -108,28 +108,28 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCom
 
 /-- The associated sheaf of the restriction of a sheaf of `O♯`-modules is that sheaf: the
 counit of the sheafification adjunction, which Mathlib knows to be invertible. -/
-noncomputable def sheafifyRestrictSheafIso (F : SheafOfModules.{z} (toRingCat J Osharp)) :
-    (moduleSheafification.{v, u, w, z} J a).obj
-        ((restrictSheafFunctor.{v, u, w, z} J a).obj F) ≅ F :=
-  asIso ((PresheafOfModules.sheafificationAdjunction.{z, v, w, u} (toRingCatMap J a)).counit.app F)
+noncomputable def _root_.Stacks.PresheafOfModules.sheafifyRestrictSheafIso (F : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).obj
+        ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) ≅ F :=
+  asIso ((PresheafOfModules.sheafificationAdjunction.{z, v, w, u} (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).counit.app F)
 
 /-- Naturality of `PresheafOfModules.sheafifyRestrictSheafIso`. -/
-lemma sheafifyRestrictSheafIso_naturality {F F' : SheafOfModules.{z} (toRingCat J Osharp)}
+lemma _root_.Stacks.PresheafOfModules.sheafifyRestrictSheafIso_naturality {F F' : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)}
     (f : F ⟶ F') :
-    (moduleSheafification.{v, u, w, z} J a).map ((restrictSheafFunctor.{v, u, w, z} J a).map f) ≫
-        (sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom =
-      (sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom ≫ f :=
-  (PresheafOfModules.sheafificationAdjunction.{z, v, w, u} (toRingCatMap J a)).counit.naturality f
+    (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).map ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f) ≫
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom =
+      (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom ≫ f :=
+  (PresheafOfModules.sheafificationAdjunction.{z, v, w, u} (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).counit.naturality f
 
 /-- The sheafification unit of the restriction of a sheaf of modules, followed by the restriction
 of `PresheafOfModules.sheafifyRestrictSheafIso`, is the identity. -/
-lemma sheafifyRestrictSheafIso_unit_apply (F : SheafOfModules.{z} (toRingCat J Osharp))
+lemma _root_.Stacks.PresheafOfModules.sheafifyRestrictSheafIso_unit_apply (F : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
     (X : Cᵒᵖ) (x : F.val.obj X) :
-    Hom.app (sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom.val X
-        (Hom.app (moduleSheafificationUnit.{v, u, w, z} J a
-          ((restrictSheafFunctor.{v, u, w, z} J a).obj F)) X x) = x :=
-  hom_congr_apply ((PresheafOfModules.sheafificationAdjunction.{z, v, w, u}
-    (toRingCatMap J a)).right_triangle_components F) X x
+    Hom.app (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom.val X
+        (Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit.{v, u, w, z} J a
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F)) X x) = x :=
+  Stacks.PresheafOfModules.hom_congr_apply ((PresheafOfModules.sheafificationAdjunction.{z, v, w, u}
+    (Stacks.CategoryTheory.Sheaf.toRingCatMap J a)).right_triangle_components F) X x
 
 end
 
@@ -140,7 +140,7 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCom
 
 section Mixed
 
-variable (F : SheafOfModules.{z} (toRingCat J Osharp))
+variable (F : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
   (G : PresheafOfModules.{z₁} (O ⋙ forget₂ CommRingCat RingCat))
 
 /-- **The tensor product of a sheaf of modules with the associated sheaf of a presheaf of
@@ -148,153 +148,153 @@ modules.** For `F` a sheaf of `O♯`-modules and `G` a presheaf of `O`-modules,
 `F ⊗_{O♯} G♯ ≅ (F|_O ⊗_O G)♯`. This is Tag 0GMW with the first factor already a sheaf, and the
 module universes of the two factors are independent of each other and of the universe of the
 ring. -/
-noncomputable def tensorSheafifyMixedIso :
+noncomputable def _root_.Stacks.PresheafOfModules.tensorSheafifyMixedIso :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj F).obj
-        ((moduleSheafification.{v, u, w, z₁} J a).obj G) ≅
-      (moduleSheafification.{v, u, w, max z z₁} J a).obj
-        (tensorObj ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G) :=
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) ≅
+      (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, max z z₁} J a).obj
+        (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).mapIso
-      ((sheafifyRestrictSheafIso.{v, u, w, z} J a F).symm)).app ((moduleSheafification.{v, u, w, z₁}
+      ((Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).symm)).app ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁}
       J a).obj G) ≪≫
-    (sheafificationTensorIso.{v, u, w, z, z₁} J a).app
-      ((restrictSheafFunctor.{v, u, w, z} J a).obj F, G)
+    (Stacks.PresheafOfModules.sheafificationTensorIso.{v, u, w, z, z₁} J a).app
+      ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F, G)
 
 /-- The forward map of `tensorSheafifyMixedIso` is the tensor product with `G♯` of the inverse of
 the counit isomorphism `(F|_O)♯ ≅ F`, followed by `tensorSheafifyDesc`. -/
-lemma tensorSheafifyMixedIso_hom :
-    (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).hom =
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyMixedIso_hom :
+    (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).hom =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map
-          ((sheafifyRestrictSheafIso.{v, u, w, z} J a F).inv)).app ((moduleSheafification.{v, u, w,
+          ((Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).inv)).app ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w,
           z₁} J a).obj G) ≫
-        tensorSheafifyDesc.{v, u, w, z, z₁} J a
-          ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G :=
+        Stacks.PresheafOfModules.tensorSheafifyDesc.{v, u, w, z, z₁} J a
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G :=
   rfl
 
 /-- The inverse of `tensorSheafifyMixedIso` is `tensorSheafifyComparison` followed by the tensor
 product with `G♯` of the counit isomorphism `(F|_O)♯ ≅ F`. -/
-lemma tensorSheafifyMixedIso_inv :
-    (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).inv =
-      tensorSheafifyComparison.{v, u, w, z, z₁} J a
-            ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G ≫
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv :
+    (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).inv =
+      Stacks.PresheafOfModules.tensorSheafifyComparison.{v, u, w, z, z₁} J a
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map
-            ((sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom)).app ((moduleSheafification.{v, u,
+            ((Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom)).app ((Stacks.PresheafOfModules.moduleSheafification.{v, u,
             w, z₁} J a).obj G) :=
   rfl
 
 /-- The comparison carries the sheafification-unit image of a pure tensor of sections to the
 pure tensor of the section of `F` with the sheafification-unit image of the section of `G`.
 This pins the comparison down, since those elements generate. -/
-lemma tensorSheafifyMixedIso_inv_unit_tmul (X : Cᵒᵖ) (x : F.val.obj X) (y : G.obj X) :
-    Hom.app (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).inv.val X
-        (Hom.app (moduleSheafificationUnit.{v, u, w, max z z₁} J a
-            (tensorObj ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G)) X (x ⊗ₜ y)) =
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv_unit_tmul (X : Cᵒᵖ) (x : F.val.obj X) (y : G.obj X) :
+    Hom.app (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).inv.val X
+        (Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit.{v, u, w, max z z₁} J a
+            (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G)) X (x ⊗ₜ y)) =
       Hom.app ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-          (tensorObj F.val ((moduleSheafification.{v, u, w, z₁} J a).obj G).val)) X
-        (x ⊗ₜ Hom.app (moduleSheafificationUnit.{v, u, w, z₁} J a G) X y) := by
-  set φ : tensorObj ((moduleSheafification.{v, u, w, z} J a).obj
-          ((restrictSheafFunctor.{v, u, w, z} J a).obj F)).val
-        ((moduleSheafification.{v, u, w, z₁} J a).obj G).val ⟶
-      tensorObj F.val ((moduleSheafification.{v, u, w, z₁} J a).obj G).val :=
-    tensorHom (sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom.val
-      (𝟙 ((moduleSheafification.{v, u, w, z₁} J a).obj G).val) with hφ
+          (Stacks.PresheafOfModules.tensorObj F.val ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G).val)) X
+        (x ⊗ₜ Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit.{v, u, w, z₁} J a G) X y) := by
+  set φ : Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).obj
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F)).val
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G).val ⟶
+      Stacks.PresheafOfModules.tensorObj F.val ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G).val :=
+    Stacks.PresheafOfModules.tensorHom (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom.val
+      (𝟙 ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G).val) with hφ
   refine Eq.trans (congrArg (fun t ↦ Hom.app
       ((Stacks.SheafOfModules.Tensor.sheafification Osharp).map φ).val X t)
-    (tensorSheafifyComparison_unit_tmul J a
-      ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G X x y)) ?_
+    (Stacks.PresheafOfModules.tensorSheafifyComparison_unit_tmul J a
+      ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G X x y)) ?_
   refine Eq.trans (Stacks.SheafOfModules.Tensor.unit_naturality_apply φ X
-    (Hom.app (moduleSheafificationUnit.{v, u, w, z} J a
-        ((restrictSheafFunctor.{v, u, w, z} J a).obj F)) X x ⊗ₜ
-      Hom.app (moduleSheafificationUnit.{v, u, w, z₁} J a G) X y)) ?_
+    (Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit.{v, u, w, z} J a
+        ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F)) X x ⊗ₜ
+      Hom.app (Stacks.PresheafOfModules.moduleSheafificationUnit.{v, u, w, z₁} J a G) X y)) ?_
   refine congrArg (fun t ↦ Hom.app
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction Osharp).unit.app
-        (tensorObj F.val ((moduleSheafification.{v, u, w, z₁} J a).obj G).val)) X t) ?_
+        (Stacks.PresheafOfModules.tensorObj F.val ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G).val)) X t) ?_
   rw [hφ]
-  refine Eq.trans (tensorHom_tmul _ _ X _ _) ?_
+  refine Eq.trans (Stacks.PresheafOfModules.tensorHom_tmul _ _ X _ _) ?_
   exact congrArg₂ (fun p q ↦ p ⊗ₜ[(Osharp.obj ⋙ forget₂ CommRingCat RingCat).obj X] q)
-    (sheafifyRestrictSheafIso_unit_apply J a F X x) rfl
+    (Stacks.PresheafOfModules.sheafifyRestrictSheafIso_unit_apply J a F X x) rfl
 
 end Mixed
 
 section MixedNaturality
 
-variable {F F' : SheafOfModules.{z} (toRingCat J Osharp)} (f : F ⟶ F')
+variable {F F' : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (f : F ⟶ F')
   (G : PresheafOfModules.{z₁} (O ⋙ forget₂ CommRingCat RingCat))
 
 /-- `PresheafOfModules.tensorSheafifyMixedIso` is natural in the sheaf factor. -/
-lemma tensorSheafifyMixedIso_inv_naturality :
-    (moduleSheafification.{v, u, w, max z z₁} J a).map
-          (tensorHom ((restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G)) ≫
-        (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F' G).inv =
-      (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).inv ≫
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv_naturality :
+    (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, max z z₁} J a).map
+          (Stacks.PresheafOfModules.tensorHom ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G)) ≫
+        (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F' G).inv =
+      (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).inv ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map f).app
-            ((moduleSheafification.{v, u, w, z₁} J a).obj G) := by
-  rw [tensorSheafifyMixedIso_inv, tensorSheafifyMixedIso_inv]
-  have mapComp : ∀ {A B D : SheafOfModules.{z} (toRingCat J Osharp)} (g : A ⟶ B) (h : B ⟶ D),
+            ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) := by
+  rw [Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv, Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv]
+  have mapComp : ∀ {A B D : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (g : A ⟶ B) (h : B ⟶ D),
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map (g ≫ h)).app
-          ((moduleSheafification.{v, u, w, z₁} J a).obj G) =
+          ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) =
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map g).app
-            ((moduleSheafification.{v, u, w, z₁} J a).obj G) ≫
+            ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map h).app
-            ((moduleSheafification.{v, u, w, z₁} J a).obj G) := fun g h ↦
-    congrArg (fun α ↦ NatTrans.app α ((moduleSheafification.{v, u, w, z₁} J a).obj G))
+            ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) := fun g h ↦
+    congrArg (fun α ↦ NatTrans.app α ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G))
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map_comp g h)
   have unitId : ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj
-        ((moduleSheafification.{v, u, w, z} J a).obj
-          ((restrictSheafFunctor.{v, u, w, z} J a).obj F'))).map
-        ((moduleSheafification.{v, u, w, z₁} J a).map (𝟙 G)) = 𝟙 _ :=
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).obj
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F'))).map
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).map (𝟙 G)) = 𝟙 _ :=
     (congrArg (fun m ↦ ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj
-        ((moduleSheafification.{v, u, w, z} J a).obj
-          ((restrictSheafFunctor.{v, u, w, z} J a).obj F'))).map m)
-      ((moduleSheafification.{v, u, w, z₁} J a).map_id G)).trans
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).obj
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F'))).map m)
+      ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).map_id G)).trans
       (CategoryTheory.Functor.map_id _ _)
   have pairMap : (Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp)).map
-        (sheafifyPairMap J a ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G
-          ((restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G)) =
+        (Stacks.PresheafOfModules.sheafifyPairMap J a ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G)) =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map
-          ((moduleSheafification.{v, u, w, z} J a).map
-            ((restrictSheafFunctor.{v, u, w, z} J a).map f))).app
-        ((moduleSheafification.{v, u, w, z₁} J a).obj G) :=
+          ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).map
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f))).app
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) :=
     (congrArg (fun m ↦ ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map
-        ((moduleSheafification.{v, u, w, z} J a).map
-          ((restrictSheafFunctor.{v, u, w, z} J a).map f))).app
-            ((moduleSheafification.{v, u, w, z₁} J a).obj G) ≫ m) unitId).trans
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).map
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f))).app
+            ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) ≫ m) unitId).trans
       (Category.comp_id _)
   have key := (congrArg (fun m ↦ m ≫
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map
-        (sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom).app
-          ((moduleSheafification.{v, u, w, z₁} J a).obj G)) pairMap).trans
-    (((mapComp ((moduleSheafification.{v, u, w, z} J a).map
-          ((restrictSheafFunctor.{v, u, w, z} J a).map f))
-        (sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom).symm.trans
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom).app
+          ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G)) pairMap).trans
+    (((mapComp ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z} J a).map
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f))
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom).symm.trans
       (congrArg (fun m ↦ ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁}
-          Osharp).map m).app ((moduleSheafification.{v, u, w, z₁} J a).obj G))
-        (sheafifyRestrictSheafIso_naturality J a f))).trans
-      (mapComp (sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom f))
+          Osharp).map m).app ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G))
+        (Stacks.PresheafOfModules.sheafifyRestrictSheafIso_naturality J a f))).trans
+      (mapComp (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F).hom f))
   exact (Category.assoc _ _ _).symm.trans
     (((congrArg (fun m ↦ m ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map
-          (sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom).app
-            ((moduleSheafification.{v, u, w, z₁} J a).obj G))
-      (tensorSheafifyComparison_naturality.{v, u, w, z, z₁} J a
-        ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G
-        ((restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G))).trans
+          (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z} J a F').hom).app
+            ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G))
+      (Stacks.PresheafOfModules.tensorSheafifyComparison_naturality.{v, u, w, z, z₁} J a
+        ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G
+        ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G))).trans
       (Category.assoc _ _ _)).trans
-      ((congrArg (fun m ↦ tensorSheafifyComparison.{v, u, w, z, z₁} J a
-          ((restrictSheafFunctor.{v, u, w, z} J a).obj F) G ≫ m) key).trans
+      ((congrArg (fun m ↦ Stacks.PresheafOfModules.tensorSheafifyComparison.{v, u, w, z, z₁} J a
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F) G ≫ m) key).trans
         (Category.assoc _ _ _).symm))
 
 /-- `PresheafOfModules.tensorSheafifyMixedIso` is natural in the sheaf factor. -/
-lemma tensorSheafifyMixedIso_hom_naturality :
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyMixedIso_hom_naturality :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map f).app
-        ((moduleSheafification.{v, u, w, z₁} J a).obj G) ≫
-        (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F' G).hom =
-      (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).hom ≫
-        (moduleSheafification.{v, u, w, max z z₁} J a).map
-          (tensorHom ((restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G)) :=
+        ((Stacks.PresheafOfModules.moduleSheafification.{v, u, w, z₁} J a).obj G) ≫
+        (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F' G).hom =
+      (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F G).hom ≫
+        (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, max z z₁} J a).map
+          (Stacks.PresheafOfModules.tensorHom ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f) (𝟙 G)) :=
   ((Iso.eq_inv_comp _).mp
     (((Iso.comp_inv_eq _).mp
-        (tensorSheafifyMixedIso_inv_naturality.{v, u, w, z, z₁} J a f G)).trans
+        (Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv_naturality.{v, u, w, z, z₁} J a f G)).trans
       (Category.assoc _ _ _))).symm
 
 end MixedNaturality
@@ -304,51 +304,51 @@ section BothSheaves
 /-- **The tensor product sheaf of two sheaves of modules, as the associated sheaf of their
 objectwise tensor product over `O`.** The base-change morphism from the tensor product over `O`
 to the tensor product over `O♯` becomes invertible after sheafification. -/
-noncomputable def tensorSheafifyRestrictIso
-    (F : SheafOfModules.{z} (toRingCat J Osharp))
-    (G : SheafOfModules.{z₁} (toRingCat J Osharp)) :
+noncomputable def _root_.Stacks.PresheafOfModules.tensorSheafifyRestrictIso
+    (F : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+    (G : SheafOfModules.{z₁} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj F).obj G ≅
-      (moduleSheafification.{v, u, w, max z z₁} J a).obj
-        (tensorObj ((restrictSheafFunctor.{v, u, w, z} J a).obj F)
-          ((restrictSheafFunctor.{v, u, w, z₁} J a).obj G)) :=
+      (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, max z z₁} J a).obj
+        (Stacks.PresheafOfModules.tensorObj ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).obj F)
+          ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z₁} J a).obj G)) :=
   ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj F).mapIso
-      ((sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).symm) ≪≫
-    tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F
-      ((restrictSheafFunctor.{v, u, w, z₁} J a).obj G)
+      ((Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).symm) ≪≫
+    Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F
+      ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z₁} J a).obj G)
 
 /-- The inverse of `tensorSheafifyRestrictIso` is the inverse of `tensorSheafifyMixedIso` applied
 to `G|_O`, followed by the tensor product of `F` with the counit isomorphism `(G|_O)♯ ≅ G`. -/
-lemma tensorSheafifyRestrictIso_inv (F : SheafOfModules.{z} (toRingCat J Osharp))
-    (G : SheafOfModules.{z₁} (toRingCat J Osharp)) :
-    (tensorSheafifyRestrictIso.{v, u, w, z, z₁} J a F G).inv =
-      (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F
-            ((restrictSheafFunctor.{v, u, w, z₁} J a).obj G)).inv ≫
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyRestrictIso_inv (F : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp))
+    (G : SheafOfModules.{z₁} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    (Stacks.PresheafOfModules.tensorSheafifyRestrictIso.{v, u, w, z, z₁} J a F G).inv =
+      (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z₁} J a).obj G)).inv ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj F).map
-            ((sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).hom) :=
+            ((Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).hom) :=
   rfl
 
 /-- `PresheafOfModules.tensorSheafifyRestrictIso` is natural in the first factor. -/
-lemma tensorSheafifyRestrictIso_inv_naturality
-    {F F' : SheafOfModules.{z} (toRingCat J Osharp)} (f : F ⟶ F')
-    (G : SheafOfModules.{z₁} (toRingCat J Osharp)) :
-    (moduleSheafification.{v, u, w, max z z₁} J a).map
-          (tensorHom ((restrictSheafFunctor.{v, u, w, z} J a).map f)
-            (𝟙 ((restrictSheafFunctor.{v, u, w, z₁} J a).obj G))) ≫
-        (tensorSheafifyRestrictIso.{v, u, w, z, z₁} J a F' G).inv =
-      (tensorSheafifyRestrictIso.{v, u, w, z, z₁} J a F G).inv ≫
+lemma _root_.Stacks.PresheafOfModules.tensorSheafifyRestrictIso_inv_naturality
+    {F F' : SheafOfModules.{z} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)} (f : F ⟶ F')
+    (G : SheafOfModules.{z₁} (Stacks.CategoryTheory.Sheaf.toRingCat J Osharp)) :
+    (Stacks.PresheafOfModules.moduleSheafification.{v, u, w, max z z₁} J a).map
+          (Stacks.PresheafOfModules.tensorHom ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z} J a).map f)
+            (𝟙 ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z₁} J a).obj G))) ≫
+        (Stacks.PresheafOfModules.tensorSheafifyRestrictIso.{v, u, w, z, z₁} J a F' G).inv =
+      (Stacks.PresheafOfModules.tensorSheafifyRestrictIso.{v, u, w, z, z₁} J a F G).inv ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map f).app G := by
-  rw [tensorSheafifyRestrictIso_inv, tensorSheafifyRestrictIso_inv]
+  rw [Stacks.PresheafOfModules.tensorSheafifyRestrictIso_inv, Stacks.PresheafOfModules.tensorSheafifyRestrictIso_inv]
   exact (Category.assoc _ _ _).symm.trans
     (((congrArg (fun m ↦ m ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).obj F').map
-          (sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).hom)
-      (tensorSheafifyMixedIso_inv_naturality.{v, u, w, z, z₁} J a f
-        ((restrictSheafFunctor.{v, u, w, z₁} J a).obj G))).trans
+          (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).hom)
+      (Stacks.PresheafOfModules.tensorSheafifyMixedIso_inv_naturality.{v, u, w, z, z₁} J a f
+        ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z₁} J a).obj G))).trans
       (Category.assoc _ _ _)).trans
-      ((congrArg (fun m ↦ (tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F
-            ((restrictSheafFunctor.{v, u, w, z₁} J a).obj G)).inv ≫ m)
+      ((congrArg (fun m ↦ (Stacks.PresheafOfModules.tensorSheafifyMixedIso.{v, u, w, z, z₁} J a F
+            ((Stacks.PresheafOfModules.restrictSheafFunctor.{v, u, w, z₁} J a).obj G)).inv ≫ m)
           ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z₁} Osharp).map f).naturality
-            (sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).hom).symm)).trans
+            (Stacks.PresheafOfModules.sheafifyRestrictSheafIso.{v, u, w, z₁} J a G).hom).symm)).trans
         (Category.assoc _ _ _).symm))
 
 end BothSheaves
@@ -357,7 +357,7 @@ end PresheafOfModules
 
 namespace Stacks.TensorSheafifyMixed
 
-open PresheafOfModules AlgebraicGeometry
+open _root_.PresheafOfModules AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C]
 
@@ -366,7 +366,7 @@ variable {C : Type u} [Category.{v} C]
 lemma tensorObj_eq {O : Cᵒᵖ ⥤ CommRingCat.{w}}
     (F : PresheafOfModules.{z} (O ⋙ forget₂ CommRingCat RingCat))
     (G : PresheafOfModules.{z₁} (O ⋙ forget₂ CommRingCat RingCat)) :
-    SheafOfModules.PresheafOfModules.tensorObj (O := O) F G = tensorObj F G :=
+    SheafOfModules.PresheafOfModules.tensorObj (O := O) F G = Stacks.PresheafOfModules.tensorObj F G :=
   rfl
 
 /-- The tensor product sheaf used by the flatness vocabulary of
@@ -376,7 +376,7 @@ lemma sheafTensorRight_obj_eq {J : GrothendieckTopology C}
     [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
-    (Osharp : Sheaf J CommRingCat.{w}) (F G : SheafOfModules.{z} (toRingCat J Osharp)) :
+    (Osharp : Sheaf J CommRingCat.{w}) (F G : SheafOfModules.{z} (CategoryTheory.Sheaf.toRingCat J Osharp)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).flip.obj F).obj G =
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, z, z} Osharp).obj G).obj F :=
   rfl

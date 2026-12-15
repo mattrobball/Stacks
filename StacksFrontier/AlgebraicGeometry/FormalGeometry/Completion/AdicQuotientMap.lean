@@ -67,7 +67,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Topological
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -193,7 +193,7 @@ This is `idealPowerQuotientMap` on the identity of `M`, rather than
 lemmas above apply to it. -/
 public def idealPowerQuotientDrop (J : X.IdealSheafData) {m n : ℕ} (h : n ≤ m) (M : X.Modules) :
     idealPowerQuotient J m M ⟶ idealPowerQuotient J n M :=
-  idealPowerQuotientMap J J m n (Scheme.IdealSheafData.pow_le_pow_of_le J h) (𝟙 M)
+  idealPowerQuotientMap J J m n (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J h) (𝟙 M)
 
 /-- Lowering the exponent takes the one quotient projection to the other. -/
 @[reassoc]
@@ -223,7 +223,7 @@ public instance isQuasicoherent_idealPowerQuotient (I : X.IdealSheafData) (n : �
 /-- The ideal-power quotient of a coherent sheaf of modules on a locally Noetherian scheme is
 coherent. -/
 public instance isCoherent_idealPowerQuotient [IsLocallyNoetherian X] (I : X.IdealSheafData)
-    (n : ℕ) (M : X.Modules) [M.IsCoherent] : (idealPowerQuotient I n M).IsCoherent := by
+    (n : ℕ) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] : (Root.SheafOfModules.IsCoherent (idealPowerQuotient I n M)) := by
   have : M.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M).1
   exact Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi
@@ -372,11 +372,11 @@ public def idealPowerQuotientIsoOfIsIso (J : X.IdealSheafData) (r : ℕ)
       cokernel.π (C := X.Modules)
           (idealPowerMultiple J r (idealPowerQuotient J (r + 1) M)).ι ≫ e.hom =
         idealPowerQuotientMap J J (r + 1) r
-          (Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ r)) f} := by
+          (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ r)) f} := by
   have halpha : IsIso (idealPowerQuotientMap J J r r le_rfl
       (cokernel.π (C := X.Modules) (idealPowerMultiple J (r + 1) M).ι)) :=
     isIso_idealPowerQuotientMap_cokernel_π J J r (r + 1)
-      (Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ r)) M
+      (AlgebraicGeometry.Scheme.IdealSheafData.pow_le_pow_of_le J (Nat.le_succ r)) M
   refine ⟨(asIso (idealPowerQuotientMap J J r r le_rfl
         (cokernel.π (C := X.Modules) (idealPowerMultiple J (r + 1) M).ι))).symm ≪≫
       asIso (idealPowerQuotientMap J J r r le_rfl f), ?_⟩

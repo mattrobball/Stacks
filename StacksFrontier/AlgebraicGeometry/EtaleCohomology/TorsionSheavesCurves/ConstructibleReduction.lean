@@ -54,8 +54,8 @@ statements for `j_! j^{-1} F`, `j : W ⟶ X`, and the backward direction of Tag 
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -69,7 +69,7 @@ namespace AlgebraicGeometry.Scheme
 lies in the image of an immersion `i : P ⟶ X` factors through `i`: the base change of `i` along
 `j` is a surjective immersion onto the reduced scheme `V`, hence an isomorphism. -/
 @[ega "I 5.1.5" "more general"]
-theorem exists_comp_eq_of_isImmersion_of_isReduced {P V X : Scheme.{u}} (i : P ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_comp_eq_of_isImmersion_of_isReduced {P V X : Scheme.{u}} (i : P ⟶ X)
     [IsImmersion i] (j : V ⟶ X) [IsReduced V] (h : Set.range j.base ⊆ Set.range i.base) :
     ∃ g : V ⟶ P, g ≫ i = j := by
   have hsurj : Set.range (pullback.snd i j).base = Set.univ := by
@@ -90,34 +90,34 @@ attribute [local instance] hasExt_sheaf_smallEtale_succ
 stratification of `X` on whose strata the abelian sheaf `F` (read on the site of Tag 021B) is
 finite locally constant. For an open immersion `j : V ⟶ X` from a reduced scheme with image
 inside one stratum, `j^{-1} F` is finite locally constant on Mathlib's small étale site of `V`. -/
-theorem isFiniteLocallyConstant_etaleAbelianInverseImage_of_range_subset (B : BigEtaleSite.{u})
+theorem isFiniteLocallyConstant_etaleAbelianInverseImage_of_range_subset (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) {V : Scheme.{u}} (F : Sheaf X.obj.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (s : ConstructibleStratification B X ⊤)
+    (s : AlgebraicGeometry.ConstructibleStratification B X ⊤)
     (hs : ∀ i, ConstantSheaf.IsFiniteLocallyConstant
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
+      (AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       (((AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback
-        AddCommGrpCat.{u + 1} (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj F)))
-    (j : V ⟶ X.obj) [IsOpenImmersion j] [IsReduced V] (t : Fin s.n)
+        AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property AddCommGrpCat.{u + 1}).inverse.obj F)))
+    (j : V ⟶ X.obj) [IsOpenImmersion j] [AlgebraicGeometry.IsReduced V] (t : Fin s.n)
     (ht : Set.range j.base ⊆ Set.range (B.inclusion.map (s.inclusion t)).base) :
     ConstantSheaf.IsFiniteLocallyConstant V.smallEtaleTopology
       ((etaleAbelianInverseImage.{u, 0} j).obj F) := by
-  have hV : B.Contains V := (Scheme.size_le_of_isOpenImmersion j).trans_lt X.property
+  have hV : B.Contains V := (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion j).trans_lt X.property
   have := s.isImmersion t
-  obtain ⟨g, hg⟩ := Scheme.exists_comp_eq_of_isImmersion_of_isReduced
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.Scheme.exists_comp_eq_of_isImmersion_of_isReduced
     (B.inclusion.map (s.inclusion t)) j ht
   let gB : B.obj V hV ⟶ s.piece t := ObjectProperty.homMk g
   let jB : B.obj V hV ⟶ X := ObjectProperty.homMk j
   have hgB : gB ≫ s.inclusion t = jB := by
     ext1
     exact hg
-  have hB := isFiniteLocallyConstant_smallEtaleSheafPullback_comp B AddCommGrpCat.{u + 1}
+  have hB := AlgebraicGeometry.isFiniteLocallyConstant_smallEtaleSheafPullback_comp B AddCommGrpCat.{u + 1}
     (s.inclusion t) gB _ (hs t)
   rw [hgB] at hB
-  rw [SmallEtale.isFiniteLocallyConstant_abelian_iff_toEtaleSite B V hV]
+  rw [AlgebraicGeometry.SmallEtale.isFiniteLocallyConstant_abelian_iff_toEtaleSite B V hV]
   exact ConstantSheaf.isFiniteLocallyConstant_congr _
-    ((SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} jB
+    ((AlgebraicGeometry.SmallEtale.restrictionPullbackBaseChangeIso B AddCommGrpCat.{u + 1} jB
       (etaleAbelianInverseImageDirectImageAdj.{u, 0} (B.inclusion.map jB))
       (Functor.sheafAdjunctionContinuous _ _ _ _)).app F) (hF := hB)
 
@@ -125,8 +125,8 @@ theorem isFiniteLocallyConstant_etaleAbelianInverseImage_of_range_subset (B : Bi
 decomposition of `V` into complementary opens `A` and `B`, if statements (1) -- (8) hold for the
 extensions by zero of the restrictions of `F` to `A` and to `B`, they hold for `j_! j^{-1} F`. -/
 theorem CurveStatements.extensionByZero_etaleAbelianInverseImage_of_isCompl {k : Type u}
-    [Field k] {X V : Scheme.{u}} [IsNoetherian X] (π : X ⟶ Spec (.of k)) (j : V ⟶ X)
-    [IsOpenImmersion j] [IsNoetherian V] {A B : V.Opens} (hAB : IsCompl A B)
+    [Field k] {X V : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (π : X ⟶ Spec (.of k)) (j : V ⟶ X)
+    [IsOpenImmersion j] [AlgebraicGeometry.IsNoetherian V] {A B : V.Opens} (hAB : IsCompl A B)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hA : CurveStatements.{u, 0, u + 1} π ((extensionByZero.{u, 0} (A.ι ≫ j)).obj
       ((etaleAbelianInverseImage.{u, 0} (A.ι ≫ j)).obj F)))
@@ -148,9 +148,9 @@ disjoint opens of `X` such that statements (1) -- (8) hold for `j_! j^{-1} F` fo
 immersion `j` onto one `W i`. Then they hold for `j_! j^{-1} F` for every open immersion `j` onto
 a finite union of the `W i`. -/
 theorem CurveStatements.extensionByZero_etaleAbelianInverseImage_of_range_eq_biUnion
-    {k : Type u} [Field k] {X : Scheme.{u}} [IsNoetherian X] (π : X ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (π : X ⟶ Spec (.of k))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) {ι : Type*}
-    {W : ι → Set X} (hWo : ∀ i, IsOpen (W i)) (hWdisj : Pairwise (Function.onFun Disjoint W))
+    {W : ι → Set X} (hWo : ∀ i, IsOpen (W i)) (hWdisj : _root_.Pairwise (Function.onFun Disjoint W))
     (hW : ∀ (i : ι) (V : Scheme.{u}) (j : V ⟶ X) [IsOpenImmersion j], Set.range j.base = W i →
       CurveStatements.{u, 0, u + 1} π ((extensionByZero.{u, 0} j).obj
         ((etaleAbelianInverseImage.{u, 0} j).obj F)))
@@ -169,7 +169,7 @@ theorem CurveStatements.extensionByZero_etaleAbelianInverseImage_of_range_eq_biU
     have : CompactSpace V := ⟨(j.isOpenEmbedding.isInducing.isCompact_iff).2
       (by rw [Set.image_univ]; exact TopologicalSpace.NoetherianSpace.isCompact _)⟩
     have : IsLocallyNoetherian V := isLocallyNoetherian_of_isOpenImmersion j
-    have : IsNoetherian V := ⟨⟩
+    have : AlgebraicGeometry.IsNoetherian V := ⟨⟩
     let A : V.Opens := j ⁻¹ᵁ ⟨W a, hWo a⟩
     let Bo : V.Opens := j ⁻¹ᵁ ⟨⋃ i ∈ S, W i, isOpen_biUnion fun i _ ↦ hWo i⟩
     have hrange : ∀ x : V, j.base x ∈ W a ∪ ⋃ i ∈ S, W i := fun x ↦ by
@@ -203,7 +203,7 @@ theorem CurveStatements.extensionByZero_etaleAbelianInverseImage_of_range_eq_biU
 /-- A scheme quasi-compact and locally of finite type over a field is Noetherian. -/
 private theorem isNoetherian_of_locallyOfFiniteType_of_quasiCompact {k : Type u} [Field k]
     {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [LocallyOfFiniteType π] [QuasiCompact π] :
-    IsNoetherian X :=
+    AlgebraicGeometry.IsNoetherian X :=
   have := LocallyOfFiniteType.isLocallyNoetherian π
   have := QuasiCompact.compactSpace_of_compactSpace π
   ⟨⟩
@@ -215,16 +215,16 @@ on `X_étale` killed by `ℓ`. If statements (1) -- (8) hold for `Z/ℓ` on ever
 they hold for `F`. -/
 theorem curveStatements_of_isConstructible_of_nsmul_eq_zero {k : Type u} [Field k]
     [IsAlgClosed k] {ℓ : ℕ} (hℓ : ℓ.Prime) {X : Scheme.{u}} (π : X ⟶ Spec (.of k))
-    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [IsReduced X]
+    [IsSeparated π] [LocallyOfFiniteType π] [QuasiCompact π] [AlgebraicGeometry.IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : IsConstructibleOnEveryBigSite F) (hℓF : ℓ • 𝟙 F = 0)
     (hbase : CurveStatementsConstantOnSmoothCurves k (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ)))) :
     CurveStatements.{u, 0, u + 1} π F := by
   classical
   have := isNoetherian_of_locallyOfFiniteType_of_quasiCompact π
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  obtain ⟨s, hs⟩ := (isConstructibleFiniteSheaf_iff_exists_stratification B (B.obj X hX) _).1
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  obtain ⟨s, hs⟩ := (AlgebraicGeometry.isConstructibleFiniteSheaf_iff_exists_stratification B (B.obj X hX) _).1
     (hF B hX)
   have hlc : ∀ t, IsLocallyClosed (Set.range (B.inclusion.map (s.inclusion t)).base) :=
     fun t ↦ by
@@ -242,7 +242,7 @@ theorem curveStatements_of_isConstructible_of_nsmul_eq_zero {k : Type u} [Field 
         ((etaleAbelianInverseImage.{u, 0} j).obj F)) := by
     intro Z V j _ hj
     obtain ⟨t, ht⟩ := hWsub Z
-    have : IsReduced V := isReduced_of_isOpenImmersion j
+    have : AlgebraicGeometry.IsReduced V := isReduced_of_isOpenImmersion j
     have : ConnectedSpace V := by
       rw [connectedSpace_iff_univ]
       have h := (hWirr Z).isConnected
@@ -276,33 +276,33 @@ theorem nsmul_id_eq_zero_of_comp_kernel_ι_eq_id {C : Type*} [Category C] [Pread
 /-- **A constructible abelian sheaf is killed by a positive integer.** On a quasi-compact
 quasi-separated scheme, a constructible abelian sheaf is torsion, hence the union of its
 subsheaves `F[n!]`; being a compact object (Tag 09Z4), it equals one of them. -/
-theorem exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf (B : BigEtaleSite.{u})
+theorem exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf (B : AlgebraicGeometry.BigEtaleSite.{u})
     (X : B.Scheme) [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
-    (hF : IsConstructibleAbelianSheaf B X F) : ∃ n : ℕ, 0 < n ∧ n • 𝟙 F = 0 := by
-  have := SmallEtale.isGrothendieckAbelian_sheaf_succ B X.obj X.property
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
+    (hF : AlgebraicGeometry.IsConstructibleAbelianSheaf B X F) : ∃ n : ℕ, 0 < n ∧ n • 𝟙 F = 0 := by
+  have := AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf_succ B X.obj X.property
   have : ∀ (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-        (ModuleCat.{u + 1} ℤ) (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-    fun S T g => Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence
-      (AlgebraicGeometry.smallEtaleBaseChange B g) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property) AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} ℤ) :=
+        (ModuleCat.{u + 1} ℤ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+    fun S T g => CategoryTheory.Sheaf.isRightAdjoint_sheafPushforwardContinuous_of_coefficientEquivalence
+      (AlgebraicGeometry.smallEtaleBaseChange B g) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) AddCommGrpCat.moduleCatIntEquivalence.{u + 1}
+  have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} ℤ) :=
     fun T V => Stacks.ModuleSheaf.hasSheafify_over_moduleCat.{u + 1, 0, u + 1, u} ℤ
-      (SmallEtale.topology B T.obj T.property) V
-  have hFP : IsFinitelyPresentable.{u + 1} F := isFinitelyPresentable_of_isConstructibleAbelianSheaf
-    B X (hasFiniteShriekPresentation_of_isConstructibleModuleSheaf_int B X) F hF
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property) V
+  have hFP : IsFinitelyPresentable.{u + 1} F := AlgebraicGeometry.isFinitelyPresentable_of_isConstructibleAbelianSheaf
+    B X (AlgebraicGeometry.hasFiniteShriekPresentation_of_isConstructibleModuleSheaf_int B X) F hF
   have : IsIso (Stacks.Torsion.torsionFiltrationDesc
-      (SmallEtale.topology B X.obj X.property) F) :=
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :=
     Stacks.Torsion.isIso_torsionFiltrationDesc _ F
-      (torsionSheafProperty_of_isConstructibleAbelianSheaf B X F hF)
+      (AlgebraicGeometry.torsionSheafProperty_of_isConstructibleAbelianSheaf B X F hF)
   have hc : IsColimit (Cocone.mk F (Stacks.Torsion.torsionFiltrationι
-      (SmallEtale.topology B X.obj X.property) F)) :=
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F)) :=
     IsColimit.ofIsoColimit (colimit.isColimit _)
       (Cocone.ext (asIso (Stacks.Torsion.torsionFiltrationDesc
-        (SmallEtale.topology B X.obj X.property) F))
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F))
         (fun j => Stacks.Torsion.ι_torsionFiltrationDesc _ F j))
   have : IsCardinalFiltered (ULift.{u + 1} ℕ) Cardinal.aleph0 :=
     (isCardinalFiltered_aleph0_iff _).2 inferInstance
@@ -313,9 +313,9 @@ theorem exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf (B : BigEtaleSite
 theorem IsConstructibleOnEveryBigSite.exists_nsmul_id_eq_zero {X : Scheme.{u}} [CompactSpace X]
     [QuasiSeparatedSpace X] {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (hF : IsConstructibleOnEveryBigSite F) : ∃ n : ℕ, 0 < n ∧ n • 𝟙 F = 0 := by
-  let B := BigEtaleSite.containing X
-  have hX : B.Contains X := BigEtaleSite.contains_containing X
-  let e := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  have hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
+  let e := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   have : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   obtain ⟨n, hn, h⟩ := exists_nsmul_id_eq_zero_of_isConstructibleAbelianSheaf B (B.obj X hX)
     (e.inverse.obj F) (hF B hX)
@@ -329,7 +329,7 @@ hold for every constructible sheaf.
 `0 → F[ℓ] → F → ℓF → 0` and Lemma 0A5C reduce to `F[ℓ]`, killed by `ℓ`, and `ℓF`, killed by
 `n / ℓ`, both constructible as subsheaves of `F`. -/
 theorem CurveStatements.of_isConstructible_of_forall_prime {k : Type u} [Field k]
-    {X : Scheme.{u}} [IsNoetherian X] (π : X ⟶ Spec (.of k))
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (π : X ⟶ Spec (.of k))
     (hprime : ∀ ℓ : ℕ, ℓ.Prime → ∀ G : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
       IsConstructibleOnEveryBigSite G → ℓ • 𝟙 G = 0 → CurveStatements.{u, 0, u + 1} π G)
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
@@ -375,7 +375,7 @@ dimension at most one over an algebraically closed field `k` and `F` a construct
 on `X_étale`. Then statements (1) -- (8) hold for `F`. -/
 theorem curveStatements_of_isConstructible_of_isReduced {k : Type u} [Field k] [IsAlgClosed k]
     {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsSeparated π] [LocallyOfFiniteType π]
-    [QuasiCompact π] [IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
+    [QuasiCompact π] [AlgebraicGeometry.IsReduced X] (hdim : topologicalKrullDim X ≤ 1)
     (hbase : ∀ ℓ : ℕ, ℓ.Prime →
       CurveStatementsConstantOnSmoothCurves k (AddCommGrpCat.of (ULift.{u + 1} (ZMod ℓ))))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
@@ -403,9 +403,9 @@ theorem curveStatements_of_isConstructible {k : Type u} [Field k] [IsAlgClosed k
     CurveStatements.{u, 0, u + 1} π F := by
   have := isNoetherian_of_locallyOfFiniteType_of_quasiCompact π
   refine CurveStatements.of_isConstructible_of_forall_prime π (fun ℓ hℓ G hG hℓG ↦ ?_) F hF
-  let i := X.reductionι
-  have hdim' : topologicalKrullDim X.reduction ≤ 1 := by
-    rwa [IsHomeomorph.topologicalKrullDim_eq _ (Scheme.isHomeomorph_reductionι X)]
+  let i := (AlgebraicGeometry.Scheme.reductionι X)
+  have hdim' : topologicalKrullDim (AlgebraicGeometry.Scheme.reduction X) ≤ 1 := by
+    rwa [IsHomeomorph.topologicalKrullDim_eq _ (AlgebraicGeometry.Scheme.isHomeomorph_reductionι X)]
   have hGi : IsConstructibleOnEveryBigSite ((etaleAbelianInverseImage.{u, 0} i).obj G) :=
     hG.etaleAbelianInverseImage i
   have hℓGi : ℓ • 𝟙 ((etaleAbelianInverseImage.{u, 0} i).obj G) = 0 :=

@@ -63,9 +63,11 @@ the filtration are read off from.
 * [Stacks Project, Tag 0GZ6](https://stacks.math.columbia.edu/tag/0GZ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -290,3 +292,4 @@ end Differential
 end DividedPowers.TateResolution
 
 end
+end Stacks

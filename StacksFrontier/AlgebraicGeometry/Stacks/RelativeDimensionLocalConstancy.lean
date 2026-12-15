@@ -47,11 +47,13 @@ and it is locally constant when `g` is smooth (Stacks 0DRQ).
 * [Stacks Project, Tag 0DRQ](https://stacks.math.columbia.edu/tag/0DRQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -59,7 +61,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The relative dimension (Stacks 04NM) of a morphism of algebraic spaces at a point takes at
@@ -137,7 +139,7 @@ namespace Stack
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism `g : T ⟶ G` of algebraic spaces over `S` which is locally of finite type, the
 locus of points of `|T|` at which the fibre dimension `dim_t(T_{g(t)})` of Stacks 0DRG is at most
@@ -196,3 +198,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

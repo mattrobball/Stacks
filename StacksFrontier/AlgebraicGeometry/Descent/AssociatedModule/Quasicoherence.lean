@@ -83,17 +83,19 @@ of 03DV is asserted for all five `τ` and `structureMap` is fppf-only, and claus
 * [Stacks Project, Tag 01BD](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Abelian presheaves on the big fppf site of `S` have a left exact sheafification, the big
 fppf category over `S` being essentially small. -/
@@ -162,3 +164,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

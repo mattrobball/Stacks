@@ -64,9 +64,10 @@ renderings of it rather than a further part of the source's content.
 * [Stacks Project, Tag 03DN](https://stacks.math.columbia.edu/tag/03DN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -107,7 +108,7 @@ supplies. -/
 public theorem exists_isFinite_presentation_of_hasFiniteGlobalPresentation
     [HasWeakSheafify J AddCommGrpCat.{max u v}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (N : _root_.SheafOfModules.{max u v} R) (h : N.HasFiniteGlobalPresentation) :
+    (N : _root_.SheafOfModules.{max u v} R) (h : (SheafOfModules.HasFiniteGlobalPresentation N)) :
     ∃ p : N.Presentation, p.IsFinite := by
   classical
   let : HasSheafify J AddCommGrpCat.{max u v} := hasSheafify_of_locallyBijective
@@ -169,13 +170,13 @@ object of the site is covered by such objects. -/
 public theorem isFinitePresentation_of_isFinitePresentationOnSite
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max u v}]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max u v}]
-    (M : _root_.SheafOfModules.{max u v} R) [M.IsFinitePresentationOnSite] :
+    (M : _root_.SheafOfModules.{max u v} R) [(SheafOfModules.IsFinitePresentationOnSite M)] :
     M.IsFinitePresentation := by
   rw [Stacks.SheafOfModules.isFinitePresentation_iff_exists_cover_finite_presentations]
-  refine ⟨{U : C // (M.over U).HasFiniteGlobalPresentation}, Subtype.val, fun U => ?_,
+  refine ⟨{U : C // (SheafOfModules.HasFiniteGlobalPresentation (M.over U))}, Subtype.val, fun U => ?_,
     fun i => exists_isFinite_presentation_of_hasFiniteGlobalPresentation (M.over i.val) i.property⟩
   obtain ⟨I, V, f, hf, hV⟩ :=
-    _root_.SheafOfModules.IsFinitePresentationOnSite.locally_hasFiniteGlobalPresentation (F := M) U
+    SheafOfModules.IsFinitePresentationOnSite.locally_hasFiniteGlobalPresentation (F := M) U
   refine J.superset_covering ((Sieve.generate_le_iff _ _).mpr ?_) hf
   rintro _ _ ⟨i⟩
   exact ⟨⟨V i, hV i⟩, ⟨𝟙 _⟩⟩
@@ -185,3 +186,4 @@ end SheafOfModules
 end AlgebraicGeometry
 
 end
+end Stacks

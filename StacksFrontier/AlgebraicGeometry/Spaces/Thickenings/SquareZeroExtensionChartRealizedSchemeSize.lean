@@ -25,15 +25,17 @@ charts over `U`, in particular that of the relation `R`.
 * [Stacks Project, Tag 04T7](https://stacks.math.columbia.edu/tag/04T7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 
 /-- The chart thickening `W'` has the underlying space of `W`: the inclusion `W ⟶ W'` is a
@@ -49,7 +51,7 @@ theorem isHomeomorph_chartInclusion (W : SmallEtale B S hS X.obj) :
 /-- **A site containing `U'` contains `W'` for every étale chart `W ⟶ U`.** -/
 theorem contains_chartRealizedScheme_of_hom {U W : SmallEtale B S hS X.obj} (g : W ⟶ U)
     (hU : B.Contains (E.chartRealizedScheme U)) : B.Contains (E.chartRealizedScheme W) := by
-  have : Etale (E.chartRealizedSchemeMap g) := E.etale_chartRealizedSchemeMap g
+  have : AlgebraicGeometry.Etale (E.chartRealizedSchemeMap g) := E.etale_chartRealizedSchemeMap g
   have hle := Scheme.size_le_max_of_locallyOfFiniteType_of_isHomeomorph
     (U := chartScheme W) (E.chartRealizedSchemeMap g)
     ((E.isHomeomorph_chartInclusion W).homeomorph _).symm
@@ -59,3 +61,4 @@ theorem contains_chartRealizedScheme_of_hom {U W : SmallEtale B S hS X.obj} (g :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

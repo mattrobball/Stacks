@@ -64,9 +64,10 @@ universes of the big fppf site.
 * [Stacks Project, Tag 0371](https://stacks.math.columbia.edu/tag/0371)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace CategoryTheory
 
@@ -161,10 +162,11 @@ instance isLocallySurjective_toSheafify_grpCat [HasWeakSheafify J GrpCat.{w}]
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe t z w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {G : Type w} [CommGroup G]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {G : Type w} [CommGroup G]
   [HasWeakSheafify (BigFppfOver.topology B S hS) GrpCat.{w}]
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type z} {ρ : G →* Aut X}
 
@@ -181,7 +183,7 @@ lemma auto_eq_translationMap_of_eq_at_section (Z : quotientInertia B S hS G X ρ
     Z.auto.asIso.hom.map V q = Z.obj.translationMap g V q := by
   obtain ⟨ε, rfl, -⟩ := Z.obj.existsUnique_totalSmul_eq p q hq
   rw [Z.auto.asIso.hom.map_equivariant V ε p, hp, translationMap, translationMap,
-    ← Z.obj.totalSmul_mul, ← Z.obj.totalSmul_mul, constantSheafOfGroupsUnit_central]
+    ← Z.obj.totalSmul_mul, ← Z.obj.totalSmul_mul, CategoryTheory.constantSheafOfGroupsUnit_central]
 
 /-- If the automorphism of an object of `I_{[X/G]}` is multiplication by the section `δ` of
 the constant sheaf of groups at a section `p` of the total space of its torsor over `V`, and
@@ -189,18 +191,18 @@ the constant sheaf of groups at a section `p` of the total space of its torsor o
 above `W` the automorphism is multiplication by `g`. -/
 lemma auto_eq_translationMap_of_restrict (Z : quotientInertia B S hS G X ρ)
     {V W W' : BigFppfOver B S hS} (p : Z.obj.Total (op V))
-    (δ : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj (op V))
+    (δ : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.obj (op V))
     (hp : Z.auto.asIso.hom.map (op V) p = Z.obj.totalSmul δ p) (k : W ⟶ V) (g : G)
-    (hg : (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.map k.op δ =
-      constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) g)
+    (hg : (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.map k.op δ =
+      CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W) g)
     (m : W' ⟶ W) (q : Z.obj.Total (op W')) (hq : q.1 = (m ≫ k) ≫ p.1) :
     Z.auto.asIso.hom.map (op W') q = Z.obj.translationMap g (op W') q := by
   have hq₀ : Z.auto.asIso.hom.map (op W') (Z.obj.totalMap (m ≫ k).op p) =
       Z.obj.translationMap g (op W') (Z.obj.totalMap (m ≫ k).op p) := by
     rw [Z.auto.asIso.hom.map_naturality (m ≫ k).op p, hp, Z.obj.totalMap_totalSmul,
-      show (constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.map (m ≫ k).op δ =
-        constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W') g by
-        rw [op_comp, Functor.map_comp_apply, hg, constantSheafOfGroupsUnit_naturality]]
+      show (CategoryTheory.constantSheafOfGroups (BigFppfOver.topology B S hS) G).presheaf.map (m ≫ k).op δ =
+        CategoryTheory.constantSheafOfGroupsUnit (BigFppfOver.topology B S hS) G (op W') g by
+        rw [op_comp, Functor.map_comp_apply, hg, CategoryTheory.constantSheafOfGroupsUnit_naturality]]
     rfl
   exact auto_eq_translationMap_of_eq_at_section Z g hq₀ hq
 
@@ -253,3 +255,4 @@ theorem exists_covering_auto_eq_translation (Z : quotientInertia B S hS G X ρ) 
 end AlgebraicGeometry
 
 end
+end Stacks

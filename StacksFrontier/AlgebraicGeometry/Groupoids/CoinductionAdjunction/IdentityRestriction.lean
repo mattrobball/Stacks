@@ -291,7 +291,7 @@ variable {S : Scheme.{u}} (G : GroupoidScheme S)
 
 /-- The section of the scheme of composable arrows pairing the identity arrow at the target of
 an arrow with the arrow itself.  Its composite is the arrow again. -/
-noncomputable def targetIdentitySection : G.arrows ⟶ pullback G.source G.target :=
+noncomputable def targetIdentitySection : G.arrows ⟶ Limits.pullback G.source G.target :=
   pullback.lift (G.target ≫ G.identity) (𝟙 G.arrows)
     (by rw [Category.assoc, G.source_identity, Category.comp_id, Category.id_comp])
 

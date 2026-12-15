@@ -46,33 +46,33 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [Ring Λ]
 
 /-- The underlying sheaf of abelian groups (as `ℤ`-modules) of a sheaf of `Λ`-modules on the
 small étale site of Stacks 021B. -/
 abbrev intRestrictScalarsSheaf :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ⥤
-      Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ) :=
-  restrictScalarsSheafNoncomm.{u + 1} (Int.castRingHom Λ) (SmallEtale.topology B X.obj X.property)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) ⥤
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ) :=
+  restrictScalarsSheafNoncomm.{u + 1} (Int.castRingHom Λ) (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- Sheafified extension of scalars from `ℤ` to `Λ` on the small étale site of Stacks 021B. -/
 abbrev intExtendScalarsSheaf :
-    Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ) ⥤
-      Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) :=
-  letI := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
-  extendScalarsSheafNoncomm.{u + 1} (Int.castRingHom Λ) (SmallEtale.topology B X.obj X.property)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ) ⥤
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ) :=
+  letI := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
+  CategoryTheory.extendScalarsSheafNoncomm.{u + 1} (Int.castRingHom Λ) (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- Extension of scalars is left adjoint to restriction of scalars. -/
 def intExtendRestrictScalarsSheafAdj :
     intExtendScalarsSheaf B X Λ ⊣ intRestrictScalarsSheaf B X Λ :=
-  letI := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
-  letI := hasSheafCompose_restrictScalarsNoncomm.{u + 1} (Int.castRingHom Λ)
-    (SmallEtale.topology B X.obj X.property)
+  letI := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
+  letI := CategoryTheory.hasSheafCompose_restrictScalarsNoncomm.{u + 1} (Int.castRingHom Λ)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
   Sheaf.adjunction _ (Stacks.NoncommChangeOfRings.extendRestrictScalarsAdj.{u + 1}
     (Int.castRingHom Λ))
 
@@ -80,13 +80,13 @@ def intExtendRestrictScalarsSheafAdj :
 def intRestrictCoextendScalarsSheafAdj :
     intRestrictScalarsSheaf B X Λ ⊣
       (letI := hasSheafCompose_coextendScalars_noncomm.{u + 1} (Int.castRingHom Λ)
-        (SmallEtale.topology B X.obj X.property)
-      sheafCompose (SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (ModuleCat.coextendScalars.{0, 0, u + 1} (Int.castRingHom Λ))) :=
   letI := hasSheafCompose_coextendScalars_noncomm.{u + 1} (Int.castRingHom Λ)
-    (SmallEtale.topology B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
   ((ModuleCat.restrictCoextendScalarsAdj.{u + 1, 0, 0} (Int.castRingHom Λ)).whiskerRight
-      (SmallEtale B X.obj X.property)ᵒᵖ).restrictFullyFaithful
+      (AlgebraicGeometry.SmallEtale B X.obj X.property)ᵒᵖ).restrictFullyFaithful
     (fullyFaithfulSheafToPresheaf _ _) (fullyFaithfulSheafToPresheaf _ _) (Iso.refl _) (Iso.refl _)
 
 /-- Restriction of scalars from `Λ` to `ℤ` is a left adjoint. -/
@@ -109,46 +109,46 @@ instance intRestrictScalarsSheaf_faithful : (intRestrictScalarsSheaf B X Λ).Fai
 
 /-- A sheaf of `Λ`-modules whose underlying sheaf of abelian groups is constructible. -/
 def IsIntConstructible :
-    ObjectProperty (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :=
-  letI := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
-  (isConstructibleModuleSheafProperty.{u, u + 1, 0} B X ℤ).inverseImage
+    ObjectProperty (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) :=
+  letI := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+  (AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B X ℤ).inverseImage
     (intRestrictScalarsSheaf B X Λ)
 
 /-- The sheaves of `Λ`-modules whose underlying sheaf of abelian groups is constructible form a
 weak Serre class. -/
-instance isWeakSerreClass_isIntConstructible : (IsIntConstructible B X Λ).IsWeakSerreClass := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
-  have := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X ℤ
+instance isWeakSerreClass_isIntConstructible : (CategoryTheory.ObjectProperty.IsWeakSerreClass (IsIntConstructible B X Λ)) := by
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+  have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X ℤ
   unfold IsIntConstructible
   infer_instance
 
 /-- A sheaf of `Λ`-modules isomorphic to the extension of scalars of a finite direct sum of
 sheaves `j_{U!}\underline{ℤ}_U` with `U` affine. -/
 def IsExtendedAffineShriekSum
-    (M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) : Prop :=
+    (M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) : Prop :=
   ∃ H, IsAffineShriekSum.{u, 0} B X ℤ H ∧ Nonempty (M ≅ (intExtendScalarsSheaf B X Λ).obj H)
 
 /-- The extension of scalars of a finite affine shriek sum over `ℤ` is constructible flat over
 `Λ`, the ambient scheme being quasi-separated. -/
 theorem isConstructibleFlatModuleSheaf_of_isExtendedAffineShriekSum [QuasiSeparatedSpace X.obj]
-    {M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)}
-    (hM : IsExtendedAffineShriekSum B X Λ M) : IsConstructibleFlatModuleSheaf B X Λ M := by
+    {M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)}
+    (hM : IsExtendedAffineShriekSum B X Λ M) : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ M := by
   obtain ⟨H, ⟨n, U, hU, ⟨eH⟩⟩, ⟨e⟩⟩ := hM
-  have hH : IsConstructibleFlatModuleSheaf B X ℤ H :=
-    isConstructibleFlatModuleSheaf_congr B X ℤ eH.symm
-      (isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X ℤ U hU)
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
-  exact isConstructibleFlatModuleSheaf_congr B X Λ e.symm
-    (isConstructibleFlatModuleSheaf_extendScalarsSheafNoncomm.{u, u + 1} B X (Int.castRingHom Λ)
+  have hH : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X ℤ H :=
+    AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X ℤ eH.symm
+      (AlgebraicGeometry.isConstructibleFlatModuleSheaf_sigma_moduleShriekConstant_of_quasiSeparated B X ℤ U hU)
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
+  exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ e.symm
+    (AlgebraicGeometry.isConstructibleFlatModuleSheaf_extendScalarsSheafNoncomm.{u, u + 1} B X (Int.castRingHom Λ)
       H hH)
 
 variable [Finite Λ]
 
 /-- A constructible sheaf of `Λ`-modules is constructible as a sheaf of abelian groups. -/
 theorem isIntConstructible_of_isConstructibleModuleSheaf
-    {M : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)}
-    (hM : IsConstructibleModuleSheaf B X Λ M) : IsIntConstructible B X Λ M := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+    {M : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)}
+    (hM : AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ M) : IsIntConstructible B X Λ M := by
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
   exact isConstructibleModuleSheaf_restrictScalarsInt.{u, u + 1, 0} B X Λ M hM
 
 /-- **The extensions of scalars of finite affine shriek sums over `ℤ` cover epimorphisms onto
@@ -158,7 +158,7 @@ theorem coversEpis_isExtendedAffineShriekSum [CompactSpace X.obj] [QuasiSeparate
     Stacks.Homology.BoundedAboveResolution.CoversEpis (IsIntConstructible B X Λ)
       (IsExtendedAffineShriekSum B X Λ) := by
   intro V W f hf hW
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
   let adj := intExtendRestrictScalarsSheafAdj B X Λ
   obtain ⟨H, g, hG, -, hepi⟩ :=
     coversEpis_isAffineShriekSum.{u, 0} B X ℤ ((intRestrictScalarsSheaf B X Λ).map f)
@@ -167,7 +167,7 @@ theorem coversEpis_isExtendedAffineShriekSum [CompactSpace X.obj] [QuasiSeparate
     ⟨H, hG, ⟨Iso.refl _⟩⟩
   refine ⟨_, (adj.homEquiv _ _).symm g, hext, ?_, ?_⟩
   · exact isIntConstructible_of_isConstructibleModuleSheaf B X Λ
-      (isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ
+      (AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ
         (isConstructibleFlatModuleSheaf_of_isExtendedAffineShriekSum B X Λ hext))
   · have hfac : adj.unit.app H ≫ (intRestrictScalarsSheaf B X Λ).map
         ((adj.homEquiv _ _).symm g ≫ f) = g ≫ (intRestrictScalarsSheaf B X Λ).map f := by
@@ -183,11 +183,11 @@ theorem coversEpis_isExtendedAffineShriekSum [CompactSpace X.obj] [QuasiSeparate
 omit [Finite Λ] in
 /-- The stalks of a constructible flat sheaf are finite projective modules. -/
 theorem finite_projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (s : GeometricPoint X.obj) :
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F) ∧
-      Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F) := by
-  refine stalk_prop_of_isStratifiedLocallyConstantWith B X Λ
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (s : AlgebraicGeometry.GeometricPoint X.obj) :
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F) ∧
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F) := by
+  refine AlgebraicGeometry.stalk_prop_of_isStratifiedLocallyConstantWith B X Λ
     (fun E : ModuleCat.{u + 1} Λ => Module.Finite Λ E ∧ Module.Projective Λ E)
     (fun e hE => by
       obtain ⟨h1, h2⟩ := hE
@@ -214,25 +214,25 @@ concentrated in `[a, b]`. -/
 theorem exists_constructibleFlat_representative_of_projective_cokernel
     [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))) (a b : ℤ)
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))) (a b : ℤ)
     (hcons : ∀ i : ℤ, IsIntConstructible B X Λ
       ((DerivedCategory.homologyFunctor _ i).obj K))
     (hvan : ∀ i : ℤ, i ∉ Set.Icc a b → IsZero ((DerivedCategory.homologyFunctor _ i).obj K))
     (hproj : ∀ (Y : CochainComplex
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) ℤ),
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) ℤ),
       Nonempty (DerivedCategory.Q.obj Y ≅ K) → Y.IsStrictlyLE b →
-      (∀ (n : ℤ) (s : GeometricPoint X.obj),
-        Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (Y.X n)) ∧
-          Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (Y.X n))) →
-      ∀ s : GeometricPoint X.obj, Module.Projective Λ
-        ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (cokernel (Y.d (a - 1) a)))) :
+      (∀ (n : ℤ) (s : AlgebraicGeometry.GeometricPoint X.obj),
+        Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (Y.X n)) ∧
+          Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (Y.X n))) →
+      ∀ s : AlgebraicGeometry.GeometricPoint X.obj, Module.Projective Λ
+        ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj (cokernel (Y.d (a - 1) a)))) :
     ∃ F : CochainComplex
-        (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) ℤ,
+        (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)) ℤ,
       F.IsStrictlyGE a ∧ F.IsStrictlyLE b ∧
-        (∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (F.X i)) ∧
+        (∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (F.X i)) ∧
         Nonempty (DerivedCategory.Q.obj F ≅ K) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
-  let 𝒜 := Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X Λ
+  let 𝒜 := Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ)
   have hKLE : K.IsLE b := (DerivedCategory.isLE_iff K b).2 fun i hi =>
     hvan i (by simp only [Set.mem_Icc]; omega)
   have hKGE : K.IsGE a := (DerivedCategory.isGE_iff K a).2 fun i hi =>
@@ -243,7 +243,7 @@ theorem exists_constructibleFlat_representative_of_projective_cokernel
       (HomologicalComplex.eval _ _ i).map_isZero (isZero_zero _)
     exact ⟨0, (CochainComplex.isStrictlyGE_iff _ _).2 fun i _ => hz i,
       (CochainComplex.isStrictlyLE_iff _ _).2 fun i _ => hz i,
-      fun i => isConstructibleFlatModuleSheaf_of_isZero B Λ X _ (hz i),
+      fun i => AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_isZero B Λ X _ (hz i),
       ⟨IsZero.iso (DerivedCategory.Q.map_isZero (isZero_zero _)) hKz⟩⟩
   set P := IsIntConstructible B X Λ with hP
   obtain ⟨A, hA, ⟨e⟩⟩ := K.exists_iso_Q_obj_of_isLE b
@@ -260,7 +260,7 @@ theorem exists_constructibleFlat_representative_of_projective_cokernel
       (fun C E hC hE => by
         obtain ⟨HC, hHC, ⟨eC⟩⟩ := hC
         obtain ⟨HE, hHE, ⟨eE⟩⟩ := hE
-        let := SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
+        let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, 0, 0} B X ℤ
         exact ⟨HC ⊞ HE, isAffineShriekSum_biprod.{u, 0} B X ℤ hHC hHE,
           ⟨biprod.mapIso eC eE ≪≫ (by
             have := preservesBinaryBiproduct_of_preservesBinaryCoproduct
@@ -272,15 +272,15 @@ theorem exists_constructibleFlat_representative_of_projective_cokernel
         exact ⟨H, hH, ⟨(asIso g).symm ≪≫ eM⟩⟩)
       b hAhom
   have eY : DerivedCategory.Q.obj Y ≅ K := asIso (DerivedCategory.Q.map f) ≪≫ e.symm
-  have hYflat : ∀ i : ℤ, IsConstructibleFlatModuleSheaf B X Λ (Y.X i) := fun i =>
+  have hYflat : ∀ i : ℤ, AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (Y.X i) := fun i =>
     isConstructibleFlatModuleSheaf_of_isExtendedAffineShriekSum B X Λ (hterms i)
-  have hcok : IsConstructibleFlatModuleSheaf B X Λ (cokernel (Y.d (a - 1) a) : 𝒜) := by
-    have := isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X Λ
-    refine isConstructibleFlatModuleSheaf_of_projective_etaleModuleStalk.{u, 0} B X Λ _
-      ((isConstructibleModuleSheafProperty.{u, u + 1, 0} B X Λ).prop_of_isColimit_cokernelCofork
+  have hcok : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ (cokernel (Y.d (a - 1) a) : 𝒜) := by
+    have := AlgebraicGeometry.isWeakSerreClass_isConstructibleModuleSheafProperty.{u, 0} B X Λ
+    refine AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_projective_etaleModuleStalk.{u, 0} B X Λ _
+      ((AlgebraicGeometry.isConstructibleModuleSheafProperty.{u, u + 1, 0} B X Λ).prop_of_isColimit_cokernelCofork
         (colimit.isColimit _)
-        (isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hYflat (a - 1)))
-        (isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hYflat a)))
+        (AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hYflat (a - 1)))
+        (AlgebraicGeometry.isConstructibleModuleSheaf_of_isConstructibleFlatModuleSheaf B X Λ (hYflat a)))
       (hproj Y ⟨eY⟩ hY (fun n s =>
         finite_projective_etaleModuleStalk_of_isConstructibleFlatModuleSheaf B X Λ _
           (hYflat n) s))
@@ -296,12 +296,12 @@ theorem exists_constructibleFlat_representative_of_projective_cokernel
     intro i hi
     exact (Y.isZero_of_isStrictlyLE b i hi).of_iso (Y.truncGEXIso a i (by omega))
   · rcases lt_trichotomy i a with hlt | heq | hgt
-    · exact isConstructibleFlatModuleSheaf_of_isZero B Λ X _
+    · exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_of_isZero B Λ X _
         ((Y.truncGE a).isZero_of_isStrictlyGE a i hlt)
     · subst heq
-      exact isConstructibleFlatModuleSheaf_congr B X Λ
+      exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ
         (eOpCoker.symm ≪≫ (Y.truncGEXIsoOpcycles i).symm) hcok
-    · exact isConstructibleFlatModuleSheaf_congr B X Λ (Y.truncGEXIso a i hgt).symm (hYflat i)
+    · exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ (Y.truncGEXIso a i hgt).symm (hYflat i)
 
 end Stacks.EtaleCohomology
 

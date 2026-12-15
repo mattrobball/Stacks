@@ -108,11 +108,12 @@ small étale neighbourhoods of a geometric point, so the ring-level results are 
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars CochainComplex.DerivedTensor
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -183,7 +184,7 @@ theorem hasTorAmplitudeCanonical_of_faithfullyFlat_complex
     infer_instance
   have hbddP : ∃ n : ℤ, ∀ i : ℤ, n < i → IsZero (P.X i) :=
     ⟨b, fun i hi => P.isZero_of_isStrictlyLE b i hi⟩
-  have hKFlatP : P.KFlat := kFlat_of_isStrictlyLE_projective P b hproj
+  have hKFlatP : (Stacks.CochainComplex.KFlat P) := kFlat_of_isStrictlyLE_projective P b hproj
   let FP : CochainComplex (ModuleCat.{u} S) ℤ :=
     (CochainComplex.extendScalars (algebraMap R S)).obj P
   have hprojFP : ∀ i : ℤ, Projective (FP.X i) :=
@@ -192,7 +193,7 @@ theorem hasTorAmplitudeCanonical_of_faithfullyFlat_complex
     fun i hi => F.map_isZero (P.isZero_of_isStrictlyLE b i hi)
   have hFPLE : FP.IsStrictlyLE b := (CochainComplex.isStrictlyLE_iff FP b).2 hzFP
   have := hFPLE
-  have hKFlatFP : FP.KFlat := kFlat_of_isStrictlyLE_projective FP b hprojFP
+  have hKFlatFP : (Stacks.CochainComplex.KFlat FP) := kFlat_of_isStrictlyLE_projective FP b hprojFP
   have hflatFP : ∀ i : ℤ, Module.Flat S (FP.X i) := fun i => by
     have := hprojFP i
     infer_instance
@@ -242,6 +243,7 @@ theorem hasTorAmplitudeCanonical_of_faithfullyFlat_derived
 end StacksDraft.TorAmplitude
 
 namespace AlgebraicGeometry.BaseChangeTorAmplitude
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.TorAmplitude
 
@@ -326,12 +328,13 @@ theorem hasFiniteTorDimensionCanonical_restrict_iff_baseChange
 end AlgebraicGeometry.BaseChangeTorAmplitude
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open StacksDraft.TorAmplitude AlgebraicGeometry.BaseChangeTorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Stacks 0DL2 -/
 
@@ -494,3 +497,4 @@ theorem hasFiniteTorDimensionCanonical_etaleStalk_iff_of_cartesian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,6 +39,7 @@ makes the two image terms cancel after an index shift, which is the telescoping.
 * [Stacks Project, Tag 0BDJ](https://stacks.math.columbia.edu/tag/0BDJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -219,3 +220,4 @@ public theorem homologyEulerChar_eq_eulerChar {k : Type u} [Field k]
 end StacksDraft.Perfect
 
 end
+end Stacks

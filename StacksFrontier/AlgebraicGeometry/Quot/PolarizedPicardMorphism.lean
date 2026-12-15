@@ -41,13 +41,15 @@ ample locus of `Picardstack_{X₀/V₀}` with the polarized families over `X₀`
 * [Stacks Project, Tag 0D3Y](https://stacks.math.columbia.edu/tag/0D3Y)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {X₀ : CartesianProperFlatSpaces B integerBase B.contains_integerBase}
   {hc : Space.ModulePushforwardCoherence B integerBase B.contains_integerBase}
@@ -293,7 +295,7 @@ inverse images (`AlgebraicGeometry.Space.representedZariskiModulePullbackIso`), 
 image along `Z' ⟶ Z` of the polarization of `Z` is the reading of the inverse image of the module
 of the target, which is the module of the source by `AlgebraicGeometry.ampleModuleComparison`. -/
 def ampleLineBundleIso (m : Space.PicardHom A C) :
-    (Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (ampleModelMap hA hC m).left)).obj (ampleModelLineBundle hC) ≅ ampleModelLineBundle hA :=
   Space.representedZariskiModulePullbackIso B integerBase B.contains_integerBase
       (ampleModelMap hA hC m)
@@ -348,3 +350,4 @@ end Hom
 end AlgebraicGeometry
 
 end
+end Stacks

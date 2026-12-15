@@ -41,60 +41,62 @@ applies.
 * [Stacks Project, Tag 0EA3](https://stacks.math.columbia.edu/tag/0EA3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The localization of `𝒪_{X, x}` at a prime other than the maximal ideal is the local ring at a
 proper generization `z` of `x`: namely `z` is the image of that prime under
 `Spec 𝒪_{X, x} ⟶ X`, and the comparison `𝒪_{X, x} ⟶ 𝒪_{X, z}` is a localization at the
 contraction of the maximal ideal of `𝒪_{X, z}`, which is the given prime because
 `Spec 𝒪_{X, x} ⟶ X` is injective. -/
-theorem exists_specializes_isLocalization_atPrime_stalk {X : Scheme.{u}} (x : X)
+theorem exists_specializes_isLocalization_atPrime_stalk {X : AlgebraicGeometry.Scheme.{u}} (x : X)
     (q : Ideal (X.presheaf.stalk x)) [q.IsPrime] (hq : q ≠ maximalIdeal _) :
     ∃ (z : X) (h : z ⤳ x), z ≠ x ∧
       letI : Algebra (X.presheaf.stalk x) (X.presheaf.stalk z) :=
         (X.presheaf.stalkSpecializes h).hom.toAlgebra
       IsLocalization.AtPrime (X.presheaf.stalk z) q := by
-  let qpt : Spec (X.presheaf.stalk x) := ⟨q, inferInstance⟩
+  let qpt : AlgebraicGeometry.Spec (X.presheaf.stalk x) := ⟨q, inferInstance⟩
   have hinj : Function.Injective (X.fromSpecStalk x) := (X.fromSpecStalk x).isEmbedding.injective
   let z := X.fromSpecStalk x qpt
   have hz : z ⤳ x := by
     have := (X.fromSpecStalk x).base.hom.map_specializes (IsLocalRing.specializes_closedPoint qpt)
-    rwa [Scheme.fromSpecStalk_closedPoint] at this
+    rwa [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at this
   refine ⟨z, hz, fun hzx => hq ?_, ?_⟩
-  · have : qpt = closedPoint _ := hinj (hzx.trans Scheme.fromSpecStalk_closedPoint.symm)
+  · have : qpt = closedPoint _ := hinj (hzx.trans AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint.symm)
     exact congrArg PrimeSpectrum.asIdeal this
   let : Algebra (X.presheaf.stalk x) (X.presheaf.stalk z) :=
     (X.presheaf.stalkSpecializes hz).hom.toAlgebra
   refine Stacks.StalkSpecialization.isLocalization_atPrime_of_eq ?_
     (Stacks.StalkSpecialization.isLocalization_atPrime_stalkSpecializes hz)
   have h1 : X.fromSpecStalk x
-      ((Spec.map (X.presheaf.stalkSpecializes hz)) (closedPoint (X.presheaf.stalk z))) = z := by
-    change (Spec.map (X.presheaf.stalkSpecializes hz) ≫ X.fromSpecStalk x)
+      ((AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes hz)) (closedPoint (X.presheaf.stalk z))) = z := by
+    change (AlgebraicGeometry.Spec.map (X.presheaf.stalkSpecializes hz) ≫ X.fromSpecStalk x)
       (closedPoint (X.presheaf.stalk z)) = z
-    rw [Scheme.SpecMap_stalkSpecializes_fromSpecStalk hz, Scheme.fromSpecStalk_closedPoint]
+    rw [AlgebraicGeometry.Scheme.SpecMap_stalkSpecializes_fromSpecStalk hz, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
   exact congrArg PrimeSpectrum.asIdeal (hinj h1)
 
 /-- The local ring at a point `z` of unramifiedness of `f : X ⟶ Spec A` is formally unramified
 over `A`: it is formally unramified over the localization `𝒪_{Spec A, f z}` of `A`. -/
 theorem formallyUnramified_baseToStalk_of_unramifiedAt {A : Type u} [CommRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (z : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (z : X)
     (hz : UnramifiedAt f z) :
     letI := (toStalkStalkMap f z).toAlgebra
     Algebra.FormallyUnramified A (X.presheaf.stalk z) := by
-  let R := (Spec (.of A)).presheaf.stalk (f z)
+  let R := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f z)
   let T := X.presheaf.stalk z
-  let : Algebra A R := (StructureSheaf.toStalk A (f z)).hom.toAlgebra
+  let : Algebra A R := (AlgebraicGeometry.StructureSheaf.toStalk A (f z)).hom.toAlgebra
   let : Algebra R T := (f.stalkMap z).hom.toAlgebra
   let : Algebra A T := (toStalkStalkMap f z).toAlgebra
   have : IsScalarTower A R T := IsScalarTower.of_algebraMap_eq' rfl
   have : (f z).asIdeal.IsPrime := (f z).isPrime
-  have : IsLocalization.AtPrime R (f z).asIdeal := StructureSheaf.IsLocalization.to_stalk A (f z)
+  have : IsLocalization.AtPrime R (f z).asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f z)
   have : Algebra.FormallyUnramified A R :=
     Algebra.FormallyUnramified.of_isLocalization (f z).asIdeal.primeCompl
   have : Algebra.FormallyUnramified R T := (unramifiedAt_iff_formallyUnramified_stalkMap f z).mp hz
@@ -112,27 +114,27 @@ finitely generated `A`-subalgebra, `A → B` is injective, and
 `IsLocalRing.formallyUnramified_of_spanFinrank_maximalIdeal_le_three` shows that `B` is formally
 unramified over `A`, hence over `𝒪_{Spec A, f x}`. -/
 theorem unramifiedAt_of_spanFinrank_le_three_of_etaleAt_outside_closure {A : Type u}
-    [CommRing A] [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X)
+    [CommRing A] [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hX : IsNormalRing (X.presheaf.stalk x)) (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (hemb : (maximalIdeal (X.presheaf.stalk x)).spanFinrank ≤ 3)
     (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) : UnramifiedAt f x := by
-  have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have _ : IsDomain A := IsRegularLocalRing.isDomain A
   have _ : IsRegularRing A := ((IsLocalRing.isRegularRing_tfae (R := A)).out 1 3).mp ‹_›
   have hcat : IsUniversallyCatenary A :=
     Ring.isUniversallyCatenary_iff_isUniversallyCatenary.mp hA.2
   let B := X.presheaf.stalk x
   have _ : IsDomain B := hX.of_isLocalRing.1
-  let R := (Spec (.of A)).presheaf.stalk (f x)
-  let : Algebra A R := (StructureSheaf.toStalk A (f x)).hom.toAlgebra
+  let R := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)
+  let : Algebra A R := (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
   let : Algebra R B := (f.stalkMap x).hom.toAlgebra
   let : Algebra A B := (toStalkStalkMap f x).toAlgebra
   have : IsScalarTower A R B := IsScalarTower.of_algebraMap_eq' rfl
   have : (f x).asIdeal.IsPrime := (f x).isPrime
-  have : IsLocalization.AtPrime R (f x).asIdeal := StructureSheaf.IsLocalization.to_stalk A (f x)
+  have : IsLocalization.AtPrime R (f x).asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
   have : Algebra.EssFiniteType A R := .of_isLocalization R (f x).asIdeal.primeCompl
-  have : Algebra.EssFiniteType R B := LocallyOfFiniteType.stalkMap f x
+  have : Algebra.EssFiniteType R B := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have hEFT : Algebra.EssFiniteType A B := Algebra.EssFiniteType.comp A R B
   -- `A → B` is injective: `f` is étale at a generization of `x`
   have hone : 1 ≤ ringKrullDim B := by
@@ -195,8 +197,8 @@ By `AlgebraicGeometry.unramifiedAt_of_spanFinrank_le_three_of_etaleAt_outside_cl
 unramified, hence quasi-finite, at `x`, and
 `AlgebraicGeometry.etaleAt_of_quasiFiniteAt_of_etaleAt_outside_closure` applies. -/
 theorem etaleAt_of_spanFinrank_le_three_of_etaleAt_outside_closure {A : Type u} [CommRing A]
-    [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
+    [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hX : IsNormalRing (X.presheaf.stalk x))
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (hemb : (maximalIdeal (X.presheaf.stalk x)).spanFinrank ≤ 3)
     (het : ∀ z : X, z ∉ closure ({x} : Set X) → EtaleAt f z) : EtaleAt f x :=
@@ -207,3 +209,4 @@ theorem etaleAt_of_spanFinrank_le_three_of_etaleAt_outside_closure {A : Type u} 
 end AlgebraicGeometry
 
 end
+end Stacks

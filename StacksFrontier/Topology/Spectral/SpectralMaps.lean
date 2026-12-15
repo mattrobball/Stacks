@@ -75,6 +75,7 @@ generic point is covered by no member of the family.
 
 @[expose] public section
 
+namespace Stacks
 /-- Type synonym for `X` equipped with the *constructible topology*. -/
 @[implicit_reducible]
 def WithConstructibleTopologyTypeSynonym (X : Type*) : Type _ := X
@@ -709,3 +710,4 @@ theorem spectralMap_range_isClosed_withConstructibleTopology
   exact (isCompact_range
     (spectralMap_continuous_withConstructibleTopology f hf)).isClosed
 
+end Stacks

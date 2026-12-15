@@ -28,17 +28,19 @@ complements.
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inverse image of a set of points of a represented presheaf along a morphism of the site
 is the inverse image, along the underlying morphism of schemes, of the corresponding set of
@@ -63,7 +65,7 @@ for some `j ⟶ i`. The complements are quasi-compact opens of the Noetherian sc
 is Stacks 01Z4 (2). -/
 theorem exists_preimage_eq_of_isClosed
     (hc : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) (i : I)
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj i))) (i : I)
     {Z₁ Z₂ : Set (Space.points B S hS (yoneda.obj (D.obj i).obj))}
     (h₁ : IsClosed Z₁) (h₂ : IsClosed Z₂)
     (h : Space.pointsMap B S hS (yoneda.obj c.pt.obj) (yoneda.map (c.π.app i).hom) ⁻¹' Z₁ =
@@ -72,9 +74,9 @@ theorem exists_preimage_eq_of_isClosed
       Space.pointsMap B S hS (yoneda.obj (D.obj j).obj) (yoneda.map (D.map f).hom) ⁻¹' Z₁ =
         Space.pointsMap B S hS (yoneda.obj (D.obj j).obj) (yoneda.map (D.map f).hom) ⁻¹' Z₂ := by
   let X := D ⋙ LocallyNoetherianOver.toScheme B S hS
-  have : ∀ i, IsAffine (X.obj i) := hD
-  have : IsLocallyNoetherian (X.obj i) := (D.obj i).property
-  have : IsNoetherian (X.obj i) := {}
+  have : ∀ i, AlgebraicGeometry.IsAffine (X.obj i) := hD
+  have : AlgebraicGeometry.IsLocallyNoetherian (X.obj i) := (D.obj i).property
+  have : AlgebraicGeometry.IsNoetherian (X.obj i) := {}
   let e := Space.schemePointsHomeomorph B S hS (D.obj i).obj
   let U₁ : (X.obj i).Opens := ⟨(e.symm ⁻¹' Z₁)ᶜ, (h₁.preimage e.symm.continuous).isOpen_compl⟩
   let U₂ : (X.obj i).Opens := ⟨(e.symm ⁻¹' Z₂)ᶜ, (h₂.preimage e.symm.continuous).isOpen_compl⟩
@@ -90,7 +92,7 @@ theorem exists_preimage_eq_of_isClosed
     change _ ↔ (_ ⁻¹' (e.symm ⁻¹' Z₁)ᶜ : Set _) = _ ⁻¹' (e.symm ⁻¹' Z₂)ᶜ
     rw [Set.preimage_compl, Set.preimage_compl, compl_inj_iff]
     rfl
-  obtain ⟨j, f, hf⟩ := exists_map_preimage_eq_map_preimage X
+  obtain ⟨j, f, hf⟩ := AlgebraicGeometry.exists_map_preimage_eq_map_preimage X
     ((LocallyNoetherianOver.toScheme B S hS).mapCone c) hc (i := i) (U := U₁) (V := U₂)
     (TopologicalSpace.NoetherianSpace.isCompact _)
     (TopologicalSpace.NoetherianSpace.isCompact _) ((key (c.π.app i)).mp h)
@@ -109,7 +111,7 @@ variable {C : Type*} [Category C] [HasPullbacks C] {J : Type*} [Category J] (E :
 
 /-- The base change `k ↦ E k ×_{E j} N` of the part of a diagram over `j` along `n : N ⟶ E j`. -/
 noncomputable abbrev overBaseChangeDiagram : Over j ⥤ C where
-  obj k := pullback (E.map k.hom) n
+  obj k := Limits.pullback (E.map k.hom) n
   map {k l} φ := pullback.lift (pullback.fst _ _ ≫ E.map φ.left) (pullback.snd _ _)
     (by rw [Category.assoc, ← E.map_comp, Over.w φ, pullback.condition])
   map_id k := by
@@ -126,7 +128,7 @@ noncomputable abbrev overBaseChangeDiagram : Over j ⥤ C where
 
 /-- The base change `X ×_{E j} N` of a cone, as a cone over `k ↦ E k ×_{E j} N`. -/
 noncomputable abbrev overBaseChangeCone : Cone (overBaseChangeDiagram E j n) where
-  pt := pullback (c.π.app j) n
+  pt := Limits.pullback (c.π.app j) n
   π :=
     { app := fun k => pullback.lift (pullback.fst _ _ ≫ c.π.app k.left) (pullback.snd _ _)
         (by rw [Category.assoc, c.w, pullback.condition])
@@ -177,3 +179,4 @@ end BaseChange
 end CategoryTheory.Limits
 
 end
+end Stacks

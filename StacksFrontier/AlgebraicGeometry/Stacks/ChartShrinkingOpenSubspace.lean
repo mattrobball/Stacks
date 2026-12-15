@@ -154,15 +154,17 @@ three steps of the assembly that are independent of it.
 * [Stacks Project, Tag 0CIL](https://stacks.math.columbia.edu/tag/0CIL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The transport across the Stacks 0506 factorization -/
 
@@ -186,7 +188,7 @@ theorem isLocallyQuasiFinite_comp_of_eq_essImage (i : 𝒴 ⟶ 𝒳)
     (f : 𝒳 ⟶ 𝒵) (hfrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (P : ObjectProperty 𝒳.val.val.obj)
     (hPalg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
-    (hPeq : P = (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+    (hPeq : P = (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
     (h : AlgebraicStacks.IsLocallyQuasiFinite B S hS
       (fullSubcategoryInclusion 𝒳 P hPalg ≫ f)) :
     AlgebraicStacks.IsLocallyQuasiFinite B S hS (i ≫ f) := by
@@ -198,13 +200,13 @@ theorem isLocallyQuasiFinite_comp_of_eq_essImage (i : 𝒴 ⟶ 𝒳)
   have hirep : IsRepresentableByAlgebraicSpaces B S hS (i ≫ f).hom.hom :=
     isRepresentableByAlgebraicSpaces_comp B S hS i.hom f.hom hi.1 hfrep
   have hinclrep : IsRepresentableByAlgebraicSpaces B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
         f).hom.hom :=
     isRepresentableByAlgebraicSpaces_comp B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg).hom
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg).hom
       f.hom (AlgebraicStacks.isRepresentableByAlgebraicSpaces_essImageInclusion i hi) hfrep
   have hsq : BasedFunctor.comp (AlgebraicStacks.toEssImageBased i)
-        ((fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
+        ((fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
           f).hom.hom) ≅
       BasedFunctor.comp ((i ≫ f).hom.hom) (BasedFunctor.id 𝒵.val.val) :=
     Bicategory.whiskerRightIso (AlgebraicStacks.toEssImageBasedSquareIso i) f.hom.hom
@@ -212,7 +214,7 @@ theorem isLocallyQuasiFinite_comp_of_eq_essImage (i : 𝒴 ⟶ 𝒳)
     hirep).2 ?_
   exact relativeProperty_of_equivalences B S hS (Space.locallyQuasiFiniteProperty B S hS)
     (i ≫ f).hom.hom
-    (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
+    (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
       f).hom.hom
     (AlgebraicStacks.toEssImageBased i) (BasedFunctor.id 𝒵.val.val) hsq
     ((AlgebraicStacks.isLocallyQuasiFinite_iff_isLocallyQuasiFinite_hom B S hS _ hinclrep).1 h)
@@ -236,7 +238,7 @@ theorem isEtale_comp_of_eq_essImage (i : 𝒴 ⟶ 𝒳)
     (f : 𝒳 ⟶ 𝒵) (hfrep : IsRepresentableByAlgebraicSpaces B S hS f.hom.hom)
     (P : ObjectProperty 𝒳.val.val.obj)
     (hPalg : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased 𝒳 P))
-    (hPeq : P = (CatFiberedInGroupoids.homFunctor i.hom).essImage)
+    (hPeq : P = (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage)
     (h : IsEtale B S hS (fullSubcategoryInclusion 𝒳 P hPalg ≫ f)) :
     IsEtale B S hS (i ≫ f) := by
   subst hPeq
@@ -247,13 +249,13 @@ theorem isEtale_comp_of_eq_essImage (i : 𝒴 ⟶ 𝒳)
   have hirep : IsRepresentableByAlgebraicSpaces B S hS (i ≫ f).hom.hom :=
     isRepresentableByAlgebraicSpaces_comp B S hS i.hom f.hom hi.1 hfrep
   have hinclrep : IsRepresentableByAlgebraicSpaces B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
         f).hom.hom :=
     isRepresentableByAlgebraicSpaces_comp B S hS
-      (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg).hom
+      (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg).hom
       f.hom (AlgebraicStacks.isRepresentableByAlgebraicSpaces_essImageInclusion i hi) hfrep
   have hsq : BasedFunctor.comp (AlgebraicStacks.toEssImageBased i)
-        ((fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
+        ((fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
           f).hom.hom) ≅
       BasedFunctor.comp ((i ≫ f).hom.hom) (BasedFunctor.id 𝒵.val.val) :=
     Bicategory.whiskerRightIso (AlgebraicStacks.toEssImageBasedSquareIso i) f.hom.hom
@@ -261,7 +263,7 @@ theorem isEtale_comp_of_eq_essImage (i : 𝒴 ⟶ 𝒳)
   exact relativeProperty_of_equivalences B S hS
     (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (q : X ⟶ Y) => Space.IsEtale B S hS q.hom)
     (i ≫ f).hom.hom
-    (fullSubcategoryInclusion 𝒳 (CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
+    (fullSubcategoryInclusion 𝒳 (CategoryTheory.CatFiberedInGroupoids.homFunctor i.hom).essImage hPalg ≫
       f).hom.hom
     (AlgebraicStacks.toEssImageBased i) (BasedFunctor.id 𝒵.val.val) hsq
     ((hasPropertyOnEveryEtaleSmoothDiagram_iff_relative.{u, u, w} B S hS
@@ -274,7 +276,7 @@ end Transport
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
 
@@ -381,3 +383,4 @@ theorem exists_isOpenSubspace_isEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

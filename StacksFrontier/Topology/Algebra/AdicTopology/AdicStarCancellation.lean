@@ -33,6 +33,7 @@ consumers supply locality as a separate hypothesis.
 * [Stacks Project, Tag 0GBP](https://stacks.math.columbia.edu/tag/0GBP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -62,3 +63,4 @@ public abbrev HasAdicStarCancellationProperty
 end TopologicalRing
 
 end
+end Stacks

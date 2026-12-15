@@ -47,7 +47,7 @@ proves that identity**, and the identity of ring maps `Γ(Y, V) ⟶ Γ(X, j(W))`
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 open Stacks.Cohomology.FormalFunctions
 open Stacks.AlgebraicGeometry.SubmoduleRestrict
-open SheafOfModules.GradedModule
+open _root_.Stacks.SheafOfModules.GradedModule
 
 universe u
 
@@ -184,7 +184,7 @@ pullback along `f` of the function on `V`. -/
 public theorem ringSectionToGamma_baseRingToSections_affineBaseChart (V : Y.affineOpens)
     (W : (f ⁻¹ᵁ V.val).toScheme.Opens) (a : Γ(Y, V.val)) :
     (Stacks.Blowup.ringSectionToGamma
-        (baseRingToSections ↥Γ(Y, V.val) (affineBaseChart f V) (op W) a) :
+        (AlgebraicGeometry.baseRingToSections ↥Γ(Y, V.val) (affineBaseChart f V) (op W) a) :
       Γ(X, (f ⁻¹ᵁ V.val).ι ''ᵁ W)) =
       f.appLE V.val ((f ⁻¹ᵁ V.val).ι ''ᵁ W) ((f ⁻¹ᵁ V.val).ι_image_le W) a :=
   congrArg (fun φ : Γ(Y, V.val) ⟶ Γ(X, (f ⁻¹ᵁ V.val).ι ''ᵁ W) => φ a)

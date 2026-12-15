@@ -86,11 +86,11 @@ theorem strictlyPerfectHomComparison_isIso_of_coversTop
     (E F : CochainComplex (StructureSheafModules Rc) ℤ)
     {ι : Type*} {U : ι → Opens X} (hU : (Opens.grothendieckTopology X).CoversTop U)
     (hbdd : ∀ i, {n : ℤ |
-      ¬ IsZero ((RingedSite.restrictComplex (ringedSite Rc) E (U i)).X n)}.Finite)
-    (hterm : ∀ (i : ι) (n : ℤ), RingedSite.IsFiniteFreeSummand ((ringedSite Rc).over (U i))
-      ((RingedSite.restrictComplex (ringedSite Rc) E (U i)).X n)) :
+      ¬ IsZero ((AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) E (U i)).X n)}.Finite)
+    (hterm : ∀ (i : ι) (n : ℤ), AlgebraicGeometry.RingedSite.IsFiniteFreeSummand ((ringedSite Rc).over (U i))
+      ((AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) E (U i)).X n)) :
     IsIso (strictlyPerfectHomComparison Rc E F) :=
-  RingedSite.strictlyPerfectHomComparison_isIso_of_coversTop (ringedSite Rc)
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso_of_coversTop (ringedSite Rc)
     (derivedInternalHom Rc) E F hU hbdd hterm
 
 /-- **[Stacks, Tag 08DM] for a source that is strictly perfect only locally**, with the covering
@@ -102,9 +102,9 @@ presented pointwise: it is enough that every point of `X` have an open neighbour
 theorem strictlyPerfectHomComparison_isIso_of_locally
     (E F : CochainComplex (StructureSheafModules Rc) ℤ)
     (h : ∀ x : X, ∃ U : Opens X, x ∈ U ∧
-      {n : ℤ | ¬ IsZero ((RingedSite.restrictComplex (ringedSite Rc) E U).X n)}.Finite ∧
-      ∀ n : ℤ, RingedSite.IsFiniteFreeSummand ((ringedSite Rc).over U)
-        ((RingedSite.restrictComplex (ringedSite Rc) E U).X n)) :
+      {n : ℤ | ¬ IsZero ((AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) E U).X n)}.Finite ∧
+      ∀ n : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand ((ringedSite Rc).over U)
+        ((AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) E U).X n)) :
     IsIso (strictlyPerfectHomComparison Rc E F) :=
   strictlyPerfectHomComparison_isIso_of_coversTop Rc E F
     (U := fun x : X => (h x).choose)
@@ -121,16 +121,16 @@ This is `strictlyPerfectHomComparison_isIso_of_locally` at the target
 `Stacks.SheafOfModules.derivedDual_eq`. -/
 def derivedDualQIso (E : CochainComplex (StructureSheafModules Rc) ℤ)
     (h : ∀ x : X, ∃ U : Opens X, x ∈ U ∧
-      {n : ℤ | ¬ IsZero ((RingedSite.restrictComplex (ringedSite Rc) E U).X n)}.Finite ∧
-      ∀ n : ℤ, RingedSite.IsFiniteFreeSummand ((ringedSite Rc).over U)
-        ((RingedSite.restrictComplex (ringedSite Rc) E U).X n)) :
+      {n : ℤ | ¬ IsZero ((AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) E U).X n)}.Finite ∧
+      ∀ n : ℤ, AlgebraicGeometry.RingedSite.IsFiniteFreeSummand ((ringedSite Rc).over U)
+        ((AlgebraicGeometry.RingedSite.restrictComplex (ringedSite Rc) E U).X n)) :
     derivedDual Rc (DerivedCategory.Q.obj E) ≅
-      DerivedCategory.Q.obj (RingedSite.sheafHomComplex (ringedSite Rc) E
-        (RingedSite.structureSheafComplex (ringedSite Rc))).obj :=
+      DerivedCategory.Q.obj (AlgebraicGeometry.RingedSite.sheafHomComplex (ringedSite Rc) E
+        (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc))).obj :=
   letI := strictlyPerfectHomComparison_isIso_of_locally Rc E
-    (RingedSite.structureSheafComplex (ringedSite Rc)) h
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)) h
   (asIso (strictlyPerfectHomComparison Rc E
-    (RingedSite.structureSheafComplex (ringedSite Rc)))).symm
+    (AlgebraicGeometry.RingedSite.structureSheafComplex (ringedSite Rc)))).symm
 
 end Stacks.SheafOfModules
 

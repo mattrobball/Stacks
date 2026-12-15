@@ -134,87 +134,87 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-! ### The counit of sheafification -/
 
 /-- The counit of sheafification is natural. -/
-theorem sheafifyCounit_naturality {G H : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)} (g : G ⟶ H) :
-    (sheafify 𝒪 h𝒪).map g.val ≫ (sheafifyValIso 𝒪 h𝒪 H).hom = (sheafifyValIso 𝒪 h𝒪 G).hom ≫ g :=
+theorem sheafifyCounit_naturality {G H : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)} (g : G ⟶ H) :
+    (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val ≫ (sheafifyValIso 𝒪 h𝒪 H).hom = (sheafifyValIso 𝒪 h𝒪 G).hom ≫ g :=
   (Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).hom.naturality g
 
 /-- **The right triangle identity**: the sheafification unit at the underlying presheaf of a
 sheaf, followed by the counit, is the identity. -/
-theorem toSheafify_comp_sheafifyCounit_val (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
-    toSheafify 𝒪 h𝒪 F.val ≫ (sheafifyValIso 𝒪 h𝒪 F).hom.val = 𝟙 F.val :=
+theorem toSheafify_comp_sheafifyCounit_val (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
+    Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 F.val ≫ (sheafifyValIso 𝒪 h𝒪 F).hom.val = 𝟙 F.val :=
   (sheafifyAdjunction 𝒪 h𝒪).right_triangle_components F
 
 /-- **The left triangle identity**: the sheafification of the unit at a presheaf, followed by the
 counit at its sheafification, is the identity. -/
 theorem map_toSheafify_comp_sheafifyCounit
-    (P : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) :
-    (sheafify 𝒪 h𝒪).map (toSheafify 𝒪 h𝒪 P) ≫
-        (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom = 𝟙 ((sheafify 𝒪 h𝒪).obj P) :=
+    (P : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj) :
+    (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P) ≫
+        (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom = 𝟙 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P) :=
   (sheafifyAdjunction 𝒪 h𝒪).left_triangle_components P
 
 /-- `Stacks.SectionTensorFormula.sheafifyIsoTensorObj` unfolded: the comparison of the
 sheafified sectionwise tensor product with the localized monoidal product is the inverse
 tensorator of sheafification followed by the two counits. True by `rfl`, the whole point being
 that both sides are written in one spelling. -/
-theorem sheafifyIsoTensorObj_hom_eq (F G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
+theorem sheafifyIsoTensorObj_hom_eq (F G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
     (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom =
-      Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
+      Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
         ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G).hom) := rfl
 
 /-- **The inverse tensorator of sheafification against the right unitor.** This is Mathlib's
 `Functor.OplaxMonoidal.right_unitality_hom` at `sheafify 𝒪 h𝒪`, with the whiskered
 `Functor.OplaxMonoidal.η` deleted: the monoidal structure on sheaves of modules is a localization
 with `ε = Iso.refl`, so that `η` is the identity. -/
-theorem δ_comp_rightUnitor_hom (P : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj) :
-    Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) P
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-        (ρ_ ((sheafify 𝒪 h𝒪).obj P)).hom = (sheafify 𝒪 h𝒪).map (ρ_ P).hom :=
-  calc Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) P
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-        (ρ_ ((sheafify 𝒪 h𝒪).obj P)).hom
-      = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) P
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-          𝟙 ((sheafify 𝒪 h𝒪).obj P ⊗
-              𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) ≫
-            (ρ_ ((sheafify 𝒪 h𝒪).obj P)).hom :=
-        (whisker_eq _ (Category.id_comp (ρ_ ((sheafify 𝒪 h𝒪).obj P)).hom)).symm
-    _ = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) P
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-          ((sheafify 𝒪 h𝒪).obj P ◁ Functor.OplaxMonoidal.η (sheafify 𝒪 h𝒪)) ≫
-            (ρ_ ((sheafify 𝒪 h𝒪).obj P)).hom :=
+theorem δ_comp_rightUnitor_hom (P : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj) :
+    Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) P
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+        (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom = (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (ρ_ P).hom :=
+  calc Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) P
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+        (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom
+      = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) P
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+          𝟙 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P ⊗
+              𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) ≫
+            (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom :=
+        (whisker_eq _ (Category.id_comp (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom)).symm
+    _ = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) P
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P ◁ Functor.OplaxMonoidal.η (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪)) ≫
+            (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom :=
         whisker_eq _ (eq_whisker (MonoidalCategory.whiskerLeft_id
-          ((sheafify 𝒪 h𝒪).obj P) (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)))).symm
-            (ρ_ ((sheafify 𝒪 h𝒪).obj P)).hom)
-    _ = (sheafify 𝒪 h𝒪).map (ρ_ P).hom :=
-        Functor.OplaxMonoidal.right_unitality_hom (sheafify 𝒪 h𝒪) P
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P) (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)))).symm
+            (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom)
+    _ = (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (ρ_ P).hom :=
+        Functor.OplaxMonoidal.right_unitality_hom (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) P
 
 /-- **The inverse of the sheafification counit on underlying presheaves is the sheafification
 unit.** Both are maps `F.val ⟶ ((sheafify 𝒪 h𝒪).obj F.val).val`, and the two triangle identities
 of the adjunction identify them. -/
-theorem sheafifyCounit_inv_val (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) :
-    ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app F).inv.val = toSheafify 𝒪 h𝒪 F.val :=
+theorem sheafifyCounit_inv_val (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
+    ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app F).inv.val = Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 F.val :=
   have hiv : (sheafifyValIso 𝒪 h𝒪 F).hom.val ≫
       ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app F).inv.val =
-      𝟙 ((sheafify 𝒪 h𝒪).obj F.val).val :=
+      𝟙 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val).val :=
     congrArg SheafOfModules.Hom.val
       ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app F).hom_inv_id
   ((Category.id_comp _).symm.trans
       (eq_whisker (toSheafify_comp_sheafifyCounit_val 𝒪 h𝒪 F).symm
         ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app F).inv.val)).trans
-    ((whisker_eq (toSheafify 𝒪 h𝒪 F.val) hiv).trans (Category.comp_id _))
+    ((whisker_eq (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 F.val) hiv).trans (Category.comp_id _))
 
 /-! ### Naturality in the second variable -/
 
 /-- The sheafification unit is natural, on underlying presheaves. -/
-private theorem toSheafify_comp_map_val {P Q : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj}
+private theorem toSheafify_comp_map_val {P Q : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj}
     (g : P ⟶ Q) :
-    toSheafify 𝒪 h𝒪 P ≫ ((sheafify 𝒪 h𝒪).map g).val = g ≫ toSheafify 𝒪 h𝒪 Q :=
+    Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P ≫ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g).val = g ≫ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 Q :=
   ((sheafifyAdjunction 𝒪 h𝒪).unit.naturality g).symm
 
 section Right
 
-variable (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
-  {G H : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
+variable (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
+  {G H : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
 
 /-- **Naturality of `sheafifyIsoTensorObj` in its second variable**, which is the sheaf-level
 half of the naturality of the comparison on sections. It is the naturality of the tensorator
@@ -222,29 +222,29 @@ together with the naturality of the counit; no coherence of the localized monoid
 used. -/
 theorem sheafifyIsoTensorObj_hom_whiskerLeft (g : G ⟶ H) :
     (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom ≫ F ◁ g =
-      (sheafify 𝒪 h𝒪).map (F.val ◁ g.val) ≫
+      (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ g.val) ≫
         (sheafifyIsoTensorObj 𝒪 h𝒪 F H).hom := by
   have hmid : ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G).hom) ≫ F ◁ g =
-      ((sheafify 𝒪 h𝒪).obj F.val ◁ (sheafify 𝒪 h𝒪).map g.val) ≫
+      ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val ◁ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val) ≫
         ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 H).hom) := by
     rw [tensorHom_comp_whiskerLeft, whiskerLeft_comp_tensorHom, sheafifyCounit_naturality]
-  exact calc Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
+  exact calc Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
           ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 G).hom) ≫ F ◁ g
-      = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
-          ((sheafify 𝒪 h𝒪).obj F.val ◁ (sheafify 𝒪 h𝒪).map g.val) ≫
+      = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val ◁ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val) ≫
             ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 H).hom) :=
-        whisker_eq (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val) hmid
-    _ = (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val G.val ≫
-          ((sheafify 𝒪 h𝒪).obj F.val ◁ (sheafify 𝒪 h𝒪).map g.val)) ≫
+        whisker_eq (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val) hmid
+    _ = (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val G.val ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val ◁ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map g.val)) ≫
             ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 H).hom) :=
         (Category.assoc _ _ _).symm
-    _ = ((sheafify 𝒪 h𝒪).map (F.val ◁ g.val) ≫
-          Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val H.val) ≫
+    _ = ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ g.val) ≫
+          Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val H.val) ≫
             ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 H).hom) :=
-        eq_whisker (Functor.OplaxMonoidal.δ_natural_right (sheafify 𝒪 h𝒪) F.val g.val)
+        eq_whisker (Functor.OplaxMonoidal.δ_natural_right (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val g.val)
           ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 H).hom)
-    _ = (sheafify 𝒪 h𝒪).map (F.val ◁ g.val) ≫
-          Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val H.val ≫
+    _ = (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ g.val) ≫
+          Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val H.val ≫
             ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 H).hom) := Category.assoc _ _ _
 
 /-- **Naturality of the section comparison in its second variable.** -/
@@ -252,10 +252,10 @@ theorem toTensorSection_comp_whiskerLeft_val (g : G ⟶ H) :
     toTensorSection 𝒪 h𝒪 F G ≫ (F ◁ g).val =
       (F.val ◁ g.val) ≫ toTensorSection 𝒪 h𝒪 F H :=
   have hstep : (sheafifyIsoTensorObj 𝒪 h𝒪 F G).hom.val ≫ (F ◁ g).val =
-      ((sheafify 𝒪 h𝒪).map (F.val ◁ g.val)).val ≫
+      ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ g.val)).val ≫
         (sheafifyIsoTensorObj 𝒪 h𝒪 F H).hom.val :=
     congrArg SheafOfModules.Hom.val (sheafifyIsoTensorObj_hom_whiskerLeft 𝒪 h𝒪 F g)
-  (whisker_eq (toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) hstep).trans
+  (whisker_eq (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ G.val)) hstep).trans
     (eq_whisker (toSheafify_comp_map_val 𝒪 h𝒪 (F.val ◁ g.val))
       (sheafifyIsoTensorObj 𝒪 h𝒪 F H).hom.val)
 
@@ -265,59 +265,59 @@ end Right
 
 section Sheafify
 
-variable (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
-  (P : PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)
+variable (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
+  (P : PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)
 
 /-- **`sheafifyIsoTensorObj` against a sheafified second variable.** The left triangle
 identity collapses the second counit, leaving a whiskering. -/
 theorem map_whiskerLeft_toSheafify_comp_sheafifyIsoTensorObj_hom :
-    (sheafify 𝒪 h𝒪).map (F.val ◁ toSheafify 𝒪 h𝒪 P) ≫
-        (sheafifyIsoTensorObj 𝒪 h𝒪 F ((sheafify 𝒪 h𝒪).obj P)).hom =
-      Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P ≫
-        ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj P) :=
-  have hmid : ((sheafify 𝒪 h𝒪).obj F.val ◁ (sheafify 𝒪 h𝒪).map (toSheafify 𝒪 h𝒪 P)) ≫
-      ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom) =
-      (sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj P :=
+    (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P) ≫
+        (sheafifyIsoTensorObj 𝒪 h𝒪 F ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom =
+      Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P ≫
+        ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P) :=
+  have hmid : ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val ◁ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P)) ≫
+      ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom) =
+      (sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P :=
     (whiskerLeft_comp_tensorHom _ _ _).trans
       ((congrArg ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ ·)
         (map_toSheafify_comp_sheafifyCounit 𝒪 h𝒪 P)).trans (tensorHom_id _ _))
-  calc (sheafify 𝒪 h𝒪).map (F.val ◁ toSheafify 𝒪 h𝒪 P) ≫
-          Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val ((sheafify 𝒪 h𝒪).obj P).val ≫
-            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom)
-      = ((sheafify 𝒪 h𝒪).map (F.val ◁ toSheafify 𝒪 h𝒪 P) ≫
-          Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val ((sheafify 𝒪 h𝒪).obj P).val) ≫
-            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom) :=
+  calc (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P) ≫
+          Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P).val ≫
+            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom)
+      = ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P) ≫
+          Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P).val) ≫
+            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom) :=
         (Category.assoc _ _ _).symm
-    _ = (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P ≫
-          ((sheafify 𝒪 h𝒪).obj F.val ◁ (sheafify 𝒪 h𝒪).map (toSheafify 𝒪 h𝒪 P))) ≫
-            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom) :=
-        eq_whisker (Functor.OplaxMonoidal.δ_natural_right (sheafify 𝒪 h𝒪) F.val
-            (toSheafify 𝒪 h𝒪 P)).symm
-          ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom)
-    _ = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P ≫
-          ((sheafify 𝒪 h𝒪).obj F.val ◁ (sheafify 𝒪 h𝒪).map (toSheafify 𝒪 h𝒪 P)) ≫
-            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj P)).hom) :=
+    _ = (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val ◁ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P))) ≫
+            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom) :=
+        eq_whisker (Functor.OplaxMonoidal.δ_natural_right (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val
+            (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P)).symm
+          ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom)
+    _ = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P ≫
+          ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val ◁ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P)) ≫
+            ((sheafifyValIso 𝒪 h𝒪 F).hom ⊗ₘ (sheafifyValIso 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom) :=
         Category.assoc _ _ _
-    _ = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P ≫
-          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj P) :=
-        whisker_eq (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P) hmid
+    _ = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P ≫
+          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P) :=
+        whisker_eq (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P) hmid
 
 /-- **The section comparison against a sheafified second variable.** -/
 theorem toTensorSection_whiskerLeft_toSheafify :
-    (F.val ◁ toSheafify 𝒪 h𝒪 P) ≫ toTensorSection 𝒪 h𝒪 F ((sheafify 𝒪 h𝒪).obj P) =
-      toSheafify 𝒪 h𝒪 (F.val ⊗ P) ≫
-        (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P ≫
-          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj P)).val :=
-  have hstep : ((sheafify 𝒪 h𝒪).map (F.val ◁ toSheafify 𝒪 h𝒪 P)).val ≫
-        (sheafifyIsoTensorObj 𝒪 h𝒪 F ((sheafify 𝒪 h𝒪).obj P)).hom.val =
-      (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val P ≫
-        ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj P)).val :=
+    (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P) ≫ toTensorSection 𝒪 h𝒪 F ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P) =
+      Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ P) ≫
+        (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P ≫
+          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).val :=
+  have hstep : ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P)).val ≫
+        (sheafifyIsoTensorObj 𝒪 h𝒪 F ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom.val =
+      (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val P ≫
+        ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).val :=
     (SheafOfModules.comp_val _ _).symm.trans
       (congrArg SheafOfModules.Hom.val
         (map_whiskerLeft_toSheafify_comp_sheafifyIsoTensorObj_hom 𝒪 h𝒪 F P))
-  (eq_whisker (toSheafify_comp_map_val 𝒪 h𝒪 (F.val ◁ toSheafify 𝒪 h𝒪 P)).symm
-      (sheafifyIsoTensorObj 𝒪 h𝒪 F ((sheafify 𝒪 h𝒪).obj P)).hom.val).trans
-    (whisker_eq (toSheafify 𝒪 h𝒪 (F.val ⊗ P)) hstep)
+  (eq_whisker (toSheafify_comp_map_val 𝒪 h𝒪 (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 P)).symm
+      (sheafifyIsoTensorObj 𝒪 h𝒪 F ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj P)).hom.val).trans
+    (whisker_eq (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (F.val ⊗ P)) hstep)
 
 end Sheafify
 
@@ -325,45 +325,45 @@ end Sheafify
 
 section Unit
 
-variable (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-- The sheaf-level half of the value against the right unitor: naturality of the right unitor
 moves the counit past it, and `δ_comp_rightUnitor_hom` finishes. -/
 theorem δ_comp_whiskerRight_counit_comp_rightUnitor :
-    (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-        ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)))) ≫ (ρ_ F).hom =
-      (sheafify 𝒪 h𝒪).map (ρ_ F.val).hom ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
-  calc (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)))) ≫ (ρ_ F).hom
-      = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (sheafify 𝒪 h𝒪).obj
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) ≫ (ρ_ F).hom :=
+    (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+        ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)))) ≫ (ρ_ F).hom =
+      (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (ρ_ F.val).hom ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
+  calc (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)))) ≫ (ρ_ F).hom
+      = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+          ((sheafifyValIso 𝒪 h𝒪 F).hom ▷ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) ≫ (ρ_ F).hom :=
         Category.assoc _ _ _
-    _ = Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-          (ρ_ ((sheafify 𝒪 h𝒪).obj F.val)).hom ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
+    _ = Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+          (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val)).hom ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
         whisker_eq _ (MonoidalCategory.rightUnitor_naturality ((sheafifyValIso 𝒪 h𝒪 F).hom))
-    _ = (Functor.OplaxMonoidal.δ (sheafify 𝒪 h𝒪) F.val
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫
-          (ρ_ ((sheafify 𝒪 h𝒪).obj F.val)).hom) ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
+    _ = (Functor.OplaxMonoidal.δ (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) F.val
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫
+          (ρ_ ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj F.val)).hom) ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
         (Category.assoc _ _ _).symm
-    _ = (sheafify 𝒪 h𝒪).map (ρ_ F.val).hom ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
+    _ = (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (ρ_ F.val).hom ≫ (sheafifyValIso 𝒪 h𝒪 F).hom :=
         eq_whisker (δ_comp_rightUnitor_hom 𝒪 h𝒪 F.val) ((sheafifyValIso 𝒪 h𝒪 F).hom)
 
 /-- **The value of the section comparison against the right unitor.** -/
 theorem toTensorSection_unit_comp_rightUnitor_val :
-    (F.val ◁ toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) ≫
-        toTensorSection 𝒪 h𝒪 F (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) ≫
+    (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) ≫
+        toTensorSection 𝒪 h𝒪 F (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) ≫
           (ρ_ F).hom.val = (ρ_ F.val).hom :=
   (eq_whisker (toTensorSection_whiskerLeft_toSheafify 𝒪 h𝒪 F
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) (ρ_ F).hom.val).trans
-    ((whisker_eq (toSheafify 𝒪 h𝒪
-          (F.val ⊗ 𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)))
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) (ρ_ F).hom.val).trans
+    ((whisker_eq (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪
+          (F.val ⊗ 𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)))
         (congrArg SheafOfModules.Hom.val
           (δ_comp_whiskerRight_counit_comp_rightUnitor 𝒪 h𝒪 F))).trans
       ((eq_whisker (toSheafify_comp_map_val 𝒪 h𝒪 (ρ_ F.val).hom)
@@ -377,22 +377,22 @@ end Unit
 
 section MulRight
 
-variable (F : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
+variable (F : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
 
 /-- **The inverse right unitor of `SheafOfModules` on underlying presheaves.** -/
 theorem rightUnitor_inv_val_eq :
     (ρ_ F).inv.val =
       (ρ_ F.val).inv ≫
-        (F.val ◁ toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) ≫
-          toTensorSection 𝒪 h𝒪 F (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) :=
+        (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) ≫
+          toTensorSection 𝒪 h𝒪 F (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) :=
   have h1 : (ρ_ F.val).inv ≫
-      (F.val ◁ toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) ≫
-        toTensorSection 𝒪 h𝒪 F (𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))) ≫
+      (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) ≫
+        toTensorSection 𝒪 h𝒪 F (𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))) ≫
           (ρ_ F).hom.val = 𝟙 F.val :=
     (whisker_eq (ρ_ F.val).inv
       (toTensorSection_unit_comp_rightUnitor_val 𝒪 h𝒪 F)).trans (ρ_ F.val).inv_hom_id
   have hinv : (ρ_ F).hom.val ≫ (ρ_ F).inv.val =
-      𝟙 (F ⊗ 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))).val :=
+      𝟙 (F ⊗ 𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))).val :=
     congrArg SheafOfModules.Hom.val (ρ_ F).hom_inv_id
   (((Category.comp_id _).symm.trans (whisker_eq _ hinv.symm)).trans
     ((eq_whisker h1 (ρ_ F).inv.val).trans (Category.id_comp (ρ_ F).inv.val))).symm
@@ -401,26 +401,26 @@ theorem rightUnitor_inv_val_eq :
 morphism `f` out of the monoidal unit is, on underlying presheaves, the inverse presheaf right
 unitor followed by tensoring on the left with `f` read through the sheafification unit, followed
 by the section comparison. -/
-theorem mulRight_val_eq {G : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)}
-    (f : 𝟙_ (SheafOfModules.{w} (structureSheaf 𝒪 h𝒪)) ⟶ G) :
+theorem mulRight_val_eq {G : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
+    (f : 𝟙_ (SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) ⟶ G) :
     ((ρ_ F).inv ≫ F ◁ f).val =
       (ρ_ F.val).inv ≫
-        (F.val ◁ (toSheafify 𝒪 h𝒪
-            (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫ f.val)) ≫
+        (F.val ◁ (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪
+            (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫ f.val)) ≫
           toTensorSection 𝒪 h𝒪 F G :=
-  have hlast : (F.val ◁ toSheafify 𝒪 h𝒪
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) ≫
+  have hlast : (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) ≫
         (F.val ◁ f.val) ≫ toTensorSection 𝒪 h𝒪 F G =
-      (F.val ◁ (toSheafify 𝒪 h𝒪
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)) ≫ f.val)) ≫
+      (F.val ◁ (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)) ≫ f.val)) ≫
         toTensorSection 𝒪 h𝒪 F G :=
     eq_whisker (MonoidalCategory.whiskerLeft_comp F.val
-      (toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj))) f.val).symm
+      (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj))) f.val).symm
         (toTensorSection 𝒪 h𝒪 F G)
   (eq_whisker (rightUnitor_inv_val_eq 𝒪 h𝒪 F) (F ◁ f).val).trans
     (whisker_eq (ρ_ F.val).inv
-      ((whisker_eq (F.val ◁ toSheafify 𝒪 h𝒪
-          (𝟙_ (PresheafOfModules.{w} (structureSheaf 𝒪 h𝒪).obj)))
+      ((whisker_eq (F.val ◁ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪
+          (𝟙_ (PresheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪).obj)))
         (toTensorSection_comp_whiskerLeft_val 𝒪 h𝒪 F f)).trans hlast))
 
 end MulRight
@@ -447,9 +447,9 @@ variable {X : Scheme.{u}}
 is the sheafification of the presheaf unit, whose sections over `U` are `Γ(X, U)`; this is the
 image of `1` under the sheafification unit. -/
 def monoidalUnitSection (X : Scheme.{u}) (U : X.Opens) : Γ(𝟙_ X.Modules, U) :=
-  (toSheafify X.presheaf (schemeSheafCondition X)
+  (Stacks.SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X)
     (𝟙_ (PresheafOfModules.{u}
-      (structureSheaf X.presheaf (schemeSheafCondition X)).obj))).app (op U) (1 : Γ(X, U))
+      (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj))).app (op U) (1 : Γ(X, U))
 
 /-- **The product of a section with a global section is the sectionwise tensor product.**
 `Stacks.TensorSectionNonvanishing.mulSec F f m` — the section of `F ⊗ G` obtained by multiplying
@@ -465,9 +465,9 @@ theorem mulSec_eq_tensorSection (F G : X.Modules) (f : 𝟙_ X.Modules ⟶ G) {U
       tensorSection F G m (f.app U (monoidalUnitSection X U)) :=
   have hval : Stacks.TensorSectionNonvanishing.mulSec F f m =
       (toTensorSection X.presheaf (schemeSheafCondition X) F G).app (op U)
-        (((forgetFun X).obj F ◁ (toSheafify X.presheaf (schemeSheafCondition X)
+        (((forgetFun X).obj F ◁ (Stacks.SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X)
           (𝟙_ (PresheafOfModules.{u}
-            (structureSheaf X.presheaf (schemeSheafCondition X)).obj)) ≫ f.val)).app (op U)
+            (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj)) ≫ f.val)).app (op U)
           ((ρ_ ((forgetFun X).obj F)).inv.app (op U) m)) :=
     congrArg
       (fun α : (forgetFun X).obj F ⟶ (forgetFun X).obj (F ⊗ G) => α.app (op U) m)
@@ -478,9 +478,9 @@ theorem mulSec_eq_tensorSection (F G : X.Modules) (f : 𝟙_ X.Modules ⟶ G) {U
   hval.trans (congrArg
     (fun t : TensorProduct Γ(X, U) Γ(F, U) Γ(X, U) =>
       (toTensorSection X.presheaf (schemeSheafCondition X) F G).app (op U)
-        (((forgetFun X).obj F ◁ (toSheafify X.presheaf (schemeSheafCondition X)
+        (((forgetFun X).obj F ◁ (Stacks.SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X)
           (𝟙_ (PresheafOfModules.{u}
-            (structureSheaf X.presheaf (schemeSheafCondition X)).obj)) ≫ f.val)).app (op U) t))
+            (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj)) ≫ f.val)).app (op U) t))
     hrho)
 
 
@@ -490,14 +490,14 @@ natural and the structure sheaf's restriction maps are ring maps. -/
 theorem map_monoidalUnitSection {U V : X.Opens} (i : V ⟶ U) :
     (𝟙_ X.Modules).presheaf.map i.op (monoidalUnitSection X U) = monoidalUnitSection X V :=
   have hnat := PresheafOfModules.naturality_apply
-    (toSheafify X.presheaf (schemeSheafCondition X)
+    (Stacks.SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X)
       (𝟙_ (PresheafOfModules.{u}
-        (structureSheaf X.presheaf (schemeSheafCondition X)).obj))) i.op (1 : Γ(X, U))
+        (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj))) i.op (1 : Γ(X, U))
   hnat.symm.trans (congrArg
     (fun r : Γ(X, V) =>
-      (toSheafify X.presheaf (schemeSheafCondition X)
+      (Stacks.SheafOfModules.TensorSheafification.toSheafify X.presheaf (schemeSheafCondition X)
         (𝟙_ (PresheafOfModules.{u}
-          (structureSheaf X.presheaf (schemeSheafCondition X)).obj))).app (op V) r)
+          (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj))).app (op V) r)
     (map_one (CommRingCat.Hom.hom (X.presheaf.map i.op))))
 
 /-- **The global section carried by a morphism out of the monoidal unit** is the value of that
@@ -506,13 +506,13 @@ theorem globalSection_eq_app_monoidalUnitSection (G : X.Modules) (f : 𝟙_ X.Mo
     globalSection X G f = f.app ⊤ (monoidalUnitSection X ⊤) :=
   congrArg
     (fun α : (𝟙_ (PresheafOfModules.{u}
-          (structureSheaf X.presheaf (schemeSheafCondition X)).obj)) ⟶
-        ((sheafify X.presheaf (schemeSheafCondition X)).obj
+          (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj)) ⟶
+        ((Stacks.SheafOfModules.TensorSheafification.sheafify X.presheaf (schemeSheafCondition X)).obj
           (𝟙_ (PresheafOfModules.{u}
-            (structureSheaf X.presheaf (schemeSheafCondition X)).obj))).val =>
+            (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X)).obj))).val =>
       f.val.app (op ⊤) (α.app (op ⊤) (1 : Γ(X, ⊤))))
     (sheafifyCounit_inv_val X.presheaf (schemeSheafCondition X)
-      (_root_.SheafOfModules.unit (structureSheaf X.presheaf (schemeSheafCondition X))))
+      (_root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf X.presheaf (schemeSheafCondition X))))
 
 /-- The section of `G` over `U` carried by a morphism out of the monoidal unit is the restriction
 of its global section. -/

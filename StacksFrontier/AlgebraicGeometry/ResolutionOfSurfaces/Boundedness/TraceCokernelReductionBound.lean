@@ -54,12 +54,12 @@ public theorem isReductionToRationalSingularitiesPossible_of_smul_traceCokernel_
     (hi : Module.IsInjectiveHull i)
     (ωA : ModuleCat.{u} A) (hωA : Stacks.Duality.IsDualizingRingModule A ωA)
     (D : TraceCokernelDuality A E ωA) (d : A) (hd : d ≠ 0)
-    (hcoker : ∀ (X : Scheme.{u}) [IsNormal X] (f : X ⟶ Spec (.of A)), IsModification f →
+    (hcoker : ∀ (X : Scheme.{u}) [AlgebraicGeometry.IsNormal X] (f : X ⟶ Spec (.of A)), AlgebraicGeometry.IsModification f →
       ∀ z : ↥ωA ⧸ LinearMap.range (D.trace X f).hom, d • z = 0) :
-    IsReductionToRationalSingularitiesPossible A :=
+    AlgebraicGeometry.IsReductionToRationalSingularitiesPossible A :=
   isReductionToRationalSingularitiesPossible_of_smul_traceCokernel_eq_zero A hdim E i hi ωA hωA
     D d hd hcoker
-    (exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdim hd)
+    (AlgebraicGeometry.exists_uniform_bound_length_quotient_baseToZeroSchemeSections hdim hd)
 
 end Stacks.ResolutionOfSurfaces
 

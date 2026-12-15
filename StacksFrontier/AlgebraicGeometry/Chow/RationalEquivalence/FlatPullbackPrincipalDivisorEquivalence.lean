@@ -101,7 +101,7 @@ on `X`. -/
 @[stacks 02S1 "the case of a principal divisor on an integral target"]
 theorem isRationallyEquivalentToZero_of_coe_eq_flatPullback_principalDivisorCycle
     (C : ChowSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral Y] (f : X ⟶ Y)
+    (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y] (f : X ⟶ Y)
     [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
     (hf : AlgebraicGeometry.RelativeDimension f r) {k j : ℤ}
     (hY : schemeDeltaDimension C sY = (k : EInt)) {g : Y.functionField} (hg : g ≠ 0)
@@ -120,11 +120,11 @@ theorem isRationallyEquivalentToZero_of_coe_eq_flatPullback_principalDivisorCycl
   let dcyc : ∀ W : irreducibleComponents X,
       CycleGroup C ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ sX)
         (k + (r : ℤ) - 1) := fun W ↦
-    let : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+    let : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
       isIntegral_integralComponentAt _
     let := isDominant_subschemeι_integralComponentAt_comp f W
     principalDivisorCycle C _ (hdim W)
-      (dominantFunctionFieldMap
+      (AlgebraicGeometry.dominantFunctionFieldMap
         ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ f) g)
   -- The multiplicity of the component in the fundamental cycle of `X`.
   let mult : irreducibleComponents X → ℤ := fun W ↦
@@ -140,13 +140,13 @@ theorem isRationallyEquivalentToZero_of_coe_eq_flatPullback_principalDivisorCycl
     rw [range_subschemeι_integralComponentAt_genericPoint W]
   · -- Stacks 02RW on each component, with the multiplicity absorbed by the subgroup.
     intro W
-    let _ : IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
+    let _ : AlgebraicGeometry.IsIntegral (integralComponentAt W.property.1.genericPoint).subscheme :=
       isIntegral_integralComponentAt _
     let _ := isDominant_subschemeι_integralComponentAt_comp f W
     have _hNW : IsLocallyNoetherian (integralComponentAt W.property.1.genericPoint).subscheme :=
       LocallyOfFiniteType.isLocallyNoetherian
         ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ sX)
-    have hgne : dominantFunctionFieldMap
+    have hgne : AlgebraicGeometry.dominantFunctionFieldMap
         ((integralComponentAt W.property.1.genericPoint).subschemeι ≫ f) g ≠ 0 :=
       (map_ne_zero _).2 hg
     exact (rationalEquivalences C

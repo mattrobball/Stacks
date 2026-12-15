@@ -25,21 +25,23 @@ module map (`AlgebraicGeometry.Space.exists_finiteSchemeCover_of_algebraHom` doe
 * `AlgebraicGeometry.Space.exists_finiteSchemeCover_of_moduleHom`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
 /-- **A finite and finitely presented cover from a module map reaching the integral cover.**
 See the module documentation. -/
-theorem exists_finiteSchemeCover_of_moduleHom (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteSchemeCover_of_moduleHom (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     {Y : BigFppfOver B S hS} (π : yoneda.obj Y ⟶ X.obj) (hπint : IsIntegralHom B S hS π)
@@ -47,18 +49,18 @@ theorem exists_finiteSchemeCover_of_moduleHom (hZ : B.Contains (⊤_ Scheme.{u})
     (hUqc : IsQuasiCompactSpace B S hS U.toFunctor)
     (hUdense : Dense (Set.range (pointsMap B S hS U.toFunctor U.ι)))
     (hπUfin : IsFinite B S hS (pullback.fst U.ι π)) (hπUet : IsEtale B S hS (pullback.fst U.ι π))
-    {V : BigFppfOver B S hS} (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    {V : BigFppfOver B S hS} (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : yoneda.obj V ⟶ X.obj) (hp : IsEtale B S hS p) (hpsurj : IsSurjective B S hS p)
     (hfac : FactorsZariskiLocallyThrough B S hS p Y π) :
-    ∃ (Vs Us : SmallEtale B S hS X.obj) (_ : IsAffine (chartScheme Vs))
-      (_ : IsAffine (chartScheme Us))
+    ∃ (Vs Us : SmallEtale B S hS X.obj) (_ : AlgebraicGeometry.IsAffine (chartScheme Vs))
+      (_ : AlgebraicGeometry.IsAffine (chartScheme Us))
       (s : Finset ((pushforwardAlgebra B S hS (Over.mk (ObjectProperty.homMk π :
         (⟨yoneda.obj Y, isAlgebraicSpace_yoneda B S hS Y⟩ : AlgebraicSpaces B S hS) ⟶
           X))).right.obj.obj (op Vs)))
       (s' : Finset ((pushforwardAlgebra B S hS (Over.mk (ObjectProperty.homMk π :
         (⟨yoneda.obj Y, isAlgebraicSpace_yoneda B S hS Y⟩ : AlgebraicSpaces B S hS) ⟶
           X))).right.obj.obj (op Us))),
-      ∀ (G : SheafOfModules.{u} (structureRingSheaf B S hS X)), G.IsQuasicoherentOnSite →
+      ∀ (G : SheafOfModules.{u} (structureRingSheaf B S hS X)), (SheafOfModules.IsQuasicoherentOnSite G) →
         SheafOfModules.IsFinitePresentationOnSite G →
         ∀ γ : G ⟶ AlgebraSheaf.underlyingModule (pushforwardAlgebra B S hS
           (Over.mk (ObjectProperty.homMk π :
@@ -84,3 +86,4 @@ theorem exists_finiteSchemeCover_of_moduleHom (hZ : B.Contains (⊤_ Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

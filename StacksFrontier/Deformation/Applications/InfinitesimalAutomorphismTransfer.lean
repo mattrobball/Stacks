@@ -63,11 +63,12 @@ the comparison arrow is written out as a composite of three arrows.
 * [Stacks Project, Tag 07W6](https://stacks.math.columbia.edu/tag/07W6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uG vG uF vF
 
@@ -450,3 +451,4 @@ end Reduction
 end Deformation
 
 end
+end Stacks

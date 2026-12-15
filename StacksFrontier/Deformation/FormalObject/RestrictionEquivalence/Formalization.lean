@@ -19,6 +19,7 @@ the formal object of its truncation lifts, and the fact that the restriction of 
 to Artinian local algebras is cofibered in groupoids.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
@@ -26,7 +27,7 @@ namespace Deformation
 /-! ### Restricting a completion to Artinian local algebras -/
 
 section
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w uF vF
 
@@ -46,7 +47,7 @@ noncomputable def artinianTruncationIso
     (A : ArtinianLocalAlgCat.{u, v, w} Λ k) (n : ℕ)
     (hn : maximalIdeal A ^ (n + 1) = ⊥) :
     AdicTruncation.obj (artinianToComplete.obj A) n ≅ A :=
-  (_root_.Deformation.artinianTruncationIso A n (by
+  (Deformation.artinianTruncationIso A n (by
     change maximalIdeal A ^ (n + 1) = ⊥
     exact hn)).symm
 
@@ -61,7 +62,7 @@ theorem artinianTruncationIso_mk
     change maximalIdeal A ^ (n + 1) = ⊥
     exact hn
   have h : artinianAdicQuotient A n ≫ (artinianTruncationIso A n hn).hom = 𝟙 A :=
-    (_root_.Deformation.artinianTruncationIso A n hI).hom_inv_id
+    (Deformation.artinianTruncationIso A n hI).hom_inv_id
   exact congrArg (fun g : A ⟶ A => g.hom r) h
 
 /-- Two maps out of an adic truncation of an Artinian local algebra agree if they agree on
@@ -175,7 +176,7 @@ theorem formalBaseTransition_isIso
 
 /-- In a category cofibered in groupoids, a morphism lying over an isomorphism is an
 isomorphism. -/
-lemma _root_.Deformation.isIso_of_isCofiberedInGroupoids_of_base_isIso
+lemma _root_.Stacks.Deformation.isIso_of_isCofiberedInGroupoids_of_base_isIso
     {F : Type uF} [Category.{vF} F]
     {C : Type u} [Category.{v} C] {p : F ⥤ C}
     (hp : IsCofiberedInGroupoids p) {R S : C} {a b : F}
@@ -199,7 +200,7 @@ theorem formalTransition_isIso
   exact isIso_of_isCofiberedInGroupoids_of_base_isIso hp _ _ (X.snd.transition_lift n)
 
 /-- Once a power of the maximal ideal vanishes, so do all later powers. -/
-theorem _root_.Deformation.maximalIdeal_pow_succ_eq_bot_of_le
+theorem _root_.Stacks.Deformation.maximalIdeal_pow_succ_eq_bot_of_le
     (A : ArtinianLocalAlgCat.{u, v, w} Λ k) {n m : ℕ}
     (hnm : n ≤ m) (hn : maximalIdeal A ^ (n + 1) = ⊥) :
     maximalIdeal A ^ (m + 1) = ⊥ := by
@@ -210,7 +211,7 @@ theorem _root_.Deformation.maximalIdeal_pow_succ_eq_bot_of_le
 
 /-- When the `(n+1)`-st power of the maximal ideal vanishes, the canonical map to the
 `n`-th adic truncation is an isomorphism. -/
-theorem _root_.Deformation.artinianAdicQuotient_isIso
+theorem _root_.Stacks.Deformation.artinianAdicQuotient_isIso
     (A : ArtinianLocalAlgCat.{u, v, w} Λ k) (n : ℕ)
     (hn : maximalIdeal A ^ (n + 1) = ⊥) :
     IsIso (artinianAdicQuotient A n) := by
@@ -691,7 +692,7 @@ theorem restrictionPullback_isCofiberedInGroupoids
   let r := CategoricalPullback.π₁ artinianToComplete q
   have hq : IsCofiberedInGroupoids q :=
     formalObjectProjection_isCofiberedInGroupoids p hp
-  change r.op.IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids r.op)
   refine ⟨?_, ?_⟩
   · intro V U f X hX
     change Opposite.op (r.obj X.unop) = U at hX
@@ -699,7 +700,7 @@ theorem restrictionPullback_isCofiberedInGroupoids
     obtain ⟨Y, φ, hφ⟩ := restrictionPullback_exists_lift p hp f.unop X.unop rfl
     refine ⟨Opposite.op Y, φ.op, ?_⟩
     let := hφ
-    exact isHomLift_op r f.unop φ
+    exact CategoryTheory.isHomLift_op r f.unop φ
   · intro X Y Z φ ψ f hcomp
     let X' := X.unop
     let Y' := Y.unop
@@ -759,3 +760,4 @@ end
 end Deformation
 
 end
+end Stacks

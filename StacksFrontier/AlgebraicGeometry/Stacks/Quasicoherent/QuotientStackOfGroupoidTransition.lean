@@ -22,15 +22,17 @@ groupoid; hence the functor is essentially surjective.
 * [Stacks Project, Tag 06WT](https://stacks.math.columbia.edu/tag/06WT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- A chart section restricted along a morphism of charts into a square refining it. -/
 theorem modulePullbackChartSection_restrict {X Y : AlgebraicSpaces C S hS} (f : X ⟶ Y)
@@ -52,7 +54,7 @@ theorem modulePullback_hom_ext_of_affine_chartSection {X Y Y' : AlgebraicSpaces 
     (f : X ⟶ Y) (g' : X ⟶ Y') (M : Modules.{u, u} C S hS Y.obj Y.property)
     (N : Modules.{u, u} C S hS X.obj X.property) (u v : (modulePullback C S hS f).obj M ⟶ N)
     (h : ∀ e : ChartDiagram C S hS X.obj Y.obj f.hom, HasAffineChartDiagram C S hS g' e.U →
-      IsAffine ((BigFppfOver.toScheme C S hS).obj e.V.obj.left) → ∀ s : M.val.obj (op e.V),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj e.V.obj.left) → ∀ s : M.val.obj (op e.V),
         u.val.app (op e.U) (modulePullbackChartSection C S hS f M e s) =
           v.val.app (op e.U) (modulePullbackChartSection C S hS f M e s)) : u = v := by
   refine modulePullback_hom_ext_of_chartSection C S hS f M N u v fun e s => ?_
@@ -60,7 +62,7 @@ theorem modulePullback_hom_ext_of_affine_chartSection {X Y Y' : AlgebraicSpaces 
     ∃ (V₀ : SmallEtale C S hS Y.obj) (ι : V₀ ⟶ e.V)
       (g : (SmallEtale.toOver C S hS X.obj).obj Z ⟶ (SmallEtale.toOver C S hS Y.obj).obj V₀)
       (hg : Z.obj.hom ≫ f.hom = yoneda.map g ≫ V₀.obj.hom),
-      HasAffineChartDiagram C S hS g' Z ∧ IsAffine ((BigFppfOver.toScheme C S hS).obj V₀.obj.left) ∧
+      HasAffineChartDiagram C S hS g' Z ∧ AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme C S hS).obj V₀.obj.left) ∧
         (SmallEtale.toOver C S hS X.obj).map i ≫ e.g = g ≫ (SmallEtale.toOver C S hS Y.obj).map ι)
   have hR : R ∈ SmallEtale.topology C S hS X.obj e.U := by
     refine smallEtale_sieve_of_pointwise_covering C S hS X.obj e.U R fun z => ?_
@@ -74,7 +76,7 @@ theorem modulePullback_hom_ext_of_affine_chartSection {X Y Y' : AlgebraicSpaces 
     · rw [Functor.map_comp, Category.assoc, hp', ← Category.assoc]
       exact congrArg (· ≫ f.hom) (CostructuredArrow.w ι'.hom).symm
     · rw [Functor.map_comp, Category.assoc, Category.assoc, hsq]
-    · rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw₀, hw'1]
+    · rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw₀, hw'1]
   refine Stacks.SheafOfModules.ChangeOfRings.sections_ext N hR ?_
   rintro Z' i ⟨Z, j, i', ⟨V₀, ι, g, hg, hZ, hV₀, hsq⟩, rfl⟩
   refine Stacks.SheafOfModules.ChangeOfRings.map_comp_eq_of_map_eq N i' j ?_
@@ -90,15 +92,16 @@ theorem modulePullback_hom_ext_of_affine_chartSection {X Y Y' : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (M : Space.QuasicoherentModule C S hS G)
 
 /-- **The target comparison on chart sections**: over a square of affine charts over `t`, the
 section `c_t(t^*ψ(t^*x))` read in `Γ(V, (s ∘ v)^*𝒢)` is `α(t^*x)` read on `V`. -/
 theorem pointEval_targetComparison_chartSection (V : Space.SmallEtale C S hS G.arrows.obj)
-    (hV : IsAffine ((Space.SmallEtale.toOver C S hS G.arrows.obj ⋙
+    (hV : AlgebraicGeometry.IsAffine ((Space.SmallEtale.toOver C S hS G.arrows.obj ⋙
       BigFppfOver.toScheme C S hS).obj V)) (W : Space.AffineEtale C S hS G.objects.obj)
     (k : (Space.SmallEtale.toOver C S hS G.arrows.obj).obj V ⟶
       (Space.SmallEtale.toOver C S hS G.objects.obj).obj W.obj)
@@ -201,8 +204,9 @@ def quotientStackToGroupoidObjHom :
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Space.QuasicoherentModule
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS} {G : GroupoidInAlgebraicSpaces C S hS A}
 
 /-- A morphism of quasi-coherent modules on a groupoid whose underlying morphism of modules is an
@@ -217,8 +221,9 @@ theorem isIso_of_isIso_hom {M N : QuasicoherentModule C S hS G} (f : M ⟶ N) [I
 end AlgebraicGeometry.Space.QuasicoherentModule
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (M : Space.QuasicoherentModule C S hS G)
 
@@ -241,3 +246,4 @@ instance : (quotientStackToGroupoid G).EssSurj :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

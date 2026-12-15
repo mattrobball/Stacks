@@ -29,9 +29,10 @@ Conversely the quotient by a monic polynomial of degree `d` is free of rank `d`.
   `monicOfCoeffs c` is finite locally free of rank `d`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Polynomial
+open _root_.Polynomial
 
 universe u v
 
@@ -300,3 +301,4 @@ end Quotient
 end Polynomial
 
 end
+end Stacks

@@ -62,10 +62,11 @@ than `have` because `Pretriangulated` carries data.
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.Functor CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.ObjectProperty
 open StacksDraft.DerivedModel
 
 universe uA v u u' v' w
@@ -92,7 +93,7 @@ exists by `Stacks.Injectives.hasDerivedCategory_of_isGrothendieckAbelian`. For a
 use `isIso_of_isIso_app_single_anyModel`. -/
 theorem isIso_of_isIso_app_single [HasDerivedCategory.{v} A]
     {ι : Type v} (S : ι → A) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{v} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{v} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     {F G : DerivedCategory A ⥤ D'}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
@@ -119,7 +120,7 @@ universe of `D(A)` is above the universe `v` indexing its direct sums. It does n
 [Stacks, Tag 079Q] model is, and there the previous statement applies. -/
 theorem isIso_of_isIso_app_single_anyModel [h : HasDerivedCategory.{w} A]
     {ι : Type v} (S : ι → A) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{v} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{v} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     {F G : DerivedCategory A ⥤ D'}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
@@ -156,7 +157,7 @@ theorem isIso_of_isIso_app_single_anyModel [h : HasDerivedCategory.{w} A]
 at an arbitrary chosen model. -/
 def natIsoOfIsIsoAppSingle [h : HasDerivedCategory.{w} A]
     {ι : Type v} (S : ι → A) [∀ i, Projective (S i)]
-    (hcomp : ∀ i, IsCompactObject.{v} (S i))
+    (hcomp : ∀ i, CategoryTheory.IsCompactObject.{v} (S i))
     (hS : (ObjectProperty.ofObj S).IsSeparating)
     {F G : DerivedCategory A ⥤ D'}
     [F.CommShift ℤ] [G.CommShift ℤ] [F.IsTriangulated] [G.IsTriangulated]
@@ -172,3 +173,4 @@ end ProjectiveSeparators
 end StacksDraft.CompactDevissage
 
 end
+end Stacks

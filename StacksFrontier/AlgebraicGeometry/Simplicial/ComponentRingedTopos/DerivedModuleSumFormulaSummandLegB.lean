@@ -29,9 +29,10 @@ formula are the canonical maps.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 
 universe u
@@ -71,3 +72,4 @@ theorem derivedModuleSumFormulaSummand_of_legEqB
 end CategoryTheory.CocontinuousSimplicialSite
 
 end
+end Stacks

@@ -70,16 +70,18 @@ two readings is `CategoryTheory.Subfunctor.fromPreimage_ι`.
 * [Stacks Project, Tag 0607](https://stacks.math.columbia.edu/tag/0607)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Order
 
@@ -100,14 +102,14 @@ theorem definingIdealAt_top (X : AlgebraicSpaces B S hS)
 the kernel ideal sheaf of its chart-level closed immersion.** -/
 theorem definingIdealAt_eq_ker_ideal_top (Z : ClosedSubspaces B S hS X.obj)
     (V : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
     definingIdealAt B S hS X Z (op V) =
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)).ker.ideal
-        ⟨⊤, isAffineOpen_top _⟩ := by
+        ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ := by
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)) :=
     Z.property.2.property V.obj.hom _ _ (Z.property.2.rep.isPullback V.obj.hom)
-  rw [definingIdealAt_eq_ker B S hS X Z V, Scheme.Γ_map_op, Scheme.Hom.ker_apply]
+  rw [definingIdealAt_eq_ker B S hS X Z V, AlgebraicGeometry.Scheme.Γ_map_op, AlgebraicGeometry.Scheme.Hom.ker_apply]
   exact rfl
 
 variable (Z N : ClosedSubspaces B S hS X.obj)
@@ -121,11 +123,11 @@ theorem definingIdealAt_eq_pow_of_ker_eq_ker_pow {n : ℕ}
       ((BigFppfOver.toScheme B S hS).map (N.property.2.rep.snd V.obj.hom)).ker =
         ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)).ker ^ (n + 1))
     (V : SmallEtale B S hS X.obj)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)] :
     definingIdealAt B S hS X N (op V) = definingIdealAt B S hS X Z (op V) ^ (n + 1) := by
   rw [definingIdealAt_eq_ker_ideal_top B S hS N V,
     definingIdealAt_eq_ker_ideal_top B S hS Z V, hN V,
-    Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
   rfl
 
 /-- **A closed subspace is contained in each of its infinitesimal neighbourhoods.** -/
@@ -135,7 +137,7 @@ theorem le_of_ker_eq_ker_pow {n : ℕ}
         ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd V.obj.hom)).ker ^ (n + 1)) :
     Z.val ≤ N.val := by
   refine le_of_forall_definingIdealAt_le B S hS X Z N fun V hV => ?_
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   rw [definingIdealAt_eq_pow_of_ker_eq_ker_pow B S hS Z N hN V]
   exact Ideal.pow_le_self (by simp)
 
@@ -155,8 +157,8 @@ theorem definingIdealAt_preimage_pow_eq_bot {n : ℕ}
     exists_affine_chartDiagram_ofArrows B S hS (subspaceInclusion B S hS X N) V
   refine definingIdealAt_pow_eq_bot_of_ofArrows B S hS
     (⟨N.val.toFunctor, N.property.1⟩ : AlgebraicSpaces B S hS) _ n V W a hcov fun i => ?_
-  have hVa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
-  have hUa : IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
+  have hVa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).V.obj.left) := hVaff i
+  have hUa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (d i).U.obj.left) := by
     rw [hdU i]; exact hWaff i
   have hZside := definingIdealAt_preimage_eq_map B S hS
     (subspaceInclusion B S hS X N) Z (d i).V (d i).U (d i).g (d i).comm.symm
@@ -180,10 +182,10 @@ theorem definingIdealAt_preimage_pow_eq_bot {n : ℕ}
   exact hmp.symm.trans hNbot'
 
 /-- **The support of the kernel ideal sheaf of a closed immersion is its range.** -/
-private theorem coe_support_ker_eq_range {X Y : Scheme}
+private theorem coe_support_ker_eq_range {X Y : AlgebraicGeometry.Scheme}
     (f : X ⟶ Y) [_root_.AlgebraicGeometry.IsClosedImmersion f] :
     ((f.ker.support : TopologicalSpace.Closeds Y) : Set Y) = Set.range f := by
-  rw [Scheme.Hom.support_ker]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker]
   exact f.isClosedEmbedding.isClosed_range.closure_eq
 
 /-- **Surjectivity on points passes from a composite to its second factor.** -/
@@ -219,7 +221,7 @@ theorem surjective_pointsMap_of_ker_eq_ker_pow {n : ℕ}
   have hkey : Set.range ((BigFppfOver.toScheme B S hS).map (N.property.2.rep.snd φ)) =
       Set.range ((BigFppfOver.toScheme B S hS).map (Z.property.2.rep.snd φ)) := by
     rw [← coe_support_ker_eq_range, ← coe_support_ker_eq_range, hNV,
-      Scheme.IdealSheafData.support_pow_succ]
+      AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ]
   have hw : (Z.property.2.rep.fst φ ≫ ζ) ≫ N.val.ι = yoneda.map (Z.property.2.rep.snd φ) ≫ φ := by
     rw [Category.assoc, hζ]
     exact Z.property.2.rep.w φ
@@ -361,3 +363,4 @@ end Universal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

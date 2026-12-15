@@ -52,16 +52,18 @@ is an isomorphism, stated as: a total ring of fractions of `B` is already the lo
 * [Stacks Project, Tag 0BB1](https://stacks.math.columbia.edu/tag/0BB1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Regular sections over an affine chart -/
 
@@ -69,7 +71,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 algebraic space the regular sections of the structure sheaf are exactly the nonzerodivisors of
 the ring of sections. -/
 theorem regularSections_eq_nonZeroDivisors (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-    (U : SmallEtale B S hS F) (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (U : SmallEtale B S hS F) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     regularSections B S hS F U = ((structurePresheaf B S hS F).obj (op U))⁰ :=
   Submonoid.ext fun s => isRegularSection_iff_mem_nonZeroDivisors B S hS F U hU s
 
@@ -110,7 +112,7 @@ theorem finite_irreducibleComponents_chartScheme {F : (BigFppfOver B S hS)ᵒᵖ
 sections of the structure sheaf over an affine étale chart has finitely many minimal primes. -/
 theorem finite_minimalPrimes_chartSections {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS F) (U : SmallEtale B S hS F)
-    (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     (minimalPrimes ((structurePresheaf B S hS F).obj (op U))).Finite :=
   have := hU
   finite_minimalPrimes_appTop (smallEtaleScheme B S hS F U)
@@ -122,13 +124,13 @@ minimal prime of that ring. -/
 theorem exists_mem_minimalPrimes_chartSections_of_notMem_nonZeroDivisors
     (X : AlgebraicSpaces B S hS)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
-    (U : SmallEtale B S hS X.obj) (hU : IsAffine (smallEtaleScheme B S hS X.obj U))
+    (U : SmallEtale B S hS X.obj) (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U))
     (a : (structurePresheaf B S hS X.obj).obj (op U))
     (ha : a ∉ ((structurePresheaf B S hS X.obj).obj (op U))⁰) :
     ∃ q ∈ minimalPrimes ((structurePresheaf B S hS X.obj).obj (op U)), a ∈ q :=
   have := hU
   exists_mem_minimalPrimes_of_notMem_nonZeroDivisors (X := smallEtaleScheme B S hS X.obj U) ⊤
-    (isAffineOpen_top _) (schemeWeaklyAssociatedPoints_chartScheme_subset_genericPoints
+    (AlgebraicGeometry.isAffineOpen_top _) (schemeWeaklyAssociatedPoints_chartScheme_subset_genericPoints
       B S hS X hwa U) a ha
 
 /-! ### The comparison `Q(A) ⊗_A B = Q(B)` on affine charts -/
@@ -137,19 +139,19 @@ theorem exists_mem_minimalPrimes_chartSections_of_notMem_nonZeroDivisors
 affine chart below it.** -/
 theorem algebraEtale_chartSections {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U V : SmallEtale B S hS F} (f : V ⟶ U)
-    (hU : IsAffine (smallEtaleScheme B S hS F U))
-    (hV : IsAffine (smallEtaleScheme B S hS F V)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U))
+    (hV : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F V)) :
     letI : Algebra ((structurePresheaf B S hS F).obj (op U))
         ((structurePresheaf B S hS F).obj (op V)) :=
       ((structurePresheaf B S hS F).map f.op).hom.toAlgebra
     Algebra.Etale ((structurePresheaf B S hS F).obj (op U))
       ((structurePresheaf B S hS F).obj (op V)) :=
-  have : IsAffine
+  have : AlgebraicGeometry.IsAffine
       (unop ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op.obj (op U))) := hU
-  have : IsAffine
+  have : AlgebraicGeometry.IsAffine
       (unop ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).op.obj (op V))) := hV
   RingHom.Etale.toAlgebra
-    (HasRingHomProperty.appTop (P := @Etale) _ (etale_toScheme_toOver_map B S hS F f))
+    (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _ (etale_toScheme_toOver_map B S hS F f))
 
 /-- **The comparison `Q(A) ⊗_A B = Q(B)` of the proof of Stacks 0EN6.** Let `X` be an algebraic
 space satisfying hypotheses (a) and (b) of Stacks 0EN6, let `V ⟶ U` be a morphism of affine
@@ -160,8 +162,8 @@ theorem isLocalization_algebraMapSubmonoid_regularSections (X : AlgebraicSpaces 
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     {U V : SmallEtale B S hS X.obj} (f : V ⟶ U)
-    (hU : IsAffine (smallEtaleScheme B S hS X.obj U))
-    (hV : IsAffine (smallEtaleScheme B S hS X.obj V))
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U))
+    (hV : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj V))
     (T : Type u) [CommRing T] [Algebra ((structurePresheaf B S hS X.obj).obj (op V)) T]
     [IsLocalization (regularSections B S hS X.obj V) T] :
     letI : Algebra ((structurePresheaf B S hS X.obj).obj (op U))
@@ -188,7 +190,7 @@ of fractions.** Over an affine étale chart `U`, the localization of the ring of
 `𝒪_X(U)` at the regular sections is a total ring of fractions of `𝒪_X(U)`. -/
 theorem isFractionRing_localization_regularSections
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : SmallEtale B S hS F)
-    (hU : IsAffine (smallEtaleScheme B S hS F U)) :
+    (hU : AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS F U)) :
     IsFractionRing ((structurePresheaf B S hS F).obj (op U))
       (Localization (regularSections B S hS F U)) := by
   rw [IsFractionRing, ← regularSections_eq_nonZeroDivisors B S hS F U hU]
@@ -204,3 +206,4 @@ theorem regularLocalizationPresheaf_obj (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

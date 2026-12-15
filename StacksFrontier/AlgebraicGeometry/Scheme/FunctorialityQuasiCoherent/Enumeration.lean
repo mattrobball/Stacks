@@ -198,7 +198,7 @@ add_to_stacks 01LA "the section's item (7): the pullback of a quasi-coherent mod
 morphism of schemes is quasi-coherent"
   Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback
 add_to_stacks 01LA "the section's item (8): the tensor product of two quasi-coherent modules \
-is quasi-coherent" AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorObj
+is quasi-coherent" Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_tensorObj
 add_to_stacks 01LA "the section's item (9), the tensor algebra of a quasi-coherent module is \
 quasi-coherent" Stacks.SheafOfModules.isQuasicoherent_tensorAlgebraSheaf_of_isQuasicoherent
 add_to_stacks 01LA "the section's item (9), the symmetric algebra of a quasi-coherent module \

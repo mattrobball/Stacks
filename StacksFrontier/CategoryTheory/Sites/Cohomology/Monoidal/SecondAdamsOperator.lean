@@ -40,7 +40,7 @@ universe d u
 
 /-- **`2` is invertible on every sheaf of modules** over a sheaf of rings in whose rings of
 sections `2` is a unit: on sections, multiplication by `2` is bijective. -/
-theorem SheafOfModules.isIso_two_smul_id_of_isUnit {C : Type u} [SmallCategory C]
+theorem _root_.Stacks.SheafOfModules.isIso_two_smul_id_of_isUnit {C : Type u} [SmallCategory C]
     {J : GrothendieckTopology C} (R : Sheaf J RingCat.{u}) [HasSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] (h2 : ∀ U, IsUnit (2 : R.obj.obj U))
     (M : SheafOfModules.{u} R) : IsIso ((2 : ℤ) • 𝟙 M) := by
@@ -96,7 +96,7 @@ def secondAdamsOperator (h2 : ∀ U, IsUnit (2 : R.obj.obj U))
     (hsum : ∀ K L : DerivedModules R, P (K ⊞ L) → P K)
     (htensor : letI := derivedMonoidal R
       ∀ K L : DerivedModules R, P K → P L → P (K ⊗ L)) :
-    K0 P.FullSubcategory →+ K0 P.FullSubcategory :=
+    CategoryTheory.Pretriangulated.K0 P.FullSubcategory →+ CategoryTheory.Pretriangulated.K0 P.FullSubcategory :=
   haveI := isIso_two_smul_id R h2
   Stacks.SecondAdamsPerfect.secondAdams (Mod R) (exists_kFlat_resolution R) P hsum htensor
 
@@ -118,8 +118,8 @@ theorem secondAdamsOperator_cls (L : P.FullSubcategory) :
         (Stacks.SecondAdamsPerfect.antiInvariantIdempotent
           ((β_ L.obj L.obj).hom : L.obj ⊗ L.obj ⟶ L.obj ⊗ L.obj)))
       (hp : P sp.obj) (hm : P sm.obj),
-      secondAdamsOperator R P h2 hsum htensor (K0.cls L) =
-        K0.cls (⟨sp.obj, hp⟩ : P.FullSubcategory) - K0.cls (⟨sm.obj, hm⟩ : P.FullSubcategory) := by
+      secondAdamsOperator R P h2 hsum htensor (CategoryTheory.Pretriangulated.K0.cls L) =
+        CategoryTheory.Pretriangulated.K0.cls (⟨sp.obj, hp⟩ : P.FullSubcategory) - CategoryTheory.Pretriangulated.K0.cls (⟨sm.obj, hm⟩ : P.FullSubcategory) := by
   have _ := isIso_two_smul_id R h2
   intro sp sm hp hm
   rw [secondAdamsOperator, Stacks.SecondAdamsPerfect.secondAdams_cls]
@@ -184,11 +184,11 @@ theorem secondAdams_distinguished (T : Triangle P.FullSubcategory)
           ((β_ T.obj₃.obj T.obj₃.obj).hom : T.obj₃.obj ⊗ T.obj₃.obj ⟶ T.obj₃.obj ⊗ T.obj₃.obj)))
       (hp₁ : P sp₁.obj) (hm₁ : P sm₁.obj) (hp₂ : P sp₂.obj) (hm₂ : P sm₂.obj)
       (hp₃ : P sp₃.obj) (hm₃ : P sm₃.obj),
-      K0.cls (⟨sp₂.obj, hp₂⟩ : P.FullSubcategory) - K0.cls (⟨sm₂.obj, hm₂⟩ : P.FullSubcategory) =
-        (K0.cls (⟨sp₁.obj, hp₁⟩ : P.FullSubcategory) -
-          K0.cls (⟨sm₁.obj, hm₁⟩ : P.FullSubcategory)) +
-        (K0.cls (⟨sp₃.obj, hp₃⟩ : P.FullSubcategory) -
-          K0.cls (⟨sm₃.obj, hm₃⟩ : P.FullSubcategory)) := by
+      CategoryTheory.Pretriangulated.K0.cls (⟨sp₂.obj, hp₂⟩ : P.FullSubcategory) - CategoryTheory.Pretriangulated.K0.cls (⟨sm₂.obj, hm₂⟩ : P.FullSubcategory) =
+        (CategoryTheory.Pretriangulated.K0.cls (⟨sp₁.obj, hp₁⟩ : P.FullSubcategory) -
+          CategoryTheory.Pretriangulated.K0.cls (⟨sm₁.obj, hm₁⟩ : P.FullSubcategory)) +
+        (CategoryTheory.Pretriangulated.K0.cls (⟨sp₃.obj, hp₃⟩ : P.FullSubcategory) -
+          CategoryTheory.Pretriangulated.K0.cls (⟨sm₃.obj, hm₃⟩ : P.FullSubcategory)) := by
   have _ := isIso_two_smul_id R h2
   intro sp₁ sm₁ sp₂ sm₂ sp₃ sm₃ hp₁ hm₁ hp₂ hm₂ hp₃ hm₃
   have key := Stacks.SecondAdamsPerfect.secondAdamsValue_distinguished (Mod R)

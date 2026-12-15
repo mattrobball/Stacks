@@ -46,12 +46,14 @@ closed points are `Ω`-rational:
   applies to a reduced closed subgroup scheme with the same points (the reduction).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -68,22 +70,22 @@ lemma isReduced_of_flat_of_isLocalHom {A B : Type*} [CommRing A] [CommRing B] [I
 /-- A group scheme over a field `k` is reduced as soon as, for every field extension `K` of `k`
 of the same characteristic, every group scheme over `K` has a reduced local ring at its unit. -/
 theorem isReduced_of_forall_isReduced_stalk_unit {k : Type u} [Field k]
-    (G : Grp (Over (Spec (CommRingCat.of k))))
-    (h : ∀ (K : Type u) [Field K] [Algebra k K] (H : Over (Spec (CommRingCat.of K)))
+    (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k))))
+    (h : ∀ (K : Type u) [Field K] [Algebra k K] (H : Over (AlgebraicGeometry.Spec (CommRingCat.of K)))
       [GrpObj H], _root_.IsReduced (H.left.presheaf.stalk
         ((η[H]).left (IsLocalRing.closedPoint K)))) :
-    IsReduced G.X.left := by
+    AlgebraicGeometry.IsReduced G.X.left := by
   have (g : G.X.left) : _root_.IsReduced (G.X.left.presheaf.stalk g) := by
     obtain ⟨K, _, _, H, _, φ, hloc, hflat⟩ := exists_flat_localHom_stalk_identity k G g
     have := h K H
     exact isReduced_of_flat_of_isLocalHom φ.hom hflat
-  exact isReduced_of_isReduced_stalk _
+  exact AlgebraicGeometry.isReduced_of_isReduced_stalk _
 
 attribute [local instance] Over.grpObjMkPullbackSnd in
 /-- The unit of the base change of a group scheme lies over the unit. -/
 lemma unit_left_pullbackFst {k K : Type u} [Field k] [Field K]
-    (G : Over (Spec (CommRingCat.of k))) [GrpObj (Over.mk G.hom)]
-    (g : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of k)) :
+    (G : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) [GrpObj (Over.mk G.hom)]
+    (g : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.Spec (CommRingCat.of k)) :
     (η[Over.mk (pullback.snd G.hom g)]).left ≫ pullback.fst G.hom g =
       g ≫ (η[Over.mk G.hom]).left := by
   simp only [Over.grpObjMkPullbackSnd_one]
@@ -91,11 +93,11 @@ lemma unit_left_pullbackFst {k K : Type u} [Field k] [Field K]
 
 /-- A morphism from a reduced scheme whose image lies in the image of a closed immersion factors
 through it. -/
-lemma exists_lift_of_isClosedImmersion {X Y T : Scheme.{u}} (i : X ⟶ Y) [IsClosedImmersion i]
-    [IsReduced T] (f : T ⟶ Y) (hf : Set.range f ⊆ Set.range i) : ∃ g : T ⟶ X, g ≫ i = f := by
+lemma exists_lift_of_isClosedImmersion {X Y T : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion i]
+    [AlgebraicGeometry.IsReduced T] (f : T ⟶ Y) (hf : Set.range f ⊆ Set.range i) : ∃ g : T ⟶ X, g ≫ i = f := by
   obtain ⟨g, hg⟩ := (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support
     i.ker f).2 (by
-      rw [Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
+      rw [AlgebraicGeometry.Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq]
       exact hf)
   refine ⟨g ≫ inv i.toImage, ?_⟩
   calc (g ≫ inv i.toImage) ≫ i = (g ≫ inv i.toImage) ≫ (i.toImage ≫ i.imageι) :=
@@ -110,14 +112,14 @@ a field `k` of characteristic zero is reduced as soon as every irreducible Jacob
 over an algebraically closed field of characteristic zero, whose closed points are rational, has a
 reduced local ring at its unit. -/
 theorem isReduced_of_forall_isReduced_stalk_unit_of_irreducible {k : Type u} [Field k]
-    [CharZero k] (G : Grp (Over (Spec (CommRingCat.of k))))
+    [CharZero k] (G : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of k))))
     (h : ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] [CharZero Ω]
-      (H : Grp (Over (Spec (CommRingCat.of Ω)))), IrreducibleSpace H.X.left →
+      (H : Grp (Over (AlgebraicGeometry.Spec (CommRingCat.of Ω)))), IrreducibleSpace H.X.left →
       JacobsonSpace H.X.left →
-      (∀ x ∈ closedPoints H.X.left, ∃ p : 𝟙_ (Over (Spec (CommRingCat.of Ω))) ⟶ H.X,
+      (∀ x ∈ closedPoints H.X.left, ∃ p : 𝟙_ (Over (AlgebraicGeometry.Spec (CommRingCat.of Ω))) ⟶ H.X,
         p.left (basePoint Ω) = x) →
       _root_.IsReduced (H.X.left.presheaf.stalk (identityPoint Ω H))) :
-    IsReduced G.X.left := by
+    AlgebraicGeometry.IsReduced G.X.left := by
   refine isReduced_of_forall_isReduced_stalk_unit G fun K _ _ H _ ↦ ?_
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
   obtain ⟨κJ, hJ⟩ := jacobsonSpace_pullback_of_large_cardinality K H.left H.hom
@@ -130,16 +132,16 @@ theorem isReduced_of_forall_isReduced_stalk_unit_of_irreducible {k : Type u} [Fi
   let : Algebra K Ω := by dsimp [Ω, largeAlgebraicallyClosedField]; infer_instance
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
   have hκ := cardinal_le_largeAlgebraicallyClosedField K κ
-  let b : Spec (.of Ω) ⟶ Spec (.of K) := Spec.map (CommRingCat.ofHom (algebraMap K Ω))
+  let b : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of K) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))
   let : GrpObj (Over.mk H.hom) := ‹GrpObj H›
-  let H' : Over (Spec (.of Ω)) := Over.mk (pullback.snd H.hom b)
-  let HG : Grp (Over (Spec (.of Ω))) := Grp.mk H'
-  have : Subsingleton (Spec (.of K)) := show Subsingleton (PrimeSpectrum K) from inferInstance
-  have : Subsingleton (Spec (.of Ω)) := show Subsingleton (PrimeSpectrum Ω) from inferInstance
+  let H' : Over (AlgebraicGeometry.Spec (.of Ω)) := Over.mk (pullback.snd H.hom b)
+  let HG : Grp (Over (AlgebraicGeometry.Spec (.of Ω))) := Grp.mk H'
+  have : Subsingleton (AlgebraicGeometry.Spec (.of K)) := show Subsingleton (PrimeSpectrum K) from inferInstance
+  have : Subsingleton (AlgebraicGeometry.Spec (.of Ω)) := show Subsingleton (PrimeSpectrum Ω) from inferInstance
   have hpt : pullback.fst H.hom b (identityPoint Ω HG) =
       (η[H]).left (IsLocalRing.closedPoint K) := by
     change ((η[H']).left ≫ pullback.fst H.hom b) _ = _
-    rw [unit_left_pullbackFst H b, Scheme.Hom.comp_apply]
+    rw [unit_left_pullbackFst H b, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact congrArg _ (Subsingleton.elim _ _)
   suffices hred : _root_.IsReduced (H'.left.presheaf.stalk (identityPoint Ω HG)) by
     let φ := (H.left.presheaf.stalkCongr (.of_eq hpt.symm)).hom ≫
@@ -152,15 +154,15 @@ theorem isReduced_of_forall_isReduced_stalk_unit_of_irreducible {k : Type u} [Fi
     dsimp only [φ]
     simp only [CommRingCat.hom_comp]
     exact RingHom.Flat.comp (RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _))
-      (Flat.stalkMap _ _)
-  have hrat : ∀ x ∈ closedPoints H'.left, ∃ q : Spec (.of Ω) ⟶ H'.left,
+      (AlgebraicGeometry.Flat.stalkMap _ _)
+  have hrat : ∀ x ∈ closedPoints H'.left, ∃ q : AlgebraicGeometry.Spec (.of Ω) ⟶ H'.left,
       q ≫ H'.hom = 𝟙 _ ∧ Set.range q = {x} := by
     intro x hx
     let p := pullback.snd H.hom b
     let _ : (p x).asIdeal.IsPrime := (p x).isPrime
     let _ : Algebra Ω (H'.left.residueField x) :=
       ((CommRingCat.ofHom (algebraMap Ω (p x).asIdeal.ResidueField)) ≫
-        (Scheme.Spec.residueFieldIso (.of Ω) (p x)).inv ≫ p.residueFieldMap x).hom.toAlgebra
+        (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of Ω) (p x)).inv ≫ p.residueFieldMap x).hom.toAlgebra
     have hAlg : Algebra.IsAlgebraic Ω (H'.left.residueField x) :=
       hR Ω ((le_max_right κJ κR).trans hκ) x hx
     refine ⟨rationalPointOfClosedPoint Ω H'.left x hAlg,
@@ -172,7 +174,7 @@ theorem isReduced_of_forall_isReduced_stalk_unit_of_irreducible {k : Type u} [Fi
     exact hq
   let C := identityComponent Ω HG
   let i := C.ι.hom.hom.left
-  have : IsClosedImmersion i := C.isClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion i := C.isClosedImmersion
   have hie : Topology.IsClosedEmbedding i := i.isClosedEmbedding
   have hiw : i ≫ H'.hom = C.carrier.X.hom := Over.w C.ι.hom.hom
   suffices hC : _root_.IsReduced
@@ -207,15 +209,15 @@ subgroup scheme with the same points (the reduction of `G`). If the data of the 
 `AlgebraicGeometry.exists_isAffineOpen_locallyOfFinitePresentation` exist around the unit, then
 the local ring of `G` at the unit is reduced. -/
 theorem isReduced_stalk_identity_of_lifting (k : Type u) [Field k] [CharZero k]
-    (G : Grp (Over (Spec (.of k)))) (L : ClosedSubgroupScheme G) [Surjective L.ι.hom.hom.left]
-    [IsReduced L.carrier.X.left] {Z : Scheme.{u}} (iZ : Z ⟶ L.carrier.X.left)
-    [LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left)]
-    (V : L.carrier.X.left.Opens) (X : Over (Spec (.of k)))
-    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ L.carrier.X.hom) [QuasiCompact π] [Flat π]
+    (G : Grp (Over (AlgebraicGeometry.Spec (.of k)))) (L : ClosedSubgroupScheme G) [AlgebraicGeometry.Surjective L.ι.hom.hom.left]
+    [AlgebraicGeometry.IsReduced L.carrier.X.left] {Z : AlgebraicGeometry.Scheme.{u}} (iZ : Z ⟶ L.carrier.X.left)
+    [AlgebraicGeometry.LocallyOfFinitePresentation (iZ ≫ L.ι.hom.hom.left)]
+    (V : L.carrier.X.left.Opens) (X : Over (AlgebraicGeometry.Spec (.of k)))
+    (π : V.toScheme ⟶ X.left) (hπ : π ≫ X.hom = V.ι ≫ L.carrier.X.hom) [AlgebraicGeometry.QuasiCompact π] [AlgebraicGeometry.Flat π]
     (U : G.X.left.Opens) (hUV : L.ι.hom.hom.left ⁻¹ᵁ U ≤ V) (π' : U.toScheme ⟶ X.left)
     (hπ'k : π' ≫ X.hom = U.ι ≫ G.X.hom)
     (hπ' : (L.ι.hom.hom.left ∣_ U) ≫ π' = L.carrier.X.left.homOfLE hUV ≫ π)
-    (h : ∀ (T : Over (Spec (.of k))) (x y : T ⟶ L.carrier.X) (x' y' : T.left ⟶ V.toScheme),
+    (h : ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (x y : T ⟶ L.carrier.X) (x' y' : T.left ⟶ V.toScheme),
       x' ≫ V.ι = x.left → y' ≫ V.ι = y.left → x' ≫ π = y' ≫ π →
       letI := Hom.group (X := T) (G := L.carrier.X)
       ∃ z : T.left ⟶ Z, z ≫ iZ = (x⁻¹ * y).left)
@@ -223,10 +225,11 @@ theorem isReduced_stalk_identity_of_lifting (k : Type u) [Field k] [CharZero k]
     _root_.IsReduced (G.X.left.presheaf.stalk (identityPoint k G)) := by
   obtain ⟨U', heU', -, hU', hfp⟩ := exists_isAffineOpen_locallyOfFinitePresentation k G L iZ V X
     π hπ U hUV π' hπ'k hπ' h (identityPoint k G) he
-  have : IsClosedImmersion L.ι.hom.hom.left := L.isClosedImmersion
+  have : AlgebraicGeometry.IsClosedImmersion L.ι.hom.hom.left := L.isClosedImmersion
   exact isReduced_stalk_identity_of_fg_nilradical k G
     (fg_nilradical_stalk_of_locallyOfFinitePresentation L.ι.hom.hom.left hU' heU')
 
 end AlgebraicGeometry
 
 end
+end Stacks

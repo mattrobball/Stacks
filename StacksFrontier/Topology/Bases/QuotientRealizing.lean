@@ -21,6 +21,7 @@ relation `x ≈ y ↔ ∀ U ∈ B, x ∈ U ↔ y ∈ U`, and `f` is the quotient
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- The setoid on `X` defined by: `x ≈ y` iff for all `U ∈ B`, `x ∈ U ↔ y ∈ U`. -/
@@ -94,3 +95,4 @@ theorem create_map_from_subcollection {X : Type u} [TopologicalSpace X] (B : Set
   rintro t ⟨U, hU, rfl⟩
   rw [stacksF_preimage_image B U hU]
   exact hB_open U hU
+end Stacks

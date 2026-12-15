@@ -85,17 +85,17 @@ def restrictPullbackRightDerivedPlusIso
     {X' Y' X'' Y'' : Scheme.{u}} {f' : X' ⟶ Y'} (h' : X'' ⟶ X') {f'' : X'' ⟶ Y''}
     {V : Y'.Opens} {W : Y''.Opens}
     (hle : f'' ⁻¹ᵁ W ≤ h' ⁻¹ᵁ (f' ⁻¹ᵁ V)) (F' : X'.Modules) (d : ℕ) :
-    ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerivedPlus (d : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) (d : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
           ((Scheme.Modules.pullback h').obj F')) ≅
-      ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).obj
+      ((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).obj
         ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
           ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) :=
   (Stacks.DerivedIndexing.rightDerivedIso
-        (moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) d).symm.app
+        (Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)) d).symm.app
       ((Scheme.Modules.restrictFunctor (f'' ⁻¹ᵁ W).ι).obj
         ((Scheme.Modules.pullback h').obj F')) ≪≫
-    ((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).mapIso
+    ((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived d).mapIso
       (Stacks.Modules.restrictPullbackObjIso h' hle F')
 
 end Stacks.AlgebraicGeometry.TopDegreeBaseChange

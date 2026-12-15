@@ -64,7 +64,7 @@ lemma isRetrocompact_of_isLocallyNoetherian [IsLocallyNoetherian X] (S : Set X) 
   intro U hUc hUo
   let V : X.Opens := ⟨U, hUo⟩
   have : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hUc
-  have : IsNoetherian V.toScheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
   have hc : IsCompact {x : V | x.val ∈ S} :=
     @NoetherianSpace.isCompact V _ (inferInstanceAs (NoetherianSpace V.toScheme)) _
   have heq : Subtype.val '' {x : V | x.val ∈ S} = S ∩ U := by
@@ -77,7 +77,7 @@ lemma isRetrocompact_of_isLocallyNoetherian [IsLocallyNoetherian X] (S : Set X) 
   exact heq ▸ hc.image continuous_subtypeVal
 
 /-- Alias of `AlgebraicGeometry.section_map_eq_zero_iff_germs`. -/
-alias map_eq_zero_iff_forall_germ_eq_zero := _root_.AlgebraicGeometry.section_map_eq_zero_iff_germs
+alias map_eq_zero_iff_forall_germ_eq_zero := section_map_eq_zero_iff_germs
 
 /-- The open complement of a closed subset of a scheme. -/
 def complementOpens (Z : Set X) (hZ : IsClosed Z) : X.Opens := ⟨Zᶜ, hZ.isOpen_compl⟩

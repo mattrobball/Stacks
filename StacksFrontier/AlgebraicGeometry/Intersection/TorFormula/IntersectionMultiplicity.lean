@@ -85,12 +85,12 @@ namespace AlgebraicGeometry.IdealSheafData
 /-- **The stalk of a join of ideal sheaves is the join of the stalks.** Geometrically, the local
 ring of the scheme-theoretic intersection of two closed subschemes at a point is the quotient of
 the local ring of the ambient scheme by the join of the two local ideals. -/
-theorem stalk_sup {X : Scheme.{u}} (I J : X.IdealSheafData) (x : X) :
-    IdealSheafData.stalk (I ⊔ J) x = IdealSheafData.stalk I x ⊔ IdealSheafData.stalk J x := by
+theorem _root_.Stacks.AlgebraicGeometry.IdealSheafData.stalk_sup {X : Scheme.{u}} (I J : X.IdealSheafData) (x : X) :
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk (I ⊔ J) x = Stacks.AlgebraicGeometry.IdealSheafData.stalk I x ⊔ Stacks.AlgebraicGeometry.IdealSheafData.stalk J x := by
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ (I ⊔ J) x U hxU,
-    AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x U hxU,
-    AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ J x U hxU, ← Ideal.map_sup]
+  rw [Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ (I ⊔ J) x U hxU,
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x U hxU,
+    Stacks.AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ J x U hxU, ← Ideal.map_sup]
   rfl
 
 end AlgebraicGeometry.IdealSheafData
@@ -110,15 +110,15 @@ point of any scheme. Its agreement with the coefficient of `Z` in the intersecti
   sga "4½ Cycle 2.3.9",
   sga "4½ Cycle 3.5"]
 def intersectionMultiplicity {X : Scheme.{u}} (V W : X.IdealSheafData) (x : X) : ℚ :=
-  (IdealSheafData.stalk V x).localIntersectionMultiplicity
-    ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk W x)
+  (Ideal.localIntersectionMultiplicity (AlgebraicGeometry.IdealSheafData.stalk V x)
+    ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk W x))
 
 /-- The intersection multiplicity at a point is the Tor-formula multiplicity of the two local
 ideals, by definition. -/
 theorem intersectionMultiplicity_eq {X : Scheme.{u}} (V W : X.IdealSheafData) (x : X) :
     intersectionMultiplicity V W x =
-      (IdealSheafData.stalk V x).localIntersectionMultiplicity
-        ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk W x) :=
+      (Ideal.localIntersectionMultiplicity (AlgebraicGeometry.IdealSheafData.stalk V x)
+        ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk W x)) :=
   rfl
 
 /-- **Stacks 0B07, part (1)(a) at one point of a scheme.** Let `x` be a point of a scheme at
@@ -134,19 +134,19 @@ multiplicity of the component `Z` in the scheme-theoretic fibre `W_a = W ∩ X �
 coefficient of `Z` in `[W_a]_k`, and the left-hand side is its coefficient in `W · X × a`. -/
 theorem intersectionMultiplicity_eq_length_stalk_sup {X : Scheme.{u}} (V W : X.IdealSheafData)
     (x : X) [IsRegularLocalRing (X.presheaf.stalk x)]
-    [IsDomain ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk W x)]
+    [IsDomain ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk W x)]
     (f : Fin 1 → (X.presheaf.stalk x))
     (hf : RingTheory.Sequence.IsRegular (X.presheaf.stalk x) (List.ofFn f))
-    (hV : IdealSheafData.stalk V x = Ideal.span (Set.range f))
-    (h0 : ringKrullDim ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk (V ⊔ W) x) = 0)
-    (hW : ringKrullDim ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk W x) = 1) :
+    (hV : AlgebraicGeometry.IdealSheafData.stalk V x = Ideal.span (Set.range f))
+    (h0 : ringKrullDim ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk (V ⊔ W) x) = 0)
+    (hW : ringKrullDim ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk W x) = 1) :
     intersectionMultiplicity V W x =
       ((Module.length (X.presheaf.stalk x)
-        ((X.presheaf.stalk x) ⧸ IdealSheafData.stalk (V ⊔ W) x)).toNat : ℚ) := by
+        ((X.presheaf.stalk x) ⧸ AlgebraicGeometry.IdealSheafData.stalk (V ⊔ W) x)).toNat : ℚ) := by
   rw [intersectionMultiplicity_eq]
   rw [AlgebraicGeometry.IdealSheafData.stalk_sup] at h0 ⊢
   exact localIntersectionMultiplicity_eq_length_quotient_sup_of_isDomain f
-    (IdealSheafData.stalk V x) (IdealSheafData.stalk W x) hf hV h0 hW
+    (AlgebraicGeometry.IdealSheafData.stalk V x) (AlgebraicGeometry.IdealSheafData.stalk W x) hf hV h0 hW
 
 end Stacks.Intersection
 

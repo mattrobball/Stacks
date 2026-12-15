@@ -30,13 +30,15 @@ algebraic space.
 * [Stacks Project, Tag 02YX](https://stacks.math.columbia.edu/tag/02YX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 variable {C : Type u} [Category.{v} C] (P : MorphismProperty C) [P.RespectsIso]
     {A B D : Cᵒᵖ ⥤ Type v}
@@ -45,7 +47,7 @@ variable {C : Type u} [Category.{v} C] (P : MorphismProperty C) [P.RespectsIso]
 monomorphism is already representable with `P`. -/
 theorem presheaf_of_comp_mono {f : A ⟶ B} {m : B ⟶ D} [Mono m]
     (hfm : P.presheaf (f ≫ m)) : P.presheaf f := by
-  apply relative.of_exists (F := yoneda) (P := P)
+  apply MorphismProperty.relative.of_exists (F := yoneda) (P := P)
   intro U t
   obtain ⟨V, s, a, hOuter⟩ := hfm.rep (t ≫ m)
   have hcomm : a ≫ f = yoneda.map s ≫ t := by
@@ -63,8 +65,9 @@ theorem presheaf_of_comp_mono {f : A ⟶ B} {m : B ⟶ D} [Mono m]
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Space
 
@@ -81,7 +84,7 @@ theorem isAlgebraicSpace_range_homOfLe {F₁ F₂ : Subfunctor F} (h : F₁ ≤ 
 /-- If the inclusion of the smaller of two nested subfunctors is representable with a
 property `P` of scheme morphisms stable under base change, then so is the inclusion of the
 induced subfunctor of the larger one. -/
-theorem presheaf_ι_range_homOfLe (P : MorphismProperty Scheme.{u})
+theorem presheaf_ι_range_homOfLe (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] {F₁ F₂ : Subfunctor F} (h : F₁ ≤ F₂)
     (hF₁ : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf F₁.ι) :
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf
@@ -99,7 +102,7 @@ theorem presheaf_ι_range_homOfLe (P : MorphismProperty Scheme.{u})
     rw [show (Subfunctor.range (Subfunctor.homOfLe h)).ι ≫ F₂.ι = e.inv ≫ F₁.ι from by
       rw [← hhe, Iso.inv_hom_id_assoc]]
     exact MorphismProperty.RespectsIso.precomp Q.presheaf e.inv F₁.ι hF₁
-  exact MorphismProperty.presheaf_of_comp_mono Q hcomp
+  exact CategoryTheory.MorphismProperty.presheaf_of_comp_mono Q hcomp
 
 /-- An open subspace of an algebraic space over `S` which
 is contained in a second subfunctor is an open subspace of that subfunctor. -/
@@ -109,7 +112,7 @@ theorem isOpenSubspace_of_le (F₁ F₂ : Subfunctor F) (hF₁ : IsOpenSubspace 
     IsOpenSubspace B S hS (Subfunctor.range (Subfunctor.homOfLe h)) :=
   ⟨isAlgebraicSpace_range_homOfLe B S hS h hF₁.1,
     presheaf_ι_range_homOfLe B S hS
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) h hF₁.2⟩
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) h hF₁.2⟩
 
 /-- A closed subspace of an algebraic space over `S` which is contained in a second subfunctor
 is a closed subspace of that subfunctor. -/
@@ -119,7 +122,7 @@ theorem isClosedSubspace_of_le (F₁ F₂ : Subfunctor F) (hF₁ : IsClosedSubsp
     IsClosedSubspace B S hS (Subfunctor.range (Subfunctor.homOfLe h)) :=
   ⟨isAlgebraicSpace_range_homOfLe B S hS h hF₁.1,
     presheaf_ι_range_homOfLe B S hS
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) h hF₁.2⟩
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) h hF₁.2⟩
 
 /-- A locally closed subspace of an algebraic space over `S` which is contained in a second
 subfunctor is a locally closed subspace of that subfunctor. -/
@@ -129,10 +132,11 @@ theorem isLocallyClosedSubspace_of_le (F₁ F₂ : Subfunctor F)
     IsLocallyClosedSubspace B S hS (Subfunctor.range (Subfunctor.homOfLe h)) :=
   ⟨isAlgebraicSpace_range_homOfLe B S hS h hF₁.1,
     presheaf_ι_range_homOfLe B S hS
-      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) h hF₁.2⟩
+      (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) h hF₁.2⟩
 
 end Space
 
 end AlgebraicGeometry
 
 end
+end Stacks

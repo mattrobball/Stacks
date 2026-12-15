@@ -119,11 +119,11 @@ def logDifferentialToPullback :
     unitsSheaf X'.toRingedSpace ⟶
       (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i.base).obj
         ((SheafOfModules.toSheaf X.ringCatSheaf).obj
-          ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials q))) :=
-  Scheme.Hom.logarithmicDifferentialSheafHom q ≫
+          ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q))) :=
+  AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom q ≫
     (SheafOfModules.toSheaf X'.ringCatSheaf).map
       ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-        (Scheme.Hom.relativeDifferentials q))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q))
 
 /-- **The `d log` square on `X'`**: `d log_{X'}` followed by `i_*` of
 `i^*Ω_{X'/S} ⟶ Ω_{X/S}` is restriction of units followed by `i_*(d log_X)`. -/
@@ -131,24 +131,24 @@ theorem logDifferentialToPullback_comp :
     logDifferentialToPullback i q ≫
         (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i.base).map
           ((SheafOfModules.toSheaf X.ringCatSheaf).map
-            (Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q))) =
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q))) =
       unitsPushforwardMap i ≫
         (TopCat.Sheaf.pushforward AddCommGrpCat.{u} i.base).map
-          (Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q)) := by
-  have h := Scheme.Hom.logarithmicDifferentialSheafHom_naturality i q (i ≫ q) (𝟙 S)
+          (AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q)) := by
+  have h := AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom_naturality i q (i ≫ q) (𝟙 S)
     (comp_id_eq i q)
   refine Eq.trans ?_ h.symm
   refine (Category.assoc _ _ _).trans ?_
-  refine congrArg (Scheme.Hom.logarithmicDifferentialSheafHom q ≫ ·) ?_
+  refine congrArg (AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom q ≫ ·) ?_
   change _ = (SheafOfModules.toSheaf X'.ringCatSheaf).map
     ((Scheme.Modules.pullbackPushforwardAdjunction i).homEquiv _ _
-      (Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)))
   rw [Adjunction.homEquiv_unit]
   exact ((SheafOfModules.toSheaf X'.ringCatSheaf).map_comp
     ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
-      (Scheme.Hom.relativeDifferentials q))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q))
     ((Scheme.Modules.pushforward i).map
-      (Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)))).symm
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)))).symm
 
 /-- The transpose `i⁻¹𝒪_{X'}^* ⟶ 𝒪_X^*` of restriction of units. -/
 def unitsPullbackLift :
@@ -160,20 +160,20 @@ def unitsPullbackLift :
 def logDifferentialPullbackLift :
     (TopCat.Sheaf.pullback AddCommGrpCat.{u} i.base).obj (unitsSheaf X'.toRingedSpace) ⟶
       (SheafOfModules.toSheaf X.ringCatSheaf).obj
-        ((Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials q)) :=
+        ((Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) :=
   ((abelianAdj i).homEquiv _ _).symm (logDifferentialToPullback i q)
 
 /-- **The transposed `d log` square on `X`.** -/
 theorem logDifferentialPullbackLift_comp :
     logDifferentialPullbackLift i q ≫
         (SheafOfModules.toSheaf X.ringCatSheaf).map
-          (Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)) =
-      unitsPullbackLift i ≫ Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)) =
+      unitsPullbackLift i ≫ AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q) := by
   have e1 := (abelianAdj i).homEquiv_naturality_right_symm (logDifferentialToPullback i q)
     ((SheafOfModules.toSheaf X.ringCatSheaf).map
-      (Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)))
   have e2 := (abelianAdj i).homEquiv_naturality_right_symm (unitsPushforwardMap i)
-    (Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q))
+    (AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q))
   exact e1.symm.trans ((congrArg ((abelianAdj i).homEquiv _ _).symm
     (logDifferentialToPullback_comp i q)).trans e2)
 
@@ -233,17 +233,17 @@ class of abelian sheaves, has vanishing Yoneda product with the class of the con
 `0 ⟶ 𝒞_{X/X'} ⟶ i^*Ω_{X'/S} ⟶ Ω_{X/S} ⟶ 0`, read in abelian sheaves. -/
 theorem hodgeFirstChernClass_comp_extClass_eq_zero (hsm : AlgebraicGeometry.Smooth (i ≫ q))
     (c' : ofScheme X') :
-    (toExt (Scheme.Hom.hodgeFirstChernClass (i ≫ q) (schemePullbackClassHom i c'))).comp
+    (toExt (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass (i ≫ q) (schemePullbackClassHom i c'))).comp
       ((Stacks.ConormalSequenceRight.conormalShortComplex_shortExact i q
-        hsm).extClass.mapExactFunctor (Scheme.Modules.toAbelian X)) rfl = 0 := by
+        hsm).extClass.mapExactFunctor (AlgebraicGeometry.Scheme.Modules.toAbelian X)) rfl = 0 := by
   obtain ⟨b, hb⟩ := exists_h1Units_eq_map_unitsPullbackLift i c'
   let ψ := unitsPullbackLift i
   let τ := logDifferentialPullbackLift i q
-  let g := Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)
+  let g := AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i q (i ≫ q) (𝟙 S) (comp_id_eq i q)
   have hsq : τ ≫ (SheafOfModules.toSheaf X.ringCatSheaf).map g =
-      ψ ≫ Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q) :=
+      ψ ≫ AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q) :=
     logDifferentialPullbackLift_comp i q
-  have hc : Scheme.Hom.hodgeFirstChernClass (i ≫ q) (schemePullbackClassHom i c') =
+  have hc : AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass (i ≫ q) (schemePullbackClassHom i c') =
       ((abelianCohomology.{u, u} X ⊤ 1).map
         (τ ≫ (SheafOfModules.toSheaf X.ringCatSheaf).map g)).hom b := by
     refine Eq.trans ?_ (congrArg (fun φ => ((abelianCohomology.{u, u} X ⊤ 1).map φ).hom b)
@@ -251,7 +251,7 @@ theorem hodgeFirstChernClass_comp_extClass_eq_zero (hsm : AlgebraicGeometry.Smoo
     refine Eq.trans ?_ (ConcreteCategory.congr_hom
       ((abelianCohomology.{u, u} X ⊤ 1).map_comp _ _) b).symm
     exact congrArg ((abelianCohomology.{u, u} X ⊤ 1).map
-      (Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q))).hom hb
+      (AlgebraicGeometry.Scheme.Hom.logarithmicDifferentialSheafHom (i ≫ q))).hom hb
   have hS := (Stacks.ConormalSequenceRight.conormalShortComplex_shortExact i q hsm)
   rw [Ext.mapExactFunctor_extClass, hc]
   have hmap : ((abelianCohomology.{u, u} X ⊤ 1).map
@@ -260,10 +260,10 @@ theorem hodgeFirstChernClass_comp_extClass_eq_zero (hsm : AlgebraicGeometry.Smoo
         (((abelianCohomology.{u, u} X ⊤ 1).map τ).hom b) :=
     ConcreteCategory.congr_hom ((abelianCohomology.{u, u} X ⊤ 1).map_comp _ _) b
   have h0 : (Ext.mk₀ ((SheafOfModules.toSheaf X.ringCatSheaf).map g)).comp
-      (hS.map_of_exact (Scheme.Modules.toAbelian X)).extClass (zero_add 1) = 0 :=
-    (hS.map_of_exact (Scheme.Modules.toAbelian X)).comp_extClass
+      (hS.map_of_exact (AlgebraicGeometry.Scheme.Modules.toAbelian X)).extClass (zero_add 1) = 0 :=
+    (hS.map_of_exact (AlgebraicGeometry.Scheme.Modules.toAbelian X)).comp_extClass
   rw [hmap]
-  refine (congrArg (fun z => z.comp (hS.map_of_exact (Scheme.Modules.toAbelian X)).extClass rfl)
+  refine (congrArg (fun z => z.comp (hS.map_of_exact (AlgebraicGeometry.Scheme.Modules.toAbelian X)).extClass rfl)
     (toExt_map ((SheafOfModules.toSheaf X.ringCatSheaf).map g)
       (((abelianCohomology.{u, u} X ⊤ 1).map τ).hom b))).trans ?_
   refine (Ext.comp_assoc_of_second_deg_zero _ _ _ _).trans ?_

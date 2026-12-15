@@ -119,7 +119,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -128,11 +128,11 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
+  SheafOfModules.monoidalClosedSheafTensor
+  SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 /-- Tensoring a morphism of complexes with the identity of the structure sheaf in degree zero,
 with its type **ascribed** at the total-tensor-complex spelling

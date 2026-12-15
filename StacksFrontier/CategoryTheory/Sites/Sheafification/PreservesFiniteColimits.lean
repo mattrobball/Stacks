@@ -28,11 +28,13 @@ preserves finite colimits.
 
 @[expose] public section
 
+namespace Stacks
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 /-- Sheafification `presheafToSheaf J A : PSh(C) ⥤ Sh(C)`, `F ↦ F^#`, preserves finite colimits,
 for sheaves with values in any category `A` in which sheafification exists. -/
@@ -43,10 +45,11 @@ for sheaves with values in any category `A` in which sheafification exists. -/
   sga "4 II 4.1" "partial, special case",
   sga "7 VI 3.1(a)" "partial"]
 noncomputable instance presheafToSheaf_preservesFiniteColimits
-    {C : Type u₁} [Category.{v₁} C] (J : GrothendieckTopology C)
-    (A : Type u₂) [Category.{v₂} A] [HasWeakSheafify J A] :
-    PreservesFiniteColimits (presheafToSheaf J A) :=
-  have : (presheafToSheaf J A).IsLeftAdjoint := (sheafificationAdjunction J A).isLeftAdjoint
+    {C : Type u₁} [CategoryTheory.Category.{v₁} C] (J : CategoryTheory.GrothendieckTopology C)
+    (A : Type u₂) [CategoryTheory.Category.{v₂} A] [CategoryTheory.HasWeakSheafify J A] :
+    PreservesFiniteColimits (CategoryTheory.presheafToSheaf J A) :=
+  have : (CategoryTheory.presheafToSheaf J A).IsLeftAdjoint := (CategoryTheory.sheafificationAdjunction J A).isLeftAdjoint
   inferInstance
 
 end CategoryTheory
+end Stacks

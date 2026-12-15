@@ -41,13 +41,15 @@ morphism preserves them, Stacks 04N8), so `1 + 2 dim(W) ≤ d_V`, `dim S` being 
 * [Stacks Project, Tag 04N8](https://stacks.math.columbia.edu/tag/04N8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 attribute [local instance high]
   Stacks.EtaleCohomology.ConstantTransport.hasExt_sheaf_smallEtaleTopology
@@ -63,9 +65,9 @@ private lemma topologicalKrullDim_eq_zero_of_iso {S : Scheme.{u}} (k : Type u) [
 
 /-- Over a base of dimension zero, every local ring of `X` has dimension at most `(d - 1) / 2`,
 where `d` is the bound `Hom.etaleCohomologyBound` of `f : X ⟶ S`. -/
-private lemma _root_.AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_le_of_etaleCohomologyBound_eq
+private lemma _root_.Stacks.AlgebraicGeometry.Scheme.Hom.ringKrullDim_stalk_le_of_etaleCohomologyBound_eq
     {X S : Scheme.{u}} (f : X ⟶ S) (hS : topologicalKrullDim S = 0) {d : ℕ}
-    (hd : f.etaleCohomologyBound = d) (x : X) :
+    (hd : (Hom.etaleCohomologyBound f) = d) (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ ((d - 1) / 2 : ℕ) := by
   have hbound : (1 : WithBot ℕ∞) + 2 * ringKrullDim (X.presheaf.stalk x) ≤ d := by
     rw [← hd]
@@ -107,7 +109,7 @@ theorem subsingleton_H_of_etale_of_field {S : Scheme.{u}} (k : Type u) [Field k]
     (hg : Etale ((forget S).map g))
     (G : Sheaf W.obj.left.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty W.obj.left.smallEtaleTopology G) (p : ℕ)
-    (hp : V.obj.hom.etaleCohomologyBound < p) :
+    (hp : (Hom.etaleCohomologyBound V.obj.hom) < p) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} G p) := by
   have hS : IsUnboundedDescentEtaleBase S := by
     rcases hk with hk | hk
@@ -126,7 +128,7 @@ theorem subsingleton_H_of_etale_of_field {S : Scheme.{u}} (k : Type u) [Field k]
   have hdimW : topologicalKrullDim W.obj.left ≤ ((d - 1) / 2 : ℕ) := by
     rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
     exact iSup_le fun w ↦ (ringKrullDim_stalk_eq_of_etale ((forget S).map g) w).trans_le
-      (V.obj.hom.ringKrullDim_stalk_le_of_etaleCohomologyBound_eq hdimS hd ((forget S).map g w))
+      ((Hom.ringKrullDim_stalk_le_of_etaleCohomologyBound_eq V.obj.hom hdimS hd ((forget S).map g w)))
   have hd1 : 1 ≤ d := by
     have h1 : (1 : WithBot ℕ∞) ≤ d := by
       rw [← hd]
@@ -144,3 +146,4 @@ theorem subsingleton_H_of_etale_of_field {S : Scheme.{u}} (k : Type u) [Field k]
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

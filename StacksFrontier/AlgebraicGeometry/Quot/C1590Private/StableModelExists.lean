@@ -27,11 +27,13 @@ A prestable family of curves `X ⟶ S` with fibres of genus `g ≥ 2` has a stab
 * [Stacks Project, Tag 0E7Q](https://stacks.math.columbia.edu/tag/0E7Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -48,7 +50,7 @@ theorem exists_isStableContraction_residueField {g : ℕ} {X : CurveFamily B hZ}
       (e : CommRingCat.of ((BigFppfOver.toScheme B integerBase hZ).obj X.base |>.residueField s) ⟶
         CommRingCat.of P.carrier),
       IsIso e ∧
-      Spec.map e ≫
+      AlgebraicGeometry.Spec.map e ≫
           ((BigFppfOver.toScheme B integerBase hZ).obj X.base).fromSpecResidueField s =
         (BigFppfOver.toScheme B integerBase hZ).map P.value ∧
       ∃ (V W₀ : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject)
@@ -59,7 +61,7 @@ theorem exists_isStableContraction_residueField {g : ℕ} {X : CurveFamily B hZ}
             ((BigFppfOver.toScheme B integerBase hZ).map w₀)
             ((BigFppfOver.toScheme B integerBase hZ).map m₀) ∧
           topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) ≤ 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫
             ((BigFppfOver.toScheme B integerBase hZ).map v).appTop) := by
   let T := BigFppfOver.toScheme B integerBase hZ
   let P := residuePointVia (𝟙 X.base) s
@@ -69,7 +71,7 @@ theorem exists_isStableContraction_residueField {g : ℕ} {X : CurveFamily B hZ}
   have := hH0
   have hgV : genus (T.map v) = g := (hgen P).genus_eq v q hq
   obtain ⟨Y₀, gY, c, hc⟩ := exists_isStableContraction (T.map v) hdim (hgV ▸ hg) hnod
-  have : IsProper gY := hc.isProper
+  have : AlgebraicGeometry.IsProper gY := hc.isProper
   have hY₀ : B.Contains Y₀ :=
     Space.contains_of_locallyOfFiniteType_of_quasiCompact B integerBase hZ (Y₀ := P.siteObject) gY
   let W₀ := BigFppfOver.siteObjectOver B integerBase hZ P.siteObject hY₀ gY
@@ -82,8 +84,8 @@ theorem exists_isStableContraction_residueField {g : ℕ} {X : CurveFamily B hZ}
   let e : κ ⟶ CommRingCat.of P.carrier := 𝟙 κ
   have : IsIso e := inferInstanceAs (IsIso (𝟙 κ))
   refine ⟨P, e, inferInstance, ?_, V, W₀, v, q, hq, w₀, m₀, hm₀, hc, hdim.le, hH0⟩
-  change Spec.map (𝟙 κ) ≫ _ = _
-  rw [Spec.map_id, Category.id_comp]
+  change AlgebraicGeometry.Spec.map (𝟙 κ) ≫ _ = _
+  rw [AlgebraicGeometry.Spec.map_id, Category.id_comp]
   change _ = T.map (Space.residueFieldMap B integerBase hZ X.base s _ ≫ 𝟙 X.base)
   rw [Functor.map_comp, CategoryTheory.Functor.map_id, Category.comp_id]
   rfl
@@ -102,7 +104,7 @@ theorem exists_isStableModel_of_etaleContraction (h0E6F : HasEtaleLocalSchemeCha
             ((BigFppfOver.toScheme B integerBase hZ).obj X.base |>.residueField s) ⟶
           CommRingCat.of P.carrier,
         IsIso e ∧
-          Spec.map e ≫
+          AlgebraicGeometry.Spec.map e ≫
               ((BigFppfOver.toScheme B integerBase hZ).obj X.base).fromSpecResidueField s =
             (BigFppfOver.toScheme B integerBase hZ).map P.value)
       ⦃V W₀ : BigFppfOver B integerBase hZ⦄ (v : V ⟶ P.siteObject)
@@ -113,11 +115,11 @@ theorem exists_isStableModel_of_etaleContraction (h0E6F : HasEtaleLocalSchemeCha
         ((BigFppfOver.toScheme B integerBase hZ).map w₀)
         ((BigFppfOver.toScheme B integerBase hZ).map m₀) →
       topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) ≤ 1 →
-      IsIso ((Scheme.ΓSpecIso (.of P.carrier)).inv ≫
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of P.carrier)).inv ≫
         ((BigFppfOver.toScheme B integerBase hZ).map v).appTop) →
       ∃ (Y : CurveFamily B hZ) (t : Y.base ⟶ X.base)
         (u : (BigFppfOver.toScheme B integerBase hZ).obj Y.base),
-        Etale ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
         (BigFppfOver.toScheme B integerBase hZ).map t u = s ∧
         ∃ (A : AlgebraicSpaces B integerBase hZ) (iA : A ⟶ X.total) (pA : A ⟶ schemeSpace Y.base),
           IsPullback iA pA X.toBase (schemeSpaceMap t) ∧
@@ -152,3 +154,4 @@ theorem exists_isStableModel (h0E6F : HasEtaleLocalSchemeCharts B hZ)
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

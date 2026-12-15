@@ -38,9 +38,10 @@ first factor.
 * [Stacks Project, Tag 06NV](https://stacks.math.columbia.edu/tag/06NV), the inherited topology.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory
 
@@ -64,10 +65,10 @@ surjective for the topology inherited along the second projection. -/
 theorem Presheaf.isLocallySurjective_inheritedTopology_prodSnd {P Q : (D × C)ᵒᵖ ⥤ A} (φ : P ⟶ Q)
     (h : ∀ d : D, Presheaf.IsLocallySurjective J
       (Functor.whiskerLeft (Functor.prodSectionSnd (C := C) d).op φ)) :
-    Presheaf.IsLocallySurjective ((Prod.snd D C).inheritedTopology J) φ where
+    Presheaf.IsLocallySurjective ((Functor.inheritedTopology (CategoryTheory.Prod.snd D C) J)) φ where
   imageSieve_mem {X} s := by
     obtain ⟨d, U⟩ := X
-    refine ((Prod.snd D C).inheritedTopology J).superset_covering ?_
+    refine ((Functor.inheritedTopology (CategoryTheory.Prod.snd D C) J)).superset_covering ?_
       (Prod.functorPullback_snd_mem_inheritedTopology J d
         (Presheaf.imageSieve_mem J
           (Functor.whiskerLeft (Functor.prodSectionSnd (C := C) d).op φ)
@@ -97,10 +98,10 @@ theorem Presheaf.isLocallySurjective_inheritedTopology_prodSnd {P Q : (D × C)�
 theorem Presheaf.isLocallyInjective_inheritedTopology_prodSnd {P Q : (D × C)ᵒᵖ ⥤ A} (φ : P ⟶ Q)
     (h : ∀ d : D, Presheaf.IsLocallyInjective J
       (Functor.whiskerLeft (Functor.prodSectionSnd (C := C) d).op φ)) :
-    Presheaf.IsLocallyInjective ((Prod.snd D C).inheritedTopology J) φ where
+    Presheaf.IsLocallyInjective ((Functor.inheritedTopology (CategoryTheory.Prod.snd D C) J)) φ where
   equalizerSieve_mem {X} x y hxy := by
     obtain ⟨⟨d, U⟩⟩ := X
-    refine ((Prod.snd D C).inheritedTopology J).superset_covering ?_
+    refine ((Functor.inheritedTopology (CategoryTheory.Prod.snd D C) J)).superset_covering ?_
       (Prod.functorPullback_snd_mem_inheritedTopology J d
         (Presheaf.equalizerSieve_mem J
           (Functor.whiskerLeft (Functor.prodSectionSnd (C := C) d).op φ)
@@ -123,3 +124,4 @@ end ProductSite
 end CategoryTheory
 
 end
+end Stacks

@@ -68,9 +68,10 @@ in their own degrees.
 * [Stacks Project, Lemma 20.49.2 (Tag 09VA)](https://stacks.math.columbia.edu/tag/09VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 universe d u v₁ u₁
 
@@ -93,10 +94,11 @@ public theorem exists_iso_biprod_of_retract {C : Type u₁} [Category.{v₁} C] 
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Modules placed in a single degree -/
 
-variable {Y : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} Y)]
+variable {Y : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} Y)]
 
 /-- The cohomology of an `𝒪_Y`-module placed in degree `j` in the derived category vanishes in
 every degree other than `j`: the complex representing it is the module placed in degree `j`. -/
@@ -157,7 +159,7 @@ public theorem isPseudoCoherentFrom_singleFunctor_of_isPseudoCoherent {G : OXMod
 
 /-! ### The pushforward of a strictly perfect complex -/
 
-variable {Z X : RingedSpace.{u, u}} (i : Z ⟶ X) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {Z X : AlgebraicGeometry.RingedSpace.{u, u}} (i : Z ⟶ X) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- **The pushforward of a direct summand of a finite free `𝒪_Z`-module, placed in any degree, is
 `m`-pseudo-coherent**, as soon as `i_*𝒪_Z` is a pseudo-coherent `𝒪_X`-module.
@@ -207,3 +209,4 @@ public theorem isPseudoCoherentFrom_Q_pushforward_isStrictlyPerfect (m : ℤ)
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

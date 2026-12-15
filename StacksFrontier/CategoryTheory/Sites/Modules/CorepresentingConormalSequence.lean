@@ -148,7 +148,7 @@ universe v u w z v₁ u₁
 
 namespace Stacks.Sites.Conormal
 
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite moduleOfDifferentialsOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite moduleOfDifferentialsOfSite
   universalDerivationOfSite derivationsFunctor mapDifferentials functorialDifferentials
   DifferentialsMapData descentFun descentFun_comp descentFun_naturality)
 

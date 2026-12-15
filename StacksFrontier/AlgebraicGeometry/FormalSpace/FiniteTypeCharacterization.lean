@@ -113,9 +113,10 @@ conditional comparison with condition (4).
 * [Stacks Project, Tag 0ANW](https://stacks.math.columbia.edu/tag/0ANW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -132,8 +133,9 @@ abbrev IsTautTopologicallyOfFiniteTypeHom {R₁ R₂ : Type u} [CommRing R₁] [
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inputs this library does not carry -/
 
@@ -204,7 +206,7 @@ abbrev IsLocallyOfFiniteTypeOfTargetCover : Prop :=
     (∃ (J : Type (u + 1)) (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y),
       IsAffineEtaleCover B S hS V v ∧
         ∀ j, ∃ (I : Type (u + 1)) (U : I → FppfSheaf B S hS)
-          (w : ∀ i, U i ⟶ pullback (v j) f),
+          (w : ∀ i, U i ⟶ Limits.pullback (v j) f),
           IsAffineEtaleCover B S hS U w ∧
             ∀ i, IsLocallyOfFiniteType B S hS (w i ≫ pullback.fst (v j) f)) →
     IsLocallyOfFiniteType B S hS f
@@ -218,3 +220,4 @@ variable {B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

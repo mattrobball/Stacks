@@ -29,6 +29,7 @@ repackaged here as a statement about `Nat.card` and `Set.ncard`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 open Set
@@ -107,3 +108,4 @@ theorem connectedComponent_clopen_and_image_eq_univ
   exact ⟨hclopen.isOpen, hclopen.isClosed, hne, hf_open _ hclopen.isOpen,
     hf_closed _ hclopen.isClosed,
     IsClopen.eq_univ ⟨hf_closed _ hclopen.isClosed, hf_open _ hclopen.isOpen⟩ hne⟩
+end Stacks

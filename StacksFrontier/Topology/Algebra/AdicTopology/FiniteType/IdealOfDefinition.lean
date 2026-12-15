@@ -28,6 +28,7 @@ finite type modulo some ideal of definition, with tautness in both conditions.
 * [Stacks Project, Tag 0CB6](https://stacks.math.columbia.edu/tag/0CB6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -173,3 +174,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

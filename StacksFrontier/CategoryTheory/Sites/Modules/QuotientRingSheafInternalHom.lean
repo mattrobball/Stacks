@@ -89,8 +89,8 @@ universe u
 namespace Stacks.Sites
 
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  Root.SheafOfModules.symmetricCategory SheafOfModules.monoidalClosed
   SheafOfModules.monoidalPreadditiveRingSheaf
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
@@ -136,12 +136,12 @@ universe is independent of the two site universes, and here `v = u` and the sect
 as well. -/
 local instance monoidalCategory :
     MonoidalCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :=
-  _root_.SheafOfModules.monoidalCategory O
+  Root.SheafOfModules.monoidalCategory O
 
 /-- The symmetry of `monoidalCategory`, with the universe of the sections pinned the same way. -/
 local instance symmetricCategory :
     SymmetricCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :=
-  _root_.SheafOfModules.symmetricCategory O
+  Root.SheafOfModules.symmetricCategory O
 
 /-- Closedness of `monoidalCategory`, with the universe of the sections pinned the same way. -/
 local instance monoidalClosed :

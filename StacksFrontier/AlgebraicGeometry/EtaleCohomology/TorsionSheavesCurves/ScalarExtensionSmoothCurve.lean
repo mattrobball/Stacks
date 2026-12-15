@@ -57,10 +57,10 @@ abbrev scalarExtensionSnd {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) :
 /-- An integral scheme over an algebraically closed field `k` is geometrically integral, so its
 scalar extension to any field `k'` is integral. -/
 theorem isIntegral_scalarExtension {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsIntegral X] : IsIntegral (scalarExtension k k' g) := by
+    [AlgebraicGeometry.IsIntegral X] : AlgebraicGeometry.IsIntegral (scalarExtension k k' g) := by
   have : GeometricallyIrreducible g :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
-  have : GeometricallyReduced g := geometricallyReduced_of_isReduced g
+    AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k X g
+  have : GeometricallyReduced g := AlgebraicGeometry.geometricallyReduced_of_isReduced g
   have : GeometricallyIntegral g :=
     GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible g
   exact GeometricallyIntegral.isIntegral_of_subsingleton (scalarExtensionSnd k k' g)
@@ -68,15 +68,15 @@ theorem isIntegral_scalarExtension {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
 /-- **The scalar extension of a curve over an algebraically closed field is a curve.** If `X` is
 a curve over an algebraically closed field `k` and `k'/k` is a field extension, then
 `X_{k'} = X ×_k k'` is a curve over `k'`. -/
-theorem isCurve_scalarExtension {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] :
-    IsCurve k' (scalarExtensionSnd k k' g) := by
-  have : IsIntegral (scalarExtension k k' g) := isIntegral_scalarExtension k k' g
+theorem isCurve_scalarExtension {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] :
+    AlgebraicGeometry.IsCurve k' (scalarExtensionSnd k k' g) := by
+  have : AlgebraicGeometry.IsIntegral (scalarExtension k k' g) := isIntegral_scalarExtension k k' g
   have hdim : topologicalKrullDim (scalarExtension k k' g) = topologicalKrullDim X :=
-    topologicalKrullDim_baseChange k k' (scalarExtensionFst k k' g) (scalarExtensionSnd k k' g)
+    AlgebraicGeometry.topologicalKrullDim_baseChange k k' (scalarExtensionFst k k' g) (scalarExtensionSnd k k' g)
       g (IsPullback.of_hasPullback _ _)
   exact
     { toIsVariety := { }
-      topologicalKrullDim_eq_one := hdim.trans (IsCurve.topologicalKrullDim_eq_one (f := g)) }
+      topologicalKrullDim_eq_one := hdim.trans (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := g)) }
 
 omit [IsAlgClosed k] in
 /-- The scalar extension of a smooth scheme over `k` is smooth over `k'`. -/

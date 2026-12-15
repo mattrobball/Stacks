@@ -35,15 +35,17 @@ In the namespace `AlgebraicGeometry.Space.Descent`:
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.Descent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -110,7 +112,7 @@ variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 
 variable (f) in
 /-- The test space `(W ×_Y X) ×_Y X` of the universal case. -/
-abbrev univObj : AlgebraicSpaces B S hS := pullback (pullback.snd W.obj.hom f ≫ f) f
+abbrev univObj : AlgebraicSpaces B S hS := Limits.pullback (pullback.snd W.obj.hom f ≫ f) f
 
 variable (f) in
 /-- The first map of the test space of the universal case to `X`. -/
@@ -134,14 +136,14 @@ lemma univ_hb : (pullback.snd (pullback.snd W.obj.hom f ≫ f) f).hom ≫ f.hom 
   rw [← ObjectProperty.FullSubcategory.comp_hom, univSnd_comp]
 
 /-- A map `e₀ : W ×_Y X ⟶ U` over `X` is over `X` on underlying morphisms of presheaves. -/
-private lemma hom_comp_hom_of_comp_eq (e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
+private lemma hom_comp_hom_of_comp_eq (e₀ : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
     (he₀ : e₀ ≫ (etaleObj D hD).obj.hom = pullback.snd W.obj.hom f) :
     e₀.hom ≫ (D.obj PUnit.unit).hom = (pullback.snd W.obj.hom f).hom :=
   congrArg (fun k ↦ k.hom) he₀
 
 /-- For a map `e₀ : W ×_Y X ⟶ U` over `X`, the map `(W ×_Y X) ×_Y X ⟶ U` it induces lies over
 the first map to `X`, on underlying morphisms of presheaves to `Y`. -/
-lemma univ_ha (e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
+lemma univ_ha (e₀ : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
     (he₀ : e₀ ≫ (etaleObj D hD).obj.hom = pullback.snd W.obj.hom f) :
     (pullback.fst (pullback.snd W.obj.hom f ≫ f) f ≫ e₀).hom ≫ (D.obj PUnit.unit).hom ≫ f.hom =
       (univFst f W ≫ f).hom := by
@@ -155,30 +157,30 @@ to `T` along the first map `T ⟶ X`, followed by the gluing morphism of
 `T ⟶ X`, is the canonical gluing of `W` followed by the base change of `e₀` along the second
 map, then moving the image under `e₀` of the tautological point of `T` is applying `e₀` to the
 point with the same `W`-coordinate over the second map. -/
-lemma pointMove_universal (e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
+lemma pointMove_universal (e₀ : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
     (he₀ : e₀ ≫ (etaleObj D hD).obj.hom = pullback.snd W.obj.hom f)
-    (c₁ : pullback (pullback.snd W.obj.hom f) (univFst f W) ⟶
-      pullback W.obj.hom (univFst f W ≫ f))
+    (c₁ : Limits.pullback (pullback.snd W.obj.hom f) (univFst f W) ⟶
+      Limits.pullback W.obj.hom (univFst f W ≫ f))
     (hc₁ : c₁ ≫ pullback.fst W.obj.hom (univFst f W ≫ f) =
       pullback.fst (pullback.snd W.obj.hom f) (univFst f W) ≫ pullback.fst W.obj.hom f)
     (hc₁' : c₁ ≫ pullback.snd W.obj.hom (univFst f W ≫ f) =
       pullback.snd (pullback.snd W.obj.hom f) (univFst f W))
-    (c₂ : pullback W.obj.hom (univFst f W ≫ f) ⟶
-      pullback (pullback.snd W.obj.hom f) (pullback.snd (pullback.snd W.obj.hom f ≫ f) f))
+    (c₂ : Limits.pullback W.obj.hom (univFst f W ≫ f) ⟶
+      Limits.pullback (pullback.snd W.obj.hom f) (pullback.snd (pullback.snd W.obj.hom f ≫ f) f))
     (hc₂ : c₂ ≫ pullback.fst (pullback.snd W.obj.hom f)
         (pullback.snd (pullback.snd W.obj.hom f ≫ f) f) ≫ pullback.fst W.obj.hom f =
       pullback.fst W.obj.hom (univFst f W ≫ f))
     (hc₂' : c₂ ≫ pullback.snd (pullback.snd W.obj.hom f)
         (pullback.snd (pullback.snd W.obj.hom f ≫ f) f) =
       pullback.snd W.obj.hom (univFst f W ≫ f))
-    (a₁ : pullback (pullback.snd W.obj.hom f) (univFst f W) ⟶
-      pullback (etaleObj D hD).obj.hom (univFst f W))
+    (a₁ : Limits.pullback (pullback.snd W.obj.hom f) (univFst f W) ⟶
+      Limits.pullback (etaleObj D hD).obj.hom (univFst f W))
     (ha₁ : a₁ ≫ pullback.fst (etaleObj D hD).obj.hom (univFst f W) =
       pullback.fst (pullback.snd W.obj.hom f) (univFst f W) ≫ e₀)
     (ha₁' : a₁ ≫ pullback.snd (etaleObj D hD).obj.hom (univFst f W) =
       pullback.snd (pullback.snd W.obj.hom f) (univFst f W))
-    (a₂ : pullback (pullback.snd W.obj.hom f) (pullback.snd (pullback.snd W.obj.hom f ≫ f) f) ⟶
-      pullback (etaleObj D hD).obj.hom (pullback.snd (pullback.snd W.obj.hom f ≫ f) f))
+    (a₂ : Limits.pullback (pullback.snd W.obj.hom f) (pullback.snd (pullback.snd W.obj.hom f ≫ f) f) ⟶
+      Limits.pullback (etaleObj D hD).obj.hom (pullback.snd (pullback.snd W.obj.hom f ≫ f) f))
     (ha₂ : a₂ ≫ pullback.fst (etaleObj D hD).obj.hom
         (pullback.snd (pullback.snd W.obj.hom f ≫ f) f) =
       pullback.fst (pullback.snd W.obj.hom f) (pullback.snd (pullback.snd W.obj.hom f ≫ f) f) ≫
@@ -193,7 +195,7 @@ lemma pointMove_universal (e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.l
     (pullback.lift (pullback.fst _ _ ≫ pullback.fst W.obj.hom f)
         (pullback.snd (pullback.snd W.obj.hom f ≫ f) f)
         (univ_cond W) ≫ e₀).hom := by
-  let tsec : univObj f W ⟶ pullback (pullback.snd W.obj.hom f) (univFst f W) :=
+  let tsec : univObj f W ⟶ Limits.pullback (pullback.snd W.obj.hom f) (univFst f W) :=
     pullback.lift (pullback.fst _ _) (𝟙 _) (by rw [Category.id_comp])
   have h := congrArg (fun k ↦ tsec ≫ k ≫ pullback.fst (etaleObj D hD).obj.hom
     (pullback.snd (pullback.snd W.obj.hom f ≫ f) f)) hc
@@ -242,7 +244,7 @@ lemma transport_move_left {Z : Over Y.obj}
 `e₀ : W ×_Y X ⟶ U` satisfies the universal case `pointMove_universal`, then moving the image
 under `e₀` of a point `(w, x₀)` of `W ×_Y X` to a point `x` of `X` with the same image in `Y` is
 applying `e₀` to the point `(w, x)`. -/
-lemma pointMove_comp_of_universal (e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
+lemma pointMove_comp_of_universal (e₀ : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
     (he₀ : e₀ ≫ (etaleObj D hD).obj.hom = pullback.snd W.obj.hom f)
     (huniv : D.pointMove (univFst f W ≫ f).hom
       (pullback.fst (pullback.snd W.obj.hom f ≫ f) f ≫ e₀).hom
@@ -289,13 +291,13 @@ lemma pointMove_comp_of_universal (e₀ : pullback W.obj.hom f ⟶ (etaleObj D h
 /-- The composition comparison of the pseudofunctor of spaces-étale sites from `f` and `g` to
 `q`, at `W`, on the underlying fibre products. -/
 def canInv {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ X) (q : Y' ⟶ Y) (h : g ≫ f = q) :
-    pullback (pullback.snd W.obj.hom f) g ⟶ pullback W.obj.hom q :=
+    Limits.pullback (pullback.snd W.obj.hom f) g ⟶ Limits.pullback W.obj.hom q :=
   (((spacesEtaleSitePseudofunctor B S hS).mapComp' f.op.toLoc g.op.toLoc q.op.toLoc
     (by rw [← h]; rfl)).inv.toNatTrans.app W).hom.left
 
 /-- The inverse of `canInv`. -/
 def canHom {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ X) (q : Y' ⟶ Y) (h : g ≫ f = q) :
-    pullback W.obj.hom q ⟶ pullback (pullback.snd W.obj.hom f) g :=
+    Limits.pullback W.obj.hom q ⟶ Limits.pullback (pullback.snd W.obj.hom f) g :=
   (((spacesEtaleSitePseudofunctor B S hS).mapComp' f.op.toLoc g.op.toLoc q.op.toLoc
     (by rw [← h]; rfl)).hom.toNatTrans.app W).hom.left
 
@@ -332,7 +334,7 @@ variable (φ : ((spacesEtaleSitePseudofunctor B S hS).toDescentData (fun _ : Uni
 
 /-- The component of a morphism of descent data on spaces-étale sites out of the canonical
 descent datum of `W`, as a map `W ×_Y X ⟶ U`. -/
-def homLeft : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left :=
+def homLeft : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left :=
   (φ.hom ()).hom.left
 
 /-- `homLeft` is a map over `X`. -/
@@ -341,7 +343,7 @@ lemma homLeft_comp : homLeft D hD W φ ≫ (etaleObj D hD).obj.hom = pullback.sn
 
 /-- The base change along `g` of the component of `φ`, on fibre products. -/
 def homBase {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ X) :
-    pullback (pullback.snd W.obj.hom f) g ⟶ pullback (etaleObj D hD).obj.hom g :=
+    Limits.pullback (pullback.snd W.obj.hom f) g ⟶ Limits.pullback (etaleObj D hD).obj.hom g :=
   (((spacesEtaleSitePseudofunctor B S hS).map g.op.toLoc).toFunctor.map (φ.hom ())).hom.left
 
 /-- The first projection of `homBase`. -/
@@ -418,7 +420,7 @@ lemma move_comp_of_universal
             (overObj W)).transport.move (i := PUnit.unit) (j := PUnit.unit) v y).left ≫
             α.hom.left ≫ pullback.fst (overObj W).obj.hom f.hom =
           v.left ≫ α.hom.left ≫ pullback.fst (overObj W).obj.hom f.hom)
-    (e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
+    (e₀ : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left)
     (he₀ : e₀ ≫ (etaleObj D hD).obj.hom = pullback.snd W.obj.hom f)
     (huniv : D.pointMove (univFst f W ≫ f).hom
       (pullback.fst (pullback.snd W.obj.hom f ≫ f) f ≫ e₀).hom
@@ -492,8 +494,8 @@ theorem nonempty_iso_canonicalDescentFunctor_obj
     Nonempty ((canonicalDescentFunctor.{u, 0} f.hom Y.property X.property).obj
       (overObj W) ≅ D) := by
   obtain ⟨α, hα⟩ := canonical_transport_move_left f.hom Y.property X.property (overObj W)
-  let e₀ : pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left := homLeft D hD W e.hom
-  let e₀' : (etaleObj D hD).obj.left ⟶ pullback W.obj.hom f := (e.inv.hom ()).hom.left
+  let e₀ : Limits.pullback W.obj.hom f ⟶ (etaleObj D hD).obj.left := homLeft D hD W e.hom
+  let e₀' : (etaleObj D hD).obj.left ⟶ Limits.pullback W.obj.hom f := (e.inv.hom ()).hom.left
   have he₀ : e₀ ≫ (etaleObj D hD).obj.hom = pullback.snd W.obj.hom f :=
     homLeft_comp D hD W e.hom
   have hinv₁ : e₀ ≫ e₀' = 𝟙 _ := congrArg (fun φ ↦ (φ.hom ()).hom.left) e.hom_inv_id
@@ -544,18 +546,18 @@ spaces-étale sheaves is isomorphic to the transport of
 theorem exists_isEtale_nonempty_iso_of_toDescentData_iso (W : SpacesEtale B S hS Y)
     (e : ((spacesEtalePseudofunctor B S hS).toDescentData (fun _ : Unit ↦ f)).obj
         ((SpacesEtale.topology B S hS Y).yoneda.obj W) ≅
-      ((spacesEtaleYonedaStrongTrans B S hS).descentDataFunctor (fun _ : Unit ↦ f)).obj
-        (D.toSpacesEtaleDescentData hD).uliftObj.{u + 2}) :
+      ((CategoryTheory.Pseudofunctor.StrongTrans.descentDataFunctor (spacesEtaleYonedaStrongTrans B S hS) (fun _ : Unit ↦ f))).obj
+        (CategoryTheory.Pseudofunctor.DescentData.uliftObj.{u + 2} (D.toSpacesEtaleDescentData hD))) :
     ∃ V : AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.obj,
       IsEtale B S hS V.obj.hom ∧
         Nonempty ((canonicalDescentFunctor.{u, 0} f.hom Y.property X.property).obj V ≅ D) := by
   let τ := spacesEtaleYonedaStrongTrans B S hS
-  have := τ.full_descentDataFunctor (fun _ : Unit ↦ f)
-  have := τ.faithful_descentDataFunctor (fun _ : Unit ↦ f)
-  let e₁ := (τ.toDescentDataCompDescentDataFunctorIso (fun _ : Unit ↦ f)).app (ULift.up W) ≪≫ e
-  let e₂ := (τ.descentDataFunctor (fun _ : Unit ↦ f)).preimageIso e₁
+  have := (CategoryTheory.Pseudofunctor.StrongTrans.full_descentDataFunctor τ (fun _ : Unit ↦ f))
+  have := (CategoryTheory.Pseudofunctor.StrongTrans.faithful_descentDataFunctor τ (fun _ : Unit ↦ f))
+  let e₁ := ((CategoryTheory.Pseudofunctor.StrongTrans.toDescentDataCompDescentDataFunctorIso τ (fun _ : Unit ↦ f))).app (ULift.up W) ≪≫ e
+  let e₂ := ((CategoryTheory.Pseudofunctor.StrongTrans.descentDataFunctor τ (fun _ : Unit ↦ f))).preimageIso e₁
   exact ⟨overObj W, W.property, nonempty_iso_canonicalDescentFunctor_obj D hD W
-    (Pseudofunctor.DescentData.isoOfToDescentDataUliftObjIso e₂)⟩
+    (CategoryTheory.Pseudofunctor.DescentData.isoOfToDescentDataUliftObjIso e₂)⟩
 
 end Assembly
 
@@ -564,3 +566,4 @@ end HomDescentData
 end AlgebraicGeometry.Space.Descent
 
 end
+end Stacks

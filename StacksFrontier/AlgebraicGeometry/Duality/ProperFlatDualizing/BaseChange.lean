@@ -23,7 +23,7 @@ standard model through the comparison of the two models.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -54,7 +54,7 @@ def pullbackRelativeDualizingComplexIso :
   have : QuasiSeparated f' := MorphismProperty.of_isPullback sq inferInstance
   have : CompactSpace X' := QuasiCompact.compactSpace_of_compactSpace f'
   have : QuasiSeparatedSpace X' := quasiSeparatedSpace_of_quasiSeparated f'
-  refine (Scheme.Modules.derivedModelEquiv X').fullyFaithfulFunctor.preimageIso ?_
+  refine (AlgebraicGeometry.Scheme.Modules.derivedModelEquiv X').fullyFaithfulFunctor.preimageIso ?_
   exact (StacksDraft.DerivedModel.schemeDerivedPullbackStandardModelEquivIso g').app _ ≪≫
     (Stacks.Duality.derivedPullback g').mapIso
       ((ObjectProperty.ι _).mapIso (relativeDualizingComplexModelIso f)) ≪≫

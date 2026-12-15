@@ -41,24 +41,26 @@ image of a prime-spectrum zero locus with the scheme-theoretic one, and
 * [Stacks Project, Tag 02I4](https://stacks.math.columbia.edu/tag/02I4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The image of a prime-spectrum zero locus in `X`, along `Spec Γ(U, ⊤) ⟶ X`, is the
 scheme-theoretic one, so it lies in `Z` whenever that does. -/
-private theorem image_zeroLocus_subset_of_isAffineOpen {X : Scheme.{u}} (U : X.Opens)
-    [IsAffine U.toScheme] {Z : Set X} {I : Ideal Γ(U.toScheme, ⊤)}
+private theorem image_zeroLocus_subset_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    [AlgebraicGeometry.IsAffine U.toScheme] {Z : Set X} {I : Ideal Γ(U.toScheme, ⊤)}
     (hI : U.ι.base '' U.toScheme.zeroLocus (U := ⊤) (I : Set Γ(U.toScheme, ⊤)) ⊆ Z) :
     (U.toScheme.isoSpec.inv ≫ U.ι).base ''
       PrimeSpectrum.zeroLocus (I : Set Γ(U.toScheme, ⊤)) ⊆ Z := by
   rintro _ ⟨p, hp, rfl⟩
   refine hI ⟨U.toScheme.isoSpec.inv.base p, ?_, rfl⟩
-  rw [← Scheme.isoSpec_inv_image_zeroLocus (X := U.toScheme) (I : Set Γ(U.toScheme, ⊤))]
+  rw [← AlgebraicGeometry.Scheme.isoSpec_inv_image_zeroLocus (X := U.toScheme) (I : Set Γ(U.toScheme, ⊤))]
   exact ⟨p, hp, rfl⟩
 
 /-- **A codimension bound on a scheme, read on the minimal primes over an affine open.** Let `Z`
@@ -69,15 +71,15 @@ lies in `Z`. Then every minimal prime over `I` has height at least `e`.
 The irreducible closed subsets of `Spec Γ(U, ⊤)` cut out by the minimal primes over `I` are
 carried by the open immersion `Spec Γ(U, ⊤) ⟶ X` to irreducible closed subsets of `X` contained
 in `Z`, and codimension is unchanged by an open immersion ([Stacks, Tag 02I4]). -/
-theorem le_height_of_mem_minimalPrimes_of_isAffineOpen {X : Scheme.{u}} (U : X.Opens)
-    [IsAffine U.toScheme] {Z : Set X} (hZ : IsClosed Z) {e : ℕ∞}
+theorem le_height_of_mem_minimalPrimes_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    [AlgebraicGeometry.IsAffine U.toScheme] {Z : Set X} (hZ : IsClosed Z) {e : ℕ∞}
     (hcodim : ∀ Y : IrreducibleCloseds X, (Y : Set X) ⊆ Z → e ≤ codimension Y)
     {I : Ideal Γ(U.toScheme, ⊤)}
     (hI : U.ι.base '' U.toScheme.zeroLocus (U := ⊤) (I : Set Γ(U.toScheme, ⊤)) ⊆ Z)
     {q : Ideal Γ(U.toScheme, ⊤)} (hq : q ∈ I.minimalPrimes) :
     e ≤ q.height := by
   exact PrimeSpectrum.le_height_of_mem_minimalPrimes_of_isOpenEmbedding
-    (Scheme.Hom.isOpenEmbedding (U.toScheme.isoSpec.inv ≫ U.ι)) hZ hcodim
+    (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (U.toScheme.isoSpec.inv ≫ U.ι)) hZ hcodim
     (image_zeroLocus_subset_of_isAffineOpen U hI) hq
 
 /-- **An exact codimension on a scheme, read as an exact height on an affine open.** Let `C` be a
@@ -89,8 +91,8 @@ let `I` be an ideal of `Γ(U, ⊤)` whose zero locus lies in `C` and which vanis
 The prime is the one cutting out `Z ∩ U`: it is minimal over `I` because `Z` is maximal
 (`PrimeSpectrum.vanishingIdeal_preimage_mem_minimalPrimes`) and its height is `codim(Z, X)` by
 [Stacks, Tag 02I4] (`PrimeSpectrum.height_vanishingIdeal_preimage`). -/
-theorem exists_mem_minimalPrimes_height_eq_of_isAffineOpen {X : Scheme.{u}} (U : X.Opens)
-    [IsAffine U.toScheme] {C : Set X} (hC : IsClosed C) {Z : IrreducibleCloseds X}
+theorem exists_mem_minimalPrimes_height_eq_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    [AlgebraicGeometry.IsAffine U.toScheme] {C : Set X} (hC : IsClosed C) {Z : IrreducibleCloseds X}
     (hmax : Maximal (fun W : IrreducibleCloseds X => (W : Set X) ⊆ C) Z)
     (hne : ((U : Set X) ∩ (Z : Set X)).Nonempty)
     {I : Ideal Γ(U.toScheme, ⊤)}
@@ -100,15 +102,15 @@ theorem exists_mem_minimalPrimes_height_eq_of_isAffineOpen {X : Scheme.{u}} (U :
     ∃ p : Ideal Γ(U.toScheme, ⊤), p ∈ I.minimalPrimes ∧ p.height = codimension Z := by
   set f := (U.toScheme.isoSpec.inv ≫ U.ι).base with hfdef
   have hf : Topology.IsOpenEmbedding f :=
-    Scheme.Hom.isOpenEmbedding (U.toScheme.isoSpec.inv ≫ U.ι)
+    AlgebraicGeometry.Scheme.Hom.isOpenEmbedding (U.toScheme.isoSpec.inv ≫ U.ι)
   have hfZ : f ⁻¹' (Z : Set X) ⊆ PrimeSpectrum.zeroLocus (I : Set Γ(U.toScheme, ⊤)) := by
-    rw [← Scheme.isoSpec_inv_preimage_zeroLocus (X := U.toScheme) (I : Set Γ(U.toScheme, ⊤))]
+    rw [← AlgebraicGeometry.Scheme.isoSpec_inv_preimage_zeroLocus (X := U.toScheme) (I : Set Γ(U.toScheme, ⊤))]
     exact fun p hp => hIZ hp
   have hne' : (f ⁻¹' (Z : Set X)).Nonempty := by
     obtain ⟨x, hxU, hxZ⟩ := hne
-    rw [← Scheme.Opens.range_ι] at hxU
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι] at hxU
     obtain ⟨y, hy⟩ := hxU
-    obtain ⟨p, hp⟩ := (Scheme.homeoOfIso U.toScheme.isoSpec.symm).surjective y
+    obtain ⟨p, hp⟩ := (AlgebraicGeometry.Scheme.homeoOfIso U.toScheme.isoSpec.symm).surjective y
     have hfp : f p = x := by
       change U.ι.base (U.toScheme.isoSpec.inv.base p) = x
       rw [show U.toScheme.isoSpec.inv.base p = y from hp, hy]
@@ -126,13 +128,14 @@ exactly when its nilradical is prime
 This is the hypothesis under which a reduction argument may replace the ring of an affine open by
 a domain: the quotient `Γ(X, ⊤) / √0` is then a domain with the same spectrum. -/
 @[ega "I 1.1.13" "necessity"]
-theorem isPrime_nilradical_of_isAffine (X : Scheme.{u}) [IsAffine X] [IrreducibleSpace X] :
+theorem isPrime_nilradical_of_isAffine (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine X] [IrreducibleSpace X] :
     (nilradical Γ(X, ⊤)).IsPrime := by
   rw [← PrimeSpectrum.irreducibleSpace_iff_isPrime_nilradical]
-  have h : IrreducibleSpace (Spec Γ(X, ⊤)) :=
-    (Scheme.homeoOfIso X.isoSpec).irreducibleSpace_iff.mp inferInstance
+  have h : IrreducibleSpace (AlgebraicGeometry.Spec Γ(X, ⊤)) :=
+    (AlgebraicGeometry.Scheme.homeoOfIso X.isoSpec).irreducibleSpace_iff.mp inferInstance
   convert! h
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

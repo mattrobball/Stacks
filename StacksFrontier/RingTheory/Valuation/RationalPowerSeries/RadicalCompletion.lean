@@ -48,6 +48,7 @@ inclusion `(t) ≤ √(t)`.
 * [Stacks Project, Tag 0CKX](https://stacks.math.columbia.edu/tag/0CKX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace RationalPowerSeries
@@ -345,3 +346,4 @@ theorem isEmpty_ringEquiv_adicCompletion_radical (k : Type*) [Field k] :
 end RationalPowerSeries
 
 end
+end Stacks

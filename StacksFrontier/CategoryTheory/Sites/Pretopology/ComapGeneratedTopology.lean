@@ -46,11 +46,13 @@ isomorphism through four cases.
 * [Stacks Project, Tag 00Z9](https://stacks.math.columbia.edu/tag/00Z9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 universe v₁ v₂ u₁ u₂
 
@@ -58,6 +60,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   (F : C ⥤ D) [F.Full] [F.Faithful] (hF : Function.Surjective F.obj)
 
 namespace Precoverage
+open scoped _root_.CategoryTheory.Precoverage
 
 include hF
 
@@ -95,8 +98,8 @@ theorem functorPullback_mem_toGrothendieck_comap {Y : D} {T : Sieve Y} (hT : P.S
     simp only [eqToHom_refl, Sieve.pullback_id]
     refine GrothendieckTopology.superset_covering _
       (Sieve.generate_functorPullback_le F R) ?_
-    refine generate_mem_toGrothendieck (J := P.comap F) ?_
-    rw [mem_comap_iff, map_functorPullback_of_surjective F hF]
+    refine Precoverage.generate_mem_toGrothendieck (J := P.comap F) ?_
+    rw [Precoverage.mem_comap_iff, map_functorPullback_of_surjective F hF]
     exact hR
   | top Y =>
     intro X hX
@@ -160,3 +163,4 @@ end Precoverage
 end CategoryTheory
 
 end
+end Stacks

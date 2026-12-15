@@ -65,7 +65,7 @@ universe u
 another is isomorphic to it, as soon as every automorphism over the base of the first target
 component is the image of an automorphism.**  The first component isomorphism is corrected by
 the automorphism measuring the failure of compatibility. -/
-theorem CategoryTheory.Limits.CategoricalPullback.nonempty_iso_of_iso_of_iso
+theorem _root_.Stacks.CategoryTheory.Limits.CategoricalPullback.nonempty_iso_of_iso_of_iso
     {𝒜 ℬ 𝒞 : Type*} [Category 𝒜] [Category ℬ] [Category 𝒞] {F : 𝒜 ⥤ 𝒞} {G : ℬ ⥤ 𝒞}
     {x y : CategoricalPullback F G} (u₀ : x.fst ≅ y.fst) (v : x.snd ≅ y.snd)
     (hrig : ∀ δ : F.obj y.fst ≅ F.obj y.fst, ∃ β : y.fst ≅ y.fst, F.map β.hom = δ.hom) :
@@ -84,24 +84,24 @@ which is free over `U`.**  This combines
 `AlgebraicGeometry.exists_isFiniteLocallyFree_restrict_iso_compat_of_isIso_restrict_free`, whose
 first chart is the freeness over `U`, with
 `AlgebraicGeometry.nonempty_pullback_iso_of_restrictChartIso_compat`. -/
-theorem exists_isFiniteLocallyFree_restrict_free_pullback_iso {X X' : Scheme.{u}} (b : X' ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isFiniteLocallyFree_restrict_free_pullback_iso {X X' : Scheme.{u}} (b : X' ⟶ X)
     {U V : X.Opens} [IsIso (b ∣_ V)] {I : Type u} [Finite I] {G : X'.Modules}
     (α : _root_.SheafOfModules.free.{u} I ⟶ G) (hUV : U ⊔ V = ⊤)
-    (hG : Scheme.Modules.IsFiniteLocallyFree G)
+    (hG : Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G)
     (hα : IsIso ((Scheme.Modules.restrictFunctor (b ⁻¹ᵁ U).ι).map α)) :
-    ∃ N : X.Modules, Scheme.Modules.IsFiniteLocallyFree N ∧
+    ∃ N : X.Modules, Stacks.AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree N ∧
       Nonempty (Scheme.Modules.restrict N U.ι ≅
         _root_.SheafOfModules.free (R := U.toScheme.ringCatSheaf) I) ∧
       Nonempty ((Scheme.Modules.pullback b).obj N ≅ G) := by
   obtain ⟨N, κ, hN, hcompat⟩ :=
-    exists_isFiniteLocallyFree_restrict_iso_compat_of_isIso_restrict_free b α hUV hG hα
+    Stacks.AlgebraicGeometry.exists_isFiniteLocallyFree_restrict_iso_compat_of_isIso_restrict_free b α hUV hG hα
   exact ⟨N, hN, ⟨κ ⟨false⟩⟩,
-    nonempty_pullback_iso_of_restrictChartIso_compat b α hUV N hα κ hcompat⟩
+    Stacks.AlgebraicGeometry.nonempty_pullback_iso_of_restrictChartIso_compat b α hUV N hα κ hcompat⟩
 
 /-- A functor carries `a ≫ f ≫ b` to an isomorphism when `a`, `b` are isomorphisms and it carries
 `f` to one.  Stated in an arbitrary category, so that it applies to sheaves of modules on schemes,
 at which `Functor.map_comp` does not rewrite. -/
-private theorem isIso_map_iso_comp_comp_iso {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] (P : 𝒞 ⥤ 𝒟)
+private theorem _root_.Stacks.AlgebraicGeometry.isIso_map_iso_comp_comp_iso {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟] (P : 𝒞 ⥤ 𝒟)
     {W X Y Z : 𝒞} (a : W ≅ X) (f : X ⟶ Y) (b : Y ≅ Z) [IsIso (P.map f)] :
     IsIso (P.map (a.hom ≫ f ≫ b.hom)) := by
   rw [P.map_comp, P.map_comp]
@@ -111,7 +111,7 @@ private theorem isIso_map_iso_comp_comp_iso {𝒞 𝒟 : Type*} [Category 𝒞] 
 bA ≫ s`, `G` is the inverse image of `GB` along `c`, and `αB : 𝒪^{⊕I} ⟶ GB` is invertible over the
 preimage under `bB` of an open `UB`, then `G` is trivialised by some `α` over the preimage under
 `bA` of `s ⁻¹ᵁ UB`. -/
-theorem exists_isIso_restrict_of_pullback {XA X'A XB X'B : Scheme.{u}} (bA : X'A ⟶ XA)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isIso_restrict_of_pullback {XA X'A XB X'B : Scheme.{u}} (bA : X'A ⟶ XA)
     (bB : X'B ⟶ XB) (c : X'A ⟶ X'B) (s : XA ⟶ XB) (h : c ≫ bB = bA ≫ s) {I : Type u}
     {G : X'A.Modules} {GB : X'B.Modules} (ι : G ≅ (Scheme.Modules.pullback c).obj GB)
     (UB : XB.Opens) (αB : _root_.SheafOfModules.free.{u} I ⟶ GB)
@@ -120,12 +120,12 @@ theorem exists_isIso_restrict_of_pullback {XA X'A XB X'B : Scheme.{u}} (bA : X'A
       IsIso ((Scheme.Modules.restrictFunctor (bA ⁻¹ᵁ (s ⁻¹ᵁ UB)).ι).map α) := by
   have hU : bA ⁻¹ᵁ (s ⁻¹ᵁ UB) = c ⁻¹ᵁ (bB ⁻¹ᵁ UB) := by
     rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, h]
-  refine ⟨(Scheme.Modules.pullbackFreeIso c I).symm.hom ≫ (Scheme.Modules.pullback c).map αB ≫
+  refine ⟨(Stacks.AlgebraicGeometry.Scheme.Modules.pullbackFreeIso c I).symm.hom ≫ (Scheme.Modules.pullback c).map αB ≫
     ι.symm.hom, ?_⟩
   rw [hU]
   have : IsIso ((Scheme.Modules.restrictFunctor (c ⁻¹ᵁ (bB ⁻¹ᵁ UB)).ι).map
-      ((Scheme.Modules.pullback c).map αB)) := StacksTag09NE.isIso_restrict_pullback_map c _ αB
-  exact isIso_map_iso_comp_comp_iso _ _ _ _
+      ((Scheme.Modules.pullback c).map αB)) := Stacks.StacksTag09NE.isIso_restrict_pullback_map c _ αB
+  exact Stacks.AlgebraicGeometry.isIso_map_iso_comp_comp_iso _ _ _ _
 
 end AlgebraicGeometry
 
@@ -186,12 +186,12 @@ exceptional line.**  Let `(ℰ, 𝒢, φ)` be a triple over the square of [Stack
 `ℰ` free of rank `r`, and suppose `𝒢` is trivialised by some `α` over the preimage of an open `U`
 containing the centre.  Then the triple comes from a finite locally free module on the base. -/
 theorem exists_vect_iso_of_isIso_restrict (r : ℕ)
-    (Ec : (Spec (.of (centerRing A f₁ f₂))).Vect)
+    (Ec : (AlgebraicGeometry.Scheme.Vect (Spec (.of (centerRing A f₁ f₂)))))
     (Em : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-      (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)).Vect)
+      (AlgebraicGeometry.Scheme.Vect (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂))))
     (φ : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-      (Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂)).obj Ec ≅
-        (Scheme.Vect.pullback (exceptionalToModification A f₁ f₂)).obj Em)
+      (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂)).obj Ec ≅
+        (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToModification A f₁ f₂)).obj Em)
     (ε : Ec.obj ≅ _root_.SheafOfModules.free (ULift.{u} (Fin r)))
     (U : (Spec (.of A)).Opens)
     (hZU : Set.range (centerToBase A f₁ f₂).base ⊆ (U : Set _))
@@ -202,27 +202,27 @@ theorem exists_vect_iso_of_isIso_restrict (r : ℕ)
     (hα : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
       IsIso ((Scheme.Modules.restrictFunctor (modificationToBase A f₁ f₂ ⁻¹ᵁ U).ι).map α)) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    ∃ N : (Spec (.of A)).Vect,
-      Nonempty ((⟨(Scheme.Vect.pullback (centerToBase A f₁ f₂)).obj N,
-          (Scheme.Vect.pullback (modificationToBase A f₁ f₂)).obj N,
-          (vectPullbackSquareIso (twoGenerator_isPullback A f₁ f₂).w.symm).app N⟩ :
-          CategoricalPullback (Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂))
-            (Scheme.Vect.pullback (exceptionalToModification A f₁ f₂))) ≅
+    ∃ N : (AlgebraicGeometry.Scheme.Vect (Spec (.of A))),
+      Nonempty ((⟨(AlgebraicGeometry.Scheme.Vect.pullback (centerToBase A f₁ f₂)).obj N,
+          (AlgebraicGeometry.Scheme.Vect.pullback (modificationToBase A f₁ f₂)).obj N,
+          (AlgebraicGeometry.vectPullbackSquareIso (twoGenerator_isPullback A f₁ f₂).w.symm).app N⟩ :
+          CategoricalPullback (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂))
+            (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToModification A f₁ f₂))) ≅
         ⟨Ec, Em, φ⟩) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   have := isIso_modificationToBase_restrict_centerComplement A f₁ f₂
   have hcov := sup_centerComplement_eq_top_of_range_subset A f₁ f₂ hZU
-  have hGflf : Scheme.Modules.IsFiniteLocallyFree Em.obj :=
+  have hGflf : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree Em.obj :=
     (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators Em.obj).mpr Em.property
   obtain ⟨N, hN, ⟨κ⟩, ⟨v⟩⟩ :=
-    exists_isFiniteLocallyFree_restrict_free_pullback_iso (modificationToBase A f₁ f₂) α hcov
+    AlgebraicGeometry.exists_isFiniteLocallyFree_restrict_free_pullback_iso (modificationToBase A f₁ f₂) α hcov
       hGflf hα
-  obtain ⟨u₀⟩ := nonempty_pullback_iso_free_of_range_subset (centerToBase A f₁ f₂) U hZU κ
-  let Nv : (Spec (.of A)).Vect :=
+  obtain ⟨u₀⟩ := AlgebraicGeometry.nonempty_pullback_iso_free_of_range_subset (centerToBase A f₁ f₂) U hZU κ
+  let Nv : (AlgebraicGeometry.Scheme.Vect (Spec (.of A))) :=
     ⟨N, (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators N).mp hN⟩
-  refine ⟨Nv, CategoricalPullback.nonempty_iso_of_iso_of_iso
+  refine ⟨Nv, CategoryTheory.Limits.CategoricalPullback.nonempty_iso_of_iso_of_iso
     (ObjectProperty.isoMk _ (u₀ ≪≫ ε.symm)) (ObjectProperty.isoMk _ v) fun δ => ?_⟩
-  obtain ⟨β, hβ⟩ := Scheme.Modules.exists_iso_pullback_map_eq_of_iso_free
+  obtain ⟨β, hβ⟩ := AlgebraicGeometry.Scheme.Modules.exists_iso_pullback_map_eq_of_iso_free
     (exceptionalToCenter A f₁ f₂) (bijective_appTop_exceptionalToCenter A f₁ f₂) ε
     ((ObjectProperty.ι _).mapIso δ)
   exact ⟨ObjectProperty.isoMk _ β, ObjectProperty.hom_ext _ hβ⟩
@@ -261,10 +261,10 @@ theorem exists_stage_modification_free (r : ℕ)
       ((Scheme.Modules.pullbackComp (exceptionalToModification A f₁ f₂)
         ((modificationStageCone A f₁ f₂).π.app k₀)).app G₀).symm ≪≫
       (Scheme.Modules.pullback (exceptionalToModification A f₁ f₂)).mapIso ι₀.symm ≪≫ e ≪≫
-      (Scheme.Modules.pullbackFreeIso ((exceptionalStageCone A f₁ f₂).π.app k₀) _).symm
+      (AlgebraicGeometry.Scheme.Modules.pullbackFreeIso ((exceptionalStageCone A f₁ f₂).π.app k₀) _).symm
   have : ∀ {a b : Over (initialIndex A)} (g : a ⟶ b),
       IsAffineHom ((exceptionalStageDiagram A f₁ f₂).map g) := fun g =>
-    isAffineHom_baseChangeDiagram_map _ _ _ g
+    AlgebraicGeometry.isAffineHom_baseChangeDiagram_map _ _ _ g
   have : CompactSpace (exceptionalStageOver A f₁ f₂).left :=
     Stacks.ProjAmple.compactSpace_proj_polyGrading
       (centerRing ↥(initialStage A f₁ f₂) (initialGen₁ A f₁ f₂) (initialGen₂ A f₁ f₂)) 1
@@ -273,16 +273,16 @@ theorem exists_stage_modification_free (r : ℕ)
       (exceptionalGrading ↥(initialStage A f₁ f₂)
         (initialGen₁ A f₁ f₂) (initialGen₂ A f₁ f₂))
   have : ∀ j, CompactSpace ((exceptionalStageDiagram A f₁ f₂).obj j) := fun j =>
-    compactSpace_baseChangeDiagram_obj _ _ _ j
+    AlgebraicGeometry.compactSpace_baseChangeDiagram_obj _ _ _ j
   have : ∀ j, QuasiSeparatedSpace ((exceptionalStageDiagram A f₁ f₂).obj j) := fun j =>
-    quasiSeparatedSpace_baseChangeDiagram_obj _ _ _ j
+    AlgebraicGeometry.quasiSeparatedSpace_baseChangeDiagram_obj _ _ _ j
   have : F.IsFinitePresentation :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation F
       (AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.pullback_scheme _ _ hG₀)
   have : Fr.IsFinitePresentation :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation Fr
       ((Stacks.Modules.isFiniteLocallyFree_iff_localGenerators Fr).mp
-        (Scheme.Modules.isFiniteLocallyFree_free _))
+        (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_free _))
   obtain ⟨k₁, ε, θ₁, -⟩ := Stacks.AlgebraicGeometry.ModuleLimits.exists_stage_iso_of_pullback_iso
     (exceptionalStageDiagram A f₁ f₂) (exceptionalStageCone A f₁ f₂)
     (isLimit_exceptionalStageCone A f₁ f₂) k₀ F Fr θ
@@ -298,7 +298,7 @@ theorem exists_stage_modification_free (r : ℕ)
         ((exceptionalToModificationStageDiagram A f₁ f₂).naturality ε)).symm.app G₀ ≪≫
       ((Scheme.Modules.pullbackComp ((exceptionalStageDiagram A f₁ f₂).map ε)
         ((exceptionalToModificationStageDiagram A f₁ f₂).app k₀)).app G₀).symm ≪≫ θ₁ ≪≫
-      Scheme.Modules.pullbackFreeIso ((exceptionalStageDiagram A f₁ f₂).map ε) _
+      AlgebraicGeometry.Scheme.Modules.pullbackFreeIso ((exceptionalStageDiagram A f₁ f₂).map ε) _
 
 /-- The morphism of stage diagrams induced by the inclusion of the exceptional line, on the
 second projection of the base change. -/
@@ -312,7 +312,7 @@ theorem exceptionalToModificationStageDiagram_app_snd (k : Over (initialIndex A)
           (exceptionalStageOver A f₁ f₂).hom ≫
         exceptionalToModification ↥(initialStage A f₁ f₂) (initialGen₁ A f₁ f₂)
           (initialGen₂ A f₁ f₂) :=
-  baseChangeMap_snd _ _ _ _
+  AlgebraicGeometry.baseChangeMap_snd _ _ _ _
 
 /-- **The coefficient base change squares carry the inclusion of the exceptional line over a stage
 ring to the stage component of the inclusion of the exceptional lines.** -/
@@ -342,7 +342,7 @@ theorem exceptionalToModification_comp_isoPullback_hom (k : Over (initialIndex A
   · refine ((Category.assoc _ _ _).trans (congrArg _ hM.isoPullback_hom_fst)).trans ?_
     refine Eq.trans ?_ (Category.assoc _ _ _)
     refine Eq.trans ?_ (congrArg (fun t => ψE.hom ≫ t)
-      (baseChangeMap_fst _ _ _ (exceptionalToModificationStageOver A f₁ f₂)).symm)
+      (AlgebraicGeometry.baseChangeMap_fst _ _ _ (exceptionalToModificationStageOver A f₁ f₂)).symm)
     refine Eq.trans ?_ hE.isoPullback_hom_fst.symm
     exact (twoGenerator_isPullback ↥(noetherianStage A f₁ f₂ k.left.unop)
       (algebraMap ↥(initialStage A f₁ f₂) _ (initialGen₁ A f₁ f₂))
@@ -377,13 +377,13 @@ theorem modificationStageCone_π_app_comp_modificationToBase (k : Over (initialI
     (initialGen₂ A f₁ f₂)).isoPullback_inv_fst)).trans ?_
   have hπ : (modificationStageCone A f₁ f₂).π.app k =
       (isPullback_modificationToBase_initialStage A f₁ f₂).isoPullback.hom ≫
-        (baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
+        (AlgebraicGeometry.baseChangeCone (noetherianStageSpecDiagram A f₁ f₂) (noetherianStageSpecCone A f₁ f₂)
           (initialIndex A) (modificationStageOver A f₁ f₂)).π.app k := rfl
-  have hbt := baseChangeTransition_fst ((noetherianStageSpecDiagram A f₁ f₂).map k.hom)
+  have hbt := AlgebraicGeometry.baseChangeTransition_fst ((noetherianStageSpecDiagram A f₁ f₂).map k.hom)
     ((noetherianStageSpecCone A f₁ f₂).π.app (initialIndex A))
     ((noetherianStageSpecCone A f₁ f₂).π.app k.left)
     ((noetherianStageSpecCone A f₁ f₂).w k.hom) (modificationStageOver A f₁ f₂)
-  rw [hπ, baseChangeCone_π_app]
+  rw [hπ, AlgebraicGeometry.baseChangeCone_π_app]
   refine (Category.assoc _ _ _).trans ((congrArg _ hbt).trans ?_)
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg (· ≫ (noetherianStageSpecCone A f₁ f₂).π.app k.left)
@@ -461,7 +461,7 @@ theorem exists_opens_isIso_restrict_hom_free (r : ℕ)
         _root_.SheafOfModules.free (ULift.{u} (Fin r)) :=
     (Scheme.Modules.pullbackComp _ ψ.hom).app Gk ≪≫ (Scheme.Modules.pullbackCongr hd).app Gk ≪≫
       ((Scheme.Modules.pullbackComp ψE.hom _).app Gk).symm ≪≫
-      (Scheme.Modules.pullback ψE.hom).mapIso ek ≪≫ Scheme.Modules.pullbackFreeIso ψE.hom _
+      (Scheme.Modules.pullback ψE.hom).mapIso ek ≪≫ AlgebraicGeometry.Scheme.Modules.pullbackFreeIso ψE.hom _
   obtain ⟨UB, αB, -, hZUB, -, hαB⟩ := exists_opens_cover_center_isIso_restrict_hom_free B
     (algebraMap A₀ B g₁) (algebraMap A₀ B g₂) r hGB eB
   let c := (modificationStageCone A f₁ f₂).π.app k ≫ ψ.inv
@@ -493,20 +493,20 @@ from `𝒢` over the complement of the centre, and the two component isomorphism
 compatible with `φ` by the rigidity of automorphisms along `𝐏¹_Z ⟶ Z`
 (`Stacks.AlmostBlowUp.exists_vect_iso_of_isIso_restrict`). -/
 theorem exists_vect_iso_of_free_center (r : ℕ)
-    (Ec : (Spec (.of (centerRing A f₁ f₂))).Vect)
+    (Ec : (AlgebraicGeometry.Scheme.Vect (Spec (.of (centerRing A f₁ f₂)))))
     (Em : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-      (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)).Vect)
+      (AlgebraicGeometry.Scheme.Vect (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂))))
     (φ : letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-      (Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂)).obj Ec ≅
-        (Scheme.Vect.pullback (exceptionalToModification A f₁ f₂)).obj Em)
+      (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂)).obj Ec ≅
+        (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToModification A f₁ f₂)).obj Em)
     (hEc : Nonempty (Ec.obj ≅ _root_.SheafOfModules.free (ULift.{u} (Fin r)))) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    ∃ N : (Spec (.of A)).Vect,
-      Nonempty ((⟨(Scheme.Vect.pullback (centerToBase A f₁ f₂)).obj N,
-          (Scheme.Vect.pullback (modificationToBase A f₁ f₂)).obj N,
-          (vectPullbackSquareIso (twoGenerator_isPullback A f₁ f₂).w.symm).app N⟩ :
-          CategoricalPullback (Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂))
-            (Scheme.Vect.pullback (exceptionalToModification A f₁ f₂))) ≅
+    ∃ N : (AlgebraicGeometry.Scheme.Vect (Spec (.of A))),
+      Nonempty ((⟨(AlgebraicGeometry.Scheme.Vect.pullback (centerToBase A f₁ f₂)).obj N,
+          (AlgebraicGeometry.Scheme.Vect.pullback (modificationToBase A f₁ f₂)).obj N,
+          (AlgebraicGeometry.vectPullbackSquareIso (twoGenerator_isPullback A f₁ f₂).w.symm).app N⟩ :
+          CategoricalPullback (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToCenter A f₁ f₂))
+            (AlgebraicGeometry.Scheme.Vect.pullback (exceptionalToModification A f₁ f₂))) ≅
         ⟨Ec, Em, φ⟩) := by
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   obtain ⟨ε⟩ := hEc
@@ -514,7 +514,7 @@ theorem exists_vect_iso_of_free_center (r : ℕ)
       _root_.SheafOfModules.free (ULift.{u} (Fin r)) :=
     (ObjectProperty.ι _).mapIso φ.symm ≪≫
       (Scheme.Modules.pullback (exceptionalToCenter A f₁ f₂)).mapIso ε ≪≫
-        Scheme.Modules.pullbackFreeIso (exceptionalToCenter A f₁ f₂) _
+        AlgebraicGeometry.Scheme.Modules.pullbackFreeIso (exceptionalToCenter A f₁ f₂) _
   obtain ⟨U, α, hZU, hα⟩ := exists_opens_isIso_restrict_hom_free A f₁ f₂ r Em.obj Em.property eG
   exact exists_vect_iso_of_isIso_restrict A f₁ f₂ r Ec Em φ ε U hZU α hα
 

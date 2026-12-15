@@ -53,7 +53,7 @@ open Stacks.AffineAlgebraEquivalence (appLE_congr_hom) in
 /-- The restriction map `appLE` of a morphism equal to the identity is the identity. -/
 theorem appLE_eq_id {X : Scheme.{u}} (g : X ⟶ X) (hg : g = 𝟙 X) (U : X.Opens)
     (e : U ≤ g ⁻¹ᵁ U) : g.appLE U U e = 𝟙 _ :=
-  (appLE_congr_hom hg e (by simp)).trans (Scheme.Hom.appLE_id_eq U)
+  (appLE_congr_hom hg e (by simp)).trans (AlgebraicGeometry.Scheme.Hom.appLE_id_eq U)
 
 /-- For a factorization `r = m ≫ q`, the sections of `q` followed by the restriction of `m` are the
 sections of `r`. -/
@@ -321,7 +321,7 @@ theorem exists_isFinite [IsDirectedOrder I] [Nonempty I] [CompactSpace S]
   obtain ⟨k, hk⟩ := (insert i₀ (σ.image jU)).exists_le
   refine ⟨k, hk i₀ (Finset.mem_insert_self _ _), ?_⟩
   refine (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨?_, hlft k⟩
-  refine isIntegralHom_of_iSup_eq_top _ (fun U : {U // U ∈ σ} ↦ ((U.val : S.Opens))) ?_ ?_
+  refine AlgebraicGeometry.isIntegralHom_of_iSup_eq_top _ (fun U : {U // U ∈ σ} ↦ ((U.val : S.Opens))) ?_ ?_
   · refine TopologicalSpace.Opens.ext ?_
     rw [TopologicalSpace.Opens.coe_iSup]
     refine Set.eq_univ_of_univ_subset (hσ.trans ?_)
@@ -343,7 +343,7 @@ theorem exists_isFinite [IsDirectedOrder I] [Nonempty I] [CompactSpace S]
       rw [heq]
       exact RingHom.isIntegral_stableUnderComposition _ _ (hjUint U.val)
         (finite_transMap hp haffHom hfinite _ U.val.property _ _ hkU).to_isIntegral
-    exact isIntegralHom_of_isAffine _ hA (isIntegral_app_top_morphismRestrict _ _ hI)
+    exact AlgebraicGeometry.isIntegralHom_of_isAffine _ hA (AlgebraicGeometry.isIntegral_app_top_morphismRestrict _ _ hI)
 
 end Stacks.Tag09ZNAffineReduction
 

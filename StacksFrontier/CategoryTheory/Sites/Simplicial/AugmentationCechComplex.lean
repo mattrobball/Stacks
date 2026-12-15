@@ -89,24 +89,26 @@ preserves limits and reflects isomorphisms, hence reflects limits.
 * [Stacks Project, Tag 04DB](https://stacks.math.columbia.edu/tag/04DB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicTopology
 open Stacks.Topos.AbelianPushforward
 open scoped Simplicial
 
 universe v₁ u₁ v₂ u₂ u
 
 namespace SimplexCategory
+open scoped _root_.SimplexCategory
 
 /-- The first of the two cofaces `⦋0⦌ ⟶ ⦋1⦌` is the vertex `1` of the one-simplex. -/
-theorem δ_zero_eq_const_one : δ (0 : Fin 2) = const ⦋0⦌ ⦋1⦌ 1 := by
+theorem δ_zero_eq_const_one : _root_.SimplexCategory.δ (0 : Fin 2) = _root_.SimplexCategory.const ⦋0⦌ ⦋1⦌ 1 := by
   ext i
   revert i
   decide
 
 /-- The second of the two cofaces `⦋0⦌ ⟶ ⦋1⦌` is the vertex `0` of the one-simplex. -/
-theorem δ_one_eq_const_zero : δ (1 : Fin 2) = const ⦋0⦌ ⦋1⦌ 0 := by
+theorem δ_one_eq_const_zero : _root_.SimplexCategory.δ (1 : Fin 2) = _root_.SimplexCategory.const ⦋0⦌ ⦋1⦌ 0 := by
   ext i
   revert i
   decide
@@ -114,6 +116,7 @@ theorem δ_one_eq_const_zero : δ (1 : Fin 2) = const ⦋0⦌ ⦋1⦌ 0 := by
 end SimplexCategory
 
 namespace CategoryTheory.CosimplicialObject
+open scoped _root_.CategoryTheory.CosimplicialObject
 
 section Preadditive
 
@@ -505,3 +508,4 @@ end SimplicialSiteSituation
 end CategoryTheory
 
 end
+end Stacks

@@ -37,13 +37,15 @@ covering family are jointly conservative
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- Base change along the structure morphism of `U` is continuous, at the spelling of the two
 topologies the restriction along post-composition is formed with. -/
@@ -73,9 +75,9 @@ def objRestrictPostAdjunction :
           pullback.fst ((postcompose B X hX U).obj W.unop).obj.hom U.obj.hom = 𝟙 _ :=
         congrArg (fun g => g.hom.left)
           ((postcomposeBaseChangeAdjunction B X hX U).left_triangle_components W.unop)
-      change (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (B.inclusion.map
+      change (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
           (pullback.fst ((postcompose B X hX U).obj W.unop).obj.hom U.obj.hom)).op) ≫
-        (forget₂ CommRingCat RingCat).map (Scheme.Γ.map (B.inclusion.map
+        (forget₂ CommRingCat RingCat).map (AlgebraicGeometry.Scheme.Γ.map (B.inclusion.map
           ((postcompose B X hX U).map
             ((postcomposeBaseChangeAdjunction B X hX U).unit.app W.unop)).hom.left).op) = 𝟙 _
       have haux : B.inclusion.map ((postcompose B X hX U).map
@@ -84,9 +86,9 @@ def objRestrictPostAdjunction :
             𝟙 _ :=
         (B.inclusion.map_comp _ _).symm.trans ((congrArg B.inclusion.map hu).trans
           (B.inclusion.map_id _))
-      have h₃ := (Scheme.Γ.map_comp _ _).symm.trans ((congrArg Scheme.Γ.map
+      have h₃ := (AlgebraicGeometry.Scheme.Γ.map_comp _ _).symm.trans ((congrArg AlgebraicGeometry.Scheme.Γ.map
         ((op_comp).symm.trans ((congrArg Quiver.Hom.op haux).trans op_id))).trans
-          (Scheme.Γ.map_id _))
+          (AlgebraicGeometry.Scheme.Γ.map_id _))
       rw [← Functor.map_comp]
       exact (congrArg (forget₂ CommRingCat RingCat).map h₃).trans
         ((forget₂ CommRingCat RingCat).map_id _))
@@ -122,3 +124,4 @@ theorem isIso_of_isIso_pullback_map_of_coversTop {ι : Type*} (V : ι → SmallE
   exact isIso_of_reflects_iso _ (objRestrictEquivalence B X hX (V i)).functor
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

@@ -17,15 +17,17 @@ epimorphism, resp. an isomorphism, exactly when `θ` is, by the étale locality 
 * `AlgebraicGeometry.Space.Presentation.IsAtlasMapComp.epi_iff` and `….isIso_iff`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.Presentation.IsAtlasMapComp
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : AlgebraicSpaces B S hS} {P : Presentation B S hS X.obj X.property}
   {M N : Modules.{u, u} B S hS X.obj X.property}
   {C D : Modules.{u, u} B S hS (yoneda.obj P.U) (isAlgebraicSpace_yoneda B S hS P.U)}
@@ -62,3 +64,4 @@ theorem isIso_iff (h : P.IsAtlasMapComp eN κM θ χ) [IsIso κM] : IsIso χ ↔
 end AlgebraicGeometry.Space.Presentation.IsAtlasMapComp
 
 end
+end Stacks

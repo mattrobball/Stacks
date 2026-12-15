@@ -32,6 +32,7 @@ a statement about a module category with a free universe parameter needs.
 * [Stacks Project, Tag 031D](https://stacks.math.columbia.edu/tag/031D)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
@@ -103,3 +104,4 @@ public theorem Module.Finite.adicCompletion_of_finite_quotient_smul_top {R : Typ
       (AdicCompletion I R ⧸ I.map (algebraMap R (AdicCompletion I R))) _)
 
 end
+end Stacks

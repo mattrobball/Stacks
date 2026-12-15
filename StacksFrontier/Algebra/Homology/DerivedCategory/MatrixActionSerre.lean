@@ -26,9 +26,10 @@ every cohomology object of `L ∈ D(C)` lies in `B`, then so does every cohomolo
 * [Stacks Project, Tag 08IS](https://stacks.math.columbia.edu/tag/08IS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v u
 
@@ -75,7 +76,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts hasBinaryBiproducts_of_fi
 
 section Split
 
-open HomologicalComplex ComplexShape
+open _root_.HomologicalComplex ComplexShape
 
 variable {Bc : Type*} [Category Bc] [Preadditive Bc] [HasZeroObject Bc]
 
@@ -304,3 +305,4 @@ end Serre
 end CategoryTheory.MatrixAction
 
 end
+end Stacks

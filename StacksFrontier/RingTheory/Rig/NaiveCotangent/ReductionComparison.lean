@@ -54,9 +54,10 @@ which is the degree-`-1` part of the identification of
 * [Stacks Project, Tag 0AJU](https://stacks.math.columbia.edu/tag/0AJU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Algebra MvPolynomial
+open _root_.Algebra MvPolynomial
 
 namespace Rig
 
@@ -339,3 +340,4 @@ end CompletedPolynomialPresentation
 end Rig
 
 end
+end Stacks

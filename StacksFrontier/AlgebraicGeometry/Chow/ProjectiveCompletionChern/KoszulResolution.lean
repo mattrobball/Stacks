@@ -33,20 +33,20 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opp
 universe u
 
 /-- An element of `⋀⁰ M` is its coordinate times the generator. -/
-theorem exteriorPower.eq_zeroEquiv_smul_symm_one {R M : Type*} [CommRing R] [AddCommGroup M]
+theorem _root_.Stacks.exteriorPower.eq_zeroEquiv_smul_symm_one {R M : Type*} [CommRing R] [AddCommGroup M]
     [Module R M] (v : ⋀[R]^0 M) :
     v = exteriorPower.zeroEquiv R M v • (exteriorPower.zeroEquiv R M).symm 1 := by
   rw [← map_smul, smul_eq_mul, mul_one, LinearEquiv.symm_apply_apply]
 
 /-- **The contraction in degree zero is the functional**: `ι(m) ↦ ψ(m) · 1`. -/
-theorem exteriorPower.contraction_zero_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.exteriorPower.contraction_zero_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (ψ : M →ₗ[R] R) (v : ⋀[R]^1 M) :
-    exteriorPower.contraction ψ 0 v =
+    Stacks.exteriorPower.contraction ψ 0 v =
       ψ (exteriorPower.oneEquiv R M v) • (exteriorPower.zeroEquiv R M).symm 1 := by
   have hv : v = exteriorPower.ιMulti R 1 (fun _ => exteriorPower.oneEquiv R M v) := by
     rw [← exteriorPower.oneEquiv_symm_apply, LinearEquiv.symm_apply_apply]
   conv_lhs => rw [hv]
-  rw [exteriorPower.contraction_ιMulti, Fin.sum_univ_one, exteriorPower.zeroEquiv_symm_apply,
+  rw [Stacks.exteriorPower.contraction_ιMulti, Fin.sum_univ_one, exteriorPower.zeroEquiv_symm_apply,
     one_smul]
   simp only [pow_zero, one_smul, Fin.val_zero]
   congr 2
@@ -62,13 +62,13 @@ variable {X : Scheme.{u}} (𝒞 : X.Modules)
 /-- The comparison `(⋀ⁿ 𝒦)_ξ ≅ ⋀ⁿ(𝒦_ξ)` of Tag 01CH. -/
 abbrev wedgeStalk (n : ℕ) (ξ : space 𝒞) :=
   SheafOfModules.exteriorPowerStalkEquiv (Osharp := (space 𝒞).sheaf)
-    (Scheme.Modules.exteriorAlgebra (kernelModule 𝒞))
-    (Scheme.Modules.exteriorGenerator (kernelModule 𝒞))
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (kernelModule 𝒞)) n ξ
+    (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (kernelModule 𝒞))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (kernelModule 𝒞))
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (kernelModule 𝒞)) n ξ
 
 /-- The generator of the stalk of `⋀⁰ 𝒦`. -/
 def wedgeZeroGen (ξ : space 𝒞) :
-    ↑(TopCat.Presheaf.stalk (Scheme.Modules.exteriorPower (kernelModule 𝒞)
+    ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞)
       ((0 : ℕ) : ℤ)).val.presheaf ξ) :=
   (wedgeStalk 𝒞 0 ξ).symm ((exteriorPower.zeroEquiv _ _).symm 1)
 
@@ -83,18 +83,18 @@ private theorem wedgeStalk_zero_smul_wedgeZeroGen (ξ : space 𝒞)
 /-- **The stalk of the Koszul differential `⋀¹ 𝒦 ⟶ ⋀⁰ 𝒦` is `φ_ξ`**, in the basis of the
 stalk of `⋀⁰ 𝒦`. -/
 theorem stalkMapL_koszulContraction_zero (ξ : space 𝒞)
-    (w : ↑(TopCat.Presheaf.stalk (Scheme.Modules.exteriorPower (kernelModule 𝒞)
+    (w : ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞)
       ((0 + 1 : ℕ) : ℤ)).val.presheaf ξ)) :
     PresheafOfModules.stalkMapL ξ
-        (Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0).val w =
+        (AlgebraicGeometry.Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0).val w =
       Stacks.KoszulStalk.stalkDual (Osharp := (space 𝒞).sheaf) (M := kernelModule 𝒞)
           (koszulMap 𝒞) ξ (exteriorPower.oneEquiv _ _ (wedgeStalk 𝒞 (0 + 1) ξ w)) •
         wedgeZeroGen 𝒞 ξ := by
   apply (wedgeStalk 𝒞 0 ξ).injective
   refine (SheafOfModules.exteriorPowerStalkEquiv_stalkMapL_exteriorContraction
-    (Osharp := (space 𝒞).sheaf) (Scheme.Modules.exteriorAlgebra (kernelModule 𝒞))
-    (Scheme.Modules.exteriorGenerator (kernelModule 𝒞))
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (kernelModule 𝒞)) (koszulMap 𝒞) 0 ξ
+    (Osharp := (space 𝒞).sheaf) (AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (kernelModule 𝒞))
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (kernelModule 𝒞))
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (kernelModule 𝒞)) (koszulMap 𝒞) 0 ξ
     (Stacks.KoszulStalk.stalkDual (Osharp := (space 𝒞).sheaf) (M := kernelModule 𝒞)
       (koszulMap 𝒞) ξ)
     (Stacks.KoszulStalk.stalkDual_germ (Osharp := (space 𝒞).sheaf) (koszulMap 𝒞) ξ) w).trans ?_
@@ -126,7 +126,7 @@ theorem stalkMapL_hom_inv {Y : Scheme.{u}} {A B : SheafOfModules.{u} Y.ringCatSh
   rw [← stalkMapL_comp, e.inv_hom_id, stalkMapL_id]
 
 /-- The identification `⋀⁰ 𝒦 ≅ 𝒪_E`. -/
-def wedgeZeroIso : Scheme.Modules.exteriorPower (kernelModule 𝒞) ((0 : ℕ) : ℤ) ≅
+def wedgeZeroIso : AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞) ((0 : ℕ) : ℤ) ≅
     SheafOfModules.unit (space 𝒞).ringCatSheaf :=
   (SheafOfModules.algebras _ (kernelModule 𝒞)).exteriorPieceIso_zero
 
@@ -145,7 +145,7 @@ theorem bijective_wedgeZeroStalk (ξ : space 𝒞) :
 /-- Every element of the stalk of `⋀⁰ 𝒦` is its coordinate in `⋀⁰(𝒦_ξ)` times
 `wedgeZeroGen 𝒞 ξ`. -/
 theorem eq_smul_wedgeZeroGen (ξ : space 𝒞)
-    (y : ↑(TopCat.Presheaf.stalk (Scheme.Modules.exteriorPower (kernelModule 𝒞)
+    (y : ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞)
       ((0 : ℕ) : ℤ)).val.presheaf ξ)) :
     y = exteriorPower.zeroEquiv ↑(TopCat.Presheaf.stalk (space 𝒞).sheaf.obj ξ)
       ↑(TopCat.Presheaf.stalk (kernelModule 𝒞).val.presheaf ξ) (wedgeStalk 𝒞 0 ξ y) •
@@ -164,7 +164,7 @@ theorem isUnit_wedgeZeroStalk_gen (ξ : space 𝒞) :
 variable (r : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒞 r]
 
 /-- **The augmentation `⋀⁰ 𝒦 ≅ 𝒪_E ⟶ i_* 𝒪_X`.** -/
-def koszulAug : Scheme.Modules.exteriorPower (kernelModule 𝒞) ((0 : ℕ) : ℤ) ⟶
+def koszulAug : AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞) ((0 : ℕ) : ℤ) ⟶
     (Scheme.Modules.pushforward (zeroSec 𝒞 r)).obj (SheafOfModules.unit X.ringCatSheaf) :=
   (wedgeZeroIso 𝒞).hom ≫ unitToZeroSec 𝒞 r
 
@@ -224,10 +224,10 @@ theorem epsStalk_eq_zero_iff (ξ : space 𝒞) (f : ↑(TopCat.Presheaf.stalk (s
 
 /-- At every stalk, the Koszul differential `⋀¹ 𝒦 ⟶ ⋀⁰ 𝒦` followed by `koszulAug` is zero. -/
 theorem stalkMapL_koszulContraction_zero_koszulAug (ξ : space 𝒞)
-    (w : ↑(TopCat.Presheaf.stalk (Scheme.Modules.exteriorPower (kernelModule 𝒞)
+    (w : ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞)
       ((0 + 1 : ℕ) : ℤ)).val.presheaf ξ)) :
     PresheafOfModules.stalkMapL ξ (koszulAug 𝒞 r).val (PresheafOfModules.stalkMapL ξ
-        (Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0).val w) = 0 := by
+        (AlgebraicGeometry.Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0).val w) = 0 := by
   rw [stalkMapL_koszulContraction_zero, stalkMapL_koszulAug]
   refine (epsStalk_eq_zero_iff 𝒞 r ξ _).2 ⟨wedgeZeroStalk 𝒞 ξ (wedgeZeroGen 𝒞 ξ) •
     exteriorPower.oneEquiv _ _ (wedgeStalk 𝒞 (0 + 1) ξ w), ?_⟩
@@ -236,14 +236,14 @@ theorem stalkMapL_koszulContraction_zero_koszulAug (ξ : space 𝒞)
 
 /-- **The augmented Koszul complex is a complex in degree zero.** -/
 theorem koszulContraction_zero_comp_koszulAug :
-    Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0 ≫ koszulAug 𝒞 r = 0 :=
+    AlgebraicGeometry.Scheme.Modules.koszulContraction (kernelModule 𝒞) (koszulMap 𝒞) 0 ≫ koszulAug 𝒞 r = 0 :=
   Stacks.SheafOfModules.TopWedge.eq_zero_of_stalkMapL_eq_zero (Osharp := (space 𝒞).sheaf) _
     fun ξ z => (stalkMapL_comp _ _ ξ z).trans (stalkMapL_koszulContraction_zero_koszulAug 𝒞 r ξ z)
 
 /-- If an element `y` of the stalk of `⋀⁰ 𝒦` lies in the kernel of the stalk of `koszulAug`,
 then its coordinate in `⋀⁰(𝒦_ξ)` is in the image of `φ_ξ`. -/
 theorem exists_stalkDual_eq_coord (ξ : space 𝒞)
-    (y : ↑(TopCat.Presheaf.stalk (Scheme.Modules.exteriorPower (kernelModule 𝒞)
+    (y : ↑(TopCat.Presheaf.stalk (AlgebraicGeometry.Scheme.Modules.exteriorPower (kernelModule 𝒞)
       ((0 : ℕ) : ℤ)).val.presheaf ξ))
     (hy : PresheafOfModules.stalkMapL ξ (koszulAug 𝒞 r).val y = 0) :
     ∃ k, Stacks.KoszulStalk.stalkDual (Osharp := (space 𝒞).sheaf) (M := kernelModule 𝒞)
@@ -280,7 +280,7 @@ theorem exact_koszulAug :
 /-- The augmentation `⋀⁰ 𝒦 ⟶ i_* 𝒪_X` is an epimorphism. -/
 theorem epi_koszulAug : Epi (koszulAug 𝒞 r) := by
   have h1 : Epi (unitToZeroSec 𝒞 r) :=
-    ClosedImmersionCoherentImage.epi_unitToPushforwardUnit (zeroSec 𝒞 r)
+    AlgebraicGeometry.ClosedImmersionCoherentImage.epi_unitToPushforwardUnit (zeroSec 𝒞 r)
   have h2 : Epi (wedgeZeroIso 𝒞).hom := ⟨fun g h hgh =>
     (Iso.inv_hom_id_assoc (wedgeZeroIso 𝒞) g).symm.trans
       ((congrArg (fun t => (wedgeZeroIso 𝒞).inv ≫ t) hgh).trans

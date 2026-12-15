@@ -72,9 +72,9 @@ namespace Stacks.Etale
 open _root_.AlgebraicGeometry
 
 variable {X Y W U V V₀ : Scheme.{u}} (f : X ⟶ Y) (w : W ⟶ Y) (p : U ⟶ X) (q : V ⟶ W)
-  (q₀ : V₀ ⟶ Y) (e : pullback q (pullback.snd f w) ≅ pullback p (pullback.fst f w))
+  (q₀ : V₀ ⟶ Y) (e : Limits.pullback q (pullback.snd f w) ≅ Limits.pullback p (pullback.fst f w))
   (he : e.hom ≫ pullback.snd p (pullback.fst f w) = pullback.snd q (pullback.snd f w))
-  (Ψ : pullback q₀ w ≅ V) (hΨq : Ψ.hom ≫ q = pullback.snd q₀ w)
+  (Ψ : Limits.pullback q₀ w ≅ V) (hΨq : Ψ.hom ≫ q = pullback.snd q₀ w)
   (hequiv : ∀ {Z : Scheme.{u}} (v₀ : Z ⟶ V₀) (w₁ x₂ : Z ⟶ W) (x : Z ⟶ X)
     (h₁ : v₀ ≫ q₀ = w₁ ≫ w) (hx : x ≫ f = w₁ ≫ w) (h₂ : x ≫ f = x₂ ≫ w)
     (hg : (pullback.lift v₀ w₁ h₁ ≫ Ψ.hom) ≫ q ≫ w = x ≫ f),
@@ -174,22 +174,22 @@ theorem etaleDescentAlongAffineEtaleSurjection :
       (pullback.lift v₀ w₁ h ≫ Ψ.hom) ≫ q = w₁ := by
     intro Z v₀ w₁ h
     rw [Category.assoc, hΨq, pullback.lift_snd]
-  set a : pullback q₀ f ⟶ X := pullback.snd q₀ f with ha
-  set a₀ : pullback q₀ f ⟶ V₀ := pullback.fst q₀ f with ha₀
+  set a : Limits.pullback q₀ f ⟶ X := pullback.snd q₀ f with ha
+  set a₀ : Limits.pullback q₀ f ⟶ V₀ := pullback.fst q₀ f with ha₀
   have _ : Etale a := by rw [ha]; infer_instance
   have hacond : a₀ ≫ q₀ = a ≫ f := by rw [ha₀, ha]; exact pullback.condition
   -- the `V₀`-point and the `W`-point attached to a point of `A ×_X (X ×_Y W)`
-  have hdata₃ : ∀ {Z : Scheme.{u}} (x : Z ⟶ X) (m : Z ⟶ pullback f w),
+  have hdata₃ : ∀ {Z : Scheme.{u}} (x : Z ⟶ X) (m : Z ⟶ Limits.pullback f w),
       x = m ≫ pullback.fst f w → x ≫ f = (m ≫ pullback.snd f w) ≫ w := by
     intro Z x m hm
     rw [hm, Category.assoc, hmcond, Category.assoc]
-  have hdata : ∀ {Z : Scheme.{u}} (α : Z ⟶ pullback q₀ f) (m : Z ⟶ pullback f w),
+  have hdata : ∀ {Z : Scheme.{u}} (α : Z ⟶ Limits.pullback q₀ f) (m : Z ⟶ Limits.pullback f w),
       α ≫ a = m ≫ pullback.fst f w →
       (α ≫ a₀) ≫ q₀ = (m ≫ pullback.snd f w) ≫ w := by
     intro Z α m hm
     rw [Category.assoc, hacond, ← Category.assoc]
     exact hdata₃ _ m hm
-  have hdata₂ : ∀ {Z : Scheme.{u}} (α : Z ⟶ pullback q₀ f) (m : Z ⟶ pullback f w)
+  have hdata₂ : ∀ {Z : Scheme.{u}} (α : Z ⟶ Limits.pullback q₀ f) (m : Z ⟶ Limits.pullback f w)
       (hm : α ≫ a = m ≫ pullback.fst f w),
       (pullback.lift (α ≫ a₀) (m ≫ pullback.snd f w) (hdata α m hm) ≫ Ψ.hom) ≫ q ≫ w =
         (α ≫ a) ≫ f := by
@@ -208,8 +208,8 @@ theorem etaleDescentAlongAffineEtaleSurjection :
     (k₁ ≫ a) (hdata₂ k₁ k₂ hkcond) with hβdef
   have hβp : β ≫ p = k₁ ≫ a :=
     uCoord_comp_proj f w p q e he _ (k₁ ≫ a) (hdata₂ k₁ k₂ hkcond)
-  have hβcomp : ∀ {Z : Scheme.{u}} (z : Z ⟶ pullback a (pullback.fst f w))
-      (α : Z ⟶ pullback q₀ f) (m : Z ⟶ pullback f w) (hα : z ≫ k₁ = α) (hm : z ≫ k₂ = m)
+  have hβcomp : ∀ {Z : Scheme.{u}} (z : Z ⟶ Limits.pullback a (pullback.fst f w))
+      (α : Z ⟶ Limits.pullback q₀ f) (m : Z ⟶ Limits.pullback f w) (hα : z ≫ k₁ = α) (hm : z ≫ k₂ = m)
       (hc : α ≫ a = m ≫ pullback.fst f w),
       z ≫ β = uCoord f w p q e
         (pullback.lift (α ≫ a₀) (m ≫ pullback.snd f w) (hdata α m hc) ≫ Ψ.hom) (α ≫ a)
@@ -232,7 +232,7 @@ theorem etaleDescentAlongAffineEtaleSurjection :
       exact hdata₂ α m hc
     rw [hβdef, comp_uCoord f w p q e z _ (k₁ ≫ a) (hdata₂ k₁ k₂ hkcond) hcu]
     exact uCoord_congr f w p q e h1 hxx _ _
-  have hkc : ∀ {Z : Scheme.{u}} (t : Z ⟶ pullback a (pullback.fst f w)),
+  have hkc : ∀ {Z : Scheme.{u}} (t : Z ⟶ Limits.pullback a (pullback.fst f w)),
       (t ≫ k₁) ≫ a = (t ≫ k₂) ≫ pullback.fst f w := by
     intro Z t
     rw [Category.assoc, Category.assoc, hkcond]
@@ -256,13 +256,13 @@ theorem etaleDescentAlongAffineEtaleSurjection :
     · rw [pullback.lift_snd, pullback.lift_snd]
     · rw [hj]
   obtain ⟨γ, hγp, hγβ⟩ :=
-    _root_.AlgebraicGeometry.exists_hom_of_pullbackFst_comp_eq_of_etale_surjective
+    AlgebraicGeometry.exists_hom_of_pullbackFst_comp_eq_of_etale_surjective
       a p (pullback.fst f w) β hβp hcomp
   -- the comparison morphism in the other direction
   set l₁ := pullback.fst p (pullback.fst f w) with hl₁
   have hlcond : l₁ ≫ p =
       pullback.snd p (pullback.fst f w) ≫ pullback.fst f w := pullback.condition
-  have hvdata : ∀ {Z : Scheme.{u}} (uu : Z ⟶ U) (m : Z ⟶ pullback f w)
+  have hvdata : ∀ {Z : Scheme.{u}} (uu : Z ⟶ U) (m : Z ⟶ Limits.pullback f w)
       (hm : uu ≫ p = m ≫ pullback.fst f w),
       (vCoord f w p q e uu (uu ≫ p) (m ≫ pullback.snd f w) (hdata₃ _ m hm) rfl ≫ Ψ.inv ≫
         pullback.fst q₀ w) ≫ q₀ = (uu ≫ p) ≫ f := by
@@ -290,8 +290,8 @@ theorem etaleDescentAlongAffineEtaleSurjection :
       rfl ≫ Ψ.inv ≫ pullback.fst q₀ w := by
     rw [hβ'def, ha₀]
     exact pullback.lift_fst _ _ _
-  have hβ'comp : ∀ {Z : Scheme.{u}} (z : Z ⟶ pullback p (pullback.fst f w)) (uu : Z ⟶ U)
-      (m : Z ⟶ pullback f w) (hu : z ≫ l₁ = uu)
+  have hβ'comp : ∀ {Z : Scheme.{u}} (z : Z ⟶ Limits.pullback p (pullback.fst f w)) (uu : Z ⟶ U)
+      (m : Z ⟶ Limits.pullback f w) (hu : z ≫ l₁ = uu)
       (hm : z ≫ pullback.snd p (pullback.fst f w) = m)
       (hc : uu ≫ p = m ≫ pullback.fst f w),
       z ≫ β' ≫ a₀ = vCoord f w p q e uu (uu ≫ p) (m ≫ pullback.snd f w)
@@ -305,7 +305,7 @@ theorem etaleDescentAlongAffineEtaleSurjection :
       (by rw [hxu, hxm]; exact hdata₃ _ m hc) (Category.assoc _ _ _)]
     exact congrArg (fun t ↦ t ≫ Ψ.inv ≫ pullback.fst q₀ w)
       (vCoord_congr f w p q e hu hxu hxm _ _ _ _)
-  have hlc : ∀ {Z : Scheme.{u}} (t : Z ⟶ pullback p (pullback.fst f w)),
+  have hlc : ∀ {Z : Scheme.{u}} (t : Z ⟶ Limits.pullback p (pullback.fst f w)),
       (t ≫ l₁) ≫ p = (t ≫ pullback.snd p (pullback.fst f w)) ≫ pullback.fst f w := by
     intro Z t
     rw [Category.assoc, Category.assoc, hlcond]
@@ -331,12 +331,12 @@ theorem etaleDescentAlongAffineEtaleSurjection :
       simp only [← Category.assoc]
       rw [hj]
   obtain ⟨δ, hδa, hδβ'⟩ :=
-    _root_.AlgebraicGeometry.exists_hom_of_pullbackFst_comp_eq_of_etale_surjective
+    AlgebraicGeometry.exists_hom_of_pullbackFst_comp_eq_of_etale_surjective
       p a (pullback.fst f w) β' hβ'a hβ'c
   rw [← hl₁] at hδβ'
   -- the two composites are the identity
   have hδγ : δ ≫ γ = 𝟙 U := by
-    refine _root_.AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale p
+    refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale p
       (l₁) _ _ ?_ ?_
     · rw [Category.assoc, hγp, hδa, Category.id_comp]
     · have hn : β' ≫ a = pullback.snd p (pullback.fst f w) ≫ pullback.fst f w :=
@@ -376,8 +376,8 @@ theorem etaleDescentAlongAffineEtaleSurjection :
               ((pullback.lift_snd _ _ _).trans (pullback.lift_snd _ _ _).symm))
         _ = l₁ := uCoord_vCoord f w p q e he _ _ _ _ rfl _
         _ = l₁ ≫ 𝟙 U := (Category.comp_id _).symm
-  have hγδ : γ ≫ δ = 𝟙 (pullback q₀ f) := by
-    refine _root_.AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale a k₁ _ _ ?_ ?_
+  have hγδ : γ ≫ δ = 𝟙 (Limits.pullback q₀ f) := by
+    refine AlgebraicGeometry.eq_of_comp_eq_of_surjective_of_etale a k₁ _ _ ?_ ?_
     · rw [Category.assoc, hδa, hγp, Category.id_comp]
     · have hm : β ≫ p = k₂ ≫ pullback.fst f w := hβp.trans hkcond
       set m := pullback.lift β k₂ hm with hmdef
@@ -425,7 +425,7 @@ bound for the degree of the fibres, descending at each step by Tag 0245 as
   sga "1 IX 4.10",
   sga "4 VIII 1.1" "partial"]
 theorem isEquivalence_etalePullback_of_integral_universallyInjective_surjective
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [UniversallyInjective f] [Surjective f] :
+    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegralHom f] [AlgebraicGeometry.UniversallyInjective f] [Surjective f] :
     letI : MorphismProperty.HasPullbacksAlong
         (@Etale : MorphismProperty Scheme.{u}) f := ⟨fun _ _ ↦ inferInstance⟩
     letI : MorphismProperty.IsStableUnderBaseChangeAlong
@@ -434,8 +434,8 @@ theorem isEquivalence_etalePullback_of_integral_universallyInjective_surjective
     (show Y.Etale ⥤ X.Etale from
       MorphismProperty.Over.pullback
         (@Etale : MorphismProperty Scheme.{u}) ⊤ f).IsEquivalence :=
-  have : UniversalHomeomorphism f :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
+  have : AlgebraicGeometry.UniversalHomeomorphism f :=
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).2
       ⟨inferInstance, inferInstance, inferInstance⟩
   etalePullback_isEquivalence_of_forall_exists_pullback_iso f
     (exists_etale_pullback_iso_of_essSurjAffine

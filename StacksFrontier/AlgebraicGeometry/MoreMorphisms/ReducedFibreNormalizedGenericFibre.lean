@@ -28,17 +28,19 @@ fibre* of `r` which is smooth over the residue field at the generic point of `Sp
 * [Stacks Project, Tag 0307](https://stacks.math.columbia.edu/tag/0307)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {A B : Type u} [CommRing A] [CommRing B] [IsDomain B] (L : Type u) [Field L]
-  [Algebra B L] [IsFractionRing B L] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-  (g : Spec (.of B) ⟶ Spec (.of A))
+  [Algebra B L] [IsFractionRing B L] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+  (g : AlgebraicGeometry.Spec (.of B) ⟶ AlgebraicGeometry.Spec (.of A))
 
 omit [IsDomain B] in
 /-- **The normalization of `W ×_{Spec B} Spec L` is the base change of `Y ⟶ Spec B` to
@@ -46,19 +48,19 @@ omit [IsDomain B] in
 the two structure morphisms to `Spec B` and `Spec L` and whose horizontal arrows are the
 comparison of normalizations and `Spec L ⟶ Spec B` is cartesian. -/
 theorem isPullback_normalizationSchemeMap_normalization_comp_pullbackSnd
-    (hW : ∀ U : (pullback f g : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f g : Scheme.{u})) → (irreducibleComponents U).Finite) :
+    (hW : ∀ U : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite) :
     letI := flat_specMap_algebraMap_fractionRing (B := B) L
     IsPullback
       (normalizationSchemeMap
-        (pullback.fst (pullback.snd f g) (Spec.map (CommRingCat.ofHom (algebraMap B L))))
+        (pullback.fst (pullback.snd f g) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
         (finite_irreducibleComponents_pullbackFst_fractionRing L (pullback.snd f g) hW) hW)
-      ((pullback (pullback.snd f g)
-          (Spec.map (CommRingCat.ofHom (algebraMap B L)))).normalization
-            (finite_irreducibleComponents_pullbackFst_fractionRing L (pullback.snd f g) hW) ≫
-        pullback.snd (pullback.snd f g) (Spec.map (CommRingCat.ofHom (algebraMap B L))))
-      ((pullback f g : Scheme.{u}).normalization hW ≫ pullback.snd f g)
-      (Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback (pullback.snd f g)
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
+            (finite_irreducibleComponents_pullbackFst_fractionRing L (pullback.snd f g) hW)) ≫
+        pullback.snd (pullback.snd f g) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
+      ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.snd f g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) :=
   let := flat_specMap_algebraMap_fractionRing (B := B) L
   (isPullback_normalizationSchemeMap_specMap_fractionRing L (pullback.snd f g) hW).paste_vert
     (IsPullback.of_hasPullback _ _)
@@ -69,32 +71,33 @@ of `W ×_{Spec B} Spec L` and carries a dense open subscheme smooth over `L`.  T
 `Y ⟶ Spec B` over the generic point of `Spec B` has a dense open subscheme smooth over the
 residue field there. -/
 theorem exists_dense_open_smooth_fiber_genericPoint_normalization_pullback
-    [LocallyOfFiniteType (pullback.snd f g)]
-    (hW : ∀ U : (pullback f g : Scheme.{u}).Opens,
-      IsCompact (U : Set (pullback f g : Scheme.{u})) → (irreducibleComponents U).Finite)
-    {Z : Scheme.{u}}
-    (ρ : Z ⟶ (pullback (pullback.snd f g)
-      (Spec.map (CommRingCat.ofHom (algebraMap B L))) : Scheme.{u}))
-    [IsClosedImmersion ρ]
-    (hρ : ρ.ker = (pullback (pullback.snd f g)
-      (Spec.map (CommRingCat.ofHom (algebraMap B L))) : Scheme.{u}).nilradical)
+    [AlgebraicGeometry.LocallyOfFiniteType (pullback.snd f g)]
+    (hW : ∀ U : (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}).Opens,
+      IsCompact (U : Set (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) → (irreducibleComponents U).Finite)
+    {Z : AlgebraicGeometry.Scheme.{u}}
+    (ρ : Z ⟶ (Limits.pullback (pullback.snd f g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) : AlgebraicGeometry.Scheme.{u}))
+    [AlgebraicGeometry.IsClosedImmersion ρ]
+    (hρ : ρ.ker = (Limits.pullback (pullback.snd f g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))) : AlgebraicGeometry.Scheme.{u}).nilradical)
     (U : Z.Opens) (hU : Dense (U : Set Z))
-    (hsm : Smooth (U.ι ≫ ρ ≫ pullback.snd (pullback.snd f g)
-      (Spec.map (CommRingCat.ofHom (algebraMap B L))))) :
-    ∃ V : (((pullback f g : Scheme.{u}).normalization hW ≫ pullback.snd f g).fiber
-        (genericPoint (Spec (.of B)))).Opens,
-      Dense (V : Set (((pullback f g : Scheme.{u}).normalization hW ≫
-          pullback.snd f g).fiber (genericPoint (Spec (.of B))))) ∧
-        Smooth (V.ι ≫ ((pullback f g : Scheme.{u}).normalization hW ≫
-          pullback.snd f g).fiberToSpecResidueField (genericPoint (Spec (.of B)))) := by
+    (hsm : AlgebraicGeometry.Smooth (U.ι ≫ ρ ≫ pullback.snd (pullback.snd f g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))) :
+    ∃ V : (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.snd f g).fiber
+        (genericPoint (AlgebraicGeometry.Spec (.of B)))).Opens,
+      Dense (V : Set (((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫
+          pullback.snd f g).fiber (genericPoint (AlgebraicGeometry.Spec (.of B))))) ∧
+        AlgebraicGeometry.Smooth (V.ι ≫ ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫
+          pullback.snd f g).fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec (.of B)))) := by
   obtain ⟨V₁, hV₁, hsmV₁⟩ := exists_dense_open_smooth_normalization_of_ker_eq_nilradical
-    (pullback.snd (pullback.snd f g) (Spec.map (CommRingCat.ofHom (algebraMap B L))))
+    (pullback.snd (pullback.snd f g) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B L))))
     (finite_irreducibleComponents_pullbackFst_fractionRing L (pullback.snd f g) hW) ρ hρ U hU hsm
   refine exists_dense_open_smooth_fiber_genericPoint_of_isPullback L
-    ((pullback f g : Scheme.{u}).normalization hW ≫ pullback.snd f g)
+    ((AlgebraicGeometry.Scheme.normalization (Limits.pullback f g : AlgebraicGeometry.Scheme.{u}) hW) ≫ pullback.snd f g)
     (isPullback_normalizationSchemeMap_normalization_comp_pullbackSnd L f g hW) V₁ hV₁ ?_
   rwa [← Category.assoc]
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,11 +33,13 @@ rather than to the unbounded statement.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A A' : Type*} [Category A] [Category A'] [Abelian A] [Abelian A']
   (F : A ⥤ A ⥤ A) [F.Additive] [∀ X, (F.obj X).Additive]
@@ -95,3 +97,4 @@ theorem exists_kFlat_resolution_isStrictlyGE_of_equivalence
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

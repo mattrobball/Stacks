@@ -46,7 +46,7 @@ hypothesis replaced by quasi-coherence of the restriction alone, which is all it
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open SheafOfModules
+open SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 
@@ -75,7 +75,7 @@ theorem isFiniteType_restrict {Y Z : Scheme.{u}} (f : Z ⟶ Y) [IsOpenImmersion 
 
 /-- Coherence is invariant under isomorphism, with the hypothesis explicit. -/
 theorem isCoherent_of_iso {Y : Scheme.{u}} [IsLocallyNoetherian Y] {M N : Y.Modules}
-    (e : M ≅ N) (h : M.IsCoherent) : N.IsCoherent := by
+    (e : M ≅ N) (h : (Root.SheafOfModules.IsCoherent M)) : (Root.SheafOfModules.IsCoherent N) := by
   have := h
   obtain ⟨hq, hft⟩ := CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M
   have := isQuasicoherent_of_iso e hq
@@ -85,7 +85,7 @@ theorem isCoherent_of_iso {Y : Scheme.{u}} [IsLocallyNoetherian Y] {M N : Y.Modu
 /-- The restriction of a coherent module along an open immersion is quasi-coherent and of finite
 type. -/
 private theorem isQuasicoherent_and_isFiniteType_restrict {Y Z : Scheme.{u}} (f : Z ⟶ Y)
-    [IsOpenImmersion f] (M : Y.Modules) (h : M.IsCoherent) :
+    [IsOpenImmersion f] (M : Y.Modules) (h : (Root.SheafOfModules.IsCoherent M)) :
     (M.restrict f).IsQuasicoherent ∧ (M.restrict f).IsFiniteType := by
   have := h
   obtain ⟨hq, hft⟩ := CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M
@@ -96,7 +96,7 @@ private theorem isQuasicoherent_and_isFiniteType_restrict {Y Z : Scheme.{u}} (f 
 locally Noetherian scheme is quasi-coherence together with finite type, and restriction along an
 open immersion preserves both. -/
 theorem isCoherent_restrict {Y Z : Scheme.{u}} [IsLocallyNoetherian Y] (f : Z ⟶ Y)
-    [IsOpenImmersion f] (M : Y.Modules) (h : M.IsCoherent) : (M.restrict f).IsCoherent := by
+    [IsOpenImmersion f] (M : Y.Modules) (h : (Root.SheafOfModules.IsCoherent M)) : (Root.SheafOfModules.IsCoherent (M.restrict f)) := by
   have : IsLocallyNoetherian Z := isLocallyNoetherian_of_isOpenImmersion f
   obtain ⟨_, _⟩ := isQuasicoherent_and_isFiniteType_restrict f M h
   exact CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType (M.restrict f)
@@ -122,7 +122,7 @@ noncomputable def restrictIsoSpecTildeOfLocal {X : Scheme.{u}} (F : X.Modules) {
 `Spec Γ(X, V)` it is then the `tilde` of its module of global sections, and that module is
 finite because the `tilde` is of finite type. -/
 theorem isFiniteTildeOn_of_isCoherent_restrict {X : Scheme.{u}} (F : X.Modules) {V : X.Opens}
-    (hV : IsAffineOpen V) (h : (F.restrict V.ι).IsCoherent) :
+    (hV : IsAffineOpen V) (h : (Root.SheafOfModules.IsCoherent (F.restrict V.ι))) :
     CoherentTFAE.IsFiniteTildeOn F V hV := by
   obtain ⟨hqs, hfts⟩ := isQuasicoherent_and_isFiniteType_restrict hV.isoSpec.inv
     (F.restrict V.ι) h
@@ -152,12 +152,12 @@ an affine open coherence of the restriction is condition (4) of [Stacks, Tag 01X
 (5) then gives coherence on the whole scheme. -/
 theorem isCoherent_of_cover_restrict {X : Scheme.{u}} [IsLocallyNoetherian X] (F : X.Modules)
     {I : Type u} (U : I → X.Opens) (hU : IsOpenCover U)
-    (h : ∀ i, (F.restrict (U i).ι).IsCoherent) : F.IsCoherent := by
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (F.restrict (U i).ι))) : (Root.SheafOfModules.IsCoherent F) := by
   refine CoherenceCriteria.isCoherent_of_exists_affineOpenCover_isFiniteTildeOn F
     ⟨(i : I) × {V : X.Opens // IsAffineOpen V ∧ V ≤ U i}, fun j => (j.2.val : X.Opens),
       isOpenCover_affineOpens_subordinate U hU, fun j => ⟨j.2.property.1, ?_⟩⟩
   obtain ⟨i, ⟨V, hV, hVU⟩⟩ := j
-  have hrestr : ((F.restrict (U i).ι).restrict (X.homOfLE hVU)).IsCoherent :=
+  have hrestr : (Root.SheafOfModules.IsCoherent ((F.restrict (U i).ι).restrict (X.homOfLE hVU))) :=
     isCoherent_restrict (X.homOfLE hVU) (F.restrict (U i).ι) (h i)
   refine isFiniteTildeOn_of_isCoherent_restrict F hV (isCoherent_of_iso ?_ hrestr)
   exact ((Scheme.Modules.restrictFunctorComp (X.homOfLE hVU) (U i).ι).app F).symm ≪≫

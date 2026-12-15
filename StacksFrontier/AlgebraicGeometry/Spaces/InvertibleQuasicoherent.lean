@@ -40,15 +40,17 @@ module on a site is of finite presentation, and a module of finite presentation 
 both of which are instances of Stacks 03DL.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Stacks 0B8Q on the small étale site of an algebraic space.**  An invertible `𝒪_X`-module
 is finite locally free of rank one. -/
@@ -77,13 +79,14 @@ theorem isQuasicoherentOnSite_of_isInvertible
     (M : SheafOfModules.{u} (structureRingSheaf B S hS X))
     (h : AlgebraicGeometry.SheafOfModules.IsInvertible (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property M) :
-    M.IsQuasicoherentOnSite := by
+    (SheafOfModules.IsQuasicoherentOnSite M) := by
   have hfree : SheafOfModules.IsFiniteLocallyFreeOnSite M :=
     (isFiniteLocallyFreeOfRank_one_of_isInvertible B S hS X M h).isFiniteLocallyFreeOnSite
-  have : M.IsFinitePresentationOnSite :=
+  have : (SheafOfModules.IsFinitePresentationOnSite M) :=
     SheafOfModules.isFinitePresentationOnSite_of_isFiniteLocallyFreeOnSite hfree
   infer_instance
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -86,10 +86,11 @@ equation. It never reaches the value.
   degree-`n` cohomology class of a Hom complex with a morphism of the homotopy category.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-open CategoryTheory.Pretriangulated CategoryTheory.ObjectProperty
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+open _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.ObjectProperty
 
 universe w v
 
@@ -131,6 +132,7 @@ private theorem CategoryTheory.coreLHSEq_cancel_square {D : Type*} [Category D]
     ← Category.assoc, ← Category.assoc, h₂]
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (A : Type) [Category.{0} A] [Preadditive A] (K : CochainComplex A ℤ)
   [HasDerivedCategory.{w} (ModuleCat.{0} ℤ)]
@@ -195,7 +197,7 @@ theorem homologyMap_homEvaluationComparisonIso_gradedCohomologyIso (n : ℤ)
           ((DGCategory.representableModule (dgCategory A) K Y).gradedCoboundaries n).mkQ ≫
         ModuleCat.ofHom (homYonedaCohomologyEquiv A K Y n).toIntLinearEquiv.toLinearMap :=
     ModuleCat.hom_ext (LinearMap.ext fun z => rfl)
-  refine coreLHSEq_cancel_square _ _ _ (((homEvaluationComplexFunctor A K).obj Y).homologyπ n)
+  refine CategoryTheory.coreLHSEq_cancel_square _ _ _ (((homEvaluationComplexFunctor A K).obj Y).homologyπ n)
     _ _ _ _ _ _ _ _ ?_ ?_ ?_ hquot
     (cyclesMap_homEvaluationComparisonIso_gradedCyclesIso A K n Y)
   · exact HomologicalComplex.homologyπ_naturality
@@ -219,7 +221,7 @@ private theorem coreLHS_eq_hFS0 (Y : CochainComplex A ℤ) :
         (DifferentialGradedModule.forgetHomotopyToDerivedCategoryIso (endAlgebra A K)).hom.app
           ((homComplexesFunctor A K).obj Y) :=
   (forgetSquareIso_hom_app A K Y).trans
-    (coreLHSEq_comp_left _ (congrArg (DifferentialGradedModule.derivedForget (endAlgebra A K)).map
+    (CategoryTheory.coreLHSEq_comp_left _ (congrArg (DifferentialGradedModule.derivedForget (endAlgebra A K)).map
       (congrArg (DifferentialGradedModule.quasiIsomorphisms' (endAlgebra A K)).Q.map
         (complexesQuotientSquareIso_inv_app_onComp A K Y))))
 
@@ -242,7 +244,7 @@ private theorem coreLHS_eq_hFS (n : ℤ) (Y : CochainComplex A ℤ) :
   (congrArg (DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map
       (coreLHS_eq_hFS0 A K Y)).trans
     (((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map_comp _ _).trans
-      (coreLHSEq_comp_right _
+      (CategoryTheory.coreLHSEq_comp_right _
         ((DerivedCategory.homologyFunctor (ModuleCat.{0} ℤ) n).map_comp _ _)))
 
 /-- Tag 09LC's identification, as the same three factors followed by two more. A step of
@@ -267,7 +269,7 @@ private theorem coreLHS_eq_hRHS (n : ℤ) (Y : CochainComplex A ℤ) :
         (DifferentialGradedModule.gradedCohomologyFunctorIso (endAlgebra A K) n).hom.app
           ((homComplexesFunctor A K).obj Y) :=
   (homologyGradedCohomologyIso_hom_app A K n Y).trans
-    (coreLHSEq_comp_mid _ _
+    (CategoryTheory.coreLHSEq_comp_mid _ _
       (DifferentialGradedModule.derivedForgetHomologyIso_hom_app (endAlgebra A K) n
         ((homComplexesFunctor A K).obj Y)))
 
@@ -312,9 +314,9 @@ theorem coreLHS_eq (n : ℤ) (Y : CochainComplex A ℤ) :
       (homologyGradedCohomologyIso A K n).hom.app Y ≫
         ModuleCat.ofHom (homYonedaCohomologyEquiv A K Y n).toIntLinearEquiv.toLinearMap := by
   refine (coreLHS_step2 A K n Y).trans ?_
-  refine Eq.trans (coreLHSEq_comp_left _ (coreLHS_eq_hFS A K n Y)) ?_
+  refine Eq.trans (CategoryTheory.coreLHSEq_comp_left _ (coreLHS_eq_hFS A K n Y)) ?_
   rw [coreLHS_eq_hRHS A K n Y]
-  exact coreLHSEq_assemble _ _ _ _ _ _ _ _ _ _ (coreLHS_eq_hnat A K n Y) (coreLHS_eq_hbr A K n Y)
+  exact CategoryTheory.coreLHSEq_assemble _ _ _ _ _ _ _ _ _ _ (coreLHS_eq_hnat A K n Y) (coreLHS_eq_hbr A K n Y)
 
 omit [HasDerivedCategory (ModuleCat ℤ)] in
 /-- The hypothesis `hc` of `CochainComplex.coreRHS_mk`, for a cocycle of the Yoneda right module
@@ -325,8 +327,8 @@ private theorem hc_rightShift (n : ℤ) (Y : CochainComplex A ℤ) {j : ℤ} (h 
     (a : ↥(DGCategory.RightModule.gradedCocycles
       (DGCategory.yonedaRightModule (dgCategory A) Y) K j))
     (γ : (dgCategory A).Hom K (((dgShiftAxiomBIso A).shiftFunctor n).obj Y) 0)
-    (hγ : γ = HomComplex.Cochain.rightShift
-      (a.val : HomComplex.Cochain K Y j) n 0 h) :
+    (hγ : γ = _root_.CochainComplex.HomComplex.Cochain.rightShift
+      (a.val : _root_.CochainComplex.HomComplex.Cochain K Y j) n 0 h) :
     (dgShiftAxiomBIso A).toShift n K Y 0
         ((DGCategory.RightModule.gradedCocyclesShiftEquiv'
           (DGCategory.yonedaRightModule (dgCategory A) Y) n K h).symm a).val = γ := by
@@ -344,7 +346,7 @@ theorem coreRHS_mk_homCocycles (n : ℤ) (Y : CochainComplex A ℤ)
           ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj Y)) K e n
         ((yonedaHomotopyFunctor A).map
             ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
-                (HomComplex.Cocycle.equivHomShift.symm (homCocyclesEquiv A K Y n z)) ≫
+                (_root_.CochainComplex.HomComplex.Cocycle.equivHomShift.symm (homCocyclesEquiv A K Y n z)) ≫
               ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).commShiftIso
                 (A := ℤ) n).hom.app Y) ≫
           ((yonedaHomotopyFunctor A).commShiftIso n).hom.app
@@ -362,8 +364,8 @@ theorem coreRHS_mk_homCocycles (n : ℤ) (Y : CochainComplex A ℤ)
     rfl
   rw [hσ]
   refine Eq.trans ((dgCategory A).id_comp _) ?_
-  rw [HomComplex.Cocycle.equivHomShift_symm_apply]
-  exact congrArg Subtype.val (HomComplex.Cocycle.ofHom_homOf_eq_self _)
+  rw [_root_.CochainComplex.HomComplex.Cocycle.equivHomShift_symm_apply]
+  exact congrArg Subtype.val (_root_.CochainComplex.HomComplex.Cocycle.ofHom_homOf_eq_self _)
 
 end CochainComplex
 
@@ -595,8 +597,8 @@ theorem derivedHomPhiQh_phiReflectorBeta_app_eq (Y : HomotopyCategory A (Complex
   obtain ⟨Y₀⟩ := Y
   exact chainEquivReflectorEvaluation_gradedCohomologyMapK_eq A K L η hL hη Y₀ n x
 
-variable (h : (CochainComplex.homToDerivedCategoryForget A K).IsRightDerivable
-  (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
+variable (h : (CategoryTheory.Functor.IsRightDerivable (CochainComplex.homToDerivedCategoryForget A K)
+  (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))))
 
 include hL hη in
 /-- **Step 3 of 09LK at the canonical `β`, with nothing owed.** -/
@@ -633,3 +635,4 @@ end Main
 end DGCategory
 
 end
+end Stacks

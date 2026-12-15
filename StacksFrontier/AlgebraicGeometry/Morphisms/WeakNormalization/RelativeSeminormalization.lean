@@ -49,6 +49,7 @@ map out of the base and the map out of its image.
 * [Stacks Project, Tag 0H3L](https://stacks.math.columbia.edu/tag/0H3L)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -56,6 +57,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The elements of a finite sequence in `B` strictly preceding a given index. -/
 public def squareCubePrefix {R B : Type u} [CommRing R] [CommRing B]
@@ -213,7 +215,7 @@ private lemma image_range_eq_range {A B : Type u} {ι : Type*} (f : A → B) (b 
     f '' Set.range b = Set.range (fun i => f (b i)) :=
   (Set.range_comp f b).symm
 
-private lemma residueFieldMap_isIso_of_stalkMap_surjective {X Y : Scheme.{u}}
+private lemma residueFieldMap_isIso_of_stalkMap_surjective {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (x : X) (hsurj : Function.Surjective (f.stalkMap x)) :
     IsIso (f.residueFieldMap x) := by
   refine (ConcreteCategory.isIso_iff_bijective _).2
@@ -229,46 +231,46 @@ universally homeomorphic to it with unchanged residue fields. -/
 private lemma imageSubalgebra_spec_properties_of_surjective (A B : Type u) [CommRing A]
     [CommRing B] [Algebra A B]
     (hq : Function.Surjective
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op)) :
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op)) :
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op) ∧
-      (∀ x, IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op) ∧
+      (∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op).residueFieldMap x)) := by
   have hsurj : Function.Surjective (algebraMap A (Algebra.ofId A B).range) :=
     AlgHom.rangeRestrict_surjective (Algebra.ofId A B)
-  have : IsClosedImmersion
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op) :=
-    IsClosedImmersion.spec_of_surjective _ hsurj
+  have : AlgebraicGeometry.IsClosedImmersion
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.ofId A B).range)).op) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ hsurj
   exact ⟨(universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
-      ⟨inferInstance, inferInstance, (surjective_iff _).2 hq⟩,
-    fun x => residueFieldMap_isIso_of_stalkMap_surjective _ x (Scheme.Hom.stalkMap_surjective _ x)⟩
+      ⟨inferInstance, inferInstance, (AlgebraicGeometry.surjective_iff _).2 hq⟩,
+    fun x => residueFieldMap_isIso_of_stalkMap_surjective _ x (AlgebraicGeometry.Scheme.Hom.stalkMap_surjective _ x)⟩
 
 /-- For a dominant map of affine spectra, the spectrum of the image subalgebra is universally
 homeomorphic to the base with unchanged residue fields. -/
 private lemma imageSubalgebra_properties (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     let S : Subalgebra A B := (Algebra.ofId A B).range
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) ∧
-      (∀ x, IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op) ∧
+      (∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A S)).op).residueFieldMap x)) := by
   classical
   let S : Subalgebra A B := (Algebra.ofId A B).range
   let : Algebra S B := S.toAlgebra
-  let q := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op
-  let p := Scheme.Spec.map (CommRingCat.ofHom (algebraMap S B)).op
-  have : IsClosedImmersion q := IsClosedImmersion.spec_of_surjective _
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op
+  let p := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S B)).op
+  have : AlgebraicGeometry.IsClosedImmersion q := AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     (AlgHom.rangeRestrict_surjective (Algebra.ofId A B))
-  have hcomp : p ≫ q = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
-    change Scheme.Spec.map (CommRingCat.ofHom (algebraMap S B)).op ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op = _
+  have hcomp : p ≫ q = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op := by
+    change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S B)).op ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op = _
     rw [← Functor.map_comp]
     congr 1
   have hdenseq : DenseRange q := by
     apply DenseRange.of_comp (g := fun x => p x)
-    have hf := (isDominant_iff _).mp hdom
+    have hf := (AlgebraicGeometry.isDominant_iff _).mp hdom
     rwa [← hcomp] at hf
   have hsurjq : Function.Surjective q := by
     rw [← Set.range_eq_univ, ← q.isClosedEmbedding.isClosed_range.closure_eq]
@@ -296,9 +298,9 @@ private lemma relativeSeminormalizationOverImage_properties
     (hRB : Function.Injective (algebraMap R B)) :
     let D := relativeSeminormalizationOverImage R B
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op) ∧
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op) ∧
       (∀ x, IsIso
-        ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op).residueFieldMap x)) := by
+        ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap R D)).op).residueFieldMap x)) := by
   classical
   let D : Subalgebra R B := relativeSeminormalizationOverImage R B
   have hRD : Function.Injective (algebraMap R D) := fun x y hxy =>
@@ -358,13 +360,13 @@ private lemma relativeSeminormalizationOverImage_properties
 
 private lemma relativeSeminormalization_map_properties
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     let S : Subalgebra A B := (Algebra.ofId A B).range
     let D : Subalgebra S B := relativeSeminormalizationOverImage S B
     UniversalHomeomorphism
-        (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (D.restrictScalars A))).op) ∧
-      (∀ x, IsIso ((Scheme.Spec.map
+        (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (D.restrictScalars A))).op) ∧
+      (∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap A (D.restrictScalars A))).op).residueFieldMap x)) := by
   classical
   let S : Subalgebra A B := (Algebra.ofId A B).range
@@ -375,19 +377,19 @@ private lemma relativeSeminormalization_map_properties
   let C : Subalgebra A B := D.restrictScalars A
   let : Algebra S C := (inferInstance : Algebra S D)
   let : IsScalarTower A S C := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op
-  let q := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op
-  let g := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op
+  let g := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
   have hD := relativeSeminormalizationOverImage_properties S B hSB
   change UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap S D)).op) ∧
-    (∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S D)).op) ∧
+    (∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap S D)).op).residueFieldMap x)) at hD
   have hImage := imageSubalgebra_properties A B hdom
   change UniversalHomeomorphism q ∧ (∀ x, IsIso (q.residueFieldMap x)) at hImage
   have hcomp : f ≫ q = g := by
-    change Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op = _
+    change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op = _
     rw [← Functor.map_comp]
     congr 1
   have hUH : UniversalHomeomorphism g := by
@@ -410,27 +412,27 @@ private lemma relativeSeminormalization_map_properties
 private lemma image_inclusion_properties
     (A C : Type u) [CommRing A] [CommRing C] [Algebra A C]
     (hAC : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
-    (hres : ∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op))
+    (hres : ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap x)) :
     let S : Subalgebra A C := (Algebra.ofId A C).range
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op) ∧
-      (∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op) ∧
+      (∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap S C)).op).residueFieldMap x)) := by
   classical
   let S : Subalgebra A C := (Algebra.ofId A C).range
   let : Algebra S C := S.toAlgebra
-  let f := Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op
-  let q := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op
-  let k := Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
+  let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op
+  let q := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op
+  let k := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op
   have hcomp : f ≫ q = k := by
-    change Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op ≫
-        Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op = _
+    change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op ≫
+        AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A S)).op = _
     rw [← Functor.map_comp]
     congr 1
   have hsurjK : Function.Surjective k :=
-    (surjective_iff k).mp
+    (AlgebraicGeometry.surjective_iff k).mp
       ((universalHomeomorphism_iff_integral_universallyInjective_surjective k).mp hAC).2.2
   have hsurjQ : Function.Surjective q := by
     intro y
@@ -465,8 +467,8 @@ private lemma image_inclusion_properties
 @[stacks 0H3L "the algebra"]
 public noncomputable def relativeSeminormalization
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (_hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (_hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     Subalgebra A B :=
   let S : Subalgebra A B := (Algebra.ofId A B).range
   letI : Algebra S B := S.toAlgebra
@@ -477,10 +479,10 @@ the base. -/
 @[stacks 0H3L "part (1), universal homeomorphism"]
 public theorem relativeSeminormalization_universalHomeomorphism
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
     UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap A (relativeSeminormalization A B hdom))).op) :=
   (relativeSeminormalization_map_properties A B hdom).1
 
@@ -488,9 +490,9 @@ public theorem relativeSeminormalization_universalHomeomorphism
 @[stacks 0H3L "part (1), residue fields"]
 public theorem relativeSeminormalization_residueFieldMap_isIso
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
-    let f := Scheme.Spec.map (CommRingCat.ofHom
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op)) :
+    let f := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
       (algebraMap A (relativeSeminormalization A B hdom))).op
     ∀ x, IsIso (f.residueFieldMap x) :=
   (relativeSeminormalization_map_properties A B hdom).2
@@ -500,12 +502,12 @@ fields maps into the relative seminormalization. -/
 @[stacks 0H3L "part (2)"]
 public theorem map_mem_relativeSeminormalization
     (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
-    (hdom : IsDominant
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
+    (hdom : AlgebraicGeometry.IsDominant
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op))
     {C : Type u} [CommRing C] [Algebra A C] (g : C →ₐ[A] B)
     [UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)]
-    (hres : ∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)]
+    (hres : ∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap A C)).op).residueFieldMap x)) :
     ∀ c, g c ∈ relativeSeminormalization A B hdom := by
   classical
@@ -513,10 +515,10 @@ public theorem map_mem_relativeSeminormalization
   let : Algebra S C := S.toAlgebra
   have hSC := image_inclusion_properties A C
     (inferInstance : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) hres
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A C)).op)) hres
   change UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op) ∧
-    (∀ x, IsIso ((Scheme.Spec.map
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap S C)).op) ∧
+    (∀ x, IsIso ((AlgebraicGeometry.Scheme.Spec.map
       (CommRingCat.ofHom (algebraMap S C)).op).residueFieldMap x)) at hSC
   have hfinite := (universalHomeomorphism_and_residueFieldIso_iff_finite_adjoin_square_cube
     (A := S) (B := C) fun _ _ h => Subtype.ext h).mp hSC
@@ -557,3 +559,4 @@ public theorem map_mem_relativeSeminormalization
 end AlgebraicGeometry
 
 end
+end Stacks

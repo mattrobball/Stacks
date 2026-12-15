@@ -27,17 +27,19 @@ Consequently the strict transform of the `𝒪_X`-module `𝒪_X` is `j_*𝒪_{X
 * [Stacks Project, Tag 09RP](https://stacks.math.columbia.edu/tag/09RP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The strict transform of the structure sheaf is the structure sheaf of the strict
 transform.**  For `b : A' ⟶ A` the blowup of `A` in a closed subspace `Z` and `f : X ⟶ A`, the
@@ -65,3 +67,4 @@ theorem nonempty_strictTransformSheaf_unit_iso {A X A' : AlgebraicSpaces B S hS}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

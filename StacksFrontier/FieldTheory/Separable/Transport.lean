@@ -27,7 +27,9 @@ families to linearly independent families and commutes with taking `p`-th powers
 
 @[expose] public section
 
+namespace Stacks
 namespace Algebra.IsTranscendentalSeparable
+open scoped _root_.Algebra _root_.Algebra.IsTranscendentalSeparable
 
 /-- **Separability is transported along an isomorphism of field extensions.** If `e : k ≃+* k'`
 and `E : K ≃+* K'` commute with the structure maps `k → K` and `k' → K'`, and `K / k` is
@@ -70,3 +72,4 @@ theorem iff_of_ringEquiv {k K k' K' : Type*} [Field k] [Field K] [Field k'] [Fie
   rw [E.apply_symm_apply, he, e.apply_symm_apply]
 
 end Algebra.IsTranscendentalSeparable
+end Stacks

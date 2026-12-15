@@ -21,18 +21,20 @@ may be taken to be the images under `Q` of the canonical maps `Kⁿ ⟶ Č(f)` o
   coprojections are `Q` of the canonical maps.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The extended alternating Čech complex is the homotopy colimit of the Koszul complexes, with
 the coprojections named as the canonical maps `Q(Kⁿ) ⟶ Q(Č(f))`.**
@@ -62,7 +64,7 @@ consumes. -/
 theorem exists_isHomotopyColimitWithCoprojections_koszulPowerSystem :
     ∃ c : DerivedCategory.Q.obj (extendedAlternatingCech X f) ⟶
         (∐ (koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)⟦(1 : ℤ)⟧,
-      IsHomotopyColimitWithCoprojections (koszulPowerSystem X f ⋙ DerivedCategory.Q)
+      CategoryTheory.Pretriangulated.IsHomotopyColimitWithCoprojections (koszulPowerSystem X f ⋙ DerivedCategory.Q)
         (DerivedCategory.Q.obj (extendedAlternatingCech X f))
         (fun n => DerivedCategory.Q.map (koszulCechComplexMap X f n)) c := by
   obtain ⟨c, hc⟩ :=
@@ -78,3 +80,4 @@ theorem exists_isHomotopyColimitWithCoprojections_koszulPowerSystem :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

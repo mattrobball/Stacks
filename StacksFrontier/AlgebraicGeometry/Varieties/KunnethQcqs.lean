@@ -82,16 +82,18 @@ are definitionally equal but reach their instances through different paths.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 open Deformation.Artin.SectionsSheaf RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ModuleBaseChange
-open scoped DirectSum TensorProduct
+open scoped _root_.DirectSum _root_.TensorProduct
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.KunnethQcqs
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -99,39 +101,39 @@ variable {k : Type u} [Field k]
 
 /-- **`Hⁿ(Z, M)` with its `k`-module structure is the `n`-th right derived functor of `k`-linear
 global sections.** -/
-def cohomologyOverFieldIso {Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) (M : Z.Modules) (n : ℕ) :
-    cohomologyOverField k s M n ≅ ((sectionsOverBase s).rightDerivedPlus (n : ℤ)).obj M :=
+def cohomologyOverFieldIso {Z : AlgebraicGeometry.Scheme.{u}} (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) (M : Z.Modules) (n : ℕ) :
+    cohomologyOverField k s M n ≅ ((CategoryTheory.Functor.rightDerivedPlus (sectionsOverBase s) (n : ℤ))).obj M :=
   have := Stacks.Cohomology.CechAcyclic.preservesHomology_restrictScalars
-    ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ s.appTop).hom
-  eqToIso (congrArg (fun ψ : Γ(Spec (.of k), ⊤) ⟶ Γ(Z, ⊤) ↦
-      (ModuleCat.restrictScalars.{u} ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ ψ).hom).obj
-        (((moduleGlobalSections Z).rightDerived n).obj M)) (Scheme.Hom.appLE_eq_app s)) ≪≫
-    ((Functor.rightDerivedCompIso (moduleGlobalSections Z)
-      (ModuleCat.restrictScalars.{u} ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ s.appTop).hom)
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ s.appTop).hom
+  eqToIso (congrArg (fun ψ : Γ(AlgebraicGeometry.Spec (.of k), ⊤) ⟶ Γ(Z, ⊤) ↦
+      (ModuleCat.restrictScalars.{u} ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ ψ).hom).obj
+        (((moduleGlobalSections Z).rightDerived n).obj M)) (AlgebraicGeometry.Scheme.Hom.appLE_eq_app s)) ≪≫
+    ((CategoryTheory.Functor.rightDerivedCompIso (moduleGlobalSections Z)
+      (ModuleCat.restrictScalars.{u} ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ s.appTop).hom)
         n).app M).symm ≪≫
     (Stacks.DerivedIndexing.rightDerivedIso (sectionsOverBase s) n).app M
 
 /-! ### Pushforward preserves injectives -/
 
 /-- The direct image along a flat morphism preserves injective objects. -/
-theorem preservesInjectiveObjects_modulePushforward {Z Z' : Scheme.{u}} (h : Z ⟶ Z') [Flat h] :
+theorem preservesInjectiveObjects_modulePushforward {Z Z' : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ Z') [AlgebraicGeometry.Flat h] :
     (modulePushforward h.toLRSHom.toShHom).PreservesInjectiveObjects :=
   preservesInjectiveObjects_of_isExact _ _ (modulePullbackPushforwardAdjunction h.toLRSHom.toShHom)
     ⟨Stacks.AlgebraicGeometry.FlatBaseChangeDerived.preservesFiniteLimits_pullback h,
       Stacks.AlgebraicGeometry.FlatBaseChangeDerived.preservesFiniteColimits_pullback h⟩
 
 /-- `M ↦ M^~` is additive. -/
-theorem tilde_additive (R : CommRingCat.{u}) : (tilde.functor R).Additive := inferInstance
+theorem tilde_additive (R : CommRingCat.{u}) : (AlgebraicGeometry.tilde.functor R).Additive := inferInstance
 
 /-- Global sections on an affine scheme are additive. -/
 theorem moduleSpecΓFunctor_additive (R : CommRingCat.{u}) :
-    (moduleSpecΓFunctor (R := R)).Additive :=
-  haveI := (tilde.adjunction (R := R)).rightAdjoint_preservesLimits
+    (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).Additive :=
+  haveI := (AlgebraicGeometry.tilde.adjunction (R := R)).rightAdjoint_preservesLimits
   Functor.additive_of_preserves_binary_products _
 
 /-- `M ↦ M^~` is exact. -/
 theorem tilde_preservesFiniteLimits (R : CommRingCat.{u}) :
-    PreservesFiniteLimits (tilde.functor R) := inferInstance
+    PreservesFiniteLimits (AlgebraicGeometry.tilde.functor R) := inferInstance
 
 /-! ### The functors, in the spelling of [Stacks, Tag 0GN5]
 
@@ -143,27 +145,27 @@ equal but carry their instances through different paths, as do modules over `k` 
 comparison needs, and their instances are recorded for those types. -/
 
 /-- The category of `𝒪_Z`-modules, in the spelling of [Stacks, Tag 0GN5]. -/
-abbrev Mod (Z : Scheme.{u}) : Type (u + 1) :=
+abbrev Mod (Z : AlgebraicGeometry.Scheme.{u}) : Type (u + 1) :=
   SheafOfModules.{u} (structureSheafRing Z.toRingedSpace)
 
 /-- `k`-linear global sections `Γ(Z, -) : Mod(𝒪_Z) ⥤ Mod(k)`. -/
-def sections {Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) : Mod Z ⥤ ModuleCat.{u} k :=
+def sections {Z : AlgebraicGeometry.Scheme.{u}} (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) : Mod Z ⥤ ModuleCat.{u} k :=
   sectionsOverBase s
 
 /-- The global sections functor `sections s` is additive. -/
-instance {Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) : (sections s).Additive :=
+instance {Z : AlgebraicGeometry.Scheme.{u}} (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) : (sections s).Additive :=
   additive_sectionsOverBase s
 
 /-- Global sections on `Spec k`. -/
-def specSections : Mod (Spec (.of k)) ⥤ ModuleCat.{u} k :=
-  moduleSpecΓFunctor (R := CommRingCat.of k)
+def specSections : Mod (AlgebraicGeometry.Spec (.of k)) ⥤ ModuleCat.{u} k :=
+  AlgebraicGeometry.moduleSpecΓFunctor (R := CommRingCat.of k)
 
 /-- Global sections on `Spec k` form an additive functor. -/
 instance : (specSections (k := k)).Additive := moduleSpecΓFunctor_additive (CommRingCat.of k)
 
 /-- The sheaf `M^~` on `Spec k` attached to a `k`-module. -/
-def specTilde : ModuleCat.{u} k ⥤ Mod (Spec (.of k)) :=
-  tilde.functor (CommRingCat.of k)
+def specTilde : ModuleCat.{u} k ⥤ Mod (AlgebraicGeometry.Spec (.of k)) :=
+  AlgebraicGeometry.tilde.functor (CommRingCat.of k)
 
 /-- The functor `M ↦ M^~` on `Spec k` is additive. -/
 instance : (specTilde (k := k)).Additive := tilde_additive (CommRingCat.of k)
@@ -181,62 +183,62 @@ def specCounitIso : specSections (k := k) ⋙ specTilde ≅ 𝟭 _ :=
   (SpecField.modulesEquiv (R := CommRingCat.of k) (Field.toIsField k)).counitIso
 
 /-- The direct image `Mod(𝒪_Z) ⥤ Mod(𝒪_{Spec k})`. -/
-def pushforward {Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) : Mod Z ⥤ Mod (Spec (.of k)) :=
+def pushforward {Z : AlgebraicGeometry.Scheme.{u}} (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) : Mod Z ⥤ Mod (AlgebraicGeometry.Spec (.of k)) :=
   modulePushforward s.toLRSHom.toShHom
 
 /-- The direct image `pushforward s` is additive. -/
-instance {Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) : (pushforward s).Additive :=
+instance {Z : AlgebraicGeometry.Scheme.{u}} (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) : (pushforward s).Additive :=
   modulePushforward_additive _
 
 /-- For flat `s`, the direct image `pushforward s` preserves injective objects. -/
-instance {Z : Scheme.{u}} (s : Z ⟶ Spec (.of k)) [Flat s] :
+instance {Z : AlgebraicGeometry.Scheme.{u}} (s : Z ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Flat s] :
     (pushforward s).PreservesInjectiveObjects :=
   preservesInjectiveObjects_modulePushforward s
 
 /-- The functor `M ↦ g^*M ⊗ G` on `𝒪_{Spec k}`-modules. -/
-def baseTensor {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) :
-    Mod (Spec (.of k)) ⥤ Mod Y :=
+def baseTensor {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) :
+    Mod (AlgebraicGeometry.Spec (.of k)) ⥤ Mod Y :=
   baseCoefficients g G
 
 /-- The functor `M ↦ g^*M ⊗ G` is additive. -/
-instance {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) : (baseTensor g G).Additive :=
+instance {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) : (baseTensor g G).Additive :=
   Stacks.SheafOfModules.additive_pullbackTensorFunctor g.toLRSHom.toShHom G
 
 /-- The functor `M ↦ g^*M ⊗ G` preserves finite limits. -/
-instance {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) :
+instance {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) :
     PreservesFiniteLimits (baseTensor g G) :=
   preservesFiniteLimits_baseCoefficients g G (isFlatOver_of_isField g G)
 
 /-- The functor `M ↦ g^*M ⊗ G` preserves finite colimits. -/
-instance {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) :
+instance {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) :
     PreservesFiniteColimits (baseTensor g G) :=
   preservesFiniteColimits_baseCoefficients g G (isFlatOver_of_isField g G)
 
 /-- The functor `V ↦ G ⊗_k V : Mod(k) ⥤ Mod(𝒪_Y)`. -/
-def vectorTensor {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) : ModuleCat.{u} k ⥤ Mod Y :=
+def vectorTensor {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) : ModuleCat.{u} k ⥤ Mod Y :=
   tensorSheafFunctor g G
 
 /-- The functor `V ↦ G ⊗_k V` is additive. -/
-instance {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) : (vectorTensor g G).Additive :=
+instance {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) : (vectorTensor g G).Additive :=
   additive_tensorSheafFunctor g G
 
 /-- The functor `V ↦ G ⊗_k V` preserves finite limits. -/
-instance {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) :
+instance {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) :
     PreservesFiniteLimits (vectorTensor g G) :=
   preservesFiniteLimits_tensorSheafFunctor g G (isFlatOver_of_isField g G)
 
 /-- The functor `V ↦ G ⊗_k V` preserves finite colimits. -/
-instance {Y : Scheme.{u}} (g : Y ⟶ Spec (.of k)) (G : Mod Y) :
+instance {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (G : Mod Y) :
     PreservesFiniteColimits (vectorTensor g G) :=
   preservesFiniteColimits_tensorSheafFunctor g G (isFlatOver_of_isField g G)
 
 /-- The direct image of `𝒪`-modules along a morphism of schemes is additive. -/
-instance {Z Z' : Scheme.{u}} (h : Z ⟶ Z') :
+instance {Z Z' : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ Z') :
     Functor.Additive (C := Mod Z) (D := Mod Z') (modulePushforward h.toLRSHom.toShHom) :=
   modulePushforward_additive _
 
 /-- The direct image of `𝒪`-modules along a flat morphism preserves injective objects. -/
-instance {Z Z' : Scheme.{u}} (h : Z ⟶ Z') [Flat h] :
+instance {Z Z' : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ Z') [AlgebraicGeometry.Flat h] :
     Functor.PreservesInjectiveObjects (C := Mod Z) (D := Mod Z')
       (modulePushforward h.toLRSHom.toShHom) :=
   preservesInjectiveObjects_modulePushforward h
@@ -245,33 +247,33 @@ instance {Z Z' : Scheme.{u}} (h : Z ⟶ Z') [Flat h] :
 
 section Product
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Leray for the structure morphism**: `RΓ(X, -) ≅ RΓ(Spec k, -) ∘ Rf_*`. -/
-def lerayBaseIso [Flat f] :
+def lerayBaseIso [AlgebraicGeometry.Flat f] :
     (sections f).rightDerivedFunctorPlus ≅
       (pushforward f).rightDerivedFunctorPlus ⋙ (specSections (k := k)).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIso (pushforward f) specSections
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (pushforward f) specSections
 
 /-- `R(M ↦ M^~) ∘ RΓ(Spec k, -) ≅ 𝟭` on `D⁺(𝒪_{Spec k})`. -/
 def specDerivedIso :
     (specSections (k := k)).rightDerivedFunctorPlus ⋙ (specTilde (k := k)).rightDerivedFunctorPlus ≅
       𝟭 _ :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _) ≪≫
-    Functor.rightDerivedFunctorPlusIdIsoOf _ specCounitIso
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _) ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusIdIsoOf _ specCounitIso
 
 /-- `R(G ⊗_k -) ≅ R(g^*(-) ⊗ G) ∘ R(M ↦ M^~)`. -/
 def vectorTensorDerivedIso (G : Mod Y) :
     (specTilde (k := k)).rightDerivedFunctorPlus ⋙ (baseTensor g G).rightDerivedFunctorPlus ≅
       (vectorTensor g G).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _)
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact _ _ _ (Iso.refl _)
 
 /-- **Leray for a flat morphism**: `RΓ(Z, -) ≅ RΓ(Z', -) ∘ Rh_*`. -/
-def lerayFlatIso {Z Z' : Scheme.{u}} (h : Z ⟶ Z') [Flat h] (s : Z' ⟶ Spec (.of k)) :
+def lerayFlatIso {Z Z' : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ Z') [AlgebraicGeometry.Flat h] (s : Z' ⟶ AlgebraicGeometry.Spec (.of k)) :
     (sections (h ≫ s)).rightDerivedFunctorPlus ≅
       (modulePushforward h.toLRSHom.toShHom).rightDerivedFunctorPlus ⋙
         (sections s).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusCompIso (C := Mod Z) (D := Mod Z')
+  CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (C := Mod Z) (D := Mod Z')
     (modulePushforward h.toLRSHom.toShHom) (sections s)
 
 variable [CompactSpace X] [QuasiSeparatedSpace X] (F : Mod X) [F.IsQuasicoherent]
@@ -283,7 +285,7 @@ abbrev derivedSections : DerivedCategory.Plus (ModuleCat.{u} k) :=
 
 /-- The external tensor product `pr₁^*F ⊗ pr₂^*G` on `X ×_k Y`, as the coefficient functor of
 [Stacks, Tag 0GN5] applied to `F`. -/
-abbrev externalTensor : Mod (pullback f g) :=
+abbrev externalTensor : Mod (Limits.pullback f g) :=
   (totalCoefficients (pullback.fst f g) (pullback.snd f g) G).obj F
 
 /-- **Cohomology and base change, derived form** ([Stacks, Tag 0GN5]): for the cartesian square
@@ -293,10 +295,10 @@ def derivedProductIso :
     (sections g).rightDerivedFunctorPlus.obj
         ((vectorTensor g G).rightDerivedFunctorPlus.obj (derivedSections f F)) ≅
       (sections (pullback.snd f g ≫ g)).rightDerivedFunctorPlus.obj
-        ((DerivedCategory.Plus.singleFunctor (Mod (pullback f g)) 0).obj
+        ((DerivedCategory.Plus.singleFunctor (Mod (Limits.pullback f g)) 0).obj
           (externalTensor f g F G)) :=
-  have : QuasiCompact f := (quasiCompact_iff_compactSpace f).mpr inferInstance
-  have : QuasiSeparated f := (quasiSeparated_iff_quasiSeparatedSpace f).mpr inferInstance
+  have : AlgebraicGeometry.QuasiCompact f := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mpr inferInstance
+  have : AlgebraicGeometry.QuasiSeparated f := (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace f).mpr inferInstance
   have H := IsPullback.of_hasPullback f g
   have hG := isFlatOver_of_isField g G
   have := preservesFiniteLimits_totalCoefficients H G hG
@@ -371,7 +373,7 @@ def homologyDerivedSectionsIso (p : ℕ) :
 def coeffIso (q : ℕ) :
     Stacks.KunnethOverField.coeff (vectorTensor g G) (sections g) (q : ℤ) ≅
       cohomologyOverField k g G q :=
-  ((sections g).rightDerivedPlus (q : ℤ)).mapIso (tensorSheafFunctorObjSelf g G) ≪≫
+  ((CategoryTheory.Functor.rightDerivedPlus (sections g) (q : ℤ))).mapIso (tensorSheafFunctorObjSelf g G) ≪≫
     (cohomologyOverFieldIso g G q).symm
 
 /-- The source of the Künneth map, `⨁_{p + q = n} Hᵖ(X, F) ⊗_k Hᑫ(Y, G)`. -/
@@ -393,14 +395,14 @@ def sourceLinearEquiv :
         have : Subsingleton
             (Stacks.KunnethOverField.coeff (vectorTensor g G) (sections g) ab.val.2) :=
           ModuleCat.isZero_iff_subsingleton.mp
-            (Functor.isZero_rightDerivedPlus_of_neg (sections g)
+            (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (sections g)
               ((vectorTensor g G).obj (ModuleCat.of k k)) ab.val.2 h₂)
         exact (TensorProduct.uniqueRight (R := k)
           (M := (DerivedCategory.Plus.homologyFunctor (ModuleCat.{u} k) ab.val.1).obj
             (derivedSections f F))).instSubsingleton
       · have : Subsingleton ((DerivedCategory.Plus.homologyFunctor (ModuleCat.{u} k) ab.val.1).obj
             (derivedSections f F)) := ModuleCat.isZero_iff_subsingleton.mp
-          (Functor.isZero_rightDerivedPlus_of_neg (sections f) F ab.val.1 (not_le.mp h₁))
+          (CategoryTheory.Functor.isZero_rightDerivedPlus_of_neg (sections f) F ab.val.1 (not_le.mp h₁))
         exact (TensorProduct.uniqueLeft (R := k)
           (N := Stacks.KunnethOverField.coeff (vectorTensor g G) (sections g)
             ab.val.2)).instSubsingleton)
@@ -421,7 +423,7 @@ def targetIso :
 omit [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent] [G.IsQuasicoherent] in
 /-- `Hᵇ(Y, G ⊗_k -)` is `k`-linear on scalars, in the spelling of this file. -/
 theorem rightDerivedPlus_sections_map_smul (b : ℤ) (c : k) :
-    ((sections g).rightDerivedPlus b).map
+    ((CategoryTheory.Functor.rightDerivedPlus (sections g) b)).map
       ((vectorTensor g G).map (c • 𝟙 (ModuleCat.of k k))) = c • 𝟙 _ :=
   rightDerivedPlus_map_smul g G b c
 
@@ -453,7 +455,7 @@ end Product
 
 section Kunneth
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
   [CompactSpace X] [QuasiSeparatedSpace X] (F : X.Modules) [hF : F.IsQuasicoherent]
   (G : Y.Modules) [hG : G.IsQuasicoherent] (n : ℕ)
 
@@ -503,3 +505,4 @@ theorem kunnethIso_inv [CompactSpace Y] [QuasiSeparatedSpace Y] :
 end Kunneth
 
 end AlgebraicGeometry.KunnethQcqs
+end Stacks

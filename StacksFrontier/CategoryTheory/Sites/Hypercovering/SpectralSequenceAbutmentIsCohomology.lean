@@ -161,7 +161,7 @@ namespace of the small-site, two-variable-functorial development of clause (3) o
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite ComplexShape Simplicial
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe v
 
@@ -181,16 +181,16 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 this is the other variable, and it is proved the same way -- degreewise, through
 `Stacks.DerivedIndexing.mapExtendXIsoSymm_hom_of_r_eq_some` in the degrees in the range of the
 embedding and by vanishing of the target outside it. -/
-lemma mapExtendIso_hom_naturality_natTrans (α : F ⟶ F')
+lemma _root_.Stacks.CategoryTheory.Functor.mapExtendIso_hom_naturality_natTrans (α : F ⟶ F')
     (Y : HomologicalComplex D₁ c) (e : c.Embedding c') [e.IsRelIff] :
-    (NatTrans.mapHomologicalComplex α c').app (Y.extend e) ≫ (F'.mapExtendIso Y e).hom =
-      (F.mapExtendIso Y e).hom ≫
+    (NatTrans.mapHomologicalComplex α c').app (Y.extend e) ≫ ((Stacks.CategoryTheory.Functor.mapExtendIso F' Y e)).hom =
+      ((Stacks.CategoryTheory.Functor.mapExtendIso F Y e)).hom ≫
         HomologicalComplex.extendMap ((NatTrans.mapHomologicalComplex α c).app Y) e := by
   ext i'
   rcases hi : e.r i' with _ | i
   · exact (HomologicalComplex.isZero_extend_X' _ e i' hi).eq_of_tgt _ _
-  · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, mapExtendIso_hom_f,
-      mapExtendIso_hom_f, Stacks.DerivedIndexing.mapExtendXIsoSymm_hom_of_r_eq_some F e Y hi,
+  · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Stacks.CategoryTheory.Functor.mapExtendIso_hom_f,
+      Stacks.CategoryTheory.Functor.mapExtendIso_hom_f, Stacks.DerivedIndexing.mapExtendXIsoSymm_hom_of_r_eq_some F e Y hi,
       Stacks.DerivedIndexing.mapExtendXIsoSymm_hom_of_r_eq_some F' e Y hi,
       HomologicalComplex.extendMap_f ((NatTrans.mapHomologicalComplex α c).app Y) e
         (ComplexShape.Embedding.f_eq_of_r_eq_some _ hi),
@@ -200,12 +200,12 @@ lemma mapExtendIso_hom_naturality_natTrans (α : F ⟶ F')
 
 /-- **`CategoryTheory.Functor.mapExtendNatIso` is natural in the functor**, the
 natural-transformation form of `mapExtendIso_hom_naturality_natTrans`. -/
-lemma mapExtendNatIso_naturality_natTrans (α : F ⟶ F') (e : c.Embedding c') [e.IsRelIff] :
+lemma _root_.Stacks.CategoryTheory.Functor.mapExtendNatIso_naturality_natTrans (α : F ⟶ F') (e : c.Embedding c') [e.IsRelIff] :
     Functor.whiskerLeft (e.extendFunctor D₁) (NatTrans.mapHomologicalComplex α c') ≫
-        (F'.mapExtendNatIso e).hom =
-      (F.mapExtendNatIso e).hom ≫
+        ((Stacks.CategoryTheory.Functor.mapExtendNatIso F' e)).hom =
+      ((Stacks.CategoryTheory.Functor.mapExtendNatIso F e)).hom ≫
         Functor.whiskerRight (NatTrans.mapHomologicalComplex α c) (e.extendFunctor D₂) :=
-  NatTrans.ext (funext fun Y ↦ F.mapExtendIso_hom_naturality_natTrans F' α Y e)
+  NatTrans.ext (funext fun Y ↦ (Stacks.CategoryTheory.Functor.mapExtendIso_hom_naturality_natTrans F F' α Y e))
 
 end MapExtend
 
@@ -230,9 +230,9 @@ def hypercoverDoubleBridge :
     embeddingUpNat.extendFunctor (Sheaf J.toGrothendieck AddCommGrpCat.{v}) ⋙
         (hypercoverCochainIntFunctor J X K).mapHomologicalComplex (up ℤ) ≅
       (cechDoubleSheafBifunctor.{v} X J.toGrothendieck).obj (op K) :=
-  (hypercoverCochainIntFunctor J X K).mapExtendNatIso embeddingUpNat ≪≫
+  (Functor.mapExtendNatIso (hypercoverCochainIntFunctor J X K) embeddingUpNat) ≪≫
     Functor.isoWhiskerLeft ((hypercoverCochainNatFunctor J X K).mapHomologicalComplex (up ℕ))
-      ((embeddingUpNat.extendFunctor AddCommGrpCat.{v}).mapExtendNatIso embeddingUpNat).symm
+      ((Functor.mapExtendNatIso (embeddingUpNat.extendFunctor AddCommGrpCat.{v}) embeddingUpNat)).symm
 
 /-- **`Y ↦ Tot(Č^•(K, Y))` on `ℕ`-indexed complexes of sheaves.** The total complex of the
 spectral sequence is the value of this functor at the chosen injective resolution, so an
@@ -298,11 +298,11 @@ def hypercoverAbutmentUnit (hK : IsHypercovering J K) (n : ℕ) :
         HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (up ℤ) (n : ℤ) :=
   (Functor.isoWhiskerLeft
         ((sheafToPresheaf J.toGrothendieck AddCommGrpCat.{v}).mapHomologicalComplex (up ℕ))
-        (((evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op X)).mapHomologicalComplexHomologyIso
-          (up ℕ) n)).inv ≫
+        ((Functor.mapHomologicalComplexHomologyIso ((evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op X))
+          (up ℕ) n))).inv ≫
     (Functor.isoWhiskerLeft ((sheafSectionsFunctor J X).mapHomologicalComplex (up ℕ))
-        (embeddingUpNat.extendFunctorHomologyIso AddCommGrpCat.{v} n (n : ℤ) rfl)).inv ≫
-    (Functor.isoWhiskerRight ((sheafSectionsFunctor J X).mapExtendNatIso embeddingUpNat)
+        ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso embeddingUpNat AddCommGrpCat.{v}) n (n : ℤ) rfl)).inv ≫
+    (Functor.isoWhiskerRight ((Functor.mapExtendNatIso (sheafSectionsFunctor J X) embeddingUpNat))
         (HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (up ℤ) (n : ℤ))).inv ≫
     Functor.whiskerRight
         (Functor.whiskerLeft
@@ -333,14 +333,14 @@ def hypercoverResolutionAbutmentIso (hK : IsHypercovering J K)
           (HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (up ℤ) (n : ℤ))).app Y).symm ≪≫
     (asIso (HomologicalComplex.homologyMap
         ((hypercoverAugCochain J X K hK).app (Y.extend embeddingUpNat)) (n : ℤ))).symm ≪≫
-    (Functor.isoWhiskerRight ((sheafSectionsFunctor J X).mapExtendNatIso embeddingUpNat)
+    (Functor.isoWhiskerRight ((Functor.mapExtendNatIso (sheafSectionsFunctor J X) embeddingUpNat))
         (HomologicalComplex.homologyFunctor AddCommGrpCat.{v} (up ℤ) (n : ℤ))).app Y ≪≫
     (Functor.isoWhiskerLeft ((sheafSectionsFunctor J X).mapHomologicalComplex (up ℕ))
-        (embeddingUpNat.extendFunctorHomologyIso AddCommGrpCat.{v} n (n : ℤ) rfl)).app Y ≪≫
+        ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso embeddingUpNat AddCommGrpCat.{v}) n (n : ℤ) rfl)).app Y ≪≫
     (Functor.isoWhiskerLeft
         ((sheafToPresheaf J.toGrothendieck AddCommGrpCat.{v}).mapHomologicalComplex (up ℕ))
-        (((evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op X)).mapHomologicalComplexHomologyIso
-          (up ℕ) n)).app Y
+        ((Functor.mapHomologicalComplexHomologyIso ((evaluation Cᵒᵖ AddCommGrpCat.{v}).obj (op X))
+          (up ℕ) n))).app Y
 
 variable {K} in
 /-- **The abutment identification is the inverse of `hypercoverAbutmentUnit`**, on the nose: the
@@ -654,21 +654,21 @@ theorem hypercoverDoubleBridge_hom_naturality (ρ : L ⟶ K) :
           (cechPullbackBicomplex X J ρ) ≫ (hypercoverDoubleBridge X J L).hom =
       (hypercoverDoubleBridge X J K).hom ≫
         (cechDoubleSheafBifunctor.{v} X J.toGrothendieck).map ρ.op := by
-  have h1 := (hypercoverCochainIntFunctor J X K).mapExtendNatIso_naturality_natTrans
-    (hypercoverCochainIntFunctor J X L) (cechPullbackInt X J ρ) embeddingUpNat
+  have h1 := (Functor.mapExtendNatIso_naturality_natTrans (hypercoverCochainIntFunctor J X K)
+    (hypercoverCochainIntFunctor J X L) (cechPullbackInt X J ρ) embeddingUpNat)
   have h2 : Functor.whiskerRight
           (NatTrans.mapHomologicalComplex (cechPullbackInt X J ρ) (up ℕ))
           (embeddingUpNat.extendFunctor (CochainComplex AddCommGrpCat.{v} ℤ)) ≫
         Functor.whiskerLeft ((hypercoverCochainNatFunctor J X L).mapHomologicalComplex (up ℕ))
-          ((embeddingUpNat.extendFunctor AddCommGrpCat.{v}).mapExtendNatIso
-            embeddingUpNat).symm.hom =
+          ((Functor.mapExtendNatIso (embeddingUpNat.extendFunctor AddCommGrpCat.{v})
+            embeddingUpNat)).symm.hom =
       Functor.whiskerLeft ((hypercoverCochainNatFunctor J X K).mapHomologicalComplex (up ℕ))
-          ((embeddingUpNat.extendFunctor AddCommGrpCat.{v}).mapExtendNatIso
-            embeddingUpNat).symm.hom ≫
+          ((Functor.mapExtendNatIso (embeddingUpNat.extendFunctor AddCommGrpCat.{v})
+            embeddingUpNat)).symm.hom ≫
         (cechDoubleSheafBifunctor.{v} X J.toGrothendieck).map ρ.op :=
     NatTrans.ext (funext fun Y ↦
-      ((embeddingUpNat.extendFunctor AddCommGrpCat.{v}).mapExtendNatIso
-          embeddingUpNat).symm.hom.naturality
+      ((Functor.mapExtendNatIso (embeddingUpNat.extendFunctor AddCommGrpCat.{v})
+          embeddingUpNat)).symm.hom.naturality
         ((NatTrans.mapHomologicalComplex (cechPullbackNat X J ρ) (up ℕ)).app Y))
   exact comp_square_paste _ _ _ _ _ _ _ h1 h2
 

@@ -40,7 +40,7 @@ universe v u
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
 

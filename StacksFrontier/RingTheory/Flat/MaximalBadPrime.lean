@@ -45,7 +45,7 @@ namespace Ideal
 variable {A : Type u₁} [CommRing A]
 
 /-- The supremum of a nonempty chain of prime ideals is prime. -/
-theorem isPrime_sSup_of_isChain {C : Set (Ideal A)} (hne : C.Nonempty)
+theorem _root_.Stacks.Ideal.isPrime_sSup_of_isChain {C : Set (Ideal A)} (hne : C.Nonempty)
     (hchain : IsChain (· ≤ ·) C) (hprime : ∀ p ∈ C, p.IsPrime) : (sSup C).IsPrime := by
   have hmem : ∀ x : A, x ∈ sSup C ↔ ∃ p ∈ C, x ∈ p := fun _ =>
     Submodule.mem_sSup_of_directed hne hchain.directedOn
@@ -59,7 +59,7 @@ theorem isPrime_sSup_of_isChain {C : Set (Ideal A)} (hne : C.Nonempty)
 
 /-- A finitely generated ideal below the extension of the supremum of a nonempty chain of ideals
 already lies below the extension of one member of the chain. -/
-theorem exists_mem_le_map_of_fg_of_isChain {C : Set (Ideal A)} (hne : C.Nonempty)
+theorem _root_.Stacks.Ideal.exists_mem_le_map_of_fg_of_isChain {C : Set (Ideal A)} (hne : C.Nonempty)
     (hchain : IsChain (· ≤ ·) C) {B : Type u₂} [CommRing B] (f : A →+* B) {a : Ideal B}
     (hfg : a.FG) (hle : a ≤ (sSup C).map f) : ∃ p ∈ C, a ≤ p.map f := by
   have hdir : DirectedOn (· ≤ ·) ((fun p : Ideal A => p.map f) '' C) := by
@@ -139,8 +139,8 @@ Then every prime is good as soon as
 * goodness spreads out: a good `𝔭` admits a finitely generated ideal `𝔞 ⊆ 𝔭 A_𝔭` with every
   prime of `A_𝔭` containing `𝔞` good; and
 * a prime all of whose strict specializations are good is good. -/
-theorem rTensor_residueField_injective_of_spreadout_of_step
-    (S : InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
+theorem _root_.Stacks.AlgebraicGeometry.rTensor_residueField_injective_of_spreadout_of_step
+    (S : Stacks.AlgebraicGeometry.InjectiveModuloMaximalIdealSituation.{u₁, u₂, u₃, u₄})
     (hspread : ∀ (p : Ideal S.A) [p.IsPrime],
       Function.Injective (S.u.rTensor p.ResidueField) →
         ∃ a : Ideal (Localization.AtPrime p), a.FG ∧

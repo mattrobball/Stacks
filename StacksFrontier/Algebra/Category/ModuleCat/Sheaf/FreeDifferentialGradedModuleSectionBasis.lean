@@ -52,13 +52,15 @@ acted on by `a`. The degree bookkeeping on both sides is absorbed by `SheafOfMod
 * [Stacks Project, Tag 09KM](https://stacks.math.columbia.edu/tag/09KM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DirectSum
+open _root_.CategoryTheory _root_.DirectSum
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -278,12 +280,13 @@ site is orthogonal on the left to the acyclic differential graded modules**: it 
 shifts of the regular module of `D(U)`, one for every homogeneous local section of `S` over `U`.
 -/
 theorem leftOrthogonal_acyclic'_sectionModule_freeDGModule :
-    (_root_.DifferentialGradedModule.acyclic' (D.sectionAlgebra U)).leftOrthogonal
-      ((_root_.DifferentialGradedModule.toHomotopyCategory (D.sectionAlgebra U)).obj
+    (DifferentialGradedModule.acyclic' (D.sectionAlgebra U)).leftOrthogonal
+      ((DifferentialGradedModule.toHomotopyCategory (D.sectionAlgebra U)).obj
         ((freeDGModule S D).sectionModule U)) :=
-  _root_.DifferentialGradedModule.leftOrthogonal_acyclic'_of_isClosedBasis
+  DifferentialGradedModule.leftOrthogonal_acyclic'_of_isClosedBasis
     (isClosedBasis_freeSectionGenerator S D U)
 
 end SheafOfModules
 
 end
+end Stacks

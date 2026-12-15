@@ -51,8 +51,8 @@ application the degree of `𝒞_{E/Y'}` is the explicit hypothesis `α`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
-open RingedSpaceModuleAdjunction (toShHomIso)
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction (toShHomIso)
 open Stacks.RingedSpace (modulePullbackComp modulePullbackCongr)
 
 universe u
@@ -66,8 +66,8 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 /-- For an exceptional curve of the first kind `E ⊆ X` with presentation `e : 𝐏¹_k ≅ E`, the
 pullback `e^* 𝒞_{E/X}` of its conormal sheaf is isomorphic to the first twist `𝒪(1)`. -/
 public theorem nonempty_pullback_conormalSheaf_iso_projectiveLineTwist (k : Type u) [Field k]
-    {X : Scheme.{u}} {D : X.IdealSheafData} {e : projectiveLineProj k ≅ D.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) :
+    {X : Scheme.{u}} {D : X.IdealSheafData} {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) :
     Nonempty ((modulePullback (toShHomIso e).hom).obj
       (Stacks.Conormal.conormalSheaf D.subschemeι) ≅ projectiveLineTwist k 1) := by
   obtain ⟨φ⟩ := hE.nonempty_pullback_negativeTwist_iso_twistingSheaf
@@ -79,9 +79,9 @@ a scheme `E` with an isomorphism `e : 𝐏¹_k ≅ E`, and a morphism `g : E ⟶
 with `e ≫ g = e'`, the pullback `e^* g^* 𝒞_{E'/Y'}` is isomorphic to `𝒪(1)`. -/
 public theorem nonempty_pullback_comp_conormalSheaf_iso_projectiveLineTwist (k : Type u)
     [Field k] {Y' : Scheme.{u}} {E : Scheme.{u}} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ E} {e' : projectiveLineProj k ≅ D'.subscheme}
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ E} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
     (g : E ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
-    (hE' : D'.IsExceptionalCurveOfFirstKind k e') :
+    (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e')) :
     Nonempty ((modulePullback (toShHomIso e).hom).obj
       ((modulePullback g.toLRSHom.toShHom).obj (Stacks.Conormal.conormalSheaf D'.subschemeι)) ≅
         projectiveLineTwist k 1) := by
@@ -89,7 +89,7 @@ public theorem nonempty_pullback_comp_conormalSheaf_iso_projectiveLineTwist (k :
   exact ⟨(RingedSpace.modulePullbackComp (toShHomIso e).hom g.toLRSHom.toShHom).app _ ≪≫
     (RingedSpace.modulePullbackCongr
       (show (toShHomIso e).hom ≫ g.toLRSHom.toShHom = (toShHomIso e').hom from
-        congrArg (fun p : projectiveLineProj k ⟶ D'.subscheme => p.toLRSHom.toShHom) he)).app _
+        congrArg (fun p : AlgebraicGeometry.projectiveLineProj k ⟶ D'.subscheme => p.toLRSHom.toShHom) he)).app _
     ≪≫ φ⟩
 
 /-! ### The conormal comparison map and the relative differentials -/
@@ -105,8 +105,8 @@ clause of part (5) of [Stacks, Tag 0B40] at the projective line. -/
 public theorem isIso_immersionConormalSheafMap_of_isExceptionalCurveOfFirstKind (k : Type u)
     [Field k] (hk : NonzeroTwistEndoIsIso k) {X' Y' : Scheme.{u}} (f' : X' ⟶ Y')
     {D : X'.IdealSheafData} {D' : Y'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} {e' : projectiveLineProj k ≅ D'.subscheme}
-    (hE : D.IsExceptionalCurveOfFirstKind k e) (hE' : D'.IsExceptionalCurveOfFirstKind k e')
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} {e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme}
+    (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e)) (hE' : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e'))
     (g : D.subscheme ⟶ D'.subscheme) (he : e.hom ≫ g = e'.hom)
     (comm : D.subschemeι ≫ f' = g ≫ D'.subschemeι)
     (hne : Stacks.Immersion.immersionConormalSheafMap D.subschemeι D'.subschemeι g f'
@@ -130,13 +130,13 @@ projective line and the second arrow of [Stacks, Tag 067L] with two clauses of t
 public theorem isZero_pullback_relativeDifferentials_of_isExceptionalCurve (k : Type u) [Field k]
     (hk : NonzeroTwistEndoIsIso k) (hsec : ConormalSequenceSecondArrow.{u})
     {X' Y' : Scheme.{u}} (f' : X' ⟶ Y') {D : X'.IdealSheafData}
-    {e : projectiveLineProj k ≅ D.subscheme} (hE : D.IsExceptionalCurveOfFirstKind k e)
+    {e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme} (hE : (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e))
     (j : D.subscheme ⟶ Y') [IsImmersion j] (h : D.subschemeι ≫ f' = j)
     (α : (modulePullback (toShHomIso e).hom).obj (Stacks.Conormal.conormalSheaf j) ≅
       projectiveLineTwist k 1)
     (hne : Stacks.ConormalSequenceTwoImmersions.conormalTransitivityMap D.subschemeι j f' h ≠ 0) :
     IsZero ((Scheme.Modules.pullback D.subschemeι).obj
-      (Scheme.Hom.relativeDifferentials f')) := by
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f')) := by
   obtain ⟨β⟩ := nonempty_pullback_conormalSheaf_iso_projectiveLineTwist k hE
   exact isZero_pullback_relativeDifferentials_of_ne_zero k hk hsec 1 D.subschemeι j f' h e α β hne
 

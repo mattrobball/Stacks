@@ -99,14 +99,14 @@ universe u
 
 namespace Stacks.SimplicialModules.TensorUncurry
 
-open CategoryTheory.Sheaf
+open _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   [(projection C).IsCocontinuous (projectionTopology C J) J]
   [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projection C)]
   {B : Sheaf J CommRingCat.{u}}
-  (F : SheafOfModules.{u} (targetRing J (B := B)))
-  (G : SimplicialObject (SheafOfModules.{u} (targetRing J (B := B))))
+  (F : SheafOfModules.{u} (CategoryTheory.Sheaf.targetRing J (B := B)))
+  (G : SimplicialObject (SheafOfModules.{u} (CategoryTheory.Sheaf.targetRing J (B := B))))
 
 /-- the levelwise sheafification unit, the unit of the sealed sheafification that `sheafTensor`
 ends with -/
@@ -116,34 +116,34 @@ abbrev tensorLevelUnit (n : SimplexCategoryᵒᵖ) :=
 
 /-- the levelwise tensor product, read on `Δ × C` -/
 abbrev tensorUncurry :=
-  (uncurryMod C J (targetRing J (B := B))).obj
+  (uncurryMod C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj
     (G ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F)
 
 /-- the second tensor factor, in the shape the transitivity isomorphism produces -/
 abbrev uncurrySource :=
   (PresheafOfModules.restrictScalars
-      (𝟙 (projectionRing C J (targetRing J (B := B))).obj)).obj
-    ((SheafOfModules.forget _).obj ((uncurryMod C J (targetRing J (B := B))).obj G))
+      (𝟙 (projectionRing C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj)).obj
+    ((SheafOfModules.forget _).obj ((uncurryMod C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj G))
 
 /-- the target of the comparison -/
 abbrev uncurryTarget :=
   (PresheafOfModules.restrictScalars
-      (𝟙 (projectionRing C J (targetRing J (B := B))).obj)).obj
+      (𝟙 (projectionRing C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj)).obj
     ((SheafOfModules.forget _).obj (tensorUncurry J F G))
 
 /-- The sections of `ℬ` act on the sections of a sheaf of `ℬ`-modules in the ring spelling the
 objectwise tensor product of presheaves of modules uses. -/
 @[instance_reducible]
-def moduleOfTensorRingSections (M : SheafOfModules.{u} (targetRing J (B := B))) (U : Cᵒᵖ) :
+def moduleOfTensorRingSections (M : SheafOfModules.{u} (CategoryTheory.Sheaf.targetRing J (B := B))) (U : Cᵒᵖ) :
     Module ((Stacks.ringPresheaf B.obj).obj U)
       (M.val.obj U) :=
-  inferInstanceAs (Module ((targetRing J (B := B)).obj.obj U) (M.val.obj U))
+  inferInstanceAs (Module ((CategoryTheory.Sheaf.targetRing J (B := B)).obj.obj U) (M.val.obj U))
 
 attribute [local instance] moduleOfTensorRingSections
 
 /-- The sections of `π^{-1}ℱ` over `(n, U)` are the sections of `ℱ` over `U`. -/
 abbrev uncurryTensorLevelCoeff (X : (SimplexCategory × C)ᵒᵖ)
-    (x : (projectionCoefficients J (B := B) F).val.obj X) :
+    (x : (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val.obj X) :
     F.val.obj (op X.unop.2) := x
 
 /-- The sections of the uncurrying over `(n, U)` are the sections of `G_n` over `U`. -/
@@ -160,7 +160,7 @@ theorem tensorLevelUnit_naturality_presheaf {m n : SimplexCategoryᵒᵖ} (φ : 
         ((tensorLevelUnit J F G m).app V z) =
       (tensorLevelUnit J F G n).app V (((Stacks.tensorRight F.val).map φ.val).app V z) :=
   (congrArg (fun k : Stacks.tensorObj (G.obj m).val F.val ⟶
-      (PresheafOfModules.restrictScalars (𝟙 (targetRing J (B := B)).obj)).obj
+      (PresheafOfModules.restrictScalars (𝟙 (CategoryTheory.Sheaf.targetRing J (B := B)).obj)).obj
         ((SheafOfModules.forget _).obj
           (((Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F).obj (G.obj n))) =>
     ConcreteCategory.hom (k.app V) z)
@@ -170,7 +170,7 @@ theorem tensorLevelUnit_naturality_presheaf {m n : SimplexCategoryᵒᵖ} (φ : 
 /-- **The comparison**: swap the two tensor factors, then the levelwise sheafification unit. -/
 def tensorUncurryBilinear :
     Stacks.BilinearMap (R := Stacks.ringPresheaf ((projectionCommRing J B)).obj)
-        (projectionCoefficients J (B := B) F).val (uncurrySource J G)
+        (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)
       (uncurryTarget J F G) where
   app X := AddMonoidHom.mk'
     (fun x => AddMonoidHom.mk'
@@ -211,7 +211,7 @@ def tensorUncurryBilinear :
       (((tensorLevelUnit J F G (op X.unop.1)).app (op X.unop.2)).hom.map_smul r
         (uncurryTensorLevelSection J G X y ⊗ₜ uncurryTensorLevelCoeff J F X x))
   naturality {X Y} g x y := by
-    refine Eq.trans (uncurryModPresheaf_map_apply C J (targetRing J (B := B))
+    refine Eq.trans (uncurryModPresheaf_map_apply C J (CategoryTheory.Sheaf.targetRing J (B := B))
       (G ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F) g _) ?_
     refine Eq.trans (congrArg (fun z => ConcreteCategory.hom
         ((((G ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F).obj
@@ -223,7 +223,7 @@ def tensorUncurryBilinear :
     exact congrArg (fun w => ConcreteCategory.hom
         ((tensorLevelUnit J F G (op Y.unop.1)).app (op Y.unop.2))
         (w ⊗ₜ (F.val.map (g.unop.2).op x)))
-      (uncurryModPresheaf_map_apply C J (targetRing J (B := B)) G g y).symm
+      (uncurryModPresheaf_map_apply C J (CategoryTheory.Sheaf.targetRing J (B := B)) G g y).symm
 
 /-- The symmetry of the objectwise tensor product of presheaves of modules. -/
 def tensorSwapHom {D : Type u} [SmallCategory D] {O : Dᵒᵖ ⥤ CommRingCat.{u}}
@@ -251,7 +251,7 @@ theorem tensorSwapHom_app_swap {D : Type u} [SmallCategory D] {O : Dᵒᵖ ⥤ C
 unit. -/
 def tensorUncurryHom :
     Stacks.tensorObj (O := ((projectionCommRing J B)).obj)
-        (projectionCoefficients J (B := B) F).val (uncurrySource J G) ⟶
+        (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G) ⟶
       uncurryTarget J F G :=
   Stacks.BilinearMap.toTensorHom (tensorUncurryBilinear J F G)
 
@@ -259,11 +259,11 @@ omit [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projecti
 /-- The comparison is the levelwise sheafification unit, after the swap. -/
 theorem tensorUncurryHom_app (X : (SimplexCategory × C)ᵒᵖ)
     (w : (Stacks.tensorObj (O := ((projectionCommRing J B)).obj)
-      (projectionCoefficients J (B := B) F).val (uncurrySource J G)).obj X) :
+      (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).obj X) :
     (tensorUncurryHom J F G).app X w =
       (tensorLevelUnit J F G (op X.unop.1)).app (op X.unop.2)
         ((tensorSwapHom (O := ((projectionCommRing J B)).obj)
-          (projectionCoefficients J (B := B) F).val
+          (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val
           (uncurrySource J G)).app X w) := by
   induction w using TensorProduct.inductionOn with
   | tmul x y => rfl
@@ -274,26 +274,26 @@ theorem tensorUncurryHom_app (X : (SimplexCategory × C)ᵒᵖ)
         (congrArg (fun z => ConcreteCategory.hom
             ((tensorLevelUnit J F G (op X.unop.1)).app (op X.unop.2)) z)
           (((tensorSwapHom (O := ((projectionCommRing J B)).obj)
-            (projectionCoefficients J (B := B) F).val
+            (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val
             (uncurrySource J G)).app X).hom.map_add w w').symm))
 
 /-- The restriction of an uncurrying along `(𝟙, ψ)` is its restriction inside the degree: the
 uncurried presheaf inserts the factor `H(𝟙_n)`, which is the identity. -/
 private theorem uncurry_map_prodSnd {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
     {B : Sheaf J CommRingCat.{u}}
-    (H : SimplicialObject (SheafOfModules.{u} (targetRing J (B := B)))) (n : SimplexCategory)
+    (H : SimplicialObject (SheafOfModules.{u} (CategoryTheory.Sheaf.targetRing J (B := B)))) (n : SimplexCategory)
     {U V : C} (ψ : V ⟶ U)
     (y : ((PresheafOfModules.restrictScalars
-      (𝟙 (projectionRing C J (targetRing J (B := B))).obj)).obj
-        ((SheafOfModules.forget _).obj ((uncurryMod C J (targetRing J (B := B))).obj H))).obj
+      (𝟙 (projectionRing C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj)).obj
+        ((SheafOfModules.forget _).obj ((uncurryMod C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj H))).obj
           (op (n, U))) :
     ((PresheafOfModules.restrictScalars
-      (𝟙 (projectionRing C J (targetRing J (B := B))).obj)).obj
-        ((SheafOfModules.forget _).obj ((uncurryMod C J (targetRing J (B := B))).obj H))).map
-          ((Functor.prodSectionSnd (C := C) n).map ψ).op y =
+      (𝟙 (projectionRing C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj)).obj
+        ((SheafOfModules.forget _).obj ((uncurryMod C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj H))).map
+          ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op y =
       (H.obj (op n)).val.map ψ.op y := by
-  refine Eq.trans (uncurryModPresheaf_map_apply C J (targetRing J (B := B)) H
-    ((Functor.prodSectionSnd (C := C) n).map ψ).op y) ?_
+  refine Eq.trans (uncurryModPresheaf_map_apply C J (CategoryTheory.Sheaf.targetRing J (B := B)) H
+    ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op y) ?_
   change (H.obj (op n)).val.map ψ.op ((H.map (𝟙 (op n))).val.app (op U) y) = _
   rw [H.map_id]
   rfl
@@ -304,7 +304,7 @@ omit [(projection C).IsCocontinuous (projectionTopology C J) J]
 uncurried presheaf inserts the factor `G(𝟙_n)`, which is the identity. -/
 theorem uncurrySource_map_prodSnd (n : SimplexCategory) {U V : C} (ψ : V ⟶ U)
     (y : (uncurrySource J G).obj (op (n, U))) :
-    (uncurrySource J G).map ((Functor.prodSectionSnd (C := C) n).map ψ).op y =
+    (uncurrySource J G).map ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op y =
       (G.obj (op n)).val.map ψ.op y :=
   uncurry_map_prodSnd J G n ψ y
 
@@ -313,7 +313,7 @@ omit [(projection C).IsCocontinuous (projectionTopology C J) J]
 /-- The same for the levelwise tensor product with `ℱ`. -/
 theorem uncurryTarget_map_prodSnd (n : SimplexCategory) {U V : C} (ψ : V ⟶ U)
     (s : (uncurryTarget J F G).obj (op (n, U))) :
-    (uncurryTarget J F G).map ((Functor.prodSectionSnd (C := C) n).map ψ).op s =
+    (uncurryTarget J F G).map ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op s =
       ((G ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F).obj
         (op n)).val.map ψ.op s :=
   uncurry_map_prodSnd J (G ⋙ (Stacks.SheafOfModules.Tensor.sheafTensor B).flip.obj F) n ψ s
@@ -322,21 +322,21 @@ omit [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projecti
 /-- The restriction of the swapped source along `(𝟙, ψ)` is the levelwise restriction. -/
 theorem tensorLevel_map_prodSnd (n : SimplexCategory) {U V : C} (ψ : V ⟶ U)
     (z : (Stacks.tensorObj (O := ((projectionCommRing J B)).obj) (uncurrySource J G)
-      (projectionCoefficients J (B := B) F).val).obj (op (n, U))) :
+      (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val).obj (op (n, U))) :
     (Stacks.tensorObj (O := ((projectionCommRing J B)).obj) (uncurrySource J G)
-          (projectionCoefficients J (B := B) F).val).map
-        ((Functor.prodSectionSnd (C := C) n).map ψ).op z =
+          (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val).map
+        ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op z =
       (Stacks.tensorObj (G.obj (op n)).val F.val).map ψ.op z := by
   induction z using TensorProduct.inductionOn with
   | tmul y x =>
     exact congrArg (fun w => (show (Stacks.tensorObj (G.obj (op n)).val F.val).obj (op V) from
-        w ⊗ₜ uncurryTensorLevelCoeff J F (op (n, V)) ((projectionCoefficients J (B := B) F).val.map
-          ((Functor.prodSectionSnd (C := C) n).map ψ).op x)))
+        w ⊗ₜ uncurryTensorLevelCoeff J F (op (n, V)) ((CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val.map
+          ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op x)))
       (uncurrySource_map_prodSnd J G n ψ y)
   | add z z' hz hz' =>
     exact ((((Stacks.tensorObj (O := ((projectionCommRing J B)).obj) (uncurrySource J G)
-        (projectionCoefficients J (B := B) F).val).map
-          ((Functor.prodSectionSnd (C := C) n).map ψ).op)).hom.map_add z z').trans
+        (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val).map
+          ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map ψ).op)).hom.map_add z z').trans
       ((congrArg₂ (· + ·) hz hz').trans
         (((Stacks.tensorObj (G.obj (op n)).val F.val).map ψ.op).hom.map_add z z').symm)
 
@@ -358,7 +358,7 @@ omit [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projecti
 /-- The restriction of `tensorUncurryHom` to the fibre `{n} × C` is locally surjective. -/
 theorem isLocallySurjective_level (n : SimplexCategory) :
     Presheaf.IsLocallySurjective J
-      (Functor.whiskerLeft (Functor.prodSectionSnd (C := C) n).op
+      (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionSnd (C := C) n).op
         ((PresheafOfModules.toPresheaf _).map (tensorUncurryHom J F G))) where
   imageSieve_mem {U} s := by
     refine J.superset_covering ?_ (Presheaf.imageSieve_mem J
@@ -366,28 +366,28 @@ theorem isLocallySurjective_level (n : SimplexCategory) :
     intro V g hg
     obtain ⟨z, hz⟩ := hg
     refine ⟨(tensorSwapHom (O := ((projectionCommRing J B)).obj) (uncurrySource J G)
-      (projectionCoefficients J (B := B) F).val).app (op (n, V)) z, ?_⟩
+      (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val).app (op (n, V)) z, ?_⟩
     refine (tensorUncurryHom_app J F G (op (n, V)) _).trans ?_
     refine Eq.trans (congrArg (fun w => ConcreteCategory.hom
         ((tensorLevelUnit J F G (op n)).app (op V)) w)
       (tensorSwapHom_app_swap (O := ((projectionCommRing J B)).obj) (uncurrySource J G)
-        (projectionCoefficients J (B := B) F).val (op (n, V)) z)) ?_
+        (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (op (n, V)) z)) ?_
     exact hz.trans (uncurryTarget_map_prodSnd J F G n g s).symm
 
 omit [Stacks.Sites.PreservesCoveringPullbacks (projectionTopology C J) (projection C)] in
 /-- The restriction of `tensorUncurryHom` to the fibre `{n} × C` is locally injective. -/
 theorem isLocallyInjective_level (n : SimplexCategory) :
     Presheaf.IsLocallyInjective J
-      (Functor.whiskerLeft (Functor.prodSectionSnd (C := C) n).op
+      (Functor.whiskerLeft (CategoryTheory.Functor.prodSectionSnd (C := C) n).op
         ((PresheafOfModules.toPresheaf _).map (tensorUncurryHom J F G))) where
   equalizerSieve_mem {U} x y hxy := by
     have h : ConcreteCategory.hom ((tensorLevelUnit J F G (op n)).app U)
           ((tensorSwapHom (O := ((projectionCommRing J B)).obj)
-            (projectionCoefficients J (B := B) F).val (uncurrySource J G)).app
+            (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).app
               (op (n, U.unop)) x) =
         ConcreteCategory.hom ((tensorLevelUnit J F G (op n)).app U)
           ((tensorSwapHom (O := ((projectionCommRing J B)).obj)
-            (projectionCoefficients J (B := B) F).val (uncurrySource J G)).app
+            (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).app
               (op (n, U.unop)) y) :=
       (tensorUncurryHom_app J F G (op (n, U.unop)) x).symm.trans
         (hxy.trans (tensorUncurryHom_app J F G (op (n, U.unop)) y))
@@ -395,52 +395,52 @@ theorem isLocallyInjective_level (n : SimplexCategory) :
       ((PresheafOfModules.toPresheaf _).map (tensorLevelUnit J F G (op n))) _ _ h)
     intro V g hg
     have key : ∀ w : (Stacks.tensorObj (O := ((projectionCommRing J B)).obj)
-          (projectionCoefficients J (B := B) F).val (uncurrySource J G)).obj (op (n, U.unop)),
+          (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).obj (op (n, U.unop)),
         (Stacks.tensorObj (G.obj (op n)).val F.val).map g.op
             ((tensorSwapHom (O := ((projectionCommRing J B)).obj)
-              (projectionCoefficients J (B := B) F).val (uncurrySource J G)).app
+              (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).app
                 (op (n, U.unop)) w) =
           (tensorSwapHom (O := ((projectionCommRing J B)).obj)
-            (projectionCoefficients J (B := B) F).val (uncurrySource J G)).app (op (n, V))
+            (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).app (op (n, V))
             ((Stacks.tensorObj (O := ((projectionCommRing J B)).obj)
-              (projectionCoefficients J (B := B) F).val (uncurrySource J G)).map
-                ((Functor.prodSectionSnd (C := C) n).map g).op w) := by
+              (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)).map
+                ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map g).op w) := by
       intro w
       exact (tensorLevel_map_prodSnd J F G n g _).symm.trans
         (PresheafOfModules.naturality_apply
           (tensorSwapHom (O := ((projectionCommRing J B)).obj)
-            (projectionCoefficients J (B := B) F).val (uncurrySource J G))
-          ((Functor.prodSectionSnd (C := C) n).map g).op w).symm
+            (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G))
+          ((CategoryTheory.Functor.prodSectionSnd (C := C) n).map g).op w).symm
     have h2 := ((key x).symm.trans hg).trans (key y)
     exact (tensorSwapHom_app_swap (O := ((projectionCommRing J B)).obj)
-        (projectionCoefficients J (B := B) F).val (uncurrySource J G) (op (n, V)) _).symm.trans
+        (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G) (op (n, V)) _).symm.trans
       ((congrArg (fun w => ConcreteCategory.hom
           ((tensorSwapHom (O := ((projectionCommRing J B)).obj) (uncurrySource J G)
-            (projectionCoefficients J (B := B) F).val).app (op (n, V))) w) h2).trans
+            (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val).app (op (n, V))) w) h2).trans
         (tensorSwapHom_app_swap (O := ((projectionCommRing J B)).obj)
-          (projectionCoefficients J (B := B) F).val (uncurrySource J G) (op (n, V)) _))
+          (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G) (op (n, V)) _))
 
 /-! ### The isomorphism -/
 
 /-- The comparison `tensorUncurryHom` is locally surjective on `Δ × C`. -/
 instance isLocallySurjective_tensorUncurryHom :
     PresheafOfModules.IsLocallySurjective (projectionTopology C J) (tensorUncurryHom J F G) :=
-  Presheaf.isLocallySurjective_inheritedTopology_prodSnd J _ (isLocallySurjective_level J F G)
+  CategoryTheory.Presheaf.isLocallySurjective_inheritedTopology_prodSnd J _ (isLocallySurjective_level J F G)
 
 /-- The comparison `tensorUncurryHom` is locally injective on `Δ × C`. -/
 instance isLocallyInjective_tensorUncurryHom :
     PresheafOfModules.IsLocallyInjective (projectionTopology C J) (tensorUncurryHom J F G) :=
-  Presheaf.isLocallyInjective_inheritedTopology_prodSnd J _ (isLocallyInjective_level J F G)
+  CategoryTheory.Presheaf.isLocallyInjective_inheritedTopology_prodSnd J _ (isLocallyInjective_level J F G)
 
 /-- **Uncurrying commutes with tensoring by an inverse-image module.** -/
 def tensorUncurryIso :
     (PresheafOfModules.sheafification
-          (R := projectionRing C J (targetRing J (B := B))) (𝟙 _)).obj
+          (R := projectionRing C J (CategoryTheory.Sheaf.targetRing J (B := B))) (𝟙 _)).obj
         (Stacks.tensorObj (O := ((projectionCommRing J B)).obj)
-          (projectionCoefficients J (B := B) F).val (uncurrySource J G)) ≅
+          (CategoryTheory.Sheaf.projectionCoefficients J (B := B) F).val (uncurrySource J G)) ≅
       tensorUncurry J F G :=
   Stacks.PresheafOfModules.sheafificationIsoOfIsLocallyBijective
-    (𝟙 (projectionRing C J (targetRing J (B := B))).obj) (tensorUncurry J F G)
+    (𝟙 (projectionRing C J (CategoryTheory.Sheaf.targetRing J (B := B))).obj) (tensorUncurry J F G)
     (tensorUncurryHom J F G) (isLocallyInjective_tensorUncurryHom J F G)
     (isLocallySurjective_tensorUncurryHom J F G)
 

@@ -74,33 +74,35 @@ progress.  Stating the equation in that direction makes the residual cast proof-
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor CategoryTheory.Pseudofunctor
 open CategoryTheory.Bicategory Opposite
 
 universe v₁ u₁ v₂ u₂ u
 
 namespace CategoryTheory.Pseudofunctor.CoGrothendieck
+open scoped _root_.CategoryTheory.Pseudofunctor.CoGrothendieck
 
 attribute [local simp] PrelaxFunctor.map₂_eqToHom
 attribute [local simp] Strict.leftUnitor_eqToIso Strict.rightUnitor_eqToIso
-attribute [local implicit_reducible] ι Quiver.Hom.toLoc
+attribute [local implicit_reducible] CoGrothendieck.ι Quiver.Hom.toLoc
 
 variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] (F : LocallyDiscrete 𝒮ᵒᵖ ⥤ᵖ Cat.{v₂, u₂})
 
 /-- The Cartesian lifts of a base arrow `f : R ⟶ S`, as a natural transformation between the
 inclusions of the fibres over `R` and over `S`. -/
 def ιNatTrans {R S : 𝒮} (f : R ⟶ S) :
-    (F.map f.op.toLoc).toFunctor ⋙ ι F R ⟶ ι F S where
+    (F.map f.op.toLoc).toFunctor ⋙ CoGrothendieck.ι F R ⟶ CoGrothendieck.ι F S where
   app a := ⟨f, 𝟙 _⟩
   naturality a b g := by
     ext
     · exact (Category.id_comp f).trans (Category.comp_id f).symm
-    · simp only [ι, Functor.comp_map, categoryStruct_comp_fiber, Category.id_comp,
-        Functor.map_id]
+    · simp only [CoGrothendieck.ι, Functor.comp_map, CoGrothendieck.categoryStruct_comp_fiber, Category.id_comp,
+        map_id]
       simp only [op_id, Quiver.Hom.id_toLoc, Cat.Hom.id_toFunctor, comp_obj,
-        categoryStruct_comp_base, op_comp, Quiver.Hom.comp_toLoc, F.mapComp_id_right_inv_app,
+        CoGrothendieck.categoryStruct_comp_base, op_comp, Quiver.Hom.comp_toLoc, F.mapComp_id_right_inv_app,
         id_obj, Strict.rightUnitor_eqToIso, eqToIso.inv, PrelaxFunctor.map₂_eqToHom,
         Cat.Hom₂.eqToHom_toNatTrans, eqToHom_app, Category.comp_id, eqToHom_naturality,
         Category.assoc, eqToHom_naturality_assoc, ← Cat.Hom₂.comp_app, Iso.inv_hom_id,
@@ -116,15 +118,16 @@ def ιNatTrans {R S : 𝒮} (f : R ⟶ S) :
 arrow of the total category with base `f` and the given fibre component. -/
 theorem ι_map_comp_ιNatTrans_app {R S : 𝒮} (f : R ⟶ S) {a : F.obj ⟨op S⟩} {x : F.obj ⟨op R⟩}
     (g : x ⟶ (F.map f.op.toLoc).toFunctor.obj a) :
-    (ι F R).map g ≫ (ιNatTrans F f).app a =
-      (⟨f, g⟩ : (ι F R).obj x ⟶ (ι F S).obj a) := by
-  apply Hom.ext _ _ (Category.id_comp f)
-  simp only [ι, ιNatTrans, categoryStruct_comp_fiber]
+    (CoGrothendieck.ι F R).map g ≫ (ιNatTrans F f).app a =
+      (⟨f, g⟩ : (CoGrothendieck.ι F R).obj x ⟶ (CoGrothendieck.ι F S).obj a) := by
+  apply CoGrothendieck.Hom.ext _ _ (Category.id_comp f)
+  simp only [CoGrothendieck.ι, ιNatTrans, CoGrothendieck.categoryStruct_comp_fiber]
   simp [F.mapComp_id_right_inv_app, ← Cat.Hom₂.comp_app]
 
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 namespace CategoryTheory.Grothendieck
+open scoped _root_.CategoryTheory.Grothendieck
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {G : 𝒞 ⥤ Cat.{v₂, u₂}}
 
@@ -135,16 +138,16 @@ This is the covariant counterpart of
 `CategoryTheory.Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app`. -/
 theorem ιNatTrans_app_comp_ι_map {X Y : 𝒞} (u : X ⟶ Y) {d : G.obj X} {e : G.obj Y}
     (g : (G.map u).toFunctor.obj d ⟶ e) :
-    (ιNatTrans u).app d ≫ (ι G Y).map g =
-      (⟨u, g⟩ : (ι G X).obj d ⟶ (ι G Y).obj e) := by
+    (Grothendieck.ιNatTrans u).app d ≫ (Grothendieck.ι G Y).map g =
+      (⟨u, g⟩ : (Grothendieck.ι G X).obj d ⟶ (Grothendieck.ι G Y).obj e) := by
   have hid : (G.map (𝟙 Y)).toFunctor.obj ((G.map u).toFunctor.obj d) =
       (G.map u).toFunctor.obj d := by
     simp
-  have hmk : (⟨u, g⟩ : Hom (⟨X, d⟩ : Grothendieck G) ⟨Y, e⟩) =
-      comp (X := ⟨X, d⟩) (Y := ⟨Y, (G.map u).toFunctor.obj d⟩) (Z := ⟨Y, e⟩)
+  have hmk : (⟨u, g⟩ : CategoryTheory.Grothendieck.Hom (⟨X, d⟩ : CategoryTheory.Grothendieck G) ⟨Y, e⟩) =
+      Grothendieck.comp (X := ⟨X, d⟩) (Y := ⟨Y, (G.map u).toFunctor.obj d⟩) (Z := ⟨Y, e⟩)
         ⟨u, 𝟙 _⟩ ⟨𝟙 Y, eqToHom hid ≫ g⟩ := by
-    refine ext _ _ (Category.comp_id u).symm ?_
-    simp only [comp, Functor.map_id, Category.id_comp, eqToHom_trans_assoc]
+    refine CategoryTheory.Grothendieck.ext _ _ (Category.comp_id u).symm ?_
+    simp only [Grothendieck.comp, map_id, Category.id_comp, eqToHom_trans_assoc]
   exact hmk.symm
 
 end CategoryTheory.Grothendieck
@@ -159,7 +162,7 @@ def continuousInclusionTransition (C : SimplicialSite.{u})
     {m n : SimplexCategory} (φ : m ⟶ n) :
     (C.underlying.map φ).toFunctor ⋙ CoGrothendieck.ι C.totalPseudofunctor (op n) ⟶
       CoGrothendieck.ι C.totalPseudofunctor (op m) :=
-  CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op
+  Pseudofunctor.CoGrothendieck.ιNatTrans C.totalPseudofunctor φ.op
 
 /-- The cross-fibre arrows of case (A) have base `φ` and identity fibre component. -/
 @[simp] theorem continuousInclusionTransition_app (C : SimplicialSite.{u})
@@ -174,18 +177,18 @@ noncomputable def restrictTransition (S : SimplicialSiteSituation.{u})
     S.restrict m ⟶ S.restrict n ⋙ (S.transitionMorphism φ).pushforward := by
   rcases S with ⟨C | C⟩
   · exact
-      { app := fun F => ⟨whiskerRight (NatTrans.op (continuousInclusionTransition C φ)) F.obj⟩
+      { app := fun F => ⟨Functor.whiskerRight (NatTrans.op (continuousInclusionTransition C φ)) F.obj⟩
         naturality := fun F G f => (sheafToPresheaf _ _).map_injective
           (NatTrans.ext (funext fun _ => (f.hom.naturality _).symm)) }
   · exact
       { app := fun F => ⟨((C.underlying.map φ.op).toFunctor.op.ranAdjunction (Type u)).homEquiv
-          _ _ (whiskerRight (NatTrans.op (Grothendieck.ιNatTrans (F := C.underlying) φ.op))
+          _ _ (Functor.whiskerRight (NatTrans.op (Grothendieck.ιNatTrans (F := C.underlying) φ.op))
             F.obj)⟩
         naturality := fun F G f => by
           apply (sheafToPresheaf _ _).map_injective
-          change whiskerLeft (Grothendieck.ι C.underlying (op m)).op f.hom ≫
+          change Functor.whiskerLeft (Grothendieck.ι C.underlying (op m)).op f.hom ≫
               _ = _ ≫ (C.underlying.map φ.op).toFunctor.op.ran.map
-                (whiskerLeft (Grothendieck.ι C.underlying (op n)).op f.hom)
+                (Functor.whiskerLeft (Grothendieck.ι C.underlying (op n)).op f.hom)
           apply Adjunction.homEquiv_naturality_left_square
           exact NatTrans.ext (funext fun _ => (f.hom.naturality _).symm) }
 
@@ -226,7 +229,7 @@ theorem restrictTransition_inl_arrow (C : SimplicialSite.{u})
         (⟨φ.op, f⟩ : (CoGrothendieck.ι C.totalPseudofunctor (op n)).obj U ⟶
           (CoGrothendieck.ι C.totalPseudofunctor (op m)).obj V)) :=
   map_op_comp_map_op_eq F.obj _ _ _
-    (CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op f)
+    (Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op f)
 
 /-- **Stacks 09WF.** In case (B), restriction along an arbitrary cross-fibre arrow of the total
 category is recovered from the Kan-extension mate. -/
@@ -280,3 +283,4 @@ add_to_stacks 09WF "cross-fibre restriction in case (B)"
   CategoryTheory.SimplicialSiteSituation.restrictTransition_inr_arrow
 
 end
+end Stacks

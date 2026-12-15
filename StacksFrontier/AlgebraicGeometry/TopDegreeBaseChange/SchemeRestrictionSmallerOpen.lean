@@ -50,7 +50,7 @@ functors.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
@@ -286,8 +286,8 @@ functors, natural in the modules over `f⁻¹(V)`**: `restrictionOfLEIso` conjug
 `Stacks.DerivedIndexing.rightDerivedIso` on either side. -/
 noncomputable def rightDerivedPlusRestrictionOfLEIso :
     Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)) ⋙
-        (Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ) ≅
-      (Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ) ⋙
+        (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ)) ≅
+      (CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ)) ⋙
         Scheme.Modules.restrictFunctor (Y.homOfLE h) :=
   Functor.isoWhiskerLeft (Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h)))
       (Stacks.DerivedIndexing.rightDerivedIso
@@ -300,10 +300,10 @@ noncomputable def rightDerivedPlusRestrictionOfLEIso :
 /-- **The `ℤ`-indexed middle comparison at a module over `f⁻¹(V)`**: the component of
 `rightDerivedPlusRestrictionOfLEIso`. -/
 noncomputable def rightDerivedPlusRestrictionOfLEObjIso (M : (f ⁻¹ᵁ V).toScheme.Modules) :
-    ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).obj
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ))).obj
         ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).obj M) ≅
       (Scheme.Modules.restrictFunctor (Y.homOfLE h)).obj
-        (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).obj M) :=
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).obj M) :=
   (rightDerivedPlusRestrictionOfLEIso f h p).app M
 
 /-- The backward map of the objectwise `ℤ`-indexed middle comparison is the component of the
@@ -320,12 +320,12 @@ on `X` — restricting along `f⁻¹(W) ≤ f⁻¹(V)` and taking the `p`-th hig
 `W ≤ V`, compatibly with `φ`. -/
 theorem rightDerivedPlusRestrictionOfLEObjIso_hom_naturality
     {M N : (f ⁻¹ᵁ V).toScheme.Modules} (φ : M ⟶ N) :
-    ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ))).map
           ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map φ) ≫
         (rightDerivedPlusRestrictionOfLEObjIso f h p N).hom =
       (rightDerivedPlusRestrictionOfLEObjIso f h p M).hom ≫
         (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
-          (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).map φ) :=
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).map φ) :=
   (rightDerivedPlusRestrictionOfLEIso f h p).hom.naturality φ
 
 /-- **The `ℤ`-indexed middle comparison is natural in the module over `f⁻¹(V)`, read on the
@@ -333,10 +333,10 @@ inverse.** -/
 theorem rightDerivedPlusRestrictionOfLEObjIso_inv_naturality
     {M N : (f ⁻¹ᵁ V).toScheme.Modules} (φ : M ⟶ N) :
     (Scheme.Modules.restrictFunctor (Y.homOfLE h)).map
-          (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus (p : ℤ)).map φ) ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) (p : ℤ))).map φ) ≫
         (rightDerivedPlusRestrictionOfLEObjIso f h p N).inv =
       (rightDerivedPlusRestrictionOfLEObjIso f h p M).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ))).map
           ((Scheme.Modules.restrictFunctor (X.homOfLE (preimage_mono f h))).map φ) :=
   (rightDerivedPlusRestrictionOfLEIso f h p).inv.naturality φ
 
@@ -347,7 +347,7 @@ theorem rightDerivedPlusRestrictObjIso_ofLE_eq (F : X.Modules) :
     (SchemeRestrictionCocycle.rightDerivedPlusRestrictIsoOfLE f h p).hom.app F =
       (rightDerivedPlusRestrictionOfLEObjIso f h p
           ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).inv ≫
-        ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)).map
+        ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ))).map
           ((Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso
             (preimage_mono f h)).hom.app F) := by
   have key := higherDirectImageRestrictIsoOfLE_hom_app_eq f h p F
@@ -372,7 +372,7 @@ theorem rightDerivedPlusRestrictIsoOfLE_hom_eq :
           (rightDerivedPlusRestrictionOfLEIso f h p).inv ≫
         Functor.whiskerRight
           (Stacks.AlgebraicGeometry.ModuleLimits.restrictLEIso (preimage_mono f h)).hom
-          ((Scheme.Modules.pushforward (f ∣_ W)).rightDerivedPlus (p : ℤ)) :=
+          ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ W)) (p : ℤ))) :=
   NatTrans.ext (funext fun F => by
     rw [rightDerivedPlusRestrictObjIso_ofLE_eq f h p F,
       rightDerivedPlusRestrictionOfLEObjIso_inv]

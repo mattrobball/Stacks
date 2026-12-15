@@ -71,9 +71,10 @@ is needed: the target `K` is an arbitrary object of the derived category.
 * [Stacks Project, Lemma 0A7U](https://stacks.math.columbia.edu/tag/0A7U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits Pretriangulated Pretriangulated.Opposite DerivedCategory
+open _root_.CategoryTheory Limits Pretriangulated Pretriangulated.Opposite _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
 open Pointwise
 
 attribute [local instance] HasDerivedCategory.standard
@@ -88,7 +89,7 @@ variable {A : Type u} [CommRing A]
 derived category of `A`-modules. -/
 noncomputable abbrev objExtInto (M : ModuleCat.{v} A)
     (K : DerivedCategory (ModuleCat.{v} A)) (i : ℤ) :=
-  DerivedCategory.Ext ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) K i
+  Ext ((DerivedCategory.singleFunctor (ModuleCat.{v} A) 0).obj M) K i
 
 /-- Ext out of an `A`-module and Ext out of the corresponding object of `ModuleCat A` are the
 same group. -/
@@ -278,3 +279,4 @@ theorem extSESConnecting_eq_extConnecting (M : Type v) [AddCommGroup M] [Module 
 end Dualizing
 
 end
+end Stacks

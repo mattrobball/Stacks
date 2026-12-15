@@ -500,7 +500,7 @@ and `S_q` is flat over `R` for every prime `q ⊆ S` with `M ⊗_S κ(q)` nonzer
   sga "3 VIB 1.3.0" "special case",
   sga "3 VIB 12.7" "more general",
   sga "3 VIB 2.5" "flatness clause"]
-public theorem Module.flat_and_flat_localization_of_flat_quotient_of_isNilpotent
+public theorem _root_.Stacks.Module.flat_and_flat_localization_of_flat_quotient_of_isNilpotent
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     {M : Type*} [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     (I : Ideal R) (hI : IsNilpotent I)
@@ -517,7 +517,7 @@ end
 
 namespace Stacks.Flatness.NoetherianFibreCriterion
 
-open TensorProduct
+open _root_.TensorProduct
 
 universe u v w x
 
@@ -748,7 +748,7 @@ that the quotient carries the `S/𝔪S`-structure; see the module docstring.",
   sga "3 VIB 12.7" "special case",
   sga "3 VIB 2.5" "flatness clause",
   sga "3 X 3.5" "Flat case"]
-public theorem Module.flat_and_flat_of_flat_quotient_maximalIdeal_of_flat
+public theorem _root_.Stacks.Module.flat_and_flat_of_flat_quotient_maximalIdeal_of_flat
     {R S S' M : Type*} [CommRing R] [CommRing S] [CommRing S']
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing S']
     [IsNoetherianRing R] [IsNoetherianRing S] [IsNoetherianRing S']

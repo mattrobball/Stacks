@@ -63,6 +63,7 @@ global sections functor.
 * [Stacks Project, Tag 009F](https://stacks.math.columbia.edu/tag/009F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -175,3 +176,4 @@ theorem preservesColimitsOfShape_globalSections
 end DirectedColimitOfSheaves
 
 end
+end Stacks

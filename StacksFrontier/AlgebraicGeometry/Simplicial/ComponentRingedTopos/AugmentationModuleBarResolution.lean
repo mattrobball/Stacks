@@ -53,9 +53,10 @@ These are the constructions of
 * [Stacks Project, Section 85.11 (Tag 0D9D)](https://stacks.math.columbia.edu/tag/0D9D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open scoped Simplicial
 
 universe u
@@ -107,3 +108,4 @@ alias nonempty_moduleResolution := nonempty_moduleResolution_of_iso_unit
 end CategoryTheory.SimplicialSiteSituation.RingedAugmentation
 
 end
+end Stacks

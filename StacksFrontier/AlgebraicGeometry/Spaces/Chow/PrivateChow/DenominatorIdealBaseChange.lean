@@ -25,11 +25,13 @@ is bijective.
   denominators of `x'`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type*} [CommRing R] {M P : Type*} [AddCommGroup M] [Module R M]
   [AddCommGroup P] [Module R P]
@@ -123,3 +125,4 @@ theorem injective_idealBaseChange_and_range [Module.Flat R A] (j : M →ₗ[R] P
 end Module
 
 end
+end Stacks

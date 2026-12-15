@@ -81,9 +81,10 @@ proof.
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -148,7 +149,7 @@ theorem disjoint_idealZeroLocus_fittingIdeal_zero {X Z : AlgebraicSpaces B S hS}
     have : Subsingleton ((finiteDirectImageUnit τ hτ).val.obj (op V)) :=
       (inferInstance : Subsingleton
         Γ((BigFppfOver.toScheme B S hS).obj (hτr.pullback V.obj.hom), ⊤))
-    change _root_.fittingIdeal (R := chartRing B S hS X.obj X.property V)
+    change Stacks.fittingIdeal (R := chartRing B S hS X.obj X.property V)
       (M := (finiteDirectImageUnit τ hτ).val.obj (op V)) ((0 : ℕ) : ℤ) = ⊤
     rw [Nat.cast_zero]
     exact fittingIdeal_zero_eq_top_of_subsingleton
@@ -167,11 +168,11 @@ variable {W Y X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace 
 /-- The canonical morphism `W ×_X Z ⟶ W ×_X Y` induced by the inclusion `Z ⊆ Y`, for
 `φ = π ∘ j`. -/
 noncomputable def fibreToGraphTarget :
-    pullback φ (Z.ι ≫ π) ⟶ pullback (j ≫ π) π :=
+    Limits.pullback φ (Z.ι ≫ π) ⟶ Limits.pullback (j ≫ π) π :=
   pullback.map φ (Z.ι ≫ π) (j ≫ π) π (𝟙 W) Z.ι (𝟙 X) (by simp [hfac]) (by simp)
 
 /-- The set of points of `W ×_X Z` lying over the graph of `j` over `π`. -/
-abbrev graphPoints : Set (points B S hS (pullback φ (Z.ι ≫ π))) :=
+abbrev graphPoints : Set (points B S hS (Limits.pullback φ (Z.ι ≫ π))) :=
   pointsMap B S hS _ (fibreToGraphTarget j π φ hfac Z) ⁻¹'
     Set.range (pointsMap B S hS W (graph B S hS j π))
 
@@ -268,7 +269,7 @@ private theorem exists_closedSubspace_preimage_eq_of_isOpenImmersion
     range_eq_openSubspaceOfPoints_of_isOpenImmersion_of_isAlgebraicSpace B S hS W.property hj
   let jV : W.obj ⟶ Vj.toFunctor := Subfunctor.lift j hVjr.le
   have : Mono j := mono_of_isOpenImmersion B S hS j hj
-  have hjV : IsIso jV := Subfunctor.isIso_lift_of_range_eq hVjr
+  have hjV : IsIso jV := CategoryTheory.Subfunctor.isIso_lift_of_range_eq hVjr
   have hjVι : jV ≫ Vj.ι = j := Subfunctor.lift_ι _ _
   have hVjqc : IsQuasiCompactSpace B S hS Vj.toFunctor :=
     isQuasiCompactSpace_of_iso B S hS (asIso jV) hWqc
@@ -277,7 +278,7 @@ private theorem exists_closedSubspace_preimage_eq_of_isOpenImmersion
     isClosedSubspace_preimage B S hS (inv jV) ZW.val W.property hVj.1 ZW.property
   have hZ'fp : IsFinitePresentation B S hS Z'.ι :=
     isFinitePresentation_of_isPullback B S hS hZ'c.1 ZW.property.1 hVj.1 W.property
-      (Subfunctor.isPullback_preimage (inv jV) ZW.val) hZWfp
+      (CategoryTheory.Subfunctor.isPullback_preimage (inv jV) ZW.val) hZWfp
   have hWU : Disjoint (subspacePointSet B S hS Vj.toFunctor (U.preimage Vj.ι))
       (subspacePointSet B S hS Vj.toFunctor Z') := by
     rw [Set.disjoint_left]
@@ -304,7 +305,7 @@ presentation and `T` a clopen set of points of `W ×_X Z`, the projection to `W`
 subspace cut out by `T` is finite and of finite presentation. -/
 private theorem isFinite_fibrePieceHom_of_isClosed {X W Z : AlgebraicSpaces B S hS} (φ : W ⟶ X)
     (τ : Z ⟶ X) (hτ : IsFinite B S hS τ.hom) (hτfp : IsFinitePresentation B S hS τ.hom)
-    (T : Set (points B S hS (pullback φ.hom τ.hom))) (hTo : IsOpen T) (hTc : IsClosed T) :
+    (T : Set (points B S hS (Limits.pullback φ.hom τ.hom))) (hTo : IsOpen T) (hTc : IsClosed T) :
     IsFinite B S hS (fibrePieceHom φ τ T hTo).hom ∧
       IsFinitePresentation B S hS (fibrePieceHom φ τ T hTo).hom := by
   have hP := isAlgebraicSpace_pullback_hom φ τ
@@ -346,7 +347,7 @@ private theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_fitting
   let τ : Zsp ⟶ X := ObjectProperty.homMk (Z.ι ≫ π)
   -- The graph of `j` over `π` splits `W ×_X Z`.
   set T := graphPoints j π φ.hom hfac Z
-  have hP : IsAlgebraicSpace B S hS (pullback φ.hom τ.hom) := isAlgebraicSpace_pullback_hom φ τ
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback φ.hom τ.hom) := isAlgebraicSpace_pullback_hom φ τ
   have hjet : IsEtale B S hS j := isEtale_of_isOpenImmersion B S hS hj
   have hT : IsClopen T :=
     (isClopen_range_pointsMap_graph B S hS W.property hY X.property j π hjet (by rwa [hfac])
@@ -372,7 +373,7 @@ private theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_fitting
     hT.isClosed.isOpen_compl hT.isOpen.isClosed_compl
   refine ⟨_, isFiniteTypeQuasicoherentIdeal_fittingIdeal W _
     (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS _ he₂ _
-      (SheafOfModules.isQuasicoherentOnSite_unit _))
+      (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
     (fun A hA => moduleFinitePresentation_sections_finiteDirectImageUnit _ he₂ he₂fp A hA) 0,
     fun V hV => ?_⟩
   rw [← hker]
@@ -435,7 +436,7 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul
   have hUY : IsOpenSubspace B S hS (U.preimage
       π) := isOpenSubspace_preimage B S hS π U X.property hY hU
   have hUYqc : IsQuasiCompactSpace B S hS (U.preimage π).toFunctor :=
-    isQuasiCompactSpace_of_iso B S hS (Subfunctor.isPullback_preimage π U).isoPullback.symm
+    isQuasiCompactSpace_of_iso B S hS (CategoryTheory.Subfunctor.isPullback_preimage π U).isoPullback.symm
       (hπfp.2.1 U.toFunctor hU.1 hUqc U.ι)
   rw [← hZI, ← range_pointsMap_ι_eq_idealZeroLocus, ← hfac, Subfunctor.preimage_comp] at hIU
   -- Stacks 0853 in the form of finitely presented closed subspaces: `Z ⊆ Y`.
@@ -461,7 +462,7 @@ theorem exists_isFiniteTypeQuasicoherentIdeal_chartSectionsIdeal_eq_mul
   refine ⟨fittingIdeal B S hS X.obj X.property (finiteDirectImageUnit τ hτ) 0,
     isFiniteTypeQuasicoherentIdeal_fittingIdeal X _
       (isQuasicoherentOnSite_smallBaseChangeModulePushforward B S hS τ hτ _
-        (SheafOfModules.isQuasicoherentOnSite_unit _))
+        (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
       (fun A hA => moduleFinitePresentation_sections_finiteDirectImageUnit τ hτ hτfp A hA) 0,
     disjoint_idealZeroLocus_fittingIdeal_zero τ hτ U hU hτU, I', hI', fun V hV => hZI ▸ hchart V hV⟩
 
@@ -590,3 +591,4 @@ theorem exists_isFinitePresentation_preimageClosedSubspace_eq_sumClosedSubspaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

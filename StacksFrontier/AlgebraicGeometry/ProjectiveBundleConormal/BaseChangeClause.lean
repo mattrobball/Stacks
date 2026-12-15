@@ -102,7 +102,7 @@ metavariables to be solved from the goal instead exhausts that budget.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.SheafInternalHom (isSheaf_structureRingPresheaf)
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -561,7 +561,7 @@ theorem inverseTwistBaseChangeIso_pin
   by
   let : MonoidalCategory (_root_.SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.toRingedSpace.sheaf)) :=
-    _root_.SheafOfModules.monoidalCategory X.toRingedSpace.sheaf
+    Root.SheafOfModules.monoidalCategory X.toRingedSpace.sheaf
   exact CategoryTheory.MonoidalCategory.reseat_pin
     (SheafOfModules.sheafTensorNatIso X.toRingedSpace.sheaf)
     (SheafOfModules.unitIso X.toRingedSpace.sheaf)

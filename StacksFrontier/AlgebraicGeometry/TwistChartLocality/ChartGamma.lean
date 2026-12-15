@@ -107,7 +107,7 @@ universe u
 section General
 
 variable {X Y : Scheme.{u}} (i : X ⟶ Y) [IsOpenImmersion i] (M : Y.Modules) (N : X.Modules)
-  (u : M ⟶ (pushforward i).obj N)
+  (u : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj N)
 
 /-- **The transpose along the restriction adjunction, on sections.** For `u : M ⟶ i_* N` with `i`
 an open immersion, the transpose of `u` along `AlgebraicGeometry.Scheme.Modules.restrictAdjunction`
@@ -121,11 +121,11 @@ restriction a map between equal opens. -/
 public theorem restrictTranspose_app (V : X.Opens) (W : Y.Opens) (hW : i ''ᵁ V = W)
     (hV : i ⁻¹ᵁ W = V) (x : Γ(M, W)) :
     (((restrictAdjunction i).homEquiv M N).symm u).app V
-        ((imageSectionsIso i M V W hW).inv x) =
+        ((ProjectiveSpectrum.Proj.imageSectionsIso i M V W hW).inv x) =
       N.presheaf.map (eqToHom hV.symm).op (u.app W x) := by
   subst hV
   set θ := ((restrictAdjunction i).homEquiv M N).symm u with hθ
-  have hdef : (restrictAdjunction i).unit.app M ≫ (pushforward i).map θ = u := by
+  have hdef : (restrictAdjunction i).unit.app M ≫ (AlgebraicGeometry.Scheme.Modules.pushforward i).map θ = u := by
     have h := ((restrictAdjunction i).homEquiv M N).apply_symm_apply u
     rwa [Adjunction.homEquiv_unit] at h
   have hd2 := congrArg (fun h => Scheme.Modules.Hom.app h W) hdef
@@ -146,8 +146,8 @@ public theorem restrictTranspose_app (V : X.Opens) (W : Y.Opens) (hW : i ''ᵁ V
 the unit of the inverse-image adjunction. -/
 private theorem restrictAdjunction_unit_comp_map_hom :
     (restrictAdjunction i).unit.app M ≫
-        (pushforward i).map ((restrictFunctorIsoPullback i).hom.app M) =
-      (pullbackPushforwardAdjunction i).unit.app M :=
+        (AlgebraicGeometry.Scheme.Modules.pushforward i).map ((restrictFunctorIsoPullback i).hom.app M) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M :=
   Adjunction.unit_leftAdjointUniq_hom_app _ _ _
 
 /-- **The inverse adjoint transpose along an open immersion is the transpose along the restriction
@@ -159,11 +159,11 @@ Both functors are left adjoint to the direct image, and
 the unit of one to the unit of the other; so the two transposes of the same morphism differ by
 that comparison. -/
 public theorem homEquiv_symm_eq_restrict :
-    ((pullbackPushforwardAdjunction i).homEquiv M N).symm u =
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).homEquiv M N).symm u =
       (restrictFunctorIsoPullback i).inv.app M ≫
         ((restrictAdjunction i).homEquiv M N).symm u := by
   have hu : (restrictFunctorIsoPullback i).hom.app M ≫
-      ((pullbackPushforwardAdjunction i).homEquiv M N).symm u =
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).homEquiv M N).symm u =
       ((restrictAdjunction i).homEquiv M N).symm u := by
     refine ((restrictAdjunction i).homEquiv M N).injective ?_
     rw [Equiv.apply_symm_apply, Adjunction.homEquiv_unit, Functor.map_comp,
@@ -186,7 +186,7 @@ restriction map `Γ(M, U) ⟶ Γ(M, i ''ᵁ (i ⁻¹ᵁ U))` of
 module and then carried to the inverse image. -/
 @[reassoc]
 public theorem unit_app_eq_comp (U : Y.Opens) :
-    Scheme.Modules.Hom.app ((pullbackPushforwardAdjunction i).unit.app M) U =
+    Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M) U =
       M.presheaf.map (homOfLE (i.image_preimage_le U)).op ≫ (M.restrictAppIso i (i ⁻¹ᵁ U)).inv ≫
         Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).hom.app M) (i ⁻¹ᵁ U) := by
   have h1 := congrArg (fun h => Scheme.Modules.Hom.app h U)
@@ -197,7 +197,7 @@ public theorem unit_app_eq_comp (U : Y.Opens) :
 
 /-- **The unit of the inverse-image adjunction of an open immersion, on a section.** -/
 public theorem unit_app_apply (U : Y.Opens) (t : Γ(M, U)) :
-    Scheme.Modules.Hom.app ((pullbackPushforwardAdjunction i).unit.app M) U t =
+    Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M) U t =
       Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).hom.app M) (i ⁻¹ᵁ U)
         ((M.restrictAppIso i (i ⁻¹ᵁ U)).inv
           (M.presheaf.map (homOfLE (i.image_preimage_le U)).op t)) := by
@@ -217,14 +217,14 @@ public theorem collapse (U : Y.Opens) (hW : i ''ᵁ ⊤ = U) (V₂ : X.Opens)
     (h₂ : V₂ ⟶ i ⁻¹ᵁ U) (h₃ : (⊤ : X.Opens) ⟶ V₂) :
     M.presheaf.map (homOfLE (i.image_preimage_le U)).op ≫ (M.restrictAppIso i (i ⁻¹ᵁ U)).inv ≫
         Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).hom.app M) (i ⁻¹ᵁ U) ≫
-        ((pullback i).obj M).presheaf.map h₂.op ≫
-        ((pullback i).obj M).presheaf.map h₃.op ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map h₂.op ≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map h₃.op ≫
         Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).inv.app M) ⊤ ≫
-        (imageSectionsIso i M ⊤ U hW).hom = 𝟙 Γ(M, U) := by
+        (ProjectiveSpectrum.Proj.imageSectionsIso i M ⊤ U hW).hom = 𝟙 Γ(M, U) := by
   have hhi : Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).hom.app M) ⊤ ≫
       Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).inv.app M) ⊤ = 𝟙 _ := by
     rw [← Hom.comp_app, Iso.hom_inv_id_app, Hom.id_app]
-  simp only [imageSectionsIso, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom]
+  simp only [ProjectiveSpectrum.Proj.imageSectionsIso, Iso.trans_hom, Functor.mapIso_hom, Iso.op_hom, eqToIso.hom]
   rw [app_naturality_assoc ((restrictFunctorIsoPullback i).hom.app M) h₂,
     app_naturality_assoc ((restrictFunctorIsoPullback i).hom.app M) h₃,
     ← Category.assoc (Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).hom.app M) ⊤),
@@ -237,10 +237,10 @@ public theorem collapse (U : Y.Opens) (hW : i ''ᵁ ⊤ = U) (V₂ : X.Opens)
 `Stacks.AlgebraicGeometry.TwistChartLocality.collapse`. -/
 public theorem collapse_apply (U : Y.Opens) (hW : i ''ᵁ ⊤ = U) (V₂ : X.Opens)
     (h₂ : V₂ ⟶ i ⁻¹ᵁ U) (h₃ : (⊤ : X.Opens) ⟶ V₂) (t : Γ(M, U)) :
-    (imageSectionsIso i M ⊤ U hW).hom
+    (ProjectiveSpectrum.Proj.imageSectionsIso i M ⊤ U hW).hom
         (Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).inv.app M) ⊤
-          (((pullback i).obj M).presheaf.map h₃.op
-            (((pullback i).obj M).presheaf.map h₂.op
+          (((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map h₃.op
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map h₂.op
               (Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).hom.app M) (i ⁻¹ᵁ U)
                 ((M.restrictAppIso i (i ⁻¹ᵁ U)).inv
                   (M.presheaf.map (homOfLE (i.image_preimage_le U)).op t)))))) = t := by
@@ -256,11 +256,11 @@ inverse image down to the whole source and by the identification of the restrict
 `Γ(M, U)`, leaves a section unchanged. -/
 public theorem collapse_unit_apply (U : Y.Opens) (hW : i ''ᵁ ⊤ = U) (V₂ : X.Opens)
     (h₂ : V₂ ⟶ i ⁻¹ᵁ U) (h₃ : (⊤ : X.Opens) ⟶ V₂) (t : Γ(M, U)) :
-    (imageSectionsIso i M ⊤ U hW).hom
+    (ProjectiveSpectrum.Proj.imageSectionsIso i M ⊤ U hW).hom
         (Scheme.Modules.Hom.app ((restrictFunctorIsoPullback i).inv.app M) ⊤
-          (((pullback i).obj M).presheaf.map h₃.op
-            (((pullback i).obj M).presheaf.map h₂.op
-              (Scheme.Modules.Hom.app ((pullbackPushforwardAdjunction i).unit.app M) U t))))
+          (((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map h₃.op
+            (((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map h₂.op
+              (Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M) U t))))
       = t := by
   rw [unit_app_apply]
   exact collapse_apply i M U hW V₂ h₂ h₃ t
@@ -295,11 +295,11 @@ plain action, which is the one the affine invertibility criterion consumes. -/
 public def chartTopDegreeZeroEquiv {f : S} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).obj
         ((show (AlgebraicGeometry.Proj 𝒜).Modules from
-          associatedModuleSheaf 𝒜 𝒨).restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd))
+          ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd))
       ≃ₗ[HomogeneousLocalization.Away 𝒜 f] GradedModuleDegreeZeroLocalization 𝒜 𝒨 f := by
-  let N : (AlgebraicGeometry.Proj 𝒜).Modules := associatedModuleSheaf 𝒜 𝒨
-  let E := associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
-  let I := imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) N ⊤
+  let N : (AlgebraicGeometry.Proj 𝒜).Modules := ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨
+  let E := ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
+  let I := ProjectiveSpectrum.Proj.imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) N ⊤
     (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)
   let Aeq := (AddEquiv.ofBijective I.hom.hom (ConcreteCategory.bijective_of_isIso I.hom)).trans
     E.toAddEquiv
@@ -307,9 +307,9 @@ public def chartTopDegreeZeroEquiv {f : S} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0
   change E (I.hom (r • x)) = r • E (I.hom x)
   rw [← Stacks.AlgebraicGeometry.SectionsColimit.moduleSpecΓ_smul
     (N.restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)) r x]
-  have hscalar := ConcreteCategory.congr_hom (awayι_appIso_top_inv 𝒜 hf hd) r
+  have hscalar := ConcreteCategory.congr_hom (ProjectiveSpectrum.Proj.awayι_appIso_top_inv 𝒜 hf hd) r
   simp only [ConcreteCategory.comp_apply] at hscalar
-  refine Eq.trans (congrArg E (imageSectionsIso_smul
+  refine Eq.trans (congrArg E (ProjectiveSpectrum.Proj.imageSectionsIso_smul
     (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) N ⊤
     (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd) _ x)) ?_
   rw [hscalar]
@@ -322,11 +322,11 @@ identification. -/
 public theorem chartTopDegreeZeroEquiv_apply {f : S} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (y : (moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).obj
       ((show (AlgebraicGeometry.Proj 𝒜).Modules from
-        associatedModuleSheaf 𝒜 𝒨).restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd))) :
+        ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨).restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd))) :
     chartTopDegreeZeroEquiv 𝒜 𝒨 hf hd y =
-      associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
-        ((imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
-          (show (AlgebraicGeometry.Proj 𝒜).Modules from associatedModuleSheaf 𝒜 𝒨) ⊤
+      ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
+        ((ProjectiveSpectrum.Proj.imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
+          (show (AlgebraicGeometry.Proj 𝒜).Modules from ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) ⊤
           (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)).hom y) :=
   rfl
 
@@ -338,13 +338,13 @@ The inverse image along an open immersion is the restriction, by
 `Stacks.AlgebraicGeometry.TwistChartLocality.chartTopDegreeZeroEquiv`. -/
 public def chartΓIso {f : S} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) :
     (moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).obj
-        ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj
-          (associatedModuleSheaf 𝒜 𝒨)) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj
+          (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)) ≅
       ModuleCat.of (HomogeneousLocalization.Away 𝒜 f)
         (GradedModuleDegreeZeroLocalization 𝒜 𝒨 f) :=
   (moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).mapIso
       (((restrictFunctorIsoPullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).app
-        (associatedModuleSheaf 𝒜 𝒨)).symm) ≪≫
+        (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)).symm) ≪≫
     (chartTopDegreeZeroEquiv 𝒜 𝒨 hf hd).toModuleIso
 
 /-- The chart identification of
@@ -353,15 +353,15 @@ inverse image with the restriction, followed by the identification of restricted
 sections over the image and by the standard-open identification. -/
 public theorem chartΓIso_hom_apply {f : S} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (w : (moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).obj
-      ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (associatedModuleSheaf 𝒜 𝒨))) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨))) :
     (chartΓIso 𝒜 𝒨 hf hd).hom w =
-      associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
-        ((imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
-            (show (AlgebraicGeometry.Proj 𝒜).Modules from associatedModuleSheaf 𝒜 𝒨) ⊤
+      ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 𝒨 hf hd
+        ((ProjectiveSpectrum.Proj.imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
+            (show (AlgebraicGeometry.Proj 𝒜).Modules from ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨) ⊤
             (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)).hom
           (Scheme.Modules.Hom.app
             ((restrictFunctorIsoPullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).inv.app
-              (associatedModuleSheaf 𝒜 𝒨)) ⊤ w)) :=
+              (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)) ⊤ w)) :=
   rfl
 
 /-- The whole chart spectrum of `f` is the inverse image of the standard open `D₊(f)`. -/
@@ -414,16 +414,16 @@ public theorem comp_preimage_basicOpen_self :
 one restriction along equal opens, so what is left is the explicit pointwise comparison followed
 by the unit of the chart adjunction of `Proj ℬ`. -/
 public theorem chartPushforwardTwistMap_app
-    (w : Γ(twistingSheaf 𝒜 n, AlgebraicGeometry.Proj.basicOpen 𝒜 f)) :
+    (w : Γ(ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n, AlgebraicGeometry.Proj.basicOpen 𝒜 f)) :
     Scheme.Modules.Hom.app (chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n)
         (AlgebraicGeometry.Proj.basicOpen 𝒜 f) w =
-      ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-            (twistingSheaf ℬ n)).presheaf.map
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)).presheaf.map
           (eqToHom (awayι_comp_map_preimage 𝒜 ℬ ψ hψ hd hf)).op
         (Scheme.Modules.Hom.app
-          ((pullbackPushforwardAdjunction
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
               (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).unit.app
-            (twistingSheaf ℬ n))
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
             (AlgebraicGeometry.Proj.map ψ hψ ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
           (Scheme.Modules.Hom.app (Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n)
             (AlgebraicGeometry.Proj.basicOpen 𝒜 f) w)) :=
@@ -434,21 +434,21 @@ Read through the chart identification of the target, it is the explicit pointwis
 sections over `D₊(f)`, everything else collapsing by
 `Stacks.AlgebraicGeometry.TwistChartLocality.collapse_unit_apply`. -/
 public theorem chartΓIso_chartPushforwardTwistMap
-    (x : Γ(twistingSheaf 𝒜 n, AlgebraicGeometry.Proj.basicOpen 𝒜 f)) :
-    (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom
-        (((pushforward (Spec.map (CommRingCat.ofHom (Away.map ψ f)))).obj
-              ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-                (twistingSheaf ℬ n))).presheaf.map
+    (x : Γ(ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n, AlgebraicGeometry.Proj.basicOpen 𝒜 f)) :
+    (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (Spec.map (CommRingCat.ofHom (Away.map ψ f)))).obj
+              ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
+                (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))).presheaf.map
             (eqToHom (awayι_preimage_basicOpen_self 𝒜 hf hd).symm).op
           (Scheme.Modules.Hom.app (chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n)
             (AlgebraicGeometry.Proj.basicOpen 𝒜 f) x)) =
-      associatedModuleSheafStandardOpenEquiv ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd
+      ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd
         (Scheme.Modules.Hom.app (Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n)
           (AlgebraicGeometry.Proj.basicOpen 𝒜 f) x) := by
-  refine Eq.trans (chartΓIso_hom_apply ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd _) ?_
+  refine Eq.trans (chartΓIso_hom_apply ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd _) ?_
   refine congrArg _ ?_
   exact collapse_unit_apply (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)
-    (twistingSheaf ℬ n) (AlgebraicGeometry.Proj.basicOpen ℬ (ψ f))
+    (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) (AlgebraicGeometry.Proj.basicOpen ℬ (ψ f))
     (awayι_image_top ℬ (ψ.map_mem hf) hd)
     ((Spec.map (CommRingCat.ofHom (Away.map ψ f)) ≫
         AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f)
@@ -464,28 +464,28 @@ identity of sections rather than pointwise: the inverse image of `D₊(f)` along
 `AlgebraicGeometry.Proj.map` *is* `D₊(ψ f)`, by `AlgebraicGeometry.Proj.map_preimage_basicOpen`,
 so no transport of opens intervenes. -/
 public theorem pushforwardTwistMap_degreeZeroToSection
-    (z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f) :
+    (z : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f) :
     Scheme.Modules.Hom.app (Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n)
         (AlgebraicGeometry.Proj.basicOpen 𝒜 f)
-        (degreeZeroToSection 𝒜 (twistGrading (S := A) 𝒜 n) f z) =
-      degreeZeroToSection ℬ (twistGrading (S := B) ℬ n) (ψ f)
+        (ProjectiveSpectrum.Proj.degreeZeroToSection 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f z) =
+      ProjectiveSpectrum.Proj.degreeZeroToSection ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)
         (twistDegreeZeroMap 𝒜 ℬ ψ f n z) :=
   Subtype.ext (funext fun y => sectionsMap_degreeZeroToSection_val 𝒜 ℬ ψ hψ n z y y.property)
 
 /-- **The explicit pointwise comparison is the algebraic map, in degree-zero coordinates.** -/
 public theorem standardOpenEquiv_pushforwardTwistMap
-    (x : (associatedModuleSheaf 𝒜 (twistGrading (S := A) 𝒜 n)).val.obj
+    (x : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n)).val.obj
       (.op (ProjectiveSpectrum.basicOpen 𝒜 f))) :
-    associatedModuleSheafStandardOpenEquiv ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd
+    ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd
         (Scheme.Modules.Hom.app (Stacks.ProjTwistComparison.pushforwardTwistMap ψ hψ n)
           (AlgebraicGeometry.Proj.basicOpen 𝒜 f) x) =
       twistDegreeZeroMap 𝒜 ℬ ψ f n
-        (associatedModuleSheafStandardOpenEquiv 𝒜 (twistGrading (S := A) 𝒜 n) hf hd x) := by
-  obtain ⟨z, rfl⟩ := degreeZeroToSection_surjective 𝒜 (twistGrading (S := A) 𝒜 n) hf hd x
+        (ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf hd x) := by
+  obtain ⟨z, rfl⟩ := ProjectiveSpectrum.Proj.degreeZeroToSection_surjective 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf hd x
   rw [pushforwardTwistMap_degreeZeroToSection 𝒜 ℬ ψ hψ n z,
-    associatedModuleSheafStandardOpenEquiv_degreeZeroToSection]
-  exact associatedModuleSheafStandardOpenEquiv_degreeZeroToSection ℬ
-    (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd _
+    ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv_degreeZeroToSection]
+  exact ProjectiveSpectrum.Proj.associatedModuleSheafStandardOpenEquiv_degreeZeroToSection ℬ
+    (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd _
 
 /-- **THE Γ BRIDGE.** The global sections of
 `Stacks.AlgebraicGeometry.TwistChartLocality.chartAdjointTwistMap`, read through the chart
@@ -502,38 +502,38 @@ algebraic map by
 `Stacks.AlgebraicGeometry.TwistChartLocality.standardOpenEquiv_pushforwardTwistMap`. -/
 public theorem chartΓIso_moduleSpecΓ_chartAdjointTwistMap
     (y : (moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).obj
-      ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (twistingSheaf 𝒜 n))) :
-    (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))) :
+    (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom
         ((moduleSpecΓFunctor (R := CommRingCat.of (HomogeneousLocalization.Away 𝒜 f))).map
           (chartAdjointTwistMap 𝒜 ℬ ψ hψ hd hf n) y) =
       twistDegreeZeroMap 𝒜 ℬ ψ f n
-        ((chartΓIso 𝒜 (twistGrading (S := A) 𝒜 n) hf hd).hom y) := by
+        ((chartΓIso 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf hd).hom y) := by
   have hg := homEquiv_symm_eq_restrict (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
-    (twistingSheaf 𝒜 n)
-    ((pushforward (Spec.map (CommRingCat.ofHom (Away.map ψ f)))).obj
-      ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
-        (twistingSheaf ℬ n)))
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (Spec.map (CommRingCat.ofHom (Away.map ψ f)))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) hd)).obj
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)))
     (chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n)
   refine Eq.trans (congrArg (ConcreteCategory.hom
-    (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom)
+    (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom)
     (congrArg (fun m => ConcreteCategory.hom (Scheme.Modules.Hom.app m ⊤) y) hg)) ?_
   refine Eq.trans (congrArg (fun w => ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom
       (ConcreteCategory.hom (Scheme.Modules.Hom.app
         (((restrictAdjunction (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)).homEquiv _ _).symm
           (chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n)) ⊤) w))
-    (Iso.hom_inv_id_apply (imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
-      (show (AlgebraicGeometry.Proj 𝒜).Modules from twistingSheaf 𝒜 n) ⊤
+    (Iso.hom_inv_id_apply (ProjectiveSpectrum.Proj.imageSectionsIso (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd)
+      (show (AlgebraicGeometry.Proj 𝒜).Modules from ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⊤
       (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)) _).symm) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom)
-    (restrictTranspose_app (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) (twistingSheaf 𝒜 n) _
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) hd).hom)
+    (restrictTranspose_app (AlgebraicGeometry.Proj.awayι 𝒜 f hf hd) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) _
       (chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n) ⊤
       (AlgebraicGeometry.Proj.basicOpen 𝒜 f) (awayι_image_top 𝒜 hf hd)
       (awayι_preimage_basicOpen_self 𝒜 hf hd) _)) ?_
   refine Eq.trans (chartΓIso_chartPushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n _) ?_
   refine Eq.trans (standardOpenEquiv_pushforwardTwistMap 𝒜 ℬ ψ hψ hd hf n _) ?_
-  exact congrArg _ (chartΓIso_hom_apply 𝒜 (twistGrading (S := A) 𝒜 n) hf hd y).symm
+  exact congrArg _ (chartΓIso_hom_apply 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf hd y).symm
 
 end ChartTranspose
 
@@ -553,13 +553,13 @@ scalars of its target along the chart ring homomorphism, which is what
 `CategoryTheory.Adjunction.homEquiv` of `ModuleCat.extendRestrictScalarsAdj` transposes. -/
 public def twistDegreeZeroSemilinear :
     ModuleCat.of (Away 𝒜 f)
-        (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f) ⟶
+        (GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f) ⟶
       (ModuleCat.restrictScalars (Away.map ψ f)).obj
         (ModuleCat.of (Away ℬ (ψ f))
-          (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f))) :=
+          (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f))) :=
   ModuleCat.ofHom (Y := (ModuleCat.restrictScalars (Away.map ψ f)).obj
       (ModuleCat.of (Away ℬ (ψ f))
-        (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f))))
+        (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f))))
     { toFun := twistDegreeZeroMap 𝒜 ℬ ψ f n
       map_add' := fun a b => map_add (twistDegreeZeroMap 𝒜 ℬ ψ f n) a b
       map_smul' := twistDegreeZeroMap_smul 𝒜 ℬ ψ f n }
@@ -577,24 +577,24 @@ which is a reflexivity, followed by
 public def twistDegreeZeroExtension :
     (ModuleCat.extendScalars (Away.map ψ f)).obj
         (ModuleCat.of (Away 𝒜 f)
-          (GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f)) ⟶
+          (GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f)) ⟶
       ModuleCat.of (Away ℬ (ψ f))
-        (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f)) :=
+        (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)) :=
   (ModuleCat.extendScalars (Away.map ψ f)).map (twistDegreeZeroSemilinear 𝒜 ℬ ψ n) ≫
     (ModuleCat.extendRestrictScalarsAdj (Away.map ψ f)).counit.app
       (ModuleCat.of (Away ℬ (ψ f))
-        (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f)))
+        (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)))
 
 /-- **The extension of scalars of the chart comparison, on a pure tensor.** -/
 public theorem twistDegreeZeroExtension_tmul
-    (z : GradedModuleDegreeZeroLocalization 𝒜 (twistGrading (S := A) 𝒜 n) f) :
+    (z : GradedModuleDegreeZeroLocalization 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) f) :
     twistDegreeZeroExtension 𝒜 ℬ ψ n
         ((1 : Away ℬ (ψ f)) ⊗ₜ[Away 𝒜 f, Away.map ψ f] z) =
       twistDegreeZeroMap 𝒜 ℬ ψ f n z := by
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   exact ModuleCat.extendRestrictScalarsAdj_counit_app_apply_one_tmul (f := Away.map ψ f)
     (ModuleCat.of (Away ℬ (ψ f))
-      (GradedModuleDegreeZeroLocalization ℬ (twistGrading (S := B) ℬ n) (ψ f)))
+      (GradedModuleDegreeZeroLocalization ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ f)))
     (twistDegreeZeroMap 𝒜 ℬ ψ f n z)
 
 /-- **The chart transpose of Tag 01MY's comparison map is invertible**, for `f` homogeneous of
@@ -612,9 +612,9 @@ coefficient extension of that comparison is invertible in degree one by
 `Stacks.AlgebraicGeometry.TwistChartDegreeOne.isIso_of_tmul_eq_twistDegreeZeroMap`. -/
 public theorem isIso_transpose_chartAdjointTwistMap :
     IsIso (transpose (CommRingCat.ofHom (Away.map ψ f))
-      ((pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf Nat.one_pos)).obj (twistingSheaf 𝒜 n))
-      ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) Nat.one_pos)).obj
-        (twistingSheaf ℬ n))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι 𝒜 f hf Nat.one_pos)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) Nat.one_pos)).obj
+        (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
       (chartAdjointTwistMap 𝒜 ℬ ψ hψ Nat.one_pos hf n)) := by
   have := isQuasicoherent_pullback_awayι_twistingSheaf 𝒜 Nat.one_pos hf n
   have := isQuasicoherent_pullback_awayι_twistingSheaf ℬ Nat.one_pos (ψ.map_mem hf) n
@@ -623,24 +623,24 @@ public theorem isIso_transpose_chartAdjointTwistMap :
       (twistDegreeZeroExtension_tmul 𝒜 ℬ ψ n)
   refine isIso_transpose_of_isIso_extension _ _ _ _
     ((ModuleCat.extendScalars (Away.map ψ f)).map
-        (chartΓIso 𝒜 (twistGrading (S := A) 𝒜 n) hf Nat.one_pos).hom ≫
+        (chartΓIso 𝒜 (ProjectiveSpectrum.Proj.twistGrading (S := A) 𝒜 n) hf Nat.one_pos).hom ≫
       twistDegreeZeroExtension 𝒜 ℬ ψ n ≫
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) Nat.one_pos).inv) ?_
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) Nat.one_pos).inv) ?_
   intro m
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine Eq.trans (ConcreteCategory.comp_apply _ _ _) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) Nat.one_pos).inv)
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) Nat.one_pos).inv)
     (twistDegreeZeroExtension_tmul 𝒜 ℬ ψ n _)) ?_
   refine Eq.trans (congrArg (ConcreteCategory.hom
-      (chartΓIso ℬ (twistGrading (S := B) ℬ n) (ψ.map_mem hf) Nat.one_pos).inv)
+      (chartΓIso ℬ (ProjectiveSpectrum.Proj.twistGrading (S := B) ℬ n) (ψ.map_mem hf) Nat.one_pos).inv)
     (chartΓIso_moduleSpecΓ_chartAdjointTwistMap 𝒜 ℬ ψ hψ Nat.one_pos hf n m).symm) ?_
   exact Iso.hom_inv_id_apply _ _
 
 /-- **The chart inverse image of Tag 01MY's comparison map is invertible at a degree-one
 element.** -/
 public theorem isIso_pullback_awayι_map_twistMap :
-    IsIso ((pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) Nat.one_pos)).map
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Proj.awayι ℬ (ψ f) (ψ.map_mem hf) Nat.one_pos)).map
       (Stacks.ProjTwistComparison.twistMap ψ hψ n)) :=
   (isIso_pullback_awayι_map_twistMap_iff 𝒜 ℬ ψ hψ Nat.one_pos hf n).mpr
     (isIso_transpose_chartAdjointTwistMap 𝒜 ℬ ψ hψ hf n)

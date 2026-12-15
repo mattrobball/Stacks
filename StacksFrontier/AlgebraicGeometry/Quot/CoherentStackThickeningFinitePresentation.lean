@@ -60,15 +60,17 @@ makes the action of its ideal injective
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The source of a cartesian square over a monomorphism `t` is the inverse image of the range of
 `t`: the inclusion of that inverse image is, up to an isomorphism of algebraic spaces, the top
@@ -85,7 +87,7 @@ theorem exists_iso_comp_eq_subspaceInclusion_of_isPullback {T T' X X' : Algebrai
     (AlgebraicSpaces.isPullback_hom B S hS hsq).of_iso (Iso.refl _) (Iso.refl _)
       (asIso (Subfunctor.toRange t.hom)) (Iso.refl _) (by simp) (by simp) (by simp)
       (by simp [Subfunctor.toRange_ι])
-  have hW' := (Subfunctor.isPullback_fromPreimage (Subfunctor.range t.hom) f'.hom).flip
+  have hW' := (CategoryTheory.Subfunctor.isPullback_fromPreimage (Subfunctor.range t.hom) f'.hom).flip
   let eP := hP.isoIsPullback _ _ hW'
   refine ⟨ObjectProperty.isoMk _ eP, ObjectProperty.hom_ext _ ?_⟩
   change eP.inv ≫ i.hom = ((Subfunctor.range t.hom).preimage f'.hom).ι
@@ -106,20 +108,20 @@ theorem isFinitePresentationOnSite_tfae_of_isPullback_of_isFirstOrderThickening
     (F' : Modules.{u, u} B S hS X'.obj X'.property) (hflat : IsFlatOver B S hS X'.property
         f'.hom F') :
     List.TFAE
-      [F'.IsQuasicoherentOnSite ∧ F'.IsFinitePresentationOnSite,
-        F'.IsFinitePresentationOnSite,
-        ((modulePullback B S hS i).obj F').IsQuasicoherentOnSite ∧
-          ((modulePullback B S hS i).obj F').IsFinitePresentationOnSite,
-        ((modulePullback B S hS i).obj F').IsFinitePresentationOnSite] := by
+      [(SheafOfModules.IsQuasicoherentOnSite F') ∧ (SheafOfModules.IsFinitePresentationOnSite F'),
+        (SheafOfModules.IsFinitePresentationOnSite F'),
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj F')) ∧
+          (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS i).obj F')),
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS i).obj F'))] := by
   let ZT : ClosedSubspaces B S hS T'.obj := ⟨Subfunctor.range t.hom, ht.1.1⟩
   let Z := preimageSubspace B S hS f' ZT
   have hZ : IsFirstOrderThickening B S hS X' Z.val :=
     isFirstOrderThickening_preimage B S hS (Subfunctor.range t.hom) f' ht
-  have h24 : F'.IsFinitePresentationOnSite ↔
-      ((modulePullback B S hS i).obj F').IsFinitePresentationOnSite := by
+  have h24 : (SheafOfModules.IsFinitePresentationOnSite F') ↔
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS i).obj F')) := by
     refine ⟨isFinitePresentationOnSite_modulePullback B S hS i F', fun h => ?_⟩
     obtain ⟨e, he⟩ := exists_iso_comp_eq_subspaceInclusion_of_isPullback B S hS t ht.1.1 hsq
-    have h1 : ((modulePullback B S hS (e.inv ≫ i)).obj F').IsFinitePresentationOnSite :=
+    have h1 : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS (e.inv ≫ i)).obj F')) :=
       SheafOfModules.IsFinitePresentationOnSite.of_iso
         ((modulePullbackCompIso B S hS e.inv i).app F')
         (isFinitePresentationOnSite_modulePullback B S hS e.inv _ h)
@@ -140,3 +142,4 @@ theorem isFinitePresentationOnSite_tfae_of_isPullback_of_isFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

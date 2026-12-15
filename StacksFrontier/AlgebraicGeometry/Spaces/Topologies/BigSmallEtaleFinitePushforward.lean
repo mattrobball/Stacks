@@ -42,15 +42,17 @@ of abelian sheaves on the spaces-étale site of `Y`.
 * [Stacks Project, Tag 0DGA](https://stacks.math.columbia.edu/tag/0DGA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -192,7 +194,7 @@ theorem bigEtalePushforward_preservesFiniteColimits_of_isFinite {X Y : T.Spaces}
   have := Functor.preservesHomology_of_preservesEpis_and_kernels P
   have : PreservesFiniteColimits P := Functor.preservesFiniteColimits_of_preservesHomology _
   exact preservesFiniteColimits_of_natIso
-    ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{u + 1}).symm
+    ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{u + 1})).symm
 
 /-- The direct image of abelian sheaves on the big étale sites preserves finite limits. -/
 instance bigEtalePushforward_preservesFiniteLimits {X Y : T.Spaces} (f : Y ⟶ X) :
@@ -209,7 +211,7 @@ attribute [local instance] bigToSmallAbelianInverseImage_additive
 `f : Y ⟶ X`, `π_X⁻¹ ∘ f_{small,*} ≅ f_{big,*} ∘ π_Y⁻¹` on abelian sheaves. -/
 def bigToSmallEtaleAbelianPushforwardIso {X Y : T.Spaces} (f : Y ⟶ X)
     (hf : Space.IsProper T.fppfSite S T.fppf_mem f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     smallEtalePushforward T f ⋙
@@ -225,7 +227,7 @@ def bigToSmallEtaleAbelianPushforwardIso {X Y : T.Spaces} (f : Y ⟶ X)
   refine ProEtale.liftSheafNatIso (T.bigEtaleTopology X) _ _ ?_
   refine ?_ ≪≫ Functor.isoWhiskerRight (Functor.isoWhiskerLeft
     (CategoryTheory.Sites.abelianInverseImage (bigToSmallEtaleMorphism T Y))
-    ((Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso Ab.{u + 1}).symm) _
+    ((CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) Ab.{u + 1})).symm) _
   exact Functor.isoWhiskerLeft
     (sheafCompose (Space.SpacesEtale.topology T.fppfSite S T.fppf_mem Y) (forget Ab.{u + 1}))
     (asIso (bigToSmallEtaleBaseChange T f))
@@ -236,7 +238,7 @@ of abelian sheaves on the spaces-étale site of `Y`, `π_X⁻¹ R f_{small,*} K 
 naturally in `K`. -/
 def bigToSmallEtaleDerivedPushforwardIsoOfIsFinite {X Y : T.Spaces} (f : Y ⟶ X)
     (hf : Space.IsFinite T.fppfSite S T.fppf_mem f.hom)
-    (h0A3U : ∀ {X X' Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
+    (h0A3U : ∀ {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' f g), _root_.AlgebraicGeometry.IsProper f →
         IsIso (Stacks.EtaleCohomology.smallEtaleSetBaseChange.{u, 0} g' f' f g sq.w)) :
     ((smallEtalePushforward T f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -278,3 +280,4 @@ def bigToSmallEtaleDerivedPushforwardIsoOfIsFinite {X Y : T.Spaces} (f : Y ⟶ X
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

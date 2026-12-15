@@ -59,15 +59,17 @@ the pushout `R = A ⨿_{A_W} (A_W ×_W A_W)` of the source, glued along the open
 * [Stacks Project, Tag 043C](https://stacks.math.columbia.edu/tag/043C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (fA : A ⟶ X) (W : Subfunctor X)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
@@ -90,13 +92,13 @@ local instance hasLimitsOfShape_discrete_presheaf_GluedDiagonalRelation (J : Typ
 
 /-- The union of the diagonal of `A ×_X A` and of its part lying over `W`: the sections of the
 fibre square whose two components agree or whose common image in `X` lies in `W`. -/
-def gluedDiagonalRelation₀ : Subfunctor (pullback fA fA) where
+def gluedDiagonalRelation₀ : Subfunctor (Limits.pullback fA fA) where
   obj V := {x | (pullback.fst fA fA).app V x = (pullback.snd fA fA).app V x ∨
       fA.app V ((pullback.fst fA fA).app V x) ∈ W.obj V}
   map {V V'} i x hx := by
-    change (pullback.fst fA fA).app V' ((pullback fA fA).map i x) =
-        (pullback.snd fA fA).app V' ((pullback fA fA).map i x) ∨
-      fA.app V' ((pullback.fst fA fA).app V' ((pullback fA fA).map i x)) ∈ W.obj V'
+    change (pullback.fst fA fA).app V' ((Limits.pullback fA fA).map i x) =
+        (pullback.snd fA fA).app V' ((Limits.pullback fA fA).map i x) ∨
+      fA.app V' ((pullback.fst fA fA).app V' ((Limits.pullback fA fA).map i x)) ∈ W.obj V'
     rw [NatTrans.naturality_apply, NatTrans.naturality_apply, NatTrans.naturality_apply]
     rcases hx with h | h
     · exact Or.inl (congrArg (A.map i) h)
@@ -104,7 +106,7 @@ def gluedDiagonalRelation₀ : Subfunctor (pullback fA fA) where
 
 /-- The relation of the proof of Stacks 0AR9: the fppf sheafification, inside `A ×_X A`, of the
 union of the diagonal and of the part of `A ×_X A` lying over `W`. -/
-def gluedDiagonalRelation : Subfunctor (pullback fA fA) :=
+def gluedDiagonalRelation : Subfunctor (Limits.pullback fA fA) :=
   (gluedDiagonalRelation₀ fA W).sheafify (BigFppfOver.topology B S hS)
 
 /-- The union of the diagonal and of the part over `W` is contained in the relation. -/
@@ -114,14 +116,14 @@ theorem gluedDiagonalRelation₀_le :
 
 /-- A section of the fibre square with equal components lies in the relation. -/
 theorem mem_gluedDiagonalRelation_of_fst_eq_snd {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x : (pullback fA fA).obj V}
+    {x : (Limits.pullback fA fA).obj V}
     (h : (pullback.fst fA fA).app V x = (pullback.snd fA fA).app V x) :
     x ∈ (gluedDiagonalRelation fA W).obj V :=
   gluedDiagonalRelation₀_le fA W V (Or.inl h)
 
 /-- A section of the fibre square lying over `W` lies in the relation. -/
 theorem mem_gluedDiagonalRelation_of_mem {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x : (pullback fA fA).obj V}
+    {x : (Limits.pullback fA fA).obj V}
     (h : fA.app V ((pullback.fst fA fA).app V x) ∈ W.obj V) :
     x ∈ (gluedDiagonalRelation fA W).obj V :=
   gluedDiagonalRelation₀_le fA W V (Or.inr h)
@@ -131,7 +133,7 @@ theorem isSheaf_gluedDiagonalRelation
     (hA : Presheaf.IsSheaf (BigFppfOver.topology B S hS) A)
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (gluedDiagonalRelation fA W).toFunctor := by
-  have hP := Presheaf.isSheaf_pullback _ fA fA hA hA hX
+  have hP := CategoryTheory.Presheaf.isSheaf_pullback _ fA fA hA hA hX
   rw [isSheaf_iff_isSheaf_of_type] at hP ⊢
   exact Subfunctor.sheafify_isSheaf _ hP
 
@@ -139,7 +141,7 @@ theorem isSheaf_gluedDiagonalRelation
 
 /-- The generating subfunctor is closed under transitivity, on sections. -/
 private theorem gluedDiagonalRelation₀_trans {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x y z : (pullback fA fA).obj V}
+    {x y z : (Limits.pullback fA fA).obj V}
     (hxy : (pullback.snd fA fA).app V x = (pullback.fst fA fA).app V y)
     (hzx : (pullback.fst fA fA).app V z = (pullback.fst fA fA).app V x)
     (hzy : (pullback.snd fA fA).app V z = (pullback.snd fA fA).app V y)
@@ -154,7 +156,7 @@ private theorem gluedDiagonalRelation₀_trans {V : (BigFppfOver B S hS)ᵒᵖ}
 
 /-- The generating subfunctor is closed under symmetry, on sections. -/
 private theorem gluedDiagonalRelation₀_symm {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x y : (pullback fA fA).obj V}
+    {x y : (Limits.pullback fA fA).obj V}
     (h₁ : (pullback.fst fA fA).app V y = (pullback.snd fA fA).app V x)
     (h₂ : (pullback.snd fA fA).app V y = (pullback.fst fA fA).app V x)
     (hx : x ∈ (gluedDiagonalRelation₀ fA W).obj V) :
@@ -171,7 +173,7 @@ private theorem gluedDiagonalRelation₀_symm {V : (BigFppfOver B S hS)ᵒᵖ}
 
 /-- The relation is closed under transitivity, on sections. -/
 theorem gluedDiagonalRelation_trans {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x y z : (pullback fA fA).obj V}
+    {x y z : (Limits.pullback fA fA).obj V}
     (hxy : (pullback.snd fA fA).app V x = (pullback.fst fA fA).app V y)
     (hzx : (pullback.fst fA fA).app V z = (pullback.fst fA fA).app V x)
     (hzy : (pullback.snd fA fA).app V z = (pullback.snd fA fA).app V y)
@@ -182,7 +184,7 @@ theorem gluedDiagonalRelation_trans {V : (BigFppfOver B S hS)ᵒᵖ}
   refine (BigFppfOver.topology B S hS).superset_covering ?_
     ((BigFppfOver.topology B S hS).intersection_covering hx hy)
   rintro V' q ⟨hqx, hqy⟩
-  change (pullback fA fA).map q.op z ∈ (gluedDiagonalRelation₀ fA W).obj (op V')
+  change (Limits.pullback fA fA).map q.op z ∈ (gluedDiagonalRelation₀ fA W).obj (op V')
   refine gluedDiagonalRelation₀_trans fA W ?_ ?_ ?_ hqx hqy
   · rw [NatTrans.naturality_apply, NatTrans.naturality_apply, hxy]
   · rw [NatTrans.naturality_apply, NatTrans.naturality_apply, hzx]
@@ -190,7 +192,7 @@ theorem gluedDiagonalRelation_trans {V : (BigFppfOver B S hS)ᵒᵖ}
 
 /-- The relation is closed under symmetry, on sections. -/
 theorem gluedDiagonalRelation_symm {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x y : (pullback fA fA).obj V}
+    {x y : (Limits.pullback fA fA).obj V}
     (h₁ : (pullback.fst fA fA).app V y = (pullback.snd fA fA).app V x)
     (h₂ : (pullback.snd fA fA).app V y = (pullback.fst fA fA).app V x)
     (hx : x ∈ (gluedDiagonalRelation fA W).obj V) :
@@ -198,7 +200,7 @@ theorem gluedDiagonalRelation_symm {V : (BigFppfOver B S hS)ᵒᵖ}
   change _ ∈ BigFppfOver.topology B S hS V.unop
   refine (BigFppfOver.topology B S hS).superset_covering ?_ hx
   intro V' q hq
-  change (pullback fA fA).map q.op y ∈ (gluedDiagonalRelation₀ fA W).obj (op V')
+  change (Limits.pullback fA fA).map q.op y ∈ (gluedDiagonalRelation₀ fA W).obj (op V')
   refine gluedDiagonalRelation₀_symm fA W ?_ ?_ hq
   · rw [NatTrans.naturality_apply, NatTrans.naturality_apply, h₁]
   · rw [NatTrans.naturality_apply, NatTrans.naturality_apply, h₂]
@@ -267,7 +269,7 @@ instance mono_gluedRelation : Mono (gluedRelation fA W) where
 /-- The section of the fibre square defined by two test points of `A` over the same test point
 of `X`. -/
 def gluedPair {T : BigFppfOver B S hS} {b : yoneda.obj T ⟶ X}
-    (x y : TestPoint T b (gluedObject fA)) : yoneda.obj T ⟶ pullback fA fA :=
+    (x y : TestPoint T b (gluedObject fA)) : yoneda.obj T ⟶ Limits.pullback fA fA :=
   pullback.lift (f := fA) (g := fA) x.val y.val (x.property.trans y.property.symm)
 
 /-- The first component of `gluedPair fA x y` is `x`. -/
@@ -345,7 +347,7 @@ private theorem diagonal_app_snd {V : (BigFppfOver B S hS)ᵒᵖ} (a : A.obj V) 
 
 /-- A section of the fibre square with equal components is the diagonal of its component. -/
 private theorem diagonal_app_fst_of_fst_eq_snd {V : (BigFppfOver B S hS)ᵒᵖ}
-    {x : (pullback fA fA).obj V}
+    {x : (Limits.pullback fA fA).obj V}
     (h : (pullback.fst fA fA).app V x = (pullback.snd fA fA).app V x) :
     (pullback.diagonal fA).app V ((pullback.fst fA fA).app V x) = x :=
   Types.ext_of_isPullback ((IsPullback.of_hasPullback fA fA).map ((evaluation _ _).obj V))
@@ -354,7 +356,7 @@ private theorem diagonal_app_fst_of_fst_eq_snd {V : (BigFppfOver B S hS)ᵒᵖ}
 /-! ### The two pieces and the maps between them -/
 
 /-- The part of the fibre square `A ×_X A` lying over `W`. -/
-abbrev gluedOverPart : Subfunctor (pullback fA fA) := W.preimage (pullback.fst fA fA ≫ fA)
+abbrev gluedOverPart : Subfunctor (Limits.pullback fA fA) := W.preimage (pullback.fst fA fA ≫ fA)
 
 /-- The part of the fibre square over `W` is contained in the relation. -/
 theorem gluedOverPart_le : gluedOverPart fA W ≤ gluedDiagonalRelation fA W :=
@@ -364,7 +366,7 @@ theorem gluedOverPart_le : gluedOverPart fA W ≤ gluedDiagonalRelation fA W :=
 abbrev gluedSourcePart : Subfunctor A := W.preimage fA
 
 /-- The two components of a section of `A ×_X A` have the same image in `X`. -/
-theorem gluedPair_app_condition {V : (BigFppfOver B S hS)ᵒᵖ} (x : (pullback fA fA).obj V) :
+theorem gluedPair_app_condition {V : (BigFppfOver B S hS)ᵒᵖ} (x : (Limits.pullback fA fA).obj V) :
     fA.app V ((pullback.fst fA fA).app V x) = fA.app V ((pullback.snd fA fA).app V x) := by
   simpa only [NatTrans.comp_app, ConcreteCategory.comp_apply] using
     congrArg (fun k => k.app V x) (pullback.condition (f := fA) (g := fA))
@@ -508,12 +510,12 @@ theorem isLocallySurjective_to_gluedDiagonalRelation {K : (BigFppfOver B S hS)�
   imageSieve_mem {V} r := by
     refine (BigFppfOver.topology B S hS).superset_covering ?_ r.property
     intro V' q hq
-    have hq' : (pullback fA fA).map q.op r.val ∈ (gluedDiagonalRelation₀ fA W).obj (op V') := hq
+    have hq' : (Limits.pullback fA fA).map q.op r.val ∈ (gluedDiagonalRelation₀ fA W).obj (op V') := hq
     rcases hq' with h | h
     · obtain ⟨x, hx⟩ := hΔ (op V')
-        ((pullback.fst fA fA).app (op V') ((pullback fA fA).map q.op r.val))
+        ((pullback.fst fA fA).app (op V') ((Limits.pullback fA fA).map q.op r.val))
       exact ⟨x, hx.trans (Subtype.ext (diagonal_app_fst_of_fst_eq_snd fA h))⟩
-    · obtain ⟨x, hx⟩ := hW (op V') ⟨(pullback fA fA).map q.op r.val, h⟩
+    · obtain ⟨x, hx⟩ := hW (op V') ⟨(Limits.pullback fA fA).map q.op r.val, h⟩
       exact ⟨x, hx.trans (Subtype.ext rfl)⟩
 
 
@@ -544,7 +546,7 @@ theorem isEtale_of_isEtale_comp_of_two_opens {R Y F₁ F₂ : (BigFppfOver B S h
     | ⟨.right⟩ => ObjectProperty.homMk κ₂
   let U : I → Subfunctor R := fun i => Subfunctor.range (ιs i).hom
   have hls : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
-      (Sigma.desc fun i => (U i).ι) := by
+      (Limits.Sigma.desc fun i => (U i).ι) := by
     have hcov' : ∀ (V : (BigFppfOver B S hS)ᵒᵖ) (r : R.obj V),
         (Subfunctor.range κ₁ ⊔ Subfunctor.range κ₂).sieveOfSection r ∈
           BigFppfOver.topology B S hS V.unop := fun V r => by
@@ -606,7 +608,7 @@ include H
 
 /-- The fibre square `A ×_X A` is an algebraic space. -/
 theorem GluedRelationData.isAlgebraicSpace_fibreSquare :
-    IsAlgebraicSpace B S hS (pullback fA fA) :=
+    IsAlgebraicSpace B S hS (Limits.pullback fA fA) :=
   AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fA fA H.isAlgebraicSpace_source
     H.isAlgebraicSpace_source H.isAlgebraicSpace_target
 
@@ -664,14 +666,14 @@ of the part of `A` over `W`. -/
 theorem GluedRelationData.isOpenImmersion_gluedDiag :
     IsOpenImmersion B S hS (gluedDiag fA W) := by
   have hQi : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hrep : yoneda.relativelyRepresentable (gluedDiag fA W) :=
-    (MorphismProperty.relative_of_comp_mono yoneda _ (gluedDiag fA W)
+    (CategoryTheory.MorphismProperty.relative_of_comp_mono yoneda _ (gluedDiag fA W)
       (gluedDiagonalRelation fA W).ι
           (monomorphisms_diagonal B S hS H.isAlgebraicSpace_source fA)).rep
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a g => ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 fun a g => ?_
   have hrep' : yoneda.relativelyRepresentable (pullback.snd (gluedDiag fA W) g) :=
     (Functor.relativelyRepresentable.isStableUnderBaseChange yoneda).of_isPullback
       (IsPullback.of_hasPullback (gluedDiag fA W) g) hrep
@@ -679,9 +681,9 @@ theorem GluedRelationData.isOpenImmersion_gluedDiag :
     (T := (gluedDiagonalRelation₀ fA W).sieveOfSection (yonedaEquiv g).val) (yonedaEquiv
         g).property ?_
   intro b q hq
-  have hq' : (pullback fA fA).map q.op (yonedaEquiv g).val ∈
+  have hq' : (Limits.pullback fA fA).map q.op (yonedaEquiv g).val ∈
       (gluedDiagonalRelation₀ fA W).obj (op b) := hq
-  set s := (pullback fA fA).map q.op (yonedaEquiv g).val with hs
+  set s := (Limits.pullback fA fA).map q.op (yonedaEquiv g).val with hs
   have hsg : yonedaEquiv (yoneda.map q ≫ g ≫ (gluedDiagonalRelation fA W).ι) = s := by
     rw [← yonedaEquiv_naturality, yonedaEquiv_comp]
     rfl
@@ -704,7 +706,7 @@ theorem GluedRelationData.isOpenImmersion_gluedDiag :
       · rw [hsg₁, hc]
       · rw [hsg₂, hc, h]
     have key : ∀ k, k = c ≫ gluedDiag fA W → (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd (gluedDiag fA W) k) := by
       rintro k rfl
       have : Mono (gluedDiag fA W) := by
@@ -723,7 +725,7 @@ theorem GluedRelationData.isOpenImmersion_gluedDiag :
         show yonedaEquiv k' = ⟨s, h⟩ from yonedaEquiv.apply_symm_apply _]
       rfl
     have key : ∀ k, k = k' ≫ gluedOverIncl fA W → (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd (gluedDiag fA W) k) := by
       rintro k rfl
       have hsq := (IsPullback.of_hasPullback (gluedOverDiag fA W) k').paste_horiz
@@ -787,12 +789,12 @@ theorem GluedRelationData.isEtale_of_isEtale_comp {Y : (BigFppfOver B S hS)ᵒ�
   refine eq_top_iff.2 fun V r _ => ?_
   refine (BigFppfOver.topology B S hS).superset_covering ?_ r.property
   intro V' q hq
-  have hq' : (pullback fA fA).map q.op r.val ∈ (gluedDiagonalRelation₀ fA W).obj (op V') := hq
+  have hq' : (Limits.pullback fA fA).map q.op r.val ∈ (gluedDiagonalRelation₀ fA W).obj (op V') := hq
   rcases hq' with h | h
-  · refine Or.inl ⟨(pullback.fst fA fA).app (op V') ((pullback fA fA).map q.op r.val),
+  · refine Or.inl ⟨(pullback.fst fA fA).app (op V') ((Limits.pullback fA fA).map q.op r.val),
       Subtype.ext ?_⟩
     exact diagonal_app_fst_of_fst_eq_snd fA h
-  · exact Or.inr ⟨⟨(pullback fA fA).map q.op r.val, h⟩, Subtype.ext rfl⟩
+  · exact Or.inr ⟨⟨(Limits.pullback fA fA).map q.op r.val, h⟩, Subtype.ext rfl⟩
 
 /-- The target map of the relation, its first projection to `A`, is étale. -/
 theorem GluedRelationData.isEtale_target :
@@ -819,3 +821,4 @@ end Algebraic
 end AlgebraicGeometry.Space
 
 end
+end Stacks

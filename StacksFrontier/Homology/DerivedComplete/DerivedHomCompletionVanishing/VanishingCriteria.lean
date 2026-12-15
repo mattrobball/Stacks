@@ -11,11 +11,12 @@ of the derived limits `T(H^p(K), f)` and the degree-zero and degree-one cohomolo
 and proves the seven equivalent vanishing criteria `DerivedHomAway.tfae_ext_localization_vanishing`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CochainComplex CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CochainComplex CochainComplex.HomComplex
 open scoped ZeroObject
 
 attribute [local instance] HasDerivedCategory.standard
@@ -81,7 +82,7 @@ private theorem orthogonality_implies_ext_vanishing
         ((ModuleCat.restrictScalars.{u} (algebraMap A (Localization.Away f))).mapDerivedCategory.obj
           E ⟶ K)) :
     ∀ n : ℤ, Subsingleton
-      (DerivedCategory.Ext
+      (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f))) K n) := by
   intro n
@@ -208,14 +209,14 @@ private theorem derivedLimitZero_iff_forall_homologyLimitZero
     (A : Type u) [CommRing A] (f : A)
     (K : DerivedCategory (ModuleCat.{u} A)) :
     (∃ L : DerivedCategory (ModuleCat.{u} A),
-      IsDerivedLimit
+      CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)) L ∧
       IsZero L) ↔
     (∀ p : ℤ,
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
       let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
       let towerHp := Functor.ofOpSequence (X := fun _ : ℕ => sHp) (fun _ => f • 𝟙 sHp)
-      ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit towerHp L ∧ IsZero L) := by
+      ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit towerHp L ∧ IsZero L) := by
   constructor
   · intro h p
     dsimp
@@ -313,7 +314,7 @@ private theorem subsingleton_hom_restrictScalars_of_isIso_difference
 
 private noncomputable def zExtZeroEquivHom
     (A : Type u) [CommRing A] (M N : ModuleCat.{u} A) :
-    Abelian.zExt M N 0 ≃ (M ⟶ N) :=
+    CategoryTheory.Abelian.zExt M N 0 ≃ (M ⟶ N) :=
   (Abelian.Ext.homEquiv (X := M) (Y := N) (n := 0)).symm.trans
     (Abelian.Ext.homEquiv₀ (X := M) (Y := N))
 
@@ -373,7 +374,7 @@ private theorem homology_product_single_isZero
 private theorem derivedLimit_single_isZero_iff_homology_zero_zero_one
     (A : Type u) [CommRing A] (f : A) (M : ModuleCat.{u} A)
     (L : DerivedCategory (ModuleCat.{u} A))
-    (hL : IsDerivedLimit
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence
         (X := fun _ : ℕ => (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)
         (fun _ => f • 𝟙 _)) L) :
@@ -389,23 +390,23 @@ private theorem derivedLimit_single_isZero_iff_homology_zero_zero_one
 private theorem derivedLimit_single_isZero_iff_Hom_zExt_subsingleton
     (A : Type u) [CommRing A] (f : A) (M : ModuleCat.{u} A)
     (L : DerivedCategory (ModuleCat.{u} A))
-    (hL : IsDerivedLimit
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence
         (X := fun _ : ℕ => (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)
         (fun _ => f • 𝟙 _)) L)
     (e0 : ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj L : Type u) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f)))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) 0)
     (e1 : ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 1).obj L : Type u) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f)))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) 1) :
     IsZero L ↔
       Subsingleton ((ModuleCat.of A (Localization.Away f)) ⟶ M) ∧
-      Subsingleton (Abelian.zExt (ModuleCat.of A (Localization.Away f)) M 1) := by
+      Subsingleton (CategoryTheory.Abelian.zExt (ModuleCat.of A (Localization.Away f)) M 1) := by
   rw [derivedLimit_single_isZero_iff_homology_zero_zero_one A f M L hL]
   let AfA := ModuleCat.of A (Localization.Away f)
   have first :
@@ -416,7 +417,7 @@ private theorem derivedLimit_single_isZero_iff_Hom_zExt_subsingleton
         (Equiv.subsingleton_congr (zExtZeroEquivHom A AfA M)))
   have second :
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 1).obj L) ↔
-        Subsingleton (Abelian.zExt AfA M 1) := by
+        Subsingleton (CategoryTheory.Abelian.zExt AfA M 1) := by
     exact (ModuleCat.isZero_iff_subsingleton).trans
       (Equiv.subsingleton_congr e1.toEquiv)
   exact and_congr first second
@@ -426,7 +427,7 @@ private theorem derivedLimits_vanish_together
     (F : ℕᵒᵖ ⥤ DerivedCategory (ModuleCat.{u} A))
     [HasProduct fun n : ℕ => F.obj ⟨n⟩]
     (L M : DerivedCategory (ModuleCat.{u} A))
-    (hL : IsDerivedLimit F L) (hM : IsDerivedLimit F M) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) (hM : CategoryTheory.Pretriangulated.IsDerivedLimit F M) :
     IsZero L ↔ IsZero M := by
   obtain ⟨projectionL, connectingL, distinguishedL⟩ := hL
   obtain ⟨projectionM, connectingM, distinguishedM⟩ := hM
@@ -435,7 +436,7 @@ private theorem derivedLimits_vanish_together
 
 private theorem derivedLimit_single_zero_iff_Hom_zExt_subsingleton
     (A : Type u) [CommRing A] (f : A) (M : ModuleCat.{u} A)
-    (hmodel : IsDerivedLimit
+    (hmodel : CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence
         (X := fun _ : ℕ => (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)
         (fun _ => f • 𝟙 _))
@@ -444,24 +445,24 @@ private theorem derivedLimit_single_zero_iff_Hom_zExt_subsingleton
     (e0 : ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 0).obj
       (DerivedHomAway.derivedHomFromAway A f
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)) : Type u) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f)))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) 0)
     (e1 : ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) 1).obj
       (DerivedHomAway.derivedHomFromAway A f
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)) : Type u) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f)))
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) 1) :
     (∃ L : DerivedCategory (ModuleCat.{u} A),
-      IsDerivedLimit
+      CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence
           (X := fun _ : ℕ => (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)
           (fun _ => f • 𝟙 _)) L ∧ IsZero L) ↔
       Subsingleton ((ModuleCat.of A (Localization.Away f)) ⟶ M) ∧
-      Subsingleton (Abelian.zExt (ModuleCat.of A (Localization.Away f)) M 1) := by
+      Subsingleton (CategoryTheory.Abelian.zExt (ModuleCat.of A (Localization.Away f)) M 1) := by
   let model := DerivedHomAway.derivedHomFromAway A f
     ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M)
   have hiff := derivedLimit_single_isZero_iff_Hom_zExt_subsingleton A f M
@@ -479,25 +480,25 @@ private theorem all_single_limits_zero_iff_hom_zExt
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
       let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
       let towerHp := Functor.ofOpSequence (X := fun _ : ℕ => sHp) (fun _ => f • 𝟙 sHp)
-      IsDerivedLimit towerHp (DerivedHomAway.derivedHomFromAway A f sHp))
+      CategoryTheory.Pretriangulated.IsDerivedLimit towerHp (DerivedHomAway.derivedHomFromAway A f sHp))
     (hExt : ∀ p : ℤ,
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
       let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
       Nonempty (∀ n : ℤ,
         (((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
           (DerivedHomAway.derivedHomFromAway A f sHp)) : Type u) ≃+
-          DerivedCategory.Ext
+          CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               (ModuleCat.of A (Localization.Away f))) sHp n)) :
     (∀ p : ℤ,
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
       let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
       let towerHp := Functor.ofOpSequence (X := fun _ : ℕ => sHp) (fun _ => f • 𝟙 sHp)
-      ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit towerHp L ∧ IsZero L) ↔
+      ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit towerHp L ∧ IsZero L) ↔
     (∀ p : ℤ,
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
       let AfA := ModuleCat.of A (Localization.Away f)
-      Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (Abelian.zExt AfA Hp 1)) :=
+      Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (CategoryTheory.Abelian.zExt AfA Hp 1)) :=
   forall_congr' fun p => derivedLimit_single_zero_iff_Hom_zExt_subsingleton
     A f ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K)
     (hmodel p) (Classical.choice (hExt p) 0) (Classical.choice (hExt p) 1)
@@ -510,19 +511,19 @@ private theorem exact_tfae_of_edges (A : Type u) [CommRing A] (f : A)
     let AfA := ModuleCat.of A Af
     let sAf := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj AfA
     let tower := Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)
-    let P₁ := ∀ n : ℤ, Subsingleton (DerivedCategory.Ext sAf K n)
+    let P₁ := ∀ n : ℤ, Subsingleton (CategoryTheory.DerivedCategory.Ext sAf K n)
     let P₂ := ∀ E : DerivedCategory (ModuleCat.{u} Af),
       Subsingleton
         (((ModuleCat.restrictScalars.{u} (algebraMap A Af)).mapDerivedCategory.obj E) ⟶ K)
-    let P₃ := ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit tower L ∧ IsZero L
+    let P₃ := ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit tower L ∧ IsZero L
     let P₄ := ∀ p : ℤ,
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
       let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
       let towerHp := Functor.ofOpSequence (X := fun _ : ℕ => sHp) (fun _ => f • 𝟙 sHp)
-      ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit towerHp L ∧ IsZero L
+      ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit towerHp L ∧ IsZero L
     let P₅ := ∀ p : ℤ,
       let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
-      Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (Abelian.zExt AfA Hp 1)
+      Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (CategoryTheory.Abelian.zExt AfA Hp 1)
     let P₆ := IsZero (DerivedHomAway.derivedHomFromAway A f K)
     let P₇ := IsIso (Pi.lift fun n : ℕ =>
       Pi.π (fun _ : ℕ => K) n - f • Pi.π (fun _ : ℕ => K) (n + 1))
@@ -551,25 +552,25 @@ private theorem tfae_aux (A : Type u) [CommRing A] (f : A)
     let AfA := ModuleCat.of A Af
     let sAf := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj AfA
     let tower := Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)
-    IsDerivedLimit tower (derivedHomFromAway A f K) ∧
+    CategoryTheory.Pretriangulated.IsDerivedLimit tower (derivedHomFromAway A f K) ∧
       Nonempty (∀ n : ℤ,
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
       (derivedHomFromAway A f K)) ≃+
-        DerivedCategory.Ext sAf K n) ∧
+        CategoryTheory.DerivedCategory.Ext sAf K n) ∧
       List.TFAE
-        [ ∀ n : ℤ, Subsingleton (DerivedCategory.Ext sAf K n)
+        [ ∀ n : ℤ, Subsingleton (CategoryTheory.DerivedCategory.Ext sAf K n)
         , ∀ E : DerivedCategory (ModuleCat.{u} Af),
             Subsingleton
               (((ModuleCat.restrictScalars.{u} (algebraMap A Af)).mapDerivedCategory.obj E) ⟶ K)
-        , ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit tower L ∧ IsZero L
+        , ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit tower L ∧ IsZero L
         , ∀ p : ℤ,
             let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
             let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
             let towerHp := Functor.ofOpSequence (X := fun _ : ℕ => sHp) (fun _ => f • 𝟙 sHp)
-            ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit towerHp L ∧ IsZero L
+            ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit towerHp L ∧ IsZero L
         , ∀ p : ℤ,
             let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
-            Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (Abelian.zExt AfA Hp 1)
+            Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (CategoryTheory.Abelian.zExt AfA Hp 1)
         , IsZero (derivedHomFromAway A f K)
         , IsIso (Pi.lift fun n : ℕ =>
             Pi.π (fun _ : ℕ => K) n - f • Pi.π (fun _ : ℕ => K) (n + 1)) ] := by
@@ -604,25 +605,25 @@ public theorem tfae_ext_localization_vanishing (A : Type u) [CommRing A] (f : A)
     let AfA := ModuleCat.of A Af
     let sAf := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj AfA
     let tower := Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K)
-    IsDerivedLimit tower (derivedHomFromAway A f K) ∧
+    CategoryTheory.Pretriangulated.IsDerivedLimit tower (derivedHomFromAway A f K) ∧
       Nonempty (∀ n : ℤ,
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
       (derivedHomFromAway A f K)) ≃+
-        DerivedCategory.Ext sAf K n) ∧
+        CategoryTheory.DerivedCategory.Ext sAf K n) ∧
       List.TFAE
-        [ ∀ n : ℤ, Subsingleton (DerivedCategory.Ext sAf K n)
+        [ ∀ n : ℤ, Subsingleton (CategoryTheory.DerivedCategory.Ext sAf K n)
         , ∀ E : DerivedCategory (ModuleCat.{u} Af),
             Subsingleton
               (((ModuleCat.restrictScalars.{u} (algebraMap A Af)).mapDerivedCategory.obj E) ⟶ K)
-        , ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit tower L ∧ IsZero L
+        , ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit tower L ∧ IsZero L
         , ∀ p : ℤ,
             let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
             let sHp := (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj Hp
             let towerHp := Functor.ofOpSequence (X := fun _ : ℕ => sHp) (fun _ => f • 𝟙 sHp)
-            ∃ L : DerivedCategory (ModuleCat.{u} A), IsDerivedLimit towerHp L ∧ IsZero L
+            ∃ L : DerivedCategory (ModuleCat.{u} A), CategoryTheory.Pretriangulated.IsDerivedLimit towerHp L ∧ IsZero L
         , ∀ p : ℤ,
             let Hp := (DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj K
-            Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (Abelian.zExt AfA Hp 1)
+            Subsingleton (AfA ⟶ Hp) ∧ Subsingleton (CategoryTheory.Abelian.zExt AfA Hp 1)
         , IsZero (derivedHomFromAway A f K)
         , IsIso (Pi.lift fun n : ℕ =>
             Pi.π (fun _ : ℕ => K) n - f • Pi.π (fun _ : ℕ => K) (n + 1)) ] :=
@@ -634,7 +635,7 @@ public theorem derivedHomFromAwayIsDerivedLimit (A : Type u) [CommRing A] (f : A
     (K : DerivedCategory (ModuleCat.{u} A)) :
     letI : HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{u} A)) :=
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (Functor.ofOpSequence (X := fun _ : ℕ => K) (fun _ => f • 𝟙 K))
       (derivedHomFromAway A f K) :=
   (tfae_ext_localization_vanishing A f K).1
@@ -646,7 +647,7 @@ public noncomputable def derivedHomFromAwayHomologyIsoExt (A : Type u) [CommRing
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) n).obj
       (derivedHomFromAway A f K)) ≃+
-      DerivedCategory.Ext
+      CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (Localization.Away f))) K n :=
   (Classical.choice (tfae_ext_localization_vanishing A f K).2.1) n
@@ -654,3 +655,4 @@ public noncomputable def derivedHomFromAwayHomologyIsoExt (A : Type u) [CommRing
 end DerivedHomAway
 
 end
+end Stacks

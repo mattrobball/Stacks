@@ -87,7 +87,7 @@ representing property of the relative spectrum ([Stacks, Tag 01LV]) attaches to 
 of `𝓑 = (π ≫ j)_* 𝒪_V`, which is the algebra of the extension. -/
 public def extendedEtaleCoverMap :
     V ⟶ (gluedSpectrum (extendedEtaleSituation j π hdepth)).scheme :=
-  let _ : _root_.SheafOfModules.IsCoherent
+  let _ : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   let _ : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -99,7 +99,7 @@ relative-spectrum bijection sends it to the pair consisting of `π ≫ j` and th
 public theorem extendedEtaleCoverMap_homEquiv :
     (relativeSpecRepresentableBy (extendedEtaleSituation j π hdepth)).homEquiv
         (extendedEtaleCoverMap j π hdepth) = ⟨π ≫ j, Under.homMk (𝟙 _) (by rfl)⟩ :=
-  let _ : _root_.SheafOfModules.IsCoherent
+  let _ : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   let _ : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -109,7 +109,7 @@ public theorem extendedEtaleCoverMap_homEquiv :
 public theorem extendedEtaleCoverMap_comp_toBase :
     extendedEtaleCoverMap j π hdepth ≫
       (gluedSpectrum (extendedEtaleSituation j π hdepth)).toBase = π ≫ j :=
-  let _ : _root_.SheafOfModules.IsCoherent
+  let _ : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   let _ : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -134,7 +134,7 @@ extension is cartesian. -/
 public theorem extendedEtaleCoverMap_isPullback :
     IsPullback π (extendedEtaleCoverMap j π hdepth) j
       (gluedSpectrum (extendedEtaleSituation j π hdepth)).toBase := by
-  let _ : _root_.SheafOfModules.IsCoherent
+  let _ : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   let _ : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _

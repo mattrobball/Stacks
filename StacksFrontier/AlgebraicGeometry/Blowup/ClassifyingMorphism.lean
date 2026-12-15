@@ -112,21 +112,21 @@ namespace AlgebraicGeometry
 
 /-- The map to the base inverts the canonical map from the sections of the structure sheaf: a
 function `r` becomes the degree-zero section `r · 1`, whose affine identification is `r`. -/
-theorem reesToBase_sectionRingBaseMap {X : Scheme.{u}} (I : X.IdealSheafData)
+theorem _root_.Stacks.AlgebraicGeometry.reesToBase_sectionRingBaseMap {X : Scheme.{u}} (I : X.IdealSheafData)
     (U : X.affineOpens) (r : X.ringCatSheaf.obj.obj (op U.val)) :
-    reesToBase I U ((reesSituation I).sectionRingBaseMap U.val r) =
+    Stacks.AlgebraicGeometry.reesToBase I U ((Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r) =
       (show X.presheaf.obj (op U.val) from r) := by
-  let P := (reesAlgebraData I).algebra.piece 0
+  let P := (Stacks.AlgebraicGeometry.reesAlgebraData I).algebra.piece 0
   let M := P.val.obj (op U.val)
   let : Module (X.ringCatSheaf.obj.obj (op U.val)) M := M.isModule
-  rw [show (reesSituation I).sectionRingBaseMap U.val r =
-      DirectSum.of ((reesSituation I).sectionPieces U.val) 0
-        (r • (reesSituation I).algebra.one.eval (op U.val)) from
-    (Stacks.RelativeProj.Situation.sectionRingStructure (reesSituation I)).baseMap_apply U.val r,
-    reesToBase_of]
-  change ((reesAlgebraData I).pieceEquiv (0 : ℤ) (by omega) U
-    (r • (reesAlgebraData I).algebra.one.eval (op U.val)) : X.presheaf.obj (.op U.val)) = _
-  rw [(reesAlgebraData I).pieceEquiv_smul, (reesAlgebraData I).pieceEquiv_one, mul_one]
+  rw [show (Stacks.AlgebraicGeometry.reesSituation I).sectionRingBaseMap U.val r =
+      DirectSum.of ((Stacks.AlgebraicGeometry.reesSituation I).sectionPieces U.val) 0
+        (r • (Stacks.AlgebraicGeometry.reesSituation I).algebra.one.eval (op U.val)) from
+    (Stacks.RelativeProj.Situation.sectionRingStructure (Stacks.AlgebraicGeometry.reesSituation I)).baseMap_apply U.val r,
+    Stacks.AlgebraicGeometry.reesToBase_of]
+  change ((Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv (0 : ℤ) (by omega) U
+    (r • (Stacks.AlgebraicGeometry.reesAlgebraData I).algebra.one.eval (op U.val)) : X.presheaf.obj (.op U.val)) = _
+  rw [(Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv_smul, (Stacks.AlgebraicGeometry.reesAlgebraData I).pieceEquiv_one, mul_one]
 
 /-- **Scheme-theoretic density is inherited by the inverse image along an open immersion.** An
 open subscheme of the source is, up to the canonical isomorphism with its image, an open
@@ -137,10 +137,10 @@ This is the ingredient that turns Stacks tag 07ZU — the complement of an effec
 divisor is scheme-theoretically dense — into the form
 `Stacks.Blowup.exists_hom_of_isOpenCover` consumes, where the density is needed on every
 member of an open cover of the source rather than on the source itself. -/
-theorem Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion
-    {Y Z : Scheme.{u}} (U : Y.Opens) (hU : Scheme.Opens.IsSchemeTheoreticallyDense U)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion
+    {Y Z : Scheme.{u}} (U : Y.Opens) (hU : Stacks.AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense U)
     (q : Z ⟶ Y) [IsOpenImmersion q] :
-    Scheme.Opens.IsSchemeTheoreticallyDense (q ⁻¹ᵁ U) := by
+    Stacks.AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (q ⁻¹ᵁ U) := by
   intro V
   have hdom : IsSchemeTheoreticallyDominant ((q ''ᵁ V).ι ⁻¹ᵁ U).ι := hU (q ''ᵁ V)
   have hpre : V.ι ⁻¹ᵁ (q ⁻¹ᵁ U) = (q.isoImage V).hom ⁻¹ᵁ ((q ''ᵁ V).ι ⁻¹ᵁ U) := by
@@ -428,13 +428,13 @@ theorem exists_hom_blowUp_of_isEffectiveCartierDivisor {X : Scheme.{u}} (I : X.I
   have hsep : IsSeparated (AlgebraicGeometry.blowUpToBase I) :=
     Stacks.RelativeProj.Situation.isSeparated_relativeProjToBase _
   have hdense : ∀ (Z : Scheme.{u}) (p : Z ⟶ Y), IsOpenImmersion p →
-      Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ I.support.compl) := by
+      AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense ((p ≫ f) ⁻¹ᵁ I.support.compl) := by
     intro Z p hp
     have hpre : (p ≫ f) ⁻¹ᵁ I.support.compl = p ⁻¹ᵁ (I.comap f).support.compl := by
       rw [preimage_compl_support I (p ≫ f), Scheme.IdealSheafData.comap_comp,
         ← preimage_compl_support (I.comap f) p]
     rw [hpre]
-    exact Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion _
+    exact AlgebraicGeometry.Scheme.Opens.isSchemeTheoreticallyDense_preimage_of_isOpenImmersion _
       (Stacks.Divisors.isSchemeTheoreticallyDense_compl_of_isEffectiveCartierDivisor _ hcartier) p
   choose U hU using fun y : Y => Stacks.Divisors.exists_affineOpens_mem (f y)
   choose V hyV hVU g hg hgen using fun y : Y =>

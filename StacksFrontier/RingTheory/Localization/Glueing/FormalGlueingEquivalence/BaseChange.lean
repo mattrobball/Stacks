@@ -45,6 +45,7 @@ categories are taken in a common universe large enough for the rings involved.
 * [Stacks Project, Tag 05EQ](https://stacks.math.columbia.edu/tag/05EQ)
 -/
 
+namespace Stacks
 section
 
 namespace FormalGlueing
@@ -793,3 +794,4 @@ end FormalGlueing
 end
 
 end
+end Stacks

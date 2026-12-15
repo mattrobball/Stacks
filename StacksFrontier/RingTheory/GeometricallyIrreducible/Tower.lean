@@ -66,7 +66,7 @@ namespace Stacks.Irreducibility.TowerTransitivity
 
 
 
-open AlgebraicGeometry CategoryTheory CommRingCat
+open _root_.AlgebraicGeometry CategoryTheory CommRingCat
 
 /-- In a tower of algebras `R → A → B` the structure morphism `Spec B ⟶ Spec R` is the composite
 of `Spec B ⟶ Spec A` and `Spec A ⟶ Spec R`. -/
@@ -95,10 +95,10 @@ end Stacks.Irreducibility.TowerTransitivity
 /-- Let `K/k` be a geometrically irreducible field extension and let `S` be a geometrically
 irreducible `K`-algebra. Then `S` is geometrically irreducible over `k`. -/
 @[stacks 0G30]
-public theorem Algebra.IsGeometricallyIrreducible.trans (k K S : Type u) [Field k] [Field K]
+public theorem _root_.Stacks.Algebra.IsGeometricallyIrreducible.trans (k K S : Type u) [Field k] [Field K]
     [CommRing S] [Algebra k K] [Algebra K S] [Algebra k S] [IsScalarTower k K S]
-    [Algebra.IsGeometricallyIrreducible k K] [Algebra.IsGeometricallyIrreducible K S] :
-    Algebra.IsGeometricallyIrreducible k S :=
+    [Stacks.Algebra.IsGeometricallyIrreducible k K] [Stacks.Algebra.IsGeometricallyIrreducible K S] :
+    Stacks.Algebra.IsGeometricallyIrreducible k S :=
   Stacks.Irreducibility.TowerTransitivity.solution k K S
 
 end
@@ -189,9 +189,9 @@ end Stacks.Irreducibility.TrivialAlgClosure
 algebraic closure `algebraicClosure k K` is trivial, then `K` is geometrically irreducible over
 `k`. -/
 @[stacks 037P]
-public theorem Algebra.IsGeometricallyIrreducible.of_algebraicClosure_eq_bot (k K : Type u)
+public theorem _root_.Stacks.Algebra.IsGeometricallyIrreducible.of_algebraicClosure_eq_bot (k K : Type u)
     [Field k] [Field K] [Algebra k K] (h : algebraicClosure k K = ⊥) :
-    Algebra.IsGeometricallyIrreducible k K :=
+    Stacks.Algebra.IsGeometricallyIrreducible k K :=
   Stacks.Irreducibility.TrivialAlgClosure.solution k K h
 
 
@@ -201,7 +201,7 @@ namespace Stacks.Irreducibility.TrivialSepClosure
 
 
 
-open AlgebraicGeometry CommRingCat
+open _root_.AlgebraicGeometry CommRingCat
 
 open scoped IntermediateField TensorProduct
 
@@ -244,7 +244,7 @@ private theorem finrank_eq_one_of_irreducibleSpace (k L : Type u) [Field k] [Fie
     (h : IrreducibleSpace (PrimeSpectrum (L ⊗[k] AlgebraicClosure k))) :
     Module.finrank k L = 1 := by
   have : Algebra.FormallyEtale k L := .of_isSeparable k L
-  have hred : IsReduced (AlgebraicClosure k ⊗[k] L) :=
+  have hred : _root_.IsReduced (AlgebraicClosure k ⊗[k] L) :=
     Algebra.FormallyUnramified.isReduced_of_field (AlgebraicClosure k) _
   have hirr : IrreducibleSpace (PrimeSpectrum (AlgebraicClosure k ⊗[k] L)) :=
     irreducibleSpace_primeSpectrum_tensorProduct_comm _ _ h
@@ -327,7 +327,7 @@ open AlgebraicGeometry CommRingCat
 element of `K` separably algebraic over `k` lies in `k` — if and only if `K` is geometrically
 irreducible over `k`. -/
 @[stacks 0G33]
-public theorem separableClosure.eq_bot_iff_geometricallyIrreducible (k K : Type u) [Field k]
+public theorem _root_.Stacks.separableClosure.eq_bot_iff_geometricallyIrreducible (k K : Type u) [Field k]
     [Field K] [Algebra k K] :
     separableClosure k K = ⊥ ↔ GeometricallyIrreducible (Spec.map (ofHom (algebraMap k K))) :=
   Stacks.Irreducibility.TrivialSepClosure.solution k K
@@ -338,10 +338,10 @@ in the sense of Stacks 037L (`Algebra.IsGeometricallyIrreducible`, test fields i
 of `K`). The proof is the source's: an element of `K` separably algebraic over `k'` is separably
 algebraic over `k` by transitivity, so lies in `k'`, and the criterion 0G33 applies. -/
 @[stacks 037Q "(1): `K` is geometrically irreducible over `k'`, in the 037L sense"]
-public theorem separableClosure.isGeometricallyIrreducible (k : Type*) (K : Type u) [Field k]
+public theorem _root_.Stacks.separableClosure.isGeometricallyIrreducible (k : Type*) (K : Type u) [Field k]
     [Field K] [Algebra k K] :
-    Algebra.IsGeometricallyIrreducible (separableClosure k K) K :=
-  (separableClosure.eq_bot_iff_geometricallyIrreducible (separableClosure k K) K).mp
+    Stacks.Algebra.IsGeometricallyIrreducible (separableClosure k K) K :=
+  (Stacks.separableClosure.eq_bot_iff_geometricallyIrreducible (separableClosure k K) K).mp
     (separableClosure.separableClosure_eq_bot k K)
 
 end

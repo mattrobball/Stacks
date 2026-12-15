@@ -50,15 +50,17 @@ site, by `SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite`.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **An `𝒪_X`-module of finite presentation on the small étale site is quasi-coherent on
@@ -75,3 +77,4 @@ theorem isQuasicoherentOnCharts_of_isFinitePresentationOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

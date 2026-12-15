@@ -29,15 +29,17 @@ along `p` and along `j`.
 
 noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 section CompIso
 
-variable {X X' Y : Scheme.{u}} (p : Y ⟶ X') (j : X ⟶ Y) (V : Over X')
+variable {X X' Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ X') (j : X ⟶ Y) (V : Over X')
 
 /-- The iterated base change `j^* p^* V` compared with the base change `(j ≫ p)^* V`. -/
 def pullbackCompIso :
@@ -81,7 +83,7 @@ end CompIso
 
 section Factorization
 
-variable {S S₁ S₂ X X' Y : Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S₂} {b : Y ⟶ S₁}
+variable {S S₁ S₂ X X' Y : AlgebraicGeometry.Scheme.{u}} {a : X ⟶ S} {a' : X' ⟶ S₂} {b : Y ⟶ S₁}
   {p : Y ⟶ X'} {j : X ⟶ Y} {h : S ⟶ S₂} {h₁ : S₁ ⟶ S₂} {h₀ : S ⟶ S₁}
   {comm₀ : (j ≫ p) ≫ a' = a ≫ h} {comm₂ : p ≫ a' = b ≫ h₁} {commⱼ : j ≫ b = a ≫ h₀}
   (P₀ : PullbackFunctor a' a h (j ≫ p) comm₀)
@@ -184,7 +186,7 @@ end Factorization
 
 section Identity
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Base change along the identity. -/
 def pullbackIdObjIso (V : Over X) : V ≅ (Over.pullback (𝟙 X)).obj V :=
@@ -215,3 +217,4 @@ def identityPullbackFunctor (a : X ⟶ S) :
 end Identity
 
 end AlgebraicGeometry.DescentData
+end Stacks

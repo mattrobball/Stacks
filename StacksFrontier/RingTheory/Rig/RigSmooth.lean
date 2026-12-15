@@ -80,9 +80,10 @@ sense for any continuous homomorphism and states the source's condition literall
 * [Stacks Project, Tag 0GCV](https://stacks.math.columbia.edu/tag/0GCV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -240,6 +241,7 @@ end RigEtaleOver
 end Rig
 
 namespace RingHom
+open scoped _root_.RingHom
 
 universe u v
 
@@ -330,3 +332,4 @@ public theorem isRigEtale_of_isRigEtaleOver
 end RingHom
 
 end
+end Stacks

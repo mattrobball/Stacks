@@ -96,7 +96,7 @@ namespace CategoryTheory.PresheafOfModules
 /-- **An isomorphism of the underlying abelian presheaves which is linear on components is an
 isomorphism of presheaves of modules.**  Only the linearity of the forward direction is assumed:
 a bijective linear map has a linear inverse. -/
-public noncomputable def isoOfPresheafIso {C : Type u₁} [Category.{v₁} C]
+public noncomputable def _root_.Stacks.CategoryTheory.PresheafOfModules.isoOfPresheafIso {C : Type u₁} [Category.{v₁} C]
     {R : Cᵒᵖ ⥤ RingCat.{u}} {M₁ M₂ : PresheafOfModules.{v} R} (α : M₁.presheaf ≅ M₂.presheaf)
     (h : ∀ (T : Cᵒᵖ) (r : R.obj T) (m : M₁.obj T), α.hom.app T (r • m) = r • α.hom.app T m) :
     M₁ ≅ M₂ where
@@ -178,7 +178,7 @@ public noncomputable def sliceAssociatedPresheafIso :
       associatedPresheaf ((toOver.obj X).left)
         ((Scheme.Modules.pullback (toOver.obj X).hom).obj F) (sliceToOver S toOver X) :=
   Functor.isoWhiskerRight (NatIso.op (sliceToOverCompOverMapIso S toOver X))
-      (quasiCoherentPresheafFunctor S F) ≪≫
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) ≪≫
     Functor.isoWhiskerLeft (sliceToOver S toOver X).op
       (quasiCoherentPresheafBaseChangeIso F (toOver.obj X))
 
@@ -191,7 +191,7 @@ public theorem sliceAssociatedPresheafIso_hom_app_apply (T : (Over X)ᵒᵖ)
     (sliceAssociatedPresheafIso S toOver F X).hom.app T m =
       ((Scheme.Modules.pullbackComp (((sliceToOver S toOver X).obj T.unop).hom)
             (toOver.obj X).hom).inv.app F).app ⊤
-        (pullbackSectionsMap F ((sliceToOverCompOverMapIso S toOver X).hom.app T.unop) m) :=
+        (AlgebraicGeometry.pullbackSectionsMap F ((sliceToOverCompOverMapIso S toOver X).hom.app T.unop) m) :=
   rfl
 
 /-- **The associated presheaf of modules of Tag 03DU on the slice at `X`**, read over the
@@ -233,7 +233,7 @@ public theorem sliceAssociatedPresheafModuleIso_hom_app_apply (T : (Over X)ᵒ�
     (sliceAssociatedPresheafModuleIso S toOver F X).hom.app T m =
       ((Scheme.Modules.pullbackComp (((sliceToOver S toOver X).obj T.unop).hom)
             (toOver.obj X).hom).inv.app F).app ⊤
-        (pullbackSectionsMap F ((sliceToOverCompOverMapIso S toOver X).hom.app T.unop) m) :=
+        (AlgebraicGeometry.pullbackSectionsMap F ((sliceToOverCompOverMapIso S toOver X).hom.app T.unop) m) :=
   sliceAssociatedPresheafIso_hom_app_apply S toOver F X T m
 
 /-- **Base change of the associated presheaf of modules of Tag 03DU to a slice of the site**:
@@ -249,14 +249,14 @@ public noncomputable def sliceAssociatedModulePresheafIso :
     (PresheafOfModules.pushforward₀ (Over.forget X) (structurePresheaf S toOver)).obj
         (associatedModulePresheaf S F toOver) ≅
       sliceAssociatedModulePresheaf S toOver F X :=
-  PresheafOfModules.isoOfPresheafIso (sliceAssociatedPresheafModuleIso S toOver F X)
+  CategoryTheory.PresheafOfModules.isoOfPresheafIso (sliceAssociatedPresheafModuleIso S toOver F X)
     (fun T r m => by
       refine Eq.trans (sliceAssociatedPresheafModuleIso_hom_app_apply S toOver F X T (r • m)) ?_
       refine Eq.trans (congrArg (fun z => ((Scheme.Modules.pullbackComp
           (((sliceToOver S toOver X).obj T.unop).hom) (toOver.obj X).hom).inv.app F).app ⊤ z)
-        ((pullbackSectionsMap_smul F
+        ((AlgebraicGeometry.pullbackSectionsMap_smul F
             ((sliceToOverCompOverMapIso S toOver X).hom.app T.unop) r m).trans
-          (congrArg (fun c => c • pullbackSectionsMap F
+          (congrArg (fun c => c • AlgebraicGeometry.pullbackSectionsMap F
             ((sliceToOverCompOverMapIso S toOver X).hom.app T.unop) m)
             (sliceToOverCompOverMapIso_hom_app_left_appTop S toOver X T.unop r)))) ?_
       exact Scheme.Modules.Hom.app_smul _ r _)

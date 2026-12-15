@@ -30,6 +30,7 @@ site's sheaves of sets form a finitary extensive category, so two distinct summa
 coproduct are disjoint; that is where the sheafification hypothesis enters.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -230,3 +231,4 @@ noncomputable def pullback_coproduct_isColimit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

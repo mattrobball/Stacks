@@ -33,11 +33,13 @@ graded `(O, 0)`-modules, since `(O, 0)` acts by scalars.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
@@ -46,7 +48,7 @@ open unitDGAlgebra
 
 namespace DifferentialGradedAlgebra
 
-variable (A : DifferentialGradedAlgebra.{t, t} (toRingCat J Osharp))
+variable (A : DifferentialGradedAlgebra.{t, t} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- The unit `O ⟶ A^0` of a sheaf of differential graded algebras: the section `1` of `A` in
 degree zero, as a morphism out of the structure sheaf. -/
@@ -143,7 +145,7 @@ namespace DifferentialGradedModule
 
 /-- Families of morphisms indexed by integers respect heterogeneous equality of their
 arguments along an equality of indices. -/
-theorem heq_app_of_eq {X Y : ℤ → SheafOfModules.{m} (toRingCat J Osharp)}
+theorem heq_app_of_eq {X Y : ℤ → SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (h : ∀ k, X k ⟶ Y k) {k k' : ℤ} (hk : k = k') (U : Cᵒᵖ) {x : (X k).val.obj U}
     {x' : (X k').val.obj U} (hx : HEq x x') : HEq ((h k).val.app U x) ((h k').val.app U x') := by
   subst hk
@@ -188,3 +190,4 @@ noncomputable def unitHomotopyOfHomotopy
 end DifferentialGradedModule
 
 end SheafOfModules
+end Stacks

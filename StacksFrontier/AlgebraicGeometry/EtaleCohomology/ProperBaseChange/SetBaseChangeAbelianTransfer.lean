@@ -116,16 +116,16 @@ theorem smallEtaleSetBaseChange_eq_mateEquiv_symm_univ (h : g' ≫ f = f' ≫ g)
 private abbrev forgetSheaf (S : Scheme.{u}) :
     Sheaf (smallEtaleTopology S) AddCommGrpCat.{max (u + 1) v} ⥤
       Sheaf (smallEtaleTopology S) (Type (max (u + 1) v)) :=
-  sheafCompose (smallEtaleTopology S) (forget AddCommGrpCat.{max (u + 1) v})
+  sheafCompose (smallEtaleTopology S) (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})
 
 /-- The comparison of inverse image with forgetting the group structure, along `k`. -/
 private abbrev pullbackForget {S T : Scheme.{u}} (k : T ⟶ S) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
     TwoSquare (forgetSheaf.{u, v} S) (etaleAbelianInverseImage.{u, v} k)
       (smallEtaleInverseImage.{u, v} k) (forgetSheaf.{u, v} T) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
   coefficientPullbackTwoSquare (smallEtaleBaseChange k) (smallEtaleTopology S)
-    (smallEtaleTopology T) (forget AddCommGrpCat.{max (u + 1) v})
+    (smallEtaleTopology T) (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})
 
 /-- Direct image commutes with forgetting the group structure on the nose. -/
 private abbrev pushforwardForget {S T : Scheme.{u}} (k : T ⟶ S) :
@@ -144,19 +144,19 @@ private abbrev pushforwardForget' {S T : Scheme.{u}} (k : T ⟶ S) :
 /-- The comparison of inverse image with forgetting the group structure is invertible. -/
 private lemma isIso_pullbackForget {S T : Scheme.{u}} (k : T ⟶ S) :
     IsIso (pullbackForget.{u, v} k) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
   have := preservesLeftKanExtensions_forget_smallEtaleBaseChange_univ.{u, v} k
   isIso_coefficientPullbackTwoSquare (smallEtaleBaseChange k) (smallEtaleTopology S)
-    (smallEtaleTopology T) (forget AddCommGrpCat.{max (u + 1) v})
+    (smallEtaleTopology T) (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v})
 
 /-- The mate of the comparison `pullbackForget` is the comparison of direct images. -/
 private lemma mateEquiv_pullbackForget {S T : Scheme.{u}} (k : T ⟶ S) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
     mateEquiv (etaleAbelianInverseImageDirectImageAdj.{u, v} k)
       (smallEtaleInverseImageAdjunction.{u, v} k) (pullbackForget.{u, v} k) =
         coefficientPushforwardTwoSquare (smallEtaleBaseChange k) (smallEtaleTopology S)
-          (smallEtaleTopology T) (forget AddCommGrpCat.{max (u + 1) v}) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
+          (smallEtaleTopology T) (CategoryTheory.forget AddCommGrpCat.{max (u + 1) v}) :=
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} T
   have := preservesLeftKanExtensions_forget_smallEtaleBaseChange_univ.{u, v} k
   mateEquiv_coefficientPullbackTwoSquare _ _ _ _
 
@@ -167,8 +167,8 @@ the comparison of abelian sheaves, at the same coefficient universe `max (u + 1)
 theorem isIso_etaleAbelianBaseChange_of_isIso_smallEtaleSetBaseChange_general (h : g' ≫ f = f' ≫ g)
     (hset : IsIso (smallEtaleSetBaseChange.{u, v} g' f' f g h)) :
     IsIso (etaleAbelianBaseChange.{u, v} f g g' f' h) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y'
   by
   rw [smallEtaleSetBaseChange_eq_mateEquiv_symm_univ.{u, v} f g g' f' h (g' ≫ f) rfl h] at hset
   rw [etaleAbelianBaseChange_eq_mateEquiv_symm_directImageCompIso.{u, v} f g g' f' h

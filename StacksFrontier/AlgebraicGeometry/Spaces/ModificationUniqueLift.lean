@@ -32,15 +32,17 @@ avoids that locus, and two morphisms into a modification agree there.
   the development.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Sections of a fibre product of presheaves -/
@@ -112,3 +114,4 @@ theorem eq_of_app_eq_of_mem_of_isIso_pullback_snd {X : (BigFppfOver B S hS)ᵒ�
 end AlgebraicGeometry.Space
 
 end
+end Stacks

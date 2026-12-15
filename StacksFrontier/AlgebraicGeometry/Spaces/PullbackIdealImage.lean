@@ -86,15 +86,17 @@ needs it.
 * [Stacks Project, Tag 089P](https://stacks.math.columbia.edu/tag/089P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (g : X ⟶ X')
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -214,3 +216,4 @@ theorem chartDiagramPullback_pow_mem_chartIdeal_pullbackIdealImage (n : ℕ)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

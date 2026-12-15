@@ -50,11 +50,13 @@ and two coherence identities that `bicategory` does close.
 * [Stacks Project, Tag 003O](https://stacks.math.columbia.edu/tag/003O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -72,7 +74,7 @@ def TwoCommSq.postcomposeSnd (Z : TwoCommSq F G) {q : 𝒞 ⟶ 𝒳} (τ : 𝒱 
   pt := Z.pt
   fst := Z.fst
   snd := Z.snd ≫ τ
-  iso := Z.iso ≪≫ whiskerLeftIso Z.snd δ.symm ≪≫ (α_ Z.snd τ q).symm
+  iso := Z.iso ≪≫ Bicategory.whiskerLeftIso Z.snd δ.symm ≪≫ (α_ Z.snd τ q).symm
 
 /-- The filler of a square read over a cospan with only the second leg changed: the given filler,
 the comparison 2-cell of the cospan whiskered by the second leg, and one associator.
@@ -98,19 +100,20 @@ def TwoCommSq.PreHom.postcomposeSnd {Z₁ Z₂ : TwoCommSq F G} (u : TwoCommSq.P
     TwoCommSq.PreHom (Z₁.postcomposeSnd τ δ) (Z₂.postcomposeSnd τ δ) where
   hom := u.hom
   isoFst := u.isoFst
-  isoSnd := whiskerRightIso u.isoSnd τ ≪≫ α_ u.hom Z₂.snd τ
+  isoSnd := Bicategory.whiskerRightIso u.isoSnd τ ≪≫ α_ u.hom Z₂.snd τ
   compat := by
     dsimp [TwoCommSq.postcomposeSnd]
-    simp only [Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Category.assoc,
-      comp_whiskerRight, whiskerLeft_comp]
+    simp only [Iso.symm_hom, Bicategory.whiskerLeftIso_hom, Bicategory.whiskerRightIso_hom, Category.assoc,
+      Bicategory.comp_whiskerRight, Bicategory.whiskerLeft_comp]
     rw [← reassoc_of% u.compat]
     rw [show (α_ Z₁.snd τ q).inv ≫ u.isoSnd.hom ▷ τ ▷ q ≫ (α_ u.hom Z₂.snd τ).hom ▷ q ≫
           (α_ u.hom (Z₂.snd ≫ τ) q).hom
         = u.isoSnd.hom ▷ (τ ≫ q) ≫ (α_ u.hom Z₂.snd (τ ≫ q)).hom ≫
           u.hom ◁ (α_ Z₂.snd τ q).inv from by bicategory]
-    rw [whisker_exchange_assoc u.isoSnd.hom δ.inv]
+    rw [Bicategory.whisker_exchange_assoc u.isoSnd.hom δ.inv]
     bicategory
 
 end CategoryTheory.Bicategory
 
 end
+end Stacks

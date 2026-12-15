@@ -42,15 +42,17 @@ the restrictions of the `fᵢ` to `U`, so the hypothesis may be stated in that f
 * [Stacks Project, Lemma 06LW](https://stacks.math.columbia.edu/tag/06LW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The étale chart of a closed subspace base changed from one of the ambient space -/
 
@@ -122,12 +124,12 @@ theorem isFlat_ι_vanishingSubfunctor_comp_of_zeroScheme (X Y : AlgebraicSpaces 
     (g : X.obj ⟶ Y.obj) {r : ℕ}
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (U : SmallEtale B S hS X.obj)
-    (hUaff : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hUaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hU : IsSurjective B S hS U.obj.hom) (V : BigFppfOver B S hS) (q : yoneda.obj V ⟶ Y.obj)
     (hq : IsEtale B S hS q) (b : (SmallEtale.toOver B S hS X.obj).obj U ⟶ V)
     (hcomm : U.obj.hom ≫ g = yoneda.map b ≫ q)
     (hflat : AlgebraicGeometry.Flat
-      ((Scheme.IdealSheafData.ofIdealTop
+      ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
           (Ideal.ofList (List.ofFn fun i => (f i).eval (op U)))).subschemeι ≫
         (BigFppfOver.toScheme B S hS).map b)) :
     IsFlat B S hS ((vanishingSubfunctor B S hS X f).ι ≫ g) := by
@@ -145,3 +147,4 @@ theorem isFlat_ι_vanishingSubfunctor_comp_of_zeroScheme (X Y : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -48,8 +48,9 @@ through `Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
@@ -75,7 +76,7 @@ abbrev FixedActionExtension
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O)))
     (c : ((Stacks.SheafOfModules.Tensor.sheafTensor
       ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj hi.I).obj F ⟶ K) : Type _ :=
-  { E : Abelian.YonedaExtension
+  { E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars (structureRingMap i)).obj K) 0 //
     (extensionActionMap hi E).val = c }
@@ -99,7 +100,7 @@ theorem isomorphic_iff_extensionClass_eq
     [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
     (E E' : FixedActionExtension hi F K c) :
     Isomorphic E E' ↔ extensionClass.{_, _, _, _, _, _, e} F K E.val = extensionClass F K E'.val :=
-  ((Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum.{e}
+  ((CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum.{e}
     (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     ((SheafOfModules.restrictScalars (structureRingMap i)).obj F)
     ((SheafOfModules.restrictScalars (structureRingMap i)).obj K)).2.1
@@ -108,7 +109,7 @@ theorem isomorphic_iff_extensionClass_eq
 
 /-- Isomorphism of extensions is an equivalence relation. -/
 theorem isomorphic_equivalence :
-    Equivalence (Isomorphic (hi := hi) (F := F) (K := K) (c := c)) where
+    _root_.Equivalence (Isomorphic (hi := hi) (F := F) (K := K) (c := c)) where
   refl E := ⟨Iso.refl _, Category.comp_id _, Category.id_comp _⟩
   symm := by
     rintro E E' ⟨φ, hf, hg⟩
@@ -135,7 +136,7 @@ abbrev FixedActionExtensionIsoClass
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O)))
     (c : ((Stacks.SheafOfModules.Tensor.sheafTensor
       ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj hi.I).obj F ⟶ K) : Type _ :=
-  Quotient (FixedActionExtension.isoSetoid (hi := hi) (F := F) (K := K) (c := c))
+  _root_.Quotient (FixedActionExtension.isoSetoid (hi := hi) (F := F) (K := K) (c := c))
 
 /-- The isomorphism classes of extensions with action `c` are in bijection with the `Ext¹_{O'}`
 classes these extensions realize (Stacks 06XV). -/
@@ -192,7 +193,7 @@ theorem exists_addTorsor_fixedActionExtensionIsoClass
   let T₀ : AddTorsor (Abelian.Ext F K 1)
       (FixedActionExtensionClass.{_, _, _, _, _, _, e} hi F K c) :=
     AddTorsor.ofAddMonoidHomTranslate (R.mapExtAddHom F K 1)
-      (Functor.mapExtAddHom_injective_of_fullyFaithful R F K) (eqv ⟦h.some⟧).val _
+      (CategoryTheory.Functor.mapExtAddHom_injective_of_fullyFaithful R F K) (eqv ⟦h.some⟧).val _
       (exists_extensionActionMap_eq_iff_exists_add_mapExtAddHom hi (eqv ⟦h.some⟧))
   -- transport along `eqv`
   let T : AddTorsor (Abelian.Ext F K 1) (FixedActionExtensionIsoClass hi F K c) :=
@@ -222,3 +223,4 @@ theorem exists_addTorsor_fixedActionExtensionIsoClass
   exact eq_comm
 
 end Deformation.ToposThickening
+end Stacks

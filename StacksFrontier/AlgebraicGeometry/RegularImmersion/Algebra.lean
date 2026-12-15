@@ -32,7 +32,7 @@ open scoped TensorProduct
 
 namespace Stacks.RingTheory.RelativeQuasiRegular
 
-open RingTheory.Sequence
+open _root_.RingTheory.Sequence
 
 universe u v
 
@@ -47,15 +47,15 @@ public theorem isRegular_fibre
     (U : Submonoid R) [IsLocalization U P]
     {r : ℕ} (f : Fin r → S)
     (hf : ∀ i, algebraMap S T (f i) ∈ IsLocalRing.maximalIdeal T)
-    (hqr : IsQuasiRegular S (List.ofFn f))
+    (hqr : Sequence.IsQuasiRegular S (List.ofFn f))
     (hflat : Module.Flat R (S ⧸ Ideal.span (Set.range f))) :
-    IsRegular (T ⧸ (IsLocalRing.maximalIdeal P).map (algebraMap P T))
+    RingTheory.Sequence.IsRegular (T ⧸ (IsLocalRing.maximalIdeal P).map (algebraMap P T))
       (List.ofFn fun i ↦ algebraMap S T (f i)) := by
   let m := IsLocalRing.maximalIdeal P
   let K := P ⧸ m
   let D := T ⧸ m.map (algebraMap P T)
   let : Field K := Ideal.Quotient.field m
-  have h0 : IsQuasiRegular (S ⊗[R] K) (List.ofFn (KoszulH1.fp (A := R) (A' := K) f)) :=
+  have h0 : Sequence.IsQuasiRegular (S ⊗[R] K) (List.ofFn (KoszulH1.fp (A := R) (A' := K) f)) :=
     (Koszul.quasiRegular_and_h1Regular_baseChange_of_quotient_flat (A := R) (A' := K) f hflat).1
       hqr
   let e₁ : (S ⊗[R] K) ≃ₐ[R] (K ⊗[R] S) := Algebra.TensorProduct.comm R S K
@@ -66,17 +66,17 @@ public theorem isRegular_fibre
   have hg : g.Flat := (show (IsScalarTower.toAlgHom R S T).Flat from
     (RingHom.flat_algebraMap_iff.mpr ‹Module.Flat S T›)).lTensor K
   have h2 := Koszul.isQuasiRegular_map_of_flat g.toRingHom hg h1
-  have h2' : IsQuasiRegular (K ⊗[R] T)
+  have h2' : Sequence.IsQuasiRegular (K ⊗[R] T)
       (List.ofFn fun i ↦ (1 : K) ⊗ₜ[R] algebraMap S T (f i)) := by
     simpa [List.map_ofFn, Function.comp_def, KoszulH1.fp, KoszulH1.inclLeft, e₁, g] using h2
   let e₂ := Koszul.localizationFiberEquiv (T := T) U m
   have h3 := Koszul.isQuasiRegular_map_of_flat e₂.symm.toRingHom
     (RingHom.Flat.of_bijective e₂.symm.bijective) h2'
-  have hqrD : IsQuasiRegular D
+  have hqrD : Sequence.IsQuasiRegular D
       (List.ofFn fun i ↦
         Ideal.Quotient.mk (m.map (algebraMap P T)) (algebraMap S T (f i))) := by
     rw [List.map_ofFn] at h3
-    change IsQuasiRegular D
+    change Sequence.IsQuasiRegular D
       (List.ofFn fun i ↦ e₂.symm ((1 : K) ⊗ₜ[R] algebraMap S T (f i))) at h3
     simpa only [e₂, Koszul.localizationFiberEquiv_symm_tmul_one] using h3
   have : IsNoetherianRing (K ⊗[R] T) := Algebra.EssFiniteType.isNoetherianRing K _
@@ -108,10 +108,10 @@ public theorem isRegular_localization_and_flat_quotients
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] [Algebra.FinitePresentation R S]
     {r : ℕ} (f : Fin r → S)
-    (hqr : IsQuasiRegular S (List.ofFn f))
+    (hqr : Sequence.IsQuasiRegular S (List.ofFn f))
     (hflat : Module.Flat R (S ⧸ Ideal.span (Set.range f)))
     (Q : Ideal S) [Q.IsPrime] (hf : ∀ i, f i ∈ Q) :
-    IsRegular (Localization.AtPrime Q)
+    RingTheory.Sequence.IsRegular (Localization.AtPrime Q)
         (List.ofFn fun i ↦ algebraMap S (Localization.AtPrime Q) (f i)) ∧
       ∀ i : ℕ, Module.Flat R
         (Localization.AtPrime Q ⧸
@@ -130,12 +130,12 @@ public theorem isRegular_localization_and_flat_quotients
     (Module.flat_iff_of_isLocalization P p.primeCompl T).mpr inferInstance
   have hreg := isRegular_fibre (P := P) (T := T) p.primeCompl f
     (fun i ↦ (IsLocalization.AtPrime.to_map_mem_maximal_iff T Q (f i)).mpr (hf i)) hqr hflat
-  have hess : (algebraMap P T).EssentiallyOfFinitePresentation :=
+  have hess : (RingHom.EssentiallyOfFinitePresentation (algebraMap P T)) :=
     Koszul.essentiallyOfFinitePresentation_localization (S := S) p.primeCompl Q.primeCompl
       (by rintro _ ⟨x, hx, rfl⟩; exact hx)
   have he (J : Ideal T) : J • (⊤ : Submodule T T) = J :=
     (Ideal.smul_eq_mul J ⊤).trans (Ideal.mul_top J)
-  have hreg' : IsRegular
+  have hreg' : RingTheory.Sequence.IsRegular
       (T ⧸ ((IsLocalRing.maximalIdeal P).map (algebraMap P T) • (⊤ : Submodule T T)))
       (List.ofFn fun i ↦ algebraMap S T (f i)) := by
     rwa [he]

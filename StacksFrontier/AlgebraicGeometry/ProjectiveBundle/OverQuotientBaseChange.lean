@@ -133,7 +133,7 @@ theorem pullbackComp_square_coherence' {T P' P Y X : Scheme.{u}} (a : T ⟶ P') 
 
 /-- The paste behind `TautologicalDatum.overQuotient_comp_projectiveBundleBaseChange`, in a bare
 category. -/
-theorem _root_.CategoryTheory.overQuotient_baseChange_paste {𝒞 : Type*} [Category 𝒞]
+theorem _root_.Stacks.CategoryTheory.overQuotient_baseChange_paste {𝒞 : Type*} [Category 𝒞]
     {F A A₁ A₂ A₃ B₁ B₂ L L' N C₂ K₁ K₂ K₃ : 𝒞} (x : F ⟶ A) (a₁ : A ⟶ A₁) (a₂ : A₁ ⟶ A₂)
     (a₃ : A₂ ⟶ A₃) (b₁ : A₃ ⟶ B₁) (b₂ : B₁ ⟶ B₂) (b₃ : B₂ ⟶ L) (α : L ⟶ L') (α' : B₂ ⟶ N)
     (υ : N ⟶ L') (c₁ : A ⟶ A) (c₂ : A ⟶ C₂) (c₂' : A₁ ⟶ K₁) (d₁ : C₂ ⟶ K₁) (d₂ : K₁ ⟶ K₂)

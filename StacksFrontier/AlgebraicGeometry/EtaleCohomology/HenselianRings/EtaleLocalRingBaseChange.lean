@@ -67,19 +67,21 @@ to the residue field itself.
 * [Stacks Project, Tag 03PS](https://stacks.math.columbia.edu/tag/03PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GeometricPoint
 
 /-- In a cartesian square, the two images in the base of a geometric point of the fibre product
 agree: the one taken through the second factor is the one taken through the first. -/
-public theorem map_eq_of_isPullback {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+public theorem map_eq_of_isPullback {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
     {g' : X' ⟶ X} {f' : X' ⟶ S'} (sq : IsPullback g' f' f g) (x' : GeometricPoint X') :
     (x'.map f').map g = (x'.map g').map f :=
   congrArg x'.map sq.w.symm
@@ -88,7 +90,7 @@ end GeometricPoint
 
 section Henselization
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
 
 /-- The identification of the residue field of the étale local ring with a separable closure
 carries the residue of a germ to the residue of its image. -/
@@ -122,9 +124,9 @@ public instance henselianLocalRing_etaleLocalRing :
 /-- The étale local ring at a geometric point is a henselization of the ordinary local ring at
 the image of that point, with its own residue field as the prescribed residue extension. -/
 public instance isHenselization_etaleLocalRing :
-    IsHenselization ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))
+    IsLocalRing.IsHenselization ↥(S.presheaf.stalk (s.hom (closedPoint s.residueField)))
       (ResidueField ↥(etaleLocalRing B S hS s)) ↥(etaleLocalRing B S hS s) :=
-  IsHenselization.of_ind_etale inferInstance
+  IsLocalRing.IsHenselization.of_ind_etale inferInstance
     (StacksDraft.indEtale_iff.mp (indEtale_etaleLocalRing B S hS s))
     ⟨RingEquiv.refl _, fun x => ResidueField.map_residue _ x⟩
 
@@ -160,7 +162,7 @@ end Henselization
 
 section Functoriality
 
-variable (B : BigEtaleSite.{u}) {X Y Z : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y Z : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (hZ : B.Contains Z) (f : X ⟶ Y) (h : Y ⟶ Z) (x : GeometricPoint X)
 
 /-- **Functoriality of the étale local ring.** The homomorphisms of étale local rings induced by
@@ -188,7 +190,7 @@ public theorem etaleLocalRingHom_comp :
         (f.stalkMap (x.hom (closedPoint x.residueField))).hom
           ((h.stalkMap ((x.map f).hom (closedPoint (x.map f).residueField))).hom r) :=
       ConcreteCategory.congr_hom
-        (Scheme.Hom.stalkMap_comp f h (x.hom (closedPoint x.residueField))) r
+        (AlgebraicGeometry.Scheme.Hom.stalkMap_comp f h (x.hom (closedPoint x.residueField))) r
     exact ((congrArg (etaleLocalRingHom B hX hY f x) c1).trans c2).trans
       (congrArg (structureSheafStalkFromLocalRing B X hX x) c3.symm)
   · refine RingHom.ext fun a => ?_
@@ -213,7 +215,7 @@ end Functoriality
 
 section BaseChange
 
-variable (B : BigEtaleSite.{u}) {X S S' X' : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) {X S S' X' : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
   (hS' : B.Contains S') {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
 
 /-- Transport of a homomorphism out of an étale local ring along an equality of geometric
@@ -255,7 +257,7 @@ public theorem etaleLocalRingHomCongr_comp {T T' : Type u} [CommRing T] [CommRin
 
 /-- The homomorphism of étale local rings induced by a morphism depends on the morphism only
 through the geometric point it is read at. -/
-public theorem etaleLocalRingHom_eq_congr {Y : Scheme.{u}} (hY : B.Contains Y)
+public theorem etaleLocalRingHom_eq_congr {Y : AlgebraicGeometry.Scheme.{u}} (hY : B.Contains Y)
     {k k' : Y ⟶ S} (hk : k = k') (y : GeometricPoint Y) :
     etaleLocalRingHom B hY hS k y =
       etaleLocalRingHomCongr B hS (congrArg y.map hk.symm)
@@ -280,23 +282,23 @@ end BaseChange
 
 section Chart
 
-variable {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+variable {X S S' X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
 
 /-- **An affine chart for a cartesian square at a point of the fibre product.** Given a
 cartesian square and a point `p` of the fibre product, there are affine opens `U` of the base,
 `V` of the first factor and `W` of the second factor, with `V` and `W` over `U`, such that the
 images of `p` lie in `V` and in `W`. -/
 public theorem exists_affineOpen_chart_of_isPullback (sq : IsPullback g' f' f g) (p : X') :
-    ∃ (U : S.Opens) (_ : IsAffineOpen U) (V : X.Opens) (_ : IsAffineOpen V)
-      (W : S'.Opens) (_ : IsAffineOpen W) (_ : V ≤ f ⁻¹ᵁ U) (_ : W ≤ g ⁻¹ᵁ U),
+    ∃ (U : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
+      (W : S'.Opens) (_ : AlgebraicGeometry.IsAffineOpen W) (_ : V ≤ f ⁻¹ᵁ U) (_ : W ≤ g ⁻¹ᵁ U),
       g' p ∈ V ∧ f' p ∈ W := by
-  obtain ⟨U, hU, hyU, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hyU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := (⊤ : S.Opens)) (x := f (g' p)) trivial
   have hyU' : g (f' p) ∈ U := by
-    simpa only [Scheme.Hom.comp_apply] using congrArg (fun q : X' ⟶ S => q p) sq.w ▸ hyU
-  obtain ⟨V, hV, hzV, hVU⟩ := exists_isAffineOpen_mem_and_subset
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q : X' ⟶ S => q p) sq.w ▸ hyU
+  obtain ⟨V, hV, hzV, hVU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := f ⁻¹ᵁ U) (x := g' p) hyU
-  obtain ⟨W, hW, hwW, hWU⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W, hW, hwW, hWU⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := g ⁻¹ᵁ U) (x := f' p) hyU'
   exact ⟨U, hU, V, hV, W, hW, hVU, hWU, hzV, hwW⟩
 
@@ -304,46 +306,46 @@ public theorem exists_affineOpen_chart_of_isPullback (sq : IsPullback g' f' f g)
 preimages of affine opens `V` of the first factor and `W` of the second factor, both lying over
 an affine open `U` of the base, is affine: it is the fibre product of `V` and `W` over `U`. -/
 public theorem isAffineOpen_of_isPullback (sq : IsPullback g' f' f g)
-    {U : S.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
-    {W : S'.Opens} (hW : IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U)
-    {U' : X'.Opens} (hU'def : U' = g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) : IsAffineOpen U' :=
-  have : IsAffine V.toScheme := hV
-  have : IsAffine W.toScheme := hW
-  have : IsAffine U.toScheme := hU
-  IsAffine.of_isPullback (Scheme.Hom.isPullback_resLE sq hWU hVU hU'def)
+    {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    {W : S'.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U)
+    {U' : X'.Opens} (hU'def : U' = g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) : AlgebraicGeometry.IsAffineOpen U' :=
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine W.toScheme := hW
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  AlgebraicGeometry.IsAffine.of_isPullback (AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq hWU hVU hU'def)
 
 /-- **The sections over an affine chart of a cartesian square form a pushout square of rings.**
 For affine opens `U` of the base, `V` of the first factor and `W` of the second factor with `V`
 and `W` over `U`, the sections over the open `g'⁻¹V ∩ f'⁻¹W` of the fibre product are the tensor
 product of the sections over `V` and over `W` above the sections over `U`. -/
 public theorem isPushout_appLE_of_isPullback_inter (sq : IsPullback g' f' f g)
-    {U : S.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
-    {W : S'.Opens} (hW : IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U)
+    {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    {W : S'.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U)
     {U' : X'.Opens} (hU'def : U' = g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) (hU'V : U' ≤ g' ⁻¹ᵁ V)
     (hU'W : U' ≤ f' ⁻¹ᵁ W) :
     IsPushout (f.appLE U V hVU) (g.appLE U W hWU) (g'.appLE V U' hU'V)
       (f'.appLE W U' hU'W) := by
-  let _ : IsAffine V.toScheme := hV
-  let _ : IsAffine W.toScheme := hW
-  let _ : IsAffine U.toScheme := hU
-  have hPB := Scheme.Hom.isPullback_resLE sq hWU hVU hU'def
-  let _ : IsAffine U'.toScheme := IsAffine.of_isPullback hPB
-  have hpush0 := isPushout_appTop_of_isPullback hPB
+  let _ : AlgebraicGeometry.IsAffine V.toScheme := hV
+  let _ : AlgebraicGeometry.IsAffine W.toScheme := hW
+  let _ : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have hPB := AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq hWU hVU hU'def
+  let _ : AlgebraicGeometry.IsAffine U'.toScheme := AlgebraicGeometry.IsAffine.of_isPullback hPB
+  have hpush0 := AlgebraicGeometry.isPushout_appTop_of_isPullback hPB
   refine IsPushout.of_iso hpush0
     U.topIso V.topIso W.topIso U'.topIso ?_ ?_ ?_ ?_
-  · exact (arrowResLEAppIso f U V hVU).hom.w.symm
-  · exact (arrowResLEAppIso g U W hWU).hom.w.symm
-  · exact (arrowResLEAppIso g' V U' hU'V).hom.w.symm
-  · exact (arrowResLEAppIso f' W U' hU'W).hom.w.symm
+  · exact (AlgebraicGeometry.arrowResLEAppIso f U V hVU).hom.w.symm
+  · exact (AlgebraicGeometry.arrowResLEAppIso g U W hWU).hom.w.symm
+  · exact (AlgebraicGeometry.arrowResLEAppIso g' V U' hU'V).hom.w.symm
+  · exact (AlgebraicGeometry.arrowResLEAppIso f' W U' hU'W).hom.w.symm
 
 /-- **An affine pushout chart for a cartesian square at a point of the fibre product.** The
 chart of `AlgebraicGeometry.exists_affineOpen_chart_of_isPullback`, together with the affineness
 of the induced open of the fibre product and the pushout square of sections over it. -/
 public theorem exists_isPushout_appLE_chart_of_isPullback (sq : IsPullback g' f' f g) (p : X') :
-    ∃ (U : S.Opens) (_ : IsAffineOpen U) (V : X.Opens) (_ : IsAffineOpen V)
-      (W : S'.Opens) (_ : IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U)
+    ∃ (U : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
+      (W : S'.Opens) (_ : AlgebraicGeometry.IsAffineOpen W) (hVU : V ≤ f ⁻¹ᵁ U) (hWU : W ≤ g ⁻¹ᵁ U)
       (hU'V : g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W ≤ g' ⁻¹ᵁ V) (hU'W : g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W ≤ f' ⁻¹ᵁ W),
-      g' p ∈ V ∧ f' p ∈ W ∧ IsAffineOpen (g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) ∧
+      g' p ∈ V ∧ f' p ∈ W ∧ AlgebraicGeometry.IsAffineOpen (g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) ∧
         IsPushout (f.appLE U V hVU) (g.appLE U W hWU)
           (g'.appLE V (g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) hU'V)
           (f'.appLE W (g' ⁻¹ᵁ V ⊓ f' ⁻¹ᵁ W) hU'W) := by
@@ -356,8 +358,8 @@ public theorem exists_isPushout_appLE_chart_of_isPullback (sq : IsPullback g' f'
 /-- The prime of the sections over the chart at a point of the fibre product contracts, along
 the structure map from the sections over the chart of the base, to the prime there at the image
 of the point. -/
-public theorem comap_primeIdealOf_appLE_comp_appLE {U : S.Opens} (hU : IsAffineOpen U)
-    {V : X.Opens} {U' : X'.Opens} (hU' : IsAffineOpen U')
+public theorem comap_primeIdealOf_appLE_comp_appLE {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {V : X.Opens} {U' : X'.Opens} (hU' : AlgebraicGeometry.IsAffineOpen U')
     (hVU : V ≤ f ⁻¹ᵁ U) (hU'V : U' ≤ g' ⁻¹ᵁ V) {p : X'} (hp : p ∈ U')
     (hyU : f (g' p) ∈ U) :
     (hU'.primeIdealOf ⟨p, hp⟩).asIdeal.comap
@@ -366,9 +368,9 @@ public theorem comap_primeIdealOf_appLE_comp_appLE {U : S.Opens} (hU : IsAffineO
   have hU'U : U' ≤ (g' ≫ f) ⁻¹ᵁ U := fun q hq => hVU (hU'V hq)
   have hAD : (g'.appLE V U' hU'V).hom.comp (f.appLE U V hVU).hom =
       ((g' ≫ f).appLE U U' hU'U).hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.Hom.appLE_comp_appLE g' f U V U' hVU hU'V)
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE g' f U V U' hVU hU'V)
   refine Eq.trans ?_ (congrArg PrimeSpectrum.asIdeal
-    (IsAffineOpen.comap_primeIdealOf_appLE U hU U' hU' hU'U hp))
+    (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU U' hU' hU'U hp))
   exact congrArg (fun φ => (hU'.primeIdealOf ⟨p, hp⟩).asIdeal.comap φ) hAD
 
 end Chart
@@ -376,3 +378,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

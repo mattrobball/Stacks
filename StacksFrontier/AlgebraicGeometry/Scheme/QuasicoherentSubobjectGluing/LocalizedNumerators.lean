@@ -31,11 +31,13 @@ extending it.
 * [Stacks Project, Tag 01PF](https://stacks.math.columbia.edu/tag/01PF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Submodule
+open scoped _root_.Submodule
 
 /-- **A finitely generated submodule whose localizations are everything.** If each localization
 `M_{g i}` of `M` at a member of a finite family `g : ι → R` is a finite `R_{g i}`-module, then some
@@ -99,7 +101,7 @@ theorem localized₀_eq_top_of_le {R : Type u} [CommRing R] {M : Type v} [AddCom
     (h : M'.localized₀ p a = ⊤) : M'.localized₀ q b = ⊤ := by
   refine eq_top_iff.mpr fun y _ => ?_
   obtain ⟨⟨x, t⟩, rfl⟩ := IsLocalizedModule.mk'_surjective q b y
-  obtain ⟨m, hm, s, hms⟩ := (h.ge (mem_top (x := a x)) :)
+  obtain ⟨m, hm, s, hms⟩ := (h.ge (_root_.Submodule.mem_top (x := a x)) :)
   -- `a m = a (s • x)`, so `(u * s) • x = u • m` in `M` for some `u ∈ p`
   have ham : a m = a ((s : R) • x) := by
     rw [map_smul]
@@ -123,3 +125,4 @@ theorem localized₀_eq_top_of_le {R : Type u} [CommRing R] {M : Type v} [AddCom
 end Submodule
 
 end
+end Stacks

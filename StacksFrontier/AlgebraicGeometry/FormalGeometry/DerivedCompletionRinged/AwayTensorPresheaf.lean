@@ -62,14 +62,16 @@ resynthesized to the wrong ones.
 * [Stacks Project, Tag 099B](https://stacks.math.columbia.edu/tag/099B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
-open IsLocalization.Away
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite AlgebraicGeometry.SheafOfModules
+open _root_.IsLocalization.Away
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
@@ -79,7 +81,7 @@ omit [HasWeakSheafify X.J CommRingCat] [X.J.WEqualsLocallyBijective AddCommGrpCa
 /-- Restriction commutes with the canonical map into the presheaf of sectionwise
 localizations. -/
 theorem awayPresheaf_map_toAwayPresheaf
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {U V : X.Cᵒᵖ} (i : U ⟶ V) (a : X.O.obj.obj U) :
     ((awayPresheaf h).map i).hom (((toAwayPresheaf h).app U).hom a) =
       ((toAwayPresheaf h).app V).hom ((X.O.obj.map i).hom a) :=
@@ -90,7 +92,7 @@ omit [HasWeakSheafify X.J CommRingCat] [X.J.WEqualsLocallyBijective AddCommGrpCa
 /-- Restriction commutes with the canonical map, read as the algebra map of the algebra
 structure the presheaf of modules of sectionwise localizations carries. -/
 theorem awayPresheaf_map_algebraMap
-    (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+    (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
     {U V : X.Cᵒᵖ} (i : U ⟶ V) (a : X.O.obj.obj U) :
     letI := ((toAwayPresheaf h).app U).hom.toAlgebra
     letI := ((toAwayPresheaf h).app V).hom.toAlgebra
@@ -98,7 +100,7 @@ theorem awayPresheaf_map_algebraMap
       algebraMap _ _ ((X.O.obj.map i).hom a) :=
   awayPresheaf_map_toAwayPresheaf X h i a
 
-variable (f g : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+variable (f g : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat] [X.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify X.J AddCommGrpCat] in
@@ -113,9 +115,9 @@ theorem awayTensorSectionIso_hom_tmul (U : X.Cᵒᵖ)
     letI := isLocalizationAway_away X f U
     letI := isLocalizationAway_away X g U
     letI := isLocalizationAway_away_mul X f g U
-    toMulLeft (globalSectionVal f U) (globalSectionVal g U) _
+    IsLocalization.Away.toMulLeft (globalSectionVal f U) (globalSectionVal g U) _
           ((awayPresheaf (mulGlobalSection X f g)).obj U) x *
-        toMulRight (globalSectionVal f U) (globalSectionVal g U) _
+        IsLocalization.Away.toMulRight (globalSectionVal f U) (globalSectionVal g U) _
           ((awayPresheaf (mulGlobalSection X f g)).obj U) y =
       (awayTensorSectionIso X f g U).hom.hom (x ⊗ₜ y) :=
   let := ((toAwayPresheaf f).app U).hom.toAlgebra
@@ -124,7 +126,7 @@ theorem awayTensorSectionIso_hom_tmul (U : X.Cᵒᵖ)
   let := isLocalizationAway_away X f U
   let := isLocalizationAway_away X g U
   let := isLocalizationAway_away_mul X f g U
-  (tensorProductAlgEquiv_tmul _ _ _ _ _ x y).symm
+  (IsLocalization.Away.tensorProductAlgEquiv_tmul _ _ _ _ _ x y).symm
 
 omit [HasWeakSheafify X.J CommRingCat] [X.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify X.J AddCommGrpCat] in
@@ -140,11 +142,11 @@ theorem awayPresheaf_map_comp_toMulLeft {U V : X.Cᵒᵖ} (i : U ⟶ V) :
     letI := isLocalizationAway_away_mul X f g U
     letI := isLocalizationAway_away X f V
     letI := isLocalizationAway_away_mul X f g V
-    (toMulLeft (globalSectionVal f V) (globalSectionVal g V) _
+    (IsLocalization.Away.toMulLeft (globalSectionVal f V) (globalSectionVal g V) _
           ((awayPresheaf (mulGlobalSection X f g)).obj V)).toRingHom.comp
         ((awayPresheaf f).map i).hom =
       ((awayPresheaf (mulGlobalSection X f g)).map i).hom.comp
-        (toMulLeft (globalSectionVal f U) (globalSectionVal g U) _
+        (IsLocalization.Away.toMulLeft (globalSectionVal f U) (globalSectionVal g U) _
           ((awayPresheaf (mulGlobalSection X f g)).obj U)).toRingHom := by
   let := ((toAwayPresheaf f).app U).hom.toAlgebra
   let := ((toAwayPresheaf (mulGlobalSection X f g)).app U).hom.toAlgebra
@@ -171,11 +173,11 @@ theorem awayPresheaf_map_comp_toMulRight {U V : X.Cᵒᵖ} (i : U ⟶ V) :
     letI := isLocalizationAway_away_mul X f g U
     letI := isLocalizationAway_away X g V
     letI := isLocalizationAway_away_mul X f g V
-    (toMulRight (globalSectionVal f V) (globalSectionVal g V) _
+    (IsLocalization.Away.toMulRight (globalSectionVal f V) (globalSectionVal g V) _
           ((awayPresheaf (mulGlobalSection X f g)).obj V)).toRingHom.comp
         ((awayPresheaf g).map i).hom =
       ((awayPresheaf (mulGlobalSection X f g)).map i).hom.comp
-        (toMulRight (globalSectionVal f U) (globalSectionVal g U) _
+        (IsLocalization.Away.toMulRight (globalSectionVal f U) (globalSectionVal g U) _
           ((awayPresheaf (mulGlobalSection X f g)).obj U)).toRingHom := by
   let := ((toAwayPresheaf g).app U).hom.toAlgebra
   let := ((toAwayPresheaf (mulGlobalSection X f g)).app U).hom.toAlgebra
@@ -230,3 +232,4 @@ def awayTensorPresheafIso :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

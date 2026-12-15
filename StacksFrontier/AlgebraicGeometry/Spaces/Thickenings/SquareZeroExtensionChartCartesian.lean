@@ -70,15 +70,17 @@ structure sheaf, and no declaration here quantifies over more than a single pair
   whose datum asks for exactly this cartesian square.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace SquareZeroExtension
 
@@ -92,8 +94,8 @@ inclusion `K_U ≤ K_V · 𝒜(U)` is
 `AlgebraicGeometry.Space.SquareZeroExtension.ker_le_map_ker_app_of_isAffine`; the reverse one
 holds over every pair of charts, being the naturality of the reduction on sections. -/
 theorem ker_app_eq_map_ker_app_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     RingHom.ker (E.π.hom.app (op U)).hom =
@@ -114,8 +116,8 @@ The two surjective parallel edges are the reductions `𝒜(V) ⟶ 𝒪_X(V)` and
 identity is `…ker_app_eq_map_ker_app_of_isAffine`; the square is then
 `AlgebraicGeometry.FormalSpace.CartesianColimit.isPushout_of_surjective_of_ker_eq`. -/
 theorem isPushout_π_app_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     IsPushout (E.π.hom.app (op V)) (E.A.obj.map h.op)
@@ -135,8 +137,8 @@ as the base change of the way `V` sits inside `Spec(𝒜(V))`.  It is
 `AlgebraicGeometry.Space.SquareZeroExtension.isPushout_π_app_of_isAffine` read through
 `AlgebraicGeometry.isPullback_SpecMap_of_isPushout`. -/
 theorem isPullback_reductionChartSpec_app_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     IsPullback ((structureSheafChartSpec B S hS X).map h)
@@ -150,3 +152,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

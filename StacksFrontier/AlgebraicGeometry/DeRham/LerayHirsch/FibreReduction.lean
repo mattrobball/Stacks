@@ -31,13 +31,14 @@ isomorphism.
   isomorphism once the classes of the `a_i` form a basis of the cohomology of every fibre.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedGlobalCupProduct Stacks.Cohomology.GlobalKunneth
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.DerivedBaseChange
 open Stacks.Cohomology.HomologyPullback Stacks.Cohomology.ResidueFieldPoint
@@ -163,3 +164,5 @@ theorem isIso_biproduct_desc_of_forall_basis [IsProper f] [Smooth f] {N : ℕ} (
 end Fibre
 
 end AlgebraicGeometry.DeRhamLerayHirsch
+end
+end Stacks

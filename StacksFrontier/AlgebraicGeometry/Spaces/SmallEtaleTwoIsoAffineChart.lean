@@ -36,27 +36,29 @@ along the inclusions of the affine charts into a surjective one.
 * [Stacks Project, Tag 04M6](https://stacks.math.columbia.edu/tag/04M6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two morphisms of schemes into an affine scheme which agree on global regular functions are
 equal.** -/
-theorem hom_ext_of_isAffine_target {W V : Scheme.{u}} [IsAffine V] (g₁ g₂ : W ⟶ V)
-    (h : Scheme.Γ.map g₁.op = Scheme.Γ.map g₂.op) : g₁ = g₂ := by
-  have : IsIso V.toSpecΓ := IsAffine.affine
+theorem hom_ext_of_isAffine_target {W V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine V] (g₁ g₂ : W ⟶ V)
+    (h : AlgebraicGeometry.Scheme.Γ.map g₁.op = AlgebraicGeometry.Scheme.Γ.map g₂.op) : g₁ = g₂ := by
+  have : IsIso V.toSpecΓ := AlgebraicGeometry.IsAffine.affine
   have hc : g₁ ≫ V.toSpecΓ = g₂ ≫ V.toSpecΓ := by
-    rw [Scheme.toSpecΓ_naturality, Scheme.toSpecΓ_naturality, ← Scheme.Γ_map_op,
-      ← Scheme.Γ_map_op, h]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_naturality, AlgebraicGeometry.Scheme.toSpecΓ_naturality, ← AlgebraicGeometry.Scheme.Γ_map_op,
+      ← AlgebraicGeometry.Scheme.Γ_map_op, h]
   exact (cancel_mono V.toSpecΓ).mp hc
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **Projection compatibility over an affine chart.** From a 2-isomorphism of the morphisms of
@@ -71,7 +73,7 @@ theorem exists_smallBaseChange_iso_projection_affine (a b : X ⟶ Y)
     letI := isContinuous_smallBaseChange B S hS b hb
     ∃ e : smallBaseChange B S hS b hb ≅ smallBaseChange B S hS a ha,
       ∀ V : SmallEtale B S hS Y.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) →
         (e.hom.app V).hom.left ≫ ha.snd V.obj.hom = hb.snd V.obj.hom := by
   let := isContinuous_smallBaseChange B S hS a ha
   let := isContinuous_smallBaseChange B S hS b hb
@@ -88,3 +90,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

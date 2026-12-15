@@ -63,13 +63,15 @@ from Tag 08AH.
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Gorensteinness of the two Gorenstein-scheme classes -/
 
@@ -80,17 +82,17 @@ Tag 0BJL identifies Gorensteinness of the strict henselization with Gorensteinne
 ring. -/
 private theorem isGorensteinLocalRing_strictHenselization {R : Type u} [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R] {K : Type u} [Field K]
-    [Algebra (ResidueField R) K] [IsSepClosure (ResidueField R) K] (T : HenselizationTower R K)
+    [Algebra (ResidueField R) K] [IsSepClosure (ResidueField R) K] (T : Stacks.IsLocalRing.HenselizationTower R K)
     (hT : IsNoetherianRing T.strictHenselization)
     (hR : Dualizing.IsGorensteinLocalRing R) :
     Dualizing.IsGorensteinLocalRing T.strictHenselization := by
   have : IsLocalHom (algebraMap R T.strictHenselization) :=
-    IsHenselization.isLocalHom (L := K)
+    Stacks.IsLocalRing.IsHenselization.isLocalHom (L := K)
   have : Module.Flat R T.strictHenselization :=
-    IsHenselization.flat (R := R) (L := K) (Rh := T.strictHenselization)
+    Stacks.IsLocalRing.IsHenselization.flat (R := R) (L := K) (Rh := T.strictHenselization)
   have hI : (maximalIdeal R).map (algebraMap R T.strictHenselization) =
       maximalIdeal T.strictHenselization :=
-    IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := T.strictHenselization)
+    Stacks.IsLocalRing.IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := T.strictHenselization)
   set I : Ideal T.strictHenselization :=
     (maximalIdeal R).map (algebraMap R T.strictHenselization)
   have : Nontrivial (T.strictHenselization ⧸ I) :=
@@ -115,15 +117,15 @@ private theorem isGorensteinLocalRing_strictHenselization {R : Type u} [CommRing
 /-- A flat morphism of locally Noetherian schemes with Gorenstein source has Gorenstein
 fibres: it is a Gorenstein morphism by Tag 0C12, and the fibres of a Gorenstein morphism are
 Gorenstein schemes by Tag 0C05. -/
-private theorem isGorenstein_fiber_of_flat_of_isGorenstein_source {Z W : Scheme.{u}} (q : Z ⟶ W)
-    (hZ : _root_.AlgebraicGeometry.IsGorenstein Z) [IsLocallyNoetherian W] [Flat q] (w : W) :
-    _root_.AlgebraicGeometry.IsGorenstein (q.fiber w) := by
+private theorem isGorenstein_fiber_of_flat_of_isGorenstein_source {Z W : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ W)
+    (hZ : AlgebraicGeometry.IsGorenstein Z) [AlgebraicGeometry.IsLocallyNoetherian W] [AlgebraicGeometry.Flat q] (w : W) :
+    AlgebraicGeometry.IsGorenstein (q.fiber w) := by
   obtain ⟨hfib, hmor⟩ := Stacks.Duality.isGorenstein_of_flat q
   exact Scheme.Hom.isGorenstein_fiber_of_isGorenstein q hfib hmor w
 
 /-- The base half of Tag 0C12 for the local ring of the target at a prescribed image point. -/
-private theorem isGorensteinLocalRing_stalk_of_map_eq {Z W : Scheme.{u}} (q : Z ⟶ W)
-    [IsLocallyNoetherian W] [Flat q] (hZ : _root_.AlgebraicGeometry.IsGorenstein Z) (z : Z)
+private theorem isGorensteinLocalRing_stalk_of_map_eq {Z W : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ W)
+    [AlgebraicGeometry.IsLocallyNoetherian W] [AlgebraicGeometry.Flat q] (hZ : AlgebraicGeometry.IsGorenstein Z) (z : Z)
     (w : W) (hzw : q z = w) :
     Dualizing.IsGorensteinLocalRing (W.presheaf.stalk w) := by
   subst hzw
@@ -131,7 +133,7 @@ private theorem isGorensteinLocalRing_stalk_of_map_eq {Z W : Scheme.{u}} (q : Z 
 
 /-! ### The morphism -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
@@ -147,11 +149,11 @@ local instance (priority := high) hasPullback_presheaf_GorensteinFlatSource
 
 /-- An étale-local property of an algebraic space holds on every étale scheme chart. -/
 private theorem property_of_etale_chart {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    {P : ObjectProperty Scheme.{u}} [P.IsLocal Scheme.etalePrecoverage]
+    {P : ObjectProperty AlgebraicGeometry.Scheme.{u}} [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
     (hF : IsAlgebraicSpace B S hS F) (hP : HasEtaleLocalProperty B S hS F P)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ F)
     (hg : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)) g) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)) g) :
     P ((BigFppfOver.toScheme B S hS).obj V) :=
   (exists_atlas_iff_forall_etale B S hS F P hF).mp hP V g hg
 
@@ -160,10 +162,10 @@ source is a Gorenstein algebraic space is a Gorenstein morphism. -/
 @[stacks 0E17 "the morphism is Gorenstein"]
 theorem isGorenstein_of_isGorenstein_source (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hG : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsGorenstein T))
     (f : X ⟶ Y) (hf : IsFlat B S hS f) :
     IsGorenstein B S hS f := by
   have key := (isGorenstein_tfae_etaleCharts B S hS hX hY f
@@ -173,20 +175,20 @@ theorem isGorenstein_of_isGorenstein_source (hX : IsAlgebraicSpace B S hS X)
   obtain ⟨U, a, h, comm, haSurjective, haEtale⟩ :=
     exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
   have hgEtale := (isEtale_iff_presheaf_of_yoneda B S hS g).mp hg
-  have hpEtale := chartSource_property B S hS (@Etale.{u})
-    Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u} f V g hgEtale
+  have hpEtale := chartSource_property B S hS (@AlgebraicGeometry.Etale.{u})
+    AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.{u} etale_isStableUnderComposition.{u} f V g hgEtale
     U a haEtale
-  have hVnoeth : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) :=
     property_of_etale_chart B S hS hY hNY V g hgEtale
-  have hUgor : _root_.AlgebraicGeometry.IsGorenstein
+  have hUgor : AlgebraicGeometry.IsGorenstein
       ((BigFppfOver.toScheme B S hS).obj U) :=
     property_of_etale_chart B S hS hX hG U (a ≫ pullback.fst f g) hpEtale
   have hpcomm : (a ≫ pullback.fst f g) ≫ f = yoneda.map h ≫ g := by
     rw [Category.assoc, pullback.condition, ← Category.assoc, comm]
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map h) :=
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) :=
     hf U V (a ≫ pullback.fst f g) g h hpEtale hgEtale hpcomm.symm
   exact (hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale
-    (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T) v hv).mpr
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsGorenstein T) v hv).mpr
     (isGorenstein_fiber_of_flat_of_isGorenstein_source
       ((BigFppfOver.toScheme B S hS).map h) hUgor v)
 
@@ -198,10 +200,10 @@ geometric point of the source is Gorenstein. -/
 @[stacks 0E17 "the target étale local rings are Gorenstein"]
 theorem isGorensteinLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
-    (hNX : HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (hNY : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    (hNX : HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (hNY : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
     (hG : HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsGorenstein T))
     (f : X ⟶ Y) (hf : IsFlat B S hS f) (x : GeometricPoint B S hS X) :
     letI : IsLocalRing (etaleLocalRing B S hS Y (geometricPointMap f x)) :=
       isLocalRing_etaleLocalRing B S hS Y hY (geometricPointMap f x)
@@ -216,14 +218,14 @@ theorem isGorensteinLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B S h
       (geometricPointMap f x)
   obtain ⟨U, V, g, hcomm, hpoint, -⟩ :=
     exists_compatible_affine_chart_square B S hS hX hY f x
-  have hUgor : _root_.AlgebraicGeometry.IsGorenstein (chartScheme U.chart) :=
+  have hUgor : AlgebraicGeometry.IsGorenstein (chartScheme U.chart) :=
     property_of_etale_chart B S hS hX hG _ U.chart.obj.hom U.chart.property
-  have hUnoeth : IsLocallyNoetherian (chartScheme U.chart) :=
+  have hUnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme U.chart) :=
     property_of_etale_chart B S hS hX hNX _ U.chart.obj.hom U.chart.property
-  have hVnoeth : IsLocallyNoetherian (chartScheme V.chart) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) :=
     property_of_etale_chart B S hS hY hNY _ V.chart.obj.hom V.chart.property
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left) := hVnoeth
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map g) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left) := hVnoeth
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g) :=
     hf U.chart.obj.left V.chart.obj.left U.chart.obj.hom V.chart.obj.hom g
       U.chart.property V.chart.property hcomm.symm
   have huv : ((BigFppfOver.toScheme B S hS).map g)
@@ -236,7 +238,7 @@ theorem isGorensteinLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B S h
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
   have hRgor : Dualizing.IsGorensteinLocalRing R :=
     isGorensteinLocalRing_stalk_of_map_eq ((BigFppfOver.toScheme B S hS).map g) hUgor _ _ huv
-  let T := henselizationTower R
+  let T := Stacks.IsLocalRing.henselizationTower R
     (separableClosure (ResidueField R) (chartGeometricPoint V).residueField)
   have hT : IsNoetherianRing T.strictHenselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization
@@ -249,3 +251,4 @@ theorem isGorensteinLocalRing_etaleLocalRing_target (hX : IsAlgebraicSpace B S h
 end AlgebraicGeometry.Space
 
 end
+end Stacks

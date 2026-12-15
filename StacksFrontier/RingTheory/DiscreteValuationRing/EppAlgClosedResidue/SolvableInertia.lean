@@ -25,6 +25,7 @@ public import StacksFrontier.RingTheory.Nagata.CompleteLocalRing
 public import StacksFrontier.RingTheory.IntegralClosure.Pi
 public import StacksFrontier.RingTheory.DiscreteValuationRing.EppAlgClosedResidue.CompleteIntegralClosure
 
+namespace Stacks
 open Stacks.DegreePExtensionLevel
 open Stacks.DiscreteValuationRing.EppLevelInduction
 
@@ -43,8 +44,9 @@ see there for the overview and references.
 universe uA uB uC uK uL uM
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe uK₁
 
@@ -687,3 +689,5 @@ theorem finiteFieldFactors_compatible
     inferInstance, inferInstance, hfin, hn, e, fun _ _ => rfl⟩
 
 end IsDiscreteValuationRing
+end
+end Stacks

@@ -27,13 +27,15 @@ first-variable naturality of [Stacks, Tag 08JB].
   with the isomorphism inverted.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] overFunctor_preservesFiniteLimits overFunctor_preservesFiniteColimits
@@ -172,3 +174,4 @@ theorem completionUnitOfComplex_comp_completionFunctorOfComplexOverIso_inv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

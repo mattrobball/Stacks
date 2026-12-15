@@ -84,15 +84,17 @@ present.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A global presentation on a slice forces the fppf sheaf condition there.**  For every
 object `T` of the big site, a sheaf of modules on the slice of `(Sch/S)_τ` at `T` which is a
@@ -102,7 +104,7 @@ which is a sheaf for the localized fppf topology on that slice. -/
 public abbrev IsSheafFppfOfHasGlobalPresentationOver (τ : SiteKind) : Prop :=
   ∀ (T : BigFppfOver B S hS)
     (M : SheafOfModules.{u} ((FibredSite.baseRingStructureSheaf B S hS τ).over T)),
-    M.HasGlobalPresentation →
+    (SheafOfModules.HasGlobalPresentation M) →
       Presheaf.IsSheaf ((topology B S hS).over T) M.val.presheaf
 
 /-- The assertion holds at `τ = fppf`, where the localized `τ`-topology on the slice *is* the
@@ -124,7 +126,7 @@ public theorem isSheafFppfOfIsQuasicoherentOnSite_of_hasGlobalPresentation (τ :
     (h : IsSheafFppfOfHasGlobalPresentationOver B S hS τ) :
     IsSheafFppfOfIsQuasicoherentOnSite B S hS τ := by
   intro M hM
-  refine Presheaf.isSheaf_of_locally_isSheaf_over_ofArrows
+  refine CategoryTheory.Presheaf.isSheaf_of_locally_isSheaf_over_ofArrows
     (K := baseOverTopology B S hS τ) M.isSheaf fun U => ?_
   obtain ⟨I, V, f, hcov, hpres⟩ := hM.locally_hasGlobalPresentation U
   exact ⟨I, V, f, hcov, fun i => h (V i) (M.over (V i)) (hpres i)⟩
@@ -150,3 +152,4 @@ public noncomputable def baseAssociatedModuleEquivalenceOnSite_of_presentation (
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

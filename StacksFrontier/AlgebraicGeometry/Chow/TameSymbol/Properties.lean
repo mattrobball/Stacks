@@ -55,7 +55,7 @@ No hypothesis beyond the source's is made: `A` is Noetherian local with `ringKru
 
 @[expose] public section
 
-open IsLocalRing AlgebraicGeometry
+open IsLocalRing _root_.Stacks.AlgebraicGeometry
 
 universe u v
 

@@ -44,7 +44,7 @@ arbitrary agreement `hT` of these two twists along the comparison of presentatio
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u w
 
@@ -187,7 +187,7 @@ theorem picardClassOf_pullback_divisorSheaf_eq_neg {P X : Scheme.{u}} (g : P ⟶
   have hO := Stacks.Divisors.isInvertible_invertibleSheaf_picard D
   have hN := Stacks.Divisors.isInvertible_negativeTwist_picard D
   have hLN := Stacks.SheafOfModules.isInvertible_schemeTensor X _ _ hO hN
-  have htriv : Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatIsSheaf
+  have htriv : Stacks.SheafOfModules.IsTrivial X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X)
       (Stacks.SheafOfModules.schemeTensor X (Stacks.Divisors.invertibleSheaf' D)
         (Stacks.Divisors.negativeTwist' D)) := by
     have := Stacks.Divisors.isTensorInvertible_negativeTwist D
@@ -216,8 +216,8 @@ and for data satisfying (A1)–(A7) the pullback to `𝐏(ℳ)` of `c₁^H(𝒪_
 `-c₁^H(𝒪_{𝐏(ℳ)}(1)) + p^*w` for some `w ∈ H^2(Z)(1)`. -/
 theorem exists_iso_bundle_exceptionalObj_c₁_of_twistIso
     {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X) [IsClosedImmersion i.hom.left]
-    {n e : ℕ} (hX : RelativeDimension X.obj.hom n)
-    (hZ : RelativeDimension Z.obj.hom e) (he : e < n)
+    {n e : ℕ} (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n)
+    (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) (he : e < n)
     (hT : ∀ {Y : Scheme.{u}} (M : Y.Modules) [M.IsQuasicoherent]
         (hqc : Stacks.SymGraded.IsQuasicoherentPieces M),
         Nonempty ((Scheme.Modules.pullback (Stacks.ProjectiveBundle.presInv M hqc)).obj
@@ -244,8 +244,8 @@ theorem exists_iso_bundle_exceptionalObj_c₁_of_twistIso
   have : Smooth (i.hom.left ≫ X.obj.hom) := by rw [Over.w i.hom]; infer_instance
   have hinv := Stacks.AlgebraicGeometry.inv_toImage_comp_eq_subschemeι i.hom.left
   have := Stacks.AlgebraicGeometry.smooth_subschemeι_comp X.obj.hom i.hom.left
-  have hV : RelativeDimension (i.hom.left.ker.subschemeι ≫ X.obj.hom) e :=
-    RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso
+  have hV : AlgebraicGeometry.RelativeDimension (i.hom.left.ker.subschemeι ≫ X.obj.hom) e :=
+    AlgebraicGeometry.RelativeDimension.of_isPullback (IsPullback.of_horiz_isIso
       (fst := inv i.hom.left.toImage) (g := 𝟙 (Spec (.of k)))
       (snd := i.hom.left.ker.subschemeι ≫ X.obj.hom) (f := Z.obj.hom)
       ⟨by rw [Category.comp_id, ← hinv, Category.assoc, Over.w i.hom]⟩) hZ
@@ -307,7 +307,7 @@ presentation of the projective bundle the axioms are stated at through
 theorem exists_iso_bundle_exceptionalObj_c₁
     {Z X : (SmoothProjectiveScheme k).FullSubcategory} (i : Z ⟶ X) [IsClosedImmersion i.hom.left]
     {n e : ℕ}
-    (hX : RelativeDimension X.obj.hom n) (hZ : RelativeDimension Z.obj.hom e) (he : e < n) :
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom n) (hZ : AlgebraicGeometry.RelativeDimension Z.obj.hom e) (he : e < n) :
     ∃ (M : Z.obj.left.Modules)
       (_ : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M
         (n - e - 1 + 1))

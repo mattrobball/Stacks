@@ -24,19 +24,21 @@ For a space over `Spec A` and `φ` its structure map, `I 𝒪_X` is
 * `AlgebraicGeometry.Space.ringHomIdealQuotientIso`: `M / (I 𝒪_X)^k M ≅ M / I^k M`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
   (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
   (φ : A →+* ↥(GlobalSectionRing
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O))))
@@ -85,8 +87,8 @@ theorem ringHomIdealMultipleFactor_ι_app (M : Modules.{u, u} B S hS X hX) (J : 
 /-- **The sections of `J M` over an affine chart are `J 𝒪(U) · M(U)`**, for quasi-coherent `M`,
 read inside `M` as the local image of the inclusion of `J M`. -/
 theorem ringHom_imageSubmodule_idealMultipleι_obj_of_isAffine (M : Modules.{u, u} B S hS X hX)
-    (hM : M.IsQuasicoherentOnSite) (J : Ideal A) (U : SmallEtale B S hS X)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X ⋙
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (J : Ideal A) (U : SmallEtale B S hS X)
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙
       BigFppfOver.toScheme B S hS).obj U)) :
     (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule
         (idealMultipleι φ M J)).obj (op U) =
@@ -130,25 +132,25 @@ theorem map_le_ringHomIdealSheaf_obj (I : Ideal A) (U : SmallEtale B S hS X) :
 
 /-- **The sections of `I 𝒪_X` over an affine chart are the extended ideal `I 𝒪(U)`.** -/
 theorem ringHomIdealSheaf_obj_of_isAffine (I : Ideal A) (U : SmallEtale B S hS X)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙
       BigFppfOver.toScheme B S hS).obj U)) :
     chartIdeal B S hS ⟨X, hX⟩ (ringHomIdealSheaf X hX φ I) U =
       Ideal.map (ringHomChartHom X hX φ U) I := by
   have h := ringHom_imageSubmodule_idealMultipleι_obj_of_isAffine (hX := hX) (φ := φ)
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedSite B S hS X hX).O))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) I U hU
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) I U hU
   change (ringHomIdealSheaf X hX φ I).obj (op U) = _
   refine h.trans ?_
   exact (Ideal.smul_eq_mul _ _).trans (Ideal.mul_top _)
 
 /-- **`I 𝒪_X` is quasi-coherent.** -/
 theorem isQuasicoherentOnSite_ringHomIdealSheaf (I : Ideal A) :
-    (ringHomIdealSheaf X hX φ I).toSheafOfModules.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (ringHomIdealSheaf X hX φ I).toSheafOfModules) :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (Stacks.SheafOfModules.ImageSubsheaf.C1573.isoImageSubmoduleOfMono
       (idealMultipleι φ (SheafOfModules.unit _) I))
-    (isQuasicoherentOnSite_idealMultiple _ _ I (SheafOfModules.isQuasicoherentOnSite_unit _))
+    (isQuasicoherentOnSite_idealMultiple _ _ I (Root.SheafOfModules.isQuasicoherentOnSite_unit _))
 
 /-- The image of an element of `I ^ k` in the ring of any chart lies in the `k`-th power of the
 sections of `I 𝒪_X`. -/
@@ -168,7 +170,7 @@ theorem ringHom_smul_idealQuotient_eq_zero (M : Modules.{u, u} B S hS X hX) (I :
     (hr : r ∈ chartIdeal B S hS ⟨X, hX⟩ (ringHomIdealSheaf X hX φ I) U ^ k)
     (y : (idealQuotient φ M (I ^ k)).val.obj (op U)) : r • y = 0 := by
   have key : ∀ (W : (smallEtaleRingedSite B S hS X hX).C) (g : W ⟶ U),
-      IsAffine (chartScheme W) →
+      AlgebraicGeometry.IsAffine (chartScheme W) →
         (idealQuotient φ M (I ^ k)).val.map g.op (r • y) =
           (idealQuotient φ M (I ^ k)).val.map g.op 0 := by
     intro W g hW
@@ -241,3 +243,4 @@ theorem smallEtaleAdicQuotientProjection_ringHomIdealQuotientIso_hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

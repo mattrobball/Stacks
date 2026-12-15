@@ -108,6 +108,7 @@ extension that is not, so the class is neither empty nor everything.
   of `Ω_{S/R}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- A ring map `R → S` is **G-unramified** if it is of finite presentation and `Ω_{S/R} = 0`
@@ -131,3 +132,4 @@ attribute [instance] Algebra.GUnramified.formallyUnramified
   Algebra.GUnramified.finitePresentation
 
 end
+end Stacks

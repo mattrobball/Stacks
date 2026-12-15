@@ -67,7 +67,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
@@ -96,8 +96,8 @@ theorem BigSite.isZero_rightDerived_sectionsOver_of_isAdequate
   let := HasDerivedCategory.standard (SheafOfModules.{u} B.structureSheaf)
   let := HasDerivedCategory.standard AddCommGrpCat.{u}
   have hFG : ∀ I : SheafOfModules.{u} B.structureSheaf, Injective I →
-      ((sheafSections B.topology AddCommGrpCat.{u}).obj (op W)).rightAcyclic
-        ((SheafOfModules.toSheaf B.structureSheaf).obj I) := by
+      (CategoryTheory.Functor.rightAcyclic ((sheafSections B.topology AddCommGrpCat.{u}).obj (op W))
+        ((SheafOfModules.toSheaf B.structureSheaf).obj I)) := by
     intro I hI
     rw [Stacks.DerivedIndexing.rightAcyclic_iff_forall_nat]
     intro n hn
@@ -109,7 +109,7 @@ theorem BigSite.isZero_rightDerived_sectionsOver_of_isAdequate
     (Stacks.Cohomology.AffineComparison.rightDerivedCollapseIso
       (SheafOfModules.toSheaf B.structureSheaf)
       ((sheafSections B.topology AddCommGrpCat.{u}).obj (op W)) hFG F
-      (Functor.rightAcyclic_of_exact _ F) q)
+      (CategoryTheory.Functor.rightAcyclic_of_exact _ F) q)
 
 /-- **[Stacks, Tag 06VM] (3) in the spelling `Stacks.Cohomology.moduleCohomology`.** The
 positive-degree cohomology over an affine object of a chosen big site of an adequate module
@@ -146,7 +146,7 @@ theorem BigSite.affineOpenHypercover_sieve₀_mem (T : B.category) :
     (B.affineOpenHypercover T).sieve₀ ∈ B.topology T := by
   refine sieve_generate_mem_topology_of_coveringMorphismProperty B _ _ (fun i => ?_)
     (fun x => ?_)
-  · exact isOpenImmersion_le_coveringMorphismProperty τ _
+  · exact AlgebraicGeometry.isOpenImmersion_le_coveringMorphismProperty τ _
       (inferInstanceAs (IsOpenImmersion (i.down.val.ι)))
   · obtain ⟨_, ⟨V, hV, rfl⟩, hx, -⟩ := T.left.obj.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ x) isOpen_univ

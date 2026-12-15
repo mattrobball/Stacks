@@ -58,15 +58,17 @@ Local injectivity and surjectivity of the sheafification unit are read off `toSh
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (W : AlgebraicSpaces B S hS)
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS W))
     (hc : ∀ (i j : ℤ) (V : (SmallEtale B S hS W.obj)ᵒᵖ) (a : (A.piece i).val.obj V)
@@ -132,7 +134,7 @@ coproduct of the pieces, and a coproduct of quasi-coherent modules on the small 
 algebraic space is quasi-coherent (Stacks 03M1, with Stacks 03DX(2) supplied
 unconditionally). -/
 theorem isQuasicoherent_gradedAlgebraSheaf (hzero : ∀ n : ℤ, n < 0 → IsZero (A.piece n))
-    (hqc : ∀ n : ℕ, (A.piece (n : ℤ)).IsQuasicoherentOnSite) :
+    (hqc : ∀ n : ℕ, (SheafOfModules.IsQuasicoherentOnSite (A.piece (n : ℤ)))) :
     (gradedAlgebraSheaf B S hS W A hc).IsQuasicoherent :=
   SheafOfModules.IsQuasicoherentOnSite.of_iso (gradedCoprodIsoUnderlyingModule B S hS W A hc hzero)
     (isQuasicoherentOnSite_coproduct_of_h03DX B S hS W.obj W.property
@@ -146,14 +148,14 @@ chart is a quasi-compact object of the small étale site, so the sections over i
 sum of the sections of the pieces (Stacks 0935), which embeds in their product over `ℕ`. -/
 theorem mk_gradedAlgebraSheaf_sections_le (hzero : ∀ n : ℤ, n < 0 → IsZero (A.piece n))
     (V : SmallEtale B S hS W.obj)
-    (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     {c : Cardinal.{u}} (hcV : ∀ n : ℕ, #((A.piece (n : ℤ)).val.obj (op V)) ≤ c) :
     #((gradedAlgebraSheaf B S hS W A hc).right.obj.obj (op V)) ≤ c ^ ℵ₀ := by
   classical
   let e := gradedCoprodIsoUnderlyingModule B S hS W A hc hzero
   have h1 : #((gradedAlgebraSheaf B S hS W A hc).right.obj.obj (op V)) =
       #((∐ fun n : ℕ => A.piece (n : ℤ)).val.obj (op V)) :=
-    (Cardinal.mk_congr ((SheafOfModules.evaluation _ (op V) ⋙
+    (Cardinal.mk_congr ((_root_.SheafOfModules.evaluation _ (op V) ⋙
       forget₂ _ AddCommGrpCat).mapIso e).addCommGroupIsoToAddEquiv.toEquiv).symm
   have hbij := Stacks.Sites.bijective_coproductSectionsMap
     (Cofan.mk _ (Sigma.ι fun n : ℕ => A.piece (n : ℤ)))
@@ -172,3 +174,4 @@ theorem mk_gradedAlgebraSheaf_sections_le (hzero : ∀ n : ℤ, n < 0 → IsZero
 end AlgebraicGeometry.Space
 
 end
+end Stacks

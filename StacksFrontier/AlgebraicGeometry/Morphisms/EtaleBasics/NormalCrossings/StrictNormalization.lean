@@ -59,7 +59,7 @@ namespace AlgebraicGeometry
 
 /-- Two distinct injections into a coproduct of schemes have disjoint ranges: a point of the
 coproduct determines the summand it comes from. -/
-public theorem disjoint_range_sigmaι_of_ne {ι : Type u} (g : ι → Scheme.{u}) {i j : ι}
+public theorem _root_.Stacks.AlgebraicGeometry.disjoint_range_sigmaι_of_ne {ι : Type u} (g : ι → Scheme.{u}) {i j : ι}
     (hij : i ≠ j) :
     Disjoint (Set.range (Sigma.ι g i).base) (Set.range (Sigma.ι g j).base) := by
   rw [Set.disjoint_left]
@@ -94,34 +94,34 @@ public theorem exists_sigmaIso_divisorNormalization_of_isStrictNormalCrossingsDi
           (componentIdeal D C).subschemeι := by
   let : IsLocallyNoetherian D.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian D.subschemeι
-  obtain ⟨e₀, he₀⟩ := D.subscheme.exists_iso_normalizationScheme_sigma_reducedComponent
-    (finite_irreducibleComponents_of_isCompact D.subscheme)
+  obtain ⟨e₀, he₀⟩ := (AlgebraicGeometry.Scheme.exists_iso_normalizationScheme_sigma_reducedComponent D.subscheme
+    (finite_irreducibleComponents_of_isCompact D.subscheme))
   have hex : ∀ C : irreducibleComponents D.subscheme,
       ∃ q : (componentIdeal D C).subscheme ≅
-          (D.subscheme.reducedComponent C).normalizationScheme
-            (D.subscheme.finite_irreducibleComponents_reducedComponent C),
-        q.hom ≫ (D.subscheme.reducedComponent C).normalization
-            (D.subscheme.finite_irreducibleComponents_reducedComponent C) ≫
-              D.subscheme.reducedComponentι C ≫ D.subschemeι =
+          (AlgebraicGeometry.Scheme.normalizationScheme ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+            ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C))),
+        q.hom ≫ (AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+            ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C))) ≫
+              (AlgebraicGeometry.Scheme.reducedComponentι D.subscheme C) ≫ D.subschemeι =
           (componentIdeal D C).subschemeι := by
     intro C
     obtain ⟨eC, heC⟩ := exists_iso_reducedComponent_componentIdealSubscheme D C
-    have : IsNormal (D.subscheme.reducedComponent C) :=
+    have : IsNormal ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C)) :=
       isNormal_reducedComponent_of_isStrictNormalCrossingsDivisor D h C
-    have : IsIso ((D.subscheme.reducedComponent C).normalization
-        (D.subscheme.finite_irreducibleComponents_reducedComponent C)) :=
-      ((D.subscheme.reducedComponent C).isIso_normalization_iff_isNormal
-        (D.subscheme.finite_irreducibleComponents_reducedComponent C)).2 inferInstance
-    refine ⟨eC.symm ≪≫ (asIso ((D.subscheme.reducedComponent C).normalization
-      (D.subscheme.finite_irreducibleComponents_reducedComponent C))).symm, ?_⟩
+    have : IsIso ((AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C)))) :=
+      ((AlgebraicGeometry.Scheme.isIso_normalization_iff_isNormal ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+        ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C)))).2 inferInstance
+    refine ⟨eC.symm ≪≫ (asIso ((AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme C))
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme C))))).symm, ?_⟩
     simp only [Iso.trans_hom, Iso.symm_hom, asIso_inv, Category.assoc, IsIso.inv_hom_id_assoc]
     rw [← heC, Iso.inv_hom_id_assoc]
   choose q hq using hex
   have heq : e₀.hom ≫ divisorNormalization D ≫ D.subschemeι =
       (Sigma.desc fun Z : irreducibleComponents D.subscheme ↦
-        (D.subscheme.reducedComponent Z).normalization
-          (D.subscheme.finite_irreducibleComponents_reducedComponent Z) ≫
-            D.subscheme.reducedComponentι Z) ≫ D.subschemeι := by
+        (AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent D.subscheme Z))
+          ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent D.subscheme Z))) ≫
+            (AlgebraicGeometry.Scheme.reducedComponentι D.subscheme Z)) ≫ D.subschemeι := by
     rw [← Category.assoc, he₀]
   refine ⟨Sigma.mapIso q ≪≫ e₀, Sigma.hom_ext _ _ fun C ↦ ?_⟩
   rw [Iso.trans_hom, Category.assoc, Sigma.ι_mapIso_hom_assoc, heq, Sigma.ι_comp_desc_assoc,

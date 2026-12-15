@@ -75,13 +75,15 @@ used inside the proof of Stacks 0EE3 and, for schemes, is one of the two definin
 * [Stacks Project, Tag 0EE3](https://stacks.math.columbia.edu/tag/0EE3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A cover-dense family of charts is cofinal among the small étale neighbourhoods.** Let
 `G` be a functor into the small étale site of an algebraic space `F` which is cover dense for
@@ -93,7 +95,7 @@ Cover density makes the sieve of morphisms factoring through the image of `G` a 
 of the chart of `N`; the point of the small étale site of Stacks 04K0 lifts `x̄` through a
 member of that sieve, and pushing the lift forward along the factorisation lands it in the
 image of `G`. -/
-theorem exists_hom_of_isCoverDense {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem exists_hom_of_isCoverDense {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {A : Type w} [Category.{v} A]
     (G : A ⥤ SmallEtale B S hS F) [G.IsCoverDense (SmallEtale.topology B S hS F)]
     (hF : IsAlgebraicSpace B S hS F) (x : GeometricPoint B S hS F)
@@ -115,10 +117,10 @@ affine, the cartesian projection `X ×_Y V → V` is surjective on global regula
 The projection is a closed immersion of schemes because `f` is a closed immersion of algebraic
 spaces, and a closed immersion with affine target is surjective on global sections
 (`AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine`). -/
-theorem surjective_snd_appTop_of_isClosedImmersion (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem surjective_snd_appTop_of_isClosedImmersion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f.hom) (V : SmallEtale B S hS Y.obj)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left)) :
     Function.Surjective
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd V.obj.hom)).appTop := by
   have := hV
@@ -138,7 +140,7 @@ pointed étale charts of `X` by cover density, Stacks 04E5, part (1), and affine
 cofinal among pointed étale charts of `Y` by Stacks 04JS, so the chart may be taken to be
 `X ×_Y V` with `V` affine; over such a `V` the projection is surjective on regular functions,
 so the function is a pullback and its germ is the image of a germ at `f(x̄)`. -/
-theorem surjective_etaleLocalRingMap_of_isClosedImmersion (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem surjective_etaleLocalRingMap_of_isClosedImmersion (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsClosedImmersion B S hS f.hom) (x : GeometricPoint B S hS X.obj) :
     Function.Surjective (etaleLocalRingMap X.property f.hom x) := by
@@ -192,13 +194,13 @@ theorem surjective_etaleLocalRingMap_of_isClosedImmersion (B : BigFppfSite.{u}) 
   -- The regular function `a`, restricted to `X ×_Y V'`, is pulled back from `V'`.
   obtain ⟨b, hb⟩ := surjective_snd_appTop_of_isClosedImmersion B S hS f hf V'.chart
     (AffineEtale.isAffine_toScheme B S hS Y.obj A₀)
-    ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       ((SmallEtale.toOver B S hS X.obj).map m.hom)).op).hom a)
-  have hb' : (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+  have hb' : (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (hf.rep.snd V'.chart.obj.hom)).op).hom b =
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         ((SmallEtale.toOver B S hS X.obj).map m.hom)).op).hom a := by
-    rw [Scheme.Γ_map_op]
+    rw [AlgebraicGeometry.Scheme.Γ_map_op]
     exact hb
   -- Its germ is the image of the germ of `b`.
   refine ⟨etaleLocalRingGerm B S hS Y.obj (geometricPointMap f.hom x) (Opposite.op V') b, ?_⟩
@@ -207,7 +209,7 @@ theorem surjective_etaleLocalRingMap_of_isClosedImmersion (B : BigFppfSite.{u}) 
   have hval := congrArg (fun φ => φ b) hsq
   refine Eq.trans hval.symm ?_
   change etaleLocalRingGerm B S hS X.obj x (Opposite.op U')
-      ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+      ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
         (hf.rep.snd V'.chart.obj.hom)).op).hom b) = r
   rw [hb']
   exact Eq.trans (congrArg (fun φ => φ a)
@@ -216,3 +218,4 @@ theorem surjective_etaleLocalRingMap_of_isClosedImmersion (B : BigFppfSite.{u}) 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

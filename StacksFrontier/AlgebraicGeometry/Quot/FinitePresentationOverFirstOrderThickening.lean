@@ -80,23 +80,25 @@ inverse image of `ℱ` and is of finite presentation with it.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- On the small étale site of an algebraic space the two renderings of Stacks 03DL (7) agree. -/
 theorem isFinitePresentation_iff_isFinitePresentationOnSite {X : AlgebraicSpaces B S hS}
     (M : Modules.{u, u} B S hS X.obj X.property) :
-    M.IsFinitePresentation ↔ M.IsFinitePresentationOnSite := by
+    M.IsFinitePresentation ↔ (SheafOfModules.IsFinitePresentationOnSite M) := by
   let (V : (smallEtaleRingedSite B S hS X.obj X.property).C) :
       HasSheafify ((smallEtaleRingedSite B S hS X.obj X.property).J.over V) AddCommGrpCat.{u} :=
     AlgebraicGeometry.SheafOfModules.hasSheafify_of_locallyBijective
@@ -104,7 +106,7 @@ theorem isFinitePresentation_iff_isFinitePresentationOnSite {X : AlgebraicSpaces
       (N : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS X.obj X.property).O).over V)) : Small.{u} N.sections :=
     SheafOfModules.small_sections_of_isTerminal Over.mkIdTerminal N
-  exact ⟨fun _ => SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M,
+  exact ⟨fun _ => Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation M,
     fun _ => Stacks.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite_of_small M⟩
 
 /-- **Stacks 08W7, (4) ⇒ (2), for the inverse image of a closed subspace.** Let `f' : X' ⟶ T'`
@@ -116,10 +118,10 @@ theorem isFinitePresentationOnSite_of_modulePullback_preimageSubspace
     (hT₀ : IsFirstOrderThickening B S hS T' T₀.val) (F' : Modules.{u, u} B S hS X'.obj X'.property)
     (hflat : AlgebraicGeometry.SheafOfModules.IsFlat
       (Deformation.ToposThickening.baseModule (smallEtaleRingedToposHom B S hS f') F'))
-    (hF : ((modulePullback B S hS
+    (hF : (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS
       (subspaceInclusion B S hS X' (preimageSubspace B S hS f' T₀))).obj
-        F').IsFinitePresentationOnSite) :
-    F'.IsFinitePresentationOnSite := by
+        F'))) :
+    (SheafOfModules.IsFinitePresentationOnSite F') := by
   have hvan := Deformation.ToposThickening.ReductionPresentation.idealRelationsVanish_of_isFlat
     (C := SmallEtale B S hS X'.obj) (J := SmallEtale.topology B S hS X'.obj) (F' := F')
     (kernelGeneratedByImage_preimageSubspace B S hS f' T₀) hflat
@@ -179,11 +181,11 @@ theorem tfae_isFinitePresentationOnSite_of_isPullback (i : X ⟶ X') (f : X ⟶ 
     (F' : Modules.{u, u} B S hS X'.obj X'.property)
     (hflat : AlgebraicGeometry.SheafOfModules.IsFlat
       (Deformation.ToposThickening.baseModule (smallEtaleRingedToposHom B S hS f') F')) :
-    List.TFAE [F'.IsQuasicoherentOnSite ∧ F'.IsFinitePresentationOnSite,
-      F'.IsFinitePresentationOnSite,
-      ((modulePullback B S hS i).obj F').IsQuasicoherentOnSite ∧
-        ((modulePullback B S hS i).obj F').IsFinitePresentationOnSite,
-      ((modulePullback B S hS i).obj F').IsFinitePresentationOnSite] := by
+    List.TFAE [(SheafOfModules.IsQuasicoherentOnSite F') ∧ (SheafOfModules.IsFinitePresentationOnSite F'),
+      (SheafOfModules.IsFinitePresentationOnSite F'),
+      (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS i).obj F')) ∧
+        (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS i).obj F')),
+      (SheafOfModules.IsFinitePresentationOnSite ((modulePullback B S hS i).obj F'))] := by
   tfae_have 1 ↔ 2 := ⟨fun h => h.2, fun h => ⟨inferInstance, h⟩⟩
   tfae_have 3 ↔ 4 := ⟨fun h => h.2, fun h => ⟨inferInstance, h⟩⟩
   tfae_have 2 → 4 := isFinitePresentationOnSite_modulePullback B S hS i F'
@@ -199,3 +201,4 @@ theorem tfae_isFinitePresentationOnSite_of_isPullback (i : X ⟶ X') (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

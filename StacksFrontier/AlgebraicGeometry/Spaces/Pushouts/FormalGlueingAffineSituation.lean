@@ -43,15 +43,17 @@ which `CategoryTheory.Subfunctor.isIso_fromPreimage_of_isIso_of_isPullback` appl
 * [Stacks Project, Tag 0AF0](https://stacks.math.columbia.edu/tag/0AF0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The represented closed immersion `yoneda.map ι` is a monomorphism of presheaves. -/
 theorem mono_yoneda_map_of_isClosedImmersion {W U : BigFppfOver B S hS} (ι : W ⟶ U)
@@ -77,7 +79,7 @@ theorem isIso_fromPreimage_range_yoneda_map {U V W W' : BigFppfOver B S hS} (φ 
       (Subfunctor.range (yoneda.map ι)).ι (yoneda.map φ) :=
     IsPullback.of_iso hY (Iso.refl _) (asIso (Subfunctor.toRange (yoneda.map ι)))
       (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp) (by simp)
-  exact Subfunctor.isIso_fromPreimage_of_isIso_of_isPullback _ _ hsq'
+  exact CategoryTheory.Subfunctor.isIso_fromPreimage_of_isIso_of_isPullback _ _ hsq'
 
 /-- **The affine instance of Stacks Situation 0AEV**, the setting of the first paragraph of the
 proof of Stacks 0AF0: `X = yoneda.obj U` and `Y = yoneda.obj V` for affine schemes `U`, `V` of
@@ -86,9 +88,9 @@ immersion of finite presentation `ι : W ⟶ U` such that some fibre product of 
 invertible first projection (in the ring picture `R/I ≅ S/IS`). -/
 noncomputable def affineFormalGlueingSituation {U V W W' : BigFppfOver B S hS} (φ : V ⟶ U)
     (ι : W ⟶ U)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    (hφ : Flat ((BigFppfOver.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hφ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map φ))
     (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
     (hιfp : AlgebraicGeometry.FinitePresentation ((BigFppfOver.toScheme B S hS).map ι))
     {q : W' ⟶ W} {g : W' ⟶ V} (hsq : IsPullback q g ι φ) [IsIso q] :
@@ -110,9 +112,9 @@ noncomputable def affineFormalGlueingSituation {U V W W' : BigFppfOver B S hS} (
 section
 
 variable {U V W W' : BigFppfOver B S hS} (φ : V ⟶ U) (ι : W ⟶ U)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    (hφ : Flat ((BigFppfOver.toScheme B S hS).map φ))
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hφ : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map φ))
     (hι : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map ι))
     (hιfp : AlgebraicGeometry.FinitePresentation ((BigFppfOver.toScheme B S hS).map ι))
     {q : W' ⟶ W} {g : W' ⟶ V} (hsq : IsPullback q g ι φ) [IsIso q]
@@ -147,3 +149,4 @@ end
 end AlgebraicGeometry.Space
 
 end
+end Stacks

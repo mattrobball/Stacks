@@ -106,7 +106,7 @@ public theorem stalkCompletionProjection_factor (n : ℕ) :
 omit [IsLocallyNoetherian X] in
 /-- `ℱ` is quasi-coherent, being coherent. -/
 public theorem isQuasicoherent_coherentModules_obj : F.obj.IsQuasicoherent := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   exact isQuasicoherent_of_isCoherent _
 
 /-- **The stalk of the projection onto the `n`-th term of the completion is surjective.** -/
@@ -120,7 +120,7 @@ public theorem surjective_stalkCompletionProjection (n : ℕ) :
 `ℐ_x^{n+1} ℱ_x`.** -/
 public theorem ker_stalkCompletionProjection (n : ℕ) :
     LinearMap.ker (stalkCompletionProjection J F x n) =
-      IdealSheafData.stalk J x ^ (n + 1) •
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj F.obj)) := by
   have hq : F.obj.IsQuasicoherent := isQuasicoherent_coherentModules_obj F
   have hinj := (bijective_stalk_eqToHom J F x n).1
@@ -191,7 +191,7 @@ public theorem surjective_limit_π_completionStalkTower (n : ℕ) :
 multiple of the limit. -/
 public theorem ker_limit_π_completionStalkTower (n : ℕ) :
     LinearMap.ker ((limit.π (completionStalkTower J F x) (op n)).hom) =
-      IdealSheafData.stalk J x ^ (n + 1) •
+      AlgebraicGeometry.IdealSheafData.stalk J x ^ (n + 1) •
         (⊤ : Submodule (X.presheaf.stalk x)
           (limit (completionStalkTower J F x) : ModuleCat.{u} (X.presheaf.stalk x))) :=
   Stacks.Coherent.moduleLimit_projection_ker _
@@ -203,7 +203,7 @@ public theorem ker_limit_π_completionStalkTower (n : ℕ) :
 limit projection to level `m` are surjective with kernel the `(m+1)`-st ideal-power multiple. -/
 public theorem bijective_reduceModIdeal_stalkToCompletionLimit (m : ℕ) :
     Function.Bijective
-      ((stalkToCompletionLimit J F x).reduceModIdeal (IdealSheafData.stalk J x ^ (m + 1))) := by
+      ((stalkToCompletionLimit J F x).reduceModIdeal (AlgebraicGeometry.IdealSheafData.stalk J x ^ (m + 1))) := by
   rw [Crystalline.bijective_reduceModIdeal_iff]
   refine ⟨fun y => ?_, fun z hz => ?_⟩
   · obtain ⟨z, hz⟩ := surjective_stalkCompletionProjection J F x m
@@ -220,7 +220,7 @@ public theorem bijective_reduceModIdeal_stalkToCompletionLimit (m : ℕ) :
 /-- **The `ℐ_x`-adic completion of the comparison map is bijective.** -/
 public theorem bijective_map_stalkToCompletionLimit :
     Function.Bijective
-      (AdicCompletion.map (IdealSheafData.stalk J x) (stalkToCompletionLimit J F x)) :=
+      (AdicCompletion.map (AlgebraicGeometry.IdealSheafData.stalk J x) (stalkToCompletionLimit J F x)) :=
   Crystalline.map_bijective_of_reduceModIdeal_eventually _ _ 1 (fun n hn => by
     cases n with
     | zero => exact absurd hn (by omega)
@@ -237,12 +237,12 @@ The identification is the `ℐ_x`-adic completion of the comparison map induced 
 `ℱ ⟶ ℱ / ℐ^{n+1} ℱ`, which is bijective because the comparison map is bijective modulo every
 positive power of `ℐ_x`. -/
 public def completedStalkCompletionFunctorEquiv :
-    AdicCompletion (IdealSheafData.stalk J x) ((stalkModuleFunctor x).obj F.obj)
+    AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk J x) ((stalkModuleFunctor x).obj F.obj)
       ≃ₗ[completedLocalRing J x] completedStalk J ((completionFunctor X J).obj F) x :=
-  (AdicCompletion.congr (IdealSheafData.stalk J x)
+  (AdicCompletion.congr (AlgebraicGeometry.IdealSheafData.stalk J x)
       ((AlgebraicGeometry.restrictScalarsStalkFunctorIso x).app F.obj).toLinearEquiv).trans
     ((LinearEquiv.ofBijective _ (bijective_map_stalkToCompletionLimit J F x)).trans
-      (AdicCompletion.congr (IdealSheafData.stalk J x)
+      (AdicCompletion.congr (AlgebraicGeometry.IdealSheafData.stalk J x)
         (formalStalkEquivModuleStalkLimit ((completionFunctor X J).obj F) x).symm))
 
 /-- **The formal stalk of the completion of a coherent module is the `ℐ_x`-adic completion of its
@@ -255,7 +255,7 @@ This is `Stacks.Algebraization.completedStalkCompletionFunctorEquiv` read on
 `ℐ_x`-adically complete (`Stacks.Algebraization.formalStalkEquivCompletedStalk`). -/
 public def formalStalkCompletionFunctorEquiv :
     formalStalk ((completionFunctor X J).obj F) x ≃ₗ[X.presheaf.stalk x]
-      AdicCompletion (IdealSheafData.stalk J x) ((stalkModuleFunctor x).obj F.obj) :=
+      AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk J x) ((stalkModuleFunctor x).obj F.obj) :=
   (formalStalkEquivCompletedStalk ((completionFunctor X J).obj F) x).trans
     (LinearEquiv.ofBijective
       ((completedStalkCompletionFunctorEquiv J F x).symm.toLinearMap.restrictScalars
@@ -268,10 +268,10 @@ omit [IsLocallyNoetherian X] in
 /-- The stalk of a coherent module is a finite `𝒪_{X,x}`-module, coherence giving finite type. -/
 public theorem finite_stalkModuleFunctor_coherentModules_obj :
     Module.Finite (X.presheaf.stalk x) ((stalkModuleFunctor x).obj F.obj) := by
-  have hcoh : _root_.SheafOfModules.IsCoherent.{u} F.obj := F.property
-  have : F.obj.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have hcoh : Root.SheafOfModules.IsCoherent.{u} F.obj := F.property
+  have : F.obj.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have h : Module.Finite (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj F.obj) :=
-    _root_.SheafOfModules.finite_stalk X.sheaf F.obj x
+    SheafOfModules.finite_stalk X.sheaf F.obj x
   exact h.equiv
     ((AlgebraicGeometry.restrictScalarsStalkFunctorIso x).app F.obj).toLinearEquiv.symm
 
@@ -287,7 +287,7 @@ public theorem completedStalkDepth_completionFunctor_eq_depth_adicCompletion
       Module.depth (Localization.AtPrime p.asIdeal)
         (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl
-          (AdicCompletion (IdealSheafData.stalk J x) ((stalkModuleFunctor x).obj F.obj))) :=
+          (AdicCompletion (AlgebraicGeometry.IdealSheafData.stalk J x) ((stalkModuleFunctor x).obj F.obj))) :=
   Module.depth_eq_depth_of_linearEquiv _
     (Module.localizedEquiv p.asIdeal.primeCompl
       (completedStalkCompletionFunctorEquiv J F x).symm)
@@ -316,7 +316,7 @@ public theorem completedStalkDepth_completionFunctor
   have : p.asIdeal.IsPrime := p.isPrime
   have := finite_stalkModuleFunctor_coherentModules_obj F x
   exact (completedStalkDepth_completionFunctor_eq_depth_adicCompletion J F x p).trans
-    (AlgebraicGeometry.depth_localized_adicCompletion (IdealSheafData.stalk J x) q p.asIdeal)
+    (AlgebraicGeometry.depth_localized_adicCompletion (AlgebraicGeometry.IdealSheafData.stalk J x) q p.asIdeal)
 
 end Stacks.Algebraization
 

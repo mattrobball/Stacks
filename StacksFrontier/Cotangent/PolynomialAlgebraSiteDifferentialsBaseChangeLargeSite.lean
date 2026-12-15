@@ -74,15 +74,17 @@ the site be read as the base-change unit on `Δ` with no comparison map
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 open Stacks.CategoryHomology
 open Stacks.PresheafOfModules.ChangeOfRings
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
@@ -185,22 +187,22 @@ Moore complexes**, in the spelling the Δ-instance of [Stacks, Tag 08RX] asks fo
 `CommAlgCat.quasiIso_mooreCochain_polynomialSiteAbelianAugmentation`, whose own input is
 [Stacks, Tag 08QI], composed with an isomorphism. -/
 theorem quasiIso_unitMap_resolutionPolynomialSiteAug :
-    QuasiIso ((alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
+    QuasiIso ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
       (unitMap' (resolutionPolynomialSiteAug A B))) := by
-  set e := (alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).mapIso
+  set e := (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).mapIso
     (asIso (unitMap' (Functor.whiskerLeft
       (standardResolutionPolynomialSiteCosimplicialObject A B).op
       (polynomialConstantSheafIso A B).inv))) with he
-  have hmap : (alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
+  have hmap : (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
         (unitMap' (resolutionPolynomialSiteAug A B)) =
-      (alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
+      (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
           (Functor.whiskerLeft (standardResolutionPolynomialSiteCosimplicialObject A B).op
             (polynomialSiteAbelianAugmentation A B)) ≫ e.hom :=
-    (congrArg (alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
+    (congrArg (AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
       (unitMap_resolutionPolynomialSiteAug_eq A B)).trans (Functor.map_comp _ _ _)
-  have harr : Arrow.mk ((alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
+  have harr : Arrow.mk ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
         (unitMap' (resolutionPolynomialSiteAug A B))) ≅
-      Arrow.mk ((alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
+      Arrow.mk ((AlgebraicTopology.alternatingFaceMapCochainComplex AddCommGrpCat.{u + 1}).map
         (Functor.whiskerLeft (standardResolutionPolynomialSiteCosimplicialObject A B).op
           (polynomialSiteAbelianAugmentation A B))) :=
     Arrow.isoMk (Iso.refl _) e.symm
@@ -334,3 +336,4 @@ end Shriek
 end CommAlgCat
 
 end
+end Stacks

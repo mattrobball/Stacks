@@ -50,15 +50,17 @@ that `AlgebraicGeometry.Space.exists_isClosedSubspace_schemeTheoreticSupport` co
 * [Stacks Project, Tag 07U1](https://stacks.math.columbia.edu/tag/07U1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0CVI, part (1), for a closed-immersion presentation of the module.** In the
 situation of Stacks 0CV6, let `i : Z ⟶ X` be a closed immersion and suppose `ℱ = i_*𝒢` for a
@@ -81,7 +83,7 @@ theorem PrePureSituation.exists_isClosedSubspace_schemeTheoreticSupport
       definingIdealSheaf B S hS P.sourceSpace
           ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩ =
         annihilatorIdealSheaf B S hS P.sourceSpace P.F :=
-  _root_.AlgebraicGeometry.Space.exists_isClosedSubspace_schemeTheoreticSupport B S hS
+  Space.exists_isClosedSubspace_schemeTheoreticSupport B S hS
     P.sourceSpace P.F P.moduleQuasicoherent
     (Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteTypeOnSite P.F P.moduleFiniteType)
 
@@ -116,3 +118,4 @@ theorem isUniversallyPureAbove_of_isProper_supportSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

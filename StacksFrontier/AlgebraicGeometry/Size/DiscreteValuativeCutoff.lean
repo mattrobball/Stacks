@@ -50,49 +50,51 @@ site is unaffected, and affine `n`-space over a scheme in the site is again in t
 * [Stacks Project, Tag 021A](https://stacks.math.columbia.edu/tag/021A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The morphism from the spectrum of the fraction field of a domain maps the generic point to
 the generic point. -/
 theorem Spec_map_algebraMap_genericPoint (A K : Type u) [CommRing A] [IsDomain A] [Field K]
     [Algebra A K] [IsFractionRing A K] :
-    Spec.map (CommRingCat.ofHom (algebraMap A K)) (genericPoint (Spec (.of K))) =
-      genericPoint (Spec (.of A)) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)) (genericPoint (AlgebraicGeometry.Spec (.of K))) =
+      genericPoint (AlgebraicGeometry.Spec (.of A)) := by
   apply PrimeSpectrum.ext
-  rw [genericPoint_eq_bot_of_affine (.of K)]
-  change Ideal.comap (algebraMap A K) (⊥ : Ideal K) = (genericPoint (Spec (.of A))).asIdeal
-  rw [genericPoint_eq_bot_of_affine (.of A)]
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of K)]
+  change Ideal.comap (algebraMap A K) (⊥ : Ideal K) = (genericPoint (AlgebraicGeometry.Spec (.of A))).asIdeal
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (.of A)]
   ext a
   simp
 
 /-- The ideal of the generic point of the spectrum of a domain is prime. -/
 instance isPrime_genericPoint_asIdeal (A : Type u) [CommRing A] [IsDomain A] :
-    (genericPoint (Spec (.of A))).asIdeal.IsPrime :=
-  (genericPoint (Spec (.of A))).isPrime
+    (genericPoint (AlgebraicGeometry.Spec (.of A))).asIdeal.IsPrime :=
+  (genericPoint (AlgebraicGeometry.Spec (.of A))).isPrime
 
 /-- The residue field of the generic point of a domain `A` is the fraction field of `A`. -/
 noncomputable def genericPointResidueFieldEquiv (A : Type u) [CommRing A] [IsDomain A] :
-    (genericPoint (Spec (.of A))).asIdeal.ResidueField ≃+* FractionRing A :=
+    (genericPoint (AlgebraicGeometry.Spec (.of A))).asIdeal.ResidueField ≃+* FractionRing A :=
   IsFractionRing.ringEquivOfRingEquiv
-    ((Ideal.quotientEquiv (genericPoint (Spec (.of A))).asIdeal ⊥ (RingEquiv.refl A)
+    ((Ideal.quotientEquiv (genericPoint (AlgebraicGeometry.Spec (.of A))).asIdeal ⊥ (RingEquiv.refl A)
       (by simp)).trans (RingEquiv.quotientBot A))
 
 /-- The morphism from the spectrum of the fraction field of a domain `A` to `Spec A` is the
 inclusion of the residue field at the generic point. -/
 theorem Spec_map_algebraMap_fractionRing (A : Type u) [CommRing A] [IsDomain A] :
-    Spec.map (CommRingCat.ofHom (algebraMap A (FractionRing A))) =
-      Spec.map (Scheme.Spec.residueFieldIso (.of A) (genericPoint (Spec (.of A))) ≪≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (FractionRing A))) =
+      AlgebraicGeometry.Spec.map (AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) (genericPoint (AlgebraicGeometry.Spec (.of A))) ≪≫
           (genericPointResidueFieldEquiv A).toCommRingCatIso).hom ≫
-        (Spec (.of A)).fromSpecResidueField _ := by
-  rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
-  simp only [← Spec.map_comp]
-  rw [Spec.map_inj]
+        (AlgebraicGeometry.Spec (.of A)).fromSpecResidueField _ := by
+  rw [← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+  simp only [← AlgebraicGeometry.Spec.map_comp]
+  rw [AlgebraicGeometry.Spec.map_inj]
   ext a
   simp only [Iso.trans_hom, ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
   change algebraMap A (FractionRing A) a = genericPointResidueFieldEquiv A (algebraMap A _ a)
@@ -103,19 +105,19 @@ theorem Spec_map_algebraMap_fractionRing (A : Type u) [CommRing A] [IsDomain A] 
 /-- A morphism `q : Spec A ⟶ Y` from the spectrum of a domain, sending the generic point to
 `f x'` with an identification of the residue field there with that of `x'` compatible with `f`,
 is the bottom of a commutative square for `f` whose top map sends the generic point to `x'`. -/
-theorem exists_spec_fractionRing_comp_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x' : X)
-    {A : Type u} [CommRing A] [IsDomain A] (q : Spec (.of A) ⟶ Y)
-    (hη : q (genericPoint (Spec (.of A))) = f x')
-    (e : (Spec (.of A)).residueField (genericPoint (Spec (.of A))) ≃+* X.residueField x')
-    (he : ∀ a, e (q.residueFieldMap (genericPoint (Spec (.of A)))
+theorem exists_spec_fractionRing_comp_eq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x' : X)
+    {A : Type u} [CommRing A] [IsDomain A] (q : AlgebraicGeometry.Spec (.of A) ⟶ Y)
+    (hη : q (genericPoint (AlgebraicGeometry.Spec (.of A))) = f x')
+    (e : (AlgebraicGeometry.Spec (.of A)).residueField (genericPoint (AlgebraicGeometry.Spec (.of A))) ≃+* X.residueField x')
+    (he : ∀ a, e (q.residueFieldMap (genericPoint (AlgebraicGeometry.Spec (.of A)))
       ((Y.residueFieldCongr hη.symm).hom a)) = (f.residueFieldMap x').hom a) :
-    ∃ i₁ : Spec (.of (FractionRing A)) ⟶ X,
-      i₁ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap A (FractionRing A))) ≫ q ∧
+    ∃ i₁ : AlgebraicGeometry.Spec (.of (FractionRing A)) ⟶ X,
+      i₁ ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A (FractionRing A))) ≫ q ∧
         i₁ (genericPoint _) = x' := by
-  let η := genericPoint (Spec (.of A))
-  let eSpecIso : (Spec (.of A)).residueField η ≅ CommRingCat.of (FractionRing A) :=
-    Scheme.Spec.residueFieldIso (.of A) η ≪≫ (genericPointResidueFieldEquiv A).toCommRingCatIso
-  let eSpec : (Spec (.of A)).residueField η ≃+* FractionRing A :=
+  let η := genericPoint (AlgebraicGeometry.Spec (.of A))
+  let eSpecIso : (AlgebraicGeometry.Spec (.of A)).residueField η ≅ CommRingCat.of (FractionRing A) :=
+    AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) η ≪≫ (genericPointResidueFieldEquiv A).toCommRingCatIso
+  let eSpec : (AlgebraicGeometry.Spec (.of A)).residueField η ≃+* FractionRing A :=
     eSpecIso.commRingCatIsoToRingEquiv
   let α : FractionRing A ≃+* X.residueField x' := eSpec.symm.trans e
   have hhom :
@@ -127,34 +129,34 @@ theorem exists_spec_fractionRing_comp_eq {X Y : Scheme.{u}} (f : X ⟶ Y) (x' : 
       eSpec (q.residueFieldMap η ((Y.residueFieldCongr hη.symm).hom a))
     rw [← he a]
     simp [α, η]
-  refine ⟨Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫ X.fromSpecResidueField x', ?_, ?_⟩
+  refine ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom) ≫ X.fromSpecResidueField x', ?_, ?_⟩
   · calc
-      _ = Spec.map (f.residueFieldMap x' ≫ CommRingCat.ofHom α.symm.toRingHom) ≫
+      _ = AlgebraicGeometry.Spec.map (f.residueFieldMap x' ≫ CommRingCat.ofHom α.symm.toRingHom) ≫
             Y.fromSpecResidueField (f x') := by
         simp only [Category.assoc,
-          ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
-          ← Spec.map_comp_assoc]
+          ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField,
+          ← AlgebraicGeometry.Spec.map_comp_assoc]
         rfl
-      _ = Spec.map
+      _ = AlgebraicGeometry.Spec.map
             ((Y.residueFieldCongr hη.symm).hom ≫ q.residueFieldMap η ≫
               eSpecIso.hom) ≫ Y.fromSpecResidueField (f x') := by rw [hhom]
-      _ = Spec.map eSpecIso.hom ≫ Spec.map (q.residueFieldMap η) ≫
-            Spec.map ((Y.residueFieldCongr hη.symm).hom) ≫
+      _ = AlgebraicGeometry.Spec.map eSpecIso.hom ≫ AlgebraicGeometry.Spec.map (q.residueFieldMap η) ≫
+            AlgebraicGeometry.Spec.map ((Y.residueFieldCongr hη.symm).hom) ≫
               Y.fromSpecResidueField (f x') := by
-        rw [Spec.map_comp_assoc, Spec.map_comp]
+        rw [AlgebraicGeometry.Spec.map_comp_assoc, AlgebraicGeometry.Spec.map_comp]
         rfl
-      _ = Spec.map eSpecIso.hom ≫ Spec.map (q.residueFieldMap η) ≫
+      _ = AlgebraicGeometry.Spec.map eSpecIso.hom ≫ AlgebraicGeometry.Spec.map (q.residueFieldMap η) ≫
             Y.fromSpecResidueField (q η) := by
-        simp only [Scheme.residueFieldCongr_fromSpecResidueField hη.symm]
+        simp only [AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField hη.symm]
         simp only [η]
-      _ = Spec.map eSpecIso.hom ≫ (Spec (.of A)).fromSpecResidueField η ≫ q := by
-        simp only [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+      _ = AlgebraicGeometry.Spec.map eSpecIso.hom ≫ (AlgebraicGeometry.Spec (.of A)).fromSpecResidueField η ≫ q := by
+        simp only [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
       _ = _ := by
         rw [← Category.assoc]
         exact congrArg (· ≫ q) (Spec_map_algebraMap_fractionRing A).symm
   · change X.fromSpecResidueField x'
-      ((Spec.map (CommRingCat.ofHom α.symm.toRingHom))
-        (genericPoint (Spec (.of (FractionRing A))))) = x'
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.symm.toRingHom))
+        (genericPoint (AlgebraicGeometry.Spec (.of (FractionRing A))))) = x'
     simp
 
 /-- If every valuative square for `f` whose valuation ring is discrete and whose two spectra
@@ -166,10 +168,10 @@ residue field of a point of a scheme in the site has spectrum in the site, so th
 ring and its fraction field are in the site too, and lifting that square and evaluating at the
 closed point produces the required point. -/
 private theorem specializingMap_of_contained_discreteValuativeCriterion
-    (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) (hX : B.Contains X)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
-    (h : ∀ D : ValuativeCommSq f, IsDiscreteValuationRing D.R →
-      B.Contains (Spec (.of D.R)) → B.Contains (Spec (.of D.K)) → D.commSq.HasLift) :
+    (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hX : B.Contains X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (h : ∀ D : AlgebraicGeometry.ValuativeCommSq f, IsDiscreteValuationRing D.R →
+      B.Contains (AlgebraicGeometry.Spec (.of D.R)) → B.Contains (AlgebraicGeometry.Spec (.of D.K)) → D.commSq.HasLift) :
     SpecializingMap f := by
   intro x' y hxy
   by_cases hne : f x' = y
@@ -177,42 +179,42 @@ private theorem specializingMap_of_contained_discreteValuativeCriterion
   let : Algebra (Y.residueField (f x')) (X.residueField x') :=
     (f.residueFieldMap x').hom.toAlgebra
   have : Algebra.EssFiniteType (Y.residueField (f x')) (X.residueField x') :=
-    RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f x')
+    RingHom.EssFiniteType.residueFieldMap (AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x')
   obtain ⟨A, _, _, hA_dvr, q, hη, hclosed, e, he⟩ :=
     exists_dvr_morphism_of_specializes_with_residueField_equiv Y hxy (Ne.symm hne)
       (X.residueField x')
   obtain ⟨i₁, hDcomm, hsource⟩ := exists_spec_fractionRing_comp_eq f x' q hη e he
-  let D : ValuativeCommSq f :=
+  let D : AlgebraicGeometry.ValuativeCommSq f :=
     { R := A
       K := FractionRing A
       i₁ := i₁
       i₂ := q
       commSq := ⟨hDcomm⟩ }
   let α : FractionRing A ≃+* X.residueField x' :=
-    ((Scheme.Spec.residueFieldIso (.of A) _ ≪≫
+    ((AlgebraicGeometry.Scheme.Spec.residueFieldIso (.of A) _ ≪≫
       (genericPointResidueFieldEquiv A).toCommRingCatIso).commRingCatIsoToRingEquiv).symm.trans e
-  have hK' : B.Contains (Spec (.of (FractionRing A))) := by
+  have hK' : B.Contains (AlgebraicGeometry.Spec (.of (FractionRing A))) := by
     have hKsite := B.residueField_spec_contains hX x'
-    change (Spec (.of (FractionRing A))).size < B.cutoff
-    change (Spec (.of (X.residueField x'))).size < B.cutoff at hKsite
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (FractionRing A)))) < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (X.residueField x')))) < B.cutoff at hKsite
     rw [Scheme.size_Spec] at hKsite ⊢
     simpa only [Cardinal.mk_congr α.toEquiv] using hKsite
-  have hA : B.Contains (Spec (.of A)) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
     Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hK'
       ((Cardinal.mk_le_of_injective (IsFractionRing.injective A (FractionRing A))).trans
         (le_max_right _ _))
   obtain ⟨l, hl₁, hl₂⟩ := h D hA_dvr hA hK'
   dsimp [D] at l hl₁ hl₂
-  let pA : Spec (.of A) := IsLocalRing.closedPoint A
+  let pA : AlgebraicGeometry.Spec (.of A) := IsLocalRing.closedPoint A
   refine ⟨l pA, ?_, ?_⟩
-  · have hgen : l (genericPoint (Spec (.of A))) = x' := by
-      simpa only [Scheme.Hom.comp_apply, Spec_map_algebraMap_genericPoint, hsource] using
-        congrArg (fun k : Spec (.of (FractionRing A)) ⟶ X => k (genericPoint _)) hl₁
+  · have hgen : l (genericPoint (AlgebraicGeometry.Spec (.of A))) = x' := by
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, Spec_map_algebraMap_genericPoint, hsource] using
+        congrArg (fun k : AlgebraicGeometry.Spec (.of (FractionRing A)) ⟶ X => k (genericPoint _)) hl₁
     change x' ⤳ l pA
     rw [← hgen]
     exact (IsLocalRing.specializes_closedPoint (R := A) _).map l.continuous
   · have hp : f (l pA) = q pA := by
-      simpa only [Scheme.Hom.comp_apply] using congrArg (fun k : Spec (.of A) ⟶ Y => k pA) hl₂
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun k : AlgebraicGeometry.Spec (.of A) ⟶ Y => k pA) hl₂
     exact hp.trans (by simpa [pA] using hclosed)
 
 /-- **The size-cutoff form of the discrete valuative criterion for universal closedness.** A
@@ -227,29 +229,29 @@ spaces over `S`, whose valuative squares live inside the site, strong enough to 
 closedness of a chart base change. -/
 @[ega "IV 18.10.20" "partial"]
 theorem universallyClosed_of_contained_discreteValuativeCriterion
-    (B : BigFppfSite.{u}) {X Y : Scheme.{u}} (f : X ⟶ Y) (hX : B.Contains X)
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsLocallyNoetherian Y]
-    (h : ∀ D : ValuativeCommSq f, IsDiscreteValuationRing D.R →
-      B.Contains (Spec (.of D.R)) → B.Contains (Spec (.of D.K)) → D.commSq.HasLift) :
-    UniversallyClosed f := by
+    (B : BigFppfSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hX : B.Contains X)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsLocallyNoetherian Y]
+    (h : ∀ D : AlgebraicGeometry.ValuativeCommSq f, IsDiscreteValuationRing D.R →
+      B.Contains (AlgebraicGeometry.Spec (.of D.R)) → B.Contains (AlgebraicGeometry.Spec (.of D.K)) → D.commSq.HasLift) :
+    AlgebraicGeometry.UniversallyClosed f := by
   refine ((universallyClosed_tfae_valuative f).out 2 1).mp fun n ↦ ?_
   let ι := ULift.{u} (Fin n)
-  let pX : AffineSpace ι X ⟶ X := AffineSpace ι X ↘ X
-  let pY : AffineSpace ι Y ⟶ Y := AffineSpace ι Y ↘ Y
-  let g := AffineSpace.map ι f
-  let pb := AffineSpace.isPullback_map (n := ι) f
-  have hlft : LocallyOfFiniteType g :=
+  let pX : AlgebraicGeometry.AffineSpace ι X ⟶ X := AlgebraicGeometry.AffineSpace ι X ↘ X
+  let pY : AlgebraicGeometry.AffineSpace ι Y ⟶ Y := AlgebraicGeometry.AffineSpace ι Y ↘ Y
+  let g := AlgebraicGeometry.AffineSpace.map ι f
+  let pb := AlgebraicGeometry.AffineSpace.isPullback_map (n := ι) f
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType g :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback pb.flip
-      (inferInstance : LocallyOfFiniteType f)
-  have : LocallyOfFinitePresentation pY := inferInstance
-  have : LocallyOfFiniteType pY := inferInstance
-  have hNoeth : IsLocallyNoetherian (AffineSpace ι Y) :=
-    LocallyOfFiniteType.isLocallyNoetherian pY
+      (inferInstance : AlgebraicGeometry.LocallyOfFiniteType f)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation pY := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType pY := inferInstance
+  have hNoeth : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.AffineSpace ι Y) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian pY
   have hmap : pX ≫ f = g ≫ pY := pb.w.symm
-  have hg : ∀ Dg : ValuativeCommSq g, IsDiscreteValuationRing Dg.R →
-      B.Contains (Spec (.of Dg.R)) → B.Contains (Spec (.of Dg.K)) → Dg.commSq.HasLift := by
+  have hg : ∀ Dg : AlgebraicGeometry.ValuativeCommSq g, IsDiscreteValuationRing Dg.R →
+      B.Contains (AlgebraicGeometry.Spec (.of Dg.R)) → B.Contains (AlgebraicGeometry.Spec (.of Dg.K)) → Dg.commSq.HasLift := by
     intro Dg hD hDR hDK
-    let Df : ValuativeCommSq f :=
+    let Df : AlgebraicGeometry.ValuativeCommSq f :=
       { R := Dg.R
         K := Dg.K
         i₁ := Dg.i₁ ≫ pX
@@ -260,19 +262,20 @@ theorem universallyClosed_of_contained_discreteValuativeCriterion
     have hlP_B : lP ≫ g = Dg.i₂ := pb.lift_fst Dg.i₂ l hl₂.symm
     have hlP_X : lP ≫ pX = l := pb.lift_snd Dg.i₂ l hl₂.symm
     have htop :
-        Spec.map (CommRingCat.ofHom (algebraMap Dg.R Dg.K)) ≫ lP = Dg.i₁ := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Dg.R Dg.K)) ≫ lP = Dg.i₁ := by
       apply pb.hom_ext
       · rw [Category.assoc, hlP_B, Dg.commSq.w]
       · rw [Category.assoc, hlP_X]
         exact hl₁
     exact ⟨⟨lP, htop, hlP_B⟩⟩
-  have hqc : QuasiCompact g :=
+  have hqc : AlgebraicGeometry.QuasiCompact g :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback pb.flip
-      (inferInstance : QuasiCompact f)
-  exact (isClosedMap_iff_specializingMap g).2
+      (inferInstance : AlgebraicGeometry.QuasiCompact f)
+  exact (AlgebraicGeometry.isClosedMap_iff_specializingMap g).2
     (specializingMap_of_contained_discreteValuativeCriterion B g
       (B.contains_affineSpace hX n) hg)
 
 end AlgebraicGeometry
 
 end
+end Stacks

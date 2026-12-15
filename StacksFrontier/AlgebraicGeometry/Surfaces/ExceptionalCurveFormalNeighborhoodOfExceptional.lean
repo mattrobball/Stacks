@@ -23,6 +23,7 @@ surjectivity hypothesis of the constructors of
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry.SemistableReduction
@@ -30,8 +31,9 @@ open AlgebraicGeometry.SemistableReduction
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 namespace ExceptionalMonomialData
 
@@ -78,3 +80,4 @@ variable (k : Type u) [Field k] {e : projectiveLineProj k ≅ D.subscheme}
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

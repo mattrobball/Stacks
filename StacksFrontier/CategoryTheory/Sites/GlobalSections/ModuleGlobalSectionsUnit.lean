@@ -146,7 +146,7 @@ def extConstantModuleSheafIsoRightDerived (n : ℕ) :
     comp_preservesFiniteLimits _ _
   ModuleSheafCohomology.extFunctorObjIsoRightDerived _ _
       (moduleGlobalSectionsCorepresentation R J) n ≪≫
-    Functor.rightDerivedCompIso _ _ n
+    CategoryTheory.Functor.rightDerivedCompIso _ _ n
 
 end Corepresentation
 

@@ -85,14 +85,14 @@ the abelian presheaf `V ↦ ⊕_{V ⟶ W} ℱ(V)`, the copower of `ℱ` by the p
 `W`. For the chaotic topology, where every presheaf is a sheaf, this is the extension by zero of
 the restriction of `ℱ` to `C/W`. -/
 abbrev extensionByZeroPresheaf (ℱ : Cᵒᵖ ⥤ AddCommGrpCat.{u}) (W : C) : Cᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  ℱ.copower (yoneda.obj W)
+  (CategoryTheory.Functor.copower ℱ (yoneda.obj W))
 
 /-- **The extension by zero of a morphism of abelian presheaves**, `j_{W!}a_W`: on the summand
 of `(j_{W!}ℱ_W)(V)` indexed by `g : V ⟶ W` it is `a` on the sections over `V`, landing in the
 summand indexed by the same `g`. -/
 abbrev extensionByZeroPresheafMap {ℱ 𝒢 : Cᵒᵖ ⥤ AddCommGrpCat.{u}} (a : ℱ ⟶ 𝒢) (W : C) :
     extensionByZeroPresheaf ℱ W ⟶ extensionByZeroPresheaf 𝒢 W :=
-  Functor.copowerMap a (𝟙 (yoneda.obj W))
+  CategoryTheory.Functor.copowerMap a (𝟙 (yoneda.obj W))
 
 /-- **A criterion for the lower shriek of the point morphism to invert a map.** On a small
 chaotic site with a point resolution `U_•`, the degree `n` left derived functor of `π_!`
@@ -120,9 +120,9 @@ abelian groups. -/
 theorem isIso_leftDerivedColimit_map_copowerProj (hU : IsPointResolution U)
     (ℱ : Cᵒᵖ ⥤ AddCommGrpCat.{u}) (W : C) (n : ℕ) :
     IsIso (((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u}).leftDerived n).map
-      (ℱ.copowerProj (yoneda.obj W))) := by
+      ((CategoryTheory.Functor.copowerProj ℱ (yoneda.obj W)))) := by
   rw [isIso_leftDerivedColimit_map_iff U hU _ n]
-  exact SimplicialObject.isIso_homologyMap_copowerProj (U.op ⋙ ℱ) n
+  exact CategoryTheory.SimplicialObject.isIso_homologyMap_copowerProj (U.op ⋙ ℱ) n
     (U.op ⋙ yoneda.obj W) (hU W)
 
 /-- Let `C` be a small category with the chaotic topology,
@@ -142,7 +142,7 @@ theorem isIso_leftDerivedColimit_map_extensionByZero (hU : IsPointResolution U)
     IsIso (((colim : (Cᵒᵖ ⥤ AddCommGrpCat.{u}) ⥤ AddCommGrpCat.{u}).leftDerived n).map
       (extensionByZeroPresheafMap a W)) := by
   rw [isIso_leftDerivedColimit_map_iff U hU _ n] at ha ⊢
-  exact SimplicialObject.isIso_homologyMap_copowerMap (Functor.whiskerLeft U.op a) n ha
+  exact CategoryTheory.SimplicialObject.isIso_homologyMap_copowerMap (Functor.whiskerLeft U.op a) n ha
     (U.op ⋙ yoneda.obj W) (hU W)
 
 end Stacks.ChaoticSite

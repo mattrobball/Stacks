@@ -61,15 +61,17 @@ is produced from `a` itself.
 * [Stacks Project, Tag 03KC](https://stacks.math.columbia.edu/tag/03KC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits
+open _root_.Cardinal _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The affine-base reduction for effective descent along surjective étale morphisms.**
 Effective descent along the surjective étale morphisms of the big fppf site of `S` may be verified
@@ -87,15 +89,15 @@ Together with
 source of the covering morphism, this is step 1 of Stacks 02W8: the reduction to a single
 faithfully flat morphism of affine schemes. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_affineBase
-    {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] [P.DescendsAlong (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)]
     (H : ∀ ⦃X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : X ⟶ Y),
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) X →
       Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y →
       ∀ ⦃a c : BigFppfOver B S hS⦄ (h : yoneda.obj a ⟶ Y) (q : c ⟶ a),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
-        Surjective ((BigFppfOver.toScheme B S hS).map q) →
-        Etale ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) →
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) →
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) →
         ∀ ⦃A : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (m : A ⟶ X) (r : A ⟶ yoneda.obj c),
           IsPullback m r f (yoneda.map q ≫ h) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r →
@@ -112,7 +114,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_affineBase
       ∃ U, y ∈ Set.range ((BigFppfOver.toScheme B S hS).map (u U)) := by
     intro y
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj a).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     exact ⟨U, by rw [hurange U]; exact hU⟩
   -- over each affine open the datum restricts, and the affine-base hypothesis applies
@@ -144,7 +146,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_affineBase
       (MorphismProperty.IsStableUnderBaseChange.of_isPullback hsqsch hqe) _ _ hdat
       (MorphismProperty.of_isPullback hbc hr)
     have _ : (pullback f (yoneda.map (u U) ≫ h)).IsRepresentable :=
-      Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
+      CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
         (pullback.snd f (yoneda.map (u U) ≫ h)) hH.rep
     -- the representing object is an open subfunctor of `X ×[Y] yoneda.obj a`
     set e := (pullback f (yoneda.map (u U) ≫ h)).reprW with he
@@ -159,10 +161,11 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_affineBase
     exact hsqR.of_iso' e (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp)
       (by simp)
   choose W pr k hpb using key
-  refine ⟨_, ((BigFppfOver.toScheme B S hS).obj a).mk_affineOpens_le_size.trans_lt
+  refine ⟨_, (AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj a)).trans_lt
       a.left.property, W, k, fun U => isOpenImmersion_of_isPullback_yoneda_map B S hS (hu U)
       (hpb U), isLocallySurjective_sigmaDesc_of_openCover B S hS hu hucov hpb⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

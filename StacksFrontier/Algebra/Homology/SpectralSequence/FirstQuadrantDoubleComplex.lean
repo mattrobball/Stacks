@@ -101,9 +101,10 @@ for a single double complex.
 * [Stacks Project, Tag 01ES](https://stacks.math.columbia.edu/tag/01ES)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -129,6 +130,7 @@ lemma spectralSequenceMap_congr {φ ψ : K ⟶ L} (h : φ = ψ)
 end FilteredComplexSpectralSequence
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -160,7 +162,7 @@ section Functoriality
 lemma spectralSequenceMap₂_id
     (K : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ))
     [K.HasTotal (ComplexShape.up ℤ)] :
-    spectralSequenceMap₂ (𝟙 K) = 𝟙 K.spectralSequence₂ :=
+    spectralSequenceMap₂ (𝟙 K) = 𝟙 (spectralSequence₂ K) :=
   (FilteredComplexSpectralSequence.spectralSequenceMap_congr
     (HomologicalComplex₂.total.map_id K (ComplexShape.up ℤ)) _
     FilteredComplexSpectralSequence.exists_id_f_le _ _).trans
@@ -190,7 +192,7 @@ presentation the naturality of the page identifications is stated for. -/
 def spectralSequence₂Functor :
     HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⥤
       CohomologicalSpectralSequence C 0 where
-  obj K := K.spectralSequence₂
+  obj K := (spectralSequence₂ K)
   map φ := spectralSequenceMap₂ φ
   map_id K := spectralSequenceMap₂_id K
   map_comp φ ψ := spectralSequenceMap₂_comp φ ψ
@@ -283,9 +285,9 @@ homotopic through a homotopy each of whose components carries the step `⨁_{j �
 filtration by the second coordinate into the corresponding step for the target. -/
 def FilteredHomotopy₂ {K L : HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)}
     [K.HasTotal (ComplexShape.up ℤ)] [L.HasTotal (ComplexShape.up ℤ)] (φ ψ : K ⟶ L) : Prop :=
-  ∃ h : Homotopy (total.map φ (ComplexShape.up ℤ)) (total.map ψ (ComplexShape.up ℤ)),
-    ∀ p i j : ℤ, (Subobject.«exists» (h.hom i j)).obj (K.stepSubobject (fun _ j => j) p i) ≤
-      L.stepSubobject (fun _ j => j) p j
+  ∃ h : Homotopy (_root_.HomologicalComplex₂.total.map φ (ComplexShape.up ℤ)) (_root_.HomologicalComplex₂.total.map ψ (ComplexShape.up ℤ)),
+    ∀ p i j : ℤ, (Subobject.«exists» (h.hom i j)).obj ((stepSubobject K (fun _ j => j) p i)) ≤
+      (stepSubobject L (fun _ j => j) p j)
 
 /-- **Homotopy invariance for the second spectral sequence of a double complex.** Filtered
 homotopic morphisms induce the same map on the pages `E_r` for `r ≥ 1`. -/
@@ -316,7 +318,7 @@ def e₂FunctorOfHomotopyClasses
       FilteredHomotopy₂ (map (f ≫ g)) (map f ≫ map g)) :
     D ⥤ E₂CohomologicalSpectralSequence C where
   obj X := (Stacks.Cohomology.CechSpectral.restrictR₀ (show (0 : ℤ) ≤ 2 by omega)).obj
-    (obj X).spectralSequence₂
+    (spectralSequence₂ (obj X))
   map f := (Stacks.Cohomology.CechSpectral.restrictR₀ (show (0 : ℤ) ≤ 2 by omega)).map
     (spectralSequenceMap₂ (map f))
   map_id X := by
@@ -368,6 +370,7 @@ end Homotopy
 end HomologicalComplex₂
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type*} [Category D]
 
@@ -377,10 +380,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C] {D : Type*} [Category D]
 turns a second-page identification carried on `ℤ × ℤ` into one carried on `ℕ × ℕ`. -/
 def natRestrictE₂Comp_pageTwoIso (F : D ⥤ E₂CohomologicalSpectralSequence C)
     (hF : ∀ X : D, IsFirstQuadrant (u := fun r => (r, 1 - r)) (F.obj X)) (p q : ℕ) :
-    natRestrictE₂Comp F hF ⋙ pageFunctor C _ 2 2 ⋙ HomologicalComplex.eval C _ (p, q) ≅
-      F ⋙ pageFunctor C _ 2 2 ⋙ HomologicalComplex.eval C _ ((p : ℤ), (q : ℤ)) :=
+    natRestrictE₂Comp F hF ⋙ SpectralSequence.pageFunctor C _ 2 2 ⋙ HomologicalComplex.eval C _ (p, q) ≅
+      F ⋙ SpectralSequence.pageFunctor C _ 2 2 ⋙ HomologicalComplex.eval C _ ((p : ℤ), (q : ℤ)) :=
   Iso.refl _
 
 end CategoryTheory.SpectralSequence
 
 end
+end Stacks

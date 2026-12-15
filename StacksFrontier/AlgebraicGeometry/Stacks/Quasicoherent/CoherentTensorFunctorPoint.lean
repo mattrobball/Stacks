@@ -29,17 +29,19 @@ uniqueness is `eq_and_exists_iso_of_iso_coherentPointPullback_of_isNoetherianSta
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Functor.LaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Functor.LaxMonoidal
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] coherentAmbientMonoidal coherentAmbientBraided coherentAmbientSymmetric
   fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric
   coherentQuasicoherentInclusionBraided
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {R : Type u} [CommRing R]
 
 /-- **Stacks 0GRR.** Let `𝒳` be a Noetherian algebraic stack with affine diagonal (over `Spec ℤ`,
@@ -56,10 +58,10 @@ braided monoidal). Then `F` comes from a unique morphism `Spec R ⟶ 𝒳`:
   a 2-arrow inducing the given isomorphism of tensor functors"]
 theorem existsUnique_coherentPointPullback_iso_of_tensorFunctor
     (h𝒳 : IsNoetherianStack.{u, w, w'} B S hS 𝒳)
-    (hΔ : Stack.IsAffineHom B (⊤_ Scheme.{u}) (contains_terminalScheme B)
-      (Stack.diagonal.{u, u, u + 1} B (⊤_ Scheme.{u}) (contains_terminalScheme B)
+    (hΔ : Stack.IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
+      (Stack.diagonal.{u, u, u + 1} B (⊤_ AlgebraicGeometry.Scheme.{u}) (contains_terminalScheme B)
         (AlgebraicStacks.viewOverIntegers B S hS (contains_terminalScheme B) 𝒳).val))
-    [IsNoetherianRing R] (hR : B.Contains (Spec (CommRingCat.of R)))
+    [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
     (F : Coh.{u, u, w} B S hS 𝒳 ⥤ FGModuleCat.{u} R) [F.Additive] [F.Braided]
     [PreservesFiniteColimits F] :
     (∃ (q : B.obj hR ⟶ B.obj hS) (x : 𝒳.val.val.obj) (hx : 𝒳.val.val.p.obj x = Over.mk q)
@@ -93,3 +95,4 @@ theorem existsUnique_coherentPointPullback_iso_of_tensorFunctor
   exact ⟨q, x, hx, E, hE⟩
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

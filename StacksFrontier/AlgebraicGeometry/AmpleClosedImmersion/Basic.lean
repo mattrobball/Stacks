@@ -29,7 +29,7 @@ uses is that a closed immersion is an affine morphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -41,7 +41,7 @@ invertible `𝒪_X`-module `L` implies ampleness of `i^* L` (one implication of 
 Neither surjectivity of `i` nor Noetherianness of `X` is used, and of `i` being a closed
 immersion only its being an affine morphism is used. -/
 theorem isAmple_modulePullback_of_surjective_isClosedImmersion {Z X : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] [Surjective i] [IsNoetherian X] (L : X.Modules)
+    [IsClosedImmersion i] [Surjective i] [AlgebraicGeometry.IsNoetherian X] (L : X.Modules)
     [IsInvertibleModule X L] (hL : IsAmple X L) :
     IsAmple Z (Stacks.AmpleLocallyClosed.pullbackModule i L) := by
   refine (isAmple_iff_forall_affine_nonvanishingOpen Z

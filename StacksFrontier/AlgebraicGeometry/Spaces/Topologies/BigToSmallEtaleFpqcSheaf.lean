@@ -52,13 +52,15 @@ sheaf condition for the finite fpqc families of affine schemes over an affine sc
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace CategoryTheory.Presieve
+open scoped _root_.CategoryTheory.Presieve
 
 variable {C : Type*} [Category C] {D : Type*} [Category D]
 
@@ -67,9 +69,9 @@ isomorphic to the restriction of a presheaf `P` on `C` along `ι : D ⥤ C`, and
 sheaf condition for a family of `D`, then `P` satisfies it for the image family. -/
 theorem isSheafFor_ofArrows_map_of_iso (ι : D ⥤ C) {P : Cᵒᵖ ⥤ Type w} {P' : Dᵒᵖ ⥤ Type w}
     (e : P' ≅ ι.op ⋙ P) {I : Type*} {Z : D} {V : I → D} (g : ∀ i, V i ⟶ Z)
-    (h : IsSheafFor P' (ofArrows V g)) :
-    IsSheafFor P (ofArrows (fun i ↦ ι.obj (V i)) (fun i ↦ ι.map (g i))) := by
-  rw [isSheafFor_arrows_iff] at h ⊢
+    (h : Presieve.IsSheafFor P' (Presieve.ofArrows V g)) :
+    Presieve.IsSheafFor P (Presieve.ofArrows (fun i ↦ ι.obj (V i)) (fun i ↦ ι.map (g i))) := by
+  rw [Presieve.isSheafFor_arrows_iff] at h ⊢
   intro x hx
   have hinv : ∀ {W W' : D} (k : W ⟶ W') (y : P.obj (op (ι.obj W'))),
       P'.map k.op (e.inv.app (op W') y) = e.inv.app (op W) (P.map (ι.map k).op y) :=
@@ -77,7 +79,7 @@ theorem isSheafFor_ofArrows_map_of_iso (ι : D ⥤ C) {P : Cᵒᵖ ⥤ Type w} {
   have hhom : ∀ {W W' : D} (k : W ⟶ W') (y : P'.obj (op W')),
       P.map (ι.map k).op (e.hom.app (op W') y) = e.hom.app (op W) (P'.map k.op y) :=
     fun k y ↦ (NatTrans.naturality_apply e.hom k.op y).symm
-  have hy : Arrows.Compatible P' g (fun i ↦ e.inv.app (op (V i)) (x i)) := by
+  have hy : Presieve.Arrows.Compatible P' g (fun i ↦ e.inv.app (op (V i)) (x i)) := by
     intro i j W gi gj hij
     rw [hinv, hinv]
     exact congrArg (e.inv.app (op W)) (hx i j (ι.obj W) (ι.map gi) (ι.map gj) (by
@@ -118,8 +120,8 @@ isomorphic ones, compatibly with the maps. -/
 theorem isSheafFor_ofArrows_iff_of_iso {P : Cᵒᵖ ⥤ Type w} {I : Type*} {Z Z' : C}
     {V V' : I → C} (g : ∀ i, V i ⟶ Z) (g' : ∀ i, V' i ⟶ Z') (e : ∀ i, V i ≅ V' i)
     (β : Z ≅ Z') (he : ∀ i, (e i).hom ≫ g' i = g i ≫ β.hom) :
-    IsSheafFor P (ofArrows V g) ↔ IsSheafFor P (ofArrows V' g') := by
-  have h : Sieve.generate (ofArrows V' g') = (Sieve.generate (ofArrows V g)).pullback β.inv := by
+    Presieve.IsSheafFor P (Presieve.ofArrows V g) ↔ Presieve.IsSheafFor P (Presieve.ofArrows V' g') := by
+  have h : Sieve.generate (Presieve.ofArrows V' g') = (Sieve.generate (Presieve.ofArrows V g)).pullback β.inv := by
     apply le_antisymm
     · rw [Sieve.generate_le_iff]
       rintro W k ⟨i⟩
@@ -130,14 +132,15 @@ theorem isSheafFor_ofArrows_iff_of_iso {P : Cᵒᵖ ⥤ Type w} {I : Type*} {Z Z
       refine ⟨_, m ≫ (e i).hom, g' i, ⟨i⟩, ?_⟩
       rw [Category.assoc, he i, ← Category.assoc, hm, Category.assoc, Iso.inv_hom_id,
         Category.comp_id]
-  rw [isSheafFor_iff_generate, isSheafFor_iff_generate (ofArrows V' g'), h,
-    isSheafFor_pullback_iff]
+  rw [Presieve.isSheafFor_iff_generate, Presieve.isSheafFor_iff_generate (Presieve.ofArrows V' g'), h,
+    Presieve.isSheafFor_pullback_iff]
 
 end CategoryTheory.Presieve
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigEtaleSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigEtaleSpaceSite S)
 
 /-! ### Étale descent -/
 
@@ -152,7 +155,7 @@ theorem isEtaleSheafOver_inverseImage (X : T.Spaces)
   change U.left = V at hbase
   subst hbase
   have hpres : (E.map (Over.forget X)).presieve₀ = G.presieve₀ :=
-    PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
+    CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb
   have hmem : Sieve.generate E.presieve₀ ∈ T.bigEtaleTopology X U := by
     rw [GrothendieckTopology.mem_over_iff]
     change Sieve.overEquiv U (Sieve.ofArrows E.X E.f) ∈ _
@@ -256,7 +259,7 @@ instance overSchemeInclusion_isContinuous :
     exact inferInstanceAs ((Over.iteratedSliceEquiv A).inverse.IsContinuous
       ((associatedBigEtaleSite T.fppfSite).topology.over A.left)
       (((associatedBigEtaleSite T.fppfSite).topology.over _).over A))
-  have h₂ := Functor.isContinuous_overPost
+  have h₂ := CategoryTheory.Functor.isContinuous_overPost
     (BigEtaleOver.topology (associatedBigEtaleSite T.fppfSite) S T.fppf_mem) T.topology
     (schemeInclusion T) A
   exact Functor.isContinuous_comp _ _ _
@@ -360,7 +363,7 @@ def schemeProjectionInverseImageIso :
       ((chartToBig T A).sheafAdjunctionContinuous (Type (u + 1))
           (SmallEtale.topology (associatedBigEtaleSite T.fppfSite) A.left.obj A.left.property)
           (T.bigEtaleTopology ((schemeInclusion T).obj A)))
-      (fun U ↦ Presieve.isInitialStructuredArrowMkOfIsIso (overSchemeInclusion T A)
+      (fun U ↦ CategoryTheory.Presieve.isInitialStructuredArrowMkOfIsIso (overSchemeInclusion T A)
         ((chartToBigIso T A).hom.app U))
 
 /-- **The inverse image `π_A⁻¹` of the algebraic space represented by `A`, through the charts.**
@@ -497,7 +500,7 @@ theorem isAffineFpqcSheafOver_inverseImage (X : T.Spaces)
   have hmem : Presieve.ofArrows (fun j ↦ schemeOverObj T A (g j))
       (fun j ↦ (Over.iteratedSliceEquiv A).functor.map
         (Over.homMk (g j) : Over.mk (g j) ⟶ Over.mk (𝟙 A))) ∈
-      (Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme (associatedBigEtaleSite T.fppfSite)
+      (AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigEtaleOver.toScheme (associatedBigEtaleSite T.fppfSite)
         A.left.obj A.left.property)) (schemeOverObj T A (𝟙 A)) := by
     rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows] at hR
     rwa [Precoverage.mem_comap_iff, Presieve.map_ofArrows]
@@ -510,10 +513,10 @@ theorem isAffineFpqcSheafOver_inverseImage (X : T.Spaces)
     (restrictionToSchemesIso T A G).symm ≪≫
       Functor.isoWhiskerLeft (overSchemeInclusion T A).op
         ((sheafToPresheaf _ _).mapIso ((bigEtaleMorphism_inverseImageIso T a').app F).symm)
-  have htr := Presieve.isSheafFor_ofArrows_map_of_iso ι e _ hsch
+  have htr := CategoryTheory.Presieve.isSheafFor_ofArrows_map_of_iso ι e _ hsch
   let β₀ : Over.mk ((schemeInclusion T).map (𝟙 A) ≫ a') ≅ Over.mk a' :=
     Over.isoMk (Iso.refl _) (by simp)
-  refine (Presieve.isSheafFor_ofArrows_iff_of_iso _ _
+  refine (CategoryTheory.Presieve.isSheafFor_ofArrows_iff_of_iso _ _
     (fun j ↦ (Over.map a').mapIso (overSchemeInclusion_schemeOverIso T A (g j)))
     ((Over.map a').mapIso (overSchemeInclusion_schemeOverIso T A (𝟙 A)) ≪≫ β₀)
     (fun j ↦ ?_)).mp htr
@@ -528,3 +531,4 @@ theorem isAffineFpqcSheafOver_inverseImage (X : T.Spaces)
 end AlgebraicGeometry.BigEtaleSpaceSite
 
 end
+end Stacks

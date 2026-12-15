@@ -29,17 +29,19 @@ partial order through a final functor finishes the proof.
 * [Stacks Project, Tag 086M](https://stacks.math.columbia.edu/tag/086M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.QcohLimits (isQuasicoherent_kernel)
 open Stacks.SheafOfModules (isFiniteType_of_iso isFinitePresentation_cokernel)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 section
 
@@ -133,7 +135,7 @@ quasi-separated scheme is a directed colimit of finitely presented modules with 
 transition maps. -/
 @[stacks 086M, ega "IV 1.7.9" "I.9.6.5 clause"]
 theorem exists_directed_colimit_finitePresentation_with_epi_maps
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (M : X.Modules) [M.IsQuasicoherent] [M.IsFiniteType] :
     ∃ (ι : Type u) (_ : PartialOrder ι) (_ : Nonempty ι) (_ : IsDirected ι (· ≤ ·))
       (F : ι ⥤ X.Modules) (_e : colimit F ≅ M),
@@ -184,3 +186,4 @@ theorem exists_directed_colimit_finitePresentation_with_epi_maps
 end AlgebraicGeometry
 
 end
+end Stacks

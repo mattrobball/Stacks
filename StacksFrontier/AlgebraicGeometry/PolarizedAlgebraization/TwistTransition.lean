@@ -104,7 +104,7 @@ private theorem pullbackComp_inv_map_unitApp (M : P₁ ⟶ P₂) (c₂ : P₂ �
     ((Scheme.Modules.pullbackComp M c₂).inv.app G ≫ (Scheme.Modules.pullback M).map F).app
         ((M ≫ c₂) ⁻¹ᵁ O) (unitApp (M ≫ c₂) G O x) =
       unitApp M H₂ (c₂ ⁻¹ᵁ O) (F.app (c₂ ⁻¹ᵁ O) (unitApp c₂ G O x)) :=
-  (congrArg _ (Scheme.Modules.pullbackComp_inv_unit M c₂ G O x)).trans
+  (congrArg _ (AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit M c₂ G O x)).trans
     (unitApp_naturality M F (c₂ ⁻¹ᵁ O) (unitApp c₂ G O x))
 
 /-- **The composite comparison through a factorization, on the inverse image of a section.** For

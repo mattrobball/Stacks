@@ -96,28 +96,28 @@ Both steps are [Stacks, Tag 0AX1]: along the residue map `𝒪_{S,s} → κ(s)`,
 because it is surjective, and then along `κ(s) → κ(x)`, which is finite because `x` is a closed
 point of `X` ([Stacks, Tag 01TF]). -/
 public theorem isNormalizedDualizingComplex_derivedHom_derivedStalk
-    (p : X ⟶ S) [IsNoetherian S] [LocallyOfFiniteType p]
+    (p : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType p]
     {ωS : DerivedCategory S.Modules} {ωX : DerivedCategory X.Modules} {x : X}
     (hx : IsClosed ({x} : Set X))
     (hωSx : Dualizing.IsNormalizedDualizingComplex.{u, 0}
-      ((derivedStalkFunctor (p x)).obj ωS))
+      ((AlgebraicGeometry.derivedStalkFunctor (p x)).obj ωS))
     (hiso : Nonempty
       ((Dualizing.derivedHom.{u, 0} (IsLocalRing.residue (X.presheaf.stalk x))).obj
-          ((derivedStalkFunctor x).obj ωX) ≅
+          ((AlgebraicGeometry.derivedStalkFunctor x).obj ωX) ≅
         (Dualizing.derivedHom.{u, 0}
             (IsLocalRing.ResidueField.map (p.stalkMap x).hom)).obj
           ((Dualizing.derivedHom.{u, 0}
               (IsLocalRing.residue (S.presheaf.stalk (p x)))).obj
-            ((derivedStalkFunctor (p x)).obj ωS)))) :
+            ((AlgebraicGeometry.derivedStalkFunctor (p x)).obj ωS)))) :
     Dualizing.IsNormalizedDualizingComplex.{u, 0}
       ((Dualizing.derivedHom.{u, 0} (IsLocalRing.residue (X.presheaf.stalk x))).obj
-        ((derivedStalkFunctor x).obj ωX)) := by
+        ((AlgebraicGeometry.derivedStalkFunctor x).obj ωX)) := by
   have hres : (IsLocalRing.residue (S.presheaf.stalk (p x))).Finite :=
     RingHom.Finite.of_surjective _ IsLocalRing.residue_surjective
   have h1 := Dualizing.isNormalizedDualizingComplex_derivedHom.{u, 0}
     (IsLocalRing.residue (S.presheaf.stalk (p x))) hres _ hωSx
   have hfin : (IsLocalRing.ResidueField.map (p.stalkMap x).hom).Finite :=
-    finite_residueField_of_isClosed p hx
+    AlgebraicGeometry.finite_residueField_of_isClosed p hx
   have h2 := Dualizing.isNormalizedDualizingComplex_derivedHom.{u, 0}
     (IsLocalRing.ResidueField.map (p.stalkMap x).hom) hfin _ h1
   obtain ⟨e⟩ := hiso

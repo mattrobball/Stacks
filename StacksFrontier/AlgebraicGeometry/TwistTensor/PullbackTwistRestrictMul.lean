@@ -80,7 +80,7 @@ open CategoryTheory MonoidalCategory AlgebraicGeometry
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (pullbackTwist toProj)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPowDegreeOpen (twist)
 open Stacks.RelativeVeryAmple (tensorModules pullbackTensorModulesIso)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf)
 
 universe v u
 

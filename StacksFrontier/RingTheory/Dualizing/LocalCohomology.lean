@@ -40,8 +40,9 @@ would only assert that the two subcategories happen to be equivalent.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory
+open _root_.CategoryTheory.Limits
 open scoped ChangeOfRings
 
 attribute [local instance] HasDerivedCategory.standard
@@ -83,7 +84,7 @@ private lemma mapDerivedAdjunction_unit_app_isIso
     IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).unit.app
       (DerivedCategory.Q.obj P)) := by
   have : IsIso (DerivedCategory.Q.map
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).unit.app P)) :=
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).unit.app P)) :=
     isIso_Q_map_mapHomologicalComplex_app adj.unit P hη
   rw [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_unit_app]
   infer_instance
@@ -100,7 +101,7 @@ private lemma mapDerivedAdjunction_counit_app_isIso
     IsIso ((CategoryTheory.Adjunction.mapDerivedCategory adj).counit.app
       (DerivedCategory.Q.obj P)) := by
   have : IsIso (DerivedCategory.Q.map
-      ((adj.mapHomologicalComplex (ComplexShape.up ℤ)).counit.app P)) :=
+      (((CategoryTheory.Adjunction.mapHomologicalComplex adj (ComplexShape.up ℤ))).counit.app P)) :=
     isIso_Q_map_mapHomologicalComplex_app adj.counit P hε
   rw [CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_counit_app]
   infer_instance
@@ -403,3 +404,4 @@ end Dualizing
 add_to_stacks 0BJC "intersection_of_zero_loci" PrimeSpectrum.zeroLocus_sup
 add_to_ega "I 1.1.2" "(iii), special case" PrimeSpectrum.zeroLocus_sup
 add_to_ega "I 1.1.5" "special case" PrimeSpectrum.zeroLocus_sup
+end Stacks

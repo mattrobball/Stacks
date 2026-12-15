@@ -140,7 +140,7 @@ end
   See the module docstring.",
   ega "IV 3.3.5" "affine case",
   ega "IV 11.3.13" "(ii) reduced, Noetherian"]
-public theorem isReduced_of_flat_of_isReduced_fiber {R : Type u} {S : Type v} [CommRing R]
+public theorem _root_.Stacks.isReduced_of_flat_of_isReduced_fiber {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
     [IsReduced R] (hfibre : ∀ (p : Ideal R) [p.IsPrime], IsReduced (p.Fiber S)) :
     IsReduced S :=

@@ -160,13 +160,15 @@ satisfied by non-trivial sheaves, every constructible abelian sheaf satisfying i
 * [Stacks Project, Tag 0DD7](https://stacks.math.columbia.edu/tag/0DD7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Torsion Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Torsion Stacks.ConstantSheaf
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -397,7 +399,7 @@ restriction of scalars along a ring isomorphism preserving module-finiteness; th
 public theorem isConstructibleModuleSheaf_int_of_uliftIntRestrictScalars (Z : B.Scheme)
     (G : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} ℤ))
     (hG : IsConstructibleModuleSheaf B Z (ULift.{u + 1} ℤ)
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
         ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).functor.obj G)) :
     IsConstructibleModuleSheaf B Z ℤ G := by
   intro U
@@ -411,11 +413,11 @@ public theorem isConstructibleModuleSheaf_int_of_uliftIntRestrictScalars (Z : B.
       (ModuleCat.moduleFinite_restrictScalars_of_ringEquiv (ULift.ringEquiv (R := ℤ)).symm M)
   · refine (sheafCompose _
       ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}.inverse).mapIso
-        ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
+        ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
           (SmallEtale.topology B Z.obj Z.property)
           (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
           ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).app G).symm ≪≫ ?_
-    exact ((Sheaf.coefficientEquivalence _
+    exact ((CategoryTheory.Sheaf.coefficientEquivalence _
       ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).unitIso.app _).symm
 
 end IntModules
@@ -462,7 +464,7 @@ abelian group killed by a positive integer is finite, which is
 public theorem isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_int (Z : B.Scheme)
     (F : Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleModuleSheaf B Z ℤ
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Z.obj Z.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F))
     (hTor : torsionSheafProperty (SmallEtale.topology B Z.obj Z.property) F) :
     IsConstructibleAbelianSheaf B Z F := by
@@ -475,7 +477,7 @@ public theorem isConstructibleAbelianSheaf_of_isConstructibleModuleSheaf_int (Z 
         (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj
         ((smallEtaleAbelianPullbackFunctor B (s.inclusion i)).obj F)) := by
     refine ObjectProperty.IsClosedUnderIsomorphisms.of_iso ?_ (hs i)
-    exact ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
+    exact ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
       (SmallEtale.topology B Z.obj Z.property)
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app F).symm
@@ -626,21 +628,21 @@ public theorem isConstructibleAbelianSheaf_pullback_iff_of_surjective
       (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} ℤ)
         (SmallEtale.topology B Y.obj Y.property)
         (SmallEtale.topology B X.obj X.property)).obj
-        ((Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
+        ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
           AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F)) :=
     isConstructibleModuleSheaf_of_iso B X ℤ
-      ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+      ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
         (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app F)
       (isConstructibleModuleSheaf_moduleCatIntEquivalence B X _ hF)
   have hulift : IsConstructibleModuleSheaf B X (ULift.{u + 1} ℤ)
       ((smallEtaleModulePullbackFunctor B (ULift.{u + 1} ℤ) f).obj
-        ((Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
+        ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
           ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).functor.obj
-          ((Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
+          ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B Y.obj Y.property)
             AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F))) :=
     isConstructibleModuleSheaf_of_iso B X (ULift.{u + 1} ℤ)
-      ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
+      ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B f)
         (SmallEtale.topology B Y.obj Y.property) (SmallEtale.topology B X.obj X.property)
         ModuleCat.restrictScalarsUliftIntEquivalence.{u + 1, u + 1}).app _)
       (isConstructibleModuleSheaf_uliftIntRestrictScalars B X _ hint)
@@ -655,3 +657,4 @@ end Descent
 end AlgebraicGeometry
 
 end
+end Stacks

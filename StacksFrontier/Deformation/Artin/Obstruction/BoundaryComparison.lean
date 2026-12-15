@@ -73,12 +73,13 @@ combined with `Eq.trans`, which compares types up to full definitional unfolding
 * [Stacks Project, Tag 07YY](https://stacks.math.columbia.edu/tag/07YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
-  CategoryTheory.Pretriangulated CategoryTheory.Preadditive NaiveCotangent HomologicalComplex
-  CochainComplex
-open ComplexShape (upIntRelNegOneZero)
+open _root_.CategoryTheory CategoryTheory.Category _root_.CategoryTheory.Limits
+  _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Preadditive NaiveCotangent _root_.HomologicalComplex
+  _root_.CochainComplex
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 namespace Deformation.Artin
 
@@ -181,7 +182,7 @@ public theorem biprod_conj_add_eq_id {X Y Z W V : ModuleCat.{u} A} (α : Z ≅ X
 split by the first projection and the second inclusion. -/
 public def boundaryComparisonSplitting₀ (e : N ⟶ Sq.X₁) :
     ((boundaryComparisonShortComplex e).map
-      (eval (ModuleCat.{u} A) (ComplexShape.up ℤ) 0)).Splitting where
+      (HomologicalComplex.eval (ModuleCat.{u} A) (ComplexShape.up ℤ) 0)).Splitting where
   r :=
     (doubleXIso₁ (boundaryComparisonDiff e) upIntRelNegOneZero
       NaiveCotangent.TwoTerm.negOne_ne_zero).hom ≫
@@ -202,7 +203,7 @@ public def boundaryComparisonSplitting₀ (e : N ⟶ Sq.X₁) :
 /-- In degree `-1` the comparison sequence is `0 → N → N`, its first term vanishing. -/
 public def boundaryComparisonSplitting₁ (e : N ⟶ Sq.X₁) :
     ((boundaryComparisonShortComplex e).map
-      (eval (ModuleCat.{u} A) (ComplexShape.up ℤ) (-1))).Splitting where
+      (HomologicalComplex.eval (ModuleCat.{u} A) (ComplexShape.up ℤ) (-1))).Splitting where
   r := 0
   s := (doubleXIso₀ (e ≫ Sq.f) upIntRelNegOneZero).hom ≫
     (doubleXIso₀ (boundaryComparisonDiff e) upIntRelNegOneZero).inv
@@ -216,7 +217,7 @@ public def boundaryComparisonSplitting₁ (e : N ⟶ Sq.X₁) :
 /-- Away from the degrees `-1` and `0` all three terms of the comparison sequence vanish. -/
 public def boundaryComparisonSplitting₂ (e : N ⟶ Sq.X₁) (n : ℤ) (h₀ : n ≠ 0) (h₁ : n ≠ -1) :
     ((boundaryComparisonShortComplex e).map
-      (eval (ModuleCat.{u} A) (ComplexShape.up ℤ) n)).Splitting where
+      (HomologicalComplex.eval (ModuleCat.{u} A) (ComplexShape.up ℤ) n)).Splitting where
   r := 0
   s := 0
   f_r := (isZero_single_obj_X (ComplexShape.up ℤ) 0 Sq.X₁ n h₀).eq_of_src _ _
@@ -226,7 +227,7 @@ public def boundaryComparisonSplitting₂ (e : N ⟶ Sq.X₁) (n : ℤ) (h₀ : 
 /-- The degreewise splittings of the comparison sequence. -/
 public def boundaryComparisonSplitting (e : N ⟶ Sq.X₁) (n : ℤ) :
     ((boundaryComparisonShortComplex e).map
-      (eval (ModuleCat.{u} A) (ComplexShape.up ℤ) n)).Splitting :=
+      (HomologicalComplex.eval (ModuleCat.{u} A) (ComplexShape.up ℤ) n)).Splitting :=
   if h₀ : n = 0 then h₀ ▸ boundaryComparisonSplitting₀ e
   else if h₁ : n = -1 then h₁ ▸ boundaryComparisonSplitting₁ e
   else boundaryComparisonSplitting₂ e n h₀ h₁
@@ -453,3 +454,4 @@ public theorem derivedTensorCohomology_map_comp_boundaryMap'
 end Deformation.Artin
 
 end
+end Stacks

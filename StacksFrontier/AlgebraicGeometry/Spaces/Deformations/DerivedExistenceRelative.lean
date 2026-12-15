@@ -40,17 +40,19 @@ transition morphism `Xₙ ⟶ Xₙ₊₁` of the underived fibre products. Relat
 * [Stacks Project, Tag 0CSY](https://stacks.math.columbia.edu/tag/0CSY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -67,7 +69,7 @@ structure RelativeDerivedExistenceSystem where
     Function.Surjective (system.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of those transition maps are locally nilpotent. -/
   transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The big fppf site in which the algebraic spaces are taken. -/
   B : BigFppfSite.{u}
   /-- The inverse-limit base `Spec A` belongs to the site. -/
@@ -128,3 +130,4 @@ structure RelativeDerivedExistenceSystem where
 end AlgebraicGeometry.Space
 
 end
+end Stacks

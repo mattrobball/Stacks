@@ -74,16 +74,18 @@ the inclusion to be a closed immersion.
 * [Stacks Project, Tag 072C](https://stacks.math.columbia.edu/tag/072C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The source of a monomorphism into a quasi-separated algebraic space is
 quasi-separated.** A monomorphism of presheaves is a quasi-separated morphism, so this is
@@ -128,18 +130,18 @@ theorem quasiSeparatedSpace_toScheme_obj (hSqs : QuasiSeparatedSpace S)
   have hqsOver : IsQuasiSeparatedOver B S hS (yoneda.obj T) :=
     isQuasiSeparatedOver_of_isAbsolutelyQuasiSeparated B S hS hZ
       (isAlgebraicSpace_yoneda B S hS T) hT
-  have hmap : QuasiSeparated ((BigFppfOver.toScheme B S hS).map m) :=
+  have hmap : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map m) :=
     (isQuasiSeparated_yoneda_map_iff B S hS m).1
       (isQuasiSeparated_of_isQuasiSeparatedOver B S hS hqsOver (yoneda.map m))
   have hEqs : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj E) := hSqs
   have _ := hmap
-  have _ : QuasiSeparated (terminal.from ((BigFppfOver.toScheme B S hS).obj E)) :=
-    (quasiSeparatedSpace_iff_quasiSeparated _).mp hEqs
+  have _ : AlgebraicGeometry.QuasiSeparated (terminal.from ((BigFppfOver.toScheme B S hS).obj E)) :=
+    (AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated _).mp hEqs
   have hcomp : (BigFppfOver.toScheme B S hS).map m ≫
       terminal.from ((BigFppfOver.toScheme B S hS).obj E) =
       terminal.from ((BigFppfOver.toScheme B S hS).obj T) :=
     terminalIsTerminal.hom_ext _ _
-  rw [quasiSeparatedSpace_iff_quasiSeparated, ← hcomp]
+  rw [AlgebraicGeometry.quasiSeparatedSpace_iff_quasiSeparated, ← hcomp]
   infer_instance
 
 variable (X : AlgebraicSpaces B S hS)
@@ -213,3 +215,4 @@ end SpacesEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

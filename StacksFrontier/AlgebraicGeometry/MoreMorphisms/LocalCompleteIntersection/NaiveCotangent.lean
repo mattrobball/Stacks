@@ -112,13 +112,15 @@ local finite presentation, are never used.
 * [Stacks Project, Lemma 36.10.7 (08EB)](https://stacks.math.columbia.edu/tag/08EB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -129,10 +131,10 @@ Finite presentation is a standing hypothesis of the source and is not used: the 
 for any flat morphism, by Stacks 069K. -/
 @[stacks 0FK3 "(1) ⇔ (2): a flat morphism of finite presentation is a local complete \
   intersection morphism iff it is syntomic"]
-theorem isLocalCompleteIntersectionMorphism_iff_syntomic {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] (_hfp : FinitePresentation f) :
+theorem isLocalCompleteIntersectionMorphism_iff_syntomic {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] (_hfp : FinitePresentation f) :
     IsLocalCompleteIntersectionMorphism f ↔ Syntomic f :=
-  ⟨fun hlci => syntomic_of_flat_of_isLocalCompleteIntersectionMorphism ‹Flat f› hlci,
+  ⟨fun hlci => syntomic_of_flat_of_isLocalCompleteIntersectionMorphism ‹AlgebraicGeometry.Flat f› hlci,
     isLocalCompleteIntersectionMorphism_of_syntomic⟩
 
 /-- **Stacks 0FK3, the implication (4) ⇒ (3).** If `NL_{X/Y}` is perfect with Tor amplitude in
@@ -147,7 +149,7 @@ arbitrary morphism of schemes. -/
 @[stacks 0FK3 "(4) ⇒ (3), which is a projection: NL_{X/Y} perfect with tor-amplitude in [-1,0] \
   has tor-amplitude in [-1,0]. Fixes which library predicates conditions (3) and (4) are read at"]
 theorem hasTorAmplitude_naiveCotangentComplex_of_isPerfect_of_hasTorAmplitude
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
       Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
@@ -160,7 +162,7 @@ theorem hasTorAmplitude_naiveCotangentComplex_of_isPerfect_of_hasTorAmplitude
 
 namespace NaiveCotangentLocalCompleteIntersection
 
-open CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AssociatedSheaf (associatedSheafFunctor)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.NaiveCotangentAffineIso (nlSelfModD)
@@ -195,9 +197,9 @@ construction `M ↦ M̃` applied degreewise and tensor sheafification along
 `R → Γ(Spec R, 𝒪)` applied degreewise are identified by Stacks 01I7 in each degree. -/
 def tildeAssociatedComplexIso (R : CommRingCat.{u})
     (K : CochainComplex (ModuleCat.{u} R) ℤ) :
-    ((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj K ≅
-      ((associatedSheafFunctor.{u, u} (Spec R).toRingedSpace
-        (Scheme.ΓSpecIso R).inv.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
+    ((AlgebraicGeometry.tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj K ≅
+      ((associatedSheafFunctor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj K :=
   HomologicalComplex.Hom.isoOfComponents
     (fun i => (tilde.associatedSheafNatIso R).app (K.X i))
     (fun i j _ => ((tilde.associatedSheafNatIso R).hom.naturality (K.d i j)).symm)
@@ -205,16 +207,16 @@ def tildeAssociatedComplexIso (R : CommRingCat.{u})
 /-- **Tensor sheafification of a complex on `Spec R` computes its derived sheafification.** -/
 def associatedComplexIsoTilde (R : CommRingCat.{u})
     (K : CochainComplex (ModuleCat.{u} R) ℤ) :
-    DerivedCategory.Q.obj (((associatedSheafFunctor.{u, u} (Spec R).toRingedSpace
-        (Scheme.ΓSpecIso R).inv.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
-      (tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj K) :=
+    DerivedCategory.Q.obj (((associatedSheafFunctor.{u, u} (AlgebraicGeometry.Spec R).toRingedSpace
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj K) ≅
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj (DerivedCategory.Q.obj K) :=
   DerivedCategory.Q.mapIso (tildeAssociatedComplexIso R K).symm ≪≫
-    ((tilde.functor R).mapDerivedCategoryFactors.app K).symm
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app K).symm
 
 /-! #### The local complete intersection condition on sections -/
 
 /-- Equal pairs of opens induce the same local complete intersection condition on sections. -/
-theorem isLocalCompleteIntersection_appLE_congr {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isLocalCompleteIntersection_appLE_congr {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {U U' : Y.Opens} {V V' : X.Opens} (hU : U' = U) (hV : V' = V)
     {e : V ≤ f ⁻¹ᵁ U} {e' : V' ≤ f ⁻¹ᵁ U'}
     (h : RingHom.IsLocalCompleteIntersection (f.appLE U' V' e').hom) :
@@ -225,31 +227,31 @@ theorem isLocalCompleteIntersection_appLE_congr {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- The local complete intersection condition on the global sections of a restriction `f|_V^U` is
 the same condition on the sections of `f` over the pair `U`, `V`. -/
-theorem isLocalCompleteIntersection_appLE_of_appTop {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isLocalCompleteIntersection_appLE_of_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
     (h : RingHom.IsLocalCompleteIntersection ((f.resLE U V hVU).appTop.hom)) :
     RingHom.IsLocalCompleteIntersection ((f.appLE U V hVU).hom) := by
-  rw [Scheme.Hom.appTop, ← Scheme.Hom.appLE_eq_app] at h
+  rw [AlgebraicGeometry.Scheme.Hom.appTop, ← AlgebraicGeometry.Scheme.Hom.appLE_eq_app] at h
   have h1 : RingHom.IsLocalCompleteIntersection
       ((f.resLE U V hVU).appLE ⊤ ⊤ le_top).hom :=
     isLocalCompleteIntersection_appLE_congr _ rfl (by simp) h
-  rw [Scheme.Hom.resLE_appLE f hVU ⊤ ⊤ le_top] at h1
+  rw [AlgebraicGeometry.Scheme.Hom.resLE_appLE f hVU ⊤ ⊤ le_top] at h1
   exact isLocalCompleteIntersection_appLE_congr f U.ι_image_top V.ι_image_top h1
 
 /-- **A local complete intersection morphism is one on sections over affine opens.** -/
-theorem isLocalCompleteIntersection_appLE {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isLocalCompleteIntersection_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsLocalCompleteIntersectionMorphism f) {U : Y.Opens} {V : X.Opens}
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) (hVU : V ≤ f ⁻¹ᵁ U) :
     RingHom.IsLocalCompleteIntersection ((f.appLE U V hVU).hom) := by
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
   exact isLocalCompleteIntersection_appLE_of_appTop f hVU
     ((isLocalCompleteIntersectionMorphism_iff_appTop _).mp
-      (_root_.AlgebraicGeometry.isLocalCompleteIntersectionMorphism_resLE f hf U V hVU))
+      (isLocalCompleteIntersectionMorphism_resLE f hf U V hVU))
 
 /-! #### The affine-local computation -/
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens} (hVU : V ≤ f ⁻¹ᵁ U)
 
 /-- **`NL_{Γ(X, V)/Γ(Y, U)}`** as a two-term complex of `Γ(X, V)`-modules in degrees `-1` and
 `0`, the algebra structure being the restriction `f.appLE U V` of `f`. -/
@@ -289,27 +291,27 @@ open `U` of `Y`.
 The restriction is `NL_{Γ(X, V)/Γ(Y, U)}`-tilde on `V` by Stacks 0D0I, tensor sheafification on
 `V` is the pullback of tensor sheafification on `Spec Γ(X, V)` by Stacks 01BJ, and the latter is
 the affine construction `M ↦ M̃` by Stacks 01I7. -/
-def naiveCotangentComplexRestrictIso (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
+def naiveCotangentComplexRestrictIso (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) :
     (AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace V).obj
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ≅
       (derivedPullback
           (Stacks.Cohomology.TransportAlongIso.ringedSpaceIsoOfSchemeIso hV.isoSpec).hom).obj
-        ((tilde.functor Γ(X, V)).mapDerivedCategory.obj
+        ((AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.obj
           (DerivedCategory.Q.obj (sectionsNaiveCotangentComplex f hVU))) :=
   haveI : IsIso (DerivedCategory.Q.map (Stacks.NaiveCotangentAffineMap.comparisonMap f hVU)) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
       (Stacks.NaiveCotangentAffineQuasiIso.quasiIso_comparisonMap V f hVU hU hV)
   (AlgebraicGeometry.RingedSpace.derivedRestrictModulesIsoRestrictFunctor X V).app _ ≪≫
-    (Scheme.Modules.restrictFunctor V.ι).mapDerivedCategoryFactors.app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).mapDerivedCategoryFactors.app _ ≪≫
     (asIso (DerivedCategory.Q.map
       (Stacks.NaiveCotangentAffineMap.comparisonMap f hVU))).symm ≪≫
     DerivedCategory.Q.mapIso (mapDouble _ _ (by decide) _) ≪≫
-    hV.associatedSheafComplexIsoDerivedPullback.app (sectionsNaiveCotangentComplex f hVU) ≪≫
-    (derivedPullback hV.isoSpecRingedSpaceHom).mapIso
+    (AlgebraicGeometry.IsAffineOpen.associatedSheafComplexIsoDerivedPullback hV).app (sectionsNaiveCotangentComplex f hVU) ≪≫
+    (derivedPullback (AlgebraicGeometry.IsAffineOpen.isoSpecRingedSpaceHom hV)).mapIso
       (associatedComplexIsoTilde Γ(X, V) (sectionsNaiveCotangentComplex f hVU))
 
 /-- Tor amplitude of an object of `D(𝒪_X)` is invariant under isomorphism. -/
-private theorem hasTorAmplitude_iff_of_iso {Z : RingedSpace.{u, u}}
+private theorem hasTorAmplitude_iff_of_iso {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasDerivedCategory.{u + 1} (StrictlyPerfect.OXMod.{u} Z)]
     {E E' : DerivedCategory (StrictlyPerfect.OXMod.{u} Z)} (e : E ≅ E') (a b : ℤ) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude Z E a b ↔
@@ -319,7 +321,7 @@ private theorem hasTorAmplitude_iff_of_iso {Z : RingedSpace.{u, u}}
 
 /-- Tor amplitude of the restriction of `NL_{X/Y}` to `V` is Tor amplitude in `[-1, 0]` of
 `NL_{Γ(X, V)/Γ(Y, U)}` in `D(Γ(X, V))`, taken against the canonical derived tensor product. -/
-private theorem hasTorAmplitude_restrict_iff (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
+private theorem hasTorAmplitude_restrict_iff (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude
         (X.toRingedSpace.restrict V.isOpenEmbedding)
         ((AlgebraicGeometry.RingedSpace.derivedRestrictModules X.toRingedSpace V).obj
@@ -331,14 +333,14 @@ private theorem hasTorAmplitude_restrict_iff (hU : IsAffineOpen U) (hV : IsAffin
   (hasTorAmplitude_iff_of_iso (naiveCotangentComplexRestrictIso f hVU hU hV) _ _).trans
     ((Stacks.Cohomology.TransportAlongIso.hasTorAmplitude_derivedPullback_scheme_iff
       hV.isoSpec _ (-1) 0).trans
-      ((hasTorAmplitude_iff_of_iso ((tilde.functor Γ(X, V)).mapDerivedCategory.mapIso
+      ((hasTorAmplitude_iff_of_iso ((AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.mapIso
         (sectionsNaiveCotangentComplexIso f hVU)) _ _).trans
         (AlgebraicGeometry.hasTorAmplitude_tilde_iff (R := Γ(X, V)) _ (-1) 0)))
 
 /-- **The two conditions on an affine open of the source.** If the morphism is a local complete
 intersection on sections over `U` and `V`, then the restriction of `NL_{X/Y}` to `V` is perfect
 with Tor amplitude in `[-1, 0]`. -/
-theorem isPerfect_and_hasTorAmplitude_restrict (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+theorem isPerfect_and_hasTorAmplitude_restrict (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (h : RingHom.IsLocalCompleteIntersection ((f.appLE U V hVU).hom)) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect
         (X := X.toRingedSpace.restrict V.isOpenEmbedding)
@@ -352,7 +354,7 @@ theorem isPerfect_and_hasTorAmplitude_restrict (hU : IsAffineOpen U) (hV : IsAff
   constructor
   · have h1 := (AlgebraicGeometry.isPerfect_tilde_iff (R := Γ(X, V)) _).2 hperf
     have h2 := Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso.{u, u + 1}
-      ((tilde.functor Γ(X, V)).mapDerivedCategory.mapIso
+      ((AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.mapIso
         (sectionsNaiveCotangentComplexIso f hVU).symm) h1
     have h3 := (Stacks.Cohomology.TransportAlongIso.isPerfect_derivedPullback_scheme_iff
       hV.isoSpec _).2 h2
@@ -368,7 +370,7 @@ This is the chain of `isPerfect_and_hasTorAmplitude_restrict` run backwards: Tor
 restricts to the open `V` through the bounded flat representative of Stacks 08CI, crosses
 `V ≅ Spec Γ(X, V)` along derived pullback, and descends through derived sheafification by
 Stacks 08E9, all three steps being equivalences. -/
-theorem hasTorAmplitudeCanonical_of_hasTorAmplitude (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+theorem hasTorAmplitudeCanonical_of_hasTorAmplitude (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hamp : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     letI := Stacks.NaiveCotangentAffineStalk.algebraAppLE f hVU
@@ -381,24 +383,24 @@ theorem hasTorAmplitudeCanonical_of_hasTorAmplitude (hU : IsAffineOpen U) (hV : 
 /-- **Stacks 0FJV at `Γ(Y, U) → Γ(X, V)`, the implication from Tor amplitude.** If `f` is flat and
 locally of finite presentation and `NL_{X/Y}` has Tor amplitude in `[-1, 0]`, then the morphism is
 syntomic on sections over an affine open `V` of `X` lying over an affine open `U` of `Y`. -/
-theorem syntomic_appLE_of_hasTorAmplitude [Flat f] [LocallyOfFinitePresentation f]
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+theorem syntomic_appLE_of_hasTorAmplitude [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hamp : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     letI := Stacks.NaiveCotangentAffineStalk.algebraAppLE f hVU
     Algebra.Syntomic Γ(Y, U) Γ(X, V) := by
   let := Stacks.NaiveCotangentAffineStalk.algebraAppLE f hVU
   have : Module.Flat Γ(Y, U) Γ(X, V) :=
-    HasRingHomProperty.appLE (@Flat) f ‹Flat f› ⟨U, hU⟩ ⟨V, hV⟩ hVU
+    AlgebraicGeometry.HasRingHomProperty.appLE (@AlgebraicGeometry.Flat) f ‹AlgebraicGeometry.Flat f› ⟨U, hU⟩ ⟨V, hV⟩ hVU
   have : Algebra.FinitePresentation Γ(Y, U) Γ(X, V) :=
-    LocallyOfFinitePresentation.finitePresentation_appLE f hU hV hVU
+    AlgebraicGeometry.LocallyOfFinitePresentation.finitePresentation_appLE f hU hV hVU
   have h := (NaiveCotangent.hasTorAmplitude_tfae_syntomic Γ(Y, U) Γ(X, V)).out 1 3
   exact h.mp (hasTorAmplitudeCanonical_of_hasTorAmplitude f hVU hU hV hamp)
 
 /-- **Every point of the source of a local complete intersection morphism has an open
 neighbourhood on which the restriction of `NL_{X/Y}` is perfect with Tor amplitude in
 `[-1, 0]`.** -/
-theorem exists_restrict_isPerfect_and_hasTorAmplitude {X Y : Scheme.{u}} (g : X ⟶ Y)
+theorem exists_restrict_isPerfect_and_hasTorAmplitude {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (hg : IsLocalCompleteIntersectionMorphism g) (x : X) :
     ∃ W : X.Opens, x ∈ W ∧
       (Stacks.Cohomology.PerfectComplexes.IsPerfect
@@ -416,7 +418,7 @@ theorem exists_restrict_isPerfect_and_hasTorAmplitude {X Y : Scheme.{u}} (g : X 
 /-- **Perfectness of `NL_{X/Y}` for a local complete intersection morphism**, obtained from the
 local statement because perfectness is local on the space, by Stacks 08CR. -/
 @[sga "6 XIV 2.1"]
-theorem isPerfect_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isPerfect_naiveCotangentComplex {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) := by
@@ -428,7 +430,7 @@ theorem isPerfect_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- **Tor amplitude in `[-1, 0]` of `NL_{X/Y}` for a local complete intersection morphism**,
 obtained from the local statement because the chosen neighbourhoods cover the source. -/
-theorem hasTorAmplitude_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem hasTorAmplitude_naiveCotangentComplex {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0 := by
@@ -451,7 +453,7 @@ conditions hold on it by Stacks 0FV0 and descend to the restriction by Stacks 08
 08EB. Both conditions are local on the source, so they hold on `X`. -/
 @[stacks 0FV6 "both halves: NL_{X/Y} of a local complete intersection morphism is perfect and \
 has tor-amplitude in [-1,0]", sga "6 VIII 2.4" "more general", sga "6 XIV 2.1"]
-theorem isPerfect_and_hasTorAmplitude_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isPerfect_and_hasTorAmplitude_naiveCotangentComplex {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
@@ -467,8 +469,8 @@ The two standing hypotheses are not used: Tor amplitude in `[-1, 0]` holds for t
 cotangent complex of any local complete intersection morphism. -/
 @[stacks 0FK3 "(1) ⇒ (3): for a flat morphism of finite presentation which is a local complete \
   intersection morphism, NL_{X/Y} has tor-amplitude in [-1,0]"]
-theorem hasTorAmplitude_naiveCotangentComplex_of_flat {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] (_hfp : FinitePresentation f) (hf : IsLocalCompleteIntersectionMorphism f) :
+theorem hasTorAmplitude_naiveCotangentComplex_of_flat {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] (_hfp : FinitePresentation f) (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0 :=
   (isPerfect_and_hasTorAmplitude_naiveCotangentComplex f hf).2
@@ -480,8 +482,8 @@ The two standing hypotheses are not used: both conditions hold for the naive cot
 of any local complete intersection morphism. -/
 @[stacks 0FK3 "(1) ⇒ (4): for a flat morphism of finite presentation which is a local complete \
   intersection morphism, NL_{X/Y} is perfect with tor-amplitude in [-1,0]"]
-theorem isPerfect_and_hasTorAmplitude_naiveCotangentComplex_of_flat {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [Flat f] (_hfp : FinitePresentation f)
+theorem isPerfect_and_hasTorAmplitude_naiveCotangentComplex_of_flat {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (_hfp : FinitePresentation f)
     (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
@@ -497,8 +499,8 @@ The three standing hypotheses are not used: Tor amplitude in `[-1, 0]` holds for
 cotangent complex of any local complete intersection morphism. -/
 @[stacks 0FK2 "(1) ⇒ (2): for a perfect morphism of locally Noetherian schemes which is a local \
   complete intersection morphism, NL_{X/Y} has tor-amplitude in [-1,0]"]
-theorem hasTorAmplitude_naiveCotangentComplex_of_perfect {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Perfect f]
+theorem hasTorAmplitude_naiveCotangentComplex_of_perfect {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [Perfect f]
     (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0 :=
@@ -514,8 +516,8 @@ of any local complete intersection morphism. -/
   complete intersection morphism, NL_{X/Y} is perfect with tor-amplitude in [-1,0]",
   sga "6 VIII 2.4" "partial",
   sga "6 XIV 2.1" "special case"]
-theorem isPerfect_and_hasTorAmplitude_naiveCotangentComplex_of_perfect {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [IsLocallyNoetherian X] [IsLocallyNoetherian Y] [Perfect f]
+theorem isPerfect_and_hasTorAmplitude_naiveCotangentComplex_of_perfect {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Y] [Perfect f]
     (hf : IsLocalCompleteIntersectionMorphism f) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace)
         (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) ∧
@@ -533,12 +535,12 @@ the hypothesis descends to Tor amplitude in `[-1, 0]` of `NL_{Γ(X, V)/Γ(Y, U)}
 syntomic. Quasi-compactness and quasi-separatedness are not used. -/
 @[stacks 0FK3 "(3) ⇒ (2): a flat morphism of finite presentation whose naive cotangent complex \
   has tor-amplitude in [-1,0] is syntomic"]
-theorem syntomic_of_hasTorAmplitude_naiveCotangentComplex {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] (hfp : FinitePresentation f)
+theorem syntomic_of_hasTorAmplitude_naiveCotangentComplex {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (hamp : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     Syntomic f := by
-  have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
   intro x
   obtain ⟨U, hfxU⟩ : ∃ U : Y.affineOpens, f.base x ∈ U.val := by
     obtain ⟨-, ⟨U, hU, rfl⟩, hfxU, -⟩ :=
@@ -559,7 +561,7 @@ morphism: it is syntomic, and a syntomic morphism is Koszul by Stacks 069K. -/
 @[stacks 0FK3 "(3) ⇒ (1): a flat morphism of finite presentation whose naive cotangent complex \
   has tor-amplitude in [-1,0] is a local complete intersection morphism"]
 theorem isLocalCompleteIntersectionMorphism_of_hasTorAmplitude_naiveCotangentComplex
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] (hfp : FinitePresentation f)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f)
     (hamp : Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace
       (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex f)) (-1) 0) :
     IsLocalCompleteIntersectionMorphism f :=
@@ -570,8 +572,8 @@ theorem isLocalCompleteIntersectionMorphism_of_hasTorAmplitude_naiveCotangentCom
 equivalent: `f` is a local complete intersection morphism; `f` is syntomic; `NL_{X/Y}` has Tor
 amplitude in `[-1, 0]`; `NL_{X/Y}` is perfect with Tor amplitude in `[-1, 0]`. -/
 @[stacks 0FK3]
-theorem naiveCotangentComplex_tfae {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [Flat f] (hfp : FinitePresentation f) :
+theorem naiveCotangentComplex_tfae {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.Flat f] (hfp : FinitePresentation f) :
     List.TFAE
       [IsLocalCompleteIntersectionMorphism f,
         Syntomic f,
@@ -590,3 +592,4 @@ theorem naiveCotangentComplex_tfae {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry
 
 end
+end Stacks

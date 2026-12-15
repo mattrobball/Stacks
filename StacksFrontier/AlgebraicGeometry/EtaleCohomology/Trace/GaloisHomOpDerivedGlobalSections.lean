@@ -417,12 +417,12 @@ lemma rightAcyclic_homOpRestriction (F : EtaleModules.{u, 0} Λ Y.left)
     (G' : EtaleModules.{u, 0} (ZMod n) Y.left) (e : toAb _ F ≅ toAb _ G')
     (K₀ : CochainComplex (EtaleModules.{u, 0} (ZMod n) Yb.left) ℤ) [∀ q, Injective (K₀.X q)]
     (m : ℤ) :
-    (galoisGlobalSections Λᵐᵒᵖ Y kbar).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (galoisGlobalSections Λᵐᵒᵖ Y kbar)
       ((((homOpFunctor Y.left.smallEtaleTopology F).mapHomologicalComplex (ComplexShape.up ℤ)).obj
           (((etaleModuleForgetAb.{u, 0} (ZMod n) Y.left).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj
             (((etaleModuleRestriction.{u, 0} (ZMod n) (U := Y.left) (X := Yb.left)
-              i.left).mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀))).X m) := by
+              i.left).mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀))).X m)) := by
         have := injective_etaleModuleRestriction.{u, 0} (ZMod n) (U := Y.left) (X := Yb.left)
           i.left (K₀.X m)
         exact rightAcyclic_galoisGlobalSections_of_fieldBaseChange Λᵐᵒᵖ Y kbar _
@@ -512,7 +512,7 @@ def galoisHomOpDerivedLerayIso (F : EtaleModules.{u, 0} Λ Y.left)
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((homOpFunctor Y.left.smallEtaleTopology F).obj
             ((etaleModuleForgetAb.{u, 0} (ZMod n) Y.left).obj ω)))) :=
-  Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic
+  CategoryTheory.Functor.rightDerivedFunctorPlusSingleIsoOfAcyclic
     (galoisGlobalSections Λᵐᵒᵖ Y kbar)
     ((homOpFunctor Y.left.smallEtaleTopology F).obj
       ((etaleModuleForgetAb.{u, 0} (ZMod n) Y.left).obj ω)) _ 0

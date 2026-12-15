@@ -64,7 +64,7 @@ universe v u w
 
 namespace Stacks.ConstantSheaf
 
-open AlgebraicGeometry.SheafOfModules (ringPresheaf)
+open _root_.Stacks (ringPresheaf)
 
 variable {C : Type u} [Category.{v} C] {R : Type w} [CommRing R] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

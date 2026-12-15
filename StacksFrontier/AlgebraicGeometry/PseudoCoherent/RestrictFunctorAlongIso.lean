@@ -34,9 +34,10 @@ Let `g : A ⟶ B` be an isomorphism of schemes. Restriction of sheaves of module
 * [Stacks Project, Lemma 20.46.13 (Tag 09U7)](https://stacks.math.columbia.edu/tag/09U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -45,25 +46,26 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- Degreewise inverse image of sheaves of modules along an open immersion of schemes preserves
 finite limits. -/
 public instance pullback_preservesFiniteLimits {A B : Scheme.{u}} (g : A ⟶ B)
-    [IsOpenImmersion g] : PreservesFiniteLimits (pullback g) :=
-  preservesFiniteLimits_of_natIso (restrictFunctorIsoPullback g)
+    [IsOpenImmersion g] : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.pullback g) :=
+  preservesFiniteLimits_of_natIso (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g)
 
 /-- Restriction along an open immersion and degreewise inverse image induce isomorphic functors on
 derived categories, `D(f|) ≅ D(f^*)`. -/
 def mapDerivedCategoryRestrictFunctorIsoPullback {A B : Scheme.{u}} (g : A ⟶ B)
     [IsOpenImmersion g] :
-    (restrictFunctor g).mapDerivedCategory ≅ (pullback g).mapDerivedCategory :=
-  Functor.mapDerivedCategoryCongr (restrictFunctorIsoPullback g)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory ≅ (AlgebraicGeometry.Scheme.Modules.pullback g).mapDerivedCategory :=
+  CategoryTheory.Functor.mapDerivedCategoryCongr (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback g)
 
 /-- For an isomorphism of schemes `g : A ⟶ B` and an object `E` of `D(𝒪_B)`, the derived pullback
 of `E` is its restriction: `Lg^*E ≅ D(g|)E`. -/
 def derivedPullbackObjIsoRestrictFunctor {A B : Scheme.{u}} (g : A ⟶ B) [IsIso g]
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u} B.toRingedSpace)) :
-    (derivedPullback g.toLRSHom.toShHom).obj E ≅ (restrictFunctor g).mapDerivedCategory.obj E :=
+    (derivedPullback g.toLRSHom.toShHom).obj E ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E :=
   (Stacks.Cohomology.DerivedPullbackAlongIso.derivedPullbackIsoMapDerivedCategoryOfIsIso
       g.toLRSHom.toShHom).app E ≪≫
     ((mapDerivedCategoryRestrictFunctorIsoPullback g).app E).symm
@@ -76,10 +78,11 @@ theorem isPseudoCoherent_restrictFunctor_mapDerivedCategory_of_isIso {A B : Sche
     (E : DerivedCategory (StrictlyPerfect.OXMod.{u, u} B.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := B.toRingedSpace) E) :
     RingedSpace.IsPseudoCoherent (X := A.toRingedSpace)
-      ((restrictFunctor g).mapDerivedCategory.obj E) :=
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor g).mapDerivedCategory.obj E) :=
   (Scheme.Hom.isPseudoCoherent_derivedPullback g E hE).of_iso
     (derivedPullbackObjIsoRestrictFunctor g E)
 
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

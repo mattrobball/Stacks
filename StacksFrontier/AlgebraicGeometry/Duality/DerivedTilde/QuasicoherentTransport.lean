@@ -75,16 +75,18 @@ the restricted adjunction.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 section
 
@@ -114,6 +116,7 @@ end
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
@@ -129,13 +132,13 @@ a sequence, this is how the conclusion of [Stacks, Tag 08E3] — a statement abo
 `D(R)` — becomes a statement about the hom-sets of `D_QCoh(𝒪_{Spec R})`. The equivalence of
 Tag 06Z0 is not needed for it; the adjunction, which is unconditional, is enough. -/
 theorem exists_factor_derivedTilde_map_iff {M N : DerivedCategory (ModuleCat.{u} R)} (u : M ⟶ N)
-    (E : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
+    (E : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
     (s : (derivedTilde R).obj M ⟶ E) :
     (∃ t : (derivedTilde R).obj N ⟶ E, s = (derivedTilde R).map u ≫ t) ↔
       ∃ t' : N ⟶ (derivedGlobalSectionsQuasicoherent R).obj E,
         (derivedTildeQuasicoherentAdjunction R).homEquiv M E s = u ≫ t' :=
-  (derivedTildeQuasicoherentAdjunction R).exists_comp_map_iff u s
+  (CategoryTheory.Adjunction.exists_comp_map_iff (derivedTildeQuasicoherentAdjunction R) u s)
 
 /-! ### Generation of `D_QCoh(𝒪_{Spec R})` from a single invertible counit -/
 
@@ -156,8 +159,8 @@ orthogonality hypothesis to `RΓ(Spec R, Y)`, where
 once, to carry `RΓ(Spec R, Y) = 0` back to `Y = 0`. Unbounded affine vanishing
 ([Stacks, Tag 08D4]), which is the other half of Tag 06Z0, is not used. -/
 theorem isZero_of_rightOrthogonal_shiftClosure_derivedTildeUnit_of_isIso_counit
-    (Y : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
+    (Y : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory)
     (hc : IsIso ((derivedTildeQuasicoherentAdjunction R).counit.app Y))
     (hY : ((ofObj fun _ : PUnit.{u + 1} => (derivedTilde R).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
@@ -185,3 +188,4 @@ theorem isZero_of_rightOrthogonal_shiftClosure_derivedTildeUnit_of_isIso_counit
 end AlgebraicGeometry
 
 end
+end Stacks

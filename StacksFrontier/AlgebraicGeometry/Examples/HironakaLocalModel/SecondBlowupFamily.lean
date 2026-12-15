@@ -59,8 +59,8 @@ variable (k : Type u) [Field k]
 `Bl_{(v,z)} Spec k[v, y, z] ⟶ Spec k[v, y, z] ⟶ Spec k[x, y, z]`, the second map being `Spec` of
 `x ↦ (v + y)·y`. -/
 abbrev secondBlowupToBase :
-    blowUp (idealSheafSpec (secondCentre k)) ⟶ Spec (CommRingCat.of (MvPolynomial (Fin 3) k)) :=
-  blowUpToBase (idealSheafSpec (secondCentre k)) ≫
+    AlgebraicGeometry.blowUp (idealSheafSpec (secondCentre k)) ⟶ Spec (CommRingCat.of (MvPolynomial (Fin 3) k)) :=
+  AlgebraicGeometry.blowUpToBase (idealSheafSpec (secondCentre k)) ≫
     Spec.map (CommRingCat.ofHom (towerMap k : MvPolynomial (Fin 3) k →+* MvPolynomial (Fin 3) k))
 
 /-- The line `V(x, y) = Spec k[z]` in `Spec k[x, y, z]`. -/
@@ -117,15 +117,15 @@ theorem isPullback_secondChartTwo_line :
 /-- From the base change of a chart `c` to `V(x, y)`, the open immersion of that base change into
 the base change of the blow-up, its image (the inverse image of the chart), and its structure map
 over `V(x, y)`. -/
-private theorem exists_chart_of_isPullback {Y W : Scheme.{u}} (c : Y ⟶ blowUp (idealSheafSpec
+private theorem exists_chart_of_isPullback {Y W : Scheme.{u}} (c : Y ⟶ AlgebraicGeometry.blowUp (idealSheafSpec
       (secondCentre k))) [IsOpenImmersion c] (p : W ⟶ Y) (q : W ⟶ Spec (CommRingCat.of
       (Polynomial k))) (h : IsPullback p q (c ≫ secondBlowupToBase k) (lineι k)) :
-    ∃ j : W ⟶ pullback (secondBlowupToBase k) (lineι k), IsOpenImmersion j ∧
+    ∃ j : W ⟶ Limits.pullback (secondBlowupToBase k) (lineι k), IsOpenImmersion j ∧
       j ≫ pullback.snd _ _ = q ∧
       ∀ x, pullback.fst (secondBlowupToBase k) (lineι k) x ∈ Set.range c → x ∈ Set.range j := by
   set F := secondBlowupToBase k
   set G := lineι k
-  let j : W ⟶ pullback F G := pullback.lift (p ≫ c) q (by rw [Category.assoc, h.w])
+  let j : W ⟶ Limits.pullback F G := pullback.lift (p ≫ c) q (by rw [Category.assoc, h.w])
   have hj₂ : j ≫ pullback.snd F G = q := pullback.lift_snd _ _ _
   have hleft : IsPullback j p (pullback.fst F G) c := by
     refine IsPullback.of_right (h₁₂ := pullback.snd F G) (v₁₃ := G) (h₂₂ := F) ?_

@@ -33,11 +33,13 @@ inputs, all proved:
 * [Stacks Project, Tag 09YQ](https://stacks.math.columbia.edu/tag/09YQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Germs at the centers come from the levels** (Travaux de Gabber, Exposé XVIII-A, last remark
 of §2, Steps 0, 1 and 3 of the proof), unconditionally. -/
@@ -53,3 +55,4 @@ theorem centerLimitGermDeath : CenterLimitGermDeath.{u} :=
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

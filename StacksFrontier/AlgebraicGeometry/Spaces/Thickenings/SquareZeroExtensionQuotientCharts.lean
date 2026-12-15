@@ -41,15 +41,17 @@ the extension: on such a chart `𝒪_{X'}(W') = Γ(W') = 𝒜(W)`.
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
 variable (P : Presentation B S hS X.obj X.property)
   (hU : B.Contains (E.chartRealizedScheme (presentationChart P)))
@@ -266,3 +268,4 @@ theorem isThickeningHom_thickeningImmersion :
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

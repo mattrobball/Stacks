@@ -45,16 +45,18 @@ a closed subspace of finite presentation containing `C` and missing that image e
 * `AlgebraicGeometry.Space.isRepresentable_of_isEtaleSectionClosed`: `T` is a scheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] pointTopology
 
@@ -87,28 +89,28 @@ theorem exists_isFinitePresentation_isEtaleSectionClosed (P : AlgebraicSpaces B 
     {m : ℕ} {U : Fin m → BigFppfOver B S hS}
     [∀ i, CompactSpace ((BigFppfOver.toScheme B S hS).obj (U i))]
     (φ : ∀ i, yoneda.obj (U i) ⟶ P.obj)
-    (hφ : ∀ i, MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale
+    (hφ : ∀ i, MorphismProperty.presheaf (MorphismProperty.inverseImage @AlgebraicGeometry.Etale
       (BigFppfOver.toScheme B S hS)) (φ i))
     (J₀ : ∀ i, ((BigFppfOver.toScheme B S hS).obj (U i)).IdealSheafData)
-    (hJ₀ : ∀ i, (J₀ i).IsFiniteType) (hJ₀C : ∀ i, J₀ i ≤ chartKer B S hS P C (φ i)) :
+    (hJ₀ : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (J₀ i))) (hJ₀C : ∀ i, J₀ i ≤ chartKer B S hS P C (φ i)) :
     ∃ T : ClosedSubspaces B S hS P.obj, IsFinitePresentation B S hS T.val.ι ∧ C.val ≤ T.val ∧
       IsEtaleSectionClosed B S hS g T.val ∧ ∀ i, J₀ i ≤ chartKer B S hS P T (φ i) := by
   classical
   have hΓalg : ∀ j, IsAlgebraicSpace B S hS (yoneda.obj (Γ j)) := fun j =>
     isAlgebraicSpace_yoneda B S hS _
-  have hQalg : ∀ j, IsAlgebraicSpace B S hS (pullback (g j) (g j)) := fun j =>
+  have hQalg : ∀ j, IsAlgebraicSpace B S hS (Limits.pullback (g j) (g j)) := fun j =>
     isAlgebraicSpace_pullback B S hS _ _ (hΓalg j) (hΓalg j) P.property
   have hD : ∀ j, IsOpenImmersion B S hS (pullback.diagonal (g j)) := fun j =>
     isOpenImmersion_diagonal_of_isUnramified B S hS (hΓalg j) P.property (g j)
       (isUnramified_of_isEtale B S hS (hg j))
-  have hQcpt : ∀ j, CompactSpace (points B S hS (pullback (g j) (g j))) := fun j =>
+  have hQcpt : ∀ j, CompactSpace (points B S hS (Limits.pullback (g j) (g j))) := fun j =>
     (isQuasiCompactSpace_iff_compactSpace_points B S hS _ (hQalg j)).1
       (isQuasiCompactSpace_pullback B S hS hZ (g j) (g j) (hΓalg j) P.property
         (isQuasiCompactSpace_yoneda B S hS _ (hΓ j))
         (isQuasiCompactSpace_yoneda B S hS _ (hΓ j)) hPqs)
   -- The pairs off the diagonal, and their images in `|P|`.
-  let ρ : ∀ j, pullback (g j) (g j) ⟶ P.obj := fun j => pullback.fst (g j) (g j) ≫ g j
-  let Bad : ∀ j, Set (points B S hS (pullback (g j) (g j))) := fun j =>
+  let ρ : ∀ j, Limits.pullback (g j) (g j) ⟶ P.obj := fun j => pullback.fst (g j) (g j) ≫ g j
+  let Bad : ∀ j, Set (points B S hS (Limits.pullback (g j) (g j))) := fun j =>
     (Set.range (pointsMap B S hS _ (pullback.diagonal (g j))))ᶜ
   have hBad : ∀ j, IsCompact (Bad j) := fun j =>
     (isOpen_range_pointsMap_of_isOpenImmersion B S hS _ (hD j)).isClosed_compl.isCompact
@@ -197,7 +199,7 @@ theorem isOpenImmersion_fromPreimage_of_preimage_le_range_diagonal (P : Algebrai
   have hA : IsAlgebraicSpace B S hS (T.val.preimage g).toFunctor :=
     (isClosedSubspace_preimage_yoneda B S hS P g T).1
   exact isOpenImmersion_of_isEtale_of_mono B S hS _ hA T.property.1
-    (isEtale_of_isPullback_of_isAlgebraicSpace B S hS (Subfunctor.isPullback_preimage g T.val) hA
+    (isEtale_of_isPullback_of_isAlgebraicSpace B S hS (CategoryTheory.Subfunctor.isPullback_preimage g T.val) hA
       T.property.1 (isAlgebraicSpace_yoneda B S hS Γ) P.property hg)
     (mono_fromPreimage_of_preimage_le_range_diagonal B S hS g T.val h)
 
@@ -219,7 +221,7 @@ theorem exists_fromPreimage_point_of_isEtaleSectionClosed {P : (BigFppfOver B S 
       pointsMap B S hS _ (T.fromPreimage (g j)) w = t := by
   obtain ⟨j, γ, hγ⟩ := Set.mem_iUnion.1 (hT.2 ⟨t, rfl⟩)
   obtain ⟨w, hw, -⟩ := exists_points_of_isPullback B S hS
-    (Subfunctor.isPullback_preimage (g j) T) t γ hγ.symm
+    (CategoryTheory.Subfunctor.isPullback_preimage (g j) T) t γ hγ.symm
   exact ⟨j, w, hw⟩
 
 /-- **A closed subspace with the two properties is a scheme**: it is covered by the open
@@ -240,8 +242,8 @@ theorem isRepresentable_of_isEtaleSectionClosed (P : AlgebraicSpaces B S hS) {n 
       (isOpenImmersion_fromPreimage_of_preimage_le_range_diagonal B S hS P (g j.down) (hg j.down)
         T (hT.1 j.down))
   refine isRepresentable_of_isOpenImmersion_cover B S hS T.property.1.isSheaf
-    (μ := Finset.univ.sup fun j => ((BigFppfOver.toScheme B S hS).obj (W j)).size) ?_ ?_
-    (fun j => Finset.le_sup (f := fun j => ((BigFppfOver.toScheme B S hS).obj (W j)).size)
+    (μ := Finset.univ.sup fun j => (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W j)))) ?_ ?_
+    (fun j => Finset.le_sup (f := fun j => (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (W j))))
       (Finset.mem_univ j)) k hk ?_
   · rw [Cardinal.mk_uLift, Cardinal.mk_fin, Cardinal.lift_natCast]
     exact Cardinal.natCast_lt_aleph0.trans B.aleph0_lt_cutoff
@@ -298,3 +300,4 @@ theorem exists_iso_yoneda_of_isEtaleSectionClosed (P : AlgebraicSpaces B S hS) {
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,9 +64,10 @@ universes.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -74,7 +75,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **The first step of the proof of Stacks 076T.** For a locally quasi-coherent presheaf of
 modules `F` and an object `x` of `𝒳` lying over a scheme `U`, the restriction `F|_{U_ét}` of
@@ -147,3 +148,4 @@ theorem exists_isSheaf_sectionsPresheafOfModules_of_isLocallyQuasicoherent
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

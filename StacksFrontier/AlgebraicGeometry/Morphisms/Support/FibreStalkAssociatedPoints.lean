@@ -39,13 +39,15 @@ formula for a pullback of modules (Stacks 0098) composed with the identification
 * [Stacks Project, Tag 00LA](https://stacks.math.columbia.edu/tag/00LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing TensorProduct
+open _root_.CategoryTheory _root_.IsLocalRing _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The associated points of a module on a fibre, read on the source stalk.** The point
 `f.asFiber x` of the scheme-theoretic fibre of `f : X ⟶ S` through `x` is an associated point of
@@ -56,12 +58,12 @@ The stalk map of the fibre inclusion is a surjection of local rings with kernel 
 and the stalk of the pullback of `F` is `𝒪_{X_{f x}, f.asFiber x} ⊗_{𝒪_{X,x}} F_x`, hence is that
 reduction; the strict associated-prime condition at the maximal ideal transfers across such a
 pair. -/
-theorem isAssociatedPoint_asFiber_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X) :
+theorem isAssociatedPoint_asFiber_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X) :
     f.asFiber x ∈ Stacks.Divisors.associatedPoints
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F) ↔
       IsAssociatedPrimeStacks (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf (f.fiberι (f x) (f.asFiber x)) ⧸
-          (f.stalkFibreIdeal (f.fiberι (f x) (f.asFiber x)) •
+          ((AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (f.fiberι (f x) (f.asFiber x))) •
             (⊤ : Submodule (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
               (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf
                 (f.fiberι (f x) (f.asFiber x))))))
@@ -72,19 +74,19 @@ theorem isAssociatedPoint_asFiber_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
     ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom.toAlgebra
   let : Module (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
     Module.compHom _ ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom
   let : IsScalarTower (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)))
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
       (TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)) :=
     IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   have hsurj : Function.Surjective ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom :=
     (f.fiberι (f x)).stalkMap_surjective (f.asFiber x)
   have hlocal : IsLocalHom ((f.fiberι (f x)).stalkMap (f.asFiber x)).hom :=
     (f.fiberι (f x)).toLRSHom.prop (f.asFiber x)
   have eL : TopCat.Presheaf.stalk (C := Ab.{u})
-        ((Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι (f x))).obj F).val.presheaf (f.asFiber x)
       ≃ₗ[(f.fiber (f x)).presheaf.stalk (f.asFiber x)]
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x))
         ⊗[X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))]
@@ -94,7 +96,7 @@ theorem isAssociatedPoint_asFiber_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
       (f.fiberι (f x)).toLRSHom.toShHom F (f.asFiber x))
   have heR := Classical.choose_spec (quotientStalk_bridge f x)
   have eAlg : (X.presheaf.stalk (f.fiberι (f x) (f.asFiber x)) ⧸
-        f.stalkFibreIdeal (f.fiberι (f x) (f.asFiber x)))
+        (AlgebraicGeometry.Scheme.Hom.stalkFibreIdeal f (f.fiberι (f x) (f.asFiber x))))
       ≃ₐ[X.presheaf.stalk (f.fiberι (f x) (f.asFiber x))]
       ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) :=
     AlgEquiv.ofCommutes (Classical.choose (quotientStalk_bridge f x)) fun a => heR a
@@ -106,3 +108,4 @@ theorem isAssociatedPoint_asFiber_iff {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Mo
 end AlgebraicGeometry
 
 end
+end Stacks

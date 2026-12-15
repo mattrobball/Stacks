@@ -481,7 +481,7 @@ theorem isDerivedLimit_of_succIso {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : �
     [HasProduct fun n : ℕ ↦ G.obj ⟨n⟩] (e : ∀ n : ℕ, F.obj ⟨n⟩ ≅ G.obj ⟨n⟩)
     (he : ∀ n : ℕ, F.map (homOfLE (Nat.le_succ n)).op ≫ (e n).hom =
       (e (n + 1)).hom ≫ G.map (homOfLE (Nat.le_succ n)).op)
-    (K : D) (hK : IsDerivedLimit F K) : IsDerivedLimit G K := by
+    (K : D) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit G K := by
   obtain ⟨p, δ, hT⟩ := hK
   let φ : (∏ᶜ fun n : ℕ ↦ F.obj ⟨n⟩) ≅ ∏ᶜ fun n : ℕ ↦ G.obj ⟨n⟩ :=
     { hom := Pi.lift fun n ↦ Pi.π _ n ≫ (e n).hom
@@ -503,7 +503,7 @@ theorem isDerivedLimit_of_succIso {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : �
 
 /-- **Two derived limits of the same tower are isomorphic** (not canonically). -/
 theorem nonempty_iso_of_isDerivedLimit (F : ℕᵒᵖ ⥤ D) [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩]
-    (K K' : D) (hK : IsDerivedLimit F K) (hK' : IsDerivedLimit F K') : Nonempty (K ≅ K') := by
+    (K K' : D) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K) (hK' : CategoryTheory.Pretriangulated.IsDerivedLimit F K') : Nonempty (K ≅ K') := by
   obtain ⟨p, δ, hT⟩ := hK
   obtain ⟨p', δ', hT'⟩ := hK'
   obtain ⟨e, -, -⟩ := exists_iso_of_arrow_iso _ _ (rot_of_distTriang _ hT)
@@ -557,8 +557,8 @@ theorem isDerivedLimit_truncGETower_of_forall_isIso (E : _root_.DerivedCategory 
           distTriang (_root_.DerivedCategory C)) →
       (∀ n : ℕ, c ≫ q ≫ Pi.π (fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower C E).obj ⟨n⟩) n =
         (DerivedCategory.TStructure.t.truncGEπ (-(n : ℤ))).app E) → IsIso c) :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower C E) E := by
-  obtain ⟨L, q, δ, hT⟩ := exists_isDerivedLimit (Stacks.DerivedLimit.truncGETower C E)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower C E) E := by
+  obtain ⟨L, q, δ, hT⟩ := CategoryTheory.Pretriangulated.exists_isDerivedLimit (Stacks.DerivedLimit.truncGETower C E)
   have hzero : truncGETowerCone E ≫ (Pi.lift fun n : ℕ ↦
       Pi.π (fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower C E).obj ⟨n⟩) n -
         Pi.π (fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower C E).obj ⟨n⟩) (n + 1) ≫
@@ -664,8 +664,8 @@ include hFLE hFGE in
 theorem isDerivedLimit_map_truncGETower (E : _root_.DerivedCategory A)
     [HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower B (F.obj E)).obj ⟨n⟩]
     [HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower A E ⋙ F).obj ⟨n⟩]
-    (h : IsDerivedLimit (Stacks.DerivedLimit.truncGETower B (F.obj E)) (F.obj E)) :
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E ⋙ F) (F.obj E) := by
+    (h : CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower B (F.obj E)) (F.obj E)) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E ⋙ F) (F.obj E) := by
   refine isDerivedLimit_of_succIso (fun n ↦ @asIso _ _ _ _ (truncGEComparison F hFGE E (-(n : ℤ)))
     (isIso_truncGEComparison F hFLE hFGE E _)) (fun n ↦ ?_) _ h
   have := hFGE ((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj E) (-(n : ℤ)) inferInstance
@@ -703,9 +703,9 @@ variable {A : Type*} [Category* A] [Abelian A] [HasDerivedCategory A]
   (hFLE : ∀ (X : _root_.DerivedCategory A) (n : ℤ), X.IsLE n → (F.obj X).IsLE n)
   (hFGE : ∀ (X : _root_.DerivedCategory A) (n : ℤ), X.IsGE n → (F.obj X).IsGE n)
   (hA : ∀ E : _root_.DerivedCategory A, HomologyIn P E →
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E) E)
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E) E)
   (hB : ∀ E : _root_.DerivedCategory A, HomologyIn P E →
-    IsDerivedLimit (Stacks.DerivedLimit.truncGETower B (F.obj E)) (F.obj E))
+    CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower B (F.obj E)) (F.obj E))
 
 local notation "H" q => DerivedCategory.homologyFunctor A q
 
@@ -726,7 +726,7 @@ with that tower, the unit being invertible on bounded below objects. -/
 theorem nonempty_comp_obj_iso (E : _root_.DerivedCategory A) (hE : HomologyIn P E) :
     Nonempty ((F ⋙ G).obj E ≅ E) := by
   have : G.IsRightAdjoint := adj.isRightAdjoint
-  have h₁ : IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E ⋙ F) (F.obj E) :=
+  have h₁ : CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E ⋙ F) (F.obj E) :=
     isDerivedLimit_map_truncGETower F hFLE hFGE E (hB E hE)
   obtain ⟨_, h₂⟩ := ModuleSystemRlimTensor.isDerivedLimit_map_of_iso G
     (Stacks.DerivedLimit.truncGETower A E ⋙ F) ((Stacks.DerivedLimit.truncGETower A E ⋙ F) ⋙ G)
@@ -737,7 +737,7 @@ theorem nonempty_comp_obj_iso (E : _root_.DerivedCategory A) (hE : HomologyIn P 
       inferInstanceAs (((DerivedCategory.TStructure.t.truncGE (-(n : ℤ))).obj E).IsGE (-(n : ℤ)))
     isIso_unit_app_of_isGE adj P hη (isGE_comp_obj adj hFLE hFGE) _ (-(n : ℤ))
       (hE.truncGE _)
-  have h₃ : IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E) (G.obj (F.obj E)) := by
+  have h₃ : CategoryTheory.Pretriangulated.IsDerivedLimit (Stacks.DerivedLimit.truncGETower A E) (G.obj (F.obj E)) := by
     refine isDerivedLimit_of_succIso
       (fun n ↦ (@asIso _ _ _ _ (adj.unit.app ((Stacks.DerivedLimit.truncGETower A E).obj ⟨n⟩))
         (hunit n)).symm)

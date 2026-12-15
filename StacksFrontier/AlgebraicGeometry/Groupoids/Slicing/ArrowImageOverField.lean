@@ -40,16 +40,18 @@ enters.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The identity section of the target groupoid factors through the scheme-theoretic image of the
 arrow map, when that map is the identity on objects. -/
 private theorem exists_identity_lift_to_image
-    {S : Scheme.{u}}
+    {S : AlgebraicGeometry.Scheme.{u}}
     {G₁ G₂ : GroupoidScheme S} (F : GroupoidScheme.Hom G₁ G₂)
     (hobjects : G₁.objects = G₂.objects)
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
@@ -61,19 +63,19 @@ private theorem exists_identity_lift_to_image
     F.mapArrows.left.toImage, ?_⟩
   have hid : F.mapObjects.left ≫ G₂.identity.left = G₁.identity.left ≫ F.mapArrows.left :=
     congrArg Over.Hom.left F.map_identity
-  simp only [Category.assoc, Scheme.Hom.toImage_imageι]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
   rw [← hid, hmap]
   simp
 
 /-- Transport of the first projection of a fibre product along equalities of the two maps. -/
-private theorem congrHom_hom_fst {X Y S : Scheme} {f₁ f₂ : X ⟶ S} {g₁ g₂ : Y ⟶ S}
+private theorem congrHom_hom_fst {X Y S : AlgebraicGeometry.Scheme} {f₁ f₂ : X ⟶ S} {g₁ g₂ : Y ⟶ S}
     (h₁ : f₁ = f₂) (h₂ : g₁ = g₂) :
     (pullback.congrHom h₁ h₂).hom ≫ pullback.fst f₂ g₂ = pullback.fst f₁ g₁ := by
   subst h₁ h₂
   simp
 
 /-- Transport of the second projection of a fibre product along equalities of the two maps. -/
-private theorem congrHom_hom_snd {X Y S : Scheme} {f₁ f₂ : X ⟶ S} {g₁ g₂ : Y ⟶ S}
+private theorem congrHom_hom_snd {X Y S : AlgebraicGeometry.Scheme} {f₁ f₂ : X ⟶ S} {g₁ g₂ : Y ⟶ S}
     (h₁ : f₁ = f₂) (h₂ : g₁ = g₂) :
     (pullback.congrHom h₁ h₂).hom ≫ pullback.snd f₂ g₂ = pullback.snd f₁ g₁ := by
   subst h₁ h₂
@@ -82,91 +84,91 @@ private theorem congrHom_hom_snd {X Y S : Scheme} {f₁ f₂ : X ⟶ S} {g₁ g�
 /-- The morphism induced on fibre products by two quasi-compact morphisms over a common base is
 quasi-compact. -/
 private theorem productMap_quasiCompact
-    {S A B X Y : Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
-    (f : A ⟶ X) (g : B ⟶ Y) [QuasiCompact f] [QuasiCompact g] :
-    QuasiCompact (AlgebraicGeometry.productMap pX pY f g) :=
-  MorphismProperty.pullbackMap (P := @QuasiCompact)
+    {S A B X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ S) (pY : Y ⟶ S)
+    (f : A ⟶ X) (g : B ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiCompact g] :
+    AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.productMap pX pY f g) :=
+  MorphismProperty.pullbackMap (P := @AlgebraicGeometry.QuasiCompact)
     (f := f ≫ pX) (g := g ≫ pY) (f' := pX) (g' := pY)
     (i₁ := f) (i₂ := g) inferInstance inferInstance rfl rfl
 
 /-- Over a field, the comparison from the fibre product of two morphisms to the fibre product of
 their scheme-theoretic images is scheme-theoretically dominant. -/
 private theorem imageToImage_isSchemeTheoreticallyDominant
-    {k : Type u} [Field k] {A B X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
-    (f : A ⟶ X) (g : B ⟶ Y) [QuasiCompact f] [QuasiCompact g] :
-    IsSchemeTheoreticallyDominant
+    {k : Type u} [Field k] {A B X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    (f : A ⟶ X) (g : B ⟶ Y) [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiCompact g] :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant
       (pullback.map (f ≫ pX) (g ≫ pY) (f.imageι ≫ pX) (g.imageι ≫ pY)
         f.toImage g.toImage (𝟙 _) (by simp) (by simp)) := by
   let h := AlgebraicGeometry.productMap pX pY f g
   let j := AlgebraicGeometry.productMap pX pY f.imageι g.imageι
   let d := pullback.map (f ≫ pX) (g ≫ pY) (f.imageι ≫ pX) (g.imageι ≫ pY)
     f.toImage g.toImage (𝟙 _) (by simp) (by simp)
-  have : QuasiCompact h := productMap_quasiCompact pX pY f g
+  have : AlgebraicGeometry.QuasiCompact h := productMap_quasiCompact pX pY f g
   obtain ⟨e, he, _⟩ := AlgebraicGeometry.existsUnique_imageProductMapIso pX pY f g
-  have : IsClosedImmersion j := by
+  have : AlgebraicGeometry.IsClosedImmersion j := by
     dsimp [j, AlgebraicGeometry.productMap]
-    let : MorphismProperty.IsStableUnderComposition (@IsClosedImmersion :
-        MorphismProperty Scheme.{u}) :=
+    let : MorphismProperty.IsStableUnderComposition (@AlgebraicGeometry.IsClosedImmersion :
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       ⟨fun _ _ _ _ => inferInstance⟩
-    exact MorphismProperty.pullbackMap (P := @IsClosedImmersion)
+    exact MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsClosedImmersion)
       (f := f.imageι ≫ pX) (g := g.imageι ≫ pY) (f' := pX) (g' := pY)
       (i₁ := f.imageι) (i₂ := g.imageι) inferInstance inferInstance rfl rfl
   have hfac : d = h.toImage ≫ e.hom := by
     apply (cancel_mono j).1
     dsimp [d, j, h, AlgebraicGeometry.productMap]
     rw [pullback.map_comp]
-    simp [Category.assoc, Scheme.Hom.toImage_imageι, he]
-  have : IsSchemeTheoreticallyDominant h.toImage :=
+    simp [Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, he]
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant h.toImage :=
     AlgebraicGeometry.toImage_isSchemeTheoreticallyDominant h
-  change IsSchemeTheoreticallyDominant d
+  change AlgebraicGeometry.IsSchemeTheoreticallyDominant d
   rw [hfac]
   infer_instance
 
 /-- Postcomposing both legs of a fibre product with an isomorphism of the base does not change the
 fibre product. -/
 private noncomputable abbrev pullbackPostcomposeIso
-    {X Y S T : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (e : S ≅ T) :
+    {X Y S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (e : S ≅ T) :
     pullback f g ≅ pullback (f ≫ e.hom) (g ≫ e.hom) :=
   asIso (pullback.map f g (f ≫ e.hom) (g ≫ e.hom)
     (𝟙 X) (𝟙 Y) e.hom (by simp) (by simp))
 
 /-- `pullbackPostcomposeIso` is compatible with the first projections. -/
 private theorem pullbackPostcomposeIso_hom_fst
-    {X Y S T : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (e : S ≅ T) :
+    {X Y S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (e : S ≅ T) :
     (pullbackPostcomposeIso f g e).hom ≫ pullback.fst (f ≫ e.hom) (g ≫ e.hom) =
       pullback.fst f g := by
   simp [pullbackPostcomposeIso, pullback.map]
 
 /-- `pullbackPostcomposeIso` is compatible with the second projections. -/
 private theorem pullbackPostcomposeIso_hom_snd
-    {X Y S T : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (e : S ≅ T) :
+    {X Y S T : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (e : S ≅ T) :
     (pullbackPostcomposeIso f g e).hom ≫ pullback.snd (f ≫ e.hom) (g ≫ e.hom) =
       pullback.snd f g := by
   simp [pullbackPostcomposeIso, pullback.map]
 
 /-- A morphism whose precomposition with a scheme-theoretically dominant morphism factors through
 `f` factors through the scheme-theoretic image of `f`. -/
-private theorem exists_lift_to_image_of_dominant {X Y Z W : Scheme.{u}} (f : X ⟶ Y) (m : Z ⟶ Y)
-    (d : W ⟶ Z) [IsSchemeTheoreticallyDominant d] (g : W ⟶ X) (h : d ≫ m = g ≫ f) :
+private theorem exists_lift_to_image_of_dominant {X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (m : Z ⟶ Y)
+    (d : W ⟶ Z) [AlgebraicGeometry.IsSchemeTheoreticallyDominant d] (g : W ⟶ X) (h : d ≫ m = g ≫ f) :
     ∃ e : Z ⟶ f.image, e ≫ f.imageι = m := by
   have hker : f.ker ≤ m.ker := by
     have hd : (d ≫ m).ker = m.ker := by
-      rw [Scheme.Hom.ker_comp, d.ker_eq_bot, Scheme.IdealSheafData.map_bot]
+      rw [AlgebraicGeometry.Scheme.Hom.ker_comp, d.ker_eq_bot, AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
     rw [← hd, h]
-    exact Scheme.Hom.le_ker_comp _ _
-  exact ⟨IsClosedImmersion.lift f.ker.subschemeι m (by simpa [f.ker.ker_subschemeι] using hker),
-    IsClosedImmersion.lift_fac _ _ _⟩
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+  exact ⟨AlgebraicGeometry.IsClosedImmersion.lift f.ker.subschemeι m (by simpa [f.ker.ker_subschemeι] using hker),
+    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _⟩
 
 /-- Over a field, composition of arrows of the target groupoid restricts to the scheme-theoretic
 image of the arrow map. -/
 private theorem exists_comp_lift_to_image
-    {S : Scheme.{u}} {k : Type u} [Field k]
+    {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
     {G₁ G₂ : GroupoidScheme S} (F : GroupoidScheme.Hom G₁ G₂)
     (hobjects : G₁.objects = G₂.objects)
-    (hfield : G₁.objects.left = Spec (.of k))
+    (hfield : G₁.objects.left = AlgebraicGeometry.Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects)
-    [QuasiCompact F.mapArrows.left] :
+    [AlgebraicGeometry.QuasiCompact F.mapArrows.left] :
     let A := F.mapArrows.left.ker
     let HArrows := Over.mk (A.subschemeι ≫ G₂.arrows.hom)
     let i : HArrows ⟶ G₂.arrows := Over.homMk A.subschemeι
@@ -189,12 +191,12 @@ private theorem exists_comp_lift_to_image
   let tgt : HArrows ⟶ G₂.objects := Over.homMk (A.subschemeι ≫ G₂.target.left)
   let f := F.mapArrows.left
   let ho : G₁.objects.left = G₂.objects.left := congrArg Over.left hobjects
-  let hfield₂ : G₂.objects.left = Spec (.of k) :=
+  let hfield₂ : G₂.objects.left = AlgebraicGeometry.Spec (.of k) :=
     (congrArg Over.left hobjects.symm).trans hfield
-  let e₁ : G₁.objects.left ≅ Spec (.of k) := eqToIso hfield
-  let e₂ : G₂.objects.left ≅ Spec (.of k) := eqToIso hfield₂
-  let pX : G₂.arrows.left ⟶ Spec (.of k) := G₂.source.left ≫ e₂.hom
-  let pY : G₂.arrows.left ⟶ Spec (.of k) := G₂.target.left ≫ e₂.hom
+  let e₁ : G₁.objects.left ≅ AlgebraicGeometry.Spec (.of k) := eqToIso hfield
+  let e₂ : G₂.objects.left ≅ AlgebraicGeometry.Spec (.of k) := eqToIso hfield₂
+  let pX : G₂.arrows.left ⟶ AlgebraicGeometry.Spec (.of k) := G₂.source.left ≫ e₂.hom
+  let pY : G₂.arrows.left ⟶ AlgebraicGeometry.Spec (.of k) := G₂.target.left ≫ e₂.hom
   have hmap : F.mapObjects.left = eqToHom ho := by
     simpa using congrArg Over.Hom.left hmapObjects
   have hs : f ≫ G₂.source.left = G₁.source.left ≫ F.mapObjects.left :=
@@ -233,9 +235,9 @@ private theorem exists_comp_lift_to_image
           (pullback.condition : pullback.fst src tgt ≫ src =
             pullback.snd src tgt ≫ tgt))
   let m : (pullback src tgt).left ⟶ G₂.arrows.left := (q₂ ≫ G₂.comp).left
-  have : IsSchemeTheoreticallyDominant q :=
+  have : AlgebraicGeometry.IsSchemeTheoreticallyDominant q :=
     imageToImage_isSchemeTheoreticallyDominant pX pY f f
-  have hdomd : IsSchemeTheoreticallyDominant d := by
+  have hdomd : AlgebraicGeometry.IsSchemeTheoreticallyDominant d := by
     dsimp [d]
     infer_instance
   have hαfst : α.hom ≫ pullback.fst (f ≫ pX) (f ≫ pY) =
@@ -284,7 +286,7 @@ private theorem exists_comp_lift_to_image
         simp [Category.assoc]
       _ = α.hom ≫ (pullback.fst (f ≫ pX) (f ≫ pY) ≫ f.toImage) ≫ f.imageι := by
         rw [hqfst]
-        simp [i, A, f, Scheme.Hom.imageι]
+        simp [i, A, f, AlgebraicGeometry.Scheme.Hom.imageι]
       _ = α.hom ≫ pullback.fst (f ≫ pX) (f ≫ pY) ≫ f.toImage ≫ f.imageι := by
         simp [Category.assoc]
       _ = (pullback.fst G₁.source G₁.target).left ≫ f := by
@@ -301,7 +303,7 @@ private theorem exists_comp_lift_to_image
         simp [Category.assoc]
       _ = α.hom ≫ (pullback.snd (f ≫ pX) (f ≫ pY) ≫ f.toImage) ≫ f.imageι := by
         rw [hqsnd]
-        simp [i, A, f, Scheme.Hom.imageι]
+        simp [i, A, f, AlgebraicGeometry.Scheme.Hom.imageι]
       _ = α.hom ≫ pullback.snd (f ≫ pX) (f ≫ pY) ≫ f.toImage ≫ f.imageι := by
         simp [Category.assoc]
       _ = (pullback.snd G₁.source G₁.target).left ≫ f := by
@@ -368,8 +370,8 @@ private theorem exists_comp_lift_to_image
 /-- The inverse morphism of the target groupoid restricts to the scheme-theoretic image of the
 arrow map. -/
 private theorem exists_inverse_lift_to_image
-    {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
-    (F : GroupoidScheme.Hom G₁ G₂) [QuasiCompact F.mapArrows.left] :
+    {S : AlgebraicGeometry.Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
+    (F : GroupoidScheme.Hom G₁ G₂) [AlgebraicGeometry.QuasiCompact F.mapArrows.left] :
     ∃ e : F.mapArrows.left.image ⟶ F.mapArrows.left.image,
       e ≫ F.mapArrows.left.imageι = F.mapArrows.left.imageι ≫ G₂.inverse.left := by
   let f := F.mapArrows.left
@@ -377,17 +379,17 @@ private theorem exists_inverse_lift_to_image
     simpa [f] using congrArg Over.Hom.left (groupoidHom_map_inverse F)
   have := toImage_isSchemeTheoreticallyDominant f
   exact exists_lift_to_image_of_dominant f _ f.toImage G₁.inverse.left
-    (by rw [Scheme.Hom.toImage_imageι_assoc, hrel])
+    (by rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, hrel])
 
 /-- The groupoid scheme structure on the scheme-theoretic image of the arrow map, together with
 the data identifying its objects, arrows and canonical morphism. -/
 private noncomputable def imageGroupoidData_construct
-    {S : Scheme.{u}} {k : Type u} [Field k]
+    {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
     {G₁ G₂ : GroupoidScheme S} (F : GroupoidScheme.Hom G₁ G₂)
     (hobjects : G₁.objects = G₂.objects)
-    (hfield : G₁.objects.left = Spec (.of k))
+    (hfield : G₁.objects.left = AlgebraicGeometry.Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects)
-    [QuasiCompact F.mapArrows.left] :
+    [AlgebraicGeometry.QuasiCompact F.mapArrows.left] :
     { H : GroupoidScheme S //
       ∃ (j : GroupoidScheme.Hom H G₂)
         (hHobjects : H.objects = G₂.objects)
@@ -625,12 +627,12 @@ private noncomputable def imageGroupoidData_construct
 arrow map of groupoid schemes over a field has the restricted groupoid structure. -/
 @[stacks 04QA]
 public theorem exists_groupoidScheme_image
-    {S : Scheme.{u}} {k : Type u} [Field k]
+    {S : AlgebraicGeometry.Scheme.{u}} {k : Type u} [Field k]
     {G₁ G₂ : GroupoidScheme S} (F : GroupoidScheme.Hom G₁ G₂)
     (hobjects : G₁.objects = G₂.objects)
-    (hfield : G₁.objects.left = Spec (.of k))
+    (hfield : G₁.objects.left = AlgebraicGeometry.Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects)
-    [QuasiCompact F.mapArrows.left] :
+    [AlgebraicGeometry.QuasiCompact F.mapArrows.left] :
     ∃ (H : GroupoidScheme S) (j : GroupoidScheme.Hom H G₂)
       (hHobjects : H.objects = G₂.objects)
       (hHarrows : H.arrows = Over.mk
@@ -641,3 +643,4 @@ public theorem exists_groupoidScheme_image
   ⟨_, (imageGroupoidData_construct F hobjects hfield hmapObjects).property⟩
 
 end AlgebraicGeometry
+end Stacks

@@ -104,15 +104,15 @@ ringed-site one.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite TopologicalSpace
-open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
-open Koszul.DerivedSystem (affineSite derivedCat unionOfBasicOpens basicOpens
+open _root_.Stacks.ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
+open _root_.Stacks.Koszul.DerivedSystem (affineSite derivedCat unionOfBasicOpens basicOpens
   koszulDerivedSystem HasQuasicoherentCohomology)
 
 universe u
@@ -131,7 +131,7 @@ omit [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additiv
   [Pretriangulated D] [IsTriangulated D] in
 /-- `𝟙_A ⊕ c` with `c = 0` is the idempotent `(x, y) ↦ (x, 0)`, after any reindexing of the
 second summand of the source. -/
-private lemma map_comp_map_eq_fst_comp_inl {A B W W' : D} (u : W' ⟶ W) {c : W ⟶ B}
+private lemma _root_.Stacks.CategoryTheory.Limits.Biprod.map_comp_map_eq_fst_comp_inl {A B W W' : D} (u : W' ⟶ W) {c : W ⟶ B}
     (hc : c = 0) :
     biprod.map (𝟙 A) u ≫ biprod.map (𝟙 A) c = (biprod.fst : A ⊞ W' ⟶ A) ≫ biprod.inl := by
   subst hc
@@ -141,7 +141,7 @@ omit [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additiv
   [Pretriangulated D] [IsTriangulated D] in
 /-- The square exhibiting a map that is the idempotent `(x, y) ↦ (x, 0)` of `A ⊞ B` as isomorphic,
 as an arrow, to `𝟙_A ⊕ c` for a zero `c`. -/
-private lemma arrow_comm {A B W Y Y₁ : D} (eY : Y ≅ A ⊞ B) (e₁ : Y₁ ≅ Y) {g : Y₁ ⟶ Y}
+private lemma _root_.Stacks.CategoryTheory.Limits.Biprod.arrow_comm {A B W Y Y₁ : D} (eY : Y ≅ A ⊞ B) (e₁ : Y₁ ≅ Y) {g : Y₁ ⟶ Y}
     (hg : g = e₁.hom ≫ eY.hom ≫ (biprod.fst : A ⊞ B ⟶ A) ≫ biprod.inl ≫ eY.inv)
     (u : B ≅ W) {c : W ⟶ B} (hc : c = 0) :
     (e₁ ≪≫ eY ≪≫ biprod.mapIso (Iso.refl A) u).hom ≫ biprod.map (𝟙 A) c = g ≫ eY.hom := by
@@ -149,7 +149,7 @@ private lemma arrow_comm {A B W Y Y₁ : D} (eY : Y ≅ A ⊞ B) (e₁ : Y₁ �
   simp only [Iso.trans_hom, biprod.mapIso_hom, Category.assoc, Iso.inv_hom_id,
     Category.comp_id]
   refine (Iso.cancel_iso_hom_left e₁ _ _).2 ((Iso.cancel_iso_hom_left eY _ _).2 ?_)
-  exact map_comp_map_eq_fst_comp_inl u.hom hc
+  exact Stacks.CategoryTheory.Limits.Biprod.map_comp_map_eq_fst_comp_inl u.hom hc
 
 /-- **The cone of a map that is the projection onto a summand.** Let `eY : Y ≅ A ⊞ B`, let
 `e₁ : Y₁ ≅ Y`, and let `g : Y₁ ⟶ Y` be, after those two identifications, the idempotent
@@ -160,7 +160,7 @@ The identity summand `A` contributes a zero cone and the cone of the zero endomo
 `CategoryTheory.Limits.Biprod.nonempty_iso_of_distTriang_biprod_map_id`; the second is the inverse
 rotation of the split triangle of `B` and `B⟦1⟧`, whose third morphism is zero, so that the
 inverse rotation's first morphism is the zero endomorphism of `B`. -/
-theorem nonempty_iso_biprod_shift_of_distTriang_idempotent {A B Y Y₁ Z : D} (eY : Y ≅ A ⊞ B)
+theorem _root_.Stacks.CategoryTheory.Limits.Biprod.nonempty_iso_biprod_shift_of_distTriang_idempotent {A B Y Y₁ Z : D} (eY : Y ≅ A ⊞ B)
     (e₁ : Y₁ ≅ Y) {g : Y₁ ⟶ Y}
     (hg : g = e₁.hom ≫ eY.hom ≫ (biprod.fst : A ⊞ B ⟶ A) ≫ biprod.inl ≫ eY.inv)
     {v : Y ⟶ Z} {w : Z ⟶ Y₁⟦(1 : ℤ)⟧} (hT : Triangle.mk g v w ∈ distTriang D) :
@@ -171,11 +171,11 @@ theorem nonempty_iso_biprod_shift_of_distTriang_idempotent {A B Y Y₁ Z : D} (e
     simp [binaryBiproductTriangle]
   let u : B ≅ (binaryBiproductTriangle B (B⟦(1 : ℤ)⟧)).invRotate.obj₁ :=
     (shiftEquiv D (1 : ℤ)).unitIso.app B
-  obtain ⟨Z₀, v₀, w₀, hT₀⟩ := distinguished_cocone_triangle
+  obtain ⟨Z₀, v₀, w₀, hT₀⟩ := Pretriangulated.distinguished_cocone_triangle
     (biprod.map (𝟙 A) (binaryBiproductTriangle B (B⟦(1 : ℤ)⟧)).invRotate.mor₁)
-  obtain ⟨e₀⟩ := nonempty_iso_of_distTriang_biprod_map_id _ hT₀ hT'
+  obtain ⟨e₀⟩ := Stacks.CategoryTheory.Limits.Biprod.nonempty_iso_of_distTriang_biprod_map_id _ hT₀ hT'
   obtain ⟨e, -, -⟩ := exists_iso_of_arrow_iso _ _ hT hT₀
-    (Arrow.isoMk _ _ (arrow_comm eY e₁ hg u hzero))
+    (Arrow.isoMk _ _ (Stacks.CategoryTheory.Limits.Biprod.arrow_comm eY e₁ hg u hzero))
   exact ⟨Triangle.π₃.mapIso e ≪≫ e₀⟩
 
 end Idempotent
@@ -193,7 +193,7 @@ every morphism `R₁ E ⟶ R₁ E'`.
 Fullness is what produces a morphism in the `R₃` model from the given one in the `R₁` model;
 the rest is the naturality of `θ` at `β` and at `γ`. The predicate `p` on the index is carried
 along untouched, so a clause about the middle object of the roof survives the transport. -/
-theorem exists_roof_of_natIso_comp {C D₁ D₂ : Type*} [Category C] [Category D₁] [Category D₂]
+theorem _root_.Stacks.CategoryTheory.Functor.exists_roof_of_natIso_comp {C D₁ D₂ : Type*} [Category C] [Category D₁] [Category D₂]
     (R₁ : C ⥤ D₁) (R₃ : C ⥤ D₂) (Φ : D₂ ⥤ D₁) [Φ.Full] [Φ.Faithful] (θ : R₃ ⋙ Φ ≅ R₁)
     {ι : Type*} (X : ι → C) (p : ι → Prop) (E E' : C)
     (h : ∀ α : R₃.obj E ⟶ R₃.obj E', ∃ (i : ι) (β : X i ⟶ E) (γ : X i ⟶ E'),
@@ -230,7 +230,7 @@ theorem isEquivalence_sliceToSubspace_mapDerivedCategory (U : (Spec A).Opens) :
       U).mapDerivedCategory.IsEquivalence :=
   let : (Stacks.SheafOfModules.sliceToSubspaceFunctor (Spec A).sheaf U).IsEquivalence :=
     inferInstanceAs (U.sheafOfModulesEquivOver
-      (_root_.structureSheaf (Spec A).sheaf)).functor.IsEquivalence
+      (structureSheaf (Spec A).sheaf)).functor.IsEquivalence
   Stacks.Injectives.mapDerivedCategory_isEquivalence _
 
 /-- **Restriction to `U` on derived categories, read through the slice site, is restriction to
@@ -386,7 +386,7 @@ private theorem exists_isPerfect_biprod_shift_iso_restrict_of_roof (f : Fin r �
         Nonempty ((F ⊞ F⟦(1 : ℤ)⟧) ≅
           (AlgebraicGeometry.RingedSpace.derivedRestrictModules (Spec A).toRingedSpace
             (unionOfBasicOpens f)).obj P) := by
-  obtain ⟨Z, v, w, hT⟩ := distinguished_cocone_triangle γ
+  obtain ⟨Z, v, w, hT⟩ := Pretriangulated.distinguished_cocone_triangle γ
   have hT' : (Triangle.mk γ v w : Triangle (DerivedCategory
         (StrictlyPerfect.OXMod.{u, u, u} (Spec A).toRingedSpace))) ∈ distTriang _ := hT
   -- Tag 08CR: the cone of `γ` is perfect.
@@ -467,7 +467,7 @@ private theorem exists_isPerfect_biprod_shift_iso_restrict_union (f : Fin r → 
   have hEr : AlgebraicGeometry.RingedSpace.IsPerfect (X := (Spec A).toRingedSpace)
       (DerivedCategory.Q.obj P) := hE
   exact exists_isPerfect_biprod_shift_iso_restrict_of_split f F _ hE
-    (isQuasicoherentDerived_of_isPseudoCoherent (Spec A) _ hEr.isPseudoCoherent) _
+    (AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent (Spec A) _ hEr.isPseudoCoherent) _
     (eU0 ≪≫ ((AlgebraicGeometry.RingedSpace.restrictModules (Spec A).toRingedSpace
       (unionOfBasicOpens f)).mapDerivedCategoryFactors.app P).symm)
 

@@ -47,6 +47,7 @@ point.
 * [Stacks Project, Tag 0E7Z](https://stacks.math.columbia.edu/tag/0E7Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -352,3 +353,4 @@ end Smoothing
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

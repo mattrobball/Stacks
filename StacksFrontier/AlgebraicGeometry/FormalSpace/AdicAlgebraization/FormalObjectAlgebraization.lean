@@ -32,17 +32,19 @@ to `ξ'_k ∈ W(Spec(R/Iᵏ⁺¹))`.
 * [Stacks Project, Tag 0GI8](https://stacks.math.columbia.edu/tag/0GI8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {W Wred : FppfSheaf B S hS} {i : Wred ⟶ W} (hW : IsLocallyNoetherian B S hS W)
   (hred : IsReduction B S hS W Wred i) (A : FormalBase S) (hA : ∀ n, B.Contains (A.truncation n))
   (w : ∀ n, W.obj.obj (op (truncationOver B S hS A hA n)))
@@ -76,7 +78,7 @@ theorem isReductionIdeal_restrict_quotientTruncation (L : Ideal A.R) (n : ℕ) :
 
 /-- The truncation `Spec((R/L)/𝔪ⁿ⁺¹)` is an affine scheme. -/
 instance isAffine_toScheme_quotientTruncation (L : Ideal A.R) (n : ℕ) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (quotientTruncation hS A hA L n)) :=
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (quotientTruncation hS A hA L n)) :=
   (quotientOver B S hS (quotientBaseStr A L) (contains_spec_quotientBase A hA L)
     (quotientBaseStage A L n)).property
 
@@ -191,7 +193,7 @@ theorem isReductionIdeal_formalObjectAlgebraization (k : ℕ) :
       (Ideal.map (chartRing (quotientBaseToChart hS A hA (formalObjectIdeal hred A hA w ^ (k + 1))))
         (formalObjectIdeal hred A hA w)) := by
   have := A.noetherian
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       (quotientBase hS A hA (formalObjectIdeal hred A hA w ^ (k + 1)))) :=
     (quotientOver B S hS A.toS (A.contains_spec_of_contains_truncation hA) _).property
   set I := formalObjectIdeal hred A hA w with hI
@@ -237,3 +239,4 @@ theorem isReductionIdeal_formalObjectAlgebraization (k : ℕ) :
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

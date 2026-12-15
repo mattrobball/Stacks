@@ -202,7 +202,7 @@ transposes: a morphism `θ : X ⟶ G.obj Y` has the same transpose through eithe
 once the two left adjoints are identified. Mathlib records the compatibility of
 `Adjunction.leftAdjointUniq` with the units and the counits; this is the compatibility with
 the hom-set bijections. -/
-theorem leftAdjointUniq_hom_app_homEquiv_symm (adj1 : F ⊣ G) (adj2 : F' ⊣ G) {X : C} {Y : D}
+theorem _root_.Stacks.CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (adj1 : F ⊣ G) (adj2 : F' ⊣ G) {X : C} {Y : D}
     (θ : X ⟶ G.obj Y) :
     (leftAdjointUniq adj1 adj2).hom.app X ≫ (adj2.homEquiv X Y).symm θ =
       (adj1.homEquiv X Y).symm θ := by
@@ -330,7 +330,7 @@ sections as a base change, is the objectwise adjoint transpose. -/
 lemma toPullbackObj_comp_pullbackTranspose (V : Cᵒᵖ) :
     toPullbackObj.{v} α M V ≫ Hom.app (pullbackTranspose.{v} α θ) V =
       transposeApp α θ V := by
-  have h := Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (extendScalarsAdjunction.{v} α)
+  have h := CategoryTheory.Adjunction.leftAdjointUniq_hom_app_homEquiv_symm (extendScalarsAdjunction.{v} α)
     (PresheafOfModules.pullbackPushforwardAdjunction.{max u v} (overId α)) θ
   have h2 := congrArg (fun g => Hom.app g V) h
   rw [PresheafOfModules.comp_app] at h2

@@ -104,13 +104,15 @@ compared with a kernel below it, and
 * [Stacks Project, Tag 01BD](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe r v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
@@ -131,13 +133,13 @@ public theorem preservesColimitsOfSize_uliftForPresentationFunctor' (R : Sheaf J
     PreservesColimitsOfSize.{r, r}
       (uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)) := by
   have : HasSheafify J AddCommGrpCat.{max u v r} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r} _
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r} _
   refine ⟨fun {K} _ => ?_⟩
-  have : PreservesColimitsOfShape K (toSheaf.{r} R) :=
+  have : PreservesColimitsOfShape K (_root_.SheafOfModules.toSheaf.{r} R) :=
     (preservesColimitsOfSize_of_univLE.{max u r, r, r, r} _).preservesColimitsOfShape
-  have : PreservesColimitsOfShape K (toSheaf.{max u v r} R) :=
+  have : PreservesColimitsOfShape K (_root_.SheafOfModules.toSheaf.{max u v r} R) :=
     (preservesColimitsOfSize_of_univLE.{max u v r, max u v r, r, r} _).preservesColimitsOfShape
   exact preservesColimitsOfShape_uliftForPresentationFunctor.{r, r, max u v r, r, r, v, u} R K
 
@@ -147,7 +149,7 @@ colimit-preservation hypothesis discharged by
 `SheafOfModules.preservesColimitsOfSize_uliftForPresentationFunctor'`. -/
 public theorem Presentation.hasGlobalPresentation {R : Sheaf J RingCat.{r}}
     [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
-    {M : SheafOfModules.{r} R} (P : M.Presentation) : M.HasGlobalPresentation :=
+    {M : SheafOfModules.{r} R} (P : M.Presentation) : (HasGlobalPresentation M) :=
   HasGlobalPresentation.of_presentation_of_preservesColimits
     (preservesColimitsOfSize_uliftForPresentationFunctor' R) P
 
@@ -161,15 +163,15 @@ variable {R : Sheaf J RingCat.{r}}
 quasi-coherent in the sense of Stacks 03DL(6): each presentation becomes a global presentation
 on its slice, and quasi-coherence is local on a covering family by Stacks 03DN. -/
 public theorem QuasicoherentData.isQuasicoherentOnSite {M : SheafOfModules.{r} R}
-    (q : M.QuasicoherentData.{u}) : M.IsQuasicoherentOnSite :=
+    (q : M.QuasicoherentData.{u}) : (IsQuasicoherentOnSite M) :=
   (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).2
-    ⟨q.I, q.X, q.coversTop, fun i => (q.presentation i).hasGlobalPresentation⟩
+    ⟨q.I, q.X, q.coversTop, fun i => (Presentation.hasGlobalPresentation (q.presentation i))⟩
 
 /-- **Mathlib's quasi-coherence implies the quasi-coherence of Stacks 03DL(6).** -/
 public theorem isQuasicoherentOnSite_of_isQuasicoherent (M : SheafOfModules.{r} R)
-    [M.IsQuasicoherent] : M.IsQuasicoherentOnSite :=
+    [M.IsQuasicoherent] : (IsQuasicoherentOnSite M) :=
   QuasicoherentData.isQuasicoherentOnSite
-    (IsQuasicoherent.nonempty_quasicoherentData (M := M)).some
+    (_root_.SheafOfModules.IsQuasicoherent.nonempty_quasicoherentData (M := M)).some
 
 end Quasicoherent
 
@@ -211,7 +213,7 @@ public theorem preservesFiniteLimits_uliftForPresentationFunctor (R : Sheaf J Ri
     [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}] :
     PreservesFiniteLimits (uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)) := by
   have : HasSheafify J AddCommGrpCat.{max u v r} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r} _
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r} _
   have : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r} _
   constructor
@@ -221,15 +223,15 @@ public theorem preservesFiniteLimits_uliftForPresentationFunctor (R : Sheaf J Ri
     preservesLimitsOfShape_sheafCompose_uliftFunctor K
   have h2 : PreservesLimitsOfShape K
       ((uliftForPresentationFunctor (R := R) :
-          SheafOfModules.{r} R ⥤ SheafOfModules.{max u v r} R) ⋙ toSheaf.{max u v r} R) :=
+          SheafOfModules.{r} R ⥤ SheafOfModules.{max u v r} R) ⋙ _root_.SheafOfModules.toSheaf.{max u v r} R) :=
     preservesLimitsOfShape_of_natIso
       (uliftForPresentationFunctorCompToSheafIso R :
         (uliftForPresentationFunctor (R := R) :
             SheafOfModules.{r} R ⥤ SheafOfModules.{max u v r} R) ⋙
-          toSheaf.{max u v r} R ≅ _).symm
-  have : ReflectsLimitsOfShape K (toSheaf.{max u v r} R) :=
+          _root_.SheafOfModules.toSheaf.{max u v r} R ≅ _).symm
+  have : ReflectsLimitsOfShape K (_root_.SheafOfModules.toSheaf.{max u v r} R) :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
-  exact preservesLimitsOfShape_of_reflects_of_preserves _ (toSheaf.{max u v r} R)
+  exact preservesLimitsOfShape_of_reflects_of_preserves _ (_root_.SheafOfModules.toSheaf.{max u v r} R)
 
 /-- **The universe lift of a kernel is the kernel of the universe lift**, a kernel being a
 finite limit and the lift preserving those by
@@ -310,15 +312,15 @@ variable [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrp
 /-- Any family of global sections of `M` is hit by a map out of a free module on a type in
 `Type r`, the generators being indexed by (a type in `Type r` receiving) the family surjectively. -/
 private theorem exists_free_hom_of_sections (M : SheafOfModules.{r} R) [Small.{r} M.sections]
-    {ι : Type*} (g : ι → (unit R ⟶ M)) :
-    ∃ (A : Type r) (idx : ι → A) (π : free (R := R) A ⟶ M),
-      Function.Surjective idx ∧ ∀ i, ιFree (idx i) ≫ π = g i := by
+    {ι : Type*} (g : ι → (_root_.SheafOfModules.unit R ⟶ M)) :
+    ∃ (A : Type r) (idx : ι → A) (π : _root_.SheafOfModules.free (R := R) A ⟶ M),
+      Function.Surjective idx ∧ ∀ i, _root_.SheafOfModules.ιFree (idx i) ≫ π = g i := by
   set idx : ι → Shrink.{r} M.sections := fun i ↦ equivShrink _ (M.unitHomEquiv (g i)) with hidx
   refine ⟨Set.range idx, fun i ↦ ⟨idx i, i, rfl⟩,
     M.freeHomEquiv.symm fun s ↦ (equivShrink M.sections).symm s.val, ?_, fun i ↦ ?_⟩
   · rintro ⟨_, i, rfl⟩
     exact ⟨i, rfl⟩
-  · rw [← unitHomEquiv_symm_freeHomEquiv_apply, Equiv.apply_symm_apply]
+  · rw [← _root_.SheafOfModules.unitHomEquiv_symm_freeHomEquiv_apply, Equiv.apply_symm_apply]
     simp [hidx]
 
 /-- **A global presentation gives a `SheafOfModules.Presentation`**, the converse of
@@ -346,7 +348,7 @@ are small as well, so `a ≫ d` factors through `L α` for a map `α : free T �
 `SheafOfModules.presentationOfIsCokernelFree` reads off the presentation. -/
 public theorem HasGlobalPresentation.nonempty_presentation_of_small_sections
     [∀ N : SheafOfModules.{r} R, Small.{r} N.sections]
-    {M : SheafOfModules.{r} R} (h : M.HasGlobalPresentation) : Nonempty M.Presentation := by
+    {M : SheafOfModules.{r} R} (h : (HasGlobalPresentation M)) : Nonempty M.Presentation := by
   classical
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
   have hU : PreservesColimitsOfSize.{r, r}
@@ -356,26 +358,26 @@ public theorem HasGlobalPresentation.nonempty_presentation_of_small_sections
   obtain ⟨A, idx, π, hidx, hfac⟩ :=
     exists_free_hom_of_sections M fun i ↦ uliftForPresentationMapDown (ι i ≫ b)
   -- The comparison map out of the big coproduct, and the splitting its index set affords.
-  set d : P ⟶ uliftForPresentation.{u, v, r, r, max u v r} (free (R := R) A) :=
+  set d : P ⟶ uliftForPresentation.{u, v, r, r, max u v r} (_root_.SheafOfModules.free (R := R) A) :=
     Cofan.IsColimit.desc hP
-      (fun i ↦ uliftForPresentationMap.{u, v, r, r, max u v r} (ιFree (idx i))) with hd
+      (fun i ↦ uliftForPresentationMap.{u, v, r, r, max u v r} (_root_.SheafOfModules.ιFree (idx i))) with hd
   have hdfac : ∀ i, ι i ≫ d =
-      uliftForPresentationMap.{u, v, r, r, max u v r} (ιFree (R := R) (idx i)) :=
+      uliftForPresentationMap.{u, v, r, r, max u v r} (_root_.SheafOfModules.ιFree (R := R) (idx i)) :=
     fun i ↦ Cofan.IsColimit.fac hP _ i
   have hdb : d ≫ uliftForPresentationMap.{u, v, r, r, max u v r} π = b := by
     refine Cofan.IsColimit.hom_ext hP _ _ fun i ↦ ?_
     rw [Limits.cofan_mk_inj, ← Category.assoc, hdfac i, ← uliftForPresentationMap_comp, hfac i]
     exact uliftForPresentationMap_down _
   have hfreeA : IsColimit (Cofan.mk
-      (uliftForPresentation.{u, v, r, r, max u v r} (free (R := R) A))
-      fun s : A ↦ uliftForPresentationMap.{u, v, r, r, max u v r} (ιFree s)) :=
+      (uliftForPresentation.{u, v, r, r, max u v r} (_root_.SheafOfModules.free (R := R) A))
+      fun s : A ↦ uliftForPresentationMap.{u, v, r, r, max u v r} (_root_.SheafOfModules.ιFree s)) :=
     (Cofan.isColimitMapCoconeEquiv
         (uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)) _
-        (Cofan.mk (free (R := R) A) ιFree)).toFun
-      (isColimitOfPreserves _ (isColimitFreeCofan A))
-  set j : uliftForPresentation.{u, v, r, r, max u v r} (free (R := R) A) ⟶ P :=
+        (Cofan.mk (_root_.SheafOfModules.free (R := R) A) _root_.SheafOfModules.ιFree)).toFun
+      (isColimitOfPreserves _ (_root_.SheafOfModules.isColimitFreeCofan A))
+  set j : uliftForPresentation.{u, v, r, r, max u v r} (_root_.SheafOfModules.free (R := R) A) ⟶ P :=
     Cofan.IsColimit.desc hfreeA (fun s ↦ ι (Function.surjInv hidx s)) with hj
-  have hjfac : ∀ s : A, uliftForPresentationMap.{u, v, r, r, max u v r} (ιFree s) ≫ j =
+  have hjfac : ∀ s : A, uliftForPresentationMap.{u, v, r, r, max u v r} (_root_.SheafOfModules.ιFree s) ≫ j =
       ι (Function.surjInv hidx s) :=
     fun s ↦ Cofan.IsColimit.fac hfreeA _ s
   have hjd : j ≫ d = 𝟙 _ := by
@@ -392,7 +394,7 @@ public theorem HasGlobalPresentation.nonempty_presentation_of_small_sections
     ((cancel_epi (uliftForPresentationMap.{u, v, r, r, max u v r} π)).mp (by
       rw [← uliftForPresentationMap_comp, ← uliftForPresentationMap_comp, hpq]))⟩
   -- The relations: the global sections of `kernel π` named by the second coproduct.
-  set sk : K → (unit R ⟶ free (R := R) A) :=
+  set sk : K → (_root_.SheafOfModules.unit R ⟶ _root_.SheafOfModules.free (R := R) A) :=
     fun k ↦ uliftForPresentationMapDown (κ k ≫ a ≫ d) with hsk
   have hskL : ∀ k, uliftForPresentationMap.{u, v, r, r, max u v r} (sk k) = κ k ≫ a ≫ d :=
     fun k ↦ uliftForPresentationMap_down _
@@ -404,13 +406,13 @@ public theorem HasGlobalPresentation.nonempty_presentation_of_small_sections
     rw [hdb, hab, comp_zero]
   obtain ⟨T, idx', π₁, -, hfac'⟩ := exists_free_hom_of_sections (kernel π)
     fun k ↦ kernel.lift π (sk k) (hskπ k)
-  set α : free (R := R) T ⟶ free (R := R) A := π₁ ≫ kernel.ι π with hα
+  set α : _root_.SheafOfModules.free (R := R) T ⟶ _root_.SheafOfModules.free (R := R) A := π₁ ≫ kernel.ι π with hα
   have hαπ : α ≫ π = 0 := by rw [hα, Category.assoc, kernel.condition, comp_zero]
-  set ε : Q ⟶ uliftForPresentation.{u, v, r, r, max u v r} (free (R := R) T) :=
+  set ε : Q ⟶ uliftForPresentation.{u, v, r, r, max u v r} (_root_.SheafOfModules.free (R := R) T) :=
     Cofan.IsColimit.desc hQ
-      (fun k ↦ uliftForPresentationMap.{u, v, r, r, max u v r} (ιFree (idx' k))) with hε
+      (fun k ↦ uliftForPresentationMap.{u, v, r, r, max u v r} (_root_.SheafOfModules.ιFree (idx' k))) with hε
   have hεfac : ∀ k, κ k ≫ ε =
-      uliftForPresentationMap.{u, v, r, r, max u v r} (ιFree (R := R) (idx' k)) :=
+      uliftForPresentationMap.{u, v, r, r, max u v r} (_root_.SheafOfModules.ιFree (R := R) (idx' k)) :=
     fun k ↦ Cofan.IsColimit.fac hQ _ k
   have hεα : ε ≫ uliftForPresentationMap.{u, v, r, r, max u v r} α = a ≫ d := by
     refine Cofan.IsColimit.hom_ext hQ _ _ fun k ↦ ?_
@@ -450,7 +452,7 @@ public theorem HasGlobalPresentation.nonempty_presentation_of_small_sections
     refine ⟨uliftForPresentationMapDown m, uliftForPresentationMap_injective ?_⟩
     rw [uliftForPresentationMap_comp, uliftForPresentationMap_down]
     exact hm'
-  exact ⟨presentationOfIsCokernelFree α π hαπ hcol⟩
+  exact ⟨_root_.SheafOfModules.presentationOfIsCokernelFree α π hαπ hcol⟩
 
 end Descend
 
@@ -465,7 +467,7 @@ Stacks 03DN the global presentations may be taken on a family covering the final
 a site small relative to the universe of the sections each of them is a
 `SheafOfModules.Presentation`. -/
 public theorem IsQuasicoherentOnSite.nonempty_quasicoherentData [UnivLE.{max u v r, r}]
-    {M : SheafOfModules.{r} R} (h : M.IsQuasicoherentOnSite) :
+    {M : SheafOfModules.{r} R} (h : (IsQuasicoherentOnSite M)) :
     Nonempty M.QuasicoherentData.{u} := by
   obtain ⟨I, X, hX, hP⟩ :=
     (Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation M).1 h
@@ -477,7 +479,7 @@ public theorem IsQuasicoherentOnSite.nonempty_quasicoherentData [UnivLE.{max u v
 /-- **The quasi-coherence of Stacks 03DL(6) implies Mathlib's**, on a site whose objects and
 morphisms are small relative to the universe of the sections. -/
 public theorem IsQuasicoherentOnSite.isQuasicoherent [UnivLE.{max u v r, r}]
-    {M : SheafOfModules.{r} R} (h : M.IsQuasicoherentOnSite) : M.IsQuasicoherent :=
+    {M : SheafOfModules.{r} R} (h : (IsQuasicoherentOnSite M)) : M.IsQuasicoherent :=
   (IsQuasicoherentOnSite.nonempty_quasicoherentData h).some.isQuasicoherent
 
 /-- **Mathlib's quasi-coherence and the quasi-coherence of Stacks 03DL(6) agree** on a site
@@ -485,7 +487,7 @@ whose objects and morphisms are small relative to the universe of the sections. 
 is not removable: on the big fppf site over `S : Scheme.{u}` the site lives in `Type (u + 1)`
 and the sections in `Type u`, where it fails by `not_univLE_succ`. -/
 public theorem isQuasicoherent_iff_isQuasicoherentOnSite [UnivLE.{max u v r, r}]
-    (M : SheafOfModules.{r} R) : M.IsQuasicoherent ↔ M.IsQuasicoherentOnSite :=
+    (M : SheafOfModules.{r} R) : M.IsQuasicoherent ↔ (IsQuasicoherentOnSite M) :=
   ⟨fun _ => isQuasicoherentOnSite_of_isQuasicoherent M, fun h => h.isQuasicoherent⟩
 
 end Equivalence
@@ -502,3 +504,4 @@ public theorem not_univLE_succ : ¬ UnivLE.{u + 1, u} := by
   exact fun h => not_small_type.{u} (h (Type u))
 
 end
+end Stacks

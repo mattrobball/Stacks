@@ -74,20 +74,22 @@ quotients of Stacks 082M are formed with; the separately constructed cokernel in
 * [Stacks Project, Tag 05VU](https://stacks.math.columbia.edu/tag/05VU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U X : AlgebraicSpaces B S hS}
 
 /-- Inverse image along an étale morphism is left exact. -/
@@ -208,14 +210,14 @@ theorem isFlatOver_modulePushforward_of_isOpenImmersion {Y : AlgebraicSpaces B S
     (Q : Modules.{u, u} B S hS U.obj U.property)
     (hcl : IsClosed (pointsMap B S hS U.obj j.hom ''
       supportOfSheaf B S hS U.obj ((SheafOfModules.toSheaf _).obj Q)))
-    (hqc : ((modulePushforward B S hS j).obj Q).IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS j).obj Q)))
     (hflat : IsFlatOver B S hS U.property (j ≫ g).hom Q) :
     IsFlatOver B S hS X.property g.hom ((modulePushforward B S hS j).obj Q) := by
   have := isIso_modulePullbackAdjunction_counit_of_isOpenImmersion B S hS j hj Q
   let e : (modulePullback B S hS j).obj ((modulePushforward B S hS j).obj Q) ≅ Q :=
     asIso ((modulePullbackAdjunction B S hS j).counit.app Q)
-  have hqc' : ((modulePullback B S hS j).obj
-      ((modulePushforward B S hS j).obj Q)).IsQuasicoherentOnSite :=
+  have hqc' : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS j).obj
+      ((modulePushforward B S hS j).obj Q))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS j _ hqc
   have hflat' : IsFlatOver B S hS U.property (j ≫ g).hom
       ((modulePullback B S hS j).obj ((modulePushforward B S hS j).obj Q)) :=
@@ -245,10 +247,10 @@ target; the restriction of `j_*Q` to the first is `Q`, by the counit of Stacks 0
 second is zero, its support being the image of the support of `Q`. -/
 theorem isFinitePresentationOnSite_modulePushforward_of_isOpenImmersion (j : U ⟶ X)
     (hj : IsOpenImmersion B S hS j.hom) (Q : Modules.{u, u} B S hS U.obj U.property)
-    (hQ : Q.IsFinitePresentationOnSite)
+    (hQ : (SheafOfModules.IsFinitePresentationOnSite Q))
     (hcl : IsClosed (pointsMap B S hS U.obj j.hom ''
       supportOfSheaf B S hS U.obj ((SheafOfModules.toSheaf _).obj Q))) :
-    ((modulePushforward B S hS j).obj Q).IsFinitePresentationOnSite := by
+    (SheafOfModules.IsFinitePresentationOnSite ((modulePushforward B S hS j).obj Q)) := by
   set Z := pointsMap B S hS U.obj j.hom ''
     supportOfSheaf B S hS U.obj ((SheafOfModules.toSheaf _).obj Q)
   let W := openPointsSubspace B S hS X Zᶜ hcl.isOpen_compl
@@ -376,7 +378,7 @@ def extendSubobjectCokernelIso (j : U ⟶ X) (hj : IsOpenImmersion B S hS j.hom)
       supportOfSheaf B S hS U.obj ((SheafOfModules.toSheaf _).obj Q))) :
     cokernel (extendSubobject B S hS j e p).arrow ≅ (modulePushforward B S hS j).obj Q :=
   have := epi_extendSubobject_projection B S hS j hj e p hcl
-  Abelian.cokernelKernelSubobjectIso _
+  CategoryTheory.Abelian.cokernelKernelSubobjectIso _
 
 /-- The support of the quotient by the direct image of a quotient is the image of the support of
 the quotient. -/
@@ -399,7 +401,7 @@ theorem conjSubobject_extendSubobject (j : U ⟶ X) (hj : IsOpenImmersion B S hS
     (p : P₂.obj M ⟶ Q) [Epi p]
     (hcl : IsClosed (pointsMap B S hS U.obj j.hom ''
       supportOfSheaf B S hS U.obj ((SheafOfModules.toSheaf _).obj Q))) :
-    Functor.conjSubobject e (extendSubobject B S hS j e p) = kernelSubobject p := by
+    CategoryTheory.Functor.conjSubobject e (extendSubobject B S hS j e p) = kernelSubobject p := by
   have hepi := epi_extendSubobject_projection B S hS j hj e p hcl
   have hε := isIso_modulePullbackAdjunction_counit_of_isOpenImmersion B S hS j hj Q
   have hα : e.hom.app M ≫ (modulePullback B S hS j).map
@@ -407,7 +409,7 @@ theorem conjSubobject_extendSubobject (j : U ⟶ X) (hj : IsOpenImmersion B S hS
         (asIso ((modulePullbackAdjunction B S hS j).counit.app Q)).hom = p := by
     rw [asIso_hom, modulePullback_map_homEquiv_comp_counit, ← Category.assoc, Iso.hom_inv_id_app,
       Category.id_comp]
-  exact Functor.conjSubobject_kernelSubobject_eq e _ p _ hα
+  exact CategoryTheory.Functor.conjSubobject_kernelSubobject_eq e _ p _ hα
 
 /-- **The direct image of the restriction of a quotient is that quotient**, when the unit of
 Stacks 03LU is an isomorphism at the quotient — which is the case when its support is closed and
@@ -417,12 +419,12 @@ theorem extendSubobject_eq_of_isIso_unit (j : U ⟶ X) (e : P₂ ≅ P₁ ⋙ mo
     {M : C} (L : Subobject
         (P₁.obj M)) {Q : Modules.{u, u} B S hS U.obj U.property} (p : P₂.obj M ⟶ Q)
     (θ : Q ≅ (modulePullback B S hS j).obj (cokernel L.arrow))
-    (hθ : p ≫ θ.hom = Functor.conjQuotientProjection e L)
+    (hθ : p ≫ θ.hom = CategoryTheory.Functor.conjQuotientProjection e L)
     (hη : IsIso ((modulePullbackAdjunction B S hS j).unit.app (cokernel L.arrow))) :
     extendSubobject B S hS j e p = L := by
   set adj := modulePullbackAdjunction B S hS j
   have hψ : (e.inv.app M ≫ p) ≫ θ.hom = (modulePullback B S hS j).map (cokernel.π L.arrow) := by
-    rw [Category.assoc, hθ, Functor.conjQuotientProjection, ← Category.assoc, Iso.inv_hom_id_app,
+    rw [Category.assoc, hθ, CategoryTheory.Functor.conjQuotientProjection, ← Category.assoc, Iso.inv_hom_id_app,
       Category.id_comp]
   have key : adj.homEquiv (P₁.obj M) Q (e.inv.app M ≫ p) ≫ (modulePushforward B S hS j).map θ.hom =
       cokernel.π L.arrow ≫ adj.unit.app (cokernel L.arrow) := by
@@ -438,10 +440,11 @@ theorem extendSubobject_eq_of_isIso_unit (j : U ⟶ X) (e : P₂ ≅ P₁ ⋙ mo
     _ = kernelSubobject (cokernel.π L.arrow ≫ adj.unit.app (cokernel L.arrow)) := by
         simp only [key]
     _ = kernelSubobject (cokernel.π L.arrow) := @kernelSubobject_comp_mono _ _ _ _ _ _ _ _ _ hm'
-    _ = L := kernelSubobject_cokernel_π L
+    _ = L := CategoryTheory.Limits.kernelSubobject_cokernel_π L
 
 end Extension
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

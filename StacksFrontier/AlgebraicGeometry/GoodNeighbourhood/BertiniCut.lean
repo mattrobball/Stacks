@@ -40,9 +40,10 @@ and `v` vanishes, `T ∩ Z(v)` is smooth of relative dimension `r`. "General" me
 * SGA 4, Exposé XI, 3.3.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite _root_.TopologicalSpace
 open Stacks.Ample Stacks.ProjectiveFromSections Stacks.SectionsVanishingOnSubscheme
 
 universe u
@@ -78,7 +79,7 @@ theorem not_isClosed_singleton_of_mem_genericPoints {G : Scheme.{u}} (f : G ⟶ 
   have hdim := topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field (r + 1) f η
   have hemb : Topology.IsOpenEmbedding (Subtype.val : ({η} : Set G) → G) :=
     hopen.isOpenEmbedding_subtypeVal
-  have h1 := hemb.topologicalKrullDimAt_eq ⟨η, rfl⟩
+  have h1 := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hemb ⟨η, rfl⟩)
   have h2 : topologicalKrullDimAt ({η} : Set G) ⟨η, rfl⟩ ≤ 0 := by
     have : DiscreteTopology ({η} : Set G) := by
       have : Subsingleton ({η} : Set G) := (Set.subsingleton_singleton).coe_sort
@@ -157,7 +158,7 @@ theorem exists_cutGood [IsAlgClosed k] [IsProper p] (I : X.IdealSheafData) (c : 
   have : CompactSpace T.subscheme := QuasiCompact.compactSpace_of_compactSpace T.subschemeι
   have : IsLocallyNoetherian T.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (T.subschemeι ≫ p)
-  have : IsNoetherian T.subscheme := {}
+  have : AlgebraicGeometry.IsNoetherian T.subscheme := {}
   set M := tensorPowModule X L n
   set G := goodLocus p T (r + 1)
   set ιG : G.toScheme ⟶ X := G.ι ≫ T.subschemeι
@@ -245,7 +246,7 @@ theorem exists_cutGood [IsAlgClosed k] [IsProper p] (I : X.IdealSheafData) (c : 
   have hsmW : Smooth ((ZG.comap Wo.ι).subschemeι ≫ Wo.ι ≫ fG) := by
     rw [← hZ1, ← hD₁base]; exact h₁
   have hreg : ∀ y : G.toScheme, IsRegularLocalRing (G.toScheme.presheaf.stalk y) :=
-    fun y => isRegularLocalRing_stalk_of_smooth_over_field fG y
+    fun y => Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field fG y
   have hgerm : ∀ y : G.toScheme, y ∈ ZG.support → y ∉ Set.range Wo.ι.base →
       (M'.presheaf.Γgerm y).hom t ∉ Stacks.ImmersionEvaluationSurjective.maximalSqSmul M' y := by
     intro y _ hyW
@@ -283,3 +284,4 @@ theorem exists_cutGood [IsAlgClosed k] [IsProper p] (I : X.IdealSheafData) (c : 
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

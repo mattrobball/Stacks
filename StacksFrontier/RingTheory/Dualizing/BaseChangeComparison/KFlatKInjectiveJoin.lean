@@ -86,7 +86,7 @@ theorem modelRestrictScalarsNatIso_hom_app_of_iso
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ) [J.IsKInjective] [I.IsKInjective]
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I) [QuasiIso q]
-    (hK : K.KFlat) {X : DerivedCategory (ModuleCat.{u} R)}
+    (hK : (Stacks.CochainComplex.KFlat K)) {X : DerivedCategory (ModuleCat.{u} R)}
     {Y : DerivedCategory (ModuleCat.{u} A)}
     (eX : X ≅ DerivedCategory.Q.obj K) (eY : Y ≅ DerivedCategory.Q.obj J) :
     (modelRestrictScalarsNatIso f F α).hom.app (Opposite.op X, Y) =
@@ -104,7 +104,7 @@ theorem modelRestrictScalarsNatIso_inv_app_of_iso
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ) [J.IsKInjective] [I.IsKInjective]
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I) [QuasiIso q]
-    (hK : K.KFlat) {X : DerivedCategory (ModuleCat.{u} R)}
+    (hK : (Stacks.CochainComplex.KFlat K)) {X : DerivedCategory (ModuleCat.{u} R)}
     {Y : DerivedCategory (ModuleCat.{u} A)}
     (eX : X ≅ DerivedCategory.Q.obj K) (eY : Y ≅ DerivedCategory.Q.obj J) :
     (modelRestrictScalarsNatIso f F α).inv.app (Opposite.op X, Y) =
@@ -124,7 +124,7 @@ theorem modelRestrictScalarsNatIso_inv_app_of_iso
 `R`-modules the comparison `α` of a model `F` of derived extension of scalars is invertible at
 `X`, so `F (Q X)` is the class of the complex `A ⊗_R X`; composing with a K-injective resolution
 `n : A ⊗_R X ⟶ J` identifies it with the class of a K-injective complex. -/
-noncomputable def kFlatKInjectiveJoin (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : X.KFlat)
+noncomputable def kFlatKInjectiveJoin (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
     (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (n : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj X ⟶ J) [QuasiIso n] :
     F.obj (DerivedCategory.Q.obj X) ≅ DerivedCategory.Q.obj J :=
@@ -134,7 +134,7 @@ noncomputable def kFlatKInjectiveJoin (X : CochainComplex (ModuleCat.{u} R) ℤ)
 /-- The forward map of `kFlatKInjectiveJoin` is the component `α.app X` followed by the class
 of the K-injective resolution `n`. -/
 @[simp]
-theorem kFlatKInjectiveJoin_hom (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : X.KFlat)
+theorem kFlatKInjectiveJoin_hom (X : CochainComplex (ModuleCat.{u} R) ℤ) (hX : (Stacks.CochainComplex.KFlat X))
     (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (n : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj X ⟶ J) [QuasiIso n] :
     (kFlatKInjectiveJoin f F α X hX J n).hom = α.app X ≫ DerivedCategory.Q.map n :=
@@ -148,8 +148,8 @@ K-injective resolution `J` of `A ⊗_R P`, conjugated by the join
 `Stacks.DerivedHom.BaseChange.kFlatKInjectiveJoin` and by an identification of the contravariant
 variable with a K-flat complex. -/
 theorem modelRestrictScalarsNatIso_hom_app_kFlatKInjectiveJoin
-    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : K.KFlat)
-    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat)
+    (K : CochainComplex (ModuleCat.{u} R) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
+    (P : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P))
     (J : CochainComplex (ModuleCat.{u} A) ℤ) [J.IsKInjective]
     (n : (CochainComplex.extendScalarsLarge.{u, u, u} f).obj P ⟶ J) [QuasiIso n]
     (I : CochainComplex (ModuleCat.{u} R) ℤ) [I.IsKInjective]
@@ -171,7 +171,7 @@ restriction of scalars of `J`. -/
 theorem exists_kFlatKInjectiveJoin (X : DerivedCategory (ModuleCat.{u} R))
     (Y : DerivedCategory (ModuleCat.{u} A)) :
     ∃ (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
-      (I : CochainComplex (ModuleCat.{u} R) ℤ) (_ : K.KFlat) (_ : J.IsKInjective)
+      (I : CochainComplex (ModuleCat.{u} R) ℤ) (_ : (Stacks.CochainComplex.KFlat K)) (_ : J.IsKInjective)
       (_ : I.IsKInjective) (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
       (_ : QuasiIso q), Nonempty (X ≅ DerivedCategory.Q.obj K) ∧
         Nonempty (Y ≅ DerivedCategory.Q.obj J) := by

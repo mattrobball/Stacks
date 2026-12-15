@@ -60,11 +60,13 @@ being exactly what makes the generator term cancel.
 * [Stacks Project, Tag 0GZ4](https://stacks.math.columbia.edu/tag/0GZ4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 universe u z
 
@@ -287,3 +289,4 @@ end Lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

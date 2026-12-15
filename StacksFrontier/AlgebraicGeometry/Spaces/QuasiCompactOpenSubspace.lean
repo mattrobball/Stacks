@@ -43,18 +43,20 @@ part (3), which is the form Noetherianity of an algebraic space carries.
 * [Stacks Project, Tag 0855](https://stacks.math.columbia.edu/tag/0855)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **An immersion into a Noetherian algebraic space has quasi-compact source.** The map on
 points induced by an immersion is a topological embedding by part one of Stacks 0ABJ, and the
@@ -100,3 +102,4 @@ theorem isQuasiCompact_ι_of_isNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

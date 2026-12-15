@@ -42,13 +42,15 @@ essential-surjectivity hypothesis true, and is not used here.
 * [Stacks Project, Tag 0GS2](https://stacks.math.columbia.edu/tag/0GS2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0A48, granted essential surjectivity.** If `A` is a henselian local
 ring, `X` is proper over `Spec A`, and base change to the closed fibre is essentially surjective
@@ -60,14 +62,14 @@ This is
 for the henselian pair `(A, 𝔪)` of `henselianPair_maximalIdeal`. -/
 theorem isEquivalence_finiteEtaleBaseChange_closedFibre_of_essSurj
     (A : Type u) [CommRing A] [HenselianLocalRing A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper f]
     (hes : ∀ P : FiniteEtaleOver X,
       (finiteEtaleBaseChange (pullback.fst (P.hom ≫ f)
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)))))).EssSurj) :
     (finiteEtaleBaseChange
       (pullback.fst f
-        (Spec.map (CommRingCat.ofHom
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A)))))).IsEquivalence :=
   isEquivalence_finiteEtaleBaseChange_of_isProper_of_henselianPair_of_essSurj A _
     (henselianPair_maximalIdeal A) f hes
@@ -75,3 +77,4 @@ theorem isEquivalence_finiteEtaleBaseChange_closedFibre_of_essSurj
 end AlgebraicGeometry
 
 end
+end Stacks

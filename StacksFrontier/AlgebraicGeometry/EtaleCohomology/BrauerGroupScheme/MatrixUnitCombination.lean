@@ -69,7 +69,7 @@ variable {R : Type*} [CommRing R]
 
 /-- **The entries of a conjugated matrix unit.** Multiplying by `Matrix.single a b 1` on the
 right of `u` reads off the `a`-th column of `u`, and on the left of `v` the `b`-th row of `v`. -/
-theorem mul_single_mul_apply (u v : Matrix n n R) (a b x y : n) :
+theorem _root_.Stacks.Matrix.mul_single_mul_apply (u v : Matrix n n R) (a b x y : n) :
     (u * Matrix.single a b (1 : R) * v) x y = u x a * v b y := by
   rw [Matrix.mul_apply, Finset.sum_eq_single_of_mem b (Finset.mem_univ _)
     (fun q _ hq ↦ by rw [Matrix.mul_single_apply_of_ne (hbj := hq), zero_mul]),
@@ -79,10 +79,10 @@ theorem mul_single_mul_apply (u v : Matrix n n R) (a b x y : n) :
 index functions `k l : n → n`, the `(k', l')` entry of `tensorPow u * single k l 1 * tensorPow v`
 is the product over `i` of the `(k' i, l' i)` entries of the `n × n` conjugated matrix units
 `u * single (k i) (l i) 1 * v`. -/
-theorem tensorPow_mul_single_mul_tensorPow_apply (u v : Matrix n n R) (k l k' l' : n → n) :
-    (Matrix.tensorPow u * Matrix.single k l (1 : R) * Matrix.tensorPow v) k' l'
+theorem _root_.Stacks.Matrix.tensorPow_mul_single_mul_tensorPow_apply (u v : Matrix n n R) (k l k' l' : n → n) :
+    (Stacks.Matrix.tensorPow u * Matrix.single k l (1 : R) * Stacks.Matrix.tensorPow v) k' l'
       = ∏ i, (u * Matrix.single (k i) (l i) (1 : R) * v) (k' i) (l' i) := by
-  simp only [mul_single_mul_apply, Matrix.tensorPow_apply]
+  simp only [Stacks.Matrix.mul_single_mul_apply, Stacks.Matrix.tensorPow_apply]
   rw [Finset.prod_mul_distrib]
 
 end Conjugate
@@ -92,16 +92,16 @@ section BaseChange
 variable {R R' : Type*} [CommRing R] [CommRing R']
 
 /-- The alternating vector is defined by the same formula over any commutative ring. -/
-theorem map_altVec (φ : R →+* R') (f : n → n) :
-    φ (Matrix.altVec R f) = Matrix.altVec R' f := by
-  simp only [Matrix.altVec, map_sum, apply_ite φ, map_intCast, map_zero]
+theorem _root_.Stacks.Matrix.map_altVec (φ : R →+* R') (f : n → n) :
+    φ (Stacks.Matrix.altVec R f) = Stacks.Matrix.altVec R' f := by
+  simp only [Stacks.Matrix.altVec, map_sum, apply_ite φ, map_intCast, map_zero]
 
 /-- The alternating projector is defined by the same formula over any commutative ring. -/
-theorem map_altProj (φ : R →+* R') :
-    (Matrix.altProj R (n := n)).map φ = Matrix.altProj R' := by
+theorem _root_.Stacks.Matrix.map_altProj (φ : R →+* R') :
+    (Stacks.Matrix.altProj R (n := n)).map φ = Stacks.Matrix.altProj R' := by
   ext f g
-  rw [Matrix.map_apply, Matrix.altProj_apply, map_mul, map_altVec, map_altVec,
-    Matrix.altProj_apply]
+  rw [Matrix.map_apply, Stacks.Matrix.altProj_apply, map_mul, Stacks.Matrix.map_altVec, Stacks.Matrix.map_altVec,
+    Stacks.Matrix.altProj_apply]
 
 end BaseChange
 

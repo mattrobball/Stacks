@@ -34,15 +34,17 @@ proof of Stacks 08B9 that bounds the scheme-theoretic support of `𝓗om(M, N)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The sections of `𝓗om(M, N)` over a chart `U` vanish when `M`, or `N`, has vanishing sections
@@ -54,7 +56,7 @@ theorem subsingleton_smallEtaleInternalHomSmall_obj (M N : Modules.{u, u} B S hS
       (∀ (V : SmallEtale B S hS X.obj) (_ : V ⟶ U), Subsingleton (N.val.obj (op V)))) :
     Subsingleton ((smallEtaleInternalHomSmall B S hS X.obj X.property M N).val.obj (op U)) := by
   let R := smallEtaleRingedSite B S hS X.obj X.property
-  have hT : Subsingleton ((_root_.internalHom R.O.obj (RingedSite.valOf R M)
+  have hT : Subsingleton ((internalHom R.O.obj (RingedSite.valOf R M)
       (RingedSite.valOf R N)).obj (op U)) := by
     refine ⟨fun α β => ?_⟩
     refine PresheafOfModules.hom_ext fun V => ?_
@@ -65,7 +67,7 @@ theorem subsingleton_smallEtaleInternalHomSmall_obj (M N : Modules.{u, u} B S hS
       rw [hx, map_zero, map_zero]
     · have : Subsingleton (N.val.obj (op V.unop.left)) := hN V.unop.left V.unop.hom
       exact Subsingleton.elim (α := N.val.obj (op V.unop.left)) _ _
-  exact ((equivShrink _).symm : Shrink.{u} ((_root_.internalHom R.O.obj (RingedSite.valOf R M)
+  exact ((equivShrink _).symm : Shrink.{u} ((internalHom R.O.obj (RingedSite.valOf R M)
       (RingedSite.valOf R N)).obj (op U)) ≃ _).subsingleton
 
 /-- A module whose sections vanish over every chart refining a neighbourhood of a geometric
@@ -166,3 +168,4 @@ theorem hasProperSupport_smallEtaleInternalHomSmall {Y : (BigFppfOver B S hS)ᵒ
     (supportOfSheaf_smallEtaleInternalHomSmall_subset_inter B S hS X M N) hMN⟩
 
 end AlgebraicGeometry.Space
+end Stacks

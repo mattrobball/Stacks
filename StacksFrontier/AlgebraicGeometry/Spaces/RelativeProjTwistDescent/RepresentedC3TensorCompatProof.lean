@@ -58,13 +58,15 @@ comparing two spellings of a component `θ.app X` makes the kernel evaluate the 
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -307,7 +309,7 @@ end Abstract
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A comparison read through the identity identification, written out, is the comparison. -/
 theorem transport_refl_hom {C D : Type*} [Category C] [Category D] (T : D ⥤ D ⥤ D) (L : C ⥤ D)
@@ -342,21 +344,21 @@ theorem injective_representedZariski_map_modulePullback {V U : BigFppfOver B S h
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     Function.Injective (fun ψ : (representedSmallEtaleModuleEquivalence B S hS V).functor.obj
         ((SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g)).obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)) ⟶
         (representedSmallEtaleModuleEquivalence B S hS V).functor.obj
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj
-            ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+            ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
               (associatedBigEtaleSite B) g.left)).obj M.obj)) =>
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
         ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map ψ)) :=
   (QuasiCoherentDescent.bijective_representedZariski_map B S hS _ _
     ((isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS V _).2
-      (_root_.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pullback
+      (SmallEtale.isQuasicoherentOnSite_pullback
         (associatedBigEtaleSite B) g.left _
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'
+        ((SmallEtale.associatedModuleEquivalence'
           (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
           U.left.property).functor.obj M).property))).1
 
@@ -383,52 +385,52 @@ theorem
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     (representedSquareModulePullbackIso B S hS g
         (relativelyRepresentable_yoneda_map B S hS g)).hom.app
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj) ≫
       (modulePullbackRepresentedQuasicoherentIso B S hS g M).hom =
     (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      ((SmallEtale.associatedModuleBaseChangeIso
         (associatedBigEtaleSite B) g.left).inv.app M.obj) := by
-  have := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  have := SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property M
-  have : IsIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+  have : IsIso ((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj V) V.left.property).unit.app
-      ((Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+      ((AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
         (associatedBigEtaleSite B) g.left)).obj M.obj)) :=
-    _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+    SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property (quasicoherentPullbackObj B S hS g M)
-  have hq : ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj).IsQuasicoherentOnSite :=
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleEquivalence' (associatedBigEtaleSite B)
+  have hq : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)) :=
+    ((SmallEtale.associatedModuleEquivalence' (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).functor.obj M).property
-  have hF : ((representedSmallEtaleModuleEquivalence B S hS U).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+  have hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((representedSmallEtaleModuleEquivalence B S hS U).functor.obj
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj
-            M.obj)).IsQuasicoherentOnSite :=
+            M.obj))) :=
     ((representedQuasicoherentSchemeEquivalence B S hS U).functor.obj M).property
   refine comp_eq_of_reading
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
     (representedSmallEtaleModuleEquivalence B S hS V)
     (representedSmallEtaleModuleEquivalence B S hS U)
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
       (associatedBigEtaleSite B) g.left))
     (SheafOfModules.pullback.{u} (representedSchemeStructureMapRing B S hS g))
     (modulePullback B S hS (representedSpaceMap B S hS g))
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
       g.left)
     (representedModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g))
     M.obj (modulePullbackRepresentedQuasicoherentIso B S hS g M) ?hinj
     (representedZariskiModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
       ((representedSmallEtaleModuleEquivalence B S hS U).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj)) hF)
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
+    (SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
       g.left _ (isQuasicoherentOnSite_representedSmallEtaleInverse B S hS U _ hF))
     rfl ?hc1
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
+    (SmallEtale.restrictModulePullbackObjIso (associatedBigEtaleSite B)
       g.left _ hq) ?hc0
     (representedZariskiModuleQuasicoherentSchemeIso B S hS U M) ?hI2
     (representedZariskiModuleQuasicoherentSchemeIso B S hS V (quasicoherentPullbackObj B S hS g M))
@@ -536,11 +538,11 @@ theorem representedSquareMate_app_comp_modulePullbackRepresentedQuasicoherentIso
     (M : (SheafOfModules.isQuasicoherent
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory) :
     (representedSquareMate B S hS g).app
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property).obj M.obj) ≫
       (modulePullbackRepresentedQuasicoherentIso B S hS g M).hom =
     (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+      ((SmallEtale.associatedModuleBaseChangeIso
         (associatedBigEtaleSite B) g.left).inv.app M.obj) := by
   have h :=
     representedSquareModulePullbackIso_hom_app_comp_modulePullbackRepresentedQuasicoherentIso_hom
@@ -568,3 +570,4 @@ theorem pullbackTensorIsoTransport_pullbackModulesReindexIso_hom (U : BigFppfOve
 end AlgebraicGeometry.Space
 
 end
+end Stacks

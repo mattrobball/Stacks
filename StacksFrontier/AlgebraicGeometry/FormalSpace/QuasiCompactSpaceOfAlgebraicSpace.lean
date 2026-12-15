@@ -66,24 +66,26 @@ the quasi-compact algebraic space `h_{T₀}` (Stacks 040W).
 * [Stacks Project, Tag 0AJ9](https://stacks.math.columbia.edu/tag/0AJ9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presheaf underlying the sheaf represented by `T` is the universe lift of the
 representable presheaf. -/
 private noncomputable def sheafifiedYonedaObjIsoUliftYoneda (T : BigFppfOver B S hS) :
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T).obj ≅
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T).obj ≅
       uliftYoneda.{u + 1}.obj T :=
   haveI := bigFppfOver_subcanonical B S hS
   (sheafToPresheaf _ (Type (u + 1))).mapIso
-    ((Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).app T) ≪≫
+    ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).app T) ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf.app T
 
 /-- **A quasi-compact algebraic space is a quasi-compact formal algebraic space.** Let `P` be a
@@ -106,7 +108,7 @@ theorem isQuasiCompactSpace_of_iso_uliftFunctor
   let E : Space.sheafifiedULift B S hS P ≅ W :=
     (fullyFaithfulSheafToPresheaf J (Type (u + 1))).preimageIso
       ((Space.sheafifiedULiftIso B S hS P hP.isSheaf).symm ≪≫ e.symm)
-  let Z := (Sheaf.sheafifiedYoneda J).obj U
+  let Z := (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U
   let α : Z ≅ Space.sheafifiedULift B S hS (yoneda.obj U) :=
     (fullyFaithfulSheafToPresheaf J (Type (u + 1))).preimageIso
       (sheafifiedYonedaObjIsoUliftYoneda B S hS U ≪≫
@@ -150,7 +152,7 @@ theorem isQuasiCompactSpace_of_iso_uliftFunctor
     ⟨_, Space.hasPropertyULift_of_isPullback B S hS hsq hrep₀ het₀⟩, hc⟩
   -- The set-theoretic condition.
   let q : J.uliftYoneda.{u + 1}.obj U ⟶ Space.sheafifiedULift B S hS P :=
-    (Sheaf.sheafifiedYonedaIsoUliftYoneda' J).inv.app U ≫ α.hom ≫ c₀
+    (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J).inv.app U ≫ α.hom ≫ c₀
   have : Epi q := inferInstance
   exact satisfiesSetTheoreticCondition_of_iso B S hS E
     (satisfiesSetTheoreticCondition_of_isAlgebraicSpace_of_mono_of_epi hP (𝟙 _) U q)
@@ -177,8 +179,8 @@ theorem isQuasiCompactSpace_of_isQuasiCompactSpace_of_iso
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let i₀ : I := Classical.arbitrary I
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.obj i₀)
-  let s : (Sheaf.sheafifiedYoneda J).obj T₀ ⟶ Z :=
-    colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J) i₀ ≫ eZ.symm.hom
+  let s : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj T₀ ⟶ Z :=
+    colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J) i₀ ≫ eZ.symm.hom
   have hsbij : Function.Bijective (Space.pointsMapULift.{u + 1} B S hS _ s.hom) :=
     bijective_pointsMapULift_of_bijective_app B S hS s.hom
       (bijective_app_of_relativeThickening B S hS s
@@ -202,7 +204,7 @@ theorem isQuasiCompactSpace_of_isQuasiCompactSpace_of_iso
     refine (Space.isSurjectiveULift_whiskerRight_iff.{u + 1} B S hS m).mp ?_
     rwa [Space.IsSurjectiveULift, hm]
   have hT₀ : CompactSpace ((BigFppfOver.toScheme B S hS).obj T₀) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := (D.obj i₀).property
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := (D.obj i₀).property
     infer_instance
   exact Space.IsQuasiCompactSpace.of_isSurjective B S hS (isAlgebraicSpace_yoneda B S hS T₀) hP
     hmsurj (Space.isQuasiCompact_yoneda_of_compact B S hS T₀ hT₀)
@@ -210,3 +212,4 @@ theorem isQuasiCompactSpace_of_isQuasiCompactSpace_of_iso
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

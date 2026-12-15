@@ -178,28 +178,28 @@ narrower — a compatibility between the degree-zero and positive-degree *branch
 `extFunctorObjIsoRightDerived` and of
 `Stacks.Cohomology.GlobalSections.rightDerivedΓIsoFunctorH` — and the composite here needs none,
 because each branch cancels against its own counterpart. -/
-theorem extFunctorObjIsoRightDerived_inv_comp_hom (X : A) (G G' : A ⥤ Ab.{v}) [G.Additive]
+theorem _root_.Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived_inv_comp_hom (X : A) (G G' : A ⥤ Ab.{v}) [G.Additive]
     [PreservesFiniteLimits G] [G'.Additive] [PreservesFiniteLimits G']
     (α : G ≅ preadditiveCoyoneda.obj (op X)) (α' : G' ≅ preadditiveCoyoneda.obj (op X)) (n : ℕ) :
-    (extFunctorObjIsoRightDerived G X α n).inv ≫
-        (extFunctorObjIsoRightDerived G' X α' n).hom =
+    (Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived G X α n).inv ≫
+        (Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived G' X α' n).hom =
       NatTrans.rightDerived (α.hom ≫ α'.inv) n := by
   cases n with
   | zero =>
     have h : G.rightDerivedZeroIsoSelf.hom ≫ (α.hom ≫ α'.inv) ≫ G'.toRightDerivedZero =
         NatTrans.rightDerived (α.hom ≫ α'.inv) 0 := by
-      rw [toRightDerivedZero_naturality_functor (α.hom ≫ α'.inv)]
+      rw [Stacks.ModuleSheafCohomology.toRightDerivedZero_naturality_functor (α.hom ≫ α'.inv)]
       simp
-    rw [extFunctorObjIsoRightDerived_zero, extFunctorObjIsoRightDerived_zero]
+    rw [Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived_zero, Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived_zero]
     simp only [Iso.trans_inv, Iso.trans_hom, Iso.symm_inv, Iso.symm_hom,
       Functor.rightDerivedZeroIsoSelf_inv, Category.assoc, Iso.inv_hom_id_assoc]
     simpa only [Category.assoc] using h
   | succ m =>
-    have hinv : (rightDerivedIso α.symm (m + 1)).inv =
+    have hinv : (Stacks.ModuleSheafCohomology.rightDerivedIso α.symm (m + 1)).inv =
         NatTrans.rightDerived α.hom (m + 1) := rfl
-    have hhom : (rightDerivedIso α'.symm (m + 1)).hom =
+    have hhom : (Stacks.ModuleSheafCohomology.rightDerivedIso α'.symm (m + 1)).hom =
         NatTrans.rightDerived α'.inv (m + 1) := rfl
-    rw [extFunctorObjIsoRightDerived_succ, extFunctorObjIsoRightDerived_succ]
+    rw [Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived_succ, Stacks.ModuleSheafCohomology.extFunctorObjIsoRightDerived_succ]
     simp only [Iso.trans_inv, Iso.trans_hom, Iso.symm_inv, Iso.symm_hom, Category.assoc,
       Iso.hom_inv_id_assoc]
     rw [hinv, hhom, ← NatTrans.rightDerived_comp]
@@ -662,7 +662,7 @@ end Stacks.Cohomology.DenseSubsiteGlobal
 
 namespace Stacks.EtaleCohomology.TransitionBaseChange
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 open Stacks.EtaleCohomology.BaseChangeAlgebraSystem
 open Stacks.WeakSites.ColimitSiteCohomology
 

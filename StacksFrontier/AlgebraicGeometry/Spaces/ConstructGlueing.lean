@@ -58,15 +58,17 @@ in general.
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Chart
 
@@ -125,7 +127,7 @@ abbrev glueingChartSituation : PushoutAlongClosedImmersionAndIntegralSituation.{
     ((BigFppfOver.toScheme B S hS).map (glueingChartFibreHom B S hS hy v))
 
 /-- The pushout over the chart: the scheme `P_V` of [Stacks Project, Tag 0EDM] over `V`. -/
-abbrev glueingChartPushout : Scheme.{u} := pushoutScheme (glueingChartSituation B S hS f hf hy v)
+abbrev glueingChartPushout : AlgebraicGeometry.Scheme.{u} := pushoutScheme (glueingChartSituation B S hS f hf hy v)
 
 /-- Its structure morphism to the chart. -/
 abbrev glueingChartPushoutToBase :
@@ -152,7 +154,7 @@ theorem isFinite_glueingChartSourceHom (hfin : IsFinite B S hS f.hom) :
 /-- **The final assertion of [Stacks Project, Tag 0EDM] over the chart.**  If `f` is finite and
 the chart is locally Noetherian, the pushout is finite over the chart. -/
 theorem isFinite_glueingChartPushoutToBase (hfin : IsFinite B S hS f.hom)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] :
     _root_.AlgebraicGeometry.IsFinite (glueingChartPushoutToBase B S hS f hf hy v) :=
   let := isIntegralHom_glueingChartSourceHom B S hS f hf v
   let := isClosedImmersion_glueingChartFibreHom B S hS hy v
@@ -223,3 +225,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

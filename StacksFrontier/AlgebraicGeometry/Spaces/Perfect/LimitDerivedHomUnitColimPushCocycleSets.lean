@@ -59,22 +59,24 @@ by section each unfolding is small.
 * [Stacks Project, Tag 03D2](https://stacks.math.columbia.edu/tag/03D2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Sheaves.ToposPullback
+open _root_.CategoryTheory Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The chart functor of Stacks 03G1, on underlying sheaves of sets, is restriction of sheaves of
 sets along the chart `AlgebraicGeometry.Space.spacesEtaleModelChart`. -/
 theorem spacesEtaleModelChartModules_comp_moduleSheafFunctor (Z : AlgebraicSpaces B S hS) :
     spacesEtaleModelChartModules B S hS Z ⋙
-        Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z) =
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z) =
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS Z)) ⋙
         (spacesEtaleModelChart B S hS Z).sheafPushforwardContinuous (Type u)
           (SmallEtale.topology B S hS Z.obj) (smallModelTopology B S hS Z) :=
@@ -86,9 +88,9 @@ variable {X Y : AlgebraicSpaces B S hS}
 restriction along the base change `AlgebraicGeometry.Space.smallModelBaseChange`. -/
 theorem pushforwardTopos_comp_moduleSheafFunctor (f : X ⟶ Y) :
     (spacesEtaleModelHom B S hS f).pushforwardTopos ⋙
-        Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS Y)) =
-      Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+      CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS X)) ⋙
         smallModelBaseChangeRestriction B S hS f :=
   rfl
@@ -100,12 +102,12 @@ morphism of the model of `X`. -/
 theorem moduleSheafFunctor_map_spacesEtaleModelChartModulesPushforwardIso_hom_app (f : X ⟶ Y)
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleModelStructureSheaf B S hS X))) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((spacesEtaleModelChartModulesPushforwardIso B S hS f).hom.app M) =
       (spacesEtaleModelChartDirectImageIso B S hS f).hom.app
-        ((Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS X))).obj M) :=
-  Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- **The composition law for the comparison of direct images of Stacks 03G1 follows from the one
 for the chart comparison.**  The two differ by conjugation with
@@ -132,7 +134,7 @@ theorem spacesEtaleModelModulesPushforwardIso_cocycle_of_chart {Z : AlgebraicSpa
           (modulePushforward B S hS g) ≪≫
         Functor.isoWhiskerLeft (spacesEtaleModelModulesEquiv B S hS X).functor
           (modulePushforwardCompIso B S hS f g) :=
-  Adjunction.cocycle_iso_conj
+  CategoryTheory.Adjunction.cocycle_iso_conj
     (spacesEtaleModelChartModulesPushforwardIso B S hS g)
     (spacesEtaleModelChartModulesPushforwardIso B S hS f)
     (spacesEtaleModelChartModulesPushforwardIso B S hS (f ≫ g))
@@ -146,3 +148,4 @@ theorem spacesEtaleModelModulesPushforwardIso_cocycle_of_chart {Z : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

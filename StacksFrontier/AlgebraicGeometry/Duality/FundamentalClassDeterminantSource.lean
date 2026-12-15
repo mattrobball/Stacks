@@ -96,15 +96,15 @@ open scoped TensorProduct
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 namespace Stacks.Duality
 
 section TensorStalk
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  (D : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
-  {G G' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (D : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+  {G G' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
   (f : G ⟶ G') (x : ↥X)
 
 /-- Tensoring a morphism on the left with `D`. -/
@@ -206,7 +206,7 @@ end TensorStalk
 section StalkComp
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {M N P : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {M N P : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The stalk map at `x` of a composite `f ≫ g` is the composite of the stalk maps. -/
 theorem stalkMapL_comp_apply (f : M ⟶ N) (g : N ⟶ P) (x : ↥X)
@@ -217,7 +217,7 @@ theorem stalkMapL_comp_apply (f : M ⟶ N) (g : N ⟶ P) (x : ↥X)
   refine (PresheafOfModules.stalkMapL_germ x (f ≫ g).val U hU s).trans ?_
   refine Eq.trans ?_ (congrArg (PresheafOfModules.stalkMapL x g.val)
     (PresheafOfModules.stalkMapL_germ x f.val U hU s)).symm
-  exact (_root_.SheafOfModules.stalkMapL_germ_comp x f g (f ≫ g) rfl U hU s).symm
+  exact (SheafOfModules.stalkMapL_germ_comp x f g (f ≫ g) rfl U hU s).symm
 
 /-- The stalk map at `x` of an isomorphism of sheaves of modules is bijective. -/
 theorem bijective_stalkMapL_of_isIso (f : M ⟶ N) [IsIso f] (x : ↥X) :
@@ -251,11 +251,11 @@ end StalkComp
 section Source
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {E₁ E₀ F : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A₁ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₁)
-  (A₀ : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₀)
-  (AF : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
-  (A₁d : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
+  {E₁ E₀ F : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A₁ : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₁)
+  (A₀ : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E₀)
+  (AF : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) F)
+  (A₁d : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X)
     (dualMod E₁))
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r : ℕ)
@@ -264,7 +264,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 pairing. -/
 noncomputable def detCoev [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
     E₁ r₁] :
-    _root_.SheafOfModules.unit (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⟶
+    _root_.SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor Osharp).obj (A₁d.exteriorPower r₁)).obj
         (A₁.exteriorPower r₁) :=
   @inv _ _ _ _ (detDualPairing A₁d A₁ r₁) (isIso_detDualPairing A₁d A₁ r₁)
@@ -300,27 +300,27 @@ noncomputable def detSourceMap [Epi π]
 
 /-- The monoidal structure of Tag 01CA on sheaves of modules on a space. -/
 noncomputable abbrev monoidalOpens : MonoidalCategory (_root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) :=
   Stacks.TensorSheafWorld.monoidalCategory Osharp
 
 attribute [local instance] monoidalOpens
 
 /-- The inverse of an isomorphism undoes it on local sections. -/
 private theorem inv_val_app_eq_of_hom_val_app_eq
-    {M N : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {M N : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (e : M ≅ N) (V : Opens ↥X) {y : M.val.obj (op V)} {z : N.val.obj (op V)}
     (h : e.hom.val.app (op V) y = z) : e.inv.val.app (op V) z = y :=
   h ▸ congrArg (fun m => m.val.app (op V) y) e.hom_inv_id
 
 /-- The inverse of the left unitor on a local section. -/
 theorem leftUnitor_inv_val_app
-    (M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+    (M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
     (V : Opens ↥X) (y : M.val.obj (op V)) :
     (λ_ M).inv.val.app (op V) y =
       (PresheafOfModules.tensorSheafUnit (𝟙_ _) M).app (op V) (unitOneAt V ⊗ₜ y) := by
   have hh := Stacks.TensorSheafWorld.leftUnitor_hom_val_app_tensorSheafUnit Osharp
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property M (op V)
-    (1 : (toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op V)) y
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property M (op V)
+    (1 : (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).obj.obj (op V)) y
   rw [one_smul] at hh
   exact inv_val_app_eq_of_hom_val_app_eq (λ_ M) V hh
 
@@ -347,7 +347,7 @@ theorem detCoev_whiskerRight_val_app
         ((PresheafOfModules.tensorSheafUnit (A₁d.exteriorPower r₁) (A₁.exteriorPower r₁)).app
           (op V) (wedgeSec A₁d (op V) r₁ fr.b.lam ⊗ₜ wedgeSec A₁ (op V) r₁ fr.b.e) ⊗ₜ y) := by
   refine (Stacks.TensorSheafWorld.whiskerRight_val_app_tensorSheafUnit Osharp
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property (op V)
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property (op V)
     (detCoev A₁ A₁d r₁) (AF.exteriorPower r) (unitOneAt V) y).trans ?_
   exact congrArg (fun z => (PresheafOfModules.tensorSheafUnit _ (AF.exteriorPower r)).app (op V)
     (z ⊗ₜ y)) (detCoev_app_one A₁ A₁d r₁ fr)
@@ -371,7 +371,7 @@ theorem detSourcePrefixIso_hom_wedge
           (PresheafOfModules.tensorSheafUnit (A₁.exteriorPower r₁) (AF.exteriorPower r)).app
             (op V) (wedgeSec A₁ (op V) r₁ fr.b.e ⊗ₜ y)) := by
   have h3 := Stacks.TensorSheafWorld.associator_hom_val_app_tensorSheafUnit Osharp
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
     (A₁d.exteriorPower r₁) (A₁.exteriorPower r₁) (AF.exteriorPower r) (op V)
     (wedgeSec A₁d (op V) r₁ fr.b.lam) (wedgeSec A₁ (op V) r₁ fr.b.e) y
   rw [detSourcePrefixIso_hom]
@@ -438,7 +438,7 @@ variable {X' : TopCat.{u}} {O' : Sheaf (Opens.grothendieckTopology ↥X') CommRi
 /-- A trivialization of `F` on `U`, in the sense of [Stacks, Tag 01C9], from an isomorphism of
 `F|_U` with a free sheaf of modules on the slice site. -/
 noncomputable def trivializationOfOverIso
-    (M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X') O'))
+    (M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X') O'))
     (U : Opens ↥X') {I : Type u} (e : M.over U ≅ _root_.SheafOfModules.free I) :
     LocallyFreeRank.Trivialization X' (LocallyFreeRank.toRingSheaf X' O') M U :=
   ⟨I, (_root_.SheafOfModules.mapFreeIso (U.sheafOfModulesEquivOver
@@ -449,13 +449,13 @@ noncomputable def trivializationOfOverIso
 /-- The index type of `trivializationOfOverIso M U e` is the index type `I` of the free
 sheaf. -/
 theorem trivializationOfOverIso_ι
-    (M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X') O'))
+    (M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X') O'))
     (U : Opens ↥X') {I : Type u} (e : M.over U ≅ _root_.SheafOfModules.free I) :
     (trivializationOfOverIso M U e).ι = I := rfl
 
 /-- A trivialization of rank `r` on a neighbourhood of `x` gives a basis of the stalk. -/
 theorem nonempty_basis_stalk_of_trivialization
-    (M : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X') O'))
+    (M : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X') O'))
     (x : ↥X') {U : Opens ↥X'} (hx : x ∈ U) {r : ℕ}
     (t : LocallyFreeRank.Trivialization X' (LocallyFreeRank.toRingSheaf X' O') M U)
     (ht : Nonempty (t.ι ≃ Fin r)) :
@@ -511,8 +511,8 @@ noncomputable def sheafDeterminantMap [Epi π]
 
 /-- The stalk of a top exterior power of a finite locally free sheaf is free of rank one. -/
 theorem nonempty_stalk_exteriorPower_self_linearEquiv {M : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) M)
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    (A : SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) M)
     (n : ℕ) [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M n]
     (x : ↥X) :
     Nonempty (↑(TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x) ≃ₗ[
@@ -603,7 +603,7 @@ open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 variable (Y : AlgebraicGeometry.LocallyRingedSpace.{u})
   {E₁ E₀ F : _root_.SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
+    (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf)}
   (α : E₁ ⟶ E₀) (π : E₀ ⟶ F) (hαπ : α ≫ π = 0)
   (hS : (ShortComplex.mk α π hαπ).Exact) (r₁ r₀ : ℕ)
 
@@ -613,17 +613,17 @@ variable (Y : AlgebraicGeometry.LocallyRingedSpace.{u})
 exterior degree `r₀ - r₁` (the exterior power in a negative degree being the zero sheaf). -/
 noncomputable def locallyRingedSpaceDeterminantMap [Epi π]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₁ r₁] :
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F).exterior.piece
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F).exterior.piece
         ((r₀ : ℤ) - r₁) ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨(Y.toRingedSpace).presheaf, (Y.toRingedSpace).IsSheaf⟩).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)).exteriorPower
+        ((SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)).exteriorPower
         r₁)).obj
-        ((_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀).exteriorPower r₀) :=
-  sheafDeterminantMap (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)) α π hαπ hS r₁ r₀
+        ((SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀).exteriorPower r₀) :=
+  sheafDeterminantMap (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)) α π hαπ hS r₁ r₀
 
 attribute [local implicit_reducible] LocallyFreeRank.toRingSheaf in
 /-- **[Stacks, Tag 0E9Y].** Let `X` be a locally ringed space and `E₁ --α--> E₀ --π--> F ⟶ 0` an
@@ -637,7 +637,7 @@ theorem isIso_stalkMap_locallyRingedSpaceDeterminantMap_iff [Epi π]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E₀ r₀]
     (x : ↥Y.toRingedSpace.carrier) :
     IsIso (AlgebraicGeometry.SheafOfModules.stalkMap
-        (toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf) x
+        (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y.toRingedSpace.carrier) Y.toRingedSpace.sheaf) x
         (locallyRingedSpaceDeterminantMap Y α π hαπ hS r₁ r₀)) ↔
       r₁ ≤ r₀ ∧ ∃ U : Opens ↥Y.toRingedSpace.carrier, x ∈ U ∧
         ∃ t : LocallyFreeRank.Trivialization Y.toRingedSpace.carrier
@@ -646,10 +646,10 @@ theorem isIso_stalkMap_locallyRingedSpaceDeterminantMap_iff [Epi π]
   have : IsLocalRing ↑(TopCat.Presheaf.stalk Y.toRingedSpace.sheaf.obj x) := Y.isLocalRing x
   rw [ConcreteCategory.isIso_iff_bijective]
   exact bijective_stalkMapL_sheafDeterminantMap_iff
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₁)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F)
-    (_root_.SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)) α π hαπ hS r₁ r₀ x
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₁)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace E₀)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace F)
+    (SheafOfModules.ringedSpaceAlgebras Y.toRingedSpace (dualMod E₁)) α π hαπ hS r₁ r₀ x
 
 end LocallyRingedSpace
 

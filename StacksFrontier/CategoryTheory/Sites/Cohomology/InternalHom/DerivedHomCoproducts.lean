@@ -127,18 +127,20 @@ and none is attached.
 * [Stacks Project, Tag 0BK6](https://stacks.math.columbia.edu/tag/0BK6)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
+open _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities on coproduct cofans -/
 
@@ -473,8 +475,8 @@ theorem isDerivedLimit_derivedSheafHom_of_isHomotopyColimit'
     (F : ℕ ⥤ DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (derivedSheafHomSystem X F E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (derivedSheafHomSystem X F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K)) :=
   isDerivedLimit_derivedSheafHom_of_isHomotopyColimit X F E
     (isIso_derivedSheafHomSigmaComparison X F E) hK
@@ -505,8 +507,8 @@ theorem isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit'
     (E : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (hdual : ∀ n : ℕ, IsIso (derivedTensorDualToSheafHom X T (F.obj n) E))
     {K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))}
-    (hK : IsHomotopyColimit F K) :
-    IsDerivedLimit (tensorDerivedDualSystem X T F E)
+    (hK : CategoryTheory.Pretriangulated.IsHomotopyColimit F K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit (tensorDerivedDualSystem X T F E)
       (((derivedSheafHomBifunctor X).flip.obj E).obj (op K)) :=
   isDerivedLimit_tensorDerivedDual_of_isHomotopyColimit X T F E
     (isIso_derivedSheafHomSigmaComparison X F E) hdual hK
@@ -516,3 +518,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

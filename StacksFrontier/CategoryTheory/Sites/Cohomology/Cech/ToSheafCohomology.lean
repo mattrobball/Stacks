@@ -108,7 +108,7 @@ universe a g w v v' u u'
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -374,7 +374,7 @@ lemma nonempty_isLimit_kernelFork_cechAugmentationPre
       (cechAugmentationPre_comp_d.{a, w, v, u} E F.obj))).1 ⟨?_, ?_⟩
   · rw [ShortComplex.ab_exact_iff]
     intro x hx
-    have hmatch : PreZeroHypercover.IsMatching
+    have hmatch : CategoryTheory.PreZeroHypercover.IsMatching
         (F.obj ⋙ forget Ab.{max a u v w}) E (cochainToFamily E F.obj x) := by
       rw [← differential_eq_zero_iff, familyToCochain_cochainToFamily]
       exact hx
@@ -578,14 +578,14 @@ way of the inclusion of the sheaf into the degree-zero term of the resolution. -
 def cechToTotal (J : InjectiveResolution F) :
     (cechComplexIntFunctor.{a} K E).obj F ⟶
       (cechBicomplex.{a} K E J.cochainComplex).total (ComplexShape.up ℤ) where
-  f p := ((cechComplexIntFunctor.{a} K E).map J.inclusionZero).f p ≫
+  f p := ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
     (cechBicomplex.{a} K E J.cochainComplex).ιTotal (ComplexShape.up ℤ) 0 p p (by simp)
   comm' p p' hpp' := by
     obtain rfl : p + 1 = p' := hpp'
-    have h : (cechComplexIntFunctor.{a} K E).map J.inclusionZero ≫
+    have h : (cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J) ≫
         (cechComplexIntFunctor.{a} K E).map (J.cochainComplex.d 0 1) = 0 := by
-      rw [← Functor.map_comp, InjectiveResolution.inclusionZero_comp_d, Functor.map_zero]
-    have hz : ((cechComplexIntFunctor.{a} K E).map J.inclusionZero).f p ≫
+      rw [← Functor.map_comp, CategoryTheory.InjectiveResolution.inclusionZero_comp_d, Functor.map_zero]
+    have hz : ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
         ((cechBicomplex.{a} K E J.cochainComplex).d 0 (0 + 1)).f p = 0 := by
       rw [show (0 : ℤ) + 1 = 1 from by norm_num]
       have hd : (cechBicomplex.{a} K E J.cochainComplex).d 0 1 =
@@ -596,7 +596,7 @@ def cechToTotal (J : InjectiveResolution F) :
       Preadditive.comp_add, ← Category.assoc, hz, zero_comp, zero_add,
       Int.negOnePow_zero, one_smul, ← Category.assoc, ← Category.assoc]
     congr 1
-    exact ((cechComplexIntFunctor.{a} K E).map J.inclusionZero).comm p (p + 1)
+    exact ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).comm p (p + 1)
 
 /-- **Stacks 03AX.** The comparison, in the derived category of abelian groups, from the Čech
 complex of a covering family to the derived sections over the covered object, computed through
@@ -607,7 +607,7 @@ def cechComparison (J : InjectiveResolution F) :
         ((DerivedCategory.Plus.singleFunctor (Sheaf K Ab.{max a u v w}) 0).obj F)).obj :=
   DerivedCategory.Q.map (cechToTotal.{a} K E F J) ≫
     inv (DerivedCategory.Q.map (totalAugmentation.{a} K E hE J.cochainComplex)) ≫
-    J.toRightDerived ((sheafSections K Ab.{max a u v w}).obj (op U))
+    (CategoryTheory.InjectiveResolution.toRightDerived (J := J) ((sheafSections K Ab.{max a u v w}).obj (op U)))
 
 
 variable {F}
@@ -641,12 +641,12 @@ lemma cechToTotal_naturality {F F' : Sheaf K Ab.{max a u v w}} {g : F ⟶ F'}
         cechTotalMap.{a} K E φ.hom' =
       (cechComplexIntFunctor.{a} K E).map g ≫ cechToTotal.{a} K E F' J' := by
   refine HomologicalComplex.hom_ext _ _ (fun p ↦ ?_)
-  have key : ((cechComplexIntFunctor.{a} K E).map J.inclusionZero).f p ≫
+  have key : ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J)).f p ≫
       ((cechComplexIntFunctor.{a} K E).map (φ.hom'.f 0)).f p =
       ((cechComplexIntFunctor.{a} K E).map g).f p ≫
-      ((cechComplexIntFunctor.{a} K E).map J'.inclusionZero).f p := by
+      ((cechComplexIntFunctor.{a} K E).map (CategoryTheory.InjectiveResolution.inclusionZero J')).f p := by
     rw [← HomologicalComplex.comp_f, ← HomologicalComplex.comp_f, ← Functor.map_comp,
-      ← Functor.map_comp, InjectiveResolution.inclusionZero_comp_hom'_f_zero]
+      ← Functor.map_comp, CategoryTheory.InjectiveResolution.inclusionZero_comp_hom'_f_zero]
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f]
   dsimp only [cechToTotal]
   rw [cechTotalMap, Category.assoc, HomologicalComplex₂.ιTotal_map,
@@ -664,7 +664,7 @@ lemma cechComparison_naturality {F F' : Sheaf K Ab.{max a u v w}} {g : F ⟶ F'}
           ((DerivedCategory.Plus.singleFunctor (Sheaf K Ab.{max a u v w}) 0).map g)).hom =
       DerivedCategory.Q.map ((cechComplexIntFunctor.{a} K E).map g) ≫
         cechComparison.{a} K E hE F' J' := by
-  have h1 := InjectiveResolution.toRightDerived_naturality
+  have h1 := CategoryTheory.InjectiveResolution.toRightDerived_naturality
     ((sheafSections K Ab.{max a u v w}).obj (op U)) φ
   have h2 := congrArg DerivedCategory.Q.map (totalAugmentation_naturality.{a, w, v, u} K E hE φ)
   have h3 : inv (DerivedCategory.Q.map (totalAugmentation.{a} K E hE J.cochainComplex)) ≫
@@ -686,7 +686,7 @@ lemma cechComparison_eq (F : Sheaf K Ab.{max a u v w}) (J : InjectiveResolution 
     cechComparison.{a} K E hE F (InjectiveResolution.of F) =
       cechComparison.{a} K E hE F J := by
   simpa using cechComparison_naturality.{a, w, v, u} K E hE
-    (InjectiveResolution.homOfDesc (𝟙 F) (InjectiveResolution.of F) J)
+    (CategoryTheory.InjectiveResolution.homOfDesc (𝟙 F) (InjectiveResolution.of F) J)
 
 /-- **Stacks Project, Tag 03AX (derived transformation).** The Čech complex of a covering
 family maps naturally to derived sections over the covered object. -/
@@ -697,7 +697,7 @@ def cechToDerivedSections :
     (cechComparison.{a} K E hE F (InjectiveResolution.of F))
   naturality F F' g := ObjectProperty.hom_ext _
     (cechComparison_naturality.{a, w, v, u} K E hE
-      (InjectiveResolution.homOfDesc g (InjectiveResolution.of F)
+      (CategoryTheory.InjectiveResolution.homOfDesc g (InjectiveResolution.of F)
         (InjectiveResolution.of F'))).symm
 
 /-- **Stacks Project, Tag 03AX (cohomology maps).** Taking homology of the Čech-to-derived
@@ -741,7 +741,7 @@ structure CechResolutionComparison (F : Sheaf K Ab.{max a u v w})
   /-- The comparison is `β ≫ α⁻¹`, followed by the canonical derived-sections map. -/
   comparison : ((cechToDerivedSections.{a} K E hE).app F).hom =
     DerivedCategory.Q.map β ≫ αIso.inv ≫
-      J.toRightDerived ((sheafSections K Ab.{max a u v w}).obj (op U))
+      (CategoryTheory.InjectiveResolution.toRightDerived (J := J) ((sheafSections K Ab.{max a u v w}).obj (op U)))
 
 omit [K.WEqualsLocallyBijective Ab.{max a u v w}] in
 /-- **Stacks Project, Tag 03AX (the injective-resolution specification).** For every injective

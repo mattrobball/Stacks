@@ -28,9 +28,11 @@ function with value `a`, induces an isomorphism `A_p^# → A̲`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace TopCat
+open scoped _root_.TopCat
 
 universe u
 
@@ -39,7 +41,7 @@ open TopologicalSpace Opposite
 variable (X : TopCat.{u}) (A : Type u)
 
 /-- Being locally constant is a local predicate on maps `U → A` from the opens `U` of `X`. -/
-def isLocallyConstantLocal : LocalPredicate fun _ : X ↦ A where
+def isLocallyConstantLocal : _root_.TopCat.LocalPredicate fun _ : X ↦ A where
   pred {_} f := IsLocallyConstant f
   res {_ _} i _ h := h.comp_continuous (Opens.isOpenEmbedding_of_le i.le).continuous
   locality {U} f w := by
@@ -55,7 +57,7 @@ def isLocallyConstantLocal : LocalPredicate fun _ : X ↦ A where
 `U ⊆ X` the set of locally constant maps `U → A`, with restriction of functions as restriction
 maps. -/
 noncomputable def locallyConstantSheaf : TopCat.Sheaf (Type u) X :=
-  subsheafToTypes (isLocallyConstantLocal X A)
+  _root_.TopCat.subsheafToTypes (isLocallyConstantLocal X A)
 
 /-- The canonical map `A_p ⟶ A̲` from the constant presheaf with value `A` to the sheaf of
 locally constant maps, sending `a ∈ A_p(U) = A` to the constant map `U → A` with value `a`. -/
@@ -129,3 +131,4 @@ lemma toSheafify_comp_sheafifyConstantPresheafIsoLocallyConstantSheaf_hom :
   toSheafify_sheafifyLift _ _ _
 
 end TopCat
+end Stacks

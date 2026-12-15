@@ -30,6 +30,7 @@ Inputs for the effectivity of towers of quotients in `Quot_{F/X/S}` (axiom [5] o
   statement, from an algebraization of the quotient modules.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_modulePullback
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
@@ -39,9 +40,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D₀ D₁ D₂ : Type*} [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
 
@@ -63,18 +65,18 @@ comparisons, as a conjugation. -/
 theorem conjHom_inv_app_comp_eq {P₀ : C ⥤ D₀} {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {g : D₀ ⥤ D₁}
     {t : D₁ ⥤ D₂} {k : D₀ ⥤ D₂} (tri : k ≅ g ⋙ t) (c₁ : P₁ ≅ P₀ ⋙ g) (c₀ : P₂ ≅ P₁ ⋙ t)
     (c : P₂ ≅ P₀ ⋙ k)
-    (hfac : c ≪≫ isoWhiskerLeft P₀ tri = c₀ ≪≫ isoWhiskerRight c₁ t ≪≫ associator P₀ g t)
+    (hfac : c ≪≫ Functor.isoWhiskerLeft P₀ tri = c₀ ≪≫ Functor.isoWhiskerRight c₁ t ≪≫ Functor.associator P₀ g t)
     {M : C} {N : D₀} (φ₁ : P₁.obj M ⟶ g.obj N) (φ₀ : P₂.obj M ⟶ k.obj N)
     (hφ : conjTransition c₀ tri φ₁ = φ₀) :
     conjHom tri (conjInv c₁ φ₁) = conjInv c φ₀ := by
   have key := NatTrans.congr_app (congrArg Iso.hom hfac) M
-  simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerLeft_hom, whiskerLeft_app,
-    isoWhiskerRight_hom, whiskerRight_app, associator_hom_app, Category.comp_id] at key
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
+    Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.associator_hom_app, Category.comp_id] at key
   subst hφ
   unfold conjTransition conjInv
   have key' : tri.hom.app (P₀.obj M) ≫ t.map (c₁.inv.app M) = c.inv.app M ≫ c₀.hom.app M := by
     rw [← cancel_epi (c.hom.app M), Iso.hom_inv_id_app_assoc, reassoc_of% key,
-      ← Functor.map_comp, Iso.hom_inv_id_app, Functor.map_id, Category.comp_id]
+      ← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.comp_id]
   simp only [conjHom, conjMap, Functor.map_comp, ← Category.assoc, key']
 
 /-- A transition of a family of maps into the restrictions of a module, built from isomorphisms
@@ -105,12 +107,13 @@ theorem conjSubobject_kernelSubobject [Abelian D₁] [Abelian D₂] {P₁ : C �
       ← Abelian.cokernelKernelSubobjectIso_inv_comp u, Category.assoc, Iso.inv_hom_id,
       Category.comp_id, h, conjInv]
     simp
-  rw [conjSubobject, ← kernelSubobject_cokernel_π K, ← hcomp]
+  rw [conjSubobject, ← Limits.kernelSubobject_cokernel_π K, ← hcomp]
   exact (kernelSubobject_comp_mono _ _).symm
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /- The inverse image of modules is never unfolded below: comparisons of inverse images along
 definitionally equal morphisms then proceed argument by argument. -/
@@ -118,7 +121,7 @@ attribute [local irreducible] modulePullback
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The module comparison of a composite of morphisms of `Coh_{X/Y}`**, read off an equation
 `m ≫ ⟨b₁, ψ₁⟩ = ⟨b₀, ψ₀⟩`. -/
@@ -128,9 +131,9 @@ theorem CoherentSituation.fibre_eq_of_comp_eq (D' : CoherentSituation B S hS)
     (ψ₀ : (modulePullback B S hS (D'.relativeMap b₀)).obj A.F ≅ A₀.F)
     (h : m.comp ⟨b₁, ψ₁.hom, Iso.isIso_hom _⟩ = ⟨b₀, ψ₀.hom, Iso.isIso_hom _⟩)
     (hw : D'.relativeMap m.base ≫ D'.relativeMap b₁ = D'.relativeMap b₀) :
-    Functor.fibreComp (modulePullbackTriangle B S hS hw) m.fibre ψ₁.hom = ψ₀.hom := by
-  have h' : (⟨m.base ≫ b₁, Functor.fibreComp (D'.compComparison m.base b₁) m.fibre ψ₁.hom,
-      Functor.isIso_fibreComp _ _ _⟩ : CoherentHom A₀ A) =
+    CategoryTheory.Functor.fibreComp (modulePullbackTriangle B S hS hw) m.fibre ψ₁.hom = ψ₀.hom := by
+  have h' : (⟨m.base ≫ b₁, CategoryTheory.Functor.fibreComp (D'.compComparison m.base b₁) m.fibre ψ₁.hom,
+      CategoryTheory.Functor.isIso_fibreComp _ _ _⟩ : CoherentHom A₀ A) =
       ⟨b₀, ψ₀.hom, Iso.isIso_hom _⟩ := h
   obtain ⟨hb, hf⟩ := CoherentHom.mk.inj h'
   subst hb
@@ -141,10 +144,10 @@ inverse image along a morphism surjective on points is.** The support of the cok
 to the support of the inverse image of the cokernel, which is empty. -/
 theorem epi_of_epi_modulePullback_of_surjective {X X₀ : AlgebraicSpaces B S hS} (j : X₀ ⟶ X)
     (hj : Function.Surjective (pointsMap B S hS X₀.obj j.hom))
-    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (hNft : SheafOfModules.IsFiniteTypeOnSite N) (u : M ⟶ N)
+    {M N : Modules.{u, u} B S hS X.obj X.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hNft : SheafOfModules.IsFiniteTypeOnSite N) (u : M ⟶ N)
     (hu : Epi ((modulePullback B S hS j).map u)) : Epi u := by
-  have hQqc : (cokernel u).IsQuasicoherentOnSite :=
+  have hQqc : (SheafOfModules.IsQuasicoherentOnSite (cokernel u)) :=
     @isQuasicoherentOnSite_cokernel_unconditional B S hS X.obj X.property M N hM hN u
   have hQft := isFiniteTypeOnSite_cokernel_of_isFiniteTypeOnSite B S hS X.obj X.property u hNft
   have hadj := modulePullbackAdjunction B S hS j
@@ -188,7 +191,7 @@ theorem towerCoherentStep_isPinned {T : ℕ ⥤ BigFppfOver B S hS}
     (K : ∀ n, D.properlySupportedQuotients (D.testOver ι (T.obj n)))
     (hK : ∀ n, D.quotientPullback (D.testHom ι (T.map (homOfLE (n.le_add_right 1))))
       (K (n + 1)).val = (K n).val) (n : ℕ) :
-    Functor.conjMap (D.toCoherentSituation.presentationComparison
+    CategoryTheory.Functor.conjMap (D.toCoherentSituation.presentationComparison
         (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
         (D.presentation _ (K (n + 1)).val) ≫ D.cohFibreOfEq _ (hK n) =
       D.presentation _ (K n).val :=
@@ -211,19 +214,19 @@ theorem exists_tower_algebraization (hsep : IsSeparated B S hS D.f.hom)
     (hsurj : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
     (hsq : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), (RingHom.ker (R.map f).hom.toRingHom) ^ 2 = ⊥)
     {T : ℕ ⥤ BigFppfOver B S hS} {c : Cocone T}
-    {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ Spec (.of (R.obj (.op n)))}
-    {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)}
+    {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ AlgebraicGeometry.Spec (.of (R.obj (.op n)))}
+    {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt)}
     (he : ∀ {i j : ℕ} (f : i ⟶ j),
       (BigFppfOver.toScheme B S hS).map (T.map f) ≫ (e j).hom =
-        (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+        (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
     (heL : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-      (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+      (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
     (K : ∀ n, D.properlySupportedQuotients (D.testOver ι (T.obj n)))
     (hK : ∀ n, D.quotientPullback (D.testHom ι (T.map (homOfLE (n.le_add_right 1))))
       (K (n + 1)).val = (K n).val) :
     ∃ (G : Modules.{u, u} B S hS (D.space (D.testOver ι c.pt)).obj
-        (D.space (D.testOver ι c.pt)).property) (hq : G.IsQuasicoherentOnSite)
-      (hfp : G.IsFinitePresentationOnSite)
+        (D.space (D.testOver ι c.pt)).property) (hq : (SheafOfModules.IsQuasicoherentOnSite G))
+      (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
       (hfl : IsFlatOver B S hS (D.space (D.testOver ι c.pt)).property
         (D.projection (D.testOver ι c.pt)).hom G)
       (hps : D.IsProperlySupportedOver (D.testOver ι c.pt) G)
@@ -261,13 +264,13 @@ section Fullness
 
 variable {Λ : Type u} [CommRing Λ] {R : ℕᵒᵖ ⥤ CommAlgCat.{u} Λ} {cR : Cone R}
   (hcR : IsLimit cR) {T : ℕ ⥤ BigFppfOver B S hS} (c : Cocone T)
-  {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ Spec (.of (R.obj (.op n)))}
-  {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ Spec (.of cR.pt)}
+  {e : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).obj (T.obj n) ≅ AlgebraicGeometry.Spec (.of (R.obj (.op n)))}
+  {eLimit : (BigFppfOver.toScheme B S hS).obj c.pt ≅ AlgebraicGeometry.Spec (.of cR.pt)}
   (he : ∀ {i j : ℕ} (f : i ⟶ j),
     (BigFppfOver.toScheme B S hS).map (T.map f) ≫ (e j).hom =
-      (e i).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
+      (e i).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (R.map f.op).hom.toRingHom).op)
   (heL : ∀ n : ℕ, (BigFppfOver.toScheme B S hS).map (c.ι.app n) ≫ eLimit.hom =
-    (e n).hom ≫ Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
+    (e n).hom ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (cR.π.app (.op n)).hom.toRingHom).op)
 
 variable {c} in
 /-- The tower of test schemes over the vertex of a cocone, as a functor. -/
@@ -437,9 +440,9 @@ its inverse image along `k`. -/
 theorem conjHom_modulePullbackTriangle_map {X Y Z : AlgebraicSpaces B S hS} {f : X ⟶ Y}
     {g : Y ⟶ Z} {k : X ⟶ Z} (hk : f ≫ g = k) {M N : Modules.{u, u} B S hS Z.obj Z.property}
     (α : M ⟶ N) :
-    Functor.conjHom (modulePullbackTriangle B S hS hk) ((modulePullback B S hS g).map α) =
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS hk) ((modulePullback B S hS g).map α) =
       (modulePullback B S hS k).map α := by
-  simp only [Functor.conjHom]
+  simp only [CategoryTheory.Functor.conjHom]
   rw [← Functor.comp_map, ← (modulePullbackTriangle B S hS hk).hom.naturality_assoc,
     Iso.hom_inv_id_app, Category.comp_id]
 
@@ -449,10 +452,10 @@ theorem conjHom_modulePullbackTriangle_comp {V W X Z : AlgebraicSpaces B S hS} {
     {g : W ⟶ X} {p : X ⟶ Z} {q : W ⟶ Z} {r : V ⟶ Z} (h₁ : f ≫ q = r) (h₂ : g ≫ p = q)
     (h₁₂ : (f ≫ g) ≫ p = r) {M N : Modules.{u, u} B S hS Z.obj Z.property}
     (α : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N) :
-    Functor.conjHom (modulePullbackTriangle B S hS h₁)
-        (Functor.conjHom (modulePullbackTriangle B S hS h₂) α) =
-      Functor.conjHom (modulePullbackTriangle B S hS h₁₂) α :=
-  (Functor.conjHom_comp _ _ _ (modulePullbackTriangle B S hS (rfl : f ≫ g = f ≫ g))
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS h₁)
+        (CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS h₂) α) =
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS h₁₂) α :=
+  (CategoryTheory.Functor.conjHom_comp _ _ _ (modulePullbackTriangle B S hS (rfl : f ≫ g = f ≫ g))
     ((modulePushforwardCoherence B S hS).modulePullbackTriangle_comp' rfl h₂ h₁ h₁₂) α).symm
 
 omit [∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)] in
@@ -461,8 +464,8 @@ theorem conjHom_modulePullbackTriangle_congr {X Y Z : AlgebraicSpaces B S hS} {f
     (hff : f = f') {g : Y ⟶ Z} {k : X ⟶ Z} (h : f ≫ g = k) (h' : f' ≫ g = k)
     {M N : Modules.{u, u} B S hS Z.obj Z.property}
     (α : (modulePullback B S hS g).obj M ⟶ (modulePullback B S hS g).obj N) :
-    Functor.conjHom (modulePullbackTriangle B S hS h) α =
-      Functor.conjHom (modulePullbackTriangle B S hS h') α := by
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS h) α =
+      CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS h') α := by
   subst hff
   rfl
 
@@ -476,7 +479,7 @@ def towerHomFamily
     (modulePullback B S hS (D.relativeMap (D.legHom ι c n))).obj
         (D.baseChangeModule (D.testOver ι c.pt)) ⟶
       (modulePullback B S hS (D.relativeMap (D.legHom ι c n))).obj G :=
-  Functor.conjInv (D.baseChangeComparison (D.legHom ι c n)) (φ n)
+  CategoryTheory.Functor.conjInv (D.baseChangeComparison (D.legHom ι c n)) (φ n)
 
 /-- The family `towerHomFamily` is compatible with the transitions of the tower: conjugating its
 member at `n + 1` along a transition gives its member at `n`. -/
@@ -485,12 +488,12 @@ theorem towerHomFamily_compat
         (D.space (D.testOver ι c.pt)).property)
     (φ : ∀ n, D.baseChangeModule (D.testOver ι (T.obj n)) ⟶
       (modulePullback B S hS (D.relativeMap (D.legHom ι c n))).obj G)
-    (hφ : ∀ n, Functor.conjTransition
+    (hφ : ∀ n, CategoryTheory.Functor.conjTransition
         (D.baseChangeComparison (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
         (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n)) (φ (n + 1)) = φ n) (n : ℕ) :
-    Functor.conjHom (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n))
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n))
       (D.towerHomFamily ι c G φ (n + 1)) = D.towerHomFamily ι c G φ n :=
-  Functor.conjHom_inv_app_comp_eq
+  CategoryTheory.Functor.conjHom_inv_app_comp_eq
     (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n))
     (D.baseChangeComparison (D.legHom ι c (n + 1)))
     (D.baseChangeComparison (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
@@ -511,7 +514,7 @@ def vertexHomFamily
         (D.baseChangeModule (D.testOver ι c.pt)) ⟶
       (modulePullback B S hS (baseChangeProjection (D.vertexProjection ι c) (legOver c n))).obj
         G :=
-  Functor.conjHom (modulePullbackTriangle B S hS (D.baseChangeToTower_relativeMap ι c n))
+  CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (D.baseChangeToTower_relativeMap ι c n))
     (D.towerHomFamily ι c G φ n)
 
 /-- The family `vertexHomFamily` is compatible with the transitions of the tower of test schemes
@@ -521,10 +524,10 @@ theorem vertexHomFamily_compat
         (D.space (D.testOver ι c.pt)).property)
     (φ : ∀ n, D.baseChangeModule (D.testOver ι (T.obj n)) ⟶
       (modulePullback B S hS (D.relativeMap (D.legHom ι c n))).obj G)
-    (hφ : ∀ n, Functor.conjTransition
+    (hφ : ∀ n, CategoryTheory.Functor.conjTransition
         (D.baseChangeComparison (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
         (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n)) (φ (n + 1)) = φ n) (n : ℕ) :
-    Functor.conjHom (modulePullbackTriangle B S hS (baseChangeMap_comp_projection
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS (baseChangeMap_comp_projection
         (D.vertexProjection ι c) (legOverMap c (homOfLE (n.le_add_right 1)))))
       (D.vertexHomFamily ι c G φ (n + 1)) = D.vertexHomFamily ι c G φ n := by
   have hsq := D.baseChangeMap_baseChangeToTower ι c n
@@ -553,7 +556,7 @@ theorem moduleHomOver_map_apply {X : AlgebraicSpaces B S hS}
     (hc : ModulePushforwardCoherence B S hS) (F G : Modules.{u, u} B S hS X.obj X.property)
     {Z Z' : Over X} (m : Z ⟶ Z') :
     (moduleHomOver hc F G).map m.op =
-      TypeCat.ofHom (Functor.conjHom (M := F) (N := G)
+      TypeCat.ofHom (CategoryTheory.Functor.conjHom (M := F) (N := G)
         (modulePullbackTriangle B S hS (Over.w m))) :=
   rfl
 
@@ -565,7 +568,7 @@ theorem baseChangeOver_moduleHomOver_map_apply {X Y : AlgebraicSpaces B S hS} (f
     (α : ((baseChangeOver f).op ⋙ moduleHomOver (modulePushforwardCoherence B S hS) M N).obj
       (op W)) :
     ((baseChangeOver f).op ⋙ moduleHomOver (modulePushforwardCoherence B S hS) M N).map g.op α =
-      Functor.conjHom (M := M) (N := N)
+      CategoryTheory.Functor.conjHom (M := M) (N := N)
         (modulePullbackTriangle B S hS (baseChangeMap_comp_projection f g)) α := by
   rw [Functor.comp_map, Functor.op_map, moduleHomOver_map_apply]
   exact TypeCat.ofHom_apply _ α
@@ -575,24 +578,24 @@ include hcR he heL in
 support, flat over the vertex, come from a map on the base change to the vertex** (the fullness
 half of Grothendieck's existence theorem along a tower, from Stacks 08K6). No square-zero
 hypothesis is used. -/
-theorem exists_hom_of_tower (hF : D.F.IsFinitePresentationOnSite)
+theorem exists_hom_of_tower (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (G : Modules.{u, u} B S hS (D.space (D.testOver ι c.pt)).obj
         (D.space (D.testOver ι c.pt)).property)
-    (hq : G.IsQuasicoherentOnSite) (hfp : G.IsFinitePresentationOnSite)
+    (hq : (SheafOfModules.IsQuasicoherentOnSite G)) (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
     (hfl : IsFlatOver B S hS (D.space (D.testOver ι c.pt)).property
       (D.projection (D.testOver ι c.pt)).hom G)
     (hps : D.IsProperlySupportedOver (D.testOver ι c.pt) G)
     (φ : ∀ n, D.baseChangeModule (D.testOver ι (T.obj n)) ⟶
       (modulePullback B S hS (D.relativeMap (D.legHom ι c n))).obj G)
-    (hφ : ∀ n, Functor.conjTransition
+    (hφ : ∀ n, CategoryTheory.Functor.conjTransition
         (D.baseChangeComparison (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
         (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n)) (φ (n + 1)) = φ n) :
     ∃ u : D.baseChangeModule (D.testOver ι c.pt) ⟶ G,
       ∀ n, (modulePullback B S hS (D.relativeMap (D.legHom ι c n))).map u =
-        Functor.conjInv (D.baseChangeComparison (D.legHom ι c n)) (φ n) := by
-  have hqF : (D.baseChangeModule (D.testOver ι c.pt)).IsQuasicoherentOnSite :=
+        CategoryTheory.Functor.conjInv (D.baseChangeComparison (D.legHom ι c n)) (φ n) := by
+  have hqF : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule (D.testOver ι c.pt))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ D.F D.quasicoherent
-  have hfpF : (D.baseChangeModule (D.testOver ι c.pt)).IsFinitePresentationOnSite :=
+  have hfpF : (SheafOfModules.IsFinitePresentationOnSite (D.baseChangeModule (D.testOver ι c.pt))) :=
     isFinitePresentationOnSite_modulePullback B S hS _ D.F hF
   have hRf : IsAffineAlgebraicSpaceOver (schemeSpace c.pt)
       ((baseChangeOver (D.vertexProjection ι c)).op ⋙ moduleHomOver
@@ -619,7 +622,7 @@ theorem exists_hom_of_tower (hF : D.F.IsFinitePresentationOnSite)
     E.apply_symm_apply v
   have h := hv n
   rw [baseChangeOver_moduleHomOver_map_apply, ← hvu, conjHom_modulePullbackTriangle_map] at h
-  have h3 := congrArg (Functor.conjHom
+  have h3 := congrArg (CategoryTheory.Functor.conjHom
     (modulePullbackTriangle B S hS (D.towerToBaseChange_projection ι c n)))
     (show (modulePullback B S hS
       (baseChangeProjection (D.vertexProjection ι c) (legOver c n))).map (E.symm v) =
@@ -628,7 +631,7 @@ theorem exists_hom_of_tower (hF : D.F.IsFinitePresentationOnSite)
     conjHom_modulePullbackTriangle_comp _ _
       (by rw [Category.assoc, baseChangeToTower_relativeMap, towerToBaseChange_projection]),
     conjHom_modulePullbackTriangle_congr (D.towerToBaseChange_baseChangeToTower ι c n) _
-      (Category.id_comp _), Functor.conjHom_id _ _
+      (Category.id_comp _), CategoryTheory.Functor.conjHom_id _ _
         ((modulePushforwardCoherence B S hS).modulePullbackTriangle_id (Category.id_comp _))] at h3
   exact h3
 
@@ -652,13 +655,13 @@ quotients `Q_n` of a tower (isomorphisms `ψ n` compatible with the transitions,
 Grothendieck's existence theorem), and assuming that surjectivity of a morphism onto `G` can be
 checked on the first member of the tower, the tower of quotients comes from a quotient over the
 vertex. No square-zero hypothesis is used. -/
-theorem exists_quotient_of_tower_of_algebraization_of_epi (hF : D.F.IsFinitePresentationOnSite)
+theorem exists_quotient_of_tower_of_algebraization_of_epi (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (K : ∀ n, D.properlySupportedQuotients (D.testOver ι (T.obj n)))
     (hK : ∀ n, D.quotientPullback (D.testHom ι (T.map (homOfLE (n.le_add_right 1))))
       (K (n + 1)).val = (K n).val)
     (G : Modules.{u, u} B S hS (D.space (D.testOver ι c.pt)).obj
         (D.space (D.testOver ι c.pt)).property)
-    (hq : G.IsQuasicoherentOnSite) (hfp : G.IsFinitePresentationOnSite)
+    (hq : (SheafOfModules.IsQuasicoherentOnSite G)) (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
     (hfl : IsFlatOver B S hS (D.space (D.testOver ι c.pt)).property
       (D.projection (D.testOver ι c.pt)).hom G)
     (hps : D.IsProperlySupportedOver (D.testOver ι c.pt) G)
@@ -674,7 +677,7 @@ theorem exists_quotient_of_tower_of_algebraization_of_epi (hF : D.F.IsFinitePres
         ⟨D.legHom ι c n, (ψ n).hom, Iso.isIso_hom _⟩) :
     ∃ K' : D.properlySupportedQuotients (D.testOver ι c.pt),
       ∀ n, D.quotientPullback (D.legHom ι c n) K'.val = (K n).val := by
-  have hφ : ∀ n, Functor.conjTransition
+  have hφ : ∀ n, CategoryTheory.Functor.conjTransition
       (D.baseChangeComparison (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
       (modulePullbackTriangle B S hS (D.towerOverMap_w ι c n))
       (D.quotientProjection _ (K (n + 1)).val ≫ (ψ (n + 1)).inv) =
@@ -690,7 +693,7 @@ theorem exists_quotient_of_tower_of_algebraization_of_epi (hF : D.F.IsFinitePres
         ⟨D.isLocallyOfFiniteType_projection _, hps.1, hps.2⟩)
       (D.towerCoherentStep ι K hK n) (b₁ := D.legHom ι c (n + 1)) (b₀ := D.legHom ι c n)
       (ψ (n + 1)) (ψ n) (hψ n) hw
-    have hA := Functor.conjTransition_comp_inv_eq
+    have hA := CategoryTheory.Functor.conjTransition_comp_inv_eq
       (D.toCoherentSituation.presentationComparison
         (D.testHom ι (T.map (homOfLE (n.le_add_right 1)))))
       (modulePullbackTriangle B S hS hw)
@@ -703,7 +706,7 @@ theorem exists_quotient_of_tower_of_algebraization_of_epi (hF : D.F.IsFinitePres
   have hepi : Epi u := by
     refine hepi0 u ?_
     rw [hu 0]
-    simp only [Functor.conjInv]
+    simp only [CategoryTheory.Functor.conjInv]
     have e1 : Epi ((D.baseChangeComparison (D.legHom ι c 0)).inv.app D.F) :=
       @IsIso.epi_of_iso _ _ _ _ _
         (Iso.isIso_inv ((D.baseChangeComparison (D.legHom ι c 0)).app D.F))
@@ -711,12 +714,12 @@ theorem exists_quotient_of_tower_of_algebraization_of_epi (hF : D.F.IsFinitePres
       QuotientSituation.epi_quotientProjection _ _ _
     have e3 : Epi (ψ 0).inv := @IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_inv (ψ 0))
     exact @epi_comp _ _ _ _ _ _ e1 _ (@epi_comp _ _ _ _ _ _ e2 _ e3)
-  let e := Abelian.cokernelKernelSubobjectIso u
+  let e := CategoryTheory.Abelian.cokernelKernelSubobjectIso u
   refine ⟨⟨kernelSubobject u, ⟨⟨SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm hq,
       IsFlatOver.of_iso B S hS _ e.symm hfl⟩,
       SheafOfModules.IsFinitePresentationOnSite.of_iso e.symm hfp⟩,
     D.isProperlySupportedOver_of_iso e.symm hps⟩, fun n => ?_⟩
-  exact Functor.conjSubobject_kernelSubobject (D.baseChangeComparison (D.legHom ι c n)) u
+  exact CategoryTheory.Functor.conjSubobject_kernelSubobject (D.baseChangeComparison (D.legHom ι c n)) u
     (K n).val (ψ n) (hu n)
 
 include hcR he heL in
@@ -725,14 +728,14 @@ quotients `Q_n` of a tower (isomorphisms `ψ n` compatible with the transitions,
 Grothendieck's existence theorem), and assuming the first member of the tower of test schemes
 maps onto the vertex, the tower of quotients comes from a quotient over the vertex. No
 square-zero hypothesis is used. -/
-theorem exists_quotient_of_tower_of_algebraization (hF : D.F.IsFinitePresentationOnSite)
+theorem exists_quotient_of_tower_of_algebraization (hF : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (hsurj0 : Function.Surjective ⇑((BigFppfOver.toScheme B S hS).map (c.ι.app 0)))
     (K : ∀ n, D.properlySupportedQuotients (D.testOver ι (T.obj n)))
     (hK : ∀ n, D.quotientPullback (D.testHom ι (T.map (homOfLE (n.le_add_right 1))))
       (K (n + 1)).val = (K n).val)
     (G : Modules.{u, u} B S hS (D.space (D.testOver ι c.pt)).obj
         (D.space (D.testOver ι c.pt)).property)
-    (hq : G.IsQuasicoherentOnSite) (hfp : G.IsFinitePresentationOnSite)
+    (hq : (SheafOfModules.IsQuasicoherentOnSite G)) (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
     (hfl : IsFlatOver B S hS (D.space (D.testOver ι c.pt)).property
       (D.projection (D.testOver ι c.pt)).hom G)
     (hps : D.IsProperlySupportedOver (D.testOver ι c.pt) G)
@@ -746,7 +749,7 @@ theorem exists_quotient_of_tower_of_algebraization (hF : D.F.IsFinitePresentatio
         ⟨D.legHom ι c n, (ψ n).hom, Iso.isIso_hom _⟩) :
     ∃ K' : D.properlySupportedQuotients (D.testOver ι c.pt),
       ∀ n, D.quotientPullback (D.legHom ι c n) K'.val = (K n).val := by
-  have hqF : (D.baseChangeModule (D.testOver ι c.pt)).IsQuasicoherentOnSite :=
+  have hqF : (SheafOfModules.IsQuasicoherentOnSite (D.baseChangeModule (D.testOver ι c.pt))) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ D.F D.quasicoherent
   have := hfp
   have hGft : SheafOfModules.IsFiniteTypeOnSite G := inferInstance
@@ -783,11 +786,11 @@ theorem surjective_toScheme_map_ι_zero
     rw [map_pow, map_zero, h2]
   intro y
   obtain ⟨p, hp⟩ := Spec_map_base_surjective_of_ker_le_nilradical π₀ hπs hk (eLimit.hom y)
-  refine ⟨(e 0).inv p, (Scheme.homeoOfIso eLimit).injective ?_⟩
+  refine ⟨(e 0).inv p, (AlgebraicGeometry.Scheme.homeoOfIso eLimit).injective ?_⟩
   change eLimit.hom ((BigFppfOver.toScheme B S hS).map (c.ι.app 0) ((e 0).inv p)) =
     eLimit.hom y
-  rw [← Scheme.Hom.comp_apply, heL 0, Scheme.Hom.comp_apply,
-    show (e 0).hom ((e 0).inv p) = p from (Scheme.homeoOfIso (e 0)).apply_symm_apply p]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, heL 0, AlgebraicGeometry.Scheme.Hom.comp_apply,
+    show (e 0).hom ((e 0).inv p) = p from (AlgebraicGeometry.Scheme.homeoOfIso (e 0)).apply_symm_apply p]
   exact hp
 
 end Fullness
@@ -795,3 +798,5 @@ end Fullness
 end QuotSituation
 
 end AlgebraicGeometry.Space
+end
+end Stacks

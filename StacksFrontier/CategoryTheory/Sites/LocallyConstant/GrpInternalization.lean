@@ -74,7 +74,7 @@ group objects does not elaborate inside the per-declaration budget.
 open scoped Stacks.SheafLimitsProd
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Sites CategoryTheory.Sites.GrpSheaf Opposite
+open _root_.Stacks.CategoryTheory.Sites _root_.Stacks.CategoryTheory.Sites.GrpSheaf Opposite
 open Stacks.Sites.AbelianPullback (overForgetRestrictTypes)
 
 universe w

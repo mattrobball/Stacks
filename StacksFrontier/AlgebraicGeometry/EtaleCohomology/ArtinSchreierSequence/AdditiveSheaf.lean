@@ -124,10 +124,10 @@ theorem isSheaf_forget_additivePresheaf (X : Scheme.{u}) :
     Presieve.IsSheaf X.smallEtaleTopology
       (additivePresheaf.{u, v} X ⋙ CategoryTheory.forget AddCommGrpCat) := by
   have hrep : Presieve.IsSheaf X.smallEtaleTopology
-      ((Scheme.Etale.forget X).op ⋙ globalSectionsAdditive X ⋙ forget GrpCat) :=
-    have : (globalSectionsAdditive X ⋙ forget GrpCat).IsRepresentable :=
-      (additiveGroupBaseChangeRepresentableBy X).isRepresentable
-    Scheme.isSheaf_smallEtale_comp_of_isRepresentable X _
+      ((Scheme.Etale.forget X).op ⋙ AlgebraicGeometry.globalSectionsAdditive X ⋙ forget GrpCat) :=
+    have : (AlgebraicGeometry.globalSectionsAdditive X ⋙ forget GrpCat).IsRepresentable :=
+      (AlgebraicGeometry.additiveGroupBaseChangeRepresentableBy X).isRepresentable
+    AlgebraicGeometry.Scheme.isSheaf_smallEtale_comp_of_isRepresentable X _
   exact (Presieve.isSheaf_iff_of_nat_equiv
     (P₂ := additivePresheaf.{u, v} X ⋙ CategoryTheory.forget AddCommGrpCat)
     (fun {_} => Multiplicative.toAdd.trans Equiv.ulift.symm) (fun _ _ _ _ => rfl)).1 hrep

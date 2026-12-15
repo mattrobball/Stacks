@@ -66,13 +66,15 @@ stalks away from `Z` are quotients of the vanishing stalks of a direct image
 * [Stacks Project, Tag 03YU](https://stacks.math.columbia.edu/tag/03YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The counit of an adjunction `cadj₁ : L₁ ⊣ R₁` at `q.obj F` is an epimorphism as soon as the
 counit of a second adjunction `cadj₂ : L₂ ⊣ R₂` is one at `F`, given an adjunction `p ⊣ q`
@@ -116,14 +118,14 @@ variable (B : BigEtaleSite.{u})
 /-- The étale stalk functor at a geometric point, on abelian sheaves, preserves zero
 morphisms: it is the fibre functor of the point of the small étale site attached to the
 geometric point, and that is a left adjoint, of the skyscraper sheaf functor. -/
-private instance preservesZeroMorphisms_etaleStalkFunctorAbelian (Y : Scheme.{u})
+private instance preservesZeroMorphisms_etaleStalkFunctorAbelian (Y : AlgebraicGeometry.Scheme.{u})
     (hY : B.Contains Y) (s : GeometricPoint Y) :
     (etaleStalkFunctorAbelian B Y hY s).PreservesZeroMorphisms := by
   change ((geometricPointSitePoint B Y hY s).sheafFiber
     (A := AddCommGrpCat.{u + 1})).PreservesZeroMorphisms
   infer_instance
 
-variable {Z X : B.Scheme} (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
+variable {Z X : B.Scheme} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i)]
 
 attribute [-instance] AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_abelianSheaf in
 /-- **The étale cohomology of an abelian sheaf on a closed subscheme is the étale cohomology of
@@ -244,3 +246,4 @@ public theorem epi_constantSheafΓAdj_counit_etalePushforward (G : SmallEtaleAbe
 end AlgebraicGeometry
 
 end
+end Stacks

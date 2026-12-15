@@ -25,13 +25,15 @@ short exactness because the short complexes computing the homology of a complex 
 exact.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w t a m z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -49,12 +51,12 @@ section FreeDifferential
 variable [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [HasWeakSheafify J (Type m)] [HasSheafify J AddCommGrpCat.{m}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {Osharp : Sheaf J CommRingCat.{t}}
-  (S : SheafOfGradedSets.{m} J) (D : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp))
+  (S : SheafOfGradedSets.{m} J) (D : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
   (N : LeftDifferentialGradedModule.{t, m, m} D)
 
 /-- The differential of a left differential graded module, read on the pieces of the underlying
 left graded module. -/
-noncomputable abbrev gNDiff {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+noncomputable abbrev gNDiff {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
     (M : LeftDifferentialGradedModule.{t, m, m} A) :
     ∀ k k' : ℤ, (RelativeTensor.gN M).piece k ⟶ (RelativeTensor.gN M).piece k' :=
   M.complex.d
@@ -69,28 +71,28 @@ theorem smul_leibniz_castHom (p q mm j : ℤ) (h : p + q = mm) (U : Cᵒᵖ)
     (a : (D.toGradedAlgebra.piece (p - j)).val.obj U)
     (y : ((RelativeTensor.gN N).piece q).val.obj U) :
     castHom (RelativeTensor.gN N).piece (show mm - j + 1 = mm + 1 - j by omega) U
-        (homSections (gNDiff N (mm - j) (mm - j + 1)) U
+        (Root.SheafOfModules.homSections (gNDiff N (mm - j) (mm - j + 1)) U
           (castHom (RelativeTensor.gN N).piece (show p - j + q = mm - j by omega) U
             ((RelativeTensor.gN N).smul (p - j) q U a y))) =
       castHom (RelativeTensor.gN N).piece (show p + 1 - j + q = mm + 1 - j by omega) U
           ((RelativeTensor.gN N).smul (p + 1 - j) q U
             (castHom D.toGradedAlgebra.piece (show p - j + 1 = p + 1 - j by omega) U
-              (homSections (D.complex.d (p - j) (p - j + 1)) U a)) y) +
+              (Root.SheafOfModules.homSections (D.complex.d (p - j) (p - j + 1)) U a)) y) +
         (Int.negOnePow (p - j) : ℤ) •
           castHom (RelativeTensor.gN N).piece (show p - j + (q + 1) = mm + 1 - j by omega) U
             ((RelativeTensor.gN N).smul (p - j) (q + 1) U a
-              (homSections (gNDiff N q (q + 1)) U y)) := by
-  have hleib : homSections (gNDiff N (p - j + q) (p - j + q + 1)) U
+              (Root.SheafOfModules.homSections (gNDiff N q (q + 1)) U y)) := by
+  have hleib : Root.SheafOfModules.homSections (gNDiff N (p - j + q) (p - j + q + 1)) U
         ((RelativeTensor.gN N).smul (p - j) q U a y) =
       castHom (RelativeTensor.gN N).piece
             (show p - j + 1 + q = p - j + q + 1 by omega) U
             ((RelativeTensor.gN N).smul (p - j + 1) q U
-              (homSections (D.complex.d (p - j) (p - j + 1)) U a) y) +
+              (Root.SheafOfModules.homSections (D.complex.d (p - j) (p - j + 1)) U a) y) +
           (Int.negOnePow (p - j) : ℤ) •
             castHom (RelativeTensor.gN N).piece
               (show p - j + (q + 1) = p - j + q + 1 by omega) U
               ((RelativeTensor.gN N).smul (p - j) (q + 1) U a
-                (homSections (gNDiff N q (q + 1)) U y)) := by
+                (Root.SheafOfModules.homSections (gNDiff N q (q + 1)) U y)) := by
     rw [castHom_apply, castHom_apply]
     exact N.leibniz (p - j) q U a y
   rw [homSections_castHom (RelativeTensor.gN N).piece (gNDiff N)
@@ -110,7 +112,7 @@ theorem freeTensorCoeffPres_dPres (p q mm : ℤ) (h : p + q = mm) (U : Cᵒᵖ)
     freeTensorCoeffPres D.toGradedAlgebra S (RelativeTensor.gN N) (p + 1) q (mm + 1)
           (by omega) U y (dPres S D p U ζ) +
         (Int.negOnePow p : ℤ) • freeTensorCoeffPres D.toGradedAlgebra S (RelativeTensor.gN N) p
-          (q + 1) (mm + 1) (by omega) U (homSections (gNDiff N q (q + 1)) U y) ζ =
+          (q + 1) (mm + 1) (by omega) U (Root.SheafOfModules.homSections (gNDiff N q (q + 1)) U y) ζ =
       coeffSignDiffAddHom S (RelativeTensor.gN N).piece (gNDiff N) mm U
         (freeTensorCoeffPres D.toGradedAlgebra S (RelativeTensor.gN N) p q mm h U y ζ) := by
   induction ζ using freeSections_induction with
@@ -145,15 +147,15 @@ private theorem dgTensorDiff_tmul (P : DifferentialGradedModule.{t, m, m} D) (mm
             (RelativeTensor.gN N) (mm + 1) (RelativeTensor.tensorIndexShiftRight p) X x
             ((N.complex.d p.val.2 (p.val.2 + 1)).val.app X y) := by
   have hd : (RelativeTensor.dgTensor P N).d mm (mm + 1) =
-      (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-        (𝟙 (toRingCat J Osharp).obj)).map (RelativeTensor.dgTensorDiffPre P N mm) :=
+      (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map (RelativeTensor.dgTensorDiffPre P N mm) :=
     congrArg (fun φ : RelativeTensor.gradedTensorPre (RelativeTensor.gP P)
         (RelativeTensor.gN N) mm ⟶ RelativeTensor.gradedTensorPre (RelativeTensor.gP P)
           (RelativeTensor.gN N) (mm + 1) ↦
-      (PresheafOfModules.sheafification (R := toRingCat J Osharp)
-        (𝟙 (toRingCat J Osharp).obj)).map φ) (CochainComplex.of_d _ _ mm)
+      (PresheafOfModules.sheafification (R := CategoryTheory.Sheaf.toRingCat J Osharp)
+        (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).map φ) (CochainComplex.of_d _ _ mm)
   rw [hd]
-  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (toRingCat J Osharp).obj)
+  refine (PresheafOfModules.unit_naturality_apply (α := 𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
     (RelativeTensor.dgTensorDiffPre P N mm) X _).trans ?_
   have hstep : PresheafOfModules.Hom.app (RelativeTensor.dgTensorDiffPre P N mm) X
         (PresheafOfModules.Hom.app (RelativeTensor.gradedTensorπ (RelativeTensor.gP P)
@@ -196,7 +198,7 @@ theorem freeDgTensorDiff_tmul (mm : ℤ) (p : TensorIndex mm) (X : Cᵒᵖ)
           (Int.negOnePow p.val.1 : ℤ) • RelativeTensor.tmul
             (freeGradedModule D.toGradedAlgebra S) (RelativeTensor.gN N) (mm + 1)
             (RelativeTensor.tensorIndexShiftRight p) X x
-            (homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y) := by
+            (Root.SheafOfModules.homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y) := by
   refine Eq.trans (dgTensorDiff_tmul D N (freeDGModule S D) mm p X x y) ?_
   rw [freeDGModule_complex_d]
   rfl
@@ -221,7 +223,7 @@ theorem freeTensorCoeff_dgTensorDiff_tmul (mm : ℤ) (p : TensorIndex mm) (X : C
   have h₁ := freeTensorCoeff_tmul D.toGradedAlgebra S (RelativeTensor.gN N) (mm + 1)
     (RelativeTensor.tensorIndexShiftLeft p) X ((freeD S D p.val.1).val.app X x) y
   have h₂ := freeTensorCoeff_tmul D.toGradedAlgebra S (RelativeTensor.gN N) (mm + 1)
-    (RelativeTensor.tensorIndexShiftRight p) X x (homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y)
+    (RelativeTensor.tensorIndexShiftRight p) X x (Root.SheafOfModules.homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y)
   have h₃ := freeTensorCoeff_tmul D.toGradedAlgebra S (RelativeTensor.gN N) mm p X x y
   rw [freeDgTensorDiff_tmul S D N mm p X x y, map_add, map_zsmul, h₁, h₂, h₃]
   refine Stacks.eq_of_forall_lift
@@ -238,7 +240,7 @@ theorem freeTensorCoeff_dgTensorDiff_tmul (mm : ℤ) (p : TensorIndex mm) (X : C
     (dPres S D p.val.1 Y ζ) hζ'
   have e₂ := freeTensorCoeffBilin_lift D.toGradedAlgebra S (RelativeTensor.gN N) p.val.1
     (p.val.2 + 1) (mm + 1) (by have hp := p.property; omega) X x
-    (homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y) f ζ hζ
+    (Root.SheafOfModules.homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y) f ζ hζ
   have e₃ := freeTensorCoeffBilin_lift D.toGradedAlgebra S (RelativeTensor.gN N) p.val.1 p.val.2 mm
     p.property X x y f ζ hζ
   have hnat : sectionRestrict (coeffPiece S (RelativeTensor.gN N).piece (mm + 1)).val f
@@ -254,8 +256,8 @@ theorem freeTensorCoeff_dgTensorDiff_tmul (mm : ℤ) (p : TensorIndex mm) (X : C
       ((freeTensorCoeffBilin D.toGradedAlgebra S (RelativeTensor.gN N) p.val.1 p.val.2 mm
         p.property).app X x y)).symm
   have hdy : sectionRestrict ((RelativeTensor.gN N).piece (p.val.2 + 1)).val f
-        (homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y) =
-      homSections (gNDiff N p.val.2 (p.val.2 + 1)) Y
+        (Root.SheafOfModules.homSections (gNDiff N p.val.2 (p.val.2 + 1)) X y) =
+      Root.SheafOfModules.homSections (gNDiff N p.val.2 (p.val.2 + 1)) Y
         (sectionRestrict ((RelativeTensor.gN N).piece p.val.2).val f y) :=
     homSections_naturality (gNDiff N p.val.2 (p.val.2 + 1)) f y
   have hu := coeffSignDiffPiece_coeffUnit S (RelativeTensor.gN N).piece (gNDiff N) mm Y
@@ -286,3 +288,4 @@ end FreeDifferential
 end SheafOfModules
 
 end
+end Stacks

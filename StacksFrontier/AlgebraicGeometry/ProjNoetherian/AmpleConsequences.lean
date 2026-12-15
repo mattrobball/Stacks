@@ -65,10 +65,10 @@ variable {A : Type u} {σ : Type v} [CommRing A] [IsNoetherianRing A]
 
 variable (d : ℕ) (hd : 0 < d)
   (hrl : Stacks.AlgebraicGeometry.ProjShared.ratioLocus 𝒜 d = ⊤)
-  [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ))]
-  (hamp : Stacks.Ample.IsAmple (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)))
+  [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))]
+  (hamp : Stacks.Ample.IsAmple (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)))
   (htw : ∀ n : ℤ, Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜)
-           (twistingSheaf 𝒜 (d : ℤ)) n ≅ twistingSheaf 𝒜 ((d : ℤ) * n))
+           (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n))
 
 /-! ### The twist as an ample tensor power -/
 
@@ -77,10 +77,10 @@ variable (d : ℕ) (hd : 0 < d)
 the twist `ℱ(q)` with the `n`-th tensor power of `𝒪(d)` and the twist `ℱ(q + dn)`. -/
 def twistTensorPowIso (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (q n : ℤ) :
     Stacks.RelativeVeryAmple.tensorModules (AlgebraicGeometry.Proj 𝒜)
-        (twistSheafOfModules 𝒜 F q)
+        (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F q)
         (Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜)
-          (twistingSheaf 𝒜 (d : ℤ)) n) ≅
-      twistSheafOfModules 𝒜 F (q + (d : ℤ) * n) :=
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n) ≅
+      ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F (q + (d : ℤ) * n) :=
   Stacks.RelativeVeryAmple.tensorModulesMapIso (AlgebraicGeometry.Proj 𝒜) (Iso.refl _)
       (htw n) ≪≫
     ProjNoetherianTwistShift.twistSheafOfModulesShiftIso 𝒜 hrl F q n
@@ -91,19 +91,19 @@ include hrl hamp htw in
 /-- If `𝒪(d)` is ample, then for a coherent `ℱ` on `Proj 𝒜` and an integer `q` there is an `m₀`
 with `Hᵖ(Proj 𝒜, ℱ(q + dm)) = 0` for every `m ≥ m₀` and every `p > 0`. -/
 theorem exists_isZero_hgroup_twist_mul
-    (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (hF : _root_.SheafOfModules.IsCoherent F)
+    (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (hF : Root.SheafOfModules.IsCoherent F)
     (q : ℤ) :
     ∃ m₀ : ℕ, ∀ m p : ℕ, m₀ ≤ m → 0 < p →
       IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p
-        (twistSheafOfModules 𝒜 F (q + (d : ℤ) * m))) := by
+        (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F (q + (d : ℤ) * m))) := by
   have : IsNoetherianRing (𝒜 0) := isNoetherianRing_gradeZero 𝒜
   have : IsProper (AlgebraicGeometry.Proj.toSpecZero 𝒜) := isProper_toSpecZero 𝒜
-  let G : (AlgebraicGeometry.Proj 𝒜).Modules := twistSheafOfModules 𝒜 F q
-  have : _root_.SheafOfModules.IsCoherent G :=
-    isCoherent_twistSheafOfModules_of_isNoetherianRing 𝒜 F hF q
+  let G : (AlgebraicGeometry.Proj 𝒜).Modules := ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F q
+  have : Root.SheafOfModules.IsCoherent G :=
+    ProjectiveSpectrum.Proj.isCoherent_twistSheafOfModules_of_isNoetherianRing 𝒜 F hF q
   obtain ⟨m₀, hm₀⟩ :=
     Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_isZero_Hgroup_tensorPowTwist
-      (AlgebraicGeometry.Proj.toSpecZero 𝒜) G (twistingSheaf 𝒜 (d : ℤ)) hamp
+      (AlgebraicGeometry.Proj.toSpecZero 𝒜) G (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) hamp
   exact ⟨m₀, fun m p hm hp => IsZero.of_iso (hm₀ m p hm hp)
     ((Hfunctor (projRingSheaf 𝒜) ⊤ p).mapIso (twistTensorPowIso 𝒜 d hrl htw F q m)).symm⟩
 
@@ -112,9 +112,9 @@ include hd hrl hamp htw in
 there is an `e₀` with `Hᵖ(Proj 𝒜, ℱ(e)) = 0` for every `e ≥ e₀`. -/
 theorem exists_isZero_hgroup_twist (p : ℕ) (hp : 0 < p)
     (F : SheafOfModules.{u} (projRingSheaf 𝒜))
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ e₀ : ℤ, ∀ e : ℤ, e₀ ≤ e →
-      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F e)) := by
+      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F e)) := by
   have hd0 : (0 : ℤ) < d := by exact_mod_cast hd
   choose m₀ hm₀ using fun q : Fin d =>
     exists_isZero_hgroup_twist_mul 𝒜 d hrl hamp htw F hF (q : ℕ)
@@ -135,7 +135,7 @@ theorem exists_isZero_hgroup_twist (p : ℕ) (hp : 0 < p)
 it has the cone point of `c`, projections `c.π j ≫ (w j).hom` and injections
 `(w j).inv ≫ c.ι j`. -/
 def biconeMapIso {C : Type*} [Category C] [Preadditive C] {J : Type} {f g : J → C}
-    (c : Bicone f) (w : ∀ j, f j ≅ g j) : Bicone g where
+    (c : Limits.Bicone f) (w : ∀ j, f j ≅ g j) : Limits.Bicone g where
   pt := c.pt
   π j := c.π j ≫ (w j).hom
   ι j := (w j).inv ≫ c.ι j
@@ -147,7 +147,7 @@ def biconeMapIso {C : Type*} [Category C] [Preadditive C] {J : Type} {f g : J �
 
 /-- Over a finite index type, `biconeMapIso c w` is a bilimit bicone when `c` is. -/
 def biconeMapIsoIsBilimit {C : Type*} [Category C] [Preadditive C] {J : Type} [Fintype J]
-    {f g : J → C} {c : Bicone f} (hc : c.IsBilimit) (w : ∀ j, f j ≅ g j) :
+    {f g : J → C} {c : Limits.Bicone f} (hc : c.IsBilimit) (w : ∀ j, f j ≅ g j) :
     (biconeMapIso c w).IsBilimit :=
   isBilimitOfTotal _ (by
     change ∑ j : J, (c.π j ≫ (w j).hom) ≫ (w j).inv ≫ c.ι j = 𝟙 c.pt
@@ -159,12 +159,12 @@ include hamp htw in
 `dⱼ` for `j < r`, a bilimit bicone over the twisting sheaves `𝒪(dⱼ)` and an epimorphism from its
 cone point onto `ℱ`. -/
 theorem exists_epi_biproduct_twistingSheaf_of_isCoherent
-    (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (hF : _root_.SheafOfModules.IsCoherent F) :
-    ∃ (r : ℕ) (dj : Fin r → ℤ) (b : Bicone fun j : Fin r => twistingSheaf 𝒜 (dj j))
+    (F : SheafOfModules.{u} (projRingSheaf 𝒜)) (hF : Root.SheafOfModules.IsCoherent F) :
+    ∃ (r : ℕ) (dj : Fin r → ℤ) (b : Limits.Bicone fun j : Fin r => ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (dj j))
       (_ : b.IsBilimit) (φ : b.pt ⟶ F), Epi φ := by
   obtain ⟨ι, hfin, dj, b, hb, φ, hφ⟩ :=
     @Stacks.AlgebraicGeometry.ProperAmpleCohomology.exists_epi_biproduct_tensorPowModule_of_isAmple
-      (AlgebraicGeometry.Proj 𝒜) F (twistingSheaf 𝒜 (d : ℤ)) hF inferInstance hamp
+      (AlgebraicGeometry.Proj 𝒜) F (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) hF inferInstance hamp
   have : Finite ι := hfin
   obtain ⟨e⟩ : Nonempty (Fin (Nat.card ι) ≃ ι) := ⟨(Finite.equivFin ι).symm⟩
   exact ⟨Nat.card ι, fun j => (d : ℤ) * dj (e j),
@@ -193,17 +193,17 @@ variable {A : Type u} {σ : Type u} [CommRing A] [IsNoetherianRing A]
 twists `𝒪(dn)`; any statement derived from such data therefore holds. -/
 private theorem exists_ample_twist {P : Prop}
     (h : ∀ d : ℕ, 0 < d → Stacks.AlgebraicGeometry.ProjShared.ratioLocus 𝒜 d = ⊤ →
-      ∀ [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ))],
-      Stacks.Ample.IsAmple (AlgebraicGeometry.Proj 𝒜) (twistingSheaf 𝒜 (d : ℤ)) →
+      ∀ [Stacks.Ample.IsInvertibleModule (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ))],
+      Stacks.Ample.IsAmple (AlgebraicGeometry.Proj 𝒜) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) →
       (∀ n : ℤ, Stacks.Ample.tensorPowModule (AlgebraicGeometry.Proj 𝒜)
-        (twistingSheaf 𝒜 (d : ℤ)) n ≅ twistingSheaf 𝒜 ((d : ℤ) * n)) → P) : P := by
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) n ≅ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n)) → P) : P := by
   obtain ⟨d, hd, -, htop, hrl⟩ :=
     ProjNoetherianTwistShift.exists_pos_ratioLocus_eq_top 𝒜 1 Nat.one_pos
   have := ProjAmpleDegree.isInvertibleModule_twistingSheaf 𝒜 htop
   have := ProjAmpleDegree.isInvertible_twistingSheaf 𝒜 htop
   exact h d hd hrl
     (Stacks.PowerFamilyBridge.isAmple_of_modulesIsAmple (AlgebraicGeometry.Proj 𝒜)
-      (twistingSheaf 𝒜 (d : ℤ)) (ProjAmpleDegree.isAmple_twistingSheaf 𝒜 hd htop))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 (d : ℤ)) (ProjAmpleDegree.isAmple_twistingSheaf 𝒜 hd htop))
     (ProjAmpleDegree.tensorPowModuleIsoTwistingSheaf 𝒜 d htop)
 
 /-- For a Noetherian graded ring `𝒜`, every coherent `𝒪_{Proj 𝒜}`-module is the target of an
@@ -216,9 +216,9 @@ theorem hasTwistQuotients :
 an `e₀` with `Hᵖ(Proj 𝒜, ℱ(e)) = 0` for every `e ≥ e₀`. -/
 theorem exists_isZero_hgroup_twist_of_isCoherent (p : ℕ) (hp : 0 < p)
     (F : SheafOfModules.{u} (projRingSheaf 𝒜))
-    (hF : _root_.SheafOfModules.IsCoherent F) :
+    (hF : Root.SheafOfModules.IsCoherent F) :
     ∃ e₀ : ℤ, ∀ e : ℤ, e₀ ≤ e →
-      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (twistSheafOfModules 𝒜 F e)) :=
+      IsZero (Hgroup (projRingSheaf 𝒜) ⊤ p (ProjectiveSpectrum.Proj.twistSheafOfModules 𝒜 F e)) :=
   exists_ample_twist 𝒜 fun d hd hrl _ hamp htw =>
     exists_isZero_hgroup_twist 𝒜 d hd hrl hamp htw p hp F hF
 

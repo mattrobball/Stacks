@@ -40,18 +40,20 @@ it.  No hypothesis on `X` is needed for the nowhere-density statement itself.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory Stacks.Divisors _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An effective Cartier divisor on a scheme with Noetherian space of dimension at most
 `d + 1` has dimension at most `d`.** -/
 @[ega "IV 4.1.2.1" "rare ⇒ dim(Z) < dim(Y)", ega "IV 5.2.4" "special case"]
-theorem topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor {X : Scheme.{u}}
+theorem topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor {X : AlgebraicGeometry.Scheme.{u}}
     [NoetherianSpace X] (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I) (d : ℕ)
     (hX : topologicalKrullDim X ≤ ((d + 1 : ℕ) : WithBot ℕ∞)) :
     topologicalKrullDim I.subscheme ≤ (d : WithBot ℕ∞) := by
@@ -67,3 +69,4 @@ theorem topologicalKrullDim_subscheme_le_of_isEffectiveCartierDivisor {X : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

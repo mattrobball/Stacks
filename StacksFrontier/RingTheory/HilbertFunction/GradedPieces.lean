@@ -22,6 +22,7 @@ and the vanishing of the Hilbert function when `S_1 = 0` (the base case of the p
 Stacks Proposition 10.58.7, Tag 00K1).
 -/
 
+namespace Stacks
 @[expose] public section
 universe u
 
@@ -606,3 +607,5 @@ theorem hilbertFun_eventually_zero_of_S1_bot (hneg : ∀ d : ℤ, d < 0 → 𝒮
   exact FinModule.cls_zero_of_subsingleton (gradedFinModule 𝒮 ℳ hneg n)
 
 end Main
+end
+end Stacks

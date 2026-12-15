@@ -131,8 +131,8 @@ theorem isFinitePresentationOnSite_tensor_iff_of_isLocallyTrivialOnSite
     (O : Sheaf J CommRingCat.{w})
     (Q N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O))
     (hN : IsLocallyTrivialOnSite O N) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj Q).obj N).IsFinitePresentationOnSite ↔
-      Q.IsFinitePresentationOnSite :=
+    (IsFinitePresentationOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj Q).obj N)) ↔
+      (IsFinitePresentationOnSite Q) :=
   ⟨fun h ↦ ⟨exists_cover_of_trivial O N hN _ _ h.locally_hasFiniteGlobalPresentation
       fun W _ e ↦ SheafOfModules.HasFiniteGlobalPresentation.of_iso
         (tensorOverIsoOfTrivial O Q N W e.some).symm ‹_›⟩,
@@ -146,8 +146,8 @@ theorem isQuasicoherentOnSite_tensor_iff_of_isLocallyTrivialOnSite
     (O : Sheaf J CommRingCat.{w})
     (Q N : _root_.SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O))
     (hN : IsLocallyTrivialOnSite O N) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj Q).obj N).IsQuasicoherentOnSite ↔
-      Q.IsQuasicoherentOnSite :=
+    (IsQuasicoherentOnSite (((Stacks.SheafOfModules.Tensor.sheafTensor O).obj Q).obj N)) ↔
+      (IsQuasicoherentOnSite Q) :=
   ⟨fun h ↦ ⟨exists_cover_of_trivial O N hN _ _ h.locally_hasGlobalPresentation
       fun W _ e ↦ SheafOfModules.HasGlobalPresentation.of_iso
         (tensorOverIsoOfTrivial O Q N W e.some).symm ‹_›⟩,

@@ -57,9 +57,10 @@ comparison of inverse images along `Xₙ ⟶ Xₙ₊₁ ⟶ X`.
 * [Stacks Project, Tag 08B9](https://stacks.math.columbia.edu/tag/08B9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe v₁ v₂ u₁ u₂ u
 
@@ -77,7 +78,7 @@ def isoMk {E E' : TowerSystem P T} (e : ∀ n, (E.term n).obj ≅ (E'.term n).ob
   hom := ⟨fun n => (e n).hom, he⟩
   inv := ⟨fun n => (e n).inv, fun n => by
     rw [Iso.eq_comp_inv, Category.assoc, ← he, ← Functor.map_comp_assoc, Iso.inv_hom_id,
-      Functor.map_id, Category.id_comp]⟩
+      CategoryTheory.Functor.map_id, Category.id_comp]⟩
   hom_inv_id := hom_ext fun n => (e n).hom_inv_id
   inv_hom_id := hom_ext fun n => (e n).inv_hom_id
 
@@ -132,12 +133,13 @@ theorem ObjectProperty.isEquivalence_lift_comp_ι {Q : ObjectProperty C} {P : Ob
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section Triangle
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The comparison `h^* ≅ g^* ⋙ f^*` of `AlgebraicGeometry.Space.modulePullbackTriangle` is,
 at each module, the inverse of the comparison `g^* ⋙ f^* ≅ h^*` of
@@ -160,8 +162,8 @@ theorem modulePullbackTriangle_eq_symm {X Y W : AlgebraicSpaces B S hS} {f : X �
 
 end Triangle
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (I : Ideal A) (X : AlgebraicSpaces B (Spec (.of A)) hA)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (I : Ideal A) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (f : X ⟶ schemeSpace (baseObject A B hA))
 
 /-! ### The tower of adic fibres -/
@@ -192,22 +194,22 @@ theorem adicFibreSiteChangeTower :
 /-- The projection `Xₙ ⟶ Sₙ` of an adic fibre is locally of finite type when `X ⟶ S` is, being a
 base change of it. -/
 theorem isLocallyOfFiniteType_adicFibreProjection
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) (n : ℕ) :
-    IsLocallyOfFiniteType B (Spec (.of A)) hA (adicFibreProjection A I B hA X f n).hom :=
-  (isLocallyOfFiniteType_isStableUnderBaseChange B (Spec (.of A)) hA).of_isPullback
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) (n : ℕ) :
+    IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreProjection A I B hA X f n).hom :=
+  (isLocallyOfFiniteType_isStableUnderBaseChange B (AlgebraicGeometry.Spec (.of A)) hA).of_isPullback
     (isPullback_adicFibre A I B hA X f n) hf
 
 /-- The adic fibres of an algebraic space locally of finite type over a Noetherian ring are
 locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_adicFibreSpace [IsNoetherianRing A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) (n : ℕ) :
-    HasEtaleLocalProperty B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f n).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) (n : ℕ) :
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f n).obj
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) :=
   (C1573.fact_isLocallyNoetherian_of_baseObject (adicFibreSpaceOf A I B hA X f n)
     (adicFibreInclusion A I B hA X f n ≫ f)
-    (isLocallyOfFiniteType_comp' B (Spec (.of A)) hA _ _ X.property
+    (isLocallyOfFiniteType_comp' B (AlgebraicGeometry.Spec (.of A)) hA _ _ X.property
         (schemeSpace (baseObject A B hA)).property
-      (isLocallyOfFiniteType_of_isClosedImmersion B (Spec (.of A)) hA _
+      (isLocallyOfFiniteType_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hA _
         (isClosedImmersion_adicFibreFstHom A I B hA X.property f.hom n)) hf)).out
 
 /-! ### The systems of Stacks 08BF -/
@@ -215,28 +217,28 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_adicFibreSpace [IsNoetherianRi
 /-- **The systems of Stacks 08BF, conditions (1) and (2)**: coherent `𝒪_{Xₙ}`-modules `𝓕ₙ` on
 the adic fibres with isomorphisms `φₙ : iₙ^* 𝓕ₙ₊₁ ≅ 𝓕ₙ`. -/
 abbrev AdicFibreSystem :=
-  ThickeningCoherentSystem B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f)
+  ThickeningCoherentSystem B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f)
     (adicFibreSuccMap I X f)
 
 /-- **Condition (3) of Stacks 08BF**: the support of the first term of a system is proper over
 `S₁ = Spec(A/I)`. -/
-def isAdicFibreSystemProperOver (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) :
+def isAdicFibreSystemProperOver (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
     ObjectProperty (AdicFibreSystem I X f) := fun E =>
-  HasProperSupport B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f 0).property
+  HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f 0).property
     (schemeSpace (adicThickeningObject A I B hA (contains_adicThickening A I B hA) 0)).property
     (adicFibreProjection A I B hA X f 0).hom (isLocallyOfFiniteType_adicFibreProjection I X f hf 0)
     ((SheafOfModules.toSheaf _).obj (E.term 0).obj)
 
 /-- The systems of Stacks 08BF satisfying conditions (1), (2) and (3). -/
-abbrev AdicFibreSystemsProperOver (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) :=
+abbrev AdicFibreSystemsProperOver (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :=
   (isAdicFibreSystemProperOver I X f hf).FullSubcategory
 
 /-- **The completion functor of Stacks 08BF on coherent modules**, `𝓕 ↦ (𝓕|_{Xₙ})ₙ`: the base's
 `AlgebraicGeometry.Space.adicFibreRestriction` for a bundled algebraic space `X`. -/
 abbrev adicFibreRestrictionOf [IsNoetherianRing A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) :
-    CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property ⥤ AdicFibreSystem I X f :=
-  thickeningRestriction B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f)
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
+    CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property ⥤ AdicFibreSystem I X f :=
+  thickeningRestriction B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f)
     (adicFibreSuccMap I X f) (adicFibreSuccMap_adicFibreInclusion I X f)
     (hasEtaleLocalProperty_isLocallyNoetherian_adicFibreSpace I X f hf)
 
@@ -244,32 +246,32 @@ abbrev adicFibreRestrictionOf [IsNoetherianRing A]
 satisfies condition (3) of Stacks 08BF: the support of `𝓕|_{X₁}` is the inverse image of the
 support of `𝓕` (Stacks 07TZ), proper over `S₁` by Stacks 0CZF. -/
 theorem isAdicFibreSystemProperOver_adicFibreRestriction_obj [IsNoetherianRing A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom)
-    (M : CoherentModulesProperOver B (Spec (.of A)) hA X.property
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (M : CoherentModulesProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property
       f.hom hf) :
     isAdicFibreSystemProperOver I X f hf ((adicFibreRestrictionOf I X f hf).obj M.obj) := by
   obtain ⟨hcl, hprop⟩ := M.property
-  have hM : IsCoherent B (Spec (.of A)) hA X.obj X.property M.obj.obj := M.obj.property
+  have hM : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M.obj.obj := M.obj.property
   let := hM.toIsCoherentOnSite
-  have hsupp := supportOfSheaf_modulePullback_eq B (Spec (.of A)) hA
+  have hsupp := supportOfSheaf_modulePullback_eq B (AlgebraicGeometry.Spec (.of A)) hA
     (adicFibreInclusion A I B hA X f 0) M.obj.obj hM.toIsQuasicoherentOnSite
-    (isFiniteTypeOnSite_of_isCoherentOnSite B (Spec (.of A)) hA X M.obj.obj)
-  change HasProperSupport B (Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f 0).property
+    (isFiniteTypeOnSite_of_isCoherentOnSite B (AlgebraicGeometry.Spec (.of A)) hA X M.obj.obj)
+  change HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSpaceOf A I B hA X f 0).property
     (schemeSpace (adicThickeningObject A I B hA (contains_adicThickening A I B hA) 0)).property
     (adicFibreProjection A I B hA X f 0).hom (isLocallyOfFiniteType_adicFibreProjection I X f hf 0)
     ((SheafOfModules.toSheaf _).obj
-      ((modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f 0)).obj M.obj.obj))
+      ((modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f 0)).obj M.obj.obj))
   unfold HasProperSupport
   rw [hsupp]
-  exact ⟨_, isProperOver_preimage B (Spec (.of A)) hA (isPullback_adicFibre A I B hA X f 0) hf
+  exact ⟨_, isProperOver_preimage B (AlgebraicGeometry.Spec (.of A)) hA (isPullback_adicFibre A I B hA X f 0) hf
     _ hcl hprop⟩
 
 /-- **The completion functor of Stacks 08BF**, from coherent `𝒪_X`-modules with support proper
 over `A` to the systems satisfying conditions (1), (2) and (3). -/
 def adicFibreRestrictionProperOver [IsNoetherianRing A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom) :
-    CoherentModulesProperOver B (Spec (.of A)) hA X.property (schemeSpace
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
+    CoherentModulesProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property (schemeSpace
         (baseObject A B hA)).property f.hom hf ⥤
       AdicFibreSystemsProperOver I X f hf :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ adicFibreRestrictionOf I X f hf)
@@ -279,52 +281,52 @@ def adicFibreRestrictionProperOver [IsNoetherianRing A]
 
 /-- The comparison `iₙ^* ≅ iₙ₊₁^* ⋙ sₙ^*` of the tower of adic fibres is the inverse of the
 transition isomorphism of the restricted systems. -/
-theorem adicFibreSiteChangeTower_tri_hom_app (M : Modules.{u, u} B (Spec (.of A)) hA X.obj
+theorem adicFibreSiteChangeTower_tri_hom_app (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj
     X.property)
     (n : ℕ) :
     ((adicFibreSiteChangeTower I X f).tri n).hom.app M =
-      ((modulePullbackCompIsoOfEq B (Spec (.of A)) hA (adicFibreSuccMap I X f n)
+      ((modulePullbackCompIsoOfEq B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSuccMap I X f n)
         (adicFibreInclusion A I B hA X f (n + 1))
           (adicFibreSuccMap_adicFibreInclusion I X f n)).app M).inv :=
   modulePullbackTriangle_hom_app _ M
 
 /-- The transition isomorphisms of the restriction of a coherent module to the adic fibres. -/
 theorem adicFibreRestriction_obj_transitionIso [IsNoetherianRing A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom)
-    (M : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property) (n : ℕ) :
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (M : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property) (n : ℕ) :
     ((adicFibreRestrictionOf I X f hf).obj M).transitionIso n =
-      (modulePullbackCompIsoOfEq B (Spec (.of A)) hA (adicFibreSuccMap I X f n)
+      (modulePullbackCompIsoOfEq B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSuccMap I X f n)
         (adicFibreInclusion A I B hA X f (n + 1))
           (adicFibreSuccMap_adicFibreInclusion I X f n)).app M.obj :=
-  TowerSystem.restriction_obj_transitionIso _ _ _ _ M n
+  CategoryTheory.TowerSystem.restriction_obj_transitionIso _ _ _ _ M n
 
 /-- **Stacks 08B9 on the adic fibres**: a family of maps `αₙ : 𝓕|_{Xₙ} ⟶ 𝓖|_{Xₙ}` of
 restrictions of coherent modules with support proper over `A`, compatible with the transition
 isomorphisms, is the restriction of a unique map `𝓕 ⟶ 𝓖`. -/
 theorem existsUnique_hom_of_adicFibreRestriction [IsNoetherianRing A] [IsAdicComplete I A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom)
-    (M N : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
-    (hM : isCoherentProperOver B (Spec (.of A)) hA X.property
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (M N : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
+    (hM : isCoherentProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property f.hom
       hf M)
-    (hN : isCoherentProperOver B (Spec (.of A)) hA X.property
+    (hN : isCoherentProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property f.hom
       hf N)
-    (α : ∀ n, (modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).obj M.obj ⟶
-      (modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).obj N.obj)
-    (hα : ∀ n, (modulePullback B (Spec (.of A)) hA (adicFibreSuccMap I X f n)).map (α (n + 1)) ≫
+    (α : ∀ n, (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).obj M.obj ⟶
+      (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).obj N.obj)
+    (hα : ∀ n, (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreSuccMap I X f n)).map (α (n + 1)) ≫
         (((adicFibreRestrictionOf I X f hf).obj N).transitionIso n).hom =
       (((adicFibreRestrictionOf I X f hf).obj M).transitionIso n).hom ≫ α n) :
     ∃! ψ : M.obj ⟶ N.obj,
-      ∀ n, (modulePullback B (Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).map ψ =
+      ∀ n, (modulePullback B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreInclusion A I B hA X f n)).map ψ =
         α n := by
   let := C1573.fact_isLocallyNoetherian_of_baseObject X f hf
-  have hNc : IsCoherent B (Spec (.of A)) hA X.obj X.property N.obj := N.property
-  have hMc : IsCoherent B (Spec (.of A)) hA X.obj X.property M.obj := M.property
-  have hNp : HasProperSupport B (Spec (.of A)) hA X.property
+  have hNc : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property N.obj := N.property
+  have hMc : IsCoherent B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property M.obj := M.property
+  have hNp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property
       (schemeSpace (baseObject A B hA)).property f.hom hf
       ((SheafOfModules.toSheaf _).obj N.obj) := hN
-  have hMp : HasProperSupport B (Spec (.of A)) hA X.property
+  have hMp : HasProperSupport B (AlgebraicGeometry.Spec (.of A)) hA X.property
       (schemeSpace (baseObject A B hA)).property f.hom hf
       ((SheafOfModules.toSheaf _).obj M.obj) := hM
   refine (adicFibreSiteChangeTower I X f).existsUnique_hom_of_compatible hf N.obj M.obj
@@ -337,19 +339,19 @@ theorem existsUnique_hom_of_adicFibreRestriction [IsNoetherianRing A] [IsAdicCom
 /-- **Stacks 08B9 on the adic fibres, for systems**: every morphism between the restrictions of
 two coherent modules with support proper over `A` is the restriction of a unique morphism. -/
 theorem existsUnique_hom_of_adicFibreRestriction_hom [IsNoetherianRing A] [IsAdicComplete I A]
-    (hf : IsLocallyOfFiniteType B (Spec (.of A)) hA f.hom)
-    (M N : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property)
-    (hM : isCoherentProperOver B (Spec (.of A)) hA X.property
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
+    (M N : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
+    (hM : isCoherentProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property f.hom
       hf M)
-    (hN : isCoherentProperOver B (Spec (.of A)) hA X.property
+    (hN : isCoherentProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property
         (schemeSpace (baseObject A B hA)).property f.hom
       hf N)
     (φ : (adicFibreRestrictionOf I X f hf).obj M ⟶ (adicFibreRestrictionOf I X f hf).obj N) :
     ∃! ψ : M ⟶ N, (adicFibreRestrictionOf I X f hf).map ψ = φ := by
   obtain ⟨ψ, hψ, hu⟩ := existsUnique_hom_of_adicFibreRestriction I X f hf M N hM hN
     (fun n => φ.app n) (fun n => φ.comm n)
-  refine ⟨ObjectProperty.homMk ψ, TowerSystem.hom_ext fun n => hψ n, fun ψ' h => ?_⟩
+  refine ⟨ObjectProperty.homMk ψ, CategoryTheory.TowerSystem.hom_ext fun n => hψ n, fun ψ' h => ?_⟩
   refine ObjectProperty.hom_ext _ (hu ψ'.hom fun n => ?_)
   exact congrArg (fun χ : (adicFibreRestrictionOf I X f hf).obj M ⟶
     (adicFibreRestrictionOf I X f hf).obj N => χ.app n) h
@@ -357,9 +359,10 @@ theorem existsUnique_hom_of_adicFibreRestriction_hom [IsNoetherianRing A] [IsAdi
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.SiteChangeTower
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
-  {hR : B.Contains (Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {R : Type u} [CommRing R]
+  {hR : B.Contains (AlgebraicGeometry.Spec (.of R))} {h : B.obj hR ⟶ B.obj hS}
   {X : AlgebraicSpaces B S hS} {π : X ⟶ schemeSpace (Over.mk h)} {J : Ideal R}
   {Z : ℕ → AlgebraicSpaces B S hS} {i : ∀ n, Z n ⟶ X} {s : ∀ n, Z n ⟶ Z (n + 1)}
   {T : ℕ → BigFppfOver B S hS} {ι : ∀ n, T n ⟶ Over.mk h} {p : ∀ n, Z n ⟶ schemeSpace (T n)}
@@ -369,9 +372,9 @@ modules on the tower whose first term has support proper over `T₀` is isomorph
 restriction of a coherent `𝒪_X`-module with support proper over `Spec R`. -/
 theorem exists_thickeningRestriction_obj_iso (𝒯 : SiteChangeTower X π J Z i s T ι p)
     [IsNoetherianRing R] [IsAdicComplete J R]
-    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (hπ : IsFiniteType B S hS π.hom) (hsep : IsSeparated B S hS π.hom)
-    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (hp : IsLocallyOfFiniteType B S hS (p 0).hom) (E : ThickeningCoherentSystem B S hS Z s)
     (hE : HasProperSupport B S hS (Z 0).property (schemeSpace (T 0)).property (p 0).hom hp
       ((SheafOfModules.toSheaf _).obj (E.term 0).obj)) :
@@ -381,27 +384,28 @@ theorem exists_thickeningRestriction_obj_iso (𝒯 : SiteChangeTower X π J Z i 
       Nonempty ((thickeningRestriction B S hS i s 𝒯.comp hZ).obj G ≅ E) := by
   obtain ⟨G, hG, hGp, ψ, hψ⟩ := 𝒯.exists_of_compatible (fun n => (E.term n).obj) hπ hsep
     (fun n => (E.term n).property) (fun n => E.transitionIso n) hp hE
-  exact ⟨⟨G, hG⟩, hGp, ⟨TowerSystem.restrictionIsoMk G hG E ψ (fun n => 𝒯.tri n)
+  exact ⟨⟨G, hG⟩, hGp, ⟨CategoryTheory.TowerSystem.restrictionIsoMk G hG E ψ (fun n => 𝒯.tri n)
     (fun n => modulePullbackTriangle_eq_symm _) hψ⟩⟩
 
 end AlgebraicGeometry.Space.SiteChangeTower
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (I : Ideal A) (X : AlgebraicSpaces B (Spec (.of A)) hA)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (I : Ideal A) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (f : X ⟶ schemeSpace (baseObject A B hA))
 
 /-- **Stacks 08BE on the adic fibres**: every system satisfying conditions (1), (2) and (3) of
 Stacks 08BF is isomorphic to the restriction of a coherent module with support proper over
 `A`. -/
 theorem exists_adicFibreRestriction_obj_iso [IsNoetherianRing A] [IsAdicComplete I A]
-    (hf : IsFiniteType B (Spec (.of A)) hA f.hom) (hsep : IsSeparated B (Spec (.of A)) hA f.hom)
+    (hf : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f.hom)
     (E : AdicFibreSystem I X f) (hE : isAdicFibreSystemProperOver I X f hf.1 E) :
-    ∃ G : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property,
-      isCoherentProperOver B (Spec (.of A)) hA X.property (schemeSpace
+    ∃ G : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property,
+      isCoherentProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property (schemeSpace
           (baseObject A B hA)).property f.hom hf.1
         G ∧ Nonempty ((adicFibreRestrictionOf I X f hf.1).obj G ≅ E) := by
   let := C1573.fact_isLocallyNoetherian_of_baseObject X f hf.1
@@ -419,14 +423,14 @@ over `S₁`, is an equivalence of categories.
 The adic fibres are indexed from `0`: `adicFibreSpaceOf A I B hA X f n` is the source's `Xₙ₊₁`. -/
 @[stacks 08BF]
 theorem isEquivalence_adicFibreRestrictionProperOver [IsNoetherianRing A] [IsAdicComplete I A]
-    (hf : IsFiniteType B (Spec (.of A)) hA f.hom) (hsep : IsSeparated B (Spec (.of A)) hA f.hom) :
+    (hf : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hA f.hom) (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
     (adicFibreRestrictionProperOver I X f hf.1).IsEquivalence :=
-  ObjectProperty.isEquivalence_lift_comp_ι (adicFibreRestrictionOf I X f hf.1) _
+  CategoryTheory.ObjectProperty.isEquivalence_lift_comp_ι (adicFibreRestrictionOf I X f hf.1) _
     (fun M N hM hN φ => existsUnique_hom_of_adicFibreRestriction_hom I X f hf.1 M N hM hN φ)
     (fun E hE => exists_adicFibreRestriction_obj_iso I X f hf hsep E hE)
 
 /-- A coherent module on an algebraic space proper over `Y` has support proper over `Y`. -/
-private theorem hasProperSupport_of_isProper_of_isCoherent {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem hasProperSupport_of_isProper_of_isCoherent {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y) {f : X.obj ⟶ Y}
     {hf : IsLocallyOfFiniteType B S hS f} (hp : IsProper B S hS f)
@@ -443,19 +447,19 @@ categories: the conditions on the supports can be omitted. -/
 @[stacks 08BF "the special case of X proper over A, where the conditions on the supports are \
 omitted"]
 theorem isEquivalence_adicFibreRestriction_of_isProper [IsNoetherianRing A] [IsAdicComplete I A]
-    (hf : IsProper B (Spec (.of A)) hA f.hom) :
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
     (adicFibreRestrictionOf I X f hf.2.1.1).IsEquivalence := by
-  have hsrc : ∀ M : CoherentModules.{u, u} B (Spec (.of A)) hA X.obj X.property,
-      isCoherentProperOver B (Spec (.of A)) hA X.property (schemeSpace
+  have hsrc : ∀ M : CoherentModules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property,
+      isCoherentProperOver B (AlgebraicGeometry.Spec (.of A)) hA X.property (schemeSpace
           (baseObject A B hA)).property f.hom
         hf.2.1.1 M := fun M =>
     hasProperSupport_of_isProper_of_isCoherent _ hf M.obj M.property
-  have hX₀ : IsProper B (Spec (.of A)) hA (adicFibreProjection A I B hA X f 0).hom :=
-    (isProper_isStableUnderBaseChange B (Spec (.of A)) hA).of_isPullback
+  have hX₀ : IsProper B (AlgebraicGeometry.Spec (.of A)) hA (adicFibreProjection A I B hA X f 0).hom :=
+    (isProper_isStableUnderBaseChange B (AlgebraicGeometry.Spec (.of A)) hA).of_isPullback
       (isPullback_adicFibre A I B hA X f 0) hf
   have htgt : ∀ E : AdicFibreSystem I X f, isAdicFibreSystemProperOver I X f hf.2.1.1 E :=
     fun E => hasProperSupport_of_isProper_of_isCoherent _ hX₀ _ (E.term 0).property
-  refine Functor.isEquivalence_of_existsUnique_map_eq _
+  refine CategoryTheory.Functor.isEquivalence_of_existsUnique_map_eq _
     (fun M N φ => existsUnique_hom_of_adicFibreRestriction_hom I X f hf.2.1.1 M N (hsrc M)
       (hsrc N) φ) (fun E => ?_)
   obtain ⟨G, -, hG⟩ := exists_adicFibreRestriction_obj_iso I X f hf.2.1 hf.1 E (htgt E)
@@ -464,3 +468,4 @@ theorem isEquivalence_adicFibreRestriction_of_isProper [IsNoetherianRing A] [IsA
 end AlgebraicGeometry.Space
 
 end
+end Stacks

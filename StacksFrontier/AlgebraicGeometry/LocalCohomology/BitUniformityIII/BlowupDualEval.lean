@@ -142,7 +142,7 @@ def blowupPullbackSelfIso :
     (blowupPullback I).obj (ModuleCat.of A A) ≅ blowupUnit I :=
   (Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).mapIso
       (tildeSelf (R := CommRingCat.of A)) ≪≫
-    Scheme.Modules.pullbackUnitIso (Stacks.Blowup.toSpec I)
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (Stacks.Blowup.toSpec I)
 
 /-- `M ↦ p^*M` is additive: `M ↦ M~` and the pullback are. -/
 instance additive_blowupPullback : (blowupPullback I).Additive :=
@@ -235,13 +235,13 @@ theorem blowupPullback_map_smul {M M' : ModuleCat.{u} A} (f : M ⟶ M') (a : A) 
       (globalSmulCenter (blowupScheme I) (pullbackCoeff I a)).app _ ≫
         (blowupPullback I).map f := by
   let : Linear A (blowupScheme I).Modules :=
-    modulesLinear A (Stacks.Blowup.blowUpOver I)
+    AlgebraicGeometry.modulesLinear A (Stacks.Blowup.blowUpOver I)
   let : Linear A (Spec (CommRingCat.of A)).Modules :=
-    modulesLinear A (Stacks.AlgebraicGeometry.TopDegreeBaseChange.specBase A)
+    AlgebraicGeometry.modulesLinear A (Stacks.AlgebraicGeometry.TopDegreeBaseChange.specBase A)
   have : (tilde.functor (CommRingCat.of A)).Linear A :=
     Stacks.AlgebraicGeometry.TopDegreeBaseChange.linear_tildeFunctor A
   have : (Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).Linear A :=
-    over_pullback_linear A (Stacks.AlgebraicGeometry.TopDegreeBaseChange.toSpecBase A
+    AlgebraicGeometry.over_pullback_linear A (Stacks.AlgebraicGeometry.TopDegreeBaseChange.toSpecBase A
       (Stacks.Blowup.blowUpOver I))
   have : (blowupPullback I).Linear A := inferInstanceAs ((tilde.functor (CommRingCat.of A) ⋙
     Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).Linear A)

@@ -52,11 +52,13 @@ the statement specialises to it; it is the same generality the three parts are s
 * [Stacks Project, Tag 03KR](https://stacks.math.columbia.edu/tag/03KR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,7 +73,7 @@ Each of the three separation axioms is a condition on the relative diagonal whic
 under base change, and the relative diagonal of `f` is a base change of that of `f ≫ g` along
 the comparison map `X ×_Y X ⟶ X ×_Z X`. -/
 @[stacks 03KR]
-theorem separationAxioms_of_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem separationAxioms_of_comp (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (IsSeparated B S hS (f ≫ g) → IsSeparated B S hS f) ∧
       (IsLocallySeparated B S hS (f ≫ g) → IsLocallySeparated B S hS f) ∧
@@ -82,3 +84,4 @@ theorem separationAxioms_of_comp (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

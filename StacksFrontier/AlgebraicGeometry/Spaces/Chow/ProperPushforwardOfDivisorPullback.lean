@@ -77,13 +77,15 @@ The morphism `f` is only assumed quasi-compact, which is what the pushforward of
 * [Stacks Project, Tag 0ER3](https://stacks.math.columbia.edu/tag/0ER3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] Classical.propDecidable
@@ -115,9 +117,9 @@ variable (L : Modules.{u, u} D.site D.base D.base_mem Y hY.1)
 
 variable (hintX : IsIntegralSpace D.site D.base D.base_mem X)
     (hintY : IsIntegralSpace D.site D.base D.base_mem Y)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x)
-    (dY : DimensionFunction (points D.site D.base D.base_mem Y))
+    (dY : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Y))
     (hdY : ∀ y, dY y = D.deltaValue sY y) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt))
@@ -439,3 +441,4 @@ end Canonical
 end AlgebraicGeometry.Space
 
 end
+end Stacks

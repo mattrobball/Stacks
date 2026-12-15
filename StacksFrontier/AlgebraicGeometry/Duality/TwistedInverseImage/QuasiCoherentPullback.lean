@@ -107,8 +107,8 @@ its statement. Tags 08D5, 09IS, 09UA and 0A9E remain hypotheses below.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -219,11 +219,11 @@ is `Stacks.Duality.quasiCoherentDerivedPullback`, the adjunction is
 `Stacks.Duality.quasiCoherentDerivedAdjunction`, and the compatibility with the shift is
 `Stacks.Duality.commShift_quasiCoherentDerivedPullback`. -/
 theorem isLeftAdjoint_quasiCoherentDerivedPushforward_of_compactDerivedPullback
-    (sourceGenerator : quasiCoherentDerivedCategory X) [IsCompactObject.{u} sourceGenerator]
-    (hsourceGenerator : (ObjectProperty.singleton sourceGenerator).IsWeakTriangulatedGenerator)
-    (targetGenerator : quasiCoherentDerivedCategory Y) [IsCompactObject.{u} targetGenerator]
-    (htargetGenerator : (ObjectProperty.singleton targetGenerator).IsWeakTriangulatedGenerator)
-    (hpullback : IsCompactObject.{u}
+    (sourceGenerator : quasiCoherentDerivedCategory X) [CategoryTheory.IsCompactObject.{u} sourceGenerator]
+    (hsourceGenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton sourceGenerator)))
+    (targetGenerator : quasiCoherentDerivedCategory Y) [CategoryTheory.IsCompactObject.{u} targetGenerator]
+    (htargetGenerator : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton targetGenerator)))
+    (hpullback : CategoryTheory.IsCompactObject.{u}
       ((quasiCoherentDerivedPullback f hpull).obj targetGenerator)) :
     (quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint :=
   let := commShift_quasiCoherentDerivedPullback f hpull hpush

@@ -42,13 +42,15 @@ short complexes from the untwisted `(P, P')` to the twisted `(σ ≫ P, σ ≫ P
 is where the source's throwaway "the sign does not affect exactness" becomes a proof.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w t a m z v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks Stacks.SheafOfGradedSets
 
@@ -150,7 +152,7 @@ theorem coeffSignPres_coeffPresMap (g : ∀ k : ℤ, X k ⟶ Y k) (n : ℤ) :
     rw [coeffSignAddHom_coeffOf, coeffPresAddHom_coeffOf, coeffPresAddHom_coeffOf,
       coeffSignAddHom_coeffOf]
     exact coeffOf_congr S Y n U i _ _ rfl
-      (AddMonoidHom.map_zsmul (homSections (g (n - i)) U) (Int.negOnePow i : ℤ) x)
+      (AddMonoidHom.map_zsmul (Root.SheafOfModules.homSections (g (n - i)) U) (Int.negOnePow i : ℤ) x)
   | hadd m m' hm hm' => rw [map_add, map_add, map_add, map_add, hm, hm']
 
 end Presheaf
@@ -440,8 +442,8 @@ section SignDiff
 once the two equalities of degrees are substituted. -/
 theorem homSections_castHom (W : ℤ → SheafOfModules.{a} R) (e : ∀ k k' : ℤ, W k ⟶ W k')
     {i i' j j' : ℤ} (hi : i = i') (hj : j = j') (U : Cᵒᵖ) (x : (W i).val.obj U) :
-    homSections (e i' j') U (castHom W hi U x) =
-      castHom W hj U (homSections (e i j) U x) := by
+    Root.SheafOfModules.homSections (e i' j') U (castHom W hi U x) =
+      castHom W hj U (Root.SheafOfModules.homSections (e i j) U x) := by
   subst hi hj
   rfl
 
@@ -462,7 +464,7 @@ noncomputable def coeffSignDiffAddHom (n : ℤ) (U : Cᵒᵖ) :
     coeffSignDiffAddHom S W e n U (coeffOf S W n U i s hs x) =
       coeffOf S W (n + 1) U i s hs ((Int.negOnePow i : ℤ) •
         castHom W (show n - i + 1 = n + 1 - i by omega) U
-          (homSections (e (n - i) (n - i + 1)) U x)) := by
+          (Root.SheafOfModules.homSections (e (n - i) (n - i + 1)) U x)) := by
   change coeffCastAddHom S W (fun k ↦ k + 1) (fun k ↦ k) n (n + 1) (fun j ↦ by omega) U
       (coeffPresAddHom S (X := W) (Y := fun k ↦ W (k + 1)) (fun k ↦ e k (k + 1)) n U
         (coeffSignAddHom S W n U (coeffOf S W n U i s hs x))) = _
@@ -571,3 +573,4 @@ end SignDiffSheafify
 end SheafOfModules
 
 end
+end Stacks

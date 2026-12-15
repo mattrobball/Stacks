@@ -48,21 +48,23 @@ directly.
 * [Stacks Project, Tag 084L](https://stacks.math.columbia.edu/tag/084L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData) (F : X.Modules)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : S.IdealSheafData) (F : X.Modules)
 
 /-- The strict transform of a module of finite type is of finite type: it is a quotient of the
 pullback of the module to the base change. -/
 theorem isFiniteType_strictTransformSheaf [F.IsFiniteType] :
     (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F).IsFiniteType := by
-  have _ : ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F).IsFiniteType :=
+  have _ : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType
       (pullback.fst f (blowUpToBase I)).toLRSHom.toShHom F
   exact @Stacks.SheafOfModules.isFiniteType_of_epi'.{u} _ _ _ _ _ _ _ _ _
@@ -81,7 +83,7 @@ theorem disjoint_preimage_exceptionalPreimage (U : S.Opens)
   have hE : ((exceptionalIdeal I).support : Set (blowUp I)) =
       (blowUpToBase I).base ⁻¹' (I.support : Set S) := by
     change ((I.comap (blowUpToBase I)).support : Set (blowUp I)) = _
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage]
   change Disjoint ((pullback.snd f (blowUpToBase I)).base ⁻¹'
       ((blowUpToBase I).base ⁻¹' (U : Set S)))
     ((pullback.snd f (blowUpToBase I)).base ⁻¹'
@@ -96,11 +98,11 @@ divided out are supported on the inverse image of the exceptional divisor, which
 misses. -/
 theorem isIso_pullback_π_strictTransformSheaf_of_disjoint_support (U : S.Opens)
     (hUI : Disjoint (U : Set S) (I.support : Set S)) :
-    IsIso ((Scheme.Modules.pullback
+    IsIso ((AlgebraicGeometry.Scheme.Modules.pullback
         (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U)).ι).map
       (Stacks.StrictTransform.π f (blowUpToBase I) (exceptionalIdeal I) F)) :=
   Stacks.Modules.isIso_pullback_supportedSections_quotient
-    ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F)
     (Stacks.StrictTransform.exceptionalPreimage f (blowUpToBase I) (exceptionalIdeal I))
     (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U))
     (disjoint_preimage_exceptionalPreimage f I U hUI)
@@ -109,20 +111,20 @@ theorem isIso_pullback_π_strictTransformSheaf_of_disjoint_support (U : S.Opens)
 private theorem preimage_fst_eq_preimage_snd (U : S.Opens) :
     pullback.fst f (blowUpToBase I) ⁻¹ᵁ (f ⁻¹ᵁ U) =
       pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U) := by
-  rw [← Scheme.Hom.comp_preimage, pullback.condition, Scheme.Hom.comp_preimage]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_preimage]
 
 /-- **The strict transform is of finite presentation over the admissible open.** There it is the
 pullback of `F`, which is of finite presentation over the inverse image of `U` by hypothesis. -/
 theorem isFinitePresentation_strictTransformSheaf_on_admissible_open (U : S.Opens)
     (hUI : Disjoint (U : Set S) (I.support : Set S))
-    (hfp : ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F).IsFinitePresentation) :
-    ((Scheme.Modules.pullback
+    (hfp : ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F).IsFinitePresentation) :
+    ((AlgebraicGeometry.Scheme.Modules.pullback
         (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U)).ι).obj
       (Stacks.StrictTransform.sheaf f (blowUpToBase I)
         (exceptionalIdeal I) F)).IsFinitePresentation := by
-  have hP : ((Scheme.Modules.pullback
+  have hP : ((AlgebraicGeometry.Scheme.Modules.pullback
         (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U)).ι).obj
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (pullback.fst f (blowUpToBase I))).obj F)).IsFinitePresentation := by
     rw [← preimage_fst_eq_preimage_snd]
     exact Stacks.Modules.isFinitePresentation_pullback_on_preimage
@@ -140,13 +142,13 @@ Stated for an arbitrary morphism and an arbitrary map of modules rather than for
 map onto a strict transform: specialising the statement makes the elaborator unfold the strict
 transform while checking the `whnf` of the restricted morphism, which exhausts the heartbeat
 budget. -/
-theorem isFlatOver_restrict_of_isIso_pullback_map {Y T : Scheme.{u}} (g : Y ⟶ T)
+theorem isFlatOver_restrict_of_isIso_pullback_map {Y T : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ T)
     {M N : Y.Modules} (α : M ⟶ N) (V : T.Opens)
-    (hiso : IsIso ((Scheme.Modules.pullback (g ⁻¹ᵁ V).ι).map α))
+    (hiso : IsIso ((AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ V).ι).map α))
     (h : IsFlatOver (g ∣_ V).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (g ⁻¹ᵁ V).ι).obj M)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ V).ι).obj M)) :
     IsFlatOver (g ∣_ V).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (g ⁻¹ᵁ V).ι).obj N) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (g ⁻¹ᵁ V).ι).obj N) :=
   fun x ↦ isFlatOverAt_of_moduleIso (g ∣_ V).toLRSHom.toShHom (@asIso _ _ _ _ _ hiso) x (h x)
 
 /-- **The strict transform is flat over the blowup over the admissible open.** There it is the
@@ -155,23 +157,23 @@ under base change. -/
 theorem isFlatOver_strictTransformSheaf_on_admissible_open (hF : F.IsQuasicoherent)
     (U : S.Opens) (hUI : Disjoint (U : Set S) (I.support : Set S))
     (hflat : IsFlatOver (f ∣_ U).toLRSHom.toShHom
-      ((Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ⁻¹ᵁ U).ι).obj F)) :
     IsFlatOver (pullback.snd f (blowUpToBase I) ∣_ (blowUpToBase I ⁻¹ᵁ U)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
           (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U)).ι).obj
         (Stacks.StrictTransform.sheaf f (blowUpToBase I) (exceptionalIdeal I) F)) := by
   let : F.IsQuasicoherent := hF
   let : SheafOfModules.IsQuasicoherent (R := structureSheafRing X.toRingedSpace) F :=
     inferInstanceAs (SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) F)
-  have hPqc : ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj
+  have hPqc : ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj
       F).IsQuasicoherent :=
     @AlgebraicGeometry.SheafOfModules.modulePullback_isQuasicoherent _ _
       (pullback.fst f (blowUpToBase I)).toLRSHom.toShHom F hF
   have hPflat : IsFlatOver
       (pullback.snd f (blowUpToBase I) ∣_ (blowUpToBase I ⁻¹ᵁ U)).toLRSHom.toShHom
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
           (pullback.snd f (blowUpToBase I) ⁻¹ᵁ (blowUpToBase I ⁻¹ᵁ U)).ι).obj
-        ((Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (blowUpToBase I))).obj F)) := by
     refine @isFlatOver_restrict_of_flatOnPreimage _ _ (pullback.snd f (blowUpToBase I))
       _ hPqc (blowUpToBase I ⁻¹ᵁ U) fun x hx ↦ ?_
     have hpx : f (pullback.fst f (blowUpToBase I) x) ∈ U := by
@@ -188,3 +190,4 @@ theorem isFlatOver_strictTransformSheaf_on_admissible_open (hF : F.IsQuasicohere
 end AlgebraicGeometry
 
 end
+end Stacks

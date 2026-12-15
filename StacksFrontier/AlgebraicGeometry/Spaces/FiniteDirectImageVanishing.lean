@@ -21,19 +21,21 @@ affine, so this is Stacks 073H.
 * [Stacks Project, Tag 073H](https://stacks.math.columbia.edu/tag/073H)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -45,7 +47,7 @@ A finite morphism is affine, `AlgebraicGeometry.Space.IsFinite.isAffineHom`, so 
 Stacks 073H.  The source asks for `Y` locally Noetherian and `𝓕` coherent; neither is needed. -/
 theorem isZero_rightDerived_modulePushforward_of_isFinite_of_isQuasicoherent (f : X ⟶ Y)
     (hf : IsFinite B S hS f.hom) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hG : G.IsQuasicoherentOnSite) (n : ℕ) (hn : 0 < n) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (n : ℕ) (hn : 0 < n) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     IsZero (((modulePushforward B S hS f).rightDerived n).obj G) :=
   isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherentOnSite B S hS f
@@ -54,3 +56,4 @@ theorem isZero_rightDerived_modulePushforward_of_isFinite_of_isQuasicoherent (f 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

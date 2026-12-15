@@ -33,6 +33,7 @@ morphism is.
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -40,10 +41,11 @@ noncomputable section
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-variable {I : Type v} [Small.{u} I] {S : Scheme.{u}} {X : I → Scheme.{u}}
+variable {I : Type v} [Small.{u} I] {S : AlgebraicGeometry.Scheme.{u}} {X : I → AlgebraicGeometry.Scheme.{u}}
 
 /-- **A scheme over `S` base changed to a coproduct is the coproduct of its base changes.** For
 a family `f i : X i ⟶ S` and a scheme `W` over `S`, the fibre product `W ×_S ∐ X i` is the
@@ -109,7 +111,7 @@ private def isColimitCofanCoproductSource (c : FamilyCoproductEquivalence f)
 for the morphism out of the coproduct agree as soon as they agree after composing with the
 comparison map of every pair of members. -/
 private lemma coproductSourceMap_hom_ext (c : FamilyCoproductEquivalence f)
-    (D : DescentData f) {Z : Scheme.{u}}
+    (D : DescentData f) {Z : AlgebraicGeometry.Scheme.{u}}
     {a b : pullback (((c.equivalence.functor.obj D).obj ()).hom ≫ Sigma.desc f)
       (Sigma.desc f) ⟶ Z}
     (h : ∀ i j, c.sourceMap D i j ≫ a = c.sourceMap D i j ≫ b) : a = b := by
@@ -155,7 +157,7 @@ by the gluing isomorphisms of `D` and assembles to a morphism out of the member 
 corresponding datum for the morphism out of the coproduct, then that morphism is preserved by
 the gluing isomorphism of the corresponding datum. -/
 private lemma coproduct_gluing_proj (c : FamilyCoproductEquivalence f)
-    (D : DescentData f) {U : Scheme.{u}} (p : ∀ i, (D.obj i).left ⟶ U)
+    (D : DescentData f) {U : AlgebraicGeometry.Scheme.{u}} (p : ∀ i, (D.obj i).left ⟶ U)
     (q : ((c.equivalence.functor.obj D).obj ()).left ⟶ U)
     (hq : ∀ i, Sigma.ι (fun i ↦ (D.obj i).left) i ≫ (c.objIso D).inv.left ≫ q = p i)
     (hp : ∀ i j, (D.gluingPullbackIso i j).hom ≫ pullback.snd _ _ ≫ p j =
@@ -236,7 +238,7 @@ theorem isFamilyEffective_of_coproduct (f : ∀ i, X i ⟶ S) {D : DescentData f
   have := (familyCoproductEquivalence f).equivalence.fullyFaithfulFunctor.full
   have := (familyCoproductEquivalence f).equivalence.fullyFaithfulFunctor.faithful
   obtain ⟨W, ⟨e⟩⟩ := h
-  exact Functor.essImage_of_essImage_comp_obj (canonicalFamilyDescentFunctor f).functor
+  exact CategoryTheory.Functor.essImage_of_essImage_comp_obj (canonicalFamilyDescentFunctor f).functor
     (familyCoproductEquivalence f).equivalence.functor ⟨W, ⟨canonicalCoproductIso f W ≪≫ e⟩⟩
 
 end DescentData
@@ -246,3 +248,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

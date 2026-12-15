@@ -95,8 +95,8 @@ compatibility `Stacks.ConstantRingModules.constantDerivedTensorOverObjIso`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -136,7 +136,7 @@ def constantComplexBackwardIso (P : CochainComplex (ModuleCat.{u} Λ) ℤ) :
     (ComplexShape.up ℤ)).app P
 
 /-- The ringed site whose structure sheaf is `R`; it appears in no statement. -/
-private abbrev ambientRingedSite : RingedSite.{u, u, u} := { C := C, J := J, O := R }
+private abbrev ambientRingedSite : AlgebraicGeometry.RingedSite.{u, u, u} := { C := C, J := J, O := R }
 
 /-- The complex of constant sheaves of modules on a bounded above complex of finite projective
 `Λ`-modules is K-flat. -/
@@ -148,7 +148,7 @@ theorem isKFlat_constSheafOfModules_mapHomologicalComplex
       (((constSheafOfModules.{u} Λ J α).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) :=
   Stacks.SheafOfModules.isKFlat_mapHomologicalComplex_of_boundedAbove_finite_projective
     (Y := ambientRingedSite R) (constSheafOfModules.{u} Λ J α)
-    (_root_.PresheafOfModules.sheafificationObjUnitIso α) P b hfin hproj
+    (sheafificationObjUnitIso α) P b hfin hproj
 
 /-- The constant complex on `P`, as a complex of sheaves of `Λ`-modules. -/
 abbrev constantSheafComplex (P : CochainComplex (ModuleCat.{u} Λ) ℤ) :

@@ -58,6 +58,7 @@ the exact lift `AlgebraicGeometry.PolynomialChart.chartBaseLift` of sections.
 * [Stacks Project, Tag 08V6](https://stacks.math.columbia.edu/tag/08V6)
 -/
 
+namespace Stacks
 attribute [local instance]
   Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
 attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.isContinuous
@@ -66,16 +67,17 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sites.FibredCategory.FibredCategorySituation Stacks.Cohomology.DerivedLowerShriek
 
 universe u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-  (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+  (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 attribute [local instance] HasDerivedCategory.standard hasSheafify_addCommGrpCat_topology_succ
   wEqualsLocallyBijective_topology_succ
@@ -351,3 +353,5 @@ theorem nonempty_cotangentComplex_iso_derivedLowerShriek :
     ⟨derivedLowerShriekPulledBackDifferentialsIso Λ X structureMap⟩⟩
 
 end AlgebraicGeometry.PolynomialChart
+end
+end Stacks

@@ -49,22 +49,23 @@ its two sides having unrelated `Ext` universes.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
 
 /-- The final object of the size-bounded small étale site goes to a final object of Mathlib's:
 both are the identity of `T`. -/
 public def isTerminal_toEtaleSite_final :
     IsTerminal ((toEtaleSite B T hT).obj (final B T hT)) :=
-  have : MorphismProperty.ContainsIdentities (@Etale : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.ContainsIdentities (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     ⟨fun _ => inferInstance⟩
   MorphismProperty.Over.mkIdTerminal _ _
 
@@ -86,7 +87,7 @@ public theorem subsingleton_sheafH_one_smallEtaleAssociatedSheaf [AlgebraicGeome
       ((SheafOfModules.toSheaf T.ringCatSheaf).obj M) 1) :=
     (Stacks.Cohomology.ModuleComparison.isZero_schemeHgroupTop_iff_subsingleton_sheafH
       T 1 M).1 (Stacks.Cohomology.Cech.isZero_hgroup_of_isAffineOpen T M ⊤
-        (isAffineOpen_top T) 1 Nat.one_pos)
+        (AlgebraicGeometry.isAffineOpen_top T) 1 Nat.one_pos)
   have hzar' : Subsingleton (Sheaf.H'.{u} ((SheafOfModules.toSheaf T.ringCatSheaf).obj M) 1 ⊤) :=
     (Stacks.Cohomology.TerminalCohomology.subsingleton_H_iff_subsingleton_H'_top
       ((SheafOfModules.toSheaf T.ringCatSheaf).obj M) 1).1 hzar
@@ -95,7 +96,7 @@ public theorem subsingleton_sheafH_one_smallEtaleAssociatedSheaf [AlgebraicGeome
     ((smallEtaleQuasiCoherentGlobalCohomologyIso T M 1).addCommGroupIsoToAddEquiv).toEquiv.symm
       |>.subsingleton
   exact (Stacks.Cohomology.TerminalCohomology.subsingleton_H_iff_subsingleton_H'.{u, u, u + 1}
-    (Scheme.smallEtaleTopology T) (smallEtaleAssociatedSheaf T M) 1 _
+    (AlgebraicGeometry.Scheme.smallEtaleTopology T) (smallEtaleAssociatedSheaf T M) 1 _
     (isTerminal_opensToEtale_top T)).2 hetale
 
 /-- The restriction of `𝓜^a`, read on Mathlib's small étale site, along the embedding of the
@@ -105,7 +106,7 @@ canonical functor to the schemes over `T`. -/
 public theorem sheafPushforwardContinuous_toEtaleSite_smallEtaleAssociatedSheaf
     (M : T.Modules) [M.IsQuasicoherent] :
     ((toEtaleSite B T hT).sheafPushforwardContinuous AddCommGrpCat.{u}
-        (topology B T hT) (Scheme.smallEtaleTopology T)).obj (smallEtaleAssociatedSheaf T M) =
+        (topology B T hT) (AlgebraicGeometry.Scheme.smallEtaleTopology T)).obj (smallEtaleAssociatedSheaf T M) =
       (SheafOfModules.toSheaf (structureSheaf B T hT)).obj (sectionsSheafOfModules' B T hT M) :=
   rfl
 
@@ -123,7 +124,7 @@ public theorem subsingleton_sheafH_one_sectionsSheafOfModules [AlgebraicGeometry
   rw [← sheafPushforwardContinuous_toEtaleSite_smallEtaleAssociatedSheaf B T hT M]
   exact Stacks.Cohomology.DenseSubsiteVanishing.subsingleton_H_restriction_of_isDenseSubsite.{w,
       u, u, u + 1, u, u + 1, u}
-    (topology B T hT) (Scheme.smallEtaleTopology T) (toEtaleSite B T hT)
+    (topology B T hT) (AlgebraicGeometry.Scheme.smallEtaleTopology T) (toEtaleSite B T hT)
     (finalIsTerminal B T hT) (isTerminal_toEtaleSite_final B T hT)
     (smallEtaleAssociatedSheaf T M) 1
     (subsingleton_sheafH_one_smallEtaleAssociatedSheaf T M)
@@ -146,3 +147,4 @@ public theorem subsingleton_sheafH_one_associatedModule [AlgebraicGeometry.IsAff
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

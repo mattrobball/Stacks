@@ -42,14 +42,16 @@ cone legs are jointly monic (`hom_ext_of_coskFace`) it pins the canonical morphi
 * [Stacks Project, Tag 0DAV](https://stacks.math.columbia.edu/tag/0DAV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
-open CategoryTheory.SimplicialObject
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory.SimplicialObject
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {A : Type u} [Category.{v} A]
   [∀ (k : ℕ) (F : (SimplexCategory.Truncated k)ᵒᵖ ⥤ A),
@@ -139,3 +141,4 @@ theorem coskFace_truncCoskUnitTop {M : ℕ} (h : M ≤ M + 1)
 end CategoryTheory.SimplicialObject.Truncated
 
 end
+end Stacks

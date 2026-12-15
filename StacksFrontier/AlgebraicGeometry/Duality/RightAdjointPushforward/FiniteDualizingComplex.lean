@@ -34,8 +34,8 @@ here is registered.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ universe u
 
 namespace Stacks.Duality.NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X Y S : Scheme.{u}} {f : X ⟶ Y} {q : Y ⟶ S} {p : X ⟶ S} (hpe : f ≫ q = p)
   {hp : IsFiniteTypeOverNoetherian p} {hq : IsFiniteTypeOverNoetherian q}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
@@ -55,9 +55,9 @@ variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → Compactif
 /-- A finite morphism of schemes of finite type over a Noetherian base is pseudo-coherent
 (Stacks, Tag 0684). -/
 theorem pseudoCoherent_of_isFinite (hq : IsFiniteTypeOverNoetherian q) [IsFinite f] :
-    PseudoCoherent f :=
+    AlgebraicGeometry.PseudoCoherent f :=
   have := hq.source_noetherian
-  (pseudoCoherent_iff_locallyOfFiniteType f).2 inferInstance
+  (AlgebraicGeometry.pseudoCoherent_iff_locallyOfFiniteType f).2 inferInstance
 
 /-- **Stacks, Remark 0AX4, first assertion**, for the upper shriek functors of compactifications.
 For a finite morphism `f : X ⟶ Y` of schemes of finite type over `S` and the dualizing complexes
@@ -69,15 +69,15 @@ def finitePushforwardIso (hωS : haveI := hp.base_noetherian; IsDualizingComplex
     (𝒦Y : NormalizedOnOpens (UpperShriek.ofCompactifications c) hq ωS) :
     haveI := hq.source_noetherian
     haveI := hp.source_noetherian
-    ((derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj 𝒦X.complex.obj).obj ≅
-      ((structureSheafModelEquiv Y).inverse ⋙ derivedHomSheaf f ⋙
-        (pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj :=
+    ((AlgebraicGeometry.derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj 𝒦X.complex.obj).obj ≅
+      ((AlgebraicGeometry.structureSheafModelEquiv Y).inverse ⋙ AlgebraicGeometry.derivedHomSheaf f ⋙
+        (AlgebraicGeometry.pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj :=
   haveI := hq.source_noetherian
   haveI := hp.source_noetherian
   haveI := pseudoCoherent_of_isFinite hq (f := f)
-  (ObjectProperty.ι _).mapIso ((derivedQuasicoherentPushforwardOverRingEquivalence f).functor.mapIso
+  (ObjectProperty.ι _).mapIso ((AlgebraicGeometry.derivedQuasicoherentPushforwardOverRingEquivalence f).functor.mapIso
       (twistedInverseImageObjIso c hpe hωS 𝒦X 𝒦Y).symm) ≪≫
-    (derivedPushforwardOverRingCompTwistedInverseImageIso f).app 𝒦Y.complex
+    (AlgebraicGeometry.derivedPushforwardOverRingCompTwistedInverseImageIso f).app 𝒦Y.complex
 
 /-- **Stacks, Remark 0AX4, second assertion**, for the upper shriek functors of compactifications:
 the trace map `Tr_f : Rf_* ω_X^• ⟶ ω_Y^•` of the finite morphism `f` is
@@ -94,7 +94,7 @@ theorem ι_map_traceOfCompactifications
       (derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.app 𝒦X.complex.obj.obj ≫
         (scalarRestriction f).mapDerivedCategory.map
           (finitePushforwardIso c hpe hωS 𝒦X 𝒦Y).hom ≫
-        (scalarRestrictionAdjunctionLS f).counit.app 𝒦Y.complex.obj.obj := by
+        (AlgebraicGeometry.scalarRestrictionAdjunctionLS f).counit.app 𝒦Y.complex.obj.obj := by
   have := hq.source_noetherian
   have := hp.source_noetherian
   have := pseudoCoherent_of_isFinite hq (f := f)
@@ -103,7 +103,7 @@ theorem ι_map_traceOfCompactifications
       (SheafOfModules.isQuasicoherent X.ringCatSheaf))).map
         (twistedInverseImageObjIso c hpe hωS 𝒦X 𝒦Y).inv)
   rw [traceOfCompactifications, relativeDualizingComplexTrace, Functor.map_comp,
-    ι_map_twistedInverseImageAdjunction_counit_app_eq f 𝒦Y.complex]
+    AlgebraicGeometry.ι_map_twistedInverseImageAdjunction_counit_app_eq f 𝒦Y.complex]
   exact (Category.assoc _ _ _).symm.trans ((eq_whisker h _).trans ((Category.assoc _ _ _).trans
     (congrArg ((derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.app
         𝒦X.complex.obj.obj ≫ ·) ((Category.assoc _ _ _).symm.trans
@@ -126,20 +126,20 @@ theorem exists_finitePushforwardIso_trace
     haveI := hp.source_noetherian
     DerivedCategoryB.derivedCategoryBPlus
         (SheafOfModules.isQuasicoherent (pushforwardRing f.base X.ringCatSheaf))
-        (((structureSheafModelEquiv Y).inverse ⋙ derivedHomSheaf f ⋙
-          (pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj) ∧
-      ∃ e : ((derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj
-          𝒦X.complex.obj).obj ≅ ((structureSheafModelEquiv Y).inverse ⋙ derivedHomSheaf f ⋙
-            (pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj,
+        (((AlgebraicGeometry.structureSheafModelEquiv Y).inverse ⋙ AlgebraicGeometry.derivedHomSheaf f ⋙
+          (AlgebraicGeometry.pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj) ∧
+      ∃ e : ((AlgebraicGeometry.derivedQuasicoherentPushforwardOverRingEquivalence f).functor.obj
+          𝒦X.complex.obj).obj ≅ ((AlgebraicGeometry.structureSheafModelEquiv Y).inverse ⋙ AlgebraicGeometry.derivedHomSheaf f ⋙
+            (AlgebraicGeometry.pushforwardRingModelEquiv f).functor).obj 𝒦Y.complex.obj.obj,
         (ObjectProperty.ι _).map (traceOfCompactifications c hpe hωS 𝒦X 𝒦Y) =
           (derivedPushforwardOverRingCompRestrictScalarsIso.{u} f).hom.app
               𝒦X.complex.obj.obj ≫
             (scalarRestriction f).mapDerivedCategory.map e.hom ≫
-            (scalarRestrictionAdjunctionLS f).counit.app 𝒦Y.complex.obj.obj :=
+            (AlgebraicGeometry.scalarRestrictionAdjunctionLS f).counit.app 𝒦Y.complex.obj.obj :=
   have := hq.source_noetherian
   have := hp.source_noetherian
   have := pseudoCoherent_of_isFinite hq (f := f)
-  ⟨derivedCategoryBPlus_derivedHomSheafLS_obj f 𝒦Y.complex,
+  ⟨AlgebraicGeometry.derivedCategoryBPlus_derivedHomSheafLS_obj f 𝒦Y.complex,
     finitePushforwardIso c hpe hωS 𝒦X 𝒦Y, ι_map_traceOfCompactifications c hpe hωS 𝒦X 𝒦Y⟩
 
 end Stacks.Duality.NormalizedOnOpens

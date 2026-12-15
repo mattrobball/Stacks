@@ -40,18 +40,20 @@ which is the hypothesis `hgg` below. For an elliptic curve and `L` of degree one
   `I(V)^{N k} ⊆ 𝔪^k 𝒪(V) + I(V)^{M+1}`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Divisors
+open _root_.CategoryTheory Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData)
 
 /-- If `I^N ⊆ K + I^{N+1}` then `I^N ⊆ K + I^{N+j}` for every `j`. -/
-public theorem _root_.Ideal.pow_le_sup_pow_add_of_le_sup_pow_succ {R : Type*} [CommRing R]
+public theorem _root_.Stacks.Ideal.pow_le_sup_pow_add_of_le_sup_pow_succ {R : Type*} [CommRing R]
     {I K : Ideal R} {N : ℕ} (h : I ^ N ≤ K ⊔ I ^ (N + 1)) (j : ℕ) :
     I ^ N ≤ K ⊔ I ^ (N + j) := by
   induction j with
@@ -69,7 +71,7 @@ variable [IsEffectiveCartierDivisor D]
 /-- The elements of `Γ(X, V)` presenting over `V` the symbol of a global section of
 `L^{n+1} = 𝒪_X(-D ^ (n + 1))|_C`. -/
 public def chartGlobalSymbols (V : X.affineOpens) (n : ℕ) : Set Γ(X, V.val) :=
-  {b | ∃ x : Γ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
+  {b | ∃ x : Γ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))),
       (⊤ : D.subscheme.Opens)),
     thickeningChartSection D V (n + 1) b =
       thickeningChartRestrict D V (n + 1) (gradedSectionsHom D n x)}
@@ -144,3 +146,4 @@ public theorem IsPositiveConormal.pow_le_comap_map_maximalIdeal_pow {n : ℕ}
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

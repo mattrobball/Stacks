@@ -36,9 +36,10 @@ universal property of the pushout of the sources supplies.
 * [Stacks Project, Tag 0E3T](https://stacks.math.columbia.edu/tag/0E3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -71,3 +72,4 @@ theorem isPullback_morphism_of_isPullback_toBase
 end Deformation.Examples
 
 end
+end Stacks

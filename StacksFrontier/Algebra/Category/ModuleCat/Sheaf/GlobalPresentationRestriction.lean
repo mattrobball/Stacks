@@ -72,15 +72,15 @@ when the sheaf of rings of the source is the restriction of the one of the targe
 cocontinuity supplies. -/
 theorem hasGlobalPresentation_pushforward_of_isCocontinuous (G : C' ⥤ C) [G.IsContinuous J' J]
     [G.IsCocontinuous J' J] (h : R'.obj = G.op ⋙ R.obj) (M : _root_.SheafOfModules.{w} R)
-    (hM : M.HasGlobalPresentation) :
-    ((_root_.SheafOfModules.pushforward.{w}
+    (hM : (SheafOfModules.HasGlobalPresentation M)) :
+    (SheafOfModules.HasGlobalPresentation ((_root_.SheafOfModules.pushforward.{w}
         (ObjectProperty.homMk (eqToHom h) :
           R' ⟶ (G.sheafPushforwardContinuous RingCat.{w} J' J).obj R)).obj
-        M).HasGlobalPresentation := by
+        M)) := by
   have key : ∀ {D : Type u} [Category.{v} D] (K : GrothendieckTopology D),
       HasSheafify K AddCommGrpCat.{max u v w} ∧
         K.WEqualsLocallyBijective AddCommGrpCat.{max u v w} :=
-    fun K ↦ ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} K,
+    fun K ↦ ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v w, v, u} K,
       AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v w, u, v} K⟩
   obtain ⟨_, _⟩ := key J
   obtain ⟨_, _⟩ := key J'
@@ -105,11 +105,11 @@ theorem hasGlobalPresentation_pushforward_of_isTerminal {C : Type (max u v)} [Ca
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} {C' : Type (max u v)} [Category.{v} C']
     {J' : GrothendieckTopology C'} {R' : Sheaf J' RingCat.{w}} (F : C' ⥤ C) [F.IsContinuous J' J]
     [F.IsCocontinuous J' J] {t : C'} (ht : IsTerminal t) (h : R'.obj = F.op ⋙ R.obj)
-    (M : _root_.SheafOfModules.{w} R) (hM : (M.over (F.obj t)).HasGlobalPresentation) :
-    ((_root_.SheafOfModules.pushforward.{w}
+    (M : _root_.SheafOfModules.{w} R) (hM : (SheafOfModules.HasGlobalPresentation (M.over (F.obj t)))) :
+    (SheafOfModules.HasGlobalPresentation ((_root_.SheafOfModules.pushforward.{w}
         (ObjectProperty.homMk (eqToHom h) :
           R' ⟶ (F.sheafPushforwardContinuous RingCat.{w} J' J).obj R)).obj
-        M).HasGlobalPresentation := by
+        M)) := by
   let e : Over t ≌ C' := Over.equivalenceOfIsTerminal ht
   have hef : e.functor.IsCocontinuous (J'.over t) J' :=
     inferInstanceAs ((Over.forget t).IsCocontinuous (J'.over t) J')
@@ -119,7 +119,7 @@ theorem hasGlobalPresentation_pushforward_of_isTerminal {C : Type (max u v)} [Ca
     (e.symm.toAdjunction.isCocontinuous_iff_coverPreserving _ _).2
       (CoverPreserving.of_isContinuous (Over.forget t) (J'.over t) J')
   have hpc : (Over.post (X := t) F).IsContinuous (J'.over t) (J.over (F.obj t)) :=
-    Functor.isContinuous_overPost J' J F t
+    CategoryTheory.Functor.isContinuous_overPost J' J F t
   let G : C' ⥤ Over (F.obj t) := e.inverse ⋙ Over.post (X := t) F
   have hGc : G.IsContinuous J' (J.over (F.obj t)) :=
     Functor.isContinuous_comp _ _ J' (J'.over t) _
@@ -143,7 +143,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J
 modules of a presentation are coproducts of copies of the structure sheaf indexed by types in the
 universe of the sections, and the presentation exhibits the module as their cokernel. -/
 theorem isPresentedByGlobalSections_of_presentation {M : _root_.SheafOfModules.{w} R}
-    (P : M.Presentation) : M.IsPresentedByGlobalSections :=
+    (P : M.Presentation) : (IsPresentedByGlobalSections M) :=
   ⟨P.generators.I, P.relations.I, _, _, _, _,
     ⟨_root_.SheafOfModules.isColimitFreeCofan P.generators.I⟩,
     ⟨_root_.SheafOfModules.isColimitFreeCofan P.relations.I⟩, _, _, _, ⟨P.isColimit⟩⟩
@@ -154,12 +154,12 @@ site, those of `SheafOfModules.IsPresentedByGlobalSections` in the universe of t
 global sections of every sheaf of modules are small on a site with a final object, and that is
 what the size reduction needs. -/
 theorem isPresentedByGlobalSections_of_hasGlobalPresentation_of_isTerminal {t : C}
-    (ht : IsTerminal t) {M : _root_.SheafOfModules.{w} R} (h : M.HasGlobalPresentation) :
-    M.IsPresentedByGlobalSections :=
+    (ht : IsTerminal t) {M : _root_.SheafOfModules.{w} R} (h : (SheafOfModules.HasGlobalPresentation M)) :
+    (IsPresentedByGlobalSections M) :=
   have : ∀ N : _root_.SheafOfModules.{w} R, Small.{w} N.sections :=
-    _root_.SheafOfModules.small_sections_of_isTerminal ht
+    small_sections_of_isTerminal ht
   isPresentedByGlobalSections_of_presentation
-    (_root_.SheafOfModules.HasGlobalPresentation.nonempty_presentation_of_small_sections h).some
+    (SheafOfModules.HasGlobalPresentation.nonempty_presentation_of_small_sections h).some
 
 end Size
 

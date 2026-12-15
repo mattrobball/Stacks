@@ -17,6 +17,7 @@ restriction to the up-set have the same colimit.
   cocone to the up-set is a colimit cocone.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -63,3 +64,4 @@ theorem nonempty_isColimit_whiskerLeft_upSetInclusion [IsDirected Λ (· ≤ ·)
 end CategoryTheory
 
 end
+end Stacks

@@ -205,7 +205,7 @@ implication they are assembled from. Clause 3 is not formalized at all.
 
 open CategoryTheory MonoidalCategory Limits Opposite TensorProduct TopologicalSpace
   Stacks.SheafOfModules.TensorSheafification
-open AlgebraicGeometry.SheafOfModules (IsInvertible IsFiniteLocallyFreeOfRank
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible IsFiniteLocallyFreeOfRank
   tensorLeftFunctorUniversal)
 
 universe v u w
@@ -377,12 +377,12 @@ theorem exists_localIso_of_isInvertible (L : SheafOfModules.{w} (structureSheaf 
   have hF : F.IsEquivalence := inferInstance
   obtain ⟨M, ⟨e⟩⟩ : ∃ M, Nonempty (F.obj M ≅ SheafOfModules.unit (structureSheaf 𝒪 h𝒪)) :=
     ⟨_, ⟨F.objObjPreimageIso _⟩⟩
-  have h1 : IsIso ((sheafify 𝒪 h𝒪).map ((tensorLeftFunctorUniversal 𝒪 h𝒪 L).ι.app M)) :=
+  have h1 : IsIso ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map ((tensorLeftFunctorUniversal 𝒪 h𝒪 L).ι.app M)) :=
     (Stacks.SheafOfModules.Tensor.isIso_sheafification_map_iff
       (R := ⟨𝒪, Presheaf.isSheaf_of_isSheaf_comp _ 𝒪 (forget₂ CommRingCat RingCat) h𝒪⟩) _).1
       (Stacks.SheafOfModules.Tensor.sheafification_map_unit_isIso _ _)
-  have h3 : IsIso ((sheafify 𝒪 h𝒪).map e.hom.val) :=
-    inferInstanceAs (IsIso ((sheafify 𝒪 h𝒪).mapIso
+  have h3 : IsIso ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map e.hom.val) :=
+    inferInstanceAs (IsIso ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).mapIso
       ((SheafOfModules.forget (structureSheaf 𝒪 h𝒪)).mapIso e)).hom)
   have hEq := PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms
     (J := J) (𝟙 (structureSheaf 𝒪 h𝒪).obj)
@@ -471,7 +471,7 @@ end Trivializations
 
 section RingedSpace
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X : RingedSpace.{u, u}} {L N : PresheafOfModulesOfCommRing.{u} X.presheaf}
 
@@ -541,7 +541,7 @@ end RingedSpace
 
 section Scheme
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 /-- **Clause 2 of Stacks Tag 0B8M on a scheme, with no hypothesis on the stalks.** An invertible
 sheaf of modules on a scheme is finite locally free of rank one; the stalks of a scheme are local

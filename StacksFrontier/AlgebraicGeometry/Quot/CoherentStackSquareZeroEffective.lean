@@ -31,9 +31,10 @@ its identifications on the thickenings is the cocone of `Coh_{X/Y}` lifting the 
   effectivity of `Coh_{X/Y}` from it.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -53,15 +54,16 @@ def CommAlgCat.isLimitForget₂CommRingCat {Λ : Type u} [CommRing Λ] {J : Type
   exact isLimitOfPreserves _ hc
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
 
 /-- The object of `Coh_{X/Y}` over a test scheme with a given module. -/
 abbrev objectOf (T : SchemesOver D.Y) (G : Modules.{u, u} B S hS (D.space T).obj
     (D.space T).property)
-    (hq : G.IsQuasicoherentOnSite) (hfp : G.IsFinitePresentationOnSite)
+    (hq : (SheafOfModules.IsQuasicoherentOnSite G)) (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
     (hfl : IsFlatOver B S hS (D.space T).property (D.projection T).hom G)
     (hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
       (hU : IsClosed (D.support T G)),
@@ -82,20 +84,20 @@ def TowerExistence : Prop :=
     (_ : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), Function.Surjective (R.map f).hom)
     (_ : ∀ {i j : ℕᵒᵖ} (f : i ⟶ j), (RingHom.ker (R.map f).hom.toRingHom) ^ 2 = ⊥)
     (T : SchemesOver D.Y)
-    (eT : (BigFppfOver.toScheme B S hS).obj T.left ≅ Spec (.of cR.pt))
+    (eT : (BigFppfOver.toScheme B S hS).obj T.left ≅ AlgebraicGeometry.Spec (.of cR.pt))
     (ξ : ℕ ⥤ CoherentObject D) (b : ∀ n, (ξ.obj n).T ⟶ T)
     (_ : ∀ n, (ξ.map (homOfLE (n.le_add_right 1))).base ≫ b (n + 1) = b n)
     (e : ∀ n, (BigFppfOver.toScheme B S hS).obj (ξ.obj n).T.left ≅
-      Spec (.of (R.obj (op n))))
+      AlgebraicGeometry.Spec (.of (R.obj (op n))))
     (_ : ∀ n, (BigFppfOver.toScheme B S hS).map
         (ξ.map (homOfLE (n.le_add_right 1)) : CoherentHom _ _).base.left ≫ (e (n + 1)).hom =
       (e n).hom ≫
-        Spec.map (CommRingCat.ofHom (R.map (homOfLE (n.le_add_right 1)).op).hom.toRingHom))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (R.map (homOfLE (n.le_add_right 1)).op).hom.toRingHom))
     (_ : ∀ n, (BigFppfOver.toScheme B S hS).map (b n).left ≫ eT.hom =
-      (e n).hom ≫ Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom)),
+      (e n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom)),
     ∃ (G : Modules.{u, u} B S hS (D.space T).obj
-        (D.space T).property) (hq : G.IsQuasicoherentOnSite)
-      (hfp : G.IsFinitePresentationOnSite)
+        (D.space T).property) (hq : (SheafOfModules.IsQuasicoherentOnSite G))
+      (hfp : (SheafOfModules.IsFinitePresentationOnSite G))
       (hfl : IsFlatOver B S hS (D.space T).property (D.projection T).hom G)
       (hps : ∃ (hp : IsLocallyOfFiniteType B S hS (D.projection T).hom)
         (hU : IsClosed (D.support T G)),
@@ -111,8 +113,8 @@ def TowerExistence : Prop :=
 
 /-- **Square-zero towers in `Coh_{X/Y}` are effective, given Grothendieck existence on towers**,
 when `Y` is represented by a coproduct of affine schemes over `Spec ℤ`. -/
-theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ Scheme.{u})}
-    (D : CoherentSituation B (⊤_ Scheme.{u}) hZ) (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ)
+theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
+    (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hY : D.Y = (schemeSpaceFunctor B _ hZ).obj V₀) (hV₀ : IsCoproductOfAffines V₀)
     (hTE : D.TowerExistence) :
     Deformation.Artin.IsSquareZeroEffective B _ hZ D.coherentCFG.val.p
@@ -120,19 +122,19 @@ theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ Scheme.{u
   obtain ⟨X, Y, f, hf⟩ := D
   subst hY
   rintro Λ _ chart _ R cR hcR hsurj hsq ξ ⟨pt, ι⟩ e eLimit he heLimit -
-  let D : CoherentSituation B (⊤_ Scheme.{u}) hZ :=
+  let D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ :=
     ⟨X, (schemeSpaceFunctor B _ hZ).obj V₀, f, hf⟩
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   -- the data, read without the coercions of `coherentCFG`
   let ξ' : ℕ ⥤ CoherentObject D := ξ
   let e' : ∀ n, (BigFppfOver.toScheme B _ hZ).obj (ξ'.obj n).T.left ≅
-      Spec (.of (R.obj (op n))) := e
+      AlgebraicGeometry.Spec (.of (R.obj (op n))) := e
   let ι' : ∀ n, (ξ'.obj n).T.left ⟶ pt := fun n => ι.app n
   have he' : ∀ {i j : ℕ} (g : i ⟶ j),
       (BigFppfOver.toScheme B _ hZ).map (ξ'.map g : CoherentHom _ _).base.left ≫ (e' j).hom =
-        (e' i).hom ≫ Spec.map (CommRingCat.ofHom (R.map g.op).hom.toRingHom) := fun g => he g
+        (e' i).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (R.map g.op).hom.toRingHom) := fun g => he g
   have heLimit' : ∀ n, (BigFppfOver.toScheme B _ hZ).map (ι' n) ≫ eLimit.hom =
-      (e' n).hom ≫ Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom) := heLimit
+      (e' n).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom) := heLimit
   -- the morphisms of the test schemes to `V₀`
   let τ : ∀ n, (ξ'.obj n).T.left ⟶ V₀ := fun n =>
     (Yoneda.fullyFaithful (C := BigFppfOver B _ hZ)).preimage (ξ'.obj n).T.hom.hom
@@ -145,15 +147,15 @@ theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ Scheme.{u
     exact congrArg (fun k => k.hom) (CostructuredArrow.w (ξ'.map g : CoherentHom _ _).base)
   -- the extension to `Spec A`
   let A : ℕᵒᵖ ⥤ CommRingCat.{u} := R ⋙ forget₂ (CommAlgCat.{u} Λ) CommRingCat.{u}
-  let t : ∀ n, Spec (A.obj (op n)) ⟶ (BigFppfOver.toScheme B _ hZ).obj V₀ := fun n =>
+  let t : ∀ n, AlgebraicGeometry.Spec (A.obj (op n)) ⟶ (BigFppfOver.toScheme B _ hZ).obj V₀ := fun n =>
     (e' n).inv ≫ (BigFppfOver.toScheme B _ hZ).map (τ n)
-  have ht : ∀ {i j : ℕ} (g : i ⟶ j), Spec.map (A.map g.op) ≫ t j = t i := by
+  have ht : ∀ {i j : ℕ} (g : i ⟶ j), AlgebraicGeometry.Spec.map (A.map g.op) ≫ t j = t i := by
     intro i j g
-    have h1 : Spec.map (A.map g.op) = (e' i).inv ≫
+    have h1 : AlgebraicGeometry.Spec.map (A.map g.op) = (e' i).inv ≫
         (BigFppfOver.toScheme B _ hZ).map (ξ'.map g : CoherentHom _ _).base.left ≫ (e' j).hom := by
       rw [Iso.eq_inv_comp]
       exact (he' g).symm
-    change Spec.map (A.map g.op) ≫ (e' j).inv ≫ (BigFppfOver.toScheme B _ hZ).map (τ j) =
+    change AlgebraicGeometry.Spec.map (A.map g.op) ≫ (e' j).inv ≫ (BigFppfOver.toScheme B _ hZ).map (τ j) =
       (e' i).inv ≫ (BigFppfOver.toScheme B _ hZ).map (τ i)
     rw [h1, Category.assoc, Category.assoc, Iso.hom_inv_id_assoc, ← Functor.map_comp, hτc g]
   have hnil' : ∀ n, RingHom.ker (A.map (homOfLE (Nat.zero_le n)).op).hom ≤
@@ -165,7 +167,7 @@ theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ Scheme.{u
       rw [hsq] at hx'
       simpa [pow_two] using hx'⟩
   obtain ⟨K, W, hWa, cW, ⟨hcW⟩⟩ := hV₀
-  have : ∀ k, IsAffine ((BigFppfOver.toScheme B _ hZ).obj (W k)) := hWa
+  have : ∀ k, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj (W k)) := hWa
   obtain ⟨τA, hτA⟩ := exists_spec_limit_hom_of_isColimit_cofan
     (fun k => (BigFppfOver.toScheme B _ hZ).map (cW k)) (nonempty_isColimit_cofan_toScheme hcW).some
     A _ (CommAlgCat.isLimitForget₂CommRingCat hcR) (fun _ => hsurj _) hnil' t ht
@@ -179,7 +181,7 @@ theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ Scheme.{u
     rw [Functor.map_comp]
     change (BigFppfOver.toScheme B _ hZ).map (ι' n) ≫ eLimit.hom ≫ τA = _
     rw [← Category.assoc, heLimit' n, Category.assoc]
-    rw [show Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom) ≫ τA = t n from hτA n]
+    rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (cR.π.app (op n)).hom.toRingHom) ≫ τA = t n from hτA n]
     change (e' n).hom ≫ (e' n).inv ≫ _ = _
     rw [Iso.hom_inv_id_assoc]
   -- the test scheme over `Y` and the maps to it
@@ -204,3 +206,4 @@ theorem isSquareZeroEffective_of_towerExistence {hZ : B.Contains (⊤_ Scheme.{u
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

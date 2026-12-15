@@ -30,9 +30,9 @@ namespace Stacks.ArtinSchreier
 variable {k : Type u} [Field k] [Fintype k] {A : Type u} [CommRing A] [Algebra k A] {g : A}
 
 /-- A translation moves the root of a fibre point by the translating element. -/
-theorem fiberRoot_map_coverTranslate {s : GeometricPoint (Spec (.of A))} (a : k)
-    (p : (finiteEtaleFiberFunctor s).obj (cover k A g)) :
-    fiberRoot ((finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) =
+theorem fiberRoot_map_coverTranslate {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))} (a : k)
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)) :
+    fiberRoot ((AlgebraicGeometry.finiteEtaleFiberFunctor s).map (coverTranslate k A g a) p) =
       fiberRoot p + (fiberRingHom p).hom (algebraMap k (Ring k g) a) := by
   rw [fiberRoot, fiberRingHom_map_coverTranslate]
   change (fiberRingHom p).hom (translate k g a (AdjoinRoot.root (poly k g))) = _
@@ -40,8 +40,8 @@ theorem fiberRoot_map_coverTranslate {s : GeometricPoint (Spec (.of A))} (a : k)
 
 /-- The root of a fibre point whose underlying morphism is `Spec.map ψ` is the image of the
 root under `ψ`. -/
-theorem fiberRoot_eq_of_val_eq_spec_map {s : GeometricPoint (Spec (.of A))}
-    {p : (finiteEtaleFiberFunctor s).obj (cover k A g)}
+theorem fiberRoot_eq_of_val_eq_spec_map {s : AlgebraicGeometry.GeometricPoint (Spec (.of A))}
+    {p : (AlgebraicGeometry.finiteEtaleFiberFunctor s).obj (cover k A g)}
     {ψ : CommRingCat.of (Ring k g) ⟶ .of s.residueField}
     (h : (p.val : Spec (.of s.residueField) ⟶ Spec (.of (Ring k g))) = Spec.map ψ) :
     fiberRoot p = ψ.hom (AdjoinRoot.root (poly k g)) := by
@@ -61,7 +61,7 @@ the fibre of the Artin–Schreier cover `t ^ q - t = g` at the geometric generic
 `t ∈ L`, and for `σ ∈ Gal(L/K)` the character of the cover at the image of `σ` in
 `π₁(Spec A, x̄)` is `σ t - t`. -/
 theorem exists_algebraMap_eq_fiberRoot_galoisToFundamentalGroup
-    (p₀ : (finiteEtaleFiberFunctor ((algebraicClosureGeometricPoint
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor ((AlgebraicGeometry.algebraicClosureGeometricPoint
       ((Spec (.of A)).residueField (genericPoint (Spec (.of A)))) Ω).map
         ((Spec (.of A)).fromSpecResidueField (genericPoint (Spec (.of A)))))).obj
           (cover k A g)) :
@@ -69,25 +69,25 @@ theorem exists_algebraMap_eq_fiberRoot_galoisToFundamentalGroup
       ∀ σ : Gal(L / (Spec (.of A)).residueField (genericPoint (Spec (.of A)))),
         algebraMap L Ω (σ t - t) = (fiberRingHom p₀).hom (algebraMap k (Ring k g)
           (Multiplicative.toAdd ((torsorCover k A g).character _ p₀
-            (galoisToFundamentalGroup (Spec (.of A)) L Ω σ)))) := by
+            (AlgebraicGeometry.galoisToFundamentalGroup (Spec (.of A)) L Ω σ)))) := by
   let K := (Spec (.of A)).residueField (genericPoint (Spec (.of A)))
   let j := (Spec (.of A)).fromSpecResidueField (genericPoint (Spec (.of A)))
-  let x₀ := algebraicClosureGeometricPoint K Ω
+  let x₀ := AlgebraicGeometry.algebraicClosureGeometricPoint K Ω
   let Y := cover k A g
-  let Y' := (finiteEtaleBaseChange j).obj Y
-  let q₀ := (finiteEtaleFiberProjectionEquiv j x₀ Y).symm p₀
-  have hq₀ : finiteEtaleFiberProjection j x₀ Y q₀ = p₀ :=
-    (finiteEtaleFiberProjectionEquiv j x₀ Y).apply_symm_apply p₀
-  let y := (finiteEtaleFiberIso K L Ω).inv.app Y' q₀
-  let f := (separableFiberEquiv K L Ω Y' y).val
+  let Y' := (AlgebraicGeometry.finiteEtaleBaseChange j).obj Y
+  let q₀ := (AlgebraicGeometry.finiteEtaleFiberProjectionEquiv j x₀ Y).symm p₀
+  have hq₀ : AlgebraicGeometry.finiteEtaleFiberProjection j x₀ Y q₀ = p₀ :=
+    (AlgebraicGeometry.finiteEtaleFiberProjectionEquiv j x₀ Y).apply_symm_apply p₀
+  let y := (AlgebraicGeometry.finiteEtaleFiberIso K L Ω).inv.app Y' q₀
+  let f := (AlgebraicGeometry.separableFiberEquiv K L Ω Y' y).val
   have hf : q₀.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f := by
-    rw [← finiteEtaleFiberIso_apply K L Ω Y' y]
+    rw [← AlgebraicGeometry.finiteEtaleFiberIso_apply K L Ω Y' y]
     exact (congrArg (fun η => Subtype.val (η.app Y' q₀))
-      (finiteEtaleFiberIso K L Ω).inv_hom_id).symm
+      (AlgebraicGeometry.finiteEtaleFiberIso K L Ω).inv_hom_id).symm
   let φf : CommRingCat.of (Ring k g) ⟶ CommRingCat.of L :=
     Spec.preimage (f ≫ pullback.fst Y.hom j)
   let t := φf.hom (AdjoinRoot.root (poly k g))
-  have key : ∀ (ψ : CommRingCat.of L ⟶ CommRingCat.of Ω) (p : (finiteEtaleFiberFunctor
+  have key : ∀ (ψ : CommRingCat.of L ⟶ CommRingCat.of Ω) (p : (AlgebraicGeometry.finiteEtaleFiberFunctor
       (x₀.map j)).obj Y), (p.val : Spec (.of Ω) ⟶ Spec (.of (Ring k g))) =
         Spec.map ψ ≫ (f ≫ pullback.fst Y.hom j) → fiberRoot p = ψ.hom t := by
     intro ψ p h
@@ -101,14 +101,14 @@ theorem exists_algebraMap_eq_fiberRoot_galoisToFundamentalGroup
     exact (congrArg (· ≫ pullback.fst Y.hom j) hf).trans (Category.assoc _ _ _)
   have ht : algebraMap L Ω t = fiberRoot p₀ := hp₀.symm
   refine ⟨t, ht, fun σ => ?_⟩
-  let σ' := galoisEquivEtaleFundamentalGroup K L Ω σ
-  let φσ := galoisToFundamentalGroup (Spec (.of A)) L Ω σ
+  let σ' := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω σ
+  let φσ := AlgebraicGeometry.galoisToFundamentalGroup (Spec (.of A)) L Ω σ
   have h5 : fiberRoot (φσ • p₀) = algebraMap L Ω (σ t) := by
     refine key (CommRingCat.ofHom σ.toAlgHom.toRingHom ≫ CommRingCat.ofHom (algebraMap L Ω)) _ ?_
-    have h := etaleFundamentalGroupMap_finiteEtaleFiberProjection j x₀ Y σ' q₀
+    have h := AlgebraicGeometry.etaleFundamentalGroupMap_finiteEtaleFiberProjection j x₀ Y σ' q₀
     rw [hq₀] at h
     refine (congrArg Subtype.val h).symm.trans ((congrArg (· ≫ pullback.fst Y.hom j)
-      (galoisEquivEtaleFundamentalGroup_apply K L Ω Y' σ q₀ f hf)).trans ?_)
+      (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_apply K L Ω Y' σ q₀ f hf)).trans ?_)
     rw [Spec.map_comp]
     exact (Category.assoc _ _ _).trans (congrArg
       (Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ ·) (Category.assoc _ _ _))

@@ -361,10 +361,10 @@ end Stacks.Cohomology.SiteModules
 
 namespace AlgebraicGeometry.Space
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u})
+variable (A : Type u) [CommRing A] (B : Stacks.AlgebraicGeometry.BigFppfSite.{u})
     (hA : B.Contains (Spec (.of A)))
-    (X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+    (X : (Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u)
+    (hX : Stacks.AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of A)) hA X)
 
 /-- **Degree-zero cohomology of an `𝒪_X`-module over the base ring is its module of global
 sections.**  For an algebraic space `X` over `Spec A` and an `𝒪_X`-module `M`, the degree-zero
@@ -375,30 +375,30 @@ global sections of `M` on the small étale site, the `A`-action being the one of
 This is `Stacks.Cohomology.SiteModules.globalModuleCohomologyZeroIso` for the small étale
 ringed site, pushed through restriction of scalars.  It is unconditional: no Noetherian
 hypothesis on `A`, no morphism `X ⟶ Spec A`, no properness and no quasi-coherence. -/
-def cohomologyOverBaseZeroIso (M : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX) :
-    cohomologyOverBase.{u, w} A B hA X hX M 0 ≅
-      (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
+def _root_.Stacks.AlgebraicGeometry.Space.cohomologyOverBaseZeroIso (M : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX) :
+    Stacks.AlgebraicGeometry.Space.cohomologyOverBase.{u, w} A B hA X hX M 0 ≅
+      (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)).obj
         (@ModuleCat.of _ _ M.sections _
           (Stacks.Cohomology.SiteModules.sectionsModule
             ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) M)) :=
-  (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).mapIso
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) M)) :=
+  (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)).mapIso
     ((Stacks.Cohomology.SiteModules.globalModuleCohomologyZeroIso.{u + 1, u, u, max (u + 1) w}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))).app M)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O))).app M)
 
 /-- The `A`-linear form of `AlgebraicGeometry.Space.cohomologyOverBaseZeroIso`, which is what
 a finiteness argument for [Stacks, Tag 08AS] consumes: degree-zero cohomology over the base
 ring is `A`-linearly isomorphic to the global sections of the module. -/
-def cohomologyOverBaseZeroLinearEquiv
-    (M : Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX) :
-    cohomologyOverBase.{u, w} A B hA X hX M 0 ≃ₗ[A]
-      (ModuleCat.restrictScalars (baseRingHom A B hA X hX)).obj
+def _root_.Stacks.AlgebraicGeometry.Space.cohomologyOverBaseZeroLinearEquiv
+    (M : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) w} B (Spec (.of A)) hA X hX) :
+    Stacks.AlgebraicGeometry.Space.cohomologyOverBase.{u, w} A B hA X hX M 0 ≃ₗ[A]
+      (ModuleCat.restrictScalars (Stacks.AlgebraicGeometry.Space.baseRingHom A B hA X hX)).obj
         (@ModuleCat.of _ _ M.sections _
           (Stacks.Cohomology.SiteModules.sectionsModule
             ((Stacks.SheafOfModules.Tensor.ringSheaf
-              (smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) M)) :=
-  (cohomologyOverBaseZeroIso.{u, w} A B hA X hX M).toLinearEquiv
+              (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B (Spec (.of A)) hA X hX).O)) M)) :=
+  (Stacks.AlgebraicGeometry.Space.cohomologyOverBaseZeroIso.{u, w} A B hA X hX M).toLinearEquiv
 
 end AlgebraicGeometry.Space
 

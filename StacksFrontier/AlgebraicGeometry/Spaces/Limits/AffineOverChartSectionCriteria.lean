@@ -30,31 +30,33 @@ the direct-image algebras, by `AlgebraicGeometry.Space.pushforwardRingMap_app_eq
 * `AlgebraicGeometry.Space.isFinitePresentation_of_isFinitePresentation_pushforwardAlgebra`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An affine surjective étale chart of a quasi-compact algebraic space, as an object of its small
 étale site. -/
 theorem exists_smallEtale_isAffine_surjective {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) :
-    ∃ U : SmallEtale B S hS X.obj, IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    ∃ U : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf U.obj.hom := by
   obtain ⟨U₀, u, hUaff, husurj, huet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).mp hXqc
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 U₀)) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 U₀)).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 U₀)).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
-  have huet' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have huet' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u := by
     have h := huet U₀ (yoneda.map (𝟙 U₀)) hid
     rwa [CategoryTheory.Functor.map_id, Category.id_comp] at h
@@ -76,7 +78,7 @@ sections over the affine étale charts is a closed immersion.** -/
 theorem isClosedImmersion_of_surjective_pushforwardRingMap_app {X : AlgebraicSpaces B S hS}
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (Y Z : AffineOver B S hS X) (g : Y.obj ⟶ Z.obj)
     (hsurj : ∀ U : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
         Function.Surjective ((pushforwardRingMap B S hS g).hom.app (op U))) :
     IsClosedImmersion B S hS g.left.hom := by
   let T := BigFppfOver.toScheme B S hS
@@ -94,12 +96,12 @@ theorem isClosedImmersion_of_surjective_pushforwardRingMap_app {X : AlgebraicSpa
   let σY := pushforwardAlgebraSectionsIso B S hS Y.obj hY U
   let σZ := pushforwardAlgebraSectionsIso B S hS Z.obj hZ U
   let m := smallBaseChangeOverMap B S hS g hY hZ U
-  have : IsAffine (T.obj (hY.pullback U.obj.hom)) :=
-    @isAffine_of_isAffineHom _ _ (T.map (hY.snd U.obj.hom))
+  have : AlgebraicGeometry.IsAffine (T.obj (hY.pullback U.obj.hom)) :=
+    @AlgebraicGeometry.isAffine_of_isAffineHom _ _ (T.map (hY.snd U.obj.hom))
       (hYaff.2.property U.obj.hom (hY.fst U.obj.hom) (hY.snd U.obj.hom)
           (hY.isPullback U.obj.hom)) hUaff
-  have : IsAffine (T.obj (hZ.pullback U.obj.hom)) :=
-    @isAffine_of_isAffineHom _ _ (T.map (hZ.snd U.obj.hom))
+  have : AlgebraicGeometry.IsAffine (T.obj (hZ.pullback U.obj.hom)) :=
+    @AlgebraicGeometry.isAffine_of_isAffineHom _ _ (T.map (hZ.snd U.obj.hom))
       (hZaff.2.property U.obj.hom (hZ.fst U.obj.hom) (hZ.snd U.obj.hom)
           (hZ.isPullback U.obj.hom)) hUaff
   let ρ := (pushforwardRingMap B S hS g).hom.app (op U)
@@ -116,11 +118,11 @@ theorem isClosedImmersion_of_surjective_pushforwardRingMap_app {X : AlgebraicSpa
     rw [← Functor.map_comp, smallBaseChangeOverMap_snd, hfac]
     exact hY.isPullback U.obj.hom
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   apply ((isClosedImmersion_tfae B S hS Y.obj.left.property Z.obj.left.property
@@ -129,11 +131,11 @@ theorem isClosedImmersion_of_surjective_pushforwardRingMap_app {X : AlgebraicSpa
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hq₀.flip husurj,
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hq₀.flip U.property, ?_⟩
   have : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have hcl : IsClosedImmersion B S hS (yoneda.map m) :=
-    MorphismProperty.relative_map (IsClosedImmersion.of_surjective_of_isAffine _ hsurj')
+    MorphismProperty.relative_map (AlgebraicGeometry.IsClosedImmersion.of_surjective_of_isAffine _ hsurj')
   rw [← hsq.isoPullback_inv_snd]
   exact MorphismProperty.RespectsIso.precomp _ hsq.isoPullback.inv _ hcl
 
@@ -148,8 +150,8 @@ theorem isFinitePresentation_of_isFinitePresentation_pushforwardAlgebra
   have hZaff := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS Z.obj.hom.hom
     Z.obj.left.property X.property).out 2 1).mp Z.property
   have hZ : yoneda.relativelyRepresentable Z.obj.hom.hom := hZaff.2.rep
-  have : IsAffine (T.obj (hZ.pullback U.obj.hom)) :=
-    @isAffine_of_isAffineHom _ _ (T.map (hZ.snd U.obj.hom))
+  have : AlgebraicGeometry.IsAffine (T.obj (hZ.pullback U.obj.hom)) :=
+    @AlgebraicGeometry.isAffine_of_isAffineHom _ _ (T.map (hZ.snd U.obj.hom))
       (hZaff.2.property U.obj.hom (hZ.fst U.obj.hom) (hZ.snd U.obj.hom)
           (hZ.isPullback U.obj.hom)) hUaff
   have hq₀ := hZ.isPullback U.obj.hom
@@ -169,18 +171,18 @@ theorem isFinitePresentation_of_isFinitePresentation_pushforwardAlgebra
       rw [(RingHom.injective_iff_ker_eq_bot _).1 hbij.1]
       exact Submodule.fg_bot
     exact h2.comp h1
-  have hlfp : LocallyOfFinitePresentation (T.map (hZ.snd U.obj.hom)) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFinitePresentation)).mpr happ
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (T.map (hZ.snd U.obj.hom)) :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).mpr happ
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   exact (holdsOnEveryEtaleChart_iff_surjectiveChart B S hS
-    (@LocallyOfFinitePresentation : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.LocallyOfFinitePresentation : MorphismProperty AlgebraicGeometry.Scheme.{u})
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget Z.obj.left.property X.property
     Z.obj.hom.hom).2
     ⟨hZ.pullback U.obj.hom, U.obj.left, hZ.fst U.obj.hom, U.obj.hom, hZ.snd U.obj.hom,
@@ -190,3 +192,4 @@ theorem isFinitePresentation_of_isFinitePresentation_pushforwardAlgebra
 end AlgebraicGeometry.Space
 
 end
+end Stacks

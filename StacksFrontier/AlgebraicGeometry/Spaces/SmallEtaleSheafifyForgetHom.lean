@@ -47,15 +47,17 @@ groups on this site are known to be the locally bijective morphisms
 * [Stacks Project, Tag 0EN5](https://stacks.math.columbia.edu/tag/0EN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Sheafification of presheaves of abelian groups on the small étale site of `F`, at the
@@ -146,3 +148,4 @@ theorem sheafifyForgetHomEquiv_symm_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

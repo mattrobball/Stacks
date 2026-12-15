@@ -16,13 +16,15 @@ Stacks 0FNQ.
 * [Stacks Project, Tag 0FNT](https://stacks.math.columbia.edu/tag/0FNT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace DerivedCategory.Invertible
+open scoped _root_.DerivedCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -35,12 +37,12 @@ public theorem isInvertible_Q_of_homotopyEquiv (P P' : CochainComplex (ModuleCat
     (hP : ∀ i, Projective (P.X i)) (hP' : ∀ i, Projective (P'.X i))
     (h : HomotopyEquiv (P ⊗ P') (𝟙_ (CochainComplex (ModuleCat.{u} R) ℤ))) :
     letI := (derivedCategory_symmetricMonoidalCategory R).choose
-    MonoidalCategory.IsInvertible (DerivedCategory.Q.obj P) := by
+    CategoryTheory.MonoidalCategory.IsInvertible (DerivedCategory.Q.obj P) := by
   let derivedMonoidal := (derivedCategory_symmetricMonoidalCategory R).choose
   let := derivedMonoidal
   let := (derivedCategory_symmetricMonoidalCategory R).choose_spec.choose
-  have hPflat : P.KFlat := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P a hP
-  have hP'flat : P'.KFlat := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P' a' hP'
+  have hPflat : (Stacks.CochainComplex.KFlat P) := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P a hP
+  have hP'flat : (Stacks.CochainComplex.KFlat P') := StacksDraft.TorAmplitude.kFlat_of_isStrictlyLE_projective P' a' hP'
   let T := CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R
   let t := (derivedCategory_symmetricMonoidalCategory R).choose_spec.choose_spec.choose
   let eh : DerivedCategory.Q.obj (P ⊗ P') ≅
@@ -60,3 +62,4 @@ public theorem isInvertible_Q_of_homotopyEquiv (P P' : CochainComplex (ModuleCat
 end DerivedCategory.Invertible
 
 end
+end Stacks

@@ -44,11 +44,13 @@ the Noetherian hypothesis in `AlgebraicGeometry.C1590Private.IsSpecialTower` are
 
 @[expose] public noncomputable section
 
-open TensorProduct Deformation.Artin.SquareZeroTower
+namespace Stacks
+open _root_.TensorProduct Deformation.Artin.SquareZeroTower
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 section Limit
 
@@ -475,3 +477,4 @@ theorem specialTowerEtaleCompatible : SpecialTowerEtaleCompatible.{u} :=
   fun _ _ f hf _ hs => isEtaleCompatibleTower_of_isSpecialTower f hf hs
 
 end AlgebraicGeometry.C1590Private
+end Stacks

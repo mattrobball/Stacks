@@ -67,17 +67,19 @@ everything else is assembled from it.
 * [Stacks Project, Tag 05F4](https://stacks.math.columbia.edu/tag/05F4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Filter
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Filter
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Site
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An arrow to the final object of the small étale site is the structure morphism of its
 source, the final object having identity structure morphism. -/
@@ -103,7 +105,7 @@ private lemma smallEtale_apply_hom {Z W : SmallEtale B S hS} (q : Z ⟶ W)
     (v : B.inclusion.obj Z.obj.left) :
     (B.inclusion.map W.obj.hom) ((B.inclusion.map q.hom.left) v) =
       (B.inclusion.map Z.obj.hom) v := by
-  rw [← smallEtale_comp_hom B S hS q, Scheme.Hom.comp_apply]
+  rw [← smallEtale_comp_hom B S hS q, AlgebraicGeometry.Scheme.Hom.comp_apply]
 
 /-- The image of the structure morphism grows along arrows of the small étale site. -/
 private lemma smallEtale_range_subset_of_hom {Z W : SmallEtale B S hS} (q : Z ⟶ W) :
@@ -116,32 +118,32 @@ site whose underlying scheme is affine contains, through every point of that obj
 whose source is affine: the covering is refined by a finite affine covering, and one of its
 members hits the point. -/
 private theorem exists_affine_mem_sieve_mem_range
-    (U : SmallEtale B S hS) [IsAffine (B.inclusion.obj U.obj.left)]
+    (U : SmallEtale B S hS) [AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.left)]
     {R : Sieve U} (hR : R ∈ SmallEtale.topology B S hS U)
     (y : B.inclusion.obj U.obj.left) :
     ∃ (Z : SmallEtale B S hS) (q : Z ⟶ U), R q ∧
-      IsAffine (B.inclusion.obj Z.obj.left) ∧
+      AlgebraicGeometry.IsAffine (B.inclusion.obj Z.obj.left) ∧
       y ∈ Set.range (B.inclusion.map q.hom.left) := by
   obtain ⟨Rp, hRp, hle⟩ :=
     Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition.mp hR
   obtain ⟨E, rfl, hE⟩ := (SmallEtale.mem_precoverage_iff B S hS).mp hRp
-  have : IsAffine (B.inclusion.obj ((SmallEtale.toBigScheme B S hS).obj U)) :=
-    ‹IsAffine (B.inclusion.obj U.obj.left)›
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj ((SmallEtale.toBigScheme B S hS).obj U)) :=
+    ‹AlgebraicGeometry.IsAffine (B.inclusion.obj U.obj.left)›
   obtain ⟨F, hF, -, hFaff, hFref, hFet⟩ :=
     B.exists_finite_affine_refinement ((SmallEtale.toBigScheme B S hS).obj U)
       (E.map (SmallEtale.toBigScheme B S hS)) hE
   have hcov : Presieve.ofArrows (fun t : F.I₀ => B.inclusion.obj (F.X t))
       (fun t => B.inclusion.map (F.f t)) ∈
-      Scheme.etalePrecoverage (B.inclusion.obj ((SmallEtale.toBigScheme B S hS).obj U)) := hF.1
+      AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj ((SmallEtale.toBigScheme B S hS).obj U)) := hF.1
   have hFref' : ∀ t : F.I₀, ∃ (j : E.I₀)
       (b : F.X t ⟶ (SmallEtale.toBigScheme B S hS).obj (E.X j)),
       b ≫ (SmallEtale.toBigScheme B S hS).map (E.f j) = F.f t := hFref
-  obtain ⟨t, ht⟩ := ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hcov).1 y
-  have : Etale (B.inclusion.map U.obj.hom) := U.property
-  have : Etale (B.inclusion.map (F.f t)) := hFet t
-  have hZet : Etale (B.inclusion.map (F.f t ≫ U.obj.hom)) := by
+  obtain ⟨t, ht⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).mp hcov).1 y
+  have : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map (F.f t)) := hFet t
+  have hZet : AlgebraicGeometry.Etale (B.inclusion.map (F.f t ≫ U.obj.hom)) := by
     rw [B.inclusion.map_comp]
-    exact Etale.etale_comp _ _
+    exact AlgebraicGeometry.Etale.etale_comp _ _
   refine ⟨⟨Over.mk (F.f t ≫ U.obj.hom), hZet⟩,
     ObjectProperty.homMk (Over.homMk (F.f t) (by simp)), ?_, hFaff t, ht⟩
   obtain ⟨j, b, hb⟩ := hFref' t
@@ -162,7 +164,7 @@ whose underlying scheme is affine: the small affine étale site is a dense subsi
 étale site, so the sieve of arrows factoring through affine objects is covering, and a covering
 sieve of the small étale site is jointly surjective on points. -/
 private theorem exists_affine_smallEtale_mem_range (x : S) :
-    ∃ Z : SmallEtale B S hS, IsAffine (B.inclusion.obj Z.obj.left) ∧
+    ∃ Z : SmallEtale B S hS, AlgebraicGeometry.IsAffine (B.inclusion.obj Z.obj.left) ∧
       x ∈ Set.range (B.inclusion.map Z.obj.hom) := by
   have hden : (SmallAffineEtale.inclusion B S hS).IsDenseSubsite
       (SmallAffineEtale.topology B S hS) (SmallEtale.topology B S hS) :=
@@ -187,13 +189,13 @@ private theorem exists_finite_affine_refinement_smallEtale [CompactSpace S]
     (g : ∀ k, V k ⟶ SmallEtale.final B S hS)
     (hg : Sieve.ofArrows V g ∈ SmallEtale.topology B S hS (SmallEtale.final B S hS)) :
     ∃ (T : Type u) (_ : Finite T) (Z : T → SmallEtale B S hS),
-      (∀ t, IsAffine (B.inclusion.obj (Z t).obj.left)) ∧
+      (∀ t, AlgebraicGeometry.IsAffine (B.inclusion.obj (Z t).obj.left)) ∧
       (∀ t, ∃ m : K, Nonempty (Z t ⟶ V m)) ∧
       ∀ x : B.inclusion.obj (B.obj S hS),
         ∃ t, x ∈ Set.range (B.inclusion.map (Z t).obj.hom) := by
   classical
   have key : ∀ x : B.inclusion.obj (B.obj S hS), ∃ Z : SmallEtale B S hS,
-      IsAffine (B.inclusion.obj Z.obj.left) ∧
+      AlgebraicGeometry.IsAffine (B.inclusion.obj Z.obj.left) ∧
       (∃ m : K, Nonempty (Z ⟶ V m)) ∧ x ∈ Set.range (B.inclusion.map Z.obj.hom) := by
     intro x
     obtain ⟨A, hAaff, y, hy⟩ := exists_affine_smallEtale_mem_range B S hS x
@@ -209,7 +211,7 @@ private theorem exists_finite_affine_refinement_smallEtale [CompactSpace S]
   have hopen : ∀ x : B.inclusion.obj (B.obj S hS),
       IsOpen (Set.range (B.inclusion.map (Z x).obj.hom)) := by
     intro x
-    have : Etale (B.inclusion.map (Z x).obj.hom) := (Z x).property
+    have : AlgebraicGeometry.Etale (B.inclusion.map (Z x).obj.hom) := (Z x).property
     simpa only [Set.image_univ] using
       (B.inclusion.map (Z x).obj.hom).isOpenMap Set.univ isOpen_univ
   have hcs : CompactSpace (B.inclusion.obj (B.obj S hS)) := ‹CompactSpace S›
@@ -226,18 +228,18 @@ end Site
 section BaseChange
 
 /-- The image of a composite of morphisms of schemes is contained in the image of the second. -/
-private lemma range_comp_subset {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) :
+private lemma range_comp_subset {X Y Z : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) :
     Set.range (a ≫ b) ⊆ Set.range b := by
   rintro z ⟨x, rfl⟩
-  exact ⟨a x, (Scheme.Hom.comp_apply a b x).symm⟩
+  exact ⟨a x, (AlgebraicGeometry.Scheme.Hom.comp_apply a b x).symm⟩
 
 /-- A point of the base of a cartesian square of schemes over which a point of the other side
 lies has a preimage in the apex of the square. -/
-private lemma exists_preimage_of_isPullback_scheme {P A A' C : Scheme.{u}} {fst : P ⟶ A}
+private lemma exists_preimage_of_isPullback_scheme {P A A' C : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ A}
     {snd : P ⟶ A'} {f : A ⟶ C} {g : A' ⟶ C} (h : IsPullback fst snd f g) (a : A) (a' : A')
     (hcomp : f a = g a') : ∃ p : P, snd p = a' := by
-  obtain ⟨q, -, hq⟩ := Scheme.Pullback.exists_preimage_pullback a a' hcomp
-  exact ⟨h.isoPullback.inv q, by rw [← Scheme.Hom.comp_apply, h.isoPullback_inv_snd, hq]⟩
+  obtain ⟨q, -, hq⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback a a' hcomp
+  exact ⟨h.isoPullback.inv q, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.isoPullback_inv_snd, hq]⟩
 
 variable (B : BigEtaleSite.{u})
 
@@ -273,15 +275,15 @@ private def smallEtaleBaseChangeIsoOfIsPullback {S T : B.Scheme} (f : T ⟶ S)
 
 /-- The base change of an affine étale object along an affine morphism is affine. -/
 private lemma isAffine_smallEtaleBaseChange {S T : B.Scheme} (f : T ⟶ S)
-    (haf : IsAffineHom (B.inclusion.map f)) (Y : SmallEtale B S.obj S.property)
-    (hY : IsAffine (B.inclusion.obj Y.obj.left)) :
-    IsAffine (B.inclusion.obj ((smallEtaleBaseChange B f).obj Y).obj.left) := by
+    (haf : AlgebraicGeometry.IsAffineHom (B.inclusion.map f)) (Y : SmallEtale B S.obj S.property)
+    (hY : AlgebraicGeometry.IsAffine (B.inclusion.obj Y.obj.left)) :
+    AlgebraicGeometry.IsAffine (B.inclusion.obj ((smallEtaleBaseChange B f).obj Y).obj.left) := by
   have hY' := hY
-  have hfst : IsAffineHom (B.inclusion.map (pullback.fst Y.obj.hom f)) :=
+  have hfst : AlgebraicGeometry.IsAffineHom (B.inclusion.map (pullback.fst Y.obj.hom f)) :=
     MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback Y.obj.hom f).map B.inclusion).flip haf
-  have hpb : IsAffine (B.inclusion.obj (pullback Y.obj.hom f)) :=
-    isAffine_of_isAffineHom (B.inclusion.map (pullback.fst Y.obj.hom f))
+  have hpb : AlgebraicGeometry.IsAffine (B.inclusion.obj (pullback Y.obj.hom f)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (B.inclusion.map (pullback.fst Y.obj.hom f))
   exact hpb
 
 /-- The image of a base change, composed with the morphism base changed along, lands in the
@@ -321,12 +323,12 @@ private def smallEtaleStageTransitionBaseChangeIso {i j : I} (h : i ≤ j)
 site of the vertex is the base change of an object of the small étale site of a stage, whose
 underlying scheme is again affine. -/
 private theorem exists_stage_smallEtale_baseChange_iso (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (ZA : SmallAffineEtale B c.pt hX) :
     ∃ (k : I) (Y : SmallEtale B (Dg.obj (op k)).obj (Dg.obj (op k)).property),
-      IsAffine (B.inclusion.obj Y.obj.left) ∧
+      AlgebraicGeometry.IsAffine (B.inclusion.obj Y.obj.left) ∧
         Nonempty ((smallEtaleBaseChange B (coneStageHom B Dg c hX k)).obj Y ≅ ZA.obj) := by
-  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) := fun e => haff e
+  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) := fun e => haff e
   obtain ⟨m, Y₁, hY₁⟩ := Stacks.EtaleCohomology.affineEtaleSiteColimit_obj_descends.{u, u}
     (Dg ⋙ B.inclusion) c B (fun i => (Dg.obj i).property) hX hc ZA
   subst hY₁
@@ -339,11 +341,11 @@ private theorem exists_stage_smallEtale_baseChange_iso (hc : IsLimit c)
 /-- A finite family of objects of the small étale site of the vertex with affine underlying
 schemes is base changed from a single stage beyond a prescribed one. -/
 private theorem exists_common_stage_smallEtale_baseChange_iso (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e))) (i : I)
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e))) (i : I)
     {T : Type u} [Finite T] (Z : T → SmallEtale B c.pt hX)
-    (hZ : ∀ t, IsAffine (B.inclusion.obj (Z t).obj.left)) :
+    (hZ : ∀ t, AlgebraicGeometry.IsAffine (B.inclusion.obj (Z t).obj.left)) :
     ∃ (j : I) (_ : i ≤ j) (Y : T → SmallEtale B (Dg.obj (op j)).obj (Dg.obj (op j)).property),
-      (∀ t, IsAffine (B.inclusion.obj (Y t).obj.left)) ∧
+      (∀ t, AlgebraicGeometry.IsAffine (B.inclusion.obj (Y t).obj.left)) ∧
         ∀ t, Nonempty ((smallEtaleBaseChange B (coneStageHom B Dg c hX j)).obj (Y t) ≅ Z t) := by
   classical
   have : Fintype T := Fintype.ofFinite T
@@ -380,14 +382,14 @@ finite refining family, and over a vertex which is an infinite disjoint union th
 the components admits none. -/
 @[stacks 0EYL "coverings of the final object, for the small étale site"]
 public theorem smallEtaleStagesCoveringsRefine_of_isLimit (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
     SmallEtaleStagesCoveringsRefine B Dg c hX := by
   classical
-  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom ((Dg ⋙ B.inclusion).map e) := fun e => haff e
+  have : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom ((Dg ⋙ B.inclusion).map e) := fun e => haff e
   have : ∀ p : Iᵒᵖ, CompactSpace ((Dg ⋙ B.inclusion).obj p) := fun p => hqc p.unop
-  have : CompactSpace c.pt := Scheme.compactSpace_of_isLimit (Dg ⋙ B.inclusion) c hc
+  have : CompactSpace c.pt := AlgebraicGeometry.Scheme.compactSpace_of_isLimit (Dg ⋙ B.inclusion) c hc
   intro i K V g hg
   obtain ⟨T, hTfin, Z, hZaff, hZref, hZsurj⟩ :=
     exists_finite_affine_refinement_smallEtale B c.pt hX V g hg
@@ -404,8 +406,8 @@ public theorem smallEtaleStagesCoveringsRefine_of_isLimit (hc : IsLimit c)
   have hEc : Topology.IsConstructible E := by
     rw [hEdef]
     refine Topology.IsConstructible.iUnion fun t => ?_
-    have : IsAffine (B.inclusion.obj (Y t).obj.left) := hYaff t
-    have : Etale (B.inclusion.map (Y t).obj.hom) := (Y t).property
+    have : AlgebraicGeometry.IsAffine (B.inclusion.obj (Y t).obj.left) := hYaff t
+    have : AlgebraicGeometry.Etale (B.inclusion.map (Y t).obj.hom) := (Y t).property
     simpa only [Set.image_univ] using
       ((B.inclusion.map (Y t).obj.hom).isLocallyConstructible_image
         Topology.IsLocallyConstructible.univ).isConstructible
@@ -418,7 +420,7 @@ public theorem smallEtaleStagesCoveringsRefine_of_isLimit (hc : IsLimit c)
     rw [hEdef]
     refine Set.mem_iUnion.2 ⟨t, ?_⟩
     refine smallEtaleBaseChange_range_subset B (coneStageHom B Dg c hX j) (Y t) ⟨v, ?_⟩
-    rw [Scheme.Hom.comp_apply, hv, hcs]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hv, hcs]
   -- Tag 05F4: a constructible subset containing the image of the limit contains the image of a
   -- later stage
   obtain ⟨l₀, hl₀⟩ := eventually_atTop.mp
@@ -448,3 +450,4 @@ end Main
 end AlgebraicGeometry
 
 end
+end Stacks

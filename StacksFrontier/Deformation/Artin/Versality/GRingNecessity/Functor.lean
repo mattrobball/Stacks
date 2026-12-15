@@ -55,11 +55,12 @@ monomorphism), so `F` is the image of `h_{S'} → h_S` rather than `h_{S'}` itse
 * [Stacks Project, Tag 04SU](https://stacks.math.columbia.edu/tag/04SU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Deformation.Artin.GRingNecessity
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -143,21 +144,21 @@ section Presheaf
 
 variable {Λ : Type u} [CommRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal]
   (C : Type u) [CommRing C] [Algebra Λ C]
-  (B : BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (Spec (.of Λ)))
 
 /-- The structure morphism to `S` of an object of the big fppf site of `S`. -/
-abbrev structureHom (T : BigFppfOver B (Spec (.of Λ)) hS) :
-    ((BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T) ⟶ Spec (.of Λ) :=
+abbrev structureHom (T : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS) :
+    ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of Λ)) hS).obj T) ⟶ Spec (.of Λ) :=
   T.hom.hom
 
 /-- A morphism of the big fppf site of `S` commutes with the structure morphisms. -/
-theorem structureHom_comp {T T' : BigFppfOver B (Spec (.of Λ)) hS} (e : T' ⟶ T) :
+theorem structureHom_comp {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS} (e : T' ⟶ T) :
     e.left.hom ≫ structureHom B hS T = structureHom B hS T' :=
   congrArg InducedCategory.Hom.hom (Over.w e)
 
 /-- **The functor `F` of Stacks Example 98.12.8.** On the big fppf site of `S = Spec Λ`,
 `F(T)` is a point if `T → S` factors through `S' = U ⨿ Spec C` and is empty otherwise. -/
-def factorizationPresheaf : (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ ⥤ Type u where
+def factorizationPresheaf : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ ⥤ Type u where
   obj T := {_x : PUnit.{u + 1} // FactorsThroughPuncturedCoprod 𝔪 C (structureHom B hS T.unop)}
   map {T T'} e := TypeCat.ofHom
     (fun x : {_x : PUnit.{u + 1} //
@@ -169,7 +170,7 @@ def factorizationPresheaf : (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ ⥤ Type u 
   map_comp _ _ := rfl
 
 /-- The values of `F` are subsingletons. -/
-instance (T : (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ) :
+instance (T : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ) :
     Subsingleton ((factorizationPresheaf 𝔪 C B hS).obj T) :=
   inferInstanceAs (Subsingleton {_x : PUnit.{u + 1} // _})
 
@@ -177,7 +178,7 @@ instance (T : (BigFppfOver B (Spec (.of Λ)) hS)ᵒᵖ) :
 site of `S = Spec Λ`: its objects over `T` are the elements of `F(T)`, that is, the witnesses
 that `T → S` factors through `S' = (S ∖ {𝔪}) ⨿ Spec C`. -/
 def factorizationCategory :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B (Spec (.of Λ)) hS) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS) :=
   AlgebraicGeometry.Stack.fibredCategory B (Spec (.of Λ)) hS (factorizationPresheaf 𝔪 C B hS)
 
 /-- The functor from `𝒳` to schemes over `S`. -/
@@ -186,14 +187,14 @@ abbrev factorizationFunctor :
   (factorizationCategory 𝔪 C B hS).val.p ⋙ Over.post B.inclusion
 
 /-- The object of `𝒳` over `T` given by a factorization of `T → S` through `S'`. -/
-def mkObj (T : BigFppfOver B (Spec (.of Λ)) hS)
+def mkObj (T : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)
     (h : FactorsThroughPuncturedCoprod 𝔪 C (structureHom B hS T)) :
     (factorizationCategory 𝔪 C B hS).val.obj :=
   ⟨T, ⟨⟨PUnit.unit, h⟩⟩⟩
 
 /-- The object `mkObj T h` of `𝒳` lies over `T`. -/
 @[simp]
-theorem p_obj_mkObj (T : BigFppfOver B (Spec (.of Λ)) hS)
+theorem p_obj_mkObj (T : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS)
     (h : FactorsThroughPuncturedCoprod 𝔪 C (structureHom B hS T)) :
     (factorizationCategory 𝔪 C B hS).val.p.obj (mkObj 𝔪 C B hS T h) = T :=
   rfl
@@ -207,7 +208,7 @@ theorem factors_of_obj (X : (factorizationCategory 𝔪 C B hS).val.obj) :
 
 /-- **Objects of `𝒳 = 𝒮_F`.** There is an object of `𝒳` over `T` exactly when `T → S`
 factors through `S' = (S ∖ {𝔪}) ⨿ Spec C`. -/
-theorem nonempty_fiber_iff (T : BigFppfOver B (Spec (.of Λ)) hS) :
+theorem nonempty_fiber_iff (T : AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hS) :
     Nonempty ((factorizationCategory 𝔪 C B hS).val.p.Fiber T) ↔
       FactorsThroughPuncturedCoprod 𝔪 C (structureHom B hS T) := by
   refine ⟨?_, fun h ↦ ⟨⟨mkObj 𝔪 C B hS T h, rfl⟩⟩⟩
@@ -258,3 +259,4 @@ end Presheaf
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

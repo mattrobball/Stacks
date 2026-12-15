@@ -105,7 +105,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 section GlobalSectionsAb
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 
 /-- Global sections of sheaves of modules on a ringed topos, read in abelian groups: the functor
@@ -131,17 +131,17 @@ private theorem exists_spectralSequence_abutsTo_comp
     [Abelian A] [Abelian B] [Abelian C] [HasDerivedCategory.{u} A] [HasDerivedCategory.{u} B]
     [HasDerivedCategory.{u} C] [EnoughInjectives A] [EnoughInjectives B]
     (F : A ⥤ B) (G : B ⥤ C) [F.Additive] [G.Additive]
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I)) (K : DerivedCategory.Plus A)
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I))) (K : DerivedCategory.Plus A)
     (H : ℤ → C)
     (e : ∀ n, Nonempty ((DerivedCategory.Plus.homologyFunctor C n).obj
       ((F ⋙ G).rightDerivedFunctorPlus.obj K) ≅ H n)) :
     ∃ E : CohomologicalSpectralSequence C 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        (G.rightDerivedPlus p).obj ((DerivedCategory.Plus.homologyFunctor B q).obj
+        ((CategoryTheory.Functor.rightDerivedPlus G p)).obj ((DerivedCategory.Plus.homologyFunctor B q).obj
           (F.rightDerivedFunctorPlus.obj K)))) ∧
-      SpectralSequence.AbutsTo E H := by
+      CategoryTheory.SpectralSequence.AbutsTo E H := by
   obtain ⟨L, hL, hfin, hmain⟩ :=
-    Functor.exists_spectralSequence_rightDerivedFunctorPlus_comp F G hFG K
+    CategoryTheory.Functor.exists_spectralSequence_rightDerivedFunctorPlus_comp F G hFG K
   let Fil : ∀ (_p n : ℤ), Subobject (L.X.X n) := fun p n =>
     Subobject.mk ((L.filtration.ι.app (Opposite.op p)).f n)
   let Zc : ∀ (_r _p n : ℤ), Subobject (L.X.X n) := fun r p n =>
@@ -162,7 +162,7 @@ private theorem exists_spectralSequence_abutsTo_comp
 
 section Setup
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -204,9 +204,9 @@ functors of `Γ(D, -)` and of `globalSectionsAb Y` vanish at the same objects. -
 @[ega "0 12.2.4" "special case"]
 lemma rightAcyclic_globalSectionsAb_pushforward_of_injective
     (Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (hZ : Injective Z) :
-    (globalSectionsAb Y).rightAcyclic ((pushforwardModules f).obj Z) := by
-  have hmod : (globalSectionsFunctor.{u, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).rightAcyclic ((pushforwardModules f).obj Z) :=
+    (CategoryTheory.Functor.rightAcyclic (globalSectionsAb Y) ((pushforwardModules f).obj Z)) := by
+  have hmod : (CategoryTheory.Functor.rightAcyclic (globalSectionsFunctor.{u, u, u, u}
+      (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ((pushforwardModules f).obj Z)) :=
     Stacks.Cohomology.isTotallyAcyclic_rightAcyclic_globalSections _ _
       (isTotallyAcyclic_pushforward_injective f Z hZ)
   rw [Stacks.Cohomology.rightAcyclic_iff_isZero_rightDerived] at hmod ⊢
@@ -227,7 +227,7 @@ derivation, which only sees a functor up to isomorphism. -/
 def derivedGlobalSectionsCompPushforwardIso :
     (pushforwardModules f ⋙ globalSectionsAb Y).rightDerivedFunctorPlus ≅
       (globalSectionsAb X).rightDerivedFunctorPlus :=
-  Functor.rightDerivedFunctorPlusNatIso (globalSectionsPushforwardForgetIso f)
+  CategoryTheory.Functor.rightDerivedFunctorPlusNatIso (globalSectionsPushforwardForgetIso f)
 
 /-- **Stacks 08J6**, read in abelian groups: `RΓ(C, F) = RΓ(D, Rf_*F)`.
 
@@ -244,7 +244,7 @@ def derivedGlobalSectionsPushforwardIso :
       (pushforwardModules f).rightDerivedFunctorPlus ⋙
         (globalSectionsAb Y).rightDerivedFunctorPlus :=
   (derivedGlobalSectionsCompPushforwardIso f).symm ≪≫
-    Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfRightAcyclic _ _
       (rightAcyclic_globalSectionsAb_pushforward_of_injective f)
 
 /-! ### Stacks 0732 -/
@@ -274,11 +274,11 @@ theorem exists_leraySpectralSequence
     (K : DerivedCategory.Plus (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((globalSectionsAb Y).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (globalSectionsAb Y) p)).obj
           ((DerivedCategory.Plus.homologyFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q).obj
               ((pushforwardModules f).rightDerivedFunctorPlus.obj K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} n).obj
           ((globalSectionsAb X).rightDerivedFunctorPlus.obj K)) := by
   exact exists_spectralSequence_abutsTo_comp (pushforwardModules f) (globalSectionsAb Y)
@@ -292,7 +292,7 @@ end Setup
 
 section Relative
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -311,7 +311,7 @@ variable {X Y Z : RingedSite.{u, u, u}}
   (gf : Stacks.Sheaves.RingedToposModules.RingedToposHom X Z)
   (τ : f.toToposHom.pushforward ⋙ g.toToposHom.pushforward ≅ gf.toToposHom.pushforward)
   (hτ : fSharpSetComp f g ≫
-      τ.hom.app (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet gf)
+      τ.hom.app (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) = fSharpSet gf)
 
 include τ hτ in
 /-- **The relative Leray spectral sequence of [Stacks, Tag 0734], with the acyclicity input of
@@ -348,16 +348,16 @@ the image of a module placed in degree zero. -/
 @[sga "2 VIII 3.1" "more general", sga "4½ Th_finitude 1.3" "more general"]
 theorem exists_relativeLeraySpectralSequence_of_rightAcyclic
     (hacyclic : ∀ I : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O), Injective I →
-      (pushforwardModules g).rightAcyclic ((pushforwardModules f).obj I))
+      (CategoryTheory.Functor.rightAcyclic (pushforwardModules g) ((pushforwardModules f).obj I)))
     (K : DerivedCategory.Plus (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((pushforwardModules g).rightDerivedPlus p).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (pushforwardModules g) p)).obj
           ((DerivedCategory.Plus.homologyFunctor
             (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q).obj
               ((pushforwardModules f).rightDerivedFunctorPlus.obj K)))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
         (DerivedCategory.Plus.homologyFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) n).obj
             ((pushforwardModules gf).rightDerivedFunctorPlus.obj K)) := by
@@ -365,7 +365,7 @@ theorem exists_relativeLeraySpectralSequence_of_rightAcyclic
     hacyclic K _ fun n =>
       ⟨(DerivedCategory.Plus.homologyFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) n).mapIso
-          ((Functor.rightDerivedFunctorPlusNatIso
+          ((CategoryTheory.Functor.rightDerivedFunctorPlusNatIso
             (pushforwardModulesCompIso f g gf τ hτ)).app K)⟩
 
 end Relative

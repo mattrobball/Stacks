@@ -19,11 +19,13 @@ standard open `D₊(a)`: on a standard chart `D₊(f)`, `f ∈ 𝒮 1`, it is cu
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
-open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
+open _root_.AlgebraicGeometry
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum
 
 universe u w
 
@@ -59,3 +61,4 @@ theorem support_zeroScheme_degreeSection_one
   simp [hxf]
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
+end Stacks

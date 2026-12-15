@@ -38,13 +38,15 @@ square followed by coherence.
 * [Stacks Project, Tag 003O](https://stacks.math.columbia.edu/tag/003O)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe w v u
 
-variable {A : Type u} [Bicategory.{w, v} A]
+variable {A : Type u} [CategoryTheory.Bicategory.{w, v} A]
 
 /-- The compatibility square of Stacks 003O for the reassociation of a pre-morphism along the
 first leg, with every 2-cell abstract. -/
@@ -72,11 +74,11 @@ def TwoCommSq.PreHom.pasteOuter {k : T ⟶ Z} {S₁ S₂ : TwoCommSq (k ≫ g) f
     (u : TwoCommSq.PreHom S₁ S₂) :
     TwoCommSq.PreHom (pasteOuterSq k S₁) (pasteOuterSq k S₂) where
   hom := u.hom
-  isoFst := whiskerRightIso u.isoFst k ≪≫ α_ u.hom S₂.fst k
+  isoFst := CategoryTheory.Bicategory.whiskerRightIso u.isoFst k ≪≫ α_ u.hom S₂.fst k
   isoSnd := u.isoSnd
   compat := by
     dsimp [pasteOuterSq]
-    simp only [whiskerRightIso_hom, Category.assoc]
+    simp only [CategoryTheory.Bicategory.whiskerRightIso_hom, CategoryTheory.Category.assoc]
     exact pasteOuter_compat_aux u.hom S₁.fst S₁.snd S₂.fst S₂.snd k g f S₁.iso.hom S₂.iso.hom
       u.isoFst.hom u.isoSnd.hom u.compat
 
@@ -87,3 +89,4 @@ theorem TwoCommSq.PreHom.pasteOuter_hom {k : T ⟶ Z} {S₁ S₂ : TwoCommSq (k 
 end CategoryTheory.Bicategory
 
 end
+end Stacks

@@ -81,17 +81,19 @@ every slice.
 * [Stacks Project, Tag 020X](https://stacks.math.columbia.edu/tag/020X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The image of a Zariski covering covers the small Zariski site -/
 
@@ -271,12 +273,13 @@ this declaration clause (2) is complete.  Clause (1) of the source, at all five 
 @[stacks 03DV "part (2) at τ = Zariski"]
 public theorem isQuasicoherentOnSite_associatedModule_of_isQuasicoherent (𝓕 : S.Modules)
     (h : SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf) 𝓕) :
-    ((associatedModule B S hS).obj 𝓕).IsQuasicoherentOnSite :=
-  (quasicoherentDataAssociatedModule B S hS
-    h.nonempty_quasicoherentData.some).isQuasicoherentOnSite
+    (SheafOfModules.IsQuasicoherentOnSite ((associatedModule B S hS).obj 𝓕)) :=
+  (SheafOfModules.QuasicoherentData.isQuasicoherentOnSite (quasicoherentDataAssociatedModule B S hS
+    h.nonempty_quasicoherentData.some))
 
 end SmallZariski
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,13 +41,15 @@ neighbourhoods inside the genus loci of `S`, since the genus loci commute with b
 * [Stacks Project, Tag 0BDJ](https://stacks.math.columbia.edu/tag/0BDJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatFibreEulerCharacteristic
 
@@ -77,10 +79,10 @@ theorem exists_isPullback_toScheme_of_presentation {U Z : BigFppfOver B integerB
   exact hV
 
 /-- A morphism to the spectrum of a field with `K = H⁰` is bijective on global functions. -/
-theorem bijective_appTop_of_isIso {K : Type u} [Field K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) (h : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop)) :
+theorem bijective_appTop_of_isIso {K : Type u} [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (h : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ g.appTop)) :
     Function.Bijective g.appTop := by
-  have : IsIso g.appTop := IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (.of K)).inv g.appTop
+  have : IsIso g.appTop := IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv g.appTop
   exact ConcreteCategory.bijective_of_isIso _
 
 section Chart
@@ -147,7 +149,7 @@ theorem isOpen_genusLocus_of_isPrestableCurveFamily (h0E6F : HasEtaleLocalScheme
   rw [isOpen_iff_forall_mem_open]
   intro s hs
   obtain ⟨U, Z, φ, q, p, hφ, ⟨u, hu⟩, sq⟩ := h0E6F X s
-  have : Etale (T.map φ) := hφ
+  have : AlgebraicGeometry.Etale (T.map φ) := hφ
   have hpre : (curveFamilyOfIsPullback X φ p (schemeSpaceMap q) sq).genusLocus g =
       T.map φ ⁻¹' X.genusLocus g :=
     genusLocus_eq_preimage (curveFamilyOfIsPullbackHom X φ p (schemeSpaceMap q) sq) g
@@ -167,3 +169,4 @@ theorem prestableGenusLociOpen_of (h0E6F : HasEtaleLocalSchemeCharts B hZ) :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

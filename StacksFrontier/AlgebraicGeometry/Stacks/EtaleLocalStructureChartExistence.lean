@@ -27,15 +27,17 @@ stack `x` factors.
   a point.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A quotient chart of an open substack is a quotient chart of the stack**: the inclusion of an
 open substack is representable, étale and fully faithful. -/
@@ -65,12 +67,12 @@ noncomputable def ChartGroupoid.compOpenSubstack {𝒳 : AlgebraicStacks.{u, w} 
       𝒳'.isOpenImmersion.1 𝒳'.isOpenImmersion.2)
   full := by
     have := K.full
-    change (CatFiberedInGroupoids.homFunctor K.map.hom ⋙
+    change (CategoryTheory.CatFiberedInGroupoids.homFunctor K.map.hom ⋙
       (𝒳'.inclusion B S hS).hom.hom.toFunctor).Full
     infer_instance
   faithful := by
     have := K.faithful
-    change (CatFiberedInGroupoids.homFunctor K.map.hom ⋙
+    change (CategoryTheory.CatFiberedInGroupoids.homFunctor K.map.hom ⋙
       (𝒳'.inclusion B S hS).hom.hom.toFunctor).Faithful
     infer_instance
 
@@ -110,7 +112,7 @@ theorem exists_chartGroupoid (𝒳 : AlgebraicStacks.{u, w} B S hS)
     B S hS (𝒳'.inclusion B S hS) hrepι hΔ
   have := hU
   obtain ⟨K', hK'⟩ := exists_chartGroupoid_of_isSurjective (imageChart f hflat hlfp)
-    (@isAffineOpen_top _ hU) (isSurjective_imageChart f hflat hlfp)
+    (@AlgebraicGeometry.isAffineOpen_top _ hU) (isSurjective_imageChart f hflat hlfp)
     (isFlat_imageChart f hflat hlfp) (isLocallyOfFinitePresentation_imageChart f hflat hlfp)
     (isLocallyQuasiFinite_imageChart f hflat hlfp hlqf) hQ' hΔ'
   obtain ⟨p, hp⟩ := exists_point_imageChart f hflat hlfp x hx
@@ -122,3 +124,4 @@ theorem exists_chartGroupoid (𝒳 : AlgebraicStacks.{u, w} B S hS)
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

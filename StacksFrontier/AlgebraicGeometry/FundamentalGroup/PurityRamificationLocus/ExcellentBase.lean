@@ -37,13 +37,15 @@ degree in the dimension formula vanishes too.
   at a point over the closed point of an excellent regular local base.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Normality along a flat map -/
 
@@ -99,8 +101,8 @@ theorem isNormalRing_of_flat_of_isRegularLocalRing_height_le_one {R S : Type*} [
 `x'` be a point of `X'` whose image has normal local ring. If `𝒪_{X',z}` is regular at every
 generization `z` of `x'` whose image in `X` has local dimension at most one, then `𝒪_{X',x'}` is
 normal. -/
-theorem isNormalRing_stalk_of_flat_of_isRegularLocalRing_codimension_le_one {X' X : Scheme.{u}}
-    [IsLocallyNoetherian X'] [IsLocallyNoetherian X] (j : X' ⟶ X) [Flat j] (x' : X')
+theorem isNormalRing_stalk_of_flat_of_isRegularLocalRing_codimension_le_one {X' X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X'] [AlgebraicGeometry.IsLocallyNoetherian X] (j : X' ⟶ X) [AlgebraicGeometry.Flat j] (x' : X')
     (hX : IsNormalRing (X.presheaf.stalk (j x')))
     (hregular : ∀ z : X', z ⤳ x' → ringKrullDim (X.presheaf.stalk (j z)) ≤ 1 →
       IsRegularLocalRing (X'.presheaf.stalk z)) :
@@ -108,16 +110,16 @@ theorem isNormalRing_stalk_of_flat_of_isRegularLocalRing_codimension_le_one {X' 
   let R := X.presheaf.stalk (j x')
   let S := X'.presheaf.stalk x'
   let _ : Algebra R S := (j.stalkMap x').hom.toAlgebra
-  have _ : Module.Flat R S := Flat.stalkMap j x'
+  have _ : Module.Flat R S := AlgebraicGeometry.Flat.stalkMap j x'
   apply isNormalRing_of_flat_of_isRegularLocalRing_height_le_one hX
   intro q hq hdim
-  let q' : Spec (.of S) := ⟨q, hq⟩
+  let q' : AlgebraicGeometry.Spec (.of S) := ⟨q, hq⟩
   let z := X'.fromSpecStalk x' q'
   have hz : z ⤳ x' := by
-    simpa only [Scheme.range_fromSpecStalk, Set.mem_ofPred_eq] using
+    simpa only [AlgebraicGeometry.Scheme.range_fromSpecStalk, Set.mem_ofPred_eq] using
       (Set.mem_range_self (f := X'.fromSpecStalk x') q')
-  have hp : X.fromSpecStalk (j x') (Spec.map (j.stalkMap x') q') = j z :=
-    congrArg (fun k : Spec (.of S) ⟶ X ↦ k q') (Scheme.SpecMap_stalkMap_fromSpecStalk j)
+  have hp : X.fromSpecStalk (j x') (AlgebraicGeometry.Spec.map (j.stalkMap x') q') = j z :=
+    congrArg (fun k : AlgebraicGeometry.Spec (.of S) ⟶ X ↦ k q') (AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk j)
   have hdim' : ringKrullDim (X.presheaf.stalk (j z)) ≤ 1 := by
     rw [← hp, ringKrullDim_stalk_fromSpecStalk]
     exact WithBot.coe_le_coe.mpr hdim
@@ -125,7 +127,7 @@ theorem isNormalRing_stalk_of_flat_of_isRegularLocalRing_codimension_le_one {X' 
   have _ := isIso_stalkMap_of_flat_isPreimmersion (X'.fromSpecStalk x') q'
   exact IsRegularLocalRing.of_ringEquiv
     ((asIso ((X'.fromSpecStalk x').stalkMap q')).commRingCatIsoToRingEquiv.trans
-      (Spec.stalkIso (.of S) q').commRingCatIsoToRingEquiv)
+      (AlgebraicGeometry.Spec.stalkIso (.of S) q').commRingCatIsoToRingEquiv)
 
 /-! ### The dimension formula -/
 
@@ -205,34 +207,34 @@ type, and let `x` be a point over the closed point whose local ring is normal, a
 quasi-finite and whose structure map from `A` is injective. Then `dim 𝒪_{X,x} = dim 𝒪_{Spec A, f
 x}`. -/
 theorem ringKrullDim_stalk_eq_of_quasiFiniteAt_over_excellent {A : Type u} [CommRing A]
-    [IsRegularLocalRing A] (hA : IsExcellent A) {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] (x : X) (hx : f x = IsLocalRing.closedPoint A)
+    [IsRegularLocalRing A] (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) (hx : f x = IsLocalRing.closedPoint A)
     (hX : IsNormalRing (X.presheaf.stalk x)) (hinj : Function.Injective (toStalkStalkMap f x))
     (hqf : f.QuasiFiniteAt x) :
     ringKrullDim (X.presheaf.stalk x) =
-      ringKrullDim ((Spec (.of A)).presheaf.stalk (f x)) := by
-  let R : Type u := (Spec (.of A)).presheaf.stalk (f x)
+      ringKrullDim ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) := by
+  let R : Type u := (AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)
   let S : Type u := X.presheaf.stalk x
   have _ : IsDomain S := hX.of_isLocalRing.1
   have _ : IsRegularLocalRing R := isRegularLocalRing_stalk_spec A (f x)
   have _ : IsDomain R := IsRegularLocalRing.isDomain R
-  let _ : Algebra A R := (StructureSheaf.toStalk A (f x)).hom.toAlgebra
+  let _ : Algebra A R := (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom.toAlgebra
   have _ : (f x).asIdeal.IsPrime := (f x).isPrime
-  have _ : IsLocalization.AtPrime R (f x).asIdeal := StructureSheaf.IsLocalization.to_stalk A (f x)
+  have _ : IsLocalization.AtPrime R (f x).asIdeal := AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A (f x)
   have _ : Algebra.EssFiniteType A R := .of_isLocalization R (f x).asIdeal.primeCompl
   have hR := (isQuasiExcellent_and_isExcellent_of_essFiniteType (R := A) (S := R)).2 hA
-  have hsurj : Function.Surjective (StructureSheaf.toStalk A (f x)).hom := by
-    rw [hx, ← stalkClosedPointIso_inv (CommRingCat.of A)]
-    exact (stalkClosedPointIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv.surjective
+  have hsurj : Function.Surjective (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom := by
+    rw [hx, ← AlgebraicGeometry.stalkClosedPointIso_inv (CommRingCat.of A)]
+    exact (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of A)).symm.commRingCatIsoToRingEquiv.surjective
   have hi : Function.Injective (f.stalkMap x).hom := by
     intro a b hab
     obtain ⟨a, rfl⟩ := hsurj a
     obtain ⟨b, rfl⟩ := hsurj b
-    exact congrArg (StructureSheaf.toStalk A (f x)).hom (hinj hab)
+    exact congrArg (AlgebraicGeometry.StructureSheaf.toStalk A (f x)).hom (hinj hab)
   let _ : Algebra R S := (f.stalkMap x).hom.toAlgebra
   have _ : IsLocalHom (algebraMap R S) := f.prop x
   have _ : FaithfulSMul R S := (faithfulSMul_iff_algebraMap_injective R S).mpr hi
-  have _ : Algebra.EssFiniteType R S := LocallyOfFiniteType.stalkMap f x
+  have _ : Algebra.EssFiniteType R S := AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have _ : Algebra.QuasiFinite R S := hqf
   exact ringKrullDim_eq_of_local_quasiFinite
     (Ring.isUniversallyCatenary_iff_isUniversallyCatenary.mp hR.2)
@@ -240,3 +242,4 @@ theorem ringKrullDim_stalk_eq_of_quasiFiniteAt_over_excellent {A : Type u} [Comm
 end AlgebraicGeometry
 
 end
+end Stacks

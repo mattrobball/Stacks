@@ -16,6 +16,7 @@ itself.
 * `mem_range_of_forall_traceForm_mem_range`: the self-duality.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Module
@@ -73,3 +74,4 @@ theorem mem_range_of_forall_traceForm_mem_range
   exact ⟨y, rfl⟩
 
 end
+end Stacks

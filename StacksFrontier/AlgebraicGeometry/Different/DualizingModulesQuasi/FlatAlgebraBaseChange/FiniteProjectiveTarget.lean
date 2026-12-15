@@ -34,7 +34,7 @@ namespace dualizingModule
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
-open Topology CategoryTheory Opposite AlgebraicGeometry
+open Topology _root_.CategoryTheory Opposite AlgebraicGeometry
 
 private theorem linearMap_eq_of_one_tmul
     {R S M N : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]

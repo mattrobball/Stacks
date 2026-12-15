@@ -89,15 +89,17 @@ uniformly in a universe in which this tree's pushforward and pullback of modules
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The statement of Stacks 0GUT at the module universe of the schemes**, for algebraic spaces
 over the scheme `S`: a morphism of algebraic spaces carrying a relatively ample module whose
@@ -109,8 +111,8 @@ This is `AlgebraicGeometry.Space.HasResolutionPropertyOfRelativelyAmple` with it
 universe taken at the universe of the schemes, which is where this tree's
 `AlgebraicGeometry.Space.modulePushforward` and `AlgebraicGeometry.Space.modulePullback`, and
 hence any proof of Stacks 0GUT it can produce, live. -/
-def HasResolutionPropertyOfRelativelyAmpleSmall (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) : Prop :=
+def HasResolutionPropertyOfRelativelyAmpleSmall (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) : Prop :=
   ∀ (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y) (L : Modules.{u, u} B S hS X.obj X.property),
     IsRelativelyAmple B S hS f L → IsQuasiCompactSpace B S hS Y.obj →
       IsAbsolutelyQuasiSeparated B S hS hZ Y.obj →
@@ -120,8 +122,8 @@ def HasResolutionPropertyOfRelativelyAmpleSmall (B : BigFppfSite.{u}) (S : Schem
 /-- The pinned form of Stacks 0GUT is the general form at the universe of the schemes: the free
 module universe of `AlgebraicGeometry.Space.HasResolutionPropertyOfRelativelyAmple` is a
 universe parameter, and pinning it changes nothing but that parameter. -/
-theorem hasResolutionPropertyOfRelativelyAmpleSmall_iff (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) :
+theorem hasResolutionPropertyOfRelativelyAmpleSmall_iff (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) :
     HasResolutionPropertyOfRelativelyAmpleSmall B S hS hZ ↔
       HasResolutionPropertyOfRelativelyAmple.{u, u} B S hS hZ :=
   Iff.rfl
@@ -136,7 +138,7 @@ By Stacks 0GUQ the structure sheaf of `X` is `f`-ample, which is the case `L = �
 Stacks 0GUT; the module universe is only passed along, relative ampleness being stated at the
 universe of the schemes already.  **No `stacks` attribute is carried**: `hGUT` is the statement
 of Stacks 0GUT, which this tree does not prove, so only the reduction is content here. -/
-theorem hasResolutionProperty_of_isQuasiAffineHom_small (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_of_isQuasiAffineHom_small (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hGUT : HasResolutionPropertyOfRelativelyAmpleSmall B S hS hZ)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsQuasiAffineHom B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -152,7 +154,7 @@ implies the resolution property of `X` for `AlgebraicGeometry.Space.Modules.{u, 
 
 An affine morphism is quasi-affine, so this is the previous theorem.  **No `stacks` attribute is
 carried**, for the same reason as there. -/
-theorem hasResolutionProperty_of_isAffineHom_small (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_of_isAffineHom_small (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hGUT : HasResolutionPropertyOfRelativelyAmpleSmall B S hS hZ)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsAffineHom B S hS f.hom)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -164,3 +166,4 @@ theorem hasResolutionProperty_of_isAffineHom_small (hZ : B.Contains (⊤_ Scheme
 end AlgebraicGeometry.Space
 
 end
+end Stacks

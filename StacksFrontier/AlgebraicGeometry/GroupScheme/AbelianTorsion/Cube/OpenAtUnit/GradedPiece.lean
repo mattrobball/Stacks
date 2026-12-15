@@ -45,7 +45,7 @@ open Stacks.Algebraization
 open Stacks.Cohomology.FormalFunctions (baseIdealSheaf)
 open Stacks.Coherent (baseSectionHom baseIdealSheaf_ideal_eq_map)
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 universe u
 

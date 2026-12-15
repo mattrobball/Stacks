@@ -76,49 +76,51 @@ covering families.
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The morphism to an open induced by an open immersion onto the preimage of that open.** For
 `q : P ⟶ Y`, an open `W₀` of `Y` and an open immersion `k : V ⟶ P` whose range is `q⁻¹(W₀)`, this
 is the morphism `V ⟶ W₀` through which `k ≫ q` factors. -/
-def liftOpenPreimage {V P Y : Scheme.{u}} (k : V ⟶ P) [IsOpenImmersion k] (q : P ⟶ Y)
+def liftOpenPreimage {V P Y : AlgebraicGeometry.Scheme.{u}} (k : V ⟶ P) [AlgebraicGeometry.IsOpenImmersion k] (q : P ⟶ Y)
     (W₀ : Y.Opens) (hk : Set.range k.base = ((q ⁻¹ᵁ W₀ : P.Opens) : Set P)) :
     V ⟶ W₀.toScheme :=
-  (IsOpenImmersion.isoOfRangeEq k (q ⁻¹ᵁ W₀).ι
-    (by rw [hk, ← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι])).hom ≫ (q ∣_ W₀)
+  (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq k (q ⁻¹ᵁ W₀).ι
+    (by rw [hk, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι])).hom ≫ (q ∣_ W₀)
 
 /-- `AlgebraicGeometry.liftOpenPreimage`, followed by the inclusion of the open, is the open
 immersion followed by the morphism along which the preimage was taken. -/
 @[reassoc]
-lemma liftOpenPreimage_comp_ι {V P Y : Scheme.{u}} (k : V ⟶ P) [IsOpenImmersion k] (q : P ⟶ Y)
+lemma liftOpenPreimage_comp_ι {V P Y : AlgebraicGeometry.Scheme.{u}} (k : V ⟶ P) [AlgebraicGeometry.IsOpenImmersion k] (q : P ⟶ Y)
     (W₀ : Y.Opens) (hk : Set.range k.base = ((q ⁻¹ᵁ W₀ : P.Opens) : Set P)) :
     liftOpenPreimage k q W₀ hk ≫ W₀.ι = k ≫ q := by
-  rw [liftOpenPreimage, Category.assoc, morphismRestrict_ι, ← Category.assoc,
-    IsOpenImmersion.isoOfRangeEq_hom_fac]
+  rw [liftOpenPreimage, Category.assoc, AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc,
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac]
 
 /-- **A fibre-product square restricts to an open of its lower-left corner.** If
 `IsPullback fst snd f g` and `k : V ⟶ P` is an open immersion whose range is the preimage under
 `snd` of an open `W₀` of the lower-left corner, then `V` is the fibre product of `W₀` with the
 upper-right corner. -/
-theorem isPullback_liftOpenPreimage {P X Y Z V : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
+theorem isPullback_liftOpenPreimage {P X Y Z V : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (H : IsPullback fst snd f g) (W₀ : Y.Opens) (k : V ⟶ P)
-    [IsOpenImmersion k] (hk : Set.range k.base = ((snd ⁻¹ᵁ W₀ : P.Opens) : Set P)) :
+    [AlgebraicGeometry.IsOpenImmersion k] (hk : Set.range k.base = ((snd ⁻¹ᵁ W₀ : P.Opens) : Set P)) :
     IsPullback (k ≫ fst) (liftOpenPreimage k snd W₀ hk) f (W₀.ι ≫ g) := by
   have s : IsPullback (liftOpenPreimage k snd W₀ hk) k W₀.ι snd :=
-    (isPullback_morphismRestrict snd W₀).of_iso'
-      (IsOpenImmersion.isoOfRangeEq k (snd ⁻¹ᵁ W₀).ι
-        (by rw [hk, ← Scheme.Hom.coe_opensRange, Scheme.Opens.opensRange_ι]))
+    (AlgebraicGeometry.isPullback_morphismRestrict snd W₀).of_iso'
+      (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq k (snd ⁻¹ᵁ W₀).ι
+        (by rw [hk, ← AlgebraicGeometry.Scheme.Hom.coe_opensRange, AlgebraicGeometry.Scheme.Opens.opensRange_ι]))
       (Iso.refl _) (Iso.refl _) (Iso.refl _)
       (by rw [Iso.refl_hom, Category.comp_id]; rfl)
-      (by rw [Iso.refl_hom, Category.comp_id]; exact IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
+      (by rw [Iso.refl_hom, Category.comp_id]; exact AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _)
       (by simp) (by simp)
   exact (s.paste_vert H.flip).flip
 
@@ -127,17 +129,17 @@ theorem isPullback_liftOpenPreimage {P X Y Z V : Scheme.{u}} {fst : P ⟶ X} {sn
 morphism from an open `W` of `V` to `Spec R` compatible with `t` and the canonical morphism
 `V ⟶ Spec Γ(V, ⊤)`. Then `k`, followed by the morphism to `X` induced by `φ.appTop ≫ t`, is the
 inclusion of `W` followed by `φ`. -/
-lemma comp_specMap_appTop_isoSpec_inv_eq {X V : Scheme.{u}} [IsAffine X] (φ : V ⟶ X)
-    {R : CommRingCat.{u}} (t : Γ(V, ⊤) ⟶ R) (W : V.Opens) {k : W.toScheme ⟶ Spec R}
-    (hk : k ≫ Spec.map t = W.ι ≫ V.toSpecΓ) :
-    k ≫ Spec.map (φ.appTop ≫ t) ≫ X.isoSpec.inv = W.ι ≫ φ :=
-  calc k ≫ Spec.map (φ.appTop ≫ t) ≫ X.isoSpec.inv
-      = (k ≫ Spec.map t) ≫ Spec.map φ.appTop ≫ X.isoSpec.inv := by
-        rw [Spec.map_comp]; simp only [Category.assoc]
-    _ = W.ι ≫ V.toSpecΓ ≫ Spec.map φ.appTop ≫ X.isoSpec.inv := by
+lemma comp_specMap_appTop_isoSpec_inv_eq {X V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (φ : V ⟶ X)
+    {R : CommRingCat.{u}} (t : Γ(V, ⊤) ⟶ R) (W : V.Opens) {k : W.toScheme ⟶ AlgebraicGeometry.Spec R}
+    (hk : k ≫ AlgebraicGeometry.Spec.map t = W.ι ≫ V.toSpecΓ) :
+    k ≫ AlgebraicGeometry.Spec.map (φ.appTop ≫ t) ≫ X.isoSpec.inv = W.ι ≫ φ :=
+  calc k ≫ AlgebraicGeometry.Spec.map (φ.appTop ≫ t) ≫ X.isoSpec.inv
+      = (k ≫ AlgebraicGeometry.Spec.map t) ≫ AlgebraicGeometry.Spec.map φ.appTop ≫ X.isoSpec.inv := by
+        rw [AlgebraicGeometry.Spec.map_comp]; simp only [Category.assoc]
+    _ = W.ι ≫ V.toSpecΓ ≫ AlgebraicGeometry.Spec.map φ.appTop ≫ X.isoSpec.inv := by
         rw [hk]; simp only [Category.assoc]
-    _ = W.ι ≫ φ ≫ X.toSpecΓ ≫ X.isoSpec.inv := by rw [← Scheme.toSpecΓ_naturality_assoc]
-    _ = W.ι ≫ φ := by rw [Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
+    _ = W.ι ≫ φ ≫ X.toSpecΓ ≫ X.isoSpec.inv := by rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality_assoc]
+    _ = W.ι ≫ φ := by rw [AlgebraicGeometry.Scheme.toSpecΓ_isoSpec_inv, Category.comp_id]
 
 /-- **An open whose image under the canonical embedding of Stacks 0API descends to an open of
 `Spec C₀` is a base change of that open.** Let `f : X ⟶ S` be a morphism of affine schemes, let
@@ -147,63 +149,63 @@ quasi-compact opens and let `W ⊆ E` be open. Suppose `C = Γ(E, 𝒪_V|_E)` is
 of `W` under the canonical embedding of
 [Stacks, Tag 0API](https://stacks.math.columbia.edu/tag/0API). Then that embedding identifies `W`
 with the fibre product `W₀ ×_S X`. -/
-theorem exists_isPullback_subsetΓSpecImage_of_isPushout {S X V : Scheme.{u}} [IsAffine S]
-    [IsAffine X] [IsIndQuasiAffine V] (f : X ⟶ S) (φ : V ⟶ X) (E : Set V) (C₀ : Type u)
-    [CommRing C₀] [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(V.sectionsRingOnSubset E)]
-    [Algebra ↥Γ(X, ⊤) ↥(V.sectionsRingOnSubset E)] [Algebra ↥Γ(S, ⊤) C₀]
-    [Algebra C₀ ↥(V.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(V.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) C₀ ↥(V.sectionsRingOnSubset E)]
+theorem exists_isPullback_subsetΓSpecImage_of_isPushout {S X V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsAffine X] [IsIndQuasiAffine V] (f : X ⟶ S) (φ : V ⟶ X) (E : Set V) (C₀ : Type u)
+    [CommRing C₀] [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))]
+    [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))] [Algebra ↥Γ(S, ⊤) C₀]
+    [Algebra C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))]
+    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))]
+    [IsScalarTower ↥Γ(S, ⊤) C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(V.sectionsRingOnSubset E)) =
-      φ.appTop ≫ V.topToSubset E)
-    (hpo : Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ ↥(V.sectionsRingOnSubset E))
+    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))) =
+      φ.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset V E))
+    (hpo : Algebra.IsPushout ↥Γ(S, ⊤) ↥Γ(X, ⊤) C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)))
     {I : Type u} [Nonempty I] (U : I → V.Opens) (hU : ∀ i, IsCompact (U i : Set V))
     (hE : E = ⋂ i, (U i : Set V)) (W : V.Opens) (hWE : (W : Set V) ⊆ E)
-    (W₀ : (Spec (CommRingCat.of C₀)).Opens)
-    (hW₀ : ((Spec.map (CommRingCat.ofHom
-            (algebraMap C₀ ↥(V.sectionsRingOnSubset E))) ⁻¹ᵁ W₀ :
-          (Spec (CommRingCat.of ↥(V.sectionsRingOnSubset E))).Opens) :
-        Set (Spec (CommRingCat.of ↥(V.sectionsRingOnSubset E)))) =
+    (W₀ : (AlgebraicGeometry.Spec (CommRingCat.of C₀)).Opens)
+    (hW₀ : ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom
+            (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)))) ⁻¹ᵁ W₀ :
+          (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)))).Opens) :
+        Set (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))))) =
       subsetΓSpecImage V E (W : Set V)) :
-    ∃ (k : W.toScheme ⟶ Spec (V.sectionsRingOnSubset E)) (p : W.toScheme ⟶ W₀.toScheme),
-      IsOpenImmersion k ∧
+    ∃ (k : W.toScheme ⟶ AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))) (p : W.toScheme ⟶ W₀.toScheme),
+      AlgebraicGeometry.IsOpenImmersion k ∧
       Set.range k.base = subsetΓSpecImage V E (W : Set V) ∧
       p ≫ W₀.ι =
-        k ≫ Spec.map (CommRingCat.ofHom (algebraMap C₀ ↥(V.sectionsRingOnSubset E))) ∧
+        k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)))) ∧
       IsPullback (W.ι ≫ φ) p f
-        (W₀.ι ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) C₀)) ≫ S.isoSpec.inv) := by
+        (W₀.ι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) C₀)) ≫ S.isoSpec.inv) := by
   obtain ⟨k, hkoi, -, hkrange, hkcomp⟩ :=
     exists_isOpenImmersion_range_eq_subsetΓSpecImage V U hU E hE W hWE
-  have _ : IsOpenImmersion k := hkoi
+  have _ : AlgebraicGeometry.IsOpenImmersion k := hkoi
   have hpre : Set.range k.base =
-      ((Spec.map (CommRingCat.ofHom (algebraMap C₀ ↥(V.sectionsRingOnSubset E))) ⁻¹ᵁ W₀ :
-          (Spec (CommRingCat.of ↥(V.sectionsRingOnSubset E))).Opens) :
-        Set (Spec (CommRingCat.of ↥(V.sectionsRingOnSubset E)))) :=
+      ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)))) ⁻¹ᵁ W₀ :
+          (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)))).Opens) :
+        Set (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E))))) :=
     hkrange.trans hW₀.symm
   refine ⟨k, liftOpenPreimage k _ W₀ hpre, hkoi, hkrange,
     liftOpenPreimage_comp_ι k _ W₀ hpre, ?_⟩
   have hsq := isPullback_liftOpenPreimage
-    (isPullback_specMap_algebraMap_of_isPushout f C₀ ↥(V.sectionsRingOnSubset E) hRA hpo) W₀ k
+    (isPullback_specMap_algebraMap_of_isPushout f C₀ ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset V E)) hRA hpo) W₀ k
     hpre
   refine hsq.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ (by simp) (by simp)
     (by simp)
   rw [Iso.refl_hom, Iso.refl_hom, Category.comp_id, Category.id_comp]
-  exact (congrArg (fun ψ ↦ k ≫ Spec.map ψ ≫ X.isoSpec.inv) hAC).trans
-    (comp_specMap_appTop_isoSpec_inv_eq φ (V.topToSubset E) W hkcomp)
+  exact (congrArg (fun ψ ↦ k ≫ AlgebraicGeometry.Spec.map ψ ≫ X.isoSpec.inv) hAC).trans
+    (comp_specMap_appTop_isoSpec_inv_eq φ ((AlgebraicGeometry.Scheme.topToSubset V E)) W hkcomp)
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
-    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [Algebra ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
-    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)]
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+    [Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤)] [Algebra ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [Algebra ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
+    [IsScalarTower ↥Γ(S, ⊤) ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))]
     (hRA : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥Γ(X, ⊤)) = f.appTop)
-    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      (D.over.hom ≫ f).appTop ≫ D.over.left.topToSubset E)
-    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥(D.over.left.sectionsRingOnSubset E)) =
-      D.over.hom.appTop ≫ D.over.left.topToSubset E)
-    [IsAffine S] [IsAffine X] [Flat f] [Surjective f] [QuasiSeparatedSpace D.over.left]
+    (hRC : CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      (D.over.hom ≫ f).appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    (hAC : CommRingCat.ofHom (algebraMap ↥Γ(X, ⊤) ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))) =
+      D.over.hom.appTop ≫ (AlgebraicGeometry.Scheme.topToSubset D.over.left E))
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Surjective f] [QuasiSeparatedSpace D.over.left]
     [IsIndQuasiAffineHom D.over.hom]
     {I : Type u} [Nonempty I] (U : I → D.over.left.Opens)
     (hU : ∀ i, IsCompact (U i : Set D.over.left)) (hE : E = ⋂ i, (U i : Set D.over.left))
@@ -230,36 +232,36 @@ This is the field `isPullback` of `AlgebraicGeometry.DescentDatum.Descended` for
 datum, with `W₀` as the descended scheme; the projection is the canonical embedding of `W`
 followed by the morphism induced by the inclusion of the invariants. -/
 theorem exists_isPullback_restrictOpen_descentInvariants
-    (W₀ : (Spec (CommRingCat.of ↥(ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-        ↥(D.over.left.sectionsRingOnSubset E)
+    (W₀ : (AlgebraicGeometry.Spec (CommRingCat.of ↥(ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
+        ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
         (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂)))).Opens)
-    (hW₀ : ((Spec.map (CommRingCat.ofHom (algebraMap
+    (hW₀ : ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
           (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-            ↥(D.over.left.sectionsRingOnSubset E)
+            ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-          ↥(D.over.left.sectionsRingOnSubset E))) ⁻¹ᵁ W₀ :
-          (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E))).Opens) :
-        Set (Spec (CommRingCat.of ↥(D.over.left.sectionsRingOnSubset E)))) =
+          ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ⁻¹ᵁ W₀ :
+          (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))).Opens) :
+        Set (AlgebraicGeometry.Spec (CommRingCat.of ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))))) =
       subsetΓSpecImage D.over.left E (W : Set D.over.left)) :
-    ∃ (k : W.toScheme ⟶ Spec (D.over.left.sectionsRingOnSubset E))
+    ∃ (k : W.toScheme ⟶ AlgebraicGeometry.Spec ((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))
       (p : W.toScheme ⟶ W₀.toScheme),
-      IsOpenImmersion k ∧
+      AlgebraicGeometry.IsOpenImmersion k ∧
       Set.range k.base = subsetΓSpecImage D.over.left E (W : Set D.over.left) ∧
-      p ≫ W₀.ι = k ≫ Spec.map (CommRingCat.ofHom (algebraMap
+      p ≫ W₀.ι = k ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap
         (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-          ↥(D.over.left.sectionsRingOnSubset E)
+          ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
           (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
-        ↥(D.over.left.sectionsRingOnSubset E))) ∧
+        ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E)))) ∧
       IsPullback (D.restrictOpen W hWinv).over.hom p f
-        (W₀.ι ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤)
+        (W₀.ι ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap ↥Γ(S, ⊤)
           (ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-            ↥(D.over.left.sectionsRingOnSubset E)
+            ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
             (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂)))) ≫ S.isoSpec.inv) := by
   have _ : IsIndQuasiAffine D.over.left := isIndQuasiAffine_of_isIndQuasiAffineHom_hom D.over
   exact
     exists_isPullback_subsetΓSpecImage_of_isPushout f D.over.hom E
       ↥(ModuleCat.descentInvariants ↥Γ(S, ⊤) ↥Γ(X, ⊤)
-        ↥(D.over.left.sectionsRingOnSubset E)
+        ↥((AlgebraicGeometry.Scheme.sectionsRingOnSubset D.over.left E))
         (D.descentAlgebraTransition E hRA hRC hAC U hU hE h₁ h₂))
       hRA hAC (D.isPushout_descentInvariants E hRA hRC hAC U hU hE h₁ h₂) U hU hE W hWE W₀ hW₀
 
@@ -270,3 +272,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

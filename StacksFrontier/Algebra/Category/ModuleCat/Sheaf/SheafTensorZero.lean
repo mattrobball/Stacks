@@ -100,7 +100,7 @@ spelling: `SheafOfModules.monoidalCategorySheafTensor` has `Tensor.sheafTensor` 
 product on the nose. -/
 public theorem isZero_tensorObj_of_isZero_left
     (A B : _root_.SheafOfModules.{max u v} (Tensor.ringSheaf R)) (hA : IsZero A) :
-    letI := _root_.SheafOfModules.monoidalCategorySheafTensor R
+    letI := monoidalCategorySheafTensor R
     IsZero (MonoidalCategory.tensorObj A B) :=
   isZero_sheafTensor_of_isZero_left A B hA
 

@@ -87,13 +87,15 @@ the subtype projection happens, in a statement with nothing else in it.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe w v u
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
 
@@ -112,7 +114,7 @@ noncomputable def factorThruOfLocally {M : SheafOfModules.{w} R} (N : M.Submodul
     (hf : ∀ (X : Cᵒᵖ) (x : P.val.obj X),
       N.toSubmodule.toSubfunctor.sieveOfSection (f.val.app X x) ∈ J X.unop) :
     P ⟶ N.toSheafOfModules :=
-  N.factorThru f fun X x => N.isSheaf _ (hf X x)
+  (factorThru N f) fun X x => N.isSheaf _ (hf X x)
 
 /-- The local factorization, composed with the inclusion of the submodule, is the original
 morphism. -/
@@ -121,26 +123,27 @@ lemma factorThruOfLocally_ι {M : SheafOfModules.{w} R} (N : M.Submodule)
     {P : SheafOfModules.{w} R} (f : P ⟶ M)
     (hf : ∀ (X : Cᵒᵖ) (x : P.val.obj X),
       N.toSubmodule.toSubfunctor.sieveOfSection (f.val.app X x) ∈ J X.unop) :
-    N.factorThruOfLocally f hf ≫ N.ι = f :=
-  N.factorThru_ι f _
+    (Submodule.factorThruOfLocally N f hf) ≫ N.ι = f :=
+  (factorThru_ι N f _)
 
 end SheafOfModules.Submodule
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F G : SheafOfModules.{w} (toRingCat J Osharp)}
+  {F G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- Countable coproducts of sheaves of modules, stated directly: instance search for
 `HasColimit (Discrete.functor _)` in `SheafOfModules` times out under Lean v4.35.0. -/
 local instance : HasColimitsOfShape (Discrete ℕ)
-    (SheafOfModules.{w} (toRingCat J Osharp)) :=
-  haveI := PresheafOfModules.hasColimitsOfShape (toRingCat J Osharp).obj (Discrete ℕ)
+    (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
+  haveI := PresheafOfModules.hasColimitsOfShape (CategoryTheory.Sheaf.toRingCat J Osharp).obj (Discrete ℕ)
   SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-    (toRingCat J Osharp) (Discrete ℕ)
+    (CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
 
 section Comparison
 
@@ -271,12 +274,12 @@ def exteriorAnnihilatorIso (e : F ≅ G) (φ : ∀ i : ℤ, A.exterior.piece i �
     (n : ℕ) :
     (A.exteriorAnnihilator n).toSheafOfModules ≅
       (B.exteriorAnnihilator n).toSheafOfModules where
-  hom := (B.exteriorAnnihilator n).factorThru
+  hom := (Submodule.factorThru (B.exteriorAnnihilator n)
     ((A.exteriorAnnihilator n).ι ≫ (φ (n : ℤ)).hom)
-    (comparison_ι_mem_exteriorAnnihilator A B e φ hgen hmul n)
-  inv := (A.exteriorAnnihilator n).factorThru
+    (comparison_ι_mem_exteriorAnnihilator A B e φ hgen hmul n))
+  inv := (Submodule.factorThru (A.exteriorAnnihilator n)
     ((B.exteriorAnnihilator n).ι ≫ (φ (n : ℤ)).inv)
-    (comparison_inv_ι_mem_exteriorAnnihilator A B e φ hgen hmul n)
+    (comparison_inv_ι_mem_exteriorAnnihilator A B e φ hgen hmul n))
   hom_inv_id := by
     refine (cancel_mono (A.exteriorAnnihilator n).ι).mp ?_
     rw [Category.assoc, Submodule.factorThru_ι, ← Category.assoc, Submodule.factorThru_ι,
@@ -323,3 +326,4 @@ def determinantIso (A B : TensorExteriorSymmetricAlgebras J F) :
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 end
+end Stacks

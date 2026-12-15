@@ -54,7 +54,7 @@ left-hand arrow is a monomorphism as well.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.Immersion
 open Stacks.AlgebraicGeometry.RegularIdealSheaf
@@ -69,7 +69,7 @@ namespace Stacks.Thickenings
 private theorem mono_modulePullbackId_map {W : RingedSpace.{u, u}}
     {M N : SheafOfModules.{u} (structureSheafRing W)} (f : M ⟶ N) (h : Mono f) :
     Mono ((modulePullback (𝟙 W)).map f) :=
-  (NatIso.mono_map_iff (modulePullbackId W) f).2 h
+  (CategoryTheory.NatIso.mono_map_iff (modulePullbackId W) f).2 h
 
 /-- The first factor of a monomorphic composite is a monomorphism. -/
 private theorem mono_of_mono_comp {C : Type*} [Category C] {A B D : C} (a : A ⟶ B) (b : B ⟶ D)
@@ -197,10 +197,10 @@ private theorem mono_modulePullback_transitivityConormalLeftMap
 /-- **The first arrow of the conormal sequence of part (2) of [Stacks Project, Tag 06AE] is a
 monomorphism** when `Z ⟶ Y` is a local complete intersection morphism. -/
 @[stacks 06BA "the left arrow of the sequence of Stacks 06AE is a monomorphism"]
-theorem mono_transitivityConormalLeftMap (hi : IsLocalCompleteIntersectionMorphism i) :
+theorem mono_transitivityConormalLeftMap (hi : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) :
     Mono (transitivityConormalLeftMap i p tZ tY) := by
   have hlfp : LocallyOfFinitePresentation i :=
-    locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism hi
+    AlgebraicGeometry.locallyOfFinitePresentation_of_isLocalCompleteIntersectionMorphism hi
   have hfu : FormallyUnramified p :=
     formallyUnramified_of_isUniversalFirstOrderThickening tY.isUniversal
   have key : ∀ z : Z, ∃ U : Z.Opens, z ∈ U ∧
@@ -212,11 +212,11 @@ theorem mono_transitivityConormalLeftMap (hi : IsLocalCompleteIntersectionMorphi
       exact ⟨V, hV, hzV⟩
     refine ⟨U, hzU, ?_⟩
     have hUaff : IsAffine U.toScheme := hU
-    obtain ⟨n, k, hkimm, hki⟩ := exists_immersion_affineSpace (U.ι ≫ i)
-    have hsmY : Smooth (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) := AffineSpace.smooth_over _ _
-    have hsmX : Smooth (AffineSpace (ULift.{u} (Fin n)) X ↘ X) := AffineSpace.smooth_over _ _
+    obtain ⟨n, k, hkimm, hki⟩ := AlgebraicGeometry.exists_immersion_affineSpace (U.ι ≫ i)
+    have hsmY : Smooth (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) := AlgebraicGeometry.AffineSpace.smooth_over _ _
+    have hsmX : Smooth (AffineSpace (ULift.{u} (Fin n)) X ↘ X) := AlgebraicGeometry.AffineSpace.smooth_over _ _
     have hkos : IsKoszulRegularImmersion k :=
-      isKoszulRegularImmersion_of_koszul i (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) U k hi hki.symm
+      AlgebraicGeometry.isKoszulRegularImmersion_of_koszul i (AffineSpace (ULift.{u} (Fin n)) Y ↘ Y) U k hi hki.symm
     have hkH1 : IsH1RegularImmersion k := isH1RegularImmersion_of_isKoszulRegularImmersion k hkos
     have hfur : FormallyUnramified (AffineSpace.map (ULift.{u} (Fin n)) p) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
@@ -239,7 +239,7 @@ of part (2) of [Stacks Project, Tag 06AE] is **short exact**: its left arrow is 
 it is exact at the middle term, and its right arrow is an epimorphism. -/
 @[stacks 06BA "the conormal sequence of Stacks 06AE is short exact", sga "6 VIII 2.6" "partial"]
 theorem transitivityConormalShortComplex_shortExact
-    (hi : IsLocalCompleteIntersectionMorphism i) :
+    (hi : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) :
     (transitivityConormalShortComplex i p tZ tY).ShortExact where
   exact := transitivityConormalShortComplex_exact i p tZ tY
   mono_f := mono_transitivityConormalLeftMap i p tZ tY hi

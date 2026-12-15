@@ -64,7 +64,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -140,7 +140,7 @@ public theorem bijective_whiskerRight_pushforward (A B : ℕᵒᵖ ⥤ Z.Modules
 /-- A system of coherent `𝒪_Z`-modules whose termwise direct image is a coherent adic system
 along `ℐ` is a coherent adic system along `ℐ 𝒪_Z`. -/
 public theorem isCoherentAdicSystem_of_pushforward (I : X.IdealSheafData)
-    (Q : ℕᵒᵖ ⥤ Z.Modules) (hQ : ∀ n : ℕᵒᵖ, (Q.obj n).IsCoherent)
+    (Q : ℕᵒᵖ ⥤ Z.Modules) (hQ : ∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (Q.obj n)))
     (h : IsCoherentAdicSystem I (Q ⋙ Scheme.Modules.pushforward i)) :
     IsCoherentAdicSystem (I.comap i) Q := by
   let ff := Stacks.ClosedImmersion.fullyFaithfulPushforward i
@@ -148,7 +148,7 @@ public theorem isCoherentAdicSystem_of_pushforward (I : X.IdealSheafData)
   refine ⟨fun n => ⟨hQ (op n), ?_⟩, fun n T hT => ?_⟩
   · exact (idealPowerMultiple_pushforward_eq_bot_iff i I (n + 1) (Q.obj (op n))).mp (h.1 n).2
   · have := hT.1
-    have hTq : T.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent T
+    have hTq : T.IsQuasicoherent := isQuasicoherent_of_isCoherent T
     have hiT : coherentAnnihilatedBy I (n + 1) ((Scheme.Modules.pushforward i).obj T) :=
       ⟨isCoherent_pushforward_closedImmersion i T,
         (idealPowerMultiple_pushforward_eq_bot_iff i I (n + 1) T).mpr hT.2⟩
@@ -167,11 +167,11 @@ Each term is a direct image by [Stacks, Tag 087T]; the transition maps are the p
 `i_*` of the transitions downstairs, conjugated by the chosen isomorphisms, and the comparison is
 assembled from them with `CategoryTheory.NatTrans.ofOpSequence`. -/
 public theorem exists_system_pushforward_iso (P : ℕᵒᵖ ⥤ X.Modules)
-    (hcoh : ∀ n : ℕᵒᵖ, (P.obj n).IsCoherent)
+    (hcoh : ∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (P.obj n)))
     (hann : ∀ n : ℕᵒᵖ, AnnihilatedByKer i (P.obj n)) :
-    ∃ Q : ℕᵒᵖ ⥤ Z.Modules, (∀ n : ℕᵒᵖ, (Q.obj n).IsCoherent) ∧
+    ∃ Q : ℕᵒᵖ ⥤ Z.Modules, (∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (Q.obj n))) ∧
       Nonempty (Q ⋙ Scheme.Modules.pushforward i ≅ P) := by
-  have hex : ∀ n : ℕ, ∃ G : Z.Modules, G.IsCoherent ∧
+  have hex : ∀ n : ℕ, ∃ G : Z.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       Nonempty ((Scheme.Modules.pushforward i).obj G ≅ P.obj (op n)) := fun n =>
     have := hcoh (op n)
     exists_isCoherent_pushforward_iso i (P.obj (op n)) (hann (op n))

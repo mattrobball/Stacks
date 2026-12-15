@@ -56,13 +56,13 @@ attribute [local instance] derivedMonoidalStructure
 `ev : RSheafHom(K, O_X) ⊗^L K ⟶ O_X` of Stacks 08J8, then `c` is the identity. -/
 theorem eq_id_of_whiskerRight_comp_derivedSheafHomCounit
     (K : DerivedCategory (StructureSheafModules Rc))
-    (c : ((derivedSheafHom Rc).obj (op K)).obj (RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
-      ((derivedSheafHom Rc).obj (op K)).obj (RingedSite.derivedStructureSheaf (ringedSite Rc)))
-    (hc : c ▷ K ≫ derivedSheafHomCounit Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc)) =
-      derivedSheafHomCounit Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc))) :
+    (c : ((derivedSheafHom Rc).obj (op K)).obj (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
+      ((derivedSheafHom Rc).obj (op K)).obj (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))
+    (hc : c ▷ K ≫ derivedSheafHomCounit Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) =
+      derivedSheafHomCounit Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) :
     c = 𝟙 _ := by
   refine (derivedSheafHomTensorEquiv Rc _ K
-    (RingedSite.derivedStructureSheaf (ringedSite Rc))).injective ?_
+    (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).injective ?_
   rw [← derivedSheafHomCounit_whiskerRight_eq', hc]
   rfl
 
@@ -73,16 +73,16 @@ application morphism `ev : K^∨ ⊗^L K ⟶ O_X` of Stacks 08J8 satisfy
 theorem derivedDualCoevaluation_triangle_derivedSheafHomCounit
     (K : DerivedCategory (StructureSheafModules Rc)) (hK : (ringedSite Rc).IsPerfect K) :
     derivedDualCoevaluation Rc K hK ▷ K ≫ (α_ K (derivedDual Rc K) K).hom ≫
-        K ◁ derivedSheafHomCounit Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc)) =
+        K ◁ derivedSheafHomCounit Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) =
       (λ_ K).hom ≫ (ρ_ K).inv := by
   have happ := derivedTensorDualToSheafHom_whiskerRight_comp_derivedSheafHomCounit_of_compositionLaw
-    Rc K K (derivedSheafHomCounit Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc)))
-    (compositionApplicationLaw Rc K (RingedSite.derivedStructureSheaf (ringedSite Rc)) K)
+    Rc K K (derivedSheafHomCounit Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))
+    (compositionApplicationLaw Rc K (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K)
   have hι : (show 𝟙_ (DerivedCategory (StructureSheafModules Rc)) ⟶
         ((derivedSheafHom Rc).obj (op K)).obj K from
-      RingedSite.derivedIdentitySection (ringedSite Rc) K) ▷ K ≫
+      AlgebraicGeometry.RingedSite.derivedIdentitySection (ringedSite Rc) K) ▷ K ≫
       derivedSheafHomCounit Rc K K = (λ_ K).hom := by
-    rw [derivedSheafHomCounit_unit_law_monoidal' Rc K K, RingedSite.derivedIdentitySection_eq,
+    rw [derivedSheafHomCounit_unit_law_monoidal' Rc K K, AlgebraicGeometry.RingedSite.derivedIdentitySection_eq,
       AddEquiv.symm_apply_apply, AddEquiv.apply_symm_apply, Category.comp_id]
   rw [Iso.eq_comp_inv]
   simp only [Category.assoc]

@@ -44,7 +44,7 @@ of the tag to [Stacks, Tag 0897] part (1) at a graded `⨁ₙ ℐⁿ`-module, wi
 supplied by `Stacks.Cohomology.FormalFunctions.isCohomologyReesFiniteOfGradedModule`. -/
 @[stacks 02O8, ega "III 3.3.2", ega "III 4.1.7.12" "more general"]
 public theorem isCohomologyReesFinite [IsNoetherianRing A]
-    (F : X.left.Modules) [F.IsCoherent] (p : ℕ)
+    (F : X.left.Modules) [(Root.SheafOfModules.IsCoherent F)] (p : ℕ)
     (hX : AlgebraicGeometry.IsProper X.hom) :
     IsCohomologyReesFinite I X F p :=
   isCohomologyReesFinite_of_isCoherent I X F p hX

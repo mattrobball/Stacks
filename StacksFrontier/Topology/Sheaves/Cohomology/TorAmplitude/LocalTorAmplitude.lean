@@ -93,7 +93,7 @@ unconstrained.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
@@ -110,7 +110,7 @@ type is given at the `AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.Modules
 the category of `O_X`-modules, are unified with the `StrictlyPerfect.OXMod` spelling by term
 elaboration at default transparency. Instance search does not cross the two: the two ring
 sheaves are equal only by `rfl`. -/
-private def qMapIsoOfQuasiIso {K G : CochainComplex (OXMod.{u, u} X) ℤ} (f : K ⟶ G)
+private def _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.qMapIsoOfQuasiIso {K G : CochainComplex (OXMod.{u, u} X) ℤ} (f : K ⟶ G)
     (hf : QuasiIso f) : DerivedCategory.Q.obj K ≅ DerivedCategory.Q.obj G :=
   letI := (DerivedCategory.isIso_Q_map_iff_quasiIso (OXMod.{u, u} X) f).2 hf
   asIso (DerivedCategory.Q.map f)
@@ -121,7 +121,7 @@ Tag 06YS resolves a *complex* by a K-flat one
 (`AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.exists_kFlatResolution`); the localization
 functor is essentially surjective, so applying it to a complex representing the given object and
 composing the two isomorphisms gives the statement for an object. -/
-theorem exists_kFlat_representative (E : DerivedCategory (OXMod.{u, u} X)) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.exists_kFlat_representative (E : DerivedCategory (OXMod.{u, u} X)) :
     ∃ K : CochainComplex (OXMod.{u, u} X) ℤ,
       KFlat X K ∧ Nonempty (DerivedCategory.Q.obj K ≅ E) := by
   obtain ⟨K, p, hK, -, hqp, -⟩ :=

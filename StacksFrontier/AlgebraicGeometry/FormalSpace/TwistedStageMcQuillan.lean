@@ -50,13 +50,13 @@ cocycle is the content, so `Stacks.Coherent.stageRingMap_comp` and its relatives
 
 namespace Stacks.Coherent
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open AlgebraicGeometry.FormalSpace
 
 universe u
 
 variable {I : Type u} [LinearOrder I] [WellFoundedLT I]
-variable (B : BigFppfSite.{u}) (hcard : Cardinal.mk (Lam I) < B.cutoff)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hcard : Cardinal.mk (Lam I) < B.cutoff)
 
 include hcard in
 /-- The section projections of the target's presentation are surjective: the one fixed ring

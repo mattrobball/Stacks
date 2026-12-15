@@ -37,83 +37,85 @@ Two bridges translate between the lattice and the category:
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Subobject
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Subobject
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type*} [Category* C] [Abelian C] {X : C}
+variable {C : Type*} [Category* C] [CategoryTheory.Abelian C] {X : C}
 
 /-- If the quotient `B/A` of subobjects `A ≤ B` is simple, then `B` covers `A`. A subobject
 `A ≤ Z ≤ B` maps to the simple object `B/A` either by zero, and then `Z ≤ A`, or onto it, and
 then `B = Z + A = Z`. -/
-lemma covBy_of_simple_cokernel_ofLE {A B : Subobject X} (h : A ≤ B)
-    [Simple (cokernel (ofLE A B h))] : A ⋖ B := by
+lemma covBy_of_simple_cokernel_ofLE {A B : CategoryTheory.Subobject X} (h : A ≤ B)
+    [CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE A B h))] : A ⋖ B := by
   have hlt : A < B := lt_of_le_of_ne h fun hAB => by
     subst hAB
-    refine Simple.not_isZero (cokernel (ofLE A A h)) ?_
-    have : Epi (ofLE A A h) := by rw [ofLE_refl]; infer_instance
+    refine CategoryTheory.Simple.not_isZero (cokernel (CategoryTheory.Subobject.ofLE A A h)) ?_
+    have : CategoryTheory.Epi (CategoryTheory.Subobject.ofLE A A h) := by rw [CategoryTheory.Subobject.ofLE_refl]; infer_instance
     exact isZero_cokernel_of_epi _
   refine ⟨hlt, fun Z hAZ hZB => ?_⟩
-  let u := ofLE Z B hZB.le
-  let π := cokernel.π (ofLE A B h)
+  let u := CategoryTheory.Subobject.ofLE Z B hZB.le
+  let π := cokernel.π (CategoryTheory.Subobject.ofLE A B h)
   by_cases hu : u ≫ π = 0
-  · have hf := (comp_cokernel_π_eq_zero_iff (ofLE A B h) (ofLE_arrow h) u).1 hu
-    rw [ofLE_arrow] at hf
-    exact hAZ.not_ge (le_of_factors hf)
-  · have : Epi (u ≫ π) := epi_of_ne_zero_to_simple hu
-    obtain ⟨T, w, _, z, hz⟩ := surjective_up_to_refinements_of_epi (u ≫ π) π
+  · have hf := (comp_cokernel_π_eq_zero_iff (CategoryTheory.Subobject.ofLE A B h) (CategoryTheory.Subobject.ofLE_arrow h) u).1 hu
+    rw [CategoryTheory.Subobject.ofLE_arrow] at hf
+    exact hAZ.not_ge (CategoryTheory.Subobject.le_of_factors hf)
+  · have : CategoryTheory.Epi (u ≫ π) := CategoryTheory.epi_of_ne_zero_to_simple hu
+    obtain ⟨T, w, _, z, hz⟩ := CategoryTheory.surjective_up_to_refinements_of_epi (u ≫ π) π
     have h1 : (w - z ≫ u) ≫ π = 0 := by
-      rw [Preadditive.sub_comp, hz, Category.assoc, sub_self]
+      rw [CategoryTheory.Preadditive.sub_comp, hz, CategoryTheory.Category.assoc, sub_self]
     have h2 : A.Factors ((w - z ≫ u) ≫ B.arrow) :=
-      (comp_cokernel_π_eq_zero_iff (ofLE A B h) (ofLE_arrow h) _).1 h1
+      (comp_cokernel_π_eq_zero_iff (CategoryTheory.Subobject.ofLE A B h) (CategoryTheory.Subobject.ofLE_arrow h) _).1 h1
     have h3 : Z.Factors ((z ≫ u) ≫ B.arrow) := by
-      rw [Category.assoc, ofLE_arrow]
-      exact factors_comp_arrow z
+      rw [CategoryTheory.Category.assoc, CategoryTheory.Subobject.ofLE_arrow]
+      exact CategoryTheory.Subobject.factors_comp_arrow z
     have h4 : Z.Factors (w ≫ B.arrow) := by
-      have := factors_add _ _ (factors_of_le _ hAZ.le h2) h3
-      rwa [← Preadditive.add_comp, sub_add_cancel] at this
-    exact hZB.not_ge (le_of_factors (factors_of_epi_comp w _ h4))
+      have := CategoryTheory.Subobject.factors_add _ _ (CategoryTheory.Subobject.factors_of_le _ hAZ.le h2) h3
+      rwa [← CategoryTheory.Preadditive.add_comp, sub_add_cancel] at this
+    exact hZB.not_ge (CategoryTheory.Subobject.le_of_factors (factors_of_epi_comp w _ h4))
 
 /-- For subobjects `A ≤ B`, `B` covers `A` if and only if the quotient `B/A` is simple. -/
-lemma covBy_iff_simple_cokernel_ofLE {A B : Subobject X} (h : A ≤ B) :
-    A ⋖ B ↔ Simple (cokernel (ofLE A B h)) :=
+lemma covBy_iff_simple_cokernel_ofLE {A B : CategoryTheory.Subobject X} (h : A ≤ B) :
+    A ⋖ B ↔ CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE A B h)) :=
   ⟨simple_cokernel_ofLE h, fun _ => covBy_of_simple_cokernel_ofLE h⟩
 
 /-- The second isomorphism theorem for subobjects: `(x ⊔ y)/x ≅ y/(x ⊓ y)`, both being
 quotients of `y`, by the same kernel `x ⊓ y`. -/
-lemma nonempty_cokernelSupIsoInf (x y : Subobject X) :
-    Nonempty (cokernel (ofLE x (x ⊔ y) _root_.le_sup_left) ≅
-      cokernel (ofLE (x ⊓ y) y _root_.inf_le_right)) := by
-  have : Epi (ofLE y (x ⊔ y) _root_.le_sup_right ≫
-      cokernel.π (ofLE x (x ⊔ y) _root_.le_sup_left)) :=
-    epi_ofLE_comp_cokernel_π _ (ofLE_arrow _) _root_.le_sup_right (_root_.sup_comm x y).le le_rfl
-  have : Epi (𝟙 (y : C) ≫ cokernel.π (ofLE (x ⊓ y) y _root_.inf_le_right)) := by
-    rw [Category.id_comp]
+lemma nonempty_cokernelSupIsoInf (x y : CategoryTheory.Subobject X) :
+    Nonempty (cokernel (CategoryTheory.Subobject.ofLE x (x ⊔ y) _root_.le_sup_left) ≅
+      cokernel (CategoryTheory.Subobject.ofLE (x ⊓ y) y _root_.inf_le_right)) := by
+  have : CategoryTheory.Epi (CategoryTheory.Subobject.ofLE y (x ⊔ y) _root_.le_sup_right ≫
+      cokernel.π (CategoryTheory.Subobject.ofLE x (x ⊔ y) _root_.le_sup_left)) :=
+    epi_ofLE_comp_cokernel_π _ (CategoryTheory.Subobject.ofLE_arrow _) _root_.le_sup_right (_root_.sup_comm x y).le le_rfl
+  have : CategoryTheory.Epi (𝟙 (y : C) ≫ cokernel.π (CategoryTheory.Subobject.ofLE (x ⊓ y) y _root_.inf_le_right)) := by
+    rw [CategoryTheory.Category.id_comp]
     infer_instance
-  obtain ⟨e, -⟩ := exists_iso_cokernel_of_factors_iff (ofLE x (x ⊔ y) _root_.le_sup_left)
-    (ofLE_arrow _) (ofLE (x ⊓ y) y _root_.inf_le_right) (ofLE_arrow _)
-    (ofLE y (x ⊔ y) _root_.le_sup_right) (𝟙 _) (fun g => by
-      simp only [ofLE_arrow, Category.id_comp, inf_factors]
-      exact ⟨fun hg => ⟨hg, factors_comp_arrow g⟩, fun hg => hg.1⟩)
+  obtain ⟨e, -⟩ := exists_iso_cokernel_of_factors_iff (CategoryTheory.Subobject.ofLE x (x ⊔ y) _root_.le_sup_left)
+    (CategoryTheory.Subobject.ofLE_arrow _) (CategoryTheory.Subobject.ofLE (x ⊓ y) y _root_.inf_le_right) (CategoryTheory.Subobject.ofLE_arrow _)
+    (CategoryTheory.Subobject.ofLE y (x ⊔ y) _root_.le_sup_right) (𝟙 _) (fun g => by
+      simp only [CategoryTheory.Subobject.ofLE_arrow, CategoryTheory.Category.id_comp, CategoryTheory.Subobject.inf_factors]
+      exact ⟨fun hg => ⟨hg, CategoryTheory.Subobject.factors_comp_arrow g⟩, fun hg => hg.1⟩)
   exact ⟨e⟩
 
 /-- The second isomorphism theorem for subobjects of an object of an abelian category:
 `(x ⊔ y)/x ≅ y/(x ⊓ y)`. -/
-noncomputable def cokernelSupIsoInf (x y : Subobject X) :
-    cokernel (ofLE x (x ⊔ y) _root_.le_sup_left) ≅ cokernel (ofLE (x ⊓ y) y _root_.inf_le_right) :=
+noncomputable def cokernelSupIsoInf (x y : CategoryTheory.Subobject X) :
+    cokernel (CategoryTheory.Subobject.ofLE x (x ⊔ y) _root_.le_sup_left) ≅ cokernel (CategoryTheory.Subobject.ofLE (x ⊓ y) y _root_.inf_le_right) :=
   (nonempty_cokernelSupIsoInf x y).some
 
 /-- Intervals `p`, `q` of `Subobject X` related by the Jordan–Hölder equivalence
 `JordanHolderLattice.Iso` have isomorphic quotients `(p.1 ⊔ p.2)/p.1 ≅ (q.1 ⊔ q.2)/q.1`. -/
-lemma nonempty_iso_of_jordanHolderLatticeIso {p q : Subobject X × Subobject X}
+lemma nonempty_iso_of_jordanHolderLatticeIso {p q : CategoryTheory.Subobject X × CategoryTheory.Subobject X}
     (hpq : JordanHolderLattice.Iso p q) :
-    Nonempty (cokernel (ofLE p.1 (p.1 ⊔ p.2) _root_.le_sup_left) ≅
-      cokernel (ofLE q.1 (q.1 ⊔ q.2) _root_.le_sup_left)) := by
+    Nonempty (cokernel (CategoryTheory.Subobject.ofLE p.1 (p.1 ⊔ p.2) _root_.le_sup_left) ≅
+      cokernel (CategoryTheory.Subobject.ofLE q.1 (q.1 ⊔ q.2) _root_.le_sup_left)) := by
   refine JordanHolderLattice.Iso.rel
-    (fun p q : Subobject X × Subobject X =>
-      Nonempty (cokernel (ofLE p.1 (p.1 ⊔ p.2) _root_.le_sup_left) ≅
-        cokernel (ofLE q.1 (q.1 ⊔ q.2) _root_.le_sup_left)))
-    ⟨Iso.refl _⟩ (fun ⟨e⟩ => ⟨e.symm⟩) (fun ⟨e⟩ ⟨f⟩ => ⟨e ≪≫ f⟩) (fun {x y} _ => ?_) hpq
+    (fun p q : CategoryTheory.Subobject X × CategoryTheory.Subobject X =>
+      Nonempty (cokernel (CategoryTheory.Subobject.ofLE p.1 (p.1 ⊔ p.2) _root_.le_sup_left) ≅
+        cokernel (CategoryTheory.Subobject.ofLE q.1 (q.1 ⊔ q.2) _root_.le_sup_left)))
+    ⟨CategoryTheory.Iso.refl _⟩ (fun ⟨e⟩ => ⟨e.symm⟩) (fun ⟨e⟩ ⟨f⟩ => ⟨e ≪≫ f⟩) (fun {x y} _ => ?_) hpq
   exact ⟨cokernelOfLEIsoOfEq (W' := x) (N' := x ⊔ y) _ _ rfl (_root_.sup_left_idem x y) ≪≫
     cokernelSupIsoInf x y ≪≫
     cokernelOfLEIsoOfEq _ _ rfl (_root_.sup_eq_right.2 _root_.inf_le_right).symm⟩
@@ -129,21 +131,21 @@ is indexed by `i : Fin n`. Stacks assumes `X` satisfies the equivalent condition
 this already follows from either filtration, so it is not assumed separately. -/
 @[stacks 0FCK "the quotient `a (i + 1) / a i` is indexed by `i : Fin n`; the Artinian and \
 Noetherian hypothesis of Stacks follows from the filtrations by 0FCJ and is not assumed"]
-theorem jordan_holder (a : ℕ → Subobject X) (n : ℕ) (ha : ∀ i, i < n → a i ≤ a (i + 1))
+theorem jordan_holder (a : ℕ → CategoryTheory.Subobject X) (n : ℕ) (ha : ∀ i, i < n → a i ≤ a (i + 1))
     (ha0 : a 0 = ⊥) (han : a n = ⊤)
-    (hsa : ∀ i (hi : i < n), Simple (cokernel (ofLE _ _ (ha i hi))))
-    (b : ℕ → Subobject X) (m : ℕ) (hb : ∀ j, j < m → b j ≤ b (j + 1))
+    (hsa : ∀ i (hi : i < n), CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE _ _ (ha i hi))))
+    (b : ℕ → CategoryTheory.Subobject X) (m : ℕ) (hb : ∀ j, j < m → b j ≤ b (j + 1))
     (hb0 : b 0 = ⊥) (hbm : b m = ⊤)
-    (hsb : ∀ j (hj : j < m), Simple (cokernel (ofLE _ _ (hb j hj)))) :
+    (hsb : ∀ j (hj : j < m), CategoryTheory.Simple (cokernel (CategoryTheory.Subobject.ofLE _ _ (hb j hj)))) :
     n = m ∧ ∃ σ : Fin n ≃ Fin m, ∀ i : Fin n,
-      Nonempty (cokernel (ofLE _ _ (ha i i.isLt)) ≅ cokernel (ofLE _ _ (hb (σ i) (σ i).isLt))) := by
-  let s : CompositionSeries (Subobject X) :=
+      Nonempty (cokernel (CategoryTheory.Subobject.ofLE _ _ (ha i i.isLt)) ≅ cokernel (CategoryTheory.Subobject.ofLE _ _ (hb (σ i) (σ i).isLt))) := by
+  let s : CompositionSeries (CategoryTheory.Subobject X) :=
     { length := n
       toFun := fun i => a i
       step := fun i => by
         have := hsa i i.isLt
         exact covBy_of_simple_cokernel_ofLE (A := a i) (B := a (i + 1)) (ha i i.isLt) }
-  let t : CompositionSeries (Subobject X) :=
+  let t : CompositionSeries (CategoryTheory.Subobject X) :=
     { length := m
       toFun := fun j => b j
       step := fun j => by
@@ -157,3 +159,4 @@ theorem jordan_holder (a : ℕ → Subobject X) (n : ℕ) (ha : ∀ i, i < n →
     cokernelOfLEIsoOfEq _ _ rfl (_root_.sup_eq_right.2 (hb _ (σ i).isLt))⟩
 
 end CategoryTheory.Subobject
+end Stacks

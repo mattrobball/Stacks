@@ -114,17 +114,19 @@ arbitrary set of points are substrate for those and for Stacks 0A4R.
 * [Stacks Project, Tag 0A4R](https://stacks.math.columbia.edu/tag/0A4R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Univ
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- Every section is supported on the whole point set: its support is contained in the
@@ -174,7 +176,7 @@ end Univ
 
 section GlobalSections
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- **The sections with support `Γ_T(X, -)`.** For a set `T` of points of `X`, the functor
@@ -362,7 +364,7 @@ end GlobalSections
 
 section ClosedImmersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **The sections with support `Γ_Z(X, -)` of Stacks 0A4L**, for a closed immersion
@@ -398,7 +400,7 @@ section DerivedSheaves
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z X : AlgebraicSpaces B S hS}
 
 /-- **The derived functor `R H_Z` of Stacks 0A4L**, from the bounded below derived category of
@@ -426,13 +428,13 @@ def higherSectionsWithSupportInClosedSubspace (i : Z ⟶ X)
     (hi : IsClosedImmersion B S hS i.hom) (q : ℤ) :
     Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1} ⥤
       Sheaf (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1} :=
-  (sectionsWithSupportInClosedSubspace B S hS i hi).rightDerivedPlus q
+  (CategoryTheory.Functor.rightDerivedPlus (sectionsWithSupportInClosedSubspace B S hS i hi) q)
 
 end DerivedSheaves
 
 section Usability
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- `H^q_Z(X, F)` is an abelian group, for `X` the algebraic space represented by a scheme over
 -- `S`, `i : Z ⟶ X` a closed immersion and `F` an abelian sheaf on the small étale site of `X`.
@@ -468,3 +470,4 @@ end Usability
 end AlgebraicGeometry.Space
 
 end
+end Stacks

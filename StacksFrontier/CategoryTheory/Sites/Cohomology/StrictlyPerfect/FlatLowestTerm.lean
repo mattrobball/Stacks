@@ -61,7 +61,7 @@ variable {A : Type*} [Category A] [Abelian A]
 
 /-- **The cycles, a term and the next cycles of an acyclic complex form a short exact
 sequence**: `0 ⟶ Z^i ⟶ K^i ⟶ Z^{i+1} ⟶ 0`, as soon as `K` is exact in degree `i + 1`. -/
-theorem HomologicalComplex.shortExact_iCycles_toCycles (K : CochainComplex A ℤ) (i : ℤ)
+theorem _root_.Stacks.HomologicalComplex.shortExact_iCycles_toCycles (K : CochainComplex A ℤ) (i : ℤ)
     (hK : K.ExactAt (i + 1)) :
     (ShortComplex.mk (K.iCycles i) (K.toCycles i (i + 1))
       (by rw [← cancel_mono (K.iCycles (i + 1))]; simp)).ShortExact := by
@@ -83,7 +83,7 @@ variable (p : A → Prop)
 contains the zero objects and satisfies Stacks 03EY (2) — in a short exact sequence whose middle
 and right terms have `p`, so has the left one — then in an acyclic complex which vanishes above
 `b` and has `p` in every degree above `n`, the cycles have `p` in every degree above `n`. -/
-theorem CochainComplex.prop_cycles_of_acyclic
+theorem _root_.Stacks.CochainComplex.prop_cycles_of_acyclic
     (hzero : ∀ X : A, IsZero X → p X)
     (hleft : ∀ S : ShortComplex A, S.ShortExact → p S.X₂ → p S.X₃ → p S.X₁)
     (K : CochainComplex A ℤ) (hK : ∀ i, K.ExactAt i) (n b : ℤ)
@@ -101,7 +101,7 @@ theorem CochainComplex.prop_cycles_of_acyclic
       intro i hni hi
       by_cases h : b + 1 - k ≤ i
       · exact ih i hni h
-      · have hS := HomologicalComplex.shortExact_iCycles_toCycles K i (hK (i + 1))
+      · have hS := Stacks.HomologicalComplex.shortExact_iCycles_toCycles K i (hK (i + 1))
         exact hleft _ hS (hp i hni) (ih (i + 1) (by omega) (by omega))
   intro i hi
   exact key (Int.toNat (b + 1 - i)) i hi (by omega)
@@ -110,7 +110,7 @@ theorem CochainComplex.prop_cycles_of_acyclic
 zero objects, is invariant under isomorphism and satisfies both halves of Stacks 03EY, then in
 an acyclic complex which vanishes above `b` and in degree `n - 2`, and has `p` in degree `n - 1`
 and in every degree above `n`, the term in degree `n` has `p`. -/
-theorem CochainComplex.prop_X_of_acyclic
+theorem _root_.Stacks.CochainComplex.prop_X_of_acyclic
     (hiso : ∀ {X Y : A}, (X ≅ Y) → p X → p Y)
     (hzero : ∀ X : A, IsZero X → p X)
     (hleft : ∀ S : ShortComplex A, S.ShortExact → p S.X₂ → p S.X₃ → p S.X₁)
@@ -120,16 +120,16 @@ theorem CochainComplex.prop_X_of_acyclic
     (hn₁ : p (K.X (n - 1))) (hn₂ : IsZero (K.X (n - 2))) :
     p (K.X n) := by
   have hZ : p (K.cycles (n + 1)) :=
-    CochainComplex.prop_cycles_of_acyclic p hzero hleft K hK n b hb hp (n + 1) (by omega)
+    Stacks.CochainComplex.prop_cycles_of_acyclic p hzero hleft K hK n b hb hp (n + 1) (by omega)
   -- The cycles in degree `n - 1` vanish: they are the image of `K^{n-2} = 0`.
-  have hS₂ := HomologicalComplex.shortExact_iCycles_toCycles K (n - 2) (hK (n - 2 + 1))
+  have hS₂ := Stacks.HomologicalComplex.shortExact_iCycles_toCycles K (n - 2) (hK (n - 2 + 1))
   have hz₁ : IsZero (K.cycles (n - 1)) := by
     have := hS₂.epi_g
     have : IsZero (K.cycles (n - 2 + 1)) :=
       IsZero.of_epi (K.toCycles (n - 2) (n - 2 + 1)) hn₂
     simpa [show n - 2 + 1 = n - 1 by omega] using this
   -- Hence `K^{n-1} ⟶ Z^n` is an isomorphism.
-  have hS₁ := HomologicalComplex.shortExact_iCycles_toCycles K (n - 1) (hK (n - 1 + 1))
+  have hS₁ := Stacks.HomologicalComplex.shortExact_iCycles_toCycles K (n - 1) (hK (n - 1 + 1))
   have hmono : Mono (K.toCycles (n - 1) (n - 1 + 1)) :=
     hS₁.exact.mono_g (hz₁.eq_of_src _ _)
   have : IsIso (K.toCycles (n - 1) (n - 1 + 1)) := by
@@ -137,7 +137,7 @@ theorem CochainComplex.prop_X_of_acyclic
     exact isIso_of_mono_of_epi _
   have hZn : p (K.cycles (n - 1 + 1)) := hiso (asIso (K.toCycles (n - 1) (n - 1 + 1))) hn₁
   have hZn' : p (K.cycles n) := by simpa [show n - 1 + 1 = n by omega] using hZn
-  exact hmid _ (HomologicalComplex.shortExact_iCycles_toCycles K n (hK (n + 1))) hZn' hZ
+  exact hmid _ (Stacks.HomologicalComplex.shortExact_iCycles_toCycles K n (hK (n + 1))) hZn' hZ
 
 end Abstract
 

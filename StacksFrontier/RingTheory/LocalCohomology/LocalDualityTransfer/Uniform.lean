@@ -26,6 +26,7 @@ are `Extʲ(IᵐM, ω) → Extʲ(IᵏM, ω)` and `S` is the completion of a local
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u v w x
@@ -35,6 +36,7 @@ variable {P Q Q' P₀ : Type w} [AddCommGroup P] [Module R P] [AddCommGroup Q] [
   [AddCommGroup Q'] [Module R Q'] [AddCommGroup P₀] [Module R P₀]
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 /-- The factorization `P → P / ker φ ↪ Q` of a linear map. -/
 private theorem eq_kerLift_comp (φ : P →ₗ[R] Q) :
@@ -124,3 +126,4 @@ theorem Module.exists_ker_stable [IsNoetherian R P] {Qf : ℕ → Type w}
   refine ⟨m + n, by omega, fun k hk ↦ ?_⟩
   obtain ⟨d, rfl⟩ : ∃ d, k = m + d := ⟨k - m, by omega⟩
   exact (hn d (by omega)).symm
+end Stacks

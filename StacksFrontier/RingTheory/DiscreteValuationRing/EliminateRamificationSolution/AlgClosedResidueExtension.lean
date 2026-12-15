@@ -127,8 +127,8 @@ universe uA uB uK uL v uK₁ uL₁ uA₁ uB₁
 
 namespace Stacks.EliminateRamification
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- The scalar action of a commutative ring on its localization at a prime, named so that it can
 be supplied directly instead of being searched for. -/
@@ -170,8 +170,8 @@ abbrev EppTheorem : Prop :=
           max uL uK, uK, max uL uK} A B K L K₁,
         D.IsWeakSolution
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 /-- A Noetherian integral algebra over a ring with finite spectrum has finite spectrum. -/
 theorem finite_primeSpectrum_of_isIntegral_of_isNoetherianRing

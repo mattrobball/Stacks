@@ -176,7 +176,7 @@ global-sections functor. This reuses `CategoryTheory.Functor.additive_rightDeriv
 as an explicit term so that no search for it is launched at the scheme spelling. -/
 theorem additive_Hfunctor (U : X.Opens) (p : ℕ) :
     (Hfunctor X.ringCatSheaf U p).Additive :=
-  Functor.additive_rightDerived (secF X.ringCatSheaf U) p
+  CategoryTheory.Functor.additive_rightDerived (secF X.ringCatSheaf U) p
 
 /-- The twist `ℱ ⊗ ℒ^{⊗ j}`, the coefficients of the degree-`j` homogeneous component of
 `H^p_*(U, ℒ, ℱ)`. -/

@@ -29,7 +29,8 @@ every sufficiently high finite level (`Crystalline.exists_forall_le_levelEnvelop
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -657,3 +658,4 @@ public theorem exists_levelEnvelope_hom
 end Generators
 
 end Crystalline
+end Stacks

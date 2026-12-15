@@ -50,7 +50,7 @@ variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contai
 
 /-- The projection written directly in terms of the `f`-map description of the hom-sets. -/
 private noncomputable def rawProjection :
-    Object B S hS ⥤ BigFppfOver B S hS where
+    Object B S hS ⥤ AlgebraicGeometry.BigFppfOver B S hS where
   obj A := A.base
   map m := (homEquivFMap m).1
   map_id A := congrArg Sigma.fst (homEquivFMap_id A)
@@ -60,16 +60,16 @@ private lemma rawProjection_eq :
     projection (B := B) (S := S) (hS := hS) = rawProjection :=
   CategoryTheory.Functor.ext projection_obj (fun _ _ m => projection_map m)
 
-private abbrev modulesOn (U : BigFppfOver B S hS) :=
+private abbrev modulesOn (U : AlgebraicGeometry.BigFppfOver B S hS) :=
   (SheafOfModules.isQuasicoherent
-    ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory
+    ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory
 
-private abbrev ofModule {U : BigFppfOver B S hS} (M : modulesOn U) :
+private abbrev ofModule {U : AlgebraicGeometry.BigFppfOver B S hS} (M : modulesOn U) :
     rawProjection.Fiber U := ⟨⟨U, M.obj, M.property⟩, rfl⟩
 
-private abbrev schemeFunctor := BigFppfOver.toScheme B S hS
+private abbrev schemeFunctor := AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
-private noncomputable def modulePullback {U V : BigFppfOver B S hS} (f : V ⟶ U) :
+private noncomputable def modulePullback {U V : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) :
     modulesOn U ⥤ modulesOn V :=
   ObjectProperty.lift _ ((SheafOfModules.isQuasicoherent (schemeFunctor.obj U).ringCatSheaf).ι ⋙
     Scheme.Modules.pullback (schemeFunctor.map f)) (fun M =>
@@ -77,14 +77,14 @@ private noncomputable def modulePullback {U V : BigFppfOver B S hS} (f : V ⟶ U
         (schemeFunctor.map f).toLRSHom.toShHom M.obj M.property)
 
 /-- The unit of the pullback–pushforward adjunction, read as an `f`-map. -/
-private noncomputable def moduleCartesianMap {U V : BigFppfOver B S hS}
+private noncomputable def moduleCartesianMap {U V : AlgebraicGeometry.BigFppfOver B S hS}
     (f : V ⟶ U) (M : modulesOn U) :
     (ofModule ((modulePullback f).obj M)).val ⟶ (ofModule M).val :=
   homEquivFMap.symm ⟨f, (Scheme.Modules.pullbackPushforwardAdjunction
     (schemeFunctor.map f)).unit.app M.obj⟩
 
 private lemma moduleCartesianMap_isStronglyCartesian
-    {U V : BigFppfOver B S hS} (f : V ⟶ U) (M : modulesOn U) :
+    {U V : AlgebraicGeometry.BigFppfOver B S hS} (f : V ⟶ U) (M : modulesOn U) :
     rawProjection.IsStronglyCartesian f (moduleCartesianMap f M) := by
   let m := moduleCartesianMap f M
   have h : (projection (B := B) (S := S) (hS := hS)).IsStronglyCartesian

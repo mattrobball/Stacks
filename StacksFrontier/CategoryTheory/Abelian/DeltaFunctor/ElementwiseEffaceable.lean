@@ -44,20 +44,22 @@ effacement along a morphism.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe w v u u'
 
 namespace CategoryTheory.DeltaFunctor
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {A : Type u} [Category.{v} A] [Abelian A] {R : Type u'} [Ring R]
+variable {A : Type u} [CategoryTheory.Category.{v} A] [CategoryTheory.Abelian A] {R : Type u'} [Ring R]
 
 /-- A δ-functor with values in `R`-modules is **elementwise effaceable** if every class
 `x ∈ Fⁿ⁺¹(X)` is killed by some monomorphism `ι : X ⟶ I`, i.e. `Fⁿ⁺¹(ι)(x) = 0`. -/
 class ElementwiseEffaceable (F : DeltaFunctor A (ModuleCat.{w} R)) : Prop where
   /-- Every class in positive degree is killed by a monomorphism. -/
   exists_mono {X : A} {n : ℕ} (x : (F.functor (n + 1)).obj X) :
-    ∃ (I : A) (ι : X ⟶ I), Mono ι ∧ (F.functor (n + 1)).map ι x = 0
+    ∃ (I : A) (ι : X ⟶ I), CategoryTheory.Mono ι ∧ (F.functor (n + 1)).map ι x = 0
 
 namespace ElementwiseEffaceable
 
@@ -65,49 +67,49 @@ variable {F G : DeltaFunctor A (ModuleCat.{w} R)}
 
 /-- The short exact sequence `X → I → I/X` of a monomorphism. An `abbrev`, so that its terms are
 reducibly `X`, `I` and `cokernel ι`. -/
-abbrev effSeq {X I : A} (ι : X ⟶ I) : ShortComplex A :=
-  ShortComplex.mk ι (cokernel.π ι) (cokernel.condition ι)
+abbrev effSeq {X I : A} (ι : X ⟶ I) : CategoryTheory.ShortComplex A :=
+  CategoryTheory.ShortComplex.mk ι (cokernel.π ι) (cokernel.condition ι)
 
 /-- The sequence `X → I → I/X` of a monomorphism is short exact. -/
-lemma shortExact_effSeq {X I : A} (ι : X ⟶ I) [Mono ι] : (effSeq ι).ShortExact :=
-  ShortComplex.ShortExact.mk' (ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel ι))
+lemma shortExact_effSeq {X I : A} (ι : X ⟶ I) [CategoryTheory.Mono ι] : (effSeq ι).ShortExact :=
+  CategoryTheory.ShortComplex.ShortExact.mk' (CategoryTheory.ShortComplex.exact_of_g_is_cokernel _ (cokernelIsCokernel ι))
     inferInstance inferInstance
 
 /-- A class killed by the first map of a short exact sequence is a connecting image. -/
-lemma exists_δ_eq {S : ShortComplex A} (hS : S.ShortExact) {n : ℕ}
+lemma exists_δ_eq {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) {n : ℕ}
     (x : (F.functor (n + 1)).obj S.X₁) (hx : (F.functor (n + 1)).map S.f x = 0) :
     ∃ y, F.δ hS n y = x :=
-  (ShortComplex.moduleCat_exact_iff _).1 (F.exact_δ₂ hS n) x hx
+  (CategoryTheory.ShortComplex.moduleCat_exact_iff _).1 (F.exact_δ₂ hS n) x hx
 
 /-- A connecting image is killed by the first map of the short exact sequence. -/
-lemma map_f_δ {S : ShortComplex A} (hS : S.ShortExact) {n : ℕ} (y : (F.functor n).obj S.X₃) :
+lemma map_f_δ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) {n : ℕ} (y : (F.functor n).obj S.X₃) :
     (F.functor (n + 1)).map S.f (F.δ hS n y) = 0 := by
-  rw [← ConcreteCategory.comp_apply, F.δ_map_f]
+  rw [← CategoryTheory.ConcreteCategory.comp_apply, F.δ_map_f]
   rfl
 
 /-- The connecting morphism commutes with a morphism of short exact sequences, on elements. -/
-private lemma δ_map_τ₃_apply (H : DeltaFunctor A (ModuleCat.{w} R)) {S T : ShortComplex A}
+private lemma δ_map_τ₃_apply (H : DeltaFunctor A (ModuleCat.{w} R)) {S T : CategoryTheory.ShortComplex A}
     (hS : S.ShortExact) (hT : T.ShortExact) (φ : S ⟶ T) (n : ℕ) (y : (H.functor n).obj S.X₃) :
     H.δ hT n ((H.functor n).map φ.τ₃ y) = (H.functor (n + 1)).map φ.τ₁ (H.δ hS n y) :=
-  ConcreteCategory.congr_hom (H.δ_naturality hS hT φ n) y
+  CategoryTheory.ConcreteCategory.congr_hom (H.δ_naturality hS hT φ n) y
 
 variable {n : ℕ} (η : F.functor n ⟶ G.functor n)
 
 /-- Naturality of `η` on elements. -/
 private lemma app_map_apply {X Y : A} (f : X ⟶ Y) (x : (F.functor n).obj X) :
     η.app Y ((F.functor n).map f x) = (G.functor n).map f (η.app X x) :=
-  ConcreteCategory.congr_hom (η.naturality f) x
+  CategoryTheory.ConcreteCategory.congr_hom (η.naturality f) x
 
 /-- The value `δ_G(η y)` depends only on `δ_F(y)`. -/
-lemma δ_eq_δ_of_δ_eq_same {S : ShortComplex A} (hS : S.ShortExact)
+lemma δ_eq_δ_of_δ_eq_same {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact)
     {y y' : (F.functor n).obj S.X₃} (h : F.δ hS n y = F.δ hS n y') :
     G.δ hS n (η.app S.X₃ y) = G.δ hS n (η.app S.X₃ y') := by
   have h' : F.δ hS n (y - y') = 0 := by rw [map_sub, h, sub_self]
-  obtain ⟨z, hz⟩ := (ShortComplex.moduleCat_exact_iff _).1 (F.exact_δ₁ hS n) _ h'
+  obtain ⟨z, hz⟩ := (CategoryTheory.ShortComplex.moduleCat_exact_iff _).1 (F.exact_δ₁ hS n) _ h'
   have hzero : (F.functor n).map S.g ≫ η.app S.X₃ ≫ G.δ hS n = 0 := by
-    rw [← Category.assoc, η.naturality, Category.assoc, G.map_g_δ, Limits.comp_zero]
-  have := ConcreteCategory.congr_hom hzero z
-  rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at this
+    rw [← CategoryTheory.Category.assoc, η.naturality, CategoryTheory.Category.assoc, G.map_g_δ, comp_zero]
+  have := CategoryTheory.ConcreteCategory.congr_hom hzero z
+  rw [CategoryTheory.ConcreteCategory.comp_apply, CategoryTheory.ConcreteCategory.comp_apply] at this
   change (F.functor n).map S.g z = y - y' at hz
   rw [hz, map_sub, map_sub] at this
   exact sub_eq_zero.1 (this.trans (by rfl))
@@ -117,7 +119,7 @@ lemma map_biprodLift_eq_zero {X Y Z : A} (a : X ⟶ Y) (b : X ⟶ Z) {m : ℕ}
     (x : (F.functor m).obj X) (ha : (F.functor m).map a x = 0) (hb : (F.functor m).map b x = 0) :
     (F.functor m).map (biprod.lift a b) x = 0 := by
   have := F.additive m
-  rw [biprod.lift_eq, Functor.map_add, Functor.map_comp, Functor.map_comp]
+  rw [biprod.lift_eq, CategoryTheory.Functor.map_add, CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp]
   change ((F.functor m).map a ≫ (F.functor m).map biprod.inl).hom x +
     ((F.functor m).map b ≫ (F.functor m).map biprod.inr).hom x = 0
   rw [ModuleCat.hom_comp, ModuleCat.hom_comp, LinearMap.comp_apply, LinearMap.comp_apply]
@@ -129,26 +131,26 @@ lemma map_biprodLift_eq_zero {X Y Z : A} (a : X ⟶ Y) (b : X ⟶ Z) {m : ℕ}
 monomorphism `ι` out of `S.X₁`, when the same class lies in both connecting images.  This is the
 core of the independence of all choices: both are dominated by the cokernel sequence of
 `biprod.lift S.f ι`. -/
-lemma δ_eq_δ_of_δ_eq {S : ShortComplex A} (hS : S.ShortExact) {I : A} (ι : S.X₁ ⟶ I) [Mono ι]
+lemma δ_eq_δ_of_δ_eq {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) {I : A} (ι : S.X₁ ⟶ I) [CategoryTheory.Mono ι]
     {y : (F.functor n).obj S.X₃} {y' : (F.functor n).obj (cokernel ι)}
     (h : F.δ hS n y = F.δ (shortExact_effSeq ι) n y') :
     G.δ hS n (η.app S.X₃ y) = G.δ (shortExact_effSeq ι) n (η.app _ y') := by
   have := hS.mono_f
   let k : S.X₁ ⟶ S.X₂ ⊞ I := biprod.lift S.f ι
-  have : Mono k := mono_of_mono_fac (biprod.lift_fst S.f ι)
+  have : CategoryTheory.Mono k := CategoryTheory.mono_of_mono_fac (biprod.lift_fst S.f ι)
   have hT := shortExact_effSeq k
   -- The two morphisms of short exact sequences out of the cokernel sequence of `k`.
   let φ : effSeq k ⟶ S :=
     { τ₁ := 𝟙 _
       τ₂ := biprod.fst
-      τ₃ := cokernel.desc k (biprod.fst ≫ S.g) (by rw [← Category.assoc, biprod.lift_fst, S.zero])
+      τ₃ := cokernel.desc k (biprod.fst ≫ S.g) (by rw [← CategoryTheory.Category.assoc, biprod.lift_fst, S.zero])
       comm₁₂ := by simp [k]
       comm₂₃ := by simp }
   let φ' : effSeq k ⟶ effSeq ι :=
     { τ₁ := 𝟙 _
       τ₂ := biprod.snd
       τ₃ := cokernel.desc k (biprod.snd ≫ cokernel.π ι)
-        (by rw [← Category.assoc, biprod.lift_snd, cokernel.condition])
+        (by rw [← CategoryTheory.Category.assoc, biprod.lift_snd, cokernel.condition])
       comm₁₂ := by simp [k]
       comm₂₃ := by simp }
   -- The class is a connecting image for the cokernel sequence of `k`.
@@ -173,7 +175,7 @@ variable [F.ElementwiseEffaceable]
 
 /-- A class `x` is the connecting image of a class on the cokernel of a monomorphism. -/
 lemma exists_mono_δ_eq (X : A) (x : (F.functor (n + 1)).obj X) :
-    ∃ (I : A) (ι : X ⟶ I) (_ : Mono ι) (y : (F.functor n).obj (cokernel ι)),
+    ∃ (I : A) (ι : X ⟶ I) (_ : CategoryTheory.Mono ι) (y : (F.functor n).obj (cokernel ι)),
       F.δ (shortExact_effSeq ι) n y = x := by
   obtain ⟨I, ι, hι, hx⟩ := ElementwiseEffaceable.exists_mono (F := F) x
   obtain ⟨y, hy⟩ := exists_δ_eq (shortExact_effSeq ι) x hx
@@ -182,7 +184,7 @@ lemma exists_mono_δ_eq (X : A) (x : (F.functor (n + 1)).obj X) :
 /-- Two classes are connecting images of classes on the cokernel of one monomorphism: kill the
 first, then kill the image of the second. -/
 lemma exists_mono_δ_eq_δ_eq (X : A) (x x' : (F.functor (n + 1)).obj X) :
-    ∃ (I : A) (ι : X ⟶ I) (_ : Mono ι) (y y' : (F.functor n).obj (cokernel ι)),
+    ∃ (I : A) (ι : X ⟶ I) (_ : CategoryTheory.Mono ι) (y y' : (F.functor n).obj (cokernel ι)),
       F.δ (shortExact_effSeq ι) n y = x ∧
         F.δ (shortExact_effSeq ι) n y' = x' := by
   obtain ⟨I₁, ι₁, hι₁, hx⟩ := ElementwiseEffaceable.exists_mono (F := F) x
@@ -191,10 +193,10 @@ lemma exists_mono_δ_eq_δ_eq (X : A) (x x' : (F.functor (n + 1)).obj X) :
   have hι := shortExact_effSeq (ι₁ ≫ ι₂)
   obtain ⟨y, hy⟩ := exists_δ_eq hι x (by
     change ((F.functor (n + 1)).map (ι₁ ≫ ι₂)) x = 0
-    rw [Functor.map_comp, ConcreteCategory.comp_apply, hx, map_zero])
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.ConcreteCategory.comp_apply, hx, map_zero])
   obtain ⟨y', hy'⟩ := exists_δ_eq hι x' (by
     change ((F.functor (n + 1)).map (ι₁ ≫ ι₂)) x' = 0
-    rw [Functor.map_comp, ConcreteCategory.comp_apply, hx'])
+    rw [CategoryTheory.Functor.map_comp, CategoryTheory.ConcreteCategory.comp_apply, hx'])
   exact ⟨I₂, ι₁ ≫ ι₂, inferInstance, y, y', hy, hy'⟩
 
 /-- The extension of `η` to degree `n + 1`, as a function on classes: `δ_F(y) ↦ δ_G(η y)` for the
@@ -207,7 +209,7 @@ def liftFun (X : A) (x : (F.functor (n + 1)).obj X) : (G.functor (n + 1)).obj X 
 
 /-- The characterising property of `liftFun`: it sends `δ_F(y)` to `δ_G(η y)`, for every short
 exact sequence. -/
-lemma liftFun_δ {S : ShortComplex A} (hS : S.ShortExact) (y : (F.functor n).obj S.X₃) :
+lemma liftFun_δ {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) (y : (F.functor n).obj S.X₃) :
     liftFun η S.X₁ (F.δ hS n y) = G.δ hS n (η.app S.X₃ y) := by
   have h := exists_mono_δ_eq S.X₁ (F.δ hS n y)
   have := h.choose_spec.choose_spec.choose
@@ -260,7 +262,7 @@ lemma liftNatTrans_app_apply (X : A) (x : (F.functor (n + 1)).obj X) :
   rfl
 
 /-- The extension is compatible with the connecting morphisms. -/
-lemma δ_comp_liftNatTrans {S : ShortComplex A} (hS : S.ShortExact) :
+lemma δ_comp_liftNatTrans {S : CategoryTheory.ShortComplex A} (hS : S.ShortExact) :
     η.app S.X₃ ≫ G.δ hS n = F.δ hS n ≫ (liftNatTrans η).app S.X₁ := by
   ext y
   exact (liftFun_δ η hS y).symm
@@ -292,7 +294,8 @@ theorem isUniversal_of_elementwiseEffaceable (F : DeltaFunctor A (ModuleCat.{w} 
       ext X x
       obtain ⟨I, ι, hι, y, rfl⟩ := ElementwiseEffaceable.exists_mono_δ_eq X x
       have hS := ElementwiseEffaceable.shortExact_effSeq ι
-      rw [← ConcreteCategory.comp_apply, ← γ.comm hS n, ← ConcreteCategory.comp_apply,
+      rw [← CategoryTheory.ConcreteCategory.comp_apply, ← γ.comm hS n, ← CategoryTheory.ConcreteCategory.comp_apply,
         ← (ElementwiseEffaceable.liftHom t).comm hS n, ih]
 
 end CategoryTheory.DeltaFunctor
+end Stacks

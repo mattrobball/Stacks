@@ -254,13 +254,13 @@ isomorphism, by the proper base change theorem for `f` along `i`. -/
 theorem isIso_smallEtaleInverseImage_map_pullbackSnd_gluingObj
     (x : (smallEtaleInverseImage.{u, 0} j) ⊡ (smallEtaleInverseImage.{u, 0} g)) :
     IsIso ((smallEtaleInverseImage.{u, 0} i).map (pullback.snd
-      (gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+      (CategoryTheory.Limits.CategoricalPullback.gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
         (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
         (smallEtaleInverseImageAdjunction.{u, 0} g) x)
-      (gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x))) := by
+      (CategoryTheory.Limits.CategoricalPullback.gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x))) := by
   have := isIso_mateEquiv_smallEtaleInverseImageCommSqIso_inv_of_isProper j g f i sq
   have := isIso_smallEtaleInverseImageAdjunction_counit i
-  exact isIso_map_pullbackSnd_gluingObj (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+  exact CategoryTheory.Limits.CategoricalPullback.isIso_map_pullbackSnd_gluingObj (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
     (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
     (smallEtaleInverseImageAdjunction.{u, 0} g) x
 
@@ -306,23 +306,23 @@ to an isomorphism, the direct images from `Z` restricting to the singleton sheaf
 theorem isIso_smallEtaleInverseImage_map_pullbackFst_gluingObj
     (x : (smallEtaleInverseImage.{u, 0} j) ⊡ (smallEtaleInverseImage.{u, 0} g)) :
     IsIso ((smallEtaleInverseImage.{u, 0} (openComplement i).ι).map (pullback.fst
-      (gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+      (CategoryTheory.Limits.CategoricalPullback.gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
         (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
         (smallEtaleInverseImageAdjunction.{u, 0} g) x)
-      (gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x))) := by
+      (CategoryTheory.Limits.CategoricalPullback.gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x))) := by
   have hT : ∀ y : Sheaf (smallEtaleTopology Z) (Type (u + 1)),
       IsTerminal ((smallEtaleInverseImage.{u, 0} (openComplement i).ι).obj
         (((smallEtaleBaseChange i).sheafPushforwardContinuous (Type (u + 1))
           (smallEtaleTopology X) (smallEtaleTopology Z)).obj y)) := fun y ↦
     ((smallEtalePushforward_essImage_iff.{u, 0} i _).1 (Functor.obj_mem_essImage _ y)).some
   have : IsIso ((smallEtaleInverseImage.{u, 0} (openComplement i).ι).map
-      (gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x)) :=
+      (CategoryTheory.Limits.CategoricalPullback.gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x)) :=
     isIso_of_isTerminal (hT _) (hT _) _
   have := hasPullback_of_preservesPullback (smallEtaleInverseImage.{u, 0} (openComplement i).ι)
-    (gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+    (CategoryTheory.Limits.CategoricalPullback.gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
       (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
       (smallEtaleInverseImageAdjunction.{u, 0} g) x)
-    (gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x)
+    (CategoryTheory.Limits.CategoricalPullback.gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x)
   rw [← PreservesPullback.iso_hom_fst]
   infer_instance
 
@@ -393,10 +393,10 @@ out of the glued sheaf followed by the counit of `f⁻¹ ⊣ f_*`, is an isomorp
 theorem isIso_smallEtaleSheafGluing_counit_fst
     (x : (smallEtaleInverseImage.{u, 0} j) ⊡ (smallEtaleInverseImage.{u, 0} g)) :
     IsIso ((smallEtaleInverseImage.{u, 0} f).map (pullback.fst
-      (gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+      (CategoryTheory.Limits.CategoricalPullback.gluingFst (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
         (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
         (smallEtaleInverseImageAdjunction.{u, 0} g) x)
-      (gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x)) ≫
+      (CategoryTheory.Limits.CategoricalPullback.gluingSnd _ (smallEtaleInverseImageAdjunction.{u, 0} g) x)) ≫
         (smallEtaleInverseImageAdjunction.{u, 0} f).counit.app x.fst) := by
   have := isIso_smallEtaleInverseImageAdjunction_counit i
   have hsq : IsPullback (f ⁻¹ᵁ openComplement i).ι (f ∣_ openComplement i) f
@@ -404,7 +404,7 @@ theorem isIso_smallEtaleSheafGluing_counit_fst
   refine isIso_of_isIso_smallEtaleInverseImage_of_union.{u, 0} j (f ⁻¹ᵁ openComplement i).ι
     (range_union_range_preimage_openComplement f i j g sq) _ ?_ ?_
   · have hA := isIso_smallEtaleInverseImage_map_pullbackSnd_gluingObj f i j g sq x
-    have hw := gluing_counit_w (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+    have hw := CategoryTheory.Limits.CategoricalPullback.gluing_counit_w (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
       (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
       (smallEtaleInverseImageAdjunction.{u, 0} g) x
     have h2 := IsIso.comp_isIso' hA
@@ -422,7 +422,7 @@ theorem isIso_smallEtaleSheafGluing_counit_fst
 isomorphism given by the second projection, and over `X ∖ Z` its first component is the unit of
 `f⁻¹ ⊣ f_*`, which is invertible there. -/
 theorem isIso_smallEtaleSheafGluingUnit (F : Sheaf (smallEtaleTopology X) (Type (u + 1))) :
-    IsIso (gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+    IsIso (CategoryTheory.Limits.CategoricalPullback.gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
       (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
       (smallEtaleInverseImageAdjunction.{u, 0} g) F) := by
   have := isIso_smallEtaleInverseImageAdjunction_counit i
@@ -434,13 +434,13 @@ theorem isIso_smallEtaleSheafGluingUnit (F : Sheaf (smallEtaleTopology X) (Type 
       (NatIso.isIso_app_of_isIso (smallEtaleInverseImageAdjunction.{u, 0} i).counit
         ((smallEtaleSheafToCategoricalPullback.{u, 0} f i j g sq.w).obj F).snd)
     have htri : (smallEtaleInverseImage.{u, 0} i).map
-        (gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+        (CategoryTheory.Limits.CategoricalPullback.gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
           (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
           (smallEtaleInverseImageAdjunction.{u, 0} g) F) ≫
         ((smallEtaleInverseImage.{u, 0} i).map (pullback.snd _ _) ≫
           (smallEtaleInverseImageAdjunction.{u, 0} i).counit.app
             ((smallEtaleSheafToCategoricalPullback.{u, 0} f i j g sq.w).obj F).snd) = 𝟙 _ := by
-      rw [← Category.assoc, ← Functor.map_comp, gluingUnit_snd]
+      rw [← Category.assoc, ← Functor.map_comp, CategoryTheory.Limits.CategoricalPullback.gluingUnit_snd]
       exact (smallEtaleInverseImageAdjunction.{u, 0} i).left_triangle_components F
     exact ⟨⟨_, htri, by
       rw [@IsIso.eq_inv_of_inv_hom_id _ _ _ _ _ hφ _ htri]
@@ -449,16 +449,16 @@ theorem isIso_smallEtaleSheafGluingUnit (F : Sheaf (smallEtaleTopology X) (Type 
       ((smallEtaleSheafToCategoricalPullback.{u, 0} f i j g sq.w).obj F)
     have hD := isIso_smallEtaleInverseImage_map_unit_openComplement f i F
     have hfac : (smallEtaleInverseImage.{u, 0} (openComplement i).ι).map
-        (gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+        (CategoryTheory.Limits.CategoricalPullback.gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
           (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
           (smallEtaleInverseImageAdjunction.{u, 0} g) F) ≫
           (smallEtaleInverseImage.{u, 0} (openComplement i).ι).map (pullback.fst _ _) =
             (smallEtaleInverseImage.{u, 0} (openComplement i).ι).map
               ((smallEtaleInverseImageAdjunction.{u, 0} f).unit.app F) := by
-      rw [← Functor.map_comp, gluingUnit_fst]
+      rw [← Functor.map_comp, CategoryTheory.Limits.CategoricalPullback.gluingUnit_fst]
       rfl
     have : IsIso ((smallEtaleInverseImage.{u, 0} (openComplement i).ι).map
-        (gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
+        (CategoryTheory.Limits.CategoricalPullback.gluingUnit (smallEtaleSheafCatCommSqOver.{u, 0} f i j g sq.w)
           (smallEtaleInverseImageAdjunction.{u, 0} f) (smallEtaleInverseImageAdjunction.{u, 0} i)
           (smallEtaleInverseImageAdjunction.{u, 0} g) F) ≫
           (smallEtaleInverseImage.{u, 0} (openComplement i).ι).map (pullback.fst _ _)) := by
@@ -479,7 +479,7 @@ theorem isEquivalence_smallEtaleSheafToCategoricalPullback (U : X.Opens)
     (smallEtaleSheafToCategoricalPullback.{u, 0} f i j g sq.w).IsEquivalence := by
   obtain rfl : U = openComplement i := TopologicalSpace.Opens.ext hU
   have := isIso_smallEtaleInverseImageAdjunction_counit i
-  exact isEquivalence_toFunctorToCategoricalPullback_of_isIso _ _ _ _
+  exact CategoryTheory.Limits.CategoricalPullback.isEquivalence_toFunctorToCategoricalPullback_of_isIso _ _ _ _
     (isIso_smallEtaleSheafGluingUnit f i j g sq) (isIso_smallEtaleSheafGluing_counit_fst f i j g sq)
     (fun x ↦ IsIso.comp_isIso' (isIso_smallEtaleInverseImage_map_pullbackSnd_gluingObj f i j g sq x)
       (NatIso.isIso_app_of_isIso _ _))

@@ -48,14 +48,14 @@ comparison `Lg^*K ⟶ g^*K` (`derivedUnit_app_Q`).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules extendScalarsFSharp fSharpCommRing)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat hasResolutions_isKFlat)
-open Deformation.ToposThickening.InverseImageExtension (invImage baseIso
+open _root_.Stacks.Deformation.ToposThickening.InverseImageExtension (invImage baseIso
   comp_fSharpInverseImage_eq)
-open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u v' u' w'
 
@@ -81,7 +81,7 @@ variable (g : RingedToposHom Y X)
 
 /-- **The inverse image on derived categories** `g⁻¹ : D(𝒪_𝒞) ⥤ D(g⁻¹𝒪_𝒞)`, induced by the
 exact inverse image of sheaves of modules. -/
-abbrev invImageDerived :
+abbrev _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
         g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
@@ -90,88 +90,88 @@ abbrev invImageDerived :
 /-- **The restriction of scalars along `g^♯` on derived categories**
 `D(𝒪_𝒟) ⥤ D(g⁻¹𝒪_𝒞)`, induced by the exact right adjoint `restrictAlong g` of
 `extendRestrictAdjunction g`. -/
-abbrev restrictDerived :
+abbrev _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived :
     DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⥤
       DerivedCategory (SheafOfModules.{u} (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
         g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
-  (restrictAlong g).mapDerivedCategory
+  (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictAlong g).mapDerivedCategory
 
 /-- The restriction of scalars along `g^♯` on complexes, `C(𝒪_𝒟) ⥤ C(g⁻¹𝒪_𝒞)`, its source
 and target spelled as those of `Lg^*` and of the inverse image. -/
-abbrev restrictComplex :
+abbrev _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictComplex :
     CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ ⥤
       CochainComplex (SheafOfModules.{u} (Stacks.Sheaves.ToposPushforward.inverseImageRingSheaf
         g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) ℤ :=
-  (restrictAlong g).mapHomologicalComplex (ComplexShape.up ℤ)
+  (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictAlong g).mapHomologicalComplex (ComplexShape.up ℤ)
 
 /-- `restrictDerived g` is induced by `restrictComplex g`:
 `Q ⋙ restrictDerived g ≅ restrictComplex g ⋙ Q` (`Functor.mapDerivedCategoryFactors`). -/
-def restrictDerivedFactors :
-    DerivedCategory.Q ⋙ restrictDerived g ≅ restrictComplex g ⋙ DerivedCategory.Q :=
-  (restrictAlong g).mapDerivedCategoryFactors
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerivedFactors :
+    DerivedCategory.Q ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g ≅ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictComplex g ⋙ DerivedCategory.Q :=
+  (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictAlong g).mapDerivedCategoryFactors
 
 /-! ### The degreewise unit -/
 
 /-- **The degreewise unit `g⁻¹K ⟶ g^*K`** on a complex `K` of `𝒪_𝒞`-modules, read over
 `g⁻¹𝒪_𝒞`: in each degree the unit `g⁻¹Kⁱ ⟶ 𝒪_𝒟 ⊗_{g⁻¹𝒪_𝒞} g⁻¹Kⁱ` of
 `extendRestrictAdjunction g`. -/
-def pullbackUnitComplex
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitComplex
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     ((inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K ⟶
-      (restrictComplex g).obj
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictComplex g).obj
         ((g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) where
-  f i := (extendRestrictAdjunction g).unit.app
+  f i := (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.extendRestrictAdjunction g).unit.app
     ((inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj (K.X i))
-  comm' i j _ := ((extendRestrictAdjunction g).unit.naturality
+  comm' i j _ := ((Stacks.Deformation.ToposThickening.LiftingMorphismDerived.extendRestrictAdjunction g).unit.naturality
     ((inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map
       (K.d i j))).symm
 
 /-- The degreewise unit, as a natural transformation of functors on complexes. -/
-def pullbackUnitNat :
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitNat :
     (inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex
         (ComplexShape.up ℤ) ⟶
       g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-        restrictComplex g where
-  app K := pullbackUnitComplex g K
+        Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictComplex g where
+  app K := Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitComplex g K
   naturality _ _ φ := HomologicalComplex.hom_ext _ _ fun i ↦
-    (extendRestrictAdjunction g).unit.naturality
+    (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.extendRestrictAdjunction g).unit.naturality
       ((inverseImageModules g.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map (φ.f i))
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The degreewise unit is natural in the complex. -/
-theorem pullbackUnitComplex_naturality
+theorem _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitComplex_naturality
     {K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ}
     (φ : K ⟶ L) :
     ((inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).map φ ≫ pullbackUnitComplex g L =
-      pullbackUnitComplex g K ≫
-        (restrictComplex g).map
+        (ComplexShape.up ℤ)).map φ ≫ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitComplex g L =
+      Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitComplex g K ≫
+        (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictComplex g).map
           ((g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex
             (ComplexShape.up ℤ)).map φ) :=
-  (pullbackUnitNat g).naturality φ
+  (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitNat g).naturality φ
 
 /-! ### `Lg^*` read over `g⁻¹𝒪_𝒞` -/
 
 /-- The derived pullback `Lg^*`, followed by restriction of scalars along `g^♯`, is a left
 derived functor of degreewise pullback followed by restriction of scalars: `Lg^*` is computed by
 K-flat resolutions (Stacks 06YS, 06YY), so it is absolute. -/
-instance isLeftDerivedFunctor_derivedPullback_comp_restrictDerived :
-    (derivedPullback g ⋙ restrictDerived g).IsLeftDerivedFunctor
-      ((Functor.associator DerivedCategory.Qh (derivedPullback g) (restrictDerived g)).inv ≫
-        Functor.whiskerRight (derivedPullbackComparison g) (restrictDerived g))
+instance _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.isLeftDerivedFunctor_derivedPullback_comp_restrictDerived :
+    (derivedPullback g ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g).IsLeftDerivedFunctor
+      ((Functor.associator DerivedCategory.Qh (derivedPullback g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g)).inv ≫
+        Functor.whiskerRight (derivedPullbackComparison g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g))
       (quasiIsoTarget (Y := X)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions _ (IsKFlat (Y := X))
+  Stacks.CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_comp_of_resolutions _ (IsKFlat (Y := X))
     (fun M ↦ hasResolutions_isKFlat (Y := X) M) (pullbackOnHomotopy g)
     (fun s hs hM hN ↦ pullbackInvertsQuasiIso_isKFlat g s hs hM hN) DerivedCategory.Qh _ _ _
 
 /-- The degreewise pullback on the homotopy category, followed by localization, read on
 complexes: it is degreewise pullback followed by `Q`. -/
-def pullbackOnHomotopyQuotientIso :
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackOnHomotopyQuotientIso :
     HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ pullbackOnHomotopy g ≅
       g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ) ⋙
         DerivedCategory.Q :=
@@ -183,19 +183,19 @@ def pullbackOnHomotopyQuotientIso :
     Functor.isoWhiskerLeft
       (g.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ))
       (DerivedCategory.quotientCompQhIso _) ≪≫
-    Functor.isoWhiskerRight (NatIso.mapHomologicalComplex (pullbackModulesIso g)
+    Functor.isoWhiskerRight (NatIso.mapHomologicalComplex (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackModulesIso g)
       (ComplexShape.up ℤ)) DerivedCategory.Q
 
 /-- `derivedPullbackComparisonNat` is the counit `derivedPullbackComparison g` of `Lg^*`,
 restricted to complexes and read through `pullbackOnHomotopyQuotientIso`. -/
-theorem derivedPullbackComparisonNat_eq :
-    derivedPullbackComparisonNat g =
+theorem _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonNat_eq :
+    Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonNat g =
       Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).inv (derivedPullback g) ≫
         (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft (HomotopyCategory.quotient _ (ComplexShape.up ℤ))
           (derivedPullbackComparison g) ≫
-        (pullbackOnHomotopyQuotientIso g).hom := by
-  have h : derivedPullbackComparisonNat g =
+        (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackOnHomotopyQuotientIso g).hom := by
+  have h : Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonNat g =
       Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).inv (derivedPullback g) ≫
         (Functor.associator _ _ _).hom ≫
         Functor.whiskerLeft (HomotopyCategory.quotient _ (ComplexShape.up ℤ))
@@ -208,7 +208,7 @@ theorem derivedPullbackComparisonNat_eq :
         Functor.whiskerLeft
           (g.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ))
           (DerivedCategory.quotientCompQhIso _).hom ≫
-        Functor.whiskerRight (NatIso.mapHomologicalComplex (pullbackModulesIso g)
+        Functor.whiskerRight (NatIso.mapHomologicalComplex (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackModulesIso g)
           (ComplexShape.up ℤ)).hom DerivedCategory.Q :=
     rfl
   rw [h]
@@ -216,13 +216,13 @@ theorem derivedPullbackComparisonNat_eq :
 
 /-- The comparison `Lg^*K ⟶ g^*K` is the counit of `Lg^*` at `K`, read through
 `pullbackOnHomotopyQuotientIso`. -/
-theorem derivedPullbackComparisonComplex_eq
+theorem _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonComplex_eq
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    derivedPullbackComparisonComplex g K =
+    Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonComplex g K =
       (derivedPullback g).map ((DerivedCategory.quotientCompQhIso _).inv.app K) ≫
         (derivedPullbackComparison g).app ((HomotopyCategory.quotient _ _).obj K) ≫
-        (pullbackOnHomotopyQuotientIso g).hom.app K := by
-  rw [derivedPullbackComparisonComplex, derivedPullbackComparisonNat_eq]
+        (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackOnHomotopyQuotientIso g).hom.app K := by
+  rw [Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonComplex, Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonNat_eq]
   simp
 
 /-! ### The derived unit -/
@@ -230,84 +230,84 @@ theorem derivedPullbackComparisonComplex_eq
 /-- The degreewise unit, localized and read on complexes through the factorizations of the two
 exact functors and of `Lg^*`'s target: the natural transformation whose lift along `Lg^*` is the
 derived unit. -/
-def pullbackUnitQuotientNat :
-    HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ (DerivedCategory.Qh ⋙ invImageDerived g) ⟶
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitQuotientNat :
+    HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙ (DerivedCategory.Qh ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g) ⟶
       HomotopyCategory.quotient _ (ComplexShape.up ℤ) ⋙
-        (pullbackOnHomotopy g ⋙ restrictDerived g) :=
+        (pullbackOnHomotopy g ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g) :=
   (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).hom (invImageDerived g) ≫
+    Functor.whiskerRight (DerivedCategory.quotientCompQhIso _).hom (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g) ≫
     (inverseImageModules g.toToposHom
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapDerivedCategoryFactors.hom ≫
-    Functor.whiskerRight (pullbackUnitNat g) DerivedCategory.Q ≫
+    Functor.whiskerRight (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitNat g) DerivedCategory.Q ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft
       (g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ))
-      (restrictDerivedFactors g).inv ≫
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerivedFactors g).inv ≫
     (Functor.associator _ _ _).inv ≫
-    Functor.whiskerRight (pullbackOnHomotopyQuotientIso g).inv (restrictDerived g) ≫
+    Functor.whiskerRight (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackOnHomotopyQuotientIso g).inv (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g) ≫
     (Functor.associator _ _ _).hom
 
 /-- The degreewise unit on the homotopy category, localized:
 `Qh ⋙ g⁻¹ ⟶ (Qh ∘ g^*) ⋙ restriction`. -/
-def pullbackUnitHomotopyNat :
-    DerivedCategory.Qh ⋙ invImageDerived g ⟶ pullbackOnHomotopy g ⋙ restrictDerived g :=
-  CategoryTheory.Quotient.natTransLift _ (pullbackUnitQuotientNat g)
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitHomotopyNat :
+    DerivedCategory.Qh ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g ⟶ pullbackOnHomotopy g ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g :=
+  CategoryTheory.Quotient.natTransLift _ (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitQuotientNat g)
 
 /-- `pullbackUnitHomotopyNat` on the homotopy class of a complex. -/
-theorem pullbackUnitHomotopyNat_app
+theorem _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitHomotopyNat_app
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    (pullbackUnitHomotopyNat g).app ((HomotopyCategory.quotient _ _).obj K) =
-      (pullbackUnitQuotientNat g).app K :=
+    (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitHomotopyNat g).app ((HomotopyCategory.quotient _ _).obj K) =
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitQuotientNat g).app K :=
   rfl
 
 /-- **The derived unit `g⁻¹ ⟶ Lg^*`**, of functors `D(𝒪_𝒞) ⥤ D(g⁻¹𝒪_𝒞)`, the derived pullback
 being read over `g⁻¹𝒪_𝒞` by restriction of scalars along `g^♯`: the lift along the left
 derived functor `Lg^*` of the degreewise unit of extension and restriction of scalars. -/
-def derivedUnit : invImageDerived g ⟶ derivedPullback g ⋙ restrictDerived g :=
-  (derivedPullback g ⋙ restrictDerived g).leftDerivedLift
-    ((Functor.associator DerivedCategory.Qh (derivedPullback g) (restrictDerived g)).inv ≫
-      Functor.whiskerRight (derivedPullbackComparison g) (restrictDerived g))
-    (quasiIsoTarget (Y := X)) (invImageDerived g) (pullbackUnitHomotopyNat g)
+def _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit : Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g ⟶ derivedPullback g ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g :=
+  (derivedPullback g ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g).leftDerivedLift
+    ((Functor.associator DerivedCategory.Qh (derivedPullback g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g)).inv ≫
+      Functor.whiskerRight (derivedPullbackComparison g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g))
+    (quasiIsoTarget (Y := X)) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitHomotopyNat g)
 
 /-- The derived unit on the homotopy class of a complex, followed by the counit of `Lg^*`. -/
-theorem derivedUnit_app_Qh
+theorem _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit_app_Qh
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
-    (derivedUnit g).app (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj K)) ≫
-      (restrictDerived g).map
+    (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit g).app (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj K)) ≫
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g).map
         ((derivedPullbackComparison g).app ((HomotopyCategory.quotient _ _).obj K)) =
-      (pullbackUnitQuotientNat g).app K := by
-  have h := Functor.leftDerived_fac_app (derivedPullback g ⋙ restrictDerived g)
-    ((Functor.associator DerivedCategory.Qh (derivedPullback g) (restrictDerived g)).inv ≫
-      Functor.whiskerRight (derivedPullbackComparison g) (restrictDerived g))
-    (quasiIsoTarget (Y := X)) (invImageDerived g) (pullbackUnitHomotopyNat g)
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitQuotientNat g).app K := by
+  have h := Functor.leftDerived_fac_app (derivedPullback g ⋙ Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g)
+    ((Functor.associator DerivedCategory.Qh (derivedPullback g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g)).inv ≫
+      Functor.whiskerRight (derivedPullbackComparison g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g))
+    (quasiIsoTarget (Y := X)) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g) (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitHomotopyNat g)
     ((HomotopyCategory.quotient _ _).obj K)
-  rw [pullbackUnitHomotopyNat_app] at h
-  simpa [derivedUnit] using h
+  rw [Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitHomotopyNat_app] at h
+  simpa [Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit] using h
 
 /-- **The derived unit on a complex** `K` of `𝒪_𝒞`-modules: followed by the comparison
 `Lg^*K ⟶ g^*K`, it is the degreewise unit `g⁻¹K ⟶ g^*K` of extension and restriction of
 scalars along `g^♯`, read through the factorizations `Q ⋙ g⁻¹ ≅ g⁻¹ ⋙ Q` and
 `Q ⋙ restriction ≅ restriction ⋙ Q` of the two exact functors. -/
-theorem derivedUnit_app_Q
+theorem _root_.Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit_app_Q
     (K : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapDerivedCategoryFactors.inv.app K ≫
-      (derivedUnit g).app (DerivedCategory.Q.obj K) ≫
-      (restrictDerived g).map (derivedPullbackComparisonComplex g K) ≫
-      (restrictDerivedFactors g).hom.app
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit g).app (DerivedCategory.Q.obj K) ≫
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g).map (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonComplex g K) ≫
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerivedFactors g).hom.app
         ((g.toRingedToposModulesHom.pullbackModules.mapHomologicalComplex
           (ComplexShape.up ℤ)).obj K) =
-      DerivedCategory.Q.map (pullbackUnitComplex g K) := by
-  have h1 : (derivedUnit g).app (DerivedCategory.Q.obj K) ≫
-      (restrictDerived g).map ((derivedPullback g).map
+      DerivedCategory.Q.map (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitComplex g K) := by
+  have h1 : (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit g).app (DerivedCategory.Q.obj K) ≫
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.restrictDerived g).map ((derivedPullback g).map
         ((DerivedCategory.quotientCompQhIso _).inv.app K)) =
-      (invImageDerived g).map ((DerivedCategory.quotientCompQhIso _).inv.app K) ≫
-        (derivedUnit g).app (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj K)) :=
-    ((derivedUnit g).naturality _).symm
-  rw [derivedPullbackComparisonComplex_eq]
+      (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.invImageDerived g).map ((DerivedCategory.quotientCompQhIso _).inv.app K) ≫
+        (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit g).app (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ _).obj K)) :=
+    ((Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit g).naturality _).symm
+  rw [Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedPullbackComparisonComplex_eq]
   simp only [Functor.map_comp, Category.assoc]
-  rw [reassoc_of% h1, reassoc_of% (derivedUnit_app_Qh g K)]
-  simp only [pullbackUnitQuotientNat, NatTrans.comp_app, Functor.associator_hom_app,
+  rw [reassoc_of% h1, reassoc_of% (Stacks.Deformation.ToposThickening.LiftingMorphismDerived.derivedUnit_app_Qh g K)]
+  simp only [Stacks.Deformation.ToposThickening.LiftingMorphismDerived.pullbackUnitQuotientNat, NatTrans.comp_app, Functor.associator_hom_app,
     Functor.associator_inv_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Category.id_comp, Category.assoc]
   rw [← Functor.map_comp_assoc, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id,

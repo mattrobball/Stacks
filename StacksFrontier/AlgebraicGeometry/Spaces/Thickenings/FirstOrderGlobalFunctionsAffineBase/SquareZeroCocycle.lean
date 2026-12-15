@@ -43,6 +43,7 @@ The descent step `SquareZeroCech.mem_range_of_lTensor_eq` is the argument of
 functions: the second comparison here lands in the ring `E₂`, which is not a module over `C`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -644,3 +645,4 @@ end Data
 end SquareZeroCech
 
 end
+end Stacks

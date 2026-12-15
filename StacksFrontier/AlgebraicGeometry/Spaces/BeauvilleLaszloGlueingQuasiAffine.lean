@@ -71,9 +71,10 @@ explicit product the two diagonals are the same morphism rather than merely isom
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -307,7 +308,7 @@ namespace BeauvilleLaszlo.Space
 /-! ### Triples with quasi-affine components -/
 
 /-- The property of a cartesian gluing triple that its three components are quasi-affine. -/
-abbrev quasiAffineComponents (B : BigFppfSite.{u})
+abbrev quasiAffineComponents (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -322,7 +323,7 @@ abbrev quasiAffineComponents (B : BigFppfSite.{u})
           ((overX' B U' U X' hU' hU hX' gU gX').obj Z).obj
 
 /-- A cartesian gluing triple with affine components has quasi-affine components. -/
-theorem quasiAffineComponents_of_affineComponents (B : BigFppfSite.{u})
+theorem quasiAffineComponents_of_affineComponents (B : AlgebraicGeometry.BigFppfSite.{u})
     (U' U X' : Scheme.{u}) (hU' : B.Contains U')
     (hU : B.Contains U) (hX' : B.Contains X')
     (gU : B.obj hU' ⟶ B.obj hU)
@@ -335,3 +336,4 @@ theorem quasiAffineComponents_of_affineComponents (B : BigFppfSite.{u})
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

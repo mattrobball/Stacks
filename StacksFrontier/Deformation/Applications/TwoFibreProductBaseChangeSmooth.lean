@@ -40,11 +40,12 @@ the infinitesimal automorphisms of `𝒢` surject onto those of `ℱ`, then the 
 * [Stacks Project, Tag 0DYN](https://stacks.math.columbia.edu/tag/0DYN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u w u₁ v₁ u₂ v₂ uG vG uF vF
 
@@ -173,14 +174,14 @@ public lemma isCofiberedInGroupoids_twoFibreProductBasedCategory
       { hbase := baseMap.unop, a := firstComparison, b := secondComparison,
         ha := hfirstLift, hb := hsecondLift, w := hw }
     refine ⟨comparison.op, ⟨rfl, ?_⟩, ?_⟩
-    · exact Quiver.Hom.unop_inj (TwoFibreProductOver.Hom.ext' hfirstFac hsecondFac)
+    · exact Quiver.Hom.unop_inj (CategoryTheory.TwoFibreProductOver.Hom.ext' hfirstFac hsecondFac)
     · intro other hother
       have hmap : other.unop.hbase = baseMap.unop := congrArg Quiver.Hom.unop hother.1
       have hfac : firstMap.unop ≫ other.unop = secondMap.unop :=
         congrArg Quiver.Hom.unop hother.2
-      exact Quiver.Hom.unop_inj (TwoFibreProductOver.Hom.ext'
-        (hfirstUnique _ ⟨hmap ▸ other.unop.ha, congrArg TwoFibreProductOver.Hom.a hfac⟩)
-        (hsecondUnique _ ⟨hmap ▸ other.unop.hb, congrArg TwoFibreProductOver.Hom.b hfac⟩))
+      exact Quiver.Hom.unop_inj (CategoryTheory.TwoFibreProductOver.Hom.ext'
+        (hfirstUnique _ ⟨hmap ▸ other.unop.ha, congrArg CategoryTheory.TwoFibreProductOver.Hom.a hfac⟩)
+        (hsecondUnique _ ⟨hmap ▸ other.unop.hb, congrArg CategoryTheory.TwoFibreProductOver.Hom.b hfac⟩))
 
 /-! ### The canonical functor between the two 2-fibre products -/
 
@@ -211,8 +212,8 @@ public def mapTwoFibreProductBaseChange
           hb := f.hb
           w := by
             simpa [BasedFunctor.comp, Functor.map_comp] using congrArg q.toFunctor.map f.w }
-      map_id _ := TwoFibreProductOver.Hom.ext' rfl rfl
-      map_comp _ _ := TwoFibreProductOver.Hom.ext' rfl rfl }
+      map_id _ := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl
+      map_comp _ _ := CategoryTheory.TwoFibreProductOver.Hom.ext' rfl rfl }
   w := rfl
 
 end TwoFibreProduct
@@ -442,7 +443,7 @@ private lemma isSmooth_mapTwoFibreProductBaseChange_of_lifts
         exact (Category.id_comp _).trans
           ((congrArg Iso.hom hmap.symm).trans (Category.comp_id _).symm) }
   exact ⟨Z, lift, adjustment, IsHomLift.map _ lift, IsHomLift.map _ adjustment,
-    TwoFibreProductOver.Hom.ext' (Category.id_comp _).symm (Category.id_comp _).symm⟩
+    CategoryTheory.TwoFibreProductOver.Hom.ext' (Category.id_comp _).symm (Category.id_comp _).symm⟩
 
 /-- Let `p₁ : ℋ₁ → 𝒢`, `p₂ : ℋ₂ → 𝒢` and `q : 𝒢 → ℱ` be morphisms of categories cofibered in
 groupoids over `𝒞_Λ` with `ℱ` and `𝒢` deformation categories, `T𝒢 → Tℱ` injective, and `q`
@@ -571,18 +572,18 @@ example (p₁ : BasedFunctor 𝓗₁ 𝓖) (p₂ : BasedFunctor 𝓗₂ 𝓖) (q
         Function.Surjective (mapRelativeInfinitesimalAutomorphisms q
           h𝓖.predeformation.cofibered h𝓕.predeformation.cofibered f r hr)) :
     ∀ ⦃B A : ArtinianLocalAlgCat.{u, w, w} Λ k⦄ (f : B ⟶ A), Function.Surjective f.hom →
-      ∀ (Y : TwoFibreProductOver 𝓗₁.p 𝓗₂.p 𝓕.p (BasedFunctor.comp p₁ q).toFunctor
+      ∀ (Y : CategoryTheory.TwoFibreProductOver 𝓗₁.p 𝓗₂.p 𝓕.p (BasedFunctor.comp p₁ q).toFunctor
           (BasedFunctor.comp p₂ q).toFunctor)
-        (X : TwoFibreProductOver 𝓗₁.p 𝓗₂.p 𝓖.p p₁.toFunctor p₂.toFunctor)
+        (X : CategoryTheory.TwoFibreProductOver 𝓗₁.p 𝓗₂.p 𝓖.p p₁.toFunctor p₂.toFunctor)
         (g : Y ⟶ (mapTwoFibreProductBaseChange p₁ p₂ q).obj X),
-        (TwoFibreProductOver.structureFunctor 𝓗₁.p 𝓗₂.p 𝓕.p
+        (CategoryTheory.TwoFibreProductOver.structureFunctor 𝓗₁.p 𝓗₂.p 𝓕.p
             (BasedFunctor.comp p₁ q).toFunctor
             (BasedFunctor.comp p₂ q).toFunctor).IsHomLift f g →
-        ∃ (X' : TwoFibreProductOver 𝓗₁.p 𝓗₂.p 𝓖.p p₁.toFunctor p₂.toFunctor) (h : X' ⟶ X)
+        ∃ (X' : CategoryTheory.TwoFibreProductOver 𝓗₁.p 𝓗₂.p 𝓖.p p₁.toFunctor p₂.toFunctor) (h : X' ⟶ X)
           (a : (mapTwoFibreProductBaseChange p₁ p₂ q).obj X' ⟶ Y),
-          (TwoFibreProductOver.structureFunctor 𝓗₁.p 𝓗₂.p 𝓖.p p₁.toFunctor
+          (CategoryTheory.TwoFibreProductOver.structureFunctor 𝓗₁.p 𝓗₂.p 𝓖.p p₁.toFunctor
               p₂.toFunctor).IsHomLift f h ∧
-          (TwoFibreProductOver.structureFunctor 𝓗₁.p 𝓗₂.p 𝓕.p
+          (CategoryTheory.TwoFibreProductOver.structureFunctor 𝓗₁.p 𝓗₂.p 𝓕.p
               (BasedFunctor.comp p₁ q).toFunctor
               (BasedFunctor.comp p₂ q).toFunctor).IsHomLift (𝟙 B) a ∧
           (mapTwoFibreProductBaseChange p₁ p₂ q).map h = a ≫ g :=
@@ -593,3 +594,4 @@ end Smooth
 end Deformation
 
 end
+end Stacks

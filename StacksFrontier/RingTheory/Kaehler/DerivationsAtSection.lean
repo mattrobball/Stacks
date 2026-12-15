@@ -22,6 +22,7 @@ the form `1 ⊗ d vₖ`. The derivations `O → M` are then exactly the families
   family of `g` elements of `M` is the family of values at the `vₖ` of a derivation at `ε`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -29,6 +30,7 @@ open TensorProduct
 universe u w
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable {R O : Type u} [CommRing R] [CommRing O] [Algebra R O] (ε : O →ₐ[R] R)
 
@@ -36,12 +38,12 @@ variable {R O : Type u} [CommRing R] [CommRing O] [Algebra R O] (ε : O →ₐ[R
 `a`, for the `O`-algebra structure of `R` given by `ε`. -/
 theorem exists_one_tmul_D_eq (t : letI : Algebra O R := ε.toRingHom.toAlgebra; R ⊗[O] Ω[O⁄R]) :
     letI : Algebra O R := ε.toRingHom.toAlgebra
-    ∃ a : O, (1 : R) ⊗ₜ[O] D R O a = t := by
+    ∃ a : O, (1 : R) ⊗ₜ[O] KaehlerDifferential.D R O a = t := by
   let : Algebra O R := ε.toRingHom.toAlgebra
-  have key : ∀ (x : Ω[O⁄R]) (r : R), ∃ a : O, (1 : R) ⊗ₜ[O] D R O a = r ⊗ₜ[O] x := by
+  have key : ∀ (x : Ω[O⁄R]) (r : R), ∃ a : O, (1 : R) ⊗ₜ[O] KaehlerDifferential.D R O a = r ⊗ₜ[O] x := by
     intro x
-    have hx : x ∈ Submodule.span O (Set.range (D R O)) := by
-      rw [span_range_derivation]; trivial
+    have hx : x ∈ Submodule.span O (Set.range (KaehlerDifferential.D R O)) := by
+      rw [KaehlerDifferential.span_range_derivation]; trivial
     induction hx using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨b, rfl⟩ := hx
@@ -114,7 +116,7 @@ theorem exists_derivation_coordinates [IsLocalRing R] [Module.Projective O Ω[O�
           change δ (a * c) = ε a • δ c + ε c • δ a
           exact hD a c }
     let L : R ⊗[O] Ω[O⁄R] →ₗ[R] M := D'.liftKaehlerDifferential.liftBaseChange R
-    have hL : ∀ a, L ((1 : R) ⊗ₜ[O] D R O a) = δ a := fun a ↦ by
+    have hL : ∀ a, L ((1 : R) ⊗ₜ[O] KaehlerDifferential.D R O a) = δ a := fun a ↦ by
       simp only [L, LinearMap.liftBaseChange_one_tmul, Derivation.liftKaehlerDifferential_comp_D]
       rfl
     have hL0 : L = 0 := b.ext fun k ↦ by
@@ -123,19 +125,20 @@ theorem exists_derivation_coordinates [IsLocalRing R] [Module.Projective O Ω[O�
     rw [← hL a, hL0, LinearMap.zero_apply, LinearMap.zero_apply]
   · let L : R ⊗[O] Ω[O⁄R] →ₗ[R] M := b.constr R m
     refine ⟨
-      { toFun := fun a ↦ L ((1 : R) ⊗ₜ[O] D R O a)
+      { toFun := fun a ↦ L ((1 : R) ⊗ₜ[O] KaehlerDifferential.D R O a)
         map_add' := fun a c ↦ by rw [map_add, tmul_add, map_add]
         map_smul' := fun r a ↦ by
-          rw [RingHom.id_apply, Derivation.map_smul, ← algebraMap_smul O r (D R O a),
+          rw [RingHom.id_apply, Derivation.map_smul, ← algebraMap_smul O r (KaehlerDifferential.D R O a),
             one_tmul_smul, hε, map_smul] }, fun a c ↦ ?_, fun k ↦ ?_⟩
-    · change L ((1 : R) ⊗ₜ[O] D R O (a * c)) =
-        ε a • L ((1 : R) ⊗ₜ[O] D R O c) + ε c • L ((1 : R) ⊗ₜ[O] D R O a)
+    · change L ((1 : R) ⊗ₜ[O] KaehlerDifferential.D R O (a * c)) =
+        ε a • L ((1 : R) ⊗ₜ[O] KaehlerDifferential.D R O c) + ε c • L ((1 : R) ⊗ₜ[O] KaehlerDifferential.D R O a)
       rw [Derivation.leibniz, tmul_add, one_tmul_smul, one_tmul_smul, map_add, map_smul,
         map_smul]
-    · change L ((1 : R) ⊗ₜ[O] D R O (v k)) = m k
+    · change L ((1 : R) ⊗ₜ[O] KaehlerDifferential.D R O (v k)) = m k
       rw [hv k]
       exact b.constr_basis R m k
 
 end KaehlerDifferential
 
 end
+end Stacks

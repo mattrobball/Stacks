@@ -26,15 +26,17 @@ is used, and the vanishing hypothesis is used only to see that the connecting ma
 * [Stacks Project, Tag 010Q](https://stacks.math.columbia.edu/tag/010Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **Vanishing of `Hⁿ(X, ℱ₃)` makes `Hⁿ⁺¹(X, ℱ₁) ⟶ Hⁿ⁺¹(X, ℱ₂)` injective.** The connecting
 map of the long exact sequence lands in the kernel of that map and exhausts it, and a map out of
@@ -59,3 +61,4 @@ public theorem injective_cohomologyOverFieldMap_succ_of_isZero
 end AlgebraicGeometry
 
 end
+end Stacks

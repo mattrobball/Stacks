@@ -39,6 +39,7 @@ lifts and the transport lemmas for them are private to this file.
 * [Stacks Project, Tag 0BNX](https://stacks.math.columbia.edu/tag/0BNX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
@@ -50,7 +51,7 @@ section
 
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 
 universe u v w
@@ -61,7 +62,7 @@ section
 
 
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 
 universe u v w
@@ -182,13 +183,13 @@ private theorem tensor_shortExact_of_tor_one_isZero {R : Type u} [CommRing R]
     (M : ModuleCat.{u} R)
     (hTor : IsZero (((Tor' (ModuleCat.{u} R) 1).obj M).obj C.X₃)) :
     (C.map (MonoidalCategory.tensorLeft M)).ShortExact := by
-  obtain ⟨δ, hex⟩ := (hC.exists_Tor'_one_composableArrows_exact_and_epi M).1
+  obtain ⟨δ, hex⟩ := ((CategoryTheory.ShortComplex.ShortExact.exists_Tor'_one_composableArrows_exact_and_epi hC M)).1
   have hδ : δ = 0 := IsZero.eq_of_src hTor _ _
   have hmono : Mono (M ◁ C.f) := (hex.exact' 2 3 4).mono_g hδ
   refine ShortComplex.ShortExact.mk' ?_ ?_ ?_
   · exact hex.exact' 3 4 5
   · exact hmono
-  · exact (hC.exists_Tor'_one_composableArrows_exact_and_epi M).2
+  · exact ((CategoryTheory.ShortComplex.ShortExact.exists_Tor'_one_composableArrows_exact_and_epi hC M)).2
 
 private theorem tor_one_isZero_of_flat_left {A : Type u} [CommRing A]
     (X Y : ModuleCat.{u} A) [Module.Flat A X] :
@@ -683,3 +684,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

@@ -57,9 +57,10 @@ the same proposition.
 * [Stacks Project, Tag 01TA](https://stacks.math.columbia.edu/tag/01TA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -70,8 +71,8 @@ namespace Deformation.Artin.DualNotion
 -- standard model of `D(A)`, so the statement below has to be as well.
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-variable {X : Type v} [Category.{w} X] {p : X ⥤ BigFppfOver B S hS}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {X : Type v} [Category.{w} X] {p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS}
 
 /-- Versality only depends on the object, not on the proof that it lies over the base. -/
 private theorem isVersalAt_congr_obj {U : Over S} {u : U.left} {x x' : X} (h : x = x')
@@ -90,7 +91,7 @@ versality holds for `𝒳`: if `U` is a scheme locally of finite type over `S`, 
 `𝒳` over `U` and `u₀` a finite type point of `U` at which `x` is versal, then `x` is versal at
 every finite type point of an open neighbourhood of `u₀`. -/
 public theorem isOpenVersality_of_dualDeformationSituation [IsLocallyNoetherian S]
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (dual : ∀ (c : AffineChart S) (P : ChartedObject B S hS p c),
       Algebra.FiniteType c.ring P.ring →
       ∃ sit : DualDeformationSituation P.ring c.ring B S hS P.obj.alg.toScheme P.obj.alg.mem X p,
@@ -99,10 +100,10 @@ public theorem isOpenVersality_of_dualDeformationSituation [IsLocallyNoetherian 
             sit)
     (U : Over S) (hUft : LocallyOfFiniteType U.hom) (x : X)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left)
-    (hu₀ : IsFiniteTypePoint u₀)
+    (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx) :
     ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-      ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+      ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   subst hx
   have : LocallyOfFiniteType (B.inclusion.map (p.obj x).hom) := hUft
@@ -176,7 +177,7 @@ This is the shape of the first proof of [Stacks, Tag 08WA] and of the `07YZ` rou
 [Stacks, Remark 0D1P]: `T^i = Ext^i_{𝒪_X}(E, 𝒢 ⊗ f^*−)` and `K` is supplied by
 [Stacks, Tag 08JR]. -/
 public theorem isOpenVersality_of_functorDeformationTheory [IsLocallyNoetherian S]
-    (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
     (theory : ∀ (c : AffineChart S) (P : ChartedObject B S hS p c),
       Algebra.FiniteType c.ring P.ring →
       ∃ (T : FunctorDeformationTheory P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem X p P.point
@@ -187,10 +188,10 @@ public theorem isOpenVersality_of_functorDeformationTheory [IsLocallyNoetherian 
             boundaryMap P.ring K hSq ≫ e₂.hom.app Sq.X₁ = e₁.hom.app Sq.X₃ ≫ T.δ hSq)
     (U : Over S) (hUft : LocallyOfFiniteType U.hom) (x : X)
     (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left)
-    (hu₀ : IsFiniteTypePoint u₀)
+    (hu₀ : AlgebraicGeometry.IsFiniteTypePoint u₀)
     (hversal : IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx) :
     ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-      ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+      ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   refine isOpenVersality_of_dualDeformationSituation hp (fun c P hPfin => ?_) U hUft x hx u₀ hu₀
     hversal
@@ -202,17 +203,18 @@ public theorem isOpenVersality_of_functorDeformationTheory [IsLocallyNoetherian 
 
 /-- The conclusion of `isOpenVersality_of_dualDeformationSituation` is the predicate
 `Deformation.Artin.IsOpenVersality` of Stacks 07XQ, written out. -/
-example (hq : (p ⋙ Over.post B.inclusion).IsFiberedInGroupoids) :
+example (hq : (CategoryTheory.Functor.IsFiberedInGroupoids (p ⋙ Over.post B.inclusion))) :
     IsOpenVersality (p ⋙ Over.post B.inclusion) hq =
       ∀ (U : Over S), LocallyOfFiniteType U.hom →
         ∀ (x : X) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-          IsFiniteTypePoint u₀ →
+          AlgebraicGeometry.IsFiniteTypePoint u₀ →
           IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
           ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧
-            ∀ u ∈ V.carrier, IsFiniteTypePoint u →
+            ∀ u ∈ V.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
               IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx :=
   rfl
 
 end Deformation.Artin.DualNotion
 
 end
+end Stacks

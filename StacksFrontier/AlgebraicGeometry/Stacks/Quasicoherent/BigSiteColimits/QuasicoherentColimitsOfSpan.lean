@@ -38,17 +38,19 @@ cycle, so the hypothesis-free forms are stated where the discharge is available.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v w u
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) [EssentiallySmall.{u} 𝒳]
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [EssentiallySmall.{u} 𝒳]
 
 /-- **Quasi-coherence is closed under colimits of a given shape**, given the span condition on
 the affine slice sites.  The closure hypothesis on global presentations is discharged by
@@ -102,3 +104,4 @@ theorem inclusion_preservesColimits_of_span
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

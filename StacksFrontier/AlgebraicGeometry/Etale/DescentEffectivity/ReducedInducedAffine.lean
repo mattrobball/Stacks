@@ -84,11 +84,13 @@ semireducibly. The `Scheme.Opens` form is a separate declaration whose proof cro
 * [Stacks Project, Tag 0BTP](https://stacks.math.columbia.edu/tag/0BTP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory TopologicalSpace
 open Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed
@@ -105,27 +107,27 @@ kept, together with the commuting triangle over the ambient scheme; without the 
 isomorphism cannot be used to move morphisms over one of the two schemes to the other.
 
 See [Stacks, Tag 0F2L](https://stacks.math.columbia.edu/tag/0F2L). -/
-theorem exists_isIso_reducedInducedScheme_of_range_eq {X Y : Scheme.{u}} (T : Set X)
-    (hT : IsLocallyClosed T) [IsReduced Y] (f : Y ⟶ X) [IsPreimmersion f]
+theorem exists_isIso_reducedInducedScheme_of_range_eq {X Y : AlgebraicGeometry.Scheme.{u}} (T : Set X)
+    (hT : IsLocallyClosed T) [AlgebraicGeometry.IsReduced Y] (f : Y ⟶ X) [AlgebraicGeometry.IsPreimmersion f]
     (hrange : Set.range f = T) :
     ∃ e : reducedInducedScheme T hT ≅ Y, e.hom ≫ f = reducedInducedInclusion T hT := by
   obtain ⟨g, hg⟩ := exists_lift_reducedInduced T hT f hrange.le
   have hinclRange : Set.range (reducedInducedInclusion T hT) = T :=
     range_reducedInducedInclusion T hT
-  have hgPre : IsPreimmersion g := by
-    have : IsPreimmersion (g ≫ reducedInducedInclusion T hT) := by rw [hg]; infer_instance
-    exact IsPreimmersion.of_comp g (reducedInducedInclusion T hT)
+  have hgPre : AlgebraicGeometry.IsPreimmersion g := by
+    have : AlgebraicGeometry.IsPreimmersion (g ≫ reducedInducedInclusion T hT) := by rw [hg]; infer_instance
+    exact AlgebraicGeometry.IsPreimmersion.of_comp g (reducedInducedInclusion T hT)
   have hgsurj : Function.Surjective g := by
     intro z
     obtain ⟨y, hy⟩ := hrange.ge (hinclRange.le ⟨z, rfl⟩)
     refine ⟨y, (reducedInducedInclusion T hT).isEmbedding.injective ?_⟩
     have heval : reducedInducedInclusion T hT (g y) = f y := by
-      simpa only [← Scheme.Hom.comp_apply] using congrArg (fun q : Y ⟶ X => q y) hg
+      simpa only [← AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg (fun q : Y ⟶ X => q y) hg
     exact heval.trans hy
-  have : IsClosedImmersion g :=
-    IsClosedImmersion.of_isPreimmersion g (Set.range_eq_univ.mpr hgsurj ▸ isClosed_univ)
-  have : Surjective g := ⟨hgsurj⟩
-  have : IsIso g := isIso_of_isClosedImmersion_of_surjective g
+  have : AlgebraicGeometry.IsClosedImmersion g :=
+    AlgebraicGeometry.IsClosedImmersion.of_isPreimmersion g (Set.range_eq_univ.mpr hgsurj ▸ isClosed_univ)
+  have : AlgebraicGeometry.Surjective g := ⟨hgsurj⟩
+  have : IsIso g := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective g
   refine ⟨(asIso g).symm, ?_⟩
   change CategoryTheory.inv g ≫ f = reducedInducedInclusion T hT
   rw [← hg, IsIso.inv_hom_id_assoc]
@@ -143,17 +145,17 @@ subscheme with image `Z`, which is what
 
 See [Stacks, Tag 0F2S](https://stacks.math.columbia.edu/tag/0F2S). -/
 theorem exists_isIso_reducedInducedScheme_specQuotient_of_range_eq (A : Type u) [CommRing A]
-    (I : Ideal A) (hI : I.IsRadical) {Z : Set (Spec (CommRingCat.of A))}
+    (I : Ideal A) (hI : I.IsRadical) {Z : Set (AlgebraicGeometry.Spec (CommRingCat.of A))}
     (hZ : IsLocallyClosed Z)
-    (hrange : Set.range (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) = Z) :
-    ∃ e : reducedInducedScheme Z hZ ≅ Spec (CommRingCat.of (A ⧸ I)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
+    (hrange : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) = Z) :
+    ∃ e : reducedInducedScheme Z hZ ≅ AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ I)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
         reducedInducedInclusion Z hZ := by
   have : _root_.IsReduced (A ⧸ I) := (Ideal.isRadical_iff_quotient_reduced I).mp hI
   have : _root_.IsReduced (CommRingCat.of (A ⧸ I)) :=
     inferInstanceAs (_root_.IsReduced (A ⧸ I))
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   exact exists_isIso_reducedInducedScheme_of_range_eq Z hZ _ hrange
 
 /-- **The reduced induced scheme on a closed subset of `Spec A` cut out by a radical ideal `I` is
@@ -167,10 +169,10 @@ as `PrimeSpectrum.zeroLocus I`, its type is `Set (PrimeSpectrum A)` rather than
 unification does. -/
 @[ega "I 1.1.11" "special case"]
 theorem exists_isIso_reducedInducedScheme_specQuotient (A : Type u) [CommRing A] (I : Ideal A)
-    (hI : I.IsRadical) {Z : Set (Spec (CommRingCat.of A))} (hZ : IsLocallyClosed Z)
+    (hI : I.IsRadical) {Z : Set (AlgebraicGeometry.Spec (CommRingCat.of A))} (hZ : IsLocallyClosed Z)
     (hZI : Z = PrimeSpectrum.zeroLocus (I : Set A)) :
-    ∃ e : reducedInducedScheme Z hZ ≅ Spec (CommRingCat.of (A ⧸ I)),
-      e.hom ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
+    ∃ e : reducedInducedScheme Z hZ ≅ AlgebraicGeometry.Spec (CommRingCat.of (A ⧸ I)),
+      e.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) =
         reducedInducedInclusion Z hZ :=
   exists_isIso_reducedInducedScheme_specQuotient_of_range_eq A I hI hZ
     ((range_spec_map_quotient_mk I).trans hZI.symm)
@@ -198,22 +200,22 @@ theorem exists_isRadical_zeroLocus_eq_compl {A : Type u} [CommRing A]
 an element of `(Spec (CommRingCat.of A)).Opens`, which is the shape a chart of a scheme arrives
 in. -/
 theorem exists_isRadical_zeroLocus_eq_compl_opens {A : Type u} [CommRing A]
-    (U : (Spec (CommRingCat.of A)).Opens) :
+    (U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens) :
     ∃ I : Ideal A, I.IsRadical ∧
-      (U : Set (Spec (CommRingCat.of A)))ᶜ = PrimeSpectrum.zeroLocus (I : Set A) ∧
-      (U : Set (Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ :=
+      (U : Set (AlgebraicGeometry.Spec (CommRingCat.of A)))ᶜ = PrimeSpectrum.zeroLocus (I : Set A) ∧
+      (U : Set (AlgebraicGeometry.Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ :=
   exists_isRadical_zeroLocus_eq_compl (A := A)
-    (s := (U : Set (Spec (CommRingCat.of A)))) U.isOpen
+    (s := (U : Set (AlgebraicGeometry.Spec (CommRingCat.of A)))) U.isOpen
 
 /-- Over a Noetherian ring the ideal of
 `AlgebraicGeometry.exists_isRadical_zeroLocus_eq_compl_opens` is finitely generated as well,
 which is the remaining hypothesis of
 `AlgebraicGeometry.singleton_coprod_desc_specMap_henselization_mem_fpqcPrecoverage`. -/
 theorem exists_isRadical_fg_zeroLocus_eq_compl_opens {A : Type u} [CommRing A]
-    [IsNoetherianRing A] (U : (Spec (CommRingCat.of A)).Opens) :
+    [IsNoetherianRing A] (U : (AlgebraicGeometry.Spec (CommRingCat.of A)).Opens) :
     ∃ I : Ideal A, I.IsRadical ∧ I.FG ∧
-      (U : Set (Spec (CommRingCat.of A)))ᶜ = PrimeSpectrum.zeroLocus (I : Set A) ∧
-      (U : Set (Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ := by
+      (U : Set (AlgebraicGeometry.Spec (CommRingCat.of A)))ᶜ = PrimeSpectrum.zeroLocus (I : Set A) ∧
+      (U : Set (AlgebraicGeometry.Spec (CommRingCat.of A))) = (PrimeSpectrum.zeroLocus (I : Set A))ᶜ := by
   obtain ⟨I, hI, hzl, hcompl⟩ := exists_isRadical_zeroLocus_eq_compl_opens (A := A) U
   exact ⟨I, hI, IsNoetherian.noetherian I, hzl, hcompl⟩
 
@@ -231,14 +233,14 @@ scheme instead, which is what reading a subset of a scheme inside a chart of it 
 The reduced induced scheme on `Z'` is reduced, and the composite of its canonical inclusion with
 `h` is a preimmersion with image exactly `Z`, so
 `AlgebraicGeometry.exists_isIso_reducedInducedScheme_of_range_eq` recognises it. -/
-theorem exists_isIso_reducedInducedScheme_of_image_eq {X X' : Scheme.{u}} (h : X' ⟶ X)
-    [IsPreimmersion h] {Z : Set X} (hZ : IsLocallyClosed Z) {Z' : Set X'}
+theorem exists_isIso_reducedInducedScheme_of_image_eq {X X' : AlgebraicGeometry.Scheme.{u}} (h : X' ⟶ X)
+    [AlgebraicGeometry.IsPreimmersion h] {Z : Set X} (hZ : IsLocallyClosed Z) {Z' : Set X'}
     (hZ' : IsLocallyClosed Z') (himg : h '' Z' = Z) :
     ∃ e : reducedInducedScheme Z hZ ≅ reducedInducedScheme Z' hZ',
       e.hom ≫ reducedInducedInclusion Z' hZ' ≫ h = reducedInducedInclusion Z hZ := by
   have hrange : Set.range (reducedInducedInclusion Z' hZ' ≫ h) = Z := by
     have hfun : ⇑(reducedInducedInclusion Z' hZ' ≫ h) =
-        ⇑h ∘ ⇑(reducedInducedInclusion Z' hZ') := funext fun y ↦ Scheme.Hom.comp_apply _ _ _
+        ⇑h ∘ ⇑(reducedInducedInclusion Z' hZ') := funext fun y ↦ AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
     rw [hfun, Set.range_comp, range_inclusion Z' hZ', himg]
   exact exists_isIso_reducedInducedScheme_of_range_eq Z hZ _ hrange
 
@@ -254,9 +256,9 @@ henselization half is written over the spectrum of a ring. The chart morphism
 `AlgebraicGeometry.IsAffineOpen.fromSpec` is an open immersion, hence a preimmersion, and its
 image is `W`, so
 `AlgebraicGeometry.exists_isIso_reducedInducedScheme_of_image_eq` applies. -/
-theorem exists_isIso_reducedInducedScheme_fromSpec {T : Scheme.{u}} {W : T.Opens}
-    (hW : IsAffineOpen W) {Z : Set T} (hZ : IsLocallyClosed Z) (hZW : Z ⊆ (W : Set T))
-    {Z' : Set (Spec Γ(T, W))} (hZ' : IsLocallyClosed Z') (hZ'eq : Z' = hW.fromSpec ⁻¹' Z) :
+theorem exists_isIso_reducedInducedScheme_fromSpec {T : AlgebraicGeometry.Scheme.{u}} {W : T.Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) {Z : Set T} (hZ : IsLocallyClosed Z) (hZW : Z ⊆ (W : Set T))
+    {Z' : Set (AlgebraicGeometry.Spec Γ(T, W))} (hZ' : IsLocallyClosed Z') (hZ'eq : Z' = hW.fromSpec ⁻¹' Z) :
     ∃ e : reducedInducedScheme Z hZ ≅ reducedInducedScheme Z' hZ',
       e.hom ≫ reducedInducedInclusion Z' hZ' ≫ hW.fromSpec = reducedInducedInclusion Z hZ := by
   refine exists_isIso_reducedInducedScheme_of_image_eq hW.fromSpec hZ hZ' ?_
@@ -265,10 +267,10 @@ theorem exists_isIso_reducedInducedScheme_fromSpec {T : Scheme.{u}} {W : T.Opens
 
 /-- The preimage, in an affine open chart, of the part of the chart outside an open set is the
 complement of an open set of the chart. -/
-theorem preimage_fromSpec_inter_compl {T : Scheme.{u}} {W : T.Opens} (hW : IsAffineOpen W)
+theorem preimage_fromSpec_inter_compl {T : AlgebraicGeometry.Scheme.{u}} {W : T.Opens} (hW : AlgebraicGeometry.IsAffineOpen W)
     (U₀ : T.Opens) :
     hW.fromSpec ⁻¹' ((W : Set T) ∩ (U₀ : Set T)ᶜ) =
-      ((hW.fromSpec ⁻¹ᵁ U₀ : (Spec Γ(T, W)).Opens) : Set (Spec Γ(T, W)))ᶜ := by
+      ((hW.fromSpec ⁻¹ᵁ U₀ : (AlgebraicGeometry.Spec Γ(T, W)).Opens) : Set (AlgebraicGeometry.Spec Γ(T, W)))ᶜ := by
   have huniv : hW.fromSpec ⁻¹' (W : Set T) = Set.univ :=
     Set.univ_subset_iff.mp fun x _ ↦ hW.range_fromSpec.le ⟨x, rfl⟩
   rw [Set.preimage_inter, Set.preimage_compl, huniv, Set.univ_inter]
@@ -291,10 +293,10 @@ The subset is a binder with the equation naming it beside it, both for `Z` upsta
 zero locus downstairs: writing a zero locus into the subset argument of
 `Stacks.ZariskiAndSeparation.ReducedInducedLocallyClosed.reducedInducedScheme` leaves the ambient
 scheme to be recovered from `Set (PrimeSpectrum _)` by unification, which does not terminate. -/
-theorem exists_isRadical_fg_isIso_reducedInducedScheme_fromSpec {T : Scheme.{u}} {W : T.Opens}
-    (hW : IsAffineOpen W) (hN : IsNoetherianRing Γ(T, W)) (U₀ : T.Opens) {Z : Set T}
+theorem exists_isRadical_fg_isIso_reducedInducedScheme_fromSpec {T : AlgebraicGeometry.Scheme.{u}} {W : T.Opens}
+    (hW : AlgebraicGeometry.IsAffineOpen W) (hN : IsNoetherianRing Γ(T, W)) (U₀ : T.Opens) {Z : Set T}
     (hZ : IsLocallyClosed Z) (hZeq : Z = (W : Set T) ∩ (U₀ : Set T)ᶜ) :
-    ∃ (I : Ideal Γ(T, W)) (Z' : Set (Spec Γ(T, W))) (hZ' : IsLocallyClosed Z')
+    ∃ (I : Ideal Γ(T, W)) (Z' : Set (AlgebraicGeometry.Spec Γ(T, W))) (hZ' : IsLocallyClosed Z')
       (e : reducedInducedScheme Z hZ ≅ reducedInducedScheme Z' hZ'),
       I.IsRadical ∧ I.FG ∧ Z' = PrimeSpectrum.zeroLocus (I : Set Γ(T, W)) ∧
         e.hom ≫ reducedInducedInclusion Z' hZ' ≫ hW.fromSpec = reducedInducedInclusion Z hZ := by
@@ -308,3 +310,4 @@ theorem exists_isRadical_fg_isIso_reducedInducedScheme_fromSpec {T : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

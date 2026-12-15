@@ -36,8 +36,8 @@ universe u
 
 namespace Stacks.Drinfeld
 
-variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [IsIntegral X] [ConnectedSpace X]
-  (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+variable {k : Type u} [Field k] [Finite k] {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [ConnectedSpace X]
+  (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 include f in
 /-- **For `ℓ = p`, a nonzero cusp form gives an eigenform contradicting 03VT.** Let `X` be a
@@ -47,14 +47,14 @@ of `ℚ_p`. If `C(Ω) ≠ 0` for the function field of `X`, there is an eigenfor
 `u_v = 1`), and no continuous `ρ : π₁(X) → GL₂(E)`, `E` a finite extension of `ℚ_p` embedded in
 `Ω`, has `t_v = Tr ρ(F_v)` and `u_v = q_v⁻¹ det ρ(F_v)`. -/
 public theorem exists_eigenform_not_isFrobeniusCompatible_of_cuspFormsCentralChar_ne_bot
-    (base : GeometricPoint X) {p : ℕ} [Fact p.Prime] (hp : p = ringChar k)
+    (base : AlgebraicGeometry.GeometricPoint X) {p : ℕ} [Fact p.Prime] (hp : p = ringChar k)
     {Ω : Type u} [Field Ω] [Algebra ℚ_[p] Ω] [IsAlgClosure ℚ_[p] Ω] [Algebra ℤ_[p] Ω]
     [IsScalarTower ℤ_[p] ℚ_[p] Ω] (hC : cuspFormsCentralChar X.functionField Ω ≠ ⊥) :
     ∃ (φ : GL (Fin 2) (AdeleRing X.functionField) → Ω) (t u : Place X.functionField → Ω),
       IsEigenform φ t u ∧
       (∀ v, ∃ w : (integralClosure ℤ_[p] Ω)ˣ, ((w : integralClosure ℤ_[p] Ω) : Ω) = u v) ∧
       ∀ (E : TopologicalFieldExtension ℚ_[p]) (j : E.carrier →ₐ[ℚ_[p]] Ω)
-        (ρ : EtaleFundamentalGroup X base →* GL (Fin 2) E.carrier),
+        (ρ : AlgebraicGeometry.EtaleFundamentalGroup X base →* GL (Fin 2) E.carrier),
         Continuous (fun g => (ρ g : Matrix (Fin 2) (Fin 2) E.carrier)) →
           ¬ IsFrobeniusCompatible base ρ j.toRingHom t u := by
   obtain ⟨_, _, _, _⟩ := exists_functionField_of_isCurve f

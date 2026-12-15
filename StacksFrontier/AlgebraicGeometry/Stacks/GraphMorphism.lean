@@ -112,9 +112,10 @@ one more application of the same longhand transfer and no part of Stacks 050I is
 * [Stacks Project, Tag 04YW](https://stacks.math.columbia.edu/tag/04YW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -210,7 +211,7 @@ noncomputable def identityGraphEquivalence (pX : X ⥤ C) (pY : Y ⥤ C) (F : X 
 
 end CategoryTheory.TwoFibreProductOver
 
-open CategoryTheory AlgebraicGeometry CategoryTheory.Bicategory
+open CategoryTheory _root_.CategoryTheory _root_.AlgebraicGeometry _root_.CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
 
@@ -781,3 +782,4 @@ theorem isQuasiSeparated_graph (g : 𝒳 ⟶ 𝒴) (p : 𝒳 ⟶ 𝒯) (q : 𝒴
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

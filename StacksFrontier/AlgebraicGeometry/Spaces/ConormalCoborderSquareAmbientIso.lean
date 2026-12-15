@@ -88,15 +88,17 @@ edge, that carries the `openSubMap`.  That is what makes both the monomorphism p
 * [Stacks Project, Tag 04CE](https://stacks.math.columbia.edu/tag/04CE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
     [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)]
     [hj' : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j')]
@@ -323,3 +325,4 @@ theorem isIso_kernelIdealZPowSquareMap_coborderSquare_comp (hsq : j ≫ a = b �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -23,7 +23,7 @@ over `Y`. Comparing the twisted inverse images of `Z ⟶ Y` and `X̄ₖ ⟶ Y` o
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -33,8 +33,8 @@ universe u
 
 namespace Stacks.Duality.DominatingCompactification
 
-variable {S : Scheme.{u}} {X Y : FTS S} (f : X ⟶ Y)
-  (j₁ j₂ : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- The two compactifications agree on `X` over `Y`. -/
 theorem immersion_comp_toBase_eq :
@@ -42,8 +42,8 @@ theorem immersion_comp_toBase_eq :
   rw [Category.id_comp, immersion_comp_toBase, immersion_comp_toBase]
 
 /-- The graph `X ⟶ X̄₁ ×_Y X̄₂` of the two open immersions. -/
-abbrev graph : X.left ⟶ pullback j₁.toBase j₂.toBase :=
-  GraphClosure.graph j₁.toBase j₂.toBase j₁.immersion j₂.immersion (𝟙 X.left)
+abbrev graph : X.left ⟶ Limits.pullback j₁.toBase j₂.toBase :=
+  AlgebraicGeometry.GraphClosure.graph j₁.toBase j₂.toBase j₁.immersion j₂.immersion (𝟙 X.left)
     (immersion_comp_toBase_eq f j₁ j₂)
 
 /-- The dominating compactification: the scheme-theoretic closure of the graph. -/
@@ -54,17 +54,17 @@ abbrev immersion : X.left ⟶ space f j₁ j₂ := (graph f j₁ j₂).toImage
 
 /-- The projection of the dominating compactification to the first compactification. -/
 abbrev fst : space f j₁ j₂ ⟶ j₁.space :=
-  GraphClosure.closureFst j₁.toBase j₂.toBase j₁.immersion j₂.immersion (𝟙 X.left)
+  AlgebraicGeometry.GraphClosure.closureFst j₁.toBase j₂.toBase j₁.immersion j₂.immersion (𝟙 X.left)
     (immersion_comp_toBase_eq f j₁ j₂)
 
 /-- The projection of the dominating compactification to the second compactification. -/
 abbrev snd : space f j₁ j₂ ⟶ j₂.space :=
-  GraphClosure.closureSnd j₁.toBase j₂.toBase j₁.immersion j₂.immersion (𝟙 X.left)
+  AlgebraicGeometry.GraphClosure.closureSnd j₁.toBase j₂.toBase j₁.immersion j₂.immersion (𝟙 X.left)
     (immersion_comp_toBase_eq f j₁ j₂)
 
 /-- The two projections of the dominating compactification agree as morphisms to `Y`. -/
 theorem fst_comp_toBase : fst f j₁ j₂ ≫ j₁.toBase = snd f j₁ j₂ ≫ j₂.toBase := by
-  simp [fst, snd, GraphClosure.closureFst, GraphClosure.closureSnd, pullback.condition]
+  simp [fst, snd, AlgebraicGeometry.GraphClosure.closureFst, AlgebraicGeometry.GraphClosure.closureSnd, pullback.condition]
 
 variable [CompactSpace S] [QuasiSeparatedSpace S]
 
@@ -72,7 +72,7 @@ variable [CompactSpace S] [QuasiSeparatedSpace S]
 quasi-compact open immersion `j₁`. -/
 instance : QuasiCompact (graph f j₁ j₂) := by
   have : QuasiCompact (graph f j₁ j₂ ≫ pullback.fst j₁.toBase j₂.toBase) := by
-    rw [GraphClosure.graph_fst]; infer_instance
+    rw [AlgebraicGeometry.GraphClosure.graph_fst]; infer_instance
   exact QuasiCompact.of_comp _ (pullback.fst j₁.toBase j₂.toBase)
 
 /-- The map of `X` into the dominating compactification is an open immersion. -/
@@ -83,23 +83,23 @@ instance : IsClosedImmersion (𝟙 X.left) := inferInstance
 
 /-- The first projection is an isomorphism over `X`. -/
 theorem isPullback_fst : IsPullback (immersion f j₁ j₂) (𝟙 X.left) (fst f j₁ j₂) j₁.immersion :=
-  isPullback_id_of_preimage_opensRange_eq _ _ _ (GraphClosure.toImage_closureFst _ _ _ _ _ _)
-    (GraphClosure.preimage_closureFst _ _ _ _ _ _)
+  AlgebraicGeometry.isPullback_id_of_preimage_opensRange_eq _ _ _ (AlgebraicGeometry.GraphClosure.toImage_closureFst _ _ _ _ _ _)
+    (AlgebraicGeometry.GraphClosure.preimage_closureFst _ _ _ _ _ _)
 
 /-- The second projection is an isomorphism over `X`. -/
 theorem isPullback_snd : IsPullback (immersion f j₁ j₂) (𝟙 X.left) (snd f j₁ j₂) j₂.immersion :=
-  isPullback_id_of_preimage_opensRange_eq _ _ _
-    (by rw [GraphClosure.toImage_closureSnd, Category.id_comp])
-    (GraphClosure.preimage_closureSnd _ _ _ _ _ _)
+  AlgebraicGeometry.isPullback_id_of_preimage_opensRange_eq _ _ _
+    (by rw [AlgebraicGeometry.GraphClosure.toImage_closureSnd, Category.id_comp])
+    (AlgebraicGeometry.GraphClosure.preimage_closureSnd _ _ _ _ _ _)
 
 /-- The dominating compactification is proper over the first one. -/
 instance : IsProper (fst f j₁ j₂) := by
-  dsimp [fst, GraphClosure.closureFst]
+  dsimp [fst, AlgebraicGeometry.GraphClosure.closureFst]
   infer_instance
 
 /-- The dominating compactification is proper over the second one. -/
 instance : IsProper (snd f j₁ j₂) := by
-  dsimp [snd, GraphClosure.closureSnd]
+  dsimp [snd, AlgebraicGeometry.GraphClosure.closureSnd]
   infer_instance
 
 /-- The underlying scheme of `X`, as an object over `Y`, is quasi-compact. -/

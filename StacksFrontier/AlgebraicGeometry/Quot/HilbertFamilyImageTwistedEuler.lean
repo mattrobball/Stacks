@@ -25,15 +25,17 @@ same twisted Euler characteristics, hence the same Hilbert polynomials.
   `AlgebraicGeometry.Space.twistedEuler_hilbertFamilyOverImageOfClosed` (closed immersions).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y A : AlgebraicSpaces B S hS} {π : X ⟶ Y} {bX : X ⟶ A} {bY : Y ⟶ A}
   (hπ : π ≫ bY = bX) (hfX : IsFinitePresentation B S hS bX.hom)
   (hfY : IsFinitePresentation B S hS bY.hom)
@@ -64,15 +66,15 @@ theorem twistedEuler_hilbertCohObject_image {T : BigFppfOver B S hS}
   subst hyZ
   let m := schemeBaseChangeOfMap hπ (CostructuredArrow.mk x.toBase)
   let y : HilbertFamilyOver bY T := ⟨x.toBase, ⟨_, hc, hfp, hfl, hpr⟩⟩
-  let φ : x.subspace ≅ y.subspace := ObjectProperty.isoMk _ (asIso (x.family.Z.toImage m))
+  let φ : x.subspace ≅ y.subspace := ObjectProperty.isoMk _ (asIso ((CategoryTheory.Subfunctor.toImage x.family.Z m)))
   have hφ : φ.hom ≫ y.subspaceInclusion ≫ schemeBaseChangeProjectionHom B S hS bY
       (CostructuredArrow.mk y.toBase) =
       x.subspaceInclusion ≫ schemeBaseChangeProjectionHom B S hS bX
         (CostructuredArrow.mk x.toBase) := by
     apply ObjectProperty.hom_ext
-    change x.family.Z.toImage m ≫ (x.family.Z.image m).ι ≫ pullback.snd bY.hom x.toBase =
+    change (CategoryTheory.Subfunctor.toImage x.family.Z m) ≫ (x.family.Z.image m).ι ≫ pullback.snd bY.hom x.toBase =
       x.family.Z.ι ≫ pullback.snd bX.hom x.toBase
-    rw [← Category.assoc, Subfunctor.toImage_ι, Category.assoc]
+    rw [← Category.assoc, CategoryTheory.Subfunctor.toImage_ι, Category.assoc]
     exact congrArg (x.family.Z.ι ≫ ·) (schemeBaseChangeOfMap_snd hπ (CostructuredArrow.mk x.toBase))
   let p := x.subspaceInclusion ≫ (ObjectProperty.homMk (pullback.fst bX.hom x.toBase) :
     schemeBaseChangeSpace bX (CostructuredArrow.mk x.toBase) ⟶ X)
@@ -81,8 +83,8 @@ theorem twistedEuler_hilbertCohObject_image {T : BigFppfOver B S hS}
   have hp : p ≫ π = p' := by
     apply ObjectProperty.hom_ext
     change (x.family.Z.ι ≫ pullback.fst bX.hom x.toBase) ≫ π.hom =
-      x.family.Z.toImage m ≫ (x.family.Z.image m).ι ≫ pullback.fst bY.hom x.toBase
-    rw [← Category.assoc (x.family.Z.toImage m), Subfunctor.toImage_ι, Category.assoc,
+      (CategoryTheory.Subfunctor.toImage x.family.Z m) ≫ (x.family.Z.image m).ι ≫ pullback.fst bY.hom x.toBase
+    rw [← Category.assoc ((CategoryTheory.Subfunctor.toImage x.family.Z m)), CategoryTheory.Subfunctor.toImage_ι, Category.assoc,
       Category.assoc]
     exact (congrArg (x.family.Z.ι ≫ ·)
       (schemeBaseChangeOfMap_fst hπ (CostructuredArrow.mk x.toBase))).symm
@@ -135,3 +137,4 @@ theorem hilbertFamilyOverImageOfClosed_mem_hilbertPolynomialSubfunctor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

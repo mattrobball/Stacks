@@ -32,8 +32,8 @@ theorem derivedToOrdinaryPullbackSingle_naturality {X Y : RingedSpace.{u, u}} (f
   have h1 := (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing Y)) d).hom.naturality g
   have h2 := (derivedPullbackComparison f).naturality
     ((HomotopyCategory.singleFunctor (SheafOfModules.{u} (structureSheafRing Y)) d).map g)
-  have h3 := ((RingedSpaceModuleAdjunction.modulePullback f).mapHomotopyCategorySingleFunctor
-    d).hom.naturality g
+  have h3 := ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (RingedSpaceModuleAdjunction.modulePullback f)
+    d)).hom.naturality g
   have h4 := (singleFunctorIsoCompQh (SheafOfModules.{u} (structureSheafRing X)) d).inv.naturality
     ((RingedSpaceModuleAdjunction.modulePullback f).map g)
   simp only [Functor.comp_map] at h1 h2 h3 h4
@@ -57,7 +57,7 @@ theorem truncGEIsoSingleHomology_hom_naturality {C : Type*} [Category C] [Abelia
       α ≫ inv ((TStructure.t.truncLTι (d + 1)).app K') := by
     rw [IsIso.inv_comp_eq, ← Category.assoc, IsIso.eq_comp_inv]
     exact ((TStructure.t.truncLTι (d + 1)).naturality α)
-  have hφ := (truncGELTIsoHomologyFunctorCompSingleFunctor (C := C) d).hom.naturality α
+  have hφ := (Stacks.DerivedCategory.truncGELTIsoHomologyFunctorCompSingleFunctor (C := C) d).hom.naturality α
   simp only [truncGEIsoSingleHomology, Iso.trans_hom, Iso.symm_hom, Functor.mapIso_inv,
     asIso_inv, Iso.app_hom, Functor.comp_map] at hφ ⊢
   rw [← Category.assoc, ← Functor.map_comp, ← hι, Functor.map_comp, Category.assoc,
@@ -112,49 +112,49 @@ variable [HasSheafify J AddCommGrpCat.{u}]
 variable
   [(Stacks.SheafOfModules.Tensor.sheafTensor R).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor R).obj M).Additive]
-  [∀ (K L : CochainComplex (Modules R) ℤ),
+  [∀ (K L : CochainComplex (DerivedTensor.RingedSite.Modules R) ℤ),
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor R)
       (ComplexShape.up ℤ)]
 
 /-- The derived-to-ordinary tensor comparison `A[0] ⊗^L F[0] ⟶ (A ⊗ F)[0]` is natural in `F`. -/
-theorem tensorSingleToSingle_naturality_right (A : Modules R) {F F' : Modules R} (g : F ⟶ F') :
+theorem tensorSingleToSingle_naturality_right (A : DerivedTensor.RingedSite.Modules R) {F F' : DerivedTensor.RingedSite.Modules R} (g : F ⟶ F') :
     ((derivedTensorProductFunctor R).obj (DerivedCategory.Q.obj (sg R A))).map
         (DerivedCategory.Q.map
-          ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map g))
+          ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map g))
         ≫ tensorSingleToSingle R A F' =
       tensorSingleToSingle R A F ≫ DerivedCategory.Q.map
-        ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map
+        ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map
           (((Stacks.SheafOfModules.Tensor.sheafTensor R).obj A).map g)) := by
   have h := (canonicalDerivedTensorProduct R).toTensor_naturality (𝟙 (sg R A))
-    ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map g)
-  rw [(DerivedCategory.Q (C := Modules R)).map_id (sg R A),
+    ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map g)
+  rw [(DerivedCategory.Q (C := DerivedTensor.RingedSite.Modules R)).map_id (sg R A),
     (canonicalDerivedTensorProduct R).tensor.map_id (DerivedCategory.Q.obj (sg R A)),
     NatTrans.id_app, Category.id_comp] at h
-  have h2 := Stacks.DegreeZeroTensor.map_sq (DerivedCategory.Q (C := Modules R)) _ _ _ _
+  have h2 := Stacks.DegreeZeroTensor.map_sq (DerivedCategory.Q (C := DerivedTensor.RingedSite.Modules R)) _ _ _ _
     (totSingleIsoSingle_hom_naturality_second R A g)
   rw [tensorSingleToSingle, tensorSingleToSingle]
   exact Stacks.DegreeZeroTensor.two_sq _ _ _ _ _ _ _ h h2
 
 /-- The degree-`c` read-off `Hᶜ(A[c] ⊗^L G[0]) ≅ A ⊗ G` is natural in `G`. -/
-theorem degreeSingleLeftTensorIso_hom_naturality (A : Modules R) {G G' : Modules R} (g : G ⟶ G')
+theorem degreeSingleLeftTensorIso_hom_naturality (A : DerivedTensor.RingedSite.Modules R) {G G' : DerivedTensor.RingedSite.Modules R} (g : G ⟶ G')
     (c : ℤ) :
-    (DerivedCategory.homologyFunctor (Modules R) c).map
+    (DerivedCategory.homologyFunctor (DerivedTensor.RingedSite.Modules R) c).map
         (((derivedTensorProductFunctor R).obj
-          ((DerivedCategory.singleFunctor (Modules R) c).obj A)).map
+          ((DerivedCategory.singleFunctor (DerivedTensor.RingedSite.Modules R) c).obj A)).map
           (DerivedCategory.Q.map
-            ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map g)))
+            ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map g)))
         ≫ (degreeSingleLeftTensorIso R A G' c).hom =
       (degreeSingleLeftTensorIso R A G c).hom ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor R).obj A).map g := by
   let T := derivedTensorProductFunctor R
   let sg' :=
-    DerivedCategory.Q.map ((HomologicalComplex.single (Modules R) (ComplexShape.up ℤ) 0).map g)
+    DerivedCategory.Q.map ((HomologicalComplex.single (DerivedTensor.RingedSite.Modules R) (ComplexShape.up ℤ) 0).map g)
   have h1 : (T.map (singleShiftIso R A c).hom).app (DerivedCategory.Q.obj (sg R G)) ≫
       (T.obj _).map sg' = (T.obj _).map sg' ≫
         (T.map (singleShiftIso R A c).hom).app (DerivedCategory.Q.obj (sg R G')) :=
     ((T.map (singleShiftIso R A c).hom).naturality sg').symm
   have h2 := NatTrans.shift_app_comm (T.flip.map sg') (-c) (DerivedCategory.Q.obj (sg R A))
-  have h3 := ((Stacks.HomologyShift.homologyShiftIso (Modules R) (-c) c 0 (by lia)).hom.naturality
+  have h3 := ((Stacks.HomologyShift.homologyShiftIso (DerivedTensor.RingedSite.Modules R) (-c) c 0 (by lia)).hom.naturality
     ((T.obj (DerivedCategory.Q.obj (sg R A))).map sg'))
   have h4 := degreeZeroTensorMap_naturality_second R A g
   simp only [Functor.comp_map, Functor.flip_map_app] at h2 h3
@@ -176,7 +176,7 @@ theorem tensorDerivedPullbackToSingle_naturality
     (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     {G G' : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace)} (g : G ⟶ G') :
     ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
-        ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F)).map
+        ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F)).map
         ((derivedPullback f.toLRSHom.toShHom).map ((singleFunctor _ 0).map g)) ≫
         tensorDerivedPullbackToSingle f F G' =
       tensorDerivedPullbackToSingle f F G ≫ (singleFunctor _ 0).map
@@ -186,7 +186,7 @@ theorem tensorDerivedPullbackToSingle_naturality
   have h2 := tensorSingleToSingle_naturality_right X.toRingedSpace.sheaf F
     ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).map g)
   have h3 := Stacks.DegreeZeroTensor.map_sq ((derivedTensorProductFunctor X.toRingedSpace.sheaf).obj
-        ((singleFunctor (Modules X.toRingedSpace.sheaf) 0).obj F)) _ _ _ _ h1
+        ((singleFunctor (DerivedTensor.RingedSite.Modules X.toRingedSpace.sheaf) 0).obj F)) _ _ _ _ h1
   rw [tensorDerivedPullbackToSingle, tensorDerivedPullbackToSingle]
   exact Stacks.DegreeZeroTensor.two_sq _ _ _ _ _ _ _ h3 h2
 

@@ -159,11 +159,13 @@ a localization.
 * [StacksProject 05TA](https://stacks.math.columbia.edu/tag/05TA), existence of `LF` on `D⁻`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject HomotopyCategory DerivedCategory
+open _root_.CategoryTheory Limits ZeroObject _root_.HomotopyCategory _root_.DerivedCategory
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
@@ -266,9 +268,9 @@ variable {A : Type u₁} [Category.{v₁} A] {B : Type u₂} [Category.{v₂} B]
     DerivedCategory.Plus.Qh ⋙ LF')
   [LF'.IsRightDerivedFunctor α' (HomotopyCategory.Plus.quasiIso Aᵒᵖ)]
   (P : ObjectProperty A)
-  (hP : ∀ X : A, P X ↔ (F.op.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
+  (hP : ∀ X : A, P X ↔ (ComputesRightDerived (F.op.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
     (HomotopyCategory.Plus.quasiIso Aᵒᵖ)
-    ((HomotopyCategory.Plus.singleFunctor Aᵒᵖ 0).obj (Opposite.op X)))
+    ((HomotopyCategory.Plus.singleFunctor Aᵒᵖ 0).obj (Opposite.op X))))
   (hepi : ∀ X : A, ∃ (Y : A) (p : Y ⟶ X) (_ : Epi p), P Y)
   (n : ℕ) (hn : ∀ X : A, IsZero ((DerivedCategory.Plus.homologyFunctor Bᵒᵖ n).obj
     (LF'.obj ((DerivedCategory.Plus.singleFunctor Aᵒᵖ 0).obj (Opposite.op X)))))
@@ -339,12 +341,12 @@ private lemma hasLeftDerivedFunctor :
   rw [Functor.hasLeftDerivedFunctor_iff _ DerivedCategory.Qh
     (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
   refine hasRightKanExtension_of_op (hasLeftKanExtension_of_equivalence
-    (homotopyOpEquivalence (C := A)) (derivedOpEquivalence (C := A))
-    (derivedOpEquivalence (C := B)) ?_ ?_ h)
+    (HomotopyCategory.homotopyOpEquivalence (C := A)) (Stacks.DerivedCategory.derivedOpEquivalence (C := A))
+    (Stacks.DerivedCategory.derivedOpEquivalence (C := B)) ?_ ?_ h)
   · exact Functor.isoWhiskerLeft _ (homotopyOpEquivalenceFunctorCompQhIso (A := A)).symm ≪≫
-      (homotopyOpEquivalence (C := A)).invFunIdAssoc DerivedCategory.Qh
+      (HomotopyCategory.homotopyOpEquivalence (C := A)).invFunIdAssoc DerivedCategory.Qh
   · exact Functor.isoWhiskerLeft _ (homotopyOpEquivalenceFunctorCompMapQhIso F).symm ≪≫
-      (homotopyOpEquivalence (C := A)).invFunIdAssoc _
+      (HomotopyCategory.homotopyOpEquivalence (C := A)).invFunIdAssoc _
 
 omit [HasDerivedCategory Aᵒᵖ] [HasDerivedCategory Bᵒᵖ] [PreservesFiniteColimits F] in
 /-- A left derived functor of `F` on `D(𝒜)` preserves zero morphisms: it sends the zero object
@@ -390,10 +392,10 @@ private lemma isIso_homologyFunctor_map_truncLEι
     IsIso ((DerivedCategory.homologyFunctor B i).map
       (LF.map ((TStructure.t.truncLEι (a + (n : ℤ) - 1)).app E))) := by
   have := isRightDerivedFunctor_opLF F LF α
-  obtain ⟨θ, hθ⟩ := exists_truncOpIso (a + (n : ℤ) - 1) E
+  obtain ⟨θ, hθ⟩ := Stacks.DerivedCategory.exists_truncOpIso (a + (n : ℤ) - 1) E
   have h4b := (((op_conclusion_of_isZero_leftDerived F LF' α' P hP hepi n hn).2.2 (opLF LF)
     (opAlphaTransport F LF α)).2
-    ((derivedOpEquivalence (C := A)).functor.obj (Opposite.op E))).2.1 (-a) (-i) (by omega)
+    ((Stacks.DerivedCategory.derivedOpEquivalence (C := A)).functor.obj (Opposite.op E))).2.1 (-a) (-i) (by omega)
   rw [show -a - (n : ℤ) + 1 = -(a + (n : ℤ) - 1) by ring, ← hθ, Functor.map_comp,
     Functor.map_comp] at h4b
   exact (isIso_homologyFunctor_map_opLF_map_iff LF i
@@ -417,10 +419,10 @@ private lemma isIso_homologyFunctor_map_truncGEπ
     IsIso ((DerivedCategory.homologyFunctor B i).map
       (LF.map ((TStructure.t.truncGEπ b).app E))) := by
   have := isRightDerivedFunctor_opLF F LF α
-  obtain ⟨θ, hθ⟩ := exists_truncOpIso' b E
+  obtain ⟨θ, hθ⟩ := Stacks.DerivedCategory.exists_truncOpIso' b E
   have h4a := (((op_conclusion_of_isZero_leftDerived F LF' α' P hP hepi n hn).2.2 (opLF LF)
     (opAlphaTransport F LF α)).2
-    ((derivedOpEquivalence (C := A)).functor.obj (Opposite.op E))).1 (-b) (-i) (by omega)
+    ((Stacks.DerivedCategory.derivedOpEquivalence (C := A)).functor.obj (Opposite.op E))).1 (-b) (-i) (by omega)
   refine (isIso_homologyFunctor_map_opLF_map_iff LF i ((TStructure.t.truncGEπ b).app E)).1 ?_
   rw [← hθ, Functor.map_comp, Functor.map_comp]
   infer_instance
@@ -457,9 +459,9 @@ public theorem hasLeftDerivedFunctor_of_isZero_leftDerived
     [LF'.IsRightDerivedFunctor α' (HomotopyCategory.Plus.quasiIso Aᵒᵖ)]
     (P : ObjectProperty A)
     (hP : ∀ X : A, P X ↔
-      (F.op.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh).ComputesRightDerived
+      (ComputesRightDerived (F.op.mapHomotopyCategoryPlus ⋙ DerivedCategory.Plus.Qh)
       (HomotopyCategory.Plus.quasiIso Aᵒᵖ)
-      ((HomotopyCategory.Plus.singleFunctor Aᵒᵖ 0).obj (Opposite.op X)))
+      ((HomotopyCategory.Plus.singleFunctor Aᵒᵖ 0).obj (Opposite.op X))))
     (hepi : ∀ X : A, ∃ (Y : A) (p : Y ⟶ X) (_ : Epi p), P Y)
     (n : ℕ) (hn : ∀ X : A, IsZero ((DerivedCategory.Plus.homologyFunctor Bᵒᵖ n).obj
       (LF'.obj ((DerivedCategory.Plus.singleFunctor Aᵒᵖ 0).obj (Opposite.op X))))) :
@@ -499,3 +501,4 @@ end Solution
 end CategoryTheory.Functor
 
 end
+end Stacks

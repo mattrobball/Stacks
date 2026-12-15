@@ -22,9 +22,10 @@ the first Fitting ideal of `Ω_{(B/𝔪^{n+1}B)/(k⟦t⟧/𝔪^{n+1})}`. This is
 * [Stacks Project, Tag 07ZA](https://stacks.math.columbia.edu/tag/07ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -88,3 +89,4 @@ theorem algebraMap_pow_X_mem_fittingIdeal_levelFiber [Module.Finite B Ω[B⁄Pow
 end Deformation.Examples.Smoothing
 
 end
+end Stacks

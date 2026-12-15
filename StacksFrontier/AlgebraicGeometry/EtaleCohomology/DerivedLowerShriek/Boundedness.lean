@@ -34,7 +34,7 @@ universe u
 namespace Stacks.EtaleCohomology
 
 variable (Λ : Type) [Ring Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- If `m • 1 = 0` in `Λ` with `m > 0`, the underlying abelian sheaf of every sheaf of
 `Λ`-modules on `X_étale` is torsion: it is annihilated by `m`. -/
@@ -52,9 +52,9 @@ the right derived functor of a left exact functor. -/
 theorem isGE_derivedLowerShriek_obj (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ X)) (a : ℤ)
     [K.IsGE a] : ((derivedLowerShriek.{u, 0} f j Λ).obj K).IsGE a :=
   have : ((etaleModuleDerivedExtensionByZero.{u, 0} Λ j.immersion).obj K).IsGE a :=
-    Functor.isGE_rightDerivedFunctorPlus_obj
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj
       (etaleModuleExtensionByZero.{u, 0} Λ j.immersion) K a
-  Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, 0} Λ j.toBase)
+  CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj (etaleModuleDirectImage.{u, 0} Λ j.toBase)
     ((etaleModuleDerivedExtensionByZero.{u, 0} Λ j.immersion).obj K) a
 
 /-- **The cohomological amplitude of `Rf_!` is bounded, for a torsion coefficient ring.** If

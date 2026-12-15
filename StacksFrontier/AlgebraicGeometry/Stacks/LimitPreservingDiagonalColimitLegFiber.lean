@@ -26,22 +26,24 @@ filler, is strict restriction to the cone point followed by evaluation of split 
 * [Stacks Project, Tag 02XA](https://stacks.math.columbia.edu/tag/02XA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
 attribute [local implicit_reducible] AsSmall AsSmall.up AsSmall.down
-  Deformation.Artin.colimitComparison Limits.CategoricalPullback.map
+  Deformation.Artin.colimitComparison CategoryTheory.Limits.CategoricalPullback.map
   Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback
   Limits.CategoricalPullback.π₁ Limits.CategoricalPullback.π₂
   Bicategory.InducedBicategory Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
-  Deformation.Artin.fiberDiagram Functor.splitPresheaf Cat.asSmallFunctor
-  fiberDiagramMap Cat.twoFibreProductStage
+  CategoryTheory.Functor.SplitFiber.restrict Deformation.Artin.fiberCocone
+  Deformation.Artin.fiberDiagram CategoryTheory.Functor.splitPresheaf Cat.asSmallFunctor
+  fiberDiagramMap CategoryTheory.Cat.twoFibreProductStage
 
 /-- **A chain of transports on either side of two morphisms is a single transport.** A composite
 `g ≫ m ≫ g'` interleaved with `eqToHom`s equals the same composite interleaved with fewer
@@ -58,8 +60,8 @@ private lemma conj_chain₃_eq {C : Type*} [Category C]
   subst e₁ e₂ e₃ e₄ e₅ e₆ e₇ e₈
   simp
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w} (BigFppfOver B S hS))
   (f : 𝒳 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
 /-- **The lower leg of Stacks 0CMW's diagonal square at a stage, in the cospan of fibres at the
@@ -73,12 +75,12 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal_fiber
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
     splitFiberCospanUp B S hS 𝒳 𝒴 f E j ⋙
-        Cat.twoFibreProductStage
+        CategoryTheory.Cat.twoFibreProductStage
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j ⋙
-        CategoricalPullback.mapDiagonal (Deformation.Artin.colimitComparison 𝒳.val.p E d)
+        CategoryTheory.Limits.CategoricalPullback.mapDiagonal (Deformation.Artin.colimitComparison 𝒳.val.p E d)
           (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
-          (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt)
+          (CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt)
           (Deformation.Artin.colimitComparison 𝒴.val.p E d)
           (canonicalTwoCell B S hS f E d) =
       splitFiberCospanRestrict B S hS 𝒳 𝒴 f E d j ⋙
@@ -88,7 +90,7 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal_fiber
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   have hι := Deformation.Artin.colimitComparison_ι 𝒳.val.p E d j.unop
   refine CategoryTheory.Functor.ext (fun P ↦ ?_) (fun P Q m ↦ ?_)
-  · refine Cat.categoricalPullback_obj_ext
+  · refine CategoryTheory.Cat.categoricalPullback_obj_ext
       (Functor.congr_obj hι ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j).obj P).fst)
       (Functor.congr_obj hι ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j).obj P).snd) ?_
     have hmid := Functor.congr_hom
@@ -98,29 +100,29 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal_fiber
     have hdown : AsSmall.down.map ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j).obj P).iso.hom =
         P.iso.hom :=
       congrArg (fun m ↦ AsSmall.down.map m)
-        (CategoricalPullback.asSmallMap_obj_iso_hom _ _)
+        (CategoryTheory.Limits.CategoricalPullback.asSmallMap_obj_iso_hom _ _)
     rw [hdown] at hmid
     have hlhs : ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j ⋙
-          Cat.twoFibreProductStage
+          CategoryTheory.Cat.twoFibreProductStage
             (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
             (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j ⋙
-          CategoricalPullback.mapDiagonal (Deformation.Artin.colimitComparison 𝒳.val.p E d)
+          CategoryTheory.Limits.CategoricalPullback.mapDiagonal (Deformation.Artin.colimitComparison 𝒳.val.p E d)
             (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
-            (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt)
+            (CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt)
             (Deformation.Artin.colimitComparison 𝒴.val.p E d)
             (canonicalTwoCell B S hS f E d)).obj P).iso.hom =
         (canonicalTwoCell B S hS f E d).hom.app
-            ((Cat.twoFibreProductStage
+            ((CategoryTheory.Cat.twoFibreProductStage
               (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
               (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j).obj
             ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j).obj P)).fst ≫
           (Deformation.Artin.colimitComparison 𝒴.val.p E d).map
-            ((Cat.twoFibreProductStage
+            ((CategoryTheory.Cat.twoFibreProductStage
               (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
               (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j).obj
               ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j).obj P)).iso.hom ≫
           (canonicalTwoCell B S hS f E d).inv.app
-            ((Cat.twoFibreProductStage
+            ((CategoryTheory.Cat.twoFibreProductStage
               (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
               (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j).obj
             ((splitFiberCospanUp B S hS 𝒳 𝒴 f E j).obj P)).snd := rfl
@@ -132,27 +134,27 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal_fiber
             ((splitFiberCospanRestrict B S hS 𝒳 𝒴 f E d j).obj P).iso.hom ≫
           (splitEvaluationIso B S hS f d.pt).inv.app
             ((splitFiberCospanRestrict B S hS 𝒳 𝒴 f E d j).obj P).snd := rfl
-    rw [Cat.twoFibreProductStage_obj_iso_hom, Functor.map_comp, Functor.map_comp,
+    rw [CategoryTheory.Cat.twoFibreProductStage_obj_iso_hom, Functor.map_comp, Functor.map_comp,
       hmid] at hlhs
-    simp only [Cat.twoFibreProductStage_obj_fst, Cat.twoFibreProductStage_obj_snd,
-      CategoricalPullback.map_obj_fst, CategoricalPullback.map_obj_snd,
+    simp only [CategoryTheory.Cat.twoFibreProductStage_obj_fst, CategoryTheory.Cat.twoFibreProductStage_obj_snd,
+      CategoryTheory.Limits.CategoricalPullback.map_obj_fst, CategoryTheory.Limits.CategoricalPullback.map_obj_snd,
       canonicalTwoCell_hom_app_ι B S hS 𝒳 𝒴 f E d j P.fst,
       canonicalTwoCell_inv_app_ι B S hS 𝒳 𝒴 f E d j P.snd,
       eqToHom_map] at hlhs
-    simp only [CategoricalPullback.map_obj_fst, CategoricalPullback.map_obj_snd,
-      CategoricalPullback.map_obj_iso_hom, Functor.map_comp] at hrhs
+    simp only [CategoryTheory.Limits.CategoricalPullback.map_obj_fst, CategoryTheory.Limits.CategoricalPullback.map_obj_snd,
+      CategoryTheory.Limits.CategoricalPullback.map_obj_iso_hom, Functor.map_comp] at hrhs
     refine hlhs.trans ?_
     rw [hrhs]
     simp only [eqToIso.inv, eqToHom_app, eqToHom_map, Category.assoc, eqToHom_trans]
     exact conj_chain₃_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
   · refine CategoricalPullback.Hom.ext ?_ ?_
-    · simp only [Functor.comp_map, CategoricalPullback.mapDiagonal_map_fst,
-        Cat.twoFibreProductStage_map_fst, CategoricalPullback.map_map_fst,
-        CategoricalPullback.comp_fst, Cat.categoricalPullback_eqToHom_fst]
+    · simp only [Functor.comp_map, CategoryTheory.Limits.CategoricalPullback.mapDiagonal_map_fst,
+        CategoryTheory.Cat.twoFibreProductStage_map_fst, CategoryTheory.Limits.CategoricalPullback.map_map_fst,
+        CategoricalPullback.comp_fst, CategoryTheory.Cat.categoricalPullback_eqToHom_fst]
       exact Functor.congr_hom hι (AsSmall.up.map m.fst)
-    · simp only [Functor.comp_map, CategoricalPullback.mapDiagonal_map_snd,
-        Cat.twoFibreProductStage_map_snd, CategoricalPullback.map_map_snd,
-        CategoricalPullback.comp_snd, Cat.categoricalPullback_eqToHom_snd]
+    · simp only [Functor.comp_map, CategoryTheory.Limits.CategoricalPullback.mapDiagonal_map_snd,
+        CategoryTheory.Cat.twoFibreProductStage_map_snd, CategoryTheory.Limits.CategoricalPullback.map_map_snd,
+        CategoricalPullback.comp_snd, CategoryTheory.Cat.categoricalPullback_eqToHom_snd]
       exact Functor.congr_hom hι (AsSmall.up.map m.snd)
 
 /-- **The lower leg of Stacks 0CMW's diagonal square at a stage.** The universe-lifted form of
@@ -164,14 +166,14 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal
     letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
     letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
     splitFiberCospanUp B S hS 𝒳 𝒴 f E j ⋙
-        Cat.twoFibreProductStage
+        CategoryTheory.Cat.twoFibreProductStage
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
           (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j ⋙
-        CategoricalPullback.mapDiagonal
+        CategoryTheory.Limits.CategoricalPullback.mapDiagonal
           (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
           (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
           (AsSmall.down ⋙
-            Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+            CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
             AsSmall.up)
           (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
           (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v} B S hS f E d) =
@@ -181,23 +183,23 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal
   let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
-  have hstep : CategoricalPullback.mapDiagonal
+  have hstep : CategoryTheory.Limits.CategoricalPullback.mapDiagonal
         (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
         (AsSmall.down ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt ⋙
           AsSmall.up)
         (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
         (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v} B S hS f E d) =
-      CategoricalPullback.mapDiagonal (Deformation.Artin.colimitComparison 𝒳.val.p E d)
+      CategoryTheory.Limits.CategoricalPullback.mapDiagonal (Deformation.Artin.colimitComparison 𝒳.val.p E d)
           (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)).toFunctor
-          (Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p f) d.pt)
+          (CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) d.pt)
           (Deformation.Artin.colimitComparison 𝒴.val.p E d)
           (canonicalTwoCell B S hS f E d) ⋙
         fiberCospanUp B S hS 𝒳 𝒴 f d.pt :=
-    CategoricalPullback.mapDiagonal_comp_asSmallMap _ _ _ _ (canonicalTwoCell B S hS f E d)
+    CategoryTheory.Limits.CategoricalPullback.mapDiagonal_comp_asSmallMap _ _ _ _ (canonicalTwoCell B S hS f E d)
   exact (congrArg (fun G ↦ splitFiberCospanUp B S hS 𝒳 𝒴 f E j ⋙
-      Cat.twoFibreProductStage
+      CategoryTheory.Cat.twoFibreProductStage
         (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E)
         (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS f E) j ⋙ G) hstep).trans
     (congrArg (fun G ↦ G ⋙ fiberCospanUp B S hS 𝒳 𝒴 f d.pt)
@@ -206,3 +208,4 @@ lemma splitFiberCospanUp_comp_twoFibreProductStage_comp_mapDiagonal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -30,26 +30,28 @@ In the namespace `AlgebraicGeometry.Space`:
 * `DescentSituation.isGlobalFunctionsColimit_of_isSiteSmall`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Chart restriction against pullback of global functions -/
 
 section ChartCompatibility
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 end ChartCompatibility
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : DescentSituation B S hS hZ I)
 
 /-! ### The assertion of Stacks 07SI for the structure sheaf -/
@@ -58,8 +60,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 section Transport
 
-variable {B' : BigFppfSite.{u}} {S' : Scheme.{u}} {hS' : B'.Contains S'}
-  {hZ' : B'.Contains (⊤_ Scheme.{u})} {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
+variable {B' : BigFppfSite.{u}} {S' : AlgebraicGeometry.Scheme.{u}} {hS' : B'.Contains S'}
+  {hZ' : B'.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)]
   (E : DescentSituation B' S' hS' hZ' J)
 
 end Transport
@@ -69,7 +71,7 @@ end Transport
 section Wiring
 
 variable {B : BigFppfSite.{u}} {I : Type u}
-  {S : Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})}
+  {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
   [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **The separation clause of Stacks 07SI for the structure sheaf, under the chapter's standing
@@ -266,3 +268,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

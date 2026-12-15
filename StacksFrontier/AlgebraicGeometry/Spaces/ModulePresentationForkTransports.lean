@@ -85,6 +85,7 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -92,6 +93,7 @@ open CategoryTheory CategoryTheory.Limits
 /-! ### A limiting fork gives exactness and monomorphy -/
 
 namespace CategoryTheory.ShortComplex
+open scoped _root_.CategoryTheory.ShortComplex
 
 universe v u
 
@@ -118,6 +120,7 @@ end CategoryTheory.ShortComplex
 /-! ### The sectionwise criterion for a fork of sheaves of modules -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v' u'
 
@@ -198,3 +201,4 @@ noncomputable def isLimitForkOfMap {C : Type u} {D : Type u₂} [Category.{v} C]
 end CategoryTheory.Limits
 
 end
+end Stacks

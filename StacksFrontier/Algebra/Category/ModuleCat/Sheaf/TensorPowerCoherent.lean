@@ -74,34 +74,34 @@ variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 coherent.** The induction is on the degree: in degree one the power is `F`, and the step is
 clause (6) of Stacks 01CE, `AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent`, since
 `Tⁿ⁺²(F)` is `F ⊗ Tⁿ⁺¹(F)` by definition. -/
-theorem isCoherent_tensorPower_succ [_root_.SheafOfModules.IsCoherent F] (m : ℕ) :
-    _root_.SheafOfModules.IsCoherent
-      (_root_.SheafOfModules.tensorPower (Opens.grothendieckTopology X.carrier)
+theorem isCoherent_tensorPower_succ [Root.SheafOfModules.IsCoherent F] (m : ℕ) :
+    Root.SheafOfModules.IsCoherent
+      (tensorPower (Opens.grothendieckTopology X.carrier)
         (Osharp := X.sheaf) F (m + 1)) := by
   induction m with
   | zero => assumption
   | succ k ih =>
-    have hF : _root_.SheafOfModules.IsCoherent
+    have hF : Root.SheafOfModules.IsCoherent
         (R := structureSheafRing X) F := by
       assumption
-    have hT : _root_.SheafOfModules.IsCoherent
+    have hT : Root.SheafOfModules.IsCoherent
         (R := structureSheafRing X)
-        (_root_.SheafOfModules.tensorPower (Opens.grothendieckTopology X.carrier)
+        (tensorPower (Opens.grothendieckTopology X.carrier)
           (Osharp := X.sheaf) F (k + 1)) := ih
     exact AlgebraicGeometry.SheafOfModules.tensorSheaf_isCoherent X F
-      (_root_.SheafOfModules.tensorPower (Opens.grothendieckTopology X.carrier)
+      (tensorPower (Opens.grothendieckTopology X.carrier)
         (Osharp := X.sheaf) F (k + 1))
 
 /-- **Each tensor power of positive degree of a coherent sheaf of modules on a ringed space is
 coherent.** This is clause (4) of [Stacks, Tag 01CK] for the tensor powers. -/
 @[stacks 01CK "tensor powers of a coherent module, in positive degree"]
-theorem isCoherent_tensorPower [_root_.SheafOfModules.IsCoherent F]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+theorem isCoherent_tensorPower [Root.SheafOfModules.IsCoherent F]
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier) F) (n : ℕ) (hn : 0 < n) :
-    _root_.SheafOfModules.IsCoherent (A.tensor.piece (n : ℤ)) := by
+    Root.SheafOfModules.IsCoherent (A.tensor.piece (n : ℤ)) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 1 := ⟨n - 1, by omega⟩
   have h : IsCoherent
-      (_root_.SheafOfModules.tensorPower (Opens.grothendieckTopology X.carrier)
+      (tensorPower (Opens.grothendieckTopology X.carrier)
         (Osharp := X.sheaf) F (m + 1)) :=
     (TensorOver.isCoherent_iff _).1 (isCoherent_tensorPower_succ F m)
   exact (TensorOver.isCoherent_iff _).2

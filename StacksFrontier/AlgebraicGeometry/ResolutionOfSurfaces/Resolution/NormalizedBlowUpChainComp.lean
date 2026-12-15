@@ -49,20 +49,22 @@ given one together with properness of `X` over `Y`, which is
 * [Stacks Project, Tag 0BFT](https://stacks.math.columbia.edu/tag/0BFT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Every stage of a chain of normalized blowups is a normal scheme: the first stage is the
 normalization of the base and every later one is a normalized blowup, which is by construction
 the normalization of a blowup. -/
-theorem NormalizedBlowUpChain.isNormal {Y : Scheme.{u}}
+theorem NormalizedBlowUpChain.isNormal {Y : AlgebraicGeometry.Scheme.{u}}
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite}
-    {X : Scheme.{u}} {f : X ⟶ Y} (h : NormalizedBlowUpChain Y hY X f) : IsNormal X := by
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (h : NormalizedBlowUpChain Y hY X f) : IsNormal X := by
   induction h with
   | normalization _ => exact Scheme.isNormal_normalizationScheme Y hY
   | blowUp _ hW w hw _ _ => exact Stacks.Blowup.isNormal_normalizedBlowUpScheme hW w hw
@@ -76,12 +78,12 @@ The induction is over the second chain. Its base case is the normalization of `X
 isomorphism because a stage of a chain is normal. Each later step blows up a closed point of a
 stage known only up to an isomorphism, so it is transported along that isomorphism as a base
 change. -/
-theorem exists_normalizedBlowUpChain_comp {Y : Scheme.{u}}
+theorem exists_normalizedBlowUpChain_comp {Y : AlgebraicGeometry.Scheme.{u}}
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite}
-    {X : Scheme.{u}} {f : X ⟶ Y} (hf : NormalizedBlowUpChain Y hY X f)
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hf : NormalizedBlowUpChain Y hY X f)
     {hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite}
-    {W : Scheme.{u}} {q : W ⟶ X} (hq : NormalizedBlowUpChain X hX W q) :
-    ∃ (V : Scheme.{u}) (p : V ⟶ Y), NormalizedBlowUpChain Y hY V p ∧
+    {W : AlgebraicGeometry.Scheme.{u}} {q : W ⟶ X} (hq : NormalizedBlowUpChain X hX W q) :
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (p : V ⟶ Y), NormalizedBlowUpChain Y hY V p ∧
       ∃ e : W ≅ V, e.hom ≫ p = q ≫ f := by
   induction hq with
   | normalization _ =>
@@ -105,35 +107,36 @@ theorem exists_normalizedBlowUpChain_comp {Y : Scheme.{u}}
     obtain ⟨m, hm⟩ :=
       exists_isPullback_normalizedBlowUp_comap e.hom hVfin hW (e.hom w) hv w hw hideal
     have : IsIso m :=
-      (MorphismProperty.IsStableUnderBaseChange.isomorphisms Scheme).of_isPullback hm.flip
-        (show MorphismProperty.isomorphisms Scheme e.hom from inferInstance)
+      (MorphismProperty.IsStableUnderBaseChange.isomorphisms AlgebraicGeometry.Scheme).of_isPullback hm.flip
+        (show MorphismProperty.isomorphisms AlgebraicGeometry.Scheme e.hom from inferInstance)
     have hmw : m ≫ (Stacks.Blowup.normalizedBlowUp V hVfin (e.hom w) hv ≫ p) =
         Stacks.Blowup.normalizedBlowUp W hW w hw ≫ q ≫ f := by
       rw [← Category.assoc, hm.w, Category.assoc, he]
-    have hproperY : IsProper (Stacks.Blowup.normalizedBlowUp W hW w hw ≫ q ≫ f) := by
-      let : IsProper (Stacks.Blowup.normalizedBlowUp W hW w hw ≫ q) := hproper
-      let : IsProper f := hf.isProper
+    have hproperY : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp W hW w hw ≫ q ≫ f) := by
+      let : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp W hW w hw ≫ q) := hproper
+      let : AlgebraicGeometry.IsProper f := hf.isProper
       rw [← Category.assoc]
       infer_instance
     exact ⟨_, _, hchain.blowUp hVfin (e.hom w) hv
-      ((MorphismProperty.cancel_left_of_respectsIso (P := @IsProper) m _).mp (hmw ▸ hproperY)),
+      ((MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsProper) m _).mp (hmw ▸ hproperY)),
       asIso m, hmw⟩
 
 /-- **A scheme has a resolution of singularities by normalized blowups as soon as some stage of a
 chain of normalized blowups over it has one.** The chain over the stage is appended to the chain
 reaching it, and regularity is transported along the comparison isomorphism. -/
-theorem hasResolutionByNormalizedBlowUps_of_chain {Y : Scheme.{u}} [IsLocallyNoetherian Y]
+theorem hasResolutionByNormalizedBlowUps_of_chain {Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian Y]
     {hY : ∀ U : Y.Opens, IsCompact (U : Set Y) → (irreducibleComponents U).Finite}
-    {X : Scheme.{u}} {f : X ⟶ Y} (hf : NormalizedBlowUpChain Y hY X f)
+    {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} (hf : NormalizedBlowUpChain Y hY X f)
     (hres : HasResolutionByNormalizedBlowUps X) :
     HasResolutionByNormalizedBlowUps Y := by
   obtain ⟨hXfin, W, q, hq, hreg⟩ := hres
   obtain ⟨V, p, hchain, e, -⟩ := exists_normalizedBlowUpChain_comp hf hq
   refine ⟨hY, V, p, hchain, ?_⟩
-  let : IsProper p := hchain.isProper
-  let : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian p
+  let : AlgebraicGeometry.IsProper p := hchain.isProper
+  let : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian p
   exact isRegular_of_iso e.symm hreg
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -33,7 +33,9 @@ ones by `Subtype.ext`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedCategory
+open scoped _root_.CategoryTheory
 
 universe w v u
 
@@ -44,7 +46,7 @@ def DegreeZero (_R : Type w) (C : Type u) := C
 
 namespace DegreeZero
 
-variable (R : Type w) [Ring R] (C : Type u) [Category.{v} C] [Preadditive C] [GradedCategory R C]
+variable (R : Type w) [Ring R] (C : Type u) [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [GradedCategory R C]
 
 /-- The degree-zero homogeneous morphisms between two objects. -/
 @[stacks 09ML]
@@ -61,14 +63,15 @@ def comp {X Y Z : DegreeZero R C} (f : Hom R C X Y) (g : Hom R C Y Z) : Hom R C 
 
 /-- Composition and identities of a graded category restrict to its degree-zero morphisms. -/
 @[stacks 09ML]
-instance : Category.{v} (DegreeZero R C) where
+instance : CategoryTheory.Category.{v} (DegreeZero R C) where
   Hom := Hom R C
   id := identity R C
   comp := comp R C
-  id_comp f := by apply Subtype.ext; exact Category.id_comp _
-  comp_id f := by apply Subtype.ext; exact Category.comp_id _
-  assoc f g h := by apply Subtype.ext; exact Category.assoc _ _ _
+  id_comp f := by apply Subtype.ext; exact CategoryTheory.Category.id_comp _
+  comp_id f := by apply Subtype.ext; exact CategoryTheory.Category.comp_id _
+  assoc f g h := by apply Subtype.ext; exact CategoryTheory.Category.assoc _ _ _
 
 end DegreeZero
 
 end CategoryTheory.GradedCategory
+end Stacks

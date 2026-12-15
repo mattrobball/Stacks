@@ -89,9 +89,10 @@ being a left adjoint, and that tensoring does
 * [Stacks Project, Tag 0EXB](https://stacks.math.columbia.edu/tag/0EXB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe v v₂ u u₂
@@ -119,21 +120,22 @@ cocone of Stacks Tag 0EXB compose, and the proof is
 `CategoryTheory.Functor.endoIter_map_comp_eqToHom` — the naturality of that comparison. -/
 lemma Functor.endoIter_map_comp_eqToHom_comp {C : Type u} [Category.{v} C] (F : C ⥤ C) (j : ℕ)
     {Z Z' W V S : C} (ε : Z ⟶ F.obj Z') (f : Z' ⟶ W) (g : Z ⟶ V) (dd : F.obj W = V)
-    (h : (ε ≫ F.map f) ≫ eqToHom dd = g) (d₁ : (F.endoIter (j + 1)).obj W = S)
-    (d₀ : (F.endoIter j).obj V = S) :
-    ((F.endoIter j).map ε ≫ eqToHom (F.endoIter_obj_obj j Z')) ≫
-        ((F.endoIter (j + 1)).map f ≫ eqToHom d₁) =
-      (F.endoIter j).map g ≫ eqToHom d₀ := by
-  rw [Category.assoc, ← Category.assoc (eqToHom (F.endoIter_obj_obj j Z')),
-    ← F.endoIter_map_comp_eqToHom j f, ← Category.assoc, ← Category.assoc,
+    (h : (ε ≫ F.map f) ≫ eqToHom dd = g) (d₁ : ((endoIter F (j + 1))).obj W = S)
+    (d₀ : ((endoIter F j)).obj V = S) :
+    (((endoIter F j)).map ε ≫ eqToHom ((endoIter_obj_obj F j Z'))) ≫
+        (((endoIter F (j + 1))).map f ≫ eqToHom d₁) =
+      ((endoIter F j)).map g ≫ eqToHom d₀ := by
+  rw [Category.assoc, ← Category.assoc (eqToHom ((endoIter_obj_obj F j Z'))),
+    ← (endoIter_map_comp_eqToHom F j f), ← Category.assoc, ← Category.assoc,
     ← Functor.map_comp, Category.assoc, eqToHom_trans]
-  exact (F.endoIter j).map_comp_eqToHom_cancel _ dd _ h _ _
+  exact (map_comp_eqToHom_cancel ((endoIter F j)) _ dd _ h _ _)
 
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
+variable (X : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : IsInCharacteristic X p)
 
 /-! ### Restriction of scalars along Frobenius and along a coprojection -/
 
@@ -142,8 +144,8 @@ is `SheafOfModules.pushforward` at `AlgebraicGeometry.frobeniusSelfStructureMap`
 adjoint of `AlgebraicGeometry.frobeniusExtendScalars`; only the name is shorter. -/
 @[sga "5 IIIB 5.13" "special case"]
 noncomputable abbrev frobeniusRestrictScalars :
-    _root_.SheafOfModules.{u} X.ringSheafOnOpens ⥤
-      _root_.SheafOfModules.{u} X.ringSheafOnOpens :=
+    _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) ⥤
+      _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   _root_.SheafOfModules.pushforward.{u} (frobeniusSelfStructureMap X p hX)
 
 /-- **Restriction of scalars along the stage-`n` coprojection.** This is
@@ -151,7 +153,7 @@ noncomputable abbrev frobeniusRestrictScalars :
 of `AlgebraicGeometry.frobeniusStageExtendScalars`; only the name is shorter. -/
 noncomputable abbrev frobeniusStageRestrictScalars (n : ℕ) :
     _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX) ⥤
-      _root_.SheafOfModules.{u} X.ringSheafOnOpens :=
+      _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   _root_.SheafOfModules.pushforward.{u} (frobeniusStageStructureMap X p hX n)
 
 /-- **Extension of scalars along the `p`-th power endomorphism of the structure sheaf is a left
@@ -168,34 +170,34 @@ noncomputable abbrev frobeniusExtendScalarsAdjunction :
 scalars `j` times along the `p`-th power endomorphism of the structure sheaf and then restricting
 them `j` times along it. Informally it is `F^{j,*}𝒢` read as an `𝒪_X`-module. -/
 noncomputable def frobeniusRestrictExtendIter (j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
-    _root_.SheafOfModules.{u} X.ringSheafOnOpens :=
-  ((frobeniusRestrictScalars X p hX).endoIter j).obj
-    (((frobeniusExtendScalars X p hX).endoIter j).obj G)
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
+    _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
+  ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).obj
+    (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G)
 
 /-- **The transition morphism of the diagram of Stacks Tag 0EXB**: the `j`-fold restriction of
 scalars along Frobenius applied to the Frobenius unit at `(S_φ)^{∘j}𝒢`. The transport absorbs the
 one extra restriction of scalars into the `j`-fold iterate. -/
 noncomputable def frobeniusRestrictExtendIterMap (j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     frobeniusRestrictExtendIter X p hX j G ⟶ frobeniusRestrictExtendIter X p hX (j + 1) G :=
-  ((frobeniusRestrictScalars X p hX).endoIter j).map
+  ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map
       ((frobeniusExtendScalarsAdjunction X p hX).unit.app
-        (((frobeniusExtendScalars X p hX).endoIter j).obj G)) ≫
-    eqToHom (Functor.endoIter_obj_obj (frobeniusRestrictScalars X p hX) j
-      (((frobeniusExtendScalars X p hX).endoIter (j + 1)).obj G))
+        (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G)) ≫
+    eqToHom (CategoryTheory.Functor.endoIter_obj_obj (frobeniusRestrictScalars X p hX) j
+      (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) (j + 1))).obj G))
 
 /-- **The sequential diagram `j ↦ (U_φ)^{∘j}((S_φ)^{∘j}𝒢)` of `𝒪_X`-modules** whose colimit the
 remaining input to Stacks Tag 0EXB asserts to be `U_n (S_n 𝒢)`. -/
 noncomputable def frobeniusRestrictExtendDiagram
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
-    ℕ ⥤ _root_.SheafOfModules.{u} X.ringSheafOnOpens :=
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
+    ℕ ⥤ _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X) :=
   Functor.ofSequence (X := fun j ↦ frobeniusRestrictExtendIter X p hX j G)
     (fun j ↦ frobeniusRestrictExtendIterMap X p hX j G)
 
 /-- The `j`-th object of the diagram is `(U_φ)^{∘j}((S_φ)^{∘j}𝒢)`. -/
 @[simp]
-lemma frobeniusRestrictExtendDiagram_obj (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+lemma frobeniusRestrictExtendDiagram_obj (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (j : ℕ) :
     (frobeniusRestrictExtendDiagram X p hX G).obj j = frobeniusRestrictExtendIter X p hX j G :=
   rfl
@@ -204,7 +206,7 @@ lemma frobeniusRestrictExtendDiagram_obj (G : _root_.SheafOfModules.{u} X.ringSh
 `AlgebraicGeometry.frobeniusRestrictExtendIterMap`. -/
 @[simp]
 lemma frobeniusRestrictExtendDiagram_map_succ
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) (j : ℕ) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) (j : ℕ) :
     (frobeniusRestrictExtendDiagram X p hX G).map (homOfLE (Nat.le_add_right j 1)) =
       frobeniusRestrictExtendIterMap X p hX j G :=
   Functor.ofSequence_map_homOfLE_succ _ j
@@ -218,13 +220,13 @@ transport is `AlgebraicGeometry.pushforward_frobeniusStage_comp_iter`, which say
 restrictions along Frobenius after one along the stage-`n + j` coprojection is one along the
 stage-`n` coprojection. -/
 noncomputable def frobeniusStageRestrictLeg (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     frobeniusRestrictExtendIter X p hX j G ⟶
       (frobeniusStageRestrictScalars X p hX n).obj
         ((frobeniusStageExtendScalars X p hX n).obj G) :=
-  ((frobeniusRestrictScalars X p hX).endoIter j).map
+  ((CategoryTheory.Functor.endoIter (frobeniusRestrictScalars X p hX) j)).map
       ((frobeniusStageExtendScalarsAdjunction X p hX (n + j)).unit.app
-          (((frobeniusExtendScalars X p hX).endoIter j).obj G) ≫
+          (((CategoryTheory.Functor.endoIter (frobeniusExtendScalars X p hX) j)).obj G) ≫
         (frobeniusStageRestrictScalars X p hX (n + j)).map
           ((Adjunction.leftAdjointUniq (frobeniusStageExtendScalarsAdjunctionIter X p hX n j)
             (frobeniusStageExtendScalarsAdjunction X p hX n)).hom.app G)) ≫
@@ -244,7 +246,7 @@ stage-`m + 1` unit is the unit of the composite adjunction, and
 `AlgebraicGeometry.frobeniusExtendScalarsStageIso` is by definition
 `CategoryTheory.Adjunction.leftAdjointUniq` of that composite and the stage-`m` adjunction. -/
 lemma unit_comp_map_frobeniusExtendScalarsStageIso_hom_app (m : ℕ)
-    (Z : _root_.SheafOfModules.{u} X.ringSheafOnOpens)
+    (Z : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X))
     (A : _root_.SheafOfModules.{u} (frobeniusColimitRingSheaf X p hX))
     (t : (frobeniusStageExtendScalars X p hX m).obj Z ⟶ A) :
     ((frobeniusExtendScalarsAdjunction X p hX).unit.app Z ≫
@@ -301,20 +303,20 @@ of comparison which
 `AlgebraicGeometry.leftAdjointUniq_frobeniusStageExtendScalarsAdjunctionIter_succ` peels off
 being exactly the one-step cocone comparison that lemma consumes. -/
 theorem frobeniusRestrictExtendIterMap_comp_frobeniusStageRestrictLeg (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     frobeniusRestrictExtendIterMap X p hX j G ≫
         frobeniusStageRestrictLeg X p hX n (j + 1) G =
       frobeniusStageRestrictLeg X p hX n j G := by
   simp only [frobeniusRestrictExtendIterMap, frobeniusStageRestrictLeg,
     leftAdjointUniq_frobeniusStageExtendScalarsAdjunctionIter_succ]
-  exact Functor.endoIter_map_comp_eqToHom_comp (frobeniusRestrictScalars X p hX) j _ _ _ _
+  exact CategoryTheory.Functor.endoIter_map_comp_eqToHom_comp (frobeniusRestrictScalars X p hX) j _ _ _ _
     (unit_comp_map_frobeniusExtendScalarsStageIso_hom_app X p hX (n + j) _ _ _) _ _
 
 /-- **The cocone of Stacks Tag 0EXB**: the diagram `j ↦ (U_φ)^{∘j}((S_φ)^{∘j}𝒢)` with its
 morphisms to `U_n (S_n 𝒢)`. The remaining input to the full faithfulness half of Tag 0EXB is
 that this cocone is colimiting. -/
 noncomputable def frobeniusStageRestrictCocone (n : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     Cocone (frobeniusRestrictExtendDiagram X p hX G) where
   pt := (frobeniusStageRestrictScalars X p hX n).obj
     ((frobeniusStageExtendScalars X p hX n).obj G)
@@ -329,7 +331,7 @@ noncomputable def frobeniusStageRestrictCocone (n : ℕ)
 /-- The `j`-th leg of the cocone is `AlgebraicGeometry.frobeniusStageRestrictLeg`. -/
 @[simp]
 lemma frobeniusStageRestrictCocone_ι_app (n j : ℕ)
-    (G : _root_.SheafOfModules.{u} X.ringSheafOnOpens) :
+    (G : _root_.SheafOfModules.{u} (AlgebraicGeometry.Scheme.ringSheafOnOpens X)) :
     (frobeniusStageRestrictCocone X p hX n G).ι.app j =
       frobeniusStageRestrictLeg X p hX n j G :=
   rfl
@@ -337,3 +339,4 @@ lemma frobeniusStageRestrictCocone_ι_app (n j : ℕ)
 end AlgebraicGeometry
 
 end
+end Stacks

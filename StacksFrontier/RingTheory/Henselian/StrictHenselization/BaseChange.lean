@@ -56,7 +56,8 @@ be synthesized.
 
 @[expose] public section
 
-open IsLocalRing Stacks.Henselization.Shared
+namespace Stacks
+open _root_.IsLocalRing Stacks.Henselization.Shared
 
 universe u v w x y z t
 
@@ -435,7 +436,7 @@ private theorem isIntegral_strictHenselization {K : Type w} [Field K]
 
 end IsLocalRing.IsHenselization
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 section TensorProduct
 
@@ -730,3 +731,4 @@ theorem IsLocalRing.IsHenselization.exists_algEquiv_tensorProduct_strictHenseliz
       (∀ a, eSsh.symm (residue Ssh (g a)) = eRsh.symm (residue Rsh a)) ∧
       ∃ e : Ssh ≃ₐ[Sh] Sh ⊗[Rh] Rsh, ∀ a, e (g a) = Algebra.TensorProduct.includeRight a :=
   exists_algEquiv_tensorProduct_strictHenselization hres hksep eRsh heRsh eSsh heSsh
+end Stacks

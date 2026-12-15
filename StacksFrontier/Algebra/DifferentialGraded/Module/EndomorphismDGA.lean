@@ -64,9 +64,10 @@ convention of this chapter, following Tag 09JJ, all of these collapse.
   differential graded modules.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -187,3 +188,4 @@ def endomorphismHomToDerivedCategory (B : DifferentialGradedAlgebra.{u, u} R)
 end DifferentialGradedModule
 
 end
+end Stacks

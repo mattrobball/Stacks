@@ -195,18 +195,18 @@ theorem bottomRowEdge_comp_of_cocone
     (θ : (h₂.filtration i).obj X ⟶ (h₁.filtration i).obj X)
     (hgr : CategoryTheory.SpectralSequence.Hom.mapPageInfinity φ (i, 0) ≫
         (h₁.bottomGradedIso i X).hom =
-      (h₂.bottomGradedIso i X).hom ≫ (FilteredObject.gr (i : ℤ)).map θ)
+      (h₂.bottomGradedIso i X).hom ≫ (CategoryTheory.FilteredObject.gr (i : ℤ)).map θ)
     (hab : θ.hom ≫ (h₁.abutmentIso i).hom.app X = (h₂.abutmentIso i).hom.app X) :
     (φ.hom 2).f (i, 0) ≫ (h₁.bottomRowEdge i).app X = (h₂.bottomRowEdge i).app X := by
   have := h₁.isIso_grMapπ i X
   have := h₂.isIso_grMapπ i X
-  have hπ : (FilteredObject.gr (i : ℤ)).map θ ≫
-        inv (FilteredObject.grMapπ (FilteredObject.succHom (i : ℤ))
+  have hπ : (CategoryTheory.FilteredObject.gr (i : ℤ)).map θ ≫
+        inv (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (i : ℤ))
           ((h₁.filtration i).obj X)) =
-      inv (FilteredObject.grMapπ (FilteredObject.succHom (i : ℤ))
+      inv (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (i : ℤ))
           ((h₂.filtration i).obj X)) ≫ θ.natTrans.app (op (i : ℤ)) := by
     rw [IsIso.eq_inv_comp, ← Category.assoc, IsIso.comp_inv_eq]
-    exact FilteredObject.grMapπ_map _ θ
+    exact CategoryTheory.FilteredObject.grMapπ_map _ θ
   rw [h₁.bottomRowEdge_app i X, h₂.bottomRowEdge_app i X,
     reassoc_of% (CategoryTheory.SpectralSequence.Hom.edgeEpi_naturality φ (i, 0) 2),
     reassoc_of% hgr, reassoc_of% hπ,
@@ -236,15 +236,15 @@ in degree zero (`isIso_grMapπ`); and the inclusion `F^0H^0 ⟶ H^0` because the
 top one (`isTop`). -/
 lemma isIso_bottomRowEdge_zero_app (h : FunctorialFirstQuadrantAbutsTo E₁ H) (K : D) :
     IsIso ((h.bottomRowEdge 0).app K) := by
-  have he : IsIso ((E₁.obj K).edgeEpi ((0 : ℕ), (0 : ℕ)) 2) := by
-    rw [(E₁.obj K).edgeEpi_eq_pageInfinityIso_inv ((0 : ℕ), (0 : ℕ)) 2]
+  have he : IsIso ((CategoryTheory.SpectralSequence.edgeEpi (E₁.obj K) ((0 : ℕ), (0 : ℕ)) 2)) := by
+    rw [(CategoryTheory.SpectralSequence.edgeEpi_eq_pageInfinityIso_inv (E₁.obj K) ((0 : ℕ), (0 : ℕ)) 2)]
     infer_instance
   have := h.isIso_grMapπ 0 K
   have hι : IsIso (((h.filtration 0).obj K).filtration.ι.app (op (((0 : ℕ) : ℤ)))) :=
-    (Filtration.subobject_eq_top_iff _ _).1 (by simpa using h.isTop K 0)
+    (CategoryTheory.Filtration.subobject_eq_top_iff _ _).1 (by simpa using h.isTop K 0)
   have hb : IsIso ((h.bottomGradedIso 0 K).hom) := inferInstance
   have ha : IsIso ((h.abutmentIso 0).hom.app K) := inferInstance
-  have hinv : IsIso (inv (FilteredObject.grMapπ (FilteredObject.succHom (((0 : ℕ) : ℤ)))
+  have hinv : IsIso (inv (CategoryTheory.FilteredObject.grMapπ (CategoryTheory.FilteredObject.succHom (((0 : ℕ) : ℤ)))
     ((h.filtration 0).obj K))) := inferInstance
   rw [h.bottomRowEdge_app 0 K]
   exact IsIso.comp_isIso' he (IsIso.comp_isIso' hb (IsIso.comp_isIso' hinv
@@ -262,20 +262,20 @@ namespace StacksDraft.DerivedSectionsComparison
 complexes is the degree-zero part of the composite augmentation.**  Both sides are the
 single-complex identification followed by the degree-zero components, so this is
 `CategoryTheory.Category.assoc`. -/
-theorem augZero_comp {B : Type u} [Category.{v} B] [Abelian B] (Z : B)
+theorem _root_.Stacks.StacksDraft.DerivedSectionsComparison.augZero_comp {B : Type u} [Category.{v} B] [Abelian B] (Z : B)
     {L L' : CochainComplex B ℤ}
     (g : (HomologicalComplex.single B (ComplexShape.up ℤ) 0).obj Z ⟶ L) (φ : L ⟶ L') :
-    augZero Z L g ≫ φ.f 0 = augZero Z L' (g ≫ φ) :=
+    Stacks.StacksDraft.DerivedSectionsComparison.augZero Z L g ≫ φ.f 0 = Stacks.StacksDraft.DerivedSectionsComparison.augZero Z L' (g ≫ φ) :=
   Category.assoc _ _ _
 
 /-- **Two isomorphisms out of one object and a morphism between their targets**: if the triangle
 commutes then the morphism is the composite of the inverses. -/
-theorem comp_inv_eq_inv {𝒜 : Type*} [Category* 𝒜] {X Y Z : 𝒜} (a : X ≅ Y) (b : X ≅ Z)
+theorem _root_.Stacks.StacksDraft.DerivedSectionsComparison.comp_inv_eq_inv {𝒜 : Type*} [Category* 𝒜] {X Y Z : 𝒜} (a : X ≅ Y) (b : X ≅ Z)
     (m : Y ⟶ Z) (h : a.hom ≫ m = b.hom) : m ≫ b.inv = a.inv := by
   rw [Iso.comp_inv_eq, ← h, ← Category.assoc, a.inv_hom_id, Category.id_comp]
 
 /-- **A triangle of isomorphisms read in the inverse direction.** -/
-theorem inv_comp_eq_comp_inv {𝒜 : Type*} [Category* 𝒜] {X Y X' Y' : 𝒜}
+theorem _root_.Stacks.StacksDraft.DerivedSectionsComparison.inv_comp_eq_comp_inv {𝒜 : Type*} [Category* 𝒜] {X Y X' Y' : 𝒜}
     (e : X ≅ X') (e' : Y ≅ Y') (f : X ⟶ Y) (g : X' ⟶ Y')
     (h : f ≫ e'.hom = e.hom ≫ g) : e.inv ≫ f = g ≫ e'.inv := by
   rw [Iso.inv_comp_eq, ← Category.assoc, ← h, Category.assoc, e'.hom_inv_id, Category.comp_id]
@@ -295,13 +295,13 @@ short complex in degree `i`, computed through the two homology comparisons -- re
 homology of a homological complex, which is by definition the homology of that short complex.
 It is what makes the coefficient comparison of a second page natural in the functor whose
 homology is being compared, and so in the hypercovering. -/
-theorem mapHomologicalComplexHomologyIso_hom_app_naturality {B : Type*} [Category* B]
+theorem _root_.Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso_hom_app_naturality {B : Type*} [Category* B]
     [Abelian B] {B' : Type*} [Category* B'] [Abelian B'] {E E' : B ⥤ B'} [E.Additive]
     [E.PreservesHomology] [E'.Additive] [E'.PreservesHomology] (α : E ⟶ E') {ι : Type*}
     (c : ComplexShape ι) (i : ι) (Z : HomologicalComplex B c) :
     HomologicalComplex.homologyMap ((NatTrans.mapHomologicalComplex α c).app Z) i ≫
-        (E'.mapHomologicalComplexHomologyIso c i).hom.app Z =
-      (E.mapHomologicalComplexHomologyIso c i).hom.app Z ≫ α.app (Z.homology i) := by
+        ((Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E' c i)).hom.app Z =
+      ((Stacks.CategoryTheory.Functor.mapHomologicalComplexHomologyIso E c i)).hom.app Z ≫ α.app (Z.homology i) := by
   refine Eq.trans ?_ (congrArg (fun t ↦ ((Z.sc i).mapHomologyIso E).hom ≫ t)
     (_root_.CategoryTheory.NatTrans.app_homology (F := E) (G := E') α (Z.sc i)).symm)
   exact (Iso.hom_inv_id_assoc ((Z.sc i).mapHomologyIso E)
@@ -597,7 +597,7 @@ theorem HypercoveringOf.Hom.homologyMap_filteredMap_comp_abutmentIso
 
 /-! ### The graded identification of the abutment is natural in the hypercovering -/
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`hypercoverPresheafPageInfinityIso` is natural in the hypercovering.**  The mirror in the
 hypercovering direction of `hypercoverPresheafPageInfinityIso_naturality`: both transports -- the
 start-page shift and the first-quadrant reindexing -- are read at the page
@@ -609,12 +609,12 @@ by a morphism of sheaves. -/
 theorem HypercoveringOf.Hom.hypercoverPresheafPageInfinityIso_naturality
     {K L : HypercoveringOf.{q, w} J G} (ψ : HypercoveringOf.Hom K L)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) (p q' : ℕ) :
-    Hom.mapPageInfinity
+    SpectralSequence.Hom.mapPageInfinity
           ((hypercoverPresheafSpectralSequenceFunctorMap.{q, w, v, u} J G
             ψ.simplicialHom).app F) (p, q') ≫
         (hypercoverPresheafPageInfinityIso J G K F p q').hom =
       (hypercoverPresheafPageInfinityIso J G L F p q').hom ≫
-        Hom.mapPageInfinity
+        SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (ψ.doubleMap J G F))
           (ComplexShape.natEmb (p, q')) := by
   have := hasPageInfinityAt_hypercoverPresheafSpectralSequence₂ J G L F
@@ -633,15 +633,15 @@ theorem HypercoveringOf.Hom.hypercoverPresheafPageInfinityIso_naturality
   have := hasEdgeEpiAtFrom_hypercoverPresheafNatRestrict J G L F p q'
   have := hasEdgeMonoAtFrom_hypercoverPresheafNatRestrict J G K F p q'
   have := hasEdgeEpiAtFrom_hypercoverPresheafNatRestrict J G K F p q'
-  exact shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 2 by omega)
-    (shiftStart_isFirstQuadrant _ (by omega)
+  exact SpectralSequence.shiftNatRestrict_pageInfinityIsoAt_naturality (show (0 : ℤ) ≤ 2 by omega)
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_hypercoverPresheafSpectralSequence₂ J G L F))
-    (shiftStart_isFirstQuadrant _ (by omega)
+    (SpectralSequence.shiftStart_isFirstQuadrant _ (by omega)
       (isFirstQuadrant_hypercoverPresheafSpectralSequence₂ J G K F))
     (HomologicalComplex₂.spectralSequenceMap₂ (ψ.doubleMap J G F)) (p, q')
     (stablePage p q') (two_le_stablePage p q')
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The transport of the infinity page across the two presentations of the filtration is
 natural in the hypercovering.**  The mirror in the hypercovering direction of
 `hypercoverPresheafPageInfinityTransportIso_naturality`: it is
@@ -650,12 +650,12 @@ natural in the hypercovering.**  The mirror in the hypercovering direction of
 theorem HypercoveringOf.Hom.hypercoverPresheafPageInfinityTransportIso_naturality
     {K L : HypercoveringOf.{q, w} J G} (ψ : HypercoveringOf.Hom K L)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) (p q' : ℕ) :
-    Hom.mapPageInfinity
+    SpectralSequence.Hom.mapPageInfinity
           (HomologicalComplex₂.spectralSequenceMap₂ (ψ.doubleMap J G F))
           (ComplexShape.natEmb (p, q')) ≫
         (hypercoverPresheafPageInfinityTransportIso J G K F p q').hom =
       (hypercoverPresheafPageInfinityTransportIso J G L F p q').hom ≫
-        Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+        SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (ψ.filteredMap J G F)) (ComplexShape.natEmb (p, q')) := by
   have := hasPageInfinityAt_hypercoverPresheafSpectralSequence₂ J G L F
     (ComplexShape.natEmb (p, q'))
@@ -663,11 +663,11 @@ theorem HypercoveringOf.Hom.hypercoverPresheafPageInfinityTransportIso_naturalit
     (ComplexShape.natEmb (p, q'))
   have := hasPageInfinityAt_hypercoverPresheafFiltered J G L F (ComplexShape.natEmb (p, q'))
   have := hasPageInfinityAt_hypercoverPresheafFiltered J G K F (ComplexShape.natEmb (p, q'))
-  exact mapPageInfinity_pageInfinityEqToIso _ _ _ _
+  exact SpectralSequence.mapPageInfinity_pageInfinityEqToIso _ _ _ _
     (HomologicalComplex₂.spectralSequenceMap₂_eqToHom (ψ.doubleMap J G F))
     (ComplexShape.natEmb (p, q'))
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **`hypercoverPresheafCanonicalGradedIso` is natural in the hypercovering.**  The mirror in the
 hypercovering direction of `hypercoverPresheafCanonicalGradedIso_naturality`: it is
 `CochainComplex.Filtered.canonicalPageInfinityIsoGr_naturality` at the page
@@ -677,7 +677,7 @@ stable for every hypercovering at once, applied to the Čech pullback
 theorem HypercoveringOf.Hom.hypercoverPresheafCanonicalGradedIso_naturality
     {K L : HypercoveringOf.{q, w} J G} (ψ : HypercoveringOf.Hom K L)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) (p q' : ℕ) :
-    Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
+    SpectralSequence.Hom.mapPageInfinity (CochainComplex.filteredSpectralSequenceMap
           (ψ.filteredMap J G F)) (ComplexShape.natEmb (p, q')) ≫
         (hypercoverPresheafCanonicalGradedIso J G K F p q').hom =
       (hypercoverPresheafCanonicalGradedIso J G L F p q').hom ≫
@@ -697,14 +697,14 @@ theorem HypercoveringOf.Hom.hypercoverPresheafCanonicalGradedIso_naturality
     (isStableFrom_hypercoverPresheafFiltered J G K F p q')
     (inducedFilteredObjectMap (ψ.filteredMap J G F) ((p + q' : ℕ) : ℤ)) rfl
 
-open CochainComplex.Filtered CategoryTheory.SpectralSequence in
+open CochainComplex.Filtered _root_.CategoryTheory.SpectralSequence in
 /-- **The identification `E_∞^{p,q'} ≅ gr^pH^{p+q'}` of [Stacks, Tag 09VX] is natural in the
 hypercovering**: the three squares above, pasted.  This is the hypothesis `hgr` of
 `Stacks.Cohomology.Leray.FunctorialFirstQuadrantAbutsTo.bottomRowEdge_comp_of_cocone`. -/
 theorem HypercoveringOf.Hom.hypercoverPresheafGradedIso_naturality
     {K L : HypercoveringOf.{q, w} J G} (ψ : HypercoveringOf.Hom K L)
     (F : Sheaf J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}) (p q' : ℕ) :
-    Hom.mapPageInfinity
+    SpectralSequence.Hom.mapPageInfinity
           ((hypercoverPresheafSpectralSequenceFunctorMap.{q, w, v, u} J G
             ψ.simplicialHom).app F) (p, q') ≫
         (hypercoverPresheafGradedIso J G K F p q').hom =
@@ -778,7 +778,7 @@ def extendInnerHomologyNatIso {A : Type*} [Category* A] [Abelian A] (p : ℕ) (r
       (HomologicalComplex.homologyFunctor A (ComplexShape.up ℤ) (p : ℤ)) ≪≫
     Functor.isoWhiskerLeft
       (HomologicalComplex.homologyFunctor (CochainComplex A ℕ) (ComplexShape.up ℤ) r)
-      (ComplexShape.embeddingUpNat.extendFunctorHomologyIso A p (p : ℤ) rfl)
+      ((Stacks.ComplexShape.Embedding.extendFunctorHomologyIso ComplexShape.embeddingUpNat A p (p : ℤ) rfl))
 
 omit [HasSheafify J.toGrothendieck AddCommGrpCat.{max (max u v) (max q w)}] in
 /-- **The Čech pullback on `Ȟ^p(-, -)` as a morphism of functors of the coefficient presheaf**:

@@ -41,13 +41,13 @@ end ProperSupport
 
 section Hypotheses
 
-variable [IsNoetherian S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+variable [AlgebraicGeometry.IsNoetherian S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
 
 omit [AlgebraicGeometry.IsNoetherian S] [IsProper f] in
 /-- **An `S`-perfect object has quasi-coherent cohomology sheaves**, being pseudo-coherent
 ([Stacks, Tag 08E5], `AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent`). -/
 theorem isQuasicoherent_homology_of_isPerfectRelativeTo (D : TensorFamily f)
-    (E : DerivedCategory X.Modules) (hE : f.IsPerfectRelativeTo D E) (j : ℤ) :
+    (E : DerivedCategory X.Modules) (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E)) (j : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent :=
   AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent X E hE.1 j
 
@@ -62,10 +62,10 @@ of relative perfectness, and the bound below comes from the Tor clause through
 `AlgebraicGeometry.exists_isGE_of_isPerfectRelativeTo`. -/
 theorem isCoherent_homology_and_bounds_of_isPerfectRelativeTo_unconditional (D : TensorFamily f)
     (hD : IsGenuineTensorFamily f D) (E : DerivedCategory X.Modules)
-    (hE : f.IsPerfectRelativeTo D E) :
-    (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent) ∧
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E)) :
+    (∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E))) ∧
       ∃ a b : ℤ, E.IsGE a ∧ E.IsLE b := by
-  have hXnoeth : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hXnoeth : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   obtain ⟨⟨b, hb⟩, hcoh⟩ :=
     (AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology X
       ⟨E, isQuasicoherent_homology_of_isPerfectRelativeTo f D E hE⟩).1 hE.1
@@ -87,14 +87,14 @@ support hypothesis by `isProperOver_of_isProper`, and [Stacks, Tag 02O5] by
   sga "6 XIV 2.2" "special case"]
 theorem isPseudoCoherent_derivedPushforward_of_isPerfectRelativeTo_unconditional
     (D : TensorFamily f) (hD : IsGenuineTensorFamily f D) (E : DerivedCategory X.Modules)
-    (hE : f.IsPerfectRelativeTo D E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E)) :
     AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
       ((derivedPushforwardModules f).obj E) := by
   obtain ⟨hcoh, a, b, hGE, hLE⟩ :=
     isCoherent_homology_and_bounds_of_isPerfectRelativeTo_unconditional f D hD E hE
   exact isPseudoCoherent_derivedPushforward_of_isProperOver_supp f E hcoh
     (fun _ => isProperOver_of_isProper f _)
-    _root_.AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
+    ProperCoherenceWitness.higherDirectImageIsCoherentOverAffineBase
     a b hGE hLE
 
 end Hypotheses

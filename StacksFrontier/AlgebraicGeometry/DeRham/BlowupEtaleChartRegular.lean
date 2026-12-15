@@ -41,7 +41,7 @@ namespace MvPolynomial
 /-- **The last `n` variables of `R[x₁, …, x_m, y₁, …, y_n]` form a weakly regular sequence**, with
 no hypothesis on `R`. -/
 @[sga "6 VII 1.2" "partial"]
-theorem isWeaklyRegular_ofFn_X_inr (R : Type u) [CommRing R] (m n : ℕ) :
+theorem _root_.Stacks.MvPolynomial.isWeaklyRegular_ofFn_X_inr (R : Type u) [CommRing R] (m n : ℕ) :
     RingTheory.Sequence.IsWeaklyRegular (MvPolynomial (Fin m ⊕ Fin n) R)
       (List.ofFn fun j : Fin n => (X (Sum.inr j) : MvPolynomial (Fin m ⊕ Fin n) R)) := by
   cases n with
@@ -53,7 +53,7 @@ theorem isWeaklyRegular_ofFn_X_inr (R : Type u) [CommRing R] (m n : ℕ) :
         (sumAlgEquiv R (Fin (n + 1)) (Fin m))).toRingEquiv
     have he : ∀ j : Fin (n + 1), e (X (Sum.inr j)) = X j := fun j => by
       simp [e, sumAlgEquiv_X_inl]
-    have h := isWeaklyRegular_ofFn_X (R := MvPolynomial (Fin m) R) n
+    have h := Stacks.MvPolynomial.isWeaklyRegular_ofFn_X (R := MvPolynomial (Fin m) R) n
     have h' := Stacks.AlgebraicGeometry.isWeaklyRegular_map_of_flat e.symm.toRingHom
       (RingHom.Flat.of_bijective e.symm.bijective) h
     simpa [List.map_ofFn, Function.comp_def, ← he] using h'

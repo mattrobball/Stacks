@@ -86,7 +86,7 @@ assertion that `X'` is proper over `k`; no rational-tail hypothesis is needed fo
 theorem isProper_complementaryCurve
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] (C : X.IdealSheafData) :
-    IsProper (complementaryCurveι C ≫ (X ↘ Spec (.of k))) :=
+    IsProper (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) :=
   inferInstance
 
 /-- A proper scheme over a field is Noetherian. -/
@@ -106,29 +106,29 @@ theorem topologicalKrullDim_complementaryCurve
     [IsProper (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    topologicalKrullDim (complementaryCurve C) = 1 := by
-  have hXeq : Equidimensional X :=
-    equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    topologicalKrullDim (AlgebraicGeometry.complementaryCurve C) = 1 := by
+  have hXeq : TopologicalSpace.Equidimensional X :=
+    AlgebraicGeometry.equidimensional_of_isIso_globalSections_of_dimension_one k (X ↘ Spec (.of k)) hdim
   -- the closed embedding of `X'` into `X` bounds the dimension above
-  have hle : topologicalKrullDim (complementaryCurve C) ≤ 1 := by
+  have hle : topologicalKrullDim (AlgebraicGeometry.complementaryCurve C) ≤ 1 := by
     rw [← hdim]
-    exact (complementaryCurveι C).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
+    exact (AlgebraicGeometry.complementaryCurveι C).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le
   have := isNoetherian_of_isProper k X
   -- `X'` is the closure of the open complement of `C`
-  have hrange : Set.range (complementaryCurveι C).base = closure ((C.support : Set X)ᶜ) := by
+  have hrange : Set.range (AlgebraicGeometry.complementaryCurveι C).base = closure ((C.support : Set X)ᶜ) := by
     rw [Scheme.IdealSheafData.range_subschemeι]
     rw [Scheme.Hom.support_ker, Scheme.Opens.range_ι]
     rfl
   -- so that complement is nonempty, `X'` being nonempty
   obtain ⟨y⟩ := hC.complementaryCurve_nonempty
   have hclne : (closure ((C.support : Set X)ᶜ)).Nonempty :=
-    hrange ▸ ⟨(complementaryCurveι C).base y, y, rfl⟩
+    hrange ▸ ⟨(AlgebraicGeometry.complementaryCurveι C).base y, y, rfl⟩
   obtain ⟨x₀, hx₀⟩ : ((C.support : Set X)ᶜ).Nonempty := closure_nonempty_iff.mp hclne
   -- the component of `X` through a point of that complement lies in `X'`
   have hW : irreducibleComponent x₀ ∈ irreducibleComponents X :=
     irreducibleComponent_mem_irreducibleComponents x₀
-  have hWsub : irreducibleComponent x₀ ⊆ Set.range (complementaryCurveι C).base := by
+  have hWsub : irreducibleComponent x₀ ⊆ Set.range (AlgebraicGeometry.complementaryCurveι C).base := by
     rw [hrange]
     intro w hw
     rw [mem_closure_iff]
@@ -140,9 +140,9 @@ theorem topologicalKrullDim_complementaryCurve
   have hdimW : topologicalKrullDim (irreducibleComponent x₀) = 1 :=
     topologicalKrullDim_irreducibleComponent_eq_one (X ↘ Spec (.of k)) hXeq hdim _ hW
   have hsub : topologicalKrullDim
-      ((complementaryCurveι C).base ⁻¹' irreducibleComponent x₀) = 1 :=
+      ((AlgebraicGeometry.complementaryCurveι C).base ⁻¹' irreducibleComponent x₀) = 1 :=
     (IsHomeomorph.topologicalKrullDim_eq _
-      ((complementaryCurveι C).isClosedEmbedding.isEmbedding.homeomorphOfSubsetRange
+      ((AlgebraicGeometry.complementaryCurveι C).isClosedEmbedding.isEmbedding.homeomorphOfSubsetRange
         hWsub).isHomeomorph).trans hdimW
   refine le_antisymm hle ?_
   rw [← hsub]
@@ -157,18 +157,18 @@ theorem isIso_appTop_complementaryCurveι
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
-    IsIso (complementaryCurveι C).appTop := by
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    IsIso (AlgebraicGeometry.complementaryCurveι C).appTop := by
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have hc := isContractionOfRationalTail_canonicalContraction k X hdim hnodal C hC
   have hciso : IsIso (canonicalContraction k X hdim hnodal C hC).appTop :=
     isIso_appTop_of_isContractionOfRationalTail hC hc
   have hid : (canonicalContraction k X hdim hnodal C hC).appTop ≫
-      (complementaryCurveι C).appTop = 𝟙 _ := by
+      (AlgebraicGeometry.complementaryCurveι C).appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, hc.1]
     simp
   have : IsIso ((canonicalContraction k X hdim hnodal C hC).appTop ≫
-      (complementaryCurveι C).appTop) := hid ▸ inferInstance
+      (AlgebraicGeometry.complementaryCurveι C).appTop) := hid ▸ inferInstance
   exact IsIso.of_isIso_comp_left
     (canonicalContraction k X hdim hnodal C hC).appTop _
 
@@ -182,9 +182,9 @@ theorem isIso_globalSections_complementaryCurve
     (hdim : topologicalKrullDim X = 1)
     [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
-    (C : X.IdealSheafData) (hC : IsRationalTail k X C) :
+    (C : X.IdealSheafData) (hC : AlgebraicGeometry.IsRationalTail k X C) :
     IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫
-      (complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop) := by
+      (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))).appTop) := by
   have := isIso_appTop_complementaryCurveι k X hdim hnodal C hC
   rw [Scheme.Hom.comp_appTop, ← Category.assoc]
   infer_instance
@@ -197,9 +197,9 @@ theorem genus_complementaryCurve_le
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1) (C : X.IdealSheafData) :
-    genus (complementaryCurveι C ≫ (X ↘ Spec (.of k))) ≤ genus (X ↘ Spec (.of k)) :=
-  genus_le_of_isFinite_of_isClosedImmersion_over_dense_open k (X ↘ Spec (.of k))
-    (complementaryCurveι C) hdim.le ⊤ (by simp) inferInstance
+    AlgebraicGeometry.genus (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))) ≤ AlgebraicGeometry.genus (X ↘ Spec (.of k)) :=
+  AlgebraicGeometry.genus_le_of_isFinite_of_isClosedImmersion_over_dense_open k (X ↘ Spec (.of k))
+    (AlgebraicGeometry.complementaryCurveι C) hdim.le ⊤ (by simp) inferInstance
 
 /-! ### `X'` away from the tail
 
@@ -234,18 +234,18 @@ theorem range_toImage_ι_support_compl
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     (C : X.IdealSheafData) :
     Set.range (Scheme.Opens.ι (C.support.compl : X.Opens)).toImage.base =
-      ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens) :
-        Set (complementaryCurve C)) := by
-  have hinj : Function.Injective (complementaryCurveι C).base :=
-    (complementaryCurveι C).isClosedEmbedding.injective
-  have himg : (complementaryCurveι C).base ''
+      ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens) :
+        Set (AlgebraicGeometry.complementaryCurve C)) := by
+  have hinj : Function.Injective (AlgebraicGeometry.complementaryCurveι C).base :=
+    (AlgebraicGeometry.complementaryCurveι C).isClosedEmbedding.injective
+  have himg : (AlgebraicGeometry.complementaryCurveι C).base ''
       Set.range (Scheme.Opens.ι (C.support.compl : X.Opens)).toImage.base =
         ((C.support.compl : X.Opens) : Set X) := by
     rw [← Set.range_comp,
-      show ((complementaryCurveι C).base ∘
+      show ((AlgebraicGeometry.complementaryCurveι C).base ∘
           (Scheme.Opens.ι (C.support.compl : X.Opens)).toImage.base) =
         ((Scheme.Opens.ι (C.support.compl : X.Opens)).toImage ≫
-          complementaryCurveι C).base from rfl,
+          AlgebraicGeometry.complementaryCurveι C).base from rfl,
       Scheme.Hom.toImage_imageι, Scheme.Opens.range_ι]
   rw [← Set.preimage_image_eq (Set.range _) hinj, himg]
   rfl
@@ -256,11 +256,11 @@ def tailComplementIso
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] (C : X.IdealSheafData) :
     ((C.support.compl : X.Opens) : Scheme.{u}) ≅
-      (((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) : Scheme.{u}) :=
+      (((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) : Scheme.{u}) :=
   letI := isOpenImmersion_toImage_ι_support_compl k X C
   IsOpenImmersion.isoOfRangeEq
     (Scheme.Opens.ι (C.support.compl : X.Opens)).toImage
-    (Scheme.Opens.ι ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)))
+    (Scheme.Opens.ι ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)))
     (by rw [range_toImage_ι_support_compl k X C, Scheme.Opens.range_ι])
 
 /-- The identification of `Stacks.Curves.tailComplementIso` is compatible with the inclusions
@@ -269,12 +269,12 @@ theorem tailComplementIso_hom_ι
     (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
     [IsProper (X ↘ Spec (.of k))] (C : X.IdealSheafData) :
     (tailComplementIso k X C).hom ≫
-        Scheme.Opens.ι ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) ≫
-          complementaryCurveι C =
+        Scheme.Opens.ι ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) ≫
+          AlgebraicGeometry.complementaryCurveι C =
       Scheme.Opens.ι (C.support.compl : X.Opens) := by
   let := isOpenImmersion_toImage_ι_support_compl k X C
   have h : (tailComplementIso k X C).hom ≫
-      Scheme.Opens.ι ((complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) =
+      Scheme.Opens.ι ((AlgebraicGeometry.complementaryCurveι C) ⁻¹ᵁ (C.support.compl : X.Opens)) =
         (Scheme.Opens.ι (C.support.compl : X.Opens)).toImage :=
     IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   rw [← Category.assoc, h, Scheme.Hom.toImage_imageι]

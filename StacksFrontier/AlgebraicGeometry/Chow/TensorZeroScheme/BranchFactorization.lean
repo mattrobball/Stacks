@@ -142,7 +142,7 @@ theorem zeroIdeal_le_ker_branchι₂_comp_totalProj :
 include h₁ h₂ in
 /-- **The first fibre coordinate vanishes on the first branch.** -/
 theorem pullbackGlobalSections_coord₁_branchι₁ :
-    pullbackGlobalSections (branchι₁ Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (branchι₁ Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁) (coord₁ Y L₁ L₂) = 0 :=
   (pullbackGlobalSections_section₁_eq_zero_iff Y L₁ L₂ s
       ((branch₁ Y L₁ L₂ s).subschemeι)).mp
@@ -154,7 +154,7 @@ theorem pullbackGlobalSections_coord₁_branchι₁ :
 include h₁ h₂ in
 /-- **The second fibre coordinate vanishes on the second branch.** -/
 theorem pullbackGlobalSections_coord₂_branchι₂ :
-    pullbackGlobalSections (branchι₂ Y L₁ L₂ s)
+    AlgebraicGeometry.pullbackGlobalSections (branchι₂ Y L₁ L₂ s)
       ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂) (coord₂ Y L₁ L₂) = 0 :=
   (pullbackGlobalSections_section₂_eq_zero_iff Y L₁ L₂ s
       ((branch₂ Y L₁ L₂ s).subschemeι)).mp
@@ -172,15 +172,15 @@ private theorem exists_comp_eq_iff_of_le_ker_iff
       (totalSpace Y L₁ L₂).ringCatSheaf.property M]
     (c : Γ(M, ⊤))
     (hB : ∀ {W : Scheme.{u}} (f' : W ⟶ (spaceIdeal Y L₁ L₂ s).subscheme),
-      B ≤ f'.ker ↔ pullbackGlobalSections (f' ≫ spaceι Y L₁ L₂ s) M c = 0)
-    (hprod : ∀ {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂), pullbackGlobalSections f M c = 0 →
-      pullbackGlobalSections f
+      B ≤ f'.ker ↔ AlgebraicGeometry.pullbackGlobalSections (f' ≫ spaceι Y L₁ L₂ s) M c = 0)
+    (hprod : ∀ {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂), AlgebraicGeometry.pullbackGlobalSections f M c = 0 →
+      AlgebraicGeometry.pullbackGlobalSections f
         (Stacks.Divisors.tensorModules ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
           ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)) (coordProduct Y L₁ L₂) = 0)
     (hD : zeroIdeal Y L₁ L₂ s ≤ ((B.subschemeι ≫ spaceι Y L₁ L₂ s) ≫ totalProj Y L₁ L₂).ker)
     {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂) :
     (∃ u : W ⟶ B.subscheme, u ≫ B.subschemeι ≫ spaceι Y L₁ L₂ s = f) ↔
-      pullbackGlobalSections f M c = 0 ∧ zeroIdeal Y L₁ L₂ s ≤ (f ≫ totalProj Y L₁ L₂).ker := by
+      AlgebraicGeometry.pullbackGlobalSections f M c = 0 ∧ zeroIdeal Y L₁ L₂ s ≤ (f ≫ totalProj Y L₁ L₂).ker := by
   constructor
   · rintro ⟨u, rfl⟩
     refine ⟨Stacks.Divisors.pullbackGlobalSections_comp_eq_zero u _ M c
@@ -206,7 +206,7 @@ exactly when it kills `z₁` and the ideal of `D` lies in the kernel of its comp
 `q`. -/
 theorem factorsThrough_branch₁_iff {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂) :
     (∃ u : W ⟶ (branch₁ Y L₁ L₂ s).subscheme, u ≫ branchι₁ Y L₁ L₂ s = f) ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
           (coord₁ Y L₁ L₂) = 0 ∧
         zeroIdeal Y L₁ L₂ s ≤ (f ≫ totalProj Y L₁ L₂).ker :=
   exists_comp_eq_iff_of_le_ker_iff Y L₁ L₂ s (branch₁ Y L₁ L₂ s) _ (coord₁ Y L₁ L₂)
@@ -221,7 +221,7 @@ exactly when it kills `z₂` and the ideal of `D` lies in the kernel of its comp
 `q`. -/
 theorem factorsThrough_branch₂_iff {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂) :
     (∃ u : W ⟶ (branch₂ Y L₁ L₂ s).subscheme, u ≫ branchι₂ Y L₁ L₂ s = f) ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
           (coord₂ Y L₁ L₂) = 0 ∧
         zeroIdeal Y L₁ L₂ s ≤ (f ≫ totalProj Y L₁ L₂).ker :=
   exists_comp_eq_iff_of_le_ker_iff Y L₁ L₂ s (branch₂ Y L₁ L₂ s) _ (coord₂ Y L₁ L₂)
@@ -236,7 +236,7 @@ factorization through `i`. -/
 theorem factorsThrough_branch₁_iff_factorsThrough_zeroIdeal {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂) :
     (∃ u : W ⟶ (branch₁ Y L₁ L₂ s).subscheme, u ≫ branchι₁ Y L₁ L₂ s = f) ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
           (coord₁ Y L₁ L₂) = 0 ∧
         ∃ h : W ⟶ (zeroIdeal Y L₁ L₂ s).subscheme,
           h ≫ (zeroIdeal Y L₁ L₂ s).subschemeι = f ≫ totalProj Y L₁ L₂ :=
@@ -250,7 +250,7 @@ factorization through `i`. -/
 theorem factorsThrough_branch₂_iff_factorsThrough_zeroIdeal {W : Scheme.{u}}
     (f : W ⟶ totalSpace Y L₁ L₂) :
     (∃ u : W ⟶ (branch₂ Y L₁ L₂ s).subscheme, u ≫ branchι₂ Y L₁ L₂ s = f) ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)
           (coord₂ Y L₁ L₂) = 0 ∧
         ∃ h : W ⟶ (zeroIdeal Y L₁ L₂ s).subscheme,
           h ≫ (zeroIdeal Y L₁ L₂ s).subschemeι = f ≫ totalProj Y L₁ L₂ :=
@@ -269,9 +269,9 @@ private theorem ker_comp_spaceι_eq_sup
     [AlgebraicGeometry.SheafOfModules.IsInvertible (totalSpace Y L₁ L₂).sheaf.obj
       (totalSpace Y L₁ L₂).ringCatSheaf.property M]
     (c : Γ(M, ⊤))
-    (hc : pullbackGlobalSections (B.subschemeι ≫ spaceι Y L₁ L₂ s) M c = 0)
-    (hcrit : ∀ {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂), pullbackGlobalSections f M c = 0 →
-      pullbackGlobalSections f
+    (hc : AlgebraicGeometry.pullbackGlobalSections (B.subschemeι ≫ spaceι Y L₁ L₂ s) M c = 0)
+    (hcrit : ∀ {W : Scheme.{u}} (f : W ⟶ totalSpace Y L₁ L₂), AlgebraicGeometry.pullbackGlobalSections f M c = 0 →
+      AlgebraicGeometry.pullbackGlobalSections f
         (Stacks.Divisors.tensorModules ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₁)
           ((Scheme.Modules.pullback (totalProj Y L₁ L₂)).obj L₂)) (equation Y L₁ L₂ s) = 0 →
       ∃ u : W ⟶ B.subscheme, u ≫ B.subschemeι ≫ spaceι Y L₁ L₂ s = f) :

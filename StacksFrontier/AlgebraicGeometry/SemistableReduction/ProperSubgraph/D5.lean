@@ -28,9 +28,11 @@ its neighbours.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 
 
@@ -67,9 +69,9 @@ private lemma supported_quadratic_lt_zero (T : NumericalType)
     have hab : (T.intersection a b : ℚ) = 0 := hcut a ha b hb
     exact_mod_cast hab
   refine lt_of_le_of_ne
-    (dotProduct_mulVec_nonpos_of_positive_kernel hAsymm hAoff hmpos hAm x) fun hzero => ?_
+    (Matrix.dotProduct_mulVec_nonpos_of_positive_kernel hAsymm hAoff hmpos hAm x) fun hzero => ?_
   obtain ⟨q, hxq⟩ :=
-    (dotProduct_mulVec_eq_zero_iff_of_positive_kernel
+    (Matrix.dotProduct_mulVec_eq_zero_iff_of_positive_kernel
       hAsymm hAoff hmpos hAm hconnected (x := x)).mp hzero
   obtain ⟨z, hz⟩ : ∃ z : Fin T.componentCount, z ∉ Set.range v := by
     by_contra h
@@ -474,3 +476,4 @@ public lemma multiplicity_le_of_d5_at_four (T : NumericalType)
     (by simp [v.injective.ne (by decide : (4 : Fin 5) ≠ 2)])
 
 end AlgebraicGeometry.NumericalType
+end Stacks

@@ -55,35 +55,37 @@ the adjoint together with its invertibility is exactly the derived base-change r
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.GrothendieckExistence
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable (F : ℕᵒᵖ ⥤ CommRingCat.{u})
 
 /-- The spectrum of the inverse-limit ring of an inverse system of rings indexed by `ℕᵒᵖ`. -/
-public abbrev limitBase : Scheme.{u} := Spec (limit F)
+public abbrev limitBase : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (limit F)
 
 /-- The spectrum of the ring at level `n` of an inverse system of rings. -/
-public abbrev baseAt (n : ℕ) : Scheme.{u} := Spec (F.obj (op n))
+public abbrev baseAt (n : ℕ) : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (F.obj (op n))
 
 /-- The canonical morphism from the base at level `n` to the inverse-limit base, the spectrum
 of the projection out of the limit. -/
 public abbrev baseProjection (n : ℕ) : baseAt F n ⟶ limitBase F :=
-  Spec.map (limit.π F (op n))
+  AlgebraicGeometry.Spec.map (limit.π F (op n))
 
 /-- The transition morphism of affine bases, from level `n` to level `n + 1`. -/
 public abbrev baseTransition (n : ℕ) : baseAt F n ⟶ baseAt F (n + 1) :=
-  Spec.map (F.map (homOfLE (Nat.le_succ n)).op)
+  AlgebraicGeometry.Spec.map (F.map (homOfLE (Nat.le_succ n)).op)
 
 variable (X : Over (limitBase F))
 
 /-- The base change of a scheme over the inverse-limit base to the base at level `n`. -/
-public abbrev schemeAt (n : ℕ) : Scheme.{u} := pullback X.hom (baseProjection F n)
+public abbrev schemeAt (n : ℕ) : AlgebraicGeometry.Scheme.{u} := pullback X.hom (baseProjection F n)
 
 /-- The morphism from the base change at level `n` to the scheme itself; under the hypotheses
 of `AlgebraicGeometry.GrothendieckExistence.DerivedExistenceSituation` it is a closed
@@ -104,21 +106,21 @@ public structure DerivedExistenceSituation where
     Function.Surjective (system.map (homOfLE (Nat.le_succ n)).op).hom
   /-- The kernels of those transition maps are locally nilpotent. -/
   transition_locallyNilpotent (n : ℕ) :
-    (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom).LocallyNilpotent
+    (Ideal.LocallyNilpotent (RingHom.ker (system.map (homOfLE (Nat.le_succ n)).op).hom))
   /-- The scheme over the inverse-limit ring. -/
   X : Over (limitBase system)
   /-- The scheme is proper over the inverse-limit ring. -/
-  proper : IsProper X.hom
+  proper : AlgebraicGeometry.IsProper X.hom
   /-- The scheme is flat over the inverse-limit ring. -/
-  flat : Flat X.hom
+  flat : AlgebraicGeometry.Flat X.hom
   /-- The scheme is of finite presentation over the inverse-limit ring. -/
   finitePresentation : FinitePresentation X.hom
   /-- Each base change is a closed subscheme of the scheme. -/
-  closedSchemeProjection (n : ℕ) : IsClosedImmersion (schemeProjection system X n)
+  closedSchemeProjection (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (schemeProjection system X n)
   /-- The canonical inclusion of the base change at level `n` into the one at level `n + 1`. -/
   transitionScheme (n : ℕ) : schemeAt system X n ⟶ schemeAt system X (n + 1)
   /-- Consecutive base changes are related by a closed immersion. -/
-  closedTransitionScheme (n : ℕ) : IsClosedImmersion (transitionScheme n)
+  closedTransitionScheme (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (transitionScheme n)
   /-- The transition morphism lies over the scheme. -/
   transition_fst (n : ℕ) :
     transitionScheme n ≫ schemeProjection system X (n + 1) = schemeProjection system X n
@@ -141,3 +143,4 @@ public structure DerivedExistenceSituation where
   φ_isIso (n : ℕ) : IsIso (φ n)
 
 end AlgebraicGeometry.GrothendieckExistence
+end Stacks

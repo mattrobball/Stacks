@@ -28,9 +28,10 @@ is about any chain map into a Hom complex of a K-flat source and a K-injective t
 * [Stacks Project, Tag 0E1W](https://stacks.math.columbia.edu/tag/0E1W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
@@ -43,7 +44,7 @@ is `Q f`. -/
 @[reassoc]
 public theorem homEquiv_symm_tensorIso_uncurry_comp_homIso
     {R : Type u} [CommRing R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    (K L I : CochainComplex (ModuleCat.{u} R) ℤ) (hL : L.KFlat) [I.IsKInjective]
+    (K L I : CochainComplex (ModuleCat.{u} R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) [I.IsKInjective]
     (f : K ⟶ CochainComplex.HomComplexR R L I) :
     (homEquiv (DerivedCategory.Q.obj K) (DerivedCategory.Q.obj L)
               (DerivedCategory.Q.obj I)).symm
@@ -57,3 +58,4 @@ public theorem homEquiv_symm_tensorIso_uncurry_comp_homIso
 end StacksDraft.DerivedHom.DerivedInternalHom.Model
 
 end
+end Stacks

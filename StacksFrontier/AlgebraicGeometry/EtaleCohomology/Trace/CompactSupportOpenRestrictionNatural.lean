@@ -29,15 +29,15 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [GeometricallyConnected f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f]
+  [GeometricallyConnected f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ)
 
 /-- **`f̄^{-1} res_ψ((j_! F)|_{X̄_k̄}) ≅ res_ψ(q^{-1} j_! F)` is natural in `F`.** -/
 theorem geometricSmoothModelRestrictScalarsInverseImageIso_hom_naturality
     {F F' : EtaleModules.{u, 0} Λ X} (v : F ⟶ F') :
     (etaleModuleInverseImage.{u, 0} R (geometricSmoothModel f j kbar).fb).map
-        ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+        ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map v))) ≫
         (geometricSmoothModelRestrictScalarsInverseImageIso f j kbar ψ F').hom =
@@ -46,7 +46,7 @@ theorem geometricSmoothModelRestrictScalarsInverseImageIso_hom_naturality
           ((etaleModuleInverseImage.{u, 0} Λ (geometricSmoothModelProj f j kbar)).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map v)) := by
   have h1 : (etaleModuleInverseImage.{u, 0} R (geometricSmoothModel f j kbar).fb).map
-        ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+        ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map v))) ≫
         (etaleModuleInverseImageRestrictScalars ψ (geometricSmoothModel f j kbar).fb).hom.app
@@ -88,13 +88,13 @@ theorem geometricSmoothModelRestrictScalarsInverseImageIso_hom_naturality
 `res_ψ(q^{-1}(j_! v)) ≫ Φ_{θ'}`. -/
 theorem geometricSmoothModelCoefficientMap_precomp {F F' : EtaleModules.{u, 0} Λ X} (v : F ⟶ F')
     (G : EtaleModules.{u, 0} R X)
-    (θ' : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ' : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F')) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) :
     geometricSmoothModelCoefficientMap f j kbar ψ F G
-        ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+        ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map v)) ≫ θ') =
       (etaleModuleRestrictScalars ψ (geometricSmoothModel f j kbar).Vb).map
@@ -103,7 +103,7 @@ theorem geometricSmoothModelCoefficientMap_precomp {F F' : EtaleModules.{u, 0} �
         geometricSmoothModelCoefficientMap f j kbar ψ F' G θ' := by
   have h' : (geometricSmoothModelRestrictScalarsInverseImageIso f j kbar ψ F).inv ≫
       (etaleModuleInverseImage.{u, 0} R (geometricSmoothModel f j kbar).fb).map
-        ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+        ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map v))) =
       (etaleModuleRestrictScalars ψ (geometricSmoothModel f j kbar).Vb).map
@@ -120,16 +120,16 @@ theorem geometricSmoothModelCoefficientMap_precomp {F F' : EtaleModules.{u, 0} �
 `res_ψ((j_! v)|_{X̄_k̄}) ≫ θ'` is `res_ψ(v|_{X_k̄})` followed by the restriction of `θ'`. -/
 theorem compactSupportOpenRestriction_precomp {F F' : EtaleModules.{u, 0} Λ X} (v : F ⟶ F')
     (G : EtaleModules.{u, 0} R X)
-    (θ' : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ' : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F')) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleExtensionByZero.{u, 0} R j.immersion).obj G)) :
     compactSupportOpenRestriction f j kbar ψ F G
-        ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+        ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map v)) ≫ θ') =
-      (etaleModuleRestrictScalars ψ (pullback f (specAlgebraMap k kbar))).map
+      (etaleModuleRestrictScalars ψ (Limits.pullback f (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst f (specAlgebraMap k kbar))).map v) ≫
         compactSupportOpenRestriction f j kbar ψ F' G θ' := by
   have hl : (geometricSmoothModelInverseImageRestrictionIso f j kbar Λ F).inv ≫

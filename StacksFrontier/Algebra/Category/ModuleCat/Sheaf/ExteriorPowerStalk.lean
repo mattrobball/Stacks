@@ -163,13 +163,15 @@ nothing is owed for it any longer.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}}
   (F : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})) (x : X)
@@ -191,7 +193,7 @@ noncomputable def extAlg : X.Presheaf RingCat.{u} where
       (fun r => congrArg (fun φ : (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U ⟶
           (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U => (ConcreteCategory.hom φ) r)
         ((R ⋙ forget₂ CommRingCat.{u} RingCat.{u}).map_id U))
-      (fun m => F.map_id_apply_ungraded U m) y
+      (fun m => (map_id_apply_ungraded F U m)) y
   map_comp {U _ W} f g := by
     refine RingCat.hom_ext (RingHom.ext fun y => ?_)
     exact ExteriorAlgebra.mapₛₗ_eq_comp (F.restrictₛₗ f) (F.restrictₛₗ g) (F.restrictₛₗ (f ≫ g))
@@ -793,7 +795,7 @@ noncomputable def extPowStalkEquivOfStalkIso (n : ℕ)
     {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : extPow n F ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ))) :
+      ((_root_.PresheafOfModules.toPresheaf _).map φ))) :
     ↑(TopCat.Presheaf.stalk Q.presheaf x) ≃ₗ[↑(R.stalk x)]
       ⋀[↑(R.stalk x)]^n ↑(TopCat.Presheaf.stalk F.presheaf x) :=
   (stalkLinearEquiv x φ h).symm.trans (extPowStalkEquiv F x n)
@@ -805,7 +807,7 @@ theorem extPowStalkEquivOfStalkIso_germ_ιMulti (n : ℕ)
     {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : extPow n F ⟶ Q)
     (h : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((toPresheaf _).map φ)))
+      ((_root_.PresheafOfModules.toPresheaf _).map φ)))
     (U : Opens X) (hx : x ∈ U) (s : Fin n → F.obj (op U)) :
     extPowStalkEquivOfStalkIso F x n φ h (TopCat.Presheaf.germ Q.presheaf U x hx
         (φ.app (op U) (exteriorPower.ιMulti
@@ -819,3 +821,4 @@ theorem extPowStalkEquivOfStalkIso_germ_ιMulti (n : ℕ)
 end PresheafOfModules
 
 end
+end Stacks

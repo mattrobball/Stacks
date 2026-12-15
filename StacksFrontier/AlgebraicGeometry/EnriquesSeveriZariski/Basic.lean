@@ -163,24 +163,24 @@ def chain {e : ℕ} (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (
 
 /-- Injectivity on stalks is stable under composition. -/
 private theorem injective_stalkLinearMap_comp {A B C : X.Modules} (u : A ⟶ B) (v : B ⟶ C)
-    (y : X) (hu : Function.Injective (AlgebraicGeometry.stalkLinearMap A B u y))
-    (hv : Function.Injective (AlgebraicGeometry.stalkLinearMap B C v y)) :
-    Function.Injective (AlgebraicGeometry.stalkLinearMap A C (u ≫ v) y) := fun a b hab =>
+    (y : X) (hu : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap A B u y))
+    (hv : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap B C v y)) :
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap A C (u ≫ v) y) := fun a b hab =>
   hu (hv (by simpa only [AlgebraicGeometry.Scheme.Modules.stalkLinearMap_comp] using hab))
 
 /-- Composing with an `eqToHom` on the right changes neither injectivity on stalks nor the
 submodule the stalk map lands in. -/
 private theorem injective_stalkLinearMap_comp_eqToHom {A B C : X.Modules} (u : A ⟶ B)
-    (h : B = C) (y : X) (hu : Function.Injective (AlgebraicGeometry.stalkLinearMap A B u y)) :
-    Function.Injective (AlgebraicGeometry.stalkLinearMap A C (u ≫ eqToHom h) y) := by
+    (h : B = C) (y : X) (hu : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap A B u y)) :
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap A C (u ≫ eqToHom h) y) := by
   subst h
   simpa using hu
 
 private theorem range_stalkLinearMap_comp_eqToHom_le {A B C : X.Modules} (u : A ⟶ B)
     (h : B = C) (y : X) {I : Ideal (X.presheaf.stalk y)}
-    (hu : LinearMap.range (AlgebraicGeometry.stalkLinearMap A B u y) ≤
+    (hu : LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A B u y) ≤
       I • (⊤ : Submodule (X.presheaf.stalk y) (B.presheaf.stalk y))) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap A C (u ≫ eqToHom h) y) ≤
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A C (u ≫ eqToHom h) y) ≤
       I • (⊤ : Submodule (X.presheaf.stalk y) (C.presheaf.stalk y)) := by
   subst h
   simpa using hu
@@ -188,16 +188,16 @@ private theorem range_stalkLinearMap_comp_eqToHom_le {A B C : X.Modules} (u : A 
 /-- The ideal multiples the stalk maps land in compose. -/
 private theorem range_stalkLinearMap_comp_le {A B C : X.Modules} (u : A ⟶ B) (v : B ⟶ C)
     (y : X) {I J : Ideal (X.presheaf.stalk y)}
-    (hu : LinearMap.range (AlgebraicGeometry.stalkLinearMap A B u y) ≤
+    (hu : LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A B u y) ≤
       I • (⊤ : Submodule (X.presheaf.stalk y) (B.presheaf.stalk y)))
-    (hv : LinearMap.range (AlgebraicGeometry.stalkLinearMap B C v y) ≤
+    (hv : LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap B C v y) ≤
       J • (⊤ : Submodule (X.presheaf.stalk y) (C.presheaf.stalk y))) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap A C (u ≫ v) y) ≤
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap A C (u ≫ v) y) ≤
       I • (J • (⊤ : Submodule (X.presheaf.stalk y) (C.presheaf.stalk y))) := by
   rintro z ⟨a, rfl⟩
   rw [AlgebraicGeometry.Scheme.Modules.stalkLinearMap_comp]
   have h2 := Submodule.mem_map_of_mem
-    (f := AlgebraicGeometry.stalkLinearMap B C v y) (hu ⟨a, rfl⟩)
+    (f := Root.AlgebraicGeometry.stalkLinearMap B C v y) (hu ⟨a, rfl⟩)
   rw [Submodule.map_smul'', Submodule.map_top] at h2
   exact Submodule.smul_mono le_rfl hv h2
 
@@ -213,7 +213,7 @@ theorem injective_stalkLinearMap_mulSectionDown {e : ℕ}
     (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (F : X.Modules) (n : ℤ) {y : X}
     (hy : y ∈ Stacks.AmpleTheory.powNonvanishingOpen X L e σ) :
     Function.Injective
-      (AlgebraicGeometry.stalkLinearMap _ _ (mulSectionDown L σ F n) y) :=
+      (Root.AlgebraicGeometry.stalkLinearMap _ _ (mulSectionDown L σ F n) y) :=
   injective_stalkLinearMap_comp_eqToHom _ _ y
     (injective_stalkLinearMap_mulSection L σ F (n - e) hy)
 
@@ -221,7 +221,7 @@ theorem injective_stalkLinearMap_mulSectionDown {e : ℕ}
 theorem range_stalkLinearMap_mulSectionDown_le {e : ℕ}
     (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (F : X.Modules) (n : ℤ) {y : X}
     (hy : y ∉ Stacks.AmpleTheory.powNonvanishingOpen X L e σ) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap _ _ (mulSectionDown L σ F n) y) ≤
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap _ _ (mulSectionDown L σ F n) y) ≤
       IsLocalRing.maximalIdeal (X.presheaf.stalk y) •
         (⊤ : Submodule (X.presheaf.stalk y) ((twist L F n).presheaf.stalk y)) :=
   range_stalkLinearMap_comp_eqToHom_le _ _ y
@@ -231,7 +231,7 @@ theorem range_stalkLinearMap_mulSectionDown_le {e : ℕ}
 theorem injective_stalkLinearMap_chain {e : ℕ}
     (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (F : X.Modules) (m : ℤ) (j : ℕ) {y : X}
     (hy : y ∈ Stacks.AmpleTheory.powNonvanishingOpen X L e σ) :
-    Function.Injective (AlgebraicGeometry.stalkLinearMap _ _ (chain L σ F m j) y) := by
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (chain L σ F m j) y) := by
   induction j with
   | zero =>
     exact fun a b hab =>
@@ -247,7 +247,7 @@ the stalk. -/
 theorem range_stalkLinearMap_chain_le {e : ℕ}
     (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (F : X.Modules) (m : ℤ) (j : ℕ) {y : X}
     (hy : y ∉ Stacks.AmpleTheory.powNonvanishingOpen X L e σ) :
-    LinearMap.range (AlgebraicGeometry.stalkLinearMap _ _ (chain L σ F m j) y) ≤
+    LinearMap.range (Root.AlgebraicGeometry.stalkLinearMap _ _ (chain L σ F m j) y) ≤
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y) ^ j) •
         (⊤ : Submodule (X.presheaf.stalk y) ((twist L F m).presheaf.stalk y)) := by
   induction j with
@@ -260,8 +260,8 @@ theorem range_stalkLinearMap_chain_le {e : ℕ}
 /-! ### The twist of a coherent module -/
 
 /-- The twist of a coherent module by a tensor power of an invertible module is coherent. -/
-theorem isCoherent_twist [IsLocallyNoetherian X] (F : X.Modules) [F.IsCoherent] (n : ℤ) :
-    (twist L F n).IsCoherent :=
+theorem isCoherent_twist [IsLocallyNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (n : ℤ) :
+    (Root.SheafOfModules.IsCoherent (twist L F n)) :=
   AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F
     (Stacks.Ample.tensorPowModule X L n)
 
@@ -282,13 +282,13 @@ variable [IsLocallyNoetherian X]
 
 /-- A global section of a twist of a coherent module is zero once its germs vanish at the
 associated points of the module. -/
-private theorem eq_zero_of_forall_germ_associatedPoints_twist (F : X.Modules) [F.IsCoherent]
+private theorem eq_zero_of_forall_germ_associatedPoints_twist (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (n : ℤ) (t : Γ(twist L F n, ⊤))
     (h : ∀ (x : X) (hx : x ∈ (⊤ : X.Opens)), x ∈ Stacks.Divisors.associatedPoints F →
       (twist L F n).presheaf.germ ⊤ x hx t = 0) :
     t = 0 :=
-  have : (twist L F n).IsCoherent := isCoherent_twist L F n
-  have : (twist L F n).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have : (Root.SheafOfModules.IsCoherent (twist L F n)) := isCoherent_twist L F n
+  have : (twist L F n).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   AlgebraicGeometry.eq_zero_of_forall_germ_associatedPoints_eq_zero (twist L F n) ⊤ t
     fun x hx hxa => h x hx (by rwa [associatedPoints_twist] at hxa)
 
@@ -296,7 +296,7 @@ private theorem eq_zero_of_forall_germ_associatedPoints_twist (F : X.Modules) [F
 chain has vanishing germ at every associated point, because `σ` does not vanish there, and a
 section with vanishing germs at the associated points is zero. -/
 theorem injective_app_top_chain {e : ℕ}
-    (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (F : X.Modules) [F.IsCoherent]
+    (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤)) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : Stacks.Divisors.associatedPoints F ⊆
       (Stacks.AmpleTheory.powNonvanishingOpen X L e σ : Set X))
     (m : ℤ) (j : ℕ) :
@@ -319,14 +319,14 @@ an affine open, hence is a closed point, and `Ass(ℱ ⊗ ℒ^{⊗ m}) = Ass(ℱ
 theorem eq_zero_of_forall_mem_range_chain (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
     [IsProper f] {e : ℕ} (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤))
     (haff : IsAffineOpen (Stacks.AmpleTheory.powNonvanishingOpen X L e σ))
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : X, x ∈ Stacks.Divisors.associatedPoints F → ¬ IsClosed ({x} : Set X))
     (m : ℤ) (t : Γ(twist L F m, ⊤))
     (ht : ∀ j : ℕ, ∃ u : Γ(twist L F (descend e m j), ⊤),
       (chain L σ F m j).app (⊤ : X.Opens) u = t) :
     t = 0 := by
-  have hcm : (twist L F m).IsCoherent := isCoherent_twist L F m
-  have : (twist L F m).IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent _
+  have hcm : (Root.SheafOfModules.IsCoherent (twist L F m)) := isCoherent_twist L F m
+  have : (twist L F m).IsQuasicoherent := isQuasicoherent_of_isCoherent _
   have hoff : ∀ y : X, y ∉ Stacks.AmpleTheory.powNonvanishingOpen X L e σ →
       (twist L F m).presheaf.germ ⊤ y (Opens.mem_top y) t = 0 := by
     intro y hy
@@ -359,17 +359,17 @@ global section for every `j ≥ J`. -/
 theorem exists_forall_le_eq_zero_sections_descend (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
     [IsProper f] {e : ℕ} (σ : Γ(Stacks.Ample.tensorPowModule X L (e : ℤ), ⊤))
     (haff : IsAffineOpen (Stacks.AmpleTheory.powNonvanishingOpen X L e σ))
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hsub : Stacks.Divisors.associatedPoints F ⊆
       (Stacks.AmpleTheory.powNonvanishingOpen X L e σ : Set X))
     (hAss : ∀ x : X, x ∈ Stacks.Divisors.associatedPoints F → ¬ IsClosed ({x} : Set X))
     (m : ℤ) :
     ∃ J : ℕ, ∀ j : ℕ, J ≤ j → ∀ t : Γ(twist L F (descend e m j), ⊤), t = 0 := by
   classical
-  have hcm : (twist L F m).IsCoherent := isCoherent_twist L F m
-  have hfd : FiniteDimensional k (globalSectionsOverField k f (twist L F m)) :=
+  have hcm : (Root.SheafOfModules.IsCoherent (twist L F m)) := isCoherent_twist L F m
+  have hfd : FiniteDimensional k (AlgebraicGeometry.globalSectionsOverField k f (twist L F m)) :=
     finiteDimensional_globalSectionsOverField k f (twist L F m)
-  set W : ℕ → Submodule k (globalSectionsOverField k f (twist L F m)) := fun j =>
+  set W : ℕ → Submodule k (AlgebraicGeometry.globalSectionsOverField k f (twist L F m)) := fun j =>
     LinearMap.range ((globalSectionsFunctor k f).map (chain L σ F m j)).hom
   have hWanti : ∀ j : ℕ, W (j + 1) ≤ W j := by
     intro j
@@ -405,7 +405,7 @@ over `k`, let `ℒ` be an ample invertible `𝒪_X`-module and let `ℱ` be a co
 `Ass(ℱ)` contains no closed points then `Γ(X, ℱ ⊗ ℒ^{⊗ n}) = 0` for all `n ≪ 0`. -/
 @[stacks 0FD7 "the vanishing stated on the global sections themselves"]
 theorem forall_le_eq_zero_sections_twist (k : Type u) [Field k] (f : X ⟶ Spec (.of k))
-    [IsProper f] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [F.IsCoherent]
+    [IsProper f] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : X, IsClosed ({x} : Set X) → x ∉ Stacks.Divisors.associatedPoints F) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ → ∀ t : Γ(twist L F n, ⊤), t = 0 := by
   classical
@@ -431,12 +431,12 @@ for all `n ≪ 0`, as an assertion about the `k`-vector space of global sections
 @[stacks 0FD7]
 theorem exists_forall_le_isZero_globalSectionsOverField_twist (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : X, IsClosed ({x} : Set X) → x ∉ Stacks.Divisors.associatedPoints F) :
-    ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ → IsZero (globalSectionsOverField k f (twist L F n)) := by
+    ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ → IsZero (AlgebraicGeometry.globalSectionsOverField k f (twist L F n)) := by
   obtain ⟨n₀, hn₀⟩ := forall_le_eq_zero_sections_twist L k f hL F hAss
   refine ⟨n₀, fun n hn => ?_⟩
-  have hsub : Subsingleton (globalSectionsOverField k f (twist L F n)) :=
+  have hsub : Subsingleton (AlgebraicGeometry.globalSectionsOverField k f (twist L F n)) :=
     ⟨fun a b => by rw [hn₀ n hn a, hn₀ n hn b]⟩
   exact ModuleCat.isZero_of_subsingleton _
 
@@ -446,12 +446,12 @@ for. -/
 @[stacks 0FD7 "the vanishing stated on degree-zero cohomology"]
 theorem exists_forall_le_isZero_cohomologyOverField_zero_twist (k : Type u) [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hL : Stacks.Ample.IsAmple X L) (F : X.Modules)
-    [F.IsCoherent]
+    [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : X, IsClosed ({x} : Set X) → x ∉ Stacks.Divisors.associatedPoints F) :
-    ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ → IsZero (cohomologyOverField k f (twist L F n) 0) := by
+    ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ → IsZero (AlgebraicGeometry.cohomologyOverField k f (twist L F n) 0) := by
   obtain ⟨n₀, hn₀⟩ :=
     exists_forall_le_isZero_globalSectionsOverField_twist L k f hL F hAss
-  exact ⟨n₀, fun n hn => (hn₀ n hn).of_iso (cohomologyOverFieldZeroIso k f (twist L F n))⟩
+  exact ⟨n₀, fun n hn => (hn₀ n hn).of_iso (AlgebraicGeometry.cohomologyOverFieldZeroIso k f (twist L F n))⟩
 
 /-! ### The twisted-graded-module spelling of the twist -/
 
@@ -476,10 +476,10 @@ spelling the graded twisted-cohomology machinery is typed against. -/
 @[stacks 0FD7 "the vanishing at the twisted-graded-module spelling of the twist"]
 theorem exists_forall_le_isZero_globalSectionsOverField_twistedGradedModuleTwist (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [IsProper f] (hL : Stacks.Ample.IsAmple X L)
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : X, IsClosed ({x} : Set X) → x ∉ Stacks.Divisors.associatedPoints F) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ →
-      IsZero (globalSectionsOverField k f
+      IsZero (AlgebraicGeometry.globalSectionsOverField k f
         (Stacks.Cohomology.TwistedGradedModule.twist X L F n)) := by
   obtain ⟨n₀, hn₀⟩ := exists_forall_le_isZero_globalSectionsOverField_twist L k f hL F hAss
   exact ⟨n₀, fun n hn => (hn₀ n hn).of_iso
@@ -489,15 +489,15 @@ theorem exists_forall_le_isZero_globalSectionsOverField_twistedGradedModuleTwist
 @[stacks 0FD7 "the vanishing at the twisted-graded-module spelling, in degree-zero cohomology"]
 theorem exists_forall_le_isZero_cohomologyOverField_zero_twistedGradedModuleTwist (k : Type u)
     [Field k] (f : X ⟶ Spec (.of k)) [IsProper f] (hL : Stacks.Ample.IsAmple X L)
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hAss : ∀ x : X, IsClosed ({x} : Set X) → x ∉ Stacks.Divisors.associatedPoints F) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n ≤ n₀ →
-      IsZero (cohomologyOverField k f
+      IsZero (AlgebraicGeometry.cohomologyOverField k f
         (Stacks.Cohomology.TwistedGradedModule.twist X L F n) 0) := by
   obtain ⟨n₀, hn₀⟩ :=
     exists_forall_le_isZero_globalSectionsOverField_twistedGradedModuleTwist L k f hL F hAss
   exact ⟨n₀, fun n hn => (hn₀ n hn).of_iso
-    (cohomologyOverFieldZeroIso k f (Stacks.Cohomology.TwistedGradedModule.twist X L F n))⟩
+    (AlgebraicGeometry.cohomologyOverFieldZeroIso k f (Stacks.Cohomology.TwistedGradedModule.twist X L F n))⟩
 
 end Stacks.EnriquesSeveriZariski
 

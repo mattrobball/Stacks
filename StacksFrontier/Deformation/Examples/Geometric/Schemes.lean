@@ -61,9 +61,10 @@ coordinate rings and makes the restriction maps between them `k`-linear.
 * [Stacks Project, Tag 0DYY](https://stacks.math.columbia.edu/tag/0DYY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -138,7 +139,7 @@ theorem flatSchemeFamilyProjection_cofiberedInGroupoids
     IsCofiberedInGroupoids (flatSchemeFamilyProjection.{u, v, w} (Λ := Λ) (k := k)) := by
   classical
   let p := flatSchemeFamilyProjection.{u, v, w} (Λ := Λ) (k := k)
-  change (p.op).IsFiberedInGroupoids
+  change (CategoryTheory.Functor.IsFiberedInGroupoids (p.op))
   refine ⟨?_, ?_⟩
   · intro V U f x hx
     cases hx
@@ -316,3 +317,4 @@ attribute [instance] GluingSituation.commRing₁ GluingSituation.algebra₁
 end Deformation.Examples
 
 end
+end Stacks

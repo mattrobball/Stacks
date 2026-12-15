@@ -53,9 +53,10 @@ not merely be in the image of an epimorphism.
 * [Stacks Project, Tag 0DIU](https://stacks.math.columbia.edu/tag/0DIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 open Stacks.Sheaves.ChangeOfRings (ringSheafMap)
 open Stacks.SheafOfModules.ComplexLifting (GradedDifferential BaseChangeTo
@@ -219,3 +220,4 @@ end Canonical
 end Deformation.ComplexLift
 
 end
+end Stacks

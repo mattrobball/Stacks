@@ -67,9 +67,10 @@ used through the same `AlgebraicGeometry.RingedSite.derivedCurryIso_natural_fst`
 * [Stacks Project, Tag 08EH](https://stacks.math.columbia.edu/tag/08EH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 
 namespace AlgebraicGeometry.RingedSite
@@ -361,3 +362,4 @@ theorem derivedCurrySectionsEquiv_naturality_source
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

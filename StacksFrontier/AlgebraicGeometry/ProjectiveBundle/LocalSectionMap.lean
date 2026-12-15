@@ -132,7 +132,7 @@ public theorem map_irrelevant_localDehomogenize_eq_top
   have hval : localDehomogenize V q e
       (DirectSum.of ((schemeSheafGradedAlgebra F
           (isQuasicoherentPieces_of_isQuasicoherent F)).sectionPieces V) 1
-        ((symmetricAlgebraGen X F).val.app (op V) m)) = 1 :=
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen X F).val.app (op V) m)) = 1 :=
     (Stacks.SymmetricDehomogenize.dehomogenize_of_one V.ι F (trivializedQuotientHom V q e) V
         (preimageSelfTopRingHom V) (isQuasicoherentPieces_of_isQuasicoherent F) m).trans
       ((congrArg (fun z => preimageSelfTopRingHom V z) hm).trans

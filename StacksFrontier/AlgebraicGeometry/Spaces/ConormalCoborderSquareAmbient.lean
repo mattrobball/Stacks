@@ -74,15 +74,17 @@ No `@[stacks]` attribute is claimed: this is the construction the source's proof
 * [Stacks Project, Tag 04CE](https://stacks.math.columbia.edu/tag/04CE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
     [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)]
     [hj' : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j')]
@@ -149,3 +151,4 @@ theorem coborderSquareLift_comp_coborderSquareMap (hsq : j ≫ a = b ≫ j') :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

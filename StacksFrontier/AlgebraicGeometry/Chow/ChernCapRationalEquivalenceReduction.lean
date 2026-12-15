@@ -105,7 +105,7 @@ The cycle is taken in the flexible form "a `(k+1)`-cycle whose underlying cycle 
 `Stacks.Chow.isRationallyEquivalentToZero_of_eq_principalCycle` is, so that the statement applies
 with no transport of gradings. -/
 def FirstChernCapKillsPrincipalDivisor : Prop :=
-  ∀ (Z : Scheme.{u}) (q : Z ⟶ C.S) [LocallyOfFiniteType q] [IsIntegral Z]
+  ∀ (Z : Scheme.{u}) (q : Z ⟶ C.S) [LocallyOfFiniteType q] [AlgebraicGeometry.IsIntegral Z]
     [IsLocallyNoetherian Z]
     (_hq : schemeDeltaDimension C q = ((k + 1 + 1 : ℤ) : EInt)) (M : Z.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z.sheaf.obj Z.ringCatSheaf.property M]
@@ -126,7 +126,7 @@ theorem exists_isRationallyEquivalentToZero_component
     (h : FirstChernCapKillsPrincipalDivisor C k) {X : Scheme.{u}} (p : X ⟶ C.S)
     [LocallyOfFiniteType p] (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt))
     (g : (rationalFunctions W.subscheme)ˣ) (D : CycleGroup C p (k + 1))
     (hD : (D : AlgebraicCycle X ℤ) = principalDivisorPushforward C p W hW g) :

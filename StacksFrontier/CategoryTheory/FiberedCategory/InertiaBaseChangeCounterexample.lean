@@ -45,9 +45,10 @@ i.e. an element `c` of `M` with `σ c = c`, forcing `σ = 1`. An equivalence is 
 surjective, so no such `Θ` can be one.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory
 
@@ -267,3 +268,4 @@ end RelativeInertia
 end CategoryTheory
 
 end
+end Stacks

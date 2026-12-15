@@ -22,6 +22,7 @@ precisely when it is continuous.
 
 @[expose] public section
 
+namespace Stacks
 /-- A ring homomorphism `φ : R → S` between commutative rings is continuous with respect to the
 `I`-adic topology on `R` and the `J`-adic topology on `S` if and only if there exists `n ≥ 1` with
 `φ(I ^ n) ⊆ J`. -/
@@ -48,3 +49,4 @@ theorem RingHom.continuous_adic_iff {R S : Type*} [CommRing R] [CommRing S]
     rw [pow_mul] at hx
     exact Ideal.pow_right_mono (Ideal.map_le_iff_le_comap.mpr hsub) m
       (Ideal.map_pow φ _ m ▸ Ideal.mem_map_of_mem φ hx)
+end Stacks

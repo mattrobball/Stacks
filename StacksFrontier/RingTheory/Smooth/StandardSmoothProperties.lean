@@ -21,16 +21,18 @@ becomes invertible in `S`, and `S` is a relative global complete intersection ov
 
 @[expose] public section
 
-open TensorProduct
+namespace Stacks
+open _root_.TensorProduct
 
 namespace Algebra.SubmersivePresentation
+open scoped _root_.Algebra _root_.Algebra.SubmersivePresentation
 
 /-- A nonzero algebra over a field with a submersive presentation by `n` variables and `c`
 relations has Krull dimension `n - c`, written additively. -/
 theorem ringKrullDim_add_natCard_eq {K T : Type*} [Field K] [CommRing T] [Algebra K T]
-    [Nontrivial T] {ι σ : Type*} [Finite ι] [Finite σ] (Q : SubmersivePresentation K T ι σ) :
+    [Nontrivial T] {ι σ : Type*} [Finite ι] [Finite σ] (Q : _root_.Algebra.SubmersivePresentation K T ι σ) :
     ringKrullDim T + ((Nat.card σ : ℕ) : WithBot ℕ∞) = ((Nat.card ι : ℕ) : WithBot ℕ∞) := by
-  have : IsStandardSmooth K T := Q.isStandardSmooth
+  have : _root_.Algebra.IsStandardSmooth K T := Q.isStandardSmooth
   have hcn : Nat.card σ ≤ Nat.card ι := Nat.card_le_card_of_injective Q.map Q.map_inj
   have hrank : Module.finrank T Ω[T⁄K] = Nat.card ι - Nat.card σ := by
     classical
@@ -40,7 +42,7 @@ theorem ringKrullDim_add_natCard_eq {K T : Type*} [Field K] [CommRing T] [Algebr
     omega
   have hloc (x : PrimeSpectrum T) : TopologicalSpace.localKrullDim (PrimeSpectrum T) x =
       ((Nat.card ι - Nat.card σ : ℕ) : WithBot ℕ∞) := by
-    have hsm : IsSmoothAt K x.asIdeal := inferInstance
+    have hsm : _root_.Algebra.IsSmoothAt K x.asIdeal := inferInstance
     have h3 := (isSmoothAt_tfae_localKrullDim_and_isRegularLocalRing (k := K) x
       (Localization.AtPrime x.asIdeal)).1
     have h4 := (h3.out 1 3).mp hsm
@@ -51,27 +53,27 @@ theorem ringKrullDim_add_natCard_eq {K T : Type*} [Field K] [CommRing T] [Algebr
   omega
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] {ι σ : Type*} [Finite ι]
-  [Finite σ] (P : SubmersivePresentation R S ι σ)
+  [Finite σ] (P : _root_.Algebra.SubmersivePresentation R S ι σ)
 
 /-- A submersive presentation is a relative global complete intersection: every nonempty fibre
 has dimension `n - c`. -/
 theorem isRelativeGlobalCompleteIntersection :
-    P.toPresentation.IsRelativeGlobalCompleteIntersection :=
-  ⟨fun p _ _ ↦ (P.baseChange p.ResidueField).ringKrullDim_add_natCard_eq⟩
+    (Presentation.IsRelativeGlobalCompleteIntersection P.toPresentation) :=
+  ⟨fun p _ _ ↦ (Stacks.Algebra.SubmersivePresentation.ringKrullDim_add_natCard_eq (P.baseChange p.ResidueField))⟩
 
 /-- A standard smooth algebra is a relative global complete intersection. -/
-theorem _root_.Algebra.IsStandardSmooth.isRelativeGlobalCompleteIntersection
-    [IsStandardSmooth R S] : IsRelativeGlobalCompleteIntersection R S := by
-  obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := ‹IsStandardSmooth R S›
+theorem _root_.Stacks.Algebra.IsStandardSmooth.isRelativeGlobalCompleteIntersection
+    [_root_.Algebra.IsStandardSmooth R S] : IsRelativeGlobalCompleteIntersection R S := by
+  obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := ‹_root_.Algebra.IsStandardSmooth R S›
   let P' := P.reindex (Finite.equivFin ι).symm (Finite.equivFin σ).symm
-  exact ⟨⟨_, _, _, P'.isRelativeGlobalCompleteIntersection⟩⟩
+  exact ⟨⟨_, _, _, (Stacks.Algebra.SubmersivePresentation.isRelativeGlobalCompleteIntersection P')⟩⟩
 
 /-- If `f ∈ R` maps to a unit of a standard smooth `R`-algebra `S`, then `S` is standard smooth
 over `R_f`. -/
-theorem _root_.Algebra.IsStandardSmooth.localizationAway_of_isUnit [IsStandardSmooth R S] (f : R)
+theorem _root_.Stacks.Algebra.IsStandardSmooth.localizationAway_of_isUnit [_root_.Algebra.IsStandardSmooth R S] (f : R)
     (hf : IsUnit (algebraMap R S f)) :
     letI := (IsLocalization.Away.lift (S := Localization.Away f) f hf).toAlgebra
-    IsStandardSmooth (Localization.Away f) S := by
+    _root_.Algebra.IsStandardSmooth (Localization.Away f) S := by
   let := (IsLocalization.Away.lift (S := Localization.Away f) f hf).toAlgebra
   have hM (y : Algebra.algebraMapSubmonoid S (Submonoid.powers f)) : IsUnit (y : S) := by
     obtain ⟨_, ⟨_, ⟨n, rfl⟩, rfl⟩⟩ := y
@@ -113,18 +115,19 @@ theorem smooth_and_free_and_isStandardSmooth_and_isRelativeGlobalCompleteInterse
     (∃ b : Module.Basis ((Set.range P.map)ᶜ : Set ι) S Ω[S⁄R],
       ∀ i, b i = KaehlerDifferential.D R S (P.val i)) ∧
     (∃ b : Module.Basis σ S P.toExtension.Cotangent,
-      ∀ j, b j = Extension.Cotangent.mk ⟨P.relation j, P.relation_mem_ker j⟩) ∧
-    (∀ g : S, IsStandardSmooth R (Localization.Away g)) ∧
-    (∀ (R' : Type*) [CommRing R'] [Algebra R R'], IsStandardSmooth R' (R' ⊗[R] S)) ∧
+      ∀ j, b j = _root_.Algebra.Extension.Cotangent.mk ⟨P.relation j, P.relation_mem_ker j⟩) ∧
+    (∀ g : S, _root_.Algebra.IsStandardSmooth R (Localization.Away g)) ∧
+    (∀ (R' : Type*) [CommRing R'] [Algebra R R'], _root_.Algebra.IsStandardSmooth R' (R' ⊗[R] S)) ∧
     (∀ (f : R) (hf : IsUnit (algebraMap R S f)),
       letI := (IsLocalization.Away.lift (S := Localization.Away f) f hf).toAlgebra
-      IsStandardSmooth (Localization.Away f) S) ∧
-    P.toPresentation.IsRelativeGlobalCompleteIntersection := by
-  have : IsStandardSmooth R S := P.isStandardSmooth
+      _root_.Algebra.IsStandardSmooth (Localization.Away f) S) ∧
+    (Presentation.IsRelativeGlobalCompleteIntersection P.toPresentation) := by
+  have : _root_.Algebra.IsStandardSmooth R S := P.isStandardSmooth
   refine ⟨inferInstance, ⟨P.basisKaehler, P.basisKaehler_apply⟩,
     ⟨P.basisCotangent, P.basisCotangent_apply⟩, fun g ↦ ?_, fun _ _ _ ↦ inferInstance,
-    IsStandardSmooth.localizationAway_of_isUnit, P.isRelativeGlobalCompleteIntersection⟩
-  have : IsStandardSmooth S (Localization.Away g) := .localization_away g
+    IsStandardSmooth.localizationAway_of_isUnit, (Stacks.Algebra.SubmersivePresentation.isRelativeGlobalCompleteIntersection P)⟩
+  have : _root_.Algebra.IsStandardSmooth S (Localization.Away g) := .localization_away g
   exact .trans R S (Localization.Away g)
 
 end Algebra.SubmersivePresentation
+end Stacks

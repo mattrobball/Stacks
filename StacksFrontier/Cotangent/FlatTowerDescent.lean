@@ -67,13 +67,15 @@ of the composite tower definitionally only for the composite structure maps.
 * [Stacks Project, Tag 09DM](https://stacks.math.columbia.edu/tag/09DM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -224,8 +226,8 @@ theorem flatTowerVertexMap_fundamentalMor₁ :
         (ModuleCat.extendScalars.{u, u, u} (algebraMap D C)).mapDerivedCategory.map
           (fundamentalMor₁.{u} K A D) ≫ flatTowerVertexMap K D C =
       fundamentalMor₁.{u} K A C := by
-  have hkey := (ModuleCat.extendScalars.{u, u, u}
-      (algebraMap D C)).mapDerivedCategoryFactors_hom_app_comp
+  have hkey := (CategoryTheory.Functor.mapDerivedCategoryFactors_hom_app_comp (ModuleCat.extendScalars.{u, u, u}
+      (algebraMap D C)))
     (cotangentExtendScalarsComplexMap (A := K) (A' := K) (B := CommAlgCat.of K A)
       (B' := CommAlgCat.of K D) (IsScalarTower.toAlgHom K A D))
     (cotangentExtendScalarsComplexMap (A := K) (A' := K) (B := CommAlgCat.of K D)
@@ -296,8 +298,8 @@ theorem flatTowerVertexMap_fundamentalMor₂ :
     (ModuleCat.extendScalars.{u, u, u} (algebraMap D C)).mapDerivedCategory.map
           (fundamentalMor₂.{u} K B D) ≫ flatTowerVertexMap B D C =
       flatTowerVertexMap K D C ≫ fundamentalMor₂.{u} K B C := by
-  have hkey := (ModuleCat.extendScalars.{u, u, u}
-      (algebraMap D C)).mapDerivedCategoryFactors_hom_app_comp
+  have hkey := (CategoryTheory.Functor.mapDerivedCategoryFactors_hom_app_comp (ModuleCat.extendScalars.{u, u, u}
+      (algebraMap D C)))
     (cotangentComplexBaseRingMap K B D)
     (cotangentExtendScalarsComplexMap (A := B) (A' := B) (B := CommAlgCat.of B D)
       (B' := CommAlgCat.of B C) (IsScalarTower.toAlgHom B D C))
@@ -383,7 +385,7 @@ theorem nonempty_homology_cone_iso_extendScalars_of_isZero
         ((DerivedCategory.homologyFunctor (ModuleCat.{u} D) i).obj ED)) := by
   obtain ⟨φ⟩ := nonempty_iso_mapDerivedCategory_cone_of_isZero R A B D C hL hD hC
   exact ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} C) i).mapIso φ ≪≫
-    ((ModuleCat.extendScalars.{u, u, u} (algebraMap D C)).mapDerivedCategoryHomologyIso i).app ED⟩
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (ModuleCat.extendScalars.{u, u, u} (algebraMap D C)) i)).app ED⟩
 
 end Cone
 
@@ -426,3 +428,4 @@ end WeaklyEtale
 end CommAlgCat
 
 end
+end Stacks

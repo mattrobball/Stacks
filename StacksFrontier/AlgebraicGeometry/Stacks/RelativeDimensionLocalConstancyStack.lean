@@ -74,15 +74,17 @@ descent universe at which algebraicity of `𝒳` is tested; the two are independ
 * [Stacks Project, Tag 0DRQ](https://stacks.math.columbia.edu/tag/0DRQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -106,11 +108,11 @@ theorem hasRelativeDimensionAt_representingMap_fst_of_relativeDimensionAt
     (c : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒳)
     (a : algebraicSpaceStack.{u, w} B S hS T hT ⟶ 𝒳)
     (ha : AlgebraicStacks.IsLocallyOfFiniteType B S hS a)
-    {Q : Bicategory.TwoCommSq c.hom a.hom} (hQ : Bicategory.IsTwoFibreProduct Q)
+    {Q : CategoryTheory.Bicategory.TwoCommSq c.hom a.hom} (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
     (hQpt : IsRepresentableByAlgebraicSpace B S hS Q.pt)
     (P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hP : IsAlgebraicSpace B S hS P)
     (eP : StacksRepresentableCFG.EquivalenceOver Q.pt.val.p
-      (presheafOfCategories (P ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
     (hftpr : Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS Q.pt (fibredCategory B S hS V) P V eP
         (StacksRepresentableCFG.EquivalenceOver.refl _) Q.fst))
@@ -170,10 +172,10 @@ theorem isLocallyConstant_relativeDimensionAt_of_isSmooth_of_stack
   classical
   have hTrep := isRepresentableByAlgebraicSpace_fibredCategory B S hS T hT
   set Q := twoFibreProductSquareAlgebraicStacks B S hS f f
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks.{u, w} B S hS f f
-  have hQc : Bicategory.IsTwoFibreProduct Q.underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct Q.underlying :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom f.hom
   have hQpt : IsRepresentableByAlgebraicSpace B S hS Q.underlying.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (fibredCategory B S hS T) 𝒳.val (fibredCategory B S hS T) f.hom f.hom _ hQc
@@ -190,7 +192,7 @@ theorem isLocallyConstant_relativeDimensionAt_of_isSmooth_of_stack
       (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) P T hP hT eP
       (StacksRepresentableCFG.EquivalenceOver.refl _) Q.snd
       (AlgebraicStacks.isSmooth_baseChange B S hS f f Q.swap
-        (Bicategory.isTwoFibreProduct_swap hQ) hsm)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ) hsm)
   -- the second projection is open on points
   have hopen := Space.isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation B S hS hP hT
     _ (Space.isFlat_of_isSmooth B S hS _ hsmsnd)
@@ -242,3 +244,4 @@ theorem isLocallyConstant_relativeDimensionAt_of_isSmooth_of_stack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

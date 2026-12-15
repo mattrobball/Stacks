@@ -32,22 +32,24 @@ inclusion `V ≤ U` is handled by cancelling the two restrictions from `⊤`.
 * [Stacks Project, Tag 01X5](https://stacks.math.columbia.edu/tag/01X5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (Y : Scheme.{u}) [IsIntegral Y]
+variable (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
 
 /-- **Restriction from the whole space to a nonempty open is bijective on `𝒦_Y`.** The only
 weakly associated point of an integral scheme is its generic point, and a nonempty open contains
 it. -/
 theorem bijective_totalQuotientSheaf_map_top {V : Y.Opens} (hV : Nonempty V) :
     Function.Bijective
-      (Y.totalQuotientSheaf.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom :=
+      ((Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom :=
   bijective_totalQuotientSheaf_presheaf_map_of_genericPoints_mem
     (le_of_eq (weaklyAssociatedPointsOfScheme_eq_genericPoints Y))
     (fun U _ => Stacks.Divisors.finite_irreducibleComponents_opens Y U)
@@ -61,17 +63,17 @@ theorem bijective_totalQuotientSheaf_map_top {V : Y.Opens} (hV : Nonempty V) :
 integral scheme is constant, so nothing is lost by shrinking the open it is defined on. -/
 theorem bijective_totalQuotientSheaf_map_of_nonempty {U V : Y.Opens} (h : V ≤ U)
     (hV : Nonempty V) :
-    Function.Bijective (Y.totalQuotientSheaf.presheaf.map (homOfLE h).op).hom := by
+    Function.Bijective ((Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE h).op).hom := by
   obtain ⟨v⟩ := hV
   have hU : Nonempty U := ⟨⟨v.val, h v.property⟩⟩
   have hbV := bijective_totalQuotientSheaf_map_top Y (V := V) ⟨v⟩
   have hbU := bijective_totalQuotientSheaf_map_top Y (V := U) hU
-  have hcomp : ∀ x : Y.totalQuotientSheaf.presheaf.obj (op (⊤ : Y.Opens)),
-      Y.totalQuotientSheaf.presheaf.map (homOfLE h).op
-          (Y.totalQuotientSheaf.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op x)
-        = Y.totalQuotientSheaf.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op x := by
+  have hcomp : ∀ x : (Scheme.totalQuotientSheaf Y).presheaf.obj (op (⊤ : Y.Opens)),
+      (Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE h).op
+          ((Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op x)
+        = (Scheme.totalQuotientSheaf Y).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op x := by
     intro x
-    rw [← ConcreteCategory.comp_apply, ← Y.totalQuotientSheaf.presheaf.map_comp,
+    rw [← ConcreteCategory.comp_apply, ← (Scheme.totalQuotientSheaf Y).presheaf.map_comp,
       show (homOfLE (le_top : U ≤ ⊤)).op ≫ (homOfLE h).op
         = (homOfLE (le_top : V ≤ ⊤)).op from Subsingleton.elim _ _]
   refine ⟨fun p q hpq => ?_, fun z => ?_⟩
@@ -85,9 +87,9 @@ theorem bijective_totalQuotientSheaf_map_of_nonempty {U V : Y.Opens} (h : V ≤ 
 `𝒦_Y` at a point of an open is injective, because every open neighbourhood of that point inside
 it is nonempty. -/
 theorem injective_totalQuotientSheaf_germ (U : Y.Opens) (y : Y) (hy : y ∈ U) :
-    Function.Injective (Y.totalQuotientSheaf.presheaf.germ U y hy).hom := by
+    Function.Injective ((Scheme.totalQuotientSheaf Y).presheaf.germ U y hy).hom := by
   intro p q hpq
-  obtain ⟨W, hW, i₁, i₂, he⟩ := Y.totalQuotientSheaf.presheaf.germ_eq y hy hy p q hpq
+  obtain ⟨W, hW, i₁, i₂, he⟩ := (Scheme.totalQuotientSheaf Y).presheaf.germ_eq y hy hy p q hpq
   rw [show i₁ = homOfLE i₁.le from Subsingleton.elim _ _,
     show i₂ = homOfLE i₁.le from Subsingleton.elim _ _] at he
   exact (bijective_totalQuotientSheaf_map_of_nonempty Y i₁.le ⟨⟨y, hW⟩⟩).1 he
@@ -95,3 +97,4 @@ theorem injective_totalQuotientSheaf_germ (U : Y.Opens) (y : Y) (hy : y ∈ U) :
 end AlgebraicGeometry
 
 end
+end Stacks

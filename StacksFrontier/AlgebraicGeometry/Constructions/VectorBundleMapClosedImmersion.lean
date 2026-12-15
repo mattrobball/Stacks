@@ -28,20 +28,22 @@ spectrum of the algebra map induced by `Γ(f, V)`. In particular, if `f` is an e
   quasi-coherent modules induces a closed immersion of vector bundles.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AffineAlgebraEquivalence Stacks.SymAlgSections
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {X : Scheme.{u}} {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
+variable {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules} [F.IsQuasicoherent] [G.IsQuasicoherent]
 
 /-- The identification of the sections of the vector bundle `𝐕(ℱ)` over the preimage of an affine
 open `V` with the symmetric algebra `Sym_{Γ(X, V)}(Γ(ℱ, V))`. -/
-def vectorBundleSections (F : X.Modules) [F.IsQuasicoherent] {V : X.Opens} (hV : IsAffineOpen V) :
+def vectorBundleSections (F : X.Modules) [F.IsQuasicoherent] {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) :
     SymmetricAlgebra Γ(X, V) Γ(F, V) →+* Γ(vectorBundle X F, vectorBundleToBase X F ⁻¹ᵁ V) :=
   ((vectorBundlePushforwardIso X (F := F)).inv.right.hom.app (op V)).hom.comp
     (symSectionsRingEquiv F hV).toRingHom
@@ -58,7 +60,7 @@ private theorem hom_app_inv_app (F : X.Modules) [F.IsQuasicoherent] (V : X.Opens
 /-- The map `vectorBundleSections F hV` from `Sym_{Γ(X, V)}(Γ(ℱ, V))` to the sections of `𝐕(ℱ)`
 over the preimage of the affine open `V` is bijective. -/
 theorem vectorBundleSections_bijective (F : X.Modules) [F.IsQuasicoherent] {V : X.Opens}
-    (hV : IsAffineOpen V) : Function.Bijective (vectorBundleSections F hV) :=
+    (hV : AlgebraicGeometry.IsAffineOpen V) : Function.Bijective (vectorBundleSections F hV) :=
   ⟨fun x y hxy =>
     (symSectionsRingEquiv F hV).injective <| (hom_app_inv_app F V).injective hxy,
     fun y => by
@@ -70,7 +72,7 @@ theorem vectorBundleSections_bijective (F : X.Modules) [F.IsQuasicoherent] {V : 
 /-- **`𝐕(f)` on sections over the preimage of an affine open** is the algebra map of symmetric
 algebras induced by `Γ(f, V)`. -/
 theorem vectorBundleMap_appLE_vectorBundleSections (f : F ⟶ G) {V : X.Opens}
-    (hV : IsAffineOpen V)
+    (hV : AlgebraicGeometry.IsAffineOpen V)
     (hle : vectorBundleToBase X G ⁻¹ᵁ V ≤
       (vectorBundleMap X f).left ⁻¹ᵁ (vectorBundleToBase X F ⁻¹ᵁ V))
     (a : SymmetricAlgebra Γ(X, V) Γ(F, V)) :
@@ -98,10 +100,10 @@ theorem vectorBundleMap_appLE_vectorBundleSections (f : F ⟶ G) {V : X.Opens}
 an affine open of the base, `𝐕(f)` is the spectrum of the algebra map of symmetric algebras
 induced by the surjection `Γ(f, V)`. -/
 theorem isClosedImmersion_vectorBundleMap_of_epi (f : F ⟶ G) [Epi f] :
-    IsClosedImmersion (vectorBundleMap X f).left := by
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top
+    AlgebraicGeometry.IsClosedImmersion (vectorBundleMap X f).left := by
+  refine AlgebraicGeometry.IsZariskiLocalAtTarget.of_iSup_eq_top
     (fun U : X.affineOpens => vectorBundleToBase X F ⁻¹ᵁ (U : X.Opens))
-    ((vectorBundleToBase X F).iSup_preimage_eq_top (iSup_affineOpens_eq_top X)) fun U => ?_
+    ((vectorBundleToBase X F).iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top X)) fun U => ?_
   have hpre : (vectorBundleMap X f).left ⁻¹ᵁ (vectorBundleToBase X F ⁻¹ᵁ (U : X.Opens)) =
       vectorBundleToBase X G ⁻¹ᵁ (U : X.Opens) :=
     congrArg (fun g : vectorBundle X G ⟶ X => g ⁻¹ᵁ (U : X.Opens))
@@ -120,3 +122,4 @@ theorem isClosedImmersion_vectorBundleMap_of_epi (f : F ⟶ G) [Epi f] :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

@@ -59,6 +59,7 @@ retraction whose kernel satisfies `I ⊆ I²` after a further localization.
 
 @[expose] public section
 
+namespace Stacks
 universe u v v' w w'
 
 @[expose] public section
@@ -617,3 +618,5 @@ theorem exists_notMem_map_ker_le_mul_self (R S : Type) [CommRing R] [CommRing S]
   rw [Ideal.map_le_iff_le_comap]
   intro x hx
   exact hmem x hx
+end
+end Stacks

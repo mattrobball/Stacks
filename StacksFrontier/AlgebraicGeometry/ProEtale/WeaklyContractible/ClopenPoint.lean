@@ -49,20 +49,22 @@ of `X`, which is refined by a clopen decomposition of `X` itself.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite ProetaleWContractible
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite ProetaleWContractible
 
 universe w u
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- A clopen subset of `X`, as an open subset. -/
 abbrev clopenOpens (U : Clopens X) : X.Opens := U.toOpens
 
 /-- A clopen subset of `X`, viewed as an object of the small pro-étale site of `X`. -/
 def ofClopen (U : Clopens X) : X.ProEt :=
-  ProEt.mk (clopenOpens U).ι
+  AlgebraicGeometry.Scheme.ProEt.mk (clopenOpens U).ι
 
 /-- The underlying scheme of `ofClopen U` is the open subscheme `U`. -/
 @[simp]
@@ -75,16 +77,16 @@ lemma ofClopen_hom (U : Clopens X) : (ofClopen U).hom = (clopenOpens U).ι := rf
 /-- A morphism to a clopen subset of `X` in `X_proét` is unique: the open immersion of the
 clopen subset is a monomorphism over `X`. -/
 instance (Y : X.ProEt) (U : Clopens X) : Subsingleton (Y ⟶ ofClopen U) := by
-  refine ⟨fun f g => (ProEt.forgetFullyFaithful X).map_injective ?_⟩
+  refine ⟨fun f g => (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_⟩
   ext1
-  have hf := Over.w ((ProEt.forget X).map f)
-  have hg := Over.w ((ProEt.forget X).map g)
+  have hf := Over.w ((AlgebraicGeometry.Scheme.ProEt.forget X).map f)
+  have hg := Over.w ((AlgebraicGeometry.Scheme.ProEt.forget X).map g)
   exact (cancel_mono ((clopenOpens U).ι)).1 (hf.trans hg.symm)
 
 /-- The inclusion of one clopen subset of `X` into a larger one, in `X_proét`. -/
 def ofClopenHom {U V : Clopens X} (h : U ≤ V) : ofClopen U ⟶ ofClopen V :=
   MorphismProperty.Over.homMk (X.homOfLE (show (clopenOpens U) ≤ (clopenOpens V) from h))
-    (Scheme.homOfLE_ι _ _)
+    (AlgebraicGeometry.Scheme.homOfLE_ι _ _)
 
 /-- The clopen neighbourhoods of a point `x` of `X`, ordered by inclusion. -/
 abbrev ClopenNhds (x : X) : Type u := {U : Clopens X // x ∈ U}
@@ -106,11 +108,11 @@ def clopenNhdsFunctor (x : X) : ClopenNhds x ⥤ X.ProEt where
   map_comp _ _ := Subsingleton.elim _ _
 
 /-- A morphism in `X_proét` to the final object `𝟙 X : X ⟶ X` is unique. -/
-instance (Y : X.ProEt) : Subsingleton (Y ⟶ ProEt.mk (𝟙 X)) := by
-  refine ⟨fun f g => (ProEt.forgetFullyFaithful X).map_injective ?_⟩
+instance (Y : X.ProEt) : Subsingleton (Y ⟶ AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) := by
+  refine ⟨fun f g => (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_⟩
   ext1
-  have hf := Over.w ((ProEt.forget X).map f)
-  have hg := Over.w ((ProEt.forget X).map g)
+  have hf := Over.w ((AlgebraicGeometry.Scheme.ProEt.forget X).map f)
+  have hg := Over.w ((AlgebraicGeometry.Scheme.ProEt.forget X).map g)
   exact (cancel_mono (𝟙 X)).1 (hf.trans hg.symm)
 
 /-- A clopen subset of `X` and its complement, as a clopen decomposition of `X`. -/
@@ -122,10 +124,10 @@ lemma isClopenDecompositionCover_clopenPair (U : Clopens X) :
       (fun i => (clopenOpens (clopenPair U i)).ι) where
   openImmersion _ := inferInstance
   clopen i := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact (clopenPair U i).isClopen
   disjoint i j hij := by
-    simp only [Scheme.Opens.range_ι]
+    simp only [AlgebraicGeometry.Scheme.Opens.range_ι]
     fin_cases i <;> fin_cases j
     · exact absurd rfl hij
     · exact disjoint_compl_right (a := (U : Set X))
@@ -133,54 +135,54 @@ lemma isClopenDecompositionCover_clopenPair (U : Clopens X) :
     · exact absurd rfl hij
   cover := by
     ext y
-    simp only [Scheme.Opens.range_ι, Set.mem_iUnion, Set.mem_univ, iff_true]
+    simp only [AlgebraicGeometry.Scheme.Opens.range_ι, Set.mem_iUnion, Set.mem_univ, iff_true]
     by_cases hy : y ∈ U
     · exact ⟨0, hy⟩
     · exact ⟨1, hy⟩
 
 /-- Every point of `T` lies in the image of some member of a clopen decomposition of `T`. -/
-private lemma exists_mem_range_of_isClopenDecompositionCover {n : ℕ} {T : Scheme.{u}}
-    {Z : Fin n → Scheme.{u}} {w : (i : Fin n) → Z i ⟶ T} (hw : IsClopenDecompositionCover Z w)
+private lemma exists_mem_range_of_isClopenDecompositionCover {n : ℕ} {T : AlgebraicGeometry.Scheme.{u}}
+    {Z : Fin n → AlgebraicGeometry.Scheme.{u}} {w : (i : Fin n) → Z i ⟶ T} (hw : IsClopenDecompositionCover Z w)
     (x : T) : ∃ i, x ∈ Set.range (w i).base :=
   Set.mem_iUnion.mp (by rw [hw.cover]; trivial)
 
 /-- A morphism into a clopen subset `U` of `X`, composed with the inclusion, has range in `U`. -/
-private lemma range_subset_of_comp_ι_eq {A : Scheme.{u}} {U : Clopens X}
+private lemma range_subset_of_comp_ι_eq {A : AlgebraicGeometry.Scheme.{u}} {U : Clopens X}
     (k : A ⟶ (clopenOpens U).toScheme) {g : A ⟶ X} (hk : k ≫ (clopenOpens U).ι = g) :
     Set.range g ⊆ (U : Set X) := by
   subst hk
   rintro _ ⟨z, rfl⟩
-  exact (Scheme.Opens.range_ι (clopenOpens U)).subset ⟨k z, (Scheme.Hom.comp_apply _ _ z).symm⟩
+  exact (AlgebraicGeometry.Scheme.Opens.range_ι (clopenOpens U)).subset ⟨k z, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).symm⟩
 
 /-- If the image of an open immersion `w` is a clopen subset `V`, then the inclusion of `V`
 factors through `w`. -/
-private lemma exists_lift_clopenOpens_ι {Z : Scheme.{u}} (w : Z ⟶ X) [IsOpenImmersion w]
+private lemma exists_lift_clopenOpens_ι {Z : AlgebraicGeometry.Scheme.{u}} (w : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion w]
     (V : Clopens X) (hV : (V : Set X) = Set.range w.base) :
     ∃ l : (clopenOpens V).toScheme ⟶ Z, l ≫ w = (clopenOpens V).ι :=
-  ⟨IsOpenImmersion.lift w (clopenOpens V).ι
-    ((Scheme.Opens.range_ι (clopenOpens V)).subset.trans hV.subset),
-    IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift w (clopenOpens V).ι
+    ((AlgebraicGeometry.Scheme.Opens.range_ι (clopenOpens V)).subset.trans hV.subset),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- An object of `X_proét` mapping to a clopen subset `U` of `X` lies over `U`. -/
 lemma range_hom_subset_of_hom {Z : X.ProEt} {U : Clopens X} (k : Z ⟶ ofClopen U) :
     Set.range Z.hom ⊆ (U : Set X) := by
-  exact range_subset_of_comp_ι_eq ((ProEt.forget X).map k).left
-    (Over.w ((ProEt.forget X).map k))
+  exact range_subset_of_comp_ι_eq ((AlgebraicGeometry.Scheme.ProEt.forget X).map k).left
+    (Over.w ((AlgebraicGeometry.Scheme.ProEt.forget X).map k))
 
-variable [IsAffine X]
+variable [AlgebraicGeometry.IsAffine X]
 
 /-- **Clopen neighbourhoods refine coverings.** Let `X` be an affine scheme which is weakly
 contractible as an object of the pro-étale site, `x` a point of `X`, `U` a clopen neighbourhood
 of `x` and `f : U ⟶ Y` a morphism of `X_proét`. Every covering sieve of `Y` contains, up to
 restriction to a smaller clopen neighbourhood `V` of `x`, the morphism `f`. -/
 theorem exists_clopenNhds_comp_mem_of_mem (hX : IsWeaklyContractibleObj X) (x : X)
-    {Y : X.ProEt} (R : Sieve Y) (hR : R ∈ ProEt.topology X Y) (U : ClopenNhds x)
+    {Y : X.ProEt} (R : Sieve Y) (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.topology X Y) (U : ClopenNhds x)
     (f : ofClopen U.val ⟶ Y) :
     ∃ (Z : X.ProEt) (g : Z ⟶ Y) (_ : R g) (V : ClopenNhds x) (q : V ⟶ U)
       (a : ofClopen V.val ⟶ Z), a ≫ g = ofClopenHom (leOfHom q) ≫ f := by
   classical
-  let T : X.ProEt := ProEt.mk (𝟙 X)
-  have : IsAffine T.left := inferInstanceAs (IsAffine X)
+  let T : X.ProEt := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)
+  have : AlgebraicGeometry.IsAffine T.left := inferInstanceAs (AlgebraicGeometry.IsAffine X)
   have hW : IsWContractible.{u, u} Γ(T.left, ⊤) := isWContractible_of_isWeaklyContractible X hX
   let S : Sieve T :=
     { arrows := fun {Z} _ => (∃ k : Z ⟶ ofClopen U.val, R (k ≫ f)) ∨
@@ -189,11 +191,11 @@ theorem exists_clopenNhds_comp_mem_of_mem (hX : IsWeaklyContractibleObj X) (x : 
         rintro Z W _ (⟨k, hk⟩ | ⟨k⟩) e
         · exact Or.inl ⟨e ≫ k, by simpa using R.downward_closed hk e⟩
         · exact Or.inr ⟨e ≫ k.some⟩ }
-  have hf : ∀ i, WeaklyEtale ((clopenOpens (clopenPair U.val i)).ι ≫ T.hom) := fun i => by
-    change WeaklyEtale ((clopenOpens (clopenPair U.val i)).ι ≫ 𝟙 X)
+  have hf : ∀ i, AlgebraicGeometry.WeaklyEtale ((clopenOpens (clopenPair U.val i)).ι ≫ T.hom) := fun i => by
+    change AlgebraicGeometry.WeaklyEtale ((clopenOpens (clopenPair U.val i)).ι ≫ 𝟙 X)
     infer_instance
-  have hS : S ∈ ProEt.topology X T := by
-    refine (ProEt.topology X).transitive
+  have hS : S ∈ AlgebraicGeometry.Scheme.ProEt.topology X T := by
+    refine (AlgebraicGeometry.Scheme.ProEt.topology X).transitive
       (sieve_ofArrows_clopenDecomposition_mem_topology T _
         (isClopenDecompositionCover_clopenPair U.val) hf) S ?_
     rintro Z h ⟨W, e, _, ⟨i⟩, rfl⟩
@@ -202,12 +204,12 @@ theorem exists_clopenNhds_comp_mem_of_mem (hX : IsWeaklyContractibleObj X) (x : 
           ((Category.id_comp _).trans (Category.comp_id _).symm), trivial⟩
     fin_cases i
     · obtain ⟨k, -⟩ := hi 0
-      refine (ProEt.topology X).superset_covering ?_
-        ((ProEt.topology X).pullback_stable (e ≫ k) ((ProEt.topology X).pullback_stable f hR))
+      refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_
+        ((AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable (e ≫ k) ((AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable f hR))
       intro Z' e' he'
       exact Or.inl ⟨e' ≫ e ≫ k, by simpa using he'⟩
     · obtain ⟨k, -⟩ := hi 1
-      refine (ProEt.topology X).superset_covering ?_ ((ProEt.topology X).top_mem _)
+      refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_ ((AlgebraicGeometry.Scheme.ProEt.topology X).top_mem _)
       intro Z' e' _
       exact Or.inr ⟨e' ≫ e ≫ k⟩
   obtain ⟨n, W, w, hdec, hw, hmem⟩ := exists_clopenDecomposition_of_isWContractible T hW S hS
@@ -217,7 +219,7 @@ theorem exists_clopenNhds_comp_mem_of_mem (hX : IsWeaklyContractibleObj X) (x : 
   rcases hmem i with ⟨k, hk⟩ | ⟨k⟩
   · let V : Clopens X := ⟨Set.range (w i).base, hdec.clopen i⟩
     have hVU : V ≤ U.val := fun y hy => range_hom_subset_of_hom k (hrange ▸ hy)
-    have : IsOpenImmersion (w i : W i ⟶ X) := hdec.openImmersion i
+    have : AlgebraicGeometry.IsOpenImmersion (w i : W i ⟶ X) := hdec.openImmersion i
     obtain ⟨l, hl⟩ := exists_lift_clopenOpens_ι (w i : W i ⟶ X) V rfl
     let a : ofClopen V ⟶ clopenDecompositionObj T w hw i :=
       MorphismProperty.Over.homMk l ((congrArg (l ≫ ·) (Category.comp_id _)).trans hl)
@@ -234,15 +236,16 @@ instance (x : X) : InitiallySmall.{max (u + 1) w} (ClopenNhds x) :=
 neighbourhoods are the clopen subsets of `X` containing `x`, so the fibre of a sheaf `F` is the
 colimit of `F(U)` over the clopen neighbourhoods `U` of `x`. -/
 def clopenPoint (hX : IsWeaklyContractibleObj X) (x : X) :
-    (ProEt.topology X).Point.{max (u + 1) w} :=
+    (AlgebraicGeometry.Scheme.ProEt.topology X).Point.{max (u + 1) w} :=
   GrothendieckTopology.Point.ofIsCofiltered (clopenNhdsFunctor x)
     (fun _ R hR U f => exists_clopenNhds_comp_mem_of_mem hX x R hR U f)
 
 end AlgebraicGeometry.Scheme.ProEt
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The point of `X_proét` at a point of a weakly contractible affine object -/
 
@@ -253,14 +256,14 @@ variable (W : X.ProEt)
 /-- The composite of the inclusion of a clopen subset of the underlying scheme of an object `W`
 of `X_proét` with the structure morphism of `W` is weakly étale. -/
 theorem weaklyEtale_clopenOpens_ι_comp (U : Clopens W.left) :
-    WeaklyEtale ((clopenOpens U).ι ≫ W.hom) :=
-  have : WeaklyEtale W.hom := W.prop
+    AlgebraicGeometry.WeaklyEtale ((clopenOpens U).ι ≫ W.hom) :=
+  have : AlgebraicGeometry.WeaklyEtale W.hom := W.prop
   inferInstance
 
 /-- A clopen subset `U` of the underlying scheme of an object `W` of `X_proét`, viewed as an
 object of `X_proét` over `W`. -/
 def ofClopenOver (U : Clopens W.left) : X.ProEt :=
-  @ProEt.mk X _ ((clopenOpens U).ι ≫ W.hom) (weaklyEtale_clopenOpens_ι_comp W U)
+  @AlgebraicGeometry.Scheme.ProEt.mk X _ ((clopenOpens U).ι ≫ W.hom) (weaklyEtale_clopenOpens_ι_comp W U)
 
 /-- The underlying scheme of `ofClopenOver W U` is the open subscheme `U` of `W`. -/
 @[simp]
@@ -280,7 +283,7 @@ lemma ofClopenOverι_left (U : Clopens W.left) :
 into `W`: the inclusion of an open subscheme is a monomorphism. -/
 theorem ofClopenOver_hom_ext {Y : X.ProEt} {U : Clopens W.left} {f g : Y ⟶ ofClopenOver W U}
     (h : f ≫ ofClopenOverι W U = g ≫ ofClopenOverι W U) : f = g := by
-  refine (ProEt.forgetFullyFaithful X).map_injective ?_
+  refine (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_
   ext1
   have h' : f.left ≫ (clopenOpens U).ι = g.left ≫ (clopenOpens U).ι :=
     congrArg (fun k => k.left) h
@@ -289,14 +292,14 @@ theorem ofClopenOver_hom_ext {Y : X.ProEt} {U : Clopens W.left} {f g : Y ⟶ ofC
 /-- The inclusion of one clopen subset of `W` into a larger one, in `X_proét`. -/
 def ofClopenOverHom {U V : Clopens W.left} (h : U ≤ V) : ofClopenOver W U ⟶ ofClopenOver W V :=
   MorphismProperty.Over.homMk (W.left.homOfLE (U := clopenOpens U) (V := clopenOpens V)
-    fun _ hx => h hx) (Scheme.homOfLE_ι_assoc _ _ _)
+    fun _ hx => h hx) (AlgebraicGeometry.Scheme.homOfLE_ι_assoc _ _ _)
 
 /-- The inclusion `U ⟶ V` of clopen subsets of `W`, composed with the inclusion of `V` into `W`,
 is the inclusion of `U` into `W`. -/
 @[reassoc (attr := simp)]
 lemma ofClopenOverHom_ι {U V : Clopens W.left} (h : U ≤ V) :
     ofClopenOverHom W h ≫ ofClopenOverι W V = ofClopenOverι W U := by
-  refine (ProEt.forgetFullyFaithful X).map_injective ?_
+  refine (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_
   ext1
   exact W.left.homOfLE_ι (U := clopenOpens U) (V := clopenOpens V) fun _ hx => h hx
 
@@ -318,9 +321,9 @@ lemma range_left_subset_of_hom {Z : X.ProEt} {U : Clopens W.left} (k : Z ⟶ ofC
 of `W`, `U` a clopen neighbourhood of `w` in `W` and `f : U ⟶ Y` a morphism of `X_proét`. Every
 covering sieve of `Y` contains, up to restriction to a smaller clopen neighbourhood `V` of `w`,
 the morphism `f`. -/
-theorem exists_clopenNhdsOver_comp_mem_of_mem [IsAffine W.left]
+theorem exists_clopenNhdsOver_comp_mem_of_mem [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) (w : W.left) {Y : X.ProEt} (R : Sieve Y)
-    (hR : R ∈ ProEt.topology X Y) (U : ClopenNhds w) (f : ofClopenOver W U.val ⟶ Y) :
+    (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.topology X Y) (U : ClopenNhds w) (f : ofClopenOver W U.val ⟶ Y) :
     ∃ (Z : X.ProEt) (g : Z ⟶ Y) (_ : R g) (V : ClopenNhds w) (q : V ⟶ U)
       (a : ofClopenOver W V.val ⟶ Z), a ≫ g = ofClopenOverHom W (leOfHom q) ≫ f := by
   classical
@@ -332,27 +335,27 @@ theorem exists_clopenNhdsOver_comp_mem_of_mem [IsAffine W.left]
         · exact Or.inl ⟨e ≫ k, by rw [Category.assoc, hk], by
             simpa using R.downward_closed hkR e⟩
         · exact Or.inr ⟨e ≫ k, by rw [Category.assoc, hk]⟩ }
-  have hf : ∀ i, WeaklyEtale ((clopenOpens (clopenPair U.val i)).ι ≫ W.hom) := fun i =>
+  have hf : ∀ i, AlgebraicGeometry.WeaklyEtale ((clopenOpens (clopenPair U.val i)).ι ≫ W.hom) := fun i =>
     weaklyEtale_clopenOpens_ι_comp W _
   let k : ∀ i, clopenDecompositionObj W _ hf i ⟶ ofClopenOver W (clopenPair U.val i) := fun i =>
     MorphismProperty.Over.homMk (𝟙 _) (Category.id_comp _)
   have hk : ∀ i, k i ≫ ofClopenOverι W _ = clopenDecompositionHom W _ hf i := fun i => by
-    refine (ProEt.forgetFullyFaithful X).map_injective ?_
+    refine (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_
     ext1
     exact Category.id_comp _
-  have hS : S ∈ ProEt.topology X W := by
-    refine (ProEt.topology X).transitive
+  have hS : S ∈ AlgebraicGeometry.Scheme.ProEt.topology X W := by
+    refine (AlgebraicGeometry.Scheme.ProEt.topology X).transitive
       (sieve_ofArrows_clopenDecomposition_mem_topology W _
         (isClopenDecompositionCover_clopenPair U.val) hf) S ?_
     rintro Z h ⟨Z', e, _, ⟨i⟩, rfl⟩
     fin_cases i
-    · refine (ProEt.topology X).superset_covering ?_
-        ((ProEt.topology X).pullback_stable (e ≫ k 0) ((ProEt.topology X).pullback_stable f hR))
+    · refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_
+        ((AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable (e ≫ k 0) ((AlgebraicGeometry.Scheme.ProEt.topology X).pullback_stable f hR))
       intro Z'' e' he'
       refine Or.inl ⟨e' ≫ e ≫ k 0, ?_, by simpa using he'⟩
       simp only [Category.assoc]
       exact congrArg (e' ≫ e ≫ ·) (hk 0)
-    · refine (ProEt.topology X).superset_covering ?_ ((ProEt.topology X).top_mem _)
+    · refine (AlgebraicGeometry.Scheme.ProEt.topology X).superset_covering ?_ ((AlgebraicGeometry.Scheme.ProEt.topology X).top_mem _)
       intro Z'' e' _
       refine Or.inr ⟨e' ≫ e ≫ k 1, ?_⟩
       simp only [Category.assoc]
@@ -363,7 +366,7 @@ theorem exists_clopenNhdsOver_comp_mem_of_mem [IsAffine W.left]
   rcases hmem i with ⟨k, hk, hkR⟩ | ⟨k, hk⟩
   · let V : Clopens W.left := ⟨Set.range (ws i).base, hdec.clopen i⟩
     have hVU : V ≤ U.val := fun y hy => range_left_subset_of_hom W k hk (hrange ▸ hy)
-    have : IsOpenImmersion (ws i : Ws i ⟶ W.left) := hdec.openImmersion i
+    have : AlgebraicGeometry.IsOpenImmersion (ws i : Ws i ⟶ W.left) := hdec.openImmersion i
     obtain ⟨l, hl⟩ := exists_lift_clopenOpens_ι (ws i : Ws i ⟶ W.left) V rfl
     let a : ofClopenOver W V ⟶ clopenDecompositionObj W ws hw i :=
       MorphismProperty.Over.homMk l (by
@@ -372,7 +375,7 @@ theorem exists_clopenNhdsOver_comp_mem_of_mem [IsAffine W.left]
     have ha : a ≫ k = ofClopenOverHom W hVU := by
       refine ofClopenOver_hom_ext W ?_
       rw [Category.assoc, hk, ofClopenOverHom_ι]
-      refine (ProEt.forgetFullyFaithful X).map_injective ?_
+      refine (AlgebraicGeometry.Scheme.ProEt.forgetFullyFaithful X).map_injective ?_
       ext1
       exact hl
     refine ⟨_, k ≫ f, hkR, ⟨V, hi⟩, homOfLE hVU, a, ?_⟩
@@ -383,14 +386,14 @@ theorem exists_clopenNhdsOver_comp_mem_of_mem [IsAffine W.left]
 object `W` of `X_proét` whose ring of global sections is w-contractible and a point `w` of `W`,
 the clopen neighbourhoods of `w` in `W`, viewed as objects of `X_proét`, form a point of the site
 `X_proét`; the fibre of a sheaf `F` is the colimit of `F(U)` over these neighbourhoods. -/
-def clopenPointOver [IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) (w : W.left) :
-    (ProEt.topology X).Point.{max (u + 1) w} :=
+def clopenPointOver [AlgebraicGeometry.IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) (w : W.left) :
+    (AlgebraicGeometry.Scheme.ProEt.topology X).Point.{max (u + 1) w} :=
   GrothendieckTopology.Point.ofIsCofiltered (clopenNhdsOverFunctor W w)
     (fun _ R hR U f => exists_clopenNhdsOver_comp_mem_of_mem W hW w R hR U f)
 
 /-- The fibre of the point `clopenPointOver W hW w` at `W` is nonempty: it contains the germ at
 `w` of the inclusion of `W` into itself. -/
-theorem nonempty_clopenPointOver_fiber_obj [IsAffine W.left]
+theorem nonempty_clopenPointOver_fiber_obj [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) (w : W.left) :
     Nonempty ((clopenPointOver.{w} W hW w).fiber.obj W) :=
   ⟨GrothendieckTopology.Point.ofIsCofiltered.fiberMk (p := clopenNhdsOverFunctor W w)
@@ -399,3 +402,4 @@ theorem nonempty_clopenPointOver_fiber_obj [IsAffine W.left]
 end Over
 
 end AlgebraicGeometry.Scheme.ProEt
+end Stacks

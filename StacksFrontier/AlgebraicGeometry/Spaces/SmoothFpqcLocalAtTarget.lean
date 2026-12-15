@@ -59,11 +59,13 @@ Tag 021V and is available as instances from
 * [Stacks Project, Tag 0429](https://stacks.math.columbia.edu/tag/0429)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
   AlgebraicGeometry.hasPullbacks_bigFppfOver
@@ -74,22 +76,22 @@ attribute [local instance] AlgebraicGeometry.Space.schemeCutoff_hasPullbacks
 
 /-- The Yoneda embedding of the big fppf site over `S` preserves pullbacks. -/
 noncomputable local instance yoneda_preservesPullbacks_bigFppfOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
   PreservesLimitsOfShape WalkingCospan
     (CategoryTheory.yoneda : BigFppfOver B S hS ⥤ _) := inferInstance
 
 private theorem exists_finite_coproduct_bigFppfOver
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {n : ℕ} (U : Fin n → BigFppfOver B S hS) :
     ∃ (V : BigFppfOver B S hS) (j : ∀ i, U i ⟶ V),
       Nonempty (IsColimit (Cofan.mk V j)) := by
   classical
   let C := BigFppfOver B S hS
   let Tfun := BigFppfOver.toScheme B S hS
-  let Vscheme : Scheme.{u} := ∐ fun i : Fin n => Tfun.obj (U i)
-  have hVscheme : Vscheme.size < B.cutoff := by
-    let W : Scheme.{u} := ∐ fun i : ULift.{u} (Fin n) => Tfun.obj (U i.down)
-    have hW : W.size < B.cutoff := by
+  let Vscheme : AlgebraicGeometry.Scheme.{u} := ∐ fun i : Fin n => Tfun.obj (U i)
+  have hVscheme : (AlgebraicGeometry.Scheme.size Vscheme) < B.cutoff := by
+    let W : AlgebraicGeometry.Scheme.{u} := ∐ fun i : ULift.{u} (Fin n) => Tfun.obj (U i.down)
+    have hW : (AlgebraicGeometry.Scheme.size W) < B.cutoff := by
       dsimp [W]
       apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       · simp
@@ -97,7 +99,7 @@ private theorem exists_finite_coproduct_bigFppfOver
         exact (U i.down).left.property
     have e : Vscheme ≅ W := by
       dsimp [Vscheme, W]
-      exact Sigma.whiskerEquiv (C := Scheme.{u})
+      exact Sigma.whiskerEquiv (C := AlgebraicGeometry.Scheme.{u})
         (f := fun i : Fin n => Tfun.obj (U i))
         (g := fun i : ULift.{u} (Fin n) => Tfun.obj (U i.down))
         Equiv.ulift.symm (fun _ => Iso.refl _)
@@ -205,7 +207,7 @@ private def cofanCoconeIsColimit {C : Type w} [Category.{w'} C] {I : Type v}
 
 
 private theorem smooth_pullback_snd_iff
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
     (f : X ⟶ Z) (g : Y ⟶ Z) :
     (smoothMorphismProperty B S hS) (Limits.pullback.snd f g) ↔
@@ -222,19 +224,19 @@ private theorem smooth_pullback_snd_iff
   rfl
 
 private noncomputable def algebraicSpaceSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) :
     Sheaf (BigFppfOver.topology B S hS) (Type u) :=
   ⟨X.obj, X.property.isSheaf⟩
 
 private def algebraicSpaceSheafMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     algebraicSpaceSheaf B S hS X ⟶ algebraicSpaceSheaf B S hS Y :=
   ⟨f.hom⟩
 
 private noncomputable def algebraicSpaceCofan_isColimit_of_sheafCofan
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} (X : I → AlgebraicSpaces B S hS)
     (G : Sheaf (BigFppfOver.topology B S hS) (Type u))
     (ι : ∀ i, algebraicSpaceSheaf B S hS (X i) ⟶ G)
@@ -332,7 +334,7 @@ private theorem locallySurjective_sigma_desc_of_sheafCoproduct
   exact locallySurjective_sigma_desc_of_denseImage (J := J) (fun i => (ι i).hom) htop
 
 private theorem isSmooth_of_isOpenImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -341,7 +343,7 @@ private theorem isSmooth_of_isOpenImmersion
   let Tfun := BigFppfOver.toScheme B S hS
   have hopenSmooth :
       (MorphismProperty.inverseImage (@AlgebraicGeometry.IsOpenImmersion.{u}) Tfun) ≤
-        (MorphismProperty.inverseImage (@Smooth.{u}) Tfun) := by
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Smooth.{u}) Tfun) := by
     apply MorphismProperty.monotone_inverseImage
     intro A A' q hq
     let : AlgebraicGeometry.IsOpenImmersion q := hq
@@ -349,21 +351,21 @@ private theorem isSmooth_of_isOpenImmersion
   change (MorphismProperty.inverseImage
     (@AlgebraicGeometry.IsOpenImmersion.{u}) Tfun).relative yoneda f at hf
   have hrelSmooth :
-      (MorphismProperty.inverseImage (@Smooth.{u}) Tfun).relative yoneda f := by
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Smooth.{u}) Tfun).relative yoneda f := by
     refine ⟨hf.1, ?_⟩
     intro A A' g fst snd hpb
     exact hopenSmooth _ (hf.2 g fst snd hpb)
-  let : MorphismProperty.IsLocalAtTarget (@Smooth.{u}) Scheme.fppfPrecoverage :=
-    MorphismProperty.IsLocalAtTarget.of_le Scheme.fppfPrecoverage_le_fpqcPrecoverage
+  let : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.Smooth.{u}) AlgebraicGeometry.Scheme.fppfPrecoverage :=
+    MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage
   have hiff := holdsOnEveryEtaleChart_iff_relative
-    B S hS (@Smooth.{u} : MorphismProperty Scheme.{u})
+    B S hS (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget hX hY f hf.1
   exact hiff.mpr hrelSmooth
 
 /-- A colimit cofan of finitely many algebraic spaces has open-immersion inclusions, and the
 induced map from the coproduct of presheaves is locally surjective. -/
 private theorem isOpenImmersion_and_locallySurjective_of_isColimit
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {n : ℕ}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {n : ℕ}
     (X : Fin n → AlgebraicSpaces B S hS) (X₀ : AlgebraicSpaces B S hS)
     (ιX : ∀ i, X i ⟶ X₀) (hX : IsColimit (Cofan.mk X₀ ιX)) :
     (∀ i, IsOpenImmersion B S hS (ιX i).hom) ∧
@@ -452,7 +454,7 @@ private theorem isOpenImmersion_and_locallySurjective_of_isColimit
   exact MorphismProperty.RespectsIso.postcomp Q eX.hom.hom _ h
 
 private theorem smooth_finite_coproduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     ∀ (n : ℕ) (X Y : Fin n → AlgebraicSpaces B S hS)
       (f : ∀ i, X i ⟶ Y i) (X₀ Y₀ : AlgebraicSpaces B S hS)
       (ιX : ∀ i, X i ⟶ X₀) (ιY : ∀ i, Y i ⟶ Y₀) (g : X₀ ⟶ Y₀),
@@ -566,7 +568,7 @@ private theorem smooth_finite_coproduct
   exact (hTFAE.out 1 2).mpr hpointwise
 
 private theorem smooth_iff_affine_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     ∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y),
       smoothMorphismProperty B S hS f ↔
         ∀ (T : BigAffineFppf B S hS)
@@ -606,10 +608,10 @@ private theorem smooth_iff_affine_pullback
     exact hsm
 
 private theorem smooth_of_affine_fpqc_pullback
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     ∀ (T T' : BigAffineFppf B S hS) (g : T' ⟶ T),
-      Flat ((BigAffineFppf.toScheme B S hS).map g) →
-      Surjective ((BigAffineFppf.toScheme B S hS).map g) →
+      AlgebraicGeometry.Flat ((BigAffineFppf.toScheme B S hS).map g) →
+      AlgebraicGeometry.Surjective ((BigAffineFppf.toScheme B S hS).map g) →
       ∀ (X : AlgebraicSpaces B S hS)
         (f : X ⟶ schemeSpace
           ((BigAffineFppf.inclusion B S hS).obj T)),
@@ -619,7 +621,7 @@ private theorem smooth_of_affine_fpqc_pullback
         smoothMorphismProperty B S hS f := by
   intro T T' g hgFlat hgSurj X f hf
   let C := BigFppfOver B S hS
-  let Tfun : C ⥤ Scheme := BigFppfOver.toScheme B S hS
+  let Tfun : C ⥤ AlgebraicGeometry.Scheme := BigFppfOver.toScheme B S hS
   let T₀ := (BigAffineFppf.inclusion B S hS).obj T
   let T'₀ := (BigAffineFppf.inclusion B S hS).obj T'
   let g₀ : T'₀ ⟶ T₀ := (BigAffineFppf.inclusion B S hS).map g
@@ -644,12 +646,12 @@ private theorem smooth_of_affine_fpqc_pullback
   let e : yoneda.obj W ≅ Qobj := e₁ ≪≫ e₂
   let qchart := Limits.pullback.snd a (Limits.pullback.fst f.hom (yoneda.map g₀))
   let p' : yoneda.obj W ⟶ Pobj.obj := e.hom ≫ qchart
-  let QEtale := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun
+  let QEtale := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun
   have hpEtale : QEtale.presheaf p' := by
     let : QEtale.IsStableUnderBaseChange := by
       refine ⟨?_⟩
       intro X₁ X₂ Y₂ X₃ fst snd f₁ g₁ sq hg
-      exact Etale.etale_isStableUnderBaseChange.of_isPullback (sq.map Tfun) hg
+      exact AlgebraicGeometry.Etale.etale_isStableUnderBaseChange.of_isPullback (sq.map Tfun) hg
     let : QEtale.presheaf.IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange QEtale
     have hq : QEtale.presheaf qchart :=
@@ -698,9 +700,9 @@ private theorem smooth_of_affine_fpqc_pullback
     (Limits.pullback.snd f.hom
       (schemeSpaceMap (B := B) (S := S) (hS := hS) g₀).hom)
   have hAll := (hTFAE'.out 1 7).mp hf'
-  have hsmooth' : Smooth (Tfun.map (Limits.pullback.snd u g₀)) := by
+  have hsmooth' : AlgebraicGeometry.Smooth (Tfun.map (Limits.pullback.snd u g₀)) := by
     apply hAll W T'₀ p' (𝟙 _) (Limits.pullback.snd u g₀) hpEtale
-    · let QEtale' := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) Tfun
+    · let QEtale' := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Tfun
       change yoneda.relativelyRepresentable (𝟙 (yoneda.obj T'₀)) ∧ _
       let idIso := Iso.refl (yoneda.obj T'₀)
       have : IsIso idIso.hom := idIso.isIso_hom
@@ -710,14 +712,14 @@ private theorem smooth_of_affine_fpqc_pullback
       let := hIso
       have : IsIso snd := Yoneda.fullyFaithful.isIso_of_isIso_map _
       have : IsIso (Tfun.map snd) := by infer_instance
-      change Etale (Tfun.map snd)
+      change AlgebraicGeometry.Etale (Tfun.map snd)
       exact inferInstance
     · exact hcomm
-  have hdesc : Smooth (Tfun.map u) := by
-    let : IsAffine (Tfun.obj T₀) := (BigAffineFppf.isAffine_toScheme_obj B S hS T)
-    let : IsAffine (Tfun.obj T'₀) := (BigAffineFppf.isAffine_toScheme_obj B S hS T')
-    let Psm : MorphismProperty Scheme.{u} := @Smooth
-    let Qfpqc : MorphismProperty Scheme.{u} := @Surjective ⊓ @Flat ⊓ @QuasiCompact
+  have hdesc : AlgebraicGeometry.Smooth (Tfun.map u) := by
+    let : AlgebraicGeometry.IsAffine (Tfun.obj T₀) := (BigAffineFppf.isAffine_toScheme_obj B S hS T)
+    let : AlgebraicGeometry.IsAffine (Tfun.obj T'₀) := (BigAffineFppf.isAffine_toScheme_obj B S hS T')
+    let Psm : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Smooth
+    let Qfpqc : MorphismProperty AlgebraicGeometry.Scheme.{u} := @AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact
     let : Psm.RespectsIso := inferInstance
     exact MorphismProperty.of_pullback_snd_of_descendsAlong
       (P := Psm) (Q := Qfpqc)
@@ -728,16 +730,16 @@ private theorem smooth_of_affine_fpqc_pullback
         let e := hpb.isoPullback
         have he : e.hom ≫ Limits.pullback.snd (Tfun.map u) (Tfun.map g₀) =
             Tfun.map (Limits.pullback.snd u g₀) := hpb.isoPullback_hom_snd
-        have hcomp : Smooth
+        have hcomp : AlgebraicGeometry.Smooth
             (e.hom ≫ Limits.pullback.snd (Tfun.map u) (Tfun.map g₀)) := by
           rw [he]
           exact hsmooth'
         exact (MorphismProperty.cancel_left_of_respectsIso
           (P := Psm) e.hom _).mp hcomp)
   have hchart : HoldsOnEveryEtaleChart B S hS
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) (yoneda.map u) := by
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (yoneda.map u) := by
     have hrep := holdsOnEveryEtaleChart_iff_representable
-      (B := B) (S := S) (hS := hS) (P := @Smooth)
+      (B := B) (S := S) (hS := hS) (P := @AlgebraicGeometry.Smooth)
       (hP := AlgebraicGeometry.Smooth.isEtaleLocalOnSourceAndTarget)
       (F := yoneda.obj U) (G := yoneda.obj T₀) (f := yoneda.map u)
     let eU : (yoneda.obj U).reprX ≅ U :=
@@ -751,34 +753,34 @@ private theorem smooth_of_affine_fpqc_pullback
       simp [u₀, eU, eT, Functor.map_preimage, Category.assoc]
     have hArrow : Arrow.mk u₀ ≅ Arrow.mk u :=
       Arrow.isoMk (f := Arrow.mk u₀) (g := Arrow.mk u) eU eT hu₀
-    have hnorm : Smooth (Tfun.map u₀) := by
-      let Qsm := MorphismProperty.inverseImage (@Smooth.{u}) Tfun
+    have hnorm : AlgebraicGeometry.Smooth (Tfun.map u₀) := by
+      let Qsm := MorphismProperty.inverseImage (@AlgebraicGeometry.Smooth.{u}) Tfun
       let : MorphismProperty.IsStableUnderComposition
-          (@Smooth.{u} : MorphismProperty Scheme.{u}) := inferInstance
+          (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := inferInstance
       let : MorphismProperty.IsStableUnderComposition Qsm := {
         comp_mem := by
           intro A A' A'' f g hf hg
-          change Smooth (Tfun.map f) at hf
-          change Smooth (Tfun.map g) at hg
-          change Smooth (Tfun.map (f ≫ g))
+          change AlgebraicGeometry.Smooth (Tfun.map f) at hf
+          change AlgebraicGeometry.Smooth (Tfun.map g) at hg
+          change AlgebraicGeometry.Smooth (Tfun.map (f ≫ g))
           rw [Functor.map_comp]
-          exact MorphismProperty.comp_mem (@Smooth.{u}) _ _ hf hg }
+          exact MorphismProperty.comp_mem (@AlgebraicGeometry.Smooth.{u}) _ _ hf hg }
       have hIso : MorphismProperty.isomorphisms C ≤ Qsm := by
         intro A A' e he
-        change Smooth (Tfun.map e)
+        change AlgebraicGeometry.Smooth (Tfun.map e)
         have : IsIso (Tfun.map e) := Functor.map_isIso Tfun e
         exact inferInstance
       let : MorphismProperty.RespectsIso Qsm :=
         MorphismProperty.respectsIso_of_isStableUnderComposition hIso
       exact (Qsm.arrow_mk_iso_iff hArrow).mpr hdesc
     apply hrep.mpr
-    change Smooth (Tfun.map
+    change AlgebraicGeometry.Smooth (Tfun.map
       (yoneda.preimage ((yoneda.obj U).reprW.hom ≫ yoneda.map u ≫
         (yoneda.obj T₀).reprW.inv)))
     exact hnorm
   have hcomp : IsSmooth B S hS (a ≫ f.hom) := by
     change HoldsOnEveryEtaleChart B S hS
-      (@Smooth.{u} : MorphismProperty Scheme.{u}) (a ≫ f.hom)
+      (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (a ≫ f.hom)
     rw [huf]
     exact hchart
   have hTFAE := isSmooth_tfae B S hS X.property
@@ -789,7 +791,7 @@ private theorem smooth_of_affine_fpqc_pullback
 /-- Smoothness of algebraic-space morphisms is fpqc local on the base. -/
 @[stacks 0429]
 instance smooth_isLocalAtTarget_fpqc (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (smoothMorphismProperty B S hS).IsLocalAtTarget
       (Topology.precoverage.{u, v} .fpqc B S hS) :=
   isLocalAtTarget_fpqc_of_affineDescent B S hS
@@ -799,3 +801,4 @@ instance smooth_isLocalAtTarget_fpqc (B : BigFppfSite.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

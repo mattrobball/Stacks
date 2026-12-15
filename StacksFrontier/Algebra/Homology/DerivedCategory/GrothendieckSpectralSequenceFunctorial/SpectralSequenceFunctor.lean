@@ -319,11 +319,11 @@ private theorem spectralSequenceEvaluate_hasEdgeMonoAt
     {D A I : Type*} [Category D] [Category A] [Abelian A]
     {c : ℤ → ComplexShape I} {r₀ : ℤ}
     (E : SpectralSequence (D ⥤ A) c r₀) (X : D) (pq : I) (r : ℤ)
-    [E.HasEdgeMonoAt pq r] : (spectralSequenceEvaluate E X).HasEdgeMonoAt pq r where
-  le := E.le₀_of_hasEdgeMonoAt pq r
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAt E pq r)] : (CategoryTheory.SpectralSequence.HasEdgeMonoAt (spectralSequenceEvaluate E X) pq r) where
+  le := (CategoryTheory.SpectralSequence.le₀_of_hasEdgeMonoAt E pq r)
   zero pq' := by
     change ((E.page r _).d pq' pq).app X = 0
-    rw [E.d_eq_zero_of_hasEdgeMonoAt pq' pq r]
+    rw [(CategoryTheory.SpectralSequence.d_eq_zero_of_hasEdgeMonoAt E pq' pq r)]
     rfl
 
 attribute [local instance] spectralSequenceEvaluate_hasEdgeMonoAt
@@ -334,13 +334,13 @@ private theorem spectralSequenceEvaluate_edgeMonoStep
     {D A I : Type*} [Category D] [Category A] [Abelian A]
     {c : ℤ → ComplexShape I} {r₀ : ℤ}
     (E : SpectralSequence (D ⥤ A) c r₀) (X : D) (pq : I) (r r' : ℤ) (hrr' : r + 1 = r')
-    [E.HasEdgeMonoAt pq r] :
-    (spectralSequenceEvaluate E X).edgeMonoStep pq r r' hrr' =
-      (E.edgeMonoStep pq r r' hrr').app X := by
-  have hr := E.le₀_of_hasEdgeMonoAt pq r
-  have h : (E.page r hr).d ((c r).prev pq) pq = 0 := E.d_eq_zero_of_hasEdgeMonoAt _ pq r
+    [(CategoryTheory.SpectralSequence.HasEdgeMonoAt E pq r)] :
+    (CategoryTheory.SpectralSequence.edgeMonoStep (spectralSequenceEvaluate E X) pq r r' hrr') =
+      ((CategoryTheory.SpectralSequence.edgeMonoStep E pq r r' hrr')).app X := by
+  have hr := (CategoryTheory.SpectralSequence.le₀_of_hasEdgeMonoAt E pq r)
+  have h : (E.page r hr).d ((c r).prev pq) pq = 0 := (CategoryTheory.SpectralSequence.d_eq_zero_of_hasEdgeMonoAt E _ pq r)
   have h' : ((E.page r hr).asFunctor.obj X).d ((c r).prev pq) pq = 0 :=
-    (spectralSequenceEvaluate E X).d_eq_zero_of_hasEdgeMonoAt ((c r).prev pq) pq r
+    (CategoryTheory.SpectralSequence.d_eq_zero_of_hasEdgeMonoAt (spectralSequenceEvaluate E X) ((c r).prev pq) pq r)
   exact Eq.trans (Category.assoc _ _ _) (Eq.trans
     (congrArg (fun t => ((evaluation D A).obj X).map (E.iso r r' pq hrr' hr).inv ≫ t)
       (mapHomologyIso_inv_comp_isoHomologyπ_inv (E.page r hr) X ((c r).prev pq) pq rfl h h'))
@@ -378,7 +378,7 @@ private noncomputable def derivedTruncationSpectralObjectFunctor
     Functor.IsRightDerivedFunctor.natTrans_commShift G.rightDerivedFunctorPlus
       G.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso B) ℤ
   haveI : G.rightDerivedFunctorPlus.IsTriangulated :=
-    Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus G _
+    CategoryTheory.Functor.isTriangulated_of_isRightDerivedFunctor_mapHomotopyCategoryPlus G _
       G.rightDerivedFunctorPlusUnith
   exact F.rightDerivedFunctorPlus ⋙
     DerivedCategory.Plus.TStructure.t.spectralObjectFunctor ⋙

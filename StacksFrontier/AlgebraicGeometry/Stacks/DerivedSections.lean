@@ -71,9 +71,10 @@ through `CategoryTheory.Functor.isIso_totalRightDerivedUnit_app_of_rightAcyclic`
 unbounded case it is open, so the condition is left as an instance argument rather than
 silently assumed. -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
 
@@ -82,7 +83,7 @@ universe u v
 attribute [local instance] HasDerivedCategory.standard
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- Sections of abelian sheaves over an object of the fppf site of `𝒳` form an additive
 functor. -/
@@ -154,7 +155,7 @@ theorem isZero_homology_derivedGlobalSections_of_isCoveringFamily
           (Sheaf (fppfTopology B S hS 𝒳) AddCommGrpCat.{u + 1}) (.up ℤ))]
     [(derivedGlobalSections.{u, u + 1} B S hS 𝒳).PreservesZeroMorphisms]
     {P : ObjectProperty 𝒳.val.obj}
-    (hP : (fppfTopology B S hS 𝒳).IsCoveringFamily P)
+    (hP : (CategoryTheory.GrothendieckTopology.IsCoveringFamily (fppfTopology B S hS 𝒳) P))
     (K : DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) AddCommGrpCat.{u + 1}))
     (hK : ∀ (n : ℤ) (y : 𝒳.val.obj), P y →
       IsZero (((DerivedCategory.homologyFunctor
@@ -164,8 +165,9 @@ theorem isZero_homology_derivedGlobalSections_of_isCoveringFamily
       ((derivedGlobalSections.{u, u + 1} B S hS 𝒳).obj K)) :=
   (DerivedCategory.homologyFunctor AddCommGrpCat.{u + 1} i).map_isZero
     ((derivedGlobalSections.{u, u + 1} B S hS 𝒳).map_isZero
-      (Sheaf.isZero_derived_of_isCoveringFamily hP K hK))
+      (CategoryTheory.Sheaf.isZero_derived_of_isCoveringFamily hP K hK))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

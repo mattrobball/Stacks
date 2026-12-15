@@ -12,6 +12,7 @@ TODO: refactor `LinearEquiv.conj` in mathlib to use them directly.
 
 @[expose] public section
 
+namespace Stacks
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [AddCommMonoid N]
     [Module R M] [Module R N] (l : M ≃ₗ[R] N)
 
@@ -24,8 +25,8 @@ def LinearEquiv.conj' (f : Module.End (Module.End R M) M) :
     simp only [Module.End.smul_def, RingHom.id_apply]
     let L := l.symm.toLinearMap ∘ₗ g ∘ₗ l.toLinearMap
     have := f.map_smul L (l.symm x)
-    simp only [Module.End.smul_def, LinearMap.coe_comp, coe_toLinearMap, Function.comp_apply,
-      apply_symm_apply, L] at this
+    simp only [Module.End.smul_def, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
+      LinearEquiv.apply_symm_apply, L] at this
     simp [this]
   map_add' := by simp
 
@@ -33,8 +34,9 @@ def LinearEquiv.conj' (f : Module.End (Module.End R M) M) :
 @[simps]
 def LinearEquiv.conjAddEquiv (l : M ≃ₗ[R] N) :
     Module.End (Module.End R M) M ≃+ Module.End (Module.End R N) N where
-  toFun := l.conj'
+  toFun := (conj' l)
   map_add' _ _ := by ext; simp
-  invFun g := l.symm.conj' g
+  invFun g := (conj' l.symm g)
   left_inv f := by ext; simp
   right_inv g := by ext; simp
+end Stacks

@@ -39,13 +39,15 @@ derived categories of the slices.
   compatible families over a covering family.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting to `U` and then along `a` and `g` is restricting to `W`, whichever way the
 comparisons are composed. -/
@@ -528,3 +530,4 @@ end DerivedObjects
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

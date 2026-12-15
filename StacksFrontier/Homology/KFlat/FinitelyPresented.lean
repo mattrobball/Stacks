@@ -29,6 +29,7 @@ public import StacksFrontier.Homology.TorAmplitude.FaithfullyFlat
 public import StacksFrontier.RingTheory.Module.FinitePresentation.Colimit
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -73,13 +74,14 @@ shape along which colimits are exact is acyclic (`acyclic_of_isColimit`; for
 * [The Stacks Project, Tag 0E8F](https://stacks.math.columbia.edu/tag/0E8F)
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u v
 
 open Stacks.HomologyColimit
 
 namespace CochainComplex.KFlat
+open scoped _root_.CochainComplex
 
 /-- A functor into cochain complexes preserving a colimit over an exact shape sends it to an
 acyclic complex as soon as it sends each term to an acyclic complex. -/
@@ -365,7 +367,7 @@ private noncomputable def lowerCocone_isColimit {R : Type u} [CommRing R]
   intro i
   refine ⟨(-i).toNat, fun n hn ↦ ?_⟩
   have h := Int.self_le_toNat (-i)
-  exact L.isIso_ιStupidTrunc_embeddingUpIntGE_f (-(n : ℤ)) i (by omega)
+  exact (HomologicalComplex.isIso_ιStupidTrunc_embeddingUpIntGE_f L (-(n : ℤ)) i (by omega))
 
 private lemma exactNatColimitsModuleCat {R : Type u} [CommRing R] :
     HasExactColimitsOfShape ℕ (ModuleCat.{u} R) := by
@@ -405,7 +407,7 @@ public theorem kFlat_of_tensor_finitelyPresented_acyclic {R : Type u} [CommRing 
     (K : CochainComplex (ModuleCat.{u} R) ℤ)
     (hK : ∀ M : ModuleCat.{u} R, Module.FinitePresentation R M →
       (K ⊗ (HomologicalComplex.single (ModuleCat.{u} R) (ComplexShape.up ℤ) 0).obj M).Acyclic) :
-    K.KFlat := by
+    (KFlat K) := by
   intro L _
   let : HasExactColimitsOfShape ℕ (ModuleCat.{u} R) := exactNatColimitsModuleCat
   exact acyclic_tensor_of_isColimit K (truncLESequence L) (truncLECocone L)
@@ -414,3 +416,4 @@ public theorem kFlat_of_tensor_finitelyPresented_acyclic {R : Type u} [CommRing 
 end CochainComplex.KFlat
 
 end
+end Stacks

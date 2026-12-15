@@ -96,13 +96,15 @@ point.
 * [Stacks Project, Tag 0GMD](https://stacks.math.columbia.edu/tag/0GMD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -123,42 +125,42 @@ private theorem finite_irreducibleComponents_of_finite_genericPoints
   have : Finite (genericPoints Y) := hfin
   have : Finite (genericPoints X) :=
     Finite.of_injective
-      (fun x : genericPoints X ↦ (⟨e x.val, e.mem_genericPoints x.property⟩ : genericPoints Y))
+      (fun x : genericPoints X ↦ (⟨e x.val, (Homeomorph.mem_genericPoints e x.property)⟩ : genericPoints Y))
       fun x y h ↦ Subtype.ext (e.injective (congrArg Subtype.val h))
   exact Finite.of_equiv (genericPoints X) (genericPoints.equiv (α := X))
 
 /-- The normalization morphism of a scheme whose quasi-compact opens have finitely many irreducible
 components is a bijection on the generic points of the irreducible components. -/
-private theorem bijOn_genericPoints_normalization (X : Scheme.{u})
+private theorem bijOn_genericPoints_normalization (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) :
-    Set.BijOn (X.normalization hX) (genericPoints (X.normalizationScheme hX))
+    Set.BijOn ((AlgebraicGeometry.Scheme.normalization X hX)) (genericPoints ((AlgebraicGeometry.Scheme.normalizationScheme X hX)))
       (genericPoints X) := by
-  obtain ⟨e, he⟩ := X.exists_normalizationScheme_iso_reduction hX
-  have hred : IsReduced X.nilradical.subscheme := by
-    simpa only [Scheme.IdealSheafData.vanishingIdeal_top] using
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction X hX)
+  have hred : AlgebraicGeometry.IsReduced X.nilradical.subscheme := by
+    simpa only [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_top] using
       Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal (X := X) ⊤
   have hsurj : Function.Surjective X.nilradical.subschemeι := fun x ↦
-    Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, Scheme.support_nilradical]; trivial)
+    Set.mem_range.mp (by rw [X.nilradical.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]; trivial)
   refine (((Homeomorph.bijOn_genericPoints
       (X.nilradical.subschemeι.isClosedEmbedding.isEmbedding.toHomeomorphOfSurjective
         hsurj)).comp
-    (X.nilradical.subscheme.isBirational_normalization
-      (X.finite_irreducibleComponents_reduction hX)).bijOn).comp
-    (Homeomorph.bijOn_genericPoints (Scheme.Hom.homeomorph e.hom))).congr
+    ((AlgebraicGeometry.Scheme.isBirational_normalization X.nilradical.subscheme
+      ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction X hX)))).bijOn).comp
+    (Homeomorph.bijOn_genericPoints (AlgebraicGeometry.Scheme.Hom.homeomorph e.hom))).congr
     fun x _ ↦ ?_
   rw [← he]
   rfl
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Finiteness of the irreducible components of the quasi-compact opens of a scheme is an
 étale-local property of schemes. -/
 @[sga "7 VIII 6.4" "special case"]
 private instance finiteIrreducibleComponents_isLocal_etale :
     ObjectProperty.IsLocal
-      (fun X : Scheme.{u} =>
+      (fun X : AlgebraicGeometry.Scheme.{u} =>
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-      Scheme.etalePrecoverage :=
+      AlgebraicGeometry.Scheme.etalePrecoverage :=
   ObjectProperty.IsLocal.of_le Scheme.etalePrecoverage_le_fppfPrecoverage
 
 /-- A quasi-compact open of an étale scheme chart is itself an étale chart, by an object of the
@@ -170,7 +172,7 @@ private theorem exists_isQuasiCompactSpace_isEtale_of_isCompact
     ∃ (W : BigFppfOver B S hS) (a : yoneda.obj W ⟶ F),
       (BigFppfOver.toScheme B S hS).obj W = V.toScheme ∧
         IsQuasiCompactSpace B S hS (yoneda.obj W) ∧ IsEtale B S hS a := by
-  have hsize : V.toScheme.size < B.cutoff :=
+  have hsize : (AlgebraicGeometry.Scheme.size V.toScheme) < B.cutoff :=
     (Scheme.size_coe_opens_le _ V).trans_lt U.left.property
   let i : B.obj hsize ⟶ U.left := B.inclusion.preimage V.ι
   let W : BigFppfOver B S hS := Over.mk (i ≫ U.hom)
@@ -219,7 +221,7 @@ theorem exists_surjective_etale_chart_iff_hasLocallyFiniteIrreducibleComponents
               (irreducibleComponents V).Finite) ↔
       HasLocallyFiniteIrreducibleComponents B S hS F := by
   have hAtlas := exists_atlas_iff_forall_etale B S hS F
-    (fun X : Scheme.{u} ↦
+    (fun X : AlgebraicGeometry.Scheme.{u} ↦
       ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite) hF
   constructor
   · rintro ⟨U, f, hsurj, hetale, hP⟩ V g hg
@@ -316,7 +318,7 @@ theorem hasLocallyFiniteIrreducibleComponents_iff_of_isRepresentable
           (irreducibleComponents V).Finite := by
   refine (exists_surjective_etale_chart_iff_hasLocallyFiniteIrreducibleComponents
     B S hS hF).symm.trans (Iff.trans ?_ (exists_atlas_iff_of_representable B S hS F
-      (fun X : Scheme.{u} ↦
+      (fun X : AlgebraicGeometry.Scheme.{u} ↦
         ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
       F.reprX F.reprW.symm))
   exact exists_congr fun U ↦ exists_congr fun f ↦ and_congr
@@ -514,14 +516,14 @@ theorem isIntegralHom_iff_etaleChart {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     IsIntegralHom B S hS f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
           IsIntegralHom B S hS (pullback.snd f g) :=
   have _hri : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   holdsOnAffineBaseChange_iff_exists_etaleChart B S hS isZariskiLocalAtTarget_isIntegralHom
     (fun p hp hZ ↦ isAffine_of_isIntegralHom p hp hZ)
@@ -536,14 +538,14 @@ theorem isFinite_iff_etaleChart {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f
     IsFinite B S hS f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         (MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
           IsFinite B S hS (pullback.snd f g) := by
   have _hri : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   rw [isFinite_iff_holdsOnAffineBaseChange,
     holdsOnAffineBaseChange_iff_exists_etaleChart B S hS isZariskiLocalAtTarget_isFinite
@@ -565,17 +567,17 @@ variable {B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 @[stacks 0BB4 "part (1): the normalization is normal"]
 theorem hasEtaleLocalProperty_isNormal (D : NormalizationData B S hS F)
     (hF : IsAlgebraicSpace B S hS F) :
-    HasEtaleLocalProperty B S hS D.space (fun X : Scheme.{u} => IsNormal X) := by
+    HasEtaleLocalProperty B S hS D.space (fun X : AlgebraicGeometry.Scheme.{u} => IsNormal X) := by
   obtain ⟨U, f, hsurj, hetale⟩ := hF.exists_atlas
   obtain ⟨hU, Uν, p, g, e, hp, hpb⟩ := D.chart U f
     ((surjective_iff_surjective_pointsMap B S hS F hF U f).mp hsurj)
     ((isEtale_iff_presheaf_of_yoneda B S hS f).mpr hetale)
   have hSurjBC : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   have hEtBC : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   refine ⟨Uν, g, MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hsurj,
@@ -593,7 +595,7 @@ theorem isSurjective_hom (D : NormalizationData B S hS F)
   obtain ⟨hU, Uν, p, g, e, hp, hpb⟩ := D.chart U f hsurj'
     ((isEtale_iff_presheaf_of_yoneda B S hS f).mpr hetale)
   have : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS inferInstance
   have hp' : Function.Surjective
@@ -601,7 +603,7 @@ theorem isSurjective_hom (D : NormalizationData B S hS F)
     (surjective_yonedaMap_iff_surjective_pointsMap B S hS p).mp
       (MorphismProperty.relative_map
         (P := MorphismProperty.inverseImage
-          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))
         (show AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) by
           rw [hp]; infer_instance))
@@ -647,7 +649,7 @@ theorem bijOn_codimensionZeroPoints_hom (D : NormalizationData B S hS F)
       (genericPoints ((BigFppfOver.toScheme B S hS).obj Uν))
       (genericPoints ((BigFppfOver.toScheme B S hS).obj U)) := by
     refine ((bijOn_genericPoints_normalization _ hU).comp
-      (Homeomorph.bijOn_genericPoints (Scheme.Hom.homeomorph e.hom))).congr fun x _ ↦ ?_
+      (Homeomorph.bijOn_genericPoints (AlgebraicGeometry.Scheme.Hom.homeomorph e.hom))).congr fun x _ ↦ ?_
     rw [hp]
     rfl
   have hcomm (z : points B S hS (yoneda.obj Uν)) :
@@ -703,7 +705,7 @@ points of codimension zero factors uniquely through the normalization of `F`. -/
 theorem existsUnique_lift_hom (D : NormalizationData B S hS F)
     (hF : IsAlgebraicSpace B S hS F) {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hZ : IsAlgebraicSpace B S hS Z)
-    (hZnormal : HasEtaleLocalProperty B S hS Z fun Y : Scheme.{u} => IsNormal Y) (f : Z ⟶ F)
+    (hZnormal : HasEtaleLocalProperty B S hS Z fun Y : AlgebraicGeometry.Scheme.{u} => IsNormal Y) (f : Z ⟶ F)
     (hgeneric : ∀ z : points B S hS Z, localRingDimension B S hS z = 0 →
       localRingDimension B S hS (pointsMap B S hS Z f z) = 0) :
     ∃! g : Z ⟶ D.space, g ≫ D.hom = f := by
@@ -760,12 +762,12 @@ theorem existsUnique_lift_hom (D : NormalizationData B S hS F)
       _ = yoneda.map b ≫ u := by rw [hellWp]
       _ = (yoneda.map q ≫ v) ≫ f := hWpb.w
   have hwSurj : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ v) :=
     (surjective_iff_surjective_pointsMap B S hS Z hZ W (yoneda.map q ≫ v)).mpr
       (surjective_pointsMap_yoneda_map_comp B S hS q v hqSurj hvSurj)
   have hwEtale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ v) :=
     (isEtale_iff_presheaf_of_yoneda B S hS (yoneda.map q ≫ v)).mp
       (isEtale_yoneda_map_comp B S hS q v hqEtale hvEtale)
@@ -901,10 +903,10 @@ theorem isFinite_pullback_snd_of_isNagataScheme (D : NormalizationData B S hS F)
       Scheme.isFinite_normalization hU hUfin
     infer_instance)
   have hrelq : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda (pullback.snd D.hom f) := by
     refine (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       hpb.isoPullback.hom (pullback.snd D.hom f)).mp ?_
     rw [hpb.isoPullback_hom_snd]
@@ -916,12 +918,12 @@ theorem isFinite_pullback_snd_of_isNagataScheme (D : NormalizationData B S hS F)
 étale scheme chart is a finite morphism of algebraic spaces. -/
 theorem isFinite_pullback_snd (D : NormalizationData B S hS F)
     (hF : IsAlgebraicSpace B S hS F)
-    (hNagata : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsNagataScheme X))
+    (hNagata : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => IsNagataScheme X))
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hf : IsSurjective B S hS f) (hfe : IsEtale B S hS f) :
     IsFinite B S hS (pullback.snd D.hom f) :=
   D.isFinite_pullback_snd_of_isNagataScheme hF U f hf hfe
-    ((exists_atlas_iff_forall_etale B S hS F (fun X : Scheme.{u} ↦ IsNagataScheme X) hF).mp
+    ((exists_atlas_iff_forall_etale B S hS F (fun X : AlgebraicGeometry.Scheme.{u} ↦ IsNagataScheme X) hF).mp
       hNagata U f ((isEtale_iff_presheaf_of_yoneda B S hS f).mp hfe))
 
 /-- The normalization morphism of the algebraic space represented by a Nagata object of the big
@@ -942,7 +944,7 @@ theorem isFinite_of_representable_of_isNagataScheme {X : BigFppfOver B S hS}
     rw [← cancel_epi g, IsIso.hom_inv_id_assoc]
     simpa only [Category.comp_id] using hpb.w
   have hrel := (((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda).cancel_left_of_respectsIso
       (inv g) (yoneda.map p)).mpr hrelp
   rw [hD]
@@ -954,7 +956,7 @@ algebraic spaces. -/
 @[stacks 0BB5]
 theorem isFinite_hom
     (D : NormalizationData B S hS F) (hF : IsAlgebraicSpace B S hS F)
-    (hNagata : HasEtaleLocalProperty B S hS F (fun X : Scheme.{u} => IsNagataScheme X)) :
+    (hNagata : HasEtaleLocalProperty B S hS F (fun X : AlgebraicGeometry.Scheme.{u} => IsNagataScheme X)) :
     IsFinite B S hS D.hom := by
   obtain ⟨U, g, hgs, hge, -⟩ := id hNagata
   exact (isFinite_iff_etaleChart B S hS D.hom D.isAlgebraicSpace hF).2
@@ -1054,7 +1056,7 @@ private theorem localRingDimension_eq_zero_iff_of_range_pointsMap_eq_univ
         pointsToScheme B S hS P z ∈
           genericPoints ((BigFppfOver.toScheme B S hS).obj P) := by
     rw [← heval]
-    exact e.mem_genericPoints_iff _
+    exact (Homeomorph.mem_genericPoints_iff e _)
   rw [← hz, ← haz]
   refine ⟨fun hdim ↦ ?_, fun hdim ↦ ?_⟩
   · refine localRingDimension_eq_zero_of_mem_genericPoints B S hS hF U a hae _ ?_
@@ -1079,7 +1081,7 @@ theorem existsUnique_lift_hom_reduction (D : NormalizationData B S hS F)
     (hF : IsAlgebraicSpace B S hS F) (R : Subfunctor F) (hR : IsClosedSubspace B S hS R)
     (hfull : Set.range (pointsMap B S hS R.toFunctor R.ι) = Set.univ) :
     ∃! g : D.space ⟶ R.toFunctor, g ≫ R.ι = D.hom := by
-  have hNred : HasEtaleLocalProperty B S hS D.space fun Y : Scheme.{u} ↦ IsReduced Y := by
+  have hNred : HasEtaleLocalProperty B S hS D.space fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced Y := by
     obtain ⟨U, a, hsurj, hetale, hnormal⟩ := D.hasEtaleLocalProperty_isNormal hF
     refine ⟨U, a, hsurj, hetale, ?_⟩
     have : IsNormal ((BigFppfOver.toScheme B S hS).obj U) := hnormal
@@ -1146,3 +1148,4 @@ add_to_stacks 0BB2 AlgebraicGeometry.Space.NormalizationData.hom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

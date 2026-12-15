@@ -22,16 +22,18 @@ composites, such as the last-vertex maps `U_n ⟶ U_0`.
   last-vertex maps `U_n ⟶ U_0`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial Stacks.CategoryTheory.Hypercovering
 open AlgebraicGeometry.Space
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- The étale, relatively representable morphisms of algebraic spaces of `T`. -/
 def etaleRepresentable : MorphismProperty T.Spaces := fun _ _ g =>
@@ -68,11 +70,11 @@ theorem etaleRepresentable_cechOverPullback_delta (hb₀ : etaleRepresentable T 
   let A : SimplicialObject.Augmented T.Spaces :=
     { left := cechOverPullback b₀ f ⋙ Over.forget X, right := X
       hom := overAugmentation (cechOverPullback b₀ f) }
-  have hA : (etaleRepresentable T).IsHypercovering A :=
+  have hA : (CategoryTheory.MorphismProperty.IsHypercovering (etaleRepresentable T) A) :=
     { map_zero := (hs _).1 h.1
       map_one := (hs _).1 h.2.1
       matching := fun n hn => (hs _).1 (h.2.2 n hn) }
-  exact MorphismProperty.IsHypercovering.face_mem _ hA n i
+  exact CategoryTheory.MorphismProperty.IsHypercovering.face_mem _ hA n i
 
 /-- **The last-vertex maps `U_n ⟶ U_0` of `n ↦ V_n ×_Y X` are étale and relatively
 representable** when `b₀` is: they are composites of face maps. -/
@@ -110,3 +112,4 @@ theorem etaleRepresentable_cechOverPullback_delta_comp_delta (hb₀ : etaleRepre
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

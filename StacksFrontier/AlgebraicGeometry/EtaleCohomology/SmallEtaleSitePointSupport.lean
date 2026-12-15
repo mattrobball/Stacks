@@ -57,15 +57,17 @@ structure morphism of `X`.
 * [Stacks Project, Tag 04HU](https://stacks.math.columbia.edu/tag/04HU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Jointly surjective families of étale morphisms -/
 
@@ -89,16 +91,16 @@ public theorem sitePoint_cover_surjective
     (Y : I → SmallEtale B S hS) (f : ∀ i, Y i ⟶ X)
     (hc : ∀ x : (SmallEtale.toScheme B S hS).obj X,
       ∃ i, x ∈ Set.range ((SmallEtale.toScheme B S hS).map (f i)))
-    (he : ∀ i, Etale ((SmallEtale.toScheme B S hS).map (f i)))
+    (he : ∀ i, AlgebraicGeometry.Etale ((SmallEtale.toScheme B S hS).map (f i)))
     (a : p.fiber.obj X) : ∃ i b, p.fiber.map (f i) b = a := by
   let E : PreZeroHypercover.{u + 1} X.obj.left :=
     { I₀ := ULift.{u + 1} I
       X i := (Y i.down).obj.left
       f i := (f i.down).hom.left }
   have hE : IsEtaleCovering ⟨X.obj.left, E⟩ := by
-    change (E.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _
+    change (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage _
     rw [PreZeroHypercover.presieve₀_map, Presieve.map_ofArrows]
-    exact (Scheme.ofArrows_mem_precoverage_iff (@Etale)).2
+    exact (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (@AlgebraicGeometry.Etale)).2
       ⟨fun x => (hc x).elim fun i hi => ⟨ULift.up i, hi⟩, fun i => he i.down⟩
   obtain ⟨⟨Z, E'⟩, hE', hZ, hcomb⟩ := B.exists_covering_rep ⟨X.obj.left, E⟩ hE
   change X.obj.left = Z at hZ
@@ -106,7 +108,7 @@ public theorem sitePoint_cover_surjective
   obtain ⟨α, hY, hf⟩ := hcomb.2
   let Y' (j : E'.I₀) : SmallEtale B S hS :=
     ⟨Over.mk (E'.f j ≫ X.obj.hom), by
-      change Etale (B.inclusion.map (E'.f j ≫ X.obj.hom))
+      change AlgebraicGeometry.Etale (B.inclusion.map (E'.f j ≫ X.obj.hom))
       rw [hf j, Category.assoc, Over.w, Functor.map_comp]
       infer_instance⟩
   let f' (j : E'.I₀) : Y' j ⟶ X := ObjectProperty.homMk (Over.homMk (E'.f j))
@@ -131,7 +133,7 @@ public def siteOpen (X : SmallEtale B S hS)
   ⟨Over.mk (ObjectProperty.homMk (U.ι ≫ B.inclusion.map X.obj.hom) :
     B.obj U.toScheme (Scheme.size_lt_of_isOpenImmersion U.ι X.obj.left.property) ⟶
       B.obj S hS),
-    inferInstanceAs (Etale (U.ι ≫ B.inclusion.map X.obj.hom))⟩
+    inferInstanceAs (AlgebraicGeometry.Etale (U.ι ≫ B.inclusion.map X.obj.hom))⟩
 
 /-- The structural morphism from the object attached to an open subscheme of `X` to `X`. -/
 public def siteOpenι (X : SmallEtale B S hS)
@@ -142,19 +144,19 @@ public def siteOpenι (X : SmallEtale B S hS)
 over an object with affine underlying scheme. -/
 public theorem exists_isAffine_refinement_fiber
     (p : (SmallEtale.topology B S hS).Point.{max u w}) (a : p.fiber.Elements) :
-    ∃ b : p.fiber.Elements, IsAffine ((SmallEtale.toScheme B S hS).obj b.obj) ∧
+    ∃ b : p.fiber.Elements, AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj b.obj) ∧
       Nonempty (b ⟶ a) := by
   let X := (SmallEtale.toScheme B S hS).obj a.obj
   let Y (U : X.affineOpens) := siteOpen B S hS a.obj U.val
   let f (U : X.affineOpens) := siteOpenι B S hS a.obj U.val
   obtain ⟨U, b, hb⟩ := sitePoint_cover_surjective B S hS p Y f (fun x => by
-    obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := X) (x := x) (U := ⊤) (by trivial)
-    exact ⟨⟨U, hU⟩, ⟨⟨x, hxU⟩, rfl⟩⟩) (fun U => inferInstanceAs (Etale U.val.ι)) a.val
+    exact ⟨⟨U, hU⟩, ⟨⟨x, hxU⟩, rfl⟩⟩) (fun U => inferInstanceAs (AlgebraicGeometry.Etale U.val.ι)) a.val
   exact ⟨p.fiber.elementsMk (Y U) b, U.property, ⟨Functor.Elements.homMk (f U) hb⟩⟩
 
 /-- The open complement of an open subset which is also closed. -/
-public abbrev opensCompl {T : Scheme.{u}} (U : T.Opens)
+public abbrev opensCompl {T : AlgebraicGeometry.Scheme.{u}} (U : T.Opens)
     (hc : IsClosed (U : Set T)) : T.Opens := ⟨(U : Set T)ᶜ, hc.isOpen_compl⟩
 
 /-- An element of the fibre of a point of the small étale site at `X` lifts either to the
@@ -175,7 +177,7 @@ public theorem sitePoint_clopen_lift
       by_cases hx : x ∈ U
       · exact ⟨ULift.up true, ⟨⟨x, hx⟩, rfl⟩⟩
       · exact ⟨ULift.up false, ⟨⟨x, hx⟩, rfl⟩⟩)
-    (fun i => inferInstanceAs (Etale (V i).ι)) a
+    (fun i => inferInstanceAs (AlgebraicGeometry.Etale (V i).ι)) a
   exacts [Or.inr ⟨b, hb⟩, Or.inl ⟨b, hb⟩]
 
 /-! ### The support point -/
@@ -242,7 +244,7 @@ public theorem openFiber_top_nonempty (p : (SmallEtale.topology B S hS).Point.{m
   let U : S.Opens := ⊤
   let f := openToSmallEtaleFinal B S hS U
   have : IsIso (B.inclusion.map ((opensToBoundedEtale B S hS).obj U).obj.hom) :=
-    (Scheme.topIso S).isIso_hom
+    (AlgebraicGeometry.Scheme.topIso S).isIso_hom
   have hObj : IsIso ((opensToBoundedEtale B S hS).obj U).obj.hom :=
     isIso_of_reflects_iso _ B.inclusion
   have : IsIso ((SmallEtale.inclusion B S hS).map f) := by
@@ -271,7 +273,7 @@ public theorem openFiber_inter_nonempty (p : (SmallEtale.topology B S hS).Point.
   let fU : z ⟶ a := IsCofiltered.minToLeft a b
   let fV : z ⟶ b := IsCofiltered.minToRight a b
   let W : S.Opens := U ⊓ V
-  let ZS : Scheme := (SmallEtale.toScheme B S hS).obj z.obj
+  let ZS : AlgebraicGeometry.Scheme := (SmallEtale.toScheme B S hS).obj z.obj
   let gU : ZS ⟶ U.toScheme := (SmallEtale.toScheme B S hS).map fU.hom
   let gV : ZS ⟶ V.toScheme := (SmallEtale.toScheme B S hS).map fV.hom
   have hbase : gU ≫ U.ι = gV ≫ V.ι := by
@@ -282,8 +284,8 @@ public theorem openFiber_inter_nonempty (p : (SmallEtale.topology B S hS).Point.
     change gU ≫ U.ι = _ at h₁
     change gV ≫ V.ι = _ at h₂
     exact h₁.trans h₂.symm
-  let g : ZS ⟶ W.toScheme := (isPullback_opens_inf U V).lift gU gV hbase
-  have hgU : g ≫ S.homOfLE inf_le_left = gU := (isPullback_opens_inf U V).lift_fst _ _ _
+  let g : ZS ⟶ W.toScheme := (AlgebraicGeometry.isPullback_opens_inf U V).lift gU gV hbase
+  have hgU : g ≫ S.homOfLE inf_le_left = gU := (AlgebraicGeometry.isPullback_opens_inf U V).lift_fst _ _ _
   let g' : B.inclusion.obj z.obj.obj.left ⟶
       B.inclusion.obj ((opensToBoundedEtale B S hS).obj W).obj.left := by
     simpa [ZS, opensToBoundedEtale, SmallEtale.toScheme, BigEtaleOver.toScheme,
@@ -303,7 +305,7 @@ public theorem openFiber_inter_nonempty (p : (SmallEtale.topology B S hS).Point.
     change g ≫ W.ι = B.inclusion.map z.obj.obj.hom
     calc
       g ≫ W.ι = (g ≫ S.homOfLE inf_le_left) ≫ U.ι := by
-        simp [Category.assoc, Scheme.homOfLE_ι]
+        simp [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
       _ = gU ≫ U.ι := by rw [hgU]
       _ = B.inclusion.map z.obj.obj.hom :=
         congrArg (fun f => B.inclusion.map f) (Over.w ((SmallEtale.inclusion B S hS).map fU.hom))
@@ -324,16 +326,16 @@ public theorem openFiber_cover (p : (SmallEtale.topology B S hS).Point.{max u w}
       X i := B.obj (V i.down).toScheme (Scheme.size_lt_of_isOpenImmersion (V i.down).ι hS)
       f i := B.inclusion.preimage (S.homOfLE (hle i.down)) }
   have hEtale : IsEtaleCovering ⟨B.obj U.toScheme hUsize, E⟩ := by
-    change (E.map B.inclusion).presieve₀ ∈ Scheme.etalePrecoverage _
+    change (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.etalePrecoverage _
     rw [PreZeroHypercover.presieve₀_map, Presieve.map_ofArrows]
-    apply (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2
     constructor
     · intro x
       have hx : (x.val : S) ∈ (U : Set S) := x.property
       obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp (by rw [hcover]; exact hx)
       refine ⟨ULift.up i, ⟨⟨x.val, hxi⟩, ?_⟩⟩
       rw [B.inclusion.map_preimage]
-      exact Subtype.ext (Scheme.homOfLE_apply (hle i) ⟨x.val, hxi⟩)
+      exact Subtype.ext (AlgebraicGeometry.Scheme.homOfLE_apply (hle i) ⟨x.val, hxi⟩)
     · intro i
       rw [B.inclusion.map_preimage]
       infer_instance
@@ -344,14 +346,14 @@ public theorem openFiber_cover (p : (SmallEtale.topology B S hS).Point.{max u w}
   let uS : B.obj U.toScheme hUsize ⟶ B.obj S hS := ObjectProperty.homMk U.ι
   let Yrep : ErepFam.I₀ → SmallEtale B S hS := fun j =>
     ⟨Over.mk (ErepFam.f j ≫ uS), by
-      change Etale (B.inclusion.map (ErepFam.f j ≫ uS))
+      change AlgebraicGeometry.Etale (B.inclusion.map (ErepFam.f j ≫ uS))
       rw [Functor.map_comp]
-      change Etale (B.inclusion.map (ErepFam.f j) ≫ U.ι)
+      change AlgebraicGeometry.Etale (B.inclusion.map (ErepFam.f j) ≫ U.ι)
       have hm := BigEtaleSite.IsCovering.etale hErep
       change (ErepFam.map B.inclusion).presieve₀ ∈ _ at hm
-      have hi := (Scheme.ofArrows_mem_precoverage_iff
-        (P := @Etale) (f := fun k => B.inclusion.map (ErepFam.f k))).1 hm
-      have : Etale (B.inclusion.map (ErepFam.f j)) := hi.2 j
+      have hi := (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff
+        (P := @AlgebraicGeometry.Etale) (f := fun k => B.inclusion.map (ErepFam.f k))).1 hm
+      have : AlgebraicGeometry.Etale (B.inclusion.map (ErepFam.f j)) := hi.2 j
       infer_instance⟩
   let Esmall : PreZeroHypercover.{u + 1} XU :=
     { I₀ := ErepFam.I₀
@@ -380,7 +382,7 @@ public theorem openFiber_cover (p : (SmallEtale.topology B S hS).Point.{max u w}
     apply B.inclusion.map_injective
     rw [Functor.map_comp, hEMap]
     change S.homOfLE (hle i) ≫ U.ι = (V i).ι
-    exact Scheme.homOfLE_ι S (hle i)
+    exact AlgebraicGeometry.Scheme.homOfLE_ι S (hle i)
   let jOpen : Esmall.X j ⟶ XVi := by
     apply ObjectProperty.homMk
     refine Over.homMk (eqToHom hXV) ?_
@@ -417,19 +419,19 @@ public def siteEtaleImageFactor (X : SmallEtale B S hS) :
     rintro _ ⟨z, rfl⟩
     exact ⟨⟨f z, ⟨z, rfl⟩⟩, rfl⟩
   let hfactor : B.inclusion.obj X.obj.left ⟶ B.inclusion.obj (B.obj O.toScheme hOSize) :=
-    IsOpenImmersion.lift O.ι f hfRange
+    AlgebraicGeometry.IsOpenImmersion.lift O.ι f hfRange
   apply ObjectProperty.homMk
   refine Over.homMk (B.inclusion.preimage hfactor) ?_
   apply B.inclusion.map_injective
   change B.inclusion.map (B.inclusion.preimage hfactor) ≫ _ = _
   rw [B.inclusion.map_preimage]
-  exact IsOpenImmersion.lift_fac O.ι f hfRange
+  exact AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι f hfRange
 
 /-- The factorisation through the open image is, on underlying schemes, the canonical lift of
 the étale structure morphism along the open immersion of its image. -/
 public theorem siteEtaleImageFactor_map (X : SmallEtale B S hS) :
     B.inclusion.map (siteEtaleImageFactor B S hS X).hom.left =
-      IsOpenImmersion.lift (siteEtaleImageOpen B S hS X).ι (B.inclusion.map X.obj.hom) (by
+      AlgebraicGeometry.IsOpenImmersion.lift (siteEtaleImageOpen B S hS X).ι (B.inclusion.map X.obj.hom) (by
         rintro _ ⟨z, rfl⟩
         exact ⟨⟨(B.inclusion.map X.obj.hom) z, ⟨z, rfl⟩⟩, rfl⟩) := by
   dsimp [siteEtaleImageFactor]
@@ -469,15 +471,15 @@ public theorem sitePoint_fiber_nonempty_of_support_in_image
     refine ⟨?_, hSingletonBound⟩
     change (((E.map (SmallEtale.inclusion B S hS)).map
       (Over.forget (B.obj S hS))).map B.inclusion).presieve₀ ∈
-        Scheme.etalePrecoverage (B.inclusion.obj (B.obj O.toScheme
+        AlgebraicGeometry.Scheme.etalePrecoverage (B.inclusion.obj (B.obj O.toScheme
           (Scheme.size_lt_of_isOpenImmersion O.ι hS)))
     rw [PreZeroHypercover.presieve₀_map, Presieve.map_ofArrows]
-    apply (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).2
+    apply (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.Etale)).2
     constructor
     · intro y
       change ∃ i, y ∈ Set.range (B.inclusion.map ((E.f i).hom).left)
       have hmap : B.inclusion.map (E.f PUnit.unit).hom.left =
-          IsOpenImmersion.lift O.ι f hfRange := by
+          AlgebraicGeometry.IsOpenImmersion.lift O.ι f hfRange := by
         change B.inclusion.map (siteEtaleImageFactor B S hS X).hom.left = _
         simpa [O, f] using siteEtaleImageFactor_map B S hS X
       obtain ⟨z, hz⟩ := (show (y.val : S) ∈ Set.range f from y.property)
@@ -485,15 +487,15 @@ public theorem sitePoint_fiber_nonempty_of_support_in_image
       rw [hmap]
       apply Subtype.ext
       calc
-        O.ι ((IsOpenImmersion.lift O.ι f hfRange) z) = f z :=
-          congrArg (fun k => k z) (IsOpenImmersion.lift_fac O.ι f hfRange)
+        O.ι ((AlgebraicGeometry.IsOpenImmersion.lift O.ι f hfRange) z) = f z :=
+          congrArg (fun k => k z) (AlgebraicGeometry.IsOpenImmersion.lift_fac O.ι f hfRange)
         _ = y.val := hz
     · intro i
-      change Etale (B.inclusion.map (E.f i).hom.left)
-      have : Etale (IsOpenImmersion.lift O.ι f hfRange ≫ O.ι) := by
-        rw [IsOpenImmersion.lift_fac]
+      change AlgebraicGeometry.Etale (B.inclusion.map (E.f i).hom.left)
+      have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift O.ι f hfRange ≫ O.ι) := by
+        rw [AlgebraicGeometry.IsOpenImmersion.lift_fac]
         exact X.property
-      have : Etale (IsOpenImmersion.lift O.ι f hfRange) := Etale.of_comp _ O.ι
+      have : AlgebraicGeometry.Etale (AlgebraicGeometry.IsOpenImmersion.lift O.ι f hfRange) := AlgebraicGeometry.Etale.of_comp _ O.ι
       rwa [siteEtaleImageFactor_map]
   obtain ⟨_, y, -⟩ := exists_fiber_preimage_of_presieve₀_mem B S hS p E ⟨E, rfl, hcover⟩
     (Classical.choice ((hx O).mp hxX))
@@ -514,3 +516,4 @@ public theorem sitePoint_fiber_isEmpty_of_no_point_over_support
 end AlgebraicGeometry
 
 end
+end Stacks

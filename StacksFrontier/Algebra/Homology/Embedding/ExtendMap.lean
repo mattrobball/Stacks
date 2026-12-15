@@ -43,11 +43,13 @@ an equality, so that it is the identity — not merely an `eqToHom` — in the d
 of `e`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
   {C D : Type*} [Category* C] [Category* D] [HasZeroObject C] [HasZeroObject D]
@@ -58,19 +60,19 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 applied degreewise to the extension of `K`: the identity on the degrees of `K`, and the unique
 isomorphism of zero objects elsewhere. -/
 noncomputable def extendMapXIso : ∀ i : Option ι,
-    extend.X ((F.mapHomologicalComplex c).obj K) i ≅ F.obj (extend.X K i)
+    _root_.HomologicalComplex.extend.X ((F.mapHomologicalComplex c).obj K) i ≅ F.obj (_root_.HomologicalComplex.extend.X K i)
   | some _ => Iso.refl _
-  | none => (extend.isZero_X ((F.mapHomologicalComplex c).obj K) rfl).iso
-      (F.map_isZero (extend.isZero_X K rfl))
+  | none => (_root_.HomologicalComplex.extend.isZero_X ((F.mapHomologicalComplex c).obj K) rfl).iso
+      (F.map_isZero (_root_.HomologicalComplex.extend.isZero_X K rfl))
 
 /-- In a degree of `K` the degreewise comparison is the identity, read through the two canonical
 identifications of `HomologicalComplex.extend.X` with the term of the complex. -/
 theorem extendMapXIso_hom_some {i : Option ι} {a : ι} (hi : i = some a) :
     (extendMapXIso F K i).hom =
-      (extend.XIso ((F.mapHomologicalComplex c).obj K) hi).hom ≫
-        F.map (extend.XIso K hi).inv := by
+      (_root_.HomologicalComplex.extend.XIso ((F.mapHomologicalComplex c).obj K) hi).hom ≫
+        F.map (_root_.HomologicalComplex.extend.XIso K hi).inv := by
   subst hi
-  dsimp only [extendMapXIso, extend.XIso, extend.X, Functor.mapHomologicalComplex, eqToIso,
+  dsimp only [extendMapXIso, _root_.HomologicalComplex.extend.XIso, _root_.HomologicalComplex.extend.X, Functor.mapHomologicalComplex, eqToIso,
     Iso.hom, Iso.inv]
   exact ((congrArg₂ (fun x y => x ≫ y) (eqToHom_refl (F.obj (K.X a)) _)
       ((congrArg F.map (eqToHom_refl (K.X a) _)).trans (F.map_id (K.X a)))).trans
@@ -78,15 +80,15 @@ theorem extendMapXIso_hom_some {i : Option ι} {a : ι} (hi : i = some a) :
 
 /-- The degreewise comparison commutes with the differentials of the two extensions. -/
 theorem extendMapXIso_hom_d (i j : Option ι) :
-    extend.d ((F.mapHomologicalComplex c).obj K) i j ≫ (extendMapXIso F K j).hom =
-      (extendMapXIso F K i).hom ≫ F.map (extend.d K i j) := by
+    _root_.HomologicalComplex.extend.d ((F.mapHomologicalComplex c).obj K) i j ≫ (extendMapXIso F K j).hom =
+      (extendMapXIso F K i).hom ≫ F.map (_root_.HomologicalComplex.extend.d K i j) := by
   match i, j with
-  | none, _ => simp [extend.d_none_eq_zero _ _ _ rfl]
-  | some _, none => simp [extend.d_none_eq_zero' _ _ _ rfl]
+  | none, _ => simp [_root_.HomologicalComplex.extend.d_none_eq_zero _ _ _ rfl]
+  | some _, none => simp [_root_.HomologicalComplex.extend.d_none_eq_zero' _ _ _ rfl]
   | some a, some b =>
-      change extend.d ((F.mapHomologicalComplex c).obj K) (some a) (some b) ≫
+      change _root_.HomologicalComplex.extend.d ((F.mapHomologicalComplex c).obj K) (some a) (some b) ≫
           (Iso.refl _).hom =
-        (Iso.refl _).hom ≫ F.map (extend.d K (some a) (some b))
+        (Iso.refl _).hom ≫ F.map (_root_.HomologicalComplex.extend.d K (some a) (some b))
       exact (Category.comp_id _).trans (Category.id_comp _).symm
 
 /-- Extending a complex along an embedding of complex shapes commutes with applying a
@@ -94,7 +96,7 @@ zero-morphism-preserving functor degreewise. -/
 noncomputable def mapHomologicalComplexExtendIso (e : c.Embedding c') :
     ((F.mapHomologicalComplex c).obj K).extend e ≅
       (F.mapHomologicalComplex c').obj (K.extend e) :=
-  Hom.isoOfComponents (fun i' => extendMapXIso F K (e.r i'))
+  _root_.HomologicalComplex.Hom.isoOfComponents (fun i' => extendMapXIso F K (e.r i'))
     (fun _ _ _ => (extendMapXIso_hom_d F K _ _).symm)
 
 /-- In a degree `i'` in the image of `e` the comparison isomorphism is the identity, read through
@@ -112,9 +114,9 @@ degree-`i` component of `φ` read through the two canonical degree isomorphisms.
 theorem extendMap_mapHomologicalComplexExtendIso_f {L : HomologicalComplex D c}
     (φ : L ⟶ (F.mapHomologicalComplex c).obj K) (e : c.Embedding c') {i : ι} {i' : ι'}
     (h : e.f i = i') :
-    (extendMap φ e ≫ (mapHomologicalComplexExtendIso F K e).hom).f i' =
+    (_root_.HomologicalComplex.extendMap φ e ≫ (mapHomologicalComplexExtendIso F K e).hom).f i' =
       (L.extendXIso e h).hom ≫ φ.f i ≫ F.map (K.extendXIso e h).inv := by
-  rw [comp_f, extendMap_f _ _ h, mapHomologicalComplexExtendIso_hom_f _ _ _ h,
+  rw [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.extendMap_f _ _ h, mapHomologicalComplexExtendIso_hom_f _ _ _ h,
     Category.assoc, Category.assoc, Iso.inv_hom_id_assoc]
 
 /-- Two morphisms out of an extension agree once they agree in the degrees in the image of `e`. -/
@@ -130,17 +132,17 @@ private theorem extend_hom_ext {L : HomologicalComplex D c} {M : HomologicalComp
 applying `F` degreewise agrees with applying `F` degreewise and then extending. -/
 theorem mapHomologicalComplexExtendIso_inv_naturality {L : HomologicalComplex C c} (f : K ⟶ L)
     (e : c.Embedding c') :
-    (F.mapHomologicalComplex c').map (extendMap f e) ≫
+    (F.mapHomologicalComplex c').map (_root_.HomologicalComplex.extendMap f e) ≫
         (mapHomologicalComplexExtendIso F L e).inv =
       (mapHomologicalComplexExtendIso F K e).inv ≫
-        extendMap ((F.mapHomologicalComplex c).map f) e := by
+        _root_.HomologicalComplex.extendMap ((F.mapHomologicalComplex c).map f) e := by
   rw [← cancel_epi (mapHomologicalComplexExtendIso F K e).hom, Iso.hom_inv_id_assoc,
     ← Category.assoc, Iso.comp_inv_eq]
   refine extend_hom_ext e fun a i' h => ?_
-  rw [comp_f, comp_f, mapHomologicalComplexExtendIso_hom_f F K e h,
+  rw [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.comp_f, mapHomologicalComplexExtendIso_hom_f F K e h,
     mapHomologicalComplexExtendIso_hom_f F L e h,
-    Functor.mapHomologicalComplex_map_f, extendMap_f f e h,
-    extendMap_f ((F.mapHomologicalComplex c).map f) e h]
+    Functor.mapHomologicalComplex_map_f, _root_.HomologicalComplex.extendMap_f f e h,
+    _root_.HomologicalComplex.extendMap_f ((F.mapHomologicalComplex c).map f) e h]
   simp [← Functor.map_comp]
 
 /-- The comparison isomorphism is natural in the functor: a natural transformation `α : F ⟶ G`
@@ -151,14 +153,14 @@ theorem mapHomologicalComplexExtendIso_inv_naturality_functor {G : C ⥤ D}
     (NatTrans.mapHomologicalComplex α c').app (K.extend e) ≫
         (mapHomologicalComplexExtendIso G K e).inv =
       (mapHomologicalComplexExtendIso F K e).inv ≫
-        extendMap ((NatTrans.mapHomologicalComplex α c).app K) e := by
+        _root_.HomologicalComplex.extendMap ((NatTrans.mapHomologicalComplex α c).app K) e := by
   rw [← cancel_epi (mapHomologicalComplexExtendIso F K e).hom, Iso.hom_inv_id_assoc,
     ← Category.assoc, Iso.comp_inv_eq]
   refine extend_hom_ext e fun a i' h => ?_
-  rw [comp_f, comp_f, mapHomologicalComplexExtendIso_hom_f F K e h,
+  rw [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.comp_f, mapHomologicalComplexExtendIso_hom_f F K e h,
     mapHomologicalComplexExtendIso_hom_f G K e h,
     NatTrans.mapHomologicalComplex_app_f,
-    extendMap_f ((NatTrans.mapHomologicalComplex α c).app K) e h]
+    _root_.HomologicalComplex.extendMap_f ((NatTrans.mapHomologicalComplex α c).app K) e h]
   simp [α.naturality]
 
 /-- **A square of morphisms out of a complex concentrated in one degree is the square of its
@@ -172,21 +174,21 @@ theorem mkHomFromSingle_comp_extendMap_mapHomologicalComplexExtendIso [Decidable
     {L : HomologicalComplex D c} (φ : L ⟶ (F.mapHomologicalComplex c).obj K)
     {A : D} {A' : C} (u : A ⟶ F.obj A') (b : A ⟶ L.X i) (b' : A' ⟶ K.X i)
     (hu : ∀ k' : ι', c'.Rel i' k' →
-      (u ≫ F.map (singleObjXSelf c' i' A').inv) ≫
-        ((F.mapHomologicalComplex c').obj ((single C c' i').obj A')).d i' k' = 0)
+      (u ≫ F.map (_root_.HomologicalComplex.singleObjXSelf c' i' A').inv) ≫
+        ((F.mapHomologicalComplex c').obj ((_root_.HomologicalComplex.single C c' i').obj A')).d i' k' = 0)
     (hb : ∀ k' : ι', c'.Rel i' k' →
       (b ≫ (L.extendXIso e h).inv) ≫ (L.extend e).d i' k' = 0)
     (hb' : ∀ k' : ι', c'.Rel i' k' →
       (b' ≫ (K.extendXIso e h).inv) ≫ (K.extend e).d i' k' = 0)
     (hsq : u ≫ F.map b' = b ≫ φ.f i) :
-    mkHomFromSingle (u ≫ F.map (singleObjXSelf c' i' A').inv) hu ≫
+    _root_.HomologicalComplex.mkHomFromSingle (u ≫ F.map (_root_.HomologicalComplex.singleObjXSelf c' i' A').inv) hu ≫
         (F.mapHomologicalComplex c').map
-          (mkHomFromSingle (b' ≫ (K.extendXIso e h).inv) hb') =
-      mkHomFromSingle (b ≫ (L.extendXIso e h).inv) hb ≫
-        (extendMap φ e ≫ (mapHomologicalComplexExtendIso F K e).hom) := by
-  refine from_single_hom_ext (j := i') ?_
-  rw [comp_f, comp_f, mkHomFromSingle_f, mkHomFromSingle_f,
-    Functor.mapHomologicalComplex_map_f, mkHomFromSingle_f,
+          (_root_.HomologicalComplex.mkHomFromSingle (b' ≫ (K.extendXIso e h).inv) hb') =
+      _root_.HomologicalComplex.mkHomFromSingle (b ≫ (L.extendXIso e h).inv) hb ≫
+        (_root_.HomologicalComplex.extendMap φ e ≫ (mapHomologicalComplexExtendIso F K e).hom) := by
+  refine _root_.HomologicalComplex.from_single_hom_ext (j := i') ?_
+  rw [_root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.comp_f, _root_.HomologicalComplex.mkHomFromSingle_f, _root_.HomologicalComplex.mkHomFromSingle_f,
+    Functor.mapHomologicalComplex_map_f, _root_.HomologicalComplex.mkHomFromSingle_f,
     extendMap_mapHomologicalComplexExtendIso_f F K φ e h,
     Functor.map_comp, Functor.map_comp]
   simp only [Category.assoc, CategoryTheory.Iso.inv_hom_id_map_assoc,
@@ -196,3 +198,4 @@ theorem mkHomFromSingle_comp_extendMap_mapHomologicalComplexExtendIso [Decidable
 end HomologicalComplex
 
 end
+end Stacks

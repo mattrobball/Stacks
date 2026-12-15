@@ -61,15 +61,17 @@ they do not determine a forward functor.
 * [Stacks Project, Tag 0GQD](https://stacks.math.columbia.edu/tag/0GQD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- **Stacks 0GQD for the standard presentation of an algebraic space.**  For every algebraic
 space `F` of the site, restriction to the small étale site of `F` is an equivalence
@@ -142,3 +144,4 @@ theorem pointwiseQuotientGroupoidEquivalence_iff
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -335,7 +335,7 @@ section Family
 variable {X S : Scheme.{u}} (f : X ⟶ S) (t : Γ(S, ⊤))
 
 /-- The affine chart `X ×_S 𝔸¹_S` of the family `X ×_S ℙ¹_S`. -/
-abbrev affineLineProduct : Scheme.{u} := pullback f (affineLineOverHom S)
+abbrev affineLineProduct : Scheme.{u} := Limits.pullback f (affineLineOverHom S)
 
 /-- The open immersion `X ×_S 𝔸¹_S ⟶ X ×_S ℙ¹_S`, the base change of the affine chart. -/
 def affineChartProduct : affineLineProduct f ⟶ projectiveLineProduct f :=

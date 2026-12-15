@@ -68,14 +68,16 @@ forming sets, as in `toposPushforwardConcreteDGFunctor`.
 * [Stacks Project, Tag 0FR8](https://stacks.math.columbia.edu/tag/0FR8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf CochainComplex.HomComplex
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
   AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
@@ -111,7 +113,7 @@ theorem adjunctionHomEquivComp_apply {C D : Type*} [Category C] [Category D] {L 
 section Counit
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
 
 /-- The underlying cochain of a homogeneous right-linear map over a ringed topos; it is
 `w.val`. -/
@@ -205,8 +207,8 @@ end Counit
 section Topos
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : RingedToposHom X Y)
-  {A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   (φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A) (hφ : φ.IsUnital)
 
@@ -316,7 +318,7 @@ theorem isIso_toposCofreeShiftHom (M : DifferentialGradedModule.{u, u, u} A) (n 
     IsIso (toposCofreeShiftHom f φ hφ M n) :=
   isIso_of_componentwise _ fun p => by
     rw [toposCofreeShiftHom_f]
-    exact biprod.isIso_lift_map (toposDirectImageModules (X := X) (Y := Y) f)
+    exact CategoryTheory.Limits.biprod.isIso_lift_map (toposDirectImageModules (X := X) (Y := Y) f)
       ((toposShiftForget M n).piece p) ((toposShiftForget M n).piece (p + 1))
 
 /-- **The direct image of the cofree module on `M[n]` is the cofree module on `(f_*M)[n]`.** -/
@@ -643,3 +645,4 @@ end Topos
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

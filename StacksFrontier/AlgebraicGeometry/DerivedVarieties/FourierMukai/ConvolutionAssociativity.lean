@@ -81,19 +81,21 @@ statement of its own; the tag is registered on the category, in
 * [Stacks Project, Tag 0FPB](https://stacks.math.columbia.edu/tag/0FPB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedTensor.RingedSite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -101,12 +103,12 @@ attribute [local instance 100000] HasDerivedCategory.standard
 
 section Geometry
 
-variable {S X Y Z W : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) (k : W ⟶ S)
+variable {S X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) (k : W ⟶ S)
 
 /-- The quadruple fibre product `X ×_S Y ×_S Z ×_S W`, as the fibre product of
 `X ×_S Y ×_S Z` and `X ×_S Z ×_S W` over `X ×_S Z`. -/
-abbrev fourierMukaiQuadrupleProduct : Scheme.{u} :=
-  pullback (fourierMukaiPr13 f g h) (fourierMukaiPr12 f h k)
+abbrev fourierMukaiQuadrupleProduct : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback (fourierMukaiPr13 f g h) (fourierMukaiPr12 f h k)
 
 /-- The projection `pr^{1234}_{123}` to `X ×_S Y ×_S Z`. -/
 abbrev fourierMukaiQuadToXYZ :
@@ -215,7 +217,7 @@ lemma fourierMukaiQuad_right_w :
 
 section Lift
 
-variable {f g h k} {T : Scheme.{u}} (a : T ⟶ fourierMukaiTripleProduct g h k)
+variable {f g h k} {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ fourierMukaiTripleProduct g h k)
   (b : T ⟶ fourierMukaiTripleProduct f g k)
   (w : a ≫ fourierMukaiPr13 g h k = b ≫ fourierMukaiPr23 f g k)
 include w
@@ -347,7 +349,7 @@ end Geometry
 
 section Helpers
 
-variable (V : Scheme.{u})
+variable (V : AlgebraicGeometry.Scheme.{u})
 
 /-- **Commutativity of the derived tensor product** as an isomorphism of functors
 `- ⊗^𝐋 A ≅ A ⊗^𝐋 -`: the braiding of the symmetric monoidal structure of [Stacks, Tag 0FPB],
@@ -372,7 +374,7 @@ def dtenAssocIso (A B : DerivedCategory V.Modules) :
 
 /-- **[Stacks, Tag 0D5T] for schemes**, at two factorizations of one morphism:
 `R p_* ⋙ R q_* ≅ R p'_* ⋙ R q'_*` when `p ≫ q = p' ≫ q'`. -/
-def dpushCompIsoOfEq {U V₁ V₂ W : Scheme.{u}} (p : U ⟶ V₁) (q : V₁ ⟶ W) (p' : U ⟶ V₂)
+def dpushCompIsoOfEq {U V₁ V₂ W : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ V₁) (q : V₁ ⟶ W) (p' : U ⟶ V₂)
     (q' : V₂ ⟶ W) (hpq : p ≫ q = p' ≫ q') : dpush p ⋙ dpush q ≅ dpush p' ⋙ dpush q' :=
   derivedPushforwardCompIso p.toLRSHom.toShHom q.toLRSHom.toShHom ≪≫
     eqToIso (by rw [shHom_comp_eq hpq]) ≪≫
@@ -384,37 +386,37 @@ end Helpers
 
 section Assoc
 
-variable {S X Y Z W : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) (k : W ⟶ S)
-  [QuasiCompact f] [QuasiSeparated f] [QuasiCompact g] [QuasiSeparated g]
-  [QuasiCompact h] [QuasiSeparated h] [QuasiCompact k] [QuasiSeparated k]
+variable {S X Y Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (h : Z ⟶ S) (k : W ⟶ S)
+  [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.QuasiCompact g] [AlgebraicGeometry.QuasiSeparated g]
+  [AlgebraicGeometry.QuasiCompact h] [AlgebraicGeometry.QuasiSeparated h] [AlgebraicGeometry.QuasiCompact k] [AlgebraicGeometry.QuasiSeparated k]
 
 /-- `pr^{124}_{24}` is flat when `X ⟶ S` is, being a base change of `pr_2 : X ×_S Y ⟶ Y`. -/
-instance flat_fourierMukaiPr23_of_flat [Flat f] : Flat (fourierMukaiPr23 f g k) :=
-  MorphismProperty.of_isPullback (P := @Flat) (isPullback_fourierMukaiPr12_pr23 f g k)
+instance flat_fourierMukaiPr23_of_flat [AlgebraicGeometry.Flat f] : AlgebraicGeometry.Flat (fourierMukaiPr23 f g k) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) (isPullback_fourierMukaiPr12_pr23 f g k)
     inferInstance
 
 /-- `pr^{1234}_{124}` is quasi-compact: followed by the quasi-separated structure morphism of
 `X ×_S Y ×_S W` it is a composite of quasi-compact morphisms. -/
-instance quasiCompact_fourierMukaiQuadToXYW : QuasiCompact (fourierMukaiQuadToXYW f g h k) := by
-  have : QuasiCompact (fourierMukaiQuadToXYW f g h k ≫ (fourierMukaiPr3 f g k ≫ k)) := by
+instance quasiCompact_fourierMukaiQuadToXYW : AlgebraicGeometry.QuasiCompact (fourierMukaiQuadToXYW f g h k) := by
+  have : AlgebraicGeometry.QuasiCompact (fourierMukaiQuadToXYW f g h k ≫ (fourierMukaiPr3 f g k ≫ k)) := by
     rw [fourierMukaiQuadToXYW_pr3_assoc]; infer_instance
-  exact QuasiCompact.of_comp (fourierMukaiQuadToXYW f g h k) (fourierMukaiPr3 f g k ≫ k)
+  exact AlgebraicGeometry.QuasiCompact.of_comp (fourierMukaiQuadToXYW f g h k) (fourierMukaiPr3 f g k ≫ k)
 
 /-- `pr^{1234}_{124}` is quasi-separated, for the same reason. -/
 instance quasiSeparated_fourierMukaiQuadToXYW :
-    QuasiSeparated (fourierMukaiQuadToXYW f g h k) := by
-  have : QuasiSeparated (fourierMukaiQuadToXYW f g h k ≫ (fourierMukaiPr3 f g k ≫ k)) := by
+    AlgebraicGeometry.QuasiSeparated (fourierMukaiQuadToXYW f g h k) := by
+  have : AlgebraicGeometry.QuasiSeparated (fourierMukaiQuadToXYW f g h k ≫ (fourierMukaiPr3 f g k ≫ k)) := by
     rw [fourierMukaiQuadToXYW_pr3_assoc]; infer_instance
-  exact QuasiSeparated.of_comp (fourierMukaiQuadToXYW f g h k) (fourierMukaiPr3 f g k ≫ k)
+  exact AlgebraicGeometry.QuasiSeparated.of_comp (fourierMukaiQuadToXYW f g h k) (fourierMukaiPr3 f g k ≫ k)
 
 variable {f g h k}
 
-omit [QuasiCompact k] [QuasiSeparated k] in
+omit [AlgebraicGeometry.QuasiCompact k] [AlgebraicGeometry.QuasiSeparated k] in
 /-- The base-change step of the left half: [Stacks, Tag 08IB] along the defining square of the
 quadruple product, at the convolution tensor of `c` and `c'`. -/
-theorem isIso_fourierMukaiConvolutionAssocLeft_baseChange [Flat k]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c') :
+theorem isIso_fourierMukaiConvolutionAssocLeft_baseChange [AlgebraicGeometry.Flat k]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c') :
     IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap
       (fourierMukaiQuadToXYZ f g h k).toLRSHom.toShHom
       (fourierMukaiQuadToXZW f g h k).toLRSHom.toShHom
@@ -425,12 +427,12 @@ theorem isIso_fourierMukaiConvolutionAssocLeft_baseChange [Flat k]
     inferInstance (torIndependent_of_flat_right _ _) _ _
     (isQCohAll_dtenR (isQCohAll_dpull _ hc) (isQCohAll_dpull _ hc'))
 
-omit [QuasiCompact k] [QuasiSeparated k] in
+omit [AlgebraicGeometry.QuasiCompact k] [AlgebraicGeometry.QuasiSeparated k] in
 /-- The projection-formula step of the left half: [Stacks, Tag 08EU] along `pr^{1234}_{134}`. -/
 theorem isIso_fourierMukaiConvolutionAssocLeft_projection
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     IsIso (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
       (fourierMukaiQuadToXZW f g h k).toLRSHom.toShHom
       ((dpull (fourierMukaiQuadToXYZ f g h k)).obj (fourierMukaiConvolutionTensor f g h c c'))
@@ -442,10 +444,10 @@ theorem isIso_fourierMukaiConvolutionAssocLeft_projection
 
 /-- Step 1 of the left half: [Stacks, Tag 08IB] along the defining square of the quadruple
 product. -/
-def fourierMukaiConvolutionAssocLeft₁ [Flat k]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} :
+def fourierMukaiConvolutionAssocLeft₁ [AlgebraicGeometry.Flat k]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} :
     fourierMukaiConvolution f h k (fourierMukaiConvolution f g h c c') c'' ≅
       (dpush (fourierMukaiPr13 f h k)).obj ((dtenR _ ((dpull (fourierMukaiPr23 f h k)).obj c'')).obj
         ((dpush (fourierMukaiQuadToXZW f g h k)).obj
@@ -456,10 +458,10 @@ def fourierMukaiConvolutionAssocLeft₁ [Flat k]
       (@asIso _ _ _ _ _ (isIso_fourierMukaiConvolutionAssocLeft_baseChange (k := k) hc hc')))
 
 /-- Step 2 of the left half: the projection formula for `pr^{1234}_{134}`. -/
-def fourierMukaiConvolutionAssocLeft₂ [Flat k]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+def fourierMukaiConvolutionAssocLeft₂ [AlgebraicGeometry.Flat k]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     (dpush (fourierMukaiPr13 f h k)).obj ((dtenR _ ((dpull (fourierMukaiPr23 f h k)).obj c'')).obj
         ((dpush (fourierMukaiQuadToXZW f g h k)).obj
           ((dpull (fourierMukaiQuadToXYZ f g h k)).obj
@@ -473,8 +475,8 @@ def fourierMukaiConvolutionAssocLeft₂ [Flat k]
     (@asIso _ _ _ _ _ (isIso_fourierMukaiConvolutionAssocLeft_projection hc hc' hc''))
 
 /-- Step 3 of the left half: the monoidality of derived pullback along `pr^{1234}_{123}`. -/
-def fourierMukaiConvolutionAssocLeft₃ (c : DerivedCategory (pullback f g).Modules)
-    (c' : DerivedCategory (pullback g h).Modules) (c'' : DerivedCategory (pullback h k).Modules) :
+def fourierMukaiConvolutionAssocLeft₃ (c : DerivedCategory (Limits.pullback f g).Modules)
+    (c' : DerivedCategory (Limits.pullback g h).Modules) (c'' : DerivedCategory (Limits.pullback h k).Modules) :
     (dpush (fourierMukaiPr13 f h k)).obj ((dpush (fourierMukaiQuadToXZW f g h k)).obj
         ((dtenR _ ((dpull (fourierMukaiQuadToXZW f g h k)).obj
             ((dpull (fourierMukaiPr23 f h k)).obj c''))).obj
@@ -497,10 +499,10 @@ def fourierMukaiConvolutionAssocLeft₃ (c : DerivedCategory (pullback f g).Modu
 `c'' ∘ (c' ∘ c) ≅ R pr^{134}_{14,*} R pr^{1234}_{134,*}((pr_{12}^*c ⊗ pr_{23}^*c') ⊗ pr_{34}^*c'')`
 given by [Stacks, Tag 08IB] along the defining square of the quadruple product, the projection
 formula for `pr^{1234}_{134}` and the monoidality of derived pullback. -/
-def fourierMukaiConvolutionAssocLeft [Flat k]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+def fourierMukaiConvolutionAssocLeft [AlgebraicGeometry.Flat k]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     fourierMukaiConvolution f h k (fourierMukaiConvolution f g h c c') c'' ≅
       (dpush (fourierMukaiPr13 f h k)).obj ((dpush (fourierMukaiQuadToXZW f g h k)).obj
         ((dtenR _ ((dpull (fourierMukaiQuadToXZW f g h k)).obj
@@ -513,12 +515,12 @@ def fourierMukaiConvolutionAssocLeft [Flat k]
     fourierMukaiConvolutionAssocLeft₂ hc hc' hc'' ≪≫
     fourierMukaiConvolutionAssocLeft₃ c c' c''
 
-omit [QuasiCompact f] [QuasiSeparated f] in
+omit [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] in
 /-- The base-change step of the right half: [Stacks, Tag 08IB] along the square of
 `isPullback_fourierMukaiQuad_right`, at the convolution tensor of `c'` and `c''`. -/
-theorem isIso_fourierMukaiConvolutionAssocRight_baseChange [Flat f]
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+theorem isIso_fourierMukaiConvolutionAssocRight_baseChange [AlgebraicGeometry.Flat f]
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     IsIso (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap
       (fourierMukaiQuadToYZW f g h k).toLRSHom.toShHom
       (fourierMukaiQuadToXYW f g h k).toLRSHom.toShHom
@@ -532,9 +534,9 @@ theorem isIso_fourierMukaiConvolutionAssocRight_baseChange [Flat f]
 /-- The projection-formula step of the right half: [Stacks, Tag 08EU] along
 `pr^{1234}_{124}`. -/
 theorem isIso_fourierMukaiConvolutionAssocRight_projection
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     IsIso (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
       (fourierMukaiQuadToXYW f g h k).toLRSHom.toShHom
       ((dpull (fourierMukaiQuadToYZW f g h k)).obj (fourierMukaiConvolutionTensor g h k c' c''))
@@ -546,10 +548,10 @@ theorem isIso_fourierMukaiConvolutionAssocRight_projection
 
 /-- Step 1 of the right half: [Stacks, Tag 08IB] along the square of
 `isPullback_fourierMukaiQuad_right`. -/
-def fourierMukaiConvolutionAssocRight₁ [Flat f]
-    {c : DerivedCategory (pullback f g).Modules}
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+def fourierMukaiConvolutionAssocRight₁ [AlgebraicGeometry.Flat f]
+    {c : DerivedCategory (Limits.pullback f g).Modules}
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     fourierMukaiConvolution f g k c (fourierMukaiConvolution g h k c' c'') ≅
       (dpush (fourierMukaiPr13 f g k)).obj
         ((dtenR _ ((dpush (fourierMukaiQuadToXYW f g h k)).obj
@@ -562,8 +564,8 @@ def fourierMukaiConvolutionAssocRight₁ [Flat f]
 
 /-- Step 2 of the right half: the commutativity constraint, moving the direct image into the left
 slot. -/
-def fourierMukaiConvolutionAssocRight₂ (c : DerivedCategory (pullback f g).Modules)
-    (c' : DerivedCategory (pullback g h).Modules) (c'' : DerivedCategory (pullback h k).Modules) :
+def fourierMukaiConvolutionAssocRight₂ (c : DerivedCategory (Limits.pullback f g).Modules)
+    (c' : DerivedCategory (Limits.pullback g h).Modules) (c'' : DerivedCategory (Limits.pullback h k).Modules) :
     (dpush (fourierMukaiPr13 f g k)).obj
         ((dtenR _ ((dpush (fourierMukaiQuadToXYW f g h k)).obj
             ((dpull (fourierMukaiQuadToYZW f g h k)).obj
@@ -582,10 +584,10 @@ def fourierMukaiConvolutionAssocRight₂ (c : DerivedCategory (pullback f g).Mod
       ((dpull (fourierMukaiPr12 f g k)).obj c))
 
 /-- Step 3 of the right half: the projection formula for `pr^{1234}_{124}`. -/
-def fourierMukaiConvolutionAssocRight₃ [Flat f]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+def fourierMukaiConvolutionAssocRight₃ [AlgebraicGeometry.Flat f]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     (dpush (fourierMukaiPr13 f g k)).obj
         (((derivedTensorProductFunctor (fourierMukaiTripleProduct f g k).toRingedSpace.sheaf).obj
             ((dpush (fourierMukaiQuadToXYW f g h k)).obj
@@ -603,8 +605,8 @@ def fourierMukaiConvolutionAssocRight₃ [Flat f]
     (@asIso _ _ _ _ _ (isIso_fourierMukaiConvolutionAssocRight_projection hc hc' hc''))
 
 /-- Step 4 of the right half: the commutativity constraint once more. -/
-def fourierMukaiConvolutionAssocRight₄ (c : DerivedCategory (pullback f g).Modules)
-    (c' : DerivedCategory (pullback g h).Modules) (c'' : DerivedCategory (pullback h k).Modules) :
+def fourierMukaiConvolutionAssocRight₄ (c : DerivedCategory (Limits.pullback f g).Modules)
+    (c' : DerivedCategory (Limits.pullback g h).Modules) (c'' : DerivedCategory (Limits.pullback h k).Modules) :
     (dpush (fourierMukaiPr13 f g k)).obj ((dpush (fourierMukaiQuadToXYW f g h k)).obj
         (((derivedTensorProductFunctor
                 (fourierMukaiQuadrupleProduct f g h k).toRingedSpace.sheaf).obj
@@ -627,8 +629,8 @@ def fourierMukaiConvolutionAssocRight₄ (c : DerivedCategory (pullback f g).Mod
 
 /-- Step 5 of the right half: the monoidality and the composition isomorphisms of derived
 pullback. -/
-def fourierMukaiConvolutionAssocRight₅ (c : DerivedCategory (pullback f g).Modules)
-    (c' : DerivedCategory (pullback g h).Modules) (c'' : DerivedCategory (pullback h k).Modules) :
+def fourierMukaiConvolutionAssocRight₅ (c : DerivedCategory (Limits.pullback f g).Modules)
+    (c' : DerivedCategory (Limits.pullback g h).Modules) (c'' : DerivedCategory (Limits.pullback h k).Modules) :
     (dpush (fourierMukaiPr13 f g k)).obj ((dpush (fourierMukaiQuadToXYW f g h k)).obj
         (((derivedTensorProductFunctor
                 (fourierMukaiQuadrupleProduct f g h k).toRingedSpace.sheaf).obj
@@ -668,8 +670,8 @@ def fourierMukaiConvolutionAssocRight₅ (c : DerivedCategory (pullback f g).Mod
       (fourierMukaiQuadToXYW_pr12 f g h k)).app c)).app _))
 
 /-- Step 6 of the right half: associativity of the derived tensor product. -/
-def fourierMukaiConvolutionAssocRight₆ (c : DerivedCategory (pullback f g).Modules)
-    (c' : DerivedCategory (pullback g h).Modules) (c'' : DerivedCategory (pullback h k).Modules) :
+def fourierMukaiConvolutionAssocRight₆ (c : DerivedCategory (Limits.pullback f g).Modules)
+    (c' : DerivedCategory (Limits.pullback g h).Modules) (c'' : DerivedCategory (Limits.pullback h k).Modules) :
     (dpush (fourierMukaiPr13 f g k)).obj ((dpush (fourierMukaiQuadToXYW f g h k)).obj
         (((derivedTensorProductFunctor
                 (fourierMukaiQuadrupleProduct f g h k).toRingedSpace.sheaf).obj
@@ -695,8 +697,8 @@ def fourierMukaiConvolutionAssocRight₆ (c : DerivedCategory (pullback f g).Mod
         ((dpull (fourierMukaiPr12 f g h)).obj c))).symm)
 
 /-- Step 7 of the right half: the composition isomorphism of derived direct image. -/
-def fourierMukaiConvolutionAssocRight₇ (c : DerivedCategory (pullback f g).Modules)
-    (c' : DerivedCategory (pullback g h).Modules) (c'' : DerivedCategory (pullback h k).Modules) :
+def fourierMukaiConvolutionAssocRight₇ (c : DerivedCategory (Limits.pullback f g).Modules)
+    (c' : DerivedCategory (Limits.pullback g h).Modules) (c'' : DerivedCategory (Limits.pullback h k).Modules) :
     (dpush (fourierMukaiPr13 f g k)).obj ((dpush (fourierMukaiQuadToXYW f g h k)).obj
         ((dtenR _ ((dpull (fourierMukaiQuadToXZW f g h k)).obj
             ((dpull (fourierMukaiPr23 f h k)).obj c''))).obj
@@ -721,10 +723,10 @@ given by [Stacks, Tag 08IB] along the square of `isPullback_fourierMukaiQuad_rig
 formula for `pr^{1234}_{124}` between two commutativity constraints, the monoidality and the
 composition isomorphisms of derived pullback, associativity of `⊗^𝐋`, and the composition
 isomorphism of derived direct image. -/
-def fourierMukaiConvolutionAssocRight [Flat f]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+def fourierMukaiConvolutionAssocRight [AlgebraicGeometry.Flat f]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     fourierMukaiConvolution f g k c (fourierMukaiConvolution g h k c' c'') ≅
       (dpush (fourierMukaiPr13 f h k)).obj ((dpush (fourierMukaiQuadToXZW f g h k)).obj
         ((dtenR _ ((dpull (fourierMukaiQuadToXZW f g h k)).obj
@@ -750,10 +752,10 @@ where `∘` is the convolution `AlgebraicGeometry.fourierMukaiConvolution` of [S
 This is the associativity verified in Section 0G0F of the source, by the source's chain: both
 sides are identified with
 `R pr^{1234}_{14,*}((pr_{12}^*c ⊗^𝐋 pr_{23}^*c') ⊗^𝐋 pr_{34}^*c'')`. -/
-def fourierMukaiConvolutionAssocIso [Flat f] [Flat k]
-    {c : DerivedCategory (pullback f g).Modules} (hc : IsQCohAll c)
-    {c' : DerivedCategory (pullback g h).Modules} (hc' : IsQCohAll c')
-    {c'' : DerivedCategory (pullback h k).Modules} (hc'' : IsQCohAll c'') :
+def fourierMukaiConvolutionAssocIso [AlgebraicGeometry.Flat f] [AlgebraicGeometry.Flat k]
+    {c : DerivedCategory (Limits.pullback f g).Modules} (hc : IsQCohAll c)
+    {c' : DerivedCategory (Limits.pullback g h).Modules} (hc' : IsQCohAll c')
+    {c'' : DerivedCategory (Limits.pullback h k).Modules} (hc'' : IsQCohAll c'') :
     fourierMukaiConvolution f h k (fourierMukaiConvolution f g h c c') c'' ≅
       fourierMukaiConvolution f g k c (fourierMukaiConvolution g h k c' c'') :=
   fourierMukaiConvolutionAssocLeft hc hc' hc'' ≪≫
@@ -764,3 +766,4 @@ end Assoc
 end AlgebraicGeometry
 
 end
+end Stacks

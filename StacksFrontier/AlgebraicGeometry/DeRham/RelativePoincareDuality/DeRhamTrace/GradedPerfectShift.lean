@@ -13,21 +13,23 @@ shift followed by the shift of the pairing induced by `h`. This file is kept lig
 complex-level shift isomorphisms are expensive to elaborate next to the duality files.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
 
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
 
@@ -36,22 +38,22 @@ variable (D : RelativeDualitySituation.{u})
 /-- **Shifting the second factor and the target of a perfect pairing** (for the shift datum
 `commShift₂` of the derived tensor product): if every `Z ⊗^L L ⟶ M` is `(v ⊗ 1) ≫ w` for a unique
 `v`, the same holds for `P ⊗^L L[m] ≅ (P ⊗^L L)[m] ⟶ M[m]`. -/
-theorem bijective_pairingPrecomp_commShiftIso_comp_shift {Y : RingedSpace.{u, u}}
+theorem bijective_pairingPrecomp_commShiftIso_comp_shift {Y : AlgebraicGeometry.RingedSpace.{u, u}}
     [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
     [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective
       AddCommGrpCat.{u}]
     (m : ℤ) {P L M : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} Y.sheaf}
     (w : ((derivedTensorProductFunctor Y.sheaf).obj P).obj L ⟶ M)
-    (hw : ∀ Z, Function.Bijective ((derivedTensorProductFunctor Y.sheaf).pairingPrecomp w Z))
+    (hw : ∀ Z, Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor Y.sheaf) w Z)))
     (Z : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} Y.sheaf) :
     letI := (canonicalDerivedTensorProduct Y.sheaf).commShift₂
-    Function.Bijective ((derivedTensorProductFunctor Y.sheaf).pairingPrecomp
-      ((((derivedTensorProductFunctor Y.sheaf).obj P).commShiftIso m).hom.app L ≫ w⟦m⟧') Z) := by
+    Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor Y.sheaf)
+      ((((derivedTensorProductFunctor Y.sheaf).obj P).commShiftIso m).hom.app L ≫ w⟦m⟧') Z)) := by
   let := (canonicalDerivedTensorProduct Y.sheaf).commShift₂
-  have key : (derivedTensorProductFunctor Y.sheaf).pairingPrecomp
-      ((((derivedTensorProductFunctor Y.sheaf).obj P).commShiftIso m).hom.app L ≫ w⟦m⟧') Z =
+  have key : (CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor Y.sheaf)
+      ((((derivedTensorProductFunctor Y.sheaf).obj P).commShiftIso m).hom.app L ≫ w⟦m⟧') Z) =
       (fun k => (((derivedTensorProductFunctor Y.sheaf).obj Z).commShiftIso m).hom.app L ≫ k) ∘
-        (fun k => k⟦m⟧') ∘ (derivedTensorProductFunctor Y.sheaf).pairingPrecomp w Z := by
+        (fun k => k⟦m⟧') ∘ (CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor Y.sheaf) w Z) := by
     funext v
     have := (canonicalDerivedTensorProduct Y.sheaf).commShift₂.commShift_map v
     have hc := NatTrans.shift_app_comm ((derivedTensorProductFunctor Y.sheaf).map v) m L
@@ -133,13 +135,13 @@ theorem bijective_pairingPrecomp_rightShiftedPairingX
     {A B W : CochainComplex (ModulesOn D.X.toRingedSpace) ℤ}
     (g : ((tensorComplexBifunctorOn D.X.toRingedSpace).obj A).obj B ⟶ W) (m : ℤ)
     (hg : ∀ Z, Function.Bijective
-      ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp
+      ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf)
         ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor A B ≫
-          DerivedCategory.Q.map g) Z))
+          DerivedCategory.Q.map g) Z)))
     (Z : Stacks.DerivedTensor.RingedSite.DerivedModules.{u + 1, u} D.X.toRingedSpace.sheaf) :
-    Function.Bijective ((derivedTensorProductFunctor D.X.toRingedSpace.sheaf).pairingPrecomp
+    Function.Bijective ((CategoryTheory.Functor.pairingPrecomp (derivedTensorProductFunctor D.X.toRingedSpace.sheaf)
       ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor A (B⟦m⟧) ≫
-        DerivedCategory.Q.map (D.rightShiftedPairingX g m)) Z) := by
+        DerivedCategory.Q.map (D.rightShiftedPairingX g m)) Z)) := by
   let := (canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).commShift₂
   let T := derivedTensorProductFunctor D.X.toRingedSpace.sheaf
   let ψ := (canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor A B ≫
@@ -155,9 +157,9 @@ theorem bijective_pairingPrecomp_rightShiftedPairingX
       ((T.obj (DerivedCategory.Q.obj A)).map y ≫ χ) ≫ k.hom :=
     ((Iso.hom_inv_id_app (DerivedCategory.Q.commShiftIso m) W ▸ (Category.comp_id _).symm :
       _ = _ ≫ _ ≫ _).trans (Category.assoc _ _ _).symm).trans (congrArg (· ≫ k.hom) rel)
-  have hfun : T.pairingPrecomp ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor
-        A (B⟦m⟧) ≫ DerivedCategory.Q.map (D.rightShiftedPairingX g m)) Z =
-      (fun t => t ≫ k.hom) ∘ (fun t => (T.obj Z).map y ≫ t) ∘ T.pairingPrecomp χ Z := by
+  have hfun : (CategoryTheory.Functor.pairingPrecomp T ((canonicalDerivedTensorProduct D.X.toRingedSpace.sheaf).toTensor
+        A (B⟦m⟧) ≫ DerivedCategory.Q.map (D.rightShiftedPairingX g m)) Z) =
+      (fun t => t ≫ k.hom) ∘ (fun t => (T.obj Z).map y ≫ t) ∘ (CategoryTheory.Functor.pairingPrecomp T χ Z) := by
     funext v
     exact (congrArg ((T.map v).app _ ≫ ·) hφ).trans ((Category.assoc _ _ _).symm.trans
       (congrArg (· ≫ k.hom) ((Category.assoc _ _ _).symm.trans
@@ -169,3 +171,4 @@ theorem bijective_pairingPrecomp_rightShiftedPairingX
 end AlgebraicGeometry.RelativeDualitySituation
 
 end
+end Stacks

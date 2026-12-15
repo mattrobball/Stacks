@@ -40,7 +40,7 @@ variable {k : Type u} [Field k] {A : Over (Spec (.of k))} [GrpObj A]
 
 section Glue
 
-variable [IsAlgClosed k] [IsAbelianVariety k A] (N : (P A).Modules)
+variable [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A] (N : (P A).Modules)
   [hN : AlgebraicGeometry.SheafOfModules.IsInvertible (P A).presheaf (P A).ringCatSheaf.property N]
   {ι : Type u} [Finite ι] {U : ι → A.left.Opens} {a₀ : ι}
   (ha₀ : eA (A := A) ⁻¹ᵁ U a₀ = ⊤) (hUaff : ∀ a, IsAffineOpen (U a))
@@ -49,7 +49,7 @@ variable [IsAlgClosed k] [IsAbelianVariety k A] (N : (P A).Modules)
   {g₂ : Γ((Scheme.Modules.pullback (face₂ A)).obj N, ⊤)} (hg₂ : IsGen _ g₂)
   (hnorm : Normalized N (g₁ := g₁) (g₂ := g₂))
 
-omit [GrpObj A] [IsAlgClosed k] [IsAbelianVariety k A] in
+omit [GrpObj A] [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A] in
 /-- The image in the triple product of the open `PV (V ⊓ W)` is the intersection of the images of
 `PV V` and `PV W`. -/
 theorem PV_inf (V W : A.left.Opens) :
@@ -170,7 +170,7 @@ end Pairing
 
 section Main
 
-variable [IsAlgClosed k] [IsAbelianVariety k A]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsAbelianVariety k A]
 
 /-- The pullback of an invertible module along a morphism of schemes `f : Y ⟶ X` is an invertible
 module on `Y`. -/

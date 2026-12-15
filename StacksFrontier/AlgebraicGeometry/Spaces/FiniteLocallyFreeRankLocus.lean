@@ -67,17 +67,19 @@ sections of `f^*M` are a base change of a free module of rank `n`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **`M` is free of rank `n` on the étale chart `V`**: the restriction of `M` to the slice of the
@@ -201,7 +203,7 @@ private theorem exists_affine_chart_basis_modulePullback (f : X ⟶ Y)
     {M : Modules.{u, u} B S hS Y.obj Y.property} (hM : SheafOfModules.IsFiniteLocallyFreeOnSite M)
     (U : SmallEtale B S hS X.obj) (z : chartScheme U) :
     ∃ (W : SmallEtale B S hS X.obj) (a : W ⟶ U) (z' : chartScheme W) (m : ℕ),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) ∧
       (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map a) z' = z ∧
       Nonempty (Module.Basis (Fin m) (chartRing B S hS X.obj X.property W)
         (((modulePullback B S hS f).obj M).val.obj (op W))) ∧
@@ -273,7 +275,7 @@ theorem isFiniteLocallyFreeOfRank_modulePullback_iff (f : X ⟶ Y)
     rw [← hv]
     exact mem_rankLocus_of_isFreeOfRankOn_modulePullback f hM (hfree i) v
   · intro h
-    have hN : ((modulePullback B S hS f).obj M).IsQuasicoherentOnSite :=
+    have hN : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS f).obj M)) :=
       isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f M inferInstance
     refine isFiniteLocallyFreeOfRank_of_freeRankPresieve B S hS X.obj X.property _
       (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X.obj X.property _
@@ -308,3 +310,4 @@ theorem eq_of_isFiniteLocallyFreeOfRank_of_isFiniteLocallyFreeOfRank
 end AlgebraicGeometry.Space
 
 end
+end Stacks

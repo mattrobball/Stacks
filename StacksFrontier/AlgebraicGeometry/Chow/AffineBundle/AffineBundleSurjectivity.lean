@@ -75,7 +75,7 @@ principal divisor of that equation is
 `Stacks.Chow.isRationallyEquivalentToZero_primeCycle_of_span_germ_eq_maximalIdeal`. The
 delta-dimension of `f^{-1}(V)` is that of `𝔸¹_Y` because `V` meets the generic point. -/
 theorem isRationallyEquivalentToZero_primeCycle_affineLineOver (C : ChowSituation.{u})
-    {Y : Scheme.{u}} [IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (k : ℤ) {n : ℤ}
+    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (k : ℤ) {n : ℤ}
     (hn : schemeDeltaDimension C sY = (n : EInt)) (w : ↥𝔸(ULift.{u} (Fin 1); Y))
     (hdom : (𝔸(ULift.{u} (Fin 1); Y) ↘ Y).base w = genericPoint ↥Y)
     (hne : w ≠ genericPoint ↥𝔸(ULift.{u} (Fin 1); Y)) :
@@ -91,7 +91,7 @@ theorem isRationallyEquivalentToZero_primeCycle_affineLineOver (C : ChowSituatio
   obtain ⟨V, hgV, w', hw', t, ht, hmax, hsupp⟩ :=
     exists_opens_germ_span_eq_maximalIdeal_restrict Y w hdom hne
   refine ⟨V, ⟨genericPoint ↥Y, hgV⟩, w', hw', ?_⟩
-  have hint : IsIntegral ((𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ⁻¹ᵁ V).toScheme :=
+  have hint : AlgebraicGeometry.IsIntegral ((𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ⁻¹ᵁ V).toScheme :=
     isIntegral_opens_of_mem _ w'
   by_cases hd : relativeDimension C.dimensionFunction
       (((𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ⁻¹ᵁ V).ι ≫ (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ≫ sY) w' =
@@ -99,7 +99,7 @@ theorem isRationallyEquivalentToZero_primeCycle_affineLineOver (C : ChowSituatio
   · -- the generic point of `𝔸¹_Y` lies in `f^{-1}(V)`, so the two delta-dimensions agree
     have hgenmem : genericPoint ↥𝔸(ULift.{u} (Fin 1); Y) ∈
         (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ⁻¹ᵁ V := by
-      rwa [Scheme.Hom.mem_preimage, genericPoint_eq_of_isDominant]
+      rwa [Scheme.Hom.mem_preimage, AlgebraicGeometry.genericPoint_eq_of_isDominant]
     have hdimopen : schemeDeltaDimension C
         (((𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ⁻¹ᵁ V).ι ≫ (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) ≫ sY) =
         ((n + ((1 : ℕ) : ℤ) : ℤ) : EInt) := by

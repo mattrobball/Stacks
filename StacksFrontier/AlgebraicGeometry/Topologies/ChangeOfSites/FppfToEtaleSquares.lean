@@ -51,11 +51,13 @@ commuting square for small étale base change.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An fppf covering which is étale is the same thing as a bounded étale covering. -/
 public theorem etaleBounded_eq_fppfEtaleBounded
@@ -65,10 +67,10 @@ public theorem etaleBounded_eq_fppfEtaleBounded
   refine ⟨fun ⟨⟨_, hbound⟩, hetale⟩ => ⟨hetale, hbound⟩, fun ⟨hetale, hbound⟩ => ?_⟩
   refine ⟨⟨?_, hbound⟩, hetale⟩
   change E.2.presieve₀ ∈
-    Scheme.fppfPrecoverage.comap (schemeBelowInclusion B.cutoff) E.1
+    AlgebraicGeometry.Scheme.fppfPrecoverage.comap (schemeBelowInclusion B.cutoff) E.1
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
   change (E.2.map (schemeBelowInclusion B.cutoff)).presieve₀ ∈
-    Scheme.etalePrecoverage ((schemeBelowInclusion B.cutoff).obj E.1) at hetale
+    AlgebraicGeometry.Scheme.etalePrecoverage ((schemeBelowInclusion B.cutoff).obj E.1) at hetale
   exact Scheme.etalePrecoverage_le_fppfPrecoverage _ hetale
 
 /-- The étale site on the underlying category of a chosen big fppf site. -/
@@ -90,7 +92,7 @@ public abbrev associatedBigEtaleSite
     obtain ⟨E', hE', hEq⟩ := etaleCovering_has_representative B E hE
     exact ⟨E', (etaleBounded_eq_fppfEtaleBounded B E').mp hE', hEq⟩
   letI : Small.{u + 1} Cov₀ := inferInstance
-  letI : Small.{u} (∅ : Set Scheme.{u}) := inferInstance
+  letI : Small.{u} (∅ : Set AlgebraicGeometry.Scheme.{u}) := inferInstance
   exact {
     S₀ := ∅
     small_S₀ := inferInstance
@@ -267,7 +269,7 @@ public def bigFppfBigEtale_pushforwardCommIso
           (Type (u + 1)) JfX JfY ≅
         (Over.pullback f).sheafPushforwardContinuous
           (Type (u + 1)) JfY JfX :=
-    (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
   let hEpsX := fppfToBigEtale_pushforwardIso B X
   let hEpsY := fppfToBigEtale_pushforwardIso B Y
   let hCompL := Functor.sheafPushforwardContinuousComp bp eX
@@ -317,3 +319,4 @@ public def bigFppfSmallEtale_pushforwardCommIso
     Functor.associator b.pushforward εY.pushforward πY.pushforward
 
 end AlgebraicGeometry
+end Stacks

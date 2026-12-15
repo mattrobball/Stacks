@@ -32,7 +32,7 @@ with the members given by immersions into projective space.
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.ProjectiveFromSections Stacks.AmpleProjectiveImmersion
 
 universe u
@@ -51,19 +51,19 @@ variable {X S : Scheme.{u}}
 
 /-- Let `i, p : X ⟶ ℙⁿ_S` both lie over `g : X ⟶ S`. If `p` is pinned by the homogeneous
 coordinates of `𝒪(1)` pulled back along the projection of `i` to `ℙⁿ_ℤ`, then `p = i`. -/
-theorem eq_of_pin_pullbackCoordSection (g : X ⟶ S) {n : ℕ} (i p : X ⟶ projectiveSpaceOver n S)
-    (hi : i ≫ pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
+theorem eq_of_pin_pullbackCoordSection (g : X ⟶ S) {n : ℕ} (i p : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S)
+    (hi : i ≫ pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
       g)
-    (hp : p ≫ pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} n)) =
+    (hp : p ≫ pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) =
       g)
     (hpin : ∀ k, (nvCover (Stacks.TwistPullbackPinned.pullbackCoordSection
-        (i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)) k).ι ≫ p ≫
-          projectiveSpaceOver.toIntegralAtUniverse n S =
+        (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)) k).ι ≫ p ≫
+          AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
         Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse
           (chartRatio (Stacks.TwistPullbackPinned.pullbackCoordSection
-            (i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)) k)
+            (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)) k)
           (span_range_chartRatio (Stacks.TwistPullbackPinned.pullbackCoordSection
-            (i ≫ projectiveSpaceOver.toIntegralAtUniverse n S)) k)) :
+            (i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)) k)) :
     p = i :=
   pullback.hom_ext (hp.trans hi.symm)
     (Stacks.ProjectiveSpaceModuli.eq_of_pin _ (Stacks.ProjectiveSpaceModuli.taut_generates _) _ _
@@ -82,10 +82,10 @@ theorem isRelativelyVeryAmple_of_affine_cover_hasImmersionTwistOver (f : X ⟶ S
   choose n i him hover e using h
   exact isRelativelyVeryAmple_of_cover f L V hV hcov n
     (fun j => (Scheme.Modules.pullback
-      (i j ≫ projectiveSpaceOver.toIntegralAtUniverse (n j) (V j).toScheme)).obj
+      (i j ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n j) (V j).toScheme)).obj
         (twistingSheafAtUniverse.{u} (n j)))
     (fun j => Stacks.TwistPullbackPinned.pullbackCoordSection
-      (i j ≫ projectiveSpaceOver.toIntegralAtUniverse (n j) (V j).toScheme))
+      (i j ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse (n j) (V j).toScheme))
     (fun j => Stacks.ProjectiveSpaceModuli.taut_generates _)
     (fun j p hp hpin => eq_of_pin_pullbackCoordSection (f ∣_ V j) (i j) p (hover j) hp hpin ▸ him j)
     (fun j => λ_ _ ≪≫ (e j).some ≪≫ (Scheme.Modules.pullbackComp (i j) _).app _)

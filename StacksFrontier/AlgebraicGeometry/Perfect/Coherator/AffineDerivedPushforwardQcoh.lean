@@ -35,13 +35,15 @@ subcategory.
 * [Stacks Project, Tag 08D5](https://stacks.math.columbia.edu/tag/08D5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,10 +51,10 @@ universe u
 takes a complex of `𝒪_X`-modules with quasi-coherent cohomology to a complex of `𝒪_Y`-modules
 with quasi-coherent cohomology. -/
 @[stacks 08D7 "quasi-coherent cohomology of derived pushforward"]
-public theorem affineRightDerivedPushforward_mem {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f]
+public theorem affineRightDerivedPushforward_mem {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f]
     (RF : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))]
@@ -65,7 +67,7 @@ public theorem affineRightDerivedPushforward_mem {X Y : Scheme.{u}} (f : X ⟶ Y
       (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre Y)
   let RF₀ : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules :=
     RingedSpace.derivedPushforward f.toLRSHom.toShHom
-  let β : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+  let β : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
       DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF₀ :=
     RingedSpace.derivedPushforwardUnit f.toLRSHom.toShHom
   have hRD : RF₀.IsRightDerivedFunctor β
@@ -80,10 +82,10 @@ public theorem affineRightDerivedPushforward_mem {X Y : Scheme.{u}} (f : X ⟶ Y
 /-- The restriction of a model of the derived direct image along an affine morphism to the
 complexes with quasi-coherent cohomology, as a functor
 `D_QCoh(𝒪_X) ⥤ D_QCoh(𝒪_Y)`. -/
-public noncomputable def affineRightDerivedPushforward {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsAffineHom f]
+public noncomputable def affineRightDerivedPushforward {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsAffineHom f]
     (RF : DerivedCategory X.Modules ⥤ DerivedCategory Y.Modules)
-    (α : (Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
+    (α : (AlgebraicGeometry.Scheme.Modules.pushforward f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF)
     [RF.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso X.Modules (ComplexShape.up ℤ))] :
@@ -97,3 +99,4 @@ public noncomputable def affineRightDerivedPushforward {X Y : Scheme.{u}} (f : X
 end AlgebraicGeometry
 
 end
+end Stacks

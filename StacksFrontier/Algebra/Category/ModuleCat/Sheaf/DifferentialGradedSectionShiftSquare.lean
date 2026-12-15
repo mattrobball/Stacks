@@ -25,6 +25,7 @@ of `CategoryTheory.Pretriangulated.transposeLocus_isTriangulated`.
   at the class of every module.
 -/
 
+namespace Stacks
 attribute [local instance] SheafOfModules.DifferentialGradedModule.chaoticHomotopyHasShift
 attribute [local instance] SheafOfModules.DifferentialGradedModule.chaoticHomotopyPretriangulated
 attribute [local instance]
@@ -34,17 +35,18 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
 attribute [local instance] Stacks.SheafOfModules.botWEqualsLocallyBijective
 attribute [local instance 10000]
-  _root_.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
+  Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory'
 
 /-! ### Two identities in an arbitrary category
 
@@ -112,19 +114,19 @@ theorem derivedRestrictionMap_app_eq (M : DifferentialGradedModule.{u, v, v} A) 
     (derivedRestrictionMap A a).app
         ((toDerivedCategory A).obj ((HomotopyCategory.quotient A).obj M)) =
       (derivedSectionsIso A V).hom.app M ≫
-        (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
-          ((_root_.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
+        (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q.map
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory (A.sectionAlgebra V)).map
             (M.sectionModuleRestriction a)) ≫
-        (_root_.DifferentialGradedModule.derivedRestrictionFactorization
+        (Stacks.DifferentialGradedModule.derivedRestrictionFactorization
           (A.sectionRestriction a)).inv.app
-          ((_root_.DifferentialGradedModule.toHomotopyCategory _).obj
+          ((Stacks.DifferentialGradedModule.toHomotopyCategory _).obj
             ((sectionModuleFunctor A U).obj M)) ≫
-        (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
+        (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map
           ((derivedSectionsIso A U).inv.app M) :=
   eq_of_comp_eq _ _ _ _ _ _ _ (derivedRestrictionMap_app_toDerivedCategory A a M)
     (Iso.hom_inv_id_app _ _)
-    (((_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map_comp
-      _ _).symm.trans ((congrArg (_root_.DifferentialGradedModule.derivedRestriction
+    (((Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a)).map_comp
+      _ _).symm.trans ((congrArg (Stacks.DifferentialGradedModule.derivedRestriction
         (A.sectionRestriction a)).map (Iso.hom_inv_id_app _ _)).trans
           (CategoryTheory.Functor.map_id _ _)))
 
@@ -141,55 +143,55 @@ the identifications `RΓ(W, X[1]) ≅ RΓ(W, X)[1]` coming from `M[1](W) ≅ M(W
 commutation `_root_.DifferentialGradedModule.derivedRestrictionShiftIso` of derived restriction
 of scalars with the translation. -/
 theorem shiftSquare_derivedRestrictionMap (M : DifferentialGradedModule.{u, v, v} A) :
-    ShiftSquare (derivedRestrictionMap A a)
-      (_root_.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
+    CategoryTheory.Pretriangulated.ShiftSquare (derivedRestrictionMap A a)
+      (Stacks.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
       ((toDerivedCategory A).obj ((HomotopyCategory.quotient A).obj M)) := by
-  let cl' := _root_.DifferentialGradedModule.classFunctor (A.sectionAlgebra V)
-  let fact := _root_.DifferentialGradedModule.derivedRestrictionFactorization
+  let cl' := Stacks.DifferentialGradedModule.classFunctor (A.sectionAlgebra V)
+  let fact := Stacks.DifferentialGradedModule.derivedRestrictionFactorization
     (A.sectionRestriction a)
   let i := shiftClassIso A M
   let φU := derivedSectionsIso A U
   let φV := derivedSectionsIso A V
   let iso (W : Cᵒᵖ) := (derivedSections A W).mapIso i ≪≫ (derivedSectionsIso A W).app (shift M) ≪≫
-    (_root_.DifferentialGradedModule.classFunctor (A.sectionAlgebra W)).mapIso
+    (Stacks.DifferentialGradedModule.classFunctor (A.sectionAlgebra W)).mapIso
       (shiftSectionsIso M W) ≪≫
-    ((_root_.DifferentialGradedModule.classFunctor (A.sectionAlgebra W)).commShiftIso
+    ((Stacks.DifferentialGradedModule.classFunctor (A.sectionAlgebra W)).commShiftIso
       (1 : ℤ)).app (M.sectionModule W) ≪≫
     (shiftFunctor _ (1 : ℤ)).mapIso ((derivedSectionsIso A W).app M).symm
   refine ⟨iso U, iso V, ?_⟩
   have hψι := (derivedRestrictionMap A a).naturality i.hom
   simp only [Functor.comp_map] at hψι
-  have hnat := fact.inv.naturality ((_root_.DifferentialGradedModule.toHomotopyCategory _).map
+  have hnat := fact.inv.naturality ((Stacks.DifferentialGradedModule.toHomotopyCategory _).map
     (shiftSectionsHom M U))
   simp only [Functor.comp_map] at hnat
   have hκV := (cl'.commShiftIso (1 : ℤ)).hom.naturality (M.sectionModuleRestriction a)
   simp only [Functor.comp_map] at hκV
   have hstar : cl'.map ((shift M).sectionModuleRestriction a) ≫
-      cl'.map (_root_.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
+      cl'.map (Stacks.DifferentialGradedModule.restrictScalarsHom (A.sectionRestriction a)
         (shiftSectionsHom M U)) =
       cl'.map (shiftSectionsHom M V) ≫
         cl'.map ((shiftFunctor _ (1 : ℤ)).map (M.sectionModuleRestriction a)) ≫
-        cl'.map (_root_.DifferentialGradedModule.restrictScalarsShiftInv (A.sectionRestriction a)
+        cl'.map (Stacks.DifferentialGradedModule.restrictScalarsShiftInv (A.sectionRestriction a)
           1 (M.sectionModule U)) :=
     (cl'.map_comp _ _).symm.trans ((congrArg cl'.map
       (sectionModuleRestriction_shiftSectionsHom M U a)).trans
         ((cl'.map_comp _ _).trans (congrArg (cl'.map _ ≫ ·) (cl'.map_comp _ _))))
-  have hE := _root_.DifferentialGradedModule.derivedRestrictionShiftIso_inv_app
+  have hE := Stacks.DifferentialGradedModule.derivedRestrictionShiftIso_inv_app
     (A.sectionRestriction a) 1 (M.sectionModule U)
-  simp only [_root_.DifferentialGradedModule.derivedRestrictionShiftIsoOnModules,
+  simp only [Stacks.DifferentialGradedModule.derivedRestrictionShiftIsoOnModules,
     Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom,
     Functor.whiskerLeft_app, Functor.whiskerRight_app, Iso.symm_hom, Functor.comp_map] at hE
-  let Qv := (_root_.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q
-  let rI := _root_.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
+  let Qv := (Stacks.DifferentialGradedModule.quasiIsomorphisms' (A.sectionAlgebra V)).Q
+  let rI := Stacks.DifferentialGradedModule.restrictScalarsHomotopyFunctorIso
     (A.sectionRestriction a)
   have hj₁ : Qv.map (rI.hom.app (M.sectionModule U)) = 𝟙 _ :=
     (congrArg Qv.map (CategoryTheory.Quotient.lift.isLift_hom _ _ _ _)).trans (Qv.map_id _)
   have hj₂ : Qv.map (rI.inv.app ((shiftFunctor _ (1 : ℤ)).obj (M.sectionModule U))) = 𝟙 _ :=
     (congrArg Qv.map (CategoryTheory.Quotient.lift.isLift_inv _ _ _ _)).trans (Qv.map_id _)
   exact shiftSquare_aux
-    (_root_.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a))
+    (Stacks.DifferentialGradedModule.derivedRestriction (A.sectionRestriction a))
     (shiftFunctor _ (1 : ℤ)) (shiftFunctor _ (1 : ℤ))
-    (_root_.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
+    (Stacks.DifferentialGradedModule.derivedRestrictionShiftIso (A.sectionRestriction a) 1)
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     hψι.symm (derivedRestrictionMap_app_eq A a (shift M)) (Iso.inv_hom_id_app φU (shift M))
     hnat.symm hstar (derivedRestrictionMap_app_eq A a M) (Iso.inv_hom_id_app φV M)
@@ -200,3 +202,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

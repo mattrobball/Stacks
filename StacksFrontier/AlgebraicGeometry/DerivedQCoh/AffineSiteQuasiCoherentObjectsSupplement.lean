@@ -16,16 +16,18 @@ Results about the objects of
 beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 
 universe w u v r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 
 section BaseChange
@@ -91,3 +93,4 @@ end BaseChange
 end AlgebraicGeometry
 
 end
+end Stacks

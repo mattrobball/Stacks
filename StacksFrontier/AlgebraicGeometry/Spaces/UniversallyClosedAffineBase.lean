@@ -66,17 +66,19 @@ space transfers from one to the other.
 * [Stacks Project, Tag 03IS](https://stacks.math.columbia.edu/tag/03IS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A universally closed morphism of algebraic spaces with affine representable target has
 quasi-compact source.** This is the affine case of Stacks 04XW.
@@ -90,7 +92,7 @@ every fibre of `|W| → |V|` is quasi-compact. A closed map with quasi-compact f
 and `|V|` is quasi-compact because the scheme underlying `V` is affine, so `|W|` is
 quasi-compact; Tag 03E4 turns that back into quasi-compactness of `W`. -/
 theorem isQuasiCompactSpace_of_universallyClosed_of_isAffine
-    (V : BigFppfOver B S hS) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (hV : IsAlgebraicSpace B S hS (yoneda.obj V)) (h : W ⟶ yoneda.obj V)
     (hh : UniversallyClosed B S hS h) :
@@ -107,7 +109,7 @@ theorem isQuasiCompactSpace_of_universallyClosed_of_isAffine
     have hsub : Subsingleton (points B S hS (yoneda.obj V')) :=
       ⟨fun x y => injective_pointsToScheme B S hS V'
         (@Subsingleton.elim _ (inferInstanceAs
-          (Subsingleton (Spec (CommRingCat.of p.carrier)))) _ _)⟩
+          (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))) _ _)⟩
     have hPsym : CompactSpace (points B S hS (pullback g' h)) :=
       compactSpace_points_of_universallyClosed_of_subsingleton_base B S hS V' p.carrier
         p.contained (𝟙 _) hsub (isAlgebraicSpace_pullback B S hS g' h hV' hW hV) hV'
@@ -127,3 +129,4 @@ theorem isQuasiCompactSpace_of_universallyClosed_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

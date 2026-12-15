@@ -97,11 +97,13 @@ passage from `R lim` to `lim`.
 * [Stacks Project, Tag 0942](https://stacks.math.columbia.edu/tag/0942)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -541,3 +543,4 @@ end Truncation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

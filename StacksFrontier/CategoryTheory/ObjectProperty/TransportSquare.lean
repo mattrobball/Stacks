@@ -25,9 +25,11 @@ categories.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {A B A' B' : Type*} [Category A] [Category B] [Category A'] [Category B']
 
@@ -55,6 +57,7 @@ theorem map_comp_eq_homEquiv_comp (E : A ≌ B) (E' : A' ≌ B') (P : A ⥤ A') 
 end CategoryTheory.Equivalence
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {D₀ D₀' D D' : Type*} [Category D₀] [Category D₀'] [Category D] [Category D']
   {pA : ObjectProperty D₀} {pA' : ObjectProperty D₀'} {pB : ObjectProperty D}
@@ -76,18 +79,18 @@ theorem preimageIso_square_hom_app_hom (L₀ : D₀ ⥤ D₀')
     (F : D₀ ⥤ D) (F' : D₀' ⥤ D') (e : E ⋙ pB.ι ≅ pA.ι ⋙ F) (e' : E' ⋙ pB'.ι ≅ pA'.ι ⋙ F')
     (sq : F ⋙ L ≅ L₀ ⋙ F')
     (σ : pA'.lift (pA.ι ⋙ L₀) hP ⋙ E' ≅ E ⋙ pB'.lift (pB.ι ⋙ L) hQ)
-    (hσ : σ = ((fullyFaithfulι _).whiskeringRight _).preimageIso
+    (hσ : σ = ((CategoryTheory.ObjectProperty.fullyFaithfulι _).whiskeringRight _).preimageIso
       (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ e' ≪≫ (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (liftCompιIso _ _ _) _ ≪≫ Functor.associator _ _ _ ≪≫
+        Functor.isoWhiskerRight (CategoryTheory.ObjectProperty.liftCompιIso _ _ _) _ ≪≫ Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft _ sq.symm ≪≫ (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight e.symm _ ≪≫ Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ (liftCompιIso _ _ _).symm ≪≫ (Functor.associator _ _ _).symm))
+        Functor.isoWhiskerLeft _ (CategoryTheory.ObjectProperty.liftCompιIso _ _ _).symm ≪≫ (Functor.associator _ _ _).symm))
     (X : pA.FullSubcategory) :
     (σ.hom.app X).hom = e'.hom.app ((pA'.lift (pA.ι ⋙ L₀) hP).obj X) ≫ sq.inv.app X.obj ≫
       L.map (e.inv.app X) := by
   subst hσ
   rw [Functor.FullyFaithful.preimageIso_hom, preimage_whiskeringRight_app_hom]
-  simp [liftCompιIso]
+  simp [CategoryTheory.ObjectProperty.liftCompιIso]
 
 /-- A morphism of full subcategories transported along equivalences and a square `σ` of the shape
 of `preimageIso_square_hom_app_hom` is computed, in the ambient categories, by any morphism
@@ -99,12 +102,12 @@ theorem map_comp_eq_homEquiv_comp_hom (L₀ : D₀ ⥤ D₀')
     (F : D₀ ⥤ D) (F' : D₀' ⥤ D') (e : E.functor ⋙ pB.ι ≅ pA.ι ⋙ F)
     (e' : E'.functor ⋙ pB'.ι ≅ pA'.ι ⋙ F') (sq : F ⋙ L ≅ L₀ ⋙ F')
     (σ : pA'.lift (pA.ι ⋙ L₀) hP ⋙ E'.functor ≅ E.functor ⋙ pB'.lift (pB.ι ⋙ L) hQ)
-    (hσ : σ = ((fullyFaithfulι _).whiskeringRight _).preimageIso
+    (hσ : σ = ((CategoryTheory.ObjectProperty.fullyFaithfulι _).whiskeringRight _).preimageIso
       (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ e' ≪≫ (Functor.associator _ _ _).symm ≪≫
-        Functor.isoWhiskerRight (liftCompιIso _ _ _) _ ≪≫ Functor.associator _ _ _ ≪≫
+        Functor.isoWhiskerRight (CategoryTheory.ObjectProperty.liftCompιIso _ _ _) _ ≪≫ Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft _ sq.symm ≪≫ (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight e.symm _ ≪≫ Functor.associator _ _ _ ≪≫
-        Functor.isoWhiskerLeft _ (liftCompιIso _ _ _).symm ≪≫ (Functor.associator _ _ _).symm))
+        Functor.isoWhiskerLeft _ (CategoryTheory.ObjectProperty.liftCompιIso _ _ _).symm ≪≫ (Functor.associator _ _ _).symm))
     {K : pB.FullSubcategory} {K' : pB'.FullSubcategory}
     (φ : (pB'.lift (pB.ι ⋙ L) hQ).obj K ⟶ K') (X : pA.FullSubcategory) (X' : pA'.FullSubcategory)
     (θ₀ : F.obj X.obj ≅ K.obj) (θ₀' : F'.obj X'.obj ≅ K'.obj) (φ₂ : L₀.obj X.obj ⟶ X'.obj)
@@ -113,9 +116,9 @@ theorem map_comp_eq_homEquiv_comp_hom (L₀ : D₀ ⥤ D₀')
       (E'.toAdjunction.homEquiv _ _ (σ.hom.app (E.inverse.obj K) ≫
         (pB'.lift (pB.ι ⋙ L) hQ).map (E.counitIso.hom.app K) ≫ φ)).hom ≫ ε'.hom.hom := by
   obtain ⟨θ, hθ⟩ : ∃ θ : E.functor.obj X ≅ K, θ.hom.hom = e.hom.app X ≫ θ₀.hom :=
-    ⟨(fullyFaithfulι pB).preimageIso (e.app X ≪≫ θ₀), rfl⟩
+    ⟨(CategoryTheory.ObjectProperty.fullyFaithfulι pB).preimageIso (e.app X ≪≫ θ₀), rfl⟩
   obtain ⟨θ', hθ'⟩ : ∃ θ' : E'.functor.obj X' ≅ K', θ'.hom.hom = e'.hom.app X' ≫ θ₀'.hom :=
-    ⟨(fullyFaithfulι pB').preimageIso (e'.app X' ≪≫ θ₀'), rfl⟩
+    ⟨(CategoryTheory.ObjectProperty.fullyFaithfulι pB').preimageIso (e'.app X' ≪≫ θ₀'), rfl⟩
   set ψ : (pA'.lift (pA.ι ⋙ L₀) hP).obj X ⟶ X' := ObjectProperty.homMk φ₂ with hψ
   have hkey : σ.hom.app X ≫ (pB'.lift (pB.ι ⋙ L) hQ).map θ.hom ≫ φ = E'.functor.map ψ ≫ θ'.hom := by
     apply ObjectProperty.hom_ext
@@ -132,3 +135,4 @@ theorem map_comp_eq_homEquiv_comp_hom (L₀ : D₀ ⥤ D₀')
       (pA'.lift (pA.ι ⋙ L₀) hP) (pB'.lift (pB.ι ⋙ L) hQ) σ φ _ _ _ hkey)⟩
 
 end CategoryTheory.ObjectProperty
+end Stacks

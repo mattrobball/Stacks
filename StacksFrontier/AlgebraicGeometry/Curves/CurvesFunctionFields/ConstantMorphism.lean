@@ -35,6 +35,7 @@ so nonempty, and a nonempty Jacobson space has a closed point.
 * [Stacks Project, Tag 01TB](https://stacks.math.columbia.edu/tag/01TB)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -42,11 +43,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A constant morphism** (Section 0BXX): a morphism `f : X ⟶ Y` whose image `f(X)` consists of
 a single point of `Y`. -/
 @[stacks 0BXX "a morphism of varieties is constant if its image consists of a single point"]
-def Scheme.Hom.IsConstant {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
+def Scheme.Hom.IsConstant {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop :=
   ∃ y : Y, Set.range f.base = {y}
 
 /-- **The image of a constant morphism of varieties is a closed point** (Section 0BXX). Let
@@ -54,14 +56,14 @@ def Scheme.Hom.IsConstant {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
 Then `y` is a closed point of `Y`: the image of a closed point of `X` is a closed point of `Y`. -/
 @[stacks 0BXX "if a morphism of varieties is constant, with image the point y, then y is a closed \
 point"]
-theorem isClosed_singleton_of_range_eq_singleton (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+theorem isClosed_singleton_of_range_eq_singleton (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
     (f : X ⟶ Y) (hf : f ≫ sY = sX) {y : Y} (hy : Set.range f.base = {y}) :
     IsClosed ({y} : Set Y) := by
-  have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace sY
-  have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace sX
-  have : LocallyOfFiniteType (f ≫ sY) := by rw [hf]; infer_instance
-  have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f sY
+  have : JacobsonSpace Y := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace sY
+  have : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace sX
+  have : AlgebraicGeometry.LocallyOfFiniteType (f ≫ sY) := by rw [hf]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_of_comp f sY
   obtain ⟨x, -, hx⟩ :=
     nonempty_inter_closedPoints (Set.univ_nonempty (α := X)) isClosed_univ.isLocallyClosed
   have hfx : f.base x ∈ closedPoints Y := f.closedPoints_subset_preimage_closedPoints hx
@@ -73,9 +75,9 @@ theorem isClosed_singleton_of_range_eq_singleton (k : Type u) [Field k] {X Y : S
 
 /-- The image point of a constant morphism of varieties is closed, in terms of
 `AlgebraicGeometry.Scheme.Hom.IsConstant`. -/
-theorem Scheme.Hom.IsConstant.exists_isClosed (k : Type u) [Field k] {X Y : Scheme.{u}}
-    (sX : X ⟶ Spec (.of k)) (sY : Y ⟶ Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
-    {f : X ⟶ Y} (hf : f ≫ sY = sX) (h : f.IsConstant) :
+theorem Scheme.Hom.IsConstant.exists_isClosed (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (sX : X ⟶ AlgebraicGeometry.Spec (.of k)) (sY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsVariety k sX] [IsVariety k sY]
+    {f : X ⟶ Y} (hf : f ≫ sY = sX) (h : (IsConstant f)) :
     ∃ y : Y, Set.range f.base = {y} ∧ IsClosed ({y} : Set Y) := by
   obtain ⟨y, hy⟩ := h
   exact ⟨y, hy, isClosed_singleton_of_range_eq_singleton k sX sY f hf hy⟩
@@ -83,3 +85,4 @@ theorem Scheme.Hom.IsConstant.exists_isClosed (k : Type u) [Field k] {X Y : Sche
 end AlgebraicGeometry
 
 end
+end Stacks

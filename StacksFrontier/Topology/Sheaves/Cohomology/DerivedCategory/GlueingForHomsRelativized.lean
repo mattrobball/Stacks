@@ -54,7 +54,7 @@ by definition, so the whole content is the invertibility of the counit at `⊤`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open ExtensionByZeroModules
+open _root_.Stacks.ExtensionByZeroModules
 
 namespace Stacks.DerivedGlueing
 

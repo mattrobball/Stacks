@@ -26,6 +26,7 @@ surjectivity statements.
   epimorphic second map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -33,13 +34,14 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A morphism of `𝒪_X`-modules which is surjective on sections over every affine open is an
 epimorphism**: it is locally surjective, the affine opens being a basis of the topology. -/
 theorem epi_of_surjective_of_isAffineOpen {M N : SheafOfModules.{u} X.ringCatSheaf}
-    (f : M ⟶ N) (hf : ∀ U : X.Opens, IsAffineOpen U → Function.Surjective (f.val.app (op U))) :
+    (f : M ⟶ N) (hf : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U → Function.Surjective (f.val.app (op U))) :
     Epi f := by
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _ ⟨fun {U} s => ?_⟩
   intro x hx
@@ -75,7 +77,7 @@ every affine open is exact with epimorphic second map.**  Both the second map an
 first term to the cycles are then surjective on sections over every affine open, hence
 epimorphisms. -/
 theorem exact_and_epi_of_isAffineOpen (T : ShortComplex (SheafOfModules.{u} X.ringCatSheaf))
-    (h : ∀ U : X.Opens, IsAffineOpen U →
+    (h : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U →
       (T.map (SheafOfModules.evaluation X.ringCatSheaf (op U) ⋙
         forget₂ _ AddCommGrpCat.{u})).Exact ∧
         Epi (T.map (SheafOfModules.evaluation X.ringCatSheaf (op U) ⋙
@@ -89,3 +91,4 @@ theorem exact_and_epi_of_isAffineOpen (T : ShortComplex (SheafOfModules.{u} X.ri
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

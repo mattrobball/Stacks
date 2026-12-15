@@ -72,19 +72,21 @@ along `p` and `q`, and not that a tensor product of epimorphisms is one.
   product of finite locally free modules is finite locally free.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS Y)).Submodule)
 
@@ -355,9 +357,9 @@ theorem chartPowMul_mem_imageSubmodule [Epi p] [Epi q] {V : SmallEtale B S hS X.
 morphism.**  Its value is a function on the affine chart `V ×_X Y` lying in `I^(a+b) = Iᵃ Iᵇ`,
 `I` the ideal of sections there, so it is a finite sum of products. -/
 theorem mem_imageSubmodule_chartPowTensorHom_of_isAffine [Epi p] [Epi q]
-    (haff : IsAffineHom B S hS f.hom) (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (haff : IsAffineHom B S hS f.hom) (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     {V : SmallEtale B S hS X.obj}
-    (hV : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
     (z : (idealSheafPowChartPushforward B S hS f hf I (a + b)).val.obj (op V)) :
     z ∈ (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule (chartPowTensorHom p q)).obj
       (op V) := by
@@ -436,7 +438,7 @@ every affine chart, by
 `AlgebraicGeometry.Space.mem_imageSubmodule_chartPowTensorHom_of_isAffine`, and the affine charts
 generate a covering sieve. -/
 theorem epi_chartPowTensorHom [Epi p] [Epi q] (haff : IsAffineHom B S hS f.hom)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) : Epi (chartPowTensorHom p q) := by
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) : Epi (chartPowTensorHom p q) := by
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _ ⟨fun {V} y => ?_⟩
   have hmem : y ∈ (Stacks.SheafOfModules.ImageSubsheaf.imageSubmodule
       (chartPowTensorHom p q)).obj (op V) := by
@@ -472,7 +474,7 @@ surjections. -/
 theorem exists_isFiniteLocallyFreeOnSite_epi_idealSheafPowPushforward_add (π : Y ⟶ X)
     (haff : IsAffineHom B S hS π.hom)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS Y)).Submodule)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) {a b : ℕ}
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) {a b : ℕ}
     (ha : ∃ (E : Modules.{u, u} B S hS X.obj X.property)
         (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
       (p : E ⟶ idealSheafPowPushforward B S hS π I a), Epi p)
@@ -503,7 +505,7 @@ Stacks 0GV0. -/
 theorem exists_isFiniteLocallyFreeOnSite_epi_idealSheafPowPushforward_of_one (π : Y ⟶ X)
     (haff : IsAffineHom B S hS π.hom)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS Y)).Submodule)
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite)
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules))
     (h1 : ∃ (E : Modules.{u, u} B S hS X.obj X.property)
         (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
       (p : E ⟶ (modulePushforward B S hS π).obj I.toSheafOfModules), Epi p) :
@@ -528,3 +530,4 @@ end FiniteLocallyFree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

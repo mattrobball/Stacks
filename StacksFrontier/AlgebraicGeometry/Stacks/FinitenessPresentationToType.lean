@@ -23,15 +23,17 @@ corresponding statement for the local notions is
 * [Stacks Project, Tag 06Q5](https://stacks.math.columbia.edu/tag/06Q5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A 1-morphism of algebraic stacks over `S` of finite presentation is of finite type. -/
 @[stacks 06Q5 "finite presentation implies finite type"]
@@ -44,3 +46,4 @@ theorem isFiniteType_of_isFinitePresentation
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

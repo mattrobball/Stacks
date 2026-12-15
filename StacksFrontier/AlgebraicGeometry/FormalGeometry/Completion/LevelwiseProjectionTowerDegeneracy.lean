@@ -114,8 +114,8 @@ public theorem isZero_derivedGlobalSections_adicQuotientSystem_zero
     (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
     (F : X.Modules) :
     IsZero (((adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-        DerivedCategory.singleFunctor X.Modules 0) ⋙ derivedGlobalSectionsOver f).obj ⟨0⟩) :=
-  Functor.map_isZero (derivedGlobalSectionsOver f)
+        DerivedCategory.singleFunctor X.Modules 0) ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f).obj ⟨0⟩) :=
+  Functor.map_isZero (AlgebraicGeometry.derivedGlobalSectionsOver f)
     (Functor.map_isZero (DerivedCategory.singleFunctor X.Modules 0)
       (isZero_adicQuotientSystem_zero
         (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F))
@@ -136,13 +136,13 @@ public theorem isZero_derivedTensor_idealPowerQuotient_zero_of_iso_adicQuotientT
     (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
     (F : X.Modules)
     (hproj : ((adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-          DerivedCategory.singleFunctor X.Modules 0) ⋙ derivedGlobalSectionsOver f) ≅
+          DerivedCategory.singleFunctor X.Modules 0) ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ≅
         NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
           (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor.obj
-            ((derivedGlobalSectionsOver f).obj
+            ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
               ((DerivedCategory.singleFunctor X.Modules 0).obj F))) :
     IsZero (((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor.obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))).obj
       ((NoetherianAdicCompletion.idealPowerQuotientSystem I).obj ⟨0⟩)) :=
   (isZero_derivedGlobalSections_adicQuotientSystem_zero A I f F).of_iso

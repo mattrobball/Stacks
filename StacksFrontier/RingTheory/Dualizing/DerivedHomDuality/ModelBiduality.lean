@@ -32,7 +32,8 @@ Consequently `RHom_A(-, ω)` is bijective on morphisms into an object with finit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 
 namespace Dualizing
 
@@ -119,3 +120,4 @@ theorem bijective_derivedHom_map_of_finiteCohomology (ω K X : DerivedCategory (
     fun y => ⟨y ≫ inv (bidualityMor d ω K), by simp⟩⟩
 
 end Dualizing
+end Stacks

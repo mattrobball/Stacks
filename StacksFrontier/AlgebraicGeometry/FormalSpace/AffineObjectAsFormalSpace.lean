@@ -39,9 +39,10 @@ whose sheafification is the sheaf of `A` by definition of the sheafified Yoneda 
 * [Stacks Project, Tag 0AI7](https://stacks.math.columbia.edu/tag/0AI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -54,7 +55,7 @@ functor of points of an affine scheme over `S`. -/
 theorem exists_affine_points_iso_sheafifiedYoneda (A : BigFppfOver B S hS)
     (hA : IsAffine ((BigFppfOver.toScheme B S hS).obj A)) :
     ∃ U : Over S, IsAffine U.left ∧
-      Nonempty ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj A ≅
+      Nonempty ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj A ≅
         (presheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))).obj
           (Stacks.Groupoids.points (Over.post B.inclusion) U ⋙ uliftFunctor.{u + 1, u})) := by
   refine ⟨(Over.post B.inclusion).obj A, hA, ⟨?_⟩⟩
@@ -65,3 +66,4 @@ theorem exists_affine_points_iso_sheafifiedYoneda (A : BigFppfOver B S hS)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

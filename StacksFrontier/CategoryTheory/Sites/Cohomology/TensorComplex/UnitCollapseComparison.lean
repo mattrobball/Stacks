@@ -176,10 +176,10 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.SheafOfModules.Tensor
 
-attribute [local instance] ringSheafSectionsCommRing presheafOfModulesMonoidalCategory
-  curriedTensorPreservesZeroMorphisms curriedTensorObjPreservesZeroMorphisms
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.ringSheafSectionsCommRing Stacks.AlgebraicGeometry.RingedSite.presheafOfModulesMonoidalCategory
+  Stacks.AlgebraicGeometry.RingedSite.curriedTensorPreservesZeroMorphisms Stacks.AlgebraicGeometry.RingedSite.curriedTensorObjPreservesZeroMorphisms
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [(sheafTensor.{u, u, u} X.O).Additive]
   [∀ M, ((sheafTensor.{u, u, u} X.O).obj M).Additive]
   [∀ (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ),
@@ -194,16 +194,16 @@ right unit constraint read backwards being formation of the pure tensor with the
 (`AlgebraicGeometry.RingedSite.sheafTensorUnitIsoRight_inv_apply`) and the pure tensor of
 `Stacks.SheafOfModules.Tensor.tensorComplex` being the sheafification unit followed by the
 inclusion of a summand. -/
-lemma tensorComplexUnitIsoFreeSections_inv_val_app (n : ℤ) (U : X.C)
+lemma _root_.Stacks.AlgebraicGeometry.RingedSite.tensorComplexUnitIsoFreeSections_inv_val_app (n : ℤ) (U : X.C)
     (w : (W.X n).val.obj (op U)) :
     (((Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).inv.f n).val.app (op U)) w =
-      tensorComplexSection X n 0 n (add_zero n) w (structureSheafOne X U) :=
+      Stacks.AlgebraicGeometry.RingedSite.tensorComplexSection X n 0 n (add_zero n) w (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne X U) :=
   (congrArg (fun z : W.X n ⟶ ((((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj W).obj
-        (structureSheafComplex X)).X n) => z.val.app (op U) w)
+        (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).X n) => z.val.app (op U) w)
       (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections_inv_f X.O W n)).trans
-    (congrArg ((HomologicalComplex.ιMapBifunctor W (structureSheafComplex X)
+    (congrArg ((HomologicalComplex.ιMapBifunctor W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
         (sheafTensor.{u, u, u} X.O) (ComplexShape.up ℤ) n 0 n (add_zero n)).val.app (op U))
-      (sheafTensorUnitIsoRight_inv_apply X (W.X n) (op U) w))
+      (Stacks.AlgebraicGeometry.RingedSite.sheafTensorUnitIsoRight_inv_apply X (W.X n) (op U) w))
 
 /-- **The two collapses of `Tot(W ⊗_O O[0])` agree, read backwards.** The inverse of the unit
 law of `Stacks.SheafOfModules.Tensor.tensorComplex`, followed by the comparison of the two total
@@ -215,20 +215,20 @@ Degreewise the left-hand side is
 `AlgebraicGeometry.RingedSite.unitRightComponent`, by
 `Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections_inv_f`, and
 `AlgebraicGeometry.RingedSite.diagonalTensorUnit_f` identifies that with the right-hand side. -/
-theorem tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv :
     (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).inv ≫
-        (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).inv =
-      tensorTotalStructureSheafUnit X W := by
+        (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).inv =
+      Stacks.AlgebraicGeometry.RingedSite.tensorTotalStructureSheafUnit X W := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   refine Eq.trans (show ((Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).inv ≫
-      (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).inv).f n =
+      (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).inv).f n =
         (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).inv.f n ≫
-          (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).inv.f n from rfl) ?_
+          (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).inv.f n from rfl) ?_
   refine Eq.trans (congrArg
-    (fun z => z ≫ (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).inv.f n)
+    (fun z => z ≫ (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).inv.f n)
     (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections_inv_f X.O W n)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
-  exact (diagonalTensorUnit_f X (A := W) n).symm
+  exact (Stacks.AlgebraicGeometry.RingedSite.diagonalTensorUnit_f X (A := W) n).symm
 
 /-- **The two collapses of `Tot(W ⊗_O O[0])` agree.** The collapse
 `AlgebraicGeometry.RingedSite.tensorTotalStructureSheafCollapse` — the composition morphism of
@@ -242,25 +242,25 @@ This is the form a rewrite consumes: it replaces a composite written against the
 by one written against the second. Both collapses are inverse to formation of the pure tensor
 with `1`, and `tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv` says
 so; what remains is to invert. -/
-theorem tensorTotalStructureSheafCollapse_eq :
-    tensorTotalStructureSheafCollapse X W =
-      (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).hom ≫
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorTotalStructureSheafCollapse_eq :
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotalStructureSheafCollapse X W =
+      (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).hom ≫
         (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).hom :=
   congrArg Iso.inv
-    (Iso.ext (tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv X W).symm :
-      tensorTotalUnitIso X W =
+    (Iso.ext (Stacks.AlgebraicGeometry.RingedSite.tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv X W).symm :
+      Stacks.AlgebraicGeometry.RingedSite.tensorTotalUnitIso X W =
         (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).symm ≪≫
-          (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).symm)
+          (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).symm)
 
 /-- **The two collapses of `Tot(W ⊗_O O[0])` agree, as isomorphisms.**
 `AlgebraicGeometry.RingedSite.tensorTotalUnitIso` is the unit law
 `Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections` of the tensor product read backwards,
 followed by the comparison of the two total tensor complexes read backwards. -/
-theorem tensorTotalUnitIso_eq :
-    tensorTotalUnitIso X W =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.tensorTotalUnitIso_eq :
+    Stacks.AlgebraicGeometry.RingedSite.tensorTotalUnitIso X W =
       (Stacks.SheafOfModules.tensorComplexUnitIsoFreeSections X.O W).symm ≪≫
-        (tensorTotalIsoTensorComplex X W (structureSheafComplex X)).symm :=
-  Iso.ext (tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv X W).symm
+        (Stacks.AlgebraicGeometry.RingedSite.tensorTotalIsoTensorComplex X W (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)).symm :=
+  Iso.ext (Stacks.AlgebraicGeometry.RingedSite.tensorComplexUnitIsoFreeSections_inv_comp_tensorTotalIsoTensorComplex_inv X W).symm
 
 end AlgebraicGeometry.RingedSite
 

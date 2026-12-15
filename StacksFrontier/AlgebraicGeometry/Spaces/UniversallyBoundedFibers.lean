@@ -61,22 +61,24 @@ namespace a bare `HasUniversallyBoundedFibers` therefore resolves to this one; w
 * [Stacks Project, Tag 03J4](https://stacks.math.columbia.edu/tag/03J4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X)
 
 /-- One explicit bound on the degrees of the field-valued fibres makes those fibres
 universally bounded. -/
 theorem hasUniversallyBoundedFibers_of_bound (n : ℤ)
     (h : ∀ (k : Type u) [Field k] (T : BigFppfOver B S hS),
-      ((BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k)) →
+      ((BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k)) →
       ∀ ξ : yoneda.obj T ⟶ X,
         ∃ (V : BigFppfOver B S hS) (p : V ⟶ T)
           (i : yoneda.obj V ⟶ yoneda.obj U) (r : ℕ),
@@ -93,7 +95,7 @@ is finite locally free, the rank being forgotten. -/
 theorem HasUniversallyBoundedFibers.exists_isFiniteLocallyFree
     (hf : HasUniversallyBoundedFibers B S hS U f) (k : Type u) [Field k]
     (T : BigFppfOver B S hS)
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (CommRingCat.of k))
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (CommRingCat.of k))
     (ξ : yoneda.obj T ⟶ X) :
     ∃ (V : BigFppfOver B S hS) (p : V ⟶ T) (i : yoneda.obj V ⟶ yoneda.obj U),
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map p) ∧
@@ -106,3 +108,4 @@ theorem HasUniversallyBoundedFibers.exists_isFiniteLocallyFree
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -44,15 +44,17 @@ nothing is lost.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct-image functor of Stacks 081V is an equivalence onto the bounded quasi-coherent
 algebras. -/
@@ -117,3 +119,4 @@ theorem affineAlgebraAntiEquivalence_bounded :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

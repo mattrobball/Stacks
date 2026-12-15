@@ -41,27 +41,29 @@ the right, is the hypothesis through which Descent, Lemma 071N is assembled
 * [Stacks Project, Tag 01F4](https://stacks.math.columbia.edu/tag/01F4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.HigherDirectImageSections
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The pullback of sections along a morphism of schemes over `S` is the `g`-map on global
 sections**, `AlgebraicGeometry.pullbackSectionsMap` read through
 `Stacks.AlgebraicGeometry.HigherDirectImageSections.pullbackModuleMap`. -/
-theorem pullbackSectionsMap_eq_sections_map {S : Scheme.{u}} (F : S.Modules) {A C : Over S}
+theorem pullbackSectionsMap_eq_sections_map {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) {A C : Over S}
     (g : A ⟶ C) :
     pullbackSectionsMap F g =
       (sections C.left).map (pullbackModuleMap A.hom C.hom g.left (Over.w g) F) := by
-  have h₁ : ((Scheme.Modules.pullback A.hom).obj F).presheaf.map
+  have h₁ : ((AlgebraicGeometry.Scheme.Modules.pullback A.hom).obj F).presheaf.map
       (eqToHom (show (⊤ : A.left.Opens) = g.left ⁻¹ᵁ ⊤ by simp)).op = 𝟙 _ :=
     (congrArg _ (Subsingleton.elim _ _)).trans (CategoryTheory.Functor.map_id _ _)
   rw [pullbackSectionsMap, h₁]
@@ -70,6 +72,7 @@ theorem pullbackSectionsMap_eq_sections_map {S : Scheme.{u}} (F : S.Modules) {A 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -83,7 +86,7 @@ theorem isPullback_objHom_smallEtaleBaseChange (V : SmallEtale B Y.obj Y.propert
       (schemeHom B a) ((toOver B Y.obj Y.property).obj V).hom :=
   ((IsPullback.of_hasPullback V.obj.hom a).map B.inclusion).flip
 
-variable [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+variable [AlgebraicGeometry.QuasiCompact (schemeHom B a)] [AlgebraicGeometry.QuasiSeparated (schemeHom B a)]
 
 /-- **Zariski cohomology over the base change of an affine object of the small étale site**:
 for `V` affine in the small étale site of `Y`, `Hᵖ(X ×_Y V, 𝓕) ≅ Γ(V, V^* R^p a_* 𝓕)`, the left
@@ -93,12 +96,12 @@ def baseChangeCohomologyIso (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] (p : �
     (((sheafSections (Opens.grothendieckTopology
         ↥(objScheme B X.obj X.property ((smallEtaleBaseChange B a).obj V.obj)))
         AddCommGrpCat.{u}).obj (op ⊤)).rightDerived p).obj
-      ((SheafOfModules.toSheaf _).obj ((Scheme.Modules.pullback
+      ((SheafOfModules.toSheaf _).obj ((AlgebraicGeometry.Scheme.Modules.pullback
         (objHom B X.obj X.property ((smallEtaleBaseChange B a).obj V.obj))).obj 𝓕)) ≅
-      AddCommGrpCat.of Γ((Scheme.Modules.pullback ((toOver B Y.obj Y.property).obj V.obj).hom).obj
-        (((Scheme.Modules.pushforward (schemeHom B a)).rightDerived p).obj 𝓕), ⊤) :=
-  haveI : Etale ((toOver B Y.obj Y.property).obj V.obj).hom := V.obj.property
-  have hF : Flat ((toOver B Y.obj Y.property).obj V.obj).hom := WeaklyEtale.flat
+      AddCommGrpCat.of Γ((AlgebraicGeometry.Scheme.Modules.pullback ((toOver B Y.obj Y.property).obj V.obj).hom).obj
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived p).obj 𝓕), ⊤) :=
+  haveI : AlgebraicGeometry.Etale ((toOver B Y.obj Y.property).obj V.obj).hom := V.obj.property
+  have hF : AlgebraicGeometry.Flat ((toOver B Y.obj Y.property).obj V.obj).hom := AlgebraicGeometry.WeaklyEtale.flat
   have hA : AlgebraicGeometry.IsAffine ((toScheme B Y.obj Y.property).obj V.obj) := V.property
   @abelianCohomologyIso _ _ _ _ _ _ _ _ (isPullback_objHom_smallEtaleBaseChange B a V.obj) hF hA
     _ _ 𝓕 _ p
@@ -114,16 +117,16 @@ theorem objPullbackCohomologyMap_comp_baseChangeCohomologyIso_hom (𝓕 : X.obj.
         ((SmallAffineEtale.inclusion B Y.obj Y.property).map g)) 𝓕 p ≫
         (baseChangeCohomologyIso B a 𝓕 p V₁).hom =
       (baseChangeCohomologyIso B a 𝓕 p V₂).hom ≫
-        pullbackSectionsMap (((Scheme.Modules.pushforward (schemeHom B a)).rightDerived p).obj 𝓕)
+        pullbackSectionsMap (((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived p).obj 𝓕)
           ((toOver B Y.obj Y.property).map
             ((SmallAffineEtale.inclusion B Y.obj Y.property).map g)) := by
   let g' := (SmallAffineEtale.inclusion B Y.obj Y.property).map g
   let h' := (smallEtaleBaseChange B a).map g'
-  have : Etale (objMap h') := etale_toScheme_map h'
+  have : AlgebraicGeometry.Etale (objMap h') := etale_toScheme_map h'
   have hF (V : SmallAffineEtale B Y.obj Y.property) :
-      Flat ((toOver B Y.obj Y.property).obj V.obj).hom :=
-    haveI : Etale ((toOver B Y.obj Y.property).obj V.obj).hom := V.obj.property
-    WeaklyEtale.flat
+      AlgebraicGeometry.Flat ((toOver B Y.obj Y.property).obj V.obj).hom :=
+    haveI : AlgebraicGeometry.Etale ((toOver B Y.obj Y.property).obj V.obj).hom := V.obj.property
+    AlgebraicGeometry.WeaklyEtale.flat
   have hφ : objMap h' ≫ B.inclusion.map (pullback.fst V₂.obj.obj.hom a) =
       B.inclusion.map (pullback.fst V₁.obj.obj.hom a) ≫ ((toOver B Y.obj Y.property).map g').left :=
     (isPullback_toScheme_smallEtaleBaseChange B a g').w
@@ -131,7 +134,7 @@ theorem objPullbackCohomologyMap_comp_baseChangeCohomologyIso_hom (𝓕 : X.obj.
     ((toOver B Y.obj Y.property).map g').left (objMap h')
     (isPullback_objHom_smallEtaleBaseChange B a V₁.obj)
     (isPullback_objHom_smallEtaleBaseChange B a V₂.obj) (hF V₁) (hF V₂) V₁.property
-    V₂.property _ _ WeaklyEtale.flat
+    V₂.property _ _ AlgebraicGeometry.WeaklyEtale.flat
     hφ (Over.w ((toOver B Y.obj Y.property).map g')) (objMap_comp_objHom h') 𝓕 _ p
   rw [pullbackSectionsMap_eq_sections_map]
   have t (V : SmallAffineEtale B Y.obj Y.property) : (baseChangeCohomologyIso B a 𝓕 p V).hom =
@@ -153,8 +156,10 @@ def higherDirectImageAssociatedSheafIso (𝓕 : X.obj.Modules) [𝓕.IsQuasicohe
     ((Stacks.HigherDirectImage.pushforward.{u, u} B a).rightDerived p).obj
         ((associatedSheaf B X).obj 𝓕) ≅
       (associatedSheaf B Y).obj
-        (((Scheme.Modules.pushforward (schemeHom B a)).rightDerived p).obj 𝓕) :=
+        (((AlgebraicGeometry.Scheme.Modules.pushforward (schemeHom B a)).rightDerived p).obj 𝓕) :=
   higherDirectImageAssociatedSheafIsoOfZariski B a 𝓕 p _ (baseChangeCohomologyIso B a 𝓕 p)
     (objPullbackCohomologyMap_comp_baseChangeCohomologyIso_hom B a 𝓕 p)
 
 end AlgebraicGeometry.SmallEtale
+end
+end Stacks

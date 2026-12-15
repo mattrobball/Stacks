@@ -91,7 +91,7 @@ change `h^*α₀` on the fibres of `X₀ ×_{S₀} S ⟶ S`, read on the fibres 
 isomorphism `e : X ≅ X₀ ×_{S₀} S` over `S`. -/
 def IsCartesianBaseChange {X S X₀ S₀ : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ)
     (α : FamilyOfCycles f r) (f₀ : X₀ ⟶ S₀) [LocallyOfFiniteType f₀] (h : S ⟶ S₀)
-    (e : X ≅ pullback f₀ h) (hc : e.hom ≫ pullback.snd f₀ h = f) (α₀ : FamilyOfCycles f₀ r) :
+    (e : X ≅ Limits.pullback f₀ h) (hc : e.hom ≫ pullback.snd f₀ h = f) (α₀ : FamilyOfCycles f₀ r) :
     Prop :=
   α = fun s => fiberCycleRestrict (pullback.snd f₀ h) f e.hom hc s r (baseChangeFamily f₀ h r α₀ s)
 
@@ -103,9 +103,9 @@ type morphism `f₀ : X₀ ⟶ S₀` of Noetherian schemes and a relative `r`-cy
 `α₀ ∈ z(X₀/S₀, r)` whose base change along `S ⟶ S₀` is the given family. -/
 def ComesFromNoetherianBase {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (r : ℕ)
     (α : FamilyOfCycles f r) : Prop :=
-  ∃ (X₀ S₀ : Scheme.{u}) (_ : IsNoetherian X₀) (hS₀ : IsNoetherian S₀) (f₀ : X₀ ⟶ S₀)
+  ∃ (X₀ S₀ : Scheme.{u}) (_ : AlgebraicGeometry.IsNoetherian X₀) (hS₀ : AlgebraicGeometry.IsNoetherian S₀) (f₀ : X₀ ⟶ S₀)
       (hft₀ : LocallyOfFiniteType f₀) (_ : QuasiCompact f₀) (h : S ⟶ S₀)
-      (e : X ≅ pullback f₀ h) (hc : e.hom ≫ pullback.snd f₀ h = f),
+      (e : X ≅ Limits.pullback f₀ h) (hc : e.hom ≫ pullback.snd f₀ h = f),
     letI := hS₀
     letI := hft₀
     ∃ α₀ ∈ relativeCycles f₀ r, IsCartesianBaseChange f r α f₀ h e hc α₀
@@ -116,7 +116,7 @@ completely decomposed, proper and of finite presentation and whose base change `
 the image of the cycle class homomorphism of Tag 0H6V on `X ×_S S' / S'`. -/
 def HasCompletelyDecomposedCycleClassCover {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFinitePresentation f] [QuasiCompact f] (r : ℕ) (α : FamilyOfCycles f r) : Prop :=
-  ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsCompletelyDecomposed g ∧ IsProper g ∧
+  ∃ (S' : Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsCompletelyDecomposed g ∧ IsProper g ∧
     LocallyOfFinitePresentation g ∧ QuasiCompact g ∧ PullbackInCycleClassImage f r α g
 
 /-! ### Membership in the image of the cycle class map under base change -/
@@ -141,7 +141,7 @@ along the base change `S ×_{S₀} T' ⟶ S` of `p`. -/
 theorem pullbackInCycleClassImage_of_isCartesianBaseChange {X S X₀ S₀ T' : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] (r : ℕ) (α : FamilyOfCycles f r)
     (f₀ : X₀ ⟶ S₀) [LocallyOfFinitePresentation f₀] [QuasiCompact f₀] (h : S ⟶ S₀)
-    (e : X ≅ pullback f₀ h) (hc : e.hom ≫ pullback.snd f₀ h = f) (α₀ : FamilyOfCycles f₀ r)
+    (e : X ≅ Limits.pullback f₀ h) (hc : e.hom ≫ pullback.snd f₀ h = f) (α₀ : FamilyOfCycles f₀ r)
     (hbase : IsCartesianBaseChange f r α f₀ h e hc α₀) (p : T' ⟶ S₀)
     (hp : PullbackInCycleClassImage f₀ r α₀ p) :
     PullbackInCycleClassImage f r α (pullback.snd p h) := by
@@ -167,8 +167,8 @@ theorem hasCompletelyDecomposedCycleClassCover_of_comesFromNoetherianBase {X S :
   obtain ⟨X₀, S₀, _, _, f₀, _, _, h, e, hc, α₀, hα₀, hbase⟩ := h1
   obtain ⟨S₀', q, hq, himg, hqcd⟩ :=
     exists_isProper_isCompletelyDecomposed_pullbackInCycleClassImage_of_isRelativeCycle f₀ r hα₀
-  have : IsNoetherian S₀' := isNoetherian_of_locallyOfFiniteType q
-  exact ⟨pullback q h, pullback.snd q h, isCompletelyDecomposed_pullback q h hqcd,
+  have : AlgebraicGeometry.IsNoetherian S₀' := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType q
+  exact ⟨Limits.pullback q h, pullback.snd q h, AlgebraicGeometry.isCompletelyDecomposed_pullback q h hqcd,
     inferInstance, inferInstance, inferInstance,
     pullbackInCycleClassImage_of_isCartesianBaseChange f r α f₀ h e hc α₀ hbase q himg⟩
 
@@ -179,15 +179,15 @@ theorem hasCompletelyDecomposedCycleClassCover_of_comesFromNoetherianBase {X S :
 morphism `f₀ : X₀ ⟶ S₀`, and if a relative `r`-cycle `α₀` on `X₀/S₀` base changes to `α` read
 through these isomorphisms, then `α` comes from a Noetherian base. -/
 theorem comesFromNoetherianBase_of_baseChangeFamily_eq {X S S₀ X₀ Y : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (r : ℕ) (α : FamilyOfCycles f r) [IsNoetherian S₀] (f₀ : X₀ ⟶ S₀)
+    [LocallyOfFiniteType f] (r : ℕ) (α : FamilyOfCycles f r) [AlgebraicGeometry.IsNoetherian S₀] (f₀ : X₀ ⟶ S₀)
     [LocallyOfFiniteType f₀] [QuasiCompact f₀] (h : S ⟶ S₀) (p : Y ⟶ S) [LocallyOfFiniteType p]
-    (eX : X ≅ Y) (heX : eX.hom ≫ p = f) (E : pullback f₀ h ⟶ Y) [IsIso E]
+    (eX : X ≅ Y) (heX : eX.hom ≫ p = f) (E : Limits.pullback f₀ h ⟶ Y) [IsIso E]
     (hE : E ≫ p = pullback.snd f₀ h) (α₀ : FamilyOfCycles f₀ r) (hα₀ : α₀ ∈ relativeCycles f₀ r)
     (hbase : baseChangeFamily f₀ h r α₀ = fun s => fiberCycleRestrict p (pullback.snd f₀ h) E hE
       s r (fiberCycleRestrict f p eX.inv (by rw [← heX, Iso.inv_hom_id_assoc]) s r (α s))) :
     ComesFromNoetherianBase f r α := by
-  have : IsNoetherian X₀ := isNoetherian_of_locallyOfFiniteType f₀
-  let e : X ≅ pullback f₀ h := eX ≪≫ (asIso E).symm
+  have : AlgebraicGeometry.IsNoetherian X₀ := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f₀
+  let e : X ≅ Limits.pullback f₀ h := eX ≪≫ (asIso E).symm
   have hc : e.hom ≫ pullback.snd f₀ h = f := by
     simp only [e, Iso.trans_hom, Iso.symm_hom, asIso_inv, Category.assoc]
     rw [← hE, IsIso.inv_hom_id_assoc, heX]
@@ -214,19 +214,19 @@ theorem comesFromNoetherianBase_of_hasCompletelyDecomposedCycleClassCover {X S :
     [QuasiCompact f] [QuasiSeparated f] (r : ℕ) (α : FamilyOfCycles f r)
     (h2 : HasCompletelyDecomposedCycleClassCover f r α) : ComesFromNoetherianBase f r α := by
   obtain ⟨S', g, hcd, hprop, hlfp, -, hPB⟩ := h2
-  obtain ⟨I, _, _, _, F, c, haff, hlft, hqcF, ⟨hc⟩⟩ := S.exists_isLimit_affine_locallyOfFiniteType
+  obtain ⟨I, _, _, _, F, c, haff, hlft, hqcF, ⟨hc⟩⟩ := (AlgebraicGeometry.Scheme.exists_isLimit_affine_locallyOfFiniteType S)
   have : ∀ {i j : Iᵒᵈ} (v : i ⟶ j), IsAffineHom (F.map v) := haff
-  have : ∀ i, IsNoetherian (F.obj i) := fun i =>
+  have : ∀ i, AlgebraicGeometry.IsNoetherian (F.obj i) := fun i =>
     have := hlft i
     have := hqcF i
-    isNoetherian_of_locallyOfFiniteType_terminal_from (F.obj i)
+    AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType_terminal_from (F.obj i)
   let C : Cone F := Cone.mk S c
   obtain ⟨i₀, Y, p, a, hp, hpb⟩ :=
-    LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall F C hc f
+    AlgebraicGeometry.LimitDescent.exists_isPullback_of_finitePresentation_of_essentiallySmall F C hc f
       ⟨inferInstance, inferInstance, inferInstance⟩
   have : LocallyOfFinitePresentation p := hp.1
   have : QuasiCompact p := hp.2.1
-  let eX : X ≅ pullback p (C.π.app i₀) := hpb.isoPullback
+  let eX : X ≅ Limits.pullback p (C.π.app i₀) := hpb.isoPullback
   have heX : eX.hom ≫ pullback.snd p (C.π.app i₀) = f := hpb.isoPullback_hom_snd
   have heX' : eX.inv ≫ f = pullback.snd p (C.π.app i₀) := by rw [← heX, Iso.inv_hom_id_assoc]
   let α' : FamilyOfCycles (pullback.snd p (C.π.app i₀)) r := fun s =>

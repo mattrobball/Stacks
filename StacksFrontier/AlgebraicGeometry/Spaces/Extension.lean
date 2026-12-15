@@ -59,19 +59,21 @@ separately: the tag of this file is on part (3).
 * [Stacks Project, Tag 03I4](https://stacks.math.columbia.edu/tag/03I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w w'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `CategoryTheory.Over.map f` preserves all connected limits: it does so after composing with
 the forgetful functor to the base, which reflects them. -/
 private theorem overMap_preservesConnectedLimits
     {C : Type u} [Category.{v} C] {X Y : C} (f : X ⟶ Y)
-    {K : Type w} [Category.{w'} K] [IsConnected K] :
+    {K : Type w} [Category.{w'} K] [CategoryTheory.IsConnected K] :
     PreservesLimitsOfShape K (Over.map f) := by
   have _ : PreservesLimitsOfShape K ((Over.map f) ⋙ Over.forget Y) := by
     rw [Over.mapForget_eq]
@@ -86,10 +88,10 @@ In particular it preserves fibre products, which is what every base-change argum
 lower-shriek extension of Stacks 03I5 part (2) rests on. -/
 theorem relocalizePresheaf_preservesConnectedLimits
     {C : Type u} [Category.{v} C] {V U : C} (g : V ⟶ U)
-    {K : Type w} [Category.{w'} K] [IsConnected K] :
-    PreservesLimitsOfShape K (OverShriek.relocalizePresheafFunctor g) := by
-  let E₁ := OverShriek.presheafEquivalence (U := V)
-  let E₂ := OverShriek.presheafEquivalence (U := U)
+    {K : Type w} [Category.{w'} K] [CategoryTheory.IsConnected K] :
+    PreservesLimitsOfShape K (CategoryTheory.OverShriek.relocalizePresheafFunctor g) := by
+  let E₁ := CategoryTheory.OverShriek.presheafEquivalence (U := V)
+  let E₂ := CategoryTheory.OverShriek.presheafEquivalence (U := U)
   let M := Over.map (yoneda.map g)
   have _ : PreservesLimitsOfShape K E₁.functor := inferInstance
   have _ : PreservesLimitsOfShape K E₂.inverse := inferInstance
@@ -111,13 +113,13 @@ private noncomputable def relocalizeSheafModel
     Sheaf (B.topology.over S) (Type u) ⥤
       Sheaf (B.topology.over S') (Type u) := by
   let J := B.topology.over S
-  let P := OverShriek.relocalizePresheafFunctor g
+  let P := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   refine ObjectProperty.lift _ (sheafToPresheaf J (Type u) ⋙ P) ?_
   intro F
-  have hIso : IsIso (OverShriek.relocalizeOfRestricted g (adj.unit.app F).hom) :=
+  have hIso : IsIso (CategoryTheory.OverShriek.relocalizeOfRestricted g (adj.unit.app F).hom) :=
     isIso_relocalizeOfRestricted B S S' g adj F
   let e : P.obj F.obj ≅ (L.obj F).obj :=
-    asIso (OverShriek.relocalizeOfRestricted g (adj.unit.app F).hom)
+    asIso (CategoryTheory.OverShriek.relocalizeOfRestricted g (adj.unit.app F).hom)
   exact (Presheaf.isSheaf_of_iso_iff e).2 (L.obj F).property
 
 /-- Any left adjoint of restriction along `CategoryTheory.Over.map g` is isomorphic to
@@ -131,21 +133,21 @@ private noncomputable def relocalizeSheafModelIso
       (Type u) (B.topology.over S) (B.topology.over S')) :
     relocalizeSheafModel B S S' g adj ≅ L := by
   let β (F : Sheaf (B.topology.over S) (Type u)) :
-      F.obj ⟶ (OverShriek.relocalizeRestrict g).obj ((L.obj F).obj) := (adj.unit.app F).hom
+      F.obj ⟶ (CategoryTheory.OverShriek.relocalizeRestrict g).obj ((L.obj F).obj) := (adj.unit.app F).hom
   refine NatIso.ofComponents (fun F => ?_) ?_
-  · have hα : IsIso (OverShriek.relocalizeOfRestricted g (β F)) :=
+  · have hα : IsIso (CategoryTheory.OverShriek.relocalizeOfRestricted g (β F)) :=
       isIso_relocalizeOfRestricted B S S' g adj F
     exact ObjectProperty.isoMk _ (@asIso _ _ _ _ _ hα)
   · intro F F' f
     apply Sheaf.hom_ext
     dsimp [relocalizeSheafModel, ObjectProperty.isoMk]
-    let A := OverShriek.relocalizeAdjunction g
+    let A := CategoryTheory.OverShriek.relocalizeAdjunction g
     apply (A.homEquiv F.obj (L.obj F').obj).injective
     rw [A.homEquiv_naturality_left, A.homEquiv_naturality_right]
-    change _ ≫ OverShriek.relocalizeToRestricted g (OverShriek.relocalizeOfRestricted g (β F')) =
-      OverShriek.relocalizeToRestricted g (OverShriek.relocalizeOfRestricted g (β F)) ≫ _
-    rw [OverShriek.relocalizeToRestricted_relocalizeOfRestricted,
-      OverShriek.relocalizeToRestricted_relocalizeOfRestricted]
+    change _ ≫ CategoryTheory.OverShriek.relocalizeToRestricted g (CategoryTheory.OverShriek.relocalizeOfRestricted g (β F')) =
+      CategoryTheory.OverShriek.relocalizeToRestricted g (CategoryTheory.OverShriek.relocalizeOfRestricted g (β F)) ≫ _
+    rw [CategoryTheory.OverShriek.relocalizeToRestricted_relocalizeOfRestricted,
+      CategoryTheory.OverShriek.relocalizeToRestricted_relocalizeOfRestricted]
     exact congrArg (fun k => k.hom) (adj.unit.naturality f)
 
 /-- The component at `X` of the inverse of `AlgebraicGeometry.relocalizeSheafModelIso`, as an
@@ -157,7 +159,7 @@ private noncomputable def extendedPresheafIso
     (adj : L ⊣ (Over.map g).sheafPushforwardContinuous
       (Type u) (B.topology.over S) (B.topology.over S'))
     (X : Sheaf (B.topology.over S) (Type u)) :
-    (L.obj X).obj ≅ (OverShriek.relocalizePresheafFunctor g).obj X.obj := by
+    (L.obj X).obj ≅ (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X.obj := by
   simpa [relocalizeSheafModel] using
     (asIso ((relocalizeSheafModelIso B S S' g adj).app X).inv.hom)
 
@@ -170,7 +172,7 @@ private theorem extendedPresheafIso_naturality
       (Type u) (B.topology.over S) (B.topology.over S'))
     {X Y : Sheaf (B.topology.over S) (Type u)} (q : X ⟶ Y) :
     (extendedPresheafIso B S S' g adj X).hom ≫
-        (OverShriek.relocalizePresheafFunctor g).map q.hom =
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map q.hom =
       (L.map q).hom ≫ (extendedPresheafIso B S S' g adj Y).hom :=
   (congrArg (fun f => f.hom) ((relocalizeSheafModelIso B S S' g adj).inv.naturality q)).symm
 
@@ -186,7 +188,7 @@ private theorem relocalizeSheafModel_preservesConnectedLimits
   let R := relocalizeSheafModel B S S' g adj
   let J := B.topology.over S
   let J' := B.topology.over S'
-  let P := OverShriek.relocalizePresheafFunctor g
+  let P := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   have _ : PreservesLimitsOfShape WalkingCospan (sheafToPresheaf J (Type u)) := inferInstance
   have _ : PreservesLimitsOfShape WalkingCospan P :=
     relocalizePresheaf_preservesConnectedLimits g
@@ -229,7 +231,7 @@ it, which is the same thing as a morphism `W ⟶ U` over `S'`. -/
 noncomputable def relocalizedYonedaRepresentableBy
     (B : BigFppfSite.{u}) (S S' : B.Schemes) (g : S ⟶ S')
     (U : BigFppfOver B (B.inclusion.obj S) S.property) :
-    ((OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U)).RepresentableBy
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U)).RepresentableBy
       (Over.mk (U.hom ≫ g)) := by
   refine ⟨?_, ?_⟩
   · intro W
@@ -274,7 +276,7 @@ extension of the representable presheaf of a scheme `U` over `S` is the represen
 noncomputable def relocalizedYonedaIso
     (B : BigFppfSite.{u}) (S S' : B.Schemes) (g : S ⟶ S')
     (U : BigFppfOver B (B.inclusion.obj S) S.property) :
-    (OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U) ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj (yoneda.obj U) ≅
       yoneda.obj ((Over.map g).obj U) :=
   (Functor.representableByEquiv (relocalizedYonedaRepresentableBy B S S' g U)).symm
 
@@ -282,7 +284,7 @@ noncomputable def relocalizedYonedaIso
 theorem relocalizedYonedaIso_naturality
     (B : BigFppfSite.{u}) (S S' : B.Schemes) (g : S ⟶ S')
     {U V : BigFppfOver B (B.inclusion.obj S) S.property} (k : U ⟶ V) :
-    (OverShriek.relocalizePresheafFunctor g).map (yoneda.map k) ≫
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (yoneda.map k) ≫
         (relocalizedYonedaIso B S S' g V).hom =
       (relocalizedYonedaIso B S S' g U).hom ≫ yoneda.map ((Over.map g).map k) := by
   ext W x
@@ -323,7 +325,7 @@ private theorem extendedRepresentableIso_naturality
   let XV : Sheaf (B.topology.over S) (Type u) := ⟨yoneda.obj V, hV⟩
   let q : XU ⟶ XV := ObjectProperty.homMk (yoneda.map k)
   have hη : (extendedPresheafIso B S S' g adj XU).hom ≫
-      (OverShriek.relocalizePresheafFunctor g).map (yoneda.map k) =
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map (yoneda.map k) =
       (L.map q).hom ≫ (extendedPresheafIso B S S' g adj XV).hom :=
     extendedPresheafIso_naturality B S S' g adj q
   have hγ := relocalizedYonedaIso_naturality B S S' g k
@@ -361,8 +363,8 @@ private theorem extendedSection_factorization
   let η := relocalizeSheafModelIso B S S' g adj
   let h := e ≫ (η.app X).inv.hom
   let x := yonedaEquiv h
-  change (OverShriek.fiber (𝟙 (yoneda.obj S'))
-      (OverShriek.presheafToYoneda F ≫ yoneda.map g)).obj (Opposite.op V) at x
+  change (CategoryTheory.OverShriek.fiber (𝟙 (yoneda.obj S'))
+      (CategoryTheory.OverShriek.presheafToYoneda F ≫ yoneda.map g)).obj (Opposite.op V) at x
   have hx : yonedaEquiv h = x := rfl
   rcases x with ⟨⟨ψ, s⟩, hψ⟩
   have hxval := congrArg Subtype.val hx
@@ -431,11 +433,11 @@ isomorphisms.
 
 This is not registered as a global instance: it is made a local instance in each module that
 needs it, as here. -/
-theorem etale_scheme_respectsIso : MorphismProperty.RespectsIso (@Etale.{u}) :=
+theorem etale_scheme_respectsIso : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u}) :=
   MorphismProperty.RespectsIso.mk _ (fun e f hf => by
-    have _ : Etale f := hf
+    have _ : AlgebraicGeometry.Etale f := hf
     infer_instance) (fun e f hf => by
-    have _ : Etale f := hf
+    have _ : AlgebraicGeometry.Etale f := hf
     infer_instance)
 
 attribute [local instance] etale_scheme_respectsIso
@@ -453,7 +455,7 @@ private theorem extended_presheaf_property
       Sheaf (B.topology.over S') (Type u)}
     (adj : L ⊣ (Over.map g).sheafPushforwardContinuous
       (Type u) (B.topology.over S) (B.topology.over S'))
-    (Q : MorphismProperty Scheme.{u}) [Q.RespectsIso]
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.RespectsIso]
     (F : (BigFppfOver B (B.inclusion.obj S) S.property)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (B.topology.over S) F)
     (U : BigFppfOver B (B.inclusion.obj S) S.property)
@@ -580,11 +582,11 @@ theorem isAlgebraicSpace_extend
     obtain ⟨V₀, eV, e₀, he⟩ := extendedSection_factorization B S S' g adj F hF.isSheaf V e
     have he₀ : yoneda.relativelyRepresentable e₀ :=
       Functor.relativelyRepresentable.of_diag hF.diagonal_representable e₀
-    have hprop : (MorphismProperty.inverseImage (⊤ : MorphismProperty Scheme.{u})
+    have hprop : (MorphismProperty.inverseImage (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B (B.inclusion.obj S) S.property)).presheaf e₀ :=
       ⟨he₀, fun _ _ _ _ _ _ => trivial⟩
     have hext := extended_presheaf_property B S S' g adj
-      (⊤ : MorphismProperty Scheme.{u}) F hF.isSheaf V₀
+      (⊤ : MorphismProperty AlgebraicGeometry.Scheme.{u}) F hF.isSheaf V₀
       (bigFppfOver_isSheaf_yoneda B S S.property V₀) e₀ hprop
     rw [he]
     exact MorphismProperty.RespectsIso.precomp yoneda.relativelyRepresentable
@@ -597,10 +599,11 @@ theorem isAlgebraicSpace_extend
       α.inv ≫ (L.map (ObjectProperty.homMk q : U₀ ⟶ FF)).hom
     exact ⟨(Over.map g).obj U, f,
       extended_presheaf_property B S S' g adj
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) F hF.isSheaf U hU q hqSurj,
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F hF.isSheaf U hU q hqSurj,
       extended_presheaf_property B S S' g adj
-        (@Etale.{u} : MorphismProperty Scheme.{u}) F hF.isSheaf U hU q hqEtale⟩
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) F hF.isSheaf U hU q hqEtale⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

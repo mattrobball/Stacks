@@ -35,14 +35,14 @@ This file therefore only records which declarations carry the source's statement
 * [Stacks Project, Tag 09LC](https://stacks.math.columbia.edu/tag/09LC)
 -/
 
-add_to_stacks 09LC "composition" DifferentialGradedModule.dgCategory
-add_to_stacks 09LC "composition" DifferentialGradedModule.homogeneousMapComp
-add_to_stacks 09LC "composition" DGCategory.comp_add_left
-add_to_stacks 09LC "composition" DGCategory.comp_add_right
-add_to_stacks 09LC "composition" DGCategory.comp_smul_left
-add_to_stacks 09LC "composition" DGCategory.comp_smul_right
-add_to_stacks 09LC "composition" DGCategory.leibniz
-add_to_stacks 09LC "composition" DGCategory.assoc
-add_to_stacks 09LC "composition" DGCategory.id_comp
-add_to_stacks 09LC "composition" DGCategory.comp_id
-add_to_stacks 09LC "composition" DGCategory.d_id
+add_to_stacks 09LC "composition" Stacks.DifferentialGradedModule.dgCategory
+add_to_stacks 09LC "composition" Stacks.DifferentialGradedModule.homogeneousMapComp
+add_to_stacks 09LC "composition" Stacks.DGCategory.comp_add_left
+add_to_stacks 09LC "composition" Stacks.DGCategory.comp_add_right
+add_to_stacks 09LC "composition" Stacks.DGCategory.comp_smul_left
+add_to_stacks 09LC "composition" Stacks.DGCategory.comp_smul_right
+add_to_stacks 09LC "composition" Stacks.DGCategory.leibniz
+add_to_stacks 09LC "composition" Stacks.DGCategory.assoc
+add_to_stacks 09LC "composition" Stacks.DGCategory.id_comp
+add_to_stacks 09LC "composition" Stacks.DGCategory.comp_id
+add_to_stacks 09LC "composition" Stacks.DGCategory.d_id

@@ -32,59 +32,59 @@ open CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
 
-open ProjectiveQuot ProjectiveQuotOverSpace
+open _root_.Stacks.AlgebraicGeometry.ProjectiveQuot _root_.Stacks.AlgebraicGeometry.ProjectiveQuotOverSpace
 
 universe u
 
-variable {B : BigFppfSite.{u}} (n : ℕ) (U : BigFppfOver B integerBase B.contains_integerBase)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} (n : ℕ) (U : Stacks.AlgebraicGeometry.BigFppfOver B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase)
 
-local notation "𝒯" => BigFppfOver.toScheme B integerBase B.contains_integerBase
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
 
 /-- The structure morphism `ℙⁿ_U ⟶ U`, as a morphism of algebraic spaces. -/
-abbrev projectiveSpaceMap : schemeSpace (projectiveSite B n U) ⟶ schemeSpace U :=
-  schemeSpaceMap (projectiveSiteStructure B n U)
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceMap : Stacks.AlgebraicGeometry.schemeSpace (projectiveSite B n U) ⟶ Stacks.AlgebraicGeometry.schemeSpace U :=
+  Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteStructure B n U)
 
 /-- The structure morphism `ℙⁿ_U ⟶ U` is of finite presentation. -/
-theorem isFinitePresentation_projectiveSpaceMap :
-    Space.IsFinitePresentation B integerBase B.contains_integerBase
-      (projectiveSpaceMap n U).hom :=
-  Space.isFinitePresentation_yoneda_map B integerBase B.contains_integerBase _
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.isFinitePresentation_projectiveSpaceMap :
+    Stacks.AlgebraicGeometry.Space.IsFinitePresentation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
+      (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceMap n U).hom :=
+  Stacks.AlgebraicGeometry.Space.isFinitePresentation_yoneda_map B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase _
     (finitePresentation_projectiveSpaceOver n _)
 
 /-- **The Quot situation of `𝒪_{ℙⁿ_U}/ℙⁿ_U/U`.** -/
-abbrev projectiveSpaceQuotSituation : Space.QuotSituation B integerBase B.contains_integerBase :=
-  Space.structureSheafQuotSituation (projectiveSpaceMap n U)
-    (isFinitePresentation_projectiveSpaceMap n U)
+abbrev _root_.Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceQuotSituation : Stacks.AlgebraicGeometry.Space.QuotSituation B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase :=
+  Stacks.AlgebraicGeometry.Space.structureSheafQuotSituation (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceMap n U)
+    (Stacks.AlgebraicGeometry.C1590Private.isFinitePresentation_projectiveSpaceMap n U)
 
 /-- **The projective frame `ℙⁿ_U = U × ℙⁿ_ℤ`.** -/
-def projectiveSpaceFrame : ProjectiveFrame B n (projectiveSpaceQuotSituation n U) where
-  toProjective := schemeSpaceMap (projectiveSiteMap B n (toSiteBase B U))
+def _root_.Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame : ProjectiveFrame B n (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceQuotSituation n U) where
+  toProjective := Stacks.AlgebraicGeometry.schemeSpaceMap (projectiveSiteMap B n (toSiteBase B U))
   isPullback := by
     have h := isPullback_projectiveSiteSpace (B := B) (n := n) (r := 0) U
-    rwa [show schemeSpaceMap (toSiteBase B U) = toBaseSpace (schemeSpace U) from
+    rwa [show Stacks.AlgebraicGeometry.schemeSpaceMap (toSiteBase B U) = toBaseSpace (Stacks.AlgebraicGeometry.schemeSpace U) from
       Subsingleton.elim _ _] at h
 
 /-- **The reading of `𝒪_{ℙⁿ_U}` on `ℙⁿ_T` is `𝒪_{ℙⁿ_T}`.** -/
-theorem hasUnitReading_projectiveSpaceFrame : HasUnitReading (projectiveSpaceFrame n U) := by
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.hasUnitReading_projectiveSpaceFrame : Stacks.AlgebraicGeometry.C1590Private.HasUnitReading (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame n U) := by
   intro T
-  let D := projectiveSpaceQuotSituation n U
+  let D := Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceQuotSituation n U
   let W := projectiveSite B n T.left
-  let φ := @Iso.hom _ _ (schemeSpace W : AlgebraicSpaces B integerBase B.contains_integerBase) _
-    (spaceIso (projectiveSpaceFrame n U) T)
-  have e₁ := (Space.modulePullback B integerBase B.contains_integerBase φ).mapIso
-    (Space.modulePullbackUnitIso B integerBase B.contains_integerBase (D.sourceProjection T)) ≪≫
-    Space.modulePullbackUnitIso B integerBase B.contains_integerBase φ ≪≫
-    (Space.representedAssociatedModuleObjUnitIso B integerBase B.contains_integerBase W
-      (isAlgebraicSpace_yoneda B integerBase B.contains_integerBase W)).symm
-  exact ⟨(_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  let φ := @Iso.hom _ _ (Stacks.AlgebraicGeometry.schemeSpace W : Stacks.AlgebraicGeometry.AlgebraicSpaces B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase) _
+    (spaceIso (Stacks.AlgebraicGeometry.C1590Private.projectiveSpaceFrame n U) T)
+  have e₁ := (Stacks.AlgebraicGeometry.Space.modulePullback B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase φ).mapIso
+    (Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase (D.sourceProjection T)) ≪≫
+    Stacks.AlgebraicGeometry.Space.modulePullbackUnitIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase φ ≪≫
+    (Stacks.AlgebraicGeometry.Space.representedAssociatedModuleObjUnitIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase W
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase W)).symm
+  exact ⟨(Stacks.AlgebraicGeometry.SmallEtale.restrictModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
       ((𝒯).obj W) W.left.property).mapIso
-      ((Space.representedSmallEtaleModuleEquivalence B integerBase B.contains_integerBase
+      ((Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase
         W).inverse.mapIso e₁) ≪≫
-    Space.representedZariskiModuleQuasicoherentSchemeIso B integerBase B.contains_integerBase W
+    Stacks.AlgebraicGeometry.Space.representedZariskiModuleQuasicoherentSchemeIso B Stacks.AlgebraicGeometry.integerBase B.contains_integerBase W
       ⟨SheafOfModules.unit _,
         Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit _⟩ ≪≫
     (coproductUniqueIso fun _ : Fin 1 =>
-      Scheme.unitModule (projectiveSpaceOver n ((𝒯).obj T.left))).symm⟩
+      Stacks.AlgebraicGeometry.Scheme.unitModule (Stacks.AlgebraicGeometry.projectiveSpaceOver n ((𝒯).obj T.left))).symm⟩
 
 end AlgebraicGeometry.C1590Private
 

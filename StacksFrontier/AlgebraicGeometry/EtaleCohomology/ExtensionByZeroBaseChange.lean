@@ -59,13 +59,15 @@ comparison compatible with the units and counits, not an arbitrary isomorphism.
 * [Stacks Project, Tag 03S6](https://stacks.math.columbia.edu/tag/03S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v u₀ v₀
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The projection from the base change of an étale object of the small étale site of `X`
 along `f : Y ⟶ X` to that object: the first projection of the fibre product. -/
@@ -115,7 +117,7 @@ public noncomputable def smallEtalePostcomposeBaseChangeIso
     _ ≅ SmallEtale.inclusion B U.obj.left.obj U.obj.left.property ⋙
           (Over.map U.obj.hom ⋙ Over.pullback f) :=
         Functor.isoWhiskerLeft _
-          (overPullbackBaseChangeIso (pullback.snd U.obj.hom f)
+          (CategoryTheory.overPullbackBaseChangeIso (pullback.snd U.obj.hom f)
             (pullback.fst U.obj.hom f) f U.obj.hom
             (IsPullback.of_hasPullback U.obj.hom f).flip).symm
     _ ≅ (SmallEtale.inclusion B U.obj.left.obj U.obj.left.property ⋙
@@ -244,3 +246,4 @@ public noncomputable def moduleExtensionByZeroBaseChangeIso
 end AlgebraicGeometry
 
 end
+end Stacks

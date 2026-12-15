@@ -106,13 +106,15 @@ the points of `N` to the relation fibre injective.
 * [Stacks Project, Tag 03JU](https://stacks.math.columbia.edu/tag/03JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Monomorphisms into a scheme étale over a field -/
 
@@ -124,10 +126,10 @@ subfamily back into an étale morphism to `Spec k`.
 
 No finiteness of the source is needed: the subfamily may be infinite. -/
 theorem etale_comp_of_mono_of_etale_to_spec_field
-    (k : Type u) [Field k] {Z V : Scheme.{u}} (h : Z ⟶ V) (hh : Mono h)
-    (e : V ⟶ Spec (.of k)) (he : Etale e) : Etale (h ≫ e) := by
+    (k : Type u) [Field k] {Z V : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ V) (hh : Mono h)
+    (e : V ⟶ AlgebraicGeometry.Spec (.of k)) (he : AlgebraicGeometry.Etale e) : AlgebraicGeometry.Etale (h ≫ e) := by
   have _ : Mono h := hh
-  have _ : Etale e := he
+  have _ : AlgebraicGeometry.Etale e := he
   obtain ⟨I, K, hK, hAlg, hFin, hSep, eV, heV⟩ :=
     (etale_iff_iso_coproduct_spectra_finite_separable k e).mp inferInstance
   let _ (i : I) : Field (K i) := hK i
@@ -139,19 +141,19 @@ theorem etale_comp_of_mono_of_etale_to_spec_field
   refine (etale_iff_iso_coproduct_spectra_finite_separable k (h ≫ e)).mpr
     ⟨↥J, fun j ↦ K j.val, fun j ↦ hK j.val, fun j ↦ hAlg j.val, fun j ↦ hFin j.val,
       fun j ↦ hSep j.val, eZ, ?_⟩
-  have hdesc : Sigma.desc (fun j : J ↦ Sigma.ι (fun i ↦ Spec (.of (K i))) j.val) ≫
-      Sigma.desc (fun i ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
-      Sigma.desc (fun j : J ↦ Spec.map (CommRingCat.ofHom (algebraMap k (K j.val)))) := by
+  have hdesc : Limits.Sigma.desc (fun j : J ↦ Sigma.ι (fun i ↦ AlgebraicGeometry.Spec (.of (K i))) j.val) ≫
+      Limits.Sigma.desc (fun i ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K i)))) =
+      Limits.Sigma.desc (fun j : J ↦ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (K j.val)))) := by
     ext j
     simp
   rw [← hdesc, ← Category.assoc, heZ, Category.assoc, heV]
 
 /-- **A morphism out of a scheme with finitely many points is quasi-compact.** Every subset of
 a finite topological space is compact, so in particular every preimage of an affine open is. -/
-theorem quasiCompact_of_finite_source {Z Y : Scheme.{u}} (hZ : Finite Z) (f : Z ⟶ Y) :
-    QuasiCompact f := by
+theorem quasiCompact_of_finite_source {Z Y : AlgebraicGeometry.Scheme.{u}} (hZ : Finite Z) (f : Z ⟶ Y) :
+    AlgebraicGeometry.QuasiCompact f := by
   have _ : Finite Z := hZ
-  rw [quasiCompact_iff_forall_isAffineOpen]
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   intro V hV
   exact (Set.toFinite (f ⁻¹' (V : Set Y))).isCompact
 
@@ -160,11 +162,11 @@ namespace Space
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_relationFibreFieldRepresentative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_relationFibreFieldRepresentative
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -188,7 +190,7 @@ by finiteness, and the second is the first conjugated by the symmetry of the
 fibre product. -/
 @[stacks 03JU "part (2) implies part (3)"]
 theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldRepresentative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     {x : points B S hS F}
     (h : HasFiniteRelationFiberAtEveryEtaleChart B S hS F x) :
@@ -198,7 +200,7 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
   obtain ⟨a, ha⟩ := (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U φ).mp hφS x
   -- The residue-field point of the chart at the image of `a`.
   set u : (BigFppfOver.toScheme B S hS).obj U := pointsToScheme B S hS U a with hudef
-  have hu : B.Contains (Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField u))) :=
+  have hu : B.Contains (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B S hS).obj U).residueField u))) :=
     B.residueField_spec_contains U.left.property u
   have hmonoRes : Mono (((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u) :=
     inferInstance
@@ -216,7 +218,7 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
     rw [pointsToScheme_class]
     change (BigFppfOver.toScheme B S hS).map ν _ = u
     rw [hschemeν]
-    exact Scheme.fromSpecResidueField_apply _ _
+    exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   set p : FieldValuedPoint B S hS F :=
     FieldValuedPoint.map B S hS (yoneda.obj U) φ q with hpdef
   have hpx : p.class B S hS F = x := by
@@ -231,7 +233,7 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
   set h₁ : R ⟶ U := hφE.rep.fst' φ with hh1def
   set h₂ : R ⟶ U := hφE.rep.snd φ with hh2def
   have sqR : IsPullback (yoneda.map h₁) (yoneda.map h₂) φ φ := hφE.rep.isPullback' φ
-  have hh₁Et : Etale ((BigFppfOver.toScheme B S hS).map h₁) :=
+  have hh₁Et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map h₁) :=
     hφE.property φ (yoneda.map h₂) h₁ sqR.flip
   -- The two-step decomposition of the self-fibre-product of `f`.
   set A : BigFppfOver B S hS := Limits.pullback ν h₁ with hAdef
@@ -250,15 +252,15 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
     rwa [Functor.map_comp] at hsq
   have sqL : IsPullback (yoneda.map μ₁ ≫ yoneda.map α₁) (yoneda.map μ₂)
       (yoneda.map ν ≫ φ) (yoneda.map ν ≫ φ) :=
-    IsPullback.selfPullback_comp sqR sqA sqN
+    CategoryTheory.IsPullback.selfPullback_comp sqR sqA sqN
   -- Étaleness of the middle layer, and monomorphy of the two base changes of `ν`.
   have hQEbc : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
-  have hα₁Et : Etale ((BigFppfOver.toScheme B S hS).map α₁) :=
+  have hα₁Et : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map α₁) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) sqA₀.flip hh₁Et
   have hνMono : Mono ν := by
     refine (BigFppfOver.toScheme B S hS).mono_of_mono_map ?_
@@ -321,30 +323,30 @@ theorem HasFiniteRelationFiberAtEveryEtaleChart.hasEtaleQuasiCompactFieldReprese
     have hpf : Finite (points B S hS (yoneda.obj N)) := Set.finite_univ_iff.mp hunivfin
     exact Finite.of_equiv _ (pointsEquivScheme B S hS N)
   -- The first projection of the self-fibre-product is étale and quasi-compact.
-  have hsEt : Etale ((BigFppfOver.toScheme B S hS).map (μ₁ ≫ α₁)) := by
+  have hsEt : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (μ₁ ≫ α₁)) := by
     rw [Functor.map_comp]
     exact etale_comp_of_mono_of_etale_to_spec_field
       (↥(((BigFppfOver.toScheme B S hS).obj U).residueField u))
       ((BigFppfOver.toScheme B S hS).map μ₁) (mono_toScheme_map B S hS μ₁)
       ((BigFppfOver.toScheme B S hS).map α₁) hα₁Et
-  have hsQC : QuasiCompact ((BigFppfOver.toScheme B S hS).map (μ₁ ≫ α₁)) :=
+  have hsQC : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (μ₁ ≫ α₁)) :=
     quasiCompact_of_finite_source hNfinite _
   have _ : MorphismProperty.IsStableUnderBaseChange
-      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})) := .inf
+      ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})) := .inf
   have hsPre := (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-    ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (μ₁ ≫ α₁)).2 ⟨hsEt, hsQC⟩
   -- The property of being étale and quasi-compact on the site is invariant under isomorphism.
   have transfer : ∀ {X Y T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : X ≅ Y) (f : X ⟶ T)
       (g : Y ⟶ T),
       e.hom ≫ g = f → (MorphismProperty.inverseImage
-        ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+        ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (BigFppfOver.toScheme B S hS)).presheaf f → (MorphismProperty.inverseImage
-        ((@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}))
+        ((@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (BigFppfOver.toScheme B S hS)).presheaf g := by
     intro X Y T e f g hfg hf
     exact (MorphismProperty.arrow_mk_iso_iff _
@@ -376,7 +378,7 @@ hypothesis `h03JU` that the two conditional statements of
 `StacksFrontier.AlgebraicGeometry.Spaces.FiniteFibresOneChart` carry, so those statements become
 unconditional by supplying this. -/
 theorem HasFiniteRelationFiberAtEveryEtaleChart.hasMonomorphicFieldRepresentative
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     {x : points B S hS F}
     (h : HasFiniteRelationFiberAtEveryEtaleChart B S hS F x) :
@@ -390,3 +392,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

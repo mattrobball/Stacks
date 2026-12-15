@@ -75,19 +75,21 @@ identification fails.
 * [Stacks Project, Tag 0FSA](https://stacks.math.columbia.edu/tag/0FSA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u m₁ v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace GradedModule
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- The isomorphism of underlying right graded modules carried by an isomorphism of right
 differential graded modules. -/
@@ -110,7 +112,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 section Graded
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : GradedAlgebra.{t, m} (toRingCat J Osharp)} {P Q : GradedModule.{t, m, m} A}
+  {A : GradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)} {P Q : GradedModule.{t, m, m} A}
 
 /-- Degree `n` of the relative tensor product with a fixed left graded module, as a functor of
 the right graded module, carries an isomorphism to an isomorphism. -/
@@ -145,7 +147,7 @@ end Graded
 section DifferentialGraded
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {P Q : DifferentialGradedModule.{t, m, m} A}
 
 /-- **Condition (2) of Tag 0FSA transports along an isomorphism**: a right differential graded
@@ -169,7 +171,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type m)] [HasSheafify J AddCommGrpCat.{m}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] {Osharp : Sheaf J CommRingCat.{t}}
   (S : Stacks.SheafOfGradedSets.{m} J)
-  (D : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp))
+  (D : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **Conditions (1) and (2) of Tag 0FSA for a pullback of `D[S]` which is again free.** This is
 the second half of the third paragraph of the source's proof of Tag 0FSG: the source identifies
@@ -194,7 +196,7 @@ theorem isGradedFlat_isKFlat_of_iso_freeDGModule {C₁ : Type u₁} [Category.{v
     {J₁ : GrothendieckTopology C₁} [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
     [HasWeakSheafify J₁ (Type m₁)] [HasSheafify J₁ AddCommGrpCat.{m₁}]
     [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] {Osharp₁ : Sheaf J₁ CommRingCat.{t}}
-    {A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁)}
+    {A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)}
     {P : DifferentialGradedModule.{t, m₁, m₁} A₁} (S₁ : Stacks.SheafOfGradedSets.{m₁} J₁)
     (e : P ≅ freeDGModule S₁ A₁) :
     RelativeTensor.IsGradedFlat (GradedModule.ofDifferentialGraded P) ∧
@@ -210,8 +212,8 @@ theorem freeDGModule_baseChange_of_free {C₁ : Type u₁} [Category.{v₁} C₁
     {J₁ : GrothendieckTopology C₁} [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
     [HasWeakSheafify J₁ (Type m₁)] [HasSheafify J₁ AddCommGrpCat.{m₁}]
     [J₁.WEqualsLocallyBijective AddCommGrpCat.{m₁}] {Osharp₁ : Sheaf J₁ CommRingCat.{t}}
-    {u : C ⥤ C₁} {σ : (toRingCat J Osharp).obj ⟶ u.op ⋙ (toRingCat J₁ Osharp₁).obj}
-    {A₁ : DifferentialGradedAlgebra.{t, m₁} (toRingCat J₁ Osharp₁)}
+    {u : C ⥤ C₁} {σ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ u.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj}
+    {A₁ : DifferentialGradedAlgebra.{t, m₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)}
     {φ : DifferentialGradedAlgebra.SemilinearHom u σ D A₁}
     (PD : DifferentialGradedModule.PullbackData.{t, m₁, m₁, v₁, u₁, m, m, v, u} φ)
     (S₁ : Stacks.SheafOfGradedSets.{m₁} J₁)
@@ -226,3 +228,4 @@ end BaseChange
 end SheafOfModules
 
 end
+end Stacks

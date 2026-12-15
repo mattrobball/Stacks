@@ -73,13 +73,15 @@ for the `Spec ℤ` witness showing the same for a merely specialization-stable `
 * [Stacks Project, Tag 0E9I](https://stacks.math.columbia.edu/tag/0E9I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The unit as a stabilized open extension -/
 
@@ -95,19 +97,19 @@ a stalk isomorphism at each of its points by
 own restriction to `V` by `AlgebraicGeometry.isIso_unit_app_pushforward`.  No filtered colimit is
 taken: for this `T` the system of opens whose complement lies in `T` has `V` as its least
 element. -/
-public theorem isStabilizedOpenExtension_unit {X : Scheme.{u}} (T : Set X) (V : X.Opens)
+public theorem isStabilizedOpenExtension_unit {X : AlgebraicGeometry.Scheme.{u}} (T : Set X) (V : X.Opens)
     (hV : (V : Set X) = Tᶜ) (F : X.Modules)
-    (hcoh : ((Scheme.Modules.pushforward V.ι).obj
-      ((Scheme.Modules.pullback V.ι).obj F)).IsCoherent) :
+    (hcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F)))) :
     IsStabilizedOpenExtension T
-      ((Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app F) := by
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction V.ι).unit.app F) := by
   refine ⟨hcoh, fun _ => ⟨V, ?_, ?_, ?_, ?_⟩⟩
   · rw [hV, compl_compl]
   · rw [hV]
     exact fun hx hx' => hx' hx
   · exact fun y hy => isIso_stalkMap_of_isIso_stalkFunctor _ y
       (isIso_stalkFunctor_map_unit_of_mem X V F y hy)
-  · exact isIso_unit_app_pushforward V ((Scheme.Modules.pullback V.ι).obj F)
+  · exact isIso_unit_app_pushforward V ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj F)
 
 /-- **Existence of a depth-two extension for a closed subset, from one coherent pushforward.**
 (A step towards [Stacks, Tag 0EI3]; the complete statement is
@@ -128,10 +130,10 @@ absent from `AlgebraicGeometry.exists_isDepthTwoExtension` — a dualizing compl
 bound across the boundary of `T` — must re-enter.  See the implementation notes of this
 module. -/
 public theorem exists_isDepthTwoExtension_of_isCoherent_pushforward
-    (X : Scheme.{u}) [IsNoetherian X] (T : Set X) (hT : IsClosed T) (V : X.Opens)
-    (hV : (V : Set X) = Tᶜ) (F : X.Modules) [F.IsCoherent]
-    (hcoh : ((Scheme.Modules.pushforward V.ι).obj ((Scheme.Modules.pullback V.ι).obj
-      (depthOneQuotient X T hT.stableUnderSpecialization F))).IsCoherent) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (T : Set X) (hT : IsClosed T) (V : X.Opens)
+    (hV : (V : Set X) = Tᶜ) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (hcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward V.ι).obj ((AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj
+      (depthOneQuotient X T hT.stableUnderSpecialization F))))) :
     ∃ (G : X.Modules) (φ : F ⟶ G), IsDepthTwoExtension T φ :=
   exists_isDepthTwoExtension_of_isStabilizedOpenExtension X T
     hT.stableUnderSpecialization F
@@ -140,3 +142,4 @@ public theorem exists_isDepthTwoExtension_of_isCoherent_pushforward
 end AlgebraicGeometry
 
 end
+end Stacks

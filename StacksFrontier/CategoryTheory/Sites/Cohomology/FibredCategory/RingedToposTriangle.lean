@@ -69,7 +69,7 @@ def ofFSharpInverseImage (f : MorphismOfTopoi X.Topos Y.Topos)
           pushforwardRingSheaf f (Stacks.SheafOfModules.Tensor.ringSheaf X.O) from
         pullbackRingSheafMap Y.J f.pushforward a)
   fSharpInverseImage := a
-  fSharp_adjunct := Sheaf.hom_ext_sections fun _ _ ↦ rfl
+  fSharp_adjunct := CategoryTheory.Sheaf.hom_ext_sections fun _ _ ↦ rfl
 
 /-- The morphism of topoi underlying `ofFSharpInverseImage f a` is `f`. -/
 @[simp] theorem ofFSharpInverseImage_toToposHom (f : MorphismOfTopoi X.Topos Y.Topos)

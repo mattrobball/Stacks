@@ -35,25 +35,28 @@ the overlap, and the cocycle condition is proved in that generality.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-attribute [local implicit_reducible] Fiber Fiber.fiberInclusion
+attribute [local implicit_reducible] CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 variable {p : 𝒳 ⥤ 𝒞} [p.IsFibered]
 variable {U : 𝒞} {I : Type w} {V : I → 𝒞} {f : ∀ i, V i ⟶ U}
   {Vij : I → I → 𝒞} {pr₁ : ∀ i j, Vij i j ⟶ V i} {pr₂ : ∀ i j, Vij i j ⟶ V j}
-  {hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j)}
+  {hVij : ∀ i j, CategoryTheory.IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j)}
   {Vijk : I → I → I → 𝒞}
   {s₁₂ : ∀ i j k, Vijk i j k ⟶ Vij i j} {s₂₃ : ∀ i j k, Vijk i j k ⟶ Vij j k}
-  {hVijk : ∀ i j k, IsPullback (s₁₂ i j k) (s₂₃ i j k) (pr₂ i j) (pr₁ j k)}
+  {hVijk : ∀ i j k, CategoryTheory.IsPullback (s₁₂ i j k) (s₂₃ i j k) (pr₂ i j) (pr₁ j k)}
   {q₁ : ∀ i j k, Vijk i j k ⟶ V i} {q₂ : ∀ i j k, Vijk i j k ⟶ V j}
   {q₃ : ∀ i j k, Vijk i j k ⟶ V k}
   {hq₁ : ∀ i j k, q₁ i j k = s₁₂ i j k ≫ pr₁ i j}
@@ -90,50 +93,50 @@ lemma DescentDatum.isHomLift_id_αij (i j k : I) :
     rw [← D.cocycle i j k] at hl
     exact eq_of_isHomLift_of_isHomLift he₃ hl
   -- read off what each base morphism does to the three projections
-  have e₁q₁ : e₁ ≫ q₁ i j k = q₁ i j k := by rw [hq₁, ← Category.assoc, h₁]
-  have e₁q₂ : e₁ ≫ q₂ i j k = q₂ i j k := by rw [hq₂, ← Category.assoc, h₁]
+  have e₁q₁ : e₁ ≫ q₁ i j k = q₁ i j k := by rw [hq₁, ← CategoryTheory.Category.assoc, h₁]
+  have e₁q₂ : e₁ ≫ q₂ i j k = q₂ i j k := by rw [hq₂, ← CategoryTheory.Category.assoc, h₁]
   have e₂q₂ : e₂ ≫ q₂ i j k = q₂ i j k := by
-    rw [(hq₂ i j k).trans (hVijk i j k).w, ← Category.assoc, h₂]
-  have e₂q₃ : e₂ ≫ q₃ i j k = q₃ i j k := by rw [hq₃, ← Category.assoc, h₂]
+    rw [(hq₂ i j k).trans (hVijk i j k).w, ← CategoryTheory.Category.assoc, h₂]
+  have e₂q₃ : e₂ ≫ q₃ i j k = q₃ i j k := by rw [hq₃, ← CategoryTheory.Category.assoc, h₂]
   have e₃q₁ : e₃ ≫ q₁ i j k = q₁ i j k := by
-    rw [← D.hs₁₃₁ i j k, ← Category.assoc, h₃]
+    rw [← D.hs₁₃₁ i j k, ← CategoryTheory.Category.assoc, h₃]
   have e₃q₃ : e₃ ≫ q₃ i j k = q₃ i j k := by
-    rw [← D.hs₁₃₂ i j k, ← Category.assoc, h₃]
+    rw [← D.hs₁₃₂ i j k, ← CategoryTheory.Category.assoc, h₃]
   -- hence `e₁` fixes `q₃`, so it fixes `s₂₃` because the overlap is a genuine fibre product
   have e₁q₃ : e₁ ≫ q₃ i j k = q₃ i j k := by
     have := e₃q₃
-    rw [hcomp, Category.assoc, e₂q₃] at this
+    rw [hcomp, CategoryTheory.Category.assoc, e₂q₃] at this
     exact this
   have h₁' : e₁ ≫ s₂₃ i j k = s₂₃ i j k := by
     refine (hVij j k).hom_ext ?_ ?_
-    · rw [Category.assoc, ← (hq₂ i j k).trans (hVijk i j k).w, e₁q₂,
+    · rw [CategoryTheory.Category.assoc, ← (hq₂ i j k).trans (hVijk i j k).w, e₁q₂,
         (hq₂ i j k).trans (hVijk i j k).w]
-    · rw [Category.assoc, ← hq₃ i j k, e₁q₃, hq₃ i j k]
+    · rw [CategoryTheory.Category.assoc, ← hq₃ i j k, e₁q₃, hq₃ i j k]
   have he₁id : e₁ = 𝟙 (Vijk i j k) := by
     refine (hVijk i j k).hom_ext ?_ ?_
-    · rw [h₁, Category.id_comp]
-    · rw [h₁', Category.id_comp]
+    · rw [h₁, CategoryTheory.Category.id_comp]
+    · rw [h₁', CategoryTheory.Category.id_comp]
   -- and then `e₂ = e₃` fixes `q₁` as well, so it too is the identity
   have he₂q₁ : e₂ ≫ q₁ i j k = q₁ i j k := by
     have := e₃q₁
-    rwa [hcomp, he₁id, Category.id_comp] at this
+    rwa [hcomp, he₁id, CategoryTheory.Category.id_comp] at this
   have h₂' : e₂ ≫ s₁₂ i j k = s₁₂ i j k := by
     refine (hVij i j).hom_ext ?_ ?_
-    · rw [Category.assoc, ← hq₁ i j k, he₂q₁, hq₁ i j k]
-    · rw [Category.assoc, ← hq₂ i j k, e₂q₂, hq₂ i j k]
+    · rw [CategoryTheory.Category.assoc, ← hq₁ i j k, he₂q₁, hq₁ i j k]
+    · rw [CategoryTheory.Category.assoc, ← hq₂ i j k, e₂q₂, hq₂ i j k]
   have he₂id : e₂ = 𝟙 (Vijk i j k) := by
     refine (hVijk i j k).hom_ext ?_ ?_
-    · rw [h₂', Category.id_comp]
-    · rw [h₂, Category.id_comp]
+    · rw [h₂', CategoryTheory.Category.id_comp]
+    · rw [h₂, CategoryTheory.Category.id_comp]
   refine ⟨he₁id ▸ he₁, he₂id ▸ he₂, ?_⟩
-  have : e₃ = 𝟙 (Vijk i j k) := by rw [hcomp, he₁id, he₂id, Category.id_comp]
+  have : e₃ = 𝟙 (Vijk i j k) := by rw [hcomp, he₁id, he₂id, CategoryTheory.Category.id_comp]
   exact this ▸ he₃
 
 /-- The gluing isomorphism of a descent datum over the overlap `Vᵢ ×_U Vⱼ`, read between the chosen
 pullbacks of the two objects it compares. -/
 noncomputable def DescentDatum.glueIso (i j : I) :
-    pullbackFiber p (Fiber.mk (D.hx i)) (pr₁ i j) ≅
-      pullbackFiber p (Fiber.mk (D.hx j)) (pr₂ i j) :=
+    pullbackFiber p (CategoryTheory.Functor.Fiber.mk (D.hx i)) (pr₁ i j) ≅
+      pullbackFiber p (CategoryTheory.Functor.Fiber.mk (D.hx j)) (pr₂ i j) :=
   (D.xrij i j).fiberIsoOf (D.xrji i j) (D.φ_fibreHom i j) (D.φ_iso i j)
 
 /-- The forward direction of `CategoryTheory.Functor.DescentDatum.glueIso` is the reading of the
@@ -147,7 +150,7 @@ lemma DescentDatum.glueIso_hom (i j : I) :
 factors through it uniquely, so this is well defined and functorial in the pair. -/
 noncomputable def DescentDatum.glue {Z : 𝒞} (i j : I) (u : Z ⟶ V i) (v : Z ⟶ V j)
     (huv : u ≫ f i = v ≫ f j) :
-    pullbackFiber p (Fiber.mk (D.hx i)) u ≅ pullbackFiber p (Fiber.mk (D.hx j)) v :=
+    pullbackFiber p (CategoryTheory.Functor.Fiber.mk (D.hx i)) u ≅ pullbackFiber p (CategoryTheory.Functor.Fiber.mk (D.hx j)) v :=
   baseChangeFiberIso (D.glueIso i j) ((hVij i j).lift u v huv) u
     ((hVij i j).lift_fst u v huv) v ((hVij i j).lift_snd u v huv)
 
@@ -168,8 +171,8 @@ lemma DescentDatum.glue_baseChange {Z Z' : 𝒞} (i j : I) (u : Z ⟶ V i) (v : 
       (D.glue i j u' v' hu'v').hom := by
   rw [DescentDatum.glue, baseChangeFiberIso_hom, baseChangeFiberMor_baseChangeFiberMor,
     D.glue_eq i j (γ ≫ (hVij i j).lift u v huv)
-      (by rw [Category.assoc, (hVij i j).lift_fst, hu'])
-      (by rw [Category.assoc, (hVij i j).lift_snd, hv']) hu'v', baseChangeFiberIso_hom]
+      (by rw [CategoryTheory.Category.assoc, (hVij i j).lift_fst, hu'])
+      (by rw [CategoryTheory.Category.assoc, (hVij i j).lift_snd, hv']) hu'v', baseChangeFiberIso_hom]
 
 /-- **The cocycle condition, over the triple overlap.** The three gluing isomorphisms of a descent
 datum, transported to the triple overlap along its three projections, compose. -/
@@ -225,17 +228,17 @@ lemma DescentDatum.glue_trans {Z : 𝒞} (i j k : I) (u : Z ⟶ V i) (v : Z ⟶ 
   have hζ1 : ζ ≫ s₁₂ i j k = (hVij i j).lift u v h₁ := (hVijk i j k).lift_fst _ _ hmid
   have hζ2 : ζ ≫ s₂₃ i j k = (hVij j k).lift v w h₂ := (hVijk i j k).lift_snd _ _ hmid
   have hζq₁ : ζ ≫ q₁ i j k = u := by
-    rw [hq₁, ← Category.assoc, hζ1, (hVij i j).lift_fst]
+    rw [hq₁, ← CategoryTheory.Category.assoc, hζ1, (hVij i j).lift_fst]
   have hζq₂ : ζ ≫ q₂ i j k = v := by
-    rw [hq₂, ← Category.assoc, hζ1, (hVij i j).lift_snd]
+    rw [hq₂, ← CategoryTheory.Category.assoc, hζ1, (hVij i j).lift_snd]
   have hζq₃ : ζ ≫ q₃ i j k = w := by
-    rw [hq₃, ← Category.assoc, hζ2, (hVij j k).lift_snd]
+    rw [hq₃, ← CategoryTheory.Category.assoc, hζ2, (hVij j k).lift_snd]
   have hA : q₁ i j k ≫ f i = q₂ i j k ≫ f j := by
-    rw [hq₁, hq₂, Category.assoc, Category.assoc, (hVij i j).w]
+    rw [hq₁, hq₂, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, (hVij i j).w]
   have hB : q₂ i j k ≫ f j = q₃ i j k ≫ f k := by
-    rw [(hq₂ i j k).trans (hVijk i j k).w, hq₃, Category.assoc, Category.assoc, (hVij j k).w]
+    rw [(hq₂ i j k).trans (hVijk i j k).w, hq₃, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, (hVij j k).w]
   have hC : q₁ i j k ≫ f i = q₃ i j k ≫ f k := by
-    rw [← D.hs₁₃₁ i j k, ← D.hs₁₃₂ i j k, Category.assoc, Category.assoc, (hVij i k).w]
+    rw [← D.hs₁₃₁ i j k, ← D.hs₁₃₂ i j k, CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, (hVij i k).w]
   rw [← D.glue_baseChange i j (q₁ i j k) (q₂ i j k) hA ζ u hζq₁ v hζq₂ h₁,
     ← D.glue_baseChange j k (q₂ i j k) (q₃ i j k) hB ζ v hζq₂ w hζq₃ h₂,
     ← D.glue_baseChange i k (q₁ i j k) (q₃ i j k) hC ζ u hζq₁ w hζq₃ h₃,
@@ -250,14 +253,14 @@ lemma DescentDatum.glue_self {Z : 𝒞} (i : I) (u : Z ⟶ V i) (h : u ≫ f i =
 /-- The two gluing isomorphisms of a pair of indices are inverse to each other. -/
 lemma DescentDatum.glue_symm {Z : 𝒞} (i j : I) (u : Z ⟶ V i) (v : Z ⟶ V j)
     (h : u ≫ f i = v ≫ f j) : (D.glue j i v u h.symm).hom = (D.glue i j u v h).inv := by
-  rw [← cancel_epi (D.glue i j u v h).hom, Iso.hom_inv_id,
+  rw [← CategoryTheory.cancel_epi (D.glue i j u v h).hom, CategoryTheory.Iso.hom_inv_id,
     D.glue_trans i j i u v u h h.symm rfl, D.glue_self]
 
 /-- The gluing isomorphism over the overlap itself is the transported one at the two
 projections. -/
 lemma DescentDatum.glueIso_eq_glue (i j : I) :
     (D.glueIso i j).hom = (D.glue i j (pr₁ i j) (pr₂ i j) (hVij i j).w).hom := by
-  rw [D.glue_eq i j (𝟙 (Vij i j)) (Category.id_comp _) (Category.id_comp _) (hVij i j).w,
+  rw [D.glue_eq i j (𝟙 (Vij i j)) (CategoryTheory.Category.id_comp _) (CategoryTheory.Category.id_comp _) (hVij i j).w,
     baseChangeFiberIso_hom, baseChangeFiberMor_id]
 
 /-- Base change of a gluing isomorphism, read as a morphism between the chosen pullbacks of the
@@ -266,12 +269,13 @@ lemma DescentDatum.pullbackFiberHom_glue {Z Z' : 𝒞} (i j : I) (u : Z ⟶ V i)
     (huv : u ≫ f i = v ≫ f j) (γ : Z' ⟶ Z) (u' : Z' ⟶ V i) (hu' : γ ≫ u = u')
     (v' : Z' ⟶ V j) (hv' : γ ≫ v = v') (hu'v' : u' ≫ f i = v' ≫ f j) :
     pullbackFiberHom (D.glue i j u v huv).hom γ =
-      (pullbackFiberCompIso' (Fiber.mk (D.hx i)) u γ u' hu').hom ≫
+      (pullbackFiberCompIso' (CategoryTheory.Functor.Fiber.mk (D.hx i)) u γ u' hu').hom ≫
         (D.glue i j u' v' hu'v').hom ≫
-        (pullbackFiberCompIso' (Fiber.mk (D.hx j)) v γ v' hv').inv := by
+        (pullbackFiberCompIso' (CategoryTheory.Functor.Fiber.mk (D.hx j)) v γ v' hv').inv := by
   rw [pullbackFiberHom_eq_baseChange _ γ u' hu' v' hv', D.glue_baseChange i j u v huv γ u' hu'
     v' hv' hu'v']
 
 end Functor
 
 end CategoryTheory
+end Stacks

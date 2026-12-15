@@ -248,7 +248,7 @@ Tag 0B8L is satisfied by a proved statement.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -427,7 +427,7 @@ end Reduction
 
 section Converse
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 open Stacks.HighTwistVanishing
 open Stacks.AlgebraicGeometry
 
@@ -499,9 +499,9 @@ theorem hasHighTwistVanishing_pushforward [IsAffineHom f] (M : Y.Modules) [M.IsQ
         (e1 ≪≫ (Scheme.Modules.pushforward f).mapIso e2))
 
 /-- `𝒥 · f_* ℱ` is the direct image of the coherent module `(f⁻¹𝒥) · ℱ` on a Noetherian `Y`. -/
-private theorem exists_idealPowSmul_pushforward_eq [IsFinite f] [IsNoetherian Y]
-    (J : X.IdealSheafData) (F : Y.Modules) [F.IsQuasicoherent] [F.IsCoherent] :
-    ∃ M : Y.Modules, M.IsQuasicoherent ∧ M.IsCoherent ∧
+private theorem exists_idealPowSmul_pushforward_eq [IsFinite f] [AlgebraicGeometry.IsNoetherian Y]
+    (J : X.IdealSheafData) (F : Y.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] :
+    ∃ M : Y.Modules, M.IsQuasicoherent ∧ (Root.SheafOfModules.IsCoherent M) ∧
       (IdealPowerSmul.idealPowSmul J 1
         ((Scheme.Modules.pushforward f).obj F)).toSheafOfModules =
         (Scheme.Modules.pushforward f).obj M :=
@@ -522,9 +522,9 @@ side is a direct image on the nose — that module is coherent on the Noetherian
 of `f^* L` and Serre vanishing (clause (4) of [Stacks, Tag 0B5T]) give the vanishing upstairs, and
 `hasHighTwistVanishing_pushforward` brings it down. -/
 theorem hasHighTwistVanishing_idealSmul_pushforward {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (p : X ⟶ Spec (.of R)) [IsProper p] [IsFinite f] [IsNoetherian Y]
+    (p : X ⟶ Spec (.of R)) [IsProper p] [IsFinite f] [AlgebraicGeometry.IsNoetherian Y]
     (hL : IsAmple Y ((modulePullback f.toLRSHom.toShHom).obj L))
-    (J : X.IdealSheafData) (F : Y.Modules) [F.IsQuasicoherent] [F.IsCoherent] :
+    (J : X.IdealSheafData) (F : Y.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] :
     HasHighTwistVanishing L
       (IdealPowerSmul.idealPowSmul J 1
         ((Scheme.Modules.pushforward f).obj F)).toSheafOfModules := by
@@ -553,18 +553,18 @@ Coherence of `𝒢'` is reproved here rather than taken from
 `PushforwardIdealSubsheaf.isCoherent_idealPowSmul_pushforward`, whose `IsAffine Y` serves only to
 make `Y` Noetherian; here `Y` is Noetherian because it is proper over `R` through `f ≫ p`. -/
 theorem exists_coherent_generic_highTwist {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (p : X ⟶ Spec (.of R)) [IsProper p] [IsFinite f] [Surjective f] [IsNoetherian Y]
+    (p : X ⟶ Spec (.of R)) [IsProper p] [IsFinite f] [Surjective f] [AlgebraicGeometry.IsNoetherian Y]
     [IsLocallyNoetherian X]
     (hL : IsAmple Y ((modulePullback f.toLRSHom.toShHom).obj L))
-    (I : X.IdealSheafData) [IsIntegral I.subscheme] :
-    ∃ G : X.Modules, G.IsCoherent ∧
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme] :
+    ∃ G : X.Modules, (Root.SheafOfModules.IsCoherent G) ∧
       (∀ x : X, x ∈ I.support ↔ Nontrivial (G.presheaf.stalk x)) ∧
       Tag01YEStalkBridge.IsMaximalIdealAnnihilated G
         (I.subschemeι (genericPoint I.subscheme)) ∧
       (∀ J : X.IdealSheafData,
         I.subschemeι (genericPoint I.subscheme) ∉ J.support →
         ∃ G' : G.Submodule,
-          G'.toSheafOfModules.IsCoherent ∧
+          (Root.SheafOfModules.IsCoherent G'.toSheafOfModules) ∧
           (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
             (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
               J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
@@ -575,7 +575,7 @@ theorem exists_coherent_generic_highTwist {R : Type u} [CommRing R] [IsNoetheria
           HasHighTwistVanishing L G'.toSheafOfModules) := by
   obtain ⟨F, hFcoh, hsupp, hann⟩ :=
     FiniteSurjectiveCoherentSupport.exists_isCoherent_supp_pushforward_eq_range f I.subschemeι
-  have _ : F.IsCoherent := hFcoh
+  have _ : (Root.SheafOfModules.IsCoherent F) := hFcoh
   have _ : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   refine ⟨(Scheme.Modules.pushforward f).obj F,
     FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite f F, fun x ↦ ?_, hann,
@@ -607,10 +607,10 @@ clauses (1), (2) and the zero-module clause for this property, and the two input
 `hasIrreducibleHigherRankCriterion`. So the only thing supplied here is clause (3),
 `exists_coherent_generic_highTwist`. -/
 theorem hasHighTwistVanishing_of_isCoherent {R : Type u} [CommRing R] [IsNoetherianRing R]
-    (p : X ⟶ Spec (.of R)) [IsProper p] [IsFinite f] [Surjective f] [IsNoetherian Y]
-    [IsNoetherian X]
+    (p : X ⟶ Spec (.of R)) [IsProper p] [IsFinite f] [Surjective f] [AlgebraicGeometry.IsNoetherian Y]
+    [AlgebraicGeometry.IsNoetherian X]
     (hL : IsAmple Y ((modulePullback f.toLRSHom.toShHom).obj L)) :
-    ∀ F : X.Modules, F.IsCoherent → HasHighTwistVanishing L F :=
+    ∀ F : X.Modules, (Root.SheafOfModules.IsCoherent F) → HasHighTwistVanishing L F :=
   Stacks.HighTwistVanishing.forall_of_hgeneric X L
     (NoetherianDevissage.hasGenericStalkIdealCoproductSub X)
     (NoetherianDevissage.hasIrreducibleHigherRankCriterion X)
@@ -636,10 +636,10 @@ theorem isAmple_of_isAmple_modulePullback (R : Type u) [CommRing R] [IsNoetheria
     IsAmple X L := by
   have _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
   have _ : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
-  have _ : IsNoetherian X := ⟨⟩
+  have _ : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   have _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (f ≫ p)
   have _ : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace (f ≫ p)
-  have _ : IsNoetherian Y := ⟨⟩
+  have _ : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
   have hall := hasHighTwistVanishing_of_isCoherent f L p h
   have hvan : AlgebraicGeometry.Scheme.Modules.HasEventualTwistCohomologyVanishing L := by
     intro F hF

@@ -40,6 +40,7 @@ and the sign `(-1)^n` for `n : ℤ` is `Int.negOnePow n`.
 * [Stacks Project, Tag 09JI](https://stacks.math.columbia.edu/tag/09JI)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u v w w' w'' t
@@ -274,3 +275,4 @@ instance instPreadditive : Preadditive (DifferentialGradedModule.{u, v, w} A) wh
   comp_add _ _ _ f _ _ := Hom.ext (LinearMap.add_comp f.toFun _ _)
 
 end DifferentialGradedModule
+end Stacks

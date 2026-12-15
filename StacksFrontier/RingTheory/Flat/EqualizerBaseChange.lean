@@ -25,11 +25,13 @@ same after base change.
 * `LinearMap.bijective_liftBaseChange_of_equalizer`: the comparison statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {A A' : Type*} [CommRing A] [CommRing A'] [Algebra A A'] [Module.Flat A A']
   {N P Q : Type*} [AddCommGroup N] [Module A N] [AddCommGroup P] [Module A P]
@@ -79,7 +81,7 @@ theorem bijective_liftBaseChange_of_equalizer (i : N →ₗ[A] P) (a b : P →�
     rw [← hcomp, ← hcomp, hxy]
   · obtain ⟨z, hz⟩ := hθP.2 (i' m)
     have hz0 : (a - b).baseChange A' z = 0 := hθQ <| by
-      rw [baseChange_sub, LinearMap.sub_apply, map_sub, map_zero, ← ha, ← hb, hz, sub_eq_zero]
+      rw [LinearMap.baseChange_sub, LinearMap.sub_apply, map_sub, map_zero, ← ha, ← hb, hz, sub_eq_zero]
       exact LinearMap.congr_fun hab' m
     obtain ⟨w, rfl⟩ := (hexactA z).mp hz0
     refine ⟨w, hi' ?_⟩
@@ -140,3 +142,4 @@ theorem bijective_of_comp_liftBaseChange {A A' : Type*} [CommRing A] [CommRing A
 end LinearMap
 
 end
+end Stacks

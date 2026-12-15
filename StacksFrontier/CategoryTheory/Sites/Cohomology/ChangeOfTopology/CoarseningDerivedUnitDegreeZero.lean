@@ -69,7 +69,7 @@ form `Stacks.Cohomology.CompareTopologies.isZero_homology_derivedPushforwardCoar
 -/
 
 attribute [local instance]
-  AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
+  Stacks.AlgebraicGeometry.RingedSite.preservesFiniteColimits_pullbackTopos_coarseningHom
 
 @[expose] public noncomputable section
 
@@ -114,7 +114,7 @@ private lemma isZero_homology_singleFunctor_obj_of_ne {C : Type*} [Category C] [
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -122,7 +122,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
   [PreservesFiniteLimits f.pullbackTopos] [PreservesFiniteColimits f.pullbackTopos]
   [(pullbackOnHomotopy f).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
@@ -206,7 +206,7 @@ theorem isIso_homology_derivedUnit_app_singleFunctor_obj
       ((derivedPullbackPushforwardAdjunctionOfExact f).unit.app
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N))) := by
-  have hdeg : ∀ n : ℤ, IsIso (((Adjunction.mapHomologicalComplexAdjunction
+  have hdeg : ∀ n : ℤ, IsIso (((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).unit.app
         ((CochainComplex.singleFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N)).f n) := by
@@ -224,7 +224,7 @@ theorem isIso_homology_derivedUnit_app_singleFunctor_obj
         HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 N n hn
       exact isIso_of_isZero_of_isZero hz
         (f.pushforwardTopos.map_isZero (f.pullbackTopos.map_isZero hz)) _
-  have hu : IsIso ((Adjunction.mapHomologicalComplexAdjunction
+  have hu : IsIso ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
       f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).unit.app
         ((CochainComplex.singleFunctor
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N)) :=
@@ -240,7 +240,7 @@ theorem isIso_homology_derivedUnit_app_singleFunctor_obj
         (HomotopyCategory.quotient (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (ComplexShape.up ℤ) ⋙
             DerivedCategory.Qh).map
-          ((Adjunction.mapHomologicalComplexAdjunction
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction
             f.pullbackPushforwardAdjunctionTopos (ComplexShape.up ℤ)).unit.app
               ((CochainComplex.singleFunctor
                 (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) 0).obj N)) := rfl
@@ -374,7 +374,7 @@ In degree zero this is the ordinary unit `N ⟶ ε_*ε^*N`, invertible because `
 essential image of the fully faithful `ε_*`; in the positive degrees it is the vanishing of the
 higher direct images of `ε^*N`, which lies in `A`. -/
 theorem isIso_derivedUnit_app_singleFunctor_obj_imageOfLE
-    (S : RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
+    (S : AlgebraicGeometry.RingedSite.{u, u, u}) {J' : GrothendieckTopology S.C} (h : J' ≤ S.J)
     [HasSheafify S.J AddCommGrpCat.{u}] [S.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify J' AddCommGrpCat.{u}] [J'.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O))]
@@ -387,7 +387,7 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_imageOfLE
       ∀ F : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.O), A F →
       IsZero (Stacks.Cohomology.moduleCohomology (Stacks.SheafOfModules.Tensor.ringSheaf S.O)
         U p F))
-    (N : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h))
+    (N : SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h)))
     (hN : imageOfLE h (Stacks.SheafOfModules.Tensor.ringSheaf S.O) A N) :
     letI : (pullbackOnHomotopy (S.coarseningHom h).toRingedToposSiteHom).HasLeftDerivedFunctor
         (HomotopyCategory.quasiIso
@@ -397,7 +397,7 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_imageOfLE
     IsIso ((derivedPullbackPushforwardAdjunctionOfExact
         (S.coarseningHom h).toRingedToposSiteHom).unit.app
       ((DerivedCategory.singleFunctor
-        (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h)) 0).obj N)) := by
+        (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h))) 0).obj N)) := by
   let : (pullbackOnHomotopy (S.coarseningHom h).toRingedToposSiteHom).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (S.ofLe h).ringedTopos.O))
@@ -426,7 +426,7 @@ theorem isIso_derivedUnit_app_singleFunctor_obj_imageOfLE
     ((S.coarseningHom h).toRingedToposSiteHom.pullbackTopos.obj N) B hB
     (fun U hU ↦ hvan U hU p hp _ hAp)) ?_
   exact (DerivedCategory.homologyFunctor
-    (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf S.O).ofLE h))
+    (SheafOfModules.{u} ((CategoryTheory.Sheaf.ofLE (F := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) h)))
     (p : ℤ)).mapIso ((derivedPushforward (S.coarseningHom h).toRingedToposSiteHom).mapIso
       (Stacks.Cohomology.CohomologicalDescent.derivedPullbackSingleFunctorObjIso
         (S.coarseningHom h).toRingedToposSiteHom N))

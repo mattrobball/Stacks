@@ -87,8 +87,8 @@ variable (R : Sheaf J CommRingCat.{max u v})
 
 section Localized
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
-  _root_.SheafOfModules.monoidalClosed
+attribute [local instance] Root.SheafOfModules.monoidalCategory
+  monoidalClosed
 
 /-- **The internal-Hom bridge carries `MonoidalClosed.pre` to a conjugate of the tensor
 whiskering.** For `k : F' ⟶ F`, precomposition on the monoidal-closed internal hom becomes, on
@@ -113,9 +113,9 @@ end Localized
 
 section Reseated
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
+attribute [local instance] monoidalCategorySheafTensor
+  symmetricCategorySheafTensor
+  monoidalClosedSheafTensor
 
 variable (F G : _root_.SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf R))
 
@@ -125,8 +125,8 @@ the identification is natural in the target. This is
 `CategoryTheory.MonoidalClosed.ihomTensorIso` and its covariant naturality, packaged as one
 datum. -/
 def ihomTensorNatIso : ihom (F ⊗ G) ≅ ihom G ⋙ ihom F :=
-  (NatIso.ofComponents (fun H ↦ ihomTensorIso F G H)
-    (fun {_ _} m ↦ ihomTensorIso_naturality_right F G m)).symm
+  (NatIso.ofComponents (fun H ↦ CategoryTheory.MonoidalClosed.ihomTensorIso F G H)
+    (fun {_ _} m ↦ CategoryTheory.MonoidalClosed.ihomTensorIso_naturality_right F G m)).symm
 
 /-- **Stacks 03EO, sheaf case, internal Hom of a tensor product, as an isomorphism of
 functors.** Internal Hom out of the sheafified tensor product `F ⊗_O G` is the iterated

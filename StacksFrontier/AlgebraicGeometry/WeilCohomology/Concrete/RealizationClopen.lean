@@ -433,7 +433,7 @@ theorem traceProj_extendByZero_mul {V X : (SmoothProjectiveScheme k).FullSubcate
     rw [← traceProj_pull_of_isIso (hA := hA) (hB := hB) (hC := hC) j hX hV, map_mul (W.pull j),
       hz.1]
   · have hCn : IsNonemptyEquidimensional (clopenObj X (complOpen j) (isClopen_complOpen j)) n :=
-      ⟨hE, RelativeDimension.comp_isOpenImmersion (complι j).hom.left _ hX.relativeDimension⟩
+      ⟨hE, AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion (complι j).hom.left _ hX.relativeDimension⟩
     rw [traceProj_eq_add_of_isColimit (hA := hA) (hB := hB) (hC := hC) (isColimitCompl j) hX hV
       hCn, map_mul (W.pull j), map_mul (W.pull (complι j)), hz.1, hz.2, zero_mul, map_zero,
       add_zero]

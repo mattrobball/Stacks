@@ -34,15 +34,16 @@ of solutions are a principal homogeneous space under `E`, and under any group `G
 * [Stacks Project, Tag 08UK](https://stacks.math.columbia.edu/tag/08UK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceThickening
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening
 
 universe v u w v' u' w' t
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {X : RingedSite.{u, v, w}} {B : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {B : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -90,3 +91,4 @@ end CompatibleFirstOrderThickening
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

@@ -21,15 +21,17 @@ sheaf underlying `f_!α` is invertible as soon as, for every lift `t` of `x̄` t
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
   (x : GeometricPoint B S hS Y.obj)
 
@@ -51,3 +53,4 @@ theorem isIso_sheafFiber_toSheaf_etaleModuleShriek_map_of_lifts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

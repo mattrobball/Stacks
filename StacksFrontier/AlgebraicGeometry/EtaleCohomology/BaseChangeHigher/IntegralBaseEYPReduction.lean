@@ -70,14 +70,14 @@ comparison `Stacks.EtaleCohomology.smallEtaleBaseChangeAb` of the image square t
 
 Everything here is formal: `H` is applied objectwise and promoted to invertibility of the natural
 transformation, which the bridge lemma then transports to the abelian comparison. -/
-public theorem isIso_smallEtaleBaseChangeAb_of_setsLevel0EYP (B : BigEtaleSite.{u})
+public theorem isIso_smallEtaleBaseChangeAb_of_setsLevel0EYP (B : AlgebraicGeometry.BigEtaleSite.{u})
     (H : ∀ {X' X Y' Y : B.Scheme}
            (g' : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y),
            IsPullback (B.inclusion.map g') (B.inclusion.map f') (B.inclusion.map f)
              (B.inclusion.map g) →
            [IsIntegralHom (B.inclusion.map f)] → ∀ (h : g' ≫ f = f' ≫ g)
-           (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))),
-           IsIso ((smallEtaleBaseChangeNatTrans B g' f' f g h).app F))
+           (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (Type (u + 1))),
+           IsIso ((AlgebraicGeometry.smallEtaleBaseChangeNatTrans B g' f' f g h).app F))
     {Z Z' W W' : B.Scheme} (a : Z ⟶ W) (b : W' ⟶ W) (b' : Z' ⟶ Z) (a' : Z' ⟶ W')
     (hcomm : b' ≫ a = a' ≫ b)
     (hsq : IsPullback (B.inclusion.map b') (B.inclusion.map a') (B.inclusion.map a)
@@ -87,7 +87,7 @@ public theorem isIso_smallEtaleBaseChangeAb_of_setsLevel0EYP (B : BigEtaleSite.{
     IsIso (Stacks.EtaleCohomology.smallEtaleBaseChangeAb (B.inclusion.map b) (B.inclusion.map a)
       (B.inclusion.map a') (B.inclusion.map b') w) := by
   have := hint
-  have : ∀ F, IsIso ((smallEtaleBaseChangeNatTrans B b' a' a b hcomm).app F) :=
+  have : ∀ F, IsIso ((AlgebraicGeometry.smallEtaleBaseChangeNatTrans B b' a' a b hcomm).app F) :=
     fun F => H b' a' a b hsq hcomm F
   exact Stacks.EtaleCohomology.isIso_smallEtaleBaseChangeAb_of_isIso_smallEtaleBaseChangeNatTrans
     B a b b' a' hcomm (fun F => inferInstance) w
@@ -123,12 +123,12 @@ public theorem h0EYP_of_setsLevel0EYP
     (f'' : X'' ⟶ S'') (sq₂ : IsPullback π' f'' f' π) [IsIntegralHom π] :
     IsIso (Stacks.EtaleCohomology.smallEtaleBaseChangeAb f' π π' f'' sq₂.w) := by
   obtain ⟨B, hX', hS', hX'', hS''⟩ :
-      ∃ B : BigEtaleSite.{u},
+      ∃ B : AlgebraicGeometry.BigEtaleSite.{u},
         B.Contains X' ∧ B.Contains S' ∧ B.Contains X'' ∧ B.Contains S'' := by
     have := small_single.{u} S''
     have : Small.{u} ({X', S', X'', S''} : Set Scheme.{u}) := inferInstance
-    refine ⟨BigEtaleSite.ofSet ({X', S', X'', S''} : Set Scheme.{u}), ?_, ?_, ?_, ?_⟩ <;>
-      exact BigEtaleSite.contains_ofSet _ (by simp)
+    refine ⟨AlgebraicGeometry.BigEtaleSite.ofSet ({X', S', X'', S''} : Set Scheme.{u}), ?_, ?_, ?_, ?_⟩ <;>
+      exact AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (by simp)
   exact isIso_smallEtaleBaseChangeAb_of_setsLevel0EYP B (fun g' f' f g hsq => H B g' f' f g hsq)
     (Z := B.obj S'' hS'') (W := B.obj S' hS') (Z' := B.obj X'' hX'') (W' := B.obj X' hX')
     (ObjectProperty.homMk π) (ObjectProperty.homMk f') (ObjectProperty.homMk f'')

@@ -54,13 +54,14 @@ a versal formal object satisfies Schlessinger's condition (S1).
 * [Stacks Project, Tag 06IX](https://stacks.math.columbia.edu/tag/06IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Deformation
 
 section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w uF vF
 
@@ -139,3 +140,4 @@ add_to_stacks 06IX "(1) implies (3a)" Deformation.schlessingerConditionS1_of_ver
 end Deformation
 
 end
+end Stacks

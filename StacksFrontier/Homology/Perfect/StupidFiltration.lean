@@ -49,10 +49,11 @@ Everything lives in the namespace `StacksDraft.StupidFiltration`.
 * [Stacks Project, Tag 066R](https://stacks.math.columbia.edu/tag/066R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open HomologicalComplex ComplexShape
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.HomologicalComplex ComplexShape
 
 universe v u
 
@@ -284,3 +285,4 @@ end StacksDraft.StupidFiltration
 end
 
 end
+end Stacks

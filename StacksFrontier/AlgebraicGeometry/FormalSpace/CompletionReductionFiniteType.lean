@@ -39,17 +39,19 @@ reduction `Z` of `X_{/T}`, the reduced induced closed subspace of `X` supported 
 * [Stacks Project, Tag 0GHD](https://stacks.math.columbia.edu/tag/0GHD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The morphism `X_{/T} ⟶ X` through the sheafification of the universe lift of `X` is the
 morphism `AlgebraicGeometry.Space.completionSheafToAmbient` into the universe lift itself, once
@@ -83,35 +85,35 @@ represents is locally of finite type, and the chart of the target is étale. -/
 theorem isLocallyOfFiniteTypeULift_of_relative {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     {Y : BigFppfOver B S hS} (f : F ⟶ uliftYoneda.{u + 1}.obj Y)
     (hf : (MorphismProperty.inverseImage
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} f) :
     IsLocallyOfFiniteTypeULift.{u + 1} B S hS f := by
   intro U V a b h ha _ hsq
   obtain ⟨β, rfl⟩ : ∃ β : V ⟶ Y, uliftYoneda.{u + 1}.map β = b :=
     ⟨uliftYoneda.{u + 1}.preimage b, by simp⟩
   let L := MorphismProperty.inverseImage
-    (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   let _ : L.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   let _ : (L.relative uliftYoneda.{u + 1}).IsStableUnderComposition :=
     MorphismProperty.relative_isStableUnderComposition L
-  have hle : MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hle : MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤ L := fun _ _ k hk ↦ by
-    have : Etale ((BigFppfOver.toScheme B S hS).map k) := hk
-    exact (inferInstance : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k))
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map k) := hk
+    exact (inferInstance : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k))
   have hcomp : L.relative uliftYoneda.{u + 1} (uliftYoneda.{u + 1}.map (h ≫ β)) := by
     rw [Functor.map_comp, hsq]
     exact MorphismProperty.comp_mem _ _ _
       (MorphismProperty.relative_monotone (F := uliftYoneda.{u + 1}) hle _ ha) hf
-  have hlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (h ≫ β)) :=
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (h ≫ β)) :=
     (MorphismProperty.of_relative_map (P := L) hcomp : L (h ≫ β))
   rw [Functor.map_comp] at hlft
-  exact locallyOfFiniteType_of_comp _ ((BigFppfOver.toScheme B S hS).map β)
+  exact AlgebraicGeometry.locallyOfFiniteType_of_comp _ ((BigFppfOver.toScheme B S hS).map β)
 
 end Space
 
 namespace FormalSpace
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] Space.pointTopology
 
@@ -132,20 +134,20 @@ factorization `E_r ⟶ Z ×_{X_{/T}} E` is the base change of `r` along the mono
 theorem relative_locallyOfFiniteType_comp_completionSheafToAmbient {E Er : FppfSheaf B S hS}
     (ι : E ⟶ Space.completionSheaf B S hS X T)
     (hι : (MorphismProperty.inverseImage
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} ι.hom)
     (r : Er ⟶ E) (hEr : Space.IsAlgebraicSpaceULift.{u + 1} B S hS Er.obj)
     (hEr' : Space.HasEtaleLocalPropertyULift.{u + 1} B S hS Er.obj
-      (fun T : Scheme.{u} ↦ IsReduced T))
-    (hr : (MorphismProperty.inverseImage (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsReduced T))
+    (hr : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} r.hom) :
-    (MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
       (r.hom ≫ ι.hom ≫ Space.completionSheafToAmbient B S hS X
         (isSheaf_comp_uliftFunctor B S hS hX) T) := by
-  let L := MorphismProperty.inverseImage (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u})
+  let L := MorphismProperty.inverseImage (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let CI := MorphismProperty.inverseImage (@IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+  let CI := MorphismProperty.inverseImage (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let _ : L.IsStableUnderComposition := MorphismProperty.IsStableUnderComposition.inverseImage _
   let _ : (L.relative uliftYoneda.{u + 1}).IsStableUnderComposition :=
@@ -165,8 +167,8 @@ theorem relative_locallyOfFiniteType_comp_completionSheafToAmbient {E Er : FppfS
     (MorphismProperty.relative_isStableUnderBaseChange (F := uliftYoneda.{u + 1}) CI).of_isPullback
       hsq hr
   have hCL : CI ≤ L := fun _ _ m hm ↦ by
-    have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := hm
-    exact (inferInstance : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
+    have : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map m) := hm
+    exact (inferInstance : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map m))
   have hk : L.relative uliftYoneda.{u + 1} k :=
     MorphismProperty.relative_monotone (F := uliftYoneda.{u + 1}) hCL _ hkCI
   have hj : L.relative uliftYoneda.{u + 1}
@@ -188,3 +190,4 @@ end FormalSpace
 end AlgebraicGeometry
 
 end
+end Stacks

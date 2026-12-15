@@ -72,17 +72,19 @@ essentially small too, and
 * [Stacks Project, Tag 03ZZ](https://stacks.math.columbia.edu/tag/03ZZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The big fppf category over `S` is essentially small, being a slice of the size-bounded
 category of schemes. -/
-theorem essentiallySmall_bigFppfOver (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem essentiallySmall_bigFppfOver (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) : EssentiallySmall.{u} (BigFppfOver B S hS) := by
   let _ : EssentiallySmall.{u} (SchemeBelow B.cutoff) := essentiallySmall_schemeBelow B.cutoff
   exact essentiallySmall_of_fully_faithful
@@ -95,7 +97,7 @@ private theorem locallySmall_presheaves {C : Type*} [Category.{u} C]
 
 /-- The category of algebraic spaces over `S` is essentially small: every algebraic space is
 a coequalizer of representables, by Stacks 0262, part (3). -/
-theorem essentiallySmall_algebraicSpaces (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem essentiallySmall_algebraicSpaces (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) :
     EssentiallySmall.{u} (ObjectProperty.FullSubcategory (IsAlgebraicSpace B S hS)) := by
   classical
@@ -132,15 +134,15 @@ varying base schemes is a stack over the big fppf site of `S` — Stacks 04UD, w
 fibres whose inclusion is essentially surjective and whose restricted projection is still a
 stack. -/
 @[stacks 04UE "the small stack of finite-type algebraic spaces"]
-theorem exists_small_finiteTypeSpaces_stack (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_small_finiteTypeSpaces_stack (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S)
-    (hp : (finiteTypeSpacesProjection B S hS).IsStack (BigFppfOver.topology B S hS)) :
+    (hp : (CategoryTheory.Functor.IsStack (finiteTypeSpacesProjection B S hS) (BigFppfOver.topology B S hS))) :
     ∃ P : ObjectProperty (FiniteTypeSpaces B S hS),
       (∀ T : BigFppfOver B S hS,
         Small.{u} ((P.ι ⋙ finiteTypeSpacesProjection B S hS).Fiber T)) ∧
         P.ι.EssSurj ∧
-        (P.ι ⋙ finiteTypeSpacesProjection B S hS).IsStack
-          (BigFppfOver.topology B S hS) := by
+        (CategoryTheory.Functor.IsStack (P.ι ⋙ finiteTypeSpacesProjection B S hS)
+          (BigFppfOver.topology B S hS)) := by
   let _ : EssentiallySmall.{u} (FiniteTypeSpaces B S hS) :=
     have : EssentiallySmall.{u} (BigFppfOver B S hS) := essentiallySmall_bigFppfOver B S hS
     have : LocallySmall.{u} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := locallySmall_presheaves
@@ -152,8 +154,9 @@ theorem exists_small_finiteTypeSpaces_stack (B : BigFppfSite.{u}) (S : Scheme.{u
         (fun _ _ => ⟨trivial, trivial⟩)
     inferInstance
   let _ : LocallySmall.{u} (BigFppfOver B S hS) := inferInstance
-  exact Functor.IsStack.exists_small_fullSubcategory _ _ hp
+  exact CategoryTheory.Functor.IsStack.exists_small_fullSubcategory _ _ hp
 
 end AlgebraicGeometry
 
 end
+end Stacks

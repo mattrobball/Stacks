@@ -128,6 +128,7 @@ statement below is that lemma read at one cosimplicial module, not a second proo
 * [Stacks Project, Tag 05GG](https://stacks.math.columbia.edu/tag/05GG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -137,8 +138,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers Opposite
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -176,14 +177,14 @@ end IdealCongr
 /-- The `p`-adic ideal of a `p`-adic completion is the image of the `p`-adic ideal of the
 base. -/
 theorem pAdicIdeal_map_algebraMap_adicCompletion (p : ℕ) (R : Type*) [CommRing R] :
-    (pAdicIdeal (A := R) p).map
-        (algebraMap R (AdicCompletion (pAdicIdeal (A := R) p) R)) =
-      pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := R) p) R) p := by
-  simp [pAdicIdeal, Ideal.map_span, Set.image_singleton]
+    (DividedPowers.pAdicIdeal (A := R) p).map
+        (algebraMap R (AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R)) =
+      DividedPowers.pAdicIdeal (A := AdicCompletion (DividedPowers.pAdicIdeal (A := R) p) R) p := by
+  simp [DividedPowers.pAdicIdeal, Ideal.map_span, Set.image_singleton]
 
 /-- The `p`-adic ideal is finitely generated. -/
-theorem pAdicIdeal_fg_commRing (p : ℕ) (R : Type*) [CommRing R] : (pAdicIdeal (A := R) p).FG :=
-  ⟨{(p : R)}, by simp [pAdicIdeal]⟩
+theorem pAdicIdeal_fg_commRing (p : ℕ) (R : Type*) [CommRing R] : (DividedPowers.pAdicIdeal (A := R) p).FG :=
+  ⟨{(p : R)}, by simp [DividedPowers.pAdicIdeal]⟩
 
 /-! ### The transition map of a degreewise exterior power -/
 
@@ -230,7 +231,7 @@ def differentialsMap {m n : SimplexCategory} (φ : m ⟶ n) :
 of the module of divided power differentials, which is the degree-one piece of the shape
 [Stacks, Lemma 60.19.1, Tag 07LA] is stated in. -/
 abbrev completedDifferentials (b : ℕ) : Type v :=
-  AdicCompletion (pAdicIdeal (A := E.carrier b) p)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := E.carrier b) p)
     (dividedPowerDifferentials (A := A) (E.dividedPowers b))
 
 /-- **The transition map `Ω̂_{D(m)} → Ω̂_{D(n)}` of the completed differentials**, semilinear over
@@ -265,7 +266,7 @@ theorem formsMap_eq {m n : SimplexCategory} (φ : m ⟶ n) (a : ℕ) (x : E.form
 the `a`-th exterior power, taken over the *completed* ring `D̂(b)`, of the *completed*
 differentials `Ω̂_{D(b)}`. -/
 abbrev formsShape (a b : ℕ) : Type v :=
-  AdicCompletion (pAdicIdeal (A := E.completedRing p b) p)
+  AdicCompletion (DividedPowers.pAdicIdeal (A := E.completedRing p b) p)
     ↥(⋀[E.completedRing p b]^a (E.completedDifferentials p b))
 
 /-- **The transition map of the forms in the shape of [Stacks, Tag 07LA]**: the completion of the
@@ -336,7 +337,7 @@ end CosimplicialDPAlgebra
 
 section Column
 
-open AlgebraicTopology Simplicial
+open _root_.AlgebraicTopology Simplicial
 
 variable (s : AffineCrystallineSituation.{u, v}) {ι : Type w}
   (f : MvPolynomial ι s.A →ₐ[s.A] s.C) (hf : Function.Surjective f)
@@ -386,3 +387,4 @@ end Column
 end Crystalline
 
 end
+end Stacks

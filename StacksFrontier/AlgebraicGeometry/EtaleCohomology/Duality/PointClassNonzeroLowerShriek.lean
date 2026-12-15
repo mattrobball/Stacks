@@ -50,7 +50,7 @@ attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPl
   Stacks.DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 variable {k : Type u} [Field k] {V : Scheme.{u}} (f : V ⟶ Spec (.of k))
-  (jc : CompactificationOf (Over.mk f)) (N : ℕ)
+  (jc : AlgebraicGeometry.CompactificationOf (Over.mk f)) (N : ℕ)
 
 /-- `H⁰(Rj_!((-)[0])) ≅ j_!`, extension by zero being exact. -/
 def extensionByZeroTopHomologyIso :
@@ -94,12 +94,12 @@ theorem exists_comp_derivedLowerShriek_map_ne_zero_iff
     (G : EtaleModules.{u, 0} (ZMod N) V ⥤ EtaleModules.{u, 0} (ZMod N) jc.space) [G.Additive]
     [PreservesFiniteLimits G] [PreservesFiniteColimits G]
     (θ : G ≅ etaleModuleExtensionByZero.{u, 0} (ZMod N) jc.immersion)
-    {A B : EtaleModules.{u, 0} (ZMod N) V} {m : ℕ} (e : Ext A B m) :
+    {A B : EtaleModules.{u, 0} (ZMod N) V} {m : ℕ} (e : Abelian.Ext A B m) :
     (∃ w₀ : (DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) N) ⟶
         (derivedLowerShriek.{u, 0} f jc (ZMod N)).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj A),
       w₀ ≫ (derivedLowerShriek.{u, 0} f jc (ZMod N)).map (Stacks.TopTruncationExt.extPlus e) ≠ 0) ↔
-      ∃ z : Ext (unitSheaf (X := jc.space) N) (G.obj A) 0,
+      ∃ z : Abelian.Ext (unitSheaf (X := jc.space) N) (G.obj A) 0,
         z.comp (e.mapExactFunctor G) (zero_add m) ≠ 0 := by
   let Rj := etaleModuleDerivedExtensionByZero.{u, 0} (ZMod N) jc.immersion
   rw [← Stacks.TopTruncationExt.exists_comp_map_extPlus_ne_zero_iff (Rj ⋙ DerivedCategory.Plus.ι)
@@ -134,7 +134,7 @@ of `i : P → V` is nonzero in `H^{2e}_c(V)` exactly when some `β ∈ Ext^{2e}_
 some `ẑ : Λ_k[0] ⟶ Rf_!((i_* Λ_P)[0])` have `Rf_!(β) ∘ ẑ ≠ 0`. -/
 theorem pointClassNonzeroAt_id_iff (e : ℕ) {P : Scheme.{u}} (i : P ⟶ V) :
     PointClassNonzeroAt ℓ e f jc (𝟙 V) i ↔
-      ∃ (β : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
+      ∃ (β : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
           (unitSheaf (X := V) ℓ) (2 * e))
         (w₀ : (DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) ℓ) ⟶
           (derivedLowerShriek.{u, 0} f jc (ZMod ℓ)).obj
@@ -173,7 +173,7 @@ theorem pointClassNonzeroAt_id_iff (e : ℕ) {P : Scheme.{u}} (i : P ⟶ V) :
   have hcounit : (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j').map κ ≫
       (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) j').counit.app _ = θ₀.hom :=
     (hgen _ _ θ₀).2
-  have key : ∀ β : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
+  have key : ∀ β : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := P) ℓ))
       (unitSheaf (X := V) ℓ) (2 * e),
       Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod ℓ) j') _ _ (2 * e)
           (β.comp (Ext.mk₀ κ) (add_zero _)) =
@@ -182,7 +182,7 @@ theorem pointClassNonzeroAt_id_iff (e : ℕ) {P : Scheme.{u}} (i : P ⟶ V) :
     intro β
     rw [Stacks.ExtAdjunction.extMap_apply, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀,
       Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀, hcounit]
-  have hQ := fun β : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj
+  have hQ := fun β : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj
       (unitSheaf (X := P) ℓ)) (unitSheaf (X := V) ℓ) (2 * e) =>
     exists_comp_derivedLowerShriek_map_ne_zero_iff f jc ℓ
       (etaleModuleExtensionByZero.{u, 0} (ZMod ℓ) j') E β

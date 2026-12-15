@@ -78,15 +78,17 @@ already holds on the ambient space by Stacks 03IE.
 * [Stacks Project, Tag 0611](https://stacks.math.columbia.edu/tag/0611)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -143,7 +145,7 @@ theorem isIso_of_isEtale_of_isSurjective_baseChange_isIso
     exact hp.comp huPts
   have hui : UniversallyInjective B S hS (pullback.snd g (u ≫ p)) := by
     have hinner : IsIso (pullback.fst u (pullback.fst p g)) := inferInstance
-    set e : pullback u (pullback.fst p g) ≅ pullback g (u ≫ p) :=
+    set e : Limits.pullback u (pullback.fst p g) ≅ Limits.pullback g (u ≫ p) :=
       (pullbackRightPullbackFstIso p g u).trans (pullbackSymmetry g (u ≫ p)).symm with he
     have heproj : e.hom ≫ pullback.snd g (u ≫ p) = pullback.fst u (pullback.fst p g) := by
       simp [he]
@@ -197,7 +199,7 @@ theorem hom_ext_of_isThickening_of_isEtale
     isOpenImmersion_diagonal_of_isUnramified B S hS hC hA w (isUnramified_of_isEtale B S hS hw)
   have hΔmono : Mono (pullback.diagonal w) :=
     mono_of_isImmersion B S hS (isImmersion_of_isOpenImmersion B S hS hΔopen)
-  have hPB : IsAlgebraicSpace B S hS (pullback w w) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback w w) :=
     isAlgebraicSpace_pullback B S hS w w hC hC hA
   have hRopen : IsOpenSubspace B S hS (Subfunctor.range (pullback.diagonal w)) :=
     isOpenSubspace_range_of_isOpenImmersion' B S hS hC _ hΔopen
@@ -228,7 +230,7 @@ theorem hom_ext_of_isThickening_of_isEtale
       pullback.diagonal w := by
     rw [Category.assoc, inv_toRange_comp_eq_ι]
     exact hk.symm
-  have hproj : ∀ π : pullback w w ⟶ C, pullback.diagonal w ≫ π = 𝟙 C →
+  have hproj : ∀ π : Limits.pullback w w ⟶ C, pullback.diagonal w ≫ π = 𝟙 C →
       pullback.lift α β hαβ ≫ π = k ≫ inv (Subfunctor.toRange (pullback.diagonal w)) := by
     intro π hπ
     rw [hfac, Category.assoc, Category.assoc, hπ, Category.comp_id]
@@ -259,11 +261,11 @@ theorem existsUnique_lift_of_isThickening
     (a : T.toFunctor ⟶ X.obj) (b : T'.obj ⟶ Y.obj) (hsq : a ≫ f.hom = T.ι ≫ b) :
     ∃! c : T'.obj ⟶ X.obj, T.ι ≫ c = a ∧ c ≫ f.hom = b := by
   -- The base change of `f` along `b`, an étale algebraic space over `T'`.
-  have hC : IsAlgebraicSpace B S hS (pullback f.hom b) :=
+  have hC : IsAlgebraicSpace B S hS (Limits.pullback f.hom b) :=
     isAlgebraicSpace_pullback B S hS f.hom b X.property T'.property Y.property
   have hgEtale : IsEtale B S hS (pullback.snd f.hom b) := by
     refine isEtale_of_isPullback B S hS
-      (X' := (⟨pullback f.hom b, hC⟩ : AlgebraicSpaces B S hS)) (X := X) (Z := T') (Y := Y)
+      (X' := (⟨Limits.pullback f.hom b, hC⟩ : AlgebraicSpaces B S hS)) (X := X) (Z := T') (Y := Y)
       (ObjectProperty.homMk (pullback.fst f.hom b))
       (ObjectProperty.homMk (pullback.snd f.hom b)) f (ObjectProperty.homMk b) ?_ hf
     exact IsPullback.of_map_of_faithful
@@ -271,7 +273,7 @@ theorem existsUnique_lift_of_isThickening
       (IsPullback.of_hasPullback f.hom b)
   -- A lift is the same datum as a section of that base change.
   have hkey : ∀ c : T'.obj ⟶ X.obj, (T.ι ≫ c = a ∧ c ≫ f.hom = b) →
-      ∃ α : T'.obj ⟶ pullback f.hom b, α ≫ pullback.snd f.hom b = 𝟙 T'.obj ∧
+      ∃ α : T'.obj ⟶ Limits.pullback f.hom b, α ≫ pullback.snd f.hom b = 𝟙 T'.obj ∧
         T.ι ≫ α = pullback.lift a T.ι hsq ∧ α ≫ pullback.fst f.hom b = c := by
     rintro c ⟨hc1, hc2⟩
     refine ⟨pullback.lift c (𝟙 T'.obj) (by rw [hc2, Category.id_comp]), pullback.lift_snd _ _ _,
@@ -292,3 +294,4 @@ theorem existsUnique_lift_of_isThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

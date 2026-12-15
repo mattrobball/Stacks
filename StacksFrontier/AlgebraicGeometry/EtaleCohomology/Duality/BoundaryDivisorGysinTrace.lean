@@ -72,9 +72,9 @@ in degree zero**: if `y ↦ τ₀ ∘ π_* y` is bijective on `Ext⁰_Z(Λ_Z, Λ
 `τ♭ : Λ_Z ⟶ π⁻¹ Λ_S` of `τ₀` is an isomorphism. -/
 theorem isIso_homEquiv_of_bijective_comp_mapExactFunctor {Z S : Scheme.{u}} (π : Z ⟶ S)
     [IsFinite π] [Etale π]
-    (e : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := Z) ℓ))
+    (e : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).obj (unitSheaf (X := Z) ℓ))
       (unitSheaf (X := S) ℓ) 0)
-    (hb : Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+    (hb : Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) π)).comp e (add_zero 0))) :
     IsIso ((etaleModuleDirectImageInverseImageAdj.{u, 0} (ZMod ℓ) π).homEquiv _ _
       (Ext.homEquiv₀ e)) := by
@@ -87,7 +87,7 @@ theorem isIso_homEquiv_of_bijective_comp_mapExactFunctor {Z S : Scheme.{u}} (π 
   have hτ₀ : τ₀ = (etaleModuleDirectImage.{u, 0} (ZMod ℓ) π).map τb ≫
       adj.counit.app (unitSheaf (X := S) ℓ) :=
     ((adj.homEquiv _ _).symm_apply_apply τ₀).symm.trans (Adjunction.homEquiv_counit adj _ _ _)
-  have hfac : (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+  have hfac : (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) π)).comp e (add_zero 0)) =
       ⇑(Stacks.ExtAdjunction.extMap adj (unitSheaf (X := Z) ℓ) (unitSheaf (X := S) ℓ) 0) ∘
         ⇑((Ext.mk₀ τb).postcomp (a := 0) (b := 0) (unitSheaf (X := Z) ℓ) (add_zero 0)) := by
@@ -122,7 +122,7 @@ theorem isIso_derivedDirectImageCompTraceAdjoint_of_bijective
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι).obj
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)))
         ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (0 : ℤ))
-    (hb : Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+    (hb : Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       traceMap ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i ⋙
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι) t₁
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)) ((0 : ℕ) : ℤ) 0
@@ -139,7 +139,7 @@ theorem isIso_derivedDirectImageCompTraceAdjoint_of_bijective
       ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ)))
       ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) ((0 : ℕ) : ℤ) :=
     (ShiftedHom.mk₀ (0 : ℤ) rfl (DerivedCategory.Plus.ι.map κ.inv)).comp t₁ (add_zero 0)
-  let e₀ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ))
+  let e₀ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ))
       (unitSheaf (X := S) ℓ) 0 := Ext.homEquiv.symm t₂
   have he₀ : e₀.hom = t₂ := Ext.homEquiv.apply_symm_apply t₂
   have hF := traceMap_comp_extPlus_degreeZero
@@ -149,7 +149,7 @@ theorem isIso_derivedDirectImageCompTraceAdjoint_of_bijective
     (etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar))
     (derivedDirectImageCompTopHomologyIso ℓ i fbar) DerivedCategory.Plus.ι
     (M := unitSheaf (X := Z) ℓ) t₁ 0 (by norm_num : (0 : ℤ) + ((0 : ℕ) : ℤ) = 0)
-  have hfac : (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+  have hfac : (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       traceMap ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i ⋙
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι) t₁
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)) ((0 : ℕ) : ℤ) 0
@@ -158,9 +158,9 @@ theorem isIso_derivedDirectImageCompTraceAdjoint_of_bijective
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj (unitSheaf (X := Z) ℓ)))
           ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) ((0 : ℕ) : ℤ) =>
         (ShiftedHom.mk₀ (0 : ℤ) rfl (DerivedCategory.Plus.ι.map κ.hom)).comp x (add_zero _)) ∘
-        (fun w : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj
+        (fun w : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar)).obj
           (unitSheaf (X := Z) ℓ)) (unitSheaf (X := S) ℓ) 0 => Ext.homEquiv w) ∘
-        (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+        (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
           (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) (i ≫ fbar))).comp e₀
             (add_zero 0)) := by
     funext y
@@ -186,12 +186,12 @@ theorem isIso_boundaryTraceAdjoint_of_bijective
         DerivedCategory.Plus.ι).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))))
         ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := S) ℓ)) (0 : ℤ))
-    (hb : Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+    (hb : Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι) τ
         ((DerivedCategory.Plus.singleFunctor _ 0).obj
           ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))) ((0 : ℕ) : ℤ) 0
         (by norm_num) (Stacks.TopTruncationExt.extPlus
-          (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Ext _ _ 0)))) :
+          (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Abelian.Ext _ _ 0)))) :
     IsIso (boundaryTraceAdjoint ℓ fbar i τ) := by
   let := etaleModules_enoughInjectives.{u, 0} (ZMod ℓ) Z
   let κ := HomologicalDuality.degreeZeroIso (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i)
@@ -212,19 +212,19 @@ theorem isIso_boundaryTraceAdjoint_of_bijective
     (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) (derivedDirectImageTopHomologyIsoOfIsIntegralHom ℓ i)
     (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι)
     (M := unitSheaf (X := Z) ℓ) t 0 (by norm_num : (0 : ℤ) + ((0 : ℕ) : ℤ) = 0)
-  have hfac : (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+  have hfac : (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       traceMap ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) i ⋙
         etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar) ⋙ DerivedCategory.Plus.ι) t
           ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Z) ℓ)) ((0 : ℕ) : ℤ) 0
           (by norm_num) (Stacks.TopTruncationExt.extPlus y)) =
       (fun x => (ShiftedHom.mk₀ (0 : ℤ) rfl ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
         DerivedCategory.Plus.ι).map κ.hom)).comp x (add_zero 0)) ∘
-      (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+      (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
         traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι) τ
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))) ((0 : ℕ) : ℤ)
           0 (by norm_num) (Stacks.TopTruncationExt.extPlus
-            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Ext _ _ 0))) := by
+            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Abelian.Ext _ _ 0))) := by
     funext y
     simp only [Function.comp_apply]
     rw [← htτ, ← hF y]
@@ -239,7 +239,7 @@ theorem isIso_boundaryTraceAdjoint_of_bijective
 degree `2`**: for a purity class `γ`, if the trace map of `t` at `i_* Λ_Z` is bijective in
 degree `2`, the adjoint of the Gysin trace is an isomorphism. -/
 theorem isIso_boundaryGysinTraceAdjoint_of_bijective
-    (γ : Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
+    (γ : Abelian.Ext ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))
       ((etaleModuleInverseImage.{u, 0} (ZMod ℓ) fbar).obj (unitSheaf (X := S) ℓ)) 2)
     (hγ : IsPurityClass i _ γ)
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙
@@ -251,7 +251,7 @@ theorem isIso_boundaryGysinTraceAdjoint_of_bijective
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ)))
       ((0 + 2 : ℕ) : ℤ) 0 (by norm_num))) :
     IsIso (boundaryGysinTraceAdjoint ℓ fbar i γ t) := by
-  have hβ : Function.Bijective (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+  have hβ : Function.Bijective (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
       Stacks.TopTruncationExt.extPlus ((y.mapExactFunctor
         (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ (rfl : 0 + 2 = 0 + 2))) :=
     (HomologicalDuality.extPlus_bijective _ _ (0 + 2)).comp (hγ.1 (unitSheaf (X := Z) ℓ) 0)
@@ -260,17 +260,17 @@ theorem isIso_boundaryGysinTraceAdjoint_of_bijective
       DerivedCategory.Plus.ι) t ((DerivedCategory.Plus.singleFunctor _ 0).obj
         ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ)))
       ((0 + 2 : ℕ) : ℤ) 0 (by norm_num)) ∘
-      (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+      (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
         Stacks.TopTruncationExt.extPlus ((y.mapExactFunctor
           (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i)).comp γ (rfl : 0 + 2 = 0 + 2))) =
-      (fun y : Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
+      (fun y : Abelian.Ext (unitSheaf (X := Z) ℓ) (unitSheaf (X := Z) ℓ) 0 =>
         traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) fbar ⋙ DerivedCategory.Plus.ι)
           (((Stacks.TopTruncationExt.extPlus γ).map (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ)
             fbar ⋙ DerivedCategory.Plus.ι)).comp t hc0)
           ((DerivedCategory.Plus.singleFunctor _ 0).obj
             ((etaleModuleDirectImage.{u, 0} (ZMod ℓ) i).obj (unitSheaf (X := Z) ℓ))) ((0 : ℕ) : ℤ)
           0 (by norm_num) (Stacks.TopTruncationExt.extPlus
-            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Ext _ _ 0))) := by
+            (y.mapExactFunctor (etaleModuleDirectImage.{u, 0} (ZMod ℓ) i) : Abelian.Ext _ _ 0))) := by
     funext y
     simp only [Function.comp_apply]
     rw [Stacks.TopTruncationExt.extPlus_comp]

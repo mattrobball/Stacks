@@ -42,9 +42,10 @@ so the statements here do not repeat it and no `HasLimitsOfShape ℕᵒᵖ` inst
 synthesized against a universe metavariable.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe v u
 
@@ -108,3 +109,4 @@ public theorem isDerivedLimitWithProjections_iff_exists_iso
 end NoetherianAdicCompletion
 
 end
+end Stacks

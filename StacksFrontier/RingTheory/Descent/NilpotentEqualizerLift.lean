@@ -59,6 +59,7 @@ the same ring `B` cannot be expressed with `Algebra.IsPushout`.
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 * [Stacks Project, Tag 023N](https://stacks.math.columbia.edu/tag/023N)
 -/
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -66,6 +67,7 @@ open TensorProduct
 universe u
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-! ### Flat base change of an ideal -/
 
@@ -756,3 +758,4 @@ end MainLift
 end Module.Descent
 
 end
+end Stacks

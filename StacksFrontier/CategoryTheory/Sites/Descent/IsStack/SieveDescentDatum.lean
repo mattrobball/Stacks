@@ -38,15 +38,18 @@ products `Uᵢ ×_U Uⱼ`, of which the isomorphisms over a general `Z` are the 
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- A descent datum relative to a sieve `R` on `U`: an object of the fibre over `V` for each arrow
 `f : V ⟶ U` of `R`, and for each pair of arrows of `R` and each pair of morphisms `ε`, `ε'` into
@@ -54,7 +57,7 @@ their sources agreeing over `U`, an isomorphism between the chosen pullbacks alo
 the two attached objects, compatible with composition and with base change. -/
 @[stacks_fixed 026B "(1), sieve-indexed, with no chosen fibre products `U i ×_U U j`",
   sga "3 IV 2.1" "descent datum", sga "4½ Arcata 1.4.4"]
-structure SieveDescentDatum (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (R : Sieve U) where
+structure SieveDescentDatum (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (R : CategoryTheory.Sieve U) where
   /-- The object over the source of an arrow of `R`. -/
   obj : ∀ ⦃V : 𝒮⦄ (f : V ⟶ U), R f → p.Fiber V
   /-- The gluing isomorphism between the two chosen pullbacks. -/
@@ -80,11 +83,11 @@ structure SieveDescentDatum (p : 𝒳 ⥤ 𝒮) [p.IsFibered] {U : 𝒮} (R : Si
           (pullbackFiberIso (iso hf hg ε ε' heq) γ).hom ≫
           (pullbackFiberCompIso (obj g hg) ε' γ).hom =
         (iso hf hg (γ ≫ ε) (γ ≫ ε')
-          (by rw [Category.assoc, Category.assoc, heq])).hom
+          (by rw [CategoryTheory.Category.assoc, CategoryTheory.Category.assoc, heq])).hom
 
 namespace SieveDescentDatum
 
-variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U : 𝒮} {R : Sieve U} (D : SieveDescentDatum p R)
+variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered] {U : 𝒮} {R : CategoryTheory.Sieve U} (D : SieveDescentDatum p R)
 
 /-- The gluing isomorphism of an arrow of `R` with itself along one and the same morphism into its
 source is the identity. Under the vacuous form of the cocycle condition this was not a consequence
@@ -93,14 +96,14 @@ of the datum at all, and had to be extracted from effectiveness. -/
 lemma iso_self ⦃V Z : 𝒮⦄ ⦃f : V ⟶ U⦄ (hf : R f) (ε : Z ⟶ V) (heq : ε ≫ f = ε ≫ f) :
     (D.iso hf hf ε ε heq).hom = 𝟙 _ := by
   have h := D.cocycle hf hf hf ε ε ε heq heq heq
-  rw [← cancel_mono (D.iso hf hf ε ε heq).hom]
+  rw [← CategoryTheory.cancel_mono (D.iso hf hf ε ε heq).hom]
   simpa using h
 
 /-- The two gluing isomorphisms of a pair of arrows of `R` are inverse to each other. -/
 lemma iso_symm ⦃V W Z : 𝒮⦄ ⦃f : V ⟶ U⦄ (hf : R f) ⦃g : W ⟶ U⦄ (hg : R g)
     (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g) :
     (D.iso hg hf ε' ε heq.symm).hom = (D.iso hf hg ε ε' heq).inv := by
-  rw [← cancel_epi (D.iso hf hg ε ε' heq).hom, Iso.hom_inv_id,
+  rw [← CategoryTheory.cancel_epi (D.iso hf hg ε ε' heq).hom, CategoryTheory.Iso.hom_inv_id,
     D.cocycle hf hg hf ε ε' ε heq heq.symm rfl, D.iso_self]
 
 /-- A descent datum is effective when it comes from an object `x` of the fibre over `U`: there is a
@@ -114,16 +117,17 @@ def IsEffective : Prop :=
     (∀ ⦃V : 𝒮⦄ (f : V ⟶ U) (hf : R f), p.IsCartesian f (ζ f hf)) ∧
     (∀ ⦃V W Z : 𝒮⦄ ⦃f : V ⟶ U⦄ (hf : R f) ⦃g : W ⟶ U⦄ (hg : R g)
        (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g),
-       Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-           IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ ζ g hg =
-         IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ ζ f hf)
+       CategoryTheory.Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
+           CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ ζ g hg =
+         CategoryTheory.Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ ζ f hf)
 
 end SieveDescentDatum
 
 /-- Every descent datum relative to a covering sieve is effective. -/
-def HasEffectiveDescent (p : 𝒳 ⥤ 𝒮) [p.IsFibered] (J : GrothendieckTopology 𝒮) : Prop :=
-  ∀ ⦃U : 𝒮⦄ (R : Sieve U), R ∈ J U → ∀ (D : SieveDescentDatum p R), D.IsEffective
+def HasEffectiveDescent (p : 𝒳 ⥤ 𝒮) [p.IsFibered] (J : CategoryTheory.GrothendieckTopology 𝒮) : Prop :=
+  ∀ ⦃U : 𝒮⦄ (R : CategoryTheory.Sieve U), R ∈ J U → ∀ (D : SieveDescentDatum p R), D.IsEffective
 
 end Functor
 
 end CategoryTheory
+end Stacks

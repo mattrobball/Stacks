@@ -25,15 +25,17 @@ the cocycle condition of descent is automatic. This is the gluing step of the pr
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒴 : AlgebraicStacks.{u, w} B S hS} {T : AlgebraicSpaces B S hS}
   (U₀ U₁ : Subfunctor T.obj) (hU₀ : Space.IsOpenSubspace B S hS U₀)
   (hU₁ : Space.IsOpenSubspace B S hS U₁)
@@ -481,9 +483,10 @@ theorem exists_hom_of_two_opens
       simp only [Set.mem_iUnion, Set.mem_union, Bool.exists_bool]
       exact Iff.rfl
   obtain ⟨G, ψk, -⟩ := exists_hom_of_isEtaleCovering he (twoOpenGluing U₀ U₁ hU₀ hU₁ F₀ F₁ ψ)
-  exact ⟨G, ⟨Bicategory.InducedBicategory.isoMk (CatFiberedInGroupoids.twoIso (ψk false).hom)⟩,
-    ⟨Bicategory.InducedBicategory.isoMk (CatFiberedInGroupoids.twoIso (ψk true).hom)⟩⟩
+  exact ⟨G, ⟨Bicategory.InducedBicategory.isoMk (CategoryTheory.CatFiberedInGroupoids.twoIso (ψk false).hom)⟩,
+    ⟨Bicategory.InducedBicategory.isoMk (CategoryTheory.CatFiberedInGroupoids.twoIso (ψk true).hom)⟩⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

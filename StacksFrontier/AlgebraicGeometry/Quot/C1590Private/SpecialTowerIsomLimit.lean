@@ -20,33 +20,35 @@ faithfulness of restriction to the levels in step (F) of the special-tower argum
 * `AlgebraicGeometry.C1590Private.IsEtaleLimitTower.existsUnique_mor`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.CategoryTheory.Functor
 
 universe u v w
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- The fibres of a category fibred in groupoids are groupoids. -/
 theorem isGroupoid_fiber {𝒞 : Type*} {𝒮 : Type*} [Category 𝒞] [Category 𝒮] (p : 𝒮 ⥤ 𝒞)
-    (hp : p.IsFiberedInGroupoids) (T : 𝒞) : IsGroupoid (p.Fiber T) where
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (T : 𝒞) : IsGroupoid (p.Fiber T) where
   all_isIso {a b} m := by
     have : p.IsHomLift (𝟙 T) m.val := m.property
     have : p.IsStronglyCartesian (𝟙 T) m.val := hp.isStronglyCartesian_homLift _ _
     have : IsIso m.val := IsStronglyCartesian.isIso_of_base_isIso p (𝟙 T) m.val
-    exact ⟨⟨inv m.val, inferInstance⟩, Fiber.hom_ext (IsIso.hom_inv_id m.val),
+    exact ⟨⟨CategoryTheory.inv m.val, inferInstance⟩, Fiber.hom_ext (IsIso.hom_inv_id m.val),
       Fiber.hom_ext (IsIso.inv_hom_id m.val)⟩
 
 /-- The system of chosen cartesian lifts of an object of a fibred category. -/
 def chosenLiftSystem {𝒞 : Type*} {𝒮 : Type*} [Category 𝒞] [Category 𝒮] (p : 𝒮 ⥤ 𝒞)
-    [p.IsFibered] {U : 𝒞} (x : p.Fiber U) : CartesianLiftSystem p x where
-  obj f := (pullbackFiber p x f.hom).val
+    [p.IsFibered] {U : 𝒞} (x : p.Fiber U) : CategoryTheory.Functor.CartesianLiftSystem p x where
+  obj f := (CategoryTheory.Functor.pullbackFiber p x f.hom).val
   hom f := IsPreFibered.pullbackMap x.property f.hom
   isStronglyCartesian _ := inferInstance
-  trans h := pullbackFiberMap p x h
+  trans h := CategoryTheory.Functor.pullbackFiberMap p x h
   trans_isHomLift _ := inferInstance
-  trans_hom h := pullbackFiberMap_fac p x h
+  trans_hom h := CategoryTheory.Functor.pullbackFiberMap_fac p x h
 
 /-- The bijection of sections induced by an isomorphism `F ⋙ uliftFunctor ≅ E.inverse.op ⋙ G ⋙
 uliftFunctor` of presheaves along an equivalence `E`. -/
@@ -91,8 +93,8 @@ theorem map_eq_transportSectionsEquiv_symm_iff {C D : Type*} [Category C] [Categ
 
 section Tower
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
   {U : BigFppfOver B S hS} {W : ℕ → BigFppfOver B S hS} {κ : ∀ n, W n ⟶ U}
   {ℓ : ∀ n, W n ⟶ W (n + 1)}
 
@@ -102,17 +104,17 @@ of an étale limit tower, compatible morphisms `x|_{Wₙ} ⟶ y` over `Wₙ ⟶ 
 morphism `x|_U ⟶ y` over `U`. -/
 theorem IsEtaleLimitTower.existsUnique_mor (hW : IsEtaleLimitTower W κ ℓ)
     (hI : Stack.IsAlgebraicSpaceIsomPresheaf B S hS 𝒳) [𝒳.val.p.IsFibered]
-    (x y : 𝒳.val.p.Fiber U) (ψ : ∀ n, (pullbackFiber 𝒳.val.p x (κ n)).val ⟶ y.val)
+    (x y : 𝒳.val.p.Fiber U) (ψ : ∀ n, (CategoryTheory.Functor.pullbackFiber 𝒳.val.p x (κ n)).val ⟶ y.val)
     (hψ : ∀ n, 𝒳.val.p.IsHomLift (κ n) (ψ n))
-    (hc : ∀ n, pullbackFiberMap 𝒳.val.p x
+    (hc : ∀ n, CategoryTheory.Functor.pullbackFiberMap 𝒳.val.p x
       (Over.homMk (ℓ n) (hW.comp n) : Over.mk (κ n) ⟶ Over.mk (κ (n + 1))) ≫ ψ (n + 1) = ψ n) :
-    ∃! φ : (pullbackFiber 𝒳.val.p x (𝟙 U)).val ⟶ y.val, 𝒳.val.p.IsHomLift (𝟙 U) φ ∧
-      ∀ n, pullbackFiberMap 𝒳.val.p x
+    ∃! φ : (CategoryTheory.Functor.pullbackFiber 𝒳.val.p x (𝟙 U)).val ⟶ y.val, 𝒳.val.p.IsHomLift (𝟙 U) φ ∧
+      ∀ n, CategoryTheory.Functor.pullbackFiberMap 𝒳.val.p x
         (Over.homMk (κ n) (Category.comp_id _) : Over.mk (κ n) ⟶ Over.mk (𝟙 U)) ≫ φ = ψ n := by
   obtain ⟨F, hFa, ⟨e⟩⟩ := hI U x y
-  have : IsAffine U.left.obj := hW.isAffine
+  have : AlgebraicGeometry.IsAffine U.left.obj := hW.isAffine
   let p := 𝒳.val.p
-  let G := p.isomPresheaf x y
+  let G := (CategoryTheory.Functor.isomPresheaf p x y)
   let L := chosenLiftSystem p x
   have hg := isGroupoid_fiber p 𝒳.isFiberedInGroupoids
   let E := Over.iteratedSliceEquiv U
@@ -136,12 +138,12 @@ theorem IsEtaleLimitTower.existsUnique_mor (hW : IsEtaleLimitTower W κ ℓ)
   let φ := L.morPresheafEquiv y top (σ top t).val
   have key : ∀ (m : G.obj (op top)) n,
       (L.morPresheafEquiv y (Over.mk (κ n)) (G.map (jn n).op m).val).val =
-        pullbackFiberMap p x (jn n) ≫ (L.morPresheafEquiv y top m.val).val := fun m n =>
+        CategoryTheory.Functor.pullbackFiberMap p x (jn n) ≫ (L.morPresheafEquiv y top m.val).val := fun m n =>
     L.morPresheafEquiv_morRestrict y (jn n) m.val
   have hsecv : ∀ n, (L.morPresheafEquiv y (Over.mk (κ n)) (sec n).val).val = ψ n := fun n =>
     congrArg Subtype.val (Equiv.apply_symm_apply (L.morPresheafEquiv y (Over.mk (κ n))) _)
   have hlev : ∀ (m : G.obj (op top)) n, G.map (jn n).op m = sec n ↔
-      pullbackFiberMap p x (jn n) ≫ (L.morPresheafEquiv y top m.val).val = ψ n := fun m n => by
+      CategoryTheory.Functor.pullbackFiberMap p x (jn n) ≫ (L.morPresheafEquiv y top m.val).val = ψ n := fun m n => by
     rw [← key]
     refine ⟨fun h => by rw [h, hsecv n], fun h => Subtype.ext
       ((L.morPresheafEquiv y _).injective (Subtype.ext (h.trans (hsecv n).symm)))⟩
@@ -163,3 +165,4 @@ end Tower
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

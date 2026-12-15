@@ -31,11 +31,13 @@ Let `M = (X, p, m)` be an object of the twisted Karoubi envelope of a graded cat
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
+open scoped _root_.CategoryTheory
 
 universe w v u
 
-variable {R : Type w} [Ring R] {C : Type u} [Category.{v} C] [Preadditive C] [GradedCategory R C]
+variable {R : Type w} [Ring R] {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [GradedCategory R C]
 
 /-- An idempotent of the twisted Karoubi envelope is an idempotent of the underlying object. -/
 theorem val_comp_val_of_idem (M : TwistedKaroubi R C) (a : M ⟶ M) (ha : a ≫ a = a) :
@@ -83,9 +85,10 @@ theorem imageOfIdemπ_ι : imageOfIdemπ M a ha ≫ imageOfIdemι M a ha = a :=
 
 /-- The twisted Karoubi envelope of a graded category is idempotent complete: an idempotent `a`
 of `(X, p, m)` splits through `(X, a, m)`. -/
-instance instIsIdempotentComplete : IsIdempotentComplete (TwistedKaroubi R C) where
+instance instIsIdempotentComplete : CategoryTheory.IsIdempotentComplete (TwistedKaroubi R C) where
   idempotents_split M a ha :=
     ⟨imageOfIdem M a ha, imageOfIdemι M a ha, imageOfIdemπ M a ha,
       imageOfIdemι_π M a ha, imageOfIdemπ_ι M a ha⟩
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
+end Stacks

@@ -81,13 +81,15 @@ the fan is used directly rather than transporting along the comparison isomorphi
 * [Stacks Project, Tag 0B2P](https://stacks.math.columbia.edu/tag/0B2P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Reducedness from smoothness -/
 
@@ -95,23 +97,23 @@ namespace AlgebraicGeometry.Space
 topology, and a smooth morphism together with the identity of its target is a smooth covering
 of that target. -/
 @[sga "3 XV 6.9" "(a)"]
-private theorem isReduced_of_smooth_map {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Smooth f)
-    (hY : IsReduced Y) : IsReduced X := by
-  let Z : Bool → Scheme.{u} := fun | true => X | false => Y
+private theorem isReduced_of_smooth_map {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (hf : AlgebraicGeometry.Smooth f)
+    (hY : AlgebraicGeometry.IsReduced Y) : AlgebraicGeometry.IsReduced X := by
+  let Z : Bool → AlgebraicGeometry.Scheme.{u} := fun | true => X | false => Y
   let g : ∀ i, Z i ⟶ Y := fun | true => f | false => 𝟙 Y
-  have hcover : Presieve.ofArrows Z g ∈ Scheme.precoverage (@Smooth.{u}) Y := by
-    rw [Scheme.ofArrows_mem_precoverage_iff (P := (@Smooth.{u}))]
+  have hcover : Presieve.ofArrows Z g ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) Y := by
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := (@AlgebraicGeometry.Smooth.{u}))]
     exact ⟨fun y => ⟨false, y, rfl⟩, fun
-      | false => inferInstanceAs (Smooth (𝟙 Y))
+      | false => inferInstanceAs (AlgebraicGeometry.Smooth (𝟙 Y))
       | true => hf⟩
   exact CategoryTheory.ObjectProperty.IsLocal.component
-    (P := fun W : Scheme.{u} => IsReduced W) hcover f (Presieve.ofArrows.mk true) hY
+    (P := fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) hcover f (Presieve.ofArrows.mk true) hY
 
 /-! ### A property of the structure morphism of a finite power in the site -/
 
 section SiteProducts
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The structure morphism of an object of the big fppf site factors through the structure
 morphism of its target along any morphism of the site. -/
@@ -122,7 +124,7 @@ private theorem inclusion_map_hom_eq_left_comp {X Y : BigFppfOver B S hS} (f : X
 /-- A property of morphisms of schemes stable under isomorphisms holds of the structure
 morphism of an object of the big fppf site exactly when it holds of that of an isomorphic
 object. -/
-private theorem property_site_of_iso (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
+private theorem property_site_of_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
     {X Y : BigFppfOver B S hS} (e : X ≅ Y) (hY : P (B.inclusion.map Y.hom)) :
     P (B.inclusion.map X.hom) := by
   have : IsIso e.hom.left := (Over.forget _).map_isIso e.hom
@@ -133,7 +135,7 @@ private theorem property_site_of_iso (P : MorphismProperty Scheme.{u}) [P.Respec
 structure morphism of a product of two objects of the big fppf site as soon as it holds of the
 two structure morphisms: the first projection of the product is the base change of the second
 structure morphism. -/
-private theorem property_site_product (P : MorphismProperty Scheme.{u})
+private theorem property_site_product (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
     (X Y : BigFppfOver B S hS) [HasBinaryProduct X Y]
     (hX : P (B.inclusion.map X.hom)) (hY : P (B.inclusion.map Y.hom)) :
@@ -146,9 +148,9 @@ private theorem property_site_product (P : MorphismProperty Scheme.{u})
 of an object of the big fppf site as soon as it holds of the structure morphism of that
 object. -/
 private theorem property_site_power [HasFiniteProducts (BigFppfOver B S hS)]
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition]
-    (hPid : ∀ W : Scheme.{u}, P (𝟙 W))
+    (hPid : ∀ W : AlgebraicGeometry.Scheme.{u}, P (𝟙 W))
     (X : BigFppfOver B S hS) (hX : P (B.inclusion.map X.hom)) (n : ℕ) :
     P (B.inclusion.map (∏ᶜ fun _ : Fin n => X).hom) := by
   induction n with
@@ -167,33 +169,33 @@ end SiteProducts
 /-! ### A finite power of the projective line is reduced -/
 
 variable (k : Type u) [Field k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k)))
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- The scheme underlying the object of the big fppf site representing `(ℙ¹_k)^n` is reduced:
 its structure morphism to `Spec k` is smooth, being built by base change and composition from
 the smooth morphism `ℙ¹_k ⟶ Spec k`, and `Spec k` is reduced. -/
 theorem isReduced_projectiveLinePowerSiteObject (n : ℕ) :
-    IsReduced ((BigFppfOver.toScheme B (Spec (CommRingCat.of k)) hk).obj
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk).obj
       (projectiveLinePowerSiteObject k B hk n)) := by
-  have : HasBinaryProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  have : HasBinaryProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
-  have : HasFiniteProducts (BigFppfOver B (Spec (CommRingCat.of k)) hk) :=
+  have : HasFiniteProducts (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk) :=
     hasFiniteProducts_of_has_binary_and_terminal
-  have hsm : Smooth (B.inclusion.map (projectiveLinePowerSiteObject k B hk n).hom) :=
-    property_site_power B (Spec (CommRingCat.of k)) hk (@Smooth.{u})
-      (fun W => inferInstanceAs (Smooth (𝟙 W))) (projectiveLineSiteObject k B hk)
-      (inferInstance : Smooth
-        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k))) n
+  have hsm : AlgebraicGeometry.Smooth (B.inclusion.map (projectiveLinePowerSiteObject k B hk n).hom) :=
+    property_site_power B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (@AlgebraicGeometry.Smooth.{u})
+      (fun W => inferInstanceAs (AlgebraicGeometry.Smooth (𝟙 W))) (projectiveLineSiteObject k B hk)
+      (inferInstance : AlgebraicGeometry.Smooth
+        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k))) n
   exact isReduced_of_smooth_map _ hsm
-    (inferInstance : IsReduced (Spec (CommRingCat.of k)))
+    (inferInstance : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of k)))
 
 /-- **A finite power of the projective line is reduced as an algebraic space over `k`.** It is
 represented by an object of the big fppf site whose underlying scheme is reduced, and an
 isomorphism onto a representable presheaf is a surjective étale atlas. -/
 theorem hasEtaleLocalProperty_isReduced_projectiveLinePower (n : ℕ) :
-    HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk
-      (projectiveLinePower k B hk (Fin n)) (fun W : Scheme.{u} => IsReduced W) :=
-  hasEtaleLocalProperty_of_representable B (Spec (CommRingCat.of k)) hk _ _
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+      (projectiveLinePower k B hk (Fin n)) (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
+  hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ _
     (projectiveLinePowerSiteObject k B hk n)
     (projectiveLinePowerRepresentationIso k B hk n)
     (isReduced_projectiveLinePowerSiteObject k B hk n)
@@ -204,8 +206,8 @@ theorem hasEtaleLocalProperty_isReduced_projectiveLinePower (n : ℕ) :
 of the structure morphism of the object of the site representing the projective line. -/
 noncomputable def projectiveLineSiteSection :
     Over.mk (𝟙 (B.obj hk)) ⟶ projectiveLineSiteObject k B hk :=
-  Over.homMk (ObjectProperty.homMk (allOnesSection (Spec (CommRingCat.of k)) 1))
-    (ObjectProperty.hom_ext _ (allOnesSection_comp_structureMorphism (Spec (CommRingCat.of k)) 1))
+  Over.homMk (ObjectProperty.homMk (allOnesSection (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))
+    (ObjectProperty.hom_ext _ (allOnesSection_comp_structureMorphism (AlgebraicGeometry.Spec (CommRingCat.of k)) 1))
 
 /-- That rational point of `ℙ¹_k`, as a morphism from the terminal presheaf on the big fppf site
 over `Spec k` to the projective line as an algebraic space. -/
@@ -245,3 +247,4 @@ theorem coordinateProjectionSection_comp (n : ℕ) (I : Finset (Fin n)) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

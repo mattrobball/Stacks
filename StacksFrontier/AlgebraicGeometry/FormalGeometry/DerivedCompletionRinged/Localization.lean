@@ -119,14 +119,16 @@ by `CategoryTheory.Sieve.overEquiv_iff`, and a sieve containing a covering sieve
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-- The functor of the iterated-slice equivalence of sheaves of modules is a pushforward of
 sheaves of modules, namely the one along `CategoryTheory.Over.iteratedSliceForward`. -/
@@ -418,3 +420,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

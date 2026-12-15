@@ -75,12 +75,13 @@ three axioms run on.
 * [Stacks Project, Tag 033B](https://stacks.math.columbia.edu/tag/033B)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 section Nilradical
 
@@ -468,3 +469,4 @@ end Local
 end TopologicalRing
 
 end
+end Stacks

@@ -113,7 +113,7 @@ lemma module_finite_of_exact (T : ShortComplex (ModuleCat.{s} Λ)) (hT : T.Exact
     (ShortComplex.moduleCat_exact_iff_range_eq_ker T).mp hT
   have := h₁
   have := h₃
-  have : IsNoetherian Λ T.X₃ := isNoetherian_of_isNoetherianRing_of_finite Λ _
+  have : _root_.IsNoetherian Λ T.X₃ := isNoetherian_of_isNoetherianRing_of_finite Λ _
   have : Module.Finite Λ (LinearMap.range T.g.hom) :=
     Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
   exact Module.Finite.of_exact (R := Λ) (f := T.f.hom) (g := T.g.hom.rangeRestrict)
@@ -124,7 +124,7 @@ lemma module_finite_of_exact (T : ShortComplex (ModuleCat.{s} Λ)) (hT : T.Exact
 lemma module_finite_of_mono {M N : ModuleCat.{s} Λ} (f : M ⟶ N) (hf : Mono f)
     (hN : Module.Finite Λ N) : Module.Finite Λ M :=
   have := hN
-  have : IsNoetherian Λ N := isNoetherian_of_isNoetherianRing_of_finite Λ _
+  have : _root_.IsNoetherian Λ N := isNoetherian_of_isNoetherianRing_of_finite Λ _
   Module.Finite.of_injective (σ := RingHom.id Λ) (σ' := RingHom.id Λ) f.hom
     ((ModuleCat.mono_iff_injective f).mp hf)
 
@@ -141,7 +141,7 @@ this is `AlgebraicGeometry.Scheme.comparisonSheafification_exists`, recorded as 
 that the étale cohomology of a sheaf of `Λ`-modules can be spoken about unconditionally. -/
 instance hasSheafify_smallEtaleTopology_moduleCat (W : Scheme.{u}) :
     HasSheafify W.smallEtaleTopology (ModuleCat.{max (u + 1) w r} Λ) :=
-  (Scheme.comparisonSheafification_exists.{u, w, r} W Λ).1
+  (AlgebraicGeometry.Scheme.comparisonSheafification_exists.{u, w, r} W Λ).1
 
 /-- Global sections of sheaves on a site with a terminal object are additive, being the sections
 over that object; this is what makes `CategoryTheory.Sheaf.Γ` usable as the functor whose right
@@ -164,7 +164,7 @@ precomposition with `AlgebraicGeometry.Scheme.Etale.smallEtaleCompose`. -/
 abbrev moduleRestriction {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) w r} Λ) ⥤
       Sheaf U.smallEtaleTopology (ModuleCat.{max (u + 1) w r} Λ) :=
-  (Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous
+  (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous
     (ModuleCat.{max (u + 1) w r} Λ) U.smallEtaleTopology X.smallEtaleTopology
 
 /-- **Extension by zero `j_!` of sheaves of `Λ`-modules** along an étale morphism `j : U ⟶ X`:
@@ -173,7 +173,7 @@ with `j`. -/
 abbrev moduleExtensionByZero {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     Sheaf U.smallEtaleTopology (ModuleCat.{max (u + 1) w r} Λ) ⥤
       Sheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) w r} Λ) :=
-  Functor.sheafPullbackConstruction.sheafPullback (Scheme.Etale.smallEtaleCompose j)
+  Functor.sheafPullbackConstruction.sheafPullback (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j)
     (ModuleCat.{max (u + 1) w r} Λ) U.smallEtaleTopology X.smallEtaleTopology
 
 /-- Extension by zero is left adjoint to restriction, on sheaves of `Λ`-modules. -/

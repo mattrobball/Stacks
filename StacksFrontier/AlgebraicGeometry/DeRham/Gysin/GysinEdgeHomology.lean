@@ -15,13 +15,13 @@ as `μ` itself: `homologyMap_toTensor_singleTensorMult`.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open AlgebraicGeometry.SheafOfModules (moduleDerived multiplicationInt tensorBifunctorNat)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived multiplicationInt tensorBifunctorNat)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDerivedTensorProduct)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing
-  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.structureSheafRing
+  Stacks.AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 

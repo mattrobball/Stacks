@@ -19,13 +19,14 @@ data and the exactness of localization and of flat scalar extension, used in
   functor `H⁰` is left exact.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory Cech TensorProduct
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
@@ -274,7 +275,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits FormalGlueing Cech TensorProduct
+open CategoryTheory CategoryTheory.Limits FormalGlueing Cech _root_.Stacks.Root.Cech TensorProduct
 
 noncomputable section
 
@@ -739,3 +740,4 @@ end FormalGlueing
 
 
 end
+end Stacks

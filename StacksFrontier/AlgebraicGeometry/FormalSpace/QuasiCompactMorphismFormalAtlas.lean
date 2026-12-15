@@ -128,15 +128,17 @@ into presheaves, which preserves limits.
 * [Stacks Project, Tag 0GB7](https://stacks.math.columbia.edu/tag/0GB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Affine formal algebraic spaces are quasi-compact -/
 
@@ -170,9 +172,9 @@ theorem exists_isReduction_pullback_iso_of_isRepresentableEtale
     (hiY : IsReduction B S hS Y Yred iY) (hfred : fred ≫ iY = iX ≫ f)
     (hv : IsRepresentableEtale B S hS v) (hsq : IsPullback p q v f) :
     IsFormalAlgebraicSpace B S hS W ∧
-      IsReduction B S hS W (pullback q iX) (pullback.fst q iX) ∧
-      IsReduction B S hS V (pullback v iY) (pullback.fst v iY) ∧
-      ∃ pred : pullback q iX ⟶ pullback v iY,
+      IsReduction B S hS W (Limits.pullback q iX) (pullback.fst q iX) ∧
+      IsReduction B S hS V (Limits.pullback v iY) (pullback.fst v iY) ∧
+      ∃ pred : Limits.pullback q iX ⟶ Limits.pullback v iY,
         pred ≫ pullback.fst v iY = pullback.fst q iX ≫ p ∧
           IsPullback pred (pullback.snd q iX) (pullback.snd v iY) fred := by
   -- the projection to `X` is a base change of `v`, hence representable étale
@@ -187,12 +189,12 @@ theorem exists_isReduction_pullback_iso_of_isRepresentableEtale
   -- the two reductions, by Stacks 0GB7
   have sqV : IsPullback (pullback.fst v iY) (pullback.snd v iY) v iY :=
     IsPullback.of_hasPullback v iY
-  have hiV : IsReduction B S hS V (pullback v iY) (pullback.fst v iY) :=
+  have hiV : IsReduction B S hS V (Limits.pullback v iY) (pullback.fst v iY) :=
     isReduction_pullback_reduction_of_smooth B S hS hV hY hv.1
       (hasPropertyULift_smooth_of_isRepresentableEtale B S hS hv) hiY sqV
   have sqW : IsPullback (pullback.fst q iX) (pullback.snd q iX) q iX :=
     IsPullback.of_hasPullback q iX
-  have hiW : IsReduction B S hS W (pullback q iX) (pullback.fst q iX) :=
+  have hiW : IsReduction B S hS W (Limits.pullback q iX) (pullback.fst q iX) :=
     isReduction_pullback_reduction_of_smooth B S hS hW hX hq.1
       (hasPropertyULift_smooth_of_isRepresentableEtale B S hS hq) hiX sqW
   -- the morphism of reductions over `p`, and the square exhibiting it over `fred`
@@ -235,11 +237,11 @@ theorem IsQuasiCompactOnReductions.isQuasiCompactSpace_of_isRepresentableEtale
       hX hY (IsQuasiCompactSpace.isFormalAlgebraicSpace B S hS hV) hiX hiY hfred hv hsq
   -- condition (1), read at those reductions, against the quasi-compact reduction of `V`
   have hQqc : Space.IsQuasiCompactSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd v iY) fred).obj :=
+      (Limits.pullback (pullback.snd v iY) fred).obj :=
     Space.isQuasiCompactSpaceULift_of_iso B S hS
       (((IsPullback.of_hasPullback (pullback.snd v iY) fred).map
         (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))).isoPullback).symm
-      (h Xred Yred iX iY hiX hiY fred hfred (pullback v iY).obj hiV.algebraic
+      (h Xred Yred iX iY hiX hiY fred hfred (Limits.pullback v iY).obj hiV.algebraic
         (IsQuasiCompactSpace.isQuasiCompactSpaceULift_of_isReduction B S hS hiV hV)
         (pullback.snd v iY).hom)
   -- so the reduction of `W` is a quasi-compact algebraic space, and Stacks 0AJ9 concludes
@@ -339,34 +341,34 @@ theorem HasQuasiCompactFormalAtlas.exists_affine_etale_cover_reduction
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
     ∃ (I : Type (u + 1)) (Vi : I → FppfSheaf B S hS) (t : ∀ i, Vi i ⟶ Yred)
       (T : I → BigFppfOver B S hS),
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
-      (∀ i, IsReduced ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
+      (∀ i, AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (T i))) ∧
       (∀ i, Nonempty (yonedaSheaf B S hS (T i) ≅ Vi i)) ∧
       (∀ i, IsRepresentableEtale B S hS (t i)) ∧
-      Sheaf.IsLocallySurjective (Sigma.desc t) ∧
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc t) ∧
       ∀ (i : I) (P : FppfSheaf B S hS) (a : P ⟶ Vi i) (b : P ⟶ Xred),
         IsPullback a b (t i) fred → Space.IsQuasiCompactSpaceULift.{u + 1} B S hS P.obj := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   obtain ⟨I, Yi, c, haffine, hetale, hsurjective, hqc⟩ := h
-  refine ⟨I, fun i ↦ pullback (c i) iY, fun i ↦ pullback.snd (c i) iY, ?_⟩
+  refine ⟨I, fun i ↦ Limits.pullback (c i) iY, fun i ↦ pullback.snd (c i) iY, ?_⟩
   -- each member of the covering is a formal algebraic space, being affine formal
   have hYi : ∀ i, IsFormalAlgebraicSpace B S hS (Yi i) := fun i ↦
     isFormalAlgebraicSpace_of_isAffineFormalAlgebraicSpace B S hS (haffine i)
   -- the shared computation at each member, applied to the chosen fibre product
-  have hdata : ∀ i, IsReduction B S hS (pullback (c i) f)
-      (pullback (pullback.snd (c i) f) iX) (pullback.fst (pullback.snd (c i) f) iX) ∧
-      IsReduction B S hS (Yi i) (pullback (c i) iY) (pullback.fst (c i) iY) ∧
-      Nonempty (pullback (pullback.snd (c i) f) iX ≅
-        pullback (pullback.snd (c i) iY) fred) := fun i ↦ by
+  have hdata : ∀ i, IsReduction B S hS (Limits.pullback (c i) f)
+      (Limits.pullback (pullback.snd (c i) f) iX) (pullback.fst (pullback.snd (c i) f) iX) ∧
+      IsReduction B S hS (Yi i) (Limits.pullback (c i) iY) (pullback.fst (c i) iY) ∧
+      Nonempty (Limits.pullback (pullback.snd (c i) f) iX ≅
+        Limits.pullback (pullback.snd (c i) iY) fred) := fun i ↦ by
     obtain ⟨-, hiW, hiV, _pred, -, hpredsq⟩ :=
       exists_isReduction_pullback_iso_of_isRepresentableEtale B S hS
         hX hY (hYi i) hiX hiY hfred (hetale i) (IsPullback.of_hasPullback (c i) f)
     exact ⟨hiW, hiV, ⟨hpredsq.isoPullback⟩⟩
   -- the reduction of each member is the sheaf of a reduced affine object of the site
   have hsite : ∀ i, ∃ T : BigFppfOver B S hS,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
-      IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
-      Nonempty (yonedaSheaf B S hS T ≅ pullback (c i) iY) := fun i ↦ by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧
+      AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) ∧
+      Nonempty (yonedaSheaf B S hS T ≅ Limits.pullback (c i) iY) := fun i ↦ by
     obtain ⟨T, g, hred, haff, -, hiT⟩ :=
       exists_isReduction_reduced_affine_siteObject_of_isAffineFormal B S hS (Yi i) (haffine i)
     obtain ⟨k, hk, -⟩ := (hdata i).2.1.universal (yonedaSheaf B S hS T) hiT.algebraic
@@ -375,14 +377,14 @@ theorem HasQuasiCompactFormalAtlas.exists_affine_etale_cover_reduction
     exact ⟨T, haff, hred, ⟨asIso k⟩⟩
   choose T haff hred hiso using hsite
   refine ⟨T, haff, hred, hiso, fun i ↦ isRepresentableEtale_pullback_snd B S hS (c i) iY
-    (hetale i), Sheaf.isLocallySurjective_sigmaDesc_pullback_snd iY c hsurjective,
+    (hetale i), CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd iY c hsurjective,
     fun i P a b hsqP ↦ ?_⟩
   -- the reduction of the fibre product is quasi-compact, by Stacks 0AJ9's implication (3) ⇒ (1)
-  have hWqc : IsQuasiCompactSpace B S hS (pullback (c i) f) :=
+  have hWqc : IsQuasiCompactSpace B S hS (Limits.pullback (c i) f) :=
     hqc i _ (pullback.fst (c i) f) (pullback.snd (c i) f) (IsPullback.of_hasPullback (c i) f)
   obtain ⟨e⟩ := (hdata i).2.2
   have hQqc : Space.IsQuasiCompactSpaceULift.{u + 1} B S hS
-      (pullback (pullback.snd (c i) iY) fred).obj :=
+      (Limits.pullback (pullback.snd (c i) iY) fred).obj :=
     Space.isQuasiCompactSpaceULift_of_iso B S hS
       ((sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso e)
       (IsQuasiCompactSpace.isQuasiCompactSpaceULift_of_isReduction B S hS (hdata i).1 hWqc)
@@ -396,3 +398,4 @@ theorem HasQuasiCompactFormalAtlas.exists_affine_etale_cover_reduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

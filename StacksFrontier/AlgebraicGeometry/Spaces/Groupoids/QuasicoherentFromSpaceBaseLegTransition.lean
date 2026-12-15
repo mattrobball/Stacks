@@ -53,9 +53,10 @@ so none of the morphisms below depends on which proof is supplied.
 * [Stacks Project, Tag 0441](https://stacks.math.columbia.edu/tag/0441)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -84,22 +85,23 @@ private theorem comp₃_comp₃_merge {C : Type u₁} [Category.{v₁} C]
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
 section Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T U V W X : AlgebraicSpaces B S hS}
 
 /-- A row of three identifications of inverse images which returns to its starting point is the
 identity. -/
 private theorem comp₃_pullbackTransport_id (F : Modules.{u, u} B S hS X.obj X.property)
     {f g h : T ⟶ X} (h₁ : f = g) (h₂ : g = h) (h₃ : h = f) :
-    comp₃ (pullbackTransport F h₁) (pullbackTransport F h₂) (pullbackTransport F h₃) =
+    CategoryTheory.comp₃ (pullbackTransport F h₁) (pullbackTransport F h₂) (pullbackTransport F h₃) =
       𝟙 ((modulePullback B S hS f).obj F) := by
   subst h₁ h₂
-  simp [comp₃, pullbackTransport]
+  simp [CategoryTheory.comp₃, pullbackTransport]
 
 /-- A reindexing of a transition morphism, read between two identifications of its endpoints,
 depends on the morphism it is reindexed along only up to equality of that morphism. -/
@@ -107,8 +109,8 @@ private theorem comp₃_transitionReindex_congr (F : Modules.{u, u} B S hS U.obj
     {t s : V ⟶ U} (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F)
     {m m' : W ⟶ V} (hm : m = m') {x y : W ⟶ U} (h₁ : x = m ≫ t) (h₂ : m ≫ s = y)
     (h₁' : x = m' ≫ t) (h₂' : m' ≫ s = y) :
-    comp₃ (pullbackTransport F h₁) (transitionReindex B S hS F α m) (pullbackTransport F h₂) =
-      comp₃ (pullbackTransport F h₁') (transitionReindex B S hS F α m')
+    CategoryTheory.comp₃ (pullbackTransport F h₁) (transitionReindex B S hS F α m) (pullbackTransport F h₂) =
+      CategoryTheory.comp₃ (pullbackTransport F h₁') (transitionReindex B S hS F α m')
         (pullbackTransport F h₂') := by
   subst hm
   rfl
@@ -119,15 +121,15 @@ private theorem transitionComposite_eq₃ (F : Modules.{u, u} B S hS U.obj U.pro
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) (p q r : W ⟶ V)
     (ht : r ≫ t = p ≫ t) (hm : p ≫ s = q ≫ t) (hs : r ≫ s = q ≫ s) :
     transitionComposite B S hS F α p q r ht hm hs =
-      comp₃ (pullbackTransport F ht)
-        (comp₃ (transitionReindex B S hS F α p) (pullbackTransport F hm)
+      CategoryTheory.comp₃ (pullbackTransport F ht)
+        (CategoryTheory.comp₃ (transitionReindex B S hS F α p) (pullbackTransport F hm)
           (transitionReindex B S hS F α q))
         (pullbackTransport F hs.symm) :=
   rfl
 
 end Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
 
 /-- **The cocycle law of a quasi-coherent module on a groupoid in algebraic spaces, read as the
@@ -155,7 +157,7 @@ its two endpoints identified with `a^*ℱ` and `b^*ℱ`. -/
 def legTransition (Z : QuasicoherentModule B S hS G) (a b : P ⟶ G.objects)
     (hab : a ≫ φ = b ≫ φ) :
     (modulePullback B S hS a).obj Z.F.obj ⟶ (modulePullback B S hS b).obj Z.F.obj :=
-  comp₃ (pullbackTransport Z.F.obj (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
+  CategoryTheory.comp₃ (pullbackTransport Z.F.obj (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
     (transitionReindex B S hS Z.F.obj Z.alpha (arrowLift B S hS G φ hpb a b hab))
     (pullbackTransport Z.F.obj (arrowLift_comp_source B S hS G φ hpb a b hab))
 
@@ -163,7 +165,7 @@ def legTransition (Z : QuasicoherentModule B S hS G) (a b : P ⟶ G.objects)
 private theorem legTransition_eq (Z : QuasicoherentModule B S hS G) (a b : P ⟶ G.objects)
     (hab : a ≫ φ = b ≫ φ) :
     legTransition B S hS G φ hpb Z a b hab =
-      comp₃ (pullbackTransport Z.F.obj (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
+      CategoryTheory.comp₃ (pullbackTransport Z.F.obj (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
         (transitionReindex B S hS Z.F.obj Z.alpha (arrowLift B S hS G φ hpb a b hab))
         (pullbackTransport Z.F.obj (arrowLift_comp_source B S hS G φ hpb a b hab)) :=
   rfl
@@ -207,10 +209,10 @@ theorem legTransition_comp (Z : QuasicoherentModule B S hS G) (a b c : P ⟶ G.o
       (composablePairLift_comp_comp B S hS G φ hpb a b c hab hbc hac)
   rw [legTransition_eq B S hS G φ hpb Z a b hab, legTransition_eq B S hS G φ hpb Z b c hbc,
     legTransition_eq B S hS G φ hpb Z a c hac, hcoc ht' hm' hs', transitionComposite_eq₃,
-    comp₃_comp_comp₃ (pullbackTransport_comp Z.F.obj
+    CategoryTheory.comp₃_comp_comp₃ (pullbackTransport_comp Z.F.obj
       (arrowLift_comp_source B S hS G φ hpb a b hab)
       (arrowLift_comp_target B S hS G φ hpb b c hbc).symm hm'),
-    comp₃_comp₃_merge
+    CategoryTheory.comp₃_comp₃_merge
       (pullbackTransport_comp Z.F.obj
         (arrowLift_comp_target B S hS G φ hpb a c hac).symm ht'
         (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
@@ -234,3 +236,4 @@ theorem transitionReindex_legTransition (Z : QuasicoherentModule B S hS G) (q : 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

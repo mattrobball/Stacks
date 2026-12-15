@@ -26,15 +26,17 @@ quasi-affine morphisms along surjective étale morphisms
   statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An open subspace whose preimage in a surjective étale chart is quasi-affine over the chart
 of the base is representable.** For a sheaf `G` over `yoneda a`, a surjective étale `q : c ⟶ a`,
@@ -45,21 +47,21 @@ theorem isRepresentable_openSubspaceOfPoints_of_isQuasiAffineHom_chart
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {a c : BigFppfOver B S hS} (π : G ⟶ yoneda.obj a) (q : c ⟶ a)
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ G} {ρ : yoneda.obj U ⟶ yoneda.obj c}
     (sqg : IsPullback g ρ π (yoneda.map q))
     {W : Set (points B S hS G)} {b : BigFppfOver B S hS} {i : b ⟶ U}
     {k : yoneda.obj b ⟶ (openSubspaceOfPoints B S hS G W).toFunctor}
     (hsqb : IsPullback k (yoneda.map i) (openSubspaceOfPoints B S hS G W).ι g)
-    (hQA : _root_.AlgebraicGeometry.IsQuasiAffineHom
+    (hQA : AlgebraicGeometry.IsQuasiAffineHom
       ((BigFppfOver.toScheme B S hS).map (i ≫ yoneda.preimage ρ))) :
     (openSubspaceOfPoints B S hS G W).toFunctor.IsRepresentable := by
   have _hqari := isQuasiAffineHom_respectsIso.{u}
   set ρ₀ : U ⟶ c := yoneda.preimage ρ
   have hρmap : yoneda.map ρ₀ = ρ := Functor.map_preimage _ _
   have hQAp : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map i ≫ ρ) := by
     rw [← hρmap, ← Functor.map_comp]
     exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ (i ≫ ρ₀)).2 hQA
@@ -68,12 +70,12 @@ theorem isRepresentable_openSubspaceOfPoints_of_isQuasiAffineHom_chart
   have hpb := IsPullback.of_hasPullback
     ((openSubspaceOfPoints B S hS G W).ι ≫ π) (yoneda.map q)
   have hV : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
         (pullback.snd ((openSubspaceOfPoints B S hS G W).ι ≫ π) (yoneda.map q)) := by
     rw [← hpb.isoIsPullback_hom_snd _ _ sqF]
     exact MorphismProperty.RespectsIso.precomp _ _ _ hQAp
-  exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
+  exact CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
     (presheaf_of_surjectiveEtaleChart
       (isEffectiveDescentAlongSurjectiveEtale_isQuasiAffineHom B S hS)
       (isSheaf_openSubspaceOfPoints B S hS hG W)
@@ -84,3 +86,4 @@ theorem isRepresentable_openSubspaceOfPoints_of_isQuasiAffineHom_chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

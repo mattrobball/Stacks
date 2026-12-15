@@ -53,15 +53,17 @@ scalar actions no longer share an instance.
 * [Stacks Project, Tag 0856](https://stacks.math.columbia.edu/tag/0856)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 variable {B S hS F hF}
@@ -86,8 +88,8 @@ which is cartesian on affine charts.  If every section of `I` over an affine cha
 of `s`. -/
 theorem smul_restrictₛₗ_eq_zero_of_isAffine
     (hI : IsCartesianOnAffineCharts I.toSheafOfModules) {W W' : (SmallEtale B S hS F)ᵒᵖ}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W.unop))
-    (hW' : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W'.unop))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W.unop))
+    (hW' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W'.unop))
     (g : W ⟶ W') {s : G.val.obj W}
     (hs : ∀ a : (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O).obj.obj W,
@@ -115,8 +117,8 @@ subsheaf annihilated by a quasi-coherent sheaf of ideals `I` exactly when the se
 over `W` itself kill it — no restriction to a smaller chart has to be tested. -/
 @[stacks 0856 "part (2)"]
 theorem mem_annihilatorSubmodule_obj_of_isAffine
-    (hI : I.toSheafOfModules.IsQuasicoherentOnSite) (W : (SmallEtale B S hS F)ᵒᵖ)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W.unop))
+    (hI : (SheafOfModules.IsQuasicoherentOnSite I.toSheafOfModules)) (W : (SmallEtale B S hS F)ᵒᵖ)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W.unop))
     (s : G.val.obj W) :
     s ∈ (annihilatorSubmodule B S hS F hF I G).toSubmodule.obj W ↔
       ∀ a : (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -149,3 +151,4 @@ theorem mem_annihilatorSubmodule_obj_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

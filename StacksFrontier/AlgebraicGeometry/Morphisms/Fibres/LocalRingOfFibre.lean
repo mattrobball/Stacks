@@ -46,7 +46,8 @@ structure. The second isomorphism is the first composed with Mathlib's
 
 @[expose] public section
 
-open CategoryTheory TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.TensorProduct
 
 universe u
 
@@ -56,8 +57,9 @@ point `f.asFiber x` of the fibre; it is induced by the stalk map of the inclusio
   AlgebraicGeometry.quotientStalkEquivFiberStalk
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X)
 
 /-- **The local ring of a fibre is a base change of the local ring.** Let `f : X ⟶ S` be a
 morphism of schemes and `x ∈ X` with image `s = f x`. With `x` viewed as the point
@@ -109,3 +111,4 @@ theorem tensorResidueFieldEquivFiberStalk_tmul (b : X.presheaf.stalk x)
   exact quotientStalkEquivFiberStalk_mk f x _
 
 end AlgebraicGeometry
+end Stacks

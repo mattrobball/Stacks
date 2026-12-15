@@ -29,9 +29,11 @@ in Interlude I of the proof of Stacks 0F0V, for an arbitrary local `K`-algebra.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace IsLocalRing
+open scoped _root_.IsLocalRing
 
 /-- **A local algebra over a field contains a field as transcendental as its residue field.**
 Let `K` be a field and `A` a local `K`-algebra. There is a field `L` over `K` with a `K`-algebra
@@ -41,20 +43,20 @@ field of `K[X_i]` maps into `A`. -/
 theorem exists_algHom_field_trdeg_residueField_le (K A : Type u) [Field K] [CommRing A]
     [IsLocalRing A] [Algebra K A] :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : L →ₐ[K] A),
-      Algebra.trdeg K (ResidueField A) ≤ Algebra.trdeg K L := by
+      Algebra.trdeg K (_root_.IsLocalRing.ResidueField A) ≤ Algebra.trdeg K L := by
   classical
-  have : FaithfulSMul K (ResidueField A) :=
-    (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap K (ResidueField A)).injective
-  obtain ⟨ι, x, hx⟩ := exists_isTranscendenceBasis' K (ResidueField A)
-  choose y hy using fun i => residue_surjective (R := A) (x i)
+  have : FaithfulSMul K (_root_.IsLocalRing.ResidueField A) :=
+    (faithfulSMul_iff_algebraMap_injective _ _).2 (algebraMap K (_root_.IsLocalRing.ResidueField A)).injective
+  obtain ⟨ι, x, hx⟩ := exists_isTranscendenceBasis' K (_root_.IsLocalRing.ResidueField A)
+  choose y hy using fun i => _root_.IsLocalRing.residue_surjective (R := A) (x i)
   let P := MvPolynomial ι K
-  let ρ : A →ₐ[K] ResidueField A := IsScalarTower.toAlgHom K A (ResidueField A)
+  let ρ : A →ₐ[K] _root_.IsLocalRing.ResidueField A := IsScalarTower.toAlgHom K A (_root_.IsLocalRing.ResidueField A)
   have hρφ : ρ.comp (MvPolynomial.aeval y) = MvPolynomial.aeval x := by
     ext i
     simp [ρ, ← hy i]
   have hunit : ∀ p : nonZeroDivisors P, IsUnit (MvPolynomial.aeval (R := K) y p.val) := by
     rintro ⟨p, hp⟩
-    rw [← residue_ne_zero_iff_isUnit]
+    rw [← _root_.IsLocalRing.residue_ne_zero_iff_isUnit]
     intro h0
     exact nonZeroDivisors.ne_zero hp
       (hx.1 (((DFunLike.congr_fun hρφ p).symm.trans h0).trans (map_zero _).symm))
@@ -67,3 +69,4 @@ theorem exists_algHom_field_trdeg_residueField_le (K A : Type u) [Field K] [Comm
     (AlgebraicIndependent.of_comp (ρ.comp ψ) (hcomp ▸ hx.1)).cardinalMk_le_trdeg
 
 end IsLocalRing
+end Stacks

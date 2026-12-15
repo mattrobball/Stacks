@@ -134,7 +134,7 @@ universe u
 
 section ModuleLevel
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -149,7 +149,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 attribute [instance] isIso_pullbackToposTensorMap
 
@@ -168,7 +168,7 @@ with the pullbacks of the degrees — is one the *kernel* cannot check inside it
 deciding the equality of the two spellings of that seam means unfolding the sheaf tensor product,
 and it then has the four-factor composite to unfold on top of it.  Through `asIso` the `hom` is
 reached by a single projection, and the seam is the only thing left to decide. -/
-def pullbackToposTensorIsoApp (hmos : f.u.IsMorphismOfSites Y.J X.J)
+def pullbackToposTensorIsoApp (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     f.pullbackTopos.obj
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O).obj A).obj B) ≅
@@ -188,7 +188,7 @@ omit [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)] in
 /-- The isomorphism `pullbackToposTensorIsoApp` has
 `Stacks.Sheaves.DerivedPullback.pullbackToposTensorMap` as its underlying morphism. -/
-lemma pullbackToposTensorIsoApp_hom (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma pullbackToposTensorIsoApp_hom (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
     (pullbackToposTensorIsoApp f hmos A B).hom = pullbackToposTensorMap f hmos A B :=
   rfl
@@ -201,7 +201,7 @@ spells the module-level comparison as
 `Stacks.Sheaves.DerivedPullback.pullbackToposTensorMapDeg`.  The two spellings are definitionally
 equal; recording the respelling once here keeps the conversion out of the instantiation of the
 summandwise reduction below. -/
-lemma ι_pullbackToposTensorIsoApp (hmos : f.u.IsMorphismOfSites Y.J X.J)
+lemma ι_pullbackToposTensorIsoApp (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q n : ℤ) (hpq : p + q = n) :
@@ -226,7 +226,7 @@ it there means unfolding the sheaf tensor product at every object of them: done 
 hypothesis of the reduction separately it exhausts the *kernel's* step limit, as does doing it
 once for the reduction's whole conclusion.  Decided here, for *variable* complexes `K` and `L`,
 it is paid once and is cheap, and every instantiation of it below is a substitution. -/
-private def pullbackToposTensorTotalIso' (hmos : f.u.IsMorphismOfSites Y.J X.J)
+private def pullbackToposTensorTotalIso' (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (f.pullbackTopos.mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -247,7 +247,7 @@ module-level comparison in `ι_pullbackToposTensorIsoApp` are decided by the *ke
 affordably; performed in one declaration they together exceed its step limit.  Splitting them
 gives each its own budget, and this is the spelling the summandwise reduction's hypothesis is
 stated at, so no conversion is left for the instantiation below. -/
-private lemma ι_pullbackToposTensorIsoApp' (hmos : f.u.IsMorphismOfSites Y.J X.J)
+private lemma ι_pullbackToposTensorIsoApp' (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q n : ℤ) (hpq : ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -467,7 +467,7 @@ end Respelling
 
 section Composite
 
-variable {X Y Z : RingedSite.{u, u, u}}
+variable {X Y Z : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -489,8 +489,8 @@ variable {X Y Z : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (g : RingedToposSiteHom Y Z)
-  (hmosf : f.u.IsMorphismOfSites Y.J X.J) (hmosg : g.u.IsMorphismOfSites Z.J Y.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (g : AlgebraicGeometry.RingedToposSiteHom Y Z)
+  (hmosf : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J)) (hmosg : (CategoryTheory.Functor.IsMorphismOfSites g.u Z.J Y.J))
 
 /-- `Stacks.Sheaves.DerivedPullback.CompositionLaw.pullbackComplexCompIso` at a complex, with the
 degreewise pullback functors written as `CategoryTheory.Functor.mapHomologicalComplex` of the
@@ -568,7 +568,7 @@ private lemma hmod_isoApp (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tenso
       (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g).hom.app
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O).obj A).obj B) ≫
         (pullbackToposTensorIsoApp (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) A B).hom :=
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) A B).hom :=
   (pullbackToposTensorMap_comp f g hmosf hmosg A B).symm
 
 /-- **The summandwise reduction, instantiated.**  This is
@@ -599,7 +599,7 @@ private lemma pullbackToposTensorTotalIso_comp_aux
       pullbackComplexCompIsoApp' f g (HomologicalComplex.mapBifunctor P N
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O) (ComplexShape.up ℤ)) ≫
         (pullbackToposTensorTotalIso' (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom :=
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom :=
   totalComplexComparison_comp_family
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O)
@@ -608,15 +608,15 @@ private lemma pullbackToposTensorTotalIso_comp_aux
     (AlgebraicGeometry.RingedToposSiteHom.pullbackToposCompIso f g)
     (pullbackToposTensorIsoApp g hmosg) (pullbackToposTensorIsoApp f hmosf)
     (pullbackToposTensorIsoApp (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     P N
     (hmod_isoApp f g hmosf hmosg)
     (pullbackToposTensorTotalIso' g hmosg) (pullbackToposTensorTotalIso' f hmosf)
     (pullbackToposTensorTotalIso' (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     (ι_pullbackToposTensorIsoApp' g hmosg) (ι_pullbackToposTensorIsoApp' f hmosf)
     (ι_pullbackToposTensorIsoApp' (g.comp f)
-      (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
+      (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg))
     (pullbackComplexCompIsoApp' f g) (pullbackComplexCompIsoApp'_f f g)
 
 /-- **The comparison of total tensor complexes of Stacks 03EL is compatible with composition of
@@ -646,7 +646,7 @@ theorem pullbackToposTensorTotalIso_comp
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Z.O)
             (ComplexShape.up ℤ)) ≫
         (pullbackToposTensorTotalIso (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom =
       (pullbackComplex f).map ((pullbackToposTensorTotalIso g hmosg P N).hom) ≫
         (pullbackToposTensorTotalIso f hmosf ((pullbackComplex g).obj P)
           ((pullbackComplex g).obj N)).hom ≫
@@ -681,7 +681,7 @@ theorem map_pullbackToposTensorTotalIso_comp
     DerivedCategory.Q.map ((pullbackComplexCompIso f g).hom.app
           (((Stacks.SheafOfModules.Tensor.tensorComplex Z.O).obj P).obj N)) ≫
         DerivedCategory.Q.map (pullbackTensorComplexIso (g.comp f)
-          (RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom =
+          (AlgebraicGeometry.RingedToposSiteHom.isMorphismOfSites_comp_u f g hmosf hmosg) P N).hom =
       DerivedCategory.Q.map ((pullbackComplex f).map
           (pullbackTensorComplexIso g hmosg P N).hom) ≫
         DerivedCategory.Q.map (pullbackTensorComplexIso f hmosf

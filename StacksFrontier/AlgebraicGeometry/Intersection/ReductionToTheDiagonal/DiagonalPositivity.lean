@@ -389,9 +389,9 @@ theorem surjective_eqToHom_hom {R S : CommRingCat.{u}} (h : R = S) :
 
 /-- The two images in `X` of a point of the fibre product `V ×_X W` agree. -/
 theorem image_eq_of_mem_pullback {X V W : Scheme.{u}} (iV : V ⟶ X) (iW : W ⟶ X)
-    (ζ : ↑(pullback iV iW)) :
+    (ζ : ↑(Limits.pullback iV iW)) :
     iW (pullback.snd iV iW ζ) = iV (pullback.fst iV iW ζ) := by
-  have := congrArg (fun n : (pullback iV iW : Scheme.{u}) ⟶ X => n ζ)
+  have := congrArg (fun n : (Limits.pullback iV iW : Scheme.{u}) ⟶ X => n ζ)
     (pullback.condition (f := iV) (g := iW))
   simpa using this.symm
 
@@ -443,18 +443,18 @@ with `I_Δ` the kernel of the local ring map of the diagonal and `J'` the stalk 
 ideal sheaf `pr₁^* ℐ_V ⊔ pr₂^* ℐ_W` of `X ×ₖ X` which cuts out `V ×ₖ W`. This is the properness
 inequality for the diagonal pair `(Δ, V ×ₖ W)` on `X ×ₖ X`. -/
 theorem ringKrullDim_stalk_le_add_of_properIntersection_diagonal {k : Type u} [Field k]
-    {X V W : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (iV : V ⟶ X) (iW : W ⟶ X)
-    [IsClosedImmersion iV] [IsClosedImmersion iW] (ζ : ↑(pullback iV iW))
+    {X V W : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (iV : V ⟶ X) (iW : W ⟶ X)
+    [IsClosedImmersion iV] [IsClosedImmersion iW] (ζ : ↑(Limits.pullback iV iW))
     (hproper : ringKrullDim (X.presheaf.stalk (iV (pullback.fst iV iW ζ))) ≤
       ringKrullDim (V.presheaf.stalk (pullback.fst iV iW ζ)) +
         ringKrullDim (W.presheaf.stalk (pullback.snd iV iW ζ))) :
-    ringKrullDim ((pullback f f).presheaf.stalk
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk
         (pullback.diagonal f (iV (pullback.fst iV iW ζ)))) ≤
-      ringKrullDim ((pullback f f).presheaf.stalk
+      ringKrullDim ((Limits.pullback f f).presheaf.stalk
           (pullback.diagonal f (iV (pullback.fst iV iW ζ))) ⧸
         RingHom.ker ((pullback.diagonal f).stalkMap
           (iV (pullback.fst iV iW ζ))).hom) +
-      ringKrullDim ((pullback f f).presheaf.stalk
+      ringKrullDim ((Limits.pullback f f).presheaf.stalk
           (pullback.diagonal f (iV (pullback.fst iV iW ζ))) ⧸
         AlgebraicGeometry.IdealSheafData.stalk
           (iV.ker.comap (pullback.fst f f) ⊔ iW.ker.comap (pullback.snd f f))
@@ -462,8 +462,8 @@ theorem ringKrullDim_stalk_le_add_of_properIntersection_diagonal {k : Type u} [F
   set v : V := pullback.fst iV iW ζ with hv
   set w : W := pullback.snd iV iW ζ with hw
   set ξ : X := iV v with hξ
-  set P := (pullback f f : Scheme.{u}) with hP
-  set Q := (pullback (iV ≫ f) (iW ≫ f) : Scheme.{u}) with hQ
+  set P := (Limits.pullback f f : Scheme.{u}) with hP
+  set Q := (Limits.pullback (iV ≫ f) (iW ≫ f) : Scheme.{u}) with hQ
   set pt : Q := interToProd f iV iW ζ with hpt
   set m : Q ⟶ P := prodMap f iV iW with hm
   set Δξ : P := pullback.diagonal f ξ with hΔξ
@@ -482,7 +482,7 @@ theorem ringKrullDim_stalk_le_add_of_properIntersection_diagonal {k : Type u} [F
       ((pullback.snd f f).stalkMap Δξ).hom.comp
         (eqToHom (congrArg X.presheaf.stalk hsnd.symm)).hom := by
     rw [hφright0, CommRingCat.hom_comp]
-  set d : (pullback f f).presheaf.stalk Δξ →+* X.presheaf.stalk ξ :=
+  set d : (Limits.pullback f f).presheaf.stalk Δξ →+* X.presheaf.stalk ξ :=
     ((pullback.diagonal f).stalkMap ξ).hom with hdDef
   have hdsurj : Function.Surjective d := (pullback.diagonal f).stalkMap_surjective ξ
   have hptfst : pullback.fst (iV ≫ f) (iW ≫ f) pt = v := by
@@ -492,9 +492,9 @@ theorem ringKrullDim_stalk_le_add_of_properIntersection_diagonal {k : Type u} [F
   have hmpt : m pt = Δξ := by
     have := prodMap_interToProd_apply f iV iW ζ
     simpa [hpt, hm, hξ, hv, hΔξ] using this
-  set ρCat : (pullback f f).presheaf.stalk Δξ ⟶
-      (pullback (iV ≫ f) (iW ≫ f)).presheaf.stalk pt :=
-    eqToHom (congrArg (pullback f f).presheaf.stalk hmpt.symm) ≫ m.stalkMap pt with hρDef
+  set ρCat : (Limits.pullback f f).presheaf.stalk Δξ ⟶
+      (Limits.pullback (iV ≫ f) (iW ≫ f)).presheaf.stalk pt :=
+    eqToHom (congrArg (Limits.pullback f f).presheaf.stalk hmpt.symm) ≫ m.stalkMap pt with hρDef
   have hρsurj : Function.Surjective ρCat.hom :=
     surjective_eqToHom_comp_hom _ ((prodMap f iV iW).stalkMap_surjective pt)
   have hI : RingHom.ker (iV.stalkMap v).hom ≤
@@ -557,7 +557,7 @@ of the multiplicity formula for a regular sequence. No hypothesis on `f`, `X`, `
 ideal sheaves is used. -/
 theorem ringKrullDim_quotient_sup_ker_stalkMap_diagonal {X Y : Scheme.{u}} (f : X ⟶ Y)
     (I J : X.IdealSheafData) (x : X) :
-    ringKrullDim ((pullback f f).presheaf.stalk (pullback.diagonal f x) ⧸
+    ringKrullDim ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f x) ⧸
         (RingHom.ker ((pullback.diagonal f).stalkMap x).hom ⊔
           AlgebraicGeometry.IdealSheafData.stalk
             (I.comap (pullback.fst f f) ⊔ J.comap (pullback.snd f f))
@@ -629,9 +629,9 @@ proper intersection. `e(X, V · W, Z)` is `Stacks.Intersection.intersectionMulti
 diagonal of Tag 0B0U, the regular sequence cutting out the diagonal of Tag 0B0Q, and the \
 Hilbert-polynomial formula of Tag 0B04."]
 theorem intersectionMultiplicity_pos_of_isRegular {k : Type u} [Field k] [IsAlgClosed k]
-    {X V W : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsVariety k f] (hX : IsRegular X)
+    {X V W : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] (hX : AlgebraicGeometry.IsRegular X)
     (iV : V ⟶ X) (iW : W ⟶ X) [IsClosedImmersion iV] [IsClosedImmersion iW]
-    (ζ : ↑(pullback iV iW))
+    (ζ : ↑(Limits.pullback iV iW))
     (hcomponent : ringKrullDim (X.presheaf.stalk (iV (pullback.fst iV iW ζ)) ⧸
       AlgebraicGeometry.IdealSheafData.stalk (iV.ker ⊔ iW.ker)
         (iV (pullback.fst iV iW ζ))) = 0)
@@ -644,13 +644,13 @@ theorem intersectionMultiplicity_pos_of_isRegular {k : Type u} [Field k] [IsAlgC
   have : Smooth (pullback.fst f f ≫ f) :=
     AlgebraicGeometry.smooth_pullback_of_isRegular f f hX hX
   have : IsRegularLocalRing
-      ((pullback f f).presheaf.stalk (pullback.diagonal f ξ)) :=
-    AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field
+      ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ)) :=
+    Root.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth_over_field
       (pullback.fst f f ≫ f) _
   obtain ⟨c, hc⟩ := Stacks.Intersection.exists_topologicalKrullDim_eq_natCast f
   obtain ⟨g, hgreg, hgspan⟩ :=
     exists_isRegular_fin_generating_ker_stalkMap_diagonal f hX ξ hc
-  have h0 : ringKrullDim ((pullback f f).presheaf.stalk (pullback.diagonal f ξ) ⧸
+  have h0 : ringKrullDim ((Limits.pullback f f).presheaf.stalk (pullback.diagonal f ξ) ⧸
       (RingHom.ker ((pullback.diagonal f).stalkMap ξ).hom ⊔
         AlgebraicGeometry.IdealSheafData.stalk
           (iV.ker.comap (pullback.fst f f) ⊔ iW.ker.comap (pullback.snd f f))

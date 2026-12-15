@@ -44,17 +44,19 @@ the source and target sites at the coefficient universe `max (u + 1) a` are spec
 * [Stacks Project, Tag 07AT](https://stacks.math.columbia.edu/tag/07AT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Opposite
+open _root_.CategoryTheory Category Limits Opposite
 
 namespace AlgebraicGeometry.Stack.LisseEtale
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory AlgebraicGeometry.Stack CategoryTheory.Functor.DirectImageFibre
+open _root_.CategoryTheory AlgebraicGeometry.Stack CategoryTheory.Functor.DirectImageFibre
 
 universe u w a
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
   (f : 𝒳 ⟶ 𝒴) (hf : AlgebraicStacks.IsSmooth B S hS f)
 
@@ -84,14 +86,14 @@ public theorem rightDerived_sheafPushforward_iso_sheafify_fibreCohomology (p : �
       (topology.{u, w} B S hS 𝒳) AddCommGrpCat.{max (u + 1) a}
     letI := IsGrothendieckAbelian.enoughInjectives
       (C := Sheaf (topology.{u, w} B S hS 𝒳) AddCommGrpCat.{max (u + 1) a})
-    letI := Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, a}
+    letI := CategoryTheory.Functor.sheafPushforwardCocontinuous_additive.{u + 1, u + 1, u, u, a}
       (siteFunctor.{u, w} B S hS f hf).val
       (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)
     Nonempty
         (((siteFunctor.{u, w} B S hS f hf).val.sheafPushforwardCocontinuous
             AddCommGrpCat.{max (u + 1) a} (topology.{u, w} B S hS 𝒳)
             (topology.{u, w} B S hS 𝒴)).rightDerived p ≅
-          Functor.derivedPresheafDirectImage.{u + 1, u + 1, u, u, a}
+          CategoryTheory.Functor.derivedPresheafDirectImage.{u + 1, u + 1, u, u, a}
               (topology.{u, w} B S hS 𝒳) (siteFunctor.{u, w} B S hS f hf).val p ⋙
             presheafToSheaf (topology.{u, w} B S hS 𝒴) AddCommGrpCat.{max (u + 1) a}) ∧
       ∀ y : LisseEtale.{u, w} B S hS 𝒴,
@@ -100,7 +102,7 @@ public theorem rightDerived_sheafPushforward_iso_sheafify_fibreCohomology (p : �
         letI := Stacks.Cohomology.SiteModules.site_hasExt_addCommGrp.{u + 1, u, max (u + 1) a}
           (J := fibreTopology (topology.{u, w} B S hS 𝒳) (siteFunctor.{u, w} B S hS f hf).val y)
         Nonempty
-          (Functor.derivedPresheafDirectImage.{u + 1, u + 1, u, u, a}
+          (CategoryTheory.Functor.derivedPresheafDirectImage.{u + 1, u + 1, u, u, a}
                 (topology.{u, w} B S hS 𝒳) (siteFunctor.{u, w} B S hS f hf).val p ⋙
               (evaluation (LisseEtale.{u, w} B S hS 𝒴)ᵒᵖ AddCommGrpCat.{max (u + 1) a}).obj
                 (op y) ≅
@@ -123,3 +125,4 @@ public theorem rightDerived_sheafPushforward_iso_sheafify_fibreCohomology (p : �
 end AlgebraicGeometry.Stack.LisseEtale
 
 end
+end Stacks

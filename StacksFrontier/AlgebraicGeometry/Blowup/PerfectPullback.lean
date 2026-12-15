@@ -64,9 +64,10 @@ its proof does not use.
 * [Stacks Project, Tag 09UA](https://stacks.math.columbia.edu/tag/09UA)
 * [Stacks Project, Tag 09U8](https://stacks.math.columbia.edu/tag/09U8)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite StrictlyPerfect TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite StrictlyPerfect TensorProduct
 open TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.Cohomology.TorAmplitude.BoundedFlatRepresentative
 
@@ -75,6 +76,7 @@ universe u v w
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Injectivity after tensoring with an affine blowup algebra -/
 
@@ -146,13 +148,13 @@ private theorem lTensor_injective_of_localization_base
 
 /-! ### The standard affine chart of a blowup -/
 
-variable {X : Scheme.{u}} (I : X.IdealSheafData)
+variable {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
 
 /-- The standard affine chart of the blowup of `X` in `I` attached to a section `a` of `I` over
 an affine open `U`: the spectrum of the affine blowup algebra `Γ(X, U)[I/a]`, mapped into the
 blowup through the chart of the relative `Proj` of the Rees algebra. -/
 private def affineBlowupChart (U : X.affineOpens) (a : I.ideal U) :
-    Spec (.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
+    AlgebraicGeometry.Spec (.of (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
       (Localization.Away (a : X.presheaf.obj (op U.val))))) ⟶ blowUp I :=
   (affineBlowupStandardOpenIso I U a).hom ≫
     Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp I U a
@@ -160,7 +162,7 @@ private def affineBlowupChart (U : X.affineOpens) (a : I.ideal U) :
 /-- The chart lies over `X` through the structure map of the affine blowup algebra. -/
 private theorem affineBlowupChart_blowUpToBase (U : X.affineOpens) (a : I.ideal U) :
     affineBlowupChart I U a ≫ blowUpToBase I =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap (X.presheaf.obj (op U.val))
           (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
             (Localization.Away (a : X.presheaf.obj (op U.val)))))) ≫
@@ -175,7 +177,7 @@ private theorem affineBlowupChart_blowUpToBase (U : X.affineOpens) (a : I.ideal 
 /-- The charts attached to the sections of `I` over the affine opens of `X` cover the blowup. -/
 private theorem exists_affineBlowupChart_preimage (x : blowUp I) :
     ∃ (U : X.affineOpens) (a : I.ideal U), ∃ y, affineBlowupChart I U a y = x := by
-  obtain ⟨V, hV, hx, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hx, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := X) (x := blowUpToBase I x) (U := ⊤) trivial
   let U : X.affineOpens := ⟨V, hV⟩
   have hx' : x ∈ (blowUpToBase I ⁻¹ᵁ U.val).carrier := hx
@@ -184,7 +186,7 @@ private theorem exists_affineBlowupChart_preimage (x : blowUp I) :
   refine ⟨U, a, (affineBlowupStandardOpenIso I U a).inv z, ?_⟩
   have hcancel : (affineBlowupStandardOpenIso I U a).hom
       ((affineBlowupStandardOpenIso I U a).inv z) = z := by
-    rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]
     rfl
   rw [← hz]
   change (Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp I U a)
@@ -195,10 +197,10 @@ private theorem exists_affineBlowupChart_preimage (x : blowUp I) :
 
 /-- The chart is an open immersion. -/
 private instance affineBlowupChart_isOpenImmersion (U : X.affineOpens) (a : I.ideal U) :
-    IsOpenImmersion (affineBlowupChart I U a) := by
-  have : IsOpenImmersion
+    AlgebraicGeometry.IsOpenImmersion (affineBlowupChart I U a) := by
+  have : AlgebraicGeometry.IsOpenImmersion
       (Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) U) :=
-    MorphismProperty.of_isPullback (P := @IsOpenImmersion)
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsOpenImmersion)
       (Stacks.RelativeProj.Situation.relativeProjChart_isPullback (reesSituation I) U).flip
       inferInstance
   dsimp only [affineBlowupChart, Stacks.AlgebraicGeometry.AffineBlowupLift.chartToBlowUp]
@@ -208,37 +210,37 @@ private instance affineBlowupChart_isOpenImmersion (U : X.affineOpens) (a : I.id
 
 /-- The germ map of an affine open, composed with the stalk map of `Spec Γ(X, U) ⟶ X`, is the
 canonical map of `Γ(X, U)` to the stalk of the structure sheaf of its spectrum. -/
-private theorem fromSpec_germ {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
-    (y : Spec (X.presheaf.obj (op U))) (hy : hU.fromSpec y ∈ U) :
+private theorem fromSpec_germ {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (y : AlgebraicGeometry.Spec (X.presheaf.obj (op U))) (hy : hU.fromSpec y ∈ U) :
     X.presheaf.germ U (hU.fromSpec y) hy ≫ hU.fromSpec.stalkMap y =
-      StructureSheaf.toStalk (X.presheaf.obj (op U)) y := by
-  rw [Scheme.Hom.germ_stalkMap, hU.fromSpec_app_self, Category.assoc]
-  exact congrArg (fun t => (Scheme.ΓSpecIso Γ(X, U)).inv ≫ t)
-    ((Spec Γ(X, U)).presheaf.germ_res (eqToHom hU.fromSpec_preimage_self) y hy)
+      AlgebraicGeometry.StructureSheaf.toStalk (X.presheaf.obj (op U)) y := by
+  rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap, hU.fromSpec_app_self, Category.assoc]
+  exact congrArg (fun t => (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv ≫ t)
+    ((AlgebraicGeometry.Spec Γ(X, U)).presheaf.germ_res (eqToHom hU.fromSpec_preimage_self) y hy)
 
 /-- For an affine chart `j : Spec S ⟶ Y` of a scheme over an affine open `U` of `X`, the germ
 map at `U` followed by the two stalk maps is the structure map `Γ(X, U) ⟶ S` followed by the
 canonical map of `S` to the stalk of `Spec S` at the chosen point. -/
-private theorem chart_germ {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens}
-    (hU : IsAffineOpen U)
+private theorem chart_germ {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U)
     (S : CommRingCat.{u}) (α : X.presheaf.obj (op U) ⟶ S)
-    (j : Spec S ⟶ Y) (hj : j ≫ f = Spec.map α ≫ hU.fromSpec)
-    (y : Spec S) (hy : f (j y) ∈ U) :
+    (j : AlgebraicGeometry.Spec S ⟶ Y) (hj : j ≫ f = AlgebraicGeometry.Spec.map α ≫ hU.fromSpec)
+    (y : AlgebraicGeometry.Spec S) (hy : f (j y) ∈ U) :
     X.presheaf.germ U (f (j y)) hy ≫ f.stalkMap (j y) ≫ j.stalkMap y =
-      α ≫ StructureSheaf.toStalk S y := by
-  rw [← Scheme.Hom.stalkMap_comp]
+      α ≫ AlgebraicGeometry.StructureSheaf.toStalk S y := by
+  rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   change X.presheaf.germ U ((j ≫ f) y) hy ≫ (j ≫ f).stalkMap y = _
   change (j ≫ f) y ∈ U at hy
   revert hy
   rw [hj]
   intro hy
-  have hy' : hU.fromSpec (Spec.map α y) ∈ U := hy
-  have key : X.presheaf.germ U (hU.fromSpec (Spec.map α y)) hy' ≫
-      hU.fromSpec.stalkMap (Spec.map α y) ≫ (Spec.map α).stalkMap y =
-      α ≫ StructureSheaf.toStalk S y := by
-    rw [← Category.assoc, fromSpec_germ hU (Spec.map α y) hy']
-    exact stalkMap_toStalk α y
-  rw [Scheme.Hom.stalkMap_comp]
+  have hy' : hU.fromSpec (AlgebraicGeometry.Spec.map α y) ∈ U := hy
+  have key : X.presheaf.germ U (hU.fromSpec (AlgebraicGeometry.Spec.map α y)) hy' ≫
+      hU.fromSpec.stalkMap (AlgebraicGeometry.Spec.map α y) ≫ (AlgebraicGeometry.Spec.map α).stalkMap y =
+      α ≫ AlgebraicGeometry.StructureSheaf.toStalk S y := by
+    rw [← Category.assoc, fromSpec_germ hU (AlgebraicGeometry.Spec.map α y) hy']
+    exact AlgebraicGeometry.stalkMap_toStalk α y
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
   exact key
 
 /-- **Injectivity after tensoring passes from an affine chart to the stalks it covers.** Let
@@ -250,15 +252,15 @@ the stalk of `𝒪_X` at the image point and the stalk of `𝒪_Y`.
 The stalks are localizations of `Γ(X, U)` and of `S`, and localization is flat, so both the
 passage to `Γ(X, U)` and the passage from `S` are flat base changes. -/
 private theorem lTensor_stalk_injective_of_chart
-    {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (S : CommRingCat.{u}) [Algebra Γ(X, U) S]
-    (j : Spec S ⟶ Y) [IsOpenImmersion j]
-    (hj : j ≫ f = Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) S)) ≫ hU.fromSpec)
+    (j : AlgebraicGeometry.Spec S ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
+    (hj : j ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) S)) ≫ hU.fromSpec)
     (hS : ∀ {M N : Type u} [AddCommGroup M] [Module Γ(X, U) M]
         [AddCommGroup N] [Module Γ(X, U) N] [Module.Flat Γ(X, U) M]
         (φ : M →ₗ[Γ(X, U)] N), Function.Injective φ →
         Function.Injective (φ.lTensor S))
-    (y : Spec S) {M N : Type u}
+    (y : AlgebraicGeometry.Spec S) {M N : Type u}
     [AddCommGroup M] [Module (X.presheaf.stalk (f (j y))) M]
     [AddCommGroup N] [Module (X.presheaf.stalk (f (j y))) N]
     (hflat : Module.Flat (X.presheaf.stalk (f (j y))) M)
@@ -268,14 +270,14 @@ private theorem lTensor_stalk_injective_of_chart
   let R := Γ(X, U)
   let A := X.presheaf.stalk (f (j y))
   let B := Y.presheaf.stalk (j y)
-  let T := (Spec S).presheaf.stalk y
+  let T := (AlgebraicGeometry.Spec S).presheaf.stalk y
   have : y.asIdeal.IsPrime := y.isPrime
   have hx : f (j y) ∈ U := by
     change (j ≫ f) y ∈ U
     rw [hj]
-    have hm : hU.fromSpec (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) S)) y) ∈
+    have hm : hU.fromSpec (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) S)) y) ∈
       hU.fromSpec.opensRange := ⟨_, rfl⟩
-    simpa only [Scheme.Hom.comp_apply, hU.opensRange_fromSpec] using hm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hU.opensRange_fromSpec] using hm
   let : Algebra R A := X.presheaf.algebra_section_stalk ⟨f (j y), hx⟩
   have : IsLocalization.AtPrime A (hU.primeIdealOf ⟨f (j y), hx⟩).asIdeal :=
     hU.isLocalization_stalk ⟨f (j y), hx⟩
@@ -283,9 +285,9 @@ private theorem lTensor_stalk_injective_of_chart
   let : Algebra R B := (algebraMap A B).comp (algebraMap R A) |>.toAlgebra
   have : IsScalarTower R A B := IsScalarTower.of_algebraMap_eq' rfl
   let e : B ≃+* T := (asIso (j.stalkMap y)).commRingCatIsoToRingEquiv
-  let : Algebra S T := StructureSheaf.stalkAlgebra (R := S) y
+  let : Algebra S T := AlgebraicGeometry.StructureSheaf.stalkAlgebra (R := S) y
   have : IsLocalization.AtPrime T y.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk (R := S) y
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk (R := S) y
   let : Algebra S B := (e.symm.toRingHom.comp (algebraMap S T)).toAlgebra
   have : IsLocalization.AtPrime B y.asIdeal :=
     (IsLocalization.isLocalization_iff_of_ringEquiv y.asIdeal.primeCompl e.symm).mp
@@ -315,7 +317,7 @@ private theorem lTensor_stalk_injective_of_chart
 /-- The module structure of the stalk of an `𝒪_X`-module over the stalk of the structure sheaf,
 seated at the spelling of the ring sheaf used by the pullback adjunction. -/
 @[reducible]
-private instance stalkModule {Z : RingedSpace.{u, u}}
+private instance stalkModule {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     (M : SheafOfModules.{u} (structureSheafRing Z))
     (z : Z) : Module (Z.presheaf.stalk z) ↑(TopCat.Presheaf.stalk M.val.presheaf z) :=
   PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -324,14 +326,14 @@ private instance stalkModule {Z : RingedSpace.{u, u}}
 /-- The module structure of the stalk of an `𝒪_X`-module on a scheme, at the spelling in which
 the structure sheaf of the scheme is written. -/
 @[reducible]
-private instance stalkModuleScheme {X : Scheme.{u}}
+private instance stalkModuleScheme {X : AlgebraicGeometry.Scheme.{u}}
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (z : X) :
     Module (X.presheaf.stalk z) ↑(TopCat.Presheaf.stalk M.val.presheaf z) :=
   stalkModule M z
 
 /-- The stalk map of a morphism of `𝒪_X`-modules sends the germ of a section to the germ of its
 image. -/
-private theorem stalkMapAdd_germ' {Z : RingedSpace.{u, u}}
+private theorem stalkMapAdd_germ' {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     {M N : SheafOfModules.{u} (structureSheafRing Z)} (φ : M ⟶ N) (z : Z)
     (V : Opens Z.carrier) (hz : z ∈ V) (s : M.val.obj (op V)) :
     OXModule.stalkMapAdd M N φ z (TopCat.Presheaf.germ M.val.presheaf V z hz s) =
@@ -343,14 +345,14 @@ private theorem stalkMapAdd_germ' {Z : RingedSpace.{u, u}}
     ((PresheafOfModules.toPresheaf _).map φ.val) s
 
 /-- The stalk map of a morphism of `𝒪_X`-modules at a point, as a linear map of stalks. -/
-private def stalkMapLinear {Z : RingedSpace.{u, u}}
+private def stalkMapLinear {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     {M N : SheafOfModules.{u} (structureSheafRing Z)} (φ : M ⟶ N) (z : Z) :
     ↑(TopCat.Presheaf.stalk M.val.presheaf z) →ₗ[Z.presheaf.stalk z]
       ↑(TopCat.Presheaf.stalk N.val.presheaf z) :=
   OXModule.stalkLinearMap M N φ z
 
 /-- `stalkMapLinear` sends the germ of a section to the germ of its image. -/
-private theorem stalkMapLinear_germ {Z : RingedSpace.{u, u}}
+private theorem stalkMapLinear_germ {Z : AlgebraicGeometry.RingedSpace.{u, u}}
     {M N : SheafOfModules.{u} (structureSheafRing Z)} (φ : M ⟶ N) (z : Z)
     (V : Opens Z.carrier) (hz : z ∈ V) (s : M.val.obj (op V)) :
     stalkMapLinear φ z (TopCat.Presheaf.germ M.val.presheaf V z hz s) =
@@ -388,7 +390,7 @@ is.** The stalk of a pullback at `x` is the base change along the germ map of th
 (Stacks 0098), and under that identification the stalk map of `f^*φ` is the base change of the
 stalk map of `φ`. -/
 private theorem stalk_pullback_injective_of_tensor
-    {Y Z : RingedSpace.{u, u}} (f : Y ⟶ Z)
+    {Y Z : AlgebraicGeometry.RingedSpace.{u, u}} (f : Y ⟶ Z)
     {M N : SheafOfModules.{u} (structureSheafRing Z)} (φ : M ⟶ N) (x : Y)
     (h : letI : Algebra (Z.presheaf.stalk (f.hom.base x)) (Y.presheaf.stalk x) :=
         (f.hom.stalkMap x).hom.toAlgebra
@@ -437,14 +439,14 @@ private theorem stalk_pullback_injective_of_tensor
 
 /-- `lTensor_stalk_injective_of_chart` for the stalk map of a morphism of `𝒪_X`-modules. -/
 private theorem lTensor_stalkMapLinear_injective_of_chart
-    {X Y : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U)
-    (S : CommRingCat.{u}) [Algebra Γ(X, U) S] (j : Spec S ⟶ Y) [IsOpenImmersion j]
-    (hj : j ≫ f = Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) S)) ≫ hU.fromSpec)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (S : CommRingCat.{u}) [Algebra Γ(X, U) S] (j : AlgebraicGeometry.Spec S ⟶ Y) [AlgebraicGeometry.IsOpenImmersion j]
+    (hj : j ≫ f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U) S)) ≫ hU.fromSpec)
     (hS : ∀ {M N : Type u} [AddCommGroup M] [Module Γ(X, U) M]
       [AddCommGroup N] [Module Γ(X, U) N] [Module.Flat Γ(X, U) M]
       (ψ : M →ₗ[Γ(X, U)] N), Function.Injective ψ →
       Function.Injective (ψ.lTensor S))
-    (y : Spec S) {M N : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} (φ : M ⟶ N)
+    (y : AlgebraicGeometry.Spec S) {M N : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)} (φ : M ⟶ N)
     (hflat : Module.Flat (X.presheaf.stalk (f (j y)))
       ↑(TopCat.Presheaf.stalk M.val.presheaf (f (j y))))
     (hφ : Function.Injective (stalkMapLinear φ (f (j y)))) :
@@ -458,10 +460,10 @@ private theorem lTensor_stalkMapLinear_injective_of_chart
 canonical morphism from the spectrum of the sections on the affine open. -/
 private theorem affineBlowupChart_comp_eq_fromSpec (U : X.affineOpens) (a : I.ideal U) :
     affineBlowupChart I U a ≫ blowUpToBase I =
-      Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (op U.val))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.obj (op U.val))
         (affineBlowupAlgebra (I.ideal U) (a : X.presheaf.obj (op U.val))
           (Localization.Away (a : X.presheaf.obj (op U.val)))))) ≫ U.property.fromSpec := by
-  simpa only [IsAffineOpen.fromSpec, Category.assoc] using affineBlowupChart_blowUpToBase I U a
+  simpa only [AlgebraicGeometry.IsAffineOpen.fromSpec, Category.assoc] using affineBlowupChart_blowUpToBase I U a
 
 /-- **Pullback to a blowup keeps an injection with flat source injective.** On the standard
 affine chart `Spec Γ(X, U)[I/a]` the structure map lands in the localization `Γ(X, U)_a`, and
@@ -573,7 +575,7 @@ private theorem quasiIso_map_of_twoTerm_of_mono {C D : Type*} [Category* C] [Cat
 which it is invertible, provided the degreewise pullback of the quasi-isomorphism is again a
 quasi-isomorphism. -/
 private theorem isIso_derivedPullbackComparison_of_quasiIso
-    {X' X : RingedSpace.{u, u}} (f : X' ⟶ X)
+    {X' X : AlgebraicGeometry.RingedSpace.{u, u}} (f : X' ⟶ X)
     {K L : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ}
     (q : K ⟶ L) (hq : QuasiIso q)
     (hqp : QuasiIso (((modulePullback f).mapHomologicalComplex (.up ℤ)).map q))
@@ -728,3 +730,4 @@ theorem hasTorAmplitude_modulePullback_blowUpToBase (F : OXMod.{u, u} X.toRinged
 end AlgebraicGeometry
 
 end
+end Stacks

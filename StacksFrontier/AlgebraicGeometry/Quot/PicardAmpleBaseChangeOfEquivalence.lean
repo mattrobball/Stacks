@@ -65,11 +65,13 @@ it up.
 * [Stacks Project, Tag 0DQ0](https://stacks.math.columbia.edu/tag/0DQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -83,10 +85,10 @@ def picardAmpleCanonicalSquare
     (h0D5A : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     {U : BigFppfOver B integerBase hZ}
     (g : Stack.schemeStack.{u, w} B integerBase hZ U ⟶ curvesAlgebraicStack B hZ h0D5A) :
-    Bicategory.TwoCommSq g.hom
+    CategoryTheory.Bicategory.TwoCommSq g.hom
       (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ
         (polarizedCurvesToCurves_isAlgebraic_smooth_surjective.{w, u} B hZ).2.1.1 h0D5A).hom :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
     (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ
       (polarizedCurvesToCurves_isAlgebraic_smooth_surjective.{w, u} B hZ).2.1.1 h0D5A).hom
 
@@ -96,8 +98,8 @@ def isTwoFibreProduct_picardAmpleCanonicalSquare
     (h0D5A : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     {U : BigFppfOver B integerBase hZ}
     (g : Stack.schemeStack.{u, w} B integerBase hZ U ⟶ curvesAlgebraicStack B hZ h0D5A) :
-    Bicategory.IsTwoFibreProduct (picardAmpleCanonicalSquare.{u, w} h0D5A g) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+    CategoryTheory.Bicategory.IsTwoFibreProduct (picardAmpleCanonicalSquare.{u, w} h0D5A g) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
     (polarizedCurvesToCurvesAlgebraicOfPolarized B hZ
       (polarizedCurvesToCurves_isAlgebraic_smooth_surjective.{w, u} B hZ).2.1.1 h0D5A).hom
 
@@ -127,7 +129,7 @@ def picardAmpleBaseChangeOfEquivalence
     (chartMap : Stack.schemeStack.{u, w} B integerBase hZ family.base ⟶
       Stack.schemeStack.{u, w} B integerBase hZ U)
     (chartMap_isEquivalence :
-      Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor chartMap.hom))
+      Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor chartMap.hom))
     (toPolarized : substack.toAlgebraicStack ⟶ polarizedCurvesAlgebraicStack B hZ
       (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)
       (isAlgebraicStack_polarizedCurvesUnconditional_of_h0D4X B hZ
@@ -140,7 +142,7 @@ def picardAmpleBaseChangeOfEquivalence
           chartMap).hom ≅
       p ≫ (picardAmpleCanonicalSquare.{u, w} h0D5A g).fst)
     (ev : toPolarized.hom ≅ p ≫ (picardAmpleCanonicalSquare.{u, w} h0D5A g).snd)
-    (hp : Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor p)) :
+    (hp : Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor p)) :
     PicardAmpleBaseChange (polarizedCurvesToCurves_isAlgebraic_smooth_surjective.{w, u} B hZ).2.1.1
       h0D5A h0D04 U g where
   family := family
@@ -164,9 +166,9 @@ def picardAmpleBaseChangeOfEquivalence
       toPolarized.hom eu ev).iso
   isTwoFibreProduct :=
     Stack.AlgebraicStacks.isTwoFibreProduct_of_toCatFiberedInGroupoids B integerBase hZ _
-      (Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
         (isTwoFibreProduct_picardAmpleCanonicalSquare.{u, w} h0D5A g)
-        (Bicategory.TwoCommSq.PreHom.ofPrecomposeLegs
+        (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofPrecomposeLegs
           (picardAmpleCanonicalSquare.{u, w} h0D5A g) p _ toPolarized.hom eu ev)
         hp)
 
@@ -187,14 +189,14 @@ theorem nonempty_picardAmpleBaseChange_of_exists_equivalence
               family.picardSituation) ∧
         ∃ chartMap : Stack.schemeStack.{u, w} B integerBase hZ family.base ⟶
           Stack.schemeStack.{u, w} B integerBase hZ U,
-          Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor chartMap.hom) ∧
+          Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor chartMap.hom) ∧
           ∃ (toPolarized : substack.toAlgebraicStack ⟶ polarizedCurvesAlgebraicStack B hZ
               (polarizedProjection_comp_schemeOverIntegers_isFiberedInGroupoids B)
               (isAlgebraicStack_polarizedCurvesUnconditional_of_h0D4X B hZ
                 (polarizedCurvesToCurves_isAlgebraic_smooth_surjective.{w, u} B hZ).2.1.1))
             (p : substack.toAlgebraicStack.val ⟶
               (picardAmpleCanonicalSquare.{u, w} h0D5A g).pt),
-            Functor.IsEquivalence (CatFiberedInGroupoids.homFunctor p) ∧
+            Functor.IsEquivalence (CategoryTheory.CatFiberedInGroupoids.homFunctor p) ∧
             Nonempty ((((substack.inclusion ≫ Space.picardToBaseAlgebraic.{u, w}
                     (Space.modulePushforwardCoherence B integerBase hZ) family.picardSituation
                     (h0D04 family)) ≫
@@ -213,3 +215,4 @@ theorem nonempty_picardAmpleBaseChange_of_exists_equivalence
 end AlgebraicGeometry
 
 end
+end Stacks

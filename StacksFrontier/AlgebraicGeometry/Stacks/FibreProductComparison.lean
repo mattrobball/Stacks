@@ -70,9 +70,10 @@ the 2-category of algebraic stacks. The two agree on underlying 1-morphisms by d
 * [Stacks Project, Tag 04XB](https://stacks.math.columbia.edu/tag/04XB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
 
@@ -99,10 +100,10 @@ noncomputable def comparison (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 �
       twoFibreProductAlgebraicStack B S hS (f ≫ h) (g ≫ h) :=
   Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom
-      ({ toFunctor := TwoFibreProductOver.mapBaseOver
+      ({ toFunctor := CategoryTheory.TwoFibreProductOver.mapBaseOver
           𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
           f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-          (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
          w := by rfl } :
         (twoFibreProductAlgebraicStack B S hS f g).val.val ⥤ᵇ
           (twoFibreProductAlgebraicStack B S hS (f ≫ h) (g ≫ h)).val.val))
@@ -114,11 +115,11 @@ noncomputable def comparisonCospanRight (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) 
       twoFibreProductAlgebraicStack B S hS h h :=
   Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom
-      ({ toFunctor := TwoFibreProductOver.mapBothOver
+      ({ toFunctor := CategoryTheory.TwoFibreProductOver.mapBothOver
           𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
           f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-          (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-          (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
          w := by rfl } :
         (twoFibreProductAlgebraicStack B S hS (f ≫ h) (g ≫ h)).val.val ⥤ᵇ
         (twoFibreProductAlgebraicStack B S hS h h).val.val))
@@ -138,47 +139,47 @@ whose apex is `𝒳 ×_𝒵 𝒴`, whose first leg is the comparison `i` and who
 projection followed by `f`. The filler is
 `CategoryTheory.TwoFibreProductOver.relativeDiagonalSquareIsoOver`. -/
 noncomputable def comparisonSquare (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒯) :
-    Bicategory.TwoCommSq (comparisonCospanRight B S hS f g h).hom
+    CategoryTheory.Bicategory.TwoCommSq (comparisonCospanRight B S hS f g h).hom
       (relativeDiagonalAlgebraicStacks B S hS h).hom where
   pt := (twoFibreProductAlgebraicStack B S hS f g).val
   fst := (comparison B S hS f g h).hom
   snd := ((twoFibreProductSquareAlgebraicStacks B S hS f g).fst ≫ f).hom
   iso := Bicategory.InducedBicategory.isoMk (BasedNatIso.mkNatIso
-    (TwoFibreProductOver.relativeDiagonalSquareIsoOver
+    (CategoryTheory.TwoFibreProductOver.relativeDiagonalSquareIsoOver
       𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
       f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p h.hom))
-    (TwoFibreProductOver.isHomLift_relativeDiagonalSquareIsoOver
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom))
+    (CategoryTheory.TwoFibreProductOver.isHomLift_relativeDiagonalSquareIsoOver
       𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
       f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p h.hom)))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)))
 
 /-- The canonical pre-morphism of 2-commutative squares from
 `AlgebraicGeometry.Stack.comparisonSquare` to the canonical 2-fibre product square of its cospan.
 Its 1-morphism is `CategoryTheory.TwoFibreProductOver.toRelativeDiagonalPullbackOver`, and both
 of its comparison 2-cells are identities. -/
 noncomputable def comparisonPreHom (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒯) :
-    Bicategory.TwoCommSq.PreHom (comparisonSquare B S hS f g h)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (comparisonSquare B S hS f g h)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (comparisonCospanRight B S hS f g h).hom
         (relativeDiagonalAlgebraicStacks B S hS h).hom) where
   hom := Bicategory.InducedBicategory.mkHom
-    { toFunctor := TwoFibreProductOver.toRelativeDiagonalPullbackOver
+    { toFunctor := CategoryTheory.TwoFibreProductOver.toRelativeDiagonalPullbackOver
         𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
         f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p h.hom)
-      w := TwoFibreProductOver.toRelativeDiagonalPullbackOver_comp_structureFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom)
+      w := CategoryTheory.TwoFibreProductOver.toRelativeDiagonalPullbackOver_comp_structureFunctor
         𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
         f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-        (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-        (CatFiberedInGroupoids.homFunctor_comp_p h.hom) }
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom) }
   isoFst := Iso.refl _
   isoSnd := Iso.refl _
   compat := by
@@ -189,7 +190,7 @@ noncomputable def comparisonPreHom (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 
         (relativeDiagonalAlgebraicStacks B S hS h).hom.hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ =
       (comparisonCospanRight B S hS f g h).hom.hom.toFunctor.map (𝟙 _) ≫ 𝟙 _ ≫
         (comparisonSquare B S hS f g h).iso.hom.hom.toNatTrans.app x
-    exact CatFiberedInGroupoids.map_id_comp_id_eq
+    exact CategoryTheory.CatFiberedInGroupoids.map_id_comp_id_eq
       (comparisonCospanRight B S hS f g h).hom.hom.toFunctor
       (relativeDiagonalAlgebraicStacks B S hS h).hom.hom.toFunctor
       ((comparisonSquare B S hS f g h).iso.hom.hom.toNatTrans.app x)
@@ -197,18 +198,18 @@ noncomputable def comparisonPreHom (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 
 /-- The square `AlgebraicGeometry.Stack.comparisonSquare` is a 2-fibre product. -/
 noncomputable def isTwoFibreProduct_comparisonSquare
     (f : 𝒳 ⟶ 𝒵) (g : 𝒴 ⟶ 𝒵) (h : 𝒵 ⟶ 𝒯) :
-    Bicategory.IsTwoFibreProduct (comparisonSquare B S hS f g h) :=
-  Bicategory.isTwoFibreProduct_of_isEquivalence_to
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsTwoFibreProduct (comparisonSquare B S hS f g h) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (comparisonCospanRight B S hS f g h).hom
       (relativeDiagonalAlgebraicStacks B S hS h).hom)
     (comparisonPreHom B S hS f g h)
-    (TwoFibreProductOver.isEquivalence_toRelativeDiagonalPullbackOver
+    (CategoryTheory.TwoFibreProductOver.isEquivalence_toRelativeDiagonalPullbackOver
       𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p 𝒯.val.val.p
       f.hom.hom.toFunctor g.hom.hom.toFunctor h.hom.hom.toFunctor
-      (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-      (CatFiberedInGroupoids.homFunctor_comp_p h.hom))
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p h.hom))
 
 /-- The comparison 1-morphism `i : 𝒳 ×_𝒵 𝒴 ⟶ 𝒳 ×_𝒯 𝒴` is representable by algebraic spaces. -/
 @[stacks 050H "part (1): representable by algebraic spaces"]
@@ -270,13 +271,14 @@ theorem relativeDiagonal_comp (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
       relativeDiagonalAlgebraicStacks B S hS f ≫ comparison B S hS f f g := by
   apply Bicategory.InducedBicategory.hom_ext
   apply Bicategory.InducedBicategory.hom_ext
-  exact BasedCategory.BasedFunctor.ext' (TwoFibreProductOver.diagonal_comp_mapBaseOver
+  exact CategoryTheory.BasedCategory.BasedFunctor.ext' (CategoryTheory.TwoFibreProductOver.diagonal_comp_mapBaseOver
     𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p
     f.hom.hom.toFunctor g.hom.hom.toFunctor
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g).hom))
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g).hom))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

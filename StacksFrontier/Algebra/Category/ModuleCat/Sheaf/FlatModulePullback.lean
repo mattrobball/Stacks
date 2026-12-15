@@ -27,9 +27,10 @@ which is also the one the stalkwise criterion is stated over (both are the insta
 directly.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace
 
 universe u
 
@@ -53,3 +54,4 @@ theorem isFlat_modulePullback {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 end RingedSpaceModuleAdjunction
 
 end
+end Stacks

@@ -50,9 +50,11 @@ elements supported at one index, whose preimages are given by `Function.update`.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace minimalPrimes
+open scoped _root_.minimalPrimes
 
 /-- A minimal prime ideal is prime. -/
 instance isPrime_coe {A : Type u} [CommRing A] (q : minimalPrimes A) :
@@ -259,3 +261,4 @@ theorem isLocalization_residueFieldProduct (u : minimalPrimes A → ι)
 end Localization
 
 end minimalPrimes
+end Stacks

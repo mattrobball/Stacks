@@ -70,28 +70,30 @@ scheme `U` is the isomorphism sheaf `Isom(x, y)` on the big fppf site of `U`
 * [Stacks Project, Tag 0CXI](https://stacks.math.columbia.edu/tag/0CXI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_polarizedDiagonalUnconditional
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_polarizedDiagonalUnconditional
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {P Q R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : P ⟶ R) (b : Q ⟶ R) :
     HasLimit (cospan a b) :=
   (hasPullbacks_presheaf_polarizedDiagonalUnconditional (B := B) (S := S) (hS := hS)).has_limit _
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- **The isomorphism sheaf of two polarized families is affine over the base.** For objects `x`,
 `y` of `𝒫olarized` over `U`, the structure morphism of `Isom(x, y)` to the terminal object of
@@ -104,21 +106,21 @@ theorem isAffineHom_toYonedaId_polarizedIsomPresheaf (U : BigFppfOver B S hS)
       (Space.toYonedaId B U.left.obj U.left.property (polarizedIsomPresheaf B hS hT U x y)) := by
   intro Z g
   let W₀ := (BigAffineFppf.inclusion B U.left.obj U.left.property).obj Z
-  have hW₀ : IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj W₀) := Z.property
-  have : IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W₀).val.base) :=
+  have hW₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj W₀) := Z.property
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W₀).val.base) :=
     isAffine_polarizedRestriction_base B hS hT U x W₀ hW₀
   obtain ⟨H, _, ι, hcard, hrep⟩ :=
     PolarizedFamily.exists_corepresentation_isoOverBase_of_sectionBijection
       Stacks.AlgebraicGeometry.ProjectiveDeformation.polarizedIsoSectionBijection _ _
       (polarizedRestriction_base_eq_base B hS hT U x y W₀)
-  have hsize : (Spec (CommRingCat.of H)).size ≤ W₀.left.obj.size := by
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of H))) ≤ (AlgebraicGeometry.Scheme.size W₀.left.obj) := by
     rw [Scheme.size_Spec]
-    refine max_le W₀.left.obj.aleph0_le_size
-      (hcard.trans (max_le W₀.left.obj.aleph0_le_size ?_))
-    refine ((B.inclusion.obj _).mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans ?_
+    refine max_le (AlgebraicGeometry.Scheme.aleph0_le_size W₀.left.obj)
+      (hcard.trans (max_le (AlgebraicGeometry.Scheme.aleph0_le_size W₀.left.obj) ?_))
+    refine ((AlgebraicGeometry.Scheme.mk_sections_le_size (B.inclusion.obj _) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans ?_
     exact (Scheme.size_congr (eqToIso (congrArg B.inclusion.obj
       (polarizedRestriction_base B hS hT U x W₀)))).le
-  have hH : B.Contains (Spec (CommRingCat.of H)) := hsize.trans_lt W₀.left.property
+  have hH : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of H)) := hsize.trans_lt W₀.left.property
   obtain ⟨p, hp⟩ := exists_bijective_polarizedIsomPresheaf_specAlgebraObj B hS hT U x y W₀ H ι
     hH hrep
   let top : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 (B.obj U.left.property))
@@ -128,7 +130,7 @@ theorem isAffineHom_toYonedaId_polarizedIsomPresheaf (U : BigFppfOver B S hS)
   let h := Space.toYonedaId B U.left.obj U.left.property (polarizedIsomPresheaf B hS hT U x y)
   refine ⟨⟨BigFppfOver.specAlgebraObj B U.left.property
     (polarizedRestriction_base B hS hT U x W₀) ι hH,
-      (show IsAffine (Spec (CommRingCat.of H)) from inferInstance)⟩, p, q, ?_⟩
+      (show AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of H)) from inferInstance)⟩, p, q, ?_⟩
   have hw : p ≫ h = yoneda.map q ≫ g := by
     ext T s
     exact hterm.hom_ext _ _
@@ -164,13 +166,13 @@ theorem isAffineHom_diagonal_polarizedStackUnconditional :
       (Stack.diagonal.{u, u, u + 1} B S hS (polarizedStackUnconditional B hS hT)) := by
   intro U y hy F hF hE
   have hp := (polarizedStackUnconditional B hS hT).isFiberedInGroupoids
-  obtain ⟨e⟩ := (TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp hE
+  obtain ⟨e⟩ := (CategoryTheory.TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp hE
   let iI : F ≅ polarizedIsomPresheaf B hS hT U _ _ :=
     (((Functor.whiskeringRight _ _ _).obj uliftFunctor.{u, u}).preimageIso e).symm ≪≫
-      Functor.vertHomPresheafIsoIsomPresheafOfPoint _ hp U y hy
+      CategoryTheory.Functor.vertHomPresheafIsoIsomPresheafOfPoint _ hp U y hy
   refine (Stack.prop_algebraicSpaceMap_iff B S hS
     (fun _ _ f => Space.IsAffineHom B S hS f.hom) U F hF).2 ?_
-  change Space.IsAffineHom B S hS (OverShriek.relocalizeToYoneda U.hom F)
+  change Space.IsAffineHom B S hS (CategoryTheory.OverShriek.relocalizeToYoneda U.hom F)
   have _ := isIso_relocalizeToYoneda_yonedaId B U.left.obj S U.left.property hS U.hom
   rw [← relocalizeToYoneda_eq_map_toYonedaId B U.left.obj S U.left.property hS U.hom F]
   refine Space.isAffineHom_comp_iso _
@@ -189,19 +191,19 @@ along a scheme-valued point over `U` is locally of finite presentation over `U`,
 theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤
-      (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
+      (CategoryTheory.CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
         (polarizedStackUnconditional B hS hT)).val.obj)
-    (hy : y ⋙ (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
+    (hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
         (polarizedStackUnconditional B hS hT)).val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) (polarizedStackUnconditional B hS hT).val.p
-        (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (polarizedStackUnconditional B hS hT).val.p
+        (CategoryTheory.CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
           (polarizedStackUnconditional B hS hT)).val.p y
-        (CatFiberedInGroupoids.homFunctor
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor
           (Stack.diagonal.{u, u, u + 1} B S hS (polarizedStackUnconditional B hS hT))))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     Space.IsLocallyOfFinitePresentation B S hS
       (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -225,8 +227,8 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
   have : Nonempty I := IsCofiltered.nonempty
   have hp := 𝒳.isFiberedInGroupoids
   have hfib : 𝒳.val.p.IsFibered := hp.isFibered
-  obtain ⟨e⟩ := (TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp hE
-  let pe := PresheafOfCategories.PointwiseEquiv.ofUliftIso e
+  obtain ⟨e⟩ := (CategoryTheory.TwoFibreProductOver.DiagonalFibre.nonempty_equivalenceOver_fst_iff hp hy F).mp hE
+  let pe := CategoryTheory.PresheafOfCategories.PointwiseEquiv.ofUliftIso e
   have haff : ∀ i, IsAffineOver B S hS ((D ⋙ Over.map U.hom).obj i) := fun i => hDaff i
   have hcaff' : IsAffineOver B S hS ((Over.map U.hom).obj c.pt) := hcaff
   set D' : I ⥤ BigAffineFppf B S hS :=
@@ -250,13 +252,13 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
       (D' ⋙ BigAffineFppf.inclusion B S hS)
       ((BigAffineFppf.inclusion B S hS).mapCone c')
   obtain ⟨k, χ, hχ⟩ :=
-    TwoFibreProductOver.DiagonalFibre.VertHom.exists_restrict_eq_of_descentHom hp
-      (TwoFibreProductOver.DiagonalFibre.h1' hy) (TwoFibreProductOver.DiagonalFibre.h2' hy)
+    CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.exists_restrict_eq_of_descentHom hp
+      (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h1' hy) (CategoryTheory.TwoFibreProductOver.DiagonalFibre.h2' hy)
       D c hdesc ((pe.equiv (op c.pt)).symm x)
   refine ⟨colimit.ι (D.op ⋙ F) (op k) (pe.equiv (op (D.obj k)) χ), ?_, ?_⟩
   · rw [colimit.ι_desc_apply]
     refine Eq.trans ?_ ((pe.equiv (op c.pt)).apply_symm_apply x)
-    rw [← hχ, ← TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
+    rw [← hχ, ← CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom.presheaf_map]
     exact (pe.naturality (c.π.app k).op χ).symm
   · have : Subsingleton (colimit (D.op ⋙ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))) := by
       refine Stack.subsingleton_colimit_of_subsingleton _ (fun j => ?_)
@@ -265,7 +267,7 @@ theorem isLocallyOfFinitePresentation_diagonal_polarizedStackUnconditional
 
 /-- An affine morphism of algebraic spaces which is locally of finite presentation is separated
 and of finite presentation (Stacks 03XP part (3)). -/
-private theorem isSeparated_isFinitePresentation_of_isAffineHom (S : Scheme.{u})
+private theorem isSeparated_isFinitePresentation_of_isAffineHom (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (ha : Space.IsAffineHom B S hS f.hom) (hl : Space.IsLocallyOfFinitePresentation B S hS f.hom) :
     Space.IsSeparated B S hS f.hom ∧ Space.IsFinitePresentation B S hS f.hom := by
@@ -287,19 +289,19 @@ theorem diagonal_polarizedStackUnconditional_isSeparated_isFinitePresentation :
         (Stack.diagonal.{u, u, u + 1} B S hS (polarizedStackUnconditional B hS hT)) ∧
       ∀ (U : BigFppfOver B S hS)
         (y : BigFppfOver B U.left.obj U.left.property ⥤
-          (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
+          (CategoryTheory.CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
             (polarizedStackUnconditional B hS hT)).val.obj)
-        (_hy : y ⋙ (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
+        (_hy : y ⋙ (CategoryTheory.CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
             (polarizedStackUnconditional B hS hT)).val.p = Over.map U.hom)
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) (polarizedStackUnconditional B hS hT).val.p
-            (CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (polarizedStackUnconditional B hS hT).val.p
+            (CategoryTheory.CatFiberedInGroupoids.product (polarizedStackUnconditional B hS hT)
               (polarizedStackUnconditional B hS hT)).val.p y
-            (CatFiberedInGroupoids.homFunctor
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor
               (Stack.diagonal.{u, u, u + 1} B S hS (polarizedStackUnconditional B hS hT))))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         Space.IsFinitePresentation B S hS
           (algebraicSpaceMap B S hS U
             ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj
@@ -315,3 +317,4 @@ theorem diagonal_polarizedStackUnconditional_isSeparated_isFinitePresentation :
 end AlgebraicGeometry
 
 end
+end Stacks

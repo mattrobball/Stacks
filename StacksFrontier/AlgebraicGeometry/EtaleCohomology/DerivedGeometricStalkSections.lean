@@ -163,14 +163,14 @@ comparison `F_x ⟶ Γ(x, x⁻¹F)` on abelian sheaves which Stacks 03Q1 identif
 The stalk functor is exact, so its action on unbounded derived categories is a right derived
 functor of itself, and the comparison on sheaves extends uniquely to one of derived categories.
 No hypothesis on `X` or on `K` enters, and no isomorphism is inverted. -/
-public def derivedGeometricStalkToPullbackSections :
+public def _root_.Stacks.AlgebraicGeometry.derivedGeometricStalkToPullbackSections :
     smallEtaleDerivedStalkAb x ⟶
       smallEtaleDerivedPullbackAb x ⋙ smallEtaleDerivedGlobalSections (Spec (.of Ω)) :=
   Stacks.DerivedFunctor.exactDerivedDesc (smallEtaleStalkAb x) (smallEtalePullbackAb x)
     (Sheaf.Γ (smallEtaleTopology (Spec (.of Ω))) Ab.{u + 1})
     (smallEtaleDerivedGlobalSections (Spec (.of Ω)))
     (smallEtaleDerivedGlobalSectionsUnit (Spec (.of Ω)))
-    (geometricStalkToPullbackSectionsAb x)
+    (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x)
 
 /-- On every complex of abelian sheaves on the small étale site of `X`, the canonical map from the
 derived stalk to derived global sections on the geometric point factors the degreewise comparison
@@ -180,14 +180,14 @@ of the stalk and of inverse image with their actions on derived categories.
 
 Since the degreewise action of the stalk functor is a right derived functor of itself, this
 property determines the map. -/
-public theorem derivedGeometricStalkToPullbackSections_fac_app
+public theorem _root_.Stacks.AlgebraicGeometry.derivedGeometricStalkToPullbackSections_fac_app
     (J : HomotopyCategory (Sheaf (smallEtaleTopology X) Ab.{u + 1}) (.up ℤ)) :
     (smallEtaleStalkAb x).mapDerivedCategoryFactorsh.inv.app J ≫
-        (derivedGeometricStalkToPullbackSections x).app (DerivedCategory.Qh.obj J) =
+        (Stacks.AlgebraicGeometry.derivedGeometricStalkToPullbackSections x).app (DerivedCategory.Qh.obj J) =
       DerivedCategory.Qh.map ((Stacks.DerivedFunctor.mapHomotopyCategoryOfComp
           (smallEtaleStalkAb x) (smallEtalePullbackAb x)
           (Sheaf.Γ (smallEtaleTopology (Spec (.of Ω))) Ab.{u + 1})
-          (geometricStalkToPullbackSectionsAb x)).app J) ≫
+          (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x)).app J) ≫
         (smallEtaleDerivedGlobalSectionsUnit (Spec (.of Ω))).app
             (((smallEtalePullbackAb x).mapHomotopyCategory (.up ℤ)).obj J) ≫
           (smallEtaleDerivedGlobalSections (Spec (.of Ω))).map
@@ -196,7 +196,7 @@ public theorem derivedGeometricStalkToPullbackSections_fac_app
     (Sheaf.Γ (smallEtaleTopology (Spec (.of Ω))) Ab.{u + 1})
     (smallEtaleDerivedGlobalSections (Spec (.of Ω)))
     (smallEtaleDerivedGlobalSectionsUnit (Spec (.of Ω)))
-    (geometricStalkToPullbackSectionsAb x) J
+    (Stacks.AlgebraicGeometry.geometricStalkToPullbackSectionsAb x) J
 
 end DerivedPullbackSections
 

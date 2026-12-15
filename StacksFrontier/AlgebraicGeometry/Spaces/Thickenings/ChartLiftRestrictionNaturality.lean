@@ -113,15 +113,17 @@ No `@[stacks]` attribute is claimed: what is proved is a reduction of one step o
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
@@ -210,10 +212,10 @@ the uniqueness half of
 `AlgebraicGeometry.Space.ChartLiftPresentation.derivOfActionSection_bijective`. -/
 theorem eq_restrictActionSection_of_derivOfActionSection
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (g : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart))
     (h : R.presentation.derivOfActionSection (actionSectionEquiv C S hS R.presentation hw hv
@@ -237,10 +239,10 @@ This is
 with its two remaining obligations isolated. -/
 theorem isActionSectionRestrictionNatural_of_coe
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (σ : Γ(P.chartCotangent, (⊤ : P.subScheme.Opens)) →
       Γ(R.presentation.chartCotangent, (⊤ : R.presentation.subScheme.Opens)))
@@ -290,10 +292,10 @@ sections of the two Zariski cotangent sheaves of the chart square to restriction
 functions along the morphism of ambient charts. -/
 theorem isActionSectionRestrictionNatural_of_chartCotangentSection
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (hmain : ∀ (g : (liftActionSheaf C S hS Z q a).val.obj (op P.subEtaleChart))
       (y : Γ(P.chartCotangent, (⊤ : P.subScheme.Opens))),
@@ -312,3 +314,4 @@ end ChartLiftPresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

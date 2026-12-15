@@ -101,22 +101,22 @@ theorem exists_smul_eq_zero_of_mk_eq_zero {S : Submonoid A} {M : Type u} [AddCom
 /-- **Vanishing of `Ȟ¹` of the Čech complex, in elements.** A degree-one Čech cocycle is a
 coboundary. -/
 theorem exists_cechD_zero_eq_of_isZero_homology_one {r : ℕ} (f : Fin r → A) (N : Type u)
-    [AddCommGroup N] [Module A N] (h₁ : IsZero ((Cech.cechComplex f N).homology 1))
-    (x : Cech.cechTerm f N 1) (hx : Cech.cechD f N 1 x = 0) :
-    ∃ y : Cech.cechTerm f N 0, Cech.cechD f N 0 y = x := by
-  have hE : (HomologicalComplex.sc' (Cech.cechComplex f N) 0 1 2).Exact := by
+    [AddCommGroup N] [Module A N] (h₁ : IsZero ((Root.Cech.cechComplex f N).homology 1))
+    (x : Root.Cech.cechTerm f N 1) (hx : Cech.cechD f N 1 x = 0) :
+    ∃ y : Root.Cech.cechTerm f N 0, Cech.cechD f N 0 y = x := by
+  have hE : (HomologicalComplex.sc' (Root.Cech.cechComplex f N) 0 1 2).Exact := by
     rw [← HomologicalComplex.exactAt_iff' _ 0 1 2 (by simp) (by simp)]
     exact (HomologicalComplex.exactAt_iff_isZero_homology _ 1).2 h₁
-  have key : ∀ x : Cech.cechTerm f N 1,
-      (ConcreteCategory.hom ((Cech.cechComplex f N).d 1 2)) x = 0 →
-      ∃ y : Cech.cechTerm f N 0, (ConcreteCategory.hom ((Cech.cechComplex f N).d 0 1)) y = x :=
+  have key : ∀ x : Root.Cech.cechTerm f N 1,
+      (ConcreteCategory.hom ((Root.Cech.cechComplex f N).d 1 2)) x = 0 →
+      ∃ y : Root.Cech.cechTerm f N 0, (ConcreteCategory.hom ((Root.Cech.cechComplex f N).d 0 1)) y = x :=
     (ShortComplex.moduleCat_exact_iff _).1 hE
   obtain ⟨y, hy⟩ := key x (by
-    rw [show ConcreteCategory.hom ((Cech.cechComplex f N).d 1 2) = Cech.cechD f N 1 from
+    rw [show ConcreteCategory.hom ((Root.Cech.cechComplex f N).d 1 2) = Cech.cechD f N 1 from
       LongExactSequence.cechComplex_d_hom f 1]
     exact hx)
   refine ⟨y, ?_⟩
-  rw [show ConcreteCategory.hom ((Cech.cechComplex f N).d 0 1) = Cech.cechD f N 0 from
+  rw [show ConcreteCategory.hom ((Root.Cech.cechComplex f N).d 0 1) = Cech.cechD f N 0 from
     LongExactSequence.cechComplex_d_hom f 0] at hy
   exact hy
 
@@ -157,9 +157,9 @@ theorem exists_sub_one_mem_and_pow_mul_eq_zero {r : ℕ} (f : Fin r → A) (I : 
   have hall : ∀ (M : ModuleCat.{u} A) (i : ℤ), 0 < i →
       IsZero (localCohomologyModule A I hI M i) :=
     fun M i hi => isZero_homology_localCohomology_of_isZero_homology_self.{u} I hI 0 h M i hi
-  have h₁ : IsZero ((Cech.cechComplex f (S.X₁ : Type _)).homology 1) := by
+  have h₁ : IsZero ((Root.Cech.cechComplex f (S.X₁ : Type _)).homology 1) := by
     refine IsZero.of_iso ?_ (HomologicalComplex.extendHomologyIso
-      (Cech.cechComplex f (S.X₁ : Type _)) ComplexShape.embeddingUpNat
+      (Root.Cech.cechComplex f (S.X₁ : Type _)) ComplexShape.embeddingUpNat
       (j := 1) (j' := (1 : ℤ)) (by simp)).symm
     exact (isZero_cechHomology_iff_isZero_homology_localCohomology f I hI hIf S.X₁ 1).2
       (hall S.X₁ 1 one_pos)
@@ -171,9 +171,9 @@ theorem exists_sub_one_mem_and_pow_mul_eq_zero {r : ℕ} (f : Fin r → A) (I : 
     (LongExactSequence.shortExact_map_cechTerm f S hS 2).injective_f
   have hpow : ∀ i, Cech.cechSub f ({i} : Finset (Fin r)) = Submonoid.powers (f i) := fun i => by
     simp [Cech.cechSub]
-  set one₀ : Cech.cechTerm f (S.X₂ : Type _) 0 :=
+  set one₀ : Root.Cech.cechTerm f (S.X₂ : Type _) 0 :=
     (cechTermZeroEquiv f S.X₂).symm (1 : A) with hone₀
-  set z₀ : Cech.cechTerm f (S.X₂ : Type _) 1 := Cech.cechD f (S.X₂ : Type _) 0 one₀ with hz₀
+  set z₀ : Root.Cech.cechTerm f (S.X₂ : Type _) 1 := Cech.cechD f (S.X₂ : Type _) 0 one₀ with hz₀
   -- the coboundary of `1` vanishes in the Čech complex of `A/I`
   have hz₀g : cechTermMap f S.g 1 z₀ = 0 := by
     rw [LongExactSequence.cechTermMap_eq_cechTermLinearMap, hz₀,

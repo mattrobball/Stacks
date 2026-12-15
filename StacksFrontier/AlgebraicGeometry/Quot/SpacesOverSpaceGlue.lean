@@ -36,9 +36,10 @@ is cartesian. This is the construction of the quasi-inverse in Stacks 0E93.
 * [Stacks Project, Tag 0E93](https://stacks.math.columbia.edu/tag/0E93)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Limits
 
@@ -62,6 +63,7 @@ theorem isPullback_app_of_isPullback {K : Type*} [Category* K] {D : Type*} [Cate
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.SpacesOverSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -71,7 +73,7 @@ universe u
 -- products of algebraic spaces.
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor
   AlgebraicSpaces.fiberProduct schemeSpace Functor.toPseudofunctor'
-  pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
 
 /-- A morphism lying over `f` which is strongly cartesian over its own image is strongly cartesian
 over `f`. -/
@@ -83,7 +85,7 @@ theorem isStronglyCartesian_of_isHomLift {𝒮 : Type*} [Category* 𝒮] {𝒳 :
   obtain rfl := IsHomLift.eq_of_isHomLift p f φ
   exact h
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {P : MorphismProperty (AlgebraicSpaces B S hS)} {T : AlgebraicSpaces B S hS}
 
 section Points
@@ -106,7 +108,7 @@ abbrev toPoint {W : BigFppfOver B S hS} {a : (pointsCategory B S hS T).obj} (g :
 /-- A morphism of points of `T` is determined by its base. -/
 theorem hom_ext_base {x y : (pointsCategory B S hS T).obj} (u v : x ⟶ y) (h : u.base = v.base) :
     u = v :=
-  PresheafOfCategories.elements_hom_ext (G := T.obj) u v h
+  CategoryTheory.PresheafOfCategories.elements_hom_ext (G := T.obj) u v h
 
 end Points
 
@@ -154,7 +156,7 @@ theorem isPullback_famMap_app {a' a : (pointsCategory B S hS T).obj} (u : a' ⟶
     (W : BigFppfOver B S hS) :
     IsPullback ((famMap G u).app (op W)) ((famHom G a').app (op W)) ((famHom G a).app (op W))
       ((yoneda.map u.base).app (op W)) :=
-  isPullback_app_of_isPullback (isPullback_famMap G u) (op W)
+  CategoryTheory.Limits.isPullback_app_of_isPullback (isPullback_famMap G u) (op W)
 
 /-- The map of total spaces attached to a morphism of points lies over the morphism. -/
 theorem famHom_famMap_apply {a' a : (pointsCategory B S hS T).obj} (u : a' ⟶ a)
@@ -395,7 +397,7 @@ theorem famToGlue_comp_glueToBase (a : (pointsCategory B S hS T).obj) :
 family `G(U, t)` is the base change of the glued presheaf along `t : U ⟶ T`. -/
 theorem isPullback_famToGlue (a : (pointsCategory B S hS T).obj) :
     IsPullback (famHom G a) (famToGlue G a) (pointMap a).hom (glueToBase G) := by
-  refine isPullback_of_isPullback_app (famToGlue_comp_glueToBase G a).symm fun W => ?_
+  refine CategoryTheory.Limits.isPullback_of_isPullback_app (famToGlue_comp_glueToBase G a).symm fun W => ?_
   rw [Types.isPullback_iff]
   refine ⟨congr_app (famToGlue_comp_glueToBase G a).symm W, ?_, ?_⟩
   · rintro y₁ y₂ ⟨h₁, h₂⟩
@@ -436,3 +438,4 @@ end Glue
 end AlgebraicGeometry.SpacesOverSpace
 
 end
+end Stacks

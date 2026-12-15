@@ -36,15 +36,16 @@ for `f = ι ≫ π` and the description of the inclusion of the top piece
 * `AlgebraicGeometry.RelativeDualitySituation.exists_pushedPairing_eq_relativeCupProduct`
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped Stacks.StandardDerivedModel
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback renaming Modules → ModulesOn
 open Stacks.DeRhamDirectImage (inverseImageBase toInverseImageBase inverseImageBaseProjection)
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces (pushforwardComplex naiveCupProduct)
 open Stacks.Cohomology.DerivedPullbackTensor (tensorComplexBifunctorOn)
@@ -55,6 +56,7 @@ open Stacks.Cohomology.CupProductAndDerivedPushforwardOnRingedSpaces (pushforwar
 universe u
 
 namespace AlgebraicGeometry.RelativeDualitySituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
   StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
@@ -64,7 +66,7 @@ variable (D : RelativeDualitySituation.{u})
 /-- The restriction `hs` of a trace to the top piece, as an equation in the derived category of
 `𝒪_S`-modules on the ringed site. -/
 theorem topInclusion_comp_eq_map_comp_trace (D : RelativeDualitySituation.{u}) (ψ :
-    (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj) (s : D.deRhamDirectImageTop ⟶
           (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj) (hs : D.topInclusion ≫ s =
@@ -97,7 +99,7 @@ theorem map_topComplexShiftHom_comp_topInclusion_derivedModules (D : RelativeDua
   duality_map_topComplexShiftHom_comp_topInclusion D
 /-- `Rf_*` of the composite of the shifted pairing, `topComplexShiftHom` and `ψ`. -/
 theorem map_shiftedFormsPairing_comp_comp (D : RelativeDualitySituation.{u}) (ψ :
-    (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj) {A B : CochainComplex (ModulesOn
           D.X.toRingedSpace) ℤ} (h : ((tensorComplexBifunctorOn D.X.toRingedSpace).obj A).obj B ⟶
@@ -119,7 +121,7 @@ theorem duality_map_shiftedFormsPairing_eq (D : RelativeDualitySituation.{u}) {A
         D.f.toLRSHom.toShHom).map (D.shiftedFormsPairing h)) := rfl
 /-- **The pushed pairings of the graded pieces are pairings of [Stacks, Tag 0G81] for `f`.** -/
 theorem exists_pushedPairing_eq_relativeCupProduct
-    (ψ : (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
+    (ψ : ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧ ≅ (Stacks.Duality.relativeDualizingComplex D.f
       (Stacks.Duality.StandardModel.isQuasicoherent_homology_derivedPushforward D.f)
       (Stacks.Duality.derivedStructureSheafInDegree D.S 0)).obj)
     (s : D.deRhamDirectImageTop ⟶ (Stacks.Duality.derivedStructureSheafInDegree D.S 0).obj)
@@ -140,7 +142,7 @@ theorem exists_pushedPairing_eq_relativeCupProduct
           (DerivedCategory.Q.obj ((pushforwardComplex (toInverseImageBase D.f)).obj
             (B⟦(2 * D.n : ℤ)⟧))))
       (θ : DerivedCategory.Q.obj (D.topComplexX⟦(2 * D.n : ℤ)⟧) ⟶
-        (D.f.formsInDegreeZero D.n)⟦(D.n : ℤ)⟧) (_ : IsIso θ),
+        ((Scheme.Hom.formsInDegreeZero D.f D.n))⟦(D.n : ℤ)⟧) (_ : IsIso θ),
       (Scheme.Hom.deRhamPushDataBase D.f).pushedPairing s (D.inducedShiftedDeRhamPairing h) =
         ((derivedTensorProductFunctor D.S.toRingedSpace.sheaf).map u.hom).app _ ≫
           ((derivedTensorProductFunctor D.S.toRingedSpace.sheaf).obj _).map v.inv ≫
@@ -225,22 +227,24 @@ theorem exists_pushedPairing_eq_relativeCupProduct
     (D.map_shiftedFormsPairing_comp_comp ψ h) (D.topInclusion_comp_eq_map_comp_trace ψ s hs)
         D.map_topComplexShiftHom_comp_topInclusion_derivedModules
   have G3 := Stacks.GradedTargetChase.comp_tail_swap G2 HF (eq_of_heq (heq_comp rfl rfl rfl
-      ((Functor.heq_map rfl rfl rfl HEq.rfl).trans (heq_of_eq (D.duality_map_shiftedFormsPairing_eq
-      h).symm)) (heq_comp rfl rfl rfl (NatTrans.heq_app rfl rfl HEq.rfl rfl) (heq_comp rfl rfl rfl
-      (Functor.heq_map rfl rfl rfl (heq_comp rfl rfl rfl HEq.rfl (heq_comp rfl rfl rfl
-      (Functor.heq_map rfl rfl rfl HEq.rfl) HEq.rfl))) HEq.rfl))))
+      ((CategoryTheory.Functor.heq_map rfl rfl rfl HEq.rfl).trans (heq_of_eq (D.duality_map_shiftedFormsPairing_eq
+      h).symm)) (heq_comp rfl rfl rfl (CategoryTheory.NatTrans.heq_app rfl rfl HEq.rfl rfl) (heq_comp rfl rfl rfl
+      (CategoryTheory.Functor.heq_map rfl rfl rfl (heq_comp rfl rfl rfl HEq.rfl (heq_comp rfl rfl rfl
+      (CategoryTheory.Functor.heq_map rfl rfl rfl HEq.rfl) HEq.rfl))) HEq.rfl))))
   have H01 := hL.trans G1
   have H02 := H01.trans G3
   refine H02.trans ?_
   exact eq_of_heq (heq_comp rfl rfl rfl
-    (NatTrans.heq_app rfl rfl (Functor.heq_map rfl rfl rfl (asIso_hom_heq _).symm) rfl)
+    (CategoryTheory.NatTrans.heq_app rfl rfl (CategoryTheory.Functor.heq_map rfl rfl rfl (CategoryTheory.asIso_hom_heq _).symm) rfl)
     (heq_comp rfl rfl rfl
-      (Functor.heq_map rfl rfl rfl (asIso_symm_inv_heq _).symm)
+      (CategoryTheory.Functor.heq_map rfl rfl rfl (CategoryTheory.asIso_symm_inv_heq _).symm)
       (heq_comp rfl rfl rfl HEq.rfl
         (heq_comp rfl rfl rfl
-          (Functor.heq_map rfl rfl rfl (heq_comp rfl rfl rfl HEq.rfl
+          (CategoryTheory.Functor.heq_map rfl rfl rfl (heq_comp rfl rfl rfl HEq.rfl
             (heq_comp rfl rfl rfl HEq.rfl HEq.rfl)))
           HEq.rfl))))
 
 
 end AlgebraicGeometry.RelativeDualitySituation
+end
+end Stacks

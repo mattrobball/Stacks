@@ -38,9 +38,10 @@ rig-étale over `(A, I)` is rig-étale over `(Ā, Ī)`.
 * [Stacks Project, Tag 0ALT](https://stacks.math.columbia.edu/tag/0ALT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -165,3 +166,4 @@ end GeneratorDrop
 end Rig
 
 end
+end Stacks

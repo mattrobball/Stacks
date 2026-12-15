@@ -59,15 +59,17 @@ at one fixed pair.
 * [Stacks Project, Tag 04W3](https://stacks.math.columbia.edu/tag/04W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The compatibility of the comparison of Stacks 03LU with étale restriction, at a
 composable pair of relatively representable étale morphisms.**  Reading a section of the
@@ -134,3 +136,4 @@ theorem pairEtaleRestrictionComp_of_representable (hf : ∀ i, IsEtale B S hS (f
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

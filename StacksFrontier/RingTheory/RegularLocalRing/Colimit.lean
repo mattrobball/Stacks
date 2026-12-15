@@ -438,7 +438,7 @@ local, its maximal ideal being the colimit of the maximal ideals of the `R i`. -
   with an arbitrary colimit cocone, as in 0AS7; locality of a transition map is `IsLocalHom` of
   the underlying ring homomorphism; `IsRegularLocalRing` of the colimit includes the assertion
   that it is local. See the module docstring."]
-public theorem isRegularLocalRing_pt_of_forall_isRegularLocalRing_of_forall_isLocalHom
+public theorem _root_.Stacks.CommRingCat.isRegularLocalRing_pt_of_forall_isRegularLocalRing_of_forall_isLocalHom
     {J : Type w} [Preorder J] [IsDirectedOrder J] [Nonempty J] [Small.{u} J]
     {F : J ⥤ CommRingCat.{u}}
     (hreg : ∀ j : J, IsRegularLocalRing (F.obj j))

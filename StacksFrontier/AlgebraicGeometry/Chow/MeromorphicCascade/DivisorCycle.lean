@@ -65,13 +65,13 @@ which is no prime divisor's generic point is zero.
 This is `Stacks.Chow.IsWeilDivisorCycle` for the coefficient family of
 `Stacks.Divisors.orderOfVanishingMeromorphic`. -/
 def IsDivisorOfMeromorphicSectionCycle (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral X] (n : ℤ) (L : X.Modules)
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (n : ℤ) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
     (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
     (c : CycleGroup C p (n - 1)) : Prop :=
   letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
-  IsWeilDivisorCycle C p n (fun Z : PrimeDivisor X => orderOfVanishingMeromorphic X L s hs Z) c
+  IsWeilDivisorCycle C p n (fun Z : AlgebraicGeometry.PrimeDivisor X => orderOfVanishingMeromorphic X L s hs Z) c
 
 /-- **The divisor cycle of a regular meromorphic section, Stacks 02SJ (1).** The Weil divisor
 `div_L(s)` of a regular meromorphic section of an invertible module on an integral scheme of
@@ -86,7 +86,7 @@ point is zero; those are the two components of the subtype obligation, and they 
 @[stacks 02SJ "part (1): div_L(s) = ∑_Z ord_{Z, L}(s) [Z] as an element of Z_{n-1}(X), together
 with its coefficients"]
 def divisorOfMeromorphicSection (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S)
-    [LocallyOfFiniteType p] [IsIntegral X] (n : ℤ)
+    [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] (n : ℤ)
     (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
@@ -99,7 +99,7 @@ def divisorOfMeromorphicSection (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X 
 section
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] (n : ℤ) (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
+  [AlgebraicGeometry.IsIntegral X] (n : ℤ) (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
   (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
@@ -112,7 +112,7 @@ abbrev divisorOfMeromorphicSectionCycle : CycleGroup C p (n - 1) :=
 /-- The coefficient of `div_L(s)` at the generic point of a prime divisor `Z` is the order of
 vanishing of `s` along `Z`. -/
 @[simp]
-theorem divisorOfMeromorphicSectionCycle_genericPoint (Z : PrimeDivisor X) :
+theorem divisorOfMeromorphicSectionCycle_genericPoint (Z : AlgebraicGeometry.PrimeDivisor X) :
     ((divisorOfMeromorphicSectionCycle C p n hn L s hs : CycleGroup C p (n - 1)) :
         AlgebraicCycle X ℤ) Z.genericPoint =
       letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian p
@@ -122,7 +122,7 @@ theorem divisorOfMeromorphicSectionCycle_genericPoint (Z : PrimeDivisor X) :
 /-- The divisor cycle vanishes at every point which is not the generic point of a prime
 divisor. -/
 theorem divisorOfMeromorphicSectionCycle_eq_zero (x : X)
-    (hx : ∀ Z : PrimeDivisor X, Z.genericPoint ≠ x) :
+    (hx : ∀ Z : AlgebraicGeometry.PrimeDivisor X, Z.genericPoint ≠ x) :
     ((divisorOfMeromorphicSectionCycle C p n hn L s hs : CycleGroup C p (n - 1)) :
       AlgebraicCycle X ℤ) x = 0 :=
   (divisorOfMeromorphicSection C p n hn L s hs).property.2 x hx

@@ -22,15 +22,17 @@ composes (Stacks 045B).
   separated.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A separated diagonal over `S` passes to the source of a 1-morphism representable by
 algebraic spaces.** -/
@@ -38,11 +40,11 @@ theorem isSeparated_relativeDiagonal_structureMorphism_of_isRepresentable
     {𝒳' 𝒳 : AlgebraicStacks.{u, w} B S hS} (ι : 𝒳' ⟶ 𝒳)
     (hι : IsRepresentableByAlgebraicSpaces B S hS ι.hom.hom)
     (hΔ : Stack.IsSeparated.{u, u, u + 1} B S hS
-      (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
+      (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
         (structureMorphism B S hS 𝒳).hom)) :
     Stack.IsSeparated.{u, u, u + 1} B S hS
-      (_root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳'.val
+      (Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳'.val
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
         (structureMorphism B S hS 𝒳').hom) := by
   have : (Space.separatedProperty B S hS).IsLocalAtTarget
@@ -51,7 +53,7 @@ theorem isSeparated_relativeDiagonal_structureMorphism_of_isRepresentable
       (Space.fppfPrecoverage_le_fpqcPrecoverage.{u, u + 1} B S hS)
   set σ := structureMorphism B S hS 𝒳 with hσdef
   have hσ : structureMorphism B S hS 𝒳' = ι ≫ σ := (comp_structureMorphism B S hS ι).symm
-  have hfac : _root_.AlgebraicGeometry.Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳'.val
+  have hfac : Stack.relativeDiagonal.{u, u, u + 1} B S hS 𝒳'.val
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val (ι ≫ σ).hom =
       (relativeDiagonal B S hS ι).hom ≫ (mapBase B S hS ι ι σ).hom := by
     rw [← Bicategory.InducedBicategory.bicategory_comp_hom]
@@ -67,3 +69,4 @@ theorem isSeparated_relativeDiagonal_structureMorphism_of_isRepresentable
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

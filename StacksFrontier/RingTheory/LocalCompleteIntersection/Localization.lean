@@ -43,11 +43,12 @@ intersection conditions are the completion-based ones of
 * [Stacks Project, Tag 09Q5](https://stacks.math.columbia.edu/tag/09Q5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace LocalCompleteIntersection
 
-open IsLocalRing RingTheory.Sequence
+open _root_.IsLocalRing _root_.RingTheory.Sequence
 
 universe u
 
@@ -82,7 +83,7 @@ theorem isCompleteIntersectionRing_localizationAtPrime
   let : IsLocalization (Q.primeCompl.map f) B := hM.symm ▸ inferInstance
   let φ : Rp →+* B := IsLocalization.map B f (hM ▸ Submonoid.le_comap_map Q.primeCompl)
   have hIp : RingHom.ker f ≤ Q := Ideal.ker_le_comap f
-  have hseq : ∃ xs : List Rp, IsRegular Rp xs ∧
+  have hseq : ∃ xs : List Rp, RingTheory.Sequence.IsRegular Rp xs ∧
       Ideal.ofList xs = (RingHom.ker f).map (algebraMap R Rp) := by
     refine ⟨rs.map (algebraMap R Rp),
       hrs.toIsWeaklyRegular.isRegular_of_isLocalization_of_mem Rp Q
@@ -131,3 +132,4 @@ theorem isLocalCompleteIntersectionRing_iff_localizationsAtMaximal
 end LocalCompleteIntersection
 
 end
+end Stacks

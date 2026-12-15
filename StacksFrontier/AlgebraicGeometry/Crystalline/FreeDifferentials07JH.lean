@@ -73,6 +73,7 @@ and nothing more.
 * [Stacks Project, Tag 07JB](https://stacks.math.columbia.edu/tag/07JB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -82,13 +83,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u uI w
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 attribute [local instance low] setIndexedDividedPowerPolynomialCommRing
   coefficientDividedPowerRingAlgebra setIndexedDividedPowerPolynomialAlgebra'
@@ -100,26 +102,26 @@ attribute [local implicit_reducible] coefficientDividedPowerRing
 section Hinj
 
 variable (A : Type u) [CommRing A] (W : Type u)
-  [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))ᵐᵒᵖ
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  [IsCentralScalar (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [IsCentralScalar (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  {g : A →+* ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  {g : A →+* ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W)}
   (d : DividedPowerDerivation A
-    (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers))
   (p : ℕ) {κ : Type uI}
   (dx : κ → dividedPowerDifferentials (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowerRing
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W).dividedPowers)
 
 /-- **The hypothesis `hinj` of [Stacks, Tag 07JH] for the divided power polynomial algebra, with
@@ -137,15 +139,15 @@ action.  They carry no mathematical content — `P` is commutative — but
 as they are variables of the general statement. -/
 theorem forall_injective_toCompletedTensor_dividedPowerDifferentials :
     ∀ Q : FirstOrderCrystal.{u, u, u, uI, u} A
-      (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) d p dx,
       Function.Injective (toCompletedTensor p
-        (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+        (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W))
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowerRing
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
             (coefficientDividedPowerRing A) W).dividedPowers) Q.carrier) :=
   forall_injective_toCompletedTensor_of_basis (d := d) p dx (dividedPowerDifferentialsBasis A W)
 
@@ -153,29 +155,29 @@ end Hinj
 
 section Reduction
 
-open CategoryTheory AlgebraicGeometry GlobalCrystallineSituation.SmallSite
+open _root_.CategoryTheory _root_.AlgebraicGeometry GlobalCrystallineSituation.SmallSite
 
 variable {S : GlobalCrystallineSituation.{u}} (A : Type u) [CommRing A] (W : Type u)
-  [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))ᵐᵒᵖ
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  [IsCentralScalar (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [IsCentralScalar (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  {g : A →+* ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  {g : A →+* ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W)}
   {d : DividedPowerDerivation A
-    (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)}
   {p : ℕ} {ι : Type uI}
   {dx : ι → dividedPowerDifferentials (A := A)
-    (setIndexedDividedPowerPolynomialDividedPowerRing
+    (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
       (coefficientDividedPowerRing A) W).dividedPowers}
   [IsAffine S.X] [IsAffine S.S.scheme] {hp : IsNilpotent (S.p : Γ(S.X, ⊤))}
 
@@ -197,56 +199,56 @@ of its own, so no closed term of it has been constructed, and
 `PreReduction07JG` that fails its remaining field. -/
 theorem equivalence07JH_of_isEquivalence_functor_dividedPowerDifferentials
     (Rd : Reduction07JG S A
-      (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) d p dx hp)
     (hR : Functor.IsEquivalence Rd.functor)
     (hlift : ∀ P : Pair.{u, u, uI, u} p
-      (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) dx
       (derivationFun A
-        (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowerRing
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
             (coefficientDividedPowerRing A) W).dividedPowers) d),
       ∃ nabla : FirstOrderConnection
-        (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowerRing
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
             (coefficientDividedPowerRing A) W).dividedPowers)
         (derivationFun A
-          (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
           (dividedPowerDifferentials (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowerRing
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
               (coefficientDividedPowerRing A) W).dividedPowers) d) P.carrier,
         ∀ m : P.carrier, toCompletedTensor p
-          (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
           (dividedPowerDifferentials (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowerRing
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
               (coefficientDividedPowerRing A) W).dividedPowers) P.carrier
           (TensorProduct.comm
-            (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+            (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
               (coefficientDividedPowerRing A) W))
             (dividedPowerDifferentials (A := A)
-              (setIndexedDividedPowerPolynomialDividedPowerRing
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
                 (coefficientDividedPowerRing A) W).dividedPowers) P.carrier (nabla m)) =
             P.nabla m) :
     Equivalence07JH Rd :=
   equivalence07JH_of_isEquivalence_functor Rd hR
     (forall_injective_toCompletedTensor_dividedPowerDifferentials A W d p dx) hlift
 
-omit [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+omit [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))ᵐᵒᵖ
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)]
-  [IsCentralScalar (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [IsCentralScalar (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W))
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers)] in
 /-- **The hypothesis `hlift` of [Stacks, Tag 07JH] at the divided power polynomial algebra in
 finitely many variables, with nothing carried.**  For `P = A⟨x_w : w ∈ W⟩` with `W` finite and
@@ -266,35 +268,35 @@ coordinatewise convergent family need not be finitely supported.  So this statem
 injectivity one are genuinely different in their hypotheses, not uniformly so. -/
 theorem forall_exists_firstOrderConnection_dividedPowerDifferentials [Finite W] :
     ∀ P : Pair.{u, u, uI, u} p
-      (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) dx
       (derivationFun A
-        (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowerRing
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
             (coefficientDividedPowerRing A) W).dividedPowers) d),
       ∃ nabla : FirstOrderConnection
-        (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
         (dividedPowerDifferentials (A := A)
-          (setIndexedDividedPowerPolynomialDividedPowerRing
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
             (coefficientDividedPowerRing A) W).dividedPowers)
         (derivationFun A
-          (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
           (dividedPowerDifferentials (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowerRing
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
               (coefficientDividedPowerRing A) W).dividedPowers) d) P.carrier,
         ∀ m : P.carrier, toCompletedTensor p
-          (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
+          (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W)
           (dividedPowerDifferentials (A := A)
-            (setIndexedDividedPowerPolynomialDividedPowerRing
+            (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
               (coefficientDividedPowerRing A) W).dividedPowers) P.carrier
           (TensorProduct.comm
-            (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+            (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
               (coefficientDividedPowerRing A) W))
             (dividedPowerDifferentials (A := A)
-              (setIndexedDividedPowerPolynomialDividedPowerRing
+              (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
                 (coefficientDividedPowerRing A) W).dividedPowers) P.carrier (nabla m)) =
             P.nabla m :=
   forall_exists_firstOrderConnection_of_finite_basis A _ g _ d p dx
@@ -335,9 +337,9 @@ No `@[stacks 07JH]` attribute is placed on this reduction; [Stacks, Tag 07JH] is
   `PreReduction07JG` over the zero ring that fails `levelSystem_isLevel`. -/
 theorem equivalence07JH_of_isEquivalence_functor_dividedPowerDifferentials_of_finite [Finite W]
     (Rd : Reduction07JG S A
-      (setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) g
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers) d p dx hp)
     (hR : Functor.IsEquivalence Rd.functor) :
     Equivalence07JH Rd :=
@@ -351,16 +353,16 @@ end Reduction
 section Hsupp
 
 variable (A : Type u) [CommRing A] (W : Type u) (p : ℕ) {M : Type w} [AddCommGroup M]
-  [Module (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+  [Module (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
     (coefficientDividedPowerRing A) W)) M]
-  {dd : ↑(setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) →
+  {dd : ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W) →
     dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers}
   {nabla : CompletedConnection p
-    (↑(setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W))
+    (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W))
     (dividedPowerDifferentials (A := A)
-      (setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W).dividedPowers) dd M}
   {theta : W → (M → M)}
 
@@ -374,17 +376,17 @@ This is `Crystalline.finite_notMem_pPowSmul_of_isCoordinateExpansion` with its b
 is arbitrary. -/
 theorem finite_notMem_pPowSmul_dividedPowerDifferentials
     (hco : IsCoordinateExpansion p
-      (↑(setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W))
+      (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W))
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers)
       (fun i ↦ dividedPowerDifferential (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) nabla theta)
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) nabla theta)
     (m : M) (n : ℕ) :
     {i : W | theta i m ∉ pPowSmul p
-      (↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      (↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W)) M n}.Finite :=
   finite_notMem_pPowSmul_of_isCoordinateExpansion p _ _ M hco
     (dividedPowerDifferentialsBasis A W)
@@ -395,3 +397,4 @@ end Hsupp
 end Crystalline
 
 end
+end Stacks

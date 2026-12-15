@@ -68,17 +68,19 @@ whose image lies in that submodule would exhaust it.
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules Stacks.Algebraization
 
-variable {X : Scheme.{u}} (L L' : X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} (L L' : X.Modules)
 
 /-! ### Components of a section of the internal hom -/
 
@@ -248,11 +250,11 @@ theorem notMem_maximalSmul_germ_internalHomSection (σ : L ⟶ L') (x : X)
 
 section Support
 
-variable (L L') [IsIntegral X]
+variable (L L') [AlgebraicGeometry.IsIntegral X]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L']
 
-omit [IsIntegral X] [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+omit [AlgebraicGeometry.IsIntegral X] [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L'] in
 /-- **The comparison `L' ⊗ L^∨ ≅ SheafHom(L, L')` carries the global section attached to `σ` to
 the section of the internal hom attached to `σ`.** -/
@@ -263,7 +265,7 @@ theorem tensorDualIsoSheafHom_homTensorDualSectionEquiv
   (Stacks.SheafOfModules.valAddEquivOfIso (Scheme.tensorDualIsoSheafHom L L')
     (op (⊤ : X.Opens))).apply_symm_apply _
 
-omit [IsIntegral X] [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
+omit [AlgebraicGeometry.IsIntegral X] [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L'] in
 /-- **The section of `L' ⊗ L^∨` attached to `σ` does not vanish where the stalk map of `σ` is
 surjective.** -/
@@ -316,8 +318,8 @@ theorem supportSet_morphismZeroScheme_subset_of_surjective_stalk_off {σ : L ⟶
 /-- **A nonzero morphism of invertible modules that is a stalkwise epimorphism away from an
 integral effective Cartier divisor `D` exhibits the target as the twist of the source by
 `D ^ k`.** -/
-theorem exists_pow_tensorIso_of_surjective_stalk_off [IsNoetherian X] (D : X.IdealSheafData)
-    (hDint : IsIntegral D.subscheme) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
+theorem exists_pow_tensorIso_of_surjective_stalk_off [AlgebraicGeometry.IsNoetherian X] (D : X.IdealSheafData)
+    (hDint : AlgebraicGeometry.IsIntegral D.subscheme) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     {σ : L ⟶ L'} (hσ : σ ≠ 0)
     (hoff : ∀ x : X, x ∉ D.supportSet → Function.Surjective (Stacks.ModuleStalk.mapFun σ x)) :
     ∃ k : ℕ, Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.sheaf.obj,
@@ -407,26 +409,27 @@ theorem mem_ideal_morphismZeroScheme (σ : L ⟶ L') (U : X.affineOpens) (v : Γ
 
 end Entries
 
-open Scheme.Modules Stacks.AlgebraicGeometry.ReflexiveModules in
+open _root_.AlgebraicGeometry.Scheme.Modules Stacks.AlgebraicGeometry.ReflexiveModules in
 /-- **The determinant comparison map of [Stacks, Tag 0B3T], a stalkwise epimorphism away from an
 integral effective Cartier divisor `D`, twists by `D ^ k`.** -/
-theorem exists_pow_tensorIso_detMap_of_surjective_stalk_off [IsIntegral X] [IsNoetherian X]
+theorem exists_pow_tensorIso_detMap_of_surjective_stalk_off [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     {F F' : X.Modules} (r : ℤ) (f : F ⟶ F')
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (reflexiveHull (exteriorPower F r))]
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F r))]
     [SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      (reflexiveHull (exteriorPower F' r))]
-    (D : X.IdealSheafData) (hDint : IsIntegral D.subscheme)
-    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hf : detMap f r ≠ 0)
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' r))]
+    (D : X.IdealSheafData) (hDint : AlgebraicGeometry.IsIntegral D.subscheme)
+    (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hf : AlgebraicGeometry.Scheme.Modules.detMap f r ≠ 0)
     (hoff : ∀ x : X, x ∉ D.supportSet →
-      Function.Surjective (Stacks.ModuleStalk.mapFun (detMap f r) x)) :
+      Function.Surjective (Stacks.ModuleStalk.mapFun (AlgebraicGeometry.Scheme.Modules.detMap f r) x)) :
     ∃ k : ℕ, Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.sheaf.obj,
       Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj) (forget₂ CommRingCat RingCat)
         (X.ringCatSheaf.property)⟩).obj ((Stacks.Divisors.invertibleSheaf' (D ^ k)))).obj
-          ((reflexiveHull (exteriorPower F r)))) ≅
-      reflexiveHull (exteriorPower F' r)) :=
+          ((reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F r)))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower F' r)) :=
   exists_pow_tensorIso_of_surjective_stalk_off _ _ D hDint hD hf hoff
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,6 +51,7 @@ All declarations live in the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 08H5](https://stacks.math.columbia.edu/tag/08H5)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_smallEtaleModelPullbackOnHomotopy
 attribute [local instance]
@@ -63,7 +64,7 @@ attribute [local instance] AlgebraicGeometry.Space.hasMapBifunctor_sheafTensor_s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 open Stacks.SheafOfModules Stacks.SheafOfModules.DerivedTensorProduct
 
@@ -78,12 +79,13 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Derived pullback along a morphism of algebraic spaces -/
 
@@ -141,8 +143,8 @@ theorem hasFiniteTorDimension_smallEtaleModelDerivedEquivalence_functor_obj
 
 section Affine
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
 
 /-- The morphism of represented algebraic spaces induced by a morphism of affine objects is
 affine. -/
@@ -196,8 +198,8 @@ end Affine
 
 section BaseChange
 
-variable {U' U : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] {X X' : AlgebraicSpaces B S hS}
+variable {U' U : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] {X X' : AlgebraicSpaces B S hS}
   (g : U' ⟶ U) (f : X ⟶ ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
   (f' : X' ⟶ ⟨yoneda.obj U', isAlgebraicSpace_yoneda B S hS U'⟩) (g' : X' ⟶ X)
 
@@ -280,3 +282,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

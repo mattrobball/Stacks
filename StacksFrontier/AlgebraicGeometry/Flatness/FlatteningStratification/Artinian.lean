@@ -51,9 +51,10 @@ one-element type.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -83,6 +84,7 @@ public theorem Module.exists_flatteningIdeal_forall {R : Type u} [CommRing R] [I
     fun h i ↦ (hJ i φ).mpr (iSup_eq_bot.mp h i)⟩
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A functor with subsingleton values is represented by an object `Y` as soon as every hom
 into `Y` is unique and the values of the functor are nonempty exactly where the homs into `Y`
@@ -101,6 +103,7 @@ public noncomputable def representableBy_of_subsingleton {C : Type u} [Category.
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.FlatnessSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- The flatness functor is represented by an object `W` of `Over S` as soon as the homs into
 `W` are unique and exist exactly where the base change is flat. -/
@@ -108,7 +111,7 @@ public theorem nonempty_flatFunctor_representableBy {D : FlatnessSituation.{u}} 
     (hHom : ∀ T : Over D.S, Subsingleton (T ⟶ W))
     (hiff : ∀ T : Over D.S, D.IsFlatAfterBaseChange T ↔ Nonempty (T ⟶ W)) :
     Nonempty (D.flatFunctor.RepresentableBy W) :=
-  ⟨Functor.representableBy_of_subsingleton D.flatFunctor W
+  ⟨CategoryTheory.Functor.representableBy_of_subsingleton D.flatFunctor W
     (fun T ↦ D.flatFunctor_obj_subsingleton (Opposite.op T)) hHom
     fun T ↦ (D.flatFunctor_obj_nonempty_iff T).trans (hiff T)⟩
 
@@ -117,68 +120,69 @@ module on a scheme over the spectrum of an Artinian ring there is a single ideal
 ring such that the base change of the module along `Spec B → Spec R` is flat over `Spec B`
 exactly when `I` dies in `B`. -/
 public theorem exists_flatteningIdeal_of_isArtinianRing (R : CommRingCat.{u}) [IsArtinianRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec R) (F : X.Modules) [F.IsQuasicoherent] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) (F : X.Modules) [F.IsQuasicoherent] :
     ∃ I : Ideal R, ∀ (B : CommRingCat.{u}) (φ : R ⟶ B),
-      IsFlatOver (pullback.snd f (Spec.map φ)).toLRSHom.toShHom
-        ((Scheme.Modules.pullback (pullback.fst f (Spec.map φ))).obj F) ↔ I.map φ.hom = ⊥ := by
+      IsFlatOver (pullback.snd f (AlgebraicGeometry.Spec.map φ)).toLRSHom.toShHom
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (AlgebraicGeometry.Spec.map φ))).obj F) ↔ I.map φ.hom = ⊥ := by
   let 𝒰 := X.affineOpenCover
-  let α (i : 𝒰.I₀) : R ⟶ 𝒰.X i := Spec.preimage (𝒰.f i ≫ f)
+  let α (i : 𝒰.I₀) : R ⟶ 𝒰.X i := AlgebraicGeometry.Spec.preimage (𝒰.f i ≫ f)
   let M (i : 𝒰.I₀) : ModuleCat R :=
     (ModuleCat.restrictScalars (α i).hom).obj
-      (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (𝒰.f i)).obj F))
+      (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback (𝒰.f i)).obj F))
   obtain ⟨I, hI⟩ := Module.exists_flatteningIdeal_forall (R := R) fun i ↦ (M i : Type u)
   refine ⟨I, fun B φ ↦ ?_⟩
   let _ : Algebra R B := φ.hom.toAlgebra
-  refine (isFlatOver_baseChange_iff_openCover f (Spec.map φ) F 𝒰.openCover).trans
+  refine (isFlatOver_baseChange_iff_openCover f (AlgebraicGeometry.Spec.map φ) F 𝒰.openCover).trans
     (Iff.trans (forall_congr' fun i ↦ ?_) (hI φ.hom))
-  have hα : Spec.map (α i) = 𝒰.f i ≫ f := Spec.map_preimage _
-  change IsFlatOver (pullback.snd (𝒰.f i ≫ f) (Spec.map φ)).toLRSHom.toShHom
-    ((Scheme.Modules.pullback (pullback.fst (𝒰.f i ≫ f) (Spec.map φ))).obj
-      ((Scheme.Modules.pullback (𝒰.f i)).obj F)) ↔ _
+  have hα : AlgebraicGeometry.Spec.map (α i) = 𝒰.f i ≫ f := AlgebraicGeometry.Spec.map_preimage _
+  change IsFlatOver (pullback.snd (𝒰.f i ≫ f) (AlgebraicGeometry.Spec.map φ)).toLRSHom.toShHom
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (𝒰.f i ≫ f) (AlgebraicGeometry.Spec.map φ))).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback (𝒰.f i)).obj F)) ↔ _
   rw [← hα]
-  exact isFlatOver_affine_baseChange_iff (α i) φ ((Scheme.Modules.pullback (𝒰.f i)).obj F)
+  exact isFlatOver_affine_baseChange_iff (α i) φ ((AlgebraicGeometry.Scheme.Modules.pullback (𝒰.f i)).obj F)
 
 end AlgebraicGeometry.FlatnessSituation
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism to the spectrum of a ring whose global comorphism kills an ideal factors through
 the spectrum of the quotient by that ideal. -/
-public theorem exists_lift_specMap_quotientMk {R : Type u} [CommRing R] {T : Scheme.{u}}
-    (g : T ⟶ Spec (.of R)) (I : Ideal R)
-    (h : I ≤ RingHom.ker (((Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop).hom)) :
-    ∃ l : T ⟶ Spec (.of (R ⧸ I)),
-      l ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = g := by
-  let ψ := (Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop
+public theorem exists_lift_specMap_quotientMk {R : Type u} [CommRing R] {T : AlgebraicGeometry.Scheme.{u}}
+    (g : T ⟶ AlgebraicGeometry.Spec (.of R)) (I : Ideal R)
+    (h : I ≤ RingHom.ker (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop).hom)) :
+    ∃ l : T ⟶ AlgebraicGeometry.Spec (.of (R ⧸ I)),
+      l ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = g := by
+  let ψ := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop
   let l : CommRingCat.of (R ⧸ I) ⟶ Γ(T, ⊤) :=
     CommRingCat.ofHom (Ideal.Quotient.lift I ψ.hom h)
-  refine ⟨T.toSpecΓ ≫ Spec.map l, ?_⟩
-  rw [Category.assoc, ← Spec.map_comp,
+  refine ⟨T.toSpecΓ ≫ AlgebraicGeometry.Spec.map l, ?_⟩
+  rw [Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
     show CommRingCat.ofHom (Ideal.Quotient.mk I) ≫ l = ψ by ext; rfl]
   dsimp only [ψ]
-  rw [Spec.map_comp, ← Category.assoc, ← Scheme.toSpecΓ_naturality, Category.assoc,
-    toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
+  rw [AlgebraicGeometry.Spec.map_comp, ← Category.assoc, ← AlgebraicGeometry.Scheme.toSpecΓ_naturality, Category.assoc,
+    AlgebraicGeometry.toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
 /-- An ideal of `R` that dies on every chart of the affine open cover of a scheme over
 `Spec R` dies in the global sections. -/
 public theorem le_ker_appTop_of_forall_affineOpenCover {R : Type u} [CommRing R]
-    {T : Scheme.{u}} (g : T ⟶ Spec (.of R)) (I : Ideal R)
-    (h : ∀ i, I.map (Spec.preimage (T.affineOpenCover.f i ≫ g)).hom = ⊥) :
-    I ≤ RingHom.ker (((Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop).hom) := by
-  let ψ : CommRingCat.of R ⟶ Γ(T, ⊤) := (Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (.of R)) (I : Ideal R)
+    (h : ∀ i, I.map (AlgebraicGeometry.Spec.preimage (T.affineOpenCover.f i ≫ g)).hom = ⊥) :
+    I ≤ RingHom.ker (((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop).hom) := by
+  let ψ : CommRingCat.of R ⟶ Γ(T, ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ g.appTop
   intro r hr
   change ψ r = 0
   refine T.affineOpenCover.openCover.ext_elem _ _ fun i ↦ ?_
   let k := T.affineOpenCover.f i
-  let α : CommRingCat.of R ⟶ T.affineOpenCover.X i := Spec.preimage (k ≫ g)
-  have hα : Spec.map α = k ≫ g := Spec.map_preimage _
+  let α : CommRingCat.of R ⟶ T.affineOpenCover.X i := AlgebraicGeometry.Spec.preimage (k ≫ g)
+  have hα : AlgebraicGeometry.Spec.map α = k ≫ g := AlgebraicGeometry.Spec.map_preimage _
   have hrzero : α r = 0 := (Ideal.map_eq_bot_iff_le_ker α.hom).mp (h i) hr
-  have hn : α ≫ (Scheme.ΓSpecIso _).inv = ψ ≫ k.appTop := by
-    rw [Scheme.ΓSpecIso_inv_naturality, hα, Scheme.Hom.comp_appTop]
+  have hn : α ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv = ψ ≫ k.appTop := by
+    rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, hα, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have he := ConcreteCategory.congr_hom hn r
   change k.appTop (ψ r) = k.appTop 0
-  change (Scheme.ΓSpecIso _).inv (α r) = k.appTop (ψ r) at he
+  change (AlgebraicGeometry.Scheme.ΓSpecIso _).inv (α r) = k.appTop (ψ r) at he
   simpa only [hrzero, map_zero] using he.symm
 
 namespace FlatnessSituation
@@ -200,12 +204,12 @@ public theorem surjective_hom_of_flatFunctor_representableBy {D : FlatnessSituat
 /-- A flatness functor represented by a closed immersion gives a flattening stratification: the
 closed subscheme cut out by the kernel ideal sheaf is a single stratum covering the base. -/
 public theorem hasFlatteningStratification_of_isClosedImmersion {D : FlatnessSituation.{u}}
-    (W : Over D.S) [IsClosedImmersion W.hom] (e : D.flatFunctor.RepresentableBy W) :
+    (W : Over D.S) [AlgebraicGeometry.IsClosedImmersion W.hom] (e : D.flatFunctor.RepresentableBy W) :
     D.HasFlatteningStratification := by
   classical
   let J := W.hom.ker
   let U : J.subscheme.Opens := ⊤
-  let Y : PUnit.{u + 1} → Scheme.{u} := fun _ ↦ U.toScheme
+  let Y : PUnit.{u + 1} → AlgebraicGeometry.Scheme.{u} := fun _ ↦ U.toScheme
   let g : ∀ i, Y i ⟶ D.S := fun _ ↦ U.ι ≫ J.subschemeι
   have : IsIso U.ι := J.subscheme.topIso.isIso_hom
   let a : W.left ≅ U.toScheme := asIso W.hom.toImage ≪≫ (asIso U.ι).symm
@@ -219,7 +223,7 @@ public theorem hasFlatteningStratification_of_isClosedImmersion {D : FlatnessSit
     simp
   · intro i
     change Set.range (J.subschemeι ∘ U.ι) = _
-    rw [Set.range_comp, (Scheme.Hom.surjective U.ι).range_eq, Set.image_univ,
+    rw [Set.range_comp, (AlgebraicGeometry.Scheme.Hom.surjective U.ι).range_eq, Set.image_univ,
       J.range_subschemeι]
     simp
   · change W.hom = a.hom ≫ (coproductUniqueIso Y).inv ≫ Sigma.desc g
@@ -234,24 +238,24 @@ Artinian ring admits a universal flattening, and the representing morphism is a 
 immersion. -/
 @[stacks 05PB "the closed universal flattening", sga "6 XII 4.5" "special case"]
 public theorem exists_closedUniversalFlattening_of_isArtinianRing {R : Type u} [CommRing R]
-    [IsArtinianRing R] (D : FlatnessSituation.{u}) (hS : D.S = Spec (.of R)) :
-    ∃ W : Over D.S, IsClosedImmersion W.hom ∧ Nonempty (D.flatFunctor.RepresentableBy W) := by
+    [IsArtinianRing R] (D : FlatnessSituation.{u}) (hS : D.S = AlgebraicGeometry.Spec (.of R)) :
+    ∃ W : Over D.S, AlgebraicGeometry.IsClosedImmersion W.hom ∧ Nonempty (D.flatFunctor.RepresentableBy W) := by
   classical
   obtain ⟨S, X, f, F⟩ := D
   rename_i hF
   have : (show X.Modules from F).IsQuasicoherent := hF
   dsimp only at hS
   subst S
-  let D : FlatnessSituation.{u} := { S := Spec (.of R), X := X, f := f, F := F }
+  let D : FlatnessSituation.{u} := { S := AlgebraicGeometry.Spec (.of R), X := X, f := f, F := F }
   change ∃ W : Over D.S, _
   obtain ⟨I, hI⟩ := exists_flatteningIdeal_of_isArtinianRing (.of R) f F
   let q : CommRingCat.of R ⟶ .of (R ⧸ I) := CommRingCat.ofHom (Ideal.Quotient.mk I)
-  let W : Over D.S := Over.mk (Spec.map q)
-  have hclosed : IsClosedImmersion (Spec.map q) :=
-    IsClosedImmersion.spec_of_surjective q Ideal.Quotient.mk_surjective
+  let W : Over D.S := Over.mk (AlgebraicGeometry.Spec.map q)
+  have hclosed : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map q) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective q Ideal.Quotient.mk_surjective
   refine ⟨W, hclosed, nonempty_flatFunctor_representableBy W ?_ ?_⟩
   · intro T
-    have _ : Mono W.hom := inferInstanceAs (Mono (Spec.map q))
+    have _ : Mono W.hom := inferInstanceAs (Mono (AlgebraicGeometry.Spec.map q))
     exact ⟨fun a b ↦ Over.OverMorphism.ext ((cancel_mono W.hom).mp
       ((Over.w a).trans (Over.w b).symm))⟩
   · intro T
@@ -259,7 +263,7 @@ public theorem exists_closedUniversalFlattening_of_isArtinianRing {R : Type u} [
       ((hI (.of (R ⧸ I)) q).mpr (Ideal.map_quotient_self I))⟩
     obtain ⟨l, hl⟩ := exists_lift_specMap_quotientMk T.hom I
       (le_ker_appTop_of_forall_affineOpenCover T.hom I fun i ↦ (hI _ _).mp (by
-        rw [Spec.map_preimage]
+        rw [AlgebraicGeometry.Spec.map_preimage]
         exact D.isFlatAfterBaseChange_of_hom
           (Over.homMk _ rfl : Over.mk (T.left.affineOpenCover.f i ≫ T.hom) ⟶ T) hT))
     exact ⟨Over.homMk l hl⟩
@@ -268,7 +272,7 @@ public theorem exists_closedUniversalFlattening_of_isArtinianRing {R : Type u} [
 Artinian ring has a flattening stratification. -/
 @[stacks 05PB "the flattening stratification", sga "6 XII 4.5" "special case"]
 public theorem hasFlatteningStratification_of_isArtinianRing {R : Type u} [CommRing R]
-    [IsArtinianRing R] (D : FlatnessSituation.{u}) (hS : D.S = Spec (.of R)) :
+    [IsArtinianRing R] (D : FlatnessSituation.{u}) (hS : D.S = AlgebraicGeometry.Spec (.of R)) :
     D.HasFlatteningStratification := by
   obtain ⟨W, _, ⟨e⟩⟩ := exists_closedUniversalFlattening_of_isArtinianRing D hS
   exact hasFlatteningStratification_of_isClosedImmersion W e
@@ -276,3 +280,4 @@ public theorem hasFlatteningStratification_of_isArtinianRing {R : Type u} [CommR
 end FlatnessSituation
 
 end AlgebraicGeometry
+end Stacks

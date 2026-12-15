@@ -26,7 +26,8 @@ derived base change is computed termwise, the unit `P ⟶ P ⊗ ℤ/ℓᵐ` is o
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v
 
@@ -83,13 +84,13 @@ exact. -/
 theorem shortExact_nsmul_extendRestrictScalarsAdj_mapHomologicalComplex_unit
     (P : CochainComplex (ModuleCat.{v} ℤ_[ℓ]) ℤ) [∀ j, Module.Projective ℤ_[ℓ] (P.X j)]
     (w : ((ℓ ^ m) • 𝟙 P) ≫
-      ((ModuleCat.extendRestrictScalarsAdj.{v}
-        (PadicInt.toZModPow (p := ℓ) m)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P = 0) :
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{v}
+        (PadicInt.toZModPow (p := ℓ) m))
+        (ComplexShape.up ℤ))).unit.app P = 0) :
     (ShortComplex.mk ((ℓ ^ m) • 𝟙 P)
-      (((ModuleCat.extendRestrictScalarsAdj.{v}
-        (PadicInt.toZModPow (p := ℓ) m)).mapHomologicalComplex
-        (ComplexShape.up ℤ)).unit.app P) w).ShortExact :=
+      (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{v}
+        (PadicInt.toZModPow (p := ℓ) m))
+        (ComplexShape.up ℤ))).unit.app P) w).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun j =>
     shortExact_nsmul_extendRestrictScalarsAdj_unit m (P.X j)
 
@@ -147,8 +148,8 @@ theorem homologyMap_reduction (K : DerivedCategory (ModuleCat.{v} ℤ_[ℓ])) (h
   have hu :=
     @CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_unit_app_eq_of_kFlat
       ℤ_[ℓ] (ZMod (ℓ ^ m)) _ _ f _ _ D.functor D.comparison hD P hflat
-  set u := ((ModuleCat.extendRestrictScalarsAdj.{v} f).mapHomologicalComplex
-    (ComplexShape.up ℤ)).unit.app P
+  set u := ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{v} f)
+    (ComplexShape.up ℤ))).unit.app P
   obtain ⟨β₀, hβ₀, hβ₀iso⟩ : ∃ β₀, g = e.hom ≫ DerivedCategory.Q.map u ≫ β₀ ∧ IsIso β₀ := by
     rw [hgg, hnat, hu]
     simp only [Category.assoc]
@@ -181,3 +182,4 @@ theorem homologyMap_reduction (K : DerivedCategory (ModuleCat.{v} ℤ_[ℓ])) (h
     (CochainComplex.exists_homologyMap_eq_nsmul w hS i c hc')
 
 end StacksDraft.Perfect
+end Stacks

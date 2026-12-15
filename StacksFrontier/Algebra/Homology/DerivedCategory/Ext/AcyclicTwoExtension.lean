@@ -45,6 +45,7 @@ higher direct images of `j` compute `Ext^•(P, -)` (cohomological purity in cod
   of acyclic objects with cohomology vanishing in degrees `≥ 2` are acyclic.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
@@ -52,6 +53,7 @@ universe w v u
 open CategoryTheory Category Limits
 
 namespace CategoryTheory.Abelian.Ext
+open scoped _root_.CategoryTheory.Abelian _root_.CategoryTheory.Abelian.Ext
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasExt.{w} C]
 
@@ -61,32 +63,32 @@ variable {S : ShortComplex C} (hS : S.ShortExact) (P : C)
 
 /-- **Yoneda product with the class of a short exact sequence `0 → X₁ → X₂ → X₃ → 0` is
 bijective** `Ext^{n₀}(P, X₃) → Ext^{n₀+1}(P, X₁)` when `Ext^•(P, X₂) = 0`. -/
-theorem bijective_comp_extClass_of_subsingleton (h : ∀ n, Subsingleton (Ext P S.X₂ n))
+theorem bijective_comp_extClass_of_subsingleton (h : ∀ n, Subsingleton (Abelian.Ext P S.X₂ n))
     {n₀ n₁ : ℕ} (hn : n₀ + 1 = n₁) :
-    Function.Bijective (fun x : Ext P S.X₃ n₀ => x.comp hS.extClass hn) := by
-  refine ⟨fun a b hab => ?_, fun y => covariant_sequence_exact₁ P hS y (Subsingleton.elim _ _) hn⟩
+    Function.Bijective (fun x : Abelian.Ext P S.X₃ n₀ => x.comp hS.extClass hn) := by
+  refine ⟨fun a b hab => ?_, fun y => Abelian.Ext.covariant_sequence_exact₁ P hS y (Subsingleton.elim _ _) hn⟩
   have hab' : (a - b).comp hS.extClass hn = 0 := by
-    rw [sub_eq_add_neg, add_comp, neg_comp]
+    rw [sub_eq_add_neg, Abelian.Ext.add_comp, Abelian.Ext.neg_comp]
     exact add_neg_eq_zero.mpr hab
-  obtain ⟨x₂, hx₂⟩ := covariant_sequence_exact₃ P hS (a - b) hn hab'
-  rw [Subsingleton.elim x₂ 0, zero_comp] at hx₂
+  obtain ⟨x₂, hx₂⟩ := Abelian.Ext.covariant_sequence_exact₃ P hS (a - b) hn hab'
+  rw [Subsingleton.elim x₂ 0, Abelian.Ext.zero_comp] at hx₂
   exact sub_eq_zero.mp hx₂.symm
 
 include hS in
 /-- `Ext⁰(P, X₁) = 0` for a short exact sequence `0 → X₁ → X₂ → X₃ → 0` with
 `Ext⁰(P, X₂) = 0`. -/
-theorem subsingleton_ext_zero_of_shortExact (h : Subsingleton (Ext P S.X₂ 0)) :
-    Subsingleton (Ext P S.X₁ 0) := by
+theorem subsingleton_ext_zero_of_shortExact (h : Subsingleton (Abelian.Ext P S.X₂ 0)) :
+    Subsingleton (Abelian.Ext P S.X₁ 0) := by
   have := hS.mono_f
-  exact (postcomp_mk₀_injective_of_mono P S.f).subsingleton
+  exact (Abelian.Ext.postcomp_mk₀_injective_of_mono P S.f).subsingleton
 
 end ShortExact
 
 /-- `Ext^{m+1}(P, X₁) = 0` for a short exact sequence `0 → X₁ → X₂ → X₃ → 0` with
 `Ext^•(P, X₂) = 0` and `Ext^m(P, X₃) = 0`. -/
 private theorem subsingleton_ext_succ_of_shortExact {S : ShortComplex C} (hS : S.ShortExact)
-    (P : C) (h : ∀ n, Subsingleton (Ext P S.X₂ n))
-    {m : ℕ} (h₃ : Subsingleton (Ext P S.X₃ m)) : Subsingleton (Ext P S.X₁ (m + 1)) :=
+    (P : C) (h : ∀ n, Subsingleton (Abelian.Ext P S.X₂ n))
+    {m : ℕ} (h₃ : Subsingleton (Abelian.Ext P S.X₃ m)) : Subsingleton (Abelian.Ext P S.X₁ (m + 1)) :=
   (bijective_comp_extClass_of_subsingleton hS P h rfl).2.subsingleton
 
 /-- **Acyclicity propagates along a family of short exact sequences with acyclic middle
@@ -95,8 +97,8 @@ terms.** If `0 → Zₙ → Mₙ → Zₙ₊₁ → 0` is short exact for every 
 `Ext^{m+1}(P, Zₙ)` with `Ext^m(P, Zₙ₊₁)`. -/
 theorem subsingleton_of_shortExact_family (P : C) (S : ℕ → ShortComplex C)
     (hS : ∀ n, (S n).ShortExact) (hX : ∀ n, (S n).X₃ = (S (n + 1)).X₁)
-    (hM : ∀ n m, Subsingleton (Ext P (S n).X₂ m)) (m n : ℕ) :
-    Subsingleton (Ext P (S n).X₁ m) := by
+    (hM : ∀ n m, Subsingleton (Abelian.Ext P (S n).X₂ m)) (m n : ℕ) :
+    Subsingleton (Abelian.Ext P (S n).X₁ m) := by
   induction m generalizing n with
   | zero => exact subsingleton_ext_zero_of_shortExact (hS n) P (hM n 0)
   | succ m ih =>
@@ -135,7 +137,7 @@ Yoneda product of the classes of its two halves `0 → im(g) → M → N → 0` 
 `0 → A → B → im(g) → 0`. -/
 def twoExtensionClass (f : A ⟶ B) (g : B ⟶ M) (h : M ⟶ N) (hfg : f ≫ g = 0)
     (hgh : g ≫ h = 0) [Mono f] [Epi h] (ex₁ : (ShortComplex.mk f g hfg).Exact)
-    (ex₂ : (ShortComplex.mk g h hgh).Exact) : Ext N A 2 :=
+    (ex₂ : (ShortComplex.mk g h hgh).Exact) : Abelian.Ext N A 2 :=
   (twoExtensionRight_shortExact g h hgh ex₂).extClass.comp
     (twoExtensionLeft_shortExact f g hfg ex₁).extClass (by rfl)
 
@@ -143,18 +145,18 @@ def twoExtensionClass (f : A ⟶ B) (g : B ⟶ M) (h : M ⟶ N) (hfg : f ≫ g =
 bijective** `Ext^n(P, N) → Ext^{n+2}(P, A)` when `Ext^•(P, B) = 0` and `Ext^•(P, M) = 0`. -/
 theorem bijective_comp_twoExtensionClass (f : A ⟶ B) (g : B ⟶ M) (h : M ⟶ N)
     (hfg : f ≫ g = 0) (hgh : g ≫ h = 0) [Mono f] [Epi h] (ex₁ : (ShortComplex.mk f g hfg).Exact)
-    (ex₂ : (ShortComplex.mk g h hgh).Exact) (P : C) (hB : ∀ n, Subsingleton (Ext P B n))
-    (hM : ∀ n, Subsingleton (Ext P M n)) (n : ℕ) :
-    Function.Bijective (fun y : Ext P N n =>
+    (ex₂ : (ShortComplex.mk g h hgh).Exact) (P : C) (hB : ∀ n, Subsingleton (Abelian.Ext P B n))
+    (hM : ∀ n, Subsingleton (Abelian.Ext P M n)) (n : ℕ) :
+    Function.Bijective (fun y : Abelian.Ext P N n =>
       y.comp (twoExtensionClass f g h hfg hgh ex₁ ex₂) (rfl : n + 2 = n + 2)) := by
-  have e : (fun y : Ext P N n =>
+  have e : (fun y : Abelian.Ext P N n =>
       y.comp (twoExtensionClass f g h hfg hgh ex₁ ex₂) (rfl : n + 2 = n + 2)) =
-      (fun z : Ext P (Limits.image g) (n + 1) =>
+      (fun z : Abelian.Ext P (Limits.image g) (n + 1) =>
         z.comp (twoExtensionLeft_shortExact f g hfg ex₁).extClass (rfl : n + 1 + 1 = n + 2)) ∘
-      (fun y : Ext P N n => y.comp (twoExtensionRight_shortExact g h hgh ex₂).extClass
+      (fun y : Abelian.Ext P N n => y.comp (twoExtensionRight_shortExact g h hgh ex₂).extClass
         (rfl : n + 1 = n + 1)) := by
     funext y
-    exact (comp_assoc _ _ _ rfl rfl rfl).symm
+    exact (Abelian.Ext.comp_assoc _ _ _ rfl rfl rfl).symm
   rw [e]
   exact Function.Bijective.comp
     (bijective_comp_extClass_of_subsingleton (twoExtensionLeft_shortExact f g hfg ex₁) P hB
@@ -166,10 +168,10 @@ theorem bijective_comp_twoExtensionClass (f : A ⟶ B) (g : B ⟶ M) (h : M ⟶ 
 `Ext^•(P, B) = 0` and `Ext^•(P, M) = 0`. -/
 theorem subsingleton_of_twoExtension (f : A ⟶ B) (g : B ⟶ M) (h : M ⟶ N)
     (hfg : f ≫ g = 0) (hgh : g ≫ h = 0) [Mono f] [Epi h] (ex₁ : (ShortComplex.mk f g hfg).Exact)
-    (ex₂ : (ShortComplex.mk g h hgh).Exact) (P : C) (hB : ∀ n, Subsingleton (Ext P B n))
-    (hM : ∀ n, Subsingleton (Ext P M n)) (n : ℕ) (hn : n < 2) :
-    Subsingleton (Ext P A n) := by
-  have hI : Subsingleton (Ext P (Limits.image g) 0) :=
+    (ex₂ : (ShortComplex.mk g h hgh).Exact) (P : C) (hB : ∀ n, Subsingleton (Abelian.Ext P B n))
+    (hM : ∀ n, Subsingleton (Abelian.Ext P M n)) (n : ℕ) (hn : n < 2) :
+    Subsingleton (Abelian.Ext P A n) := by
+  have hI : Subsingleton (Abelian.Ext P (Limits.image g) 0) :=
     subsingleton_ext_zero_of_shortExact (twoExtensionRight_shortExact g h hgh ex₂) P (hM 0)
   rcases n with _ | _ | n
   · exact subsingleton_ext_zero_of_shortExact (twoExtensionLeft_shortExact f g hfg ex₁) P (hB 0)
@@ -211,9 +213,9 @@ theorem cyclesShortComplex_shortExact (n : ℕ) (hn : IsZero (K.homology (n + 1)
 
 /-- **The cycles `Z¹(K)` of a complex of `Ext(P, -)`-acyclic objects with vanishing cohomology in
 degrees `≥ 2` are `Ext(P, -)`-acyclic**: they are resolved by `K¹ → K² → ⋯`. -/
-theorem subsingleton_ext_cycles_one (P : C) (hK : ∀ q m, Subsingleton (Ext P (K.X q) m))
+theorem subsingleton_ext_cycles_one (P : C) (hK : ∀ q m, Subsingleton (Abelian.Ext P (K.X q) m))
     (hH : ∀ q, 2 ≤ q → IsZero (K.homology q)) (m : ℕ) :
-    Subsingleton (Ext P (K.cycles 1) m) :=
+    Subsingleton (Abelian.Ext P (K.cycles 1) m) :=
   subsingleton_of_shortExact_family P (fun n => cyclesShortComplex K (n + 1))
     (fun n => cyclesShortComplex_shortExact K (n + 1) (hH _ (by omega))) (fun _ => rfl)
     (fun n m => hK (n + 1) m) m 0
@@ -232,25 +234,25 @@ theorem exact_toCycles_homologyπ : (ShortComplex.mk (K.toCycles 0 1) (K.homolog
 
 /-- **The class in `Ext²(H¹(K), Z⁰(K))` of a complex `K` concentrated in nonnegative degrees**:
 the class of the four-term exact sequence `0 → Z⁰(K) → K⁰ → Z¹(K) → H¹(K) → 0`. -/
-def complexTwoExtensionClass : Ext (K.homology 1) (K.cycles 0) 2 :=
+def complexTwoExtensionClass : Abelian.Ext (K.homology 1) (K.cycles 0) 2 :=
   twoExtensionClass (K.iCycles 0) (K.toCycles 0 1) (K.homologyπ 1) _ _
     (exact_iCycles_zero_toCycles K) (exact_toCycles_homologyπ K)
 
 /-- **Yoneda product with the class of a complex `K` of `Ext(P, -)`-acyclic objects with
 cohomology vanishing in degrees `≥ 2` is bijective**, `Ext^n(P, H¹(K)) → Ext^{n+2}(P, Z⁰(K))`. -/
 theorem bijective_comp_complexTwoExtensionClass (P : C)
-    (hK : ∀ q m, Subsingleton (Ext P (K.X q) m)) (hH : ∀ q, 2 ≤ q → IsZero (K.homology q))
+    (hK : ∀ q m, Subsingleton (Abelian.Ext P (K.X q) m)) (hH : ∀ q, 2 ≤ q → IsZero (K.homology q))
     (n : ℕ) :
-    Function.Bijective (fun y : Ext P (K.homology 1) n =>
+    Function.Bijective (fun y : Abelian.Ext P (K.homology 1) n =>
       y.comp (complexTwoExtensionClass K) (rfl : n + 2 = n + 2)) :=
   bijective_comp_twoExtensionClass _ _ _ _ _ (exact_iCycles_zero_toCycles K)
     (exact_toCycles_homologyπ K) P (hK 0) (subsingleton_ext_cycles_one K P hK hH) n
 
 /-- `Ext^n(P, Z⁰(K)) = 0` for `n < 2`, for a complex `K` of `Ext(P, -)`-acyclic objects with
 cohomology vanishing in degrees `≥ 2`. -/
-theorem subsingleton_ext_cycles_zero (P : C) (hK : ∀ q m, Subsingleton (Ext P (K.X q) m))
+theorem subsingleton_ext_cycles_zero (P : C) (hK : ∀ q m, Subsingleton (Abelian.Ext P (K.X q) m))
     (hH : ∀ q, 2 ≤ q → IsZero (K.homology q)) (n : ℕ) (hn : n < 2) :
-    Subsingleton (Ext P (K.cycles 0) n) :=
+    Subsingleton (Abelian.Ext P (K.cycles 0) n) :=
   subsingleton_of_twoExtension _ _ _ _ _ (exact_iCycles_zero_toCycles K)
     (exact_toCycles_homologyπ K) P (hK 0) (subsingleton_ext_cycles_one K P hK hH) n hn
 
@@ -259,3 +261,4 @@ end Complex
 end CategoryTheory.Abelian.Ext
 
 end
+end Stacks

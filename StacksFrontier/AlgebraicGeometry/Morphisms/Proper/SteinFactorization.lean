@@ -23,23 +23,26 @@ base, the source, and the proper morphism between them.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A proper morphism of schemes, bundled with its base and source. -/
 structure CanonicalSteinFactorizationSetup where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The source scheme. -/
-  X : Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
   /-- The proper morphism to be factored. -/
   f : X ⟶ S
   /-- Properness of the morphism. -/
-  [isProper_f : IsProper f]
+  [isProper_f : AlgebraicGeometry.IsProper f]
 
 attribute [instance] CanonicalSteinFactorizationSetup.isProper_f
 
 end AlgebraicGeometry
+end Stacks

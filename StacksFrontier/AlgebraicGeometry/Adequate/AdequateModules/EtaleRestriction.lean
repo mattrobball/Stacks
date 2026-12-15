@@ -77,7 +77,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) (E : BigEtaleSite.{u})
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) (E : AlgebraicGeometry.BigEtaleSite.{u})
   (hSE : E.Contains S) (hle : E.cutoff ≤ B.cutoff)
 
 include hle
@@ -86,12 +86,12 @@ include hle
 
 /-- The schemes of the big étale site `E` are schemes of the big site `B`. -/
 theorem BigSite.schemeSizeBelow_le_of_cutoff_le :
-    schemeSizeBelow E.cutoff ≤ schemeSizeBelow B.cutoff := fun _ h ↦ lt_of_lt_of_le h hle
+    AlgebraicGeometry.schemeSizeBelow E.cutoff ≤ AlgebraicGeometry.schemeSizeBelow B.cutoff := fun _ h ↦ lt_of_lt_of_le h hle
 
 /-- **The inclusion `S_étale ⥤ (Sch/S)_τ`** of the small étale site of `S` into a chosen big site
 over `S` whose schemes contain those of the big étale site. -/
-public noncomputable def BigSite.smallEtaleInclusion : SmallEtale E S hSE ⥤ B.category :=
-  SmallEtale.inclusion E S hSE ⋙
+public noncomputable def BigSite.smallEtaleInclusion : AlgebraicGeometry.SmallEtale E S hSE ⥤ B.category :=
+  AlgebraicGeometry.SmallEtale.inclusion E S hSE ⋙
     Over.post (ObjectProperty.ιOfLE (B.schemeSizeBelow_le_of_cutoff_le E hle))
 
 /-- The inclusion is compatible-preserving for the fpqc topology of the big site: a cospan of
@@ -102,21 +102,21 @@ private theorem compatiblePreserving_smallEtaleInclusion :
       (B.smallEtaleInclusion E hSE hle) := by
   refine Stacks.Sites.compatiblePreserving_of_lift _ _ ?_
   intro Y₁ Y₂ Z g₁ g₂ X f₁ f₂ e
-  have h : IsPullback ((SmallEtale.toScheme E S hSE).map (pullback.fst g₁ g₂))
-      ((SmallEtale.toScheme E S hSE).map (pullback.snd g₁ g₂))
-      ((SmallEtale.toScheme E S hSE).map g₁) ((SmallEtale.toScheme E S hSE).map g₂) :=
-    (IsPullback.of_hasPullback g₁ g₂).map (SmallEtale.toScheme E S hSE)
-  have e' : f₁.left.hom ≫ (SmallEtale.toScheme E S hSE).map g₁ =
-      f₂.left.hom ≫ (SmallEtale.toScheme E S hSE).map g₂ :=
+  have h : IsPullback ((AlgebraicGeometry.SmallEtale.toScheme E S hSE).map (pullback.fst g₁ g₂))
+      ((AlgebraicGeometry.SmallEtale.toScheme E S hSE).map (pullback.snd g₁ g₂))
+      ((AlgebraicGeometry.SmallEtale.toScheme E S hSE).map g₁) ((AlgebraicGeometry.SmallEtale.toScheme E S hSE).map g₂) :=
+    (IsPullback.of_hasPullback g₁ g₂).map (AlgebraicGeometry.SmallEtale.toScheme E S hSE)
+  have e' : f₁.left.hom ≫ (AlgebraicGeometry.SmallEtale.toScheme E S hSE).map g₁ =
+      f₂.left.hom ≫ (AlgebraicGeometry.SmallEtale.toScheme E S hSE).map g₂ :=
     congrArg (fun k : X.left ⟶ _ ↦ k.hom) (congrArg (fun k ↦ k.left) e)
-  refine ⟨pullback g₁ g₂, pullback.fst g₁ g₂, pullback.snd g₁ g₂,
+  refine ⟨Limits.pullback g₁ g₂, pullback.fst g₁ g₂, pullback.snd g₁ g₂,
     Over.homMk (ObjectProperty.homMk (h.lift f₁.left.hom f₂.left.hom e')) ?_,
     pullback.condition, ?_, ?_⟩
-  · have hw : (SmallEtale.toScheme E S hSE).map (pullback.fst g₁ g₂) ≫
-        E.inclusion.map Y₁.obj.hom = E.inclusion.map (pullback g₁ g₂).obj.hom :=
+  · have hw : (AlgebraicGeometry.SmallEtale.toScheme E S hSE).map (pullback.fst g₁ g₂) ≫
+        E.inclusion.map Y₁.obj.hom = E.inclusion.map (Limits.pullback g₁ g₂).obj.hom :=
       congrArg (fun k ↦ E.inclusion.map k) (Over.w (pullback.fst g₁ g₂).hom)
     apply ObjectProperty.hom_ext
-    change h.lift f₁.left.hom f₂.left.hom e' ≫ E.inclusion.map (pullback g₁ g₂).obj.hom =
+    change h.lift f₁.left.hom f₂.left.hom e' ≫ E.inclusion.map (Limits.pullback g₁ g₂).obj.hom =
       X.hom.hom
     rw [← hw]
     exact (h.lift_fst_assoc _ _ e' _).trans (congrArg (fun k : X.left ⟶ _ ↦ k.hom) (Over.w f₁))
@@ -125,15 +125,15 @@ private theorem compatiblePreserving_smallEtaleInclusion :
 
 /-- A covering family of the small étale site of `S` is carried by the inclusion to an fpqc
 covering family of the big site. -/
-private theorem functorPushforward_mem_fpqc {X : SmallEtale E S hSE} {R : Presieve X}
-    (hR : R ∈ SmallEtale.precoverage E S hSE X) :
+private theorem functorPushforward_mem_fpqc {X : AlgebraicGeometry.SmallEtale E S hSE} {R : Presieve X}
+    (hR : R ∈ AlgebraicGeometry.SmallEtale.precoverage E S hSE X) :
     (Sieve.generate R).functorPushforward (B.smallEtaleInclusion E hSE hle) ∈
       (fpqcPrecoverageOn B).toGrothendieck ((B.smallEtaleInclusion E hSE hle).obj X) := by
   obtain ⟨𝒰, rfl, h𝒰⟩ := hR
   rw [← Sieve.generate_map_eq_functorPushforward, ← PreZeroHypercover.presieve₀_map]
   refine Precoverage.generate_mem_toGrothendieck ?_
   rw [Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
-  exact Scheme.etalePrecoverage_le_fpqcPrecoverage _ h𝒰.1
+  exact AlgebraicGeometry.Scheme.etalePrecoverage_le_fpqcPrecoverage _ h𝒰.1
 
 /-! ### The restriction of an adequate module to the small étale site -/
 
@@ -142,12 +142,12 @@ adequate module satisfies the sheaf condition for fpqc covering families of the 
 ([Stacks, Tag 06VL]), and the inclusion carries étale coverings to fpqc coverings. -/
 public theorem BigSite.isSheaf_etaleRestrict (F : SheafOfModules.{u} B.structureSheaf)
     (hF : IsAdequate B F) :
-    Presheaf.IsSheaf (SmallEtale.topology E S hSE)
+    Presheaf.IsSheaf (AlgebraicGeometry.SmallEtale.topology E S hSE)
       ((B.smallEtaleInclusion E hSE hle).op ⋙ F.val.presheaf) := by
   let ℱ : Sheaf (fpqcPrecoverageOn B).toGrothendieck (Type u) :=
     ⟨F.val.presheaf ⋙ forget AddCommGrpCat.{u}, isSheaf_fpqc_forget_of_isAdequate.{u, 0} B F hF⟩
   refine Stacks.Sites.isSheaf_addCommGrpCat_of_isSheaf_forget _ _ ?_
-  have := smallEtale_precoverage_stableUnderBaseChange E S hSE
+  have := AlgebraicGeometry.smallEtale_precoverage_stableUnderBaseChange E S hSE
   rw [Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   intro X R hR
   rw [Presieve.isSheafFor_iff_generate]
@@ -158,7 +158,7 @@ public theorem BigSite.isSheaf_etaleRestrict (F : SheafOfModules.{u} B.structure
 the small étale site of `S`: its sections over an object of `S_étale` are the sections of `𝓕`
 over that object, viewed in the big site. -/
 public noncomputable def BigSite.etaleRestrict (F : SheafOfModules.{u} B.structureSheaf)
-    (hF : IsAdequate B F) : SheafOfModules.{u} (SmallEtale.structureSheaf E S hSE) where
+    (hF : IsAdequate B F) : SheafOfModules.{u} (AlgebraicGeometry.SmallEtale.structureSheaf E S hSE) where
   val := (PresheafOfModules.pushforward₀ (B.smallEtaleInclusion E hSE hle)
     B.structureSheaf.obj).obj F.val
   isSheaf := B.isSheaf_etaleRestrict E hSE hle F hF
@@ -166,7 +166,7 @@ public noncomputable def BigSite.etaleRestrict (F : SheafOfModules.{u} B.structu
 /-- Restricting `𝓕|_{S_étale}` further to the small Zariski site of `S` gives `𝓕|_{S_Zar}`. -/
 public theorem BigSite.zariskiRestrictModule_eq (F : SheafOfModules.{u} B.structureSheaf)
     (hF : IsAdequate B F) :
-    (SmallEtale.restrictModule E S hSE).obj (B.etaleRestrict E hSE hle F hF) =
+    (AlgebraicGeometry.SmallEtale.restrictModule E S hSE).obj (B.etaleRestrict E hSE hle F hF) =
       B.zariskiRestrictModule.obj F :=
   rfl
 
@@ -177,9 +177,9 @@ counit of the associated-module adjunction of `S_étale` at `𝓕|_{S_étale}`, 
 the small Zariski site is `𝓕|_{S_Zar}`. -/
 public noncomputable def BigSite.etaleRestrictionComparison
     (F : SheafOfModules.{u} B.structureSheaf) (hF : IsAdequate B F) :
-    (SmallEtale.associatedModule E S hSE).obj (B.zariskiRestrictModule.obj F) ⟶
+    (AlgebraicGeometry.SmallEtale.associatedModule E S hSE).obj (B.zariskiRestrictModule.obj F) ⟶
       B.etaleRestrict E hSE hle F hF :=
-  (SmallEtale.associatedModuleAdjunction E S hSE).counit.app (B.etaleRestrict E hSE hle F hF)
+  (AlgebraicGeometry.SmallEtale.associatedModuleAdjunction E S hSE).counit.app (B.etaleRestrict E hSE hle F hF)
 
 /-- **[Stacks, Tag 06VM] (2).** Let `𝓕` be an adequate `𝒪`-module on a chosen big `τ`-site
 `(Sch/S)_τ` over a scheme `S`. The restriction `𝓕|_{S_étale}` of `𝓕` to the small étale site of
@@ -191,18 +191,18 @@ associated to F|_{S_Zar}, the canonical map (F|_{S_Zar})^a → F|_{S_étale} bei
 public theorem BigSite.isIso_etaleRestrictionComparison
     (F : SheafOfModules.{u} B.structureSheaf) (hF : IsAdequate B F) :
     IsIso (B.etaleRestrictionComparison E hSE hle F hF) := by
-  refine SmallEtale.isIso_counit_of_isCartesianOnAffines E S hSE _ (fun {T T'} g hT hT' ↦ ?_)
+  refine AlgebraicGeometry.SmallEtale.isIso_counit_of_isCartesianOnAffines E S hSE _ (fun {T T'} g hT hT' ↦ ?_)
     (B.isQuasicoherent_zariskiRestrictModule F hF)
   have : IsAffine ((B.smallEtaleInclusion E hSE hle).obj T).left.obj := hT
   have : IsAffine ((B.smallEtaleInclusion E hSE hle).obj T').left.obj := hT'
-  have : Etale ((SmallEtale.toScheme E S hSE).map g) := SmallEtale.etale_toScheme_map g
+  have : Etale ((AlgebraicGeometry.SmallEtale.toScheme E S hSE).map g) := AlgebraicGeometry.SmallEtale.etale_toScheme_map g
   exact B.bijective_restrictionBaseChange_of_flat F hF ((B.smallEtaleInclusion E hSE hle).map g)
-    (inferInstanceAs (Flat ((SmallEtale.toScheme E S hSE).map g)))
+    (inferInstanceAs (Flat ((AlgebraicGeometry.SmallEtale.toScheme E S hSE).map g)))
 
 /-- **[Stacks, Tag 06VM] (2)** as an isomorphism: `𝓕|_{S_étale} ≅ (𝓕|_{S_Zar})^a`. -/
 public noncomputable def BigSite.etaleRestrictionIso
     (F : SheafOfModules.{u} B.structureSheaf) (hF : IsAdequate B F) :
-    (SmallEtale.associatedModule E S hSE).obj (B.zariskiRestrictModule.obj F) ≅
+    (AlgebraicGeometry.SmallEtale.associatedModule E S hSE).obj (B.zariskiRestrictModule.obj F) ≅
       B.etaleRestrict E hSE hle F hF :=
   have := B.isIso_etaleRestrictionComparison E hSE hle F hF
   asIso (B.etaleRestrictionComparison E hSE hle F hF)
@@ -213,7 +213,7 @@ end Stacks.Adequate
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-- **The big étale site on the schemes of a chosen big site.** For a chosen big `τ`-site
 `(Sch/S)_τ`, for any of the five topologies, the big étale site with the same cutoff — the
@@ -222,9 +222,9 @@ supplied by [Stacks, Tag 000X], `AlgebraicGeometry.BigEtaleSite.ofCutoff`; the c
 of [Stacks, Tag 000J] it needs are those of the chosen big site,
 `Stacks.Adequate.BigSite.cutoff_isStrongPrelimit` and
 `Stacks.Adequate.BigSite.aleph0_lt_cutoff_cof`. -/
-public noncomputable def BigSite.etaleSite : BigEtaleSite.{u} :=
+public noncomputable def BigSite.etaleSite : AlgebraicGeometry.BigEtaleSite.{u} :=
   haveI := small_single.{u} S
-  BigEtaleSite.ofCutoff B.cutoff B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
+  AlgebraicGeometry.BigEtaleSite.ofCutoff B.cutoff B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
     B.aleph0_lt_cutoff_cof {S} (by rintro X rfl; exact B.base_mem) ∅ (by simp) (by simp)
 
 /-- The big étale site of a chosen big site has the same cutoff. -/

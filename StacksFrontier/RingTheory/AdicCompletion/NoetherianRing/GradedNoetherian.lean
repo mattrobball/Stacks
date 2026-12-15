@@ -13,10 +13,11 @@ action of a monomial of `P` on a homogeneous leading-form class and read off its
 component as an explicit `S`-multiple (`component_smul_lof`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 
-open AdicCompletion
+open _root_.AdicCompletion
 
 /-- The degree of `single i b + μ` is `b` plus the degree of `μ`. -/
 private lemma sum_single_add_eq {t : ℕ} (i : Fin t) (b : ℕ) (μ : Fin t →₀ ℕ) :
@@ -498,3 +499,4 @@ lemma sub_sum_mem_of_grMk_eq_sum (S : Type*) [CommRing S] (J : Ideal S) (N : ℕ
   simpa using h'
 
 end
+end Stacks

@@ -57,15 +57,15 @@ through `modelEquivalence`.
 * [Stacks Project, Tag 0BQU](https://stacks.math.columbia.edu/tag/0BQU)
 -/
 
-attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -77,7 +77,7 @@ universe u
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-attribute [local instance 10000] DifferentialGradedModule.instPretriangulatedHomotopyCategory
+attribute [local instance 10000] Stacks.DifferentialGradedModule.instPretriangulatedHomotopyCategory
 
 namespace Stacks.AlgebraicGeometry.Beilinson
 
@@ -129,7 +129,7 @@ theorem tensorWithGenerator_bijective_map_regular (m : ℤ) :
   have h2 := @DerivedCategory.bijective_Qh_map_singleFunctor_shift
     (RingedSite.TensorModO.{u, u, u, u, u} (site A n)) _ _ (HasDerivedCategory.standard _)
     (twistSumModule A n) k h1
-  exact Functor.bijective_map_of_iso _
+  exact CategoryTheory.Functor.bijective_map_of_iso _
     ((CategoryTheory.shiftFunctor _ k).mapIso (liftGeneratorIso A n)).symm
     (liftGeneratorIso A n).symm h2
 
@@ -219,7 +219,7 @@ def modelEquivalenceHomologyIso (q : ℤ) (K : @DerivedCategory (RingedSite.Tens
       (DerivedCategory.homologyFunctor (RingedSite.TensorModO.{u, u, u, u, u} (site A n)) q).obj
         K :=
   letI := HasDerivedCategory.standard (RingedSite.TensorModO.{u, u, u, u, u} (site A n))
-  ((modulesEquivalence A n).functor.mapDerivedCategoryHomologyIso q).app K
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (modulesEquivalence A n).functor q)).app K
 
 /-- An object of `D(𝒪_X)` in the standard model lies in `D_QCoh(𝒪_X)` exactly when its
 comparison to the default model does. -/
@@ -379,7 +379,7 @@ theorem isPerfect_twistSumQCoh :
 
 /-- `P` is a compact object of `D_QCoh(𝒪_X)`. -/
 theorem isCompactObject_twistSumQCoh :
-    IsCompactObject.{u} (Stacks.AlgebraicGeometry.ExampleGenerator.twistSumQCoh A n) :=
+    CategoryTheory.IsCompactObject.{u} (Stacks.AlgebraicGeometry.ExampleGenerator.twistSumQCoh A n) :=
   Stacks.Duality.QcqsPerfect.isCompactObject_of_isPerfect _ _ (isPerfect_twistSumQCoh A n)
 
 /-- The shifts of `P` are compact relative to `D_QCoh(𝒪_X)`, in the standard model. -/
@@ -418,7 +418,7 @@ theorem isRelativelyCompactShifts_generator :
   have := Stacks.Duality.DerivedPushforward.hasCoproducts_quasiCoherentDerivedCategory
     (AlgebraicGeometry.Proj (polyGrading A n))
   have h1 := (AlgebraicGeometry.Space.bijective_cofanMap_map_iff_of_fullyFaithful
-    (ObjectProperty.ι _) C' j').2 (bijective_cofanMap C' hC j' hc')
+    (ObjectProperty.ι _) C' j').2 (CategoryTheory.bijective_cofanMap C' hC j' hc')
   exact (AlgebraicGeometry.Space.bijective_cofanMap_map_iff_of_fullyFaithful Ψ.functor A' j).1 h1
 
 /-! ### Beilinson's equivalence -/

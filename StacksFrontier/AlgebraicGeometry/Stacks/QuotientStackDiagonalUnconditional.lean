@@ -75,17 +75,19 @@ implication of Stacks 06PL is not blocked by Stacks 06FI at all; it is
 * [Stacks Project, Tag 06PL](https://stacks.math.columbia.edu/tag/06PL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- **Stacks 04TB, with nothing carried.** Every isomorphism sheaf of a fibre of the quotient
 stack of a groupoid in algebraic spaces over an algebraic space of the site is an algebraic
@@ -93,7 +95,7 @@ space over the scheme the fibre sits over.
 
 This is `AlgebraicGeometry.Stack.isAlgebraicSpace_isomPresheaf`, which on the base carries no
 Stacks 04S6 hypothesis any more. -/
-theorem lemma04TB (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) :
+theorem lemma04TB (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) :
     Lemma04TB C S hS :=
   fun A G T x y => isAlgebraicSpace_isomPresheaf C S hS A G T x y
 
@@ -103,7 +105,7 @@ algebraic spaces whose source and target are flat and locally of finite presenta
 canonical projection of Stacks 044R is surjective, flat and locally of finite presentation.
 
 This is `AlgebraicGeometry.Stack.QuotientAtlas.surjective_flat_lfp_quotientStackProjectionHom`. -/
-theorem lemma06FH (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) :
+theorem lemma06FH (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) :
     Lemma06FH C S hS :=
   fun _ G hsflat htflat hslfp htlfp hπ =>
     QuotientAtlas.surjective_flat_lfp_quotientStackProjectionHom G hsflat htflat hslfp htlfp hπ
@@ -113,7 +115,7 @@ algebraic spaces over a scheme of a big fppf site is representable by algebraic 
 theorem hasRepresentableDiagonal_quotientStack_unconditional {A : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS A) :
     HasRepresentableDiagonal C S hS
-      (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)) :=
+      (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)) :=
   hasRepresentableDiagonal_quotientStack G
 
 /-- **The canonical projection `S_U ⟶ [U/R]` of Stacks 044R is representable by algebraic
@@ -211,3 +213,4 @@ theorem isAlgebraicStack_quotientStack_trivialAction_of_theorem06DC
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

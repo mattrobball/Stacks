@@ -49,7 +49,7 @@ namespace Stacks.Chow
 
 /-- `Stacks.Chow.relativeDimension` is the base value plus the residue transcendence degree.
 This is `rfl`; it is named so that no proof has to unfold either definition. -/
-theorem relativeDimension_apply_add_residueTrdeg {X S : Scheme.{u}} (δ : DimensionFunction S)
+theorem relativeDimension_apply_add_residueTrdeg {X S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S)
     (f : X ⟶ S) (x : X) :
     relativeDimension δ f x = δ (f.base x) + (Cardinal.toNat (residueTrdeg f x) : ℤ) :=
   rfl
@@ -121,7 +121,7 @@ theorem residueTrdeg_eq_zero_of_isIso_residueFieldMap {X Y : Scheme.{u}} (f : X 
 /-- A preimmersion has residue transcendence degree zero at every point. -/
 theorem residueTrdeg_eq_zero_of_isPreimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [IsPreimmersion f]
     (x : X) : residueTrdeg f x = 0 :=
-  residueTrdeg_eq_zero_of_isIso_residueFieldMap f x (isIso_residueFieldMap_of_isPreimmersion f x)
+  residueTrdeg_eq_zero_of_isIso_residueFieldMap f x (AlgebraicGeometry.isIso_residueFieldMap_of_isPreimmersion f x)
 
 /-- **Cancellation in a commuting square two of whose sides are preimmersions.** If
 `i ≫ p = q ≫ j` with `i` and `j` preimmersions, then `p` and `q` have the same residue

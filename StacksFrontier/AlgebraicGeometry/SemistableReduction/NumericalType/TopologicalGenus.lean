@@ -32,6 +32,7 @@ is a nonnegative integer is `topologicalGenus_nonneg`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
 
 /-- The **topological genus** of a numerical type: one minus its number of
@@ -46,3 +47,4 @@ public lemma topologicalGenus_nonneg (T : NumericalType) : 0 ≤ topologicalGenu
   one_sub_componentCount_add_edgeCount_nonneg T
 
 end AlgebraicGeometry.NumericalType
+end Stacks

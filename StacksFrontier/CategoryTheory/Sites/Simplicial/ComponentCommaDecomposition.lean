@@ -90,9 +90,10 @@ option is required.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor
 
 namespace CategoryTheory.Limits
 
@@ -218,7 +219,7 @@ def componentStructuredArrow_arrow (k : StructuredArrow
   refine ⟨k.hom.unop.base.unop, StructuredArrow.homMk (Opposite.op k.hom.unop.fiber) ?_⟩
   dsimp [componentStructuredArrow]
   rw [← op_comp]
-  exact congrArg Quiver.Hom.op (CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor
+  exact congrArg Quiver.Hom.op (Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor
     k.hom.unop.base.unop.op k.hom.unop.fiber)
 
 /-- In case (A), an object of the comma category of the two component inclusions receives a
@@ -236,7 +237,7 @@ lemma componentStructuredArrow_subsingleton (k : StructuredArrow
       (⟨φ, f⟩ : Σ φ : n ⟶ m, (componentStructuredArrow C U φ ⟶ k)) =
         componentStructuredArrow_arrow C U k := by
     intro φ f
-    have hmk := (CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op
+    have hmk := (Pseudofunctor.CoGrothendieck.ι_map_comp_ιNatTrans_app C.totalPseudofunctor φ.op
       (StructuredArrow.Hom.right f).unop).symm.trans
         (congrArg Quiver.Hom.unop (StructuredArrow.w f))
     have hb : φ.op = k.hom.unop.base := congrArg CoGrothendieck.Hom.base hmk
@@ -266,7 +267,7 @@ noncomputable def isLimitFanRanComponent (H : (C.underlying.obj m)ᵒᵖ ⥤ A)
             (componentStructuredArrow C U φ).hom ≫
           ((CoGrothendieck.ι C.totalPseudofunctor (Opposite.op m)).op.ranCounit.app H).app
             (componentStructuredArrow C U φ).right) :=
-  isLimitFanOfUniqueArrows _ (componentStructuredArrow C U)
+  Limits.isLimitFanOfUniqueArrows _ (componentStructuredArrow C U)
     (componentStructuredArrow_arrow C U) (componentStructuredArrow_subsingleton C U)
     (Functor.isPointwiseRightKanExtensionRanCounit
       (CoGrothendieck.ι C.totalPseudofunctor (Opposite.op m)).op H
@@ -329,7 +330,7 @@ lemma componentCostructuredArrow_subsingleton
         k.hom.unop :=
       (Grothendieck.ιNatTrans_app_comp_ι_map φ.op f.left.unop).symm.trans
         (congrArg Quiver.Hom.unop h)
-    have hb : φ.op = k.hom.unop.base := congrArg Grothendieck.Hom.base hmk
+    have hb : φ.op = k.hom.unop.base := congrArg CategoryTheory.Grothendieck.Hom.base hmk
     obtain rfl : φ = k.hom.unop.base.unop := congrArg Quiver.Hom.unop hb
     exact congrArg (Sigma.mk _) (CostructuredArrow.hom_ext _ _ (congrArg Quiver.Hom.op
       ((Grothendieck.congr hmk).trans (Category.id_comp k.hom.unop.fiber))))
@@ -360,7 +361,7 @@ noncomputable def isColimitCofanLanComponent (Q : (C.underlying.obj (Opposite.op
       ((𝟭 ((C.underlying.obj (Opposite.op n))ᵒᵖ ⥤ A)).obj Q) :=
     inferInstanceAs (Functor.HasPointwiseLeftKanExtension
       (Grothendieck.ι C.underlying (Opposite.op n)).op Q)
-  exact isColimitCofanOfUniqueArrows _ (componentCostructuredArrow C V)
+  exact Limits.isColimitCofanOfUniqueArrows _ (componentCostructuredArrow C V)
     (componentCostructuredArrow_arrow C V) (componentCostructuredArrow_subsingleton C V)
     (Functor.isPointwiseLeftKanExtensionOfIsLeftKanExtension
       ((Grothendieck.ι C.underlying (Opposite.op n)).op.lan.obj Q)
@@ -370,3 +371,4 @@ noncomputable def isColimitCofanLanComponent (Q : (C.underlying.obj (Opposite.op
 end CategoryTheory.CocontinuousSimplicialSite
 
 end
+end Stacks

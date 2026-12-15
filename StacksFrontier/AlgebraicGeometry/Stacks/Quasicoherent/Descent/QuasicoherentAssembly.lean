@@ -49,17 +49,19 @@ the site.
 * [Stacks Project, Tag 0CN0](https://stacks.math.columbia.edu/tag/0CN0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Over essential surjectivity of `𝓕 ↦ 𝓕^a`, the category of quasi-coherent modules on the big
 fppf site of `S` has all colimits indexed at the size of the site, and the inclusion into all
@@ -79,15 +81,15 @@ end BigFppfOver
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- The reduction step of Stacks 06WN: if quasi-coherence of modules is closed under colimits on
 the big fppf site of every scheme of `B`, then it is closed under colimits on the associated fppf
 site of `𝒳`. -/
 public abbrev ClosedUnderColimitsOfSizeOfBase : Prop :=
-  (∀ (T : Scheme.{u}) (hT : B.Contains T),
+  (∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       SheafOfModules.ClosedUnderColimitsOfSize.{u, u + 1, u, u, u}
         (BigFppfOver.structureSheaf B T hT)) →
     SheafOfModules.ClosedUnderColimitsOfSize.{u, u + 1, u, u, u}
@@ -99,7 +101,7 @@ fppf site of an essentially small category fibred in groupoids, over the reducti
 Stacks 06WN and essential surjectivity of `𝓕 ↦ 𝓕^a` at every scheme of `B`. -/
 public theorem closedUnderColimitsOfSize_quasicoherentModules_of_descent
     (hred : ClosedUnderColimitsOfSizeOfBase B S hS p hp)
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     SheafOfModules.ClosedUnderColimitsOfSize.{u, u + 1, u, u, u}
       (ringStructureSheafCore B S hS p hp .fppf) :=
@@ -112,7 +114,7 @@ essentially small category fibred in groupoids has all colimits indexed at the s
 and the inclusion into all module sheaves on that site preserves them. -/
 public theorem colimits_quasicoherentModules_of_descent
     (hred : ClosedUnderColimitsOfSizeOfBase B S hS p hp)
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     HasColimitsOfSize.{u, u} (quasicoherentModules.{u, u + 1, u, u} B S hS p hp) ∧
       PreservesColimitsOfSize.{u, u}
@@ -127,7 +129,7 @@ scheme of `B`, the quasi-coherent modules on the associated fppf site of an esse
 category fibred in groupoids have finite colimits. -/
 public theorem hasFiniteColimits_quasicoherentModules_of_descent
     (hred : ClosedUnderColimitsOfSizeOfBase B S hS p hp)
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     HasFiniteColimits (quasicoherentModules.{u, u + 1, u, u} B S hS p hp) :=
   hasFiniteColimits_quasicoherentModules B S hS p hp
@@ -137,7 +139,7 @@ public theorem hasFiniteColimits_quasicoherentModules_of_descent
 scheme of `B`, the inclusion `QCoh(𝒪_𝒳) ⥤ Mod(𝒪_𝒳)` preserves finite colimits. -/
 public theorem preservesFiniteColimits_quasicoherentInclusion_of_descent
     (hred : ClosedUnderColimitsOfSizeOfBase B S hS p hp)
-    (hsurj : ∀ (T : Scheme.{u}) (hT : B.Contains T),
+    (hsurj : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T),
       BigFppfOver.QuasicoherentIsEssImageAssociatedModule B T hT) :
     PreservesFiniteColimits
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
@@ -150,3 +152,4 @@ end FibredSite
 end AlgebraicGeometry
 
 end
+end Stacks

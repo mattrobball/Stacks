@@ -54,21 +54,23 @@ over the charts (Stacks 04NS): it is `r` when `ℰ` has rank `r`.
 * [Stacks Project, Tag 0EDT](https://stacks.math.columbia.edu/tag/0EDT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W))
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree F]
 
 /-- The affine étale charts of `W` on which `ℰ` is free on a finite type. -/
 abbrev TrivializingAffineChart : Type (u + 1) :=
-  {V : SmallEtale B S hS W.obj // IsAffine (chartScheme V) ∧ ∃ (ι : Type u) (_ : Finite ι),
+  {V : SmallEtale B S hS W.obj // AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ (ι : Type u) (_ : Finite ι),
     Nonempty (F.over V ≅ SheafOfModules.free (R := (structureRingSheaf B S hS W).over V) ι)}
 
 /-- **The affine charts trivializing `ℰ` form an étale covering of `W`.** -/
@@ -88,12 +90,12 @@ theorem isEtaleCovering_trivializingAffineCharts :
 /-- **A property of the projections of affine spaces holds for the projection of a vector
 bundle**, when it is étale local on the source and target and its chart form is local on the
 base for the fpqc topology. -/
-theorem holdsOnEveryEtaleChart_vectorBundleProjection (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_vectorBundleProjection (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.IsLocalAtTarget
       (fun ⦃X Y : AlgebraicSpaces B S hS⦄ (f : X ⟶ Y) => HoldsOnEveryEtaleChart B S hS P f.hom)
       (Topology.precoverage.{u, u + 1} .fpqc B S hS)]
     (hP : IsEtaleLocalOnSourceAndTarget P)
-    (hA : ∀ (T : Scheme.{u}) (n : Type u) [Finite n], P (𝔸(n; T) ↘ T)) :
+    (hA : ∀ (T : AlgebraicGeometry.Scheme.{u}) (n : Type u) [Finite n], P (𝔸(n; T) ↘ T)) :
     HoldsOnEveryEtaleChart B S hS P (vectorBundleProjection B S hS W F).hom := by
   classical
   have _ := IsEtaleLocalOnSourceAndTarget.respectsIso P hP
@@ -111,7 +113,7 @@ theorem holdsOnEveryEtaleChart_vectorBundleProjection (P : MorphismProperty Sche
   intro U k _ hk
   obtain ⟨V⟩ := hk
   obtain ⟨V, hV, ι, hι, ⟨e⟩⟩ := V
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   have hsq := AlgebraicSpaces.isPullback_hom B S hS
     (IsPullback.of_hasPullback (vectorBundleProjection B S hS W F) (g ⟨V, hV, ι, hι, ⟨e⟩⟩))
   have sq := isPullback_vectorBundleChart B S hS W F V
@@ -129,13 +131,13 @@ theorem holdsOnEveryEtaleChart_vectorBundleProjection (P : MorphismProperty Sche
 /-- **The projection of a vector bundle is flat.** -/
 theorem isFlat_vectorBundleProjection :
     IsFlat B S hS (vectorBundleProjection B S hS W F).hom :=
-  holdsOnEveryEtaleChart_vectorBundleProjection B S hS W F (@Flat)
+  holdsOnEveryEtaleChart_vectorBundleProjection B S hS W F (@AlgebraicGeometry.Flat)
     Flat.isEtaleLocalOnSourceAndTarget fun T n _ => flat_affineSpace n T
 
 /-- **The projection of a vector bundle is locally of finite type.** -/
 theorem isLocallyOfFiniteType_vectorBundleProjection :
     IsLocallyOfFiniteType B S hS (vectorBundleProjection B S hS W F).hom :=
-  holdsOnEveryEtaleChart_vectorBundleProjection B S hS W F (@LocallyOfFiniteType)
+  holdsOnEveryEtaleChart_vectorBundleProjection B S hS W F (@AlgebraicGeometry.LocallyOfFiniteType)
     LocallyOfFiniteType.isEtaleLocalOnSourceAndTarget fun _ _ _ => inferInstance
 
 /-- **The projection of the vector bundle of a finite locally free module of rank `r` has
@@ -148,7 +150,7 @@ theorem hasRelativeDimension_vectorBundleProjection (r : ℕ)
   intro x
   obtain ⟨V, ι, hι, e, ε, z, hV, hz⟩ := exists_trivializing_affine_chart_of_rank B S hS W F r
     (pointsMap B S hS _ (vectorBundleProjection B S hS W F).hom x)
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   have sq := (isPullback_vectorBundleChart B S hS W F V).flip
   rw [chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm] at hz
   obtain ⟨w, -, rfl⟩ := exists_point_of_isPullback_presheaf B S hS sq _ x hz
@@ -195,3 +197,4 @@ theorem isGood_vectorBundle (D : BaseSpaceDimensionSituation.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

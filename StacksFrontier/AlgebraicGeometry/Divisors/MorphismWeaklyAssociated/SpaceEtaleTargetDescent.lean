@@ -33,15 +33,17 @@ Let `g : X ⟶ Y'` be a morphism of algebraic spaces over `S`, let `ψ : Y' ⟶ 
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Y' : AlgebraicSpaces B S hS}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
@@ -216,3 +218,4 @@ theorem relativeWeaklyAssociatedPoints_comp_eq_of_isEtale (g : X ⟶ Y') (ψ : Y
 end AlgebraicGeometry.Space
 
 end
+end Stacks

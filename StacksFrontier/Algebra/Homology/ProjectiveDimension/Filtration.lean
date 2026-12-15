@@ -125,9 +125,9 @@ section Bounds
 variable {A : Type v} [AddCommGroup A] [Module R A]
 
 /-- A projective module has projective dimension `< n + 1`. -/
-private lemma hasProjectiveDimensionLT_of_projective {M : ModuleCat.{v} R} [Projective M] (n : ℕ) :
+private lemma hasProjectiveDimensionLT_of_projective {M : ModuleCat.{v} R} [CategoryTheory.Projective M] (n : ℕ) :
     HasProjectiveDimensionLT M (n + 1) :=
-  have := projective_iff_hasProjectiveDimensionLT_one.1 ‹Projective M›
+  have := projective_iff_hasProjectiveDimensionLT_one.1 ‹CategoryTheory.Projective M›
   hasProjectiveDimensionLT_of_ge M 1 (n + 1) (by lia)
 
 /-- A module with no nonzero submodule is zero, so it has projective dimension `< n` for every
@@ -634,7 +634,7 @@ graded piece `N e ⧸ ⨆ e' < e, N e'` has projective dimension `< n`, then so 
 `n + 1`; the source's well-ordered family of submodules is a `Monotone` family over a type with
 `[LinearOrder E] [WellFoundedLT E]`, its union is `⨆ e, N e = ⊤`, and the graded piece at `e` is
 `↥(N e) ⧸ (⨆ e' < e, N e').submoduleOf (N e)`. See the module docstring."]
-public theorem ModuleCat.hasProjectiveDimensionLT_of_monotone_of_iSup_eq_top {R : Type u} [Ring R]
+public theorem _root_.Stacks.ModuleCat.hasProjectiveDimensionLT_of_monotone_of_iSup_eq_top {R : Type u} [Ring R]
     [Small.{v} R] {M : ModuleCat.{v} R} {E : Type w} [LinearOrder E] [WellFoundedLT E]
     (N : E → Submodule R M) (hN : Monotone N) (hNtop : ⨆ e, N e = ⊤) (n : ℕ)
     (hquot : ∀ e, HasProjectiveDimensionLT

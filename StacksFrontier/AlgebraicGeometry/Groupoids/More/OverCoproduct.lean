@@ -54,9 +54,10 @@ injections are.
 * [Stacks Project, Tag 04MP](https://stacks.math.columbia.edu/tag/04MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u v
 
@@ -197,3 +198,4 @@ theorem nonempty_isColimit_cofanMk_of_isPullback_sigmaDesc
 end AlgebraicGeometry
 
 end
+end Stacks

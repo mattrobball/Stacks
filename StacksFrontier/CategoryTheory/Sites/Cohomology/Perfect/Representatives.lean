@@ -27,13 +27,15 @@ the two coverings. The resulting two layers of covering sieves are combined with
 * [Stacks Project, Tag 08G6](https://stacks.math.columbia.edu/tag/08G6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, 0})
 variable [HasSheafify X.J AddCommGrpCat.{0}]
@@ -133,3 +135,4 @@ theorem isPerfectComplex_of_isPerfect_representation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

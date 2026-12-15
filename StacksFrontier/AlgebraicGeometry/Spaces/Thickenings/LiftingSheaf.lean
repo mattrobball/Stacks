@@ -254,8 +254,8 @@ Stacks 061C is on `AlgebraicGeometry.Space.liftSubfunctor`, the lifts into a def
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO), its conormal half.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -279,85 +279,85 @@ end Stacks.Sites
 
 namespace AlgebraicGeometry.Space
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
 
 /-! ### Restriction of a sheaf on the big fppf site to the small étale site -/
 
 namespace SmallEtale
 
-variable (F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
+variable (F : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u)
 
 /-- A covering family of étale charts of `F` has, as a family of objects of the big fppf site of
 `S`, a sieve generating an fppf covering sieve: a selected étale covering family is in particular
 a selected fppf covering family. -/
-theorem precoverage_le_comap_fppfTopology :
-    precoverage C S hS F ≤
-      (BigFppfOver.topology C S hS).toPrecoverage.comap (toOver C S hS F) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage_le_comap_fppfTopology :
+    Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage C S hS F ≤
+      (Stacks.AlgebraicGeometry.BigFppfOver.topology C S hS).toPrecoverage.comap (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS F) := by
   intro X R hR
   obtain ⟨E, rfl, hE⟩ := hR
   rw [Precoverage.mem_comap_iff, GrothendieckTopology.mem_toPrecoverage_iff,
     GrothendieckTopology.mem_over_iff, Sieve.overEquiv_generate,
     Stacks.Sites.generate_functorPushforward_eq_generate_map]
-  refine Precoverage.generate_mem_toGrothendieck ⟨E.map (toSchemes C S hS F), ?_, hE.1⟩
+  refine Precoverage.generate_mem_toGrothendieck ⟨E.map (Stacks.AlgebraicGeometry.Space.SmallEtale.toSchemes C S hS F), ?_, hE.1⟩
   simp only [PreZeroHypercover.presieve₀, Presieve.map_ofArrows]
   rfl
 
 /-- The canonical functor from the small étale site of `F` to the big fppf site of `S` is
 continuous: it preserves fibre products of étale charts and carries covering families of charts to
 fppf covering families. -/
-instance isContinuous_toOver_fppfTopology :
-    (toOver C S hS F).IsContinuous (topology C S hS F) (BigFppfOver.topology C S hS) :=
+instance _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isContinuous_toOver_fppfTopology :
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS F).IsContinuous (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS F) (Stacks.AlgebraicGeometry.BigFppfOver.topology C S hS) :=
   Stacks.Sites.isContinuous_toGrothendieck_of_le_comap _ _ _
-    (precoverage_le_comap_fppfTopology C S hS F)
+    (Stacks.AlgebraicGeometry.Space.SmallEtale.precoverage_le_comap_fppfTopology C S hS F)
 
 /-- Restriction along the canonical functor to the big fppf site of `S` carries a sheaf of types
 on that site to a sheaf on the small étale site of `F`.  Applied to an algebraic space over `S` it
 says that the morphisms from the étale charts of `F` into an algebraic space form a sheaf. -/
-theorem isSheaf_comp_toOver {G : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
-    (hG : Presheaf.IsSheaf (BigFppfOver.topology C S hS) G) :
-    Presheaf.IsSheaf (topology C S hS F) ((toOver C S hS F).op ⋙ G) :=
-  (toOver C S hS F).op_comp_isSheaf_of_isSheaf _ _ G hG
+theorem _root_.Stacks.AlgebraicGeometry.Space.SmallEtale.isSheaf_comp_toOver {G : (Stacks.AlgebraicGeometry.BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology C S hS) G) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS F) ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS F).op ⋙ G) :=
+  (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS F).op_comp_isSheaf_of_isSheaf _ _ G hG
 
 end SmallEtale
 
 /-! ### The lifting condition -/
 
-variable {B X' Y : AlgebraicSpaces C S hS}
+variable {B X' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS}
 
 /-- A morphism `a' : U' ⟶ Y` from an étale scheme chart `U'` of `X'` *lifts* `a : X ⟶ Y` along the
 subspace `X ⊆ X'` when it lies over `B` and agrees with `a` on every point of the chart which lies
 in `X`, that is on `X ×_{X'} U'`. -/
-def IsChartLift (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj} (a : X.toFunctor ⟶ Y.obj)
-    (U' : SmallEtale C S hS X'.obj)
-    (a' : yoneda.obj ((SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.Space.IsChartLift (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj} (a : X.toFunctor ⟶ Y.obj)
+    (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (a' : yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj) : Prop :=
   a' ≫ q.hom = U'.obj.hom ≫ p.hom ∧
-    ∀ (W : BigFppfOver C S hS) (k : W ⟶ (SmallEtale.toOver C S hS X'.obj).obj U')
+    ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver C S hS) (k : W ⟶ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U')
       (t : yoneda.obj W ⟶ X.toFunctor), yoneda.map k ≫ U'.obj.hom = t ≫ X.ι →
       yoneda.map k ≫ a' = t ≫ a
 
 /-- Being a lift is preserved by restriction to a smaller étale chart. -/
-theorem IsChartLift.restrict {p : X' ⟶ B} {q : Y ⟶ B} {X : Subfunctor X'.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.IsChartLift.restrict {p : X' ⟶ B} {q : Y ⟶ B} {X : Subfunctor X'.obj}
     {a : X.toFunctor ⟶ Y.obj}
-    {U' V' : SmallEtale C S hS X'.obj}
-    {a' : yoneda.obj ((SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj}
-    (h : IsChartLift C S hS p q a U' a') (m : V' ⟶ U') :
-    IsChartLift C S hS p q a V' (yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ a') := by
-  have hw : yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.obj.hom = V'.obj.hom :=
+    {U' V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj}
+    {a' : yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj}
+    (h : Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' a') (m : V' ⟶ U') :
+    Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a V' (yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ a') := by
+  have hw : yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.obj.hom = V'.obj.hom :=
     CostructuredArrow.w _
   refine ⟨?_, fun W k t hkt => ?_⟩
   · rw [Category.assoc, h.1, ← Category.assoc, hw]
-  · have hk : yoneda.map (k ≫ (SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.obj.hom = t ≫ X.ι := by
+  · have hk : yoneda.map (k ≫ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.obj.hom = t ≫ X.ι := by
       rw [Functor.map_comp, Category.assoc, hw, hkt]
-    have := h.2 W (k ≫ (SmallEtale.toOver C S hS X'.obj).map m) t hk
+    have := h.2 W (k ≫ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) t hk
     rwa [Functor.map_comp, Category.assoc] at this
 
 /-- The lifting condition, in terms of the fibre product `X ×_{X'} U'`: a morphism out of a chart
 is a lift exactly when it lies over `B` and its restriction to the preimage of `X` in the chart
 agrees with the restriction of `a` there. -/
-theorem isChartLift_iff_restrict (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
-    (a : X.toFunctor ⟶ Y.obj) (U' : SmallEtale C S hS X'.obj)
-    (a' : yoneda.obj ((SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj) :
-    IsChartLift C S hS p q a U' a' ↔
+theorem _root_.Stacks.AlgebraicGeometry.Space.isChartLift_iff_restrict (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
+    (a : X.toFunctor ⟶ Y.obj) (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj)
+    (a' : yoneda.obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).obj U') ⟶ Y.obj) :
+    Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U' a' ↔
       a' ≫ q.hom = U'.obj.hom ≫ p.hom ∧
         (X.preimage U'.obj.hom).ι ≫ a' = X.fromPreimage U'.obj.hom ≫ a := by
   refine and_congr_right' ⟨fun h => ?_, fun h W k t hkt => ?_⟩
@@ -394,13 +394,13 @@ where the target is not deformed: the subfunctor of the restriction of `Y` to th
 of `X'` whose sections over a chart `U'` are the morphisms `a' : U' ⟶ Y` over `B` whose
 restriction to `X ×_{X'} U'` is the restriction of `a`. -/
 @[stacks 061D "the rule `U' ↦ {a' : U' ⟶ Y over B with a'|_U = a|_U}`"]
-def liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj} (a : X.toFunctor ⟶ Y.obj) :
-    Subfunctor ((SmallEtale.toOver C S hS X'.obj).op ⋙ Y.obj) where
-  obj U' := {α | IsChartLift C S hS p q a U'.unop (yonedaEquiv.symm α)}
+def _root_.Stacks.AlgebraicGeometry.Space.liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj} (a : X.toFunctor ⟶ Y.obj) :
+    Subfunctor ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).op ⋙ Y.obj) where
+  obj U' := {α | Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a U'.unop (yonedaEquiv.symm α)}
   map {U' V'} m := by
     intro α hα
-    change IsChartLift C S hS p q a V'.unop
-      (yonedaEquiv.symm (Y.obj.map ((SmallEtale.toOver C S hS X'.obj).map m.unop).op α))
+    change Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a V'.unop
+      (yonedaEquiv.symm (Y.obj.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m.unop).op α))
     rw [← yonedaEquiv_symm_naturality_left]
     exact hα.restrict C S hS m.unop
 
@@ -408,55 +408,55 @@ def liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj} (a : X.
 into an algebraic space satisfy étale descent, and both clauses of the lifting condition are
 local. -/
 @[stacks 061D "the rule of the remark is a sheaf of sets"]
-theorem isSheaf_liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheaf_liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.obj}
     (a : X.toFunctor ⟶ Y.obj) :
-    Presheaf.IsSheaf (SmallEtale.topology C S hS X'.obj)
-      (liftsSubfunctor C S hS p q a).toFunctor := by
-  have hYbig : Presheaf.IsSheaf (BigFppfOver.topology C S hS) Y.obj := Y.property.isSheaf
-  have hY := SmallEtale.isSheaf_comp_toOver C S hS X'.obj hYbig
-  have hB := SmallEtale.isSheaf_comp_toOver C S hS X'.obj B.property.isSheaf
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj)
+      (Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).toFunctor := by
+  have hYbig : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology C S hS) Y.obj := Y.property.isSheaf
+  have hY := Stacks.AlgebraicGeometry.Space.SmallEtale.isSheaf_comp_toOver C S hS X'.obj hYbig
+  have hB := Stacks.AlgebraicGeometry.Space.SmallEtale.isSheaf_comp_toOver C S hS X'.obj B.property.isSheaf
   rw [isSheaf_iff_isSheaf_of_type,
     Subfunctor.isSheaf_iff _ ((isSheaf_iff_isSheaf_of_type _ _).1 hY)]
   intro U' α hα
-  have key : ∀ {V' : SmallEtale C S hS X'.obj} (m : V' ⟶ U'.unop),
-      ((liftsSubfunctor C S hS p q a).sieveOfSection α).arrows m →
-      yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom = V'.obj.hom ∧
-        IsChartLift C S hS p q a V'
-          (yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α) :=
+  have key : ∀ {V' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj} (m : V' ⟶ U'.unop),
+      ((Stacks.AlgebraicGeometry.Space.liftsSubfunctor C S hS p q a).sieveOfSection α).arrows m →
+      yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom = V'.obj.hom ∧
+        Stacks.AlgebraicGeometry.Space.IsChartLift C S hS p q a V'
+          (yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α) :=
     fun m hm => ⟨CostructuredArrow.w _, by rw [yonedaEquiv_symm_naturality_left]; exact hm⟩
   refine ⟨?_, ?_⟩
   · refine yonedaEquiv.injective ?_
     refine ((isSheaf_iff_isSheaf_of_type _ _).1 hB _ hα).isSeparatedFor.ext ?_
     intro V' m hm
     obtain ⟨hw, hlift⟩ := key m hm
-    change B.obj.map ((SmallEtale.toOver C S hS X'.obj).map m).op
+    change B.obj.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m).op
         (yonedaEquiv (yonedaEquiv.symm α ≫ q.hom)) =
-      B.obj.map ((SmallEtale.toOver C S hS X'.obj).map m).op
+      B.obj.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m).op
         (yonedaEquiv (U'.unop.obj.hom ≫ p.hom))
     rw [yonedaEquiv_naturality, yonedaEquiv_naturality]
     refine congrArg _ ?_
-    calc yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α ≫ q.hom
-        = (yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α) ≫ q.hom := by
+    calc yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α ≫ q.hom
+        = (yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α) ≫ q.hom := by
           rw [Category.assoc]
       _ = V'.obj.hom ≫ p.hom := hlift.1
-      _ = (yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom) ≫ p.hom := by
+      _ = (yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom) ≫ p.hom := by
           rw [hw]
-      _ = yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom ≫ p.hom := by
+      _ = yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom ≫ p.hom := by
           rw [Category.assoc]
   · intro W k t hkt
     refine yonedaEquiv.injective ?_
-    have hR' := (CoverPreserving.of_isContinuous (SmallEtale.toOver C S hS X'.obj)
-      (SmallEtale.topology C S hS X'.obj) (BigFppfOver.topology C S hS)).cover_preserve hα
-    have hW := (BigFppfOver.topology C S hS).pullback_stable k hR'
+    have hR' := (CoverPreserving.of_isContinuous (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj)
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj) (Stacks.AlgebraicGeometry.BigFppfOver.topology C S hS)).cover_preserve hα
+    have hW := (Stacks.AlgebraicGeometry.BigFppfOver.topology C S hS).pullback_stable k hR'
     refine ((isSheaf_iff_isSheaf_of_type _ _).1 hYbig _ hW).isSeparatedFor.ext ?_
     intro W₁ g hg
     obtain ⟨V', m, h, hm, hgk⟩ := hg
     obtain ⟨hw, hlift⟩ := key m hm
     have hkey := hlift.2 W₁ h (yoneda.map g ≫ t) <|
       calc yoneda.map h ≫ V'.obj.hom
-          = yoneda.map h ≫ yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫
+          = yoneda.map h ≫ yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫
               U'.unop.obj.hom := by rw [hw]
-        _ = yoneda.map (h ≫ (SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom := by
+        _ = yoneda.map (h ≫ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ U'.unop.obj.hom := by
             rw [Functor.map_comp, Category.assoc]
         _ = yoneda.map (g ≫ k) ≫ U'.unop.obj.hom := by rw [hgk]
         _ = yoneda.map g ≫ yoneda.map k ≫ U'.unop.obj.hom := by
@@ -467,9 +467,9 @@ theorem isSheaf_liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.
     refine congrArg _ ?_
     calc yoneda.map g ≫ yoneda.map k ≫ yonedaEquiv.symm α
         = yoneda.map (g ≫ k) ≫ yonedaEquiv.symm α := by rw [Functor.map_comp, Category.assoc]
-      _ = yoneda.map (h ≫ (SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α := by
+      _ = yoneda.map (h ≫ (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫ yonedaEquiv.symm α := by
           rw [hgk]
-      _ = yoneda.map h ≫ yoneda.map ((SmallEtale.toOver C S hS X'.obj).map m) ≫
+      _ = yoneda.map h ≫ yoneda.map ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver C S hS X'.obj).map m) ≫
             yonedaEquiv.symm α := by rw [Functor.map_comp, Category.assoc]
       _ = (yoneda.map g ≫ t) ≫ a := hkey
       _ = yoneda.map g ≫ t ≫ a := by rw [Category.assoc]
@@ -480,41 +480,41 @@ theorem isSheaf_liftsSubfunctor (p : X' ⟶ B) (q : Y ⟶ B) {X : Subfunctor X'.
 the top closed subspace is an isomorphism, so it admits a retraction and its defining ideal is
 zero on every étale chart; the conormal module is the inverse image of the associated sheaf of
 ideals, and the inverse image of a zero module is zero. -/
-theorem isZero_conormalModule_top (Y : AlgebraicSpaces C S hS) :
-    IsZero (conormalModule C S hS Y ⟨⊤, isClosedSubspace_top C S hS Y⟩) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isZero_conormalModule_top (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) :
+    IsZero (Stacks.AlgebraicGeometry.Space.conormalModule C S hS Y ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩) := by
   have hret : (ObjectProperty.homMk (inv (⊤ : Subfunctor Y.obj).ι) :
-      Y ⟶ (⟨(⊤ : Subfunctor Y.obj).toFunctor, (isClosedSubspace_top C S hS Y).1⟩ :
-        AlgebraicSpaces C S hS)) ≫ ObjectProperty.homMk (⊤ : Subfunctor Y.obj).ι = 𝟙 Y :=
+      Y ⟶ (⟨(⊤ : Subfunctor Y.obj).toFunctor, (Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y).1⟩ :
+        Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS)) ≫ ObjectProperty.homMk (⊤ : Subfunctor Y.obj).ι = 𝟙 Y :=
     ObjectProperty.hom_ext _ (IsIso.inv_hom_id _)
-  have hbot := definingIdealAt_eq_bot_of_retraction C S hS Y
-    ⟨⊤, isClosedSubspace_top C S hS Y⟩ _ hret
+  have hbot := Stacks.AlgebraicGeometry.Space.definingIdealAt_eq_bot_of_retraction C S hS Y
+    ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩ _ hret
   have hidealZero : IsZero
-      (definingIdealSheaf C S hS Y ⟨⊤, isClosedSubspace_top C S hS Y⟩).toSheafOfModules := by
-    refine isZero_of_subsingleton_val_obj C S hS Y _ fun U => ?_
+      (Stacks.AlgebraicGeometry.Space.definingIdealSheaf C S hS Y ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩).toSheafOfModules := by
+    refine Stacks.AlgebraicGeometry.Space.isZero_of_subsingleton_val_obj C S hS Y _ fun U => ?_
     change Subsingleton
-      ((definingIdealSheaf C S hS Y ⟨⊤, isClosedSubspace_top C S hS Y⟩).obj U)
-    have hsec : ∀ z : ((definingIdealSheaf C S hS Y
-        ⟨⊤, isClosedSubspace_top C S hS Y⟩).obj U), z.val = 0 := fun z => (hbot U).le z.property
+      ((Stacks.AlgebraicGeometry.Space.definingIdealSheaf C S hS Y ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩).obj U)
+    have hsec : ∀ z : ((Stacks.AlgebraicGeometry.Space.definingIdealSheaf C S hS Y
+        ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩).obj U), z.val = 0 := fun z => (hbot U).le z.property
     exact ⟨fun x y => Subtype.ext ((hsec x).trans (hsec y).symm)⟩
-  rw [conormalModule_eq]
-  have := modulePullback_additive
-    (subspaceInclusion C S hS Y ⟨⊤, isClosedSubspace_top C S hS Y⟩)
+  rw [Stacks.AlgebraicGeometry.Space.conormalModule_eq]
+  have := Stacks.AlgebraicGeometry.Space.modulePullback_additive
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion C S hS Y ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩)
   exact Functor.map_isZero _ hidealZero
 
 /-- **Stacks 061D.** In the case where the target is not deformed the map `A` of the general
 lifting problem is always zero: it is a morphism of `𝒪_X`-modules out of the inverse image of the
 conormal module `𝒞_{Y/Y}`, which vanishes. -/
 @[stacks 061D "the map `A` is always zero"]
-theorem eq_zero_of_isZero_conormalModule_top (Z : ClosedSubspaces C S hS X'.obj)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶
-      (⟨(⊤ : Subfunctor Y.obj).toFunctor, (isClosedSubspace_top C S hS Y).1⟩ :
-        AlgebraicSpaces C S hS))
-    (A : (modulePullback C S hS a).obj
-        (conormalModule C S hS Y ⟨⊤, isClosedSubspace_top C S hS Y⟩) ⟶
-      conormalModule C S hS X' Z) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.eq_zero_of_isZero_conormalModule_top (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶
+      (⟨(⊤ : Subfunctor Y.obj).toFunctor, (Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y).1⟩ :
+        Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS))
+    (A : (Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj
+        (Stacks.AlgebraicGeometry.Space.conormalModule C S hS Y ⟨⊤, Stacks.AlgebraicGeometry.Space.isClosedSubspace_top C S hS Y⟩) ⟶
+      Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z) :
     A = 0 := by
-  have := modulePullback_additive a
-  exact (Functor.map_isZero _ (isZero_conormalModule_top C S hS Y)).eq_of_src A 0
+  have := Stacks.AlgebraicGeometry.Space.modulePullback_additive a
+  exact (Functor.map_isZero _ (Stacks.AlgebraicGeometry.Space.isZero_conormalModule_top C S hS Y)).eq_of_src A 0
 
 /-! ### The sheaf acting on the lifts -/
 
@@ -524,12 +524,12 @@ subspace `X ⊆ X'`, for `a : X ⟶ Y` over `B`.  The sheaf of lifts it acts on 
 `AlgebraicGeometry.Space.liftsSubfunctor` taken at the underlying morphism of presheaves
 `a.hom`. -/
 @[stacks 061D "the acting sheaf `SheafHom_{𝒪_X}(a^*Ω_{Y/B}, 𝒞_{X/X'})`"]
-noncomputable def liftActionSheaf (Z : ClosedSubspaces C S hS X'.obj) (q : Y ⟶ B)
-    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y) :
-    Modules.{u, u + 1} C S hS Z.val.toFunctor Z.property.1 :=
-  smallEtaleInternalHom C S hS Z.val.toFunctor Z.property.1
-    ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
-    (conormalModule C S hS X' Z)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftActionSheaf (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces C S hS X'.obj) (q : Y ⟶ B)
+    (a : (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces C S hS) ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.Modules.{u, u + 1} C S hS Z.val.toFunctor Z.property.1 :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom C S hS Z.val.toFunctor Z.property.1
+    ((Stacks.AlgebraicGeometry.Space.modulePullback C S hS a).obj (Stacks.AlgebraicGeometry.Space.sheafOfDifferentials C S hS q))
+    (Stacks.AlgebraicGeometry.Space.conormalModule C S hS X' Z)
 
 /-! ### The acting sheaf read on the spaces-étale site of the ambient space -/
 
@@ -550,23 +550,23 @@ states it — base change as an equivalence of the two *sites* — is not used a
 at arbitrary order;
 `StacksFrontier/AlgebraicGeometry/Spaces/Thickenings/SpacesEtaleEquivalence.lean`
 records what of it is proved. -/
-noncomputable def liftActionSheafChart (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
-    (a : IsThickening.space C S hS hG ⟶ Y) :
-    Sheaf (SmallEtale.topology C S hS X'.obj) AddCommGrpCat.{u + 1} :=
-  letI := thickeningChartBaseChange_isDenseSubsite C S hS hG
-  ((thickeningChartBaseChange C S hS hG).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (SmallEtale.topology C S hS X'.obj)
-        (SmallEtale.topology C S hS (IsThickening.space C S hS hG).obj)).obj
-    ((SheafOfModules.toSheaf _).obj (liftActionSheaf C S hS ⟨G, hG.1⟩ q a))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafChart (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' G) (q : Y ⟶ B)
+    (a : Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG ⟶ Y) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj) AddCommGrpCat.{u + 1} :=
+  letI := Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange_isDenseSubsite C S hS hG
+  ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj)
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS (Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG).obj)).obj
+    ((SheafOfModules.toSheaf _).obj (Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS ⟨G, hG.1⟩ q a))
 
 /-- The sections of `AlgebraicGeometry.Space.liftActionSheafChart` over a chart `U'` of the
 ambient space are, on the nose, the sections of `AlgebraicGeometry.Space.liftActionSheaf` over
 the base-changed chart `X ×_{X'} U'`: restriction along a functor changes no sections. -/
-theorem liftActionSheafChart_val_obj (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
-    (a : IsThickening.space C S hS hG ⟶ Y) (U' : SmallEtale C S hS X'.obj) :
-    (liftActionSheafChart C S hS hG q a).obj.obj (op U') =
-      AddCommGrpCat.of ((liftActionSheaf C S hS ⟨G, hG.1⟩ q a).val.obj
-        (op ((thickeningChartBaseChange C S hS hG).obj U'))) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafChart_val_obj (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' G) (q : Y ⟶ B)
+    (a : Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG ⟶ Y) (U' : Stacks.AlgebraicGeometry.Space.SmallEtale C S hS X'.obj) :
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafChart C S hS hG q a).obj.obj (op U') =
+      AddCommGrpCat.of ((Stacks.AlgebraicGeometry.Space.liftActionSheaf C S hS ⟨G, hG.1⟩ q a).val.obj
+        (op ((Stacks.AlgebraicGeometry.Space.thickeningChartBaseChange C S hS hG).obj U'))) :=
   rfl
 
 /-- **The acting sheaf of Stacks 061D, read on the spaces-étale site of the ambient space.**
@@ -585,26 +585,26 @@ than at sheaves of sets as in
 `AlgebraicGeometry.Space.smallEtaleRingSheafEquiv_of_isThickening`.  Nothing beyond those two
 identifications enters: the underlying abelian group sheaf of the module sheaf is taken by
 `SheafOfModules.toSheaf`, and the restriction maps are those of the transported sheaf. -/
-noncomputable def liftActionSheafAmbient (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
-    (a : IsThickening.space C S hS hG ⟶ Y) :
-    Sheaf (SpacesEtale.topology C S hS X') AddCommGrpCat.{u + 1} :=
-  ((comparisonFunctor C S hS X').sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology C S hS X'.obj) (SpacesEtale.topology C S hS X')).inv.obj
-    (liftActionSheafChart C S hS hG q a)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafAmbient (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' G) (q : Y ⟶ B)
+    (a : Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG ⟶ Y) :
+    Sheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology C S hS X') AddCommGrpCat.{u + 1} :=
+  ((Stacks.AlgebraicGeometry.Space.comparisonFunctor C S hS X').sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj) (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology C S hS X')).inv.obj
+    (Stacks.AlgebraicGeometry.Space.liftActionSheafChart C S hS hG q a)
 
 /-- The restriction of `AlgebraicGeometry.Space.liftActionSheafAmbient` to the small étale site
 of scheme charts of `X'` is `AlgebraicGeometry.Space.liftActionSheafChart`, so the sections of
 the acting sheaf at a chart are computed by
 `AlgebraicGeometry.Space.liftActionSheafChart_val_obj`.  This is the counit of the Stacks 03G1
 equivalence, the only comparison datum the second leg of the transport introduces. -/
-noncomputable def liftActionSheafAmbientChartIso (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
-    (a : IsThickening.space C S hS hG ⟶ Y) :
-    ((comparisonFunctor C S hS X').sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (SmallEtale.topology C S hS X'.obj) (SpacesEtale.topology C S hS X')).obj
-      (liftActionSheafAmbient C S hS hG q a) ≅ liftActionSheafChart C S hS hG q a :=
-  ((comparisonFunctor C S hS X').sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-      (SmallEtale.topology C S hS X'.obj)
-      (SpacesEtale.topology C S hS X')).asEquivalence.counitIso.app _
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftActionSheafAmbientChartIso (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' G) (q : Y ⟶ B)
+    (a : Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG ⟶ Y) :
+    ((Stacks.AlgebraicGeometry.Space.comparisonFunctor C S hS X').sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj) (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology C S hS X')).obj
+      (Stacks.AlgebraicGeometry.Space.liftActionSheafAmbient C S hS hG q a) ≅ Stacks.AlgebraicGeometry.Space.liftActionSheafChart C S hS hG q a :=
+  ((Stacks.AlgebraicGeometry.Space.comparisonFunctor C S hS X').sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology C S hS X'.obj)
+      (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology C S hS X')).asEquivalence.counitIso.app _
 
 /-- **The acting presheaf of Stacks 061C at the acting sheaf of Stacks 061D.** The presheaf of
 abelian groups on the spaces-étale site of the ambient space `X'` underlying
@@ -617,18 +617,18 @@ functoriality of the conormal module in the étale source, that is no part of St
 functoriality in the object of the site is the functoriality of the transported *sheaf*, and
 the conormal module `𝒞_{X/X'}` is formed once, at `X ⊂ X'` itself, inside
 `AlgebraicGeometry.Space.liftActionSheaf`. -/
-noncomputable abbrev liftActionPresheafAmbient (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
-    (a : IsThickening.space C S hS hG ⟶ Y) :
-    (SpacesEtale C S hS X')ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
-  (liftActionSheafAmbient C S hS hG q a).obj
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.Space.liftActionPresheafAmbient (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' G) (q : Y ⟶ B)
+    (a : Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG ⟶ Y) :
+    (Stacks.AlgebraicGeometry.Space.SpacesEtale C S hS X')ᵒᵖ ⥤ AddCommGrpCat.{u + 1} :=
+  (Stacks.AlgebraicGeometry.Space.liftActionSheafAmbient C S hS hG q a).obj
 
 /-- The acting presheaf on the spaces-étale site of the ambient space is a sheaf: it is the
 underlying presheaf of a sheaf by construction. -/
-theorem isSheaf_liftActionPresheafAmbient (hG : IsThickening C S hS X' G) (q : Y ⟶ B)
-    (a : IsThickening.space C S hS hG ⟶ Y) :
-    Presheaf.IsSheaf (SpacesEtale.topology C S hS X')
-      (liftActionPresheafAmbient C S hS hG q a) :=
-  (liftActionSheafAmbient C S hS hG q a).property
+theorem _root_.Stacks.AlgebraicGeometry.Space.isSheaf_liftActionPresheafAmbient (hG : Stacks.AlgebraicGeometry.Space.IsThickening C S hS X' G) (q : Y ⟶ B)
+    (a : Stacks.AlgebraicGeometry.Space.IsThickening.space C S hS hG ⟶ Y) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SpacesEtale.topology C S hS X')
+      (Stacks.AlgebraicGeometry.Space.liftActionPresheafAmbient C S hS hG q a) :=
+  (Stacks.AlgebraicGeometry.Space.liftActionSheafAmbient C S hS hG q a).property
 
 end AlgebraicGeometry.Space
 

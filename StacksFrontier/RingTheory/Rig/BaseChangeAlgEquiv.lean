@@ -46,6 +46,7 @@ a carrier handed in from geometry does not.
 * [Stacks Project, Tag 0GB2](https://stacks.math.columbia.edu/tag/0GB2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace Rig
@@ -103,3 +104,4 @@ public theorem exists_ringEquiv_completedBaseChangedAlgebra_of_algEquiv
 end Rig
 
 end
+end Stacks

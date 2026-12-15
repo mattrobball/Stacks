@@ -55,6 +55,7 @@ a site with singular cutoff, of the implication (3) ⟹ (2) of Stacks 0AN5
 * [Stacks Project, Tag 0AN6](https://stacks.math.columbia.edu/tag/0AN6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Cardinal MvPolynomial
@@ -110,7 +111,7 @@ theorem stageIdeal_le_radical {β γ : ι} : stageIdeal ι β ≤ (stageIdeal ι
 
 /-- The kernel of each transition map is locally nilpotent. -/
 theorem ker_stageMap_locallyNilpotent {β γ : ι} (h : β ≤ γ) :
-    (RingHom.ker (stageMap ι h)).LocallyNilpotent := by
+    (Stacks.Ideal.LocallyNilpotent (RingHom.ker (stageMap ι h))) := by
   intro y hy
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
   rw [RingHom.mem_ker, stageMap_mk, Ideal.Quotient.eq_zero_iff_mem] at hy
@@ -551,3 +552,4 @@ theorem exists_isTaut_card_stage (ι : Type u) [LinearOrder ι] [Nonempty ι] (V
 end TopologicalRing.TautUnboundedStages
 
 end
+end Stacks

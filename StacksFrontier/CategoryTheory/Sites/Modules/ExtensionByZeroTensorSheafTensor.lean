@@ -43,7 +43,7 @@ namespace Stacks.Sites.ExtensionByZero.OfEssentiallySmall
 universe u c
 
 open Stacks.Sites.OverModules
-open AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 section BigSite

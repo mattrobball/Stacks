@@ -34,7 +34,8 @@ All names are in the namespace `CategoryTheory.CocontinuousSimplicialSite`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -137,7 +138,7 @@ private theorem isIso_map_op_iff_of_comp_eq {J D : Type*} [Category* J] [Categor
 
 /-- A presheaf on a Grothendieck construction inverts a morphism with invertible fibre component
 exactly when it inverts the cross arrow of its base. -/
-theorem _root_.CategoryTheory.Grothendieck.isIso_map_op_iff_of_isIso_fiber_totalSiteEquivalence
+theorem _root_.Stacks.CategoryTheory.Grothendieck.isIso_map_op_iff_of_isIso_fiber_totalSiteEquivalence
     {I : Type*} [Category* I] {F : I ⥤ Cat.{u, u}} {X Y : Grothendieck F} (k : X ⟶ Y)
     [IsIso k.fiber] (P : (Grothendieck F)ᵒᵖ ⥤ Type u) :
     IsIso (P.map k.op) ↔ IsIso (P.map ((Grothendieck.ιNatTrans k.base).app X.fiber).op) := by
@@ -245,3 +246,4 @@ theorem descent_of_descent_totalSiteEquivalence {D : Type u} [SmallCategory D]
 end Morphism
 
 end CategoryTheory.CocontinuousSimplicialSite
+end Stacks

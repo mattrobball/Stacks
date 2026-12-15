@@ -48,17 +48,19 @@ obtained by transporting generic points along the open immersion.
 * [Stacks Project, Tag 0BAC](https://stacks.math.columbia.edu/tag/0BAC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An open subscheme of a scheme with finitely many irreducible components again has finitely
 many irreducible components: its generic points inject into those of the ambient scheme. -/
-theorem finite_irreducibleComponents_opens {X : Scheme.{u}}
+theorem finite_irreducibleComponents_opens {X : AlgebraicGeometry.Scheme.{u}}
     [Finite (irreducibleComponents X)] (U : X.Opens) :
     Finite (irreducibleComponents U.toScheme) := by
   have hX : Finite (genericPoints X) := Finite.of_equiv _ (genericPoints.equiv (α := X)).symm
@@ -66,7 +68,7 @@ theorem finite_irreducibleComponents_opens {X : Scheme.{u}}
   have hUgen : Finite (genericPoints U.toScheme) := by
     refine Finite.of_injective
       (fun η : genericPoints U.toScheme =>
-        (⟨U.ι η.val, hU.mem_genericPoints η.property⟩ : genericPoints X)) ?_
+        (⟨U.ι η.val, (Topology.IsOpenEmbedding.mem_genericPoints hU η.property)⟩ : genericPoints X)) ?_
     intro a b hab
     exact Subtype.ext (hU.injective (congrArg (fun z : genericPoints X => (z : X)) hab))
   exact Finite.of_equiv _ (genericPoints.equiv (α := U.toScheme))
@@ -77,12 +79,12 @@ is quasi-compact or separated and provided it is locally of finite type with red
 locally of finite presentation. -/
 @[stacks 0BAJ]
 theorem exists_dense_open_isIso_morphismRestrict_of_isBirational
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [Finite (irreducibleComponents X)] [Finite (irreducibleComponents Y)]
-    (hf : IsBirational f) (hqc_or_sep : QuasiCompact f ∨ IsSeparated f)
-    (hfin : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f) :
+    (hf : IsBirational f) (hqc_or_sep : AlgebraicGeometry.QuasiCompact f ∨ AlgebraicGeometry.IsSeparated f)
+    (hfin : (AlgebraicGeometry.LocallyOfFiniteType f ∧ AlgebraicGeometry.IsReduced Y) ∨ AlgebraicGeometry.LocallyOfFinitePresentation f) :
     ∃ V : Y.Opens, Dense (V : Set Y) ∧ IsIso (f ∣_ V) := by
-  have hLFT : LocallyOfFiniteType f := by
+  have hLFT : AlgebraicGeometry.LocallyOfFiniteType f := by
     rcases hfin with ⟨h, -⟩ | h
     · exact h
     · have := h; infer_instance
@@ -90,11 +92,11 @@ theorem exists_dense_open_isIso_morphismRestrict_of_isBirational
   have hY : (genericPoints Y).Finite := genericPoints.finite (Set.toFinite _)
   obtain ⟨V, hVdense, hVfin⟩ := exists_dense_open_isFinite f hX hY
     (preimage_genericPoints_eq_genericPoints_of_isBirational f hf) hqc_or_sep
-  have : IsFinite (f ∣_ V) := hVfin
+  have : AlgebraicGeometry.IsFinite (f ∣_ V) := hVfin
   have := finite_irreducibleComponents_opens (f ⁻¹ᵁ V)
   have := finite_irreducibleComponents_opens V
-  have hfin' : (LocallyOfFiniteType (f ∣_ V) ∧ IsReduced V.toScheme) ∨
-      LocallyOfFinitePresentation (f ∣_ V) := by
+  have hfin' : (AlgebraicGeometry.LocallyOfFiniteType (f ∣_ V) ∧ AlgebraicGeometry.IsReduced V.toScheme) ∨
+      AlgebraicGeometry.LocallyOfFinitePresentation (f ∣_ V) := by
     rcases hfin with ⟨-, h⟩ | h
     · have := h
       exact Or.inl ⟨inferInstance, inferInstance⟩
@@ -103,10 +105,11 @@ theorem exists_dense_open_isIso_morphismRestrict_of_isBirational
   obtain ⟨W, hWdense, hWiso⟩ := exists_dense_open_isIso_morphismRestrict_of_isIntegralHom
     (f ∣_ V) (hf.morphismRestrict V) hfin'
   refine ⟨V.ι ''ᵁ W, ?_, ?_⟩
-  · have hVrange : DenseRange V.ι.base := by rwa [DenseRange, Scheme.Opens.range_ι]
-    simpa only [Scheme.Hom.coe_image] using hVrange.dense_image V.ι.continuous hWdense
-  · exact (Arrow.isIso_iff_isIso_of_isIso (morphismRestrictRestrict f V W).hom).mp hWiso
+  · have hVrange : DenseRange V.ι.base := by rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι]
+    simpa only [AlgebraicGeometry.Scheme.Hom.coe_image] using hVrange.dense_image V.ι.continuous hWdense
+  · exact (Arrow.isIso_iff_isIso_of_isIso (AlgebraicGeometry.morphismRestrictRestrict f V W).hom).mp hWiso
 
 end AlgebraicGeometry
 
 end
+end Stacks

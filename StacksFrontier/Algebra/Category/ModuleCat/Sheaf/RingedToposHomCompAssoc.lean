@@ -19,9 +19,10 @@ bracketings of a threefold composite are equal, though not definitionally.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -83,3 +84,4 @@ theorem comp_assoc (f : RingedToposHom X Y) (g : RingedToposHom Y Z) (h : Ringed
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

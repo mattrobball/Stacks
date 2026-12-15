@@ -50,7 +50,7 @@ attribute [local instance] HasDerivedCategory.standard
 section Bottom
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **`H⁰_c(X_k̄, Hⁿ(K)) ≅ Hⁿ_c(X_k̄, K)` when `Hᵐ(K) = 0` for `m < n`**: `K → τ_{≥ n} K` is a
@@ -78,12 +78,12 @@ end Bottom
 
 section Leray
 
-variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} [IsNoetherian U.obj]
-  [IsNoetherian W.obj] (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime] {U W : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj]
+  [AlgebraicGeometry.IsNoetherian W.obj] (g : U ⟶ W) [LocallyOfFiniteType (B.inclusion.map g)]
   [QuasiCompact (B.inclusion.map g)] [IsSeparated (B.inclusion.map g)]
-  (jg : CompactificationOf (Over.mk (B.inclusion.map g))) {k : Type u} [Field k] [Finite k]
+  (jg : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g))) {k : Type u} [Field k] [Finite k]
   (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW] [QuasiCompact fW] [IsSeparated fW]
-  (jW : CompactificationOf (Over.mk fW)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (jW : AlgebraicGeometry.CompactificationOf (Over.mk fW)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- **The Leray edge `H⁰_c(W_k̄, R¹g_! K) ≅ H¹_c(U_k̄, K)` when `R⁰g_! K = 0`**, for an ℓ-power
 torsion sheaf `K` on `U` and a compactification `j_U` of `U` over `k`: the complex `C K` computing
@@ -93,7 +93,7 @@ the choice of `j_U` does not matter (Tag 0ATU). -/
 theorem LAdicSheaf.nonempty_compactSupportSheafCohomology_lowerShriekHomology_one_iso
     (K : (IsLPowerTorsion ℓ U.obj).FullSubcategory)
     (h0 : IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg 0).obj K.obj))
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) :
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW))) :
     Nonempty ((compactSupportSheafCohomology ℤ_[ℓ] fW jW kbar 0).obj
         ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg 1).obj K.obj) ≅
       (compactSupportSheafCohomology ℤ_[ℓ] (B.inclusion.map g ≫ fW) jU kbar 1).obj K.obj) := by
@@ -130,7 +130,7 @@ torsion sheaf `K` on `U`: the Leray edge
 theorem LAdicSheaf.isZero_compactSupportSheafCohomology_lowerShriekHomology_one
     (K : (IsLPowerTorsion ℓ U.obj).FullSubcategory)
     (h0 : IsZero ((lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg 0).obj K.obj))
-    (jU : CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
+    (jU : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g ≫ fW)))
     (h1 : IsZero ((compactSupportSheafCohomology ℤ_[ℓ] (B.inclusion.map g ≫ fW) jU kbar 1).obj
       K.obj)) :
     IsZero ((compactSupportSheafCohomology ℤ_[ℓ] fW jW kbar 0).obj

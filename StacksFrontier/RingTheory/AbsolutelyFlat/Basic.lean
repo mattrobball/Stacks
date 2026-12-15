@@ -73,9 +73,10 @@ Products of fields are the basic examples; see `product_of_fields_absolutely_fla
 * [Olivier, *Anneaux absolument plats universels et épimorphismes à buts réduits*][Olivier-AF]
 -/
 
+namespace Stacks
 universe u v
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
@@ -288,3 +289,4 @@ theorem absolutelyFlat_and_isReduced_of_flat_lmul'
     have : Module.Flat A B := hwe.flat
     exact isReduced_of_injective (Algebra.TensorProduct.includeRight : B →ₐ[A] B')
       (Algebra.TensorProduct.includeRight_injective hf)
+end Stacks

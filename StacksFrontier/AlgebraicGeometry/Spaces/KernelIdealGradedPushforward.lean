@@ -108,15 +108,17 @@ is `AlgebraicGeometry.Space.conormalAlgebraOfImmersionSquareMap` in
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull gradedPush gradedAdj
   pushforwardGradedAlgebra)
 
 universe u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -147,8 +149,9 @@ theorem iso_hom_map_one {A₁ A₂ : GradedAlgebra.{u, u} R} (e : A₁ ≅ A₂)
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {Z X X' Z' : AlgebraicSpaces B S hS}
 
 /-! ### The degreewise maps into the direct image -/
@@ -182,11 +185,11 @@ noncomputable def kernelIdealSheafZPowFMapOfEq (i : Z ⟶ X) (g : X ⟶ X') (j :
   app d s := ⟨(chartDiagramPullback B S hS g d).hom s.val,
     mem_idealSheafZPow_kernelIdealSheaf_chartDiagramPullback_of_eq B S hS i g j hj d n s.property⟩
   naturality d d' k l hkl s := by
-    have hcc : Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    have hcc : AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((SmallEtale.toOver B S hS X'.obj).map l)).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
-        Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
-          Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d'.g).op =
+        AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map d.g).op ≫
+          AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             ((SmallEtale.toOver B S hS X.obj).map k)).op := by
       rw [← Functor.map_comp, ← Functor.map_comp, ← op_comp, ← op_comp, ← Functor.map_comp,
         ← Functor.map_comp, hkl]
@@ -575,3 +578,4 @@ theorem conormalAlgebraSquareUnitalHom_toHom (i : Z ⟶ X) (i' : Z' ⟶ X') (f :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

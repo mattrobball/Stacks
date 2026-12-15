@@ -44,18 +44,20 @@ image, and they are unchanged by precomposing both morphisms with a third one.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open QuasiCoherentDescent (pullbackComparison pullbackComparison_trans
+open _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent (pullbackComparison pullbackComparison_trans
   pullbackComparison_naturality pullbackComparison_inv_naturality)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentSituation
 
@@ -66,7 +68,7 @@ comparison of Stacks 03LU at the factorization `X_h ≫ X_{h'} = X_{h ≫ h'}`. 
 theorem compComparison_app {T T' T'' : SchemesOver D.Y} (h : T ⟶ T') (h' : T' ⟶ T'')
     (M : Modules.{u, u} B S hS (D.space T'').obj (D.space T'').property) :
     (D.compComparison h h').app M =
-      pullbackComparison B S hS (D.relativeMap h) (D.relativeMap h') (D.relativeMap (h ≫ h'))
+      QuasiCoherentDescent.pullbackComparison B S hS (D.relativeMap h) (D.relativeMap h') (D.relativeMap (h ≫ h'))
         (baseChangeMap_comp D.f h h').symm M :=
   modulePullbackTriangle_app _ M
 
@@ -85,20 +87,20 @@ def spanIso (m₁ : CoherentHom A A₁) (m₂ : CoherentHom A A₂) {Z : Algebra
     (r : Z ⟶ D.space A.T) (r₁ : Z ⟶ D.space A₁.T) (r₂ : Z ⟶ D.space A₂.T)
     (h₁ : r ≫ D.relativeMap m₁.base = r₁) (h₂ : r ≫ D.relativeMap m₂.base = r₂) :
     (modulePullback B S hS r₁).obj A₁.F ≅ (modulePullback B S hS r₂).obj A₂.F :=
-  pullbackComparison B S hS r (D.relativeMap m₁.base) r₁ h₁ A₁.F ≪≫
+  QuasiCoherentDescent.pullbackComparison B S hS r (D.relativeMap m₁.base) r₁ h₁ A₁.F ≪≫
     (modulePullback B S hS r).mapIso (asIso m₁.fibre) ≪≫
     (modulePullback B S hS r).mapIso (asIso m₂.fibre).symm ≪≫
-    (pullbackComparison B S hS r (D.relativeMap m₂.base) r₂ h₂ A₂.F).symm
+    (QuasiCoherentDescent.pullbackComparison B S hS r (D.relativeMap m₂.base) r₂ h₂ A₂.F).symm
 
 /-- The forward morphism of a span isomorphism, written out. -/
 theorem spanIso_hom (m₁ : CoherentHom A A₁) (m₂ : CoherentHom A A₂) {Z : AlgebraicSpaces B S hS}
     (r : Z ⟶ D.space A.T) (r₁ : Z ⟶ D.space A₁.T) (r₂ : Z ⟶ D.space A₂.T)
     (h₁ : r ≫ D.relativeMap m₁.base = r₁) (h₂ : r ≫ D.relativeMap m₂.base = r₂) :
     (spanIso m₁ m₂ r r₁ r₂ h₁ h₂).hom =
-      (pullbackComparison B S hS r (D.relativeMap m₁.base) r₁ h₁ A₁.F).hom ≫
+      (QuasiCoherentDescent.pullbackComparison B S hS r (D.relativeMap m₁.base) r₁ h₁ A₁.F).hom ≫
         (modulePullback B S hS r).map m₁.fibre ≫
         (modulePullback B S hS r).map (inv m₂.fibre) ≫
-        (pullbackComparison B S hS r (D.relativeMap m₂.base) r₂ h₂ A₂.F).inv := by
+        (QuasiCoherentDescent.pullbackComparison B S hS r (D.relativeMap m₂.base) r₂ h₂ A₂.F).inv := by
   simp [spanIso]
 
 /-- **Span isomorphisms compose.** -/
@@ -131,9 +133,9 @@ theorem spanIso_refl (m₁ : CoherentHom A A₁) {Z : AlgebraicSpaces B S hS}
 isomorphisms. -/
 theorem pullbackComparison_mapIso {A₀ P T : AlgebraicSpaces B S hS} (w : T ⟶ P) (p : P ⟶ A₀)
     (x : T ⟶ A₀) (hx : w ≫ p = x) {M N : Modules.{u, u} B S hS A₀.obj A₀.property} (e : M ≅ N) :
-    pullbackComparison B S hS w p x hx M ≪≫
+    QuasiCoherentDescent.pullbackComparison B S hS w p x hx M ≪≫
         (modulePullback B S hS w).mapIso ((modulePullback B S hS p).mapIso e) =
-      (modulePullback B S hS x).mapIso e ≪≫ pullbackComparison B S hS w p x hx N := by
+      (modulePullback B S hS x).mapIso e ≪≫ QuasiCoherentDescent.pullbackComparison B S hS w p x hx N := by
   apply Iso.ext
   exact (pullbackComparison_naturality B S hS w p x hx e.hom).symm
 
@@ -144,12 +146,12 @@ private theorem pullbackComparison_comp_mapIso {X' X₀ X₁ Z : AlgebraicSpaces
     {F₀ : Modules.{u, u} B S hS X₀.obj X₀.property} {F₁ : Modules.{u, u} B S hS X₁.obj X₁.property}
     (r : Z ⟶ X') (n : X' ⟶ X₀) (k : X₀ ⟶ X₁) (k' : X' ⟶ X₁) (hk : n ≫ k = k') (rx : Z ⟶ X₁)
     (h : r ≫ k' = rx) (h' : (r ≫ n) ≫ k = rx) (e : (modulePullback B S hS k).obj F₁ ≅ F₀) :
-    pullbackComparison B S hS r k' rx h F₁ ≪≫
-        (modulePullback B S hS r).mapIso (pullbackComparison B S hS n k k' hk F₁) ≪≫
+    QuasiCoherentDescent.pullbackComparison B S hS r k' rx h F₁ ≪≫
+        (modulePullback B S hS r).mapIso (QuasiCoherentDescent.pullbackComparison B S hS n k k' hk F₁) ≪≫
         (modulePullback B S hS r).mapIso ((modulePullback B S hS n).mapIso e) =
-      pullbackComparison B S hS (r ≫ n) k rx h' F₁ ≪≫
+      QuasiCoherentDescent.pullbackComparison B S hS (r ≫ n) k rx h' F₁ ≪≫
         (modulePullback B S hS (r ≫ n)).mapIso e ≪≫
-        pullbackComparison B S hS r n (r ≫ n) rfl F₀ := by
+        QuasiCoherentDescent.pullbackComparison B S hS r n (r ≫ n) rfl F₀ := by
   rw [← Iso.trans_assoc,
     pullbackComparison_trans B S hS r n k k' hk (r ≫ n) rfl rx h h' F₁, Iso.trans_assoc,
     pullbackComparison_mapIso r n (r ≫ n) rfl e]
@@ -162,9 +164,9 @@ theorem spanIso_pullback (m₁ : CoherentHom A A₁) (m₂ : CoherentHom A A₂)
     (r₂ : Z ⟶ D.space A₂.T) (h₁ : r ≫ D.relativeMap m₁.base = r₁)
     (h₂ : r ≫ D.relativeMap m₂.base = r₂) (s : Z' ⟶ Z) (r₁' : Z' ⟶ D.space A₁.T)
     (r₂' : Z' ⟶ D.space A₂.T) (hs₁ : s ≫ r₁ = r₁') (hs₂ : s ≫ r₂ = r₂') :
-    pullbackComparison B S hS s r₁ r₁' hs₁ A₁.F ≪≫
+    QuasiCoherentDescent.pullbackComparison B S hS s r₁ r₁' hs₁ A₁.F ≪≫
         (modulePullback B S hS s).mapIso (spanIso m₁ m₂ r r₁ r₂ h₁ h₂) ≪≫
-        (pullbackComparison B S hS s r₂ r₂' hs₂ A₂.F).symm =
+        (QuasiCoherentDescent.pullbackComparison B S hS s r₂ r₂' hs₂ A₂.F).symm =
       spanIso m₁ m₂ (s ≫ r) r₁' r₂' (by rw [Category.assoc, h₁, hs₁])
         (by rw [Category.assoc, h₂, hs₂]) := by
   have x₁ := pullbackComparison_comp_mapIso s r (D.relativeMap m₁.base) r₁ h₁ r₁' hs₁
@@ -181,7 +183,7 @@ theorem asIso_comp_fibre {A' : CoherentObject D} (n : CoherentHom A' A) (m : Coh
         (modulePullback B S hS (D.relativeMap n.base)).mapIso (asIso m.fibre) ≪≫
         asIso n.fibre := by
   apply Iso.ext
-  simp [CoherentHom.comp, Functor.fibreComp]
+  simp [CoherentHom.comp, CategoryTheory.Functor.fibreComp]
 
 end CoherentHom
 
@@ -195,8 +197,8 @@ def spanIsoOf {X₀ X₁ X₂ Z : AlgebraicSpaces B S hS} {F₀ : Modules.{u, u}
     (e₂ : (modulePullback B S hS k₂).obj F₂ ≅ F₀) (r : Z ⟶ X₀) (r₁ : Z ⟶ X₁) (r₂ : Z ⟶ X₂)
     (h₁ : r ≫ k₁ = r₁) (h₂ : r ≫ k₂ = r₂) :
     (modulePullback B S hS r₁).obj F₁ ≅ (modulePullback B S hS r₂).obj F₂ :=
-  pullbackComparison B S hS r k₁ r₁ h₁ F₁ ≪≫ (modulePullback B S hS r).mapIso e₁ ≪≫
-    (modulePullback B S hS r).mapIso e₂.symm ≪≫ (pullbackComparison B S hS r k₂ r₂ h₂ F₂).symm
+  QuasiCoherentDescent.pullbackComparison B S hS r k₁ r₁ h₁ F₁ ≪≫ (modulePullback B S hS r).mapIso e₁ ≪≫
+    (modulePullback B S hS r).mapIso e₂.symm ≪≫ (QuasiCoherentDescent.pullbackComparison B S hS r k₂ r₂ h₂ F₂).symm
 
 /-- The span isomorphism of two morphisms of `Coh_{X/Y}` is the span isomorphism of their module
 comparisons. -/
@@ -223,9 +225,9 @@ theorem spanIsoOf_comp {X' X₀ X₁ X₂ Z : AlgebraicSpaces B S hS}
     (e₂ : (modulePullback B S hS k₂).obj F₂ ≅ F₀) (k₁' : X' ⟶ X₁) (k₂' : X' ⟶ X₂)
     (hk₁ : n ≫ k₁ = k₁') (hk₂ : n ≫ k₂ = k₂')
     (e₁' : (modulePullback B S hS k₁').obj F₁ ≅ F') (e₂' : (modulePullback B S hS k₂').obj F₂ ≅ F')
-    (he₁ : e₁' = pullbackComparison B S hS n k₁ k₁' hk₁ F₁ ≪≫
+    (he₁ : e₁' = QuasiCoherentDescent.pullbackComparison B S hS n k₁ k₁' hk₁ F₁ ≪≫
       (modulePullback B S hS n).mapIso e₁ ≪≫ e)
-    (he₂ : e₂' = pullbackComparison B S hS n k₂ k₂' hk₂ F₂ ≪≫
+    (he₂ : e₂' = QuasiCoherentDescent.pullbackComparison B S hS n k₂ k₂' hk₂ F₂ ≪≫
       (modulePullback B S hS n).mapIso e₂ ≪≫ e)
     (r' : Z ⟶ X') (r₁ : Z ⟶ X₁) (r₂ : Z ⟶ X₂) (h₁ : r' ≫ k₁' = r₁) (h₂ : r' ≫ k₂' = r₂)
     (h₁' : (r' ≫ n) ≫ k₁ = r₁) (h₂' : (r' ≫ n) ≫ k₂ = r₂) :
@@ -244,7 +246,7 @@ def readOf {X₀ X₁ Z : AlgebraicSpaces B S hS} {F₀ : Modules.{u, u} B S hS 
     {F₁ : Modules.{u, u} B S hS X₁.obj X₁.property} (k : X₀ ⟶ X₁)
     (e : (modulePullback B S hS k).obj F₁ ≅ F₀) (r : Z ⟶ X₀) (r' : Z ⟶ X₁) (h : r ≫ k = r') :
     (modulePullback B S hS r').obj F₁ ≅ (modulePullback B S hS r).obj F₀ :=
-  pullbackComparison B S hS r k r' h F₁ ≪≫ (modulePullback B S hS r).mapIso e
+  QuasiCoherentDescent.pullbackComparison B S hS r k r' h F₁ ≪≫ (modulePullback B S hS r).mapIso e
 
 /-- A span isomorphism is a reading followed by the inverse of a reading. -/
 theorem spanIsoOf_eq_readOf {X₀ X₁ X₂ Z : AlgebraicSpaces B S hS}
@@ -262,7 +264,7 @@ theorem readOf_comp {X' X₀ X₁ Z : AlgebraicSpaces B S hS}
         X₀) (e : (modulePullback B S hS n).obj F₀ ≅ F')
     (k : X₀ ⟶ X₁) (e₁ : (modulePullback B S hS k).obj F₁ ≅ F₀) (k' : X' ⟶ X₁)
     (hk : n ≫ k = k') (e' : (modulePullback B S hS k').obj F₁ ≅ F')
-    (he : e' = pullbackComparison B S hS n k k' hk F₁ ≪≫ (modulePullback B S hS n).mapIso e₁ ≪≫ e)
+    (he : e' = QuasiCoherentDescent.pullbackComparison B S hS n k k' hk F₁ ≪≫ (modulePullback B S hS n).mapIso e₁ ≪≫ e)
     (r : Z ⟶ X') (r₀ : Z ⟶ X₀) (h₀ : r ≫ n = r₀) (rx : Z ⟶ X₁) (h : r ≫ k' = rx)
     (h' : r₀ ≫ k = rx) :
     readOf k' e' r rx h = readOf k e₁ r₀ rx h' ≪≫ readOf n e r r₀ h₀ := by
@@ -289,16 +291,16 @@ theorem spanIsoOf_comp_eq_refl {Z X_Q X₁ X₂ X₀ : AlgebraicSpaces B S hS}
     (ζ₁ : (modulePullback B S hS a₁).obj M ≅ F₁) (ζ₂ : (modulePullback B S hS a₂).obj M ≅ F₂)
     (k₁ k₂ : X_Q ⟶ X₀) (hk₁ : c' ≫ a₁ = k₁) (hk₂ : e' ≫ a₂ = k₂)
     (κ₁ : (modulePullback B S hS k₁).obj M ≅ F_Q) (κ₂ : (modulePullback B S hS k₂).obj M ≅ F_Q)
-    (hκ₁ : κ₁ = pullbackComparison B S hS c' a₁ k₁ hk₁ M ≪≫
+    (hκ₁ : κ₁ = QuasiCoherentDescent.pullbackComparison B S hS c' a₁ k₁ hk₁ M ≪≫
       (modulePullback B S hS c').mapIso ζ₁ ≪≫ εc)
-    (hκ₂ : κ₂ = pullbackComparison B S hS e' a₂ k₂ hk₂ M ≪≫
+    (hκ₂ : κ₂ = QuasiCoherentDescent.pullbackComparison B S hS e' a₂ k₂ hk₂ M ≪≫
       (modulePullback B S hS e').mapIso ζ₂ ≪≫ εe)
     (r : Z ⟶ X_Q) (p₁ : Z ⟶ X₁) (p₂ : Z ⟶ X₂) (hp₁ : r ≫ c' = p₁) (hp₂ : r ≫ e' = p₂)
     (rx : Z ⟶ X₀) (hx₁ : p₁ ≫ a₁ = rx) (hx₂ : p₂ ≫ a₂ = rx)
     (h₁ : r ≫ k₁ = rx) (h₂ : r ≫ k₂ = rx)
     (hnat : (modulePullback B S hS p₁).mapIso ζ₁.symm ≪≫
-        ((pullbackComparison B S hS p₁ a₁ rx hx₁ M).symm ≪≫
-          pullbackComparison B S hS p₂ a₂ rx hx₂ M) =
+        ((QuasiCoherentDescent.pullbackComparison B S hS p₁ a₁ rx hx₁ M).symm ≪≫
+          QuasiCoherentDescent.pullbackComparison B S hS p₂ a₂ rx hx₂ M) =
       spanIsoOf c' e' εc εe r p₁ p₂ hp₁ hp₂ ≪≫ (modulePullback B S hS p₂).mapIso ζ₂.symm) :
     spanIsoOf k₁ k₂ κ₁ κ₂ r rx rx h₁ h₂ = Iso.refl _ := by
   rw [spanIsoOf_eq_readOf,
@@ -308,8 +310,8 @@ theorem spanIsoOf_comp_eq_refl {Z X_Q X₁ X₂ X₀ : AlgebraicSpaces B S hS}
       spanIsoOf c' e' εc εe r p₁ p₂ hp₁ hp₂ := (spanIsoOf_eq_readOf _ _ _ _ _ _ _ _ _).symm
   have hτ' : spanIsoOf c' e' εc εe r p₁ p₂ hp₁ hp₂ =
       (modulePullback B S hS p₁).mapIso ζ₁.symm ≪≫
-        ((pullbackComparison B S hS p₁ a₁ rx hx₁ M).symm ≪≫
-          pullbackComparison B S hS p₂ a₂ rx hx₂ M) ≪≫
+        ((QuasiCoherentDescent.pullbackComparison B S hS p₁ a₁ rx hx₁ M).symm ≪≫
+          QuasiCoherentDescent.pullbackComparison B S hS p₂ a₂ rx hx₂ M) ≪≫
         ((modulePullback B S hS p₂).mapIso ζ₂.symm).symm := by
     rw [← Iso.trans_assoc, hnat, Iso.trans_assoc, Iso.self_symm_id, Iso.trans_refl]
   calc
@@ -359,7 +361,7 @@ end CoherentHom
 /-- An isomorphism conjugated to the identity by another isomorphism, after composition with the
 inverse of a third, is that third.  Stated in an arbitrary category so that it is instantiated,
 never re-proved, at the modules on an algebraic space. -/
-theorem _root_.CategoryTheory.Iso.eq_of_conj_trans_symm_eq_refl {C : Type*} [Category C]
+theorem _root_.Stacks.CategoryTheory.Iso.eq_of_conj_trans_symm_eq_refl {C : Type*} [Category C]
     {X Y Z : C} (p : X ≅ Y) (u v : Y ≅ Z) (h : p ≪≫ u ≪≫ v.symm ≪≫ p.symm = Iso.refl X) :
     u = v := by
   have h' := congrArg (fun z => p.symm ≪≫ z ≪≫ p ≪≫ v) h
@@ -377,8 +379,8 @@ theorem CoherentHom.eq_of_spanIso_eq_refl {D : CoherentSituation B S hS} {A A' :
   obtain ⟨b₂, f₂, i₂⟩ := n₂
   change b₁ = b₂ at hb
   subst hb
-  have hu := Iso.eq_of_conj_trans_symm_eq_refl
-    (pullbackComparison B S hS r (D.relativeMap b₁) rx h₁ A'.F)
+  have hu := CategoryTheory.Iso.eq_of_conj_trans_symm_eq_refl
+    (QuasiCoherentDescent.pullbackComparison B S hS r (D.relativeMap b₁) rx h₁ A'.F)
     ((modulePullback B S hS r).mapIso (asIso f₁)) ((modulePullback B S hS r).mapIso (asIso f₂))
     h
   have hf : (modulePullback B S hS r).map f₁ = (modulePullback B S hS r).map f₂ :=
@@ -391,3 +393,4 @@ theorem CoherentHom.eq_of_spanIso_eq_refl {D : CoherentSituation B S hS} {A A' :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -27,6 +27,7 @@ as an `A`-algebra.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Rig
 
 universe u v w
@@ -322,3 +323,4 @@ theorem exists_algEquiv_quotient_of_perturbed_zeroSection
     ⟨hleft.injective, surjective_mkₐ_comp_of_ker_le a β s hs T t H hker hH⟩⟩
 
 end Rig
+end Stacks

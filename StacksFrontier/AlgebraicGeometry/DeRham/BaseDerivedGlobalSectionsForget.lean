@@ -55,42 +55,44 @@ sheaf of an injective sheaf of modules is acyclic for global sections
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe w₁ w₂ w₃ w₄ u
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {Y S : Scheme.{u}} (f : Y ⟶ S)
+variable {Y S : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ S)
 
 /-- Sheafification of abelian presheaves on the opens of `Y`, with sections in `Type u`. -/
 local instance hasSheafifySmall : HasSheafify (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u} :=
-  _root_.SheafOfModules.hasSheafify_opens.{u} ↥Y
+  Root.SheafOfModules.hasSheafify_opens.{u} ↥Y
 
 /-- Sheafification of abelian presheaves on the opens of `Y`, with sections in `Type (u + 1)`. -/
 local instance hasSheafifyLarge :
     HasSheafify (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1} :=
-  _root_.SheafOfModules.hasSheafify_opens.{u + 1} ↥Y
+  Root.SheafOfModules.hasSheafify_opens.{u + 1} ↥Y
 
 /-- Sheafification inverts the locally bijective maps, with sections in `Type u`. -/
 local instance wEqualsLocallyBijectiveSmall :
     (Opens.grothendieckTopology ↥Y).WEqualsLocallyBijective AddCommGrpCat.{u} :=
-  _root_.SheafOfModules.wEqualsLocallyBijective_opens.{u} ↥Y
+  Root.SheafOfModules.wEqualsLocallyBijective_opens.{u} ↥Y
 
 /-- Sheafification inverts the locally bijective maps, with sections in `Type (u + 1)`. -/
 local instance wEqualsLocallyBijectiveLarge :
     (Opens.grothendieckTopology ↥Y).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-  _root_.SheafOfModules.wEqualsLocallyBijective_opens.{u + 1} ↥Y
+  Root.SheafOfModules.wEqualsLocallyBijective_opens.{u + 1} ↥Y
 
 /-- Abelian sheaves on `Y` with sections in `Type (u + 1)` have enough injectives. -/
 local instance enoughInjectivesLarge :
     EnoughInjectives (Sheaf (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1}) :=
-  Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} (Opens.grothendieckTopology ↥Y)
+  CategoryTheory.Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} (Opens.grothendieckTopology ↥Y)
     AddCommGrpCat.{u + 1}
 
 /-- `Ext`-groups of abelian sheaves on `Y` with sections in `Type (u + 1)` exist in
@@ -103,7 +105,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.Hom.enoughInjectives
 
 /-- Sheaves of `f^{-1}𝒪_S`-modules on `Y` have a separator. -/
 local instance hasSeparatorTwisted : HasSeparator (TwistedModules f) :=
-  _root_.SheafOfModules.hasSeparatorU.{u, u, u} (basePullbackRingSheaf f)
+  SheafOfModules.hasSeparatorU.{u, u, u} (basePullbackRingSheaf f)
 
 /-- Global sections of abelian sheaves on `Y`, with sections in `Type (u + 1)`, are additive. -/
 local instance additive_Γ_large :
@@ -163,8 +165,8 @@ omit [HasDerivedCategory (TwistedModules f)]
 for `Γ(Y, -)`**: the universe lift of an injective sheaf of modules is injective, and the
 underlying abelian sheaf of an injective sheaf of modules is acyclic for global sections. -/
 theorem rightAcyclic_abelianSheafFunctor_obj_of_injective (I : TwistedModules f) [Injective I] :
-    (Sheaf.Γ (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1}).rightAcyclic
-      ((abelianSheafFunctor f).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1})
+      ((abelianSheafFunctor f).obj I)) := by
   have := Stacks.SheafOfModules.preservesInjectiveObjects_moduleULift_max.{u + 1}
     (basePullbackRingSheaf f)
   have : Injective ((Stacks.SheafOfModules.moduleULift.{u + 1, u}
@@ -178,10 +180,10 @@ theorem rightAcyclic_abelianSheafFunctor_obj_of_injective (I : TwistedModules f)
 `RΓ(Y, -)` is the same as taking the `A`-linear `RΓ(Y, -)` and then forgetting the `A`-module
 structure. -/
 def derivedBaseGlobalSectionsFunctorForgetIso :
-    (abelianSheafFunctor f).mapDerivedCategoryPlus ⋙
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianSheafFunctor f)) ⋙
         (Sheaf.Γ (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus ≅
       (baseGlobalSectionsFunctor f).rightDerivedFunctorPlus ⋙
-        (forget₂ (ModuleCat.{u + 1} ↥Γ(S, ⊤)) AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus :=
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} ↥Γ(S, ⊤)) AddCommGrpCat.{u + 1})) :=
   Stacks.Cohomology.BoundedBelowComplexes.derivedBaseChangePlusIso (abelianSheafFunctor f)
     (forget₂ (ModuleCat.{u + 1} ↥Γ(S, ⊤)) AddCommGrpCat.{u + 1}) (baseGlobalSectionsFunctor f)
     (Sheaf.Γ (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1})
@@ -204,9 +206,9 @@ omit [HasDerivedCategory (ModuleCat.{u + 1} ↥Γ(S, ⊤))]
 /-- The underlying abelian sheaf functor, on `D⁺`, carries the complex `K` to its underlying
 complex of abelian sheaves. -/
 def mapDerivedCategoryPlusObjIso (K : CochainComplex (TwistedModules f) ℕ) :
-    (abelianSheafFunctor f).mapDerivedCategoryPlus.obj (plusObjectOfCochainComplex f K) ≅
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (abelianSheafFunctor f)).obj (plusObjectOfCochainComplex f K) ≅
       abelianPlusObjectOfCochainComplex f K :=
-  (abelianSheafFunctor f).mapDerivedCategoryPlusFactorsh.app _ ≪≫
+  (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (abelianSheafFunctor f)).app _ ≪≫
     DerivedCategory.Plus.Qh.mapIso (ObjectProperty.isoMk _
       ((HomotopyCategory.quotient _ _).mapIso
         (HomologicalComplex.mapHomologicalComplexExtendIso (abelianSheafFunctor f) K
@@ -219,7 +221,7 @@ the underlying complex of abelian sheaves of `K`.  It is the component at `K` of
 `derivedBaseGlobalSectionsFunctorForgetIso`, hence natural in `K` as an object of
 `D⁺(Mod_{f^{-1}𝒪_S})`. -/
 def derivedBaseGlobalSectionsForgetIso (K : CochainComplex (TwistedModules f) ℕ) :
-    (forget₂ (ModuleCat.{u + 1} ↥Γ(S, ⊤)) AddCommGrpCat.{u + 1}).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (forget₂ (ModuleCat.{u + 1} ↥Γ(S, ⊤)) AddCommGrpCat.{u + 1})).obj
         (derivedBaseGlobalSections f K) ≅
       (Sheaf.Γ (Opens.grothendieckTopology ↥Y) AddCommGrpCat.{u + 1}).rightDerivedFunctorPlus.obj
         (abelianPlusObjectOfCochainComplex f K) :=
@@ -232,3 +234,4 @@ end Derived
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

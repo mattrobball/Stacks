@@ -48,38 +48,40 @@ residue field `k`, and pull the problem back to `T`'s chart.
 4. The invariant solution descends to `T'`, `AlgebraicGeometry.bijective_galoisRestriction`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SquareZeroLift
 
 /-- **A first-order thickening of the spectrum of a ring is the spectrum of a square-zero
 quotient**: `IsClosedImmersion.Spec_iff`, with the square-zero condition read off the kernel on
 global sections. -/
-theorem exists_iso_specQuotient_of_isFirstOrderThickening {T : Scheme.{u}} {R : CommRingCat.{u}}
-    (j : T ⟶ Spec R) (hj : Stacks.Thickenings.IsFirstOrderThickening j) :
-    ∃ (J : Ideal R) (_ : J ^ 2 = ⊥) (e : T ≅ Spec (CommRingCat.of (R ⧸ J))),
+theorem exists_iso_specQuotient_of_isFirstOrderThickening {T : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (j : T ⟶ AlgebraicGeometry.Spec R) (hj : Stacks.Thickenings.IsFirstOrderThickening j) :
+    ∃ (J : Ideal R) (_ : J ^ 2 = ⊥) (e : T ≅ AlgebraicGeometry.Spec (CommRingCat.of (R ⧸ J))),
       j = e.hom ≫ reduction J := by
-  have : IsClosedImmersion j := hj.1
-  obtain ⟨J, e, he⟩ := IsClosedImmersion.Spec_iff.mp ‹_›
+  have : AlgebraicGeometry.IsClosedImmersion j := hj.1
+  obtain ⟨J, e, he⟩ := AlgebraicGeometry.IsClosedImmersion.Spec_iff.mp ‹_›
   refine ⟨J, ?_, e, he⟩
   have hsq := Stacks.Smooth.ker_appTop_sq_eq_bot hj
-  have hker : RingHom.ker j.appTop.hom = J.comap (Scheme.ΓSpecIso R).hom.hom := by
+  have hker : RingHom.ker j.appTop.hom = J.comap (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom := by
     have hj' : j.appTop = (reduction J).appTop ≫ e.hom.appTop := by
-      rw [he, Scheme.Hom.comp_appTop]
+      rw [he, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     have : IsIso e.hom.appTop := by
       change IsIso (e.hom.app ⊤)
       infer_instance
     have hinj : Function.Injective e.hom.appTop.hom :=
       (ConcreteCategory.bijective_of_isIso e.hom.appTop).1
     rw [hj', CommRingCat.hom_comp, RingHom.ker_comp_of_injective _ hinj]
-    have hnat := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk J))
-    have hinj' : Function.Injective (Scheme.ΓSpecIso (CommRingCat.of (R ⧸ J))).hom.hom :=
+    have hnat := AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk J))
+    have hinj' : Function.Injective (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (R ⧸ J))).hom.hom :=
       (ConcreteCategory.bijective_of_isIso _).1
     ext a
     simp only [RingHom.mem_ker, Ideal.mem_comap]
@@ -89,19 +91,20 @@ theorem exists_iso_specQuotient_of_isFirstOrderThickening {T : Scheme.{u}} {R : 
     rw [this, Ideal.Quotient.eq_zero_iff_mem]
     exact Iff.rfl
   rw [hker] at hsq
-  let ρ := (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv
-  have hsq' : (J.comap (ρ : Γ(Spec R, ⊤) →+* R)) ^ 2 = ⊥ := hsq
-  calc J ^ 2 = (Ideal.map (ρ : Γ(Spec R, ⊤) →+* R) (J.comap (ρ : Γ(Spec R, ⊤) →+* R))) ^ 2 := by
-        rw [Ideal.map_comap_of_surjective (ρ : Γ(Spec R, ⊤) →+* R) ρ.surjective]
-    _ = Ideal.map (ρ : Γ(Spec R, ⊤) →+* R) ((J.comap (ρ : Γ(Spec R, ⊤) →+* R)) ^ 2) := by
+  let ρ := (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv
+  have hsq' : (J.comap (ρ : Γ(AlgebraicGeometry.Spec R, ⊤) →+* R)) ^ 2 = ⊥ := hsq
+  calc J ^ 2 = (Ideal.map (ρ : Γ(AlgebraicGeometry.Spec R, ⊤) →+* R) (J.comap (ρ : Γ(AlgebraicGeometry.Spec R, ⊤) →+* R))) ^ 2 := by
+        rw [Ideal.map_comap_of_surjective (ρ : Γ(AlgebraicGeometry.Spec R, ⊤) →+* R) ρ.surjective]
+    _ = Ideal.map (ρ : Γ(AlgebraicGeometry.Spec R, ⊤) →+* R) ((J.comap (ρ : Γ(AlgebraicGeometry.Spec R, ⊤) →+* R)) ^ 2) := by
         rw [Ideal.map_pow]
     _ = ⊥ := by rw [hsq', Ideal.map_bot]
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The lifting property at a spectrum of an Artinian local ring**, with the larger member of
 the thickening presented as `Spec R` in the site. A smooth morphism `f : X ⟶ h_W` from an
@@ -112,7 +115,7 @@ theorem exists_isLift_of_isSmooth_of_spec
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     {W : BigFppfOver B S hS} (f : X ⟶ yoneda.obj W) (hf : IsSmooth B S hS f)
     {R : Type u} [CommRing R] [IsLocalRing R] [IsArtinianRing R]
-    (hR : B.Contains (Spec (.of R))) (s : Spec (.of R) ⟶ S)
+    (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
     {T : BigFppfOver B S hS} (i : T ⟶ galoisBaseObj B S hS hR s)
     (hi : IsSquareZeroClosedImmersion B S hS i) (x : X.obj (op T))
     (y : galoisBaseObj B S hS hR s ⟶ W) (hxy : f.app (op T) x = i ≫ y) :
@@ -122,11 +125,11 @@ theorem exists_isLift_of_isSmooth_of_spec
   -- the closed point `T` of `T'`
   obtain ⟨J, hJ, eT, heT⟩ := exists_iso_specQuotient_of_isFirstOrderThickening
     (R := CommRingCat.of R) ((BigFppfOver.toScheme B S hS).map i) hi
-  have hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso eT.hom
+  have hTaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso eT.hom
   let := AlgebraicGeometry.SquareZeroLift.isLocalRing_quotient J hJ
   let ΓT : (Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) : Type u) ≃+* (R ⧸ J) :=
-    ((Scheme.Γ.mapIso eT.op).symm ≪≫
-      Scheme.ΓSpecIso (CommRingCat.of (R ⧸ J))).commRingCatIsoToRingEquiv
+    ((AlgebraicGeometry.Scheme.Γ.mapIso eT.op).symm ≪≫
+      AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (R ⧸ J))).commRingCatIsoToRingEquiv
   have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) := ΓT.surjective.nontrivial
   have : IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     IsLocalRing.of_surjective' (ΓT.symm : R ⧸ J →+* _) ΓT.symm.surjective
@@ -137,10 +140,10 @@ theorem exists_isLift_of_isSmooth_of_spec
     exists_etale_chart_lift_of_isArtinianLocal hX x
   -- the residue fields of `R` and of `Γ(T)`
   let φT : R →+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ ((BigFppfOver.toScheme B S hS).map i).appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ ((BigFppfOver.toScheme B S hS).map i).appTop).hom
   have hφT : Function.Surjective φT := by
-    have h1 := Stacks.Smooth.surjective_appTop_of_isFirstOrderThickening (T' := Spec (.of R)) hi
-    exact h1.comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of R)).inv).2
+    have h1 := Stacks.Smooth.surjective_appTop_of_isFirstOrderThickening (T' := AlgebraicGeometry.Spec (.of R)) hi
+    exact h1.comp (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv).2
   have : IsLocalHom φT := IsLocalHom.of_surjective φT hφT
   let α : ResidueField R →+* ResidueField Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     ResidueField.map φT
@@ -186,7 +189,7 @@ theorem exists_isLift_of_isSmooth_of_spec
   let ρ := Stacks.ArtinianGaloisLift.galoisAction hnil K
   have hGal := Stacks.ArtinianGaloisLift.bijective_galoisTensorPi hnil K
   obtain ⟨c, hc⟩ := Stacks.ArtinianGaloisLift.exists_sum_galoisAction_eq_one hnil K
-  have hA : B.Contains (Spec (.of A)) :=
+  have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R A hR
   let T'K := galoisCoverObj (R := R) B S hS hA s
   let π : T'K ⟶ galoisBaseObj B S hS hR s := galoisCoverMap B S hS hR hA s
@@ -203,11 +206,11 @@ theorem exists_isLift_of_isSmooth_of_spec
     exact Stacks.Thickenings.isFirstOrderThickening_of_isPullback hsq.flip hi
   obtain ⟨JK, hJK, eK, heK⟩ := exists_iso_specQuotient_of_isFirstOrderThickening
     (R := CommRingCat.of A) ((BigFppfOver.toScheme B S hS).map iK) hiK
-  have hTKaff : IsAffine ((BigFppfOver.toScheme B S hS).obj TK) := IsAffine.of_isIso eK.hom
+  have hTKaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj TK) := AlgebraicGeometry.IsAffine.of_isIso eK.hom
   let := AlgebraicGeometry.SquareZeroLift.isLocalRing_quotient JK hJK
   let ΓTK : (Γ((BigFppfOver.toScheme B S hS).obj TK, ⊤) : Type u) ≃+* (A ⧸ JK) :=
-    ((Scheme.Γ.mapIso eK.op).symm ≪≫
-      Scheme.ΓSpecIso (CommRingCat.of (A ⧸ JK))).commRingCatIsoToRingEquiv
+    ((AlgebraicGeometry.Scheme.Γ.mapIso eK.op).symm ≪≫
+      AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (A ⧸ JK))).commRingCatIsoToRingEquiv
   have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj TK, ⊤) := ΓTK.surjective.nontrivial
   have : IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj TK, ⊤) :=
     IsLocalRing.of_surjective' (ΓTK.symm : A ⧸ JK →+* _) ΓTK.symm.surjective
@@ -215,10 +218,10 @@ theorem exists_isLift_of_isSmooth_of_spec
     ΓTK.symm.isArtinianRing
   -- the residue field of `T_K` receives `L`
   let φK : A →+* Γ((BigFppfOver.toScheme B S hS).obj TK, ⊤) :=
-    ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ ((BigFppfOver.toScheme B S hS).map iK).appTop).hom
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ ((BigFppfOver.toScheme B S hS).map iK).appTop).hom
   have hφK : Function.Surjective φK := by
-    have h1 := Stacks.Smooth.surjective_appTop_of_isFirstOrderThickening (T' := Spec (.of A)) hiK
-    exact h1.comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
+    have h1 := Stacks.Smooth.surjective_appTop_of_isFirstOrderThickening (T' := AlgebraicGeometry.Spec (.of A)) hiK
+    exact h1.comp (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv).2
   have : IsLocalHom φK := IsLocalHom.of_surjective φK hφK
   let ι : L →+* ResidueField Γ((BigFppfOver.toScheme B S hS).obj TK, ⊤) :=
     (ResidueField.map φK).comp
@@ -230,11 +233,11 @@ theorem exists_isLift_of_isSmooth_of_spec
     have hcond : (BigFppfOver.toScheme B S hS).map πT ≫ (BigFppfOver.toScheme B S hS).map i =
         (BigFppfOver.toScheme B S hS).map iK ≫ (BigFppfOver.toScheme B S hS).map π := by
       rw [← Functor.map_comp, ← Functor.map_comp, pullback.condition]
-    have h := congrArg (fun m => ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ m.appTop).hom r) hcond
-    simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] at h
+    have h := congrArg (fun m => ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ m.appTop).hom r) hcond
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply] at h
     have hπ : (BigFppfOver.toScheme B S hS).map π =
-        Spec.map (CommRingCat.ofHom (algebraMap R A)) := rfl
-    have hnat := Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R A))
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) := rfl
+    have hnat := AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (algebraMap R A))
     have hnat' := congrArg (fun m => m.hom r) hnat
     simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at hnat'
     simp only [φT, φK, CommRingCat.hom_comp, RingHom.comp_apply]
@@ -254,14 +257,14 @@ theorem exists_isLift_of_isSmooth_of_spec
   -- the smooth morphism of schemes underlying the chart, and a lift through it
   let ψ : U ⟶ W := yoneda.preimage (a ≫ f)
   have hψ : a ≫ f = yoneda.map ψ := (yoneda.map_preimage _).symm
-  have hψsm : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
+  have hψsm : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
     hf U W a (𝟙 _) ψ ha (presheaf_etale_of_iso B S hS (Iso.refl _)) (by
       rw [Category.comp_id, hψ])
   have hψF : FormallySmooth (yoneda.map ψ) :=
     formallySmooth_yoneda_map_of_formallySmoothScheme
       (hψ := Stacks.Smooth.formallySmoothScheme_of_smooth _)
-  have hT'Kaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T'K) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))
+  have hT'Kaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'K) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))
   have hnatf : ∀ {V₁ V₂ : BigFppfOver B S hS} (m : V₁ ⟶ V₂) (z : X.obj (op V₂)),
       f.app (op V₁) (X.map m.op z) = m ≫ f.app (op V₂) z := fun m z =>
     NatTrans.naturality_apply f m.op z
@@ -324,11 +327,11 @@ theorem exists_isLift_of_isSmooth_of_isSpecArtinianLocal
     (hxy : f.app (op T) x = i ≫ y) :
     ∃ z : X.obj (op T'), X.map i.op z = x ∧ f.app (op T') z = y := by
   obtain ⟨R, hRloc, hRart, ⟨e₀⟩⟩ := hT'
-  have hR : B.Contains (Spec (.of R)) := by
-    change (Spec R).size < B.cutoff
+  have hR : B.Contains (AlgebraicGeometry.Spec (.of R)) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec R)) < B.cutoff
     rw [← Scheme.size_congr e₀]
     exact T'.left.property
-  let s : Spec (.of R) ⟶ S := e₀.inv ≫ B.inclusion.map T'.hom
+  let s : AlgebraicGeometry.Spec (.of R) ⟶ S := e₀.inv ≫ B.inclusion.map T'.hom
   let Φ : galoisBaseObj B S hS hR s ≅ T' :=
     { hom := Over.homMk (ObjectProperty.homMk e₀.inv) rfl
       inv := Over.homMk (ObjectProperty.homMk e₀.hom) (by
@@ -369,3 +372,4 @@ theorem formallySmoothAlong_isSpecArtinianLocal_of_isSmooth
 end AlgebraicGeometry.Space
 
 end
+end Stacks

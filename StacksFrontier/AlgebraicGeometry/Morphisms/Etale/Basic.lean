@@ -40,7 +40,8 @@ takes place.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry CategoryTheory
 
 universe u
 
@@ -137,3 +138,4 @@ public theorem etaleAt_iff_smoothAt_and_unramifiedAt {X S : Scheme.{u}}
         Algebra.FormallyUnramified.comp Γ(S, Vu) Γ(X, Uu) _)
 
 end AlgebraicGeometry
+end Stacks

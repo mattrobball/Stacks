@@ -54,6 +54,7 @@ isomorphism `ε` is not assembled.
 * [Stacks Project, Tag 07LA](https://stacks.math.columbia.edu/tag/07LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -226,3 +227,4 @@ end CompositeTwoLevels
 end Crystalline
 
 end
+end Stacks

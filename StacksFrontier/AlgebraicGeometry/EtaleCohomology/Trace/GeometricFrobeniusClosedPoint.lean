@@ -47,7 +47,7 @@ section GeometricPointAt
 /-- The geometric point of `X` at a point `x`: the geometric point over a rational point formed
 with base field the residue field `κ(x)`, extension field an algebraic closure of `κ(x)`, and the
 canonical morphism `Spec κ(x) ⟶ X`. -/
-public abbrev geometricPointAt (X : Scheme.{u}) (x : X) : GeometricPoint X :=
+public abbrev geometricPointAt (X : Scheme.{u}) (x : X) : AlgebraicGeometry.GeometricPoint X :=
   rationalGeometricPoint (k := X.residueField x) (AlgebraicClosure (X.residueField x))
     (X.fromSpecResidueField x)
 
@@ -85,7 +85,7 @@ public lemma residueGeometricFrobenius_symm_apply (X : Scheme.{u}) (x : X)
 geometric point there. -/
 @[sga "7 XXI 5.0"]
 public def frobeniusPointHom (X : Scheme.{u}) (x : X) [Finite (X.residueField x)] :
-    GeometricPoint.Hom (geometricPointAt X x) (geometricPointAt X x) :=
+    AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt X x) (geometricPointAt X x) :=
   galoisPointHom (AlgebraicClosure (X.residueField x)) (residueGeometricFrobenius X x)
     (X.fromSpecResidueField x)
 
@@ -175,12 +175,12 @@ variable [Finite (X.residueField x)] {k : Type u} [Field k] [Fintype k] (K : Typ
 `#k` elements, a morphism of geometric points from the geometric point at `x` to the geometric
 point over `y` intertwines the two geometric Frobenius actions on the stalk functors. -/
 public lemma frobeniusStalkFunctor_comm (hcard : Fintype.card k = p ^ f) (y : Spec (.of k) ⟶ X)
-    (θ : GeometricPoint.Hom (geometricPointAt X x) (rationalGeometricPoint K y))
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt X x) (rationalGeometricPoint K y))
     (hres : Nat.card (X.residueField x) = Fintype.card k) :
-    GrothendieckTopology.Point.Hom.sheafFiber (A := A) (smallEtalePointHom X θ) ≫
+    GrothendieckTopology.Point.Hom.sheafFiber (A := A) (AlgebraicGeometry.smallEtalePointHom X θ) ≫
         frobeniusStalkFunctor A X x =
       geometricFrobeniusStalkFunctor A K p f hcard y ≫
-        GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X θ) := by
+        GrothendieckTopology.Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X θ) := by
   obtain ⟨φ, hθ⟩ : ∃ φ : K →+* AlgebraicClosure (X.residueField x),
       θ.hom = Spec.map (CommRingCat.ofHom φ) :=
     ⟨(Spec.preimage θ.hom).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage]⟩
@@ -200,7 +200,7 @@ public lemma frobeniusStalkFunctor_comm (hcard : Fintype.card k = p ^ f) (y : Sp
   have ha : (frobeniusPointHom X x).hom ≫ θ.hom =
       θ.hom ≫ (galoisPointHom K (arithmeticFrobenius k K p f hcard).symm y).hom := by
     rw [frobeniusPointHom_hom, galoisPointHom_hom, hθ, ← Spec.map_comp, ← Spec.map_comp, hring]
-  let c : GeometricPoint.Hom (geometricPointAt X x) (rationalGeometricPoint K y) :=
+  let c : AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt X x) (rationalGeometricPoint K y) :=
     ⟨(frobeniusPointHom X x).hom ≫ θ.hom, by
       rw [Category.assoc, θ.comm, (frobeniusPointHom X x).comm]⟩
   simp only [frobeniusStalkFunctor, geometricFrobeniusStalkFunctor, galoisStalkAction]
@@ -211,13 +211,13 @@ public lemma frobeniusStalkFunctor_comm (hcard : Fintype.card k = p ^ f) (y : Sp
 
 /-- The stalkwise form of `frobeniusStalkFunctor_comm`. -/
 public lemma frobeniusStalk_comm (hcard : Fintype.card k = p ^ f) (y : Spec (.of k) ⟶ X)
-    (θ : GeometricPoint.Hom (geometricPointAt X x) (rationalGeometricPoint K y))
+    (θ : AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt X x) (rationalGeometricPoint K y))
     (hres : Nat.card (X.residueField x) = Fintype.card k)
     (F : Sheaf X.smallEtaleTopology A) :
-    (GrothendieckTopology.Point.Hom.sheafFiber (A := A) (smallEtalePointHom X θ)).app F ≫
+    (GrothendieckTopology.Point.Hom.sheafFiber (A := A) (AlgebraicGeometry.smallEtalePointHom X θ)).app F ≫
         frobeniusStalk A X x F =
       geometricFrobeniusStalk A K p f hcard y F ≫
-        (GrothendieckTopology.Point.Hom.sheafFiber (A := A) (smallEtalePointHom X θ)).app F :=
+        (GrothendieckTopology.Point.Hom.sheafFiber (A := A) (AlgebraicGeometry.smallEtalePointHom X θ)).app F :=
   NatTrans.congr_app (frobeniusStalkFunctor_comm A X x K p f hcard y θ hres) F
 
 end Compare

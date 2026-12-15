@@ -143,9 +143,9 @@ conversions into three declarations, each with its own heartbeats.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
-open RingTheory.TorIndependence
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingTheory.TorIndependence
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -157,31 +157,31 @@ namespace StacksDraft.DerivedStalkAssemblyChase
 variable {A B : Type*} [Category A] [Category B] {C D : Type*} [Category C] [Category D]
 
 /-- A functor carried over a five-fold composite, with the first four bracketed. -/
-theorem map_comp₅ (F : C ⥤ D) {x₀ x₁ x₂ x₃ x₄ x₅ : C} (a₁ : x₀ ⟶ x₁) (a₂ : x₁ ⟶ x₂)
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.map_comp₅ (F : C ⥤ D) {x₀ x₁ x₂ x₃ x₄ x₅ : C} (a₁ : x₀ ⟶ x₁) (a₂ : x₁ ⟶ x₂)
     (b : x₂ ⟶ x₃) (c : x₃ ⟶ x₄) (e : x₄ ⟶ x₅) :
     F.map ((a₁ ≫ a₂ ≫ b ≫ c) ≫ e) =
       F.map a₁ ≫ F.map a₂ ≫ F.map b ≫ F.map c ≫ F.map e := by
   simp
 
 /-- A functor carried over a composite, read backwards. -/
-theorem map_comp₂_symm (F : C ⥤ D) {x₀ x₁ x₂ : C} (a : x₀ ⟶ x₁) (b : x₁ ⟶ x₂) {c : x₀ ⟶ x₂}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.map_comp₂_symm (F : C ⥤ D) {x₀ x₁ x₂ : C} (a : x₀ ⟶ x₁) (b : x₁ ⟶ x₂) {c : x₀ ⟶ x₂}
     (h : a ≫ b = c) : F.map a ≫ F.map b = F.map c := by
   rw [← F.map_comp, h]
 
 /-- A leading factor split in two, in front of a tail. -/
-theorem splitHead {m x y z : C} {a : x ⟶ y} {a₁ : x ⟶ m} {a₂ : m ⟶ y} (ha : a = a₁ ≫ a₂)
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.splitHead {m x y z : C} {a : x ⟶ y} {a₁ : x ⟶ m} {a₂ : m ⟶ y} (ha : a = a₁ ≫ a₂)
     (b : y ⟶ z) : a ≫ b = a₁ ≫ a₂ ≫ b := by
   rw [ha, Category.assoc]
 
 /-- Cancelling an inverse pair in front of a factorization. -/
-theorem cancelHead {c₀ c₁ c₂ : C} (hm : c₀ ⟶ c₁) (iv : c₁ ⟶ c₀) (cf : c₁ ⟶ c₂) (t : c₀ ⟶ c₂)
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.cancelHead {c₀ c₁ c₂ : C} (hm : c₀ ⟶ c₁) (iv : c₁ ⟶ c₀) (cf : c₁ ⟶ c₂) (t : c₀ ⟶ c₂)
     (hc : cf = iv ≫ t) (hi : hm ≫ iv = CategoryStruct.id c₀) : hm ≫ cf = t := by
   rw [hc, ← Category.assoc, hi, Category.id_comp]
 
 /-- **The two normalizations, joined.**  The left-hand side of the open equality and the first
 four factors of its right-hand side both factor through the stalk formula for `f` at `Ri_* K`;
 the remaining equality `h` is between the two tails. -/
-theorem combine {x y z₀ z₁ z₂ z₃ z₄ z₅ z₆ : A}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.combine {x y z₀ z₁ z₂ z₃ z₄ z₅ z₆ : A}
     (R1 : x ⟶ z₀) (R2 : z₀ ⟶ z₁) (R3a : z₁ ⟶ z₂) (R3b : z₂ ⟶ z₃)
     (R4 : z₃ ⟶ z₄) (R5 : z₄ ⟶ z₅) (R6 : z₅ ⟶ z₆)
     (α : x ⟶ y) (b₁ : y ⟶ z₆) (b₂ : y ⟶ z₃) (Lg : x ⟶ z₆)
@@ -200,7 +200,7 @@ extension of scalars along the germ map of `g`, with the derived base change map
 formula for `g`; `h4` moves the derived counit of `Li^* ⊣ Ri_*` past that formula; `h5` replaces
 it by the counit of the germ adjunction; `h6` merges the extensions of scalars for `g` and `i`;
 `h7` merges those for `i'` and `f`; `h8` transports along the diagonal of the square. -/
-theorem lhsKeyChase {t₀ s₀ s₁ s₂ s₃ s₄ s₅ q₀ r₀ r₁ r₂ r₃ r₄ v₀ u₀ : B}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsKeyChase {t₀ s₀ s₁ s₂ s₃ s₄ s₅ q₀ r₀ r₁ r₂ r₃ r₄ v₀ u₀ : B}
     (D₀ : s₅ ⟶ q₀) (ι : t₀ ⟶ s₀) (SVPC : s₀ ⟶ s₅)
     (s1 : s₀ ⟶ s₁) (s2 : s₁ ⟶ s₂) (s3 : s₂ ⟶ s₃) (s4 : s₃ ⟶ s₄) (spc : s₄ ⟶ s₅)
     (pgh : s₄ ⟶ r₀) (Tgfac : r₀ ⟶ r₁) (Tgcmp : r₁ ⟶ q₀)
@@ -233,7 +233,7 @@ the tail of the target chain and `Em` as the factorization of restriction of sca
 
 `h1` moves the adjoint transpose out of the way, `key` is `lhsKeyChase`, and `h9` moves the unit
 of the germ adjunction for `i'` past the stalk formula for `f`. -/
-theorem lhsChase (R : B ⥤ A)
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChase (R : B ⥤ A)
     {a₀ a₁ a₂ aT aE : A} {t₀ s₀ s₅ q₀ r₀ r₁ r₄ v₀ r₂ r₃ : B}
     (BC : a₀ ⟶ a₁) (PCm : a₁ ⟶ a₂) (Φ : a₂ ⟶ R.obj s₅) (D₀ : s₅ ⟶ q₀) (Em : R.obj q₀ ⟶ aE)
     (U : a₀ ⟶ R.obj t₀) (ι : t₀ ⟶ s₀) (SVPC : s₀ ⟶ s₅)
@@ -263,7 +263,7 @@ derived pullback along `f` and the derived stalk at `i' w` of the comparison of 
 degreewise pushforward, `R2 ≫ R3a ≫ R3b` as the comparison tail that the stalk formula for `f`
 is characterized against, and `R4 ≫ R5 ≫ R6` as `DerivedCategory.Q` of the three degreewise
 maps. -/
-theorem rhsChase {a₀ aT c₀ c₁ c₂ c₃ c₇ c₈ : A}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.rhsChase {a₀ aT c₀ c₁ c₂ c₃ c₇ c₈ : A}
     (R1 : a₀ ⟶ c₀) (R2 : c₀ ⟶ c₁) (R3a : c₁ ⟶ c₂) (R3b : c₂ ⟶ c₃)
     (α : a₀ ⟶ aT) (αQ : c₀ ⟶ c₇) (Tfmap : aT ⟶ c₇) (TfXfac : c₇ ⟶ c₈) (Tfcmp : c₈ ⟶ c₃)
     (g1 : R1 ≫ αQ = α ≫ Tfmap)
@@ -279,7 +279,7 @@ composed on: `h1` moves the adjoint transpose out of the way and `key` is `lhsKe
 Split off from `lhsChase` so that the kernel checks the conversions of this step against those of
 `lhsChaseEm` and `lhsChaseUnit` in three separate declarations; see the implementation note on the
 kernel wall. -/
-theorem lhsChaseMid (R : B ⥤ A) {a₀ a₁ a₂ : A} {t₀ s₀ s₅ q₀ r₄ : B}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChaseMid (R : B ⥤ A) {a₀ a₁ a₂ : A} {t₀ s₀ s₅ q₀ r₄ : B}
     (BC : a₀ ⟶ a₁) (PCm : a₁ ⟶ a₂) (Φ : a₂ ⟶ R.obj s₅) (D₀ : s₅ ⟶ q₀)
     (U : a₀ ⟶ R.obj t₀) (ι : t₀ ⟶ s₀) (SVPC : s₀ ⟶ s₅) (Tα : t₀ ⟶ r₄) (tail : r₄ ⟶ q₀)
     (h1 : BC ≫ PCm ≫ Φ = U ≫ R.map (ι ≫ SVPC))
@@ -292,7 +292,7 @@ theorem lhsChaseMid (R : B ⥤ A) {a₀ a₁ a₂ : A} {t₀ s₀ s₅ q₀ r₄
 associativity; it is a separate step because the conversion between the two spellings of the
 target complex — the composite functor against the two functors applied in turn — is what the
 kernel pays for here, and it is paid for nowhere else. -/
-theorem lhsChaseEm (R : B ⥤ A) {a₀ a₁ a₂ aE : A} {t₀ s₅ q₀ r₄ : B}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChaseEm (R : B ⥤ A) {a₀ a₁ a₂ aE : A} {t₀ s₅ q₀ r₄ : B}
     (BC : a₀ ⟶ a₁) (PCm : a₁ ⟶ a₂) (Φ : a₂ ⟶ R.obj s₅) (D₀ : s₅ ⟶ q₀) (Em : R.obj q₀ ⟶ aE)
     (U : a₀ ⟶ R.obj t₀) (Tα : t₀ ⟶ r₄) (tail : r₄ ⟶ q₀)
     (h : BC ≫ PCm ≫ Φ ≫ R.map D₀ = U ≫ R.map Tα ≫ R.map tail) :
@@ -301,7 +301,7 @@ theorem lhsChaseEm (R : B ⥤ A) {a₀ a₁ a₂ aE : A} {t₀ s₅ q₀ r₄ : 
 
 /-- **The last rung of `lhsChase`.**  The unit of the germ adjunction for `i'` moved past the
 stalk formula for `f`, which is rung 9. -/
-theorem lhsChaseUnit (R : B ⥤ A) {a₀ aT aE : A} {t₀ q₀ r₄ : B}
+theorem _root_.Stacks.StacksDraft.DerivedStalkAssemblyChase.lhsChaseUnit (R : B ⥤ A) {a₀ aT aE : A} {t₀ q₀ r₄ : B}
     (Em : R.obj q₀ ⟶ aE) (U : a₀ ⟶ R.obj t₀) (Tα : t₀ ⟶ r₄) (tail : r₄ ⟶ q₀)
     (α : a₀ ⟶ aT) (U' : aT ⟶ R.obj r₄) (L : a₀ ⟶ aE)
     (hA : L = (U ≫ R.map Tα) ≫ R.map tail ≫ Em)
@@ -463,7 +463,7 @@ abbrev LocalBaseChangeIdentityAt (sq : IsPullback i' g f i)
                 (ComplexShape.up ℤ)).obj P))
 
 open Stacks.Cohomology.DerivedBaseChange Stacks.DerivedPullback.Composition
-  StacksDraft.DerivedStalkAssemblyChase in
+  _root_.StacksDraft.DerivedStalkAssemblyChase in
 /-- **The middle of the normalization of the left-hand side, at the geometry of the square.**
 `StacksDraft.DerivedStalkAssemblyChase.lhsKeyChase` at the seven rungs of the implementation
 notes: `h2` splits the transposed map into its four factors, `h3` is the stalk formula for `g` at
@@ -538,9 +538,9 @@ theorem lhsKeyChaseGeom (sq : IsPullback i' g f i)
   have h3 := (AlgebraicGeometry.derivedPullbackStalkIso_comp_comparison g w P).symm
   have h4 := (AlgebraicGeometry.derivedPullbackStalkIso g w).hom.naturality
     ((derivedAdjunction i.toLRSHom.toShHom).counit.app (DerivedCategory.Q.obj P))
-  have h5 := map_comp₂_symm
+  have h5 := StacksDraft.DerivedStalkAssemblyChase.map_comp₂_symm
     (totalDerivedExtensionScalars.{u, u, u} (g.stalkMap w).hom).functor _ _
-    (cancelHead _ _ _ _
+    (StacksDraft.DerivedStalkAssemblyChase.cancelHead _ _ _ _
       (AlgebraicGeometry.extendScalars_map_derivedStalkPushforward_comp_counit_of_schemes
         i (g w) (DerivedCategory.Q.obj P))
       ((AlgebraicGeometry.derivedPullbackStalkIso i (g w)).hom_inv_id_app
@@ -553,9 +553,9 @@ theorem lhsKeyChaseGeom (sq : IsPullback i' g f i)
     ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P))
     (derivedPullback_diagonal_obj_eq sq
       ((derivedPushforward i.toLRSHom.toShHom).obj (DerivedCategory.Q.obj P)))
-  exact lhsKeyChase _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h2 h3 h4 h5 h6 h7 h8
+  exact StacksDraft.DerivedStalkAssemblyChase.lhsKeyChase _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h2 h3 h4 h5 h6 h7 h8
 
-open Stacks.Cohomology.DerivedBaseChange StacksDraft.DerivedStalkAssemblyChase in
+open Stacks.Cohomology.DerivedBaseChange _root_.StacksDraft.DerivedStalkAssemblyChase in
 /-- **The right-hand side of the open equality of Stacks 0E23, normalized.**
 `StacksDraft.DerivedStalkAssemblyChase.rhsChase` at the naturality of the stalk formula for `f` at
 `i' w` along the comparison of `Ri_*` with the degreewise pushforward, and at that stalk formula's
@@ -606,7 +606,7 @@ theorem rhsChaseGeom
       (modulePushforward i.toLRSHom.toShHom).mapDerivedCategoryFactors.hom.app P)
   have g2 := (AlgebraicGeometry.derivedPullbackStalkIso_comp_comparison f (i' w)
     (((Scheme.Modules.pushforward i).mapHomologicalComplex (ComplexShape.up ℤ)).obj P)).symm
-  exact rhsChase _ _ _ _ _ _ _ _ _ g1 g2
+  exact StacksDraft.DerivedStalkAssemblyChase.rhsChase _ _ _ _ _ _ _ _ _ g1 g2
 
 end Square
 

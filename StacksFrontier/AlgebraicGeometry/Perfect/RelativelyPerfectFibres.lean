@@ -80,14 +80,16 @@ modules, and the affine case is transported along `AlgebraicGeometry.Scheme.isoS
 * [Stacks Project, Lemma 15.85.10 (Tag 0GHJ)](https://stacks.math.columbia.edu/tag/0GHJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -97,7 +99,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 /-- Vanishing of an `𝒪_X`-module is detected on the stalks read over the local rings: a module
 all of whose stalks vanish has the zero morphism for an identity, because that is so at every
 stalk. -/
-public theorem isZero_of_forall_modulesStalk {X : Scheme.{u}} (M : X.Modules)
+public theorem isZero_of_forall_modulesStalk {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules)
     (h : ∀ x : X, IsZero ((Stacks.ModuleSkyscraper.modulesStalkFunctor X x).obj M)) :
     IsZero M := by
   refine (IsZero.iff_id_eq_zero M).2 ?_
@@ -114,7 +116,7 @@ public theorem isZero_of_forall_modulesStalk {X : Scheme.{u}} (M : X.Modules)
 /-- **A flat morphism is Tor independent from every morphism to the same base.** At a pair of
 points over a common point of `S` the local ring of `X` is flat over the local ring of `S`, and
 the higher Tor modules of a flat module vanish. -/
-public theorem torIndependent_of_flat {X S Y : Scheme.{u}} (f : X ⟶ S) [Flat f] (g : Y ⟶ S) :
+public theorem torIndependent_of_flat {X S Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] (g : Y ⟶ S) :
     TorIndependent f g := by
   intro x y h p hp
   obtain ⟨n, rfl⟩ : ∃ n, p = n + 1 := ⟨p - 1, by omega⟩
@@ -160,7 +162,7 @@ private theorem isZero_homology_of_hasTorAmplitudeCanonicalLift {R : Type u} [Co
 a representing complex, read over the local rings of `S`; that bounds the cohomology of each
 stalk complex, and the stalk functor and restriction of scalars along the germ map are exact and
 reflect zero objects, so the cohomology sheaves of `E` vanish outside `[a, b]`. -/
-public theorem isZero_homology_of_hasTorAmplitudeOver {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem isZero_homology_of_hasTorAmplitudeOver {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (E : DerivedCategory X.Modules) (a b : ℤ) (hE : HasTorAmplitudeOver f E a b)
     (i : ℤ) (hi : i ∉ Set.Icc a b) :
     IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj E) := by
@@ -192,7 +194,7 @@ independent, so Stacks 0C0V carries Tor amplitude in `[a, b]` over `S` to Tor am
 The conclusion is in fact uniform in the point: the cohomology of the pullback vanishes below
 `a` on all of `X'`. -/
 public theorem isLocallyBoundedBelow_derivedPullback_of_isPullback
-    {X' X S' S : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) [Flat f]
+    {X' X S' S : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S) [AlgebraicGeometry.Flat f]
     (hpb : IsPullback g' f' f g) (E : DerivedCategory X.Modules) (a b : ℤ)
     (hamp : HasTorAmplitudeOver f E a b) :
     RingedSpace.IsLocallyBoundedBelow X'.toRingedSpace
@@ -214,7 +216,7 @@ The fibre square is cartesian and `f` is flat, hence the square is Tor independe
 0C0V transports the Tor amplitude to the fibre over `Spec κ(s)`; Tor amplitude over the base
 bounds the cohomology of the object, so the derived fibre is even globally bounded below. -/
 public theorem isLocallyBoundedBelow_derivedPullback_fibre_of_hasTorAmplitudeOver
-    {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (E : DerivedCategory X.Modules) (a b : ℤ) (hamp : HasTorAmplitudeOver f E a b) (s : S) :
     RingedSpace.IsLocallyBoundedBelow
       (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace
@@ -233,6 +235,7 @@ open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -261,16 +264,16 @@ relative perfectness by `exists_hasTorAmplitudeOver_of_isPerfectRelativeTo`; tha
 where the affine hypothesis is spent. -/
 theorem isLocallyBoundedBelow_and_fibres_of_isPerfectRelativeTo [Module.Flat R A]
     [Algebra.FinitePresentation R A] (M : CochainComplex (ModuleCat.{u} A) ℤ)
-    (h : (specMap R A).IsPerfectRelativeTo
+    (h : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap R A)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
-      (tildeObj A M)) :
-    RingedSpace.IsLocallyBoundedBelow (Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ∧
-      ∀ s : Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+      (tildeObj A M))) :
+    RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ∧
+      ∀ s : AlgebraicGeometry.Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
         (Limits.pullback (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
         ((derivedPullback (Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
             (tildeObj A M)) := by
   obtain ⟨a, b, hamp⟩ := exists_hasTorAmplitudeOver_of_isPerfectRelativeTo R A M h
   refine ⟨isLocallyBoundedBelow_of_isPerfectRelativeTo (specMap R A) _ (fun _ => rfl) _ h,
@@ -295,12 +298,12 @@ bounded complex of perfect `A`-modules. -/
 theorem isLocallyBoundedBelow_and_fibres_of_isPerfect [Module.Flat R A]
     [Algebra.FinitePresentation R A] (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (hM : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj M)) :
-    RingedSpace.IsLocallyBoundedBelow (Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ∧
-      ∀ s : Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
+    RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ∧
+      ∀ s : AlgebraicGeometry.Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
         (Limits.pullback (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
         ((derivedPullback (Limits.pullback.fst (specMap R A)
-          ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
+          ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
             (tildeObj A M)) :=
   isLocallyBoundedBelow_and_fibres_of_isPerfectRelativeTo R A M
     ((isPerfectRelativeTo_tildeObj_iff R A M).2
@@ -323,18 +326,18 @@ not use pseudo-coherence; the converse is
 `isPerfectRelativeTo_of_isLocallyBoundedBelow_and_fibres` and does. -/
 theorem isPerfectRelativeTo_tildeObj_iff_isLocallyBoundedBelow_and_fibres [Module.Flat R A]
     [Algebra.FinitePresentation R A] (M : CochainComplex (ModuleCat.{u} A) ℤ)
-    (hpc : RingedSpace.IsPseudoCoherent (X := (Spec (CommRingCat.of A)).toRingedSpace)
+    (hpc : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace)
       (tildeObj A M)) :
-    (specMap R A).IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap R A)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
-        (tildeObj A M) ↔
-      RingedSpace.IsLocallyBoundedBelow (Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ∧
-        ∀ s : Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+        (tildeObj A M)) ↔
+      RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace (tildeObj A M) ∧
+        ∀ s : AlgebraicGeometry.Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
           (Limits.pullback (specMap R A)
-            ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
+            ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
           ((derivedPullback (Limits.pullback.fst (specMap R A)
-            ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
+            ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj
               (tildeObj A M)) :=
   ⟨isLocallyBoundedBelow_and_fibres_of_isPerfectRelativeTo R A M,
     fun h => isPerfectRelativeTo_of_isLocallyBoundedBelow_and_fibres R A M hpc h.1 h.2⟩
@@ -350,11 +353,11 @@ its hypotheses are exhibited as simultaneously satisfiable at an instance where 
 nonzero. Instantiating `R := ULift ℤ` and `A := ℤ[x]` gives a closed statement about `𝔸^1_ℤ`,
 whose base has positive dimension and whose fibres are positive-dimensional and nonempty. -/
 theorem isPerfectRelativeTo_single_self [Module.Flat R A] [Algebra.FinitePresentation R A] :
-    (specMap R A).IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap R A)
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base))
       (tildeObj A ((CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj
-        (ModuleCat.of A A))) := by
+        (ModuleCat.of A A)))) := by
   have hM := isPerfect_Q_single_self A
   have hrp := PseudoCoherence.isRelativelyPerfect_of_isPerfect
     (PseudoCoherence.canonicalDerivedTensoringDatum R).tensor
@@ -372,13 +375,13 @@ instantiated here from declarations that assume nothing, at an instance which is
 `Spec ℤ` has dimension one, the morphism has relative dimension one, every fibre
 `𝔸^1_{κ(p)}` is nonempty, and the object is the nonzero structure sheaf. -/
 theorem isPerfectRelativeTo_affineLine_int :
-    (specMap (ULift.{u} ℤ) (MvPolynomial (Fin 1) (ULift.{u} ℤ))).IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap (ULift.{u} ℤ) (MvPolynomial (Fin 1) (ULift.{u} ℤ)))
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage (Spec (CommRingCat.of (ULift.{u} ℤ))).toRingedSpace
+        (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).toRingedSpace
           (specMap (ULift.{u} ℤ) (MvPolynomial (Fin 1) (ULift.{u} ℤ))).base))
       (tildeObj (MvPolynomial (Fin 1) (ULift.{u} ℤ))
         ((CochainComplex.singleFunctor (ModuleCat.{u} (MvPolynomial (Fin 1) (ULift.{u} ℤ)))
-          0).obj (ModuleCat.of _ (MvPolynomial (Fin 1) (ULift.{u} ℤ))))) :=
+          0).obj (ModuleCat.of _ (MvPolynomial (Fin 1) (ULift.{u} ℤ)))))) :=
   isPerfectRelativeTo_single_self (ULift.{u} ℤ) (MvPolynomial (Fin 1) (ULift.{u} ℤ))
 
 end Affine
@@ -390,15 +393,15 @@ end AffinePerfectDescent
 section Affine
 
 /-- Relative perfectness at the canonical certificate family is invariant under isomorphism. -/
-private theorem isPerfectRelativeTo_canonical_iff_of_iso {X S : Scheme.{u}} (f : X ⟶ S) [Flat f]
-    [LocallyOfFinitePresentation f] {E E' : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
+private theorem isPerfectRelativeTo_canonical_iff_of_iso {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] {E E' : DerivedCategory (OXMod.{u, u} X.toRingedSpace)}
     (e : E ≅ E') :
-    f.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E ↔
-      f.IsPerfectRelativeTo
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E) ↔
+      (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E' :=
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E') :=
   ⟨Scheme.Hom.isPerfectRelativeTo_canonical_of_iso f e,
     Scheme.Hom.isPerfectRelativeTo_canonical_of_iso f e.symm⟩
 
@@ -413,59 +416,59 @@ of `A`-modules, where the criterion is
 `AffinePerfectDescent.isPerfectRelativeTo_tildeObj_iff_isLocallyBoundedBelow_and_fibres`. -/
 theorem isPerfectRelativeTo_specMap_iff (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
     [Module.Flat R A] [Algebra.FinitePresentation R A]
-    (E : DerivedCategory (OXMod.{u, u} (Spec (CommRingCat.of A)).toRingedSpace))
-    (hE : RingedSpace.IsPseudoCoherent (X := (Spec (CommRingCat.of A)).toRingedSpace) E) :
-    (specMap R A).IsPerfectRelativeTo
+    (E : DerivedCategory (OXMod.{u, u} (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace))
+    (hE : RingedSpace.IsPseudoCoherent (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) E) :
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (specMap R A)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base)) E ↔
-      RingedSpace.IsLocallyBoundedBelow (Spec (CommRingCat.of A)).toRingedSpace E ∧
-        ∀ s : Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
-          (pullback (specMap R A) ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace (specMap R A).base)) E) ↔
+      RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace E ∧
+        ∀ s : AlgebraicGeometry.Spec (CommRingCat.of R), RingedSpace.IsLocallyBoundedBelow
+          (Limits.pullback (specMap R A) ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toRingedSpace
           ((derivedPullback (pullback.fst (specMap R A)
-            ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj E) := by
+            ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).obj E) := by
   have hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (Spec (CommRingCat.of A)).Modules n).obj E).IsQuasicoherent :=
-    isQuasicoherentDerived_of_isPseudoCoherent (Spec (CommRingCat.of A)) E hE
+      (AlgebraicGeometry.Spec (CommRingCat.of A)).Modules n).obj E).IsQuasicoherent :=
+    isQuasicoherentDerived_of_isPseudoCoherent (AlgebraicGeometry.Spec (CommRingCat.of A)) E hE
   obtain ⟨K, ⟨eK⟩⟩ := StandardModel.exists_iso_mapDerivedCategory (CommRingCat.of A) E hqc
   obtain ⟨M, ⟨eM⟩⟩ : (DerivedCategory.Q (C := ModuleCat.{u} A)).essImage K :=
     Functor.EssSurj.mem_essImage (F := DerivedCategory.Q) K
   have eE : tildeObj A M ≅ E :=
-    ((tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M).symm ≪≫
-      (tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eM ≪≫ eK
+    ((AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategoryFactors.app M).symm ≪≫
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of A)).mapDerivedCategory.mapIso eM ≪≫ eK
   refine (isPerfectRelativeTo_canonical_iff_of_iso _ eE.symm).trans ?_
-  have hM := RingedSpace.IsPseudoCoherent.of_iso (X := (Spec (CommRingCat.of A)).toRingedSpace) hE
+  have hM := RingedSpace.IsPseudoCoherent.of_iso (X := (AlgebraicGeometry.Spec (CommRingCat.of A)).toRingedSpace) hE
     eE.symm
   have key := isPerfectRelativeTo_tildeObj_iff_isLocallyBoundedBelow_and_fibres R A M hM
   refine key.trans (and_congr ?_ (forall_congr' fun s => ?_))
   · exact RingedSpace.isLocallyBoundedBelow_iso_iff eE
   · exact RingedSpace.isLocallyBoundedBelow_iso_iff ((derivedPullback (pullback.fst (specMap R A)
-      ((Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).mapIso eE)
+      ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecResidueField s)).toLRSHom.toShHom).mapIso eE)
 
 /-- **The fibrewise criterion for a morphism isomorphic to the spectrum of a ring map.** Let
 `g : U ⟶ V` be flat and locally of finite presentation, isomorphic as an arrow to
 `Spec φ : Spec A ⟶ Spec R`, with `U` quasi-compact, and let `K` be a pseudo-coherent object of
 `D(𝒪_U)`. Then `K` is `V`-perfect if and only if `K` is locally bounded below and every derived
 fibre `L(U_s ⟶ U)^*K`, `s ∈ V`, is locally bounded below. -/
-theorem isPerfectRelativeTo_iff_of_arrowIso_spec {U V : Scheme.{u}} [CompactSpace U]
-    (g : U ⟶ V) [Flat g] [LocallyOfFinitePresentation g] {R A : CommRingCat.{u}} (φ : R ⟶ A)
-    (α : U ≅ Spec A) (β : V ≅ Spec R) (w : g ≫ β.hom = α.hom ≫ Spec.map φ)
+theorem isPerfectRelativeTo_iff_of_arrowIso_spec {U V : AlgebraicGeometry.Scheme.{u}} [CompactSpace U]
+    (g : U ⟶ V) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g] {R A : CommRingCat.{u}} (φ : R ⟶ A)
+    (α : U ≅ AlgebraicGeometry.Spec A) (β : V ≅ AlgebraicGeometry.Spec R) (w : g ≫ β.hom = α.hom ≫ AlgebraicGeometry.Spec.map φ)
     (K : DerivedCategory (OXMod.{u, u} U.toRingedSpace))
     (hK : RingedSpace.IsPseudoCoherent (X := U.toRingedSpace) K) :
-    g.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo g
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage V.toRingedSpace g.base)) K ↔
+          (RingedSpace.inverseImage V.toRingedSpace g.base)) K) ↔
       RingedSpace.IsLocallyBoundedBelow U.toRingedSpace K ∧
         ∀ s : V, RingedSpace.IsLocallyBoundedBelow
-          (pullback g (V.fromSpecResidueField s)).toRingedSpace
+          (Limits.pullback g (V.fromSpecResidueField s)).toRingedSpace
           ((derivedPullback (pullback.fst g (V.fromSpecResidueField s)).toLRSHom.toShHom).obj
             K) := by
   let : Algebra R A := φ.hom.toAlgebra
-  have hφ : Spec.map φ = α.inv ≫ g ≫ β.hom := by rw [w, Iso.inv_hom_id_assoc]
-  have hflat : Flat (Spec.map φ) := by rw [hφ]; infer_instance
-  have hlfp : LocallyOfFinitePresentation (Spec.map φ) := by rw [hφ]; infer_instance
-  have : Module.Flat R A := (HasRingHomProperty.Spec_iff (P := @Flat)).1 hflat
+  have hφ : AlgebraicGeometry.Spec.map φ = α.inv ≫ g ≫ β.hom := by rw [w, Iso.inv_hom_id_assoc]
+  have hflat : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map φ) := by rw [hφ]; infer_instance
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map φ) := by rw [hφ]; infer_instance
+  have : Module.Flat R A := (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat)).1 hflat
   have : Algebra.FinitePresentation R A :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFinitePresentation)).1 hlfp
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFinitePresentation)).1 hlfp
   let K' := (derivedPullback (Scheme.forgetToRingedSpace.mapIso α).inv).obj K
   have eK : (derivedPullback (Scheme.forgetToRingedSpace.mapIso α).hom).obj K' ≅ K :=
     (Stacks.Cohomology.TorAmplitude.derivedPullbackHomCompInvIso
@@ -473,50 +476,50 @@ theorem isPerfectRelativeTo_iff_of_arrowIso_spec {U V : Scheme.{u}} [CompactSpac
   have hK' := RingedSpace.KFlatDerivedPullback.isPseudoCoherent_derivedPullback
     (Scheme.forgetToRingedSpace.mapIso α).inv K hK
   have key := isPerfectRelativeTo_specMap_iff R A K' hK'
-  have hperf : g.IsPerfectRelativeTo
+  have hperf : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo g
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage V.toRingedSpace g.base)) K ↔
-      (AffineRelativeTorAmplitude.specMap R A).IsPerfectRelativeTo
+        (RingedSpace.inverseImage V.toRingedSpace g.base)) K) ↔
+      (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo (AffineRelativeTorAmplitude.specMap R A)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of R)).toRingedSpace
-            (AffineRelativeTorAmplitude.specMap R A).base))
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of R)).toRingedSpace
+            (AffineRelativeTorAmplitude.specMap R A).base)))
         K' := by
     refine (isPerfectRelativeTo_canonical_iff_of_iso g eK.symm).trans ?_
-    exact Scheme.Hom.isPerfectRelativeTo_arrowIso_iff g (Spec.map φ)
-      (ringedArrowIsoOfIso g (Spec.map φ) α β w) K'
+    exact Scheme.Hom.isPerfectRelativeTo_arrowIso_iff g (AlgebraicGeometry.Spec.map φ)
+      (ringedArrowIsoOfIso g (AlgebraicGeometry.Spec.map φ) α β w) K'
   have hbb : RingedSpace.IsLocallyBoundedBelow U.toRingedSpace K ↔
-      RingedSpace.IsLocallyBoundedBelow (Spec A).toRingedSpace K' :=
+      RingedSpace.IsLocallyBoundedBelow (AlgebraicGeometry.Spec A).toRingedSpace K' :=
     (RingedSpace.isLocallyBoundedBelow_iso_iff eK.symm).trans
       (isLocallyBoundedBelow_derivedPullback_iso_iff α K')
   have hfib : ∀ s : V, RingedSpace.IsLocallyBoundedBelow
-        (pullback g (V.fromSpecResidueField s)).toRingedSpace
+        (Limits.pullback g (V.fromSpecResidueField s)).toRingedSpace
         ((derivedPullback (pullback.fst g (V.fromSpecResidueField s)).toLRSHom.toShHom).obj K) ↔
       RingedSpace.IsLocallyBoundedBelow
-        (pullback (Spec.map φ) ((Spec R).fromSpecResidueField (β.hom.base s))).toRingedSpace
-        ((derivedPullback (pullback.fst (Spec.map φ)
-          ((Spec R).fromSpecResidueField (β.hom.base s))).toLRSHom.toShHom).obj K') := fun s =>
+        (Limits.pullback (AlgebraicGeometry.Spec.map φ) ((AlgebraicGeometry.Spec R).fromSpecResidueField (β.hom.base s))).toRingedSpace
+        ((derivedPullback (pullback.fst (AlgebraicGeometry.Spec.map φ)
+          ((AlgebraicGeometry.Spec R).fromSpecResidueField (β.hom.base s))).toLRSHom.toShHom).obj K') := fun s =>
     (RingedSpace.isLocallyBoundedBelow_iso_iff ((derivedPullback
       (pullback.fst g (V.fromSpecResidueField s)).toLRSHom.toShHom).mapIso eK.symm)).trans
-      (isLocallyBoundedBelow_fibre_iff_of_arrowIso g (Spec.map φ) α β w K' s)
+      (isLocallyBoundedBelow_fibre_iff_of_arrowIso g (AlgebraicGeometry.Spec.map φ) α β w K' s)
   refine hperf.trans (key.trans (and_congr hbb.symm ⟨fun h s => (hfib s).2 (h _), fun h p => ?_⟩))
   have hp : β.hom.base (β.inv.base p) = p := by
-    rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
   exact hp ▸ (hfib _).1 (h _)
 
 /-- **The fibrewise criterion for a morphism of affine schemes.** Let `g : U ⟶ V` be a flat
 morphism of affine schemes, locally of finite presentation, and let `K` be a pseudo-coherent
 object of `D(𝒪_U)`. Then `K` is `V`-perfect if and only if `K` is locally bounded below and every
 derived fibre `L(U_s ⟶ U)^*K`, `s ∈ V`, is locally bounded below. -/
-theorem isPerfectRelativeTo_iff_of_isAffine {U V : Scheme.{u}} [IsAffine U] [IsAffine V]
-    (g : U ⟶ V) [Flat g] [LocallyOfFinitePresentation g]
+theorem isPerfectRelativeTo_iff_of_isAffine {U V : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine U] [AlgebraicGeometry.IsAffine V]
+    (g : U ⟶ V) [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (K : DerivedCategory (OXMod.{u, u} U.toRingedSpace))
     (hK : RingedSpace.IsPseudoCoherent (X := U.toRingedSpace) K) :
-    g.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo g
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage V.toRingedSpace g.base)) K ↔
+          (RingedSpace.inverseImage V.toRingedSpace g.base)) K) ↔
       RingedSpace.IsLocallyBoundedBelow U.toRingedSpace K ∧
         ∀ s : V, RingedSpace.IsLocallyBoundedBelow
-          (pullback g (V.fromSpecResidueField s)).toRingedSpace
+          (Limits.pullback g (V.fromSpecResidueField s)).toRingedSpace
           ((derivedPullback (pullback.fst g (V.fromSpecResidueField s)).toLRSHom.toShHom).obj
             K) :=
   isPerfectRelativeTo_iff_of_arrowIso_spec g g.appTop U.isoSpec V.isoSpec
@@ -527,7 +530,7 @@ end Affine
 
 section Criterion
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] [LocallyOfFinitePresentation f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
 
 /-- **Stacks 0GEH.** Let `f : X ⟶ S` be a morphism of schemes which is flat and locally of finite
 presentation, and let `E` be a pseudo-coherent object of `D(𝒪_X)`. The following are equivalent:
@@ -543,12 +546,12 @@ derived tensor product over `f⁻¹𝒪_S`. -/
 theorem isPerfectRelativeTo_iff_isLocallyBoundedBelow_and_fibres
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
-    f.IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage S.toRingedSpace f.base)) E ↔
+          (RingedSpace.inverseImage S.toRingedSpace f.base)) E) ↔
       RingedSpace.IsLocallyBoundedBelow X.toRingedSpace E ∧
         ∀ s : S, RingedSpace.IsLocallyBoundedBelow
-          (pullback f (S.fromSpecResidueField s)).toRingedSpace
+          (Limits.pullback f (S.fromSpecResidueField s)).toRingedSpace
           ((derivedPullback (pullback.fst f (S.fromSpecResidueField s)).toLRSHom.toShHom).obj
             E) := by
   constructor
@@ -557,33 +560,33 @@ theorem isPerfectRelativeTo_iff_isLocallyBoundedBelow_and_fibres
     refine isLocallyBoundedBelow_of_forall_openImmersion _ fun z => ?_
     obtain ⟨V, U, hV, hU, hxU, hUV⟩ := exists_affineOpens_le f
       ((pullback.fst f (S.fromSpecResidueField s₀)).base z)
-    have : IsAffine V := hV
-    have : IsAffine U := hU
+    have : AlgebraicGeometry.IsAffine V := hV
+    have : AlgebraicGeometry.IsAffine U := hU
     have hfz : f.base ((pullback.fst f (S.fromSpecResidueField s₀)).base z) = s₀ := by
       have hz : (pullback.fst f (S.fromSpecResidueField s₀)).base z ∈ f.base ⁻¹' {s₀} := by
-        rw [← Scheme.Hom.range_fiberι]
+        rw [← AlgebraicGeometry.Scheme.Hom.range_fiberι]
         exact ⟨z, rfl⟩
       exact hz
     have hsV : s₀ ∈ V := hfz ▸ hUV hxU
     have hg := (Scheme.Hom.isPerfectRelativeTo_baseOpen_iff (f.resLE V U hUV) V.ι
-      (Scheme.Hom.resLE_comp_ι f hUV) _).1
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV) _).1
       (Scheme.Hom.isPerfectRelativeTo_opens_ι f U E h)
     have hgK := ((isPerfectRelativeTo_iff_of_isAffine (f.resLE V U hUV) _
       (Scheme.Hom.isPseudoCoherent_derivedPullback U.ι E hE)).1 hg).2 ⟨s₀, hsV⟩
-    exact exists_openImmersion_fibre f (f.resLE V U hUV) U.ι V.ι (Scheme.Hom.resLE_comp_ι f hUV)
-      ⟨s₀, hsV⟩ s₀ rfl E z (by rw [Scheme.Opens.range_ι]; exact hxU) hgK
+    exact exists_openImmersion_fibre f (f.resLE V U hUV) U.ι V.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV)
+      ⟨s₀, hsV⟩ s₀ rfl E z (by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hxU) hgK
   · rintro ⟨h1, h2⟩
     refine Scheme.Hom.isPerfectRelativeTo_of_forall_mem f E fun x => ?_
     obtain ⟨V, U, hV, hU, hxU, hUV⟩ := exists_affineOpens_le f x
-    have : IsAffine V := hV
-    have : IsAffine U := hU
+    have : AlgebraicGeometry.IsAffine V := hV
+    have : AlgebraicGeometry.IsAffine U := hU
     refine ⟨U, hxU, (Scheme.Hom.isPerfectRelativeTo_baseOpen_iff (f.resLE V U hUV) V.ι
-      (Scheme.Hom.resLE_comp_ι f hUV) _).2 ?_⟩
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV) _).2 ?_⟩
     refine (isPerfectRelativeTo_iff_of_isAffine (f.resLE V U hUV) _
       (Scheme.Hom.isPseudoCoherent_derivedPullback U.ι E hE)).2
       ⟨isLocallyBoundedBelow_derivedPullback_of_isOpenImmersion U.ι E h1, fun s => ?_⟩
     exact isLocallyBoundedBelow_fibre_of_openImmersion f (f.resLE V U hUV) U.ι V.ι
-      (Scheme.Hom.resLE_comp_ι f hUV) s E (h2 _)
+      (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV) s E (h2 _)
 
 
 end Criterion
@@ -595,17 +598,17 @@ end Criterion
 `isPerfectRelativeTo_iff_isLocallyBoundedBelow_and_fibres`. -/
 theorem isLocallyBoundedBelow_and_fibres_affineLine_int :
     RingedSpace.IsLocallyBoundedBelow
-        (Spec (CommRingCat.of (MvPolynomial (Fin 1) (ULift.{u} ℤ)))).toRingedSpace
+        (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial (Fin 1) (ULift.{u} ℤ)))).toRingedSpace
         (AffinePerfectDescent.tildeObj (MvPolynomial (Fin 1) (ULift.{u} ℤ))
           ((CochainComplex.singleFunctor (ModuleCat.{u} (MvPolynomial (Fin 1) (ULift.{u} ℤ)))
             0).obj (ModuleCat.of _ (MvPolynomial (Fin 1) (ULift.{u} ℤ))))) ∧
-      ∀ s : Spec (CommRingCat.of (ULift.{u} ℤ)), RingedSpace.IsLocallyBoundedBelow
-        (pullback (AffineRelativeTorAmplitude.specMap (ULift.{u} ℤ)
+      ∀ s : AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)), RingedSpace.IsLocallyBoundedBelow
+        (Limits.pullback (AffineRelativeTorAmplitude.specMap (ULift.{u} ℤ)
           (MvPolynomial (Fin 1) (ULift.{u} ℤ)))
-          ((Spec (CommRingCat.of (ULift.{u} ℤ))).fromSpecResidueField s)).toRingedSpace
+          ((AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).fromSpecResidueField s)).toRingedSpace
         ((derivedPullback (pullback.fst (AffineRelativeTorAmplitude.specMap (ULift.{u} ℤ)
           (MvPolynomial (Fin 1) (ULift.{u} ℤ)))
-          ((Spec (CommRingCat.of (ULift.{u} ℤ))).fromSpecResidueField s)).toLRSHom.toShHom).obj
+          ((AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))).fromSpecResidueField s)).toLRSHom.toShHom).obj
           (AffinePerfectDescent.tildeObj (MvPolynomial (Fin 1) (ULift.{u} ℤ))
             ((CochainComplex.singleFunctor (ModuleCat.{u} (MvPolynomial (Fin 1) (ULift.{u} ℤ)))
               0).obj (ModuleCat.of _ (MvPolynomial (Fin 1) (ULift.{u} ℤ)))))) :=
@@ -617,3 +620,4 @@ theorem isLocallyBoundedBelow_and_fibres_affineLine_int :
 end AlgebraicGeometry
 
 end
+end Stacks

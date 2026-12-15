@@ -31,7 +31,7 @@ graded `R`-algebra whose degree-zero part is `R` and which is generated in degre
 
 namespace Stacks.CoefficientProj
 
-open AlgebraicGeometry CategoryTheory MvPolynomial HomogeneousLocalization
+open _root_.AlgebraicGeometry CategoryTheory MvPolynomial _root_.HomogeneousLocalization
 open Stacks.GradedModel
 
 universe u
@@ -113,7 +113,7 @@ theorem flat_away (hK : Monotone K) (hK0 : K 0 = ⊥)
     (hflat : ∀ d, Module.Flat R (R ⧸ K d)) (i : Fin (m + 1)) :
     Module.Flat ↥(projGrading K 0) (Away (projGrading K) (mkX K i)) := by
   have _ : Module.Flat R (Away (projGrading K) (mkX K i)) :=
-    Away.flat_of_eventually_flat (projGrading K) (mkX_mem_one K i) 0
+    HomogeneousLocalization.Away.flat_of_eventually_flat (projGrading K) (mkX_mem_one K i) 0
       fun n _ => by rw [smul_eq_mul, mul_one]; exact flat_quotientGrading K hK hflat n
   refine Stacks.SymmetricAway.flat_of_baseRingEquiv (baseRingEquiv K hK hK0) fun b z => ?_
   have key : algebraMap R (Away (projGrading K) (mkX K i))
@@ -131,7 +131,7 @@ theorem flat_toSpecBase (hK : Monotone K) (hK0 : K 0 = ⊥)
   have := isIso_specMap_algebraMap K hK hK0
   have := (HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Flat)).toRespects
   rw [toSpecBase, MorphismProperty.cancel_right_of_respectsIso (P := @Flat)]
-  exact Proj.flat_toSpecZero_of_flat_away (projGrading K) (mkX K) (fun _ => 1)
+  exact AlgebraicGeometry.Proj.flat_toSpecZero_of_flat_away (projGrading K) (mkX K) (fun _ => 1)
     (fun _ => Nat.one_pos) (mkX_mem_one K) (adjoin_range_mkX K) (flat_away K hK hK0 hflat)
 
 end Stacks.CoefficientProj

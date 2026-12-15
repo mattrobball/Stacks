@@ -142,18 +142,20 @@ Nothing of the space-level comparison remains open.
 * [Stacks Project, Tag 06CB](https://stacks.math.columbia.edu/tag/06CB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAssociatedModule
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The canonical morphism of modules of a composite with an isomorphism -/
 
@@ -218,14 +220,14 @@ preserves isomorphisms. -/
 theorem isIso_pushforward_map_pullbackObjUnitToUnit :
     IsIso ((SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).map
       (SheafOfModules.pullbackObjUnitToUnit.{u}
-        (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+        (SmallEtale.structureMap (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj T') T'.left.property))) :=
   Functor.map_isIso _ _
 
 section Affine
 
 variable [_root_.AlgebraicGeometry.IsAffineHom
-  (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
+  (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
 
 /-- The reading of the target of the assembled square
 `AlgebraicGeometry.Space.representedAssociatedModule_structureProjection_square` before the
@@ -233,14 +235,14 @@ transport along the equivalence of the two small étale sites is an isomorphism:
 of `AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso` followed by a direct image of the
 unit comparison. -/
 theorem isIso_pushforwardAssociatedModuleIso_inv_comp :
-    IsIso ((_root_.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso
+    IsIso ((SmallEtale.pushforwardAssociatedModuleIso
             (associatedBigEtaleSite B) g.left
             (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf)
             (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
               ((BigFppfOver.toScheme B S hS).obj T'))).inv ≫
         (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).map
           (SheafOfModules.pullbackObjUnitToUnit.{u}
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj T') T'.left.property))) :=
   @IsIso.comp_isIso _ _ _ _ _ _ _ (Iso.isIso_inv _)
     (isIso_pushforward_map_pullbackObjUnitToUnit B S hS g)
@@ -253,14 +255,14 @@ identification of the source and this one of the target; the square does not say
 invertible, and it is, which is what lets the two kernels be compared. -/
 theorem isIso_representedAssociatedModule_structureProjection_target :
     IsIso (((representedModulePushforward B S hS T).map
-          ((_root_.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIso
+          ((SmallEtale.pushforwardAssociatedModuleIso
                 (associatedBigEtaleSite B) g.left
                 (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf)
                 (Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit
                   ((BigFppfOver.toScheme B S hS).obj T'))).inv ≫
             (SheafOfModules.pushforward.{u} (representedSchemeStructureMapRing B S hS g)).map
               (SheafOfModules.pullbackObjUnitToUnit.{u}
-                (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+                (SmallEtale.structureMap (associatedBigEtaleSite B)
                   ((BigFppfOver.toScheme B S hS).obj T') T'.left.property)))) ≫
         (representedModulePushforwardSquareIso B S hS g
             (relativelyRepresentable_yoneda_map B S hS g)).hom.app
@@ -279,7 +281,7 @@ noncomputable def kernelRepresentedAssociatedModuleMapIso :
     kernel ((representedAssociatedModule B S hS T
             (isAlgebraicSpace_yoneda B S hS T)).map
         (SheafOfModules.unitToPushforwardObjUnit
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toRingCatSheafHom)) ≅
       kernel (structureProjectionOfHom B S hS (representedSpaceMap B S hS g)) :=
   kernel.mapIso _ _
@@ -293,12 +295,12 @@ Zariski structure projection**, being left exact by
 noncomputable def representedAssociatedModuleObjKernelIso :
     (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
         (kernel (SheafOfModules.unitToPushforwardObjUnit
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toRingCatSheafHom)) ≅
       kernel ((representedAssociatedModule B S hS T
             (isAlgebraicSpace_yoneda B S hS T)).map
         (SheafOfModules.unitToPushforwardObjUnit
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toRingCatSheafHom)) :=
   PreservesKernel.iso _ _
 
@@ -315,12 +317,12 @@ transport; and the assembled square.  The categorical kernel on the scheme side 
 noncomputable def representedAssociatedModuleObjDefiningIdealOfHomIso :
     (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left)).toSheafOfModules ≅
       kernel (structureProjectionOfHom B S hS (representedSpaceMap B S hS g)) :=
   (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).mapIso
       (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)) ≪≫
+        (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)) ≪≫
     representedAssociatedModuleObjKernelIso B S hS g ≪≫
       kernelRepresentedAssociatedModuleMapIso B S hS g
 
@@ -367,7 +369,7 @@ noncomputable def definingIdealSheafIsoRepresented :
           ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ Z).toSheafOfModules ≅
       (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T Z).left)).toSheafOfModules :=
   letI := isAffineHom_schemeHom_representingHom B S hS T Z
   definingIdealSheafIsoKernelRepresented B S hS T Z ≪≫
@@ -428,11 +430,11 @@ noncomputable def conormalModuleIsoRepresentedQuasicoherent :
             (representingObj B S hS T Z)).functor.obj
           (representedQuasicoherentSchemePullback B S hS (representingHom B S hS T Z)
             ⟨(Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   (representingHom B S hS T Z).left)).toSheafOfModules,
               letI := isClosedImmersion_schemeHom_representingHom B S hS T Z
               isQuasicoherent_definingIdealOfHom
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   (representingHom B S hS T Z).left)⟩)).obj :=
   (modulePullbackDefiningIdealSheafIsoConormalModule B S hS T Z).symm ≪≫
     (modulePullback B S hS
@@ -440,11 +442,11 @@ noncomputable def conormalModuleIsoRepresentedQuasicoherent :
         (definingIdealSheafIsoRepresented B S hS T Z) ≪≫
       representedQuasicoherentSchemePullbackIso B S hS (representingHom B S hS T Z)
         ⟨(Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               (representingHom B S hS T Z).left)).toSheafOfModules,
           letI := isClosedImmersion_schemeHom_representingHom B S hS T Z
           isQuasicoherent_definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               (representingHom B S hS T Z).left)⟩
 
 /-! ### Finite local freeness of the conormal module from the representing scheme -/
@@ -470,11 +472,11 @@ is carried onto the conormal module by
 `AlgebraicGeometry.Space.conormalModuleIsoRepresentedQuasicoherent` and the insensitivity of
 finite local freeness to the inverse image along an isomorphism. -/
 theorem isFiniteLocallyFreeOnSite_conormalModule_representable
-    (hflf : _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    (hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((_root_.AlgebraicGeometry.Scheme.Modules.pullback
             (B.inclusion.map (representingHom B S hS T Z).left)).obj
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T Z).left)).toSheafOfModules)) :
     SheafOfModules.IsFiniteLocallyFreeOnSite
       (conormalModule B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ Z) := by
@@ -491,3 +493,4 @@ theorem isFiniteLocallyFreeOnSite_conormalModule_representable
 end AlgebraicGeometry.Space
 
 end
+end Stacks

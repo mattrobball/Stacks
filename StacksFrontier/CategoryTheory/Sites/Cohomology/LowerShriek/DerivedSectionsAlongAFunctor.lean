@@ -199,7 +199,7 @@ theorem alongFunctor_rightDerivedUnit_isIso_at_kInjective {H : Type u₃} [Categ
     [RF.IsRightDerivedFunctor α (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))]
     (I : CochainComplex A ℤ) [I.IsKInjective] :
     IsIso (α.app ((HomotopyCategory.quotient A (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     F exists_quasiIso_isKInjective_of_isGrothendieckAbelian).2 _ RF α I inferInstance
 
 /-- **A right-derived unit is invertible at a complex whose `K`-injective resolution it already
@@ -359,7 +359,7 @@ theorem alongFunctor_hasRightDerivedFunctor_of_isGrothendieckAbelian
     F.HasRightDerivedFunctor (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
   have : F.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{v₁,
       v₃, 0, u₁, u₃, 0} F exists_quasiIso_isKInjective_of_isGrothendieckAbelian).1
   Functor.hasRightDerivedFunctor_of_hasPointwiseRightDerivedFunctor F _
 

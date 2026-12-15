@@ -55,8 +55,9 @@ appears.
 
 @[expose] public section
 
-open CategoryTheory CochainComplex CochainComplex.HomComplex
-open scoped TensorProduct DirectSum
+namespace Stacks
+open CategoryTheory _root_.CochainComplex _root_.CochainComplex.HomComplex
+open scoped TensorProduct _root_.DirectSum
 
 universe u v
 
@@ -95,7 +96,7 @@ lemma rightHomCastBilinearApply
 /-- The action law, restated with the `ModuleCat.Hom.hom` form of the coercion. -/
 lemma rightHomActionDotHom (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (hact : ∀ (p q : ℤ) (a : A.grading p) (g : P.grading q),
       (iso.hom.f (q + p))
           (⟨MulOpposite.op (a : A.A) • (g : P.M),
@@ -124,7 +125,7 @@ private lemma leftModule_toCochainComplex_d_apply (M : LeftModule A) (q : ℤ) (
 noncomputable def rightHomToBilinearMap
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (g : DifferentialGradedModule.Hom M' P) (p q : ℤ) :
     M'.grading p →ₗ[R] M.grading q →ₗ[R] N.X (p + q) := by
   let c : M'.grading p →ₗ[R] Cochain (LeftModule.toCochainComplex A M) N p :=
@@ -141,7 +142,7 @@ for `x ∈ M'^p`. -/
 theorem rightHomToBilinearMap_map_d
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (g : DifferentialGradedModule.Hom M' P) (p q : ℤ)
     (x : M'.grading p) (y : M.grading q) :
     (N.d (p + q) (p + q + 1)).hom
@@ -165,7 +166,7 @@ theorem rightHomToBilinearMap_map_d
     simpa only [LinearMap.comp_apply] using LinearMap.congr_fun g.map_d (x : M'.M)
   have hcochain :
       (iso.hom.f (p + 1)).hom (g.gradedMap (p + 1) dx) =
-        ((HomComplexR R K N).d p (p + 1)).hom c := by
+        ((Stacks.CochainComplex.HomComplexR R K N).d p (p + 1)).hom c := by
     calc
       _ = (iso.hom.f (p + 1)).hom
           ((P.toCochainComplex.d p (p + 1)).hom (g.gradedMap p x)) := by rw [hgdx]
@@ -175,11 +176,11 @@ theorem rightHomToBilinearMap_map_d
         change
           (iso.hom.f (p + 1)).hom
               ((P.toCochainComplex.d p (p + 1)).hom (g.gradedMap p x)) =
-            ((HomComplexR R K N).d p (p + 1)).hom c at hcs
+            ((Stacks.CochainComplex.HomComplexR R K N).d p (p + 1)).hom c at hcs
         exact hcs
   have hcomponent := congrArg (fun z : Cochain K N (p + 1) =>
     (z.v q (p + q + 1) (by omega)).hom y) hcochain
-  rw [HomComplexR_d_apply, δ_v p (p + 1) (by omega) c q (p + q + 1) (by omega)
+  rw [Stacks.CochainComplex.HomComplexR_d_apply, δ_v p (p + 1) (by omega) c q (p + q + 1) (by omega)
     (p + q) (q + 1) (by omega) rfl] at hcomponent
   change
     (((iso.hom.f (p + 1)).hom (g.gradedMap (p + 1) dx)).v
@@ -252,7 +253,7 @@ differential graded `A`-modules, given by `(x, y) ↦ (g x)(y)`. -/
 noncomputable def rightHomToBilinear
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (hact : ∀ (p q : ℤ) (a : A.grading p) (g : P.grading q),
       (iso.hom.f (q + p))
           (⟨MulOpposite.op (a : A.A) • (g : P.M),
@@ -344,7 +345,7 @@ the cochain `b(x, -)`. -/
 noncomputable def rightHomBilinearComponent
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (b : BalancedBilinear M' M N) (p : ℤ) : M'.grading p →ₗ[R] P.grading p :=
   (iso.inv.f p).hom.comp (rightHomBilinearCochainLinear M' M N b p)
 
@@ -353,7 +354,7 @@ noncomputable def rightHomBilinearComponent
 noncomputable def rightHomBilinearLinearMap
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (b : BalancedBilinear M' M N) : M'.M →ₗ[R] P.M := by
   let components : ∀ p : ℤ, M'.grading p →ₗ[R] P.M := fun p =>
     (Submodule.subtype (P.grading p)).comp (rightHomBilinearComponent M' M N P iso b p)
@@ -364,7 +365,7 @@ noncomputable def rightHomBilinearLinearMap
 theorem rightHomBilinearLinearMap_on_grading
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (b : BalancedBilinear M' M N) (p : ℤ) (x : M'.grading p) :
     rightHomBilinearLinearMap M' M N P iso b x =
       rightHomBilinearComponent M' M N P iso b p x := by
@@ -374,7 +375,7 @@ theorem rightHomBilinearLinearMap_on_grading
 theorem rightHomBilinearLinearMap_map_grading
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (b : BalancedBilinear M' M N) (p : ℤ) (x : M'.M) (hx : x ∈ M'.grading p) :
     rightHomBilinearLinearMap M' M N P iso b x ∈ P.grading p := by
   let x' : M'.grading p := ⟨x, hx⟩
@@ -387,7 +388,7 @@ theorem rightHomBilinearCochain_map_d
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (b : BalancedBilinear M' M N)
     (p : ℤ) (x : M'.grading p) :
-    ((HomComplexR R (LeftModule.toCochainComplex A M) N).d p (p + 1)).hom
+    ((Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N).d p (p + 1)).hom
         (rightHomBilinearCochain M' M N b p x) =
       rightHomBilinearCochain M' M N b (p + 1) ⟨M'.d x, M'.d_mem p x x.property⟩ := by
   let c := rightHomBilinearCochain M' M N b p x
@@ -399,7 +400,7 @@ theorem rightHomBilinearCochain_map_d
   apply LinearMap.ext
   intro y
   change M.grading q at y
-  rw [HomComplexR_d_apply, δ_v p (p + 1) (by omega) c q (p + q + 1)
+  rw [Stacks.CochainComplex.HomComplexR_d_apply, δ_v p (p + 1) (by omega) c q (p + q + 1)
     (by omega) (p + q) (q + 1) (by omega) rfl]
   let dx : M'.grading (p + 1) := ⟨M'.d x, M'.d_mem p x x.property⟩
   let dy : M.grading (q + 1) := ⟨M.d y, M.d_mem q y y.property⟩
@@ -423,7 +424,7 @@ theorem rightHomBilinearCochain_map_d
 theorem rightHomBilinearComponent_map_d
     (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
     (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-    (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+    (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
     (b : BalancedBilinear M' M N) (p : ℤ) (x : M'.grading p) :
     rightHomBilinearComponent M' M N P iso b (p + 1)
         ⟨M'.d x, M'.d_mem p x x.property⟩ =
@@ -436,7 +437,7 @@ theorem rightHomBilinearComponent_map_d
   have hc := (ConcreteCategory.congr_hom
     (iso.inv.comm p (p + 1)) (rightHomBilinearCochain M' M N b p x)).symm
   change (iso.inv.f (p + 1)).hom
-      (((HomComplexR R (LeftModule.toCochainComplex A M) N).d p (p + 1)).hom
+      (((Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N).d p (p + 1)).hom
         (rightHomBilinearCochain M' M N b p x)) =
     (P.toCochainComplex.d p (p + 1)).hom
       ((iso.inv.f p).hom (rightHomBilinearCochain M' M N b p x)) at hc
@@ -447,7 +448,7 @@ section
 
 variable (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
   (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-  (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+  (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
 
 /-- The degree-`p` component of `iso.hom` is injective. -/
 lemma rightHomIsoComponentInjective (p : ℤ) :
@@ -468,7 +469,7 @@ section
 
 variable (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
   (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-  (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+  (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
   (hact : ∀ (p q : ℤ) (a : A.grading p) (g : P.grading q),
     (iso.hom.f (q + p))
         (⟨MulOpposite.op (a : A.A) • (g : P.M),
@@ -585,7 +586,7 @@ section Right
 
 variable (M' : DifferentialGradedModule.{u, v, u} A) (M : LeftModule A)
   (N : CochainComplex (ModuleCat.{u} R) ℤ) (P : DifferentialGradedModule.{u, v, u} A)
-  (iso : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N)
+  (iso : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N)
   (hact : ∀ (p q : ℤ) (a : A.grading p) (g : P.grading q),
     (iso.hom.f (q + p))
         (⟨MulOpposite.op (a : A.A) • (g : P.M),
@@ -642,7 +643,7 @@ that homomorphisms `M' → P` are in bijection with maps of complexes `M' ⊗_A 
 @[stacks 0FQ4 "existence of the identification"]
 theorem exists_rightTensorHomEquiv :
     ∃ (P : DifferentialGradedModule.{u, v, u} A)
-      (_ : P.toCochainComplex ≅ HomComplexR R (LeftModule.toCochainComplex A M) N),
+      (_ : P.toCochainComplex ≅ Stacks.CochainComplex.HomComplexR R (LeftModule.toCochainComplex A M) N),
       Nonempty (DifferentialGradedModule.Hom M' P ≃ (tensorComplex M' M ⟶ N)) := by
   obtain ⟨P, i, hi⟩ := LeftModule.exists_homRightModule A M N
   exact ⟨P, i, ⟨rightTensorHomEquiv M' M N P i hi⟩⟩
@@ -659,7 +660,7 @@ structure LeftHomPresentation (M : DifferentialGradedModule.{u, v, u} A)
   /-- The left differential graded `A`-module. -/
   module : LeftModule A
   /-- Its underlying complex of `R`-modules is the Hom complex. -/
-  iso : LeftModule.toCochainComplex A module ≅ HomComplexR R M.toCochainComplex N
+  iso : LeftModule.toCochainComplex A module ≅ Stacks.CochainComplex.HomComplexR R M.toCochainComplex N
   /-- The signed action is precomposition by the right action. -/
   action : ∀ (p q n : ℤ) (a : A.grading p) (f : module.grading q) (x : M.grading n),
     HEq
@@ -1187,7 +1188,7 @@ section Left
 
 variable (M : DifferentialGradedModule.{u, v, u} A) (M' : LeftModule A)
   (N : CochainComplex (ModuleCat.{u} R) ℤ) (H : LeftModule A)
-  (iso : LeftModule.toCochainComplex A H ≅ HomComplexR R M.toCochainComplex N)
+  (iso : LeftModule.toCochainComplex A H ≅ Stacks.CochainComplex.HomComplexR R M.toCochainComplex N)
   (hact : ∀ (p q n : ℤ) (a : A.grading p) (f : H.grading q) (x : M.grading n),
     HEq
       ((((iso.hom.f (p + q))
@@ -1254,7 +1255,7 @@ that homomorphisms `M' → H` are in bijection with maps of complexes `M ⊗_A M
 @[stacks 0FQ6 "existence of the identification"]
 theorem exists_leftTensorHomEquiv :
     ∃ (H : LeftModule A)
-      (_ : LeftModule.toCochainComplex A H ≅ HomComplexR R M.toCochainComplex N),
+      (_ : LeftModule.toCochainComplex A H ≅ Stacks.CochainComplex.HomComplexR R M.toCochainComplex N),
       Nonempty (LeftModule.Hom M' H ≃ (tensorComplex M M' ⟶ N)) := by
   obtain ⟨H, i, hi⟩ := DifferentialGradedModule.exists_homLeftModule A M N
   exact ⟨H, i, ⟨leftTensorHomEquiv M M' N H i hi⟩⟩
@@ -1262,3 +1263,4 @@ theorem exists_leftTensorHomEquiv :
 end LeftExistence
 
 end DifferentialGraded
+end Stacks

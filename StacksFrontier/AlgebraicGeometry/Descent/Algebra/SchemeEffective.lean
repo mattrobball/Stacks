@@ -121,83 +121,83 @@ universe u
 
 namespace Stacks.SchemeDescent
 
-open CategoryTheory CategoryTheory.Limits TensorProduct CommRingCat AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TensorProduct CommRingCat _root_.AlgebraicGeometry
 
 /-! ### The transition isomorphism of an algebra transition -/
 
 section Abstract
 
 variable {R B : Type u} [CommRing R] [CommRing B] [Algebra R B]
-  {W : Over (Spec (.of R))} (e : W ≅ specOver R B)
+  {W : Over (Spec (.of R))} (e : W ≅ AlgebraicGeometry.specOver R B)
   (A : Type u) [CommRing A] [Algebra R A]
 
 /-- `Spec B ×_{Spec R} Spec A`, identified with `Spec (B ⊗[R] A)`. -/
-def srcIso : (W ⨯ specOver R A) ≅ specOver R (B ⊗[R] A) :=
-  prod.mapIso e (Iso.refl (specOver R A)) ≪≫ specOverProdIso R B A
+def srcIso : (W ⨯ AlgebraicGeometry.specOver R A) ≅ AlgebraicGeometry.specOver R (B ⊗[R] A) :=
+  prod.mapIso e (Iso.refl (AlgebraicGeometry.specOver R A)) ≪≫ AlgebraicGeometry.specOverProdIso R B A
 
 /-- `Spec A ×_{Spec R} Spec B`, identified with `Spec (A ⊗[R] B)`. -/
-def tgtIso : (specOver R A ⨯ W) ≅ specOver R (A ⊗[R] B) :=
-  prod.mapIso (Iso.refl (specOver R A)) e ≪≫ specOverProdIso R A B
+def tgtIso : (AlgebraicGeometry.specOver R A ⨯ W) ≅ AlgebraicGeometry.specOver R (A ⊗[R] B) :=
+  prod.mapIso (Iso.refl (AlgebraicGeometry.specOver R A)) e ≪≫ AlgebraicGeometry.specOverProdIso R A B
 
 /-- The first projection of `W ⨯ Spec A`, read through `Stacks.SchemeDescent.srcIso`, is `Spec`
 of the left inclusion `B → B ⊗[R] A` followed by `e.inv`. -/
 lemma srcIso_inv_fst :
     (srcIso e A).inv ≫ prod.fst =
-      specOverMap (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := A)) ≫
+      AlgebraicGeometry.specOverMap (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := B) (B := A)) ≫
         e.inv := by
   rw [srcIso, Iso.trans_inv, Category.assoc, prod.mapIso_inv, Iso.refl_inv, prod.map_fst,
-    ← Category.assoc, specOverProdIso_inv_fst]
+    ← Category.assoc, AlgebraicGeometry.specOverProdIso_inv_fst]
 
 /-- The second projection of `W ⨯ Spec A`, read through `Stacks.SchemeDescent.srcIso`, is `Spec`
 of the right inclusion `A → B ⊗[R] A`. -/
 lemma srcIso_inv_snd :
     (srcIso e A).inv ≫ prod.snd =
-      specOverMap (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := A)) := by
+      AlgebraicGeometry.specOverMap (Algebra.TensorProduct.includeRight (R := R) (A := B) (B := A)) := by
   rw [srcIso, Iso.trans_inv, Category.assoc, prod.mapIso_inv, Iso.refl_inv, prod.map_snd,
-    Category.comp_id, specOverProdIso_inv_snd]
+    Category.comp_id, AlgebraicGeometry.specOverProdIso_inv_snd]
 
 /-- The first projection of `Spec A ⨯ W`, read through `Stacks.SchemeDescent.tgtIso`, is `Spec`
 of the left inclusion `A → A ⊗[R] B`. -/
 lemma tgtIso_inv_fst :
     (tgtIso e A).inv ≫ prod.fst =
-      specOverMap (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B)) := by
+      AlgebraicGeometry.specOverMap (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B)) := by
   rw [tgtIso, Iso.trans_inv, Category.assoc, prod.mapIso_inv, Iso.refl_inv, prod.map_fst,
-    Category.comp_id, specOverProdIso_inv_fst]
+    Category.comp_id, AlgebraicGeometry.specOverProdIso_inv_fst]
 
 /-- The second projection of `Spec A ⨯ W`, read through `Stacks.SchemeDescent.tgtIso`, is `Spec`
 of the right inclusion `B → A ⊗[R] B` followed by `e.inv`. -/
 lemma tgtIso_inv_snd :
     (tgtIso e A).inv ≫ prod.snd =
-      specOverMap (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)) ≫ e.inv := by
+      AlgebraicGeometry.specOverMap (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)) ≫ e.inv := by
   rw [tgtIso, Iso.trans_inv, Category.assoc, prod.mapIso_inv, Iso.refl_inv, prod.map_snd,
-    ← Category.assoc, specOverProdIso_inv_snd]
+    ← Category.assoc, AlgebraicGeometry.specOverProdIso_inv_snd]
 
 variable (θ : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B))
 
 /-- The isomorphism `Spec B ×_{Spec R} Spec A ≅ Spec A ×_{Spec R} Spec B` attached to an algebra
 transition `θ`. -/
-def transitionIso : (W ⨯ specOver R A) ≅ (specOver R A ⨯ W) :=
-  srcIso e A ≪≫ specOverMapIso θ.symm ≪≫ (tgtIso e A).symm
+def transitionIso : (W ⨯ AlgebraicGeometry.specOver R A) ≅ (AlgebraicGeometry.specOver R A ⨯ W) :=
+  srcIso e A ≪≫ AlgebraicGeometry.specOverMapIso θ.symm ≪≫ (tgtIso e A).symm
 
 /-- Read through `Stacks.SchemeDescent.srcIso` and `Stacks.SchemeDescent.tgtIso`, the transition
 isomorphism is `Spec` of `θ.symm`. -/
 lemma srcIso_inv_transitionIso_hom :
     (srcIso e A).inv ≫ (transitionIso e A θ).hom =
-      specOverMap θ.symm.toAlgHom ≫ (tgtIso e A).inv := by
-  rw [transitionIso, Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, specOverMapIso_hom,
+      AlgebraicGeometry.specOverMap θ.symm.toAlgHom ≫ (tgtIso e A).inv := by
+  rw [transitionIso, Iso.trans_hom, Iso.trans_hom, Iso.symm_hom, AlgebraicGeometry.specOverMapIso_hom,
     Iso.inv_hom_id_assoc]
 
 /-- The `W`-component of the transition isomorphism, read through `Stacks.SchemeDescent.srcIso`,
 is `Spec` of `θ.symm` composed with the right inclusion, followed by `e.inv`. -/
 private lemma srcIso_inv_transitionIso_hom_snd :
     (srcIso e A).inv ≫ (transitionIso e A θ).hom ≫ prod.snd =
-      specOverMap (θ.symm.toAlgHom.comp
+      AlgebraicGeometry.specOverMap (θ.symm.toAlgHom.comp
         (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B))) ≫ e.inv := by
   rw [← Category.assoc, srcIso_inv_transitionIso_hom, Category.assoc, tgtIso_inv_snd,
-    ← Category.assoc, specOverMap_comp]
+    ← Category.assoc, AlgebraicGeometry.specOverMap_comp]
 
-variable {A} (σ : W ⟶ specOver R A) (p : A →ₐ[R] B)
-  (he : e.inv ≫ σ = specOverMap p)
+variable {A} (σ : W ⟶ AlgebraicGeometry.specOver R A) (p : A →ₐ[R] B)
+  (he : e.inv ≫ σ = AlgebraicGeometry.specOverMap p)
 
 include he in
 /-- The transition isomorphism preserves the first base component: the geometric form of the
@@ -206,16 +206,16 @@ lemma transitionIso_hom_fst
     (hleft : ∀ a : A, θ (p a ⊗ₜ[R] (1 : A)) = a ⊗ₜ[R] (1 : B)) :
     (transitionIso e A θ).hom ≫ prod.fst = prod.fst ≫ σ := by
   have hL : (srcIso e A).inv ≫ (transitionIso e A θ).hom ≫ prod.fst =
-      specOverMap (θ.symm.toAlgHom.comp
+      AlgebraicGeometry.specOverMap (θ.symm.toAlgHom.comp
         (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B))) := by
     rw [← Category.assoc, srcIso_inv_transitionIso_hom, Category.assoc, tgtIso_inv_fst,
-      specOverMap_comp]
+      AlgebraicGeometry.specOverMap_comp]
   have hR : (srcIso e A).inv ≫ prod.fst ≫ σ =
-      specOverMap ((Algebra.TensorProduct.includeLeft
+      AlgebraicGeometry.specOverMap ((Algebra.TensorProduct.includeLeft
         (R := R) (S := R) (A := B) (B := A)).comp p) := by
-    rw [← Category.assoc, srcIso_inv_fst, Category.assoc, he, specOverMap_comp]
+    rw [← Category.assoc, srcIso_inv_fst, Category.assoc, he, AlgebraicGeometry.specOverMap_comp]
   rw [← cancel_epi (srcIso e A).inv, hL, hR]
-  refine congrArg specOverMap (AlgHom.ext fun a ↦ ?_)
+  refine congrArg AlgebraicGeometry.specOverMap (AlgHom.ext fun a ↦ ?_)
   simpa using θ.symm_apply_eq.2 (hleft a).symm
 
 include he in
@@ -226,8 +226,8 @@ lemma transitionIso_hom_snd
     (transitionIso e A θ).hom ≫ prod.snd ≫ σ = prod.snd := by
   rw [← cancel_epi (srcIso e A).inv, reassoc_of% (srcIso_inv_transitionIso_hom_snd e _ θ), he,
     srcIso_inv_snd]
-  simp only [specOverMap_comp]
-  refine congrArg specOverMap (AlgHom.ext fun a ↦ ?_)
+  simp only [AlgebraicGeometry.specOverMap_comp]
+  refine congrArg AlgebraicGeometry.specOverMap (AlgHom.ext fun a ↦ ?_)
   simpa using θ.symm_apply_eq.2 (hright a).symm
 
 include he in
@@ -243,12 +243,12 @@ lemma cocycle_of_transition
           (transitionIso e A θ).hom ≫ prod.snd =
         prod.lift (prod.fst ≫ prod.fst) prod.snd ≫
           (transitionIso e A θ).hom ≫ prod.snd) :
-    prod.map (transitionIso e A θ).hom (𝟙 (specOver R A)) ≫
-        prodMapLastTwo (transitionIso e A θ).hom =
-      prodMapFirstThird (transitionIso e A θ).hom := by
+    prod.map (transitionIso e A θ).hom (𝟙 (AlgebraicGeometry.specOver R A)) ≫
+        CategoryTheory.Limits.prodMapLastTwo (transitionIso e A θ).hom =
+      CategoryTheory.Limits.prodMapFirstThird (transitionIso e A θ).hom := by
   have hf := transitionIso_hom_fst e θ σ p he hleft
   refine prod.hom_ext (prod.hom_ext ?_ ?_) ?_ <;>
-    simp only [prodMapLastTwo, prodMapFirstThird, prod.associator_hom, prod.associator_inv,
+    simp only [CategoryTheory.Limits.prodMapLastTwo, CategoryTheory.Limits.prodMapFirstThird, prod.associator_hom, prod.associator_inv,
       prod.braiding_hom, prod.comp_lift, prod.comp_lift_assoc, prod.lift_fst, prod.lift_snd,
       prod.lift_fst_assoc, prod.lift_snd_assoc, prod.map_fst, prod.map_snd, prod.map_fst_assoc,
       prod.map_snd_assoc, Category.comp_id]
@@ -263,7 +263,7 @@ lemma transitionIso_hom_snd_eq_fst
     (hflip : ∀ b : B, θ (b ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] b) :
     (transitionIso e A θ).hom ≫ prod.snd = prod.fst := by
   rw [← cancel_epi (srcIso e A).inv, srcIso_inv_transitionIso_hom_snd, srcIso_inv_fst]
-  refine congrArg (fun k ↦ k ≫ e.inv) (congrArg specOverMap (AlgHom.ext fun b ↦ ?_))
+  refine congrArg (fun k ↦ k ≫ e.inv) (congrArg AlgebraicGeometry.specOverMap (AlgHom.ext fun b ↦ ?_))
   simpa using θ.symm_apply_eq.2 (hflip b).symm
 
 /-- A sufficient condition for the remaining cocycle component: that the `W`-component of the
@@ -283,13 +283,13 @@ variable {C : Type u} [CommRing C] [Algebra R C] (q : C →ₐ[R] B)
 `θ`-invariant elements is invariant under the transition isomorphism. -/
 lemma transitionIso_invariant
     (hq : ∀ c : C, θ (q c ⊗ₜ[R] (1 : A)) = (1 : A) ⊗ₜ[R] q c) :
-    (transitionIso e A θ).hom ≫ prod.snd ≫ (e.hom ≫ specOverMap q) =
-      prod.fst ≫ (e.hom ≫ specOverMap q) := by
+    (transitionIso e A θ).hom ≫ prod.snd ≫ (e.hom ≫ AlgebraicGeometry.specOverMap q) =
+      prod.fst ≫ (e.hom ≫ AlgebraicGeometry.specOverMap q) := by
   rw [← cancel_epi (srcIso e A).inv, reassoc_of% (srcIso_inv_transitionIso_hom_snd e _ θ),
     Iso.inv_hom_id_assoc, ← Category.assoc, srcIso_inv_fst, Category.assoc,
     Iso.inv_hom_id_assoc]
-  simp only [specOverMap_comp]
-  refine congrArg specOverMap (AlgHom.ext fun c ↦ ?_)
+  simp only [AlgebraicGeometry.specOverMap_comp]
+  refine congrArg AlgebraicGeometry.specOverMap (AlgHom.ext fun c ↦ ?_)
   simpa using θ.symm_apply_eq.2 (hq c).symm
 
 end Abstract
@@ -309,9 +309,9 @@ abbrev datumObj : Over (Spec (.of A)) := Over.mk (Spec.map (ofHom (algebraMap A 
 
 /-- `Spec B` viewed over `Spec R` through `Spec A`, identified with `Spec B` viewed over
 `Spec R` directly.  The underlying morphism of schemes is the identity. -/
-def pushIso : (Over.map (baseMap R A)).obj (datumObj A B) ≅ specOver R B :=
+def pushIso : (Over.map (baseMap R A)).obj (datumObj A B) ≅ AlgebraicGeometry.specOver R B :=
   Over.isoMk (Iso.refl _) (by
-    dsimp only [specOver, Over.mk_hom, Over.map_obj_hom, Iso.refl_hom]
+    dsimp only [AlgebraicGeometry.specOver, Over.mk_hom, Over.map_obj_hom, Iso.refl_hom]
     rw [Category.id_comp, ← Spec.map_comp]
     congr 1
     ext r
@@ -329,10 +329,10 @@ lemma pushIso_inv_left : (pushIso R A B).inv.left = 𝟙 (Spec (.of B)) := rfl
 /-- The structure morphism of the datum, read through `Stacks.SchemeDescent.pushIso`, is `Spec`
 of the structure map of `B` as an `A`-algebra. -/
 lemma pushIso_inv_structureMap :
-    (pushIso R A B).inv ≫ structureMap (baseMap R A) (datumObj A B) =
-      specOverMap (IsScalarTower.toAlgHom R A B) := by
+    (pushIso R A B).inv ≫ AlgebraicGeometry.structureMap (baseMap R A) (datumObj A B) =
+      AlgebraicGeometry.specOverMap (IsScalarTower.toAlgHom R A B) := by
   apply Over.OverMorphism.ext
-  simp only [Over.comp_left, pushIso_inv_left, specOverMap_left]
+  simp only [Over.comp_left, pushIso_inv_left, AlgebraicGeometry.specOverMap_left]
   rfl
 
 /-- If `C ⊗[R] A ≅ B` compatibly with the two structure maps, then `Spec B` is the fibre product
@@ -378,11 +378,11 @@ section Producing
 
 variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
-  {D : DescentData (S := Spec (.of R)) (X := fun _ : Unit ↦ Spec (.of A))
+  {D : AlgebraicGeometry.DescentData (S := Spec (.of R)) (X := fun _ : Unit ↦ Spec (.of A))
     (fun _ ↦ baseMap R A)}
-  (e : (Over.map (baseMap R A)).obj (D.obj ()) ≅ specOver R B)
-  (he : e.inv ≫ structureMap (baseMap R A) (D.obj ()) =
-    specOverMap (IsScalarTower.toAlgHom R A B))
+  (e : (Over.map (baseMap R A)).obj (D.obj ()) ≅ AlgebraicGeometry.specOver R B)
+  (he : e.inv ≫ AlgebraicGeometry.structureMap (baseMap R A) (D.obj ()) =
+    AlgebraicGeometry.specOverMap (IsScalarTower.toAlgHom R A B))
   (θ : (B ⊗[R] A) ≃ₐ[R] (A ⊗[R] B))
   (hglue : (D.gluing () ()).hom.left = (transitionIso e A θ).hom)
 
@@ -405,9 +405,9 @@ theorem isEffective_of_transition [Module.FaithfullyFlat R A]
   have hab : (ofHom (IsScalarTower.toAlgHom R A B).toRingHom :
       CommRingCat.of A ⟶ CommRingCat.of B) = ofHom (algebraMap A B) := rfl
   have hbase : e.inv.left ≫ (D.obj ()).hom = Spec.map (ofHom (algebraMap A B)) := by
-    simpa only [Over.comp_left, specOverMap_left, Over.homMk_left, hab] using
+    simpa only [Over.comp_left, AlgebraicGeometry.specOverMap_left, Over.homMk_left, hab] using
       congrArg Over.Hom.left he
-  refine DescentData.isEffective_of_isPullback_prod (specOver R C)
+  refine AlgebraicGeometry.DescentData.isEffective_of_isPullback_prod (AlgebraicGeometry.specOver R C)
     (e.hom.left ≫ Spec.map (ofHom (C.val : C →ₐ[R] B).toRingHom)) ?_ ?_
   · have H := isPullback_specOverMap_of_tensorEquiv R A B C (C.val : C →ₐ[R] B)
       ((Algebra.TensorProduct.comm R C A).trans (g₀.restrictScalars R))
@@ -421,7 +421,7 @@ theorem isEffective_of_transition [Module.FaithfullyFlat R A]
     · rw [Iso.refl_hom, Category.comp_id, Iso.symm_hom, Functor.mapIso_inv, Over.forget_map]
       exact hbase.symm
   · rw [hglue]
-    simpa only [Over.comp_left, specOverMap_left, Category.assoc] using
+    simpa only [Over.comp_left, AlgebraicGeometry.specOverMap_left, Category.assoc] using
       congrArg Over.Hom.left (transitionIso_invariant e θ (C.val : C →ₐ[R] B)
         fun c ↦ (hCmem (C.val c)).mp c.property)
 
@@ -440,10 +440,10 @@ variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B]
 include hleft hright in
 /-- The gluing isomorphism of the descent datum attached to an algebra transition. -/
 def gluingOfTransition :
-    Over.mk (prod.map (structureMap (baseMap R A) (datumObj A B))
+    Over.mk (prod.map (AlgebraicGeometry.structureMap (baseMap R A) (datumObj A B))
         (𝟙 (Over.mk (baseMap R A)))) ≅
       Over.mk (prod.map (𝟙 (Over.mk (baseMap R A)))
-        (structureMap (baseMap R A) (datumObj A B))) :=
+        (AlgebraicGeometry.structureMap (baseMap R A) (datumObj A B))) :=
   Over.isoMk (transitionIso (pushIso R A B) A θ) (by
     dsimp only [Over.mk_hom]
     apply prod.hom_ext
@@ -465,9 +465,9 @@ given the cocycle condition on the triple product.  By
 def descentDataOfTransition
     (hcocycle : prod.map (transitionIso (pushIso R A B) A θ).hom
           (𝟙 (Over.mk (baseMap R A))) ≫
-        prodMapLastTwo (transitionIso (pushIso R A B) A θ).hom =
-      prodMapFirstThird (transitionIso (pushIso R A B) A θ).hom) :
-    DescentData (S := Spec (.of R)) (X := fun _ : Unit ↦ Spec (.of A))
+        CategoryTheory.Limits.prodMapLastTwo (transitionIso (pushIso R A B) A θ).hom =
+      CategoryTheory.Limits.prodMapFirstThird (transitionIso (pushIso R A B) A θ).hom) :
+    AlgebraicGeometry.DescentData (S := Spec (.of R)) (X := fun _ : Unit ↦ Spec (.of A))
       (fun _ ↦ baseMap R A) where
   obj _ := datumObj A B
   gluing _ _ := gluingOfTransition R A B θ hleft hright
@@ -483,8 +483,8 @@ theorem isEffective_descentDataOfTransition [Module.FaithfullyFlat R A]
       Stacks.AlgebraDescent.cocycle02 R A B θ.toLinearMap)
     (hcocycle : prod.map (transitionIso (pushIso R A B) A θ).hom
           (𝟙 (Over.mk (baseMap R A))) ≫
-        prodMapLastTwo (transitionIso (pushIso R A B) A θ).hom =
-      prodMapFirstThird (transitionIso (pushIso R A B) A θ).hom) :
+        CategoryTheory.Limits.prodMapLastTwo (transitionIso (pushIso R A B) A θ).hom =
+      CategoryTheory.Limits.prodMapFirstThird (transitionIso (pushIso R A B) A θ).hom) :
     (descentDataOfTransition R A B θ hleft hright hcocycle).IsEffective :=
   isEffective_of_transition (pushIso R A B) (pushIso_inv_structureMap R A B) θ
     (gluingOfTransition_hom_left R A B θ hleft hright) hleft hright hcoc
@@ -547,8 +547,8 @@ condition on the triple product. -/
 lemma trivialTransition_scheme_cocycle :
     prod.map (transitionIso (pushIso R R B) R (trivialTransition R B)).hom
         (𝟙 (Over.mk (baseMap R R))) ≫
-      prodMapLastTwo (transitionIso (pushIso R R B) R (trivialTransition R B)).hom =
-    prodMapFirstThird (transitionIso (pushIso R R B) R (trivialTransition R B)).hom :=
+      CategoryTheory.Limits.prodMapLastTwo (transitionIso (pushIso R R B) R (trivialTransition R B)).hom =
+    CategoryTheory.Limits.prodMapFirstThird (transitionIso (pushIso R R B) R (trivialTransition R B)).hom :=
   cocycle_of_transition (pushIso R R B) (trivialTransition R B) _ _
     (pushIso_inv_structureMap R R B) (trivialTransition_left R B) (trivialTransition_right R B)
     (cocycle_component_of_snd_eq_fst (pushIso R R B) (trivialTransition R B)

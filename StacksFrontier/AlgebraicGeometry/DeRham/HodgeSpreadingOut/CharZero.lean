@@ -71,11 +71,13 @@ priority `10000` for the reason given in
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.HodgeSpreadingOut
+open scoped _root_.AlgebraicGeometry
 
 /-- **An upper semicontinuous function takes its value at a point `η` everywhere it is at most
 that value, when `η` specializes to every such point.** For `η ⤳ x`, every neighbourhood of `x`
@@ -94,7 +96,7 @@ theorem isOpen_setOf_le {Z : Type*} [TopologicalSpace Z] {β : Z → ℕ}
 /-- The generic point of `Spec K` maps to the point of `Spec R` given by the kernel of `g`. -/
 private theorem base_generic_point_eq {R K : Type u} [CommRing R] [Field K] (g : R →+* K)
     (I : PrimeSpectrum R) (hI : RingHom.ker g = I.asIdeal) :
-    (Spec.map (CommRingCat.ofHom g)).base (⟨⊥, Ideal.isPrime_bot⟩ : Spec (.of K)) = I := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)).base (⟨⊥, Ideal.isPrime_bot⟩ : AlgebraicGeometry.Spec (.of K)) = I := by
   refine PrimeSpectrum.ext ?_
   ext x
   change x ∈ Ideal.comap g ⊥ ↔ x ∈ I.asIdeal
@@ -117,21 +119,21 @@ for `i ≥ p` and which is the base change along `W₂(F) ⟶ F` of a proper smo
 
 for every `n`. The hypothesis `hDI` is the theorem of Deligne and Illusie, not proved here. -/
 theorem sum_hodgeNumbers_eq_deRhamBetti_of_charZero (k : Type u) [Field k] [CharZero k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
     (hDI : ∀ (p : ℕ) [Fact p.Prime] (F : Type u) [Field F] [Finite F] [CharP F p]
-      (X₀ : Scheme.{u}) (f₀ : X₀ ⟶ Spec (.of F)) [IsProper f₀] [Smooth f₀],
+      (X₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ AlgebraicGeometry.Spec (.of F)) [AlgebraicGeometry.IsProper f₀] [AlgebraicGeometry.Smooth f₀],
       (∀ i : ℕ, p ≤ i → IsZero (Scheme.Hom.relativeDifferentialForms f₀ (i : ℤ))) →
-      (∃ (X₁ : Scheme.{u}) (f₁ : X₁ ⟶ Spec (.of (TruncatedWittVector p 2 F))) (j : X₀ ⟶ X₁),
-        IsProper f₁ ∧ Smooth f₁ ∧
-          IsPullback j f₀ f₁ (Spec.map (CommRingCat.ofHom (wittTwoToField p F)))) →
+      (∃ (X₁ : AlgebraicGeometry.Scheme.{u}) (f₁ : X₁ ⟶ AlgebraicGeometry.Spec (.of (TruncatedWittVector p 2 F))) (j : X₀ ⟶ X₁),
+        AlgebraicGeometry.IsProper f₁ ∧ AlgebraicGeometry.Smooth f₁ ∧
+          IsPullback j f₀ f₁ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (wittTwoToField p F)))) →
       ∀ n : ℕ, ∑ i ∈ Finset.range (n + 1), Module.finrank F
           (cohomologyOverField F f₀ (Scheme.Hom.relativeDifferentialForms f₀ (i : ℤ)) (n - i)) =
-        Module.finrank F ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of F)).inv.hom).obj
+        Module.finrank F ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of F)).inv.hom).obj
           (Scheme.Hom.deRhamCohomologyBaseModule f₀ (n : ℤ))))
     (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1), Module.finrank k
         (cohomologyOverField k f (Scheme.Hom.relativeDifferentialForms f (i : ℤ)) (n - i)) =
-      Module.finrank k ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of k)).inv.hom).obj
+      Module.finrank k ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).obj
         (Scheme.Hom.deRhamCohomologyBaseModule f (n : ℤ))) := by
   -- step 1: the model over a finitely generated `ℤ`-algebra
   obtain ⟨R, _, φ, Y, h, q', hft, hinj, hpr, hsm, hpb⟩ :=
@@ -140,17 +142,17 @@ theorem sum_hodgeNumbers_eq_deRhamBetti_of_charZero (k : Type u) [Field k] [Char
   have : CharZero R := φ.charZero
   have : Algebra.FinitePresentation ℤ R := Algebra.FinitePresentation.of_finiteType.mp hft
   let η : PrimeSpectrum R := ⟨⊥, Ideal.isPrime_bot⟩
-  let pt : Spec (.of k) := ⟨⊥, Ideal.isPrime_bot⟩
-  have hη : (Spec.map (CommRingCat.ofHom φ)).base pt = η :=
+  let pt : AlgebraicGeometry.Spec (.of k) := ⟨⊥, Ideal.isPrime_bot⟩
+  have hη : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)).base pt = η :=
     base_generic_point_eq φ η ((RingHom.injective_iff_ker_eq_bot φ).mp hinj)
   have hspec : ∀ x : PrimeSpectrum R, η ⤳ x := fun x =>
     (PrimeSpectrum.le_iff_specializes η x).mp bot_le
   -- step 2: the Betti functions and the open set where they take their generic values
-  let βH : ℕ → Spec (.of R) → ℕ := fun i =>
-    DerivedFibreBetti.derivedFiberBetti (Spec (.of R)) (hodgeDirectImage h i)
+  let βH : ℕ → AlgebraicGeometry.Spec (.of R) → ℕ := fun i =>
+    DerivedFibreBetti.derivedFiberBetti (AlgebraicGeometry.Spec (.of R)) (hodgeDirectImage h i)
       (isPseudoCoherent_hodgeDirectImage h i) ((n - i : ℕ) : ℤ)
-  let βD : Spec (.of R) → ℕ :=
-    DerivedFibreBetti.derivedFiberBetti (Spec (.of R)) (derivedDeRhamDirectImageUnbounded h)
+  let βD : AlgebraicGeometry.Spec (.of R) → ℕ :=
+    DerivedFibreBetti.derivedFiberBetti (AlgebraicGeometry.Spec (.of R)) (derivedDeRhamDirectImageUnbounded h)
       (isPseudoCoherent_derivedDeRhamDirectImageUnbounded h) (n : ℤ)
   have hβH : ∀ i, UpperSemicontinuous (βH i) := fun i =>
     DerivedFibreBetti.upperSemicontinuous_derivedFiberBetti _ _ _ _
@@ -165,26 +167,26 @@ theorem sum_hodgeNumbers_eq_deRhamBetti_of_charZero (k : Type u) [Field k] [Char
     ⟨⟨mem_smoothLocus_int_bot R, show βD η ≤ βD η from le_rfl⟩,
       Set.mem_iInter₂.mpr fun i _ => show βH i η ≤ βH i η from le_rfl⟩
   -- step 3: a closed point with finite residue field of large characteristic
-  have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace h
+  have : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace h
   obtain ⟨N, hN⟩ := exists_isZero_relativeDifferentialForms h
   obtain ⟨s, hsU, hsmax, hsfin, hsN⟩ := exists_isMaximal_finite_lt_ringChar R hUo ⟨η, hηU⟩ N
   set κ := s.asIdeal.ResidueField
   set p := ringChar κ
   have : Fact p.Prime := ⟨(CharP.char_is_prime_or_zero κ p).resolve_right (by omega)⟩
   -- the fibre at `s`
-  let gs : Spec (.of κ) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom (algebraMap R κ))
+  let gs : AlgebraicGeometry.Spec (.of κ) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R κ))
   have hsq : IsPullback (pullback.fst h gs) (pullback.snd h gs) h gs :=
     IsPullback.of_hasPullback h gs
-  let ps : Spec (.of κ) := ⟨⊥, Ideal.isPrime_bot⟩
+  let ps : AlgebraicGeometry.Spec (.of κ) := ⟨⊥, Ideal.isPrime_bot⟩
   have hs : gs.base ps = s :=
     base_generic_point_eq (algebraMap R κ) s (Ideal.ker_algebraMap_residueField _)
   -- step 4: the lift over `W₂(κ)`
   obtain ⟨ψ, hψ⟩ := exists_wittTwo_lift R hsU.1.1 p
-  let gW : Spec (.of (TruncatedWittVector p 2 κ)) ⟶ Spec (.of R) := Spec.map (CommRingCat.ofHom ψ)
-  let πs : Spec (.of κ) ⟶ Spec (.of (TruncatedWittVector p 2 κ)) :=
-    Spec.map (CommRingCat.ofHom (wittTwoToField p κ))
+  let gW : AlgebraicGeometry.Spec (.of (TruncatedWittVector p 2 κ)) ⟶ AlgebraicGeometry.Spec (.of R) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom ψ)
+  let πs : AlgebraicGeometry.Spec (.of κ) ⟶ AlgebraicGeometry.Spec (.of (TruncatedWittVector p 2 κ)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (wittTwoToField p κ))
   have hcomp : πs ≫ gW = gs := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hψ]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, hψ]
   have hW : IsPullback (pullback.fst h gW) (pullback.snd h gW) h gW :=
     IsPullback.of_hasPullback h gW
   have hcond : pullback.fst h gs ≫ h = (pullback.snd h gs ≫ πs) ≫ gW := by
@@ -200,15 +202,15 @@ theorem sum_hodgeNumbers_eq_deRhamBetti_of_charZero (k : Type u) [Field k] [Char
   have hfib := hDI p κ _ (pullback.snd h gs) hΩ
     ⟨_, pullback.snd h gW, _, inferInstance, inferInstance, hlift⟩ n
   -- comparison of the two fibres
-  have hηs : ∀ {β : Spec (.of R) → ℕ}, UpperSemicontinuous β → β s ≤ β η → β s = β η :=
+  have hηs : ∀ {β : AlgebraicGeometry.Spec (.of R) → ℕ}, UpperSemicontinuous β → β s ≤ β η → β s = β η :=
     fun hβ hle => eq_of_le_of_specializes hβ (hspec s) hle
   have hD : βD η = Module.finrank k
-      ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of k)).inv.hom).obj
+      ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).obj
         (Scheme.Hom.deRhamCohomologyBaseModule f (n : ℤ))) := by
     rw [← hη]
     exact derivedFiberBetti_deRhamDirectImage h k hpb n pt
   have hDs : βD s = Module.finrank κ
-      ((ModuleCat.restrictScalars (Scheme.ΓSpecIso (.of κ)).inv.hom).obj
+      ((ModuleCat.restrictScalars (AlgebraicGeometry.Scheme.ΓSpecIso (.of κ)).inv.hom).obj
         (Scheme.Hom.deRhamCohomologyBaseModule (pullback.snd h gs) (n : ℤ))) := by
     exact (congrArg βD hs).symm.trans (derivedFiberBetti_deRhamDirectImage h κ hsq n ps)
   have hH : ∀ i, βH i η = Module.finrank k
@@ -228,3 +230,4 @@ theorem sum_hodgeNumbers_eq_deRhamBetti_of_charZero (k : Type u) [Field k] [Char
 end
 
 end AlgebraicGeometry.HodgeSpreadingOut
+end Stacks

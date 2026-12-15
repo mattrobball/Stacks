@@ -37,7 +37,8 @@ lemmas for integral closures used by the weak-solution criteria.
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 open nonZeroDivisors
 open WithZero
 
@@ -49,6 +50,7 @@ attribute [local instance] Ideal.Quotient.field
 universe uA uB uC uK uL uM uK₁
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 private theorem artinSchreier_sum_pow {R : Type*} [CommRing R]
     (p : ℕ) [Fact p.Prime] [CharP R p] (x : R) (r : ℕ) :
@@ -589,3 +591,4 @@ private theorem ramificationIdx_localization_atPrime
   rw [Ideal.ramificationIdx_tower (R := R) q m, Ideal.ramificationIdx_eq_one m S, mul_one]
 
 end IsDiscreteValuationRing
+end Stacks

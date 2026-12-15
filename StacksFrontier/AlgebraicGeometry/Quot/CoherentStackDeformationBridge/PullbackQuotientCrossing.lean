@@ -38,9 +38,10 @@ comparison of Stacks 03LU enter through `HEq`, so that the given terms keep thei
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
@@ -56,8 +57,9 @@ attribute [local instance 10000]
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The quotient square of a map of extensions along `a ≫ b = k`, with the quotients as
 variables**: for extensions `E₁`, `E₂` of objects `Q₁`, `Q₂` equal to `k_*M`, `a_*M`, a map
@@ -73,7 +75,7 @@ theorem g_comp_eq_comp_map_g_of_heq_restrictIso_inv {X₀ X₂ X₁ : AlgebraicS
       (smallEtaleRingedTopos B S hS X₁).O)}
     {K₂ Q₂ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS X₂).O)}
-    (E₁ : Abelian.YonedaExtension Q₁ K₁ 0) (E₂ : Abelian.YonedaExtension Q₂ K₂ 0)
+    (E₁ : CategoryTheory.Abelian.YonedaExtension Q₁ K₁ 0) (E₂ : CategoryTheory.Abelian.YonedaExtension Q₂ K₂ 0)
     (hQ₁ : (structureRestrict (smallEtaleRingedToposHom B S hS k)).obj
         ((thickenedModulesFunctor (smallEtaleRingedToposHom B S hS k)).obj M) = Q₁)
     (hQ₂ : (structureRestrict (smallEtaleRingedToposHom B S hS a)).obj
@@ -100,10 +102,11 @@ theorem g_comp_eq_comp_map_g_of_heq_restrictIso_inv {X₀ X₂ X₁ : AlgebraicS
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} {ξ : CoherentObject D} {T' T'₂ : SchemesOver D.Y}
   {h : ξ.T ⟶ T'} {h₂ : ξ.T ⟶ T'₂}
   (hh : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h.left))
@@ -141,3 +144,4 @@ theorem thickeningLiftExtension_g_comp_pullbackQuotientMap_eq_j (L : D.Thickenin
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

@@ -32,15 +32,17 @@ over those quantifiers.
 * [Stacks Project, Tag 04G4](https://stacks.math.columbia.edu/tag/04G4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
 
 /-- **Stacks 04G4.** A transformation of set-valued functors on the big fppf site is
@@ -56,3 +58,4 @@ public theorem formallyEtale_iff_formallySmooth_and_formallyUnramified (a : F �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -87,14 +87,16 @@ transparency.
 * [The Stacks Project, Lemma 20.49.2 (08CN)](https://stacks.math.columbia.edu/tag/08CN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.ObjectProperty TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.ObjectProperty _root_.TopologicalSpace
 open AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -105,11 +107,11 @@ instance affineTildeQuasicoherent_additive (R : CommRingCat.{u}) :
     (affineTildeQuasicoherent R).Additive :=
   have _h : (affineTildeQuasicoherent R ⋙ ObjectProperty.ι
       (DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf))).Additive :=
-    inferInstanceAs ((tilde.functor R).mapDerivedCategory).Additive
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf))).Additive :=
+    inferInstanceAs ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory).Additive
   Functor.additive_of_comp_faithful (affineTildeQuasicoherent R)
     (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
-      (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)))
+      (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)))
 
 /-- **Stacks 09M1 on an affine scheme.** Let `R` be a ring and let `L` be an object of
 `D_QCoh(𝒪_{Spec R})`. Then `L` is a compact object of `D_QCoh(𝒪_{Spec R})` if and only if it is a
@@ -122,26 +124,26 @@ Writing `L = M̃` for an object `M` of `D(R)`, compactness of `L` is compactness
 [Stacks, Tag 08EB]. -/
 @[stacks 09M1 "the affine case, both directions"]
 theorem isCompactObject_iff_isPerfect_spec (R : CommRingCat.{u})
-    (L : QuasicoherentDerivedCategory (Spec R)) :
-    IsCompactObject.{u} L ↔
-      Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (Spec R).toRingedSpace) L.obj := by
+    (L : QuasicoherentDerivedCategory (AlgebraicGeometry.Spec R)) :
+    CategoryTheory.IsCompactObject.{u} L ↔
+      Stacks.Cohomology.PerfectComplexes.IsPerfect (X := (AlgebraicGeometry.Spec R).toRingedSpace) L.obj := by
   let e := (affineTildeQuasicoherent R).asEquivalence
   let M := e.inverse.obj L
   have hLe : (affineTildeQuasicoherent R).obj M ≅ L := e.counitIso.app L
-  have hLobj : (tilde.functor R).mapDerivedCategory.obj M ≅ L.obj :=
+  have hLobj : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅ L.obj :=
     (ObjectProperty.ι _).mapIso hLe
   exact ⟨fun hL => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (Spec R).toRingedSpace) hLobj
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) hLobj
       ((isPerfect_tilde_iff M).2
         ((StacksDraft.Perfect.isPerfect_iff_isCompactObject M).2
-          ((isCompactObject_iff_isCompactObject_obj (affineTildeQuasicoherent R) M).2
-            (isCompactObject_of_iso hLe hL)))),
-    fun hL => isCompactObject_of_iso hLe.symm
-      ((isCompactObject_iff_isCompactObject_obj (affineTildeQuasicoherent R) M).1
+          ((CategoryTheory.isCompactObject_iff_isCompactObject_obj (affineTildeQuasicoherent R) M).2
+            (CategoryTheory.isCompactObject_of_iso hLe hL)))),
+    fun hL => CategoryTheory.isCompactObject_of_iso hLe.symm
+      ((CategoryTheory.isCompactObject_iff_isCompactObject_obj (affineTildeQuasicoherent R) M).1
         ((StacksDraft.Perfect.isPerfect_iff_isCompactObject M).1
           ((isPerfect_tilde_iff M).1
             (Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-              (X := (Spec R).toRingedSpace) hLobj.symm hL))))⟩
+              (X := (AlgebraicGeometry.Spec R).toRingedSpace) hLobj.symm hL))))⟩
 
 /-- **Stacks 09M1, the implication from compactness to perfectness.** Let `X` be a scheme and let
 `K` be an object of `D_QCoh(𝒪_X)`. Suppose every point of `X` has an open neighbourhood `U` on
@@ -158,16 +160,16 @@ sums) together with Tag 06Z0, is a hypothesis: that deduction is not carried out
 is proved in this repository, as Stacks.Duality.DerivedPushforward.\
   preservesColimitsOfShape_discrete_qcqsQuasiCoherentDerivedPushforward,
 but only at HasDerivedCategory.standard"]
-theorem isPerfect_of_isCompactObject (X : Scheme.{u}) (K : QuasicoherentDerivedCategory X)
+theorem isPerfect_of_isCompactObject (X : AlgebraicGeometry.Scheme.{u}) (K : QuasicoherentDerivedCategory X)
     (hloc : ∀ x : X.toRingedSpace.carrier,
       ∃ (U : Opens X.toRingedSpace.carrier) (_ : x ∈ U) (R : CommRingCat.{u})
-        (Φ : DerivedCategory (SheafOfModules.{u} (Spec R).ringCatSheaf) ⥤
+        (Φ : DerivedCategory (SheafOfModules.{u} (AlgebraicGeometry.Spec R).ringCatSheaf) ⥤
           DerivedCategory (StrictlyPerfect.OXMod.{u, u, u}
             (X.toRingedSpace.restrict U.isOpenEmbedding)))
-        (L : QuasicoherentDerivedCategory (Spec R)),
-        IsCompactObject.{u} L ∧
+        (L : QuasicoherentDerivedCategory (AlgebraicGeometry.Spec R)),
+        CategoryTheory.IsCompactObject.{u} L ∧
           (∀ N, Stacks.Cohomology.PerfectComplexes.IsPerfect
-              (X := (Spec R).toRingedSpace) N →
+              (X := (AlgebraicGeometry.Spec R).toRingedSpace) N →
             Stacks.Cohomology.PerfectComplexes.IsPerfect
               (X := X.toRingedSpace.restrict U.isOpenEmbedding) (Φ.obj N)) ∧
           Nonempty (Φ.obj L.obj ≅
@@ -183,3 +185,4 @@ theorem isPerfect_of_isCompactObject (X : Scheme.{u}) (K : QuasicoherentDerivedC
 end AlgebraicGeometry
 
 end
+end Stacks

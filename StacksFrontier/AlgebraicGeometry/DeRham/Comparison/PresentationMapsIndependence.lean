@@ -125,8 +125,8 @@ end Generic
 section Surjective
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {m n : ℕ}
-  {T : Algebra.Presentation A B (Fin m) (Fin m)} [T.IsRelativeGlobalCompleteIntersection]
-  {P : Algebra.Presentation A B (Fin n) (Fin n)} [P.IsRelativeGlobalCompleteIntersection]
+  {T : Algebra.Presentation A B (Fin m) (Fin m)} [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection T)]
+  {P : Algebra.Presentation A B (Fin n) (Fin n)} [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
   (Φ : T.toExtension.Hom P.toExtension)
 
 variable (A B) in
@@ -160,13 +160,13 @@ noncomputable def polynomialFormsMap :
   map_add' := map_add _
   map_smul' b x := map_smulₛₗ (polynomialFormsMapₛₗ T P Φ) b x
 
-omit [T.IsRelativeGlobalCompleteIntersection] [P.IsRelativeGlobalCompleteIntersection] in
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection T)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] in
 /-- `polynomialFormsMap` is `polynomialFormsMapₛₗ` along the identity of `B`. -/
 theorem polynomialFormsMap_apply (x : B ⊗[T.toExtension.Ring] Ω[T.toExtension.Ring⁄ℤ]) :
     polynomialFormsMap Φ x = polynomialFormsMapₛₗ T P Φ x :=
   rfl
 
-omit [T.IsRelativeGlobalCompleteIntersection] [P.IsRelativeGlobalCompleteIntersection] in
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection T)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] in
 /-- A surjective morphism of presentations of `B` over `A` induces a surjection of conormal
 modules. -/
 theorem surjective_cotangentMap (hΦ : Function.Surjective Φ.toRingHom) :
@@ -182,7 +182,7 @@ theorem surjective_cotangentMap (hΦ : Function.Surjective Φ.toRingHom) :
   have h := Φ.algebraMap_toRingHom x
   rwa [hx, map_zero, Algebra.algebraMap_self_apply, eq_comm] at h
 
-omit [T.IsRelativeGlobalCompleteIntersection] [P.IsRelativeGlobalCompleteIntersection] in
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection T)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] in
 /-- A surjective morphism of presentations of `B` over `A` induces a surjection of cotangent
 spaces. -/
 theorem surjective_cotangentSpaceMap (hΦ : Function.Surjective Φ.toRingHom) :
@@ -213,7 +213,7 @@ noncomputable abbrev nlHom : TwoTermComplex.Hom T.toExtension.cotangentComplex
     P.toExtension.cotangentComplex :=
   (NaiveCotangent.nlExtensionMap Φ).toHom
 
-omit [T.IsRelativeGlobalCompleteIntersection] [P.IsRelativeGlobalCompleteIntersection]
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection T)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
   [Algebra.Syntomic A B] in
 /-- A surjective morphism of presentations is degreewise surjective on naive cotangent
 complexes. -/
@@ -221,7 +221,7 @@ theorem isDegreewiseSurjective_nlHom (hΦ : Function.Surjective Φ.toRingHom) :
     (nlHom Φ).IsDegreewiseSurjective :=
   ⟨surjective_cotangentMap Φ hΦ, surjective_cotangentSpaceMap Φ hΦ⟩
 
-omit [T.IsRelativeGlobalCompleteIntersection] [P.IsRelativeGlobalCompleteIntersection]
+omit [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection T)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)]
   [Algebra.Syntomic A B] in
 /-- A morphism of presentations of `B` over `A` is a quasi-isomorphism of naive cotangent
 complexes. -/
@@ -338,8 +338,8 @@ theorem joinPresentation_val (k : Fin (m + n)) :
 
 /-- The common refinement of a square relative global complete intersection presentation is a
 square relative global complete intersection presentation. -/
-instance [P.IsRelativeGlobalCompleteIntersection] :
-    (joinPresentation P Q).IsRelativeGlobalCompleteIntersection :=
+instance [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] :
+    (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection (joinPresentation P Q)) :=
   haveI : Algebra.QuasiFinite A B := Algebra.QuasiFinite.of_square_presentation
     (P := P) inferInstance rfl
   Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_quasiFinite _ rfl
@@ -375,7 +375,7 @@ theorem surjective_joinHomRight :
   aeval_surjective_of_X_mem_range _ fun j =>
     ⟨finSumFinEquiv (Sum.inl j), by simp [joinHomRight]⟩
 
-variable [P.IsRelativeGlobalCompleteIntersection] [Q.IsRelativeGlobalCompleteIntersection]
+variable [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection P)] [(Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q)]
   [Algebra.Syntomic A B]
 
 /-- **The maps of Remark 0FL9 with values in `det(NL_{B/A})` do not depend on the

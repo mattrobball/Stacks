@@ -43,22 +43,24 @@ concern the objects of `𝒳`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section CartesianHom
 
 universe u v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v'} [Category.{w'} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v'} [Category.{w'} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   [EssentiallySmall.{u} 𝒳]
 
 /-- Locally on a slice object `V`, every arrow of a covering sieve factors through an affine
 object over `V`. -/
 private theorem exists_sieve_over_factor_affine {𝒴 : Type v'} [Category.{w'} 𝒴]
-    [EssentiallySmall.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids) {z : 𝒴}
+    [EssentiallySmall.{u} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) {z : 𝒴}
     (V : Over z) :
     ∃ T : Sieve V, T ∈ (associatedTopology B S hS q B.topology).over z V ∧
       ∀ ⦃W : Over z⦄ (g : W ⟶ V), T.arrows g →
@@ -73,7 +75,7 @@ private theorem exists_sieve_over_factor_affine {𝒴 : Type v'} [Category.{w'} 
 /-- Restricting a finite combination of the restrictions of sections along `h` along `f` restricts
 the coefficients along `f` and the sections along `f ≫ h`. -/
 private theorem map_sum_smul_restrict {𝒴 : Type v'} [Category.{w'} 𝒴] [EssentiallySmall.{u} 𝒴]
-    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : q.IsFiberedInGroupoids)
+    (q : 𝒴 ⥤ BigFppfOver B S hS) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq B.topology le_rfl))
     {a b z : 𝒴} (f : a ⟶ b) (h : b ⟶ z) (k : a ⟶ z) (hk : f ≫ h = k)
     (c : M.val.obj (op z) →₀ fibredSectionRing B S hS q b) :
@@ -91,14 +93,14 @@ affine objects, locally on the slice.** -/
 theorem hgen_over_of_isCartesianBetweenAffines
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hM : IsCartesianBetweenAffines hp M) {z : 𝒳}
-    (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hz : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
     (V : Over z) (x : (M.over z).val.obj (op V)) :
     ∃ T : Sieve V, T ∈ (associatedTopology B S hS p B.topology).over z V ∧
       ∀ ⦃W : Over z⦄ (g : W ⟶ V), T.arrows g →
         ∃ c : M.val.obj (op z) →₀
             (((ringStructureSheafCore B S hS p hp B.topology le_rfl).over z).obj.obj (op W)),
           (c.sum fun i r ↦ r • (show (M.over z).val.obj (op W) from
-            (M.over z).val.map ((Over.isTerminalMkId z).from W).op i)) =
+            (M.over z).val.map ((CategoryTheory.Over.isTerminalMkId z).from W).op i)) =
             (M.over z).val.map g.op x := by
   classical
   let := fibredSectionsModule hp M z
@@ -129,12 +131,12 @@ relations, locally on the slice**, for a module cartesian between affine objects
 theorem hrel_over_of_isCartesianBetweenAffines
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp B.topology le_rfl))
     (hM : IsCartesianBetweenAffines hp M) {z : 𝒳}
-    (hz : IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
+    (hz : AlgebraicGeometry.IsAffine ((p ⋙ BigFppfOver.toScheme B S hS).obj z))
     (V : Over z)
     (c : M.val.obj (op z) →₀
       (((ringStructureSheafCore B S hS p hp B.topology le_rfl).over z).obj.obj (op V)))
     (hc0 : (c.sum fun i r ↦ r • (show (M.over z).val.obj (op V) from
-      (M.over z).val.map ((Over.isTerminalMkId z).from V).op i)) = 0) :
+      (M.over z).val.map ((CategoryTheory.Over.isTerminalMkId z).from V).op i)) = 0) :
     letI := fibredSectionsModule hp M z
     ∃ T : Sieve V, T ∈ (associatedTopology B S hS p B.topology).over z V ∧
       ∀ ⦃W : Over z⦄ (g : W ⟶ V), T.arrows g →
@@ -144,7 +146,7 @@ theorem hrel_over_of_isCartesianBetweenAffines
             g.op).hom (map_zero _) =
           d.sum fun k r ↦ r • k.val.mapRange
             (((ringStructureSheafCore B S hS p hp B.topology le_rfl).over z).obj.map
-              ((Over.isTerminalMkId z).from W).op).hom (map_zero _) := by
+              ((CategoryTheory.Over.isTerminalMkId z).from W).op).hom (map_zero _) := by
   classical
   let := fibredSectionsModule hp M z
   let := fibredSectionsModule hp M V.left
@@ -188,10 +190,11 @@ end CartesianHom
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w v₀ w₀
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- The internal Hom `𝓗om_{𝒪_𝒳}(ℱ, 𝒢)` of Stacks 03EM on the fppf site of `𝒳`, at the universe
@@ -222,7 +225,7 @@ abbrev chartObject (V : Space.SmallEtale B S hS U) :
 theorem representingMap_objectMorphism_chartObject (V : Space.SmallEtale B S hS U) :
     representingMap B S hS (schemeFibredCategory B S hS V.obj.left)
       (algebraicSpaceStack.{u, w} B S hS U hU).val
-      (yoneda.obj V.obj.left) U (PresheafOfCategories.sliceElementsEquivalenceOver V.obj.left)
+      (yoneda.obj V.obj.left) U (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V.obj.left)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (objectMorphism B S hS (algebraicSpaceStack.{u, w} B S hS U hU).val
         (Functor.Fiber.mk (a := chartObject.{u, w} B S hS U hU V) rfl)) = V.obj.hom := by
@@ -231,22 +234,22 @@ theorem representingMap_objectMorphism_chartObject (V : Space.SmallEtale B S hS 
     (schemeFibredCategory B S hS V.obj.left).property.isFibered
   have : (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p.IsFibered :=
     (algebraicSpaceStack.{u, w} B S hS U hU).val.property.isFibered
-  exact (congrArg (PresheafOfCategories.discreteFiberEquiv U V.obj.left)
-    ((PresheafOfCategories.isDiscrete_fiber_discreteProjection U V.obj.left).eq_of_hom
-      ((Functor.TwoYoneda.liftBasedEvaluationIso
+  exact (congrArg (CategoryTheory.PresheafOfCategories.discreteFiberEquiv U V.obj.left)
+    ((CategoryTheory.PresheafOfCategories.isDiscrete_fiber_discreteProjection U V.obj.left).eq_of_hom
+      ((CategoryTheory.Functor.TwoYoneda.liftBasedEvaluationIso
         (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p
         (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids V.obj.left
         (Functor.Fiber.mk (a := chartObject.{u, w} B S hS U hU V) rfl)).symm ≪≫
-        (Functor.exists_iso_of_isoClassMk_eq
-          ((Functor.isoClassMap_app_isoClassMk _ _).symm.trans
+        (CategoryTheory.Functor.exists_iso_of_isoClassMk_eq
+          ((CategoryTheory.Functor.isoClassMap_app_isoClassMk _ _).symm.trans
             (morphismSpaceEquiv_map.{u, u + 1} B S hS (schemeFibredCategory B S hS V.obj.left)
               (algebraicSpaceStack.{u, w} B S hS U hU).val (yoneda.obj V.obj.left) U
-              (PresheafOfCategories.sliceElementsEquivalenceOver V.obj.left)
+              (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V.obj.left)
               (StacksRepresentableCFG.EquivalenceOver.refl _)
-              ⟨CatFiberedInGroupoids.homFunctor (objectMorphism B S hS
+              ⟨CategoryTheory.CatFiberedInGroupoids.homFunctor (objectMorphism B S hS
                   (algebraicSpaceStack.{u, w} B S hS U hU).val
                   (Functor.Fiber.mk (a := chartObject.{u, w} B S hS U hU V) rfl)),
-                CatFiberedInGroupoids.homFunctor_comp_p _⟩ V.obj.left (𝟙 _)))).some).hom)).symm
+                CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p _⟩ V.obj.left (𝟙 _)))).some).hom)).symm
 
 /-- The object of the algebraic stack of `U` attached to an étale chart of `U` is flat. -/
 theorem flatObject_chartObject (V : Space.SmallEtale B S hS U) :
@@ -259,7 +262,7 @@ theorem flatObject_chartObject (V : Space.SmallEtale B S hS U) :
     (algebraicSpaceStack.{u, w} B S hS U hU).property
     (yoneda.obj V.obj.left) U
     (isAlgebraicSpace_yoneda B S hS V.obj.left) hU
-    (PresheafOfCategories.sliceElementsEquivalenceOver V.obj.left)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V.obj.left)
     (StacksRepresentableCFG.EquivalenceOver.refl _) _).2 ?_
   exact cast (congrArg (fun φ => Space.IsFlat B S hS φ)
     (representingMap_objectMorphism_chartObject.{u, w} B S hS U hU V).symm)
@@ -269,7 +272,7 @@ theorem flatObject_chartObject (V : Space.SmallEtale B S hS U) :
 theorem flatObject_map_chartObject (hf : AlgebraicStacks.IsFlat B S hS f)
     (V : Space.SmallEtale B S hS U) :
     flatObject B S hS 𝒳.val
-      ((CatFiberedInGroupoids.homFunctor f.hom).obj (chartObject.{u, w} B S hS U hU V)) :=
+      ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj (chartObject.{u, w} B S hS U hU V)) :=
   flatObject_map B S hS f hf ⟨_, flatObject_chartObject.{u, w} B S hS U hU V⟩
 
 /-- The functor `d : ℱ ↦ f^*ℱ|_{U_étale}` of Stacks 0GQS on modules on the big fppf site of `𝒳`:
@@ -285,7 +288,7 @@ def spaceChartRestrictionFunctor :
       (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
       𝒳.val.isFiberedInGroupoids
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
       (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)).map
       (⟨φ.val⟩ : FibredSite.restrictSiteModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .etale M ⟶ FibredSite.restrictSiteModules B S hS 𝒳.val.val.p
@@ -299,13 +302,13 @@ theorem spaceChartRestrictionFunctor_map_val_app {M N : _root_.SheafOfModules.{u
     (ambientRingStructureSheaf B S hS 𝒳)} (φ : M ⟶ N) (V : Space.SmallEtale B S hS U)
     (x : (spaceChartRestriction B S hS 𝒳 U hU f M).val.obj (op V)) :
     ((spaceChartRestrictionFunctor B S hS 𝒳 U hU f).map φ).val.app (op V) x =
-      φ.val.app (op ((CatFiberedInGroupoids.homFunctor f.hom).obj
+      φ.val.app (op ((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).obj
         (chartObject.{u, w} B S hS U hU V))) x :=
   rfl
 
 /-- A morphism of presheaves of modules which is an isomorphism on every group of sections is an
 isomorphism. -/
-theorem _root_.PresheafOfModules.isIso_of_isIso_app {C : Type*} [Category C]
+theorem _root_.Stacks.PresheafOfModules.isIso_of_isIso_app {C : Type*} [Category C]
     {R : Cᵒᵖ ⥤ RingCat.{v₀}} {P Q : PresheafOfModules.{w₀} R} (φ : P ⟶ Q)
     (h : ∀ X, IsIso (φ.app X)) : IsIso φ := by
   have : φ = (PresheafOfModules.isoMk (fun X ↦ asIso (φ.app X))
@@ -341,19 +344,19 @@ theorem isIso_spaceChartRestrictionFunctor_map_coheratorCounit
 abbrev chartFunctor : Space.SmallEtale B S hS U ⥤ 𝒳.val.val.obj :=
   Space.etaleChartToFibred (U := ⟨U, hU⟩) B S hS
     (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (CatFiberedInGroupoids.homFunctor f.hom)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
 
 /-- The structure map `𝒪_U ⟶ u^*𝒪_𝒳` of the restriction `d`, on underlying presheaves of rings. -/
 def chartRingHom :
-    _root_.Oforget (Space.smallEtaleRingedSite B S hS U hU).O.obj ⟶
-      (chartFunctor B S hS 𝒳 U hU f).op ⋙ _root_.Oforget
+    Oforget (Space.smallEtaleRingedSite B S hS U hU).O.obj ⟶
+      (chartFunctor B S hS 𝒳 U hU f).op ⋙ Oforget
         (FibredSite.ringedSite B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).O.obj :=
   (Space.etaleChartStructureHom (U := ⟨U, hU⟩) B S hS
       (algebraicSpaceStack.{u, w} B S hS U hU).val.val.p 𝒳.val.val.p
       (algebraicSpaceStack.{u, w} B S hS U hU).val.isFiberedInGroupoids
       𝒳.val.isFiberedInGroupoids
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (CatFiberedInGroupoids.homFunctor f.hom)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom)
       (BigFppfOver.isFibredOneMorphism_homFunctor B S hS f.hom)).hom
 
 /-- The ringed fppf site of `𝒳`. -/
@@ -361,3 +364,4 @@ abbrev fppfRingedSite : RingedSite.{u + 1, u, u} :=
   FibredSite.ringedSite B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

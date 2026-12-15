@@ -73,16 +73,18 @@ type.
 * [Stacks Project, Tag 0GQV](https://stacks.math.columbia.edu/tag/0GQV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.ColimitsOfCohomology
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0218 in the big fppf category over `S`.** A covering sieve of the big étale topology
 localized at `S` at an object `U` whose underlying scheme is affine is refined by a selected étale
@@ -102,7 +104,7 @@ theorem BigFppfOver.exists_finite_affine_etaleCovering_refinement
       etaleCovering B ⟨(BigFppfOver.forget B S hS).obj U,
         E.map (BigFppfOver.forget B S hS)⟩ ∧ E.presieve₀ ≤ R.arrows := by
   rw [GrothendieckTopology.mem_over_iff] at hR
-  have hXaff : IsAffine (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) := hU
+  have hXaff : AlgebraicGeometry.IsAffine (B.inclusion.obj ((BigFppfOver.forget B S hS).obj U)) := hU
   obtain ⟨E, hE, hfin, haff, hle⟩ :=
     exists_finite_affine_etaleCovering_le_of_mem_etaleTopology B hXaff hR
   refine ⟨⟨E.I₀, fun i => Over.mk (E.f i ≫ U.hom), fun i => Over.homMk (E.f i) rfl⟩,
@@ -112,7 +114,7 @@ theorem BigFppfOver.exists_finite_affine_etaleCovering_refinement
 
 namespace Stack
 
-variable (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
 
 /-- The class of covering families of the big fppf category over `S` which are finite with affine
 sources and are selected *étale* covering families — asked only of the families whose target is
@@ -193,9 +195,9 @@ theorem hasFiniteCoverRefinementsFrom_etaleTopology
     exact ⟨a, h⟩
   have hup : Sieve.ofArrows E.X E.f ∈
       associatedTopology B S hS 𝒳.val.p (etaleTopology B) x := by
-    rw [associatedTopology, Functor.inheritedTopology_eq]
+    rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
-      ⟨fun _ q _ => Functor.IsFiberedInGroupoids.isStronglyCartesian
+      ⟨fun _ q _ => CategoryTheory.Functor.IsFiberedInGroupoids.isStronglyCartesian
         𝒳.isFiberedInGroupoids q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
     have hBcover : Sieve.ofArrows (fun i => 𝒳.val.p.obj (E.X i))
@@ -219,3 +221,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -19,9 +19,11 @@ universe-polymorphic, `Module.FaithfullyFlat.trans` being so.
 * `RingHom.FaithfullyFlat.comp`
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom.FaithfullyFlat
+open scoped _root_.RingHom _root_.RingHom.FaithfullyFlat
 
 /-- A composite of faithfully flat ring homomorphisms is faithfully flat. -/
 @[ega "0 6.6.4"]
@@ -34,3 +36,4 @@ theorem comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] {f : R →+*
 end RingHom.FaithfullyFlat
 
 end
+end Stacks

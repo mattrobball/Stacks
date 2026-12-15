@@ -20,15 +20,17 @@ because `W_V = W ×_{W'} W'_Y` and so on.
 * `AlgebraicGeometry.Space.PushoutModules.isMilnorCube_chart`: the cube.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.PushoutModules
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) [HasPushout i f]
     {V' : AlgebraicSpaces B S hS} (g : V' ⟶ pushout i f)
     (hi : IsThickeningHom B S hS i) (hf : IsAffineHom B S hS f.hom)
@@ -110,7 +112,7 @@ abbrev cubeCommonDiagram :=
 /-! ### The three faces through `Γ(W') ⟶ Γ(W)` -/
 
 /-- For affine charts, `Γ(W_V)` is the pushout of `Γ(W) ⟵ Γ(W') ⟶ Γ(W'_Y)`. -/
-theorem cube_pushD (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartScheme d.V)) :
+theorem cube_pushD (hW : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hWy : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     IsPushout (CommRingCat.ofHom (chartDiagramRestrict B S hS g d))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS (pushout.inr i f) (rep_inr i f hi hf) d.V))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS (targetRestriction i f g)
@@ -120,7 +122,7 @@ theorem cube_pushD (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartSchem
     (isAffine_smallBaseChange_obj B S hS _ _ (isAffineHom_pushout_inr i f hi hf) d.V hWy)
 
 /-- For affine charts, `Γ(W_{U'})` is the pushout of `Γ(W) ⟵ Γ(W') ⟶ Γ(W'_{X'})`. -/
-theorem cube_pushC' (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartScheme d.V)) :
+theorem cube_pushC' (hW : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hWy : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     IsPushout (CommRingCat.ofHom (chartDiagramRestrict B S hS g d))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS (pushout.inl i f) (rep_inl i f hi hf) d.V))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS (ambientRestriction i f g)
@@ -131,7 +133,7 @@ theorem cube_pushC' (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartSche
 
 /-- For affine charts, `Γ(W_U)` is the pushout of `Γ(W) ⟵ Γ(W') ⟶ Γ(W'_X)`, with the maps
 restricting along the composites over `X ⟶ X' ⟶ Y'` and `U ⟶ V ⟶ V'`. -/
-theorem cube_pushC_raw (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartScheme d.V)) :
+theorem cube_pushC_raw (hW : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hWy : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     IsPushout (CommRingCat.ofHom (chartDiagramRestrict B S hS g d))
       (CommRingCat.ofHom (baseChangeChartRestrict B S hS (i ≫ pushout.inl i f)
         (rep_i_inl i f hi hf) d.V))
@@ -178,7 +180,7 @@ theorem cube_top :
 
 /-- For affine charts, `Γ(W_U)` is the pushout of `Γ(W) ⟵ Γ(W') ⟶ Γ(W'_X)`, with the maps
 factored through `Γ(W'_Y)` and `Γ(W_V)`. -/
-theorem cube_pushC (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartScheme d.V)) :
+theorem cube_pushC (hW : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hWy : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     IsPushout (CommRingCat.ofHom (chartDiagramRestrict B S hS g d))
       (CommRingCat.ofHom ((cubeTB i f hi hf d.V).comp
         (baseChangeChartRestrict B S hS (pushout.inr i f) (rep_inr i f hi hf) d.V)))
@@ -372,25 +374,25 @@ end Sides
 
 include hi in
 /-- For an affine chart `W'`, the restriction `Γ(W'_{X'}) ⟶ Γ(W'_X)` is surjective. -/
-theorem cube_surj (hWy : IsAffine (chartScheme d.V)) :
+theorem cube_surj (hWy : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     Function.Surjective (cubeTA' i f hi hf d.V) := by
   have hci : AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (cubeIDiagram i f hi hf d.V).g) :=
     hi.isClosedImmersion.property ((rep_inl i f hi hf).fst d.V.obj.hom)
       ((rep_i_inl i f hi hf).fst d.V.obj.hom) (cubeIDiagram i f hi hf d.V).g
       (cube_isPullback_i i f hi hf d.V).flip
-  have haff : IsAffine (chartScheme ((smallBaseChange B S hS (pushout.inl i f)
+  have haff : AlgebraicGeometry.IsAffine (chartScheme ((smallBaseChange B S hS (pushout.inl i f)
       (rep_inl i f hi hf)).obj d.V)) :=
     isAffine_smallBaseChange_obj B S hS _ _ (isAffineHom_pushout_inl i f hi hf) d.V hWy
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
       ((SmallEtale.toOver B S hS X'.obj).obj (cubeIDiagram i f hi hf d.V).V)) := haff
   change Function.Surjective
     ((BigFppfOver.toScheme B S hS).map (cubeIDiagram i f hi hf d.V).g).appTop.hom
-  exact Scheme.Hom.app_surjective _ ⊤ (isAffineOpen_top _)
+  exact AlgebraicGeometry.Scheme.Hom.app_surjective _ ⊤ (AlgebraicGeometry.isAffineOpen_top _)
 
 /-- **The rings of functions over an affine chart diagram of `V' ⟶ Y'` form a cube for Milnor
 patching.** -/
-theorem isMilnorCube_chart (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (chartScheme d.V)) :
+theorem isMilnorCube_chart (hW : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hWy : AlgebraicGeometry.IsAffine (chartScheme d.V)) :
     Stacks.Pushout.IsMilnorCube
       (baseChangeChartRestrict B S hS (pushout.inr i f) (rep_inr i f hi hf) d.V)
       (baseChangeChartRestrict B S hS (pushout.inl i f) (rep_inl i f hi hf) d.V)
@@ -423,3 +425,4 @@ theorem isMilnorCube_chart (hW : IsAffine (chartScheme d.U)) (hWy : IsAffine (ch
 end AlgebraicGeometry.Space.PushoutModules
 
 end
+end Stacks

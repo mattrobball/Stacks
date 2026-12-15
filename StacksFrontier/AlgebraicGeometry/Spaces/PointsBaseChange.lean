@@ -68,15 +68,17 @@ passed explicitly with `@`.
 * [Stacks Project, Tag 03MH](https://stacks.math.columbia.edu/tag/03MH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {W X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -302,7 +304,7 @@ theorem surjective_pointsMap_pullback_fst_of_comp (f : X ⟶ Y) (g : Z ⟶ Y)
 is closed, tested after every represented base change, is stable under base change. -/
 private instance presheafIsClosedMapIsStableUnderBaseChange :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (topologically @IsClosedMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsClosedMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -310,7 +312,7 @@ private instance presheafIsClosedMapIsStableUnderBaseChange :
 is open, tested after every represented base change, is stable under base change. -/
 private instance presheafIsOpenMapIsStableUnderBaseChange :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).IsStableUnderBaseChange :=
   MorphismProperty.relative_isStableUnderBaseChange _
 
@@ -319,7 +321,7 @@ changes is a closed map of schemes is closed on the point sets of Tag 03BU. -/
 theorem isClosedMap_pointsMap_of_presheafIsClosedMap {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage
-      (topologically @IsClosedMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsClosedMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     @IsClosedMap _ _ (pointTopology B S hS F) (pointTopology B S hS G)
       (pointsMap B S hS F f) := by
@@ -338,7 +340,7 @@ changes is an open map of schemes is open on the point sets of Tag 03BU. -/
 theorem isOpenMap_pointsMap_of_presheafIsOpenMap {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     @IsOpenMap _ _ (pointTopology B S hS F) (pointTopology B S hS G)
       (pointsMap B S hS F f) := by
@@ -356,7 +358,7 @@ morphism `g : Z ⟶ Y` of presheaves the base change `|Z ×_Y X| → |Z|` is a c
 point topology. -/
 theorem isClosedMap_pointsMap_pullback_fst_of_presheafIsClosedMap (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (topologically @IsClosedMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsClosedMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) (g : Z ⟶ Y) :
     @IsClosedMap _ _ (pointTopology B S hS (pullback g f)) (pointTopology B S hS Z)
       (pointsMap B S hS _ (pullback.fst g f)) :=
@@ -368,7 +370,7 @@ morphism `g : Z ⟶ Y` of presheaves the base change `|Z ×_Y X| → |Z|` is an 
 point topology. -/
 theorem isOpenMap_pointsMap_pullback_fst_of_presheafIsOpenMap (f : X ⟶ Y)
     (hf : (MorphismProperty.inverseImage
-      (topologically @IsOpenMap : MorphismProperty Scheme.{u})
+      (AlgebraicGeometry.topologically @IsOpenMap : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) (g : Z ⟶ Y) :
     @IsOpenMap _ _ (pointTopology B S hS (pullback g f)) (pointTopology B S hS Z)
       (pointsMap B S hS _ (pullback.fst g f)) :=
@@ -378,3 +380,4 @@ theorem isOpenMap_pointsMap_pullback_fst_of_presheafIsOpenMap (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -75,9 +75,10 @@ functor is exact, so nothing here carries a `stacks` attribute.
   orthogonality [Tag 09KM](https://stacks.math.columbia.edu/tag/09KM).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -140,20 +141,20 @@ instance isTriangulated_tensorHomotopyFunctor' (N : Bimodule A B) :
 objects of `K(A, d)` orthogonal on the left to the acyclic modules: such a quasi-isomorphism is
 already an isomorphism of `K(A, d)`. -/
 theorem isIso_tensorFunctorToDerivedCategory_map_of_leftOrthogonal (N : Bimodule A B)
-    {X Y : HomotopyCategory A} (s : X ⟶ Y) (hs : quasiIsomorphisms' A s)
+    {X Y : DifferentialGradedModule.HomotopyCategory A} (s : X ⟶ Y) (hs : quasiIsomorphisms' A s)
     (hX : (acyclic' A).leftOrthogonal X) (hY : (acyclic' A).leftOrthogonal Y) :
     IsIso ((tensorFunctorToDerivedCategory N).map s) := by
-  have : IsIso s := (acyclic' A).isIso_of_trW_of_leftOrthogonal s
-    (by rw [acyclic_trW_eq_quasiIsomorphisms']; exact hs) hX hY
+  have : IsIso s := (CategoryTheory.ObjectProperty.isIso_of_trW_of_leftOrthogonal (acyclic' A) s
+    (by rw [acyclic_trW_eq_quasiIsomorphisms']; exact hs) hX hY)
   infer_instance
 
 /-- **The comparison `P ⊗_A^𝐋 N → P ⊗_A N` is invertible when `P` is orthogonal on the left to
 the acyclic modules.** Those objects resolve every object of `K(A, d)` and tensoring with `N`
 inverts the quasi-isomorphisms between them, so they compute the left derived functor. -/
 theorem isIso_derivedTensorFunctorCounit_app_of_leftOrthogonal (N : Bimodule A B)
-    (X : HomotopyCategory A) (hX : (acyclic' A).leftOrthogonal X) :
+    (X : DifferentialGradedModule.HomotopyCategory A) (hX : (acyclic' A).leftOrthogonal X) :
     IsIso ((derivedTensorFunctorCounit N).app X) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms' A)
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions (quasiIsomorphisms' A)
     (acyclic' A).leftOrthogonal (exists_quasiIso_leftOrthogonal_acyclic_homotopy A)
     (tensorFunctorToDerivedCategory N)
     (fun s hs hX hY =>
@@ -191,18 +192,18 @@ triangulated subcategory is a triangulated subcategory, and the comparison
 `CategoryTheory.Functor.isTriangulated_of_rightExtension`. -/
 instance derivedTensorFunctor_isTriangulated (N : Bimodule A B) :
     (derivedTensorFunctor N).IsTriangulated := by
-  have : (LeftDerivedByResolutions.inclusionLocalizerMorphism (quasiIsomorphisms' A)
+  have : (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism (quasiIsomorphisms' A)
       (acyclic' A).leftOrthogonal).HasLeftResolutions := fun M => by
     obtain ⟨P, hP, s, hs⟩ := exists_quasiIso_leftOrthogonal_acyclic_homotopy A M
     exact ⟨{ X₁ := ⟨P, hP⟩, w := s, hw := hs }⟩
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
+  have := CategoryTheory.LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
     (quasiIsomorphisms' A) (acyclic' A).leftOrthogonal
-  have := LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
+  have := CategoryTheory.LeftDerivedByResolutions.hasRightCalculusOfFractions_inverseImage_ι
     (quasiIsomorphisms' A) (acyclic' A).leftOrthogonal
   have : ((acyclic' A).leftOrthogonal.ι ⋙ (quasiIsomorphisms' A).Q).IsLocalization
       ((quasiIsomorphisms' A).inverseImage (acyclic' A).leftOrthogonal.ι) :=
     LocalizerMorphism.IsLocalizedEquivalence.isLocalization
-      (LeftDerivedByResolutions.inclusionLocalizerMorphism (quasiIsomorphisms' A)
+      (CategoryTheory.LeftDerivedByResolutions.inclusionLocalizerMorphism (quasiIsomorphisms' A)
         (acyclic' A).leftOrthogonal) (quasiIsomorphisms' A).Q
   have := Localization.essSurj_mapArrow_of_hasRightCalculusOfFractions
     ((acyclic' A).leftOrthogonal.ι ⋙ (quasiIsomorphisms' A).Q)
@@ -226,3 +227,4 @@ instance derivedTensorFunctor_isTriangulated (N : Bimodule A B) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

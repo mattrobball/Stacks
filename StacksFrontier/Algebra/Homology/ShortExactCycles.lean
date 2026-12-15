@@ -29,11 +29,13 @@ morphism of the original sequence can then be computed on this sequence of objec
 * `HomologicalComplex.shortExactCycles_shortExact`: the sequence of cycles is short exact.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι}
   (S : ShortComplex (HomologicalComplex C c)) (n : ι)
@@ -41,19 +43,19 @@ variable {C : Type*} [Category* C] [Abelian C] {ι : Type*} {c : ComplexShape ι
 /-- **The short complex of cycles** `Zⁿ(K₁) ⟶ Zⁿ(K₂) ⟶ Im(Zⁿ(K₂) ⟶ Zⁿ(K₃))` of a short complex
 of homological complexes. -/
 abbrev shortExactCycles : ShortComplex C :=
-  ShortComplex.mk (cyclesMap S.f n) (Abelian.factorThruImage (cyclesMap S.g n)) (by
-    rw [← cancel_mono (Abelian.image.ι (cyclesMap S.g n)), Category.assoc,
-      Abelian.image.fac, ← cyclesMap_comp, S.zero, cyclesMap_zero, zero_comp])
+  ShortComplex.mk (_root_.HomologicalComplex.cyclesMap S.f n) (Abelian.factorThruImage (_root_.HomologicalComplex.cyclesMap S.g n)) (by
+    rw [← cancel_mono (Abelian.image.ι (_root_.HomologicalComplex.cyclesMap S.g n)), Category.assoc,
+      Abelian.image.fac, ← _root_.HomologicalComplex.cyclesMap_comp, S.zero, _root_.HomologicalComplex.cyclesMap_zero, zero_comp])
 
 /-- The inclusion of the image of the cycles of `K₂` into the cycles of `K₃`. -/
 abbrev cyclesImageι : (shortExactCycles S n).X₃ ⟶ S.X₃.cycles n :=
-  Abelian.image.ι (cyclesMap S.g n)
+  Abelian.image.ι (_root_.HomologicalComplex.cyclesMap S.g n)
 
 /-- The second map of the sequence of cycles, followed by the inclusion of the image, is the
 map induced on cycles. -/
 @[reassoc (attr := simp)]
 theorem shortExactCycles_g_cyclesImageι :
-    (shortExactCycles S n).g ≫ cyclesImageι S n = cyclesMap S.g n :=
+    (shortExactCycles S n).g ≫ cyclesImageι S n = _root_.HomologicalComplex.cyclesMap S.g n :=
   Abelian.image.fac _
 
 variable {S}
@@ -65,25 +67,26 @@ theorem shortExactCycles_shortExact (hS : S.ShortExact) :
   have hfm : ∀ m, Mono (S.f.f m) := fun m =>
     (hS.map_of_exact (HomologicalComplex.eval C c m)).mono_f
   have := hfm n
-  have hmono : Mono (cyclesMap S.f n) := by
+  have hmono : Mono (_root_.HomologicalComplex.cyclesMap S.f n) := by
     refine ⟨fun a b hab => ?_⟩
     rw [← cancel_mono (S.X₁.iCycles n), ← cancel_mono (S.f.f n), Category.assoc,
-      Category.assoc, ← cyclesMap_i, reassoc_of% hab]
+      Category.assoc, ← _root_.HomologicalComplex.cyclesMap_i, reassoc_of% hab]
   refine ShortComplex.ShortExact.mk' ?_ hmono (inferInstanceAs (Epi (Abelian.factorThruImage _)))
   have hz' : ∀ {W : C} (z : W ⟶ S.X₂.cycles n),
-      z ≫ Abelian.factorThruImage (cyclesMap S.g n) = 0 →
+      z ≫ Abelian.factorThruImage (_root_.HomologicalComplex.cyclesMap S.g n) = 0 →
         (z ≫ S.X₂.iCycles n) ≫ S.g.f n = 0 := fun {W} z hz => by
-    rw [Category.assoc, ← cyclesMap_i, ← Category.assoc,
-      ← Abelian.image.fac (cyclesMap S.g n), reassoc_of% hz, zero_comp, zero_comp]
+    rw [Category.assoc, ← _root_.HomologicalComplex.cyclesMap_i, ← Category.assoc,
+      ← Abelian.image.fac (_root_.HomologicalComplex.cyclesMap S.g n), reassoc_of% hz, zero_comp, zero_comp]
   refine ShortComplex.exact_of_f_is_kernel _ (KernelFork.IsLimit.ofι' _ _ fun z hz => ?_)
   obtain ⟨w, hw⟩ := KernelFork.IsLimit.lift' hSn.fIsKernel _ (hz' z hz)
   change w ≫ S.f.f n = _ at hw
   have := hfm (c.next n)
   refine ⟨S.X₁.liftCycles w (c.next n) rfl ?_, ?_⟩
-  · rw [← cancel_mono (S.f.f (c.next n)), Category.assoc, ← S.f.comm, reassoc_of% hw, iCycles_d,
+  · rw [← cancel_mono (S.f.f (c.next n)), Category.assoc, ← S.f.comm, reassoc_of% hw, _root_.HomologicalComplex.iCycles_d,
       Limits.comp_zero, Limits.zero_comp]
-  · rw [← cancel_mono (S.X₂.iCycles n), Category.assoc, cyclesMap_i, liftCycles_i_assoc, hw]
+  · rw [← cancel_mono (S.X₂.iCycles n), Category.assoc, _root_.HomologicalComplex.cyclesMap_i, _root_.HomologicalComplex.liftCycles_i_assoc, hw]
 
 end HomologicalComplex
 
 end
+end Stacks

@@ -72,7 +72,7 @@ quotient morphism.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -86,7 +86,7 @@ sheaf of rings `𝒜` on `X` to the sheaf `W ↦ 𝒜(f⁻¹W)` on `Y`. This is
 def ringSheafPushforward {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) :
     Sheaf (Opens.grothendieckTopology X.carrier) RingCat.{u} ⥤
       Sheaf (Opens.grothendieckTopology Y.carrier) RingCat.{u} :=
-  (opensMap f).sheafPushforwardContinuous RingCat.{u} _ _
+  (RingedSpaceModuleAdjunction.opensMap f).sheafPushforwardContinuous RingCat.{u} _ _
 
 /-- **Restriction of sheaves of rings to an open subspace**: the functor sending a sheaf of rings
 `𝒜` on `X` to the sheaf `W ↦ 𝒜(W)` on `V`, for `W` an open contained in `V`. -/
@@ -162,8 +162,8 @@ variable (S : ClosedQuotientMorphismOfRingedSpaces.{u}) (U : Opens S.X)
 spelling of `Stacks.Cohomology.HigherDirectImage.ringSheafPushforward`. True by `rfl`; recorded
 so that the instantiation below can be stated in the vocabulary of the closed quotient
 morphism. -/
-theorem pushedRingSheaf_eq :
-    S.pushedRingSheaf = (ringSheafPushforward S.i).obj (structureSheafRing S.Z) :=
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushedRingSheaf_eq :
+    S.pushedRingSheaf = (ringSheafPushforward S.i).obj (Stacks.structureSheafRing S.Z) :=
   rfl
 
 /-- **The two sheaves of rings over which the two descent functors are taken are the same.** The
@@ -171,9 +171,9 @@ restriction to `U` of `i_* 𝒪_Z` is the pushed-forward structure sheaf
 `(i|_{i⁻¹U})_* 𝒪_{Z|_{i⁻¹U}}` of the restricted situation
 `ClosedQuotientMorphismOfRingedSpaces.restrict`. This is
 `Stacks.Cohomology.HigherDirectImage.ringSheafPushforwardRestrictIso` at `𝒪_Z`. -/
-def pushedRingSheafRestrictIso :
+def _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushedRingSheafRestrictIso :
     (ringSheafRestriction S.X U).obj S.pushedRingSheaf ≅ (S.restrict U).pushedRingSheaf :=
-  (ringSheafPushforwardRestrictIso S.i U).app (structureSheafRing S.Z)
+  (ringSheafPushforwardRestrictIso S.i U).app (Stacks.structureSheafRing S.Z)
 
 /-- **The comorphism is carried along by the identification.** Composing the comorphism
 `𝒪_{X|_U} ⟶ (i|_{i⁻¹U})_* 𝒪_{Z|_{i⁻¹U}}` of the restricted situation with the inverse of
@@ -185,11 +185,11 @@ This is `Stacks.Cohomology.HigherDirectImage.structureSheafHom_restrictedMorphis
 the compatibility of the two structure-sheaf comparisons along `restrictOpensIso` that
 `Stacks.Cohomology.HigherDirectImage.modulePushforwardRestrictIso` is also built from, read at
 the isomorphism of sheaves of rings. -/
-theorem pushedRingHom_comp_pushedRingSheafRestrictIso_inv :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.pushedRingHom_comp_pushedRingSheafRestrictIso_inv :
     (S.restrict U).pushedRingHom ≫ (S.pushedRingSheafRestrictIso U).inv =
       (ringSheafRestriction S.X U).map S.pushedRingHom := by
   have h := structureSheafHom_restrictedMorphism_compatible S.i U
-  simp only [phiSh] at h ⊢
+  simp only [Stacks.phiSh] at h ⊢
   exact h
 
 end RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces

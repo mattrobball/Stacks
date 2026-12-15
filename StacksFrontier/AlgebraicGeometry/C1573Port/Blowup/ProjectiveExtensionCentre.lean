@@ -379,11 +379,11 @@ back to an effective Cartier divisor which does not meet the preimage `W` of `U`
 `W` is scheme-theoretically dense in `Q`. Then the morphism `W ⟶ ℙᵐ` given by the pulled back
 `gₗ` extends to a morphism `Q ⟶ ℙᵐ`. -/
 theorem C1573.exists_hom_projectiveSpace_of_isEffectiveCartierDivisor (π : Q ⟶ V)
-    (hW : (π ⁻¹ᵁ U).IsSchemeTheoreticallyDense)
+    (hW : (AlgebraicGeometry.Scheme.Opens.IsSchemeTheoreticallyDense (π ⁻¹ᵁ U)))
     (hCart : Stacks.Divisors.IsEffectiveCartierDivisor ((centreSheaf U I g).comap π))
     (hdisj : ∀ x ∈ π ⁻¹ᵁ U, x ∉ ((centreSheaf U I g).comap π).support)
     (hg : Ideal.span (Set.range fun j => (π ⁻¹ᵁ U).topIso.inv (π.app U (g j))) = ⊤) :
-    ∃ f : Q ⟶ projectiveSpaceAtUniverse.{u} m,
+    ∃ f : Q ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m,
       (π ⁻¹ᵁ U).ι ≫ f = toProjectiveSpaceAtUniverse _ hg := by
   set W := π ⁻¹ᵁ U
   refine exists_hom_projectiveSpace_of_local' W hW (fun j => π.app U (g j)) hg fun x => ?_
@@ -558,7 +558,7 @@ theorem C1573.exists_hom_projectiveSpace_of_isEffectiveCartierDivisor' (π : Q �
     (hCart : Stacks.Divisors.IsEffectiveCartierDivisor ((centreSheaf U I g).comap π)) :
     (π ⁻¹ᵁ U) = ((centreSheaf U I g).comap π).support.compl ∧
     ∃ hg' : Ideal.span (Set.range fun j => (π ⁻¹ᵁ U).topIso.inv (π.app U (g j))) = ⊤,
-    ∃ f : Q ⟶ projectiveSpaceAtUniverse.{u} m,
+    ∃ f : Q ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m,
       (π ⁻¹ᵁ U).ι ≫ f = toProjectiveSpaceAtUniverse _ hg' := by
   have hW : (π ⁻¹ᵁ U) = ((centreSheaf U I g).comap π).support.compl := by
     ext y

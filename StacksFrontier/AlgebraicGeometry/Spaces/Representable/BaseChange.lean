@@ -71,9 +71,10 @@ pullback square of schemes rather than to a chosen fibre product.
 * [Stacks Project, Tag 02WF](https://stacks.math.columbia.edu/tag/02WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -206,3 +207,4 @@ public instance finitePresentation_isStableUnderBaseChange :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

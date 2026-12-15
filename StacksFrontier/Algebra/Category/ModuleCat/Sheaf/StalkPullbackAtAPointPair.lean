@@ -104,7 +104,7 @@ open CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.StalkInverseImage
 
-attribute [local instance] MorphismOfTopoi.preservesFiniteLimits
+attribute [local instance] Stacks.MorphismOfTopoi.preservesFiniteLimits
 
 noncomputable section
 

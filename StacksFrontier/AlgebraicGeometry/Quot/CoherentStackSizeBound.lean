@@ -28,17 +28,18 @@ sizes are bounded by that of `T`. The finitely presented quasi-coherent modules 
 at most `size T` isomorphism classes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
-open _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 /-- **An injection up to isomorphism bounds the number of isomorphism classes.** -/
 theorem Cardinal.mk_quotient_isIsomorphic_le {C : Type (u + 1)} [Category.{u + 1} C]
     {ι : Type (u + 1)} (f : C → ι) (hf : ∀ a b, f a = f b → Nonempty (a ≅ b)) :
-    #(Quotient (isIsomorphicSetoid C)) ≤ #ι := by
+    #(_root_.Quotient (isIsomorphicSetoid C)) ≤ #ι := by
   refine mk_le_of_injective (f := fun q => f q.out) fun q q' h => ?_
   rw [← Quotient.out_eq q, ← Quotient.out_eq q']
   exact Quotient.sound (hf _ _ h)
@@ -46,7 +47,7 @@ theorem Cardinal.mk_quotient_isIsomorphic_le {C : Type (u + 1)} [Category.{u + 1
 /-- **An injection up to isomorphism bounds the number of isomorphism classes.** -/
 theorem Cardinal.lift_mk_quotient_isIsomorphic_le {C : Type*} [Category* C] {ι : Type*}
     (f : C → ι) (hf : ∀ a b, f a = f b → Nonempty (a ≅ b)) :
-    Nonempty (Quotient (isIsomorphicSetoid C) ↪ ι) := by
+    Nonempty (_root_.Quotient (isIsomorphicSetoid C) ↪ ι) := by
   refine ⟨⟨fun q => f q.out, fun q q' h => ?_⟩⟩
   rw [← Quotient.out_eq q, ← Quotient.out_eq q']
   exact Quotient.sound (hf _ _ h)
@@ -54,24 +55,25 @@ theorem Cardinal.lift_mk_quotient_isIsomorphic_le {C : Type*} [Category* C] {ι 
 /-- **Morphisms from the spectrum of a field `K` to a scheme `X` are at most
 `2 ^ size X * #K ^ size X`**: such a morphism is a point of `X` together with an embedding of its
 residue field into `K`. -/
-theorem AlgebraicGeometry.Scheme.mk_hom_spec_field_le (K : Type u) [Field K] (X : Scheme.{u}) :
-    #(Spec (.of K) ⟶ X) ≤ 2 ^ X.size * #K ^ X.size := by
-  rw [mk_congr (Scheme.SpecToEquivOfField K X), mk_sigma]
-  calc sum (fun x : X => #(X.residueField x ⟶ CommRingCat.of K))
-      ≤ sum (fun _ : X => #K ^ X.size) := sum_le_sum _ _ fun x => by
+theorem AlgebraicGeometry.Scheme.mk_hom_spec_field_le (K : Type u) [Field K] (X : AlgebraicGeometry.Scheme.{u}) :
+    #(AlgebraicGeometry.Spec (.of K) ⟶ X) ≤ 2 ^ (size X) * #K ^ (size X) := by
+  rw [mk_congr (AlgebraicGeometry.Scheme.SpecToEquivOfField K X), mk_sigma]
+  calc Cardinal.sum (fun x : X => #(X.residueField x ⟶ CommRingCat.of K))
+      ≤ Cardinal.sum (fun _ : X => #K ^ (size X)) := sum_le_sum _ _ fun x => by
         calc #(X.residueField x ⟶ CommRingCat.of K) ≤ #(X.residueField x → K) :=
               mk_le_of_injective (f := fun g => ⇑(g.hom)) fun g g' h =>
                 CommRingCat.hom_ext (RingHom.ext (congrFun h))
           _ = #K ^ #(X.residueField x) := by simp
-          _ ≤ #K ^ X.size := power_le_power_left (mk_ne_zero K) (Scheme.residueField_size_le X x)
-    _ = #X * #K ^ X.size := sum_const' _ _
-    _ ≤ 2 ^ X.size * #K ^ X.size := by
+          _ ≤ #K ^ (size X) := power_le_power_left (mk_ne_zero K) (Scheme.residueField_size_le X x)
+    _ = #X * #K ^ (size X) := sum_const' _ _
+    _ ≤ 2 ^ (size X) * #K ^ (size X) := by
       gcongr
       exact Scheme.mk_le_two_pow_size X
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] BigFppfSite.hasPullbacks_schemes
   preservesLimitsOfShape_walkingCospan_toScheme
@@ -79,11 +81,11 @@ attribute [local instance] BigFppfSite.hasPullbacks_schemes
 /-- **The relation of an affine chart of a space separated over an affine scheme is affine.** -/
 theorem exists_isAffine_selfPullback_of_isSeparated_to_affine
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {Y₀ T : BigFppfOver B S hS}
-    (hY₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hY₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₀))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {f : X ⟶ yoneda.obj Y₀} (hf : IsSeparated B S hS f) (φ : yoneda.obj T ⟶ X) :
-    ∃ (Q : BigFppfOver B S hS) (_ : pullback φ φ ≅ yoneda.obj Q),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := by
+    ∃ (Q : BigFppfOver B S hS) (_ : Limits.pullback φ φ ≅ yoneda.obj Q),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q) := by
   have _ := hY₀
   have _ := hT
   have _ := preservesLimitsOfShape_walkingCospan_toScheme B S hS
@@ -93,7 +95,7 @@ theorem exists_isAffine_selfPullback_of_isSeparated_to_affine
   have hgc : (pullback.fst (yoneda.map t) (yoneda.map t) ≫ φ) ≫ f =
       (pullback.snd (yoneda.map t) (yoneda.map t) ≫ φ) ≫ f := by
     rw [Category.assoc, Category.assoc, ← ht, pullback.condition]
-  set g : yoneda.obj (pullback t t) ⟶ pullback f f :=
+  set g : yoneda.obj (Limits.pullback t t) ⟶ Limits.pullback f f :=
     isoP.hom ≫ pullback.lift (pullback.fst (yoneda.map t) (yoneda.map t) ≫ φ)
       (pullback.snd (yoneda.map t) (yoneda.map t) ≫ φ) hgc with hg
   have sq2 : IsPullback (pullback.fst φ φ ≫ φ)
@@ -103,30 +105,30 @@ theorem exists_isAffine_selfPullback_of_isSeparated_to_affine
     Stacks.Spaces.isPullback_of_iso_right (by simpa [hg] using sq1)
   have _ : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g)) := hf.property_snd g
-  have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (pullback t t)) :=
-    IsAffine.of_isPullback ((IsPullback.of_hasPullback t t).map (BigFppfOver.toScheme B S hS))
-  have hQaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback g)) :=
-    isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g))
+  have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Limits.pullback t t)) :=
+    AlgebraicGeometry.IsAffine.of_isPullback ((IsPullback.of_hasPullback t t).map (BigFppfOver.toScheme B S hS))
+  have hQaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (hf.rep.pullback g)) :=
+    AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map (hf.rep.snd g))
   exact ⟨hf.rep.pullback g, sq2.isoIsPullback _ _ (hf.rep.isPullback g), hQaff⟩
 
 /-- A morphism from a representable presheaf to a representable presheaf which is locally of finite
 type, read on the underlying schemes, bounds the size of an affine source by that of the target. -/
 theorem size_le_of_isLocallyOfFiniteType_yoneda {U V : BigFppfOver B S hS}
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (k : yoneda.obj U ⟶ yoneda.obj V)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (k : yoneda.obj U ⟶ yoneda.obj V)
     (hk : IsLocallyOfFiniteType B S hS k) :
-    ((BigFppfOver.toScheme B S hS).obj U).size ≤ ((BigFppfOver.toScheme B S hS).obj V).size := by
+    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V)) := by
   obtain ⟨g, rfl⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective k
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
     (isLocallyOfFiniteType_yoneda_map_iff B S hS g).1 hk
   exact Scheme.size_le_of_locallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g)
 
 /-- The ring of functions on the identity chart of an affine representable space is bounded by
 the size of the scheme. -/
 theorem mk_chartRing_idChart_le (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     #(chartRing B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) (idChart B S hS U)) ≤
-      ((BigFppfOver.toScheme B S hS).obj U).size :=
-  Scheme.mk_sections_le_size ((BigFppfOver.toScheme B S hS).obj U) ⟨⊤, isAffineOpen_top _⟩
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) :=
+  Scheme.mk_sections_le_size ((BigFppfOver.toScheme B S hS).obj U) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
 
 namespace CoherentSituation
 
@@ -135,14 +137,14 @@ variable (D : CoherentSituation B S hS)
 /-- **The base change of `X` to an affine test scheme has a presentation by affine schemes of size
 at most that of the test scheme.** -/
 theorem exists_affine_presentation (hsep : IsSeparated B S hS D.f.hom) (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
     ∃ P : Presentation B S hS (D.space T).obj (D.space T).property,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj P.U) ∧
-      IsAffine ((BigFppfOver.toScheme B S hS).obj P.R) ∧
-      ((BigFppfOver.toScheme B S hS).obj P.U).size ≤
-        ((BigFppfOver.toScheme B S hS).obj T.left).size ∧
-      ((BigFppfOver.toScheme B S hS).obj P.R).size ≤
-        ((BigFppfOver.toScheme B S hS).obj T.left).size := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.U) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.R) ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj P.U)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left)) ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj P.R)) ≤
+        (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left)) := by
   have sq := AlgebraicSpaces.isPullback_hom B S hS (isPullback_baseChangeSpace D.f T)
   have hqcT : IsQuasiCompactSpace B S hS (yoneda.obj T.left) :=
     isQuasiCompactSpace_yoneda_of_isAffine B S hS T.left hT
@@ -158,8 +160,8 @@ theorem exists_affine_presentation (hsep : IsSeparated B S hS D.f.hom) (T : Sche
   obtain ⟨Q, eQ, hQ⟩ := exists_isAffine_selfPullback_of_isSeparated_to_affine hT hUa hsepT φ
   have eR : yoneda.obj P.R ≅ yoneda.obj Q := P.isPullback.isoPullback ≪≫ eQ
   have eR' : P.R ≅ Q := (Yoneda.fullyFaithful (C := BigFppfOver B S hS)).preimageIso eR
-  have hRa : IsAffine ((BigFppfOver.toScheme B S hS).obj P.R) :=
-    IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map eR'.hom)
+  have hRa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P.R) :=
+    AlgebraicGeometry.IsAffine.of_isIso ((BigFppfOver.toScheme B S hS).map eR'.hom)
   have hφl : IsLocallyOfFiniteType B S hS (φ ≫ (D.projection T).hom) :=
     isLocallyOfFiniteType_comp' B S hS φ _ (D.space T).property (isAlgebraicSpace_yoneda B S
         hS T.left)
@@ -178,8 +180,8 @@ theorem exists_affine_presentation (hsep : IsSeparated B S hS D.f.hom) (T : Sche
 /-- **The finitely presented quasi-coherent modules on the base change of `X` to an affine test
 scheme `T` have at most `size T` isomorphism classes.** -/
 theorem exists_code_baseChange (hsep : IsSeparated B S hS D.f.hom) (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
-    ∃ (ι : Type u) (_ : #ι ≤ ((BigFppfOver.toScheme B S hS).obj T.left).size)
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    ∃ (ι : Type u) (_ : #ι ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj T.left)))
       (c : FinitePresentationModules (D.space T).obj (D.space T).property → ι),
         ∀ M M', c M = c M' → Nonempty (M.val ≅ M'.val) := by
   obtain ⟨P, hUa, hRa, hUs, hRs⟩ := D.exists_affine_presentation hsep T hT
@@ -207,7 +209,7 @@ theorem nonempty_iso_fiber_of_iso {U : BigFppfOver B S hS} {T : SchemesOver D.Y}
   have hm : (coherentSiteProjection D.categoryData).IsHomLift (𝟙 T.left) m :=
     IsHomLift.of_fac' _ _ _ rfl rfl (by simp; rfl)
   have hmi : IsIso m :=
-    Functor.isIso_of_isHomLift_id' _ D.isFiberedInGroupoids_siteProjection m hm
+    CategoryTheory.Functor.isIso_of_isHomLift_id' _ D.isFiberedInGroupoids_siteProjection m hm
   let i : A ≅ A' := @asIso _ _ _ _ m hmi
   have hi : (coherentSiteProjection D.categoryData).IsHomLift (𝟙 T.left) i.hom := hm
   let φ : Functor.Fiber.mk (p := coherentSiteProjection D.categoryData) (a := A) rfl ⟶
@@ -239,14 +241,14 @@ private theorem mk_schemesOver_left_eq_le (U : BigFppfOver B S hS) :
 /-- **The fibre of `Coh_{X/Y}` over an affine object `U` of the site has at most
 `#Y(U) · size U` isomorphism classes.** -/
 theorem mk_quotient_fiber_le (hsep : IsSeparated B S hS D.f.hom) (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     letI : Category.{u + 1} (CoherentObject D) := D.categoryData.category
-    #(Quotient (isIsomorphicSetoid ((coherentSiteProjection D.categoryData).Fiber U))) ≤
-      lift.{u + 1} (#(D.Y.obj.obj (op U)) * ((BigFppfOver.toScheme B S hS).obj U).size) := by
+    #(_root_.Quotient (isIsomorphicSetoid ((coherentSiteProjection D.categoryData).Fiber U))) ≤
+      lift.{u + 1} (#(D.Y.obj.obj (op U)) * (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) := by
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
   classical
   let 𝒯 := {T : SchemesOver D.Y // T.left = U}
-  have hcode : ∀ T : 𝒯, ∃ (ι : Type u) (_ : #ι ≤ ((BigFppfOver.toScheme B S hS).obj U).size)
+  have hcode : ∀ T : 𝒯, ∃ (ι : Type u) (_ : #ι ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)))
       (c : FinitePresentationModules (D.space T.val).obj (D.space T.val).property → ι),
         ∀ M M', c M = c M' → Nonempty (M.val ≅ M'.val) := fun T => by
     obtain ⟨T, rfl⟩ := T
@@ -264,21 +266,21 @@ theorem mk_quotient_fiber_le (hsep : IsSeparated B S hS D.f.hom) (U : BigFppfOve
     exact D.nonempty_iso_fiber_of_iso ha hb e
   have h𝒯 : #𝒯 ≤ lift.{u + 1} #(D.Y.obj.obj (op U)) := mk_schemesOver_left_eq_le D U
   have hsig : #(Σ T : 𝒯, ULift.{u + 1} (ι T)) ≤
-      #𝒯 * lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj U).size := by
+      #𝒯 * lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
     rw [mk_sigma]
-    calc sum (fun T : 𝒯 => #(ULift.{u + 1} (ι T)))
-        ≤ sum (fun _ : 𝒯 => lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj U).size) :=
+    calc Cardinal.sum (fun T : 𝒯 => #(ULift.{u + 1} (ι T)))
+        ≤ Cardinal.sum (fun _ : 𝒯 => lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) :=
           sum_le_sum _ _ fun T => by
             rw [mk_uLift]
             exact lift_le.2 (hι T)
-      _ = #𝒯 * lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj U).size := sum_const' _ _
+      _ = #𝒯 * lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := sum_const' _ _
   obtain ⟨emb⟩ := Cardinal.lift_mk_quotient_isIsomorphic_le code hinj
-  calc #(Quotient (isIsomorphicSetoid ((coherentSiteProjection D.categoryData).Fiber U)))
+  calc #(_root_.Quotient (isIsomorphicSetoid ((coherentSiteProjection D.categoryData).Fiber U)))
       ≤ #(Σ T : 𝒯, ULift.{u + 1} (ι T)) := mk_le_of_injective emb.injective
-    _ ≤ #𝒯 * lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj U).size := hsig
+    _ ≤ #𝒯 * lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := hsig
     _ ≤ lift.{u + 1} #(D.Y.obj.obj (op U)) *
-          lift.{u + 1} ((BigFppfOver.toScheme B S hS).obj U).size := by gcongr
-    _ = lift.{u + 1} (#(D.Y.obj.obj (op U)) * ((BigFppfOver.toScheme B S hS).obj U).size) :=
+          lift.{u + 1} (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by gcongr
+    _ = lift.{u + 1} (#(D.Y.obj.obj (op U)) * (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) :=
         (lift_mul _ _).symm
 
 /-- **Axiom [-1] for `Coh_{X/Y}`, with `Y` represented by an object `V₀` of the site**, given an
@@ -289,26 +291,26 @@ at most `size U` isomorphism classes. -/
 theorem isSizeBounded_coherentCFG_of_le (hsep : IsSeparated B S hS D.f.hom)
     (V₀ : BigFppfOver B S hS) (hY : D.Y = (schemeSpaceFunctor B S hS).obj V₀)
     (T₀ : BigFppfOver B S hS)
-    (hT₀ : (2 : Cardinal.{u}) ^ max S.size ((BigFppfOver.toScheme B S hS).obj V₀).size ≤
-      T₀.left.obj.size) :
+    (hT₀ : (2 : Cardinal.{u}) ^ max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀)) ≤
+      (AlgebraicGeometry.Scheme.size T₀.left.obj)) :
     Stack.IsSizeBounded B S hS D.coherentCFG := by
   refine ⟨T₀, fun U k _ hk hft => ?_⟩
   let : Category.{u + 1} (CoherentObject D) := D.categoryData.category
-  have hUS : ((BigFppfOver.toScheme B S hS).obj U).size ≤ S.size := by
+  have hUS : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤ (AlgebraicGeometry.Scheme.size S) := by
     have := hft.1
     have := hft.2
     exact Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact (B.inclusion.map U.hom)
-  have hUk : (BigFppfOver.toScheme B S hS).obj U = Spec (.of k) := hk
-  have hUa : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
+  have hUk : (BigFppfOver.toScheme B S hS).obj U = AlgebraicGeometry.Spec (.of k) := hk
+  have hUa : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := by
     rw [hUk]
     infer_instance
   have hfib := D.mk_quotient_fiber_le hsep U hUa
-  set m := max S.size ((BigFppfOver.toScheme B S hS).obj V₀).size
+  set m := max (AlgebraicGeometry.Scheme.size S) (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀))
   have hm0 : ℵ₀ ≤ m := (Scheme.aleph0_le_size S).trans (le_max_left _ _)
   have hm2 : ℵ₀ ≤ 2 ^ m := hm0.trans (cantor m).le
-  have hSm : S.size ≤ 2 ^ m := (le_max_left _ _).trans (cantor m).le
-  have hk : #k ≤ S.size := by
-    have : #k ≤ (Spec (.of k)).size := by
+  have hSm : (AlgebraicGeometry.Scheme.size S) ≤ 2 ^ m := (le_max_left _ _).trans (cantor m).le
+  have hk : #k ≤ (AlgebraicGeometry.Scheme.size S) := by
+    have : #k ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of k))) := by
       rw [Scheme.size_Spec]
       exact le_max_right _ _
     rw [← hUk] at this
@@ -322,32 +324,32 @@ theorem isSizeBounded_coherentCFG_of_le (hsep : IsSeparated B S hS D.f.hom)
       exact mk_le_of_injective (BigFppfOver.toScheme B S hS).map_injective
     rw [hUk] at h₁
     refine h₁.trans ((Scheme.mk_hom_spec_field_le k _).trans ?_)
-    have e₁ : (2 : Cardinal.{u}) ^ ((BigFppfOver.toScheme B S hS).obj V₀).size ≤ 2 ^ m :=
+    have e₁ : (2 : Cardinal.{u}) ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀)) ≤ 2 ^ m :=
       power_le_power_left two_ne_zero (le_max_right _ _)
-    have e₂ : #k ^ ((BigFppfOver.toScheme B S hS).obj V₀).size ≤ 2 ^ m := by
-      calc #k ^ ((BigFppfOver.toScheme B S hS).obj V₀).size
+    have e₂ : #k ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀)) ≤ 2 ^ m := by
+      calc #k ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj V₀))
           ≤ (2 ^ m) ^ m := by
             refine (power_le_power_right (hk.trans hSm)).trans ?_
             exact power_le_power_left (power_ne_zero m two_ne_zero) (le_max_right _ _)
         _ = 2 ^ (m * m) := power_mul.symm
         _ = 2 ^ m := by rw [mul_eq_self hm0]
     exact hmul _ _ e₁ e₂
-  have hbound : #(D.Y.obj.obj (op U)) * ((BigFppfOver.toScheme B S hS).obj U).size ≤
-      T₀.left.obj.size := hmul _ _ hYU (hUS.trans hSm) |>.trans hT₀
-  calc lift.{u} #(Quotient (isIsomorphicSetoid (D.coherentCFG.val.p.Fiber U)))
-      = #(Quotient (isIsomorphicSetoid ((coherentSiteProjection D.categoryData).Fiber U))) :=
+  have hbound : #(D.Y.obj.obj (op U)) * (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) ≤
+      (AlgebraicGeometry.Scheme.size T₀.left.obj) := hmul _ _ hYU (hUS.trans hSm) |>.trans hT₀
+  calc lift.{u} #(_root_.Quotient (isIsomorphicSetoid (D.coherentCFG.val.p.Fiber U)))
+      = #(_root_.Quotient (isIsomorphicSetoid ((coherentSiteProjection D.categoryData).Fiber U))) :=
         lift_id'.{u, u + 1} _
-    _ ≤ lift.{u + 1} (#(D.Y.obj.obj (op U)) * ((BigFppfOver.toScheme B S hS).obj U).size) := hfib
-    _ ≤ lift.{u + 1} T₀.left.obj.size := lift_le.2 hbound
+    _ ≤ lift.{u + 1} (#(D.Y.obj.obj (op U)) * (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U))) := hfib
+    _ ≤ lift.{u + 1} (AlgebraicGeometry.Scheme.size T₀.left.obj) := lift_le.2 hbound
 
 end CoherentSituation
 
 /-- **Objects of arbitrary size below the cutoff.** For a cardinal `κ` below the cutoff of a big
 fppf site containing the final scheme, the spectrum of a polynomial ring in `κ` variables over `ℤ`
 is an object of the site over the final scheme, of size at least `κ`. -/
-theorem exists_size_ge {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u})) {κ : Cardinal.{u}}
-    (hκ : κ < B.cutoff) : ∃ T : BigFppfOver B (⊤_ Scheme.{u}) hZ, κ ≤ T.left.obj.size := by
-  have hK : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))) := by
+theorem exists_size_ge {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {κ : Cardinal.{u}}
+    (hκ : κ < B.cutoff) : ∃ T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ, κ ≤ (AlgebraicGeometry.Scheme.size T.left.obj) := by
+  have hK : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := by
     refine lt_of_le_of_lt (le_of_eq (Scheme.size_Spec _)) ?_
     refine lt_of_le_of_lt (max_le le_rfl ?_) B.aleph0_lt_cutoff
     change #(ULift.{u} ℤ) ≤ ℵ₀
@@ -355,7 +357,7 @@ theorem exists_size_ge {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
   have hI : #κ.out < B.cutoff := by rwa [Cardinal.mk_out]
   have hT := contains_Spec_mvPolynomial B (I := κ.out) hK hI
   refine ⟨Over.mk (ObjectProperty.homMk (terminal.from _) : B.obj hT ⟶ B.obj hZ), ?_⟩
-  change κ ≤ (Spec (CommRingCat.of (MvPolynomial κ.out (ULift.{u} ℤ)))).size
+  change κ ≤ (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (MvPolynomial κ.out (ULift.{u} ℤ)))))
   rw [Scheme.size_Spec]
   refine le_trans ?_ (le_max_right _ _)
   calc κ = #κ.out := (Cardinal.mk_out κ).symm
@@ -367,11 +369,11 @@ namespace CoherentSituation
 /-- **Axiom [-1] for `Coh_{X/Y}` over `Spec ℤ`, with `Y` represented by an object of the
 site.** -/
 theorem isSizeBounded_coherentCFG_overIntegers {B : BigFppfSite.{u}}
-    {hZ : B.Contains (⊤_ Scheme.{u})} (D : CoherentSituation B (⊤_ Scheme.{u}) hZ)
-    (hsep : IsSeparated B _ hZ D.f.hom) (V₀ : BigFppfOver B (⊤_ Scheme.{u}) hZ)
+    {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} (D : CoherentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (hsep : IsSeparated B _ hZ D.f.hom) (V₀ : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
     (hY : D.Y = (schemeSpaceFunctor B _ hZ).obj V₀) :
     Stack.IsSizeBounded B _ hZ D.coherentCFG := by
-  have hm : max (⊤_ Scheme.{u}).size ((BigFppfOver.toScheme B _ hZ).obj V₀).size < B.cutoff :=
+  have hm : max (AlgebraicGeometry.Scheme.size (⊤_ AlgebraicGeometry.Scheme.{u})) (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B _ hZ).obj V₀)) < B.cutoff :=
     max_lt hZ V₀.left.property
   obtain ⟨T₀, hT₀⟩ := exists_size_ge hZ (B.cutoff_isStrongPrelimit hm)
   exact D.isSizeBounded_coherentCFG_of_le hsep V₀ hY T₀ hT₀
@@ -381,3 +383,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

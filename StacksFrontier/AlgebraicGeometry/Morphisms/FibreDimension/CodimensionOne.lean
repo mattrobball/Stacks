@@ -49,15 +49,17 @@ image point by definition of `Scheme.Hom.asFiber`.
 * [Stacks Project, Tag 00PG](https://stacks.math.columbia.edu/tag/00PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- Evaluating a section of the target at the image of a point and transporting it along the
 morphism agree. -/
@@ -65,8 +67,8 @@ private lemma appLE_comp_evaluation (f : X ⟶ Y) {U : Y.Opens} {V : X.Opens}
     (h : V ≤ f ⁻¹ᵁ U) (x : V) :
     f.appLE U V h ≫ X.evaluation V x x.property =
       Y.evaluation U (f x) (h x.property) ≫ f.residueFieldMap x := by
-  simp only [Scheme.evaluation, Scheme.Hom.appLE, Category.assoc,
-    TopCat.Presheaf.germ_res_assoc, Scheme.residue_residueFieldMap]
+  simp only [AlgebraicGeometry.Scheme.evaluation, AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc,
+    TopCat.Presheaf.germ_res_assoc, AlgebraicGeometry.Scheme.residue_residueFieldMap]
   exact (f.germ_stalkMap_assoc U x (h x.property) (X.residue x)).symm
 
 /-- **Residue fields in codimension one.** If `f` is quasi-finite at a generalization `ν` of `η`
@@ -77,7 +79,7 @@ This is the finiteness half of Krull–Akizuki read on a morphism of schemes: a 
 which `f` is quasi-finite makes `f` generically finite along a component through `η`, and over a
 point of codimension at most one generic finiteness propagates to finiteness. -/
 public theorem finite_residueField_of_quasiFiniteAt_specializes
-    (f : X ⟶ Y) [LocallyOfFiniteType f] {ν η : X} (hνη : ν ⤳ η)
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] {ν η : X} (hνη : ν ⤳ η)
     (hY : IsNoetherianRing (Y.presheaf.stalk (f η)))
     (hYdim : ringKrullDim (Y.presheaf.stalk (f η)) ≤ 1)
     (hqf : quasiFiniteAt f ν) :
@@ -106,7 +108,7 @@ public theorem finite_residueField_of_quasiFiniteAt_specializes
       ((PrimeSpectrum.le_iff_specializes _ _).mpr h2)
   have hPQ : P.LiesOver Q :=
     ⟨(congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hηV)).symm⟩
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE U hU V hV hVU hηV)).symm⟩
   -- quasi-finiteness at `ν` read on the chart
   have htfae := (quasiFiniteAt_tfae f ν).out 1 4
   have hqfP₀ : Algebra.QuasiFiniteAt Γ(Y, U) P₀ :=
@@ -147,8 +149,8 @@ public theorem finite_residueField_of_quasiFiniteAt_specializes
   let algYrf : Algebra Γ(Y, U) (Y.residueField (f η)) :=
     (Y.evaluation U (f η) (hVU hηV)).hom.toAlgebra
   let algXrf : Algebra Γ(X, V) (X.residueField η) := (X.evaluation V η hηV).hom.toAlgebra
-  let eY := hU.residueFieldAlgEquivIdealResidueField (hVU hηV) Q rfl
-  let eX := hV.residueFieldAlgEquivIdealResidueField hηV P rfl
+  let eY := (IsAffineOpen.residueFieldAlgEquivIdealResidueField hU (hVU hηV) Q rfl)
+  let eX := (IsAffineOpen.residueFieldAlgEquivIdealResidueField hV hηV P rfl)
   have hext : ∀ g₁ g₂ : Q.ResidueField →+* X.residueField η,
       (∀ s : Γ(Y, U), g₁ (algebraMap Γ(Y, U) Q.ResidueField s)
         = g₂ (algebraMap Γ(Y, U) Q.ResidueField s)) → g₁ = g₂ := by
@@ -190,7 +192,7 @@ the source containing `x` has dimension zero there, then so does the fibre throu
 This is the case `d = 0` of the Stacks Project's formula for the dimension of a fibre over a
 point of codimension at most one. -/
 public theorem topologicalKrullDimAt_fiber_eq_zero_of_ringKrullDim_stalk_le_one
-    (f : X ⟶ Y) [LocallyOfFiniteType f] (x : X)
+    (f : X ⟶ Y) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hY : IsNoetherianRing (Y.presheaf.stalk (f x)))
     (hYdim : ringKrullDim (Y.presheaf.stalk (f x)) ≤ 1)
     (hgen : ∀ η : X, closure {η} ∈ irreducibleComponents X → x ∈ closure {η} →
@@ -214,8 +216,8 @@ public theorem topologicalKrullDimAt_fiber_eq_zero_of_ringKrullDim_stalk_le_one
   obtain ⟨w, hwx, hqfw⟩ := hspec x (subset_closure rfl)
   refine le_antisymm ?_ ?_
   · -- the local dimension of the fibre is the largest dimension of a component through the point
-    have hft : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-      change LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField (f x)))
+    have hft : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+      change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField (f x)))
       infer_instance
     rw [topologicalKrullDimAt_eq_iSup_irreducibleComponents (Y.residueField (f x))
       (f.fiber (f x)) (f.fiberToSpecResidueField (f x)) (f.asFiber x)]
@@ -229,7 +231,7 @@ public theorem topologicalKrullDimAt_fiber_eq_zero_of_ringKrullDim_stalk_le_one
     have hηy : f η = f x := (f.range_fiberι (f x)).subset ⟨ξ, rfl⟩
     have hηx : η ⤳ x := by
       have h := (hξC.specializes hzC).map (f.fiberι (f x)).continuous
-      rwa [Scheme.Hom.fiberι_asFiber] at h
+      rwa [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber] at h
     -- `f` is quasi-finite at a generalization of `η`
     obtain ⟨v, hvη, hqfv⟩ := hspec η (specializes_iff_mem_closure.mp hηx)
     have hfin := finite_residueField_of_quasiFiniteAt_specializes f hvη
@@ -239,7 +241,7 @@ public theorem topologicalKrullDimAt_fiber_eq_zero_of_ringKrullDim_stalk_le_one
       isClosed_singleton_fiberHomeo_symm f hηy
         ((isClosed_asFiber_iff_finite_residueField f η).mpr hfin)
     have hξeq : (f.fiberHomeo (f x)).symm ⟨η, hηy⟩ = ξ :=
-      (f.fiberι (f x)).isEmbedding.injective (Scheme.Hom.fiberι_fiberHomeo_symm f (f x) _)
+      (f.fiberι (f x)).isEmbedding.injective (AlgebraicGeometry.Scheme.Hom.fiberι_fiberHomeo_symm f (f x) _)
     rw [hξeq] at hclosed
     have hCsingle : C = {ξ} := by rw [← hξC.def, hclosed.closure_eq]
     have : Subsingleton (C : Type u) := by rw [hCsingle]; infer_instance
@@ -250,3 +252,4 @@ public theorem topologicalKrullDimAt_fiber_eq_zero_of_ringKrullDim_stalk_le_one
 end AlgebraicGeometry
 
 end
+end Stacks

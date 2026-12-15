@@ -121,7 +121,7 @@ theorem ker_stalkMap_eq_maximalIdeal_of_isField {Z : Scheme.{u}} (i : Z ⟶ X)
 /-- A point of a reduced scheme with no proper generalization has a field for its local ring: it
 is the generic point of the irreducible component it lies in. -/
 @[ega "IV 20.1.3.1" "partial", sga "3 VIA 2.5.4" "partial"]
-theorem isField_stalk_of_forall_specializes_eq [IsReduced X] (x : X)
+theorem isField_stalk_of_forall_specializes_eq [AlgebraicGeometry.IsReduced X] (x : X)
     (h : ∀ y : X, y ⤳ x → y = x) : IsField (X.presheaf.stalk x) := by
   refine AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents X x ?_
   let Z : irreducibleComponents X :=
@@ -136,8 +136,8 @@ private theorem isField_stalk_closedIdeal_of_isGenericPoint (Z : Closeds X) {C :
     (hC : C ∈ irreducibleComponents (Z : Set X)) (η : (closedIdeal Z).subscheme)
     (hη : IsGenericPoint ((closedIdeal Z).subschemeι η) (Subtype.val '' C)) :
     IsField ((closedIdeal Z).subscheme.presheaf.stalk η) := by
-  have : IsReduced (closedIdeal Z).subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Z
+  have : AlgebraicGeometry.IsReduced (closedIdeal Z).subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal Z
   have hsupp : ((closedIdeal Z).support : Set X) = Z :=
     Scheme.IdealSheafData.coe_support_vanishingIdeal Z
   have hrange : Set.range (closedIdeal Z).subschemeι.base = Z := by
@@ -286,7 +286,7 @@ private theorem supp_cokernel_idealPowStep_subset (J : X.IdealSheafData) (F : X.
 /-- **All but finitely many graded pieces of the ideal-adic filtration miss a neighbourhood of a
 given point**, the supports of the terms of the filtration forming a locally finite family. -/
 private theorem exists_forall_notMem_supp_cokernel_idealPowStep [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsQuasicoherent] [F.IsCoherent] (Z : Closeds X)
+    (F : X.Modules) [F.IsQuasicoherent] [(Root.SheafOfModules.IsCoherent F)] (Z : Closeds X)
     (hZ : SheafOfModules.supp F ⊆ (Z : Set X)) (ξ : X) :
     ∃ V₀ : X.Opens, ξ ∈ V₀ ∧ ∃ n : ℕ, ∀ p, n ≤ p → ∀ y ∈ V₀,
       y ∉ SheafOfModules.supp (cokernel (idealPowStep (closedIdeal Z) F p)) := by
@@ -326,7 +326,7 @@ theorem dimensionLayerClassIsStructureSheafSum :
     DimensionLayerClassIsStructureSheafSum C f k := by
   have hln : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   refine dimensionLayerClassIsStructureSheafSum_of_forall_mem_range C f k fun G => ?_
-  have hcF : _root_.SheafOfModules.IsCoherent G.obj.obj :=
+  have hcF : Root.SheafOfModules.IsCoherent G.obj.obj :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent G.obj.property
   have hftF : G.obj.obj.IsFiniteType := isFiniteType_of_isCoherent G.obj.obj
   have hqF : G.obj.obj.IsQuasicoherent := isQuasicoherent_of_isCoherent G.obj.obj
@@ -343,7 +343,7 @@ theorem dimensionLayerClassIsStructureSheafSum :
     Scheme.IdealSheafData.coe_support_vanishingIdeal Z
   set B : ℕ → X.Modules := fun p => cokernel (idealPowStep J G.obj.obj p)
   -- coherence and supports of the ideal-adic filtration and of its graded pieces
-  have hcB : ∀ p, (B p).IsCoherent := fun p => isCoherent_cokernel' _
+  have hcB : ∀ p, (Root.SheafOfModules.IsCoherent (B p)) := fun p => isCoherent_cokernel' _
     (isCoherent_idealPowSmul J _ G.obj.obj) (isCoherent_idealPowSmul J _ G.obj.obj)
   have hsuppA : ∀ p, SheafOfModules.supp (idealPowSmulModule J p G.obj.obj) ⊆
       SheafOfModules.supp G.obj.obj := fun p =>
@@ -352,7 +352,7 @@ theorem dimensionLayerClassIsStructureSheafSum :
   have hsuppB := supp_cokernel_idealPowStep_subset J G.obj.obj
   have hLFB : LocallyFinite fun p : ULift.{u} ℕ ↦ SheafOfModules.supp (B p.down) :=
     (locallyFinite_supp_idealPowSmul G.obj.obj Z hZ).subset fun p => hsuppB p.down
-  have hcS : _root_.SheafOfModules.IsCoherent (natCoproduct B) :=
+  have hcS : Root.SheafOfModules.IsCoherent (natCoproduct B) :=
     isCoherent_natCoproduct B hcB hLFB
   have hsuppS : SheafOfModules.supp (natCoproduct B) ⊆ SheafOfModules.supp G.obj.obj :=
     (supp_natCoproduct_subset B).trans (Set.iUnion_subset fun p => (hsuppB p).trans (hsuppA p))
@@ -385,7 +385,7 @@ theorem dimensionLayerClassIsStructureSheafSum :
 `Z_k(X) → K₀(Coh_{≤k}(X)/Coh_{≤k-1}(X))`, for `X` merely locally of finite type over the base. -/
 theorem cycleDimensionLayerHom_dimensionLayerCycle_eq_of (F : CoherentModulesDimLE C f k) :
     cycleDimensionLayerHom C f k (dimensionLayerCycle C f k F) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) :=
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) :=
   cycleDimensionLayerHom_dimensionLayerCycle_of_classIsStructureSheafSum C f k
     (dimensionLayerClassIsStructureSheafSum C f k) F
 
@@ -407,12 +407,12 @@ being the identity. -/
 @[stacks 02S9 "the two maps, given by their formulas, are mutually inverse isomorphisms"]
 theorem cycleDimensionLayerHom_dimensionLayerCycleHom_mutuallyInverse :
     (∀ c : CycleGroup C f k, cycleDimensionLayerHom C f k c =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
           (cycleStructureSheafDimLE C f k (cyclePositivePart C f k c))) -
-        GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
+        CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj
           (cycleStructureSheafDimLE C f k (cycleNegativePart C f k c)))) ∧
     (∀ F : CoherentModulesDimLE C f k, dimensionLayerCycleHom C f k
-        (GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)) =
+        (CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F)) =
       dimensionLayerCycle C f k F) ∧
     (dimensionLayerCycleHom C f k).comp (cycleDimensionLayerHom C f k) = AddMonoidHom.id _ ∧
     (cycleDimensionLayerHom C f k).comp (dimensionLayerCycleHom C f k) = AddMonoidHom.id _ :=
@@ -425,7 +425,7 @@ of the dimension layer `Coh_{≤k}(X)/Coh_{≤k-1}(X)`, identified by the two mu
 `∑ n_Z[Z] ↦ [⨁_{n_Z > 0} 𝒪_Z^{⊕n_Z}] - [⨁_{n_Z < 0} 𝒪_Z^{⊕-n_Z}]` and `F ↦ [F]_k`. -/
 @[stacks 02S9 "`Z_k(X) ≃ K₀(Coh_{≤k}/Coh_{≤k-1})` by the two maps of the lemma"]
 def cycleGroupAddEquivDimensionLayer :
-    CycleGroup C f k ≃+ GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) where
+    CycleGroup C f k ≃+ CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k) where
   toFun := cycleDimensionLayerHom C f k
   invFun := dimensionLayerCycleHom C f k
   left_inv := dimensionLayerCycleHom_cycleDimensionLayerHom C f k
@@ -442,7 +442,7 @@ theorem cycleGroupAddEquivDimensionLayer_apply (c : CycleGroup C f k) :
 /-- The inverse of the isomorphism of Tag 02S9 is the map `F ↦ [F]_k`. -/
 @[simp]
 theorem cycleGroupAddEquivDimensionLayer_symm_apply
-    (x : GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k)) :
+    (x : CategoryTheory.GrothendieckGroup (coherentDimensionQuotient C f (k - 1) k)) :
     (cycleGroupAddEquivDimensionLayer C f k).symm x = dimensionLayerCycleHom C f k x :=
   rfl
 

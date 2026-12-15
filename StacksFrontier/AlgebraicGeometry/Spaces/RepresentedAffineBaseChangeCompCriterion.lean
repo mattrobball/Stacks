@@ -24,16 +24,18 @@ square of rings at `M` followed by `φ` is.
   functions.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -41,17 +43,17 @@ attribute [local instance 10000] HasDerivedCategory.standard
 the derived categories of `𝒪`-modules below are spelled as in the files of the derived pullback. -/
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable {U V U' V' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+variable {U V U' V' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
   (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀)
 
 /-- The transposed unit of an affine morphism of affine representables is an isomorphism. -/
 private theorem isIso_representedAffineTransportUnit_of_isAffine {U' U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')] (g : U' ⟶ U)
     (M : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U', ⊤))) :
     IsIso (Stacks.CategoryTheory.BaseChange.transportUnit
       (RingTheory.TorIndependence.totalDerivedExtensionScalarsAdjunction
@@ -297,10 +299,10 @@ structure AffineChartwiseBaseChange (w : g' ≫ f = f' ≫ g)
   /-- The composite of Stacks 065Z with the map induced by `φ` at every affine quadruple is an
   isomorphism. -/
   isIso :
-    ∀ (U V V' U' : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    ∀ (U V V' U' : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
       (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
       (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
@@ -324,3 +326,5 @@ structure AffineChartwiseBaseChange (w : g' ≫ f = f' ≫ g)
 end Condition
 
 end AlgebraicGeometry.Space
+end
+end Stacks

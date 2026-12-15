@@ -42,15 +42,17 @@ change `H ×_{H'} Y ⟶ H` is so too.
 * [Stacks Project, Tag 03KP](https://stacks.math.columbia.edu/tag/03KP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -154,7 +156,7 @@ def spacePointsOverProdIso (sq : IsPullback a₁.hom a₂.hom p₁.hom p₂.hom)
 end Product
 
 /-- The product of two functors to types, transported along isomorphisms of the factors. -/
-def _root_.CategoryTheory.FunctorToTypes.prodMapIso {C : Type*} [Category* C]
+def _root_.Stacks.CategoryTheory.FunctorToTypes.prodMapIso {C : Type*} [Category* C]
     {F F' G G' : C ⥤ Type w} (e : F ≅ F') (e' : G ≅ G') :
     FunctorToTypes.prod F G ≅ FunctorToTypes.prod F' G' :=
   NatIso.ofComponents
@@ -164,7 +166,7 @@ def _root_.CategoryTheory.FunctorToTypes.prodMapIso {C : Type*} [Category* C]
         (NatTrans.naturality_apply e.hom f x.1) (NatTrans.naturality_apply e'.hom f x.2))
 
 /-- The universe lift of a product of functors to types is the product of the universe lifts. -/
-def _root_.CategoryTheory.FunctorToTypes.prodCompUliftFunctorIso {C : Type*} [Category* C]
+def _root_.Stacks.CategoryTheory.FunctorToTypes.prodCompUliftFunctorIso {C : Type*} [Category* C]
     (F G : C ⥤ Type u) :
     FunctorToTypes.prod F G ⋙ uliftFunctor.{u + 1, u} ≅
       FunctorToTypes.prod (F ⋙ uliftFunctor.{u + 1, u}) (G ⋙ uliftFunctor.{u + 1, u}) :=
@@ -451,3 +453,4 @@ theorem IsAffineFinitePresentationAlgebraicSpaceOver.sectionEqualizer {Y : Algeb
 end AlgebraicGeometry.Space
 
 end
+end Stacks

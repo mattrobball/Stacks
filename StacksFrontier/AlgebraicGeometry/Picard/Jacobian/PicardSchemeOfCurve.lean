@@ -43,18 +43,18 @@ namespace AlgebraicGeometry.RigidifiedPicard
 
 /-- **The Picard functor of a smooth projective curve over a separably closed field is
 representable**, as soon as a scheme `H` of the site represents `Hilb^g_{X/k}`, `g` the genus. -/
-theorem isRepresentable_picardFunctor_of_representsHilbert (B : BigFppfSite.{u}) {k : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.RigidifiedPicard.isRepresentable_picardFunctor_of_representsHilbert (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) {k : Type u}
     [Field k] [IsSepClosed k] {X : Scheme.{u}} (hX : B.Contains X) (hk : B.Contains (Spec (.of k)))
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
-    (H : BigFppfOver B (Spec (.of k)) hk)
+    (f : X ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Stacks.AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
+    (H : Stacks.AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f)
-      ((BigFppfOver.toOver B (Spec (.of k)) hk).obj H) (genus f)) :
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toOver B (Spec (.of k)) hk).obj H) (Stacks.AlgebraicGeometry.genus f)) :
     (Stacks.PicardFunctor.picardFunctor B hX hk (ObjectProperty.homMk f)).IsRepresentable :=
-  isRepresentable_picardFunctor_of_isSepClosed
+  Stacks.AlgebraicGeometry.RigidifiedPicard.isRepresentable_picardFunctor_of_isSepClosed
     (fun f hf E hE G hG =>
-      isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap f hf E hE G hG)
+      Stacks.AlgebraicGeometry.isPerfect_derivedPushforward_tensor_and_isIso_tensorFlatBaseChangeMap f hf E hE G hG)
     (fun E hE i r _ h =>
-      Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback E i r hE h)
+      Stacks.AlgebraicGeometry.Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback E i r hE h)
     B hX hk f H hH
 
 end AlgebraicGeometry.RigidifiedPicard
@@ -68,13 +68,13 @@ representable.** Let `k` be algebraically closed and `f : X ⟶ Spec k` a smooth
 on every big fppf site containing `X` and `Spec k` the Picard functor `Pic_{X/k}` is representable.
 This is the statement of [Stacks, Tag 0B9Z] over an algebraically closed field (that tag is not
 registered here). -/
-theorem isRepresentable_picardFunctor_of_isAlgClosed (B : BigFppfSite.{u}) {k : Type u} [Field k]
+theorem isRepresentable_picardFunctor_of_isAlgClosed (B : AlgebraicGeometry.BigFppfSite.{u}) {k : Type u} [Field k]
     [IsAlgClosed k] {X : Scheme.{u}} (hX : B.Contains X) (hk : B.Contains (Spec (.of k)))
-    (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProjectiveVariety k f] [Smooth f] :
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f] :
     (picardFunctor B hX hk (ObjectProperty.homMk f)).IsRepresentable :=
-  RigidifiedPicard.isRepresentable_picardFunctor_of_representsHilbert B hX hk f
-    (Stacks.Hilbert.hilbSiteObject B hk f (genus f))
-    (Stacks.Hilbert.representsHilbSiteObject B hk f (genus f))
+  AlgebraicGeometry.RigidifiedPicard.isRepresentable_picardFunctor_of_representsHilbert B hX hk f
+    (Stacks.Hilbert.hilbSiteObject B hk f (AlgebraicGeometry.genus f))
+    (Stacks.Hilbert.representsHilbSiteObject B hk f (AlgebraicGeometry.genus f))
 
 end Stacks.PicardFunctor
 

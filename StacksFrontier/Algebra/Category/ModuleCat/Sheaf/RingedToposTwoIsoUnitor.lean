@@ -56,9 +56,10 @@ and `CategoryTheory.Iso.refl` can be offered for the underlying isomorphism.
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.RingedToposHom
 
@@ -114,3 +115,4 @@ end TwoIso
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

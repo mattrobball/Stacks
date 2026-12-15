@@ -102,11 +102,13 @@ being injective and the two families being empty for want of a pair `i ≠ j`.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 open Function PiTensorProduct
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 section
 
@@ -154,7 +156,7 @@ variable {R M N ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [AddComm
 
 /-- An alternating map vanishes on a family one of whose entries is a scalar multiple of
 another entry of the same family. -/
-theorem _root_.AlternatingMap.map_eq_zero_of_eq_smul_self (f : M [⋀^ι]→ₗ[R] N) {m : ι → M}
+theorem _root_.Stacks.AlternatingMap.map_eq_zero_of_eq_smul_self (f : M [⋀^ι]→ₗ[R] N) {m : ι → M}
     {i j : ι} (hij : i ≠ j) (b : R) (h : m i = b • m j) : f m = 0 := by
   classical
   have hm : m = Function.update (Function.update m i (m j)) i (b • m j) := by
@@ -279,7 +281,7 @@ private lemma span_relSet_le_ker (φ : (⨂[A]^n M) →ₗ[A] ⋀[B]^n M)
   intro x hx
   obtain (⟨m, i, j, b, hij, hm, rfl⟩ | ⟨m, i, j, b, hij, rfl⟩) := mem_relSet.mp hx
   · simp only [SetLike.mem_coe, LinearMap.mem_ker, hφ]
-    exact (exteriorPower.ιMulti B n).map_eq_zero_of_eq_smul_self hij b hm
+    exact (AlternatingMap.map_eq_zero_of_eq_smul_self (exteriorPower.ιMulti B n) hij b hm)
   · simp [hφ, smulEntry]
 
 /-! ### Inverting the map modulo the relations -/
@@ -428,3 +430,4 @@ theorem exteriorPower.ker_eq_span_of_tprod_eq_ιMulti_of_two_lt
   · rintro x (⟨m, i, j, hij, hm, rfl⟩ | hx)
     · exact Set.mem_union_left _ (Set.mem_ofPred.mpr ⟨m, i, j, 1, hij, by rw [one_smul, hm], rfl⟩)
     · exact Set.mem_union_right _ hx
+end Stacks

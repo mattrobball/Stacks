@@ -57,7 +57,7 @@ theorem isIso_baseChangeMap {K : Type u} [Field K] {X U Y : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] (hj : j ≫ sX = sU) [LocallyOfFiniteType sX] [QuasiCompact sX]
     [LocallyOfFiniteType sU] [QuasiCompact sU] [LocallyOfFiniteType sY] [QuasiCompact sY]
     (𝓕 : Sheaf (smallEtaleTopology U) Ab.{u + 1})
-    (h𝓕 : ∀ (t : GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
+    (h𝓕 : ∀ (t : AlgebraicGeometry.GeometricPoint U) (a : (smallEtaleStalkAb t.hom).obj 𝓕),
       ∃ n : ℕ, 0 < n ∧ IsUnit ((n : ℤ) : K) ∧ n • a = 0) :
     IsIso (baseChangeMap sX sU sY j hj 𝓕) :=
   isIso_baseChangeMap_of_hypercohomologyIsoOfProperFactor sX sU sY j hj

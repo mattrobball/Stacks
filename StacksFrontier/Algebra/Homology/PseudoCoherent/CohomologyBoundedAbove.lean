@@ -61,14 +61,16 @@ true and in which the rest of this library repeatedly needs it.
 * [Stacks Project, Tag 08CD](https://stacks.math.columbia.edu/tag/08CD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.TopologicalSpace StrictlyPerfect
 
 universe d d' u v₁ u₁
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{d} C]
 
@@ -76,19 +78,20 @@ variable {C : Type u₁} [Category.{v₁} C] [Abelian C] [HasDerivedCategory.{d}
 then so does that of `τ^{≥n}E`, the two agreeing in those degrees by
 `DerivedCategory.isIso_homologyFunctor_map_truncGEπ`. -/
 theorem isLE_truncGE_obj (n : ℤ) (E : DerivedCategory C) [E.IsLE n] :
-    ((TStructure.t.truncGE n).obj E).IsLE n := by
-  rw [isLE_iff]
+    ((_root_.DerivedCategory.TStructure.t.truncGE n).obj E).IsLE n := by
+  rw [_root_.DerivedCategory.isLE_iff]
   intro i hi
-  have : IsIso ((homologyFunctor C i).map ((TStructure.t.truncGEπ n).app E)) :=
+  have : IsIso ((_root_.DerivedCategory.homologyFunctor C i).map ((_root_.DerivedCategory.TStructure.t.truncGEπ n).app E)) :=
     isIso_homologyFunctor_map_truncGEπ n i (by omega) E
-  exact (isZero_of_isLE E n i hi).of_iso
-    (asIso ((homologyFunctor C i).map ((TStructure.t.truncGEπ n).app E))).symm
+  exact (_root_.DerivedCategory.isZero_of_isLE E n i hi).of_iso
+    (asIso ((_root_.DerivedCategory.homologyFunctor C i).map ((_root_.DerivedCategory.TStructure.t.truncGEπ n).app E))).symm
 
 end DerivedCategory
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-! ### The globally bounded above case -/
 
@@ -199,7 +202,7 @@ def derivedRestrictHomologyIso (U : Opens X.carrier) (i : ℤ)
         ((derivedRestrictModules X U).obj E) ≅
       (restrictModules X U).obj
         ((DerivedCategory.homologyFunctor (OXMod.{u, u} X) i).obj E) :=
-  ((restrictModules X U).mapDerivedCategoryHomologyIso i).app E
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (restrictModules X U) i)).app E
 
 /-- **Stacks Project, Tag 09V8.** Let `X` be a ringed space, `m : ℤ` and `E` an object of the
 derived category of `𝒪_X`-modules which is locally bounded above. If the cohomology sheaf `Hⁱ(E)`
@@ -224,3 +227,4 @@ theorem isPseudoCoherentFrom_of_homology (E : DerivedCategory (OXMod.{u, u} X)) 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

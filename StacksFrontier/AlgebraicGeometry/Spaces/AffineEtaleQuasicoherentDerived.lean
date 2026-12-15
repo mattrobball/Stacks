@@ -129,22 +129,24 @@ those categories are essentially small at `u` because the affine étale site is,
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.ModulesOnACategory.QuasiCoherentEquivalence
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### Categories (3) and (4): the chaotic affine étale ringed site -/
@@ -315,8 +317,8 @@ and no comparison of structure sheaves is involved. -/
 theorem isQuasicoherentOnSite_affineEtaleModuleRestriction
     (M : SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))
-    (hM : M.IsQuasicoherentOnSite) :
-    ((affineEtaleModuleRestriction B S hS F hF).obj M).IsQuasicoherentOnSite := by
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModuleRestriction B S hS F hF).obj M)) := by
   have hd : (AffineEtale.inclusion B S hS F).IsDenseSubsite
       (AffineEtale.topology B S hS F) (SmallEtale.topology B S hS F) :=
     (AffineEtale.inclusion_isSpecialCocontinuous B S hS F hF).2
@@ -406,8 +408,8 @@ sheaves of the restricted complex with the restrictions of the cohomology sheave
 theorem derivedCategoryB_isQuasicoherentOnSite_affineEtaleRestriction_iff
     (hrefl : ∀ M : SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)),
-      ((affineEtaleModuleRestriction B S hS F hF).obj M).IsQuasicoherentOnSite →
-        M.IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModuleRestriction B S hS F hF).obj M)) →
+        (SheafOfModules.IsQuasicoherentOnSite M))
     (K : DerivedCategory
       (SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)))) :
@@ -461,8 +463,8 @@ and not merely some equivalence.  See the module docstring for the status of `hr
 noncomputable def quasicoherentDerivedAffineEtaleEquivalence
     (hrefl : ∀ M : SheafOfModules.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)),
-      ((affineEtaleModuleRestriction B S hS F hF).obj M).IsQuasicoherentOnSite →
-        M.IsQuasicoherentOnSite) :
+      (SheafOfModules.IsQuasicoherentOnSite ((affineEtaleModuleRestriction B S hS F hF).obj M)) →
+        (SheafOfModules.IsQuasicoherentOnSite M)) :
     QuasicoherentDerivedCategory.{u, u} B S hS F hF ≌
       affineEtaleQuasicoherentDerivedCategory B S hS F hF :=
   have := isClosedUnderIsomorphisms_derivedCategoryB_affineEtale B S hS F hF
@@ -473,3 +475,4 @@ noncomputable def quasicoherentDerivedAffineEtaleEquivalence
 end AlgebraicGeometry.Space
 
 end
+end Stacks

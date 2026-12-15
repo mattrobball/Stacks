@@ -4,10 +4,12 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.Equi
 public import StacksFrontier.AlgebraicGeometry.Spaces.GrothendieckExistence.EquivalencePort.ChartFormalFunctionsTransport
 public import StacksFrontier.AlgebraicGeometry.C1573Port.FormalGeometry.CompletionProper.ExceptionalComparisonMapAdjoint
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -25,17 +27,17 @@ affine scheme `V` (`AlgebraicGeometry.Space.C1573.chartAdicSystemMap`), and `α'
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
-open _root_.CategoryTheory.C1573
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.C1573 _root_.AlgebraicGeometry.Space.C1573
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open _root_.Stacks.AlgebraicGeometry.C1573 _root_.Stacks.AlgebraicGeometry.Space.C1573
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
   (J : (SheafOfModules.unit
     ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -43,8 +45,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (F : Modules.{u, u} B S hS X.obj X.property)
   (G : CoherentAdicSystems B S hS Y.obj Y.property J)
   (α : G.obj ⟶ adicQuotientSystem B S hS Y.obj Y.property J ((modulePushforward B S hS f).obj F))
-  (V : SmallEtale B S hS Y.obj) [IsAffine (chartScheme V)]
-  [IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
+  (V : SmallEtale B S hS Y.obj) [AlgebraicGeometry.IsAffine (chartScheme V)]
+  [AlgebraicGeometry.IsLocallyNoetherian (chartScheme ((smallBaseChange B S hS f hf).obj V))]
   (hF : IsCoherent B S hS X.obj X.property F)
   [IsNoetherianRing Γ(chartScheme V, ⊤)] (hfp : IsProper B S hS f.hom)
   (hJ : IsCartesianOnAffineCharts J.toSheafOfModules)
@@ -54,9 +56,9 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `((f_*𝓕)/𝒥ⁿ⁺¹)(V)` with the global sections of `(f_{V*}𝓕|_U)/𝒥(V)ⁿ⁺¹`. -/
 def C1573.chartAdicSystemMapSections (n : ℕ) :
     (chartSectionsTop B S hS V).obj (G.obj.obj (op n)) ⟶
-      (SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).obj
+      (_root_.SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).obj
         (((Stacks.Algebraization.completionFunctor _
-          (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
+          (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
             (chartPushforwardCoherent B S hS f hf V F hF hfp)).obj.obj (op n)) :=
   (chartSectionsTop B S hS V).map (α.app (op n)) ≫
     (chartPushforwardAdicQuotientEquiv B S hS f hf V J F hF hfp hJ hM n).toModuleIso.hom
@@ -75,9 +77,9 @@ theorem C1573.chartAdicSystemMapSections_naturality (n : ℕ) :
     (chartSectionsTop B S hS V).map (G.obj.map (homOfLE (Nat.le_add_right n 1)).op) ≫
         chartAdicSystemMapSections B S hS f hf J F G α V hF hfp hJ hM n =
       chartAdicSystemMapSections B S hS f hf J F G α V hF hfp hJ hM (n + 1) ≫
-        (SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).map
+        (_root_.SheafOfModules.evaluation (chartScheme V).ringCatSheaf (op ⊤)).map
           (((Stacks.Algebraization.completionFunctor _
-            (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
+            (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
               (chartPushforwardCoherent B S hS f hf V F hF hfp)).obj.map
                 (homOfLE (Nat.le_add_right n 1)).op) := by
   refine ModuleCat.hom_ext (DFunLike.ext _ _ fun m => ?_)
@@ -93,13 +95,13 @@ theorem C1573.chartAdicSystemMapSections_naturality (n : ℕ) :
   exact (congrArg (chartPushforwardAdicQuotientEquiv B S hS f hf V J F hF hfp hJ hM n) h1).trans
     ((congrArg (chartPushforwardAdicQuotientEquiv B S hS f hf V J F hF hfp hJ hM n) h2).trans h3)
 
-variable (hJqc : J.toSheafOfModules.IsQuasicoherentOnSite)
+variable (hJqc : (SheafOfModules.IsQuasicoherentOnSite J.toSheafOfModules))
 
 /-- **The map `α' : (𝒢_n(V)~) ⟶ (f_{V*}𝓕|_U)^∧` of coherent adic systems on the affine scheme
 `V`** adjoint to `α_n` on the sections over `V`. -/
 def C1573.chartAdicSystemMap : chartTildeSystem B S hS V J hJqc G ⟶
     ((Stacks.Algebraization.completionFunctor _
-      (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
         (chartPushforwardCoherent B S hS f hf V F hF hfp)) :=
   ObjectProperty.homMk (NatTrans.ofOpSequence
     (fun n => ((Stacks.Coherent.affineTildeAdjunction (chartScheme V)).homEquiv _ _).symm
@@ -128,7 +130,7 @@ theorem C1573.chartAdicSystemMap_hom_app (n : ℕ) :
 theorem C1573.chartAdicSystemMap_comp
     (β : G.obj ⋙ modulePullback B S hS f ≅
       adicQuotientSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F)
-    (hJfg : ∀ Q : SmallEtale B S hS Y.obj, IsAffine (chartScheme Q) →
+    (hJfg : ∀ Q : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
       (chartSectionsIdeal B S hS Y J Q).FG)
     (hα : α ≫ directImageCompletionComparison B S hS f hf J F =
       directImageUnitComparison B S hS f hf J F G β) :
@@ -137,7 +139,7 @@ theorem C1573.chartAdicSystemMap_comp
     haveI := isCoherent_pushforward_chartZariskiModule B S hS f hf V F hF hfp
     (chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc).hom ≫
         Stacks.Coherent.pushforwardCompletionComparison (chartBaseChangeSchemeHom B S hS f hf V)
-          (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))
+          (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))
           ((chartZariskiModule B S hS X ((smallBaseChange B S hS f hf).obj V)).obj F) =
       chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc := by
   have := isCoherent_chartZariskiModule B S hS X F hF ((smallBaseChange B S hS f hf).obj V)
@@ -161,7 +163,7 @@ theorem C1573.chartAdicSystemMap_comp
 /-- The global sections of `α'_n` on the image of a section of `𝒢_n(V)` are `α_n` on the
 sections over `V`. -/
 theorem C1573.chartAdicSystemMap_app_top (n : ℕ) (m : (G.obj.obj (op n)).val.obj (op V)) :
-    Scheme.Modules.Hom.app ((chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc).hom.app
+    AlgebraicGeometry.Scheme.Modules.Hom.app ((chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc).hom.app
         (op n)) ⊤ ((Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
           ((chartSectionsTop B S hS V).obj (G.obj.obj (op n)))).hom.hom m) =
       chartPushforwardAdicQuotientEquiv B S hS f hf V J F hF hfp hJ hM n
@@ -184,10 +186,10 @@ theorem C1573.exists_chartTopIdeal_pow_annihilates
       ((Stacks.SheafOfModules.Tensor.ringSheaf
           (smallEtaleRingedSite B S hS Y.obj Y.property).O))).Submodule)
     (hK : IsIso ((chartBaseChangeSchemeHom B S hS f hf V) ∣_
-      (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V K)).support.compl))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V K)).support.compl))
     (β : G.obj ⋙ modulePullback B S hS f ≅
       adicQuotientSystem B S hS X.obj X.property (inverseImageIdeal B S hS f hf J) F)
-    (hJfg : ∀ Q : SmallEtale B S hS Y.obj, IsAffine (chartScheme Q) →
+    (hJfg : ∀ Q : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme Q) →
       (chartSectionsIdeal B S hS Y J Q).FG)
     (hα : α ≫ directImageCompletionComparison B S hS f hf J F =
       directImageUnitComparison B S hS f hf J F G β) :
@@ -206,21 +208,21 @@ theorem C1573.exists_chartTopIdeal_pow_annihilates
     inferInstance
   have := isCoherent_pushforward_chartZariskiModule B S hS f hf V F hF hfp
   obtain ⟨t, ht, h⟩ := Stacks.Coherent.C1573.isKernelCokernelAnnihilatedByPower_of_isIso_adjoint
-    (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))
-    (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V K))
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))
+    (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V K))
     (chartBaseChangeSchemeHom B S hS f hf V) hK (chartTildeSystem B S hS V J hJqc G)
     ((chartZariskiModule B S hS X ((smallBaseChange B S hS f hf).obj V)).obj F)
     (chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc)
     (fun n => isIso_adjoint_chartGamma B S hS f hf J F G β V hF hJ hJfg hJqc n.unop)
     (chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc)
     (chartAdicSystemMap_comp B S hS f hf J F G α V hF hfp hJ hM hJqc β hJfg hα)
-  have hr' : ∀ r ∈ chartTopIdeal B S hS V K ^ t, r ∈ (Scheme.IdealSheafData.ofIdealTop
-      (chartTopIdeal B S hS V K)).ideal ⟨⊤, isAffineOpen_top (chartScheme V)⟩ ^ t :=
+  have hr' : ∀ r ∈ chartTopIdeal B S hS V K ^ t, r ∈ (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+      (chartTopIdeal B S hS V K)).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩ ^ t :=
     fun r hr => by rwa [Stacks.Coherent.ofIdealTop_ideal_top]
   refine ⟨t, ht, fun k => ⟨fun r hr x hx => ?_, fun r hr y => ?_⟩⟩
   · have h0 := Stacks.Coherent.smul_eq_zero_of_app_eq_zero_affine
       ((chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc).hom.app (op k)) (h k).1
-      ⟨⊤, isAffineOpen_top (chartScheme V)⟩ (hr' r hr)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩ (hr' r hr)
       (x := (Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
           ((chartSectionsTop B S hS V).obj (G.obj.obj (op k)))).hom.hom x)
       ((chartAdicSystemMap_app_top B S hS f hf J F G α V hF hfp hJ hM hJqc k x).trans
@@ -231,19 +233,19 @@ theorem C1573.exists_chartTopIdeal_pow_annihilates
         (((map_smul _ r x).trans h0).trans (map_zero _).symm)
   · have : ((chartTildeSystem B S hS V J hJqc G).obj.obj (op k)).IsQuasicoherent :=
       Stacks.Coherent.affineTilde_quasicoherent (chartScheme V) _
-    have : (((Stacks.Algebraization.completionFunctor _
-          (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
-            (chartPushforwardCoherent B S hS f hf V F hF hfp)).obj.obj (op k)).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (((Stacks.Algebraization.completionFunctor _
+          (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
+            (chartPushforwardCoherent B S hS f hf V F hF hfp)).obj.obj (op k))) :=
       ((Stacks.Algebraization.completionFunctor _
-          (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
+          (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
             (chartPushforwardCoherent B S hS f hf V F hF hfp)).property.1 k
     have : (((Stacks.Algebraization.completionFunctor _
-          (Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
+          (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (chartTopIdeal B S hS V J))).obj
             (chartPushforwardCoherent B S hS f hf V F hF hfp)).obj.obj (op k)).IsQuasicoherent :=
       (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent _).1
     obtain ⟨s, hs⟩ := Stacks.Coherent.smul_mem_range_of_cokernel_eq_bot_affine
       ((chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc).hom.app (op k)) (h k).2
-      ⟨⊤, isAffineOpen_top (chartScheme V)⟩ (hr' r hr)
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (chartScheme V)⟩ (hr' r hr)
       (chartPushforwardAdicQuotientEquiv B S hS f hf V J F hF hfp hJ hM k y)
     refine ⟨(Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
           ((chartSectionsTop B S hS V).obj (G.obj.obj (op k)))).toLinearEquiv.symm s, ?_⟩
@@ -252,7 +254,7 @@ theorem C1573.exists_chartTopIdeal_pow_annihilates
       k) r y).symm
     refine (chartAdicSystemMap_app_top B S hS f hf J F G α V hF hfp hJ hM hJqc k _).symm.trans ?_
     refine Eq.trans ?_ hs
-    exact congrArg (Scheme.Modules.Hom.app
+    exact congrArg (AlgebraicGeometry.Scheme.Modules.Hom.app
       ((chartAdicSystemMap B S hS f hf J F G α V hF hfp hJ hM hJqc).hom.app (op k)) ⊤)
       ((Stacks.Coherent.affineTildeSectionsIso (chartScheme V)
           ((chartSectionsTop B S hS V).obj (G.obj.obj (op k)))).toLinearEquiv.apply_symm_apply s)
@@ -260,3 +262,4 @@ theorem C1573.exists_chartTopIdeal_pow_annihilates
 end AlgebraicGeometry.Space
 
 end
+end Stacks

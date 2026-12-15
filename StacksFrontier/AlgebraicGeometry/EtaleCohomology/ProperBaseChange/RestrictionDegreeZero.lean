@@ -112,19 +112,19 @@ theorem bijective_etaleAbelianUnit_app_iff_set {T : X.Etale}
     Function.Bijective
         (((etaleAbelianInverseImageDirectImageAdj.{u, 0} i).unit.app F).hom.app (op T)) ↔
       Function.Bijective (((smallEtaleInverseImageAdjunction.{u, 0} i).unit.app
-        ((sheafCompose X.smallEtaleTopology (forget AddCommGrpCat.{u + 1})).obj F)).hom.app
+        ((sheafCompose X.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1})).obj F)).hom.app
           (op T)) := by
   have hiso : IsIso (coefficientPullbackComparison (smallEtaleBaseChange i) X.smallEtaleTopology
-      Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F) := by
+      Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F) := by
     rw [← coefficientPullbackTwoSquare_app]
     infer_instance
   exact bijective_iff_of_comp_eq (a := id) Function.bijective_id
     (b := (coefficientPullbackComparison (smallEtaleBaseChange i) X.smallEtaleTopology
-      Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F).hom.app _)
+      Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F).hom.app _)
     ((isIso_iff_bijective _).mp inferInstance)
     (funext fun x ↦ (congrFun (congrArg (fun φ ↦ φ.hom.app (op T))
       (coefficientPullbackComparison_unit (smallEtaleBaseChange i) X.smallEtaleTopology
-        Y.smallEtaleTopology (forget AddCommGrpCat.{u + 1}) F)) x).symm)
+        Y.smallEtaleTopology (CategoryTheory.forget AddCommGrpCat.{u + 1}) F)) x).symm)
 
 end Abelian
 

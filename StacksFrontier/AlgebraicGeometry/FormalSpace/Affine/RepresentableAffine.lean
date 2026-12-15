@@ -58,11 +58,13 @@ stages change.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The source of a representable affine map of fppf sheaves to a sheaf presented as a directed
 colimit of affine schemes along thickenings is presented in the same way: the presentation of
@@ -73,15 +75,15 @@ This is the geometric half of Stacks 0AKP, part (1). It assumes neither set-theo
 and produces neither, so it applies to a formal spectrum over a site which is not large enough
 to contain the coproduct of its quotient spectra. -/
 theorem hasThickeningPresentation_of_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : X ⟶ Y)
     (hY : FormalSpace.HasThickeningPresentation B S hS Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     FormalSpace.HasThickeningPresentation B S hS X := by
   obtain ⟨I, pre, hI, hd, D, hD, ⟨hYcol⟩⟩ := hY
@@ -97,23 +99,23 @@ theorem hasThickeningPresentation_of_affine
 formal algebraic space is an affine formal algebraic space. -/
 @[stacks 0AKP "affine_source"]
 theorem isAffineFormalAlgebraicSpace_of_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : X ⟶ Y)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     IsAffineFormalAlgebraicSpace B S hS X := by
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   have hSet : SatisfiesSetTheoreticCondition B S hS X := by
     let _ : B.topology.Subcanonical := BigFppfSite.subcanonical_topology B
     let _ : J.Subcanonical := inferInstance
-    let eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+    let eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
     obtain ⟨U, R, hU, hR, hUrep, hRrep, p, hp, q, hq⟩ := hY.1
     let F := sheafToPresheaf J (Type (u + 1))
     let eU : hU ≅ G.obj U :=
@@ -175,14 +177,14 @@ theorem isAffineFormalAlgebraicSpace_of_affine
 /-- The source of a representable affine map to a countably indexed sheaf is
 countably indexed. -/
 theorem isCountablyIndexed_of_affine
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY_countable : IsCountablyIndexed B S hS Y) :
     IsCountablyIndexed B S hS X := by
@@ -202,17 +204,18 @@ theorem isCountablyIndexed_of_affine
 countably indexed. -/
 @[stacks 0AKP "countably_indexed_source"]
 theorem isCountablyIndexed_of_affine'
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f)
     (hY_countable : FormalSpace.IsCountablyIndexed B S hS Y) :
     FormalSpace.IsCountablyIndexed B S hS X :=
   isCountablyIndexed_of_affine B S hS f hf hY_countable
 
 end AlgebraicGeometry
+end Stacks

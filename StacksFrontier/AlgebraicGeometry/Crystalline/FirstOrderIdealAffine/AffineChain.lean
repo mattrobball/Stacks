@@ -11,10 +11,11 @@ change of scalars, and the resulting bijectivity of the canonical map of [Stacks
 object with affine ambient scheme, for a crystal with `F_T` quasi-coherent.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace PresheafOfModules
-open scoped AlgebraicGeometry TensorProduct ChangeOfRings
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace _root_.PresheafOfModules
+open scoped _root_.AlgebraicGeometry _root_.TensorProduct ChangeOfRings
 
 universe v₁ u₁ u
 
@@ -129,7 +130,7 @@ theorem bijective_ambientFirstOrderComparisonTop (hM : IsSheafCrystal M) :
 def ambientPullbackSectionTop (x : Γ(ambientSchemeModules M A, ⊤)) :
     Γ((Scheme.Modules.pullback (firstOrderThickeningSiteP₀ S A).targetHom.hom).obj
       (ambientSchemeModules M A), ⊤) :=
-  Scheme.Modules.pullbackSection (firstOrderThickeningSiteP₀ S A).targetHom.hom
+  AlgebraicGeometry.Scheme.Modules.pullbackSection (firstOrderThickeningSiteP₀ S A).targetHom.hom
     (ambientSchemeModules M A) ⊤ ⊤ (top_le_preimage_siteP₀ A) x
 
 /-- **The normalisation of the comparison map in the ambient spelling**: it carries the pullback
@@ -141,7 +142,7 @@ theorem ambientFirstOrderComparison_pullbackSection
       (firstOrderThickeningSiteP₀ S A).targetHom.hom ⁻¹ᵁ ⊤)
     (x : Γ(ambientSchemeModules M A, ⊤)) :
     (ambientFirstOrderComparison M A).app ⊤
-        (Scheme.Modules.pullbackSection (firstOrderThickeningSiteP₀ S A).targetHom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (firstOrderThickeningSiteP₀ S A).targetHom.hom
           (ambientSchemeModules M A) ⊤ ⊤ h x) =
       ambientModuleSection M (firstOrderThickeningObject S A)
         (moduleSiteRestrict M (restrictOpenMapTop (firstOrderThickeningSiteP₀ S A))
@@ -242,7 +243,7 @@ variable [IsAffine A.thickening.target.scheme]
 /-- The affine base-change comparison of [Stacks, Tag 01I9] at the whole of the two ambient
 schemes, which are affine. -/
 abbrev affineBaseChangeTopIso :=
-  affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
     (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteP₀ A)
 
@@ -385,7 +386,7 @@ buys the crossing with a `backward.isDefEq.respectTransparency` option around it
 `ModuleCat` object whose carrier it is. -/
 theorem affineBaseChangeTop_one_tmul
     (a : Γ(ambientSchemeModules M A, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
         (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteP₀ A)).hom ((1 : Γ(
         (firstOrderThickeningObject S A).thickening.target.scheme,
@@ -393,7 +394,7 @@ theorem affineBaseChangeTop_one_tmul
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         ((firstOrderThickeningSiteP₀ S A).targetHom.hom.appLE ⊤ ⊤
           (top_le_preimage_siteP₀ A)).hom] a) = ambientPullbackSectionTopModule M A a :=
-  affinePullbackSectionsBaseChangeIso_one_tmul (firstOrderThickeningSiteP₀ S A).targetHom.hom
+  AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul (firstOrderThickeningSiteP₀ S A).targetHom.hom
     (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteP₀ A) a
 
@@ -405,14 +406,14 @@ theorem affineBaseChangeTop_tmul
     (r : Γ((firstOrderThickeningObject S A).thickening.target.scheme,
       (⊤ : (firstOrderThickeningObject S A).thickening.target.scheme.Opens)))
     (a : Γ(ambientSchemeModules M A, (⊤ : A.thickening.target.scheme.Opens))) :
-    (affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
         (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteP₀ A)).hom (r ⊗ₜ[
         Γ(A.thickening.target.scheme, (⊤ : A.thickening.target.scheme.Opens)),
         ((firstOrderThickeningSiteP₀ S A).targetHom.hom.appLE ⊤ ⊤
           (top_le_preimage_siteP₀ A)).hom] a) =
       r • ambientPullbackSectionTopModule M A a :=
-  (affinePullbackSectionsBaseChangeIso_tmul (firstOrderThickeningSiteP₀ S A).targetHom.hom
+  (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_tmul (firstOrderThickeningSiteP₀ S A).targetHom.hom
     (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
     (top_le_preimage_siteP₀ A) r a).trans
       (congrArg (fun z ↦ r • z) (affineBaseChangeTop_one_tmul M A a))
@@ -425,7 +426,7 @@ asked to identify the abbreviation and the `ModuleCat.ExtendScalars` carrier of 
 the same step. -/
 theorem affineBaseChangeTopIso_eq :
     affineBaseChangeTopIso M A =
-      affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
+      AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (firstOrderThickeningSiteP₀ S A).targetHom.hom
         (ambientSchemeModules M A) (isAffineOpen_top _) (isAffineOpen_top _)
         (top_le_preimage_siteP₀ A) := rfl
 
@@ -535,3 +536,4 @@ end Crystalline.GlobalCrystallineSituation
 end
 
 end
+end Stacks

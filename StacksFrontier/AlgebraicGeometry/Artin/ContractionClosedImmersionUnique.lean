@@ -16,15 +16,17 @@ point of `U'`), hence vanishes.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An object of the site over `S` is *good* for the situation when it is a point of `U'`, or a
 point of `W` lying over `Z`. These are the points at which the ideal of Stacks 0GHE vanishes. -/
@@ -37,33 +39,33 @@ def IsGoodPoint (c : ContractionSituation B S hS)
 
 /-- The morphism of affine charts induced by a ring map. -/
 noncomputable def affineHom {A A' : Type u} [CommRing A] [CommRing A']
-    {hA : B.Contains (Spec (.of A))} (hA' : B.Contains (Spec (.of A'))) (f : Spec (.of A) ⟶ S)
+    {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} (hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
     (φ : A →+* A') :
-    FormalSpace.affineOver B S hS hA' (Spec.map (CommRingCat.ofHom φ) ≫ f) ⟶
+    FormalSpace.affineOver B S hS hA' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ f) ⟶
       FormalSpace.affineOver B S hS hA f :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom φ)))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
     (by apply ObjectProperty.hom_ext; rfl)
 
 /-- The chart ring map of `affineHom hA' f φ` sends `a` to `φ a`, viewed as a global section of
 `Spec A'` through `Scheme.ΓSpecIso`. -/
 theorem chartRing_affineHom {A A' : Type u} [CommRing A] [CommRing A']
-    {hA : B.Contains (Spec (.of A))} (hA' : B.Contains (Spec (.of A'))) (f : Spec (.of A) ⟶ S)
+    {hA : B.Contains (AlgebraicGeometry.Spec (.of A))} (hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))) (f : AlgebraicGeometry.Spec (.of A) ⟶ S)
     (φ : A →+* A') (a : A) :
     FormalSpace.chartRing (affineHom (hS := hS) (hA := hA) hA' f φ) a =
-      (Scheme.ΓSpecIso (CommRingCat.of A')).inv (φ a) :=
-  (congrArg (fun g => g.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))).symm
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A')).inv (φ a) :=
+  (congrArg (fun g => g.hom a) (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom φ))).symm
 
 /-- **The Krull argument.** Over an affine chart `Spec A`, let `J` have properties (1) and (3) of
 `exists_chartIdeal` for an ideal `I` such that points killing a power of `I` lie over `Z`. An
 element of `A` vanishing at every good affine point lies in `J`. -/
 theorem mem_of_forall_isGoodPoint (c : ContractionSituation B S hS)
     (Z : Set (Space.points B S hS (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u))))
-    {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (Spec (.of A))}
-    {f : Spec (.of A) ⟶ S} (I J : Ideal A)
+    {A : Type u} [CommRing A] [IsNoetherianRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+    {f : AlgebraicGeometry.Spec (.of A) ⟶ S} (I J : Ideal A)
     (hZpts : ∀ (V : BigFppfOver B S hS) (v : V ⟶ FormalSpace.affineOver B S hS hA f) (n : ℕ),
       I ^ (n + 1) ≤ RingHom.ker (FormalSpace.chartRing v) →
         Set.range (Space.pointsMap B S hS (yoneda.obj V) (terminal.from (yoneda.obj V))) ⊆ Z)
-    (h1 : ∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (h1 : ∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
         (v : V ⟶ FormalSpace.affineOver B S hS hA f),
           J ≤ RingHom.ker (FormalSpace.chartRing v) → I.map (FormalSpace.chartRing v) = ⊤ →
             Nonempty (c.U'.toFunctor.obj (Opposite.op V)))
@@ -72,7 +74,7 @@ theorem mem_of_forall_isGoodPoint (c : ContractionSituation B S hS)
             I ^ (n + 1) ≤ RingHom.ker (FormalSpace.chartRing v) →
               Nonempty (c.W.obj.obj (Opposite.op V)))
     (x : A)
-    (hx : ∀ (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hx : ∀ (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
       (v : V ⟶ FormalSpace.affineOver B S hS hA f), c.IsGoodPoint Z V →
         FormalSpace.chartRing v x = 0) :
     x ∈ J := by
@@ -86,7 +88,7 @@ theorem mem_of_forall_isGoodPoint (c : ContractionSituation B S hS)
     | succ m =>
       let K := J ⊔ I ^ (m + 1)
       let T := (BigAffineFppf.inclusion B S hS).obj (FormalSpace.quotientOver B S hS f hA K)
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
         (FormalSpace.quotientOver B S hS f hA K).property
       let t := Space.quotientToAffineOver B S hS f hA K
       have hker : RingHom.ker (FormalSpace.chartRing t) = K :=
@@ -105,21 +107,21 @@ theorem mem_of_forall_isGoodPoint (c : ContractionSituation B S hS)
     let Ab := Localization.Away b
     let φ : A →+* Ab ⧸ J.map (algebraMap A Ab) :=
       (Ideal.Quotient.mk _).comp (algebraMap A Ab)
-    have hAb : B.Contains (Spec (.of Ab)) :=
-      B.contains_of_isOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A Ab))) hA
-    have hR : B.Contains (Spec (.of (Ab ⧸ J.map (algebraMap A Ab)))) :=
+    have hAb : B.Contains (AlgebraicGeometry.Spec (.of Ab)) :=
+      B.contains_of_isOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ab))) hA
+    have hR : B.Contains (AlgebraicGeometry.Spec (.of (Ab ⧸ J.map (algebraMap A Ab)))) :=
       FormalSpace.contains_spec_quotient B hAb _
-    let T := FormalSpace.affineOver B S hS hR (Spec.map (CommRingCat.ofHom φ) ≫ f)
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
-      inferInstanceAs (IsAffine (Spec _))
+    let T := FormalSpace.affineOver B S hS hR (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ f)
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) :=
+      inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
     let t : T ⟶ FormalSpace.affineOver B S hS hA f := affineHom hR f φ
     have hrt : ∀ a, FormalSpace.chartRing t a = 0 ↔ φ a = 0 := fun a => by
       rw [chartRing_affineHom]
       constructor
       · intro h
-        have := congrArg (Scheme.ΓSpecIso (CommRingCat.of (Ab ⧸ J.map (algebraMap A Ab)))).hom h
+        have := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Ab ⧸ J.map (algebraMap A Ab)))).hom h
         rw [Iso.inv_hom_id_apply] at this
-        exact this.trans ((Scheme.ΓSpecIso
+        exact this.trans ((AlgebraicGeometry.Scheme.ΓSpecIso
           (CommRingCat.of (Ab ⧸ J.map (algebraMap A Ab)))).hom.hom.map_zero)
       · intro h
         rw [h]
@@ -152,3 +154,4 @@ theorem mem_of_forall_isGoodPoint (c : ContractionSituation B S hS)
   exact Ideal.Quotient.eq_zero_iff_mem.1 h0
 
 end AlgebraicGeometry.Artin.ContractionSituation
+end Stacks

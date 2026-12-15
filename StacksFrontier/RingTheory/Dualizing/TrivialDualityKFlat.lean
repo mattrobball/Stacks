@@ -81,9 +81,10 @@ universe transport of perfectness is therefore part of any proof that uses it.
 * [The Stacks Project, Tag 0ATK](https://stacks.math.columbia.edu/tag/0ATK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -487,3 +488,4 @@ theorem card_of_isIso_comparison
 
 end Stacks0BZE
 end
+end Stacks

@@ -33,6 +33,7 @@ every level to an isomorphism of towers.
 
 @[expose] public section
 
+namespace Stacks
 universe u u'
 
 open CategoryTheory Limits
@@ -53,6 +54,7 @@ theorem nonempty_sections_of_isMittagLeffler {E : ℕᵒᵖ ⥤ Type u} (hML : E
   exact ⟨E.toEventualRangesSectionsEquiv (Types.limitEquivSections _ s)⟩
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The Mittag-Leffler condition is preserved by postcomposition with an arbitrary functor of
 types. The condition asks that the range of one transition map be contained in the range of
@@ -236,3 +238,4 @@ theorem nonempty_natIso_of_isMittagLeffler_isoTower (A B : ℕᵒᵖ ⥤ C)
 end Tower
 
 end CategoryTheory.Functor
+end Stacks

@@ -91,11 +91,11 @@ theorem mem_genericPoints_of_relativeDimension_eq (C : ChowSituation.{u}) (f : X
 `𝒪_{X, ξ}`.** -/
 theorem stalkIdeal_integralComponentAt_mem_minimalPrimes [IsLocallyNoetherian X] {ξ η : X}
     (hη : η ∈ genericPoints X) (hspec : η ⤳ ξ) :
-    (integralComponentAt η).stalkIdeal ξ ∈ minimalPrimes (X.presheaf.stalk ξ) := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt η) ξ) ∈ minimalPrimes (X.presheaf.stalk ξ) := by
   have hηmax : IsMax η := isMax_of_mem_genericPoints ⟨η, hη⟩
   obtain ⟨q, hq, hqη⟩ := (bijOn_fromSpecStalk_minimalPrimes_bot ξ).surjOn
     ⟨hspec, fun η' hb => (Specializes.antisymm hb (hηmax hb)).eq⟩
-  have hstalk : (integralComponentAt (X.fromSpecStalk ξ q)).stalkIdeal ξ = q.asIdeal :=
+  have hstalk : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal (integralComponentAt (X.fromSpecStalk ξ q)) ξ) = q.asIdeal :=
     stalkIdeal_vanishingIdeal_closure_fromSpecStalk ξ q
   rw [← hqη, hstalk]
   exact hq
@@ -144,13 +144,13 @@ theorem componentDivisorCoefficient_eq_zero_of_not_specializes (C : ChowSituatio
 /-! ### The two quotient cycles -/
 
 variable (C : ChowSituation.{u}) (f : X ⟶ C.S) [LocallyOfFiniteType f] (L F : X.Modules)
-  (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [F.IsCoherent] {k : ℤ}
+  (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
   (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-  (hX : HasNoEmbeddedPoints X)
-  (hF : HasNoEmbeddedAssociatedPoints F)
+  (hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+  (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
   (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
   (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-  (hs : IsRegularMeromorphicSection X.sheaf L s)
+  (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
 
 /-- **The cycle `[𝒬₁]_k`** of the first denominator quotient of [Stacks, Tag 02SW]: it is
 coherent by part (2) of the tag and supported in delta-dimension at most `k`, so it has a cycle
@@ -244,7 +244,7 @@ theorem denominatorQuotients_cycle_sub_apply_eq_finsum (x : X) :
     exact ⟨fun h => ⟨h.1, hspec, h.2⟩, fun h => ⟨h.1, h.2.2⟩⟩
   rw [hsum]
   by_cases hδ : relativeDimension C.dimensionFunction f x = k
-  · by_cases hx : x ∈ denominatorBadLocus X L s
+  · by_cases hx : x ∈ AlgebraicGeometry.denominatorBadLocus X L s
     · obtain ⟨V, hxV, hVaff, a, b, e, hbas, hbt, ha, hb, hid⟩ :=
         exists_affineOpen_sectionRatio_sheafMultiplicity_sub_eq_finsum_componentOrd C f L F s
           hdim hX hF hSupp hL hs hx hδ
@@ -252,11 +252,11 @@ theorem denominatorQuotients_cycle_sub_apply_eq_finsum (x : X) :
           hSupp hL hs hδ,
         denominatorQuotientCycle_apply_of_relativeDimension_eq C f L F s hdim hX hF hSupp hL hs
           hδ]
-      have hfull : _root_.SheafOfModules.supp F = Set.univ :=
-        (_root_.SheafOfModules.supp_eq_moduleSheaf_supp F).symm.trans hSupp
+      have hfull : SheafOfModules.supp F = Set.univ :=
+        (SheafOfModules.supp_eq_moduleSheaf_supp F).symm.trans hSupp
       have hsets : {η : X | η ∈ genericPoints X ∧ η ⤳ x ∧
             relativeDimension C.dimensionFunction f η = k + 1} =
-          {η : X | η ∈ _root_.SheafOfModules.supp F ∧ η ⤳ x ∧
+          {η : X | η ∈ SheafOfModules.supp F ∧ η ⤳ x ∧
             relativeDimension C.dimensionFunction f η = k + 1} :=
         Set.ext fun η => ⟨fun h => ⟨by rw [hfull]; trivial, h.2⟩,
           fun h => ⟨mem_genericPoints_of_relativeDimension_eq C f hdim h.2.2, h.2⟩⟩
@@ -268,11 +268,11 @@ theorem denominatorQuotients_cycle_sub_apply_eq_finsum (x : X) :
         hxV hbas hbt ha hb) ?_
       exact (componentDivisorCoefficient_eq C f L s hL hs hηgp hη.2.2 x).symm
     · have hQ1 : x ∉ SheafOfModules.supp (denominatorQuotientDecl L F s) := fun h =>
-        hx (denominatorIdealTimesModuleι_cokernel_support X L F s h)
+        hx (AlgebraicGeometry.denominatorIdealTimesModuleι_cokernel_support X L F s h)
       have hQ2 : x ∉ SheafOfModules.supp
           (@DenominatorStalk.denominatorSectionQuotientDecl X L F s
             (LocallyOfFiniteType.isLocallyNoetherian f) hL hs inferInstance hF hSupp) := fun h =>
-        hx (denominatorIdealTimesModuleMul_cokernel_supp X L F s hL hs hF hSupp h)
+        hx (AlgebraicGeometry.denominatorIdealTimesModuleMul_cokernel_supp X L F s hL hs hF hSupp h)
       rw [denominatorSectionQuotientCycle_apply_of_relativeDimension_eq C f L F s hdim hX hF
           hSupp hL hs hδ,
         denominatorQuotientCycle_apply_of_relativeDimension_eq C f L F s hdim hX hF hSupp hL hs

@@ -32,15 +32,17 @@ blowups) and a scheme over `Uᵢ` dominating the base change of `Y`.
 * [Stacks Project, Tag 0BHM](https://stacks.math.columbia.edu/tag/0BHM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ClosedPointNeighborhoods
 
@@ -53,7 +55,7 @@ change of `A` to that of `Y` comes from a map `A ⟶ Y` over `X`, by the fullnes
 theorem exists_hom_of_forall_pullback_hom {A Y : AlgebraicSpaces B S hS} (g : A ⟶ D.space)
     (l : Y ⟶ D.space) (hg : IsIso (pullback.snd g.hom D.openAwayFromPoints.ι))
     (hl : IsIso (pullback.snd l.hom D.openAwayFromPoints.ι))
-    (m : ∀ i, pullback g.hom (D.toSpaceHom i).hom ⟶ pullback l.hom (D.toSpaceHom i).hom)
+    (m : ∀ i, Limits.pullback g.hom (D.toSpaceHom i).hom ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom)
     (hm : ∀ i, m i ≫ pullback.snd l.hom (D.toSpaceHom i).hom =
       pullback.snd g.hom (D.toSpaceHom i).hom) :
     ∃ h : A ⟶ Y, h ≫ l = g := by
@@ -75,11 +77,11 @@ change of `A` maps to that of `Y` over `Uᵢ`. -/
 theorem exists_pullback_hom_of_stageRep (i : Fin n) {A Y : AlgebraicSpaces B S hS}
     {g : A ⟶ D.space} (l : Y ⟶ D.space) {Z : Over (D.neighborhoodScheme i)}
     (hrep : D.StageRep i g Z) {P : BigFppfOver B S hS} (qP : P ⟶ (D.neighborhood i).scheme)
-    (hP : yoneda.obj P ⟶ pullback l.hom (D.toSpaceHom i).hom)
+    (hP : yoneda.obj P ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom)
     (hhP : hP ≫ pullback.snd l.hom (D.toSpaceHom i).hom = yoneda.map qP)
     (k : Z.left ⟶ (BigFppfOver.toScheme B S hS).obj P)
     (hk : k ≫ (BigFppfOver.toScheme B S hS).map qP = Z.hom) :
-    ∃ m : pullback g.hom (D.toSpaceHom i).hom ⟶ pullback l.hom (D.toSpaceHom i).hom,
+    ∃ m : Limits.pullback g.hom (D.toSpaceHom i).hom ⟶ Limits.pullback l.hom (D.toSpaceHom i).hom,
       m ≫ pullback.snd l.hom (D.toSpaceHom i).hom = pullback.snd g.hom (D.toSpaceHom i).hom := by
   obtain ⟨W, q, Φ, θ, hΦ, hθ⟩ := hrep
   have hv : (θ.hom ≫ k) ≫ B.inclusion.map P.hom = B.inclusion.map W.hom := by
@@ -104,3 +106,4 @@ end ClosedPointNeighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

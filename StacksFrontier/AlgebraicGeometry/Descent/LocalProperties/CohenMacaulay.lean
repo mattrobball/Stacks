@@ -29,31 +29,33 @@ locality of each of those conjuncts is the content of Tag 036A.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A Cohen–Macaulay scheme is locally Noetherian. -/
 private alias isLocallyNoetherian_of_isCohenMacaulay := IsCohenMacaulay.isLocallyNoetherian
 
 /-- Being Cohen–Macaulay is local Noetherianity together with Serre's condition `(Sₖ)` for
 every `k`. -/
-private lemma isCohenMacaulay_iff_forall_noetherian_and_hasPropertySk (X : Scheme.{u}) :
+private lemma isCohenMacaulay_iff_forall_noetherian_and_hasPropertySk (X : AlgebraicGeometry.Scheme.{u}) :
     IsCohenMacaulay X ↔
-      ∀ k : ℕ, ∃ h : IsLocallyNoetherian X, @HasPropertySk X h k := by
+      ∀ k : ℕ, ∃ h : AlgebraicGeometry.IsLocallyNoetherian X, @HasPropertySk X h k := by
   refine ⟨fun h k => ?_, fun h => ?_⟩
-  · let : IsLocallyNoetherian X := isLocallyNoetherian_of_isCohenMacaulay h
+  · let : AlgebraicGeometry.IsLocallyNoetherian X := isLocallyNoetherian_of_isCohenMacaulay h
     exact ⟨inferInstance, (isCohenMacaulay_iff_forall_hasPropertySk X).mp h k⟩
-  · let : IsLocallyNoetherian X := (h 0).choose
+  · let : AlgebraicGeometry.IsLocallyNoetherian X := (h 0).choose
     exact (isCohenMacaulay_iff_forall_hasPropertySk X).mpr fun k => (h k).choose_spec
 
 /-- **Stacks Project, Tag 036B.** Being Cohen–Macaulay is local for syntomic coverings. -/
 @[stacks 036B]
 instance isCohenMacaulay_isLocal_syntomic :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => IsCohenMacaulay X)
-      (Scheme.precoverage @Syntomic) where
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => IsCohenMacaulay X)
+      (AlgebraicGeometry.Scheme.precoverage @Syntomic) where
   of_iso e h := (isCohenMacaulay_iff_forall_noetherian_and_hasPropertySk _).2 fun k =>
     (isLocallyNoetherian_and_hasPropertySk_isLocal_syntomic k).of_iso e
       ((isCohenMacaulay_iff_forall_noetherian_and_hasPropertySk _).1 h k)
@@ -66,3 +68,4 @@ instance isCohenMacaulay_isLocal_syntomic :
       fun _ _ hf => (isCohenMacaulay_iff_forall_noetherian_and_hasPropertySk _).1 (h hf) k
 
 end AlgebraicGeometry
+end Stacks

@@ -28,6 +28,7 @@ Leibniz rule along `ref` is the Leibniz rule along any other lift of `c`.
   values and the difference is subtraction of values.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry.Space.ChartDescent
@@ -177,3 +178,4 @@ end SquareZero
 end AlgebraicGeometry.Space.ChartDescent
 
 end
+end Stacks

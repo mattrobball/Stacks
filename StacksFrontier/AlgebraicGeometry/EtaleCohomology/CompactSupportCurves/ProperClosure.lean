@@ -73,7 +73,7 @@ section Closure
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (Λ : Type r) [Ring Λ]
 
 /-- **`H^q_c(X, ℱ) ≅ H^q(Z, ι_! ℱ)`** for the scheme-theoretic closure `Z` of `X` in the
 compactification `j`, with `ι : X ⟶ Z` the induced open immersion. The derived lower shriek
@@ -123,7 +123,7 @@ theorem exists_proper_compactlySupportedCohomology_iso (Λ : Type r) [CommRing �
     [IsNoetherianRing Λ] :
     ∀ {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
       [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f],
-      topologicalKrullDim X ≤ 1 → ∀ j : CompactificationOf (Over.mk f),
+      topologicalKrullDim X ≤ 1 → ∀ j : AlgebraicGeometry.CompactificationOf (Over.mk f),
       ∃ (Z : Scheme.{u}) (πZ : Z ⟶ Spec (.of k)) (ι : X ⟶ Z) (_ : IsOpenImmersion ι),
         IsProper πZ ∧ topologicalKrullDim Z ≤ 1 ∧ ∀ F : EtaleModules.{u, r} Λ X,
           (IsConstructibleEtaleModule Λ F →
@@ -141,7 +141,7 @@ theorem exists_proper_compactlySupportedCohomology_iso (Λ : Type r) [CommRing �
   have : CompactSpace (j.closedSpace (𝟙 X)) := QuasiCompact.compactSpace_of_compactSpace πZ
   have : QuasiSeparatedSpace (j.closedSpace (𝟙 X)) := quasiSeparatedSpace_of_quasiSeparated πZ
   refine ⟨j.closedSpace (𝟙 X), πZ, ι, inferInstance, inferInstance,
-    (topologicalKrullDim_le_of_isOpenImmersion_of_denseRange k πZ ι
+    (AlgebraicGeometry.topologicalKrullDim_le_of_isOpenImmersion_of_denseRange k πZ ι
       (IsDominant.denseRange (f := ι))).trans hX, fun F ↦ ⟨fun hF ↦ ?_, fun hF ↦ ?_,
         fun q ↦ ⟨compactlySupportedCohomologyGroupUnboundedClosureIso k f j Λ F q⟩⟩⟩
   · exact isConstructibleEtaleModule_etaleModuleExtensionByZero Λ ι F hF

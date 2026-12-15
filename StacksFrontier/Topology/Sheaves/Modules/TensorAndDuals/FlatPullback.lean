@@ -24,7 +24,7 @@ The pullback of a flat sheaf of modules along a morphism of ringed spaces is fla
 @[expose] public section
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction TensorProduct
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction TensorProduct
 open TopologicalSpace
 
 universe u

@@ -60,6 +60,7 @@ structure, so that no particular hom-set bijection is fixed by the statement.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -1272,3 +1273,4 @@ public theorem indEtaleQuotientLift_fullyFaithful
   exact ⟨adj.fullyFaithfulROfIsIsoCounit⟩
 
 end AlgebraicGeometry.ProEtale
+end Stacks

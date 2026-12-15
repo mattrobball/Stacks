@@ -42,13 +42,13 @@ namespace AlgebraicGeometry.Scheme.Modules
 variable {X : Scheme.{u}}
 
 /-- A composite of morphisms of modules on sections, elementwise. -/
-theorem comp_val_app_apply {A B C : X.Modules} (φ : A ⟶ B) (ψ : B ⟶ C) (U : X.Opensᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.comp_val_app_apply {A B C : X.Modules} (φ : A ⟶ B) (ψ : B ⟶ C) (U : X.Opensᵒᵖ)
     (x : A.val.obj U) :
     ((φ ≫ ψ).val.app U).hom x = (ψ.val.app U).hom ((φ.val.app U).hom x) :=
   rfl
 
 /-- The comparison `f_* g_* ≅ (f ≫ g)_*` is the identity on sections. -/
-theorem comp_pushforwardComp_hom_val_app_apply {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.comp_pushforwardComp_hom_val_app_apply {Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (M : X.Modules) {A : Z.Modules}
     (φ : A ⟶ (Scheme.Modules.pushforward g).obj ((Scheme.Modules.pushforward f).obj M))
     (U : Z.Opensᵒᵖ) (x : A.val.obj U) :
@@ -57,7 +57,7 @@ theorem comp_pushforwardComp_hom_val_app_apply {Y Z : Scheme.{u}} (f : X ⟶ Y) 
   rfl
 
 /-- The pushforward of a morphism of modules, on sections. -/
-theorem pushforward_map_val_app_apply {Y : Scheme.{u}} (f : X ⟶ Y) {M N : X.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.pushforward_map_val_app_apply {Y : Scheme.{u}} (f : X ⟶ Y) {M N : X.Modules}
     (ψ : M ⟶ N) (U : Y.Opens) (x : M.val.obj (op (f ⁻¹ᵁ U))) :
     (((Scheme.Modules.pushforward f).map ψ).val.app (op U)).hom x =
       (ψ.val.app (op (f ⁻¹ᵁ U))).hom x :=
@@ -66,16 +66,16 @@ theorem pushforward_map_val_app_apply {Y : Scheme.{u}} (f : X ⟶ Y) {M N : X.Mo
 /-- **The point of `𝐕(ℱ)` of a base-changed point**: composing a point `u : W ⟶ 𝐕(g^*ℱ)` over
 `T` with the base-change morphism `𝐕(g^*ℱ) ⟶ 𝐕(ℱ)` gives the point whose module morphism is the
 transpose of that of `u`. -/
-theorem vectorBundleHomEquiv_map_comp_vectorBundleBaseChangeOver {T : Scheme.{u}} (g : T ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_map_comp_vectorBundleBaseChangeOver {T : Scheme.{u}} (g : T ⟶ X)
     (F : X.Modules) [F.IsQuasicoherent] [((Scheme.Modules.pullback g).obj F).IsQuasicoherent]
-    {W : Over T} (v : W ⟶ vectorBundleOver T (F := (Scheme.Modules.pullback g).obj F)) :
-    vectorBundleHomEquiv F ((Over.map g).obj W)
-        ((Over.map g).map v ≫ vectorBundleBaseChangeOver g F) =
-      transposeEquiv g F W (vectorBundleHomEquiv _ W v) :=
-  (vectorBundleHomEquiv_comp F ((Over.map g).map v) (vectorBundleBaseChangeOver g F)).trans
-    ((congrArg (· ≫ _) ((vectorBundleHomEquiv F _).apply_symm_apply _)).trans
-      ((transposeEquiv_comp g F v _).symm.trans
-        (congrArg (transposeEquiv g F W) ((vectorBundleHomEquiv_comp _ v (𝟙 _)).symm.trans
+    {W : Over T} (v : W ⟶ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleOver T (F := (Scheme.Modules.pullback g).obj F)) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv F ((Over.map g).obj W)
+        ((Over.map g).map v ≫ Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeOver g F) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.transposeEquiv g F W (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv _ W v) :=
+  (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_comp F ((Over.map g).map v) (Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeOver g F)).trans
+    ((congrArg (· ≫ _) ((Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv F _).apply_symm_apply _)).trans
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.transposeEquiv_comp g F v _).symm.trans
+        (congrArg (Stacks.AlgebraicGeometry.Scheme.Modules.transposeEquiv g F W) ((Stacks.AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_comp _ v (𝟙 _)).symm.trans
           (congrArg _ (Category.comp_id v))))))
 
 end AlgebraicGeometry.Scheme.Modules
@@ -104,10 +104,10 @@ an affine open this is `Stacks.Conormal.normalConeToNormalBundle_appLE`. -/
 theorem normalConeToNormalBundle_appLE_of_opens (U : Z.Opens)
     (h : normalConeToBase i ⁻¹ᵁ U ≤
       normalConeToNormalBundle i ⁻¹ᵁ
-        (Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U)) :
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U)) :
     (Stacks.RelativeSpec.universalAlgebraMap (normalBundleSituation i)).right.app (op U) ≫
         (normalConeToNormalBundle i).appLE
-          (Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (conormalSheafDegreeOne i) ⁻¹ᵁ U)
           (normalConeToBase i ⁻¹ᵁ U) h =
       (conormalSymmetricAlgebraSheafHom i).right.hom.app (op U) ≫
         (Stacks.RelativeSpec.universalAlgebraMap
@@ -123,7 +123,7 @@ abbrev normalConeOver : Over Z := Over.mk (normalConeToBase i)
 
 /-- The canonical morphism `C_ZX ⟶ N_ZX` as a morphism of schemes over `Z`. -/
 def normalConeToNormalBundleOver :
-    normalConeOver i ⟶ Scheme.Modules.vectorBundleOver Z (F := conormalSheafDegreeOne i) :=
+    normalConeOver i ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundleOver Z (F := conormalSheafDegreeOne i) :=
   Over.homMk (normalConeToNormalBundle i) (normalConeToNormalBundle_toBase i)
 
 /-- **The module morphism `𝒞_{Z/X} ⟶ π_* 𝒪_{C_ZX}` of the canonical morphism `C_ZX ⟶ N_ZX`** is
@@ -131,60 +131,60 @@ the inclusion of the degree-one part of the conormal algebra: on a local section
 `𝒞_{Z/X}` over any open `V` it is the image `coneIncl i 1 V y` of `y` in `Γ(C_ZX, π⁻¹V)`. -/
 theorem vectorBundleHomEquiv_normalConeToNormalBundleOver_app (V : Z.Opens)
     (y : (conormalSheafDegreeOne i).val.obj (op V)) :
-    ((Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
+    ((AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
         (normalConeToNormalBundleOver i)).val.app (op V)) y =
       Stacks.Deformation.coneIncl i 1 V y := by
-  have := Scheme.Modules.isAffineHom_vectorBundleOver Z (F := conormalSheafDegreeOne i)
+  have := AlgebraicGeometry.Scheme.Modules.isAffineHom_vectorBundleOver Z (F := conormalSheafDegreeOne i)
   refine (congrArg (fun φ : conormalSheafDegreeOne i ⟶
-      Scheme.Modules.structurePushforward (normalConeOver i).hom => (φ.val.app (op V)) y)
-    (Scheme.Modules.vectorBundleHomEquiv_apply (conormalSheafDegreeOne i) (normalConeOver i)
+      AlgebraicGeometry.Scheme.Modules.structurePushforward (normalConeOver i).hom => (φ.val.app (op V)) y)
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_apply (conormalSheafDegreeOne i) (normalConeOver i)
       (normalConeToNormalBundleOver i))).trans ?_
   refine (Stacks.RelativeSpec.ungradedAlgebraSheafModuleHomEquiv_apply_val_app _ _ _ _ _ _ V
     y).trans ?_
   have hle : (normalConeOver i).hom ⁻¹ᵁ V ≤ (normalConeToNormalBundleOver i).left ⁻¹ᵁ
-      ((Scheme.Modules.vectorBundleOver Z (F := conormalSheafDegreeOne i)).hom ⁻¹ᵁ V) :=
+      ((AlgebraicGeometry.Scheme.Modules.vectorBundleOver Z (F := conormalSheafDegreeOne i)).hom ⁻¹ᵁ V) :=
     preimage_le_preimage_preimage _ _
   have hpA := pushforwardAlgebraMap_app (normalConeToNormalBundleOver i) V hle
   have hN := normalConeToNormalBundle_appLE_of_opens i V hle
   have hB := Stacks.RelativeSpec.ungradedToGradedRight_ungradedAlgebraSheafIncl Z
-    (Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i))
-    (Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i)) 1 V
-    ((Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i))
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i)) 1 V
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y)
   have hS := SheafOfModules.GradedAlgebra.ungradedIncl_ungradedSheafMap (conormalSymmetricHom i)
-    (X := op V) 1 ((Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app
+    (X := op V) 1 ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app
       (op V) y)
   have hgen : ((conormalSymmetricHom i).app 1).val.app (op V)
-      ((Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y) = y :=
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y) = y :=
     congrArg (fun φ : conormalSheafDegreeOne i ⟶ conormalSheafDegreeOne i => φ.val.app (op V) y)
       (conormalSymmetricHom_gen i)
-  have e1 : ((Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom ≫
-      (Scheme.Modules.vectorBundlePushforwardIso Z (F := conormalSheafDegreeOne i)).inv ≫
+  have e1 : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso Z (F := conormalSheafDegreeOne i)).inv ≫
         pushforwardAlgebraMap (normalConeToNormalBundleOver i)).right.hom.app (op V) =
-      (Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom.right.hom.app
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom.right.hom.app
         (op V) ≫
-      (Scheme.Modules.vectorBundlePushforwardIso Z
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso Z
         (F := conormalSheafDegreeOne i)).inv.right.hom.app
         (op V) ≫ (pushforwardAlgebraMap (normalConeToNormalBundleOver i)).right.hom.app (op V) :=
     rfl
-  have hB' : ((Scheme.Modules.symmetricAlgebraSheafComparison
+  have hB' : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison
       (conormalSheafDegreeOne i)).hom.right.hom.app (op V)).hom
       (Stacks.RelativeSpec.ungradedAlgebraSheafIncl Z
-        (Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i))
-        (Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i)) 1 V
-        ((Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y)) =
-      (Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i)).ungradedIncl 1
-        ((Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y) := hB
-  have key : ((Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom ≫
-      (Scheme.Modules.vectorBundlePushforwardIso Z (F := conormalSheafDegreeOne i)).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i))
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i)) 1 V
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y)) =
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra Z (conormalSheafDegreeOne i)).ungradedIncl 1
+        ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen Z (conormalSheafDegreeOne i)).val.app (op V) y) := hB
+  have key : ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso Z (F := conormalSheafDegreeOne i)).inv ≫
         pushforwardAlgebraMap (normalConeToNormalBundleOver i)).right.hom.app (op V) =
-      (Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom.right.hom.app
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison (conormalSheafDegreeOne i)).hom.right.hom.app
         (op V) ≫ (conormalSymmetricAlgebraSheafHom i).right.hom.app (op V) ≫
         (Stacks.RelativeSpec.universalAlgebraMap
           ((normalBundleSituation i).withAlgebra (conormalAlgebraSheaf i)
               (isQuasicoherent_conormalAlgebraSheaf i))).right.app (op V) := by
-    refine e1.trans (congrArg (fun k => (Scheme.Modules.symmetricAlgebraSheafComparison
+    refine e1.trans (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheafComparison
       (conormalSheafDegreeOne i)).hom.right.hom.app (op V) ≫ k) ?_)
-    refine (congrArg (fun k => (Scheme.Modules.vectorBundlePushforwardIso Z
+    refine (congrArg (fun k => (AlgebraicGeometry.Scheme.Modules.vectorBundlePushforwardIso Z
       (F := conormalSheafDegreeOne i)).inv.right.hom.app (op V) ≫ k) hpA).trans ?_
     exact hN
   refine (ConcreteCategory.congr_hom key _).trans ?_
@@ -219,9 +219,9 @@ abbrev canonicalPullbackHomOne :
 
 /-- The canonical morphism of Stacks 0634 into the pushforward, on sections. -/
 theorem canonicalPushforwardHom_val_app_apply (n : ℤ) (W : Z'.Opens)
-    (a : (conormalPiece i' n).val.obj (op W)) :
+    (a : (AlgebraicGeometry.conormalPiece i' n).val.obj (op W)) :
     ((AlgebraicGeometry.canonicalPushforwardHom i i' f g comm n).val.app (op W)).hom a =
-      (conormalAlgebraHom i i' f g comm).hom.map n (f ⁻¹ᵁ W) W le_rfl a :=
+      (AlgebraicGeometry.conormalAlgebraHom i i' f g comm).hom.map n (f ⁻¹ᵁ W) W le_rfl a :=
   rfl
 
 /-- **The degree-one inclusions of the conormal algebras are natural**: for a commutative square
@@ -229,25 +229,25 @@ of closed immersions, the inclusion `𝒞_{Z'/X'} ⟶ π'_* 𝒪_{C_{Z'}X'}` fol
 morphism of normal cones is the transpose of the canonical map `f^* 𝒞_{Z'/X'} ⟶ 𝒞_{Z/X}` of
 Stacks 0634 followed by the inclusion `𝒞_{Z/X} ⟶ π_* 𝒪_{C_ZX}`. -/
 theorem transposeEquiv_canonicalPullbackHom_comp :
-    Scheme.Modules.transposeEquiv f (conormalSheafDegreeOne i') (normalConeOver i)
+    AlgebraicGeometry.Scheme.Modules.transposeEquiv f (conormalSheafDegreeOne i') (normalConeOver i)
         ((AlgebraicGeometry.canonicalPullbackHom i i' f g comm).hom 1 ≫
-          Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
+          AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
             (normalConeToNormalBundleOver i)) =
-      Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i') (normalConeOver i')
+      AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i') (normalConeOver i')
           (normalConeToNormalBundleOver i') ≫
         AlgebraSheaf.underlyingModuleMap
           (pushforwardAlgebraMap (normalConeMapOfSquareOver i i' f g comm)) := by
   have h1 : (Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _
       ((AlgebraicGeometry.canonicalPullbackHom i i' f g comm).hom 1 ≫
-        Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
+        AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
           (normalConeToNormalBundleOver i)) =
       AlgebraicGeometry.canonicalPushforwardHom i i' f g comm 1 ≫
         (Scheme.Modules.pushforward f).map
-          (Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
             (normalConeToNormalBundleOver i)) :=
     (Adjunction.homEquiv_naturality_right _ _ _).trans
       (congrArg (· ≫ _) (Equiv.apply_symm_apply _ _))
-  refine ((Scheme.Modules.transposeEquiv_apply f (conormalSheafDegreeOne i') (normalConeOver i)
+  refine ((AlgebraicGeometry.Scheme.Modules.transposeEquiv_apply f (conormalSheafDegreeOne i') (normalConeOver i)
     _).trans (congrArg (· ≫ _) h1)).trans ?_
   refine Stacks.BasisRestriction.moduleSheafHom_ext_onBasis _ _ (fun V : Z'.affineOpens => V.val)
     (by rw [Subtype.range_coe]; exact Z'.isBasis_affineOpens) _ _ fun V => ?_
@@ -257,31 +257,31 @@ theorem transposeEquiv_canonicalPullbackHom_comp :
     preimage_le_preimage_preimage _ _
   have hpA := pushforwardAlgebraMap_app (normalConeMapOfSquareOver i i' f g comm) V.val hle
   have hL := vectorBundleHomEquiv_normalConeToNormalBundleOver_app i (f ⁻¹ᵁ V.val)
-    ((conormalAlgebraHom i i' f g comm).hom.map 1 (f ⁻¹ᵁ V.val) V.val le_rfl a)
+    ((AlgebraicGeometry.conormalAlgebraHom i i' f g comm).hom.map 1 (f ⁻¹ᵁ V.val) V.val le_rfl a)
   have hR := vectorBundleHomEquiv_normalConeToNormalBundleOver_app i' V.val a
   have hsq := Stacks.Deformation.normalConeMapOfSquare_appLE_coneIncl i i' f g comm V 1 a hle
-  refine (Scheme.Modules.comp_pushforwardComp_hom_val_app_apply (normalConeOver i).hom f
+  refine (AlgebraicGeometry.Scheme.Modules.comp_pushforwardComp_hom_val_app_apply (normalConeOver i).hom f
     (SheafOfModules.unit _)
     (AlgebraicGeometry.canonicalPushforwardHom i i' f g comm 1 ≫
         (Scheme.Modules.pushforward f).map
-          (Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
             (normalConeToNormalBundleOver i))) _ a).trans ?_
-  refine (Scheme.Modules.comp_val_app_apply
+  refine (AlgebraicGeometry.Scheme.Modules.comp_val_app_apply
     (AlgebraicGeometry.canonicalPushforwardHom i i' f g comm 1)
     ((Scheme.Modules.pushforward f).map
-          (Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
+          (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i) (normalConeOver i)
             (normalConeToNormalBundleOver i))) _ a).trans ?_
-  refine (Scheme.Modules.pushforward_map_val_app_apply f _ V.val _).trans ?_
+  refine (AlgebraicGeometry.Scheme.Modules.pushforward_map_val_app_apply f _ V.val _).trans ?_
   refine (congrArg _ (canonicalPushforwardHom_val_app_apply i i' f g comm 1 V.val a)).trans ?_
   refine (hL.trans hsq.symm).trans ?_
-  refine Eq.trans ?_ (Scheme.Modules.comp_val_app_apply
-    (Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i') (normalConeOver i')
+  refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Modules.comp_val_app_apply
+    (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i') (normalConeOver i')
       (normalConeToNormalBundleOver i'))
     (AlgebraSheaf.underlyingModuleMap
       (pushforwardAlgebraMap (normalConeMapOfSquareOver i i' f g comm))) _ a).symm
   refine Eq.trans ?_ (AlgebraSheaf.underlyingModuleMap_val_app_apply
     (pushforwardAlgebraMap (normalConeMapOfSquareOver i i' f g comm)) (op V.val)
-    (((Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i') (normalConeOver i')
+    (((AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i') (normalConeOver i')
       (normalConeToNormalBundleOver i')).val.app (op V.val)).hom a)).symm
   refine Eq.trans ?_ (ConcreteCategory.congr_hom hpA.symm _)
   exact congrArg _ hR.symm
@@ -295,33 +295,33 @@ theorem normalConeMapOfSquare_comp_normalConeToNormalBundle :
       (conormalSheafDegreeOne i')
     normalConeMapOfSquare i i' f g comm ≫ normalConeToNormalBundle i' =
       normalConeToNormalBundle i ≫
-        (Scheme.Modules.vectorBundleMap Z
+        (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
           (canonicalPullbackHomOne i i' f g comm)).left ≫
-          Scheme.Modules.vectorBundleBaseChangeMap f (conormalSheafDegreeOne i') := by
+          AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap f (conormalSheafDegreeOne i') := by
   have := Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback f
     (conormalSheafDegreeOne i')
   have key : normalConeMapOfSquareOver i i' f g comm ≫ normalConeToNormalBundleOver i' =
-      (Over.map f).map (normalConeToNormalBundleOver i ≫ Scheme.Modules.vectorBundleMap Z
+      (Over.map f).map (normalConeToNormalBundleOver i ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
           (canonicalPullbackHomOne i i' f g comm)) ≫
-        Scheme.Modules.vectorBundleBaseChangeOver f (conormalSheafDegreeOne i') := by
-    apply (Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i')
+        AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeOver f (conormalSheafDegreeOne i') := by
+    apply (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv (conormalSheafDegreeOne i')
       ((Over.map f).obj (normalConeOver i))).injective
-    refine (Scheme.Modules.vectorBundleHomEquiv_comp (conormalSheafDegreeOne i')
+    refine (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_comp (conormalSheafDegreeOne i')
       (normalConeMapOfSquareOver i i' f g comm) (normalConeToNormalBundleOver i')).trans ?_
     refine (transposeEquiv_canonicalPullbackHom_comp i i' f g comm).symm.trans ?_
-    refine Eq.trans ?_ (Scheme.Modules.vectorBundleHomEquiv_map_comp_vectorBundleBaseChangeOver f
+    refine Eq.trans ?_ (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_map_comp_vectorBundleBaseChangeOver f
       (conormalSheafDegreeOne i') _).symm
-    exact congrArg (Scheme.Modules.transposeEquiv f (conormalSheafDegreeOne i')
-      (normalConeOver i)) (Scheme.Modules.vectorBundleHomEquiv_comp_vectorBundleMap
+    exact congrArg (AlgebraicGeometry.Scheme.Modules.transposeEquiv f (conormalSheafDegreeOne i')
+      (normalConeOver i)) (AlgebraicGeometry.Scheme.Modules.vectorBundleHomEquiv_comp_vectorBundleMap
         (canonicalPullbackHomOne i i' f g comm) (normalConeOver i)
         (normalConeToNormalBundleOver i)).symm
   have hl := congrArg (fun φ => φ.left) key
   refine hl.trans ?_
-  change (normalConeToNormalBundle i ≫ (Scheme.Modules.vectorBundleMap Z
+  change (normalConeToNormalBundle i ≫ (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z
           (canonicalPullbackHomOne i i' f g comm)).left) ≫
-      (Scheme.Modules.vectorBundleBaseChangeOver f (conormalSheafDegreeOne i')).left = _
+      (AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeOver f (conormalSheafDegreeOne i')).left = _
   exact (Category.assoc _ _ _).trans (congrArg (normalConeToNormalBundle i ≫ ·)
-    (congrArg (_ ≫ ·) (Scheme.Modules.vectorBundleBaseChangeMap_eq f _).symm))
+    (congrArg (_ ≫ ·) (AlgebraicGeometry.Scheme.Modules.vectorBundleBaseChangeMap_eq f _).symm))
 
 end Square
 

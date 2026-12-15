@@ -246,29 +246,29 @@ and the target is a sheaf, hence separated. The braiding itself is in general *n
 before sheafifying. -/
 theorem braiding_comp_toSheafify (P : PresheafOfModulesOfCommRing.{w} 𝒪)
     (hP : IsLocallyCyclic 𝒪 J P) :
-    (β_ P P).hom ≫ toSheafify 𝒪 h𝒪 (P ⊗ P) = toSheafify 𝒪 h𝒪 (P ⊗ P) := by
+    (β_ P P).hom ≫ Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P) = Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P) := by
   refine PresheafOfModules.hom_ext fun U ↦ ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_)
   obtain ⟨S, hS, hcyc⟩ := hP U.unop
-  refine Stacks.SheafRankOne.isSeparated_val 𝒪 h𝒪 ((sheafify 𝒪 h𝒪).obj (P ⊗ P))
+  refine Stacks.SheafRankOne.isSeparated_val 𝒪 h𝒪 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj (P ⊗ P))
     U.unop S hS _ _ fun Y f hf ↦ ?_
   obtain ⟨e, he⟩ := hcyc f hf
   have key : (P ⊗ P).map f.op ((β_ P P).hom.app U x) = (P ⊗ P).map f.op x := by
     rw [← PresheafOfModules.naturality_apply (β_ P P).hom f.op x,
       braiding_app_eq_id 𝒪 P (op Y) e he]
     rfl
-  have h1 := (PresheafOfModules.naturality_apply (toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op
+  have h1 := (PresheafOfModules.naturality_apply (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op
     ((β_ P P).hom.app U x)).symm
-  have h2 := PresheafOfModules.naturality_apply (toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op x
-  exact h1.trans ((congrArg (fun z ↦ (toSheafify 𝒪 h𝒪 (P ⊗ P)).app (op Y) z) key).trans h2)
+  have h2 := PresheafOfModules.naturality_apply (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P)) f.op x
+  exact h1.trans ((congrArg (fun z ↦ (Stacks.SheafOfModules.TensorSheafification.toSheafify 𝒪 h𝒪 (P ⊗ P)).app (op Y) z) key).trans h2)
 
 /-- **Sheafification sends the self-braiding of a locally cyclic presheaf of modules to the
 identity.** -/
 theorem sheafify_map_braiding (P : PresheafOfModulesOfCommRing.{w} 𝒪)
     (hP : IsLocallyCyclic 𝒪 J P) :
-    (sheafify 𝒪 h𝒪).map (β_ P P).hom = 𝟙 ((sheafify 𝒪 h𝒪).obj (P ⊗ P)) :=
+    (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map (β_ P P).hom = 𝟙 ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).obj (P ⊗ P)) :=
   (map_eq_of_unit_comp_eq (sheafifyAdjunction 𝒪 h𝒪) (β_ P P).hom (𝟙 (P ⊗ P))
       ((braiding_comp_toSheafify 𝒪 h𝒪 P hP).trans (id_comp _).symm)).trans
-    ((sheafify 𝒪 h𝒪).map_id _)
+    ((Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).map_id _)
 
 end Sheafify
 
@@ -294,7 +294,7 @@ isomorphic to the sheafification of its own underlying presheaf of modules. -/
 theorem braiding_eq_id_of_isLocallyCyclic (L : SheafOfModules.{w} (structureSheaf 𝒪 h𝒪))
     (hL : IsLocallyCyclic 𝒪 J L.val) : (β_ L L).hom = 𝟙 (L ⊗ L) :=
   braiding_eq_id_of_iso ((Stacks.SheafInternalHom.sheafifyCounitIso 𝒪 h𝒪).app L).symm
-    (braiding_eq_id_of_localization (sheafify 𝒪 h𝒪) (Stacks.SheafInternalHom.localIso 𝒪 h𝒪)
+    (braiding_eq_id_of_localization (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪) (Stacks.SheafInternalHom.localIso 𝒪 h𝒪)
       (Iso.refl _) L.val (sheafify_map_braiding 𝒪 h𝒪 L.val hL))
 
 end SheafBraiding
@@ -329,7 +329,7 @@ local instance presheafMonoidalPreadditiveStructure :
 
 /-- Sheafification of presheaves of modules is additive, being a left adjoint whose right
 adjoint is additive. -/
-local instance sheafifyAdditive : (sheafify 𝒪 h𝒪).Additive :=
+local instance sheafifyAdditive : (Stacks.SheafOfModules.TensorSheafification.sheafify 𝒪 h𝒪).Additive :=
   (sheafifyAdjunction 𝒪 h𝒪).left_adjoint_additive
 
 attribute [local instance] Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -367,7 +367,7 @@ end Additive
 
 section RingedSpace
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {X : RingedSpace.{u, u}}
 
@@ -455,7 +455,7 @@ end RingedSpace
 
 section Scheme
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules

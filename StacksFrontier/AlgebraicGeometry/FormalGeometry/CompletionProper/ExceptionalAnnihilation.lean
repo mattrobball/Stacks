@@ -124,14 +124,14 @@ public theorem supp_cokernel_subset_support_of_isIso_restrict (K : Y.IdealSheafD
 quasi-coherent sheaf of ideals. If a morphism `c` of coherent `𝒪_Y`-modules restricts to an
 isomorphism on the open `V = Y ∖ V(𝒦)`, then one positive power of `𝒦` annihilates both
 `Ker(c)` and `Coker(c)`. -/
-public theorem exists_pos_idealPowerMultiple_kernel_cokernel_eq_bot [IsNoetherian Y]
-    (K : Y.IdealSheafData) {G H : Y.Modules} [G.IsCoherent] [H.IsCoherent] (c : G ⟶ H)
+public theorem exists_pos_idealPowerMultiple_kernel_cokernel_eq_bot [AlgebraicGeometry.IsNoetherian Y]
+    (K : Y.IdealSheafData) {G H : Y.Modules} [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent H)] (c : G ⟶ H)
     (hc : IsIso ((Scheme.Modules.restrictFunctor (Scheme.Opens.ι K.support.compl)).map c)) :
     ∃ t : ℕ, 0 < t ∧ idealPowerMultiple K t (kernel (C := Y.Modules) c) = ⊥ ∧
       idealPowerMultiple K t (cokernel (C := Y.Modules) c) = ⊥ := by
-  have _ : (kernel (C := Y.Modules) c).IsCoherent :=
+  have _ : (Root.SheafOfModules.IsCoherent (kernel (C := Y.Modules) c)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel c
-  have _ : (cokernel (C := Y.Modules) c).IsCoherent :=
+  have _ : (Root.SheafOfModules.IsCoherent (cokernel (C := Y.Modules) c)) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel c
   obtain ⟨n, hn⟩ := (AlgebraicGeometry.exists_idealPowerMultiple_eq_bot_iff_supp_subset
     (kernel (C := Y.Modules) c) K).2 (supp_kernel_subset_support_of_isIso_restrict K c hc)

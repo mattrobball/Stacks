@@ -51,8 +51,8 @@ concludes. The morphisms are stated over `Y : Over (Spec A)` so that the `A`-lin
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
@@ -64,118 +64,118 @@ universe u
 
 namespace AlgebraicGeometry.DualizingDivisor
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A]
+variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Stacks.IsNormalDomain A]
   (Y : Over (Spec (.of A))) [IsProper Y.hom] [CompactSpace Y.left] [QuasiSeparatedSpace Y.left]
 
 /-- `RΓ(X, 𝒪_X[2])`, the complex `K` of the proof of [Stacks, Tag 0EA2]. -/
-abbrev derivedSectionsUnitShift : DerivedCategory (ModuleCat.{u} A) :=
-  (derivedGlobalSectionsOver Y.hom).obj
+abbrev _root_.Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift : DerivedCategory (ModuleCat.{u} A) :=
+  (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver Y.hom).obj
     ((singleFunctor Y.left.Modules (-2)).obj (Stacks.Ample.unitModule Y.left))
 
 /-- **Duality on `𝒪_X[2]`.** When `ω_X^• = f^×(ω_A[2])` lies in degrees `≥ -2`, maps
 `𝒪_X ⟶ H^{-2}(ω_X^•)` are maps `𝒪_X[2] ⟶ ω_X^•`, which by the adjunction `Rf_* ⊣ f^×` are maps
 `RΓ(X, 𝒪_X[2]) ⟶ ω_A[2]`. -/
-def unitHomDualityEquiv (ωA : ModuleCat.{u} A) [(dualizingComplex Y.hom ωA).obj.IsGE (-2)] :
+def _root_.Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv (ωA : ModuleCat.{u} A) [(Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj.IsGE (-2)] :
     (Stacks.Ample.unitModule Y.left ⟶
-        (homologyFunctor Y.left.Modules (-2)).obj (dualizingComplex Y.hom ωA).obj) ≃
-      (derivedSectionsUnitShift Y ⟶ (singleFunctor (ModuleCat.{u} A) (-2)).obj ωA) :=
-  (Equiv.ofBijective _ (bijective_homologyFromSingle_of_isGE (Stacks.Ample.unitModule Y.left)
-    (dualizingComplex Y.hom ωA).obj (-2))).symm.trans
+        (homologyFunctor Y.left.Modules (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj) ≃
+      (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y ⟶ (singleFunctor (ModuleCat.{u} A) (-2)).obj ωA) :=
+  (Equiv.ofBijective _ (Stacks.DerivedCategory.bijective_homologyFromSingle_of_isGE (Stacks.Ample.unitModule Y.left)
+    (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj (-2))).symm.trans
     ((ObjectProperty.fullyFaithfulι _).homEquiv.symm.trans
-      (dualityHomEquiv Y.hom (singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2)) _))
+      (Stacks.AlgebraicGeometry.DualizingDivisor.dualityHomEquiv Y.hom (Stacks.AlgebraicGeometry.DualizingDivisor.singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2)) _))
 
-omit [IsLocalRing A] [IsNormalDomain A] in
+omit [IsLocalRing A] [Stacks.IsNormalDomain A] in
 /-- An explicit formula for `unitHomDualityEquiv` as the composite of its three bijections. -/
-theorem unitHomDualityEquiv_apply (ωA : ModuleCat.{u} A) [(dualizingComplex Y.hom ωA).obj.IsGE (-2)]
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv_apply (ωA : ModuleCat.{u} A) [(Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj.IsGE (-2)]
     (g : Stacks.Ample.unitModule Y.left ⟶
-      (homologyFunctor Y.left.Modules (-2)).obj (dualizingComplex Y.hom ωA).obj) :
-    unitHomDualityEquiv Y ωA g = dualityHomEquiv Y.hom
-      (singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
+      (homologyFunctor Y.left.Modules (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj) :
+    Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA g = Stacks.AlgebraicGeometry.DualizingDivisor.dualityHomEquiv Y.hom
+      (Stacks.AlgebraicGeometry.DualizingDivisor.singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
       ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)
       ((ObjectProperty.fullyFaithfulι _).preimage
-        (X := singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
-        (Y := dualizingComplex Y.hom ωA) ((Equiv.ofBijective _
-        (bijective_homologyFromSingle_of_isGE (Stacks.Ample.unitModule Y.left)
-          (dualizingComplex Y.hom ωA).obj (-2))).symm g)) := rfl
+        (X := Stacks.AlgebraicGeometry.DualizingDivisor.singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
+        (Y := Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA) ((Equiv.ofBijective _
+        (Stacks.DerivedCategory.bijective_homologyFromSingle_of_isGE (Stacks.Ample.unitModule Y.left)
+          (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj (-2))).symm g)) := rfl
 
 /-- `homologyFromSingle` is natural in the source object. -/
-theorem homologyFromSingle_single_map_comp {C : Type*} [Category C] [Abelian C]
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.homologyFromSingle_single_map_comp {C : Type*} [Category C] [Abelian C]
     [HasDerivedCategory C] {P P' : C} (u : P' ⟶ P) (Y : DerivedCategory C) (q : ℤ)
     (h : (singleFunctor C q).obj P ⟶ Y) :
-    homologyFromSingle P' Y q ((singleFunctor C q).map u ≫ h) =
-      u ≫ homologyFromSingle P Y q h := by
-  rw [homologyFromSingle_apply, homologyFromSingle_apply, Functor.map_comp, ← Category.assoc,
+    Stacks.DerivedCategory.homologyFromSingle P' Y q ((singleFunctor C q).map u ≫ h) =
+      u ≫ Stacks.DerivedCategory.homologyFromSingle P Y q h := by
+  rw [Stacks.DerivedCategory.homologyFromSingle_apply, Stacks.DerivedCategory.homologyFromSingle_apply, Functor.map_comp, ← Category.assoc,
     ← Category.assoc]
   congr 1
   exact ((singleFunctorCompHomologyFunctorIso C q).inv.naturality u).symm
 
-omit [IsLocalRing A] [IsNormalDomain A] in
+omit [IsLocalRing A] [Stacks.IsNormalDomain A] in
 /-- **Linearity of the duality bijection.** Precomposing with multiplication by `b ∈ A` on `𝒪_X`
 multiplies the corresponding map `RΓ(X, 𝒪_X[2]) ⟶ ω_A[2]` by `b`. -/
-theorem unitHomDualityEquiv_smul (ωA : ModuleCat.{u} A) [(dualizingComplex Y.hom ωA).obj.IsGE (-2)]
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv_smul (ωA : ModuleCat.{u} A) [(Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj.IsGE (-2)]
     (b : A) (g : Stacks.Ample.unitModule Y.left ⟶
-      (homologyFunctor Y.left.Modules (-2)).obj (dualizingComplex Y.hom ωA).obj) :
-    letI := modulesLinear A Y
-    unitHomDualityEquiv Y ωA ((b • 𝟙 (Stacks.Ample.unitModule Y.left)) ≫ g) =
-      b • unitHomDualityEquiv Y ωA g := by
-  let := modulesLinear A Y
-  let φ := Equiv.ofBijective _ (bijective_homologyFromSingle_of_isGE
-    (Stacks.Ample.unitModule Y.left) (dualizingComplex Y.hom ωA).obj (-2))
+      (homologyFunctor Y.left.Modules (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj) :
+    letI := Stacks.AlgebraicGeometry.modulesLinear A Y
+    Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA ((b • 𝟙 (Stacks.Ample.unitModule Y.left)) ≫ g) =
+      b • Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA g := by
+  let := Stacks.AlgebraicGeometry.modulesLinear A Y
+  let φ := Equiv.ofBijective _ (Stacks.DerivedCategory.bijective_homologyFromSingle_of_isGE
+    (Stacks.Ample.unitModule Y.left) (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj (-2))
   set h := φ.symm g with hh
   have h1 : φ.symm ((b • 𝟙 (Stacks.Ample.unitModule Y.left)) ≫ g) =
       (singleFunctor Y.left.Modules (-2)).map (b • 𝟙 (Stacks.Ample.unitModule Y.left)) ≫ h := by
     rw [Equiv.symm_apply_eq]
-    change _ = homologyFromSingle _ _ (-2) _
-    rw [homologyFromSingle_single_map_comp, hh]
+    change _ = Stacks.DerivedCategory.homologyFromSingle _ _ (-2) _
+    rw [Stacks.AlgebraicGeometry.DualizingDivisor.homologyFromSingle_single_map_comp, hh]
     exact congrArg _ (φ.apply_symm_apply g).symm
-  rw [unitHomDualityEquiv_apply, unitHomDualityEquiv_apply, h1, ← hh]
-  refine (congrArg (dualityHomEquiv Y.hom
-      (singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
+  rw [Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv_apply, Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv_apply, h1, ← hh]
+  refine (congrArg (Stacks.AlgebraicGeometry.DualizingDivisor.dualityHomEquiv Y.hom
+      (Stacks.AlgebraicGeometry.DualizingDivisor.singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
       ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA))
     ((ObjectProperty.fullyFaithfulι _).preimage_comp
-      (X := singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
-      (Y := singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
+      (X := Stacks.AlgebraicGeometry.DualizingDivisor.singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
+      (Y := Stacks.AlgebraicGeometry.DualizingDivisor.singleQuasiCoherent (Stacks.Ample.unitModule Y.left) (-2))
       ((singleFunctor Y.left.Modules (-2)).map (b • 𝟙 (Stacks.Ample.unitModule Y.left)))
         h)).trans ?_
-  rw [dualityHomEquiv_comp]
-  change (derivedGlobalSectionsOver Y.hom).map
+  rw [Stacks.AlgebraicGeometry.DualizingDivisor.dualityHomEquiv_comp]
+  change (Stacks.AlgebraicGeometry.derivedGlobalSectionsOver Y.hom).map
     ((singleFunctor Y.left.Modules (-2)).map (b • 𝟙 (Stacks.Ample.unitModule Y.left))) ≫ _ = _
   rw [Functor.map_smul, CategoryTheory.Functor.map_id,
-    derivedGlobalSectionsOver_map_smul_id_of_hasDerivedCategory]
+    Stacks.AlgebraicGeometry.derivedGlobalSectionsOver_map_smul_id_of_hasDerivedCategory]
   exact (Linear.smul_comp _ _ _ _ _ _).trans (congrArg (b • ·) (Category.id_comp _))
 
 /-- **`Hom(RΓ(X, 𝒪_X[2]), ω_A[2])` is free of rank one** when `H^{-2}(ω_X^•) ≅ 𝒪_X(E)` for an
 effective Cartier divisor `E` over the closed point: by duality it is `Hom(𝒪_X, 𝒪_X(E))`, which
 is `A · s_E` freely (`exists_eq_smul_canonicalHom`, `eq_zero_of_smul_canonicalHom_eq_zero`). -/
-theorem hom_derivedSectionsUnitShift_free (hdim : ringKrullDim A = 2) (hY : IsModification Y.hom)
-    (ωA : ModuleCat.{u} A) [(dualizingComplex Y.hom ωA).obj.IsGE (-2)]
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.hom_derivedSectionsUnitShift_free (hdim : ringKrullDim A = 2) (hY : Stacks.AlgebraicGeometry.IsModification Y.hom)
+    (ωA : ModuleCat.{u} A) [(Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj.IsGE (-2)]
     (E : Y.left.IdealSheafData) (hE : ∀ x : Y.left, x ∈ E.support → Y.hom x = closedPoint A)
-    (e : (homologyFunctor Y.left.Modules (-2)).obj (dualizingComplex Y.hom ωA).obj ≅
-      divisorSheaf E) :
-    (∀ χ : derivedSectionsUnitShift Y ⟶ (singleFunctor (ModuleCat.{u} A) (-2)).obj ωA,
-      ∃ b : A, χ = b • unitHomDualityEquiv Y ωA (canonicalHom E ≫ e.inv)) ∧
-    ∀ b : A, b • unitHomDualityEquiv Y ωA (canonicalHom E ≫ e.inv) = 0 → b = 0 := by
-  let := modulesLinear A Y
-  have key : ∀ b : A, b • unitHomDualityEquiv Y ωA (canonicalHom E ≫ e.inv) =
-      unitHomDualityEquiv Y ωA ((b • canonicalHom E) ≫ e.inv) := by
+    (e : (homologyFunctor Y.left.Modules (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj ≅
+      Stacks.AlgebraicGeometry.DualizingDivisor.divisorSheaf E) :
+    (∀ χ : Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y ⟶ (singleFunctor (ModuleCat.{u} A) (-2)).obj ωA,
+      ∃ b : A, χ = b • Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA (Stacks.AlgebraicGeometry.DualizingDivisor.canonicalHom E ≫ e.inv)) ∧
+    ∀ b : A, b • Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA (Stacks.AlgebraicGeometry.DualizingDivisor.canonicalHom E ≫ e.inv) = 0 → b = 0 := by
+  let := Stacks.AlgebraicGeometry.modulesLinear A Y
+  have key : ∀ b : A, b • Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA (Stacks.AlgebraicGeometry.DualizingDivisor.canonicalHom E ≫ e.inv) =
+      Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA ((b • Stacks.AlgebraicGeometry.DualizingDivisor.canonicalHom E) ≫ e.inv) := by
     intro b
-    rw [← unitHomDualityEquiv_smul, ← Category.assoc, Linear.smul_comp, Category.id_comp]
+    rw [← Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv_smul, ← Category.assoc, Linear.smul_comp, Category.id_comp]
   refine ⟨fun χ => ?_, fun b hb => ?_⟩
-  · obtain ⟨b, hb⟩ := exists_eq_smul_canonicalHom hdim Y hY E hE
-      ((unitHomDualityEquiv Y ωA).symm χ ≫ e.hom)
+  · obtain ⟨b, hb⟩ := Stacks.AlgebraicGeometry.DualizingDivisor.exists_eq_smul_canonicalHom hdim Y hY E hE
+      ((Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA).symm χ ≫ e.hom)
     refine ⟨b, ?_⟩
     rw [key, ← hb, Category.assoc, e.hom_inv_id, Category.comp_id, Equiv.apply_symm_apply]
-  · apply eq_zero_of_smul_canonicalHom_eq_zero hdim Y hY E hE b
-    have h0 : unitHomDualityEquiv Y ωA ((b • canonicalHom E) ≫ e.inv) =
-        unitHomDualityEquiv Y ωA (((0 : A) • canonicalHom E) ≫ e.inv) := by
+  · apply Stacks.AlgebraicGeometry.DualizingDivisor.eq_zero_of_smul_canonicalHom_eq_zero hdim Y hY E hE b
+    have h0 : Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA ((b • Stacks.AlgebraicGeometry.DualizingDivisor.canonicalHom E) ≫ e.inv) =
+        Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA (((0 : A) • Stacks.AlgebraicGeometry.DualizingDivisor.canonicalHom E) ≫ e.inv) := by
       rw [← key, ← key, hb, zero_smul]
     simpa only [Category.assoc, e.inv_hom_id, Category.comp_id, zero_smul] using
-      congrArg (· ≫ e.hom) ((unitHomDualityEquiv Y ωA).injective h0)
+      congrArg (· ≫ e.hom) ((Stacks.AlgebraicGeometry.DualizingDivisor.unitHomDualityEquiv Y ωA).injective h0)
 
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] in
+omit [IsLocalRing A] [IsNoetherianRing A] [Stacks.IsNormalDomain A] in
 /-- A finite module all of whose elements are killed by elements outside a prime `p` is killed
 by a single element outside `p`. -/
-theorem exists_notMem_forall_smul_eq_zero {M : Type*} [AddCommGroup M] [Module A M]
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.exists_notMem_forall_smul_eq_zero {M : Type*} [AddCommGroup M] [Module A M]
     [Module.Finite A M] (p : Ideal A) [p.IsPrime] (h : ∀ x : M, ∃ a : A, a ∉ p ∧ a • x = 0) :
     ∃ c : A, c ∉ p ∧ ∀ x : M, c • x = 0 := by
   obtain ⟨s, hs⟩ := (Module.Finite.fg_top (R := A) (M := M))
@@ -191,51 +191,51 @@ theorem exists_notMem_forall_smul_eq_zero {M : Type*} [AddCommGroup M] [Module A
   | smul b y _ hy => rw [smul_comm, hy, smul_zero]
 
 /-- `H^i(RΓ(X, 𝒪_X[2])) = H^{i+2}(X, 𝒪_X)`. -/
-def homologyDerivedSectionsUnitShiftIso (i j : ℤ) (h : -(-2) + i = j) :
-    (homologyFunctor (ModuleCat.{u} A) i).obj (derivedSectionsUnitShift Y) ≅
+def _root_.Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIso (i j : ℤ) (h : -(-2) + i = j) :
+    (homologyFunctor (ModuleCat.{u} A) i).obj (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y) ≅
       (homologyFunctor (ModuleCat.{u} A) j).obj
-        (derivedSections Y.hom (Stacks.Ample.unitModule Y.left)) :=
-  (homologyFunctor _ i).mapIso (derivedSectionsSingleIso Y.hom _ (-2)) ≪≫
+        (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSections Y.hom (Stacks.Ample.unitModule Y.left)) :=
+  (homologyFunctor _ i).mapIso (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsSingleIso Y.hom _ (-2)) ≪≫
     ((homologyFunctor _ 0).shiftIso (-(-2)) i j h).app _
 
-omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] [IsProper Y.hom] [CompactSpace Y.left]
+omit [IsLocalRing A] [IsNoetherianRing A] [Stacks.IsNormalDomain A] [IsProper Y.hom] [CompactSpace Y.left]
   [QuasiSeparatedSpace Y.left] in
 /-- `RΓ(X, 𝒪_X[2])` lies in degrees `≥ -2`. -/
-theorem isGE_derivedSectionsUnitShift : (derivedSectionsUnitShift Y).IsGE (-2) := by
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.isGE_derivedSectionsUnitShift : (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y).IsGE (-2) := by
   rw [DerivedCategory.isGE_iff]
   intro i hi
   exact (DerivedCategory.isZero_of_isGE _ 0 (-(-2) + i) (by omega)).of_iso
-    (homologyDerivedSectionsUnitShiftIso Y i _ rfl)
+    (Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIso Y i _ rfl)
 
 omit [IsProper Y.hom] [CompactSpace Y.left] [QuasiSeparatedSpace Y.left] in
 /-- For a modification of a normal local domain of dimension `2`, `RΓ(X, 𝒪_X[2])` lies in degrees
 `≤ -1`. -/
-theorem isLE_derivedSectionsUnitShift (hdim : ringKrullDim A = 2) [IsNormal Y.left]
-    (hY : IsModification Y.hom) : (derivedSectionsUnitShift Y).IsLE (-1) := by
-  have := isLE_derivedSections hdim Y.hom hY (Stacks.Ample.unitModule Y.left)
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.isLE_derivedSectionsUnitShift (hdim : ringKrullDim A = 2) [Stacks.AlgebraicGeometry.IsNormal Y.left]
+    (hY : Stacks.AlgebraicGeometry.IsModification Y.hom) : (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y).IsLE (-1) := by
+  have := Stacks.AlgebraicGeometry.DualizingDivisor.isLE_derivedSections hdim Y.hom hY (Stacks.Ample.unitModule Y.left)
   rw [DerivedCategory.isLE_iff]
   intro i hi
   exact (DerivedCategory.isZero_of_isLE _ 1 (-(-2) + i) (by omega)).of_iso
-    (homologyDerivedSectionsUnitShiftIso Y i _ rfl)
+    (Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIso Y i _ rfl)
 
 /-- `H^{-2}(RΓ(X, 𝒪_X[2])) = Γ(X, 𝒪_X) = A` for a modification of a normal local domain. -/
-def homologyDerivedSectionsUnitShiftIsoBase (hY : IsModification Y.hom) :
-    (homologyFunctor (ModuleCat.{u} A) (-2)).obj (derivedSectionsUnitShift Y) ≅
+def _root_.Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIsoBase (hY : Stacks.AlgebraicGeometry.IsModification Y.hom) :
+    (homologyFunctor (ModuleCat.{u} A) (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y) ≅
       ModuleCat.of A A :=
-  homologyDerivedSectionsUnitShiftIso Y (-2) 0 (by norm_num) ≪≫
-    homologyDerivedSectionsIso Y.hom (Stacks.Ample.unitModule Y.left) 0 ≪≫
-    (secsOver Y.hom).rightDerivedZeroIsoSelf.app (SheafOfModules.unit Y.left.ringCatSheaf) ≪≫
-    modificationSecsOverUnitIso Y.hom hY
+  Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIso Y (-2) 0 (by norm_num) ≪≫
+    Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsIso Y.hom (Stacks.Ample.unitModule Y.left) 0 ≪≫
+    (Stacks.AlgebraicGeometry.secsOver Y.hom).rightDerivedZeroIsoSelf.app (SheafOfModules.unit Y.left.ringCatSheaf) ≪≫
+    Stacks.AlgebraicGeometry.modificationSecsOverUnitIso Y.hom hY
 
 /-- `H¹(X, 𝒪_X)` with its `A`-module structure, as the base-module form of the first cohomology
 of the structure sheaf. -/
-def rightDerivedOneUnitIso :
-    ((globalSectionsOver Y.hom).rightDerived 1).obj (SheafOfModules.unit Y.left.ringCatSheaf) ≅
-      firstCohomologySheafAsBaseModule Y.left Y.hom (SheafOfModules.unit Y.left.ringCatSheaf) :=
+def _root_.Stacks.AlgebraicGeometry.DualizingDivisor.rightDerivedOneUnitIso :
+    ((Stacks.AlgebraicGeometry.globalSectionsOver Y.hom).rightDerived 1).obj (SheafOfModules.unit Y.left.ringCatSheaf) ≅
+      Stacks.AlgebraicGeometry.firstCohomologySheafAsBaseModule Y.left Y.hom (SheafOfModules.unit Y.left.ringCatSheaf) :=
   ((Stacks.Cohomology.ModuleComparison.rightDerivedCompIso
     (Stacks.Cohomology.sectionsFunctor Y.left ⊤)
     (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of A)).inv ≫ Y.hom.appTop).hom)
-    (globalSectionsOver Y.hom) (Iso.refl _) 1).app _).symm
+    (Stacks.AlgebraicGeometry.globalSectionsOver Y.hom) (Iso.refl _) 1).app _).symm
 
 /-- **The core of the first sentence of [Stacks, Tag 0EA2].** Let `A` be a Noetherian normal
 local domain of dimension two, `f : X ⟶ Spec(A)` a modification with `X` normal, and `ω_A` a
@@ -246,54 +246,54 @@ This is `Stacks.PurityRamification.subsingleton_homology_succ_of_forall_eq_smul`
 `K = RΓ(X, 𝒪_X[2])`, `n = -2`, `N = ω_A`: `K` has cohomology `A` in degree `-2` and the torsion
 module `H¹(X, 𝒪_X)` in degree `-1`; `Hom(K, ω_A[2])` is free of rank one by duality and the
 Hartogs step; and every map `κ[1] ⟶ K` vanishes by [Stacks, Tag 0AXC]. -/
-theorem subsingleton_rightDerived_one_and_nonempty_iso (hdim : ringKrullDim A = 2)
-    [IsNormal Y.left] (hY : IsModification Y.hom) (ωA : ModuleCat.{u} A) [Module.Finite A ωA]
-    (hdepth : (2 : ℕ∞) ≤ Module.depth A (maximalIdeal A) ωA)
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.subsingleton_rightDerived_one_and_nonempty_iso (hdim : ringKrullDim A = 2)
+    [Stacks.AlgebraicGeometry.IsNormal Y.left] (hY : Stacks.AlgebraicGeometry.IsModification Y.hom) (ωA : ModuleCat.{u} A) [Module.Finite A ωA]
+    (hdepth : (2 : ℕ∞) ≤ Stacks.Module.depth A (maximalIdeal A) ωA)
     (E : Y.left.IdealSheafData) (hE : ∀ x : Y.left, x ∈ E.support → Y.hom x = closedPoint A)
-    (e : (homologyFunctor Y.left.Modules (-2)).obj (dualizingComplex Y.hom ωA).obj ≅
-      divisorSheaf E) :
-    Subsingleton (((globalSectionsOver Y.hom).rightDerived 1).obj
+    (e : (homologyFunctor Y.left.Modules (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj ≅
+      Stacks.AlgebraicGeometry.DualizingDivisor.divisorSheaf E) :
+    Subsingleton (((Stacks.AlgebraicGeometry.globalSectionsOver Y.hom).rightDerived 1).obj
         (SheafOfModules.unit Y.left.ringCatSheaf)) ∧
       Nonempty (ωA ≅ ModuleCat.of A A) := by
-  have hdepth1 : (1 : ℕ∞) ≤ Module.depth A (maximalIdeal A) ωA := le_trans (by norm_num) hdepth
-  have : (dualizingComplex Y.hom ωA).obj.IsGE (-2) :=
-    isGE_dualizingComplex Y.hom hdim hY ωA hdepth1
-  have := isGE_derivedSectionsUnitShift Y
-  have : (derivedSectionsUnitShift Y).IsLE (-2 + 1) := isLE_derivedSectionsUnitShift Y hdim hY
-  obtain ⟨hgen, hfree⟩ := hom_derivedSectionsUnitShift_free Y hdim hY ωA E hE e
-  let e1 := homologyDerivedSectionsUnitShiftIso Y (-2 + 1) 1 (by norm_num) ≪≫
-    homologyDerivedSectionsIso Y.hom (Stacks.Ample.unitModule Y.left) 1
-  have : Module.Finite A (((globalSectionsOver Y.hom).rightDerived 1).obj
+  have hdepth1 : (1 : ℕ∞) ≤ Stacks.Module.depth A (maximalIdeal A) ωA := le_trans (by norm_num) hdepth
+  have : (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj.IsGE (-2) :=
+    Stacks.AlgebraicGeometry.DualizingDivisor.isGE_dualizingComplex Y.hom hdim hY ωA hdepth1
+  have := Stacks.AlgebraicGeometry.DualizingDivisor.isGE_derivedSectionsUnitShift Y
+  have : (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y).IsLE (-2 + 1) := Stacks.AlgebraicGeometry.DualizingDivisor.isLE_derivedSectionsUnitShift Y hdim hY
+  obtain ⟨hgen, hfree⟩ := Stacks.AlgebraicGeometry.DualizingDivisor.hom_derivedSectionsUnitShift_free Y hdim hY ωA E hE e
+  let e1 := Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIso Y (-2 + 1) 1 (by norm_num) ≪≫
+    Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsIso Y.hom (Stacks.Ample.unitModule Y.left) 1
+  have : Module.Finite A (((Stacks.AlgebraicGeometry.globalSectionsOver Y.hom).rightDerived 1).obj
       (SheafOfModules.unit Y.left.ringCatSheaf)) := by
     have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
     have : IsLocallyNoetherian Y.left := LocallyOfFiniteType.isLocallyNoetherian Y.hom
     have := Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit (X := Y.left)
-    have := moduleFinite_firstCohomologySheafAsBaseModule Y.hom
+    have := Stacks.AlgebraicGeometry.moduleFinite_firstCohomologySheafAsBaseModule Y.hom
       (SheafOfModules.unit Y.left.ringCatSheaf)
-    exact Module.Finite.equiv (rightDerivedOneUnitIso Y).toLinearEquiv.symm
+    exact Module.Finite.equiv (Stacks.AlgebraicGeometry.DualizingDivisor.rightDerivedOneUnitIso Y).toLinearEquiv.symm
   have : Module.Finite A ((homologyFunctor (ModuleCat.{u} A) (-2 + 1)).obj
-      (derivedSectionsUnitShift Y)) := Module.Finite.equiv e1.toLinearEquiv.symm
+      (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y)) := Module.Finite.equiv e1.toLinearEquiv.symm
   have hM : ∀ (p : Ideal A) (_ : p.IsPrime), p ≠ maximalIdeal A →
       ∃ c : A, c ∉ p ∧ ∀ x : (homologyFunctor (ModuleCat.{u} A) (-2 + 1)).obj
-        (derivedSectionsUnitShift Y), c • x = 0 := by
+        (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y), c • x = 0 := by
     intro p hp hpm
-    refine exists_notMem_forall_smul_eq_zero p fun x => ?_
-    obtain ⟨a, ha, hax⟩ := exists_smul_eq_zero_rightDerived_one hdim Y.hom hY
+    refine Stacks.AlgebraicGeometry.DualizingDivisor.exists_notMem_forall_smul_eq_zero p fun x => ?_
+    obtain ⟨a, ha, hax⟩ := Stacks.AlgebraicGeometry.DualizingDivisor.exists_smul_eq_zero_rightDerived_one hdim Y.hom hY
       (Stacks.Ample.unitModule Y.left) p hpm (e1.hom x)
     refine ⟨a, ha, e1.toLinearEquiv.injective ?_⟩
     rw [map_smul, map_zero]
     exact hax
   have hκ : ∀ g : (singleFunctor (ModuleCat.{u} A) (-2 + 1)).obj
-      (ModuleCat.of A (ResidueField A)) ⟶ derivedSectionsUnitShift Y, g = 0 := by
+      (ModuleCat.of A (ResidueField A)) ⟶ Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y, g = 0 := by
     intro g
-    let V := VanishingSituation.ofModification A hdim Y.hom hY
-    have : IsNormal V.X := ‹IsNormal Y.left›
-    rw [← cancel_mono (derivedSectionsSingleIso Y.hom (Stacks.Ample.unitModule Y.left) (-2)).hom,
+    let V := Stacks.AlgebraicGeometry.VanishingSituation.ofModification A hdim Y.hom hY
+    have : Stacks.AlgebraicGeometry.IsNormal V.X := ‹Stacks.AlgebraicGeometry.IsNormal Y.left›
+    rw [← cancel_mono (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsSingleIso Y.hom (Stacks.Ample.unitModule Y.left) (-2)).hom,
       Limits.zero_comp]
     exact V.hom_singleFunctor_residueField_shift_eq_zero (-2)
-      (g ≫ (derivedSectionsSingleIso Y.hom (Stacks.Ample.unitModule Y.left) (-2)).hom)
+      (g ≫ (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsSingleIso Y.hom (Stacks.Ample.unitModule Y.left) (-2)).hom)
   obtain ⟨hsub, hiso⟩ := Stacks.PurityRamification.subsingleton_homology_succ_of_forall_eq_smul
-    (by rw [hdim]) (derivedSectionsUnitShift Y) (-2) (homologyDerivedSectionsUnitShiftIsoBase Y hY)
+    (by rw [hdim]) (Stacks.AlgebraicGeometry.DualizingDivisor.derivedSectionsUnitShift Y) (-2) (Stacks.AlgebraicGeometry.DualizingDivisor.homologyDerivedSectionsUnitShiftIsoBase Y hY)
     hM ωA hdepth1 _ hgen hfree hκ
   exact ⟨e1.toLinearEquiv.toEquiv.subsingleton_congr.mp hsub, hiso⟩
 
@@ -302,25 +302,25 @@ theorem subsingleton_rightDerived_one_and_nonempty_iso (hdim : ringKrullDim A = 
 instances `[IsProper f]`, `[CompactSpace X]`, `[QuasiSeparatedSpace X]` are consequences of
 `IsResolution f` (a resolution is proper, and `Spec(A)` is quasi-compact and separated); they are
 what this library needs to form `f^×` and hence `ω_X`. -/
-theorem isZero_structureSheafH1_and_nonempty_iso (A : Type u) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.isZero_structureSheafH1_and_nonempty_iso (A : Type u) [CommRing A] [IsLocalRing A]
+    [IsNoetherianRing A] [Stacks.IsNormalDomain A] (hdim : ringKrullDim A = 2)
     (ωA : ModuleCat.{u} A) (hω : Stacks.Duality.IsDualizingRingModule A ωA)
     {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [IsProper f] [CompactSpace X]
-    [QuasiSeparatedSpace X] (hf : IsResolution f)
+    [QuasiSeparatedSpace X] (hf : Stacks.AlgebraicGeometry.IsResolution f)
     (E : X.IdealSheafData) (hE : ∀ x : X, x ∈ E.support → f x = closedPoint A)
     (e : Nonempty (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-      ((derivedTilde (CommRingCat.of A)).obj ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)) ≅
+      ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)) ≅
         (Stacks.Divisors.invertibleSheaf' E : X.Modules))) :
-    Limits.IsZero (structureSheafH1 X) ∧ Nonempty (ωA ≅ ModuleCat.of A A) := by
+    Limits.IsZero (Stacks.AlgebraicGeometry.structureSheafH1 X) ∧ Nonempty (ωA ≅ ModuleCat.of A A) := by
   obtain ⟨e⟩ := e
-  have : IsNormal X := isNormal_of_isRegular X hf.2
+  have : Stacks.AlgebraicGeometry.IsNormal X := Stacks.AlgebraicGeometry.isNormal_of_isRegular X hf.2
   have : IsIntegral X := hf.1.source_isIntegral
   have : Module.Finite A ωA := hω.1
-  have hdepth := two_le_depth_of_isDualizingRingModule hdim ωA hω
+  have hdepth := Stacks.AlgebraicGeometry.DualizingDivisor.two_le_depth_of_isDualizingRingModule hdim ωA hω
   -- `X` has dimension two
   have hdimX : topologicalKrullDim X = 2 := by
     have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-    rw [IsBirational.topologicalKrullDim_eq_of_isClosedMap hf.1.isBirational f.isClosedMap]
+    rw [Stacks.AlgebraicGeometry.IsBirational.topologicalKrullDim_eq_of_isClosedMap hf.1.isBirational f.isClosedMap]
     change topologicalKrullDim (PrimeSpectrum A) = 2
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, hdim]
   have hidx : (-(ENat.toNat ((topologicalKrullDim X).getD 0) : ℤ)) = -2 := by
@@ -330,14 +330,14 @@ theorem isZero_structureSheafH1_and_nonempty_iso (A : Type u) [CommRing A] [IsLo
   have : IsProper Y.hom := ‹IsProper f›
   have : CompactSpace Y.left := ‹CompactSpace X›
   have : QuasiSeparatedSpace Y.left := ‹QuasiSeparatedSpace X›
-  have : IsNormal Y.left := ‹IsNormal X›
-  have e' : (homologyFunctor Y.left.Modules (-2)).obj (dualizingComplex Y.hom ωA).obj ≅
-      divisorSheaf E :=
+  have : Stacks.AlgebraicGeometry.IsNormal Y.left := ‹Stacks.AlgebraicGeometry.IsNormal X›
+  have e' : (homologyFunctor Y.left.Modules (-2)).obj (Stacks.AlgebraicGeometry.DualizingDivisor.dualizingComplex Y.hom ωA).obj ≅
+      Stacks.AlgebraicGeometry.DualizingDivisor.divisorSheaf E :=
     eqToIso (by rw [relativeDualizingModule, hidx]; rfl) ≪≫ e
   obtain ⟨hsub, hiso⟩ :=
-    subsingleton_rightDerived_one_and_nonempty_iso Y hdim hf.1 ωA hdepth E hE e'
-  have : Subsingleton (structureSheafH1 X) :=
-    (rightDerivedOneUnitIso Y).toLinearEquiv.toEquiv.subsingleton_congr.mp hsub
+    Stacks.AlgebraicGeometry.DualizingDivisor.subsingleton_rightDerived_one_and_nonempty_iso Y hdim hf.1 ωA hdepth E hE e'
+  have : Subsingleton (Stacks.AlgebraicGeometry.structureSheafH1 X) :=
+    (Stacks.AlgebraicGeometry.DualizingDivisor.rightDerivedOneUnitIso Y).toLinearEquiv.toEquiv.subsingleton_congr.mp hsub
   exact ⟨ModuleCat.isZero_of_subsingleton _, hiso⟩
 
 /-- **`ω_A ≅ A`** in the situation of the first sentence of [Stacks, Tag 0EA2]: a dualizing module
@@ -347,22 +347,22 @@ over the closed point is free of rank one. This is the fact `Rf_*ω_X = ω_A` of
 tag read through `f_*𝒪_X = A`; it is what the second sentence of the tag builds on. Forming
 `ω_X` uses that `f` is proper and `X` quasi-compact and quasi-separated; these are derived from
 `IsResolution f` inside the statement (`haveI`), not assumed. -/
-theorem nonempty_iso_of_relativeDualizingModule_iso (A : Type u) [CommRing A] [IsLocalRing A]
-    [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.nonempty_iso_of_relativeDualizingModule_iso (A : Type u) [CommRing A] [IsLocalRing A]
+    [IsNoetherianRing A] [Stacks.IsNormalDomain A] (hdim : ringKrullDim A = 2)
     (ωA : ModuleCat.{u} A) (hω : Stacks.Duality.IsDualizingRingModule A ωA)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : Stacks.AlgebraicGeometry.IsResolution f)
     (E : X.IdealSheafData) (hE : ∀ x : X, x ∈ E.support → f x = closedPoint A)
     (e : haveI : IsProper f := hf.1.isProper
       haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
       haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
       Nonempty (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-        ((derivedTilde (CommRingCat.of A)).obj ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)) ≅
+        ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)) ≅
           (Stacks.Divisors.invertibleSheaf' E : X.Modules))) :
     Nonempty (ωA ≅ ModuleCat.of A A) :=
   have : IsProper f := hf.1.isProper
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  (isZero_structureSheafH1_and_nonempty_iso A hdim ωA hω f hf E hE e).2
+  (Stacks.AlgebraicGeometry.DualizingDivisor.isZero_structureSheafH1_and_nonempty_iso A hdim ωA hω f hf E hE e).2
 
 /-- **[Stacks, Tag 0EA2], first sentence.** Let `A` be a Noetherian normal local domain of
 dimension two which is Nagata, has a dualizing module `ω_A`, and has a resolution of
@@ -383,24 +383,24 @@ these are derived from `IsResolution f` (a resolution is proper over the affine 
 `Spec(A)`) by `haveI`, not assumed. -/
 @[stacks 0EA2 "first sentence: if ω_X ≅ O_X(E) for an effective Cartier divisor E supported on \
 the exceptional fibre of a resolution, then A defines a rational singularity"]
-theorem definesRationalSingularity_of_relativeDualizingModule_iso (A : Type u) [CommRing A]
-    [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
-    (hNagata : IsNagataRing A) (ωA : ModuleCat.{u} A)
+theorem _root_.Stacks.AlgebraicGeometry.DualizingDivisor.definesRationalSingularity_of_relativeDualizingModule_iso (A : Type u) [CommRing A]
+    [IsLocalRing A] [IsNoetherianRing A] [Stacks.IsNormalDomain A] (hdim : ringKrullDim A = 2)
+    (hNagata : Stacks.IsNagataRing A) (ωA : ModuleCat.{u} A)
     (hω : Stacks.Duality.IsDualizingRingModule A ωA)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : Stacks.AlgebraicGeometry.IsResolution f)
     (E : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor E]
     (hE : ∀ x : X, x ∈ E.support → f x = closedPoint A)
     (e : haveI : IsProper f := hf.1.isProper
       haveI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
       haveI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
       Nonempty (relativeDualizingModule f (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
-        ((derivedTilde (CommRingCat.of A)).obj ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)) ≅
+        ((Stacks.AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ((singleFunctor (ModuleCat.{u} A) (-2)).obj ωA)) ≅
           (Stacks.Divisors.invertibleSheaf' E : X.Modules))) :
-    DefinesRationalSingularity A :=
+    Stacks.AlgebraicGeometry.DefinesRationalSingularity A :=
   have : IsProper f := hf.1.isProper
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  definesRationalSingularity_of_isResolution_of_isZero_structureSheafH1 A hNagata hdim f hf
-    (isZero_structureSheafH1_and_nonempty_iso A hdim ωA hω f hf E hE e).1
+  Stacks.AlgebraicGeometry.definesRationalSingularity_of_isResolution_of_isZero_structureSheafH1 A hNagata hdim f hf
+    (Stacks.AlgebraicGeometry.DualizingDivisor.isZero_structureSheafH1_and_nonempty_iso A hdim ωA hω f hf E hE e).1
 
 end AlgebraicGeometry.DualizingDivisor

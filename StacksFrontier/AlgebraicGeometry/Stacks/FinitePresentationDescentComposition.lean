@@ -105,15 +105,17 @@ covering it is what the chosen presentation does.
 * [Stacks Project, Tag 0DNP](https://stacks.math.columbia.edu/tag/0DNP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06EV, consumed at a one-member covering.** If `p : X ⟶ Y` is a surjective flat
 morphism of algebraic spaces over `S` locally of finite presentation and `p ≫ q` is locally of
@@ -137,8 +139,9 @@ theorem isLocallyOfFinitePresentation_of_comp_of_fppf
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A 2-isomorphism over a morphism of presheaves is an equality of induced morphisms of
 representing presheaves.** Let `k` and `l` be 1-morphisms from a category fibred in groupoids
@@ -150,10 +153,10 @@ represented by a presheaf `T` to the categories of elements of presheaves `V` an
 This is functoriality of the identification of **Stacks 04SW** together with its value on the
 1-morphism attached to a morphism of presheaves. -/
 theorem representingMap_comp_eq_of_twoIso
-    {𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {T V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (eU : StacksRepresentableCFG.EquivalenceOver 𝒰.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (k : 𝒰 ⟶ fibredCategory B S hS V) (l : 𝒰 ⟶ fibredCategory B S hS W) (h : V ⟶ W)
     (ι : k ≫ (associatedMap B S hS h).val ≅ l) :
     representingMap B S hS 𝒰 (fibredCategory B S hS V) T V eU
@@ -234,7 +237,7 @@ theorem isLocallyOfFinitePresentation_of_representedChart
     representingMap_comp_eq_of_twoIso B S hS
       (𝒰 := (algebraicSpaceStack.{u, w} B S hS T hT).val) (T := T) (V := V) (W := W)
       (StacksRepresentableCFG.EquivalenceOver.refl _) u.hom v.hom h
-      (Bicategory.InducedBicategory.isoHom
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom
         (f := u ≫ Bicategory.InducedBicategory.mkHom (associatedMap B S hS h).val) (g := v) hcomm)
   have hpq : Space.IsLocallyOfFinitePresentation B S hS (p ≫ h) := by
     rw [hmap]; exact hqLfpSp
@@ -303,28 +306,28 @@ theorem isLocallyOfFinitePresentation_of_comp_of_fppf
   let bSt : Stack.algebraicSpaceStack.{u, w} B S hS W hW ⟶ 𝒵 :=
     Bicategory.InducedBicategory.mkHom b
   let D := Stack.twoFibreProductSquareAlgebraicStacks B S hS bSt g
-  have hD : Bicategory.IsTwoFibreProduct D :=
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct D :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS bSt g
   let E := Stack.twoFibreProductSquareAlgebraicStacks B S hS D.snd f
-  have hE : Bicategory.IsTwoFibreProduct E :=
+  have hE : CategoryTheory.Bicategory.IsTwoFibreProduct E :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS D.snd f
   -- the pasted rectangle exhibits `E.pt` over the cospan `(bSt, f ≫ g)`
   have hDEfst : IsLocallyOfFinitePresentation B S hS (D.paste E).fst :=
     isLocallyOfFinitePresentation_baseChange B S hS (f ≫ g) bSt (D.paste E)
-      (Bicategory.isTwoFibreProduct_paste hD hE) hfg
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste hD hE) hfg
   -- `E.fst`, a base change of `f`, inherits its three properties
   have hEsurj : Stack.IsSurjective B S hS E.fst :=
     Stack.isSurjective_of_isTwoFibreProduct B S hS E.swap
-      (Bicategory.isTwoFibreProduct_swap hE) hfsurj
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hE) hfsurj
   have hEflat : IsFlat B S hS E.fst := isFlat_baseChange B S hS f D.snd E hE hfflat
   have hElfp : IsLocallyOfFinitePresentation B S hS E.fst :=
     isLocallyOfFinitePresentation_baseChange B S hS f D.snd E hE hflfp
   -- the comparison 1-morphism of the given diagram into `𝒲 ×_𝒵 𝒴`, smooth by the diagram's
   -- own clause
-  let Q := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
-  have hQ : Bicategory.IsTwoFibreProduct Q :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
-  let k₀ : Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS g.hom a b h η) Q :=
+  let Q := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b g.hom
+  let k₀ : CategoryTheory.Bicategory.TwoCommSq.PreHom (Stack.diagramCone B S hS g.hom a b h η) Q :=
     Quotient.out (hQ.from (Stack.diagramCone B S hS g.hom a b h η))
   let kSt : Stack.algebraicSpaceStack.{u, w} B S hS V hV ⟶ D.pt :=
     Bicategory.InducedBicategory.mkHom k₀.hom
@@ -334,7 +337,7 @@ theorem isLocallyOfFinitePresentation_of_comp_of_fppf
       (Space.isSmooth_id B S hS hV)
   -- `R` is `𝒱 ×_{𝒲 ×_𝒵 𝒴} ((𝒲 ×_𝒵 𝒴) ×_𝒴 𝒳)`
   let R := Stack.twoFibreProductSquareAlgebraicStacks B S hS kSt E.fst
-  have hR : Bicategory.IsTwoFibreProduct R :=
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
     Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS kSt E.fst
   let hSt : Stack.algebraicSpaceStack.{u, w} B S hS V hV ⟶
       Stack.algebraicSpaceStack.{u, w} B S hS W hW :=
@@ -344,13 +347,13 @@ theorem isLocallyOfFinitePresentation_of_comp_of_fppf
   refine Stack.isLocallyOfFinitePresentation_of_chart B S hS hV hW h R.fst
     (R.snd ≫ (D.paste E).fst) ?_
     (Stack.isSurjective_of_isTwoFibreProduct B S hS R.swap
-      (Bicategory.isTwoFibreProduct_swap hR) hEsurj)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hEsurj)
     (isFlat_baseChange B S hS E.fst kSt R hR hEflat)
     (isLocallyOfFinitePresentation_baseChange B S hS E.fst kSt R hR hElfp)
     (isLocallyOfFinitePresentation_comp B S hS R.snd (D.paste E).fst
       (isLocallyOfFinitePresentation_of_isSmooth B S hS R.snd
         (isSmooth_baseChange B S hS kSt E.fst R.swap
-          (Bicategory.isTwoFibreProduct_swap hR) hkSt)) hDEfst)
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hR) hkSt)) hDEfst)
   exact Bicategory.whiskerLeftIso R.fst hKst ≪≫ (α_ R.fst kSt D.fst).symm ≪≫
     Bicategory.whiskerRightIso R.iso D.fst ≪≫ α_ R.snd E.fst D.fst
 
@@ -359,3 +362,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

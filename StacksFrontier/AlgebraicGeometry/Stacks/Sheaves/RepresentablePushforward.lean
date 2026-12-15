@@ -55,15 +55,17 @@ below rather than restated.
 * [Stacks Project, Tag 06W7](https://stacks.math.columbia.edu/tag/06W7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : Type v} [Category.{u + 1} 𝒳] [Category.{u + 1} 𝒴]
   (p𝒳 : 𝒳 ⥤ BigFppfOver B S hS) (p𝒴 : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
 
@@ -72,7 +74,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `x ↦ Hom(F x, y)`, which exists by Stacks 06W7. -/
 @[stacks 06W8 "existence of the right adjoint"]
 theorem isLeftAdjoint_of_isRepresentableMorphism (hF : F ⋙ p𝒴 = p𝒳)
-    (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+    (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
     (hrep : Stacks.RepresentableMorphism.IsRepresentableMorphism p𝒳 p𝒴 F) :
     F.IsLeftAdjoint := by
   apply Functor.isLeftAdjoint_of_rightAdjointObjIsDefined_eq_top
@@ -81,7 +83,7 @@ theorem isLeftAdjoint_of_isRepresentableMorphism (hF : F ⋙ p𝒴 = p𝒳)
   exact ⟨fun _ ↦ trivial, fun _ ↦
     (isRepresentableMorphism_iff_forall_isRepresentable B S hS p𝒳 p𝒴 F hF h𝒳 h𝒴).mp hrep y⟩
 
-variable (hF : F ⋙ p𝒴 = p𝒳) (h𝒳 : p𝒳.IsFiberedInGroupoids) (h𝒴 : p𝒴.IsFiberedInGroupoids)
+variable (hF : F ⋙ p𝒴 = p𝒳) (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒳)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids p𝒴))
   (hrep : Stacks.RepresentableMorphism.IsRepresentableMorphism p𝒳 p𝒴 F)
 
 include hF h𝒳 h𝒴 hrep
@@ -126,7 +128,7 @@ theorem isMorphismOfSites_rightAdjoint (τ : GrothendieckTopology B.Schemes) :
       (Stack.associatedTopology B S hS p𝒳 τ) :=
     isContinuous_rightAdjoint B S hS p𝒳 p𝒴 F hF h𝒳 h𝒴 hrep τ
   exact ⟨⟨F.sheafPushforwardContinuous (Type (u + 1)) _ _,
-    ⟨(Adjunction.ofIsLeftAdjoint F).sheafPushforwardAdjunction (Type (u + 1))⟩,
+    ⟨(CategoryTheory.Adjunction.sheafPushforwardAdjunction (adj := (Adjunction.ofIsLeftAdjoint F)) (Type (u + 1)))⟩,
     hFcart.preservesFiniteLimits_inverseImage (τ.over (B.obj hS)) (Type (u + 1))⟩⟩
 
 /-! ### The remaining assertions of Stacks 06W8
@@ -145,3 +147,4 @@ add_to_stacks 06W8 "agreement of the two direct images"
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

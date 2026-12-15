@@ -192,10 +192,11 @@ only on the site of open sets of a topological space
 * [Stacks Project, Tag 0D0Y](https://stacks.math.columbia.edu/tag/0D0Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
@@ -317,7 +318,7 @@ modules sends `Derivation P` into it, and `IsInjectiveOnDerivations` and
 public abbrev DerivationTo (P : S.CompatibleFirstOrderThickening)
     (M : SheafOfModules.{w}
       ((sheafCompose X.J (forget₂ CommRingCat.{w} RingCat.{w})).obj X.O)) :=
-  _root_.Deformation.ToposThickening.Derivation (P.situationTo M)
+  ToposThickening.Derivation (P.situationTo M)
 
 end CompatibleFirstOrderThickening
 
@@ -381,7 +382,7 @@ public theorem faithful_of_isKernelPushoutFunctor (φ : S.G ⟶ N)
   have htr : translate (Iso.toHom u) (derivationOfHoms (Iso.toHom u) (Iso.toHom v)) =
       Iso.toHom v := translate_derivationOfHoms _ _
   rw [hδ, translate_zero] at htr
-  exact Iso.ext (CategoryTheory.Iso.ext (congrArg (fun h : Hom P Q => h.hom) htr))
+  exact RingedToposExtensionProblem.CompatibleFirstOrderThickening.Iso.ext (CategoryTheory.Iso.ext (congrArg (fun h : Hom P Q => h.hom) htr))
 
 /-! ### Fullness -/
 
@@ -574,3 +575,4 @@ public noncomputable def fullyFaithful_of_isKernelPushoutFunctor (φ : S.G ⟶ N
 end Deformation.ToposThickening.RingedToposExtensionProblem
 
 end
+end Stacks

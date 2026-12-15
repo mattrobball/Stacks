@@ -50,6 +50,7 @@ criterion `Rig.rigPoint_relative_tfae` for rig-closedness of `q.comap φ`, and d
 rig-closedness over a Jacobson reduction.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -146,7 +147,7 @@ end
 section
 
 open Filter
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 open scoped Topology
 
 private lemma moduleFinite_of_isFiniteLength_over_local
@@ -703,3 +704,4 @@ end
 end Rig
 
 end
+end Stacks

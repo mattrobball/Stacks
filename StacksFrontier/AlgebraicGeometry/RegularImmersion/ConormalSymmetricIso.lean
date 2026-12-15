@@ -185,7 +185,7 @@ def chartSymPowEquiv (i : Z ⟶ X) [IsImmersion i] (U : X.affineOpens)
     (PresheafOfModules.Hom.app (PresheafOfModules.sheafifyUnit (R := Z.ringCatSheaf)
       (𝟙 Z.ringCatSheaf.obj) (PresheafOfModules.symPowInt (n : ℤ) (conormalPiece i 1).val))
       (op (i ⁻¹ᵁ U.val))).hom
-    (Scheme.Modules.bijective_symmetricAlgebra_sheafifyUnit_of_isAffineOpen
+    (AlgebraicGeometry.Scheme.Modules.bijective_symmetricAlgebra_sheafifyUnit_of_isAffineOpen
       (conormalPiece i 1) hVaff (n : ℤ))
 
 /-! ### Injectivity on the sections over a quasi-regular chart -/
@@ -284,7 +284,7 @@ theorem isIso_conormalSymmetricHom_app (i : Z ⟶ X) [IsImmersion i]
     IsIso ((conormalSymmetricHom i).app n) := by
   rcases lt_or_ge n 0 with hn | hn
   · have h1 : Limits.IsZero ((conormalSymmetricAlgebra i).piece n) :=
-      Scheme.Modules.isZero_symmetricAlgebra_piece Z ((conormalAlgebra i).algebra.piece 1) n hn
+      AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece Z ((conormalAlgebra i).algebra.piece 1) n hn
     exact ⟨⟨0, h1.eq_of_src _ _, ((conormalAlgebra i).negative_isZero n hn).eq_of_src _ _⟩⟩
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
     have := mono_conormalSymmetricHom_app i h m

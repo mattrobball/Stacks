@@ -94,7 +94,7 @@ extended alternating Čech complex.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.RingedSite
+open _root_.Stacks.AlgebraicGeometry.RingedSite
 
 universe u v
 
@@ -110,7 +110,7 @@ variable {r : ℕ} {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasFi
 
 /-- The exponent vector carrying the exponent `n + 1` at the single index `j`. It is the
 exponent of a transition map of a Koszul system across one new index. -/
-def singleExp (j : Fin r) (n : ℕ) : Fin r → ℕ := fun i => if i = j then n + 1 else 0
+def _root_.Stacks.CategoryTheory.AlternatingCech.singleExp (j : Fin r) (n : ℕ) : Fin r → ℕ := fun i => if i = j then n + 1 else 0
 
 /-- **The constant Koszul system of a multiplicative family of monomials.** The diagram on the
 poset of subsets of `Fin r` which is constant at `Y` and whose transition map along `S ⊆ T` is
@@ -120,7 +120,7 @@ Reducible, as `Stacks.Sheaves.KoszulGlobalSections.koszulFunctor` is and for the
 components of the contracting homotopy below are bare projections, whose type mentions the value
 of the system at a subset, and they have to be composable with endomorphisms of `Y` without an
 `eqToHom`. -/
-@[reducible] def constSystem (n : ℕ) : Finset (Fin r) ⥤ 𝒜 where
+@[reducible] def _root_.Stacks.CategoryTheory.AlternatingCech.constSystem (n : ℕ) : Finset (Fin r) ⥤ 𝒜 where
   obj _ := Y
   map {S T} _ := σ (koszulExp n S T)
   map_id S := by
@@ -132,29 +132,29 @@ of the system at a subset, and they have to be composable with endomorphisms of 
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- The constant Koszul system takes the value `Y` at every subset. -/
 @[simp]
-theorem constSystem_obj (n : ℕ) (S : Finset (Fin r)) :
-    (constSystem σ hσ0 hσadd n).obj S = Y :=
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constSystem_obj (n : ℕ) (S : Finset (Fin r)) :
+    (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S = Y :=
   rfl
 
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- The transition map of the constant Koszul system along `S ⊆ T` is `σ (koszulExp n S T)`. -/
-theorem constSystem_map (n : ℕ) {S T : Finset (Fin r)} (g : S ⟶ T) :
-    (constSystem σ hσ0 hσadd n).map g = σ (koszulExp n S T) :=
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constSystem_map (n : ℕ) {S T : Finset (Fin r)} (g : S ⟶ T) :
+    (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).map g = σ (koszulExp n S T) :=
   rfl
 
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- A transition map of the constant Koszul system across a single new index `k` is the monomial
 concentrated at `k`. -/
-theorem constSystem_map_single (n : ℕ) {S T : Finset (Fin r)} (h : S ⊆ T) {k : Fin r}
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constSystem_map_single (n : ℕ) {S T : Finset (Fin r)} (h : S ⊆ T) {k : Fin r}
     (hk : T \ S = {k}) :
-    (constSystem σ hσ0 hσadd n).map (homOfLE h) = σ (singleExp k n) := by
+    (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).map (homOfLE h) = σ (Stacks.CategoryTheory.AlternatingCech.singleExp k n) := by
   refine congrArg σ (funext fun i => ?_)
-  simp [koszulExp, singleExp, hk]
+  simp [koszulExp, Stacks.CategoryTheory.AlternatingCech.singleExp, hk]
 
 /-- **Multiplication by the monomial `σ e`, as an endomorphism of the constant Koszul system.**
 It is a morphism of systems because monomials commute. -/
-def constSmulNat (n : ℕ) (e : Fin r → ℕ) :
-    constSystem σ hσ0 hσadd n ⟶ constSystem σ hσ0 hσadd n where
+def _root_.Stacks.CategoryTheory.AlternatingCech.constSmulNat (n : ℕ) (e : Fin r → ℕ) :
+    Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n ⟶ Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n where
   app _ := σ e
   naturality {S T} _ := by
     change σ (koszulExp n S T) ≫ σ e = σ e ≫ σ (koszulExp n S T)
@@ -163,34 +163,34 @@ def constSmulNat (n : ℕ) (e : Fin r → ℕ) :
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- The component of `constSmulNat` at every subset is `σ e`. -/
 @[simp]
-theorem constSmulNat_app (n : ℕ) (e : Fin r → ℕ) (S : Finset (Fin r)) :
-    (constSmulNat σ hσ0 hσadd n e).app S = σ e :=
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constSmulNat_app (n : ℕ) (e : Fin r → ℕ) (S : Finset (Fin r)) :
+    (Stacks.CategoryTheory.AlternatingCech.constSmulNat σ hσ0 hσadd n e).app S = σ e :=
   rfl
 
 /-- **Multiplication by the monomial `σ e` on the degree-`p` term** of the Koszul complex: the
 product over the subsets of cardinality `p` of copies of `σ e`. -/
-def constSmulTerm (n : ℕ) (e : Fin r → ℕ) (p : ℤ) :
-    term (constSystem σ hσ0 hσadd n) p ⟶ term (constSystem σ hσ0 hσadd n) p :=
-  mapX (constSmulNat σ hσ0 hσadd n e) p
+def _root_.Stacks.CategoryTheory.AlternatingCech.constSmulTerm (n : ℕ) (e : Fin r → ℕ) (p : ℤ) :
+    Stacks.CategoryTheory.AlternatingCech.term (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) p ⟶ Stacks.CategoryTheory.AlternatingCech.term (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) p :=
+  Stacks.CategoryTheory.AlternatingCech.mapX (Stacks.CategoryTheory.AlternatingCech.constSmulNat σ hσ0 hσadd n e) p
 
 omit [Preadditive 𝒜] in
 /-- Each component of `constSmulTerm` is the projection followed by `σ e`. -/
 @[simp]
-theorem constSmulTerm_comp_pi (n : ℕ) (e : Fin r → ℕ) (p : ℤ) (A : Idx r p) :
-    constSmulTerm σ hσ0 hσadd n e p ≫
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) A =
-      Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) A ≫ σ e :=
-  mapX_comp_pi (constSmulNat σ hσ0 hσadd n e) A
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constSmulTerm_comp_pi (n : ℕ) (e : Fin r → ℕ) (p : ℤ) (A : Stacks.CategoryTheory.AlternatingCech.Idx r p) :
+    Stacks.CategoryTheory.AlternatingCech.constSmulTerm σ hσ0 hσadd n e p ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) A =
+      Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) A ≫ σ e :=
+  Stacks.CategoryTheory.AlternatingCech.mapX_comp_pi (Stacks.CategoryTheory.AlternatingCech.constSmulNat σ hσ0 hσadd n e) A
 
 /-- **Multiplication by the monomial `σ e`, as an endomorphism of the Koszul complex.** -/
-def constSmulMap (n : ℕ) (e : Fin r → ℕ) :
-    complex (constSystem σ hσ0 hσadd n) ⟶ complex (constSystem σ hσ0 hσadd n) :=
-  map (constSmulNat σ hσ0 hσadd n e)
+def _root_.Stacks.CategoryTheory.AlternatingCech.constSmulMap (n : ℕ) (e : Fin r → ℕ) :
+    Stacks.CategoryTheory.AlternatingCech.complex (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) ⟶ Stacks.CategoryTheory.AlternatingCech.complex (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) :=
+  Stacks.CategoryTheory.AlternatingCech.map (Stacks.CategoryTheory.AlternatingCech.constSmulNat σ hσ0 hσadd n e)
 
 /-- The degree-`p` component of `constSmulMap` is `constSmulTerm`. -/
 @[simp]
-theorem constSmulMap_f (n : ℕ) (e : Fin r → ℕ) (p : ℤ) :
-    (constSmulMap σ hσ0 hσadd n e).f p = constSmulTerm σ hσ0 hσadd n e p :=
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constSmulMap_f (n : ℕ) (e : Fin r → ℕ) (p : ℤ) :
+    (Stacks.CategoryTheory.AlternatingCech.constSmulMap σ hσ0 hσadd n e).f p = Stacks.CategoryTheory.AlternatingCech.constSmulTerm σ hσ0 hσadd n e p :=
   rfl
 
 end ConstSystem
@@ -206,204 +206,204 @@ variable {r : ℕ} {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasFi
 /-- **The contracting homotopy of the constant Koszul system at the index `j`.** Its component
 at a subset `A` of cardinality `q` is the projection onto the factor indexed by `A ∪ {j}`, with
 the sign with which `j` enters `A ∪ {j}`, and is zero when `j` already lies in `A`. -/
-def constHtpy {p q : ℤ} (hqp : q + 1 = p) :
-    term (constSystem σ hσ0 hσadd n) p ⟶ term (constSystem σ hσ0 hσadd n) q :=
-  Pi.lift fun A : Idx r q =>
+def _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy {p q : ℤ} (hqp : q + 1 = p) :
+    Stacks.CategoryTheory.AlternatingCech.term (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) p ⟶ Stacks.CategoryTheory.AlternatingCech.term (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) q :=
+  Pi.lift fun A : Stacks.CategoryTheory.AlternatingCech.Idx r q =>
     if hA : j ∈ A.val then 0
-    else Cech.cechSign A.val j •
-      Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) (idxInsert j A hA hqp)
+    else Stacks.Cech.cechSign A.val j •
+      Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) (Stacks.CategoryTheory.AlternatingCech.idxInsert j A hA hqp)
 
 /-- The component of the homotopy at a subset containing `j` vanishes. -/
-theorem constHtpy_comp_pi_of_mem {p q : ℤ} (hqp : q + 1 = p) (A : Idx r q) (hA : j ∈ A.val) :
-    constHtpy σ hσ0 hσadd j n hqp ≫
-        Pi.π (fun S : Idx r q => (constSystem σ hσ0 hσadd n).obj S.val) A = 0 := by
-  rw [constHtpy, Pi.lift_comp_π, dite_eq_left hA]
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_mem {p q : ℤ} (hqp : q + 1 = p) (A : Stacks.CategoryTheory.AlternatingCech.Idx r q) (hA : j ∈ A.val) :
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r q => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) A = 0 := by
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy, Pi.lift_comp_π, dite_eq_left hA]
 
 /-- The component of the homotopy at a subset not containing `j`. -/
-theorem constHtpy_comp_pi_of_notMem {p q : ℤ} (hqp : q + 1 = p) (A : Idx r q) (hA : j ∉ A.val) :
-    constHtpy σ hσ0 hσadd j n hqp ≫
-        Pi.π (fun S : Idx r q => (constSystem σ hσ0 hσadd n).obj S.val) A =
-      Cech.cechSign A.val j •
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val)
-          (idxInsert j A hA hqp) := by
-  rw [constHtpy, Pi.lift_comp_π, dite_eq_right hA]
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_notMem {p q : ℤ} (hqp : q + 1 = p) (A : Stacks.CategoryTheory.AlternatingCech.Idx r q) (hA : j ∉ A.val) :
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r q => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) A =
+      Stacks.Cech.cechSign A.val j •
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val)
+          (Stacks.CategoryTheory.AlternatingCech.idxInsert j A hA hqp) := by
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy, Pi.lift_comp_π, dite_eq_right hA]
 
 /-- The component of the homotopy at a subset not containing `j`, read on a factor whose index
 is only propositionally `A ∪ {j}`. -/
-theorem constHtpy_comp_pi_of_eq {p q : ℤ} (hqp : q + 1 = p) (A : Idx r q) (hA : j ∉ A.val)
-    (B : Idx r p) (hBA : B.val = insert j A.val) :
-    constHtpy σ hσ0 hσadd j n hqp ≫
-        Pi.π (fun S : Idx r q => (constSystem σ hσ0 hσadd n).obj S.val) A =
-      Cech.cechSign A.val j •
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B := by
-  rw [constHtpy_comp_pi_of_notMem σ hσ0 hσadd j n hqp A hA]
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_eq {p q : ℤ} (hqp : q + 1 = p) (A : Stacks.CategoryTheory.AlternatingCech.Idx r q) (hA : j ∉ A.val)
+    (B : Stacks.CategoryTheory.AlternatingCech.Idx r p) (hBA : B.val = insert j A.val) :
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r q => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) A =
+      Stacks.Cech.cechSign A.val j •
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B := by
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_notMem σ hσ0 hσadd j n hqp A hA]
   congr 2
   exact Subtype.ext hBA.symm
 
 /-- The homotopy followed by the differential, read on the factor indexed by `B`. -/
-private theorem constHtpy_comp_dAux_comp_pi {p q : ℤ} (hqp : q + 1 = p) (B : Idx r p) :
-    constHtpy σ hσ0 hσadd j n hqp ≫ dAux (constSystem σ hσ0 hσadd n) hqp ≫
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B =
-      ∑ k ∈ B.val.attach, Cech.cechSign B.val k.val •
-        ((constHtpy σ hσ0 hσadd j n hqp ≫
-            Pi.π (fun S : Idx r q => (constSystem σ hσ0 hσadd n).obj S.val)
-              (idxErase B k hqp)) ≫
-          (constSystem σ hσ0 hσadd n).map
+private theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi {p q : ℤ} (hqp : q + 1 = p) (B : Stacks.CategoryTheory.AlternatingCech.Idx r p) :
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫ Stacks.CategoryTheory.AlternatingCech.dAux (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hqp ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B =
+      ∑ k ∈ B.val.attach, Stacks.Cech.cechSign B.val k.val •
+        ((Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫
+            Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r q => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val)
+              (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp)) ≫
+          (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).map
             (homOfLE (Finset.erase_subset (k : Fin r) B.val))) := by
-  rw [dAux_comp_pi (constSystem σ hσ0 hσadd n) hqp B, Preadditive.comp_sum]
+  rw [Stacks.CategoryTheory.AlternatingCech.dAux_comp_pi (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hqp B, Preadditive.comp_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [Preadditive.comp_zsmul, ← Category.assoc]
 
 /-- The homotopy followed by the differential, read on the factor indexed by a subset `B`
 containing `j`, is multiplication by the monomial concentrated at `j`. -/
-private theorem constHtpy_comp_dAux_comp_pi_of_mem {p q : ℤ} (hqp : q + 1 = p) (B : Idx r p)
+private theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi_of_mem {p q : ℤ} (hqp : q + 1 = p) (B : Stacks.CategoryTheory.AlternatingCech.Idx r p)
     (hB : j ∈ B.val) :
-    constHtpy σ hσ0 hσadd j n hqp ≫ dAux (constSystem σ hσ0 hσadd n) hqp ≫
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B =
-      Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B ≫ σ (singleExp j n) := by
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫ Stacks.CategoryTheory.AlternatingCech.dAux (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hqp ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B =
+      Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B ≫ σ (Stacks.CategoryTheory.AlternatingCech.singleExp j n) := by
   classical
   have hzero : ∀ b ∈ B.val.attach, b ≠ (⟨j, hB⟩ : {x // x ∈ B.val}) →
-      Cech.cechSign B.val b.val • ((constHtpy σ hσ0 hσadd j n hqp ≫
-          Pi.π (fun S : Idx r q => (constSystem σ hσ0 hσadd n).obj S.val)
-            (idxErase B b hqp)) ≫
-        (constSystem σ hσ0 hσadd n).map
+      Stacks.Cech.cechSign B.val b.val • ((Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫
+          Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r q => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val)
+            (Stacks.CategoryTheory.AlternatingCech.idxErase B b hqp)) ≫
+        (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).map
           (homOfLE (Finset.erase_subset (b : Fin r) B.val))) = 0 := by
     intro b _ hb
-    have hjb : j ∈ (idxErase B b hqp).val := by
-      rw [val_idxErase]
+    have hjb : j ∈ (Stacks.CategoryTheory.AlternatingCech.idxErase B b hqp).val := by
+      rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase]
       exact Finset.mem_erase.mpr ⟨fun h => hb (Subtype.ext h.symm), hB⟩
-    rw [constHtpy_comp_pi_of_mem σ hσ0 hσadd j n hqp _ hjb, zero_comp, smul_zero]
-  have hA : j ∉ (idxErase B (⟨j, hB⟩ : {x // x ∈ B.val}) hqp).val := by
-    rw [val_idxErase]
+    rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_mem σ hσ0 hσadd j n hqp _ hjb, zero_comp, smul_zero]
+  have hA : j ∉ (Stacks.CategoryTheory.AlternatingCech.idxErase B (⟨j, hB⟩ : {x // x ∈ B.val}) hqp).val := by
+    rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase]
     exact Finset.notMem_erase j B.val
-  rw [constHtpy_comp_dAux_comp_pi σ hσ0 hσadd j n hqp B,
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi σ hσ0 hσadd j n hqp B,
     Finset.sum_eq_single_of_mem (⟨j, hB⟩ : {x // x ∈ B.val}) (Finset.mem_attach _ _) hzero,
-    constHtpy_comp_pi_of_eq σ hσ0 hσadd j n hqp _ hA B (by
-      rw [val_idxErase]
+    Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_eq σ hσ0 hσadd j n hqp _ hA B (by
+      rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase]
       exact (Finset.insert_erase hB).symm),
     Preadditive.zsmul_comp, smul_smul,
-    show Cech.cechSign B.val ((⟨j, hB⟩ : {x // x ∈ B.val}) : Fin r) *
-          Cech.cechSign ((idxErase B (⟨j, hB⟩ : {x // x ∈ B.val}) hqp).val) j = 1 by
-      rw [val_idxErase, Cech.cechSign_erase]
-      exact cechSign_mul_self B.val j,
+    show Stacks.Cech.cechSign B.val ((⟨j, hB⟩ : {x // x ∈ B.val}) : Fin r) *
+          Stacks.Cech.cechSign ((Stacks.CategoryTheory.AlternatingCech.idxErase B (⟨j, hB⟩ : {x // x ∈ B.val}) hqp).val) j = 1 by
+      rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase, Stacks.Cech.cechSign_erase]
+      exact Stacks.CategoryTheory.AlternatingCech.cechSign_mul_self B.val j,
     one_smul]
   congr 1
-  exact constSystem_map_single σ hσ0 hσadd n _ (Finset.sdiff_erase_self hB)
+  exact Stacks.CategoryTheory.AlternatingCech.constSystem_map_single σ hσ0 hσadd n _ (Finset.sdiff_erase_self hB)
 
 /-- The homotopy followed by the differential, read on the factor indexed by a subset `B` not
 containing `j`, as a signed sum over the elements of `B`. -/
-private theorem constHtpy_comp_dAux_comp_pi_of_notMem {p q : ℤ} (hqp : q + 1 = p)
-    (B : Idx r p) (hjmem : ∀ k : {x // x ∈ B.val}, j ∉ (idxErase B k hqp).val) :
-    constHtpy σ hσ0 hσadd j n hqp ≫ dAux (constSystem σ hσ0 hσadd n) hqp ≫
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B =
-      ∑ k ∈ B.val.attach, (Cech.cechSign B.val k.val * Cech.cechSign (B.val.erase k.val) j) •
-        (Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val)
-            (idxInsert j (idxErase B k hqp) (hjmem k) hqp) ≫ σ (singleExp k.val n)) := by
+private theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi_of_notMem {p q : ℤ} (hqp : q + 1 = p)
+    (B : Stacks.CategoryTheory.AlternatingCech.Idx r p) (hjmem : ∀ k : {x // x ∈ B.val}, j ∉ (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp).val) :
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫ Stacks.CategoryTheory.AlternatingCech.dAux (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hqp ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B =
+      ∑ k ∈ B.val.attach, (Stacks.Cech.cechSign B.val k.val * Stacks.Cech.cechSign (B.val.erase k.val) j) •
+        (Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val)
+            (Stacks.CategoryTheory.AlternatingCech.idxInsert j (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp) (hjmem k) hqp) ≫ σ (Stacks.CategoryTheory.AlternatingCech.singleExp k.val n)) := by
   classical
-  rw [constHtpy_comp_dAux_comp_pi σ hσ0 hσadd j n hqp B]
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi σ hσ0 hσadd j n hqp B]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [constHtpy_comp_pi_of_notMem σ hσ0 hσadd j n hqp _ (hjmem k),
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_notMem σ hσ0 hσadd j n hqp _ (hjmem k),
     Preadditive.zsmul_comp, smul_smul,
-    show Cech.cechSign B.val (k : Fin r) *
-          Cech.cechSign ((idxErase B k hqp).val) j =
-        Cech.cechSign B.val (k : Fin r) * Cech.cechSign (B.val.erase (k : Fin r)) j by
-      rw [val_idxErase]]
+    show Stacks.Cech.cechSign B.val (k : Fin r) *
+          Stacks.Cech.cechSign ((Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp).val) j =
+        Stacks.Cech.cechSign B.val (k : Fin r) * Stacks.Cech.cechSign (B.val.erase (k : Fin r)) j by
+      rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase]]
   congr 2
-  exact constSystem_map_single σ hσ0 hσadd n _ (Finset.sdiff_erase_self k.property)
+  exact Stacks.CategoryTheory.AlternatingCech.constSystem_map_single σ hσ0 hσadd n _ (Finset.sdiff_erase_self k.property)
 
 /-- The differential followed by the homotopy, read on the factor indexed by a subset `B` not
 containing `j`: multiplication by the monomial at `j` plus a signed sum over the elements
 of `B`. -/
-private theorem dAux_comp_constHtpy_comp_pi_of_notMem {p q s : ℤ} (hqp : q + 1 = p)
-    (hps : p + 1 = s) (B : Idx r p) (hB : j ∉ B.val)
-    (hjmem : ∀ k : {x // x ∈ B.val}, j ∉ (idxErase B k hqp).val)
-    (T : Idx r s) (hTB : T.val = insert j B.val) :
-    dAux (constSystem σ hσ0 hσadd n) hps ≫ constHtpy σ hσ0 hσadd j n hps ≫
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B =
-      (Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) B ≫
-          σ (singleExp j n)) +
-        ∑ k ∈ B.val.attach, (Cech.cechSign B.val j * Cech.cechSign (insert j B.val) k.val) •
-          (Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val)
-              (idxInsert j (idxErase B k hqp) (hjmem k) hqp) ≫ σ (singleExp k.val n)) := by
+private theorem _root_.Stacks.CategoryTheory.AlternatingCech.dAux_comp_constHtpy_comp_pi_of_notMem {p q s : ℤ} (hqp : q + 1 = p)
+    (hps : p + 1 = s) (B : Stacks.CategoryTheory.AlternatingCech.Idx r p) (hB : j ∉ B.val)
+    (hjmem : ∀ k : {x // x ∈ B.val}, j ∉ (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp).val)
+    (T : Stacks.CategoryTheory.AlternatingCech.Idx r s) (hTB : T.val = insert j B.val) :
+    Stacks.CategoryTheory.AlternatingCech.dAux (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hps ≫ Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hps ≫
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B =
+      (Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) B ≫
+          σ (Stacks.CategoryTheory.AlternatingCech.singleExp j n)) +
+        ∑ k ∈ B.val.attach, (Stacks.Cech.cechSign B.val j * Stacks.Cech.cechSign (insert j B.val) k.val) •
+          (Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val)
+              (Stacks.CategoryTheory.AlternatingCech.idxInsert j (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp) (hjmem k) hqp) ≫ σ (Stacks.CategoryTheory.AlternatingCech.singleExp k.val n)) := by
   classical
   have hTj : T.val.erase j = B.val := by rw [hTB, Finset.erase_insert hB]
   have hTk : ∀ k : {x // x ∈ B.val}, T.val.erase k.val = insert j (B.val.erase k.val) := fun k => by
     rw [hTB]
     exact Finset.erase_insert_of_ne (fun h : j = k.val => hB (h ▸ k.property))
-  rw [constHtpy_comp_pi_of_eq σ hσ0 hσadd j n hps B hB T hTB, Preadditive.comp_zsmul,
-    dAux_comp_pi (constSystem σ hσ0 hσadd n) hps T, Finset.smul_sum,
-    sum_attach_insert_of_eq hTB hB]
-  have hsignj : Cech.cechSign B.val j * Cech.cechSign T.val j = 1 := by
-    rw [hTB, Cech.cechSign_insert]
-    exact cechSign_mul_self B.val j
-  have hsignk : ∀ k : Fin r, Cech.cechSign T.val k = Cech.cechSign (insert j B.val) k :=
+  rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_eq σ hσ0 hσadd j n hps B hB T hTB, Preadditive.comp_zsmul,
+    Stacks.CategoryTheory.AlternatingCech.dAux_comp_pi (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hps T, Finset.smul_sum,
+    Stacks.CategoryTheory.AlternatingCech.sum_attach_insert_of_eq hTB hB]
+  have hsignj : Stacks.Cech.cechSign B.val j * Stacks.Cech.cechSign T.val j = 1 := by
+    rw [hTB, Stacks.Cech.cechSign_insert]
+    exact Stacks.CategoryTheory.AlternatingCech.cechSign_mul_self B.val j
+  have hsignk : ∀ k : Fin r, Stacks.Cech.cechSign T.val k = Stacks.Cech.cechSign (insert j B.val) k :=
     fun k => by rw [hTB]
-  have hEsub : ∀ m : {x // x ∈ T.val}, (idxErase T m hps).val ⊆ T.val := fun m => by
-    rw [val_idxErase]
+  have hEsub : ∀ m : {x // x ∈ T.val}, (Stacks.CategoryTheory.AlternatingCech.idxErase T m hps).val ⊆ T.val := fun m => by
+    rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase]
     exact Finset.erase_subset _ _
   have key : ∀ m : {x // x ∈ T.val},
-      Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) (idxErase T m hps) ≫
-          (constSystem σ hσ0 hσadd n).map (homOfLE (hEsub m)) =
-        Pi.π (fun S : Idx r p => (constSystem σ hσ0 hσadd n).obj S.val) (idxErase T m hps) ≫
-          σ (singleExp m.val n) := fun m => by
-    rw [constSystem_map_single σ hσ0 hσadd n (hEsub m) (k := m.val)
-      (by rw [val_idxErase]; exact Finset.sdiff_erase_self m.property)]
+      Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) (Stacks.CategoryTheory.AlternatingCech.idxErase T m hps) ≫
+          (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).map (homOfLE (hEsub m)) =
+        Pi.π (fun S : Stacks.CategoryTheory.AlternatingCech.Idx r p => (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n).obj S.val) (Stacks.CategoryTheory.AlternatingCech.idxErase T m hps) ≫
+          σ (Stacks.CategoryTheory.AlternatingCech.singleExp m.val n) := fun m => by
+    rw [Stacks.CategoryTheory.AlternatingCech.constSystem_map_single σ hσ0 hσadd n (hEsub m) (k := m.val)
+      (by rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase]; exact Finset.sdiff_erase_self m.property)]
   congr 1
   · rw [key,
-      show idxErase T (⟨j, hTB ▸ Finset.mem_insert_self j B.val⟩ : {x // x ∈ T.val}) hps = B from
-      Subtype.ext (by rw [val_idxErase, hTj]), smul_smul, hsignj, one_smul]
+      show Stacks.CategoryTheory.AlternatingCech.idxErase T (⟨j, hTB ▸ Finset.mem_insert_self j B.val⟩ : {x // x ∈ T.val}) hps = B from
+      Subtype.ext (by rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase, hTj]), smul_smul, hsignj, one_smul]
   · refine Finset.sum_congr rfl fun k _ => ?_
     rw [key,
-        show idxErase T
+        show Stacks.CategoryTheory.AlternatingCech.idxErase T
         (⟨k.val, hTB ▸ Finset.mem_insert_of_mem k.property⟩ : {x // x ∈ T.val}) hps =
-        idxInsert j (idxErase B k hqp) (hjmem k) hqp from
-      Subtype.ext (by rw [val_idxErase, hTk k, val_idxInsert, val_idxErase]), smul_smul, hsignk]
+        Stacks.CategoryTheory.AlternatingCech.idxInsert j (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp) (hjmem k) hqp from
+      Subtype.ext (by rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase, hTk k, Stacks.CategoryTheory.AlternatingCech.val_idxInsert, Stacks.CategoryTheory.AlternatingCech.val_idxErase]), smul_smul, hsignk]
 
 /-- **The homotopy identity.** In each degree, multiplication by the monomial concentrated at
 `j` is the sum of the two composites of the differential with the contracting homotopy at
 `j`. -/
-theorem constHtpy_comp_dAux_add_dAux_comp_constHtpy {p q s : ℤ} (hqp : q + 1 = p)
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_add_dAux_comp_constHtpy {p q s : ℤ} (hqp : q + 1 = p)
     (hps : p + 1 = s) :
-    constHtpy σ hσ0 hσadd j n hqp ≫ dAux (constSystem σ hσ0 hσadd n) hqp +
-        dAux (constSystem σ hσ0 hσadd n) hps ≫ constHtpy σ hσ0 hσadd j n hps =
-      constSmulTerm σ hσ0 hσadd n (singleExp j n) p := by
+    Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hqp ≫ Stacks.CategoryTheory.AlternatingCech.dAux (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hqp +
+        Stacks.CategoryTheory.AlternatingCech.dAux (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) hps ≫ Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n hps =
+      Stacks.CategoryTheory.AlternatingCech.constSmulTerm σ hσ0 hσadd n (Stacks.CategoryTheory.AlternatingCech.singleExp j n) p := by
   classical
   refine Pi.hom_ext _ _ fun B => ?_
-  rw [Preadditive.add_comp, Category.assoc, Category.assoc, constSmulTerm_comp_pi]
+  rw [Preadditive.add_comp, Category.assoc, Category.assoc, Stacks.CategoryTheory.AlternatingCech.constSmulTerm_comp_pi]
   by_cases hB : j ∈ B.val
-  · rw [constHtpy_comp_pi_of_mem σ hσ0 hσadd j n hps B hB, comp_zero, add_zero]
-    exact constHtpy_comp_dAux_comp_pi_of_mem σ hσ0 hσadd j n hqp B hB
-  · have hjmem : ∀ k : {x // x ∈ B.val}, j ∉ (idxErase B k hqp).val := fun k h => by
-      rw [val_idxErase] at h
+  · rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_pi_of_mem σ hσ0 hσadd j n hps B hB, comp_zero, add_zero]
+    exact Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi_of_mem σ hσ0 hσadd j n hqp B hB
+  · have hjmem : ∀ k : {x // x ∈ B.val}, j ∉ (Stacks.CategoryTheory.AlternatingCech.idxErase B k hqp).val := fun k h => by
+      rw [Stacks.CategoryTheory.AlternatingCech.val_idxErase] at h
       exact hB (Finset.mem_of_mem_erase h)
-    rw [constHtpy_comp_dAux_comp_pi_of_notMem σ hσ0 hσadd j n hqp B hjmem,
-      dAux_comp_constHtpy_comp_pi_of_notMem σ hσ0 hσadd j n hqp hps B hB hjmem
-        (idxInsert j B hB hps) rfl,
-      show ∀ (Z : 𝒜) (a b c : term (constSystem σ hσ0 hσadd n) p ⟶ Z),
+    rw [Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_comp_pi_of_notMem σ hσ0 hσadd j n hqp B hjmem,
+      Stacks.CategoryTheory.AlternatingCech.dAux_comp_constHtpy_comp_pi_of_notMem σ hσ0 hσadd j n hqp hps B hB hjmem
+        (Stacks.CategoryTheory.AlternatingCech.idxInsert j B hB hps) rfl,
+      show ∀ (Z : 𝒜) (a b c : Stacks.CategoryTheory.AlternatingCech.term (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) p ⟶ Z),
           a + (b + c) = (a + c) + b from
         fun _ a b c => by rw [add_comm b c, ← add_assoc], ← Finset.sum_add_distrib,
       Finset.sum_eq_zero (fun k _ => by
-        rw [← add_smul, cechSign_erase_add_cechSign_insert k.property hB, zero_smul]),
+        rw [← add_smul, Stacks.CategoryTheory.AlternatingCech.cechSign_erase_add_cechSign_insert k.property hB, zero_smul]),
       zero_add]
 
 /-- **Multiplication by the monomial `f_j^{n+1}` is null-homotopic on the Koszul complex on the
 `(n+1)`-st powers**: the contracting homotopy at `j` realises it. This is [Stacks, Tag 0663] for
 a constant Koszul system. -/
-def constSmulNullHomotopic :
-    Homotopy (constSmulMap σ hσ0 hσadd n (singleExp j n)) 0 :=
+def _root_.Stacks.CategoryTheory.AlternatingCech.constSmulNullHomotopic :
+    Homotopy (Stacks.CategoryTheory.AlternatingCech.constSmulMap σ hσ0 hσadd n (Stacks.CategoryTheory.AlternatingCech.singleExp j n)) 0 :=
   (CochainComplex.HomComplex.Cochain.equivHomotopy _ _).symm
     ⟨CochainComplex.HomComplex.Cochain.mk
-      (fun p q _ => constHtpy σ hσ0 hσadd j n (show q + 1 = p by omega)), by
+      (fun p q _ => Stacks.CategoryTheory.AlternatingCech.constHtpy σ hσ0 hσadd j n (show q + 1 = p by omega)), by
       ext p : 1
       rw [CochainComplex.HomComplex.Cochain.ofHom_v,
         CochainComplex.HomComplex.Cochain.add_v,
         CochainComplex.HomComplex.δ_v (-1) 0 (neg_add_cancel 1) _ p p (add_zero p) (p - 1)
           (p + 1) rfl rfl]
       simp only [CochainComplex.HomComplex.Cochain.ofHom_v, Int.negOnePow_zero, one_smul,
-        HomologicalComplex.zero_f, add_zero, constSmulMap_f]
-      rw [complex_d_eq (constSystem σ hσ0 hσadd n) (show p - 1 + 1 = p by omega),
-        complex_d_eq (constSystem σ hσ0 hσadd n) rfl]
-      exact (constHtpy_comp_dAux_add_dAux_comp_constHtpy σ hσ0 hσadd j n
+        HomologicalComplex.zero_f, add_zero, Stacks.CategoryTheory.AlternatingCech.constSmulMap_f]
+      rw [Stacks.CategoryTheory.AlternatingCech.complex_d_eq (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) (show p - 1 + 1 = p by omega),
+        Stacks.CategoryTheory.AlternatingCech.complex_d_eq (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) rfl]
+      exact (Stacks.CategoryTheory.AlternatingCech.constHtpy_comp_dAux_add_dAux_comp_constHtpy σ hσ0 hσadd j n
         (show p - 1 + 1 = p by omega) rfl).symm⟩
 
 end Homotopy
@@ -418,84 +418,84 @@ variable {r : ℕ} {𝒜 : Type u} [Category.{v} 𝒜] [Preadditive 𝒜] [HasFi
 
 /-- The exponent vector of the transition from the `(m+1)`-st to the `(n+1)`-st Koszul powers at
 a subset `S`: the exponent `m - n` at every index *outside* `S`. -/
-def downExp (m n : ℕ) (S : Finset (Fin r)) : Fin r → ℕ := fun i => if i ∈ S then 0 else m - n
+def _root_.Stacks.CategoryTheory.AlternatingCech.downExp (m n : ℕ) (S : Finset (Fin r)) : Fin r → ℕ := fun i => if i ∈ S then 0 else m - n
 
 /-- **The morphism of constant Koszul systems from the `(m+1)`-st down to the `(n+1)`-st
 powers.** At a subset `S` it is the monomial `f_{Sᶜ}^{m-n}`. The exponent is on the complement
 of `S` because the differential raises the cardinality, so a factor of the degree-`p` term is
 indexed by the subset of the `f_i` that have *not* yet been contracted. -/
-def constDownNat {m n : ℕ} (hnm : n ≤ m) :
-    constSystem σ hσ0 hσadd m ⟶ constSystem σ hσ0 hσadd n where
-  app S := σ (downExp m n S)
+def _root_.Stacks.CategoryTheory.AlternatingCech.constDownNat {m n : ℕ} (hnm : n ≤ m) :
+    Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd m ⟶ Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n where
+  app S := σ (Stacks.CategoryTheory.AlternatingCech.downExp m n S)
   naturality {S T} g := by
-    change σ (koszulExp m S T) ≫ σ (downExp m n T) = σ (downExp m n S) ≫ σ (koszulExp n S T)
+    change σ (koszulExp m S T) ≫ σ (Stacks.CategoryTheory.AlternatingCech.downExp m n T) = σ (Stacks.CategoryTheory.AlternatingCech.downExp m n S) ≫ σ (koszulExp n S T)
     rw [hσadd, hσadd]
     refine congrArg σ (funext fun i => ?_)
     by_cases hiS : i ∈ S
-    · simp [koszulExp, downExp, Finset.mem_sdiff, hiS, leOfHom g hiS]
+    · simp [koszulExp, Stacks.CategoryTheory.AlternatingCech.downExp, Finset.mem_sdiff, hiS, leOfHom g hiS]
     · by_cases hiT : i ∈ T
-      · simp only [koszulExp, downExp, Finset.mem_sdiff, hiS, hiT, Pi.add_apply, ite_true,
+      · simp only [koszulExp, Stacks.CategoryTheory.AlternatingCech.downExp, Finset.mem_sdiff, hiS, hiT, Pi.add_apply, ite_true,
           ite_false, and_true, not_false_eq_true]
         omega
-      · simp [koszulExp, downExp, Finset.mem_sdiff, hiS, hiT, Pi.add_apply]
+      · simp [koszulExp, Stacks.CategoryTheory.AlternatingCech.downExp, Finset.mem_sdiff, hiS, hiT, Pi.add_apply]
 
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- The component of `constDownNat` at a subset `S` is `σ (downExp m n S)`. -/
 @[simp]
-theorem constDownNat_app {m n : ℕ} (hnm : n ≤ m) (S : Finset (Fin r)) :
-    (constDownNat σ hσ0 hσadd hnm).app S = σ (downExp m n S) :=
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constDownNat_app {m n : ℕ} (hnm : n ≤ m) (S : Finset (Fin r)) :
+    (Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd hnm).app S = σ (Stacks.CategoryTheory.AlternatingCech.downExp m n S) :=
   rfl
 
 /-- **The transition map of Koszul complexes from the `(m+1)`-st down to the `(n+1)`-st
 powers.** -/
-def constDownMap {m n : ℕ} (hnm : n ≤ m) :
-    complex (constSystem σ hσ0 hσadd m) ⟶ complex (constSystem σ hσ0 hσadd n) :=
-  map (constDownNat σ hσ0 hσadd hnm)
+def _root_.Stacks.CategoryTheory.AlternatingCech.constDownMap {m n : ℕ} (hnm : n ≤ m) :
+    Stacks.CategoryTheory.AlternatingCech.complex (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd m) ⟶ Stacks.CategoryTheory.AlternatingCech.complex (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) :=
+  Stacks.CategoryTheory.AlternatingCech.map (Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd hnm)
 
 /-- The degree-`p` component of `constDownMap` is the map induced by `constDownNat` on the
 degree-`p` term. -/
 @[simp]
-theorem constDownMap_f {m n : ℕ} (hnm : n ≤ m) (p : ℤ) :
-    (constDownMap σ hσ0 hσadd hnm).f p = mapX (constDownNat σ hσ0 hσadd hnm) p :=
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constDownMap_f {m n : ℕ} (hnm : n ≤ m) (p : ℤ) :
+    (Stacks.CategoryTheory.AlternatingCech.constDownMap σ hσ0 hσadd hnm).f p = Stacks.CategoryTheory.AlternatingCech.mapX (Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd hnm) p :=
   rfl
 
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- **The downward transitions compose.** Going down from the `(m₂+1)`-st to the `(m₁+1)`-st and
 then to the `(n+1)`-st powers is going down from the `(m₂+1)`-st to the `(n+1)`-st, because the
 exponents `m₂ - m₁` and `m₁ - n` add to `m₂ - n`. -/
-theorem constDownNat_comp {m₁ m₂ n : ℕ} (h₁ : m₁ ≤ m₂) (h₂ : n ≤ m₁) :
-    constDownNat σ hσ0 hσadd h₁ ≫ constDownNat σ hσ0 hσadd h₂ =
-      constDownNat σ hσ0 hσadd (h₂.trans h₁) := by
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constDownNat_comp {m₁ m₂ n : ℕ} (h₁ : m₁ ≤ m₂) (h₂ : n ≤ m₁) :
+    Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd h₁ ≫ Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd h₂ =
+      Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd (h₂.trans h₁) := by
   refine NatTrans.ext (funext fun S => ?_)
-  change σ (downExp m₂ m₁ S) ≫ σ (downExp m₁ n S) = σ (downExp m₂ n S)
+  change σ (Stacks.CategoryTheory.AlternatingCech.downExp m₂ m₁ S) ≫ σ (Stacks.CategoryTheory.AlternatingCech.downExp m₁ n S) = σ (Stacks.CategoryTheory.AlternatingCech.downExp m₂ n S)
   rw [hσadd]
   refine congrArg σ (funext fun i => ?_)
   by_cases hiS : i ∈ S
-  · simp [downExp, hiS, Pi.add_apply]
-  · simp only [downExp, hiS, ite_false, Pi.add_apply]
+  · simp [Stacks.CategoryTheory.AlternatingCech.downExp, hiS, Pi.add_apply]
+  · simp only [Stacks.CategoryTheory.AlternatingCech.downExp, hiS, ite_false, Pi.add_apply]
     omega
 
 omit [Preadditive 𝒜] [HasFiniteProducts 𝒜] in
 /-- **The downward transition at a level to itself is the identity**: its exponent vector is
 zero. -/
-theorem constDownNat_self (n : ℕ) :
-    constDownNat σ hσ0 hσadd (le_refl n) = 𝟙 (constSystem σ hσ0 hσadd n) := by
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constDownNat_self (n : ℕ) :
+    Stacks.CategoryTheory.AlternatingCech.constDownNat σ hσ0 hσadd (le_refl n) = 𝟙 (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n) := by
   refine NatTrans.ext (funext fun S => ?_)
-  change σ (downExp n n S) = 𝟙 Y
-  rw [show downExp n n S = 0 from funext fun i => by simp [downExp]]
+  change σ (Stacks.CategoryTheory.AlternatingCech.downExp n n S) = 𝟙 Y
+  rw [show Stacks.CategoryTheory.AlternatingCech.downExp n n S = 0 from funext fun i => by simp [Stacks.CategoryTheory.AlternatingCech.downExp]]
   exact hσ0
 
 /-- The downward transition of Koszul complexes from a level to itself is the identity. -/
-theorem constDownMap_self (n : ℕ) :
-    constDownMap σ hσ0 hσadd (le_refl n) = 𝟙 (complex (constSystem σ hσ0 hσadd n)) := by
-  rw [constDownMap, constDownNat_self, map_id]
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constDownMap_self (n : ℕ) :
+    Stacks.CategoryTheory.AlternatingCech.constDownMap σ hσ0 hσadd (le_refl n) = 𝟙 (Stacks.CategoryTheory.AlternatingCech.complex (Stacks.CategoryTheory.AlternatingCech.constSystem σ hσ0 hσadd n)) := by
+  rw [Stacks.CategoryTheory.AlternatingCech.constDownMap, Stacks.CategoryTheory.AlternatingCech.constDownNat_self, Stacks.CategoryTheory.AlternatingCech.map_id]
 
 /-- The downward transitions of Koszul complexes compose: going down from `m₂` to `m₁` and then
 to `n` is going down from `m₂` to `n`. -/
-theorem constDownMap_comp {m₁ m₂ n : ℕ} (h₁ : m₁ ≤ m₂) (h₂ : n ≤ m₁) :
-    constDownMap σ hσ0 hσadd h₁ ≫ constDownMap σ hσ0 hσadd h₂ =
-      constDownMap σ hσ0 hσadd (h₂.trans h₁) := by
-  rw [constDownMap, constDownMap, constDownMap, ← map_comp, constDownNat_comp]
+theorem _root_.Stacks.CategoryTheory.AlternatingCech.constDownMap_comp {m₁ m₂ n : ℕ} (h₁ : m₁ ≤ m₂) (h₂ : n ≤ m₁) :
+    Stacks.CategoryTheory.AlternatingCech.constDownMap σ hσ0 hσadd h₁ ≫ Stacks.CategoryTheory.AlternatingCech.constDownMap σ hσ0 hσadd h₂ =
+      Stacks.CategoryTheory.AlternatingCech.constDownMap σ hσ0 hσadd (h₂.trans h₁) := by
+  rw [Stacks.CategoryTheory.AlternatingCech.constDownMap, Stacks.CategoryTheory.AlternatingCech.constDownMap, Stacks.CategoryTheory.AlternatingCech.constDownMap, ← Stacks.CategoryTheory.AlternatingCech.map_comp, Stacks.CategoryTheory.AlternatingCech.constDownNat_comp]
 
 end Down
 
@@ -510,19 +510,19 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteBiproducts C]
 
 /-- The inclusion of a factor into a finite product, through the comparison of the product with
 the biproduct. -/
-def biproductIota (i : ι) : f i ⟶ ∏ᶜ f :=
+def _root_.Stacks.CategoryTheory.Limits.Pi.biproductIota (i : ι) : f i ⟶ ∏ᶜ f :=
   biproduct.ι f i ≫ (biproduct.isoProduct f).hom
 
 /-- **The identity of a finite product is the sum of the composites projection-inclusion.** This
 is `CategoryTheory.Limits.biproduct.total`, transported to the product. -/
-theorem total_biproductIota : ∑ i, Pi.π f i ≫ biproductIota f i = 𝟙 (∏ᶜ f) := by
+theorem _root_.Stacks.CategoryTheory.Limits.Pi.total_biproductIota : ∑ i, Pi.π f i ≫ Stacks.CategoryTheory.Limits.Pi.biproductIota f i = 𝟙 (∏ᶜ f) := by
   have h : ∀ i, Pi.π f i = (biproduct.isoProduct f).inv ≫ biproduct.π f i := fun i => by
     rw [Iso.eq_inv_comp, biproduct.isoProduct_hom, Pi.lift_comp_π]
-  calc ∑ i, Pi.π f i ≫ biproductIota f i
+  calc ∑ i, Pi.π f i ≫ Stacks.CategoryTheory.Limits.Pi.biproductIota f i
       = ∑ i, ((biproduct.isoProduct f).inv ≫ (biproduct.π f i ≫ biproduct.ι f i)) ≫
           (biproduct.isoProduct f).hom := by
         refine Finset.sum_congr rfl fun i _ => ?_
-        rw [biproductIota, h i]
+        rw [Stacks.CategoryTheory.Limits.Pi.biproductIota, h i]
         simp only [Category.assoc]
     _ = ((biproduct.isoProduct f).inv ≫ ∑ i, biproduct.π f i ≫ biproduct.ι f i) ≫
           (biproduct.isoProduct f).hom := by
@@ -563,7 +563,7 @@ theorem range_le_ideal_smul_of_total {A : Type u} [CommRing A] {ι : Type}
 
 section ModuleSide
 
-open CategoryTheory.AlternatingCech AlgebraicGeometry.RingedSite
+open _root_.CategoryTheory.AlternatingCech AlgebraicGeometry.RingedSite
 
 variable {A : Type u} [CommRing A] {r : ℕ} (a : Fin r → A) (N : ModuleCat.{u} A)
 
@@ -588,7 +588,7 @@ theorem smulFam_add (e e' : Fin r → ℕ) :
 `AlgebraicGeometry.RingedSite.moduleKoszulPowerFunctor`, and is reducible so that its value at a
 subset is recognised as `N` without an `eqToHom`. -/
 @[reducible] def modSystem (n : ℕ) : Finset (Fin r) ⥤ ModuleCat.{u} A :=
-  constSystem (smulFam a N) (smulFam_zero a N) (smulFam_add a N) n
+  CategoryTheory.AlternatingCech.constSystem (smulFam a N) (smulFam_zero a N) (smulFam_add a N) n
 
 /-- `modSystem` is `AlgebraicGeometry.RingedSite.moduleKoszulPowerFunctor`. -/
 theorem modSystem_eq (n : ℕ) : modSystem a N n = moduleKoszulPowerFunctor a N n := rfl
@@ -596,30 +596,30 @@ theorem modSystem_eq (n : ℕ) : modSystem a N n = moduleKoszulPowerFunctor a N 
 /-- **The Koszul complex on the `(n+1)`-st powers of `a_1, …, a_r` with coefficients in `N`.**
 Definitionally `AlgebraicGeometry.RingedSite.moduleKoszulPowerComplex`. -/
 @[reducible] def modComplex (n : ℕ) : CochainComplex (ModuleCat.{u} A) ℤ :=
-  complex (modSystem a N n)
+  CategoryTheory.AlternatingCech.complex (modSystem a N n)
 
 /-- `modComplex` is `AlgebraicGeometry.RingedSite.moduleKoszulPowerComplex`. -/
 theorem modComplex_eq (n : ℕ) : modComplex a N n = moduleKoszulPowerComplex a N n := rfl
 
 /-- The monomial concentrated at the single index `j` is the `(n+1)`-st power of `a j`. -/
 theorem moduleKoszulValue_singleExp (j : Fin r) (n : ℕ) :
-    moduleKoszulValue a (singleExp j n) = a j ^ (n + 1) := by
-  change (∏ i, a i ^ singleExp j n i) = a j ^ (n + 1)
+    moduleKoszulValue a (CategoryTheory.AlternatingCech.singleExp j n) = a j ^ (n + 1) := by
+  change (∏ i, a i ^ CategoryTheory.AlternatingCech.singleExp j n i) = a j ^ (n + 1)
   refine (Finset.prod_eq_single j (fun i _ hij => ?_)
     (fun h => absurd (Finset.mem_univ j) h)).trans ?_
-  · rw [show singleExp j n i = 0 from ite_eq_right hij, pow_zero]
-  · rw [show singleExp j n j = n + 1 from ite_eq_left rfl]
+  · rw [show CategoryTheory.AlternatingCech.singleExp j n i = 0 from ite_eq_right hij, pow_zero]
+  · rw [show CategoryTheory.AlternatingCech.singleExp j n j = n + 1 from ite_eq_left rfl]
 
 /-- Multiplication by the monomial `∏_i a_i^{e_i}` on the Koszul complex is the scalar action of
 that monomial. -/
 theorem constSmulMap_modComplex (n : ℕ) (e : Fin r → ℕ) :
-    constSmulMap (smulFam a N) (smulFam_zero a N) (smulFam_add a N) n e =
+    CategoryTheory.AlternatingCech.constSmulMap (smulFam a N) (smulFam_zero a N) (smulFam_add a N) n e =
       moduleKoszulValue a e • 𝟙 (modComplex a N n) := by
   refine HomologicalComplex.hom_ext _ _ fun q => ?_
-  change constSmulTerm (smulFam a N) (smulFam_zero a N) (smulFam_add a N) n e q =
-    moduleKoszulValue a e • 𝟙 (term (modSystem a N n) q)
+  change CategoryTheory.AlternatingCech.constSmulTerm (smulFam a N) (smulFam_zero a N) (smulFam_add a N) n e q =
+    moduleKoszulValue a e • 𝟙 (CategoryTheory.AlternatingCech.term (modSystem a N n) q)
   refine Pi.hom_ext _ _ fun B => ?_
-  rw [constSmulTerm_comp_pi, Linear.smul_comp, Category.id_comp]
+  rw [CategoryTheory.AlternatingCech.constSmulTerm_comp_pi, Linear.smul_comp, Category.id_comp]
   change _ ≫ (moduleKoszulValue a e • 𝟙 N) = _
   rw [Linear.comp_smul, Category.comp_id]
 
@@ -634,8 +634,8 @@ theorem span_le_annihilator_homology_modComplex (n : ℕ) (p : ℤ) :
   refine Module.mem_annihilator.mpr fun x => ?_
   have hzero : HomologicalComplex.homologyMap
       (a j ^ (n + 1) • 𝟙 (modComplex a N n)) p = 0 := by
-    rw [← moduleKoszulValue_singleExp a j n, ← constSmulMap_modComplex a N n (singleExp j n),
-      (constSmulNullHomotopic (smulFam a N) (smulFam_zero a N) (smulFam_add a N)
+    rw [← moduleKoszulValue_singleExp a j n, ← constSmulMap_modComplex a N n (CategoryTheory.AlternatingCech.singleExp j n),
+      (CategoryTheory.AlternatingCech.constSmulNullHomotopic (smulFam a N) (smulFam_zero a N) (smulFam_add a N)
         j n).homologyMap_eq p, HomologicalComplex.homologyMap_zero]
   rw [HomologicalComplex.homologyMap_smul_id] at hzero
   simpa only [ModuleCat.hom_smul, ModuleCat.hom_id, LinearMap.smul_apply, LinearMap.id_apply,
@@ -646,10 +646,10 @@ theorem span_le_annihilator_homology_modComplex (n : ℕ) (p : ℤ) :
 /-- **The transition map of the module Koszul complexes from the `(m+1)`-st down to the
 `(n+1)`-st powers.** -/
 def modDown {m n : ℕ} (hnm : n ≤ m) : modComplex a N m ⟶ modComplex a N n :=
-  constDownMap (smulFam a N) (smulFam_zero a N) (smulFam_add a N) hnm
+  CategoryTheory.AlternatingCech.constDownMap (smulFam a N) (smulFam_zero a N) (smulFam_add a N) hnm
 
 /-- A subset of `Fin r` of cardinality less than `r` misses an index. -/
-theorem exists_notMem_of_card_lt {p : ℤ} (hp : p < r) (S : Idx r p) : ∃ i : Fin r, i ∉ S.val := by
+theorem exists_notMem_of_card_lt {p : ℤ} (hp : p < r) (S : CategoryTheory.AlternatingCech.Idx r p) : ∃ i : Fin r, i ∉ S.val := by
   by_contra hcon
   have huniv : S.val = Finset.univ :=
     Finset.eq_univ_iff_forall.2 fun i => not_not.1 fun h => hcon ⟨i, h⟩
@@ -669,30 +669,30 @@ theorem range_modDown_le_ideal_smul (n k : ℕ) {m : ℕ} (hm : m = n + (n + 1) 
   classical
   change LinearMap.range ((modDown a N hnm).f p).hom ≤
       (Ideal.span (Set.range fun i => a i ^ (n + 1))) ^ k •
-        (⊤ : Submodule A ↥(term (modSystem a N n) p))
+        (⊤ : Submodule A ↥(CategoryTheory.AlternatingCech.term (modSystem a N n) p))
   refine range_le_ideal_smul_of_total _ _ Finset.univ
-    (fun S : Idx r p => Pi.π (fun T : Idx r p => (modSystem a N n).obj T.val) S)
-    (fun S : Idx r p => Pi.biproductIota (fun T : Idx r p => (modSystem a N n).obj T.val) S)
-    (Pi.total_biproductIota _)
-    (fun S : Idx r p => moduleKoszulValue a (downExp m n S.val)) (fun S _ => ?_)
-    (fun S : Idx r p => Pi.π (fun T : Idx r p => (modSystem a N m).obj T.val) S) (fun S _ => ?_)
+    (fun S : CategoryTheory.AlternatingCech.Idx r p => Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r p => (modSystem a N n).obj T.val) S)
+    (fun S : CategoryTheory.AlternatingCech.Idx r p => CategoryTheory.Limits.Pi.biproductIota (fun T : CategoryTheory.AlternatingCech.Idx r p => (modSystem a N n).obj T.val) S)
+    (CategoryTheory.Limits.Pi.total_biproductIota _)
+    (fun S : CategoryTheory.AlternatingCech.Idx r p => moduleKoszulValue a (CategoryTheory.AlternatingCech.downExp m n S.val)) (fun S _ => ?_)
+    (fun S : CategoryTheory.AlternatingCech.Idx r p => Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r p => (modSystem a N m).obj T.val) S) (fun S _ => ?_)
   · obtain ⟨i, hi⟩ := exists_notMem_of_card_lt hp S
     have hpow : a i ^ ((n + (n + 1) * k) - n) ∈
         (Ideal.span (Set.range fun j => a j ^ (n + 1))) ^ k :=
       NoetherianKoszulProIso.power_generator_mem_span_pow a n k i
-    have hval : downExp m n S.val i = (n + (n + 1) * k) - n := by
-      rw [downExp, ite_eq_right hi, hm]
-    change (∏ j, a j ^ downExp m n S.val j) ∈ _
-    rw [← Finset.mul_prod_erase Finset.univ (fun j => a j ^ downExp m n S.val j)
+    have hval : CategoryTheory.AlternatingCech.downExp m n S.val i = (n + (n + 1) * k) - n := by
+      rw [CategoryTheory.AlternatingCech.downExp, ite_eq_right hi, hm]
+    change (∏ j, a j ^ CategoryTheory.AlternatingCech.downExp m n S.val j) ∈ _
+    rw [← Finset.mul_prod_erase Finset.univ (fun j => a j ^ CategoryTheory.AlternatingCech.downExp m n S.val j)
       (Finset.mem_univ i), hval]
     exact Ideal.mul_mem_right _ _ hpow
   · have h1 : (modDown a N hnm).f p ≫
-        Pi.π (fun T : Idx r p => (modSystem a N n).obj T.val) S =
-        Pi.π (fun T : Idx r p => (modSystem a N m).obj T.val) S ≫ smulFam a N (downExp m n S.val) :=
-      mapX_comp_pi
-        (constDownNat (smulFam a N) (smulFam_zero a N) (smulFam_add a N) hnm) S
+        Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r p => (modSystem a N n).obj T.val) S =
+        Pi.π (fun T : CategoryTheory.AlternatingCech.Idx r p => (modSystem a N m).obj T.val) S ≫ smulFam a N (CategoryTheory.AlternatingCech.downExp m n S.val) :=
+      CategoryTheory.AlternatingCech.mapX_comp_pi
+        (CategoryTheory.AlternatingCech.constDownNat (smulFam a N) (smulFam_zero a N) (smulFam_add a N) hnm) S
     rw [h1]
-    change _ ≫ (moduleKoszulValue a (downExp m n S.val) • 𝟙 N) = _
+    change _ ≫ (moduleKoszulValue a (CategoryTheory.AlternatingCech.downExp m n S.val) • 𝟙 N) = _
     rw [Linear.comp_smul, Category.comp_id]
     rfl
 
@@ -722,7 +722,7 @@ because the latter factors through the former. -/
 theorem cocyclesIntoCoboundaries_modDown_of_le {m₁ m₂ n : ℕ} (h₁ : m₁ ≤ m₂) (hnm₁ : n ≤ m₁)
     (p : ℤ) (h : CocyclesIntoCoboundaries (modDown a N hnm₁) p) :
     CocyclesIntoCoboundaries (modDown a N (hnm₁.trans h₁)) p := by
-  rw [modDown, ← constDownMap_comp (smulFam a N) (smulFam_zero a N) (smulFam_add a N) h₁ hnm₁]
+  rw [modDown, ← CategoryTheory.AlternatingCech.constDownMap_comp (smulFam a N) (smulFam_zero a N) (smulFam_add a N) h₁ hnm₁]
   exact cocyclesIntoCoboundaries_comp _ _ p h
 
 /-- **The positive Koszul cohomology of the power tower of a finite module over a Noetherian ring
@@ -740,7 +740,7 @@ theorem exists_modDown_cocyclesIntoCoboundaries [IsNoetherianRing A] [Module.Fin
     ComplexShape.prev_eq' (ComplexShape.up ℤ) (i := p) (j := p - 1) (by change p - 1 + 1 = p; omega)
   have hfin : Module.Finite A (((modComplex a N n).sc p).X₂ : Type u) :=
     Module.Finite.equiv
-      (ModuleCat.piIsoPi (fun T : Idx r p => (modSystem a N n).obj T.val)).symm.toLinearEquiv
+      (ModuleCat.piIsoPi (fun T : CategoryTheory.AlternatingCech.Idx r p => (modSystem a N n).obj T.val)).symm.toLinearEquiv
   have hann : Ideal.span (Set.range fun i => a i ^ (n + 1)) ≤
       Module.annihilator A ((modComplex a N n).sc p).homology :=
     span_le_annihilator_homology_modComplex a N n p

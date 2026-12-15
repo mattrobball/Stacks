@@ -11,11 +11,13 @@ transfers the equalizer condition along affine base change, and proves Stacks 0E
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open scoped ChangeOfRings TensorProduct
 
@@ -23,20 +25,20 @@ namespace SectionsEqualizer
 
 open Stacks.Ample (unitModule)
 
-private lemma pullback_isQuasicoherent_of_isIso {X Y : Scheme.{u}}
+private lemma pullback_isQuasicoherent_of_isIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ Y) (F : Y.Modules) [F.IsQuasicoherent] :
-    ((Scheme.Modules.pullback e.hom).obj F).IsQuasicoherent :=
+    ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj F).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
-    ((Scheme.Modules.restrictFunctorIsoPullback e.hom).app F) inferInstance
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback e.hom).app F) inferInstance
 
 private theorem pullbackComp_sectionsMap_injective
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (F : Z.Modules) :
-    Function.Injective (fun s : Γ((Scheme.Modules.pullback f).obj
-      ((Scheme.Modules.pullback g).obj F), ⊤) =>
-      ((Scheme.Modules.pullbackComp f g).hom.app F).app ⊤ s) := by
-  have h : IsIso ((Scheme.Modules.pullbackComp f g).hom.app F) := inferInstance
-  have _ : IsIso (((Scheme.Modules.pullbackComp f g).hom.app F).app ⊤) :=
-    (Scheme.Modules.Hom.isIso_iff_isIso_app.mp h) ⊤
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (F : Z.Modules) :
+    Function.Injective (fun s : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F), ⊤) =>
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app F).app ⊤ s) := by
+  have h : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app F) := inferInstance
+  have _ : IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app F).app ⊤) :=
+    (AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app.mp h) ⊤
   exact (ConcreteCategory.bijective_of_isIso _).1
 
 -- This is the algebraic core of the square-zero argument in the first half of
@@ -93,7 +95,7 @@ private theorem moduleElement_descends_of_squareZeroRingEqualizer
   exact congrArg TrivSqZeroExt.snd hma'
 
 private theorem quasicoherentSections_unique_of_universalEffectiveEpiFamily
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f)
     (F : X.obj.Modules) [F.IsQuasicoherent]
@@ -102,9 +104,9 @@ private theorem quasicoherentSections_unique_of_universalEffectiveEpiFamily
       pullbackGlobalSections (f i).hom F b) : a = b := by
   let R := Γ(X.obj, ⊤)
   let eX := X.obj.isoSpec
-  let F₀ := (Scheme.Modules.pullback eX.inv).obj F
+  let F₀ := (AlgebraicGeometry.Scheme.Modules.pullback eX.inv).obj F
   let : F₀.IsQuasicoherent := pullback_isQuasicoherent_of_isIso eX.symm F
-  let M : ModuleCat R := moduleSpecΓFunctor.obj F₀
+  let M : ModuleCat R := AlgebraicGeometry.moduleSpecΓFunctor.obj F₀
   let : Module Rᵐᵒᵖ M :=
     Module.compHom M (RingEquiv.toOpposite R).symm.toRingHom
   let : IsCentralScalar R M := ⟨by intro r x; rfl⟩
@@ -112,7 +114,7 @@ private theorem quasicoherentSections_unique_of_universalEffectiveEpiFamily
   have hm : ∀ i,
       (1 : Γ((U i).obj, ⊤)) ⊗ₜ[R, (f i).hom.appTop.hom] m = 0 := by
     intro i
-    let q := Spec.map (f i).hom.appTop
+    let q := AlgebraicGeometry.Spec.map (f i).hom.appTop
     let eU := (U i).obj.isoSpec
     have hfi : pullbackGlobalSections (f i).hom F (a - b) = 0 := by
       rw [map_sub, hab i, sub_self]
@@ -120,16 +122,16 @@ private theorem quasicoherentSections_unique_of_universalEffectiveEpiFamily
       rw [← pullbackGlobalSections_comp eU.inv (f i).hom F]
       simp [hfi]
     have hcomm : q ≫ eX.inv = eU.inv ≫ (f i).hom :=
-      Scheme.isoSpec_inv_naturality (f i).hom
+      AlgebraicGeometry.Scheme.isoSpec_inv_naturality (f i).hom
     have hq : pullbackGlobalSections q F₀ m = 0 := by
       apply pullbackComp_sectionsMap_injective q eX.inv F
-      have hnat : ((Scheme.Modules.pullbackComp q eX.inv).hom.app F).app ⊤
+      have hnat : ((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.inv).hom.app F).app ⊤
           (pullbackGlobalSections q F₀ m) =
           pullbackGlobalSections (q ≫ eX.inv) F (a - b) := by
         simpa [m, F₀] using pullbackGlobalSections_comp q eX.inv F (a - b)
-      change ((Scheme.Modules.pullbackComp q eX.inv).hom.app F).app ⊤
+      change ((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.inv).hom.app F).app ⊤
           (pullbackGlobalSections q F₀ m) =
-        ((Scheme.Modules.pullbackComp q eX.inv).hom.app F).app ⊤ 0
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.inv).hom.app F).app ⊤ 0
       calc
         _ = pullbackGlobalSections (q ≫ eX.inv) F (a - b) := hnat
         _ = 0 := by rw [hcomm]; exact hcomp
@@ -182,28 +184,28 @@ private lemma specMap_tensor_left_comp
     (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] :
     let P := S ⊗[R] T
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := S) (B := T))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R S)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R P)) := by
-  rw [← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R P)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
 
 private lemma specMap_tensor_right_comp
     (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra R T] :
     let P := S ⊗[R] T
-    Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := R) (A := S) (B := T)).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R T)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R P)) := by
-  rw [← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R P)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext r
   exact (Algebra.TensorProduct.includeRight (R := R) (A := S) (B := T)).commutes r
 
 
-private noncomputable def moduleSectionsEquiv {X : Scheme.{u}} {F G : X.Modules}
+private noncomputable def moduleSectionsEquiv {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (e : F ≅ G) : Γ(F, ⊤) ≃+ Γ(G, ⊤) where
   toFun := e.hom.app ⊤
   invFun := e.inv.app ⊤
@@ -215,26 +217,26 @@ private noncomputable def moduleSectionsEquiv {X : Scheme.{u}} {F G : X.Modules}
     change (e.inv ≫ e.hom).app ⊤ s = s
     simp
 
-private noncomputable def isoPullbackSectionsEquiv {X Y : Scheme.{u}}
+private noncomputable def isoPullbackSectionsEquiv {X Y : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ Y) (F : Y.Modules) :
-    Γ(F, ⊤) ≃+ Γ((Scheme.Modules.pullback e.hom).obj F, ⊤) :=
+    Γ(F, ⊤) ≃+ Γ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj F, ⊤) :=
   AddEquiv.ofBijective (pullbackGlobalSections e.hom F).hom
     (pullbackGlobalSections_bijective_of_isIso e.hom F)
 
-private lemma moduleSectionsEquiv_smul {X : Scheme.{u}} {F G : X.Modules}
+private lemma moduleSectionsEquiv_smul {X : AlgebraicGeometry.Scheme.{u}} {F G : X.Modules}
     (e : F ≅ G) (r : Γ(X, ⊤)) (s : Γ(F, ⊤)) :
     moduleSectionsEquiv e (r • s) = r • moduleSectionsEquiv e s :=
   moduleHom_app_smul e.hom r s
 
-private lemma isoPullbackSectionsEquiv_smul {X Y : Scheme.{u}}
+private lemma isoPullbackSectionsEquiv_smul {X Y : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ Y) (F : Y.Modules) (r : Γ(Y, ⊤)) (s : Γ(F, ⊤)) :
     isoPullbackSectionsEquiv e F (r • s) =
       e.hom.appTop r • isoPullbackSectionsEquiv e F s :=
   pullbackGlobalSections_smul e.hom F r s
 
-private lemma isoPullbackSectionsEquiv_symm_smul {X Y : Scheme.{u}}
+private lemma isoPullbackSectionsEquiv_symm_smul {X Y : AlgebraicGeometry.Scheme.{u}}
     (e : X ≅ Y) (F : Y.Modules) (r : Γ(Y, ⊤))
-    (s : Γ((Scheme.Modules.pullback e.hom).obj F, ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback e.hom).obj F, ⊤)) :
     (isoPullbackSectionsEquiv e F).symm (e.hom.appTop r • s) =
       r • (isoPullbackSectionsEquiv e F).symm s := by
   apply (isoPullbackSectionsEquiv e F).injective
@@ -247,110 +249,110 @@ private lemma isoPullbackSectionsEquiv_symm_smul {X Y : Scheme.{u}}
     _ = _ := (isoPullbackSectionsEquiv_smul e F r _).symm
 
 private noncomputable def chartPullbackSectionsEquiv
-    {X Y X₀ Y₀ : Scheme.{u}} (eX : X₀ ≅ X) (eY : Y₀ ≅ Y)
+    {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (eX : X₀ ≅ X) (eY : Y₀ ≅ Y)
     (f : Y ⟶ X) (q : Y₀ ⟶ X₀) (hq : q ≫ eX.hom = eY.hom ≫ f)
     (F : X.Modules) :
-    Γ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback eX.hom).obj F), ⊤) ≃+
-      Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
-  (moduleSectionsEquiv ((Scheme.Modules.pullbackComp q eX.hom).app F)).trans
-    ((moduleSectionsEquiv ((Scheme.Modules.pullbackCongr hq).app F)).trans
-      ((moduleSectionsEquiv ((Scheme.Modules.pullbackComp eY.hom f).symm.app F)).trans
-        (isoPullbackSectionsEquiv eY ((Scheme.Modules.pullback f).obj F)).symm))
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback q).obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F), ⊤) ≃+
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) :=
+  (moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.hom).app F)).trans
+    ((moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hq).app F)).trans
+      ((moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).symm.app F)).trans
+        (isoPullbackSectionsEquiv eY ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).symm))
 
 private lemma chartPullbackSectionsEquiv_global
-    {X Y X₀ Y₀ : Scheme.{u}} (eX : X₀ ≅ X) (eY : Y₀ ≅ Y)
+    {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (eX : X₀ ≅ X) (eY : Y₀ ≅ Y)
     (f : Y ⟶ X) (q : Y₀ ⟶ X₀) (hq : q ≫ eX.hom = eY.hom ≫ f)
     (F : X.Modules) (s : Γ(F, ⊤)) :
     chartPullbackSectionsEquiv eX eY f q hq F
-      (pullbackGlobalSections q ((Scheme.Modules.pullback eX.hom).obj F)
+      (pullbackGlobalSections q ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)
         (pullbackGlobalSections eX.hom F s)) = pullbackGlobalSections f F s := by
-  apply (isoPullbackSectionsEquiv eY ((Scheme.Modules.pullback f).obj F)).injective
+  apply (isoPullbackSectionsEquiv eY ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).injective
   dsimp only [chartPullbackSectionsEquiv, AddEquiv.trans_apply]
   refine ((isoPullbackSectionsEquiv eY
-    ((Scheme.Modules.pullback f).obj F)).apply_symm_apply _).trans ?_
-  apply (moduleSectionsEquiv ((Scheme.Modules.pullbackComp eY.hom f).app F)).injective
-  change (moduleSectionsEquiv ((Scheme.Modules.pullbackComp eY.hom f).app F))
-    ((moduleSectionsEquiv ((Scheme.Modules.pullbackComp eY.hom f).app F)).symm _) = _
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)).apply_symm_apply _).trans ?_
+  apply (moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).app F)).injective
+  change (moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).app F))
+    ((moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).app F)).symm _) = _
   refine ((moduleSectionsEquiv
-    ((Scheme.Modules.pullbackComp eY.hom f).app F)).apply_symm_apply _).trans ?_
-  change ((Scheme.Modules.pullbackCongr hq).hom.app F).app ⊤
-    (((Scheme.Modules.pullbackComp q eX.hom).hom.app F).app ⊤ _) =
-    ((Scheme.Modules.pullbackComp eY.hom f).hom.app F).app ⊤
-      (pullbackGlobalSections eY.hom ((Scheme.Modules.pullback f).obj F)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).app F)).apply_symm_apply _).trans ?_
+  change ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hq).hom.app F).app ⊤
+    (((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.hom).hom.app F).app ⊤ _) =
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).hom.app F).app ⊤
+      (pullbackGlobalSections eY.hom ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)
         (pullbackGlobalSections f F s))
-  exact (congrArg (fun z => ((Scheme.Modules.pullbackCongr hq).hom.app F).app ⊤ z)
+  exact (congrArg (fun z => ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hq).hom.app F).app ⊤ z)
     (pullbackGlobalSections_comp q eX.hom F s)).trans
       ((pullbackGlobalSections_congr hq F s).trans
         (pullbackGlobalSections_comp eY.hom f F s).symm)
 
 private lemma chartPullbackSectionsEquiv_smul
-    {X Y X₀ Y₀ : Scheme.{u}} (eX : X₀ ≅ X) (eY : Y₀ ≅ Y)
+    {X Y X₀ Y₀ : AlgebraicGeometry.Scheme.{u}} (eX : X₀ ≅ X) (eY : Y₀ ≅ Y)
     (f : Y ⟶ X) (q : Y₀ ⟶ X₀) (hq : q ≫ eX.hom = eY.hom ≫ f)
     (F : X.Modules) (r : Γ(Y, ⊤))
-    (s : Γ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback eX.hom).obj F), ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback q).obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F), ⊤)) :
     chartPullbackSectionsEquiv eX eY f q hq F (eY.hom.appTop r • s) =
       r • chartPullbackSectionsEquiv eX eY f q hq F s := by
-  let c₁ := moduleSectionsEquiv ((Scheme.Modules.pullbackComp q eX.hom).app F)
-  let c₂ := moduleSectionsEquiv ((Scheme.Modules.pullbackCongr hq).app F)
-  let c₃ := moduleSectionsEquiv ((Scheme.Modules.pullbackComp eY.hom f).symm.app F)
-  let c₄ := isoPullbackSectionsEquiv eY ((Scheme.Modules.pullback f).obj F)
+  let c₁ := moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.hom).app F)
+  let c₂ := moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hq).app F)
+  let c₃ := moduleSectionsEquiv ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).symm.app F)
+  let c₄ := isoPullbackSectionsEquiv eY ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F)
   change c₄.symm (c₃ (c₂ (c₁ (eY.hom.appTop r • s)))) =
     r • c₄.symm (c₃ (c₂ (c₁ s)))
   calc
     _ = c₄.symm (c₃ (c₂ (eY.hom.appTop r • c₁ s))) :=
       congrArg (fun z => c₄.symm (c₃ (c₂ z)))
-        (moduleSectionsEquiv_smul ((Scheme.Modules.pullbackComp q eX.hom).app F) _ s)
+        (moduleSectionsEquiv_smul ((AlgebraicGeometry.Scheme.Modules.pullbackComp q eX.hom).app F) _ s)
     _ = c₄.symm (c₃ (eY.hom.appTop r • c₂ (c₁ s))) :=
       congrArg (fun z => c₄.symm (c₃ z))
-        (moduleSectionsEquiv_smul ((Scheme.Modules.pullbackCongr hq).app F) _ (c₁ s))
+        (moduleSectionsEquiv_smul ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hq).app F) _ (c₁ s))
     _ = c₄.symm (eY.hom.appTop r • c₃ (c₂ (c₁ s))) :=
       congrArg c₄.symm
-        (moduleSectionsEquiv_smul ((Scheme.Modules.pullbackComp eY.hom f).symm.app F)
+        (moduleSectionsEquiv_smul ((AlgebraicGeometry.Scheme.Modules.pullbackComp eY.hom f).symm.app F)
           _ (c₂ (c₁ s)))
-    _ = _ := isoPullbackSectionsEquiv_symm_smul eY ((Scheme.Modules.pullback f).obj F) r _
+    _ = _ := isoPullbackSectionsEquiv_symm_smul eY ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) r _
 
 private noncomputable def tensorChartSectionsEquiv
-    {X Y : Scheme.{u}} {R S : CommRingCat.{u}}
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y) (f : Y ⟶ X)
-    (ρ : R ⟶ S) (hρ : Spec.map ρ ≫ eX.hom = eY.hom ≫ f)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent] :
+    {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}}
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y) (f : Y ⟶ X)
+    (ρ : R ⟶ S) (hρ : AlgebraicGeometry.Spec.map ρ ≫ eX.hom = eY.hom ≫ f)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent] :
     (ModuleCat.extendScalars ρ.hom).obj
-      (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) ≃+
-      Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
+      (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) ≃+
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) :=
   (AddEquiv.ofBijective (Stacks.Cech.affinePullbackSectionsIso R S ρ
-      ((Scheme.Modules.pullback eX.hom).obj F)).hom.hom.toAddMonoidHom
+      ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)).hom.hom.toAddMonoidHom
     ((ConcreteCategory.isIso_iff_bijective _).mp (inferInstance :
       IsIso (Stacks.Cech.affinePullbackSectionsIso R S ρ
-        ((Scheme.Modules.pullback eX.hom).obj F)).hom))).trans
-    (chartPullbackSectionsEquiv eX eY f (Spec.map ρ) hρ F)
+        ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)).hom))).trans
+    (chartPullbackSectionsEquiv eX eY f (AlgebraicGeometry.Spec.map ρ) hρ F)
 
 private lemma tensorChartSectionsEquiv_tmul
-    {X Y : Scheme.{u}} {R S : CommRingCat.{u}}
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y) (f : Y ⟶ X)
-    (ρ : R ⟶ S) (hρ : Spec.map ρ ≫ eX.hom = eY.hom ≫ f)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}}
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y) (f : Y ⟶ X)
+    (ρ : R ⟶ S) (hρ : AlgebraicGeometry.Spec.map ρ ≫ eX.hom = eY.hom ≫ f)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
     (s : S) (t : Γ(F, ⊤)) :
     tensorChartSectionsEquiv eX eY f ρ hρ F
       (s ⊗ₜ[R, ρ.hom] (pullbackGlobalSections eX.hom F t)) =
-      eY.inv.appTop ((Scheme.ΓSpecIso S).inv s) • pullbackGlobalSections f F t := by
+      eY.inv.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s) • pullbackGlobalSections f F t := by
   dsimp only [tensorChartSectionsEquiv, AddEquiv.trans_apply, AddEquiv.ofBijective_apply]
-  refine (congrArg (fun z => chartPullbackSectionsEquiv eX eY f (Spec.map ρ) hρ F z)
-    (affinePullbackSectionsIso_tmul R S ρ ((Scheme.Modules.pullback eX.hom).obj F) s
+  refine (congrArg (fun z => chartPullbackSectionsEquiv eX eY f (AlgebraicGeometry.Spec.map ρ) hρ F z)
+    (affinePullbackSectionsIso_tmul R S ρ ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F) s
       (pullbackGlobalSections eX.hom F t))).trans ?_
-  change chartPullbackSectionsEquiv eX eY f (Spec.map ρ) hρ F
-    ((Scheme.ΓSpecIso S).inv s • _) = _
-  have he : eY.hom.appTop (eY.inv.appTop ((Scheme.ΓSpecIso S).inv s)) =
-      (Scheme.ΓSpecIso S).inv s := by
+  change chartPullbackSectionsEquiv eX eY f (AlgebraicGeometry.Spec.map ρ) hρ F
+    ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s • _) = _
+  have he : eY.hom.appTop (eY.inv.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s)) =
+      (AlgebraicGeometry.Scheme.ΓSpecIso S).inv s := by
     change (eY.hom ≫ eY.inv).appTop _ = _
     simp
   conv_lhs => rw [← he]
   rw [chartPullbackSectionsEquiv_smul, chartPullbackSectionsEquiv_global]
 
 private lemma tensorChartSectionsEquiv_unit
-    {X Y : Scheme.{u}} {R S : CommRingCat.{u}}
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y) (f : Y ⟶ X)
-    (ρ : R ⟶ S) (hρ : Spec.map ρ ≫ eX.hom = eY.hom ≫ f)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}}
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y) (f : Y ⟶ X)
+    (ρ : R ⟶ S) (hρ : AlgebraicGeometry.Spec.map ρ ≫ eX.hom = eY.hom ≫ f)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
     (t : Γ(F, ⊤)) :
     tensorChartSectionsEquiv eX eY f ρ hρ F
       ((1 : S) ⊗ₜ[R, ρ.hom] (pullbackGlobalSections eX.hom F t)) =
@@ -359,16 +361,16 @@ private lemma tensorChartSectionsEquiv_unit
   simp
 
 private theorem affineSections_induction
-    {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : Y ⟶ X)
+    {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ X)
     (F : X.Modules) [F.IsQuasicoherent]
-    (P : Γ((Scheme.Modules.pullback f).obj F, ⊤) → Prop)
+    (P : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) → Prop)
     (hadd : ∀ x y, P x → P y → P (x + y))
     (hgen : ∀ (s : Γ(Y, ⊤)) (m : Γ(F, ⊤)), P (s • pullbackGlobalSections f F m))
-    (x : Γ((Scheme.Modules.pullback f).obj F, ⊤)) : P x := by
-  let : ((Scheme.Modules.pullback X.isoSpec.symm.hom).obj F).IsQuasicoherent :=
+    (x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤)) : P x := by
+  let : ((AlgebraicGeometry.Scheme.Modules.pullback X.isoSpec.symm.hom).obj F).IsQuasicoherent :=
     pullback_isQuasicoherent_of_isIso X.isoSpec.symm F
   let e := tensorChartSectionsEquiv X.isoSpec.symm Y.isoSpec.symm f f.appTop
-    (Scheme.isoSpec_inv_naturality f) F
+    (AlgebraicGeometry.Scheme.isoSpec_inv_naturality f) F
   obtain ⟨z, rfl⟩ := e.surjective x
   let := f.appTop.hom.toAlgebra
   induction z using TensorProduct.inductionOn with
@@ -377,21 +379,21 @@ private theorem affineSections_induction
     obtain ⟨t, rfl⟩ := (pullbackGlobalSections_bijective_of_isIso X.isoSpec.inv F).2 m
     dsimp only [e]
     exact (congrArg P (tensorChartSectionsEquiv_tmul X.isoSpec.symm Y.isoSpec.symm f f.appTop
-      (Scheme.isoSpec_inv_naturality f) F s t)).mpr (hgen _ _)
+      (AlgebraicGeometry.Scheme.isoSpec_inv_naturality f) F s t)).mpr (hgen _ _)
 
 private lemma chartCoefficient_naturality
-    {Y Z : Scheme.{u}} {S T : CommRingCat.{u}}
-    (eY : Spec S ≅ Y) (eZ : Spec T ≅ Z) (a : Z ⟶ Y) (α : S ⟶ T)
-    (ha : eZ.hom ≫ a = Spec.map α ≫ eY.hom) (s : S) :
-    a.appTop (eY.inv.appTop ((Scheme.ΓSpecIso S).inv s)) =
-      eZ.inv.appTop ((Scheme.ΓSpecIso T).inv (α s)) := by
-  have hcomp : a ≫ eY.inv = eZ.inv ≫ Spec.map α := by
+    {Y Z : AlgebraicGeometry.Scheme.{u}} {S T : CommRingCat.{u}}
+    (eY : AlgebraicGeometry.Spec S ≅ Y) (eZ : AlgebraicGeometry.Spec T ≅ Z) (a : Z ⟶ Y) (α : S ⟶ T)
+    (ha : eZ.hom ≫ a = AlgebraicGeometry.Spec.map α ≫ eY.hom) (s : S) :
+    a.appTop (eY.inv.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s)) =
+      eZ.inv.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso T).inv (α s)) := by
+  have hcomp : a ≫ eY.inv = eZ.inv ≫ AlgebraicGeometry.Spec.map α := by
     rw [← cancel_epi eZ.hom]
     simp only [← Category.assoc, ha]
     simp
-  change (a ≫ eY.inv).appTop ((Scheme.ΓSpecIso S).inv s) = _
-  rw [hcomp, Scheme.Hom.comp_appTop]
-  change eZ.inv.appTop ((Spec.map α).appTop ((Scheme.ΓSpecIso S).inv s)) = _
+  change (a ≫ eY.inv).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s) = _
+  rw [hcomp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
+  change eZ.inv.appTop ((AlgebraicGeometry.Spec.map α).appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s)) = _
   rw [specMap_appTop_ΓSpecIso_inv]
 
 private noncomputable def tensorExtendScalarsEquiv (R S : CommRingCat.{u}) [Algebra R S]
@@ -411,31 +413,31 @@ private lemma tensorExtendScalarsEquiv_tmul (R S : CommRingCat.{u}) [Algebra R S
   rfl
 
 private noncomputable def tensorChartSectionsAlgEquiv
-    {X Y : Scheme.{u}} {R S : CommRingCat.{u}} [Algebra R S]
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y) (f : Y ⟶ X)
-    (hρ : Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ f)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent] :
-    S ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) ≃+
-      Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
+    {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}} [Algebra R S]
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y) (f : Y ⟶ X)
+    (hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ f)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent] :
+    S ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) ≃+
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) :=
   (tensorExtendScalarsEquiv R S _).trans
     (tensorChartSectionsEquiv eX eY f (CommRingCat.ofHom (algebraMap R S)) hρ F)
 
 private lemma tensorChartSectionsAlgEquiv_tmul
-    {X Y : Scheme.{u}} {R S : CommRingCat.{u}} [Algebra R S]
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y) (f : Y ⟶ X)
-    (hρ : Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ f)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}} [Algebra R S]
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y) (f : Y ⟶ X)
+    (hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ f)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
     (s : S) (t : Γ(F, ⊤)) :
     tensorChartSectionsAlgEquiv eX eY f hρ F
       (s ⊗ₜ[R] (pullbackGlobalSections eX.hom F t)) =
-      eY.inv.appTop ((Scheme.ΓSpecIso S).inv s) • pullbackGlobalSections f F t :=
+      eY.inv.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s) • pullbackGlobalSections f F t :=
   tensorChartSectionsEquiv_tmul eX eY f (CommRingCat.ofHom (algebraMap R S)) hρ F s t
 
 private lemma tensorChartSectionsAlgEquiv_unit
-    {X Y : Scheme.{u}} {R S : CommRingCat.{u}} [Algebra R S]
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y) (f : Y ⟶ X)
-    (hρ : Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ f)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}} [Algebra R S]
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y) (f : Y ⟶ X)
+    (hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ f)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
     (t : Γ(F, ⊤)) :
     tensorChartSectionsAlgEquiv eX eY f hρ F
       ((1 : S) ⊗ₜ[R] (pullbackGlobalSections eX.hom F t)) =
@@ -445,21 +447,21 @@ private lemma tensorChartSectionsAlgEquiv_unit
 
 /-- Pullback of sections along a morphism of `Over` objects, applied to a scalar multiple of a
 pulled-back global section. -/
-private lemma pullbackSectionsMap_smul_global {S : Scheme.{u}} (F : S.Modules)
+private lemma pullbackSectionsMap_smul_global {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules)
     {X Y : Over S} (g : X ⟶ Y) (r : Γ(Y.left, ⊤)) (t : Γ(F, ⊤)) :
     pullbackSectionsMap F g (r • pullbackGlobalSections Y.hom F t) =
       g.left.appTop r • pullbackGlobalSections X.hom F t := by
   rw [pullbackSectionsMap_smul, pullbackSectionsMap_global]
 
 private lemma tensorChartSectionsEquiv_naturality
-    {X : Scheme.{u}} {Y Z : Over X} (g : Z ⟶ Y)
+    {X : AlgebraicGeometry.Scheme.{u}} {Y Z : Over X} (g : Z ⟶ Y)
     (R S T : CommRingCat.{u}) [Algebra R S] [Algebra R T]
-    (eX : Spec R ≅ X) (eY : Spec S ≅ Y.left) (eZ : Spec T ≅ Z.left)
-    (hY : Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ Y.hom)
-    (hZ : Spec.map (CommRingCat.ofHom (algebraMap R T)) ≫ eX.hom = eZ.hom ≫ Z.hom)
-    (α : S →ₐ[R] T) (hg : eZ.hom ≫ g.left = Spec.map (CommRingCat.ofHom α.toRingHom) ≫ eY.hom)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
-    (z : S ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F))) :
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec S ≅ Y.left) (eZ : AlgebraicGeometry.Spec T ≅ Z.left)
+    (hY : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R S)) ≫ eX.hom = eY.hom ≫ Y.hom)
+    (hZ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R T)) ≫ eX.hom = eZ.hom ≫ Z.hom)
+    (α : S →ₐ[R] T) (hg : eZ.hom ≫ g.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom α.toRingHom) ≫ eY.hom)
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    (z : S ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F))) :
     tensorChartSectionsAlgEquiv eX eZ Z.hom hZ F
       (TensorProduct.map α.toLinearMap LinearMap.id z) =
       pullbackSectionsMap F g
@@ -475,7 +477,7 @@ private lemma tensorChartSectionsEquiv_naturality
     have hL := tensorChartSectionsAlgEquiv_tmul eX eZ Z.hom hZ F (α s) t
     have hR := tensorChartSectionsAlgEquiv_tmul eX eY Y.hom hY F s t
     have hsm := pullbackSectionsMap_smul_global F g
-      (eY.inv.appTop ((Scheme.ΓSpecIso S).inv s)) t
+      (eY.inv.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso S).inv s)) t
     have hc := chartCoefficient_naturality eY eZ g.left
       (CommRingCat.ofHom α.toRingHom) hg s
     exact ((congrArg (fun y => tensorChartSectionsAlgEquiv eX eZ Z.hom hZ F y) hmap).trans
@@ -486,21 +488,21 @@ private lemma tensorChartSectionsEquiv_naturality
 /-- The chart identification of pullback sections carries the left inclusion of a tensor
 product of coordinate rings to the pullback map along the corresponding projection. -/
 private lemma tensorChartSectionsAlgEquiv_pairLeft
-    {X : Scheme.{u}} {W Y : Over X} (a : W ⟶ Y)
+    {X : AlgebraicGeometry.Scheme.{u}} {W Y : Over X} (a : W ⟶ Y)
     (R A B : CommRingCat.{u}) [Algebra R A] [Algebra R B]
-    (eX : Spec R ≅ X) (eY : Spec A ≅ Y.left)
-    (eW : Spec (CommRingCat.of (A ⊗[R] B)) ≅ W.left)
-    (hY : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ eX.hom = eY.hom ≫ Y.hom)
-    (hW : Spec.map (CommRingCat.ofHom
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec A ≅ Y.left)
+    (eW : AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[R] B)) ≅ W.left)
+    (hY : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ eX.hom = eY.hom ≫ Y.hom)
+    (hW : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (CommRingCat.of (A ⊗[R] B)))) ≫ eX.hom = eW.hom ≫ W.hom)
-    (hg : eW.hom ≫ a.left = Spec.map (CommRingCat.ofHom
+    (hg : eW.hom ≫ a.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B)).toRingHom) ≫
         eY.hom)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
-    (z : A ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F))) :
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    (z : A ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F))) :
     tensorChartSectionsAlgEquiv eX eW W.hom hW F
         (tensorPairLeft R A B
-          (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) z) =
+          (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) z) =
       pullbackSectionsMap F a (tensorChartSectionsAlgEquiv eX eY Y.hom hY F z) :=
   tensorChartSectionsEquiv_naturality a R A (CommRingCat.of (A ⊗[R] B)) eX eY eW hY hW
     (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B)) hg F z
@@ -508,20 +510,20 @@ private lemma tensorChartSectionsAlgEquiv_pairLeft
 /-- The chart identification of pullback sections carries the right inclusion of a tensor
 product of coordinate rings to the pullback map along the corresponding projection. -/
 private lemma tensorChartSectionsAlgEquiv_pairRight
-    {X : Scheme.{u}} {W Y : Over X} (b : W ⟶ Y)
+    {X : AlgebraicGeometry.Scheme.{u}} {W Y : Over X} (b : W ⟶ Y)
     (R A B : CommRingCat.{u}) [Algebra R A] [Algebra R B]
-    (eX : Spec R ≅ X) (eY : Spec B ≅ Y.left)
-    (eW : Spec (CommRingCat.of (A ⊗[R] B)) ≅ W.left)
-    (hY : Spec.map (CommRingCat.ofHom (algebraMap R B)) ≫ eX.hom = eY.hom ≫ Y.hom)
-    (hW : Spec.map (CommRingCat.ofHom
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec B ≅ Y.left)
+    (eW : AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[R] B)) ≅ W.left)
+    (hY : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)) ≫ eX.hom = eY.hom ≫ Y.hom)
+    (hW : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (CommRingCat.of (A ⊗[R] B)))) ≫ eX.hom = eW.hom ≫ W.hom)
-    (hg : eW.hom ≫ b.left = Spec.map (CommRingCat.ofHom
+    (hg : eW.hom ≫ b.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)).toRingHom) ≫ eY.hom)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
-    (z : B ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F))) :
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    (z : B ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F))) :
     tensorChartSectionsAlgEquiv eX eW W.hom hW F
         (tensorPairRight R A B
-          (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) z) =
+          (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) z) =
       pullbackSectionsMap F b (tensorChartSectionsAlgEquiv eX eY Y.hom hY F z) :=
   tensorChartSectionsEquiv_naturality b R B (CommRingCat.of (A ⊗[R] B)) eX eY eW hY hW
     (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)) hg F z
@@ -530,36 +532,36 @@ private lemma tensorChartSectionsAlgEquiv_pairRight
 inclusions into the tensor product of the two coordinate rings as soon as their sections agree
 after the two pullback maps. -/
 private lemma tensorPair_eq_of_sections_eq
-    {X : Scheme.{u}} {W Y Z : Over X} (a : W ⟶ Y) (b : W ⟶ Z)
+    {X : AlgebraicGeometry.Scheme.{u}} {W Y Z : Over X} (a : W ⟶ Y) (b : W ⟶ Z)
     (R A B : CommRingCat.{u}) [Algebra R A] [Algebra R B]
-    (eX : Spec R ≅ X) (eY : Spec A ≅ Y.left) (eZ : Spec B ≅ Z.left)
-    (eW : Spec (CommRingCat.of (A ⊗[R] B)) ≅ W.left)
-    (hY : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ eX.hom = eY.hom ≫ Y.hom)
-    (hZ : Spec.map (CommRingCat.ofHom (algebraMap R B)) ≫ eX.hom = eZ.hom ≫ Z.hom)
-    (hW : Spec.map (CommRingCat.ofHom
+    (eX : AlgebraicGeometry.Spec R ≅ X) (eY : AlgebraicGeometry.Spec A ≅ Y.left) (eZ : AlgebraicGeometry.Spec B ≅ Z.left)
+    (eW : AlgebraicGeometry.Spec (CommRingCat.of (A ⊗[R] B)) ≅ W.left)
+    (hY : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ eX.hom = eY.hom ≫ Y.hom)
+    (hZ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R B)) ≫ eX.hom = eZ.hom ≫ Z.hom)
+    (hW : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R (CommRingCat.of (A ⊗[R] B)))) ≫ eX.hom = eW.hom ≫ W.hom)
-    (F : X.Modules) [((Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
-    (u : A ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) ≃+
-      Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤))
-    (v : B ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) ≃+
-      Γ((Scheme.Modules.pullback Z.hom).obj F, ⊤))
+    (F : X.Modules) [((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F).IsQuasicoherent]
+    (u : A ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) ≃+
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback Y.hom).obj F, ⊤))
+    (v : B ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) ≃+
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj F, ⊤))
     (hu : u = tensorChartSectionsAlgEquiv eX eY Y.hom hY F)
     (hv : v = tensorChartSectionsAlgEquiv eX eZ Z.hom hZ F)
-    (x : A ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)))
-    (y : B ⊗[R] (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)))
-    (sa : Γ((Scheme.Modules.pullback Y.hom).obj F, ⊤))
-    (sb : Γ((Scheme.Modules.pullback Z.hom).obj F, ⊤))
+    (x : A ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)))
+    (y : B ⊗[R] (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)))
+    (sa : Γ((AlgebraicGeometry.Scheme.Modules.pullback Y.hom).obj F, ⊤))
+    (sb : Γ((AlgebraicGeometry.Scheme.Modules.pullback Z.hom).obj F, ⊤))
     (hsa : u x = sa) (hsb : v y = sb)
-    (hga : eW.hom ≫ a.left = Spec.map (CommRingCat.ofHom
+    (hga : eW.hom ≫ a.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := A) (B := B)).toRingHom) ≫
         eY.hom)
-    (hgb : eW.hom ≫ b.left = Spec.map (CommRingCat.ofHom
+    (hgb : eW.hom ≫ b.left = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := B)).toRingHom) ≫ eZ.hom)
     (hxy : pullbackSectionsMap F a sa = pullbackSectionsMap F b sb) :
     tensorPairLeft R A B
-        (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) x =
+        (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) x =
       tensorPairRight R A B
-        (moduleSpecΓFunctor.obj ((Scheme.Modules.pullback eX.hom).obj F)) y := by
+        (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F)) y := by
   subst hu
   subst hv
   exact (tensorChartSectionsAlgEquiv eX eW W.hom hW F).injective
@@ -568,18 +570,18 @@ private lemma tensorPair_eq_of_sections_eq
         (hxy.trans (congrArg (fun v => pullbackSectionsMap F b v) hsb).symm)).trans
           (tensorChartSectionsAlgEquiv_pairRight b R A B eX eZ eW hZ hW hgb F y).symm))
 
-private lemma pullbackSectionsMap_comp_apply {X : Scheme.{u}} (F : X.Modules)
+private lemma pullbackSectionsMap_comp_apply {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
     {A B C : Over X} (f : A ⟶ B) (g : B ⟶ C)
-    (s : Γ((Scheme.Modules.pullback C.hom).obj F, ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback C.hom).obj F, ⊤)) :
     pullbackSectionsMap F f (pullbackSectionsMap F g s) =
       pullbackSectionsMap F (f ≫ g) s := by
   have h := (quasiCoherentPresheafConstruction X F).functor.map_comp g.op f.op
   exact congrArg (fun k => k s) h.symm
 
 private lemma compatibleSections_cone
-    {I : Type w} {X : AffineScheme.{u}} {U : I → AffineScheme.{u}}
+    {I : Type w} {X : AlgebraicGeometry.AffineScheme.{u}} {U : I → AlgebraicGeometry.AffineScheme.{u}}
     {f : ∀ i, U i ⟶ X} (F : X.obj.Modules)
-    (s : ∀ i, Γ((Scheme.Modules.pullback (affineOver X U f i).hom).obj F, ⊤))
+    (s : ∀ i, Γ((AlgebraicGeometry.Scheme.Modules.pullback (affineOver X U f i).hom).obj F, ⊤))
     (hs : ∀ i j, pullbackSectionsMap F (pairwiseFst X U f i j) (s i) =
       pullbackSectionsMap F (pairwiseSnd X U f i j) (s j))
     (i j : I) (Z : Over X.obj) (a : Z ⟶ affineOver X U f i)
@@ -606,7 +608,7 @@ private lemma compatibleSections_cone
 
 -- Comparing the canonical chart and base-change isomorphisms requires extra reduction.
 private theorem quasicoherentSectionsEqualizer_of_isUniversalEffectiveEpiFamily
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X)
     (h : StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f) :
     IsQuasicoherentSectionsEqualizer X U f := by
@@ -615,14 +617,14 @@ private theorem quasicoherentSectionsEqualizer_of_isUniversalEffectiveEpiFamily
   let S i := Γ((U i).obj, ⊤)
   let : ∀ i, Algebra R (S i) := fun i => (f i).hom.appTop.hom.toAlgebra
   let eX := X.obj.isoSpec.symm
-  let F₀ := (Scheme.Modules.pullback eX.hom).obj F
+  let F₀ := (AlgebraicGeometry.Scheme.Modules.pullback eX.hom).obj F
   let : F₀.IsQuasicoherent := pullback_isQuasicoherent_of_isIso eX F
-  let M := moduleSpecΓFunctor.obj F₀
+  let M := AlgebraicGeometry.moduleSpecΓFunctor.obj F₀
   let : Module Rᵐᵒᵖ M := Module.compHom M (RingEquiv.toOpposite R).symm.toRingHom
   let : IsCentralScalar R M := ⟨by intro r x; rfl⟩
-  have hchart : ∀ i, Spec.map (CommRingCat.ofHom (algebraMap R (S i))) ≫ eX.hom =
+  have hchart : ∀ i, AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (S i))) ≫ eX.hom =
       ((U i).obj.isoSpec.symm).hom ≫ (affineOver X U f i).hom :=
-    fun i => Scheme.isoSpec_inv_naturality (f i).hom
+    fun i => AlgebraicGeometry.Scheme.isoSpec_inv_naturality (f i).hom
   let e i := tensorChartSectionsAlgEquiv eX (U i).obj.isoSpec.symm
     (affineOver X U f i).hom (hchart i) F
   let z (i) : S i ⊗[R] M := (e i).symm (s i)
@@ -630,25 +632,25 @@ private theorem quasicoherentSectionsEqualizer_of_isUniversalEffectiveEpiFamily
       tensorPairRight R (S i) (S j) M (z j) := by
     intro i j
     let P := CommRingCat.of (S i ⊗[R] S j)
-    let p : Spec P ⟶ X.obj :=
-      Spec.map (CommRingCat.ofHom (algebraMap R P)) ≫ eX.hom
+    let p : AlgebraicGeometry.Spec P ⟶ X.obj :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R P)) ≫ eX.hom
     let W : Over X.obj := Over.mk p
     let a : W ⟶ affineOver X U f i := Over.homMk
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
         (R := R) (A := S i) (B := S j))) ≫ (U i).obj.isoSpec.inv)
       (by
         change (_ ≫ _) ≫ (f i).hom = p
-        rw [Category.assoc, ← Scheme.isoSpec_inv_naturality, ← Category.assoc]
+        rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc]
         exact congrArg (fun k => k ≫ eX.hom) (specMap_tensor_left_comp R (S i) (S j)))
     let b : W ⟶ affineOver X U f j := Over.homMk
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
         (R := R) (A := S i) (B := S j)).toRingHom) ≫ (U j).obj.isoSpec.inv)
       (by
         change (_ ≫ _) ≫ (f j).hom = p
-        rw [Category.assoc, ← Scheme.isoSpec_inv_naturality, ← Category.assoc]
+        rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc]
         exact congrArg (fun k => k ≫ eX.hom) (specMap_tensor_right_comp R (S i) (S j)))
-    have hP : Spec.map (CommRingCat.ofHom (algebraMap R P)) ≫ eX.hom =
-        (Iso.refl (Spec P)).hom ≫ W.hom := by simp [W, p]
+    have hP : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R P)) ≫ eX.hom =
+        (Iso.refl (AlgebraicGeometry.Spec P)).hom ≫ W.hom := by simp [W, p]
     exact tensorPair_eq_of_sections_eq a b R (S i) (S j) eX
       (U i).obj.isoSpec.symm (U j).obj.isoSpec.symm (Iso.refl _)
       (hchart i) (hchart j) hP F (e i) (e j) rfl rfl (z i) (z j) (s i) (s j)
@@ -670,7 +672,7 @@ private theorem quasicoherentSectionsEqualizer_of_isUniversalEffectiveEpiFamily
     quasicoherentSections_unique_of_universalEffectiveEpiFamily X U f h F t' t
       (fun i => (ht'' i).trans (ht' i).symm)⟩
 
-private abbrev sectionsBaseChangeDiagram {X Y A B : Scheme.{u}}
+private abbrev sectionsBaseChangeDiagram {X Y A B : AlgebraicGeometry.Scheme.{u}}
     (p : Y ⟶ X) (F : Y.Modules) [F.IsQuasicoherent]
     (g : A ⟶ X) (q : B ⟶ Y) (r : B ⟶ A) (h : IsPullback q r p g) :
     AlgebraicGeometry.BaseChangeDiagram :=
@@ -678,19 +680,19 @@ private abbrev sectionsBaseChangeDiagram {X Y A B : Scheme.{u}}
     isPullback := h, F := F }
 
 private lemma affineBaseChangeSectionsIso_naturality
-    {X Y A₁ A₂ B₁ B₂ : Scheme.{u}} [IsAffine X] [IsAffine A₂]
-    (p : Y ⟶ X) [IsAffineHom p] (F : Y.Modules) [F.IsQuasicoherent]
+    {X Y A₁ A₂ B₁ B₂ : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine A₂]
+    (p : Y ⟶ X) [AlgebraicGeometry.IsAffineHom p] (F : Y.Modules) [F.IsQuasicoherent]
     (g₁ : A₁ ⟶ X) (g₂ : A₂ ⟶ X)
     (q₁ : B₁ ⟶ Y) (q₂ : B₂ ⟶ Y) (r₁ : B₁ ⟶ A₁) (r₂ : B₂ ⟶ A₂)
     (h₁ : IsPullback q₁ r₁ p g₁) (h₂ : IsPullback q₂ r₂ p g₂)
     (a : Over.mk g₁ ⟶ Over.mk g₂) (b : Over.mk q₁ ⟶ Over.mk q₂)
     (hr : b.left ≫ r₂ = r₁ ≫ a.left)
-    (s : Γ((Scheme.Modules.pullback g₂).obj ((Scheme.Modules.pushforward p).obj F), ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback g₂).obj ((AlgebraicGeometry.Scheme.Modules.pushforward p).obj F), ⊤)) :
     (affineBaseChangeSectionsIso (sectionsBaseChangeDiagram p F g₁ q₁ r₁ h₁)).hom
-      (pullbackSectionsMap ((Scheme.Modules.pushforward p).obj F) a s) =
+      (pullbackSectionsMap ((AlgebraicGeometry.Scheme.Modules.pushforward p).obj F) a s) =
       pullbackSectionsMap F b
         ((affineBaseChangeSectionsIso (sectionsBaseChangeDiagram p F g₂ q₂ r₂ h₂)).hom s) := by
-  let G := (Scheme.Modules.pushforward p).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pushforward p).obj F
   let d₁ := sectionsBaseChangeDiagram p F g₁ q₁ r₁ h₁
   let d₂ := sectionsBaseChangeDiagram p F g₂ q₂ r₂ h₂
   let c₁ := (affineBaseChangeSectionsIso d₁).hom
@@ -719,19 +721,19 @@ private lemma affineBaseChangeSectionsIso_naturality
 -- The base-change half: along an affine morphism the global sections of a quasi-coherent
 -- module are the global sections of its direct image, compatibly with pullback.
 private theorem quasicoherentSectionsEqualizer_baseChange
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X) (h : IsQuasicoherentSectionsEqualizer X U f)
-    (Y : AffineScheme.{u}) (p : Y ⟶ X) (V : I → AffineScheme.{u})
+    (Y : AlgebraicGeometry.AffineScheme.{u}) (p : Y ⟶ X) (V : I → AlgebraicGeometry.AffineScheme.{u})
     (q : ∀ i, V i ⟶ Y) (r : ∀ i, V i ⟶ U i)
     (hp : ∀ i, IsPullback (q i) (r i) p (f i)) :
     IsQuasicoherentSectionsEqualizer Y V q := by
   intro F hF s hs
   have hp' (i) : IsPullback (q i).hom (r i).hom p.hom (f i).hom :=
-    (hp i).map AffineScheme.forgetToScheme
-  let F' := (Scheme.Modules.pushforward p.hom).obj F
+    (hp i).map AlgebraicGeometry.AffineScheme.forgetToScheme
+  let F' := (AlgebraicGeometry.Scheme.Modules.pushforward p.hom).obj F
   let d i := sectionsBaseChangeDiagram p.hom F (f i).hom (q i).hom (r i).hom (hp' i)
   let e i := affineBaseChangeSectionsIso (d i)
-  let z (i) : Γ((Scheme.Modules.pullback (f i).hom).obj F', ⊤) := (e i).inv (s i)
+  let z (i) : Γ((AlgebraicGeometry.Scheme.Modules.pullback (f i).hom).obj F', ⊤) := (e i).inv (s i)
   have he (i) : (e i).hom (z i) = s i := (e i).inv_hom_id_apply (s i)
   have hz : ∀ i j, pullbackSectionsMap F' (pairwiseFst X U f i j) (z i) =
       pullbackSectionsMap F' (pairwiseSnd X U f i j) (z j) := by
@@ -782,7 +784,7 @@ global-section equalizer condition for every quasi-coherent module if and only i
 universal effective epimorphic family in the category of affine schemes. -/
 @[stacks 0EUA]
 theorem quasicoherentSectionsEqualizer_iff_isUniversalEffectiveEpiFamily
-    {I : Type w} (X : AffineScheme.{u}) (U : I → AffineScheme.{u})
+    {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u}) (U : I → AlgebraicGeometry.AffineScheme.{u})
     (f : ∀ i, U i ⟶ X) :
     IsQuasicoherentSectionsEqualizer X U f ↔
       StacksEffectiveEpi.IsUniversalEffectiveEpiFamily U f := by
@@ -795,3 +797,4 @@ theorem quasicoherentSectionsEqualizer_iff_isUniversalEffectiveEpiFamily
   · exact quasicoherentSectionsEqualizer_of_isUniversalEffectiveEpiFamily X U f
 
 end AlgebraicGeometry
+end Stacks

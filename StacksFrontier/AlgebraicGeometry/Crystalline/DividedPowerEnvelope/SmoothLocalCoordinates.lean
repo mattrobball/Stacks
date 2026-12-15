@@ -44,6 +44,7 @@ Choose `t_i ∈ J` whose classes form a basis of the fibre `κ(q) ⊗ J̄/J̄²`
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
@@ -519,3 +520,4 @@ theorem exists_localizationAway_flat_mvPolynomial_of_smooth [Algebra.Smooth R B]
 end Conormal
 
 end Crystalline
+end Stacks

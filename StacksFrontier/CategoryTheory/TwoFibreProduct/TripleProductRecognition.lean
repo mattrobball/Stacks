@@ -98,9 +98,10 @@ Nothing here carries a `@[stacks]` attribute. The `02XC` tag is on
 * [Stacks Project, Tag 04S7](https://stacks.math.columbia.edu/tag/04S7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -425,11 +426,11 @@ noncomputable def gluedUnitApp (hG : G ⋙ p𝒴 = p𝒵) (hF : F ⋙ p𝒴 = p�
   · simp only [Functor.comp_obj, gluedComparison_obj_x, gluedComparison_obj_y,
       gluedComparison_obj_iso, gluedComparisonInv_obj_y_iso, gluedPairing_obj_iso, Iso.trans_hom,
       Iso.trans_inv, Iso.symm_hom, Iso.symm_inv, Iso.refl_hom, Functor.mapIso_hom,
-      Functor.map_id, Category.id_comp, Category.comp_id, Category.assoc, Iso.hom_inv_id_assoc]
+      CategoryTheory.Functor.map_id, Category.id_comp, Category.comp_id, Category.assoc, Iso.hom_inv_id_assoc]
     rw [← Category.assoc, ← G.map_comp, Iso.inv_hom_id, G.map_id, Category.id_comp]
   · change (fst p𝒵 p𝒳 p𝒴 G F).map (Iso.refl P.x).hom ≫ 𝟙 ((fst p𝒵 p𝒳 p𝒴 G F).obj P.x)
         = P.iso.hom ≫ P.iso.inv
-    rw [Iso.hom_inv_id, Iso.refl_hom, Functor.map_id, Category.id_comp]
+    rw [Iso.hom_inv_id, Iso.refl_hom, CategoryTheory.Functor.map_id, Category.id_comp]
 
 /-- **The unit of the comparison equivalence.** Going round the triple product one way replaces
 the `𝒵`-component of the second half by that of the first, and the gluing isomorphism `ρ` by the
@@ -610,3 +611,4 @@ end
 end CategoryTheory.CatFiberedInGroupoids
 
 end
+end Stacks

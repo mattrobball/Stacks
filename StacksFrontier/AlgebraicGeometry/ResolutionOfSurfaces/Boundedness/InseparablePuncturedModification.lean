@@ -35,19 +35,21 @@ Let `A` be a Noetherian local normal domain of dimension two, `f : X ⟶ Spec A`
 * [Stacks Project, Tag 0EY9](https://stacks.math.columbia.edu/tag/0EY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.LocalCohomology (puncturedSpectrum)
 
 universe u
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] [IsLocalRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] [IsLocalRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The inverse image of the punctured spectrum `Spec A ∖ {𝔪}` under `f : X ⟶ Spec A`. -/
-abbrev puncturedPreimage : X.Opens := f ⁻¹ᵁ puncturedSpectrum (.of A)
+abbrev puncturedPreimage : X.Opens := f ⁻¹ᵁ LocalCohomology.puncturedSpectrum (.of A)
 
 variable [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A] (hdim : ringKrullDim A = 2)
   (hf : IsModification f)
@@ -55,16 +57,16 @@ variable [IsDomain A] [IsNoetherianRing A] [IsIntegrallyClosed A] (hdim : ringKr
 include hdim hf in
 /-- The restriction of `f` over the punctured spectrum, `U ⟶ Spec A ∖ {𝔪}`, is an isomorphism. -/
 theorem isIso_morphismRestrict_puncturedSpectrum :
-    IsIso (f ∣_ (puncturedSpectrum (.of A))) :=
+    IsIso (f ∣_ (LocalCohomology.puncturedSpectrum (.of A))) :=
   isIso_morphismRestrict_of_isModification (CommRingCat.of A) hdim.le f hf _
     (fun h => h rfl)
 
 include hdim hf in
 /-- `U ⟶ Spec A` is an open immersion. -/
 theorem isOpenImmersion_puncturedPreimage_ι_comp :
-    IsOpenImmersion ((puncturedPreimage f).ι ≫ f) := by
+    AlgebraicGeometry.IsOpenImmersion ((puncturedPreimage f).ι ≫ f) := by
   have := isIso_morphismRestrict_puncturedSpectrum f hdim hf
-  rw [← morphismRestrict_ι]
+  rw [← AlgebraicGeometry.morphismRestrict_ι]
   infer_instance
 
 include hdim hf in
@@ -72,10 +74,10 @@ include hdim hf in
 theorem range_puncturedPreimage_ι_comp :
     Set.range ((puncturedPreimage f).ι ≫ f).base = {IsLocalRing.closedPoint A}ᶜ := by
   have := isIso_morphismRestrict_puncturedSpectrum f hdim hf
-  rw [← morphismRestrict_ι, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr (f ∣_ (puncturedSpectrum (.of A))).surjective,
+  rw [← AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
+    Set.range_eq_univ.mpr (f ∣_ (LocalCohomology.puncturedSpectrum (.of A))).surjective,
     Set.image_univ,
-    Scheme.Opens.range_ι]
+    AlgebraicGeometry.Scheme.Opens.range_ι]
   rfl
 
 include hdim hf in
@@ -88,7 +90,7 @@ theorem nonempty_puncturedPreimage : Nonempty (puncturedPreimage f) := by
       (IsLocalRing.isField_iff_maximalIdeal_eq.mpr (congrArg PrimeSpectrum.asIdeal h).symm)
     rw [hdim] at this
     exact absurd this (by decide)
-  obtain ⟨y, -⟩ := (f ∣_ (puncturedSpectrum (.of A))).surjective ⟨(⊥ : PrimeSpectrum A), hne⟩
+  obtain ⟨y, -⟩ := (f ∣_ (LocalCohomology.puncturedSpectrum (.of A))).surjective ⟨(⊥ : PrimeSpectrum A), hne⟩
   exact ⟨y⟩
 
 include hdim hf in
@@ -102,8 +104,8 @@ theorem surjective_restrict_puncturedPreimage :
   have hb := Stacks.LocalCohomology.bijective_appTop_of_punctured_of_depth_ge_two A
     ((puncturedPreimage f).ι ≫ f) (range_puncturedPreimage_ι_comp f hdim hf) hdepth
   have hmor : X.presheaf.map (homOfLE (le_top : puncturedPreimage f ≤ ⊤)).op =
-      (puncturedPreimage f).ι.appTop ≫ (Scheme.Opens.topIso (puncturedPreimage f)).hom := by
-    rw [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_hom]
+      (puncturedPreimage f).ι.appTop ≫ (AlgebraicGeometry.Scheme.Opens.topIso (puncturedPreimage f)).hom := by
+    rw [AlgebraicGeometry.Scheme.Opens.ι_appTop, AlgebraicGeometry.Scheme.Opens.topIso_hom]
     exact Eq.trans (by rfl) (X.presheaf.map_comp _ _)
   have hι : Function.Surjective (puncturedPreimage f).ι.appTop := by
     intro t
@@ -111,7 +113,7 @@ theorem surjective_restrict_puncturedPreimage :
     exact ⟨_, ha⟩
   intro t
   obtain ⟨t', ht'⟩ :=
-    (ConcreteCategory.bijective_of_isIso (Scheme.Opens.topIso (puncturedPreimage f)).hom).2 t
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.Opens.topIso (puncturedPreimage f)).hom).2 t
   obtain ⟨s, hs⟩ := hι t'
   exact ⟨s, by rw [hmor, ConcreteCategory.comp_apply, hs, ht']⟩
 
@@ -121,10 +123,10 @@ theorem isIso_stalkMap_of_mem_puncturedPreimage (x : X) (hx : x ∈ puncturedPre
     IsIso (f.stalkMap x) := by
   have := isOpenImmersion_puncturedPreimage_ι_comp f hdim hf
   have h1 : IsIso (((puncturedPreimage f).ι ≫ f).stalkMap ⟨x, hx⟩) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp ‹_›).2 _
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp ‹_›).2 _
   have h2 : IsIso ((puncturedPreimage f).ι.stalkMap ⟨x, hx⟩) :=
-    (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
-  rw [Scheme.Hom.stalkMap_comp (puncturedPreimage f).ι f ⟨x, hx⟩] at h1
+    (AlgebraicGeometry.IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 _
+  rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp (puncturedPreimage f).ι f ⟨x, hx⟩] at h1
   exact @IsIso.of_isIso_comp_right _ _ _ _ _
     (f.stalkMap ((puncturedPreimage f).ι ⟨x, hx⟩)) ((puncturedPreimage f).ι.stalkMap ⟨x, hx⟩) h2 h1
 
@@ -139,14 +141,14 @@ theorem exists_mul_eq_of_mem_puncturedPreimage (x : X) (hx : x ∈ puncturedPrei
   have := isIso_stalkMap_of_mem_puncturedPreimage f hdim hf x hx
   obtain ⟨v, rfl⟩ := (ConcreteCategory.bijective_of_isIso (f.stalkMap x)).2 w
   let q : PrimeSpectrum A := f x
-  let : Algebra A ((Spec (.of A)).presheaf.stalk (f x)) := StructureSheaf.stalkAlgebra A q
-  have : IsLocalization.AtPrime ((Spec (.of A)).presheaf.stalk (f x)) q.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A q
-  have key : ∀ r : A, f.stalkMap x (algebraMap A ((Spec (.of A)).presheaf.stalk (f x)) r) =
+  let : Algebra A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) := AlgebraicGeometry.StructureSheaf.stalkAlgebra A q
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) q.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk A q
+  have key : ∀ r : A, f.stalkMap x (algebraMap A ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) r) =
       X.presheaf.germ ⊤ x trivial (baseSection X f r) := fun r => by
-    change f.stalkMap x ((Spec (.of A)).presheaf.germ ⊤ (f x) trivial
-      ((Scheme.ΓSpecIso (.of A)).inv r)) = _
-    rw [Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial]
+    change f.stalkMap x ((AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f x) trivial
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv r)) = _
+    rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial]
     rfl
   obtain ⟨⟨a, s⟩, hv⟩ := IsLocalization.surj q.asIdeal.primeCompl v
   refine ⟨a, s, ?_, ?_⟩
@@ -158,9 +160,10 @@ theorem exists_mul_eq_of_mem_puncturedPreimage (x : X) (hx : x ∈ puncturedPrei
 end AlgebraicGeometry.SeparableGoUp
 
 namespace AlgebraicGeometry.SeparableGoUp
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] [IsDomain A] {X : Scheme.{u}} [IsIntegral X]
-  (f : X ⟶ Spec (.of A)) (U : X.Opens) {p : ℕ}
+variable {A : Type u} [CommRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+  (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (U : X.Opens) {p : ℕ}
 
 omit [IsDomain A] in
 /-- **A Frobenius splitting extended to the function field preserves the local rings of `X` at
@@ -204,3 +207,4 @@ theorem exists_algebraMap_eq_thetaK (θ : A →+ A) (θK : X.functionField →+ 
 end AlgebraicGeometry.SeparableGoUp
 
 end
+end Stacks

@@ -54,6 +54,7 @@ functor of an over category is seen to preserve the limits over `(Finset k')ᵒ�
 a terminal object.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits
@@ -63,6 +64,7 @@ universe u
 attribute [local instance] CategoryTheory.isConnected_of_hasTerminal
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace AdjoinFinset
 
@@ -95,30 +97,30 @@ noncomputable def isColimitCocone (k k' : Type u) [CommRing k] [CommRing k'] [Al
 
 /-- The inverse system of affine schemes `Spec k[s]`. -/
 noncomputable def specDiagram (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
-    (Finset k')ᵒᵖ ⥤ Scheme.{u} :=
-  (diagram k k').op ⋙ Scheme.Spec
+    (Finset k')ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (diagram k k').op ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- Each `Spec k[s]` lies over `Spec k`, compatibly with the transition morphisms. -/
 noncomputable def specToBase (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
-    specDiagram k k' ⟶ (Functor.const (Finset k')ᵒᵖ).obj (Spec (.of k)) where
-  app i := Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))
+    specDiagram k k' ⟶ (Functor.const (Finset k')ᵒᵖ).obj (AlgebraicGeometry.Spec (.of k)) where
+  app i := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))
   naturality i j e := by
     dsimp [specDiagram, diagram]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     simp only [Category.comp_id]
-    rw [Spec.map_inj]
+    rw [AlgebraicGeometry.Spec.map_inj]
     exact CommRingCat.hom_ext (by ext x; rfl)
 
 /-- `AlgebraicGeometry.AdjoinFinset.specDiagram` as a diagram of schemes over `Spec k`. -/
 noncomputable def specOverDiagram (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
-    (Finset k')ᵒᵖ ⥤ Over (Spec (.of k)) :=
+    (Finset k')ᵒᵖ ⥤ Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.lift (specDiagram k k') (specToBase k k')
 
 /-- The cone with vertex `Spec k'` obtained by applying `Spec` to
 `AlgebraicGeometry.AdjoinFinset.cocone`. -/
 noncomputable def specCone (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
     Cone (specDiagram k k') :=
-  Scheme.Spec.mapCone (cocone k k').op
+  AlgebraicGeometry.Scheme.Spec.mapCone (cocone k k').op
 
 /-- `Spec k'` is the limit of the `Spec k[s]`. -/
 noncomputable def isLimitSpecCone (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
@@ -129,16 +131,16 @@ noncomputable def isLimitSpecCone (k k' : Type u) [CommRing k] [CommRing k'] [Al
 theorem specCone_π_comp (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
     (i : (Finset k')ᵒᵖ) :
     (specCone k k').π.app i ≫ (specToBase k k').app i
-      = Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
+      = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) := by
   dsimp [specCone, specToBase, specDiagram, cocone, diagram]
-  rw [← Spec.map_comp, Spec.map_inj]
+  rw [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj]
   exact CommRingCat.hom_ext (by ext x; rfl)
 
 /-- The cone of `AlgebraicGeometry.AdjoinFinset.specOverDiagram` with vertex `Spec k'`. -/
 noncomputable def specOverCone (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
     Cone (specOverDiagram k k') :=
   Over.liftCone (specDiagram k k') (specToBase k k') (specCone k k')
-    (Spec.map (CommRingCat.ofHom (algebraMap k k'))) (specCone_π_comp k k')
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) (specCone_π_comp k k')
 
 /-- `Spec k'` is the limit of the `Spec k[s]` in schemes over `Spec k`. -/
 noncomputable def isLimitSpecOverCone (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k'] :
@@ -153,88 +155,88 @@ section BaseChange
 
 /-- The inverse system `{ Spec k[s] ×_{Spec k} X }`. -/
 noncomputable def bcDiagram (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : (Finset k')ᵒᵖ ⥤ Scheme.{u} :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : (Finset k')ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} :=
   specOverDiagram k k' ⋙ Over.pullback f ⋙ Over.forget X
 
 /-- The cone over `AlgebraicGeometry.AdjoinFinset.bcDiagram` with vertex
 `Spec k' ×_{Spec k} X`. -/
 noncomputable def bcCone (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : Cone (bcDiagram k k' f) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : Cone (bcDiagram k k' f) :=
   (Over.pullback f ⋙ Over.forget X).mapCone (specOverCone k k')
 
 /-- **`X_{k'}` is the limit of the `X_{k[s]}`.** Base change along `f` is a right adjoint, hence
 preserves limits, and the forgetful functor of an over category preserves limits over a connected
 index category. -/
 noncomputable def isLimitBcCone (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) : IsLimit (bcCone k k' f) :=
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : IsLimit (bcCone k k' f) :=
   isLimitOfPreserves (Over.pullback f ⋙ Over.forget X) (isLimitSpecOverCone k k')
 
 /-- The projection `X_{k'} ⟶ X_{k[s]}` of `AlgebraicGeometry.AdjoinFinset.bcCone`, with its
 source and target written as pullbacks. -/
 noncomputable def bcProj (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (i : (Finset k')ᵒᵖ) :
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ⟶
-      pullback (Spec.map (CommRingCat.ofHom
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (i : (Finset k')ᵒᵖ) :
+    pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ⟶
+      pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))) f :=
   (bcCone k k' f).π.app i
 
 /-- The projection `AlgebraicGeometry.AdjoinFinset.bcProj` lies over `X`. -/
 theorem bcProj_snd (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (i : (Finset k')ᵒᵖ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (i : (Finset k')ᵒᵖ) :
     bcProj k k' f i ≫
-        pullback.snd (Spec.map (CommRingCat.ofHom
+        pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))) f =
-      pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f :=
+      pullback.snd (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) f :=
   pullback.lift_snd _ _ _
 
 /-- The projection `AlgebraicGeometry.AdjoinFinset.bcProj` lies over the inclusion
 `Spec k' ⟶ Spec k[s]`. -/
 theorem bcProj_fst (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (i : (Finset k')ᵒᵖ) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (i : (Finset k')ᵒᵖ) :
     bcProj k k' f i ≫
-        pullback.fst (Spec.map (CommRingCat.ofHom
+        pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (algebraMap k (Algebra.adjoin k (i.unop : Set k'))))) f =
-      pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ≫
-        Spec.map (CommRingCat.ofHom (Algebra.adjoin k (i.unop : Set k')).val.toRingHom) :=
+      pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))) f ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.adjoin k (i.unop : Set k')).val.toRingHom) :=
   pullback.lift_fst _ _ _
 
 /-- For `k` Noetherian and `X` proper over `k`, each stage of
 `AlgebraicGeometry.AdjoinFinset.bcDiagram` is quasi-compact and quasi-separated: it is of finite
 type over the Noetherian ring `k[s]`. -/
 theorem bcDiagram_compactSpace_and_quasiSeparatedSpace (k k' : Type u) [CommRing k]
-    [CommRing k'] [Algebra k k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsNoetherianRing k] [IsProper f] (i : (Finset k')ᵒᵖ) :
+    [CommRing k'] [Algebra k k'] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [IsNoetherianRing k] [AlgebraicGeometry.IsProper f] (i : (Finset k')ᵒᵖ) :
     CompactSpace ((bcDiagram k k' f).obj i) ∧
       QuasiSeparatedSpace ((bcDiagram k k' f).obj i) := by
   let A := Algebra.adjoin k (i.unop : Set k')
   have : Algebra.FiniteType k A :=
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _)
   have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
-  let g : Spec (.of A) ⟶ Spec (.of k) := Spec.map (CommRingCat.ofHom (algebraMap k A))
-  have : LocallyOfFiniteType g := by
-    rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
+  let g : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))
+  have : AlgebraicGeometry.LocallyOfFiniteType g := by
+    rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)]
     exact RingHom.finiteType_algebraMap.mpr inferInstance
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsLocallyNoetherian (pullback g f) :=
-    LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g f)
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian (pullback g f) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd g f)
   refine ⟨?_, ?_⟩
   · change CompactSpace ↥(pullback g f)
     infer_instance
   · change QuasiSeparatedSpace ↥(pullback g f)
-    exact IsLocallyNoetherian.quasiSeparatedSpace
+    exact AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace
 
 /-- The transition morphisms of `AlgebraicGeometry.AdjoinFinset.bcDiagram` are affine: they are
 base changes of morphisms of affine schemes. -/
 theorem bcDiagram_isAffineHom (k k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) {i j : (Finset k')ᵒᵖ} (e : i ⟶ j) :
-    IsAffineHom ((bcDiagram k k' f).map e) := by
-  change IsAffineHom (((Over.pullback f).map ((specOverDiagram k k').map e)).left)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {i j : (Finset k')ᵒᵖ} (e : i ⟶ j) :
+    AlgebraicGeometry.IsAffineHom ((bcDiagram k k' f).map e) := by
+  change AlgebraicGeometry.IsAffineHom (((Over.pullback f).map ((specOverDiagram k k').map e)).left)
   refine MorphismProperty.overPullbackMap f ((specOverDiagram k k').map e) ?_
-  change IsAffineHom ((specDiagram k k').map e)
-  have (l : (Finset k')ᵒᵖ) : IsAffine ((specDiagram k k').obj l) := by
+  change AlgebraicGeometry.IsAffineHom ((specDiagram k k').map e)
+  have (l : (Finset k')ᵒᵖ) : AlgebraicGeometry.IsAffine ((specDiagram k k').obj l) := by
     dsimp [specDiagram, diagram]; infer_instance
-  exact isAffineHom_of_isAffine _
+  exact AlgebraicGeometry.isAffineHom_of_isAffine _
 
 end BaseChange
 
@@ -243,3 +245,4 @@ end AdjoinFinset
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -182,13 +182,13 @@ isomorphism `CategoryTheory.Functor.mapDerivedCategoryIdIso` is lifted through t
 of the homotopy category, so its value on the image of `DerivedCategory.Q` is reached by
 naturality against the comparison `DerivedCategory.quotientCompQhIso` of the two localizations;
 there the factorization of `𝟭` through the homotopy category cancels it. -/
-public theorem Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIso_hom
+public theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIso_hom
     (P : CochainComplex C ℤ) :
     (𝟭 C).mapDerivedCategoryFactors.inv.app P ≫
         (Functor.mapDerivedCategoryIdIso C).hom.app (DerivedCategory.Q.obj P) = 𝟙 _ := by
   have hnat := (Functor.mapDerivedCategoryIdIso C).hom.naturality
     ((DerivedCategory.quotientCompQhIso C).hom.app P)
-  have hQh := Functor.mapDerivedCategoryIdIso_hom_app_Qh
+  have hQh := Stacks.CategoryTheory.Functor.mapDerivedCategoryIdIso_hom_app_Qh
     ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P)
   have hfh := (𝟭 C).mapDerivedCategoryFactorsh_hom_app P
   rw [hfh] at hQh
@@ -196,20 +196,20 @@ public theorem Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIs
   rw [hQh] at hnat
   have key := (IsIso.eq_inv_comp _).2 hnat
   have hid : ((𝟭 C).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app P ≫
-        (Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app
+        (Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app
           ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P) = 𝟙 _ := by
     have hmhc : (Functor.mapHomologicalComplexIdIso C (ComplexShape.up ℤ)).hom.app
         (((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj P).as) = 𝟙 _ := by
       ext i
       simp
-    simp only [comp_obj, id_obj, mapHomotopyCategoryFactors, Quotient.lift.isLift_inv,
-      mapHomotopyCategoryIdIso, Quotient.natIsoLift, Quotient.natTransLift, isoWhiskerRight_hom,
-      whiskerRight_app, isoWhiskerRight_inv, hmhc, map_id]
+    simp only [Functor.comp_obj, Functor.id_obj, Functor.mapHomotopyCategoryFactors, Quotient.lift.isLift_inv,
+      Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso, Quotient.natIsoLift, Quotient.natTransLift, Functor.isoWhiskerRight_hom,
+      Functor.whiskerRight_app, Functor.isoWhiskerRight_inv, hmhc, Functor.map_id]
     exact Category.comp_id _
   rw [key]
   simp only [Category.assoc, IsIso.inv_hom_id_assoc, Iso.inv_hom_id_app_assoc]
   rw [← CategoryTheory.Functor.map_comp_assoc, hid]
-  simp only [comp_obj, id_obj, map_id, Category.id_comp]
+  simp only [Functor.comp_obj, Functor.id_obj, Functor.map_id, Category.id_comp]
   exact (DerivedCategory.quotientCompQhIso C).inv_hom_id_app P
 
 /-- **The counit of a derived adjunction is the derived counit.** For an adjunction `F ⊣ G` of
@@ -220,18 +220,18 @@ of the counit `G ⋙ F ⟶ 𝟭`.
 Both sides are natural transformations out of `D(G) ⋙ D(F)`, hence determined by their values on
 the image of `DerivedCategory.Q`; there each is the degreewise counit conjugated by canonical
 comparisons, and the comparisons match. -/
-public theorem Adjunction.mapDerivedCategory_counit {F : C ⥤ D} {G : D ⥤ C}
+public theorem _root_.Stacks.CategoryTheory.Adjunction.mapDerivedCategory_counit {F : C ⥤ D} {G : D ⥤ C}
     [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
     [G.Additive] [PreservesFiniteLimits G] [PreservesFiniteColimits G] (adj : F ⊣ G) :
-    (Adjunction.mapDerivedCategory adj).counit =
-      NatTrans.mapDerivedCategoryCompToId G F adj.counit := by
+    (Stacks.CategoryTheory.Adjunction.mapDerivedCategory adj).counit =
+      Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId G F adj.counit := by
   refine (Localization.natTrans_ext DerivedCategory.Q
     (HomologicalComplex.quasiIso D (ComplexShape.up ℤ)) fun P => ?_).symm
-  rw [NatTrans.mapDerivedCategoryCompToId_app_Q,
+  rw [Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Q,
     Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso_inv_app_Q,
-    Adjunction.mapDerivedCategory, Adjunction.localization_counit_app]
+    Stacks.CategoryTheory.Adjunction.mapDerivedCategory, Adjunction.localization_counit_app]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
-  rw [Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIso_hom]
+  rw [Stacks.CategoryTheory.Functor.mapDerivedCategoryFactors_inv_comp_mapDerivedCategoryIdIso_hom]
   simp
   rfl
 
@@ -239,56 +239,56 @@ end CategoryTheory
 
 namespace AlgebraicGeometry
 
-open SmallEtale
+open _root_.Stacks.AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : Stacks.AlgebraicGeometry.SmallEtale B X hX)
 
 /-- The inverse image of abelian étale sheaves along the structure morphism of an object of the
 small étale site preserves finite limits, at the coefficient universe at which Stacks 03S3 is
 carried here. -/
-local instance preservesFiniteLimits_etaleAbPullback :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_etaleAbPullback :
     PreservesFiniteLimits (abPullback.{u, u + 1} B U.obj.hom) :=
   preservesFiniteLimits_abPullback.{u, u + 1} B U.obj.hom
 
 /-- The inverse image of abelian étale sheaves along the structure morphism of an object of the
 small étale site preserves finite colimits. -/
-local instance preservesFiniteColimits_etaleAbPullback :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteColimits_etaleAbPullback :
     PreservesFiniteColimits (abPullback.{u, u + 1} B U.obj.hom) :=
   preservesFiniteColimits_abPullback.{u, u + 1} B U.obj.hom
 
 /-- The inverse image of abelian étale sheaves along the structure morphism of an object of the
 small étale site is additive. -/
-local instance additive_etaleAbPullback : (abPullback.{u, u + 1} B U.obj.hom).Additive :=
+local instance _root_.Stacks.AlgebraicGeometry.additive_etaleAbPullback : (abPullback.{u, u + 1} B U.obj.hom).Additive :=
   additive_abPullback.{u, u + 1} B U.obj.hom
 
 /-- The direct image with compact support along the structure morphism of an object of the small
 étale site preserves finite limits, at the coefficient universe used here. -/
-local instance preservesFiniteLimits_etaleFShriek :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_etaleFShriek :
     PreservesFiniteLimits (fShriekFunctor.{u, u + 1} B U.obj.hom) :=
   fShriekFunctor_preservesFiniteLimits.{u, u + 1} B U.obj.hom
 
 /-- The direct image with compact support along the structure morphism of an object of the small
 étale site preserves finite colimits. -/
-local instance preservesFiniteColimits_etaleFShriek :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteColimits_etaleFShriek :
     PreservesFiniteColimits (fShriekFunctor.{u, u + 1} B U.obj.hom) :=
   fShriekFunctor_preservesFiniteColimits.{u, u + 1} B U.obj.hom
 
 /-- The direct image with compact support along the structure morphism of an object of the small
 étale site is additive. -/
-local instance additive_etaleFShriek : (fShriekFunctor.{u, u + 1} B U.obj.hom).Additive :=
+local instance _root_.Stacks.AlgebraicGeometry.additive_etaleFShriek : (fShriekFunctor.{u, u + 1} B U.obj.hom).Additive :=
   fShriekFunctor_additive.{u, u + 1} B U.obj.hom
 
 section Abelian
 
-variable [HasDerivedCategory.{t} (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})]
+variable [HasDerivedCategory.{t} (Sheaf (topology B X hX) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{t}
-    (Sheaf (SmallEtale.topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})]
+    (Sheaf (topology B U.obj.left.obj U.obj.left.property) AddCommGrpCat.{u + 1})]
 
-variable (τ : ∀ F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1},
+variable (τ : ∀ F : Sheaf (topology B X hX) AddCommGrpCat.{u + 1},
     (fShriekFunctor.{u, u + 1} B U.obj.hom).obj
       ((abPullback.{u, u + 1} B U.obj.hom).obj F) ⟶ F)
   (hτ : ∀ F, HasWeightedTraceStalks.{u, u + 1} B U.obj.hom
-    (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) F (τ F))
+    (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) F (τ F))
 
 /-- **Stacks 0GL4 on the unbounded derived category of abelian étale sheaves.** Let
 `j : U ⟶ X` be étale and let `τ` be the family of trace maps of Example 0GKI, that is a morphism
@@ -313,33 +313,33 @@ derived form of the adjunction of Stacks 03S3. Both descents are constructed her
 `AlgebraicGeometry.hasWeightedTraceStalks_iff_eq_counit`. Coefficients in \
 AddCommGrpCat.{u + 1}, the universe at which 03S3 is available here; the universe of the \
 derived category is arbitrary."]
-public theorem derivedWeightedTraceFamily_eq_derivedCounit :
-    NatTrans.mapDerivedCategoryCompToId (abPullback.{u, u + 1} B U.obj.hom)
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTraceFamily_eq_derivedCounit :
+    Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId (abPullback.{u, u + 1} B U.obj.hom)
         (fShriekFunctor.{u, u + 1} B U.obj.hom)
         (weightedTraceFamilyNatTrans.{u, u + 1} B U.obj.hom
-          (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ) =
-      (Adjunction.mapDerivedCategory (etaleFShriekAbPullbackAdjunction B X hX U)).counit := by
+          (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ) =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory (Stacks.AlgebraicGeometry.etaleFShriekAbPullbackAdjunction B X hX U)).counit := by
   have heq : weightedTraceFamilyNatTrans.{u, u + 1} B U.obj.hom
-        (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ =
-      (etaleFShriekAbPullbackAdjunction B X hX U).counit :=
+        (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ =
+      (Stacks.AlgebraicGeometry.etaleFShriekAbPullbackAdjunction B X hX U).counit :=
     NatTrans.ext (funext fun F => hasWeightedTraceStalks_unique.{u, u + 1} B U.obj.hom
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) F (hτ F)
-      (hasWeightedTraceStalks_counit B X hX U F))
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) F (hτ F)
+      (Stacks.AlgebraicGeometry.hasWeightedTraceStalks_counit B X hX U F))
   rw [heq]
-  exact (Adjunction.mapDerivedCategory_counit _).symm
+  exact (Stacks.CategoryTheory.Adjunction.mapDerivedCategory_counit _).symm
 
 /-- **Stacks 0GL4 at a fixed object of the derived category.** The component at `K` of the
 derived trace is the component at `K` of the counit of the derived adjunction: the morphism
 `Tr : j_! j^{-1}K ⟶ K` of Remark 0GL4 is the counit at `K`. -/
-public theorem derivedWeightedTraceFamily_app_eq_derivedCounit_app
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{u + 1})) :
-    (NatTrans.mapDerivedCategoryCompToId (abPullback.{u, u + 1} B U.obj.hom)
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTraceFamily_app_eq_derivedCounit_app
+    (K : DerivedCategory (Sheaf (topology B X hX) AddCommGrpCat.{u + 1})) :
+    (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId (abPullback.{u, u + 1} B U.obj.hom)
           (fShriekFunctor.{u, u + 1} B U.obj.hom)
           (weightedTraceFamilyNatTrans.{u, u + 1} B U.obj.hom
-            (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ)).app K =
-      (Adjunction.mapDerivedCategory
-        (etaleFShriekAbPullbackAdjunction B X hX U)).counit.app K :=
-  NatTrans.congr_app (derivedWeightedTraceFamily_eq_derivedCounit B X hX U τ hτ) K
+            (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ)).app K =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory
+        (Stacks.AlgebraicGeometry.etaleFShriekAbPullbackAdjunction B X hX U)).counit.app K :=
+  NatTrans.congr_app (Stacks.AlgebraicGeometry.derivedWeightedTraceFamily_eq_derivedCounit B X hX U τ hτ) K
 
 end Abelian
 
@@ -352,48 +352,48 @@ base written as a scheme together with its containment rather than as an object 
 site. In that spelling the general instance
 `AlgebraicGeometry.SmallEtale.hasSheafify_moduleSheaf` cannot be matched: its object argument
 occurs only under the two projections, which instance resolution cannot invert. -/
-local instance hasSheafify_moduleSheaf_base :
-    HasSheafify (SmallEtale.topology B X hX) (ModuleCat.{u + 1} Λ) :=
+local instance _root_.Stacks.AlgebraicGeometry.hasSheafify_moduleSheaf_base :
+    HasSheafify (topology B X hX) (ModuleCat.{u + 1} Λ) :=
   hasSheafify_moduleSheaf.{u, u + 1, u} B (B.obj X hX) Λ
 
 /-- Sheaves of `Λ`-modules on the small étale site of the base form a Grothendieck abelian
 category, in the spelling of the base used here. -/
-local instance isGrothendieckAbelian_moduleSheaf_base :
+local instance _root_.Stacks.AlgebraicGeometry.isGrothendieckAbelian_moduleSheaf_base :
     IsGrothendieckAbelian.{u + 1} (ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ) :=
   isGrothendieckAbelian_moduleSheaf.{u, u + 1, u} B (B.obj X hX) Λ
 
 /-- The `Λ`-linear direct image with compact support along the structure morphism of an object of
 the small étale site preserves finite limits, at the coefficient universes used here. -/
-local instance preservesFiniteLimits_etaleFShriekMod :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_etaleFShriekMod :
     PreservesFiniteLimits (fShriekMod.{u, u + 1, u} B Λ U.obj.hom) :=
   fShriekMod_preservesFiniteLimits.{u, u + 1, u} B Λ U.obj.hom
 
 /-- The `Λ`-linear direct image with compact support along the structure morphism of an object of
 the small étale site preserves finite colimits. -/
-local instance preservesFiniteColimits_etaleFShriekMod :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteColimits_etaleFShriekMod :
     PreservesFiniteColimits (fShriekMod.{u, u + 1, u} B Λ U.obj.hom) :=
   fShriekMod_preservesFiniteColimits.{u, u + 1, u} B Λ U.obj.hom
 
 /-- The `Λ`-linear direct image with compact support along the structure morphism of an object of
 the small étale site is additive. -/
-local instance additive_etaleFShriekMod : (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).Additive :=
+local instance _root_.Stacks.AlgebraicGeometry.additive_etaleFShriekMod : (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).Additive :=
   fShriekMod_additive.{u, u + 1, u} B Λ U.obj.hom
 
 /-- The `Λ`-linear inverse image along the structure morphism of an object of the small étale
 site preserves finite limits, at the coefficient universes used here. -/
-local instance preservesFiniteLimits_etalePullbackMod :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_etalePullbackMod :
     PreservesFiniteLimits (pullbackMod.{u, u + 1, u} B Λ U.obj.hom) :=
   pullbackMod_preservesFiniteLimits.{u, u + 1, u} B Λ U.obj.hom
 
 /-- The `Λ`-linear inverse image along the structure morphism of an object of the small étale
 site preserves finite colimits. -/
-local instance preservesFiniteColimits_etalePullbackMod :
+local instance _root_.Stacks.AlgebraicGeometry.preservesFiniteColimits_etalePullbackMod :
     PreservesFiniteColimits (pullbackMod.{u, u + 1, u} B Λ U.obj.hom) :=
   pullbackMod_preservesFiniteColimits.{u, u + 1, u} B Λ U.obj.hom
 
 /-- The `Λ`-linear inverse image along the structure morphism of an object of the small étale
 site is additive. -/
-local instance additive_etalePullbackMod :
+local instance _root_.Stacks.AlgebraicGeometry.additive_etalePullbackMod :
     (pullbackMod.{u, u + 1, u} B Λ U.obj.hom).Additive :=
   pullbackMod_additive.{u, u + 1, u} B Λ U.obj.hom
 
@@ -411,17 +411,17 @@ behaviour on geometric stalks by which Lemma 0GKG characterises the trace map of
 for the canonical weighting of `j`. This is `AlgebraicGeometry.hasWeightedTraceStalks_counit`
 read at `Λ`-coefficients, and it shows that the family of trace maps of Stacks 0GKH part (3) is
 the family of counits. -/
-public theorem hasWeightedTraceStalksMod_counit
+public theorem _root_.Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_counit
     (hadj : ∀ M, forgetModTrace.{u, u + 1, u} B Λ U.obj.hom modPull hpull M
         (adjMod.counit.app M) =
-      (etaleFShriekAbPullbackAdjunction B X hX U).counit.app
+      (Stacks.AlgebraicGeometry.etaleFShriekAbPullbackAdjunction B X hX U).counit.app
         ((forgetModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ).obj M))
     (M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ) :
     HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom modPull hpull
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (adjMod.counit.app M) := by
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (adjMod.counit.app M) := by
   change HasWeightedTraceStalks.{u, u + 1} B U.obj.hom _ _ _
   rw [hadj M]
-  exact hasWeightedTraceStalks_counit B X hX U _
+  exact Stacks.AlgebraicGeometry.hasWeightedTraceStalks_counit B X hX U _
 
 /-- **The counit of the `Λ`-linear adjunction `j_! ⊣ j^{-1}` is a trace map.** For an étale `j`
 and a ring `Λ`, the counit of
@@ -431,14 +431,14 @@ Stacks 0GKH part (3) for the canonical weighting of `j`. Together with
 `AlgebraicGeometry.SmallEtale.hasWeightedTraceStalksMod_unique` this says that the family of
 trace maps at `Λ`-coefficients exists and is the family of counits. -/
 @[sga "4 XVIII 3.1.8" "(iii)"]
-public theorem hasWeightedTraceStalksMod_counit_etale
+public theorem _root_.Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_counit_etale
     (M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ) :
     HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom
       (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
       (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom)
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M
       ((etaleFShriekModPullbackAdjunction B X hX U Λ).counit.app M) :=
-  hasWeightedTraceStalksMod_counit B X hX U Λ _ _ _
+  Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_counit B X hX U Λ _ _ _
     (forgetModTrace_etaleFShriekModPullbackAdjunction_counit B X hX U Λ) M
 
 /-- **Stacks 0GL4 at `Λ`-coefficients, on a single sheaf of `Λ`-modules.** For an étale `j`, a
@@ -461,21 +461,21 @@ remark. The Lambda-linear form of \
   sga "4 XVII 6.2.11" "more general",
   sga "4 XVIII 3.1.8" "(iii), special case",
   sga "4½ Dualite 2.3" "special case"]
-public theorem hasWeightedTraceStalksMod_iff_eq_counit
+public theorem _root_.Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_iff_eq_counit
     (M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ)
     (τ : (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).obj
       ((pullbackMod.{u, u + 1, u} B Λ U.obj.hom).obj M) ⟶ M) :
     HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom
         (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
         (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom)
-        (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M τ ↔
+        (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M τ ↔
       τ = (etaleFShriekModPullbackAdjunction B X hX U Λ).counit.app M := by
   refine ⟨fun h => hasWeightedTraceStalksMod_unique.{u, u + 1, u} B Λ U.obj.hom
       (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
       (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom) _ M h
-      (hasWeightedTraceStalksMod_counit_etale B X hX U Λ M), fun h => ?_⟩
+      (Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_counit_etale B X hX U Λ M), fun h => ?_⟩
   rw [h]
-  exact hasWeightedTraceStalksMod_counit_etale B X hX U Λ M
+  exact Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_counit_etale B X hX U Λ M
 
 variable [modPull.Additive] [PreservesFiniteLimits modPull] [PreservesFiniteColimits modPull]
   [HasDerivedCategory.{t} (ModuleSheaf.{u, u + 1, u} B U.obj.left Λ)]
@@ -507,45 +507,45 @@ where the comparison of the two counits is a theorem. -/
 @[sga "4 XVII 6.2.11" "more general",
   sga "4 XVIII 3.1.8" "(iii), special case",
   sga "4½ Dualite 2.3" "special case"]
-public theorem derivedWeightedTrace_eq_derivedCounit
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTrace_eq_derivedCounit
     (hadj : ∀ M, forgetModTrace.{u, u + 1, u} B Λ U.obj.hom modPull hpull M
         (adjMod.counit.app M) =
-      (etaleFShriekAbPullbackAdjunction B X hX U).counit.app
+      (Stacks.AlgebraicGeometry.etaleFShriekAbPullbackAdjunction B X hX U).counit.app
         ((forgetModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ).obj M))
     (τ : ∀ M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ,
       (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).obj (modPull.obj M) ⟶ M)
     (hτ : ∀ M, HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom modPull hpull
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M)) :
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M)) :
     derivedWeightedTrace.{u, u + 1, t, u} B Λ U.obj.hom modPull hpull
-        (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ =
-      (Adjunction.mapDerivedCategory adjMod).counit := by
+        (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory adjMod).counit := by
   have heq : weightedTraceModNatTrans.{u, u + 1, u} B Λ U.obj.hom modPull hpull
-        (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ = adjMod.counit :=
+        (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ = adjMod.counit :=
     NatTrans.ext (funext fun M => hasWeightedTraceStalksMod_unique.{u, u + 1, u} B Λ
       U.obj.hom modPull hpull _ M (hτ M)
-      (hasWeightedTraceStalksMod_counit B X hX U Λ modPull hpull adjMod hadj M))
+      (Stacks.AlgebraicGeometry.hasWeightedTraceStalksMod_counit B X hX U Λ modPull hpull adjMod hadj M))
   rw [derivedWeightedTrace, heq]
-  exact (Adjunction.mapDerivedCategory_counit _).symm
+  exact (Stacks.CategoryTheory.Adjunction.mapDerivedCategory_counit _).symm
 
 /-- **Remark 0GL4 on `D(X_étale, Λ)`, at a fixed object**, for an arbitrary `Λ`-linear lift of
 the adjunction. The trace map `Tr_{j, w, K} : j_! j^{-1}K ⟶ K` of Stacks 0GKH part (3) is the
 counit at `K` of the adjunction between the derived functors of the `Λ`-linear `j_!` and
 `j^{-1}`. -/
-public theorem derivedWeightedTrace_app_eq_derivedCounit_app
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTrace_app_eq_derivedCounit_app
     (hadj : ∀ M, forgetModTrace.{u, u + 1, u} B Λ U.obj.hom modPull hpull M
         (adjMod.counit.app M) =
-      (etaleFShriekAbPullbackAdjunction B X hX U).counit.app
+      (Stacks.AlgebraicGeometry.etaleFShriekAbPullbackAdjunction B X hX U).counit.app
         ((forgetModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ).obj M))
     (τ : ∀ M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ,
       (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).obj (modPull.obj M) ⟶ M)
     (hτ : ∀ M, HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom modPull hpull
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M))
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M))
     (K : DerivedCategory (ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ)) :
     (derivedWeightedTrace.{u, u + 1, t, u} B Λ U.obj.hom modPull hpull
-          (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ).app K =
-      (Adjunction.mapDerivedCategory adjMod).counit.app K :=
+          (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ).app K =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory adjMod).counit.app K :=
   NatTrans.congr_app
-    (derivedWeightedTrace_eq_derivedCounit.{u, t} B X hX U Λ modPull hpull adjMod hadj τ hτ) K
+    (Stacks.AlgebraicGeometry.derivedWeightedTrace_eq_derivedCounit.{u, t} B X hX U Λ modPull hpull adjMod hadj τ hτ) K
 
 /-- **Remark 0GL4 on `D(X_étale, Λ)`, for a trace family left general**, at the `Λ`-linear
 inverse image and adjunction constructed in
@@ -568,21 +568,21 @@ it is this statement at the constructed trace family, where `τ` is no longer qu
 @[sga "4 XVII 6.2.11" "more general",
   sga "4 XVIII 3.1.8" "(iii), special case",
   sga "4½ Dualite 2.3" "special case"]
-public theorem derivedWeightedTrace_pullbackMod_eq_derivedCounit
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTrace_pullbackMod_eq_derivedCounit
     (τ : ∀ M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ,
       (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).obj
         ((pullbackMod.{u, u + 1, u} B Λ U.obj.hom).obj M) ⟶ M)
     (hτ : ∀ M, HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom
       (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
       (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom)
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M)) :
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M)) :
     derivedWeightedTrace.{u, u + 1, t, u} B Λ U.obj.hom
         (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
         (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom)
-        (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ =
-      (Adjunction.mapDerivedCategory
+        (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory
         (etaleFShriekModPullbackAdjunction B X hX U Λ)).counit :=
-  derivedWeightedTrace_eq_derivedCounit.{u, t} B X hX U Λ _ _ _
+  Stacks.AlgebraicGeometry.derivedWeightedTrace_eq_derivedCounit.{u, t} B X hX U Λ _ _ _
     (forgetModTrace_etaleFShriekModPullbackAdjunction_counit B X hX U Λ) τ hτ
 
 /-- **Remark 0GL4 on `D(X_étale, Λ)` at a fixed object, for a trace family left general.** For
@@ -592,23 +592,23 @@ Stacks 0GKH part (3) is the counit at `K` of the adjunction between the derived 
 `Λ`-linear `j_!` and `j^{-1}`.
 `AlgebraicGeometry.derivedWeightedTraceMod_app_eq_derivedCounit_app` is the registration of the
 remark: it is this statement at the constructed trace family. -/
-public theorem derivedWeightedTrace_pullbackMod_app_eq_derivedCounit_app
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTrace_pullbackMod_app_eq_derivedCounit_app
     (τ : ∀ M : ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ,
       (fShriekMod.{u, u + 1, u} B Λ U.obj.hom).obj
         ((pullbackMod.{u, u + 1, u} B Λ U.obj.hom).obj M) ⟶ M)
     (hτ : ∀ M, HasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom
       (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
       (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom)
-      (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M))
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) M (τ M))
     (K : DerivedCategory (ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ)) :
     (derivedWeightedTrace.{u, u + 1, t, u} B Λ U.obj.hom
           (pullbackMod.{u, u + 1, u} B Λ U.obj.hom)
           (pullbackModForgetIso.{u, u + 1, u} B Λ U.obj.hom)
-          (flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ).app K =
-      (Adjunction.mapDerivedCategory
+          (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight (B.inclusion.map U.obj.hom)) τ hτ).app K =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory
         (etaleFShriekModPullbackAdjunction B X hX U Λ)).counit.app K :=
   NatTrans.congr_app
-    (derivedWeightedTrace_pullbackMod_eq_derivedCounit.{u, t} B X hX U Λ τ hτ) K
+    (Stacks.AlgebraicGeometry.derivedWeightedTrace_pullbackMod_eq_derivedCounit.{u, t} B X hX U Λ τ hτ) K
 
 /-- **Stacks 0GL4 on `D(X_étale, Λ)`.** Let `j : U ⟶ X` be étale and let `Λ` be a ring. The
 derived trace `Tr_{j, w} : j_! j^{-1} ⟶ id` of `D(X_étale, Λ)` of Stacks 0GKH part (3), for the
@@ -658,16 +658,16 @@ of 0GKH part (3); the universe of the derived category is arbitrary.",
   sga "4 XVII 6.2.11" "more general",
   sga "4 XVIII 3.1.8" "(iii), special case",
   sga "4½ Dualite 2.3" "special case"]
-public theorem derivedWeightedTraceMod_eq_derivedCounit :
-    SmallEtale.derivedWeightedTraceMod.{u, u + 1, t, u} B Λ U.obj.hom
-        (flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom)) =
-      (Adjunction.mapDerivedCategory
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTraceMod_eq_derivedCounit :
+    derivedWeightedTraceMod.{u, u + 1, t, u} B Λ U.obj.hom
+        (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom)) =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory
         (etaleFShriekModPullbackAdjunction B X hX U Λ)).counit :=
-  derivedWeightedTrace_pullbackMod_eq_derivedCounit.{u, t} B X hX U Λ
+  Stacks.AlgebraicGeometry.derivedWeightedTrace_pullbackMod_eq_derivedCounit.{u, t} B X hX U Λ
     (weightedTraceMod.{u, u + 1, u} B Λ U.obj.hom
-      (flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom)))
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom)))
     (weightedTraceMod_hasWeightedTraceStalksMod.{u, u + 1, u} B Λ U.obj.hom
-      (flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom)))
+      (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom)))
 
 /-- **Stacks 0GL4 on `D(X_étale, Λ)`, at a fixed object.** For an étale `j`, a ring `Λ` and an
 object `K` of `D(X_étale, Λ)`, the trace map `Tr_{j, w, K} : j_! j^{-1}K ⟶ K` of Stacks 0GKH
@@ -683,13 +683,13 @@ functors of the Lambda-linear j_! and j^{-1}. The trace, the two functors and th
 are all constructed and nothing is quantified over; this is the component form of \
 `AlgebraicGeometry.derivedWeightedTraceMod_eq_derivedCounit`.",
   sga "4 XVIII 3.1.8" "(iii), special case"]
-public theorem derivedWeightedTraceMod_app_eq_derivedCounit_app
+public theorem _root_.Stacks.AlgebraicGeometry.derivedWeightedTraceMod_app_eq_derivedCounit_app
     (K : DerivedCategory (ModuleSheaf.{u, u + 1, u} B (B.obj X hX) Λ)) :
-    (SmallEtale.derivedWeightedTraceMod.{u, u + 1, t, u} B Λ U.obj.hom
-          (flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom))).app K =
-      (Adjunction.mapDerivedCategory
+    (derivedWeightedTraceMod.{u, u + 1, t, u} B Λ U.obj.hom
+          (Stacks.AlgebraicGeometry.flatQuasiFiniteWeight_isWeighting (B.inclusion.map U.obj.hom))).app K =
+      (Stacks.CategoryTheory.Adjunction.mapDerivedCategory
         (etaleFShriekModPullbackAdjunction B X hX U Λ)).counit.app K :=
-  NatTrans.congr_app (derivedWeightedTraceMod_eq_derivedCounit.{u, t} B X hX U Λ) K
+  NatTrans.congr_app (Stacks.AlgebraicGeometry.derivedWeightedTraceMod_eq_derivedCounit.{u, t} B X hX U Λ) K
 
 end Module
 

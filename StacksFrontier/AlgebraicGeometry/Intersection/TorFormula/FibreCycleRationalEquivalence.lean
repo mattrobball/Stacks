@@ -80,7 +80,7 @@ the components of `α`, through the bilinear extension
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.TorFormula CategoryTheory CategoryTheory.Limits
   TopologicalSpace
 
 universe u
@@ -98,9 +98,9 @@ This is what the Section 43.14 product of Tag 0AZR asks of proper intersection i
 own definition consumes: the hypothesis `hFk` of
 `AlgebraicGeometry.TorFormula.intersectionProductCycle` is never assumed in this file, it is
 this term. -/
-theorem schemeDeltaDimension_reducedSupport_torSheaf_le (C : Stacks.Chow.ChowSituation.{u})
+theorem _root_.Stacks.AlgebraicGeometry.TorFormula.schemeDeltaDimension_reducedSupport_torSheaf_le (C : Stacks.Chow.ChowSituation.{u})
     {Y : Scheme.{u}} (f : Y ⟶ C.S) [LocallyOfFiniteType f] [IsLocallyNoetherian Y]
-    (hY : IsRegular Y) (W D : Y.IdealSheafData) (k : ℤ)
+    (hY : Stacks.AlgebraicGeometry.IsRegular Y) (W D : Y.IdealSheafData) (k : ℤ)
     (hWD : Stacks.Chow.schemeDeltaDimension C ((W ⊔ D).subschemeι ≫ f) ≤ (k : EInt)) :
     ∀ i : ℕ,
       haveI := isCoherent_torSheaf_of_isRegular Y hY (subschemeStructureSheaf W)
@@ -137,17 +137,17 @@ variable {Y : Scheme.{u}}
 product of `W` and `D`: this is Tag 0B07 part (1)(a) together with the identification
 `[Z]_k = [𝒪_Z]_k` of Tag 02QY. -/
 theorem cycleAssociatedToClosedSubscheme_sup_eq_intersectionProductCycle (f : Y ⟶ C.S)
-    [LocallyOfFiniteType f] (hY : IsRegular Y) (W D : Y.IdealSheafData) (k : ℤ)
+    [LocallyOfFiniteType f] (hY : AlgebraicGeometry.IsRegular Y) (W D : Y.IdealSheafData) (k : ℤ)
     (d : ℕ) (hd : topologicalKrullDim Y ≤ (d : WithBot ℕ∞))
     (hWD : schemeDeltaDimension C ((W ⊔ D).subschemeι ≫ f) ≤ (k : EInt))
     (hpt : ∀ z : Y, relativeDimension C.dimensionFunction f z = k →
       z ∈ (W ⊔ D).support →
-        IsDomain (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z) ∧
+        IsDomain (Y.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk W z) ∧
         (∃ g : Fin 1 → Y.presheaf.stalk z,
           RingTheory.Sequence.IsRegular (Y.presheaf.stalk z) (List.ofFn g) ∧
-            IdealSheafData.stalk D z = Ideal.span (Set.range g)) ∧
-        ringKrullDim (Y.presheaf.stalk z ⧸ IdealSheafData.stalk (D ⊔ W) z) = 0 ∧
-        ringKrullDim (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z) = 1) :
+            AlgebraicGeometry.IdealSheafData.stalk D z = Ideal.span (Set.range g)) ∧
+        ringKrullDim (Y.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk (D ⊔ W) z) = 0 ∧
+        ringKrullDim (Y.presheaf.stalk z ⧸ AlgebraicGeometry.IdealSheafData.stalk W z) = 1) :
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
     (cycleAssociatedToClosedSubscheme C f (W ⊔ D).subschemeι k).val =
       intersectionProductCycle C f hY (subschemeStructureSheaf W) (subschemeStructureSheaf D)
@@ -168,7 +168,7 @@ alternating sum is a `k`-cycle and the `k`-cycles form a subgroup, which is
 `AlgebraicGeometry.TorFormula.intersectionProductCycle_mem_cyclesOfDimension` read in the
 sheaf-of-ideals idiom. In particular no bound on the dimension of `Y` is assumed. -/
 theorem intersectionProductCycle_mem_cyclesOfDimension (f : Y ⟶ C.S)
-    [LocallyOfFiniteType f] (hY : IsRegular Y) (W D : Y.IdealSheafData) (k : ℤ)
+    [LocallyOfFiniteType f] (hY : AlgebraicGeometry.IsRegular Y) (W D : Y.IdealSheafData) (k : ℤ)
     (hWD : schemeDeltaDimension C ((W ⊔ D).subschemeι ≫ f) ≤ (k : EInt)) :
     haveI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
     intersectionProductCycle C f hY (subschemeStructureSheaf W) (subschemeStructureSheaf D)
@@ -189,8 +189,8 @@ Then the cycle `[W ∩ D]_k` is the Section 43.14 intersection product of `W` an
 Nothing pointwise is assumed: the local conditions of the clause are read off `hDim`, `hD` and
 `hWD` by `Stacks.Chow.localConditions_of_isEffectiveCartierDivisor`. -/
 theorem cycleAssociatedToClosedSubscheme_sup_eq_intersectionProductCycle_of_isIntegral
-    (f : Y ⟶ C.S) [LocallyOfFiniteType f] (hY : IsRegular Y) (W D : Y.IdealSheafData)
-    [IsIntegral W.subscheme] (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (k : ℤ)
+    (f : Y ⟶ C.S) [LocallyOfFiniteType f] (hY : AlgebraicGeometry.IsRegular Y) (W D : Y.IdealSheafData)
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (k : ℤ)
     (d : ℕ) (hd : topologicalKrullDim Y ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (W.subschemeι ≫ f) ξ.val = k + 1)
@@ -217,7 +217,7 @@ Nothing pointwise is assumed: `W` is a closed subvariety of delta-dimension `k +
 image of the section properly, and `Stacks.Chow.localConditions_ker_zeroSection` derives the
 local conditions of part (1)(a) from that. -/
 theorem properPushforward_intersectionProductCycle_eq_zeroFiberCycle
-    [IsIntegral W.subscheme] (hY : IsRegular (projectiveLineProduct p))
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -242,7 +242,7 @@ theorem properPushforward_intersectionProductCycle_eq_zeroFiberCycle
   have : IsLocallyNoetherian (projectiveLineProduct p) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-  have : IsReduced W.subscheme := inferInstance
+  have : AlgebraicGeometry.IsReduced W.subscheme := inferInstance
   have hbundle : (⟨_, intersectionProductCycle_mem_cyclesOfDimension C
     (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY W (zeroSection p).ker k hWD⟩ :
       CycleGroup C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) k) =
@@ -258,7 +258,7 @@ theorem properPushforward_intersectionProductCycle_eq_zeroFiberCycle
 /-- **Stacks 0B07, part (1)(b), for the infinity section.** Nothing pointwise is assumed; see
 `Stacks.Chow.properPushforward_intersectionProductCycle_eq_zeroFiberCycle`. -/
 theorem properPushforward_intersectionProductCycle_eq_infinityFiberCycle
-    [IsIntegral W.subscheme] (hY : IsRegular (projectiveLineProduct p))
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -283,7 +283,7 @@ theorem properPushforward_intersectionProductCycle_eq_infinityFiberCycle
   have : IsLocallyNoetherian (projectiveLineProduct p) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-  have : IsReduced W.subscheme := inferInstance
+  have : AlgebraicGeometry.IsReduced W.subscheme := inferInstance
   have hbundle : (⟨_, intersectionProductCycle_mem_cyclesOfDimension C
     (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY W (infinitySection p).ker k hWD⟩ :
       CycleGroup C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) k) =
@@ -310,7 +310,7 @@ delta-dimension `k + 1` meeting the images of both distinguished sections proper
 difference `[W₀]_k - [W_∞]_k` of the two fibre cycles, which is a basic rational equivalence in
 the sense of Tag 0AZG. -/
 theorem sub_properPushforward_intersectionProductCycle_mem_rationalEquivalencesByFibres
-    [IsIntegral W.subscheme] (hY : IsRegular (projectiveLineProduct p))
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
@@ -367,7 +367,7 @@ theorem sub_properPushforward_intersectionProductCycle_mem_rationalEquivalences
     (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
     (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
     [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-    [IsIntegral W.subscheme] (hY : IsRegular (projectiveLineProduct p))
+    [AlgebraicGeometry.IsIntegral W.subscheme] (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hDim : ∀ ξ : genericPoints W.subscheme,
       relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (h₀ : ¬ Set.range W.subschemeι ⊆ Set.range (zeroSection p))
@@ -429,7 +429,7 @@ theorem relativeDimension_familyBase_integralComponentAt_genericPoints {k : ℤ}
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) x = k + 1)
     (ξ : genericPoints (integralComponentAt x).subscheme) :
     relativeDimension C.dimensionFunction (familyBase p (integralComponentAt x)) ξ.val = k + 1 := by
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hmem : ξ.val ∈ ({genericPoint (integralComponentAt x).subscheme} :
       Set (integralComponentAt x).subscheme) := by
     rw [← genericPoints_eq_singleton]
@@ -462,7 +462,7 @@ Nothing pointwise is assumed: the image of the zero section is an effective Cart
 `Stacks.Chow.localConditions_integralComponentAt_of_isEffectiveCartierDivisor` supplies the
 local conditions of part (1)(a) from `hx` and `hWD₀`. -/
 theorem properPushforward_intersectionProductCycle_integralComponentAt_eq_zeroFiberCycle
-    (hY : IsRegular (projectiveLineProduct p))
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hx : relativeDimension C.dimensionFunction
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) x = k + 1)
@@ -471,8 +471,8 @@ theorem properPushforward_intersectionProductCycle_integralComponentAt_eq_zeroFi
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-    haveI : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
-    haveI : IsReduced (integralComponentAt x).subscheme := inferInstance
+    haveI : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+    haveI : AlgebraicGeometry.IsReduced (integralComponentAt x).subscheme := inferInstance
     properPushforward C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) p
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S)) rfl k
         ⟨intersectionProductCycle C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY
@@ -491,15 +491,15 @@ theorem properPushforward_intersectionProductCycle_integralComponentAt_eq_zeroFi
   have : IsLocallyNoetherian (projectiveLineProduct p) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
-  have : IsReduced (integralComponentAt x).subscheme := inferInstance
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsReduced (integralComponentAt x).subscheme := inferInstance
   exact properPushforward_intersectionProductCycle_eq_zeroFiberCycle C p (integralComponentAt x)
     k d hY hd (relativeDimension_familyBase_integralComponentAt_genericPoints C p x hx) hWD₀
 
 /-- **Stacks 0B07 part (1)(b) for a closed subvariety, at the infinity section**, with the
 pointwise hypotheses of part (1)(a) discharged. -/
 theorem properPushforward_intersectionProductCycle_integralComponentAt_eq_infinityFiberCycle
-    (hY : IsRegular (projectiveLineProduct p))
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hx : relativeDimension C.dimensionFunction
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) x = k + 1)
@@ -509,8 +509,8 @@ theorem properPushforward_intersectionProductCycle_integralComponentAt_eq_infini
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-    haveI : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
-    haveI : IsReduced (integralComponentAt x).subscheme := inferInstance
+    haveI : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+    haveI : AlgebraicGeometry.IsReduced (integralComponentAt x).subscheme := inferInstance
     properPushforward C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) p
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S)) rfl k
         ⟨intersectionProductCycle C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY
@@ -529,8 +529,8 @@ theorem properPushforward_intersectionProductCycle_integralComponentAt_eq_infini
   have : IsLocallyNoetherian (projectiveLineProduct p) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
-  have : IsReduced (integralComponentAt x).subscheme := inferInstance
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsReduced (integralComponentAt x).subscheme := inferInstance
   exact properPushforward_intersectionProductCycle_eq_infinityFiberCycle C p
     (integralComponentAt x) k d hY hd
     (relativeDimension_familyBase_integralComponentAt_genericPoints C p x hx) hWDinf
@@ -552,7 +552,7 @@ theorem sub_properPushforward_intersectionProductCycle_integralComponentAt_mem_r
     (Kf : Type u) [Field Kf] [IsAlgClosed Kf]
     (hC : C.S = AlgebraicGeometry.Spec (CommRingCat.of Kf))
     [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)]
-    (hY : IsRegular (projectiveLineProduct p))
+    (hY : AlgebraicGeometry.IsRegular (projectiveLineProduct p))
     (hx : relativeDimension C.dimensionFunction
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) x = k + 1)
     (h₀ : ¬ Set.range (integralComponentAt x).subschemeι ⊆ Set.range (zeroSection p))
@@ -565,7 +565,7 @@ theorem sub_properPushforward_intersectionProductCycle_integralComponentAt_mem_r
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-    haveI : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+    haveI : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
     properPushforward C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) p
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S)) rfl k
         ⟨intersectionProductCycle C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY
@@ -596,7 +596,7 @@ theorem sub_properPushforward_intersectionProductCycle_integralComponentAt_mem_r
   have : IsLocallyNoetherian (projectiveLineProduct p) :=
     LocallyOfFiniteType.isLocallyNoetherian
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-  have : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   exact sub_properPushforward_intersectionProductCycle_mem_rationalEquivalences C p
     (integralComponentAt x) k Kf hC hY
     (relativeDimension_familyBase_integralComponentAt_genericPoints C p x hx) h₀ hInf hWD₀ hWDinf

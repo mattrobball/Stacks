@@ -42,11 +42,13 @@ map `R ⟶ F G` of the commutative `R`-algebra `F G` is universally injective.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Limits MonObj Cardinal
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits MonObj Cardinal
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {Q : Type*} [Category* Q] [MonoidalCategory Q] {R : Type u} [CommRing R]
   (F : Q ⥤ ModuleCat.{u} R)
@@ -57,24 +59,24 @@ variable [F.LaxMonoidal]
 
 /-- The element `F s (1)` of `F X` attached to a morphism `s : 𝟙 ⟶ X`. -/
 noncomputable def unitElement {X : Q} (s : 𝟙_ Q ⟶ X) : F.obj X :=
-  (F.map s).hom ((LaxMonoidal.ε F).hom (1 : R))
+  (F.map s).hom ((Functor.LaxMonoidal.ε F).hom (1 : R))
 
 /-- Applying `F f` to the element `F s (1)` gives the element `F (s ≫ f) (1)`. -/
 theorem map_unitElement {X Y : Q} (s : 𝟙_ Q ⟶ X) (f : X ⟶ Y) :
-    (F.map f).hom (F.unitElement s) = F.unitElement (s ≫ f) := by
+    (F.map f).hom ((Functor.unitElement F s)) = (Functor.unitElement F (s ≫ f)) := by
   simp [unitElement]
 
 /-- Multiplying the element `F s (1)` by a section `d` of `F D` is applying `F` of the composite
 `D ≅ 𝟙 ⊗ D ⟶ X ⊗ D` to `d`. -/
 theorem μ_unitElement_tmul {X D : Q} (s : 𝟙_ Q ⟶ X) (d : F.obj D) :
-    (LaxMonoidal.μ F X D).hom (F.unitElement s ⊗ₜ d) =
+    (Functor.LaxMonoidal.μ F X D).hom ((Functor.unitElement F s) ⊗ₜ d) =
       (F.map ((λ_ D).inv ≫ s ▷ D)).hom d := by
-  have h : ((LaxMonoidal.ε F ≫ F.map s) ▷ F.obj D) ≫ LaxMonoidal.μ F X D =
+  have h : ((Functor.LaxMonoidal.ε F ≫ F.map s) ▷ F.obj D) ≫ Functor.LaxMonoidal.μ F X D =
       (λ_ (F.obj D)).hom ≫ F.map ((λ_ D).inv ≫ s ▷ D) := by
-    rw [comp_whiskerRight, Category.assoc, LaxMonoidal.μ_natural_left, LaxMonoidal.left_unitality,
+    rw [comp_whiskerRight, Category.assoc, Functor.LaxMonoidal.μ_natural_left, Functor.LaxMonoidal.left_unitality,
       F.map_comp]
     simp only [Category.assoc, ← F.map_comp_assoc, Iso.hom_inv_id, F.map_id, Category.id_comp]
-  change (((LaxMonoidal.ε F ≫ F.map s) ▷ F.obj D) ≫ LaxMonoidal.μ F X D).hom ((1 : R) ⊗ₜ d) = _
+  change (((Functor.LaxMonoidal.ε F ≫ F.map s) ▷ F.obj D) ≫ Functor.LaxMonoidal.μ F X D).hom ((1 : R) ⊗ₜ d) = _
   rw [h, ModuleCat.hom_comp, LinearMap.comp_apply, ModuleCat.MonoidalCategory.leftUnitor_hom_apply,
     one_smul]
 
@@ -90,14 +92,14 @@ epimorphisms, there is an `R`-linear map `F X ⟶ R` sending `F s (1)` to `1`: p
 `1 ∈ F 𝟙 = R` and send `ξ` to `F ev (ξ ⊗ λ)`. -/
 theorem exists_linearMap_unitElement_eq_one [F.PreservesEpimorphisms] {X D : Q}
     (s : 𝟙_ Q ⟶ X) (ev : X ⊗ D ⟶ 𝟙_ Q) [Epi ((λ_ D).inv ≫ s ▷ D ≫ ev)] :
-    ∃ r : F.obj X →ₗ[R] R, r (F.unitElement s) = 1 := by
+    ∃ r : F.obj X →ₗ[R] R, r ((Functor.unitElement F s)) = 1 := by
   have hsurj : Function.Surjective (F.map ((λ_ D).inv ≫ s ▷ D ≫ ev)).hom :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
-  obtain ⟨d, hd⟩ := hsurj ((LaxMonoidal.ε F).hom (1 : R))
-  refine ⟨(OplaxMonoidal.η F).hom ∘ₗ (F.map ev).hom ∘ₗ (LaxMonoidal.μ F X D).hom ∘ₗ
+  obtain ⟨d, hd⟩ := hsurj ((Functor.LaxMonoidal.ε F).hom (1 : R))
+  refine ⟨(Functor.OplaxMonoidal.η F).hom ∘ₗ (F.map ev).hom ∘ₗ (Functor.LaxMonoidal.μ F X D).hom ∘ₗ
     (TensorProduct.mk R (F.obj X) (F.obj D)).flip d, ?_⟩
-  have hη : (OplaxMonoidal.η F).hom ((LaxMonoidal.ε F).hom (1 : R)) = 1 := by
-    rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, Monoidal.ε_η]
+  have hη : (Functor.OplaxMonoidal.η F).hom ((Functor.LaxMonoidal.ε F).hom (1 : R)) = 1 := by
+    rw [← LinearMap.comp_apply, ← ModuleCat.hom_comp, Functor.Monoidal.ε_η]
     rfl
   simp only [LinearMap.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply,
     μ_unitElement_tmul]
@@ -120,22 +122,22 @@ theorem universallyInjective_toSpanSingleton_unitElement {J : Type u} [SmallCate
     [IsFiltered J] {Φ : J ⥤ Q} {c : Cocone Φ} (hc : IsColimit (F.mapCocone c))
     (s : 𝟙_ Q ⟶ c.pt) {j₀ : J} (t₀ : 𝟙_ Q ⟶ Φ.obj j₀) (ht₀ : t₀ ≫ c.ι.app j₀ = s)
     (hret : ∀ (j : J) (t : 𝟙_ Q ⟶ Φ.obj j), t ≫ c.ι.app j = s →
-      ∃ r : F.obj (Φ.obj j) →ₗ[R] R, r (F.unitElement t) = 1) :
-    UniversallyInjective (LinearMap.toSpanSingleton R (F.obj c.pt) (F.unitElement s)) := by
+      ∃ r : F.obj (Φ.obj j) →ₗ[R] R, r ((Functor.unitElement F t)) = 1) :
+    UniversallyInjective (LinearMap.toSpanSingleton R (F.obj c.pt) ((Functor.unitElement F s))) := by
   intro N _ _
   let T : ModuleCat.{u} R ⥤ ModuleCat.{u} R := tensorRight (ModuleCat.of R N)
   have : PreservesColimit (Φ ⋙ F) T :=
     preservesColimit_of_natIso _ (BraidedCategory.tensorLeftIsoTensorRight (ModuleCat.of R N))
   have hT : IsColimit (T.mapCocone (F.mapCocone c)) := isColimitOfPreserves T hc
-  have key : ∀ n : N, F.unitElement s ⊗ₜ[R] n = 0 → n = 0 := by
+  have key : ∀ n : N, (Functor.unitElement F s) ⊗ₜ[R] n = 0 → n = 0 := by
     intro n hn
-    have h0 : (T.mapCocone (F.mapCocone c)).ι.app j₀ (F.unitElement t₀ ⊗ₜ[R] n) =
+    have h0 : (T.mapCocone (F.mapCocone c)).ι.app j₀ ((Functor.unitElement F t₀) ⊗ₜ[R] n) =
         (T.mapCocone (F.mapCocone c)).ι.app j₀ 0 := by
       rw [map_zero, ← hn, ← ht₀, ← map_unitElement]
       rfl
     obtain ⟨k, f, g, hfg⟩ :=
       Concrete.isColimit_exists_of_rep_eq.{u} (Φ ⋙ F ⋙ T) hT _ _ h0
-    have hfg' : F.unitElement (t₀ ≫ Φ.map f) ⊗ₜ[R] n = 0 := by
+    have hfg' : (Functor.unitElement F (t₀ ≫ Φ.map f)) ⊗ₜ[R] n = 0 := by
       rwa [← map_unitElement]
     obtain ⟨r, hr⟩ := hret k (t₀ ≫ Φ.map f) (by rw [Category.assoc, c.w, ht₀])
     simpa [hr] using congrArg (TensorProduct.lid R N ∘ r.rTensor N) hfg'
@@ -145,8 +147,8 @@ theorem universallyInjective_toSpanSingleton_unitElement {J : Type u} [SmallCate
   congr 1
   rw [← sub_eq_zero]
   apply key
-  have : ∀ z : N, ((LinearMap.toSpanSingleton R (F.obj c.pt) (F.unitElement s)).rTensor N)
-      ((TensorProduct.lid R N).symm z) = F.unitElement s ⊗ₜ[R] z := fun z => by simp
+  have : ∀ z : N, ((LinearMap.toSpanSingleton R (F.obj c.pt) ((Functor.unitElement F s))).rTensor N)
+      ((TensorProduct.lid R N).symm z) = (Functor.unitElement F s) ⊗ₜ[R] z := fun z => by simp
   rw [TensorProduct.tmul_sub, ← this, ← this, hxy, sub_self]
 
 end Colimit
@@ -161,7 +163,7 @@ variable [BraidedCategory Q] (G : Q) [MonObj G] [IsCommMonObj G] [F.LaxBraided]
 theorem algebraLinearMap_tensorFunctor_eq :
     letI := tensorFunctorCommRing F G
     letI := tensorFunctorAlgebraStr F G
-    Algebra.linearMap R (F.obj G) = LinearMap.toSpanSingleton R (F.obj G) (F.unitElement η[G]) := by
+    Algebra.linearMap R (F.obj G) = LinearMap.toSpanSingleton R (F.obj G) ((Functor.unitElement F η[G])) := by
   let := tensorFunctorCommRing F G
   let := tensorFunctorAlgebraStr F G
   ext
@@ -176,7 +178,7 @@ theorem universallyInjective_algebraMap_tensorFunctor {J : Type u} [SmallCategor
     (hc : IsColimit (F.mapCocone c)) {j₀ : J} (t₀ : 𝟙_ Q ⟶ Φ.obj j₀)
     (ht₀ : t₀ ≫ c.ι.app j₀ ≫ eqToHom hcG = η[G])
     (hret : ∀ (j : J) (t : 𝟙_ Q ⟶ Φ.obj j), t ≫ c.ι.app j ≫ eqToHom hcG = η[G] →
-      ∃ r : F.obj (Φ.obj j) →ₗ[R] R, r (F.unitElement t) = 1) :
+      ∃ r : F.obj (Φ.obj j) →ₗ[R] R, r ((Functor.unitElement F t)) = 1) :
     letI := tensorFunctorCommRing F G
     letI := tensorFunctorAlgebraStr F G
     Algebra.UniversallyInjective R (F.obj G) := by
@@ -241,3 +243,4 @@ theorem epi_of_whiskerLeft_comp_eq (G : Q) [MonObj G] [(tensorLeft G).ReflectsEp
 end Descent
 
 end CategoryTheory.Functor
+end Stacks

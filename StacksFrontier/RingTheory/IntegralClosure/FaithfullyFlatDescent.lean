@@ -54,6 +54,7 @@ module-finiteness descent.
 * [Stacks Project, Tag 03C4](https://stacks.math.columbia.edu/tag/03C4)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -94,6 +95,7 @@ theorem RingHom.IsIntegral.codescendsAlong_faithfullyFlat :
   refine .mk _ RingHom.isIntegral_respectsIso fun R S T _ _ _ _ _ h h' ↦ ?_
   rw [algebraMap_isIntegral_iff] at h' ⊢
   rw [RingHom.faithfullyFlat_algebraMap_iff] at h
-  exact .of_isIntegral_tensorProduct_of_faithfullyFlat S
+  exact Algebra.IsIntegral.of_isIntegral_tensorProduct_of_faithfullyFlat S
 
 end
+end Stacks

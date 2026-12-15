@@ -255,7 +255,7 @@ def pushforwardTensorDualIso :
       (SheafOfModules.isQuasicoherent X.ringCatSheaf) (E ⊗ (relativeDualizingComplex f).obj) :=
     AlgebraicGeometry.isQuasicoherent_homology_derivedTensor_obj_obj X _ _
       (isQuasicoherent_homology_of_isPerfect E hE) (relativeDualizingComplex f).property
-  exact RelativeDuality.tensorDualIsoOfEq (pullbackAdjunction f)
+  exact CategoryTheory.MonoidalCategory.RelativeDuality.tensorDualIsoOfEq (pullbackAdjunction f)
     (isQuasicoherent_homology_derivedPushforward f)
     (twistedInverseImageAdjunction f (isQuasicoherent_homology_derivedPushforward f))
     (structureSheaf Y) (Iso.refl _) E (dual E) (dual ((derivedPushforward f).obj (dual E)))

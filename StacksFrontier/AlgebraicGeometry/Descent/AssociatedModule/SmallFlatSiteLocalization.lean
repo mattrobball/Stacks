@@ -35,15 +35,17 @@ structure sheaf to the structure sheaf.
 * [Stacks Project, Tag 00XT](https://stacks.math.columbia.edu/tag/00XT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallFlatSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- The small `τ`-site of `S` has binary products: fibre products over `S`, computed in the big
 site. -/
@@ -56,7 +58,7 @@ instance preservesLimitsOfShape_pair :
 variable (V : SmallFlatSite B S hS κ)
 
 /-- The structure morphism of `X ⨯ Y` over `X` is the first projection. -/
-theorem _root_.CategoryTheory.Over.star_obj_hom_eq_fst {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Over.star_obj_hom_eq_fst {C : Type*} [Category* C]
     [HasBinaryProducts C] (X Y : C) :
     ((Over.star X).obj Y).hom = (prod.fst : X ⨯ Y ⟶ X) := by
   simp only [Over.star_obj_hom]
@@ -77,9 +79,9 @@ noncomputable def starIso :
     (fun W ↦ Over.isoMk (@asIso _ _ _ _ (prodComparison (inclusion B S hS κ) V W)
       (isIso_prodComparison B S hS κ V W)) (by
       refine (congrArg (prodComparison (inclusion B S hS κ) V W ≫ ·)
-        (Over.star_obj_hom_eq_fst _ _)).trans ?_
+        (CategoryTheory.Over.star_obj_hom_eq_fst _ _)).trans ?_
       refine (prodComparison_fst (inclusion B S hS κ) V W).trans ?_
-      exact congrArg (inclusion B S hS κ).map (Over.star_obj_hom_eq_fst V W).symm))
+      exact congrArg (inclusion B S hS κ).map (CategoryTheory.Over.star_obj_hom_eq_fst V W).symm))
     (fun {W W'} g ↦ Over.OverMorphism.ext (by
       have h := prodComparison_natural (inclusion B S hS κ) (𝟙 V) g
       rw [CategoryTheory.Functor.map_id] at h
@@ -116,7 +118,7 @@ instance isContinuous_starPost :
 instance isContinuous_overPost :
     (Over.post (X := V) (inclusion B S hS κ)).IsContinuous ((topology B S hS κ).over V)
       ((BigFppfOver.baseOverTopology B S hS κ.toSiteKind).over ((inclusion B S hS κ).obj V)) :=
-  Functor.isContinuous_overPost _ _ _ V
+  CategoryTheory.Functor.isContinuous_overPost _ _ _ V
 
 /-- The comparison of sheaves of rings of the localized inclusion. -/
 noncomputable abbrev overComparison :
@@ -210,3 +212,4 @@ noncomputable def lowerShriekOverIso :
 end AlgebraicGeometry.SmallFlatSite
 
 end
+end Stacks

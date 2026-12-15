@@ -79,6 +79,7 @@ deduces from them, through [Stacks, Tag 07QA] at `q = p ^ d`, the bound on
 * [Stacks Project, Lemma 60.26.4, Tag 07QA](https://stacks.math.columbia.edu/tag/07QA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -89,6 +90,7 @@ open Stacks.Frobenius
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Adjoining a `p`-th root of a variable
 
@@ -140,32 +142,32 @@ vanishes in `R`. -/
 private theorem isAlphaPCover_spec_X_pow (R : Type u) [CommRing R]
     (p : ℕ) (hp : (p : R) = 0) :
     IsAlphaPCover p
-      (Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom C (X ^ p : R[X])))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom C (X ^ p : R[X])))) := by
   let e := adjoinRootXPowSubXEquiv R p
   refine ⟨R[X], inferInstance, ?_, X, Iso.refl _,
-    Scheme.Spec.mapIso e.toCommRingCatIso.op, ?_⟩
+    AlgebraicGeometry.Scheme.Spec.mapIso e.toCommRingCatIso.op, ?_⟩
   · simpa using congrArg (Polynomial.C (R := R)) hp
   · have h : CommRingCat.ofHom (Polynomial.eval₂RingHom C (X ^ p : R[X])) =
         CommRingCat.ofHom (AdjoinRoot.of (X ^ p - C (X : R[X]))) ≫
           CommRingCat.ofHom e.toRingHom :=
       CommRingCat.hom_ext (RingHom.ext fun r => (adjoinRootXPowSubXEquiv_of R p r).symm)
-    change Spec.map _ ≫ 𝟙 _ = Spec.map (CommRingCat.ofHom e.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (AdjoinRoot.of (X ^ p - C (X : R[X]))))
-    rw [Category.comp_id, ← Spec.map_comp, ← h]
+    change AlgebraicGeometry.Spec.map _ ≫ 𝟙 _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (AdjoinRoot.of (X ^ p - C (X : R[X]))))
+    rw [Category.comp_id, ← AlgebraicGeometry.Spec.map_comp, ← h]
 
 /-- Being an `α_p`-cover on spectra transports along a commuting square of ring isomorphisms. -/
 private theorem isAlphaPCover_spec_of_ringEquiv
     {R S R' S' : Type u} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
     (f : R →+* S) (g : R' →+* S') (eR : R ≃+* R') (eS : S ≃+* S')
     (h : eS.toRingHom.comp f = g.comp eR.toRingHom) (p : ℕ)
-    (hg : IsAlphaPCover p (Spec.map (CommRingCat.ofHom g))) :
-    IsAlphaPCover p (Spec.map (CommRingCat.ofHom f)) := by
+    (hg : IsAlphaPCover p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))) :
+    IsAlphaPCover p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) := by
   apply isAlphaPCover_of_iso p _ _
-    (Scheme.Spec.mapIso eS.symm.toCommRingCatIso.op)
-    (Scheme.Spec.mapIso eR.symm.toCommRingCatIso.op) ?_ hg
-  change Spec.map _ ≫ Spec.map (CommRingCat.ofHom eR.symm.toRingHom) =
-    Spec.map (CommRingCat.ofHom eS.symm.toRingHom) ≫ Spec.map _
-  rw [← Spec.map_comp, ← Spec.map_comp]
+    (AlgebraicGeometry.Scheme.Spec.mapIso eS.symm.toCommRingCatIso.op)
+    (AlgebraicGeometry.Scheme.Spec.mapIso eR.symm.toCommRingCatIso.op) ?_ hg
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom eR.symm.toRingHom) =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom eS.symm.toRingHom) ≫ AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   apply CommRingCat.hom_ext
   apply RingHom.ext
@@ -211,7 +213,7 @@ private theorem isAlphaPCover_spec_variablePower
     (σ R : Type u) [CommRing R] [DecidableEq σ] (p : ℕ) (hp : (p : R) = 0)
     (i : σ) :
     IsAlphaPCover p
-      (Spec.map (CommRingCat.ofHom (variablePower σ R p i).toRingHom)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (variablePower σ R p i).toRingHom)) := by
   have hc : (p : MvPolynomial {j : σ // j ≠ i} R) = 0 := by
     simpa only [map_natCast, map_zero] using
       congrArg (MvPolynomial.C (σ := {j : σ // j ≠ i}) (R := R)) hp
@@ -251,18 +253,18 @@ private theorem isAlphaPCoverComposite_spec_partialExpand
     (σ R : Type u) [CommRing R] [DecidableEq σ] (p : ℕ) (hp : (p : R) = 0)
     (s : Finset σ) :
     IsAlphaPCoverComposite p
-      (Spec.map (CommRingCat.ofHom (partialExpand σ R p s).toRingHom)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (partialExpand σ R p s).toRingHom)) := by
   induction s using Finset.induction_on with
   | empty =>
     rw [partialExpand_empty]
-    exact .of_isIso _ (by change IsIso (Spec.map (𝟙 _)); infer_instance)
+    exact .of_isIso _ (by change IsIso (AlgebraicGeometry.Spec.map (𝟙 _)); infer_instance)
   | @insert i s hi ih =>
     have h : CommRingCat.ofHom (partialExpand σ R p (insert i s)).toRingHom =
         CommRingCat.ofHom (partialExpand σ R p s).toRingHom ≫
           CommRingCat.ofHom (variablePower σ R p i).toRingHom := by
       rw [partialExpand_insert σ R p s i hi]
       rfl
-    rw [h, Spec.map_comp]
+    rw [h, AlgebraicGeometry.Spec.map_comp]
     exact .comp (isAlphaPCover_spec_variablePower σ R p hp i) ih
 
 /-- Raising all variables to their `p`-th powers is `MvPolynomial.expand p`. -/
@@ -276,7 +278,7 @@ of finitely many variables to its `p`-th power is a composition of as many `α_p
 private theorem isAlphaPCoverComposite_spec_expand
     (σ R : Type u) [CommRing R] [Finite σ] (p : ℕ) (hp : (p : R) = 0) :
     IsAlphaPCoverComposite p
-      (Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := σ) (R := R) p).toRingHom)) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := σ) (R := R) p).toRingHom)) := by
   classical
   have := Fintype.ofFinite σ
   rw [← partialExpand_univ]
@@ -420,25 +422,25 @@ theorem HasFiniteBasis.baseChange_tensor {R : Type u} {S : Type v} {T : Type w}
 of a ring with the global sections of its spectrum. -/
 theorem hasFiniteBasis_spec_appTop {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (n : ℕ) (hf : HasFiniteBasis f n) :
-    HasFiniteBasis (Spec.map (CommRingCat.ofHom f)).appTop.hom n :=
+    HasFiniteBasis (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)).appTop.hom n :=
   hasFiniteBasis_of_iso _ f
-    (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
-    (Scheme.ΓSpecIso (.of S)).commRingCatIsoToRingEquiv
-    (congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom f))) n hf
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of S)).commRingCatIsoToRingEquiv
+    (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom f))) n hf
 
 /-- Having a basis of finite rank on global sections transports along a commuting square of
 schemes whose vertical arrows are isomorphisms. -/
-theorem hasFiniteBasis_appTop_of_iso {X Y X' Y' : Scheme.{u}}
+theorem hasFiniteBasis_appTop_of_iso {X Y X' Y' : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : X' ⟶ Y') (i : X ≅ X') (j : Y ≅ Y')
     (h : f ≫ j.hom = i.hom ≫ g) (n : ℕ) (hg : HasFiniteBasis g.appTop.hom n) :
     HasFiniteBasis f.appTop.hom n := by
-  let jIso : Γ(Y', ⊤) ≅ Γ(Y, ⊤) := Scheme.Γ.mapIso j.op
-  let iIso : Γ(X', ⊤) ≅ Γ(X, ⊤) := Scheme.Γ.mapIso i.op
+  let jIso : Γ(Y', ⊤) ≅ Γ(Y, ⊤) := AlgebraicGeometry.Scheme.Γ.mapIso j.op
+  let iIso : Γ(X', ⊤) ≅ Γ(X, ⊤) := AlgebraicGeometry.Scheme.Γ.mapIso i.op
   let eR := jIso.commRingCatIsoToRingEquiv
   let eS := iIso.commRingCatIsoToRingEquiv
   apply hasFiniteBasis_of_iso _ g.appTop.hom eR.symm eS.symm ?_ n hg
   have h' : j.hom.appTop ≫ f.appTop = g.appTop ≫ i.hom.appTop := by
-    simpa only [Scheme.Hom.comp_appTop] using congrArg Scheme.Hom.appTop h
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop] using congrArg AlgebraicGeometry.Scheme.Hom.appTop h
   apply RingHom.ext
   intro r
   apply eS.injective
@@ -451,31 +453,31 @@ theorem hasFiniteBasis_appTop_of_iso {X Y X' Y' : Scheme.{u}}
 /-! ### The étale chart over affine space -/
 
 /-- Affine space over isomorphic bases is isomorphic. -/
-private def affineSpaceMapIso {n : Type u} {S T : Scheme.{u}}
-    (e : S ≅ T) : AffineSpace n S ≅ AffineSpace n T where
-  hom := AffineSpace.map n e.hom
-  inv := AffineSpace.map n e.inv
-  hom_inv_id := by rw [← AffineSpace.map_comp, Iso.hom_inv_id, AffineSpace.map_id]
-  inv_hom_id := by rw [← AffineSpace.map_comp, Iso.inv_hom_id, AffineSpace.map_id]
+private def affineSpaceMapIso {n : Type u} {S T : AlgebraicGeometry.Scheme.{u}}
+    (e : S ≅ T) : AlgebraicGeometry.AffineSpace n S ≅ AlgebraicGeometry.AffineSpace n T where
+  hom := AlgebraicGeometry.AffineSpace.map n e.hom
+  inv := AlgebraicGeometry.AffineSpace.map n e.inv
+  hom_inv_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, Iso.hom_inv_id, AlgebraicGeometry.AffineSpace.map_id]
+  inv_hom_id := by rw [← AlgebraicGeometry.AffineSpace.map_comp, Iso.inv_hom_id, AlgebraicGeometry.AffineSpace.map_id]
 
 /-- **A smooth morphism of relative dimension `d` is étale over affine `d`-space, locally.**
 Around any point of the source there are an affine open `V` of the target, an affine open `U` of
 the source lying over it, and an étale morphism from `U` to affine `d`-space over `V` compatible
 with the two structure morphisms. -/
 private theorem exists_etale_affineSpace_chart
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (d : ℕ)
-    [SmoothOfRelativeDimension d f] (x : X) :
-    ∃ (V : Y.Opens) (_hV : IsAffineOpen V) (U : X.Opens)
-      (_hU : IsAffineOpen U) (_ : x ∈ U) (hUV : U ≤ f ⁻¹ᵁ V)
-      (π : U.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) V.toScheme),
-      Etale π ∧
-        π ≫ (AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) =
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (d : ℕ)
+    [AlgebraicGeometry.SmoothOfRelativeDimension d f] (x : X) :
+    ∃ (V : Y.Opens) (_hV : AlgebraicGeometry.IsAffineOpen V) (U : X.Opens)
+      (_hU : AlgebraicGeometry.IsAffineOpen U) (_ : x ∈ U) (hUV : U ≤ f ⁻¹ᵁ V)
+      (π : U.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme),
+      AlgebraicGeometry.Etale π ∧
+        π ≫ (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) =
           f.resLE V U hUV := by
   obtain ⟨V, hV, U, hU, hxU, hUV, hstd⟩ :=
-    SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension
+    AlgebraicGeometry.SmoothOfRelativeDimension.exists_isStandardSmoothOfRelativeDimension
       (n := d) (f := f) x
-  let _ : IsAffine U.toScheme := hU
-  let _ : IsAffine V.toScheme := hV
+  let _ : AlgebraicGeometry.IsAffine U.toScheme := hU
+  let _ : AlgebraicGeometry.IsAffine V.toScheme := hV
   let R := Γ(Y, V)
   let A := Γ(X, U)
   let φCat := f.appLE V U hUV
@@ -499,15 +501,15 @@ private theorem exists_etale_affineSpace_chart
   let Siso := hU.isoSpec
   let Tiso := hV.isoSpec
   let Biso := affineSpaceMapIso (n := ULift.{u} (Fin d)) Tiso.symm
-  let Pspace := AffineSpace.SpecIso (ULift.{u} (Fin d)) (↑R)
-  let π : U.toScheme ⟶ AffineSpace (ULift.{u} (Fin d)) V.toScheme :=
-    Siso.hom ≫ Spec.map gCat ≫ Pspace.inv ≫ Biso.hom
+  let Pspace := AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin d)) (↑R)
+  let π : U.toScheme ⟶ AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme :=
+    Siso.hom ≫ AlgebraicGeometry.Spec.map gCat ≫ Pspace.inv ≫ Biso.hom
   refine ⟨V, hV, U, hU, hxU, hUV, π, ?_, ?_⟩
   · have hg' : RingHom.Etale g'.toRingHom := by
       change RingHom.Etale (g.toRingHom.comp
         (MvPolynomial.renameEquiv (↑R) e).toRingEquiv.toRingHom)
       exact (RingHom.Etale.respectsIso.cancel_left_isIso renameIso.hom gFinCat).mpr hg
-    let _ : Etale (Spec.map gCat) := HasRingHomProperty.Spec_iff.mpr hg'
+    let _ : AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map gCat) := AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr hg'
     dsimp [π]
     infer_instance
   · have hbase : cCat ≫ gCat = φCat := by
@@ -516,118 +518,118 @@ private theorem exists_etale_affineSpace_chart
       rw [g'.commutes]
       rfl
     have hBiso : Biso.hom ≫
-        (AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) =
-        (AffineSpace (ULift.{u} (Fin d)) (Spec R) ↘ Spec R) ≫ Tiso.inv := by
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) =
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) (AlgebraicGeometry.Spec R) ↘ AlgebraicGeometry.Spec R) ≫ Tiso.inv := by
       dsimp [Biso, affineSpaceMapIso]
-      exact AffineSpace.map_over Tiso.inv
+      exact AlgebraicGeometry.AffineSpace.map_over Tiso.inv
     have hPspace : Pspace.inv ≫
-        (AffineSpace (ULift.{u} (Fin d)) (Spec R) ↘ Spec R) = Spec.map cCat := by
-      change (AffineSpace.SpecIso (ULift.{u} (Fin d)) R).inv ≫
-        (AffineSpace (ULift.{u} (Fin d)) (Spec R) ↘ Spec R) = Spec.map cCat
-      rw [AffineSpace.SpecIso_inv_over]
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) (AlgebraicGeometry.Spec R) ↘ AlgebraicGeometry.Spec R) = AlgebraicGeometry.Spec.map cCat := by
+      change (AlgebraicGeometry.AffineSpace.SpecIso (ULift.{u} (Fin d)) R).inv ≫
+        (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) (AlgebraicGeometry.Spec R) ↘ AlgebraicGeometry.Spec R) = AlgebraicGeometry.Spec.map cCat
+      rw [AlgebraicGeometry.AffineSpace.SpecIso_inv_over]
       rfl
     dsimp [π]
     simp only [Category.assoc, hBiso]
     rw [← Category.assoc Pspace.inv, hPspace]
-    rw [← Category.assoc (Spec.map gCat), ← Spec.map_comp, hbase]
+    rw [← Category.assoc (AlgebraicGeometry.Spec.map gCat), ← AlgebraicGeometry.Spec.map_comp, hbase]
     dsimp [Siso, Tiso]
-    rw [IsAffineOpen.isoSpec_hom hU]
+    rw [AlgebraicGeometry.IsAffineOpen.isoSpec_hom hU]
     dsimp [φCat]
     calc
-      U.toSpecΓ ≫ Spec.map (f.appLE V U hUV) ≫ hV.isoSpec.inv =
+      U.toSpecΓ ≫ AlgebraicGeometry.Spec.map (f.appLE V U hUV) ≫ hV.isoSpec.inv =
           (f.resLE V U hUV ≫ V.toSpecΓ) ≫ hV.isoSpec.inv := by
         rw [← Category.assoc,
-          Scheme.Opens.toSpecΓ_SpecMap_appLE f V U hUV]
+          AlgebraicGeometry.Scheme.Opens.toSpecΓ_SpecMap_appLE f V U hUV]
       _ = f.resLE V U hUV := by
-        rw [← IsAffineOpen.isoSpec_hom hV]
+        rw [← AlgebraicGeometry.IsAffineOpen.isoSpec_hom hV]
         simp
 
 /-! ### The relative Frobenius of affine space -/
 
 /-- The endomorphism of affine space over `S` raising every coordinate to its `p`-th power. -/
-private def affineSpacePower (n : Type u) (S : Scheme.{u}) (p : ℕ) :
-    AffineSpace n S ⟶ AffineSpace n S :=
-  AffineSpace.homOfVector (AffineSpace n S ↘ S) (fun i => AffineSpace.coord S i ^ p)
+private def affineSpacePower (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) :
+    AlgebraicGeometry.AffineSpace n S ⟶ AlgebraicGeometry.AffineSpace n S :=
+  AlgebraicGeometry.AffineSpace.homOfVector (AlgebraicGeometry.AffineSpace n S ↘ S) (fun i => AlgebraicGeometry.AffineSpace.coord S i ^ p)
 
 /-- Raising the coordinates to their `p`-th powers is a morphism over the base. -/
-private theorem affineSpacePower_over (n : Type u) (S : Scheme.{u}) (p : ℕ) :
-    affineSpacePower n S p ≫ (AffineSpace n S ↘ S) = (AffineSpace n S ↘ S) :=
-  AffineSpace.homOfVector_over _ _
+private theorem affineSpacePower_over (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) :
+    affineSpacePower n S p ≫ (AlgebraicGeometry.AffineSpace n S ↘ S) = (AlgebraicGeometry.AffineSpace n S ↘ S) :=
+  AlgebraicGeometry.AffineSpace.homOfVector_over _ _
 
 /-- On the coordinate `i`, the endomorphism acts by `p`-th powers. -/
-private theorem affineSpacePower_appTop_coord (n : Type u) (S : Scheme.{u}) (p : ℕ)
+private theorem affineSpacePower_appTop_coord (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ)
     (i : n) :
-    (affineSpacePower n S p).appTop (AffineSpace.coord S i) = AffineSpace.coord S i ^ p :=
-  AffineSpace.homOfVector_appTop_coord _ _ _
+    (affineSpacePower n S p).appTop (AlgebraicGeometry.AffineSpace.coord S i) = AlgebraicGeometry.AffineSpace.coord S i ^ p :=
+  AlgebraicGeometry.AffineSpace.homOfVector_appTop_coord _ _ _
 
 /-- Raising the coordinates to their `p`-th powers, followed by the absolute Frobenius of the
 base acting on affine space, is the absolute Frobenius of affine space. -/
 private theorem affineSpacePower_comp_map_absoluteFrobenius
-    (n : Type u) (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) :
-    affineSpacePower n S p ≫ AffineSpace.map n (absoluteFrobenius S p hS) =
-      absoluteFrobenius (AffineSpace n S) p
-        (isInCharacteristic_of_hom (AffineSpace n S ↘ S) p hS) := by
-  apply AffineSpace.hom_ext
-  · rw [Category.assoc, AffineSpace.map_over, ← Category.assoc, affineSpacePower_over]
-    exact (absoluteFrobenius_naturality (AffineSpace n S ↘ S) p _ hS).symm
+    affineSpacePower n S p ≫ AlgebraicGeometry.AffineSpace.map n (absoluteFrobenius S p hS) =
+      absoluteFrobenius (AlgebraicGeometry.AffineSpace n S) p
+        (isInCharacteristic_of_hom (AlgebraicGeometry.AffineSpace n S ↘ S) p hS) := by
+  apply AlgebraicGeometry.AffineSpace.hom_ext
+  · rw [Category.assoc, AlgebraicGeometry.AffineSpace.map_over, ← Category.assoc, affineSpacePower_over]
+    exact (absoluteFrobenius_naturality (AlgebraicGeometry.AffineSpace n S ↘ S) p _ hS).symm
   · intro i
-    trans AffineSpace.coord S i ^ p
-    · rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AffineSpace.map_appTop_coord,
+    trans AlgebraicGeometry.AffineSpace.coord S i ^ p
+    · rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.AffineSpace.map_appTop_coord,
         affineSpacePower_appTop_coord]
-    · exact (absoluteFrobenius_app_apply (AffineSpace n S) p _ ⊤
-        (AffineSpace.coord S i)).symm
+    · exact (absoluteFrobenius_app_apply (AlgebraicGeometry.AffineSpace n S) p _ ⊤
+        (AlgebraicGeometry.AffineSpace.coord S i)).symm
 
 /-- Affine space is its own Frobenius twist: the square exhibiting affine space over the base
 twisted by the absolute Frobenius is a fibre square. -/
 private def affineSpaceFrobeniusTwistIso
-    (n : Type u) (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) :
-    AffineSpace n S ≅ ((frobeniusTwist S p hS).obj
-      (Over.mk (AffineSpace n S ↘ S))).left :=
-  (AffineSpace.isPullback_map (n := n) (absoluteFrobenius S p hS)).isoPullback
+    AlgebraicGeometry.AffineSpace n S ≅ ((frobeniusTwist S p hS).obj
+      (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S))).left :=
+  (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) (absoluteFrobenius S p hS)).isoPullback
 
 /-- The identification of affine space with its Frobenius twist is compatible with the first
 projection. -/
 private theorem affineSpaceFrobeniusTwistIso_hom_fst
-    (n : Type u) (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) :
     (affineSpaceFrobeniusTwistIso n S p hS).hom ≫
-      pullback.fst (AffineSpace n S ↘ S) (absoluteFrobenius S p hS) =
-      AffineSpace.map n (absoluteFrobenius S p hS) :=
-  (AffineSpace.isPullback_map (n := n) (absoluteFrobenius S p hS)).isoPullback_hom_fst
+      pullback.fst (AlgebraicGeometry.AffineSpace n S ↘ S) (absoluteFrobenius S p hS) =
+      AlgebraicGeometry.AffineSpace.map n (absoluteFrobenius S p hS) :=
+  (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) (absoluteFrobenius S p hS)).isoPullback_hom_fst
 
 /-- The identification of affine space with its Frobenius twist is compatible with the second
 projection. -/
 private theorem affineSpaceFrobeniusTwistIso_hom_snd
-    (n : Type u) (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) :
     (affineSpaceFrobeniusTwistIso n S p hS).hom ≫
-      pullback.snd (AffineSpace n S ↘ S) (absoluteFrobenius S p hS) =
-      (AffineSpace n S ↘ S) :=
-  (AffineSpace.isPullback_map (n := n) (absoluteFrobenius S p hS)).isoPullback_hom_snd
+      pullback.snd (AlgebraicGeometry.AffineSpace n S ↘ S) (absoluteFrobenius S p hS) =
+      (AlgebraicGeometry.AffineSpace n S ↘ S) :=
+  (AlgebraicGeometry.AffineSpace.isPullback_map (n := n) (absoluteFrobenius S p hS)).isoPullback_hom_snd
 
 /-- **The relative Frobenius of affine space raises the coordinates to their `p`-th powers.**
 Under the identification of affine space with its own Frobenius twist, the relative Frobenius is
 `affineSpacePower`. -/
 private theorem relativeFrobenius_affineSpace
-    (n : Type u) (S : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (n : Type u) (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS : IsInCharacteristic S p) :
-    (relativeFrobenius S p hS (Over.mk (AffineSpace n S ↘ S))).left =
+    (relativeFrobenius S p hS (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S))).left =
       affineSpacePower n S p ≫ (affineSpaceFrobeniusTwistIso n S p hS).hom := by
-  let g : Over.mk (AffineSpace n S ↘ S) ⟶
-      (frobeniusTwist S p hS).obj (Over.mk (AffineSpace n S ↘ S)) :=
+  let g : Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S) ⟶
+      (frobeniusTwist S p hS).obj (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S)) :=
     Over.homMk (affineSpacePower n S p ≫ (affineSpaceFrobeniusTwistIso n S p hS).hom)
-      (by change (_ ≫ _) ≫ pullback.snd (AffineSpace n S ↘ S)
-            (absoluteFrobenius S p hS) = (AffineSpace n S ↘ S)
+      (by change (_ ≫ _) ≫ pullback.snd (AlgebraicGeometry.AffineSpace n S ↘ S)
+            (absoluteFrobenius S p hS) = (AlgebraicGeometry.AffineSpace n S ↘ S)
           rw [Category.assoc, affineSpaceFrobeniusTwistIso_hom_snd, affineSpacePower_over])
-  have h := eq_relativeFrobenius S p hS (Over.mk (AffineSpace n S ↘ S)) g
-    (by change (_ ≫ _) ≫ pullback.fst (AffineSpace n S ↘ S)
-            (absoluteFrobenius S p hS) = absoluteFrobenius (AffineSpace n S) p _
+  have h := eq_relativeFrobenius S p hS (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S)) g
+    (by change (_ ≫ _) ≫ pullback.fst (AlgebraicGeometry.AffineSpace n S ↘ S)
+            (absoluteFrobenius S p hS) = absoluteFrobenius (AlgebraicGeometry.AffineSpace n S) p _
         rw [Category.assoc, affineSpaceFrobeniusTwistIso_hom_fst,
           affineSpacePower_comp_map_absoluteFrobenius])
-    (by change (_ ≫ _) ≫ pullback.snd (AffineSpace n S ↘ S)
-            (absoluteFrobenius S p hS) = (AffineSpace n S ↘ S)
+    (by change (_ ≫ _) ≫ pullback.snd (AlgebraicGeometry.AffineSpace n S ↘ S)
+            (absoluteFrobenius S p hS) = (AlgebraicGeometry.AffineSpace n S ↘ S)
         rw [Category.assoc, affineSpaceFrobeniusTwistIso_hom_snd, affineSpacePower_over])
   exact (congrArg Over.Hom.left h).symm
 
@@ -635,34 +637,34 @@ private theorem relativeFrobenius_affineSpace
 `MvPolynomial.expand p`. -/
 private theorem affineSpacePower_SpecIso_inv
     (n : Type u) (R : CommRingCat.{u}) (p : ℕ) :
-    (AffineSpace.SpecIso n R).inv ≫ affineSpacePower n (Spec R) p =
-      Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom) ≫
-        (AffineSpace.SpecIso n R).inv := by
-  apply AffineSpace.hom_ext
+    (AlgebraicGeometry.AffineSpace.SpecIso n R).inv ≫ affineSpacePower n (AlgebraicGeometry.Spec R) p =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom) ≫
+        (AlgebraicGeometry.AffineSpace.SpecIso n R).inv := by
+  apply AlgebraicGeometry.AffineSpace.hom_ext
   · rw [Category.assoc, affineSpacePower_over, Category.assoc,
-      AffineSpace.SpecIso_inv_over, ← Spec.map_comp]
+      AlgebraicGeometry.AffineSpace.SpecIso_inv_over, ← AlgebraicGeometry.Spec.map_comp]
     have h : CommRingCat.ofHom (MvPolynomial.C (σ := n) (R := R)) ≫
         CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom =
           CommRingCat.ofHom (MvPolynomial.C (σ := n) (R := R)) :=
       CommRingCat.hom_ext (RingHom.ext (MvPolynomial.expand_C p))
     rw [h]
   · intro i
-    rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.Hom.comp_appTop,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop,
       CommRingCat.comp_apply, affineSpacePower_appTop_coord, map_pow,
-      AffineSpace.SpecIso_inv_appTop_coord]
-    rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality,
+      AlgebraicGeometry.AffineSpace.SpecIso_inv_appTop_coord]
+    rw [← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
       CommRingCat.comp_apply, ConcreteCategory.hom_ofHom]
-    change _ = (Scheme.ΓSpecIso (.of (MvPolynomial n R))).inv
+    change _ = (AlgebraicGeometry.Scheme.ΓSpecIso (.of (MvPolynomial n R))).inv
       (MvPolynomial.expand p (MvPolynomial.X i))
     rw [MvPolynomial.expand_X, map_pow]
 
 /-- The square of `affineSpacePower_SpecIso_inv`, with the isomorphism in the other direction. -/
 private theorem affineSpacePower_SpecIso_hom
     (n : Type u) (R : CommRingCat.{u}) (p : ℕ) :
-    affineSpacePower n (Spec R) p ≫ (AffineSpace.SpecIso n R).hom =
-      (AffineSpace.SpecIso n R).hom ≫
-        Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom) := by
-  rw [← cancel_epi (AffineSpace.SpecIso n R).inv, ← Category.assoc,
+    affineSpacePower n (AlgebraicGeometry.Spec R) p ≫ (AlgebraicGeometry.AffineSpace.SpecIso n R).hom =
+      (AlgebraicGeometry.AffineSpace.SpecIso n R).hom ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom) := by
+  rw [← cancel_epi (AlgebraicGeometry.AffineSpace.SpecIso n R).inv, ← Category.assoc,
     affineSpacePower_SpecIso_inv]
   simp
 
@@ -670,10 +672,10 @@ private theorem affineSpacePower_SpecIso_hom
 admits a basis of `p ^ d` elements. -/
 private theorem hasFiniteBasis_affineSpacePower_Spec
     (n : Type u) [Fintype n] (R : CommRingCat.{u}) (p : ℕ) (hp : p ≠ 0) :
-    HasFiniteBasis (affineSpacePower n (Spec R) p).appTop.hom (p ^ Fintype.card n) := by
-  let e := AffineSpace.SpecIso n R
+    HasFiniteBasis (affineSpacePower n (AlgebraicGeometry.Spec R) p).appTop.hom (p ^ Fintype.card n) := by
+  let e := AlgebraicGeometry.AffineSpace.SpecIso n R
   exact hasFiniteBasis_appTop_of_iso _
-    (Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom))
     e e (affineSpacePower_SpecIso_hom n R p) _
     (hasFiniteBasis_spec_appTop _ _ (hasFiniteBasis_expand n R p hp))
 
@@ -681,15 +683,15 @@ private theorem hasFiniteBasis_affineSpacePower_Spec
 composition of `α_p`-covers. -/
 private theorem isAlphaPCoverComposite_affineSpacePower_Spec
     (n : Type u) [Finite n] (R : CommRingCat.{u}) (p : ℕ) (hp : (p : R) = 0) :
-    IsAlphaPCoverComposite p (affineSpacePower n (Spec R) p) := by
-  let e := AffineSpace.SpecIso n R
+    IsAlphaPCoverComposite p (affineSpacePower n (AlgebraicGeometry.Spec R) p) := by
+  let e := AlgebraicGeometry.AffineSpace.SpecIso n R
   exact isAlphaPCoverComposite_of_iso p _
-    (Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (MvPolynomial.expand (σ := n) (R := R) p).toRingHom))
     e e (affineSpacePower_SpecIso_hom n R p) (isAlphaPCoverComposite_spec_expand n R p hp)
 
 /-- The relative Frobenius is surjective: it is a universal homeomorphism. -/
 theorem relativeFrobenius_surjective
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
     (X : Over S) : Function.Surjective (relativeFrobenius S p hS X).left :=
   ((relativeFrobenius_universalHomeomorphism S p hS X).universally_isHomeomorph
     _ _ _ IsPullback.of_id_snd).surjective
@@ -725,11 +727,11 @@ theorem HasFiniteBasis.of_isPushout
 /-- Having a basis of finite rank on global sections descends along a fibre square of affine
 schemes. -/
 theorem HasFiniteBasis.of_isPullback_appTop
-    {P X Y Z : Scheme.{u}} [IsAffine X] [IsAffine Y] [IsAffine Z]
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine Z]
     {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback a b f g) (n : ℕ) (hf : HasFiniteBasis f.appTop.hom n) :
     HasFiniteBasis b.appTop.hom n :=
-  HasFiniteBasis.of_isPushout (isPushout_appTop_of_isPullback h) n hf
+  HasFiniteBasis.of_isPushout (AlgebraicGeometry.isPushout_appTop_of_isPullback h) n hf
 
 open Polynomial in
 /-- Base changing `R[z]/(z ^ p - c)` along `R ⟶ T` gives `T[z]/(z ^ p - c)`. -/
@@ -749,22 +751,22 @@ theorem isAlphaPCover_spec_tensor_adjoinRoot
     (R T : Type u) [CommRing R] [CommRing T] [Algebra R T]
     (p : ℕ) (hp : (p : R) = 0) (c : R) :
     IsAlphaPCover p
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap T (T ⊗[R] AdjoinRoot (Polynomial.X ^ p - Polynomial.C c))))) := by
   let e := tensorAdjoinRootXPowSubCEquiv R T p c
   refine ⟨T, inferInstance, ?_, algebraMap R T c, Iso.refl _,
-    Scheme.Spec.mapIso e.symm.toRingEquiv.toCommRingCatIso.op, ?_⟩
+    AlgebraicGeometry.Scheme.Spec.mapIso e.symm.toRingEquiv.toCommRingCatIso.op, ?_⟩
   · simpa using congrArg (algebraMap R T) hp
-  · change Spec.map _ ≫ 𝟙 _ = Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap T (AdjoinRoot _)))
-    rw [Category.comp_id, ← Spec.map_comp]
+  · change AlgebraicGeometry.Spec.map _ ≫ 𝟙 _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.symm.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap T (AdjoinRoot _)))
+    rw [Category.comp_id, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     exact CommRingCat.hom_ext (RingHom.ext (fun t => (e.symm.commutes t).symm))
 
 /-- **An `α_p`-cover stays an `α_p`-cover under base change**, when the base of the base change is
 affine. -/
 theorem IsAlphaPCover.of_isPullback
-    {P X Y Z : Scheme.{u}} [IsAffine Y]
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback a b f g) (p : ℕ) (hf : IsAlphaPCover p f) :
     IsAlphaPCover p b := by
@@ -772,19 +774,19 @@ theorem IsAlphaPCover.of_isPullback
   let T := Γ(Y, ⊤)
   let eY := Y.isoSpec
   let k := eY.inv ≫ g ≫ eZ.hom
-  let φ := (Scheme.Spec.preimage k).unop
-  have hk : Spec.map φ = k := Scheme.Spec.map_preimage k
+  let φ := (AlgebraicGeometry.Scheme.Spec.preimage k).unop
+  have hk : AlgebraicGeometry.Spec.map φ = k := AlgebraicGeometry.Scheme.Spec.map_preimage k
   let _ := φ.hom.toAlgebra
   let A := AdjoinRoot (Polynomial.X ^ p - Polynomial.C c)
   have h' : IsPullback (a ≫ eX.hom) (b ≫ eY.hom)
-      (alphaPCoverMap p R c) (Spec.map φ) := by
+      (alphaPCoverMap p R c) (AlgebraicGeometry.Spec.map φ) := by
     apply h.of_iso (Iso.refl _) eX eY eZ
     · simp only [Iso.refl_hom, Category.id_comp]
     · simp only [Iso.refl_hom, Category.id_comp]
     · exact he
     · rw [hk]
       simp [k]
-  let ht := isPullback_SpecMap_of_isPushout _ _ _ _
+  let ht := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct R T A)
   let e := h'.flip.isoIsPullback _ _ ht
   exact isAlphaPCover_of_iso p b _ e eY (by
@@ -794,7 +796,7 @@ theorem IsAlphaPCover.of_isPullback
 /-- **A composition of `α_p`-covers stays one under base change**, when the base of the base
 change is affine: each stage is base changed in turn, and the intermediate schemes stay affine. -/
 theorem IsAlphaPCoverComposite.of_isPullback
-    {P X Y Z : Scheme.{u}} [IsAffine Y]
+    {P X Y Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Y]
     {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
     (h : IsPullback a b f g) (p : ℕ)
     (hf : IsAlphaPCoverComposite p f) :
@@ -813,7 +815,7 @@ theorem IsAlphaPCoverComposite.of_isPullback
       · exact htfst.symm
     have hb : IsAlphaPCoverComposite p (pullback.snd f₂ g) :=
       ih (IsPullback.of_hasPullback f₂ g)
-    have : IsAffine (pullback f₂ g) := isAffine_source_of_isAlphaPCoverComposite p hb
+    have : AlgebraicGeometry.IsAffine (pullback f₂ g) := isAffine_source_of_isAlphaPCoverComposite p hb
     have hc := IsAlphaPCoverComposite.comp
       (IsAlphaPCover.of_isPullback ht p hf₁) hb
     rwa [htsnd] at hc
@@ -825,11 +827,11 @@ Frobenius of an étale morphism is an isomorphism, so the square expressing natu
 absolute Frobenius is cartesian. -/
 @[sga "4½ Fonctions_L 3.4", sga "4½ Rapport 1.2" "special case"]
 theorem isPullback_absoluteFrobenius_of_etale
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] (p : ℕ) [Fact p.Prime]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Etale f] (p : ℕ) [Fact p.Prime]
     (hY : IsInCharacteristic Y p) :
     IsPullback (absoluteFrobenius X p (isInCharacteristic_of_hom f p hY)) f
       f (absoluteFrobenius Y p hY) := by
-  have : Etale (Over.mk f).hom := ‹Etale f›
+  have : AlgebraicGeometry.Etale (Over.mk f).hom := ‹AlgebraicGeometry.Etale f›
   have : IsIso (relativeFrobenius Y p hY (Over.mk f)).left :=
     (Over.forget Y).map_isIso (relativeFrobenius Y p hY (Over.mk f))
   exact IsPullback.of_iso_pullback
@@ -841,7 +843,7 @@ theorem isPullback_absoluteFrobenius_of_etale
 /-- Frobenius twisting is a base change, so it carries a morphism of `S`-schemes to a fibre
 square over that morphism. -/
 theorem isPullback_frobeniusTwist_map
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
     {X Y : Over S} (f : X ⟶ Y) :
     IsPullback ((frobeniusTwist S p hS).map f).left
       (pullback.fst X.hom (absoluteFrobenius S p hS))
@@ -860,8 +862,8 @@ theorem isPullback_frobeniusTwist_map
 square the source's proof of [Stacks, Tag 07QB] observes: for `f : X ⟶ Y` étale over `S`, the
 relative Frobenius of `X` is the base change of the relative Frobenius of `Y` along `f`. -/
 theorem isPullback_relativeFrobenius_of_etale
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
-    {X Y : Over S} (f : X ⟶ Y) [Etale f.left] :
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
+    {X Y : Over S} (f : X ⟶ Y) [AlgebraicGeometry.Etale f.left] :
     IsPullback (relativeFrobenius S p hS X).left f.left
       ((frobeniusTwist S p hS).map f).left (relativeFrobenius S p hS Y).left := by
   apply IsPullback.of_right (t := (isPullback_frobeniusTwist_map S p hS f).flip)
@@ -873,7 +875,7 @@ theorem isPullback_relativeFrobenius_of_etale
 /-- For an étale base `V ⟶ S`, the Frobenius twist over `V` agrees with the Frobenius twist over
 `S` of the composed structure morphism. -/
 private def frobeniusTwistBaseIso
-    {V S : Scheme.{u}} (g : V ⟶ S) [Etale g]
+    {V S : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ S) [AlgebraicGeometry.Etale g]
     (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over V) :
     ((frobeniusTwist V p (isInCharacteristic_of_hom g p hS)).obj X).left ≅
       ((frobeniusTwist S p hS).obj (Over.mk (X.hom ≫ g))).left :=
@@ -884,7 +886,7 @@ private def frobeniusTwistBaseIso
 /-- That identification carries the relative Frobenius over `V` to the relative Frobenius
 over `S`. -/
 private theorem relativeFrobenius_comp_frobeniusTwistBaseIso
-    {V S : Scheme.{u}} (g : V ⟶ S) [Etale g]
+    {V S : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ S) [AlgebraicGeometry.Etale g]
     (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over V) :
     (relativeFrobenius V p (isInCharacteristic_of_hom g p hS) X).left ≫
       (frobeniusTwistBaseIso g p hS X).hom =
@@ -910,33 +912,33 @@ private theorem relativeFrobenius_comp_frobeniusTwistBaseIso
 
 /-- Raising the coordinates to their `p`-th powers commutes with change of base. -/
 private theorem affineSpacePower_naturality
-    (n : Type u) {V S : Scheme.{u}} (g : V ⟶ S) (p : ℕ) :
-    affineSpacePower n V p ≫ AffineSpace.map n g =
-      AffineSpace.map n g ≫ affineSpacePower n S p := by
-  apply AffineSpace.hom_ext
-  · simp only [Category.assoc, AffineSpace.map_over, affineSpacePower_over]
+    (n : Type u) {V S : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ S) (p : ℕ) :
+    affineSpacePower n V p ≫ AlgebraicGeometry.AffineSpace.map n g =
+      AlgebraicGeometry.AffineSpace.map n g ≫ affineSpacePower n S p := by
+  apply AlgebraicGeometry.AffineSpace.hom_ext
+  · simp only [Category.assoc, AlgebraicGeometry.AffineSpace.map_over, affineSpacePower_over]
     rw [← Category.assoc, affineSpacePower_over]
   · intro i
-    rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply, Scheme.Hom.comp_appTop,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_appTop,
       CommRingCat.comp_apply]
-    simp only [AffineSpace.map_appTop_coord, affineSpacePower_appTop_coord, map_pow]
+    simp only [AlgebraicGeometry.AffineSpace.map_appTop_coord, affineSpacePower_appTop_coord, map_pow]
 
 /-- The Frobenius twist of an affine scheme over an affine base is affine. -/
 private theorem isAffine_frobeniusTwist_left
-    (S : Scheme.{u}) [IsAffine S] (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
-    (X : Over S) [IsAffine X.left] : IsAffine ((frobeniusTwist S p hS).obj X).left := by
-  change IsAffine (pullback X.hom (absoluteFrobenius S p hS))
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
+    (X : Over S) [AlgebraicGeometry.IsAffine X.left] : AlgebraicGeometry.IsAffine ((frobeniusTwist S p hS).obj X).left := by
+  change AlgebraicGeometry.IsAffine (pullback X.hom (absoluteFrobenius S p hS))
   infer_instance
 
 /-- **The relative Frobenius of affine `d`-space over an affine base is a composition of `d`
 `α_p`-covers, with a basis of `p ^ d` elements.** -/
 private theorem relativeFrobenius_affineSpace_affine
-    (n : Type u) [Fintype n] (S : Scheme.{u}) [IsAffine S]
+    (n : Type u) [Fintype n] (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
     (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) :
     IsAlphaPCoverComposite p
-      (relativeFrobenius S p hS (Over.mk (AffineSpace n S ↘ S))).left ∧
+      (relativeFrobenius S p hS (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S))).left ∧
     HasFiniteBasis (relativeFrobenius S p hS
-      (Over.mk (AffineSpace n S ↘ S))).left.appTop.hom (p ^ Fintype.card n) := by
+      (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S))).left.appTop.hom (p ^ Fintype.card n) := by
   let e := affineSpaceMapIso (n := n) S.isoSpec
   have hc := affineSpacePower_naturality n S.isoSpec.hom p
   have hp : (p : Γ(S, ⊤)) = 0 := hS
@@ -955,17 +957,17 @@ private theorem relativeFrobenius_affineSpace_affine
 /-- **The relative Frobenius of a scheme étale over affine `d`-space.**  Descending the previous
 statement along the fibre square of the étale chart. -/
 private theorem relativeFrobenius_of_affine_etale_chart
-    (S : Scheme.{u}) [IsAffine S] (p : ℕ) [Fact p.Prime]
-    (hS : IsInCharacteristic S p) (X : Over S) [IsAffine X.left]
+    (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] (p : ℕ) [Fact p.Prime]
+    (hS : IsInCharacteristic S p) (X : Over S) [AlgebraicGeometry.IsAffine X.left]
     (n : Type u) [Fintype n]
-    (π : X ⟶ Over.mk (AffineSpace n S ↘ S)) [Etale π.left] :
+    (π : X ⟶ Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S)) [AlgebraicGeometry.Etale π.left] :
     IsAlphaPCoverComposite p (relativeFrobenius S p hS X).left ∧
     HasFiniteBasis (relativeFrobenius S p hS X).left.appTop.hom
       (p ^ Fintype.card n) := by
-  have : IsAffine (Over.mk (AffineSpace n S ↘ S)).left :=
-    inferInstanceAs (IsAffine (AffineSpace n S))
+  have : AlgebraicGeometry.IsAffine (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S)).left :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.AffineSpace n S))
   have := isAffine_frobeniusTwist_left S p hS X
-  have := isAffine_frobeniusTwist_left S p hS (Over.mk (AffineSpace n S ↘ S))
+  have := isAffine_frobeniusTwist_left S p hS (Over.mk (AlgebraicGeometry.AffineSpace n S ↘ S))
   have h := (isPullback_relativeFrobenius_of_etale S p hS π).flip
   obtain ⟨hc, hb⟩ := relativeFrobenius_affineSpace_affine n S p hS
   exact ⟨IsAlphaPCoverComposite.of_isPullback h p hc,
@@ -975,24 +977,24 @@ private theorem relativeFrobenius_of_affine_etale_chart
 dimension `d` is a composition of `α_p`-covers with a basis of `p ^ d` elements.**  This is the
 local statement from which both conclusions of [Stacks, Tag 07QB] follow. -/
 theorem exists_affine_relativeFrobenius_restriction
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
-    (X : Over S) (d : ℕ) [SmoothOfRelativeDimension d X.hom]
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
+    (X : Over S) (d : ℕ) [AlgebraicGeometry.SmoothOfRelativeDimension d X.hom]
     (x : ((frobeniusTwist S p hS).obj X).left) :
     ∃ W : ((frobeniusTwist S p hS).obj X).left.Opens,
-      IsAffineOpen W ∧ x ∈ W ∧
+      AlgebraicGeometry.IsAffineOpen W ∧ x ∈ W ∧
       IsAlphaPCoverComposite p ((relativeFrobenius S p hS X).left ∣_ W) ∧
       HasFiniteBasis ((relativeFrobenius S p hS X).left ∣_ W).appTop.hom (p ^ d) := by
   obtain ⟨x', hx'⟩ := relativeFrobenius_surjective S p hS X x
   obtain ⟨V, hV, U, hU, hxU, hUV, π, hπ, hcomm⟩ :=
     exists_etale_affineSpace_chart X.hom d x'
-  have : IsAffine V.toScheme := hV
-  have : IsAffine U.toScheme := hU
-  have : Etale π := hπ
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.Etale π := hπ
   let X₀ : Over V.toScheme := Over.mk (X.hom.resLE V U hUV)
-  let π₀ : X₀ ⟶ Over.mk (AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) :=
+  let π₀ : X₀ ⟶ Over.mk (AlgebraicGeometry.AffineSpace (ULift.{u} (Fin d)) V.toScheme ↘ V.toScheme) :=
     Over.homMk π hcomm
-  have : Etale π₀.left := hπ
-  have : IsAffine X₀.left := hU
+  have : AlgebraicGeometry.Etale π₀.left := hπ
+  have : AlgebraicGeometry.IsAffine X₀.left := hU
   obtain ⟨hc, hb⟩ := relativeFrobenius_of_affine_etale_chart V.toScheme p
     (isInCharacteristic_of_hom V.ι p hS) X₀ (ULift.{u} (Fin d)) π₀
   let X₁ : Over S := Over.mk (X₀.hom ≫ V.ι)
@@ -1006,15 +1008,15 @@ theorem exists_affine_relativeFrobenius_restriction
       (relativeFrobenius V.toScheme p (isInCharacteristic_of_hom V.ι p hS) X₀).left
       (Iso.refl _) e.symm (by rw [← he]; simp [e]) _
     simpa using hb
-  have : IsAffine ((frobeniusTwist S p hS).obj X₁).left := by
+  have : AlgebraicGeometry.IsAffine ((frobeniusTwist S p hS).obj X₁).left := by
     have := isAffine_frobeniusTwist_left V.toScheme p (isInCharacteristic_of_hom V.ι p hS) X₀
-    exact IsAffine.of_isIso e.inv
+    exact AlgebraicGeometry.IsAffine.of_isIso e.inv
   let i : X₁ ⟶ X := Over.homMk U.ι (by simp [X₁, X₀])
-  have : IsOpenImmersion i.left := inferInstanceAs (IsOpenImmersion U.ι)
+  have : AlgebraicGeometry.IsOpenImmersion i.left := inferInstanceAs (AlgebraicGeometry.IsOpenImmersion U.ι)
   let j := ((frobeniusTwist S p hS).map i).left
-  have : IsOpenImmersion j :=
+  have : AlgebraicGeometry.IsOpenImmersion j :=
     MorphismProperty.of_isPullback (isPullback_frobeniusTwist_map S p hS i).flip
-      (inferInstanceAs (IsOpenImmersion i.left))
+      (inferInstanceAs (AlgebraicGeometry.IsOpenImmersion i.left))
   have hi := isPullback_relativeFrobenius_of_etale S p hS i
   let W := j.opensRange
   let eY := j.isoOpensRange
@@ -1023,14 +1025,14 @@ theorem exists_affine_relativeFrobenius_restriction
     apply hi.of_iso (Iso.refl _) eY (Iso.refl _) (Iso.refl _) <;>
       simp only [Iso.refl_hom, Category.id_comp, Category.comp_id]
     exact j.isoOpensRange_hom_ι.symm
-  let hr := isPullback_morphismRestrict (relativeFrobenius S p hS X).left W
+  let hr := AlgebraicGeometry.isPullback_morphismRestrict (relativeFrobenius S p hS X).left W
   let eX := hr.isoIsPullback _ _ hsq
   have hcompat : ((relativeFrobenius S p hS X).left ∣_ W) ≫ eY.inv =
       eX.hom ≫ (relativeFrobenius S p hS X₁).left := by
     rw [← cancel_mono eY.hom]
     simpa only [Category.assoc, Iso.inv_hom_id, Category.comp_id] using
       (hr.isoIsPullback_hom_fst _ _ hsq).symm
-  refine ⟨W, isAffineOpen_opensRange j, ?_,
+  refine ⟨W, AlgebraicGeometry.isAffineOpen_opensRange j, ?_,
     isAlphaPCoverComposite_of_iso p _ _ eX eY.symm hcompat hcov,
     hasFiniteBasis_appTop_of_iso _ _ eX eY.symm hcompat _ hbas⟩
   change x ∈ Set.range j
@@ -1041,14 +1043,14 @@ theorem exists_affine_relativeFrobenius_restriction
 /-- A basis of the sections over the whole of a restriction is a basis of the sections over the
 open set it restricts to. -/
 theorem hasFiniteBasis_app_of_morphismRestrict
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (n : ℕ)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (n : ℕ)
     (h : HasFiniteBasis (f ∣_ U).appTop.hom n) : HasFiniteBasis (f.app U).hom n := by
   apply hasFiniteBasis_of_iso _ _ U.topIso.symm.commRingCatIsoToRingEquiv
     (f ⁻¹ᵁ U).topIso.symm.commRingCatIsoToRingEquiv ?_ n h
   apply CommRingCat.hom_ext_iff.mp
   change f.app U ≫ (f ⁻¹ᵁ U).topIso.inv = U.topIso.inv ≫ (f ∣_ U).appTop
-  rw [← Scheme.Hom.resLE_eq_morphismRestrict]
-  simp only [Scheme.Hom.appTop, Scheme.Hom.resLE_app_top, Scheme.Hom.appLE_eq_app]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]
+  simp only [AlgebraicGeometry.Scheme.Hom.appTop, AlgebraicGeometry.Scheme.Hom.resLE_app_top, AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   rw [← Category.assoc, Iso.inv_hom_id, Category.id_comp]
 
 /-! ### The two conclusions of Tag 07QB -/
@@ -1060,10 +1062,10 @@ sentence of [Stacks, Tag 07QB], over an arbitrary base in characteristic `p`; th
 registered in the source's own setting, in
 `StacksFrontier/AlgebraicGeometry/Crystalline/AlphaPCoverFrobeniusTwistSituation.lean`. -/
 theorem isIteratedAlphaPCover_relativeFrobenius
-    (S₀ : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (S₀ : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS₀ : IsInCharacteristic S₀ p)
     (X : Over S₀) (d : ℕ)
-    [SmoothOfRelativeDimension d X.hom] :
+    [AlgebraicGeometry.SmoothOfRelativeDimension d X.hom] :
     IsIteratedAlphaPCover p (relativeFrobenius S₀ p hS₀ X).left := by
   refine ⟨isInCharacteristic_of_hom ((frobeniusTwist S₀ p hS₀).obj X).hom p hS₀, ?_⟩
   intro x
@@ -1075,10 +1077,10 @@ scheme in characteristic `p` and let `X` be an `S₀`-scheme smooth of relative 
 Then `F_{X/S₀} : X ⟶ X^{(1)}` has constant degree `p ^ d`.  This is the degree half of the first
 sentence of [Stacks, Tag 07QB], over an arbitrary base in characteristic `p`. -/
 theorem hasConstantDegree_relativeFrobenius
-    (S₀ : Scheme.{u}) (p : ℕ) [Fact p.Prime]
+    (S₀ : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hS₀ : IsInCharacteristic S₀ p)
     (X : Over S₀) (d : ℕ)
-    [SmoothOfRelativeDimension d X.hom] :
+    [AlgebraicGeometry.SmoothOfRelativeDimension d X.hom] :
     HasConstantDegree (relativeFrobenius S₀ p hS₀ X).left (p ^ d) := by
   intro x
   obtain ⟨W, hW, hx, _, hb⟩ := exists_affine_relativeFrobenius_restriction S₀ p hS₀ X d x
@@ -1091,3 +1093,4 @@ theorem hasConstantDegree_relativeFrobenius
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -49,6 +49,7 @@ subsingleton.
 @[expose] public section
 
 
+namespace Stacks
 universe u
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -80,3 +81,4 @@ theorem singletonPresheaf_uniqueUpToUniqueIso (X : TopCat)
   ⟨⟨hF.uniqueUpToIso (singletonPresheaf_isTerminal X)⟩,
     ⟨fun α β => Iso.ext ((singletonPresheaf_isTerminal X).hom_ext α.hom β.hom)⟩⟩
 
+end Stacks

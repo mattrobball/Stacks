@@ -53,8 +53,8 @@ definitionally equal.
 * [Stacks Project, Tag 0D2W](https://stacks.math.columbia.edu/tag/0D2W)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
@@ -114,67 +114,67 @@ end Stacks.SheafOfModules.Invertible
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- Multiplication by a global section `s` of `𝓜`: the map `𝓕 ⟶ 𝓕 ⊗ 𝓜`, `f ↦ f ⊗ s`. -/
-noncomputable def sectionMul (X : AlgebraicSpaces B S hS) (F M : Modules.{u, u} B S hS X.obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.sectionMul (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (F M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj
     X.property)
     (s : M.sections) :
     F ⟶ ((Stacks.SheafOfModules.Tensor.sheafTensor
-        (smallEtaleRingedSite B S hS X.obj X.property).O).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj
       F).obj M :=
   (@Stacks.SheafOfModules.Invertible.tensorProductRightUnitor.{u, u + 1, u}
-    (smallEtaleRingedSite B S hS X.obj X.property).C _
-        (smallEtaleRingedSite B S hS X.obj X.property).J
-    (structurePresheaf B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C _
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).J
+    (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O).property
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property
     _ _ F).inv ≫
   ((Stacks.SheafOfModules.Tensor.sheafTensor
-      (smallEtaleRingedSite B S hS X.obj X.property).O).obj F).map
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj F).map
     (M.unitHomEquiv.symm s)
 
 /-- **Multiplication by a section is natural in the module.** -/
-theorem sectionMul_naturality (X : AlgebraicSpaces B S
-    hS) {F F' : Modules.{u, u} B S hS X.obj X.property}
-    (a : F ⟶ F') (M : Modules.{u, u} B S hS X.obj X.property) (s : M.sections) :
-    a ≫ sectionMul X F' M s =
-      sectionMul X F M s ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.sectionMul_naturality (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S
+    hS) {F F' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property}
+    (a : F ⟶ F') (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) (s : M.sections) :
+    a ≫ Stacks.AlgebraicGeometry.Space.sectionMul X F' M s =
+      Stacks.AlgebraicGeometry.Space.sectionMul X F M s ≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
-            (smallEtaleRingedSite B S hS X.obj X.property).O).map
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).map
           a).app M :=
   @Stacks.SheafOfModules.Invertible.tensorProductRightUnitor_inv_comp_map_naturality
-    (smallEtaleRingedSite B S hS X.obj X.property).C _ (smallEtaleRingedSite B S hS X.obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).C _ (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj
         X.property).J
-    (structurePresheaf B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O).property
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property
     _ _ _ _ _ a (M.unitHomEquiv.symm s)
 
 /-- **The étale pullback of `𝓕 ⊗ φ` is invertible once that of `φ` is.**  The étale pullback is
 restriction along the postcomposition functor of small étale sites, which commutes with the
 tensor product of sheaves of modules naturally in both variables
 (`Stacks.SheafOfModules.TensorPower.whiskerTensorSheafIso_naturality_right`). -/
-theorem isIso_etaleModulePullback_map_tensorObjMap {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X)
-    (hg : IsEtale B S hS g.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    {G G' : Modules.{u, u} B S hS X.obj X.property} (φ : G ⟶ G')
-    (hφ : IsIso ((etaleModulePullback B S hS g hg).map φ)) :
-    IsIso ((etaleModulePullback B S hS g hg).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_etaleModulePullback_map_tensorObjMap {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : Y ⟶ X)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) (F : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    {G G' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : G ⟶ G')
+    (hφ : IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map φ)) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map
       (((Stacks.SheafOfModules.Tensor.sheafTensor
-          (smallEtaleRingedSite B S hS X.obj X.property).O).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).obj
         F).map φ)) := by
   have h := Stacks.SheafOfModules.TensorPower.whiskerTensorSheafIso_naturality_right
-    (J' := SmallEtale.topology B S hS Y.obj) (J := SmallEtale.topology B S hS X.obj)
-    (structurePresheaf B S hS X.obj)
+    (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+    (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
     (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O).property
-    (smallEtalePostcomp B S hS g hg) F φ
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg) F φ
   have hφ' : IsIso ((Stacks.SheafOfModules.TensorPower.whiskerRestriction
-      (J' := SmallEtale.topology B S hS Y.obj) (J := SmallEtale.topology B S hS X.obj)
-      (structurePresheaf B S hS X.obj)
+      (J' := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS Y.obj) (J := Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj)
+      (Stacks.AlgebraicGeometry.Space.structurePresheaf B S hS X.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X.obj X.property).O).property
-      (smallEtalePostcomp B S hS g hg)).map φ) := hφ
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS X.obj X.property).O).property
+      (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS g hg)).map φ) := hφ
   have h2 := (congrArg IsIso h).mpr
     (@IsIso.comp_isIso _ _ _ _ _ _ _ (Iso.isIso_hom _)
       (@IsIso.comp_isIso _ _ _ _ _ _ _
@@ -193,16 +193,16 @@ theorem isIso_etaleModulePullback_map_tensorObjMap {X Y : AlgebraicSpaces B S hS
 morphism `g : Y ⟶ X` whose image lies in the generating locus of the global section `s` of the
 invertible `𝒪_X`-module `𝓜`, the étale pullback of multiplication by `s`, `𝓕 ⟶ 𝓕 ⊗ 𝓜`, is an
 isomorphism for every `𝒪_X`-module `𝓕`. -/
-theorem isIso_etaleModulePullback_map_sectionMul {X Y : AlgebraicSpaces B S hS} (g : Y ⟶ X)
-    (hg : IsEtale B S hS g.hom) (F M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : IsInvertibleModule X M) (s : M.sections)
-    (hrange : Set.range (pointsMap B S hS Y.obj g.hom) ⊆ sectionGeneratingLocus B S hS M s) :
-    IsIso ((etaleModulePullback B S hS g hg).map (sectionMul X F M s)) := by
-  have h₁ := isIso_modulePullback_map_of_range_subset_sectionGeneratingLocus g hg M hM s hrange
-  have h₂ : IsIso ((etaleModulePullback B S hS g hg).map (M.unitHomEquiv.symm s)) :=
-    (NatIso.isIso_map_iff (modulePullbackIsoEtaleModulePullback B S hS g hg) _).1 h₁
-  have h₃ := isIso_etaleModulePullback_map_tensorObjMap g hg F _ h₂
-  exact (congrArg IsIso ((etaleModulePullback B S hS g hg).map_comp _ _)).mpr
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_etaleModulePullback_map_sectionMul {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (g : Y ⟶ X)
+    (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom) (F M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (hM : Stacks.AlgebraicGeometry.Space.IsInvertibleModule X M) (s : M.sections)
+    (hrange : Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y.obj g.hom) ⊆ Stacks.AlgebraicGeometry.Space.sectionGeneratingLocus B S hS M s) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map (Stacks.AlgebraicGeometry.Space.sectionMul X F M s)) := by
+  have h₁ := Stacks.AlgebraicGeometry.Space.isIso_modulePullback_map_of_range_subset_sectionGeneratingLocus g hg M hM s hrange
+  have h₂ : IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map (M.unitHomEquiv.symm s)) :=
+    (NatIso.isIso_map_iff (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS g hg) _).1 h₁
+  have h₃ := Stacks.AlgebraicGeometry.Space.isIso_etaleModulePullback_map_tensorObjMap g hg F _ h₂
+  exact (congrArg IsIso ((Stacks.AlgebraicGeometry.Space.etaleModulePullback B S hS g hg).map_comp _ _)).mpr
     (@IsIso.comp_isIso _ _ _ _ _ _ _ (@Functor.map_isIso _ _ _ _ _ _ _ _ (Iso.isIso_inv _)) h₃)
 
 end AlgebraicGeometry.Space

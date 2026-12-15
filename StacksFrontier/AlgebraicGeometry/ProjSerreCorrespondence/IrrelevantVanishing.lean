@@ -55,7 +55,7 @@ it produces pushes the total degree up to a multiple of `d` with a large quotien
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (ModuleFiber IsModuleFraction locallyModuleFraction moduleSections associatedModuleSheaf)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality
 

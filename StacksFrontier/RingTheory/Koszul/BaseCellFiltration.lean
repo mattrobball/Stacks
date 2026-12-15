@@ -84,9 +84,10 @@ appears in a goal that already carries the instance.
 * [Stacks Project, Tag 0622](https://stacks.math.columbia.edu/tag/0622), the Koszul algebra.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped DirectSum ExteriorAlgebra
+open scoped _root_.DirectSum _root_.ExteriorAlgebra
 
 universe u v
 
@@ -353,7 +354,7 @@ def gradedCellDataBaseModule : GradedCellData (baseModule φ) := by
   refine gradedCellDataOfCellCoords (I := exteriorCellIndex.{u} r) (fun m _ => (m : ℤ)) (r + 1)
     (exteriorCellCoords R r) ?_ (baseModule_mem_grading_iff φ) (baseModule_coords_eq_zero φ) ?_ ?_
   · intro a x m
-    rw [op_smul_eq_smul (s := a) (by simp), op_smul_eq_smul_directSum (s := a) (by simp)]
+    rw [Stacks.DifferentialGradedModule.op_smul_eq_smul (s := a) (by simp), op_smul_eq_smul_directSum (s := a) (by simp)]
     exact (congrArg (fun y : ⨁ (m : ℕ), ⨁ (_ : exteriorCellIndex.{u} r m), R => y m)
       (map_smul (exteriorCellCoords R r) a x)).trans (DFinsupp.smul_apply _ _ _)
   · intro k x hx m hm
@@ -393,3 +394,4 @@ end Orthogonality
 end Koszul
 
 end
+end Stacks

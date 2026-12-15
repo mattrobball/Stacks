@@ -137,8 +137,8 @@ base gives the comparison attached to that affine open, applied to the restricti
 private theorem resLE_glueIso_hom_app (D E : TwistData A) (U : S.Opens) (hU : IsAffineOpen U)
     (n : ℤ) {V W : (relativeProj A).scheme.Opens} (hWV : W ≤ V)
     (hWU : W ≤ (relativeProj A).toBase ⁻¹ᵁ U) (x : (D.algebra.piece n).val.obj (op V)) :
-    (E.algebra.piece n).val.resLE hWV ((glueIso D E n).hom.val.app (op V) x) =
-      (cmp D E U hU n).app W hWU ((D.algebra.piece n).val.resLE hWV x) :=
+    (PresheafOfModules.resLE (E.algebra.piece n).val hWV ((glueIso D E n).hom.val.app (op V) x)) =
+      (cmp D E U hU n).app W hWU ((PresheafOfModules.resLE (D.algebra.piece n).val hWV x)) :=
   (PresheafOfModules.app_resLE (glueIso D E n).hom.val hWV x).symm.trans
     (glueIso_hom_app_of_le D E U hU n W hWU _)
 
@@ -186,7 +186,7 @@ public theorem glueIso_psi (D E : TwistData A) (k : ℕ) :
   refine Eq.trans (congrArg ((cmp D E (m.val.val : S.Opens) m.val.property (k : ℤ)).app _ le_rfl)
     (PresheafOfModules.app_resLE (D.ψ k).val m.property s).symm) ?_
   refine Eq.trans (cmp_psi D E (m.val.val : S.Opens) m.val.property k
-    ((A.piece (k : ℤ)).val.resLE m.property s)) ?_
+    ((PresheafOfModules.resLE (A.piece (k : ℤ)).val m.property s))) ?_
   exact PresheafOfModules.app_resLE (E.ψ k).val m.property s
 
 /-! ### The isomorphism of graded algebras -/

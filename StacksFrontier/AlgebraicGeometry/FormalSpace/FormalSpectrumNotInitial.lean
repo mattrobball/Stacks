@@ -30,15 +30,17 @@ valuation ring.
   morphism from `Spf A` is initial.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A]
 
 /-- The formal spectrum of a topological ring over `S` having a proper weak ideal of definition
@@ -50,15 +52,15 @@ theorem not_isInitial_formalSpectrum (D : QuotientSystem B S hS A)
   intro h
   have hstage : IsInitial ((formalSpectrumDiagram D).obj (OrderDual.toDual J)) :=
     IsInitial.ofStrict (formalSpectrumInclusion D (OrderDual.toDual J)) h
-  let φ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+  let φ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj (D.stage J)) ⟶
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
         (BigFppfOver.initialObj B S hS) :=
     hstage.to _
-  let f := Sheaf.representingHom (J := BigFppfOver.topology B S hS) φ
+  let f := CategoryTheory.Sheaf.representingHom (J := BigFppfOver.topology B S hS) φ
   have : Nontrivial (A ⧸ J.val) := Ideal.Quotient.nontrivial_iff.mpr hJ
-  obtain ⟨x⟩ : Nonempty (Spec (.of (A ⧸ J.val))) := inferInstance
-  have hx : (∅ : Scheme.{u}) := ((BigFppfOver.toScheme B S hS).map f).base x
+  obtain ⟨x⟩ : Nonempty (AlgebraicGeometry.Spec (.of (A ⧸ J.val))) := inferInstance
+  have hx : (∅ : AlgebraicGeometry.Scheme.{u}) := ((BigFppfOver.toScheme B S hS).map f).base x
   exact IsEmpty.false hx
 
 /-- No fppf sheaf over `S` receiving a morphism from the formal spectrum of a topological ring
@@ -72,3 +74,4 @@ theorem not_isInitial_of_hom_formalSpectrum (D : QuotientSystem B S hS A)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

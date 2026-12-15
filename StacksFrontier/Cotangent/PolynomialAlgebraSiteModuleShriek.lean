@@ -95,13 +95,15 @@ sections `B ⊗_{P,α} Ω[P⁄A]` are in `Type u`, is the model of `i^*Ω_{𝒪/
 * [Stacks Project, Tag 09CZ](https://stacks.math.columbia.edu/tag/09CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-! ### `i^*Ω_{𝒪/A}` as a sheaf of `B`-modules -/
 
@@ -280,3 +282,4 @@ end Derived
 end CommAlgCat
 
 end
+end Stacks

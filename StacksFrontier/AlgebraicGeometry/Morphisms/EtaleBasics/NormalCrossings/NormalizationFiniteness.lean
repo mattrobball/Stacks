@@ -76,17 +76,17 @@ variable {Y S : Scheme.{u}}
 
 /-- The only coordinate of a one-fold fibre power is the second projection of the pullback along
 the identity. -/
-public theorem fibrePowerLeg_one (f : Y ⟶ S) :
-    fibrePowerLeg f 1 0 = pullback.snd (𝟙 S) f := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerLeg_one (f : Y ⟶ S) :
+    Stacks.AlgebraicGeometry.fibrePowerLeg f 1 0 = pullback.snd (𝟙 S) f := rfl
 
 /-- The one-fold fibre power of a morphism is its source. -/
-public instance isIso_fibrePowerLeg_one (f : Y ⟶ S) : IsIso (fibrePowerLeg f 1 0) := by
-  rw [fibrePowerLeg_one]
+public instance _root_.Stacks.AlgebraicGeometry.isIso_fibrePowerLeg_one (f : Y ⟶ S) : IsIso (Stacks.AlgebraicGeometry.fibrePowerLeg f 1 0) := by
+  rw [Stacks.AlgebraicGeometry.fibrePowerLeg_one]
   infer_instance
 
 /-- A one-fold fibre power has no pair of distinct coordinates, so its fat diagonal is empty. -/
-public theorem fibrePowerDistinctLocus_one (f : Y ⟶ S) :
-    fibrePowerDistinctLocus f 1 = Set.univ :=
+public theorem _root_.Stacks.AlgebraicGeometry.fibrePowerDistinctLocus_one (f : Y ⟶ S) :
+    Stacks.AlgebraicGeometry.fibrePowerDistinctLocus f 1 = Set.univ :=
   Set.eq_univ_of_forall fun _ i j hij => absurd (Subsingleton.elim i j) hij
 
 end AlgebraicGeometry
@@ -102,20 +102,20 @@ integral. Neither implication of the equivalence is asserted."]
 public instance isIntegralHom_divisorNormalization : IsIntegralHom (divisorNormalization D) := by
   have : IsLocallyNoetherian D.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian D.subschemeι
-  have := Scheme.quasiCompactFromGenericPointResidueFields D.subscheme
-    (finite_irreducibleComponents_of_isCompact D.subscheme)
-  have := Scheme.quasiSeparatedFromGenericPointResidueFields D.subscheme
+  have := AlgebraicGeometry.Scheme.quasiCompactFromGenericPointResidueFields D.subscheme
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isCompact D.subscheme)
+  have := AlgebraicGeometry.Scheme.quasiSeparatedFromGenericPointResidueFields D.subscheme
   exact inferInstanceAs
-    (IsIntegralHom (Scheme.Hom.fromNormalization (Scheme.fromGenericPointResidueFields _)))
+    (IsIntegralHom (Scheme.Hom.fromNormalization (AlgebraicGeometry.Scheme.fromGenericPointResidueFields _)))
 
 /-- An unramified normalization of the closed subscheme cut out by a divisor on a locally
 Noetherian scheme is finite: it is integral and, being unramified, locally of finite type. -/
 @[stacks 0CBR "the proof of (2) to (1), first step: an unramified `ν` is finite, being \
 integral and locally of finite type (Tag 01WJ). Neither implication of the equivalence is \
 asserted."]
-public instance isFinite_divisorNormalization [Unramified (divisorNormalization D)] :
+public instance isFinite_divisorNormalization [AlgebraicGeometry.Unramified (divisorNormalization D)] :
     IsFinite (divisorNormalization D) :=
-  IsFinite.of_isIntegralHom_of_locallyOfFiniteType (divisorNormalization D)
+  AlgebraicGeometry.IsFinite.of_isIntegralHom_of_locallyOfFiniteType (divisorNormalization D)
 
 /-- The morphism `D^ν ⟶ X` from the normalization of the closed subscheme cut out by a divisor to
 the ambient scheme. -/
@@ -128,7 +128,7 @@ composition of the finite normalization with a closed immersion. -/
 @[stacks 0CBR "the proof of (2) to (1), second step: `D^ν ⟶ X` is finite. Neither \
 implication of the equivalence is asserted."]
 public instance isFinite_divisorNormalizationToAmbient
-    [Unramified (divisorNormalization D)] : IsFinite (divisorNormalizationToAmbient D) :=
+    [AlgebraicGeometry.Unramified (divisorNormalization D)] : IsFinite (divisorNormalizationToAmbient D) :=
   inferInstance
 
 /-- The morphism `D^ν ⟶ X` is unramified when the normalization of `D` is: it is the composition
@@ -136,8 +136,8 @@ of the unramified normalization with a closed immersion. -/
 @[stacks 0CBR "the proof of (2) to (1), second step: `D^ν ⟶ X` is unramified. Neither \
 implication of the equivalence is asserted."]
 public theorem unramified_divisorNormalizationToAmbient
-    [Unramified (divisorNormalization D)] : Unramified (divisorNormalizationToAmbient D) :=
-  MorphismProperty.comp_mem (@Unramified.{u}) _ _ inferInstance inferInstance
+    [AlgebraicGeometry.Unramified (divisorNormalization D)] : AlgebraicGeometry.Unramified (divisorNormalizationToAmbient D) :=
+  MorphismProperty.comp_mem (@AlgebraicGeometry.Unramified.{u}) _ _ inferInstance inferInstance
 
 /-- Around any point of the ambient scheme the normalization of `D` becomes, after an étale base
 change, a finite disjoint union of closed subschemes of the étale neighbourhood: the morphism
@@ -147,14 +147,14 @@ a finite disjoint union of closed subschemes of the étale neighbourhood (Tag 04
 further shrinking making the chosen point lie on every `D_i` is not asserted, nor is either \
 implication of the equivalence."]
 public theorem exists_etaleNeighborhood_disjoint_closed_decomposition_divisorNormalization
-    [Unramified (divisorNormalization D)] (p : X) :
-    ∃ (U : EtaleNeighborhood X p) (n : ℕ)
-      (V : Fin n → (pullback (divisorNormalizationToAmbient D) U.toBase).Opens),
-      sSup (Set.range V) = ⊤ ∧ Pairwise (Disjoint on V) ∧
+    [AlgebraicGeometry.Unramified (divisorNormalization D)] (p : X) :
+    ∃ (U : AlgebraicGeometry.EtaleNeighborhood X p) (n : ℕ)
+      (V : Fin n → (Limits.pullback (divisorNormalizationToAmbient D) U.toBase).Opens),
+      sSup (Set.range V) = ⊤ ∧ _root_.Pairwise (Disjoint on V) ∧
         ∀ j, IsClosedImmersion
           ((V j).ι ≫ pullback.snd (divisorNormalizationToAmbient D) U.toBase) :=
   have := unramified_divisorNormalizationToAmbient D
-  exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_unramified
+  AlgebraicGeometry.exists_etaleNeighborhood_disjoint_closed_decomposition_of_finite_unramified
     (divisorNormalizationToAmbient D) p
 
 /-- The scheme `Z_1` is the normalization of `D` itself: a one-fold fibre power has empty fat
@@ -163,16 +163,16 @@ diagonal and is the normalization. -/
 implication of the equivalence is asserted."]
 public noncomputable def normalizationDistinctOneIso :
     normalizationDistinct D 1 ≅ divisorNormalizationScheme D :=
-  (fibrePower (divisorNormalization D) 1).isoOfEq
-      (TopologicalSpace.Opens.ext (fibrePowerDistinctLocus_one (divisorNormalization D))) ≪≫
-    (fibrePower (divisorNormalization D) 1).topIso ≪≫
-    asIso (fibrePowerLeg (divisorNormalization D) 1 0)
+  (AlgebraicGeometry.fibrePower (divisorNormalization D) 1).isoOfEq
+      (TopologicalSpace.Opens.ext (AlgebraicGeometry.fibrePowerDistinctLocus_one (divisorNormalization D))) ≪≫
+    (AlgebraicGeometry.fibrePower (divisorNormalization D) 1).topIso ≪≫
+    asIso (AlgebraicGeometry.fibrePowerLeg (divisorNormalization D) 1 0)
 
 /-- The identification of `Z_1` with the normalization is the inclusion of the complement of the
 fat diagonal followed by the unique coordinate of the one-fold fibre power. -/
 public theorem normalizationDistinctOneIso_hom :
     (normalizationDistinctOneIso D).hom =
-      (normalizationDistinctOpens D 1).ι ≫ fibrePowerLeg (divisorNormalization D) 1 0 := by
+      (normalizationDistinctOpens D 1).ι ≫ AlgebraicGeometry.fibrePowerLeg (divisorNormalization D) 1 0 := by
   simp [normalizationDistinctOneIso]
 
 /-- The morphism `Z_1 ⟶ X` is the morphism `D^ν ⟶ X` read through the identification of `Z_1`
@@ -182,8 +182,8 @@ public theorem normalizationDistinctToAmbient_one :
       (normalizationDistinctOneIso D).hom ≫ divisorNormalizationToAmbient D := by
   rw [normalizationDistinctOneIso_hom]
   change (normalizationDistinctOpens D 1).ι ≫
-    fibrePowerProj (divisorNormalization D) 1 ≫ D.subschemeι = _
-  rw [← fibrePowerLeg_comp (divisorNormalization D) 1 0]
+    AlgebraicGeometry.fibrePowerProj (divisorNormalization D) 1 ≫ D.subschemeι = _
+  rw [← AlgebraicGeometry.fibrePowerLeg_comp (divisorNormalization D) 1 0]
   simp [divisorNormalizationToAmbient]
 
 /-- Condition (2) of Tag 0CBR makes the normalization of `D` a regular scheme: it is the scheme
@@ -192,14 +192,14 @@ public theorem normalizationDistinctToAmbient_one :
 `D^ν` regular. The conclusion that each `D_i` is an effective Cartier divisor is not \
 asserted."]
 public theorem isRegular_divisorNormalizationScheme (h : IsNormalizationCrossingsDivisor D) :
-    IsRegular (divisorNormalizationScheme D) := by
+    AlgebraicGeometry.IsRegular (divisorNormalizationScheme D) := by
   obtain ⟨-, hν, hZ⟩ := h
   have := hν
   have : IsLocallyNoetherian D.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian D.subschemeι
   have : IsLocallyNoetherian (divisorNormalizationScheme D) :=
     LocallyOfFiniteType.isLocallyNoetherian (divisorNormalization D)
-  exact isRegular_of_iso (normalizationDistinctOneIso D).symm (hZ 1 le_rfl).1
+  exact AlgebraicGeometry.isRegular_of_iso (normalizationDistinctOneIso D).symm (hZ 1 le_rfl).1
 
 /-- Condition (2) of Tag 0CBR makes `D^ν ⟶ X` a local complete intersection morphism: it is the
 morphism `Z_1 ⟶ X` of that condition, up to the identification of `Z_1` with the
@@ -209,12 +209,12 @@ normalization. -/
 effective Cartier divisor is not asserted."]
 public theorem isLocalCompleteIntersectionMorphism_divisorNormalizationToAmbient
     (h : IsNormalizationCrossingsDivisor D) :
-    IsLocalCompleteIntersectionMorphism (divisorNormalizationToAmbient D) := by
+    AlgebraicGeometry.IsLocalCompleteIntersectionMorphism (divisorNormalizationToAmbient D) := by
   obtain ⟨-, hν, hZ⟩ := h
   have := hν
   have hlci := (hZ 1 le_rfl).2.1
   rw [normalizationDistinctToAmbient_one] at hlci
-  exact (MorphismProperty.cancel_left_of_respectsIso @IsLocalCompleteIntersectionMorphism
+  exact (MorphismProperty.cancel_left_of_respectsIso @AlgebraicGeometry.IsLocalCompleteIntersectionMorphism
     (normalizationDistinctOneIso D).hom (divisorNormalizationToAmbient D)).mp hlci
 
 end Stacks.Divisors

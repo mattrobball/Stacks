@@ -58,13 +58,15 @@ same isomorphism, so that its action on a constant sheaf of modules is the actio
 computes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{u} C] (J : GrothendieckTopology C) (Λ : Type u) [CommRing Λ]
 
@@ -196,8 +198,8 @@ theorem constantSection_val (a : Λ) (U : Cᵒᵖ) :
 /-- **The global section `a̲` of `Λ̲`**, in the form the Koszul and Čech constructions of a ringed
 site take their global sections. -/
 def constantGlobalSection (a : Λ) :
-    Presheaf.globalSections ((constant J Λ).O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm ⟨(constantSection J Λ a).val,
+    CategoryTheory.Presheaf.globalSections ((constant J Λ).O.obj ⋙ forget CommRingCat.{u}) :=
+  (CategoryTheory.Presheaf.globalSectionsEquivSections _).symm ⟨(constantSection J Λ a).val,
     fun g => (constantSection J Λ a).property g⟩
 
 /-- The section of `constantGlobalSection J Λ a` over `U` is the image of `a` under
@@ -311,3 +313,4 @@ theorem constantScalar_apply (a : Λ) :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

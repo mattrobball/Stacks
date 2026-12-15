@@ -47,9 +47,11 @@ not appear in the statement.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w d₁ d₂ d₃
 
@@ -58,7 +60,7 @@ attribute [local instance] FlatFppf.hasSheafify_fppf_addCommGrpCat
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
   [HasDerivedCategory.{d₁} (Stack.fppfModules B S hS 𝒳)]
   [HasDerivedCategory.{d₂} (Stack.fppfModules B S hS 𝒴)]
@@ -81,12 +83,12 @@ theorem exists_quasicoherentLeraySpectralSequence
     (F : quasicoherentModules B S hS 𝒳) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℕ, Nonempty ((E.page 2 zero_le_two).X ((p : ℤ), (q : ℤ)) ≅
-        ((preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))).rightDerivedPlus
-          (p : ℤ)).obj ((quasicoherentInclusion B S hS 𝒴).obj
+        ((CategoryTheory.Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _)))
+          (p : ℤ))).obj ((quasicoherentInclusion B S hS 𝒴).obj
             ((quasicoherentHigherDirectImage B S hS f q).obj F)))) ∧
       (∀ p q : ℤ, p < 0 ∨ q < 0 → IsZero ((E.page 2 zero_le_two).X (p, q))) ∧
-      SpectralSequence.AbutsTo E (fun n =>
-        ((preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))).rightDerivedPlus n).obj
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n =>
+        ((CategoryTheory.Functor.rightDerivedPlus (preadditiveCoyoneda.obj (Opposite.op (SheafOfModules.unit _))) n)).obj
           ((quasicoherentInclusion B S hS 𝒳).obj F)) := by
   let := enoughInjectives_fppfModules B S hS 𝒴
   have : HasExt.{u + 1} (Stack.fppfModules B S hS 𝒴) := hasExt_of_enoughInjectives.{u + 1} _
@@ -123,3 +125,4 @@ theorem exists_quasicoherentLeraySpectralSequence
   exact h
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end Stacks

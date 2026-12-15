@@ -29,15 +29,17 @@ disjoint union which the source's single cover in [Stacks, Tag 0CQ7] amounts to.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An object of the site over which the empty sieve covers is empty.** -/
 theorem isEmpty_of_bot_mem_topology {V : BigFppfOver B S hS}
@@ -69,7 +71,7 @@ theorem cofan_inj_app_injective (k : K) (V : (BigFppfOver B S hS)ᵒᵖ) :
   have : HasColimitsOfShape (Discrete K) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasColimitsOfShape
   have hm : Mono (ι k) := mono_of_cofan_isVanKampen
-    (isVanKampenColimit_of_isColimit_sheafOfTypes _ hc) ⟨k⟩
+    (CategoryTheory.isVanKampenColimit_of_isColimit_sheafOfTypes _ hc) ⟨k⟩
   have hm' : Mono (ι k).hom := (sheafToPresheaf _ _).map_mono (ι k)
   exact (mono_iff_injective _).1 (inferInstance : Mono ((ι k).hom.app V))
 
@@ -83,7 +85,7 @@ theorem isEmpty_of_cofan_inj_app_eq {k l : K} (hkl : k ≠ l) {V : BigFppfOver B
   have : HasColimitsOfShape (Discrete K) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasColimitsOfShape
   have hpb := isPullback_initial_to_of_cofan_isVanKampen
-    (isVanKampenColimit_of_isColimit_sheafOfTypes _ hc) ⟨k⟩ ⟨l⟩ (by simpa using hkl)
+    (CategoryTheory.isVanKampenColimit_of_isColimit_sheafOfTypes _ hc) ⟨k⟩ ⟨l⟩ (by simpa using hkl)
   have hpb' := (hpb.map (sheafToPresheaf _ _)).map ((evaluation _ _).obj (op V))
   obtain ⟨z, -, -⟩ := Types.exists_of_isPullback hpb' a b h
   exact isEmpty_of_bot_mem_topology
@@ -94,8 +96,9 @@ end Cofan
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Finitely many sections over proper modifications assemble into one.** Let `f : 𝒳 ⟶ Y` be
 separated with its values in an open `W ⊆ Y`, and let `xₖ : pₖ⁻¹(W) ⟶ 𝒳` be 1-morphisms over `Y`
@@ -134,7 +137,7 @@ theorem exists_section_union {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   have hG : IsAlgebraicSpace B S hS G.obj :=
     isAlgebraicSpace_coproduct_of_admitsCoproductIndex B S hS Y' hY' G ι hc
   let YS : Sheaf (BigFppfOver.topology B S hS) (Type u) := ⟨Y, hY.isSheaf⟩
-  let PS : G ⟶ YS := Sigma.desc (fun k => (⟨p k⟩ : FS k ⟶ YS))
+  let PS : G ⟶ YS := Limits.Sigma.desc (fun k => (⟨p k⟩ : FS k ⟶ YS))
   have hιP : ∀ k, (ι k).hom ≫ PS.hom = p k := fun k =>
     congrArg (fun φ : FS k ⟶ YS => φ.hom)
       (Sigma.ι_comp_desc (f := FS) (fun k => (⟨p k⟩ : FS k ⟶ YS)) k)
@@ -178,11 +181,11 @@ theorem exists_section_union {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     refine ⟨hWp.1, fun k => (hWk k).1, fun k => ?_, ?_⟩
     · have _hsbc : MorphismProperty.IsStableUnderBaseChange
           (MorphismProperty.presheaf (MorphismProperty.inverseImage
-            (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+            (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
             (BigFppfOver.toScheme B S hS))) :=
         MorphismProperty.relative_isStableUnderBaseChange _
       exact Space.isEtale_of_isOpenImmersion B S hS (MorphismProperty.of_isPullback
-        (Subfunctor.isPullback_preimage (ι k).hom Wp).flip
+        (CategoryTheory.Subfunctor.isPullback_preimage (ι k).hom Wp).flip
         (coproductIncl_isOpenImmersion B S hS FS G ι hc k))
     · refine Set.eq_univ_of_forall fun y => ?_
       obtain ⟨k, z', hz'⟩ := hcovG (Space.pointsMap B S hS _ Wp.ι y)
@@ -215,7 +218,7 @@ theorem exists_section_union {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     refine eq_of_algebraicSpaceStackMap_eq (hWk k).1 hY ?_
     obtain ⟨ek⟩ := hx k
     have hψ : algebraicSpaceStackMap.{u, w} B S hS (hWk k).1 hWp.1 (e k).hom ≫ Gx ≅ xk k :=
-      Bicategory.InducedBicategory.isoMk (CatFiberedInGroupoids.twoIso (ψ k).hom)
+      Bicategory.InducedBicategory.isoMk (CategoryTheory.CatFiberedInGroupoids.twoIso (ψ k).hom)
     have hgeom : Subfunctor.homOfLe (hle k) ≫ (W.preimage (p k)).ι ≫ p k =
         (e k).hom ≫ Wp.ι ≫ PS.hom := by
       have hfp : (e k).hom ≫ Wp.ι = (Wk k).ι ≫ (ι k).hom := Subfunctor.fromPreimage_ι _ _
@@ -371,7 +374,7 @@ theorem of_baseChange {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY' : IsAlge
   let Q := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY g) f
   have ha : IsProper B S hS Q.snd :=
     isProper_baseChange B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY g) f Q.swap
-      (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f))
       ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS hY' hY g).2 hg)
   exact of_proper g hg Q.snd ha Q.iso.symm h hP
 
@@ -380,3 +383,4 @@ end HasCompactifiableCover
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

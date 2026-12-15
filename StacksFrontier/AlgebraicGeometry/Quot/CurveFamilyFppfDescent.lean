@@ -37,17 +37,19 @@ This is the first step of the descent of the glued stabilization in Stacks 0E8A.
 * [Stacks Project, Tag 0E8A](https://stacks.math.columbia.edu/tag/0E8A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A property local on the target descends along an fppf covering.** If `P` is local on the
 target for the fppf topology and every base change of `q : Q ⟶ Z` along the members of an fppf
@@ -185,3 +187,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

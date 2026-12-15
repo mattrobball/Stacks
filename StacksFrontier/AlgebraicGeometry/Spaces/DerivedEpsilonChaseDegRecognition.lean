@@ -61,6 +61,7 @@ functors* is tightly constrained, and the shape of this file is that constraint.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.pullbackModules_representedSpaceMap_preservesZeroMorphisms
@@ -68,11 +69,12 @@ attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRin
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -82,13 +84,13 @@ attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
 attribute [local instance] additive_extendScalars_ofRingHom
   additive_pullbackModules_ofRepresentedSpaceMap additive_associated_ofAffineRepresentable
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The degreewise associated module on homotopy categories is the image of the degreewise
 associated module.**  `AlgebraicGeometry.Space.representedAffineHomotopyAssociated` is the
 degreewise associated module followed by the quotient, so this holds by construction. -/
 theorem representedAffineHomotopyAssociated_map (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     {K L : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) ℤ}
     (φ : K ⟶ L) :
     (representedAffineHomotopyAssociated B S hS V).map φ =
@@ -143,7 +145,7 @@ inference; it is the one step of this file that spends a sizeable fraction of th
 because the degreewise associated module has to be recognised as an image of the quotient
 underneath the comparison. -/
 theorem mapHomotopyCategoryCompIso_inv_app_representedAffineHomotopyAssociated
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
     (Functor.mapHomotopyCategoryCompIso (representedSpacePullbackCompIso B S hS h g)
           (ComplexShape.up ℤ)).inv.app ((representedAffineHomotopyAssociated B S hS U).obj M) =
@@ -170,7 +172,7 @@ transported along `AlgebraicGeometry.Space.representedSpaceHomotopyPullbackCompI
 `StacksDraft.ComparisonSquare.inv_app_congr` — not by identifying the two contractions underneath
 the projection, which does not terminate inside the budget. -/
 theorem representedSpaceHomotopyPullbackCompIso_inv_app_homotopyAssociated
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
     (representedSpaceHomotopyPullbackCompIso B S hS h g).inv.app
         ((representedAffineHomotopyAssociated B S hS U).obj M) =
@@ -192,8 +194,8 @@ isomorphism.
 pullback functor, followed by
 `AlgebraicGeometry.Space.smallEtalePullbackMapHomotopy_map_quotient_map`. -/
 theorem smallEtalePullbackMapHomotopy_map_representedAffineHomotopyPullbackIso
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
     (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
     (smallEtalePullbackMapHomotopy B S hS (representedSpaceMap B S hS h)).map
         ((representedAffineHomotopyPullbackIso B S hS g).hom.app M) =
@@ -210,3 +212,4 @@ theorem smallEtalePullbackMapHomotopy_map_representedAffineHomotopyPullbackIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

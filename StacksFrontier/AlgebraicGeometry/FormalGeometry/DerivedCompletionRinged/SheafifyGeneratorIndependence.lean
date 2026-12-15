@@ -79,11 +79,13 @@ generated; what is settled here is the step of its proof which says the sheafifi
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe w v u
 
@@ -96,8 +98,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {V : C}
 `S` on `V`.** -/
 abbrev sieveObjectsRestrict :
     PresheafOfModules.{w} R.obj ⥤
-      PresheafOfModules.{w} (S.overObjects.ι.op ⋙ R.obj) :=
-  PresheafOfModules.pushforward₀ S.overObjects.ι R.obj
+      PresheafOfModules.{w} ((CategoryTheory.Sieve.overObjects S).ι.op ⋙ R.obj) :=
+  PresheafOfModules.pushforward₀ (CategoryTheory.Sieve.overObjects S).ι R.obj
 
 variable [HasWeakSheafify (J.over V) AddCommGrpCat.{w}]
   [(J.over V).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -109,7 +111,7 @@ def sheafifyIsoOfCoveringSieve (hS : S ∈ J V) {F F' : PresheafOfModules.{w} R.
     (e : (sieveObjectsRestrict S R).obj F ≅ (sieveObjectsRestrict S R).obj F') :
     (PresheafOfModules.sheafification (𝟙 R.obj)).obj F ≅
       (PresheafOfModules.sheafification (𝟙 R.obj)).obj F' :=
-  haveI := Sieve.isCoverDense_ι_overObjects S hS
+  haveI := CategoryTheory.Sieve.isCoverDense_ι_overObjects S hS
   PresheafOfModules.sheafifyIsoOfRes e
 
 /-- **Sheafification on a slice site is local for a covering sieve**, in the form in which
@@ -133,7 +135,7 @@ theorem sheafifyIsoOfCoveringSieve_hom_comp (hS : S ∈ J V)
     (sheafifyIsoOfCoveringSieve S R hS e).hom ≫
         (PresheafOfModules.sheafification (𝟙 R.obj)).map b =
       (PresheafOfModules.sheafification (𝟙 R.obj)).map a :=
-  have := Sieve.isCoverDense_ι_overObjects S hS
+  have := CategoryTheory.Sieve.isCoverDense_ι_overObjects S hS
   PresheafOfModules.sheafifyLiftRes_comp_sheafification_map e.hom a b h
 
 variable {ι : Type*} {c : ComplexShape ι}
@@ -150,7 +152,7 @@ def sheafifyComplexIsoOfCoveringSieve (hS : S ∈ J V)
       (sieveObjectsRestrict S R).map (F.d n m) ≫ u m) [∀ n, IsIso (u n)] :
     ((PresheafOfModules.sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F ≅
       ((PresheafOfModules.sheafification (𝟙 R.obj)).mapHomologicalComplex c).obj F' :=
-  haveI := Sieve.isCoverDense_ι_overObjects S hS
+  haveI := CategoryTheory.Sieve.isCoverDense_ι_overObjects S hS
   PresheafOfModules.sheafifyComplexIsoOfRes u hu
 
 end Slice
@@ -158,15 +160,15 @@ end Slice
 section GeneratorIndependence
 
 variable {X : RingedSite.{u, v, w}} {r s : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
-  (g : Fin s → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
+  (g : Fin s → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{w}))
   (V : X.C)
 
 /-- **At every object of the slice site belonging to the span-agreement sieve the two families
 span the same ideal of sections.** This is the hypothesis a construction depending only on the
 objectwise ideal needs in order to produce agreement above the cover. -/
 theorem sectionSpan_eq_of_overObjects_spanAgreementSieve
-    (W : (spanAgreementSieve f g V).overObjects.FullSubcategory) :
+    (W : (CategoryTheory.Sieve.overObjects (spanAgreementSieve f g V)).FullSubcategory) :
     sectionSpan f (op W.obj.left) = sectionSpan g (op W.obj.left) :=
   sectionSpan_eq_of_mem_spanAgreementSieve f g W.obj.hom W.property
 
@@ -258,3 +260,4 @@ end GeneratorIndependence
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

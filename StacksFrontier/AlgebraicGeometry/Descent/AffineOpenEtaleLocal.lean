@@ -39,7 +39,7 @@ private theorem range_sigmaDesc {σ : Type u} {g : σ → Scheme.{u}} {X : Schem
     Set.range (Sigma.desc α) = ⋃ i, Set.range (α i) := by
   refine Set.Subset.antisymm ?_ (Set.iUnion_subset fun i => ?_)
   · rintro _ ⟨z, rfl⟩
-    obtain ⟨i, y, rfl⟩ := exists_sigmaι_eq g z
+    obtain ⟨i, y, rfl⟩ := AlgebraicGeometry.exists_sigmaι_eq g z
     refine Set.mem_iUnion.mpr ⟨i, y, ?_⟩
     rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   · rintro _ ⟨y, rfl⟩
@@ -82,7 +82,7 @@ theorem isAffineOpen_of_finite_etale_cover_preimage_eq_basicOpen
         exact y.property
       change ((((W i).basicOpen (a i)).ι ≫ Sigma.ι W i) ≫ Sigma.desc c) y ∈ (O : Set V)
       rwa [Category.assoc, hid i]
-    · obtain ⟨i, y, rfl⟩ := exists_sigmaι_eq W z
+    · obtain ⟨i, y, rfl⟩ := AlgebraicGeometry.exists_sigmaι_eq W z
       have hy : y ∈ c i ⁻¹ᵁ O := by
         have : (Sigma.ι W i ≫ Sigma.desc c) y ∈ (O : Set V) := hz
         rwa [hid i] at this

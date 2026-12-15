@@ -113,34 +113,36 @@ Assembled, these give [Stacks, Tag 0F8B] as
 * [Stacks Project, Tag 01ZR](https://stacks.math.columbia.edu/tag/01ZR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ModuleLimits
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The coherence `AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp_eq` solved for the inner
 leg: pulling the identification of the structure sheaf of `Z` with the pullback of the structure
 sheaf of `Y` back along `f` and then identifying again is the identification along a composite
 `h = f ≫ g`, read through the comparison isomorphisms of the pullback functors. -/
-theorem Scheme.Modules.pullbackUnitIso_map_hom {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem Scheme.Modules.pullbackUnitIso_map_hom {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (h : X ⟶ Z) (w : f ≫ g = h) :
-    (Scheme.Modules.pullback f).map (Scheme.Modules.pullbackUnitIso g).hom ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback f).map (Scheme.Modules.pullbackUnitIso g).hom ≫
         (Scheme.Modules.pullbackUnitIso f).hom =
-      (Scheme.Modules.pullbackComp f g).hom.app Z.unitModule ≫
-        (Scheme.Modules.pullbackCongr w).hom.app Z.unitModule ≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp f g).hom.app (AlgebraicGeometry.Scheme.unitModule Z) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr w).hom.app (AlgebraicGeometry.Scheme.unitModule Z) ≫
           (Scheme.Modules.pullbackUnitIso h).hom := by
   rw [← Scheme.Modules.pullbackUnitIso_comp_eq f g h w]
   simp
 
 section
 
-variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] (c : Cone D)
+variable {I : Type u} [Category.{v} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (c : Cone D)
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 include c in
@@ -160,12 +162,12 @@ from the resolution property of the limit. -/
 theorem exists_stage_isFiniteLocallyFree_hom_pt_of_isLimit (hc : IsLimit c) (i : I)
     (E₀ : c.pt.Modules)
     (hE₀ : SheafOfModules.IsFiniteLocallyFree (R := c.pt.ringCatSheaf) E₀)
-    (α : E₀ ⟶ c.pt.unitModule) :
+    (α : E₀ ⟶ (AlgebraicGeometry.Scheme.unitModule c.pt)) :
     ∃ (l : I) (_ : l ⟶ i) (E : (D.obj l).Modules),
       SheafOfModules.IsFiniteLocallyFree (R := (D.obj l).ringCatSheaf) E ∧
-      ∃ (θ : E ⟶ (D.obj l).unitModule)
-        (κ : (Scheme.Modules.pullback (c.π.app l)).obj E ≅ E₀),
-          (Scheme.Modules.pullback (c.π.app l)).map θ ≫
+      ∃ (θ : E ⟶ (AlgebraicGeometry.Scheme.unitModule (D.obj l)))
+        (κ : (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app l)).obj E ≅ E₀),
+          (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app l)).map θ ≫
               (Scheme.Modules.pullbackUnitIso (c.π.app l)).hom = κ.hom ≫ α := by
   classical
   -- Tag 0B8W (1): the module comes from a stage.
@@ -174,28 +176,28 @@ theorem exists_stage_isFiniteLocallyFree_hom_pt_of_isLimit (hc : IsLimit c) (i :
   let m := IsCofiltered.min i₁ i
   let a : m ⟶ i₁ := IsCofiltered.minToLeft i₁ i
   let b : m ⟶ i := IsCofiltered.minToRight i₁ i
-  let E₁' := (Scheme.Modules.pullback (D.map a)).obj E₁
+  let E₁' := (AlgebraicGeometry.Scheme.Modules.pullback (D.map a)).obj E₁
   have hE₁' : SheafOfModules.IsFiniteLocallyFree (R := (D.obj m).ringCatSheaf) E₁' :=
     SheafOfModules.IsFiniteLocallyFree.pullback_scheme (D.map a) E₁ hE₁
-  let tr : (Scheme.Modules.pullback (c.π.app m)).obj E₁' ≅
-      (Scheme.Modules.pullback (c.π.app i₁)).obj E₁ :=
-    (Scheme.Modules.pullbackComp (c.π.app m) (D.map a)).app E₁ ≪≫
-      (Scheme.Modules.pullbackCongr (c.w a)).app E₁
+  let tr : (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app m)).obj E₁' ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i₁)).obj E₁ :=
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app m) (D.map a)).app E₁ ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (c.w a)).app E₁
   -- The morphism to the structure sheaf, read between pullbacks of modules on the stage `m`.
-  let φ : (Scheme.Modules.pullback (c.π.app m)).obj E₁' ⟶
-      (Scheme.Modules.pullback (c.π.app m)).obj (D.obj m).unitModule :=
+  let φ : (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app m)).obj E₁' ⟶
+      (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app m)).obj (AlgebraicGeometry.Scheme.unitModule (D.obj m)) :=
     tr.hom ≫ κ.inv ≫ α ≫ (Scheme.Modules.pullbackUnitIso (c.π.app m)).inv
   have hE₁'fp : E₁'.IsFinitePresentation :=
     SheafOfModules.IsFiniteLocallyFree.isFinitePresentation E₁' hE₁'
-  have hunitfp : ((D.obj m).unitModule).IsFinitePresentation := isFinitePresentation_unit (D.obj m)
+  have hunitfp : ((AlgebraicGeometry.Scheme.unitModule (D.obj m))).IsFinitePresentation := isFinitePresentation_unit (D.obj m)
   -- Tag 01ZR (3): that morphism comes from a stage over `m`.
   obtain ⟨l, e, φl, hφl⟩ :=
-    exists_map_of_pullback_of_isLimit D c hc m E₁' (D.obj m).unitModule φ
-  refine ⟨l, e ≫ b, (Scheme.Modules.pullback (D.map e)).obj E₁',
+    exists_map_of_pullback_of_isLimit D c hc m E₁' (AlgebraicGeometry.Scheme.unitModule (D.obj m)) φ
+  refine ⟨l, e ≫ b, (AlgebraicGeometry.Scheme.Modules.pullback (D.map e)).obj E₁',
     SheafOfModules.IsFiniteLocallyFree.pullback_scheme (D.map e) E₁' hE₁',
     φl ≫ (Scheme.Modules.pullbackUnitIso (D.map e)).hom,
-    (Scheme.Modules.pullbackComp (c.π.app l) (D.map e)).app E₁' ≪≫
-      (Scheme.Modules.pullbackCongr (c.w e)).app E₁' ≪≫ tr ≪≫ κ.symm, ?_⟩
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (c.π.app l) (D.map e)).app E₁' ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr (c.w e)).app E₁' ≪≫ tr ≪≫ κ.symm, ?_⟩
   rw [Functor.map_comp, Category.assoc,
     Scheme.Modules.pullbackUnitIso_map_hom (c.π.app l) (D.map e) (c.π.app m) (c.w e),
     reassoc_of% hφl]
@@ -217,29 +219,29 @@ quasi-coherent, and `exists_stage_isFiniteLocallyFree_hom_pt_of_isLimit` descend
 module together with its composite to the structure sheaf. -/
 theorem exists_stage_isFiniteLocallyFree_hom_of_isLimit (hc : IsLimit c)
     [HasResolutionProperty c.pt] (i : I) (A : (D.obj i).Modules)
-    [A.IsQuasicoherent] [A.IsFiniteType] (α : A ⟶ (D.obj i).unitModule) :
+    [A.IsQuasicoherent] [A.IsFiniteType] (α : A ⟶ (AlgebraicGeometry.Scheme.unitModule (D.obj i))) :
     ∃ (l : I) (_ : l ⟶ i) (E : (D.obj l).Modules),
       SheafOfModules.IsFiniteLocallyFree (R := (D.obj l).ringCatSheaf) E ∧
-      ∃ (θ : E ⟶ (D.obj l).unitModule)
-        (ε : (Scheme.Modules.pullback (c.π.app l)).obj E ⟶
-            (Scheme.Modules.pullback (c.π.app i)).obj A),
+      ∃ (θ : E ⟶ (AlgebraicGeometry.Scheme.unitModule (D.obj l)))
+        (ε : (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app l)).obj E ⟶
+            (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj A),
         Epi ε ∧
-          (Scheme.Modules.pullback (c.π.app l)).map θ ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app l)).map θ ≫
               (Scheme.Modules.pullbackUnitIso (c.π.app l)).hom =
-            ε ≫ (Scheme.Modules.pullback (c.π.app i)).map α ≫
+            ε ≫ (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).map α ≫
               (Scheme.Modules.pullbackUnitIso (c.π.app i)).hom := by
   classical
-  have hqc : ((Scheme.Modules.pullback (c.π.app i)).obj A).IsQuasicoherent :=
+  have hqc : ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj A).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _ (c.π.app i).toLRSHom.toShHom A
       (show A.IsQuasicoherent from inferInstance)
-  have hft : ((Scheme.Modules.pullback (c.π.app i)).obj A).IsFiniteType :=
+  have hft : ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj A).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (c.π.app i).toLRSHom.toShHom A
   -- A finite locally free resolution of the pullback of `A` on the limit.
   obtain ⟨E₀, hE₀, q, hq⟩ := HasResolutionProperty.exists_finiteLocallyFree_quotient
-    (X := c.pt) ((Scheme.Modules.pullback (c.π.app i)).obj A)
+    (X := c.pt) ((AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj A)
   obtain ⟨l, e, E, hE, θ, κ, hκ⟩ :=
     exists_stage_isFiniteLocallyFree_hom_pt_of_isLimit D c hc i E₀ hE₀
-      (q ≫ (Scheme.Modules.pullback (c.π.app i)).map α ≫
+      (q ≫ (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).map α ≫
         (Scheme.Modules.pullbackUnitIso (c.π.app i)).hom)
   have _ : Epi q := hq
   exact ⟨l, e, E, hE, θ, κ.hom ≫ q, inferInstance, by rw [hκ, Category.assoc]⟩
@@ -257,13 +259,13 @@ theorem exists_stage_isFiniteLocallyFree_hom_idealSheafData_of_isLimit (hc : IsL
     (hJ : (idealPow J 1).IsFiniteType) :
     ∃ (l : I) (_ : l ⟶ i) (E : (D.obj l).Modules),
       SheafOfModules.IsFiniteLocallyFree (R := (D.obj l).ringCatSheaf) E ∧
-      ∃ (θ : E ⟶ (D.obj l).unitModule)
-        (ε : (Scheme.Modules.pullback (c.π.app l)).obj E ⟶
-            (Scheme.Modules.pullback (c.π.app i)).obj (idealPow J 1)),
+      ∃ (θ : E ⟶ (AlgebraicGeometry.Scheme.unitModule (D.obj l)))
+        (ε : (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app l)).obj E ⟶
+            (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).obj (idealPow J 1)),
         Epi ε ∧
-          (Scheme.Modules.pullback (c.π.app l)).map θ ≫
+          (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app l)).map θ ≫
               (Scheme.Modules.pullbackUnitIso (c.π.app l)).hom =
-            ε ≫ (Scheme.Modules.pullback (c.π.app i)).map
+            ε ≫ (AlgebraicGeometry.Scheme.Modules.pullback (c.π.app i)).map
                   (Stacks.AlgebraicGeometry.IdealPower.idealPowerMultiple J 1
                     (structureModule (D.obj i))).ι ≫
               (Scheme.Modules.pullbackUnitIso (c.π.app i)).hom :=
@@ -277,3 +279,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

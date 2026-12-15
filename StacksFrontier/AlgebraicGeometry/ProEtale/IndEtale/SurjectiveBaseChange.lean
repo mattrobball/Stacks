@@ -71,13 +71,15 @@ global sections of a closed immersion of affine schemes (Stacks 09BK).
 * [Stacks Project, Tag 09BK](https://stacks.math.columbia.edu/tag/09BK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Extension of scalars along a ring map `φ : R ⟶ S`, restricted to ind-étale algebras.  On
 objects it sends an ind-étale `R`-algebra `R ⟶ C` to `S ⟶ S ⊗_R C`; the result is ind-étale
@@ -179,16 +181,16 @@ public theorem isLeftAdjoint_indEtaleExtendScalars_of_surjective {R S : CommRing
 immersion with affine target has a right adjoint, the map on global sections being
 surjective. -/
 public theorem isLeftAdjoint_indEtaleExtendScalars_appTop_of_isClosedImmersion
-    {Z X : Scheme.{u}} [IsAffine X] (i : Z ⟶ X) [IsClosedImmersion i] :
+    {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     (indEtaleExtendScalars i.appTop).IsLeftAdjoint :=
   isLeftAdjoint_indEtaleExtendScalars_of_surjective _
-    (i.app_surjective ⊤ (isAffineOpen_top X))
+    (i.app_surjective ⊤ (AlgebraicGeometry.isAffineOpen_top X))
 
 /-! ## Comparison with pro-étale base change on the affine ind-étale sites -/
 
 section Comparison
 
-variable {Z X : Scheme.{u}} [IsAffine X] [IsAffine Z] (i : Z ⟶ X)
+variable {Z X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Z] (i : Z ⟶ X)
 
 /-- Extension of scalars along `Γ(X, ⊤) ⟶ Γ(Z, ⊤)` agrees with the base-change functor `u` of
 Stacks 09BK objectwise, under the identification of an affine ind-étale object with its
@@ -204,3 +206,4 @@ end Comparison
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -112,7 +112,7 @@ theorem isIso_inverseImageMate_twistFunctor {X Y : Scheme.{u}} (g : X ⟶ Y) :
 /-- **Extension by zero commutes with the twist functor**: the comparison
 `j_!(Ψ 𝒩) ⟶ Ψ(j_! 𝒩)` is invertible. -/
 theorem isIso_extensionByZeroMate_twistFunctor {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
-    IsIso (sheafComposeCoefficientMate (Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
+    IsIso (sheafComposeCoefficientMate (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) U.smallEtaleTopology
       X.smallEtaleTopology (etaleModuleExtensionByZeroAdj.{u, 0} (MonoidAlgebra k₀ G) j)
       (etaleModuleExtensionByZeroAdj.{u, 0} Λ j) (twistFunctor k₀ G Λ E ρ)) := by
   exact isIso_mate_twistFunctor_of_restrictScalars k₀ G Λ E ρ _ _ _

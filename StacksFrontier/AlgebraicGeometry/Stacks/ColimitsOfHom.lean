@@ -184,7 +184,7 @@ variable (O : Sheaf J CommRingCat.{u})
 essentially small in the universe of `O`**: the model site with the direct image of the structure
 sheaf, an `AlgebraicGeometry.RingedSite` whose objects, morphisms and sections all lie in
 `Type u`. -/
-noncomputable def ringedSite : RingedSite.{u, u, u} where
+noncomputable def ringedSite : AlgebraicGeometry.RingedSite.{u, u, u} where
   C := SmallModel.{u} C
   J := topology.{u} J
   O := ((equivalence.{u} (C := C)).functor.sheafPushforwardContinuous
@@ -283,7 +283,7 @@ theorem preservesColimitsOfShape_coyoneda_of_isFinitePresentation_model
       (∀ H : Sheaf (topology.{u} J) (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L)) :
+        ∀ L ∈ T, CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L)) :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op G)) :=
   have _ := hG
   have _ : PreservesColimitsOfShape K (coyoneda.obj
@@ -310,7 +310,7 @@ variable {A : Type u₂} [Category.{v₂} A] (P : ObjectProperty A)
 inclusion of the subcategory, followed by `Hom` out of the image, is `Hom` out of the object. The
 bijection on each component is `CategoryTheory.Functor.FullyFaithful.homEquiv` for
 `CategoryTheory.ObjectProperty.fullyFaithfulι`. -/
-def coyonedaIsoIotaCompCoyoneda (G : P.FullSubcategory) :
+def _root_.Stacks.CategoryTheory.ObjectProperty.coyonedaIsoIotaCompCoyoneda (G : P.FullSubcategory) :
     coyoneda.obj (Opposite.op G) ≅ P.ι ⋙ coyoneda.obj (Opposite.op (P.ι.obj G)) :=
   NatIso.ofComponents
     (fun X => Equiv.toIso (P.fullyFaithfulι.homEquiv (X := G) (Y := X)))
@@ -318,14 +318,14 @@ def coyonedaIsoIotaCompCoyoneda (G : P.FullSubcategory) :
 
 /-- **`Hom(𝒢, -)` on a full subcategory commutes with a shape of colimits** as soon as the
 inclusion of the subcategory does and `Hom` out of the image of `𝒢` does. -/
-theorem preservesColimitsOfShape_coyoneda_fullSubcategory (G : P.FullSubcategory)
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.preservesColimitsOfShape_coyoneda_fullSubcategory (G : P.FullSubcategory)
     (K : Type*) [Category K] [hι : PreservesColimitsOfShape K P.ι]
     (hG : PreservesColimitsOfShape K (coyoneda.obj (Opposite.op (P.ι.obj G)))) :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op G)) :=
   have _ := hG
   have _ : PreservesColimitsOfShape K
       (P.ι ⋙ coyoneda.obj (Opposite.op (P.ι.obj G))) := inferInstance
-  preservesColimitsOfShape_of_natIso (P.coyonedaIsoIotaCompCoyoneda G).symm
+  preservesColimitsOfShape_of_natIso ((Stacks.CategoryTheory.ObjectProperty.coyonedaIsoIotaCompCoyoneda P G)).symm
 
 end CategoryTheory.ObjectProperty
 
@@ -337,24 +337,24 @@ universe u v w
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The sheaf condition for `CommRingCat`-valued sheaves on an associated site of a category
 fibred in groupoids is preserved by `forget₂ CommRingCat RingCat`, so the modules of the site are
 modules over the sheaf of rings `AlgebraicGeometry.FibredSite.ringStructureSheafCore`. -/
-theorem hasSheafCompose_associatedTopology (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
-    (BigFppfOver.associatedTopology B S hS p τ).HasSheafCompose
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ).HasSheafCompose
       (forget₂ CommRingCat.{u} RingCat.{u}) :=
-  RingedSite.hasSheafCompose_forget₂_ringCat (ringedSite B S hS p hp τ)
+  Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat (Stacks.AlgebraicGeometry.FibredSite.ringedSite B S hS p hp τ)
 
 /-- The sheaf of rings over which the modules of an associated site are taken is the
 `RingCat`-valued sheaf underlying its structure sheaf, on the nose. -/
-theorem ringSheaf_eq_ringStructureSheafCore (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
-    letI := hasSheafCompose_associatedTopology B S hS p hp τ
-    (Stacks.SheafOfModules.Tensor.ringSheaf (J := (BigFppfOver.associatedTopology B S hS p τ)))
-        (structureSheaf B S hS p hp τ) =
-      ringStructureSheafCore B S hS p hp τ :=
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.ringSheaf_eq_ringStructureSheafCore (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : Stacks.AlgebraicGeometry.SiteKind) :
+    letI := Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology B S hS p hp τ
+    (Stacks.SheafOfModules.Tensor.ringSheaf (J := (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p τ)))
+        (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp τ) =
+      Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp τ :=
   rfl
 
 variable [EssentiallySmall.{u} 𝒳]
@@ -363,20 +363,20 @@ variable [EssentiallySmall.{u} 𝒳]
 big fppf category of `S`.** The fppf site has its objects in `Type (u + 1)` and its morphisms in
 `Type u`; this is its transport to a model with both in `Type u`, which is the shape
 Stacks 0GMZ and Stacks 0GN0 are stated in. -/
-noncomputable abbrev fppfModelRingedSite (hp : p.IsFiberedInGroupoids) : RingedSite.{u, u, u} :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) : Stacks.AlgebraicGeometry.RingedSite.{u, u, u} :=
   Stacks.SheafOfModules.SmallModelSite.ringedSite.{u}
-    (BigFppfOver.associatedTopology B S hS p .fppf) (structureSheaf B S hS p hp .fppf)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedTopology B S hS p .fppf) (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf)
 
 /-- **The `𝒪_𝒳`-modules of a category fibred in groupoids are the sheaves of modules on the
 equi-universe model of its fppf ringed site.** -/
-noncomputable def modulesEquivFppfModelModules (hp : p.IsFiberedInGroupoids) :
-    SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf) ≌
+noncomputable def _root_.Stacks.AlgebraicGeometry.FibredSite.modulesEquivFppfModelModules (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) :
+    SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf) ≌
       SheafOfModules.{u}
-        ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (fppfModelRingedSite B S hS p hp).J))
-          (fppfModelRingedSite B S hS p hp).O) :=
-  letI := hasSheafCompose_associatedTopology B S hS p hp .fppf
+        ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J))
+          (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).O) :=
+  letI := Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology B S hS p hp .fppf
   Stacks.SheafOfModules.SmallModelSite.modulesEquivalence.{u} _
-    (structureSheaf B S hS p hp .fppf)
+    (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf)
 
 open Stacks.SheafOfModules.SmallModelSite in
 /-- **Stacks 0GN0 for the fppf site of a category fibred in groupoids, through its equi-universe
@@ -386,20 +386,20 @@ and that the model satisfies the condition of Stacks 0GMR part (4).
 
 This is the content of both clauses of Stacks 0GQZ; see "What is proved here and what is proved
 elsewhere" in the module docstring for where the two hypotheses are discharged. -/
-theorem preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
-    (hp : p.IsFiberedInGroupoids)
-    (G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hG : ((modulesEquivFppfModelModules B S hS p hp).functor.obj G).IsFinitePresentation)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
+    (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+    (hG : ((Stacks.AlgebraicGeometry.FibredSite.modulesEquivFppfModelModules B S hS p hp).functor.obj G).IsFinitePresentation)
     (K : Type u) [Category.{u} K] [IsFiltered K]
-    (hX : ∃ T : Set (Sheaf (fppfModelRingedSite B S hS p hp).J (Type u)),
-      (∀ H : Sheaf (fppfModelRingedSite B S hS p hp).J (Type u),
+    (hX : ∃ T : Set (Sheaf (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J (Type u)),
+      (∀ H : Sheaf (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L)) :
+        ∀ L ∈ T, Stacks.CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L)) :
     PreservesColimitsOfShape K (coyoneda.obj (Opposite.op G)) :=
-  let := hasSheafCompose_associatedTopology B S hS p hp .fppf
+  let := Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology B S hS p hp .fppf
   preservesColimitsOfShape_coyoneda_of_isFinitePresentation_model.{u}
-    _ (structureSheaf B S hS p hp .fppf) G hG K hX
+    _ (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf) G hG K hX
 
 end General
 
@@ -416,12 +416,12 @@ site itself* rather than on the model. -/
 
 section FppfSiteOfStack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type (u + 1)} [Category.{u} 𝒳] [EssentiallySmall.{u} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS)
+  (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
 
-attribute [local instance] hasSheafify_associatedTopology_over
-  wEqualsLocallyBijective_associatedTopology_over
+attribute [local instance] Stacks.AlgebraicGeometry.FibredSite.hasSheafify_associatedTopology_over
+  Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_over
 
 /-- **Finite presentation is carried to the equi-universe model of the fppf site.** An
 `𝒪_𝒳`-module of finite presentation stays of finite presentation on
@@ -432,16 +432,16 @@ The three site-level inputs of
 `AlgebraicGeometry.BigFppfOver.hasPullbacks_of_isFiberedInGroupoids` (Stacks 06WY),
 `AlgebraicGeometry.FibredSite.hasSheafify_associatedTopology_over` and
 `AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_over`. -/
-theorem isFinitePresentation_modulesEquivFppfModelModules (hp : p.IsFiberedInGroupoids)
-    (G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isFinitePresentation_modulesEquivFppfModelModules (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
     (hG : G.IsFinitePresentation) :
-    ((modulesEquivFppfModelModules B S hS p hp).functor.obj G).IsFinitePresentation :=
-  let := hasSheafCompose_associatedTopology B S hS p hp .fppf
+    ((Stacks.AlgebraicGeometry.FibredSite.modulesEquivFppfModelModules B S hS p hp).functor.obj G).IsFinitePresentation :=
+  let := Stacks.AlgebraicGeometry.FibredSite.hasSheafCompose_associatedTopology B S hS p hp .fppf
   Stacks.SheafOfModules.SmallModelSite.isFinitePresentation_modulesEquivalence.{u}
-    _ (structureSheaf B S hS p hp .fppf)
-    (BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp)
-    (hasSheafify_associatedTopology_over B S hS p .fppf)
-    (wEqualsLocallyBijective_associatedTopology_over B S hS p .fppf) G hG
+    _ (Stacks.AlgebraicGeometry.FibredSite.structureSheaf B S hS p hp .fppf)
+    (Stacks.AlgebraicGeometry.BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS p hp)
+    (Stacks.AlgebraicGeometry.FibredSite.hasSheafify_associatedTopology_over B S hS p .fppf)
+    (Stacks.AlgebraicGeometry.FibredSite.wEqualsLocallyBijective_associatedTopology_over B S hS p .fppf) G hG
 
 /-- **The comparison of Stacks 0GQZ for all modules, with the site hypothesis carried.** Let `𝒳`
 be a category fibred in groupoids over the big fppf
@@ -467,20 +467,20 @@ Finite presentation is `SheafOfModules.IsFinitePresentation`, Mathlib's predicat
 one Stacks 0GN0 is stated over; the site predicate `SheafOfModules.IsFinitePresentationOnSite` of
 Stacks 03DL is converted to it by
 `SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite'`. -/
-theorem isIso_colimit_post_hom_of_isFinitePresentation (hp : p.IsFiberedInGroupoids)
-    (G : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isIso_colimit_post_hom_of_isFinitePresentation (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
     (hG : G.IsFinitePresentation)
     {K : Type u} [Category.{u} K] [IsFiltered K]
-    (D : K ⥤ SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
-    (hX : ∃ T : Set (Sheaf (fppfModelRingedSite B S hS p hp).J (Type u)),
-      (∀ H : Sheaf (fppfModelRingedSite B S hS p hp).J (Type u),
+    (D : K ⥤ SheafOfModules.{u} (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+    (hX : ∃ T : Set (Sheaf (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J (Type u)),
+      (∀ H : Sheaf (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L))
+        ∀ L ∈ T, Stacks.CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L))
     [HasColimit D] [HasColimit (D ⋙ coyoneda.obj (Opposite.op G))] :
     IsIso (colimit.post D (coyoneda.obj (Opposite.op G))) :=
-  have _ := preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
-    B S hS p hp G (isFinitePresentation_modulesEquivFppfModelModules B S hS p hp G hG) K hX
+  have _ := Stacks.AlgebraicGeometry.FibredSite.preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
+    B S hS p hp G (Stacks.AlgebraicGeometry.FibredSite.isFinitePresentation_modulesEquivFppfModelModules B S hS p hp G hG) K hX
   inferInstance
 
 /-- **The comparison of Stacks 0GQZ for quasi-coherent modules, with hypotheses carried.** The
@@ -498,26 +498,26 @@ colimit clause of Stacks 06WV (4),
 This is not Stacks 0GQZ; that, with `hX` discharged for a quasi-compact and quasi-separated
 algebraic stack, is
 `AlgebraicGeometry.Stack.isIso_colimit_post_hom_quasicoherent_of_isQuasiCompactStack`. -/
-theorem isIso_colimit_post_hom_quasicoherent_of_isFinitePresentation
-    (hp : p.IsFiberedInGroupoids) (G : quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
+theorem _root_.Stacks.AlgebraicGeometry.FibredSite.isIso_colimit_post_hom_quasicoherent_of_isFinitePresentation
+    (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (G : Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
     (hG : G.obj.IsFinitePresentation)
     {K : Type u} [Category.{u} K] [IsFiltered K]
-    (D : K ⥤ quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
-    (hX : ∃ T : Set (Sheaf (fppfModelRingedSite B S hS p hp).J (Type u)),
-      (∀ H : Sheaf (fppfModelRingedSite B S hS p hp).J (Type u),
+    (D : K ⥤ Stacks.AlgebraicGeometry.FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS p hp)
+    (hX : ∃ T : Set (Sheaf (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J (Type u)),
+      (∀ H : Sheaf (Stacks.AlgebraicGeometry.FibredSite.fppfModelRingedSite B S hS p hp).J (Type u),
           Sheaf.IsLocallySurjective (terminal.from H) →
             ∃ L ∈ T, Nonempty (L ⟶ H) ∧ Sheaf.IsLocallySurjective (terminal.from L)) ∧
-        ∀ L ∈ T, Sheaf.IsQuasiCompact (L ⨯ L))
+        ∀ L ∈ T, Stacks.CategoryTheory.Sheaf.IsQuasiCompact (L ⨯ L))
     [PreservesColimitsOfShape K
-      (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (ringStructureSheafCore B S hS p hp .fppf)).ι]
+      (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+        (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf)).ι]
     [HasColimit D] [HasColimit (D ⋙ coyoneda.obj (Opposite.op G))] :
     IsIso (colimit.post D (coyoneda.obj (Opposite.op G))) :=
-  have _ := (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-    (ringStructureSheafCore B S hS p hp .fppf)).preservesColimitsOfShape_coyoneda_fullSubcategory
-      G K (preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
+  have _ := (Stacks.CategoryTheory.ObjectProperty.preservesColimitsOfShape_coyoneda_fullSubcategory (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    (Stacks.AlgebraicGeometry.FibredSite.ringStructureSheafCore B S hS p hp .fppf))
+      G K (Stacks.AlgebraicGeometry.FibredSite.preservesColimitsOfShape_coyoneda_fppf_of_isFinitePresentation_model
         B S hS p hp G.obj
-        (isFinitePresentation_modulesEquivFppfModelModules B S hS p hp G.obj hG) K hX)
+        (Stacks.AlgebraicGeometry.FibredSite.isFinitePresentation_modulesEquivFppfModelModules B S hS p hp G.obj hG) K hX))
   inferInstance
 
 end FppfSiteOfStack

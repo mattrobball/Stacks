@@ -62,9 +62,11 @@ the homogeneous decompositions of `b` and of `π b`.
 * [Stacks Project, Tag 09PM](https://stacks.math.columbia.edu/tag/09PM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w x y
 
@@ -585,3 +587,4 @@ end Lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

@@ -33,13 +33,15 @@ it as an `AlgebraicGeometry.Scheme.IdealSheafData`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Restricting a section in two steps is restricting it along the composite inclusion. -/
 private lemma presheaf_map_homOfLE_apply {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V)
@@ -132,7 +134,7 @@ theorem exists_pow_mul_mem_ofAffineFamilyIdeal
     rw [← W.property.self_le_iSup_basicOpen_iff]
     intro x hx
     obtain ⟨U, hU, hxU⟩ := hcover x
-    obtain ⟨f', g', e, hx'⟩ := exists_basicOpen_le_affine_inter W.property U.property x ⟨hx, hxU⟩
+    obtain ⟨f', g', e, hx'⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter W.property U.property x ⟨hx, hxU⟩
     have he : X.affineBasicOpen f' = X.affineBasicOpen g' := Subtype.ext e
     exact TopologicalSpace.Opens.mem_iSup.mpr
       ⟨⟨f', show S (X.affineBasicOpen f') from he ▸ hbasic U g' hU⟩, hx'⟩
@@ -147,7 +149,7 @@ theorem exists_pow_mul_mem_ofAffineFamilyIdeal
       hbasic (X.affineBasicOpen g) (ρ f) hSg
     have hle : X.affineBasicOpen (U := X.affineBasicOpen g) (ρ f) ≤ X.affineBasicOpen f := by
       change X.basicOpen (ρ f) ≤ X.basicOpen f
-      rw [hρ, Scheme.basicOpen_res]
+      rw [hρ, AlgebraicGeometry.Scheme.basicOpen_res]
       exact inf_le_right
     have h1 := ha _ hSf hle
     replace h1 := (presheaf_map_homOfLE_mem_iff _ _ _ _).mp h1
@@ -244,7 +246,7 @@ theorem ideal_ofAffineFamily {U : X.affineOpens} (hU : S U) :
 open satisfying `S` is `J U` is `ofAffineFamily S J`. -/
 theorem eq_ofAffineFamily (I : X.IdealSheafData) (hI : ∀ U, S U → I.ideal U = J U) :
     I = ofAffineFamily S J hcover hbasic hcompat := by
-  refine ext_of_iSup_eq_top (ι := {U : X.affineOpens // S U}) (fun U ↦ U.val) ?_
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top (ι := {U : X.affineOpens // S U}) (fun U ↦ U.val) ?_
     fun U ↦ (hI U.val U.property).trans (ideal_ofAffineFamily S J hcover hbasic hcompat
         U.property).symm
   refine eq_top_iff.mpr fun x _ ↦ ?_
@@ -254,10 +256,10 @@ theorem eq_ofAffineFamily (I : X.IdealSheafData) (hI : ∀ U, S U → I.ideal U 
 /-- **The glued sheaf of ideals is of finite type when the ideals `J U` are finitely
 generated.** -/
 theorem isFiniteType_ofAffineFamily (hfg : ∀ U, S U → (J U).FG) :
-    (ofAffineFamily S J hcover hbasic hcompat).IsFiniteType := by
+    (IsFiniteType (ofAffineFamily S J hcover hbasic hcompat)) := by
   refine isFiniteType_of_forall_exists_basicOpen _ fun U x hx ↦ ?_
   obtain ⟨V, hV, hxV⟩ := hcover x
-  obtain ⟨f, g, e, hxf⟩ := exists_basicOpen_le_affine_inter U.property V.property x ⟨hx, hxV⟩
+  obtain ⟨f, g, e, hxf⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter U.property V.property x ⟨hx, hxV⟩
   have he : X.affineBasicOpen f = X.affineBasicOpen g := Subtype.ext e
   refine ⟨f, hxf, ?_⟩
   rw [he, ideal_ofAffineFamily S J hcover hbasic hcompat (hbasic V g hV),
@@ -265,3 +267,4 @@ theorem isFiniteType_ofAffineFamily (hfg : ∀ U, S U → (J U).FG) :
   exact (hfg V hV).map _
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

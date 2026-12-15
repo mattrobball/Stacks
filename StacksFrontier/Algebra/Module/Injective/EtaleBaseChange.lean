@@ -37,11 +37,13 @@ injective quasi-coherent module.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct
 
 universe u
 
 namespace Module.Injective
+open scoped _root_.Module _root_.Module.Injective
 
 variable {A : Type u} [CommRing A] (C : Type u) [CommRing C] [Algebra A C]
 
@@ -170,3 +172,4 @@ theorem tensorProduct_of_formallyUnramified
 end Unramified
 
 end Module.Injective
+end Stacks

@@ -64,7 +64,7 @@ degrees are made after `DirectSum.of` into the total module, as in
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.GradedCategory MonoidalCategory
+open CategoryTheory _root_.Stacks.CategoryTheory.GradedCategory MonoidalCategory
 
 universe u
 
@@ -112,20 +112,20 @@ is the image of some `c ∈ Corrʳ(X, Y)`. -/
 theorem mem_grade_iff {X Y : (SmoothProjectiveScheme k).FullSubcategory} {r : ℤ}
     {a : (GradedCompositionData.Obj.mk X : (canonicalCorrespondenceCompositionData k).Obj) ⟶
         GradedCompositionData.Obj.mk Y} :
-    a ∈ grade (R := ℚ) _ _ r ↔ ∃ c : SmoothProjectiveCorr X Y r, homOf r c = a := by
+    a ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ r ↔ ∃ c : SmoothProjectiveCorr X Y r, homOf r c = a := by
   rw [GradedCompositionData.mem_grade_iff]
   exact Iff.rfl
 
 /-- The image of `c ∈ Corrʳ(X, Y)` is homogeneous of degree `r`. -/
 theorem homOf_mem_grade {X Y : (SmoothProjectiveScheme k).FullSubcategory} {r : ℤ}
     (c : SmoothProjectiveCorr X Y r) :
-    homOf r c ∈ grade (R := ℚ) _ _ r :=
+    homOf r c ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ r :=
   mem_grade_iff.2 ⟨c, rfl⟩
 
 /-- A morphism homogeneous of degree `r` is the image of its degree-`r` component. -/
 theorem homOf_component {X Y : (SmoothProjectiveScheme k).FullSubcategory} {r : ℤ}
     {a : (GradedCompositionData.Obj.mk X : (canonicalCorrespondenceCompositionData k).Obj) ⟶
-        GradedCompositionData.Obj.mk Y} (ha : a ∈ grade (R := ℚ) _ _ r) :
+        GradedCompositionData.Obj.mk Y} (ha : a ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ r) :
     homOf r (component r a) = a := by
   obtain ⟨c, rfl⟩ := mem_grade_iff.1 ha
   rw [component, DirectSum.component.lof_self]

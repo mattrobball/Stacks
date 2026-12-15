@@ -40,18 +40,18 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type) [CommRing Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} Λ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-  (hfin : ∀ s : GeometricPoint X.obj,
-    Module.Finite Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F))
-  (hproj : ∀ s : GeometricPoint X.obj,
-    Module.Projective Λ ((etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F))
+      (ModuleCat.{u + 1} Λ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+  (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F))
+  (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+    Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor.{u, u + 1, 0} B X Λ s).obj F))
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-  [QuasiCompact f] {s : ConstructibleStratification B X ⊤} (Φ : s.ClosedFiltration)
+  [QuasiCompact f] {s : AlgebraicGeometry.ConstructibleStratification B X ⊤} (Φ : s.ClosedFiltration)
 
 /-- The L-function `L(Z i, F|_{Z i})` of the restriction of `F` to the `i`-th open stratum of a
 closed filtration. -/
@@ -60,7 +60,7 @@ def stageLFunction (i : Fin s.n) : PowerSeries Λ :=
   haveI : IsImmersion (fS B (Φ.toStageStratification.inclusion i)) :=
     Φ.toStageStratification.isImmersion i
   lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B (Φ.toStageStratification.piece i) Λ
-    (smallEtalePullObj B (Φ.toStageStratification.inclusion i) F)
+    (AlgebraicGeometry.smallEtalePullObj B (Φ.toStageStratification.inclusion i) F)
     (fS B (Φ.toStageStratification.inclusion i) ≫ f)
     (finite_etaleModuleStalk_smallEtalePullObj B (Φ.toStageStratification.inclusion i) Λ F hfin)
     (projective_etaleModuleStalk_smallEtalePullObj B (Φ.toStageStratification.inclusion i) Λ F
@@ -80,16 +80,16 @@ variable (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime
 compactification, `RΓ_c` of the restriction of `F` is perfect with characteristic series inverse to
 the L-function of the restriction, then the same holds on `X` for every compactification. -/
 theorem compactSupportCharSeriesInverts_lFunction_of_stages
-    (hstratum : ∀ i : Fin s.n, ∀ J : CompactificationOf (Over.mk
+    (hstratum : ∀ i : Fin s.n, ∀ J : AlgebraicGeometry.CompactificationOf (Over.mk
         (B.inclusion.map (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) ≫ f)),
       CompactSupportCharSeriesInverts Λ kbar p q hcard _ J
-        ((SmallEtale.sheafEquiv B (Φ.stageOpenObj i).obj (Φ.stageOpenObj i).property
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B (Φ.stageOpenObj i).obj (Φ.stageOpenObj i).property
           (ModuleCat.{u + 1} Λ)).functor.obj
-          (smallEtalePullObj B (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) F))
+          (AlgebraicGeometry.smallEtalePullObj B (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) F))
         (stageLFunction B X Λ F hfin hproj f Φ i))
-    (J : CompactificationOf (Over.mk f)) :
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) :
     CompactSupportCharSeriesInverts Λ kbar p q hcard f J
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)
       (lFunctionOfFiniteProjectiveStalks.{u, u + 1, 0} B X Λ F f hfin hproj) := by
   classical
   let L : ℕ → PowerSeries Λ := fun n =>
@@ -112,22 +112,22 @@ section Identity
 
 variable [HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
   [HasLimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ)]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} Λ)]
 
 omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] in
 /-- **A compactification exists** (Nagata, Tag 0F41): a separated morphism of finite type to the
 spectrum of a field. -/
 @[sga "4½ Arcata 4.5.1" "special case"]
 theorem nonempty_compactificationOf [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] :
-    Nonempty (CompactificationOf (Over.mk f)) :=
-  ⟨(hasCompactification_of_compactSpace_quasiSeparatedSpace f).choose⟩
+    Nonempty (AlgebraicGeometry.CompactificationOf (Over.mk f)) :=
+  ⟨(AlgebraicGeometry.hasCompactification_of_compactSpace_quasiSeparatedSpace f).choose⟩
 
 /-- The identity of Tag 03UZ from `det(1 - π^* T | RΓ_c) · L = 1`. -/
 theorem lFunctionCharSeriesIdentity_of_compactSupportCharSeriesInverts
-    (hF : IsConstructibleFlatModuleSheaf B X Λ F) (J : CompactificationOf (Over.mk f))
+    (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (h : CompactSupportCharSeriesInverts Λ kbar p q hcard f J
-      ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)
+      ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.obj F)
       (constructibleFlatLFunction B X Λ F f hF)) :
     LFunctionCharSeriesIdentity B X Λ f kbar F hF J p q hcard := by
   obtain ⟨hp, hL⟩ := h

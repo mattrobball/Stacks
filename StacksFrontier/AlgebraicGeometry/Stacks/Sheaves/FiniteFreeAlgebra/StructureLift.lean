@@ -24,13 +24,15 @@ extension of scalars along `R' → R` is `m`, and the identification of `A'` wit
 * [Stacks Project, Tag 05YQ](https://stacks.math.columbia.edu/tag/05YQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.FiniteFreeAlgebra
+open scoped _root_.AlgebraicGeometry
 
 variable {R' R A' A : Type u} [CommRing R'] [CommRing R] [CommRing A'] [CommRing A]
   [Algebra R' R] [Algebra R' A'] [Algebra R A] {d : ℕ} [NeZero d]
@@ -99,3 +101,4 @@ theorem exists_structure_lift_of_nilpotent_ker [Module.Flat R' A']
 end AlgebraicGeometry.FiniteFreeAlgebra
 
 end
+end Stacks

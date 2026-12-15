@@ -60,10 +60,11 @@ isomorphisms `A ⊗_P P[y] ≃ A[y]` and `P[y] ≃ R[z]`.
 * [Stacks Project, Tag 08YU](https://stacks.math.columbia.edu/tag/08YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -472,3 +473,4 @@ end
 end Dualizing
 
 end
+end Stacks

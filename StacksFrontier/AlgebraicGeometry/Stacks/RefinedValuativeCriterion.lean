@@ -82,9 +82,10 @@ along a flat 1-morphism locally of finite presentation, so does the density of t
 * [Stacks Project, Tag 0E95](https://stacks.math.columbia.edu/tag/0E95)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
@@ -108,8 +109,9 @@ def congrTop (d : DottedArrow x j f y γ) (θ : x ≅ x') :
 end CategoryTheory.DottedArrow
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace AlgebraicStacks
 
@@ -149,10 +151,10 @@ to a dominating valuation ring. -/
 abbrev DiscreteExistenceAlong (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ q : ValuativeSquare B S hS f, IsDiscreteValuationRing q.R →
     ∀ u : schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val,
       q.x = u ≫ h.hom →
         ∃ e : q.DominatingExtension,
-          Nonempty (DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma)
+          Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma)
 
 /-- **The hypothesis of Stacks 0CQM does not depend on the presentation of the generic point.**
 If `f` satisfies the discrete existence part of the valuative criterion along `h`, then every
@@ -162,10 +164,10 @@ theorem DiscreteExistenceAlong.of_iso {h : 𝒰 ⟶ 𝒳} {f : 𝒳 ⟶ 𝒴}
     (hf : DiscreteExistenceAlong B S hS h f) (q : ValuativeSquare B S hS f)
     (hq : IsDiscreteValuationRing q.R)
     (u : schemeFibredCategory B S hS (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val)
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ 𝒰.val)
     (θ : q.x ≅ u ≫ h.hom) :
     ∃ e : q.DominatingExtension,
-      Nonempty (DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) := by
+      Nonempty (CategoryTheory.DottedArrow (e.k ≫ q.x) e.j f.hom (e.a ≫ q.y) e.inducedGamma) := by
   obtain ⟨e, ⟨d⟩⟩ := hf { q with x := u ≫ h.hom, γ := q.γ ≫ (θ.hom ▷ f.hom) } hq u rfl
   let E : q.DominatingExtension :=
     { e with }
@@ -181,8 +183,8 @@ satisfies the discrete existence part of the valuative criterion along `h`, then
 `P.fst` satisfies it along `Q.fst`. -/
 theorem DiscreteExistenceAlong.baseChange {𝒴' : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (h : 𝒰 ⟶ 𝒳)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
-    (Q : Bicategory.TwoCommSq P.snd h)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (Q : CategoryTheory.Bicategory.TwoCommSq P.snd h)
     (hf : DiscreteExistenceAlong B S hS h f) :
     DiscreteExistenceAlong B S hS (𝒰 := Q.pt) Q.fst P.fst := by
   classical
@@ -202,7 +204,7 @@ theorem DiscreteExistenceAlong.baseChange {𝒴' : AlgebraicStacks.{u, w} B S hS
   let E : q.DominatingExtension :=
     { e with }
   have hγ : IsIso E.inducedGamma :=
-    (CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
+    (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
   obtain ⟨E'⟩ := CategoryTheory.DottedArrowBaseChange.dottedArrows_baseChange_equivalence
     E.j (E.k ≫ q.x) P.snd.hom P.fst.hom f.hom (E.a ≫ q.y) g.hom φ
     (asIso E.inducedGamma) hcart
@@ -214,7 +216,7 @@ theorem DiscreteExistenceAlong.baseChange {𝒴' : AlgebraicStacks.{u, w} B S hS
     dsimp only [ValuativeSquare.DominatingExtension.inducedGamma]
     simp only [Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerRightIso_hom,
       Bicategory.whiskerLeftIso_hom]
-    exact CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y q.x P.fst.hom P.snd.hom
+    exact CategoryTheory.CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y q.x P.fst.hom P.snd.hom
       g.hom f.hom e.commute q.γ φ.hom
   exact ⟨E, ⟨E'.inverse.obj
     { a := d.a, α := d.α, β := d.β, compat := hγeq.trans d.compat }⟩⟩
@@ -269,12 +271,12 @@ exactly as `AlgebraicGeometry.Stack.ValuativeCriterion.DiscreteExistenceAlong` p
 hypothesis on dotted arrows. -/
 theorem isProper_inclusion_comp_of_refinedValuativeCriterion
     (h0CQM : ∀ (𝒰' 𝒳' 𝒴' : AlgebraicStacks.{u, w} B S hS) (h' : 𝒰' ⟶ 𝒳') (f' : 𝒳' ⟶ 𝒴'),
-      HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴' →
+      HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴' →
       IsFiniteType B S hS f' → IsFiniteType B S hS h' → IsSeparated B S hS f' →
       @Dense _ (pointTopology B S hS 𝒳'.val) (Set.range (pointsMap B S hS h')) →
       ValuativeCriterion.DiscreteExistenceAlong B S hS h' f' → IsProper B S hS f')
     {𝒞 𝒴 : AlgebraicStacks.{u, w} B S hS} (p : 𝒞 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (W V : OpenSubstack 𝒞) (k : V.toAlgebraicStack ⟶ W.toAlgebraicStack)
     (hk : Nonempty (k ≫ W.inclusion ≅ V.inclusion))
     (hsep : IsSeparated B S hS (W.inclusion ≫ p)) (hft : IsFiniteType B S hS (W.inclusion ≫ p))
@@ -298,25 +300,25 @@ namespace AlgebraicStacks
 Stacks 0CQM, read as universal closedness, holds whenever the target is the algebraic stack of an
 affine locally Noetherian scheme of the site, then `f` is universally closed. -/
 theorem universallyClosed_of_discreteExistenceAlong_of_affine
-    (haff : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
+    (haff : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ (𝒰' 𝒳' : AlgebraicStacks.{u, w} B S hS) (h' : 𝒰' ⟶ 𝒳')
         (f' : 𝒳' ⟶ schemeStack.{u, w} B S hS V),
         IsFiniteType B S hS f' → IsFiniteType B S hS h' → IsSeparated B S hS f' →
         @Dense _ (pointTopology B S hS 𝒳'.val) (Set.range (pointsMap B S hS h')) →
         ValuativeCriterion.DiscreteExistenceAlong B S hS h' f' → UniversallyClosed B S hS f')
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
     UniversallyClosed B S hS f := by
   classical
-  let _ : ObjectProperty.IsLocal (fun T : Scheme.{u} => IsLocallyNoetherian T)
-      (Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})) :=
+  let _ : ObjectProperty.IsLocal (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T)
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     ObjectProperty.IsLocal.of_le Scheme.smoothPrecoverage_le_fppfPrecoverage
   have hchart := (exists_scheme_atlas_iff_forall_scheme B S hS
-    (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴).1 h𝒴
+    (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴).1 h𝒴
   obtain ⟨U, a, hasu, hasm, -⟩ := h𝒴
   have hvsm : ∀ i : ((BigFppfOver.toScheme B S hS).obj U).affineOpens,
       IsSmooth B S hS (schemeStackMap.{u, w} B S hS (affineChartHom U i) ≫ a) := fun i =>
@@ -336,12 +338,12 @@ theorem universallyClosed_of_discreteExistenceAlong_of_affine
     set Q := twoFibreProductSquareAlgebraicStacks B S hS P.snd h
     have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS P.snd h
     have hPsnd : IsSmooth B S hS P.snd :=
-      isSmooth_baseChange B S hS v f P.swap (Bicategory.isTwoFibreProduct_swap hP) (hvsm i)
+      isSmooth_baseChange B S hS v f P.swap (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) (hvsm i)
     exact haff (affineChart U i) (isAffine_affineChart U i) (hchart _ v (hvsm i)) Q.pt P.pt
       Q.fst P.fst (isFiniteType_baseChange B S hS f v P hP hf)
       (isFiniteType_baseChange B S hS h P.snd Q hQ hh)
       (isSeparated_baseChange_of_isTwoFibreProduct B S hS f v P.swap
-        (Bicategory.isTwoFibreProduct_swap hP) hsep)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hP) hsep)
       (dense_range_pointsMap_fst_of_isFlat B S hS P.snd h (isFlat_of_isSmooth B S hS _ hPsnd)
         (isLocallyOfFinitePresentation_of_isSmooth B S hS _ hPsnd) hdense)
       (ValuativeCriterion.DiscreteExistenceAlong.baseChange B S hS f v h P hP Q hlift)
@@ -353,9 +355,9 @@ along `h`. If universal closedness of `f` follows from the same hypotheses for e
 `h'` locally of finite type out of the algebraic stack of an affine scheme, then `f` is
 universally closed. -/
 theorem universallyClosed_of_discreteExistenceAlong_of_affineSource
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ schemeStack.{u, w} B S hS V)
-    (hcore : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+    (hcore : ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ h' : schemeStack.{u, w} B S hS U ⟶ 𝒳, IsLocallyOfFiniteType B S hS h' →
         @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h')) →
         ValuativeCriterion.DiscreteExistenceAlong B S hS h' f → UniversallyClosed B S hS f)
@@ -387,16 +389,16 @@ satisfies the discrete existence part of the valuative criterion along a 1-morph
 of finite type and with dense image, out of the algebraic stack of an affine scheme, then `f` is
 proper. -/
 theorem isProper_of_discreteExistenceAlong_of_affineCore
-    (hcore : ∀ (V : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
+    (hcore : ∀ (V : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) →
       ∀ (𝒳' : AlgebraicStacks.{u, w} B S hS) (f' : 𝒳' ⟶ schemeStack.{u, w} B S hS V),
         IsFiniteType B S hS f' → IsSeparated B S hS f' →
-        ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+        ∀ (U : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
         ∀ h' : schemeStack.{u, w} B S hS U ⟶ 𝒳', IsLocallyOfFiniteType B S hS h' →
           @Dense _ (pointTopology B S hS 𝒳'.val) (Set.range (pointsMap B S hS h')) →
           ValuativeCriterion.DiscreteExistenceAlong B S hS h' f' → UniversallyClosed B S hS f')
     {𝒰 𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (h : 𝒰 ⟶ 𝒳) (f : 𝒳 ⟶ 𝒴)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hf : IsFiniteType B S hS f) (hh : IsFiniteType B S hS h) (hsep : IsSeparated B S hS f)
     (hdense : @Dense _ (pointTopology B S hS 𝒳.val) (Set.range (pointsMap B S hS h)))
     (hlift : ValuativeCriterion.DiscreteExistenceAlong B S hS h f) :
@@ -414,3 +416,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -36,11 +36,13 @@ fibre.
 
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0368.** The Jacobson property of rings descends along a
 faithfully flat quasi-finite algebra. -/
@@ -84,14 +86,14 @@ theorem isJacobsonRing_of_faithfullyFlat_quasiFinite {A B : Type*} [CommRing A] 
     ((vCapD_infinite_of_isJacobsonRing hB q' (algebraMap A B f) hqnotmax hfB).mono hsubset)
 
 private instance jacobsonSpace_isClosedUnderIsomorphisms :
-    ObjectProperty.IsClosedUnderIsomorphisms (fun X : Scheme.{u} => JacobsonSpace X) where
+    ObjectProperty.IsClosedUnderIsomorphisms (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X) where
   of_iso {X _Y} e hX :=
     have : JacobsonSpace X := hX
-    JacobsonSpace.of_isClosedEmbedding (Scheme.homeoOfIso e.symm).isClosedEmbedding
+    JacobsonSpace.of_isClosedEmbedding (AlgebraicGeometry.Scheme.homeoOfIso e.symm).isClosedEmbedding
 
 private instance jacobsonSpace_isLocal_zariski :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => JacobsonSpace X)
-      Scheme.zariskiPrecoverage :=
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
+      AlgebraicGeometry.Scheme.zariskiPrecoverage :=
   isLocal_zariskiPrecoverage_of_openCover _
     (fun {X} U hX =>
       have : JacobsonSpace X := hX
@@ -100,7 +102,7 @@ private instance jacobsonSpace_isLocal_zariski :
 
 /-- The ring of global sections of an affine Jacobson scheme is a Jacobson ring. -/
 @[ega "IV 10.4.2" "special case"]
-private theorem isJacobsonRing_of_jacobsonSpace {X : Scheme.{u}} [IsAffine X]
+private theorem isJacobsonRing_of_jacobsonSpace {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (hX : JacobsonSpace X) : IsJacobsonRing Γ(X, ⊤) :=
   have : JacobsonSpace X := hX
   PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace.mpr
@@ -108,7 +110,7 @@ private theorem isJacobsonRing_of_jacobsonSpace {X : Scheme.{u}} [IsAffine X]
 
 /-- An affine scheme whose ring of global sections is Jacobson is Jacobson. -/
 @[ega "IV 10.4.2" "special case"]
-private theorem jacobsonSpace_of_isJacobsonRing {X : Scheme.{u}} [IsAffine X]
+private theorem jacobsonSpace_of_isJacobsonRing {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (hX : IsJacobsonRing Γ(X, ⊤)) : JacobsonSpace X :=
   have : JacobsonSpace (PrimeSpectrum Γ(X, ⊤)) :=
     PrimeSpectrum.isJacobsonRing_iff_jacobsonSpace.mp hX
@@ -117,22 +119,22 @@ private theorem jacobsonSpace_of_isJacobsonRing {X : Scheme.{u}} [IsAffine X]
 /-- **Stacks Project, Tag 0368.** Being Jacobson is local for fppf coverings of schemes. -/
 @[stacks 0368]
 instance jacobsonSpace_isLocal_fppf :
-    ObjectProperty.IsLocal (fun X : Scheme.{u} => JacobsonSpace X)
-      Scheme.fppfPrecoverage := by
-  refine isLocal_fppfPrecoverage_of_affine (fun X : Scheme.{u} => JacobsonSpace X) ?_ ?_
+    ObjectProperty.IsLocal (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X)
+      AlgebraicGeometry.Scheme.fppfPrecoverage := by
+  refine isLocal_fppfPrecoverage_of_affine (fun X : AlgebraicGeometry.Scheme.{u} => JacobsonSpace X) ?_ ?_
   · intro X S _ _ f _ hfp hSjac
     have : JacobsonSpace S := hSjac
-    have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
-    exact LocallyOfFiniteType.jacobsonSpace f
+    have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+    exact AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace f
   · intro X S hX hS f hflat hfp hsurj hXjac
-    have : IsAffine X := hX
-    have : IsAffine S := hS
+    have : AlgebraicGeometry.IsAffine X := hX
+    have : AlgebraicGeometry.IsAffine S := hS
     let : Algebra Γ(S, ⊤) Γ(X, ⊤) := f.appTop.hom.toAlgebra
-    have : LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
+    have : AlgebraicGeometry.LocallyOfFinitePresentation f := hfp.locallyOfFinitePresentation
     have : Module.FaithfullyFlat Γ(S, ⊤) Γ(X, ⊤) :=
       RingHom.faithfullyFlat_algebraMap_iff.mp <| by
         simpa [RingHom.algebraMap_toAlgebra] using
-          (Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨hflat, hsurj⟩
+          (AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine f).mp ⟨hflat, hsurj⟩
     have : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
       RingHom.finitePresentation_algebraMap.mp
         (by simpa [RingHom.algebraMap_toAlgebra] using f.finitePresentation_appTop)
@@ -146,3 +148,4 @@ instance jacobsonSpace_isLocal_fppf :
       (A := Γ(S, ⊤)) (B := B') (isJacobsonRing_of_finiteType (A := Γ(X, ⊤)))
 
 end AlgebraicGeometry
+end Stacks

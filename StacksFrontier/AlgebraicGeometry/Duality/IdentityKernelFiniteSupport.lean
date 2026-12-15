@@ -60,7 +60,7 @@ the target.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
@@ -71,7 +71,7 @@ finite over that field.**  `Spec κ(y) ⟶ X` is a closed immersion, hence local
 so the composite to `Spec k` is locally of finite type; on a one-point reduced source over a
 Jacobson base, locally of finite type is finite. -/
 @[ega "IV 10.4.11.1" "(i), special case"]
-theorem isFinite_fromSpecResidueField_comp {k : Type u} [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isFinite_fromSpecResidueField_comp {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] {y : ↥X} (hy : IsClosed ({y} : Set ↥X)) :
     IsFinite (X.fromSpecResidueField y ≫ f) := by
   have : IsClosedImmersion (X.fromSpecResidueField y) :=
@@ -81,7 +81,7 @@ theorem isFinite_fromSpecResidueField_comp {k : Type u} [Field k] {X : Scheme.{u
 /-- **`pr_1^{-1}{y} ∩ pr_2^{-1}{y}` is finite for a closed point `y`.**  The fibre of `pr_1` over
 `y` is `Spec κ(y) ×_k X`, on which `pr_2` is the base change of the finite morphism
 `Spec κ(y) ⟶ Spec k`; the set in question is contained in the image of one of its fibres. -/
-theorem finite_preimage_singleton_inter_of_isClosed {k : Type u} [Field k] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.finite_preimage_singleton_inter_of_isClosed {k : Type u} [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] {y : ↥X} (hy : IsClosed ({y} : Set ↥X)) :
     ((Limits.pullback.fst f f).base ⁻¹' ({y} : Set ↥X) ∩
       (Limits.pullback.snd f f).base ⁻¹' ({y} : Set ↥X)).Finite := by

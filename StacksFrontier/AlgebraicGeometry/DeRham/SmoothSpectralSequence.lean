@@ -101,7 +101,7 @@ statement is `Stacks.DeRhamSmooth.exists_boundedDeRhamSpectralSequence_of_smooth
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.FilteredComplex Stacks.DeRhamDirectImage
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
@@ -115,8 +115,8 @@ continuous map is `i`, and its structure map `j^{-1}𝒪_X ⟶ i_*(i ∘ j)^{-1}
 of the unit `𝒪_X ⟶ (i ∘ j)_*(i ∘ j)^{-1}𝒪_X` under the inverse-image/direct-image adjunction
 for `j`, the direct image along `i ∘ j` being the direct image along `j` of the direct image
 along `i`. -/
-def inverseImageMap (X : RingedSpace.{u, u}) {Z W : TopCat.{u}} (i : Z ⟶ W)
-    (j : W ⟶ X.carrier) : inverseImage X (i ≫ j) ⟶ inverseImage X j :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap (X : RingedSpace.{u, u}) {Z W : TopCat.{u}} (i : Z ⟶ W)
+    (j : W ⟶ X.carrier) : Stacks.AlgebraicGeometry.RingedSpace.inverseImage X (i ≫ j) ⟶ Stacks.AlgebraicGeometry.RingedSpace.inverseImage X j :=
   InducedCategory.homMk
     { base := i
       c := (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} j).homEquiv X.sheaf
@@ -127,8 +127,8 @@ def inverseImageMap (X : RingedSpace.{u, u}) {Z W : TopCat.{u}} (i : Z ⟶ W)
 
 /-- The underlying continuous map of `inverseImageMap X i j` is `i`. -/
 @[simp]
-theorem inverseImageMap_base (X : RingedSpace.{u, u}) {Z W : TopCat.{u}} (i : Z ⟶ W)
-    (j : W ⟶ X.carrier) : (inverseImageMap X i j).hom.base = i :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap_base (X : RingedSpace.{u, u}) {Z W : TopCat.{u}} (i : Z ⟶ W)
+    (j : W ⟶ X.carrier) : (Stacks.AlgebraicGeometry.RingedSpace.inverseImageMap X i j).hom.base = i :=
   rfl
 
 end AlgebraicGeometry.RingedSpace
@@ -141,7 +141,7 @@ variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 that of `f`. The relative de Rham complex `Ω^•_{X/S}` is a complex of
 `(f ∘ g)^{-1}𝒪_S`-modules, so this is the morphism along which it is pushed forward to `Y`. -/
 abbrev relativeBase : inverseImageBase (f ≫ g) ⟶ inverseImageBase g :=
-  RingedSpace.inverseImageMap S.toRingedSpace f.base g.base
+  AlgebraicGeometry.RingedSpace.inverseImageMap S.toRingedSpace f.base g.base
 
 /-- The unbounded derived pushforward `Rf_* : D((f ∘ g)^{-1}𝒪_S) ⥤ D(g^{-1}𝒪_S)`, taken as the
 total right derived functor of the pushforward along `relativeBase` on the homotopy category of
@@ -176,7 +176,7 @@ def deRhamFirstPage (p q : ℤ) : Modules (inverseImageBase g) :=
     ((DerivedCategory.homologyFunctor (StrictlyPerfect.OXMod.{u, u, u} Y.toRingedSpace) q).obj
       (((Stacks.Cohomology.TorAmplitude.derTensor Y.toRingedSpace).tensor.obj
         ((DerivedCategory.singleFunctor (StrictlyPerfect.OXMod.{u, u, u} Y.toRingedSpace) 0).obj
-          (Scheme.Hom.relativeDifferentialForms g p))).obj
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g p))).obj
         (DerivedCategory.Plus.ι.obj (derivedDeRhamDirectImage f))))
 
 /-- The spectral sequence of [Stacks, Tag 0FMM] from an arbitrary filtered complex `K` with
@@ -208,12 +208,12 @@ theorem exists_boundedDeRhamSpectralSequence
       IsZero (higherDirectImage (derivedRelativePushforward f g)
         (K.filtration.obj (op p)) n))
     (hgr : ∀ p q : ℤ, Nonempty (higherDirectImage (derivedRelativePushforward f g)
-      ((FilteredObject.gr p).obj K) (p + q) ≅ deRhamFirstPage f g p q)) :
+      ((CategoryTheory.FilteredObject.gr p).obj K) (p + q) ≅ deRhamFirstPage f g p q)) :
     ∃ E : CohomologicalSpectralSequence
         (SheafOfModules.{u} (structureSheafRing (inverseImageBase g))) 1,
-      _root_.IsBounded E ∧
+      IsBounded E ∧
       (∀ p q : ℤ, Nonempty ((E.page 1).X (p, q) ≅ deRhamFirstPage f g p q)) ∧
-      SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) := by
+      CategoryTheory.SpectralSequence.AbutsTo E (fun n => deRhamHigherDirectImage f g n) := by
   have hexhaust : ∀ n : ℤ, ∃ p₁ : ℤ, ∀ p : ℤ, p ≤ p₁ →
       IsIso (higherDirectImageMap (derivedRelativePushforward f g)
         (K.filtration.ι.app (op p)) n) := by
@@ -237,9 +237,9 @@ theorem exists_boundedDeRhamSpectralSequence
   have hj := h.2.2.2.2.2.2.2.2.1
   have hjStep := h.2.2.2.2.2.2.2.2.2.1
   have hjSubquot := h.2.2.2.2.2.2.2.2.2.2.2
-  have hKIGraded (p : ℤ) : ((FilteredObject.gr p).obj J).IsKInjective :=
+  have hKIGraded (p : ℤ) : ((CategoryTheory.FilteredObject.gr p).obj J).IsKInjective :=
     hKISubquot p (p + 1) (by omega)
-  have hjGraded (p : ℤ) : QuasiIso ((FilteredObject.gr p).map j) :=
+  have hjGraded (p : ℤ) : QuasiIso ((CategoryTheory.FilteredObject.gr p).map j) :=
     hjSubquot p (p + 1) (by omega)
   obtain ⟨hpage, hconv⟩ := relativeSpectralSequence_of_filteredKInjectiveResolution
     (relativeBase f g) (derivedRelativePushforward f g) (derivedRelativePushforwardUnit f g)
@@ -248,10 +248,10 @@ theorem exists_boundedDeRhamSpectralSequence
   have hH : (fun n : ℤ => higherDirectImage (derivedRelativePushforward f g) K.X n) =
       fun n : ℤ => deRhamHigherDirectImage f g n := by
     simp only [deRhamHigherDirectImage, hKX]
-  refine ⟨(pushforwardSpectralSequence (relativeBase f g) J).shiftStart (by omega), hfin,
+  refine ⟨(CategoryTheory.SpectralSequence.shiftStart (pushforwardSpectralSequence (relativeBase f g) J) (by omega)), hfin,
     fun p q => ⟨(hpage p q).some ≪≫ (hgr p q).some⟩, ?_⟩
   rw [← hH]
-  exact SpectralSequence.AbutsTo.shiftStart ⟨hinf, F, hF, hbounds, hgriso⟩ (by omega)
+  exact CategoryTheory.SpectralSequence.AbutsTo.shiftStart ⟨hinf, F, hF, hbounds, hgriso⟩ (by omega)
 
 end Stacks.DeRhamSmooth
 

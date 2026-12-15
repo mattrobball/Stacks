@@ -50,21 +50,23 @@ finite presentation used are site-level: extensions
 * [Stacks Project, Tag 06WV](https://stacks.math.columbia.edu/tag/06WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 section ModuleLevel
 
 variable (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-  (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+  (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
 
 include h𝒳
 
@@ -73,7 +75,7 @@ coherent. -/
 theorem isCoherent_of_isFinitePresentationOnSite
     {M : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)}
-    (hM : M.IsFinitePresentationOnSite) : IsCoherent B S hS 𝒳 M :=
+    (hM : (SheafOfModules.IsFinitePresentationOnSite M)) : IsCoherent B S hS 𝒳 M :=
   (isCoherent_iff_isCoherentModule B S hS 𝒳 h𝒳 M).mpr hM
 
 /-- On a locally Noetherian algebraic stack coherence is invariant under isomorphism. -/
@@ -124,7 +126,7 @@ theorem preservesColimitsOfShape_quasicoherentι (K : Type) [SmallCategory K] :
   inferInstance
 
 variable (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-  (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+  (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
 
 include h𝒳
 
@@ -190,8 +192,8 @@ presentation**, for the monoidal structure of `QCoh(𝒪_𝒳)` on the fppf site
 theorem isFinitePresentationOnSite_quasicoherentTensorObj
     (F G : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids)
-    (hF : F.obj.IsFinitePresentationOnSite) (hG : G.obj.IsFinitePresentationOnSite) :
-    (F ⊗ G).obj.IsFinitePresentationOnSite := by
+    (hF : (SheafOfModules.IsFinitePresentationOnSite F.obj)) (hG : (SheafOfModules.IsFinitePresentationOnSite G.obj)) :
+    (SheafOfModules.IsFinitePresentationOnSite (F ⊗ G).obj) := by
   have i1 := FibredSite.hasSheafCompose_associatedTopology B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids .fppf
   have i2 := FibredSite.hasWeakSheafify_associatedTopology B S hS 𝒳.val.val.p
@@ -208,7 +210,7 @@ theorem isFinitePresentationOnSite_quasicoherentTensorObj
         .fppf) F.obj G.obj).symm h
 
 variable (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
-  (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
+  (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) 𝒳)
 
 include h𝒳 in
 /-- **Coherent modules form a monoidal subcategory of `QCoh(𝒪_𝒳)`** on a locally Noetherian
@@ -237,12 +239,12 @@ noncomputable def quasicoherentTensorRightCompιIso
     (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids) :
     letI := FibredSite.monoidalCategory B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf
-    tensorRight F ⋙ (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    MonoidalCategory.tensorRight F ⋙ (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           .fppf)).ι ≅
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-          .fppf)).ι ⋙ tensorRight F.obj :=
+          .fppf)).ι ⋙ MonoidalCategory.tensorRight F.obj :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ by simp)
 
 /-- **Tensoring on the left in `QCoh(𝒪_𝒳)` commutes with all small colimits** ("colimits of
@@ -281,7 +283,7 @@ theorem preservesColimitsOfSize_quasicoherentTensorLeft
 theorem preservesColimitsOfSize_quasicoherentTensorRight
     (F : FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids) :
-    PreservesColimitsOfSize.{u, u} (tensorRight F) := by
+    PreservesColimitsOfSize.{u, u} (MonoidalCategory.tensorRight F) := by
   let := FibredSite.monoidalCategory B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf
   have := FibredSite.preservesColimitsOfSize_quasicoherentInclusion' B S hS 𝒳.val.val.p
     𝒳.val.isFiberedInGroupoids
@@ -291,12 +293,12 @@ theorem preservesColimitsOfSize_quasicoherentTensorRight
     (.fppf : SiteKind)
   have i3 := FibredSite.wEqualsLocallyBijective_associatedTopology B S hS 𝒳.val.val.p
     (.fppf : SiteKind)
-  have : PreservesColimitsOfSize.{u, u} (tensorRight F.obj) :=
+  have : PreservesColimitsOfSize.{u, u} (MonoidalCategory.tensorRight F.obj) :=
     Stacks.SheafOfModules.preservesColimitsOfSize_tensorRight
       (FibredSite.structureSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids .fppf).obj
       (FibredSite.structureRingPresheaf_isSheaf B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
         .fppf) F.obj
-  have : PreservesColimitsOfSize.{u, u} (tensorRight F ⋙
+  have : PreservesColimitsOfSize.{u, u} (MonoidalCategory.tensorRight F ⋙
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
           .fppf)).ι) :=
@@ -310,3 +312,4 @@ end Monoidal
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

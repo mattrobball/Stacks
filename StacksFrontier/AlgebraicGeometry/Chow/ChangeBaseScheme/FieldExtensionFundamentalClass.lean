@@ -61,7 +61,7 @@ theorem baseChangeChowPullback_fundamentalChowClass (n : ℤ) :
     have h := (isClopenDecomposition_dimPart sX).opensRange_ι_equiv Equiv.ulift
     convert h using 2 with d
     exact (Scheme.Opens.opensRange_ι _).symm
-  let m : ∀ d, (pullback ((U d).ι ≫ sX) B.g : Scheme.{u}) ⟶ pullback sX B.g :=
+  let m : ∀ d, (Limits.pullback ((U d).ι ≫ sX) B.g : Scheme.{u}) ⟶ Limits.pullback sX B.g :=
     fun d => baseChangeMorphism B sX (U d).ι
   have hm : ∀ d, m d ≫ pullback.snd sX B.g = pullback.snd ((U d).ι ≫ sX) B.g :=
     fun d => baseChangeMorphism_comp_snd B sX (U d).ι
@@ -74,8 +74,8 @@ theorem baseChangeChowPullback_fundamentalChowClass (n : ℤ) :
   rw [baseChangeChowPullback_chowGroupRestrict B sX (U d).ι n,
     chowGroupRestrict_fundamentalChowClass_of_isOpenImmersion,
     chowGroupRestrict_fundamentalChowClass_of_isOpenImmersion]
-  have hd : RelativeDimension ((U d).ι ≫ sX) d.down := relativeDimension_partBase sX d.down
-  have hd' : RelativeDimension (pullback.snd ((U d).ι ≫ sX) B.g) d.down :=
+  have hd : AlgebraicGeometry.RelativeDimension ((U d).ι ≫ sX) d.down := relativeDimension_partBase sX d.down
+  have hd' : AlgebraicGeometry.RelativeDimension (pullback.snd ((U d).ι ≫ sX) B.g) d.down :=
     relativeDimension_pullbackSnd _ hd _
   have hc : B.c = 0 := rfl
   by_cases hn : n = d.down
@@ -99,12 +99,12 @@ theorem baseChangeChowPullback_fundamentalChowClass (n : ℤ) :
   · rw [fundamentalChowClass_eq_zero_of_relativeDimension k _ hd hn, map_zero,
       fundamentalChowClass_eq_zero_of_relativeDimension k' _ hd' (by rw [hc, add_zero]; exact hn)]
 
-variable [IsNoetherian X]
+variable [AlgebraicGeometry.IsNoetherian X]
 
 /-- The base change `X ×_k k'` of a Noetherian scheme `X` smooth over `k` along the field extension
 `k'/k` is Noetherian. -/
 instance isNoetherian_pullback_fieldExtension :
-    IsNoetherian (pullback sX (fieldExtensionBaseChangeSituation k k').g : Scheme.{u}) := by
+    AlgebraicGeometry.IsNoetherian (Limits.pullback sX (fieldExtensionBaseChangeSituation k k').g : Scheme.{u}) := by
   have : QuasiCompact sX := (quasiCompact_iff_compactSpace sX).mpr inferInstance
   exact isNoetherian_of_quasiCompact_fieldChowSituation k'
     (pullback.snd sX (fieldExtensionBaseChangeSituation k k').g)
@@ -122,7 +122,7 @@ theorem rationalBaseChangeChowPullback_rationalFundamentalClass :
   set D := (fundamentalClassDegrees_finite (fieldChowSituation k) sX).toFinset
   set D' := (fundamentalClassDegrees_finite (fieldChowSituation k') sX').toFinset
   have hsum : ∀ (T : Scheme.{u}) (C : ChowSituation.{u}) (sT : T ⟶ C.S) [LocallyOfFiniteType sT]
-      [IsNoetherian T] (E S : Finset ℤ), (fundamentalClassDegrees_finite C sT).toFinset = E →
+      [AlgebraicGeometry.IsNoetherian T] (E S : Finset ℤ), (fundamentalClassDegrees_finite C sT).toFinset = E →
       E ⊆ S → rationalFundamentalClass C sT =
         ∑ n ∈ S, DirectSum.of (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sT j) n
           ((1 : ℚ) ⊗ₜ[ℤ] fundamentalChowClass C sT n) := by

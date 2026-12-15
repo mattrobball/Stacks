@@ -197,25 +197,25 @@ universe m
 
 /-- A section of `M.piece k` over `V`, transported into degree `n` when `n = k` and replaced by
 zero otherwise. -/
-noncomputable def degSection {A : GradedAlgebra.{t, a} R} (M : GradedModule.{t, a, m} A)
+noncomputable def _root_.Stacks.SheafOfModules.degSection {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (M : Stacks.SheafOfModules.GradedModule.{t, a, m} A)
     (k n : ℤ) (V : Cᵒᵖ) (y : (M.piece k).val.obj V) : (M.piece n).val.obj V :=
-  if h : k = n then castHom M.piece h V y else 0
+  if h : k = n then Stacks.SheafOfModules.castHom M.piece h V y else 0
 
 /-- Transporting a degree-`k` section into degree `k` does nothing. -/
-theorem degSection_self {A : GradedAlgebra.{t, a} R} (M : GradedModule.{t, a, m} A)
-    (k : ℤ) (V : Cᵒᵖ) (y : (M.piece k).val.obj V) : degSection M k k V y = y := by
-  simp [degSection, castHom_rfl]
+theorem _root_.Stacks.SheafOfModules.degSection_self {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (M : Stacks.SheafOfModules.GradedModule.{t, a, m} A)
+    (k : ℤ) (V : Cᵒᵖ) (y : (M.piece k).val.obj V) : Stacks.SheafOfModules.degSection M k k V y = y := by
+  simp [Stacks.SheafOfModules.degSection, Stacks.SheafOfModules.castHom_rfl]
 
 /-- `degSection` commutes with restriction. -/
-theorem degSection_naturality {A : GradedAlgebra.{t, a} R} (M : GradedModule.{t, a, m} A)
+theorem _root_.Stacks.SheafOfModules.degSection_naturality {A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R} (M : Stacks.SheafOfModules.GradedModule.{t, a, m} A)
     (k n : ℤ) {V V' : Cᵒᵖ} (f : V ⟶ V') (y : (M.piece k).val.obj V) :
-    (M.piece n).val.map f (degSection M k n V y) =
-      degSection M k n V' ((M.piece k).val.map f y) := by
+    (M.piece n).val.map f (Stacks.SheafOfModules.degSection M k n V y) =
+      Stacks.SheafOfModules.degSection M k n V' ((M.piece k).val.map f y) := by
   by_cases h : k = n
   · subst h
-    rw [degSection_self]
-    exact (degSection_self M k V' _).symm
-  · simp only [degSection, h, reduceDIte, map_zero]
+    rw [Stacks.SheafOfModules.degSection_self]
+    exact (Stacks.SheafOfModules.degSection_self M k V' _).symm
+  · simp only [Stacks.SheafOfModules.degSection, h, reduceDIte, map_zero]
     rfl
 
 end DegSection
@@ -230,76 +230,76 @@ variable [HasWeakSheafify J (Type max u v a w)]
 
 /-- The sheaf represented by `U`, regarded as a sheaf of graded sets all of whose local sections
 have degree `k`. -/
-noncomputable def reprGradedSets (J : GrothendieckTopology C)
+noncomputable def _root_.Stacks.SheafOfModules.reprGradedSets (J : GrothendieckTopology C)
     [HasWeakSheafify J (Type max u v w)] (U : C) (k : ℤ) :
     Stacks.SheafOfGradedSets.{max u v w} J :=
   Stacks.constDeg (Stacks.reprSheaf.{max u w} J U) k
 
 /-- The extension by zero of the degree-`k` shift of the algebra, `j_{U!} A_U[k]`: the free graded
 `A`-module on one homogeneous generator of degree `k` supported on `U`. -/
-noncomputable def extByZero (A : GradedAlgebra.{t, a} R) (U : C) (k : ℤ) :
-    GradedModule.{t, a, max u v a w} A :=
-  freeGradedModule A (reprGradedSets.{max a w} J U k)
+noncomputable def _root_.Stacks.SheafOfModules.extByZero (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (U : C) (k : ℤ) :
+    Stacks.SheafOfModules.GradedModule.{t, a, max u v a w} A :=
+  Stacks.SheafOfModules.freeGradedModule A (Stacks.SheafOfModules.reprGradedSets.{max a w} J U k)
 
 /-- The universal degree-`k` section of `j_{U!} A_U[k]` over `U`. -/
-noncomputable def extByZeroGen (A : GradedAlgebra.{t, a} R) (U : C) (k : ℤ) :
-    ((extByZero.{w} A U k).piece k).val.obj (Opposite.op U) :=
-  freeGeneratorSection A (reprGradedSets.{max a w} J U k) k (Opposite.op U)
+noncomputable def _root_.Stacks.SheafOfModules.extByZeroGen (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R) (U : C) (k : ℤ) :
+    ((Stacks.SheafOfModules.extByZero.{w} A U k).piece k).val.obj (Opposite.op U) :=
+  Stacks.SheafOfModules.freeGeneratorSection A (Stacks.SheafOfModules.reprGradedSets.{max a w} J U k) k (Opposite.op U)
     (Stacks.reprSection.{max u a w} J U) (Stacks.constDeg_hasDegree _ k _ _)
 
 /-- The family of homogeneous generators attached to a single degree-`k` section `x` of `M` over
 `U`: the generator of a local section `s` of the representable sheaf is the image of `x` under the
 morphism of sheaves of sets that `s` names. -/
-noncomputable def extByZeroFamily (A : GradedAlgebra.{t, a} R)
-    (M : GradedModule.{t, a, max u v a w} A) (U : C) (k : ℤ)
+noncomputable def _root_.Stacks.SheafOfModules.extByZeroFamily (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R)
+    (M : Stacks.SheafOfModules.GradedModule.{t, a, max u v a w} A) (U : C) (k : ℤ)
     (x : (M.piece k).val.obj (Opposite.op U)) :
-    GradedGeneratorFamily (reprGradedSets.{max a w} J U k) M where
+    Stacks.SheafOfModules.GradedGeneratorFamily (Stacks.SheafOfModules.reprGradedSets.{max a w} J U k) M where
   app n V s _ :=
-    degSection M k n V
+    Stacks.SheafOfModules.degSection M k n V
       ((Stacks.reprSheafLift.{max u a w} (Stacks.setSheaf (M.piece k)) x).hom.app V s)
   naturality n {_V V'} f s _ _ :=
-    (degSection_naturality M k n f _).trans
-      (congrArg (fun z ↦ degSection M k n V' z)
+    (Stacks.SheafOfModules.degSection_naturality M k n f _).trans
+      (congrArg (fun z ↦ Stacks.SheafOfModules.degSection M k n V' z)
         (NatTrans.naturality_apply
           (Stacks.reprSheafLift.{max u a w} (Stacks.setSheaf (M.piece k)) x).hom f s).symm)
 
 /-- The homomorphism `j_{U!} A_U[k] ⟶ M` attached to a degree-`k` section of `M` over `U`. -/
-noncomputable def extByZeroHom (A : GradedAlgebra.{t, a} R)
-    (M : GradedModule.{t, a, max u v a w} A) (U : C) (k : ℤ)
-    (x : (M.piece k).val.obj (Opposite.op U)) : extByZero.{w} A U k ⟶ M :=
-  liftHom A (reprGradedSets.{max a w} J U k) M (extByZeroFamily.{w} A M U k x)
+noncomputable def _root_.Stacks.SheafOfModules.extByZeroHom (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R)
+    (M : Stacks.SheafOfModules.GradedModule.{t, a, max u v a w} A) (U : C) (k : ℤ)
+    (x : (M.piece k).val.obj (Opposite.op U)) : Stacks.SheafOfModules.extByZero.{w} A U k ⟶ M :=
+  Stacks.SheafOfModules.liftHom A (Stacks.SheafOfModules.reprGradedSets.{max a w} J U k) M (Stacks.SheafOfModules.extByZeroFamily.{w} A M U k x)
 
 /-- The homomorphism `j_{U!} A_U[k] ⟶ M` attached to a degree-`k` section `x` of `M` over `U`
 carries the universal generator to `x`. -/
-theorem extByZeroHom_gen (A : GradedAlgebra.{t, a} R)
-    (M : GradedModule.{t, a, max u v a w} A) (U : C) (k : ℤ)
+theorem _root_.Stacks.SheafOfModules.extByZeroHom_gen (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R)
+    (M : Stacks.SheafOfModules.GradedModule.{t, a, max u v a w} A) (U : C) (k : ℤ)
     (x : (M.piece k).val.obj (Opposite.op U)) :
-    ((extByZeroHom.{w} A M U k x).app k).val.app (Opposite.op U)
-      (extByZeroGen.{w} A U k) = x :=
-  (liftHom_generator A (reprGradedSets.{max a w} J U k) M (extByZeroFamily.{w} A M U k x) k
+    ((Stacks.SheafOfModules.extByZeroHom.{w} A M U k x).app k).val.app (Opposite.op U)
+      (Stacks.SheafOfModules.extByZeroGen.{w} A U k) = x :=
+  (Stacks.SheafOfModules.liftHom_generator A (Stacks.SheafOfModules.reprGradedSets.{max a w} J U k) M (Stacks.SheafOfModules.extByZeroFamily.{w} A M U k x) k
       (Opposite.op U) _ _).trans
-    ((degSection_self M k (Opposite.op U) _).trans
+    ((Stacks.SheafOfModules.degSection_self M k (Opposite.op U) _).trans
       (Stacks.reprSheafLift_reprSection (Stacks.setSheaf (M.piece k)) x))
 
 /-- The objects `j_{U!} A_U[k]` jointly separate graded modules: two homomorphisms of graded
 modules which agree after composition with every homomorphism out of every `j_{U!} A_U[k]` are
 equal. -/
-theorem gradedModule_hom_ext_of_extByZero (A : GradedAlgebra.{t, a} R)
-    {M N : GradedModule.{t, a, max u v a w} A} {f₁ f₂ : M ⟶ N}
-    (h : ∀ (U : C) (k : ℤ) (g : extByZero.{w} A U k ⟶ M), g ≫ f₁ = g ≫ f₂) : f₁ = f₂ := by
-  refine GradedModule.Hom.ext fun n ↦ ?_
+theorem _root_.Stacks.SheafOfModules.gradedModule_hom_ext_of_extByZero (A : Stacks.SheafOfModules.GradedAlgebra.{t, a} R)
+    {M N : Stacks.SheafOfModules.GradedModule.{t, a, max u v a w} A} {f₁ f₂ : M ⟶ N}
+    (h : ∀ (U : C) (k : ℤ) (g : Stacks.SheafOfModules.extByZero.{w} A U k ⟶ M), g ≫ f₁ = g ≫ f₂) : f₁ = f₂ := by
+  refine Stacks.SheafOfModules.GradedModule.Hom.ext fun n ↦ ?_
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
   intro V
   refine ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_)
   have hg := congrArg
-    (fun q : extByZero.{w} A V.unop n ⟶ N ↦ (q.app n).val.app V (extByZeroGen.{w} A V.unop n))
-    (h V.unop n (extByZeroHom.{w} A M V.unop n x))
+    (fun q : Stacks.SheafOfModules.extByZero.{w} A V.unop n ⟶ N ↦ (q.app n).val.app V (Stacks.SheafOfModules.extByZeroGen.{w} A V.unop n))
+    (h V.unop n (Stacks.SheafOfModules.extByZeroHom.{w} A M V.unop n x))
   change (f₁.app n).val.app V
-      (((extByZeroHom.{w} A M V.unop n x).app n).val.app V (extByZeroGen.{w} A V.unop n)) =
+      (((Stacks.SheafOfModules.extByZeroHom.{w} A M V.unop n x).app n).val.app V (Stacks.SheafOfModules.extByZeroGen.{w} A V.unop n)) =
     (f₂.app n).val.app V
-      (((extByZeroHom.{w} A M V.unop n x).app n).val.app V (extByZeroGen.{w} A V.unop n)) at hg
-  rwa [extByZeroHom_gen A M V.unop n x] at hg
+      (((Stacks.SheafOfModules.extByZeroHom.{w} A M V.unop n x).app n).val.app V (Stacks.SheafOfModules.extByZeroGen.{w} A V.unop n)) at hg
+  rwa [Stacks.SheafOfModules.extByZeroHom_gen A M V.unop n x] at hg
 
 end ExtByZero
 

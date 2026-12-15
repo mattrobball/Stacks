@@ -45,13 +45,15 @@ module mean goodness and K-flatness of that right module (Tag 0FRM).
 * [Stacks Project, Tag 0FRM](https://stacks.math.columbia.edu/tag/0FRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf
 
 universe t a m s z v u v₁ u₁
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -156,7 +158,7 @@ section LeftKFlat
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
-  {Osharp : Sheaf J CommRingCat.{t}} {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {Osharp : Sheaf J CommRingCat.{t}} {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The tensor product of an acyclic module with a left module which is K-flat is acyclic.**
 Let `L` be a left differential graded `A`-module which is K-flat as a right differential graded
@@ -186,7 +188,7 @@ differential graded `𝒜`-module. Then the canonical map `ℳ ⊗^𝐋_𝒜 �
 isomorphism of functors. -/
 theorem isIso_derivedTensorProductCounit
     (hN : RelativeTensor.IsKFlat.{u, u, u, u}
-      (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)).op)
+      (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)).op)
       N.toLeftDifferentialGradedModule.opRight) :
     IsIso (derivedTensorProductCounit N) :=
   isIso_derivedTensorCounit (tensorExactnessData N) fun _ hK =>
@@ -196,7 +198,7 @@ theorem isIso_derivedTensorProductCounit
 product**: the natural isomorphism `ℳ ⊗^𝐋_𝒜 𝒩 ≅ ℳ ⊗_𝒜 𝒩` of Tag 0FTK. -/
 noncomputable def derivedTensorProductIsoTensor
     (hN : RelativeTensor.IsKFlat.{u, u, u, u}
-      (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)).op)
+      (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)).op)
       N.toLeftDifferentialGradedModule.opRight) :
     toDerivedCategory.{u, u, u} A ⋙ derivedTensorProduct N ≅
       HomotopyCategory.pullbackTensor idPullbackDataHomotopyExtension (tensorData N) ⋙
@@ -211,7 +213,7 @@ map from the derived tensor product to the tensor product is an isomorphism of f
 @[stacks 0FTK "M ⊗^L_A N = M ⊗_A N for N good as a left module"]
 theorem isIso_derivedTensorProductCounit_of_isGood
     (hN : IsGoodToposBaseChange.{u, v₁, u₁} (Y := X.toRingedTopos)
-      (A := (A : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)).op)
+      (A := (A : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)).op)
       N.toLeftDifferentialGradedModule.opRight) :
     IsIso (derivedTensorProductCounit N) :=
   isIso_derivedTensorProductCounit N hN.isKFlat
@@ -223,3 +225,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

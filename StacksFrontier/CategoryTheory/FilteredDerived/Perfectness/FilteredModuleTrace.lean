@@ -27,7 +27,8 @@ the induced endomorphisms on its graded pieces.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 open scoped BigOperators
 
 universe u v w
@@ -171,7 +172,7 @@ public theorem projectiveModuleTrace_eq_sum_grP (R : Type u) [Ring R]
   obtain ⟨b, hb⟩ := P.property.exists_isZero_obj
   let q := max a b
   have hzeroQ : Limits.IsZero (P.obj.filtration.obj (op q)) :=
-    P.obj.filtration.isZero_obj_of_le (le_max_right a b) hb
+    (Filtration.isZero_obj_of_le P.obj.filtration (le_max_right a b) hb)
   have hzero_fp (p : ℤ) (hz : Limits.IsZero (P.obj.filtration.obj (op p))) :
       Module.Finite R (P.obj.filtration.obj (op p)) ∧
         Projective (P.obj.filtration.obj (op p)) := by
@@ -203,8 +204,8 @@ public theorem projectiveModuleTrace_eq_sum_grP (R : Type u) [Ring R]
         Projective (P.obj.filtration.obj (op p)) := by
     by_cases hp : p ≤ q
     · exact hall p hp
-    · exact hzero_fp p (P.obj.filtration.isZero_obj_of_le
-        (le_trans (le_max_right a b) (le_of_lt (lt_of_not_ge hp))) hb)
+    · exact hzero_fp p ((Filtration.isZero_obj_of_le P.obj.filtration
+        (le_trans (le_max_right a b) (le_of_lt (lt_of_not_ge hp))) hb))
   let U : ℤ → AdditiveCommutatorQuotient R := fun p =>
     (have : Module.Finite R (P.obj.filtration.obj (op p)) := (hmodules p).1;
      have : Projective (P.obj.filtration.obj (op p)) := (hmodules p).2;
@@ -293,7 +294,7 @@ public theorem projectiveModuleTrace_eq_sum_grP (R : Type u) [Ring R]
     rw [htrace, finsum_eq_finsetSum_of_support_subset G hsupport,
       int_telescoping_sum U G a b hab hrec, hUzero b hb, zero_add]
   · have hzeroA : Limits.IsZero (P.obj.filtration.obj (op a)) :=
-      P.obj.filtration.isZero_obj_of_le (le_of_not_ge hab) hb
+      (Filtration.isZero_obj_of_le P.obj.filtration (le_of_not_ge hab) hb)
     have hGall (p : ℤ) : G p = 0 := by
       by_cases hp : p < a
       · exact hGzeroLow p hp
@@ -301,3 +302,4 @@ public theorem projectiveModuleTrace_eq_sum_grP (R : Type u) [Ring R]
     rw [htrace, hUzero a hzeroA, finsum_congr hGall, finsum_zero]
 
 end CategoryTheory.FilteredDerived
+end Stacks

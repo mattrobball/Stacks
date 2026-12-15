@@ -127,16 +127,16 @@ theorem preservesColimitsOfShape_discrete_rightDerived :
         SheafOfModules.toSheaf.{u} S.ringCatSheaf) :=
     (preservesColimitsOfShape_iff_of_natIso
       (rightDerivedPushforwardToSheafIso f p).symm).mp habforget
-  refine preservesColimitsOfShape_discrete_of_isIso_sigmaComparison _ fun M ↦ ?_
+  refine CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_isIso_sigmaComparison _ fun M ↦ ?_
   have hcomp : IsIso (sigmaComparison
       ((Scheme.Modules.pushforward f).rightDerived p ⋙
         SheafOfModules.toSheaf.{u} S.ringCatSheaf) M) :=
-    isIso_sigmaComparison_of_preservesColimit _ M hforgetab.preservesColimit
-  have hforget := isIso_sigmaComparison_of_preservesColimit
+    CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit _ M hforgetab.preservesColimit
+  have hforget := CategoryTheory.Limits.isIso_sigmaComparison_of_preservesColimit
     (SheafOfModules.toSheaf.{u} S.ringCatSheaf)
     (fun j ↦ ((Scheme.Modules.pushforward f).rightDerived p).obj (M j))
     htoS.preservesColimit
-  exact isIso_sigmaComparison_of_isIso_comp ((Scheme.Modules.pushforward f).rightDerived p)
+  exact CategoryTheory.Limits.isIso_sigmaComparison_of_isIso_comp ((Scheme.Modules.pushforward f).rightDerived p)
     (SheafOfModules.toSheaf.{u} S.ringCatSheaf) M
     (inferInstance : Functor.ReflectsIsomorphisms (SheafOfModules.toSheaf.{u} S.ringCatSheaf))
     hcomp hforget

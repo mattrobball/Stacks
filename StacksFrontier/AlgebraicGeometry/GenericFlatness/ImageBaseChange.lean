@@ -74,7 +74,7 @@ namespace AlgebraicGeometry
 over `T` commutes with arbitrary base change on `T`: for every `g : T' ⟶ T` the kernel ideal
 sheaf of the base change of `f` along `g` is the inverse image of the kernel ideal sheaf of
 `f`. -/
-def ImageCommutesWithBaseChange {T : Scheme.{u}} {X Y : Over T} (f : X ⟶ Y) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.ImageCommutesWithBaseChange {T : Scheme.{u}} {X Y : Over T} (f : X ⟶ Y) : Prop :=
   ∀ {T' : Scheme.{u}} (g : T' ⟶ T),
     (((Over.pullback g).map f).left).ker = f.left.ker.comap (pullback.fst Y.hom g)
 
@@ -207,7 +207,7 @@ theorem idealSheafData_eq_of_comap_eq {X : Scheme.{u}} {ι : Type*} {Z : ι → 
     (hcov : ⋃ i, Set.range (p i).base = Set.univ)
     {I J : X.IdealSheafData} (h : ∀ i, I.comap (p i) = J.comap (p i)) : I = J := by
   have := hp
-  refine Scheme.IdealSheafData.eq_of_comap_eq_of_iUnion_range_eq_univ
+  refine AlgebraicGeometry.Scheme.IdealSheafData.eq_of_comap_eq_of_iUnion_range_eq_univ
     (Z := fun ij : (i : ι) × (Z i).affineCover.I₀ ↦ (Z ij.1).affineCover.X ij.2)
     (fun ij ↦ (Z ij.1).affineCover.f ij.2 ≫ p ij.1) ?_ ?_
   · refine Set.eq_univ_of_forall fun x ↦ ?_
@@ -230,7 +230,7 @@ theorem idealSheafData_eq_of_comap_eq_openCover {X : Scheme.{u}}
 theorem imageCommutesWithBaseChange_of_isIso {T : Scheme.{u}}
     {X Y X' Y' : Over T} {f : X ⟶ Y} {f' : X' ⟶ Y'}
     (eX : X' ≅ X) (eY : Y' ≅ Y) (w : f' ≫ eY.hom = eX.hom ≫ f)
-    (hf : ImageCommutesWithBaseChange f) : ImageCommutesWithBaseChange f' := by
+    (hf : AlgebraicGeometry.ImageCommutesWithBaseChange f) : AlgebraicGeometry.ImageCommutesWithBaseChange f' := by
   have hX : IsIso eX.hom.left := (Over.forget T).map_isIso eX.hom
   have hY : IsIso eY.hom.left := (Over.forget T).map_isIso eY.hom
   have hw : f'.left ≫ eY.hom.left = eX.hom.left ≫ f.left := congrArg (fun k ↦ k.left) w
@@ -245,8 +245,8 @@ theorem imageCommutesWithBaseChange_of_isIso {T : Scheme.{u}}
 
 /-- Compatibility with base change is stable under base change. -/
 theorem imageCommutesWithBaseChange_pullback {T T' : Scheme.{u}}
-    {X Y : Over T} {f : X ⟶ Y} (hf : ImageCommutesWithBaseChange f)
-    (g : T' ⟶ T) : ImageCommutesWithBaseChange ((Over.pullback g).map f) := by
+    {X Y : Over T} {f : X ⟶ Y} (hf : AlgebraicGeometry.ImageCommutesWithBaseChange f)
+    (g : T' ⟶ T) : AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map f) := by
   intro T'' h
   rw [hf g]
   exact ker_eq_comap_comap_of_isIso_square _ _ _ _ (overPullback_map_left_comparison f g h)
@@ -256,8 +256,8 @@ theorem imageCommutesWithBaseChange_pullback {T T' : Scheme.{u}}
 through a morphism over which it is already known. -/
 theorem imageCommutesWithBaseChange_comp {S T U : Scheme.{u}}
     {X Y : Over S} {f : X ⟶ Y} (g : T ⟶ S) (h : U ⟶ T)
-    (hf : ImageCommutesWithBaseChange ((Over.pullback g).map f)) :
-    ImageCommutesWithBaseChange ((Over.pullback (h ≫ g)).map f) :=
+    (hf : AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map f)) :
+    AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback (h ≫ g)).map f) :=
   imageCommutesWithBaseChange_of_isIso
     ((Over.pullbackComp h g).app X) ((Over.pullbackComp h g).app Y)
     ((Over.pullbackComp h g).hom.naturality f)
@@ -272,7 +272,7 @@ theorem imageCommutesWithBaseChange_of_isAffine_base {T : Scheme.{u}}
     (h : ∀ {T' : Scheme.{u}} [IsAffine T'] (g : T' ⟶ T),
       (((Over.pullback g).map f).left).ker =
         f.left.ker.comap (pullback.fst Y.hom g)) :
-    ImageCommutesWithBaseChange f := by
+    AlgebraicGeometry.ImageCommutesWithBaseChange f := by
   intro T' g
   let Xg := (Over.pullback g).obj X
   let Yg := (Over.pullback g).obj Y
@@ -360,7 +360,7 @@ theorem imageCommutesWithBaseChange_of_flat_appTop
     (φ : Γ(Y.left, ⊤) →ₐ[Γ(T, ⊤)] Γ(X.left, ⊤)) (hφ : φ.toRingHom = f.left.appTop.hom)
     [Module.Flat Γ(T, ⊤) Γ(X.left, ⊤)]
     [Module.Flat Γ(T, ⊤) (Γ(X.left, ⊤) ⧸ LinearMap.range φ.toLinearMap)] :
-    ImageCommutesWithBaseChange f :=
+    AlgebraicGeometry.ImageCommutesWithBaseChange f :=
   imageCommutesWithBaseChange_of_isAffine_base f fun g ↦
     ker_baseChange_of_flat_appTop X Y f g hY hX φ hφ
 
@@ -426,7 +426,7 @@ theorem imageCommutesWithBaseChange_of_openCover_lifts {T : Scheme.{u}}
     {Z X Y : Over T} (p : Z ⟶ X) (f : X ⟶ Y)
     (𝒰 : X.left.OpenCover) (l : ∀ i, 𝒰.X i ⟶ Z.left)
     (hl : ∀ i, l i ≫ p.left = 𝒰.f i)
-    (hf : ImageCommutesWithBaseChange (p ≫ f)) : ImageCommutesWithBaseChange f := by
+    (hf : AlgebraicGeometry.ImageCommutesWithBaseChange (p ≫ f)) : AlgebraicGeometry.ImageCommutesWithBaseChange f := by
   intro T' g
   have hbot : ((Over.pullback g).map p).left.ker = ⊥ :=
     ker_eq_bot_of_openCover_lifts _ (𝒰.pullback₁ (pullback.fst X.hom g))
@@ -441,8 +441,8 @@ theorem imageCommutesWithBaseChange_of_openCover_lifts_pullback
     {T T' : Scheme.{u}} {Z X Y : Over T} (p : Z ⟶ X) (f : X ⟶ Y)
     (𝒰 : X.left.OpenCover) (l : ∀ i, 𝒰.X i ⟶ Z.left)
     (hl : ∀ i, l i ≫ p.left = 𝒰.f i) (g : T' ⟶ T)
-    (hf : ImageCommutesWithBaseChange ((Over.pullback g).map (p ≫ f))) :
-    ImageCommutesWithBaseChange ((Over.pullback g).map f) := by
+    (hf : AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map (p ≫ f))) :
+    AlgebraicGeometry.ImageCommutesWithBaseChange ((Over.pullback g).map f) := by
   refine imageCommutesWithBaseChange_of_openCover_lifts ((Over.pullback g).map p)
     ((Over.pullback g).map f) (𝒰.pullback₁ (pullback.fst X.hom g))
     (overPullbackLifts p g 𝒰 l hl) (overPullbackLifts_comp p g 𝒰 l hl) ?_

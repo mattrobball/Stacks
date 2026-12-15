@@ -132,7 +132,7 @@ end Divisor
 
 section FTS
 
-variable {S : Scheme.{u}} [IsNoetherian S] (Y : AlgebraicGeometry.FTS S)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (Y : AlgebraicGeometry.FTS S)
   (D : Y.left.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D]
 
 /-- **An effective Cartier divisor in an object of `FTS S` is an object of `FTS S`.** Its

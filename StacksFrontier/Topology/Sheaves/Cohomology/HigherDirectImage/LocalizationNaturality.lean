@@ -122,7 +122,7 @@ Degree zero, proved below, needs none of them: the degree-zero normalizations
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (functorCompIsoOfLE isOpenEmbedding_inclusionOfLE
   restrictSheafOfModulesOfLE restrictSheafOfModulesOfLEIso restrictSheafOfRingsHomOfLE)
 

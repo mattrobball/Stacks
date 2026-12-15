@@ -40,9 +40,10 @@ scalars admitting a factorization are closed under multiplication by `R`, which 
 * [The Stacks Project, Lemma 15.85.10 (0G9J)](https://stacks.math.columbia.edu/tag/0G9J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TwoTermComplex
 
@@ -92,7 +93,7 @@ public theorem smul_ext_one_eq_zero_iff_exists_factorization (f : R)
     (L : CochainComplex (ModuleCat.{v} R) ℤ)
     [L.IsStrictlyGE (-1)] [L.IsStrictlyLE 0] [Module.Free R (L.X 0)]
     (e : DerivedCategory.Q.obj L ≅ K) :
-    (∀ (N : ModuleCat.{v} R) (ξ : DerivedCategory.Ext K
+    (∀ (N : ModuleCat.{v} R) (ξ : CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1), f • ξ = 0)
       ↔ ∃ h : L.X 0 ⟶ L.X (-1), L.d (-1) 0 ≫ h = f • 𝟙 (L.X (-1)) := by
   have key := ext_one_annihilated_iff_twoTerm_factorization (Ideal.span {f}) K
@@ -121,10 +122,10 @@ public theorem smul_ext_one_eq_zero_of_comparison (f : R)
     [IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) 0).map α)]
     [Epi ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) (-1)).map α)]
     (h : L.X 0 ⟶ L.X (-1)) (hh : L.d (-1) 0 ≫ h = f • 𝟙 (L.X (-1))) :
-    ∀ (N : ModuleCat.{v} R) (ξ : DerivedCategory.Ext K
+    ∀ (N : ModuleCat.{v} R) (ξ : CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1), f • ξ = 0 := by
   have hsrc : ∀ (N : ModuleCat.{v} R), ∀ a ∈ Ideal.span {f},
-      ∀ ξ : DerivedCategory.Ext (DerivedCategory.Q.obj L)
+      ∀ ξ : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L)
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, a • ξ = 0 := by
     intro N _ ha
     exact smul_eq_zero_of_mem_span_singleton ha
@@ -136,3 +137,4 @@ public theorem smul_ext_one_eq_zero_of_comparison (f : R)
 end TwoTermComplex
 
 end
+end Stacks

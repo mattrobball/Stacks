@@ -29,9 +29,10 @@ lies in `D_QCoh(𝒪_X)` by [Stacks Project, Tag 0D0Y]. The source's proof: the 
 * [Stacks Project, Tag 0D3P](https://stacks.math.columbia.edu/tag/0D3P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.SheafOfModules (naiveCotangentComplex)
 
@@ -46,7 +47,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [(forget CommRingCat.{u}).ReflectsIsomorphisms]
   {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
   [HasDerivedCategory.{t} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))]
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)} {φ : M ⟶ N}
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)} {φ : M ⟶ N}
   (Pq : ObjectProperty (DerivedCategory
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))))
   [Pq.ι.IsLeftAdjoint] [Pq.IsStableUnderShift ℤ]
@@ -58,9 +59,9 @@ theorem IsPushoutFunctor.isEquivalence_of_isIso_rightAdjoint_map
     (hNL : Pq (DerivedCategory.Q.obj (naiveCotangentComplex.{u, u, u, u} J A O a)))
     [IsIso (Pq.ι.rightAdjoint.map ((DerivedCategory.singleFunctor _ 0).map (tensorMap φ)))] :
     F.IsEquivalence := by
-  have h1 := Pq.bijective_comp_shift_map_of_isIso_rightAdjoint_map hNL
-    ((DerivedCategory.singleFunctor _ 0).map (tensorMap φ)) 1
-  exact hF.isEquivalence (Pq.bijective_comp_of_isIso_rightAdjoint_map hNL _) h1
+  have h1 := (CategoryTheory.ObjectProperty.bijective_comp_shift_map_of_isIso_rightAdjoint_map Pq hNL
+    ((DerivedCategory.singleFunctor _ 0).map (tensorMap φ)) 1)
+  exact hF.isEquivalence ((CategoryTheory.ObjectProperty.bijective_comp_of_isIso_rightAdjoint_map Pq hNL _)) h1
 
 /-- **[Stacks Project, Tag 0D3P] at the level of a site**: the pushout functor along `φ` is an
 equivalence when `R(φ)` is an isomorphism and `NL_{𝒪/𝒜}` lies in the coreflective
@@ -74,3 +75,4 @@ theorem isEquivalence_pushoutFunctor_of_isIso_rightAdjoint_map
 end Deformation.AlgebraExtension
 
 end
+end Stacks

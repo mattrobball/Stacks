@@ -53,13 +53,15 @@ type.
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An object of an over-category whose structure morphism is invertible is terminal, so any two
 morphisms into it agree. -/
@@ -94,10 +96,10 @@ private theorem complementOfClosedPoints_indexedPoints :
 
 /-- The open complement formed from the reindexed family has quasi-compact inclusion. -/
 private theorem quasiCompact_complementOfClosedPoints_indexedPoints :
-    QuasiCompact
+    AlgebraicGeometry.QuasiCompact
       (complementOfClosedPoints D.indexedPoints D.indexedPoints_mem_closedPoints).ι := by
-  have : QuasiCompact D.complement.ι := D.complement_quasiCompact
-  rw [← Scheme.isoOfEq_hom_ι D.S D.complementOfClosedPoints_indexedPoints]
+  have : AlgebraicGeometry.QuasiCompact D.complement.ι := D.complement_quasiCompact
+  rw [← AlgebraicGeometry.Scheme.isoOfEq_hom_ι D.S D.complementOfClosedPoints_indexedPoints]
   infer_instance
 
 end FinitePresentationAwayPointsSituation
@@ -167,3 +169,4 @@ theorem finitePresentationAwayPointsBaseChange_faithful
 end AlgebraicGeometry
 
 end
+end Stacks

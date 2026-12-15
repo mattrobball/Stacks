@@ -51,7 +51,7 @@ variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFini
 /-- **Stacks 02SP for a trivial restriction.** If the restriction of `L` to an integral closed
 subscheme `W` of delta-dimension `k + 1` is trivial, then `c₁(L|_W) ∩ [W] = 0` in `A_k(W)`. -/
 theorem firstChernComponentClass_eq_zero_of_isTrivial (W : X.IdealSheafData)
-    (hW : IsIntegral W.subscheme)
+    (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt))
     (hL : AlgebraicGeometry.SheafOfModules.IsTrivial W.subscheme.sheaf.obj
       W.subscheme.ringCatSheaf.property ((Scheme.Modules.pullback W.subschemeι).obj L)) :
@@ -67,7 +67,7 @@ theorem firstChernComponentClass_eq_zero_of_isTrivial (W : X.IdealSheafData)
   have ht : ∀ (y : W.subscheme) (hy : y ∈ (⊤ : W.subscheme.Opens)),
       IsStalkBasis M y (M.presheaf.germ ⊤ y hy t) := by
     intro y hy
-    rw [← stalkLinearMap_germ U M φ ⊤ y hy]
+    rw [← AlgebraicGeometry.stalkLinearMap_germ U M φ ⊤ y hy]
     exact (isStalkBasis_germ_one (X := W.subscheme) ⊤ y trivial).mapStalkLinearMap U M φ y
   have hLt : ∀ x : W.subscheme, IsTrivializedNear M x := fun x ↦
     have := isInvertible_presheaf_modulePullback L W.subschemeι
@@ -104,7 +104,7 @@ theorem mk_gysinCycleMap (α : CycleGroup C p (k + 1)) :
   classical
   set D := Stacks.Divisors.zeroScheme X L s
   set W : cycleSupportIndex α → X.IdealSheafData := fun x ↦ integralComponentAt x.val
-  have hW : ∀ j, IsIntegral (W j).subscheme := fun x ↦ isIntegral_integralComponentAt x.val
+  have hW : ∀ j, AlgebraicGeometry.IsIntegral (W j).subscheme := fun x ↦ isIntegral_integralComponentAt x.val
   have hDim := schemeDeltaDimension_cycleSupportIndex α
   have hLocal := locallyFinite_support_integralComponentAt α
   obtain ⟨γ, hγ, hγval⟩ := isGysinHomomorphism_gysinHomomorphismOfInvertible C p k L s W hW

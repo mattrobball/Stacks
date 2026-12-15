@@ -29,13 +29,15 @@ maps. In particular a subobject of a universe lift is again a universe lift.
   universe lift of a sheaf of modules is the universe lift of a monomorphism.**
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r m t
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
 
@@ -71,18 +73,18 @@ def shrinkSectionsPresheaf : PresheafOfModules.{m} R.obj where
   map_id X := by
     ext x
     change shrinkSectionsRestrict S (𝟙 X) x = x
-    rw [shrinkSectionsRestrict_apply, S.val.restrictₛₗ_id]
+    rw [shrinkSectionsRestrict_apply, (PresheafOfModules.restrictₛₗ_id S.val)]
     exact (shrinkSectionsEquiv S X).symm_apply_apply x
   map_comp f g := by
     ext x
     change shrinkSectionsRestrict S (f ≫ g) x =
       shrinkSectionsRestrict S g (shrinkSectionsRestrict S f x)
     simp only [shrinkSectionsRestrict_apply, LinearEquiv.apply_symm_apply,
-      S.val.restrictₛₗ_comp]
+      (PresheafOfModules.restrictₛₗ_comp S.val)]
 
 /-- The universe lift of the shrunk sections of `S` is `S`, as presheaves of modules. -/
 def uliftShrinkSectionsPresheafIso :
-    (shrinkSectionsPresheaf S).uliftSections.{t} ≅ S.val :=
+    (PresheafOfModules.uliftSections.{t} (shrinkSectionsPresheaf S)) ≅ S.val :=
   PresheafOfModules.isoMk
     (fun X ↦ (ULift.moduleEquiv.trans (shrinkSectionsEquiv S X)).toModuleIso)
     (fun X Y f ↦ by
@@ -104,7 +106,7 @@ def shrinkSections : SheafOfModules.{m} R where
 /-- **A sheaf of modules with small sections is the universe lift of its shrunk sections.** -/
 def uliftForPresentationShrinkSectionsIso :
     uliftForPresentation.{u, v, r, m, t} (shrinkSections S) ≅ S :=
-  (fullyFaithfulForget R).preimageIso (uliftShrinkSectionsPresheafIso S)
+  (_root_.SheafOfModules.fullyFaithfulForget R).preimageIso (uliftShrinkSectionsPresheafIso S)
 
 end Shrink
 
@@ -116,7 +118,7 @@ theorem small_sections_of_mono {Y : SheafOfModules.{m} R} {S : SheafOfModules.{m
     Small.{m} (S.val.obj X) := by
   refine small_of_injective (f := fun x : S.val.obj X ↦ ((i.val.app X).hom x).down) ?_
   intro x y h
-  exact PresheafOfModules.injective_of_mono ((forget R).map i) X (ULift.ext h)
+  exact PresheafOfModules.injective_of_mono ((_root_.SheafOfModules.forget R).map i) X (ULift.ext h)
 
 /-- **A monomorphism into the universe lift of a sheaf of modules is the universe lift of a
 monomorphism**, up to isomorphism of its source. -/
@@ -137,3 +139,4 @@ theorem exists_iso_uliftForPresentationMap_of_mono {Y : SheafOfModules.{m} R}
 end SheafOfModules
 
 end
+end Stacks

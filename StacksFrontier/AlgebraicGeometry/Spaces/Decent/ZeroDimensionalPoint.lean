@@ -74,17 +74,19 @@ fibre of a chart over `T` is the whole chart.
 * [Stacks Project, Tag 06EK](https://stacks.math.columbia.edu/tag/06EK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Charts of a structure morphism towards a represented presheaf -/
 
@@ -94,9 +96,9 @@ finite type as soon as the structure morphism is. -/
 private theorem locallyOfFiniteType_chartMap {T : BigFppfOver B S hS}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : X ⟶ yoneda.obj T)
     (hg : IsLocallyOfFiniteType B S hS g) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g))) :=
+    AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g))) :=
   hg U T a (𝟙 _) (yoneda.preimage (a ≫ g)) ha
     (presheaf_etale_of_iso B S hS (Iso.refl (yoneda.obj T))) (by simp)
 
@@ -108,14 +110,14 @@ variable {k : Type u} [Field k] {T : BigFppfOver B S hS}
 /-- An étale chart of a presheaf whose structure morphism towards `yoneda.obj T` is locally of
 finite type is a scheme locally of finite type over `k`, when the scheme underlying `T` is. -/
 private theorem locallyOfFiniteType_chartMap_comp
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (g : X ⟶ yoneda.obj T) (hg : IsLocallyOfFiniteType B S hS g) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    LocallyOfFiniteType
+    AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g)) ≫ base) :=
-  have : LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g))) :=
     locallyOfFiniteType_chartMap g hg U a ha
   inferInstance
@@ -124,14 +126,14 @@ private theorem locallyOfFiniteType_chartMap_comp
 finite type is locally Noetherian, when the scheme underlying `T` is locally of finite type over
 a field. -/
 private theorem isLocallyNoetherian_chart
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (g : X ⟶ yoneda.obj T) (hg : IsLocallyOfFiniteType B S hS g) (U : BigFppfOver B S hS)
     (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj U) :=
   have := locallyOfFiniteType_chartMap_comp base g hg U a ha
-  LocallyOfFiniteType.isLocallyNoetherian
+  AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
     ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g)) ≫ base)
 
 /-! ### From a locally closed point without generalizations to dimension zero -/
@@ -147,18 +149,18 @@ zero; at a closed point of a scheme locally of finite type over a field the loca
 the Krull dimension of the local ring (Stacks 0A21), and that chart computes the dimension of
 `X` at `x`. -/
 private theorem dimensionAtPoint_eq_zero_of_isLocallyClosed_singleton
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (hX : IsAlgebraicSpace B S hS X) (g : X ⟶ yoneda.obj T)
     (hg : IsLocallyOfFiniteType B S hS g) (x : points B S hS X)
     (hlc : IsLocallyClosed ({x} : Set (points B S hS X)))
     (hgen : ∀ x' : points B S hS X, x' ⤳ x → x' = x) :
     dimensionAtPoint B S hS X hX x = 0 := by
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) :=
-    LocallyOfFiniteType.isLocallyNoetherian base
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian base
   have hNoeth : HasEtaleLocalProperty B S hS (yoneda.obj T)
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
     (exists_atlas_iff_of_representable B S hS (yoneda.obj T)
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) T (Iso.refl _)).2 inferInstance
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) T (Iso.refl _)).2 inferInstance
   obtain ⟨ξ, -⟩ := exists_genericResidueFieldTranscendenceDegreeAt_eq B S hS g hX
     (isAlgebraicSpace_yoneda B S hS T) hNoeth hg x
   have hξ : ξ.val = x := hgen ξ.val (specializes_iff_mem_closure.mpr ξ.property.1)
@@ -169,10 +171,10 @@ private theorem dimensionAtPoint_eq_zero_of_isLocallyClosed_singleton
   subst hyx
   obtain ⟨U, a, p, ha, hpclosed, hp⟩ :=
     (isFiniteTypePoint_iff_exists_isClosed_etaleChart B S hS X hX y).1 hft
-  have ha' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have ha' : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a :=
     (isEtale_iff_presheaf_of_yoneda B S hS a).1 ha
-  have : LocallyOfFiniteType
+  have : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g)) ≫ base) :=
     locallyOfFiniteType_chartMap_comp base g hg U a ha'
   have hring := (hasChartLocalRingDimension_iff_allChartsLocalRingDimension B S hS hX y 0).1
@@ -193,7 +195,7 @@ so vanishing of its local dimension at the chart point means that chart point is
 (Stacks 0H7C); the chart is open on points, so the image of that chart point is isolated
 too. -/
 private theorem isIsolatedPoint_of_dimensionAtPoint_eq_zero
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (hX : IsAlgebraicSpace B S hS X) (g : X ⟶ yoneda.obj T)
     (hg : IsLocallyOfFiniteType B S hS g) (x : points B S hS X)
     (hx : dimensionAtPoint B S hS X hX x = 0) :
@@ -218,7 +220,7 @@ private theorem isIsolatedPoint_of_dimensionAtPoint_eq_zero
 Working inside an affine open, the subset is discrete and the ambient space is Noetherian, so
 the subset is finite; each of its points is closed because an isolated point of a Jacobson
 space spans a locally closed, hence closed, singleton. -/
-private theorem isClosed_of_forall_isIsolatedPoint (U : Scheme.{u}) [IsLocallyNoetherian U]
+private theorem isClosed_of_forall_isIsolatedPoint (U : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian U]
     [JacobsonSpace U] (A : Set U) (hA : ∀ z ∈ A, IsIsolatedPoint z) : IsClosed A := by
   rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
   intro y hy
@@ -255,7 +257,7 @@ Pulled back to a surjective étale scheme chart, the singleton becomes a set of 
 of a locally Noetherian Jacobson scheme — isolated because the chart computes the dimension of
 `X` at the point — hence closed, and the chart is a quotient map on points. -/
 private theorem isClosed_singleton_of_dimensionAtPoint_eq_zero
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (hX : IsAlgebraicSpace B S hS X) (g : X ⟶ yoneda.obj T)
     (hg : IsLocallyOfFiniteType B S hS g) (x : points B S hS X)
     (hx : dimensionAtPoint B S hS X hX x = 0) :
@@ -264,7 +266,7 @@ private theorem isClosed_singleton_of_dimensionAtPoint_eq_zero
   have := locallyOfFiniteType_chartMap_comp base g hg U a ha
   have := isLocallyNoetherian_chart base g hg U a ha
   have : JacobsonSpace ((BigFppfOver.toScheme B S hS).obj U) :=
-    LocallyOfFiniteType.jacobsonSpace
+    AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (a ≫ g)) ≫ base)
   have hquot : Topology.IsQuotientMap (pointsMap B S hS (yoneda.obj U) a) :=
     (isOpenMap_pointsMap_of_etale B S hS hX U a ha).isQuotientMap
@@ -294,7 +296,7 @@ towards a presheaf represented by an object of the site is locally of finite typ
 base object is locally of finite type over a field, a point is isolated in the point space
 exactly when the space has dimension zero there. -/
 theorem isIsolatedPoint_iff_dimensionAtPoint_eq_zero_of_isLocallyOfFiniteType
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (hX : IsAlgebraicSpace B S hS X) (g : X ⟶ yoneda.obj T)
     (hg : IsLocallyOfFiniteType B S hS g) (x : points B S hS X) :
     IsIsolatedPoint x ↔ dimensionAtPoint B S hS X hX x = 0 := by
@@ -307,7 +309,7 @@ towards a presheaf represented by an object of the site is locally of finite typ
 base object is locally of finite type over a field, a point is closed with no nontrivial
 generalization exactly when it is isolated. -/
 theorem isClosedNoGeneralization_iff_isIsolatedPoint_of_isLocallyOfFiniteType
-    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ Spec (.of k)) [LocallyOfFiniteType base]
+    (base : (BigFppfOver.toScheme B S hS).obj T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType base]
     (hX : IsAlgebraicSpace B S hS X) (g : X ⟶ yoneda.obj T)
     (hg : IsLocallyOfFiniteType B S hS g) (x : points B S hS X) :
     (IsClosed ({x} : Set (points B S hS X)) ∧
@@ -344,8 +346,8 @@ theorem dimensionAtPoint_eq_zero_of_isQuasiFiniteAt_of_subsingleton
     (x : points B S hS X) (hx : IsQuasiFiniteAt B S hS g x) :
     dimensionAtPoint B S hS X hX x = 0 := by
   have hat := (holdsOnEveryEtaleChartAtPoint_iff_exists_open B S hS
-    ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-      (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+    ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+      (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     locallyOfFiniteType_inf_locallyQuasiFinite_isEtaleLocalOnSourceAndTarget hX
     (isAlgebraicSpace_yoneda B S hS T) g x).2
       (by obtain ⟨V, hV, z, hz, hq⟩ := hx; exact ⟨V, hV, ⟨z, hz⟩, hq⟩)
@@ -365,11 +367,11 @@ theorem dimensionAtPoint_eq_zero_of_isQuasiFiniteAt_of_subsingleton
   have hVsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj c.V) :=
     inferInstanceAs (Subsingleton ((BigFppfOver.toScheme B S hS).obj T))
   obtain ⟨r, hr, hft, hq⟩ := hat c
-  have : LocallyQuasiFinite r.hom := hq
-  have : LocallyOfFiniteType r.hom := hft
+  have : AlgebraicGeometry.LocallyQuasiFinite r.hom := hq
+  have : AlgebraicGeometry.LocallyOfFiniteType r.hom := hft
   let z : r.source.toScheme := ⟨c.sourcePoint B S hS, r.mem_source⟩
   have hdiscrete :=
-    (locallyQuasiFinite_iff_isDiscrete_preimage_singleton (f := r.hom)).1 hq (r.hom z)
+    (AlgebraicGeometry.locallyQuasiFinite_iff_isDiscrete_preimage_singleton (f := r.hom)).1 hq (r.hom z)
   have hall : r.hom ⁻¹' {r.hom z} = Set.univ := by
     ext t
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_univ, iff_true]
@@ -377,7 +379,7 @@ theorem dimensionAtPoint_eq_zero_of_isQuasiFiniteAt_of_subsingleton
   rw [hall] at hdiscrete
   have : DiscreteTopology r.source.toScheme := isDiscrete_univ_iff.mp hdiscrete
   rw [dimensionAtPoint_eq_of_etale_chart B S hS X hX x U a ha p hp]
-  exact ((Scheme.Opens.ι r.source).isOpenEmbedding.topologicalKrullDimAt_eq z).trans
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (AlgebraicGeometry.Scheme.Opens.ι r.source).isOpenEmbedding z)).trans
     (topologicalKrullDimAt_eq_zero_of_isIsolatedPoint z (isOpen_discrete _))
 
 /-- **Stacks 0AC9, conditions (4) and (5).** For an algebraic space whose structure morphism
@@ -408,49 +410,49 @@ field.
 
 section BaseField
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hK : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hK : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Stacks 0AC9, conditions (2) and (3).** A point of an algebraic space locally of finite
 type over a field is closed with no nontrivial generalization exactly when it is isolated. -/
 @[stacks 0AC9 "conditions (2) and (3)"]
 theorem isClosedNoGeneralization_iff_isIsolatedPoint_over_field
-    {Z : (BigFppfOver B (Spec (.of k)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hK Z)
     (f : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK))))
-    (hf : IsLocallyOfFiniteType B (Spec (.of k)) hK f) (x : points B (Spec (.of k)) hK Z) :
-    (IsClosed ({x} : Set (points B (Spec (.of k)) hK Z)) ∧
-        ∀ x' : points B (Spec (.of k)) hK Z, x' ⤳ x → x' = x) ↔ IsIsolatedPoint x := by
-  have : LocallyOfFiniteType (𝟙 (Spec (CommRingCat.of k))) := inferInstance
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hK f) (x : points B (AlgebraicGeometry.Spec (.of k)) hK Z) :
+    (IsClosed ({x} : Set (points B (AlgebraicGeometry.Spec (.of k)) hK Z)) ∧
+        ∀ x' : points B (AlgebraicGeometry.Spec (.of k)) hK Z, x' ⤳ x → x' = x) ↔ IsIsolatedPoint x := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) := inferInstance
   exact isClosedNoGeneralization_iff_isIsolatedPoint_of_isLocallyOfFiniteType (k := k)
-    (T := Over.mk (𝟙 (B.obj hK))) (𝟙 (Spec (.of k))) hZ f hf x
+    (T := Over.mk (𝟙 (B.obj hK))) (𝟙 (AlgebraicGeometry.Spec (.of k))) hZ f hf x
 
 /-- **Stacks 0AC9, conditions (3) and (4).** A point of an algebraic space locally of finite
 type over a field is isolated exactly when the space has dimension zero there. -/
 @[stacks 0AC9 "conditions (3) and (4)"]
 theorem isIsolatedPoint_iff_dimensionAtPoint_eq_zero_over_field
-    {Z : (BigFppfOver B (Spec (.of k)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hK Z)
     (f : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK))))
-    (hf : IsLocallyOfFiniteType B (Spec (.of k)) hK f) (x : points B (Spec (.of k)) hK Z) :
-    IsIsolatedPoint x ↔ dimensionAtPoint B (Spec (.of k)) hK Z hZ x = 0 := by
-  have : LocallyOfFiniteType (𝟙 (Spec (CommRingCat.of k))) := inferInstance
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hK f) (x : points B (AlgebraicGeometry.Spec (.of k)) hK Z) :
+    IsIsolatedPoint x ↔ dimensionAtPoint B (AlgebraicGeometry.Spec (.of k)) hK Z hZ x = 0 := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) := inferInstance
   exact isIsolatedPoint_iff_dimensionAtPoint_eq_zero_of_isLocallyOfFiniteType (k := k)
-    (T := Over.mk (𝟙 (B.obj hK))) (𝟙 (Spec (.of k))) hZ f hf x
+    (T := Over.mk (𝟙 (B.obj hK))) (𝟙 (AlgebraicGeometry.Spec (.of k))) hZ f hf x
 
 /-- **Stacks 0AC9, conditions (4) and (5).** An algebraic space locally of finite type over a
 field has dimension zero at a point exactly when its structure morphism is quasi-finite
 there. -/
 @[stacks 0AC9 "conditions (4) and (5)"]
 theorem dimensionAtPoint_eq_zero_iff_isQuasiFiniteAt_over_field
-    {Z : (BigFppfOver B (Spec (.of k)) hK)ᵒᵖ ⥤ Type u}
-    (hZ : IsAlgebraicSpace B (Spec (.of k)) hK Z)
+    {Z : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hK)ᵒᵖ ⥤ Type u}
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hK Z)
     (f : Z ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hK))))
-    (hf : IsLocallyOfFiniteType B (Spec (.of k)) hK f) (x : points B (Spec (.of k)) hK Z) :
-    dimensionAtPoint B (Spec (.of k)) hK Z hZ x = 0 ↔
-      IsQuasiFiniteAt B (Spec (.of k)) hK f x := by
+    (hf : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (.of k)) hK f) (x : points B (AlgebraicGeometry.Spec (.of k)) hK Z) :
+    dimensionAtPoint B (AlgebraicGeometry.Spec (.of k)) hK Z hZ x = 0 ↔
+      IsQuasiFiniteAt B (AlgebraicGeometry.Spec (.of k)) hK f x := by
   have : Subsingleton
-      ((BigFppfOver.toScheme B (Spec (.of k)) hK).obj (Over.mk (𝟙 (B.obj hK)))) :=
-    inferInstanceAs (Subsingleton (Spec (.of k)))
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hK).obj (Over.mk (𝟙 (B.obj hK)))) :=
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of k)))
   exact dimensionAtPoint_eq_zero_iff_isQuasiFiniteAt_of_subsingleton
     (T := Over.mk (𝟙 (B.obj hK))) hZ f hf x
 
@@ -459,3 +461,4 @@ end BaseField
 end AlgebraicGeometry.Space
 
 end
+end Stacks

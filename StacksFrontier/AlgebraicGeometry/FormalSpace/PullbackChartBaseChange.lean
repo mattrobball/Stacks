@@ -44,15 +44,17 @@ equality.
 * [Stacks Project, Tag 0GBC](https://stacks.math.columbia.edu/tag/0GBC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -72,14 +74,14 @@ theorem hasBaseChangeCoverOverPullbackSnd_of_chartFibreProducts
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hAN3 : ∀ (j : J) (i : I j) (k : K j), IsChartBaseChangeOn B S hS C f g
       (pullback.snd (a j i ≫ pullback.fst (v j) f) (b j k ≫ pullback.fst (v j) g))) :
     HasBaseChangeCoverOverPullbackSndOn B S hS C f g := by
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
-  refine ⟨Σ j, I j × K j, fun p ↦ pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
+  refine ⟨Σ j, I j × K j, fun p ↦ Limits.pullback (a p.1 p.2.1 ≫ pullback.fst (v p.1) f)
       (b p.1 p.2.2 ≫ pullback.fst (v p.1) g),
     fun p ↦ chartPullbackMap B S hS f g (v p.1) (a p.1 p.2.1) (b p.1 p.2.2),
     ⟨fun p ↦ ?_, fun p ↦ ?_,
@@ -117,9 +119,9 @@ theorem hasPropertyAfterSourceCover_pullback_snd_countablyIndexed
     {J : Type (u + 1)} (V : J → FppfSheaf B S hS) (v : ∀ j, V j ⟶ Y)
     (hV : IsAffineEtaleCover B S hS V v)
     {I : J → Type (u + 1)} (U : ∀ j, I j → FppfSheaf B S hS)
-    (a : ∀ j i, U j i ⟶ pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
+    (a : ∀ j i, U j i ⟶ Limits.pullback (v j) f) (hU : ∀ j, IsAffineEtaleCover B S hS (U j) (a j))
     {K : J → Type (u + 1)} (W : ∀ j, K j → FppfSheaf B S hS)
-    (b : ∀ j k, W j k ⟶ pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
+    (b : ∀ j k, W j k ⟶ Limits.pullback (v j) g) (hW : ∀ j, IsAffineEtaleCover B S hS (W j) (b j))
     (hAN3 : ∀ (j : J) (i : I j) (k : K j), IsChartBaseChangeOn B S hS
       TopologicalRing.IsCountablyWeaklyAdmissible f g
       (pullback.snd (a j i ≫ pullback.fst (v j) f) (b j k ≫ pullback.fst (v j) g)))
@@ -139,3 +141,4 @@ end
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -29,16 +29,18 @@ sheaf of the small model *is* the restriction — and the counit of the equivale
 * [Stacks Project, Tag 08VA](https://stacks.math.columbia.edu/tag/08VA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.PolynomialChart
+open scoped _root_.AlgebraicGeometry
 
-variable (Λ : Type u) [CommRing Λ] (X : Scheme.{u})
-    (structureMap : X ⟶ Spec (CommRingCat.of Λ))
+variable (Λ : Type u) [CommRing Λ] (X : AlgebraicGeometry.Scheme.{u})
+    (structureMap : X ⟶ AlgebraicGeometry.Spec (CommRingCat.of Λ))
 
 /-- The functor from the chart site to its small model is also a dense subsite inclusion for the
 inherited topology, hence continuous: the inherited topology is the one the equivalence
@@ -84,3 +86,4 @@ def smallChartModulesEquiv (R : Sheaf (topology Λ X structureMap) RingCat.{v}) 
 end AlgebraicGeometry.PolynomialChart
 
 end
+end Stacks

@@ -112,7 +112,7 @@ variable (E : X.Modules) (r : ℕ)
 `i : W ⟶ X` of delta-dimension `k` represents `c_j(i^*ℰ) ∩ [W]`, the class of Stacks 02U0, then
 `i_* γ` represents `c_j(ℰ) ∩ [W]`. -/
 theorem mk_properPushforward_eq_chernCapOnCycles (k : ℤ) (j : Fin (r + 1))
-    (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
     (hDim : schemeDeltaDimension C (W.subschemeι ≫ sX) = (k : EInt))
     (γ : CycleGroup C (W.subschemeι ≫ sX) (k - (j : ℤ)))
     (hγ : haveI := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback W.subschemeι E r
@@ -135,7 +135,7 @@ finite family of integral closed subschemes `i_t : W_t ⟶ X` of delta-dimension
 that is, `c_j(ℰ) ∩ α = ∑ n_t c_j(ℰ) ∩ [W_t]`, independently of the representatives. -/
 @[stacks 02U5 "clause (2)"]
 theorem chernCapOnCycles_locallyFiniteSum (k : ℤ) (j : Fin (r + 1)) {J : Type u}
-    (W : J → X.IdealSheafData) (hW : ∀ t, IsIntegral (W t).subscheme)
+    (W : J → X.IdealSheafData) (hW : ∀ t, AlgebraicGeometry.IsIntegral (W t).subscheme)
     (hDim : ∀ t, schemeDeltaDimension C ((W t).subschemeι ≫ sX) = (k : EInt))
     (hLocal : LocallyFinite fun t ↦ ((W t).support : Set X)) (n : J → ℤ)
     (α : CycleGroup C sX k)

@@ -41,13 +41,15 @@ deduced from it through `e`. No `stacks 0B5H` attribute is attached, because bot
 * [Stacks Project, Tag 0B57](https://stacks.math.columbia.edu/tag/0B57)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -58,16 +60,16 @@ image of `ω_X`: inverse images of modules of finite type are of finite type
 ([Stacks, Tag 01B6]), and a quasi-coherent module of finite type on the locally Noetherian
 `X_{k̄}` is coherent. -/
 theorem isCoherent_dualizingSheafOverField_algebraicClosure
-    (hω : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent)
-    (e : (Scheme.Modules.pullback S.algebraicClosureProj).obj
+    (hω : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)))
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback S.algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField S.f) ≅
         Stacks.Duality.dualizingSheafOverField S.algebraicClosure.f) :
-    (Stacks.Duality.dualizingSheafOverField S.algebraicClosure.f).IsCoherent := by
-  have : IsLocallyNoetherian S.algebraicClosure.X :=
-    LocallyOfFiniteType.isLocallyNoetherian S.algebraicClosure.f
+    (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.algebraicClosure.f)) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian S.algebraicClosure.X :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.algebraicClosure.f
   have hft : (Stacks.Duality.dualizingSheafOverField S.f).IsFiniteType :=
     have := hω
-    SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
   have hft' : (Stacks.Duality.dualizingSheafOverField S.algebraicClosure.f).IsFiniteType :=
     Stacks.Coherent.isFiniteType_of_iso_local e
       (@SheafOfModules.pullback_isFiniteType _ _ S.algebraicClosureProj.toLRSHom.toShHom _ hft)
@@ -88,8 +90,8 @@ theorem nonempty_generatingSections_dualizing_tensorSheaf_of_isoAlgebraicClosure
     (L : S.X.Modules) [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L]
     (hL : Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple S.f L)
     (hd : 2 ≤ invertibleCurveDegree S.k S.f (le_of_eq S.dimension_one) L)
-    (hω : (Stacks.Duality.dualizingSheafOverField S.f).IsCoherent)
-    (e : (Scheme.Modules.pullback S.algebraicClosureProj).obj
+    (hω : (Root.SheafOfModules.IsCoherent (Stacks.Duality.dualizingSheafOverField S.f)))
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback S.algebraicClosureProj).obj
           (Stacks.Duality.dualizingSheafOverField S.f) ≅
         Stacks.Duality.dualizingSheafOverField S.algebraicClosure.f) :
     Nonempty ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨S.X.presheaf,
@@ -98,12 +100,12 @@ theorem nonempty_generatingSections_dualizing_tensorSheaf_of_isoAlgebraicClosure
         ((Stacks.Duality.dualizingSheafOverField S.f))).obj (L))).GeneratingSections := by
   let : SheafOfModules.IsInvertible S.algebraicClosure.X.presheaf
       S.algebraicClosure.X.ringCatSheaf.property
-      ((Scheme.Modules.pullback S.algebraicClosureProj).obj L) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback S.algebraicClosureProj).obj L) :=
     S.isInvertible_pullback_baseChangeProj (AlgebraicClosure S.k) L
   have hFq := S.isQuasicoherent_tensorSheaf_dualizingSheafOverField L
   obtain ⟨G⟩ :=
    S.algebraicClosure.nonempty_generatingSections_dualizing_tensorSheaf_of_isAlgClosed_of_isCoherent
-      ((Scheme.Modules.pullback S.algebraicClosureProj).obj L)
+      ((AlgebraicGeometry.Scheme.Modules.pullback S.algebraicClosureProj).obj L)
       (S.isRelativelyVeryAmple_baseChange (AlgebraicClosure S.k) L hL)
       (S.isCoherent_dualizingSheafOverField_algebraicClosure hω e)
       (hd.trans_eq (S.invertibleCurveDegree_baseChange (AlgebraicClosure S.k) L).symm)
@@ -122,3 +124,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

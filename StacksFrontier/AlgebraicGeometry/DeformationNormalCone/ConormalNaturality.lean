@@ -61,7 +61,7 @@ theorem restrict_pullbackSection_eq_localMap (n : ℕ) (W : i.coborderRange.toSc
       (i.coborderRange.ι ⁻¹ᵁ U.val)
       ((reesPiece (coborderIdeal i) (n : ℤ)).val.map (homOfLE hUW).op x)) :
     ((conormalAlgebra i).algebra.piece (n : ℤ)).val.map (homOfLE hle).op
-        (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ)) W
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ)) W
           (i.liftCoborder ⁻¹ᵁ W) le_rfl x) =
       (conormalAlgebra i).localMap U hU n a := by
   have hUW' : (coborderAffineChart i U hU).val ≤ W := by
@@ -70,7 +70,7 @@ theorem restrict_pullbackSection_eq_localMap (n : ℕ) (W : i.coborderRange.toSc
     Scheme.Hom.preimage_mono _ hUW'
   have hcast := map_homOfLE_eq_cast ((conormalAlgebra i).algebra.piece (n : ℤ))
     (coborderAffineChart_preimage i U hU) hZ hle
-    (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ)) W
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ)) W
       (i.liftCoborder ⁻¹ᵁ W) le_rfl x)
   refine hcast.trans ?_
   have hres := pullbackSection_restrict i.liftCoborder (reesModule (coborderIdeal i) (n : ℤ))
@@ -241,23 +241,23 @@ theorem conormalAlgebraHom_map_pullbackSection (n : ℕ) (W' : i'.coborderRange.
     (x : (reesPiece (coborderIdeal i') (n : ℤ)).val.obj (op W')) (V : Z.Opens)
     (hV : V ≤ f ⁻¹ᵁ (i'.liftCoborder ⁻¹ᵁ W'))
     (hV2 : V ≤ i.liftCoborder ⁻¹ᵁ (gU ⁻¹ᵁ W')) :
-    (conormalAlgebraHom i i' f g comm).hom.map (n : ℤ) V (i'.liftCoborder ⁻¹ᵁ W') hV
-        (Scheme.Modules.pullbackSection i'.liftCoborder (reesPiece (coborderIdeal i') (n : ℤ))
+    (AlgebraicGeometry.conormalAlgebraHom i i' f g comm).hom.map (n : ℤ) V (i'.liftCoborder ⁻¹ᵁ W') hV
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i'.liftCoborder (reesPiece (coborderIdeal i') (n : ℤ))
           W' (i'.liftCoborder ⁻¹ᵁ W') le_rfl x) =
       ((conormalAlgebra i).algebra.piece (n : ℤ)).val.map (homOfLE hV2).op
-        (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
           (gU ⁻¹ᵁ W') (i.liftCoborder ⁻¹ᵁ (gU ⁻¹ᵁ W')) le_rfl
           (extReesPullback gU (coborderIdeal i') (coborderIdeal i) hJ (n : ℤ) W' x)) := by
   classical
-  set H := conormalAlgebraHom i i' f g comm
+  set H := AlgebraicGeometry.conormalAlgebraHom i i' f g comm
   set M := (conormalAlgebra i).algebra.piece (n : ℤ)
   choose U U' hzU hUV hUU' hU'W' using exists_affineOpens_chart i i' f g comm W' V hV
   refine (TopCat.Sheaf.eq_of_locally_eq' ⟨M.val.presheaf, M.isSheaf⟩ (fun z : V => i ⁻¹ᵁ (U z).val)
     V (fun z => homOfLE (hUV z)) (fun z hz => Opens.mem_iSup.2 ⟨⟨z, hz⟩, hzU ⟨z, hz⟩⟩) _ _
     fun z => ?_)
-  have hZU := isClosedImmersion_resLE_of_le_coborderRange i (U z).val
+  have hZU := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i (U z).val
     (by rw [Stacks.Divisors.coborderRange_eq_top]; exact le_top)
-  have hZ'U' := isClosedImmersion_resLE_of_le_coborderRange i' (U' z).val
+  have hZ'U' := AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i' (U' z).val
     (by rw [Stacks.Divisors.coborderRange_eq_top]; exact le_top)
   have hFU : i ⁻¹ᵁ (U z).val ≤ f ⁻¹ᵁ (i' ⁻¹ᵁ (U' z).val) := by
     rw [← Scheme.Hom.comp_preimage, comm, Scheme.Hom.comp_preimage]
@@ -274,7 +274,7 @@ theorem conormalAlgebraHom_map_pullbackSection (n : ℕ) (W' : i'.coborderRange.
   have hle' := preimage_le_preimage_liftCoborder i' (hU'W' z)
   have hL := restrict_pullbackSection_eq_localMap i' n W' x (U' z) hZ'U' (hU'W' z) hle' a' ha'eq
   have hlhs : M.val.map (homOfLE (hUV z)).op (H.hom.map (n : ℤ) V (i'.liftCoborder ⁻¹ᵁ W') hV
-      (Scheme.Modules.pullbackSection i'.liftCoborder (reesPiece (coborderIdeal i') (n : ℤ))
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection i'.liftCoborder (reesPiece (coborderIdeal i') (n : ℤ))
         W' (i'.liftCoborder ⁻¹ᵁ W') le_rfl x)) = (conormalAlgebra i).localMap (U z) hZU n b := by
     refine (H.hom.map_restrict_target (n : ℤ) V (i ⁻¹ᵁ (U z).val) (hUV z) _ hV _).trans ?_
     refine (H.hom.map_restrict_source (n : ℤ) (i ⁻¹ᵁ (U z).val) _ (i' ⁻¹ᵁ (U' z).val) hle' hFU _
@@ -420,7 +420,7 @@ theorem hom_ext_deformationSpace {T : Scheme.{u}} (m m' : T ⟶ deformationSpace
       (m.appLE _ _ h₁).hom (chartIncl I k W.val x) =
           (m'.appLE _ _ h₂).hom (chartIncl I k W.val x)) :
     m = m' := by
-  refine Scheme.hom_ext_of_affinePreimages (m ≫ deformationSpaceToBase I) fun W => ?_
+  refine AlgebraicGeometry.Scheme.hom_ext_of_affinePreimages (m ≫ deformationSpaceToBase I) fun W => ?_
   have hV := Stacks.RelativeSpec.isAffineOpen_toBase_preimage (extReesSituation I) W
   have h₁ : (m ≫ deformationSpaceToBase I) ⁻¹ᵁ W.val ≤
       m ⁻¹ᵁ (deformationSpaceToBase I ⁻¹ᵁ W.val) := (Scheme.Hom.comp_preimage _ _ _).le
@@ -596,10 +596,10 @@ theorem normalConeMapOfSquare_appLE_coneIncl (V : Z'.affineOpens) (n : ℤ)
       normalConeMapOfSquare i i' f g comm ⁻¹ᵁ (normalConeToBase i' ⁻¹ᵁ V.val)) :
     ((normalConeMapOfSquare i i' f g comm).appLE _ _ hle).hom (coneIncl i' n V.val y) =
       coneIncl i n (f ⁻¹ᵁ V.val)
-        ((conormalAlgebraHom i i' f g comm).hom.map n (f ⁻¹ᵁ V.val) V.val le_rfl y) := by
+        ((AlgebraicGeometry.conormalAlgebraHom i i' f g comm).hom.map n (f ⁻¹ᵁ V.val) V.val le_rfl y) := by
   rw [coneIncl_eq, coneIncl_eq]
   have happLE := pairToHom_appLE (normalConeMapPair i i' f
-    (conormalAlgebraHom i i' f g comm).hom) V hle
+    (AlgebraicGeometry.conormalAlgebraHom i i' f g comm).hom) V hle
   exact (congrArg (fun φ => φ.hom ((conormalAlgebra i').algebra.ungradedIncl n y)) happLE).trans
     (normalConeMapPair_snd_right_app_ungradedIncl i i' f _ n V.val y)
 
@@ -663,12 +663,12 @@ private theorem map_appLE_chartIncl_eq_map_normalConeMapOfSquare {Z X Z' X' : Sc
       liftCoborder_comp_gU i i' f g comm gU hgU])
   have hR' := normalConeMapOfSquare_appLE_coneIncl i i' f g comm
     ⟨i'.liftCoborder ⁻¹ᵁ W'.val, W'.property.preimage i'.liftCoborder⟩ (n : ℤ)
-    (Scheme.Modules.pullbackSection i'.liftCoborder (reesPiece (coborderIdeal i') (n : ℤ)) W'.val
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection i'.liftCoborder (reesPiece (coborderIdeal i') (n : ℤ)) W'.val
       (i'.liftCoborder ⁻¹ᵁ W'.val) le_rfl x) hC
   have hM := conormalAlgebraHom_map_pullbackSection i i' f g comm gU hgU hJ n W'.val x
     (f ⁻¹ᵁ (i'.liftCoborder ⁻¹ᵁ W'.val)) le_rfl hV2
   have hres := coneIncl_restrict i (n : ℤ) hV2
-    (Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
+    (AlgebraicGeometry.Scheme.Modules.pullbackSection i.liftCoborder (reesPiece (coborderIdeal i) (n : ℤ))
       (gU ⁻¹ᵁ W'.val) (i.liftCoborder ⁻¹ᵁ (gU ⁻¹ᵁ W'.val)) le_rfl
       (extReesPullback gU (coborderIdeal i') (coborderIdeal i) hJ (n : ℤ) W'.val x))
   refine Eq.trans ?_ (congrArg ((normalCone i).presheaf.map (homOfLE hT1).op).hom hR').symm

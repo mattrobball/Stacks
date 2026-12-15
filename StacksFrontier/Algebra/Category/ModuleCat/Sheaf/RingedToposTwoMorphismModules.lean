@@ -49,9 +49,10 @@ identities.
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -104,9 +105,9 @@ a 2-isomorphism, and it is what identifies a commuting square of direct images o
 modules with the underlying commuting square of direct images of sheaves of sets. -/
 @[simp]
 theorem moduleSheafFunctor_map_pushforwardModulesIso_hom_app :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         (t.pushforwardModulesIso.hom.app F) =
-      t.e.hom.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) F) :=
+      t.e.hom.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) F) :=
   rfl
 
 variable [HasWeakSheafify X.J AddCommGrpCat.{w}]
@@ -128,3 +129,4 @@ def pullbackModulesIso : f.toModulesHom.pullbackModules ≅ g.toModulesHom.pullb
 end AlgebraicGeometry.RingedToposHom.TwoIso
 
 end
+end Stacks

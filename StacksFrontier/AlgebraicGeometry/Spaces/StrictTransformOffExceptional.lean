@@ -61,17 +61,19 @@ transform.  Effective Cartierness of `E` enters only through that identification
 * [Stacks Project, Tag 03FU](https://stacks.math.columbia.edu/tag/03FU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {A X A' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A)
 variable (E : ClosedSubspaces B S hS A'.obj)
 
@@ -148,7 +150,7 @@ theorem range_offCentreBaseChange :
     Subfunctor.range (offCentreBaseChange B S hS f b E).hom =
       (openComplementOfClosedSubspace B S hS A' E).val.preimage
         (strictTransformPullbackToBlowUp B S hS f b).hom := by
-  have h := Subfunctor.range_eq_preimage_of_isPullback
+  have h := CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback
     (AlgebraicSpaces.isPullback_hom B S hS (isPullback_offCentreBaseChange B S hS f b E).flip)
   rw [h, range_offCentreSpaceι]
 
@@ -187,7 +189,7 @@ theorem strictTransformSubfunctor_offCentre_eq_top :
       (E.val.preimage (offCentreSpaceι B S hS E).hom) = ⊤ := by
   have hbot : ∀ U : SmallEtale B S hS
       (strictTransformPullback B S hS f (offCentreSpaceι B S hS E ≫ b)).obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U.obj.left) →
       (strictTransformIdealSubmodule B S hS f (offCentreSpaceι B S hS E ≫ b)
         (E.val.preimage (offCentreSpaceι B S hS E).hom)).toSubmodule.obj (op U) = ⊥ := by
     intro U _
@@ -311,3 +313,4 @@ theorem range_le_strictTransformSubfunctor_of_points_notMem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

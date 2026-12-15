@@ -52,9 +52,9 @@ def AffineLineKummerGenerator (k : Type u) [Field k] : Prop :=
     (ht : IsUnit (puncturedFunction (punctured k).ι ⊤ (coordinate k)))
     {Ω : Type u} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ affineLine k),
     Set.range x.base ⊆ ((punctured k : Set (affineLine k)))ᶜ →
-    ∀ y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale (affineLine k)).obj ⊤),
+    ∀ y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤),
       Function.Bijective (fun n : ZMod N => n.val •
-        (Scheme.pointSmallEtale x).toPresheafFiber ((opensToEtale (affineLine k)).obj ⊤) y
+        (Scheme.pointSmallEtale x).toPresheafFiber ((AlgebraicGeometry.opensToEtale (affineLine k)).obj ⊤) y
           (kummerTarget (punctured k).ι N).obj
           (localKummerClass (punctured k).ι hN0 hN ⊤ (coordinate k) ht))
 

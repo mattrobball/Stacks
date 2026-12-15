@@ -16,13 +16,15 @@ Frobenius, and the kernel `Ẑ^{(q)}` is the geometric part, acting trivially on
 * `AlgebraicGeometry.TameMultiplicativeGroup.fiberRingHom_fiberAct_pow_card`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Polynomial Stacks.TraceFormula
+open _root_.CategoryTheory _root_.Polynomial Stacks.TraceFormula
 
 universe u
 
 namespace AlgebraicGeometry.TameMultiplicativeGroup
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k] [Fintype k]
 
@@ -68,7 +70,7 @@ theorem fiberRingHom_fiberAct_pow_card (γ : Gamma (inverseCharacter (Fintype.ca
     (hn : n ≠ 0) (hc : fiberRingHom y c ∈ frobField k n) :
     fiberRingHom (fiberAct γ Y y) c ^ (Fintype.card k ^
         (restrictedMod 1 n hn (Nat.coprime_one_right n)
-          (Multiplicative.toAdd (degree _ γ))).val) = fiberRingHom y c := by
+          (Multiplicative.toAdd (TraceFormula.degree _ γ))).val) = fiberRingHom y c := by
   obtain ⟨m₀, hm₀⟩ := isTowerValued_fiberRingHom y
   obtain ⟨m, hm₀m, hnm⟩ : ∃ m, m₀ ≤ m ∧ n ≤ m := ⟨max m₀ n, le_max_left _ _, le_max_right _ _⟩
   have hm : ∀ c, fiberRingHom y c ∈ (towerPoint k m).range :=
@@ -86,3 +88,4 @@ theorem fiberRingHom_fiberAct_pow_card (γ : Gamma (inverseCharacter (Fintype.ca
 end AlgebraicGeometry.TameMultiplicativeGroup
 
 end
+end Stacks

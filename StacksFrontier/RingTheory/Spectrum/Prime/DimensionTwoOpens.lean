@@ -126,7 +126,7 @@ namespace PrimeSpectrum
 /-- A nonempty open subset of the spectrum of a Noetherian local domain of dimension at least
 two is infinite. -/
 @[stacks 02IG, ega "IV 10.5.1" "e) ⇒ f) for local B"]
-public theorem infinite_of_two_le_ringKrullDim (R : Type*) [CommRing R] [IsNoetherianRing R]
+public theorem _root_.Stacks.PrimeSpectrum.infinite_of_two_le_ringKrullDim (R : Type*) [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] [IsDomain R] (hR : 2 ≤ ringKrullDim R) (U : Set (PrimeSpectrum R))
     (hU : IsOpen U) (hU' : U.Nonempty) : U.Infinite :=
   Stacks.Spectrum.InfiniteOpens.solution R hR U hU hU'

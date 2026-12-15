@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.RingTheory.BeauvilleLaszlo.GlueableModule
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -89,3 +90,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

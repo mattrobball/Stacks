@@ -44,15 +44,17 @@ in `Type (u + 1)`.
 * [Stacks Project, Tag 0GQD](https://stacks.math.columbia.edu/tag/0GQD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
 
 /-- Every object of the quotient stack `[U/R]` is covered, for its fppf topology, by a family of
 images of objects of the universe-lifted pointwise groupoid fibration `[U/_pR]` indexed by a type
@@ -103,3 +105,4 @@ theorem quasicoherentEquivalenceGroupoid_functor (G : GroupoidInAlgebraicSpaces 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

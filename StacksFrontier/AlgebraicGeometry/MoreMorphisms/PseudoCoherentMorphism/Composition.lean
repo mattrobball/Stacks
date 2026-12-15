@@ -46,14 +46,16 @@ the algebra cancellation lemma concludes for `Γ(Y, V) ⟶ Γ(X, U)`.
 * [The Stacks Project, Lemma 15.83.11 (067D)](https://stacks.math.columbia.edu/tag/067D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- **The algebra content of Stacks 0683**, stated for `RingHom.PseudoCoherent`. If `f : R →+* A`
 and `g.comp f : R →+* B` are pseudo-coherent, then so is `g : A →+* B`.
@@ -75,11 +77,11 @@ of ring maps is; this is `AlgebraicGeometry.pseudoCoherent_comp`, Stacks 0681, i
 @[sga "6 III 1.14" "special case"]
 instance pseudoCoherent_isStableUnderComposition :
     MorphismProperty.IsStableUnderComposition @PseudoCoherent :=
-  HasRingHomProperty.stableUnderComposition RingHom.pseudoCoherent_stableUnderComposition
+  AlgebraicGeometry.HasRingHomProperty.stableUnderComposition RingHom.pseudoCoherent_stableUnderComposition
 
 /-- **Stacks 0681.** A composition of pseudo-coherent morphisms of schemes is pseudo-coherent. -/
 @[stacks 0681]
-instance pseudoCoherent_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+instance pseudoCoherent_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     [hf : PseudoCoherent f] [hg : PseudoCoherent g] : PseudoCoherent (f ≫ g) :=
   MorphismProperty.comp_mem _ f g hf hg
 
@@ -92,13 +94,13 @@ affine open `W` of `S`. The map `Γ(S, W) ⟶ Γ(X, U)` is the composite of `Γ(
 `Γ(Y, V) ⟶ Γ(X, U)`, and the outer two are pseudo-coherent by hypothesis, so the algebra
 cancellation lemma applies. -/
 @[stacks 0683, sga "6 III 1.14" "special case"]
-theorem pseudoCoherent_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+theorem pseudoCoherent_of_comp {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
     [PseudoCoherent (f ≫ g)] [PseudoCoherent g] : PseudoCoherent f := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := @PseudoCoherent)
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := @PseudoCoherent)
     RingHom.pseudoCoherent_stableUnderCompositionWithLocalizationAway.left]
   intro x
   have hmem : g.base (f.base x) ∈ (⨆ W : S.affineOpens, (W : S.Opens)) := by
-    rw [iSup_affineOpens_eq_top]; trivial
+    rw [AlgebraicGeometry.iSup_affineOpens_eq_top]; trivial
   obtain ⟨W, hxW⟩ := Opens.mem_iSup.mp hmem
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVW⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open
@@ -108,11 +110,12 @@ theorem pseudoCoherent_of_comp {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
       (show x ∈ f ⁻¹ᵁ V from hxV) (f ⁻¹ᵁ V).is_open'
   refine ⟨⟨V, hV⟩, ⟨U, hU⟩, hxU, hUV, RingHom.PseudoCoherent.of_comp
     (g.appLE (W : S.Opens) V hVW).hom (f.appLE V U hUV).hom
-    (HasRingHomProperty.appLE @PseudoCoherent g ‹_› W ⟨V, hV⟩ hVW) ?_⟩
-  have h := HasRingHomProperty.appLE @PseudoCoherent (f ≫ g) ‹_› W ⟨U, hU⟩
+    (AlgebraicGeometry.HasRingHomProperty.appLE @PseudoCoherent g ‹_› W ⟨V, hV⟩ hVW) ?_⟩
+  have h := AlgebraicGeometry.HasRingHomProperty.appLE @PseudoCoherent (f ≫ g) ‹_› W ⟨U, hU⟩
     (hUV.trans ((Opens.map f.base).map (homOfLE hVW)).le)
-  rwa [← Scheme.Hom.appLE_comp_appLE f g (W : S.Opens) V U hVW hUV, CommRingCat.hom_comp] at h
+  rwa [← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE f g (W : S.Opens) V U hVW hUV, CommRingCat.hom_comp] at h
 
 end AlgebraicGeometry
 
 end
+end Stacks

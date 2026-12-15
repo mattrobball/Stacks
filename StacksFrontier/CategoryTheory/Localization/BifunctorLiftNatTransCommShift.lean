@@ -110,9 +110,11 @@ None of those four is a localization-theoretic fact, and none is weakened or ass
 * [Stacks Project, Tag 079U](https://stacks.math.columbia.edu/tag/079U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Localization
 
 open CategoryTheory.Functor
 
@@ -123,7 +125,7 @@ variable {C₁ C₂ D₁ D₂ E : Type*} [Category* C₁] [Category* C₂] [Cate
 
 section CurryProd
 
-variable (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
+variable (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : CategoryTheory.MorphismProperty C₁) (W₂ : CategoryTheory.MorphismProperty C₂)
   (F F' : C₁ × C₂ ⥤ E)
 
 /-- **A functor on `D₁ × D₂` lifting one on `C₁ × C₂` along `L₁.prod L₂` curries to a bifunctor
@@ -133,33 +135,33 @@ built by the one-variable `liftNatIso` over a product localization — the shape
 [Stacks, Tag 079U] is built in — into the two-variable vocabulary. -/
 @[instance_reducible]
 noncomputable def Lifting₂.curryProd (F : C₁ × C₂ ⥤ E) (F' : D₁ × D₂ ⥤ E)
-    [Lifting (L₁.prod L₂) (W₁.prod W₂) F F'] :
-    Lifting₂ L₁ L₂ W₁ W₂ (Functor.curry.obj F) (Functor.curry.obj F') where
-  iso := (Functor.curryObjProdComp L₁ L₂ F').symm ≪≫
-    Functor.curry.mapIso (Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F')
+    [CategoryTheory.Localization.Lifting (L₁.prod L₂) (W₁.prod W₂) F F'] :
+    CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ (curry.obj F) (curry.obj F') where
+  iso := (curryObjProdComp L₁ L₂ F').symm ≪≫
+    curry.mapIso (CategoryTheory.Localization.Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F')
 
 variable {L₁ L₂ W₁ W₂}
 
 /-- The isomorphism of `Lifting₂.curryProd` has the components of the isomorphism it is built
 from. -/
 theorem Lifting₂.curryProd_iso_hom_app_app (F : C₁ × C₂ ⥤ E) (F' : D₁ × D₂ ⥤ E)
-    [Lifting (L₁.prod L₂) (W₁.prod W₂) F F'] (X₁ : C₁) (X₂ : C₂) :
+    [CategoryTheory.Localization.Lifting (L₁.prod L₂) (W₁.prod W₂) F F'] (X₁ : C₁) (X₂ : C₂) :
     letI := Lifting₂.curryProd L₁ L₂ W₁ W₂ F F'
-    ((Lifting₂.iso L₁ L₂ W₁ W₂ (Functor.curry.obj F) (Functor.curry.obj F')).hom.app X₁).app X₂ =
-      (Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F').hom.app (X₁, X₂) := by
-  change ((((Functor.curryObjProdComp L₁ L₂ F').symm ≪≫
-    Functor.curry.mapIso (Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F')).hom.app X₁).app X₂) = _
+    ((CategoryTheory.Localization.Lifting₂.iso L₁ L₂ W₁ W₂ (curry.obj F) (curry.obj F')).hom.app X₁).app X₂ =
+      (CategoryTheory.Localization.Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F').hom.app (X₁, X₂) := by
+  change ((((curryObjProdComp L₁ L₂ F').symm ≪≫
+    curry.mapIso (CategoryTheory.Localization.Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F')).hom.app X₁).app X₂) = _
   simp
 
 /-- The inverse of the isomorphism of `Lifting₂.curryProd` has the components of the inverse of
 the isomorphism it is built from. -/
 theorem Lifting₂.curryProd_iso_inv_app_app (F : C₁ × C₂ ⥤ E) (F' : D₁ × D₂ ⥤ E)
-    [Lifting (L₁.prod L₂) (W₁.prod W₂) F F'] (X₁ : C₁) (X₂ : C₂) :
+    [CategoryTheory.Localization.Lifting (L₁.prod L₂) (W₁.prod W₂) F F'] (X₁ : C₁) (X₂ : C₂) :
     letI := Lifting₂.curryProd L₁ L₂ W₁ W₂ F F'
-    ((Lifting₂.iso L₁ L₂ W₁ W₂ (Functor.curry.obj F) (Functor.curry.obj F')).inv.app X₁).app X₂ =
-      (Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F').inv.app (X₁, X₂) := by
-  change ((((Functor.curryObjProdComp L₁ L₂ F').symm ≪≫
-    Functor.curry.mapIso (Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F')).inv.app X₁).app X₂) = _
+    ((CategoryTheory.Localization.Lifting₂.iso L₁ L₂ W₁ W₂ (curry.obj F) (curry.obj F')).inv.app X₁).app X₂ =
+      (CategoryTheory.Localization.Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F').inv.app (X₁, X₂) := by
+  change ((((curryObjProdComp L₁ L₂ F').symm ≪≫
+    curry.mapIso (CategoryTheory.Localization.Lifting.iso (L₁.prod L₂) (W₁.prod W₂) F F')).inv.app X₁).app X₂) = _
   simp
 
 variable (L₁ L₂ W₁ W₂) [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
@@ -169,19 +171,19 @@ variable (L₁ L₂ W₁ W₂) [L₁.IsLocalization W₁] [L₂.IsLocalization W
 descent.**  Both sides agree at every pair in the image of the two localizations, and
 `CategoryTheory.Localization.natTrans₂_ext` promotes that to equality. -/
 theorem curry_map_liftNatTrans (F₁ F₂ : C₁ × C₂ ⥤ E) (F₁' F₂' : D₁ × D₂ ⥤ E)
-    [Lifting (L₁.prod L₂) (W₁.prod W₂) F₁ F₁'] [Lifting (L₁.prod L₂) (W₁.prod W₂) F₂ F₂']
+    [CategoryTheory.Localization.Lifting (L₁.prod L₂) (W₁.prod W₂) F₁ F₁'] [CategoryTheory.Localization.Lifting (L₁.prod L₂) (W₁.prod W₂) F₂ F₂']
     (τ : F₁ ⟶ F₂) :
     letI := Lifting₂.curryProd L₁ L₂ W₁ W₂ F₁ F₁'
     letI := Lifting₂.curryProd L₁ L₂ W₁ W₂ F₂ F₂'
-    Functor.curry.map (liftNatTrans (L₁.prod L₂) (W₁.prod W₂) F₁ F₂ F₁' F₂' τ) =
-      lift₂NatTrans L₁ L₂ W₁ W₂ (Functor.curry.obj F₁) (Functor.curry.obj F₂)
-        (Functor.curry.obj F₁') (Functor.curry.obj F₂') (Functor.curry.map τ) := by
+    curry.map (CategoryTheory.Localization.liftNatTrans (L₁.prod L₂) (W₁.prod W₂) F₁ F₂ F₁' F₂' τ) =
+      CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ (curry.obj F₁) (curry.obj F₂)
+        (curry.obj F₁') (curry.obj F₂') (curry.map τ) := by
   let _ := Lifting₂.curryProd L₁ L₂ W₁ W₂ F₁ F₁'
   let _ := Lifting₂.curryProd L₁ L₂ W₁ W₂ F₂ F₂'
-  refine natTrans₂_ext L₁ L₂ W₁ W₂ fun X₁ X₂ => ?_
-  rw [lift₂NatTrans_app_app, Lifting₂.curryProd_iso_hom_app_app,
+  refine CategoryTheory.Localization.natTrans₂_ext L₁ L₂ W₁ W₂ fun X₁ X₂ => ?_
+  rw [CategoryTheory.Localization.lift₂NatTrans_app_app, Lifting₂.curryProd_iso_hom_app_app,
     Lifting₂.curryProd_iso_inv_app_app]
-  exact liftNatTrans_app (L₁.prod L₂) (W₁.prod W₂) F₁ F₂ F₁' F₂' τ (X₁, X₂)
+  exact CategoryTheory.Localization.liftNatTrans_app (L₁.prod L₂) (W₁.prod W₂) F₁ F₂ F₁' F₂' τ (X₁, X₂)
 
 end CurryProd
 
@@ -189,38 +191,38 @@ end CurryProd
 
 section Components
 
-variable (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
+variable (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : CategoryTheory.MorphismProperty C₁) (W₂ : CategoryTheory.MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
   [W₁.ContainsIdentities] [W₂.ContainsIdentities]
   (F₁ F₂ : C₁ ⥤ C₂ ⥤ E) (F₁' F₂' : D₁ ⥤ D₂ ⥤ E)
-  [Lifting₂ L₁ L₂ W₁ W₂ F₁ F₁'] [Lifting₂ L₁ L₂ W₁ W₂ F₂ F₂'] (τ : F₁ ⟶ F₂)
+  [CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ F₁ F₁'] [CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ F₂ F₂'] (τ : F₁ ⟶ F₂)
 
 /-- **At an object in the image of the first localization, the component of a two-variable
 descent is the one-variable descent of the corresponding component.** Both sides agree at every
 object in the image of the second localization, which determines a transformation of functors on
 `D₂`. -/
 theorem lift₂NatTrans_app_eq_liftNatTrans (X₁ : C₁) :
-    letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
-    letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
-    (lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).app (L₁.obj X₁) =
-      liftNatTrans L₂ W₂ (F₁.obj X₁) (F₂.obj X₁) (F₁'.obj (L₁.obj X₁)) (F₂'.obj (L₁.obj X₁))
+    letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
+    letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
+    (CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).app (L₁.obj X₁) =
+      CategoryTheory.Localization.liftNatTrans L₂ W₂ (F₁.obj X₁) (F₂.obj X₁) (F₁'.obj (L₁.obj X₁)) (F₂'.obj (L₁.obj X₁))
         (τ.app X₁) := by
-  refine natTrans_ext L₂ W₂ fun X₂ => ?_
-  rw [liftNatTrans_app, lift₂NatTrans_app_app]
+  refine CategoryTheory.Localization.natTrans_ext L₂ W₂ fun X₂ => ?_
+  rw [CategoryTheory.Localization.liftNatTrans_app, CategoryTheory.Localization.lift₂NatTrans_app_app]
   rfl
 
 /-- **At an object in the image of the second localization, the flipped component of a
 two-variable descent is the one-variable descent along the first localization of the
 corresponding flipped component.** -/
 theorem lift₂NatTrans_flipApp_eq_liftNatTrans (X₂ : C₂) :
-    letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
-    letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
-    (lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).flipApp (L₂.obj X₂) =
-      liftNatTrans L₁ W₁ (F₁.flip.obj X₂) (F₂.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))
+    letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
+    letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
+    (CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).flipApp (L₂.obj X₂) =
+      CategoryTheory.Localization.liftNatTrans L₁ W₁ (F₁.flip.obj X₂) (F₂.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))
         (F₂'.flip.obj (L₂.obj X₂)) (τ.flipApp X₂) := by
-  refine natTrans_ext L₁ W₁ fun X₁ => ?_
-  rw [liftNatTrans_app]
-  exact lift₂NatTrans_app_app L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ X₁ X₂
+  refine CategoryTheory.Localization.natTrans_ext L₁ W₁ fun X₁ => ?_
+  rw [CategoryTheory.Localization.liftNatTrans_app]
+  exact CategoryTheory.Localization.lift₂NatTrans_app_app L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ X₁ X₂
 
 end Components
 
@@ -228,12 +230,12 @@ end Components
 
 section EssSurj
 
-variable {M : Type*} [AddMonoid M] [HasShift D₂ M] [HasShift E M]
-  (L₁ : C₁ ⥤ D₁) (W₁ : MorphismProperty C₁) [L₁.IsLocalization W₁]
+variable {M : Type*} [AddMonoid M] [CategoryTheory.HasShift D₂ M] [CategoryTheory.HasShift E M]
+  (L₁ : C₁ ⥤ D₁) (W₁ : CategoryTheory.MorphismProperty C₁) [L₁.IsLocalization W₁]
   (F₁' F₂' : D₁ ⥤ D₂ ⥤ E) [∀ Y₁ : D₁, (F₁'.obj Y₁).CommShift M]
   [∀ Y₁ : D₁, (F₂'.obj Y₁).CommShift M]
-  [∀ {Y₁ Z₁ : D₁} (g : Y₁ ⟶ Z₁), NatTrans.CommShift (F₁'.map g) M]
-  [∀ {Y₁ Z₁ : D₁} (g : Y₁ ⟶ Z₁), NatTrans.CommShift (F₂'.map g) M]
+  [∀ {Y₁ Z₁ : D₁} (g : Y₁ ⟶ Z₁), CategoryTheory.NatTrans.CommShift (F₁'.map g) M]
+  [∀ {Y₁ Z₁ : D₁} (g : Y₁ ⟶ Z₁), CategoryTheory.NatTrans.CommShift (F₂'.map g) M]
 
 include W₁ in
 /-- **A transformation of bifunctors whose components over the image of a localization functor
@@ -242,14 +244,14 @@ essentially surjective, and the component at an isomorphic object is conjugate t
 the images of that isomorphism under the two bifunctors, which commute with the shift because the
 bifunctors do. -/
 theorem commShift_app_of_isLocalization (σ : F₁' ⟶ F₂')
-    (hσ : ∀ X₁ : C₁, NatTrans.CommShift (σ.app (L₁.obj X₁)) M) (Y₁ : D₁) :
-    NatTrans.CommShift (σ.app Y₁) M := by
-  have := Localization.essSurj L₁ W₁
+    (hσ : ∀ X₁ : C₁, CategoryTheory.NatTrans.CommShift (σ.app (L₁.obj X₁)) M) (Y₁ : D₁) :
+    CategoryTheory.NatTrans.CommShift (σ.app Y₁) M := by
+  have := CategoryTheory.Localization.essSurj L₁ W₁
   let e := L₁.objObjPreimageIso Y₁
   let _ := hσ (L₁.objPreimage Y₁)
   have hdec : F₁'.map e.inv ≫ σ.app (L₁.obj (L₁.objPreimage Y₁)) ≫ F₂'.map e.hom =
       σ.app Y₁ := by
-    rw [← Category.assoc, σ.naturality e.inv, Category.assoc, ← Functor.map_comp]
+    rw [← CategoryTheory.Category.assoc, σ.naturality e.inv, CategoryTheory.Category.assoc, ← map_comp]
     simp
   rw [← hdec]
   infer_instance
@@ -260,16 +262,16 @@ end EssSurj
 
 section CommShift
 
-variable {M : Type*} [AddCommMonoid M] [HasShift C₁ M] [HasShift C₂ M] [HasShift D₁ M]
-  [HasShift D₂ M] [HasShift E M]
-  (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
+variable {M : Type*} [AddCommMonoid M] [CategoryTheory.HasShift C₁ M] [CategoryTheory.HasShift C₂ M] [CategoryTheory.HasShift D₁ M]
+  [CategoryTheory.HasShift D₂ M] [CategoryTheory.HasShift E M]
+  (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : CategoryTheory.MorphismProperty C₁) (W₂ : CategoryTheory.MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
   [W₁.ContainsIdentities] [W₂.ContainsIdentities] [L₁.CommShift M] [L₂.CommShift M]
   (F₁ F₂ : C₁ ⥤ C₂ ⥤ E) (F₁' F₂' : D₁ ⥤ D₂ ⥤ E)
-  [Lifting₂ L₁ L₂ W₁ W₂ F₁ F₁'] [Lifting₂ L₁ L₂ W₁ W₂ F₂ F₂']
-  {h : CommShift₂Setup E M}
+  [CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ F₁ F₁'] [CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ F₂ F₂']
+  {h : CategoryTheory.CommShift₂Setup E M}
   [F₁.CommShift₂ h] [F₂.CommShift₂ h] [F₁'.CommShift₂ h] [F₂'.CommShift₂ h]
-  (τ : F₁ ⟶ F₂) [NatTrans.CommShift₂ τ h]
+  (τ : F₁ ⟶ F₂) [CategoryTheory.NatTrans.CommShift₂ τ h]
 
 omit [L₁.CommShift M] in
 /-- **The two-variable descent commutes with the shift in the second variable.** At an object in
@@ -280,15 +282,15 @@ of `D₁` by `commShift_app_of_isLocalization`.
 The hypotheses `hι₁`, `hι₂` are the shift compatibility of the two lifting isomorphisms in the
 first variable, which is what the one-variable lemma consumes. -/
 theorem lift₂NatTrans_commShift_app
-    (hι₁ : ∀ X₁ : C₁, letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
-      NatTrans.CommShift (Lifting.iso L₂ W₂ (F₁.obj X₁) (F₁'.obj (L₁.obj X₁))).hom M)
-    (hι₂ : ∀ X₁ : C₁, letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
-      NatTrans.CommShift (Lifting.iso L₂ W₂ (F₂.obj X₁) (F₂'.obj (L₁.obj X₁))).hom M)
+    (hι₁ : ∀ X₁ : C₁, letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
+      CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L₂ W₂ (F₁.obj X₁) (F₁'.obj (L₁.obj X₁))).hom M)
+    (hι₂ : ∀ X₁ : C₁, letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
+      CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L₂ W₂ (F₂.obj X₁) (F₂'.obj (L₁.obj X₁))).hom M)
     (Y₁ : D₁) :
-    NatTrans.CommShift ((lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).app Y₁) M := by
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).app Y₁) M := by
   refine commShift_app_of_isLocalization L₁ W₁ F₁' F₂' _ (fun X₁ => ?_) Y₁
-  let _ := Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
-  let _ := Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
+  let _ := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
+  let _ := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
   let _ := hι₁ X₁
   let _ := hι₂ X₁
   rw [lift₂NatTrans_app_eq_liftNatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ X₁]
@@ -299,21 +301,21 @@ omit [L₂.CommShift M] in
 of `lift₂NatTrans_commShift_app`, through `lift₂NatTrans_flipApp_eq_liftNatTrans` and the
 one-variable lemma along `L₁`. -/
 theorem lift₂NatTrans_commShift_flipApp
-    (hι₁ : ∀ X₂ : C₂, letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
-      NatTrans.CommShift
-        (Lifting.iso L₁ W₁ (F₁.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))).hom M)
-    (hι₂ : ∀ X₂ : C₂, letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
-      NatTrans.CommShift
-        (Lifting.iso L₁ W₁ (F₂.flip.obj X₂) (F₂'.flip.obj (L₂.obj X₂))).hom M)
+    (hι₁ : ∀ X₂ : C₂, letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
+      CategoryTheory.NatTrans.CommShift
+        (CategoryTheory.Localization.Lifting.iso L₁ W₁ (F₁.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))).hom M)
+    (hι₂ : ∀ X₂ : C₂, letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
+      CategoryTheory.NatTrans.CommShift
+        (CategoryTheory.Localization.Lifting.iso L₁ W₁ (F₂.flip.obj X₂) (F₂'.flip.obj (L₂.obj X₂))).hom M)
     (Y₂ : D₂) :
-    NatTrans.CommShift ((lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).flipApp Y₂) M := by
+    CategoryTheory.NatTrans.CommShift ((CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).flipApp Y₂) M := by
   refine commShift_app_of_isLocalization L₂ W₂ F₁'.flip F₂'.flip _ (fun X₂ => ?_) Y₂
-  let _ := Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
-  let _ := Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
+  let _ := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
+  let _ := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
   let _ := hι₁ X₂
   let _ := hι₂ X₂
-  change NatTrans.CommShift
-    ((lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).flipApp (L₂.obj X₂)) M
+  change CategoryTheory.NatTrans.CommShift
+    ((CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ).flipApp (L₂.obj X₂)) M
   rw [lift₂NatTrans_flipApp_eq_liftNatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ X₂]
   exact liftNatTrans_commShift L₁ W₁ _ _ _ _ (τ.flipApp X₂)
 
@@ -321,17 +323,17 @@ theorem lift₂NatTrans_commShift_flipApp
 shifts in both variables as soon as the transformation it is lifted from does.** This is the
 two-variable analogue of `CategoryTheory.Localization.liftNatTrans_commShift`. -/
 theorem lift₂NatTrans_commShift₂
-    (hι₁ : ∀ X₁ : C₁, letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
-      NatTrans.CommShift (Lifting.iso L₂ W₂ (F₁.obj X₁) (F₁'.obj (L₁.obj X₁))).hom M)
-    (hι₂ : ∀ X₁ : C₁, letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
-      NatTrans.CommShift (Lifting.iso L₂ W₂ (F₂.obj X₁) (F₂'.obj (L₁.obj X₁))).hom M)
-    (hκ₁ : ∀ X₂ : C₂, letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
-      NatTrans.CommShift
-        (Lifting.iso L₁ W₁ (F₁.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))).hom M)
-    (hκ₂ : ∀ X₂ : C₂, letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
-      NatTrans.CommShift
-        (Lifting.iso L₁ W₁ (F₂.flip.obj X₂) (F₂'.flip.obj (L₂.obj X₂))).hom M) :
-    NatTrans.CommShift₂ (lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ) h where
+    (hι₁ : ∀ X₁ : C₁, letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
+      CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L₂ W₂ (F₁.obj X₁) (F₁'.obj (L₁.obj X₁))).hom M)
+    (hι₂ : ∀ X₁ : C₁, letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
+      CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L₂ W₂ (F₂.obj X₁) (F₂'.obj (L₁.obj X₁))).hom M)
+    (hκ₁ : ∀ X₂ : C₂, letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
+      CategoryTheory.NatTrans.CommShift
+        (CategoryTheory.Localization.Lifting.iso L₁ W₁ (F₁.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))).hom M)
+    (hκ₂ : ∀ X₂ : C₂, letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
+      CategoryTheory.NatTrans.CommShift
+        (CategoryTheory.Localization.Lifting.iso L₁ W₁ (F₂.flip.obj X₂) (F₂'.flip.obj (L₂.obj X₂))).hom M) :
+    CategoryTheory.NatTrans.CommShift₂ (CategoryTheory.Localization.lift₂NatTrans L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ) h where
   commShift_app Y₁ :=
     lift₂NatTrans_commShift_app L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' τ hι₁ hι₂ Y₁
   commShift_flipApp Y₂ :=
@@ -343,14 +345,14 @@ end CommShift
 
 section Iso
 
-variable {M : Type*} [AddCommMonoid M] [HasShift C₁ M] [HasShift C₂ M] [HasShift D₁ M]
-  [HasShift D₂ M] [HasShift E M]
-  (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
+variable {M : Type*} [AddCommMonoid M] [CategoryTheory.HasShift C₁ M] [CategoryTheory.HasShift C₂ M] [CategoryTheory.HasShift D₁ M]
+  [CategoryTheory.HasShift D₂ M] [CategoryTheory.HasShift E M]
+  (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : CategoryTheory.MorphismProperty C₁) (W₂ : CategoryTheory.MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂]
   [W₁.ContainsIdentities] [W₂.ContainsIdentities] [L₁.CommShift M] [L₂.CommShift M]
   (F₁ F₂ : C₁ ⥤ C₂ ⥤ E) (F₁' F₂' : D₁ ⥤ D₂ ⥤ E)
-  [Lifting₂ L₁ L₂ W₁ W₂ F₁ F₁'] [Lifting₂ L₁ L₂ W₁ W₂ F₂ F₂']
-  {h : CommShift₂Setup E M}
+  [CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ F₁ F₁'] [CategoryTheory.Localization.Lifting₂ L₁ L₂ W₁ W₂ F₂ F₂']
+  {h : CategoryTheory.CommShift₂Setup E M}
   [F₁.CommShift₂ h] [F₂.CommShift₂ h] [F₁'.CommShift₂ h] [F₂'.CommShift₂ h]
 
 /-- **An isomorphism of bifunctors lifted through two localization functors commutes with the
@@ -358,18 +360,18 @@ shifts in both variables as soon as the isomorphism it is lifted from does.** Th
 comparison isomorphism of bifunctors built by `CategoryTheory.Localization.lift₂NatIso` is
 consumed in: the lifted isomorphism carries no compatibility with the shifts by construction, and
 this supplies it. -/
-theorem lift₂NatIso_hom_commShift₂ (e : F₁ ≅ F₂) [NatTrans.CommShift₂ e.hom h]
-    (hι₁ : ∀ X₁ : C₁, letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
-      NatTrans.CommShift (Lifting.iso L₂ W₂ (F₁.obj X₁) (F₁'.obj (L₁.obj X₁))).hom M)
-    (hι₂ : ∀ X₁ : C₁, letI := Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
-      NatTrans.CommShift (Lifting.iso L₂ W₂ (F₂.obj X₁) (F₂'.obj (L₁.obj X₁))).hom M)
-    (hκ₁ : ∀ X₂ : C₂, letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
-      NatTrans.CommShift
-        (Lifting.iso L₁ W₁ (F₁.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))).hom M)
-    (hκ₂ : ∀ X₂ : C₂, letI := Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
-      NatTrans.CommShift
-        (Lifting.iso L₁ W₁ (F₂.flip.obj X₂) (F₂'.flip.obj (L₂.obj X₂))).hom M) :
-    NatTrans.CommShift₂ (lift₂NatIso L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' e).hom h :=
+theorem lift₂NatIso_hom_commShift₂ (e : F₁ ≅ F₂) [CategoryTheory.NatTrans.CommShift₂ e.hom h]
+    (hι₁ : ∀ X₁ : C₁, letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₁ F₁' X₁
+      CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L₂ W₂ (F₁.obj X₁) (F₁'.obj (L₁.obj X₁))).hom M)
+    (hι₂ : ∀ X₁ : C₁, letI := CategoryTheory.Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F₂ F₂' X₁
+      CategoryTheory.NatTrans.CommShift (CategoryTheory.Localization.Lifting.iso L₂ W₂ (F₂.obj X₁) (F₂'.obj (L₁.obj X₁))).hom M)
+    (hκ₁ : ∀ X₂ : C₂, letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₁ F₁' X₂
+      CategoryTheory.NatTrans.CommShift
+        (CategoryTheory.Localization.Lifting.iso L₁ W₁ (F₁.flip.obj X₂) (F₁'.flip.obj (L₂.obj X₂))).hom M)
+    (hκ₂ : ∀ X₂ : C₂, letI := CategoryTheory.Localization.Lifting₂.snd L₁ L₂ W₁ W₂ F₂ F₂' X₂
+      CategoryTheory.NatTrans.CommShift
+        (CategoryTheory.Localization.Lifting.iso L₁ W₁ (F₂.flip.obj X₂) (F₂'.flip.obj (L₂.obj X₂))).hom M) :
+    CategoryTheory.NatTrans.CommShift₂ (CategoryTheory.Localization.lift₂NatIso L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' e).hom h :=
   lift₂NatTrans_commShift₂ L₁ L₂ W₁ W₂ F₁ F₂ F₁' F₂' e.hom hι₁ hι₂ hκ₁ hκ₂
 
 end Iso
@@ -377,3 +379,4 @@ end Iso
 end CategoryTheory.Localization
 
 end
+end Stacks

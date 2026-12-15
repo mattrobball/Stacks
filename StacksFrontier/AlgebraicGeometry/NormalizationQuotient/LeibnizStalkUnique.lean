@@ -49,7 +49,7 @@ normalization which agree on the image of `𝒪_{X, x}` are equal.** That stalk 
 closure of `𝒪_{X, x}` in its total ring of fractions, and every element of an integral closure
 in a localization is a fraction of elements of the base, so the Leibniz rule propagates the
 agreement from the base to the whole stalk. -/
-public theorem eq_of_leibniz_normalizationPushforwardStalk (X : Scheme.{u}) [IsReduced X]
+public theorem eq_of_leibniz_normalizationPushforwardStalk (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X) :
     letI : Algebra (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x) :=
       normalizationPushforwardStalkAlgebra X hX x

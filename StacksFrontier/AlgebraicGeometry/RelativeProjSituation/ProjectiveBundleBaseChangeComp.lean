@@ -41,7 +41,7 @@ identifications of the modules
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 open Stacks.AlgebraicGeometry.ModuleLimits Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u

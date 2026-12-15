@@ -143,7 +143,7 @@ morphism `f` has this property when `Rf_*K` is of locally finite Tor dimension f
 a Noetherian base and `D` pinned to the genuine tensor product it holds:
 `pushforwardTorDimensionResidue_of_isGenuineTensorFamily`. -/
 def PushforwardTorDimensionResidue (D : TensorFamily f) : Prop :=
-  ∀ K : DerivedCategory X.Modules, f.IsPerfectRelativeTo D K →
+  ∀ K : DerivedCategory X.Modules, (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D K) →
     Stacks.Cohomology.TorAmplitude.LocallyHasFiniteTorDimension S.toRingedSpace
       ((derivedPushforwardModules f).obj K)
 
@@ -162,7 +162,7 @@ end ProperSupport
 
 section Hypotheses
 
-variable [IsNoetherian S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+variable [AlgebraicGeometry.IsNoetherian S] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
 
 /-- **What [Stacks, Tag 08EV] asks of its source complex, for an `S`-perfect complex.** Let `S` be
 a Noetherian scheme, let `f : X ⟶ S` be proper, flat and locally of finite presentation and let
@@ -175,11 +175,11 @@ of relative perfectness, and the bound below comes from the Tor clause through
 `AlgebraicGeometry.exists_isGE_of_isPerfectRelativeTo`. -/
 theorem isCoherent_homology_and_bounds_of_isPerfectRelativeTo (D : TensorFamily f)
     (hD : IsGenuineTensorFamily f D) (E : DerivedCategory X.Modules)
-    (hE : f.IsPerfectRelativeTo D E)
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E))
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent) :
-    (∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsCoherent) ∧
+    (∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules j).obj E))) ∧
       ∃ a b : ℤ, E.IsGE a ∧ E.IsLE b := by
-  have hXnoeth : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hXnoeth : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   obtain ⟨⟨b, hb⟩, hcoh⟩ :=
     (AlgebraicGeometry.isPseudoCoherent_iff_boundedAbove_coherent_homology X ⟨E, hqc⟩).1 hE.1
   obtain ⟨a, hGE⟩ := AlgebraicGeometry.exists_isGE_of_isPerfectRelativeTo f D hD E hE
@@ -200,7 +200,7 @@ hypothesis by `isProperOver_of_isProper`. The hypothesis `haff` is the one that 
 discharged in `isPerfect_derivedPushforward_of_isPerfectRelativeTo`. -/
 theorem isPseudoCoherent_derivedPushforward_of_isPerfectRelativeTo (D : TensorFamily f)
     (hD : IsGenuineTensorFamily f D) (E : DerivedCategory X.Modules)
-    (hE : f.IsPerfectRelativeTo D E)
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E))
     (hqc : ∀ j : ℤ, ((DerivedCategory.homologyFunctor X.Modules j).obj E).IsQuasicoherent)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
     AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := S.toRingedSpace)
@@ -225,7 +225,7 @@ in `AlgebraicGeometry.AffineRelativeTorAmplitude`); the cohomology of `K` is qua
 theorem pushforwardTorDimensionResidue_of_isGenuineTensorFamily (D : TensorFamily f)
     (hD : IsGenuineTensorFamily f D) : PushforwardTorDimensionResidue f D := by
   intro K hK
-  have hXnoeth : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hXnoeth : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have hqc := AlgebraicGeometry.isQuasicoherentDerived_of_isPseudoCoherent X K hK.1
   have : CompactSpace (RingedSpace.inverseImage S.toRingedSpace f.base).carrier :=
     inferInstanceAs (CompactSpace X)
@@ -254,7 +254,7 @@ base and with its base change clause, is
 `isPerfect_derivedPushforward_and_isIso_derivedBaseChangeMap`. -/
 theorem isPerfect_derivedPushforward_of_isPerfectRelativeTo (D : TensorFamily f)
     (hD : IsGenuineTensorFamily f D) (E : DerivedCategory X.Modules)
-    (hE : f.IsPerfectRelativeTo D E) :
+    (hE : (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo f D E)) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := S.toRingedSpace)
       ((derivedPushforwardModules f).obj E) :=
   Stacks.Cohomology.TorAmplitude.isPerfect_of_isPseudoCoherent_of_locallyHasFiniteTorDimension

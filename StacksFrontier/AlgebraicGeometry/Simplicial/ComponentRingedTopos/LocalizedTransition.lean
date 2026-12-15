@@ -23,9 +23,10 @@ where they localize at slices.
   is.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -105,3 +106,4 @@ theorem isIso_siteTransitionPullback_app_iff_localizedTransition {m n : SimplexC
 end CategoryTheory.SimplicialSite
 
 end
+end Stacks

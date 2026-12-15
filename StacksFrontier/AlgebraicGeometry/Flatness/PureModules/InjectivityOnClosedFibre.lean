@@ -64,14 +64,16 @@ degree of a curve rather than about purity.
 * [Stacks Project, Tag 05AP](https://stacks.math.columbia.edu/tag/05AP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.WeaklyAssociatedPrimes TensorProduct
-open TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.WeaklyAssociatedPrimes _root_.TensorProduct
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 05IJ for `𝒢 = 𝒪_S`.** A weakly associated point of a finite type
 quasi-coherent module which is flat over the base at that point lies in the relative assassin:
@@ -82,7 +84,7 @@ by instantiating the algebraic fibre clause of tag 05IG — which assumes nothin
 tag's own hypotheses — at the module `R` itself, the tensor product `N ⊗_R R` being the stalk
 of `ℱ` again. -/
 theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_of_flat
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
     (hF : IsFlatOverAt f.toLRSHom.toShHom F x)
     (hx : Stacks.Divisors.IsWeaklyAssociatedPoint F x) :
@@ -100,17 +102,17 @@ theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_of_flat
   have : Module.Finite B N := SheafOfModules.finite_stalk X.sheaf F x
   have : Algebra.EssFiniteType R B := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFiniteType.stalkMap f x
+    exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   have hess : IsEssentiallyOfFiniteType R B (algebraMap R B) := by
     obtain ⟨T, T', hT, hLoc⟩ := (Algebra.essFiniteType_iff_exists_subalgebra R B).mp inferInstance
     exact ⟨T, inferInstance, (algebraMap R T).toAlgebra, hT, T',
       (algebraMap T B).toAlgebra, ⟨IsScalarTower.of_algebraMap_eq' rfl, hLoc⟩⟩
   have : IsNoetherianRing (B ⧸ Ideal.map (algebraMap R B) (IsLocalRing.maximalIdeal R)) := by
-    have : IsLocallyNoetherian (f.fiber (f x)) := by
-      have : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
-        change LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
+    have : AlgebraicGeometry.IsLocallyNoetherian (f.fiber (f x)) := by
+      have : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) := by
+        change AlgebraicGeometry.LocallyOfFiniteType (Limits.pullback.snd f (S.fromSpecResidueField (f x)))
         infer_instance
-      exact LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
+      exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
     rw [RingHom.algebraMap_toAlgebra]
     exact isNoetherianRing_of_ringEquiv _ (quotientStalkEquivFiberStalk f x).symm
   have hT : IsWeaklyAssociatedPrime B (N ⊗[R] R) (IsLocalRing.maximalIdeal B) :=
@@ -126,9 +128,9 @@ theorem mem_relativeAssassin_of_isWeaklyAssociatedPoint_of_flat
 /-- A point where the stalk map of a morphism of modules is injective misses the support of its
 kernel: the stalk functor preserves monomorphisms, so the stalk of the inclusion of the kernel is
 a monomorphism onto zero. -/
-private theorem notMem_supp_kernel_of_injective_stalk {X : Scheme.{u}}
+private theorem notMem_supp_kernel_of_injective_stalk {X : AlgebraicGeometry.Scheme.{u}}
     {A B : X.Modules} (φ : A ⟶ B) (x : X)
-    (h : Function.Injective (stalkLinearMap A B φ x)) :
+    (h : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap A B φ x)) :
     x ∉ SheafOfModules.supp (kernel φ) :=
   have hmono : Mono ((Scheme.Modules.stalkFunctor X x).map φ) :=
     (ModuleCat.mono_iff_injective _).2 h
@@ -153,14 +155,14 @@ of the kernel, which is stable under specialization. -/
 @[stacks 05L8 "the equivalence, both directions; `S` local with closed point `s` is rendered by \
 the hypothesis that every point of `S` specializes to `s`, which is what a local base supplies"]
 theorem forall_injective_stalkLinearMap_associatedPoints_iff_mono
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (F G : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] [G.IsQuasicoherent]
     (s : S) (hclosed : ∀ t : S, t ⤳ s)
     (hpure : IsPureAlong ({ S := S, X := X, f := f, F := F, s := s } : PrePureSituation.{u}))
     (hflat : IsFlatOver f.toLRSHom.toShHom F) (φ : F ⟶ G) :
     (∀ x : f.fiber s,
-        x ∈ Stacks.Divisors.associatedPoints ((Scheme.Modules.pullback (f.fiberι s)).obj F) →
-          Function.Injective (stalkLinearMap F G φ (f.fiberι s x))) ↔ Mono φ := by
+        x ∈ Stacks.Divisors.associatedPoints ((AlgebraicGeometry.Scheme.Modules.pullback (f.fiberι s)).obj F) →
+          Function.Injective (Root.AlgebraicGeometry.stalkLinearMap F G φ (f.fiberι s x))) ↔ Mono φ := by
   refine ⟨fun hstalk => ?_, fun hmono x _ =>
     Scheme.Modules.injective_stalkLinearMap_of_mono φ hmono (f.fiberι s x)⟩
   refine Preadditive.mono_of_isZero_kernel φ ?_
@@ -169,7 +171,7 @@ theorem forall_injective_stalkLinearMap_associatedPoints_iff_mono
   -- Tag 05AN: a weakly associated point of the kernel is weakly associated to `ℱ`.
   have hxF : Stacks.Divisors.IsWeaklyAssociatedPoint F x' :=
     Module.weaklyAssociatedPrimes_subset_of_injective
-      (f := stalkLinearMap (kernel φ) F (kernel.ι φ) x')
+      (f := Root.AlgebraicGeometry.stalkLinearMap (kernel φ) F (kernel.ι φ) x')
       (Scheme.Modules.injective_stalkLinearMap_of_mono (kernel.ι φ) inferInstance x') hx'
   -- Tag 05IJ at `𝒢 = 𝒪_S`, where flatness of `ℱ` over `S` is used.
   have hass : x' ∈ Stacks.Divisors.relativeAssassin f F :=
@@ -190,3 +192,4 @@ theorem forall_injective_stalkLinearMap_associatedPoints_iff_mono
 end AlgebraicGeometry
 
 end
+end Stacks

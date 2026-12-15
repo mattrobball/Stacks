@@ -28,10 +28,11 @@ The proof extends `ξ` from `W` to the diagonal open `Spec(A ⊗_R A)` of all of
 * `AlgebraicGeometry.Scheme.Hom.isoSpecTensor`: `X' ≅ Spec(A ⊗_R R')`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
@@ -40,49 +41,50 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-! ### Affine identifications -/
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- `f.appLE ⊤ ⊤` as an `Γ(S, ⊤)`-algebra structure on `Γ(X, ⊤)`. -/
 abbrev affineSectionsAlgebra : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
 
 /-- Through `X ≅ Spec Γ(X, ⊤)` and `S ≅ Spec Γ(S, ⊤)`, the morphism `f` is `Spec` of the algebra
 map `Γ(S, ⊤) → Γ(X, ⊤)`. -/
-theorem isoSpec_hom_specMap_algebraMap [IsAffine X] [IsAffine S] :
+theorem isoSpec_hom_specMap_algebraMap [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] :
     letI := affineSectionsAlgebra f
-    X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤))) =
+    X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤))) =
       f ≫ S.isoSpec.hom := by
   let := affineSectionsAlgebra f
   have h : CommRingCat.ofHom (algebraMap Γ(S, ⊤) Γ(X, ⊤)) = f.appTop :=
     appLE_top_top f le_top
-  rw [h, Scheme.isoSpec_hom_naturality]
+  rw [h, AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
 
 attribute [local instance 10000] HasDerivedCategory.standard in
 /-- **On an affine scheme, an object with quasi-coherent cohomology is the sheaf associated to its
 derived sections** (Stacks 06Z0), read on `Spec Γ(X, ⊤)` through `X ≅ Spec Γ(X, ⊤)`. -/
-theorem nonempty_derivedPullback_isoSpec_inv_iso [IsAffine X] (K : DerivedCategory X.Modules)
+theorem nonempty_derivedPullback_isoSpec_inv_iso [AlgebraicGeometry.IsAffine X] (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent) :
     Nonempty ((derivedPullback X.isoSpec.inv.toLRSHom.toShHom).obj K ≅
-      (tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj ((derivedSectionsUnbounded X ⊤).obj K)) := by
-  let hU := isAffineOpen_top X
-  obtain ⟨e₁⟩ := hU.nonempty_iso_derivedTilde_derivedSectionsSpec K hK
-  obtain ⟨e₂⟩ := hU.nonempty_iso_derivedSectionsSpec K
+      (AlgebraicGeometry.tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj ((derivedSectionsUnbounded X ⊤).obj K)) := by
+  let hU := AlgebraicGeometry.isAffineOpen_top X
+  obtain ⟨e₁⟩ := (IsAffineOpen.nonempty_iso_derivedTilde_derivedSectionsSpec hU K hK)
+  obtain ⟨e₂⟩ := (IsAffineOpen.nonempty_iso_derivedSectionsSpec hU K)
   have h : X.isoSpec.inv = hU.isoSpec.inv ≫ (⊤ : X.Opens).ι := by
-    rw [IsAffineOpen.isoSpec_inv_ι, IsAffineOpen.fromSpec_top]
+    rw [AlgebraicGeometry.IsAffineOpen.isoSpec_inv_ι, AlgebraicGeometry.IsAffineOpen.fromSpec_top]
   refine ⟨Scheme.derivedPullbackCongrObj h K ≪≫ (Scheme.derivedPullbackCompObj _ _ K).symm ≪≫
     (derivedPullback hU.isoSpec.inv.toLRSHom.toShHom).mapIso
       (((Scheme.Modules.derivedRestrictIsoDerivedPullback (⊤ : X.Opens).ι).app K).symm ≪≫ e₁ ≪≫
         (Scheme.pushforwardInvIsoDerivedPullback hU.isoSpec).app _) ≪≫
     (Stacks.Cohomology.DerivedPullbackAlongIso.derivedPullbackHomInvIso
       (Scheme.toRingedSpaceIso hU.isoSpec)).app _ ≪≫
-    (tilde.functor Γ(X, ⊤)).mapDerivedCategory.mapIso e₂⟩
+    (AlgebraicGeometry.tilde.functor Γ(X, ⊤)).mapDerivedCategory.mapIso e₂⟩
 
 /-! ### The base change of an affine scheme over an affine scheme -/
 
-variable {S' X' : Scheme.{u}} {f} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-  (hpb : IsPullback g' f' f g) [IsAffine X] [IsAffine S] [IsAffine S']
+variable {S' X' : AlgebraicGeometry.Scheme.{u}} {f} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+  (hpb : IsPullback g' f' f g) [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S']
 
 /-- **`X' ≅ Spec(A ⊗_R R')`** for the base change `X'` of `X = Spec A` along
 `S' = Spec R' ⟶ Spec R`,
@@ -90,13 +92,13 @@ with `A = Γ(X, ⊤)`, `R = Γ(S, ⊤)` and `R' = Γ(S', ⊤)`. -/
 def isoSpecTensor :
     letI := affineSectionsAlgebra f
     letI := affineSectionsAlgebra g
-    X' ≅ Spec (CommRingCat.of (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤))) :=
+    X' ≅ AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤))) :=
   let := affineSectionsAlgebra f
   let := affineSectionsAlgebra g
   hpb.isoPullback ≪≫
     asIso (pullback.map f g _ _ X.isoSpec.hom S'.isoSpec.hom S.isoSpec.hom
       (isoSpec_hom_specMap_algebraMap f).symm (isoSpec_hom_specMap_algebraMap g).symm) ≪≫
-    pullbackSpecIso Γ(S, ⊤) Γ(X, ⊤) Γ(S', ⊤)
+    AlgebraicGeometry.pullbackSpecIso Γ(S, ⊤) Γ(X, ⊤) Γ(S', ⊤)
 
 /-- Through `isoSpecTensor` and `S' ≅ Spec Γ(S', ⊤)`, the morphism `f'` is `Spec` of the algebra
 map `Γ(S', ⊤) → Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)`. -/
@@ -104,7 +106,7 @@ theorem isoSpecTensor_hom_snd :
     letI := affineSectionsAlgebra f
     letI := affineSectionsAlgebra g
     (isoSpecTensor hpb).hom ≫
-        Spec.map (CommRingCat.ofHom (algebraMap Γ(S', ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)))) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(S', ⊤) (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)))) =
       f' ≫ S'.isoSpec.hom := by
   let := affineSectionsAlgebra f
   let := affineSectionsAlgebra g
@@ -113,7 +115,7 @@ theorem isoSpecTensor_hom_snd :
         Γ(S', ⊤) →ₐ[Γ(S, ⊤)] Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)) :
           Γ(S', ⊤) →+* Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)) := rfl
   simp only [isoSpecTensor, Iso.trans_hom, asIso_hom, Category.assoc, h]
-  rw [pullbackSpecIso_hom_snd, pullback.lift_snd, ← Category.assoc,
+  rw [AlgebraicGeometry.pullbackSpecIso_hom_snd, pullback.lift_snd, ← Category.assoc,
     IsPullback.isoPullback_hom_snd]
 
 /-- Through `isoSpecTensor` and `X ≅ Spec Γ(X, ⊤)`, the morphism `g'` is `Spec` of the inclusion
@@ -121,13 +123,13 @@ theorem isoSpecTensor_hom_snd :
 theorem isoSpecTensor_hom_fst :
     letI := affineSectionsAlgebra f
     letI := affineSectionsAlgebra g
-    (isoSpecTensor hpb).hom ≫ Spec.map (CommRingCat.ofHom
+    (isoSpecTensor hpb).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom : Γ(X, ⊤) →+* Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤))) =
       g' ≫ X.isoSpec.hom := by
   let := affineSectionsAlgebra f
   let := affineSectionsAlgebra g
   simp only [isoSpecTensor, Iso.trans_hom, asIso_hom, Category.assoc]
-  rw [pullbackSpecIso_hom_fst, pullback.lift_fst, ← Category.assoc,
+  rw [AlgebraicGeometry.pullbackSpecIso_hom_fst, pullback.lift_fst, ← Category.assoc,
     IsPullback.isoPullback_hom_fst]
 
 /-- The inverse of `isoSpecTensor` followed by `g'` is `Spec` of the inclusion
@@ -135,7 +137,7 @@ theorem isoSpecTensor_hom_fst :
 theorem isoSpecTensor_inv_comp :
     letI := affineSectionsAlgebra f
     letI := affineSectionsAlgebra g
-    (isoSpecTensor hpb).inv ≫ g' = Spec.map (CommRingCat.ofHom
+    (isoSpecTensor hpb).inv ≫ g' = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Algebra.TensorProduct.includeLeftRingHom : Γ(X, ⊤) →+* Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤))) ≫
       X.isoSpec.inv := by
   let := affineSectionsAlgebra f
@@ -164,9 +166,9 @@ abbrev affineSpecBaseChangeHom :
     (affineSpecBaseChange hpb).W ⟶ (affineSpec f).W :=
   let := affineSectionsAlgebra f
   let := affineSectionsAlgebra g
-  Spec.map (envelopingBaseChangeHom Γ(S, ⊤) Γ(X, ⊤) Γ(S', ⊤))
+  AlgebraicGeometry.Spec.map (envelopingBaseChangeHom Γ(S, ⊤) Γ(X, ⊤) Γ(S', ⊤))
 
-omit [IsAffine X] [IsAffine S] [IsAffine S'] in
+omit [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] in
 /-- On the left factor of `A ⊗_R A`, the map `A ⊗_R A → A' ⊗_{R'} A'` with `A' = A ⊗_R R'` is the
 inclusion `A → A'` followed by the left factor of `A' ⊗_{R'} A'`. -/
 theorem envelopingLeft_comp_envelopingBaseChangeHom (R A R' : CommRingCat.{u}) [Algebra R A]
@@ -178,7 +180,7 @@ theorem envelopingLeft_comp_envelopingBaseChangeHom (R A R' : CommRingCat.{u}) [
   simp [Dualizing.envelopingBaseChangeRingHom]
   rfl
 
-omit [IsAffine X] [IsAffine S] [IsAffine S'] in
+omit [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] in
 /-- On the right factor of `A ⊗_R A`, the map `A ⊗_R A → A' ⊗_{R'} A'` with `A' = A ⊗_R R'` is the
 inclusion `A → A'` followed by the right factor of `A' ⊗_{R'} A'`. -/
 theorem envelopingRight_comp_envelopingBaseChangeHom (R A R' : CommRingCat.{u}) [Algebra R A]
@@ -200,13 +202,13 @@ theorem affineSpecBaseChangeHom_ι :
   apply pullback.hom_ext <;>
     simp only [Category.assoc, pullbackMapOfIsPullback_fst, pullbackMapOfIsPullback_snd,
       ofSpecι_fst, ofSpecι_snd, ofSpecι_fst_assoc, ofSpecι_snd_assoc, isoSpecTensor_inv_comp,
-      ← Spec.map_comp_assoc, envelopingLeft_comp_envelopingBaseChangeHom,
+      ← AlgebraicGeometry.Spec.map_comp_assoc, envelopingLeft_comp_envelopingBaseChangeHom,
       envelopingRight_comp_envelopingBaseChangeHom]
 
 /-! ### Base change of the generator -/
 
 /-- Generators are unchanged by applying a functor to a conjugate. -/
-theorem _root_.Dualizing.IsPostcompGenerator.map_conj_iff {C E : Type*} [Category* C]
+theorem _root_.Stacks.Dualizing.IsPostcompGenerator.map_conj_iff {C E : Type*} [Category* C]
     [Category* E] (F : C ⥤ E) {X X' Y Y' : C} (a : X' ≅ X) (b : Y ≅ Y') (x : X ⟶ Y) :
     Dualizing.IsPostcompGenerator (F.map (a.hom ≫ x ≫ b.hom)) ↔
       Dualizing.IsPostcompGenerator (F.map x) := by
@@ -214,13 +216,13 @@ theorem _root_.Dualizing.IsPostcompGenerator.map_conj_iff {C E : Type*} [Categor
   exact Dualizing.IsPostcompGenerator.conj_iff (F.mapIso a).symm (F.mapIso b) (F.map x)
 
 /-- Generators are unchanged by applying a functor to a conjugate. -/
-theorem _root_.Dualizing.IsPostcompGenerator.map_conj_inv_iff {C E : Type*} [Category* C]
+theorem _root_.Stacks.Dualizing.IsPostcompGenerator.map_conj_inv_iff {C E : Type*} [Category* C]
     [Category* E] (F : C ⥤ E) {X X' Y Y' : C} (a : X ≅ X') (b : Y ≅ Y') (x : X ⟶ Y) :
     Dualizing.IsPostcompGenerator (F.map (a.inv ≫ x ≫ b.hom)) ↔
       Dualizing.IsPostcompGenerator (F.map x) :=
   Dualizing.IsPostcompGenerator.map_conj_iff F a.symm b x
 
-omit [IsAffine X] [IsAffine S] [IsAffine S'] in
+omit [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] in
 /-- The open immersion of a diagonal open into a diagonal open which is all of `X ×_S X`. -/
 theorem diag_comp_ι_inv {D₀ : DiagonalOpen f} (D : DiagonalOpen f) [IsIso D₀.ι] :
     D.diag ≫ D.ι ≫ inv D₀.ι = D₀.diag := by
@@ -229,11 +231,11 @@ theorem diag_comp_ι_inv {D₀ : DiagonalOpen f} (D : DiagonalOpen f) [IsIso D�
 /-- `L(g')^*K` read on `Spec(A ⊗_R R')` is the sheaf associated to `RΓ(X, K) ⊗ᴸ_A (A ⊗_R R')`. -/
 def derivedPullbackIsoSpecTensorIso (K : DerivedCategory X.Modules)
     (eK : (derivedPullback X.isoSpec.inv.toLRSHom.toShHom).obj K ≅
-      (tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj ((derivedSectionsUnbounded X ⊤).obj K)) :
+      (AlgebraicGeometry.tilde.functor Γ(X, ⊤)).mapDerivedCategory.obj ((derivedSectionsUnbounded X ⊤).obj K)) :
     letI := affineSectionsAlgebra f
     letI := affineSectionsAlgebra g
     (derivedPullback (isoSpecTensor hpb).inv.toLRSHom.toShHom).obj (baseChangeComplex g' K) ≅
-      (tilde.functor (CommRingCat.of (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)))).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor (CommRingCat.of (Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)))).mapDerivedCategory.obj
         ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (Algebra.TensorProduct.includeLeftRingHom :
             Γ(X, ⊤) →+* Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤))).functor.obj
@@ -242,10 +244,10 @@ def derivedPullbackIsoSpecTensorIso (K : DerivedCategory X.Modules)
   let := affineSectionsAlgebra g
   Scheme.derivedPullbackCompObj (isoSpecTensor hpb).inv g' K ≪≫
     Scheme.derivedPullbackCongrObj (isoSpecTensor_inv_comp hpb) K ≪≫
-    (Scheme.derivedPullbackCompObj (Spec.map (CommRingCat.ofHom
+    (Scheme.derivedPullbackCompObj (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom : Γ(X, ⊤) →+* Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤))))
         X.isoSpec.inv K).symm ≪≫
-    (derivedPullback (Spec.map (CommRingCat.ofHom
+    (derivedPullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom :
         Γ(X, ⊤) →+* Γ(X, ⊤) ⊗[Γ(S, ⊤)] Γ(S', ⊤)))).toLRSHom.toShHom).mapIso eK ≪≫
     (StandardModel.affinePullbackComparison Γ(X, ⊤)
@@ -255,14 +257,14 @@ def derivedPullbackIsoSpecTensorIso (K : DerivedCategory X.Modules)
 
 /-- **The "moreover" clause of Stacks 0E2F on the diagonal opens `Spec(A ⊗_R A)` and
 `Spec(A' ⊗_{R'} A')`**, for the base change of affine schemes. -/
-theorem isPostcompGenerator_affineSpecBaseChange [Flat f] [LocallyOfFinitePresentation f]
+theorem isPostcompGenerator_affineSpecBaseChange [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent)
     (hKA : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
       letI : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-        moduleFlat_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        moduleFlat_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       letI : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-        algebraFinitePresentation_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        algebraFinitePresentation_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       Dualizing.IsRelativeDualizingComplex Γ(S, ⊤) Γ(X, ⊤) ((derivedSectionsUnbounded X ⊤).obj K))
     (ξS : (affineSpec f).diagonalObject ⟶ (affineSpec f).derivedPullbackProj K)
     (hξS : Dualizing.IsPostcompGenerator ξS) :
@@ -276,9 +278,9 @@ theorem isPostcompGenerator_affineSpecBaseChange [Flat f] [LocallyOfFinitePresen
   let := affineSectionsAlgebra f
   let := affineSectionsAlgebra g
   let : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-    moduleFlat_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    moduleFlat_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   let : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-    algebraFinitePresentation_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+    algebraFinitePresentation_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
   obtain ⟨eK⟩ := nonempty_derivedPullback_isoSpec_inv_iso K hK
   exact ofSpec_isPostcompGenerator_baseChange f X.isoSpec S.isoSpec
     (isoSpec_hom_specMap_algebraMap f) f' (isoSpecTensor hpb) S'.isoSpec
@@ -295,15 +297,15 @@ cohomology such that `RΓ(X, K)` is a relative dualizing complex for `Γ(S, ⊤)
 `ξ : Δ_*𝒪_X ⟶ L pr₁^*K|_W` a generator. For a diagonal open `W'` of `f'` with `w : W' ⟶ W` the
 restriction of `g' × g'`, and any identifications `φ`, `ψ`, the derived base change
 `φ ≫ Lw^*ξ ≫ ψ : Δ'_*𝒪_{X'} ⟶ L pr₁^*(L(g')^*K)|_{W'}` is a generator. -/
-theorem isPostcompGenerator_baseChange_of_isAffine [Flat f] [LocallyOfFinitePresentation f]
+theorem isPostcompGenerator_baseChange_of_isAffine [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (D : DiagonalOpen f) (D' : DiagonalOpen f') (w : D'.W ⟶ D.W)
     (hw : w ≫ D.ι = D'.ι ≫ pullbackMapOfIsPullback hpb) (K : DerivedCategory X.Modules)
     (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent)
     (hKA : letI : Algebra Γ(S, ⊤) Γ(X, ⊤) := (f.appLE ⊤ ⊤ le_top).hom.toAlgebra
       letI : Module.Flat Γ(S, ⊤) Γ(X, ⊤) :=
-        moduleFlat_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        moduleFlat_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       letI : Algebra.FinitePresentation Γ(S, ⊤) Γ(X, ⊤) :=
-        algebraFinitePresentation_appLE f (isAffineOpen_top S) (isAffineOpen_top X) le_top rfl
+        algebraFinitePresentation_appLE f (AlgebraicGeometry.isAffineOpen_top S) (AlgebraicGeometry.isAffineOpen_top X) le_top rfl
       Dualizing.IsRelativeDualizingComplex Γ(S, ⊤) Γ(X, ⊤) ((derivedSectionsUnbounded X ⊤).obj K))
     (ξ : D.diagonalObject ⟶ D.derivedPullbackProj K) (hξ : Dualizing.IsPostcompGenerator ξ)
     (φ : D'.diagonalObject ≅ (derivedPullback w.toLRSHom.toShHom).obj D.diagonalObject)
@@ -352,8 +354,8 @@ theorem isPostcompGenerator_baseChange_of_isAffine [Flat f] [LocallyOfFinitePres
     simp [j']
   have hsh : j'.toLRSHom.toShHom ≫ wS.toLRSHom.toShHom =
       w.toLRSHom.toShHom ≫ j.toLRSHom.toShHom := by
-    rw [← LocallyRingedSpace.comp_toShHom, ← Scheme.Hom.comp_toLRSHom, hcomm,
-      Scheme.Hom.comp_toLRSHom, LocallyRingedSpace.comp_toShHom]
+    rw [← AlgebraicGeometry.LocallyRingedSpace.comp_toShHom, ← AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, hcomm,
+      AlgebraicGeometry.Scheme.Hom.comp_toLRSHom, AlgebraicGeometry.LocallyRingedSpace.comp_toShHom]
   let α : derivedPullback wS.toLRSHom.toShHom ⋙ derivedPullback j'.toLRSHom.toShHom ≅
       derivedPullback j.toLRSHom.toShHom ⋙ derivedPullback w.toLRSHom.toShHom :=
     Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical j'.toLRSHom.toShHom
@@ -374,3 +376,4 @@ end DiagonalOpen
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

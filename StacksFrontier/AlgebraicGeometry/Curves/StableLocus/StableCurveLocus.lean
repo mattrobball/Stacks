@@ -56,13 +56,15 @@ Stacks 0E74).
 * [Stacks Project, Tag 0E9B](https://stacks.math.columbia.edu/tag/0E9B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A stable curve of genus `g` over a field.** A proper scheme `V` over a field `K` is a stable
 curve of genus `g` when its singularities are at-worst-nodal, `dim(V) = 1`, `K = H⁰(V, 𝒪_V)`, its
@@ -71,27 +73,27 @@ ample: condition (2)(c) of Stacks 0E76 with the genus of Stacks 0E78. The statem
 (c) of `AlgebraicGeometry.factors_moduliStableCurvesOfGenus_over_field_iff` for the object
 `Over.mk fV`. -/
 @[sga "7 I 5.1" "special case"]
-def IsStableCurveOfGenusOverField (K : Type u) [Field K] {V : Scheme.{u}}
-    (fV : V ⟶ Spec (CommRingCat.of K)) [IsProper fV] (g : ℕ) : Prop :=
-  letI : (Over.mk fV).left.Over (Spec (.of K)) := ⟨(Over.mk fV).hom⟩
-  haveI : IsProper ((Over.mk fV).left ↘ Spec (.of K)) := inferInstanceAs (IsProper fV)
+def IsStableCurveOfGenusOverField (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}}
+    (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.IsProper fV] (g : ℕ) : Prop :=
+  letI : (Over.mk fV).left.Over (AlgebraicGeometry.Spec (.of K)) := ⟨(Over.mk fV).hom⟩
+  haveI : AlgebraicGeometry.IsProper ((Over.mk fV).left ↘ AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (AlgebraicGeometry.IsProper fV)
   ∃ (hnodal : Stacks.Curves.HasAtWorstNodalSingularities K (Over.mk fV).left)
     (hdim1 : topologicalKrullDim (Over.mk fV).left = 1)
-    (hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ ((Over.mk fV).left ↘ Spec (.of K)).appTop)),
+    (hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ ((Over.mk fV).left ↘ AlgebraicGeometry.Spec (.of K)).appTop)),
     genus (Over.mk fV).hom = g ∧
       haveI := hH0
-      haveI := connectedSpace_of_isIso_globalSections K ((Over.mk fV).left ↘ Spec (.of K))
+      haveI := connectedSpace_of_isIso_globalSections K ((Over.mk fV).left ↘ AlgebraicGeometry.Spec (.of K))
       letI := isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K
         (Over.mk fV).left hdim1 hnodal
       Scheme.Modules.IsAmple (Over.mk fV).left
-        (Stacks.Duality.dualizingSheafOverField ((Over.mk fV).left ↘ Spec (.of K)))
+        (Stacks.Duality.dualizingSheafOverField ((Over.mk fV).left ↘ AlgebraicGeometry.Spec (.of K)))
 
 open ProperFlatFibreEulerCharacteristic in
 /-- **`χ(V, 𝒪_V) = 1 - g(V)`** for a proper scheme of dimension at most one over a field with
 `H⁰(V, 𝒪_V) = K`. -/
-theorem eulerSum_unit_eq_one_sub_genus (K : Type u) [Field K] {V : Scheme.{u}}
-    (fV : V ⟶ Spec (CommRingCat.of K)) [IsProper fV] (hdim : topologicalKrullDim V ≤ 1)
-    [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fV.appTop)] :
+theorem eulerSum_unit_eq_one_sub_genus (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}}
+    (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.IsProper fV] (hdim : topologicalKrullDim V ≤ 1)
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ fV.appTop)] :
     eulerSum K fV (_root_.SheafOfModules.unit V.ringCatSheaf) = 1 - (genus fV : ℤ) := by
   have h₁ := finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero K fV
     (_root_.SheafOfModules.unit V.ringCatSheaf)
@@ -106,9 +108,9 @@ open ProperFlatFibreEulerCharacteristic in
 /-- **The Euler characteristic of the structure sheaf at a field-valued point** of a proper flat
 family is the Euler characteristic of the structure sheaf of the fibre there
 ([Stacks, Tag 0B9T]). -/
-theorem fibreEulerCharacteristic_unit_eq_eulerSum {Z T V : Scheme.{u}} (π : Z ⟶ T) [IsProper π]
-    [Flat π] [LocallyOfFinitePresentation π] {K : Type u} [Field K]
-    {y : Spec (CommRingCat.of K) ⟶ T} {q : V ⟶ Z} {fV : V ⟶ Spec (CommRingCat.of K)}
+theorem fibreEulerCharacteristic_unit_eq_eulerSum {Z T V : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ T) [AlgebraicGeometry.IsProper π]
+    [AlgebraicGeometry.Flat π] [AlgebraicGeometry.LocallyOfFinitePresentation π] {K : Type u} [Field K]
+    {y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T} {q : V ⟶ Z} {fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)}
     (sq : IsPullback q fV π y) :
     fibreEulerCharacteristic π (_root_.SheafOfModules.unit Z.ringCatSheaf)
         (y (IsLocalRing.closedPoint K)) =
@@ -125,14 +127,14 @@ theorem fibreEulerCharacteristic_unit_eq_eulerSum {Z T V : Scheme.{u}} (π : Z �
 field-valued point of `U` in the open `U'` of `U` is tested by a condition `Q` on the fibre of
 `π ∣_ U`, then membership of a field-valued point of `T` in the image of `U'` is tested by
 landing in `U` and `Q` on the fibre of `π`. -/
-theorem forall_mem_image_iff_of_forall_mem_iff {Z T : Scheme.{u}} (π : Z ⟶ T) (U : T.Opens)
+theorem forall_mem_image_iff_of_forall_mem_iff {Z T : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ T) (U : T.Opens)
     (U' : U.toScheme.Opens)
-    (Q : ∀ (K : Type u) [Field K] {V : Scheme.{u}} (_ : V ⟶ Spec (CommRingCat.of K)), Prop)
-    (hU' : ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ U)
-      (q : V ⟶ π ⁻¹ᵁ U) (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV (π ∣_ U) y →
+    (Q : ∀ (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}} (_ : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), Prop)
+    (hU' : ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U)
+      (q : V ⟶ π ⁻¹ᵁ U) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV (π ∣_ U) y →
       (y (IsLocalRing.closedPoint K) ∈ U' ↔ Q K fV)) :
-    ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ T) (q : V ⟶ Z)
-      (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV π y →
+    ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T) (q : V ⟶ Z)
+      (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV π y →
       (y (IsLocalRing.closedPoint K) ∈ U.ι ''ᵁ U' ↔
         y (IsLocalRing.closedPoint K) ∈ U ∧ Q K fV) := by
   intro K _ V y q fV sq
@@ -152,29 +154,29 @@ field `K` is a stable curve of genus `g` exactly when it is at-worst-nodal of re
 one over `K`, geometrically connected, with `χ(V, 𝒪_V) = 1 - g`, and with ample dualizing sheaf:
 geometric connectedness of a proper geometrically reduced scheme is `K = H⁰(V, 𝒪_V)`
 ([Stacks, Tag 0FD2]), and then `χ(V, 𝒪_V) = 1 - g(V)`. -/
-theorem isStableCurveOfGenusOverField_iff (K : Type u) [Field K] {V : Scheme.{u}}
-    (fV : V ⟶ Spec (CommRingCat.of K)) [IsProper fV] (g : ℕ) :
-    (IsAtWorstNodalOfRelativeDimensionOne fV ∧ GeometricallyConnected fV ∧
+theorem isStableCurveOfGenusOverField_iff (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}}
+    (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.IsProper fV] (g : ℕ) :
+    (IsAtWorstNodalOfRelativeDimensionOne fV ∧ AlgebraicGeometry.GeometricallyConnected fV ∧
       eulerSum K fV (_root_.SheafOfModules.unit V.ringCatSheaf) = 1 - (g : ℤ) ∧
       ∃ _ : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField fV),
         Stacks.Ample.IsAmple V (Stacks.Duality.dualizingSheafOverField fV)) ↔
       IsStableCurveOfGenusOverField K fV g := by
-  let : V.Over (Spec (.of K)) := ⟨fV⟩
-  have : IsProper (V ↘ Spec (.of K)) := ‹IsProper fV›
-  have : LocallyOfFinitePresentation fV := inferInstance
-  have : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian fV
-  have : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace fV
-  have : IsNoetherian V := ⟨⟩
+  let : V.Over (AlgebraicGeometry.Spec (.of K)) := ⟨fV⟩
+  have : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of K)) := ‹AlgebraicGeometry.IsProper fV›
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fV := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian fV
+  have : CompactSpace V := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace fV
+  have : AlgebraicGeometry.IsNoetherian V := ⟨⟩
   constructor
   · rintro ⟨hnod, hgc, hχ, hinv, hamp⟩
     have : ConnectedSpace V := hgc.geometrically_connectedSpace (𝟙 _) (𝟙 V) fV
       (IsPullback.of_horiz_isIso ⟨by simp⟩)
     have : Nonempty V := inferInstance
     obtain ⟨-, hdim, hnodal⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_of_field K fV).mp hnod
-    have : GeometricallyReduced fV :=
+    have : AlgebraicGeometry.GeometricallyReduced fV :=
       geometricallyReduced_of_isAtWorstNodalOfRelativeDimensionOne fV hnod
-    have hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fV.appTop) :=
+    have hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ fV.appTop) :=
       (isIso_globalSections_iff_geometricallyConnected K fV).mpr hgc
     have hgen : genus fV = g := by
       have := eulerSum_unit_eq_one_sub_genus K fV hdim.le
@@ -184,7 +186,7 @@ theorem isStableCurveOfGenusOverField_iff (K : Type u) [Field K] {V : Scheme.{u}
   · rintro ⟨hnodal, hdim, hH0, hgen, hamp⟩
     replace hnodal : Stacks.Curves.HasAtWorstNodalSingularities K V := hnodal
     replace hdim : topologicalKrullDim V = 1 := hdim
-    replace hH0 : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ fV.appTop) := hH0
+    replace hH0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ fV.appTop) := hH0
     replace hgen : genus fV = g := hgen
     have := hH0
     have : ConnectedSpace V := connectedSpace_of_isIso_globalSections K fV
@@ -192,7 +194,7 @@ theorem isStableCurveOfGenusOverField_iff (K : Type u) [Field K] {V : Scheme.{u}
     have hnod : IsAtWorstNodalOfRelativeDimensionOne fV :=
       (isAtWorstNodalOfRelativeDimensionOne_iff_of_field K fV).mpr
         ⟨equidimensional_of_connectedSpace_of_topologicalKrullDim_eq_one hdim, hdim, hnodal⟩
-    have : GeometricallyReduced fV :=
+    have : AlgebraicGeometry.GeometricallyReduced fV :=
       geometricallyReduced_of_isAtWorstNodalOfRelativeDimensionOne fV hnod
     have hgc := (isIso_globalSections_iff_geometricallyConnected K fV).mp hH0
     let hinv :=
@@ -204,65 +206,65 @@ theorem isStableCurveOfGenusOverField_iff (K : Type u) [Field K] {V : Scheme.{u}
 (`AlgebraicGeometry.forall_not_isRationalTail_and_isRationalBridge_iff_isAmple`): the fibre
 condition of Stacks 0E75, and its genus is `g`. -/
 theorem IsStableCurveOfGenusOverField.hasGenusTwoNoRationalTailNoRationalBridge {K : Type u}
-    [Field K] {V : Scheme.{u}} {fV : V ⟶ Spec (CommRingCat.of K)} [IsProper fV] {g : ℕ}
+    [Field K] {V : AlgebraicGeometry.Scheme.{u}} {fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)} [AlgebraicGeometry.IsProper fV] {g : ℕ}
     (hg : 2 ≤ g) (h : IsStableCurveOfGenusOverField K fV g) :
     HasGenusTwoNoRationalTailNoRationalBridge K fV ∧ genus fV = g := by
   obtain ⟨hnodal, hdim1, hH0, hgen, hamp⟩ := h
-  let : V.Over (Spec (.of K)) := ⟨fV⟩
-  have : IsProper (V ↘ Spec (.of K)) := ‹IsProper fV›
-  have : IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ (V ↘ Spec (.of K)).appTop) := hH0
+  let : V.Over (AlgebraicGeometry.Spec (.of K)) := ⟨fV⟩
+  have : AlgebraicGeometry.IsProper (V ↘ AlgebraicGeometry.Spec (.of K)) := ‹AlgebraicGeometry.IsProper fV›
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv ≫ (V ↘ AlgebraicGeometry.Spec (.of K)).appTop) := hH0
   replace hgen : genus fV = g := hgen
   replace hdim1 : topologicalKrullDim V = 1 := hdim1
   replace hnodal : Stacks.Curves.HasAtWorstNodalSingularities K V := hnodal
-  have hg' : 2 ≤ genus (V ↘ Spec (.of K)) := hgen ▸ hg
+  have hg' : 2 ≤ genus (V ↘ AlgebraicGeometry.Spec (.of K)) := hgen ▸ hg
   obtain ⟨htail, hbridge⟩ :=
     (forall_not_isRationalTail_and_isRationalBridge_iff_isAmple hdim1 hnodal hg').2 (by exact hamp)
-  exact ⟨⟨hg', htail, ‹IsProper fV›, hbridge⟩, hgen⟩
+  exact ⟨⟨hg', htail, ‹AlgebraicGeometry.IsProper fV›, hbridge⟩, hgen⟩
 
 /-- Every proper field-valued fibre of an at-worst-nodal geometrically connected family has
 invertible dualizing sheaf. -/
-private theorem isInvertible_dualizingSheafOverField_of_isPullback {X S : Scheme.{u}} {f : X ⟶ S}
-    (hf : IsAtWorstNodalOfRelativeDimensionOne f) [hgc : GeometricallyConnected f]
-    (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S) (g' : X' ⟶ X)
-    (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f'] (sq : IsPullback g' f' f y) :
+private theorem isInvertible_dualizingSheafOverField_of_isPullback {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
+    (hf : IsAtWorstNodalOfRelativeDimensionOne f) [hgc : AlgebraicGeometry.GeometricallyConnected f]
+    (K : Type u) [Field K] (X' : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S) (g' : X' ⟶ X)
+    (f' : X' ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.IsProper f'] (sq : IsPullback g' f' f y) :
     SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f') := by
   have hnodX := IsAtWorstNodalOfRelativeDimensionOne.of_isPullback sq hf
   have : ConnectedSpace X' := hgc.geometrically_connectedSpace y g' f' sq
-  let : X'.Over (Spec (.of K)) := ⟨f'⟩
-  have : IsProper (X' ↘ Spec (.of K)) := ‹IsProper f'›
+  let : X'.Over (AlgebraicGeometry.Spec (.of K)) := ⟨f'⟩
+  have : AlgebraicGeometry.IsProper (X' ↘ AlgebraicGeometry.Spec (.of K)) := ‹AlgebraicGeometry.IsProper f'›
   obtain ⟨-, hdim, hnodal⟩ := (isAtWorstNodalOfRelativeDimensionOne_iff_of_field K f').mp hnodX
   exact isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities K X' hdim hnodal
 
 /-- The fibres of an at-worst-nodal family have local dimension one at every point. -/
 private theorem topologicalKrullDimAt_fiber_eq_one_of_isAtWorstNodalOfRelativeDimensionOne
-    {X S : Scheme.{u}} {f : X ⟶ S} (hf : IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (hf : IsAtWorstNodalOfRelativeDimensionOne f) (x : X) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞) := by
   obtain ⟨-, hlfp, hfib⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
-  have : LocallyOfFinitePresentation f := hlfp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hlfp
   obtain ⟨heq, hdim, -⟩ := hfib (f x) ⟨f.asFiber x⟩
-  have hLFT : LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
-    MorphismProperty.of_isPullback (P := @LocallyOfFiniteType) (IsPullback.of_hasPullback f _)
+  have hLFT : AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField (f x)) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.LocallyOfFiniteType) (IsPullback.of_hasPullback f _)
       inferInstance
   exact @Stacks.Curves.topologicalKrullDimAt_eq_one_of_equidimensional _ _ _
     (f.fiberToSpecResidueField (f x)) hLFT heq hdim _
 
 /-- A proper at-worst-nodal geometrically connected family over a Noetherian base is
 Cohen–Macaulay. -/
-private theorem isCohenMacaulay_of_isAtWorstNodalOfRelativeDimensionOne {X S : Scheme.{u}}
-    [IsNoetherian S] {f : X ⟶ S} [IsProper f] (hf : IsAtWorstNodalOfRelativeDimensionOne f)
-    [hgc : GeometricallyConnected f] :
-    f.IsCohenMacaulay
-      (Stacks.Duality.isLocallyNoetherian_fiber_left (Stacks.Duality.ftsHomToBase f)) := by
+private theorem isCohenMacaulay_of_isAtWorstNodalOfRelativeDimensionOne {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian S] {f : X ⟶ S} [AlgebraicGeometry.IsProper f] (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    [hgc : AlgebraicGeometry.GeometricallyConnected f] :
+    (AlgebraicGeometry.Scheme.Hom.IsCohenMacaulay f
+      (Stacks.Duality.isLocallyNoetherian_fiber_left (Stacks.Duality.ftsHomToBase f))) := by
   obtain ⟨hflat, hlfp, hfib⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
-  have : LocallyOfFinitePresentation f := hlfp
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hlfp
   refine (isCohenMacaulay_iff_flat_and_fibers f _).mpr ⟨hflat, fun s => ?_⟩
   have : ConnectedSpace (f.fiber s) := hgc.geometrically_connectedSpace _ _ _
     (IsPullback.of_hasPullback f (S.fromSpecResidueField s))
   obtain ⟨-, hdim, hnodal⟩ := hfib s inferInstance
-  let : (f.fiber s).Over (Spec (.of (S.residueField s))) := ⟨f.fiberToSpecResidueField s⟩
-  have : IsProper (f.fiber s ↘ Spec (.of (S.residueField s))) :=
-    MorphismProperty.of_isPullback (P := @IsProper) (IsPullback.of_hasPullback f _) inferInstance
+  let : (f.fiber s).Over (AlgebraicGeometry.Spec (.of (S.residueField s))) := ⟨f.fiberToSpecResidueField s⟩
+  have : AlgebraicGeometry.IsProper (f.fiber s ↘ AlgebraicGeometry.Spec (.of (S.residueField s))) :=
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) (IsPullback.of_hasPullback f _) inferInstance
   have := isGorenstein_of_connectedSpace_of_hasAtWorstNodalSingularities _ _ hdim hnodal
   exact isCohenMacaulay_of_isGorenstein _
 
@@ -271,14 +273,14 @@ open ProperFlatFibreEulerCharacteristic in
 Noetherian base, the field-valued points whose fibre has `χ(𝒪) = 1 - g` and ample invertible
 dualizing sheaf form an open. -/
 private theorem exists_opens_forall_mem_iff_eulerSum_eq_and_isAmple_dualizingSheafOverField
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsProper f] [Flat f]
-    [LocallyOfFinitePresentation f] (hf : IsAtWorstNodalOfRelativeDimensionOne f)
-    [GeometricallyConnected f] (g : ℕ) :
-    ∃ W : S.Opens, ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
-      (q : V ⟶ X) (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV f y →
+    {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (hf : IsAtWorstNodalOfRelativeDimensionOne f)
+    [AlgebraicGeometry.GeometricallyConnected f] (g : ℕ) :
+    ∃ W : S.Opens, ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S)
+      (q : V ⟶ X) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV f y →
       (y (IsLocalRing.closedPoint K) ∈ W ↔
         eulerSum K fV (_root_.SheafOfModules.unit V.ringCatSheaf) = 1 - (g : ℤ) ∧
-        ∃ hP : IsProper fV, ∃ _ : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property
+        ∃ hP : AlgebraicGeometry.IsProper fV, ∃ _ : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property
           (@Stacks.Duality.dualizingSheafOverField K _ V fV hP),
           Stacks.Ample.IsAmple V (@Stacks.Duality.dualizingSheafOverField K _ V fV hP)) := by
   have hfp : FinitePresentation f := ⟨inferInstance, inferInstance, inferInstance⟩
@@ -289,23 +291,23 @@ private theorem exists_opens_forall_mem_iff_eulerSum_eq_and_isAmple_dualizingShe
   let U₂ : S.Opens := ⟨fibreEulerCharacteristic f O ⁻¹' {1 - (g : ℤ)}, hlc.isOpen_fiber _⟩
   let π₂ := f ∣_ U₂
   have hnod₂ : IsAtWorstNodalOfRelativeDimensionOne π₂ :=
-    IsAtWorstNodalOfRelativeDimensionOne.of_isPullback (isPullback_morphismRestrict f U₂).flip hf
-  have : IsNoetherian U₂.toScheme := ⟨⟩
+    IsAtWorstNodalOfRelativeDimensionOne.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict f U₂).flip hf
+  have : AlgebraicGeometry.IsNoetherian U₂.toScheme := ⟨⟩
   obtain ⟨U₃, h₃⟩ :=
     Stacks.Duality.exists_opens_forall_mem_iff_isAmple_dualizingSheafOverField π₂
       (isCohenMacaulay_of_isAtWorstNodalOfRelativeDimensionOne hnod₂)
       (topologicalKrullDimAt_fiber_eq_one_of_isAtWorstNodalOfRelativeDimensionOne hnod₂)
       (isInvertible_dualizingSheafOverField_of_isPullback hnod₂)
-  let Q₃ : ∀ (K : Type u) [Field K] {V : Scheme.{u}} (_ : V ⟶ Spec (CommRingCat.of K)), Prop :=
-    fun K _ V fV => ∃ hP : IsProper fV,
+  let Q₃ : ∀ (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}} (_ : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), Prop :=
+    fun K _ V fV => ∃ hP : AlgebraicGeometry.IsProper fV,
       ∃ _ : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property
         (@Stacks.Duality.dualizingSheafOverField K _ V fV hP),
         Stacks.Ample.IsAmple V (@Stacks.Duality.dualizingSheafOverField K _ V fV hP)
-  have L₃ : ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ U₂)
-      (q : V ⟶ f ⁻¹ᵁ U₂) (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV π₂ y →
+  have L₃ : ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U₂)
+      (q : V ⟶ f ⁻¹ᵁ U₂) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV π₂ y →
       (y (IsLocalRing.closedPoint K) ∈ U₃ ↔ Q₃ K fV) := by
     intro K _ V y q fV sq
-    have hP : IsProper fV := MorphismProperty.of_isPullback (P := @IsProper) sq inferInstance
+    have hP : AlgebraicGeometry.IsProper fV := MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) sq inferInstance
     rw [h₃ K V y q fV sq]
     exact ⟨fun h => ⟨hP, isInvertible_dualizingSheafOverField_of_isPullback hnod₂ K V y q fV sq, h⟩,
       fun ⟨_, _, h⟩ => h⟩
@@ -320,10 +322,10 @@ open ProperFlatFibreEulerCharacteristic in
 open.** For `π : Z ⟶ T` proper, flat and of finite presentation with `T` Noetherian there is an
 open `W ⊆ T` such that a field-valued point `y : Spec K ⟶ T` lands in `W` exactly when the fibre
 `fV : Z_K ⟶ Spec K` is a stable curve of genus `g`. -/
-theorem exists_opens_forall_mem_iff_isStableCurveOfGenusOverField {Z T : Scheme.{u}}
-    [IsNoetherian T] (π : Z ⟶ T) [IsProper π] [Flat π] [LocallyOfFinitePresentation π] (g : ℕ) :
-    ∃ W : T.Opens, ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ T)
-      (q : V ⟶ Z) (fV : V ⟶ Spec (CommRingCat.of K)) [IsProper fV], IsPullback q fV π y →
+theorem exists_opens_forall_mem_iff_isStableCurveOfGenusOverField {Z T : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsNoetherian T] (π : Z ⟶ T) [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.Flat π] [AlgebraicGeometry.LocallyOfFinitePresentation π] (g : ℕ) :
+    ∃ W : T.Opens, ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T)
+      (q : V ⟶ Z) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)) [AlgebraicGeometry.IsProper fV], IsPullback q fV π y →
       (y (IsLocalRing.closedPoint K) ∈ W ↔ IsStableCurveOfGenusOverField K fV g) := by
   obtain ⟨U₀, hnod₀, h₀⟩ := exists_opens_isAtWorstNodal_restrict_and_forall_mem_iff π
   obtain ⟨U₁, hgc₁, h₁⟩ :=
@@ -331,25 +333,25 @@ theorem exists_opens_forall_mem_iff_isStableCurveOfGenusOverField {Z T : Scheme.
   let π₁ := (π ∣_ U₀) ∣_ U₁
   have hnod₁ : IsAtWorstNodalOfRelativeDimensionOne π₁ :=
     IsAtWorstNodalOfRelativeDimensionOne.of_isPullback
-      (isPullback_morphismRestrict (π ∣_ U₀) U₁).flip hnod₀
-  have : GeometricallyConnected π₁ := hgc₁
-  have : IsNoetherian U₁.toScheme := ⟨⟩
+      (AlgebraicGeometry.isPullback_morphismRestrict (π ∣_ U₀) U₁).flip hnod₀
+  have : AlgebraicGeometry.GeometricallyConnected π₁ := hgc₁
+  have : AlgebraicGeometry.IsNoetherian U₁.toScheme := ⟨⟩
   obtain ⟨W, hW⟩ :=
     exists_opens_forall_mem_iff_eulerSum_eq_and_isAmple_dualizingSheafOverField π₁ hnod₁ g
-  let Q : ∀ (K : Type u) [Field K] {V : Scheme.{u}} (_ : V ⟶ Spec (CommRingCat.of K)), Prop :=
+  let Q : ∀ (K : Type u) [Field K] {V : AlgebraicGeometry.Scheme.{u}} (_ : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), Prop :=
     fun K _ V fV => eulerSum K fV (_root_.SheafOfModules.unit V.ringCatSheaf) = 1 - (g : ℤ) ∧
-      ∃ hP : IsProper fV, ∃ _ : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property
+      ∃ hP : AlgebraicGeometry.IsProper fV, ∃ _ : SheafOfModules.IsInvertible V.presheaf V.ringCatSheaf.property
         (@Stacks.Duality.dualizingSheafOverField K _ V fV hP),
         Stacks.Ample.IsAmple V (@Stacks.Duality.dualizingSheafOverField K _ V fV hP)
-  have L₁ : ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ U₀)
-      (q : V ⟶ π ⁻¹ᵁ U₀) (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV (π ∣_ U₀) y →
-      (y (IsLocalRing.closedPoint K) ∈ U₁.ι ''ᵁ W ↔ GeometricallyConnected fV ∧ Q K fV) := by
+  have L₁ : ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U₀)
+      (q : V ⟶ π ⁻¹ᵁ U₀) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV (π ∣_ U₀) y →
+      (y (IsLocalRing.closedPoint K) ∈ U₁.ι ''ᵁ W ↔ AlgebraicGeometry.GeometricallyConnected fV ∧ Q K fV) := by
     intro K _ V y q fV sq
     rw [forall_mem_image_iff_of_forall_mem_iff (π ∣_ U₀) U₁ W Q hW K V y q fV sq,
       h₁ K V y q fV sq]
   refine ⟨U₀.ι ''ᵁ (U₁.ι ''ᵁ W), fun K _ V y q fV _ sq => ?_⟩
   rw [forall_mem_image_iff_of_forall_mem_iff π U₀ (U₁.ι ''ᵁ W)
-      (fun K _ V fV => GeometricallyConnected fV ∧ Q K fV) L₁ K V y q fV sq,
+      (fun K _ V fV => AlgebraicGeometry.GeometricallyConnected fV ∧ Q K fV) L₁ K V y q fV sq,
     h₀ K V y q fV sq, ← isStableCurveOfGenusOverField_iff]
   exact ⟨fun ⟨h0, h1, h2, _, h3, h4⟩ => ⟨h0, h1, h2, h3, h4⟩,
     fun ⟨h0, h1, h2, h3, h4⟩ => ⟨h0, h1, h2, ‹_›, h3, h4⟩⟩
@@ -357,3 +359,4 @@ theorem exists_opens_forall_mem_iff_isStableCurveOfGenusOverField {Z T : Scheme.
 end AlgebraicGeometry
 
 end
+end Stacks

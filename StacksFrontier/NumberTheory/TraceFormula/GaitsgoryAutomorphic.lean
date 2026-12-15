@@ -99,19 +99,19 @@ namespace Stacks.TraceFormula
 /-- An integral scheme is connected; pinned, since the general search for `ConnectedSpace X` runs
 out of heartbeats with the imports of this file. -/
 local instance (priority := 3000) connectedSpace_of_isIntegral_scheme' {X : Scheme.{u}}
-    [IsIntegral X] : ConnectedSpace X :=
+    [AlgebraicGeometry.IsIntegral X] : ConnectedSpace X :=
   inferInstance
 
 /-- The geometric curve of a geometrically irreducible scheme is connected; pinned, since the
 general search runs out of heartbeats with the imports of this file. -/
 local instance (priority := 3000) connectedSpace_geometricBaseChange_of_isCurve'
     (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [GeometricallyIrreducible f] : ConnectedSpace (geometricBaseChange k K f) :=
-  have := geometricallyConnected_of_geometricallyIrreducible f
-  connectedSpace_fieldBaseChange f K
+    [AlgebraicGeometry.GeometricallyIrreducible f] : ConnectedSpace (geometricBaseChange k K f) :=
+  have := AlgebraicGeometry.geometricallyConnected_of_geometricallyIrreducible f
+  AlgebraicGeometry.connectedSpace_fieldBaseChange f K
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) [IsCurve k f] [GeometricallyIrreducible f] {n ℓ : ℕ}
+  (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.GeometricallyIrreducible f] {n ℓ : ℕ}
 
 /-- The constant coefficient of the characteristic polynomial of an invertible matrix is a
 unit. -/
@@ -129,11 +129,11 @@ attached automorphic form, then for every `g ∈ π₁(X_K)` the characteristic 
 has constant coefficients. -/
 public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite k]
     [IsAlgClosure k K] [Smooth f] [IsProper f] [Fact ℓ.Prime]
-    (x : GeometricPoint (geometricBaseChange k K f))
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)))
     (hρ : HasCuspidalHeckeEigenforms (x.map (geometricProjection k K f)) ρ)
-    (g : EtaleFundamentalGroup (geometricBaseChange k K f) x) (i : ℕ) :
+    (g : AlgebraicGeometry.EtaleFundamentalGroup (geometricBaseChange k K f) x) (i : ℕ) :
     (geometricRestriction k K f x ρ g :
       Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.coeff i ∈
       Set.range (PowerSeries.C (R := ZMod ℓ)) := by
@@ -146,7 +146,7 @@ public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite 
     (k := k) (hd j) (hF j) (ht j)
   choose γ hγ0 hγalg using hγ
   let V := {q : Place X.functionField ×
-      EtaleFundamentalGroup X (x.map (geometricProjection k K f)) //
+      AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) //
     IsGeometricFrobeniusAt (x.map (geometricProjection k K f)) q.1 q.2}
   let deg : V → ℕ := fun q => Stacks.Drinfeld.placeDegree k X.functionField q.val.1
   let P : V → Polynomial (PowerSeries (ZMod ℓ)) := fun q =>
@@ -196,12 +196,12 @@ public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite 
     (fun j q => monic_heckePolynomial _ _ _) (fun j q => natDegree_heckePolynomial _ _ _) hfac
     γ hγ0 halg ⟨(v₀, F₀), hF₀⟩ hdeg₀ (c + 1)
   obtain ⟨U, hUo, hUg, hUdeg⟩ := exists_isOpen_subgroup_dvd_residueDegree k K f x M hM0
-  set h := etaleFundamentalGroupMap (geometricProjection k K f) x g
-  let O : Set (EtaleFundamentalGroup X (x.map (geometricProjection k K f))) :=
+  set h := AlgebraicGeometry.etaleFundamentalGroupMap (geometricProjection k K f) x g
+  let O : Set (AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f))) :=
     {g' | PowerSeries.coeff c
     ((ρ g'⁻¹ : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.coeff i) =
       PowerSeries.coeff c ((ρ h : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.coeff i)}
-  have hcont : Continuous fun g' : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) =>
+  have hcont : Continuous fun g' : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) =>
       PowerSeries.coeff c
       ((ρ g'⁻¹ : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.coeff i) :=
     (PowerSeries.WithPiTopology.continuous_coeff _ c).comp ((continuous_charpoly_coeff i).comp
@@ -209,8 +209,8 @@ public theorem charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms [Finite 
   have hO : IsOpen O := hcont.isOpen_preimage {(PowerSeries.coeff c
     ((ρ h : Matrix (Fin n) (Fin n) (PowerSeries (ZMod ℓ))).charpoly.coeff i))} (isOpen_discrete _)
   have hdense : Dense
-      (frobeniusElements (x.map (geometricProjection k K f)) (∅ : Set (closedPoints X))ᶜ) :=
-    dense_frobeniusElements_compl f (x.map (geometricProjection k K f)) Set.finite_empty
+      (AlgebraicGeometry.frobeniusElements (x.map (geometricProjection k K f)) (∅ : Set (closedPoints X))ᶜ) :=
+    AlgebraicGeometry.dense_frobeniusElements_compl f (x.map (geometricProjection k K f)) Set.finite_empty
   obtain ⟨g', ⟨hgO, hgU⟩, y, -, c', rfl⟩ := hdense.inter_open_nonempty (O ∩ U) (hO.inter hUo)
     ⟨h⁻¹, by simp [O], U.inv_mem (hUg g)⟩
   have hdvd := hUdeg y c' hgU
@@ -235,10 +235,10 @@ extension of `F_ℓ((t))`, whose Hecke polynomials multiply to the characteristi
 at every geometric Frobenius element), then `ρ(π₁(X_k̄))` is finite. -/
 public theorem finite_geometricMonodromy_of_hasCuspidalHeckeEigenforms [Finite k]
     [IsAlgClosure k K] [Smooth f] (p : ℕ) [CharP k p] [Fact ℓ.Prime]
-    (x : GeometricPoint (geometricBaseChange k K f))
-    (ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f))
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
       Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)))
-    (hproj : IsProjective f) (hℓp : ℓ ≠ p) (hn : 2 * n < ℓ)
+    (hproj : AlgebraicGeometry.IsProjective f) (hℓp : ℓ ≠ p) (hn : 2 * n < ℓ)
     (hρ : 2 * n < ℓ → HasCuspidalHeckeEigenforms (x.map (geometricProjection k K f)) ρ) :
     Finite (geometricMonodromy k K f x ρ) := by
   have : IsProper f := hproj.isProper
@@ -246,18 +246,18 @@ public theorem finite_geometricMonodromy_of_hasCuspidalHeckeEigenforms [Finite k
   have hℓ : (ℓ : k) ≠ 0 := fun h => hℓp <| by
     have hdvd := (CharP.cast_eq_zero_iff k p ℓ).mp h
     exact ((Nat.prime_dvd_prime_iff_eq hp (Fact.out : ℓ.Prime)).mp hdvd).symm
-  have := compactSpace_etaleFundamentalGroup (geometricBaseChange k K f) x
+  have := AlgebraicGeometry.compactSpace_etaleFundamentalGroup (geometricBaseChange k K f) x
   have hfin := finite_range_of_charpoly_coeff_mem_range_C (geometricRestriction k K f x ρ)
     (fun g i => charpoly_coeff_mem_range_C_of_hasCuspidalHeckeEigenforms k K f x ρ (hρ hn) g i)
-    (fun V hV => finite_continuous_monoidHom_multiplicative_zmod_of_isOpen k K f hℓ x V hV)
+    (fun V hV => AlgebraicGeometry.finite_continuous_monoidHom_multiplicative_zmod_of_isOpen k K f hℓ x V hV)
   exact hfin.to_subtype
 
 variable (n ℓ) in
 /-- The Conjecture of the section on automorphic forms and sheaves for `X`, `n` and `ℓ`: for every
 continuous `ρ : π₁(X) → GL_n(F_ℓ[[t]])` the geometric monodromy group `ρ(π₁(X_k̄))` is finite
 (here `k̄ = K` is an algebraic closure of `k` and the base point comes from `X_K`). -/
-public def GeometricMonodromyConjecture (x : GeometricPoint (geometricBaseChange k K f)) : Prop :=
-  ∀ ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+public def GeometricMonodromyConjecture (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f)) : Prop :=
+  ∀ ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
     Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)), Finite (geometricMonodromy k K f x ρ)
 
 variable (n ℓ) in
@@ -266,8 +266,8 @@ variable (n ℓ) in
 (`Stacks.TraceFormula.HasCuspidalHeckeEigenforms`). Gaitsgory constructs it, for `ℓ > 2n`, from a
 Hecke eigensheaf with `F_ℓ((t))`-coefficients, through a theory of sheaves with such coefficients
 which is not worked out in the literature. -/
-public def GaitsgoryInput (x : GeometricPoint (geometricBaseChange k K f)) : Prop :=
-  ∀ ρ : EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
+public def GaitsgoryInput (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f)) : Prop :=
+  ∀ ρ : AlgebraicGeometry.EtaleFundamentalGroup X (x.map (geometricProjection k K f)) →ₜ*
     Matrix.GeneralLinearGroup (Fin n) (PowerSeries (ZMod ℓ)),
     HasCuspidalHeckeEigenforms (x.map (geometricProjection k K f)) ρ
 
@@ -284,7 +284,7 @@ whose Hecke polynomials multiply to the characteristic polynomials of Frobenius)
 Conjecture (GeometricMonodromyConjecture)"]
 public theorem geometricMonodromyConjecture_of_gaitsgoryInput [Finite k] [IsAlgClosure k K]
     [Smooth f] (p : ℕ) [CharP k p] [Fact ℓ.Prime]
-    (x : GeometricPoint (geometricBaseChange k K f)) (hproj : IsProjective f) (hℓp : ℓ ≠ p)
+    (x : AlgebraicGeometry.GeometricPoint (geometricBaseChange k K f)) (hproj : AlgebraicGeometry.IsProjective f) (hℓp : ℓ ≠ p)
     (hn : 2 * n < ℓ) :
     GaitsgoryInput k K f n ℓ x → GeometricMonodromyConjecture k K f n ℓ x :=
   fun h ρ => finite_geometricMonodromy_of_hasCuspidalHeckeEigenforms k K f p x ρ hproj hℓp hn

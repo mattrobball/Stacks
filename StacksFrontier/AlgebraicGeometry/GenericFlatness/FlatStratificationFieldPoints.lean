@@ -35,23 +35,25 @@ surjective closed immersion into a reduced scheme, hence an isomorphism (Mathlib
 * [Stacks Project, Tag 0ASY](https://stacks.math.columbia.edu/tag/0ASY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism from the spectrum of a field factors through a closed subscheme containing its
 image.** The base change of the closed immersion to `Spec K` is a closed immersion with nonempty,
 hence full, image into a reduced one-point scheme, so it is an isomorphism. -/
 @[ega "I 5.2.2" "special case"]
-theorem exists_lift_subschemeι_of_mem_support {S : Scheme.{u}} (I : S.IdealSheafData)
-    (K : Type u) [Field K] (s : Spec (.of K) ⟶ S) (x : Spec (.of K))
+theorem exists_lift_subschemeι_of_mem_support {S : AlgebraicGeometry.Scheme.{u}} (I : S.IdealSheafData)
+    (K : Type u) [Field K] (s : AlgebraicGeometry.Spec (.of K) ⟶ S) (x : AlgebraicGeometry.Spec (.of K))
     (hx : s.base x ∈ I.support) :
-    ∃ s' : Spec (.of K) ⟶ I.subscheme, s' ≫ I.subschemeι = s := by
-  have hsurj : Surjective (pullback.snd I.subschemeι s) := by
+    ∃ s' : AlgebraicGeometry.Spec (.of K) ⟶ I.subscheme, s' ≫ I.subschemeι = s := by
+  have hsurj : AlgebraicGeometry.Surjective (pullback.snd I.subschemeι s) := by
     refine ⟨fun y => ?_⟩
     have hy : y = x := Subsingleton.elim _ _
     subst hy
@@ -59,10 +61,10 @@ theorem exists_lift_subschemeι_of_mem_support {S : Scheme.{u}} (I : S.IdealShea
       rw [I.range_subschemeι]
       exact hx
     obtain ⟨z, hz⟩ := hx'
-    obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback z y hz
+    obtain ⟨w, -, hw⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback z y hz
     exact ⟨w, hw⟩
   have := hsurj
-  have := isIso_of_isClosedImmersion_of_surjective (pullback.snd I.subschemeι s)
+  have := AlgebraicGeometry.isIso_of_isClosedImmersion_of_surjective (pullback.snd I.subschemeι s)
   refine ⟨inv (pullback.snd I.subschemeι s) ≫ pullback.fst I.subschemeι s, ?_⟩
   rw [Category.assoc, pullback.condition, IsIso.inv_hom_id_assoc]
 
@@ -71,13 +73,13 @@ points.** Let `f : X ⟶ S` be of finite type and quasi-compact with `S` Noether
 finitely many Noetherian schemes `Tᵢ` with immersions `jᵢ : Tᵢ ⟶ S` such that each base change
 `X ×_S Tᵢ ⟶ Tᵢ` is flat and every morphism from the spectrum of a field to `S` factors through
 one of the `jᵢ`. -/
-theorem exists_flat_strata_of_isNoetherian {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S)
-    [LocallyOfFiniteType f] [QuasiCompact f] :
-    ∃ (t : ℕ) (T : Fin t → Scheme.{u}) (j : ∀ i, T i ⟶ S),
-      (∀ i, IsImmersion (j i)) ∧ (∀ i, IsNoetherian (T i)) ∧
-      (∀ i, Flat (pullback.snd f (j i))) ∧
-      ∀ (K : Type u) [Field K] (s : Spec (.of K) ⟶ S),
-        ∃ i, ∃ s' : Spec (.of K) ⟶ T i, s' ≫ j i = s := by
+theorem exists_flat_strata_of_isNoetherian {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
+    ∃ (t : ℕ) (T : Fin t → AlgebraicGeometry.Scheme.{u}) (j : ∀ i, T i ⟶ S),
+      (∀ i, AlgebraicGeometry.IsImmersion (j i)) ∧ (∀ i, AlgebraicGeometry.IsNoetherian (T i)) ∧
+      (∀ i, AlgebraicGeometry.Flat (pullback.snd f (j i))) ∧
+      ∀ (K : Type u) [Field K] (s : AlgebraicGeometry.Spec (.of K) ⟶ S),
+        ∃ i, ∃ s' : AlgebraicGeometry.Spec (.of K) ⟶ T i, s' ≫ j i = s := by
   obtain ⟨t, I, hthick, -, -, hlast, hflat⟩ := HasFlatStratification.of_isNoetherian f
   let Z : Fin t → S.IdealSheafData := fun i => I i.castSucc
   let U : ∀ i, (Z i).subscheme.Opens := fun i =>
@@ -87,14 +89,14 @@ theorem exists_flat_strata_of_isNoetherian {X S : Scheme.{u}} [IsNoetherian S] (
   · have hemb : Topology.IsEmbedding ((U i).ι ≫ (Z i).subschemeι).base :=
       ((U i).ι ≫ (Z i).subschemeι).isEmbedding
     exact { toIsLocallyNoetherian :=
-              LocallyOfFiniteType.isLocallyNoetherian ((U i).ι ≫ (Z i).subschemeι)
+              AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((U i).ι ≫ (Z i).subschemeι)
             toCompactSpace := ⟨hemb.isCompact_iff.mpr (NoetherianSpace.isCompact _)⟩ }
   intro K _ s
-  let x : Spec (.of K) := Classical.arbitrary _
+  let x : AlgebraicGeometry.Spec (.of K) := Classical.arbitrary _
   have hex : ∃ k : ℕ, ∃ hk : k < t + 1, s.base x ∉ (I ⟨k, hk⟩).support :=
     ⟨t, Nat.lt_succ_self t, by
       have : (⟨t, Nat.lt_succ_self t⟩ : Fin (t + 1)) = Fin.last t := rfl
-      rw [this, hlast, Scheme.IdealSheafData.support_top]
+      rw [this, hlast, AlgebraicGeometry.Scheme.IdealSheafData.support_top]
       exact fun h => h⟩
   classical
   let k := Nat.find hex
@@ -125,12 +127,13 @@ theorem exists_flat_strata_of_isNoetherian {X S : Scheme.{u}} [IsNoetherian S] (
     subst hy
     change ((Z i').subschemeι.base (s₁.base x)) ∈ ((I i'.succ).support.compl : Set S)
     have h2 : (Z i').subschemeι.base (s₁.base x) = s.base x := by
-      rw [← Scheme.Hom.comp_apply, hs₁]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hs₁]
     rw [h2]
     exact hxi'
-  refine ⟨i', IsOpenImmersion.lift (U i').ι s₁ (by rwa [Scheme.Opens.range_ι]), ?_⟩
-  rw [← Category.assoc, IsOpenImmersion.lift_fac, hs₁]
+  refine ⟨i', AlgebraicGeometry.IsOpenImmersion.lift (U i').ι s₁ (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]), ?_⟩
+  rw [← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hs₁]
 
 end AlgebraicGeometry
 
 end
+end Stacks

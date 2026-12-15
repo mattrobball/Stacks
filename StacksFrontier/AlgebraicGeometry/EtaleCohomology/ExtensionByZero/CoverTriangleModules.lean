@@ -234,22 +234,22 @@ theorem isIso_of_isIso_etaleModuleInverseImage_family {X : Scheme.{u}} {ι : Typ
       (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat.{max (u + 1) r}) :=
     ModuleCat.forget₂PreservesColimitsOfSize.{max (u + 1) r, r, max (u + 1) r,
       max (u + 1) r} Λ
-  have _ : PreservesFilteredColimits (forget (ModuleCat.{max (u + 1) r} Λ)) :=
+  have _ : PreservesFilteredColimits (CategoryTheory.forget (ModuleCat.{max (u + 1) r} Λ)) :=
     comp_preservesFilteredColimits
-      (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat) (forget AddCommGrpCat)
+      (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat) (CategoryTheory.forget AddCommGrpCat)
   have hcov := iUnion_range_residueGeometricPoint_comp_eq_univ g hg
   let Φ := fun p : (a : ι) × (T a) ↦
-    (pointSmallEtale (residueGeometricPoint (T p.1) p.2 ≫ g p.1)).ulift.{max (u + 1) r}
+    (CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale (residueGeometricPoint (T p.1) p.2 ≫ g p.1)))
   have hP : (ObjectProperty.ofObj Φ).IsConservativeFamilyOfPoints :=
-    Scheme.isConservative_pointSmallEtale_ulift _ hcov
+    AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift _ hcov
   have happ : ∀ q : (ObjectProperty.ofObj Φ).FullSubcategory,
       IsIso (q.obj.sheafFiber.map γ) := by
     rintro ⟨_, ⟨a, t⟩⟩
     have _ := hγ a
     exact (NatIso.isIso_map_iff (etaleModuleInverseImageSheafFiberIso.{u, r} Λ (g a)
       (residueGeometricPoint (T a) t)) γ).mp
-        (Functor.map_isIso ((pointSmallEtale
-          (residueGeometricPoint (T a) t)).ulift.{max (u + 1) r}).sheafFiber _)
+        (Functor.map_isIso ((CategoryTheory.GrothendieckTopology.Point.ulift.{max (u + 1) r} (pointSmallEtale
+          (residueGeometricPoint (T a) t)))).sheafFiber _)
   exact (hP.jointlyReflectIsomorphisms (ModuleCat.{max (u + 1) r} Λ)).isIso γ
 
 /-- The inverse images of sheaves of `Λ`-modules at the residue geometric points of a scheme
@@ -397,7 +397,7 @@ variable {X : Scheme.{u}} (U V : X.Opens)
 /-- The functor `F ↦ j_{U!}F|_U ⊕ j_{V!}F|_V` of a pair of open subschemes, on sheaves of
 `Λ`-modules. -/
 abbrev etaleModuleCoverBiprod : EtaleModules.{u, r} Λ X ⥤ EtaleModules.{u, r} Λ X :=
-  Functor.pointwiseBiprod (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ U.ι)
+  CategoryTheory.Functor.pointwiseBiprod (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ U.ι)
     (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ V.ι)
 
 /-- The canonical map `j_{U ∩ V!}F|_{U ∩ V} ⟶ j_{U!}F|_U ⊕ j_{V!}F|_V`.  The second component
@@ -406,7 +406,7 @@ carries a sign: without it the composite with the next map is twice the inclusio
 def etaleModuleCoverToBiprod :
     etaleModuleExtensionByZeroOfRestriction.{u, r} Λ (U ⊓ V).ι ⟶
       etaleModuleCoverBiprod.{u, r} Λ U V :=
-  Functor.pointwiseBiprod.lift _ _
+  CategoryTheory.Functor.pointwiseBiprod.lift _ _
     (etaleModuleCoverComparison.{u, r} Λ (U ⊓ V).ι U.ι (X.homOfLE inf_le_left)
       (X.homOfLE_ι _))
     (-etaleModuleCoverComparison.{u, r} Λ (U ⊓ V).ι V.ι (X.homOfLE inf_le_right)
@@ -414,7 +414,7 @@ def etaleModuleCoverToBiprod :
 
 /-- The canonical map `j_{U!}F|_U ⊕ j_{V!}F|_V ⟶ F`, given by the two counits. -/
 def etaleModuleCoverFromBiprod : etaleModuleCoverBiprod.{u, r} Λ U V ⟶ 𝟭 _ :=
-  Functor.pointwiseBiprod.desc _ _ (etaleModuleExtensionByZeroAdj.{u, r} Λ U.ι).counit
+  CategoryTheory.Functor.pointwiseBiprod.desc _ _ (etaleModuleExtensionByZeroAdj.{u, r} Λ U.ι).counit
     (etaleModuleExtensionByZeroAdj.{u, r} Λ V.ι).counit
 
 /-- The two canonical maps of the Mayer--Vietoris sequence compose to zero. -/
@@ -472,7 +472,7 @@ theorem shortExact_etaleModuleCoverShortComplex (F : EtaleModules.{u, r} Λ X) :
     (ShortComplex.mk ((etaleModuleCoverToBiprod.{u, r} Λ U V).app F)
       ((etaleModuleCoverFromBiprod.{u, r} Λ U V).app F)
       (etaleModuleCoverToBiprod_comp_coverFromBiprod.{u, r} Λ U V F)).ShortExact := by
-  change (ShortComplex.biprodMayerVietoris
+  change (CategoryTheory.ShortComplex.biprodMayerVietoris
       ((etaleModuleCoverComparison.{u, r} Λ (U ⊓ V).ι U.ι (X.homOfLE inf_le_left)
         (X.homOfLE_ι _)).app F)
       ((etaleModuleCoverComparison.{u, r} Λ (U ⊓ V).ι V.ι (X.homOfLE inf_le_right)
@@ -490,19 +490,19 @@ theorem shortExact_etaleModuleCoverShortComplex (F : EtaleModules.{u, r} Λ X) :
   have hL : JointlyReflectIsomorphisms Lf :=
     jointlyReflectIsomorphisms_etaleModuleInverseImage_residueGeometricPoint.{u, r} Λ
   refine (hL.shortExact_iff _).2 fun x ↦ ?_
-  refine ShortComplex.shortExact_map_biprodMayerVietoris (Lf x) _ _ _ _ _ ?_
+  refine CategoryTheory.ShortComplex.shortExact_map_biprodMayerVietoris (Lf x) _ _ _ _ _ ?_
   by_cases hxU : x ∈ U
   · have _ := isIso_etaleModuleInverseImage_residueGeometricPoint_map_counit Λ U x hxU F
     have _ :=
       isIso_etaleModuleInverseImage_residueGeometricPoint_map_coverComparison_of_mem_left
         Λ U V x F hxU
-    exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
+    exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_fst _ _ _ _ _
   · have hxV : x ∈ V :=
       (TopologicalSpace.Opens.mem_sup.1 (hUV.ge trivial : x ∈ U ⊔ V)).resolve_left hxU
     have _ := isIso_etaleModuleInverseImage_residueGeometricPoint_map_counit Λ V x hxV F
     have _ := isIso_etaleModuleInverseImage_residueGeometricPoint_map_coverComparison_of_notMem
       Λ (U ⊓ V) U (X.homOfLE inf_le_left) (X.homOfLE_ι _) x F (fun h ↦ hxU h.1) hxU
-    exact ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
+    exact CategoryTheory.ShortComplex.shortExact_biprodMayerVietoris_of_isIso_snd _ _ _ _ _
 
 /-- **Stacks Project, Tag 0GKK.**  Let `Λ` be a ring and let `X` be a scheme with `X = U ∪ V`
 for open subschemes `U` and `V`.  For every object `K` of the derived category of sheaves of
@@ -520,12 +520,12 @@ theorem exists_distTriang_etaleModuleCover
     ∃ δ : K ⟶ ((etaleModuleExtensionByZeroOfRestriction.{u, r} Λ
         (U ⊓ V).ι).mapDerivedCategory.obj K)⟦(1 : ℤ)⟧,
       Triangle.mk
-        ((derivedNatTrans
+        ((CategoryTheory.derivedNatTrans
           (etaleModuleExtensionByZeroOfRestriction.{u, r} Λ (U ⊓ V).ι)
           (etaleModuleCoverBiprod.{u, r} Λ U V)
           (etaleModuleCoverToBiprod.{u, r} Λ U V)).app K)
-        (((etaleModuleCoverBiprod.{u, r} Λ U V).mapDerivedCategoryTransToId
-          (etaleModuleCoverFromBiprod.{u, r} Λ U V)).app K) δ ∈
+        (((CategoryTheory.Functor.mapDerivedCategoryTransToId (etaleModuleCoverBiprod.{u, r} Λ U V)
+          (etaleModuleCoverFromBiprod.{u, r} Λ U V))).app K) δ ∈
         distTriang (DerivedCategory (EtaleModules.{u, r} Λ X)) :=
   DerivedCategory.exists_distTriang_of_natTrans_shortExact_toId _ _
     (etaleModuleCoverToBiprod.{u, r} Λ U V) (etaleModuleCoverFromBiprod.{u, r} Λ U V)

@@ -38,13 +38,15 @@ directly exhausts it.
 
 @[expose] public section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} (U : SimplicialObject T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} (U : SimplicialObject T.Spaces)
 
 /-- The square of the degree-`m` inclusions and `u`. -/
 abbrev degreeTwoSquare (m : SimplexCategory) :
@@ -88,3 +90,4 @@ instance degreeTwoSquare_guitartExact (m : SimplexCategory) :
   exact Functor.initial_of_natIso (structuredArrowDownwardsIso U m W)
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end Stacks

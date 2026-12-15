@@ -45,23 +45,25 @@ for every `N`; no analysis of the kernel of reduction at a single place is neede
 * `AlgebraicGeometry.specOverMap_mk_comp_eq_one_of_eq_pow`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Two morphisms out of the spectrum of a reduced Jacobson ring which agree on the closed
 points are equal**, if they agree after a separated morphism. The fibre product of `(a, b)` with
 the diagonal contains every closed point, which are dense, so it maps dominantly to `Spec S`. -/
 theorem ext_of_forall_isMaximal_of_isSeparated {S : Type u} [CommRing S] [IsJacobsonRing S]
-    [_root_.IsReduced S] {Y Z : Scheme.{u}} (s : Y ⟶ Z) [IsSeparated s] {a b : Spec (.of S) ⟶ Y}
+    [_root_.IsReduced S] {Y Z : AlgebraicGeometry.Scheme.{u}} (s : Y ⟶ Z) [AlgebraicGeometry.IsSeparated s] {a b : AlgebraicGeometry.Spec (.of S) ⟶ Y}
     (hab : a ≫ s = b ≫ s)
-    (h : ∀ 𝔫 : Ideal S, 𝔫.IsMaximal → Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔫)) ≫ a =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔫)) ≫ b) : a = b := by
+    (h : ∀ 𝔫 : Ideal S, 𝔫.IsMaximal → AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔫)) ≫ a =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk 𝔫)) ≫ b) : a = b := by
   let j := pullback.fst (pullback.lift a b hab) (pullback.diagonal s)
   have ha : j ≫ a = pullback.snd _ _ := by
     have := pullback.condition (f := pullback.lift a b hab) (g := pullback.diagonal s) =≫
@@ -75,15 +77,15 @@ theorem ext_of_forall_isMaximal_of_isSeparated {S : Type u} [CommRing S] [IsJaco
     rw [Category.assoc, pullback.lift_snd, Category.assoc, pullback.diagonal_snd,
       Category.comp_id] at this
     exact this
-  have : IsDominant j := by
-    rw [isDominant_iff, DenseRange, dense_iff_closure_eq, ← Set.univ_subset_iff,
+  have : AlgebraicGeometry.IsDominant j := by
+    rw [AlgebraicGeometry.isDominant_iff, DenseRange, dense_iff_closure_eq, ← Set.univ_subset_iff,
       ← closure_closedPoints]
     refine closure_mono fun x hx => ?_
     have hmax : x.asIdeal.IsMaximal :=
       (PrimeSpectrum.isClosed_singleton_iff_isMaximal x).mp hx
     let := Ideal.Quotient.field x.asIdeal
-    let q : Spec (.of (S ⧸ x.asIdeal)) ⟶ Spec (.of S) :=
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk x.asIdeal))
+    let q : AlgebraicGeometry.Spec (.of (S ⧸ x.asIdeal)) ⟶ AlgebraicGeometry.Spec (.of S) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk x.asIdeal))
     have hq : q ≫ a = q ≫ b := h x.asIdeal hmax
     let l := pullback.lift (f := pullback.lift a b hab) (g := pullback.diagonal s) q (q ≫ a)
       (by
@@ -98,14 +100,14 @@ theorem ext_of_forall_isMaximal_of_isSeparated {S : Type u} [CommRing S] [IsJaco
       change Ideal.comap (Ideal.Quotient.mk x.asIdeal) (IsLocalRing.maximalIdeal _) = _
       rw [IsLocalRing.maximalIdeal_eq_bot, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
     exact PrimeSpectrum.ext hq'
-  exact ext_of_isDominant_of_isSeparated s hab j (ha.trans hb.symm)
+  exact AlgebraicGeometry.ext_of_isDominant_of_isSeparated s hab j (ha.trans hb.symm)
 
 variable {R : Type u} [CommRing R]
 
 /-- **Points over a reduced Jacobson ring are determined at the closed points.** Two morphisms
 `Spec S ⟶ 𝒜` over `Spec R` into a separated scheme over `Spec R`, with `S` reduced and Jacobson,
 which agree on `Spec (S / 𝔫)` for every maximal ideal `𝔫`, are equal. -/
-theorem eq_of_forall_isMaximal (𝒜 : Over (Spec (.of R))) [IsSeparated 𝒜.hom] {S : Type u}
+theorem eq_of_forall_isMaximal (𝒜 : Over (AlgebraicGeometry.Spec (.of R))) [AlgebraicGeometry.IsSeparated 𝒜.hom] {S : Type u}
     [CommRing S] [Algebra R S] [IsJacobsonRing S] [_root_.IsReduced S] {a b : specOver R S ⟶ 𝒜}
     (h : ∀ 𝔫 : Ideal S, 𝔫.IsMaximal →
       specOverMap (Ideal.Quotient.mkₐ R 𝔫) ≫ a = specOverMap (Ideal.Quotient.mkₐ R 𝔫) ≫ b) :
@@ -116,7 +118,7 @@ theorem eq_of_forall_isMaximal (𝒜 : Over (Spec (.of R))) [IsSeparated 𝒜.ho
   exact congrArg CommaMorphism.left (h 𝔫 h𝔫)
 
 /-- Restriction of points along an `R`-algebra map of fields is injective. -/
-theorem specOverMap_comp_injective_of_field (𝒜 : Over (Spec (.of R))) {K L : Type u} [Field K]
+theorem specOverMap_comp_injective_of_field (𝒜 : Over (AlgebraicGeometry.Spec (.of R))) {K L : Type u} [Field K]
     [Field L] [Algebra R K] [Algebra R L] (φ : K →ₐ[R] L) :
     Function.Injective (fun a : specOver R K ⟶ 𝒜 => specOverMap φ ≫ a) := by
   intro a b h
@@ -181,8 +183,8 @@ for every `R`-subalgebra `S ⊆ k` with elements `v₁, …, v_d ∈ S` such tha
 `z ∈ 𝒜(S₁)` which agrees on `k` with `ℓ ^ N w`, the restriction of `z` to `Spec (S₁ / 𝔫)` is
 trivial. One can take `N = #𝒜(F)` for a finite field `F` containing every extension of degree at
 most `d` of `R / (𝔫 ∩ R)`. -/
-theorem specOverMap_mk_comp_eq_one_of_eq_pow (𝒜 : Over (Spec (.of R))) [GrpObj 𝒜]
-    [IsCommMonObj 𝒜] [LocallyOfFiniteType 𝒜.hom] [QuasiCompact 𝒜.hom] [IsSeparated 𝒜.hom]
+theorem specOverMap_mk_comp_eq_one_of_eq_pow (𝒜 : Over (AlgebraicGeometry.Spec (.of R))) [GrpObj 𝒜]
+    [IsCommMonObj 𝒜] [AlgebraicGeometry.LocallyOfFiniteType 𝒜.hom] [AlgebraicGeometry.QuasiCompact 𝒜.hom] [AlgebraicGeometry.IsSeparated 𝒜.hom]
     {k : Type u} [Field k] [Algebra R k] (S₁ : Subalgebra R k) [Algebra.FiniteType ℤ S₁] {f : R}
     (hf0 : algebraMap R k f ≠ 0) (hf : (algebraMap R k f)⁻¹ ∈ S₁) (𝔫 : Ideal S₁) [h𝔫 : 𝔫.IsMaximal]
     (d : ℕ) {ℓ : ℕ} (hℓ : ℓ.Prime) :
@@ -211,8 +213,8 @@ theorem specOverMap_mk_comp_eq_one_of_eq_pow (𝒜 : Over (Spec (.of R))) [GrpOb
   have : Finite (specOver R F ⟶ 𝒜) := by
     have := finite_sections_of_finite 𝒜.hom F
     exact Finite.of_injective (fun x : specOver R F ⟶ 𝒜 =>
-      (⟨x.left, Over.w x⟩ : {p : Spec (.of F) ⟶ 𝒜.left //
-        p ≫ 𝒜.hom = Spec.map (CommRingCat.ofHom (algebraMap R F))})) fun x y h =>
+      (⟨x.left, Over.w x⟩ : {p : AlgebraicGeometry.Spec (.of F) ⟶ 𝒜.left //
+        p ≫ 𝒜.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R F))})) fun x y h =>
       Over.OverMorphism.ext (congrArg Subtype.val h)
   refine ⟨Nat.card (specOver R F ⟶ 𝒜), fun S v hv hS z w e hw hz => ?_⟩
   set N := Nat.card (specOver R F ⟶ 𝒜)
@@ -293,3 +295,4 @@ theorem specOverMap_mk_comp_eq_one_of_eq_pow (𝒜 : Over (Spec (.of R))) [GrpOb
 end AlgebraicGeometry
 
 end
+end Stacks

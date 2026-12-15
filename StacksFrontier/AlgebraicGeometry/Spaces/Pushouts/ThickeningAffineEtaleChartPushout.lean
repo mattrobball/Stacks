@@ -33,17 +33,19 @@ is a pushout in the category of schemes.
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A scheme flat over a thickening-and-affine pushout is the scheme pushout of its base
 changes**: for a pushout `E = Y ⨿_X X'` of a thickening `i` and an affine morphism `f`, a flat
@@ -158,10 +160,10 @@ theorem isPullback_globalSections_of_isFlat (hatlas : HasThickeningAffineAtlases
     (hjYsq : IsPullback (schemeSpaceMap jY) pX pY f)
     (hjX'w : schemeSpaceMap jX' ≫ pX' = pX ≫ i)
     (hsides : jY ≫ cY = jX' ≫ cX') :
-    IsPullback (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cY).op)
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cX').op)
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jY).op)
-      (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jX').op) := by
+    IsPullback (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cY).op)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map cX').op)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jY).op)
+      (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map jX').op) := by
   have hcomp : ∀ {U V Z : BigFppfOver B S hS} (k : U ⟶ V) (l : V ⟶ Z),
       schemeSpaceMap (k ≫ l) = schemeSpaceMap k ≫ schemeSpaceMap l := fun k l =>
     ObjectProperty.hom_ext _ (yoneda.map_comp k l)
@@ -170,8 +172,9 @@ theorem isPullback_globalSections_of_isFlat (hatlas : HasThickeningAffineAtlases
     rwa [← hcomp, hsides, hcomp, ← hE.w] at h
   have hjX'sq : IsPullback (schemeSpaceMap jX') pX pX' i := IsPullback.of_right hbig hjX'w hX'sq
   exact (isPushout_toScheme_of_isFlat hatlas hi hf hE hw hX'sq hYsq hjYsq hjX'sq
-    hsides).op.map Scheme.Γ
+    hsides).op.map AlgebraicGeometry.Scheme.Γ
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

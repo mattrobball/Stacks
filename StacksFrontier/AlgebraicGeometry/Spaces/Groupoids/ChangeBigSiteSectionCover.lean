@@ -34,15 +34,17 @@ the image of an atlas.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **The inverse image of an algebraic space is covered by an object of the smaller site.**
@@ -88,3 +90,4 @@ theorem exists_sectionEquiv_restrict (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,6 +43,7 @@ conditions on the slice sites come from
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -53,13 +54,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- A functor preserving zero morphisms sends a composite equal to zero to a composite equal to
@@ -75,14 +77,14 @@ restriction of the cokernel of `f` to `V` admits a global presentation. -/
 theorem hasGlobalPresentation_cokernel_over_of_isAffineChart
     {M N : Modules.{u, u} B S hS F hF} (f : M ⟶ N)
     (V : (smallEtaleRingedSite B S hS F hF).C) (hV : IsAffineChart B S hS F V)
-    (hM : (M.over V).HasGlobalPresentation) (hN : (N.over V).HasGlobalPresentation) :
-    ((cokernel f).over V).HasGlobalPresentation := by
+    (hM : (SheafOfModules.HasGlobalPresentation (M.over V))) (hN : (SheafOfModules.HasGlobalPresentation (N.over V))) :
+    (SheafOfModules.HasGlobalPresentation ((cokernel f).over V)) := by
   classical
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := hN
   obtain ⟨I', F', ν, ⟨hF'⟩, p, hp⟩ := hM.exists_epi_of_isColimit_cofan
   have hsheaf : HasSheafify ((smallEtaleRingedSite B S hS F hF).J.over V)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1}
       ((smallEtaleRingedSite B S hS F hF).J.over V)
   have hwloc : ((smallEtaleRingedSite B S hS F hF).J.over V).WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
@@ -120,8 +122,8 @@ theorem hasGlobalPresentation_cokernel_over_of_isAffineChart
 
 /-- The cokernel of a morphism of quasi-coherent `𝒪_F`-modules is quasi-coherent. -/
 theorem isQuasicoherentOnSite_cokernel_unconditional {M N : Modules.{u, u} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (f : M ⟶ N) :
-    (cokernel f).IsQuasicoherentOnSite :=
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] (f : M ⟶ N) :
+    (SheafOfModules.IsQuasicoherentOnSite (cokernel f)) :=
   isQuasicoherentOnSite_cokernel_of_affineCharts B S hS F hF f
     fun V hV hMV hNV =>
       hasGlobalPresentation_cokernel_over_of_isAffineChart B S hS F hF f V hV hMV hNV
@@ -133,8 +135,8 @@ theorem isClosedUnderCokernels_quasicoherentSheaves :
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels where
   cokernels_le := by
     rintro T ⟨f, k, hk, hf⟩
-    have hM : (_ : Modules.{u, u} B S hS F hF).IsQuasicoherentOnSite := hf.1
-    have hN : (_ : Modules.{u, u} B S hS F hF).IsQuasicoherentOnSite := hf.2
+    have hM : (SheafOfModules.IsQuasicoherentOnSite (_ : Modules.{u, u} B S hS F hF)) := hf.1
+    have hN : (SheafOfModules.IsQuasicoherentOnSite (_ : Modules.{u, u} B S hS F hF)) := hf.2
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso
       (IsColimit.coconePointUniqueUpToIso (cokernelIsCokernel f) hk)
       (isQuasicoherentOnSite_cokernel_unconditional B S hS F hF f)
@@ -142,3 +144,4 @@ theorem isClosedUnderCokernels_quasicoherentSheaves :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

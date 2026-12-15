@@ -75,6 +75,7 @@ blowup algebra, Rees algebra, affine blowup algebra, localization
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R]
 
 /-- The affine blowup algebra `R[I/a]` of an ideal `I` of a ring `R` and an element `a : R`,
@@ -104,3 +105,4 @@ public theorem algebraMap_mul_affineBlowupFraction (I : Ideal R) (a : R) (S : Ty
     algebraMap R (affineBlowupAlgebra I a S) a * affineBlowupFraction I a S hy =
       algebraMap R (affineBlowupAlgebra I a S) y :=
   Subtype.ext <| (mul_comm _ _).trans <| IsLocalization.mk'_spec S y ⟨a, Submonoid.mem_powers a⟩
+end Stacks

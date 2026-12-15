@@ -79,8 +79,8 @@ namespace CategoryTheory.MonoidalCategory
 onto it maps isomorphically to the unit.** If `e : D ⊗ L ⟶ 𝟙_ C` is an isomorphism then `D` is
 a two-sided tensor inverse of `L`: the isomorphism `D ⊗ L ≅ 𝟙_ C` is `e`, and the isomorphism
 `L ⊗ D ≅ 𝟙_ C` is `e` read through the braiding. -/
-theorem isInvertible_of_isIso_tensorHom_unit {C : Type*} [Category C] [MonoidalCategory C]
-    [BraidedCategory C] {L D : C} (e : D ⊗ L ⟶ 𝟙_ C) (he : IsIso e) : IsInvertible L := by
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_isIso_tensorHom_unit {C : Type*} [Category C] [MonoidalCategory C]
+    [BraidedCategory C] {L D : C} (e : D ⊗ L ⟶ 𝟙_ C) (he : IsIso e) : Stacks.CategoryTheory.MonoidalCategory.IsInvertible L := by
   have := he
   exact ⟨{ inv := D, isoLeft := β_ L D ≪≫ asIso e, isoRight := asIso e }⟩
 
@@ -119,16 +119,16 @@ theorem isInvertible_of_isIso_derivedUnitEvaluation
     (L : DerivedCategory (StructureSheafModules Rc))
     (h : IsIso (derivedUnitEvaluation Rc L)) :
     letI := derivedMonoidalStructure Rc
-    MonoidalCategory.IsInvertible L := by
+    CategoryTheory.MonoidalCategory.IsInvertible L := by
   let := derivedMonoidalStructure Rc
   let := derivedSymmetricStructure Rc
-  exact MonoidalCategory.isInvertible_of_isIso_tensorHom_unit (derivedUnitEvaluation Rc L) h
+  exact CategoryTheory.MonoidalCategory.isInvertible_of_isIso_tensorHom_unit (derivedUnitEvaluation Rc L) h
 
 /-- **An invertible object of `D(𝒪_X)` has an invertible unit evaluation**: the evaluation
 `R𝓗om_{𝒪_X}(L, 𝒪_X) ⊗^L_{𝒪_X} L ⟶ 𝒪_X` is an isomorphism when `L` is invertible. -/
 theorem isIso_derivedUnitEvaluation_of_isInvertible
     (L : DerivedCategory (StructureSheafModules Rc))
-    (hL : letI := derivedMonoidalStructure Rc; MonoidalCategory.IsInvertible L) :
+    (hL : letI := derivedMonoidalStructure Rc; CategoryTheory.MonoidalCategory.IsInvertible L) :
     IsIso (derivedUnitEvaluation Rc L) :=
   let := derivedMonoidalStructure Rc
   isIso_derivedSheafHomCounit_of_isInvertible Rc L
@@ -139,7 +139,7 @@ isomorphism.** -/
 theorem isInvertible_iff_isIso_derivedUnitEvaluation
     (L : DerivedCategory (StructureSheafModules Rc)) :
     letI := derivedMonoidalStructure Rc
-    MonoidalCategory.IsInvertible L ↔ IsIso (derivedUnitEvaluation Rc L) :=
+    CategoryTheory.MonoidalCategory.IsInvertible L ↔ IsIso (derivedUnitEvaluation Rc L) :=
   ⟨isIso_derivedUnitEvaluation_of_isInvertible Rc L,
     isInvertible_of_isIso_derivedUnitEvaluation Rc L⟩
 
@@ -159,7 +159,7 @@ theorem isInvertible_of_isIso_restrict_derivedUnitEvaluation
     (hinv : ∀ i, IsIso ((SheafOfModules.overFunctor.{u} (structureSheaf Rc)
       (Y i)).mapDerivedCategory.map (derivedUnitEvaluation Rc L))) :
     letI := derivedMonoidalStructure Rc
-    MonoidalCategory.IsInvertible L :=
+    CategoryTheory.MonoidalCategory.IsInvertible L :=
   isInvertible_of_isIso_derivedUnitEvaluation Rc L
     (Stacks.Cohomology.isIso_of_isIso_mapDerivedCategory_overFunctor hY _ hinv)
 
@@ -181,7 +181,7 @@ theorem exists_isInvertible_tensor_iso_of_isIso_restrict
       (Y i)).mapDerivedCategory.map (derivedSheafHomCounit Rc K K'))) :
     letI := derivedMonoidalStructure Rc
     ∃ L : DerivedCategory (StructureSheafModules Rc),
-      MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
+      CategoryTheory.MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
   let := derivedMonoidalStructure Rc
   let := derivedSymmetricStructure Rc
   have : IsIso (derivedSheafHomCounit Rc K K') :=
@@ -219,7 +219,7 @@ theorem exists_isInvertible_tensor_iso_of_affineLocal (W : Scheme.{u})
         (derivedSheafHomCounit W.sheaf K K'))) :
     letI := derivedMonoidalStructure W.sheaf
     ∃ L : DerivedCategory (StructureSheafModules W.sheaf),
-      MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
+      CategoryTheory.MonoidalCategory.IsInvertible L ∧ Nonempty (K' ≅ K ⊗ L) := by
   have hY : (Opens.grothendieckTopology W.toTopCat).CoversTop
       (fun V : W.affineOpens => (V : W.Opens)) :=
     (Opens.coversTop_iff _ _).2 (TopologicalSpace.IsOpenCover.mk (iSup_affineOpens_eq_top W))

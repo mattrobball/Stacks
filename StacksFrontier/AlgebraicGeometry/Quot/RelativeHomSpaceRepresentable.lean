@@ -35,15 +35,17 @@ Stacks 08JY).
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 08K6, the second assertion.** In Situation 08JT let `f` be of finite presentation,
 `𝓕` of finite presentation and `𝒢` of finite presentation, flat over the base, with support
@@ -51,7 +53,7 @@ proper over the base. Then `Hom(𝓕, 𝒢)` is an algebraic space affine and of
 over the base. -/
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_finitePresentation
     (s : HomSituation B S hS) (hfp : IsFinitePresentation B S hS s.f.hom)
-    (hF : s.F.IsFinitePresentationOnSite) (hG : s.G.IsFinitePresentationOnSite)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite s.F)) (hG : (SheafOfModules.IsFinitePresentationOnSite s.G))
     (hGflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hGsupp : HasProperSupport B S hS s.X.property s.base.property s.f.hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp.1)
@@ -69,7 +71,7 @@ base. Without the bound on `𝓕` the assertion is false on the size-bounded sit
 theorem isAffineAlgebraicSpaceOverBase_of_finitePresentation
     (s : HomSituation B S hS) (hc : ModulePushforwardCoherence B S hS)
     (hfp : IsFinitePresentation B S hS s.f.hom)
-    (hG : s.G.IsFinitePresentationOnSite) (hGflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
+    (hG : (SheafOfModules.IsFinitePresentationOnSite s.G)) (hGflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hGsupp : HasProperSupport B S hS s.X.property s.base.property s.f.hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp.1)
       ((SheafOfModules.toSheaf _).obj s.G))
@@ -81,3 +83,4 @@ theorem isAffineAlgebraicSpaceOverBase_of_finitePresentation
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

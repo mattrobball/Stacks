@@ -13,6 +13,7 @@ Every commutative ring is the filtered colimit of the finite-type `ℤ`-subalgeb
 its finite subsets, the diagram being indexed by `Finset R` under inclusion.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -20,6 +21,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace CommRingCat
+open scoped _root_.CommRingCat
 
 /-- The diagram of the finite-type `ℤ`-subalgebras of a ring, indexed by the finite subsets
 generating them. -/
@@ -47,3 +49,4 @@ noncomputable def finiteSubalgebrasIsColimit (R : CommRingCat.{u}) :
 end CommRingCat
 
 end
+end Stacks

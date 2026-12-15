@@ -47,7 +47,7 @@ variable {U X V : Scheme.{u}} [IsLocallyNoetherian X] (j : U ⟶ X) [IsOpenImmer
 `Spec_X(𝓑)` for `𝓑 = (π ≫ j)_* 𝒪_V`, the scheme that [Stacks, Tag 0EY6] attaches to a finite
 étale cover `π` of an open subscheme `j` whose complement carries depth at least two. -/
 public def extendedEtaleScheme : Scheme.{u} :=
-  letI : _root_.SheafOfModules.IsCoherent
+  letI : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   letI : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -55,7 +55,7 @@ public def extendedEtaleScheme : Scheme.{u} :=
 
 /-- **The structure morphism of the extension.** -/
 public def extendedEtaleToBase : extendedEtaleScheme j π hdepth ⟶ X :=
-  letI : _root_.SheafOfModules.IsCoherent
+  letI : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   letI : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _
@@ -65,7 +65,7 @@ public def extendedEtaleToBase : extendedEtaleScheme j π hdepth ⟶ X :=
 open `W` of `X` is the spectrum of `𝓑(W)`. -/
 public instance isAffineHom_extendedEtaleToBase :
     IsAffineHom (extendedEtaleToBase j π hdepth) :=
-  letI : _root_.SheafOfModules.IsCoherent
+  letI : Root.SheafOfModules.IsCoherent
       (AlgebraSheaf.underlyingModule (pushforwardAlgebra (π ≫ j))) :=
     extendedEtaleAlgebra_isCoherent j π hdepth
   letI : (pushforwardAlgebra (π ≫ j)).IsQuasicoherent := isQuasicoherent_of_isCoherent _

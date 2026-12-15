@@ -84,8 +84,8 @@ variable {C : Type*} [Category C] [MonoidalCategory C]
 /-- The image of a two-sided tensor inverse under a monoidal functor: `F X'` is a two-sided
 tensor inverse of `F X`, the isomorphisms being obtained from those of `X'` by the tensorator
 and the unit isomorphism of `F`. -/
-noncomputable def HasInverse.map (F : C ⥤ D) [F.Monoidal] {X : C} (h : HasInverse X) :
-    HasInverse (F.obj X) where
+noncomputable def _root_.Stacks.CategoryTheory.MonoidalCategory.HasInverse.map (F : C ⥤ D) [F.Monoidal] {X : C} (h : Stacks.CategoryTheory.MonoidalCategory.HasInverse X) :
+    Stacks.CategoryTheory.MonoidalCategory.HasInverse (F.obj X) where
   inv := F.obj h.inv
   isoLeft :=
     Functor.Monoidal.μIso F X h.inv ≪≫ F.mapIso h.isoLeft ≪≫ (Functor.Monoidal.εIso F).symm
@@ -93,22 +93,22 @@ noncomputable def HasInverse.map (F : C ⥤ D) [F.Monoidal] {X : C} (h : HasInve
     Functor.Monoidal.μIso F h.inv X ≪≫ F.mapIso h.isoRight ≪≫ (Functor.Monoidal.εIso F).symm
 
 /-- A monoidal functor sends invertible objects to invertible objects. -/
-theorem IsInvertible.map (F : C ⥤ D) [F.Monoidal] {X : C} (h : IsInvertible X) :
-    IsInvertible (F.obj X) :=
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.IsInvertible.map (F : C ⥤ D) [F.Monoidal] {X : C} (h : Stacks.CategoryTheory.MonoidalCategory.IsInvertible X) :
+    Stacks.CategoryTheory.MonoidalCategory.IsInvertible (F.obj X) :=
   Nonempty.elim h fun hX => ⟨hX.map F⟩
 
 /-- In a braided monoidal category a one-sided tensor inverse is automatically two-sided: the
 braiding turns `X ⊗ X' ≅ 𝟙` into `X' ⊗ X ≅ 𝟙`. -/
-noncomputable def HasInverse.ofBraided [BraidedCategory C] {X Y : C} (e : X ⊗ Y ≅ 𝟙_ C) :
-    HasInverse X where
+noncomputable def _root_.Stacks.CategoryTheory.MonoidalCategory.HasInverse.ofBraided [BraidedCategory C] {X Y : C} (e : X ⊗ Y ≅ 𝟙_ C) :
+    Stacks.CategoryTheory.MonoidalCategory.HasInverse X where
   inv := Y
   isoLeft := e
   isoRight := β_ Y X ≪≫ e
 
 /-- In a braided monoidal category, an object with a one-sided tensor inverse is invertible. -/
-theorem isInvertible_of_tensorIsoUnit [BraidedCategory C] {X Y : C} (e : X ⊗ Y ≅ 𝟙_ C) :
-    IsInvertible X :=
-  ⟨HasInverse.ofBraided e⟩
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_tensorIsoUnit [BraidedCategory C] {X Y : C} (e : X ⊗ Y ≅ 𝟙_ C) :
+    Stacks.CategoryTheory.MonoidalCategory.IsInvertible X :=
+  ⟨Stacks.CategoryTheory.MonoidalCategory.HasInverse.ofBraided e⟩
 
 end
 
@@ -159,7 +159,7 @@ theorem isEquivalence_tensorLeft_iff
 sheaves of modules. -/
 theorem isInvertible_of_hasInverse
     {L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
-    (h : MonoidalCategory.HasInverse L) : IsInvertible 𝒪 h𝒪 L :=
+    (h : CategoryTheory.MonoidalCategory.HasInverse L) : IsInvertible 𝒪 h𝒪 L :=
   (isInvertible_iff_tensorLeftFunctor_isEquivalence 𝒪 h𝒪 L).mpr
     ((isEquivalence_tensorLeft_iff 𝒪 h𝒪 L).mp h.tensorLeftEquivalence.isEquivalence_functor)
 
@@ -168,23 +168,23 @@ theorem isInvertible_of_hasInverse
 `Stacks.SheafOfModules.IsInvertible`. -/
 theorem isInvertible_of_monoidalIsInvertible
     {L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)}
-    (h : MonoidalCategory.IsInvertible L) : IsInvertible 𝒪 h𝒪 L :=
+    (h : CategoryTheory.MonoidalCategory.IsInvertible L) : IsInvertible 𝒪 h𝒪 L :=
   Nonempty.elim h (isInvertible_of_hasInverse 𝒪 h𝒪)
 
 /-- An invertible sheaf of modules has a two-sided tensor inverse. -/
 noncomputable def hasInverse_of_isInvertible
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪))
       [IsInvertible 𝒪 h𝒪 L] :
-    MonoidalCategory.HasInverse L :=
+    CategoryTheory.MonoidalCategory.HasInverse L :=
   have : (MonoidalCategory.tensorLeft L).IsEquivalence :=
     (isEquivalence_tensorLeft_iff 𝒪 h𝒪 L).mpr inferInstance
-  MonoidalCategory.hasInverse_of_tensorLeft_isEquivalence
+  CategoryTheory.MonoidalCategory.hasInverse_of_tensorLeft_isEquivalence
 
 /-- The two forms of invertibility of a sheaf of modules agree: having a two-sided tensor
 inverse is the same as tensoring by it being an equivalence. -/
 theorem isInvertible_iff_monoidalIsInvertible
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) :
-    IsInvertible 𝒪 h𝒪 L ↔ MonoidalCategory.IsInvertible L :=
+    IsInvertible 𝒪 h𝒪 L ↔ CategoryTheory.MonoidalCategory.IsInvertible L :=
   ⟨fun _ => ⟨hasInverse_of_isInvertible 𝒪 h𝒪 L⟩, isInvertible_of_monoidalIsInvertible 𝒪 h𝒪⟩
 
 section Flat

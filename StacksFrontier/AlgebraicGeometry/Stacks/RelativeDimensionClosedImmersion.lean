@@ -33,15 +33,17 @@ point `t' ∈ |T'|` with image `t ∈ |T|` the fibre `T'_x = T' ×_𝒳 Spec k` 
 * [Stacks Project, Tag 0DS0](https://stacks.math.columbia.edu/tag/0DS0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative dimension of Stacks 0DRG does not rise along a closed immersion of sources.**
 Let `f : T ⟶ 𝒳` be a 1-morphism, locally of finite type, from an algebraic space to an algebraic
@@ -88,22 +90,22 @@ theorem relativeDimensionAt_le_of_isClosedImmersion
     𝒳.property hTrep p
   obtain ⟨ζ, hζ⟩ := exists_point_fieldFibreSquare B S hS f.hom
     (stackPointOfSpacePoint B S hS T t) p hp
-  set N := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set N := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (fieldFibreSquare B S hS f.hom p).fst i.hom
-  have hN : Bicategory.IsTwoFibreProduct N :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hN : CategoryTheory.Bicategory.IsTwoFibreProduct N :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hNrep : IsRepresentableByAlgebraicSpace B S hS N.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (algebraicSpaceStack.{u, w} B S hS T' hT').val
       (algebraicSpaceStack.{u, w} B S hS T hT).val
       (fieldFibreSquare B S hS f.hom p).pt i.hom (fieldFibreSquare B S hS f.hom p).fst N hN
       hi.1 hRrep
-  have hPaste : Bicategory.IsTwoFibreProduct
+  have hPaste : CategoryTheory.Bicategory.IsTwoFibreProduct
       (((fieldFibreSquare B S hS f.hom p).swap.paste N).swap) :=
-    Bicategory.isTwoFibreProduct_swap
-      (Bicategory.isTwoFibreProduct_paste
-        (Bicategory.isTwoFibreProduct_swap
-          (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_paste
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+          (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
             f.hom (fieldValuedPointMorphism B S hS 𝒳.val p))) hN)
   obtain ⟨y, hy₁, hy₂⟩ := exists_point_of_isTwoFibreProduct B S hS N hN ζ
     (stackPointOfSpacePoint B S hS T' t') (hζ.trans ht.symm)
@@ -151,3 +153,4 @@ theorem relativeDimensionAt_le_of_isClosedImmersion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -35,15 +35,17 @@ algebraic space locally of finite presentation over `Q`: it is the Quot functor 
 * [Stacks Project, Tag 09TU](https://stacks.math.columbia.edu/tag/09TU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- For an algebraic space `Q`, every morphism `W ⟶ Q` of finite presentation and separated has a
 model of its Hilbert presheaf which is an algebraic space over `S`, with projection to `Q` locally
@@ -73,3 +75,4 @@ theorem isAlgebraicSpace_relativeHom_and_isLocallyOfFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

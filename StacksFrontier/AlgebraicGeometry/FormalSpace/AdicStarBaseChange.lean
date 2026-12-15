@@ -57,9 +57,10 @@ makes part of the hypothesis on `P`.
 * [Stacks Project, Tag 0AJ3](https://stacks.math.columbia.edu/tag/0AJ3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -98,8 +99,9 @@ end
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -195,7 +197,7 @@ theorem hasPropertyAfterTargetCover_pullback_snd_adicStar
     (hZ : IsFormalAlgebraicSpace B S hS Z)
     (hpb : ∀ (W : FppfSheaf B S hS) (w : W ⟶ Z), IsAffineFormalAlgebraicSpace B S hS W →
       IsRepresentableEtale B S hS w →
-      IsFormalAlgebraicSpace B S hS (pullback w (pullback.snd f g)))
+      IsFormalAlgebraicSpace B S hS (Limits.pullback w (pullback.snd f g)))
     (hcover : HasBaseChangeCoverOverPullbackSndOn B S hS TopologicalRing.IsAdicStar f g)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsAdicStar P f) :
     HasPropertyAfterTargetCover B S hS TopologicalRing.IsAdicStar P (pullback.snd f g) :=
@@ -254,7 +256,7 @@ theorem hasPropertyAfterTargetCover_pullback_snd_of_stableBaseChangeAdicStar
     (hZ : IsFormalAlgebraicSpace B S hS Z)
     (hpb : ∀ (W : FppfSheaf B S hS) (w : W ⟶ Z), IsAffineFormalAlgebraicSpace B S hS W →
       IsRepresentableEtale B S hS w →
-      IsFormalAlgebraicSpace B S hS (pullback w (pullback.snd f g)))
+      IsFormalAlgebraicSpace B S hS (Limits.pullback w (pullback.snd f g)))
     (hcover : HasBaseChangeCoverOverPullbackSndOn B S hS TopologicalRing.IsAdicStar f g)
     (hf : HasPropertyOnEveryAffineEtaleDiagram B S hS TopologicalRing.IsAdicStar P f) :
     HasPropertyAfterTargetCover B S hS TopologicalRing.IsAdicStar P (pullback.snd f g) :=
@@ -268,3 +270,4 @@ end
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

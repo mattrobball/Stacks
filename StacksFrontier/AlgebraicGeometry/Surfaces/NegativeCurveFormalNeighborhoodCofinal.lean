@@ -23,9 +23,10 @@ ring of compatible functions `A` on the thickenings, with maximal ideal `𝔪` w
   thickenings `C_M`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite Stacks.Divisors
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Opposite Stacks.Divisors
 open AlgebraicGeometry.GenusOne
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.SectionProduct (globalSection)
@@ -33,8 +34,9 @@ open Stacks.SectionProduct (globalSection)
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X : Scheme.{u}} (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) [IsEffectiveCartierDivisor D]
 
 /-! ### Cofinality over one chart -/
 
@@ -84,8 +86,8 @@ public theorem pow_le_comap_map_formalNeighborhoodChart_of_chart
 `AlgebraicGeometry.Scheme.IdealSheafData.chartPrime`. -/
 private theorem exists_mem_chartPrime_eq (V : X.affineOpens) (P : Ideal Γ(X, V.val)) [P.IsPrime] :
     ∃ (x : X) (hx : x ∈ V.val), chartPrime V.val x hx = P := by
-  have hV : IsAffineOpen V.val := V.property
-  set y : Spec Γ(X, V.val) := (⟨P, inferInstance⟩ : PrimeSpectrum Γ(X, V.val))
+  have hV : AlgebraicGeometry.IsAffineOpen V.val := V.property
+  set y : AlgebraicGeometry.Spec Γ(X, V.val) := (⟨P, inferInstance⟩ : PrimeSpectrum Γ(X, V.val))
   have hx : hV.fromSpec y ∈ V.val := by
     have h : hV.fromSpec y ∈ Set.range hV.fromSpec := ⟨y, rfl⟩
     rwa [hV.range_fromSpec] at h
@@ -94,7 +96,7 @@ private theorem exists_mem_chartPrime_eq (V : X.affineOpens) (P : Ideal Γ(X, V.
   have hinj : hV.primeIdealOf ⟨hV.fromSpec y, hx⟩ = y :=
     hV.fromSpec.isOpenEmbedding.injective (hV.fromSpec_primeIdealOf ⟨hV.fromSpec y, hx⟩)
   have h := congrArg PrimeSpectrum.asIdeal hinj
-  rw [IsAffineOpen.primeIdealOf_eq_map_closedPoint] at h
+  rw [AlgebraicGeometry.IsAffineOpen.primeIdealOf_eq_map_closedPoint] at h
   exact h
 
 /-- A global section of `Lⁿ⁺¹` lifts to `a ∈ Fₙ₊₁` presented over a principal chart by `tⁿ⁺¹ h`,
@@ -125,9 +127,9 @@ public theorem le_span_chartGlobalSymbols_of_nonvanishing
     {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
     {n : ℕ}
     (hnv : ∀ (x' : D.subscheme), D.subschemeι.base x' ∈ V.val → ∃ σ : conormalPowSections D n,
-      (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
+      (((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
         x').hom σ ∉ Stacks.ModuleStalk.maximalSmul
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) x') :
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) x') :
     D.ideal V ^ (n + 1) ≤ Ideal.span (chartGlobalSymbols D V n) ⊔ D.ideal V ^ (n + 2) := by
   have hJ : ∀ m, D.ideal V ^ m = Ideal.span {t ^ m} := fun m => by
     rw [hVt, Ideal.span_singleton_pow]
@@ -141,15 +143,15 @@ public theorem le_span_chartGlobalSymbols_of_nonvanishing
     have htP : t ∈ chartPrime V.val x hx := hxP ▸ hP (le_sup_right (b := Ideal.span {t})
       (Ideal.mem_span_singleton_self t))
     have hxD : x ∈ D.support := by
-      rw [mem_support_iff_of_mem hx, Scheme.mem_zeroLocus_iff]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem hx, AlgebraicGeometry.Scheme.mem_zeroLocus_iff]
       intro f hf hxf
       have hf' : f ∈ D.ideal V := hf
       rw [hVt, Ideal.mem_span_singleton'] at hf'
       obtain ⟨c, rfl⟩ := hf'
       clear hf
-      rw [Scheme.mem_basicOpen _ _ _ hx, map_mul] at hxf
+      rw [AlgebraicGeometry.Scheme.mem_basicOpen _ _ _ hx, map_mul] at hxf
       exact (IsLocalRing.mem_maximalIdeal _).1 htP (isUnit_of_mul_isUnit_right hxf)
-    obtain ⟨x', rfl⟩ : x ∈ Set.range D.subschemeι.base := by rwa [range_subschemeι]
+    obtain ⟨x', rfl⟩ : x ∈ Set.range D.subschemeι.base := by rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     obtain ⟨σ, hσ⟩ := hnv x' hx
     have hval := mt (germ_mem_maximalSmul_iff_chartPointValue_eq_zero ht hVt x' hx n σ
       (haσ σ)).2 hσ
@@ -180,33 +182,33 @@ attribute [local implicit_reducible] Stacks.TensorPowers.natTensorPow
 
 section GenusOne
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} {D : X.IdealSheafData}
-  [IsEffectiveCartierDivisor D] [D.subscheme.Over (Spec (.of k))]
-  [IsProper (D.subscheme ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (D.subscheme ↘ Spec (.of k))]
-  (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ Spec (.of k)) 0) = 1)
-  (hg : genus (D.subscheme ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ D.subscheme)
-  (hp : p ≫ (D.subscheme ↘ Spec (.of k)) = 𝟙 _)
-  [IsEffectiveCartierDivisor (vanishingIdeal
-    (⟨{point p}, isClosed_point (D.subscheme ↘ Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
-  (φ : ∀ n : ℕ, (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))) ≅
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
+  [IsEffectiveCartierDivisor D] [D.subscheme.Over (AlgebraicGeometry.Spec (.of k))]
+  [AlgebraicGeometry.IsProper (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))]
+  (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+  (hg : genus (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ D.subscheme)
+  (hp : p ≫ (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+  [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+    (⟨{point p}, isClosed_point (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
+  (φ : ∀ n : ℕ, (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1))) ≅
     natTensorPow (pointDivisorSheaf p hp 1) (n + 1))
 
-omit [IsEffectiveCartierDivisor D] [SmoothOfRelativeDimension 1 (D.subscheme ↘ Spec (.of k))] in
+omit [IsEffectiveCartierDivisor D] [AlgebraicGeometry.SmoothOfRelativeDimension 1 (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))] in
 include φ in
 /-- **The canonical section of `L ≅ 𝒪(p)` vanishes only at `p`.** -/
 private theorem exists_conormal_section_nonvanishing_off :
     ∃ s : conormalPowSections D 0, ∀ x' : D.subscheme, x' ≠ point p →
-      (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))).presheaf.Γgerm
+      (((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))).presheaf.Γgerm
         x').hom s ∉ Stacks.ModuleStalk.maximalSmul
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) x' := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (0 + 1)))) x' := by
   set τ := globalSection D.subscheme _
-    (pointSection (isClosed_point (D.subscheme ↘ Spec (.of k)) p hp) 1)
+    (pointSection (isClosed_point (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1)
   refine ⟨(φ 0).inv.app ⊤ τ, fun x' hx' => ?_⟩
   rw [← Stacks.ModuleStalk.mem_maximalSmul_mapFun_iff (φ 0), Stacks.ModuleStalk.mapFun_Γgerm]
   change ((natTensorPow (pointDivisorSheaf p hp 1) (0 + 1)).presheaf.Γgerm x').hom
     (((φ 0).inv ≫ (φ 0).hom).app ⊤ τ) ∉ _
   rw [(φ 0).inv_hom_id]
-  exact mem_nonvanishingOpen_pointSection (isClosed_point (D.subscheme ↘ Spec (.of k)) p hp) 1
+  exact mem_nonvanishingOpen_pointSection (isClosed_point (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) p hp) 1
     one_pos x' hx'
 
 include h0 hg φ in
@@ -217,9 +219,9 @@ private theorem nonvanishing_conormal_sq
     {V : X.affineOpens} {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) (x' : D.subscheme) (hx : D.subschemeι.base x' ∈ V.val) :
     ∃ σ : conormalPowSections D 1,
-      (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (1 + 1)))).presheaf.Γgerm
+      (((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (1 + 1)))).presheaf.Γgerm
         x').hom σ ∉ Stacks.ModuleStalk.maximalSmul
-          ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (1 + 1)))) x' := by
+          ((AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (1 + 1)))) x' := by
   by_cases hxp : x' = point p
   · subst hxp
     exact exists_germ_notMem_maximalSmul_conormal h0 hg p hp φ le_rfl
@@ -272,15 +274,15 @@ end GenusOne
 isomorphism `𝒪_X(-D)|_C ≅ 𝒪_C(p)`.** On every affine open `V` of `X` on which `D` is cut out by a
 nonzerodivisor, for all `M` and `k`, `I(V)^{2k}` maps into `𝔪^k · Γ(X, V) / I(V)^{M+1}`. -/
 public theorem pow_le_comap_map_maximalIdeal_pow_of_genusOne_of_iso {k : Type u} [Field k]
-    {X : Scheme.{u}} {D : X.IdealSheafData} [IsEffectiveCartierDivisor D]
-    [D.subscheme.Over (Spec (.of k))] [IsProper (D.subscheme ↘ Spec (.of k))]
-    [SmoothOfRelativeDimension 1 (D.subscheme ↘ Spec (.of k))]
-    (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ Spec (.of k)) 0) = 1)
-    (hg : genus (D.subscheme ↘ Spec (.of k)) = 1) (p : Spec (.of k) ⟶ D.subscheme)
-    (hp : p ≫ (D.subscheme ↘ Spec (.of k)) = 𝟙 _)
-    [IsEffectiveCartierDivisor (vanishingIdeal
-      (⟨{point p}, isClosed_point (D.subscheme ↘ Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
-    (ψ : (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅
+    {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} [IsEffectiveCartierDivisor D]
+    [D.subscheme.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.IsProper (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.SmoothOfRelativeDimension 1 (D.subscheme ↘ AlgebraicGeometry.Spec (.of k))]
+    (h0 : Module.finrank k (structureSheafCohomology (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) 0) = 1)
+    (hg : genus (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 1) (p : AlgebraicGeometry.Spec (.of k) ⟶ D.subscheme)
+    (hp : p ≫ (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) = 𝟙 _)
+    [IsEffectiveCartierDivisor (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
+      (⟨{point p}, isClosed_point (D.subscheme ↘ AlgebraicGeometry.Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
+    (ψ : (AlgebraicGeometry.Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅
       pointDivisorSheaf p hp 1)
     {V : X.affineOpens} {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) (M k' : ℕ) :
@@ -294,3 +296,4 @@ public theorem pow_le_comap_map_maximalIdeal_pow_of_genusOne_of_iso {k : Type u}
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

@@ -136,20 +136,20 @@ theorem isPullback_puncturedComparison (S : Scheme.{u}) :
     IsPullback (puncturedChartOver S ≫ affineChart S)
       (pullback.snd (terminal.from S)
         (terminal.from (AlgebraicGeometry.Spec (.of (LaurentPolynomial (ULift.{u} ℤ))))))
-      (pullback.snd (terminal.from S) (terminal.from (projectiveLine (ULift.{u} ℤ))))
-      (projectiveLinePuncturedChart (ULift.{u} ℤ) ≫ projectiveLineXChart (ULift.{u} ℤ)) := by
+      (pullback.snd (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
+      (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) ≫ AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) := by
   refine IsPullback.of_right (h₁₂ := pullback.fst (terminal.from S)
-      (terminal.from (projectiveLine (ULift.{u} ℤ)))) ?_ ?_ (IsPullback.of_hasPullback _ _)
+      (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)))) ?_ ?_ (IsPullback.of_hasPullback _ _)
   · rw [show (puncturedChartOver S ≫ affineChart S) ≫ pullback.fst (terminal.from S)
-          (terminal.from (projectiveLine (ULift.{u} ℤ))) =
+          (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) =
         pullback.fst (terminal.from S)
           (terminal.from (AlgebraicGeometry.Spec
             (.of (LaurentPolynomial (ULift.{u} ℤ))))) from by
         rw [Category.assoc, show affineChart S ≫ pullback.fst (terminal.from S)
-            (terminal.from (projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from
+            (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))) = pullback.fst _ _ from
           affineChart_comp S, puncturedChartOver_fst],
-      show (projectiveLinePuncturedChart (ULift.{u} ℤ) ≫
-            projectiveLineXChart (ULift.{u} ℤ)) ≫ terminal.from (projectiveLine (ULift.{u} ℤ)) =
+      show (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) ≫
+            AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) ≫ terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ)) =
           terminal.from (AlgebraicGeometry.Spec
             (.of (LaurentPolynomial (ULift.{u} ℤ)))) from terminal.hom_ext _ _]
     exact IsPullback.of_hasPullback _ _
@@ -158,11 +158,11 @@ theorem isPullback_puncturedComparison (S : Scheme.{u}) :
 
 /-- The two charts of `ℙ¹_ℤ` meet exactly along the punctured line. -/
 theorem range_projectiveLinePuncturedChart_comp (k : Type u) [CommRing k] :
-    Set.range (projectiveLinePuncturedChart k ≫ projectiveLineXChart k).base =
-      Set.range (projectiveLineXChart k).base ∩ Set.range (projectiveLineYChart k).base := by
-  have h := isPullback_projectiveLineCharts k
-  rw [show projectiveLinePuncturedChart k = h.isoPullback.hom ≫
-      pullback.fst (projectiveLineXChart k) (projectiveLineYChart k) from
+    Set.range (AlgebraicGeometry.projectiveLinePuncturedChart k ≫ AlgebraicGeometry.projectiveLineXChart k).base =
+      Set.range (AlgebraicGeometry.projectiveLineXChart k).base ∩ Set.range (AlgebraicGeometry.projectiveLineYChart k).base := by
+  have h := AlgebraicGeometry.isPullback_projectiveLineCharts k
+  rw [show AlgebraicGeometry.projectiveLinePuncturedChart k = h.isoPullback.hom ≫
+      pullback.fst (AlgebraicGeometry.projectiveLineXChart k) (AlgebraicGeometry.projectiveLineYChart k) from
     h.isoPullback_hom_fst.symm, Category.assoc, Scheme.Hom.comp_base, TopCat.coe_comp,
     Set.range_comp, (surjective_of_isIso h.isoPullback.hom).range_eq, Set.image_univ]
   exact IsOpenImmersion.range_pullback_to_base_of_left _ _
@@ -174,9 +174,9 @@ theorem range_puncturedComparison (S : Scheme.{u}) :
   have h := isPullback_puncturedComparison S
   rw [show (puncturedChartOver S ≫ affineChart S) = h.isoPullback.hom ≫
       pullback.fst (pullback.snd (terminal.from S)
-        (terminal.from (projectiveLine (ULift.{u} ℤ))))
-        (projectiveLinePuncturedChart (ULift.{u} ℤ) ≫
-          projectiveLineXChart (ULift.{u} ℤ)) from h.isoPullback_hom_fst.symm,
+        (terminal.from (AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))))
+        (AlgebraicGeometry.projectiveLinePuncturedChart (ULift.{u} ℤ) ≫
+          AlgebraicGeometry.projectiveLineXChart (ULift.{u} ℤ)) from h.isoPullback_hom_fst.symm,
     range_comp_scheme, (surjective_of_isIso h.isoPullback.hom).range_eq, Set.image_univ,
     Scheme.Pullback.range_fst, range_projectiveLinePuncturedChart_comp, Set.preimage_inter,
     range_affineChart, range_affineYChart]
@@ -224,7 +224,7 @@ theorem germ_lineChartCoordinate_mul (S : Scheme.{u}) (z : relativeProjectiveLin
 
 section Fibres
 
-variable {S A : Scheme.{u}} [IsIntegral A] (q : A ⟶ relativeProjectiveLine S)
+variable {S A : Scheme.{u}} [AlgebraicGeometry.IsIntegral A] (q : A ⟶ relativeProjectiveLine S)
 
 /-- The coordinate of the first chart of `ℙ¹_S`, pulled back along `q` and read as a rational
 function on `A`. -/
@@ -255,7 +255,7 @@ end Fibres
 section Coefficients
 
 variable (C : ChowSituation.{u}) {A : Scheme.{u}} (sA : A ⟶ C.S) [LocallyOfFiniteType sA]
-  [IsIntegral A] [IsLocallyNoetherian A] (q : A ⟶ relativeProjectiveLine C.S)
+  [AlgebraicGeometry.IsIntegral A] [IsLocallyNoetherian A] (q : A ⟶ relativeProjectiveLine C.S)
 
 private theorem ord_chartCoordinate_eq_cycle_apply
     {n : ℤ} (hdim : schemeDeltaDimension C sA = (n : EInt))
@@ -300,7 +300,7 @@ private theorem ord_chartCoordinate_eq_zero_of_notMem
         (q.appLE (h ''ᵁ ⊤) (q ⁻¹ᵁ (h ''ᵁ ⊤)) le_rfl (lineChartCoordinate h))) ξ = 0 := by
   have : Nonempty (q ⁻¹ᵁ (h ''ᵁ ⊤)) := ⟨⟨ξ, hξA⟩⟩
   have hstalk := idealStalk_comap_eq_span_germ_lineChartCoordinate h I hI q ξ hξA
-  have htop : IdealSheafData.stalk (I.comap q) ξ = ⊤ := by
+  have htop : AlgebraicGeometry.IdealSheafData.stalk (I.comap q) ξ = ⊤ := by
     refine idealStalk_eq_top_of_notMem_support _ ?_
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact hξ
@@ -332,7 +332,7 @@ over the base and a morphism `q : A ⟶ ℙ¹_S` whose generic point lies on bot
 outside both distinguished divisors, the principal divisor of the first chart coordinate pulled
 back along `q` is the difference of the cycles of the two fibres `q⁻¹D₀` and `q⁻¹D_∞`. -/
 theorem principalDivisorCycle_eq_sub_lineFibreCycles (C : ChowSituation.{u}) {A : Scheme.{u}}
-    (sA : A ⟶ C.S) [LocallyOfFiniteType sA] [IsIntegral A] [IsLocallyNoetherian A]
+    (sA : A ⟶ C.S) [LocallyOfFiniteType sA] [AlgebraicGeometry.IsIntegral A] [IsLocallyNoetherian A]
     (q : A ⟶ relativeProjectiveLine C.S) {n : ℤ}
     (hdim : schemeDeltaDimension C sA = (n : EInt))
     (hη1 : genericPoint A ∈ q ⁻¹ᵁ chartOpen C.S)

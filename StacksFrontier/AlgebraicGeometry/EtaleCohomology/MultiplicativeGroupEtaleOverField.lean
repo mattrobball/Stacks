@@ -108,23 +108,23 @@ theorem isZero_rightDerived_etaleSections_multiplicativeSheaf {U X : Scheme.{u}}
     IsZero ((((sheafSections X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj
       (op (Scheme.Etale.mk j))).rightDerived q).obj
         (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} X)) := by
-  let : PreservesFiniteColimits ((smallEtaleCompose j).sheafPushforwardContinuous
+  let : PreservesFiniteColimits ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} U.smallEtaleTopology X.smallEtaleTopology) :=
     have : PreservesColimitsOfSize.{0, 0} (etaleRestriction.{u, u + 1} j) :=
       (etaleDirectImageAdj.{u, u + 1} j).leftAdjoint_preservesColimits
     PreservesColimitsOfSize.preservesFiniteColimits _
-  let : ((smallEtaleCompose j).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+  let : ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
       U.smallEtaleTopology X.smallEtaleTopology).PreservesInjectiveObjects :=
     RelativeMayerVietoris.etaleRestriction_preservesInjectiveObjects.{u, u + 1} j
   let : IsIso (Scheme.Etale.mk (𝟙 U)).hom := inferInstanceAs (IsIso (𝟙 U))
   let T : U.Etale := Scheme.Etale.mk (𝟙 U)
-  let eW : Scheme.Etale.mk j ≅ (smallEtaleCompose j).obj T :=
+  let eW : Scheme.Etale.mk j ≅ (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).obj T :=
     MorphismProperty.Over.isoMk (Iso.refl U) (by change 𝟙 U ≫ 𝟙 U ≫ j = j; simp)
   let S := sheafSections X.smallEtaleTopology AddCommGrpCat.{u + 1}
   refine IsZero.of_iso ?_
     ((Stacks.DerivedFunctor.rightDerivedIso (S.mapIso eW.op) q).symm.app _ ≪≫
       (pushforwardRightDerivedSectionsIso (J := U.smallEtaleTopology) (K := X.smallEtaleTopology)
-        AddCommGrpCat.{u + 1} (smallEtaleCompose j) q T).symm.app _ ≪≫
+        AddCommGrpCat.{u + 1} (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) q T).symm.app _ ≪≫
       (Stacks.DerivedFunctor.rightDerivedIso (Sheaf.ΓNatIsoSheafSections U.smallEtaleTopology
         AddCommGrpCat.{u + 1} (isTerminalOfIsIsoHom T)) q).symm.app _)
   exact (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{u + 1}
@@ -144,7 +144,7 @@ theorem isZero_rightDerived_etaleSections_multiplicativeSheaf_over_field (k : Ty
       (op W)).rightDerived q).obj
         (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec (.of k)))) := by
   obtain ⟨I, L, hL, hAlg, hFin, hSep, e, -⟩ :=
-    (etale_iff_iso_coproduct_spectra_finite_separable k W.hom).mp inferInstance
+    (AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable k W.hom).mp inferInstance
   let (i : I) : Field (L i) := hL i
   let (i : I) : Algebra k (L i) := hAlg i
   let (i : I) : Module.Finite k (L i) := hFin i
@@ -154,9 +154,9 @@ theorem isZero_rightDerived_etaleSections_multiplicativeSheaf_over_field (k : Ty
     .mk (Sigma.ι (fun i ↦ Spec (.of (L i))) i ≫ e.inv ≫ W.hom)
   let eW : W ≅ etaleCoproduct U :=
     MorphismProperty.Over.isoMk e (by
-      change e.hom ≫ (Sigma.desc fun i ↦ Sigma.ι (fun i ↦ Spec (.of (L i))) i ≫ e.inv ≫ W.hom) =
+      change e.hom ≫ (Limits.Sigma.desc fun i ↦ Sigma.ι (fun i ↦ Spec (.of (L i))) i ≫ e.inv ≫ W.hom) =
         W.hom
-      rw [show (Sigma.desc fun i ↦ Sigma.ι (fun i ↦ Spec (.of (L i))) i ≫ e.inv ≫ W.hom) =
+      rw [show (Limits.Sigma.desc fun i ↦ Sigma.ι (fun i ↦ Spec (.of (L i))) i ≫ e.inv ≫ W.hom) =
         e.inv ≫ W.hom from Sigma.hom_ext _ _ fun i ↦ by simp]
       simp)
   let S := sheafSections (Spec (.of k)).smallEtaleTopology AddCommGrpCat.{u + 1}

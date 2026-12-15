@@ -10,13 +10,14 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09H5 Polynomial.natSepDegree_eq_of_isAlgClosed
 
-open Field Fintype IntermediateField
+open Field Fintype _root_.IntermediateField
 
 section Tower
 
-open Polynomial
+open _root_.Polynomial
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 
@@ -99,7 +100,7 @@ theorem Field.card_algHom_eq_prod_natSepDegree (L : Type*) [Field L] [Algebra F 
     [Algebra.IsAlgebraic F E] (α : ℕ → E) (n : ℕ) (hgen : adjoin F (α '' Set.Iio n) = ⊤) :
     Nat.card (E →ₐ[F] L) =
       ∏ i ∈ Finset.range n, (minpoly (adjoin F (α '' Set.Iio i)) (α i)).natSepDegree := by
-  rw [← finSepDegree_eq_of_isAlgClosed F E L, ← finSepDegree_adjoin_image_Iio, hgen,
+  rw [← finSepDegree_eq_of_isAlgClosed F E L, ← IntermediateField.finSepDegree_adjoin_image_Iio, hgen,
     finSepDegree_top]
 
 end Tower
@@ -124,7 +125,7 @@ theorem card_algEquiv_le_finSepDegree
     (F E : Type*) [Field F] [Field E] [Algebra F E] [FiniteDimensional F E] :
     card (E ≃ₐ[F] E) ≤ finSepDegree F E := by
   rw [(card_algEquiv_and_finSepDegree_eq F E).1, (card_algEquiv_and_finSepDegree_eq F E).2]
-  exact card_le_of_injective _ (injective_algHom_comp_algebraicClosure F E)
+  exact Fintype.card_le_of_injective _ (injective_algHom_comp_algebraicClosure F E)
 
 @[stacks 09HS "equality"]
 theorem normal_iff_card_algEquiv_eq_finSepDegree
@@ -134,7 +135,7 @@ theorem normal_iff_card_algEquiv_eq_finSepDegree
     Fintype.bijective_iff_injective_and_card, injective_algHom_comp_algebraicClosure, true_and,
     (card_algEquiv_and_finSepDegree_eq F E).1, (card_algEquiv_and_finSepDegree_eq F E).2]
 
-open Polynomial
+open _root_.Polynomial
 
 /-- Scaling a separable element by a scalar in the base field preserves separability. -/
 @[simp]
@@ -151,3 +152,4 @@ theorem IsSeparable.smul {K A : Type*} [Field K] [CommRing A] [Algebra K A]
     Multiset.toFinset_map, Finset.card_image_of_injective, ← aroots,
     ← natSepDegree_eq_of_isAlgClosed, natSepDegree_eq_natDegree_of_separable _ hx]
   simpa [← Algebra.smul_def] using smul_right_injective _ hb
+end Stacks

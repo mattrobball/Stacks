@@ -60,9 +60,10 @@ along an isomorphism on the overlap which descends to a stage by Stacks 0DI7. St
 * [Stacks Project, Tag 08DG](https://stacks.math.columbia.edu/tag/08DG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -111,11 +112,12 @@ def PerfectEssentiallySurjective (cl : D.LimitCertificates)
   letI : LocallyOfFinitePresentation D.X₀.hom :=
     D.finitePresentation.locallyOfFinitePresentation
   ∀ E : DerivedCategory (OXMod.{u, u} D.limitScheme.toRingedSpace),
-    D.structureMapLimit.IsPerfectRelativeTo cl E →
+    (Scheme.Hom.IsPerfectRelativeTo D.structureMapLimit cl E) →
       ∃ (i : D.LaterIndex) (Ei : DerivedCategory (OXMod.{u, u} (D.schemeAt i).toRingedSpace)),
-        (D.structureMapAt i).IsPerfectRelativeTo (cs i) Ei ∧
+        (Scheme.Hom.IsPerfectRelativeTo (D.structureMapAt i) (cs i) Ei) ∧
           Nonempty ((derivedPullback (D.projection i).toLRSHom.toShHom).obj Ei ≅ E)
 
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

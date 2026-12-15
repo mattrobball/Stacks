@@ -46,21 +46,24 @@ Tag 01OG fork; the same fork is what keeps `AlgebraicGeometry.blowUpToBase` and
 `StacksFrontier/AlgebraicGeometry/Blowup/ExceptionalDifferentials.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A graded algebra over the structure sheaf whose degree-`n` piece is affine-locally `Iⁿ`. -/
-public abbrev ReesAlgebraData {X : Scheme.{u}} (I : X.IdealSheafData) :=
+public abbrev ReesAlgebraData {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :=
   Stacks.Blowup.ReesAlgebraData I
 
 /-- The Rees algebra sheaf `⊕ₙ Iⁿ` with its affine-local characterization, chosen from
 `Stacks.Blowup.exists_reesAlgebraData`; the choice keeps it opaque, which its consumers need. -/
-public noncomputable def reesAlgebraData {X : Scheme.{u}} (I : X.IdealSheafData) :
+public noncomputable def reesAlgebraData {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     ReesAlgebraData I := Classical.choice (Stacks.Blowup.exists_reesAlgebraData I)
 
 end AlgebraicGeometry
 
 end
+end Stacks

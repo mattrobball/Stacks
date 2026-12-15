@@ -41,7 +41,7 @@ variable {A B T E : Scheme.{u}} {u' : A ⟶ E} {u : B ⟶ E}
 /-- Replacing the first leg `u' : A ⟶ E` of a fibre product by an isomorphic morphism
 `u : B ⟶ E`, the isomorphism `D : A ≅ B` being compatible with the two legs. -/
 def pullbackCongrFst (D : A ≅ B) (hD : D.hom ≫ u = u') (v : T ⟶ E) :
-    (pullback u' v : Scheme.{u}) ≅ (pullback u v : Scheme.{u}) where
+    (Limits.pullback u' v : Scheme.{u}) ≅ (Limits.pullback u v : Scheme.{u}) where
   hom := pullback.lift (pullback.fst u' v ≫ D.hom) (pullback.snd u' v) (by
     rw [Category.assoc, hD]; exact pullback.condition)
   inv := pullback.lift (pullback.fst u v ≫ D.inv) (pullback.snd u v) (by
@@ -95,7 +95,7 @@ theorem diagonal_comp_base : pullback.diagonal sX ≫ (pullback.fst sX sX ≫ sX
 /-- The canonical morphism `Y ×_X Z ⟶ Y ×_S Z` from the fibre product over `X` to the fibre
 product over the base. -/
 def fibreProductToExteriorProduct :
-    (pullback a b : Scheme.{u}) ⟶ (pullback (a ≫ sX) (b ≫ sX) : Scheme.{u}) :=
+    (Limits.pullback a b : Scheme.{u}) ⟶ (Limits.pullback (a ≫ sX) (b ≫ sX) : Scheme.{u}) :=
   pullback.map a b (a ≫ sX) (b ≫ sX) (𝟙 Y) (𝟙 Z) sX (by simp) (by simp)
 
 /-- The canonical morphism `Y ×_X Z ⟶ Y ×_S Z` preserves the first projection. -/
@@ -173,9 +173,9 @@ Taking `T` to be a triple product and `r` one of its two projections, the right-
 `(Y ×_X Z) ×_S W`, which is what the proof of Stacks 0FC1 needs: it is the scheme the first
 Gysin pullback of the chain lands on, and the scheme the second one is capped against. -/
 def pullbackDiagonalExteriorTestIso
-    (r : T ⟶ (pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
-    (pullback (pullback.diagonal sX) (r ≫ exteriorToSelfProductMap sX a b) : Scheme.{u}) ≅
-      (pullback (fibreProductToExteriorProduct sX a b) r : Scheme.{u}) :=
+    (r : T ⟶ (Limits.pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
+    (Limits.pullback (pullback.diagonal sX) (r ≫ exteriorToSelfProductMap sX a b) : Scheme.{u}) ≅
+      (Limits.pullback (fibreProductToExteriorProduct sX a b) r : Scheme.{u}) :=
   (pullbackLeftPullbackSndIso (pullback.diagonal sX) (exteriorToSelfProductMap sX a b) r).symm ≪≫
     pullbackCongrFst (pullbackDiagonalMapIdIso a b sX)
       (pullbackDiagonalMapIdIso_hom_comp_fibreProductToExteriorProduct sX a b) r
@@ -184,7 +184,7 @@ def pullbackDiagonalExteriorTestIso
 projection of the pullback of the diagonal. -/
 @[reassoc (attr := simp)]
 theorem pullbackDiagonalExteriorTestIso_hom_snd
-    (r : T ⟶ (pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
+    (r : T ⟶ (Limits.pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
     (pullbackDiagonalExteriorTestIso sX a b r).hom ≫
         pullback.snd (fibreProductToExteriorProduct sX a b) r =
       pullback.snd (pullback.diagonal sX) (r ≫ exteriorToSelfProductMap sX a b) := by
@@ -195,7 +195,7 @@ theorem pullbackDiagonalExteriorTestIso_hom_snd
 test morphism. -/
 @[reassoc]
 theorem pullbackDiagonalExteriorTestIso_hom_fst_comp
-    (r : T ⟶ (pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
+    (r : T ⟶ (Limits.pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
     (pullbackDiagonalExteriorTestIso sX a b r).hom ≫
         (pullback.fst (fibreProductToExteriorProduct sX a b) r ≫
           fibreProductToExteriorProduct sX a b) =
@@ -207,7 +207,7 @@ theorem pullbackDiagonalExteriorTestIso_hom_fst_comp
 morphism of `(Y ×_X Z) ×_{Y ×_S Z} T` to the structure morphism of the pullback of the diagonal. -/
 @[reassoc]
 theorem pullbackDiagonalExteriorTestIso_hom_fst
-    (r : T ⟶ (pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
+    (r : T ⟶ (Limits.pullback (a ≫ sX) (b ≫ sX) : Scheme.{u})) :
     (pullbackDiagonalExteriorTestIso sX a b r).hom ≫
         (pullback.fst (fibreProductToExteriorProduct sX a b) r ≫
           (pullback.fst a b ≫ (a ≫ sX))) =
@@ -229,16 +229,16 @@ source's `Δ₁₂` read as a test morphism of the triple product: capping the d
 of the diagonal of `X` against it is the operation the source writes `Δ₁₂^! ∩ -`, so no triple
 self-product `X ×_S X ×_S X` is needed. -/
 abbrev firstPartialDiagonalTest :
-    (pullback (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX) : Scheme.{u}) ⟶
-      (pullback sX sX : Scheme.{u}) :=
+    (Limits.pullback (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX) : Scheme.{u}) ⟶
+      (Limits.pullback sX sX : Scheme.{u}) :=
   pullback.fst (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX) ≫
     exteriorToSelfProductMap sX a b
 
 /-- The test morphism `Y ×_S (Z ×_S W) ⟶ X ×_S X` remembering the last two factors, the source's
 `Δ₂₃`. -/
 abbrev secondPartialDiagonalTest :
-    (pullback (a ≫ sX) (pullback.fst (b ≫ sX) (g ≫ sX) ≫ (b ≫ sX)) : Scheme.{u}) ⟶
-      (pullback sX sX : Scheme.{u}) :=
+    (Limits.pullback (a ≫ sX) (pullback.fst (b ≫ sX) (g ≫ sX) ≫ (b ≫ sX)) : Scheme.{u}) ⟶
+      (Limits.pullback sX sX : Scheme.{u}) :=
   pullback.snd (a ≫ sX) (pullback.fst (b ≫ sX) (g ≫ sX) ≫ (b ≫ sX)) ≫
     exteriorToSelfProductMap sX b g
 
@@ -246,15 +246,15 @@ abbrev secondPartialDiagonalTest :
 diagonals are then test morphisms of one and the same scheme, which is what lets the two
 composites of the second step of the proof of Stacks 0FC1 be compared. -/
 abbrev secondPartialDiagonalTestLeft :
-    (pullback (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX) : Scheme.{u}) ⟶
-      (pullback sX sX : Scheme.{u}) :=
+    (Limits.pullback (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX) : Scheme.{u}) ⟶
+      (Limits.pullback sX sX : Scheme.{u}) :=
   (tripleProductAssoc (a ≫ sX) (b ≫ sX) (g ≫ sX)).hom ≫ secondPartialDiagonalTest sX a b g
 
 /-- **The substrate identification at `Δ₁₂`.** The pullback of the diagonal of `X` along the
 test morphism `Δ₁₂` of the left-bracketed triple product is `(Y ×_X Z) ×_S W`. -/
 def firstPartialDiagonalPullbackIso :
-    (pullback (pullback.diagonal sX) (firstPartialDiagonalTest sX a b g) : Scheme.{u}) ≅
-      (pullback ((pullback.fst a b ≫ a) ≫ sX) (g ≫ sX) : Scheme.{u}) :=
+    (Limits.pullback (pullback.diagonal sX) (firstPartialDiagonalTest sX a b g) : Scheme.{u}) ≅
+      (Limits.pullback ((pullback.fst a b ≫ a) ≫ sX) (g ≫ sX) : Scheme.{u}) :=
   pullbackDiagonalExteriorTestIso sX a b
       (pullback.fst (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX)) ≪≫
     pullbackRightPullbackFstIso (pullback.fst (a ≫ sX) (b ≫ sX) ≫ (a ≫ sX)) (g ≫ sX)
@@ -265,8 +265,8 @@ def firstPartialDiagonalPullbackIso :
 /-- **The substrate identification at `Δ₂₃`.** The pullback of the diagonal of `X` along the
 test morphism `Δ₂₃` of the right-bracketed triple product is `Y ×_S (Z ×_X W)`. -/
 def secondPartialDiagonalPullbackIso :
-    (pullback (pullback.diagonal sX) (secondPartialDiagonalTest sX a b g) : Scheme.{u}) ≅
-      (pullback (a ≫ sX) ((pullback.fst b g ≫ b) ≫ sX) : Scheme.{u}) :=
+    (Limits.pullback (pullback.diagonal sX) (secondPartialDiagonalTest sX a b g) : Scheme.{u}) ≅
+      (Limits.pullback (a ≫ sX) ((pullback.fst b g ≫ b) ≫ sX) : Scheme.{u}) :=
   pullbackDiagonalExteriorTestIso sX b g
       (pullback.snd (a ≫ sX) (pullback.fst (b ≫ sX) (g ≫ sX) ≫ (b ≫ sX))) ≪≫
     pullbackSymmetry _ _ ≪≫
@@ -337,7 +337,7 @@ theorem secondPartialDiagonalPullbackIso_hom_fst :
 /-- Pulling back the diagonal along `t`, the second projection followed by `t` is a morphism over
 the base. -/
 private theorem pullbackDiagonal_snd_comp_base {T : Scheme.{u}}
-    (t : T ⟶ (pullback sX sX : Scheme.{u})) :
+    (t : T ⟶ (Limits.pullback sX sX : Scheme.{u})) :
     pullback.snd (pullback.diagonal sX) t ≫ t ≫ (pullback.fst sX sX ≫ sX) =
       pullback.fst (pullback.diagonal sX) t ≫ sX := by
   rw [← Category.assoc, ← pullback.condition, Category.assoc, diagonal_comp_base]

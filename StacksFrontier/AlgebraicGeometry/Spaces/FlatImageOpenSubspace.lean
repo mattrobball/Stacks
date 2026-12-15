@@ -50,9 +50,10 @@ Stacks 0GFW).
 * [Stacks Project, Tag 0GFX](https://stacks.math.columbia.edu/tag/0GFX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -70,10 +71,11 @@ theorem CategoryTheory.MorphismProperty.pullback_snd_comp_of_mono {C : Type*} [C
   exact P.pullback_snd l a hl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section FlatImage
 
@@ -189,7 +191,7 @@ theorem surjectiveFlatLfp_pullback_snd_of_fac {X Y T : AlgebraicSpaces B S hS} (
     (t : T ⟶ Y) (a : T ⟶ flatImage B S hS g hflat hlfp)
     (ha : a ≫ flatImageι B S hS g hflat hlfp = t) :
     surjectiveFlatLfp B S hS (pullback.snd g t) :=
-  MorphismProperty.pullback_snd_comp_of_mono (surjectiveFlatLfp B S hS)
+  CategoryTheory.MorphismProperty.pullback_snd_comp_of_mono (surjectiveFlatLfp B S hS)
     (flatImageLift B S hS g hflat hlfp) (flatImageι B S hS g hflat hlfp) a
     (flatImageLift_ι B S hS g hflat hlfp) ha
     ⟨isSurjective_flatImageLift B S hS g hflat hlfp, isFlat_flatImageLift B S hS g hflat hlfp,
@@ -216,3 +218,4 @@ theorem isEtaleCovering_flatImageι {I : Type v} {Y : I → AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

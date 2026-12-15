@@ -41,13 +41,15 @@ lies over `y`.
 * [Stacks Project, Tag 05LW](https://stacks.math.columbia.edu/tag/05LW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace ConnectedAlongSection
 
@@ -73,16 +75,16 @@ reduced, the locus `X⁰` is a neighbourhood of the connected component of the f
 meeting the section. -/
 theorem locus_mem_nhdsSet_fiberComponent_of_fiber
     (H : GeometricallyIrreducibleAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    (hfp : FinitePresentation D.f) [Flat D.f] (y : D.Y)
-    (hgr : GeometricallyReduced (D.f.fiberToSpecResidueField y)) :
+    (hfp : FinitePresentation D.f) [AlgebraicGeometry.Flat D.f] (y : D.Y)
+    (hgr : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField y)) :
     D.locus ∈ 𝓝ˢ (D.f.fiberι y '' D.fiberComponent y) := by
-  have : LocallyOfFinitePresentation D.f := hfp.1
-  have : QuasiCompact D.f := hfp.2.1
-  have : QuasiSeparated D.f := hfp.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation D.f := hfp.1
+  have : AlgebraicGeometry.QuasiCompact D.f := hfp.2.1
+  have : AlgebraicGeometry.QuasiSeparated D.f := hfp.2.2
   refine locus_mem_nhdsSet_fiberComponent_of_specializes_fiber D y
     (isLocallyConstructible_locus_of_geometricallyIrreducible H D) ?_
   intro x hx hfx x' hspec
-  have hgrx : GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x)) := by
+  have hgrx : AlgebraicGeometry.GeometricallyReduced (D.f.fiberToSpecResidueField (D.f x)) := by
     rw [hfx]
     exact hgr
   exact mem_locus_of_specializes_of_fiber D hfp hgrx hx hspec
@@ -92,3 +94,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -29,7 +29,7 @@ determined by the image of the generator, a section of `M` over `V`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite ExtensionByZeroModules
+open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite _root_.Stacks.ExtensionByZeroModules
 
 universe u
 

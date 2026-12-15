@@ -91,9 +91,10 @@ carry; nothing new is assumed, and no hypothesis is an implication of this lemma
 * [Stacks Project, Tag 0GD6](https://stacks.math.columbia.edu/tag/0GD6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -161,8 +162,9 @@ theorem exists_idealOfDefinition_mul_eq_bot {A : Type u} [CommRing A] [Topologic
 end Rig
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GD6, condition (3).** For every affine formal algebraic space `V`, every
 representable étale `V ⟶ Y` and every fibre product of `f` along it, the induced morphism of
@@ -280,3 +282,4 @@ theorem isRigSmooth_and_isRigSurjective_tfae_of_isClosedImmersion {X Y : FppfShe
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

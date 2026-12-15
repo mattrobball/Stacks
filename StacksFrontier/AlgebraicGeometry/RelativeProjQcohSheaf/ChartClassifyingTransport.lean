@@ -92,7 +92,7 @@ shape every caller can discharge by `cast`/`HEq.rfl` at the instance it already 
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal
 open Stacks.AlgebraicGeometry.ProjChartFromRatios
@@ -110,7 +110,7 @@ two sides is a separate argument — the carrier, the ring, the `CommRing` and `
 the grading, and, explicitly, the `GradedRing` instance. The hypotheses compare the first five;
 the `AddSubgroupClass` instances need no hypothesis, being proofs of a proposition, and the
 `GradedRing` instances need none either, by `AlgebraicGeometry.Proj.gradedRing_eq`. -/
-theorem congr_of_grading {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.congr_of_grading {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
     [cr₁ : CommRing R₁] [cr₂ : CommRing R₂] [sl₁ : SetLike σ₁ R₁] [sl₂ : SetLike σ₂ R₂]
     [asc₁ : AddSubgroupClass σ₁ R₁] [asc₂ : AddSubgroupClass σ₂ R₂]
     (𝒜 : ℕ → σ₁) (ℬ : ℕ → σ₂) (i : GradedRing 𝒜) (j : GradedRing ℬ)
@@ -122,14 +122,14 @@ theorem congr_of_grading {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
   obtain rfl := eq_of_heq hcr
   obtain rfl := eq_of_heq hsl
   obtain rfl := eq_of_heq h𝒜
-  obtain rfl := gradedRing_eq i j
+  obtain rfl := Stacks.AlgebraicGeometry.Proj.gradedRing_eq i j
   rfl
 
 /-- **The congruence for `AlgebraicGeometry.Proj` along an equality of indices**, for a family of
 graded rings indexed by a type: the projective spectra at two equal indices are the same scheme.
 This is the half of an identification where nothing has to be unfolded and `subst` does all the
 work. -/
-theorem congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
     [∀ a, CommRing (R a)] [∀ a, SetLike (σ a) (R a)] [∀ a, AddSubgroupClass (σ a) (R a)]
     (𝒜 : ∀ a, ℕ → σ a) [∀ a, GradedRing (𝒜 a)] {a b : ι} (h : a = b) :
     AlgebraicGeometry.Proj (𝒜 a) = AlgebraicGeometry.Proj (𝒜 b) := by
@@ -138,29 +138,29 @@ theorem congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
 /-- **The degree-`d` opens of two identified gradings are heterogeneously equal**, as opens of the
 two projective spectra. The hypotheses are those of
 `AlgebraicGeometry.Proj.congr_of_grading`. -/
-theorem degreeOpen_heq_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.degreeOpen_heq_congr {σ₁ σ₂ : Type v} {R₁ R₂ : Type u}
     [cr₁ : CommRing R₁] [cr₂ : CommRing R₂] [sl₁ : SetLike σ₁ R₁] [sl₂ : SetLike σ₂ R₂]
     [asc₁ : AddSubgroupClass σ₁ R₁] [asc₂ : AddSubgroupClass σ₂ R₂]
     (𝒜 : ℕ → σ₁) (ℬ : ℕ → σ₂) (i : GradedRing 𝒜) (j : GradedRing ℬ)
     (hR : R₁ = R₂) (hσ : σ₁ = σ₂) (hcr : HEq cr₁ cr₂) (hsl : HEq sl₁ sl₂) (h𝒜 : HEq 𝒜 ℬ)
     (d : ℕ) :
-    HEq (@AlgebraicGeometry.Proj.degreeOpen σ₁ R₁ cr₁ sl₁ asc₁ 𝒜 i d)
-      (@AlgebraicGeometry.Proj.degreeOpen σ₂ R₂ cr₂ sl₂ asc₂ ℬ j d) := by
+    HEq (@Stacks.AlgebraicGeometry.Proj.degreeOpen σ₁ R₁ cr₁ sl₁ asc₁ 𝒜 i d)
+      (@Stacks.AlgebraicGeometry.Proj.degreeOpen σ₂ R₂ cr₂ sl₂ asc₂ ℬ j d) := by
   subst hR
   subst hσ
   obtain rfl := eq_of_heq hcr
   obtain rfl := eq_of_heq hsl
   obtain rfl := eq_of_heq h𝒜
-  obtain rfl := gradedRing_eq i j
+  obtain rfl := Stacks.AlgebraicGeometry.Proj.gradedRing_eq i j
   rfl
 
 /-- **The degree-`d` opens at two equal indices of a family of graded rings are heterogeneously
 equal**, as opens of the two projective spectra. -/
-theorem degreeOpen_heq_congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
+theorem _root_.Stacks.AlgebraicGeometry.Proj.degreeOpen_heq_congr_index {ι : Type*} {σ : ι → Type v} {R : ι → Type u}
     [∀ a, CommRing (R a)] [∀ a, SetLike (σ a) (R a)] [∀ a, AddSubgroupClass (σ a) (R a)]
     (𝒜 : ∀ a, ℕ → σ a) [∀ a, GradedRing (𝒜 a)] {a b : ι} (h : a = b) (d : ℕ) :
-    HEq (AlgebraicGeometry.Proj.degreeOpen (𝒜 a) d)
-      (AlgebraicGeometry.Proj.degreeOpen (𝒜 b) d) := by
+    HEq (Stacks.AlgebraicGeometry.Proj.degreeOpen (𝒜 a) d)
+      (Stacks.AlgebraicGeometry.Proj.degreeOpen (𝒜 b) d) := by
   subst h; rfl
 
 end AlgebraicGeometry.Proj
@@ -422,13 +422,13 @@ This is the input of `Fd.chartEquiv`, and so the source of the chart-wise morphi
 through `V`, as `Fd.baseChangeDownQ` is: that is what makes two different affine opens `Z ≤ U` of
 the base produce classes of one quadruple without either being a restriction of the other. -/
 def Fd.chartClass (V : S.Opens) {k : ℤ} {T : Scheme.{u}} (gV : T ⟶ V.toScheme)
-    (q : Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
+    (q : _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
     Fd (situationAlgebra (A.restrict V.ι)) k T :=
   Fd.pullbackRestrictEquiv A V.ι k T (Fd.baseChangeDownQ V.ι (situationAlgebra A) k gV q)
 
 /-- The morphism to the base recorded by a chart-wise class is the chosen factorization. -/
 @[simp] theorem Fd.chartClass_fst (V : S.Opens) {k : ℤ} {T : Scheme.{u}} (gV : T ⟶ V.toScheme)
-    (q : Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
+    (q : _root_.Quotient (Quadruple.setoid (gV ≫ V.ι) (situationAlgebra A) k)) :
     (Fd.chartClass A V gV q).1 = gV := rfl
 
 /-- **The chart-wise class of the class of a quadruple is the class of its chart-wise quadruple**:

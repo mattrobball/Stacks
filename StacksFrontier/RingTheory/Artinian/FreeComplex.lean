@@ -498,7 +498,7 @@ trivial complexes.** Let `R` be an Artinian local ring and let
 isomorphic to the direct sum of `c_j` copies, for each `0 ≤ j ≤ e + 1`, of the trivial complex
 with the identity map of `R` in degrees `j` and `j - 1`. -/
 @[stacks 00MU]
-public theorem LinearMap.exists_trivialDecomposition_of_injective_of_exact
+public theorem _root_.Stacks.LinearMap.exists_trivialDecomposition_of_injective_of_exact
     {R : Type*} [CommRing R] [IsArtinianRing R] [IsLocalRing R] (e : ℕ) (n : ℕ → ℕ)
     (φ : ∀ i, (Fin (n (i + 1)) → R) →ₗ[R] (Fin (n i) → R))
     (hφ : ∀ k < e, φ k ∘ₗ φ (k + 1) = 0)

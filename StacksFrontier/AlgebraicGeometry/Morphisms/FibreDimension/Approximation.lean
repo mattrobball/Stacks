@@ -54,21 +54,23 @@ of schemes is its spectrum. Tag 05F4 is applied through
 * [Stacks Project, Tag 05F9](https://stacks.math.columbia.edu/tag/05F9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The locus where the dimension of the fibre is at most a natural number is locally
 constructible for a morphism of finite presentation: it is the union of the level sets at `⊥`
 and at the naturals at most `d`, finitely many of the level sets of Tag 05F9. -/
 @[sga "3 VIB 4.1" "(ii)"]
-private lemma isLocallyConstructible_setOf_fiberDimension_le {X Y : Scheme.{u}} (f : X ⟶ Y)
+private lemma isLocallyConstructible_setOf_fiberDimension_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (hf : FinitePresentation f) (d : ℕ) :
-    IsLocallyConstructible {y : Y | f.fiberDimension y ≤ (d : WithBot ℕ∞)} := by
+    IsLocallyConstructible {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (d : WithBot ℕ∞)} := by
   classical
   let L : Finset (WithBot ℕ∞) :=
     insert ⊥ ((Finset.range (d + 1)).image fun k ↦ ((k : ℕ) : WithBot ℕ∞))
@@ -88,10 +90,10 @@ private lemma isLocallyConstructible_setOf_fiberDimension_le {X Y : Scheme.{u}} 
       · exact bot_le
       · obtain ⟨m, hm, rfl⟩ := Finset.mem_image.mp hv
         exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
-  have heq : {y : Y | f.fiberDimension y ≤ (d : WithBot ℕ∞)} =
-      ⋃ v ∈ (L : Set (WithBot ℕ∞)), {y : Y | f.fiberDimension y = v} := by
+  have heq : {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) ≤ (d : WithBot ℕ∞)} =
+      ⋃ v ∈ (L : Set (WithBot ℕ∞)), {y : Y | (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = v} := by
     ext y
-    simpa using hmem (f.fiberDimension y)
+    simpa using hmem ((AlgebraicGeometry.Scheme.Hom.fiberDimension f y))
   rw [heq]
   exact IsLocallyConstructible.biUnion L.finite_toSet
     fun v _ ↦ isLocallyConstructible_fiberDimension_eq f hf v
@@ -131,57 +133,57 @@ private noncomputable def finiteTypeBaseCoconeIsColimit {R : Type u} [CommRing R
 `R₀` through the spectrum of the ring itself. -/
 private lemma finiteTypeBaseCone_π_comp {R : Type u} [CommRing R] (R₀ : Subring R)
     (i : Algebra.FiniteTypeSystem.Index R₀) :
-    (Scheme.Spec.mapCone (finiteTypeBaseCocone R₀).op).π.app (op i) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i))) =
-      Spec.map (CommRingCat.ofHom R₀.subtype) := by
-  change Scheme.Spec.map _ ≫ Scheme.Spec.map _ = Scheme.Spec.map _
-  rw [← Scheme.Spec.map_comp]
+    (AlgebraicGeometry.Scheme.Spec.mapCone (finiteTypeBaseCocone R₀).op).π.app (op i) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom R₀.subtype) := by
+  change AlgebraicGeometry.Scheme.Spec.map _ ≫ AlgebraicGeometry.Scheme.Spec.map _ = AlgebraicGeometry.Scheme.Spec.map _
+  rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
   congr 1
 
 /-- The spectra of the finite-type subalgebras of a ring map compatibly to the spectrum of the
 fixed subring `R₀`. -/
 private lemma finiteTypeBaseDiagram_map_comp {R : Type u} [CommRing R] (R₀ : Subring R)
     {i j : Algebra.FiniteTypeSystem.Index R₀} (h : i ≤ j) :
-    Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ j))) =
-      ((finiteTypeBaseDiagram R₀).op ⋙ Scheme.Spec).map (homOfLE h).op ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i))) := by
-  change Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ j))) =
+      ((finiteTypeBaseDiagram R₀).op ⋙ AlgebraicGeometry.Scheme.Spec).map (homOfLE h).op ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i))) := by
+  change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
       (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ j))).op =
-    Scheme.Spec.map (CommRingCat.ofHom (Algebra.FiniteTypeSystem.baseMap R₀ h).toRingHom).op ≫
-      Scheme.Spec.map (CommRingCat.ofHom
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (Algebra.FiniteTypeSystem.baseMap R₀ h).toRingHom).op ≫
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
         (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i))).op
-  rw [← Scheme.Spec.map_comp]
+  rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
   congr 1
 
 /-- A locally constructible subset of `Spec R₀` containing the image of `Spec R` already contains
 the image of the spectrum of some finite-type subalgebra of `R` containing `R₀`. -/
 private lemma exists_range_subset_of_isLocallyConstructible {R : Type u} [CommRing R]
-    (R₀ : Subring R) [Algebra.FiniteType ℤ R₀] {E : Set (Spec (.of R₀))}
+    (R₀ : Subring R) [Algebra.FiniteType ℤ R₀] {E : Set (AlgebraicGeometry.Spec (.of R₀))}
     (hE : IsLocallyConstructible E)
-    (hR : Set.range (Spec.map (CommRingCat.ofHom R₀.subtype)).base ⊆ E) :
+    (hR : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom R₀.subtype)).base ⊆ E) :
     ∃ i : Algebra.FiniteTypeSystem.Index R₀, Set.range
-      (Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))).base ⊆
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))).base ⊆
         E := by
   classical
   let I := Algebra.FiniteTypeSystem.Index R₀
-  let F : Iᵒᵖ ⥤ Scheme.{u} := (finiteTypeBaseDiagram R₀).op ⋙ Scheme.Spec
+  let F : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (finiteTypeBaseDiagram R₀).op ⋙ AlgebraicGeometry.Scheme.Spec
   let iBase : I := Classical.choice inferInstance
   let D : DescentSituation.{u, u} I :=
     { system := F
       transition_affine := by intro i j h; dsimp [F]; infer_instance
       quasiCompact := by intro i; dsimp [F]; infer_instance
       quasiSeparated := by intro i; dsimp [F]; infer_instance
-      limitCone := Scheme.Spec.mapCone (finiteTypeBaseCocone R₀).op
+      limitCone := AlgebraicGeometry.Scheme.Spec.mapCone (finiteTypeBaseCocone R₀).op
       isLimit := isLimitOfPreserves _ (finiteTypeBaseCoconeIsColimit R₀).op
       base := iBase }
-  let g : ∀ i : I, Spec (.of (Algebra.FiniteTypeSystem.Base R₀ i)) ⟶ Spec (.of R₀) := fun i ↦
-    Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))
+  let g : ∀ i : I, AlgebraicGeometry.Spec (.of (Algebra.FiniteTypeSystem.Base R₀ i)) ⟶ AlgebraicGeometry.Spec (.of R₀) := fun i ↦
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))
   have hlim : Set.range (D.limitCone.π.app (op iBase)).base ⊆ g iBase ⁻¹' E := by
     rintro _ ⟨x, rfl⟩
-    have h := congrArg (fun q : Spec (.of R) ⟶ Spec (.of R₀) ↦ q x)
+    have h := congrArg (fun q : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of R₀) ↦ q x)
       (finiteTypeBaseCone_π_comp R₀ iBase)
     change g iBase ((D.limitCone.π.app (op iBase)) x) =
-      (Spec.map (CommRingCat.ofHom R₀.subtype)) x at h
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom R₀.subtype)) x at h
     change g iBase ((D.limitCone.π.app (op iBase)) x) ∈ E
     rw [h]
     exact hR ⟨x, rfl⟩
@@ -194,7 +196,7 @@ private lemma exists_range_subset_of_isLocallyConstructible {R : Type u} [CommRi
     finiteTypeBaseDiagram_map_comp R₀ hBase
   have hpoint : g i z = g iBase (D.system.map (homOfLE hBase).op z) := by
     rw [hgi]
-    exact Scheme.Hom.comp_apply _ _ z
+    exact AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z
   change g i z ∈ E
   rw [hpoint]
   exact hRange ⟨z, rfl⟩
@@ -202,45 +204,45 @@ private lemma exists_range_subset_of_isLocallyConstructible {R : Type u} [CommRi
 /-- The spectrum of the structure map of a finite-type algebra is locally of finite type. -/
 private lemma locallyOfFiniteType_spec_algebraMap {R A : Type u} [CommRing R] [CommRing A]
     [Algebra R A] (h : Algebra.FiniteType R A) :
-    LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-  (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr
+    AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+  (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr
     (RingHom.finiteType_algebraMap.mpr h)
 
 /-- A pushout of rings onto `f.appTop` exhibits a morphism of affine schemes `f` as the base
 change of the corresponding morphism of spectra. -/
-private lemma isPullback_isoSpec_hom_comp_of_isPushout_appTop {X S : Scheme.{u}} [IsAffine X]
-    [IsAffine S] (f : X ⟶ S) {R R' : CommRingCat.{u}} {φ : R ⟶ R'} {ψ : R ⟶ Γ(S, ⊤)}
+private lemma isPullback_isoSpec_hom_comp_of_isPushout_appTop {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) {R R' : CommRingCat.{u}} {φ : R ⟶ R'} {ψ : R ⟶ Γ(S, ⊤)}
     {χ : R' ⟶ Γ(X, ⊤)} (h : IsPushout φ ψ χ f.appTop) :
-    IsPullback (X.isoSpec.hom ≫ Spec.map χ) f (Spec.map φ) (S.isoSpec.hom ≫ Spec.map ψ) :=
-  (isPullback_SpecMap_of_isPushout φ ψ χ f.appTop h).of_iso X.isoSpec.symm (Iso.refl _)
-    S.isoSpec.symm (Iso.refl _) (by simp) (Scheme.isoSpec_inv_naturality f) (by simp) (by simp)
+    IsPullback (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map χ) f (AlgebraicGeometry.Spec.map φ) (S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ψ) :=
+  (AlgebraicGeometry.isPullback_SpecMap_of_isPushout φ ψ χ f.appTop h).of_iso X.isoSpec.symm (Iso.refl _)
+    S.isoSpec.symm (Iso.refl _) (by simp) (AlgebraicGeometry.Scheme.isoSpec_inv_naturality f) (by simp) (by simp)
 
 /-- Base changing `Spec B₀ ⟶ Spec R₀` to the spectrum of a finite-type subalgebra `R_λ` of
 `Γ(S, ⊤)` containing `R₀` gives an affine finite-type model of `f` as soon as the square of rings
 is a pushout onto `f.appTop`, and its fibres are those of `Spec B₀ ⟶ Spec R₀` over `Spec R_λ`. -/
-private lemma exists_finiteTypeAffineModel_forall_fiberDimension_of_isPushout {X S : Scheme.{u}}
-    [IsAffine X] [IsAffine S] (f : X ⟶ S) {R₀ : Subring Γ(S, ⊤)} {B₀ : Type u} [CommRing B₀]
+private lemma exists_finiteTypeAffineModel_forall_fiberDimension_of_isPushout {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) {R₀ : Subring Γ(S, ⊤)} {B₀ : Type u} [CommRing B₀]
     [Algebra R₀ B₀] [Algebra.FiniteType R₀ B₀] (P : WithBot ℕ∞ → Prop)
     {i : Algebra.FiniteTypeSystem.Index R₀}
-    (hRange : Set.range (Spec.map (CommRingCat.ofHom
+    (hRange : Set.range (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))).base ⊆
-        {y | P ((Spec.map (CommRingCat.ofHom (algebraMap R₀ B₀))).fiberDimension y)})
+        {y | P ((AlgebraicGeometry.Scheme.Hom.fiberDimension (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ B₀))) y))})
     {χ : CommRingCat.of (Algebra.FiniteTypeSystem.Ring R₀ B₀ i) ⟶ Γ(X, ⊤)}
     (h : IsPushout (CommRingCat.ofHom (algebraMap (Algebra.FiniteTypeSystem.Base R₀ i)
       (Algebra.FiniteTypeSystem.Ring R₀ B₀ i)))
       (CommRingCat.ofHom (Algebra.FiniteTypeSystem.baseToRing R₀ i).toRingHom) χ f.appTop) :
-    ∃ m : FiniteTypeAffineModel ⊤ f, ∀ s₀ : m.S₀, P (m.f₀.fiberDimension s₀) := by
-  let Si : Scheme.{u} := Spec (.of (Algebra.FiniteTypeSystem.Base R₀ i))
-  let fi : Spec (.of (Algebra.FiniteTypeSystem.Ring R₀ B₀ i)) ⟶ Si := Spec.map
+    ∃ m : FiniteTypeAffineModel ⊤ f, ∀ s₀ : m.S₀, P ((AlgebraicGeometry.Scheme.Hom.fiberDimension m.f₀ s₀)) := by
+  let Si : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of (Algebra.FiniteTypeSystem.Base R₀ i))
+  let fi : AlgebraicGeometry.Spec (.of (Algebra.FiniteTypeSystem.Ring R₀ B₀ i)) ⟶ Si := AlgebraicGeometry.Spec.map
     (CommRingCat.ofHom (algebraMap (Algebra.FiniteTypeSystem.Base R₀ i)
       (Algebra.FiniteTypeSystem.Ring R₀ B₀ i)))
   -- Base change the model to the stage `i`.
   have := locallyOfFiniteType_spec_algebraMap (R := R₀) (A := B₀) inferInstance
   have hStagePB : IsPullback
-      (Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom))
-      fi (Spec.map (CommRingCat.ofHom (algebraMap R₀ B₀))) (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom))
+      fi (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ B₀))) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))) := by
-    simpa only [fi] using isPullback_SpecMap_of_isPushout
+    simpa only [fi] using AlgebraicGeometry.isPullback_SpecMap_of_isPushout
       (CommRingCat.ofHom (algebraMap R₀ B₀))
       (CommRingCat.ofHom (algebraMap R₀ (Algebra.FiniteTypeSystem.Base R₀ i)))
       (CommRingCat.ofHom (S := Algebra.FiniteTypeSystem.Ring R₀ B₀ i)
@@ -248,12 +250,12 @@ private lemma exists_finiteTypeAffineModel_forall_fiberDimension_of_isPushout {X
       (CommRingCat.ofHom (S := Algebra.FiniteTypeSystem.Ring R₀ B₀ i)
         Algebra.TensorProduct.includeLeftRingHom)
       (CommRingCat.isPushout_tensorProduct R₀ (Algebra.FiniteTypeSystem.Base R₀ i) B₀).flip
-  have hfiDim : ∀ z : Si, P (fi.fiberDimension z) := fun z ↦ by
+  have hfiDim : ∀ z : Si, P ((AlgebraicGeometry.Scheme.Hom.fiberDimension fi z)) := fun z ↦ by
     rw [congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback hStagePB) z, Function.comp_apply]
     exact hRange ⟨z, rfl⟩
   -- Assemble the model.
-  exact ⟨{ X₀ := _, S₀ := Si, f₀ := fi, toSource := X.isoSpec.hom ≫ Spec.map χ
-           toBase := S.isoSpec.hom ≫ Spec.map
+  exact ⟨{ X₀ := _, S₀ := Si, f₀ := fi, toSource := X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map χ
+           toBase := S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map
              (CommRingCat.ofHom (Algebra.FiniteTypeSystem.baseToRing R₀ i).toRingHom)
            isPullback := isPullback_isoSpec_hom_comp_of_isPushout_appTop f h
            source_affine := inferInstance, base_affine := inferInstance
@@ -267,45 +269,45 @@ private lemma exists_finiteTypeAffineModel_forall_fiberDimension_of_isPushout {X
 the fibres whose locus is locally constructible for every morphism of finite presentation passes
 from a morphism of affine schemes of finite presentation to an affine finite-type model of it. -/
 @[ega "IV 8.9.1" "(i), special case"]
-private theorem exists_finiteTypeAffineModel_forall_fiberDimension {X S : Scheme.{u}}
-    [IsAffine X] [IsAffine S] (f : X ⟶ S) (hf : FinitePresentation f) (P : WithBot ℕ∞ → Prop)
-    (hP : ∀ {X' Y' : Scheme.{u}} (g : X' ⟶ Y'), FinitePresentation g →
-      IsLocallyConstructible {y : Y' | P (g.fiberDimension y)})
-    (hd : ∀ s : S, P (f.fiberDimension s)) :
-    ∃ m : FiniteTypeAffineModel ⊤ f, ∀ s₀ : m.S₀, P (m.f₀.fiberDimension s₀) := by
+private theorem exists_finiteTypeAffineModel_forall_fiberDimension {X S : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) (hf : FinitePresentation f) (P : WithBot ℕ∞ → Prop)
+    (hP : ∀ {X' Y' : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ Y'), FinitePresentation g →
+      IsLocallyConstructible {y : Y' | P ((AlgebraicGeometry.Scheme.Hom.fiberDimension g y))})
+    (hd : ∀ s : S, P ((AlgebraicGeometry.Scheme.Hom.fiberDimension f s))) :
+    ∃ m : FiniteTypeAffineModel ⊤ f, ∀ s₀ : m.S₀, P ((AlgebraicGeometry.Scheme.Hom.fiberDimension m.f₀ s₀)) := by
   classical
   let A := Γ(S, ⊤)
   let B := Γ(X, ⊤)
-  have : LocallyOfFinitePresentation f := hf.1
-  have : QuasiCompact f := hf.2.1
-  have : QuasiSeparated f := hf.2.2
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have : AlgebraicGeometry.QuasiCompact f := hf.2.1
+  have : AlgebraicGeometry.QuasiSeparated f := hf.2.2
   let : Algebra A B := f.appTop.hom.toAlgebra
   have : Algebra.FinitePresentation A B := f.finitePresentation_appTop
   obtain ⟨A₀, B₀, M₀, _, _, _, _, _, _, _, _, φ, hA₀, hB₀, _, hpush, _⟩ :=
     Algebra.exists_subring_finiteType_int_isPushout_isBaseChange (R := A) (S := B) B
-  let S₀ : Scheme.{u} := Spec (.of A₀)
-  let f₀ : Spec (.of B₀) ⟶ S₀ := Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
-  let toBase₀ : S ⟶ S₀ := S.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom A₀.subtype)
-  have : LocallyOfFiniteType f₀ := locallyOfFiniteType_spec_algebraMap hB₀
+  let S₀ : AlgebraicGeometry.Scheme.{u} := AlgebraicGeometry.Spec (.of A₀)
+  let f₀ : AlgebraicGeometry.Spec (.of B₀) ⟶ S₀ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ B₀))
+  let toBase₀ : S ⟶ S₀ := S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom A₀.subtype)
+  have : AlgebraicGeometry.LocallyOfFiniteType f₀ := locallyOfFiniteType_spec_algebraMap hB₀
   have hp₀ : IsPullback
-      (X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap B₀ B))) f f₀ toBase₀ := by
+      (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B₀ B))) f f₀ toBase₀ := by
     have hsring' : IsPushout (CommRingCat.ofHom (algebraMap A₀ B₀))
         (CommRingCat.ofHom A₀.subtype) (CommRingCat.ofHom (algebraMap B₀ B)) f.appTop := by
       convert CommRingCat.isPushout_iff_isPushout.mpr hpush.symm using 1 <;> ext <;> rfl
     exact isPullback_isoSpec_hom_comp_of_isPushout_appTop f hsring'
-  have hdim₀ : ∀ y : S, f.fiberDimension y = f₀.fiberDimension (toBase₀ y) :=
+  have hdim₀ : ∀ y : S, (AlgebraicGeometry.Scheme.Hom.fiberDimension f y) = (AlgebraicGeometry.Scheme.Hom.fiberDimension f₀ (toBase₀ y)) :=
     congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback hp₀)
   have : IsNoetherianRing A₀ := Algebra.FiniteType.isNoetherianRing ℤ A₀
   -- The directed system of the finite-type subalgebras of `A` over `A₀`.
   obtain ⟨i, hRange⟩ := exists_range_subset_of_isLocallyConstructible A₀
-    (E := {y | P (f₀.fiberDimension y)}) (hP f₀ (finitePresentation_of_finiteType f₀)) (by
+    (E := {y | P ((AlgebraicGeometry.Scheme.Hom.fiberDimension f₀ y))}) (hP f₀ (finitePresentation_of_finiteType f₀)) (by
       rintro _ ⟨x, rfl⟩
       have hcancel : S.isoSpec.hom (S.isoSpec.inv x) = x :=
-        (Scheme.homeoOfIso S.isoSpec).apply_symm_apply x
-      have hx : Spec.map (CommRingCat.ofHom A₀.subtype) x = toBase₀ (S.isoSpec.inv x) := by
-        change _ = (S.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom A₀.subtype)) (S.isoSpec.inv x)
-        rw [Scheme.Hom.comp_apply, hcancel]
-      change P (f₀.fiberDimension (Spec.map (CommRingCat.ofHom A₀.subtype) x))
+        (AlgebraicGeometry.Scheme.homeoOfIso S.isoSpec).apply_symm_apply x
+      have hx : AlgebraicGeometry.Spec.map (CommRingCat.ofHom A₀.subtype) x = toBase₀ (S.isoSpec.inv x) := by
+        change _ = (S.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom A₀.subtype)) (S.isoSpec.inv x)
+        rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hcancel]
+      change P ((AlgebraicGeometry.Scheme.Hom.fiberDimension f₀ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom A₀.subtype) x)))
       rw [hx, ← hdim₀]
       exact hd _)
   have : Algebra.IsPushout A₀ A B₀ B := hpush
@@ -324,11 +326,11 @@ private theorem exists_finiteTypeAffineModel_forall_fiberDimension {X S : Scheme
 /-- **Stacks Project, Tag 05FJ.** An affine morphism of finite presentation all of whose fibres
 have dimension `d` admits an affine finite-type model all of whose fibres have dimension `d`. -/
 @[stacks 05FJ]
-public theorem exists_finiteTypeAffineModel_fiberDimension_eq {X S : Scheme.{u}} [IsAffine X]
-    [IsAffine S] (f : X ⟶ S) (hf : FinitePresentation f) (d : ℕ)
-    (hd : ∀ s : S, f.fiberDimension s = (d : WithBot ℕ∞)) :
+public theorem exists_finiteTypeAffineModel_fiberDimension_eq {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) (hf : FinitePresentation f) (d : ℕ)
+    (hd : ∀ s : S, (AlgebraicGeometry.Scheme.Hom.fiberDimension f s) = (d : WithBot ℕ∞)) :
     ∃ m : FiniteTypeAffineModel ⊤ f,
-      ∀ s₀ : m.S₀, m.f₀.fiberDimension s₀ = (d : WithBot ℕ∞) :=
+      ∀ s₀ : m.S₀, (AlgebraicGeometry.Scheme.Hom.fiberDimension m.f₀ s₀) = (d : WithBot ℕ∞) :=
   exists_finiteTypeAffineModel_forall_fiberDimension f hf (· = (d : WithBot ℕ∞))
     (fun g hg ↦ isLocallyConstructible_fiberDimension_eq g hg (d : WithBot ℕ∞)) hd
 
@@ -336,14 +338,15 @@ public theorem exists_finiteTypeAffineModel_fiberDimension_eq {X S : Scheme.{u}}
 admits an affine finite-type model with the same bound. Unlike
 `AlgebraicGeometry.exists_finiteTypeAffineModel_fiberDimension_eq` this covers morphisms with
 empty fibres, whose dimension is `⊥`. -/
-public theorem exists_finiteTypeAffineModel_fiberDimension_le {X S : Scheme.{u}} [IsAffine X]
-    [IsAffine S] (f : X ⟶ S) (hf : FinitePresentation f) (d : ℕ)
-    (hd : ∀ s : S, f.fiberDimension s ≤ (d : WithBot ℕ∞)) :
+public theorem exists_finiteTypeAffineModel_fiberDimension_le {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    [AlgebraicGeometry.IsAffine S] (f : X ⟶ S) (hf : FinitePresentation f) (d : ℕ)
+    (hd : ∀ s : S, (AlgebraicGeometry.Scheme.Hom.fiberDimension f s) ≤ (d : WithBot ℕ∞)) :
     ∃ m : FiniteTypeAffineModel ⊤ f,
-      ∀ s₀ : m.S₀, m.f₀.fiberDimension s₀ ≤ (d : WithBot ℕ∞) :=
+      ∀ s₀ : m.S₀, (AlgebraicGeometry.Scheme.Hom.fiberDimension m.f₀ s₀) ≤ (d : WithBot ℕ∞) :=
   exists_finiteTypeAffineModel_forall_fiberDimension f hf (· ≤ (d : WithBot ℕ∞))
     (fun g hg ↦ isLocallyConstructible_setOf_fiberDimension_le g hg d) hd
 
 end AlgebraicGeometry
 
 end
+end Stacks

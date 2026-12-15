@@ -149,7 +149,7 @@ theorem componentDegree_unit_eq_zero (k : Type u) [Field k] {X : Scheme.{u}}
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property (SheafOfModules.unit X.ringCatSheaf)) :
     componentDegree k D g hg hdim (SheafOfModules.unit X.ringCatSheaf) hL = 0 :=
-  @invertibleCurveDegree_eq_zero_of_iso_unit k _ _ g hg hdim _
+  @AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_iso_unit k _ _ g hg hdim _
     (isInvertible_restrict D _ hL) (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso D.subschemeι)
 
 /-! ### The degree of `𝒪_X(E)` on an integral curve `D` -/
@@ -171,11 +171,11 @@ private theorem subsingleton_unit_sections_of_isEmpty (Y : Scheme.{u}) [IsEmpty 
   (inferInstance : Subsingleton Γ(Y, ⊤))
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (D E : X.IdealSheafData)
-  [IsIntegral D.subscheme] [Stacks.Divisors.IsEffectiveCartierDivisor E]
+  [AlgebraicGeometry.IsIntegral D.subscheme] [Stacks.Divisors.IsEffectiveCartierDivisor E]
   (g : D.subscheme ⟶ Spec (.of k)) (hg : IsProper g)
   (hdim : topologicalKrullDim D.subscheme ≤ 1)
 
-omit [IsIntegral D.subscheme] in
+omit [AlgebraicGeometry.IsIntegral D.subscheme] in
 /-- The zero scheme of the restriction to `D` of the canonical section `1_E` of `𝒪_X(E)` is the
 scheme-theoretic intersection `E ∩ D`, read on `D`; its points are the points of `D` lying on
 `E`. -/
@@ -190,7 +190,7 @@ theorem mem_supportSet_zeroScheme_pullbackCanonicalSection_iff (z : D.subscheme)
     Scheme.IdealSheafData.support_comap, Scheme.IdealSheafData.mem_supportSet_iff_mem_support]
   rfl
 
-omit [IsIntegral D.subscheme] in
+omit [AlgebraicGeometry.IsIntegral D.subscheme] in
 /-- **The restriction to `D` of the canonical section `1_E` is nonzero when `D ⊄ E`**: the zero
 section has the whole of `D` as its zero scheme, while the zero scheme of the restriction of `1_E`
 is `E ∩ D`. -/
@@ -220,7 +220,7 @@ theorem componentDegree_invertibleSheaf_nonneg (hDE : ¬ D.supportSet ⊆ E.supp
     0 ≤ componentDegree k D g hg hdim (Stacks.Divisors.invertibleSheaf' E)
       (Stacks.Divisors.isTensorInvertible_invertibleSheaf E) := by
   have := hg
-  exact invertibleCurveDegree_nonneg_of_eval_top_ne_zero k g hdim _
+  exact AlgebraicGeometry.invertibleCurveDegree_nonneg_of_eval_top_ne_zero k g hdim _
     (Stacks.Divisors.sectionsOfTop _ (Stacks.Divisors.pullbackCanonicalSection D.subschemeι E))
     (by
       rw [Stacks.Divisors.sectionsOfTop_eval_top]
@@ -268,22 +268,22 @@ theorem componentDegree_invertibleSheaf_pos_iff (hDE : ¬ D.supportSet ⊆ E.sup
           ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Divisors.invertibleSheaf' E))
           (Stacks.Divisors.pullbackCanonicalSection D.subschemeι E)).eval (op ⊤))).subscheme :=
       not_nonempty_iff.1 fun h => hemp (hne.1 h)
-    obtain ⟨e⟩ := nonempty_pullback_zeroScheme_iso_unit k g hdim _ _ hs
+    obtain ⟨e⟩ := AlgebraicGeometry.nonempty_pullback_zeroScheme_iso_unit k g hdim _ _ hs
     have hzero : componentDegree k D g hg hdim (Stacks.Divisors.invertibleSheaf' E)
         (Stacks.Divisors.isTensorInvertible_invertibleSheaf E) = 0 := by
-      change @invertibleCurveDegree k _ _ g hg hdim
+      change @AlgebraicGeometry.invertibleCurveDegree k _ _ g hg hdim
         ((Scheme.Modules.pullback D.subschemeι).obj (Stacks.Divisors.invertibleSheaf' E))
         (Stacks.Divisors.isInvertible_pullback_invertibleSheaf D.subschemeι E) = 0
-      rw [invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_zeroScheme k g hdim _ _ hs
-          (forall_finiteDimensional_cohomologyOverField_unit k g),
-        finrank_cohomologyOverField_eq_of_iso k _ e 0]
+      rw [AlgebraicGeometry.invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_zeroScheme k g hdim _ _ hs
+          (AlgebraicGeometry.forall_finiteDimensional_cohomologyOverField_unit k g),
+        AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k _ e 0]
       have := @subsingleton_unit_sections_of_isEmpty _ hE
       rw [Nat.cast_eq_zero]
       exact @Module.finrank_zero_of_subsingleton _ _ _ _ _ _
-        (cohomologyOverFieldZeroEquivSections k _ _).subsingleton
+        (AlgebraicGeometry.cohomologyOverFieldZeroEquivSections k _ _).subsingleton
     exact (lt_irrefl (0 : ℤ)) (hzero ▸ hpos)
   · intro h
-    exact invertibleCurveDegree_pos_of_nonempty_zeroScheme k g hdim _ _ hs (hne.2 h)
+    exact AlgebraicGeometry.invertibleCurveDegree_pos_of_nonempty_zeroScheme k g hdim _ _ hs (hne.2 h)
 
 end CurveDivisorDegree
 

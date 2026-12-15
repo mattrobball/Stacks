@@ -105,9 +105,10 @@ differential of something; the homogeneous refinement of that `something` is
   [Tag 09J0](https://stacks.math.columbia.edu/tag/09J0), which it applies.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -287,7 +288,7 @@ degree-`n` part of `Tot_π(K)`. -/
 def towerTotalGradingIsoAb (n : ℤ) :
     ((CochainComplex.forget₂AddCommGrpCat.{u} R).obj
       ((forgetToCochainComplex A).obj (towerTotal J 0 g hg))).X n ≅
-      (towerDoubleAb J g hg).productTotal.X n :=
+      (HomologicalComplex₂.productTotal (towerDoubleAb J g hg)).X n :=
   AddEquiv.toAddCommGrpIso (towerTotalGradingEquiv J g hg n)
 
 /-- **The components of the twisted differential of the totalization are the components of the
@@ -296,7 +297,7 @@ component of the differential of the totalization is `gₚ₋₁` plus `(-1)^p d
 `HomologicalComplex₂.productTotalDComp`. -/
 theorem productTotalD_towerTotalPi (n : ℤ) (x : (towerTotal J 0 g hg).grading n)
     (i : {pq : ℕ × ℤ // (pq.1 : ℤ) + pq.2 = n + 1}) :
-    (towerDoubleAb J g hg).productTotalD n (towerTotalPi J g hg n x) i
+    (HomologicalComplex₂.productTotalD (towerDoubleAb J g hg) n (towerTotalPi J g hg n x) i)
       = towerTotalPi J g hg (n + 1) ((towerTotal J 0 g hg).gradedDifferential n x) i := by
   obtain ⟨⟨p, q⟩, h⟩ := i
   refine Subtype.ext ?_
@@ -325,7 +326,7 @@ in the form `HomologicalComplex₂.quasiIso_of_isProductTotal`, asks a consumer 
 def towerTotalProductTotalIso :
     (CochainComplex.forget₂AddCommGrpCat.{u} R).obj
         ((forgetToCochainComplex A).obj (towerTotal J 0 g hg)) ≅
-      (towerDoubleAb J g hg).productTotal :=
+      (HomologicalComplex₂.productTotal (towerDoubleAb J g hg)) :=
   HomologicalComplex.Hom.isoOfComponents (towerTotalGradingIsoAb J g hg) (by
     intro i j hij
     obtain rfl : i + 1 = j := hij
@@ -773,3 +774,4 @@ end Resolution
 end DifferentialGradedModule
 
 end
+end Stacks

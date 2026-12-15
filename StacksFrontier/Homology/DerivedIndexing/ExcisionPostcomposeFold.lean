@@ -144,7 +144,7 @@ def foldDerived :
     (Rw ⋙ P.mapDerivedCategory) ⋙ F.mapDerivedCategory ⟶
       F.mapDerivedCategory ⋙ (Rw' ⋙ P'.mapDerivedCategory) :=
   (Functor.associator Rw P.mapDerivedCategory F.mapDerivedCategory).hom ≫
-    Functor.whiskerLeft Rw θ.mapDerivedCategory ≫
+    Functor.whiskerLeft Rw (CategoryTheory.TwoSquare.mapDerivedCategory θ) ≫
       (Functor.associator Rw G.mapDerivedCategory P'.mapDerivedCategory).inv ≫
         Functor.whiskerRight Ψ P'.mapDerivedCategory ≫
           (Functor.associator F.mapDerivedCategory Rw' P'.mapDerivedCategory).hom
@@ -154,7 +154,7 @@ omit [EnoughInjectives A] [EnoughInjectives A'] in
 `P'.mapDerivedCategory` applied to `Ψ` at `K`. -/
 theorem foldDerived_app (K : DerivedCategory A) :
     (foldDerived (P := P) (P' := P') (F := F) (G := G) θ Rw Rw' Ψ).app K =
-      θ.mapDerivedCategory.app (Rw.obj K) ≫ P'.mapDerivedCategory.map (Ψ.app K) := by
+      (CategoryTheory.TwoSquare.mapDerivedCategory θ).app (Rw.obj K) ≫ P'.mapDerivedCategory.map (Ψ.app K) := by
   simp [foldDerived]
 
 omit [EnoughInjectives A] [HasDerivedCategory A] [EnoughInjectives A'] [HasDerivedCategory A']
@@ -268,7 +268,7 @@ theorem foldDerived_fac
     rwa [NatTrans.comp_app, NatTrans.comp_app, postcomposeUnit_app,
       precomposeUnit_app, mapHomotopyCategoryCompQhNatTrans_app,
       Functor.whiskerLeft_app] at h
-  have hb := NatTrans.naturality θ.mapDerivedCategory (α.app K)
+  have hb := NatTrans.naturality (CategoryTheory.TwoSquare.mapDerivedCategory θ) (α.app K)
   have hc := CategoryTheory.TwoSquare.mapDerivedCategory_app_Qh P G F P' θ
     ((w.mapHomotopyCategory (ComplexShape.up ℤ)).obj K)
   have hd := foldZero_mapHomotopyCategory_app (w := w) (w' := w') (P := P) (P' := P')

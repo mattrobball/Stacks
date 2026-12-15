@@ -60,33 +60,35 @@ comparison map exist at all, and it is the dimension-zero statement of the sourc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace ConcreteCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace ConcreteCategory
 
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The sections of the pushforward on an open -/
 
 /-- The sections over `U` of the pushforward at a point form an algebra over the sections of
 `X` over `U`, through the map on sections induced by the canonical morphism. -/
 instance specStalkSectionsAlgebra (x : X) (U : X.Opens) :
-    Algebra Γ(X, U) Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) :=
+    Algebra Γ(X, U) Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) :=
   ((X.fromSpecStalk x).app U).hom.toAlgebra
 
 /-- The algebra map from the sections of `X` over `U` to the sections over `U` of the pushforward
 at `x` is the map on sections induced by the canonical morphism `Spec 𝒪_{X, x} ⟶ X`. -/
 lemma algebraMap_specStalkSections (x : X) (U : X.Opens) (a : Γ(X, U)) :
-    algebraMap Γ(X, U) Γ(Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) a =
+    algebraMap Γ(X, U) Γ(AlgebraicGeometry.Spec (X.presheaf.stalk x), X.fromSpecStalk x ⁻¹ᵁ U) a =
       ((X.fromSpecStalk x).app U).hom a := rfl
 
 /-- The pushforward at a generic point has no sections over an open set avoiding that point. -/
 lemma subsingleton_specStalkSections (η : genericPoints X) {U : X.Opens} (h : η.val ∉ U) :
-    Subsingleton Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) := by
+    Subsingleton Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) := by
   rw [fromSpecStalk_preimage_eq_bot η.property h]
   infer_instance
 
@@ -95,20 +97,20 @@ the local ring there. -/
 def specStalkSectionsAlgEquiv (η : genericPoints X) {U : X.Opens} (hηU : η.val ∈ U) :
     letI : Algebra Γ(X, U) (X.presheaf.stalk η.val) :=
       X.presheaf.algebra_section_stalk ⟨η.val, hηU⟩
-    Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
+    Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) ≃ₐ[Γ(X, U)]
       X.presheaf.stalk η.val := by
   letI : Algebra Γ(X, U) (X.presheaf.stalk η.val) :=
     X.presheaf.algebra_section_stalk ⟨η.val, hηU⟩
   have htop : X.fromSpecStalk η.val ⁻¹ᵁ U = ⊤ := fromSpecStalk_preimage_eq_top η.property hηU
-  have hiso : IsIso ((Spec (X.presheaf.stalk η.val)).presheaf.map
-      (homOfLE htop.ge : (⊤ : (Spec (X.presheaf.stalk η.val)).Opens) ⟶
+  have hiso : IsIso ((AlgebraicGeometry.Spec (X.presheaf.stalk η.val)).presheaf.map
+      (homOfLE htop.ge : (⊤ : (AlgebraicGeometry.Spec (X.presheaf.stalk η.val)).Opens) ⟶
         X.fromSpecStalk η.val ⁻¹ᵁ U).op) := by
-    rw [show (homOfLE htop.ge : (⊤ : (Spec (X.presheaf.stalk η.val)).Opens) ⟶
+    rw [show (homOfLE htop.ge : (⊤ : (AlgebraicGeometry.Spec (X.presheaf.stalk η.val)).Opens) ⟶
       X.fromSpecStalk η.val ⁻¹ᵁ U) = eqToHom htop.symm from Subsingleton.elim _ _]
     infer_instance
-  let θ : Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) ≅
+  let θ : Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U) ≅
       X.presheaf.stalk η.val :=
-    (@asIso _ _ _ _ _ hiso) ≪≫ Scheme.ΓSpecIso (X.presheaf.stalk η.val)
+    (@asIso _ _ _ _ _ hiso) ≪≫ AlgebraicGeometry.Scheme.ΓSpecIso (X.presheaf.stalk η.val)
   have hcomm : (X.fromSpecStalk η.val).app U ≫ θ.hom = X.presheaf.germ U η.val hηU := by
     rw [← fromSpecStalk_appLE_germ X U η.val hηU htop.ge]
     rfl
@@ -124,9 +126,9 @@ the localizations at the minimal primes. -/
 lemma isLocalization_pi_specStalkSections
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     IsLocalization (nonZeroDivisors Γ(X, U))
-      (∀ η : genericPoints X, Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)) := by
+      (∀ η : genericPoints X, Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)) := by
   let _ : ∀ η : {η : genericPoints X // η.val ∈ U},
       Algebra Γ(X, U) (X.presheaf.stalk η.val.val) :=
     fun η ↦ X.presheaf.algebra_section_stalk ⟨η.val.val, η.property⟩
@@ -134,19 +136,19 @@ lemma isLocalization_pi_specStalkSections
       (∀ η : {η : genericPoints X // η.val ∈ U}, X.presheaf.stalk η.val.val) :=
     isLocalization_pi_stalk_genericPoints hass hfinite hU
   let e2 : (∀ η : {η : genericPoints X // η.val ∈ U},
-      Γ(Spec (X.presheaf.stalk η.val.val), X.fromSpecStalk η.val.val ⁻¹ᵁ U)) ≃ₐ[Γ(X, U)]
+      Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val.val), X.fromSpecStalk η.val.val ⁻¹ᵁ U)) ≃ₐ[Γ(X, U)]
       (∀ η : {η : genericPoints X // η.val ∈ U}, X.presheaf.stalk η.val.val) :=
     AlgEquiv.piCongrRight fun η ↦ specStalkSectionsAlgEquiv η.val η.property
   let e1 := piSubtypeAlgEquivOfSubsingleton (A := Γ(X, U))
     (fun η : genericPoints X ↦ η.val ∈ U)
-    (fun η : genericPoints X ↦ Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U))
+    (fun η : genericPoints X ↦ Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U))
     fun η h ↦ subsingleton_specStalkSections η h
   exact IsLocalization.isLocalization_of_algEquiv _ (e1.trans e2).symm
 
 /-- The comparison map on an open, as a ring hom into the product. -/
-def piToStalkSpecPushforwardAppHom (X : Scheme.{u}) (U : X.Opens) :
+def piToStalkSpecPushforwardAppHom (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     ((regularSubmonoidPresheaf X).localizationPresheaf.obj (Opposite.op U) : Type u) →+*
-      (∀ η : genericPoints X, Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)) :=
+      (∀ η : genericPoints X, Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U)) :=
   RingHom.pi fun η ↦ toStalkSpecPushforwardAppHom η (Opposite.op U)
 
 /-- On an affine open the comparison map into the product is bijective: both sides are total
@@ -154,7 +156,7 @@ rings of fractions of the ring of sections, and the map is one of algebras over 
 lemma bijective_piToStalkSpecPushforwardAppHom
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Bijective (piToStalkSpecPushforwardAppHom X U) := by
   have hS : (regularSubmonoidPresheaf X).obj (Opposite.op U) = nonZeroDivisors Γ(X, U) :=
     submonoidPresheafOfStalk_obj_eq_nonZeroDivisors X U hU
@@ -164,7 +166,7 @@ lemma bijective_piToStalkSpecPushforwardAppHom
   have htgt := isLocalization_pi_specStalkSections hass hfinite hU
   let e := IsLocalization.algEquiv (nonZeroDivisors Γ(X, U))
     ((regularSubmonoidPresheaf X).localizationPresheaf.obj (Opposite.op U) : Type u)
-    (∀ η : genericPoints X, Γ(Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U))
+    (∀ η : genericPoints X, Γ(AlgebraicGeometry.Spec (X.presheaf.stalk η.val), X.fromSpecStalk η.val ⁻¹ᵁ U))
   have hΦ : piToStalkSpecPushforwardAppHom X U = e.toRingHom := by
     refine IsLocalization.ringHom_ext (nonZeroDivisors Γ(X, U)) ?_
     apply RingHom.ext
@@ -182,16 +184,16 @@ lemma bijective_piToStalkSpecPushforwardAppHom
 
 /-- The product over the generic points of the pushforwards of the structure sheaves of the
 spectra of the local rings, as a sheaf of rings on `X`. -/
-abbrev genericPointStalkProduct (X : Scheme.{u}) : TopCat.Sheaf CommRingCat.{u} X :=
+abbrev genericPointStalkProduct (X : AlgebraicGeometry.Scheme.{u}) : TopCat.Sheaf CommRingCat.{u} X :=
   ∏ᶜ fun η : genericPoints X ↦ stalkSpecPushforward X η.val
 
 /-- The comparison map from the sheaf of meromorphic functions to that product. -/
-def toGenericPointStalkProduct (X : Scheme.{u}) :
-    X.totalQuotientSheaf ⟶ genericPointStalkProduct X :=
+def toGenericPointStalkProduct (X : AlgebraicGeometry.Scheme.{u}) :
+    (AlgebraicGeometry.Scheme.totalQuotientSheaf X) ⟶ genericPointStalkProduct X :=
   Pi.lift fun η ↦ toStalkSpecPushforwardSheaf η
 
 /-- The presheaf-level comparison map to the product. -/
-abbrev toGenericPointStalkProductPresheaf (X : Scheme.{u}) :
+abbrev toGenericPointStalkProductPresheaf (X : AlgebraicGeometry.Scheme.{u}) :
     X.presheaf.totalQuotientPresheaf ⟶ (genericPointStalkProduct X).presheaf :=
   CategoryTheory.toSheafify (Opens.grothendieckTopology X) X.presheaf.totalQuotientPresheaf ≫
     (toGenericPointStalkProduct X).hom
@@ -205,7 +207,7 @@ lemma toGenericPointStalkProductPresheaf_comp_π (η : genericPoints X) :
   have h1 : (toGenericPointStalkProduct X).hom ≫
       (Pi.π (fun η : genericPoints X ↦ stalkSpecPushforward X η.val) η).hom =
       (toStalkSpecPushforwardSheaf η).hom :=
-    congrArg (fun t : X.totalQuotientSheaf ⟶ stalkSpecPushforward X η.val ↦ t.hom)
+    congrArg (fun t : (AlgebraicGeometry.Scheme.totalQuotientSheaf X) ⟶ stalkSpecPushforward X η.val ↦ t.hom)
       (Pi.lift_comp_π (fun η ↦ toStalkSpecPushforwardSheaf η) η)
   refine (Category.assoc _ _ _).trans ?_
   refine (congrArg (fun t ↦ CategoryTheory.toSheafify (Opens.grothendieckTopology X)
@@ -236,7 +238,7 @@ sections. -/
 lemma bijective_toGenericPointStalkProductPresheaf_app
     (hass : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ V : X.Opens, IsCompact (V : Set X) → (irreducibleComponents V).Finite)
-    {U : X.Opens} (hU : IsAffineOpen U) :
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) :
     Function.Bijective
       ((toGenericPointStalkProductPresheaf X).app (Opposite.op U)).hom := by
   exact bijective_of_equiv_comp_eq
@@ -302,7 +304,7 @@ private theorem map_π_map_lift_apply {C D : Type*} [Category C] [Category D] {F
 
 /-- The comparison map from meromorphic functions to the product of the generic-point
 contributions, as `𝒪_X`-modules. -/
-def toGenericPointStalkModulePi (X : Scheme.{u}) :
+def toGenericPointStalkModulePi (X : AlgebraicGeometry.Scheme.{u}) :
     meromorphicFunctions X ⟶ ∏ᶜ fun η : genericPoints X ↦ genericPointStalkModule X η :=
   Pi.lift fun η ↦ toGenericPointStalkModule η
 
@@ -320,7 +322,7 @@ lemma modulesSectionsPiEquiv_toGenericPointStalkModulePi (U : X.Opens)
 /-- The component at a generic point `η` of the sections over `U` of the comparison map of
 sheaves of rings is the map on sections of the comparison map to the pushforward at `η`. -/
 lemma ringSheafSectionsPiEquiv_toGenericPointStalkProduct (U : X.Opens)
-    (x : ToType ((ringSheafSectionsFunctor X U).obj X.totalQuotientSheaf))
+    (x : ToType ((ringSheafSectionsFunctor X U).obj (AlgebraicGeometry.Scheme.totalQuotientSheaf X)))
     (η : genericPoints X) :
     ringSheafSectionsPiEquiv (fun η : genericPoints X ↦ stalkSpecPushforward X η.val) U
         (((toGenericPointStalkProduct X).hom.app (Opposite.op U)).hom x) η =
@@ -337,7 +339,7 @@ lemma isIso_toGenericPointStalkModulePi
     isIso_toGenericPointStalkProduct hass hfinite
   have hhom : IsIso (toGenericPointStalkProduct X).hom :=
     Functor.map_isIso (TopCat.Sheaf.forget CommRingCat.{u} X) (toGenericPointStalkProduct X)
-  rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app]
   intro U
   rw [ConcreteCategory.isIso_iff_bijective]
   have hR : Function.Bijective
@@ -361,7 +363,7 @@ components, for a scheme whose weakly associated points are generic points of ir
 components and whose quasi-compact opens have finitely many irreducible components. -/
 @[stacks 0EMF "generic_point_decomposition"]
 theorem meromorphicFunctions_iso_product_genericPointStalks
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hassoc : Stacks.Divisors.schemeWeaklyAssociatedPoints X ⊆ genericPoints X)
     (hfinite : ∀ U : X.Opens, IsCompact (U : Set X) →
       (irreducibleComponents U).Finite) :
@@ -370,3 +372,5 @@ theorem meromorphicFunctions_iso_product_genericPointStalks
   ⟨@asIso _ _ _ _ _ (isIso_toGenericPointStalkModulePi hassoc hfinite)⟩
 
 end AlgebraicGeometry
+end
+end Stacks

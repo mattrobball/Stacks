@@ -39,13 +39,15 @@ choice of left adjoint — with that formula, compatibly with the units.
 * [Stacks Project, Tag 099F](https://stacks.math.columbia.edu/tag/099F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -134,3 +136,4 @@ end Reflector
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

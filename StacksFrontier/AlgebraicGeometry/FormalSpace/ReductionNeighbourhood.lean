@@ -66,17 +66,19 @@ isomorphism, the representable sheaves being sheaves.
 * [Stacks Project, Tag 04EX](https://stacks.math.columbia.edu/tag/04EX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Closed subschemes of objects of the site -/
 
@@ -118,8 +120,8 @@ theorem inclusion_map_siteSubschemeHom :
 
 /-- The underlying morphism of schemes of the inclusion of `V(J)` into `T` is a closed
 immersion. -/
-instance : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (siteSubschemeι T J)) := by
-  have h : IsClosedImmersion J.subschemeι := inferInstance
+instance : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (siteSubschemeι T J)) := by
+  have h : AlgebraicGeometry.IsClosedImmersion J.subschemeι := inferInstance
   rw [toScheme_map_siteSubschemeι]
   exact h
 
@@ -141,8 +143,8 @@ def siteSubschemeLiftHom {U : BigFppfOver B S hS} (g : U ⟶ T)
     (hg : J ≤ ((BigFppfOver.toScheme B S hS).map g).ker) :
     U.left ⟶ B.obj (contains_subscheme T J) :=
   B.inclusion.preimage (X := U.left) (Y := B.obj (contains_subscheme T J))
-    (IsClosedImmersion.lift J.subschemeι ((BigFppfOver.toScheme B S hS).map g)
-      (by rwa [Scheme.IdealSheafData.ker_subschemeι]))
+    (AlgebraicGeometry.IsClosedImmersion.lift J.subschemeι ((BigFppfOver.toScheme B S hS).map g)
+      (by rwa [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]))
 
 /-- The factorization `siteSubschemeLiftHom g hg` composed with the inclusion of `V(J)` is the
 underlying morphism of `g`. -/
@@ -152,7 +154,7 @@ theorem siteSubschemeLiftHom_comp {U : BigFppfOver B S hS} (g : U ⟶ T)
   apply B.inclusion.map_injective
   rw [CategoryTheory.Functor.map_comp, siteSubschemeLiftHom, CategoryTheory.Functor.map_preimage,
     inclusion_map_siteSubschemeHom]
-  exact IsClosedImmersion.lift_fac _ _ _
+  exact AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- A morphism of the site into `T` whose kernel contains `J` factors through `V(J)`. -/
 def siteSubschemeLift {U : BigFppfOver B S hS} (g : U ⟶ T)
@@ -177,7 +179,7 @@ theorem exists_comp_siteSubschemeι_iff {U : BigFppfOver B S hS} (g : U ⟶ T) :
   refine ⟨?_, fun hg ↦ ⟨siteSubschemeLift g hg, siteSubschemeLift_ι g hg⟩⟩
   rintro ⟨h, rfl⟩
   rw [CategoryTheory.Functor.map_comp]
-  refine le_trans ?_ (Scheme.Hom.le_ker_comp _ _)
+  refine le_trans ?_ (AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _)
   rw [ker_toScheme_map_siteSubschemeι]
 
 /-- **An ideal sheaf killed by every member of a covering sieve vanishes.** If every member of a
@@ -208,7 +210,7 @@ theorem eq_bot_of_le_ker_of_mem {R : Sieve T} (hR : R ∈ BigFppfOver.topology B
   have hiso : IsIso ((BigFppfOver.toScheme B S hS).map m) :=
     CategoryTheory.Functor.map_isIso _ _
   rw [toScheme_map_siteSubschemeι] at hiso
-  exact (Scheme.isIso_subschemeι_iff_eq_bot J).mp hiso
+  exact (AlgebraicGeometry.Scheme.isIso_subschemeι_iff_eq_bot J).mp hiso
 
 end SiteSubscheme
 
@@ -278,7 +280,7 @@ theorem isThickening_rep_snd {T : BigFppfOver B S hS}
 /-- The scheme map of the represented base change of `i` along a section is a closed immersion. -/
 instance isClosedImmersion_rep_snd {T : BigFppfOver B S hS}
     (g : uliftYoneda.{u + 1}.obj T ⟶ X.obj) :
-    IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g)) :=
+    AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (hi.rep.snd g)) :=
   (isThickening_rep_snd hi g).1
 
 /-- **The ideal sheaf of a base change along a restriction.** For a section `ξ` of `X` over `T`,
@@ -309,8 +311,8 @@ theorem ker_eq_comap_pullbackIdeal {T T' : BigFppfOver B S hS} (ξ : X.obj.obj (
   rw [← hl'] at hleft
   have hsite : IsPullback l' snd (hi.rep.snd ξ') g :=
     IsPullback.of_map_of_faithful uliftYoneda.{u + 1} hleft
-  rw [← (hsite.map G).flip.isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
-    Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
+  rw [← (hsite.map G).flip.isoPullback_hom_fst, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso,
+    AlgebraicGeometry.Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
   rfl
 
 /-- The ideal sheaf of a base change along a restriction of a section is the inverse image of
@@ -329,7 +331,7 @@ theorem ker_eq_pullbackIdeal {T : BigFppfOver B S hS} (ξ : X.obj.obj (op T))
     ((BigFppfOver.toScheme B S hS).map snd).ker = pullbackIdeal hi ξ := by
   rw [ker_eq_comap_pullbackIdeal hi ξ (𝟙 T)
     (by rw [CategoryTheory.Functor.map_id, Category.id_comp]) sq,
-    CategoryTheory.Functor.map_id, Scheme.IdealSheafData.comap_id]
+    CategoryTheory.Functor.map_id, AlgebraicGeometry.Scheme.IdealSheafData.comap_id]
 
 /-! ### The infinitesimal neighbourhoods -/
 
@@ -340,7 +342,7 @@ def neighbourhood (n : ℕ) : Subfunctor X.obj where
   map {T T'} g ξ hξ := by
     change pullbackIdeal hi (X.obj.map g.unop.op ξ) ^ (n + 1) = ⊥
     rw [pullbackIdeal_map hi ξ g.unop, ← Stacks.IdealSheaf.comap_pow]
-    rw [hξ, Scheme.IdealSheafData.comap_bot]
+    rw [hξ, AlgebraicGeometry.Scheme.IdealSheafData.comap_bot]
 
 /-- A section `ξ` lies in `X_n` exactly when `I_ξ ^ (n + 1) = 0`. -/
 theorem mem_neighbourhood_iff {n : ℕ} {T : BigFppfOver B S hS} (ξ : X.obj.obj (op T)) :
@@ -353,10 +355,10 @@ theorem map_mem_neighbourhood_iff {n : ℕ} {T T' : BigFppfOver B S hS} (ξ : X.
     X.obj.map g.op ξ ∈ (neighbourhood hi n).obj (op T') ↔
       pullbackIdeal hi ξ ^ (n + 1) ≤ ((BigFppfOver.toScheme B S hS).map g).ker := by
   rw [mem_neighbourhood_iff, pullbackIdeal_map, ← Stacks.IdealSheaf.comap_pow, ← le_bot_iff,
-    ← Scheme.IdealSheafData.le_map_iff_comap_le, Scheme.IdealSheafData.map_bot]
+    ← AlgebraicGeometry.Scheme.IdealSheafData.le_map_iff_comap_le, AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
 
 /-- If a power of an ideal sheaf vanishes, so does every higher power. -/
-private theorem pow_eq_bot_of_le {Y : Scheme.{u}} {I : Y.IdealSheafData} {a b : ℕ} (h : a ≤ b)
+private theorem pow_eq_bot_of_le {Y : AlgebraicGeometry.Scheme.{u}} {I : Y.IdealSheafData} {a b : ℕ} (h : a ≤ b)
     (hI : I ^ a = ⊥) : I ^ b = ⊥ :=
   le_bot_iff.mp (hI ▸ pow_le_pow_of_le_one bot_le le_top h)
 
@@ -397,7 +399,7 @@ def neighbourhoodLift (n : ℕ) {T : BigFppfOver B S hS} (ξ : X.obj.obj (op T))
       rintro V _ ⟨h, rfl⟩
       change X.obj.map (h.down ≫ siteSubschemeι T (pullbackIdeal hi ξ ^ (n + 1))).op ξ ∈ _
       rw [map_mem_neighbourhood_iff, CategoryTheory.Functor.map_comp]
-      refine le_trans ?_ (Scheme.Hom.le_ker_comp _ _)
+      refine le_trans ?_ (AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _)
       rw [ker_toScheme_map_siteSubschemeι])
 
 /-- **The base change of `X_n ⊂ X` along a section `ξ` is `V(I_ξ ^ (n + 1)) ⊂ T`.** -/
@@ -427,7 +429,7 @@ theorem isClosedImmersion_and_ker_of_isPullback_neighbourhoodι (n : ℕ)
     {a b : BigFppfOver B S hS} (g : uliftYoneda.{u + 1}.obj a ⟶ X.obj)
     (fst : uliftYoneda.{u + 1}.obj b ⟶ (neighbourhoodSheaf hi n).obj) (snd : b ⟶ a)
     (sq : IsPullback fst (uliftYoneda.{u + 1}.map snd) (neighbourhoodι hi n).hom g) :
-    IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) ∧
+    AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map snd) ∧
       ((BigFppfOver.toScheme B S hS).map snd).ker =
         pullbackIdeal hi (uliftYonedaEquiv.{u + 1} g) ^ (n + 1) := by
   have sq0 := isPullback_neighbourhood hi n (uliftYonedaEquiv.{u + 1} g)
@@ -441,7 +443,7 @@ theorem isClosedImmersion_and_ker_of_isPullback_neighbourhoodι (n : ℕ)
     exact sq.isoIsPullback_hom_snd _ _ sq0
   rw [← he', CategoryTheory.Functor.map_comp]
   refine ⟨inferInstance, ?_⟩
-  rw [Scheme.Hom.ker_comp_of_isIso, ker_toScheme_map_siteSubschemeι]
+  rw [AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso, ker_toScheme_map_siteSubschemeι]
 
 /-- The kernel ideal sheaf `I_ξ` defines a closed subscheme of `T` mapping onto `T`. -/
 theorem support_pullbackIdeal {T : BigFppfOver B S hS} (ξ : X.obj.obj (op T)) :
@@ -449,7 +451,7 @@ theorem support_pullbackIdeal {T : BigFppfOver B S hS} (ξ : X.obj.obj (op T)) :
   have hc := isThickening_rep_snd hi (uliftYonedaEquiv.{u + 1}.symm ξ)
   have := hc.1
   unfold pullbackIdeal
-  rw [Scheme.Hom.support_ker, Scheme.Hom.isClosedEmbedding _ |>.isClosed_range.closure_eq]
+  rw [AlgebraicGeometry.Scheme.Hom.support_ker, AlgebraicGeometry.Scheme.Hom.isClosedEmbedding _ |>.isClosed_range.closure_eq]
   exact Set.range_eq_univ.mpr hc.2
 
 /-- **The inclusion of `X_n` into `X` is a representable thickening.** -/
@@ -461,7 +463,7 @@ theorem isRepresentableThickeningULift_neighbourhoodι (n : ℕ) :
   refine ⟨hc, ?_⟩
   rw [← Set.range_eq_univ,
     ← ((BigFppfOver.toScheme B S hS).map snd).isClosedEmbedding.isClosed_range.closure_eq,
-    ← Scheme.Hom.support_ker, hker, Scheme.IdealSheafData.support_pow_succ]
+    ← AlgebraicGeometry.Scheme.Hom.support_ker, hker, AlgebraicGeometry.Scheme.IdealSheafData.support_pow_succ]
   exact support_pullbackIdeal hi _
 
 /-! ### The system of neighbourhoods -/
@@ -557,7 +559,7 @@ theorem neighbourhood_zero_eq_range : neighbourhood hi 0 = Subfunctor.range i :=
     let ξ' := uliftYonedaEquiv.{u + 1}.symm ξ
     have := isClosedImmersion_rep_snd hi ξ'
     have : IsIso ((BigFppfOver.toScheme B S hS).map (hi.rep.snd ξ')) :=
-      IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hξ
+      AlgebraicGeometry.IsClosedImmersion.isIso_iff_ker_eq_bot.mpr hξ
     have : IsIso (hi.rep.snd ξ') := isIso_of_reflects_iso _ (BigFppfOver.toScheme B S hS)
     refine ⟨uliftYonedaEquiv.{u + 1} (inv (uliftYoneda.{u + 1}.map (hi.rep.snd ξ')) ≫
       hi.rep.fst ξ'), ?_⟩
@@ -571,7 +573,7 @@ theorem neighbourhood_zero_eq_range : neighbourhood hi 0 = Subfunctor.range i :=
       have := isPullback_comp_mono (IsPullback.of_id_snd (f := z')) i
       rwa [Category.id_comp] at this
     rw [← ker_eq_pullbackIdeal hi _ sq, CategoryTheory.Functor.map_id]
-    exact Scheme.Hom.ker_eq_bot_of_isIso _
+    exact AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso _
 
 end Neighbourhood
 
@@ -606,3 +608,4 @@ end Reduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

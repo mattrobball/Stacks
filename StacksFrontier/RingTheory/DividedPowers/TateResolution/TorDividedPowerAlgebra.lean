@@ -70,9 +70,11 @@ cycle representing a given class, which is possible because the class map is sur
 * [Stacks Project, Tag 09PK](https://stacks.math.columbia.edu/tag/09PK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 open TensorProduct
 
@@ -1129,3 +1131,4 @@ end TorAlgebra
 end DividedPowers.TateResolution
 
 end
+end Stacks

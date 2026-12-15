@@ -20,7 +20,9 @@ power by total degree.
 
 @[expose] public section
 
+namespace Stacks
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 open DirectSum
 
@@ -792,3 +794,4 @@ theorem isInternal_gradedDifferentialFormComponent
       forms_iSupIndep forms_iSup_eq_top
 
 end KaehlerDifferential
+end Stacks

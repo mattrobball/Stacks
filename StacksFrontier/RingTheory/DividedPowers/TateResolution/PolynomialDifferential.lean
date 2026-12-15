@@ -71,9 +71,11 @@ differential graded algebra axioms individually instead of using
 * [Stacks Project, Tag 09PS](https://stacks.math.columbia.edu/tag/09PS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -301,3 +303,4 @@ end Main
 end DividedPowers.TateResolution
 
 end
+end Stacks

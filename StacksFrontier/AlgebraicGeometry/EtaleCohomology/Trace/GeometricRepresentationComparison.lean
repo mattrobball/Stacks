@@ -39,13 +39,15 @@ in degree one, the étale side being effaced there by finite étale covers of `X
   `i ≤ 1`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.GroupCohomology Stacks.ContinuousCohomology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -84,7 +86,7 @@ def moduleCatUliftFunctorIsoId : ModuleCat.uliftFunctor.{0, u + 1} Λ ≅ 𝟭 (
 end Invariants
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (Λ : Type) [Ring Λ]
-  [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K]
+  [Finite Λ] {k : Type u} [Field k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) (K : Type u) [Field K]
   [Algebra k K] (hK : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
   [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
   (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
@@ -98,7 +100,7 @@ abbrev geometricFundamentalGroupMap :
 /-- **The group side `M ↦ H^i(π₁(X_K, y), M)`** on finite `Λ`-modules with a continuous action of
 `π₁(X, y)`. -/
 def geometricGroupCohomology :
-    DeltaFunctor (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
+    CategoryTheory.DeltaFunctor (FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
         (EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f K hK).hom)))
       (ModuleCat.{u + 1} Λ) :=
   haveI := forall_finite_finiteEtaleFiberFunctor_obj y
@@ -133,7 +135,7 @@ variable [IsAlgClosure k K] [CompactSpace X.obj] [QuasiSeparatedSpace X.obj]
 (Tag 0BTX). -/
 theorem isInducing_geometricFundamentalGroupMap :
     Topology.IsInducing (geometricFundamentalGroupMap B X f K hK y) :=
-  have : ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
+  have : ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) :=
     inferInstanceAs (ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
   (topologicalShortExact_etaleFundamentalGroupMap_isAlgClosure k K f y).2.1.isInducing
 
@@ -152,14 +154,14 @@ def geometricComparison :
       geometricRepresentationCohomology.{u, 0} B X (y.map (fieldBaseChangeObjProj B X f K hK).hom)
         Λ f K :=
   haveI := isUniversal_geometricGroupCohomology B X Λ f K hK y
-  DeltaFunctor.IsUniversal.lift _ (geometricComparisonZero B X Λ f K hK y).hom
+  CategoryTheory.DeltaFunctor.IsUniversal.lift _ (geometricComparisonZero B X Λ f K hK y).hom
 
 /-- In degree zero the comparison morphism is the identification
 `AlgebraicGeometry.geometricComparisonZero`. -/
 theorem geometricComparison_app_zero :
     (geometricComparison B X Λ f K hK y).app 0 = (geometricComparisonZero B X Λ f K hK y).hom :=
   have := isUniversal_geometricGroupCohomology B X Λ f K hK y
-  DeltaFunctor.IsUniversal.lift_app_zero _ _
+  CategoryTheory.DeltaFunctor.IsUniversal.lift_app_zero _ _
 
 /-- **`H⁰(π₁(X_K, y), M) ≅ H⁰(X_K, ℱ_M)`** through the comparison morphism. -/
 theorem bijective_geometricComparison_app_zero
@@ -181,8 +183,8 @@ theorem bijective_geometricComparison_app_one
   have := elementwiseEffaceable_restrictedCohomologyDelta Λ
     (geometricFundamentalGroupMap B X f K hK y)
     (isInducing_geometricFundamentalGroupMap B X f K hK y)
-  refine DeltaFunctor.bijective_app_succ _ 0 (bijective_geometricComparison_app_zero B X Λ f K hK y)
-    (fun N x ↦ DeltaFunctor.ElementwiseEffaceable.exists_mono (F := restrictedCohomologyDelta Λ
+  refine CategoryTheory.DeltaFunctor.bijective_app_succ _ 0 (bijective_geometricComparison_app_zero B X Λ f K hK y)
+    (fun N x ↦ CategoryTheory.DeltaFunctor.ElementwiseEffaceable.exists_mono (F := restrictedCohomologyDelta Λ
       (geometricFundamentalGroupMap B X f K hK y)) x) (fun N ξ ↦ ?_) M
   obtain ⟨W, π, hπf, hπe, hπs, hξ⟩ := exists_unit_map_eq_zero_of_eq_one B X
     (y.map (fieldBaseChangeObjProj B X f K hK).hom) Λ f K N ξ
@@ -193,3 +195,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

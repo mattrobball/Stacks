@@ -38,9 +38,10 @@ functor being fully faithful.
 * [Stacks Project, Tag 0G3E](https://stacks.math.columbia.edu/tag/0G3E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AdicCompletionFlatTensor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AdicCompletionFlatTensor
 
 attribute [local instance] HasDerivedCategory.standard
   Dualizing.hasProductsOfShape_nat_derivedCategory
@@ -296,3 +297,4 @@ theorem nonempty_derivedCompletion_iso_adicCompletion_of_linearEquiv
 end Dualizing
 
 end
+end Stacks

@@ -60,11 +60,13 @@ composition isomorphisms of inverse images; it is
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -81,9 +83,9 @@ instance isGrothendieckAbelian_moduleCatMax :
 
 /-- Sheaves of `Λ`-modules on a small pro-étale site form a Grothendieck abelian category at the
 universe of their sections. -/
-instance isGrothendieckAbelian_proetaleModuleSheaf (X : Scheme.{u}) :
+instance isGrothendieckAbelian_proetaleModuleSheaf (X : AlgebraicGeometry.Scheme.{u}) :
     IsGrothendieckAbelian.{max (u + 1) v w}
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :=
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :=
   have := isGrothendieckAbelian_moduleCatMax.{v, max (u + 1) w} Λ
   Sheaf.isGrothendieckAbelian_of_essentiallySmall _ _
 
@@ -91,31 +93,31 @@ variable {Λ}
 
 /-- Direct image of pro-étale sheaves of `Λ`-modules along a morphism of schemes: restriction
 along pro-étale base change. -/
-abbrev proetaleModuleDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    Sheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) :=
+abbrev proetaleModuleDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ) :=
   (Scheme.proetaleBaseChange g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-    (Scheme.ProEt.topology X) (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology X) (AlgebraicGeometry.Scheme.ProEt.topology Z)
 
 /-- Direct image is additive, being a right adjoint. -/
-instance additive_proetaleModuleDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
+instance additive_proetaleModuleDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     (proetaleModuleDirectImage.{u, v, w} (Λ := Λ) g).Additive := by
   have := (proetaleModuleInverseImageAdjunction.{u, v, w} Λ g).rightAdjoint_preservesLimits.{0, 0}
   exact Functor.additive_of_preserves_binary_products _
 
 /-- Direct image applied degreewise to unbounded complexes, followed by the localization onto
 the derived category of the target. Its right derived functor is `Rf_*`. -/
-abbrev proetaleModulePushforwardToDerivedCategory {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    HomotopyCategory (Sheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ))
+abbrev proetaleModulePushforwardToDerivedCategory {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    HomotopyCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ))
         (ComplexShape.up ℤ) ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :=
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :=
   (proetaleModuleDirectImage.{u, v, w} (Λ := Λ) g).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
     DerivedCategory.Qh
 
 /-- Degreewise direct image followed by localization has a pointwise right derived functor with
 respect to quasi-isomorphisms. -/
 instance hasPointwiseRightDerivedFunctor_proetaleModulePushforwardToDerivedCategory
-    {Z X : Scheme.{u}} (g : Z ⟶ X) :
+    {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     Functor.HasPointwiseRightDerivedFunctor
       (proetaleModulePushforwardToDerivedCategory.{u, v, w} (Λ := Λ) g)
       (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) :=
@@ -124,14 +126,14 @@ instance hasPointwiseRightDerivedFunctor_proetaleModulePushforwardToDerivedCateg
 
 /-- **The derived direct image `Rf_*`** of pro-étale sheaves of `Λ`-modules on unbounded derived
 categories: the total right derived functor of degreewise direct image. -/
-abbrev proetaleModuleDerivedDirectImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    DerivedCategory (Sheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)) ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :=
+abbrev proetaleModuleDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)) ⥤
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :=
   (proetaleModulePushforwardToDerivedCategory.{u, v, w} (Λ := Λ) g).totalRightDerived
     DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ))
 
 /-- The unit of the derived direct image. -/
-abbrev proetaleModuleDerivedDirectImageUnit {Z X : Scheme.{u}} (g : Z ⟶ X) :
+abbrev proetaleModuleDerivedDirectImageUnit {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     proetaleModulePushforwardToDerivedCategory.{u, v, w} (Λ := Λ) g ⟶
       DerivedCategory.Qh ⋙ proetaleModuleDerivedDirectImage.{u, v, w} g :=
   (proetaleModulePushforwardToDerivedCategory.{u, v, w} (Λ := Λ) g).totalRightDerivedUnit
@@ -139,7 +141,7 @@ abbrev proetaleModuleDerivedDirectImageUnit {Z X : Scheme.{u}} (g : Z ⟶ X) :
 
 /-- `Rf_*`, with its unit, is a right derived functor of degreewise direct image with respect to
 quasi-isomorphisms. -/
-instance isRightDerivedFunctor_proetaleModuleDerivedDirectImage {Z X : Scheme.{u}}
+instance isRightDerivedFunctor_proetaleModuleDerivedDirectImage {Z X : AlgebraicGeometry.Scheme.{u}}
     (g : Z ⟶ X) :
     (proetaleModuleDerivedDirectImage.{u, v, w} (Λ := Λ) g).IsRightDerivedFunctor
       (proetaleModuleDerivedDirectImageUnit.{u, v, w} g)
@@ -149,14 +151,14 @@ instance isRightDerivedFunctor_proetaleModuleDerivedDirectImage {Z X : Scheme.{u
 
 /-- **The inverse image `f⁻¹`** on unbounded derived categories of pro-étale sheaves of
 `Λ`-modules, induced by the exact inverse image. -/
-abbrev proetaleModuleDerivedInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) :
-    DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) ⥤
-      DerivedCategory (Sheaf (Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)) :=
+abbrev proetaleModuleDerivedInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
+    DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) ⥤
+      DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology Z) (ModuleCat.{max (u + 1) v w} Λ)) :=
   (proetaleModuleInverseImage.{u, v, w} g Λ).mapDerivedCategory
 
 /-- **The derived adjunction `f⁻¹ ⊣ Rf_*`** on unbounded derived categories of pro-étale sheaves
 of `Λ`-modules. -/
-def proetaleModuleDerivedAdjunction {Z X : Scheme.{u}} (g : Z ⟶ X) :
+def proetaleModuleDerivedAdjunction {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) :
     proetaleModuleDerivedInverseImage.{u, v, w} (Λ := Λ) g ⊣
       proetaleModuleDerivedDirectImage.{u, v, w} g :=
   Stacks.DerivedFunctor.derivedAdjunction (proetaleModuleInverseImageAdjunction.{u, v, w} Λ g)
@@ -166,15 +168,15 @@ def proetaleModuleDerivedAdjunction {Z X : Scheme.{u}} (g : Z ⟶ X) :
 
 /-- Inverse image along `b` followed by inverse image along `a` is inverse image along `a ≫ b`,
 on derived categories. -/
-def proetaleModuleDerivedInverseImageCompIso {Y Z X : Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ X) :
+def proetaleModuleDerivedInverseImageCompIso {Y Z X : AlgebraicGeometry.Scheme.{u}} (a : Y ⟶ Z) (b : Z ⟶ X) :
     proetaleModuleDerivedInverseImage.{u, v, w} (Λ := Λ) b ⋙
         proetaleModuleDerivedInverseImage.{u, v, w} a ≅
       proetaleModuleDerivedInverseImage.{u, v, w} (a ≫ b) :=
-  Functor.mapDerivedCategoryCompIsoOfCompIso (proetaleModuleInverseImageCompIso.{u, v, w} Λ a b)
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (proetaleModuleInverseImageCompIso.{u, v, w} Λ a b)
 
 section BaseChange
 
-variable {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
   (w : f' ≫ g = g' ≫ f)
 
 /-- The comparison `g'_* ⋙ f_* ≅ f'_* ⋙ g_*` of the two composite direct images around a
@@ -182,8 +184,8 @@ commutative square of schemes: both are direct image along the common composite 
 def proetaleModuleDirectImageSquare :
     proetaleModuleDirectImage.{u, v, w} (Λ := Λ) g' ⋙ proetaleModuleDirectImage.{u, v, w} f ≅
       proetaleModuleDirectImage.{u, v, w} (Λ := Λ) f' ⋙ proetaleModuleDirectImage.{u, v, w} g :=
-  Functor.sheafPushforwardSquare (Scheme.ProEt.topology X') (Scheme.ProEt.topology X)
-    (Scheme.ProEt.topology Y') (Scheme.ProEt.topology Y)
+  CategoryTheory.Functor.sheafPushforwardSquare (AlgebraicGeometry.Scheme.ProEt.topology X') (AlgebraicGeometry.Scheme.ProEt.topology X)
+    (AlgebraicGeometry.Scheme.ProEt.topology Y') (AlgebraicGeometry.Scheme.ProEt.topology Y)
     (Scheme.proetaleBaseChangeCompIso g' f ≪≫
       eqToIso (congrArg Scheme.proetaleBaseChange w.symm) ≪≫
       (Scheme.proetaleBaseChangeCompIso f' g).symm) (ModuleCat.{max (u + 1) v w} Λ)
@@ -221,7 +223,7 @@ def proetaleModuleDerivedBaseChange :
 
 /-- The base change map at an object. -/
 def proetaleModuleDerivedBaseChangeMap
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))) :
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))) :
     (proetaleModuleDerivedInverseImage.{u, v, w} g).obj
         ((proetaleModuleDerivedDirectImage.{u, v, w} f).obj K) ⟶
       (proetaleModuleDerivedDirectImage.{u, v, w} f').obj
@@ -231,3 +233,4 @@ def proetaleModuleDerivedBaseChangeMap
 end BaseChange
 
 end AlgebraicGeometry.ProEtale
+end Stacks

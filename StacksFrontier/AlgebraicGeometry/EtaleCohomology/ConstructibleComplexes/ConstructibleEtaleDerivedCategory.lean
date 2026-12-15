@@ -45,7 +45,7 @@ sheaves are constructible sheaves of `Λ`-modules. -/
 @[stacks 095W "the full subcategory of D(X_ét, Λ) of complexes whose cohomology sheaves are \
   constructible, for module sections in any universe containing that of the schemes",
   sga "5 IIIB 6.1"]
-public abbrev ConstructibleEtaleDerivedCategory (B : BigEtaleSite.{u}) (X : B.Scheme)
+public abbrev ConstructibleEtaleDerivedCategory (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
     (Λ : Type r) [Ring Λ] :=
   ConstructibleDerivedCategory.{u, max u w, r} B X Λ
 

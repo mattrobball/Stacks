@@ -39,6 +39,7 @@ the dimension.
 * [Stacks Project, Tag 03J6](https://stacks.math.columbia.edu/tag/03J6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -46,6 +47,7 @@ open scoped TensorProduct
 universe u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The dimension of a module which is a quotient of `n` copies of a finite algebra is at
 most `n` times the dimension of that algebra. -/
@@ -216,3 +218,4 @@ theorem finite_and_finrank_le_of_finrank_fiber_le {k B A : Type u} [Field k] [Co
 end Algebra
 
 end
+end Stacks

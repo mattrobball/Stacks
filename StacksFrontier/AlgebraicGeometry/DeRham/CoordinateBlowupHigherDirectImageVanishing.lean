@@ -74,7 +74,7 @@ theorem isZero_homology_schemeDerivedPushforward_of_isZero_rightDerived {X S : S
     (h : IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).rightDerived q).obj
       F)) :
     IsZero ((DerivedCategory.homologyFunctor S.Modules (q : ℤ)).obj
-      ((schemeDerivedPushforward f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F))) := by
+      ((AlgebraicGeometry.schemeDerivedPushforward f).obj ((DerivedCategory.singleFunctor X.Modules 0).obj F))) := by
   have h1 := Stacks.AlgebraicGeometry.HigherDirectImageQcoh.sectionsRightDerivedPushforwardIso
     f F q
   have h2 : IsZero (((Scheme.Modules.pushforward f).rightDerived q).obj F) := by
@@ -120,7 +120,7 @@ theorem isZero_rightDerived_sections_coordinateBlowup (F : (coordinateBlowup R m
 theorem isZero_homology_coordinateBlowupDerivedPushforward
     (F : (coordinateBlowup R m n).Modules) [F.IsQuasicoherent] (q : ℤ) (hq : (n : ℤ) ≤ q) :
     IsZero ((DerivedCategory.homologyFunctor _ q).obj
-      ((schemeDerivedPushforward (coordinateBlowupToAmbient R m n)).obj
+      ((AlgebraicGeometry.schemeDerivedPushforward (coordinateBlowupToAmbient R m n)).obj
         ((DerivedCategory.singleFunctor _ 0).obj F))) := by
   obtain ⟨q, rfl⟩ : ∃ k : ℕ, q = k := ⟨q.toNat, by omega⟩
   exact isZero_homology_schemeDerivedPushforward_of_isZero_rightDerived _ F q
@@ -131,9 +131,9 @@ model that the uniqueness half of the proof of [Stacks, Tag 0G5J] uses. -/
 theorem isZero_homology_coordinateBlowupFormsDerivedDirectImage (a : ℕ) (q : ℤ)
     (hq : (n : ℤ) ≤ q) :
     IsZero ((DerivedCategory.homologyFunctor _ q).obj
-      ((schemeDerivedPushforward (coordinateBlowupToAmbient R m n)).obj
+      ((AlgebraicGeometry.schemeDerivedPushforward (coordinateBlowupToAmbient R m n)).obj
         (formsSingle (coordinateBlowupToBase R m n) a))) :=
-  have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms (coordinateBlowupToBase R m n) a
+  have := AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (coordinateBlowupToBase R m n) a
   isZero_homology_coordinateBlowupDerivedPushforward R m n _ q hq
 
 end Stacks.DeRham

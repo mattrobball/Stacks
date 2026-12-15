@@ -79,15 +79,17 @@ itself is `Stacks.AlgebraicGeometry.ReflexiveModules.schemeRingedSite`.
 * [Stacks Project, Tag 01SA](https://stacks.math.columbia.edu/tag/01SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- The inverse image `f⁻¹𝒪_Y` of the structure sheaf of the target of a morphism of schemes
 `f : X ⟶ Y`, a sheaf of commutative rings on `X`. -/
@@ -142,3 +144,4 @@ theorem inverseImageRingedSite_O :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

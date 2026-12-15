@@ -59,15 +59,17 @@ underlying `V`, not equal to it; `CategoryTheory.Over.mkIdTerminal` identifies t
 * [Stacks Project, Tag 0BL3](https://stacks.math.columbia.edu/tag/0BL3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The big fppf site of `S` contains every object representing `Mor_V(Z, X)` for a finite
 locally free `z` and an affine `x`.** An affine morphism satisfies the fibrewise hypothesis on
@@ -141,3 +143,4 @@ theorem exists_contains_isom_representing_prodOverBase {V Zs Xs : BigFppfOver B 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

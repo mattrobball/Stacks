@@ -25,16 +25,18 @@ the union of the supports of `F₁` and `F₃`.
 * [Stacks Project, Tag 08AN](https://stacks.math.columbia.edu/tag/08AN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -48,7 +50,7 @@ private theorem subsingleton_of_isLimit_fork {A D E : Type w} (left : A ⟶ D)
   exact ⟨fun a b => (congrArg (· a) hfac).symm.trans
     ((congrArg left (hA.elim _ _)).trans (congrArg (· b) hfac))⟩
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The support of the middle term of a short exact sequence of `𝒪_X`-modules is contained in
 the union of the supports of the outer two.** -/
@@ -78,3 +80,4 @@ theorem supportOfSheaf_middle_subset_union (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

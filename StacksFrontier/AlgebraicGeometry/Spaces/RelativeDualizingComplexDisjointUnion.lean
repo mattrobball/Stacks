@@ -16,16 +16,18 @@ glue to a pair on `Z/V` which is a relative dualizing complex, by Stacks 0E60 ap
 * `AlgebraicGeometry.Space.nonempty_relativeDualizingComplex_of_isColimit_cofan`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on small étale sites, which are not
 -- `SmallCategory`; at low priority the standard model chooses nothing where a global one exists.
@@ -38,8 +40,8 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   sheafTensor_obj_additive_inverseImageRingedSite_over
   hasMapBifunctor_sheafTensor_inverseImageRingedSite_over
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **A relative dualizing complex over a disjoint union of affines.** Let `V` be the disjoint
 union, in the fppf sheaves of sets, of affine algebraic spaces `Y i`, and let `f : Z ⟶ V` be
@@ -80,3 +82,4 @@ theorem nonempty_relativeDualizingComplex_of_isColimit_cofan
 end AlgebraicGeometry.Space
 
 end
+end Stacks

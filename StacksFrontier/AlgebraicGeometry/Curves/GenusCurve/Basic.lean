@@ -40,29 +40,32 @@ presentation, so clients do not need to supply that instance.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The `i`-th cohomology of the structure sheaf of `X`, with scalars retained over the ring
 defining the chosen affine base. -/
 noncomputable abbrev structureSheafCohomology {R : Type u} [CommRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) (i : ℕ) : ModuleCat.{u} R :=
-  letI : (moduleSpecΓFunctor (R := .of R)).Additive := ⟨by intro M N φ ψ; ext x; rfl⟩
-  ((((Scheme.Modules.pushforward f) ⋙ moduleSpecΓFunctor).rightDerived i).obj
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) (i : ℕ) : ModuleCat.{u} R :=
+  letI : (AlgebraicGeometry.moduleSpecΓFunctor (R := .of R)).Additive := ⟨by intro M N φ ψ; ext x; rfl⟩
+  ((((AlgebraicGeometry.Scheme.Modules.pushforward f) ⋙ AlgebraicGeometry.moduleSpecΓFunctor).rightDerived i).obj
     (SheafOfModules.unit X.ringCatSheaf))
 
 /-- The genus of a scheme `X` over a field `k`, namely `dim_k H¹(X, 𝒪_X)`. -/
 @[stacks 0BY7, stacks 0B9W "smooth projective geometrically irreducible curve over a field"]
-noncomputable def genus {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) : ℕ := Module.finrank k (structureSheafCohomology f 1)
+noncomputable def genus {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) : ℕ := Module.finrank k (structureSheafCohomology f 1)
 
 /-- The genus is the dimension over the base field of the first cohomology of the structure
 sheaf. -/
 @[simp] theorem genus_eq_finrank_structureSheafCohomology {k : Type u} [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
     genus f = Module.finrank k (structureSheafCohomology f 1) := rfl
 
 end AlgebraicGeometry
+end Stacks

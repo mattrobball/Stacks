@@ -98,7 +98,7 @@ theorem isInfinitesimalSectionsComplete_tensorPowModule_of_cover
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) +
         krullDimToEInt (dimClosureAt X x) > ((1 : ℤ) : EInt))
     (m : ℕ) :
-    IsInfinitesimalSectionsComplete (zeroScheme X M σ).subschemeι
+    IsInfinitesimalSectionsComplete (AlgebraicGeometry.zeroScheme X M σ).subschemeι
       (Stacks.Ample.tensorPowModule X M (m : ℤ)) := by
   have : IsNoetherianRing (sectionRing M) := isNoetherianRing_sectionRing M k g hM
   have hI : (Ideal.span (Set.range fun j => DirectSum.of (powSections M) 1 (t j))).FG :=
@@ -109,7 +109,7 @@ theorem isInfinitesimalSectionsComplete_tensorPowModule_of_cover
     Stacks.AmpleGlobalGeneration.isQuasicoherent_of_isInvertibleModule _
   have hQ := isIdealPowerQuotientSectionsComplete_natTensorPow_of_localCohomology_torsion M hM σ
     t hcov haff hI ⟨c, hc 1 (by norm_num)⟩ ⟨c, hc 2 le_rfl⟩ m
-  exact (isInfinitesimalSectionsComplete_iff_quotientSections _ (zeroScheme X M σ)
+  exact (isInfinitesimalSectionsComplete_iff_quotientSections _ (AlgebraicGeometry.zeroScheme X M σ)
     (Scheme.IdealSheafData.ker_subschemeι _) (Stacks.TensorPowers.natTensorPow M m)).mpr hQ
 
 /-- **Condition (2) of [Stacks, Tag 0EJZ] for the zero scheme of an ample section.** Let `k` be
@@ -122,8 +122,8 @@ theorem sectionsCompleteAmplePowers_zeroScheme_of_depth
     (k : Type u) [Field k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
     (hL : AlgebraicGeometry.Scheme.Modules.IsAmple X L) (s : Γ(L, ⊤))
-    (hdepth : Stacks.FundamentalGroup.DepthAddDimGtOneOutsideSupport X (zeroScheme X L s)) :
-    Stacks.FundamentalGroup.SectionsCompleteAmplePowers (zeroScheme X L s).subschemeι := by
+    (hdepth : Stacks.FundamentalGroup.DepthAddDimGtOneOutsideSupport X (AlgebraicGeometry.zeroScheme X L s)) :
+    Stacks.FundamentalGroup.SectionsCompleteAmplePowers (AlgebraicGeometry.zeroScheme X L s).subschemeι := by
   have hLs : Stacks.Ample.IsAmple X L :=
     (Stacks.PowerFamilyBridge.modulesIsAmple_iff_isAmple X L).mp hL
   obtain ⟨e, r, t, he, hLe, haff, hcov⟩ := exists_degreeOne_affine_cover L hLs
@@ -138,14 +138,14 @@ theorem sectionsCompleteAmplePowers_zeroScheme_of_depth
         (degreeOneSection _ (sectionPowTensorPow L s e)) : Set X) =
         Stacks.Ample.nonvanishingLocus _ (sectionPowTensorPow L s e) := by
       rw [Stacks.AmpleFiniteAvoidance.coe_nvOpen, nvLocus_degreeOneSection]
-    have hx' : x ∉ ((zeroScheme X (Stacks.Ample.tensorPowModule X L (e : ℤ))
+    have hx' : x ∉ ((AlgebraicGeometry.zeroScheme X (Stacks.Ample.tensorPowModule X L (e : ℤ))
         (sectionPowTensorPow L s e)).support : Set X) :=
       notMem_support_zeroScheme_of_notMem_asHomogeneousIdeal _ hLe (sectionPowTensorPow L s e)
         (degreeOneSection _ (sectionPowTensorPow L s e)) hs x
         ((mem_nvOpen_iff_notMem_asHomogeneousIdeal _ hLe one_pos _ x).mp hx)
     rw [hsupp] at hx'
     exact hdepth x hx'
-  have hJ : ∀ m : ℕ, IsInfinitesimalSectionsComplete (zeroScheme X L s).subschemeι
+  have hJ : ∀ m : ℕ, IsInfinitesimalSectionsComplete (AlgebraicGeometry.zeroScheme X L s).subschemeι
       (Stacks.Ample.tensorPowModule X (Stacks.Ample.tensorPowModule X L (e : ℤ)) (m : ℤ)) :=
     fun m => (isInfinitesimalSectionsComplete_subschemeι_iff_of_pow_le he
       (zeroScheme_sectionPowTensorPow L s e).ge (zeroScheme_sectionPowTensorPow_le L s he) _).mp

@@ -398,9 +398,9 @@ theorem deformationMap_appLE_paramChartOf (W : U.affineOpens) (W' : U'.Opens)
 
 /-- **The inverse image of `Z(t⁻¹)` under the morphism of deformation spaces is `Z(t⁻¹)`.** -/
 theorem comap_zeroScheme_paramGlobal :
-    (Stacks.Divisors.zeroScheme (deformationSpace J) (Scheme.unitModule (deformationSpace J))
+    (Stacks.Divisors.zeroScheme (deformationSpace J) (AlgebraicGeometry.Scheme.unitModule (deformationSpace J))
         (paramGlobal J)).comap (deformationMap h J J' hJ) =
-      Stacks.Divisors.zeroScheme (deformationSpace J') (Scheme.unitModule (deformationSpace J'))
+      Stacks.Divisors.zeroScheme (deformationSpace J') (AlgebraicGeometry.Scheme.unitModule (deformationSpace J'))
         (paramGlobal J') := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun P : Σ W : U.affineOpens, {W' : U'.affineOpens // W'.val ≤ h ⁻¹ᵁ W.val} =>

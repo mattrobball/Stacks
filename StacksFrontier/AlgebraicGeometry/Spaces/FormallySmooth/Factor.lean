@@ -32,15 +32,17 @@ Tag 049S.
 * [Stacks Project, Tag 04G5](https://stacks.math.columbia.edu/tag/04G5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
 
 /-- A lift for `a` is a lift for `a ≫ b` of the postcomposed square. -/
@@ -54,8 +56,8 @@ set of lifts of a fixed section over an affine square-zero thickening. -/
 public lemma liftingSet_comp_eq (a : F ⟶ G) (b : G ⟶ H)
     (hb : FormallyUnramified b)
     (T T' : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T'))
     (i : T ⟶ T') (hi : IsSquareZeroClosedImmersion B S hS i)
     (x : F.obj (op T)) (y : G.obj (op T'))
     (hxy : a.app (op T) x = G.map i.op y) :
@@ -110,3 +112,4 @@ public theorem formallyUnramified_left_of_comp (a : F ⟶ G) (b : G ⟶ H)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

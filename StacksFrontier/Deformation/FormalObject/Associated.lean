@@ -47,15 +47,16 @@ transition maps.  Cocartesianness makes the arrow satisfying the displayed trian
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The morphism associated to a formal object -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w uF vF
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 variable {F : Type uF} [Category.{vF} F]
@@ -363,3 +364,4 @@ public noncomputable def associatedMorphism
 end
 
 end Deformation
+end Stacks

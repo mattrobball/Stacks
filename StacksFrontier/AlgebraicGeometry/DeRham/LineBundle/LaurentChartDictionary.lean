@@ -132,11 +132,11 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- **Isomorphic `𝒪_X`-modules have linearly isomorphic sections over every open.** This
 generalizes `AlgebraicGeometry.Scheme.Modules.sectionsTopLinearEquivOfIso`, which is the case
 `W = ⊤`, and subsumes it: the body is the same with the open as a parameter. -/
-def sectionsLinearEquivOfIso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearEquivOfIso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
     (W : Y.Opens) : Γ(M, W) ≃ₗ[Γ(Y, W)] Γ(N, W) :=
   LinearEquiv.ofLinearMap
-    (sectionsLinearMap e.hom W)
-    (sectionsLinearMap e.inv W)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap e.hom W)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap e.inv W)
     (LinearMap.ext fun x => by
       change e.hom.app W (e.inv.app W x) = x
       rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id,
@@ -150,9 +150,9 @@ def sectionsLinearEquivOfIso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
 
 /-- The forward map of `Scheme.Modules.sectionsLinearEquivOfIso` is the isomorphism on
 sections. -/
-theorem sectionsLinearEquivOfIso_apply {Y : Scheme.{u}} {M N : Y.Modules}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearEquivOfIso_apply {Y : Scheme.{u}} {M N : Y.Modules}
     (e : M ≅ N) (W : Y.Opens) (x : Γ(M, W)) :
-    sectionsLinearEquivOfIso e W x = e.hom.app W x :=
+    Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearEquivOfIso e W x = e.hom.app W x :=
   rfl
 
 /-! ### The degree-one exterior power of a module on a scheme -/
@@ -165,24 +165,24 @@ with its target read at `AlgebraicGeometry.Scheme.Modules.exteriorPower F 1`, wh
 is `X.Modules`. The reverse isomorphism is
 `AlgebraicGeometry.Scheme.Modules.exteriorPowerOneIsoSelf`; what this one carries, and what the
 generation statements below consume, is `exteriorGeneratorIsoSelf_hom`. -/
-def exteriorGeneratorIsoSelf {X : Scheme.{u}} (F : X.Modules) : F ≅ exteriorPower F 1 :=
-  (_root_.SheafOfModules.algebras _ F).exteriorGeneratorIso
+def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGeneratorIsoSelf {X : Scheme.{u}} (F : X.Modules) : F ≅ Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F 1 :=
+  (Stacks.SheafOfModules.algebras _ F).exteriorGeneratorIso
 
 /-- **The identification `F ≅ ⋀¹ F` is the degree-one generator of the exterior algebra.** -/
-theorem exteriorGeneratorIsoSelf_hom {X : Scheme.{u}} (F : X.Modules) :
-    (exteriorGeneratorIsoSelf F).hom = exteriorGenerator F :=
-  (_root_.SheafOfModules.algebras _ F).exteriorGeneratorIso_hom
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGeneratorIsoSelf_hom {X : Scheme.{u}} (F : X.Modules) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGeneratorIsoSelf F).hom = Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F :=
+  (Stacks.SheafOfModules.algebras _ F).exteriorGeneratorIso_hom
 
 /-- **The degree-one generator of the exterior algebra is surjective on sections over every
 open**, being an isomorphism of sheaves of modules. The implicit degree-one piece is named
 `exteriorPower F 1` rather than left to unification, so that the statement is type-correct at
 `implicit` transparency and rewrites fire inside it. -/
-theorem exteriorGenerator_sections_surjective {X : Scheme.{u}} (F : X.Modules) (W : X.Opens) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator_sections_surjective {X : Scheme.{u}} (F : X.Modules) (W : X.Opens) :
     Function.Surjective
-      (sectionsLinearMap (N := exteriorPower F 1) (exteriorGenerator F) W) := fun y => by
-  obtain ⟨x, hx⟩ := (sectionsLinearEquivOfIso (exteriorGeneratorIsoSelf F) W).surjective y
+      (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (N := Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F 1) (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F) W) := fun y => by
+  obtain ⟨x, hx⟩ := (Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearEquivOfIso (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGeneratorIsoSelf F) W).surjective y
   refine ⟨x, ?_⟩
-  rw [sectionsLinearMap_apply, ← exteriorGeneratorIsoSelf_hom F]
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearMap_apply, ← Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGeneratorIsoSelf_hom F]
   exact hx
 
 end AlgebraicGeometry.Scheme.Modules
@@ -205,47 +205,47 @@ of functions on a bigger one. -/
 open: `Stacks.Smooth.cotangentSheaf`, which Tag 01UT is stated for, against
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentials`, which the differential forms are built
 from. -/
-def differentialsSectionsEquiv (W : X.Opens) :
-    Γ(Stacks.Smooth.cotangentSheaf f, W) ≃ₗ[Γ(X, W)] Γ(relativeDifferentials f, W) :=
-  Scheme.Modules.sectionsLinearEquivOfIso (cotangentSheafIso f).symm W
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.differentialsSectionsEquiv (W : X.Opens) :
+    Γ(Stacks.Smooth.cotangentSheaf f, W) ≃ₗ[Γ(X, W)] Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, W) :=
+  Stacks.AlgebraicGeometry.Scheme.Modules.sectionsLinearEquivOfIso (Stacks.AlgebraicGeometry.Scheme.Hom.cotangentSheafIso f).symm W
 
 /-- **The universal relative derivation read on sections** over an open: the map
 `d : Γ(X, W) → Γ(Ω_{X/S}, W)`, with its target named at the `Γ` spelling, which is the one
 carrying the module structure the spans below are taken over. -/
-def universalDSections (W : X.Opens) : Γ(X, W) →+ Γ(relativeDifferentials f, W) :=
-  (universalRelativeDerivation f).d
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections (W : X.Opens) : Γ(X, W) →+ Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, W) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation f).d
 
 /-- **The chart comparison** `Ω[Γ(X, U)⁄Γ(S, V)] ≃ₗ Γ(Ω_{X/S}, U)` for an affine open `U` of `X`
 mapping into an affine open `V` of `S`: Tag 01UT carried from `Stacks.Smooth.cotangentSheaf` onto
 `AlgebraicGeometry.Scheme.Hom.relativeDifferentials`. -/
-def kaehlerChartEquiv {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.kaehlerChartEquiv {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V) :
     letI := Stacks.Smooth.algebraAppLE f hUV
-    Ω[Γ(X, U)⁄Γ(S, V)] ≃ₗ[Γ(X, U)] Γ(relativeDifferentials f, U) :=
+    Ω[Γ(X, U)⁄Γ(S, V)] ≃ₗ[Γ(X, U)] Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f, U) :=
   letI := Stacks.Smooth.algebraAppLE f hUV
-  (Stacks.Smooth.cotangentSectionsEquiv f hU hV hUV).trans (differentialsSectionsEquiv f U)
+  (Stacks.Smooth.cotangentSectionsEquiv f hU hV hUV).trans (Stacks.AlgebraicGeometry.Scheme.Hom.differentialsSectionsEquiv f U)
 
 /-- **The chart comparison carries the Kähler differential to the universal relative
 derivation.** -/
-theorem kaehlerChartEquiv_D {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.kaehlerChartEquiv_D {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) (a : Γ(X, U)) :
     letI := Stacks.Smooth.algebraAppLE f hUV
-    kaehlerChartEquiv f hU hV hUV (KaehlerDifferential.D Γ(S, V) Γ(X, U) a) =
-      universalDSections f U a := by
+    Stacks.AlgebraicGeometry.Scheme.Hom.kaehlerChartEquiv f hU hV hUV (KaehlerDifferential.D Γ(S, V) Γ(X, U) a) =
+      Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U a := by
   let := Stacks.Smooth.algebraAppLE f hUV
-  refine Eq.trans (congrArg (differentialsSectionsEquiv f U)
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.differentialsSectionsEquiv f U)
     (Stacks.Smooth.cotangentSectionsEquiv_D f hU hV hUV a)) ?_
   exact PresheafOfModulesOfCommRing.Derivation.congr_d
-    (universalDerivation_postcomp_ofCotangentSheaf f) a
+    (Stacks.AlgebraicGeometry.Scheme.Hom.universalDerivation_postcomp_ofCotangentSheaf f) a
 
 /-- **The sections of `Ω_{X/S}` over an affine chart are generated by the differentials of the
 functions there.** -/
-theorem span_range_universalDSections_eq_top {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.span_range_universalDSections_eq_top {U : X.Opens} {V : S.Opens} (hU : IsAffineOpen U)
     (hV : IsAffineOpen V) (hUV : U ≤ f ⁻¹ᵁ V) :
-    Submodule.span Γ(X, U) (Set.range (universalDSections f U)) = ⊤ := by
+    Submodule.span Γ(X, U) (Set.range (Stacks.AlgebraicGeometry.Scheme.Hom.universalDSections f U)) = ⊤ := by
   let := Stacks.Smooth.algebraAppLE f hUV
   refine Submodule.eq_top_iff'.mpr fun x => ?_
-  obtain ⟨y, rfl⟩ := (kaehlerChartEquiv f hU hV hUV).surjective x
+  obtain ⟨y, rfl⟩ := (Stacks.AlgebraicGeometry.Scheme.Hom.kaehlerChartEquiv f hU hV hUV).surjective x
   have hy : y ∈ Submodule.span Γ(X, U)
       (Set.range (KaehlerDifferential.D Γ(S, V) Γ(X, U))) := by
     rw [KaehlerDifferential.span_range_derivation]
@@ -253,7 +253,7 @@ theorem span_range_universalDSections_eq_top {U : X.Opens} {V : S.Opens} (hU : I
   induction hy using Submodule.span_induction with
   | mem z hz =>
       obtain ⟨a, rfl⟩ := hz
-      exact Submodule.subset_span ⟨a, (kaehlerChartEquiv_D f hU hV hUV a).symm⟩
+      exact Submodule.subset_span ⟨a, (Stacks.AlgebraicGeometry.Scheme.Hom.kaehlerChartEquiv_D f hU hV hUV a).symm⟩
   | zero => rw [map_zero]; exact Submodule.zero_mem _
   | add z w _ _ hz hw => rw [map_add]; exact Submodule.add_mem _ hz hw
   | smul r z _ hz => rw [map_smul]; exact Submodule.smul_mem _ r hz
@@ -285,9 +285,9 @@ def Situation.laurentGeneratorSections (V : D.laurentSpectrum.Opens) :
     Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase, V) →ₗ[
         Γ(D.laurentSpectrum, V)]
       Γ(D.laurentForms 1, V) :=
-  Scheme.Modules.sectionsLinearMap
+  AlgebraicGeometry.Scheme.Modules.sectionsLinearMap
     (N := D.laurentForms 1)
-    (Scheme.Modules.exteriorGenerator
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase)) V
 
 /-- The relative de Rham differential of a function on `L^⋆` is the universal relative
@@ -358,7 +358,7 @@ def Situation.laurentFormsChartIso (U : D.X.affineOpens) (p : ℕ) :
     (X := D.laurentSpectrum) (U := D.laurentSpectrumToBase ⁻¹ᵁ U.val)
     (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase)
     (D.isAffineOpen_laurentPreimage U.property)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
+    (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase)) p
 
 /-! ### The Kähler differentials of the chart -/
@@ -453,7 +453,7 @@ over every open of `L^⋆`. This is the second factor of `Situation.laurentDiffe
 what carries the generation statement for `Ω_{L^⋆/S}` one degree up. -/
 theorem Situation.laurentGeneratorSections_surjective (W : D.laurentSpectrum.Opens) :
     Function.Surjective (D.laurentGeneratorSections W) :=
-  Scheme.Modules.exteriorGenerator_sections_surjective _ W
+  AlgebraicGeometry.Scheme.Modules.exteriorGenerator_sections_surjective _ W
 
 /-- **The sections of `Ω^1_{L^⋆/S}` over the chart are generated by the relative de Rham
 differentials of the functions there.** The differential is the universal relative derivation

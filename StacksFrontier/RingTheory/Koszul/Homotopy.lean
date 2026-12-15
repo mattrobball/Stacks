@@ -39,6 +39,7 @@ in degree `n` is `Koszul.wedgeLeft i n`, left multiplication by
 * [Stacks Project, Tag 0626](https://stacks.math.columbia.edu/tag/0626)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -163,3 +164,4 @@ public theorem koszulSeq_smul_nullHomotopic_and_span_le_annihilator
 end Koszul
 
 end
+end Stacks

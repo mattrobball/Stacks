@@ -111,14 +111,14 @@ theorem exteriorPower_twistingSheaf_eq_zero (d : ℤ) {q : ℕ} (hq : 1 < q)
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) (q : ℤ)).val.obj U) :
     z = 0 :=
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
           ↥(_root_.AlgebraicGeometry.Proj (polyGrading R n)))
         (_root_.AlgebraicGeometry.Proj (polyGrading R n)).sheaf)
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) 1 :=
     isFiniteLocallyFreeOfRank_twistingSheaf R n d
   Stacks.SheafOfModules.TopWedge.exteriorPower_eq_zero_of_lt
     (Osharp := (_root_.AlgebraicGeometry.Proj (polyGrading R n)).sheaf)
-    (_root_.SheafOfModules.algebras _
+    (SheafOfModules.algebras _
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) 1 q hq U z
 
 /-- **`⋀^q 𝒪(d) = 0` on `ℙⁿ_R` for `q ≥ 2`.** The exterior power has rank `binom(1, q) = 0`, so
@@ -133,7 +133,7 @@ theorem isZero_exteriorPower_twistingSheaf (d : ℤ) {q : ℕ} (hq : 1 < q) :
       (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d) 1 :=
     isFiniteLocallyFreeOfRank_twistingSheaf R n d
   have h0 : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := Sheaf.toRingCat (Opens.grothendieckTopology
+      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology
           ↥(_root_.AlgebraicGeometry.Proj (polyGrading R n)))
         (_root_.AlgebraicGeometry.Proj (polyGrading R n)).sheaf)
       (Scheme.Modules.exteriorPower

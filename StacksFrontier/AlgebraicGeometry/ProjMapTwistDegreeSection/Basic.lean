@@ -139,18 +139,18 @@ through `AlgebraicGeometry.Scheme.Modules.pullbackCongr` rather than raw `Catego
 public def pullbackTwistCompositeIso (ψ : 𝒮 →+*ᵍ ℬ)
     (hψ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒮).map ψ)
     (hdom : mapDomain 𝒮 ℬ ψ = ⊤) (n : ℤ) (htw : IsIso (twistMap 𝒮 ℬ ψ n)) :
-    (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).obj (twistingSheaf 𝒮 n) ≅
-      twistingSheaf ℬ n :=
+    (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   have := htw
   ((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒮 ℬ ψ hψ hdom)).symm.app
-        (twistingSheaf 𝒮 n) ≪≫
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) ≪≫
       ((Scheme.Modules.pullbackComp (baseChange 𝒮 ℬ ψ hdom) (mapHom 𝒮 ℬ ψ)).app
-          (twistingSheaf 𝒮 n)).symm ≪≫
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n)).symm ≪≫
       (Scheme.Modules.pullback (baseChange 𝒮 ℬ ψ hdom)).mapIso (asIso (twistMap 𝒮 ℬ ψ n))) ≪≫
     ((Scheme.Modules.pullbackComp (baseChange 𝒮 ℬ ψ hdom) (mapDomain 𝒮 ℬ ψ).ι).app
-          (twistingSheaf ℬ n) ≪≫
-      (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒮 ℬ ψ hdom)).app (twistingSheaf ℬ n) ≪≫
-      (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).app (twistingSheaf ℬ n))
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≪≫
+      (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒮 ℬ ψ hdom)).app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≪≫
+      (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
 
 /-- A composite of three module morphisms, evaluated on a global section, is computed stepwise. -/
 private theorem comp_comp_app_of {W : Scheme.{u}} {M₀ M₁ M₂ M₃ : W.Modules} (a : M₀ ⟶ M₁)
@@ -167,22 +167,22 @@ public theorem head_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
     (hψ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒮).map ψ)
     (hdom : mapDomain 𝒮 ℬ ψ = ⊤) (n : ℕ) (a : 𝒮 n) :
     (((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒮 ℬ ψ hψ hdom)).inv.app
-          (twistingSheaf 𝒮 (n : ℤ)) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) ≫
         (Scheme.Modules.pullbackComp (baseChange 𝒮 ℬ ψ hdom) (mapHom 𝒮 ℬ ψ)).inv.app
-          (twistingSheaf 𝒮 (n : ℤ)) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) ≫
         (Scheme.Modules.pullback (baseChange 𝒮 ℬ ψ hdom)).map
           (twistMap 𝒮 ℬ ψ (n : ℤ))).val.app (op ⊤))
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
-          (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a)) =
       pullbackSection (baseChange 𝒮 ℬ ψ hdom)
-        ((Scheme.Modules.pullback (mapDomain 𝒮 ℬ ψ).ι).obj (twistingSheaf ℬ (n : ℤ)))
-        (pullbackSection (mapDomain 𝒮 ℬ ψ).ι (twistingSheaf ℬ (n : ℤ))
-          (degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩)) :=
+        ((Scheme.Modules.pullback (mapDomain 𝒮 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)))
+        (pullbackSection (mapDomain 𝒮 ℬ ψ).ι (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))
+          (ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩)) :=
   comp_comp_app_of _ _ _ ⊤
     (pullbackCongr_inv_pullbackSection (baseChange_comp_mapHom 𝒮 ℬ ψ hψ hdom)
-      (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a))
     (pullbackComp_inv_pullbackSection (baseChange 𝒮 ℬ ψ hdom) (mapHom 𝒮 ℬ ψ)
-      (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a))
     ((pullback_map_pullbackSection (baseChange 𝒮 ℬ ψ hdom) (twistMap 𝒮 ℬ ψ (n : ℤ)) _).trans
       (congrArg (pullbackSection (baseChange 𝒮 ℬ ψ hdom) _)
         (twistMap_degreeSection 𝒮 ℬ ψ n a)))
@@ -193,42 +193,42 @@ isomorphism undoing the factorisation of `baseChange_comp_ι`, the congruence co
 composite to the identity, and the pullback along the identity. -/
 public theorem tail_degreeSection (ψ : 𝒮 →+*ᵍ ℬ) (hdom : mapDomain 𝒮 ℬ ψ = ⊤) (n : ℕ) (b : ℬ n) :
     (((Scheme.Modules.pullbackComp (baseChange 𝒮 ℬ ψ hdom) (mapDomain 𝒮 ℬ ψ).ι).hom.app
-          (twistingSheaf ℬ (n : ℤ)) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) ≫
         (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒮 ℬ ψ hdom)).hom.app
-          (twistingSheaf ℬ (n : ℤ)) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) ≫
         (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.app
-          (twistingSheaf ℬ (n : ℤ))).val.app (op ⊤))
+          (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))).val.app (op ⊤))
         (pullbackSection (baseChange 𝒮 ℬ ψ hdom)
-          ((Scheme.Modules.pullback (mapDomain 𝒮 ℬ ψ).ι).obj (twistingSheaf ℬ (n : ℤ)))
-          (pullbackSection (mapDomain 𝒮 ℬ ψ).ι (twistingSheaf ℬ (n : ℤ)) (degreeSection ℬ n b))) =
-      degreeSection ℬ n b :=
+          ((Scheme.Modules.pullback (mapDomain 𝒮 ℬ ψ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)))
+          (pullbackSection (mapDomain 𝒮 ℬ ψ).ι (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection ℬ n b))) =
+      ProjectiveSpectrum.Proj.degreeSection ℬ n b :=
   comp_comp_app_of _ _ _ ⊤
     (pullbackComp_hom_pullbackSection (baseChange 𝒮 ℬ ψ hdom) (mapDomain 𝒮 ℬ ψ).ι
-      (twistingSheaf ℬ (n : ℤ)) (degreeSection ℬ n b))
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection ℬ n b))
     (pullbackCongr_hom_pullbackSection (baseChange_comp_ι 𝒮 ℬ ψ hdom)
-      (twistingSheaf ℬ (n : ℤ)) (degreeSection ℬ n b))
-    (pullbackId_hom_pullbackSection (AlgebraicGeometry.Proj ℬ) (twistingSheaf ℬ (n : ℤ))
-      (degreeSection ℬ n b))
+      (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection ℬ n b))
+    (pullbackId_hom_pullbackSection (AlgebraicGeometry.Proj ℬ) (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ))
+      (ProjectiveSpectrum.Proj.degreeSection ℬ n b))
 
 /-- **The whole six-factor composite on a homogeneous global section.** -/
 public theorem composite_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
     (hψ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒮).map ψ)
     (hdom : mapDomain 𝒮 ℬ ψ = ⊤) (n : ℕ) (a : 𝒮 n) :
     ((((Scheme.Modules.pullbackCongr (baseChange_comp_mapHom 𝒮 ℬ ψ hψ hdom)).inv.app
-            (twistingSheaf 𝒮 (n : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) ≫
           (Scheme.Modules.pullbackComp (baseChange 𝒮 ℬ ψ hdom) (mapHom 𝒮 ℬ ψ)).inv.app
-            (twistingSheaf 𝒮 (n : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) ≫
           (Scheme.Modules.pullback (baseChange 𝒮 ℬ ψ hdom)).map
             (twistMap 𝒮 ℬ ψ (n : ℤ))) ≫
         ((Scheme.Modules.pullbackComp (baseChange 𝒮 ℬ ψ hdom) (mapDomain 𝒮 ℬ ψ).ι).hom.app
-              (twistingSheaf ℬ (n : ℤ)) ≫
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) ≫
           (Scheme.Modules.pullbackCongr (baseChange_comp_ι 𝒮 ℬ ψ hdom)).hom.app
-            (twistingSheaf ℬ (n : ℤ)) ≫
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)) ≫
           (Scheme.Modules.pullbackId (AlgebraicGeometry.Proj ℬ)).hom.app
-            (twistingSheaf ℬ (n : ℤ)))).val.app (op ⊤))
+            (ProjectiveSpectrum.Proj.twistingSheaf ℬ (n : ℤ)))).val.app (op ⊤))
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
-          (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a)) =
+      ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
   (comp_app_of _ _ ⊤ (head_degreeSection ψ hψ hdom n a)).trans
     (tail_degreeSection ψ hdom n ⟨ψ a, ψ.map_mem a.property⟩)
 
@@ -244,8 +244,8 @@ public theorem pullbackTwistCompositeIso_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
     (hdom : mapDomain 𝒮 ℬ ψ = ⊤) (n : ℕ) (htw : IsIso (twistMap 𝒮 ℬ ψ (n : ℤ))) (a : 𝒮 n) :
     (pullbackTwistCompositeIso ψ hψ hdom (n : ℤ) htw).hom.val.app (op ⊤)
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
-          (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a)) =
+      ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
   composite_degreeSection ψ hψ hdom n a
 
 /-- **The named comparison, from the same hypotheses as
@@ -260,8 +260,8 @@ public def pullbackTwistIso (ψ : 𝒮 →+*ᵍ ℬ)
     (hψ : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒮).map ψ)
     (hsurj : Function.Surjective (ψ : S → B))
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤) (n : ℤ) :
-    (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).obj (twistingSheaf 𝒮 n) ≅
-      twistingSheaf ℬ n :=
+    (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n) ≅
+      ProjectiveSpectrum.Proj.twistingSheaf ℬ n :=
   have hev : ∀ᶠ d : ℕ in atTop, Function.Surjective (GradedRingHom.gradedAddHom ψ d) :=
     Eventually.of_forall fun d => Proj.gradedAddHom_surjective_of_surjective ψ hsurj d
   have hdom : mapDomain 𝒮 ℬ ψ = ⊤ :=
@@ -279,8 +279,8 @@ public theorem pullbackTwistIso_degreeSection (ψ : 𝒮 →+*ᵍ ℬ)
     (hgen : Algebra.adjoin (𝒮 0) (𝒮 1 : Set S) = ⊤) (n : ℕ) (a : 𝒮 n) :
     (pullbackTwistIso ψ hψ hsurj hgen (n : ℤ)).hom.val.app (op ⊤)
         (pullbackSection (AlgebraicGeometry.Proj.map ψ hψ)
-          (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n a)) =
-      degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
+          (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (n : ℤ)) (ProjectiveSpectrum.Proj.degreeSection 𝒮 n a)) =
+      ProjectiveSpectrum.Proj.degreeSection ℬ n ⟨ψ a, ψ.map_mem a.property⟩ :=
   pullbackTwistCompositeIso_degreeSection ψ hψ _ n _ a
 
 end Stacks.AlgebraicGeometry.ProjMapTwistDegreeSection

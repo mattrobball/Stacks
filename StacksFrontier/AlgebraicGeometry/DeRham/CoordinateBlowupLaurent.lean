@@ -199,7 +199,7 @@ theorem mem_pow_iff {N : ℕ} (a : Γ(coordinateAmbient R m n, ⊤)) :
     a ∈ (Stacks.MoreMorphisms.coordinateIdeal R m n).ideal
         (Stacks.MoreMorphisms.topAffineOpen R m n) ^ N ↔
       (Stacks.MoreMorphisms.gammaEquiv R m n).symm a ∈
-        Ideal.span (Set.range fun j : Fin n => (X (Sum.inr j) : MvPolynomial (Fin m ⊕ Fin n) R))
+        Ideal.span (Set.range fun j : Fin n => (MvPolynomial.X (Sum.inr j) : MvPolynomial (Fin m ⊕ Fin n) R))
           ^ N := by
   rw [Stacks.MoreMorphisms.coordinateIdeal_ideal_top, ← Ideal.map_pow,
     Ideal.map_comap_of_equiv, Ideal.mem_comap]

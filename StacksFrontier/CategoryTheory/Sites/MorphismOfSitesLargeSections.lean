@@ -69,9 +69,10 @@ discharged once the declaration abstracts its universe parameters.
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u w t z q
 
@@ -104,6 +105,7 @@ theorem preservesColimitsOfShape_lim_of_colim
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The `u`-small subfunctors of a `Type (max u w)`-valued functor on a `Type u`-small
 category. -/
@@ -215,11 +217,11 @@ private theorem preservesFiniteLimits_of_small
   intro I _ _
   have : PreservesFilteredColimitsOfSize.{max u w, max u w}
       (lim : (I ⥤ C ⥤ Type (max u w)) ⥤ _) := ⟨fun _ _ _ =>
-    preservesColimitsOfShape_lim_of_colim⟩
+    Limits.preservesColimitsOfShape_lim_of_colim⟩
   have : PreservesFilteredColimitsOfSize.{max u w, max u w}
       (lim : (I ⥤ E) ⥤ E) := ⟨fun K _ _ =>
     have := he K
-    preservesColimitsOfShape_lim_of_colim⟩
+    Limits.preservesColimitsOfShape_lim_of_colim⟩
   constructor
   intro F
   have : PreservesColimitsOfSize.{max u w, max u w}
@@ -280,8 +282,8 @@ attribute [local instance 10000] Sheaf.instHasColimitsOfSize Sheaf.instHasColimi
   Limits.Types.instPreservesColimitsOfSizeUliftFunctor
   PreservesColimitsOfSize.preservesColimitsOfShape PreservesColimitsOfShape.preservesColimit
   GrothendieckTopology.instPreservesSheafification
-  preservesPointwiseLKEOfHasPointwiseAndPreservesPointwise
-  sheafPullbackConstruction.instIsRightAdjointSheafSheafPushforwardContinuousOfHasWeakSheafify
+  Functor.preservesPointwiseLKEOfHasPointwiseAndPreservesPointwise
+  Functor.sheafPullbackConstruction.instIsRightAdjointSheafSheafPushforwardContinuousOfHasWeakSheafify
 
 /-- **Exactness of the inverse image of a morphism of sites does not depend on the universe of
 the sections.** For a morphism of sites `f : (D, K) → (C, J)` given by `a : C ⥤ D`, Stacks 00X1
@@ -290,7 +292,7 @@ it is then left exact on `Type (max u w)`-valued sheaves for every `w`. -/
 theorem preservesFiniteLimits_sheafPullback_largeSections
     {C D : Type u} [Category.{u} C] [Category.{u} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-    {a : C ⥤ D} (h : a.IsMorphismOfSites J K) :
+    {a : C ⥤ D} (h : (IsMorphismOfSites a J K)) :
     letI := h.isContinuous
     PreservesFiniteLimits (a.sheafPullback (Type (max u w)) J K) := by
   let _ := h.isContinuous
@@ -362,7 +364,7 @@ the universe of the two sites. Stacks 00XC itself,
 noncomputable def IsMorphismOfSites.morphismOfTopoiLargeSections
     {C D : Type u} [Category.{u} C] [Category.{u} D]
     {J : GrothendieckTopology C} {K : GrothendieckTopology D}
-    {a : C ⥤ D} (h : a.IsMorphismOfSites J K) :
+    {a : C ⥤ D} (h : (IsMorphismOfSites a J K)) :
     MorphismOfTopoi (Sheaf K (Type (max u w))) (Sheaf J (Type (max u w))) :=
   haveI := h.isContinuous
   morphismOfTopoiOfPreservesFiniteLimits J K a
@@ -371,3 +373,4 @@ noncomputable def IsMorphismOfSites.morphismOfTopoiLargeSections
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -123,9 +123,10 @@ here.
 * [Stacks Project, Tag 06K5](https://stacks.math.columbia.edu/tag/06K5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -201,6 +202,7 @@ theorem map_inverseArrow (D : GroupoidInFunctors.{u, v, w} C) {T T' : C} (f : T 
 end Deformation.GroupoidInFunctors
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
@@ -210,7 +212,7 @@ section `(1_T, z)` of the ambient fibre product factors through the open subspac
 In the reading of Stacks 04RT, where a pair over `T` is a `T`-valued family of finite
 collections of arrows with source `a`, this is the condition `z ∈ Z` on a `T`-valued point `z`
 of `X` with `f ∘ z = a`. -/
-def ContainsArrow (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+def ContainsArrow (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y T : AlgebraicSpaces B S hS} (f : X ⟶ Y) (p : FiniteOpenSubspace B S hS f T)
     (z : T ⟶ X) (hz : z.hom ≫ f.hom = p.toBase.hom) : Prop :=
   ∃ l : T.obj ⟶ p.subspace.toFunctor,
@@ -223,7 +225,7 @@ The hypotheses are the data that Stacks 04PE, part (2), supplies for the morphis
 `T ⟶ (X/Y)_fin` naming the pair; the factorization of `(1_V, z)` over `V` is transported along
 the cartesian square, and the resulting pointwise membership assembles into a factorization
 over `T`. -/
-theorem containsArrow_of_pointwise (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+theorem containsArrow_of_pointwise (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (T : AlgebraicSpaces B S hS)
     (p : FiniteOpenSubspace B S hS f T) (z : T ⟶ X) (hz : z.hom ≫ f.hom = p.toBase.hom)
     (q : ∀ V : BigFppfOver B S hS, ((schemeSpace V).obj ⟶ T.obj) →
@@ -266,7 +268,7 @@ theorem containsArrow_of_pointwise (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 
 /-- Containment of the section induced by `σ` passes to a base change: if the pair `q` over
 `T'` is cartesian over the pair `p` over `T` along `g`, and `p` contains the section, then so
 does `q`. -/
-theorem containsSection_of_isPullback (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem containsSection_of_isPullback (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (σ : Y ⟶ X)
     (hσ : σ.hom ≫ f.hom = 𝟙 Y.obj) {T T' : AlgebraicSpaces B S hS}
     (p : FiniteOpenSubspace B S hS f T) (q : FiniteOpenSubspace B S hS f T')
@@ -298,7 +300,7 @@ end Space
 
 namespace GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Equal morphisms of presheaves have equal values. -/
@@ -498,7 +500,7 @@ with source `a` and target `b`: it is the identity on the base component and com
 the inverse of `z` on the arrow component. -/
 noncomputable def translateFwd (z : T ⟶ G.arrows) (hzs : z.hom ≫ G.source.hom = a.hom)
     (hzt : z.hom ≫ G.target.hom = b.hom) :
-    pullback a.hom G.source.hom ⟶ pullback b.hom G.source.hom :=
+    Limits.pullback a.hom G.source.hom ⟶ Limits.pullback b.hom G.source.hom :=
   pullback.lift (pullback.fst a.hom G.source.hom)
     (composeHom (pullback.snd a.hom G.source.hom)
       ((pullback.fst a.hom G.source.hom ≫ z.hom) ≫ (inverseHom G).hom)
@@ -543,7 +545,7 @@ theorem translateBwd_lift (z : T ⟶ G.arrows)
 /-- The morphism `c(-, z) : T ×_{b, U, s} R ⟶ T ×_{a, U, s} R` inverse to `c(-, i ∘ z)`. -/
 noncomputable def translateBwd (z : T ⟶ G.arrows) (hzs : z.hom ≫ G.source.hom = a.hom)
     (hzt : z.hom ≫ G.target.hom = b.hom) :
-    pullback b.hom G.source.hom ⟶ pullback a.hom G.source.hom :=
+    Limits.pullback b.hom G.source.hom ⟶ Limits.pullback a.hom G.source.hom :=
   pullback.lift (pullback.fst b.hom G.source.hom)
     (composeHom (pullback.snd b.hom G.source.hom)
       (pullback.fst b.hom G.source.hom ≫ z.hom)
@@ -609,7 +611,7 @@ and target `b`, the rule `c(-, i ∘ z)` is an isomorphism
 `T ×_{a, U, s} R ≅ T ×_{b, U, s} R` with inverse `c(-, z)`. -/
 noncomputable def translateAmbientIso (z : T ⟶ G.arrows)
     (hzs : z.hom ≫ G.source.hom = a.hom) (hzt : z.hom ≫ G.target.hom = b.hom) :
-    pullback a.hom G.source.hom ≅ pullback b.hom G.source.hom where
+    Limits.pullback a.hom G.source.hom ≅ Limits.pullback b.hom G.source.hom where
   hom := translateFwd z hzs hzt
   inv := translateBwd z hzs hzt
   hom_inv_id := translateFwd_translateBwd z hzs hzt
@@ -894,3 +896,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -52,17 +52,19 @@ tensor product is needed anywhere.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Coeff
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism of the small étale site of `S` commutes with the structure morphisms. -/
 theorem smallEtaleStructureHom_comp {U U' : SmallEtale B S hS} (k : U' ⟶ U) :
@@ -94,7 +96,7 @@ theorem smallEtaleCoeff_comp {U U' : SmallEtale B S hS} (k : U' ⟶ U) :
   have h : (AlgebraicGeometry.SmallEtale.schemeStructureHom B S hS U).appTop ≫
       ((SmallEtale.toScheme B S hS).map k).appTop =
       (AlgebraicGeometry.SmallEtale.schemeStructureHom B S hS U').appTop := by
-    rw [← Scheme.Hom.comp_appTop, smallEtaleStructureHom_comp]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, smallEtaleStructureHom_comp]
   have h' := congrArg CommRingCat.Hom.hom h
   rw [CommRingCat.hom_comp] at h'
   rw [smallEtaleCoeff, smallEtaleCoeff, ← h', RingHom.comp_assoc]
@@ -119,7 +121,7 @@ the chart's global functions, with the coefficients of `P` pushed along `ψ` and
 
 This is the datum step (2) of the proof of [Stacks Project, Tag 04I6] produces from a standard
 presentation of an affine chart, and which step (3) needs on both the source and the target. -/
-structure SolutionPresentation (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure SolutionPresentation (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R : Type u} [CommRing R] (ψ : R →+* ↥Γ(S, ⊤)) {n : ℕ}
     (P : Fin n → MvPolynomial (Fin n) R) where
   /-- The presented object of the small étale site. -/
@@ -135,7 +137,7 @@ structure SolutionPresentation (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.C
 
 namespace SolutionPresentation
 
-variable {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigEtaleSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {R : Type u} [CommRing R] {ψ : R →+* ↥Γ(S, ⊤)} {n : ℕ}
   {P : Fin n → MvPolynomial (Fin n) R} (pres : SolutionPresentation B S hS ψ P)
 
@@ -244,14 +246,14 @@ For `Y` affine and `V` an affine chart with a standard presentation of `Γ(V, �
 
 section Affine
 
-variable {B : BigEtaleSite.{u}} {Y : B.Scheme} [IsAffine (B.inclusion.obj Y)]
+variable {B : BigEtaleSite.{u}} {Y : B.Scheme} [AlgebraicGeometry.IsAffine (B.inclusion.obj Y)]
   (V : SmallEtale B Y.obj Y.property)
-  [IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] {n : ℕ}
+  [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y.obj Y.property).obj V)] {n : ℕ}
   (P : Fin n → MvPolynomial (Fin n) Γ(B.inclusion.obj Y, ⊤))
   (pres : Stacks.EtaleCohomology.StandardPresentationOver
     ((SmallEtale.toScheme B Y.obj Y.property).obj V) (B.inclusion.map V.obj.hom) P)
 
-omit [IsAffine (B.inclusion.obj Y)] in
+omit [AlgebraicGeometry.IsAffine (B.inclusion.obj Y)] in
 /-- With `ψ = 𝟙`, the coefficient map of a chart is restriction along its structure morphism. -/
 theorem smallEtaleCoeff_id (U : SmallEtale B Y.obj Y.property) :
     smallEtaleCoeff B Y.obj Y.property (RingHom.id ↥Γ(B.inclusion.obj Y, ⊤)) U =
@@ -291,3 +293,4 @@ end Affine
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -35,40 +35,42 @@ neighbourhood in the proof of [Stacks, Tag 03Q9] for global sections.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism whose composite with an isomorphism is étale is étale. -/
-private lemma etale_of_comp_isIso {A B C : Scheme.{u}} (a : A ⟶ B) (g : B ⟶ C) [IsIso g]
-    (h : Etale (a ≫ g)) : Etale a := by
+private lemma etale_of_comp_isIso {A B C : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (g : B ⟶ C) [IsIso g]
+    (h : AlgebraicGeometry.Etale (a ≫ g)) : AlgebraicGeometry.Etale a := by
   rw [show a = (a ≫ g) ≫ inv g by simp]
   infer_instance
 
 /-- The composite of an étale morphism with an isomorphism is étale. -/
-private lemma etale_isIso_comp {A B C : Scheme.{u}} (g : A ⟶ B) (a : B ⟶ C) [IsIso g]
-    (h : Etale a) : Etale (g ≫ a) :=
+private lemma etale_isIso_comp {A B C : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ B) (a : B ⟶ C) [IsIso g]
+    (h : AlgebraicGeometry.Etale a) : AlgebraicGeometry.Etale (g ≫ a) :=
   inferInstance
 
 /-- The composite of an étale morphism followed by an isomorphism is étale. -/
-private lemma etale_comp_isIso {A B C : Scheme.{u}} (a : A ⟶ B) (g : B ⟶ C) [IsIso g]
-    (h : Etale a) : Etale (a ≫ g) :=
+private lemma etale_comp_isIso {A B C : AlgebraicGeometry.Scheme.{u}} (a : A ⟶ B) (g : B ⟶ C) [IsIso g]
+    (h : AlgebraicGeometry.Etale a) : AlgebraicGeometry.Etale (a ≫ g) :=
   inferInstance
 
 /-- The source of a quasi-compact and quasi-separated morphism to a quasi-compact and
 quasi-separated space is quasi-compact and quasi-separated. -/
-private lemma compactSpace_and_quasiSeparatedSpace_of_hom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace Y] [QuasiSeparatedSpace Y] :
+private lemma compactSpace_and_quasiSeparatedSpace_of_hom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace Y] [QuasiSeparatedSpace Y] :
     CompactSpace X ∧ QuasiSeparatedSpace X :=
-  ⟨QuasiCompact.compactSpace_of_compactSpace f,
-    (quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance⟩
+  ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f,
+    (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace f).mp inferInstance⟩
 
 section Objects
 
-variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ Scheme.{u})
-  [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
+variable {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] (c : Cone D) (hc : IsLimit c)
 
 include hc in
@@ -78,9 +80,9 @@ theorem compactSpace_and_quasiSeparatedSpace_pt :
     CompactSpace c.pt ∧ QuasiSeparatedSpace c.pt := by
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have : IsAffineHom (c.π.app i₀) := isAffineHom_π_app_of_initiallySmall D c hc i₀
-  exact ⟨QuasiCompact.compactSpace_of_compactSpace (c.π.app i₀),
-    quasiSeparatedSpace_of_quasiSeparated (c.π.app i₀)⟩
+  have : AlgebraicGeometry.IsAffineHom (c.π.app i₀) := isAffineHom_π_app_of_initiallySmall D c hc i₀
+  exact ⟨AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (c.π.app i₀),
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app i₀)⟩
 
 include hc in
 /-- **An étale chart of the limit comes from a stage.** A quasi-compact and quasi-separated
@@ -88,16 +90,16 @@ scheme `U` étale over the limit `X` of a cofiltered system of quasi-compact and
 schemes with affine transition morphisms is the base change of a quasi-compact and
 quasi-separated scheme étale over some stage: this is [Stacks, Tag 01ZM] part (1) followed by
 [Stacks, Tag 07RP]. -/
-theorem exists_isPullback_etale_of_etale {U : Scheme.{u}} (u : U ⟶ c.pt) [Etale u]
+theorem exists_isPullback_etale_of_etale {U : AlgebraicGeometry.Scheme.{u}} (u : U ⟶ c.pt) [AlgebraicGeometry.Etale u]
     [CompactSpace U] [QuasiSeparatedSpace U] :
-    ∃ (i : I) (U' : Scheme.{u}) (u' : U' ⟶ D.obj i) (θ : U ⟶ U'),
-      Etale u' ∧ CompactSpace U' ∧ QuasiSeparatedSpace U' ∧ IsPullback θ u u' (c.π.app i) := by
+    ∃ (i : I) (U' : AlgebraicGeometry.Scheme.{u}) (u' : U' ⟶ D.obj i) (θ : U ⟶ U'),
+      AlgebraicGeometry.Etale u' ∧ CompactSpace U' ∧ QuasiSeparatedSpace U' ∧ IsPullback θ u u' (c.π.app i) := by
   obtain ⟨hcpt, hqs⟩ := compactSpace_and_quasiSeparatedSpace_pt D c hc
-  have : QuasiCompact u := quasiCompact_of_compactSpace u
-  have : QuasiSeparated u := QuasiSeparated.of_quasiSeparatedSpace u
+  have : AlgebraicGeometry.QuasiCompact u := AlgebraicGeometry.quasiCompact_of_compactSpace u
+  have : AlgebraicGeometry.QuasiSeparated u := AlgebraicGeometry.QuasiSeparated.of_quasiSeparatedSpace u
   have hfp : FinitePresentation (Over.mk u).hom :=
-    ⟨inferInstanceAs (LocallyOfFinitePresentation u), inferInstanceAs (QuasiCompact u),
-      inferInstanceAs (QuasiSeparated u)⟩
+    ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation u), inferInstanceAs (AlgebraicGeometry.QuasiCompact u),
+      inferInstanceAs (AlgebraicGeometry.QuasiSeparated u)⟩
   obtain ⟨i, Xi, hXi, ⟨e⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation D c hc (Over.mk u) hfp
   obtain ⟨_, _, _⟩ := hXi
@@ -106,10 +108,10 @@ theorem exists_isPullback_etale_of_etale {U : Scheme.{u}} (u : U ⟶ c.pt) [Etal
   let f₀ : Xi ⟶ Y₀ := Over.homMk Xi.hom (Category.comp_id _)
   have : CompactSpace Y₀.left := inferInstanceAs (CompactSpace (D.obj i))
   have : QuasiSeparatedSpace Y₀.left := inferInstanceAs (QuasiSeparatedSpace (D.obj i))
-  have : LocallyOfFinitePresentation f₀.left := inferInstanceAs
-    (LocallyOfFinitePresentation Xi.hom)
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f₀.left := inferInstanceAs
+    (AlgebraicGeometry.LocallyOfFinitePresentation Xi.hom)
   -- the base change of `f₀` to the limit is `u`, up to the isomorphism `e`
-  have hlim : Etale ((Over.pullback (c.π.app i)).map f₀).left := by
+  have hlim : AlgebraicGeometry.Etale ((Over.pullback (c.π.app i)).map f₀).left := by
     have hw : ((Over.pullback (c.π.app i)).map f₀).left ≫ pullback.snd (𝟙 (D.obj i))
         (c.π.app i) = e.inv.left ≫ u :=
       (overPullback_map_left_snd (c.π.app i) f₀).trans (Over.w e.inv).symm
@@ -117,7 +119,7 @@ theorem exists_isPullback_etale_of_etale {U : Scheme.{u}} (u : U ⟶ c.pt) [Etal
     exact etale_of_comp_isIso _ (pullback.snd (𝟙 (D.obj i)) (c.π.app i))
       (hw ▸ etale_isIso_comp _ _ inferInstance)
   obtain ⟨j, hj⟩ := exists_etale_pullback_of_isLimit D c hc i Xi Y₀ f₀
-  have hu' : Etale (pullback.snd Xi.hom (D.map j.hom)) := by
+  have hu' : AlgebraicGeometry.Etale (pullback.snd Xi.hom (D.map j.hom)) := by
     rw [← overPullback_map_left_snd (D.map j.hom) f₀]
     exact @etale_comp_isIso _ _ _ _ _
       (inferInstanceAs (IsIso (pullback.snd (𝟙 (D.obj i)) (D.map j.hom)))) hj
@@ -140,7 +142,7 @@ theorem exists_isPullback_etale_of_etale {U : Scheme.{u}} (u : U ⟶ c.pt) [Etal
   · simpa [e'] using (Over.w e.inv).symm
 
 /-- The comparison `U ×_{Xᵢ₀} X ⟶ U ×_{Xᵢ₀} Xⱼ` for a scheme `U` over the stage `Xᵢ₀`. -/
-noncomputable abbrev stageBaseChangeComparison {i₀ j : I} (e : j ⟶ i₀) {U : Scheme.{u}}
+noncomputable abbrev stageBaseChangeComparison {i₀ j : I} (e : j ⟶ i₀) {U : AlgebraicGeometry.Scheme.{u}}
     (u : U ⟶ D.obj i₀) :
     pullback (c.π.app i₀) u ⟶ pullback (D.map e) u :=
   pullback.lift (pullback.fst _ _ ≫ c.π.app j) (pullback.snd _ _)
@@ -154,16 +156,16 @@ finite presentation over a scheme `S` receiving `Xᵢ₀`. A morphism `U ×_{X�
 the composite of the comparison `U ×_{Xᵢ₀} X ⟶ U ×_{Xᵢ₀} Xⱼ` with a morphism `U ×_{Xᵢ₀} Xⱼ ⟶ W`
 over `S`, for some `j ⟶ i₀`. This is [Stacks, Tag 01ZC] for the system `U ×_{Xᵢ₀} Xⱼ`. -/
 @[ega "IV 8.13.1" "surjectivity", sga "3 VIB 3.8" "partial"]
-theorem exists_stage_hom_of_hom (i₀ : I) {U : Scheme.{u}} (u : U ⟶ D.obj i₀) [CompactSpace U]
-    [QuasiSeparatedSpace U] {S W : Scheme.{u}} (σ : D.obj i₀ ⟶ S) (w : W ⟶ S)
-    [LocallyOfFinitePresentation w] (φ : pullback (c.π.app i₀) u ⟶ W)
+theorem exists_stage_hom_of_hom (i₀ : I) {U : AlgebraicGeometry.Scheme.{u}} (u : U ⟶ D.obj i₀) [CompactSpace U]
+    [QuasiSeparatedSpace U] {S W : AlgebraicGeometry.Scheme.{u}} (σ : D.obj i₀ ⟶ S) (w : W ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation w] (φ : pullback (c.π.app i₀) u ⟶ W)
     (hφ : φ ≫ w = pullback.snd _ u ≫ u ≫ σ) :
     ∃ (j : I) (e : j ⟶ i₀) (ψ : pullback (D.map e) u ⟶ W),
       ψ ≫ w = pullback.snd _ u ≫ u ≫ σ ∧ stageBaseChangeComparison D c e u ≫ ψ = φ := by
   let H : Over (D.obj i₀) ⥤ Over S := Over.pullback u ⋙ Over.map (u ≫ σ)
   let G : Over i₀ ⥤ Over S := Over.post D ⋙ H
   let cG : Cone G := H.mapCone ((Over.conePost D i₀).obj c)
-  have : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   have h₂ : IsLimit ((Over.forget U).mapCone
       ((Over.pullback u).mapCone ((Over.conePost D i₀).obj c))) :=
     isLimitOfPreserves (Over.forget U)
@@ -172,10 +174,10 @@ theorem exists_stage_hom_of_hom (i₀ : I) {U : Scheme.{u}} (u : U ⟶ D.obj i�
   have hpres := (Scheme.locallyOfFinitePresentation_iff_isLimitPreservingOnAffineTransitions
     w).mp inferInstance (Over i₀) G
     (fun a b g => by
-      change IsAffineHom ((Over.pullback u).map ((Over.post D).map g)).left
+      change AlgebraicGeometry.IsAffineHom ((Over.pullback u).map ((Over.post D).map g)).left
       exact MorphismProperty.of_isPullback (overPullback_isPullback u ((Over.post D).obj a)
         ((Over.post D).obj b) ((Over.post D).map g))
-        (show IsAffineHom (D.map g.left) from inferInstance))
+        (show AlgebraicGeometry.IsAffineHom (D.map g.left) from inferInstance))
     (fun a => (compactSpace_and_quasiSeparatedSpace_of_hom
       (pullback.snd (D.map a.hom) u)).1)
     (fun a => (compactSpace_and_quasiSeparatedSpace_of_hom
@@ -185,11 +187,11 @@ theorem exists_stage_hom_of_hom (i₀ : I) {U : Scheme.{u}} (u : U ⟶ D.obj i�
   obtain ⟨k, ψ', hψ'⟩ := Types.jointly_surjective_of_isColimit hcol φ'
   exact ⟨k.unop.left, k.unop.hom, ψ'.left, Over.w ψ', congrArg CommaMorphism.left hψ'⟩
 
-omit [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+omit [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] in
 /-- **A chart of the limit modelled over a stage is modelled over every later stage.** If
 `V = U' ×_{Xᵢ} X`, then `V = (U' ×_{Xᵢ} Xⱼ) ×_{Xⱼ} X` for every `j ⟶ i`. -/
-theorem isPullback_stage_of_isPullback {i j : I} (e : j ⟶ i) {V U' : Scheme.{u}}
+theorem isPullback_stage_of_isPullback {i j : I} (e : j ⟶ i) {V U' : AlgebraicGeometry.Scheme.{u}}
     {v : V ⟶ c.pt} {u' : U' ⟶ D.obj i} {θ : V ⟶ U'} (h : IsPullback θ v u' (c.π.app i)) :
     IsPullback (pullback.lift θ (v ≫ c.π.app j) (by rw [h.w, Category.assoc, c.w e]))
       v (pullback.snd u' (D.map e)) (c.π.app j) := by
@@ -204,40 +206,41 @@ include hc in
 surjective. Then their base changes to some later stage `Xⱼ` are jointly surjective. The union of
 their images is open in `Xᵢ` and contains the image of `X`; its closed complement therefore misses
 the image of some `Xⱼ` ([Stacks, Tag 05F3]). -/
-theorem exists_stage_jointlySurjective {M : Type*} (i : I) (U' : M → Scheme.{u})
+theorem exists_stage_jointlySurjective {M : Type*} (i : I) (U' : M → AlgebraicGeometry.Scheme.{u})
     (u' : ∀ m, U' m ⟶ D.obj i) (hu' : ∀ m, IsOpenMap (u' m).base)
-    (hcov : ∀ z : c.pt, ∃ m, ∃ y : (pullback (u' m) (c.π.app i) : Scheme.{u}),
+    (hcov : ∀ z : c.pt, ∃ m, ∃ y : (pullback (u' m) (c.π.app i) : AlgebraicGeometry.Scheme.{u}),
       (pullback.snd (u' m) (c.π.app i)).base y = z) :
     ∃ (j : I) (e : j ⟶ i), ∀ x : D.obj j, ∃ m,
-      ∃ y : (pullback (u' m) (D.map e) : Scheme.{u}),
+      ∃ y : (pullback (u' m) (D.map e) : AlgebraicGeometry.Scheme.{u}),
         (pullback.snd (u' m) (D.map e)).base y = x := by
   have : InitiallySmall.{u} I := initiallySmall_of_essentiallySmall I
   let E : Set (D.obj i) := ⋃ m, Set.range (u' m).base
   have hEopen : IsOpen E := isOpen_iUnion fun m => (hu' m).isOpen_range
   let Cl : TopologicalSpace.Closeds (D.obj i) := ⟨Eᶜ, hEopen.isClosed_compl⟩
-  let Ii := Scheme.IdealSheafData.vanishingIdeal Cl
+  let Ii := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Cl
   have hrange : Set.range Ii.subschemeι.base = Eᶜ := by
-    rw [Scheme.IdealSheafData.range_subschemeι, Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     rfl
-  have : CompactSpace Ii.subscheme := QuasiCompact.compactSpace_of_compactSpace Ii.subschemeι
+  have : CompactSpace Ii.subscheme := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace Ii.subschemeι
   have hlim : ∀ z : c.pt, (c.π.app i).base z ∈ E := fun z => by
     obtain ⟨m, y, rfl⟩ := hcov z
     refine Set.mem_iUnion.mpr ⟨m, (pullback.fst (u' m) (c.π.app i)).base y, ?_⟩
-    rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
-  have hT : IsEmpty (pullback (c.π.app i) Ii.subschemeι : Scheme.{u}) := by
-    rw [Scheme.isEmpty_pullback_iff, hrange]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
+  have hT : IsEmpty (pullback (c.π.app i) Ii.subschemeι : AlgebraicGeometry.Scheme.{u}) := by
+    rw [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, hrange]
     exact Set.disjoint_compl_right_iff_subset.mpr (Set.range_subset_iff.mpr hlim)
   obtain ⟨j, e, he⟩ := exists_isEmpty_pullback_map_of_isEmpty_pullback_π_app D c hc i
     Ii.subschemeι hT
-  rw [Scheme.isEmpty_pullback_iff, hrange] at he
+  rw [AlgebraicGeometry.Scheme.isEmpty_pullback_iff, hrange] at he
   refine ⟨j, e, fun x => ?_⟩
   have hx : (D.map e).base x ∈ E := by
     by_contra hx
     exact Set.disjoint_left.mp he ⟨x, rfl⟩ hx
   obtain ⟨m, w, hw⟩ := Set.mem_iUnion.mp hx
-  obtain ⟨z, -, hz⟩ := Scheme.Pullback.exists_preimage_pullback w x hw
+  obtain ⟨z, -, hz⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback w x hw
   exact ⟨m, z, hz⟩
 
 end Objects
 
 end AlgebraicGeometry
+end Stacks

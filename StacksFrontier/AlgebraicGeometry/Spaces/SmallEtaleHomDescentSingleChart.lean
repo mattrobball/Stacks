@@ -28,9 +28,10 @@ as its two relocalizations to the kernel pair `W ×_X W` agree, and then the ext
 * [Stacks Project, Tag 03ED](https://stacks.math.columbia.edu/tag/03ED)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -113,3 +114,4 @@ theorem existsUnique_hom_of_single_chart_prod
 end AlgebraicGeometry.Space
 
 end
+end Stacks

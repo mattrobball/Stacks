@@ -97,7 +97,7 @@ two object arguments explicitly.
 @[expose] public noncomputable section
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.PresheafOfModules.ChangeOfRings
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open scoped TensorProduct
@@ -108,7 +108,7 @@ namespace Stacks.SheafOfModules
 
 section Braiding
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -143,7 +143,7 @@ Named once because that is the spelling the universal property of the tensor pro
 `f⁻¹O_D` — step 4 of the chain of Tag 03EL — is stated at, and writing it out inline makes every
 statement below unreadable. -/
 abbrev inverseImageModuleSheaf : Sheaf X.J (Type w) :=
-  Sheaf.moduleSheaf
+  CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F)
 
@@ -152,7 +152,7 @@ the product of the two module sheaves over the inverse-image structure sheaf —
 universal property of the tensor product over `f⁻¹O_D` is stated at. -/
 def pullbackTensorBottomPairing :
     inverseImageModuleSheaf f F ⨯ inverseImageModuleSheaf f G ⟶
-      Sheaf.moduleSheaf
+      CategoryTheory.Sheaf.moduleSheaf
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj
           (pullbackTensorTarget f F G)) :=
@@ -163,9 +163,9 @@ def pullbackTensorBottomPairing :
 swap of a pair. -/
 private lemma map_prodBraiding_prodObjMk {D : Type*} [Category D] [HasFiniteProducts D]
     (P : D ⥤ Type*) [PreservesFiniteProducts P] {A B : D} (x : P.obj A) (y : P.obj B) :
-    P.map (Limits.prod.braiding A B).hom (Functor.prodObjMk x y) = Functor.prodObjMk y x := by
-  rw [Limits.prod.braiding_hom, Functor.map_lift_apply, Functor.map_fst_prodObjMk,
-    Functor.map_snd_prodObjMk]
+    P.map (Limits.prod.braiding A B).hom (CategoryTheory.Functor.prodObjMk x y) = CategoryTheory.Functor.prodObjMk y x := by
+  rw [Limits.prod.braiding_hom, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_snd_prodObjMk]
 
 omit [Y.J.HasSheafCompose (forget₂ CommRingCat RingCat)] [Y.J.HasSheafCompose (forget RingCat)] in
 /-- **The braiding of a binary product on a pair of local sections.** It is stated over binders
@@ -173,33 +173,33 @@ typed as sections of the two module sheaves rather than as sections of `F` and `
 are definitionally but not syntactically equal, and against the second spelling the rewrites below
 report patterns they cannot find. -/
 lemma sectionsFunctor_map_prodBraiding_prodObjMk (U : Y.Cᵒᵖ)
-    (x : (Sheaf.sectionsFunctor Y.J U).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F))
-    (y : (Sheaf.sectionsFunctor Y.J U).obj
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)) :
-    (Sheaf.sectionsFunctor Y.J U).map
-        (Limits.prod.braiding (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom
-        (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w'} Y.J U) x y) =
-      Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w'} Y.J U) y x :=
+    (x : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F))
+    (y : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)) :
+    (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
+        (Limits.prod.braiding (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom
+        (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w'} Y.J U) x y) =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w'} Y.J U) y x :=
   map_prodBraiding_prodObjMk _ x y
 
 /-- The pair of local sections carried through the unit of `f⁻¹ ⊣ f_*`, declared once. This is
 the element every value formula of the chain of Tag 03EL stops at: the inverse image of an
 abstract morphism of topoi has no description on sections. -/
 def pullbackTensorUnitProdSection (U : Y.Cᵒᵖ) (a : F.val.obj U) (r : G.val.obj U) :
-    (Sheaf.sectionsFunctor Y.J U).obj
+    (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj
       (f.toToposHom.pushforward.obj
         (f.toToposHom.inverseImage.obj
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-            Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))) :=
-  (Sheaf.sectionsFunctor Y.J U).map
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+            CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))) :=
+  (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
     (f.toToposHom.adj.unit.app
-      (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-        Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))
-    (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w'} Y.J U)
-      (A := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-      (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) a r)
+      (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G))
+    (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w'} Y.J U)
+      (A := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+      (B := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) a r)
 
 omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}] in
@@ -209,7 +209,7 @@ binary product: both carry a pair of local sections to the pure tensor of their 
 unit of extension of scalars, in the opposite order. -/
 lemma pullbackTensorBottomPairing_comp_braiding :
     pullbackTensorBottomPairing f F G ≫
-        (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
+        (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
           ((SheafOfModules.restrictScalars f.fSharpInverseImage).map
             (tensorSheafBraiding X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
@@ -220,8 +220,8 @@ lemma pullbackTensorBottomPairing_comp_braiding :
     (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
     (fun V x s ↦ ?_)
   refine Eq.trans (pairingApp_comp _ _ V x s) ?_
-  refine Eq.trans (congrArg ((Sheaf.sectionsFunctor X.J V).map
-      ((Sheaf.moduleSheafFunctor
+  refine Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
         ((SheafOfModules.restrictScalars f.fSharpInverseImage).map
           (tensorSheafBraiding X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
@@ -230,29 +230,29 @@ lemma pullbackTensorBottomPairing_comp_braiding :
   refine Eq.trans (tensorSheafBraiding_tensorSectionsAt X.O.obj
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property V
     ((f.pullbackModules).obj F) ((f.pullbackModules).obj G) _ _) ?_
-  refine Eq.trans ?_ ((Sheaf.sectionsFunctor X.J V).map_comp_apply _ _ _).symm
+  refine Eq.trans ?_ ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map_comp_apply _ _ _).symm
   refine Eq.trans ?_
-    (congrArg ((Sheaf.sectionsFunctor X.J V).map (pullbackTensorBottomPairing f G F))
-      (map_prodBraiding_prodObjMk (Sheaf.sectionsFunctor X.J V) x s)).symm
+    (congrArg ((CategoryTheory.Sheaf.sectionsFunctor X.J V).map (pullbackTensorBottomPairing f G F))
+      (map_prodBraiding_prodObjMk (CategoryTheory.Sheaf.sectionsFunctor X.J V) x s)).symm
   exact (pairingApp_pullbackTensorBottom f G F V s x).symm
 
 /-- The product comparison of `f⁻¹` commutes with the braiding of a binary product. This is
 `CategoryTheory.Limits.map_braiding_hom_comp_prodComparison`, read at the two module sheaves. -/
 lemma prodComparison_comp_prodBraiding :
     Limits.prodComparison f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
         (Limits.prod.braiding (inverseImageModuleSheaf f F)
           (inverseImageModuleSheaf f G)).hom =
       f.toToposHom.inverseImage.map
-          (Limits.prod.braiding (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom ≫
+          (Limits.prod.braiding (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom ≫
         Limits.prodComparison f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) :=
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) :=
   (Limits.map_braiding_hom_comp_prodComparison f.toToposHom.inverseImage
-    (A := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-    (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)).symm
+    (A := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+    (B := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)).symm
 
 /-- **The braided bottom of the chain of Tag 03EL**: the braiding of the binary product followed
 by the product comparison and the pairing of the opposite order. Both sides of the braiding
@@ -260,28 +260,28 @@ coherence reduce to the direct image of this one morphism, evaluated at
 `pullbackTensorUnitProdSection`. -/
 def pullbackTensorBraidedBottomHom :
     f.toToposHom.inverseImage.obj
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ⟶
-      Sheaf.moduleSheaf
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ⟶
+      CategoryTheory.Sheaf.moduleSheaf
           (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj
           (pullbackTensorTarget f G F)) :=
   f.toToposHom.inverseImage.map
-      (Limits.prod.braiding (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom ≫
+      (Limits.prod.braiding (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom ≫
     (Limits.prodComparison f.toToposHom.inverseImage
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
       pullbackTensorBottomPairing f G F)
 
 /-- The bottom of the chain of Tag 03EL followed by the braiding of the target is
 `pullbackTensorBraidedBottomHom`. -/
 lemma pullbackTensorBottom_comp_braiding :
     (Limits.prodComparison f.toToposHom.inverseImage
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
           pullbackTensorBottomPairing f F G) ≫
-        (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
+        (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
           ((SheafOfModules.restrictScalars f.fSharpInverseImage).map
             (tensorSheafBraiding X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
@@ -289,8 +289,8 @@ lemma pullbackTensorBottom_comp_braiding :
       pullbackTensorBraidedBottomHom f F G :=
   (Category.assoc _ _ _).trans
     ((congrArg (fun z ↦ Limits.prodComparison f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ z)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ z)
         (pullbackTensorBottomPairing_comp_braiding f F G)).trans
       (((Category.assoc _ _ _).symm.trans
           (congrArg (fun z ↦ z ≫ pullbackTensorBottomPairing f G F)
@@ -303,11 +303,11 @@ lemma pullbackTensorTransposedComparison_val_app_unit_tmul (U : Y.Cᵒᵖ)
     (pullbackTensorTransposedComparison f F G).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val)).app U (a ⊗ₜ[(ringPresheaf Y.O.obj).obj U] r)) =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
         (f.toToposHom.pushforward.map
           (Limits.prodComparison f.toToposHom.inverseImage
-              (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-              (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
             pullbackTensorBottomPairing f F G))
         (pullbackTensorUnitProdSection f F G U a r) :=
   pullbackTensorStep2_symm_step3_symm_val_app_unit_tmul f F G
@@ -324,22 +324,22 @@ lemma pullbackTensorTransposedComparison_comp_braiding_val_app (U : Y.Cᵒᵖ)
               ((f.pullbackModules).obj F) ((f.pullbackModules).obj G)).hom).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val)).app U (a ⊗ₜ[(ringPresheaf Y.O.obj).obj U] r)) =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
         (f.toToposHom.pushforward.map (pullbackTensorBraidedBottomHom f F G))
         (pullbackTensorUnitProdSection f F G U a r) := by
-  refine Eq.trans (congrArg ((Sheaf.sectionsFunctor Y.J U).map
+  refine Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
       (f.toToposHom.pushforward.map
-        ((Sheaf.moduleSheafFunctor
+        ((CategoryTheory.Sheaf.moduleSheafFunctor
             (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
           ((SheafOfModules.restrictScalars f.fSharpInverseImage).map
             (tensorSheafBraiding X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property
               ((f.pullbackModules).obj F) ((f.pullbackModules).obj G)).hom))))
     (pullbackTensorTransposedComparison_val_app_unit_tmul f F G U a r)) ?_
-  refine Eq.trans ((Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _).symm ?_
-  refine Eq.trans (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _).symm ?_
+  refine Eq.trans (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m
       (pullbackTensorUnitProdSection f F G U a r))
     (f.toToposHom.pushforward.map_comp _ _).symm) ?_
-  exact congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map
+  exact congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
       (f.toToposHom.pushforward.map m) (pullbackTensorUnitProdSection f F G U a r))
     (pullbackTensorBottom_comp_braiding f F G)
 
@@ -350,65 +350,65 @@ lemma braiding_comp_pullbackTensorTransposedComparison_val_app (U : Y.Cᵒᵖ)
           pullbackTensorTransposedComparison f G F).val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction Y.O).unit.app
             (F.val ⊗ G.val)).app U (a ⊗ₜ[(ringPresheaf Y.O.obj).obj U] r)) =
-      (Sheaf.sectionsFunctor Y.J U).map
+      (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
         (f.toToposHom.pushforward.map (pullbackTensorBraidedBottomHom f F G))
         (pullbackTensorUnitProdSection f F G U a r) := by
   have hunit : (Limits.prod.braiding
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom ≫
         f.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
-            Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) =
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
+            CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) =
       f.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-            Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+            CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫
         f.toToposHom.pushforward.map
           (f.toToposHom.inverseImage.map
-            (Limits.prod.braiding (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-              (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom) :=
+            (Limits.prod.braiding (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+              (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom) :=
     f.toToposHom.adj.unit.naturality
-      (Limits.prod.braiding (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-        (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom
+      (Limits.prod.braiding (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+        (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)).hom
   refine Eq.trans (congrArg ((pullbackTensorTransposedComparison f G F).val.app U)
     (tensorSheafBraiding_tensorSectionsAt Y.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property U F G a r)) ?_
   refine Eq.trans (pullbackTensorTransposedComparison_val_app_unit_tmul f G F U r a) ?_
-  refine Eq.trans (congrArg ((Sheaf.sectionsFunctor Y.J U).map
+  refine Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
       (f.toToposHom.pushforward.map
         (Limits.prodComparison f.toToposHom.inverseImage
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
           pullbackTensorBottomPairing f G F)))
-    (congrArg ((Sheaf.sectionsFunctor Y.J U).map
+    (congrArg ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
         (f.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
-            Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)))
+          (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⨯
+            CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)))
       (sectionsFunctor_map_prodBraiding_prodObjMk F G U a r).symm)) ?_
-  refine Eq.trans (congrArg ((Sheaf.sectionsFunctor Y.J U).map
+  refine Eq.trans (congrArg ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
       (f.toToposHom.pushforward.map
         (Limits.prodComparison f.toToposHom.inverseImage
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
           pullbackTensorBottomPairing f G F)))
-    ((Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _).symm) ?_
-  refine Eq.trans ((Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _).symm ?_
-  refine Eq.trans (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m
-      (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w'} Y.J U)
-        (A := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-        (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) a r))
+    ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _).symm) ?_
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _).symm ?_
+  refine Eq.trans (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m
+      (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w'} Y.J U)
+        (A := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+        (B := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) a r))
     ((Category.assoc _ _ _).symm.trans (congrArg (fun z ↦ z ≫
       f.toToposHom.pushforward.map
         (Limits.prodComparison f.toToposHom.inverseImage
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
-            (Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
+            (CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F) ≫
           pullbackTensorBottomPairing f G F)) hunit))) ?_
-  refine Eq.trans (congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m
-      (Functor.prodObjMk (P := Sheaf.sectionsFunctor.{w'} Y.J U)
-        (A := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-        (B := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) a r))
+  refine Eq.trans (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m
+      (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w'} Y.J U)
+        (A := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
+        (B := CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) a r))
     (Category.assoc _ _ _)) ?_
-  refine Eq.trans ((Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _) ?_
-  exact congrArg (fun m ↦ (Sheaf.sectionsFunctor Y.J U).map m
+  refine Eq.trans ((CategoryTheory.Sheaf.sectionsFunctor Y.J U).map_comp_apply _ _ _) ?_
+  exact congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map m
       (pullbackTensorUnitProdSection f F G U a r))
     (f.toToposHom.pushforward.map_comp _ _).symm
 

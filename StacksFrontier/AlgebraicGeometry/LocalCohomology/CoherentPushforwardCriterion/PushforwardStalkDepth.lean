@@ -78,42 +78,45 @@ spellings of that action, so the localization hypothesis is passed positionally.
 * [Stacks Project, Tag 0345](https://stacks.math.columbia.edu/tag/0345)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A section over an affine open lies in the prime of a point exactly when its germ there lies in
 the maximal ideal of the local ring. -/
-private lemma IsAffineOpen.mem_primeIdealOf_iff_germ_mem_maximalIdeal {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) (x : U) (t : Γ(X, U)) :
+private lemma IsAffineOpen.mem_primeIdealOf_iff_germ_mem_maximalIdeal {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) (x : U) (t : Γ(X, U)) :
     t ∈ (hU.primeIdealOf x).asIdeal ↔
       X.presheaf.germ U x x.property t ∈ maximalIdeal (X.presheaf.stalk x) := by
-  rw [← hU.comap_maximalIdeal_germ x]
+  rw [← (comap_maximalIdeal_germ hU x)]
   exact Iff.rfl
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical map `(f_* 𝒪_Y)_x ⟶ 𝒪_{Y,y}` at a point `y` of the fibre of `f` over `x`. -/
 def stalkPushforwardOfEq (f : Y ⟶ X) {x : X} (y : Y) (hy : f y = x) :
-    f.pushforwardStalk x ⟶ Y.presheaf.stalk y :=
-  hy ▸ f.stalkPushforward y
+    (pushforwardStalk f x) ⟶ Y.presheaf.stalk y :=
+  hy ▸ (stalkPushforward f y)
 
 /-- For the proof `rfl : f y = f y`, the map `f.stalkPushforwardOfEq y rfl` is
 `f.stalkPushforward y`. -/
 @[simp]
 lemma stalkPushforwardOfEq_rfl (f : Y ⟶ X) (y : Y) :
-    f.stalkPushforwardOfEq y rfl = f.stalkPushforward y := rfl
+    (Hom.stalkPushforwardOfEq f y rfl) = (stalkPushforward f y) := rfl
 
 /-- The kernel of the map from the stalk of `f_* 𝒪_Y` at `x` to the residue field of a point `y`
 of the fibre over `x` is a prime ideal. -/
 instance isPrime_ker_fiberResidueOfEq (f : Y ⟶ X) {x : X} (y : Y) (hy : f y = x) :
-    (RingHom.ker (f.fiberResidueOfEq y hy).hom).IsPrime := by
+    (RingHom.ker ((fiberResidueOfEq f y hy)).hom).IsPrime := by
   subst hy
   rw [fiberResidueOfEq_rfl]
   infer_instance
@@ -122,20 +125,20 @@ instance isPrime_ker_fiberResidueOfEq (f : Y ⟶ X) {x : X} (y : Y) (hy : f y = 
 of the fibre over `x` is the preimage of the maximal ideal of `𝒪_{Y,y}` under
 `f.stalkPushforwardOfEq y hy`. -/
 lemma ker_fiberResidueOfEq (f : Y ⟶ X) {x : X} (y : Y) (hy : f y = x) :
-    RingHom.ker (f.fiberResidueOfEq y hy).hom =
-      (maximalIdeal (Y.presheaf.stalk y)).comap (f.stalkPushforwardOfEq y hy).hom := by
+    RingHom.ker ((fiberResidueOfEq f y hy)).hom =
+      (maximalIdeal (Y.presheaf.stalk y)).comap ((Hom.stalkPushforwardOfEq f y hy)).hom := by
   subst hy
   rw [fiberResidueOfEq_rfl, stalkPushforwardOfEq_rfl, ker_fiberResidue]
 
 /-- Along `f`, the image of the complement of the prime of `f y` in `Γ(X, V)` avoids the prime of
 `y` in `Γ(Y, f⁻¹V)`. -/
-private lemma map_primeCompl_primeIdealOf_le (f : Y ⟶ X) {V : X.Opens} (hV : IsAffineOpen V)
-    (hU : IsAffineOpen (f ⁻¹ᵁ V)) (y : Y) (hy : f y ∈ V) :
+private lemma map_primeCompl_primeIdealOf_le (f : Y ⟶ X) {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hU : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V)) (y : Y) (hy : f y ∈ V) :
     (hV.primeIdealOf ⟨f y, hy⟩).asIdeal.primeCompl.map (f.app V).hom ≤
       (hU.primeIdealOf ⟨y, hy⟩).asIdeal.primeCompl := by
   rintro - ⟨s, hs, rfl⟩
-  refine fun hmem ↦ hs ((hV.mem_primeIdealOf_iff_germ_mem_maximalIdeal ⟨f y, hy⟩ s).mpr ?_)
-  replace hmem := (hU.mem_primeIdealOf_iff_germ_mem_maximalIdeal ⟨y, hy⟩ _).mp hmem
+  refine fun hmem ↦ hs (((AlgebraicGeometry.IsAffineOpen.mem_primeIdealOf_iff_germ_mem_maximalIdeal hV ⟨f y, hy⟩ s)).mpr ?_)
+  replace hmem := ((AlgebraicGeometry.IsAffineOpen.mem_primeIdealOf_iff_germ_mem_maximalIdeal hU ⟨y, hy⟩ _)).mp hmem
   have hsq : (f.stalkMap y).hom ((X.presheaf.germ V (f y) hy) s) =
       (Y.presheaf.germ (f ⁻¹ᵁ V) y hy) ((f.app V).hom s) :=
     congrArg (fun g : Γ(X, V) ⟶ Y.presheaf.stalk y => (ConcreteCategory.hom g) s)
@@ -145,53 +148,53 @@ private lemma map_primeCompl_primeIdealOf_le (f : Y ⟶ X) {V : X.Opens} (hV : I
 
 /-- The stalk of `𝒪_Y` at a point of the fibre of an affine morphism is the localization of the
 stalk of `f_* 𝒪_Y` at the prime that point cuts out. -/
-theorem isLocalization_stalk_of_fiber (f : Y ⟶ X) [IsAffineHom f] {x : X} (y : Y)
+theorem isLocalization_stalk_of_fiber (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f] {x : X} (y : Y)
     (hy : f y = x) :
-    letI : Algebra (f.pushforwardStalk x) (Y.presheaf.stalk y) :=
-      (f.stalkPushforwardOfEq y hy).hom.toAlgebra
-    IsLocalization (RingHom.ker (f.fiberResidueOfEq y hy).hom).primeCompl
+    letI : Algebra ((pushforwardStalk f x)) (Y.presheaf.stalk y) :=
+      ((Hom.stalkPushforwardOfEq f y hy)).hom.toAlgebra
+    IsLocalization (RingHom.ker ((fiberResidueOfEq f y hy)).hom).primeCompl
       (Y.presheaf.stalk y) := by
   subst hy
-  let _ : Algebra (f.pushforwardStalk (f y)) (Y.presheaf.stalk y) :=
-    (f.stalkPushforward y).hom.toAlgebra
-  have halg : ∀ s : f.pushforwardStalk (f y),
-      algebraMap (f.pushforwardStalk (f y)) (Y.presheaf.stalk y) s =
-        f.stalkPushforward y s := fun _ ↦ rfl
+  let _ : Algebra ((pushforwardStalk f (f y))) (Y.presheaf.stalk y) :=
+    ((stalkPushforward f y)).hom.toAlgebra
+  have halg : ∀ s : (pushforwardStalk f (f y)),
+      algebraMap ((pushforwardStalk f (f y))) (Y.presheaf.stalk y) s =
+        (stalkPushforward f y s) := fun _ ↦ rfl
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := f y) (U := ⊤) trivial
-  have hU : IsAffineOpen (f ⁻¹ᵁ V) := hV.preimage f
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := f y) (U := ⊤) trivial
+  have hU : AlgebraicGeometry.IsAffineOpen (f ⁻¹ᵁ V) := hV.preimage f
   have hyU : y ∈ f ⁻¹ᵁ V := hxV
-  let _ : Algebra Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk (f y)) :=
-    (f.pushforwardGerm V (f y) hxV).hom.toAlgebra
+  let _ : Algebra Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f (f y))) :=
+    ((pushforwardGerm f V (f y) hxV)).hom.toAlgebra
   let _ : Algebra Γ(Y, f ⁻¹ᵁ V) (Y.presheaf.stalk y) :=
     TopCat.Presheaf.algebra_section_stalk Y.presheaf (⟨y, hyU⟩ : f ⁻¹ᵁ V)
   have hgerm : ∀ t : Γ(Y, f ⁻¹ᵁ V),
       algebraMap Γ(Y, f ⁻¹ᵁ V) (Y.presheaf.stalk y) t =
         Y.presheaf.germ (f ⁻¹ᵁ V) y hyU t := fun t ↦ by
     rw [TopCat.Presheaf.stalk_open_algebraMap Y.presheaf (⟨y, hyU⟩ : f ⁻¹ᵁ V)]
-  have _ : IsScalarTower Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk (f y)) (Y.presheaf.stalk y) := by
+  have _ : IsScalarTower Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f (f y))) (Y.presheaf.stalk y) := by
     refine IsScalarTower.of_algebraMap_eq fun t ↦ ?_
     rw [hgerm, halg]
     exact (congrArg (fun g : Γ(Y, f ⁻¹ᵁ V) ⟶ Y.presheaf.stalk y => (ConcreteCategory.hom g) t)
       (TopCat.Presheaf.stalkPushforward_germ CommRingCat f.base Y.presheaf V y hxV)).symm
   have _ : IsLocalization
       ((hV.primeIdealOf ⟨f y, hxV⟩).asIdeal.primeCompl.map (f.app V).hom)
-      (f.pushforwardStalk (f y)) := f.isLocalization_pushforwardStalk hV hxV
+      ((pushforwardStalk f (f y))) := (isLocalization_pushforwardStalk f hV hxV)
   have hqloc : IsLocalization (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl
       (Y.presheaf.stalk y) := hU.isLocalization_stalk ⟨y, hyU⟩
   have hstep : IsLocalization ((hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl.map
-      (algebraMap Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk (f y)))) (Y.presheaf.stalk y) :=
+      (algebraMap Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f (f y))))) (Y.presheaf.stalk y) :=
     IsLocalization.isLocalization_of_submonoid_le _ _ _ _
-      (f.map_primeCompl_primeIdealOf_le hV hU y hxV)
-  have hker : ∀ a : f.pushforwardStalk (f y),
-      a ∈ RingHom.ker (f.fiberResidueOfEq y rfl).hom ↔
-        f.stalkPushforward y a ∈ maximalIdeal (Y.presheaf.stalk y) := by
+      ((Hom.map_primeCompl_primeIdealOf_le f hV hU y hxV))
+  have hker : ∀ a : (pushforwardStalk f (f y)),
+      a ∈ RingHom.ker ((fiberResidueOfEq f y rfl)).hom ↔
+        (stalkPushforward f y a) ∈ maximalIdeal (Y.presheaf.stalk y) := by
     intro a
-    rw [f.ker_fiberResidueOfEq y rfl, stalkPushforwardOfEq_rfl]
+    rw [(Hom.ker_fiberResidueOfEq f y rfl), stalkPushforwardOfEq_rfl]
     exact Iff.rfl
   refine @IsLocalization.of_le _ _ _ _ _ _ hstep _ ?_ ?_
   · rintro - ⟨t, ht, rfl⟩
-    refine fun hmem ↦ ht ((hU.mem_primeIdealOf_iff_germ_mem_maximalIdeal ⟨y, hyU⟩ t).mpr ?_)
+    refine fun hmem ↦ ht (((AlgebraicGeometry.IsAffineOpen.mem_primeIdealOf_iff_germ_mem_maximalIdeal hU ⟨y, hyU⟩ t)).mpr ?_)
     have h := (hker _).mp hmem
     rwa [← halg, ← IsScalarTower.algebraMap_apply, hgerm] at h
   · intro s hs
@@ -200,32 +203,32 @@ theorem isLocalization_stalk_of_fiber (f : Y ⟶ X) [IsAffineHom f] {x : X} (y :
 
 /-- The stalk of `f_* 𝒪_Y` at `x` is a finite module over the local ring of `X` at `x`, for `f`
 a finite morphism onto a locally Noetherian scheme. -/
-theorem moduleFinite_pushforwardStalk [IsLocallyNoetherian X] (f : Y ⟶ X) [IsFinite f] (x : X) :
-    Module.Finite (X.presheaf.stalk x) (f.pushforwardStalk x) := by
+theorem moduleFinite_pushforwardStalk [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (x : X) :
+    Module.Finite (X.presheaf.stalk x) ((pushforwardStalk f x)) := by
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
   let _ : Algebra Γ(X, V) Γ(Y, f ⁻¹ᵁ V) := (f.app V).hom.toAlgebra
   have _ : Module.Finite Γ(X, V) Γ(Y, f ⁻¹ᵁ V) := f.finite_app V hV
   let _ : Algebra Γ(X, V) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V)
-  let _ : Algebra Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x) :=
-    (f.pushforwardGerm V x hxV).hom.toAlgebra
-  let _ : Algebra Γ(X, V) (f.pushforwardStalk x) :=
-    (f.app V ≫ f.pushforwardGerm V x hxV).hom.toAlgebra
-  have _ : IsScalarTower Γ(X, V) Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x) :=
+  let _ : Algebra Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x)) :=
+    ((pushforwardGerm f V x hxV)).hom.toAlgebra
+  let _ : Algebra Γ(X, V) ((pushforwardStalk f x)) :=
+    (f.app V ≫ (pushforwardGerm f V x hxV)).hom.toAlgebra
+  have _ : IsScalarTower Γ(X, V) Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x)) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  have _ : IsScalarTower Γ(X, V) (X.presheaf.stalk x) (f.pushforwardStalk x) := by
+  have _ : IsScalarTower Γ(X, V) (X.presheaf.stalk x) ((pushforwardStalk f x)) := by
     refine IsScalarTower.of_algebraMap_eq fun r ↦ ?_
-    change (f.app V ≫ f.pushforwardGerm V x hxV).hom r =
-      (f.pushforwardStalkMap x).hom ((X.presheaf.germ V x hxV).hom r)
+    change (f.app V ≫ (pushforwardGerm f V x hxV)).hom r =
+      ((pushforwardStalkMap f x)).hom ((X.presheaf.germ V x hxV).hom r)
     exact (ConcreteCategory.congr_hom (TopCat.Presheaf.stalkFunctor_map_germ V x hxV f.c) r).symm
   have _ : IsLocalization (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl (X.presheaf.stalk x) :=
     hV.isLocalization_stalk ⟨x, hxV⟩
   have _ : IsLocalization (Algebra.algebraMapSubmonoid Γ(Y, f ⁻¹ᵁ V)
-      (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl) (f.pushforwardStalk x) :=
-    f.isLocalization_pushforwardStalk hV hxV
+      (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl) ((pushforwardStalk f x)) :=
+    (isLocalization_pushforwardStalk f hV hxV)
   exact Module.Finite.of_isLocalizedModule (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-    (IsScalarTower.toAlgHom Γ(X, V) Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x)).toLinearMap
+    (IsScalarTower.toAlgHom Γ(X, V) Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x))).toLinearMap
 
 /-- Localizing at a prime does not depend on the presentation of that prime. -/
 private theorem isLocalization_primeCompl_of_eq {R : Type u} [CommRing R] {p q : Ideal R}
@@ -238,98 +241,98 @@ private theorem isLocalization_primeCompl_of_eq {R : Type u} [CommRing R] {p q :
 `X` locally Noetherian, the depth of the stalk of `f_* 𝒪_Y` at `x`, as a module over the local
 ring of `X` at `x`, is the infimum of the depths of the local rings of `Y` at the points above
 `x`. -/
-theorem depth_pushforwardStalk_eq_iInf [IsLocallyNoetherian X] (f : Y ⟶ X) [IsFinite f] (x : X) :
+theorem depth_pushforwardStalk_eq_iInf [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (x : X) :
     Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
-        (f.pushforwardStalk x) =
+        ((pushforwardStalk f x)) =
       ⨅ y : {y : Y // f y = x},
         Module.depth (Y.presheaf.stalk y.val) (maximalIdeal (Y.presheaf.stalk y.val))
           (Y.presheaf.stalk y.val) := by
-  have _ : Module.Finite (X.presheaf.stalk x) (f.pushforwardStalk x) :=
-    f.moduleFinite_pushforwardStalk x
-  let e := f.fiberEquivMaximalSpectrum x
-  let Sm : MaximalSpectrum (f.pushforwardStalk x) → Type u :=
+  have _ : Module.Finite (X.presheaf.stalk x) ((pushforwardStalk f x)) :=
+    (Hom.moduleFinite_pushforwardStalk f x)
+  let e := (fiberEquivMaximalSpectrum f x)
+  let Sm : MaximalSpectrum ((pushforwardStalk f x)) → Type u :=
     fun P ↦ Y.presheaf.stalk (e.symm P).val
-  let _ : ∀ P, Algebra (f.pushforwardStalk x) (Sm P) := fun P ↦
-    (f.stalkPushforwardOfEq (e.symm P).val (e.symm P).property).hom.toAlgebra
-  have hP : ∀ P : MaximalSpectrum (f.pushforwardStalk x),
-      RingHom.ker (f.fiberResidueOfEq (e.symm P).val (e.symm P).property).hom = P.asIdeal :=
+  let _ : ∀ P, Algebra ((pushforwardStalk f x)) (Sm P) := fun P ↦
+    ((Hom.stalkPushforwardOfEq f (e.symm P).val (e.symm P).property)).hom.toAlgebra
+  have hP : ∀ P : MaximalSpectrum ((pushforwardStalk f x)),
+      RingHom.ker ((fiberResidueOfEq f (e.symm P).val (e.symm P).property)).hom = P.asIdeal :=
     fun P ↦ congrArg MaximalSpectrum.asIdeal (e.apply_symm_apply P)
   have _ : ∀ P, IsLocalization.AtPrime (Sm P) P.asIdeal := fun P ↦
-    have := f.isLocalization_stalk_of_fiber (e.symm P).val (e.symm P).property
+    have := (Hom.isLocalization_stalk_of_fiber f (e.symm P).val (e.symm P).property)
     isLocalization_primeCompl_of_eq (hP P) (Sm P)
   exact (Module.depth_eq_iInf_depth_isLocalized_maximal
-    (R := X.presheaf.stalk x) (S := f.pushforwardStalk x) (N := f.pushforwardStalk x)
-    Sm Sm (fun P ↦ Algebra.linearMap (f.pushforwardStalk x) (Sm P))).trans
+    (R := X.presheaf.stalk x) (S := (pushforwardStalk f x)) (N := (pushforwardStalk f x))
+    Sm Sm (fun P ↦ Algebra.linearMap ((pushforwardStalk f x)) (Sm P))).trans
     (Equiv.iInf_congr e.symm fun _ ↦ rfl)
 
 /-- For `f : Y ⟶ X` finite with `X` locally Noetherian, if the local rings of `Y` at the points
 above `x` all have depth at least two, then so does the stalk of `f_* 𝒪_Y` at `x` over the local
 ring of `X` at `x`. -/
-theorem two_le_depth_pushforwardStalk [IsLocallyNoetherian X] (f : Y ⟶ X) [IsFinite f] (x : X)
+theorem two_le_depth_pushforwardStalk [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f] (x : X)
     (h : ∀ y : Y, f y = x → (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y)) :
     (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
-      (f.pushforwardStalk x) := by
-  rw [f.depth_pushforwardStalk_eq_iInf x]
+      ((pushforwardStalk f x)) := by
+  rw [(Hom.depth_pushforwardStalk_eq_iInf f x)]
   exact le_iInf fun y ↦ h y.val y.property
 
 /-! ### The direct image of the structure sheaf as a module -/
 
 /-- The `𝒪_X`-module underlying `f_* 𝒪_Y`, that is, the direct image of the unit module. -/
 abbrev pushforwardUnitModule (f : Y ⟶ X) : X.Modules :=
-  (Scheme.Modules.pushforward f).obj (SheafOfModules.unit.{u} Y.ringCatSheaf)
+  (AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit.{u} Y.ringCatSheaf)
 
 /-- For an affine morphism `f`, the `𝒪_X`-module `f_* 𝒪_Y` is quasi-coherent. -/
-instance isQuasicoherent_pushforwardUnitModule (f : Y ⟶ X) [IsAffineHom f] :
-    (f.pushforwardUnitModule).IsQuasicoherent :=
+instance isQuasicoherent_pushforwardUnitModule (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f] :
+    ((Hom.pushforwardUnitModule f)).IsQuasicoherent :=
   haveI := Stacks.AlgebraicGeometry.AffineQcohPushforward.isQuasicoherent_unit Y
   Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom f _
 
 /-- **The stalk of the module `f_* 𝒪_Y` is the stalk of `f_* 𝒪_Y` as a ring.** For an affine
 morphism `f`, the two have the same depth over the local ring of `X` at `x`. -/
-theorem depth_stalk_pushforwardUnitModule_eq (f : Y ⟶ X) [IsAffineHom f] (x : X) :
+theorem depth_stalk_pushforwardUnitModule_eq (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f] (x : X) :
     letI : Module (X.presheaf.stalk x)
-        (TopCat.Presheaf.stalk (C := Ab.{u}) (f.pushforwardUnitModule).val.presheaf x) :=
+        (TopCat.Presheaf.stalk (C := Ab.{u}) ((Hom.pushforwardUnitModule f)).val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-        (f.pushforwardUnitModule).val x
+        ((Hom.pushforwardUnitModule f)).val x
     Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
-        (TopCat.Presheaf.stalk (C := Ab.{u}) (f.pushforwardUnitModule).val.presheaf x) =
+        (TopCat.Presheaf.stalk (C := Ab.{u}) ((Hom.pushforwardUnitModule f)).val.presheaf x) =
       Module.depth (X.presheaf.stalk x) (maximalIdeal (X.presheaf.stalk x))
-        (f.pushforwardStalk x) := by
+        ((pushforwardStalk f x)) := by
   obtain ⟨V, hV, hxV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := ⊤) trivial
   let _ : Algebra Γ(X, V) Γ(Y, f ⁻¹ᵁ V) := (f.app V).hom.toAlgebra
-  let _ : Algebra Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x) :=
-    (f.pushforwardGerm V x hxV).hom.toAlgebra
-  let _ : Algebra Γ(X, V) (f.pushforwardStalk x) :=
-    (f.app V ≫ f.pushforwardGerm V x hxV).hom.toAlgebra
-  have _ : IsScalarTower Γ(X, V) Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x) :=
+  let _ : Algebra Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x)) :=
+    ((pushforwardGerm f V x hxV)).hom.toAlgebra
+  let _ : Algebra Γ(X, V) ((pushforwardStalk f x)) :=
+    (f.app V ≫ (pushforwardGerm f V x hxV)).hom.toAlgebra
+  have _ : IsScalarTower Γ(X, V) Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x)) :=
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   let _ : Algebra Γ(X, V) (X.presheaf.stalk x) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (⟨x, hxV⟩ : V)
-  have _ : IsScalarTower Γ(X, V) (X.presheaf.stalk x) (f.pushforwardStalk x) := by
+  have _ : IsScalarTower Γ(X, V) (X.presheaf.stalk x) ((pushforwardStalk f x)) := by
     refine IsScalarTower.of_algebraMap_eq fun r ↦ ?_
-    change (f.app V ≫ f.pushforwardGerm V x hxV).hom r =
-      (f.pushforwardStalkMap x).hom ((X.presheaf.germ V x hxV).hom r)
+    change (f.app V ≫ (pushforwardGerm f V x hxV)).hom r =
+      ((pushforwardStalkMap f x)).hom ((X.presheaf.germ V x hxV).hom r)
     exact (ConcreteCategory.congr_hom (TopCat.Presheaf.stalkFunctor_map_germ V x hxV f.c) r).symm
   have _ : IsLocalization (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl (X.presheaf.stalk x) :=
     hV.isLocalization_stalk ⟨x, hxV⟩
-  let _ : Module (X.presheaf.stalk x) ((f.pushforwardUnitModule).presheaf.stalk x) :=
+  let _ : Module (X.presheaf.stalk x) (((Hom.pushforwardUnitModule f)).presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
-      (f.pushforwardUnitModule).val x
-  let _ := affineStalkModule (f.pushforwardUnitModule) V x hxV
+      ((Hom.pushforwardUnitModule f)).val x
+  let _ := affineStalkModule ((Hom.pushforwardUnitModule f)) V x hxV
   have _ : IsScalarTower Γ(X, V) (X.presheaf.stalk x)
-      ((f.pushforwardUnitModule).presheaf.stalk x) :=
+      (((Hom.pushforwardUnitModule f)).presheaf.stalk x) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
   have h₁ : IsLocalizedModule (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-      (affineGerm (f.pushforwardUnitModule) V x hxV) :=
-    affineGerm_isLocalized (f.pushforwardUnitModule) V hV x hxV
+      (affineGerm ((Hom.pushforwardUnitModule f)) V x hxV) :=
+    affineGerm_isLocalized ((Hom.pushforwardUnitModule f)) V hV x hxV
   have h₂ : IsLocalizedModule (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-      (IsScalarTower.toAlgHom Γ(X, V) Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x)).toLinearMap :=
-    isLocalizedModule_iff_isLocalization.mpr (f.isLocalization_pushforwardStalk hV hxV)
+      (IsScalarTower.toAlgHom Γ(X, V) Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x))).toLinearMap :=
+    isLocalizedModule_iff_isLocalization.mpr ((isLocalization_pushforwardStalk f hV hxV))
   have e := @IsLocalizedModule.linearEquiv _ _ (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
-    _ _ _ _ _ _ _ _ _ (affineGerm (f.pushforwardUnitModule) V x hxV)
-    (IsScalarTower.toAlgHom Γ(X, V) Γ(Y, f ⁻¹ᵁ V) (f.pushforwardStalk x)).toLinearMap h₁ h₂
+    _ _ _ _ _ _ _ _ _ (affineGerm ((Hom.pushforwardUnitModule f)) V x hxV)
+    (IsScalarTower.toAlgHom Γ(X, V) Γ(Y, f ⁻¹ᵁ V) ((pushforwardStalk f x))).toLinearMap h₁ h₂
   exact Module.depth_eq_depth_of_linearEquiv _
     (e.extendScalarsOfIsLocalization (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl
       (X.presheaf.stalk x))
@@ -338,26 +341,26 @@ theorem depth_stalk_pushforwardUnitModule_eq (f : Y ⟶ X) [IsAffineHom f] (x : 
 `f : Y ⟶ X` be a finite morphism onto a locally Noetherian scheme and `V` an open subscheme of
 `X`. If the local rings of `Y` above the complement of `V` all have depth at least two, then so
 do the stalks of the `𝒪_X`-module `f_* 𝒪_Y` there. -/
-theorem hasDepthTwoOutside_pushforwardUnitModule [IsLocallyNoetherian X] (f : Y ⟶ X) [IsFinite f]
+theorem hasDepthTwoOutside_pushforwardUnitModule [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
     (V : X.Opens)
     (h : ∀ y : Y, f y ∉ (V : Set X) → (2 : ℕ∞) ≤ Module.depth (Y.presheaf.stalk y)
       (maximalIdeal (Y.presheaf.stalk y)) (Y.presheaf.stalk y)) :
-    HasDepthTwoOutside X (f.pushforwardUnitModule) V := by
+    HasDepthTwoOutside X ((Hom.pushforwardUnitModule f)) V := by
   intro z hz
-  rw [f.depth_stalk_pushforwardUnitModule_eq z]
-  exact f.two_le_depth_pushforwardStalk z fun y hy ↦ h y (hy ▸ hz)
+  rw [(Hom.depth_stalk_pushforwardUnitModule_eq f z)]
+  exact (Hom.two_le_depth_pushforwardStalk f z) fun y hy ↦ h y (hy ▸ hz)
 
 /-- **The last paragraph of the proof of [Stacks, Tag 0AWA].** Let `f : Y ⟶ X` be finite with
 `X` locally Noetherian and `Y` normal, and let `V` be an open subscheme of `X`. If every point of
 `Y` lying over the complement of `V` has local ring of dimension at least two, then the stalks of
 `f_* 𝒪_Y` along that complement have depth at least two. -/
-theorem hasDepthTwoOutside_pushforwardUnitModule_of_isNormal [IsLocallyNoetherian X] (f : Y ⟶ X)
-    [IsFinite f] (hY : IsNormal Y) (V : X.Opens)
+theorem hasDepthTwoOutside_pushforwardUnitModule_of_isNormal [AlgebraicGeometry.IsLocallyNoetherian X] (f : Y ⟶ X)
+    [AlgebraicGeometry.IsFinite f] (hY : IsNormal Y) (V : X.Opens)
     (hdim : ∀ y : Y, f y ∉ (V : Set X) →
       (2 : WithBot ℕ∞) ≤ ringKrullDim (Y.presheaf.stalk y)) :
-    HasDepthTwoOutside X (f.pushforwardUnitModule) V := by
-  have _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian f
-  exact f.hasDepthTwoOutside_pushforwardUnitModule V fun y hy ↦
+    HasDepthTwoOutside X ((Hom.pushforwardUnitModule f)) V := by
+  have _ : AlgebraicGeometry.IsLocallyNoetherian Y := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  exact (Hom.hasDepthTwoOutside_pushforwardUnitModule f V) fun y hy ↦
     two_le_depth_stalk_of_isNormal_of_two_le_ringKrullDim Y hY y (hdim y hy)
 
 end Scheme.Hom
@@ -365,3 +368,4 @@ end Scheme.Hom
 end AlgebraicGeometry
 
 end
+end Stacks

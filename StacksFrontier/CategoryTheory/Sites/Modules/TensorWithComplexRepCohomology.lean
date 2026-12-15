@@ -34,14 +34,16 @@ nonzero.
 * [Stacks Project, Tag 09M5](https://stacks.math.columbia.edu/tag/09M5)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w t s
 
@@ -184,3 +186,4 @@ theorem finite_setOf_nontrivial_cohomology_rep [(liftComplex.{u, v, w, t, s} X K
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

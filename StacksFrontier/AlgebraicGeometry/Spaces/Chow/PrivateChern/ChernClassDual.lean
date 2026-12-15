@@ -28,13 +28,15 @@ The Chern classes are those of Stacks 0ERZ, `AlgebraicGeometry.Space.PrivateCher
 * [Stacks Project, Tag 0ESA](https://stacks.math.columbia.edu/tag/0ESA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesMonoidalClosed
 
@@ -67,3 +69,4 @@ theorem chernCap_moduleDual (E : Modules.{u, u} D.site D.base D.base_mem X hX.1)
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

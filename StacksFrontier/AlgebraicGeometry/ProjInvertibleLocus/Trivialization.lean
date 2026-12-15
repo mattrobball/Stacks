@@ -149,16 +149,16 @@ variable {p q : S} {e d : ℕ}
 degree `β` lands in the nonnegative degree `j + β`. No sign hypothesis on `j` is needed: in
 negative degrees the piece is the zero submodule. -/
 lemma mul_mem_of_mem_integerGrading {j : ℤ} {m b : S} {β N : ℕ}
-    (hm : m ∈ integerGrading 𝒮 j) (hb : b ∈ 𝒮 β) (hN : j + β = (N : ℤ)) :
+    (hm : m ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 j) (hb : b ∈ 𝒮 β) (hN : j + β = (N : ℤ)) :
     m * b ∈ 𝒮 N := by
   rcases le_or_gt 0 j with hj | hj
-  · have hm' : m ∈ 𝒮 j.toNat := by simpa [integerGrading, homogeneousSubmodule, hj] using hm
+  · have hm' : m ∈ 𝒮 j.toNat := by simpa [ProjectiveSpectrum.Proj.integerGrading, ProjectiveSpectrum.Proj.homogeneousSubmodule, hj] using hm
     have hNN : j.toNat + β = N := by omega
     have := SetLike.mul_mem_graded hm' hb
     simpa only [smul_eq_mul, hNN] using this
   · have hj' : ¬(0 ≤ j) := not_le.mpr hj
     have hm0 : m = 0 := by
-      have hb0 : m ∈ (⊥ : Submodule ℤ S) := by simpa [integerGrading, hj'] using hm
+      have hb0 : m ∈ (⊥ : Submodule ℤ S) := by simpa [ProjectiveSpectrum.Proj.integerGrading, hj'] using hm
       simpa using hb0
     simp [hm0, zero_mem]
 
@@ -252,12 +252,12 @@ numerator of degree `numDeg` and denominator of degree `denDeg`, and these diffe
 lemma ratioFun_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n : ℤ} {c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q)) :
-    ratioFun 𝒮 n hW ∈ moduleSections 𝒮 (twistGrading 𝒮 c) W := by
+    ratioFun 𝒮 n hW ∈ ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W := by
   intro x
   refine ⟨W, x.property, 𝟙 _, denDeg e d n, p ^ n.toNat * q ^ (-n).toNat,
     q ^ n.toNat * p ^ (-n).toNat, ?_, ratioDen_mem 𝒮 hp hq n,
     fun y => denMonomial_mem_primeCompl 𝒮 (hW y.property) n.toNat (-n).toNat, fun y => rfl⟩
-  change p ^ n.toNat * q ^ (-n).toNat ∈ integerGrading 𝒮 ((denDeg e d n : ℤ) + c)
+  change p ^ n.toNat * q ^ (-n).toNat ∈ ProjectiveSpectrum.Proj.integerGrading 𝒮 ((denDeg e d n : ℤ) + c)
   rw [show (denDeg e d n : ℤ) + c = ((numDeg e d n : ℕ) : ℤ) from by
     rw [← hc]; exact denDeg_add_mul e d n]
   exact ProjTrivialization.mem_integerGrading_natCast 𝒮 (ratioNum_mem 𝒮 hp hq n)
@@ -266,7 +266,7 @@ lemma ratioFun_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n : ℤ} {c : 
 noncomputable def ratioSection (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q)) :
-    moduleSections 𝒮 (twistGrading 𝒮 c) W :=
+    ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W :=
   ⟨ratioFun 𝒮 n hW, ratioFun_mem 𝒮 hp hq hc hW⟩
 
 /-- Multiplication by the trivializing section, as a map of modules over the ring of sections
@@ -276,7 +276,7 @@ noncomputable def ratioHom (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : 
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q)) :
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W) →ₗ[
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W)]
-      moduleSections 𝒮 (twistGrading 𝒮 c) W :=
+      ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W :=
   LinearMap.toSpanSingleton _ _ (ratioSection 𝒮 hp hq hc hW)
 
 /-- Multiplication by the trivializing section is pointwise multiplication by `(p/q)^n`. -/
@@ -302,7 +302,7 @@ lemma eq_of_val_mul_eq (n : ℤ) {W : Opens (ProjectiveSpectrum.top 𝒮)}
 lemma exists_isFraction_of_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (a : moduleSections 𝒮 (twistGrading 𝒮 c) W) (x : W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W) (x : W) :
     ∃ (V : Opens (ProjectiveSpectrum.top 𝒮)) (_ : x.val ∈ V) (i : V ⟶ W) (N : ℕ) (u v : S)
       (_ : u ∈ 𝒮 N) (_ : v ∈ 𝒮 N) (hv : ∀ y : V, v ∉ y.val.asHomogeneousIdeal),
       ∀ y : V, Localization.mk u ⟨v, hv y⟩ * ratioFun 𝒮 n hW (i y) = a.val (i y) := by
@@ -323,7 +323,7 @@ an element of the local ring. -/
 lemma exists_val_mul_eq (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (a : moduleSections 𝒮 (twistGrading 𝒮 c) W) (x : W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W) (x : W) :
     ∃ ρ : HomogeneousLocalization.AtPrime 𝒮 x.val.asHomogeneousIdeal.toIdeal,
       HomogeneousLocalization.val ρ * ratioFun 𝒮 n hW x = a.val x := by
   obtain ⟨V, hxV, i, N, u, v, hu, hv, hvn, heq⟩ :=
@@ -334,7 +334,7 @@ lemma exists_val_mul_eq (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ
 noncomputable def preimageFun (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (a : moduleSections 𝒮 (twistGrading 𝒮 c) W) (x : W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W) (x : W) :
     HomogeneousLocalization.AtPrime 𝒮 x.val.asHomogeneousIdeal.toIdeal :=
   (exists_val_mul_eq 𝒮 hp hq hc hW a x).choose
 
@@ -342,7 +342,7 @@ noncomputable def preimageFun (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c
 lemma preimageFun_spec (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (a : moduleSections 𝒮 (twistGrading 𝒮 c) W) (x : W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W) (x : W) :
     HomogeneousLocalization.val (preimageFun 𝒮 hp hq hc hW a x) * ratioFun 𝒮 n hW x = a.val x :=
   (exists_val_mul_eq 𝒮 hp hq hc hW a x).choose_spec
 
@@ -352,7 +352,7 @@ trivializing value is injective. -/
 lemma preimageFun_mem (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q))
-    (a : moduleSections 𝒮 (twistGrading 𝒮 c) W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W) :
     (ProjectiveSpectrum.StructureSheaf.isLocallyFraction 𝒮).pred
       (preimageFun 𝒮 hp hq hc hW a) := by
   intro x
@@ -381,7 +381,7 @@ noncomputable def ratioEquiv (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c 
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 (p * q)) :
     (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W) ≃ₗ[
         (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W)]
-      moduleSections 𝒮 (twistGrading 𝒮 c) W :=
+      ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading 𝒮 c) W :=
   LinearEquiv.ofBijective _ (bijective_ratioHom 𝒮 hp hq hc hW)
 
 /-! ### The trivialization on the restricted site -/
@@ -396,7 +396,7 @@ noncomputable def unitOverIsoRatio (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e)
     (hc : (n : ℤ) * d = c) :
     (SheafOfModules.unit ((projRingSheaf 𝒮).over
         (ProjectiveSpectrum.basicOpen 𝒮 (p * q)))).val ≅
-      ((twistingSheaf 𝒮 c).over (ProjectiveSpectrum.basicOpen 𝒮 (p * q))).val :=
+      ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).over (ProjectiveSpectrum.basicOpen 𝒮 (p * q))).val :=
   PresheafOfModules.isoMk
     (fun V => (ratioEquiv 𝒮 hp hq hc (leOfHom V.unop.hom)).toModuleIso)
     (fun {_ _} _ => ModuleCat.hom_ext (LinearMap.ext fun _ =>
@@ -409,7 +409,7 @@ sheaf of the restricted site. The trivializing section is `(p/q)^n`, which makes
 @[ega "II 8.14.7" "more general"]
 noncomputable def ratioOverIsoUnit (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) {n c : ℤ}
     (hc : (n : ℤ) * d = c) :
-    (twistingSheaf 𝒮 c).over (ProjectiveSpectrum.basicOpen 𝒮 (p * q)) ≅
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c).over (ProjectiveSpectrum.basicOpen 𝒮 (p * q)) ≅
       SheafOfModules.unit ((projRingSheaf 𝒮).over
         (ProjectiveSpectrum.basicOpen 𝒮 (p * q))) :=
   (SheafOfModules.fullyFaithfulForget _).preimageIso (unitOverIsoRatio 𝒮 hp hq hc).symm

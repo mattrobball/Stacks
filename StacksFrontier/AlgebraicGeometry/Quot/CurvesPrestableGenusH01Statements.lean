@@ -46,15 +46,17 @@ Writing `P` for the prefix
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -74,7 +76,7 @@ theorem isOpenCurvesLocus_isPrestableGenusCurveFamily_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -106,7 +108,7 @@ theorem curvesPrestableGenus_decomposition_of_h01Statements
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -118,7 +120,7 @@ theorem curvesPrestableGenus_decomposition_of_h01Statements
     (G : CurveFamily B hZ)
     (hG : IsPrestableCurveFamily B hZ G) :
     ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+      (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
         (⋃ g, Ω g) = Set.univ ∧
         ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
           IsPrestableGenusCurveFamily B hZ g F ↔
@@ -154,7 +156,7 @@ theorem curvesPrestableGenus_isOpenSubstack_and_factors_iff_and_decomposition_of
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -190,7 +192,7 @@ theorem curvesPrestableGenus_isOpenSubstack_and_factors_iff_and_decomposition_of
               ((y.obj (Over.mk (𝟙 U.left))).firstDirectImage B hZ) g)) ∧
     ∀ G : CurveFamily B hZ, IsPrestableCurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsPrestableGenusCurveFamily B hZ g F ↔
@@ -234,7 +236,7 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -243,14 +245,14 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
       X.HasFiniteLocallyFreeFirstHigherDirectImage)
     (h3 : ∀ X : CurveFamily B hZ, X.HasResidueFieldGlobalFunctions →
       X.FirstHigherDirectImageCommutesWithBaseChange)
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)))
     (hrk : ∀ (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1),
       IsH01CurveFamily B hZ (curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) →
       RingedSite.IsFiniteLocallyFreeOfRank
@@ -285,21 +287,21 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
               ((y.obj (Over.mk (𝟙 U.left))).firstDirectImage B hZ) g)) ∧
     (∀ G : CurveFamily B hZ, IsPrestableCurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsPrestableGenusCurveFamily B hZ g F ↔
               Set.range (Space.pointsMap B integerBase hZ (schemeSpace F.base).obj
                 (schemeSpaceMap a.baseMap).hom) ⊆ Ω g) ∧
     (∀ (g : ℕ) (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) →
-      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map p ≫ eqToHom hW⟩
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsPrestableGenusCurveFamily B hZ g),
@@ -344,7 +346,7 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -353,9 +355,9 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
       X.HasFiniteLocallyFreeFirstHigherDirectImage)
     (h3 : ∀ X : CurveFamily B hZ, X.HasResidueFieldGlobalFunctions →
       X.FirstHigherDirectImageCommutesWithBaseChange)
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞))) :
     (∀ g : ℕ,
@@ -384,21 +386,21 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
               ((y.obj (Over.mk (𝟙 U.left))).firstDirectImage B hZ) g)) ∧
     (∀ G : CurveFamily B hZ, IsPrestableCurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsPrestableGenusCurveFamily B hZ g F ↔
               Set.range (Space.pointsMap B integerBase hZ (schemeSpace F.base).obj
                 (schemeSpaceMap a.baseMap).hom) ⊆ Ω g) ∧
     (∀ (g : ℕ) (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) →
-      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map p ≫ eqToHom hW⟩
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsPrestableGenusCurveFamily B hZ g),
@@ -433,7 +435,7 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
       Space.IsProper B integerBase hZ f.hom → Space.IsFlat B integerBase hZ f.hom →
       Space.IsFinitePresentation B integerBase hZ f.hom →
       (∀ p : Space.FieldValuedPoint B integerBase hZ Y.obj, Function.Bijective
-        (algebraMap p.carrier (Space.globalFunctions B (Spec (.of p.carrier)) p.contained
+        (algebraMap p.carrier (Space.globalFunctions B (AlgebraicGeometry.Spec (.of p.carrier)) p.contained
           (Space.fibreOverFieldValuedPoint B integerBase hZ f.hom p)))) →
       IsIso (Space.structureSharp B integerBase hZ f) ∧
         ∀ (Y' : AlgebraicSpaces B integerBase hZ) (g : Y' ⟶ Y),
@@ -442,14 +444,14 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
       X.HasFiniteLocallyFreeFirstHigherDirectImage)
     (h3 : ∀ X : CurveFamily B hZ, X.HasResidueFieldGlobalFunctions →
       X.FirstHigherDirectImageCommutesWithBaseChange)
-    (hsch : ∀ (k : Type u) [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
-      [LocallyOfFiniteType (X ↘ Spec (.of k))],
-      IsAtWorstNodalOfRelativeDimensionOne (X ↘ Spec (.of k)) ↔
+    (hsch : ∀ (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
+      [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))],
+      IsAtWorstNodalOfRelativeDimensionOne (X ↘ AlgebraicGeometry.Spec (.of k)) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k X ∧ TopologicalSpace.Equidimensional X ∧
           ∀ Z ∈ irreducibleComponents X, topologicalKrullDim Z = (1 : WithBot ℕ∞)))
     (h071N : ∀ {T' T : BigFppfOver B integerBase hZ} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
-      (_hsep : IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B integerBase hZ).map g))
+      (_hsep : AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B integerBase hZ).map g))
       (F : ((BigFppfOver.toScheme B integerBase hZ).obj T').Modules) (_hF : F.IsQuasicoherent)
       (k : ℕ),
       have := Space.hasInjectiveResolutions_modules B integerBase hZ (yoneda.obj T')
@@ -462,7 +464,7 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
             (isAlgebraicSpace_yoneda B integerBase hZ T')).obj F) ≅
         (Space.representedAssociatedModule B integerBase hZ T
             (isAlgebraicSpace_yoneda B integerBase hZ T)).obj
-          (((Scheme.Modules.pushforward
+          (((AlgebraicGeometry.Scheme.Modules.pushforward
             ((BigFppfOver.toScheme B integerBase hZ).map g)).rightDerived k).obj F))) :
     (∀ g : ℕ,
       (ObjectProperty.IsClosedUnderIsomorphisms (IsPrestableGenusCurveFamily B hZ g) ∧
@@ -490,21 +492,21 @@ theorem curvesPrestableGenus_isOpenSubstack_factors_decomp_overField_of_h01State
               ((y.obj (Over.mk (𝟙 U.left))).firstDirectImage B hZ) g)) ∧
     (∀ G : CurveFamily B hZ, IsPrestableCurveFamily B hZ G →
       ∃ Ω : ℕ → Set (Space.points B integerBase hZ (schemeSpace G.base).obj),
-        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
+        (∀ g, IsOpen (Ω g) ∧ IsClosed (Ω g)) ∧ _root_.Pairwise (fun g g' => Disjoint (Ω g) (Ω g')) ∧
           (⋃ g, Ω g) = Set.univ ∧
           ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
             IsPrestableGenusCurveFamily B hZ g F ↔
               Set.range (Space.pointsMap B integerBase hZ (schemeSpace F.base).obj
                 (schemeSpaceMap a.baseMap).hom) ⊆ Ω g) ∧
     (∀ (g : ℕ) (k : Type u) [Field k] {T W : BigFppfOver B integerBase hZ} (p : T ⟶ W)
-      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
-      (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
+      (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = AlgebraicGeometry.Spec (.of k))
+      (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map p))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ p k hW hproper hdim) →
-      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
+      letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (AlgebraicGeometry.Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map p ≫ eqToHom hW⟩
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsPrestableGenusCurveFamily B hZ g),
@@ -525,3 +527,4 @@ end RightDerivedComparison
 end AlgebraicGeometry
 
 end
+end Stacks

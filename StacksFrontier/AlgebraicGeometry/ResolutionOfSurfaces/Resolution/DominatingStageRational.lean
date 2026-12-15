@@ -41,13 +41,15 @@ normal modification of `Spec 𝒪_{X, x}`, and it has a closed point with local 
 * [Stacks Project, Tag 0BG0](https://stacks.math.columbia.edu/tag/0BG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Being a rational singularity transports along an isomorphism of rings.** A modification of
 `Spec R` composed with the isomorphism `Spec R ≅ Spec S` is a modification of `Spec S`. -/
@@ -55,12 +57,12 @@ theorem definesRationalSingularity_of_iso {R S : CommRingCat.{u}} [IsDomain R] [
     (e : R ≅ S) (h : DefinesRationalSingularity S) : DefinesRationalSingularity R := by
   intro Y _ p hp
   have := hp.isProper
-  exact h Y (p ≫ Spec.map e.inv) ⟨hp.isBirational.comp (isBirational_of_iso (asIso
-    (Spec.map e.inv))), inferInstance, hp.source_isIntegral⟩
+  exact h Y (p ≫ AlgebraicGeometry.Spec.map e.inv) ⟨hp.isBirational.comp (isBirational_of_iso (asIso
+    (AlgebraicGeometry.Spec.map e.inv))), inferInstance, hp.source_isIntegral⟩
 
 /-- A scheme whose local rings are, through a morphism, local rings of a normal scheme is
 normal. -/
-theorem isNormal_of_isIso_stalkMap {W Z : Scheme.{u}} [IsNormal Z] (q : W ⟶ Z)
+theorem isNormal_of_isIso_stalkMap {W Z : AlgebraicGeometry.Scheme.{u}} [IsNormal Z] (q : W ⟶ Z)
     (hq : ∀ w, IsIso (q.stalkMap w)) : IsNormal W := by
   rw [isNormal_iff_stalk_normal]
   intro w
@@ -74,9 +76,9 @@ theorem isNormal_of_isIso_stalkMap {W Z : Scheme.{u}} [IsNormal Z] (q : W ⟶ Z)
 /-- A closed birational morphism of integral schemes to the spectrum of a Noetherian domain
 preserves dimension. -/
 private theorem topologicalKrullDim_eq_ringKrullDim_of_isBirational {R : CommRingCat.{u}}
-    [IsDomain R] [IsNoetherianRing R] {X : Scheme.{u}} [IsIntegral X] (f : X ⟶ Spec R)
-    [IsProper f] (hf : IsBirational f) : topologicalKrullDim X = ringKrullDim R := by
-  have : IsLocallyNoetherian (Spec R) := isLocallyNoetherian_Spec.mpr inferInstance
+    [IsDomain R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (f : X ⟶ AlgebraicGeometry.Spec R)
+    [AlgebraicGeometry.IsProper f] (hf : IsBirational f) : topologicalKrullDim X = ringKrullDim R := by
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec R) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
   exact hf.topologicalKrullDim_eq_of_isClosedMap f.isClosedMap
 
@@ -91,16 +93,16 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
     [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A] (hdim : ringKrullDim A = 2)
     (h0B4Q : ∀ (B : Type u) [CommRing B] [IsDomain B] [IsRegularLocalRing B] [IsNagataRing B],
       ringKrullDim B = 2 → DefinesRationalSingularity B)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) (hf : IsResolution f)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (hf : IsResolution f)
     (hN : ∀ x : X, IsNagataRing (X.presheaf.stalk x))
-    {Z : Scheme.{u}} [IsNormal Z] (g : Z ⟶ Spec (.of A)) (h : Z ⟶ X) (hg : IsModification g)
+    {Z : AlgebraicGeometry.Scheme.{u}} [IsNormal Z] (g : Z ⟶ AlgebraicGeometry.Spec (.of A)) (h : Z ⟶ X) (hg : IsModification g)
     (hhg : h ≫ f = g) (z : Z) (hz : z ∈ singularLocus Z) :
     DefinesRationalSingularity (Z.presheaf.stalk z) := by
-  have : IsIntegral X := hf.1.source_isIntegral
-  have : IsIntegral Z := hg.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral X := hf.1.source_isIntegral
+  have : AlgebraicGeometry.IsIntegral Z := hg.source_isIntegral
   have := hg.isProper
   have := hf.1.isProper
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   have hXnormal : IsNormal X := isNormal_of_isRegular X hf.2
   obtain ⟨-, hXreg⟩ := ((isRegular_tfae X).out 1 2).mp hf.2
   have hdimX : topologicalKrullDim X = 2 :=
@@ -116,26 +118,26 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
   have : IsRegularLocalRing B := hXreg x
   have : IsNormalDomain B := ⟨inferInstance, IsNormal.stalk_normal x⟩
   have : IsNagataRing B := hN x
-  let W := pullback h (X.fromSpecStalk x)
+  let W := Limits.pullback h (X.fromSpecStalk x)
   let q : W ⟶ Z := pullback.fst h (X.fromSpecStalk x)
-  let p : W ⟶ Spec B := pullback.snd h (X.fromSpecStalk x)
+  let p : W ⟶ AlgebraicGeometry.Spec B := pullback.snd h (X.fromSpecStalk x)
   have hsq : IsPullback p q (X.fromSpecStalk x) h := (IsPullback.of_hasPullback h _).flip
-  have : Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
-  have : Flat q := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
-  have : IsPreimmersion q := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk x) := flat_fromSpecStalk X x
+  have : AlgebraicGeometry.Flat q := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq inferInstance
+  have : AlgebraicGeometry.IsPreimmersion q := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq
     inferInstance
   have hqstalk : ∀ w, IsIso (q.stalkMap w) := fun w => isIso_stalkMap_of_flat_isPreimmersion q w
   have : IsNormal W := isNormal_of_isIso_stalkMap q hqstalk
   obtain ⟨w, hw, -⟩ := exists_point_pullback_fromSpecStalk_isIso_stalkMap h x z rfl
   have hηmem : h (genericPoint Z) ∈ Set.range (X.fromSpecStalk x) := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact ((genericPoint_spec Z).specializes (Set.mem_univ z)).map h.continuous
   obtain ⟨t, ht⟩ := hηmem
-  obtain ⟨wη, hwη, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := h)
+  obtain ⟨wη, hwη, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := h)
     (g := X.fromSpecStalk x) (genericPoint Z) t ht.symm
   have hspec : ∀ w' : W, wη ⤳ w' := by
     intro w'
-    refine (IsPreimmersion.isEmbedding q).isInducing.specializes_iff.mp ?_
+    refine (AlgebraicGeometry.IsPreimmersion.isEmbedding q).isInducing.specializes_iff.mp ?_
     rw [hwη]
     exact (genericPoint_spec Z).specializes (Set.mem_univ _)
   have hirr : IrreducibleSpace W := by
@@ -144,7 +146,7 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
     have hi := (isIrreducible_singleton (x := wη)).closure
     rw [hcl] at hi
     exact (irreducibleSpace_def W).mpr hi
-  have hWint : IsIntegral W := isIntegral_of_irreducibleSpace_of_isReduced W
+  have hWint : AlgebraicGeometry.IsIntegral W := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced W
   have hgenW : genericPoint W = wη :=
     (((genericPoint_spec W).specializes (Set.mem_univ wη)).antisymm (hspec _)).eq
   let T : SemistableReduction.TwoModifications.{u} :=
@@ -154,13 +156,13 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
       modification' := by change IsModification (h ≫ f); rw [hhg]; exact hg
       normal := hXnormal }
   have hhbir : IsBirational h := T.isBirational_g
-  have hpη : p wη = genericPoint (Spec B) := by
+  have hpη : p wη = genericPoint (AlgebraicGeometry.Spec B) := by
     have h1 : X.fromSpecStalk x (p wη) = genericPoint X := by
-      rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
       change h (q wη) = _
       rw [hwη, IsBirational.genericPoint_eq h hhbir]
     refine (((genericPoint_spec _).specializes (Set.mem_univ _)).antisymm ?_).eq.symm
-    refine (IsPreimmersion.isEmbedding (X.fromSpecStalk x)).isInducing.specializes_iff.mp ?_
+    refine (AlgebraicGeometry.IsPreimmersion.isEmbedding (X.fromSpecStalk x)).isInducing.specializes_iff.mp ?_
     rw [h1, fromSpecStalk_genericPoint]
   have hpbir : IsBirational p := by
     refine ⟨?_, ?_⟩
@@ -173,19 +175,19 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
         have := hhbir.isIso_stalkMap (genericPoint Z) (by simp [genericPoints_eq_singleton])
         rwa [← hwη] at this
       have h1 : IsIso ((q ≫ h).stalkMap wη) := by
-        rw [Scheme.Hom.stalkMap_comp]
+        rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
         exact IsIso.comp_isIso' hη (hqstalk wη)
-      rw [Scheme.Hom.stalkMap_congr_hom _ _ (pullback.condition : q ≫ h = p ≫ X.fromSpecStalk x),
-        Scheme.Hom.stalkMap_comp] at h1
+      rw [AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom _ _ (pullback.condition : q ≫ h = p ≫ X.fromSpecStalk x),
+        AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at h1
       have : IsIso ((X.fromSpecStalk x).stalkMap (p wη)) :=
         isIso_stalkMap_of_flat_isPreimmersion _ _
       have h2 : IsIso ((X.fromSpecStalk x).stalkMap (p wη) ≫ p.stalkMap wη) :=
         @IsIso.of_isIso_comp_left _ _ _ _ _ _ _ (Iso.isIso_hom _) h1
       exact IsIso.of_isIso_comp_left ((X.fromSpecStalk x).stalkMap (p wη)) _
-  have : IsProper h := by
-    have : IsProper (h ≫ f) := by rw [hhg]; infer_instance
-    exact IsProper.of_comp h f
-  have : IsProper p := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip
+  have : AlgebraicGeometry.IsProper h := by
+    have : AlgebraicGeometry.IsProper (h ≫ f) := by rw [hhg]; infer_instance
+    exact AlgebraicGeometry.IsProper.of_comp h f
+  have : AlgebraicGeometry.IsProper p := MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq.flip
     inferInstance
   have hdimW : topologicalKrullDim W = ringKrullDim B :=
     topologicalKrullDim_eq_ringKrullDim_of_isBirational p hpbir
@@ -200,7 +202,7 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
     · rw [← hw2, ← hdimW, topologicalKrullDim_eq_iSup_krullDimOfRing_stalk]
       exact le_iSup_of_le w le_rfl
   have hwclosed : IsClosed ({w} : Set W) := by
-    rw [← (IsPreimmersion.isEmbedding q).injective.preimage_image {w}, Set.image_singleton, hw]
+    rw [← (AlgebraicGeometry.IsPreimmersion.isEmbedding q).injective.preimage_image {w}, Set.image_singleton, hw]
     exact hzclosed.preimage q.continuous
   have hwη' : w ≠ genericPoint W := by
     intro hwg
@@ -219,3 +221,4 @@ theorem definesRationalSingularity_stalk_of_mem_singularLocus (A : Type u) [Comm
 end AlgebraicGeometry
 
 end
+end Stacks

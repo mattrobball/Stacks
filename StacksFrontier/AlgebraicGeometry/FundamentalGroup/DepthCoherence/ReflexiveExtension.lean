@@ -97,7 +97,7 @@ The stalks of `F` outside `U` inherit depth two from `𝒪_X` by [Stacks, Tag 0E
 Hartogs extension ([Stacks, Tag 0E9I]) concludes. -/
 @[ega "IV 21.13.4" "partial", sga "6 II 2.2.7.2" "more general", sga "7 XI 1.1" "partial"]
 public theorem isIso_unit_of_isReflexive [IsLocallyNoetherian X] (U : X.Opens) (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
@@ -109,7 +109,7 @@ public theorem isIso_unit_of_isReflexive [IsLocallyNoetherian X] (U : X.Opens) (
 `isIso_unit_of_isReflexive` with the inverse image `j^*F` rewritten as the restriction `F|_U`
 along `Scheme.Modules.restrictFunctorIsoPullback`. -/
 public def isoPushforwardRestrict [IsLocallyNoetherian X] (U : X.Opens) (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
+    [Root.SheafOfModules.IsCoherent F] (hF : IsReflexive F)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
@@ -134,18 +134,18 @@ available here unconditionally. The canonical map `E ⟶ E^∨∨` restricts to 
 so `E^∨∨|_U ≅ G`, and the forward half identifies `E^∨∨` with `j_*G`. -/
 public theorem isCoherent_isReflexive_pushforward_of_extension [IsLocallyNoetherian X]
     (U : X.Opens) (G : U.toScheme.Modules) (E : X.Modules)
-    [_root_.SheafOfModules.IsCoherent E] (e : E.restrict U.ι ≅ G) (hG : IsReflexive G)
+    [Root.SheafOfModules.IsCoherent E] (e : E.restrict U.ι ≅ G) (hG : IsReflexive G)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
-    _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G) ∧
+    Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G) ∧
       IsReflexive ((Scheme.Modules.pushforward U.ι).obj G) := by
   have : IsLocallyNoetherian U.toScheme := isLocallyNoetherian_of_isOpenImmersion U.ι
-  have hEUc : _root_.SheafOfModules.IsCoherent (E.restrict U.ι) := isCoherent_restrict U E
-  have hGc : _root_.SheafOfModules.IsCoherent G :=
+  have hEUc : Root.SheafOfModules.IsCoherent (E.restrict U.ι) := isCoherent_restrict U E
+  have hGc : Root.SheafOfModules.IsCoherent G :=
     _root_.Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso e.symm
   have hEU : IsReflexive (E.restrict U.ι) := isReflexive_of_iso e.symm hG
-  have hHc : _root_.SheafOfModules.IsCoherent (dualSheaf (dualSheaf E)) := isCoherent_doubleDual E
+  have hHc : Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf E)) := isCoherent_doubleDual E
   have hHr : IsReflexive (dualSheaf (dualSheaf E)) :=
     isReflexive_doubleDual_of_isReflexive_restrict U E hEU hdepth
   have : IsIso ((Scheme.Modules.restrictFunctor U.ι).map (toDoubleDual E)) :=
@@ -154,7 +154,7 @@ public theorem isCoherent_isReflexive_pushforward_of_extension [IsLocallyNoether
     isoPushforwardRestrict U (dualSheaf (dualSheaf E)) hHr hdepth ≪≫
       (Scheme.Modules.pushforward U.ι).mapIso
         ((asIso ((Scheme.Modules.restrictFunctor U.ι).map (toDoubleDual E))).symm ≪≫ e)
-  have hPc : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G) :=
+  have hPc : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward U.ι).obj G) :=
     _root_.Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso eH.symm
   exact ⟨hPc, isReflexive_of_iso eH hHr⟩
 

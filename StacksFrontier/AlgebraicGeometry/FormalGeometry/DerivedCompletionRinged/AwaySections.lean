@@ -81,18 +81,20 @@ elsewhere.
 * [Stacks Project, Tag 0EMD](https://stacks.math.columbia.edu/tag/0EMD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules.ChangeOfRings
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
-  (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (h : CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- A module of sections of a presheaf of modules over the structure sheaf of a ringed site,
 read as a module over the commutative ring of sections of the structure sheaf. The carriers
@@ -339,3 +341,4 @@ theorem hom_ext_unitToAwayModule
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

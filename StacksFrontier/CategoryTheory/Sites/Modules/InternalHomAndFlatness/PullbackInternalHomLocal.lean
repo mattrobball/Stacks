@@ -45,7 +45,7 @@ universe u
 
 section Covering
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   (F : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- **The objects over which a finitely presented sheaf of modules is globally presented cover
@@ -54,9 +54,9 @@ continuous functor `u : D ⥤ C`, and let `F` be a sheaf of `O_D`-modules of fin
 in the sense of Tag 03DL. Then the family of objects `u(V)` of `C`, indexed by those objects `V`
 of `D` on which `F` admits a finite global presentation, covers the final object of `Sh(C)`. -/
 @[ega "0 6.7.6" "Localization step"]
-theorem coversTop_obj_hasFiniteGlobalPresentation [F.IsFinitePresentationOnSite] :
+theorem coversTop_obj_hasFiniteGlobalPresentation [(IsFinitePresentationOnSite F)] :
     X.J.CoversTop (fun V : {V : Y.C //
-        _root_.SheafOfModules.HasFiniteGlobalPresentation (F.over V)} => f.u.obj V.val) := by
+        HasFiniteGlobalPresentation (F.over V)} => f.u.obj V.val) := by
   have : Limits.PreservesFiniteLimits (f.u.sheafPullback (Type u) Y.J X.J) :=
     f.isMorphismOfSites.preservesFiniteLimits
   have : Limits.PreservesLimit (Functor.empty.{0} (Sheaf Y.J (Type u)))
@@ -67,7 +67,7 @@ theorem coversTop_obj_hasFiniteGlobalPresentation [F.IsFinitePresentationOnSite]
   refine CategoryTheory.GrothendieckTopology.coversTop_obj_subtype f.u Y.J X.J hTop _
     (fun U => ?_)
   obtain ⟨I, V, g, hg, h⟩ :=
-    _root_.SheafOfModules.IsFinitePresentationOnSite.locally_hasFiniteGlobalPresentation
+    IsFinitePresentationOnSite.locally_hasFiniteGlobalPresentation
       (F := F) U
   exact ⟨Presieve.ofArrows V g, hg, by rintro W k ⟨i⟩; exact h i⟩
 
@@ -79,7 +79,7 @@ variable (G : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf 
 global presentation are formed is isomorphic to its universe lift. -/
 private noncomputable def uliftSelf
     (M : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) :
-    M ≅ _root_.SheafOfModules.uliftForPresentation.{u, u, u, u, u} M :=
+    M ≅ uliftForPresentation.{u, u, u, u, u} M :=
   (_root_.SheafOfModules.fullyFaithfulForget _).preimageIso
     (PresheafOfModules.isoMk (fun Z ↦ (ULift.moduleEquiv
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj Z)
@@ -117,7 +117,7 @@ morphism between finite coproducts of copies of `O_D`. Then the canonical map
 theorem isIso_pullbackInternalHomMap_of_hasFiniteGlobalPresentation
     (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift
       f.ringedToposHom.fSharpInverseImage)
-    (hF : _root_.SheafOfModules.HasFiniteGlobalPresentation F) :
+    (hF : HasFiniteGlobalPresentation F) :
     IsIso (pullbackInternalHomMap f F G) := by
   obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := hF
   refine isIso_pullbackInternalHomMap f G F hf

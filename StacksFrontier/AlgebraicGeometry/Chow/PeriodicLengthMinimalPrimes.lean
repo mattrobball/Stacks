@@ -41,11 +41,13 @@ persistence of the other minimal points is
 * [Stacks Project, Tag 02QD](https://stacks.math.columbia.edu/tag/02QD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -78,29 +80,29 @@ theorem mem_support_ker_mkLinearMap_of_minimal_ne [IsNoetherianRing R] [Module.F
   exact Module.notMem_support_iff.mpr
     (bijective_localized_map_subtype_ker (M := M) hq hp hne).2.subsingleton hp.1
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- The degree-zero cohomology of a two-periodic complex has finite length exactly when the
 quotient of `ker φ` by the image of `ψ` does. -/
 theorem isFiniteLength_homology_zero_iff (φ ψ : Module.End R M) (hφψ : φ * ψ = 0)
     (hψφ : ψ * φ = 0) (h : ∀ x, ψ x ∈ LinearMap.ker φ) :
-    IsFiniteLength R ((twoPeriodicComplex φ ψ hφψ hψφ).homology (0 : ZMod 2)) ↔
+    IsFiniteLength R ((AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ).homology (0 : ZMod 2)) ↔
       IsFiniteLength R (↥(LinearMap.ker φ) ⧸
         LinearMap.range (LinearMap.codRestrict (LinearMap.ker φ) ψ h)) := by
   rw [← Module.length_ne_top_iff, ← Module.length_ne_top_iff]
-  have hh := homology_length_eq_ker_quotient φ ψ hφψ hψφ (0 : ZMod 2) (Or.inl rfl)
+  have hh := AlgebraicGeometry.homology_length_eq_ker_quotient φ ψ hφψ hψφ (0 : ZMod 2) (Or.inl rfl)
   rw [ite_eq_left rfl] at hh
   rw [hh, range_codRestrict_eq_comap]
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- The degree-one cohomology of a two-periodic complex has finite length exactly when the
 quotient of `ker ψ` by the image of `φ` does. -/
 theorem isFiniteLength_homology_one_iff (φ ψ : Module.End R M) (hφψ : φ * ψ = 0)
     (hψφ : ψ * φ = 0) (h : ∀ x, φ x ∈ LinearMap.ker ψ) :
-    IsFiniteLength R ((twoPeriodicComplex φ ψ hφψ hψφ).homology (1 : ZMod 2)) ↔
+    IsFiniteLength R ((AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ).homology (1 : ZMod 2)) ↔
       IsFiniteLength R (↥(LinearMap.ker ψ) ⧸
         LinearMap.range (LinearMap.codRestrict (LinearMap.ker ψ) φ h)) := by
   rw [← Module.length_ne_top_iff, ← Module.length_ne_top_iff]
-  have hh := homology_length_eq_ker_quotient φ ψ hφψ hψφ (1 : ZMod 2) (Or.inr rfl)
+  have hh := AlgebraicGeometry.homology_length_eq_ker_quotient φ ψ hφψ hψφ (1 : ZMod 2) (Or.inr rfl)
   rw [ite_eq_right (by decide : ¬((1 : ZMod 2) = 0))] at hh
   rw [hh, range_codRestrict_eq_comap]
 
@@ -109,22 +111,22 @@ private theorem mkQ_comp_eq_mapQ_comp_mkQ (K : Submodule R M) (f : Module.End R 
     (hf : ∀ x ∈ K, f x ∈ K) : K.mkQ ∘ₗ f = K.mapQ K f hf ∘ₗ K.mkQ :=
   LinearMap.ext fun m ↦ by simp
 
-open AlgebraicGeometry in
+open _root_.AlgebraicGeometry in
 /-- Finite-length cohomology passes to the quotient by the kernel of the localization map at a
 prime `q` other than the closed point, provided the quotient's support meets no prime other than
 the closed point and `q`. -/
 theorem hasFiniteLengthHomology_mapQ_ker [IsNoetherianRing R] [IsLocalRing R] [Module.Finite R M]
     (φ ψ : Module.End R M) (hφψ : φ * ψ = 0) (hψφ : ψ * φ = 0)
     (q : PrimeSpectrum R) (hqne : q ≠ IsLocalRing.closedPoint R)
-    (hfin : HasFiniteLengthHomology (twoPeriodicComplex φ ψ hφψ hψφ))
+    (hfin : AlgebraicGeometry.HasFiniteLengthHomology (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ))
     (K : Submodule R M)
     (hKdef : K = LinearMap.ker (LocalizedModule.mkLinearMap q.asIdeal.primeCompl M))
     (hφK : ∀ x ∈ K, φ x ∈ K) (hψK : ∀ x ∈ K, ψ x ∈ K)
     (hQφψ : K.mapQ K φ hφK * K.mapQ K ψ hψK = 0)
     (hQψφ : K.mapQ K ψ hψK * K.mapQ K φ hφK = 0)
     (hsupp : Module.support R (M ⧸ K) ⊆ {IsLocalRing.closedPoint R, q}) :
-    HasFiniteLengthHomology
-      (twoPeriodicComplex (K.mapQ K φ hφK) (K.mapQ K ψ hψK) hQφψ hQψφ) := by
+    AlgebraicGeometry.HasFiniteLengthHomology
+      (AlgebraicGeometry.twoPeriodicComplex (K.mapQ K φ hφK) (K.mapQ K ψ hψK) hQφψ hQψφ) := by
   subst hKdef
   set K := LinearMap.ker (LocalizedModule.mkLinearMap q.asIdeal.primeCompl M)
   set φQ := K.mapQ K φ hφK with hφQ
@@ -158,14 +160,14 @@ theorem periodicLength_eq_zero_of_support_subset_closedPoint
     [IsNoetherianRing R] [IsLocalRing R] [Module.Finite R M]
     (φ ψ : Module.End R M) (hφψ : φ * ψ = 0) (hψφ : ψ * φ = 0)
     (hsupp : Module.support R M ⊆ {IsLocalRing.closedPoint R}) :
-    periodicLength (twoPeriodicComplex φ ψ hφψ hψφ) = 0 := by
+    AlgebraicGeometry.periodicLength (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) = 0 := by
   have hfl : IsFiniteLength R M := by
     rcases subsingleton_or_nontrivial M with hM | hM
     · exact IsFiniteLength.of_subsingleton
     · refine isFiniteLength_of_support (Set.Subset.antisymm hsupp fun p hp ↦ ?_)
       rw [Set.mem_singleton_iff] at hp
       exact hp ▸ IsLocalRing.closedPoint_mem_support R M
-  rw [periodicLength_eq_length_sub_length _ hfl hfl]
+  rw [AlgebraicGeometry.periodicLength_eq_length_sub_length _ hfl hfl]
   exact sub_self _
 
 /-- A nonclosed point of the support is minimal in it, when the support sits inside that of a
@@ -175,7 +177,7 @@ theorem minimal_support_of_subset_of_ne [IsLocalRing R]
     (hsub : Module.support R M ⊆ Module.support R M₀) {p : PrimeSpectrum R}
     (hp : p ∈ Module.support R M) (hpc : p ≠ IsLocalRing.closedPoint R) :
     Minimal (· ∈ Module.support R M) p := by
-  have hset := minimal_support_eq_nonclosed (R := R) (M := M₀) hdim
+  have hset := AlgebraicGeometry.minimal_support_eq_nonclosed (R := R) (M := M₀) hdim
   rw [Set.ext_iff] at hset
   have hpM₀ : Minimal (· ∈ Module.support R M₀) p := (hset p).mpr ⟨hsub hp, hpc⟩
   exact ⟨hp, fun y hy hyp ↦ hpM₀.2 (hsub hy) hyp⟩
@@ -250,7 +252,7 @@ noncomputable def periodicDeterminantOrder [IsNoetherianRing R]
       Function.Exact (LocalizedModule.map p.asIdeal.primeCompl ψ)
         (LocalizedModule.map p.asIdeal.primeCompl φ) then
     @ordOfResidueUnit R _ _ p p.isPrime h.1
-      (periodicDeterminant (LocalizedModule.map p.asIdeal.primeCompl φ)
+      (AlgebraicGeometry.periodicDeterminant (LocalizedModule.map p.asIdeal.primeCompl φ)
         (LocalizedModule.map p.asIdeal.primeCompl ψ) h.2.2.1 h.2.2.2 h.2.1)
   else 0
 
@@ -266,7 +268,7 @@ theorem periodicDeterminantOrder_eq [IsNoetherianRing R]
     (h₄ : Function.Exact (LocalizedModule.map p.asIdeal.primeCompl ψ)
       (LocalizedModule.map p.asIdeal.primeCompl φ)) :
     periodicDeterminantOrder φ ψ p = @ordOfResidueUnit R _ _ p p.isPrime h₁
-      (periodicDeterminant (LocalizedModule.map p.asIdeal.primeCompl φ)
+      (AlgebraicGeometry.periodicDeterminant (LocalizedModule.map p.asIdeal.primeCompl φ)
         (LocalizedModule.map p.asIdeal.primeCompl ψ) h₃ h₄ h₂) := by
   rw [periodicDeterminantOrder, dite_eq_left ⟨h₁, h₂, h₃, h₄⟩]
 
@@ -278,7 +280,7 @@ theorem finsum_minimal_support_eq_finsum_nonclosed [IsLocalRing R]
       ∑ᶠ p : {p : PrimeSpectrum R | p ∈ Module.support R M ∧
         p ≠ IsLocalRing.closedPoint R}, f p := by
   rw [finsum_set_coe_eq_finsum_mem, finsum_set_coe_eq_finsum_mem,
-    minimal_support_eq_nonclosed hdim]
+    AlgebraicGeometry.minimal_support_eq_nonclosed hdim]
 
 /-- Exactness of a pair of endomorphisms transports along a linear equivalence intertwining
 them with another pair. Unlike the version for an underlying `R`-linear map, this is symmetric
@@ -321,7 +323,7 @@ theorem periodicDeterminantOrder_eq_of_bijective [IsNoetherianRing R]
   rw [periodicDeterminantOrder, periodicDeterminantOrder]
   split_ifs with h h' h'
   · congr 1
-    exact periodicDeterminant_eq_of_linearEquiv _ _ h.2.2.1 h.2.2.2 _ _ h'.2.2.1 h'.2.2.2 e
+    exact AlgebraicGeometry.periodicDeterminant_eq_of_linearEquiv _ _ h.2.2.1 h.2.2.2 _ _ h'.2.2.1 h'.2.2.2 e
       (LinearMap.ext hcφ) (LinearMap.ext hcψ) h.2.1 h'.2.1
   · exact absurd ⟨h.1, e.isFiniteLength h.2.1, hex1.mp h.2.2.1, hex2.mp h.2.2.2⟩ h'
   · exact absurd ⟨h'.1, e.symm.isFiniteLength h'.2.1, hex1.mpr h'.2.2.1, hex2.mpr h'.2.2.2⟩ h
@@ -334,7 +336,7 @@ private theorem neg_periodicLength_eq_finsum_of_nonclosed_eq_empty
     (φ ψ : Module.End R M) (hφψ : φ * ψ = 0) (hψφ : ψ * φ = 0)
     (hNC : {p : PrimeSpectrum R | p ∈ Module.support R M ∧
       p ≠ IsLocalRing.closedPoint R} = ∅) :
-    -periodicLength (twoPeriodicComplex φ ψ hφψ hψφ) =
+    -AlgebraicGeometry.periodicLength (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) =
       ∑ᶠ p : {p : PrimeSpectrum R | p ∈ Module.support R M ∧
         p ≠ IsLocalRing.closedPoint R}, periodicDeterminantOrder φ ψ p := by
   have hsupp : Module.support R M ⊆ {IsLocalRing.closedPoint R} := fun p hp ↦ by
@@ -358,28 +360,28 @@ theorem neg_periodicLength_eq_finsum_nonclosed_of_twoPoint
     (hdim : Module.supportDim R M₀ = 1)
     (hbase : ∀ (N : Type v) [AddCommGroup N] [Module R N] [Module.Finite R N]
       (φ ψ : Module.End R N) (hφψ : φ * ψ = 0) (hψφ : ψ * φ = 0) (p : PrimeSpectrum R),
-      HasFiniteLengthHomology (twoPeriodicComplex φ ψ hφψ hψφ) →
+      AlgebraicGeometry.HasFiniteLengthHomology (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) →
       Module.support R N ⊆ {IsLocalRing.closedPoint R, p} →
       p ≠ IsLocalRing.closedPoint R → p ∈ Module.support R M₀ →
-      -periodicLength (twoPeriodicComplex φ ψ hφψ hψφ) = periodicDeterminantOrder φ ψ p)
+      -AlgebraicGeometry.periodicLength (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) = periodicDeterminantOrder φ ψ p)
     (N : Type v) [AddCommGroup N] [Module R N] [Module.Finite R N]
     (φ ψ : Module.End R N) (hφψ : φ * ψ = 0) (hψφ : ψ * φ = 0)
-    (hfin : HasFiniteLengthHomology (twoPeriodicComplex φ ψ hφψ hψφ))
+    (hfin : AlgebraicGeometry.HasFiniteLengthHomology (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ))
     (hsub : Module.support R N ⊆ Module.support R M₀) :
-    -periodicLength (twoPeriodicComplex φ ψ hφψ hψφ) =
+    -AlgebraicGeometry.periodicLength (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) =
       ∑ᶠ p : {p : PrimeSpectrum R | p ∈ Module.support R N ∧
         p ≠ IsLocalRing.closedPoint R}, periodicDeterminantOrder φ ψ p := by
   have hNCM₀fin : {p : PrimeSpectrum R | p ∈ Module.support R M₀ ∧
       p ≠ IsLocalRing.closedPoint R}.Finite :=
-    minimal_support_eq_nonclosed (R := R) (M := M₀) hdim ▸
-      finite_minimal_support (R := R) (M := M₀)
+    AlgebraicGeometry.minimal_support_eq_nonclosed (R := R) (M := M₀) hdim ▸
+      AlgebraicGeometry.finite_minimal_support (R := R) (M := M₀)
   suffices H : ∀ n : ℕ, ∀ (N : Type v) [AddCommGroup N] [Module R N] [Module.Finite R N]
       (φ ψ : Module.End R N) (hφψ : φ * ψ = 0) (hψφ : ψ * φ = 0),
-      HasFiniteLengthHomology (twoPeriodicComplex φ ψ hφψ hψφ) →
+      AlgebraicGeometry.HasFiniteLengthHomology (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) →
       Module.support R N ⊆ Module.support R M₀ →
       {p : PrimeSpectrum R | p ∈ Module.support R N ∧
         p ≠ IsLocalRing.closedPoint R}.ncard ≤ n →
-      -periodicLength (twoPeriodicComplex φ ψ hφψ hψφ) =
+      -AlgebraicGeometry.periodicLength (AlgebraicGeometry.twoPeriodicComplex φ ψ hφψ hψφ) =
         ∑ᶠ p : {p : PrimeSpectrum R | p ∈ Module.support R N ∧
           p ≠ IsLocalRing.closedPoint R}, periodicDeterminantOrder φ ψ p by
     exact H _ N φ ψ hφψ hψφ hfin hsub le_rfl
@@ -410,15 +412,15 @@ theorem neg_periodicLength_eq_finsum_nonclosed_of_twoPoint
             (LocalizedModule.mkLinearMap q.asIdeal.primeCompl N) :=
           fun x hx ↦ mem_ker_mkLinearMap_of_mem _ ψ x hx
         have hsuppQ := support_quotient_ker_subset_pair_of_subset hdim hsubN hq.1 hq.2
-        have hQφψ := mapQ_mul_mapQ_eq_zero φ ψ hφψ hφK hψK
-        have hQψφ := mapQ_mul_mapQ_eq_zero ψ φ hψφ hψK hφK
-        have hSφψ := restrict_mul_restrict_eq_zero φ ψ hφψ hφK hψK
-        have hSψφ := restrict_mul_restrict_eq_zero ψ φ hψφ hψK hφK
+        have hQφψ := AlgebraicGeometry.mapQ_mul_mapQ_eq_zero φ ψ hφψ hφK hψK
+        have hQψφ := AlgebraicGeometry.mapQ_mul_mapQ_eq_zero ψ φ hψφ hψK hφK
+        have hSφψ := AlgebraicGeometry.restrict_mul_restrict_eq_zero φ ψ hφψ hφK hψK
+        have hSψφ := AlgebraicGeometry.restrict_mul_restrict_eq_zero ψ φ hψφ hψK hφK
         have hfinQ := hasFiniteLengthHomology_mapQ_ker φ ψ hφψ hψφ q hq.2 hfinN _ rfl
           hφK hψK hQφψ hQψφ hsuppQ
-        have hfinK := hasFiniteLengthHomology_restrict_of_stable φ ψ hφψ hψφ hφK hψK
+        have hfinK := AlgebraicGeometry.hasFiniteLengthHomology_restrict_of_stable φ ψ hφψ hψφ hφK hψK
           hSφψ hSψφ hQφψ hQψφ hfinN hfinQ
-        have hadd := periodicLength_add_of_stable φ ψ hφψ hψφ hφK hψK hSφψ hSψφ hQφψ hQψφ
+        have hadd := AlgebraicGeometry.periodicLength_add_of_stable φ ψ hφψ hψφ hφK hψK hSφψ hSψφ hQφψ hQψφ
           hfinK hfinQ
         have hQ := hbase _ _ _ hQφψ hQψφ q hfinQ hsuppQ hq.2 (hsubN hq.1)
         -- transport the determinant order across `N → N ⧸ K`
@@ -471,3 +473,4 @@ theorem neg_periodicLength_eq_finsum_nonclosed_of_twoPoint
 end Module.FiniteLength
 
 end
+end Stacks

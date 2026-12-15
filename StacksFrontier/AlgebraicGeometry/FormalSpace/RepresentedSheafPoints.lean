@@ -54,15 +54,17 @@ use.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology pointTopologyULift
 
@@ -72,10 +74,10 @@ represented by `U`. The site being subcanonical, `h_U^#` is the Yoneda embedding
 sheaves by `CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda'`, whose underlying presheaf is
 that universe lift. -/
 def sheafifiedYonedaPresheafIso (U : BigFppfOver B S hS) :
-    ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj ≅
+    ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj ≅
       (yoneda.obj U ⋙ uliftFunctor.{u + 1}) :=
   (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).mapIso
-    ((Sheaf.sheafifiedYonedaIsoUliftYoneda'.{u, u + 1} (BigFppfOver.topology B S hS)).app U)
+    ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda'.{u, u + 1} (BigFppfOver.topology B S hS)).app U)
 
 /-- **The point space of a sheafified representable is the representing scheme.** For an object
 `U` of the big fppf site of `S`, the point space of the fppf sheaf `h_U^#` of `Type (u + 1)` it
@@ -88,7 +90,7 @@ of `AlgebraicGeometry.Space.sheafifiedYonedaPresheafIso`,
 `AlgebraicGeometry.Space.schemePointsHomeomorph`. -/
 def pointsULiftHomeomorphScheme (U : BigFppfOver B S hS) :
     pointsULift.{u + 1} B S hS
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj ≃ₜ
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U).obj ≃ₜ
       (BigFppfOver.toScheme B S hS).obj U :=
   (pointsULiftHomeomorphOfIso.{u + 1} B S hS (sheafifiedYonedaPresheafIso B S hS U)).trans
     ((pointsHomeomorphPointsULift.{u + 1} B S hS (yoneda.obj U)).symm.trans
@@ -106,21 +108,21 @@ comparison of the points of a represented presheaf with the points of the repres
 `AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda`. -/
 theorem pointsULiftHomeomorphScheme_pointsMapULift {U' U : BigFppfOver B S hS} (b : U' ⟶ U)
     (x : pointsULift.{u + 1} B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U').obj) :
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U').obj) :
     pointsULiftHomeomorphScheme B S hS U
         (pointsMapULift.{u + 1} B S hS _
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom x) =
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom x) =
       (BigFppfOver.toScheme B S hS).map b (pointsULiftHomeomorphScheme B S hS U' x) := by
-  have hsq : ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom ≫
+  have hsq : ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom ≫
       (sheafifiedYonedaPresheafIso B S hS U).hom =
     (sheafifiedYonedaPresheafIso B S hS U').hom ≫
       Functor.whiskerRight (yoneda.map b) uliftFunctor.{u + 1} :=
-    congrArg (fun φ => φ.hom) ((Sheaf.sheafifiedYonedaIsoUliftYoneda'.{u, u + 1}
+    congrArg (fun φ => φ.hom) ((CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda'.{u, u + 1}
       (BigFppfOver.topology B S hS)).hom.naturality b)
   -- the comparison isomorphism moves past the transition map
   have hA : pointsMapULift.{u + 1} B S hS _ (sheafifiedYonedaPresheafIso B S hS U).hom
         (pointsMapULift.{u + 1} B S hS _
-          ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom x) =
+          ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom x) =
       pointsMapULift.{u + 1} B S hS _
         (Functor.whiskerRight (yoneda.map b) uliftFunctor.{u + 1})
         (pointsMapULift.{u + 1} B S hS _ (sheafifiedYonedaPresheafIso B S hS U').hom x) := by
@@ -146,7 +148,7 @@ theorem pointsULiftHomeomorphScheme_pointsMapULift {U' U : BigFppfOver B S hS} (
       ((pointsHomeomorphPointsULift.{u + 1} B S hS (yoneda.obj U)).symm
         (pointsMapULift.{u + 1} B S hS _ (sheafifiedYonedaPresheafIso B S hS U).hom
           (pointsMapULift.{u + 1} B S hS _
-            ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom x))) = _
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom x))) = _
   rw [hA, hB]
   exact pointsToScheme_pointsMap_yoneda B S hS b _
 
@@ -159,7 +161,7 @@ the homeomorphism at both ends. -/
 theorem pointsMapULift_pointsULiftHomeomorphScheme_symm {U' U : BigFppfOver B S hS} (b : U' ⟶ U)
     (y : (BigFppfOver.toScheme B S hS).obj U') :
     pointsMapULift.{u + 1} B S hS _
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b).hom
         ((pointsULiftHomeomorphScheme B S hS U').symm y) =
       (pointsULiftHomeomorphScheme B S hS U).symm
         ((BigFppfOver.toScheme B S hS).map b y) := by
@@ -170,3 +172,4 @@ theorem pointsMapULift_pointsULiftHomeomorphScheme_symm {U' U : BigFppfOver B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

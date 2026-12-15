@@ -77,15 +77,17 @@ compositions of results that carry their own.
 * [Stacks Project, Tag 0B8Q](https://stacks.math.columbia.edu/tag/0B8Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An invertible `𝒪_Z`-module on the small étale site of an algebraic space `Z` is
 quasi-coherent.  This is `AlgebraicGeometry.Space.isQuasicoherentOnSite_of_isInvertible` with
@@ -93,7 +95,7 @@ invertibility in the spelling `AlgebraicGeometry.Space.IsInvertibleModule`, the 
 `StacksFrontier/AlgebraicGeometry/Quot/PicardFunctor.lean` states the Picard group with. -/
 theorem isQuasicoherentOnSite_of_isInvertibleModule (Z : AlgebraicSpaces B S hS)
     (N : Modules.{u, u} B S hS Z.obj Z.property) (hN : IsInvertibleModule Z N) :
-    N.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite N) :=
   isQuasicoherentOnSite_of_isInvertible B S hS Z N hN.toAlgebraicGeometry
 
 /-- **An invertible module on the small étale site of a representable algebraic space comes from
@@ -107,7 +109,7 @@ theorem exists_representedQcoh_iso_of_isInvertibleModule (U : BigFppfOver B S hS
         ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory,
       Nonempty
         (((representedQuasicoherentSheavesEquivalence B S hS U).functor.obj M).obj ≅ N) := by
-  have hqc : N.IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_of_isInvertibleModule
       ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ N hN
   exact ⟨(representedQuasicoherentSheavesEquivalence B S hS U).inverse.obj ⟨N, hqc⟩,
@@ -117,3 +119,4 @@ theorem exists_representedQcoh_iso_of_isInvertibleModule (U : BigFppfOver B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

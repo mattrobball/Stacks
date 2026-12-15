@@ -49,7 +49,7 @@ universe v u w v' u' w'
 
 namespace Stacks.Sheaves.RingedToposModules.RingedToposHom
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -66,7 +66,7 @@ def inverseImageStructureSheaf : Sheaf X.J CommRingCat.{w} :=
 
 /-- **The ringed topos `(Sh(C), f⁻¹O_D)`**: the site of the source with the inverse image of the
 structure sheaf of the target. -/
-def inverseImageRingedTopos : RingedSite.{u, v, w} :=
+def inverseImageRingedTopos : AlgebraicGeometry.RingedSite.{u, v, w} :=
   ⟨X.C, X.J, inverseImageStructureSheaf f⟩
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]

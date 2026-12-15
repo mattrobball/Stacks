@@ -21,7 +21,7 @@ and the unit of `𝒜` over `Q`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 open Stacks.Sites.SheafSection
 open scoped Stacks.Sites.SheafSection.OfEssentiallySmall
 

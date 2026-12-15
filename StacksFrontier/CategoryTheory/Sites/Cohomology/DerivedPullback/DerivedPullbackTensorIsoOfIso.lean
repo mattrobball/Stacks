@@ -76,7 +76,7 @@ the tensor products are compared with a model `T_X(A₂, B₂) ⟶ M_X'` by `cmp
 `P'`, and `c` is carried by the maps `κ` to the models. Then `c` is compatible with the two
 comparisons at `(A, B)`, as soon as the two maps on the models are compatible (`hβ`) and the
 second set of maps is jointly monomorphic. -/
-theorem _root_.CategoryTheory.tensorComparison_natTrans_of_models
+theorem _root_.Stacks.CategoryTheory.tensorComparison_natTrans_of_models
     {CY CX : Type*} [Category CY] [Category CX]
     {TY : CY × CY ⥤ CY} {TX : CX × CX ⥤ CX} {Pg Ph : CY ⥤ CX} (c : Pg ⟶ Ph)
     (tg : TY ⋙ Pg ⟶ Pg.prod Pg ⋙ TX) (th : TY ⋙ Ph ⟶ Ph.prod Ph ⋙ TX) (A B : CY)
@@ -103,17 +103,17 @@ theorem _root_.CategoryTheory.tensorComparison_natTrans_of_models
   rw [hh, ← TX.map_comp_assoc, hpair, TX.map_comp_assoc, hcmp, reassoc_of% hg,
     ← c.naturality_assoc, reassoc_of% hM, hβ]
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {φ ψ : RingedToposSiteHom X Y} {e : ψ.u ≅ φ.u}
-  (he : RingedToposSiteHom.FSharpCompatible φ ψ e)
+  {φ ψ : AlgebraicGeometry.RingedToposSiteHom X Y} {e : ψ.u ≅ φ.u}
+  (he : AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible φ ψ e)
 
 /-- **`φ^* ≅ ψ^*` read degreewise on cochain complexes.** -/
 abbrev pullbackComplexIsoOfIso : pullbackComplex φ ≅ pullbackComplex ψ :=
-  NatIso.mapHomologicalComplex (RingedToposSiteHom.pullbackToposIsoOfIso he) (ComplexShape.up ℤ)
+  NatIso.mapHomologicalComplex (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso he) (ComplexShape.up ℤ)
 
 section Complexes
 
@@ -127,12 +127,12 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additiv
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (hmosφ : φ.u.IsMorphismOfSites Y.J X.J) (hmosψ : ψ.u.IsMorphismOfSites Y.J X.J)
+  (hmosφ : (CategoryTheory.Functor.IsMorphismOfSites φ.u Y.J X.J)) (hmosψ : (CategoryTheory.Functor.IsMorphismOfSites ψ.u Y.J X.J))
 
 /-- The inverse comparison of total tensor complexes on a summand, through the inverse of the
 degreewise comparison. -/
-private theorem ι_pullbackToposTensorTotalIso_inv (f : RingedToposSiteHom X Y)
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+private theorem ι_pullbackToposTensorTotalIso_inv (f : AlgebraicGeometry.RingedToposSiteHom X Y)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (p q n : ℤ) (hpq : p + q = n) :
@@ -175,11 +175,11 @@ theorem pullbackComplexIsoOfIso_comp_pullbackToposTensorTotalIso
       ((pullbackComplexIsoOfIso he).hom.app (HomologicalComplex.mapBifunctor K L
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O)
             (ComplexShape.up ℤ))).f n =
-      (RingedToposSiteHom.pullbackToposIsoOfIso he).hom.app _ ≫
+      (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso he).hom.app _ ≫
         ψ.pullbackTopos.map (HomologicalComplex.ιMapBifunctor K L
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)
             p q n hpq) :=
-    (RingedToposSiteHom.pullbackToposIsoOfIso he).hom.naturality
+    (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso he).hom.naturality
       (HomologicalComplex.ιMapBifunctor K L
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)
           p q n hpq)
@@ -248,7 +248,7 @@ variable [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additiv
   [(pullbackOnHomotopy ψ).HasLeftDerivedFunctor
     (HomotopyCategory.quasiIso
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (ComplexShape.up ℤ))]
-  (hmosφ : φ.u.IsMorphismOfSites Y.J X.J) (hmosψ : ψ.u.IsMorphismOfSites Y.J X.J)
+  (hmosφ : (CategoryTheory.Functor.IsMorphismOfSites φ.u Y.J X.J)) (hmosψ : (CategoryTheory.Functor.IsMorphismOfSites ψ.u Y.J X.J))
 
 /-- **The comparison of Stacks 07A4 is compatible with `Lφ^* ≅ Lψ^*`, at a pair of K-flat
 complexes with flat terms.** There every comparison is computed by an ordinary total tensor

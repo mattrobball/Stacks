@@ -33,6 +33,7 @@ runs into elaboration timeouts.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullbackDataTopos_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -41,12 +42,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pull
 
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Cohomology.DerivedPullbackOfToposHom
+open _root_.CategoryTheory Stacks.Cohomology.DerivedPullbackOfToposHom
   Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- The identification of degreewise pullback read on the homotopy category, precomposed with the
 homotopy quotient and localized, with degreewise pullback localized, is at a complex the
@@ -111,7 +113,7 @@ section DerivedPull
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The composition isomorphism of degreewise pullbacks along morphisms of ringed topoi followed
@@ -186,3 +188,4 @@ end DerivedPull
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,6 +57,7 @@ map of `CochainComplex.mappingCone.triangle` along that isomorphism; the triangl
 distinguished because the triangle of a mapping cone is.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Category CategoryTheory.Limits
@@ -79,6 +80,7 @@ theorem mk_mem_distTriang_of_iso_obj₃ {A : Type*} [Category A] [HasZeroObject 
 end CategoryTheory.Pretriangulated
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section
 
@@ -91,23 +93,23 @@ degrees `i₀` and `i₁ = i₀ + 1`, to the mapping cone of the map of single c
 `i₁` induced by `f`. In degree `i₀` it is the inclusion of the shifted source of the cone and in
 degree `i₁` the inclusion of its target. -/
 def doubleToMappingCone :
-    double f hi₀₁ ⟶ mappingCone ((single C (ComplexShape.up ℤ) i₁).map f) :=
+    double f hi₀₁ ⟶ CochainComplex.mappingCone ((single C (ComplexShape.up ℤ) i₁).map f) :=
   mkHomFromDouble hi₀₁ (by have h : i₀ + 1 = i₁ := hi₀₁; omega)
     ((singleObjXSelf (ComplexShape.up ℤ) i₁ X₀).inv ≫
-      (mappingCone.inl _).v i₁ i₀ (by have h : i₀ + 1 = i₁ := hi₀₁; omega))
-    ((singleObjXSelf (ComplexShape.up ℤ) i₁ X₁).inv ≫ (mappingCone.inr _).f i₁)
+      (CochainComplex.mappingCone.inl _).v i₁ i₀ (by have h : i₀ + 1 = i₁ := hi₀₁; omega))
+    ((singleObjXSelf (ComplexShape.up ℤ) i₁ X₁).inv ≫ (CochainComplex.mappingCone.inr _).f i₁)
     (by
       have h : i₀ + 1 = i₁ := hi₀₁
-      rw [assoc, mappingCone.inl_v_d _ i₁ i₀ (i₁ + 1) (by omega) (by omega)]
+      rw [assoc, CochainComplex.mappingCone.inl_v_d _ i₁ i₀ (i₁ + 1) (by omega) (by omega)]
       have hd : ((single C (ComplexShape.up ℤ) i₁).obj X₀).d i₁ (i₁ + 1) = 0 := rfl
       rw [hd, zero_comp, sub_zero, single_map_f_self]
       simp)
     (fun k hk => by
       have h : i₀ + 1 = i₁ := hi₀₁
       have hk' : i₁ + 1 = k := hk
-      refine (?_ : IsZero ((mappingCone ((single C (ComplexShape.up ℤ) i₁).map f)).X k)).eq_of_tgt
+      refine (?_ : IsZero ((CochainComplex.mappingCone ((single C (ComplexShape.up ℤ) i₁).map f)).X k)).eq_of_tgt
         _ _
-      rw [mappingCone.isZero_X_iff]
+      rw [CochainComplex.mappingCone.isZero_X_iff]
       exact ⟨isZero_single_obj_X _ _ _ _ (by omega), isZero_single_obj_X _ _ _ _ (by omega)⟩)
 
 /-- **A two-term complex is the cone on its differential.** The comparison morphism from
@@ -116,13 +118,13 @@ degree `i₁` is an isomorphism. -/
 theorem isIso_doubleToMappingCone : IsIso (doubleToMappingCone f hi₀₁) := by
   have h : i₀ + 1 = i₁ := hi₀₁
   have e₀ : IsIso ((doubleToMappingCone f hi₀₁).f i₀) := by
-    have h1 : IsIso ((mappingCone.inl ((single C (ComplexShape.up ℤ) i₁).map f)).v i₁ i₀
+    have h1 : IsIso ((CochainComplex.mappingCone.inl ((single C (ComplexShape.up ℤ) i₁).map f)).v i₁ i₀
         (by omega)) :=
       mappingCone.isIso_inl_v _ _ _ _ (isZero_single_obj_X _ _ _ _ (by omega))
     rw [doubleToMappingCone, mkHomFromDouble_f₀]
     infer_instance
   have e₁ : IsIso ((doubleToMappingCone f hi₀₁).f i₁) := by
-    have h1 : IsIso ((mappingCone.inr ((single C (ComplexShape.up ℤ) i₁).map f)).f i₁) :=
+    have h1 : IsIso ((CochainComplex.mappingCone.inr ((single C (ComplexShape.up ℤ) i₁).map f)).f i₁) :=
       mappingCone.isIso_inr_f _ _ (isZero_single_obj_X _ _ _ _ (by omega))
     rw [doubleToMappingCone, mkHomFromDouble_f₁]
     infer_instance
@@ -133,8 +135,8 @@ theorem isIso_doubleToMappingCone : IsIso (doubleToMappingCone f hi₀₁) := by
     by_cases h₁ : n = i₁
     · rw [h₁]; exact e₁
     have hz : IsZero ((double f hi₀₁).X n) := isZero_double_X f hi₀₁ n h₀ h₁
-    have hz' : IsZero ((mappingCone ((single C (ComplexShape.up ℤ) i₁).map f)).X n) := by
-      rw [mappingCone.isZero_X_iff]
+    have hz' : IsZero ((CochainComplex.mappingCone ((single C (ComplexShape.up ℤ) i₁).map f)).X n) := by
+      rw [CochainComplex.mappingCone.isZero_X_iff]
       exact ⟨isZero_single_obj_X _ _ _ _ (by omega), isZero_single_obj_X _ _ _ _ (by omega)⟩
     have hn : (doubleToMappingCone f hi₀₁).f n = (hz.iso hz').hom := hz.eq_of_src _ _
     rw [hn]
@@ -146,7 +148,7 @@ theorem isIso_doubleToMappingCone : IsIso (doubleToMappingCone f hi₀₁) := by
 induced by `f`. -/
 def doubleIsoMappingCone :
     (double f hi₀₁ : CochainComplex C ℤ) ≅
-      mappingCone ((single C (ComplexShape.up ℤ) i₁).map f) :=
+      CochainComplex.mappingCone ((single C (ComplexShape.up ℤ) i₁).map f) :=
   have := isIso_doubleToMappingCone f hi₀₁
   asIso (doubleToMappingCone f hi₀₁)
 
@@ -158,7 +160,7 @@ def doubleInclh :
         ((single C (ComplexShape.up ℤ) i₁).obj X₁) ⟶
       (HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj (double f hi₀₁) :=
   (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
-      (mappingCone.inr ((single C (ComplexShape.up ℤ) i₁).map f)) ≫
+      (CochainComplex.mappingCone.inr ((single C (ComplexShape.up ℤ) i₁).map f)) ≫
     ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapIso
       (doubleIsoMappingCone f hi₀₁)).inv
 
@@ -171,7 +173,7 @@ def doubleProjh :
         ((single C (ComplexShape.up ℤ) i₁).obj X₀))⟦(1 : ℤ)⟧ :=
   ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapIso
       (doubleIsoMappingCone f hi₀₁)).hom ≫
-    (mappingCone.triangleh ((single C (ComplexShape.up ℤ) i₁).map f)).mor₃
+    (CochainComplex.mappingCone.triangleh ((single C (ComplexShape.up ℤ) i₁).map f)).mor₃
 
 /-- **The two-term complex on `f : X₀ ⟶ X₁` is an extension of `X₁` by a shift of `X₀`.** In the
 homotopy category of cochain complexes, the single complexes on `X₀` and `X₁` in degree `i₁`, the
@@ -183,7 +185,7 @@ theorem doubleTriangleh_distinguished :
         ((single C (ComplexShape.up ℤ) i₁).map f))
       (doubleInclh f hi₀₁) (doubleProjh f hi₀₁) ∈
         distTriang (HomotopyCategory C (ComplexShape.up ℤ)) :=
-  mk_mem_distTriang_of_iso_obj₃ _
+  CategoryTheory.Pretriangulated.mk_mem_distTriang_of_iso_obj₃ _
     (HomotopyCategory.mappingCone_triangleh_distinguished
       ((single C (ComplexShape.up ℤ) i₁).map f))
     ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).mapIso (doubleIsoMappingCone f hi₀₁))
@@ -200,7 +202,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 `CochainComplex.doubleIsoMappingCone`. -/
 def doubleInclQ : (DerivedCategory.singleFunctor C i₁).obj X₁ ⟶
     DerivedCategory.Q.obj (double f hi₀₁) :=
-  DerivedCategory.Q.map (mappingCone.inr ((single C (ComplexShape.up ℤ) i₁).map f)) ≫
+  DerivedCategory.Q.map (CochainComplex.mappingCone.inr ((single C (ComplexShape.up ℤ) i₁).map f)) ≫
     (DerivedCategory.Q.mapIso (doubleIsoMappingCone f hi₀₁)).inv
 
 /-- The projection, in the derived category, of the two-term complex
@@ -210,7 +212,7 @@ def doubleProjQ : DerivedCategory.Q.obj (double f hi₀₁) ⟶
     ((DerivedCategory.singleFunctor C i₁).obj X₀)⟦(1 : ℤ)⟧ :=
   (DerivedCategory.Q.mapIso (doubleIsoMappingCone f hi₀₁)).hom ≫
     (DerivedCategory.Q.mapTriangle.obj
-      (mappingCone.triangle ((single C (ComplexShape.up ℤ) i₁).map f))).mor₃
+      (CochainComplex.mappingCone.triangle ((single C (ComplexShape.up ℤ) i₁).map f))).mor₃
 
 /-- **The two-term complex on `f : X₀ ⟶ X₁` is an extension of `X₁` by a shift of `X₀`.** In the
 derived category of an abelian category, the objects `X₀` and `X₁` in degree `i₁`, the complex
@@ -220,7 +222,7 @@ term, form a distinguished triangle. -/
 theorem doubleTriangleQ_distinguished :
     Triangle.mk ((DerivedCategory.singleFunctor C i₁).map f) (doubleInclQ f hi₀₁)
       (doubleProjQ f hi₀₁) ∈ distTriang (DerivedCategory C) :=
-  mk_mem_distTriang_of_iso_obj₃ _
+  CategoryTheory.Pretriangulated.mk_mem_distTriang_of_iso_obj₃ _
     (DerivedCategory.mappingCone_triangle_distinguished
       ((single C (ComplexShape.up ℤ) i₁).map f))
     (DerivedCategory.Q.mapIso (doubleIsoMappingCone f hi₀₁))
@@ -230,3 +232,4 @@ end Derived
 end CochainComplex
 
 end
+end Stacks

@@ -56,9 +56,10 @@ every arrow of the total site.
 * [Stacks Project, Tag 09VU](https://stacks.math.columbia.edu/tag/09VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -415,7 +416,7 @@ theorem isLocalValue_of_cover (hlf : (totalForget K).IsLocallyFull J)
     refine Eq.trans (hamal (totalVert K M g ≫ a) hva) ?_
     refine Eq.trans (map_id_apply (totalRestrict K M g) _).symm ?_
     exact hkey.trans (map_comp_apply J K F (totalVert K M g) b σ)
-  · rw [Functor.map_id, Category.id_comp, Functor.map_comp, Functor.map_comp,
+  · rw [CategoryTheory.Functor.map_id, Category.id_comp, Functor.map_comp, Functor.map_comp,
       totalForget_map_totalVert, hab]
     exact (Category.assoc _ _ _).symm
 
@@ -547,3 +548,4 @@ end Hypercovering
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

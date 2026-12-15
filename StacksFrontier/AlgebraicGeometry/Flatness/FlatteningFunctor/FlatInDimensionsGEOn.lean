@@ -55,17 +55,19 @@ morphism, so the transcendence degrees over the base agree (Stacks 06RX).
 * [Stacks Project, Tag 0FLM](https://stacks.math.columbia.edu/tag/0FLM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `F` is *flat over `S` in dimensions `≥ n` over the subset `W` of `S`* if every point `x` of
 `X` with `f x ∈ W` at which `F` is not flat over `S` has `trdeg_{κ(f x)} κ(x) < n`. -/
-def IsFlatOverInDimensionsGEOn {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (n : ℕ)
+def IsFlatOverInDimensionsGEOn {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (n : ℕ)
     (W : Set S) : Prop :=
   ∀ x : X, f x ∈ W → ¬ IsFlatOverAt f.toLRSHom.toShHom F x →
     letI : Algebra (S.residueField (f x)) (X.residueField x) :=
@@ -75,8 +77,8 @@ def IsFlatOverInDimensionsGEOn {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) 
 
 /-- Over the whole base, flatness in dimensions `≥ n` over a subset is flatness in dimensions
 `≥ n` (Stacks 0CWF). -/
-theorem isFlatOverInDimensionsGE_iff_isFlatOverInDimensionsGEOn_univ {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+theorem isFlatOverInDimensionsGE_iff_isFlatOverInDimensionsGEOn_univ {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (n : ℕ) :
     IsFlatOverInDimensionsGE f F n ↔ IsFlatOverInDimensionsGEOn f F n Set.univ :=
   (isFlatOverInDimensionsGE_iff_forall_toENat_trdeg_lt f F n).trans
@@ -85,7 +87,7 @@ theorem isFlatOverInDimensionsGE_iff_isFlatOverInDimensionsGEOn_univ {X S : Sche
 /-- Over a single point `s`, flatness in dimensions `≥ n` over `{s}` is the bound `< n` on the
 dimension of the non-flat locus of the fibre over `s` (Stacks 0CWF). -/
 theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff_isFlatOverInDimensionsGEOn
-    {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f] (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules)
     [F.IsQuasicoherent] [F.IsFiniteType] (n : ℕ) (s : S) :
     topologicalKrullDim
         ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} <
@@ -95,7 +97,7 @@ theorem topologicalKrullDim_not_isFlatOverAt_fiber_lt_iff_isFlatOverInDimensions
 
 namespace IsFlatOverInDimensionsGEOn
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {n : ℕ} {W : Set S}
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {n : ℕ} {W : Set S}
 
 /-- The condition over a subset implies the condition over every smaller subset. -/
 theorem mono (h : IsFlatOverInDimensionsGEOn f F n W) {W' : Set S} (hW : W' ⊆ W) :
@@ -127,15 +129,15 @@ theorem of_eq (h : IsFlatOverInDimensionsGEOn f F n W) {f' : X ⟶ S} (hf : f = 
 
 /-- **Base change.** If `F` is flat over `S` in dimensions `≥ n` over `W`, then the pullback of
 `F` along a base change `g : S' ⟶ S` is flat over `S'` in dimensions `≥ n` over `g⁻¹ W`. -/
-theorem of_isPullback {X' S' : Scheme.{u}} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
-    (hsq : IsPullback g' f' f g) [LocallyOfFiniteType f] [F.IsQuasicoherent]
+theorem of_isPullback {X' S' : AlgebraicGeometry.Scheme.{u}} {g : S' ⟶ S} {g' : X' ⟶ X} {f' : X' ⟶ S'}
+    (hsq : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent]
     (h : IsFlatOverInDimensionsGEOn f F n W) :
-    IsFlatOverInDimensionsGEOn f' ((Scheme.Modules.pullback g').obj F) n (g ⁻¹' W) := by
+    IsFlatOverInDimensionsGEOn f' ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F) n (g ⁻¹' W) := by
   intro x' hx' hnf
   have hnf' : ¬ IsFlatOverAt f.toLRSHom.toShHom F (g' x') := fun hflat ↦
     hnf (@modulePullback_isFlatOverAt X S S' X' f g g' f' hsq F ‹F.IsQuasicoherent› x' hflat)
   have hW : f (g' x') ∈ W := by
-    rwa [← Scheme.Hom.comp_apply, hsq.w, Scheme.Hom.comp_apply]
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, hsq.w, AlgebraicGeometry.Scheme.Hom.comp_apply]
   exact lt_of_le_of_lt (WithBot.coe_le_coe.mpr (Cardinal.toENat.monotone'
       (trdeg_residueField_le_of_baseChange hsq x'))) (h (g' x') hW hnf')
 
@@ -145,10 +147,10 @@ end IsFlatOverInDimensionsGEOn
 module `F` on `X`, at a scheme `T` over `S`: the base change of `F` to `X ×_S T` is flat over `T`
 in dimensions `≥ n`, in the form of `AlgebraicGeometry.IsFlatOverInDimensionsGEOn` over the whole
 of `T`. -/
-abbrev BaseChangeFlatInDimensionsGE {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (n : ℕ)
+abbrev BaseChangeFlatInDimensionsGE {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (n : ℕ)
     (T : Over S) : Prop :=
   IsFlatOverInDimensionsGEOn (pullback.snd f T.hom)
-    ((Scheme.Modules.pullback (pullback.fst f T.hom)).obj F) n Set.univ
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f T.hom)).obj F) n Set.univ
 
 /-! ### Direct image along a finite morphism -/
 
@@ -161,24 +163,24 @@ direct image `π_* G` is flat over `S` near `y`.
 A finite morphism is closed, so the image of the closed complement of the locus where `G` is
 flat near its points is closed, and its complement is a neighbourhood of `y` whose inverse image
 lies in that locus; over it Stacks 0FLM compares the two flatness conditions. -/
-theorem iff_forall_of_finite {Z Y S : Scheme.{u}} (π : Z ⟶ Y) [IsFinite π] (q : Y ⟶ S)
+theorem iff_forall_of_finite {Z Y S : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ Y) [AlgebraicGeometry.IsFinite π] (q : Y ⟶ S)
     (G : Z.Modules) [G.IsQuasicoherent] (y : Y) :
-    IsFlatOverNear q ((Scheme.Modules.pushforward π).obj G) y ↔
+    IsFlatOverNear q ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) y ↔
       ∀ z : Z, π z = y → IsFlatOverNear (π ≫ q) G z := by
   constructor
   · rintro hy z rfl
-    rw [iff_exists_isFlatOver_restrict q ((Scheme.Modules.pushforward π).obj G) (π z)] at hy
+    rw [iff_exists_isFlatOver_restrict q ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) (π z)] at hy
     obtain ⟨V, hyV, hV⟩ := hy
     set W : Z.Opens := π ⁻¹ᵁ V
     have : (G.restrict W.ι).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor W.ι G
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor W.ι G
     have hpush : IsFlatOver (V.ι ≫ q).toLRSHom.toShHom
-        ((Scheme.Modules.pushforward (π ∣_ V)).obj (G.restrict W.ι)) :=
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (π ∣_ V)).obj (G.restrict W.ι)) :=
       (isFlatOver_iff_of_iso (V.ι ≫ q)
         ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso π V).app G)).mp hV
     have hrestr :=
       (isFlatOver_pushforward_iff (π ∣_ V) (V.ι ≫ q) (G.restrict W.ι)).mpr hpush
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc] at hrestr
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc] at hrestr
     exact ⟨W, show π z ∈ V from hyV, fun w hw ↦
       (isFlatOverAt_restrict_iff W.ι (π ≫ q) G ⟨w, hw⟩).mp (hrestr ⟨w, hw⟩)⟩
   · intro hz
@@ -191,21 +193,21 @@ theorem iff_forall_of_finite {Z Y S : Scheme.{u}} (π : Z ⟶ Y) [IsFinite π] (
     have hpre : ∀ z : Z, π z ∈ V → z ∈ I := fun z hz ↦ by
       by_contra hzI
       exact hz ⟨z, hzI, rfl⟩
-    rw [iff_exists_isFlatOver_restrict q ((Scheme.Modules.pushforward π).obj G) y]
+    rw [iff_exists_isFlatOver_restrict q ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) y]
     set W : Z.Opens := π ⁻¹ᵁ V
     have hrestr : IsFlatOver ((π ∣_ V) ≫ V.ι ≫ q).toLRSHom.toShHom (G.restrict W.ι) := by
       intro w
-      rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
+      rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
       exact (isFlatOverAt_restrict_iff W.ι (π ≫ q) G w).2
         (interior_subset (s := flatLocus (π ≫ q) G) (hpre (W.ι w) w.property))
     have : (G.restrict W.ι).IsQuasicoherent :=
-      Scheme.Modules.isQuasicoherent_restrictFunctor W.ι G
+      AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor W.ι G
     have hpush := (isFlatOver_pushforward_iff (π ∣_ V) (V.ι ≫ q) (G.restrict W.ι)).mp hrestr
     exact ⟨V, hyV, (isFlatOver_iff_of_iso (V.ι ≫ q)
       ((Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso π V).app G)).mpr hpush⟩
 
 /-- Where the relative flat locus is open, flatness near a point is flatness at it. -/
-theorem iff_isFlatOverAt_of_isOpen {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
+theorem iff_isFlatOverAt_of_isOpen {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) (x : X)
     (h : IsOpen (flatLocus f F)) :
     IsFlatOverNear f F x ↔ IsFlatOverAt f.toLRSHom.toShHom F x := by
   rw [iff_mem_interior_flatLocus, h.interior_eq]
@@ -217,12 +219,12 @@ end IsFlatOverNear
 module `G` of finite presentation on `Z` whose direct image is of finite presentation, over
 morphisms locally of finite presentation, `G` is flat over `S` at every point of the fibre of
 `π` over `y` exactly when `π_* G` is flat over `S` at `y`. -/
-theorem isFlatOverAt_pushforward_iff_forall_of_finite {Z Y S : Scheme.{u}} (π : Z ⟶ Y)
-    [IsFinite π] (q : Y ⟶ S) [LocallyOfFinitePresentation q]
-    [LocallyOfFinitePresentation (π ≫ q)] (G : Z.Modules) [G.IsQuasicoherent]
-    [G.IsFinitePresentation] [((Scheme.Modules.pushforward π).obj G).IsQuasicoherent]
-    [((Scheme.Modules.pushforward π).obj G).IsFinitePresentation] (y : Y) :
-    IsFlatOverAt q.toLRSHom.toShHom ((Scheme.Modules.pushforward π).obj G) y ↔
+theorem isFlatOverAt_pushforward_iff_forall_of_finite {Z Y S : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ Y)
+    [AlgebraicGeometry.IsFinite π] (q : Y ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (π ≫ q)] (G : Z.Modules) [G.IsQuasicoherent]
+    [G.IsFinitePresentation] [((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G).IsQuasicoherent]
+    [((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G).IsFinitePresentation] (y : Y) :
+    IsFlatOverAt q.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) y ↔
       ∀ z : Z, π z = y → IsFlatOverAt (π ≫ q).toLRSHom.toShHom G z := by
   rw [← IsFlatOverNear.iff_isFlatOverAt_of_isOpen q _ y (isOpen_setOf_flatOverAt q _),
     IsFlatOverNear.iff_forall_of_finite]
@@ -236,13 +238,13 @@ presentation, over morphisms locally of finite presentation, `G` is flat over `S
 
 The non-flat points of `π_* G` are the images of the non-flat points of `G`, and the residue
 field of a point of `Z` is finite over that of its image, so the transcendence degrees agree. -/
-theorem isFlatOverInDimensionsGEOn_pushforward_iff {Z Y S : Scheme.{u}} (π : Z ⟶ Y)
-    [IsFinite π] (q : Y ⟶ S) [LocallyOfFinitePresentation q]
-    [LocallyOfFinitePresentation (π ≫ q)] (G : Z.Modules) [G.IsQuasicoherent]
-    [G.IsFinitePresentation] [((Scheme.Modules.pushforward π).obj G).IsQuasicoherent]
-    [((Scheme.Modules.pushforward π).obj G).IsFinitePresentation] (n : ℕ) (W : Set S) :
+theorem isFlatOverInDimensionsGEOn_pushforward_iff {Z Y S : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ Y)
+    [AlgebraicGeometry.IsFinite π] (q : Y ⟶ S) [AlgebraicGeometry.LocallyOfFinitePresentation q]
+    [AlgebraicGeometry.LocallyOfFinitePresentation (π ≫ q)] (G : Z.Modules) [G.IsQuasicoherent]
+    [G.IsFinitePresentation] [((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G).IsQuasicoherent]
+    [((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G).IsFinitePresentation] (n : ℕ) (W : Set S) :
     IsFlatOverInDimensionsGEOn (π ≫ q) G n W ↔
-      IsFlatOverInDimensionsGEOn q ((Scheme.Modules.pushforward π).obj G) n W := by
+      IsFlatOverInDimensionsGEOn q ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) n W := by
   have htr : ∀ z : Z,
       let : Algebra (S.residueField ((π ≫ q) z)) (Z.residueField z) :=
         ((π ≫ q).residueFieldMap z).hom.toAlgebra
@@ -259,7 +261,7 @@ theorem isFlatOverInDimensionsGEOn_pushforward_iff {Z Y S : Scheme.{u}} (π : Z 
     have := h z hy hz
     rwa [htr z] at this
   · intro h z hz hnf
-    have hy : ¬ IsFlatOverAt q.toLRSHom.toShHom ((Scheme.Modules.pushforward π).obj G) (π z) :=
+    have hy : ¬ IsFlatOverAt q.toLRSHom.toShHom ((AlgebraicGeometry.Scheme.Modules.pushforward π).obj G) (π z) :=
       fun hflat ↦ hnf ((isFlatOverAt_pushforward_iff_forall_of_finite π q G (π z)).mp hflat z rfl)
     rw [htr z]
     exact h (π z) hz hy
@@ -267,3 +269,4 @@ theorem isFlatOverInDimensionsGEOn_pushforward_iff {Z Y S : Scheme.{u}} (π : Z 
 end AlgebraicGeometry
 
 end
+end Stacks

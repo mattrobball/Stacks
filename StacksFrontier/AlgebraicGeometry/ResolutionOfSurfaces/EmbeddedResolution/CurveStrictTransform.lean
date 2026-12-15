@@ -71,9 +71,10 @@ that tag is formalized.
 * [Stacks Project, Tag 0AG8](https://stacks.math.columbia.edu/tag/0AG8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.TensorProduct
 
 universe u
 
@@ -124,12 +125,12 @@ morphism over `X` whose source carries the inverse image of the centre as an eff
 divisor; the conclusion is then that the strict transform of `C` is `C`. -/
 private theorem isIso_subschemeι_comp_fst {X Bl C : Scheme.{u}} (b : Bl ⟶ X) [IsSeparated b]
     (V : X.Opens) [IsIso (b ∣_ V)] (g : C ⟶ Bl)
-    (W : (pullback (g ≫ b) b).Opens) (K : (pullback (g ≫ b) b).IdealSheafData)
+    (W : (Limits.pullback (g ≫ b) b).Opens) (K : (Limits.pullback (g ≫ b) b).IdealSheafData)
     (hW : W = (pullback.fst (g ≫ b) b ≫ (g ≫ b)) ⁻¹ᵁ V)
     (hK : K = (Scheme.Opens.ι W).ker)
     (hdense : Scheme.Opens.IsSchemeTheoreticallyDense ((g ≫ b) ⁻¹ᵁ V)) :
     IsIso (K.subschemeι ≫ pullback.fst (g ≫ b) b) := by
-  obtain ⟨s, hfst, hsnd, hs⟩ : ∃ s : C ⟶ pullback (g ≫ b) b,
+  obtain ⟨s, hfst, hsnd, hs⟩ : ∃ s : C ⟶ Limits.pullback (g ≫ b) b,
       s ≫ pullback.fst (g ≫ b) b = 𝟙 C ∧ s ≫ pullback.snd (g ≫ b) b = g ∧
         IsClosedImmersion s :=
     ⟨pullback.lift (𝟙 C) g (Category.id_comp (g ≫ b)), pullback.lift_fst _ _ _,
@@ -449,7 +450,7 @@ private theorem isEffectiveCartierDivisor_of_stalk_regular_principal
 under the blowup of the ambient scheme at the closed point `p`. -/
 public noncomputable abbrev strictTransformCenterIdeal {X : Scheme.{u}} (I : X.IdealSheafData)
     (p : X) (hp : IsClosed ({p} : Set X)) :
-    (pullback I.subschemeι
+    (Limits.pullback I.subschemeι
       (AlgebraicGeometry.blowUpToBase (centerIdeal p hp))).IdealSheafData :=
   Stacks.StrictTransform.ideal I.subschemeι
     (AlgebraicGeometry.blowUpToBase (centerIdeal p hp))
@@ -557,7 +558,7 @@ private theorem subschemePoint_isClosed_of_ambientPoint_isClosed
   exact hp.preimage I.subschemeι.continuous
 
 private theorem exists_parameter_for_regular_point_on_integral_curve
-    {X : Scheme.{u}} (I : X.IdealSheafData) [IsIntegral I.subscheme]
+    {X : Scheme.{u}} (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
     (hIdim : topologicalKrullDim I.subscheme = 1) (x : I.subscheme)
     (hx : IsClosed ({x} : Set I.subscheme))
     (hregular : IsRegularLocalRing (I.subscheme.presheaf.stalk x)) :
@@ -570,7 +571,7 @@ private theorem exists_parameter_for_regular_point_on_integral_curve
 
 private theorem exists_curve_parameter_at_ambient_closed_point
     {X : Scheme.{u}} [IsLocallyNoetherian X] (I : X.IdealSheafData)
-    [IsIntegral I.subscheme] (hIdim : topologicalKrullDim I.subscheme = 1)
+    [AlgebraicGeometry.IsIntegral I.subscheme] (hIdim : topologicalKrullDim I.subscheme = 1)
     (p : X) (hp : IsClosed ({p} : Set X)) (x : I.subscheme)
     (hx : I.subschemeι x = p)
     (hregular : IsRegularLocalRing (I.subscheme.presheaf.stalk x)) :
@@ -622,7 +623,7 @@ private theorem stalk_comap_centerIdeal {X C : Scheme.{u}} (f : C ⟶ X)
 
 private theorem comap_centerIdeal_isEffectiveCartierDivisor
     {X : Scheme.{u}} [IsLocallyNoetherian X] (Y : X.IdealSheafData)
-    [IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
+    [AlgebraicGeometry.IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
     (p : X) (hp : IsClosed ({p} : Set X))
     (yPoint : Y.subscheme) (hyPoint : Y.subschemeι yPoint = p)
     (hregular : IsRegularLocalRing (Y.subscheme.presheaf.stalk yPoint)) :
@@ -654,7 +655,7 @@ public def intersectionLength {X : Scheme.{u}} (I J : X.IdealSheafData)
 /-- Part (1): a curve regular at the centre is unchanged by strict transform. -/
 @[stacks 0BI7 "part (1)"] public theorem strictTransformToCurve_isIso
     {X : Scheme.{u}} [IsLocallyNoetherian X] (Y : X.IdealSheafData)
-    [IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
+    [AlgebraicGeometry.IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
     (p : X) (hp : IsClosed ({p} : Set X))
     (yPoint : Y.subscheme) (hyPoint : Y.subschemeι yPoint = p)
     (hregular : IsRegularLocalRing (Y.subscheme.presheaf.stalk yPoint)) :
@@ -726,7 +727,7 @@ public theorem mem_exceptionalIdeal_support_iff {X : Scheme.{u}}
 /-- Part (2): the strict transform has exactly one point on the exceptional fibre. -/
 @[stacks 0BI7 "part (2), unique point"] public theorem strictTransform_exceptional_unique
     {X : Scheme.{u}} [IsLocallyNoetherian X] (Y : X.IdealSheafData)
-    [IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
+    [AlgebraicGeometry.IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
     (p : X) (hp : IsClosed ({p} : Set X))
     (yPoint : Y.subscheme) (hyPoint : Y.subschemeι yPoint = p)
     (hregular : IsRegularLocalRing (Y.subscheme.presheaf.stalk yPoint)) :
@@ -777,7 +778,7 @@ private theorem length_stalk_eq_one_of_isField {X C : Scheme.{u}}
 @[stacks 0BI7 "part (2), multiplicity"] public theorem
     strictTransform_exceptional_multiplicity_one
     {X : Scheme.{u}} [IsLocallyNoetherian X] (Y : X.IdealSheafData)
-    [IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
+    [AlgebraicGeometry.IsIntegral Y.subscheme] (hYdim : topologicalKrullDim Y.subscheme = 1)
     (p : X) (hp : IsClosed ({p} : Set X))
     (yPoint : Y.subscheme) (hyPoint : Y.subschemeι yPoint = p)
     (hregular : IsRegularLocalRing (Y.subscheme.presheaf.stalk yPoint))
@@ -825,7 +826,7 @@ private theorem length_stalk_eq_one_of_isField {X C : Scheme.{u}}
 
 private theorem ideal_eq_span_of_chart {X : Scheme.{u}} (I : X.IdealSheafData)
     (U : X.Opens) (hU : IsAffineOpen U) (f : Γ(X, U))
-    (e : pullback I.subschemeι U.ι ≅
+    (e : Limits.pullback I.subschemeι U.ι ≅
       Spec (.of (Γ(X, U) ⧸ Ideal.span {f})))
     (he : pullback.snd I.subschemeι U.ι ≫ hU.isoSpec.hom =
       e.hom ≫ Spec.map (CommRingCat.ofHom
@@ -1179,7 +1180,7 @@ private theorem localIntersectionLength_eq_colength_subscheme {X : Scheme.{u}}
       (transformIdeal S.z S.p S.p_isClosed) q hq <
       S.intersectionMultiplicity := by
   have : IsLocallyNoetherian S.X := S.locallyNoetherian
-  have : IsIntegral S.y.subscheme := S.integralY
+  have : AlgebraicGeometry.IsIntegral S.y.subscheme := S.integralY
   have : IsLocallyNoetherian S.y.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian S.y.subschemeι
   let f := transformToBlowUp S.y S.p S.p_isClosed
@@ -1252,3 +1253,4 @@ private theorem localIntersectionLength_eq_colength_subscheme {X : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

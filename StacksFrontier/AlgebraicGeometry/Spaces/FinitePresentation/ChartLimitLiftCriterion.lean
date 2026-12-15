@@ -58,15 +58,17 @@ site because `b` is representable, with projections `p : U' ⟶ V` and `q : U' �
 * [Stacks Project, Tag 04AK](https://stacks.math.columbia.edu/tag/04AK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A section over a limit lifting a section over a stage along a relatively étale morphism
 lifts over a later stage** (Stacks 04AK for a representable étale morphism, in the value
@@ -78,10 +80,10 @@ with `p(a) = ξ|_T`. Then some later stage `T_j` carries `b : T_j ⟶ W` with `b
 theorem exists_stage_lift_of_relative_etale_uliftYoneda
     {I : Type u} [Category.{u} I] [IsCofiltered I] (D : I ⥤ BigFppfOver B S hS) (c : Cone D)
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
-    (hD : ∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
+    (hD : ∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i)))
     {W : BigFppfOver B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w u)}
     (p : uliftYoneda.{w}.obj W ⟶ X)
-    (hp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{w} p)
     (i : I) (ξ : uliftYoneda.{w}.obj (D.obj i) ⟶ X) (a : c.pt ⟶ W)
     (ha : uliftYoneda.{w}.map a ≫ p = uliftYoneda.{w}.map (c.π.app i) ≫ ξ) :
@@ -91,12 +93,12 @@ theorem exists_stage_lift_of_relative_etale_uliftYoneda
   let e := hp.rep
   let E := e.pullback ξ
   let aE : c.pt ⟶ E := e.lift' a (c.π.app i) ha
-  have he : Etale (T.map (e.snd ξ)) := hp.property_snd ξ
+  have he : AlgebraicGeometry.Etale (T.map (e.snd ξ)) := hp.property_snd ξ
   let P := Over.forget i
   let D' := P ⋙ D ⋙ T
   let c' := (T.mapCone c).whisker P
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv P (T.mapCone c)).symm hc
-  have : ∀ k, IsAffine (D'.obj k) := fun k => hD k.left
+  have : ∀ k, AlgebraicGeometry.IsAffine (D'.obj k) := fun k => hD k.left
   have : ∀ {k l} (g : k ⟶ l), AlgebraicGeometry.IsAffineHom (D'.map g) := fun _ => inferInstance
   have : ∀ k, CompactSpace (D'.obj k) := fun _ => inferInstance
   have : ∀ k, QuasiSeparatedSpace (D'.obj k) := fun _ => inferInstance
@@ -113,7 +115,7 @@ theorem exists_stage_lift_of_relative_etale_uliftYoneda
     change T.map (c.π.app k.left) ≫ T.map (D.map k.hom) = T.map aE ≫ T.map (e.snd ξ)
     rw [← T.map_comp, ← T.map_comp, c.w k.hom, e.lift'_snd]
   obtain ⟨k, β, hβ, hβ'⟩ :=
-    Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t (T.map (e.snd ξ)) c' hc'
+    AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation D' t (T.map (e.snd ξ)) c' hc'
       (T.map aE) hcompat
   have hβS : β ≫ B.inclusion.map E.hom = B.inclusion.map (D.obj k.left).hom := by
     calc
@@ -151,15 +153,15 @@ theorem holdsOnEveryEtaleChartULift_locallyOfFinitePresentation_of_exists_stage_
     (hlift : ∀ (I : Type u) [Category.{u} I] [IsCofiltered I]
       (D : I ⥤ BigFppfOver B S hS) (c : Cone D),
       IsLimit ((BigFppfOver.toScheme B S hS).mapCone c) →
-      (∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj i))) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c.pt) →
       ∀ (x : X.obj (op c.pt)) (i : I) (y : Y.obj (op (D.obj i))),
         (f.app (op c.pt) x).down = Y.map (c.π.app i).op y →
         ∃ (j : I) (g : j ⟶ i) (z : X.obj (op (D.obj j))),
           (f.app (op (D.obj j)) z).down = Y.map (D.map g).op y ∧
             X.map (c.π.app j).op z = x) :
     HoldsOnEveryEtaleChartULift.{w} B S hS
-      (@LocallyOfFinitePresentation.{u} : MorphismProperty Scheme.{u}) f := by
+      (@AlgebraicGeometry.LocallyOfFinitePresentation.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f := by
   intro U V a b h ha hb hw
   obtain ⟨b₀, rfl⟩ := exists_whiskerRight_eq B S hS (F := yoneda.obj V) b
   have hb₀ := (relative_uliftYoneda_whiskerRight_iff' B S hS _ b₀).mp hb
@@ -168,7 +170,7 @@ theorem holdsOnEveryEtaleChartULift_locallyOfFinitePresentation_of_exists_stage_
   let e := hb₀.rep
   let p : e.pullback φ₀ ⟶ V := e.fst' φ₀
   let q : e.pullback φ₀ ⟶ U := e.snd φ₀
-  have hq : Etale (T.map q) := hb₀.property_snd φ₀
+  have hq : AlgebraicGeometry.Etale (T.map q) := hb₀.property_snd φ₀
   let s : U ⟶ e.pullback φ₀ := e.lift' h (𝟙 U) (by simp [φ₀])
   have hsq : s ≫ q = 𝟙 U := e.lift'_snd _ _ _
   have hsp : s ≫ p = h := e.lift'_fst _ _ _
@@ -179,7 +181,7 @@ theorem holdsOnEveryEtaleChartULift_locallyOfFinitePresentation_of_exists_stage_
   have hpq : ∀ (Z : BigFppfOver B S hS) (x : Z ⟶ e.pullback φ₀),
       b₀.app (op Z) (x ≫ p) = b₀.app (op Z) ((x ≫ q) ≫ h) := fun Z x => by
     exact congrArg (fun k => k.app (op Z) x) (e.isPullback' φ₀).w
-  have hp : LocallyOfFinitePresentation (T.map p) := by
+  have hp : AlgebraicGeometry.LocallyOfFinitePresentation (T.map p) := by
     refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget p).1 ?_
     refine isLocallyOfFinitePresentation_of_affineLimit_surjective B S hS
@@ -231,15 +233,16 @@ theorem holdsOnEveryEtaleChartULift_locallyOfFinitePresentation_of_exists_stage_
       change colimit.ι (D.op ⋙ yoneda.obj V) (op k) (z' ≫ p) = _
       rw [e.lift'_fst]
       exact colimit.w_apply (D.op ⋙ yoneda.obj V) (g' ≫ g).op yi
-  have hs : LocallyOfFinitePresentation (T.map s) := by
-    have : LocallyOfFinitePresentation (T.map s ≫ T.map q) := by
+  have hs : AlgebraicGeometry.LocallyOfFinitePresentation (T.map s) := by
+    have : AlgebraicGeometry.LocallyOfFinitePresentation (T.map s ≫ T.map q) := by
       rw [← T.map_comp, hsq, T.map_id]
       infer_instance
     exact locallyOfFinitePresentation_of_comp (T.map s) (T.map q)
-  change LocallyOfFinitePresentation (T.map h)
+  change AlgebraicGeometry.LocallyOfFinitePresentation (T.map h)
   rw [← hsp, T.map_comp]
   infer_instance
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

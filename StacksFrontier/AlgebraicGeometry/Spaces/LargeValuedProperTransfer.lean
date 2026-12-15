@@ -56,15 +56,17 @@ a fibre product with the fibre product of the lifts is
 * [Stacks Project, Tag 03ZM](https://stacks.math.columbia.edu/tag/03ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site of `S` (instance search times out without
 this shortcut). -/
@@ -87,7 +89,7 @@ theorem isSeparatedULift_whiskerRight_iff {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   let C := BigFppfOver B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (max w u))).obj uliftFunctor.{w}
   let R := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hdiag : pullback.diagonal (H.map q) =
       H.map (pullback.diagonal q) ≫ (PreservesPullback.iso H q q).hom := by
@@ -140,3 +142,4 @@ theorem isProperULift_whiskerRight_iff {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 end AlgebraicGeometry.Space
 
 end
+end Stacks

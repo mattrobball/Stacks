@@ -90,9 +90,10 @@ to the encoding of differential graded modules, not to anything below.
 * [The Stacks Project, Tag 09LE](https://stacks.math.columbia.edu/tag/09LE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /- This file is stated against the admissible-sequence pretriangulated structure of Tag 09KH,
 which is not an instance; it is activated here explicitly. -/
@@ -147,6 +148,7 @@ theorem derivedForgetData_functor : (derivedForgetData A).functor = derivedForge
 end DifferentialGradedModule
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 universe w'
 
@@ -202,8 +204,8 @@ valued** `Hom(K, -) : K(A) ⥤ D(E, d)`. The former follows from the latter, by
 be the tag's own, and a registration may sit only on a declaration proving its tag under the
 source's hypotheses. -/
 def derivedHomData
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     DerivedHomData A K where
   functor := derivedHomFunctor A K h
   commShift := derivedHomFunctorCommShift A K h
@@ -216,16 +218,16 @@ def derivedHomData
 `CochainComplex.derivedHomFunctor A K h`. -/
 @[simp]
 theorem derivedHomData_functor
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomData A K h).functor = derivedHomFunctor A K h := rfl
 
 /-- The comparison of `CochainComplex.derivedHomData A K h` is
 `CochainComplex.derivedHomFunctorUnit A K h`. -/
 @[simp]
 theorem derivedHomData_comparison
-    (h : (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     (derivedHomData A K h).comparison = derivedHomFunctorUnit A K h := rfl
 
 /-- **The one implication separating this development from Tag 09LK.** If the right derived
@@ -243,10 +245,10 @@ cohomology, which yields exactly its conservativity,
 `DifferentialGradedModule.isIso_iff_isIso_derivedForget_map`, and conservativity alone does not
 suffice — see the implementation notes of this file. -/
 def ReflectsHomDerivability : Prop :=
-  (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) →
-    (homToDerivedCategory A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))
+  (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) →
+    (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))
 
 /-- **Tag 09LK, granted `CochainComplex.ReflectsHomDerivability`.** From the tag's own
 hypothesis — that the right derived functor of `Hom(K, -) : K(A) ⥤ D(Ab)` is everywhere defined
@@ -257,8 +259,8 @@ reduction to the usual derived Hom on associated complexes.
 This is NOT tagged, because `CochainComplex.ReflectsHomDerivability` is an extra hypothesis
 beyond the tag's. It records that nothing else is missing. -/
 def derivedHomData_of_reflectsHomDerivability (hrefl : ReflectsHomDerivability A K)
-    (h : (homToDerivedCategoryForget A K).IsRightDerivable
-      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :
+    (h : (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+      (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :
     DerivedHomData A K :=
   derivedHomData A K (hrefl h)
 
@@ -268,12 +270,13 @@ implication `CochainComplex.isRightDerivable_homToDerivedCategoryForget`: togeth
 make the two derivability hypotheses of Tag 09LK equivalent. -/
 theorem reflectsHomDerivability_iff_iff :
     ReflectsHomDerivability A K ↔
-      ((homToDerivedCategoryForget A K).IsRightDerivable
-          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) ↔
-        (homToDerivedCategory A K).IsRightDerivable
-          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) :=
+      ((CategoryTheory.Functor.IsRightDerivable (homToDerivedCategoryForget A K)
+          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ))) ↔
+        (CategoryTheory.Functor.IsRightDerivable (homToDerivedCategory A K)
+          (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)))) :=
   ⟨fun hrefl => ⟨hrefl, isRightDerivable_homToDerivedCategoryForget A K _⟩, fun h => h.1⟩
 
 end CochainComplex
 
 end
+end Stacks

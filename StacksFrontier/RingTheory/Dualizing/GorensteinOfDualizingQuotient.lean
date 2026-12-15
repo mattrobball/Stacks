@@ -36,10 +36,11 @@ isomorphic to `ω_A`. Since a dualizing module of a domain is torsion free ([Sta
 * [Stacks Project, Tag 0AWK](https://stacks.math.columbia.edu/tag/0AWK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 attribute [local instance 5000] HasDerivedCategory.standard
 
@@ -363,3 +364,4 @@ end RankOne
 end Dualizing
 
 end
+end Stacks

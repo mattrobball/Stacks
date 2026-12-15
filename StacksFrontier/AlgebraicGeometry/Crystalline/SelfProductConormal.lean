@@ -196,10 +196,11 @@ assembled into a presheaf of `𝒪_T`-modules, and sheafified, in `SelfProductCo
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -1075,3 +1076,4 @@ end ClosedImmersion
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

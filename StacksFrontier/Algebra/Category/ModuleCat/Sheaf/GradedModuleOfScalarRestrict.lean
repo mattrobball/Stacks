@@ -57,29 +57,31 @@ multiplication; commutativity of `O` enters in `(rs) • x = r • (s • x)`, b
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe t a m v u
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] {O : Sheaf J CommRingCat.{t}}
-  {S : Sheaf J RingCat.{t}} (θ : S ⟶ Sheaf.toRingCat J O)
-  {A : GradedAlgebra.{t, a} (Sheaf.toRingCat J O)}
+  {S : Sheaf J RingCat.{t}} (θ : S ⟶ CategoryTheory.Sheaf.toRingCat J O)
+  {A : GradedAlgebra.{t, a} (CategoryTheory.Sheaf.toRingCat J O)}
 
 /-- Sections of the sheaf of rings underlying a sheaf of commutative rings commute. -/
-theorem toRingCat_mul_comm (U : Cᵒᵖ) (r s : (Sheaf.toRingCat J O).obj.obj U) :
+theorem toRingCat_mul_comm (U : Cᵒᵖ) (r s : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) :
     r * s = s * r :=
   @mul_comm (O.obj.obj U) _ r s
 
 /-- The homogeneous section `r · 1` of degree zero of `A`, read in `A|_S`. -/
-def scalarOne (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U) :
+def scalarOne (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) :
     ((A.scalarRestrict θ).piece 0).val.obj U :=
   (r • A.one.eval U : (A.piece 0).val.obj U)
 
 /-- `r · 1` is additive in `r`. -/
-theorem scalarOne_add (U : Cᵒᵖ) (r s : (Sheaf.toRingCat J O).obj.obj U) :
+theorem scalarOne_add (U : Cᵒᵖ) (r s : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) :
     scalarOne θ (A := A) U (r + s) = scalarOne θ U r + scalarOne θ U s :=
   add_smul r s (A.one.eval U)
 
@@ -89,7 +91,7 @@ theorem scalarOne_one (U : Cᵒᵖ) :
   one_smul _ (A.one.eval U)
 
 /-- The product of `r · 1` and `s · 1` in degree zero is `(rs) · 1`. -/
-theorem mul_scalarOne (U : Cᵒᵖ) (r s : (Sheaf.toRingCat J O).obj.obj U) :
+theorem mul_scalarOne (U : Cᵒᵖ) (r s : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) :
     ((A.scalarRestrict θ).mul 0 0).app U (scalarOne θ U r) (scalarOne θ U s) =
       scalarOne θ (A := A) U (r * s) := by
   change (A.mul 0 0).app U (r • A.one.eval U) (s • A.one.eval U) = (r * s) • A.one.eval U
@@ -107,12 +109,12 @@ theorem smul_heq_smul {R : Sheaf J RingCat.{t}} (P : ℤ → SheafOfModules.{a} 
   rfl
 
 /-- The action of a section `r` of `O` on a homogeneous section of `A`, read in `A|_S`. -/
-def algSMul (i : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+def algSMul (i : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (y : ((A.scalarRestrict θ).piece i).val.obj U) : ((A.scalarRestrict θ).piece i).val.obj U :=
   (r • (@id ((A.piece i).val.obj U) y) : (A.piece i).val.obj U)
 
 /-- Multiplying by `r · 1` on the left is the action of `r`. -/
-theorem heq_mul_scalarOne_left (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U) (i : ℤ)
+theorem heq_mul_scalarOne_left (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) (i : ℤ)
     (y : ((A.scalarRestrict θ).piece i).val.obj U) :
     HEq (((A.scalarRestrict θ).mul 0 i).app U (scalarOne θ U r) y) (algSMul θ i U r y) := by
   change HEq ((A.mul 0 i).app U (r • A.one.eval U) (@id ((A.piece i).val.obj U) y))
@@ -121,7 +123,7 @@ theorem heq_mul_scalarOne_left (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj 
   exact smul_heq_smul A.piece (zero_add i) U r (A.one_mul i U y)
 
 /-- Multiplying by `r · 1` on the right is the action of `r`. -/
-theorem heq_mul_scalarOne_right (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U) (i : ℤ)
+theorem heq_mul_scalarOne_right (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) (i : ℤ)
     (y : ((A.scalarRestrict θ).piece i).val.obj U) :
     HEq (((A.scalarRestrict θ).mul i 0).app U y (scalarOne θ U r)) (algSMul θ i U r y) := by
   change HEq ((A.mul i 0).app U (@id ((A.piece i).val.obj U) y) (r • A.one.eval U))
@@ -130,11 +132,11 @@ theorem heq_mul_scalarOne_right (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj
   exact smul_heq_smul A.piece (add_zero i) U r (A.mul_one i U y)
 
 /-- The section `r · 1` commutes with restriction. -/
-theorem scalarOne_naturality {U V : Cᵒᵖ} (f : U ⟶ V) (r : (Sheaf.toRingCat J O).obj.obj U) :
+theorem scalarOne_naturality {U V : Cᵒᵖ} (f : U ⟶ V) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) :
     ((A.scalarRestrict θ).piece 0).val.map f (scalarOne θ U r) =
-      scalarOne θ V ((Sheaf.toRingCat J O).obj.map f r) := by
+      scalarOne θ V ((CategoryTheory.Sheaf.toRingCat J O).obj.map f r) := by
   change (A.piece 0).val.map f (r • A.one.eval U) =
-    (Sheaf.toRingCat J O).obj.map f r • A.one.eval V
+    (CategoryTheory.Sheaf.toRingCat J O).obj.map f r • A.one.eval V
   rw [(A.piece 0).val.map_smul, PresheafOfModules.sections_property]
   rfl
 
@@ -150,23 +152,23 @@ theorem smul_heq_smul_right {n i i' : ℤ} (h : i = i') (U : Cᵒᵖ) (x : (M.pi
 
 /-- The action of a section `r` of `O` on a homogeneous section of degree `n` of `M`:
 multiplication by `r · 1`. -/
-def scalarAct (n : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U) :
+def scalarAct (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) :
     (M.piece n).val.obj U →+ (M.piece n).val.obj U :=
   (castHom M.piece (add_zero n) U).comp ((M.smul n 0 U).flip (scalarOne θ U r))
 
-theorem scalarAct_apply (n : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+theorem scalarAct_apply (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece n).val.obj U) :
     scalarAct θ M n U r x = castHom M.piece (add_zero n) U (M.smul n 0 U x (scalarOne θ U r)) :=
   rfl
 
 /-- The action of `r` is heterogeneously equal to multiplication by `r · 1`. -/
-theorem scalarAct_heq (n : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+theorem scalarAct_heq (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece n).val.obj U) :
     HEq (scalarAct θ M n U r x) (M.smul n 0 U x (scalarOne θ U r)) :=
   heq_castHom M.piece (add_zero n) U _
 
 /-- Acting by `r` and then multiplying by `y` is multiplying by `r y`. -/
-theorem smul_scalarAct (n i : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+theorem smul_scalarAct (n i : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece n).val.obj U) (y : ((A.scalarRestrict θ).piece i).val.obj U) :
     M.smul n i U (scalarAct θ M n U r x) y = M.smul n i U x (algSMul θ i U r y) := by
   rw [scalarAct_apply, Cofree.smul_castHom_left]
@@ -175,7 +177,7 @@ theorem smul_scalarAct (n i : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.
   exact smul_heq_smul_right θ M (zero_add i) U x (heq_mul_scalarOne_left θ U r i y)
 
 /-- Multiplying by `y` and then acting by `r` is multiplying by `r y`. -/
-theorem scalarAct_smul (n i : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+theorem scalarAct_smul (n i : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece n).val.obj U) (y : ((A.scalarRestrict θ).piece i).val.obj U) :
     scalarAct θ M (n + i) U r (M.smul n i U x y) = M.smul n i U x (algSMul θ i U r y) := by
   refine eq_of_heq ((scalarAct_heq θ M (n + i) U r _).trans ?_)
@@ -190,7 +192,7 @@ theorem scalarAct_one (n : ℤ) (U : Cᵒᵖ) (x : (M.piece n).val.obj U) :
   exact M.smul_one n U x
 
 /-- Acting by `r s` is acting by `s` and then by `r`. -/
-theorem scalarAct_mul (n : ℤ) (U : Cᵒᵖ) (r s : (Sheaf.toRingCat J O).obj.obj U)
+theorem scalarAct_mul (n : ℤ) (U : Cᵒᵖ) (r s : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece n).val.obj U) :
     scalarAct θ M n U (r * s) x = scalarAct θ M n U r (scalarAct θ M n U s x) := by
   refine eq_of_heq ((scalarAct_heq θ M n U (r * s) x).trans ?_)
@@ -203,19 +205,19 @@ theorem scalarAct_mul (n : ℤ) (U : Cᵒᵖ) (r s : (Sheaf.toRingCat J O).obj.o
 
 /-- The action of `r` commutes with restriction, along the restriction of `r`. -/
 theorem scalarAct_naturality (n : ℤ) {U V : Cᵒᵖ} (f : U ⟶ V)
-    (r : (Sheaf.toRingCat J O).obj.obj U) (x : (M.piece n).val.obj U) :
+    (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) (x : (M.piece n).val.obj U) :
     (M.piece n).val.map f (scalarAct θ M n U r x) =
-      scalarAct θ M n V ((Sheaf.toRingCat J O).obj.map f r) ((M.piece n).val.map f x) := by
+      scalarAct θ M n V ((CategoryTheory.Sheaf.toRingCat J O).obj.map f r) ((M.piece n).val.map f x) := by
   change (M.piece n).val.map f
       (castHom M.piece (add_zero n) U (M.smul n 0 U x (scalarOne θ U r))) =
     castHom M.piece (add_zero n) V (M.smul n 0 V ((M.piece n).val.map f x)
-      (scalarOne θ V ((Sheaf.toRingCat J O).obj.map f r)))
+      (scalarOne θ V ((CategoryTheory.Sheaf.toRingCat J O).obj.map f r)))
   rw [castHom_naturality, M.smul_naturality, scalarOne_naturality]
 
 /-- The `O(U)`-module structure on the sections over `U` of the degree-`n` piece. -/
 abbrev scalarModule (n : ℤ) (U : Cᵒᵖ) :
-    Module ((Sheaf.toRingCat J O).obj.obj U) ((M.piece n).val.presheaf.obj U) :=
-  letI : SMul ((Sheaf.toRingCat J O).obj.obj U) ((M.piece n).val.presheaf.obj U) :=
+    Module ((CategoryTheory.Sheaf.toRingCat J O).obj.obj U) ((M.piece n).val.presheaf.obj U) :=
+  letI : SMul ((CategoryTheory.Sheaf.toRingCat J O).obj.obj U) ((M.piece n).val.presheaf.obj U) :=
     ⟨fun r x => scalarAct θ M n U r x⟩
   Module.ofMinimalAxioms
     (fun r x y => map_add (scalarAct θ M n U r) x y)
@@ -228,13 +230,13 @@ abbrev scalarModule (n : ℤ) (U : Cᵒᵖ) :
     (fun x => scalarAct_one θ M n U x)
 
 /-- The degree-`n` piece of the lifted module, as a presheaf of `O`-modules. -/
-noncomputable def liftPresheaf (n : ℤ) : PresheafOfModules.{m} (Sheaf.toRingCat J O).obj :=
+noncomputable def liftPresheaf (n : ℤ) : PresheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J O).obj :=
   letI := fun U => scalarModule θ M n U
   PresheafOfModules.ofPresheaf (M.piece n).val.presheaf
     (fun {_ _} f r x => scalarAct_naturality θ M n f r x)
 
 /-- The degree-`n` piece of the lifted module, as a sheaf of `O`-modules. -/
-noncomputable def liftPiece (n : ℤ) : SheafOfModules.{m} (Sheaf.toRingCat J O) where
+noncomputable def liftPiece (n : ℤ) : SheafOfModules.{m} (CategoryTheory.Sheaf.toRingCat J O) where
   val := liftPresheaf θ M n
   isSheaf := (M.piece n).isSheaf
 
@@ -258,7 +260,7 @@ theorem ofScalarRestrict_smul (n i : ℤ) (U : Cᵒᵖ) (x : (M.piece n).val.obj
   rfl
 
 /-- The action of a section `r` of `O` on `ofScalarRestrict θ M` is multiplication by `r · 1`. -/
-theorem ofScalarRestrict_smul_eq (n : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+theorem ofScalarRestrict_smul_eq (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : ((ofScalarRestrict θ M).piece n).val.obj U) :
     r • x = scalarAct θ M n U r x :=
   rfl
@@ -279,7 +281,7 @@ theorem ofScalarRestrict_smul_θ (n : ℤ) (U : Cᵒᵖ) (s : S.obj.obj U)
 variable {M} {M' : GradedModule.{t, a, m} (A.scalarRestrict θ)}
 
 /-- A homomorphism of right graded `A|_S`-modules commutes with the action of `O`. -/
-theorem app_scalarAct (g : M ⟶ M') (n : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+theorem app_scalarAct (g : M ⟶ M') (n : ℤ) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece n).val.obj U) :
     (g.app n).val.app U (scalarAct θ M n U r x) =
       scalarAct θ M' n U r ((g.app n).val.app U x) := by
@@ -289,7 +291,7 @@ theorem app_scalarAct (g : M ⟶ M') (n : ℤ) (U : Cᵒᵖ) (r : (Sheaf.toRingC
 commutes with the actions of `O`. -/
 noncomputable def liftPieceHom {i j : ℤ} {M₁ M₂ : GradedModule.{t, a, m} (A.scalarRestrict θ)}
     (φ : M₁.piece i ⟶ M₂.piece j)
-    (hφ : ∀ (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U) (x : (M₁.piece i).val.obj U),
+    (hφ : ∀ (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U) (x : (M₁.piece i).val.obj U),
       φ.val.app U (scalarAct θ M₁ i U r x) = scalarAct θ M₂ j U r (φ.val.app U x)) :
     liftPiece θ M₁ i ⟶ liftPiece θ M₂ j :=
   ⟨PresheafOfModules.homMk (M₁ := (liftPiece θ M₁ i).val) (M₂ := (liftPiece θ M₂ j).val)
@@ -326,7 +328,7 @@ noncomputable def ofScalarRestrictFunctor :
 omit [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] in
 /-- Values of a homogeneous homomorphism on heterogeneously equal sections in equal degrees are
 heterogeneously equal. -/
-theorem _root_.SheafOfModules.GradedHomOfDegree.app_heq {R : Sheaf J RingCat.{t}}
+theorem _root_.Stacks.SheafOfModules.GradedHomOfDegree.app_heq {R : Sheaf J RingCat.{t}}
     {B : GradedAlgebra.{t, a} R} {M₁ M₂ : GradedModule.{t, a, m} B} {d : ℤ}
     (g : GradedHomOfDegree M₁ M₂ d) {i i' j j' : ℤ} (hij : i + d = j) (hij' : i' + d = j')
     (hi : i = i') (U : Cᵒᵖ) {x : (M₁.piece i).val.obj U} {x' : (M₁.piece i').val.obj U}
@@ -338,7 +340,7 @@ theorem _root_.SheafOfModules.GradedHomOfDegree.app_heq {R : Sheaf J RingCat.{t}
 
 /-- A homogeneous homomorphism of right graded `A|_S`-modules commutes with the action of `O`. -/
 theorem homOfDegree_app_scalarAct {d : ℤ} (g : GradedHomOfDegree M M' d) (i j : ℤ)
-    (hij : i + d = j) (U : Cᵒᵖ) (r : (Sheaf.toRingCat J O).obj.obj U)
+    (hij : i + d = j) (U : Cᵒᵖ) (r : (CategoryTheory.Sheaf.toRingCat J O).obj.obj U)
     (x : (M.piece i).val.obj U) :
     (g.app i j hij).val.app U (scalarAct θ M i U r x) =
       scalarAct θ M' j U r ((g.app i j hij).val.app U x) := by
@@ -362,3 +364,4 @@ theorem ofScalarRestrictHomOfDegree_app {d : ℤ} (g : GradedHomOfDegree M M' d)
   rfl
 
 end SheafOfModules.GradedModule
+end Stacks

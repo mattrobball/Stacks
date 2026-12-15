@@ -44,7 +44,8 @@ Tags covered: 0D7X.
 
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+namespace Stacks
+open _root_.CategoryTheory Opposite Limits
 
 universe u
 
@@ -78,3 +79,4 @@ noncomputable def sheafHomYonedaSheafifyIso (F : Sheaf J (Type u)) :
   (sheafHomYonedaSheafifyNatIso U J).app F
 
 end CategoryTheory.OverShriek
+end Stacks

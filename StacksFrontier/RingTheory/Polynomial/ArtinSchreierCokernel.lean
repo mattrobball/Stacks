@@ -63,16 +63,16 @@ variable {k : Type*} [Field k] {p : ℕ} [hp : Fact p.Prime] [CharP k p]
 
 /-- The coefficient of `X ^ (p * m)` in `u ^ p` is the `p`-th power of the coefficient of
 `X ^ m` in `u`. -/
-theorem coeff_pow_char_mul (u : k[X]) (m : ℕ) : (u ^ p).coeff (p * m) = u.coeff m ^ p := by
+theorem _root_.Stacks.Polynomial.coeff_pow_char_mul (u : k[X]) (m : ℕ) : (u ^ p).coeff (p * m) = u.coeff m ^ p := by
   rw [← map_frobenius_expand, coeff_map, coeff_expand hp.out.pos, ite_eq_left (dvd_mul_right p m),
     Nat.mul_div_cancel_left m hp.out.pos]
   rfl
 
 /-- The coefficient of `u ^ p - u` in degree `p * deg u` is nonzero when `u` is not constant. -/
-private theorem coeff_pow_char_sub_natDegree_ne_zero (u : k[X]) (hd : 0 < u.natDegree) :
+private theorem _root_.Stacks.Polynomial.coeff_pow_char_sub_natDegree_ne_zero (u : k[X]) (hd : 0 < u.natDegree) :
     (u ^ p - u).coeff (p * u.natDegree) ≠ 0 := by
   have hlt : u.natDegree < p * u.natDegree := lt_mul_left hd hp.out.one_lt
-  rw [coeff_sub, coeff_pow_char_mul, coeff_eq_zero_of_natDegree_lt hlt, sub_zero]
+  rw [coeff_sub, Stacks.Polynomial.coeff_pow_char_mul, coeff_eq_zero_of_natDegree_lt hlt, sub_zero]
   have hu : u ≠ 0 := fun h0 => by simp [h0] at hd
   exact pow_ne_zero _ (leadingCoeff_ne_zero.mpr hu)
 
@@ -80,17 +80,17 @@ private theorem coeff_pow_char_sub_natDegree_ne_zero (u : k[X]) (hd : 0 < u.natD
 `p` are constants.** If `u ^ p - u` has vanishing coefficients in every positive degree divisible
 by `p`, then `u` is a constant: otherwise the leading coefficient of `u ^ p - u` sits in degree
 `p * deg u`. -/
-theorem eq_C_of_ringArtinSchreier_coeff_eq_zero (u : k[X])
+theorem _root_.Stacks.Polynomial.eq_C_of_ringArtinSchreier_coeff_eq_zero (u : k[X])
     (h : ∀ n, 0 < n → p ∣ n → (u ^ p - u).coeff n = 0) : u = C (u.coeff 0) := by
   by_contra hne
   have hd : 0 < u.natDegree := by
     by_contra h0
     exact hne (eq_C_of_natDegree_eq_zero (by omega))
-  exact coeff_pow_char_sub_natDegree_ne_zero u hd
+  exact Stacks.Polynomial.coeff_pow_char_sub_natDegree_ne_zero u hd
     (h _ (Nat.mul_pos hp.out.pos hd) (dvd_mul_right p _))
 
 /-- The polynomials with no coefficient in a degree divisible by `p`, as an additive subgroup. -/
-def noCoeffDvdSubgroup (k : Type*) [Field k] (p : ℕ) : AddSubgroup k[X] where
+def _root_.Stacks.Polynomial.noCoeffDvdSubgroup (k : Type*) [Field k] (p : ℕ) : AddSubgroup k[X] where
   carrier := {f | ∀ n, p ∣ n → f.coeff n = 0}
   add_mem' {a b} ha hb n hn := by rw [coeff_add, ha n hn, hb n hn, add_zero]
   zero_mem' n _ := coeff_zero n
@@ -98,7 +98,7 @@ def noCoeffDvdSubgroup (k : Type*) [Field k] (p : ℕ) : AddSubgroup k[X] where
 
 /-- The polynomials with no coefficient in a positive degree divisible by `p`, as an additive
 subgroup. -/
-def noCoeffPosDvdSubgroup (k : Type*) [Field k] (p : ℕ) : AddSubgroup k[X] where
+def _root_.Stacks.Polynomial.noCoeffPosDvdSubgroup (k : Type*) [Field k] (p : ℕ) : AddSubgroup k[X] where
   carrier := {f | ∀ n, 0 < n → p ∣ n → f.coeff n = 0}
   add_mem' {a b} ha hb n h0 hn := by rw [coeff_add, ha n h0 hn, hb n h0 hn, add_zero]
   zero_mem' n _ _ := coeff_zero n
@@ -107,8 +107,8 @@ def noCoeffPosDvdSubgroup (k : Type*) [Field k] (p : ℕ) : AddSubgroup k[X] whe
 /-- **Reduction of a monomial.** Over a perfect field of characteristic `p`, every polynomial is
 congruent modulo the values of `f ↦ f ^ p - f` to one with no coefficient in a positive degree
 divisible by `p`: the monomial `c X ^ (p * m)` is congruent to `c ^ (1 / p) X ^ m`. -/
-theorem mem_sup_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] (g : k[X]) :
-    g ∈ noCoeffPosDvdSubgroup k p ⊔ (ringArtinSchreier k[X] p).range := by
+theorem _root_.Stacks.Polynomial.mem_sup_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] (g : k[X]) :
+    g ∈ Stacks.Polynomial.noCoeffPosDvdSubgroup k p ⊔ (ringArtinSchreier k[X] p).range := by
   induction g using Polynomial.induction_on' with
   | add f g hf hg => exact add_mem hf hg
   | monomial n c =>
@@ -134,8 +134,8 @@ theorem mem_sup_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] (g : k[
 /-- **Uniqueness over a perfect field.** Two polynomials without coefficients in positive degrees
 divisible by `p` are congruent modulo the values of `f ↦ f ^ p - f` exactly when their
 non-constant coefficients agree and their constant terms differ by a value `a ^ p - a`. -/
-theorem sub_mem_range_ringArtinSchreier_iff {f f' : k[X]} (hf : f ∈ noCoeffPosDvdSubgroup k p)
-    (hf' : f' ∈ noCoeffPosDvdSubgroup k p) :
+theorem _root_.Stacks.Polynomial.sub_mem_range_ringArtinSchreier_iff {f f' : k[X]} (hf : f ∈ Stacks.Polynomial.noCoeffPosDvdSubgroup k p)
+    (hf' : f' ∈ Stacks.Polynomial.noCoeffPosDvdSubgroup k p) :
     f - f' ∈ (ringArtinSchreier k[X] p).range ↔
       (∀ n, n ≠ 0 → f.coeff n = f'.coeff n) ∧
         f.coeff 0 - f'.coeff 0 ∈ (ringArtinSchreier k p).range := by
@@ -144,7 +144,7 @@ theorem sub_mem_range_ringArtinSchreier_iff {f f' : k[X]} (hf : f ∈ noCoeffPos
     rw [ringArtinSchreier_apply] at hu
     have hgood : ∀ n, 0 < n → p ∣ n → (u ^ p - u).coeff n = 0 := fun n h0 hn => by
       rw [hu, coeff_sub, hf n h0 hn, hf' n h0 hn, sub_zero]
-    have hC := eq_C_of_ringArtinSchreier_coeff_eq_zero u hgood
+    have hC := Stacks.Polynomial.eq_C_of_ringArtinSchreier_coeff_eq_zero u hgood
     rw [hC, ← C_pow, ← C_sub] at hu
     refine ⟨fun n hn => ?_, ⟨u.coeff 0, ?_⟩⟩
     · have := congrArg (·.coeff n) hu
@@ -168,11 +168,11 @@ polynomial with no coefficient in a degree divisible by `p` (the degree `0` incl
 words these polynomials form a set of representatives for the cokernel of
 `k[x] → k[x], f ↦ f ^ p - f`. -/
 @[stacks 0A47 "the polynomials sum over p ∤ n of λ_n x^n represent the cokernel of f ↦ f^p - f"]
-theorem existsUnique_sub_mem_range_ringArtinSchreier [IsAlgClosed k] (g : k[X]) :
+theorem _root_.Stacks.Polynomial.existsUnique_sub_mem_range_ringArtinSchreier [IsAlgClosed k] (g : k[X]) :
     ∃! f : k[X], (∀ n, p ∣ n → f.coeff n = 0) ∧
       g - f ∈ (ringArtinSchreier k[X] p).range := by
   obtain ⟨f₀, hf₀, z, hz, hsum⟩ :=
-    AddSubgroup.mem_sup.mp (mem_sup_range_ringArtinSchreier_of_perfectRing (p := p) g)
+    AddSubgroup.mem_sup.mp (Stacks.Polynomial.mem_sup_range_ringArtinSchreier_of_perfectRing (p := p) g)
   -- remove the constant term of `f₀`, which is a value `a ^ p - a`
   have hdeg : (X ^ p - X - C (f₀.coeff 0) : k[X]).natDegree = p := by
     rw [sub_sub, natDegree_sub_eq_left_of_natDegree_lt] <;>
@@ -197,14 +197,14 @@ theorem existsUnique_sub_mem_range_ringArtinSchreier [IsAlgClosed k] (g : k[X]) 
     · rw [coeff_sub, coeff_C, ite_eq_right h0, sub_zero]
       exact hf₀ n (Nat.pos_of_ne_zero h0) hn
   · rintro f ⟨hf, hg⟩
-    have hf0 : f ∈ noCoeffPosDvdSubgroup k p := fun n _ hn => hf n hn
-    have hf₁ : f₀ - C (f₀.coeff 0) ∈ noCoeffPosDvdSubgroup k p := fun n h0 hn => by
+    have hf0 : f ∈ Stacks.Polynomial.noCoeffPosDvdSubgroup k p := fun n _ hn => hf n hn
+    have hf₁ : f₀ - C (f₀.coeff 0) ∈ Stacks.Polynomial.noCoeffPosDvdSubgroup k p := fun n h0 hn => by
       rw [coeff_sub, coeff_C, ite_eq_right h0.ne', sub_zero]
       exact hf₀ n h0 hn
     have hdiff : f - (f₀ - C (f₀.coeff 0)) ∈ (ringArtinSchreier k[X] p).range := by
       have := sub_mem hmem hg
       rwa [sub_sub_sub_cancel_left] at this
-    obtain ⟨hcoeff, -⟩ := (sub_mem_range_ringArtinSchreier_iff hf0 hf₁).mp hdiff
+    obtain ⟨hcoeff, -⟩ := (Stacks.Polynomial.sub_mem_range_ringArtinSchreier_iff hf0 hf₁).mp hdiff
     ext n
     rcases eq_or_ne n 0 with rfl | h0
     · rw [hf 0 (dvd_zero p)]
@@ -222,7 +222,7 @@ The source says "if `k` is not algebraically closed"; perfectness is needed and 
 over an imperfect field the description fails, by
 `Polynomial.not_exists_sub_mem_range_ringArtinSchreier_of_not_pth_power`. -/
 @[stacks 0A47 "if k is not algebraically closed, constants have to be added (k perfect)"]
-theorem exists_sub_mem_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] :
+theorem _root_.Stacks.Polynomial.exists_sub_mem_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] :
     (∀ g : k[X], ∃ f : k[X], (∀ n, 0 < n → p ∣ n → f.coeff n = 0) ∧
       g - f ∈ (ringArtinSchreier k[X] p).range) ∧
     ∀ f f' : k[X], (∀ n, 0 < n → p ∣ n → f.coeff n = 0) →
@@ -230,9 +230,9 @@ theorem exists_sub_mem_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] 
       (f - f' ∈ (ringArtinSchreier k[X] p).range ↔
         (∀ n, n ≠ 0 → f.coeff n = f'.coeff n) ∧
           f.coeff 0 - f'.coeff 0 ∈ (ringArtinSchreier k p).range) := by
-  refine ⟨fun g => ?_, fun f f' hf hf' => sub_mem_range_ringArtinSchreier_iff hf hf'⟩
+  refine ⟨fun g => ?_, fun f f' hf hf' => Stacks.Polynomial.sub_mem_range_ringArtinSchreier_iff hf hf'⟩
   obtain ⟨f, hf, z, hz, hsum⟩ :=
-    AddSubgroup.mem_sup.mp (mem_sup_range_ringArtinSchreier_of_perfectRing (p := p) g)
+    AddSubgroup.mem_sup.mp (Stacks.Polynomial.mem_sup_range_ringArtinSchreier_of_perfectRing (p := p) g)
   refine ⟨f, hf, ?_⟩
   rw [← hsum, add_sub_cancel_left]
   exact hz
@@ -240,7 +240,7 @@ theorem exists_sub_mem_range_ringArtinSchreier_of_perfectRing [PerfectRing k p] 
 /-- **Perfectness cannot be dropped from the parenthetical case.** If `t ∈ k` is not a `p`-th
 power, then `t xᵖ` is not congruent modulo the values of `f ↦ f ^ p - f` to any polynomial without
 coefficients in positive degrees divisible by `p`. -/
-theorem not_exists_sub_mem_range_ringArtinSchreier_of_not_pth_power {t : k}
+theorem _root_.Stacks.Polynomial.not_exists_sub_mem_range_ringArtinSchreier_of_not_pth_power {t : k}
     (ht : ∀ s : k, s ^ p ≠ t) :
     ¬ ∃ f : k[X], (∀ n, 0 < n → p ∣ n → f.coeff n = 0) ∧
       C t * X ^ p - f ∈ (ringArtinSchreier k[X] p).range := by
@@ -249,7 +249,7 @@ theorem not_exists_sub_mem_range_ringArtinSchreier_of_not_pth_power {t : k}
   have hp1 := hp.out.one_lt
   -- the coefficient of `u ^ p - u` in degree `p * m`
   have hc : ∀ m, u.coeff m ^ p - u.coeff (p * m) = (C t * X ^ p - f).coeff (p * m) := fun m => by
-    rw [← hu, coeff_sub, coeff_pow_char_mul]
+    rw [← hu, coeff_sub, Stacks.Polynomial.coeff_pow_char_mul]
   -- in the degrees `p ^ (j + 1)`, `j ≥ 1`, the coefficients of `u` are `p`-th powers
   have hrec : ∀ j, 1 ≤ j → u.coeff (p ^ (j + 1)) = u.coeff (p ^ j) ^ p := fun j hj => by
     have h := hc (p ^ j)
@@ -280,7 +280,7 @@ theorem not_exists_sub_mem_range_ringArtinSchreier_of_not_pth_power {t : k}
 /-- **A rescaled Artin–Schreier value `c (xᵖ - x)` is a value only for `c ∈ 𝐅_p`.** If
 `w ^ p - w = c (xᵖ - x)` in `k[x]`, then `c ^ p = c`: comparing leading terms forces `w` to have
 degree at most one, and then the coefficients of `x` and of `xᵖ` give `w₁ = c` and `w₁ ^ p = c`. -/
-theorem pow_eq_self_of_ringArtinSchreier_eq_C_mul (w : k[X]) (c : k)
+theorem _root_.Stacks.Polynomial.pow_eq_self_of_ringArtinSchreier_eq_C_mul (w : k[X]) (c : k)
     (h : w ^ p - w = C c * (X ^ p - X)) : c ^ p = c := by
   have hp1 := hp.out.one_lt
   have hR : ∀ n, n ≠ p → n ≠ 1 → (C c * (X ^ p - X)).coeff n = 0 := fun n h₁ h₂ => by
@@ -292,7 +292,7 @@ theorem pow_eq_self_of_ringArtinSchreier_eq_C_mul (w : k[X]) (c : k)
     push Not at hd
     have h₁ : p * w.natDegree ≠ p := (lt_mul_right hp.out.pos hd).ne'
     have h₂ : p * w.natDegree ≠ 1 := by nlinarith
-    exact coeff_pow_char_sub_natDegree_ne_zero w (by omega) (by rw [h]; exact hR _ h₁ h₂)
+    exact Stacks.Polynomial.coeff_pow_char_sub_natDegree_ne_zero w (by omega) (by rw [h]; exact hR _ h₁ h₂)
   -- the coefficient of `x`
   have hcoeff1 : w.coeff 1 = c := by
     have hc := congrArg (·.coeff 1) h
@@ -304,7 +304,7 @@ theorem pow_eq_self_of_ringArtinSchreier_eq_C_mul (w : k[X]) (c : k)
     exact hc
   -- the coefficient of `xᵖ`
   have hc := congrArg (·.coeff (p * 1)) h
-  rw [coeff_sub, coeff_pow_char_mul, hcoeff1, mul_one,
+  rw [coeff_sub, Stacks.Polynomial.coeff_pow_char_mul, hcoeff1, mul_one,
     coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hp1), sub_zero, coeff_C_mul, coeff_sub,
     coeff_X_pow, ite_eq_left rfl, coeff_X, ite_eq_right hp1.ne, sub_zero, mul_one] at hc
   exact hc

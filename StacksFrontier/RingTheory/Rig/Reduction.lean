@@ -51,6 +51,7 @@ Neither completeness, separatedness, nor countability is required.
 * [Stacks Project, Tag 0GG6](https://stacks.math.columbia.edu/tag/0GG6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -377,3 +378,4 @@ public theorem isFiniteTypeOnReductions_iff_isTopologicallyOfFiniteType
 end Rig
 
 end
+end Stacks

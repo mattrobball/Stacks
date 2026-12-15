@@ -110,7 +110,7 @@ open PresheafOfModules Stacks.SheafOfModules
 
 /-- The ring of sections of the structure sheaf of a ringed site is commutative, at the spelling
 `X.ringSheaf.obj.obj U` in which the sections of a sheaf of modules are a module over it. -/
-instance ringSheaf_isMulCommutative (X : RingedSite.{u, v, w}) (U : X.Cᵒᵖ) :
+instance _root_.Stacks.AlgebraicGeometry.RingedSite.ringSheaf_isMulCommutative (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}) (U : X.Cᵒᵖ) :
     IsMulCommutative ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) :=
   inferInstanceAs (IsMulCommutative (X.O.obj.obj U))
 
@@ -118,7 +118,7 @@ instance ringSheaf_isMulCommutative (X : RingedSite.{u, v, w}) (U : X.Cᵒᵖ) :
 
 section ScalarMultiples
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   (F : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) {k : ℕ}
   (b : ∀ U : X.Cᵒᵖ, Fin k → (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)
   (hb : ∀ {U V : X.Cᵒᵖ} (f : U ⟶ V) (i : Fin k),
@@ -128,7 +128,7 @@ variable (X : RingedSite.{u, v, w})
 the sections of `F` with a finite family of scalars compatible with restriction. The spanning
 set is itself stable under restriction, which is what makes the family of spans a presheaf
 submodule. -/
-def scalarMultiples : F.val.Submodule where
+def _root_.Stacks.AlgebraicGeometry.RingedSite.scalarMultiples : F.val.Submodule where
   obj U := Submodule.span ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U)
     (Set.range (fun p : Fin k × F.val.obj U => b U p.1 • p.2))
   map {U V} f := by
@@ -144,16 +144,16 @@ def scalarMultiples : F.val.Submodule where
 
 /-- The least subsheaf of `F` containing the products of its sections with a compatible family
 of global scalars. -/
-def scalarMultiplesSubsheaf : F.Submodule := localClosure F (scalarMultiples X F b hb)
+def _root_.Stacks.AlgebraicGeometry.RingedSite.scalarMultiplesSubsheaf : F.Submodule := localClosure F (Stacks.AlgebraicGeometry.RingedSite.scalarMultiples X F b hb)
 
 /-- When the family of scalars is the image of a finite generating family of an ideal `I` of a
 base ring, the products span the extension of `I` times the whole module. -/
-theorem scalarMultiples_obj_eq (A : Type*) [CommRing A] (I : Ideal A)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.scalarMultiples_obj_eq (A : Type*) [CommRing A] (I : Ideal A)
     (f : ∀ U : X.Cᵒᵖ, A →+* (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (a : Fin k → A)
     (ha : Ideal.span (Set.range a) = I) (hab : ∀ U i, f U (a i) = b U i) (U : X.Cᵒᵖ) :
-    (scalarMultiples X F b hb).obj U =
+    (Stacks.AlgebraicGeometry.RingedSite.scalarMultiples X F b hb).obj U =
       Ideal.map (f U) I •
-        (⊤ : Submodule ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (F.val.obj U)) := by
+        (⊤ : _root_.Submodule ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (F.val.obj U)) := by
   have hmap : Ideal.map (f U) I = Ideal.span (Set.range fun i => f U (a i)) := by
     rw [← ha, Ideal.map_span, ← Set.range_comp]
     rfl
@@ -175,7 +175,7 @@ theorem scalarMultiples_obj_eq (A : Type*) [CommRing A] (I : Ideal A)
 /-- The submodule of the underlying presheaf spanned by a family of global sections. It is the
 construction `Stacks.SheafOfModules.spanSubmodule` at a module universe independent of the ring
 universe, which is the generality the finite-type proof below is carried out in. -/
-private def sectionsSpan {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
+private def _root_.Stacks.AlgebraicGeometry.RingedSite.sectionsSpan {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{m} R) {ι : Type*} (g : ι → M.sections) :
     M.val.Submodule where
   obj U := Submodule.span (R.obj.obj U) (Set.range (fun i => (g i).eval U))
@@ -193,11 +193,11 @@ is.** A local generating family `g` of `F` over an object multiplies into the fa
 locally in the span of the products `bᵢ · x`, and each such `x` is in turn locally a combination
 of the `gⱼ`, so two successive coverings — composed here by passing through the local closure on
 the slice site — exhibit it as a combination of the `bᵢ · gⱼ`. -/
-theorem scalarMultiplesSubsheaf_isFiniteType (hF : IsFiniteType X.J F.val) :
-    IsFiniteType X.J (scalarMultiplesSubsheaf X F b hb).toSheafOfModules.val := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.scalarMultiplesSubsheaf_isFiniteType (hF : Stacks.PresheafOfModules.IsFiniteType X.J F.val) :
+    Stacks.PresheafOfModules.IsFiniteType X.J (Stacks.AlgebraicGeometry.RingedSite.scalarMultiplesSubsheaf X F b hb).toSheafOfModules.val := by
   classical
-  let P := scalarMultiples X F b hb
-  let N := scalarMultiplesSubsheaf X F b hb
+  let P := Stacks.AlgebraicGeometry.RingedSite.scalarMultiples X F b hb
+  let N := Stacks.AlgebraicGeometry.RingedSite.scalarMultiplesSubsheaf X F b hb
   let M := N.toSheafOfModules
   obtain ⟨I, U, hU, hg⟩ := hF.exists_generators
   refine ⟨I, U, hU, ?_⟩
@@ -210,8 +210,8 @@ theorem scalarMultiplesSubsheaf_isFiniteType (hF : IsFiniteType X.J F.val) :
         (Set.mem_range_self ((e.symm j).1, g (e.symm j).2)))⟩
   refine ⟨k * l, gN, ?_⟩
   let gF : Fin (k * l) → (F.over (U i)).sections := fun j =>
-    SheafOfModules.sectionOver F (gN j).val
-  let Q := localClosure (F.over (U i)) (sectionsSpan (F.over (U i)) gF)
+    sectionOver F (gN j).val
+  let Q := localClosure (F.over (U i)) (Stacks.AlgebraicGeometry.RingedSite.sectionsSpan (F.over (U i)) gF)
   have hPQ (V : X.C) (f : V ⟶ U i) :
       P.obj (op V) ≤ Q.toSubmodule.obj (op (Over.mk f)) := by
     apply Submodule.span_le.mpr
@@ -222,7 +222,7 @@ theorem scalarMultiplesSubsheaf_isFiniteType (hF : IsFiniteType X.J F.val) :
       (X.J.overEquiv_symm_mem_over (Over.mk f) S hS)
     intro W h hh
     obtain ⟨c, hc⟩ := hs W.left h.left ((Sieve.overEquiv_symm_iff S h).mp hh)
-    apply le_localClosure (sectionsSpan (F.over (U i)) gF)
+    apply le_localClosure (Stacks.AlgebraicGeometry.RingedSite.sectionsSpan (F.over (U i)) gF)
     change (F.val.restrictₛₗ h.left.op (b (op V) a • x) : F.val.obj (op W.left)) ∈
       Submodule.span ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op W.left))
         (Set.range (fun j => (F.val.restrictₛₗ W.hom.op (gN j).val : F.val.obj (op W.left))))
@@ -248,9 +248,9 @@ theorem scalarMultiplesSubsheaf_isFiniteType (hF : IsFiniteType X.J F.val) :
       (X.J.overEquiv_symm_mem_over (Over.mk f) (P.toSubfunctor.sieveOfSection x.val)
         x.property)
     exact fun W _ hh => hPQ W.left W.hom hh
-  change (sectionsSpan (F.over (U i)) gF).toSubfunctor.sieveOfSection
+  change (Stacks.AlgebraicGeometry.RingedSite.sectionsSpan (F.over (U i)) gF).toSubfunctor.sieveOfSection
       (U := op (Over.mk f)) x.val ∈ X.J.over (U i) (Over.mk f) at hx
-  let S := (sectionsSpan (F.over (U i)) gF).toSubfunctor.sieveOfSection
+  let S := (Stacks.AlgebraicGeometry.RingedSite.sectionsSpan (F.over (U i)) gF).toSubfunctor.sieveOfSection
       (U := op (Over.mk f)) x.val
   refine ⟨Sieve.overEquiv (Over.mk f) S, (X.J.mem_over_iff S).mp hx, ?_⟩
   intro W h hh
@@ -268,7 +268,7 @@ end ScalarMultiples
 
 section BaseIdeal
 
-variable (X : RingedSite.{u, v, w})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
   (F : SheafOfModules.{m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
   (A : Type*) [CommRing A]
   (φ : ∀ U : X.Cᵒᵖ, A →+* (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (I : Ideal A)
@@ -276,24 +276,24 @@ variable (X : RingedSite.{u, v, w})
 /-- The subsheaf `I F` of `F` cut out by an ideal `I` of a base ring mapping compatibly into the
 structure sheaf: the least subsheaf containing, over every object, the products of the sections
 of `F` with the extension of `I` there. -/
-def baseIdealMultiple : F.Submodule :=
+def _root_.Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple : F.Submodule :=
   sInf { N : F.Submodule | ∀ U : X.Cᵒᵖ,
     Ideal.map (φ U) I •
-        (⊤ : Submodule ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (F.val.obj U)) ≤
+        (⊤ : _root_.Submodule ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (F.val.obj U)) ≤
       N.toSubmodule.obj U }
 
 /-- **The universal property of `I F`.** A subsheaf of `F` contains `I F` exactly when it
 contains the products of the sections with the extension of `I` over every object. -/
-theorem baseIdealMultiple_le_iff (N : F.Submodule) :
-    baseIdealMultiple X F A φ I ≤ N ↔ ∀ U : X.Cᵒᵖ,
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_le_iff (N : F.Submodule) :
+    Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I ≤ N ↔ ∀ U : X.Cᵒᵖ,
       Ideal.map (φ U) I •
-          (⊤ : Submodule ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (F.val.obj U)) ≤
+          (⊤ : _root_.Submodule ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (F.val.obj U)) ≤
         N.toSubmodule.obj U := by
   constructor
   · intro h U
     refine le_trans ?_ (h U)
-    change _ ≤ (baseIdealMultiple X F A φ I).toSubmodule.obj U
-    simp only [baseIdealMultiple, SheafOfModules.Submodule.toSubmodule_sInf,
+    change _ ≤ (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I).toSubmodule.obj U
+    simp only [Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple, SheafOfModules.Submodule.toSubmodule_sInf,
       PresheafOfModules.Submodule.sInf_obj]
     refine le_iInf₂ fun K hK => ?_
     obtain ⟨K', hK', rfl⟩ := hK
@@ -304,56 +304,56 @@ variable {k : ℕ}
 
 /-- With a finite generating family of `I` to hand, `I F` is the local closure of the presheaf
 submodule of products with the images of the generators. -/
-theorem baseIdealMultiple_eq_scalarMultiplesSubsheaf
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_eq_scalarMultiplesSubsheaf
     (hφ : ∀ {U V : X.Cᵒᵖ} (f : U ⟶ V) (x : A),
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map f (φ U x) = φ V x)
     (a : Fin k → A) (ha : Ideal.span (Set.range a) = I) :
-    baseIdealMultiple X F A φ I =
-      scalarMultiplesSubsheaf X F (fun U i => φ U (a i)) (fun f i => hφ f (a i)) := by
-  have hobj := scalarMultiples_obj_eq X F (fun U i => φ U (a i)) (fun f i => hφ f (a i))
+    Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I =
+      Stacks.AlgebraicGeometry.RingedSite.scalarMultiplesSubsheaf X F (fun U i => φ U (a i)) (fun f i => hφ f (a i)) := by
+  have hobj := Stacks.AlgebraicGeometry.RingedSite.scalarMultiples_obj_eq X F (fun U i => φ U (a i)) (fun f i => hφ f (a i))
     A I φ a ha (fun _ _ => rfl)
   apply le_antisymm
-  · refine (baseIdealMultiple_le_iff X F A φ I _).mpr fun U => ?_
+  · refine (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_le_iff X F A φ I _).mpr fun U => ?_
     rw [← hobj U]
     exact le_localClosure _ U
   · refine localClosure_le fun U => ?_
     rw [hobj U]
-    exact (baseIdealMultiple_le_iff X F A φ I _).mp le_rfl U
+    exact (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_le_iff X F A φ I _).mp le_rfl U
 
 /-- **`I F` is of finite type when `I` is finitely generated and `F` is of finite type.** -/
-theorem baseIdealMultiple_isFiniteType
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_isFiniteType
     (hφ : ∀ {U V : X.Cᵒᵖ} (f : U ⟶ V) (x : A),
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map f (φ U x) = φ V x)
-    (hI : I.FG) (hF : IsFiniteType X.J F.val) :
-    IsFiniteType X.J (baseIdealMultiple X F A φ I).toSheafOfModules.val := by
+    (hI : I.FG) (hF : Stacks.PresheafOfModules.IsFiniteType X.J F.val) :
+    Stacks.PresheafOfModules.IsFiniteType X.J (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I).toSheafOfModules.val := by
   obtain ⟨n, a, ha⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hI
-  rw [baseIdealMultiple_eq_scalarMultiplesSubsheaf X F A φ I hφ a ha]
-  exact scalarMultiplesSubsheaf_isFiniteType X F _ _ hF
+  rw [Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_eq_scalarMultiplesSubsheaf X F A φ I hφ a ha]
+  exact Stacks.AlgebraicGeometry.RingedSite.scalarMultiplesSubsheaf_isFiniteType X F _ _ hF
 
 /-- **`I F` is coherent when `F` is**, for `I` finitely generated: it is of finite type and a
 subobject of `F`, so Stacks 01BY (1) applies. -/
-theorem baseIdealMultiple_isCoherentOnSite
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_isCoherentOnSite
     (hφ : ∀ {U V : X.Cᵒᵖ} (f : U ⟶ V) (x : A),
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map f (φ U x) = φ V x)
-    (hI : I.FG) (hF : SheafOfModules.IsCoherentOnSite F) :
-    SheafOfModules.IsCoherentOnSite (baseIdealMultiple X F A φ I).toSheafOfModules :=
-  isCoherentOnSite_of_injective (baseIdealMultiple X F A φ I).ι
-    (injective_val_of_mono (baseIdealMultiple X F A φ I).ι)
-    (baseIdealMultiple_isFiniteType X F A φ I hφ hI hF.isFiniteType) hF
+    (hI : I.FG) (hF : IsCoherentOnSite F) :
+    IsCoherentOnSite (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I).toSheafOfModules :=
+  isCoherentOnSite_of_injective (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I).ι
+    (injective_val_of_mono (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I).ι)
+    (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_isFiniteType X F A φ I hφ hI hF.isFiniteType) hF
 
 end BaseIdeal
 
 /-- **`I F` is quasi-coherent when `F` is coherent**, for `I` finitely generated: it is coherent
 by `AlgebraicGeometry.RingedSite.baseIdealMultiple_isCoherentOnSite`, and a coherent sheaf of
 modules on a site is quasi-coherent. -/
-theorem baseIdealMultiple_isQuasicoherentOnSite (X : RingedSite.{u, v, w})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_isQuasicoherentOnSite (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (A : Type*) [CommRing A]
     (φ : ∀ U : X.Cᵒᵖ, A →+* (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj U) (I : Ideal A)
     (hφ : ∀ {U V : X.Cᵒᵖ} (f : U ⟶ V) (x : A),
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.map f (φ U x) = φ V x)
-    (hI : I.FG) (hF : SheafOfModules.IsCoherentOnSite F) :
-    (baseIdealMultiple X F A φ I).toSheafOfModules.IsQuasicoherentOnSite :=
-  let := baseIdealMultiple_isCoherentOnSite X F A φ I hφ hI hF
+    (hI : I.FG) (hF : IsCoherentOnSite F) :
+    (IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple X F A φ I).toSheafOfModules) :=
+  let := Stacks.AlgebraicGeometry.RingedSite.baseIdealMultiple_isCoherentOnSite X F A φ I hφ hI hF
   inferInstance
 
 end AlgebraicGeometry.RingedSite

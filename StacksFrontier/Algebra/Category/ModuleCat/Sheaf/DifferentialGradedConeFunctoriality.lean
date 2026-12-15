@@ -76,13 +76,15 @@ a translate of a morphism.
 * [Stacks Project, Tag 0150](https://stacks.math.columbia.edu/tag/0150)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
   {A : DifferentialGradedAlgebra.{t, a} R}
@@ -442,3 +444,4 @@ end Comparison
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

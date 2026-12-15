@@ -24,7 +24,7 @@ sheaf of `E` in `X` pulls back to `𝒪(-1)`.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory IsLocalRing _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -38,13 +38,13 @@ the blowing up of `A` in `𝔪` admits an isomorphism `𝐏¹_κ ≅ E` under wh
 pulls back to `𝒪(-1)`. -/
 theorem exists_isExceptionalCurveOfFirstKind_exceptionalIdealData
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    ∃ e : projectiveLineProj (ResidueField A) ≅
+    ∃ e : AlgebraicGeometry.projectiveLineProj (ResidueField A) ≅
         (exceptionalIdealData (maximalIdeal A)).subscheme,
-      (exceptionalIdealData (maximalIdeal A)).IsExceptionalCurveOfFirstKind
-        (ResidueField A) e := by
+      (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind (exceptionalIdealData (maximalIdeal A))
+        (ResidueField A) e) := by
   obtain ⟨_, -, -, ρ, -, -, -, -, ⟨hN⟩⟩ :=
     exists_isClosedImmersion_blowUpSpec_maximalIdeal_exceptional_projectiveLine A hdim
-  exact ⟨ρ.symm, inferInstance, ⟨Scheme.Modules.pullbackInvObjIso ρ hN.symm⟩⟩
+  exact ⟨ρ.symm, inferInstance, ⟨AlgebraicGeometry.Scheme.Modules.pullbackInvObjIso ρ hN.symm⟩⟩
 
 end Stacks.Blowup
 

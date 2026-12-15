@@ -97,7 +97,7 @@ This is the form of the identification of the residue field that the range compu
 statement about the residue of the root itself, rather than about the abstract isomorphism
 `AdjoinRoot.residueFieldAlgEquiv`, which is what makes it usable: the isomorphism there is built
 by `AlgEquiv.ofBijective` and carries no equation for the image of the root. -/
-theorem adjoin_residue_root_eq_top :
+theorem _root_.Stacks.AdjoinRoot.adjoin_residue_root_eq_top :
     Algebra.adjoin (ResidueField A)
       ({residue (AdjoinRoot P) (AdjoinRoot.root P)} : Set (ResidueField (AdjoinRoot P))) = ⊤ := by
   have hcomp : (algebraMap (ResidueField A) (ResidueField (AdjoinRoot P))).comp (residue A) =
@@ -129,7 +129,7 @@ exactly Hensel's lemma; the henselian property enters through clause (2) of
 The conclusion records where the adjoined root goes.  Without that clause the statement would be
 discharged by any map at all, and in the intended application it is the *choice* of the root `x`
 that determines the image of the residue field, so the clause is the content. -/
-theorem exists_algHom_residue_root_eq_of_henselian {A B : Type*} [CommRing A] [CommRing B]
+theorem _root_.Stacks.AdjoinRoot.exists_algHom_residue_root_eq_of_henselian {A B : Type*} [CommRing A] [CommRing B]
     [IsLocalRing A] [HenselianLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] {P : A[X]}
     (hP : P.Monic) {x : ResidueField B} (hroot : aeval x (P.map (residue A)) = 0)
     (hsimple : aeval x (derivative (P.map (residue A))) ≠ 0) :
@@ -166,7 +166,7 @@ uniformizer `π` of `A` (`AdjoinRoot.maximalIdeal_eq_span_algebraMap`), so a non
 
 This is what upgrades the embedding of `AdjoinRoot.exists_algHom_residue_root_eq_of_henselian` to
 a map of *local* rings, hence to a map of residue fields. -/
-theorem isLocalHom_of_algHom {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
+theorem _root_.Stacks.AdjoinRoot.isLocalHom_of_algHom {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] {P : A[X]}
     [IsLocalRing (AdjoinRoot P)] (hirr : Irreducible (P.map (residue A)))
     (ψ : AdjoinRoot P →ₐ[A] B) : IsLocalHom (ψ : AdjoinRoot P →+* B) := by
@@ -175,7 +175,7 @@ theorem isLocalHom_of_algHom {A B : Type*} [CommRing A] [IsDomain A] [IsDiscrete
   by_contra hna
   have hmem : a ∈ maximalIdeal (AdjoinRoot P) := by
     rwa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  rw [AdjoinRoot.maximalIdeal_eq_span_algebraMap hirr hπ, Ideal.mem_span_singleton] at hmem
+  rw [Stacks.AdjoinRoot.maximalIdeal_eq_span_algebraMap hirr hπ, Ideal.mem_span_singleton] at hmem
   obtain ⟨c, rfl⟩ := hmem
   have hψπ : (ψ : AdjoinRoot P →+* B) (algebraMap A (AdjoinRoot P) π) = algebraMap A B π :=
     ψ.commutes π

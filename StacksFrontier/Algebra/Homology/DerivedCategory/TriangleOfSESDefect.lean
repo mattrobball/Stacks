@@ -50,11 +50,13 @@ quasi-isomorphism `descShortComplex S`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated Preadditive CochainComplex HomComplex
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
   {S T : ShortComplex (CochainComplex C ℤ)}
@@ -166,32 +168,33 @@ theorem map_triangleOfSESδ_of_defect (hS : S.ShortExact) (hT : T.ShortExact)
     (h₂₃ : φ₂.comp (Cochain.ofHom T.g) (zero_add 0) = Cochain.ofHom (S.g ≫ φ₃))
     (hδ : δ 0 1 φ₂ =
       (Cochain.ofHom S.g).comp (h.val.comp (Cochain.ofHom T.f) (add_zero 1)) (zero_add 1)) :
-    Q.map φ₃ ≫ triangleOfSESδ hT =
-      triangleOfSESδ hS ≫ (Q.map φ₁)⟦(1 : ℤ)⟧' +
-        (Q.map (Cocycle.equivHomShift.symm h) ≫ (Q.commShiftIso (1 : ℤ)).hom.app T.X₁ :
-          Q.obj S.X₃ ⟶ (Q.obj T.X₁)⟦(1 : ℤ)⟧) := by
+    DerivedCategory.Q.map φ₃ ≫ DerivedCategory.triangleOfSESδ hT =
+      DerivedCategory.triangleOfSESδ hS ≫ (DerivedCategory.Q.map φ₁)⟦(1 : ℤ)⟧' +
+        (DerivedCategory.Q.map (Cocycle.equivHomShift.symm h) ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app T.X₁ :
+          DerivedCategory.Q.obj S.X₃ ⟶ (DerivedCategory.Q.obj T.X₁)⟦(1 : ℤ)⟧) := by
   have := mappingCone.quasiIso_descShortComplex hS
   have := mappingCone.quasiIso_descShortComplex hT
   have key := coneMap_triangle_mor₃ h₁₂ hδ
   have key₂ := coneMap_descShortComplex φ₃ h₁₂ h₂₃ hδ
   have d {R : ShortComplex (CochainComplex C ℤ)} (hR : R.ShortExact) :
-      Q.map (mappingCone.descShortComplex R) ≫ triangleOfSESδ hR =
-        Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst R.f)) ≫
-          (Q.commShiftIso (1 : ℤ)).hom.app R.X₁ :=
-    descShortComplex_triangleOfSESδ hR
-  have k₁ : Q.map (mappingCone.descShortComplex S) ≫ Q.map φ₃ ≫ triangleOfSESδ hT =
-      Q.map (coneMap h₁₂ hδ) ≫ Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst T.f)) ≫
-        (Q.commShiftIso (1 : ℤ)).hom.app T.X₁ := by
+      DerivedCategory.Q.map (mappingCone.descShortComplex R) ≫ DerivedCategory.triangleOfSESδ hR =
+        DerivedCategory.Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst R.f)) ≫
+          (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app R.X₁ :=
+    DerivedCategory.descShortComplex_triangleOfSESδ hR
+  have k₁ : DerivedCategory.Q.map (mappingCone.descShortComplex S) ≫ DerivedCategory.Q.map φ₃ ≫ DerivedCategory.triangleOfSESδ hT =
+      DerivedCategory.Q.map (coneMap h₁₂ hδ) ≫ DerivedCategory.Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst T.f)) ≫
+        (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app T.X₁ := by
     rw [← Functor.map_comp_assoc, ← key₂, Functor.map_comp, assoc, d hT]
-  have k₂ : Q.map (coneMap h₁₂ hδ) ≫ Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst T.f)) =
-      Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst S.f)) ≫ Q.map (φ₁⟦(1 : ℤ)⟧') +
-        Q.map (mappingCone.descShortComplex S) ≫ Q.map (Cocycle.equivHomShift.symm h) :=
-    (Q.map_comp _ _).symm.trans ((congrArg Q.map key).trans
-      ((Q.map_add).trans (congrArg₂ (· + ·) (Q.map_comp _ _) (Q.map_comp _ _))))
-  have k₃ : Q.map (φ₁⟦(1 : ℤ)⟧') ≫ (Q.commShiftIso (1 : ℤ)).hom.app T.X₁ =
-      (Q.commShiftIso (1 : ℤ)).hom.app S.X₁ ≫ (Q.map φ₁)⟦(1 : ℤ)⟧' :=
-    (Q.commShiftIso (1 : ℤ)).hom.naturality φ₁
-  rw [← cancel_epi (Q.map (mappingCone.descShortComplex S)), k₁, ← assoc, k₂, add_comp, assoc,
+  have k₂ : DerivedCategory.Q.map (coneMap h₁₂ hδ) ≫ DerivedCategory.Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst T.f)) =
+      DerivedCategory.Q.map (Cocycle.equivHomShift.symm (-mappingCone.fst S.f)) ≫ DerivedCategory.Q.map (φ₁⟦(1 : ℤ)⟧') +
+        DerivedCategory.Q.map (mappingCone.descShortComplex S) ≫ DerivedCategory.Q.map (Cocycle.equivHomShift.symm h) :=
+    (DerivedCategory.Q.map_comp _ _).symm.trans ((congrArg DerivedCategory.Q.map key).trans
+      ((DerivedCategory.Q.map_add).trans (congrArg₂ (· + ·) (DerivedCategory.Q.map_comp _ _) (DerivedCategory.Q.map_comp _ _))))
+  have k₃ : DerivedCategory.Q.map (φ₁⟦(1 : ℤ)⟧') ≫ (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app T.X₁ =
+      (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.app S.X₁ ≫ (DerivedCategory.Q.map φ₁)⟦(1 : ℤ)⟧' :=
+    (DerivedCategory.Q.commShiftIso (1 : ℤ)).hom.naturality φ₁
+  rw [← cancel_epi (DerivedCategory.Q.map (mappingCone.descShortComplex S)), k₁, ← assoc, k₂, add_comp, assoc,
     assoc, k₃, comp_add, reassoc_of% (d hS)]
 
 end DerivedCategory
+end Stacks

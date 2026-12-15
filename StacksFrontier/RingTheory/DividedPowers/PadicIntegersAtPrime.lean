@@ -26,9 +26,11 @@ through its localization.
 * [Stacks Project, Tag 07GM](https://stacks.math.columbia.edu/tag/07GM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers
+open scoped _root_.DividedPowers
 
 /-- **`ℤ_[p]` is a `ℤ_(p)`-algebra.**  An integer prime to `p` has `p`-adic norm `1`, hence is a
 unit of `ℤ_[p]`, so the inclusion `ℤ → ℤ_[p]` inverts the complement of the prime ideal
@@ -51,3 +53,4 @@ def padicIntAlgebraAtPrime (p : ℕ) [Fact p.Prime] : Algebra (IntegersAtPrime p
 end DividedPowers
 
 end
+end Stacks

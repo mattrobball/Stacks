@@ -96,7 +96,7 @@ open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated TopologicalSp
 open DerivedCategory
 open Stacks.Cohomology.CechDerived Stacks.Cohomology.CechEffaceable
 open Stacks.Cohomology.CechDerivedFull
-open CategoryTheory.Functor (commShiftRightDerivedFunctorPlus
+open _root_.Stacks.CategoryTheory.Functor (commShiftRightDerivedFunctorPlus
   natTransCommShiftRightDerivedFunctorPlusUnit isTriangulated_rightDerivedFunctorPlus)
 
 universe v₁ v₂ u₁ u₂
@@ -181,7 +181,7 @@ lemma singlePlusδ_naturality {S₁ S₂ : ShortComplex A} (h₁ : S₁.ShortExa
 morphism is `singlePlusδ`, the triangle it completes is distinguished, and it is natural in the
 short exact sequence. -/
 def singlePlusDeltaFunctorStructure :
-    Functor.DeltaFunctorStructure A (Plus A) (Plus.singleFunctor A 0) where
+    CategoryTheory.Functor.DeltaFunctorStructure A (Plus A) (Plus.singleFunctor A 0) where
   δ hS := singlePlusδ hS
   distinguished hS := singlePlusδ_distinguished hS
   δ_naturality h₁ h₂ φ := singlePlusδ_naturality h₁ h₂ φ
@@ -198,7 +198,7 @@ attribute [local instance] isTriangulated_rightDerivedFunctorPlus
 asks for: the structure `singlePlusDeltaFunctorStructure` composed with the exact functor `RF`,
 as in Stacks 0151 (1). -/
 def derivedDeltaFunctorStructure :
-    Functor.DeltaFunctorStructure A (Plus B)
+    CategoryTheory.Functor.DeltaFunctorStructure A (Plus B)
       (Plus.singleFunctor A 0 ⋙ F.rightDerivedFunctorPlus) :=
   (singlePlusDeltaFunctorStructure (A := A)).comp F.rightDerivedFunctorPlus
 
@@ -206,7 +206,7 @@ def derivedDeltaFunctorStructure :
 functors: the one the long exact homology sequence of `D⁺(ℬ)` attaches to the distinguished
 triangle of `derivedDeltaFunctorStructure`. This is the morphism Stacks 05TE prescribes. -/
 def rightDerivedPlusδ {S : ShortComplex A} (hS : S.ShortExact) (i : ℕ) :
-    (F.rightDerivedPlus i).obj S.X₃ ⟶ (F.rightDerivedPlus (i + 1)).obj S.X₁ :=
+    ((CategoryTheory.Functor.rightDerivedPlus F i)).obj S.X₃ ⟶ ((CategoryTheory.Functor.rightDerivedPlus F (i + 1))).obj S.X₁ :=
   (Plus.homologyFunctor B 0).homologySequenceδ
     (Triangle.mk ((Plus.singleFunctor A 0 ⋙ F.rightDerivedFunctorPlus).map S.f)
       ((Plus.singleFunctor A 0 ⋙ F.rightDerivedFunctorPlus).map S.g)
@@ -217,29 +217,29 @@ def rightDerivedPlusδ {S : ShortComplex A} (hS : S.ShortExact) (i : ℕ) :
 sequence `0 ⟶ R ⁰F(X₁) ⟶ R ⁰F(X₂) ⟶ R ⁰F(X₃) ⟶ R ¹F(X₁) ⟶ ⋯` is exact and natural in the short
 exact sequence. -/
 lemma rightDerivedPlus_deltaAxioms :
-    (∀ i : ℕ, (F.rightDerivedPlus i).Additive) ∧
-      (∀ {S : ShortComplex A}, S.ShortExact → Mono ((F.rightDerivedPlus 0).map S.f)) ∧
+    (∀ i : ℕ, ((CategoryTheory.Functor.rightDerivedPlus F i)).Additive) ∧
+      (∀ {S : ShortComplex A}, S.ShortExact → Mono (((CategoryTheory.Functor.rightDerivedPlus F 0)).map S.f)) ∧
       (∀ {S : ShortComplex A} (_ : S.ShortExact) (i : ℕ),
-        ∃ hz : (F.rightDerivedPlus i).map S.f ≫ (F.rightDerivedPlus i).map S.g = 0,
+        ∃ hz : ((CategoryTheory.Functor.rightDerivedPlus F i)).map S.f ≫ ((CategoryTheory.Functor.rightDerivedPlus F i)).map S.g = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S : ShortComplex A} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : (F.rightDerivedPlus i).map S.g ≫ rightDerivedPlusδ F hS i = 0,
+        ∃ hz : ((CategoryTheory.Functor.rightDerivedPlus F i)).map S.g ≫ rightDerivedPlusδ F hS i = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S : ShortComplex A} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : rightDerivedPlusδ F hS i ≫ (F.rightDerivedPlus (i + 1)).map S.f = 0,
+        ∃ hz : rightDerivedPlusδ F hS i ≫ ((CategoryTheory.Functor.rightDerivedPlus F (i + 1))).map S.f = 0,
           (ShortComplex.mk _ _ hz).Exact) ∧
       (∀ {S S' : ShortComplex A} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S') (i : ℕ),
-        (F.rightDerivedPlus i).map φ.τ₃ ≫ rightDerivedPlusδ F hS' i =
-          rightDerivedPlusδ F hS i ≫ (F.rightDerivedPlus (i + 1)).map φ.τ₁) :=
-  (Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal F (derivedDeltaFunctorStructure F)
+        ((CategoryTheory.Functor.rightDerivedPlus F i)).map φ.τ₃ ≫ rightDerivedPlusδ F hS' i =
+          rightDerivedPlusδ F hS i ≫ ((CategoryTheory.Functor.rightDerivedPlus F (i + 1))).map φ.τ₁) :=
+  (CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal F (derivedDeltaFunctorStructure F)
     (fun hS i ↦ rightDerivedPlusδ F hS i) (fun _ _ ↦ rfl)).1
 
 /-- **The cohomological δ-functor of the higher right derived functors**, in the
 derived-category convention `R ⁱ F = H ⁱ ∘ RF ∘ (·[0])` of Stacks 015A. Its components are
 `CategoryTheory.Functor.rightDerivedPlus` and its connecting morphism is `rightDerivedPlusδ`;
 the axioms are `rightDerivedPlus_deltaAxioms`. -/
-def rightDerivedPlusDeltaFunctor : DeltaFunctor A B where
-  functor i := F.rightDerivedPlus (i : ℤ)
+def rightDerivedPlusDeltaFunctor : CategoryTheory.DeltaFunctor A B where
+  functor i := (CategoryTheory.Functor.rightDerivedPlus F (i : ℤ))
   additive := (rightDerivedPlus_deltaAxioms F).1
   δ hS i := rightDerivedPlusδ F hS i
   map_g_δ hS i := ((rightDerivedPlus_deltaAxioms F).2.2.2.1 hS i).choose
@@ -267,7 +267,7 @@ injective-resolution conventions for `R ⁱ F`. This is the δ-functor that Stac
 that Mathlib does not provide: `CategoryTheory.Functor.rightDerived` has no long exact sequence
 of its own. -/
 @[ega "0 12.2.1" "partial"]
-def rightDerivedDeltaFunctor : DeltaFunctor A B :=
+def rightDerivedDeltaFunctor : CategoryTheory.DeltaFunctor A B :=
   (rightDerivedPlusDeltaFunctor F).ofIso (fun n ↦ F.rightDerived n)
     fun n ↦ Stacks.Cohomology.HigherDirectImagePresheaf.derivedPlusToStandard F n
 
@@ -286,7 +286,7 @@ variable {Y : TopCat.{0}} (R : (Opens Y)ᵒᵖ ⥤ RingCat.{0}) (𝒰 : CechOpen
 /-- **The third input of Stacks 01EN.** The cohomological δ-functor on presheaves of
 `R`-modules whose components are the right derived functors of degree-zero Čech cohomology of
 the covering `𝒰`, with the connecting morphisms of the long exact sequence of `D⁺`. -/
-def cechRightDerivedDeltaFunctor : DeltaFunctor (Modules R) (SectionModules R 𝒰) :=
+def cechRightDerivedDeltaFunctor : CategoryTheory.DeltaFunctor (Modules R) (SectionModules R 𝒰) :=
   rightDerivedDeltaFunctor (cechCohomologyFunctor R 𝒰 0)
 
 /-- The component functors of `cechRightDerivedDeltaFunctor` are, on the nose, the right

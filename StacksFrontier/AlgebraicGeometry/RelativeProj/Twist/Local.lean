@@ -73,10 +73,10 @@ variable {R : Type u} {ν : Type u} [CommRing R] [SetLike ν R] [AddSubgroupClas
 
 /-- Restriction of a family of degree-`n` module fractions to a smaller open. -/
 def restrictTwistSections {U V : Opens (ProjectiveSpectrum.top ℛ)} (hVU : V ≤ U)
-    (a : moduleSections ℛ (twistGrading (S := R) ℛ n) U) :
-    moduleSections ℛ (twistGrading (S := R) ℛ n) V :=
+    (a : AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℛ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := R) ℛ n) U) :
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.moduleSections ℛ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := R) ℛ n) V :=
   ⟨fun x => a.val ⟨x.val, hVU x.property⟩,
-    (locallyModuleFraction ℛ (twistGrading (S := R) ℛ n)).res (homOfLE hVU) a.val a.property⟩
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.locallyModuleFraction ℛ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistGrading (S := R) ℛ n)).res (homOfLE hVU) a.val a.property⟩
 
 end Restrict
 

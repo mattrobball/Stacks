@@ -71,15 +71,17 @@ condition (2).
 * [Stacks Project, Tag 040W](https://stacks.math.columbia.edu/tag/040W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Morphisms of the site between the spectra underlying field-valued points -/
 
@@ -92,10 +94,10 @@ theorem isQuasiCompact_yoneda_map_of_fieldValuedPoint
     IsQuasiCompact B S hS (yoneda.map c) := by
   refine isQuasiCompact_of_presheaf_quasiCompact B S hS
     ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ c).2 ?_)
-  have hpaff : IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of p.carrier)))
-  have hqaff : IsAffine ((BigFppfOver.toScheme B S hS).obj q.siteObject) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of q.carrier)))
+  have hpaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
+  have hqaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj q.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   exact inferInstance
 
 /-- A morphism `c` of the big fppf site between the objects underlying two field-valued points
@@ -107,9 +109,9 @@ theorem isSurjective_yoneda_map_of_fieldValuedPoint
     IsSurjective B S hS (yoneda.map c) := by
   refine (surjective_pointsMap_yoneda_iff B S hS c).2 ?_
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
-    inferInstanceAs (Nonempty (Spec (CommRingCat.of p.carrier)))
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of p.carrier)))
   have hsub : Subsingleton ((BigFppfOver.toScheme B S hS).obj q.siteObject) :=
-    inferInstanceAs (Subsingleton (Spec (CommRingCat.of q.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (CommRingCat.of q.carrier)))
   exact fun _ ↦ ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩
 
 /-! ### Condition (5) implies condition (6) -/
@@ -156,3 +158,4 @@ theorem hasQuasiCompactFieldRepresentative_iff_everyFieldRepresentativeIsQuasiCo
 end AlgebraicGeometry.Space
 
 end
+end Stacks

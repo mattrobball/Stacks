@@ -34,23 +34,25 @@ reduction used in the induction of [Stacks, Tag 0BEV].
 * [Stacks Project, Tag 02QX](https://stacks.math.columbia.edu/tag/02QX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A top-dimensional component exists -/
 
 /-- A module whose support is closed and has finite Krull dimension `d` has a top-dimensional
 integral component. -/
-public theorem nonempty_topDimIntegralSubscheme {X : Scheme.{u}} (F : X.Modules)
-    (hclosed : IsClosed (_root_.SheafOfModules.supp F)) {d : ℕ}
-    (hdim : topologicalKrullDim (_root_.SheafOfModules.supp F) = (d : WithBot ℕ∞)) :
+public theorem nonempty_topDimIntegralSubscheme {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    (hclosed : IsClosed (SheafOfModules.supp F)) {d : ℕ}
+    (hdim : topologicalKrullDim (SheafOfModules.supp F) = (d : WithBot ℕ∞)) :
     Nonempty (TopDimIntegralSubscheme F) := by
-  set S := _root_.SheafOfModules.supp F with hS
+  set S := SheafOfModules.supp F with hS
   have : FiniteDimensionalOrder (IrreducibleCloseds S) :=
     Order.finiteDimensionalOrder_iff_krullDim_ne_bot_and_top.mpr (by
       refine ⟨?_, ?_⟩ <;> rw [show Order.krullDim (IrreducibleCloseds S) =
@@ -65,17 +67,17 @@ public theorem nonempty_topDimIntegralSubscheme {X : Scheme.{u}} (F : X.Modules)
     with hDdef
   have hD : (D : Set X) = Subtype.val '' (C : Set S) :=
     (hclosed.isClosedEmbedding_subtypeVal.isClosed_iff_image_isClosed.mp C.isClosed).closure_eq
-  set I := Scheme.IdealSheafData.vanishingIdeal (⟨(D : Set X), D.isClosed⟩ : Closeds X) with hI
+  set I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨(D : Set X), D.isClosed⟩ : Closeds X) with hI
   have hsupp : (I.support : Set X) = (D : Set X) :=
-    Scheme.IdealSheafData.coe_support_vanishingIdeal _
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _
   have hirr : IrreducibleSpace I.support :=
     Subtype.irreducibleSpace (hsupp.symm ▸ D.isIrreducible)
-  have : IsReduced I.subscheme :=
+  have : AlgebraicGeometry.IsReduced I.subscheme :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have : IrreducibleSpace I.subscheme :=
     (I.subschemeι.isEmbedding.toHomeomorph.trans
       (Homeomorph.setCongr (I.range_subschemeι))).irreducibleSpace_iff.mpr hirr
-  have : IsIntegral I.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsIntegral I.subscheme := AlgebraicGeometry.isIntegral_of_irreducibleSpace_of_isReduced _
   have hCsub : (D : Set X) ⊆ S := by
     rw [hD]
     rintro _ ⟨x, -, rfl⟩
@@ -89,7 +91,7 @@ public theorem nonempty_topDimIntegralSubscheme {X : Scheme.{u}} (F : X.Modules)
 
 /-- The generic point of a top-dimensional integral component of `Supp ℱ` lies in the support of
 that component. -/
-public theorem genericPt_mem_support {X : Scheme.{u}} {F : X.Modules}
+public theorem genericPt_mem_support {X : AlgebraicGeometry.Scheme.{u}} {F : X.Modules}
     (W : TopDimIntegralSubscheme F) : W.genericPt ∈ (W.val.support : Set X) := by
   have := W.property.1
   rw [← W.val.range_subschemeι]
@@ -98,15 +100,15 @@ public theorem genericPt_mem_support {X : Scheme.{u}} {F : X.Modules}
 /-- The multiplicity of a coherent module at the generic point of a top-dimensional component of
 its support is positive. -/
 @[ega "IV 3.1.4" "partial"]
-public theorem sheafMultiplicity_genericPt_pos (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (F : X.Modules) [F.IsCoherent]
+public theorem sheafMultiplicity_genericPt_pos (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (W : TopDimIntegralSubscheme F) : 0 < Stacks.Chow.sheafMultiplicity F W.genericPt := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   have := W.property.1
-  have hmem : W.genericPt ∈ _root_.SheafOfModules.supp F :=
+  have hmem : W.genericPt ∈ SheafOfModules.supp F :=
     W.property.2.1 (genericPt_mem_support W)
-  have himg : (Subtype.val : _root_.SheafOfModules.supp F → X) ''
-      ((Subtype.val : _root_.SheafOfModules.supp F → X) ⁻¹' (W.val.support : Set X)) =
+  have himg : (Subtype.val : SheafOfModules.supp F → X) ''
+      ((Subtype.val : SheafOfModules.supp F → X) ⁻¹' (W.val.support : Set X)) =
       (W.val.support : Set X) := by
     rw [Set.image_preimage_eq_inter_range, Subtype.range_coe_subtype]
     exact Set.inter_eq_left.mpr W.property.2.1
@@ -134,34 +136,34 @@ Let `X` be proper over a field `k` and `Z ⊆ X` a closed subscheme of dimension
 `(𝓛_1 ⋯ 𝓛_d · W) > 0` for every top-dimensional integral component `W` of `Z`, then
 `(𝓛_1 ⋯ 𝓛_d · Z) > 0`. -/
 public theorem intersectionNumber_pos_of_pos_topDimComponents (k : Type u) [Field k]
-    {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
+    {X Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
     (d : ℕ) (hd : topologicalKrullDim Z = (d : WithBot ℕ∞)) (L : Fin d → X.Modules)
     [∀ j, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L j)]
     (hpos : ∀ W : TopDimIntegralSubscheme
-        ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
+        ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)),
         0 < intersectionNumber k f W.val.subschemeι d
           (topologicalKrullDim_subscheme_le_of_topDimIntegralSubscheme i hd W) L) :
     0 < intersectionNumber k f i d hd.le L := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := ⟨⟩
-  have hZcoh : (Stacks.Ample.unitModule Z).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+  have hZcoh : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule Z)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
-  have hFcoh : ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsCoherent :=
+  have hFcoh : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     isCoherent_pushforward_of_isClosedImmersion i (Stacks.Ample.unitModule Z)
   have : Finite (TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     finite_topDimIntegralSubscheme k f _
-  have hdimF : topologicalKrullDim (_root_.SheafOfModules.supp
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) =
+  have hdimF : topologicalKrullDim (SheafOfModules.supp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) =
       (d : WithBot ℕ∞) := by
     rw [Stacks.Chow.supp_pushforwardStructureSheaf i, topologicalKrullDim_range_eq i, hd]
-  have : ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsFiniteType :=
+  have : ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsFiniteType :=
     Stacks.Chow.isFiniteType_of_isCoherent _
   have : Nonempty (TopDimIntegralSubscheme
-      ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
+      ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     nonempty_topDimIntegralSubscheme _
-      (_root_.SheafOfModules.isClosed_supp _) hdimF
+      (SheafOfModules.isClosed_supp _) hdimF
   rw [intersectionNumber_eq_sum_topDimComponents k f i d hd L]
   exact finsum_pos_of_pos_of_pos _ _
     (fun W => sheafMultiplicity_genericPt_pos k f _ W) hpos
@@ -169,3 +171,4 @@ public theorem intersectionNumber_pos_of_pos_topDimComponents (k : Type u) [Fiel
 end AlgebraicGeometry
 
 end
+end Stacks

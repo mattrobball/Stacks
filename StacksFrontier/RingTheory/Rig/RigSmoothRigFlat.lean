@@ -49,9 +49,10 @@ conclusion is carried back along `RestrictedPowerSeries.adicCompletionAlgEquiv`.
 * [Stacks Project, Tag 0GGP](https://stacks.math.columbia.edu/tag/0GGP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open RingTheory.Sequence RestrictedPowerSeries
+open _root_.RingTheory.Sequence RestrictedPowerSeries
 
 universe u v
 
@@ -221,7 +222,7 @@ public theorem isNaivelyRigFlat_of_flat_localization_atPrime {A C : Type*} [Comm
     [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
     (ψ : A →+* C) (hψ : Continuous ψ) (hA : TopologicalRing.IsWeaklyAdmissible A)
     (hC : TopologicalRing.IsWeaklyAdmissible C) (hAfg : ∃ I : Ideal A, _root_.IsAdic I ∧ I.FG)
-    (hCfg : ∃ J : Ideal C, _root_.IsAdic J ∧ J.FG) (hadic : _root_.RingHom.IsAdic ψ)
+    (hCfg : ∃ J : Ideal C, _root_.IsAdic J ∧ J.FG) (hadic : RingHom.IsAdic ψ)
     (hft : TopologicalRing.IsTopologicallyOfFiniteType ψ) (I : Ideal A)
     (hIψ : _root_.IsAdic (I.map ψ))
     (hflat : ∀ (𝔔 : Ideal C) [𝔔.IsPrime], ¬ I.map ψ ≤ 𝔔 →
@@ -277,11 +278,11 @@ public theorem flat_localization_atPrime_of_isRigSmooth
 
 /-- A regular sequence stays regular along a ring isomorphism. -/
 public theorem isRegular_map_of_bijective {S S' : Type*} [CommRing S] [CommRing S']
-    (ℓ : S →+* S') (hℓ : Function.Bijective ℓ) (fs : List S) (h : IsRegular S fs) :
-    IsRegular S' (fs.map ℓ) := by
+    (ℓ : S →+* S') (hℓ : Function.Bijective ℓ) (fs : List S) (h : RingTheory.Sequence.IsRegular S fs) :
+    RingTheory.Sequence.IsRegular S' (fs.map ℓ) := by
   let : Algebra S S' := ℓ.toAlgebra
   have : Module.FaithfullyFlat S S' := RingHom.FaithfullyFlat.of_bijective hℓ
-  exact (isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
+  exact (RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
     (IsBaseChange.linearMap S S') fs).mpr h
 
 /-- A ring isomorphism induces an isomorphism of the localizations at corresponding primes,
@@ -644,7 +645,7 @@ public theorem isRigFlat_and_exists_isRegular_of_isRigSmooth
     [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopology B B]
     [IsNoetherianRing B]
     (hA : TopologicalRing.IsAdic A) (hB : TopologicalRing.IsAdic B)
-    (φ : A →+* B) (hφ : Continuous φ) (hsm : _root_.RingHom.IsRigSmooth φ) :
+    (φ : A →+* B) (hφ : Continuous φ) (hsm : RingHom.IsRigSmooth φ) :
     RingHom.IsRigFlat φ ∧
       ∀ (hft : FiniteTypeAdicAlgebraForEveryIdeal φ) (I : Ideal A)
         (hI : TopologicalRing.IsIdealOfDefinition I)
@@ -662,7 +663,7 @@ public theorem isRigFlat_and_exists_isRegular_of_isRigSmooth
     (isRigSmooth_iff_forall_idealOfDefinition (weaklyAdmissible_of_isAdicRing hA)
       (weaklyAdmissible_of_isAdicRing hB) φ hφ hft).mp ⟨I₀, hI₀, hsm₀⟩
   obtain ⟨J₀, hJ₀, -⟩ := hB.1
-  have hφadic : _root_.RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ :=
+  have hφadic : RingHom.IsAdic φ ∧ TopologicalRing.IsTopologicallyOfFiniteType φ :=
     ((adicFiniteType_tfae φ hA hB ⟨I₀, hI₀, Ideal.fg_of_isNoetherianRing I₀⟩
       ⟨J₀, hJ₀, Ideal.fg_of_isNoetherianRing J₀⟩).out 6 1).mp hft₀
   obtain ⟨K₀, hK₀⟩ := hA.1
@@ -677,3 +678,4 @@ public theorem isRigFlat_and_exists_isRegular_of_isRigSmooth
 end Rig
 
 end
+end Stacks

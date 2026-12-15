@@ -28,15 +28,17 @@ correspond.
   functions of the small étale model.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The restriction of a section over the terminal object of the spaces-étale model to the
 objects of the small étale model, read in the structure sheaf of the small étale model. -/
@@ -78,7 +80,7 @@ def spacesEtaleModelGlobalFunctionsEquiv :
     (smallModelTopology B S hS X) (spacesEtaleModelComparison B S hS X)
   haveI := Functor.IsDenseSubsite.isLocallyFull (smallEtaleModelTopology B S hS X.obj)
     (smallModelTopology B S hS X) (spacesEtaleModelComparison B S hS X)
-  have hb := Functor.IsCoverDense.bijective_terminalSectionsRestrict
+  have hb := CategoryTheory.Functor.IsCoverDense.bijective_terminalSectionsRestrict
     (spacesEtaleModelComparison B S hS X) (smallModelTopology B S hS X)
     ((sheafCompose _ (forget CommRingCat.{u})).obj (spacesEtaleModelStructureSheaf B S hS X)) hT
   let ei : ∀ V, _ ≃+* _ := fun V =>
@@ -98,3 +100,4 @@ def spacesEtaleModelGlobalFunctionsEquiv :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

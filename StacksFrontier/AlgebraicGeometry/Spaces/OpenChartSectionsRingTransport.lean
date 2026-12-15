@@ -87,15 +87,17 @@ Nothing here asserts invertibility of
 * [Stacks Project, Tag 03LY](https://stacks.math.columbia.edu/tag/03LY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-! ### The two rings of functions on a Zariski open of a chart -/
@@ -221,12 +223,12 @@ It is **not** invertibility of
 `AlgebraicGeometry.Space.restrictToChartSchemePullbackComparison`: identifying that comparison
 with this base change over an affine pair is a separate step. -/
 theorem bijective_liftBaseChange_of_isQuasicoherentOnSite_openChart
-    (M : Modules.{u, m} B S hS F hF) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, m} B S hS F hF) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     {U V : SmallEtale B S hS F} (g : V ⟶ U)
     {O : (chartScheme U).Opens} {O' : (chartScheme V).Opens}
     (hle : O' ≤ chartSchemeMap g ⁻¹ᵁ O)
-    (hO : IsAffine (chartScheme (openChart B S hS F U O)))
-    (hO' : IsAffine (chartScheme (openChart B S hS F V O')))
+    (hO : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS F U O)))
+    (hO' : AlgebraicGeometry.IsAffine (chartScheme (openChart B S hS F V O')))
     [Algebra Γ(chartScheme U, O) Γ(chartScheme V, O')]
     [Module Γ(chartScheme U, O)
       (M.val.obj (op (openChart B S hS F U O)) : Type m)]
@@ -259,3 +261,4 @@ theorem bijective_liftBaseChange_of_isQuasicoherentOnSite_openChart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

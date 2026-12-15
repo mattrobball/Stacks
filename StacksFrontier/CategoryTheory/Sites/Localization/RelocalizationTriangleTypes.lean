@@ -22,6 +22,7 @@ extension) exists, so the statement below carries no hypothesis beyond those of 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v u
@@ -57,3 +58,4 @@ theorem relocalization_triangle_sheaf_types :
   ⟨comp_forget_eq_forget f, ⟨inferInstance, inferInstance⟩, ⟨inferInstance, inferInstance⟩,
     ⟨map_isContinuous J f, map_isCocontinuous J f⟩, map_eq_forget_iteratedSlice f,
     ⟨leftAdjointIso J f _⟩, inverseImage_eq J f _, ⟨rightAdjointIso J f _⟩⟩
+end Stacks

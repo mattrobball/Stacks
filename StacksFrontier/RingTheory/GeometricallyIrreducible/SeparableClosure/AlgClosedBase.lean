@@ -11,6 +11,7 @@ perfect base. -/
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 -- ===================================================================================
@@ -769,3 +770,4 @@ theorem tensorAlgClosed_perfectBase_isDomain
   have hF : IsField (Ω ⊗[P] L') :=
     perfectBase_algClosure_tensor_isField P Ω L' hsc
   exact tensorAlgClosed_algClosedBase_isDomain P Ω Ebar L' hfg hF
+end Stacks

@@ -55,15 +55,17 @@ all of them — the form in which Stacks 06MD states the hypothesis,
 * [Stacks Project, Tag 06MD](https://stacks.math.columbia.edu/tag/06MD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {Xs Fs : AlgebraicSpaces B S hS} (ξ : Fs ⟶ Xs) {r : ℕ}
   (fs : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS Xs)).sections)
 
@@ -80,7 +82,7 @@ private theorem germs_eq_map_chart {w : GeometricPoint B S hS Fs.obj}
         (etaleLocalRingGerm B S hS Xs.obj (geometricPointMap ξ.hom w) (op N)
           ((fs i).eval (op N.chart)))) =
       (List.ofFn fun i : Fin r =>
-          (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
+          (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom
             ((fs i).eval (op N.chart))).map
         (etaleLocalRingGerm B S hS Fs.obj w (op U)) :=
   Eq.trans
@@ -89,7 +91,7 @@ private theorem germs_eq_map_chart {w : GeometricPoint B S hS Fs.obj}
         (etaleLocalRingMap_isEtaleLocalRingMap Fs.property ξ.hom w U N g hcomm hpt).symm
         ((fs i).eval (op N.chart))))
     (List.map_ofFn (f := fun i : Fin r =>
-        (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom ((fs i).eval (op N.chart)))
+        (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom ((fs i).eval (op N.chart)))
       (g := ⇑(etaleLocalRingGerm B S hS Fs.obj w (op U)))).symm
 
 /-- The images in `𝒪_{F, z̄}` of the germs of global functions on `X` do not depend on the chosen
@@ -149,3 +151,4 @@ theorem forall_isRegular_etaleLocalRingMap_germ_iff_of_dominates
 end AlgebraicGeometry.Space
 
 end
+end Stacks

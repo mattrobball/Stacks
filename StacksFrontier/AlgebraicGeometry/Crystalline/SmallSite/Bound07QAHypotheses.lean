@@ -136,22 +136,22 @@ in quasi-coherent modules: [Stacks, Tag 07Q9] is
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
 
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
 
-attribute [local instance] CategoryTheory.Functor.commShiftRightDerivedFunctorPlus
-  CategoryTheory.Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  CategoryTheory.Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
+  Stacks.DerivedIndexing.natTransCommShiftRightDerivedFunctorPlusUnit
+  Stacks.DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 universe v w w' u
 
@@ -220,7 +220,7 @@ exact `Φ`, read through the two coherence isomorphisms out of which
 `Stacks.Cohomology.singleRightDerivedUnit` is assembled. -/
 theorem isIso_homologyFunctor_singleRightDerivedUnit_app [PreservesFiniteLimits Φ] (M : A) :
     IsIso ((DerivedCategory.Plus.homologyFunctor B 0).map ((singleRightDerivedUnit Φ).app M)) := by
-  have := (Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
+  have := (CategoryTheory.Functor.isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits
     Φ Φ.rightDerivedFunctorPlus Φ.rightDerivedFunctorPlusUnith).2.2.2 ‹_› M
   rw [singleRightDerivedUnit_app, Functor.map_comp, Functor.map_comp]
   infer_instance
@@ -250,7 +250,7 @@ theorem isIso_homologyFunctor_rightDerivedFunctorPlus_map_singleRightDerivedUnit
     DerivedCategory.Plus.ι.map_distinguished _ hT
   have : (Φ.rightDerivedFunctorPlus.obj
       ((DerivedCategory.Plus.singleFunctor A 0).obj M)).IsGE 0 :=
-    Functor.isGE_rightDerivedFunctorPlus_obj Φ _ 0
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj Φ _ 0
   have : ((DerivedCategory.Plus.ι (C := B)).mapTriangle.obj
       (Triangle.mk ((singleRightDerivedUnit Φ).app M) v w)).obj₁.IsLE 0 := inferInstanceAs
     ((DerivedCategory.Plus.ι.obj ((DerivedCategory.Plus.singleFunctor B 0).obj (Φ.obj M))).IsLE 0)
@@ -273,7 +273,7 @@ theorem isIso_homologyFunctor_rightDerivedFunctorPlus_map_singleRightDerivedUnit
     DerivedCategory.Plus.ι.map_distinguished _
       (Ψ.rightDerivedFunctorPlus.map_distinguished _ hT)
   have : (Ψ.rightDerivedFunctorPlus.obj Z).IsGE 1 :=
-    Functor.isGE_rightDerivedFunctorPlus_obj Ψ Z 1
+    CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj Ψ Z 1
   have : ((DerivedCategory.Plus.ι (C := C)).mapTriangle.obj
       (Ψ.rightDerivedFunctorPlus.mapTriangle.obj
         (Triangle.mk ((singleRightDerivedUnit Φ).app M) v w))).obj₃.IsGE 1 := inferInstanceAs
@@ -289,7 +289,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 /-- Composing with an isomorphism on the right neither creates nor destroys a monomorphism.  The
 invertibility is an explicit argument rather than an instance, so that a caller may hand it over
 in a context where instance search would not find it. -/
-theorem mono_comp_iff_of_isIso_snd {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_comp_iff_of_isIso_snd {C : Type*} [Category C] {X Y Z : C} (f : X ⟶ Y)
     (g : Y ⟶ Z) (hg : IsIso g) : Mono (f ≫ g) ↔ Mono f :=
   have := hg
   ⟨fun _ => mono_of_mono f g, fun _ => inferInstance⟩
@@ -300,9 +300,9 @@ open Stacks.Cohomology
 
 section Annihilation
 
-variable (S' : GlobalCrystallineSituation.{u})
-  [haveI := instHasSheafifyOpensAddCommGrpCat S';
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
+variable (S' : Stacks.Crystalline.GlobalCrystallineSituation.{u})
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})]
 
 /-- **One distinguished triangle suffices for `Annihilation07Q9`.**  Fix a distinguished triangle
 `A ⟶ B ⟶ E₀ ⟶ A⟦1⟧` on `α`.  Then `α` satisfies the conclusion of [Stacks, Tag 07Q9] — the
@@ -314,39 +314,39 @@ of [Stacks, Tag 07Q9] has only to produce one cone and bound it.  Two distinguis
 the same morphism are isomorphic by `CategoryTheory.Pretriangulated.isoTriangleOfIso₁₂` applied
 with the identity on the first two terms — this is the five lemma of [Stacks, Tag 014A] — and
 `q • 𝟙` vanishing is invariant under isomorphism. -/
-theorem annihilation07Q9_iff_of_distTriang (q : ℕ)
-    {A B E₀ : haveI := instHasSheafifyOpensAddCommGrpCat S';
-      DerivedCategory.Plus (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})}
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_iff_of_distTriang (q : ℕ)
+    {A B E₀ : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})}
     (α : A ⟶ B) (v₀ : B ⟶ E₀) (w₀ : E₀ ⟶ A⟦(1 : ℤ)⟧)
-    (hT₀ : haveI := instHasSheafifyOpensAddCommGrpCat S'; Triangle.mk α v₀ w₀ ∈
-      distTriang (DerivedCategory.Plus (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}))) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S'
-    Annihilation07Q9 S' q α ↔
+    (hT₀ : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'; Triangle.mk α v₀ w₀ ∈
+      distTriang (DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}))) :
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S' q α ↔
       ∀ j : ℤ, (q : ℤ) • 𝟙 ((DerivedCategory.Plus.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) j).obj E₀) = 0 :=
-  haveI := instHasSheafifyOpensAddCommGrpCat S'
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) j).obj E₀) = 0 :=
+  haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
   ⟨fun h j => h E₀ v₀ w₀ hT₀ j, fun h E v wE hT j =>
     Stacks.Algebraization.smul_id_eq_zero_of_iso (q : ℤ)
       ((DerivedCategory.Plus.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) j).mapIso
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) j).mapIso
           (Triangle.π₃.mapIso (isoTriangleOfIso₁₂ (Triangle.mk α v wE) (Triangle.mk α v₀ w₀)
             hT hT₀ (Iso.refl A) (Iso.refl B) (by simp)))) (h j)⟩
 
 /-- **`Annihilation07Q9` is implied by the existence of one cone with `q`-annihilated cohomology
 sheaves.**  The form in which a proof of [Stacks, Tag 07Q9] would supply it. -/
-theorem annihilation07Q9_of_exists (q : ℕ)
-    {A B : haveI := instHasSheafifyOpensAddCommGrpCat S';
-      DerivedCategory.Plus (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})} (α : A ⟶ B)
-    (h : haveI := instHasSheafifyOpensAddCommGrpCat S';
-      ∃ (E₀ : DerivedCategory.Plus (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_of_exists (q : ℕ)
+    {A B : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+      DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})} (α : A ⟶ B)
+    (h : haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+      ∃ (E₀ : DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}))
       (v₀ : B ⟶ E₀) (w₀ : E₀ ⟶ A⟦(1 : ℤ)⟧),
       Triangle.mk α v₀ w₀ ∈
-          distTriang (DerivedCategory.Plus (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})) ∧
+          distTriang (DerivedCategory.Plus (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})) ∧
         ∀ j : ℤ, (q : ℤ) • 𝟙 ((DerivedCategory.Plus.homologyFunctor
-          (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) j).obj E₀) = 0) :
-    Annihilation07Q9 S' q α := by
+          (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) j).obj E₀) = 0) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S' q α := by
   obtain ⟨E₀, v₀, w₀, hT₀, hE₀⟩ := h
-  exact (annihilation07Q9_iff_of_distTriang S' q α v₀ w₀ hT₀).2 hE₀
+  exact (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.annihilation07Q9_iff_of_distTriang S' q α v₀ w₀ hT₀).2 hE₀
 
 end Annihilation
 
@@ -354,36 +354,36 @@ end Annihilation
 
 section Mono
 
-variable (S S' : GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
-  (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S') AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S';
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
+variable (S S' : Stacks.Crystalline.GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
+  (hf : S.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})]
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})]
 
 /-- **`ℋ^0 ∘ Ru_{X/S, *}` on a sheaf placed in degree zero is the underived `u_{X/S, *}`**, in the
 form a monomorphism hypothesis consumes it.  This is `R^0u_{X/S, *} ≅ u_{X/S, *}`
 (`...SmallSite.higherZariskiDirectImageZeroIso`), which holds because `u_{X/S, *}` is a right
 adjoint and hence left exact. -/
-theorem mono_homologyFunctor_derivedZariskiDirectImage_map_iff
-    {F G : Sheaf (smallTopology S') AddCommGrpCat.{u + 1}} (g : F ⟶ G) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S'
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_homologyFunctor_derivedZariskiDirectImage_map_iff
+    {F G : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1}} (g : F ⟶ G) :
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
     Mono ((DerivedCategory.Plus.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-      ((derivedZariskiDirectImage S').map g)) ↔ Mono ((zariskiDirectImage S').map g) := by
-  have e : higherZariskiDirectImage S' 0 ≅ zariskiDirectImage S' :=
-    higherZariskiDirectImageZeroIso S'
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+      ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImage S').map g)) ↔ Mono ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S').map g) := by
+  have e : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.higherZariskiDirectImage S' 0 ≅ Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S' :=
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.higherZariskiDirectImageZeroIso S'
   refine ⟨fun h => ?_, fun _ => ?_⟩
-  · have : Mono ((higherZariskiDirectImage S' 0).map g) := h
+  · have : Mono ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.higherZariskiDirectImage S' 0).map g) := h
     rw [← NatIso.naturality_1 e g]
     exact @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _ (e.app F).isIso_inv) _
       (@mono_comp _ _ _ _ _ _ this _ (@IsIso.mono_of_iso _ _ _ _ _ (e.app G).isIso_hom))
-  · change Mono ((higherZariskiDirectImage S' 0).map g)
+  · change Mono ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.higherZariskiDirectImage S' 0).map g)
     rw [← NatIso.naturality_1 e.symm g]
     exact @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _ (e.symm.app F).isIso_inv) _
-      (@mono_comp _ _ _ _ _ _ ‹Mono ((zariskiDirectImage S').map g)› _
+      (@mono_comp _ _ _ _ _ _ ‹Mono ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S').map g)› _
         (@IsIso.mono_of_iso _ _ _ _ _ (e.symm.app G).isIso_hom))
 
 include hf
@@ -395,34 +395,34 @@ of topoi.**  `...SmallSite.derivedZariskiComparison sq` is `Ru_{X/S, *}` of
 monomorphism on `ℋ^0`.  In particular the hypothesis is the same for every commutation `sq`, and
 nothing is gained or lost by forming the comparison with the canonical
 `...SmallSite.crisZariskiSquare`. -/
-theorem mono_homologyMap_derivedZariskiComparison_iff
-    (sq : CrisZariskiSquare S S' fS fX hf)
-    (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1}) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S'
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_homologyMap_derivedZariskiComparison_iff
+    (sq : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrisZariskiSquare S S' fS fX hf)
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1}) :
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
     Mono ((DerivedCategory.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map (DerivedCategory.Plus.ι.map
-      (derivedZariskiComparison S S' fS fX hf sq F))) ↔
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map (DerivedCategory.Plus.ι.map
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiComparison S S' fS fX hf sq F))) ↔
       Mono ((DerivedCategory.Plus.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-          ((derivedZariskiDirectImageFunctor S').map (derivedCrisUnit S S' fS fX hf F))) := by
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+          ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisUnit S S' fS fX hf F))) := by
   have heq : (DerivedCategory.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map (DerivedCategory.Plus.ι.map
-          (derivedZariskiComparison S S' fS fX hf sq F)) =
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map (DerivedCategory.Plus.ι.map
+          (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiComparison S S' fS fX hf sq F)) =
       (DerivedCategory.Plus.homologyFunctor
-          (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-            ((derivedZariskiDirectImageFunctor S').map (derivedCrisUnit S S' fS fX hf F)) ≫
+          (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisUnit S S' fS fX hf F)) ≫
         (DerivedCategory.Plus.homologyFunctor
-          (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-            ((derivedZariskiSquare S S' fS fX hf sq).hom.app
+          (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiSquare S S' fS fX hf sq).hom.app
               ((DerivedCategory.Plus.singleFunctor
-                (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) 0).obj
-                  (crisPullback S S' fS fX hf F))) := by
+                (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1}) 0).obj
+                  (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisPullback S S' fS fX hf F))) := by
     conv_rhs => rw [← Functor.map_comp]
     rfl
   rw [heq]
-  exact mono_comp_iff_of_isIso_snd _ _ ((DerivedCategory.Plus.homologyFunctor
-    (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).mapIso
-      ((derivedZariskiSquare S S' fS fX hf sq).app _)).isIso_hom
+  exact Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_comp_iff_of_isIso_snd _ _ ((DerivedCategory.Plus.homologyFunctor
+    (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).mapIso
+      ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiSquare S S' fS fX hf sq).app _)).isIso_hom
 
 /-- **The monomorphism hypothesis of the cokernel half of [Stacks, Tag 07QA] follows from
 injectivity of the crystalline adjunction unit.**  If `ℱ ⟶ f_{cris, *}f_cris^{-1}ℱ` is a
@@ -442,49 +442,49 @@ for a single `p`-th root extension and over the `p`-adic completions, as
 `Crystalline.PthRootExtension.injective_completedToPrimeRing`, and the passage from it to the
 injectivity of `u_{X/S, *}` of the module unit of a crystal in quasi-coherent modules is
 `...SmallSite.mono_zariskiDirectImage_map_crisModuleUnit_of_isIteratedAlphaPCover`. -/
-theorem mono_homologyMap_derivedZariskiComparison_of_mono_crisUnit
-    (sq : CrisZariskiSquare S S' fS fX hf)
-    (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1})
-    (hmono : Mono (crisUnit S S' fS fX hf F)) :
-    haveI := instHasSheafifyOpensAddCommGrpCat S'
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_homologyMap_derivedZariskiComparison_of_mono_crisUnit
+    (sq : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrisZariskiSquare S S' fS fX hf)
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1})
+    (hmono : Mono (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisUnit S S' fS fX hf F)) :
+    haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S'
     Mono ((DerivedCategory.homologyFunctor
-      (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map (DerivedCategory.Plus.ι.map
-        (derivedZariskiComparison S S' fS fX hf sq F))) := by
-  rw [mono_homologyMap_derivedZariskiComparison_iff S S' fS fX hf sq F]
+      (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map (DerivedCategory.Plus.ι.map
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiComparison S S' fS fX hf sq F))) := by
+  rw [Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_homologyMap_derivedZariskiComparison_iff S S' fS fX hf sq F]
   have := hmono
   have hmono' : Mono ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-        ((derivedZariskiDirectImageFunctor S').map
+      (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map
           ((DerivedCategory.Plus.singleFunctor
-            (Sheaf (smallTopology S') AddCommGrpCat.{u + 1}) 0).map
-              (crisUnit S S' fS fX hf F)))) :=
-    (mono_homologyFunctor_derivedZariskiDirectImage_map_iff S'
-      (crisUnit S S' fS fX hf F)).2 inferInstance
+            (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1}) 0).map
+              (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisUnit S S' fS fX hf F)))) :=
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_homologyFunctor_derivedZariskiDirectImage_map_iff S'
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisUnit S S' fS fX hf F)).2 inferInstance
   have hiso : IsIso ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-        ((derivedZariskiDirectImageFunctor S').map
-          ((singleRightDerivedUnit (crisDirectImage S S' fS fX hf)).app
-            (crisPullback S S' fS fX hf F)))) :=
+      (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map
+          ((singleRightDerivedUnit (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf)).app
+            (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisPullback S S' fS fX hf F)))) :=
     isIso_homologyFunctor_rightDerivedFunctorPlus_map_singleRightDerivedUnit_app
-      (crisDirectImage S S' fS fX hf) (zariskiDirectImage S') (crisPullback S S' fS fX hf F)
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf) (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiDirectImage S') (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisPullback S S' fS fX hf F)
   have heq : (DerivedCategory.Plus.homologyFunctor
-        (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-          ((derivedZariskiDirectImageFunctor S').map (derivedCrisUnit S S' fS fX hf F)) =
+        (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+          ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedCrisUnit S S' fS fX hf F)) =
       (DerivedCategory.Plus.homologyFunctor
-          (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-            ((derivedZariskiDirectImageFunctor S').map
+          (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map
               ((DerivedCategory.Plus.singleFunctor
-                (Sheaf (smallTopology S') AddCommGrpCat.{u + 1}) 0).map
-                  (crisUnit S S' fS fX hf F))) ≫
+                (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1}) 0).map
+                  (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisUnit S S' fS fX hf F))) ≫
         (DerivedCategory.Plus.homologyFunctor
-          (Sheaf (opensTopology S') AddCommGrpCat.{u + 1}) 0).map
-            ((derivedZariskiDirectImageFunctor S').map
+          (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1}) 0).map
+            ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImageFunctor S').map
               ((Stacks.Cohomology.singleRightDerivedUnit
-                (crisDirectImage S S' fS fX hf)).app (crisPullback S S' fS fX hf F))) := by
+                (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisDirectImage S S' fS fX hf)).app (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisPullback S S' fS fX hf F))) := by
     conv_rhs => rw [← Functor.map_comp, ← Functor.map_comp]
     rfl
   rw [heq]
-  exact (mono_comp_iff_of_isIso_snd _ _ hiso).2 hmono'
+  exact (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_comp_iff_of_isIso_snd _ _ hiso).2 hmono'
 
 end Mono
 
@@ -492,14 +492,14 @@ end Mono
 
 section Bound
 
-variable (S S' : GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
-  (hf : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w} (Sheaf (smallTopology S') AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S;
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
-  [haveI := instHasSheafifyOpensAddCommGrpCat S';
-    HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
+variable (S S' : Stacks.Crystalline.GlobalCrystallineSituation.{u}) (fS : S.S ⟶ S'.S) (fX : S.X ⟶ S'.X)
+  (hf : S.toClosedFiber ≫ Stacks.Crystalline.DividedPowerScheme.closedFiberMap fS = fX ≫ S'.toClosedFiber)
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S) AddCommGrpCat.{u + 1})]
+  [HasDerivedCategory.{w} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat S';
+    HasDerivedCategory.{w'} (Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.opensTopology S') AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w'} AddCommGrpCat.{u + 1}]
 
 include hf
@@ -517,20 +517,20 @@ the annihilation of [Stacks, Tag 07Q9] (`Annihilation07Q9`, for a single cone by
 `annihilation07Q9_of_exists`) and the injectivity of the abelian unit.  No tag attribute is placed
 on this lemma; [Stacks, Tag 07QA] is
 `...SmallSite.annihilated_ker_coker_crisModuleCohomologyMap_of_isIteratedAlphaPCover`. -/
-theorem exists_hypercohomologyMap_eq_pow_smul_07QA_of_mono_crisUnit (q i : ℕ)
-    (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1})
-    (hann : Annihilation07Q9 S' q
-      (derivedZariskiComparison S S' fS fX hf (crisZariskiSquare S S' fS fX hf) F))
-    (hmono : Mono (crisUnit S S' fS fX hf F))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.exists_hypercohomologyMap_eq_pow_smul_07QA_of_mono_crisUnit (q i : ℕ)
+    (F : Sheaf (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S') AddCommGrpCat.{u + 1})
+    (hann : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.Annihilation07Q9 S' q
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiComparison S S' fS fX hf (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisZariskiSquare S S' fS fX hf) F))
+    (hmono : Mono (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisUnit S S' fS fX hf F))
     (y : (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} (i : ℤ)).obj
-      ((derivedZariskiGlobalSectionsFunctor S').obj
-        ((derivedZariskiPushforwardFunctor S S' fX).obj
-          ((derivedZariskiDirectImage S).obj (crisPullback S S' fS fX hf F))))) :
+      ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiGlobalSectionsFunctor S').obj
+        ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiPushforwardFunctor S S' fX).obj
+          ((Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.derivedZariskiDirectImage S).obj (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisPullback S S' fS fX hf F))))) :
     ∃ x, ((q : ℤ) ^ (i + 1)) • y =
-      zariskiHypercohomologyComparisonMap S S' fS fX hf F i x :=
-  exists_hypercohomologyMap_eq_pow_smul_07QA S S' fS fX hf q i F hann
-    (mono_homologyMap_derivedZariskiComparison_of_mono_crisUnit S S' fS fX hf
-      (crisZariskiSquare S S' fS fX hf) F hmono) y
+      Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.zariskiHypercohomologyComparisonMap S S' fS fX hf F i x :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.exists_hypercohomologyMap_eq_pow_smul_07QA S S' fS fX hf q i F hann
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.mono_homologyMap_derivedZariskiComparison_of_mono_crisUnit S S' fS fX hf
+      (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crisZariskiSquare S S' fS fX hf) F hmono) y
 
 end Bound
 

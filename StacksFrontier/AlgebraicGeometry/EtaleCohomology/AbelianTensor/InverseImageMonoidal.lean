@@ -40,8 +40,8 @@ flat), and the tensor product of abelian groups commutes with colimits in each v
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public section
 
@@ -251,7 +251,7 @@ theorem etaleAbelianInverseImageTensorIso_square (f : X ⟶ Y) (g : Y' ⟶ Y) (g
       etaleAbelianInverseImageCompIso'.{u, v} g' f P hP₁).hom := by
     rw [Iso.trans_hom, Iso.symm_hom]
     infer_instance
-  have h := NatTrans.IsMonoidal.app_tensor_comp_δ
+  have h := CategoryTheory.NatTrans.IsMonoidal.app_tensor_comp_δ
     ((etaleAbelianInverseImageCompIso'.{u, v} f' g P hP₂).symm ≪≫
       etaleAbelianInverseImageCompIso'.{u, v} g' f P hP₁).hom M N
   simp only [Functor.OplaxMonoidal.comp_δ, Category.assoc] at h

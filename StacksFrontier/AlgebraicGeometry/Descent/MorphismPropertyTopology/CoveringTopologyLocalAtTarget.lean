@@ -56,40 +56,42 @@ quasi-compact covering and admits a finite refinement by affine schemes through 
 * [Stacks Project, Tag 034G](https://stacks.math.columbia.edu/tag/034G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism belonging to the fppf topology is an open map. -/
-private theorem isOpenMap_of_coveringMorphismProperty_fppf {X Y : Scheme.{u}} {f : X ⟶ Y}
+private theorem isOpenMap_of_coveringMorphismProperty_fppf {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y}
     (hf : coveringMorphismProperty CoveringTopology.fppf f) : IsOpenMap f.base := by
-  have _ : Flat f := hf.1
-  have _ : LocallyOfFinitePresentation f := hf.2
+  have _ : AlgebraicGeometry.Flat f := hf.1
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.2
   exact f.isOpenMap
 
 /-- An fppf covering of an affine scheme is refined, through open immersions, by an fppf covering
 of it by affine schemes. -/
-private theorem exists_affine_refinement_fppf {T : Scheme.{u}} [IsAffine T]
-    (W : T.Cover.{u} (Scheme.precoverage (coveringMorphismProperty CoveringTopology.fppf))) :
-    ∃ (V : T.Cover.{u} (Scheme.precoverage (coveringMorphismProperty CoveringTopology.fppf)))
+private theorem exists_affine_refinement_fppf {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (W : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty CoveringTopology.fppf))) :
+    ∃ (V : T.Cover.{u} (AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty CoveringTopology.fppf)))
       (r : V.toPreZeroHypercover.Hom W.toPreZeroHypercover),
-      (∀ j, IsAffine (V.X j)) ∧
+      (∀ j, AlgebraicGeometry.IsAffine (V.X j)) ∧
         (∀ j, coveringMorphismProperty CoveringTopology.fppf (V.f j)) ∧
-          ∀ j, IsOpenImmersion (r.h₀ j) := by
+          ∀ j, AlgebraicGeometry.IsOpenImmersion (r.h₀ j) := by
   have _ : MorphismProperty.RespectsLeft
-      (coveringMorphismProperty CoveringTopology.fppf : MorphismProperty Scheme.{u})
-      @IsOpenImmersion :=
-    ⟨fun i _ f hf ↦ ⟨MorphismProperty.comp_mem @Flat i f inferInstance hf.1,
-      MorphismProperty.comp_mem @LocallyOfFinitePresentation i f inferInstance hf.2⟩⟩
+      (coveringMorphismProperty CoveringTopology.fppf : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      @AlgebraicGeometry.IsOpenImmersion :=
+    ⟨fun i _ f hf ↦ ⟨MorphismProperty.comp_mem @AlgebraicGeometry.Flat i f inferInstance hf.1,
+      MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFinitePresentation i f inferInstance hf.2⟩⟩
   have _ : CompactSpace T := inferInstance
-  have _ : QuasiCompactCover W.toPreZeroHypercover :=
+  have _ : AlgebraicGeometry.QuasiCompactCover W.toPreZeroHypercover :=
     .of_isOpenMap fun i ↦ isOpenMap_of_coveringMorphismProperty_fppf (W.map_prop i)
-  obtain ⟨V, r, -, hoi⟩ := QuasiCompactCover.exists_hom W
-  exact ⟨V.cover, r, fun j ↦ inferInstanceAs (IsAffine (Spec _)),
+  obtain ⟨V, r, -, hoi⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom W
+  exact ⟨V.cover, r, fun j ↦ inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _)),
     fun j ↦ V.cover.map_prop j, hoi⟩
 
 /-- **Stacks Project, Tag 02KP** for the fppf, étale, smooth and syntomic topologies. Let `P` be
@@ -106,19 +108,19 @@ Assume that
 
 Then `P` is `τ` local on the base. -/
 @[stacks 02KP "the fppf, étale, smooth and syntomic cases"]
-theorem isLocalAtTarget_precoverage_of_affineDescent (P : MorphismProperty Scheme.{u})
+theorem isLocalAtTarget_precoverage_of_affineDescent (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (τ : CoveringTopology) (hτ : τ ≠ .zariski)
     [P.IsStableUnderBaseChangeAgainst (coveringMorphismProperty τ)]
-    [IsZariskiLocalAtTarget P]
-    (hdesc : ∀ {S S' X : Scheme.{u}} [IsAffine S] [IsAffine S'] (g : S' ⟶ S), Surjective g →
+    [AlgebraicGeometry.IsZariskiLocalAtTarget P]
+    (hdesc : ∀ {S S' X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine S'] (g : S' ⟶ S), AlgebraicGeometry.Surjective g →
       coveringMorphismProperty τ g → ∀ f : X ⟶ S, P (pullback.snd f g) → P f) :
-    P.IsLocalAtTarget (Scheme.precoverage (coveringMorphismProperty τ)) := by
+    P.IsLocalAtTarget (AlgebraicGeometry.Scheme.precoverage (coveringMorphismProperty τ)) := by
   cases τ with
   | fppf =>
-    have _ := Flat.isStableUnderBaseChange.{u}
-    have _ := locallyOfFinitePresentation_isStableUnderBaseChange.{u}
+    have _ := AlgebraicGeometry.Flat.isStableUnderBaseChange.{u}
+    have _ := AlgebraicGeometry.locallyOfFinitePresentation_isStableUnderBaseChange.{u}
     have _ : MorphismProperty.IsStableUnderBaseChange
-        (coveringMorphismProperty CoveringTopology.fppf : MorphismProperty Scheme.{u}) :=
+        (coveringMorphismProperty CoveringTopology.fppf : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       MorphismProperty.IsStableUnderBaseChange.inf
     refine isLocalAtTarget_of_standardRefinement P
       (Q := coveringMorphismProperty CoveringTopology.fppf)
@@ -132,30 +134,31 @@ theorem isLocalAtTarget_precoverage_of_affineDescent (P : MorphismProperty Schem
     · intro T _ W
       exact exists_affine_refinement_fppf W
   | syntomic =>
-    have _ : P.IsStableUnderBaseChangeAgainst (@Syntomic : MorphismProperty Scheme.{u}) :=
+    have _ : P.IsStableUnderBaseChangeAgainst (@Syntomic : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       inferInstance
     exact isLocalAtTarget_syntomic_of_standard_descent P
       fun g hsurj hg f hp ↦ hdesc g hsurj (syntomic_of_standardSyntomic hg) f hp
   | smooth =>
-    have _ : P.IsStableUnderBaseChangeAgainst (@Smooth : MorphismProperty Scheme.{u}) :=
+    have _ : P.IsStableUnderBaseChangeAgainst (@AlgebraicGeometry.Smooth : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       inferInstance
     refine isLocalAtTarget_smooth_of_standard_descent P ?_
     intro S S' X _ _ g hsurj hg f hp
     refine hdesc g hsurj ?_ f hp
-    exact (HasRingHomProperty.iff_of_isAffine (P := @Smooth)).2
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Smooth)).2
       (RingHom.IsStandardSmooth.smooth hg)
   | etale =>
-    have _ : P.IsStableUnderBaseChangeAgainst (@Etale : MorphismProperty Scheme.{u}) :=
+    have _ : P.IsStableUnderBaseChangeAgainst (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
       inferInstance
     refine isLocalAtTarget_etale_of_standard_descent P ?_
     intro S S' X _ _ g hsurj hg f hp
     refine hdesc g hsurj ?_ f hp
     let _ : Algebra Γ(S, ⊤) Γ(S', ⊤) := g.appTop.hom.toAlgebra
     let _ : Algebra.IsStandardEtale Γ(S, ⊤) Γ(S', ⊤) := hg
-    exact (HasRingHomProperty.iff_of_isAffine (P := @Etale)).2
+    exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).2
       (RingHom.etale_algebraMap.mpr (inferInstance : Algebra.Etale _ _))
   | zariski => exact absurd rfl hτ
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,9 +61,10 @@ cannot cross it.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 universe u
 
@@ -76,14 +77,15 @@ across the equality. -/
 private theorem exists_chain_congr {X T : Scheme.{u}} (f : X ⟶ T) (F : X.Modules)
     (hl : LocallyOfFiniteType f) (hq : F.IsQuasicoherent) (ht : F.IsFiniteType) (x : X)
     {s s' : T} (h : s = s')
-    (hC : ∃ C : DevissageChain s X f F hl hq ht,
-      Nonempty (PointedDevissageChain s X f F hl hq ht x C)) :
-    ∃ C : DevissageChain s' X f F hl hq ht,
-      Nonempty (PointedDevissageChain s' X f F hl hq ht x C) := by
+    (hC : ∃ C : AlgebraicGeometry.DevissageChain s X f F hl hq ht,
+      Nonempty (AlgebraicGeometry.PointedDevissageChain s X f F hl hq ht x C)) :
+    ∃ C : AlgebraicGeometry.DevissageChain s' X f F hl hq ht,
+      Nonempty (AlgebraicGeometry.PointedDevissageChain s' X f F hl hq ht x C) := by
   subst h
   exact hC
 
 namespace Module.DevissageStage
+open scoped _root_.Module
 
 variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
   [AddCommGroup N] [Module S N] [Module.Finite S N] {r : Ideal R} [r.IsPrime]
@@ -160,6 +162,7 @@ private def cokerToGeometricStageIso (hdim) :
 end Module.DevissageStage
 
 namespace Module
+open scoped _root_.Module
 
 variable {R S N : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S]
   [AddCommGroup N] [Module S N] [Module.Finite S N] {q : Ideal S} [hqp : q.IsPrime]
@@ -370,3 +373,4 @@ public theorem Module.nonempty_completeDevissageAt_iff (A B : Type u) [CommRing 
     fun ⟨D, hD⟩ => nonempty_completeDevissageAt_of_algebraic A B N q D hD⟩
 
 end
+end Stacks

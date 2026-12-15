@@ -15,9 +15,10 @@ between consecutive members is a maximal chain of irreducible closed subsets of 
 * `TopologicalSpace.not_isCatenarySpace_of_specializes`: the criterion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace IrreducibleCloseds
+open _root_.TopologicalSpace IrreducibleCloseds
 
 namespace TopologicalSpace
 
@@ -33,23 +34,23 @@ theorem not_isCatenarySpace_of_specializes {a b c p q : X} (hab : a ⤳ b) (hbc 
     ¬ IrreducibleClosedsCodim.IsCatenarySpace X := by
   intro hcat
   -- Specialization is reversed inclusion of the closures of points.
-  have hsp : ∀ {x y : X}, closureSingleton y ≤ closureSingleton x ↔ x ⤳ y := by
+  have hsp : ∀ {x y : X}, IrreducibleCloseds.closureSingleton y ≤ IrreducibleCloseds.closureSingleton x ↔ x ⤳ y := by
     intro x y
-    rw [← SetLike.coe_subset_coe, coe_closureSingleton, coe_closureSingleton,
+    rw [← SetLike.coe_subset_coe, IrreducibleCloseds.coe_closureSingleton, IrreducibleCloseds.coe_closureSingleton,
       specializes_iff_closure_subset]
   -- A strict specialization strictly shrinks closures.
-  have hlt : ∀ {x y : X}, x ⤳ y → x ≠ y → closureSingleton y < closureSingleton x :=
+  have hlt : ∀ {x y : X}, x ⤳ y → x ≠ y → IrreducibleCloseds.closureSingleton y < IrreducibleCloseds.closureSingleton x :=
     fun hxy hne ↦ lt_of_le_not_ge (hsp.2 hxy) fun h ↦ hne (hxy.antisymm (hsp.1 h)).eq
   -- Every irreducible closed set is the closure of a point.
-  have hgen : ∀ Y : IrreducibleCloseds X, ∃ z, Y = closureSingleton z := by
+  have hgen : ∀ Y : IrreducibleCloseds X, ∃ z, Y = IrreducibleCloseds.closureSingleton z := by
     intro Y
     obtain ⟨z, hz⟩ := QuasiSober.sober Y.isIrreducible Y.isClosed
     refine ⟨z, IrreducibleCloseds.ext ?_⟩
-    rw [coe_closureSingleton]
+    rw [IrreducibleCloseds.coe_closureSingleton]
     exact hz.symm
   -- A covering pair of points gives a covering pair of closures.
   have hcov : ∀ {x y : X}, x ⤳ y → x ≠ y → (∀ z, x ⤳ z → z ⤳ y → z = x ∨ z = y) →
-      closureSingleton y ⋖ closureSingleton x := by
+      IrreducibleCloseds.closureSingleton y ⋖ IrreducibleCloseds.closureSingleton x := by
     intro x y hxy hne hz
     refine ⟨hlt hxy hne, fun Y h₁ h₂ ↦ ?_⟩
     obtain ⟨z, rfl⟩ := hgen Y
@@ -58,11 +59,11 @@ theorem not_isCatenarySpace_of_specializes {a b c p q : X} (hab : a ⤳ b) (hbc 
     rcases hz z hzx hyz with rfl | rfl
     · exact (lt_irrefl _ h₂)
     · exact (lt_irrefl _ h₁)
-  set Yc := closureSingleton c
-  set Ya := closureSingleton a
+  set Yc := IrreducibleCloseds.closureSingleton c
+  set Ya := IrreducibleCloseds.closureSingleton a
   -- The maximal chain of length two.
   let p₂ : LTSeries (IrreducibleCloseds X) :=
-    ⟨2, ![Yc, closureSingleton b, Ya], fun i ↦ by
+    ⟨2, ![Yc, IrreducibleCloseds.closureSingleton b, Ya], fun i ↦ by
       fin_cases i
       · exact hlt hbc hbc'
       · exact hlt hab hab'⟩
@@ -73,7 +74,7 @@ theorem not_isCatenarySpace_of_specializes {a b c p q : X} (hab : a ⤳ b) (hbc 
     · exact hcov hab hab' hcov₁
   -- The chain of length three.
   let p₃ : LTSeries (IrreducibleCloseds X) :=
-    ⟨3, ![Yc, closureSingleton q, closureSingleton p, Ya], fun i ↦ by
+    ⟨3, ![Yc, IrreducibleCloseds.closureSingleton q, IrreducibleCloseds.closureSingleton p, Ya], fun i ↦ by
       fin_cases i
       · exact hlt hqc hqc'
       · exact hlt hpq hpq'
@@ -90,3 +91,4 @@ theorem not_isCatenarySpace_of_specializes {a b c p q : X} (hab : a ⤳ b) (hbc 
 end TopologicalSpace
 
 end
+end Stacks

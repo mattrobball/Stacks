@@ -43,13 +43,15 @@ groups, and surjectivity is sectionwise by the properness just described.
 * [Stacks Project, Tag 0F73](https://stacks.math.columbia.edu/tag/0F73)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section ProperSupport
 
@@ -58,22 +60,22 @@ variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
 
 /-- Over a proper morphism every section of the direct image has proper support: its support
 is a closed subscheme of `X ×_Y V`, and the projection `X ×_Y V ⟶ V` is proper. -/
-public theorem properSupportSections_of_isProper [IsProper (B.inclusion.map f)]
+public theorem properSupportSections_of_isProper [AlgebraicGeometry.IsProper (B.inclusion.map f)]
     (V : SmallEtale B Y.obj Y.property)
     (s : F.obj.obj (op ((smallEtaleBaseChange B f).obj V))) :
     properSupportSections B f F V s := by
   have := hasPullbacks_bigEtaleSite B
   have := preservesPullbacks_bigEtaleSiteInclusion B
-  change IsProper ((Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫
+  change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫
     B.inclusion.map (pullback.fst V.obj.hom f))
-  exact MorphismProperty.comp_mem (W := @IsProper) _ _ inferInstance
+  exact MorphismProperty.comp_mem (W := @AlgebraicGeometry.IsProper) _ _ inferInstance
     (MorphismProperty.of_isPullback
       ((IsPullback.of_hasPullback V.obj.hom f).flip.map B.inclusion) inferInstance)
 
 /-- **Stacks 0F51.** For a proper morphism, the canonical inclusion of the proper-support
 direct image `f_! F` into the ordinary direct image `f_* F` is an isomorphism. -/
 @[stacks 0F51]
-public theorem fShriekSubsheaf_arrow_isIso [IsProper (B.inclusion.map f)] :
+public theorem fShriekSubsheaf_arrow_isIso [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
     IsIso ((fShriekSubsheaf B f F).val.arrow) := by
   set g := (fShriekSubsheaf B f F).val.arrow
   have hlocsurj : Sheaf.IsLocallySurjective g := by
@@ -92,7 +94,7 @@ end ProperSupport
 
 section CompactSupport
 
-variable (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
   (B : BigEtaleSite.{u}) (hX : B.Contains X)
   (F : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{v})
 
@@ -103,7 +105,7 @@ public theorem compactlySupportedSections_eq_top_of_isProper :
     compactlySupportedSections k X f B hX F = ⊤ := by
   ext s
   simp only [AddSubgroup.mem_top, mem_compactlySupportedSections, iff_true]
-  change IsProper ((Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ f)
+  change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫ f)
   infer_instance
 
 end CompactSupport
@@ -111,3 +113,4 @@ end CompactSupport
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

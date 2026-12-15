@@ -37,7 +37,7 @@ Cartier divisor; in particular `q` need not be flat.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk)
 
 universe u

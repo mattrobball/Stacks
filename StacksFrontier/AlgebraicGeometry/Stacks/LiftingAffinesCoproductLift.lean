@@ -19,13 +19,15 @@ morphism.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An étale covering stays one after precomposing its members with isomorphisms. -/
 theorem Space.IsEtaleCovering.iso_comp {K : Type u} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -47,8 +49,9 @@ theorem Space.IsEtaleCovering.iso_comp {K : Type u} {F : (BigFppfOver B S hS)ᵒ
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} {ι : 𝒳 ⟶ 𝒳'} {hι : IsThickening ι}
   {W : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳}
@@ -58,7 +61,7 @@ namespace EtaleSmoothLift
 
 /-- Sections of a presheaf isomorphic to a summand of a coproduct cofan are separated by the leg. -/
 private theorem eq_of_comp_cofan_eq {L : Type u} {F : L → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (n : L → BigFppfOver B S hS) (i : ∀ l, yoneda.obj (n l) ≅ F l) {V' : BigFppfOver B S hS}
+    (n : L → BigFppfOver B S hS) (i : ∀ l, CategoryTheory.yoneda.obj (n l) ≅ F l) {V' : BigFppfOver B S hS}
     (c : ∀ l, n l ⟶ V') (hV : IsColimit (Cofan.mk V' c)) (k : L) {V : BigFppfOver B S hS}
     {a a' : (F k).obj (Opposite.op V)} (h : (i k).inv.app _ a ≫ c k = (i k).inv.app _ a' ≫ c k) :
     a = a' := by
@@ -67,8 +70,8 @@ private theorem eq_of_comp_cofan_eq {L : Type u} {F : L → (BigFppfOver B S hS)
 
 /-- **Smooth lifts glue over a disjoint union.** -/
 theorem exists_sigma_lift {L : Type u} (ξ : L → EtaleSmoothLift B S hS ι hι W x hx)
-    (nN nA : L → BigFppfOver B S hS) (iN : ∀ l, yoneda.obj (nN l) ≅ (ξ l).base.obj.left.obj)
-    (iA : ∀ l, yoneda.obj (nA l) ≅ (ξ l).ambient.obj) {VN VA : BigFppfOver B S hS}
+    (nN nA : L → BigFppfOver B S hS) (iN : ∀ l, CategoryTheory.yoneda.obj (nN l) ≅ (ξ l).base.obj.left.obj)
+    (iA : ∀ l, CategoryTheory.yoneda.obj (nA l) ≅ (ξ l).ambient.obj) {VN VA : BigFppfOver B S hS}
     (cN : ∀ l, nN l ⟶ VN) (cA : ∀ l, nA l ⟶ VA) (hVN : IsColimit (Cofan.mk VN cN))
     (hVA : IsColimit (Cofan.mk VA cA)) :
     ∃ (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber
@@ -79,30 +82,30 @@ theorem exists_sigma_lift {L : Type u} (ξ : L → EtaleSmoothLift B S hS ι hι
   let X := Space.SpacesEtale.sigmaRep (fun l => (ξ l).base) nN iN cN hVN
   let ιX := Space.SpacesEtale.sigmaRepι (fun l => (ξ l).base) nN iN cN hVN
   let Y := schemeSpace VA
-  let e : ∀ l, (ξ l).ambient ⟶ Y := fun l => ObjectProperty.homMk ((iA l).inv ≫ yoneda.map (cA l))
+  let e : ∀ l, (ξ l).ambient ⟶ Y := fun l => ObjectProperty.homMk ((iA l).inv ≫ CategoryTheory.yoneda.map (cA l))
   let il : ∀ l, nN l ⟶ nA l := fun l =>
-    yoneda.preimage ((iN l).hom ≫ (ξ l).inclusion.hom ≫ (iA l).inv)
-  have hil : ∀ l, yoneda.map (il l) = (iN l).hom ≫ (ξ l).inclusion.hom ≫ (iA l).inv :=
-    fun l => yoneda.map_preimage _
+    CategoryTheory.yoneda.preimage ((iN l).hom ≫ (ξ l).inclusion.hom ≫ (iA l).inv)
+  have hil : ∀ l, CategoryTheory.yoneda.map (il l) = (iN l).hom ≫ (ξ l).inclusion.hom ≫ (iA l).inv :=
+    fun l => CategoryTheory.yoneda.map_preimage _
   let incV : VN ⟶ VA := Cofan.IsColimit.desc hVN (fun l => il l ≫ cA l)
   have hinc : ∀ l, cN l ≫ incV = il l ≫ cA l := fun l => Cofan.IsColimit.fac hVN _ l
   let incl : X.obj.left ⟶ Y := schemeSpaceMap incV
   have hincl : ∀ l, (ξ l).inclusion ≫ e l = (ιX l).hom.left ≫ incl := by
     intro l
     refine ObjectProperty.hom_ext _ ?_
-    change (ξ l).inclusion.hom ≫ (iA l).inv ≫ yoneda.map (cA l) =
-      ((iN l).inv ≫ yoneda.map (cN l)) ≫ yoneda.map incV
+    change (ξ l).inclusion.hom ≫ (iA l).inv ≫ CategoryTheory.yoneda.map (cA l) =
+      ((iN l).inv ≫ CategoryTheory.yoneda.map (cN l)) ≫ CategoryTheory.yoneda.map incV
     rw [Category.assoc, ← Functor.map_comp, hinc, Functor.map_comp, hil]
     simp
   have hpb : ∀ l, IsPullback (ξ l).inclusion (ιX l).hom.left (e l) incl := by
     intro l
-    have h := (BigFppfOver.isPullback_cofan_desc hVN hVA il incV hinc l).map yoneda
+    have h := (BigFppfOver.isPullback_cofan_desc hVN hVA il incV hinc l).map CategoryTheory.yoneda
     refine Space.isPullback_of_isPullback_hom B S hS ?_
     refine h.of_iso (iN l) (iA l) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_
     · rw [hil]; simp
-    · change yoneda.map (cN l) ≫ 𝟙 _ = (iN l).hom ≫ ((iN l).inv ≫ yoneda.map (cN l))
+    · change CategoryTheory.yoneda.map (cN l) ≫ 𝟙 _ = (iN l).hom ≫ ((iN l).inv ≫ CategoryTheory.yoneda.map (cN l))
       simp
-    · change yoneda.map (cA l) ≫ 𝟙 _ = (iA l).hom ≫ ((iA l).inv ≫ yoneda.map (cA l))
+    · change CategoryTheory.yoneda.map (cA l) ≫ 𝟙 _ = (iA l).hom ≫ ((iA l).inv ≫ CategoryTheory.yoneda.map (cA l))
       simp
     · simp; rfl
   have he : Space.IsEtaleCovering B S hS (fun l => (ξ l).ambient.obj) (fun l => (e l).hom) :=
@@ -183,3 +186,4 @@ theorem exists_sigma_lift {L : Type u} (ξ : L → EtaleSmoothLift B S hS ι hι
 end EtaleSmoothLift
 
 end AlgebraicGeometry.Stack
+end Stacks

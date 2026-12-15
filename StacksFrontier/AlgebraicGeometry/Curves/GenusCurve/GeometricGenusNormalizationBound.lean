@@ -50,20 +50,22 @@ morphisms are likewise the same, their differing finiteness hypotheses being pro
 * [Stacks Project, Tag 0CE5](https://stacks.math.columbia.edu/tag/0CE5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The genus of a proper scheme over a field is unchanged by precomposition with an
 isomorphism: the isomorphism is a base change along the identity of the ground field. -/
-public theorem genus_comp_iso_eq (k : Type u) [Field k] {A B : Scheme.{u}}
-    (p : B ⟶ Spec (.of k)) [IsProper p] (e : A ≅ B) : genus (e.hom ≫ p) = genus p := by
+public theorem genus_comp_iso_eq (k : Type u) [Field k] {A B : AlgebraicGeometry.Scheme.{u}}
+    (p : B ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (e : A ≅ B) : genus (e.hom ≫ p) = genus p := by
   refine genus_baseChange k k e.hom (e.hom ≫ p) p ?_
-  rw [show Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) by simp]
+  rw [show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) by simp]
   exact IsPullback.of_horiz_isIso ⟨by simp⟩
 
 /-- **The genus of the normalization is the sum over the irreducible components.**  By [Stacks,
@@ -71,21 +73,21 @@ Tag 0CDV] the normalization of a scheme locally of finite type over a field is t
 of the normalizations of its reduced irreducible components, and the genus is additive over a
 disjoint union. -/
 public theorem genus_normalizationOverField_eq_sum_components (K : Type u) [Field K]
-    {Z : Scheme.{u}} (q : Z ⟶ Spec (.of K)) [IsProper q]
+    {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q]
     [Fintype (irreducibleComponents Z)] :
     genus (normalizationOverField K q ≫ q) =
       ∑ W : irreducibleComponents Z,
         genus (normalizationOverField K ((irreducibleComponentIdeal W).subschemeι ≫ q) ≫
           ((irreducibleComponentIdeal W).subschemeι ≫ q)) := by
   classical
-  have hprop : IsProper (normalizationOverField K q ≫ q) :=
+  have hprop : AlgebraicGeometry.IsProper (normalizationOverField K q ≫ q) :=
     isProper_normalizationOverField_comp K q
-  obtain ⟨e, he⟩ := Z.exists_iso_normalizationScheme_sigma_reducedComponent
-    (finite_irreducibleComponents_of_locallyOfFiniteType K q)
+  obtain ⟨e, he⟩ := (AlgebraicGeometry.Scheme.exists_iso_normalizationScheme_sigma_reducedComponent Z
+    (finite_irreducibleComponents_of_locallyOfFiniteType K q))
   rw [← genus_comp_iso_eq K (normalizationOverField K q ≫ q) e, ← Category.assoc, he]
-  have hprop' : IsProper ((Sigma.desc fun W : irreducibleComponents Z ↦
-      (Z.reducedComponent W).normalization (Z.finite_irreducibleComponents_reducedComponent W) ≫
-        Z.reducedComponentι W) ≫ q) := by
+  have hprop' : AlgebraicGeometry.IsProper ((Limits.Sigma.desc fun W : irreducibleComponents Z ↦
+      (AlgebraicGeometry.Scheme.normalization ((AlgebraicGeometry.Scheme.reducedComponent Z W)) ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reducedComponent Z W))) ≫
+        (AlgebraicGeometry.Scheme.reducedComponentι Z W)) ≫ q) := by
     rw [← he, Category.assoc]
     infer_instance
   rw [genus_sigma]
@@ -96,15 +98,15 @@ public theorem genus_normalizationOverField_eq_sum_components (K : Type u) [Fiel
 algebraically closed field and let `Z` be a proper scheme of dimension at most one over `K`.
 Then `g_geom(Z/K) ≤ g(Z^ν)`. -/
 public theorem geometricGenus_le_genus_normalizationOverField (K : Type u) [Field K]
-    [IsAlgClosed K] {Z : Scheme.{u}} (q : Z ⟶ Spec (.of K)) [IsProper q]
+    [IsAlgClosed K] {Z : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.IsProper q]
     (hdim : topologicalKrullDim (Z : Type u) ≤ 1) :
     geometricGenus K q ≤ genus (normalizationOverField K q ≫ q) := by
   classical
-  have : IsNoetherian Z :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian q
-      toCompactSpace := QuasiCompact.compactSpace_of_compactSpace q }
+  have : AlgebraicGeometry.IsNoetherian Z :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian q
+      toCompactSpace := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace q }
   have : Finite (irreducibleComponents Z) :=
-    (finite_irreducibleComponents_of_isNoetherian (X := Z)).to_subtype
+    (AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian (X := Z)).to_subtype
   let : Fintype (irreducibleComponents Z) := Fintype.ofFinite _
   rw [geometricGenus_eq_sum_all_components q, genus_normalizationOverField_eq_sum_components K q]
   refine Finset.sum_le_sum fun W _ ↦ ?_
@@ -123,3 +125,4 @@ public theorem geometricGenus_le_genus_normalizationOverField (K : Type u) [Fiel
 end AlgebraicGeometry
 
 end
+end Stacks

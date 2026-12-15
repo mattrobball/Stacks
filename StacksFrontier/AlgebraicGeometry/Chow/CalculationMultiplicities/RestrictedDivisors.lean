@@ -41,6 +41,7 @@ Noetherian hypotheses. Localization at a point `q` is represented by
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 open scoped BigOperators
 
@@ -174,3 +175,4 @@ public theorem length_quotient_span_sup_eq_sum_minimalPrimes
   simpa only [minimal_support_iff, Ideal.annihilator_quotient] using h
 
 end AlgebraicGeometry
+end Stacks

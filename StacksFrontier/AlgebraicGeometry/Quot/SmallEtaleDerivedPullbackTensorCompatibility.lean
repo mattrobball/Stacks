@@ -39,9 +39,10 @@ the datum compatible with the derived tensor products in the sense of
 * [Stacks Project, Tag 08JY](https://stacks.math.columbia.edu/tag/08JY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.PullbackData
 
@@ -75,7 +76,7 @@ theorem tensorComp_of_whiskerLeft_comp_hom {CZ CY CX : Type*} [Category CZ] [Cat
   have hpq : (Functor.uncurry.obj TX).map p ≫ (Functor.uncurry.obj TX).map q = 𝟙 _ := by
     rw [← Functor.map_comp]
     exact (congrArg (Functor.uncurry.obj TX).map
-      (Prod.ext (C.hom_inv_id_app M) (C.hom_inv_id_app N))).trans (Functor.map_id _ _)
+      (Prod.ext (C.hom_inv_id_app M) (C.hom_inv_id_app N))).trans (CategoryTheory.Functor.map_id _ _)
   change αc.hom.app (M, N) ≫ (Functor.uncurry.obj TX).map q =
     C.inv.app ((TZ.obj M).obj N) ≫ Lf.map (αg.hom.app (M, N)) ≫ αf.hom.app (Lg.obj M, Lg.obj N)
   rw [← cancel_epi (C.hom.app ((TZ.obj M).obj N)), Iso.hom_inv_id_app_assoc, reassoc_of% e,
@@ -96,10 +97,11 @@ theorem tensorComparison_naturality_left {C D : Type*} [Category C] [Category D]
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The derived pullbacks of algebraic spaces are compatible with the derived tensor
 products**: the isomorphisms `Lf^*(K ⊗^L L) ≅ Lf^*K ⊗^L Lf^*L` of Stacks 07A4, natural in `K`
@@ -107,13 +109,13 @@ and compatible with the composition comparison of
 `AlgebraicGeometry.Space.toposDerivedPullbackData`, which is the inverse of the comparison of
 Stacks 0D6D. -/
 def smallEtaleDerivedTensorCompatibility :
-    PullbackData.TensorCompatibility (toposDerivedPullbackData B S hS)
+    CategoryTheory.PullbackData.TensorCompatibility (toposDerivedPullbackData B S hS)
       (fun X => smallEtaleDerivedTensor B S hS X) where
   μ := fun f M N => (smallEtaleDerivedPullbackTensorIso f).app (M, N)
   μ_naturality := fun {_ _} f {_ _} u N =>
-    PullbackData.tensorComparison_naturality_left _ _ (smallEtaleDerivedPullbackTensorIso f) u N
+    CategoryTheory.PullbackData.tensorComparison_naturality_left _ _ (smallEtaleDerivedPullbackTensorIso f) u N
   μ_comp := fun f g M N =>
-    PullbackData.tensorComp_of_whiskerLeft_comp_hom _ _ _
+    CategoryTheory.PullbackData.tensorComp_of_whiskerLeft_comp_hom _ _ _
       (smallEtaleDerivedModulePullbackCompIso B S hS f g)
       ((toposDerivedPullbackData B S hS).compIso f g)
       (toposDerivedPullbackData_compIso_eq_smallEtaleDerivedModulePullbackCompIso_symm B S hS f g)
@@ -132,3 +134,4 @@ theorem smallEtaleDerivedTensorCompatibility_μ {X Y : AlgebraicSpaces B S hS} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

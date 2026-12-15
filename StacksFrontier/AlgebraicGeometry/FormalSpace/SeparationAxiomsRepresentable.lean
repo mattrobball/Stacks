@@ -85,15 +85,17 @@ the reduction exists by Stacks 0AIN.
 * [Stacks Project, Tag 0AJ7](https://stacks.math.columbia.edu/tag/0AJ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Fibre products of sheaves and of presheaves -/
 
@@ -145,12 +147,12 @@ among fppf sheaves and among presheaves. -/
 private theorem forall_isPullback_fppfYoneda_iff {X : FppfSheaf B S hS}
     (T : ∀ {U V P : BigFppfOver B S hS}, (P ⟶ U) → (P ⟶ V) → Prop) :
     (∀ U V P (f : (fppfYoneda B S hS).obj U ⟶ X) g (p : P ⟶ U) (q : P ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
         IsPullback ((fppfYoneda B S hS).map p) ((fppfYoneda B S hS).map q) f g → T p q) ↔
       ∀ U V Q (a : (uliftYoneda.{u + 1}).obj U ⟶ X.obj) b (p : Q ⟶ U) (q : Q ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
         IsPullback ((uliftYoneda.{u + 1}).map p) ((uliftYoneda.{u + 1}).map q) a b → T p q :=
   ⟨fun h U V Q a b p q hU hV sq ↦
       h U V Q _ _ p q hU hV (isPullback_fppfYoneda_map_preimage B S hS a b p q sq),
@@ -165,7 +167,7 @@ through the universe-lifted Yoneda embedding; the two readings agree by
 `AlgebraicGeometry.FormalSpace.isPullback_fppfYoneda_map_iff`. -/
 theorem isQuasiSeparated_iff_hasQuasiCompactIntersectionsULift (X : FppfSheaf B S hS) :
     IsQuasiSeparated B S hS X ↔
-      HasQuasiCompactIntersectionsULift B S hS (fun Z : Scheme.{u} ↦ IsAffine Z) X.obj :=
+      HasQuasiCompactIntersectionsULift B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X.obj :=
   forall_isPullback_fppfYoneda_iff B S hS _
 
 /-- **The separatedness condition of `AffineFibreProduct` is clause (2) of Stacks 0AJ6 read on
@@ -193,7 +195,7 @@ clause (3) is this with `P` affineness of it, in the source's own reading, in wh
 `AlgebraicGeometry.FormalSpace.HasQuasiCompactIntersectionsULift` is the weaker form which
 quantifies over the representing objects instead; the two agree on a formal algebraic space,
 by `AlgebraicGeometry.FormalSpace.hasRepresentableQuasiCompactIntersectionsULift_iff`. -/
-abbrev HasRepresentableQuasiCompactIntersectionsULift (P : Scheme.{u} → Prop)
+abbrev HasRepresentableQuasiCompactIntersectionsULift (P : AlgebraicGeometry.Scheme.{u} → Prop)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) : Prop :=
   ∀ (U V : BigFppfOver B S hS)
     (a : (uliftYoneda.{u + 1}).obj U ⟶ X) (b : (uliftYoneda.{u + 1}).obj V ⟶ X),
@@ -208,21 +210,21 @@ representing objects.** Two objects of the site representing one fibre product a
 the universe-lifted Yoneda embedding being fully faithful, and quasi-compactness passes along an
 isomorphism of schemes. -/
 theorem hasQuasiCompactIntersectionsULift_of_hasRepresentableQuasiCompactIntersectionsULift
-    (P : Scheme.{u} → Prop) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
+    (P : AlgebraicGeometry.Scheme.{u} → Prop) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)}
     (h : HasRepresentableQuasiCompactIntersectionsULift B S hS P X) :
     HasQuasiCompactIntersectionsULift B S hS P X := by
   intro U V Q a b p q hU hV sq
   obtain ⟨Q', p', q', sq', hQ'⟩ := h U V a b hU hV
   let ff : (uliftYoneda.{u + 1} (C := BigFppfOver B S hS)).FullyFaithful :=
     ULiftYoneda.fullyFaithful _
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     ((BigFppfOver.toScheme B S hS).mapIso (ff.preimageIso (sq.isoIsPullback _ _ sq'))).hom
 
 /-- **The two forms of the intersection condition of Stacks 0AJ5 agree on a formal algebraic
 space.** The stronger form implies the weaker one always; the converse needs a representing
 object for the fibre product of two scheme-valued points, which is the representability
 assertion of Stacks 0AIP for an arbitrary formal algebraic space. -/
-theorem hasRepresentableQuasiCompactIntersectionsULift_iff (P : Scheme.{u} → Prop)
+theorem hasRepresentableQuasiCompactIntersectionsULift_iff (P : AlgebraicGeometry.Scheme.{u} → Prop)
     {X : FppfSheaf B S hS} (hX : IsFormalAlgebraicSpace B S hS X) :
     HasRepresentableQuasiCompactIntersectionsULift B S hS P X.obj ↔
       HasQuasiCompactIntersectionsULift B S hS P X.obj := by
@@ -234,7 +236,7 @@ theorem hasRepresentableQuasiCompactIntersectionsULift_iff (P : Scheme.{u} → P
     exists_isPullback_locallyOfFiniteType_of_isFormalAlgebraicSpace B S hS hX U V a b
   exact ⟨Q, p, q, sq, h U V Q a b p q hU hV sq⟩
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0AJ5, with clauses (2) and (3) asserting representability.** Let `X` be a formal
 algebraic space over `S` and let `i : X_red ⟶ X` be a reduction of `X`, presented by a presheaf
@@ -260,9 +262,9 @@ theorem isAbsolutelyQuasiSeparated_reduction_tfae_representable
     List.TFAE
       [ Space.IsAbsolutelyQuasiSeparated B S hS hZ Xred,
         HasRepresentableQuasiCompactIntersectionsULift B S hS
-          (fun Z : Scheme.{u} ↦ CompactSpace (Z : Type u)) X.obj,
+          (fun Z : AlgebraicGeometry.Scheme.{u} ↦ CompactSpace (Z : Type u)) X.obj,
         HasRepresentableQuasiCompactIntersectionsULift B S hS
-          (fun Z : Scheme.{u} ↦ IsAffine Z) X.obj ] := by
+          (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X.obj ] := by
   rw [hasRepresentableQuasiCompactIntersectionsULift_iff B S hS _ hX,
     hasRepresentableQuasiCompactIntersectionsULift_iff B S hS _ hX]
   exact isAbsolutelyQuasiSeparated_reduction_tfae B S hS hZ hX hi e
@@ -289,7 +291,7 @@ a scheme; equivalent to every condition of Stacks 0AJ5 by \
 isQuasiSeparatedFormalAlgebraicSpace_tfae"]
 def IsQuasiSeparatedFormalAlgebraicSpace (X : FppfSheaf B S hS) : Prop :=
   IsFormalAlgebraicSpace B S hS X ∧
-    HasRepresentableQuasiCompactIntersectionsULift B S hS (fun Z : Scheme.{u} ↦ IsAffine Z) X.obj
+    HasRepresentableQuasiCompactIntersectionsULift B S hS (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X.obj
 
 /-- **Stacks 0AJ7, clause (2): separated formal algebraic spaces.** A formal algebraic space
 `X` over `S` is *separated* when the equivalent conditions of Stacks 0AJ6 hold. The condition
@@ -362,9 +364,9 @@ theorem isQuasiSeparatedFormalAlgebraicSpace_tfae
       [ IsQuasiSeparatedFormalAlgebraicSpace B S hS X,
         Space.IsAbsolutelyQuasiSeparated B S hS hZ Xred,
         HasRepresentableQuasiCompactIntersectionsULift B S hS
-          (fun Z : Scheme.{u} ↦ CompactSpace (Z : Type u)) X.obj,
+          (fun Z : AlgebraicGeometry.Scheme.{u} ↦ CompactSpace (Z : Type u)) X.obj,
         HasRepresentableQuasiCompactIntersectionsULift B S hS
-          (fun Z : Scheme.{u} ↦ IsAffine Z) X.obj ] := by
+          (fun Z : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsAffine Z) X.obj ] := by
   have h := isAbsolutelyQuasiSeparated_reduction_tfae_representable B S hS hZ hX hi e
   tfae_have 1 ↔ 4 := and_iff_right hX
   tfae_have 2 ↔ 3 := h.out 1 2
@@ -418,3 +420,4 @@ theorem IsAffineFormalAlgebraicSpace.isQuasiSeparatedFormalAlgebraicSpace
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

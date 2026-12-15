@@ -100,13 +100,15 @@ canonical rule in particular.
 * [Stacks Project, Tag 0ERA](https://stacks.math.columbia.edu/tag/0ERA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -338,3 +340,4 @@ theorem gysinCycleMapFactorsThroughRationalEquivalenceCanonical_of_pushforwardDi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

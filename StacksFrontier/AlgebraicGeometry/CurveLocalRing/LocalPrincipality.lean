@@ -37,17 +37,20 @@ locally the divisor of a function.
   sequence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Order TopologicalSpace
+open _root_.CategoryTheory Order _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **A local parameter at a codimension-one point whose local ring is a discrete valuation ring:**
 there is a nonzero rational function whose order of vanishing at the point is `1`. -/
@@ -62,7 +65,7 @@ theorem exists_ord_eq_one_of_isDiscreteValuationRing {x : X} (hco : coheight x =
   have : Nonempty V := ⟨⟨x, hxV⟩⟩
   refine ⟨X.germToFunctionField V t, fun h => hne ?_, Stacks.Chow.ord_eq_ringOrd_germ hco hxV t
     hne (n := 1) (by rw [Ring.ord_of_irreducible hirr]; rfl)⟩
-  exact Scheme.germToFunctionField_injective X V (by simpa using h)
+  exact AlgebraicGeometry.Scheme.germToFunctionField_injective X V (by simpa using h)
 
 /-- The order of vanishing of the `n`-th power of a function of order `1` is `n`. -/
 private theorem ordAddMonoidHom_zsmul_mk0 {x : X} {g : X.functionField} (hg0 : g ≠ 0)
@@ -99,8 +102,8 @@ end Scheme
 
 namespace IsCurve
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f]
-  [IsLocallyNoetherian X]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.Smooth f]
+  [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **A local parameter at a closed point of a smooth curve:** there is a nonzero rational function
 on a curve smooth over a field whose order of vanishing at a given closed point is `1`. -/
@@ -134,8 +137,8 @@ theorem exists_ord_eq_and_forall_ord_eq_zero {x : X} (hx : IsClosed ({x} : Set X
     (hxg : x ≠ genericPoint X) (n : ℤ) :
     ∃ (U : X.Opens) (g : X.functionField), x ∈ U ∧ g ≠ 0 ∧ X.ord g x = n ∧
       ∀ y ∈ U, y ≠ x → X.ord g y = 0 := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : IsNoetherian X := IsNoetherian.mk
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.IsNoetherian.mk
   exact Scheme.exists_ord_eq_and_forall_ord_eq_zero_of_isDiscreteValuationRing
     (coheight_eq_one f hxg) (isDiscreteValuationRing_stalk_of_isClosed k f hx) n
 
@@ -144,3 +147,4 @@ end IsCurve
 end AlgebraicGeometry
 
 end
+end Stacks

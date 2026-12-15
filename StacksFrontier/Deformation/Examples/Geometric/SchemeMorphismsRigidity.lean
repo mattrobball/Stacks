@@ -48,9 +48,10 @@ The source and target components of a deformation of `f` are read as deformation
 * [Stacks Project, Tag 0DY9](https://stacks.math.columbia.edu/tag/0DY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -132,3 +133,4 @@ theorem infinitesimalAutomorphisms_schemeMorphismDeformation_eq_bot
 end Deformation.Examples
 
 end
+end Stacks

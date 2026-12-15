@@ -51,9 +51,10 @@ property. Source locality is expressed with the corresponding precoverage.
 * [Stacks Project, Tag 06M2](https://stacks.math.columbia.edu/tag/06M2)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -86,9 +87,9 @@ attribute [local implicit_reducible] Functor.toPseudofunctor'
   Bicategory.InducedBicategory Bicategory.InducedBicategory.categoryStruct
   Bicategory.InducedBicategory.bicategory
   BasedCategory.ofFunctor BasedCategory.instCategory BasedCategory.bicategory
-  TwoFibreProductOver.structureFunctor TwoFibreProductOver.fst TwoFibreProductOver.snd
+  CategoryTheory.TwoFibreProductOver.structureFunctor CategoryTheory.TwoFibreProductOver.fst CategoryTheory.TwoFibreProductOver.snd
   Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.Fiber.mapOfComp Functor.Fiber.inducedFunctor
+  CategoryTheory.Functor.Fiber.mapOfComp Functor.Fiber.inducedFunctor
   CategoryTheory.instCategoryObj
 
 universe u₁ v₁ u₂
@@ -98,13 +99,13 @@ that is, `CategoryTheory.PresheafOfCategories.elementsFiberEquiv` applied to the
 with an identification of its base. -/
 private def elementValue {C : Type u₁} [Category.{v₁} C]
     {F : Cᵒᵖ ⥤ Type u₂} {U : C}
-    (x : (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (x : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (hx : x.base = U) : F.obj (op U) :=
-  PresheafOfCategories.elementsFiberEquiv F U ⟨x, hx⟩
+  CategoryTheory.PresheafOfCategories.elementsFiberEquiv F U ⟨x, hx⟩
 
 private lemma elementValue_congr {C : Type*} [Category C]
     {F : Cᵒᵖ ⥤ Type*} {U : C}
-    {x y : (presheafOfCategories (F ⋙ typeToCat)).obj}
+    {x y : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj}
     (hx : x.base = U) (hy : y.base = U) (h : x = y) :
     elementValue x hx = elementValue y hy := by
   subst y
@@ -112,60 +113,60 @@ private lemma elementValue_congr {C : Type*} [Category C]
 
 private lemma elementValue_map {C : Type u₁} [Category.{v₁} C]
     {F : Cᵒᵖ ⥤ Type u₂} {U V : C}
-    {x y : (presheafOfCategories (F ⋙ typeToCat)).obj}
+    {x y : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj}
     (hx : x.base = U) (hy : y.base = V) (k : U ⟶ V) (m : x ⟶ y)
-    (hm : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift k m) :
+    (hm : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift k m) :
     elementValue x hx = F.map k.op (elementValue y hy) :=
-  PresheafOfCategories.elementsFiberEquiv_map_of_isHomLift F k ⟨y, hy⟩ ⟨x, hx⟩ m hm
+  CategoryTheory.PresheafOfCategories.elementsFiberEquiv_map_of_isHomLift F k ⟨y, hy⟩ ⟨x, hx⟩ m hm
 
 private def presheafMapOfFunctor {C : Type u₁} [Category.{v₁} C]
     {F G : Cᵒᵖ ⥤ Type u₂}
-    (H : (presheafOfCategories (F ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hH : H ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p) : F ⟶ G where
+    (H : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hH : H ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) : F ⟶ G where
   app U := ↾fun x => elementValue (H.obj ⟨U.unop, Discrete.mk x⟩)
     (Functor.congr_obj hH _)
   naturality {U V} k := by
     ext x
     let m : (⟨V.unop, Discrete.mk (F.map k x)⟩ :
-        (presheafOfCategories (F ⋙ typeToCat)).obj) ⟶
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) ⟶
       ⟨U.unop, Discrete.mk x⟩ := ⟨k.unop, 𝟙 _⟩
-    have : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift k.unop m :=
-      IsHomLift.map (presheafOfCategories (F ⋙ typeToCat)).p m
+    have : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift k.unop m :=
+      IsHomLift.map (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p m
     exact elementValue_map (Functor.congr_obj hH ⟨V.unop, Discrete.mk (F.map k x)⟩)
       (Functor.congr_obj hH ⟨U.unop, Discrete.mk x⟩) k.unop (H.map m)
-      (Functor.isHomLift_map_of_comp_eq hH k.unop m)
+      (CategoryTheory.Functor.isHomLift_map_of_comp_eq hH k.unop m)
 
 
 private def presheafMapOfFunctorOver
     {C : Type u₁} [Category.{v₁} C] {D : Type*} [Category D]
     (K : C ⥤ D) {F : Cᵒᵖ ⥤ Type u₂} {G : Dᵒᵖ ⥤ Type u₂}
-    (H : (presheafOfCategories (F ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hH : H ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p ⋙ K) : F ⟶ K.op ⋙ G where
+    (H : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hH : H ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ K) : F ⟶ K.op ⋙ G where
   app U := ↾fun x => elementValue (F := G) (H.obj ⟨U.unop, Discrete.mk x⟩)
     (Functor.congr_obj hH _)
   naturality {U V} k := by
     ext x
     let m : (⟨V.unop, Discrete.mk (F.map k x)⟩ :
-        (presheafOfCategories (F ⋙ typeToCat)).obj) ⟶
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) ⟶
       ⟨U.unop, Discrete.mk x⟩ := ⟨k.unop, 𝟙 _⟩
-    have : ((presheafOfCategories (F ⋙ typeToCat)).p ⋙ K).IsHomLift
+    have : ((CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ K).IsHomLift
         (K.map k.unop) m :=
-      IsHomLift.map ((presheafOfCategories (F ⋙ typeToCat)).p ⋙ K) m
+      IsHomLift.map ((CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p ⋙ K) m
     exact elementValue_map (Functor.congr_obj hH ⟨V.unop, Discrete.mk (F.map k x)⟩)
       (Functor.congr_obj hH ⟨U.unop, Discrete.mk x⟩) (K.map k.unop) (H.map m)
-      (Functor.isHomLift_map_of_comp_eq hH (K.map k.unop) m)
+      (CategoryTheory.Functor.isHomLift_map_of_comp_eq hH (K.map k.unop) m)
 
 private lemma presheafMapOfFunctor_app {C : Type u₁} [Category.{v₁} C]
     {F G : Cᵒᵖ ⥤ Type u₂}
-    (H : (presheafOfCategories (F ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hH : H ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (x : (presheafOfCategories (F ⋙ typeToCat)).obj) :
+    (H : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hH : H ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (x : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) :
     (presheafMapOfFunctor H hH).app (op x.base) x.fiber.as =
       elementValue (H.obj x) (Functor.congr_obj hH x) := by
   cases x
@@ -173,11 +174,11 @@ private lemma presheafMapOfFunctor_app {C : Type u₁} [Category.{v₁} C]
 
 private lemma presheafMapOfFunctor_app_elementValue
     {C : Type u₁} [Category.{v₁} C] {F G : Cᵒᵖ ⥤ Type u₂}
-    (H : (presheafOfCategories (F ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hH : H ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    {U : C} (x : (presheafOfCategories (F ⋙ typeToCat)).obj) (hx : x.base = U) :
+    (H : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hH : H ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    {U : C} (x : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj) (hx : x.base = U) :
     (presheafMapOfFunctor H hH).app (op U) (elementValue x hx) =
       elementValue (H.obj x) ((Functor.congr_obj hH x).trans hx) := by
   subst U
@@ -185,26 +186,26 @@ private lemma presheafMapOfFunctor_app_elementValue
 
 private lemma elementValue_eq_of_vertical {C : Type u₁} [Category.{v₁} C]
     {F : Cᵒᵖ ⥤ Type u₂} {U : C}
-    {x y : (presheafOfCategories (F ⋙ typeToCat)).obj}
+    {x y : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj}
     (hx : x.base = U) (hy : y.base = U) (m : x ⟶ y)
-    [hm : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift (𝟙 U) m] :
+    [hm : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift (𝟙 U) m] :
     elementValue x hx = elementValue y hy := by
   simpa using elementValue_map hx hy (𝟙 U) m hm
 
 private lemma presheafMapOfFunctor_eq_of_vertical {C : Type u₁} [Category.{v₁} C]
     {F G : Cᵒᵖ ⥤ Type u₂}
-    (H K : (presheafOfCategories (F ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hH : H ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (hK : K ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+    (H K : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hH : H ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (hK : K ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (α : H ⟶ K)
-    (hα : ∀ x, (presheafOfCategories (G ⋙ typeToCat)).p.IsHomLift
+    (hα : ∀ x, (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p.IsHomLift
       (𝟙 x.base) (α.app x)) :
     presheafMapOfFunctor H hH = presheafMapOfFunctor K hK := by
   ext U x
-  let a : (presheafOfCategories (F ⋙ typeToCat)).obj := ⟨U.unop, Discrete.mk x⟩
+  let a : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj := ⟨U.unop, Discrete.mk x⟩
   have := hα a
   exact elementValue_eq_of_vertical (U := U.unop) (Functor.congr_obj hH a)
     (Functor.congr_obj hK a) (α.app a)
@@ -214,9 +215,9 @@ private lemma presheafMapOfFunctor_of_equivalence_apply
     {C : Type u₁} [Category.{v₁} C] {A : Type*} [Category A]
     {p : A ⥤ C} {F G : Cᵒᵖ ⥤ Type u₂}
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (T : A ⥤ (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hT : T ⋙ (presheafOfCategories (G ⋙ typeToCat)).p = p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (T : A ⥤ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hT : T ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p = p)
     (a : A) :
     (presheafMapOfFunctor (e.inv.functor ⋙ T)
       (by rw [Functor.assoc, hT, e.inv.w])).app (op (p.obj a))
@@ -226,25 +227,25 @@ private lemma presheafMapOfFunctor_of_equivalence_apply
     (by rw [Functor.assoc, hT, e.inv.w]) (e.hom.functor.obj a)
     (Functor.congr_obj e.hom.w a)).trans ?_
   have := e.isHomLift_unitIso_inv_app a
-  have := Functor.isHomLift_map_of_comp_eq hT (𝟙 (p.obj a)) (e.unitIso.inv.app a)
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hT (𝟙 (p.obj a)) (e.unitIso.inv.app a)
   exact elementValue_eq_of_vertical (U := p.obj a) _ _ (T.map (e.unitIso.inv.app a))
 
 private lemma presheafMapOfFunctor_comp
     {C : Type u₁} [Category.{v₁} C]
     {F G I : Cᵒᵖ ⥤ Type u₂}
-    (H : (presheafOfCategories (F ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hH : H ⋙ (presheafOfCategories (G ⋙ typeToCat)).p =
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (K : (presheafOfCategories (G ⋙ typeToCat)).obj ⥤
-      (presheafOfCategories (I ⋙ typeToCat)).obj)
-    (hK : K ⋙ (presheafOfCategories (I ⋙ typeToCat)).p =
-      (presheafOfCategories (G ⋙ typeToCat)).p) :
+    (H : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hH : H ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (K : (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj ⥤
+      (CategoryTheory.presheafOfCategories (I ⋙ typeToCat)).obj)
+    (hK : K ⋙ (CategoryTheory.presheafOfCategories (I ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     presheafMapOfFunctor (H ⋙ K)
       (by rw [Functor.assoc, hK, hH]) =
       presheafMapOfFunctor H hH ≫ presheafMapOfFunctor K hK := by
   ext U x
-  let a : (presheafOfCategories (F ⋙ typeToCat)).obj :=
+  let a : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj :=
     ⟨U.unop, Discrete.mk x⟩
   change elementValue (K.obj (H.obj a)) _ =
     (presheafMapOfFunctor K hK).app U (elementValue (H.obj a) (Functor.congr_obj hH a))
@@ -253,7 +254,7 @@ private lemma presheafMapOfFunctor_comp
 
 private lemma presheafMapOfFunctor_id
     {C : Type u₁} [Category.{v₁} C] {F : Cᵒᵖ ⥤ Type u₂} :
-    presheafMapOfFunctor (𝟭 (presheafOfCategories (F ⋙ typeToCat)).obj)
+    presheafMapOfFunctor (𝟭 (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
       (by rfl) = 𝟙 F := by
   ext U x
   rfl
@@ -262,8 +263,8 @@ private def presheafIsoOfEquivalenceOver
     {C : Type u₁} [Category.{v₁} C]
     {F G : Cᵒᵖ ⥤ Type u₂}
     (e : StacksRepresentableCFG.EquivalenceOver
-      (presheafOfCategories (F ⋙ typeToCat)).p
-      (presheafOfCategories (G ⋙ typeToCat)).p) : F ≅ G where
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) : F ≅ G where
   hom := presheafMapOfFunctor e.hom.functor e.hom.w
   inv := presheafMapOfFunctor e.inv.functor e.inv.w
   hom_inv_id := by
@@ -482,7 +483,7 @@ private def equivalenceOverChangeProjection
   counit_over := e.counit_over
 
 private lemma element_eq {C : Type*} [Category C]
-    {F : Cᵒᵖ ⥤ Type*} (x : (presheafOfCategories (F ⋙ typeToCat)).obj)
+    {F : Cᵒᵖ ⥤ Type*} (x : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     {U : C} (hx : x.base = U) :
     x = ⟨U, Discrete.mk (elementValue x hx)⟩ := by
   subst U
@@ -493,34 +494,34 @@ private noncomputable def isoOfElementValueEq
     {C A : Type*} [Category C] [Category A] {p : A ⥤ C}
     {F : Cᵒᵖ ⥤ Type*}
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (x y : A) (hx : p.obj x = U) (hy : p.obj y = U)
     (h : elementValue (e.hom.functor.obj x) ((Functor.congr_obj e.hom.w x).trans hx) =
       elementValue (e.hom.functor.obj y) ((Functor.congr_obj e.hom.w y).trans hy)) :
     x ≅ y :=
   Functor.Fiber.fiberInclusion.mapIso
-    (PresheafOfCategories.fiberIsoOfSectionOfObj_eq e hx hy h)
+    (CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq e hx hy h)
 
 private lemma isoOfElementValueEq_over
     {C A : Type*} [Category C] [Category A] {p : A ⥤ C}
     {F : Cᵒᵖ ⥤ Type*}
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     {U : C} (x y : A) (hx : p.obj x = U) (hy : p.obj y = U)
     (h : elementValue (e.hom.functor.obj x) ((Functor.congr_obj e.hom.w x).trans hx) =
       elementValue (e.hom.functor.obj y) ((Functor.congr_obj e.hom.w y).trans hy)) :
     p.IsHomLift (𝟙 U) (isoOfElementValueEq e x y hx hy h).hom :=
-  (PresheafOfCategories.fiberIsoOfSectionOfObj_eq e hx hy h).hom.property
+  (CategoryTheory.PresheafOfCategories.fiberIsoOfSectionOfObj_eq e hx hy h).hom.property
 
 private lemma equivalence_inv_section
     {C A : Type*} [Category C] [Category A] {p : A ⥤ C}
     {F : Cᵒᵖ ⥤ Type*}
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (U : C) (s : F.obj (op U)) :
     elementValue (e.hom.functor.obj (e.inv.functor.obj ⟨U, Discrete.mk s⟩))
       ((Functor.congr_obj e.hom.w _).trans (Functor.congr_obj e.inv.w _)) = s := by
-  have : (presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift (𝟙 U)
+  have : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p.IsHomLift (𝟙 U)
       (e.counitIso.hom.app ⟨U, Discrete.mk s⟩) :=
     e.isHomLift_counitIso_hom_app ⟨U, Discrete.mk s⟩
   exact elementValue_eq_of_vertical (U := U) _ rfl
@@ -530,9 +531,9 @@ private lemma presheafMapOfFunctorOver_of_equivalence_apply
     {C D A : Type*} [Category C] [Category D] [Category A]
     (K : C ⥤ D) {p : A ⥤ C} {F : Cᵒᵖ ⥤ Type u} {G : Dᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (T : A ⥤ (presheafOfCategories (G ⋙ typeToCat)).obj)
-    (hT : T ⋙ (presheafOfCategories (G ⋙ typeToCat)).p = p ⋙ K)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (T : A ⥤ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).obj)
+    (hT : T ⋙ (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p = p ⋙ K)
     (a : A) :
     (presheafMapOfFunctorOver K (e.inv.functor ⋙ T)
       (by rw [Functor.assoc, hT, ← Functor.assoc, e.inv.w])).app (op (p.obj a))
@@ -546,13 +547,13 @@ private lemma presheafMapOfFunctorOver_of_equivalence_apply
     change K.map (p.map (e.unitIso.inv.app a)) = _
     rw [IsHomLift.fac' p (𝟙 (p.obj a)) (e.unitIso.inv.app a)]
     simp [eqToHom_map]
-  have := Functor.isHomLift_map_of_comp_eq hT (𝟙 (K.obj (p.obj a))) (e.unitIso.inv.app a)
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq hT (𝟙 (K.obj (p.obj a))) (e.unitIso.inv.app a)
   have he := element_eq (e.hom.functor.obj a) (Functor.congr_obj e.hom.w a)
   change elementValue (T.obj (e.inv.functor.obj
     ⟨p.obj a, Discrete.mk (elementValue (e.hom.functor.obj a)
       (Functor.congr_obj e.hom.w a))⟩)) _ = _
   have hb : (T.obj (e.inv.functor.obj (e.hom.functor.obj a))).base = K.obj (p.obj a) :=
-    IsHomLift.domain_eq (presheafOfCategories (G ⋙ typeToCat)).p
+    IsHomLift.domain_eq (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p
       (𝟙 (K.obj (p.obj a))) m
   exact (elementValue_congr _ hb
     (congrArg (fun b => T.obj (e.inv.functor.obj b)) he.symm)).trans
@@ -562,7 +563,7 @@ private lemma faithful_of_represented
     {C A : Type*} [Category C] [Category A] {p : A ⥤ C}
     {F : Cᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (F ⋙ typeToCat)).p) : p.Faithful := by
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) : p.Faithful := by
   let _ : e.hom.functor.Faithful := e.toEquivalence.faithful_functor
   refine ⟨fun {x y} f g h => e.hom.functor.map_injective ?_⟩
   apply presheaf_hom_ext F
@@ -580,30 +581,30 @@ variable {C D A B' : Type*} [Category C] [Category D] [Category A] [Category B']
     (hy : y ⋙ pB = K) (hM : M ⋙ pB = pA)
     {F G : Cᵒᵖ ⥤ Type u} {H : Dᵒᵖ ⥤ Type u}
     (eA : StacksRepresentableCFG.EquivalenceOver pA
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eB : StacksRepresentableCFG.EquivalenceOver pB
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst K pA pB y M)
-      (presheafOfCategories (H ⋙ typeToCat)).p)
+      (CategoryTheory.TwoFibreProductOver.fst K pA pB y M)
+      (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
 
 private def representedFibreMap : H ⟶ K.op ⋙ F :=
   presheafMapOfFunctorOver K
-    (eH.inv.functor ⋙ TwoFibreProductOver.snd K pA pB y M ⋙ eA.hom.functor)
+    (eH.inv.functor ⋙ CategoryTheory.TwoFibreProductOver.snd K pA pB y M ⋙ eA.hom.functor)
     (by rw [Functor.assoc, Functor.assoc, eA.hom.w,
-          TwoFibreProductOver.snd_comp_eq, ← TwoFibreProductOver.fst_comp_eq,
+          CategoryTheory.TwoFibreProductOver.snd_comp_eq, ← CategoryTheory.TwoFibreProductOver.fst_comp_eq,
           ← Functor.assoc, eH.inv.w])
 
 private lemma representedFibreMap_apply
-    (a : TwoFibreProductOver K pA pB y M) :
+    (a : CategoryTheory.TwoFibreProductOver K pA pB y M) :
     (representedFibreMap K pA pB y M eA eH).app (op a.x)
       (elementValue (eH.hom.functor.obj a) (Functor.congr_obj eH.hom.w a)) =
     elementValue (eA.hom.functor.obj a.y)
       ((Functor.congr_obj eA.hom.w a.y).trans (a.hy.trans a.hx.symm)) :=
   presheafMapOfFunctorOver_of_equivalence_apply K eH
-    (TwoFibreProductOver.snd K pA pB y M ⋙ eA.hom.functor)
-    (by rw [Functor.assoc, eA.hom.w, TwoFibreProductOver.snd_comp_eq,
-      TwoFibreProductOver.fst_comp_eq]) a
+    (CategoryTheory.TwoFibreProductOver.snd K pA pB y M ⋙ eA.hom.functor)
+    (by rw [Functor.assoc, eA.hom.w, CategoryTheory.TwoFibreProductOver.snd_comp_eq,
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq]) a
 
 include hy hM eB in
 private lemma representedFibreMap_injective (d : D) :
@@ -624,26 +625,26 @@ private lemma representedFibreMap_injective (d : D) :
     apply IsHomLift.of_fac' _ _ _ (congrArg K.obj ha) (congrArg K.obj hb)
     simp [k, eqToHom_map]
   let _ := faithful_of_represented eB
-  let m : a ⟶ b := TwoFibreProductOver.Hom.mk' k j.hom (by
+  let m : a ⟶ b := CategoryTheory.TwoFibreProductOver.Hom.mk' k j.hom (by
     rw [IsHomLift.fac' K (𝟙 (K.obj d)) k,
       IsHomLift.fac' pA (𝟙 (K.obj d)) j.hom]
     simp) (by
     apply pB.map_injective
     have := a.vertical
     have := b.vertical
-    have hmj := Functor.isHomLift_map_of_comp_eq hM (𝟙 (K.obj d)) j.hom
-    have hky := Functor.isHomLift_map_of_comp_eq hy (𝟙 (K.obj d)) k
+    have hmj := CategoryTheory.Functor.isHomLift_map_of_comp_eq hM (𝟙 (K.obj d)) j.hom
+    have hky := CategoryTheory.Functor.isHomLift_map_of_comp_eq hy (𝟙 (K.obj d)) k
     rw [pB.map_comp, pB.map_comp,
       IsHomLift.fac' pB (𝟙 (K.obj d)) (y.map k),
       IsHomLift.fac' pB (𝟙 b.base) b.iso.hom,
       IsHomLift.fac' pB (𝟙 a.base) a.iso.hom,
       IsHomLift.fac' pB (𝟙 (K.obj d)) (M.map j.hom)]
     simp)
-  have hm : (TwoFibreProductOver.fst K pA pB y M).IsHomLift (𝟙 d) m := by
+  have hm : (CategoryTheory.TwoFibreProductOver.fst K pA pB y M).IsHomLift (𝟙 d) m := by
     apply IsHomLift.of_fac' _ _ _ ha hb
     change k = _
     simp [k]
-  have := Functor.isHomLift_map_of_comp_eq eH.hom.w (𝟙 d) m
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq eH.hom.w (𝟙 d) m
   have hh := elementValue_eq_of_vertical
     ((Functor.congr_obj eH.hom.w a).trans ha)
     ((Functor.congr_obj eH.hom.w b).trans hb) (eH.hom.functor.map m)
@@ -686,12 +687,12 @@ private lemma representedFibreMap_condition
   have hk : K.IsHomLift (𝟙 (K.obj d)) k := by
     apply IsHomLift.of_fac' _ _ _ rfl (congrArg K.obj ha)
     simp [k, eqToHom_map]
-  have hky := Functor.isHomLift_map_of_comp_eq hy (𝟙 (K.obj d)) k
+  have hky := CategoryTheory.Functor.isHomLift_map_of_comp_eq hy (𝟙 (K.obj d)) k
   have hia : pB.IsHomLift (𝟙 (K.obj d)) a.iso.hom := by
     have h := a.vertical
     rwa [a.hx.symm.trans (congrArg K.obj ha)] at h
   have hj : pB.IsHomLift (𝟙 (K.obj d)) (y.map k ≫ a.iso.hom) := inferInstance
-  have := Functor.isHomLift_map_of_comp_eq eB.hom.w (𝟙 (K.obj d))
+  have := CategoryTheory.Functor.isHomLift_map_of_comp_eq eB.hom.w (𝟙 (K.obj d))
     (y.map k ≫ a.iso.hom)
   exact (elementValue_eq_of_vertical (U := K.obj d) _ _
     (eB.hom.functor.map (y.map k ≫ a.iso.hom))).symm
@@ -718,7 +719,7 @@ private lemma representedFibreMap_exists
     (Functor.congr_obj hy d) ((Functor.congr_obj hM a).trans ha) he
   have hj := isoOfElementValueEq_over eB (y.obj d) (M.obj a)
     (Functor.congr_obj hy d) ((Functor.congr_obj hM a).trans ha) he
-  let b : TwoFibreProductOver K pA pB y M :=
+  let b : CategoryTheory.TwoFibreProductOver K pA pB y M :=
     ⟨K.obj d, d, a, rfl, ha, j, hj⟩
   refine ⟨elementValue (eH.hom.functor.obj b) (Functor.congr_obj eH.hom.w b), ?_⟩
   exact (representedFibreMap_apply K pA pB y M eA eH b).trans hval
@@ -728,12 +729,12 @@ end RepresentedFibre
 private lemma relocalize_elementValue
     {C : Type*} [Category.{u} C] {U V : C} (f : V ⟶ U)
     {F : (Over V)ᵒᵖ ⥤ Type u}
-    (x : (presheafOfCategories (F ⋙ typeToCat)).obj)
+    (x : (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).obj)
     (W : Over V) (hx : x.base = W) :
-    elementValue ((PresheafOfCategories.relocalizeToElements f F).obj x)
+    elementValue ((CategoryTheory.PresheafOfCategories.relocalizeToElements f F).obj x)
       (congrArg ((Over.map f).obj) hx) =
       (⟨⟨W.hom, elementValue x hx⟩, rfl⟩ :
-        ((OverShriek.relocalizePresheafFunctor f).obj F).obj
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj F).obj
           (op ((Over.map f).obj W))) := by
   subst W
   rfl
@@ -744,9 +745,9 @@ private lemma relocalize_equivalence_compatible
     (M : A ⥤ B') (hM : M ⋙ pB = pA)
     {F G : (Over V)ᵒᵖ ⥤ Type u}
     (eA : StacksRepresentableCFG.EquivalenceOver pA
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eB : StacksRepresentableCFG.EquivalenceOver pB
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (q : F ⟶ G)
     (hq : ∀ a, q.app (op (pA.obj a))
       (elementValue (eA.hom.functor.obj a) (Functor.congr_obj eA.hom.w a)) =
@@ -754,20 +755,20 @@ private lemma relocalize_equivalence_compatible
         ((Functor.congr_obj eB.hom.w _).trans (Functor.congr_obj hM a)))
     (a : A) :
     let eA' := (eA.compRight (Over.map f)).trans
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver f F)
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver f F)
     let eB' := (eB.compRight (Over.map f)).trans
-      (PresheafOfCategories.relocalizeElementsEquivalenceOver f G)
-    ((OverShriek.relocalizePresheafFunctor f).map q).app
+      (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver f G)
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).map q).app
       (op ((pA ⋙ Over.map f).obj a))
       (elementValue (eA'.hom.functor.obj a) (Functor.congr_obj eA'.hom.w a)) =
       elementValue (eB'.hom.functor.obj (M.obj a))
         ((Functor.congr_obj eB'.hom.w _).trans
           (congrArg ((Over.map f).obj) (Functor.congr_obj hM a))) := by
   dsimp only
-  change ((OverShriek.relocalizePresheafFunctor f).map q).app _
-      (elementValue ((PresheafOfCategories.relocalizeToElements f F).obj
+  change ((CategoryTheory.OverShriek.relocalizePresheafFunctor f).map q).app _
+      (elementValue ((CategoryTheory.PresheafOfCategories.relocalizeToElements f F).obj
         (eA.hom.functor.obj a)) _) =
-    elementValue ((PresheafOfCategories.relocalizeToElements f G).obj
+    elementValue ((CategoryTheory.PresheafOfCategories.relocalizeToElements f G).obj
       (eB.hom.functor.obj (M.obj a))) _
   rw [relocalize_elementValue f _ (pA.obj a) (Functor.congr_obj eA.hom.w a),
     relocalize_elementValue f _ (pA.obj a)
@@ -777,7 +778,7 @@ private lemma relocalize_equivalence_compatible
 private def relocalizeStructureMap
     {C : Type*} [Category.{u} C] {U V : C} (f : V ⟶ U)
     (H : (Over V)ᵒᵖ ⥤ Type u) :
-    (OverShriek.relocalizePresheafFunctor f).obj H ⟶ yoneda.obj (Over.mk f) where
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor f).obj H ⟶ yoneda.obj (Over.mk f) where
   app _ := ↾fun s => Over.homMk s.val.1 s.property
   naturality _ _ _ := by ext s; rfl
 
@@ -792,7 +793,7 @@ private lemma relocalize_isPullback
     (he : ∀ W x, q.app (op ((Over.map f).obj W)) x =
       a.app (op ((Over.map f).obj W)) (Over.homMk W.hom rfl) →
       ∃ z, r.app (op W) z = x) :
-    IsPullback (OverShriek.relocalizeOfRestricted f r)
+    IsPullback (CategoryTheory.OverShriek.relocalizeOfRestricted f r)
       (relocalizeStructureMap f H) q a := by
   apply IsPullback.of_forall_isPullback_app
   rintro ⟨W⟩
@@ -803,8 +804,8 @@ private lemma relocalize_isPullback
     change W ⟶ V at ψ
     change ψ ≫ f = φ at hs
     subst φ
-    change q.app _ (OverShriek.relocalizeDescend f r rfl s) = _
-    rw [OverShriek.relocalizeDescend_self]
+    change q.app _ (CategoryTheory.OverShriek.relocalizeDescend f r rfl s) = _
+    rw [CategoryTheory.OverShriek.relocalizeDescend_self]
     exact hc (Over.mk ψ) s
   · intro x y h
     rcases x with ⟨⟨ψ, x⟩, hx⟩
@@ -818,9 +819,9 @@ private lemma relocalize_isPullback
     apply congrArg (Sigma.mk ψ)
     apply hr (Over.mk ψ)
     have hh := h.1
-    change OverShriek.relocalizeDescend f r rfl x =
-      OverShriek.relocalizeDescend f r rfl y at hh
-    rw [OverShriek.relocalizeDescend_self, OverShriek.relocalizeDescend_self] at hh
+    change CategoryTheory.OverShriek.relocalizeDescend f r rfl x =
+      CategoryTheory.OverShriek.relocalizeDescend f r rfl y at hh
+    rw [CategoryTheory.OverShriek.relocalizeDescend_self, CategoryTheory.OverShriek.relocalizeDescend_self] at hh
     exact hh
   · intro x k hk
     obtain ⟨ψ, hψ, rfl⟩ := Over.homMk_surjective k
@@ -829,8 +830,8 @@ private lemma relocalize_isPullback
     subst φ
     obtain ⟨z, hz⟩ := he (Over.mk ψ) x hk
     refine ⟨⟨⟨ψ, z⟩, rfl⟩, ?_, rfl⟩
-    change OverShriek.relocalizeDescend f r rfl z = x
-    rw [OverShriek.relocalizeDescend_self]
+    change CategoryTheory.OverShriek.relocalizeDescend f r rfl z = x
+    rw [CategoryTheory.OverShriek.relocalizeDescend_self]
     exact hz
 
 private lemma isSurjective_iso_comp
@@ -884,7 +885,7 @@ public theorem hasRelativeProperty_of_comp_of_cover
     (τ : AlgebraicGeometry.Space.Topology)
     (hτ : τ = .etale ∨ τ = .smooth ∨ τ = .syntomic ∨ τ = .fppf)
     [P.IsLocalAtSource (τ.precoverage B S hS)]
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (AlgebraicGeometry.BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : AlgebraicGeometry.Stack.IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -896,9 +897,9 @@ public theorem hasRelativeProperty_of_comp_of_cover
         (F : (AlgebraicGeometry.BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : AlgebraicGeometry.IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p 𝒴.based.p y
-            (CatFiberedInGroupoids.homFunctor f))
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p 𝒴.based.p y
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         let a := AlgebraicGeometry.algebraicSpaceMap B S hS U
           ((AlgebraicGeometry.spacesOverSmallerBaseFunctor B U.left.obj S U.left.property
             hS U.hom).obj ⟨F, hF⟩)
@@ -922,29 +923,29 @@ public theorem hasRelativeProperty_of_comp_of_cover
   have hPcomp := hcomp U z hz Fcomp hFcomp eComp
   obtain ⟨eFg⟩ := hEg
   obtain ⟨eComp⟩ := eComp
-  let M := TwoFibreProductOver.splitSndProjection (Over.map U.hom) 𝒳.based.p 𝒴.based.p
-    𝒵.based.p z (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor g)
-    (CatFiberedInGroupoids.homFunctor_comp_p f)
-  have hMU : M ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
-        (CatFiberedInGroupoids.homFunctor g) =
-      TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
-        (CatFiberedInGroupoids.homFunctor (f ≫ g)) :=
-    TwoFibreProductOver.splitSndProjection_comp_fst (Over.map U.hom) 𝒳.based.p 𝒴.based.p
-      𝒵.based.p z (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor g)
-      (CatFiberedInGroupoids.homFunctor_comp_p f)
+  let M := CategoryTheory.TwoFibreProductOver.splitSndProjection (Over.map U.hom) 𝒳.based.p 𝒴.based.p
+    𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+  have hMU : M ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g) =
+      CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)) :=
+    CategoryTheory.TwoFibreProductOver.splitSndProjection_comp_fst (Over.map U.hom) 𝒳.based.p 𝒴.based.p
+      𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
   let H := eComp.inv.functor ⋙ M ⋙ eFg.hom.functor
-  have hH : H ⋙ (presheafOfCategories (Fg ⋙ typeToCat)).p =
-      (presheafOfCategories (Fcomp ⋙ typeToCat)).p :=
-    calc H ⋙ (presheafOfCategories (Fg ⋙ typeToCat)).p
+  have hH : H ⋙ (CategoryTheory.presheafOfCategories (Fg ⋙ typeToCat)).p =
+      (CategoryTheory.presheafOfCategories (Fcomp ⋙ typeToCat)).p :=
+    calc H ⋙ (CategoryTheory.presheafOfCategories (Fg ⋙ typeToCat)).p
         = eComp.inv.functor ⋙ M ⋙ eFg.hom.functor ⋙
-            (presheafOfCategories (Fg ⋙ typeToCat)).p := rfl
-      _ = eComp.inv.functor ⋙ M ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒴.based.p
-            𝒵.based.p z (CatFiberedInGroupoids.homFunctor g) :=
+            (CategoryTheory.presheafOfCategories (Fg ⋙ typeToCat)).p := rfl
+      _ = eComp.inv.functor ⋙ M ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒴.based.p
+            𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor g) :=
           congrArg (fun L => eComp.inv.functor ⋙ M ⋙ L) eFg.hom.w
-      _ = eComp.inv.functor ⋙ TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p
-            𝒵.based.p z (CatFiberedInGroupoids.homFunctor (f ≫ g)) :=
+      _ = eComp.inv.functor ⋙ CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p
+            𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)) :=
           congrArg (fun L => eComp.inv.functor ⋙ L) hMU
-      _ = (presheafOfCategories (Fcomp ⋙ typeToCat)).p := eComp.inv.w
+      _ = (CategoryTheory.presheafOfCategories (Fcomp ⋙ typeToCat)).p := eComp.inv.w
   let qU : (⟨Fcomp, hFcomp⟩ : AlgebraicGeometry.AlgebraicSpaces B U.left.obj U.left.property) ⟶
       ⟨Fg, hFg⟩ := ObjectProperty.homMk (presheafMapOfFunctor H hH)
   let E := AlgebraicGeometry.spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom
@@ -966,22 +967,22 @@ public theorem hasRelativeProperty_of_comp_of_cover
     (E.obj ⟨Fg, hFg⟩).property.exists_atlas
   let i :=
     AlgebraicGeometry.spacesOverSmallerBaseFunctorForgetIso B U.left.obj S U.left.property hS U.hom
-  let R := OverShriek.relocalizePresheafFunctor U.hom
+  let R := CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom
   let aR := a ≫ (i.app ⟨Fg, hFg⟩).hom
   let eAS₀ := (eComp.compRight (Over.map U.hom)).trans
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver U.hom Fcomp)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver U.hom Fcomp)
   let eBS₀ := (eFg.compRight (Over.map U.hom)).trans
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver U.hom Fg)
-  let pA := TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
-    (CatFiberedInGroupoids.homFunctor (f ≫ g))
-  let pB := TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
-    (CatFiberedInGroupoids.homFunctor g)
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver U.hom Fg)
+  let pA := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g))
+  let pB := CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
   let eAS : StacksRepresentableCFG.EquivalenceOver pA
-      (presheafOfCategories (R.obj Fcomp ⋙ typeToCat)).p :=
-    equivalenceOverChangeProjection eAS₀ TwoFibreProductOver.fst_comp_eq
+      (CategoryTheory.presheafOfCategories (R.obj Fcomp ⋙ typeToCat)).p :=
+    equivalenceOverChangeProjection eAS₀ CategoryTheory.TwoFibreProductOver.fst_comp_eq
   let eBS : StacksRepresentableCFG.EquivalenceOver pB
-      (presheafOfCategories (R.obj Fg ⋙ typeToCat)).p :=
-    equivalenceOverChangeProjection eBS₀ TwoFibreProductOver.fst_comp_eq
+      (CategoryTheory.presheafOfCategories (R.obj Fg ⋙ typeToCat)).p :=
+    equivalenceOverChangeProjection eBS₀ CategoryTheory.TwoFibreProductOver.fst_comp_eq
   let K := Over.map V.hom
   let tR := sectionBasedFunctor (BasedCategory.ofFunctor K) (R.obj Fg)
     (fun W => aR.app (op (K.obj W)) (Over.homMk W.hom rfl)) (by
@@ -995,48 +996,48 @@ public theorem hasRelativeProperty_of_comp_of_cover
   have ht : t ⋙ pB = K := by
     rw [Functor.assoc, eBS.inv.w, tR.w]
     rfl
-  have hyt : (t ⋙ TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p
-      𝒵.based.p z (CatFiberedInGroupoids.homFunctor g)) ⋙ 𝒴.based.p = K := by
-    rw [Functor.assoc, TwoFibreProductOver.snd_comp_eq, ht]
+  have hyt : (t ⋙ CategoryTheory.TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p
+      𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor g)) ⋙ 𝒴.based.p = K := by
+    rw [Functor.assoc, CategoryTheory.TwoFibreProductOver.snd_comp_eq, ht]
   obtain ⟨Fchart, hFchart, eChart⟩ := hf V
-    (t ⋙ TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p
-      𝒵.based.p z (CatFiberedInGroupoids.homFunctor g)) hyt
+    (t ⋙ CategoryTheory.TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p
+      𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor g)) hyt
   have hChartCover := hcover V
-    (t ⋙ TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p
-      𝒵.based.p z (CatFiberedInGroupoids.homFunctor g)) hyt
+    (t ⋙ CategoryTheory.TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p
+      𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor g)) hyt
     Fchart hFchart eChart
   have hM : M ⋙ pB = pA :=
-    TwoFibreProductOver.splitSndProjection_comp_structureFunctor (Over.map U.hom)
-      𝒳.based.p 𝒴.based.p 𝒵.based.p z (CatFiberedInGroupoids.homFunctor f)
-      (CatFiberedInGroupoids.homFunctor g) (CatFiberedInGroupoids.homFunctor_comp_p f)
-  have hpA : pA.IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
-      (CatFiberedInGroupoids.homFunctor (f ≫ g))
-      (Functor.IsFiberedInGroupoids.over_map U.hom) 𝒳.isFiberedInGroupoids
-      𝒵.isFiberedInGroupoids hz (CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g))
-  have hpB : pB.IsFiberedInGroupoids :=
-    TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
-      (CatFiberedInGroupoids.homFunctor g)
-      (Functor.IsFiberedInGroupoids.over_map U.hom) 𝒴.isFiberedInGroupoids
-      𝒵.isFiberedInGroupoids hz (CatFiberedInGroupoids.homFunctor_comp_p g)
-  have hpR := TwoFibreProductOver.isFiberedInGroupoids pB 𝒳.based.p 𝒴.based.p
-    (TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
-      (CatFiberedInGroupoids.homFunctor g)) (CatFiberedInGroupoids.homFunctor f)
+    CategoryTheory.TwoFibreProductOver.splitSndProjection_comp_structureFunctor (Over.map U.hom)
+      𝒳.based.p 𝒴.based.p 𝒵.based.p z (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+  have hpA : (CategoryTheory.Functor.IsFiberedInGroupoids pA) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g))
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom) 𝒳.isFiberedInGroupoids
+      𝒵.isFiberedInGroupoids hz (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (f ≫ g))
+  have hpB : (CategoryTheory.Functor.IsFiberedInGroupoids pB) :=
+    CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
+      (CategoryTheory.Functor.IsFiberedInGroupoids.over_map U.hom) 𝒴.isFiberedInGroupoids
+      𝒵.isFiberedInGroupoids hz (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g)
+  have hpR := CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids pB 𝒳.based.p 𝒴.based.p
+    (CategoryTheory.TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor g)) (CategoryTheory.CatFiberedInGroupoids.homFunctor f)
     hpB 𝒳.isFiberedInGroupoids 𝒴.isFiberedInGroupoids
-    TwoFibreProductOver.snd_comp_eq (CatFiberedInGroupoids.homFunctor_comp_p f)
-  have h₁ := PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of V.hom (G := t)
+    CategoryTheory.TwoFibreProductOver.snd_comp_eq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f)
+  have h₁ := CategoryTheory.PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of V.hom (G := t)
     (F := M) hpA hpB ht hM
-  have h₂ := PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of V.hom (G := t)
-    (F := TwoFibreProductOver.fst pB 𝒳.based.p 𝒴.based.p
-      (TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
-        (CatFiberedInGroupoids.homFunctor g)) (CatFiberedInGroupoids.homFunctor f))
-    hpR hpB ht TwoFibreProductOver.fst_comp_eq
-  obtain ⟨ePull⟩ := TwoFibreProductOver.nonempty_equivalenceOver_baseChange_splitSnd
+  have h₂ := CategoryTheory.PresheafOfCategories.isFiberedInGroupoids_fst_overMap_of V.hom (G := t)
+    (F := CategoryTheory.TwoFibreProductOver.fst pB 𝒳.based.p 𝒴.based.p
+      (CategoryTheory.TwoFibreProductOver.snd (Over.map U.hom) 𝒴.based.p 𝒵.based.p z
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor g)) (CategoryTheory.CatFiberedInGroupoids.homFunctor f))
+    hpR hpB ht CategoryTheory.TwoFibreProductOver.fst_comp_eq
+  obtain ⟨ePull⟩ := CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_baseChange_splitSnd
     (Over.map U.hom) 𝒳.based.p 𝒴.based.p 𝒵.based.p z
-    (CatFiberedInGroupoids.homFunctor f) (CatFiberedInGroupoids.homFunctor g)
-    (CatFiberedInGroupoids.homFunctor_comp_p f) (Over.map V.hom)
-    (CatFiberedInGroupoids.homFunctor_comp_p g) t ht
-    (Functor.IsFiberedInGroupoids.over_map V.hom) hpA hpR h₁ h₂
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f) (CategoryTheory.CatFiberedInGroupoids.homFunctor g)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f) (Over.map V.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g) t ht
+    (CategoryTheory.Functor.IsFiberedInGroupoids.over_map V.hom) hpA hpR h₁ h₂
   let eH := ePull.trans eChart.some
   let r := representedFibreMap K pA pB t M eAS eH
   have hqR : ∀ x, (R.map qU.hom).app (op (pA.obj x))
@@ -1044,9 +1045,9 @@ public theorem hasRelativeProperty_of_comp_of_cover
       elementValue (eBS.hom.functor.obj (M.obj x))
         ((Functor.congr_obj eBS.hom.w _).trans (Functor.congr_obj hM x)) := by
     intro x
-    have hMe : (M ⋙ eFg.hom.functor) ⋙ (presheafOfCategories (Fg ⋙ typeToCat)).p =
-        TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
-          (CatFiberedInGroupoids.homFunctor (f ≫ g)) :=
+    have hMe : (M ⋙ eFg.hom.functor) ⋙ (CategoryTheory.presheafOfCategories (Fg ⋙ typeToCat)).p =
+        CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.based.p 𝒵.based.p z
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (f ≫ g)) :=
       (congrArg (fun L => M ⋙ L) eFg.hom.w).trans hMU
     have hqU := fun x => presheafMapOfFunctor_of_equivalence_apply eComp
       (M ⋙ eFg.hom.functor) hMe x
@@ -1077,7 +1078,7 @@ public theorem hasRelativeProperty_of_comp_of_cover
   let j := (AlgebraicGeometry.spacesOverSmallerBaseFunctorForgetIso B V.left.obj S V.left.property
     hS V.hom).app ⟨Fchart, hFchart⟩
   let d := AlgebraicGeometry.algebraicSpaceMap B S hS V (EV.obj ⟨Fchart, hFchart⟩)
-  let b := j.hom ≫ OverShriek.relocalizeOfRestricted V.hom r ≫
+  let b := j.hom ≫ CategoryTheory.OverShriek.relocalizeOfRestricted V.hom r ≫
     (i.app ⟨Fcomp, hFcomp⟩).inv
   have hstruct : j.hom ≫ relocalizeStructureMap V.hom Fchart = d.hom := by
     ext W s
@@ -1134,3 +1135,4 @@ public theorem hasRelativeProperty_of_comp_of_cover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

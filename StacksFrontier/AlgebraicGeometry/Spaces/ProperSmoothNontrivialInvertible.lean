@@ -65,17 +65,19 @@ of `Y` instead and needs no generic fibre.
 * [Stacks Project, Tag 0ADD](https://stacks.math.columbia.edu/tag/0ADD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic space which is smooth of some relative dimension over a regular scheme is
 regular.**  A surjective étale chart of `Y` is smooth over `T`, hence a regular scheme. -/
@@ -83,16 +85,16 @@ theorem hasEtaleLocalProperty_isRegular_of_smoothOfRelativeDimension
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     {T : BigFppfOver B S hS} (hreg : IsRegular ((BigFppfOver.toScheme B S hS).obj T))
     (f : Y ⟶ yoneda.obj T) (n : ℕ)
-    (hsm : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n) f) :
-    HasEtaleLocalProperty B S hS Y (fun X : Scheme.{u} => IsRegular X) := by
+    (hsm : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n) f) :
+    HasEtaleLocalProperty B S hS Y (fun X : AlgebraicGeometry.Scheme.{u} => IsRegular X) := by
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
   refine ⟨V, b, hbSurj, hbEtale, ?_⟩
-  have hsmV : SmoothOfRelativeDimension n
+  have hsmV : AlgebraicGeometry.SmoothOfRelativeDimension n
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (b ≫ f))) :=
     hsm V T b (𝟙 _) (yoneda.preimage (b ≫ f)) hbEtale (presheaf_etale_id B S hS T)
       (by rw [Functor.map_preimage, Category.comp_id])
   exact isRegular_of_smooth _
-    (SmoothOfRelativeDimension.smooth n
+    (AlgebraicGeometry.SmoothOfRelativeDimension.smooth n
       ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (b ≫ f)))) hreg
 
 /-- **A nontrivial invertible module on a proper smooth family over a regular local base**
@@ -106,7 +108,7 @@ smooth of relative dimension `n ≠ 0` on every étale chart. Then there is an e
 divisor `D ⊆ Y` with `𝒪_Y(D)` not isomorphic to `𝒪_Y`. -/
 theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibre
     (Y : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     (hreg : IsRegular ((BigFppfOver.toScheme B S hS).obj T))
     (f : Y.obj ⟶ yoneda.obj T) (hfp : IsFinitePresentation B S hS f) (hflat : IsFlat B S hS f)
@@ -114,18 +116,18 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibr
     (t : (BigFppfOver.toScheme B S hS).obj T) (ht : ∀ s, s ⤳ t)
     (T₀ : BigFppfOver B S hS) (t₀ : T₀ ⟶ T)
     (e : (BigFppfOver.toScheme B S hS).obj T₀ ≅
-      Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t))
+      AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t))
     (he : e.hom ≫ ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t =
       (BigFppfOver.toScheme B S hS).map t₀)
     (n : ℕ) (hn : n ≠ 0)
-    (hfib : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n)
+    (hfib : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map t₀)))
     (hne : Nonempty (points B S hS Y.obj)) :
     ∃ (D : ClosedSubspaces B S hS Y.obj) (hD : IsEffectiveCartierDivisor B S hS Y D),
       ¬ AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B S hS Y)
         (structureRingSheaf B S hS Y).property (associatedInvertibleSheaf B S hS Y D hD) := by
   -- `f` is smooth of relative dimension `n` on every étale chart
-  have hsm : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n) f :=
+  have hsm : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n) f :=
     holdsOnEveryEtaleChart_smoothOfRelativeDimension_of_closedFibre B S hS Y.property f hfp.1 hflat
       hprop.2.2 t ht T₀ t₀ e he n hfib
   -- `Y` is regular, Noetherian and separated
@@ -145,20 +147,20 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibr
   refine ⟨D, hD, fun htriv => ?_⟩
   -- a trivialization gives an equation `g` of `D`
   obtain ⟨g, hg⟩ := exists_globalFunctions_zeroLocus_of_isTrivial B S hS Y D hD htriv
-  have hpts : ∀ c : SmallEtale B S hS Y.obj, IsAffine (chartScheme c) →
+  have hpts : ∀ c : SmallEtale B S hS Y.obj, AlgebraicGeometry.IsAffine (chartScheme c) →
       chartPointsMap c ⁻¹' Set.range (pointsMap B S hS (yoneda.obj W) u) =
         ((chartScheme c).basicOpen (globalFunctionsChartRestriction B S hS Y c g) : Set _) := by
     intro c hc
     rw [← compl_compl (Set.range (pointsMap B S hS (yoneda.obj W) u)), ← hDpts,
-      Set.preimage_compl, hg c hc, Scheme.zeroLocus_singleton, compl_compl]
+      Set.preimage_compl, hg c hc, AlgebraicGeometry.Scheme.zeroLocus_singleton, compl_compl]
   -- the unit locus `W` of `g` is quasi-finite over `T`
   let w : W ⟶ T := yoneda.preimage (u ≫ f)
   have hw : yoneda.map w = u ≫ f := Functor.map_preimage _ _
-  have hqf : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map w) :=
+  have hqf : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map w) :=
     locallyQuasiFinite_of_isAffine_unitLocus B S hS inferInstance f hprop.2.2 hprop.2.1.1 g W
       hWaff u hu hpts w hw
   -- and smooth of relative dimension `n` over `T`
-  have hsmW : SmoothOfRelativeDimension n ((BigFppfOver.toScheme B S hS).map w) :=
+  have hsmW : AlgebraicGeometry.SmoothOfRelativeDimension n ((BigFppfOver.toScheme B S hS).map w) :=
     hsm W T u (𝟙 _) w (presheaf_etale_of_isOpenImmersion B S hS hu)
       (presheaf_etale_id B S hS T) (by rw [hw, Category.comp_id])
   -- `W` is nonempty, being dense in the nonempty `|Y|`
@@ -174,14 +176,14 @@ The form of
 over an affine `T` whose ring of functions is a regular local ring, with `t` its closed point. -/
 theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_isLocalRing
     (Y : AlgebraicSpaces B S hS) (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     [IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     [IsRegularRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     (f : Y.obj ⟶ yoneda.obj T) (hfp : IsFinitePresentation B S hS f) (hflat : IsFlat B S hS f)
     (hprop : IsProper B S hS f)
     (T₀ : BigFppfOver B S hS) (t₀ : T₀ ⟶ T)
     (e : (BigFppfOver.toScheme B S hS).obj T₀ ≅
-      Spec (((BigFppfOver.toScheme B S hS).obj T).residueField
+      AlgebraicGeometry.Spec (((BigFppfOver.toScheme B S hS).obj T).residueField
         (((BigFppfOver.toScheme B S hS).obj T).isoSpec.inv
           (IsLocalRing.closedPoint Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)))))
     (he : e.hom ≫ ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField
@@ -189,7 +191,7 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_isLocalRin
           (IsLocalRing.closedPoint Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))) =
       (BigFppfOver.toScheme B S hS).map t₀)
     (n : ℕ) (hn : n ≠ 0)
-    (hfib : HoldsOnEveryEtaleChart B S hS (@SmoothOfRelativeDimension n)
+    (hfib : HoldsOnEveryEtaleChart B S hS (@AlgebraicGeometry.SmoothOfRelativeDimension n)
       (pullback.snd f (yoneda.map t₀)))
     (hne : Nonempty (points B S hS Y.obj)) :
     ∃ (D : ClosedSubspaces B S hS Y.obj) (hD : IsEffectiveCartierDivisor B S hS Y D),
@@ -197,15 +199,16 @@ theorem exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_isLocalRin
         (structureRingSheaf B S hS Y).property (associatedInvertibleSheaf B S hS Y D hD) := by
   set X := (BigFppfOver.toScheme B S hS).obj T
   refine exists_isEffectiveCartierDivisor_not_isTrivial_of_isProper_of_closedFibre B S hS Y T
-    (fun _ => ⟨⟨⊤, isAffineOpen_top X⟩, trivial, inferInstance⟩) f hfp hflat hprop
+    (fun _ => ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, trivial, inferInstance⟩) f hfp hflat hprop
     (X.isoSpec.inv (IsLocalRing.closedPoint Γ(X, ⊤))) (fun s => ?_) T₀ t₀ e he n hn hfib hne
   have h := (IsLocalRing.specializes_closedPoint (X.isoSpec.hom s)).map
     X.isoSpec.inv.base.hom.continuous
   have hs : X.isoSpec.inv (X.isoSpec.hom s) = s := by
-    rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
   rwa [hs] at h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

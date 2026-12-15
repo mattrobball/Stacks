@@ -75,7 +75,7 @@ This is `Stacks.AlgebraicGeometry.GradedProperCohomology.tag02O6`, i.e. [Stacks,
 over the base ring, applied at `f` and `ℱ`. -/
 theorem moduleFinite_cohomology_of_isProper {X : Scheme.{u}} {R : Type u} [CommRing R]
     [IsNoetherianRing R] (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (F : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] (p : ℕ) :
+    [Root.SheafOfModules.IsCoherent F] (p : ℕ) :
     Module.Finite R ((ModuleCat.restrictScalars (specAlgebraRingHom R f)).obj
       (cohomologyOf X p F)) :=
   tag02O6 R inferInstance X f inferInstance F inferInstance p
@@ -94,7 +94,7 @@ tag's own setting. -/
 Noetherian base ring"]
 theorem moduleFinite_cohomology {X : Scheme.{u}} {R : Type u} [CommRing R] [IsNoetherianRing R]
     (f : X ⟶ Spec (CommRingCat.of R)) [IsProper f] (F L : X.Modules)
-    [_root_.SheafOfModules.IsCoherent F] [IsInvertibleModule X L] (_hL : IsAmple X L) (p : ℕ) :
+    [Root.SheafOfModules.IsCoherent F] [IsInvertibleModule X L] (_hL : IsAmple X L) (p : ℕ) :
     Module.Finite R ((ModuleCat.restrictScalars (specAlgebraRingHom R f)).obj
       (cohomologyOf X p F)) :=
   moduleFinite_cohomology_of_isProper f F p

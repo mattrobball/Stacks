@@ -27,13 +27,15 @@ injective `A`-modules, hence K-injective.
 * `AlgebraicGeometry.AffineEtaleDuality.isKInjective_REc`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace Module.Injective
+open scoped _root_.Module _root_.Module.Injective
 
 /-- **Étale base change preserves injective modules over a Noetherian ring**: for `A → B` étale
 with `A` Noetherian and `I` an injective `A`-module, `B ⊗_A I` is an injective `A`-module. -/
@@ -55,21 +57,22 @@ theorem tensorProduct_of_etale {A B : Type u} [CommRing A] [CommRing B] [Algebra
 end Module.Injective
 
 namespace AlgebraicGeometry.AffineEtaleDuality
+open scoped _root_.AlgebraicGeometry
 
-variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (Spec A))
+variable (A : CommRingCat.{u}) (B : BigEtaleSite.{u}) (hX : B.Contains (AlgebraicGeometry.Spec A))
 
 /-- **The ring of an affine object of the small étale site of `Spec A` is étale over `A`.** -/
 lemma etale_ρc (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V)) :
     (ρc A B hX V).Etale := by
-  have h : ((SmallEtale.affineChartRings B (Spec A) hX).map
+  have h : ((SmallEtale.affineChartRings B (AlgebraicGeometry.Spec A) hX).map
       (ObjectProperty.homMk (P := fun W => AlgebraicGeometry.IsAffine
-        ((SmallEtale.toScheme B (Spec A) hX).obj W))
+        ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj W))
         (X := ⟨V, hV⟩) (Y := ⟨top A B hX, isAffine_top A B hX⟩)
         (toTop A B hX V)).op).hom.Etale := by
     rw [SmallEtale.affineChartRings_map]
-    exact HasRingHomProperty.appTop (P := @Etale) _
-      (SmallEtale.etale_smallAffineEtale_toScheme_map B (Spec A) hX _)
+    exact AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) _
+      (SmallEtale.etale_smallAffineEtale_toScheme_map B (AlgebraicGeometry.Spec A) hX _)
   rw [ρc_eq]
   exact RingHom.Etale.stableUnderComposition _ _
     (RingHom.Etale.of_bijective (bijective_ρtop A B hX)) h
@@ -77,7 +80,7 @@ lemma etale_ρc (V : Site A B hX)
 /-- **For `V` affine and `E` an injective `A`-module, `𝒪(V) ⊗_A E` is an injective
 `A`-module.** -/
 lemma injective_RE [IsNoetherianRing A] (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V))
     (E : ModuleCat.{u} A) [Injective E] :
     Injective ((Stacks.FlatBaseChangeHom.RE (ρc A B hX V)).obj E) := by
   let := (ρc A B hX V).toAlgebra
@@ -99,7 +102,7 @@ lemma injective_RE [IsNoetherianRing A] (V : Site A B hX)
 /-- **For `V` affine and `I` a bounded below complex of injective `A`-modules, `𝒪(V) ⊗_A I` is
 K-injective.** -/
 lemma isKInjective_REc [IsNoetherianRing A] (V : Site A B hX)
-    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (Spec A) hX).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B (AlgebraicGeometry.Spec A) hX).obj V))
     (I : CochainComplex (ModuleCat.{u} A) ℤ) (a : ℤ) [I.IsStrictlyGE a]
     [∀ n, Injective (I.X n)] :
     (Stacks.FlatBaseChangeHom.REc (ρc A B hX V) I).IsKInjective := by
@@ -115,3 +118,4 @@ lemma isKInjective_REc [IsNoetherianRing A] (V : Site A B hX)
 end AlgebraicGeometry.AffineEtaleDuality
 
 end
+end Stacks

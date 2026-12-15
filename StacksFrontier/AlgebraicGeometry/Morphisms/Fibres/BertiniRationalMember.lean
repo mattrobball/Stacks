@@ -51,7 +51,7 @@ def linearFormPolynomial (ℓ : D.V →ₗ[D.k] D.k) : MvPolynomial D.basisIndex
 /-- Evaluating `linearFormPolynomial ℓ` at the coordinates `a` gives the value of `ℓ` on the
 vector `∑ i, a i • basis i`. -/
 theorem eval_linearFormPolynomial (ℓ : D.V →ₗ[D.k] D.k) (a : Fin (Module.finrank D.k D.V) → D.k) :
-    eval (fun i : D.basisIndex => a i.down) (D.linearFormPolynomial ℓ) =
+    MvPolynomial.eval (fun i : D.basisIndex => a i.down) (D.linearFormPolynomial ℓ) =
       ℓ (∑ i, a i • D.basis i) := by
   simp [linearFormPolynomial, map_sum, mul_comm]
 
@@ -109,8 +109,8 @@ theorem exists_parameterPoint_mem_and_ne_zero [Infinite D.k]
     simp at hp₀G
   set e := Scheme.ΓSpecIso (CommRingCat.of D.k)
   set P : MvPolynomial D.basisIndex D.k :=
-    MvPolynomial.map e.hom.hom ((AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom G) with hP
-  have hPG : (AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).inv (MvPolynomial.map e.inv.hom P) =
+    MvPolynomial.map e.hom.hom ((AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).hom G) with hP
+  have hPG : (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex (Spec (.of D.k))).inv (MvPolynomial.map e.inv.hom P) =
       G := by
     rw [hP, MvPolynomial.map_map]
     have : e.inv.hom.comp e.hom.hom = RingHom.id _ := by
@@ -124,13 +124,13 @@ theorem exists_parameterPoint_mem_and_ne_zero [Infinite D.k]
   set Q := P * ∏ c, D.linearFormPolynomial (ℓ c)
   have hQ0 : Q ≠ 0 :=
     mul_ne_zero hP0 (Finset.prod_ne_zero_iff.mpr fun c _ => D.linearFormPolynomial_ne_zero (hℓ c))
-  obtain ⟨a', ha'⟩ : ∃ a' : D.basisIndex → D.k, eval a' Q ≠ 0 := by
+  obtain ⟨a', ha'⟩ : ∃ a' : D.basisIndex → D.k, MvPolynomial.eval a' Q ≠ 0 := by
     by_contra h
     simp only [not_exists, not_not] at h
     exact hQ0 (MvPolynomial.funext fun x => by simpa using h x)
   refine ⟨fun i => a' (ULift.up i), fun p => ?_, fun c => ?_⟩
   · apply hGU
-    have hval := AffineSpace.homOfVector_appTop_ΓIso_inv_map a' P
+    have hval := AlgebraicGeometry.AffineSpace.homOfVector_appTop_ΓIso_inv_map a' P
     rw [hPG] at hval
     rw [D.parameterPoint_self]
     change p ∈ _ ⁻¹ᵁ (𝔸(D.basisIndex; Spec (.of D.k))).basicOpen G
@@ -173,7 +173,7 @@ theorem smooth_zeroScheme_of_smooth_specializedDivisor (a : Fin (Module.finrank 
     rw [show pullback.snd D.toBase φ = e ≫ D.toBase from hsnd, Scheme.Hom.comp_appTop]
     rfl
   set s := D.sectionOf (∑ i, a i • D.basis i)
-  have hsec : D.specializedSection D.k a = pullbackGlobalSections e D.L s := by
+  have hsec : D.specializedSection D.k a = AlgebraicGeometry.pullbackGlobalSections e D.L s := by
     have hs : s = ∑ i, D.baseScalar (a i) • D.sectionOf (D.basis i) := by
       change D.ψ (∑ i, a i • D.basis i) = _
       rw [map_sum]
@@ -185,7 +185,7 @@ theorem smooth_zeroScheme_of_smooth_specializedDivisor (a : Fin (Module.finrank 
     rw [specializedDivisor, hsec]
     exact Stacks.Divisors.zeroScheme_pullback e D.L s
   set I := Stacks.Divisors.zeroScheme D.X D.L s
-  have hpb := Scheme.IdealSheafData.isPullback_comap I e
+  have hpb := AlgebraicGeometry.Scheme.IdealSheafData.isPullback_comap I e
   set m := Scheme.IdealSheafData.subschemeMap (I.comap e) I e (I.le_map_comap e)
   have : IsIso m := hpb.isIso_snd_of_isIso
   rw [hdiv, hsnd, ← Category.assoc, hpb.w, Category.assoc] at h

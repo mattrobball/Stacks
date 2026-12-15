@@ -36,37 +36,37 @@ All names are in the namespace `Stacks.EtaleCohomology`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Stacks.Frobenius
-open CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
 
 universe u w w' r
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [CommRing Λ]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)] [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
-  (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
+  (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 omit [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)] in
+    ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)] in
 /-- **The key-lemma criterion for `det(1 - f T | K) · L(X, ℱ) = 1`**, for a sheaf with finite
 projective stalks. -/
 theorem perfectDerivedCharSeries_mul_lFunctionOfFiniteProjectiveStalks_eq_one [QuasiCompact f]
     [HasDerivedCategory.{w'} (ModuleCat.{w} Λ)]
-    (hfin : ∀ s : GeometricPoint X.obj,
-      Module.Finite Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
-    (hproj : ∀ s : GeometricPoint X.obj,
-      Module.Projective Λ ((etaleModuleStalkFunctor B X Λ s).obj F))
+    (hfin : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Finite Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
+    (hproj : ∀ s : AlgebraicGeometry.GeometricPoint X.obj,
+      Module.Projective Λ ((AlgebraicGeometry.etaleModuleStalkFunctor B X Λ s).obj F))
     (K : DerivedCategory (ModuleCat.{w} Λ)) (hK : StacksDraft.Perfect.IsPerfect K) (fK : K ⟶ K)
     (hdata : ∀ N : ℕ, ∃ (R : Type) (_ : Ring R) (Φ : ModuleCat.{w} R ⥤ ModuleCat.{w} Λ)
       (_ : Φ.Additive) (O : ModuleCat.{w} R) (eO : R ≃ₗ[R] O) (r : ℕ)
@@ -97,7 +97,7 @@ theorem perfectDerivedCharSeries_mul_lFunctionOfFiniteProjectiveStalks_eq_one [Q
 
 /-- **The key-lemma criterion for `det(1 - f T | K) · L(X, ℱ) = 1`.** -/
 theorem perfectDerivedCharSeries_mul_constructibleFlatLFunction_eq_one [QuasiCompact f]
-    [HasDerivedCategory.{w'} (ModuleCat.{w} Λ)] (hF : IsConstructibleFlatModuleSheaf B X Λ F)
+    [HasDerivedCategory.{w'} (ModuleCat.{w} Λ)] (hF : AlgebraicGeometry.IsConstructibleFlatModuleSheaf B X Λ F)
     (K : DerivedCategory (ModuleCat.{w} Λ)) (hK : StacksDraft.Perfect.IsPerfect K) (fK : K ⟶ K)
     (hdata : ∀ N : ℕ, ∃ (R : Type) (_ : Ring R) (Φ : ModuleCat.{w} R ⥤ ModuleCat.{w} Λ)
       (_ : Φ.Additive) (O : ModuleCat.{w} R) (eO : R ≃ₗ[R] O) (r : ℕ)

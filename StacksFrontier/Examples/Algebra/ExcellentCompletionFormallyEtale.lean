@@ -73,8 +73,8 @@ exactly those two conditions, which is clause (4) of that proposition.
 
 namespace Stacks.Examples
 
-open Algebra CategoryTheory CategoryTheory.Limits IsLocalRing
-open scoped TensorProduct
+open _root_.Algebra _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 
 universe u
 
@@ -242,7 +242,7 @@ public theorem formallySmooth_of_indSmooth_of_formallyUnramified (A : Type u) [C
   classical
   obtain ⟨J, _, _, pres, hstage⟩ := hind
   obtain ⟨ι, _, _, _, F, hfinal⟩ := IsFiltered.exists_directed J
-  have : IsConnected ι := IsFiltered.isConnected ι
+  have : CategoryTheory.IsConnected ι := IsFiltered.isConnected ι
   let q := pres.reindex F
   let cB := (Under.forget (CommRingCat.of A)).mapCocone q.cocone
   let sys := underRingMapSystem q.diag

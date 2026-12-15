@@ -32,7 +32,8 @@ space are read as sections of the space.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor Opposite AlgebraicGeometry AlgebraicGeometry.Stack
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor Opposite _root_.AlgebraicGeometry AlgebraicGeometry.Stack
 
 namespace Deformation.Artin
 
@@ -45,31 +46,31 @@ attribute [local implicit_reducible] Bicategory.InducedBicategory CategoryTheory
 
 section ElementsLifts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  (F : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- The object `(T, g)` of the category of elements of `F`. -/
-abbrev elemObj (T : BigFppfOver B S hS) (g : F.obj (op T)) :
+abbrev elemObj (T : AlgebraicGeometry.BigFppfOver B S hS) (g : F.obj (op T)) :
     (fibredCategory B S hS F).val.obj :=
   ⟨T, Discrete.mk g⟩
 
 /-- The object `(T, g)` of the category of elements lies over `T`. -/
-theorem elemObj_p_obj (T : BigFppfOver B S hS) (g : F.obj (op T)) :
+theorem elemObj_p_obj (T : AlgebraicGeometry.BigFppfOver B S hS) (g : F.obj (op T)) :
     (fibredCategory B S hS F).val.p.obj (elemObj F T g) = T := rfl
 
 /-- The arrow `(T', g') ⟶ (T, g)` of the category of elements over `t : T' ⟶ T`, for
 `g' = F(t) g`. -/
-def elemHom {T T' : BigFppfOver B S hS} (t : T' ⟶ T) {g : F.obj (op T)} {g' : F.obj (op T')}
+def elemHom {T T' : AlgebraicGeometry.BigFppfOver B S hS} (t : T' ⟶ T) {g : F.obj (op T)} {g' : F.obj (op T')}
     (h : g' = F.map t.op g) : elemObj F T' g' ⟶ elemObj F T g where
   base := t
   fiber := Discrete.eqToHom h
 
 /-- The base of the arrow `elemHom F t h` is `t`. -/
-theorem elemHom_base {T T' : BigFppfOver B S hS} (t : T' ⟶ T) {g : F.obj (op T)}
+theorem elemHom_base {T T' : AlgebraicGeometry.BigFppfOver B S hS} (t : T' ⟶ T) {g : F.obj (op T)}
     {g' : F.obj (op T')} (h : g' = F.map t.op g) : (elemHom F t h).base = t := rfl
 
 /-- The arrow `elemHom F t h` lies over `t`. -/
-instance elemHom_isHomLift {T T' : BigFppfOver B S hS} (t : T' ⟶ T) {g : F.obj (op T)}
+instance elemHom_isHomLift {T T' : AlgebraicGeometry.BigFppfOver B S hS} (t : T' ⟶ T) {g : F.obj (op T)}
     {g' : F.obj (op T')} (h : g' = F.map t.op g) :
     (fibredCategory B S hS F).val.p.IsHomLift t (elemHom F t h) :=
   Functor.IsHomLift.map (p := (fibredCategory B S hS F).val.p) (elemHom F t h)
@@ -90,18 +91,18 @@ theorem elem_fiber_eq {o o' : (fibredCategory B S hS F).val.obj} (u : o ⟶ o') 
   Discrete.eq_of_hom u.fiber
 
 /-- The section of `F` over `T` named by an object of the category of elements lying over `T`. -/
-def elemSecAt (o : (fibredCategory B S hS F).val.obj) (T : BigFppfOver B S hS)
+def elemSecAt (o : (fibredCategory B S hS F).val.obj) (T : AlgebraicGeometry.BigFppfOver B S hS)
     (h : o.base = T) : F.obj (op T) :=
   F.map (eqToHom h.symm).op o.fiber.as
 
 /-- The section named by the object `(T, g)` over `T` is `g`. -/
 @[simp]
-theorem elemSecAt_elemObj (T : BigFppfOver B S hS) (g : F.obj (op T)) (h : T = T) :
+theorem elemSecAt_elemObj (T : AlgebraicGeometry.BigFppfOver B S hS) (g : F.obj (op T)) (h : T = T) :
     elemSecAt F (elemObj F T g) T h = g := by
   simp [elemSecAt]
 
 /-- **An arrow of the category of elements over `t` relates the two sections by `F(t)`.** -/
-theorem elemSecAt_hom {o o' : (fibredCategory B S hS F).val.obj} {T T' : BigFppfOver B S hS}
+theorem elemSecAt_hom {o o' : (fibredCategory B S hS F).val.obj} {T T' : AlgebraicGeometry.BigFppfOver B S hS}
     (t : T ⟶ T') (u : o ⟶ o') [(fibredCategory B S hS F).val.p.IsHomLift t u]
     (h : o.base = T) (h' : o'.base = T') :
     elemSecAt F o T h = F.map t.op (elemSecAt F o' T' h') := by
@@ -114,12 +115,12 @@ theorem elemSecAt_hom {o o' : (fibredCategory B S hS F).val.obj} {T T' : BigFppf
   simp
 
 /-- Transporting a section of `F` along an equality `T = T'` and back gives the original section. -/
-theorem map_eqToHom_op_map_eqToHom_op {T T' : BigFppfOver B S hS} (h : T = T')
+theorem map_eqToHom_op_map_eqToHom_op {T T' : AlgebraicGeometry.BigFppfOver B S hS} (h : T = T')
     (z : F.obj (op T)) : F.map (eqToHom h).op (F.map (eqToHom h.symm).op z) = z := by
   subst h
   simp
 
-variable {T₀ T₁ : BigFppfOver B S hS} (e₀ : F.obj (op T₀)) (a : T₀ ⟶ T₁)
+variable {T₀ T₁ : AlgebraicGeometry.BigFppfOver B S hS} (e₀ : F.obj (op T₀)) (a : T₀ ⟶ T₁)
 
 /-- The lifts of `(T₀, e₀)` along `a`. -/
 abbrev ElemLiftFib :=
@@ -191,7 +192,7 @@ def toElemLift (ℓ : ElemLiftFib F e₀ a) :
 
 /-- **The lift classes of `(T₀, e₀)` along `a` are the sections over `T₁` restricting to `e₀`.** -/
 def elemLiftClassEquiv :
-    Quotient (isIsomorphicSetoid (ElemLiftFib F e₀ a)) ≃ {g : F.obj (op T₁) // F.map a.op g = e₀}
+    _root_.Quotient (isIsomorphicSetoid (ElemLiftFib F e₀ a)) ≃ {g : F.obj (op T₁) // F.map a.op g = e₀}
     where
   toFun := Quotient.lift (fun ℓ ↦ ⟨elemLiftSec F e₀ a ℓ, elemLiftSec_cond F e₀ a ℓ⟩)
     (fun _ _ ⟨i⟩ ↦ Subtype.ext (elemLiftSec_eq_of_hom F e₀ a i.hom))
@@ -220,7 +221,7 @@ theorem elemLiftClassEquiv_symm_apply (g : {g : F.obj (op T₁) // F.map a.op g 
 
 /-- The arrow between the lifts named by `g` and by its restriction along `m : T₂ ⟶ T₁`, for a
 second arrow `a₂ : T₀ ⟶ T₂` with `a₂ ≫ m = a`. -/
-theorem exists_elemLift_hom {T₂ : BigFppfOver B S hS} (a₂ : T₀ ⟶ T₂) (m : T₂ ⟶ T₁)
+theorem exists_elemLift_hom {T₂ : AlgebraicGeometry.BigFppfOver B S hS} (a₂ : T₀ ⟶ T₂) (m : T₂ ⟶ T₁)
     (hm : a₂ ≫ m = a) (g : F.obj (op T₁)) (hg : e₀ = F.map a.op g)
     (hg₂ : e₀ = F.map a₂.op (F.map m.op g)) :
     ∃ φ : (elemLift F e₀ a₂ (F.map m.op g) hg₂).val.right ⟶ (elemLift F e₀ a g hg).val.right,
@@ -232,3 +233,4 @@ theorem exists_elemLift_hom {T₂ : BigFppfOver B S hS} (a₂ : T₀ ⟶ T₂) (
 end ElementsLifts
 
 end Deformation.Artin
+end Stacks

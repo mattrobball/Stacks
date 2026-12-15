@@ -79,7 +79,7 @@ theorem exists_span_eq_stalkIdeal_of_isOpenImmersion (I : X.IdealSheafData) (k :
     (hI : IsQuasiRegularImmersion (I.comap k).subschemeι) :
     ∃ (r : ℕ) (d : Fin r → X.presheaf.stalk x),
       stalkIdeal I x hx = Ideal.span (Set.range d) ∧
-        IsQuasiRegular (X.presheaf.stalk x) (List.ofFn d) := by
+        RingTheory.Sequence.IsQuasiRegular (X.presheaf.stalk x) (List.ofFn d) := by
   subst hxy
   obtain ⟨r, d', hspan, hqr⟩ := exists_span_eq_stalkIdeal_isQuasiRegular (I.comap k) hI y hy
   have _ : IsIso (k.stalkMap y) := (IsOpenImmersion.iff_isIso_stalkMap.mp inferInstance).2 y
@@ -111,7 +111,7 @@ theorem exists_mem_stalkIdeal_isRegular_quotient (f : X ⟶ S) [LocallyOfFiniteT
     (hfib : ∃ V : (f.fiber (f x)).Opens, f.asFiber x ∈ V ∧ IsQuasiRegularImmersion
       (((T.comap (f.fiberι (f x))).comap V.ι).subschemeι)) :
     ∃ (r : ℕ) (d : Fin r → X.presheaf.stalk x), (∀ i, d i ∈ stalkIdeal T x hx) ∧
-      IsRegular (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
+      RingTheory.Sequence.IsRegular (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
             (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))))
           (List.ofFn fun i => Ideal.Quotient.mk (Ideal.map (f.stalkMap x).hom
             (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x)))) (d i)) ∧
@@ -136,8 +136,8 @@ theorem exists_mem_stalkIdeal_isRegular_quotient (f : X ⟶ S) [LocallyOfFiniteT
       (stalkIdeal_ne_top (T.comap (f.fiberι (f x))) _ hφsupp) ?_
     rw [hspan]
     exact Ideal.subset_span ⟨i, rfl⟩
-  have hregF : IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) (List.ofFn dF) :=
-    IsRegular.of_isQuasiRegular_of_mem_maximalIdeal hmem hqr
+  have hregF : RingTheory.Sequence.IsRegular ((f.fiber (f x)).presheaf.stalk (f.asFiber x)) (List.ofFn dF) :=
+    RingTheory.Sequence.IsRegular.of_isQuasiRegular_of_mem_maximalIdeal hmem hqr
   set P : Ideal (X.presheaf.stalk x) := Ideal.map (f.stalkMap x).hom
     (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) with hP
   set ψ : (X.presheaf.stalk x ⧸ P) →+*

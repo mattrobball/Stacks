@@ -76,14 +76,15 @@ statements below rather than consequences of them.
 * [Stacks Project, Tag 09LK](https://stacks.math.columbia.edu/tag/09LK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DGCategory
 
 universe v₂ u₂ v₁ u₁ v u r
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open CategoryTheory.ObjectProperty
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.CategoryTheory.ObjectProperty
 
 variable {R : Type r} [CommRing R] (C : DGCategory.{v, u} R) (K : C.Obj)
   (L : (rightModuleCategory.{v} C).K ⥤ (rightModuleCategory.{v} C).K)
@@ -124,14 +125,14 @@ localization `q`. Its target is the quotient of `K(Mod^dg(C))` by the acyclic mo
 quotient by `N`. -/
 noncomputable def derivedReflectorDescent (hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X)) :
     DA ⥤ RightModule.derivedCategory C :=
-  Z.descend q (Φ ⋙ L ⋙ RightModule.derivedQ C) (isZero_derivedQ_comp_obj C L Φ Z hΦ)
+  (CategoryTheory.ObjectProperty.descend Z q (Φ ⋙ L ⋙ RightModule.derivedQ C) (isZero_derivedQ_comp_obj C L Φ Z hΦ))
 
 /-- `J` is a lifting of `Φ ⋙ L ⋙ Q` along the localization `q` with respect to `Z.trW`. -/
 noncomputable instance (hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X)) :
     Localization.Lifting q Z.trW (Φ ⋙ L ⋙ RightModule.derivedQ C)
       (derivedReflectorDescent C L Φ Z q hΦ) :=
   inferInstanceAs (Localization.Lifting q Z.trW (Φ ⋙ L ⋙ RightModule.derivedQ C)
-    (Z.descend q (Φ ⋙ L ⋙ RightModule.derivedQ C) (isZero_derivedQ_comp_obj C L Φ Z hΦ)))
+    ((CategoryTheory.ObjectProperty.descend Z q (Φ ⋙ L ⋙ RightModule.derivedQ C) (isZero_derivedQ_comp_obj C L Φ Z hΦ))))
 
 /-- `J` commutes with the shift by `ℤ`, with the structure induced through the localization `q`
 from that of `Φ ⋙ L ⋙ Q`. -/
@@ -144,14 +145,14 @@ noncomputable instance (hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X)) :
 instance isTriangulated_derivedReflectorDescent
     (hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X)) :
     (derivedReflectorDescent C L Φ Z q hΦ).IsTriangulated :=
-  Z.isTriangulated_descend q (Φ ⋙ L ⋙ RightModule.derivedQ C)
-    (isZero_derivedQ_comp_obj C L Φ Z hΦ)
+  (CategoryTheory.ObjectProperty.isTriangulated_descend Z q (Φ ⋙ L ⋙ RightModule.derivedQ C)
+    (isZero_derivedQ_comp_obj C L Φ Z hΦ))
 
 /-- Restricting `J` along the localization `q` gives back `X ↦ L (Φ X)` in `D(C)`. -/
 noncomputable def derivedReflectorDescentCompIso
     (hΦ : ∀ X, Z X → IsZero ((Φ ⋙ L).obj X)) :
     q ⋙ derivedReflectorDescent C L Φ Z q hΦ ≅ Φ ⋙ L ⋙ RightModule.derivedQ C :=
-  Z.descendCompIso q (Φ ⋙ L ⋙ RightModule.derivedQ C) (isZero_derivedQ_comp_obj C L Φ Z hΦ)
+  (CategoryTheory.ObjectProperty.descendCompIso Z q (Φ ⋙ L ⋙ RightModule.derivedQ C) (isZero_derivedQ_comp_obj C L Φ Z hΦ))
 
 /-- **`R̃ = ev_K ∘ J : D(A) ⥤ D(E)`**, the exact functor of step 2 of [Stacks, Tag 09LK] with
 values in the derived category of right differential graded modules over the endomorphism
@@ -230,3 +231,4 @@ theorem yonedaOnK_comp_evaluationOnK_comp_derivedQ :
 end DGCategory
 
 end
+end Stacks

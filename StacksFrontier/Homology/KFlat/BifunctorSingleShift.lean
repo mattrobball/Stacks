@@ -54,11 +54,13 @@ is the degree-`n` term of that shift, so a variable index makes the statement il
 * [Stacks Project, Tag 0944](https://stacks.math.columbia.edu/tag/0944)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 open StacksDraft.TotalSingleRow
 
@@ -161,3 +163,4 @@ lemma ι_totalSingleShiftIso_hom (K : CochainComplex A ℤ) (M : B) (q n : ℤ) 
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

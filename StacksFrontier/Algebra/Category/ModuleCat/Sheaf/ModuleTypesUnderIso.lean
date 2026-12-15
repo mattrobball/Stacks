@@ -53,7 +53,7 @@ are unchanged; the cokernel projection is composed with the isomorphism, and the
 cofork is transported by `CategoryTheory.Limits.Cofork.ext`.  Both index types are
 preserved. -/
 theorem isPresentedByGlobalSections_of_iso {F G : _root_.SheafOfModules.{w} R} (e : F ≅ G)
-    (h : F.IsPresentedByGlobalSections) : G.IsPresentedByGlobalSections := by
+    (h : (IsPresentedByGlobalSections F)) : (IsPresentedByGlobalSections G) := by
   obtain ⟨I, K, P, Q, ι, κ, hP, hQ, a, b, hab, ⟨hc⟩⟩ := h
   exact ⟨I, K, P, Q, ι, κ, hP, hQ, a, b ≫ e.hom,
     by rw [← Category.assoc, hab, zero_comp], ⟨hc.ofIsoColimit (Cofork.ext e rfl)⟩⟩
@@ -63,8 +63,8 @@ modules**, Stacks 03DE (7).  This is
 `Stacks.SheafOfModules.Intrinsic.isPresentedByGlobalSections_of_iso` with the two index types
 kept at `Fin n` and `Fin k`, so no finiteness is lost. -/
 theorem isFinitelyPresentedByGlobalSections_of_iso {F G : _root_.SheafOfModules.{w} R}
-    (e : F ≅ G) (h : F.IsFinitelyPresentedByGlobalSections) :
-    G.IsFinitelyPresentedByGlobalSections := by
+    (e : F ≅ G) (h : (IsFinitelyPresentedByGlobalSections F)) :
+    (IsFinitelyPresentedByGlobalSections G) := by
   obtain ⟨n, k, P, Q, ι, κ, hP, hQ, a, b, hab, ⟨hc⟩⟩ := h
   exact ⟨n, k, P, Q, ι, κ, hP, hQ, a, b ≫ e.hom,
     by rw [← Category.assoc, hab, zero_comp], ⟨hc.ofIsoColimit (Cofork.ext e rfl)⟩⟩
@@ -77,15 +77,15 @@ variable [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCom
 Stacks 03DE (3).  The generating family is carried across by
 `SheafOfModules.GeneratingSections.equivOfIso`. -/
 theorem isGeneratedByGlobalSections_of_iso {F G : _root_.SheafOfModules.{w} R} (e : F ≅ G)
-    (h : F.IsGeneratedByGlobalSections) : G.IsGeneratedByGlobalSections :=
+    (h : (IsGeneratedByGlobalSections F)) : (IsGeneratedByGlobalSections G) :=
   ⟨_root_.SheafOfModules.GeneratingSections.equivOfIso e h.some⟩
 
 /-- **Generation by `r` global sections is invariant under isomorphism of sheaves of modules**,
 Stacks 03DE (4).  `SheafOfModules.GeneratingSections.equivOfIso` leaves the index type of the
 generating family unchanged, so the same `r` works. -/
 theorem isGeneratedByGlobalSectionsOfCard_of_iso {F G : _root_.SheafOfModules.{w} R} (e : F ≅ G)
-    (r : ℕ) (h : F.IsGeneratedByGlobalSectionsOfCard r) :
-    G.IsGeneratedByGlobalSectionsOfCard r :=
+    (r : ℕ) (h : (IsGeneratedByGlobalSectionsOfCard F r)) :
+    (IsGeneratedByGlobalSectionsOfCard G r) :=
   ⟨_root_.SheafOfModules.GeneratingSections.equivOfIso e h.choose, h.choose_spec⟩
 
 end Generation

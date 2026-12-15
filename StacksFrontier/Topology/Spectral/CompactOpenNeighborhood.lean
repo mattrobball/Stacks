@@ -42,6 +42,7 @@ of `E`.
 * [Stacks Project, Lemma 0902](https://stacks.math.columbia.edu/tag/0902)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -148,3 +149,4 @@ def neighborhoodDiagram [SpectralSpace X] (E : Set X) :
 end SpectralSubset
 
 end
+end Stacks

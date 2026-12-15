@@ -102,13 +102,15 @@ rather than restated.
 * [Stacks Project, Tag 03DJ](https://stacks.math.columbia.edu/tag/03DJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-! ### Exactness of `j_!` and of restriction
 
@@ -154,7 +156,7 @@ private theorem restrict_comp_zero
     {M₁ M₂ M₃ : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)}
     (a : M₁ ⟶ M₂) (b : M₂ ⟶ M₃) (hab : a ≫ b = 0) : a.over U ≫ b.over U = 0 :=
   ((ShortComplex.mk a b hab).map
-    (overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U)).zero
+    (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U)).zero
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Restriction to `U` is exact**, in the form used below: it carries a short exact sequence of
@@ -168,7 +170,7 @@ private theorem restrict_shortExact
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U
   have hc := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U
-  exact h.map_of_exact (overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U)
+  exact h.map_of_exact (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- **Restriction to `U` preserves acyclicity**, being exact. -/
@@ -176,14 +178,14 @@ private theorem restrict_acyclic
     (K : CochainComplex
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)) ℤ)
     (hK : K.Acyclic) :
-    (((overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
+    (((SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O)
       U).mapHomologicalComplex (ComplexShape.up ℤ)).obj K).Acyclic := by
   have hl := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U
   have hc := Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits
     (R := (Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U
   exact fun i => ShortComplex.Exact.map (hK i)
-    (overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U)
+    (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := J)) O) U)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- `j_!` carries a zero composite to a zero composite. -/
@@ -330,3 +332,4 @@ theorem dgExtensionByZeroRegular_isKFlat :
 end SheafOfModules
 
 end
+end Stacks

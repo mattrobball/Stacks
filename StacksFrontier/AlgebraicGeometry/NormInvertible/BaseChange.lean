@@ -58,7 +58,7 @@ the transition units of `ℒ`. The compatibility of the two norms makes these eq
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 open Stacks.Norm (MorphismNorm MorphismNormMap)
 
@@ -230,7 +230,7 @@ with `Norm` the canonical norm of Tag 0BD2 on both sides. -/
 theorem pullbackPicardClass_normInvertible_baseChange (f : X ⟶ Y) (f' : X' ⟶ Y')
     (g' : X' ⟶ X) (g : Y' ⟶ Y) (d : ℕ) [Morphisms.IsFiniteLocallyFreeOfRank f d]
     [Morphisms.IsFiniteLocallyFreeOfRank f' d] (hd : 0 < d) (sq : IsPullback g' f' f g)
-    (L : X.Modules) (hL : IsInvertible X.presheaf X.ringCatIsSheaf L) :
+    (L : X.Modules) (hL : IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank f d
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank f' d
     haveI := hL
@@ -238,16 +238,16 @@ theorem pullbackPicardClass_normInvertible_baseChange (f : X ⟶ Y) (f' : X' ⟶
         (normInvertible f (finiteLocallyFreeNormOfRank f d hd).val.toMorphismNormMap L)
         (isInvertible_normInvertible f _ L
           (hasTrivializingTargetCover_of_isFinite_of_isInvertible f L hL)) =
-      Y'.picardClass
+      (AlgebraicGeometry.Scheme.picardClass Y'
         (normInvertible f' (finiteLocallyFreeNormOfRank f' d hd).val.toMorphismNormMap
           ((modulePullback g'.toLRSHom.toShHom).obj L))
         (isInvertible_normInvertible f' _ _
           (hasTrivializingTargetCover_of_isFinite_of_isInvertible f' _
-            (Stacks.RingedSpace.modulePullback_isInvertible _ L))) := by
+            (Stacks.RingedSpace.modulePullback_isInvertible _ L)))) := by
   have := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank f d
   have := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank f' d
   have := hL
-  refine (Y'.picardClass_eq_iff _ _ _ _).mpr ⟨pullbackNormInvertibleIso f f' g' g sq.w _ _
+  refine ((AlgebraicGeometry.Scheme.picardClass_eq_iff Y' _ _ _ _)).mpr ⟨pullbackNormInvertibleIso f f' g' g sq.w _ _
     (fun U s => finiteLocallyFreeNormOfRank_app_baseChange f f' g' g d hd sq U s) L hL
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible f L hL)
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible f' _
@@ -256,11 +256,11 @@ theorem pullbackPicardClass_normInvertible_baseChange (f : X ⟶ Y) (f' : X' ⟶
 /-- **The norm of a trivial invertible module is trivial**, for a finite morphism with a norm of
 some degree: the norm is additive on Picard classes (Tag 0BCY). -/
 theorem picardClass_normInvertible_eq_zero (f : X ⟶ Y) [IsFinite f] {d : ℕ}
-    (N : MorphismNorm f d) (L : X.Modules) (hL : IsInvertible X.presheaf X.ringCatIsSheaf L)
-    (h0 : X.picardClass L hL = 0) :
-    Y.picardClass (normInvertible f N.toMorphismNormMap L)
+    (N : MorphismNorm f d) (L : X.Modules) (hL : IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) L)
+    (h0 : (AlgebraicGeometry.Scheme.picardClass X L hL) = 0) :
+    (AlgebraicGeometry.Scheme.picardClass Y (normInvertible f N.toMorphismNormMap L)
         (isInvertible_normInvertible f N.toMorphismNormMap L
-          (hasTrivializingTargetCover_of_isFinite_of_isInvertible f L hL)) = 0 := by
+          (hasTrivializingTargetCover_of_isFinite_of_isInvertible f L hL))) = 0 := by
   obtain ⟨F, hF⟩ := exists_normPicardAddMonoidHom f N
   exact (hF L hL).symm.trans ((congrArg F h0).trans (map_zero F))
 

@@ -30,7 +30,9 @@ flatness over `A` passes between `P` and `D ⊗[C] P`.
 
 @[expose] public section
 
+namespace Stacks
 namespace TensorProduct.AlgebraTensorModule
+open scoped _root_.TensorProduct _root_.TensorProduct.AlgebraTensorModule
 
 variable {A C D P : Type*} [CommRing A] [CommRing C] [Algebra A C]
   [AddCommGroup D] [Module A D] [Module C D] [IsScalarTower A C D]
@@ -40,8 +42,8 @@ variable {A C D P : Type*} [CommRing A] [CommRing C] [Algebra A C]
 /-- Naturality in `X` of the heterobasic associativity isomorphism
 `(D ⊗_C P) ⊗_A X ≅ D ⊗_C (P ⊗_A X)`: it carries `(D ⊗_C P) ⊗_A u` to `D ⊗_C (P ⊗_A u)`. -/
 theorem assoc_comp_lTensor (u : X →ₗ[A] Y) :
-    (assoc A C C D P Y).toLinearMap ∘ₗ lTensor C (D ⊗[C] P) u =
-      LinearMap.lTensor D (lTensor C P u) ∘ₗ assoc A C C D P X := by
+    (TensorProduct.AlgebraTensorModule.assoc A C C D P Y).toLinearMap ∘ₗ TensorProduct.AlgebraTensorModule.lTensor C (D ⊗[C] P) u =
+      LinearMap.lTensor D (TensorProduct.AlgebraTensorModule.lTensor C P u) ∘ₗ TensorProduct.AlgebraTensorModule.assoc A C C D P X := by
   ext
   rfl
 
@@ -49,16 +51,17 @@ theorem assoc_comp_lTensor (u : X →ₗ[A] Y) :
 tensoring `P ⊗_A u` with `D` over `C`; so the two have the same injectivity. -/
 theorem lTensor_baseChange_injective_iff (u : X →ₗ[A] Y) :
     Function.Injective (LinearMap.lTensor (D ⊗[C] P) u) ↔
-      Function.Injective (LinearMap.lTensor D (lTensor C P u)) := by
-  rw [← coe_lTensor (A := C), ← EquivLike.comp_injective _ (assoc A C C D P Y),
+      Function.Injective (LinearMap.lTensor D (TensorProduct.AlgebraTensorModule.lTensor C P u)) := by
+  rw [← TensorProduct.AlgebraTensorModule.coe_lTensor (A := C), ← EquivLike.comp_injective _ (TensorProduct.AlgebraTensorModule.assoc A C C D P Y),
     ← LinearEquiv.coe_toLinearMap, ← LinearMap.coe_comp, assoc_comp_lTensor, LinearMap.coe_comp,
     LinearEquiv.coe_toLinearMap, EquivLike.injective_comp]
 
 end TensorProduct.AlgebraTensorModule
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
-open TensorProduct TensorProduct.AlgebraTensorModule
+open TensorProduct _root_.TensorProduct TensorProduct.AlgebraTensorModule _root_.TensorProduct.AlgebraTensorModule
 
 variable {A C D P : Type*} [CommRing A] [CommRing C] [Algebra A C]
   [AddCommGroup D] [Module A D] [Module C D] [IsScalarTower A C D]
@@ -86,3 +89,4 @@ theorem of_tensorProduct_of_faithfullyFlat [Module.FaithfullyFlat C D]
   exact Module.Flat.lTensor_preserves_injective_linearMap _ hu
 
 end Module.Flat
+end Stacks

@@ -37,7 +37,8 @@ the target Galois category.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 
 universe u v u' v' w
@@ -411,3 +412,4 @@ public theorem injective_inducedHom_iff_exists_epi_mono_of_fiberIso
   injective_inducedHom_iff_exists_epi_mono F F' H t (galoisFunctorDataOfFiberIso F F' H t)
 
 end CategoryTheory
+end Stacks

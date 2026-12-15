@@ -32,22 +32,24 @@ sheaves `R^q 𝒦_U(𝓕)` which the dévissage of Exposé XVIII-A, Lemma 2.2 us
 * [Stacks Project, Tag 093X](https://stacks.math.columbia.edu/tag/093X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {X : Scheme.{u}} (U : X.Opens)
+variable {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
 
 /-- Restriction to `U` is left adjoint to direct image along `j : U ⟶ X`, on sections. -/
 abbrev complementAdj :
     Stacks.EtaleCohomology.etaleRestriction.{u, 0} U.ι ⊣
       Stacks.EtaleCohomology.smallEtalePushforwardAb U.ι :=
   (Etale.smallEtaleComposeBaseChangeAdj U.ι).sheafPushforwardContinuous
-    (E := AddCommGrpCat.{u + 1}) (smallEtaleTopology U.toScheme) (smallEtaleTopology X)
+    (E := AddCommGrpCat.{u + 1}) (AlgebraicGeometry.Scheme.smallEtaleTopology U.toScheme) (AlgebraicGeometry.Scheme.smallEtaleTopology X)
 
 /-- The unit of `complementAdj U` at `P`, on a section over `W`, is restriction along the
 counit `W ×_X U ⟶ W`. -/
@@ -99,7 +101,7 @@ theorem landsIn_complementCounit (W : X.Etale) :
   change U.ι (((Stacks.EtaleCohomology.smallEtaleBaseChange U.ι).obj W).hom y) ∈ U
   have := Set.mem_range_self (f := U.ι.base)
     (((Stacks.EtaleCohomology.smallEtaleBaseChange U.ι).obj W).hom y)
-  rwa [Scheme.Opens.range_ι] at this
+  rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at this
 
 /-- The composite `𝒦_U(𝓕) ⟶ 𝓕 ⟶ j_*(𝓕|_U)` vanishes. -/
 theorem supportedSubsheafι_comp_unit :
@@ -110,7 +112,7 @@ theorem supportedSubsheafι_comp_unit :
 
 /-- The short complex `𝒦_U(𝓕) ⟶ 𝓕 ⟶ j_*(𝓕|_U)`. -/
 abbrev supportedShortComplex (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
-  NatTrans.appShortComplex (supportedSubsheafι U) (complementAdj U).unit
+  CategoryTheory.NatTrans.appShortComplex (supportedSubsheafι U) (complementAdj U).unit
     (supportedSubsheafι_comp_unit U) P
 
 /-- The sequence `0 ⟶ 𝒦_U(𝓕) ⟶ 𝓕 ⟶ j_*(𝓕|_U)` is exact: `𝒦_U(𝓕)` is the kernel. -/
@@ -133,7 +135,7 @@ theorem supportedShortComplex_exact (P : Sheaf X.smallEtaleTopology AddCommGrpCa
 
 /-- The counit `W ×_X U ⟶ W` is a monomorphism, since `U ⟶ X` is one. -/
 instance mono_complementCounit (W : X.Etale) : Mono (complementCounit U W) := by
-  apply Functor.mono_of_mono_map (Scheme.Etale.forget X ⋙ Over.forget X)
+  apply Functor.mono_of_mono_map (AlgebraicGeometry.Scheme.Etale.forget X ⋙ Over.forget X)
   change Mono (pullback.fst W.hom U.ι)
   infer_instance
 
@@ -171,15 +173,15 @@ variable {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
 /-- The stalk of the supported subsheaf at a geometric point over `U` vanishes. -/
 theorem isZero_stalk_supportedSubsheaf_of_mem (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
-    (s : Spec (.of Ω) ⟶ X) (hs : s (IsLocalRing.closedPoint Ω) ∈ U) :
+    (s : AlgebraicGeometry.Spec (.of Ω) ⟶ X) (hs : s (IsLocalRing.closedPoint Ω) ∈ U) :
     IsZero ((Stacks.EtaleCohomology.smallEtaleStalkAb s).obj ((supportedSubsheaf U).obj P)) := by
   have hrange : Set.range s ⊆ Set.range U.ι := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro _ ⟨z, rfl⟩
     rw [Subsingleton.elim z (IsLocalRing.closedPoint Ω)]
     exact hs
-  let s' : Spec (.of Ω) ⟶ U.toScheme := IsOpenImmersion.lift U.ι s hrange
-  have hs' : s' ≫ U.ι = s := IsOpenImmersion.lift_fac _ _ _
+  let s' : AlgebraicGeometry.Spec (.of Ω) ⟶ U.toScheme := AlgebraicGeometry.IsOpenImmersion.lift U.ι s hrange
+  have hs' : s' ≫ U.ι = s := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have hzero : IsZero ((Stacks.EtaleCohomology.smallEtalePullbackAb U.ι).obj
       ((supportedSubsheaf U).obj P)) :=
     (isZero_etaleRestriction_supportedSubsheaf U P).of_iso
@@ -191,24 +193,24 @@ theorem isZero_stalk_supportedSubsheaf_of_mem (P : Sheaf X.smallEtaleTopology Ad
 /-- **The stalks of `R^q 𝒦_U(𝓕)` at geometric points over `U` vanish.** -/
 theorem isZero_stalk_rightDerived_supportedSubsheaf_of_mem
     (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
-    (s : Spec (.of Ω) ⟶ X) (hs : s (IsLocalRing.closedPoint Ω) ∈ U) :
+    (s : AlgebraicGeometry.Spec (.of Ω) ⟶ X) (hs : s (IsLocalRing.closedPoint Ω) ∈ U) :
     IsZero ((Stacks.EtaleCohomology.smallEtaleStalkAb s).obj
       (((supportedSubsheaf U).rightDerived q).obj P)) :=
   (isZero_rightDerived_obj_of_forall_isZero _
     (fun A => isZero_stalk_supportedSubsheaf_of_mem U A s hs) P q).of_iso
-    ((Functor.rightDerivedCompIso (supportedSubsheaf U)
+    ((CategoryTheory.Functor.rightDerivedCompIso (supportedSubsheaf U)
       (Stacks.EtaleCohomology.smallEtaleStalkAb s) q).app P).symm
 
 /-- **The stalk of `R^{n+1} 𝒦_U(𝓕)` is a quotient of that of `R^n j_*(𝓕|_U)`**: if the latter
 vanishes at a geometric point, so does the former. -/
 theorem isZero_stalk_rightDerived_supportedSubsheaf_succ
-    (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (n : ℕ) (s : Spec (.of Ω) ⟶ X)
+    (P : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) (n : ℕ) (s : AlgebraicGeometry.Spec (.of Ω) ⟶ X)
     (h : IsZero ((Stacks.EtaleCohomology.smallEtaleStalkAb s).obj
       (((Stacks.EtaleCohomology.smallEtalePushforwardAb U.ι).rightDerived n).obj
         ((Stacks.EtaleCohomology.etaleRestriction.{u, 0} U.ι).obj P)))) :
     IsZero ((Stacks.EtaleCohomology.smallEtaleStalkAb s).obj
       (((supportedSubsheaf U).rightDerived (n + 1)).obj P)) := by
-  have hex := exact_rightDerived_composableArrows₅ (supportedSubsheafι U) (complementAdj U).unit
+  have hex := CategoryTheory.exact_rightDerived_composableArrows₅ (supportedSubsheafι U) (complementAdj U).unit
     (supportedSubsheafι_comp_unit U)
     (fun I hI => @supportedShortComplex_shortExact_of_injective X U I hI) (injectiveResolution P) n
   have hepi := (hex.exact 2).epi_f ((CategoryTheory.isZero_rightDerived_id_obj P n).eq_of_tgt _ _)
@@ -216,10 +218,11 @@ theorem isZero_stalk_rightDerived_supportedSubsheaf_succ
       (((Stacks.EtaleCohomology.etaleRestriction.{u, 0} U.ι ⋙
         Stacks.EtaleCohomology.smallEtalePushforwardAb U.ι).rightDerived n).obj P)) :=
     h.of_iso ((Stacks.EtaleCohomology.smallEtaleStalkAb s).mapIso
-      (Functor.rightDerivedCompIsoOfPreservesInjectiveObjects _ _ P n))
+      (CategoryTheory.Functor.rightDerivedCompIsoOfPreservesInjectiveObjects _ _ P n))
   exact @IsZero.of_epi _ _ _ _ _ ((Stacks.EtaleCohomology.smallEtaleStalkAb s).map _)
     (@Functor.map_epi _ _ _ _ _ _ _ _ _ hepi) h0
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

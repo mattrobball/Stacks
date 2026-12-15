@@ -57,15 +57,17 @@ All coefficient rings live in the universe `max (u + 1) w` of the module section
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Stacks.ModuleSheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Stacks.ModuleSheaf
 
 universe t t' t'' w u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Sheaf.monoidalCategory derivedMonoidal
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Change of rings -/
 
@@ -73,28 +75,28 @@ section ChangeOfRings
 
 variable {Λ S : Type (max (u + 1) w)} [CommRing Λ] [CommRing S] [IsNoetherianRing Λ]
   [IsNoetherianRing S] {f : Λ →+* S}
-  [HasDerivedCategory.{t} (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))]
-  [HasDerivedCategory.{t'} (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S))]
+  [HasDerivedCategory.{t} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))]
+  [HasDerivedCategory.{t'} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S))]
 
 /-- **Membership in `D_c^-` is detected by restriction of scalars along a surjective ring
 map**: an object of `D(X_proét, S)` is bounded above with constructible cohomology sheaves
 exactly when it is so as an object of `D(X_proét, Λ)`. -/
 theorem minus_and_isConstructibleModuleSheaf'_homology_restrictScalars_iff
     (hf : Function.Surjective f)
-    (L : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S))) :
+    (L : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} S))) :
     (DerivedCategory.TStructure.t.minus
-        ((restrictScalars (Scheme.ProEt.topology X) f).mapDerivedCategory.obj L) ∧
+        ((restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f).mapDerivedCategory.obj L) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
         ((DerivedCategory.homologyFunctor _ i).obj
-          ((restrictScalars (Scheme.ProEt.topology X) f).mapDerivedCategory.obj L))) ↔
+          ((restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f).mapDerivedCategory.obj L))) ↔
       (DerivedCategory.TStructure.t.minus L ∧
         ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X S
           ((DerivedCategory.homologyFunctor _ i).obj L)) := by
-  let R := restrictScalars (Scheme.ProEt.topology X) f
+  let R := restrictScalars (AlgebraicGeometry.Scheme.ProEt.topology X) f
   have := isWeakSerreClass_isConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
   let e : ∀ i, (DerivedCategory.homologyFunctor _ i).obj (R.mapDerivedCategory.obj L) ≅
       R.obj ((DerivedCategory.homologyFunctor _ i).obj L) :=
-    fun i => (R.mapDerivedCategoryHomologyIso i).app L
+    fun i => ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso R i)).app L
   have hz : ∀ F, IsZero (R.obj F) ↔ IsZero F := fun F => ⟨fun h => by
     rw [IsZero.iff_id_eq_zero] at h ⊢
     exact R.map_injective (by rw [R.map_id, h, R.map_zero]), R.map_isZero⟩
@@ -114,13 +116,13 @@ end ChangeOfRings
 section Reduction
 
 variable {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ] (I : Ideal Λ)
-  [HasDerivedCategory.{t} (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))]
+  [HasDerivedCategory.{t} (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))]
 
 /-- `D_c^-(X_proét, Λ)` is closed under extensions: in a distinguished triangle whose outer
 vertices are bounded above with constructible cohomology sheaves, so is the middle vertex. -/
 theorem minus_and_isConstructibleModuleSheaf'_homology_obj₂
     (T : Pretriangulated.Triangle
-      (DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))))
+      (DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))))
     (hT : T ∈ distTriang _)
     (h₁ : DerivedCategory.TStructure.t.minus T.obj₁ ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
@@ -138,7 +140,7 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_obj₂
 
 /-- Membership in `D_c^-(X_proét, Λ)` is invariant under isomorphism. -/
 private theorem minus_and_isConstructibleModuleSheaf'_homology_of_iso
-    {A B : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))}
+    {A B : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))}
     (e : A ≅ B)
     (h : DerivedCategory.TStructure.t.minus A ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
@@ -151,14 +153,14 @@ private theorem minus_and_isConstructibleModuleSheaf'_homology_of_iso
     ObjectProperty.prop_of_iso _ ((DerivedCategory.homologyFunctor _ i).mapIso e) (h.2 i)⟩
 
 variable [HasDerivedCategory.{t'}
-    (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I)))]
+    (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I)))]
 
 /-- **The graded pieces.** If `K ⊗_Λ^L Λ/I` lies in `D_c^-(X_proét, Λ/I)`, then for every
 finitely generated `Λ`-module `M` killed by `I`, the derived tensor product `M ⊗_Λ^L K` lies in
 `D_c^-(X_proét, Λ)`: regarding `M` as a `Λ/I`-module, it is `M ⊗_{Λ/I}^L (K ⊗_Λ^L Λ/I)` read
 over `Λ`, by the projection formula, and Tag 09BQ applies over `Λ/I`. -/
 theorem minus_and_isConstructibleModuleSheaf'_homology_tensor_of_annihilated
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (hK : DerivedCategory.TStructure.t.minus
         ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X (Λ ⧸ I)
@@ -168,12 +170,12 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_tensor_of_annihilated
     (hkill : Module.IsTorsionBySet Λ M I) :
     DerivedCategory.TStructure.t.minus
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((constantSheaf (Scheme.ProEt.topology X) _).obj M) ⊗ K) ∧
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj M) ⊗ K) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
         ((DerivedCategory.homologyFunctor _ i).obj
           ((DerivedCategory.singleFunctor _ 0).obj
-            ((constantSheaf (Scheme.ProEt.topology X) _).obj M) ⊗ K)) := by
-  let J := Scheme.ProEt.topology X
+            ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj M) ⊗ K)) := by
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let π := Ideal.Quotient.mk I
   let R := restrictScalars J π
   let : Module (Λ ⧸ I) M := hkill.module
@@ -211,14 +213,14 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_tensor_of_annihilated
   exact minus_and_isConstructibleModuleSheaf'_homology_of_iso e'.symm h
 
 variable [∀ n : ℕ, HasDerivedCategory.{t''}
-    (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n)))]
+    (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n)))]
 
 omit [∀ n : ℕ, HasDerivedCategory.{t''}
-    (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n)))] in
+    (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n)))] in
 /-- **The induction on `n`**: if `K ⊗_Λ^L Λ/I` lies in `D_c^-(X_proét, Λ/I)`, then
 `Λ/Iⁿ ⊗_Λ^L K` lies in `D_c^-(X_proét, Λ)` for every `n`. -/
 theorem minus_and_isConstructibleModuleSheaf'_homology_tensor_quotient_pow
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (hK : DerivedCategory.TStructure.t.minus
         ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X (Λ ⧸ I)
@@ -227,21 +229,21 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_tensor_quotient_pow
     (n : ℕ) :
     DerivedCategory.TStructure.t.minus
         ((DerivedCategory.singleFunctor _ 0).obj
-          ((constantSheaf (Scheme.ProEt.topology X) _).obj
+          ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj
             (ModuleCat.of Λ (Λ ⧸ I ^ n))) ⊗ K) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X Λ
         ((DerivedCategory.homologyFunctor _ i).obj
           ((DerivedCategory.singleFunctor _ 0).obj
-            ((constantSheaf (Scheme.ProEt.topology X) _).obj
+            ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj
               (ModuleCat.of Λ (Λ ⧸ I ^ n))) ⊗ K)) := by
-  obtain ⟨s, hs⟩ := exists_commShift_isTriangulated_tensorRight (Scheme.ProEt.topology X) Λ K
+  obtain ⟨s, hs⟩ := exists_commShift_isTriangulated_tensorRight (AlgebraicGeometry.Scheme.ProEt.topology X) Λ K
   let := s
   induction n with
   | zero =>
     have : Subsingleton (Λ ⧸ I ^ 0) :=
       Ideal.Quotient.subsingleton_iff.2 (by rw [pow_zero, Ideal.one_eq_top])
     have hz : IsZero ((DerivedCategory.singleFunctor _ 0).obj
-        ((constantSheaf (Scheme.ProEt.topology X) _).obj
+        ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).obj
           (ModuleCat.of Λ (Λ ⧸ I ^ 0))) ⊗ K) :=
       (tensorRight K).map_isZero (Functor.map_isZero _ (Functor.map_isZero _
         (@ModuleCat.isZero_of_subsingleton _ _ _ this)))
@@ -250,7 +252,7 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_tensor_quotient_pow
   | succ n ih =>
     obtain ⟨a, b, c, hT⟩ := Stacks.ConstantSheaf.exists_distTriang_map_singleTriangle
       (tensorRight K) ((Stacks.ConstantSheaf.idealPowShortComplex Λ I n).map
-        (constantSheaf (Scheme.ProEt.topology X) _))
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _))
       ((Stacks.ConstantSheaf.shortExact_idealPowShortComplex Λ I n).map_of_exact _)
     exact minus_and_isConstructibleModuleSheaf'_homology_obj₂ _ hT
       (minus_and_isConstructibleModuleSheaf'_homology_tensor_of_annihilated I K hK _
@@ -263,7 +265,7 @@ object of `D(X_proét, Λ)`. Set `Kₙ = K ⊗_Λ^L Λ/Iⁿ`, the derived extens
 cohomology sheaves are constructible, then `Kₙ` lies in `D_c^-(X_proét, Λ/Iⁿ)` for all `n`. -/
 @[stacks 09BR]
 theorem minus_and_isConstructibleModuleSheaf'_homology_derivedExtendScalars
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)))
     (hK : DerivedCategory.TStructure.t.minus
         ((derivedExtendScalars _ (Ideal.Quotient.mk I)).obj K) ∧
       ∀ i, IsConstructibleModuleSheaf'.{u, max (u + 1) w, w} X (Λ ⧸ I)
@@ -280,7 +282,7 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_derivedExtendScalars
     (Ideal.Quotient.mk_surjective (I := I ^ n))]
   have h := minus_and_isConstructibleModuleSheaf'_homology_tensor_quotient_pow I K hK n
   let e' := e ≪≫ ((DerivedCategory.singleFunctor _ 0).mapIso
-    ((constantSheaf (Scheme.ProEt.topology X) _).mapIso
+    ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) _).mapIso
       (ModuleCat.restrictScalarsAlgebraMapIso (R := Λ) (ModuleCat.of (Λ ⧸ I ^ n) (Λ ⧸ I ^ n))))
     ⊗ᵢ Iso.refl K)
   exact minus_and_isConstructibleModuleSheaf'_homology_of_iso e'.symm h
@@ -288,3 +290,4 @@ theorem minus_and_isConstructibleModuleSheaf'_homology_derivedExtendScalars
 end Reduction
 
 end AlgebraicGeometry.ProEtale
+end Stacks

@@ -61,15 +61,17 @@ comparison of the two restrictions needs.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- The inclusion of a Zariski open of the scheme underlying an object of the big fppf site,
@@ -78,11 +80,11 @@ through the fullness inverse of the inclusion of `Sch_κ` into all schemes. -/
 theorem homMk_opens_ι_eq_preimage (A : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) :
     (ObjectProperty.homMk O.ι :
-        (⟨(O : Scheme), lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ :
+        (⟨(O : AlgebraicGeometry.Scheme), lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ :
           B.Schemes) ⟶ A.left) =
       B.inclusion.preimage
         (show B.inclusion.obj
-            ⟨(O : Scheme), lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ ⟶
+            ⟨(O : AlgebraicGeometry.Scheme), lt_of_le_of_lt (Scheme.size_coe_opens_le _ O) A.left.property⟩ ⟶
           B.inclusion.obj A.left from O.ι) := by
   apply B.inclusion.map_injective
   rw [Functor.map_preimage]
@@ -112,3 +114,4 @@ theorem chartRestrictionRingHom_eq (U : SmallEtale B S hS X) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

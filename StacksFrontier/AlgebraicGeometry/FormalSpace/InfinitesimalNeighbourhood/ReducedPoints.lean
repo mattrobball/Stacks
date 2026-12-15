@@ -16,17 +16,19 @@ factors through the stage `Spec(A/𝔞)`: it factors through some stage `Spec(A/
 * `AlgebraicGeometry.FormalSpace.exists_factor_nilStage_of_isReduced`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] sheaf_hasColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
 
 /-- The weak ideal of definition of topologically nilpotent elements. -/
@@ -36,30 +38,30 @@ abbrev nilWeakIdeal (hA : IsWeaklyAdmissible A) :
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] in
 /-- The kernel of `Spec(A/I) ⟶ Spec A` on global sections, read in `A`. -/
-theorem mem_ker_specMap_quotient_appTop_iff (I : Ideal A) (ξ : Γ(Spec (.of A), ⊤)) :
-    ξ ∈ RingHom.ker (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop.hom ↔
-      (Scheme.ΓSpecIso (.of A)).hom ξ ∈ I := by
-  have h := Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk I))
-  have e : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop =
-      (Scheme.ΓSpecIso (.of A)).hom ≫ CommRingCat.ofHom (Ideal.Quotient.mk I) ≫
-        (Scheme.ΓSpecIso (.of (A ⧸ I))).inv := by
+theorem mem_ker_specMap_quotient_appTop_iff (I : Ideal A) (ξ : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) :
+    ξ ∈ RingHom.ker (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop.hom ↔
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ξ ∈ I := by
+  have h := AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (Ideal.Quotient.mk I))
+  have e : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom ≫ CommRingCat.ofHom (Ideal.Quotient.mk I) ≫
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ I))).inv := by
     rw [← Category.assoc, ← h]
     simp
   rw [RingHom.mem_ker, e]
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom]
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   exact map_eq_zero_iff _ (ConcreteCategory.bijective_of_isIso
-    (Scheme.ΓSpecIso (.of (A ⧸ I))).inv).1
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (A ⧸ I))).inv).1
 
 /-- **Points of a formal spectrum over a reduced affine object factor through the reduction
 stage.** -/
 theorem exists_factor_nilStage_of_isReduced (hA : IsWeaklyAdmissible A)
     (D : QuotientSystem B S hS A) {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    (hV : IsReduced ((BigFppfOver.toScheme B S hS).obj V))
-    (x : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum D) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    (hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V))
+    (x : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ formalSpectrum D) :
     ∃ z : V ⟶ D.stageObj (nilWeakIdeal hA),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map z ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map z ≫
         stageIncl D (nilWeakIdeal hA) = x := by
   obtain ⟨J, g, rfl⟩ := exists_stage_hom hA D V x
   obtain ⟨z, hz⟩ := (stage_factor_iff hA D J (nilWeakIdeal hA) g (𝟙 V)).2 (by
@@ -78,13 +80,14 @@ theorem exists_factor_nilStage_of_isReduced (hA : IsWeaklyAdmissible A)
       have : ξ ^ n ∈ RingHom.ker (stageQuotientSpecMap D J).appTop.hom := by
         refine (mem_ker_specMap_quotient_appTop_iff _ _).2 ?_
         rw [map_pow]; exact hn
-      simp only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
       rw [RingHom.mem_ker.mp this, map_zero]
     exact hnil.eq_zero)
   exact ⟨z, hz.trans (congrArg
-    (fun k => (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫ stageIncl D J)
+    (fun k => (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map k ≫ stageIncl D J)
     (Category.id_comp g))⟩
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

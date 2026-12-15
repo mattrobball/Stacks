@@ -17,9 +17,11 @@ carried around and rewritten with.
   `g ≫ e'.inv = e.inv ≫ f`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- **Turning a naturality square for the forward directions into one for the inverses.**  Given
 a commuting square with vertical isomorphisms `e : A ≅ B` and `e' : A' ≅ B'`, horizontal edges
@@ -30,8 +32,9 @@ lemma iso_inv_naturality {C : Type*} [Category* C]
     {A B A' B' : C} (e : A ≅ B) (e' : A' ≅ B')
     (f : A ⟶ A') (g : B ⟶ B') (h : f ≫ e'.hom = e.hom ≫ g) :
     g ≫ e'.inv = e.inv ≫ f :=
-  (CommSq.horiz_inv (f := e) (i := e') ⟨h.symm⟩).w.symm
+  (CategoryTheory.CommSq.horiz_inv (f := e) (i := e') ⟨h.symm⟩).w.symm
 
 end CategoryTheory
 
 end
+end Stacks

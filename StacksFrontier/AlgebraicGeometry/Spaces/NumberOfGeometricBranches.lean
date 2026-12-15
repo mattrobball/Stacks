@@ -42,9 +42,10 @@ first characterization below together with Tag 0DQ3.
 * [Stacks Project, Tag 0DQ4](https://stacks.math.columbia.edu/tag/0DQ4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -74,8 +75,9 @@ private theorem sInf_natCast_eq_natCast_iff {P : ℕ → Prop}
     exact absurd h (ENat.natCast_lt_top n).ne'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- At most one natural number satisfies the geometric-chart condition of Tag 0DQ3 at a point of
@@ -122,3 +124,4 @@ theorem numberOfGeometricBranches_eq_top_iff (x : points B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

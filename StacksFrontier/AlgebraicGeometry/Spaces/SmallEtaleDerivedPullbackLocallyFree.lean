@@ -27,6 +27,7 @@ finite free modules.
 * `AlgebraicGeometry.Space.smallEtaleDerivedModulePullbackUnitIso`: `Lf^*(𝒪_Y[0]) ≅ 𝒪_X[0]`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -34,15 +35,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite locally free `𝒪_Y`-module is flat.** -/
 theorem isFlat_of_isFiniteLocallyFreeOfIntRank {Y : AlgebraicSpaces B S hS}
@@ -56,7 +58,7 @@ theorem isFlat_of_isFiniteLocallyFreeOfIntRank {Y : AlgebraicSpaces B S hS}
 /-- **A retract of a finite free `𝒪_Y`-module is flat.** -/
 theorem isFlat_of_isRetractOfFiniteFree {Y : AlgebraicSpaces B S hS}
     (M : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))
-    (hM : IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y)) M) :
+    (hM : CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y)) M) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u}
       (O := (smallEtaleRingedTopos B S hS Y).O) M :=
   Stacks.SheafOfModules.isFlat_of_isRetractOfFiniteFree
@@ -172,3 +174,4 @@ def smallEtaleDerivedModulePullbackUnitIso :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

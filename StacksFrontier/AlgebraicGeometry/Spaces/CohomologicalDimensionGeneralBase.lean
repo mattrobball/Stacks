@@ -31,18 +31,20 @@ the source.
 * [Stacks Project, Tag 03JX](https://stacks.math.columbia.edu/tag/03JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section GeneralBase
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
 
 include hX in
@@ -61,8 +63,8 @@ theorem exists_affine_etale_surjective_cover_hasUniversallyBoundedFibers'
     (hqc : IsQuasiCompactSpace B S hS X)
     (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X) :
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ X),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
-        (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
+        (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         IsEtale B S hS g ∧
         HasUniversallyBoundedFibers B S hS U g := by
@@ -81,3 +83,4 @@ end GeneralBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

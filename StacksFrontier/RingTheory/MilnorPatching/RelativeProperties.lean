@@ -52,12 +52,13 @@ finite presentation of the second by `RingHom.FinitePresentation`.
 * [Stacks Project, Tag 08KP](https://stacks.math.columbia.edu/tag/08KP)
 -/
 
+namespace Stacks
 section
 
 section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped ChangeOfRings TensorProduct
 open ModuleGlueing
 universe u v₁ v₂ u₁ u₂
@@ -342,7 +343,7 @@ end
 section
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open Submodule LinearEquiv
 open scoped ChangeOfRings
@@ -639,7 +640,7 @@ section
 
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open TensorProduct
 
 universe u v
@@ -1280,7 +1281,7 @@ end MilnorPatching
 end
 section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -1347,3 +1348,4 @@ end MilnorPatching
 end
 
 end
+end Stacks

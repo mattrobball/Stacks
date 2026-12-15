@@ -52,60 +52,62 @@ Both tags are already carried in full elsewhere —
 `AlgebraicGeometry.mapsTo_finiteTypePoints` for 02J3 — so nothing here is tagged.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
 universe u
 
-variable {k : Type u} [Field k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The image of a field-valued point of a scheme. -/
-public noncomputable abbrev fieldPointImage (g : Spec (.of k) ⟶ X) : X :=
-  ((Scheme.SpecToEquivOfField k X) g).1
+public noncomputable abbrev fieldPointImage (g : AlgebraicGeometry.Spec (.of k) ⟶ X) : X :=
+  ((AlgebraicGeometry.Scheme.SpecToEquivOfField k X) g).1
 
 /-- The image of a field-valued point is the image of the closed point. -/
-public theorem fieldPointImage_eq (g : Spec (.of k) ⟶ X) :
+public theorem fieldPointImage_eq (g : AlgebraicGeometry.Spec (.of k) ⟶ X) :
     fieldPointImage g = g (IsLocalRing.closedPoint k) := rfl
 
 /-- The canonical embedding of the residue field of the image of a field-valued point into
 that field. -/
-public noncomputable abbrev fieldPointResidueEmbedding (g : Spec (.of k) ⟶ X) :
+public noncomputable abbrev fieldPointResidueEmbedding (g : AlgebraicGeometry.Spec (.of k) ⟶ X) :
     X.residueField (fieldPointImage g) ⟶ CommRingCat.of k :=
-  ((Scheme.SpecToEquivOfField k X) g).2
+  ((AlgebraicGeometry.Scheme.SpecToEquivOfField k X) g).2
 
 /-- A field-valued point factors through the spectrum of the residue field of its image. -/
 public theorem SpecMap_fieldPointResidueEmbedding_fromSpecResidueField
-    (g : Spec (.of k) ⟶ X) :
-    Spec.map (fieldPointResidueEmbedding g) ≫
+    (g : AlgebraicGeometry.Spec (.of k) ⟶ X) :
+    AlgebraicGeometry.Spec.map (fieldPointResidueEmbedding g) ≫
         X.fromSpecResidueField (fieldPointImage g) = g :=
-  (Scheme.SpecToEquivOfField k X).symm_apply_apply g
+  (AlgebraicGeometry.Scheme.SpecToEquivOfField k X).symm_apply_apply g
 
 /-- The image of a morphism locally of finite type from the spectrum of a field is a finite
 type point. -/
-public theorem isFiniteTypePoint_of_locallyOfFiniteType (g : Spec (.of k) ⟶ X)
-    (hg : LocallyOfFiniteType g) :
+public theorem isFiniteTypePoint_of_locallyOfFiniteType (g : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (hg : AlgebraicGeometry.LocallyOfFiniteType g) :
     AlgebraicGeometry.IsFiniteTypePoint (fieldPointImage g) := by
-  let s := ((Scheme.SpecToEquivOfField k X) g).1
+  let s := ((AlgebraicGeometry.Scheme.SpecToEquivOfField k X) g).1
   let k' : Type u := IsLocalRing.ResidueField (X.presheaf.stalk s)
-  let g' : Spec (.of k') ⟶ X := X.fromSpecResidueField s
-  have hg' : (Scheme.SpecToEquivOfField k' X) g' =
+  let g' : AlgebraicGeometry.Spec (.of k') ⟶ X := X.fromSpecResidueField s
+  have hg' : (AlgebraicGeometry.Scheme.SpecToEquivOfField k' X) g' =
       ⟨s, CommRingCat.ofHom (RingHom.id k')⟩ := by
     rw [← Equiv.eq_symm_apply]
-    change g' = Spec.map (𝟙 (.of k')) ≫ X.fromSpecResidueField s
-    rw [Spec.map_id]
+    change g' = AlgebraicGeometry.Spec.map (𝟙 (.of k')) ≫ X.fromSpecResidueField s
+    rw [AlgebraicGeometry.Spec.map_id]
     exact (Category.id_comp _).symm
   apply ((finiteType_specField_tfae g').out 4 1).mp
   obtain ⟨U, -, y, hy, hyc, -⟩ := ((finiteType_specField_tfae g).out 2 4).mp hg
   refine ⟨U, ?_, y, ?_, hyc, ?_⟩
-  · refine (Scheme.preimage_eq_top_of_closedPoint_mem g' ?_).ge
-    change ((Scheme.SpecToEquivOfField k' X) g').1 ∈ U.val
+  · refine (AlgebraicGeometry.Scheme.preimage_eq_top_of_closedPoint_mem g' ?_).ge
+    change ((AlgebraicGeometry.Scheme.SpecToEquivOfField k' X) g').1 ∈ U.val
     rw [hg', ← hy]
     exact y.property
   · simpa only [hg'] using hy
-  · change let q := (Scheme.SpecToEquivOfField k' X) g'
+  · change let q := (AlgebraicGeometry.Scheme.SpecToEquivOfField k' X) g'
       let := q.2.hom.toAlgebra
       Module.Finite (X.residueField q.1) k'
     rw [hg']
@@ -114,8 +116,8 @@ public theorem isFiniteTypePoint_of_locallyOfFiniteType (g : Spec (.of k) ⟶ X)
 
 /-- A morphism locally of finite type from the spectrum of a field makes that field a finite
 extension of the residue field of its image. -/
-public theorem finite_fieldPointResidueEmbedding (g : Spec (.of k) ⟶ X)
-    (hg : LocallyOfFiniteType g) :
+public theorem finite_fieldPointResidueEmbedding (g : AlgebraicGeometry.Spec (.of k) ⟶ X)
+    (hg : AlgebraicGeometry.LocallyOfFiniteType g) :
     letI := (fieldPointResidueEmbedding g).hom.toAlgebra
     Module.Finite (X.residueField (fieldPointImage g)) k := by
   obtain ⟨-, -, -, -, -, hfin⟩ := ((finiteType_specField_tfae g).out 2 4).mp hg
@@ -124,3 +126,4 @@ public theorem finite_fieldPointResidueEmbedding (g : Spec (.of k) ⟶ X)
 end AlgebraicGeometry
 
 end
+end Stacks

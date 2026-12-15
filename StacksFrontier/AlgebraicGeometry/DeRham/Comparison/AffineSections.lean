@@ -60,7 +60,7 @@ universe u
 
 /-- If `ℤ → R` is surjective, the Kähler differentials of an `R`-algebra over `R` and over `ℤ`
 agree. -/
-def KaehlerDifferential.intEquivOfSurjective (R B : Type*) [CommRing R] [CommRing B]
+def _root_.Stacks.KaehlerDifferential.intEquivOfSurjective (R B : Type*) [CommRing R] [CommRing B]
     [Algebra R B] (h : Function.Surjective (algebraMap ℤ R)) : Ω[B⁄ℤ] ≃ₗ[B] Ω[B⁄R] :=
   LinearEquiv.ofBijective (KaehlerDifferential.map ℤ R B B) ⟨by
     have := KaehlerDifferential.subsingleton_of_surjective ℤ R h
@@ -70,26 +70,26 @@ def KaehlerDifferential.intEquivOfSurjective (R B : Type*) [CommRing R] [CommRin
     KaehlerDifferential.map_surjective ℤ R B⟩
 
 /-- `KaehlerDifferential.intEquivOfSurjective` on a universal differential. -/
-theorem KaehlerDifferential.intEquivOfSurjective_D (R B : Type*) [CommRing R] [CommRing B]
+theorem _root_.Stacks.KaehlerDifferential.intEquivOfSurjective_D (R B : Type*) [CommRing R] [CommRing B]
     [Algebra R B] (h : Function.Surjective (algebraMap ℤ R)) (b : B) :
-    KaehlerDifferential.intEquivOfSurjective R B h (KaehlerDifferential.D ℤ B b) =
+    Stacks.KaehlerDifferential.intEquivOfSurjective R B h (KaehlerDifferential.D ℤ B b) =
       KaehlerDifferential.D R B b :=
   KaehlerDifferential.map_D ℤ R B B b
 
 /-- `KaehlerDifferential.intEquivOfSurjective` commutes with the maps
 `B ⊗[A] Ω[A⁄·] → Ω[B⁄·]`. -/
-theorem KaehlerDifferential.intEquivOfSurjective_mapBaseChange (R A B : Type*) [CommRing R]
+theorem _root_.Stacks.KaehlerDifferential.intEquivOfSurjective_mapBaseChange (R A B : Type*) [CommRing R]
     [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
     (h : Function.Surjective (algebraMap ℤ R)) (t : B ⊗[A] Ω[A⁄ℤ]) :
-    KaehlerDifferential.intEquivOfSurjective R B h (KaehlerDifferential.mapBaseChange ℤ A B t) =
+    Stacks.KaehlerDifferential.intEquivOfSurjective R B h (KaehlerDifferential.mapBaseChange ℤ A B t) =
       KaehlerDifferential.mapBaseChange R A B
-        ((KaehlerDifferential.intEquivOfSurjective R A h).baseChange A B _ _ t) := by
-  have key : ((KaehlerDifferential.intEquivOfSurjective R B h).toLinearMap.restrictScalars A).comp
+        ((Stacks.KaehlerDifferential.intEquivOfSurjective R A h).baseChange A B _ _ t) := by
+  have key : ((Stacks.KaehlerDifferential.intEquivOfSurjective R B h).toLinearMap.restrictScalars A).comp
       (KaehlerDifferential.map ℤ ℤ A B) =
       (KaehlerDifferential.map R R A B).comp
-        (KaehlerDifferential.intEquivOfSurjective R A h).toLinearMap := by
+        (Stacks.KaehlerDifferential.intEquivOfSurjective R A h).toLinearMap := by
     refine Derivation.liftKaehlerDifferential_unique _ _ (Derivation.ext fun a => ?_)
-    simp [KaehlerDifferential.intEquivOfSurjective_D]
+    simp [Stacks.KaehlerDifferential.intEquivOfSurjective_D]
   induction t using TensorProduct.inductionOn with
   | add t t' ht ht' => rw [map_add, map_add, ht, ht', map_add, map_add]
   | tmul b m =>
@@ -100,7 +100,7 @@ theorem KaehlerDifferential.intEquivOfSurjective_mapBaseChange (R A B : Type*) [
 namespace AlgebraicGeometry.Scheme
 
 /-- The ring of global sections of `Spec ℤ` receives `ℤ` surjectively. -/
-theorem surjective_algebraMap_int_Γ_specZ :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.surjective_algebraMap_int_Γ_specZ :
     Function.Surjective (algebraMap ℤ Γ(Spec (.of (ULift.{u} ℤ)), ⊤)) := by
   intro x
   obtain ⟨y, rfl⟩ :=
@@ -115,60 +115,60 @@ variable (Y : Scheme.{u}) {V : Y.Opens} (hV : IsAffineOpen V)
 
 /-- **The absolute differentials of a scheme on an affine open**:
 `Γ(Ω_{Y/ℤ}, V) ≃ Ω[Γ(Y, V)⁄ℤ]`, Stacks 01UT for the morphism to `Spec ℤ`. -/
-def absoluteDifferentialsSectionsEquiv :
-    Γ(Hom.relativeDifferentials Y.toSpecZ, V) ≃ₗ[Γ(Y, V)] Ω[Γ(Y, V)⁄ℤ] :=
-  letI := (Y.toSpecZ.appLE ⊤ V le_top).hom.toAlgebra
-  haveI := Stacks.AlgebraicGeometry.AffineDifferentialsIso.isIso_kaehlerToSections Y.toSpecZ hV
+def _root_.Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv :
+    Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) ≃ₗ[Γ(Y, V)] Ω[Γ(Y, V)⁄ℤ] :=
+  letI := ((Stacks.AlgebraicGeometry.Scheme.toSpecZ Y).appLE ⊤ V le_top).hom.toAlgebra
+  haveI := Stacks.AlgebraicGeometry.AffineDifferentialsIso.isIso_kaehlerToSections (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) hV
     (V := ⊤) le_top (isAffineOpen_top _)
-  let e := asIso (Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections Y.toSpecZ ⊤ V
+  let e := asIso (Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) ⊤ V
     le_top)
-  let φ : Γ(Hom.relativeDifferentials Y.toSpecZ, V) →ₗ[Γ(Y, V)]
+  let φ : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) →ₗ[Γ(Y, V)]
       Ω[Γ(Y, V)⁄Γ(Spec (.of (ULift.{u} ℤ)), ⊤)] :=
     { toFun := fun m => e.inv.hom m
       map_add' := fun a c => map_add _ a c
       map_smul' := fun c a => map_smul _ c a }
   let ψ : Ω[Γ(Y, V)⁄Γ(Spec (.of (ULift.{u} ℤ)), ⊤)] →ₗ[Γ(Y, V)]
-      Γ(Hom.relativeDifferentials Y.toSpecZ, V) :=
+      Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) :=
     { toFun := fun m => e.hom.hom m
       map_add' := fun a c => map_add _ a c
       map_smul' := fun c a => map_smul _ c a }
-  let e₁ : Γ(Hom.relativeDifferentials Y.toSpecZ, V) ≃ₗ[Γ(Y, V)]
+  let e₁ : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) ≃ₗ[Γ(Y, V)]
       Ω[Γ(Y, V)⁄Γ(Spec (.of (ULift.{u} ℤ)), ⊤)] :=
     LinearEquiv.ofLinearMap φ ψ
       (LinearMap.ext fun x => congrArg (fun g => g.hom x) e.hom_inv_id)
       (LinearMap.ext fun x => congrArg (fun g => g.hom x) e.inv_hom_id)
   let e₂ : Ω[Γ(Y, V)⁄Γ(Spec (.of (ULift.{u} ℤ)), ⊤)] ≃ₗ[Γ(Y, V)] Ω[Γ(Y, V)⁄ℤ] :=
-    (KaehlerDifferential.intEquivOfSurjective _ _ surjective_algebraMap_int_Γ_specZ).symm
+    (Stacks.KaehlerDifferential.intEquivOfSurjective _ _ Stacks.AlgebraicGeometry.Scheme.surjective_algebraMap_int_Γ_specZ).symm
   e₁ ≪≫ₗ e₂
 
 /-- `absoluteDifferentialsSectionsEquiv` carries `d b` to `D b`. -/
-theorem absoluteDifferentialsSectionsEquiv_symm_D (b : Γ(Y, V)) :
-    (absoluteDifferentialsSectionsEquiv Y hV).symm (KaehlerDifferential.D ℤ Γ(Y, V) b) =
-      (Hom.universalRelativeDerivation Y.toSpecZ).d b := by
-  let := (Y.toSpecZ.appLE ⊤ V le_top).hom.toAlgebra
-  change (Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections Y.toSpecZ ⊤ V
-    le_top).hom (KaehlerDifferential.intEquivOfSurjective _ _ surjective_algebraMap_int_Γ_specZ
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_symm_D (b : Γ(Y, V)) :
+    (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).symm (KaehlerDifferential.D ℤ Γ(Y, V) b) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d b := by
+  let := ((Stacks.AlgebraicGeometry.Scheme.toSpecZ Y).appLE ⊤ V le_top).hom.toAlgebra
+  change (Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) ⊤ V
+    le_top).hom (Stacks.KaehlerDifferential.intEquivOfSurjective _ _ Stacks.AlgebraicGeometry.Scheme.surjective_algebraMap_int_Γ_specZ
       (KaehlerDifferential.D ℤ Γ(Y, V) b)) = _
-  rw [KaehlerDifferential.intEquivOfSurjective_D]
-  exact Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections_d Y.toSpecZ ⊤ V le_top b
+  rw [Stacks.KaehlerDifferential.intEquivOfSurjective_D]
+  exact Stacks.AlgebraicGeometry.AffineDifferentials.kaehlerToSections_d (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) ⊤ V le_top b
 
 /-- **The absolute differential `p`-forms of a scheme on an affine open**:
 `Γ(Ω^p_{Y/ℤ}, V) ≃ ⋀ᵖ Ω[Γ(Y, V)⁄ℤ]`, Stacks 01I8 and 01UT. -/
-def absoluteFormsSectionsEquiv (p : ℕ) :
-    Γ(absoluteDifferentialForms Y p, V) ≃ₗ[Γ(Y, V)] ⋀[Γ(Y, V)]^p Ω[Γ(Y, V)⁄ℤ] :=
-  (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso (Hom.relativeDifferentials Y.toSpecZ)
+def _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv (p : ℕ) :
+    Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V) ≃ₗ[Γ(Y, V)] ⋀[Γ(Y, V)]^p Ω[Γ(Y, V)⁄ℤ] :=
+  (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y))
       hV (isExteriorAlgebra_relativeDifferentialFormsAlgebra
-        Y.toSpecZ) p).toLinearEquiv ≪≫ₗ
-    Stacks.AffineExteriorPower.exteriorPowerCongr (absoluteDifferentialsSectionsEquiv Y hV) p
+        (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) p).toLinearEquiv ≪≫ₗ
+    Stacks.AffineExteriorPower.exteriorPowerCongr (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV) p
 
 /-- `absoluteFormsSectionsEquiv` unfolded. -/
-theorem absoluteFormsSectionsEquiv_apply (p : ℕ) (ω : Γ(absoluteDifferentialForms Y p, V)) :
-    absoluteFormsSectionsEquiv Y hV p ω =
-      exteriorPower.map p (absoluteDifferentialsSectionsEquiv Y hV).toLinearMap
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply (p : ℕ) (ω : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p ω =
+      exteriorPower.map p (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).toLinearMap
         ((Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso
-          (Hom.relativeDifferentials Y.toSpecZ) hV
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) hV
           (isExteriorAlgebra_relativeDifferentialFormsAlgebra
-            Y.toSpecZ) p).hom ω) :=
+            (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) p).hom ω) :=
   rfl
 
 variable {Y} {X : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U) (e : V ≤ f ⁻¹ᵁ U)
@@ -176,161 +176,161 @@ variable {Y} {X : Scheme.{u}} (f : Y ⟶ X) {U : X.Opens} (hU : IsAffineOpen U) 
 include hV hU in
 /-- The pullback of local sections of `Ω_{X/ℤ}` over `U` to sections of `f^*Ω_{X/ℤ}` over `V`
 exhibits the latter as the base change of the former, for affine `U`, `V` with `V ≤ f⁻¹U`. -/
-theorem isBaseChange_pullbackSectionHom :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isBaseChange_pullbackSectionHom :
     letI := (f.appLE U V e).hom.toAlgebra
     letI : Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj
-        (Hom.relativeDifferentials X.toSpecZ), V) :=
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
       Module.compHom _ (algebraMap Γ(X, U) Γ(Y, V))
     haveI : IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj
-        (Hom.relativeDifferentials X.toSpecZ), V) :=
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    ∃ ρ : Γ(Hom.relativeDifferentials X.toSpecZ, U) →ₗ[Γ(X, U)]
-        Γ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ), V),
-      (∀ a, ρ a = pullbackSectionHom f (Hom.relativeDifferentials X.toSpecZ) U V e a) ∧
+    ∃ ρ : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X), U) →ₗ[Γ(X, U)]
+        Γ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V),
+      (∀ a, ρ a = Stacks.AlgebraicGeometry.pullbackSectionHom f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e a) ∧
         IsBaseChange Γ(Y, V) ρ := by
   let := (f.appLE U V e).hom.toAlgebra
   let : Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj
-      (Hom.relativeDifferentials X.toSpecZ), V) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(Y, V))
   have : IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj
-      (Hom.relativeDifferentials X.toSpecZ), V) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have : (Hom.relativeDifferentials X.toSpecZ).IsQuasicoherent :=
-    Hom.isQuasicoherent_relativeDifferentials X.toSpecZ
-  let ρ : Γ(Hom.relativeDifferentials X.toSpecZ, U) →ₗ[Γ(X, U)]
-      Γ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ), V) :=
-    { toFun := pullbackSectionHom f (Hom.relativeDifferentials X.toSpecZ) U V e
+  have : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).IsQuasicoherent :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)
+  let ρ : Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X), U) →ₗ[Γ(X, U)]
+      Γ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
+    { toFun := Stacks.AlgebraicGeometry.pullbackSectionHom f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
       map_add' := fun a b => map_add _ a b
       map_smul' := fun r a =>
-        pullbackSectionHom_smul f (Hom.relativeDifferentials X.toSpecZ) U V e r a }
-  exact ⟨ρ, fun _ => rfl, AlgebraicGeometry.ModuleCat.isBaseChange_of_extendScalarsIso
+        Stacks.AlgebraicGeometry.pullbackSectionHom_smul f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e r a }
+  exact ⟨ρ, fun _ => rfl, Stacks.AlgebraicGeometry.ModuleCat.isBaseChange_of_extendScalarsIso
     (f.appLE U V e).hom rfl
-    (affinePullbackSectionsBaseChangeIso f (Hom.relativeDifferentials X.toSpecZ) hU hV e)
-    ρ fun m => affinePullbackSectionsBaseChangeIso_one_tmul f
-      (Hom.relativeDifferentials X.toSpecZ) hU hV e m⟩
+    (Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) hU hV e)
+    ρ fun m => Stacks.AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul f
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) hU hV e m⟩
 
 /-- **The pulled back absolute differentials on an affine open**:
 `Γ(f^*Ω_{X/ℤ}, V) ≃ Γ(Y, V) ⊗_{Γ(X, U)} Ω[Γ(X, U)⁄ℤ]` for affine `U`, `V` with `V ≤ f⁻¹U`. -/
-def pullbackDifferentialsSectionsEquiv :
+def _root_.Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv :
     letI := (f.appLE U V e).hom.toAlgebra
-    Γ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ), V) ≃ₗ[Γ(Y, V)]
+    Γ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) ≃ₗ[Γ(Y, V)]
       Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ] :=
   letI := (f.appLE U V e).hom.toAlgebra
   letI : Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj
-      (Hom.relativeDifferentials X.toSpecZ), V) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(Y, V))
   haveI : IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj
-      (Hom.relativeDifferentials X.toSpecZ), V) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   ((TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl Γ(Y, V) Γ(Y, V))
-      (absoluteDifferentialsSectionsEquiv X hU).symm).trans
-    (isBaseChange_pullbackSectionHom hV f hU e).choose_spec.2.equiv).symm
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv X hU).symm).trans
+    (Stacks.AlgebraicGeometry.Scheme.isBaseChange_pullbackSectionHom hV f hU e).choose_spec.2.equiv).symm
 
 /-- `pullbackDifferentialsSectionsEquiv` carries `1 ⊗ D a` to the pullback of `d a`. -/
-theorem pullbackDifferentialsSectionsEquiv_symm_one_tmul_D (a : Γ(X, U)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_symm_one_tmul_D (a : Γ(X, U)) :
     letI := (f.appLE U V e).hom.toAlgebra
-    (pullbackDifferentialsSectionsEquiv hV f hU e).symm
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm
         ((1 : Γ(Y, V)) ⊗ₜ KaehlerDifferential.D ℤ Γ(X, U) a) =
-      Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-        ((Hom.universalRelativeDerivation X.toSpecZ).d a) := by
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d a) := by
   let := (f.appLE U V e).hom.toAlgebra
   let : Module Γ(X, U) Γ((Scheme.Modules.pullback f).obj
-      (Hom.relativeDifferentials X.toSpecZ), V) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
     Module.compHom _ (algebraMap Γ(X, U) Γ(Y, V))
   have : IsScalarTower Γ(X, U) Γ(Y, V) Γ((Scheme.Modules.pullback f).obj
-      (Hom.relativeDifferentials X.toSpecZ), V) :=
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-  have h := (isBaseChange_pullbackSectionHom hV f hU e).choose_spec
-  change h.2.equiv ((1 : Γ(Y, V)) ⊗ₜ (absoluteDifferentialsSectionsEquiv X hU).symm
+  have h := (Stacks.AlgebraicGeometry.Scheme.isBaseChange_pullbackSectionHom hV f hU e).choose_spec
+  change h.2.equiv ((1 : Γ(Y, V)) ⊗ₜ (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv X hU).symm
     (KaehlerDifferential.D ℤ Γ(X, U) a)) = _
-  rw [h.2.equiv_tmul, one_smul, h.1, absoluteDifferentialsSectionsEquiv_symm_D]
+  rw [h.2.equiv_tmul, one_smul, h.1, Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_symm_D]
   rfl
 
 /-- **The pulled back absolute differential `q`-forms on an affine open**:
 `Γ(f^*Ω^q_{X/ℤ}, V) ≃ ⋀^q (Γ(Y, V) ⊗_{Γ(X, U)} Ω[Γ(X, U)⁄ℤ])`. -/
-def pullbackFormsSectionsEquiv (q : ℕ) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv (q : ℕ) :
     letI := (f.appLE U V e).hom.toAlgebra
-    Γ(f.pullbackForms q, V) ≃ₗ[Γ(Y, V)] ⋀[Γ(Y, V)]^q (Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ]) :=
+    Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V) ≃ₗ[Γ(Y, V)] ⋀[Γ(Y, V)]^q (Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ]) :=
   letI := (f.appLE U V e).hom.toAlgebra
-  (formsPullbackAffineOpenΓIso f X.toSpecZ
+  (formsPullbackAffineOpenΓIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)
       hV q).toLinearEquiv ≪≫ₗ
-    Stacks.AffineExteriorPower.exteriorPowerCongr (pullbackDifferentialsSectionsEquiv hV f hU e) q
+    Stacks.AffineExteriorPower.exteriorPowerCongr (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e) q
 
 /-- `pullbackFormsSectionsEquiv` unfolded. -/
-theorem pullbackFormsSectionsEquiv_symm_apply (q : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_symm_apply (q : ℕ)
     (ω : letI := (f.appLE U V e).hom.toAlgebra;
       ⋀[Γ(Y, V)]^q (Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ])) :
     letI := (f.appLE U V e).hom.toAlgebra
-    (pullbackFormsSectionsEquiv hV f hU e q).symm ω =
+    (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q).symm ω =
       (formsPullbackAffineOpenΓIso f
-        X.toSpecZ hV q).inv
-        (exteriorPower.map q (pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap ω) :=
+        (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) hV q).inv
+        (exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap ω) :=
   rfl
 
 /-- **The canonical map `f^*Ω_{X/ℤ} ⟶ Ω_{Y/ℤ}` on an affine chart** is
 `KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V)`, read through the identifications of the
 sections with Kähler differentials. -/
-theorem relativeDifferentialsMap_app_pullbackDifferentialsSectionsEquiv_symm
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.relativeDifferentialsMap_app_pullbackDifferentialsSectionsEquiv_symm
     (t : letI := (f.appLE U V e).hom.toAlgebra; Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ]) :
     letI := (f.appLE U V e).hom.toAlgebra
-    (Hom.relativeDifferentialsMap f X.toSpecZ Y.toSpecZ (𝟙 _) (comp_toSpecZ f)).app V
-        ((pullbackDifferentialsSectionsEquiv hV f hU e).symm t) =
-      (absoluteDifferentialsSectionsEquiv Y hV).symm
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) (𝟙 _) (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ f)).app V
+        ((Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm t) =
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).symm
         (KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V) t) := by
   let : Algebra Γ(Spec (.of (ULift.{u} ℤ)), ⊤) Γ(X, U) :=
-    (X.toSpecZ.appLE ⊤ U le_top).hom.toAlgebra
+    ((Stacks.AlgebraicGeometry.Scheme.toSpecZ X).appLE ⊤ U le_top).hom.toAlgebra
   let := (f.appLE U V e).hom.toAlgebra
   let : Algebra Γ(Spec (.of (ULift.{u} ℤ)), ⊤) Γ(Y, V) :=
-    (Y.toSpecZ.appLE ⊤ V le_top).hom.toAlgebra
-  have := Stacks.AlgebraicGeometry.AffineDifferentials.isScalarTower_appLE f X.toSpecZ
-    Y.toSpecZ (comp_toSpecZ f) ⊤ U V le_top e le_top
-  set iA := KaehlerDifferential.intEquivOfSurjective Γ(Spec (.of (ULift.{u} ℤ)), ⊤) Γ(X, U)
-    surjective_algebraMap_int_Γ_specZ
-  set iB := KaehlerDifferential.intEquivOfSurjective Γ(Spec (.of (ULift.{u} ℤ)), ⊤) Γ(Y, V)
-    surjective_algebraMap_int_Γ_specZ
+    ((Stacks.AlgebraicGeometry.Scheme.toSpecZ Y).appLE ⊤ V le_top).hom.toAlgebra
+  have := Stacks.AlgebraicGeometry.AffineDifferentials.isScalarTower_appLE f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)
+    (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ f) ⊤ U V le_top e le_top
+  set iA := Stacks.KaehlerDifferential.intEquivOfSurjective Γ(Spec (.of (ULift.{u} ℤ)), ⊤) Γ(X, U)
+    Stacks.AlgebraicGeometry.Scheme.surjective_algebraMap_int_Γ_specZ
+  set iB := Stacks.KaehlerDifferential.intEquivOfSurjective Γ(Spec (.of (ULift.{u} ℤ)), ⊤) Γ(Y, V)
+    Stacks.AlgebraicGeometry.Scheme.surjective_algebraMap_int_Γ_specZ
   have key := relativeDifferentialsMap_app_eq_mapBaseChange
-    f X.toSpecZ Y.toSpecZ (comp_toSpecZ f) ⊤ U V le_top e le_top
-    ((pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap.comp
+    f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ f) ⊤ U V le_top e le_top
+    ((Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap.comp
       (iA.baseChange Γ(X, U) Γ(Y, V) _ _).symm.toLinearMap)
-    ((absoluteDifferentialsSectionsEquiv Y hV).symm.toLinearMap.comp iB.symm.toLinearMap)
+    ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).symm.toLinearMap.comp iB.symm.toLinearMap)
     (fun a => by
-      change (pullbackDifferentialsSectionsEquiv hV f hU e).symm
+      change (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm
         ((1 : Γ(Y, V)) ⊗ₜ iA.symm (KaehlerDifferential.D _ Γ(X, U) a)) = _
       rw [(LinearEquiv.symm_apply_eq iA).mpr
-          (KaehlerDifferential.intEquivOfSurjective_D _ _ _ a).symm,
-        pullbackDifferentialsSectionsEquiv_symm_one_tmul_D]
+          (Stacks.KaehlerDifferential.intEquivOfSurjective_D _ _ _ a).symm,
+        Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_symm_one_tmul_D]
       rfl)
     (fun c => by
-      change (absoluteDifferentialsSectionsEquiv Y hV).symm
+      change (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).symm
         (iB.symm (KaehlerDifferential.D _ Γ(Y, V) c)) = _
       rw [(LinearEquiv.symm_apply_eq iB).mpr
-          (KaehlerDifferential.intEquivOfSurjective_D _ _ _ c).symm,
-        absoluteDifferentialsSectionsEquiv_symm_D])
+          (Stacks.KaehlerDifferential.intEquivOfSurjective_D _ _ _ c).symm,
+        Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_symm_D])
     (iA.baseChange Γ(X, U) Γ(Y, V) _ _ t)
   simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at key
-  rw [key, ← KaehlerDifferential.intEquivOfSurjective_mapBaseChange, LinearEquiv.symm_apply_apply]
+  rw [key, ← Stacks.KaehlerDifferential.intEquivOfSurjective_mapBaseChange, LinearEquiv.symm_apply_apply]
 
 /-- **The canonical map `f^*Ω^q_{X/ℤ} ⟶ Ω^q_{Y/ℤ}` on an affine chart**, read through the
 identification of sections of `f^*Ω^q_{X/ℤ}` with exterior powers. -/
-theorem affineOpenExteriorPowerΓIso_absoluteFormsMap (q : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.affineOpenExteriorPowerΓIso_absoluteFormsMap (q : ℕ)
     (ω : letI := (f.appLE U V e).hom.toAlgebra;
       ⋀[Γ(Y, V)]^q (Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ])) :
     letI := (f.appLE U V e).hom.toAlgebra
     (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso
-        (Hom.relativeDifferentials Y.toSpecZ) hV
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) hV
         (isExteriorAlgebra_relativeDifferentialFormsAlgebra
-          Y.toSpecZ) q).hom
-      ((f.absoluteFormsMap q).app V
+          (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) q).hom
+      (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q)).app V
         ((formsPullbackAffineOpenΓIso f
-          X.toSpecZ hV q).inv
-          (exteriorPower.map q (pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap
+          (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) hV q).inv
+          (exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap
             ω))) =
-      exteriorPower.map q (absoluteDifferentialsSectionsEquiv Y hV).symm.toLinearMap
+      exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).symm.toLinearMap
         (exteriorPower.map q (KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V)) ω) := by
   let := (f.appLE U V e).hom.toAlgebra
   exact relativeDifferentialFormsMap_app_exteriorPower_map
-    f X.toSpecZ Y.toSpecZ hV q (comp_toSpecZ f) _ _ _ (LinearMap.ext fun t =>
-      relativeDifferentialsMap_app_pullbackDifferentialsSectionsEquiv_symm hV f hU e t) ω
+    f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) hV q (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ f) _ _ _ (LinearMap.ext fun t =>
+      Stacks.AlgebraicGeometry.Scheme.relativeDifferentialsMap_app_pullbackDifferentialsSectionsEquiv_symm hV f hU e t) ω
 
 end AlgebraicGeometry.Scheme
 
@@ -345,9 +345,9 @@ attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 variable {X Y : Scheme.{u}} {f : Y ⟶ X} {L : Y.Modules}
 
 /-- The unit of a graded algebra restricted to an open is its unit there. -/
-theorem _root_.SheafOfModules.GradedAlgebra.one_eval_map {C : Type*} [Category C]
+theorem _root_.Stacks.SheafOfModules.GradedAlgebra.one_eval_map {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
-    (E : SheafOfModules.GradedAlgebra.{u, u} R) {U V : Cᵒᵖ} (g : U ⟶ V) :
+    (E : Stacks.SheafOfModules.GradedAlgebra.{u, u} R) {U V : Cᵒᵖ} (g : U ⟶ V) :
     (E.piece 0).val.map g (E.one.eval U) = E.one.eval V :=
   PresheafOfModules.sections_property E.one g
 
@@ -355,70 +355,70 @@ theorem _root_.SheafOfModules.GradedAlgebra.one_eval_map {C : Type*} [Category C
 "in particular"; Section 0FL7, the remark after the conditions): if `c` satisfies (0H9C) and
 (0H9D), then `c^p` carries the image of a local section `ω` of `f^*Ω^p_{X/ℤ}` in `Ω^p_{Y/ℤ}` to
 `ω ⊗ δ`. -/
-theorem GarelMaps.app_absoluteFormsMap {δ : Γ(L, ⊤)} {c : f.GarelMaps L} (hn : c.IsNormalized δ)
-    (hm : c.IsMultiplicative) (p : ℕ) (V : Y.Opens) (ω : (f.pullbackForms p).val.obj (op V)) :
-    (c p).val.app (op V) ((f.absoluteFormsMap p).val.app (op V) ω) =
-      f.twistedPullbackFormsTmul L p V ω (L.val.map (homOfLE le_top).op δ) := by
-  set one₀ := (absoluteDifferentialFormsAlgebra Y).one.eval (op V)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.app_absoluteFormsMap {δ : Γ(L, ⊤)} {c : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)} (hn : c.IsNormalized δ)
+    (hm : c.IsMultiplicative) (p : ℕ) (V : Y.Opens) (ω : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)).val.obj (op V)) :
+    (c p).val.app (op V) (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f p)).val.app (op V) ω) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L p V ω (L.val.map (homOfLE le_top).op δ)) := by
+  set one₀ := (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).one.eval (op V)
   set δV := L.val.map (homOfLE (le_top : V ≤ ⊤)).op δ
-  have hmul := (GarelMaps.isMultiplicative_iff c).mp hm p 0 V ω one₀
-  rw [absoluteFormsAction_tmul] at hmul
-  have e₁ : eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add p 0).symm) =
-      𝟙 (absoluteDifferentialForms Y (p + 0 : ℕ)) :=
+  have hmul := (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.isMultiplicative_iff c).mp hm p 0 V ω one₀
+  rw [Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsAction_tmul] at hmul
+  have e₁ : eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y) (Nat.cast_add p 0).symm) =
+      𝟙 (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y (p + 0 : ℕ)) :=
     eqToHom_refl _ _
-  have e₂ : eqToHom (congrArg (f.twistedPullbackForms L) (Nat.cast_add p 0).symm) =
-      𝟙 (f.twistedPullbackForms L (p + 0 : ℕ)) :=
+  have e₂ : eqToHom (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L)) (Nat.cast_add p 0).symm) =
+      𝟙 ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L (p + 0 : ℕ))) :=
     eqToHom_refl _ _
-  have h1 : (eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add p 0).symm)).val.app
-      (op V) (((absoluteDifferentialFormsAlgebra Y).mul p 0).app (op V)
-        ((f.absoluteFormsMap p).val.app (op V) ω) one₀) =
-      (f.absoluteFormsMap p).val.app (op V) ω := by
+  have h1 : (eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y) (Nat.cast_add p 0).symm)).val.app
+      (op V) (((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).mul p 0).app (op V)
+        (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f p)).val.app (op V) ω) one₀) =
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f p)).val.app (op V) ω := by
     rw [e₁]
-    exact eq_of_heq ((absoluteDifferentialFormsAlgebra Y).mul_one p (op V) _)
+    exact eq_of_heq ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).mul_one p (op V) _)
   have hc0 : (c 0).val.app (op V) one₀ =
-      f.twistedPullbackFormsTmul L 0 V ((pullbackFormsAlgebra f).one.eval (op V)) δV := by
-    have h := (GarelMaps.isNormalized_iff δ c).mp hn
-    have hnat := congrArg ((f.twistedPullbackForms L 0).val.map (homOfLE (le_top : V ≤ ⊤)).op) h
+      (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L 0 V ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op V)) δV) := by
+    have h := (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.isNormalized_iff δ c).mp hn
+    have hnat := congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L 0)).val.map (homOfLE (le_top : V ≤ ⊤)).op) h
     refine (congrArg ((c 0).val.app (op V))
-      (SheafOfModules.GradedAlgebra.one_eval_map _ (homOfLE (le_top : V ≤ ⊤)).op).symm).trans ?_
+      (Stacks.SheafOfModules.GradedAlgebra.one_eval_map _ (homOfLE (le_top : V ≤ ⊤)).op).symm).trans ?_
     refine (PresheafOfModules.naturality_apply (c 0).val (homOfLE (le_top : V ≤ ⊤)).op
       _).trans (hnat.trans ?_)
     · refine (tmul_restrict (homOfLE (le_top : V ≤ ⊤)).op _ _).trans ?_
-      exact congrArg (fun z => f.twistedPullbackFormsTmul L 0 V z δV)
-        (SheafOfModules.GradedAlgebra.one_eval_map (pullbackFormsAlgebra f)
+      exact congrArg (fun z => (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L 0 V z δV))
+        (Stacks.SheafOfModules.GradedAlgebra.one_eval_map (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f)
           (homOfLE (le_top : V ≤ ⊤)).op)
-  have h2 : (eqToHom (congrArg (f.twistedPullbackForms L) (Nat.cast_add p 0).symm)).val.app
-      (op V) (f.twistedPullbackFormsTmul L (p + 0 : ℕ) V
-        (((pullbackFormsAlgebra f).mul p 0).app (op V) ω
-          ((pullbackFormsAlgebra f).one.eval (op V))) δV) =
-      f.twistedPullbackFormsTmul L p V ω δV := by
+  have h2 : (eqToHom (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L)) (Nat.cast_add p 0).symm)).val.app
+      (op V) ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L (p + 0 : ℕ) V
+        (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul p 0).app (op V) ω
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op V))) δV)) =
+      (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L p V ω δV) := by
     rw [e₂]
-    exact congrArg (fun z => f.twistedPullbackFormsTmul L p V z δV)
-      (eq_of_heq ((pullbackFormsAlgebra f).mul_one p (op V) ω))
+    exact congrArg (fun z => (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsTmul f L p V z δV))
+      (eq_of_heq ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul_one p (op V) ω))
   refine (congrArg ((c p).val.app (op V)) h1.symm).trans (hmul.trans ?_)
-  refine (congrArg (fun z => (f.twistedPullbackFormsMul L p 0).val.app (op V)
-    (tmul Y.toRingedSpace (f.pullbackForms p) (f.twistedPullbackForms L 0) (op V) ω z))
+  refine (congrArg (fun z => ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul f L p 0)).val.app (op V)
+    (tmul Y.toRingedSpace ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p)) ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L 0)) (op V) ω z))
     hc0).trans ?_
-  exact (twistedPullbackFormsMul_tmul f L p 0 V ω _ δV).trans h2
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackFormsMul_tmul f L p 0 V ω _ δV).trans h2
 
 /-- **Pulled back forms generate up to `J`-torsion, on an affine chart.** If every element of
 `Ω[Γ(Y, V)⁄ℤ]` is carried into the image of `Γ(Y, V) ⊗ Ω[Γ(X, U)⁄ℤ]` by a power of `J`, then every
 local section of `Ω^p_{Y/ℤ}` over `V` is carried by a power of `J` into the image of
 `f^*Ω^p_{X/ℤ}`. -/
-theorem exists_pow_smul_eq_absoluteFormsMap {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.exists_pow_smul_eq_absoluteFormsMap {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens}
     (hU : IsAffineOpen U) (e : V ≤ f ⁻¹ᵁ U) (J : Γ(Y, V))
     (hJ : letI := (f.appLE U V e).hom.toAlgebra; ∀ x : Ω[Γ(Y, V)⁄ℤ], ∃ k : ℕ,
       J ^ k • x ∈ LinearMap.range (KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V)))
-    (p : ℕ) (η : Γ(absoluteDifferentialForms Y p, V)) :
-    ∃ (k : ℕ) (ζ : Γ(f.pullbackForms p, V)), (f.absoluteFormsMap p).app V ζ = J ^ k • η := by
+    (p : ℕ) (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    ∃ (k : ℕ) (ζ : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p), V)), ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f p)).app V ζ = J ^ k • η := by
   let := (f.appLE U V e).hom.toAlgebra
-  obtain ⟨k, ω, hω⟩ := exteriorPower.exists_pow_smul_mem_range_map
+  obtain ⟨k, ω, hω⟩ := Stacks.exteriorPower.exists_pow_smul_mem_range_map
     (KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V)) J hJ p
-    (absoluteFormsSectionsEquiv Y hV p η)
-  have k1 := affineOpenExteriorPowerΓIso_absoluteFormsMap hV f hU e p ω
-  refine ⟨k, (pullbackFormsSectionsEquiv hV f hU e p).symm ω,
-    (absoluteFormsSectionsEquiv Y hV p).injective ?_⟩
-  rw [pullbackFormsSectionsEquiv_symm_apply, absoluteFormsSectionsEquiv_apply, k1]
+    (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p η)
+  have k1 := Stacks.AlgebraicGeometry.Scheme.affineOpenExteriorPowerΓIso_absoluteFormsMap hV f hU e p ω
+  refine ⟨k, (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e p).symm ω,
+    (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p).injective ?_⟩
+  rw [Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_symm_apply, Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply, k1]
   exact ((Stacks.AffineExteriorPower.exteriorPowerCongr _ p).apply_symm_apply _).trans
     (hω.trans (map_smul _ _ _).symm)
 
@@ -427,21 +427,21 @@ theorem exists_pow_smul_eq_absoluteFormsMap {V : Y.Opens} (hV : IsAffineOpen V) 
 of `Γ(Y, V) ⊗ Ω[Γ(X, U)⁄ℤ] → Ω[Γ(Y, V)⁄ℤ]` is killed by powers of `J` and `J` is a
 nonzerodivisor on the sections over `V` of every `f^*Ω^p_{X/ℤ} ⊗ L`, then `c` and `c'` agree on
 the sections over `V`. -/
-theorem GarelMaps.app_eq_of_isSMulRegular {δ : Γ(L, ⊤)} {c c' : f.GarelMaps L}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.app_eq_of_isSMulRegular {δ : Γ(L, ⊤)} {c c' : (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps f L)}
     (hn : c.IsNormalized δ) (hm : c.IsMultiplicative) (hn' : c'.IsNormalized δ)
     (hm' : c'.IsMultiplicative) {V : Y.Opens} (hV : IsAffineOpen V) {U : X.Opens}
     (hU : IsAffineOpen U) (e : V ≤ f ⁻¹ᵁ U) (J : Γ(Y, V))
     (hJ : letI := (f.appLE U V e).hom.toAlgebra; ∀ x : Ω[Γ(Y, V)⁄ℤ], ∃ k : ℕ,
       J ^ k • x ∈ LinearMap.range (KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V)))
-    (hreg : ∀ p : ℕ, IsSMulRegular Γ(f.twistedPullbackForms L p, V) J) (p : ℕ)
-    (η : Γ(absoluteDifferentialForms Y p, V)) :
+    (hreg : ∀ p : ℕ, IsSMulRegular Γ((Stacks.AlgebraicGeometry.Scheme.Hom.twistedPullbackForms f L p), V) J) (p : ℕ)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
     (c p).app V η = (c' p).app V η := by
-  obtain ⟨k, ζ, hζ⟩ := exists_pow_smul_eq_absoluteFormsMap hV hU e J hJ p η
+  obtain ⟨k, ζ, hζ⟩ := Stacks.AlgebraicGeometry.Scheme.Hom.exists_pow_smul_eq_absoluteFormsMap hV hU e J hJ p η
   refine (hreg p).pow k ?_
   change J ^ k • (c p).app V η = J ^ k • (c' p).app V η
   rw [← Scheme.Modules.Hom.app_smul, ← Scheme.Modules.Hom.app_smul, ← hζ]
-  exact (GarelMaps.app_absoluteFormsMap hn hm p V ζ).trans
-    (GarelMaps.app_absoluteFormsMap hn' hm' p V ζ).symm
+  exact (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.app_absoluteFormsMap hn hm p V ζ).trans
+    (Stacks.AlgebraicGeometry.Scheme.Hom.GarelMaps.app_absoluteFormsMap hn' hm' p V ζ).symm
 
 end AlgebraicGeometry.Scheme.Hom
 
@@ -454,39 +454,39 @@ open Stacks.AffineExteriorPower
 variable (Y : Scheme.{u}) {V : Y.Opens} (hV : IsAffineOpen V)
 
 /-- `absoluteFormsSectionsEquiv` unfolded, with the comparison applied as a linear map. -/
-theorem absoluteFormsSectionsEquiv_apply_hom (p : ℕ) (ω : Γ(absoluteDifferentialForms Y p, V)) :
-    absoluteFormsSectionsEquiv Y hV p ω =
-      exteriorPower.map p (absoluteDifferentialsSectionsEquiv Y hV).toLinearMap
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom (p : ℕ) (ω : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p ω =
+      exteriorPower.map p (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).toLinearMap
         ((Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso
-          (Hom.relativeDifferentials Y.toSpecZ) hV
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) hV
           (isExteriorAlgebra_relativeDifferentialFormsAlgebra
-            Y.toSpecZ) p).hom.hom ω) :=
+            (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)) p).hom.hom ω) :=
   rfl
 
 /-- **The identification of absolute forms on an affine open is multiplicative**: it carries the
 product of `Ω^•_{Y/ℤ}` to the wedge product. -/
-theorem absoluteFormsSectionsEquiv_mul (p q : ℕ) (α : Γ(absoluteDifferentialForms Y p, V))
-    (β : Γ(absoluteDifferentialForms Y q, V)) :
-    absoluteFormsSectionsEquiv Y hV (p + q)
-        ((eqToHom (congrArg (absoluteDifferentialForms Y) (Nat.cast_add p q).symm)).val.app
-          (op V) (((absoluteDifferentialFormsAlgebra Y).mul p q).app (op V) α β)) =
-      exteriorPower.wedgeMul p q (absoluteFormsSectionsEquiv Y hV p α)
-        (absoluteFormsSectionsEquiv Y hV q β) := by
-  refine (absoluteFormsSectionsEquiv_apply_hom Y hV (p + q) _).trans ?_
-  rw [affineOpenExteriorPowerΓIso_hom_mul, exteriorPower.wedgeMul_map]
-  exact congrArg₂ (fun x y => exteriorPower.wedgeMul p q x y)
-    (absoluteFormsSectionsEquiv_apply_hom Y hV p α).symm
-    (absoluteFormsSectionsEquiv_apply_hom Y hV q β).symm
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_mul (p q : ℕ) (α : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V))
+    (β : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y q, V)) :
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV (p + q)
+        ((eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y) (Nat.cast_add p q).symm)).val.app
+          (op V) (((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).mul p q).app (op V) α β)) =
+      Stacks.exteriorPower.wedgeMul p q (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p α)
+        (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV q β) := by
+  refine (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom Y hV (p + q) _).trans ?_
+  rw [affineOpenExteriorPowerΓIso_hom_mul, Stacks.exteriorPower.wedgeMul_map]
+  exact congrArg₂ (fun x y => Stacks.exteriorPower.wedgeMul p q x y)
+    (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom Y hV p α).symm
+    (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom Y hV q β).symm
 
 /-- The identification of absolute forms on an affine open carries the unit to the empty
 wedge. -/
-theorem absoluteFormsSectionsEquiv_one :
-    absoluteFormsSectionsEquiv Y hV 0 ((absoluteDifferentialFormsAlgebra Y).one.eval (op V)) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_one :
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV 0 ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).one.eval (op V)) =
       exteriorPower.ιMulti Γ(Y, V) 0 Fin.elim0 := by
-  have h := congrArg (exteriorPower.map 0 (absoluteDifferentialsSectionsEquiv Y hV).toLinearMap)
+  have h := congrArg (exteriorPower.map 0 (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).toLinearMap)
     (affineOpenExteriorPowerΓIso_hom_one _ hV
-      (isExteriorAlgebra_relativeDifferentialFormsAlgebra Y.toSpecZ))
-  refine (absoluteFormsSectionsEquiv_apply Y hV 0 _).trans (h.trans ?_)
+      (isExteriorAlgebra_relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)))
+  refine (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply Y hV 0 _).trans (h.trans ?_)
   exact (exteriorPower.map_apply_ιMulti _ _).trans
     (congrArg (exteriorPower.ιMulti Γ(Y, V) 0) (funext fun i => i.elim0))
 
@@ -498,161 +498,161 @@ open Stacks.PullbackTensorCoherence
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 
 /-- The comparison `formsPullbackAffineOpenΓIso` applied to a section. -/
-theorem formsPullbackAffineOpenΓIso_hom_apply (q : ℕ) (ω : Γ(f.pullbackForms q, V)) :
-    (formsPullbackAffineOpenΓIso f X.toSpecZ hV q).hom ω =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.formsPullbackAffineOpenΓIso_hom_apply (q : ℕ) (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
+    (formsPullbackAffineOpenΓIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) hV q).hom ω =
       (affineOpenExteriorPowerΓIso
-          ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ)) hV
-          (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) q).hom.hom
-          (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom V ω) :=
+          ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))) hV
+          (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) q).hom.hom
+          (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom V ω) :=
   rfl
 
 /-- `pullbackFormsSectionsEquiv` unfolded through `formsPullbackAffineOpenΓIso`. -/
-theorem pullbackFormsSectionsEquiv_apply_iso (q : ℕ) (ω : Γ(f.pullbackForms q, V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply_iso (q : ℕ) (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
     letI := (f.appLE U V e).hom.toAlgebra
-    pullbackFormsSectionsEquiv hV f hU e q ω =
-      exteriorPower.map q (pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
-        ((formsPullbackAffineOpenΓIso f X.toSpecZ hV q).hom ω) :=
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω =
+      exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
+        ((formsPullbackAffineOpenΓIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) hV q).hom ω) :=
   rfl
 
 /-- `pullbackFormsSectionsEquiv` unfolded: the comparison of Tag 01CI on sections, the comparison
 of Tag 01I8, and `⋀^q` of the identification in degree one. -/
-theorem pullbackFormsSectionsEquiv_apply (q : ℕ) (ω : Γ(f.pullbackForms q, V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply (q : ℕ) (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
     letI := (f.appLE U V e).hom.toAlgebra
-    pullbackFormsSectionsEquiv hV f hU e q ω =
-      exteriorPower.map q (pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω =
+      exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
         ((affineOpenExteriorPowerΓIso
-          ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ)) hV
-          (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) q).hom.hom
-          (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom V ω)) :=
-  (pullbackFormsSectionsEquiv_apply_iso hV f hU e q ω).trans
-    (congrArg _ (formsPullbackAffineOpenΓIso_hom_apply hV f q ω))
+          ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))) hV
+          (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) q).hom.hom
+          (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom V ω)) :=
+  (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply_iso hV f hU e q ω).trans
+    (congrArg _ (Stacks.AlgebraicGeometry.Scheme.formsPullbackAffineOpenΓIso_hom_apply hV f q ω))
 
 /-- **The canonical map `f^*Ω^q_{X/ℤ} ⟶ Ω^q_{Y/ℤ}` on an affine chart** is `⋀^q` of
 `KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V)`, read through the identifications of the
 sections with exterior powers. -/
-theorem absoluteFormsSectionsEquiv_absoluteFormsMap (q : ℕ) (ω : Γ(f.pullbackForms q, V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsMap (q : ℕ) (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
     letI := (f.appLE U V e).hom.toAlgebra
-    absoluteFormsSectionsEquiv Y hV q ((f.absoluteFormsMap q).val.app (op V) ω) =
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV q (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap f q)).val.app (op V) ω) =
       exteriorPower.map q (KaehlerDifferential.mapBaseChange ℤ Γ(X, U) Γ(Y, V))
-        (pullbackFormsSectionsEquiv hV f hU e q ω) := by
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω) := by
   let := (f.appLE U V e).hom.toAlgebra
-  have h := affineOpenExteriorPowerΓIso_absoluteFormsMap hV f hU e q
-    (pullbackFormsSectionsEquiv hV f hU e q ω)
-  have hω : (formsPullbackAffineOpenΓIso f X.toSpecZ hV q).inv
-      (exteriorPower.map q (pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap
-        (pullbackFormsSectionsEquiv hV f hU e q ω)) = ω :=
-    (pullbackFormsSectionsEquiv_symm_apply hV f hU e q _).symm.trans
+  have h := Stacks.AlgebraicGeometry.Scheme.affineOpenExteriorPowerΓIso_absoluteFormsMap hV f hU e q
+    (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω)
+  have hω : (formsPullbackAffineOpenΓIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) hV q).inv
+      (exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm.toLinearMap
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω)) = ω :=
+    (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_symm_apply hV f hU e q _).symm.trans
       (LinearEquiv.symm_apply_apply _ _)
   rw [hω] at h
-  refine (absoluteFormsSectionsEquiv_apply_hom Y hV q _).trans ?_
-  refine (congrArg (exteriorPower.map q (absoluteDifferentialsSectionsEquiv Y hV).toLinearMap)
+  refine (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom Y hV q _).trans ?_
+  refine (congrArg (exteriorPower.map q (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).toLinearMap)
     h).trans ?_
-  exact (exteriorPowerCongr (absoluteDifferentialsSectionsEquiv Y hV) q).apply_symm_apply _
+  exact (exteriorPowerCongr (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV) q).apply_symm_apply _
 
 /-- **The comparison of Tag 01CI for absolute forms is multiplicative**: on every local section,
 it carries the product of `f^*Ω^•_{X/ℤ}` to the product of `⋀(f^*Ω_{X/ℤ})`. -/
-theorem pullbackFormsIso_hom_app_mul (p q : ℤ) (W : Y.Opens) (α : Γ(f.pullbackForms p, W))
-    (β : Γ(f.pullbackForms q, W)) :
-    Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ (p + q)).hom W
-        (((Hom.pullbackFormsAlgebra f).mul p q).app (op W) α β) =
-      ((Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-          (Hom.relativeDifferentials X.toSpecZ))).mul p q).app (op W)
-        (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ p).hom W α)
-        (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom W β) := by
-  have key : ((Hom.pullbackFormsAlgebra f).mul p q).app (op W) α β =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_mul (p q : ℤ) (W : Y.Opens) (α : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p), W))
+    (β : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), W)) :
+    Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) (p + q)).hom W
+        (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul p q).app (op W) α β) =
+      ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).mul p q).app (op W)
+        (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) p).hom W α)
+        (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom W β) := by
+  have key : ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul p q).app (op W) α β =
       ((Stacks.PullbackExteriorAlgebra.comparisonGradedAlgebra f.toLRSHom.toShHom
-        (absoluteDifferentialFormsAlgebra X)).mul p q).app (op W) α β :=
-    (mulHom_tmul (Z := Y.toRingedSpace) (Hom.pullbackFormsAlgebra f) p q (op W) α β).symm.trans
+        (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X)).mul p q).app (op W) α β :=
+    (mulHom_tmul (Z := Y.toRingedSpace) (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f) p q (op W) α β).symm.trans
       (congrArg (fun φ => φ.val.app (op W) (tmul Y.toRingedSpace _ _ (op W) α β))
         (Stacks.RingedSpace.mulSheaf_pullbackGradedAlgebra f.toLRSHom.toShHom
-          (absoluteDifferentialFormsAlgebra X) p q))
-  exact (congrArg (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ (p + q)).hom W)
+          (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X) p q))
+  exact (congrArg (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) (p + q)).hom W)
     key).trans ((Stacks.PullbackExteriorAlgebra.comparisonUnitalHom f.toLRSHom.toShHom
-      (Hom.relativeDifferentialFormsAlgebra X.toSpecZ)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Hom.relativeDifferentials X.toSpecZ))
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1).map_mul p q (op W) α β)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1).map_mul p q (op W) α β)
 
 /-- **The comparison of Tag 01CI for absolute forms is unital.** -/
-theorem pullbackFormsIso_hom_app_one (W : Y.Opens) :
-    Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ 0).hom W
-        ((Hom.pullbackFormsAlgebra f).one.eval (op W)) =
-      (Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-          (Hom.relativeDifferentials X.toSpecZ))).one.eval (op W) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_one (W : Y.Opens) :
+    Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) 0).hom W
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op W)) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).one.eval (op W) := by
   have hW : W ≤ f ⁻¹ᵁ ⊤ := fun _ _ => trivial
-  refine (congrArg (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ 0).hom W)
-    (SheafOfModules.GradedAlgebra.one_eval_map (Hom.pullbackFormsAlgebra f)
+  refine (congrArg (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) 0).hom W)
+    (Stacks.SheafOfModules.GradedAlgebra.one_eval_map (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f)
       (homOfLE hW).op).symm).trans ?_
-  refine (PresheafOfModules.naturality_apply (pullbackFormsIso f X.toSpecZ 0).hom.val
+  refine (PresheafOfModules.naturality_apply (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) 0).hom.val
     (homOfLE hW).op _).trans ?_
-  refine Eq.trans ?_ (SheafOfModules.GradedAlgebra.one_eval_map (Scheme.Modules.exteriorAlgebra
-    ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ))) (homOfLE hW).op)
+  refine Eq.trans ?_ (Stacks.SheafOfModules.GradedAlgebra.one_eval_map (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra
+    ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))) (homOfLE hW).op)
   refine congrArg _ ?_
-  refine (congrArg (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ 0).hom (f ⁻¹ᵁ ⊤))
+  refine (congrArg (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) 0).hom (f ⁻¹ᵁ ⊤))
     (Stacks.RingedSpace.pullbackGradedAlgebra_one_eval f.toLRSHom.toShHom
-      (absoluteDifferentialFormsAlgebra X) ⊤)).trans ?_
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X) ⊤)).trans ?_
   exact Stacks.PullbackExteriorAlgebra.comparisonHom_one f.toLRSHom.toShHom
-      (Hom.relativeDifferentialFormsAlgebra X.toSpecZ)
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Hom.relativeDifferentials X.toSpecZ))
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1 (op ⊤)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1 (op ⊤)
 
 /-- **The identification of pulled back forms on an affine open is multiplicative**: it carries
 the product of `f^*Ω^•_{X/ℤ}` to the wedge product. -/
-theorem pullbackFormsSectionsEquiv_mul (p q : ℕ) (α : Γ(f.pullbackForms p, V))
-    (β : Γ(f.pullbackForms q, V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_mul (p q : ℕ) (α : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f p), V))
+    (β : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
     letI := (f.appLE U V e).hom.toAlgebra
-    pullbackFormsSectionsEquiv hV f hU e (p + q)
-        ((eqToHom (congrArg f.pullbackForms (Nat.cast_add p q).symm)).val.app (op V)
-          (((Hom.pullbackFormsAlgebra f).mul p q).app (op V) α β)) =
-      exteriorPower.wedgeMul p q (pullbackFormsSectionsEquiv hV f hU e p α)
-        (pullbackFormsSectionsEquiv hV f hU e q β) := by
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e (p + q)
+        ((eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f) (Nat.cast_add p q).symm)).val.app (op V)
+          (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul p q).app (op V) α β)) =
+      Stacks.exteriorPower.wedgeMul p q (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e p α)
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q β) := by
   let := (f.appLE U V e).hom.toAlgebra
-  have h1 : Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ ((p + q : ℕ) : ℤ)).hom V
-      ((eqToHom (congrArg f.pullbackForms (Nat.cast_add p q).symm)).val.app (op V)
-          (((Hom.pullbackFormsAlgebra f).mul p q).app (op V) α β)) =
-      (eqToHom (congrArg (pieceModules (Scheme.Modules.exteriorAlgebra
-          ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ))))
+  have h1 : Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) ((p + q : ℕ) : ℤ)).hom V
+      ((eqToHom (congrArg (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f) (Nat.cast_add p q).symm)).val.app (op V)
+          (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).mul p q).app (op V) α β)) =
+      (eqToHom (congrArg (pieceModules (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra
+          ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))))
           (Nat.cast_add p q).symm)).val.app (op V)
-        (((Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-          (Hom.relativeDifferentials X.toSpecZ))).mul p q).app (op V)
-        (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ p).hom V α)
-        (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom V β)) :=
-    pullbackFormsIso_hom_app_mul f p q V α β
-  refine (pullbackFormsSectionsEquiv_apply hV f hU e (p + q) _).trans ?_
+        (((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).mul p q).app (op V)
+        (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) p).hom V α)
+        (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom V β)) :=
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_mul f p q V α β
+  refine (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV f hU e (p + q) _).trans ?_
   refine (congrArg (fun x => exteriorPower.map (p + q)
-    (pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
       ((affineOpenExteriorPowerΓIso
-          ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ)) hV
-          (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) (p + q)).hom.hom x)) h1).trans ?_
+          ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))) hV
+          (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) (p + q)).hom.hom x)) h1).trans ?_
   refine (congrArg (exteriorPower.map (p + q)
-    (pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap)
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap)
     (affineOpenExteriorPowerΓIso_hom_mul _ hV
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) p q _ _)).trans ?_
-  refine (exteriorPower.wedgeMul_map p q _ _ _).trans ?_
-  exact congrArg₂ (fun x y => exteriorPower.wedgeMul p q x y)
-    (pullbackFormsSectionsEquiv_apply hV f hU e p α).symm
-    (pullbackFormsSectionsEquiv_apply hV f hU e q β).symm
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) p q _ _)).trans ?_
+  refine (Stacks.exteriorPower.wedgeMul_map p q _ _ _).trans ?_
+  exact congrArg₂ (fun x y => Stacks.exteriorPower.wedgeMul p q x y)
+    (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV f hU e p α).symm
+    (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV f hU e q β).symm
 
 /-- The identification of pulled back forms on an affine open carries the unit to the empty
 wedge. -/
-theorem pullbackFormsSectionsEquiv_one :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_one :
     letI := (f.appLE U V e).hom.toAlgebra
-    pullbackFormsSectionsEquiv hV f hU e 0 ((Hom.pullbackFormsAlgebra f).one.eval (op V)) =
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e 0 ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op V)) =
       exteriorPower.ιMulti Γ(Y, V) 0 Fin.elim0 := by
   let := (f.appLE U V e).hom.toAlgebra
-  refine (pullbackFormsSectionsEquiv_apply hV f hU e 0 _).trans ?_
+  refine (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV f hU e 0 _).trans ?_
   refine (congrArg (fun x => exteriorPower.map 0
-    (pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap
       ((affineOpenExteriorPowerΓIso
-          ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ)) hV
-          (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) 0).hom.hom x))
-    (show Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ ((0 : ℕ) : ℤ)).hom V
-        ((Hom.pullbackFormsAlgebra f).one.eval (op V)) =
-      (Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-          (Hom.relativeDifferentials X.toSpecZ))).one.eval (op V) from
-      pullbackFormsIso_hom_app_one f V)).trans ?_
-  refine (congrArg (exteriorPower.map 0 (pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap)
+          ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))) hV
+          (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _) 0).hom.hom x))
+    (show Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) ((0 : ℕ) : ℤ)).hom V
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsAlgebra f).one.eval (op V)) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).one.eval (op V) from
+      Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_one f V)).trans ?_
+  refine (congrArg (exteriorPower.map 0 (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).toLinearMap)
     (affineOpenExteriorPowerΓIso_hom_one _ hV
-      (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _))).trans ?_
+      (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _))).trans ?_
   exact (exteriorPower.map_apply_ιMulti _ _).trans
     (congrArg (exteriorPower.ιMulti Γ(Y, V) 0) (funext fun i => i.elim0))
 
@@ -663,7 +663,7 @@ end AlgebraicGeometry.Scheme
 namespace Stacks.AffineExteriorPower
 
 open _root_.AlgebraicGeometry
-open SheafOfModules.GradedAlgebra (IsExteriorAlgebra)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (IsExteriorAlgebra)
 
 variable {X X' : Scheme.{u}} {U : X.Opens} {U' : X'.Opens} {F : X.Modules} {F' : X'.Modules}
   [F.IsQuasicoherent] [F'.IsQuasicoherent] (hU : IsAffineOpen U) (hU' : IsAffineOpen U')
@@ -757,7 +757,7 @@ open Stacks.AlgebraicGeometry.AffineDifferentialForms (pullbackFormsIso)
 variable (Y : Scheme.{u}) {V V' : Y.Opens} (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
 
 /-- A family spans the target of a linear equivalence if it is the image of a spanning family. -/
-private theorem span_range_eq_top_of_equiv {R M N ι : Type*} [Semiring R] [AddCommMonoid M]
+private theorem _root_.Stacks.AlgebraicGeometry.Scheme.span_range_eq_top_of_equiv {R M N ι : Type*} [Semiring R] [AddCommMonoid M]
     [AddCommMonoid N] [Module R M] [Module R N] (e : M ≃ₗ[R] N) (g : ι → M) (h : ι → N)
     (hg : Submodule.span R (Set.range g) = ⊤) (hgh : ∀ i, e (g i) = h i) :
     Submodule.span R (Set.range h) = ⊤ := by
@@ -768,19 +768,19 @@ private theorem span_range_eq_top_of_equiv {R M N ι : Type*} [Semiring R] [AddC
 include hV in
 /-- The universal differentials of the sections span the absolute differentials over an affine
 open. -/
-theorem span_range_universalRelativeDerivation_d :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.span_range_universalRelativeDerivation_d :
     Submodule.span Γ(Y, V) (Set.range fun b : Γ(Y, V) =>
-      show Γ(Hom.relativeDifferentials Y.toSpecZ, V) from
-        (Hom.universalRelativeDerivation Y.toSpecZ).d b) = ⊤ := by
-  exact span_range_eq_top_of_equiv (absoluteDifferentialsSectionsEquiv Y hV).symm _ _
+      show Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) from
+        (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d b) = ⊤ := by
+  exact Stacks.AlgebraicGeometry.Scheme.span_range_eq_top_of_equiv (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV).symm _ _
     (KaehlerDifferential.span_range_derivation ℤ Γ(Y, V))
-    (absoluteDifferentialsSectionsEquiv_symm_D Y hV)
+    (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_symm_D Y hV)
 
 /-- `absoluteDifferentialsSectionsEquiv` carries the universal derivation to `D`. -/
-theorem absoluteDifferentialsSectionsEquiv_d (b : Γ(Y, V)) :
-    absoluteDifferentialsSectionsEquiv Y hV ((Hom.universalRelativeDerivation Y.toSpecZ).d b) =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_d (b : Γ(Y, V)) :
+    Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d b) =
       KaehlerDifferential.D ℤ Γ(Y, V) b := by
-  rw [← absoluteDifferentialsSectionsEquiv_symm_D Y hV, LinearEquiv.apply_symm_apply]
+  rw [← Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_symm_D Y hV, LinearEquiv.apply_symm_apply]
 
 variable {Y}
 
@@ -788,69 +788,69 @@ variable {Y}
 `V` to an affine `V' ≤ V` is `⋀ᵖ` of a semilinear map `u : Ω[Γ(Y, V)⁄ℤ] → Ω[Γ(Y, V')⁄ℤ]` over the
 restriction of functions carrying `D b` to `D b|_{V'}`, for instance
 `Stacks.KaehlerDifferentialSquare.map`, which is `KaehlerDifferential.map ℤ ℤ Γ(Y, V) Γ(Y, V')`. -/
-theorem absoluteFormsSectionsEquiv_restrict (h : V' ≤ V) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_restrict (h : V' ≤ V) (p : ℕ)
     (u : Ω[Γ(Y, V)⁄ℤ] →ₛₗ[(Y.presheaf.map (homOfLE h).op).hom] Ω[Γ(Y, V')⁄ℤ])
     (hu : ∀ b, u (KaehlerDifferential.D ℤ Γ(Y, V) b) =
       KaehlerDifferential.D ℤ Γ(Y, V') ((Y.presheaf.map (homOfLE h).op).hom b))
-    (η : Γ(absoluteDifferentialForms Y p, V)) :
-    absoluteFormsSectionsEquiv Y hV' p
-        ((absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op η) =
-      ExteriorAlgebra.powMapₛₗ p (Y.presheaf.map (homOfLE h).op).hom u
-        (absoluteFormsSectionsEquiv Y hV p η) := by
-  let T : Γ(absoluteDifferentialForms Y p, V) →ₛₗ[(Y.presheaf.map (homOfLE h).op).hom]
-      Γ(absoluteDifferentialForms Y p, V') :=
-    { toFun := (absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV' p
+        ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op η) =
+      Stacks.ExteriorAlgebra.powMapₛₗ p (Y.presheaf.map (homOfLE h).op).hom u
+        (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p η) := by
+  let T : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V) →ₛₗ[(Y.presheaf.map (homOfLE h).op).hom]
+      Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V') :=
+    { toFun := (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op
       map_add' := map_add _
       map_smul' := Scheme.Modules.map_smul _ (homOfLE h) }
-  have hg : ∀ b : Γ(Y, V), absoluteDifferentialsSectionsEquiv Y hV'
-      ((Hom.universalRelativeDerivation Y.toSpecZ).d ((Y.presheaf.map (homOfLE h).op).hom b)) =
-      u (absoluteDifferentialsSectionsEquiv Y hV ((Hom.universalRelativeDerivation Y.toSpecZ).d b))
+  have hg : ∀ b : Γ(Y, V), Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV'
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d ((Y.presheaf.map (homOfLE h).op).hom b)) =
+      u (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d b))
       := fun b => by
-    rw [absoluteDifferentialsSectionsEquiv_d, absoluteDifferentialsSectionsEquiv_d, hu]
-  have hT : ∀ c : Fin p → Γ(Y, V), T ((absoluteDifferentialFormsAlgebra
+    rw [Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_d, Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_d, hu]
+  have hT : ∀ c : Fin p → Γ(Y, V), T ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra
       Y).toPresheafGradedAlgebra.homogeneousProd (op V) p fun i =>
-        (relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V)
-          ((Hom.universalRelativeDerivation Y.toSpecZ).d (c i))) =
-      (absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd (op V') p
-        fun i => (relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V')
-          ((Hom.universalRelativeDerivation Y.toSpecZ).d
+        (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).val.app (op V)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d (c i))) =
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd (op V') p
+        fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).val.app (op V')
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d
             ((Y.presheaf.map (homOfLE h).op).hom (c i))) := fun c => by
-    refine ((absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd_naturality
+    refine ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd_naturality
       (homOfLE h).op p _).trans ?_
-    refine congrArg ((absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd
+    refine congrArg ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd
       (op V') p) (funext fun i => ?_)
     refine (PresheafOfModules.naturality_apply
-      (relativeDifferentialFormsGenerator Y.toSpecZ).val (homOfLE h).op _).symm.trans ?_
-    exact congrArg ((relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V'))
-      ((Hom.universalRelativeDerivation Y.toSpecZ).d_map (homOfLE h).op (c i)).symm
+      (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).val (homOfLE h).op _).symm.trans ?_
+    exact congrArg ((relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).val.app (op V'))
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d_map (homOfLE h).op (c i)).symm
   have key := map_affineOpenExteriorPowerΓIso_hom_semilinear hV hV'
-    (isExteriorAlgebra_relativeDifferentialFormsAlgebra Y.toSpecZ)
-    (isExteriorAlgebra_relativeDifferentialFormsAlgebra Y.toSpecZ)
-    (absoluteDifferentialsSectionsEquiv Y hV) (absoluteDifferentialsSectionsEquiv Y hV') u
-    (fun b : Γ(Y, V) => show Γ(Hom.relativeDifferentials Y.toSpecZ, V) from
-      (Hom.universalRelativeDerivation Y.toSpecZ).d b)
-    (fun b : Γ(Y, V) => show Γ(Hom.relativeDifferentials Y.toSpecZ, V') from
-      (Hom.universalRelativeDerivation Y.toSpecZ).d ((Y.presheaf.map (homOfLE h).op).hom b))
-    (span_range_universalRelativeDerivation_d Y hV) hg p T hT η
-  have hTη : (absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op η = T η := rfl
-  rw [absoluteFormsSectionsEquiv_apply_hom, hTη, key, absoluteFormsSectionsEquiv_apply_hom]
+    (isExteriorAlgebra_relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y))
+    (isExteriorAlgebra_relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y))
+    (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV') u
+    (fun b : Γ(Y, V) => show Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) from
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d b)
+    (fun b : Γ(Y, V) => show Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V') from
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d ((Y.presheaf.map (homOfLE h).op).hom b))
+    (Stacks.AlgebraicGeometry.Scheme.span_range_universalRelativeDerivation_d Y hV) hg p T hT η
+  have hTη : (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op η = T η := rfl
+  rw [Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom, hTη, key, Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom]
 
 /-- **The identification of absolute forms is natural under restriction**, with the map on
 differentials `Stacks.DeRham.kaehlerMapₛₗ`, which is `KaehlerDifferential.map ℤ ℤ Γ(Y, V) Γ(Y, V')`
 read as a semilinear map. -/
-theorem absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ (h : V' ≤ V) (p : ℕ)
-    (η : Γ(absoluteDifferentialForms Y p, V)) :
-    letI := Y.restrictAlgebra h
-    absoluteFormsSectionsEquiv Y hV' p
-        ((absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op η) =
-      ExteriorAlgebra.powMapₛₗ p (algebraMap Γ(Y, V) Γ(Y, V'))
-        (Stacks.DeRham.kaehlerMapₛₗ Γ(Y, V) Γ(Y, V')) (absoluteFormsSectionsEquiv Y hV p η) :=
-  let := Y.restrictAlgebra h
-  absoluteFormsSectionsEquiv_restrict hV hV' h p _
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_restrict_kaehlerMapₛₗ (h : V' ≤ V) (p : ℕ)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    letI := (Stacks.AlgebraicGeometry.Scheme.restrictAlgebra Y h)
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV' p
+        ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p).presheaf.map (homOfLE h).op η) =
+      Stacks.ExteriorAlgebra.powMapₛₗ p (algebraMap Γ(Y, V) Γ(Y, V'))
+        (Stacks.DeRham.kaehlerMapₛₗ Γ(Y, V) Γ(Y, V')) (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p η) :=
+  let := (Stacks.AlgebraicGeometry.Scheme.restrictAlgebra Y h)
+  Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_restrict hV hV' h p _
     (Stacks.DeRham.kaehlerMapₛₗ_D Γ(Y, V) Γ(Y, V')) η
 
 /-- The elements `1 ⊗ D a` span `B ⊗[A] Ω[A⁄ℤ]` over `B`. -/
-theorem _root_.KaehlerDifferential.span_range_one_tmul_D (A B : Type*) [CommRing A]
+theorem _root_.Stacks.KaehlerDifferential.span_range_one_tmul_D (A B : Type*) [CommRing A]
     [CommRing B] [Algebra A B] :
     Submodule.span B (Set.range fun a : A => (1 : B) ⊗ₜ[A] KaehlerDifferential.D ℤ A a) = ⊤ := by
   rw [eq_top_iff]
@@ -881,37 +881,37 @@ variable {X : Scheme.{u}} (f : Y ⟶ X) {U U' : X.Opens} (hU : IsAffineOpen U)
   (hU' : IsAffineOpen U') (e : V ≤ f ⁻¹ᵁ U) (e' : V' ≤ f ⁻¹ᵁ U')
 
 /-- `pullbackDifferentialsSectionsEquiv` carries the pullback of `d a` to `1 ⊗ D a`. -/
-theorem pullbackDifferentialsSectionsEquiv_pullbackSection_d (a : Γ(X, U)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_pullbackSection_d (a : Γ(X, U)) :
     letI := (f.appLE U V e).hom.toAlgebra
-    pullbackDifferentialsSectionsEquiv hV f hU e
-        (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-          ((Hom.universalRelativeDerivation X.toSpecZ).d a)) =
+    Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d a)) =
       (1 : Γ(Y, V)) ⊗ₜ KaehlerDifferential.D ℤ Γ(X, U) a := by
   let := (f.appLE U V e).hom.toAlgebra
-  have k := congrArg (pullbackDifferentialsSectionsEquiv hV f hU e)
-    (pullbackDifferentialsSectionsEquiv_symm_one_tmul_D hV f hU e a)
+  have k := congrArg (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e)
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_symm_one_tmul_D hV f hU e a)
   rw [LinearEquiv.apply_symm_apply] at k
   exact k.symm
 
 include hV hU in
 /-- The pullbacks of the universal differentials of the sections of `X` over `U` span the sections
 over `V` of the pulled back absolute differentials. -/
-theorem span_range_pullbackSection_d :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.span_range_pullbackSection_d :
     Submodule.span Γ(Y, V) (Set.range fun a : Γ(X, U) =>
-      show Γ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ), V) from
-        Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-          ((Hom.universalRelativeDerivation X.toSpecZ).d a)) = ⊤ := by
+      show Γ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)), V) from
+        Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d a)) = ⊤ := by
   let := (f.appLE U V e).hom.toAlgebra
-  exact span_range_eq_top_of_equiv (pullbackDifferentialsSectionsEquiv hV f hU e).symm _ _
-    (KaehlerDifferential.span_range_one_tmul_D Γ(X, U) Γ(Y, V))
-    (pullbackDifferentialsSectionsEquiv_symm_one_tmul_D hV f hU e)
+  exact Stacks.AlgebraicGeometry.Scheme.span_range_eq_top_of_equiv (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e).symm _ _
+    (Stacks.KaehlerDifferential.span_range_one_tmul_D Γ(X, U) Γ(Y, V))
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_symm_one_tmul_D hV f hU e)
 
 /-- **The identification of pulled back forms is natural under restriction**: for affine
 `U' ≤ U` and `V' ≤ V` with `V' ≤ f⁻¹U'`, restricting from `V` to `V'` is `⋀^q` of a semilinear
 map `u : Γ(Y, V) ⊗ Ω[Γ(X, U)⁄ℤ] → Γ(Y, V') ⊗ Ω[Γ(X, U')⁄ℤ]` over the restriction of functions
 carrying `1 ⊗ D a` to `1 ⊗ D a|_{U'}`; such a `u` is the base change of the restriction and of
 `KaehlerDifferential.map`, which these values pin down. -/
-theorem pullbackFormsSectionsEquiv_restrict (hUU : U' ≤ U) (hVV : V' ≤ V) (q : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_restrict (hUU : U' ≤ U) (hVV : V' ≤ V) (q : ℕ)
     (u : letI := (f.appLE U V e).hom.toAlgebra
       letI := (f.appLE U' V' e').hom.toAlgebra
       (Γ(Y, V) ⊗[Γ(X, U)] Ω[Γ(X, U)⁄ℤ]) →ₛₗ[(Y.presheaf.map (homOfLE hVV).op).hom]
@@ -921,102 +921,102 @@ theorem pullbackFormsSectionsEquiv_restrict (hUU : U' ≤ U) (hVV : V' ≤ V) (q
       ∀ a, u ((1 : Γ(Y, V)) ⊗ₜ KaehlerDifferential.D ℤ Γ(X, U) a) =
         (1 : Γ(Y, V')) ⊗ₜ
           KaehlerDifferential.D ℤ Γ(X, U') ((X.presheaf.map (homOfLE hUU).op).hom a))
-    (ω : Γ(f.pullbackForms q, V)) :
+    (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
     letI := (f.appLE U V e).hom.toAlgebra
     letI := (f.appLE U' V' e').hom.toAlgebra
-    pullbackFormsSectionsEquiv hV' f hU' e' q
-        ((f.pullbackForms q).presheaf.map (homOfLE hVV).op ω) =
-      ExteriorAlgebra.powMapₛₗ q (Y.presheaf.map (homOfLE hVV).op).hom u
-        (pullbackFormsSectionsEquiv hV f hU e q ω) := by
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV' f hU' e' q
+        (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).presheaf.map (homOfLE hVV).op ω) =
+      Stacks.ExteriorAlgebra.powMapₛₗ q (Y.presheaf.map (homOfLE hVV).op).hom u
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω) := by
   let := (f.appLE U V e).hom.toAlgebra
   let := (f.appLE U' V' e').hom.toAlgebra
-  let F := (Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ)
-  let E := Scheme.Modules.exteriorAlgebra F
+  let F := (Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))
+  let E := Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra F
   let T : Γ(pieceModules E (q : ℤ), V) →ₛₗ[(Y.presheaf.map (homOfLE hVV).op).hom]
       Γ(pieceModules E (q : ℤ), V') :=
     { toFun := (pieceModules E (q : ℤ)).presheaf.map (homOfLE hVV).op
       map_add' := map_add _
       map_smul' := Scheme.Modules.map_smul _ (homOfLE hVV) }
   have hres : ∀ a : Γ(X, U), F.presheaf.map (homOfLE hVV).op
-      (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-        ((Hom.universalRelativeDerivation X.toSpecZ).d a)) =
-      Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U' V' e'
-        ((Hom.universalRelativeDerivation X.toSpecZ).d ((X.presheaf.map (homOfLE hUU).op).hom a))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d a)) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U' V' e'
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d ((X.presheaf.map (homOfLE hUU).op).hom a))
       := fun a => by
     refine (Stacks.Conormal.pullbackSection_restrict_target f _ U V V' e hVV _).trans ?_
     refine (Stacks.Conormal.pullbackSection_restrict_source f _ U U' hUU V' e' _).trans ?_
-    exact congrArg (Scheme.Modules.pullbackSection f _ U' V' e')
-      ((Hom.universalRelativeDerivation X.toSpecZ).d_map (homOfLE hUU).op a).symm
-  have hg : ∀ a : Γ(X, U), pullbackDifferentialsSectionsEquiv hV' f hU' e'
-      (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U' V' e'
-        ((Hom.universalRelativeDerivation X.toSpecZ).d ((X.presheaf.map (homOfLE hUU).op).hom a))) =
-      u (pullbackDifferentialsSectionsEquiv hV f hU e
-        (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-          ((Hom.universalRelativeDerivation X.toSpecZ).d a))) := fun a => by
-    rw [pullbackDifferentialsSectionsEquiv_pullbackSection_d,
-      pullbackDifferentialsSectionsEquiv_pullbackSection_d, hu]
+    exact congrArg (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f _ U' V' e')
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d_map (homOfLE hUU).op a).symm
+  have hg : ∀ a : Γ(X, U), Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV' f hU' e'
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U' V' e'
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d ((X.presheaf.map (homOfLE hUU).op).hom a))) =
+      u (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d a))) := fun a => by
+    rw [Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_pullbackSection_d,
+      Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_pullbackSection_d, hu]
   have hT : ∀ c : Fin q → Γ(X, U), T (E.toPresheafGradedAlgebra.homogeneousProd (op V) q fun i =>
-        (Scheme.Modules.exteriorGenerator F).val.app (op V)
-          (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-            ((Hom.universalRelativeDerivation X.toSpecZ).d (c i)))) =
+        (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F).val.app (op V)
+          (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+            ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d (c i)))) =
       E.toPresheafGradedAlgebra.homogeneousProd (op V') q fun i =>
-        (Scheme.Modules.exteriorGenerator F).val.app (op V')
-          (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U' V' e'
-            ((Hom.universalRelativeDerivation X.toSpecZ).d
+        (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F).val.app (op V')
+          (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U' V' e'
+            ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d
               ((X.presheaf.map (homOfLE hUU).op).hom (c i)))) := fun c => by
     refine (E.toPresheafGradedAlgebra.homogeneousProd_naturality (homOfLE hVV).op q _).trans ?_
     refine congrArg (E.toPresheafGradedAlgebra.homogeneousProd (op V') q) (funext fun i => ?_)
     refine (PresheafOfModules.naturality_apply
-      (Scheme.Modules.exteriorGenerator F).val (homOfLE hVV).op _).symm.trans ?_
-    exact congrArg ((Scheme.Modules.exteriorGenerator F).val.app (op V')) (hres (c i))
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F).val (homOfLE hVV).op _).symm.trans ?_
+    exact congrArg ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F).val.app (op V')) (hres (c i))
   have key := map_affineOpenExteriorPowerΓIso_hom_semilinear hV hV'
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
-    (pullbackDifferentialsSectionsEquiv hV f hU e) (pullbackDifferentialsSectionsEquiv hV' f hU' e')
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e) (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV' f hU' e')
     u (fun a : Γ(X, U) => show Γ(F, V) from
-      Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-        ((Hom.universalRelativeDerivation X.toSpecZ).d a))
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d a))
     (fun a : Γ(X, U) => show Γ(F, V') from
-      Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U' V' e'
-        ((Hom.universalRelativeDerivation X.toSpecZ).d ((X.presheaf.map (homOfLE hUU).op).hom a)))
-    (span_range_pullbackSection_d hV f hU e) hg q T hT
-    (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom V ω)
-  have hnat : Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom V'
-      ((f.pullbackForms q).presheaf.map (homOfLE hVV).op ω) =
-      T (Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ q).hom V ω) :=
-    PresheafOfModules.naturality_apply (pullbackFormsIso f X.toSpecZ q).hom.val (homOfLE hVV).op ω
-  refine (pullbackFormsSectionsEquiv_apply hV' f hU' e' q _).trans (Eq.trans ?_ (key.trans ?_))
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U' V' e'
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d ((X.presheaf.map (homOfLE hUU).op).hom a)))
+    (Stacks.AlgebraicGeometry.Scheme.span_range_pullbackSection_d hV f hU e) hg q T hT
+    (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom V ω)
+  have hnat : Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom V'
+      (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).presheaf.map (homOfLE hVV).op ω) =
+      T (Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom V ω) :=
+    PresheafOfModules.naturality_apply (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q).hom.val (homOfLE hVV).op ω
+  refine (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV' f hU' e' q _).trans (Eq.trans ?_ (key.trans ?_))
   · exact congrArg (fun z => exteriorPower.map q
-      (pullbackDifferentialsSectionsEquiv hV' f hU' e').toLinearMap
-      ((affineOpenExteriorPowerΓIso F hV' (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
+      (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV' f hU' e').toLinearMap
+      ((affineOpenExteriorPowerΓIso F hV' (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
         q).hom.hom z)) hnat
-  exact congrArg _ (pullbackFormsSectionsEquiv_apply hV f hU e q ω).symm
+  exact congrArg _ (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV f hU e q ω).symm
 
 /-- **The identification of pulled back forms is natural under restriction**, with the map on
 pulled back differentials `Stacks.DeRham.formsBaseChangeMapₛₗ`: the base change of the restriction
 of functions and of `KaehlerDifferential.map ℤ ℤ Γ(X, U) Γ(X, U')`. -/
-theorem pullbackFormsSectionsEquiv_restrict_formsBaseChangeMapₛₗ (hUU : U' ≤ U) (hVV : V' ≤ V)
-    (q : ℕ) (ω : Γ(f.pullbackForms q, V)) :
-    letI := f.chartAlgebra e
-    letI := f.chartAlgebra e'
-    letI := X.restrictAlgebra hUU
-    letI := Y.restrictAlgebra hVV
-    letI := f.chartAlgebra (hVV.trans e)
-    haveI := f.isScalarTower_chartAlgebra_restrict e e' hUU hVV
-    haveI := f.isScalarTower_restrict_chartAlgebra e hVV
-    pullbackFormsSectionsEquiv hV' f hU' e' q
-        ((f.pullbackForms q).presheaf.map (homOfLE hVV).op ω) =
-      ExteriorAlgebra.powMapₛₗ q (algebraMap Γ(Y, V) Γ(Y, V'))
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_restrict_formsBaseChangeMapₛₗ (hUU : U' ≤ U) (hVV : V' ≤ V)
+    (q : ℕ) (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f e)
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f e')
+    letI := (Stacks.AlgebraicGeometry.Scheme.restrictAlgebra X hUU)
+    letI := (Stacks.AlgebraicGeometry.Scheme.restrictAlgebra Y hVV)
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f (hVV.trans e))
+    haveI := (Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_chartAlgebra_restrict f e e' hUU hVV)
+    haveI := (Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_restrict_chartAlgebra f e hVV)
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV' f hU' e' q
+        (((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)).presheaf.map (homOfLE hVV).op ω) =
+      Stacks.ExteriorAlgebra.powMapₛₗ q (algebraMap Γ(Y, V) Γ(Y, V'))
         (Stacks.DeRham.formsBaseChangeMapₛₗ Γ(X, U) Γ(Y, V) Γ(X, U') Γ(Y, V'))
-        (pullbackFormsSectionsEquiv hV f hU e q ω) :=
-  let := f.chartAlgebra e
-  let := f.chartAlgebra e'
-  let := X.restrictAlgebra hUU
-  let := Y.restrictAlgebra hVV
-  let := f.chartAlgebra (hVV.trans e)
-  have := f.isScalarTower_chartAlgebra_restrict e e' hUU hVV
-  have := f.isScalarTower_restrict_chartAlgebra e hVV
-  pullbackFormsSectionsEquiv_restrict hV hV' f hU hU' e e' hUU hVV q _ (fun a => by
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω) :=
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f e)
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f e')
+  let := (Stacks.AlgebraicGeometry.Scheme.restrictAlgebra X hUU)
+  let := (Stacks.AlgebraicGeometry.Scheme.restrictAlgebra Y hVV)
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f (hVV.trans e))
+  have := (Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_chartAlgebra_restrict f e e' hUU hVV)
+  have := (Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_restrict_chartAlgebra f e hVV)
+  Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_restrict hV hV' f hU hU' e e' hUU hVV q _ (fun a => by
     rw [Stacks.DeRham.formsBaseChangeMapₛₗ_tmul, map_one, KaehlerDifferential.map_D]
     rfl) ω
 
@@ -1025,10 +1025,10 @@ theorem pullbackFormsSectionsEquiv_restrict_formsBaseChangeMapₛₗ (hUU : U' �
 /-- **A multiplicative and unital family of maps of local sections of two sheaves of graded
 algebras carries an ordered product of degree-one sections to the ordered product of their
 images.** -/
-theorem homogeneousProd_map_of_map_mul {X₁ X₂ : Scheme.{u}}
-    {E₁ : SheafOfModules.GradedAlgebra.{u, u}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.homogeneousProd_map_of_map_mul {X₁ X₂ : Scheme.{u}}
+    {E₁ : Stacks.SheafOfModules.GradedAlgebra.{u, u}
       (Stacks.RingedSpace.structureRingSheaf X₁.toRingedSpace)}
-    {E₂ : SheafOfModules.GradedAlgebra.{u, u}
+    {E₂ : Stacks.SheafOfModules.GradedAlgebra.{u, u}
       (Stacks.RingedSpace.structureRingSheaf X₂.toRingedSpace)}
     {W₁ : X₁.Opens} {W₂ : X₂.Opens}
     (Φ : ∀ n : ℤ, (E₁.piece n).val.obj (op W₁) → (E₂.piece n).val.obj (op W₂))
@@ -1051,141 +1051,141 @@ variable {Y' : Scheme.{u}} (b : Y' ⟶ Y) {W : Y'.Opens} (hW : IsAffineOpen W)
 
 /-- The canonical map on absolute forms, applied to the pullback of a local form, is the
 restriction of the pulled back local form. -/
-theorem absoluteFormsMap_app_pullbackSection (hb : W ≤ b ⁻¹ᵁ V) (p : ℤ)
-    (η : Γ(absoluteDifferentialForms Y p, V)) :
-    (b.absoluteFormsMap p).app W
-        (Scheme.Modules.pullbackSection b (absoluteDifferentialForms Y p) V W hb η) =
-      (absoluteDifferentialForms Y' p).presheaf.map (homOfLE hb).op
-        (b.absoluteFormsPullback p V η) :=
-  PresheafOfModules.naturality_apply (b.absoluteFormsMap p).val (homOfLE hb).op _
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsMap_app_pullbackSection (hb : W ≤ b ⁻¹ᵁ V) (p : ℤ)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb η) =
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p).presheaf.map (homOfLE hb).op
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b p V η)) :=
+  PresheafOfModules.naturality_apply ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).val (homOfLE hb).op _
 
 /-- **Pulling back an ordered product of exact differentials**: the pullback along `b` of
 `d c₁ ∧ ⋯ ∧ d cₙ`, restricted to `W ≤ b⁻¹V`, is `d b^♯c₁ ∧ ⋯ ∧ d b^♯cₙ`. -/
-theorem absoluteFormsPullback_homogeneousProd (hb : W ≤ b ⁻¹ᵁ V) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsPullback_homogeneousProd (hb : W ≤ b ⁻¹ᵁ V) (n : ℕ)
     (c : Fin n → Γ(Y, V)) :
-    (absoluteDifferentialForms Y' n).presheaf.map (homOfLE hb).op
-        (b.absoluteFormsPullback n V
-          ((absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd (op V) n
-            fun i => (relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V)
-              ((Hom.universalRelativeDerivation Y.toSpecZ).d (c i)))) =
-      (absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
-        fun i => (relativeDifferentialFormsGenerator Y'.toSpecZ).val.app (op W)
-          ((Hom.universalRelativeDerivation Y'.toSpecZ).d ((b.appLE V W hb).hom (c i))) := by
-  refine (homogeneousProd_map_of_map_mul
-    (fun i x => (absoluteDifferentialForms Y' i).presheaf.map (homOfLE hb).op
-      (b.absoluteFormsPullback i V x)) (fun i j x y => ?_) ?_ n _).trans ?_
-  · refine (congrArg ((absoluteDifferentialForms Y' (i + j)).presheaf.map (homOfLE hb).op)
-      (Hom.relativeDifferentialFormsPullback_mul b Y.toSpecZ Y'.toSpecZ (𝟙 _) (comp_toSpecZ b)
+    (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' n).presheaf.map (homOfLE hb).op
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b n V
+          ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y).toPresheafGradedAlgebra.homogeneousProd (op V) n
+            fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).val.app (op V)
+              ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d (c i))))) =
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) n
+        fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).val.app (op W)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).d ((b.appLE V W hb).hom (c i))) := by
+  refine (Stacks.AlgebraicGeometry.Scheme.homogeneousProd_map_of_map_mul
+    (fun i x => (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' i).presheaf.map (homOfLE hb).op
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback b i V x))) (fun i j x y => ?_) ?_ n _).trans ?_
+  · refine (congrArg ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' (i + j)).presheaf.map (homOfLE hb).op)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_mul b (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y') (𝟙 _) (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ b)
         i j V x y)).trans ?_
-    exact ((absoluteDifferentialFormsAlgebra Y').mul i j).naturality (homOfLE hb).op _ _
-  · refine (congrArg ((absoluteDifferentialForms Y' 0).presheaf.map (homOfLE hb).op)
-      (Hom.relativeDifferentialFormsPullback_one b Y.toSpecZ Y'.toSpecZ (𝟙 _) (comp_toSpecZ b)
+    exact ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y').mul i j).naturality (homOfLE hb).op _ _
+  · refine (congrArg ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' 0).presheaf.map (homOfLE hb).op)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_one b (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y') (𝟙 _) (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ b)
         V)).trans ?_
-    exact SheafOfModules.GradedAlgebra.one_eval_map (absoluteDifferentialFormsAlgebra Y')
+    exact Stacks.SheafOfModules.GradedAlgebra.one_eval_map (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y')
       (homOfLE hb).op
-  refine congrArg ((absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd
+  refine congrArg ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd
     (op W) n) (funext fun i => ?_)
-  refine (congrArg ((absoluteDifferentialForms Y' 1).presheaf.map (homOfLE hb).op)
-    (Hom.relativeDifferentialFormsPullback_exteriorGenerator_d b Y.toSpecZ Y'.toSpecZ (𝟙 _)
-      (comp_toSpecZ b) V (c i))).trans ?_
+  refine (congrArg ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' 1).presheaf.map (homOfLE hb).op)
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsPullback_exteriorGenerator_d b (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y) (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y') (𝟙 _)
+      (Stacks.AlgebraicGeometry.Scheme.comp_toSpecZ b) V (c i))).trans ?_
   refine (PresheafOfModules.naturality_apply
-    (relativeDifferentialFormsGenerator Y'.toSpecZ).val (homOfLE hb).op _).symm.trans ?_
-  exact congrArg ((relativeDifferentialFormsGenerator Y'.toSpecZ).val.app (op W))
-    ((Hom.universalRelativeDerivation Y'.toSpecZ).d_map (homOfLE hb).op _).symm
+    (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).val (homOfLE hb).op _).symm.trans ?_
+  exact congrArg ((relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).val.app (op W))
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).d_map (homOfLE hb).op _).symm
 
 /-- **The identification of absolute forms is natural under pullback**: for `b : Y' ⟶ Y` and
 affine `W ≤ b⁻¹V`, the canonical map `b^*Ω^p_{Y/ℤ} ⟶ Ω^p_{Y'/ℤ}` on the pullback of a local form
 over `V` is `⋀ᵖ` of a semilinear map `u : Ω[Γ(Y, V)⁄ℤ] → Ω[Γ(Y', W)⁄ℤ]` over `b^♯` carrying `D c`
 to `D b^♯c`, for instance `Stacks.DeRham.kaehlerMapₛₗ`. -/
-theorem absoluteFormsSectionsEquiv_absoluteFormsMap_pullbackSection (hb : W ≤ b ⁻¹ᵁ V) (p : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsMap_pullbackSection (hb : W ≤ b ⁻¹ᵁ V) (p : ℕ)
     (u : Ω[Γ(Y, V)⁄ℤ] →ₛₗ[(b.appLE V W hb).hom] Ω[Γ(Y', W)⁄ℤ])
     (hu : ∀ c, u (KaehlerDifferential.D ℤ Γ(Y, V) c) =
       KaehlerDifferential.D ℤ Γ(Y', W) ((b.appLE V W hb).hom c))
-    (η : Γ(absoluteDifferentialForms Y p, V)) :
-    absoluteFormsSectionsEquiv Y' hW p ((b.absoluteFormsMap p).app W
-        (Scheme.Modules.pullbackSection b (absoluteDifferentialForms Y p) V W hb η)) =
-      ExteriorAlgebra.powMapₛₗ p (b.appLE V W hb).hom u (absoluteFormsSectionsEquiv Y hV p η) := by
-  let T : Γ(absoluteDifferentialForms Y p, V) →ₛₗ[(b.appLE V W hb).hom]
-      Γ(absoluteDifferentialForms Y' p, W) :=
-    { toFun := fun x => (b.absoluteFormsMap p).app W
-        (Scheme.Modules.pullbackSection b (absoluteDifferentialForms Y p) V W hb x)
+    (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y' hW p (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb η)) =
+      Stacks.ExteriorAlgebra.powMapₛₗ p (b.appLE V W hb).hom u (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p η) := by
+  let T : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V) →ₛₗ[(b.appLE V W hb).hom]
+      Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y' p, W) :=
+    { toFun := fun x => ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb x)
       map_add' := fun x y =>
-        (congrArg ((b.absoluteFormsMap p).app W)
+        (congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W)
           (map_add (ConcreteCategory.hom
-            (pullbackSectionHom b (absoluteDifferentialForms Y p) V W hb)) x y)).trans
+            (Stacks.AlgebraicGeometry.pullbackSectionHom b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb)) x y)).trans
           (map_add _ _ _)
       map_smul' := fun r x =>
-        (congrArg ((b.absoluteFormsMap p).app W)
-          (pullbackSectionHom_smul b (absoluteDifferentialForms Y p) V W hb r x)).trans
+        (congrArg (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W)
+          (Stacks.AlgebraicGeometry.pullbackSectionHom_smul b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb r x)).trans
           (Scheme.Modules.Hom.app_smul _ _ _) }
-  have hg : ∀ c : Γ(Y, V), absoluteDifferentialsSectionsEquiv Y' hW
-      ((Hom.universalRelativeDerivation Y'.toSpecZ).d ((b.appLE V W hb).hom c)) =
-      u (absoluteDifferentialsSectionsEquiv Y hV ((Hom.universalRelativeDerivation Y.toSpecZ).d c))
+  have hg : ∀ c : Γ(Y, V), Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y' hW
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).d ((b.appLE V W hb).hom c)) =
+      u (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d c))
       := fun c => by
-    rw [absoluteDifferentialsSectionsEquiv_d, absoluteDifferentialsSectionsEquiv_d, hu]
-  have hT : ∀ c : Fin p → Γ(Y, V), T ((absoluteDifferentialFormsAlgebra
+    rw [Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_d, Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv_d, hu]
+  have hT : ∀ c : Fin p → Γ(Y, V), T ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra
       Y).toPresheafGradedAlgebra.homogeneousProd (op V) p fun i =>
-        (relativeDifferentialFormsGenerator Y.toSpecZ).val.app (op V)
-          ((Hom.universalRelativeDerivation Y.toSpecZ).d (c i))) =
-      (absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) p
-        fun i => (relativeDifferentialFormsGenerator Y'.toSpecZ).val.app (op W)
-          ((Hom.universalRelativeDerivation Y'.toSpecZ).d ((b.appLE V W hb).hom (c i))) :=
-    fun c => (absoluteFormsMap_app_pullbackSection b hb p _).trans
-      (absoluteFormsPullback_homogeneousProd b hb p c)
+        (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).val.app (op V)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d (c i))) =
+      (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra Y').toPresheafGradedAlgebra.homogeneousProd (op W) p
+        fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).val.app (op W)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).d ((b.appLE V W hb).hom (c i))) :=
+    fun c => (Stacks.AlgebraicGeometry.Scheme.absoluteFormsMap_app_pullbackSection b hb p _).trans
+      (Stacks.AlgebraicGeometry.Scheme.absoluteFormsPullback_homogeneousProd b hb p c)
   have key := map_affineOpenExteriorPowerΓIso_hom_semilinear hV hW
-    (isExteriorAlgebra_relativeDifferentialFormsAlgebra Y.toSpecZ)
-    (isExteriorAlgebra_relativeDifferentialFormsAlgebra Y'.toSpecZ)
-    (absoluteDifferentialsSectionsEquiv Y hV) (absoluteDifferentialsSectionsEquiv Y' hW) u
-    (fun c : Γ(Y, V) => show Γ(Hom.relativeDifferentials Y.toSpecZ, V) from
-      (Hom.universalRelativeDerivation Y.toSpecZ).d c)
-    (fun c : Γ(Y, V) => show Γ(Hom.relativeDifferentials Y'.toSpecZ, W) from
-      (Hom.universalRelativeDerivation Y'.toSpecZ).d ((b.appLE V W hb).hom c))
-    (span_range_universalRelativeDerivation_d Y hV) hg p T hT η
-  have hTη : (b.absoluteFormsMap p).app W
-      (Scheme.Modules.pullbackSection b (absoluteDifferentialForms Y p) V W hb η) = T η := rfl
-  rw [absoluteFormsSectionsEquiv_apply_hom, hTη, key, absoluteFormsSectionsEquiv_apply_hom]
+    (isExteriorAlgebra_relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y))
+    (isExteriorAlgebra_relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y'))
+    (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y hV) (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialsSectionsEquiv Y' hW) u
+    (fun c : Γ(Y, V) => show Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y), V) from
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y)).d c)
+    (fun c : Γ(Y, V) => show Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y'), W) from
+      (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ Y')).d ((b.appLE V W hb).hom c))
+    (Stacks.AlgebraicGeometry.Scheme.span_range_universalRelativeDerivation_d Y hV) hg p T hT η
+  have hTη : ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb η) = T η := rfl
+  rw [Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom, hTη, key, Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_apply_hom]
 
 /-- **The identification of absolute forms is natural under pullback**, with the map on
 differentials `Stacks.DeRham.kaehlerMapₛₗ` of `b^♯ : Γ(Y, V) → Γ(Y', W)`. -/
-theorem absoluteFormsSectionsEquiv_absoluteFormsMap_pullbackSection_kaehlerMapₛₗ
-    (hb : W ≤ b ⁻¹ᵁ V) (p : ℕ) (η : Γ(absoluteDifferentialForms Y p, V)) :
-    letI := b.chartAlgebra hb
-    absoluteFormsSectionsEquiv Y' hW p ((b.absoluteFormsMap p).app W
-        (Scheme.Modules.pullbackSection b (absoluteDifferentialForms Y p) V W hb η)) =
-      ExteriorAlgebra.powMapₛₗ p (algebraMap Γ(Y, V) Γ(Y', W))
-        (Stacks.DeRham.kaehlerMapₛₗ Γ(Y, V) Γ(Y', W)) (absoluteFormsSectionsEquiv Y hV p η) :=
-  let := b.chartAlgebra hb
-  absoluteFormsSectionsEquiv_absoluteFormsMap_pullbackSection hV b hW hb p _
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsMap_pullbackSection_kaehlerMapₛₗ
+    (hb : W ≤ b ⁻¹ᵁ V) (p : ℕ) (η : Γ(Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p, V)) :
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra b hb)
+    Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y' hW p (((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsMap b p)).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms Y p) V W hb η)) =
+      Stacks.ExteriorAlgebra.powMapₛₗ p (algebraMap Γ(Y, V) Γ(Y', W))
+        (Stacks.DeRham.kaehlerMapₛₗ Γ(Y, V) Γ(Y', W)) (Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv Y hV p η) :=
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra b hb)
+  Stacks.AlgebraicGeometry.Scheme.absoluteFormsSectionsEquiv_absoluteFormsMap_pullbackSection hV b hW hb p _
     (Stacks.DeRham.kaehlerMapₛₗ_D Γ(Y, V) Γ(Y', W)) η
 
 /-- **Tag 01CI for absolute forms on a pulled back ordered product of generators**: the
 comparison carries the pullback of `d c₁ ∧ ⋯ ∧ d cₙ` to the ordered product of the generators of
 `⋀(f^*Ω_{X/ℤ})` at the pulled back differentials. -/
-theorem pullbackFormsIso_hom_app_pullbackSection_homogeneousProd (n : ℕ)
-    (s : Fin n → Γ(Hom.relativeDifferentials X.toSpecZ, U)) :
-    Scheme.Modules.Hom.app (pullbackFormsIso f X.toSpecZ n).hom V
-        (Scheme.Modules.pullbackSection f (absoluteDifferentialForms X n) U V e
-          ((absoluteDifferentialFormsAlgebra X).toPresheafGradedAlgebra.homogeneousProd (op U) n
-            fun i => (relativeDifferentialFormsGenerator X.toSpecZ).val.app (op U) (s i))) =
-      (Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-          (Hom.relativeDifferentials X.toSpecZ))).toPresheafGradedAlgebra.homogeneousProd (op V) n
-        fun i => (Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback f).obj
-          (Hom.relativeDifferentials X.toSpecZ))).val.app (op V)
-          (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e (s i)) := by
-  refine (PresheafOfModules.naturality_apply (pullbackFormsIso f X.toSpecZ n).hom.val
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_pullbackSection_homogeneousProd (n : ℕ)
+    (s : Fin n → Γ(Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X), U)) :
+    Scheme.Modules.Hom.app (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) n).hom V
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X n) U V e
+          ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X).toPresheafGradedAlgebra.homogeneousProd (op U) n
+            fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).val.app (op U) (s i))) =
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).toPresheafGradedAlgebra.homogeneousProd (op V) n
+        fun i => (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator ((Scheme.Modules.pullback f).obj
+          (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).val.app (op V)
+          (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e (s i)) := by
+  refine (PresheafOfModules.naturality_apply (pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) n).hom.val
     (homOfLE e).op _).trans ?_
   refine (congrArg _ (Stacks.PullbackExteriorAlgebra.comparisonHom_homogeneousProd
-    f.toLRSHom.toShHom (Hom.relativeDifferentialFormsAlgebra X.toSpecZ)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Hom.relativeDifferentials X.toSpecZ))
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1 (op U) n s)).trans ?_
-  refine ((Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-    (Hom.relativeDifferentials X.toSpecZ))).toPresheafGradedAlgebra.homogeneousProd_naturality
+    f.toLRSHom.toShHom (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _).1 (op U) n s)).trans ?_
+  refine ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).toPresheafGradedAlgebra.homogeneousProd_naturality
       (homOfLE e).op n _).trans ?_
-  refine congrArg ((Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
-    (Hom.relativeDifferentials X.toSpecZ))).toPresheafGradedAlgebra.homogeneousProd (op V) n)
+  refine congrArg ((Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra ((Scheme.Modules.pullback f).obj
+    (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).toPresheafGradedAlgebra.homogeneousProd (op V) n)
     (funext fun i => ?_)
-  exact (PresheafOfModules.naturality_apply (Scheme.Modules.exteriorGenerator
-    ((Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ))).val
+  exact (PresheafOfModules.naturality_apply (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator
+    ((Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)))).val
       (homOfLE e).op _).symm
 
 variable {X' : Scheme.{u}} {f' : Y' ⟶ X'} {a : X' ⟶ X} (w : b ≫ f = f' ≫ a) {U₂ : X'.Opens}
@@ -1197,7 +1197,7 @@ commutative square `b ≫ f = f' ≫ a` and charts `(U, V)` of `f` and `(U₂, W
 section over `V` is `⋀^q` of a semilinear map
 `u : Γ(Y, V) ⊗ Ω[Γ(X, U)⁄ℤ] → Γ(Y', W) ⊗ Ω[Γ(X', U₂)⁄ℤ]` over `b^♯` carrying `1 ⊗ D x` to
 `1 ⊗ D a^♯x`, for instance `Stacks.DeRham.formsBaseChangeMapₛₗ`. -/
-theorem pullbackFormsSectionsEquiv_pullbackFormsBaseChange (e' : W ≤ f' ⁻¹ᵁ U₂)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_pullbackFormsBaseChange (e' : W ≤ f' ⁻¹ᵁ U₂)
     (ha : U₂ ≤ a ⁻¹ᵁ U) (hb : W ≤ b ⁻¹ᵁ V) (q : ℕ)
     (u : letI := (f.appLE U V e).hom.toAlgebra
       letI := (f'.appLE U₂ W e').hom.toAlgebra
@@ -1207,122 +1207,122 @@ theorem pullbackFormsSectionsEquiv_pullbackFormsBaseChange (e' : W ≤ f' ⁻¹�
       letI := (f'.appLE U₂ W e').hom.toAlgebra
       ∀ x, u ((1 : Γ(Y, V)) ⊗ₜ KaehlerDifferential.D ℤ Γ(X, U) x) =
         (1 : Γ(Y', W)) ⊗ₜ KaehlerDifferential.D ℤ Γ(X', U₂) ((a.appLE U U₂ ha).hom x))
-    (ω : Γ(f.pullbackForms q, V)) :
+    (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
     letI := (f.appLE U V e).hom.toAlgebra
     letI := (f'.appLE U₂ W e').hom.toAlgebra
-    pullbackFormsSectionsEquiv hW f' hU₂ e' q ((Hom.pullbackFormsBaseChange w q).app W
-        (Scheme.Modules.pullbackSection b (f.pullbackForms q) V W hb ω)) =
-      ExteriorAlgebra.powMapₛₗ q (b.appLE V W hb).hom u
-        (pullbackFormsSectionsEquiv hV f hU e q ω) := by
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hW f' hU₂ e' q ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange w q).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) V W hb ω)) =
+      Stacks.ExteriorAlgebra.powMapₛₗ q (b.appLE V W hb).hom u
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω) := by
   let := (f.appLE U V e).hom.toAlgebra
   let := (f'.appLE U₂ W e').hom.toAlgebra
-  let F := (Scheme.Modules.pullback f).obj (Hom.relativeDifferentials X.toSpecZ)
-  let F' := (Scheme.Modules.pullback f').obj (Hom.relativeDifferentials X'.toSpecZ)
-  let E := Scheme.Modules.exteriorAlgebra F
-  let E' := Scheme.Modules.exteriorAlgebra F'
-  let c := pullbackFormsIso f X.toSpecZ q
-  let c' := pullbackFormsIso f' X'.toSpecZ q
-  let T₀ : Γ(f.pullbackForms q, V) →ₛₗ[(b.appLE V W hb).hom] Γ(f'.pullbackForms q, W) :=
-    { toFun := fun x => (Hom.pullbackFormsBaseChange w q).app W
-        (Scheme.Modules.pullbackSection b (f.pullbackForms q) V W hb x)
+  let F := (Scheme.Modules.pullback f).obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X))
+  let F' := (Scheme.Modules.pullback f').obj (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X'))
+  let E := Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra F
+  let E' := Stacks.AlgebraicGeometry.Scheme.Modules.exteriorAlgebra F'
+  let c := pullbackFormsIso f (Stacks.AlgebraicGeometry.Scheme.toSpecZ X) q
+  let c' := pullbackFormsIso f' (Stacks.AlgebraicGeometry.Scheme.toSpecZ X') q
+  let T₀ : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V) →ₛₗ[(b.appLE V W hb).hom] Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f' q), W) :=
+    { toFun := fun x => (Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange w q).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) V W hb x)
       map_add' := fun x y =>
-        (congrArg ((Hom.pullbackFormsBaseChange w q).app W)
+        (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange w q).app W)
           (map_add (ConcreteCategory.hom
-            (pullbackSectionHom b (f.pullbackForms q) V W hb)) x y)).trans
+            (Stacks.AlgebraicGeometry.pullbackSectionHom b ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) V W hb)) x y)).trans
           (map_add _ _ _)
       map_smul' := fun r x =>
-        (congrArg ((Hom.pullbackFormsBaseChange w q).app W)
-          (pullbackSectionHom_smul b (f.pullbackForms q) V W hb r x)).trans
+        (congrArg ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange w q).app W)
+          (Stacks.AlgebraicGeometry.pullbackSectionHom_smul b ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) V W hb r x)).trans
           (Scheme.Modules.Hom.app_smul _ _ _) }
   let T : Γ(pieceModules E (q : ℤ), V) →ₛₗ[(b.appLE V W hb).hom] Γ(pieceModules E' (q : ℤ), W) :=
-    ((sectionsLinearEquivOfIso c' W).toLinearMap.comp T₀).comp
-      (sectionsLinearEquivOfIso c V).symm.toLinearMap
-  have hg : ∀ x : Γ(X, U), pullbackDifferentialsSectionsEquiv hW f' hU₂ e'
-      (Scheme.Modules.pullbackSection f' (Hom.relativeDifferentials X'.toSpecZ) U₂ W e'
-        ((Hom.universalRelativeDerivation X'.toSpecZ).d ((a.appLE U U₂ ha).hom x))) =
-      u (pullbackDifferentialsSectionsEquiv hV f hU e
-        (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-          ((Hom.universalRelativeDerivation X.toSpecZ).d x))) := fun x => by
-    rw [pullbackDifferentialsSectionsEquiv_pullbackSection_d,
-      pullbackDifferentialsSectionsEquiv_pullbackSection_d, hu]
+    ((Stacks.AlgebraicGeometry.sectionsLinearEquivOfIso c' W).toLinearMap.comp T₀).comp
+      (Stacks.AlgebraicGeometry.sectionsLinearEquivOfIso c V).symm.toLinearMap
+  have hg : ∀ x : Γ(X, U), Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hW f' hU₂ e'
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f' (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')) U₂ W e'
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')).d ((a.appLE U U₂ ha).hom x))) =
+      u (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d x))) := fun x => by
+    rw [Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_pullbackSection_d,
+      Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv_pullbackSection_d, hu]
   have hT : ∀ k : Fin q → Γ(X, U), T (E.toPresheafGradedAlgebra.homogeneousProd (op V) q fun i =>
-        (Scheme.Modules.exteriorGenerator F).val.app (op V)
-          (Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-            ((Hom.universalRelativeDerivation X.toSpecZ).d (k i)))) =
+        (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F).val.app (op V)
+          (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+            ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d (k i)))) =
       E'.toPresheafGradedAlgebra.homogeneousProd (op W) q fun i =>
-        (Scheme.Modules.exteriorGenerator F').val.app (op W)
-          (Scheme.Modules.pullbackSection f' (Hom.relativeDifferentials X'.toSpecZ) U₂ W e'
-            ((Hom.universalRelativeDerivation X'.toSpecZ).d ((a.appLE U U₂ ha).hom (k i)))) :=
+        (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorGenerator F').val.app (op W)
+          (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f' (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')) U₂ W e'
+            ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')).d ((a.appLE U U₂ ha).hom (k i)))) :=
       fun k => by
-    have h1 := pullbackFormsIso_hom_app_pullbackSection_homogeneousProd f e q
-      fun i => (Hom.universalRelativeDerivation X.toSpecZ).d (k i)
-    have h2 := Hom.pullbackFormsBaseChange_pullbackSection w q U V W e hb
-      ((absoluteDifferentialFormsAlgebra X).toPresheafGradedAlgebra.homogeneousProd (op U) q
-        fun i => (relativeDifferentialFormsGenerator X.toSpecZ).val.app (op U)
-          ((Hom.universalRelativeDerivation X.toSpecZ).d (k i)))
-    have h3 := Stacks.Conormal.pullbackSection_restrict_source f' (absoluteDifferentialForms X' q)
-      (a ⁻¹ᵁ U) U₂ ha W e' (a.absoluteFormsPullback q U
-        ((absoluteDifferentialFormsAlgebra X).toPresheafGradedAlgebra.homogeneousProd (op U) q
-          fun i => (relativeDifferentialFormsGenerator X.toSpecZ).val.app (op U)
-            ((Hom.universalRelativeDerivation X.toSpecZ).d (k i))))
-    have h4 := absoluteFormsPullback_homogeneousProd a ha q k
-    have h5 := pullbackFormsIso_hom_app_pullbackSection_homogeneousProd f' e' q
-      fun i => (Hom.universalRelativeDerivation X'.toSpecZ).d ((a.appLE U U₂ ha).hom (k i))
+    have h1 := Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_pullbackSection_homogeneousProd f e q
+      fun i => (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d (k i)
+    have h2 := Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange_pullbackSection w q U V W e hb
+      ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X).toPresheafGradedAlgebra.homogeneousProd (op U) q
+        fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).val.app (op U)
+          ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d (k i)))
+    have h3 := Stacks.Conormal.pullbackSection_restrict_source f' (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X' q)
+      (a ⁻¹ᵁ U) U₂ ha W e' ((Stacks.AlgebraicGeometry.Scheme.Hom.absoluteFormsPullback a q U
+        ((Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialFormsAlgebra X).toPresheafGradedAlgebra.homogeneousProd (op U) q
+          fun i => (relativeDifferentialFormsGenerator (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).val.app (op U)
+            ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d (k i)))))
+    have h4 := Stacks.AlgebraicGeometry.Scheme.absoluteFormsPullback_homogeneousProd a ha q k
+    have h5 := Stacks.AlgebraicGeometry.Scheme.pullbackFormsIso_hom_app_pullbackSection_homogeneousProd f' e' q
+      fun i => (Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')).d ((a.appLE U U₂ ha).hom (k i))
     change Scheme.Modules.Hom.app c'.hom W (T₀ (Scheme.Modules.Hom.app c.inv V _)) = _
     have h1' := (congrArg (Scheme.Modules.Hom.app c.inv V) h1.symm).trans
       (Stacks.SheafOfModules.inv_val_app_hom_val_app c (op V) _)
     refine (congrArg (fun z => Scheme.Modules.Hom.app c'.hom W (T₀ z)) h1').trans ?_
     refine Eq.trans ?_ h5
     refine congrArg (Scheme.Modules.Hom.app c'.hom W) (h2.trans (h3.trans ?_))
-    exact congrArg (Scheme.Modules.pullbackSection f' (absoluteDifferentialForms X' q) U₂ W e') h4
+    exact congrArg (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f' (Stacks.AlgebraicGeometry.Scheme.absoluteDifferentialForms X' q) U₂ W e') h4
   have key := map_affineOpenExteriorPowerΓIso_hom_semilinear hV hW
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F')
-    (pullbackDifferentialsSectionsEquiv hV f hU e) (pullbackDifferentialsSectionsEquiv hW f' hU₂ e')
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F)
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F')
+    (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hV f hU e) (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hW f' hU₂ e')
     u (fun x : Γ(X, U) => show Γ(F, V) from
-      Scheme.Modules.pullbackSection f (Hom.relativeDifferentials X.toSpecZ) U V e
-        ((Hom.universalRelativeDerivation X.toSpecZ).d x))
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)) U V e
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X)).d x))
     (fun x : Γ(X, U) => show Γ(F', W) from
-      Scheme.Modules.pullbackSection f' (Hom.relativeDifferentials X'.toSpecZ) U₂ W e'
-        ((Hom.universalRelativeDerivation X'.toSpecZ).d ((a.appLE U U₂ ha).hom x)))
-    (span_range_pullbackSection_d hV f hU e) hg q T hT (Scheme.Modules.Hom.app c.hom V ω)
-  have hTω : Scheme.Modules.Hom.app c'.hom W ((Hom.pullbackFormsBaseChange w q).app W
-      (Scheme.Modules.pullbackSection b (f.pullbackForms q) V W hb ω)) =
+      Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection f' (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')) U₂ W e'
+        ((Stacks.AlgebraicGeometry.Scheme.Hom.universalRelativeDerivation (Stacks.AlgebraicGeometry.Scheme.toSpecZ X')).d ((a.appLE U U₂ ha).hom x)))
+    (Stacks.AlgebraicGeometry.Scheme.span_range_pullbackSection_d hV f hU e) hg q T hT (Scheme.Modules.Hom.app c.hom V ω)
+  have hTω : Scheme.Modules.Hom.app c'.hom W ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange w q).app W
+      (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) V W hb ω)) =
       T (Scheme.Modules.Hom.app c.hom V ω) :=
     congrArg (fun z => Scheme.Modules.Hom.app c'.hom W (T₀ z))
       (Stacks.SheafOfModules.inv_val_app_hom_val_app c (op V) ω).symm
-  refine (pullbackFormsSectionsEquiv_apply hW f' hU₂ e' q _).trans (Eq.trans ?_ (key.trans ?_))
+  refine (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hW f' hU₂ e' q _).trans (Eq.trans ?_ (key.trans ?_))
   · exact congrArg (fun z => exteriorPower.map q
-      (pullbackDifferentialsSectionsEquiv hW f' hU₂ e').toLinearMap
-      ((affineOpenExteriorPowerΓIso F' hW (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F')
+      (Stacks.AlgebraicGeometry.Scheme.pullbackDifferentialsSectionsEquiv hW f' hU₂ e').toLinearMap
+      ((affineOpenExteriorPowerΓIso F' hW (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra F')
         q).hom.hom z)) hTω
-  exact congrArg _ (pullbackFormsSectionsEquiv_apply hV f hU e q ω).symm
+  exact congrArg _ (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_apply hV f hU e q ω).symm
 
 /-- **The identification of pulled back forms along a square of charts**, with the base change
 map `Stacks.DeRham.formsBaseChangeMapₛₗ` of the square of rings. -/
-theorem pullbackFormsSectionsEquiv_pullbackFormsBaseChange_formsBaseChangeMapₛₗ
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_pullbackFormsBaseChange_formsBaseChangeMapₛₗ
     (e' : W ≤ f' ⁻¹ᵁ U₂) (ha : U₂ ≤ a ⁻¹ᵁ U) (hb : W ≤ b ⁻¹ᵁ V) (q : ℕ)
-    (ω : Γ(f.pullbackForms q, V)) :
-    letI := f.chartAlgebra e
-    letI := f'.chartAlgebra e'
-    letI := a.chartAlgebra ha
-    letI := b.chartAlgebra hb
-    letI := Hom.squareAlgebra f' a ha e'
-    haveI := Hom.isScalarTower_squareAlgebra_left ha e'
-    haveI := f.isScalarTower_squareAlgebra_right w e ha hb e'
-    pullbackFormsSectionsEquiv hW f' hU₂ e' q ((Hom.pullbackFormsBaseChange w q).app W
-        (Scheme.Modules.pullbackSection b (f.pullbackForms q) V W hb ω)) =
-      ExteriorAlgebra.powMapₛₗ q (algebraMap Γ(Y, V) Γ(Y', W))
+    (ω : Γ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q), V)) :
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f e)
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f' e')
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra a ha)
+    letI := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra b hb)
+    letI := Stacks.AlgebraicGeometry.Scheme.Hom.squareAlgebra f' a ha e'
+    haveI := Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_left ha e'
+    haveI := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w e ha hb e'
+    Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hW f' hU₂ e' q ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackFormsBaseChange w q).app W
+        (Stacks.AlgebraicGeometry.Scheme.Modules.pullbackSection b ((Stacks.AlgebraicGeometry.Scheme.Hom.pullbackForms f q)) V W hb ω)) =
+      Stacks.ExteriorAlgebra.powMapₛₗ q (algebraMap Γ(Y, V) Γ(Y', W))
         (Stacks.DeRham.formsBaseChangeMapₛₗ Γ(X, U) Γ(Y, V) Γ(X', U₂) Γ(Y', W))
-        (pullbackFormsSectionsEquiv hV f hU e q ω) :=
-  let := f.chartAlgebra e
-  let := f'.chartAlgebra e'
-  let := a.chartAlgebra ha
-  let := b.chartAlgebra hb
-  let := Hom.squareAlgebra f' a ha e'
-  have := Hom.isScalarTower_squareAlgebra_left ha e'
-  have := f.isScalarTower_squareAlgebra_right w e ha hb e'
-  pullbackFormsSectionsEquiv_pullbackFormsBaseChange hV f hU e b hW w hU₂ e' ha hb q _
+        (Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv hV f hU e q ω) :=
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f e)
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra f' e')
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra a ha)
+  let := (Stacks.AlgebraicGeometry.Scheme.Hom.chartAlgebra b hb)
+  let := Stacks.AlgebraicGeometry.Scheme.Hom.squareAlgebra f' a ha e'
+  have := Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_left ha e'
+  have := (_root_.Stacks.AlgebraicGeometry.Scheme.Hom.isScalarTower_squareAlgebra_right f) w e ha hb e'
+  Stacks.AlgebraicGeometry.Scheme.pullbackFormsSectionsEquiv_pullbackFormsBaseChange hV f hU e b hW w hU₂ e' ha hb q _
     (fun x => by
       rw [Stacks.DeRham.formsBaseChangeMapₛₗ_tmul, map_one, KaehlerDifferential.map_D]
       rfl) ω

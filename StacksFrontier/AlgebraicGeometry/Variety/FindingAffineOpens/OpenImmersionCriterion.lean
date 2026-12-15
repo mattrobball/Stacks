@@ -38,9 +38,10 @@ of the cover; injectivity of the original morphism is not assumed, it is derived
 * [Stacks Project, Tag 09NG](https://stacks.math.columbia.edu/tag/09NG)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -74,10 +75,10 @@ public lemma mem_genericPoints_of_isOpenImmersion_apply {A B : Scheme.{u}} (f : 
 public lemma genericPoints_map_of_openImmersion
     {A B : Scheme.{u}} (j : A ⟶ B) [IsOpenImmersion j]
     {a : A} (ha : a ∈ genericPoints A) : j a ∈ genericPoints B := by
-  apply (mem_genericPoints_iff_forall_specializes_eq (j a)).2
+  apply (TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq (j a)).2
   intro b hba
   obtain ⟨a', ha', rfl⟩ := j.isOpenEmbedding.generalizingMap hba
-  simp [(mem_genericPoints_iff_forall_specializes_eq a).1 ha a' ha']
+  simp [(TopologicalSpace.mem_genericPoints_iff_forall_specializes_eq a).1 ha a' ha']
 
 private lemma pullback_fst_diagonal_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (a : X) :
     pullback.fst f f (pullback.diagonal f a) = a := by
@@ -197,3 +198,4 @@ public theorem isOpenImmersion_of_openCover_source_of_separated_of_genericPoints
 end AlgebraicGeometry
 
 end
+end Stacks

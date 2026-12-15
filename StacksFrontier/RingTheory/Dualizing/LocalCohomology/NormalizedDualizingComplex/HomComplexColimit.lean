@@ -16,9 +16,10 @@ This file was split from
 `StacksFrontier.RingTheory.Dualizing.LocalCohomology.NormalizedDualizingComplex`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -78,7 +79,7 @@ noncomputable def derivedPowerTorsion_modelIso
     intro C
     obtain ⟨J', f, hf, hJ'⟩ := CochainComplex.exists_quasiIso_isKInjective C
     exact ⟨J', f, hJ', hf⟩
-  let hpt := Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  let hpt := CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (F.mapHomotopyCategory (.up ℤ) ⋙ QhT) hA
   letI : (F.mapHomotopyCategory (.up ℤ) ⋙ QhT).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (.up ℤ)) := hpt.1
@@ -486,3 +487,4 @@ noncomputable def highUniverseLocalCohomology_homologyIsoColimit
 end Dualizing.LocalDuality
 
 end
+end Stacks

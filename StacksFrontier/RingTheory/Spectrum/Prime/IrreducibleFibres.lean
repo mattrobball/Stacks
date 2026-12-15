@@ -60,6 +60,7 @@ The flat + finite presentation specialization follows by combining it with
 `primeSpectrum_comap_isOpenMap_of_flat_of_finitePresentation`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -439,3 +440,4 @@ theorem irreducibleSpace_primeSpectrum_tensorProduct_of_isSepClosed (k : Type*) 
     ((existsUnique_mem_minimalPrimes_iff_isPrime_nilradical _).mp h)
 
 end
+end Stacks

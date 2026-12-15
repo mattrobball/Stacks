@@ -69,7 +69,7 @@ the two are equal by `rfl`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open SheafOfModules.GradedAlgebra
+open _root_.Stacks.SheafOfModules.GradedAlgebra
 
 universe u
 
@@ -80,40 +80,40 @@ variable {X Z S : Scheme.{u}} (i : Z ⟶ X) (π : X ⟶ S)
 /-- The pullback `i^*Ω_{X/S}` of the sheaf of relative differentials along `i`, the middle term
 of the conormal sequence of [Stacks, Tag 01UZ]. -/
 abbrev pulledBackDifferentials : Z.Modules :=
-  (Scheme.Modules.pullback i).obj (Scheme.Hom.relativeDifferentials π)
+  (Scheme.Modules.pullback i).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π)
 
 /-- The exterior algebra `⋀(i^*Ω_{X/S})` of the pulled-back differentials. -/
 abbrev pullbackFormsAlgebra :
     SheafOfModules.GradedAlgebra.{u, u} (Stacks.RingedSpace.structureRingSheaf Z.toRingedSpace) :=
-  Scheme.Modules.exteriorAlgebra (pulledBackDifferentials i π)
+  AlgebraicGeometry.Scheme.Modules.exteriorAlgebra (pulledBackDifferentials i π)
 
 /-- The degree-one generator of `⋀(i^*Ω_{X/S})`. -/
 abbrev pullbackFormsGenerator :
     pulledBackDifferentials i π ⟶ (pullbackFormsAlgebra i π).piece 1 :=
-  Scheme.Modules.exteriorGenerator (pulledBackDifferentials i π)
+  AlgebraicGeometry.Scheme.Modules.exteriorGenerator (pulledBackDifferentials i π)
 
 /-- The degree-one generator of `Ω^•_{Z/S}`. -/
 abbrev formsGenerator :
-    Scheme.Hom.relativeDifferentials (i ≫ π) ⟶
-      (Scheme.Hom.relativeDifferentialFormsAlgebra (i ≫ π)).piece 1 :=
-  Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials (i ≫ π))
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ π) ⟶
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (i ≫ π)).piece 1 :=
+  AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ π))
 
 /-- The canonical map `i^*Ω_{X/S} ⟶ Ω_{Z/S}` of [Stacks, Tag 01UV], the second map of the
 conormal sequence. -/
 abbrev differentialsRestriction :
-    pulledBackDifferentials i π ⟶ Scheme.Hom.relativeDifferentials (i ≫ π) :=
-  Scheme.Hom.relativeDifferentialsMap i π (i ≫ π) (𝟙 S) (by simp)
+    pulledBackDifferentials i π ⟶ AlgebraicGeometry.Scheme.Hom.relativeDifferentials (i ≫ π) :=
+  AlgebraicGeometry.Scheme.Hom.relativeDifferentialsMap i π (i ≫ π) (𝟙 S) (by simp)
 
 /-- `⋀(i^*Ω_{X/S})` is an exterior algebra on its degree-one generator. -/
 theorem isExteriorAlgebra_pullbackFormsAlgebra :
     IsExteriorAlgebra (pullbackFormsAlgebra i π) (pullbackFormsGenerator i π) :=
-  Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _
+  AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _
 
 /-- `Ω^•_{Z/S}` is an exterior algebra on its degree-one generator. -/
 @[ega "IV 16.6.1" "Ω•_{X/S} = ∧(Ω^1_{X/S})"]
 theorem isExteriorAlgebra_relativeDifferentialFormsAlgebra :
-    IsExteriorAlgebra (Scheme.Hom.relativeDifferentialFormsAlgebra (i ≫ π)) (formsGenerator i π) :=
-  Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _
+    IsExteriorAlgebra (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (i ≫ π)) (formsGenerator i π) :=
+  AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _
 
 /-- **The comparison homomorphism of [Stacks, Tag 01CJ] is the comparison of graded algebras on
 differential forms.** The unital homomorphism `⋀(i^*Ω_{X/S}) ⟶ Ω^•_{Z/S}` which Tag 01CJ induces
@@ -124,20 +124,20 @@ theorem extDesc_eq :
     SheafOfModules.ExtPresentation.extDesc (pullbackFormsGenerator i π) (formsGenerator i π)
         (isExteriorAlgebra_pullbackFormsAlgebra i π)
         (isExteriorAlgebra_relativeDifferentialFormsAlgebra i π) (differentialsRestriction i π) =
-      Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp) :=
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp) :=
   rfl
 
 /-- **The canonical map on differential forms is the comparison of [Stacks, Tag 01CI] followed by
 the comparison of [Stacks, Tag 01CJ].** -/
 theorem relativeDifferentialFormsMap_eq (n : ℤ) :
-    Scheme.Hom.relativeDifferentialFormsMap i π (i ≫ π) (𝟙 S) (by simp) n =
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap i π (i ≫ π) (𝟙 S) (by simp) n =
       ((Stacks.PullbackExteriorAlgebra.exteriorAlgebraPullbackIso i.toLRSHom.toShHom
-          (Scheme.Hom.relativeDifferentialFormsAlgebra π)
-          (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials π))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π)
+          (AlgebraicGeometry.Scheme.Modules.exteriorGenerator (AlgebraicGeometry.Scheme.Hom.relativeDifferentials π))
           (pullbackFormsAlgebra i π) (pullbackFormsGenerator i π)
-          (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
+          (AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra _)
           (isExteriorAlgebra_pullbackFormsAlgebra i π)).app n).hom ≫
-        (Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp)).app n :=
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp)).app n :=
   rfl
 
 /-- **The section-level pullback unit is the unit of `i^* ⊣ i_*`.**
@@ -176,7 +176,7 @@ abbrev equationsPresentation (hf : Stacks.ConormalSequenceRight.IsCutOutBy i f) 
 /-- **The second map of the presentation is the comparison on differential forms.** -/
 theorem equationsPresentation_g (hf : Stacks.ConormalSequenceRight.IsCutOutBy i f) (k : ℕ) :
     (equationsPresentation i π hf k).g =
-      (Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp)).app
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsComparison i π (i ≫ π) (𝟙 S) (by simp)).app
         ((k + 1 : ℕ) : ℤ) :=
   rfl
 

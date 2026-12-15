@@ -108,46 +108,46 @@ def pullbackRestrictUnitIso :
   isoOfSheafIso (Iso.refl _)
     ((moduleAddHom_comp_iff _).mpr fun X x y ↦
       have add_eq :
-          Sheaf.moduleAddObj _ (pullbackRestrictUnitSource Φ φ) (Sheaf.sectionsFunctor J X) x y =
-            Sheaf.moduleAddObj _ (pullbackRestrictUnitTarget Φ φ)
-              (Sheaf.sectionsFunctor J X) x y :=
+          CategoryTheory.Sheaf.moduleAddObj _ (pullbackRestrictUnitSource Φ φ) (CategoryTheory.Sheaf.sectionsFunctor J X) x y =
+            CategoryTheory.Sheaf.moduleAddObj _ (pullbackRestrictUnitTarget Φ φ)
+              (CategoryTheory.Sheaf.sectionsFunctor J X) x y :=
         (moduleAddObj_pullbackModuleObj J Φ (Stacks.commRingSheafToRingSheaf O) _
-            (Sheaf.sectionsFunctor J X) x y).trans
+            (CategoryTheory.Sheaf.sectionsFunctor J X) x y).trans
           (moduleAddObj_pullbackModuleObj J Φ (Stacks.commRingSheafToRingSheaf O')
             (SheafOfModules.unit (Stacks.commRingSheafToRingSheaf O'))
-            (Sheaf.sectionsFunctor J X) x y).symm
-      ((Sheaf.sectionsFunctor_map_moduleAddHom _ (pullbackRestrictUnitSource Φ φ)
+            (CategoryTheory.Sheaf.sectionsFunctor J X) x y).symm
+      ((CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom _ (pullbackRestrictUnitSource Φ φ)
             X x y).symm.trans add_eq).trans
-        (Sheaf.sectionsFunctor_map_moduleAddHom _ (pullbackRestrictUnitTarget Φ φ) X x y))
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleAddHom _ (pullbackRestrictUnitTarget Φ φ) X x y))
     ((moduleSMulHom_comp_iff _).mpr fun X r x ↦
       have smul_eq :
-          Sheaf.moduleSMulObj _ (pullbackRestrictUnitSource Φ φ) (Sheaf.sectionsFunctor J X) r x =
-            Sheaf.moduleSMulObj _ (pullbackRestrictUnitTarget Φ φ)
-              (Sheaf.sectionsFunctor J X) r x :=
+          CategoryTheory.Sheaf.moduleSMulObj _ (pullbackRestrictUnitSource Φ φ) (CategoryTheory.Sheaf.sectionsFunctor J X) r x =
+            CategoryTheory.Sheaf.moduleSMulObj _ (pullbackRestrictUnitTarget Φ φ)
+              (CategoryTheory.Sheaf.sectionsFunctor J X) r x :=
         ((moduleSMulObj_pullbackModuleObj J Φ (Stacks.commRingSheafToRingSheaf O) _
-              (Sheaf.sectionsFunctor J X) r x).trans
+              (CategoryTheory.Sheaf.sectionsFunctor J X) r x).trans
             ((moduleSMulObj_restrictScalars
                 ((sheafCompose K (forget₂ CommRingCat.{w} RingCat.{w})).map φ)
                 (SheafOfModules.unit (Stacks.commRingSheafToRingSheaf O'))
-                (Φ ⋙ Sheaf.sectionsFunctor J X) r x).trans
+                (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) r x).trans
               (congrArg
-                (fun s ↦ Sheaf.moduleSMulObj (Stacks.commRingSheafToRingSheaf O')
+                (fun s ↦ CategoryTheory.Sheaf.moduleSMulObj (Stacks.commRingSheafToRingSheaf O')
                   (SheafOfModules.unit (Stacks.commRingSheafToRingSheaf O'))
-                  (Φ ⋙ Sheaf.sectionsFunctor J X) s x)
-                (congrArg (fun m ↦ (Sheaf.sectionsFunctor J X).map m r)
+                  (Φ ⋙ CategoryTheory.Sheaf.sectionsFunctor J X) s x)
+                (congrArg (fun m ↦ (CategoryTheory.Sheaf.sectionsFunctor J X).map m r)
                   (underlyingRingSheaf_map_pullbackCommRingSheafMap J _ φ).symm)))).trans
           ((moduleSMulObj_pullbackModuleObj J Φ (Stacks.commRingSheafToRingSheaf O')
                 (SheafOfModules.unit (Stacks.commRingSheafToRingSheaf O'))
-                (Sheaf.sectionsFunctor J X) _ x).symm.trans
+                (CategoryTheory.Sheaf.sectionsFunctor J X) _ x).symm.trans
             (moduleSMulObj_restrictScalars
               ((sheafCompose J (forget₂ CommRingCat.{w} RingCat.{w})).map
                 ((pullbackCommRingSheafFunctor J Φ).map φ))
               (SheafOfModules.unit
                 (Stacks.commRingSheafToRingSheaf (pullbackCommRingSheaf J Φ O')))
-              (Sheaf.sectionsFunctor J X) r x).symm)
-      ((Sheaf.sectionsFunctor_map_moduleSMulHom _ (pullbackRestrictUnitSource Φ φ)
+              (CategoryTheory.Sheaf.sectionsFunctor J X) r x).symm)
+      ((CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom _ (pullbackRestrictUnitSource Φ φ)
             X r x).symm.trans smul_eq).trans
-        (Sheaf.sectionsFunctor_map_moduleSMulHom _ (pullbackRestrictUnitTarget Φ φ) X r x))
+        (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom _ (pullbackRestrictUnitTarget Φ φ) X r x))
 
 end Stacks.Sheaves.ToposPullback.AnyUniverse
 

@@ -111,6 +111,7 @@ need to be.
 * [Stacks Project, Tag 07JB](https://stacks.math.columbia.edu/tag/07JB)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -120,8 +121,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v v' v'' w
 
@@ -153,19 +154,19 @@ so for a `p`-adically complete `M` it is `M` itself, through `TensorProduct.lid`
 `Crystalline.CompletedConnection.baseChangeInclusion` is the map forwards. -/
 public def baseChangeCollapse (hM : IsPAdicallyComplete p D M) :
     baseChangeCarrier p D D M →ₗ[D] M :=
-  letI : IsAdicComplete (pAdicIdeal (A := D) p) M := hM
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D) p) M).symm.toLinearMap ∘ₗ
-    adicCompletionMapLinear (TensorProduct.lid D M).toLinearMap (pAdicIdeal (A := D) p)
+  letI : IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M := hM
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D) p) M).symm.toLinearMap ∘ₗ
+    adicCompletionMapLinear (TensorProduct.lid D M).toLinearMap (DividedPowers.pAdicIdeal (A := D) p)
 
 /-- The collapse, read on the canonical image of an uncompleted element of `D ⊗[D] M`. -/
 public theorem baseChangeCollapse_of (hM : IsPAdicallyComplete p D M) (a : D ⊗[D] M) :
     baseChangeCollapse p D M hM
-        (AdicCompletion.of (pAdicIdeal (A := D) p) (D ⊗[D] M) a) =
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) (D ⊗[D] M) a) =
       TensorProduct.lid D M a := by
-  let : IsAdicComplete (pAdicIdeal (A := D) p) M := hM
-  change (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D) p) M).symm
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M := hM
+  change (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D) p) M).symm
       (adicCompletionMapLinear (TensorProduct.lid D M).toLinearMap
-        (pAdicIdeal (A := D) p) (AdicCompletion.of _ _ a)) = _
+        (DividedPowers.pAdicIdeal (A := D) p) (AdicCompletion.of _ _ a)) = _
   rw [adicCompletionMapLinear_of, AdicCompletion.ofLinearEquiv_symm_of]
   rfl
 
@@ -186,15 +187,15 @@ functoriality of that construction. -/
 public theorem inclusion_baseChangeCollapse (hM : IsPAdicallyComplete p D M)
     (x : baseChangeCarrier p D D M) :
     baseChangeInclusion p D D M (baseChangeCollapse p D M hM x) = x := by
-  let : IsAdicComplete (pAdicIdeal (A := D) p) M := hM
-  have hof : AdicCompletion.of (pAdicIdeal (A := D) p) M (baseChangeCollapse p D M hM x) =
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M := hM
+  have hof : AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) M (baseChangeCollapse p D M hM x) =
       adicCompletionMapLinear (TensorProduct.lid D M).toLinearMap
-        (pAdicIdeal (A := D) p) x :=
+        (DividedPowers.pAdicIdeal (A := D) p) x :=
     AdicCompletion.of_ofLinearEquiv_symm _ _
   have hinc : baseChangeInclusion p D D M (baseChangeCollapse p D M hM x) =
       adicCompletionMapLinear (TensorProduct.lid D M).symm.toLinearMap
-        (pAdicIdeal (A := D) p)
-        (AdicCompletion.of (pAdicIdeal (A := D) p) M (baseChangeCollapse p D M hM x)) := by
+        (DividedPowers.pAdicIdeal (A := D) p)
+        (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) M (baseChangeCollapse p D M hM x)) := by
     rw [adicCompletionMapLinear_of]
     rfl
   rw [hinc, hof]
@@ -215,7 +216,7 @@ variable (p : ℕ) (D : Type u) [CommRing D] (M : Type w) [AddCommGroup M] [Modu
 public def baseChangeValuesCollapse (hM : IsPAdicallyComplete p D M) :
     CompletedTensor p D Omega (baseChangeCarrier p D D M) →ₗ[D] CompletedTensor p D Omega M :=
   adicCompletionMapLinear (LinearMap.rTensor Omega (baseChangeCollapse p D M hM))
-    (pAdicIdeal (A := D) p)
+    (DividedPowers.pAdicIdeal (A := D) p)
 
 /-- The collapse retracts the base change of the values along the identity. -/
 public theorem baseChangeValuesCollapse_baseChangeValues (hM : IsPAdicallyComplete p D M)
@@ -303,8 +304,8 @@ public def carrierMap :
 /-- The comparison map of base-changed modules, on the canonical image of an uncompleted
 element. -/
 public theorem carrierMap_of (a : D' ⊗[D] M) :
-    carrierMap p D D' D'' M (AdicCompletion.of (pAdicIdeal (A := D') p) (D' ⊗[D] M) a) =
-      AdicCompletion.of (pAdicIdeal (A := D'') p) (D'' ⊗[D] M)
+    carrierMap p D D' D'' M (AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) (D' ⊗[D] M) a) =
+      AdicCompletion.of (DividedPowers.pAdicIdeal (A := D'') p) (D'' ⊗[D] M)
         (carrierTensorMap D D' D'' M a) :=
   adicCompletionMapₛₗ_of _ _ a
 
@@ -336,12 +337,12 @@ It is built from `Crystalline.CompletedConnection.carrierMapLinear` by
 public def baseChangeComposite :
     baseChangeCarrier p D' D'' (baseChangeCarrier p D D' M) →ₗ[D'']
       baseChangeCarrier p D D'' M :=
-  letI : IsAdicComplete (pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
+  letI : IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
     isPAdicallyComplete_baseChangeCarrier p D D'' M
-  (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p)
+  (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p)
       (baseChangeCarrier p D D'' M)).symm.toLinearMap ∘ₗ
     adicCompletionMapLinear ((carrierMapLinear p D D' D'' M).liftBaseChange D'')
-      (pAdicIdeal (A := D'') p)
+      (DividedPowers.pAdicIdeal (A := D'') p)
 
 /-- **The comparison carries the twice-included element to the once-included one**:
 `1 ⊗ (1 ⊗ m) ↦ 1 ⊗ m`.  This is the one value of the comparison the functoriality needs. -/
@@ -350,12 +351,12 @@ public theorem baseChangeComposite_inclusion (m : M) :
         (baseChangeInclusion p D' D'' (baseChangeCarrier p D D' M)
           (baseChangeInclusion p D D' M m)) =
       baseChangeInclusion p D D'' M m := by
-  let : IsAdicComplete (pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
+  let : IsAdicComplete (DividedPowers.pAdicIdeal (A := D'') p) (baseChangeCarrier p D D'' M) :=
     isPAdicallyComplete_baseChangeCarrier p D D'' M
-  change (AdicCompletion.ofLinearEquiv (pAdicIdeal (A := D'') p)
+  change (AdicCompletion.ofLinearEquiv (DividedPowers.pAdicIdeal (A := D'') p)
       (baseChangeCarrier p D D'' M)).symm
       (adicCompletionMapLinear ((carrierMapLinear p D D' D'' M).liftBaseChange D'')
-        (pAdicIdeal (A := D'') p)
+        (DividedPowers.pAdicIdeal (A := D'') p)
         (AdicCompletion.of _ _ ((1 : D'') ⊗ₜ[D'] baseChangeInclusion p D D' M m))) = _
   rw [adicCompletionMapLinear_of, AdicCompletion.ofLinearEquiv_symm_of,
     LinearMap.liftBaseChange_one_tmul, carrierMapLinear_apply, baseChangeInclusion_apply,
@@ -404,7 +405,7 @@ public def baseChangeValuesComposite :
         (baseChangeCarrier p D' D'' (baseChangeCarrier p D D' M)) →ₗ[D'']
       CompletedTensor p D'' Omega'' (baseChangeCarrier p D D'' M) :=
   adicCompletionMapLinear (LinearMap.rTensor Omega'' (baseChangeComposite p D D' D'' M))
-    (pAdicIdeal (A := D'') p)
+    (DividedPowers.pAdicIdeal (A := D'') p)
 
 /-- **Functoriality under composition of the map induced on the values of a connection**: base
 changing along `D → D'` and then along `D' → D''` is base changing along `D → D''`, up to the
@@ -429,7 +430,7 @@ public theorem baseChangeValues_comp (psiComp : Omega →ₛₗ[algebraMap D D''
         (baseChangeValues p D' D'' (baseChangeCarrier p D D' M) Omega' Omega'' psi'
           (baseChangeValues p D D' M Omega Omega' psi z)) =
       baseChangeValues p D D'' M Omega Omega'' psiComp z := by
-  have hid : (pAdicIdeal (A := D'') p).map (RingHom.id D'') ≤ pAdicIdeal (A := D'') p :=
+  have hid : (DividedPowers.pAdicIdeal (A := D'') p).map (RingHom.id D'') ≤ DividedPowers.pAdicIdeal (A := D'') p :=
     le_of_eq (Ideal.map_id _)
   have hsplit := adicCompletionMapₛₗ_comp_apply
     (baseChangeTensor p D D' M Omega Omega' psi)
@@ -568,3 +569,4 @@ end CompletedDeRham
 end Crystalline
 
 end
+end Stacks

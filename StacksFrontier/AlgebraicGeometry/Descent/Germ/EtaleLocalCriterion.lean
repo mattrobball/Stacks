@@ -38,11 +38,13 @@ that neighbourhood, with the identity of the target, is the required étale squa
 * [Stacks Project, Tag 04R7](https://stacks.math.columbia.edu/tag/04R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -51,8 +53,8 @@ a morphism exactly when the associated property of morphisms of germs holds for 
 morphism of germs. -/
 @[stacks 04R7]
 theorem IsEtaleLocalOnSourceAndTarget.iff_forall_hasRepresentativeWithProperty
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     P f ↔ ∀ x : X, MorphismOfGerms.HasRepresentativeWithProperty P
       (MorphismOfGerms.ofSchemeHom f x) := by
   refine ⟨fun hf x => ⟨⟨⊤, (by simp), X.topIso.hom ≫ f, (by change f x = f x; rfl)⟩,
@@ -67,3 +69,4 @@ theorem IsEtaleLocalOnSourceAndTarget.iff_forall_hasRepresentativeWithProperty
 end AlgebraicGeometry
 
 end
+end Stacks

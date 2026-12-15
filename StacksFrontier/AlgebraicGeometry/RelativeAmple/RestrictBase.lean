@@ -110,7 +110,7 @@ here, where the module is `L` itself.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleLocallyClosed (pullbackModule)
 open Stacks.RelativeAmpleBaseChange (pullbackModuleCompIso pullbackModuleCongr)

@@ -94,13 +94,15 @@ restating the degreewise lemma for an arbitrary degree-zero cochain.
   identification is an input to.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CochainComplex.HomComplex
+open _root_.CategoryTheory CochainComplex.HomComplex
 
 universe u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable (B : Type u) [Category.{0} B] [Preadditive B] (K : CochainComplex B ℤ)
 
@@ -247,3 +249,4 @@ supplied by fullness. -/
 end CochainComplex
 
 end
+end Stacks

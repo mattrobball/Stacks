@@ -49,7 +49,8 @@ category cofibred in groupoids, Stacks 06H4).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace Deformation
 
@@ -170,13 +171,13 @@ def completionIso {φ ψ : BasedFunctor (BasedCategory.ofFunctor p) (BasedCatego
     exact completionNatTrans_id ψ
 
 /-- The forward morphism over `𝒞_Λ` of an equivalence over `𝒞_Λ`. -/
-def _root_.StacksRepresentableCFG.EquivalenceOver.homBased
+def _root_.Stacks.StacksRepresentableCFG.EquivalenceOver.homBased
     (E : StacksRepresentableCFG.EquivalenceOver p q) :
     BasedFunctor (BasedCategory.ofFunctor p) (BasedCategory.ofFunctor q) :=
   ⟨E.hom.functor, E.hom.w⟩
 
 /-- The backward morphism over `𝒞_Λ` of an equivalence over `𝒞_Λ`. -/
-def _root_.StacksRepresentableCFG.EquivalenceOver.invBased
+def _root_.Stacks.StacksRepresentableCFG.EquivalenceOver.invBased
     (E : StacksRepresentableCFG.EquivalenceOver p q) :
     BasedFunctor (BasedCategory.ofFunctor q) (BasedCategory.ofFunctor p) :=
   ⟨E.inv.functor, E.inv.w⟩
@@ -188,7 +189,7 @@ private theorem isHomLift_id_of_map_eq_eqToHom {X : Type*} [Category X] {C : Typ
   IsHomLift.of_fac' r _ φ ha hb (by simp [hφ])
 
 /-- An isomorphism of morphisms of based categories, read on the underlying functors. -/
-def _root_.CategoryTheory.BasedNatIso.toFunctorIso {𝒮 : Type*} [Category 𝒮]
+def _root_.Stacks.CategoryTheory.BasedNatIso.toFunctorIso {𝒮 : Type*} [Category 𝒮]
     {𝒳 𝒴 : BasedCategory 𝒮} {φ ψ : BasedFunctor 𝒳 𝒴} (e : φ ≅ ψ) :
     φ.toFunctor ≅ ψ.toFunctor where
   hom := e.hom.toNatTrans
@@ -222,10 +223,10 @@ def completionEquivalence (E : StacksRepresentableCFG.EquivalenceOver p q) :
     FormalObject p ≌ FormalObject q :=
   CategoryTheory.Equivalence.mk (completionMap E.homBased).toFunctor
     (completionMap E.invBased).toFunctor
-    (BasedNatIso.toFunctorIso (completionIso (unitBasedIso E)) ≪≫
+    (CategoryTheory.BasedNatIso.toFunctorIso (completionIso (unitBasedIso E)) ≪≫
       eqToIso (congrArg BasedFunctor.toFunctor (completionMap_comp E.homBased E.invBased)))
     (eqToIso (congrArg BasedFunctor.toFunctor (completionMap_comp E.invBased E.homBased)).symm ≪≫
-      BasedNatIso.toFunctorIso (completionIso (counitBasedIso E)))
+      CategoryTheory.BasedNatIso.toFunctorIso (completionIso (counitBasedIso E)))
 
 /-- The functor of `completionEquivalence E` is the completion of the forward morphism of `E`. -/
 theorem completionEquivalence_functor (E : StacksRepresentableCFG.EquivalenceOver p q) :
@@ -267,7 +268,7 @@ theorem truncationFunctor_map_fiber (n : ℕ)
 
 /-- Two morphisms of a quotient category with equal base components are equal as soon as the
 arrows representing their fibre components agree. -/
-theorem _root_.Deformation.grothendieck_hom_ext_of_arrow {C : Type*} [Category C]
+theorem _root_.Stacks.Deformation.grothendieck_hom_ext_of_arrow {C : Type*} [Category C]
     {G : GroupoidInFunctors C} {X Y : Grothendieck (evaluationFunctor G)} (f g : X ⟶ Y)
     (hb : f.base = g.base)
     (he : (G.evaluationArrowEquiv _ _ _ f.fiber).val = (G.evaluationArrowEquiv _ _ _ g.fiber).val) :
@@ -309,7 +310,7 @@ def truncationTransition (n : ℕ) (X : Grothendieck (evaluationFunctor P.groupo
 
 /-- A morphism of a Grothendieck construction whose base component is `f` up to the
 identifications of its endpoints lifts `f`. -/
-theorem _root_.Deformation.grothendieck_isHomLift_of_base {C : Type*} [Category C]
+theorem _root_.Stacks.Deformation.grothendieck_isHomLift_of_base {C : Type*} [Category C]
     {F : C ⥤ Cat} {X Y : Grothendieck F} {R S : C} (f : R ⟶ S) (φ : X ⟶ Y) (hX : X.base = R)
     (hY : Y.base = S) (h : φ.base = eqToHom hX ≫ f ≫ eqToHom hY.symm) :
     (Grothendieck.forget F).IsHomLift f φ := by
@@ -319,20 +320,20 @@ theorem _root_.Deformation.grothendieck_isHomLift_of_base {C : Type*} [Category 
   exact IsHomLift.map _ φ
 
 /-- A morphism of a Grothendieck construction lifting `f` has base component `f`. -/
-theorem _root_.Deformation.grothendieck_base_eq_of_isHomLift {C : Type*} [Category C]
+theorem _root_.Stacks.Deformation.grothendieck_base_eq_of_isHomLift {C : Type*} [Category C]
     {F : C ⥤ Cat} {X Y : Grothendieck F} (φ : X ⟶ Y) (f : X.base ⟶ Y.base)
     (h : (Grothendieck.forget F).IsHomLift f φ) : φ.base = f :=
   (@IsHomLift.eq_of_isHomLift _ _ _ _ (Grothendieck.forget F) X Y f φ h).symm
 
 /-- The arrow represented by the fibre component of a morphism of the quotient of a groupoid in
 functors. -/
-def _root_.Deformation.fiberArrow {C : Type*} [Category C] {G : GroupoidInFunctors C}
+def _root_.Stacks.Deformation.fiberArrow {C : Type*} [Category C] {G : GroupoidInFunctors C}
     {X Y : Grothendieck (evaluationFunctor G)} (φ : X ⟶ Y) : G.arrows.obj Y.base :=
   (G.evaluationArrowEquiv _ _ _ φ.fiber).val
 
 /-- Precomposing with a morphism whose fibre component is an `eqToHom` does not change the
 represented arrow. -/
-theorem _root_.Deformation.fiberArrow_comp_of_eqToHom_left {C : Type*} [Category C]
+theorem _root_.Stacks.Deformation.fiberArrow_comp_of_eqToHom_left {C : Type*} [Category C]
     {G : GroupoidInFunctors C} {X Y Z : Grothendieck (evaluationFunctor G)} (φ : X ⟶ Y)
     (ψ : Y ⟶ Z) (h : ((evaluationFunctor G).map φ.base).toFunctor.obj X.fiber = Y.fiber)
     (hφ : φ.fiber = eqToHom h) : fiberArrow (φ ≫ ψ) = fiberArrow ψ := by
@@ -341,7 +342,7 @@ theorem _root_.Deformation.fiberArrow_comp_of_eqToHom_left {C : Type*} [Category
 
 /-- Postcomposing with a morphism whose fibre component is an `eqToHom` transports the represented
 arrow along its base component. -/
-theorem _root_.Deformation.fiberArrow_comp_of_eqToHom_right {C : Type*} [Category C]
+theorem _root_.Stacks.Deformation.fiberArrow_comp_of_eqToHom_right {C : Type*} [Category C]
     {G : GroupoidInFunctors C} {X Y Z : Grothendieck (evaluationFunctor G)} (φ : X ⟶ Y)
     (ψ : Y ⟶ Z) (h : ((evaluationFunctor G).map ψ.base).toFunctor.obj Y.fiber = Z.fiber)
     (hψ : ψ.fiber = eqToHom h) :
@@ -527,7 +528,7 @@ theorem levelTransition_base (n : ℕ) :
 def levelTransitionFiber (n : ℕ) :
     ((evaluationFunctor 𝒦).map (AdicTruncation.transition ξ.base n)).toFunctor.obj
         (levelTransport ξ (n + 1)).fiber ⟶ (levelTransport ξ n).fiber :=
-  Grothendieck.baseHom (levelTransition ξ n) (levelTransition_base ξ n)
+  CategoryTheory.Grothendieck.baseHom (levelTransition ξ n) (levelTransition_base ξ n)
 
 include hK in
 /-- Given a morphism `θ` out of the transported `n`-th level, there is an arrow over
@@ -609,18 +610,18 @@ theorem rectify_fst_eq (n : ℕ) :
 object. -/
 def rectifiedLevelHom (n : ℕ) :
     levelTransport ξ n ⟶ (P.truncationFunctor n).obj (rectifiedObject hK ξ) :=
-  Grothendieck.ofFibreHom ((rectify hK ξ n).2 ≫ eqToHom (rectify_fst_eq hK ξ n))
+  CategoryTheory.Grothendieck.ofFibreHom ((rectify hK ξ n).2 ≫ eqToHom (rectify_fst_eq hK ξ n))
 
 /-- The comparisons `rectifiedLevelHom` commute with the transitions. -/
 theorem levelTransition_comp_rectifiedLevelHom (n : ℕ) :
     levelTransition ξ n ≫ rectifiedLevelHom hK ξ n =
       rectifiedLevelHom hK ξ (n + 1) ≫ P.truncationTransition n (rectifiedObject hK ξ) := by
-  rw [← Grothendieck.mk_baseHom (levelTransition ξ n) (levelTransition_base ξ n),
+  rw [← CategoryTheory.Grothendieck.mk_baseHom (levelTransition ξ n) (levelTransition_base ξ n),
     truncationTransition_eq]
-  refine (Grothendieck.mk_comp_ofFibreHom (F := evaluationFunctor 𝒦)
+  refine (CategoryTheory.Grothendieck.mk_comp_ofFibreHom (F := evaluationFunctor 𝒦)
     (AdicTruncation.transition ξ.base n) (levelTransitionFiber ξ n)
       ((rectify hK ξ n).2 ≫ eqToHom (rectify_fst_eq hK ξ n))).trans
-    (Eq.trans ?_ (Grothendieck.ofFibreHom_comp_mk (F := evaluationFunctor 𝒦)
+    (Eq.trans ?_ (CategoryTheory.Grothendieck.ofFibreHom_comp_mk (F := evaluationFunctor 𝒦)
       ((rectify hK ξ (n + 1)).2 ≫ eqToHom (rectify_fst_eq hK ξ (n + 1)))
       (AdicTruncation.transition ξ.base n)
         (eqToHom (P.truncationTransition_fiber_eq n (rectifiedObject hK ξ)))).symm)
@@ -691,3 +692,4 @@ def completedPresentation
 end RepresentablePresentation
 
 end Deformation
+end Stacks

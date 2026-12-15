@@ -105,7 +105,7 @@ unconditional [Stacks, Tag 08QC] over `ModuleCat.{u} R`, where both are discharg
 @[expose] public noncomputable section
 
 open CategoryTheory Limits MonoidalCategory
-open CochainComplex.KFlatMonoidal CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatMonoidal _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe w w' v₁ u₁ v₂ u₂
 
@@ -127,7 +127,7 @@ variable {J : Type u₁} [Category.{v₁} J] {D : Type u₂} [Category.{v₂} D]
 of the two homotopy categories.  The restriction is legitimate because a constant diagram at a
 K-flat complex is K-flat, which is
 `CochainComplex.KFlatBifunctor.kFlatObjects_constMapHomotopyCategory`. -/
-def Functor.constKFlatLift :
+def _root_.Stacks.CategoryTheory.Functor.constKFlatLift :
     (kFlatObjects (curriedTensor D)).FullSubcategory ⥤
       (kFlatObjects (curriedTensor (J ⥤ D))).FullSubcategory :=
   (kFlatObjects (curriedTensor (J ⥤ D))).lift
@@ -142,14 +142,14 @@ full monoidal subcategory is monoidal into it, so this is
 `CategoryTheory.ObjectProperty.liftMonoidal` applied to
 `CategoryTheory.Functor.constMapHomotopyCategoryMonoidal`. -/
 @[instance_reducible]
-def Functor.constKFlatLiftMonoidal :
+def _root_.Stacks.CategoryTheory.Functor.constKFlatLiftMonoidal :
     letI := homotopyMonoidal D
     letI := homotopyMonoidal (J ⥤ D)
-    (Functor.constKFlatLift (J := J) (D := D)).Monoidal :=
+    (Stacks.CategoryTheory.Functor.constKFlatLift (J := J) (D := D)).Monoidal :=
   letI := homotopyMonoidal D
   letI := homotopyMonoidal (J ⥤ D)
-  letI := Functor.constMapHomotopyCategoryMonoidal (J := J) (D := D)
-  ObjectProperty.liftMonoidal _ _ _
+  letI := Stacks.CategoryTheory.Functor.constMapHomotopyCategoryMonoidal (J := J) (D := D)
+  Stacks.CategoryTheory.ObjectProperty.liftMonoidal _ _ _
 
 /-! ### The descent to the derived categories -/
 
@@ -165,7 +165,7 @@ variable [BraidedCategory (CochainComplex D ℤ)] [BraidedCategory (CochainCompl
 /-- `(Functor.const J).mapDerivedCategory`, retyped between the type synonyms on which the
 localized monoidal structures of the two derived categories live.  It is the same functor; only
 the spelling of its source and target differs. -/
-abbrev Functor.constMapDerivedCategoryLocalized :
+abbrev _root_.Stacks.CategoryTheory.Functor.constMapDerivedCategoryLocalized :
     DerivedLocalized D hresD ⥤ DerivedLocalized (J ⥤ D) hresJD :=
   (Functor.const J : D ⥤ (J ⥤ D)).mapDerivedCategory
 
@@ -174,7 +174,7 @@ Mathlib's `CategoryTheory.Functor.mapDerivedCategoryFactorsh`, whiskered by the 
 K-flat objects of `K(D)` and read at the type-synonym spelling of the localized monoidal
 structure. -/
 @[instance_reducible]
-def Functor.constMapDerivedCategoryLifting :
+def _root_.Stacks.CategoryTheory.Functor.constMapDerivedCategoryLifting :
     letI := kFlatQ_isLocalization (curriedTensor D) hresD
     letI := kFlatQ_isLocalization (curriedTensor (J ⥤ D)) hresJD
     Localization.Lifting
@@ -182,12 +182,12 @@ def Functor.constMapDerivedCategoryLifting :
         (kFlatQuasiIso (curriedTensor D))
         (Iso.refl ((kFlatQ (curriedTensor D)).obj (𝟙_ _))))
       (kFlatQuasiIso (curriedTensor D))
-      (Functor.constKFlatLift (J := J) (D := D) ⋙
+      (Stacks.CategoryTheory.Functor.constKFlatLift (J := J) (D := D) ⋙
         Localization.Monoidal.toMonoidalCategory (kFlatQ (curriedTensor (J ⥤ D)))
           (kFlatQuasiIso (curriedTensor (J ⥤ D)))
           (Iso.refl ((kFlatQ (curriedTensor (J ⥤ D))).obj (𝟙_ _))))
-      (Functor.constMapDerivedCategoryLocalized hresD hresJD) :=
-  ⟨isoWhiskerLeft (kFlatObjects (curriedTensor D)).ι
+      (Stacks.CategoryTheory.Functor.constMapDerivedCategoryLocalized hresD hresJD) :=
+  ⟨Functor.isoWhiskerLeft (kFlatObjects (curriedTensor D)).ι
     ((Functor.const J : D ⥤ (J ⥤ D)).mapDerivedCategoryFactorsh)⟩
 
 /-- **Constant diagrams form a monoidal functor on derived categories**, stated at the type
@@ -197,19 +197,19 @@ the functor lifts, by `CategoryTheory.Functor.constMapDerivedCategoryLifting`, t
 the monoidal functor `CategoryTheory.Functor.constKFlatLiftMonoidal` with the monoidal
 localization functor. -/
 @[instance_reducible]
-def Functor.constMapDerivedCategoryLocalizedMonoidal :
-    (Functor.constMapDerivedCategoryLocalized hresD hresJD).Monoidal :=
+def _root_.Stacks.CategoryTheory.Functor.constMapDerivedCategoryLocalizedMonoidal :
+    (Stacks.CategoryTheory.Functor.constMapDerivedCategoryLocalized hresD hresJD).Monoidal :=
   letI := kFlatQ_isLocalization (curriedTensor D) hresD
   letI := kFlatQ_isLocalization (curriedTensor (J ⥤ D)) hresJD
-  letI := Functor.constKFlatLiftMonoidal (J := J) (D := D)
-  letI := Functor.constMapDerivedCategoryLifting hresD hresJD
+  letI := Stacks.CategoryTheory.Functor.constKFlatLiftMonoidal (J := J) (D := D)
+  letI := Stacks.CategoryTheory.Functor.constMapDerivedCategoryLifting hresD hresJD
   Localization.Monoidal.functorMonoidalOfComp
     (Localization.Monoidal.toMonoidalCategory (kFlatQ (curriedTensor D))
       (kFlatQuasiIso (curriedTensor D))
       (Iso.refl ((kFlatQ (curriedTensor D)).obj (𝟙_ _))))
     (kFlatQuasiIso (curriedTensor D))
-    (Functor.constMapDerivedCategoryLocalized hresD hresJD)
-    (Functor.constKFlatLift (J := J) (D := D) ⋙
+    (Stacks.CategoryTheory.Functor.constMapDerivedCategoryLocalized hresD hresJD)
+    (Stacks.CategoryTheory.Functor.constKFlatLift (J := J) (D := D) ⋙
       Localization.Monoidal.toMonoidalCategory (kFlatQ (curriedTensor (J ⥤ D)))
         (kFlatQuasiIso (curriedTensor (J ⥤ D)))
         (Iso.refl ((kFlatQ (curriedTensor (J ⥤ D))).obj (𝟙_ _))))
@@ -226,11 +226,11 @@ monoidal structure carried by `CochainComplex.KFlatMonoidal.DerivedLocalized`.
 For the projection of a chaotic site to a point this is the statement that `π^{-1}` is strong
 monoidal on derived categories. -/
 @[instance_reducible]
-def Functor.constMapDerivedCategoryMonoidal :
+def _root_.Stacks.CategoryTheory.Functor.constMapDerivedCategoryMonoidal :
     letI := derivedMonoidal D hresD
     letI := derivedMonoidal (J ⥤ D) hresJD
     ((Functor.const J : D ⥤ (J ⥤ D)).mapDerivedCategory).Monoidal :=
-  Functor.constMapDerivedCategoryLocalizedMonoidal hresD hresJD
+  Stacks.CategoryTheory.Functor.constMapDerivedCategoryLocalizedMonoidal hresD hresJD
 
 /-- **A left adjoint of `(Functor.const J).mapDerivedCategory` is oplax monoidal**: there is a
 canonical comparison morphism
@@ -245,7 +245,7 @@ It is the mate of the identity under `adj`, whose right adjoint is monoidal by
 `CategoryTheory.Adjunction.leftAdjointOplaxMonoidal`.  No hypothesis making the comparison
 invertible is assumed, and `L` is not claimed to be strong monoidal. -/
 @[instance_reducible]
-def Functor.oplaxMonoidal_of_adjunction_constMapDerivedCategory
+def _root_.Stacks.CategoryTheory.Functor.oplaxMonoidal_of_adjunction_constMapDerivedCategory
     {L : DerivedCategory (J ⥤ D) ⥤ DerivedCategory D}
     (adj : L ⊣ (Functor.const J : D ⥤ (J ⥤ D)).mapDerivedCategory) :
     letI := derivedMonoidal D hresD
@@ -253,7 +253,7 @@ def Functor.oplaxMonoidal_of_adjunction_constMapDerivedCategory
     L.OplaxMonoidal :=
   letI := derivedMonoidal D hresD
   letI := derivedMonoidal (J ⥤ D) hresJD
-  letI := Functor.constMapDerivedCategoryMonoidal hresD hresJD
+  letI := Stacks.CategoryTheory.Functor.constMapDerivedCategoryMonoidal hresD hresJD
   adj.leftAdjointOplaxMonoidal
 
 end Derived

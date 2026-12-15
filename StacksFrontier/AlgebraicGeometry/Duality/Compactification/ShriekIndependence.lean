@@ -117,26 +117,26 @@ second projection of the common refinement of `j` and `k` is the first projectio
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open AlgebraicGeometry.CategoryOfCompactifications
+open _root_.Stacks.AlgebraicGeometry.CategoryOfCompactifications
 
 universe u
 
 namespace Stacks.Duality
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
 
 /-! ### The consequences of Tag 0ATU that the comparison uses -/
 
 /-- The standing data of [Stacks, Tag 0ATU] for the compactifications of `f`, witnessed by a
 given compactification.  Over a Noetherian base the open immersion of any compactification is
 quasi-compact, so one compactification supplies the whole structure. -/
-abbrev compactificationSituation (j₀ : CompactificationOf (Over.mk f.left)) :
-    CategoryOfCompactifications.{u} where
+abbrev compactificationSituation (j₀ : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
+    AlgebraicGeometry.CategoryOfCompactifications.{u} where
   S := Y.left
   X := Over.mk f.left
   isQuasiCompact := inferInstance
@@ -147,9 +147,9 @@ abbrev compactificationSituation (j₀ : CompactificationOf (Over.mk f.left)) :
 dense interior.**  The common refinement is the scheme-theoretic closure of the interior inside
 the fibre product of the two ambient schemes. -/
 @[sga "4 XVII 3.2.6" "(ii)"]
-theorem exists_denseRefinement (j k : CompactificationOf (Over.mk f.left)) :
-    ∃ (r : CompactificationOf (Over.mk f.left)) (_ : r ⟶ j) (_ : r ⟶ k),
-      HasDenseInterior (Over.mk f.left) r :=
+theorem exists_denseRefinement (j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
+    ∃ (r : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (_ : r ⟶ j) (_ : r ⟶ k),
+      AlgebraicGeometry.HasDenseInterior (Over.mk f.left) r :=
   ⟨commonRefinement (compactificationSituation f j) j k,
     commonRefinementFst (compactificationSituation f j) j k,
     commonRefinementSnd (compactificationSituation f j) j k,
@@ -158,16 +158,16 @@ theorem exists_denseRefinement (j k : CompactificationOf (Over.mk f.left)) :
 /-- **There is at most one morphism out of a compactification with dense interior.**  This is
 what makes the comparison below independent of the morphisms used, and it is a consequence of
 [Stacks, Tag 0ATU]. -/
-theorem hom_ext_of_dense {r j : CompactificationOf (Over.mk f.left)}
-    (hr : HasDenseInterior (Over.mk f.left) r) (a b : r ⟶ j) : a = b :=
+theorem hom_ext_of_dense {r j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
+    (hr : AlgebraicGeometry.HasDenseInterior (Over.mk f.left) r) (a b : r ⟶ j) : a = b :=
   hom_ext_of_hasDenseInterior (compactificationSituation f r) hr a b
 
 /-- **[Stacks, Tag 0ATU] part (c): a morphism out of a compactification with dense interior
 preserves the interior.** -/
-theorem preservesInterior_of_dense {r j : CompactificationOf (Over.mk f.left)}
-    (hr : HasDenseInterior (Over.mk f.left) r) (g : r ⟶ j) :
-    CompactificationOf.PreservesInterior g :=
-  CompactificationOf.preservesInterior_of_denseRange g hr.1.denseRange
+theorem preservesInterior_of_dense {r j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
+    (hr : AlgebraicGeometry.HasDenseInterior (Over.mk f.left) r) (g : r ⟶ j) :
+    AlgebraicGeometry.CompactificationOf.PreservesInterior g :=
+  AlgebraicGeometry.CompactificationOf.preservesInterior_of_denseRange g hr.1.denseRange
 
 /-! ### The comparison `α_g` depends on `g` alone -/
 
@@ -175,9 +175,9 @@ theorem preservesInterior_of_dense {r j : CompactificationOf (Over.mk f.left)}
 hypothesis is a `Prop`, and both instance arguments of `Stacks.Duality.refinementIso` — the
 inputs of [Stacks, Tag 0A9K] and [Stacks, Tag 0A9P] — are instances
 (`Stacks.Duality.isIso_refinementXi` and `Stacks.Duality.isIso_refinementBaseChangePlus`). -/
-theorem refinementIso_congr {j k : CompactificationOf (Over.mk f.left)} {g₁ g₂ : j ⟶ k}
-    (e : g₁ = g₂) (h₁ : CompactificationOf.PreservesInterior g₁)
-    (h₂ : CompactificationOf.PreservesInterior g₂) :
+theorem refinementIso_congr {j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} {g₁ g₂ : j ⟶ k}
+    (e : g₁ = g₂) (h₁ : AlgebraicGeometry.CompactificationOf.PreservesInterior g₁)
+    (h₂ : AlgebraicGeometry.CompactificationOf.PreservesInterior g₂) :
     refinementIso f g₁ h₁ = refinementIso f g₂ h₂ := by
   subst e; rfl
 
@@ -200,7 +200,7 @@ with dense interior of [Stacks, Tag 0ATU], as an isomorphism of functors out of
   alpha_g for an interior-preserving g (Stacks.Duality.compactificationUpperShriekIso_eq_iso); \
   Stacks.Duality.exists_coherent_compactificationUpperShriekIso collects these. The \
   compactifications are arguments; that one exists is Stacks 0F41"]
-def compactificationUpperShriekIso (j k : CompactificationOf (Over.mk f.left)) :
+def compactificationUpperShriekIso (j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     compactificationUpperShriek f j ≅ compactificationUpperShriek f k :=
   (refinementIso f (commonRefinementFst (compactificationSituation f j) j k)
       (preservesInterior_of_dense f
@@ -212,7 +212,7 @@ def compactificationUpperShriekIso (j k : CompactificationOf (Over.mk f.left)) :
 /-- **The canonical comparison of a compactification with itself is the identity.**  The two
 projections of the common refinement of `j` with itself are morphisms out of a compactification
 with dense interior, hence equal. -/
-theorem compactificationUpperShriekIso_refl (j : CompactificationOf (Over.mk f.left)) :
+theorem compactificationUpperShriekIso_refl (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     compactificationUpperShriekIso f j j = Iso.refl _ := by
   rw [compactificationUpperShriekIso, refinementIso_congr f
     (hom_ext_of_dense f (hasDenseInterior_commonRefinement (compactificationSituation f j) j j)
@@ -227,8 +227,8 @@ mapping to both.**  The definition uses the common refinement of [Stacks, Tag 0A
 dense refinement is compared with it by a third, out of which there is at most one morphism into
 each of the two, and the cocycle identity `Stacks.Duality.refinementIso_comp` makes the
 two answers agree. -/
-theorem compactificationUpperShriekIso_eq {j k r : CompactificationOf (Over.mk f.left)}
-    (hr : HasDenseInterior (Over.mk f.left) r)
+theorem compactificationUpperShriekIso_eq {j k r : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
+    (hr : AlgebraicGeometry.HasDenseInterior (Over.mk f.left) r)
     (a : r ⟶ j) (b : r ⟶ k) :
     compactificationUpperShriekIso f j k =
       (refinementIso f a (preservesInterior_of_dense f hr a)).symm ≪≫
@@ -242,7 +242,7 @@ theorem compactificationUpperShriekIso_eq {j k r : CompactificationOf (Over.mk f
     (commonRefinement (compactificationSituation f j) j k) with hc₁
   set c₂ := commonRefinementSnd (compactificationSituation f r) r
     (commonRefinement (compactificationSituation f j) j k) with hc₂
-  have key : ∀ {t : CompactificationOf (Over.mk f.left)} (p : _ ⟶ t) (q : r ⟶ t),
+  have key : ∀ {t : AlgebraicGeometry.CompactificationOf (Over.mk f.left)} (p : _ ⟶ t) (q : r ⟶ t),
       refinementIso f p (preservesInterior_of_dense f hr₀ p) =
         (refinementIso f c₂ (preservesInterior_of_dense f hr₁ c₂)).symm ≪≫
           refinementIso f c₁ (preservesInterior_of_dense f hr₁ c₁) ≪≫
@@ -265,9 +265,9 @@ interior-preserving morphism `g : j ⟶ k` of compactifications.**  Take the den
 `r` and its projection `p` to `j`: the second projection and `p ≫ g` are two morphisms out of a
 compactification with dense interior, hence equal, so the canonical comparison is
 `α_p⁻¹ ≫ α_{p ≫ g}`, which the cocycle identity turns into `α_g`. -/
-theorem compactificationUpperShriekIso_eq_iso {j k : CompactificationOf (Over.mk f.left)}
+theorem compactificationUpperShriekIso_eq_iso {j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)}
     (g : j ⟶ k)
-    (hg : CompactificationOf.PreservesInterior g) :
+    (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g) :
     compactificationUpperShriekIso f j k = refinementIso f g hg := by
   have hr := hasDenseInterior_commonRefinement (compactificationSituation f j) j k
   rw [compactificationUpperShriekIso_eq f hr
@@ -281,7 +281,7 @@ theorem compactificationUpperShriekIso_eq_iso {j k : CompactificationOf (Over.mk
 of all three is obtained by refining the common refinement of the first two together with the
 third, and `Stacks.Duality.compactificationUpperShriekIso_eq` reads all three comparisons off
 it. -/
-theorem compactificationUpperShriekIso_trans (j k l : CompactificationOf (Over.mk f.left)) :
+theorem compactificationUpperShriekIso_trans (j k l : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) :
     compactificationUpperShriekIso f j k ≪≫ compactificationUpperShriekIso f k l =
       compactificationUpperShriekIso f j l := by
   have hr := hasDenseInterior_commonRefinement (compactificationSituation f
@@ -326,11 +326,11 @@ The family is `Stacks.Duality.compactificationUpperShriekIso` itself; reflexivit
   interior-preserving morphism g. Nothing is carried; the family is \
   Stacks.Duality.compactificationUpperShriekIso"]
 theorem exists_coherent_compactificationUpperShriekIso :
-    ∃ e : ∀ j k : CompactificationOf (Over.mk f.left),
+    ∃ e : ∀ j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left),
         compactificationUpperShriek f j ≅ compactificationUpperShriek f k,
       (∀ j, e j j = Iso.refl _) ∧ (∀ j k l, e j k ≪≫ e k l = e j l) ∧
-        ∀ (j k : CompactificationOf (Over.mk f.left)) (g : j ⟶ k)
-          (hg : CompactificationOf.PreservesInterior g), e j k = refinementIso f g hg :=
+        ∀ (j k : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (g : j ⟶ k)
+          (hg : AlgebraicGeometry.CompactificationOf.PreservesInterior g), e j k = refinementIso f g hg :=
   ⟨compactificationUpperShriekIso f, compactificationUpperShriekIso_refl f,
     compactificationUpperShriekIso_trans f,
     fun _ _ g hg => compactificationUpperShriekIso_eq_iso f g hg⟩

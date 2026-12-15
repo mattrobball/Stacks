@@ -88,7 +88,7 @@ stalk isomorphism in that form.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry StacksDraft.Perfect
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.StacksDraft.Perfect
 
 universe u v
 
@@ -460,7 +460,7 @@ theorem rightAcyclic_of_isColimit_cofan_of_finite_nonzero {C D : Type*} [Categor
     [Category* D] [Abelian C] [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D]
     (Φ : C ⥤ D) [Φ.Additive] [EnoughInjectives C] [PreservesFiniteLimits Φ] {J : Type}
     {M : J → C} [Finite {j // ¬ IsZero (M j)}] {c : Cofan M} (hc : IsColimit c)
-    (hM : ∀ j, Φ.rightAcyclic (M j)) : Φ.rightAcyclic c.pt := by
+    (hM : ∀ j, (CategoryTheory.Functor.rightAcyclic Φ (M j))) : (CategoryTheory.Functor.rightAcyclic Φ c.pt) := by
   let S : Set J := {j | ¬ IsZero (M j)}
   have : Finite S := ‹Finite {j // ¬ IsZero (M j)}›
   let g := fun j : S => M j.val
@@ -480,8 +480,8 @@ which is acyclic everywhere. -/
 theorem rightAcyclic_etaleModuleBalancedTensor_obj_obj (N : ModuleCat.{u + 1} (MulOpposite Λ))
     [Module.Free (MulOpposite Λ) N] [Module.Finite (MulOpposite Λ) N]
     (I : EtaleModules.{u, 0} Λ X) [Injective I] :
-    (etaleModuleDirectImage.{u, 0} ℤ π).rightAcyclic
-      (((etaleModuleBalancedTensor Λ X).obj N).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} ℤ π)
+      (((etaleModuleBalancedTensor Λ X).obj N).obj I)) := by
   have : (etaleModuleDirectImage.{u, 0} ℤ π).IsRightAdjoint :=
     (etaleModuleInverseImageAdj.{u, 0} ℤ π).isRightAdjoint
   refine Stacks.RightAcyclicProduct.rightAcyclic_of_iso _
@@ -497,8 +497,8 @@ theorem rightAcyclic_etaleModuleBalancedTensorTotal_X (a b : ℤ) [R.IsStrictlyG
     [R.IsStrictlyLE b]
     [∀ q, Module.Free (MulOpposite Λ) (R.X q)] [∀ q, Module.Finite (MulOpposite Λ) (R.X q)]
     (I : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ) [∀ p, Injective (I.X p)] (n : ℤ) :
-    (etaleModuleDirectImage.{u, 0} ℤ π).rightAcyclic
-      ((etaleModuleBalancedTensorTotal R I).X n) := by
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage.{u, 0} ℤ π)
+      ((etaleModuleBalancedTensorTotal R I).X n)) := by
   have : (etaleModuleDirectImage.{u, 0} ℤ π).IsRightAdjoint :=
     (etaleModuleInverseImageAdj.{u, 0} ℤ π).isRightAdjoint
   have := finite_nonzero_etaleModuleBalancedTensorBicomplex R a b I n
@@ -589,7 +589,7 @@ def etaleModuleBalancedTensorTotalStalkIso (F : CochainComplex (EtaleModules.{u,
         (((Φ.sheafFiber (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj F)
         (balancedTensorFunctor Λ) (ComplexShape.up ℤ) :=
-  Functor.mapBifunctorTotalIso (etaleModuleBalancedTensor Λ X) (balancedTensorFunctor Λ) (𝟭 _)
+  CategoryTheory.Functor.mapBifunctorTotalIso (etaleModuleBalancedTensor Λ X) (balancedTensorFunctor Λ) (𝟭 _)
     (Φ.sheafFiber (A := ModuleCat.{u + 1} Λ)) (Φ.sheafFiber (A := ModuleCat.{u + 1} ℤ))
     (etaleModuleBalancedTensorStalkIso Φ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
     (ComplexShape.up ℤ)
@@ -607,7 +607,7 @@ theorem etaleModuleBalancedTensorTotalStalkIso_hom_naturality
           (((Φ.sheafFiber (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex
             (ComplexShape.up ℤ)).map φ)
           (balancedTensorFunctor Λ) (ComplexShape.up ℤ) := by
-  have := Functor.mapBifunctorTotalIso_hom_naturality (etaleModuleBalancedTensor Λ X)
+  have := CategoryTheory.Functor.mapBifunctorTotalIso_hom_naturality (etaleModuleBalancedTensor Λ X)
     (balancedTensorFunctor Λ) (𝟭 _)
     (Φ.sheafFiber (A := ModuleCat.{u + 1} Λ)) (Φ.sheafFiber (A := ModuleCat.{u + 1} ℤ))
     (etaleModuleBalancedTensorStalkIso Φ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)
@@ -618,8 +618,8 @@ theorem etaleModuleBalancedTensorTotalStalkIso_hom_naturality
 
 /-- The stalk isomorphism of `Tot(R ⊗_Λ F)` at a geometric point `s` of an object `X` of a big
 étale site, stated with the étale stalk functors `Stacks.EtaleCohomology.etaleModuleStalk`. -/
-def etaleModuleBalancedTensorTotalEtaleModuleStalkIso (B : BigEtaleSite.{u}) (X' : B.Scheme)
-    (s : GeometricPoint X'.obj) (F : CochainComplex (EtaleModules.{u, 0} Λ X'.obj) ℤ) :
+def etaleModuleBalancedTensorTotalEtaleModuleStalkIso (B : AlgebraicGeometry.BigEtaleSite.{u}) (X' : B.Scheme)
+    (s : AlgebraicGeometry.GeometricPoint X'.obj) (F : CochainComplex (EtaleModules.{u, 0} Λ X'.obj) ℤ) :
     ((etaleModuleStalk.{u, 0} B X' ℤ s).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (etaleModuleBalancedTensorTotal R F) ≅
       HomologicalComplex.mapBifunctor R
@@ -641,7 +641,7 @@ variable {Λ' : Type} [Ring Λ'] {X : Scheme.{u}}
 it is one on the stalks at all geometric points.** -/
 theorem isIso_of_forall_isIso_etaleModuleSheafFiber_map {F G : EtaleModules.{u, 0} Λ' X}
     (f : F ⟶ G)
-    (h : ∀ s : GeometricPoint X,
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X,
       IsIso ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ') |>.map f)) :
     IsIso f := by
   let _ : PreservesColimits (forget₂ (ModuleCat.{u + 1} Λ') AddCommGrpCat.{u + 1}) :=
@@ -651,22 +651,22 @@ theorem isIso_of_forall_isIso_etaleModuleSheafFiber_map {F G : EtaleModules.{u, 
       (forget AddCommGrpCat)
   have _ : HasColimitsOfSize.{u, u} (ModuleCat.{u + 1} Λ') :=
     hasColimitsOfSizeShrink.{u, u, u + 1, u + 1} _
-  have hcov : ⋃ x : X, Set.range (GeometricPoint.ofPoint X x).hom = Set.univ :=
+  have hcov : ⋃ x : X, Set.range (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom = Set.univ :=
     Set.eq_univ_of_forall fun x =>
-      Set.mem_iUnion.2 ⟨x, default, GeometricPoint.ofPoint_liesOver X x⟩
-  have hP := Scheme.isConservative_pointSmallEtale_ulift.{0, u}
-    (fun x : X => (GeometricPoint.ofPoint X x).hom) hcov
+      Set.mem_iUnion.2 ⟨x, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver X x⟩
+  have hP := AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift.{0, u}
+    (fun x : X => (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom) hcov
   have happ : ∀ q : (ObjectProperty.ofObj (fun x : X =>
-      (Scheme.pointSmallEtale (GeometricPoint.ofPoint X x).hom).ulift.{u + 1})).FullSubcategory,
+      (CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale (AlgebraicGeometry.GeometricPoint.ofPoint X x).hom)))).FullSubcategory,
       IsIso (q.obj.sheafFiber.map f) := by
     rintro ⟨_, ⟨x⟩⟩
-    exact (NatIso.isIso_map_iff (GrothendieckTopology.Point.sheafFiberUliftNatIso _ _) f).2 (h _)
+    exact (NatIso.isIso_map_iff (CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso _ _) f).2 (h _)
   exact (hP.jointlyReflectIsomorphisms (ModuleCat.{u + 1} Λ')).isIso f
 
 /-- **A sheaf of modules on Mathlib's small étale site whose stalks at all geometric points
 vanish is zero.** -/
 theorem isZero_of_forall_isZero_etaleModuleSheafFiber (F : EtaleModules.{u, 0} Λ' X)
-    (h : ∀ s : GeometricPoint X,
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X,
       IsZero ((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ') |>.obj F)) :
     IsZero F := by
   have hiso : IsIso (0 : F ⟶ F) :=
@@ -689,7 +689,7 @@ def etaleModuleSheafFiberHomologyIso (Φ : GrothendieckTopology.Point.{u} X.smal
 quasi-isomorphism as soon as it is one on the stalks at all geometric points.** -/
 theorem quasiIso_of_forall_quasiIso_etaleModuleSheafFiber
     {K L : CochainComplex (EtaleModules.{u, 0} Λ' X) ℤ} (φ : K ⟶ L)
-    (h : ∀ s : GeometricPoint X, QuasiIso
+    (h : ∀ s : AlgebraicGeometry.GeometricPoint X, QuasiIso
       (((Scheme.pointSmallEtale s.hom).sheafFiber (A := ModuleCat.{u + 1} Λ')).mapHomologicalComplex
         (ComplexShape.up ℤ) |>.map φ)) :
     QuasiIso φ := by
@@ -766,7 +766,7 @@ def etaleModuleBalancedTensorTotalStalkHomologyIso
 theorem isZero_homology_etaleModuleBalancedTensorTotal_iff
     (F : CochainComplex (EtaleModules.{u, 0} Λ X) ℤ) (n : ℤ) :
     IsZero ((etaleModuleBalancedTensorTotal R F).homology n) ↔
-      ∀ s : GeometricPoint X, IsZero ((HomologicalComplex.mapBifunctor R
+      ∀ s : AlgebraicGeometry.GeometricPoint X, IsZero ((HomologicalComplex.mapBifunctor R
         ((((Scheme.pointSmallEtale s.hom).sheafFiber
           (A := ModuleCat.{u + 1} Λ)).mapHomologicalComplex (ComplexShape.up ℤ)).obj F)
             (balancedTensorFunctor Λ) (ComplexShape.up ℤ)).homology n) :=

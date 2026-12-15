@@ -102,25 +102,25 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u v w d
 
 /-- The kernel sequence of the projection `K ⟶ τ_{≥ a}K` is short exact. -/
-private theorem CochainComplex.shortExact_kernelSequence_πTruncGE {C : Type*} [Category C]
+private theorem _root_.Stacks.CochainComplex.shortExact_kernelSequence_πTruncGE {C : Type*} [Category C]
     [Abelian C] (K : CochainComplex C ℤ) (a : ℤ) :
     (ShortComplex.kernelSequence (K.πTruncGE a)).ShortExact :=
   ShortComplex.ShortExact.mk' (ShortComplex.kernelSequence_exact _) inferInstance
     (inferInstanceAs (Epi (HomologicalComplex.πTruncGE K (ComplexShape.embeddingUpIntGE a))))
 
 /-- The kernel of the projection `K ⟶ τ_{≥ a}K` is strictly concentrated in degrees `≤ a`. -/
-private theorem CochainComplex.isStrictlyLE_kernelSequence_πTruncGE {C : Type*} [Category C]
+private theorem _root_.Stacks.CochainComplex.isStrictlyLE_kernelSequence_πTruncGE {C : Type*} [Category C]
     [Abelian C] (K : CochainComplex C ℤ) (a : ℤ) :
     (ShortComplex.kernelSequence (K.πTruncGE a)).X₁.IsStrictlyLE a := by
   rw [CochainComplex.isStrictlyLE_iff]
   intro i hi
   have _ : IsIso ((K.πTruncGE a).f i) :=
-    K.isIso_πTruncGE_f _
+    (Stacks.HomologicalComplex.isIso_πTruncGE_f K _
       (show (ComplexShape.embeddingUpIntGE a).f (i - a).natAbs = i by
         rw [ComplexShape.embeddingUpIntGE_f, Int.natAbs_of_nonneg (by omega)]
         omega)
-      (by rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]; omega)
-  have hSi := (CochainComplex.shortExact_kernelSequence_πTruncGE K a).map_of_exact
+      (by rw [ComplexShape.boundaryGE_embeddingUpIntGE_iff, Int.natAbs_eq_zero]; omega))
+  have hSi := (Stacks.CochainComplex.shortExact_kernelSequence_πTruncGE K a).map_of_exact
     (HomologicalComplex.eval _ (ComplexShape.up ℤ) i)
   have _ := hSi.mono_f
   exact IsZero.of_mono_eq_zero _
@@ -134,13 +134,13 @@ attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 section FreeUniverses
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify X.J AddCommGrpCat.{w}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) (ComplexShape.up ℤ)]
 
@@ -149,39 +149,39 @@ variable {X : RingedSite.{u, v, w}}
 `O`-modules `F`, the derived tensor product of `E` with `F` placed in degree zero has vanishing
 cohomology in every degree below `a`. -/
 def HasTorAmplitudeGE (T : DerivedTensorProduct.{u, v, w, d} X)
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) (a : ℤ) : Prop :=
-  ∀ (F : RingedSite.Modules.{u, v, w} X) (i : ℤ), i < a →
-    IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i).obj
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (a : ℤ) : Prop :=
+  ∀ (F : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) (i : ℤ), i < a →
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).obj
       ((T.tensor.obj E).obj
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, w} X) 0).obj F)))
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj F)))
 
 /-- Tor amplitude in a bounded interval bounds the amplitude below. -/
 theorem hasTorAmplitudeGE_of_hasTorAmplitude (T : DerivedTensorProduct.{u, v, w, d} X)
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) (a b : ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (a b : ℤ)
     (hE : HasTorAmplitude T E a b) :
     HasTorAmplitudeGE T E a :=
   fun F i hi => hE F i (by simp only [Set.mem_Icc, not_and_or, not_le]; exact Or.inl hi)
 
 /-- Tor amplitude in `[a, ∞]` transports along an isomorphism of `D(O)`. -/
 theorem HasTorAmplitudeGE.of_iso {T : DerivedTensorProduct.{u, v, w, d} X}
-    {E E' : RingedSite.DerivedModules.{u, v, w, d} X} {a : ℤ}
+    {E E' : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X} {a : ℤ}
     (hE : HasTorAmplitudeGE T E a) (e : E' ≅ E) :
     HasTorAmplitudeGE T E' a := fun F i hi =>
   (hE F i hi).of_iso
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).mapIso
       ((T.tensor.mapIso e).app
-        ((DerivedCategory.singleFunctor (RingedSite.Modules.{u, v, w} X) 0).obj F)))
+        ((DerivedCategory.singleFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) 0).obj F)))
 
 /-- For a K-flat complex `K`, the cohomology of `K ⊗^L_O F₀` is that of the total tensor
 complex `Tot(K ⊗_O F₀)`. -/
 private def homologyTensorIso (T : DerivedTensorProduct.{u, v, w, d} X)
-    (K F₀ : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (hKflat : IsKFlat X.O K) (i : ℤ) :
-    (DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i).obj
+    (K F₀ : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (hKflat : IsKFlat X.O K) (i : ℤ) :
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).obj
       ((T.tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj F₀)) ≅
     (((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K).obj F₀).homology i :=
-  (DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i).mapIso
+  (DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).mapIso
       (T.comparisonLeft K F₀ hKflat) ≪≫
-    (DerivedCategory.homologyFunctorFactors (RingedSite.Modules.{u, v, w} X) i).app _
+    (DerivedCategory.homologyFunctorFactors (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).app _
 
 /-- **Stacks 0F1M, the implication (2) `⇒` (1).** A K-flat complex which vanishes in every degree
 below `a` represents an object of Tor amplitude in `[a, ∞]`.
@@ -190,8 +190,8 @@ Flatness of the terms is not needed: K-flatness of the left factor already makes
 tensor product with `F[0]` the ordinary total tensor complex `Tot(K ⊗_O F[0])`, which is the
 termwise complex `p ↦ K^p ⊗_O F` and so vanishes wherever `K` does. -/
 theorem hasTorAmplitudeGE_of_kFlatRepresentative (T : DerivedTensorProduct.{u, v, w, d} X)
-    (E : RingedSite.DerivedModules.{u, v, w, d} X) (a : ℤ)
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, v, w, d} X) (a : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ)
     (hKflat : IsKFlat X.O K)
     (hzero : ∀ i : ℤ, i < a → IsZero (K.X i))
     (e : DerivedCategory.Q.obj K ≅ E) :
@@ -200,7 +200,7 @@ theorem hasTorAmplitudeGE_of_kFlatRepresentative (T : DerivedTensorProduct.{u, v
   exact ((CochainComplex.KFlatBifunctor.isZero_homology_mapBifunctor_single
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) K F i (hzero i hi)).of_iso
     (homologyTensorIso T K _ hKflat i)).of_iso
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, v, w} X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) i).mapIso
       ((T.tensor.mapIso e).app _).symm)
 
 /-- **A K-flat complex of Tor amplitude in `[a, ∞]` has exact termwise tensor products below
@@ -208,13 +208,13 @@ theorem hasTorAmplitudeGE_of_kFlatRepresentative (T : DerivedTensorProduct.{u, v
 `Tot(K ⊗_O F[0])`, because `K` is K-flat, and that total complex is the termwise complex
 `p ↦ K^p ⊗_O F`. -/
 theorem exactAt_rowComplex_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, v, w, d} X)
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (a i : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (a i : ℤ)
     (hKflat : IsKFlat X.O K)
     (hamp : HasTorAmplitudeGE T (DerivedCategory.Q.obj K) a)
-    (F : RingedSite.Modules.{u, v, w} X) (hi : i < a) :
+    (F : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) (hi : i < a) :
     (CochainComplex.KFlatBifunctor.rowComplex
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) K F).ExactAt i := by
-  let F₀ := (HomologicalComplex.single (RingedSite.Modules.{u, v, w} X)
+  let F₀ := (HomologicalComplex.single (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)
     (ComplexShape.up ℤ) 0).obj F
   let L := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj K).obj F₀
   refine HomologicalComplex.ExactAt.of_iso (K := L) ?_
@@ -223,8 +223,8 @@ theorem exactAt_rowComplex_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, v,
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   exact (hamp F i hi).of_iso (homologyTensorIso T K F₀ hKflat i).symm
 
-omit [HasDerivedCategory.{d} (RingedSite.Modules.{u, v, w} X)]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ),
+omit [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X)]
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) (ComplexShape.up ℤ)] in
 /-- **The flat-cokernel step of Stacks 08G0, on the hypothesis the argument actually uses.** Let
@@ -243,11 +243,11 @@ Only the two degrees `a - 1` and `a` are asked to be flat; nothing is assumed ab
 `K` in any other degree, and in particular not about `K^{a-2}`, which the exactness hypothesis
 mentions. -/
 theorem isFlat_cokernel_of_exactAt_rowComplex
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (a : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (a : ℤ)
     (hflatPrev :
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) (K.X (a - 1)))
     (hflatTop : AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) (K.X a))
-    (hexact : ∀ F : RingedSite.Modules.{u, v, w} X,
+    (hexact : ∀ F : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X,
       (CochainComplex.KFlatBifunctor.rowComplex
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} X.O) K F).ExactAt (a - 1)) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O)
@@ -264,7 +264,7 @@ theorem isFlat_cokernel_of_exactAt_rowComplex
     (Stacks.SheafOfModules.exact_sheafTensorObj_of_isFlat X.O hflatPrev).1
   let _ : PreservesFiniteLimits (T'.obj S.X₃) :=
     (Stacks.SheafOfModules.exact_sheafTensorObj_of_isFlat X.O hflatTop).1
-  have hS (M : RingedSite.Modules.{u, v, w} X) : (S.map (T'.flip.obj M)).Exact :=
+  have hS (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) : (S.map (T'.flip.obj M)).Exact :=
     (HomologicalComplex.exactAt_iff' _ (a - 2) (a - 1) a
       ((ComplexShape.up ℤ).prev_eq' (show a - 2 + 1 = a - 1 by omega))
       ((ComplexShape.up ℤ).next_eq' (show a - 1 + 1 = a by omega))).1 (hexact M)
@@ -272,11 +272,11 @@ theorem isFlat_cokernel_of_exactAt_rowComplex
     T' S hS
   have hcoker : PreservesFiniteColimits (T'.obj (cokernel S.g)) :=
     Stacks.SheafOfModules.preservesFiniteColimits_sheafTensorObj X.O (cokernel S.g)
-  let _ : ∀ {M N : RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
+  let _ : ∀ {M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
       PreservesColimit (parallelPair f 0) (T'.obj (cokernel S.g)) := fun _ =>
     (hcoker.preservesFiniteColimits WalkingParallelPair).preservesColimit
   let _ := Functor.preservesHomology_of_preservesMonos_and_cokernels (T'.obj (cokernel S.g))
-  let _ : ∀ {M N : RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
+  let _ : ∀ {M N : AlgebraicGeometry.RingedSite.Modules.{u, v, w} X} (f : M ⟶ N),
       PreservesLimit (parallelPair f 0) (T'.obj (cokernel S.g)) :=
     fun f => Functor.PreservesHomology.preservesKernel _ f
   exact Stacks.SheafOfModules.isFlat_of_exactFunctor_sheafTensorFlip X.O _
@@ -294,7 +294,7 @@ conclusion for a *bounded above* complex and a bounded interval; there boundedne
 to produce K-flatness out of Stacks 06YQ, which is assumed here instead, because the K-flat
 resolution of Stacks 06YS is not bounded above. -/
 theorem isFlat_cokernel_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, v, w, d} X)
-    (K : CochainComplex (RingedSite.Modules.{u, v, w} X) ℤ) (a : ℤ)
+    (K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, v, w} X) ℤ) (a : ℤ)
     (hKflat : IsKFlat X.O K)
     (hflat : ∀ i : ℤ,
       AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := X.O) (K.X i))
@@ -307,9 +307,9 @@ theorem isFlat_cokernel_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, v, w,
 end FreeUniverses
 
 /-- The terms of `τ_{≥ a}P` are flat when those of `P` and the cokernel of `d_P^{a-1}` are. -/
-private theorem isFlat_truncGE_X_of_isFlat_cokernel {X : RingedSite.{u, u, u}}
+private theorem isFlat_truncGE_X_of_isFlat_cokernel {X : AlgebraicGeometry.RingedSite.{u, u, u}}
     [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (P : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
+    (P : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ) (a : ℤ)
     (hflat : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (P.X i))
     (hcoker : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O)
       (cokernel (P.d (a - 1) a))) (i : ℤ) :
@@ -326,13 +326,13 @@ private theorem isFlat_truncGE_X_of_isFlat_cokernel {X : RingedSite.{u, u, u}}
 
 section SmallSite
 
-variable {X : RingedSite.{u, u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasDerivedCategory.{d} (RingedSite.Modules.{u, u, u} X)]
+  [HasDerivedCategory.{d} (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X)]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj M).Additive]
-  [∀ (K L : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ),
+  [∀ (K L : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ),
     HomologicalComplex.HasMapBifunctor K L
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O) (ComplexShape.up ℤ)]
 
@@ -340,11 +340,11 @@ variable {X : RingedSite.{u, u, u}}
 tensor product with the structure sheaf in degree zero is itself, by the unit law
 `Stacks.SheafOfModules.DerivedTensorProduct.unitIso`. -/
 theorem isZero_homology_of_hasTorAmplitudeGE (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a)
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a)
     (i : ℤ) (hi : i < a) :
-    IsZero ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, u, u} X) i).obj E) :=
+    IsZero ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) i).obj E) :=
   (hE (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i hi).of_iso
-    ((DerivedCategory.homologyFunctor (RingedSite.Modules.{u, u, u} X) i).mapIso
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) i).mapIso
       (T.unitIso E).symm)
 
 /-- **Stacks 0F1M, the implication (1) `⇒` (2).** An object of `D(O)` with Tor amplitude in
@@ -356,8 +356,8 @@ term that changes is the one in degree `a`, which becomes `Coker(d_K^{a-1})`, fl
 Tor-amplitude hypothesis. -/
 theorem exists_kFlatRepresentative_of_hasTorAmplitudeGE
     (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a) :
-    ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) (hE : HasTorAmplitudeGE T E a) :
+    ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
       IsKFlat X.O K ∧
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) ∧
       (∀ i : ℤ, i < a → IsZero (K.X i)) ∧
@@ -403,9 +403,9 @@ constructed derived tensor product,
 `Stacks.SheafOfModules.hasTorAmplitudeGE_iff_exists_kFlatRepresentative`. -/
 theorem hasTorAmplitudeGE_iff_exists_kFlatRepresentative
     (T : DerivedTensorProduct.{u, u, u, d} X)
-    (E : RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) :
+    (E : AlgebraicGeometry.RingedSite.DerivedModules.{u, u, u, d} X) (a : ℤ) :
     HasTorAmplitudeGE T E a ↔
-      ∃ K : CochainComplex (RingedSite.Modules.{u, u, u} X) ℤ,
+      ∃ K : CochainComplex (AlgebraicGeometry.RingedSite.Modules.{u, u, u} X) ℤ,
         IsKFlat X.O K ∧
         (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.O) (K.X i)) ∧
         (∀ i : ℤ, i < a → IsZero (K.X i)) ∧

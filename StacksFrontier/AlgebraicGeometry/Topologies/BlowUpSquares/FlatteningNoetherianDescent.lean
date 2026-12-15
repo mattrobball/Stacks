@@ -48,20 +48,22 @@ stage by the same lemma.
 * [Stacks Project, Tag 04AI](https://stacks.math.columbia.edu/tag/04AI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The cartesian square exhibiting a morphism to the limit as a base change moves to a later
 stage.** If `f` is the base change of the structure morphism of an object over the stage `i`, it
 is also the base change of the structure morphism of the inverse image of that object over any
 later stage `j`. -/
 public theorem exists_isPullback_pullback_snd_of_stage {I : Type u} [Category.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) {X : Scheme.{u}} (f : X ⟶ c.pt) {i j : I} (g : j ⟶ i)
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) {i j : I} (g : j ⟶ i)
     (X₀ : Over (D.obj i)) {w : X ⟶ X₀.left} (hw : IsPullback f w (c.π.app i) X₀.hom) :
     ∃ w' : X ⟶ pullback X₀.hom (D.map g),
       IsPullback f w' (c.π.app j) (pullback.snd X₀.hom (D.map g)) := by
@@ -77,20 +79,20 @@ change of a finitely presented `X₀` over the stage `i` and `f` is flat over th
 quasi-compact open `V₀` of that stage, then over some later stage `j` the base change of `X₀` is
 flat over the inverse image of `V₀`. -/
 public theorem exists_flat_morphismRestrict_pullback_snd_of_stage {I : Type u} [Category.{u} I]
-    [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) {i : I} (X₀ : Over (D.obj i)) {w : X ⟶ X₀.left}
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) {i : I} (X₀ : Over (D.obj i)) {w : X ⟶ X₀.left}
     (hsq : IsPullback f w (c.π.app i) X₀.hom) (hX₀ : FinitePresentation X₀.hom)
     (V₀ : (D.obj i).Opens) (hV₀ : IsCompact (V₀ : Set (D.obj i)))
-    (hflat : Flat (f ∣_ (c.π.app i ⁻¹ᵁ V₀))) :
-    ∃ (j : I) (g : j ⟶ i), Flat (pullback.snd X₀.hom (D.map g) ∣_ (D.map g ⁻¹ᵁ V₀)) := by
+    (hflat : AlgebraicGeometry.Flat (f ∣_ (c.π.app i ⁻¹ᵁ V₀))) :
+    ∃ (j : I) (g : j ⟶ i), AlgebraicGeometry.Flat (pullback.snd X₀.hom (D.map g) ∣_ (D.map g ⁻¹ᵁ V₀)) := by
   -- the data the flatness descent is applied to
-  have _ : LocallyOfFinitePresentation X₀.hom := hX₀.1
-  have _ : QuasiCompact X₀.hom := hX₀.2.1
-  have _ : QuasiSeparated X₀.hom := hX₀.2.2
-  have _ : CompactSpace X₀.left := QuasiCompact.compactSpace_of_compactSpace X₀.hom
-  have _ : QuasiSeparatedSpace X₀.left := quasiSeparatedSpace_of_quasiSeparated X₀.hom
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation X₀.hom := hX₀.1
+  have _ : AlgebraicGeometry.QuasiCompact X₀.hom := hX₀.2.1
+  have _ : AlgebraicGeometry.QuasiSeparated X₀.hom := hX₀.2.2
+  have _ : CompactSpace X₀.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X₀.hom
+  have _ : QuasiSeparatedSpace X₀.left := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated X₀.hom
   let U₀ : X₀.left.Opens := X₀.hom ⁻¹ᵁ V₀
   have hU₀c : IsCompact (U₀ : Set X₀.left) :=
     X₀.hom.isCompact_preimage hV₀
@@ -98,16 +100,16 @@ public theorem exists_flat_morphismRestrict_pullback_snd_of_stage {I : Type u} [
   have _ : CompactSpace W₀.left := isCompact_iff_compactSpace.mp hU₀c
   have _ : QuasiSeparatedSpace W₀.left :=
     QuasiSeparatedSpace.of_isOpenEmbedding U₀.isOpenEmbedding
-  have _ : LocallyOfFinitePresentation W₀.hom :=
-    inferInstanceAs (LocallyOfFinitePresentation (U₀.ι ≫ X₀.hom))
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation W₀.hom :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (U₀.ι ≫ X₀.hom))
   have _ : CompactSpace (Over.mk (𝟙 (D.obj i))).left :=
     inferInstanceAs (CompactSpace (D.obj i))
   have _ : QuasiSeparatedSpace (Over.mk (𝟙 (D.obj i))).left :=
     inferInstanceAs (QuasiSeparatedSpace (D.obj i))
   let t₀ : W₀ ⟶ Over.mk (𝟙 (D.obj i)) := Over.homMk W₀.hom
-  have _ : LocallyOfFinitePresentation t₀.left :=
-    inferInstanceAs (LocallyOfFinitePresentation (U₀.ι ≫ X₀.hom))
-  have _ : Flat ((Over.pullback (c.π.app i)).map t₀).left :=
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation t₀.left :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (U₀.ι ≫ X₀.hom))
+  have _ : AlgebraicGeometry.Flat ((Over.pullback (c.π.app i)).map t₀).left :=
     (flat_overPullback_terminal_iff (c.π.app i) W₀).mpr
       ((flat_morphismRestrict_iff_flat_pullback_snd_of_isPullback hsq V₀ rfl).mp hflat)
   -- the flatness descends, by Stacks 04AI
@@ -123,17 +125,17 @@ the limit which is flat over a quasi-compact open of the limit is the base chang
 finite presentation over some stage which is flat over a quasi-compact open of that stage pulling
 back to the given one. -/
 public theorem exists_stage_model_of_flat_over_open {I : Type u} [Category.{u} I]
-    [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) (hf : FinitePresentation f)
-    (V : c.pt.Opens) (hV : IsCompact (V : Set c.pt)) (hflat : Flat (f ∣_ V)) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (hf : FinitePresentation f)
+    (V : c.pt.Opens) (hV : IsCompact (V : Set c.pt)) (hflat : AlgebraicGeometry.Flat (f ∣_ V)) :
     ∃ (i : I) (X₀ : Over (D.obj i)) (V₀ : (D.obj i).Opens) (w : X ⟶ X₀.left),
       FinitePresentation X₀.hom ∧ IsCompact (V₀ : Set (D.obj i)) ∧
-        IsPullback f w (c.π.app i) X₀.hom ∧ c.π.app i ⁻¹ᵁ V₀ = V ∧ Flat (X₀.hom ∣_ V₀) := by
+        IsPullback f w (c.π.app i) X₀.hom ∧ c.π.app i ⁻¹ᵁ V₀ = V ∧ AlgebraicGeometry.Flat (X₀.hom ∣_ V₀) := by
   classical
   -- the open descends, by Stacks 01Z4
-  obtain ⟨i₁, V₁, hV₁c, hV₁⟩ := exists_preimage_eq D c hc V hV
+  obtain ⟨i₁, V₁, hV₁c, hV₁⟩ := AlgebraicGeometry.exists_preimage_eq D c hc V hV
   -- the morphism descends, by Stacks 01ZM
   obtain ⟨i₂, X₂, hX₂, ⟨e₂⟩⟩ :=
     LimitFPObjectDescent.exists_model_of_finitePresentation D c hc (Over.mk f) hf
@@ -154,7 +156,7 @@ public theorem exists_stage_model_of_flat_over_open {I : Type u} [Category.{u} I
     (D.map a).isCompact_preimage hV₁c
   have hV₃ : c.π.app i₃ ⁻¹ᵁ V₃ = V := by
     change c.π.app i₃ ⁻¹ᵁ (D.map a ⁻¹ᵁ V₁) = V
-    rw [← Scheme.Hom.comp_preimage, c.w a, hV₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w a, hV₁]
   obtain ⟨w₃, hX₃sq⟩ := exists_isPullback_pullback_snd_of_stage D c f b X₂ hX₂sq
   let X₃ : Over (D.obj i₃) := Over.mk (pullback.snd X₂.hom (D.map b))
   have hX₃ : FinitePresentation X₃.hom :=
@@ -166,28 +168,28 @@ public theorem exists_stage_model_of_flat_over_open {I : Type u} [Category.{u} I
   refine ⟨i₄, Over.mk (pullback.snd X₃.hom (D.map g)), D.map g ⁻¹ᵁ V₃, w₄,
     LimitFPObjectDescent.finitePresentation_overPullback (D.map g) X₃ hX₃,
     (D.map g).isCompact_preimage hV₃c, hX₄sq, ?_, hg⟩
-  rw [← Scheme.Hom.comp_preimage, c.w g, hV₃]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w g, hV₃]
 
 /-- **A finitely presented morphism to a quasi-compact quasi-separated scheme, flat over a
 quasi-compact open, descends to a Noetherian stage.** This is the reduction of Stacks 0EVC to its
 Noetherian case: the data is the base change of the same data over a Noetherian scheme. -/
-public theorem exists_noetherian_model_of_flat_over_open {X Y : Scheme.{u}} [CompactSpace Y]
+public theorem exists_noetherian_model_of_flat_over_open {X Y : AlgebraicGeometry.Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] (f : X ⟶ Y) (hf : FinitePresentation f) (V : Y.Opens)
-    (hV : IsCompact (V : Set Y)) (hflat : Flat (f ∣_ V)) :
-    ∃ (Y₀ X₀ : Scheme.{u}) (f₀ : X₀ ⟶ Y₀) (u : Y ⟶ Y₀) (w : X ⟶ X₀) (V₀ : Y₀.Opens),
-      IsNoetherian Y₀ ∧ FinitePresentation f₀ ∧ IsCompact (V₀ : Set Y₀) ∧
-        IsPullback f w u f₀ ∧ u ⁻¹ᵁ V₀ = V ∧ Flat (f₀ ∣_ V₀) := by
+    (hV : IsCompact (V : Set Y)) (hflat : AlgebraicGeometry.Flat (f ∣_ V)) :
+    ∃ (Y₀ X₀ : AlgebraicGeometry.Scheme.{u}) (f₀ : X₀ ⟶ Y₀) (u : Y ⟶ Y₀) (w : X ⟶ X₀) (V₀ : Y₀.Opens),
+      AlgebraicGeometry.IsNoetherian Y₀ ∧ FinitePresentation f₀ ∧ IsCompact (V₀ : Set Y₀) ∧
+        IsPullback f w u f₀ ∧ u ⁻¹ᵁ V₀ = V ∧ AlgebraicGeometry.Flat (f₀ ∣_ V₀) := by
   let Q := LimitFPObjectDescent.finiteTypeSchemeApproximation Y
   let _ : Preorder Q.indexType := Q.indexPreorder
   have _ : Nonempty Q.indexType := Q.indexNonempty
   have _ : IsDirected Q.indexType (· ≤ ·) := Q.indexDirected
   let D := Q.stages
   let c : Cone D := Cone.mk Y Q.projection
-  have _ : ∀ {i j : Q.indexTypeᵒᵖ} (v : i ⟶ j), IsAffineHom (D.map v) := Q.transition_affine
-  have _ : ∀ i : Q.indexTypeᵒᵖ, LocallyOfFiniteType (terminal.from (D.obj i)) :=
+  have _ : ∀ {i j : Q.indexTypeᵒᵖ} (v : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map v) := Q.transition_affine
+  have _ : ∀ i : Q.indexTypeᵒᵖ, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i)) :=
     Q.stage_locallyOfFiniteType
-  have _ : ∀ i : Q.indexTypeᵒᵖ, QuasiCompact (terminal.from (D.obj i)) := Q.stage_quasiCompact
-  have hnoeth (i : Q.indexTypeᵒᵖ) : IsNoetherian (D.obj i) :=
+  have _ : ∀ i : Q.indexTypeᵒᵖ, AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i)) := Q.stage_quasiCompact
+  have hnoeth (i : Q.indexTypeᵒᵖ) : AlgebraicGeometry.IsNoetherian (D.obj i) :=
     isNoetherian_of_locallyOfFiniteType_terminalFrom (D.obj i)
       (Q.stage_locallyOfFiniteType i) (Q.stage_quasiCompact i)
   have _ : ∀ i : Q.indexTypeᵒᵖ, CompactSpace (D.obj i) := fun i => (hnoeth i).toCompactSpace
@@ -199,3 +201,4 @@ public theorem exists_noetherian_model_of_flat_over_open {X Y : Scheme.{u}} [Com
 end AlgebraicGeometry
 
 end
+end Stacks

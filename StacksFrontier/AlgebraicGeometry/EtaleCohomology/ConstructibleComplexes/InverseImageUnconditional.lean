@@ -47,14 +47,14 @@ universe u w r
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
-  preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
-  preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
-  additive_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.additive_smallEtaleSheafPullback_moduleCat
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- **Stacks 095Y.** Let `Λ` be a Noetherian ring and `f : X ⟶ Y` a morphism of schemes. If
 `K ∈ D_c(Y_étale, Λ)`, that is the cohomology sheaves of `K` are constructible in every degree,
@@ -67,15 +67,15 @@ and inverse-image instances are supplied by the small étale site. -/
 @[stacks 095Y]
 public theorem isConstructible_mapDerivedCategory_smallEtaleSheafPullback {X Y : B.Scheme}
     (f : X ⟶ Y)
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B Y.obj Y.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B Y Λ K) :
     IsConstructible B X Λ
-      (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)).mapDerivedCategory.obj K) :=
-  have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).mapDerivedCategory.obj K) :=
+  have : ∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) w} Λ) := fun _ _ => inferInstance
   isConstructible_derivedPullback B Λ f K hK
 

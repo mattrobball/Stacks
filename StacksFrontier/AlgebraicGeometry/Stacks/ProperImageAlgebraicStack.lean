@@ -78,15 +78,17 @@ only for one representable by algebraic spaces, exactly as `IsProper` is.
 * [Stacks Project, Tag 0CQK](https://stacks.math.columbia.edu/tag/0CQK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A map is closed as soon as its precomposition with a continuous surjection is closed: the
 image of a closed set is the image of its preimage along the surjection. -/
@@ -121,7 +123,7 @@ theorem universallyClosed_of_surjective_comp
   set C := Stack.twoFibreProductSquareAlgebraicStacks B S hS A.snd f with hC
   have hCfst : Stack.IsSurjective B S hS C.fst :=
     Stack.isSurjective_of_isTwoFibreProduct B S hS _
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS A.snd f)) hf
   refine @isClosedMap_of_comp_of_surjective _ _ _
     (Stack.pointTopology B S hS C.pt.val) (Stack.pointTopology B S hS A.pt.val)
@@ -146,3 +148,4 @@ theorem isProper_of_surjective_universallyClosed_comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

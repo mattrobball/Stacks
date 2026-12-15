@@ -125,9 +125,10 @@ over the triple products — again through the same missing functoriality.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
@@ -145,10 +146,11 @@ public theorem homRestr_restrFun_map {V U : C} (f : V ⟶ U) (ψ : F ⟶ G) :
 end InternalHom
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Compatibility checked on fibre products -/
 
@@ -308,7 +310,7 @@ public abbrev AssociatedModuleGlueDescentDatum : Prop :=
       (∀ i, ∃ F : (objScheme B S hS (X i)).Modules, F.IsQuasicoherent ∧
         Nonempty ((associatedModule B (objScheme B S hS (X i))
           (contains_objScheme B S hS (X i))).obj F ≅ (objRestrict B S hS (X i)).obj G)) →
-    ∃ (𝒰 : PreZeroHypercover.{u + 1} S) (_ : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    ∃ (𝒰 : PreZeroHypercover.{u + 1} S) (_ : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
       (D : QuasicoherentDescentData 𝒰.f), D.IsEffective →
         ∃ (𝓕 : S.Modules) (_ : 𝓕.IsQuasicoherent)
           (e : ∀ i, (restrFun (commStructurePresheaf B S hS) (X i)).obj
@@ -329,8 +331,8 @@ The Stacks 03EM input is discharged by
 `AlgebraicGeometry.BigFppfOver.essImage_associatedModuleQcoh_of_forall_memberProd`, and the
 effectivity hypothesis `hEff` is applied to the family and the datum that `hD` produces. -/
 public theorem essImageAssociatedModuleQcohGlue_of_isEffective
-    (hEff : ∀ {T : Scheme.{u}} (𝒰 : PreZeroHypercover.{u + 1} T),
-      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T →
+    (hEff : ∀ {T : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u + 1} T),
+      𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T →
         ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective)
     (hD : AssociatedModuleGlueDescentDatum B S hS) :
     EssImageAssociatedModuleQcohGlue B S hS := by
@@ -347,8 +349,8 @@ The globalization of the gluing step is
 `AlgebraicGeometry.BigFppfOver.quasicoherentIsEssImageAssociatedModule_of_glue`, which is
 unconditional. -/
 public theorem quasicoherentIsEssImageAssociatedModule_of_isEffective
-    (hEff : ∀ {T : Scheme.{u}} (𝒰 : PreZeroHypercover.{u + 1} T),
-      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T →
+    (hEff : ∀ {T : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u + 1} T),
+      𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T →
         ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective)
     (hD : AssociatedModuleGlueDescentDatum B S hS) :
     QuasicoherentIsEssImageAssociatedModule B S hS :=
@@ -361,11 +363,11 @@ effectivity half of Stacks 023T and the descent datum at each base.  This is the
 consumes essential surjectivity: its hypothesis quantifies over every scheme of the site, not
 only over `S`. -/
 public theorem forall_quasicoherentIsEssImageAssociatedModule_of_isEffective
-    (hEff : ∀ {T : Scheme.{u}} (𝒰 : PreZeroHypercover.{u + 1} T),
-      𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T →
+    (hEff : ∀ {T : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{u + 1} T),
+      𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T →
         ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective)
-    (hD : ∀ (T : Scheme.{u}) (hT : B.Contains T), AssociatedModuleGlueDescentDatum B T hT) :
-    ∀ (T : Scheme.{u}) (hT : B.Contains T), QuasicoherentIsEssImageAssociatedModule B T hT :=
+    (hD : ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T), AssociatedModuleGlueDescentDatum B T hT) :
+    ∀ (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T), QuasicoherentIsEssImageAssociatedModule B T hT :=
   fun T hT => quasicoherentIsEssImageAssociatedModule_of_isEffective B T hT hEff (hD T hT)
 
 /-- **The residue is implied by the conclusion it is used for**, so assuming it is not a
@@ -383,7 +385,7 @@ public theorem associatedModuleGlueDescentDatum_of_quasicoherentIsEssImage
   refine ⟨PreZeroHypercover.singleton.{u + 1} (𝟙 S), ?_,
     (canonicalDescentFunctor _).obj ⟨𝓕, h𝓕⟩, fun _ => ?_⟩
   · rw [PreZeroHypercover.presieve₀_singleton]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage (𝟙 S)
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage (𝟙 S)
   · refine ⟨𝓕, h𝓕, fun i => (restrFun (commStructurePresheaf B S hS) (X i)).mapIso
       ((SheafOfModules.forget _).mapIso φ), fun i j => ?_⟩
     rfl
@@ -393,3 +395,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

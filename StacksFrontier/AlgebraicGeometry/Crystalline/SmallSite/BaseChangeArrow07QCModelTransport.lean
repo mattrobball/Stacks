@@ -55,6 +55,7 @@ placed in this file: its statements compare two Lean choices of the same mathema
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,9 +68,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open StacksDraft.DerivedModel.PlusTransport
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA zS zB zA
 
@@ -111,14 +112,14 @@ second models. -/
 def derivedChangeBaseBigGlobalSectionsTransTargetIso :
     (@Functor.rightDerivedFunctorPlus _ _ _ _ _ _ hB' hB (changeBaseBigModulePullback S S' f g h)
         _ _ ⋙ @derivedBigModuleGlobalSectionsFunctor S hB hA ⋙
-          @Functor.mapDerivedCategoryPlus _ _ _ hA _ _ _ hA'
+          @CategoryTheory.Functor.mapDerivedCategoryPlus _ _ _ hA _ _ _ hA'
             (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)) _ _ _) ⋙
         plusFunctor hA' kA' ≅
       plusFunctor hB' kB' ⋙
         (@Functor.rightDerivedFunctorPlus _ _ _ _ _ _ kB' kB
           (changeBaseBigModulePullback S S' f g h) _ _ ⋙
           @derivedBigModuleGlobalSectionsFunctor S kB kA ⋙
-            @Functor.mapDerivedCategoryPlus _ _ _ kA _ _ _ kA'
+            @CategoryTheory.Functor.mapDerivedCategoryPlus _ _ _ kA _ _ _ kA'
               (ModuleCat.restrictScalars.{u + 1} (baseChangeRingHom f)) _ _ _) :=
   transportComp (rightDerivedIso hB' kB' hB kB (changeBaseBigModulePullback S S' f g h))
     (transportComp (derivedBigModuleGlobalSectionsIso S hB hA kB kA)
@@ -202,7 +203,7 @@ theorem bijective_derivedChangeBaseBigGlobalSectionsTrans_iff (N : BigModuleShea
       (mapDerivedCategoryPlusIso hA kA hA' kA' res).hom.app
           ((@derivedBigModuleGlobalSectionsFunctor S hB hA).obj
               ((@Functor.rightDerivedFunctorPlus _ _ _ _ _ _ hB' hB U _ _).obj Y)) ≫
-      (@Functor.mapDerivedCategoryPlus _ _ _ kA _ _ _ kA' res _ _ _).map b'.hom =
+      (@CategoryTheory.Functor.mapDerivedCategoryPlus _ _ _ kA _ _ _ kA' res _ _ _).map b'.hom =
       a'.hom ≫ Trans₂.app ((@DerivedCategory.Plus.singleFunctor _ _ _ kB' 0).obj N) := by
     simp only [derivedChangeBaseBigGlobalSectionsTransTargetIso, NatTrans.comp_app,
       Functor.whiskerRight_app, Functor.whiskerLeft_app, transportComp_hom_app,
@@ -255,9 +256,9 @@ theorem isIso_baseChangeArrow07QC_iff_bijective (E : Crystalline.FCrystal T) :
     (derivedRestrictModuleGlobalSectionsULiftIso T.global E.crystal).symm
   let b₁ := DerivedCategory.Plus.ι.mapIso
     ((derivedBigModuleGlobalSectionsFunctor T.frobeniusTwistSituation).mapIso
-      ((changeBaseBigModulePullback T.frobeniusTwistSituation T.global T.specSigma
+      ((CategoryTheory.Functor.rightDerivedFunctorPlusObjSingleIso (changeBaseBigModulePullback T.frobeniusTwistSituation T.global T.specSigma
         T.twistProjection
-        T.twistToClosedFiber_comp_closedFiberMap_specSigma).rightDerivedFunctorPlusObjSingleIso
+        T.twistToClosedFiber_comp_closedFiberMap_specSigma))
         N'))
   let b₂ := DerivedCategory.Plus.ι.mapIso
     (derivedRestrictModuleGlobalSectionsULiftIso T.frobeniusTwistSituation
@@ -335,3 +336,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

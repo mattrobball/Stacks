@@ -54,26 +54,28 @@ stratum means the same thing for complexes as for their cohomology sheaves.
 * [Stacks Project, Tag 09C4](https://stacks.math.columbia.edu/tag/09C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u r w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The restriction `K ↦ K|_Z` of an object of `D(X_proét, Λ)` along a morphism of schemes
 `g : Z ⟶ X`: the inverse image of pro-étale sheaves of `Λ`-modules, which is exact, applied to
 complexes and read in `D(Z_proét, Λ)` through `AlgebraicGeometry.ProEtale.derivedModuleEquiv`. -/
-def derivedInverseImage {Z X : Scheme.{u}} (g : Z ⟶ X) (Λ : Type r) [CommRing Λ] :
+def derivedInverseImage {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X) (Λ : Type r) [CommRing Λ] :
     DerivedSheaves.{u, r, w} X Λ ⥤ DerivedSheaves.{u, r, w} Z Λ :=
   (derivedModuleEquiv.{u, r, w} X Λ).inverse ⋙
     (proetaleModuleInverseImage.{u, r, w} g Λ).mapDerivedCategory ⋙
       (derivedModuleEquiv.{u, r, w} Z Λ).functor
 
-variable (X : Scheme.{u}) (Λ : Type r) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type r) [CommRing Λ] (I : Ideal Λ)
 
 /-- **Stacks 09C4, part (2).** An object `K` of `D(X_proét, Λ)` is *adic constructible* if every
 affine open `U` of `X` admits a decomposition `U = ∐ U_i` into constructible locally closed
@@ -94,12 +96,12 @@ The decompositions attached to the `F_k` have a common refinement, which is refi
 one with connected strata, each an open subscheme of a stratum; restriction along an immersion
 into a stratum preserves local constancy of finite type. -/
 theorem exists_stratification_connectedSpace_isFiniteTypeLocallyConstant.{v}
-    {X : Scheme.{u}} [IsNoetherian X] {Λ : Type v} [CommRing Λ] [IsNoetherianRing Λ] {m : ℕ}
-    (F : Fin m → Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {Λ : Type v} [CommRing Λ] [IsNoetherianRing Λ] {m : ℕ}
+    (F : Fin m → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ))
     (hF : ∀ k, IsConstructibleModuleSheaf'.{u, v, w} X Λ (F k)) (U : X.affineOpens) :
     ∃ s : Scheme.ConstructibleStratification X U.val, (∀ j, ConnectedSpace (s.piece j)) ∧
       ∀ k j, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, max v w, v}
-        (Scheme.ProEt.topology (s.piece j)) Λ
+        (AlgebraicGeometry.Scheme.ProEt.topology (s.piece j)) Λ
         ((proetaleModuleInverseImage.{u, v, w} (s.inclusion j) Λ).obj (F k)) := by
   choose s hs using fun k => hF k U
   obtain ⟨r, hr⟩ := Scheme.ConstructibleStratification.exists_refines_forall s
@@ -124,20 +126,20 @@ sheaf of `K ⊗_Λ^L Λ/I` restricts to a locally constant sheaf of finite type.
 cohomology sheaves in degrees `a, …, b` can be nonzero; these finitely many sheaves are
 constructible, and the zero sheaves are trivially locally constant. -/
 theorem exists_stratification_connectedSpace_isFiniteTypeLocallyConstant_homology
-    {X : Scheme.{u}} [IsNoetherian X] {Λ : Type (max (u + 1) w)} [CommRing Λ]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {Λ : Type (max (u + 1) w)} [CommRing Λ]
     [IsNoetherianRing Λ] {I : Ideal Λ} {K : DerivedSheaves.{u, max (u + 1) w, w} X Λ}
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K) (U : X.affineOpens) :
     ∃ s : Scheme.ConstructibleStratification X U.val, (∀ j, ConnectedSpace (s.piece j)) ∧
       ∀ (i : ℤ) j, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1,
           max (u + 1) w, max (u + 1) w}
-        (Scheme.ProEt.topology (s.piece j)) (Λ ⧸ I)
+        (AlgebraicGeometry.Scheme.ProEt.topology (s.piece j)) (Λ ⧸ I)
         ((proetaleModuleInverseImage.{u, max (u + 1) w, w} (s.inclusion j) (Λ ⧸ I)).obj
           ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) := by
   obtain ⟨a, b, h⟩ := Stacks.ModuleSheaf.exists_hasTorAmplitude_of_locallyHasFiniteTorDimension
     Scheme.ProEt.isTerminal_mk_id (fun S hS => Scheme.ProEt.exists_finite_coversTop_le S hS)
     _ hK.2.2
   obtain ⟨hGE, hLE⟩ := h.isGE_isLE
-  let H : ℤ → Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I)) := fun i =>
+  let H : ℤ → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} (Λ ⧸ I)) := fun i =>
     (DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K)
   obtain ⟨s, hsc, hs⟩ := exists_stratification_connectedSpace_isFiniteTypeLocallyConstant.{u, w}
     (fun k : Fin (b - a + 1).toNat => H (a + k)) (fun k => hK.2.1 (a + k)) U
@@ -158,3 +160,4 @@ theorem exists_stratification_connectedSpace_isFiniteTypeLocallyConstant_homolog
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

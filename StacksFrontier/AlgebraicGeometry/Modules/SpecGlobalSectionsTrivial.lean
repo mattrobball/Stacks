@@ -51,6 +51,7 @@ counit `Γ(M)^~ ≅ M` and `tilde (R) = 𝒪` — is Mathlib's.
 * [Stacks Project, Tag 01I8](https://stacks.math.columbia.edu/tag/01I8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -58,15 +59,16 @@ open CategoryTheory Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of `𝒪_X`-modules is a linear equivalence on the global sections. -/
-def Scheme.Modules.gammaTopLinearEquivOfIso {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N) :
+def Scheme.Modules.gammaTopLinearEquivOfIso {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N) :
     Γ(M, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(N, ⊤) :=
   ((SheafOfModules.evaluation X.ringCatSheaf (op ⊤)).mapIso e).toLinearEquiv
 
 /-- A trivialisation of the global sections of an `𝒪_X`-module transports along an isomorphism
 of `𝒪_X`-modules. -/
-def Scheme.Modules.gammaTopTransport {X : Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
+def Scheme.Modules.gammaTopTransport {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (e : M ≅ N)
     (h : Γ(M, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(X, ⊤)) : Γ(N, ⊤) ≃ₗ[Γ(X, ⊤)] Γ(X, ⊤) :=
   (Scheme.Modules.gammaTopLinearEquivOfIso e).symm.trans h
 
@@ -74,37 +76,37 @@ def Scheme.Modules.gammaTopTransport {X : Scheme.{u}} {M N : X.Modules} (e : M �
 on the global sections is the `Γ(Spec R, 𝒪)`-action read along `AlgebraicGeometry.Scheme.ΓSpecIso`,
 so composing with that ring equivalence turns a `Γ(Spec R, 𝒪)`-linear equivalence into an
 `R`-linear one. -/
-def specGammaLinearEquiv {R : CommRingCat.{u}} (M : (Spec R).Modules)
-    (e : Γ(M, ⊤) ≃ₗ[Γ(Spec R, ⊤)] Γ(Spec R, ⊤)) :
-    (moduleSpecΓFunctor.obj M : Type u) ≃ₗ[R] R := by
-  letI : Module R (Γ(M, ⊤) : Type u) := (moduleSpecΓFunctor.obj M).isModule
+def specGammaLinearEquiv {R : CommRingCat.{u}} (M : (AlgebraicGeometry.Spec R).Modules)
+    (e : Γ(M, ⊤) ≃ₗ[Γ(AlgebraicGeometry.Spec R, ⊤)] Γ(AlgebraicGeometry.Spec R, ⊤)) :
+    (AlgebraicGeometry.moduleSpecΓFunctor.obj M : Type u) ≃ₗ[R] R := by
+  letI : Module R (Γ(M, ⊤) : Type u) := (AlgebraicGeometry.moduleSpecΓFunctor.obj M).isModule
   letI a : (Γ(M, ⊤) : Type u) ≃+ R :=
-    e.toAddEquiv.trans (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.toAddEquiv
+    e.toAddEquiv.trans (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv.toAddEquiv
   refine a.toLinearEquiv (fun c x => ?_)
-  change (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv (e (c • x)) =
-    c * (Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv (e x)
-  have hc : (c • x : (Γ(M, ⊤) : Type u)) = (Scheme.ΓSpecIso R).inv.hom c • x := rfl
+  change (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv (e (c • x)) =
+    c * (AlgebraicGeometry.Scheme.ΓSpecIso R).commRingCatIsoToRingEquiv (e x)
+  have hc : (c • x : (Γ(M, ⊤) : Type u)) = (AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom c • x := rfl
   rw [hc, LinearEquiv.map_smul, smul_eq_mul, map_mul]
   refine congrArg (fun z => z * _) ?_
-  change (Scheme.ΓSpecIso R).hom.hom ((Scheme.ΓSpecIso R).inv.hom c) = c
+  change (AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom c) = c
   simp
 
 /-- **A quasi-coherent `𝒪_{Spec R}`-module whose global sections are free of rank one is the
 structure sheaf.**  Quasi-coherence makes `Γ(M)^~ ⟶ M` an isomorphism, `tilde` carries the
 trivialisation of `Γ(M)` to an isomorphism of sheaves, and `tilde (R)` is the structure sheaf. -/
 theorem nonempty_iso_unit_of_isQuasicoherent_of_gammaSpec {R : CommRingCat.{u}}
-    (M : (Spec R).Modules) (hM : M.IsQuasicoherent)
-    (e : Γ(M, ⊤) ≃ₗ[Γ(Spec R, ⊤)] Γ(Spec R, ⊤)) :
-    Nonempty (M ≅ SheafOfModules.unit (Spec R).ringCatSheaf) := by
+    (M : (AlgebraicGeometry.Spec R).Modules) (hM : M.IsQuasicoherent)
+    (e : Γ(M, ⊤) ≃ₗ[Γ(AlgebraicGeometry.Spec R, ⊤)] Γ(AlgebraicGeometry.Spec R, ⊤)) :
+    Nonempty (M ≅ SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf) := by
   have : M.IsQuasicoherent := hM
-  exact ⟨(asIso (Scheme.Modules.fromTildeΓ M)).symm ≪≫
-    (tilde.functor R).mapIso (specGammaLinearEquiv M e).toModuleIso ≪≫ tildeSelf⟩
+  exact ⟨(asIso (AlgebraicGeometry.Scheme.Modules.fromTildeΓ M)).symm ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapIso (specGammaLinearEquiv M e).toModuleIso ≪≫ AlgebraicGeometry.tildeSelf⟩
 
 /-- **A quasi-coherent module on a scheme which is the spectrum of a ring, whose global sections
 are free of rank one, is the structure sheaf.**  The presentation of the scheme is taken as an
 equality, which is the shape a consumer holding the spectrum of a chosen ring has. -/
-theorem nonempty_iso_unit_of_isQuasicoherent_of_gammaTop {T : Scheme.{u}} {R : CommRingCat.{u}}
-    (hT : T = Spec R) (M : T.Modules) (hM : M.IsQuasicoherent)
+theorem nonempty_iso_unit_of_isQuasicoherent_of_gammaTop {T : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (hT : T = AlgebraicGeometry.Spec R) (M : T.Modules) (hM : M.IsQuasicoherent)
     (e : Γ(M, ⊤) ≃ₗ[Γ(T, ⊤)] Γ(T, ⊤)) :
     Nonempty (M ≅ SheafOfModules.unit T.ringCatSheaf) := by
   subst hT
@@ -113,3 +115,4 @@ theorem nonempty_iso_unit_of_isQuasicoherent_of_gammaTop {T : Scheme.{u}} {R : C
 end AlgebraicGeometry
 
 end
+end Stacks

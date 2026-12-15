@@ -46,20 +46,22 @@ morphism `T ×_U Z ⟶ V` of the site, which is
 * [Stacks Project, Tag 05XQ](https://stacks.math.columbia.edu/tag/05XQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism of the underlying schemes which lies over a morphism of the site comes from a
 morphism of the site.** The inclusion of a big fppf site is full and faithful, so a morphism
 `m₀` of underlying schemes is the image of a unique morphism of the underlying category; it is
 a morphism of the slice over `S` because it factors the structure morphism of `P` through that
 of `V`, which is what lying over `k` gives. -/
-theorem BigFppfOver.exists_map_of_toScheme_map_over (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem BigFppfOver.exists_map_of_toScheme_map_over (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) {P V Z : BigFppfOver B S hS} (k : V ⟶ Z) (q : P ⟶ Z)
     (m₀ : (BigFppfOver.toScheme B S hS).obj P ⟶ (BigFppfOver.toScheme B S hS).obj V)
     (hm₀ : m₀ ≫ (BigFppfOver.toScheme B S hS).map k = (BigFppfOver.toScheme B S hS).map q) :
@@ -87,15 +89,15 @@ fppf site of `S` and a morphism `r : T ⟶ U`, surjective and étale on underlyi
 together with a section of `W ⟶ h_Z` over `T ×_U Z`, that is a morphism `h_{T ×_U Z} ⟶ W`
 whose composite with `w` is the projection to `h_Z`. -/
 @[stacks 05XQ]
-theorem Space.exists_surjective_etale_sectionOverBase (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem Space.exists_surjective_etale_sectionOverBase (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (U Z : BigFppfOver B S hS) (ζ : Z ⟶ U)
-    (hζ : IsFinite ((BigFppfOver.toScheme B S hS).map ζ))
+    (hζ : AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map ζ))
     (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (w : W ⟶ yoneda.obj Z)
     (hW : IsAlgebraicSpace B S hS W) (hw_surjective : Space.IsSurjective B S hS w)
     (hw_etale : Space.IsEtale B S hS w) :
     ∃ (T : BigFppfOver B S hS) (r : T ⟶ U),
-      Surjective ((BigFppfOver.toScheme B S hS).map r) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map r) ∧
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map r) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map r) ∧
       ∃ σ : pullback (yoneda.map r) (yoneda.map ζ) ⟶ W,
         σ ≫ w = pullback.snd (yoneda.map r) (yoneda.map ζ) := by
   classical
@@ -109,13 +111,13 @@ theorem Space.exists_surjective_etale_sectionOverBase (B : BigFppfSite.{u}) (S :
   have hf : yoneda.map f = p ≫ w := yoneda.map_preimage (p ≫ w)
   let π : G.obj Z ⟶ G.obj U := G.map ζ
   let fₛ : G.obj V ⟶ G.obj Z := G.map f
-  have : IsFinite π := hζ
-  have hmap : ∀ Q : MorphismProperty Scheme.{u},
+  have : AlgebraicGeometry.IsFinite π := hζ
+  have hmap : ∀ Q : MorphismProperty AlgebraicGeometry.Scheme.{u},
       (MorphismProperty.inverseImage Q G).presheaf (p ≫ w) → Q (G.map f) := fun Q hg ↦
     hg.property (𝟙 (yoneda.obj Z)) (𝟙 (yoneda.obj V)) f
       (by simpa [hf] using (IsPullback.of_id_fst (f := yoneda.map f)))
-  have : Etale fₛ := hmap @Etale (hw_etale V p hp_etale)
-  have : Surjective fₛ := hmap @Surjective
+  have : AlgebraicGeometry.Etale fₛ := hmap @AlgebraicGeometry.Etale (hw_etale V p hp_etale)
+  have : AlgebraicGeometry.Surjective fₛ := hmap @AlgebraicGeometry.Surjective
     ((Space.presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj Z)
       (isAlgebraicSpace_yoneda B S hS Z) V (p ≫ w)).mpr hpw_surjective)
   obtain ⟨T₀, hT₀, τ, hτ_surjective, hτ_etale, t, ht⟩ :=
@@ -147,3 +149,4 @@ theorem Space.exists_surjective_etale_sectionOverBase (B : BigFppfSite.{u}) (S :
 end AlgebraicGeometry
 
 end
+end Stacks

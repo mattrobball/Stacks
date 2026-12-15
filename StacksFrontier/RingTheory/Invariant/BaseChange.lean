@@ -55,11 +55,13 @@ presentation of `A ⊗[R^G] R`, and the fixed subring of `MvPolynomial A R` is
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u v w
 
 namespace FixedPoints
+open scoped _root_.FixedPoints
 
 section Presentation
 
@@ -651,3 +653,4 @@ theorem canonicalMap_to_invariants_bijective_of_flat_and_isIntegral_isHomeomorph
     | add x y hx hy => simpa using congrArg₂ (fun x y => x + y) hx hy
 
 end FixedPoints
+end Stacks

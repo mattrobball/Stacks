@@ -60,15 +60,17 @@ arbitrary proof, fires.
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of the big étale topology localized at `S` contains a chosen étale covering
 family.** This is `AlgebraicGeometry.exists_etaleCovering_le_of_mem_etaleTopology` after
@@ -84,7 +86,7 @@ theorem BigFppfOver.exists_etaleCovering_le_of_mem_etaleTopology
         E.map (BigFppfOver.forget B S hS)⟩ ∧ E.presieve₀ ≤ R.arrows := by
   rw [GrothendieckTopology.mem_over_iff] at hR
   obtain ⟨E, hE, hle⟩ :=
-    _root_.AlgebraicGeometry.exists_etaleCovering_le_of_mem_etaleTopology B hR
+    AlgebraicGeometry.exists_etaleCovering_le_of_mem_etaleTopology B hR
   refine ⟨⟨E.I₀, fun i => Over.mk (E.f i ≫ U.hom), fun i => Over.homMk (E.f i) rfl⟩, ?_, ?_⟩
   · change etaleCovering B ⟨U.left, _⟩
     simpa [PreZeroHypercover.map] using hE
@@ -122,12 +124,12 @@ theorem exists_chosenCovering_le_of_mem_associatedTopology
     (τ : GrothendieckTopology B.Schemes) (C : Covering (BigFppfOver B S hS) → Prop)
     (hbase : ∀ ⦃U : BigFppfOver B S hS⦄ {R : Sieve U}, R ∈ τ.over (B.obj hS) U →
       ∃ E : PreZeroHypercover.{u + 1} U, C ⟨U, E⟩ ∧ E.presieve₀ ≤ R.arrows)
-    (hp : p.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     ⦃y : X⦄ (T : Sieve y) (hT : T ∈ associatedTopology B S hS p τ y) :
     ∃ E : PreZeroHypercover.{u + 1} y,
       C ⟨p.obj y, E.map p⟩ ∧ E.presieve₀ ≤ T.arrows := by
   have hfib : p.IsFibered := hp.isFibered
-  rw [associatedTopology, Functor.inheritedTopology_eq,
+  rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq,
     Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hT
   obtain ⟨R₁, ⟨-, himg⟩, hR₁le⟩ := hT
   rw [GrothendieckTopology.mem_toPrecoverage_iff] at himg
@@ -143,7 +145,7 @@ theorem exists_chosenCovering_le_of_mem_associatedTopology
   choose z r c hrmem hcomp using hfac
   -- lift the factor cartesianly and compose
   choose w u hu using fun i =>
-    Functor.IsFibered.exists_isStronglyCartesian p (Y := z i) (c i)
+    CategoryTheory.Functor.IsFibered.exists_isStronglyCartesian p (Y := z i) (c i)
   have hdom : ∀ i, p.obj (w i) = E₂.X i := fun i =>
     have := hu i; IsHomLift.domain_eq p (c i) (u i)
   have hmapu : ∀ i, p.map (u i) = eqToHom (hdom i) ≫ c i := fun i =>
@@ -164,7 +166,7 @@ theorem exists_chosenCovering_le_of_mem_associatedTopology
 image is a chosen étale covering family.** The étale instance of
 `AlgebraicGeometry.Stack.exists_chosenCovering_le_of_mem_associatedTopology`, its base-level input
 being `AlgebraicGeometry.BigFppfOver.exists_etaleCovering_le_of_mem_etaleTopology`. -/
-theorem exists_etaleCovering_le_of_mem_associatedTopology (hp : p.IsFiberedInGroupoids)
+theorem exists_etaleCovering_le_of_mem_associatedTopology (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     ⦃y : X⦄ (T : Sieve y) (hT : T ∈ associatedTopology B S hS p (etaleTopology B) y) :
     ∃ E : PreZeroHypercover.{u + 1} y,
       etaleCovering B ⟨(BigFppfOver.forget B S hS).obj (p.obj y),
@@ -179,3 +181,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

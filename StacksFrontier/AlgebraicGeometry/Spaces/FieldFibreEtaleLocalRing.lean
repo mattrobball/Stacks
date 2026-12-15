@@ -47,15 +47,17 @@ consumes.
 * [Stacks Project, Tag 04NG](https://stacks.math.columbia.edu/tag/04NG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A morphism into a space whose étale local ring at a geometric point is a field kills the
 maximal ideal of the target.**  For `q : V ⟶ Z` and a geometric point `v̄` of `V` at which the
@@ -162,3 +164,4 @@ theorem map_maximalIdeal_etaleLocalRingMap_fieldFibreSpace_eq_bot
 end AlgebraicGeometry.Space
 
 end
+end Stacks

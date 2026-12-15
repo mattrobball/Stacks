@@ -38,15 +38,17 @@ proves the two steps of the proof of Stacks 08JP, case (1), that happen on one o
 * [Stacks Project, Tag 0GM7](https://stacks.math.columbia.edu/tag/0GM7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory.Pretriangulated
 open Stacks.Cohomology.DerivedInternalHomPullback
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
   [HasDerivedCategory C] [HasDerivedCategory D]
@@ -85,6 +87,7 @@ theorem isLE_mapDerivedCategory_obj (K : DerivedCategory C) (n : ℤ) (hK : K.Is
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.SheafOfModules.DerivedMonoidal.derivedMonoidal
@@ -177,3 +180,4 @@ theorem isIso_homologyMap_homComparisonMonoidal_of_approximation
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

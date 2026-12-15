@@ -67,14 +67,14 @@ theorem exists_properPushforward_fundamentalCycle_eq_of_mem_clopenPoints (n : �
   let J : Type u := Σ x : ↥(Function.support (b.val : X → ℤ)), Fin (b.val x).toNat
   let Z : J → Scheme.{u} := fun j ↦ (integralComponentAt (j.1 : X)).subscheme
   let v : ∀ j, Z j ⟶ X := fun j ↦ (integralComponentAt (j.1 : X)).subschemeι
-  have hZint : ∀ j, IsIntegral (Z j) := fun j ↦ isIntegral_integralComponentAt (j.1 : X)
+  have hZint : ∀ j, AlgebraicGeometry.IsIntegral (Z j) := fun j ↦ isIntegral_integralComponentAt (j.1 : X)
   have hvgen : ∀ j, (v j).base (genericPoint (Z j)) = (j.1 : X) := fun j ↦
     genericPointOf_integralComponentAt (j.1 : X)
   have hlf : LocallyFinite fun j : J ↦ Set.range (v j) :=
     LocallyFinite.sigma_fin (locallyFinite_range_subschemeι_support C sX n b)
       (fun x ↦ (b.val x).toNat)
-  have hproper : IsProper (Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Z v hlf
-  set g := Sigma.desc v with hgdef
+  have hproper : IsProper (Limits.Sigma.desc v) := isProper_sigmaDesc_of_locallyFinite Z v hlf
+  set g := Limits.Sigma.desc v with hgdef
   have hlft : LocallyOfFiniteType (g ≫ sX) := inferInstance
   have hdimx : ∀ j : J,
       relativeDimension C.dimensionFunction sX (j.1 : X) = n := fun j ↦
@@ -310,7 +310,7 @@ theorem properFlatPullbackClass_cap {T : Scheme.{u}} (t : T ⟶ C.S) [LocallyOfF
 
 /-- `g_* ∘ (W ⟶ S)^*` vanishes on a test scheme `T` with `W ×_S T` empty. -/
 theorem properFlatPullbackClass_cap_eq_zero {T : Scheme.{u}} (t : T ⟶ C.S)
-    [LocallyOfFiniteType t] (hWT : IsEmpty ↥(pullback (g ≫ sX) t)) (k : ℤ)
+    [LocallyOfFiniteType t] (hWT : IsEmpty ↥(Limits.pullback (g ≫ sX) t)) (k : ℤ)
     (β : chowGroup C (t ≫ 𝟙 C.S) k) : (properFlatPullbackClass C sX g r hr).cap t k β = 0 := by
   rw [properFlatPullbackClass_cap]
   have := subsingleton_chowGroup_of_isEmpty C (pullback.fst (g ≫ sX) t ≫ (g ≫ sX))
@@ -325,7 +325,7 @@ end ProperFlat
 section PointValue
 
 variable {C : ChowSituation.{u}} (hC : IsDedekindChowBase C) {X W : Scheme.{u}} (sX : X ⟶ C.S)
-  [LocallyOfFiniteType sX] (h : W ⟶ pullback sX (clopenPoints C).ι)
+  [LocallyOfFiniteType sX] (h : W ⟶ Limits.pullback sX (clopenPoints C).ι)
   [IsProper (h ≫ pullback.fst sX (clopenPoints C).ι)]
   [LocallyOfFiniteType ((h ≫ pullback.fst sX (clopenPoints C).ι) ≫ sX)]
   [Flat ((h ≫ pullback.fst sX (clopenPoints C).ι) ≫ sX)] [IsProper h] (r : ℕ)
@@ -357,7 +357,7 @@ theorem properFlatPullbackClass_cap_fundamentalChowClass :
   have hw : 𝟙 W ≫ ((h ≫ pullback.fst sX (clopenPoints C).ι) ≫ sX) =
       (h ≫ pullback.snd sX (clopenPoints C).ι) ≫ (clopenPoints C).ι := by
     simp only [Category.id_comp, Category.assoc, pullback.condition]
-  let θ : W ⟶ pullback ((h ≫ pullback.fst sX (clopenPoints C).ι) ≫ sX) (clopenPoints C).ι :=
+  let θ : W ⟶ Limits.pullback ((h ≫ pullback.fst sX (clopenPoints C).ι) ≫ sX) (clopenPoints C).ι :=
     pullback.lift (𝟙 W) (h ≫ pullback.snd sX (clopenPoints C).ι) hw
   have hθ1 : θ ≫ pullback.fst _ _ = 𝟙 W := pullback.lift_fst _ _ _
   have hθ2 : θ ≫ pullback.snd _ _ = h ≫ pullback.snd sX (clopenPoints C).ι :=

@@ -90,7 +90,7 @@ theorem strictlyPerfectHomComparison_isIso_of_isInvertible (k : ℤ)
     (F : CochainComplex (StructureSheafModules Rc) ℤ) :
     IsIso (strictlyPerfectHomComparison Rc
       ((HomologicalComplex.single (StructureSheafModules Rc) (ComplexShape.up ℤ) k).obj L) F) :=
-  RingedSite.strictlyPerfectHomComparison_isIso_of_isInvertible
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso_of_isInvertible
     (ringedSite Rc) (derivedInternalHom Rc) k L F
 
 /-- **Stacks 08JH on a ringed space for a bounded source whose terms are only locally direct
@@ -101,9 +101,9 @@ Hom `RSheafHom(E, F)` is an isomorphism. -/
 theorem strictlyPerfectHomComparison_isIso_of_bounded_isLocallyFiniteFreeSummand
     (E F : CochainComplex (StructureSheafModules Rc) ℤ)
     (hbdd : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
-    (hterm : ∀ i, RingedSite.IsLocallyFiniteFreeSummand (ringedSite Rc) (E.X i)) :
+    (hterm : ∀ i, AlgebraicGeometry.RingedSite.IsLocallyFiniteFreeSummand (ringedSite Rc) (E.X i)) :
     IsIso (strictlyPerfectHomComparison Rc E F) :=
-  RingedSite.strictlyPerfectHomComparison_isIso_of_bounded_isLocallyFiniteFreeSummand
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso_of_bounded_isLocallyFiniteFreeSummand
     (ringedSite Rc) (derivedInternalHom Rc) E F hbdd hterm
 
 /-- **A bounded complex of invertible sheaves of modules on a ringed space is its own derived
@@ -118,7 +118,7 @@ theorem strictlyPerfectHomComparison_isIso_of_bounded_isInvertible
     (hbdd : {i : ℤ | ¬ IsZero (E.X i)}.Finite)
     (hterm : ∀ i, IsInvertible Rc.obj (structureSheaf Rc).property (E.X i)) :
     IsIso (strictlyPerfectHomComparison Rc E F) :=
-  RingedSite.strictlyPerfectHomComparison_isIso_of_bounded_isInvertible
+  AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso_of_bounded_isInvertible
     (ringedSite Rc) (derivedInternalHom Rc) E F hbdd hterm
 
 end Stacks.SheafOfModules

@@ -60,15 +60,17 @@ Stacks 0GBA (2), 0APV, 0AR0 and 0AQH).
 * [Stacks Project, Tag 0ARS](https://stacks.math.columbia.edu/tag/0ARS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -81,7 +83,7 @@ theorem isSeparatedULift_hom_of_isSeparatedMorphism {W Y : FppfSheaf B S hS} (g 
     (hg : IsSeparatedMorphism B S hS g) : Space.IsSeparatedULift.{u + 1} B S hS g.hom := by
   let L := sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))
   let R := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have h1 : R.relative uliftYoneda.{u + 1} (L.map (pullback.diagonal g)) :=
     (relative_fppfYoneda_iff_uliftYoneda B S hS R _).mp
@@ -136,9 +138,9 @@ theorem subsingleton_lift_of_isSeparated_pullback_snd {X' X : (BigFppfOver B S h
     (hsep : Space.IsSeparated B S hS (pullback.snd f q.special)) :
     Subsingleton q.Lift := by
   let jK := yoneda.map (Over.homMk
-    (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
+    (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K))) :
       B.obj q.field_mem ⟶ B.obj q.ring_mem) :
-    siteObject B S hS q.field_mem (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
+    siteObject B S hS q.field_mem (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base) ⟶
     siteObject B S hS q.ring_mem q.base)
   let q' : Space.ValuativeSquare (pullback.snd f q.special) :=
     { R := q.R, K := q.K, ring_mem := q.ring_mem, field_mem := q.field_mem, base := q.base
@@ -172,7 +174,7 @@ theorem isSeparated_of_isSeparatedMorphism_completionSheafMap
     {X' X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX' : IsAlgebraicSpace B S hS X') (hX : IsAlgebraicSpace B S hS X)
     (hN : Space.HasEtaleLocalProperty B S hS X
-      (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T))
     (f : X' ⟶ X) (hf : Space.IsLocallyOfFiniteType B S hS f)
     (T : Set (Space.points B S hS X)) (hT : IsClosed T)
     (hfU : IsIso (pullback.snd f (Space.openSubspaceOfPoints B S hS X Tᶜ).ι))
@@ -253,7 +255,7 @@ theorem isSeparated_iff_isSeparatedMorphism_and_isRigSurjective_diagonal_of_iso
   constructor
   · intro hf
     have hfrom : IsIso ((Space.openSubspaceOfPoints B S hS X Tᶜ).fromPreimage M.obj.hom) := by
-      rw [← (Subfunctor.isPullback_fromPreimage (Space.openSubspaceOfPoints B S hS X Tᶜ)
+      rw [← (CategoryTheory.Subfunctor.isPullback_fromPreimage (Space.openSubspaceOfPoints B S hS X Tᶜ)
         M.obj.hom).flip.isoPullback_hom_snd]
       infer_instance
     have : IsIso e.inv.left := ((Over.forget _).mapIso e).isIso_inv
@@ -268,7 +270,7 @@ theorem isSeparated_iff_isSeparatedMorphism_and_isRigSurjective_diagonal_of_iso
     exact key (Over.w e.inv).symm
   · rintro ⟨hsep, hΔ⟩
     have hN : Space.HasEtaleLocalProperty B S hS X
-        (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
+        (fun T : AlgebraicGeometry.Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) :=
       (Space.exists_atlas_iff_forall_etale B S hS X _ hX).mpr fun W q hq ↦
         hXN W q ((Space.isEtale_iff_presheaf_of_yoneda B S hS q).2 hq)
     have : IsIso e.hom.left := ((Over.forget _).mapIso e).isIso_hom
@@ -282,3 +284,4 @@ theorem isSeparated_iff_isSeparatedMorphism_and_isRigSurjective_diagonal_of_iso
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

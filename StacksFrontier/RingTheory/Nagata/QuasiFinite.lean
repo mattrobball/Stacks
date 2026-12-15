@@ -151,8 +151,8 @@ Quasi-finiteness in the sense of [Stacks, Tag 00PL] is the conjunction
 `[Algebra.FiniteType R S] [Algebra.QuasiFinite R S]`, Mathlib's `Algebra.QuasiFinite` omitting the
 finite type condition. No injectivity is required: the map `R → S` is arbitrary. -/
 @[stacks 032T]
-public theorem isNagataRing_of_quasiFinite {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
-    [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] (hR : IsNagataRing R) :
-    IsNagataRing S := Stacks.Nagata.QuasiFiniteAscent.solution hR
+public theorem _root_.Stacks.isNagataRing_of_quasiFinite {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.FiniteType R S] [Algebra.QuasiFinite R S] (hR : Stacks.IsNagataRing R) :
+    Stacks.IsNagataRing S := Stacks.Nagata.QuasiFiniteAscent.solution hR
 
 end

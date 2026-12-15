@@ -26,15 +26,17 @@ restrictions along the section `σ_T` are isomorphic, are isomorphic.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The restriction of an isomorphism of inverse images, on homomorphisms. -/
 theorem restrictPullbackHom_hom {V Z W : AlgebraicSpaces B S hS} {p : Z ⟶ W} {q : V ⟶ W}
@@ -56,8 +58,8 @@ theorem restrictPullbackHom_comp_hom {V Z W : AlgebraicSpaces B S hS} {p : Z ⟶
     (α : (modulePullback B S hS p).obj M ⟶ (modulePullback B S hS p).obj N)
     (β : (modulePullback B S hS p).obj N ⟶ (modulePullback B S hS p).obj P) :
     restrictPullbackHom a ha (α ≫ β) = restrictPullbackHom a ha α ≫ restrictPullbackHom a ha β := by
-  rw [restrictPullbackHom, restrictPullbackHom, restrictPullbackHom, Functor.conjHom,
-    Functor.conjHom, Functor.conjHom, Functor.map_comp]
+  rw [restrictPullbackHom, restrictPullbackHom, restrictPullbackHom, CategoryTheory.Functor.conjHom,
+    CategoryTheory.Functor.conjHom, CategoryTheory.Functor.conjHom, Functor.map_comp]
   simp only [Category.assoc, Iso.inv_hom_id_app_assoc]
 
 /-- Restriction of homomorphisms of inverse images carries identities to identities. -/
@@ -148,7 +150,7 @@ theorem nonempty_iso_of_isFpqcCovering (hstr : s.StructureSheafMapIso) {T : s.Sc
     {I : Type v} {U : I → s.SchemesOver} (g : ∀ i, U i ⟶ T)
     (hg : IsFpqcCovering B S hS fun i ↦ (spaceMap (g i)).hom)
     {M N : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property}
-    (hM : IsInvertibleModule (s.baseChange T) M) (hN : N.IsQuasicoherentOnSite)
+    (hM : IsInvertibleModule (s.baseChange T) M) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (β : (modulePullback B S hS (baseChangeSection σ hσ T)).obj M ≅
       (modulePullback B S hS (baseChangeSection σ hσ T)).obj N)
     (hloc : ∀ i, Nonempty ((modulePullback B S hS (baseChangeMap s.f (g i))).obj M ≅
@@ -194,10 +196,10 @@ theorem nonempty_iso_of_isFpqcCovering (hstr : s.StructureSheafMapIso) {T : s.Sc
       (a₂' := s.overlapSituation.overlapTestFst (g i) (g j) ≫ g i) hcond.symm hcond.symm hw
     exact restrictPullbackIso_fiberFst_eq (g i) (g j) (ψ i) (ψ j) _ _ _
       (IsNormalized.eq σ hσ (hstr _) (modulePullbackInvertible _ M hM) h₁ h₂)
-  have hqcM : ((modulePullback B S hS (𝟙 (s.baseChange T))).obj M).IsQuasicoherentOnSite :=
+  have hqcM : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (𝟙 (s.baseChange T))).obj M)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ M
       (isQuasicoherentOnSite_of_isInvertibleModule _ M hM)
-  have hqcN : ((modulePullback B S hS (𝟙 (s.baseChange T))).obj N).IsQuasicoherentOnSite :=
+  have hqcN : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (𝟙 (s.baseChange T))).obj N)) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ N hN
   have glue := fun {P Q : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange
       T).property} hP hQ α hα ↦
@@ -231,3 +233,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

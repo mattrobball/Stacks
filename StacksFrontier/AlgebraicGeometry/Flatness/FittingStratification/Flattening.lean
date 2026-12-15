@@ -67,59 +67,61 @@ from a goal that does not determine the universe parameter of
 * [Stacks Project, Tag 05P9](https://stacks.math.columbia.edu/tag/05P9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport the rank condition along a further pullback: this is the action of the rank `r`
 functor on a morphism of schemes over the base. -/
-private theorem rank_pullback_comp {S X Y : Scheme.{u}} (F : S.Modules) (r : ℕ) (q : Y ⟶ S)
+private theorem rank_pullback_comp {S X Y : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) (r : ℕ) (q : Y ⟶ S)
     (f : X ⟶ Y)
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback q).obj F) r) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback q).obj F) r) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback (f ≫ q)).obj F) r :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (f ≫ q)).obj F) r :=
   ((rankRFunctor S F r).map (Opposite.op (Over.homMk f (by simp) : Over.mk (f ≫ q) ⟶ Over.mk q))
     (ULift.up (PLift.up h))).down.down
 
 /-- **Stacks Project, Tag 05P9.** The flattening stratification of a module of finite type whose
 Fitting rank strata are defined: the disjoint union of those strata. -/
-public def flatnessStratification {S : Scheme.{u}} (F : S.Modules) [F.IsFiniteType]
-    [F.IsQuasicoherent] : Scheme.{u} :=
+public def flatnessStratification {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) [F.IsFiniteType]
+    [F.IsQuasicoherent] : AlgebraicGeometry.Scheme.{u} :=
   ∐ fun r : ℕ ↦ (fittingRankStratum F r).left
 
 /-- **Stacks Project, Tag 05P9.** The structural morphism from the flattening stratification to
 the base, assembled from the structural morphisms of the strata. -/
-public def flatnessStratificationHom {S : Scheme.{u}} (F : S.Modules) [F.IsFiniteType]
+public def flatnessStratificationHom {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) [F.IsFiniteType]
     [F.IsQuasicoherent] : flatnessStratification F ⟶ S :=
   Sigma.desc fun r ↦ (fittingRankStratum F r).hom
 
 section Auxiliary
 
-variable {S : Scheme.{u}} (F : S.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
+variable {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) [F.IsFiniteType] [F.IsQuasicoherent]
 
 /-- Every point of the flattening stratification lies on one of the strata. -/
-private theorem exists_eq_sigma_ι {ι : Type*} (X : ι → Scheme.{u}) [Small.{u} ι]
-    (x : (∐ X : Scheme)) : ∃ (i : ι) (y : X i), Sigma.ι X i y = x :=
-  (sigmaOpenCover X).exists_eq x
+private theorem exists_eq_sigma_ι {ι : Type*} (X : ι → AlgebraicGeometry.Scheme.{u}) [Small.{u} ι]
+    (x : (∐ X : AlgebraicGeometry.Scheme)) : ∃ (i : ι) (y : X i), Sigma.ι X i y = x :=
+  (AlgebraicGeometry.sigmaOpenCover X).exists_eq x
 
 /-- The module pulls back to a module of rank `r` on the `r`-th Fitting rank stratum: that
 stratum represents the rank `r` functor, and the identity of the stratum is the universal
 element. -/
 private theorem rankStratum_isFiniteLocallyFreeOfRank_aux (r : ℕ) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback (fittingRankStratum F r).hom).obj F) r :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback (fittingRankStratum F r).hom).obj F) r :=
   ((Classical.choice (rankRFunctor_representableBy_fittingRankStratum F r)).homEquiv
     (𝟙 (fittingRankStratum F r))).down.down
 
 /-- Two distinct Fitting rank strata do not meet: on their intersection the module would pull
 back to a finite locally free module of two different ranks. -/
 private theorem rankStrata_pullback_isEmpty {r s : ℕ} (hrs : r ≠ s) :
-    IsEmpty ↑(pullback (fittingRankStratum F r).hom (fittingRankStratum F s).hom) := by
+    IsEmpty ↑(Limits.pullback (fittingRankStratum F r).hom (fittingRankStratum F s).hom) := by
   have hr := rank_pullback_comp F r (fittingRankStratum F r).hom
     (pullback.fst (fittingRankStratum F r).hom (fittingRankStratum F s).hom)
     (rankStratum_isFiniteLocallyFreeOfRank_aux F r)
@@ -127,7 +129,7 @@ private theorem rankStrata_pullback_isEmpty {r s : ℕ} (hrs : r ≠ s) :
     (pullback.snd (fittingRankStratum F r).hom (fittingRankStratum F s).hom)
     (rankStratum_isFiniteLocallyFreeOfRank_aux F s)
   have hr' := SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-    ((Scheme.Modules.pullbackCongr (pullback.condition
+    ((AlgebraicGeometry.Scheme.Modules.pullbackCongr (pullback.condition
       (f := (fittingRankStratum F r).hom) (g := (fittingRankStratum F s).hom))).app F) hr
   exact ⟨fun x ↦ hrs (Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ hr' hs x)⟩
 
@@ -161,10 +163,10 @@ private theorem flatnessStratificationHom_injective_aux :
     simpa only [X, flatnessStratificationHom_ι_apply] using hxy
   have hrs : r = s := by
     by_contra hne
-    have hd := Scheme.isEmpty_pullback_iff.mp (rankStrata_pullback_isEmpty F hne)
+    have hd := AlgebraicGeometry.Scheme.isEmpty_pullback_iff.mp (rankStrata_pullback_isEmpty F hne)
     exact Set.disjoint_left.mp hd ⟨x, rfl⟩ ⟨y, heq.symm⟩
   subst s
-  have : IsImmersion (fittingRankStratum F r).hom := isImmersion_fittingRankStratum F r
+  have : AlgebraicGeometry.IsImmersion (fittingRankStratum F r).hom := isImmersion_fittingRankStratum F r
   exact congrArg (Sigma.ι X r) ((fittingRankStratum F r).hom.isEmbedding.injective heq)
 
 /-- The Fitting closed subschemes decrease with the index, also on underlying sets. -/
@@ -173,7 +175,7 @@ private theorem range_fittingClosedSubscheme_antitone {i j : ℕ} (hij : i ≤ j
       Set.range (fittingClosedSubscheme F (i : ℤ)).hom := by
   obtain ⟨f⟩ := fittingClosedSubscheme_antitone F hij
   rintro _ ⟨y, rfl⟩
-  exact ⟨f.left y, by simp [← Scheme.Hom.comp_apply, f.w]⟩
+  exact ⟨f.left y, by simp [← AlgebraicGeometry.Scheme.Hom.comp_apply, f.w]⟩
 
 /-- The Fitting generator opens increase with the index, because the Fitting closed subschemes
 they are complementary to decrease. -/
@@ -212,30 +214,30 @@ private theorem rankStratum_notMem_generatorOpen {n r : ℕ} (hnr : n < r)
 /-- Two morphisms into strata which agree over the base agree after the inclusions into the
 disjoint union: either the two strata coincide, and then the structural morphism of the stratum
 is a monomorphism, or they are disjoint, and then the source is empty. -/
-private theorem rankStratum_comp_ι_eq {Y : Scheme.{u}} (r s : ℕ)
+private theorem rankStratum_comp_ι_eq {Y : AlgebraicGeometry.Scheme.{u}} (r s : ℕ)
     (a : Y ⟶ (fittingRankStratum F r).left) (b : Y ⟶ (fittingRankStratum F s).left)
     (hab : a ≫ (fittingRankStratum F r).hom = b ≫ (fittingRankStratum F s).hom) :
     a ≫ Sigma.ι (fun i : ℕ ↦ (fittingRankStratum F i).left) r =
       b ≫ Sigma.ι (fun i : ℕ ↦ (fittingRankStratum F i).left) s := by
   by_cases hrs : r = s
   · subst s
-    have : IsImmersion (fittingRankStratum F r).hom := isImmersion_fittingRankStratum F r
+    have : AlgebraicGeometry.IsImmersion (fittingRankStratum F r).hom := isImmersion_fittingRankStratum F r
     rw [(cancel_mono (fittingRankStratum F r).hom).mp hab]
   · have : IsEmpty Y :=
       ⟨fun y ↦ (rankStrata_pullback_isEmpty F hrs).false (pullback.lift a b hab y)⟩
-    exact (isInitialOfIsEmpty (X := Y)).hom_ext _ _
+    exact (AlgebraicGeometry.isInitialOfIsEmpty (X := Y)).hom_ext _ _
 
 /-- A morphism to the flattening stratification which agrees over the base with a morphism to
 the `r`-th stratum factors through the `r`-th inclusion: the two agree on the open cover of the
 source pulled back from the coproduct cover. -/
-private theorem lift_eq_rankStratum_comp_ι {Y : Scheme.{u}} (r : ℕ)
+private theorem lift_eq_rankStratum_comp_ι {Y : AlgebraicGeometry.Scheme.{u}} (r : ℕ)
     (a : Y ⟶ (fittingRankStratum F r).left) (h : Y ⟶ flatnessStratification F)
     (hh : h ≫ flatnessStratificationHom F = a ≫ (fittingRankStratum F r).hom) :
     h = a ≫ Sigma.ι (fun i : ℕ ↦ (fittingRankStratum F i).left) r := by
   let C : (flatnessStratification F).OpenCover :=
-    sigmaOpenCover fun i : ℕ ↦ (fittingRankStratum F i).left
+    AlgebraicGeometry.sigmaOpenCover fun i : ℕ ↦ (fittingRankStratum F i).left
   let D : Y.OpenCover := C.pullback₁ h
-  refine Scheme.Cover.hom_ext D _ _ fun j ↦ ?_
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext D _ _ fun j ↦ ?_
   have hc : C.f j ≫ flatnessStratificationHom F = (fittingRankStratum F j).hom :=
     ι_comp_flatnessStratificationHom F j
   have hmap : C.pullbackHom h j ≫ C.f j = D.f j ≫ h := C.pullbackHom_map h j
@@ -249,14 +251,14 @@ private theorem lift_eq_rankStratum_comp_ι {Y : Scheme.{u}} (r : ℕ)
 /-- A base change which factors through the flattening stratification is flat: the open cover of
 the base pulled back from the coproduct cover trivializes the pullback stratum by stratum, so
 the pullback is locally free. -/
-private theorem isFlat_pullback_of_lift {T : Scheme.{u}} {g : T ⟶ S}
+private theorem isFlat_pullback_of_lift {T : AlgebraicGeometry.Scheme.{u}} {g : T ⟶ S}
     (h : T ⟶ flatnessStratification F) (hfac : h ≫ flatnessStratificationHom F = g) :
     SheafOfModules.IsFlat (C := TopologicalSpace.Opens T.toTopCat)
       (J := Opens.grothendieckTopology T.toTopCat) (O := T.sheaf)
-      ((Scheme.Modules.pullback g).obj F) := by
-  let G := (Scheme.Modules.pullback g).obj F
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) := by
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback g).obj F
   let C : (flatnessStratification F).OpenCover :=
-    sigmaOpenCover fun r : ℕ ↦ (fittingRankStratum F r).left
+    AlgebraicGeometry.sigmaOpenCover fun r : ℕ ↦ (fittingRankStratum F r).left
   let D : T.OpenCover := C.pullback₁ h
   have hfl : Scheme.Modules.IsFiniteLocallyFree G := by
     refine Stacks.Modules.isFiniteLocallyFree_of_openCover G D fun r ↦ ?_
@@ -268,10 +270,10 @@ private theorem isFlat_pullback_of_lift {T : Scheme.{u}} {g : T ⟶ S}
     have h1 := rank_pullback_comp F r (fittingRankStratum F r).hom (C.pullbackHom h r)
       (rankStratum_isFiniteLocallyFreeOfRank_aux F r)
     have h2 := SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      ((Scheme.Modules.pullbackCongr heq).app F).symm h1
+      ((AlgebraicGeometry.Scheme.Modules.pullbackCongr heq).app F).symm h1
     have h3 := SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-      (((Scheme.Modules.pullbackComp (D.f r) g).app F).symm ≪≫
-        ((Scheme.Modules.restrictFunctorIsoPullback (D.f r)).app G).symm) h2
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp (D.f r) g).app F).symm ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (D.f r)).app G).symm) h2
     exact (Scheme.Modules.isFiniteLocallyFree_iff _).2
       (SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} (hM := h3) _ r)
   have : _root_.SheafOfModules.IsLocallyFree.{u, u, u} G :=
@@ -286,7 +288,7 @@ variable [F.IsFinitePresentation]
 open of the base lies inside one Fitting generator open, which only finitely many strata
 meet. -/
 private theorem quasiCompact_flatnessStratificationHom :
-    QuasiCompact (flatnessStratificationHom F) := by
+    AlgebraicGeometry.QuasiCompact (flatnessStratificationHom F) := by
   classical
   refine ⟨fun U hU hK ↦ ?_⟩
   obtain ⟨n, hn⟩ := exists_generatorOpen_of_isCompact F hK
@@ -309,21 +311,21 @@ private theorem quasiCompact_flatnessStratificationHom :
       rwa [flatnessStratificationHom_ι_apply]
   rw [heq]
   refine Finset.isCompact_biUnion _ fun r _ ↦ ?_
-  have : QuasiCompact (fittingRankStratum F r).hom :=
+  have : AlgebraicGeometry.QuasiCompact (fittingRankStratum F r).hom :=
     (finitePresentation_fittingRankStratum F r).2.1
-  exact (QuasiCompact.isCompact_preimage U hU hK).image (Sigma.ι X r).continuous
+  exact (AlgebraicGeometry.QuasiCompact.isCompact_preimage U hU hK).image (Sigma.ι X r).continuous
 
 /-- A flat base change of a finitely presented module factors uniquely through the flattening
 stratification: the base is covered by the fibres of the fibre rank of the pullback, each of
 them maps to the stratum of that rank, and these local factorizations glue because the fibres
 are pairwise disjoint. -/
-private theorem existsUnique_lift_of_isFlat {T : Scheme.{u}} (g : T ⟶ S)
+private theorem existsUnique_lift_of_isFlat {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S)
     (hflat : SheafOfModules.IsFlat (C := TopologicalSpace.Opens T.toTopCat)
       (J := Opens.grothendieckTopology T.toTopCat) (O := T.sheaf)
-      ((Scheme.Modules.pullback g).obj F)) :
+      ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) :
     ∃! h : T ⟶ flatnessStratification F, h ≫ flatnessStratificationHom F = g := by
   classical
-  let G := (Scheme.Modules.pullback g).obj F
+  let G := (AlgebraicGeometry.Scheme.Modules.pullback g).obj F
   have hGfp : G.IsFinitePresentation :=
     @Stacks.SheafOfModules.modulePullback_isFinitePresentation _ _ g.toLRSHom.toShHom F
       ‹F.IsFinitePresentation›
@@ -338,16 +340,16 @@ private theorem existsUnique_lift_of_isFlat {T : Scheme.{u}} (g : T ⟶ S)
   let 𝒰 : T.OpenCover := T.openCoverOfIsOpenCover V hcover
   let klift : ∀ r : ℕ, Over.mk ((V r).ι ≫ g) ⟶ fittingRankStratum F r := fun r ↦ by
     have hfixed : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        ((Scheme.Modules.pullback ((V r).ι ≫ g)).obj F) r :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((V r).ι ≫ g)).obj F) r :=
       SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
-        ((Scheme.Modules.pullbackComp (V r).ι g).app F)
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp (V r).ι g).app F)
         (Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq G (V r) r
           fun _ hx ↦ hx)
     let a : (rankRFunctor S F r).obj (Opposite.op (Over.mk ((V r).ι ≫ g))) :=
       ULift.up (PLift.up hfixed)
     exact (Classical.choice
       (rankRFunctor_representableBy_fittingRankStratum F r)).homEquiv.symm a
-  let hloc : ∀ r : ℕ, (V r : Scheme) ⟶ flatnessStratification F := fun r ↦
+  let hloc : ∀ r : ℕ, (V r : AlgebraicGeometry.Scheme) ⟶ flatnessStratification F := fun r ↦
     (klift r).left ≫ Sigma.ι (fun j : ℕ ↦ (fittingRankStratum F j).left) r
   have hloc_fac (r : ℕ) : hloc r ≫ flatnessStratificationHom F = (V r).ι ≫ g := by
     change (klift r).left ≫ (Sigma.ι (fun j : ℕ ↦ (fittingRankStratum F j).left) r ≫
@@ -361,13 +363,13 @@ private theorem existsUnique_lift_of_isFlat {T : Scheme.{u}} (g : T ⟶ S)
       rw [show pullback.fst (𝒰.f i) (𝒰.f i) = pullback.snd (𝒰.f i) (𝒰.f i) from
         (cancel_mono (V i).ι).1 pullback.condition]
     · have hdisj : Disjoint (Set.range (V i).ι) (Set.range (V j).ι) := by
-        rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι, Set.disjoint_left]
+        rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Opens.range_ι, Set.disjoint_left]
         intro x hxi hxj
         change Scheme.Modules.fiberRank G x = i at hxi
         change Scheme.Modules.fiberRank G x = j at hxj
         exact hij (hxi.symm.trans hxj)
-      have : IsEmpty ↑(pullback (𝒰.f i) (𝒰.f j)) := Scheme.isEmpty_pullback_iff.mpr hdisj
-      exact (isInitialOfIsEmpty (X := pullback (𝒰.f i) (𝒰.f j))).hom_ext _ _
+      have : IsEmpty ↑(Limits.pullback (𝒰.f i) (𝒰.f j)) := AlgebraicGeometry.Scheme.isEmpty_pullback_iff.mpr hdisj
+      exact (AlgebraicGeometry.isInitialOfIsEmpty (X := Limits.pullback (𝒰.f i) (𝒰.f j))).hom_ext _ _
   have hloc_eq (h' : T ⟶ flatnessStratification F)
       (hh' : h' ≫ flatnessStratificationHom F = g) (r : ℕ) : (V r).ι ≫ h' = hloc r := by
     apply lift_eq_rankStratum_comp_ι F r (klift r).left ((V r).ι ≫ h')
@@ -383,14 +385,14 @@ end Auxiliary
 
 section Tagged
 
-variable {S : Scheme.{u}} (F : S.Modules) [F.IsFinitePresentation]
+variable {S : AlgebraicGeometry.Scheme.{u}} (F : S.Modules) [F.IsFinitePresentation]
 
 /-- **Stacks Project, Tag 05P9.** The module restricts to a finite locally free module of rank
 `r` on the `r`-th Fitting rank stratum. -/
 @[stacks 05P9 "rank on each stratum"]
 public theorem rankStratum_isFiniteLocallyFreeOfRank (r : ℕ) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Modules.pullback
+      ((AlgebraicGeometry.Scheme.Modules.pullback
         (@fittingRankStratum S F (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
           (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F) r).hom).obj F) r :=
   @rankStratum_isFiniteLocallyFreeOfRank_aux S F
@@ -401,10 +403,10 @@ public theorem rankStratum_isFiniteLocallyFreeOfRank (r : ℕ) :
 the morphism to the base factors, necessarily uniquely, through the flattening stratification —
 the disjoint union of the Fitting rank strata. -/
 @[stacks 05P9 "representability"]
-public theorem flat_iff_existsUnique_lift {T : Scheme.{u}} (g : T ⟶ S) :
+public theorem flat_iff_existsUnique_lift {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) :
     SheafOfModules.IsFlat (C := TopologicalSpace.Opens T.toTopCat)
         (J := Opens.grothendieckTopology T.toTopCat) (O := T.sheaf)
-        ((Scheme.Modules.pullback g).obj F) ↔
+        ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) ↔
       ∃! h : T ⟶ @flatnessStratification S F
           (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
           (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F),
@@ -429,18 +431,18 @@ public theorem flatnessStratification_finitePresentation :
     FinitePresentation (@flatnessStratificationHom S F
       (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
       (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F)) := by
-  have hlfp : LocallyOfFinitePresentation (@flatnessStratificationHom S F
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (@flatnessStratificationHom S F
       (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
       (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F)) := by
-    have : IsZariskiLocalAtSource @LocallyOfFinitePresentation :=
-      HasRingHomProperty.instIsZariskiLocalAtSource
-        (P := @LocallyOfFinitePresentation) (Q := RingHom.FinitePresentation)
-    exact IsZariskiLocalAtSource.sigmaDesc fun r ↦
+    have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFinitePresentation :=
+      AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource
+        (P := @AlgebraicGeometry.LocallyOfFinitePresentation) (Q := RingHom.FinitePresentation)
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.sigmaDesc fun r ↦
       (finitePresentation_fittingRankStratum F r).locallyOfFinitePresentation
-  have hqs : QuasiSeparated (@flatnessStratificationHom S F
+  have hqs : AlgebraicGeometry.QuasiSeparated (@flatnessStratificationHom S F
       (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
       (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F)) := by
-    have := isSeparated_of_injective _ (@flatnessStratificationHom_injective_aux S F
+    have := AlgebraicGeometry.isSeparated_of_injective _ (@flatnessStratificationHom_injective_aux S F
       (SheafOfModules.instIsFiniteTypeOfIsFinitePresentation F)
       (SheafOfModules.instIsQuasicoherentOfIsFinitePresentation F))
     infer_instance
@@ -458,3 +460,4 @@ end Tagged
 end AlgebraicGeometry
 
 end
+end Stacks

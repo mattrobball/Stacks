@@ -35,9 +35,10 @@ for all of them.
 * [Stacks Project, Tag 0DCZ](https://stacks.math.columbia.edu/tag/0DCZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open PrimeSpectrum
+open _root_.PrimeSpectrum
 
 universe u v
 
@@ -61,6 +62,7 @@ public theorem comap_quotientMap_comap_mk {B : Type u} {A : Type v} [CommRing B]
 end PrimeSpectrum
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {B : Type u} {A : Type v} [CommRing B] [CommRing A]
 
@@ -76,9 +78,9 @@ public theorem faithfullyFlat_quotientMap (f : B →+* A) (hff : f.FaithfullyFla
     refine Ideal.map_le_iff_le_comap.mpr ?_
     rw [← comap_asIdeal, hy, comap_asIdeal]
     exact Ideal.mk_ker.ge.trans (Ideal.ker_le_comap _)
-  obtain ⟨z, hz⟩ := mem_range_comap_quotientMk hJy
+  obtain ⟨z, hz⟩ := Stacks.PrimeSpectrum.mem_range_comap_quotientMk hJy
   exact ⟨z, comap_injective_of_surjective _ Ideal.Quotient.mk_surjective <| by
-    rw [comap_quotientMap_comap_mk, hz, hy]⟩
+    rw [Stacks.PrimeSpectrum.comap_quotientMap_comap_mk, hz, hy]⟩
 
 /-- For a flat ring map `f : B →+* A` and an ideal `J` of `B` contained in the Jacobson radical,
 `f` is faithfully flat if and only if the induced map `B ⧸ J → A ⧸ JA` is faithfully flat. -/
@@ -91,10 +93,10 @@ public theorem faithfullyFlat_iff_quotientMap (f : B →+* A) (hf : f.Flat) (J :
   refine ((faithfullyFlat_tfae00HQ f hf).out 3 1).mp fun x hx ↦ ?_
   have : x.asIdeal.IsMaximal := (isClosed_singleton_iff_isMaximal x).mp hx
   obtain ⟨w, hw⟩ :=
-    mem_range_comap_quotientMk (hJ.trans (Ring.jacobson_le_of_isMaximal x.asIdeal))
+    Stacks.PrimeSpectrum.mem_range_comap_quotientMk (hJ.trans (Ring.jacobson_le_of_isMaximal x.asIdeal))
   obtain ⟨z, hz⟩ := hsurj w
   exact ⟨comap (Ideal.Quotient.mk (J.map f)) z, by
-    rw [← comap_quotientMap_comap_mk, hz, hw]⟩
+    rw [← Stacks.PrimeSpectrum.comap_quotientMap_comap_mk, hz, hw]⟩
 
 end RingHom
 
@@ -138,3 +140,4 @@ public theorem faithfullyFlat_tfae_weakIdealOfDefinition {B : Type u} {A : Type 
 end TopologicalRing
 
 end
+end Stacks

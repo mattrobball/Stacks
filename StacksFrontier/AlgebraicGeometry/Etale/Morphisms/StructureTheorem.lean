@@ -32,9 +32,11 @@ localization.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- If `A → B` is an étale local homomorphism of Noetherian local rings, then `B` is isomorphic as
 an `A`-algebra to the localization of a standard étale `A`-algebra at a prime. -/
@@ -139,3 +141,4 @@ theorem exists_standardEtalePair_localization
     ⟨(eB'.restrictScalars A).trans (eLoc.restrictScalars A) |>.trans eStd.symm⟩⟩
 
 end Algebra
+end Stacks

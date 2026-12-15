@@ -45,13 +45,15 @@ when `k` is infinite its `k`-rational points are dense.
 * [Stacks Project, Tag 0CDW](https://stacks.math.columbia.edu/tag/0CDW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Base
 
@@ -60,8 +62,8 @@ variable (k : Type u) [CommRing k]
 /-- The structure morphism of the rank-two general linear scheme over `k`: `Spec` of the
 structure map of its coordinate ring. -/
 abbrev generalLinearTwoStructureMap :
-    generalLinearTwoScheme k ⟶ Spec (CommRingCat.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k (generalLinearTwoCoordinateRing k)))
+    generalLinearTwoScheme k ⟶ AlgebraicGeometry.Spec (CommRingCat.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (generalLinearTwoCoordinateRing k)))
 
 /-- The coordinate ring of `GL₂` is a smooth `k`-algebra. -/
 theorem smooth_generalLinearTwoCoordinateRing :
@@ -72,7 +74,7 @@ theorem smooth_generalLinearTwoCoordinateRing :
 /-- The structure morphism `GL₂ → Spec k` is smooth, for an arbitrary commutative ring `k`. -/
 @[sga "3 XX 5.1" "special case"]
 theorem smooth_generalLinearTwoStructureMap :
-    Smooth (generalLinearTwoStructureMap k) :=
+    AlgebraicGeometry.Smooth (generalLinearTwoStructureMap k) :=
   smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial k
     (generalLinearTwoDeterminant k) (generalLinearTwoCoordinateRing k)
 
@@ -101,7 +103,7 @@ theorem irreducibleSpace_generalLinearTwoScheme :
   inferInstanceAs (IrreducibleSpace (PrimeSpectrum (generalLinearTwoCoordinateRing k)))
 
 /-- Over a field `GL₂` is an integral scheme. -/
-theorem isIntegral_generalLinearTwoScheme : IsIntegral (generalLinearTwoScheme k) :=
+theorem isIntegral_generalLinearTwoScheme : AlgebraicGeometry.IsIntegral (generalLinearTwoScheme k) :=
   let := isDomain_generalLinearTwoCoordinateRing k
   inferInstance
 
@@ -115,7 +117,7 @@ theorem isVariety_generalLinearTwoStructureMap :
 
 /-- Over a field `GL₂` is geometrically integral over `k`. -/
 theorem geometricallyIntegral_generalLinearTwoStructureMap :
-    GeometricallyIntegral (generalLinearTwoStructureMap k) :=
+    AlgebraicGeometry.GeometricallyIntegral (generalLinearTwoStructureMap k) :=
   let := isDomain_generalLinearTwoCoordinateRing k
   let := smooth_generalLinearTwoCoordinateRing k
   geometricallyIntegral_Spec_map_algebraMap_of_rationalPoint k
@@ -125,7 +127,7 @@ theorem geometricallyIntegral_generalLinearTwoStructureMap :
 section of the structure morphism, are dense. -/
 theorem dense_rationalPoints_generalLinearTwoScheme [Infinite k] :
     Dense {x : generalLinearTwoScheme k |
-      ∃ s : Spec (CommRingCat.of k) ⟶ generalLinearTwoScheme k,
+      ∃ s : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ generalLinearTwoScheme k,
         s ≫ generalLinearTwoStructureMap k = 𝟙 _ ∧ x ∈ Set.range s.base} :=
   dense_rationalPoints_Spec_of_isLocalization_away_mvPolynomial k
     (Matrix.det_mvPolynomialX_ne_zero (Fin 2) k) (generalLinearTwoCoordinateRing k)
@@ -135,3 +137,4 @@ end Field
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -61,12 +61,14 @@ Let `X` be a ringed space. This file contains the following facts about complexe
 * [Stacks Project, Lemma 20.46.5 (08C7)](https://stacks.math.columbia.edu/tag/08C7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Topology
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace Topology
   StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -654,7 +656,7 @@ theorem isDirectSummandOfFiniteFree_nestedModulesEquivalence
   have h1 : Retract ((nestedModulesEquivalence U V).functor.obj
         (finiteFree ((X.restrict U.isOpenEmbedding).restrict V.isOpenEmbedding) n))
       (finiteFree (X.restrict (U.isOpenEmbedding.functor.obj V).isOpenEmbedding) n) :=
-    ((nestedModulesEquivalence U V).functor.retractMapBiproduct
+    ((CategoryTheory.Functor.retractMapBiproduct (nestedModulesEquivalence U V).functor)
         fun _ : Fin n ↦ structureModule
           ((X.restrict U.isOpenEmbedding).restrict V.isOpenEmbedding)).trans
       (Limits.biproduct.mapIso (fun _ : Fin n ↦ nestedStructureIso U V)).retract
@@ -724,3 +726,4 @@ theorem exists_strictlyPerfect_approximation_of_nested
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

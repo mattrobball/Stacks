@@ -23,9 +23,10 @@ The statements take as hypotheses the unit compatibility of
 * [Stacks Project, Tag 0ERW](https://stacks.math.columbia.edu/tag/0ERW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -34,6 +35,7 @@ attribute [local instance] HasBinaryBiproducts.of_hasBinaryProducts
 attribute [-instance] CategoryTheory.catToReflQuiver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
   AlgebraicGeometry.Space.CartesianChartFamily.site
@@ -41,7 +43,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSit
   AlgebraicGeometry.Space.CartesianChartFamily.siteToChart
   AlgebraicGeometry.BigFppfOver.siteMapOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : Modules.{u, u} B S hS X.obj X.property) {r : ℕ}
     (hr : RingedSite.IsFiniteLocallyFreeOfRank (smallEtaleRingedSite B S hS X.obj X.property) E r)
     {V : SmallEtale B S hS X.obj} (m : V ⟶ bundleBaseChart X)
@@ -149,7 +151,7 @@ morphism of schemes underlying `A ⟶ V`. -/
 theorem affinePartChartToChartBundle_comp :
     affinePartChartToChartBundle E hr m ≫
         @chartBundleToChart B S hS X (addUnit X.property E) (isQuasicoherentOnSite_addUnit hr) V =
-      _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
         (affinePartChartToChart E hr m).left :=
   rfl
 
@@ -160,7 +162,7 @@ abbrev affinePartChartTwist :
         (affinePartChartOverChart E hr m))).Modules :=
   haveI := @isQuasicoherent_chartBundleModule B S hS X (addUnit X.property E)
     (isQuasicoherentOnSite_addUnit hr) V
-  (Scheme.Modules.pullback (affinePartChartToChartBundle E hr m)).obj
+  (AlgebraicGeometry.Scheme.Modules.pullback (affinePartChartToChartBundle E hr m)).obj
     (Stacks.RelativeProj.tautologicalDatum (chartBundleModule (addUnit X.property E) V)).twist
 
 /-- The reading of `σ₀` on `V` followed by the pulled-back tautological quotient of
@@ -169,16 +171,16 @@ abbrev affinePartChartQuotientMap {M : Modules.{u, u} B S hS X.obj X.property} (
     addUnit X.property E) :
     haveI := @isQuasicoherent_chartBundleModule B S hS X (addUnit X.property E)
       (isQuasicoherentOnSite_addUnit hr) V
-    (Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (AlgebraicGeometry.Scheme.Modules.pullback
+      (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
         (affinePartChartToChart E hr m).left)).obj
         (schemeReading M (chartToSpace B S hS X V)) ⟶
-      (Scheme.Modules.pullback (affinePartChartToChartBundle E hr m)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback (affinePartChartToChartBundle E hr m)).obj
         (Stacks.RelativeProj.tautologicalDatum
             (chartBundleModule (addUnit X.property E) V)).twist :=
   haveI := @isQuasicoherent_chartBundleModule B S hS X (addUnit X.property E)
     (isQuasicoherentOnSite_addUnit hr) V
-  (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+  (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
       (affinePartChartToChart E hr m).left)).map
     (schemeReadingMap (chartToSpace B S hS X V) σ₀) ≫
     (Stacks.RelativeProj.tautologicalDatum
@@ -188,3 +190,4 @@ abbrev affinePartChartQuotientMap {M : Modules.{u, u} B S hS X.obj X.property} (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

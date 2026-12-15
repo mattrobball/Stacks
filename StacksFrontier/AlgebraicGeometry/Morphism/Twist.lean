@@ -309,7 +309,7 @@ which is stated for the restriction along the chart, traded for the inverse imag
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`. -/
 public def chartTwistIso (A : SheafGradedAlgebra S) (n : ℤ) (U : S.affineOpens) :
     (Scheme.Modules.pullback ((relativeProj A).chart U.val U.property)).obj (relativeTwist A n) ≅
-      twistingSheaf (A.grading U.val) n :=
+      ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n :=
   ((Scheme.Modules.restrictFunctorIsoPullback ((relativeProj A).chart U.val U.property)).app
       (relativeTwist A n)).symm ≪≫
     (GluedTwistAlgebra.twistDataOfGradedAlgebra A).chartData.chartIso U.val U.property n
@@ -362,7 +362,7 @@ public def chartSourceIso (n : ℤ) (U : S.affineOpens) :
       (Scheme.Modules.pullback (chartDomainIso ψ U).inv).obj
         ((Scheme.Modules.pullback
           (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))).obj
-            (twistingSheaf (A.grading U.val) n)) :=
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n)) :=
   (Scheme.Modules.pullbackComp (pieceIncl ψ U) (relativeMapHom ψ)).app (relativeTwist A n) ≪≫
     (Scheme.Modules.pullbackCongr (pieceIncl_comp_relativeMapHom ψ U)).app (relativeTwist A n) ≪≫
     ((Scheme.Modules.pullbackComp (chartDomainIso ψ U).inv
@@ -386,7 +386,7 @@ public def chartTargetIso (n : ℤ) (U : S.affineOpens) :
       (Scheme.Modules.pullback (chartDomainIso ψ U).inv).obj
         ((Scheme.Modules.pullback
           (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι).obj
-            (twistingSheaf (B.grading U.val) n)) :=
+            (ProjectiveSpectrum.Proj.twistingSheaf (B.grading U.val) n)) :=
   (Scheme.Modules.pullbackComp (pieceIncl ψ U) ψ.relativeMapDomain.ι).app (relativeTwist B n) ≪≫
     (Scheme.Modules.pullbackCongr (pieceIncl_comp_ι ψ U)).app (relativeTwist B n) ≪≫
     ((Scheme.Modules.pullbackComp (chartDomainIso ψ U).inv
@@ -528,7 +528,7 @@ public theorem transpose_restrictIso (a : X ⟶ Y) [IsOpenImmersion a] (M : Y.Mo
 given open, as soon as the restriction maps of its target to those opens are injective.** -/
 public theorem hom_ext_of_resLE_injective {M Q : X.Modules} {W₀ : X.Opens}
     (hinj : ∀ V : X.Opens, Function.Injective
-      (Q.val.resLE (inf_le_left : V ⊓ W₀ ≤ V)))
+      ((Stacks.PresheafOfModules.resLE Q.val (inf_le_left : V ⊓ W₀ ≤ V))))
     {φ φ' : M ⟶ Q}
     (h : ∀ V : X.Opens, V ≤ W₀ → ∀ s : M.val.obj (op V),
       φ.val.app (op V) s = φ'.val.app (op V) s) :
@@ -544,7 +544,7 @@ injective**: it is a restriction map of the module itself between two opens whic
 public theorem injective_pushforward_resLE (a : X ⟶ Y) (N : X.Modules) {V W : Y.Opens}
     (hWV : W ≤ V) (hpre : a ⁻¹ᵁ W = a ⁻¹ᵁ V) :
     Function.Injective
-      (((Scheme.Modules.pushforward a).obj N).val.resLE hWV) := by
+      ((Stacks.PresheafOfModules.resLE ((Scheme.Modules.pushforward a).obj N).val hWV)) := by
   have : IsIso (N.presheaf.map (homOfLE (a.preimage_mono hWV)).op) :=
     ChartTransRelativeProj.isIso_presheaf_map_of_eq N hpre _
   exact (ConcreteCategory.bijective_of_isIso
@@ -834,7 +834,7 @@ open `U` of the base of the absolute `n`-th twist on `Proj Γ(U, A)`. -/
 public def chartTheta (n : ℤ) (U : AffineOpen S) :
     relativeTwist A n ⟶
       (Scheme.Modules.pushforward ((relativeProj A).chart U.val U.property)).obj
-        (twistingSheaf (A.grading U.val) n) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n) :=
   PushforwardCocycle.transpose ((relativeProj A).chart U.val U.property) (relativeTwist A n)
     (chartTwistIso A n U).hom
 
@@ -848,7 +848,7 @@ public theorem chartTheta_eq (n : ℤ) (U : AffineOpen S) :
           ((GluedTwistAlgebra.twistDataOfGradedAlgebra A).chartData.chartIso U.val U.property
               n).hom :=
   transpose_restrictIso ((relativeProj A).chart U.val U.property) (relativeTwist A n)
-    (twistingSheaf (A.grading U.val) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U.val) n)
     ((GluedTwistAlgebra.twistDataOfGradedAlgebra A).chartData.chartIso U.val U.property n)
 
 /-- **Tag 01NR's chart identification on the sections over an open of the chart**: the chart
@@ -866,7 +866,7 @@ public theorem chartData_chartIso_hom_app (n : ℤ) (m : S.affineOpens)
       (op ((relativeProj A).chart (m.val : S.Opens) m.property ''ᵁ W))) :
     ((GluedTwistAlgebra.twistDataOfGradedAlgebra A).chartData.chartIso
           (m.val : S.Opens) m.property n).hom.val.app (op W) x
-      = (twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
+      = (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
           (eqToHom
               (((relativeProj A).chart (m.val : S.Opens) m.property).preimage_image_eq W).symm).op
           (GluedTwistAlgebra.chartSections A n
@@ -886,29 +886,29 @@ public theorem chartTheta_app (n : ℤ) (m : S.affineOpens)
     ((relativeProj A).chart (m.val : S.Opens) m.property).image_preimage_le V
   refine Eq.trans (congrArg (fun φ : relativeTwist A n ⟶
       (Scheme.Modules.pushforward ((relativeProj A).chart (m.val : S.Opens) m.property)).obj
-        (twistingSheaf (A.grading (m.val : S.Opens)) n) => φ.val.app (op V) s)
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n) => φ.val.app (op V) s)
     (chartTheta_eq A n m)) ?_
   refine Eq.trans (restrictUnit_comp_map_app ((relativeProj A).chart (m.val : S.Opens) m.property)
-    (relativeTwist A n) (twistingSheaf (A.grading (m.val : S.Opens)) n)
+    (relativeTwist A n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n)
     ((GluedTwistAlgebra.twistDataOfGradedAlgebra A).chartData.chartIso
       (m.val : S.Opens) m.property n) V s) ?_
   refine Eq.trans (chartData_chartIso_hom_app A n m
     ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V) (hWV.trans hV) _) ?_
   refine Eq.trans (congrArg (fun z =>
-    (twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
       (eqToHom (((relativeProj A).chart (m.val : S.Opens) m.property).preimage_image_eq
         ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V)).symm).op
       (GluedTwistAlgebra.chartSections A n (ProjTwistCocycle.isNestedCocycle A n) m
         (hWV.trans hV) z))
     (toGluedSection_map A n hWV s)) ?_
   refine Eq.trans (congrArg (fun z =>
-    (twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val.restrictₛₗ
       (eqToHom (((relativeProj A).chart (m.val : S.Opens) m.property).preimage_image_eq
         ((relativeProj A).chart (m.val : S.Opens) m.property ⁻¹ᵁ V)).symm).op z)
     (GluedTwistAlgebra.chartSections_resLE A n (ProjTwistCocycle.isNestedCocycle A n) m hV hWV
       (toGluedSection A n s))) ?_
   exact PresheafOfModules.map_map_eq_self
-    (twistingSheaf (A.grading (m.val : S.Opens)) n).val _ _
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (m.val : S.Opens)) n).val _ _
     (GluedTwistAlgebra.chartSections A n (ProjTwistCocycle.isNestedCocycle A n) m hV
       (toGluedSection A n s))
 
@@ -923,7 +923,7 @@ public theorem pushNested_eq_pushComparison (T U : S.Opens) (h : T ≤ U) (hT : 
     pushNested A T U h hT hU n =
       PushforwardCocycle.pushComparison (projInclusionMap A T U h hT hU)
         ((relativeProj A).chart U hU) ((relativeProj A).chart_transition T U h hT hU)
-        (twistingSheaf (A.grading U) n) (twistingSheaf (A.grading T) n)
+        (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading T) n)
         (ProjInclusionTwist.projInclusionTwistIso A T U h hT hU n) :=
   rfl
 
@@ -936,21 +936,21 @@ public theorem pushNested_eq (T U : S.Opens) (h : T ≤ U) (hT : IsAffineOpen T)
     pushNested A T U h hT hU n =
       (Scheme.Modules.pushforward ((relativeProj A).chart U hU)).map
           (PushforwardCocycle.transpose (projInclusionMap A T U h hT hU)
-            (twistingSheaf (A.grading U) n)
+            (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
             (ProjInclusionTwist.projInclusionTwistIso A T U h hT hU n).hom) ≫
         (Scheme.Modules.pushforwardCongr
             ((relativeProj A).chart_transition T U h hT hU)).hom.app
-          (twistingSheaf (A.grading T) n) := by
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading T) n) := by
   refine Eq.trans (pushNested_eq_pushComparison A T U h hT hU n) ?_
   refine Eq.trans (PushforwardCocycle.pushComparison_eq_transpose
     (projInclusionMap A T U h hT hU) ((relativeProj A).chart U hU)
-    ((relativeProj A).chart_transition T U h hT hU) (twistingSheaf (A.grading U) n)
-    (twistingSheaf (A.grading T) n)
+    ((relativeProj A).chart_transition T U h hT hU) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading T) n)
     (ProjInclusionTwist.projInclusionTwistIso A T U h hT hU n)) ?_
   exact CategoryTheory.whisker_eq _
     (pushforwardCompCongr_eq_pushforwardCongr (projInclusionMap A T U h hT hU)
       ((relativeProj A).chart U hU) ((relativeProj A).chart_transition T U h hT hU)
-      (twistingSheaf (A.grading T) n))
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading T) n))
 
 /-- `cmpNested_chartSections` at the `n`-th relative twist of Tag 01NR, whose glued pieces are
 Tag 01NO's glued twists for the nested cocycle of `Stacks.AlgebraicGeometry.ProjTwistCocycle`.
@@ -1010,7 +1010,7 @@ public theorem chartTheta_comp_pushNested (n : ℤ) (T U : S.affineOpens)
   refine hom_ext_of_resLE_injective
     (W₀ := GluedTwistAlgebra.cover A T)
     (fun V => injective_pushforward_resLE ((relativeProj A).chart (T.val : S.Opens) T.property)
-      (twistingSheaf (A.grading (T.val : S.Opens)) n) inf_le_left ?_) ?_
+      (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n) inf_le_left ?_) ?_
   · rw [Scheme.Hom.preimage_inf, chart_preimage_toBase_preimage A (T.val : S.Opens) T.property,
       inf_top_eq]
   · intro V hVT s
@@ -1056,8 +1056,8 @@ public theorem chartTwistIso_hom_eq (n : ℤ) (T U : S.affineOpens)
     ((relativeProj A).chart (U.val : S.Opens) U.property)
     ((relativeProj A).chart (T.val : S.Opens) T.property)
     ((relativeProj A).chart_transition (T.val : S.Opens) (U.val : S.Opens) h T.property U.property)
-    (relativeTwist A n) (twistingSheaf (A.grading (U.val : S.Opens)) n)
-    (twistingSheaf (A.grading (T.val : S.Opens)) n) (chartTwistIso A n U).hom
+    (relativeTwist A n) (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (U.val : S.Opens)) n)
+    (ProjectiveSpectrum.Proj.twistingSheaf (A.grading (T.val : S.Opens)) n) (chartTwistIso A n U).hom
     (ProjInclusionTwist.projInclusionTwistIso A (T.val : S.Opens) (U.val : S.Opens) h T.property
         U.property
       n).hom _ rfl).symm ?_
@@ -1429,13 +1429,13 @@ public def twistMapAt (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {W : Scheme.{u}}
     (q : W ⟶ (mapDomain 𝒜 ℬ φ).toScheme)
     {d : W ⟶ AlgebraicGeometry.Proj 𝒜} (hd : q ≫ mapHom 𝒜 ℬ φ = d)
     {i : W ⟶ AlgebraicGeometry.Proj ℬ} (hi : q ≫ (mapDomain 𝒜 ℬ φ).ι = i) :
-    (Scheme.Modules.pullback d).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.pullback i).obj (twistingSheaf ℬ n) :=
-  (Scheme.Modules.pullbackCongr hd).inv.app (twistingSheaf 𝒜 n) ≫
-    (Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+    (Scheme.Modules.pullback d).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.pullback i).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
+  (Scheme.Modules.pullbackCongr hd).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+    (Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
       (Scheme.Modules.pullback q).map (twistMap 𝒜 ℬ φ n) ≫
-        (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
-          (Scheme.Modules.pullbackCongr hi).hom.app (twistingSheaf ℬ n)
+        (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+          (Scheme.Modules.pullbackCongr hi).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
 
 /-- **Transport of Tag 01MY's comparison map along an equality of graded ring homomorphisms.**
 Two equal homomorphisms have the same comparison map, read at legs that are pinned by the same
@@ -1464,12 +1464,12 @@ public theorem twistMapAt_eq_comp (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {W : Scheme
     {d : W ⟶ AlgebraicGeometry.Proj 𝒜} (hd : q ≫ mapHom 𝒜 ℬ φ = d)
     {i : W ⟶ AlgebraicGeometry.Proj ℬ} (hi : q ≫ (mapDomain 𝒜 ℬ φ).ι = i) :
     twistMapAt 𝒜 ℬ φ n q hd hi =
-      (Scheme.Modules.pullbackCongr hd).inv.app (twistingSheaf 𝒜 n) ≫
-        ((Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+      (Scheme.Modules.pullbackCongr hd).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        ((Scheme.Modules.pullbackComp q (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
             (Scheme.Modules.pullback q).map (twistMap 𝒜 ℬ φ n) ≫
             (Scheme.Modules.pullbackComp q (mapDomain 𝒜 ℬ φ).ι).hom.app
-              (twistingSheaf ℬ n)) ≫
-          (Scheme.Modules.pullbackCongr hi).hom.app (twistingSheaf ℬ n) := by
+              (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) ≫
+          (Scheme.Modules.pullbackCongr hi).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) := by
   simp only [twistMapAt, Category.assoc]
 
 /-- **Stacks Tag 01MZ's third assertion, read at given legs.** Let `φ` and `χ` be composable
@@ -1498,9 +1498,9 @@ public theorem twistMapAt_comp (φ : 𝒜 →+*ᵍ ℬ) (χ : ℬ →+*ᵍ 𝒞)
     (ProjTwistCompTwistMap.image_preimage_mapHom_comp 𝒜 ℬ 𝒞 φ χ)
   rw [twistMapAt_eq_comp, key]
   simp only [twistMapAt, Category.assoc]
-  rw [pullbackCongr_inv_comp_hom_assoc hqd hpd (hqd.trans hpd.symm) (twistingSheaf 𝒜 n),
-    pullbackCongr_hom_comp_inv_assoc hpm hjm (hpm.trans hjm.symm) (twistingSheaf ℬ n),
-    pullbackCongr_inv_comp_hom' hqi hji (hqi.trans hji.symm) (twistingSheaf 𝒞 n)]
+  rw [pullbackCongr_inv_comp_hom_assoc hqd hpd (hqd.trans hpd.symm) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n),
+    pullbackCongr_hom_comp_inv_assoc hpm hjm (hpm.trans hjm.symm) (ProjectiveSpectrum.Proj.twistingSheaf ℬ n),
+    pullbackCongr_inv_comp_hom' hqi hji (hqi.trans hji.symm) (ProjectiveSpectrum.Proj.twistingSheaf 𝒞 n)]
 
 /-- **Tag 01MY's comparison map read at legs is pseudo-natural in the leg.** Precomposing the
 presenting morphism with a further morphism `w` of schemes gives the inverse image along `w` of
@@ -1519,11 +1519,11 @@ public theorem twistMapAt_comp_leg (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {W' W : Sc
     {i' : W' ⟶ AlgebraicGeometry.Proj ℬ} (hi' : (w ≫ q) ≫ (mapDomain 𝒜 ℬ φ).ι = i')
     (hwi : w ≫ i = i') :
     twistMapAt 𝒜 ℬ φ n (w ≫ q) hd' hi' =
-      (Scheme.Modules.pullbackCongr hwd).inv.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp w d).inv.app (twistingSheaf 𝒜 n) ≫
+      (Scheme.Modules.pullbackCongr hwd).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp w d).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback w).map (twistMapAt 𝒜 ℬ φ n q hd hi) ≫
-        (Scheme.Modules.pullbackComp w i).hom.app (twistingSheaf ℬ n) ≫
-        (Scheme.Modules.pullbackCongr hwi).hom.app (twistingSheaf ℬ n) :=
+        (Scheme.Modules.pullbackComp w i).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackCongr hwi).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) :=
   pullback_five_comp_leg w q (mapHom 𝒜 ℬ φ) (mapDomain 𝒜 ℬ φ).ι (twistMap 𝒜 ℬ φ n) hd hi hd' hwd
     hi' hwi
 
@@ -1547,35 +1547,35 @@ public theorem three_comp_leg_nested_proj (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {Xs
     (htsd : ts ≫ mapHom 𝒜 ℬ φ = pim)
     (htsi : ts ≫ (mapDomain 𝒜 ℬ φ).ι = 𝟙 (AlgebraicGeometry.Proj ℬ))
     {M : Xs.Modules}
-    (χ₁ : (Scheme.Modules.pullback aT).obj M ⟶ twistingSheaf ℬ n)
-    (χ₂ : (Scheme.Modules.pullback aU).obj M ⟶ twistingSheaf 𝒜 n)
-    (tw : (Scheme.Modules.pullback (mapHom 𝒜 ℬ φ)).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.pullback (mapDomain 𝒜 ℬ φ).ι).obj (twistingSheaf ℬ n))
+    (χ₁ : (Scheme.Modules.pullback aT).obj M ⟶ ProjectiveSpectrum.Proj.twistingSheaf ℬ n)
+    (χ₂ : (Scheme.Modules.pullback aU).obj M ⟶ ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n)
+    (tw : (Scheme.Modules.pullback (mapHom 𝒜 ℬ φ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.pullback (mapDomain 𝒜 ℬ φ).ι).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
     {Z' Z : Scheme.{u}} (k : Z' ⟶ Z) {d : Z ⟶ AlgebraicGeometry.Proj 𝒜} {c : Z ⟶ Xs}
     (hc : d ≫ aU = c) {d' : Z' ⟶ AlgebraicGeometry.Proj ℬ} {c' : Z' ⟶ Xs} (hc' : d' ≫ aT = c')
     (hkc : k ≫ c = c') (p : Z' ⟶ (mapDomain 𝒜 ℬ φ).toScheme) (hp : p = d' ≫ ts)
     (hpd : p ≫ mapHom 𝒜 ℬ φ = k ≫ d) (hpi : p ≫ (mapDomain 𝒜 ℬ φ).ι = d')
-    (twAt : (Scheme.Modules.pullback pim).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.pullback (𝟙 (AlgebraicGeometry.Proj ℬ))).obj (twistingSheaf ℬ n))
+    (twAt : (Scheme.Modules.pullback pim).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.pullback (𝟙 (AlgebraicGeometry.Proj ℬ))).obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
     (htwAt : twAt =
-      (Scheme.Modules.pullbackCongr htsd).inv.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp ts (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+      (Scheme.Modules.pullbackCongr htsd).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp ts (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback ts).map tw ≫
-        (Scheme.Modules.pullbackComp ts (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
-        (Scheme.Modules.pullbackCongr htsi).hom.app (twistingSheaf ℬ n))
-    (twAtP : (Scheme.Modules.pullback (k ≫ d)).obj (twistingSheaf 𝒜 n) ⟶
-      (Scheme.Modules.pullback d').obj (twistingSheaf ℬ n))
+        (Scheme.Modules.pullbackComp ts (mapDomain 𝒜 ℬ φ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackCongr htsi).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
+    (twAtP : (Scheme.Modules.pullback (k ≫ d)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ⟶
+      (Scheme.Modules.pullback d').obj (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
     (htwAtP : twAtP =
-      (Scheme.Modules.pullbackCongr hpd).inv.app (twistingSheaf 𝒜 n) ≫
-        (Scheme.Modules.pullbackComp p (mapHom 𝒜 ℬ φ)).inv.app (twistingSheaf 𝒜 n) ≫
+      (Scheme.Modules.pullbackCongr hpd).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
+        (Scheme.Modules.pullbackComp p (mapHom 𝒜 ℬ φ)).inv.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫
         (Scheme.Modules.pullback p).map tw ≫
-        (Scheme.Modules.pullbackComp p (mapDomain 𝒜 ℬ φ).ι).hom.app (twistingSheaf ℬ n) ≫
-        (Scheme.Modules.pullbackCongr hpi).hom.app (twistingSheaf ℬ n))
+        (Scheme.Modules.pullbackComp p (mapDomain 𝒜 ℬ φ).ι).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n) ≫
+        (Scheme.Modules.pullbackCongr hpi).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
     (hbase : ((Scheme.Modules.pullbackCongr ct).inv.app M ≫
           (Scheme.Modules.pullbackComp pim aU).inv.app M ≫
           (Scheme.Modules.pullback pim).map χ₂) ≫
         (twAt ≫ (Scheme.Modules.pullbackId
-          (AlgebraicGeometry.Proj ℬ)).hom.app (twistingSheaf ℬ n)) = χ₁) :
+          (AlgebraicGeometry.Proj ℬ)).hom.app (ProjectiveSpectrum.Proj.twistingSheaf ℬ n)) = χ₁) :
     (Scheme.Modules.pullbackCongr hc').inv.app M ≫
         (Scheme.Modules.pullbackComp d' aT).inv.app M ≫
         (Scheme.Modules.pullback d').map χ₁ =
@@ -1585,7 +1585,7 @@ public theorem three_comp_leg_nested_proj (φ : 𝒜 →+*ᵍ ℬ) (n : ℤ) {Xs
           ((Scheme.Modules.pullbackCongr hc).inv.app M ≫
             (Scheme.Modules.pullbackComp d aU).inv.app M ≫
             (Scheme.Modules.pullback d).map χ₂) ≫
-        (Scheme.Modules.pullbackComp k d).hom.app (twistingSheaf 𝒜 n) ≫ twAtP :=
+        (Scheme.Modules.pullbackComp k d).hom.app (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n) ≫ twAtP :=
   three_comp_leg_nested aT aU pim ct (mapHom 𝒜 ℬ φ) (mapDomain 𝒜 ℬ φ).ι ts htsd htsi χ₁ χ₂ tw
     k hc hc' hkc p hp hpd hpi twAt htwAt twAtP htwAtP hbase
 

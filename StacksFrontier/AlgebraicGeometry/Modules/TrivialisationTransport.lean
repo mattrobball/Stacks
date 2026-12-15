@@ -45,14 +45,16 @@ read in one direction only.
 * [Stacks Project, Tag 0B8J](https://stacks.math.columbia.edu/tag/0B8J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits TopologicalSpace
-open AlgebraicGeometry.Scheme.Modules
+open _root_.CategoryTheory Limits _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.Modules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A trivialisation of the restriction along `U.ι` is a trivialisation of
 `SheafOfModules.over`.** This is the converse of
@@ -63,12 +65,12 @@ its functor to the two sides of the conclusion and comparing them with
 `AlgebraicGeometry.Scheme.Modules.overFunctorEquiv` and
 `Stacks.AlgebraicGeometry.IrreducibleDevissage.freeOverEquivIso` gives exactly the given
 isomorphism, and `CategoryTheory.Functor.preimageIso` takes it back. -/
-public def overIsoOfRestrictIso {Z : Scheme.{u}} (U : Z.Opens) (I : Type u) (G : Z.Modules)
-    (eG : (Scheme.Modules.restrictFunctor U.ι).obj G ≅
-      SheafOfModules.free.{u} (R := (U : Scheme).ringCatSheaf) I) :
+public def overIsoOfRestrictIso {Z : AlgebraicGeometry.Scheme.{u}} (U : Z.Opens) (I : Type u) (G : Z.Modules)
+    (eG : (restrictFunctor U.ι).obj G ≅
+      SheafOfModules.free.{u} (R := (U : AlgebraicGeometry.Scheme).ringCatSheaf) I) :
     G.over U ≅ SheafOfModules.free.{u} (R := Z.ringCatSheaf.over U) I :=
-  (Scheme.Modules.overEquiv U).functor.preimageIso
-    ((Scheme.Modules.overFunctorEquiv U).app G ≪≫ eG ≪≫
+  (overEquiv U).functor.preimageIso
+    ((overFunctorEquiv U).app G ≪≫ eG ≪≫
       Stacks.AlgebraicGeometry.IrreducibleDevissage.freeOverEquivIso Z U I)
 
 /-- **A trivialisation of the restriction of a pullback, transported to the image.** Let
@@ -80,23 +82,24 @@ is restricting first along `V.ι ≫ j` — which is `j^* G` restricted to `V`, 
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback` — and then along an isomorphism,
 which carries the free module to the free module on the same index. -/
 public theorem nonempty_over_image_iso_free_of_pullback_restrict_iso_free
-    {Y Z : Scheme.{u}} (j : Y ⟶ Z) [IsOpenImmersion j] (G : Z.Modules) (V : Y.Opens) (I : Type u)
-    (e : ((Scheme.Modules.pullback j).obj G).restrict V.ι ≅
-      SheafOfModules.free.{u} (R := (V : Scheme).ringCatSheaf) I) :
+    {Y Z : AlgebraicGeometry.Scheme.{u}} (j : Y ⟶ Z) [AlgebraicGeometry.IsOpenImmersion j] (G : Z.Modules) (V : Y.Opens) (I : Type u)
+    (e : ((AlgebraicGeometry.Scheme.Modules.pullback j).obj G).restrict V.ι ≅
+      SheafOfModules.free.{u} (R := (V : AlgebraicGeometry.Scheme).ringCatSheaf) I) :
     Nonempty (G.over (j ''ᵁ V) ≅
       SheafOfModules.free.{u} (R := Z.ringCatSheaf.over (j ''ᵁ V)) I) := by
   set ψ : (j ''ᵁ V).toScheme ⟶ V.toScheme := (j.isoImage V).inv with hψ
-  have : IsOpenImmersion ψ := by rw [hψ]; infer_instance
-  have hfac : (j ''ᵁ V).ι = ψ ≫ V.ι ≫ j := (Scheme.Hom.isoImage_inv_ι j V).symm
+  have : AlgebraicGeometry.IsOpenImmersion ψ := by rw [hψ]; infer_instance
+  have hfac : (j ''ᵁ V).ι = ψ ≫ V.ι ≫ j := (AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι j V).symm
   refine ⟨overIsoOfRestrictIso (j ''ᵁ V) I G ?_⟩
-  exact (Scheme.Modules.restrictFunctorCongr hfac).app G ≪≫
-    (Scheme.Modules.restrictFunctorComp ψ (V.ι ≫ j)).app G ≪≫
-    (Scheme.Modules.restrictFunctor ψ).mapIso
-      ((Scheme.Modules.restrictFunctorComp V.ι j).app G ≪≫
-        (Scheme.Modules.restrictFunctor V.ι).mapIso
-          ((Scheme.Modules.restrictFunctorIsoPullback j).app G) ≪≫ e) ≪≫
+  exact (restrictFunctorCongr hfac).app G ≪≫
+    (restrictFunctorComp ψ (V.ι ≫ j)).app G ≪≫
+    (restrictFunctor ψ).mapIso
+      ((restrictFunctorComp V.ι j).app G ≪≫
+        (restrictFunctor V.ι).mapIso
+          ((restrictFunctorIsoPullback j).app G) ≪≫ e) ≪≫
     restrictFunctor_obj_free_iso ψ I
 
 end AlgebraicGeometry
 
 end
+end Stacks

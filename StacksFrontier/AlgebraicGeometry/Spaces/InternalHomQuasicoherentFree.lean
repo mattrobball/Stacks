@@ -125,37 +125,37 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F}
 
 /-- **The internal Hom out of one copy of the structure sheaf of an algebraic space is
 quasi-coherent as soon as the module itself is.** -/
-theorem isQuasicoherentOnSite_smallEtaleInternalHom_unit
-    (N : Modules.{u, max (u + 1) m} B S hS F hF) (hN : N.IsQuasicoherentOnSite) :
-    (smallEtaleInternalHom B S hS F hF
-      (smallEtaleUliftUnit.{u, m} B S hS F hF) N).IsQuasicoherentOnSite :=
-  (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).prop_of_iso
-      (smallEtaleUnitCoevalIso N) hN
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_unit
+    (N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF
+      (Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF) N)) :=
+  (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).prop_of_iso
+      (Stacks.AlgebraicGeometry.Space.smallEtaleUnitCoevalIso N) hN
 
 /-- **The base case of Stacks 03M1(6) for quasi-coherence.** Let `P` be a *finite* coproduct of
 copies of the structure sheaf of an algebraic space `F` — in this module universe, of
 `AlgebraicGeometry.Space.smallEtaleUliftUnit` — and let `N` be a quasi-coherent `𝒪_F`-module. Then
 `𝓗om_{𝒪_F}(P, N)` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_smallEtaleInternalHom_free {n : ℕ}
-    {P N : Modules.{u, max (u + 1) m} B S hS F hF}
-    (ι : ∀ _ : Fin n, smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
-    (hP : IsColimit (Cofan.mk P ι)) (hN : N.IsQuasicoherentOnSite) :
-    (smallEtaleInternalHom B S hS F hF P N).IsQuasicoherentOnSite :=
-  (_root_.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_free {n : ℕ}
+    {P N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF}
+    (ι : ∀ _ : Fin n, Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
+    (hP : IsColimit (Cofan.mk P ι)) (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N)) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF P N)) :=
+  (Stacks.SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, max (u + 1) m}
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS F hF).O))).prop_of_isLimit_fan
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O))).prop_of_isLimit_fan
       (Stacks.SheafOfModules.isLimitFanOfBijectiveApp
-        (G := fun _ : Fin n => smallEtaleInternalHom B S hS F hF
-          (smallEtaleUliftUnit.{u, m} B S hS F hF) N)
-        (fun i => smallEtaleInternalHomMapLeft B S hS F hF (ι i) N)
-        (fun X => bijective_smallEtaleInternalHomMapLeft_pi_app ι hP N X.unop))
-      (fun _ => isQuasicoherentOnSite_smallEtaleInternalHom_unit N hN)
+        (G := fun _ : Fin n => Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF
+          (Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF) N)
+        (fun i => Stacks.AlgebraicGeometry.Space.smallEtaleInternalHomMapLeft B S hS F hF (ι i) N)
+        (fun X => Stacks.AlgebraicGeometry.Space.bijective_smallEtaleInternalHomMapLeft_pi_app ι hP N X.unop))
+      (fun _ => Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_unit N hN)
 
 /-- **Stacks 03M1(6) for a module with a global presentation by finite free modules, granted
 Descent, Proposition 03DX(2).** Let `Q --a--> P --b--> M --> 0` be a presentation of `𝒪_F`-modules
@@ -168,21 +168,21 @@ quasi-coherent exactly when it is cartesian on affine charts.
 This is **not** clause (6): the finite-presentation hypothesis of Stacks 03M1(6), Stacks 03DL(7),
 asks for a presentation only étale-locally on `F`, and the one here is global. See the
 implementation notes. -/
-theorem isQuasicoherentOnSite_smallEtaleInternalHom_of_presentation {p q : ℕ}
-    {M P Q N : Modules.{u, max (u + 1) m} B S hS F hF}
-    (ιP : ∀ _ : Fin p, smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_of_presentation {p q : ℕ}
+    {M P Q N : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF}
+    (ιP : ∀ _ : Fin p, Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ P)
     (hιP : IsColimit (Cofan.mk P ιP))
-    (ιQ : ∀ _ : Fin q, smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Q)
+    (ιQ : ∀ _ : Fin q, Stacks.AlgebraicGeometry.Space.smallEtaleUliftUnit.{u, m} B S hS F hF ⟶ Q)
     (hιQ : IsColimit (Cofan.mk Q ιQ))
     {a : Q ⟶ P} {b : P ⟶ M} (hab : a ≫ b = 0)
     (hb : IsColimit (CokernelCofork.ofπ b hab))
-    (hN : N.IsQuasicoherentOnSite)
-    (h03DX : ∀ G : Modules.{u, max (u + 1) m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G) :
-    (smallEtaleInternalHom B S hS F hF M N).IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_smallEtaleInternalHom_of_isCartesian hab hb N h03DX
-    (isQuasicoherentOnSite_smallEtaleInternalHom_free ιP hιP hN)
-    (isQuasicoherentOnSite_smallEtaleInternalHom_free ιQ hιQ hN)
+    (hN : (Stacks.SheafOfModules.IsQuasicoherentOnSite N))
+    (h03DX : ∀ G : Stacks.AlgebraicGeometry.Space.Modules.{u, max (u + 1) m} B S hS F hF,
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ↔ Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts G) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.smallEtaleInternalHom B S hS F hF M N)) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_of_isCartesian hab hb N h03DX
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_free ιP hιP hN)
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_smallEtaleInternalHom_free ιQ hιQ hN)
 
 end AlgebraicGeometry.Space
 

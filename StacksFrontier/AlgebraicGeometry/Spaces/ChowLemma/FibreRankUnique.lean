@@ -65,18 +65,20 @@ consumer.
 * [Stacks Project, Tag 089J](https://stacks.math.columbia.edu/tag/089J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative fibre degree, read off at one representable base change.** If `pr₂` is
 relatively finite locally free of rank `r` in the sense of
@@ -200,7 +202,7 @@ theorem lt_of_presheaf_isFiniteLocallyFreeOfRank_of_range_subset
     isFiniteLocallyFreeOfRank_of_presheaf B S hS hsrank (𝟙 _) (𝟙 _) snd hsq3
   have : r = s :=
     IsFiniteLocallyFreeOfRank.rank_eq_of_point _
-      (Classical.arbitrary (Spec (CommRingCat.of p.carrier))) hrk hsk
+      (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of p.carrier))) hrk hsk
   omega
 
 /-- **The minimal-degree locus of a separated étale chart, with the strict drop of the degree
@@ -220,7 +222,7 @@ theorem exists_isOpen_isFiniteLocallyFreeOfRank_and_degree_lt'
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : BigFppfOver B S hS)
     (g : yoneda.obj W ⟶ X) (hX : IsAlgebraicSpace B S hS X)
     (hR : IsReasonableSpace B S hS X)
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (hgEt : IsEtale B S hS g) (hsep : IsSeparated B S hS g)
     (hne : Nonempty (points B S hS X)) :
     ∃ (d : ℕ) (U : Set (points B S hS X)), IsOpen U ∧ U.Nonempty ∧
@@ -254,3 +256,4 @@ theorem exists_isOpen_isFiniteLocallyFreeOfRank_and_degree_lt'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

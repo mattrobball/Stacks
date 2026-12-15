@@ -45,6 +45,7 @@ Grothendieck-abelian developments that previously carried private copies of them
 * [Stacks Project, Lemma 13.31.2 (Tag 070G)](https://stacks.math.columbia.edu/tag/070G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,6 +53,7 @@ open CategoryTheory
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -85,3 +87,4 @@ theorem nonempty_homotopy_of_Q_map_eq {K I : CochainComplex C ℤ} [I.IsKInjecti
 end CochainComplex
 
 end
+end Stacks

@@ -24,6 +24,7 @@ and the base change apart: the two spellings of "`f` has `P` over `U`" agree.
 * `AlgebraicGeometry.pullbackRestrictIsoRestrict_trans_eq_homOfLE`
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -31,29 +32,31 @@ universe u
 open CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A property of morphisms holds for the restriction of `f` to an open of its target exactly
 when it holds for the base change of `f` along the inclusion of that open.** The two morphisms
 differ by the isomorphism `AlgebraicGeometry.pullbackRestrictIsoRestrict`, which a property
 respecting isomorphisms cannot see. -/
-lemma prop_morphismRestrict_iff_pullback_snd (P : MorphismProperty Scheme.{u}) [P.RespectsIso]
-    {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) :
+lemma prop_morphismRestrict_iff_pullback_snd (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.RespectsIso]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (U : S.Opens) :
     P (f ∣_ U) ↔ P (Limits.pullback.snd f U.ι) := by
-  rw [← pullbackRestrictIsoRestrict_hom_morphismRestrict f U,
-    P.cancel_left_of_respectsIso (pullbackRestrictIsoRestrict f U).hom (f ∣_ U)]
+  rw [← AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_morphismRestrict f U,
+    P.cancel_left_of_respectsIso (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).hom (f ∣_ U)]
 
 /-- Transport a morphism of base changes of `f` along the canonical identifications of those
 base changes with the inverse images of the opens. -/
 lemma pullbackRestrictIsoRestrict_trans_eq_homOfLE
-    {Y X : Scheme.{u}} (f : Y ⟶ X) {U V : X.Opens} (hUV : U ≤ V)
+    {Y X : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) {U V : X.Opens} (hUV : U ≤ V)
     (t : Limits.pullback f U.ι ⟶ Limits.pullback f V.ι)
     (ht : t ≫ Limits.pullback.fst f V.ι = Limits.pullback.fst f U.ι) :
-    (pullbackRestrictIsoRestrict f U).inv ≫ t ≫ (pullbackRestrictIsoRestrict f V).hom =
+    (AlgebraicGeometry.pullbackRestrictIsoRestrict f U).inv ≫ t ≫ (AlgebraicGeometry.pullbackRestrictIsoRestrict f V).hom =
       Y.homOfLE (f.preimage_mono hUV) := by
-  rw [← cancel_mono (Scheme.Opens.ι (f ⁻¹ᵁ V)), Category.assoc, Category.assoc,
-    pullbackRestrictIsoRestrict_hom_ι, ht, pullbackRestrictIsoRestrict_inv_fst,
-    Scheme.homOfLE_ι]
+  rw [← cancel_mono (AlgebraicGeometry.Scheme.Opens.ι (f ⁻¹ᵁ V)), Category.assoc, Category.assoc,
+    AlgebraicGeometry.pullbackRestrictIsoRestrict_hom_ι, ht, AlgebraicGeometry.pullbackRestrictIsoRestrict_inv_fst,
+    AlgebraicGeometry.Scheme.homOfLE_ι]
 
 end AlgebraicGeometry
 
 end
+end Stacks

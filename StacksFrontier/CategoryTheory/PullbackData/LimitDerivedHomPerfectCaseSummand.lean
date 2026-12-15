@@ -46,9 +46,10 @@ pulled back by `i`.
   which a dévissage meets it, namely an isomorphism `X ⊞ X' ≅ C`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v₁ u₁ v₂ u₂
 
@@ -69,7 +70,7 @@ theorem IsColim.of_retract (hP : P.IsCoherent) {X C Y : D b} (h : Retract X C)
   exists_stage ψ := by
     obtain ⟨i, φ, hφ⟩ := hC.exists_stage ((P.pull S.limitToBase).map h.r ≫ ψ)
     refine ⟨i, (P.pull (S.toBase i)).map h.i ≫ φ, ?_⟩
-    rw [projHom_map_comp, hφ, ← Functor.map_comp_assoc, h.retract, Functor.map_id,
+    rw [projHom_map_comp, hφ, ← Functor.map_comp_assoc, h.retract, CategoryTheory.Functor.map_id,
       Category.id_comp]
   exists_trans_eq i φ φ' hφ := by
     obtain ⟨j, hij, hj⟩ := hC.exists_trans_eq i ((P.pull (S.toBase i)).map h.r ≫ φ)
@@ -77,7 +78,7 @@ theorem IsColim.of_retract (hP : P.IsCoherent) {X C Y : D b} (h : Retract X C)
     refine ⟨j, hij, ?_⟩
     rw [trans_map_comp, trans_map_comp] at hj
     have := congrArg (fun t => (P.pull (S.toBase j)).map h.i ≫ t) hj
-    simpa only [← Functor.map_comp_assoc, h.retract, Functor.map_id, Category.id_comp] using this
+    simpa only [← Functor.map_comp_assoc, h.retract, CategoryTheory.Functor.map_id, Category.id_comp] using this
 
 section Biprod
 
@@ -138,3 +139,4 @@ end ShiftedBiprod
 end CategoryTheory.PullbackData.LimitSystem
 
 end
+end Stacks

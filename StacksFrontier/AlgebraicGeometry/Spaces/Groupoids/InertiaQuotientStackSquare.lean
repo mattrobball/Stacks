@@ -48,15 +48,17 @@ stack `ℐ_{[U/R]}` by `AlgebraicGeometry.Stack.isEquivalence_inertiaQuotientSta
 * [Stacks Project, Tag 06PC](https://stacks.math.columbia.edu/tag/06PC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this). -/
@@ -89,10 +91,11 @@ theorem isPullback_inertiaForgetful_source (G : GroupoidInAlgebraicSpaces C S hS
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- For a groupoid `(U, R, s, t, c)` in algebraic spaces over `B` with stabilizer group algebraic
@@ -114,13 +117,13 @@ of Stacks 046Q. -/
 @[stacks 06PC "the canonical square, lower-left corner as the quotient stack [G/R'] of 06PB"]
 noncomputable def inertiaQuotientStackSquare (G : GroupoidInAlgebraicSpaces C S hS B) :
     let J := BigFppfOver.topology C S hS
-    let Q : StackInGroupoids (BigFppfOver C S hS) J :=
+    let Q : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack G, isStackInGroupoids_quotientStack G⟩
-    let I : StackInGroupoids (BigFppfOver C S hS) J :=
+    let I : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack (inertiaGroupoid G), isStackInGroupoids_quotientStack (inertiaGroupoid G)⟩
-    let W : StackInGroupoids (BigFppfOver C S hS) J :=
+    let W : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory G.objects, isStackInGroupoids_liftedFibredCategory G.objects⟩
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom (liftedQuotientStackProjection G) : W ⟶ Q)
       (Bicategory.InducedBicategory.mkHom (quotientStackMap (inertiaForgetful G)) : I ⟶ Q) :=
   (functorialitySquare (inertiaForgetful G)).swap
@@ -157,11 +160,12 @@ bicategory of stacks in groupoids over the big fppf site, i.e. the diagram is 2-
 @[stacks 06PC "that square is 2-cartesian, lower-left corner as the quotient stack [G/R'] of 06PB"]
 noncomputable def isTwoFibreProduct_inertiaQuotientStackSquare
     (G : GroupoidInAlgebraicSpaces C S hS B) :
-    Bicategory.IsTwoFibreProduct (inertiaQuotientStackSquare G) :=
-  Bicategory.isTwoFibreProduct_swap
+    CategoryTheory.Bicategory.IsTwoFibreProduct (inertiaQuotientStackSquare G) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_swap
     (isTwoFibreProduct_functorialitySquare_of_isPullback (inertiaForgetful G)
       (isPullback_inertiaForgetful_source G))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

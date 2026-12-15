@@ -120,7 +120,7 @@ Noetherian scheme: every point specializes to a closed point ([Stacks, Tag 02IL]
 theorem ringKrullDim_stalk_le_of_isClosed {n : WithBot ℕ∞}
     (hdim : ∀ x : X, IsClosed ({x} : Set X) → ringKrullDim (X.presheaf.stalk x) ≤ n) (x : X) :
     ringKrullDim (X.presheaf.stalk x) ≤ n := by
-  obtain ⟨y, hy, hxy⟩ := exists_specializes_closedPoint X x
+  obtain ⟨y, hy, hxy⟩ := AlgebraicGeometry.exists_specializes_closedPoint X x
   exact (ringKrullDim_stalk_le_of_specializes hxy).trans (hdim y hy)
 
 /-- Every prime of the sections over an affine open has a stalk of which it is the prime. -/
@@ -236,7 +236,7 @@ theorem isDualizingComplex_single_shift_of_isRegularLocalRing (L : X.Modules)
 derived stalk of `L[0]⟦m⟧` is `𝒪_{X,x}[0]⟦m⟧`, the stalk `L_x` being free of rank one. -/
 def derivedStalkSingleShiftIso (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (x : X)
     (m : ℤ) :
-    (derivedStalkFunctor x).obj (((DerivedCategory.singleFunctor X.Modules 0).obj L)⟦m⟧) ≅
+    (AlgebraicGeometry.derivedStalkFunctor x).obj (((DerivedCategory.singleFunctor X.Modules 0).obj L)⟦m⟧) ≅
       ((DerivedCategory.singleFunctor (ModuleCat.{u} (X.presheaf.stalk x)) 0).obj
         (ModuleCat.of (X.presheaf.stalk x) (X.presheaf.stalk x)))⟦m⟧ :=
   haveI : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := ‹_›
@@ -255,7 +255,7 @@ Gorenstein local ring of dimension `n` ([Stacks, Tag 0AWX]). -/
 theorem isNormalizedDualizingComplex_derivedStalk_single_shift (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (p : X) (hp : IsClosed ({p} : Set X)) :
     Dualizing.IsNormalizedDualizingComplex.{u, 0}
-      ((derivedStalkFunctor p).obj
+      ((AlgebraicGeometry.derivedStalkFunctor p).obj
         (((DerivedCategory.singleFunctor X.Modules 0).obj L)⟦(n : ℤ)⟧)) := by
   have : IsRegularLocalRing (X.presheaf.stalk p) := hreg p
   refine (Dualizing.isNormalizedDualizingComplex_congr.{u, 0}

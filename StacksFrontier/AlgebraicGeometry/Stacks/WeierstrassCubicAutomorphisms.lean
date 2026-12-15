@@ -46,11 +46,13 @@ used. The coordinate change is unique because it is read off from the action on 
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -192,8 +194,8 @@ theorem chartZLift_algebraMap {S : Type*} [CommRing S] (κ : coordRingOf W →+*
 /-- The point of the plane cubic given by `κ` with `κ z = 1` factors through the chart `D₊(z)`
 as the spectrum of `chartZLift κ h`. -/
 theorem SpecMap_chartZLift {S : Type u} [CommRing S] (κ : coordRingOf W →+* S) (h) (hκ) :
-    Spec.map (CommRingCat.ofHom (chartZLift κ h)) ≫ chartZ W = specPoint W κ hκ := by
-  rw [chartZ_eq_awayι, ← Category.assoc, ← Spec.map_comp, specPoint_eq_awayι W κ 2 h]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (chartZLift κ h)) ≫ chartZ W = specPoint W κ hκ := by
+  rw [chartZ_eq_awayι, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, specPoint_eq_awayι W κ 2 h]
   congr 2
   ext b
   simp [chartZLift]
@@ -214,7 +216,7 @@ theorem chartZ_comp_changeMap (γ : WeierstrassCurve.VariableChange R) (W : Weie
     (Proj.fromOfGlobalSections_congr (RingHom.comp_assoc _ _ _) _ _)
   rw [← Ideal.map_map, ← Ideal.map_map]
   refine top_unique ?_
-  rw [← Ideal.map_top (Scheme.ΓSpecIso (CommRingCat.of (γ • W).toAffine.CoordinateRing)).inv.hom,
+  rw [← Ideal.map_top (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (γ • W).toAffine.CoordinateRing)).inv.hom,
     ← map_irrelevant_eq_top_of_isUnit (γ • W) (affineChartHom (γ • W)) 2
       (by rw [affineChartHom_coordOf_two]; exact isUnit_one)]
   exact Ideal.map_mono (Ideal.map_mono (irrelevant_le_map_changeHom γ W))
@@ -245,23 +247,23 @@ theorem eq_id_of_comp_chartZ (W : WeierstrassCurve R) (δ : projOf W ⟶ projOf 
     by_cases hp : p ∈ basicOpenOf W (coordOf W 2)
     · rw [← opensRange_chartZ] at hp
       obtain ⟨q, rfl⟩ := hp
-      rw [← Scheme.Hom.comp_apply, h1]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h1]
     · obtain ⟨r, rfl⟩ : p ∈ Set.range (zeroOf W) := by
         rw [range_zeroOf]
         exact hp
-      rw [← Scheme.Hom.comp_apply, h2]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h2]
   have hrange : Set.range (chartY W ≫ δ) ⊆ Set.range (chartY W) := by
     rintro _ ⟨q, rfl⟩
-    exact ⟨q, by rw [Scheme.Hom.comp_apply, hpt]⟩
-  let η := (Spec.preimage (IsOpenImmersion.lift (chartY W) (chartY W ≫ δ) hrange)).hom
-  have hη : Spec.map (CommRingCat.ofHom η) ≫ chartY W = chartY W ≫ δ := by
-    simp only [η, CommRingCat.ofHom_hom, Spec.map_preimage, IsOpenImmersion.lift_fac]
+    exact ⟨q, by rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hpt]⟩
+  let η := (AlgebraicGeometry.Spec.preimage (AlgebraicGeometry.IsOpenImmersion.lift (chartY W) (chartY W ≫ δ) hrange)).hom
+  have hη : AlgebraicGeometry.Spec.map (CommRingCat.ofHom η) ≫ chartY W = chartY W ≫ δ := by
+    simp only [η, CommRingCat.ofHom_hom, AlgebraicGeometry.Spec.map_preimage, AlgebraicGeometry.IsOpenImmersion.lift_fac]
   let L := Localization.Away (chartYZ W)
   have hv : algebraMap _ L (chartYZ W) * IsLocalization.Away.invSelf (chartYZ W) = 1 :=
     IsLocalization.Away.mul_invSelf _
   have hloc : (algebraMap _ L).comp η = algebraMap _ L := by
     apply ringHom_ext_of_SpecMap_chartY
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, hη, ← Category.assoc,
+    rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, hη, ← Category.assoc,
       ← SpecMap_chartZOfChartY_chartZ W (algebraMap _ L) _ hv, Category.assoc, h1,
       SpecMap_chartZOfChartY_chartZ]
   have hinj : Function.Injective (algebraMap (ChartYRing W) L) :=
@@ -280,18 +282,18 @@ theorem eq_id_of_comp_chartZ (W : WeierstrassCurve R) (δ : projOf W ⟶ projOf 
     rcases hcov with h | h
     · exact ⟨0, by change p ∈ (chartZ W).opensRange; rw [opensRange_chartZ]; exact h⟩
     · exact ⟨1, by change p ∈ (chartY W).opensRange; rw [opensRange_chartY]; exact h⟩
-  have key {Y : Scheme.{u}} (f : Y ⟶ projOf W) [IsOpenImmersion f] (h : f ≫ δ = f) :
+  have key {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ projOf W) [AlgebraicGeometry.IsOpenImmersion f] (h : f ≫ δ = f) :
       f.opensRange.ι ≫ δ = f.opensRange.ι ≫ 𝟙 _ := by
-    rw [← Scheme.Hom.isoOpensRange_inv_comp, Category.assoc, h, Category.comp_id]
-  refine Scheme.Cover.hom_ext ((projOf W).openCoverOfIsOpenCover U hU) _ _ fun (i : Fin 2) => ?_
+    rw [← AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp, Category.assoc, h, Category.comp_id]
+  refine AlgebraicGeometry.Scheme.Cover.hom_ext ((projOf W).openCoverOfIsOpenCover U hU) _ _ fun (i : Fin 2) => ?_
   fin_cases i
   exacts [key _ h1, key _ hY]
 
 /-- Two morphisms out of a plane cubic, the second an isomorphism, which agree on the chart
 `D₊(z)` and on the zero section are equal. -/
-theorem eq_of_comp_chartZ_eq {X : Scheme.{u}} (F G : projOf W' ⟶ X) [IsIso G]
+theorem eq_of_comp_chartZ_eq {X : AlgebraicGeometry.Scheme.{u}} (F G : projOf W' ⟶ X) [IsIso G]
     (h1 : chartZ W' ≫ F = chartZ W' ≫ G) (h2 : zeroOf W' ≫ F = zeroOf W' ≫ G) : F = G := by
-  have key {Y : Scheme.{u}} (A : Y ⟶ projOf W') (h : A ≫ F = A ≫ G) : A ≫ F ≫ inv G = A := by
+  have key {Y : AlgebraicGeometry.Scheme.{u}} (A : Y ⟶ projOf W') (h : A ≫ F = A ≫ G) : A ≫ F ≫ inv G = A := by
     rw [← Category.assoc, h, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
   have h := eq_id_of_comp_chartZ W' (F ≫ inv G) (key _ h1) (key _ h2)
   exact (cancel_mono (inv G)).mp (h.trans (IsIso.hom_inv_id G).symm)
@@ -520,3 +522,4 @@ theorem variableChange_eq_of_changeIso_eq {C C' : WeierstrassCurve R}
   exact variableChange_unique h₁.symm h₂.symm F hz rfl h
 
 end AlgebraicGeometry.ModuliEllipticCurves.Weierstrass
+end Stacks

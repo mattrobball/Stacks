@@ -34,19 +34,22 @@ coarse index obtained by composing the two fine ones across the factorization.
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Category Limits Opposite
+open _root_.CategoryTheory.Category _root_.CategoryTheory.Limits Opposite
 
 universe w w' v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {C₁ : Type u₁} [Category.{v₁} C₁] {C₂ : Type u₂} [Category.{v₂} C₂]
-  {C₃ : Type u₃} [Category.{v₃} C₃] {C₄ : Type u₄} [Category.{v₄} C₄]
-  {H : Type w} [Category.{w'} H]
+variable {C₁ : Type u₁} [CategoryTheory.Category.{v₁} C₁] {C₂ : Type u₂} [CategoryTheory.Category.{v₂} C₂]
+  {C₃ : Type u₃} [CategoryTheory.Category.{v₃} C₃] {C₄ : Type u₄} [CategoryTheory.Category.{v₄} C₄]
+  {H : Type w} [CategoryTheory.Category.{w'} H]
   (L₁ : C₁ ⥤ C₂) (L₂ : C₂ ⥤ C₃) (L : C₁ ⥤ C₃) (ε : L₁ ⋙ L₂ ≅ L) (T : C₄ ⥤ C₂) (P : C₁ ⥤ H)
   [∀ Q : C₁ ⥤ H, L₁.HasRightKanExtension Q] [∀ Q : C₂ ⥤ H, L₂.HasRightKanExtension Q]
   [∀ Q : C₁ ⥤ H, L.HasRightKanExtension Q] [∀ Q : C₄ ⥤ H, T.HasRightKanExtension Q]
@@ -82,22 +85,23 @@ theorem ran_comp_unit_ranCounit_chain
   have h3 : (L₂.ran.map eta).app (L₂.obj (T.obj b)) ≫
         (L₂.ranCounit.app (T.ran.obj (T ⋙ L₁.ran.obj P))).app (T.obj b) =
       (L₂.ranCounit.app (L₁.ran.obj P)).app (T.obj b) ≫ eta.app (T.obj b) :=
-    NatTrans.congr_app (L₂.ranCounit.naturality eta) (T.obj b)
+    CategoryTheory.NatTrans.congr_app (L₂.ranCounit.naturality eta) (T.obj b)
   have h5 : (L₂.ranCounit.app (L₁.ran.obj P)).app (T.obj b) ≫ (L₁.ran.obj P).map k₁ =
       (L₂.ran.obj (L₁.ran.obj P)).map (L₂.map k₁) ≫
         (L₂.ranCounit.app (L₁.ran.obj P)).app (L₁.obj c) :=
     ((L₂.ranCounit.app (L₁.ran.obj P)).naturality k₁).symm
   rw [← hkap c]
   slice_rhs 1 2 => rw [kap.naturality]
-  slice_rhs 2 3 => rw [← Functor.map_comp, hk]
+  slice_rhs 2 3 => rw [← CategoryTheory.Functor.map_comp, hk]
   slice_lhs 2 3 => rw [← (L₂.ran.map eta).naturality k₂]
   slice_lhs 3 4 => rw [h3]
   slice_lhs 4 6 => rw [reassoc_of% (heta b)]
   slice_lhs 3 4 => rw [h5]
-  slice_lhs 2 3 => rw [← Functor.map_comp]
+  slice_lhs 2 3 => rw [← CategoryTheory.Functor.map_comp]
 
 end Functor
 
 end CategoryTheory
 
 end
+end Stacks

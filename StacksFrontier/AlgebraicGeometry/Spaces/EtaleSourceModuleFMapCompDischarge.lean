@@ -82,15 +82,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The two directions of the module chart correspondence, as plain functions -/
@@ -181,9 +183,9 @@ theorem chartDiagram_comp_etaleUnit_postcompSource :
 diagram of `e.U`, applied to the value of the given linear map of sections at the
 source-postcomposed diagram of `e`. -/
 theorem moduleFMapCompCounit_app
-    (hι : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (ι.hom.app N) =
+    (hι : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (ι.hom.app N) =
       (smallToposMorphismTypeU_comp B S hS pU f).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N))
     (ξ : ModuleFMap B S hS f ((modulePushforward B S hS pU).obj N) M)
     (s : M.val.obj (op e.V)) :
     (moduleFMapCompCounit B S hS pU f N M ι ξ).app e s =
@@ -204,9 +206,9 @@ theorem moduleFMapCompCounit_app
 relative to a comparison of the direct images.**  The conclusion does not mention the
 comparison, so instantiating it costs nothing. -/
 theorem exists_bijective_moduleFMapCompCounit
-    (hι : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (ι.hom.app N) =
+    (hι : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map (ι.hom.app N) =
       (smallToposMorphismTypeU_comp B S hS pU f).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)) :
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).obj N)) :
     ∃ Ξ : ModuleFMap B S hS f ((modulePushforward B S hS pU).obj N) M →
         ModuleFMap B S hS (pU ≫ f) N M,
       Function.Bijective Ξ ∧
@@ -250,10 +252,10 @@ chart formula for composition with the counit along the étale structure morphis
 `AlgebraicGeometry.Space.bijective_modulePullbackChartBaseChange_of_compCorrespondence` consumes,
 is `AlgebraicGeometry.Space.moduleFMapEtaleSourceCompCorrespondence`. -/
 theorem bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS Y.obj Y.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (haU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (haV : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (haU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (haV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     letI := chartDiagramAlgebra B S hS f d
     Function.Bijective (modulePullbackChartBaseChange B S hS f M d) :=
   bijective_modulePullbackChartBaseChange_of_compCorrespondence B S hS f M hM d haU haV
@@ -263,3 +265,4 @@ theorem bijective_modulePullbackChartBaseChange_of_isQuasicoherentOnSite (f : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

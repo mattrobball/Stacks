@@ -161,7 +161,7 @@ the base of chapter 42, and `F` a coherent sheaf on `Y` whose support has delta-
 theorem flatPullback_cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) {X Y : Scheme.{u}}
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY]
     (f : X ⟶ Y) [LocallyOfFiniteType f] [Flat f] (hbase : f ≫ sY = sX) (r : ℕ)
-    (hf : AlgebraicGeometry.RelativeDimension f r) (F : Y.Modules) [hF : F.IsCoherent] (k : ℤ)
+    (hf : AlgebraicGeometry.RelativeDimension f r) (F : Y.Modules) [hF : (Root.SheafOfModules.IsCoherent F)] (k : ℤ)
     (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sY) ≤ (k : EInt)) :
     flatPullback C sX sY f hbase r hf k (cycleAssociatedToCoherentSheaf C sY F k hFk) =
       @cycleAssociatedToCoherentSheaf X C sX inferInstance
@@ -172,7 +172,7 @@ theorem flatPullback_cycleAssociatedToCoherentSheaf (C : ChowSituation.{u}) {X Y
         (schemeDeltaDimension_support_pullback_le C sX sY f hbase r hf F k hFk) := by
   classical
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
-  let hFp : ((Scheme.Modules.pullback f).obj F).IsCoherent :=
+  let hFp : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj F)) :=
     AlgebraicGeometry.isCoherent_pullback f F
   let : F.IsFiniteType := isFiniteType_of_isCoherent F
   have hFpk : schemeDeltaDimension C

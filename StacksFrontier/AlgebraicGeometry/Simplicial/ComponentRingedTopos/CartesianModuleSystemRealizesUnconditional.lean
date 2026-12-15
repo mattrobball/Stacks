@@ -22,9 +22,10 @@ assumption on the transitions.
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,3 +46,4 @@ theorem cartesianModuleSystemRealizes_unconditional : S.CartesianModuleSystemRea
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

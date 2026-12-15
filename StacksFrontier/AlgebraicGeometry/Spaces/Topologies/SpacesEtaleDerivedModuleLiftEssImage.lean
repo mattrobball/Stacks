@@ -30,6 +30,7 @@ truncations `τ_{≥ -n} K`, whose cohomology on `X_étale` is computed by Stack
   `ι` on objects with cohomology the transports of quasi-coherent modules.**
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules_2
 attribute [local instance] AlgebraicGeometry.Space.faithful_toSpacesEtaleModules
 attribute [local instance] AlgebraicGeometry.Space.full_toSpacesEtaleModules
@@ -43,11 +44,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategoryB
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated DerivedCategoryB
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale site, which is
 -- not a `SmallCategory`; at low priority the standard model chooses nothing where a global one
@@ -55,7 +57,7 @@ namespace AlgebraicGeometry.Space
 attribute [local instance low] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- Every complex of `𝒪_{X_étale}`-modules with quasi-coherent cohomology has a K-injective
 resolution which `ι` carries to a K-injective complex. -/
@@ -131,7 +133,7 @@ theorem exists_toSpacesEtaleDerivedModules_obj_iso
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedSite B S hS X).O)) :=
     hasExactCountableDirectSums_of_isGrothendieckAbelian.{u + 1} _
   obtain ⟨L, ⟨e⟩⟩ :=
-    (toSpacesEtaleModules B S hS X).mem_essImage_mapDerivedCategory_of_exists_isKInjective
+    (CategoryTheory.Functor.mem_essImage_mapDerivedCategory_of_exists_isKInjective (toSpacesEtaleModules B S hS X)
       (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O))
       (exists_quasiIso_isKInjective_toSpacesEtaleModules B S hS X)
@@ -140,10 +142,11 @@ theorem exists_toSpacesEtaleDerivedModules_obj_iso
           B S hS X.obj X.property G (fun n q ↦ hP n q) hsurj L ⟨p, δ, hT⟩ q
         exact DerivedCategory.isIso_homologyFunctor_map_comp_π_of_isLimit G p p' δ δ' hT hT' q τ
           hτ hl N htrans)
-      hC hD K hK
-  exact ⟨L, (toSpacesEtaleModules B S hS X).derivedCategoryB_of_mapDerivedCategory_obj_iso
-    _ e hK, ⟨e⟩⟩
+      hC hD K hK)
+  exact ⟨L, (CategoryTheory.Functor.derivedCategoryB_of_mapDerivedCategory_obj_iso (toSpacesEtaleModules B S hS X)
+    _ e hK), ⟨e⟩⟩
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

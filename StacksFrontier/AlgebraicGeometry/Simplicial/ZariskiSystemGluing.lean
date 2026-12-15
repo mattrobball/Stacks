@@ -36,26 +36,28 @@ and its transitions are those of `N`; in particular it is cartesian.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {X : SimplicialObject Scheme.{u}} (N : (zariskiModuleFamily X).CartesianSystem)
+variable {X : SimplicialObject AlgebraicGeometry.Scheme.{u}} (N : (zariskiModuleFamily X).CartesianSystem)
 
 /-- **The direct form of a transition of a cartesian system**, `N_m ⟶ (X φ)_* N_n` for a
 simplex map `φ : m ⟶ n`: the transpose of the transition `(X φ)^* N_m ≅ N_n`. -/
 noncomputable def systemDirectTransition {m n : SimplexCategory} (φ : m ⟶ n) :
-    N.obj m ⟶ (Scheme.Modules.pushforward (X.map φ.op)).obj (N.obj n) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ.op)).homEquiv _ _) (N.trans φ).hom
+    N.obj m ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ.op)).obj (N.obj n) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ.op)).homEquiv _ _) (N.trans φ).hom
 
 /-- The transition of a cartesian system is the transpose of its direct form. -/
 theorem systemDirectTransition_homEquiv_symm {m n : SimplexCategory} (φ : m ⟶ n) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction (X.map φ.op)).homEquiv _ _).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (X.map φ.op)).homEquiv _ _).symm
       (systemDirectTransition N φ) = (N.trans φ).hom :=
   Equiv.symm_apply_apply _ _
 
@@ -63,10 +65,10 @@ theorem systemDirectTransition_homEquiv_symm {m n : SimplexCategory} (φ : m ⟶
 theorem systemDirectTransition_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ : m ⟶ n) :
     systemDirectTransition N (ψ ≫ φ) =
       (systemDirectTransition N ψ ≫
-          (Scheme.Modules.pushforward (X.map ψ.op)).map (systemDirectTransition N φ)) ≫
-        (Scheme.Modules.pushforwardComp (X.map φ.op) (X.map ψ.op)).hom.app (N.obj n) ≫
-          (Scheme.Modules.pushforwardCongr (X.map_comp φ.op ψ.op).symm).hom.app (N.obj n) := by
-  apply ((Scheme.Modules.pullbackPushforwardAdjunction
+          (AlgebraicGeometry.Scheme.Modules.pushforward (X.map ψ.op)).map (systemDirectTransition N φ)) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp (X.map φ.op) (X.map ψ.op)).hom.app (N.obj n) ≫
+          (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (X.map_comp φ.op ψ.op).symm).hom.app (N.obj n) := by
+  apply ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (X.map (ψ ≫ φ).op)).homEquiv _ _).symm.injective
   have h1 := homEquiv_symm_pushforwardComp_congr (X.map φ.op) (X.map ψ.op) (X.map (ψ ≫ φ).op)
     (X.map_comp φ.op ψ.op).symm (systemDirectTransition N ψ) (systemDirectTransition N φ)
@@ -77,9 +79,9 @@ theorem systemDirectTransition_comp {l m n : SimplexCategory} (ψ : l ⟶ m) (φ
 /-- **The unit law for the direct transitions of a cartesian system.** -/
 theorem systemDirectTransition_id (n : SimplexCategory) :
     systemDirectTransition N (𝟙 n) =
-      (Scheme.Modules.pushforwardId _).inv.app (N.obj n) ≫
-        (Scheme.Modules.pushforwardCongr (X.map_id (op n))).inv.app (N.obj n) := by
-  apply ((Scheme.Modules.pullbackPushforwardAdjunction
+      (AlgebraicGeometry.Scheme.Modules.pushforwardId _).inv.app (N.obj n) ≫
+        (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (X.map_id (op n))).inv.app (N.obj n) := by
+  apply ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
     (X.map (𝟙 n).op)).homEquiv _ _).symm.injective
   rw [systemDirectTransition_homEquiv_symm, homEquiv_symm_pushforwardId]
   exact N.trans_id n
@@ -94,8 +96,8 @@ theorem systemDirectTransition_comp_app {l m n : SimplexCategory} (ψ : l ⟶ m)
           (eqToHom (show X.map (ψ ≫ φ).op ⁻¹ᵁ W = X.map φ.op ⁻¹ᵁ X.map ψ.op ⁻¹ᵁ W by
             rw [op_comp, X.map_comp]; rfl)).op := by
   rw [systemDirectTransition_comp]
-  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
-    Scheme.Modules.pushforwardComp_hom_app_app, Scheme.Modules.pushforwardCongr_hom_app_app,
+  simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.pushforward_map_app,
+    AlgebraicGeometry.Scheme.Modules.pushforwardComp_hom_app_app, AlgebraicGeometry.Scheme.Modules.pushforwardCongr_hom_app_app,
     Category.assoc]
   exact congrArg (fun t => _ ≫ _ ≫ t) (Category.id_comp _)
 
@@ -105,19 +107,19 @@ theorem systemDirectTransition_id_app (n : SimplexCategory) (W : (X.obj (op n)).
       (N.obj n).presheaf.map
         (eqToHom (show X.map (𝟙 n).op ⁻¹ᵁ W = W by rw [op_id, X.map_id]; rfl)).op := by
   rw [systemDirectTransition_id]
-  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforwardId_inv_app_app,
-    Scheme.Modules.pushforwardCongr_inv_app_app]
+  simp only [AlgebraicGeometry.Scheme.Modules.Hom.comp_app, AlgebraicGeometry.Scheme.Modules.pushforwardId_inv_app_app,
+    AlgebraicGeometry.Scheme.Modules.pushforwardCongr_inv_app_app]
   exact Category.id_comp _
 
 /-- Two restriction maps of the presheaf of sections of a module of a scheme with the same
 source and target are equal. -/
-theorem presheaf_map_eq {Y : Scheme.{u}} (M : Y.Modules) {A B : Y.Opens} (i j : A ⟶ B) :
+theorem presheaf_map_eq {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) {A B : Y.Opens} (i j : A ⟶ B) :
     M.presheaf.map i.op = M.presheaf.map j.op :=
   congrArg (fun k => M.presheaf.map k.op) (Subsingleton.elim i j)
 
 /-- A composite of two restriction maps of the presheaf of sections of a module of a scheme is
 the restriction map along any arrow between the outer opens. -/
-theorem presheaf_map_comp_eq {Y : Scheme.{u}} (M : Y.Modules) {A B C : Y.Opens} (i : B ⟶ A)
+theorem presheaf_map_comp_eq {Y : AlgebraicGeometry.Scheme.{u}} (M : Y.Modules) {A B C : Y.Opens} (i : B ⟶ A)
     (j : C ⟶ B) (k : C ⟶ A) :
     M.presheaf.map i.op ≫ M.presheaf.map j.op = M.presheaf.map k.op := by
   rw [← Functor.map_comp, ← op_comp]
@@ -212,7 +214,7 @@ theorem systemPresheaf_isSheaf :
     Presheaf.IsSheaf (zariskiTopology X) (systemPresheaf N) :=
   isSheaf_of_isSheaf_componentPresheaf (systemPresheaf N) fun n =>
     (Presheaf.isSheaf_of_iso_iff (systemPresheafComponentIso N n)).mpr
-      (Scheme.Modules.isSheaf (N.obj n.unop))
+      (AlgebraicGeometry.Scheme.Modules.isSheaf (N.obj n.unop))
 
 /-- The sections of the glued presheaf are modules over the sections of the structure sheaf. -/
 @[instance_reducible]
@@ -232,9 +234,9 @@ theorem systemPresheaf_map_smul ⦃U V : (ZariskiOpen X)ᵒᵖ⦄ (f : U ⟶ V)
     (systemPresheaf N).map f (r • x) =
       (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedTopos X).O).obj.map f r •
         (systemPresheaf N).map f x := by
-  have h1 := Scheme.Modules.Hom.app_smul (systemDirectTransition N f.unop.base.unop)
+  have h1 := AlgebraicGeometry.Scheme.Modules.Hom.app_smul (systemDirectTransition N f.unop.base.unop)
     (U := U.unop.toOpens) r x
-  have h2 := Scheme.Modules.map_smul (N.obj V.unop.degree.unop)
+  have h2 := AlgebraicGeometry.Scheme.Modules.map_smul (N.obj V.unop.degree.unop)
     (homOfLE (SimplicialOpen.Hom.le f.unop)) ((X.map f.unop.base.unop.op).app U.unop.toOpens r)
     ((systemDirectTransition N f.unop.base.unop).app U.unop.toOpens x)
   exact (congrArg (fun t => (N.obj V.unop.degree.unop).presheaf.map
@@ -268,8 +270,8 @@ noncomputable def systemModuleComponentIso (n : SimplexCategory) :
     (componentModule X (op n)).obj (systemModule N) ≅ N.obj n where
   hom := systemModuleComponentHom N n
   inv := systemModuleComponentInv N n
-  hom_inv_id := Scheme.Modules.hom_ext _ _ fun _ => rfl
-  inv_hom_id := Scheme.Modules.hom_ext _ _ fun _ => rfl
+  hom_inv_id := AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun _ => rfl
+  inv_hom_id := AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun _ => rfl
 
 /-- On sections the comparison of a component of the glued module with `N_n` is the identity. -/
 theorem systemModuleComponentIso_hom_app (n : SimplexCategory) (W : (X.obj (op n)).Opens) :
@@ -284,8 +286,8 @@ through the identifications of the components. -/
 theorem componentModuleDirectTransition_systemModule {m n : SimplexCategory} (φ : m ⟶ n) :
     (componentModuleDirectTransition X φ.op).app (systemModule N) =
       (systemModuleComponentIso N m).hom ≫ systemDirectTransition N φ ≫
-        (Scheme.Modules.pushforward (X.map φ.op)).map (systemModuleComponentIso N n).inv := by
-  refine Scheme.Modules.hom_ext _ _ fun W => ?_
+        (AlgebraicGeometry.Scheme.Modules.pushforward (X.map φ.op)).map (systemModuleComponentIso N n).inv := by
+  refine AlgebraicGeometry.Scheme.Modules.hom_ext _ _ fun W => ?_
   ext x
   change systemPresheafMap N (SimplicialSheafSystem.transitionHom φ.op W) x =
     systemDirectApp N φ W x
@@ -299,7 +301,7 @@ theorem componentModuleDirectTransition_systemModule {m n : SimplexCategory} (φ
 identifications of the components. -/
 theorem componentModuleTransition_systemModule {m n : SimplexCategory} (φ : m ⟶ n) :
     componentModuleTransition X φ.op (systemModule N) =
-      (Scheme.Modules.pullback (X.map φ.op)).map (systemModuleComponentIso N m).hom ≫
+      (AlgebraicGeometry.Scheme.Modules.pullback (X.map φ.op)).map (systemModuleComponentIso N m).hom ≫
         (N.trans φ).hom ≫ (systemModuleComponentIso N n).inv := by
   rw [componentModuleTransition, componentModuleDirectTransition_systemModule,
     Adjunction.homEquiv_naturality_left_symm, Adjunction.homEquiv_naturality_right_symm,
@@ -315,3 +317,4 @@ theorem isCartesianModule_systemModule : IsCartesianModule X (systemModule N) :=
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

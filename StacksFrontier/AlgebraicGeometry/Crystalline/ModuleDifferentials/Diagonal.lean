@@ -67,9 +67,10 @@ power thickenings rather than among divided power rings.
 * [Stacks Project, Tag 07HT](https://stacks.math.columbia.edu/tag/07HT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -909,3 +910,4 @@ end Pushout
 end Crystalline
 
 end
+end Stacks

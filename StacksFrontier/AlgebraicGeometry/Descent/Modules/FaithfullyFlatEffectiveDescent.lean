@@ -55,6 +55,7 @@ datum, which is all most consumers need.  The identification of the inverse *fun
 * [Stacks Project, Tag 05CK](https://stacks.math.columbia.edu/tag/05CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u w
@@ -62,6 +63,7 @@ universe u w
 open CategoryTheory TensorProduct
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] [Module.FaithfullyFlat R A]
 
@@ -126,3 +128,4 @@ public theorem DescentData.invariantsBaseChangeEquiv_tmul
 end ModuleCat
 
 end
+end Stacks

@@ -112,8 +112,8 @@ namespace CategoryTheory.SimplicialSiteSituation.Augmentation
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (S : SimplicialSiteSituation.{u}) (D : Cat.{u, u}) (K : GrothendieckTopology D)
-  (a : Augmentation S D K)
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (D : Cat.{u, u}) (K : GrothendieckTopology D)
+  (a : Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation S D K)
 
 /-! ### Derived global sections on the two sites -/
 
@@ -125,7 +125,7 @@ end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 namespace Stacks.CategoryTheory.Hypercovering
 
-open CategoryTheory CategoryTheory.SimplicialSiteSituation
+open CategoryTheory _root_.CategoryTheory.SimplicialSiteSituation
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -156,11 +156,11 @@ factorisation of Stacks 08J6 rests is
 of Stacks 08J6 is *not* assumed: see the module docstring. -/
 @[stacks 0D8H]
 def derivedGlobalSectionsInverseImageIsoOfHypercovering' :
-    Augmentation.derivedGlobalSectionsBase (Cat.of C) J.toGrothendieck ≅
-      Augmentation.derivedTotalInverseImage (hypercoveringSituation J H) (Cat.of C)
+    CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsBase (Cat.of C) J.toGrothendieck ≅
+      CategoryTheory.SimplicialSiteSituation.Augmentation.derivedTotalInverseImage (hypercoveringSituation J H) (Cat.of C)
           J.toGrothendieck (hypercoveringAugmentation J H) ⋙
-        Augmentation.derivedGlobalSectionsTotal (hypercoveringSituation J H) :=
-  Augmentation.derivedGlobalSectionsInverseImageIso (hypercoveringSituation J H) (Cat.of C)
+        CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsTotal (hypercoveringSituation J H) :=
+  CategoryTheory.SimplicialSiteSituation.Augmentation.derivedGlobalSectionsInverseImageIso (hypercoveringSituation J H) (Cat.of C)
     J.toGrothendieck (hypercoveringAugmentation J H)
     (CategoryTheory.SimplicialSemiRepresentable.isIso_situationAbelianTotalAdjunctionUnit J H)
     (SimplicialSemiRepresentable.inverseImageComputesDerivedPushforward_of_hypercoveringOfTerminal

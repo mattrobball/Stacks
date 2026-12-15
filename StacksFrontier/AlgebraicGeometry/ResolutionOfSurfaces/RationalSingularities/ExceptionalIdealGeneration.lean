@@ -40,13 +40,15 @@ morphism to the spectrum of a local ring.  They are recorded at
 * [Stacks Project, Tag 01JU](https://stacks.math.columbia.edu/tag/01JU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.RationalSingularitySituation
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -75,3 +77,4 @@ noncomputable def exceptionalIdealPowGeneratingSections' (n : ℕ) :
 end AlgebraicGeometry.RationalSingularitySituation
 
 end
+end Stacks

@@ -29,15 +29,17 @@ is cartesian. Consequently `Vinf ⟶ X'` is surjective and étale. Moreover, the
   glued from the limit data.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.GluedEtaleQuotient.System
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})} {J : Type u} [Category.{u} J]
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {J : Type u} [Category.{u} J]
   [IsCofiltered J] (D : System B hZ J)
   (cV : Cone (D.ambient ⋙ yoneda)) (hcV : IsLimit cV)
 
@@ -62,29 +64,29 @@ include hcV in
 /-- **The square `Vinf = Vⱼ ×_{Xⱼ} X'` is cartesian.** -/
 theorem isPullback_limitChart (j : J) :
     IsPullback (cV.π.app j) (D.limitChart cV) (D.chartMap j) (limit.π D.quotients j) :=
-  isPullback_of_isLimit_of_cartesian D.chartNat (fun g => (D.isPullback_chartMap g).flip) hcV
+  CategoryTheory.Limits.isPullback_of_isLimit_of_cartesian D.chartNat (fun g => (D.isPullback_chartMap g).flip) hcV
     (limit.isLimit D.quotients) (D.limitChart cV) (fun j => (limitChart_π D cV j).symm) j
 
 /-! ### The kernel pair of the limit chart -/
 
 section KernelPair
 
-variable {Uinf : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
-  {Winf Vinf : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+variable {Uinf : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+  {Winf Vinf : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
   (winf : yoneda.obj Winf ⟶ Uinf)
-  (hwinf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-    (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ)).presheaf winf)
+  (hwinf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)).presheaf winf)
   (ιinf : Winf ⟶ Vinf)
-  [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ιinf)]
+  [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ιinf)]
   (πU : (Functor.const J).obj Uinf ⟶ D.base) (πW : (Functor.const J).obj Winf ⟶ D.chart)
   (πV : (Functor.const J).obj Vinf ⟶ D.ambient)
   (hwU : ∀ j, winf ≫ πU.app j = yoneda.map (πW.app j) ≫ D.toBase.app j)
   (hιV : ∀ j, ιinf ≫ πV.app j = πW.app j ≫ D.incl.app j)
   (hWU : ∀ j, IsPullback (yoneda.map (πW.app j)) winf (D.toBase.app j) (πU.app j))
-  (hWV : ∀ j, IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (πW.app j))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map ιinf)
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (D.incl.app j))
-    ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map (πV.app j)))
+  (hWV : ∀ j, IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (πW.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map ιinf)
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (D.incl.app j))
+    ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map (πV.app j)))
   (hVinf : IsLimit (yoneda.mapCone (Cone.mk Vinf πV)))
 
 /-- The relation map from the limit data to a stage. -/
@@ -121,14 +123,14 @@ abbrev relCone : Cone D.relations :=
       (D.relProj_naturality winf hwinf ιinf πU πW πV hwU hιV g).symm))
 
 /-- A cartesian square of schemes between objects of the site is cartesian in the site. -/
-theorem isPullback_of_toScheme {P X Y Z : BigFppfOver B (⊤_ Scheme.{u}) hZ}
+theorem isPullback_of_toScheme {P X Y Z : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
     {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (w : fst ≫ f = snd ≫ g)
-    (h : IsPullback ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map fst)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map snd)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map f)
-      ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).map g)) :
+    (h : IsPullback ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map fst)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map snd)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map f)
+      ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).map g)) :
     IsPullback fst snd f g :=
-  IsPullback.of_map (BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ) w h
+  IsPullback.of_map (BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ) w h
 
 omit [IsCofiltered J] in
 include hwU hιV in
@@ -165,7 +167,7 @@ theorem isPullback_limitChart_kernel :
       (cV.π.app j) := fun j =>
     (isPullback_of_toScheme (D.relProj_src winf hwinf ιinf πU πW πV hwU hιV j)
       (isPullback_relationMap _ _ _ _ _ _ _ _ _ (hwU j) (hιV j) (hWU j) (hWV j))).map yoneda
-  have hR := isLimitOfCartesian (Functor.whiskerRight D.srcNat yoneda) hα hVinf
+  have hR := CategoryTheory.Limits.isLimitOfCartesian (Functor.whiskerRight D.srcNat yoneda) hα hVinf
     (yoneda.mapCone (D.relCone winf hwinf ιinf πU πW πV hwU hιV))
     (yoneda.map (src winf hwinf ιinf)) hcart
   have hker : ∀ j, IsPullback (yoneda.map (tgt (D.toBase.app j) (D.etale j) (D.incl.app j)))
@@ -236,3 +238,4 @@ end KernelPair
 end AlgebraicGeometry.Space.GluedEtaleQuotient.System
 
 end
+end Stacks

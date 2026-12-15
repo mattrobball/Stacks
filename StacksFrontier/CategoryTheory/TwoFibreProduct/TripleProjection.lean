@@ -30,10 +30,12 @@ which is why the object component of the comparison isomorphism contains an `eqT
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 variable {𝒜 ℬ 𝒞 𝒟 ℰ ℱ : Type*}
-variable [Category 𝒜] [Category ℬ] [Category 𝒞] [Category 𝒟] [Category ℰ] [Category ℱ]
+variable [CategoryTheory.Category 𝒜] [CategoryTheory.Category ℬ] [CategoryTheory.Category 𝒞] [CategoryTheory.Category 𝒟] [CategoryTheory.Category ℰ] [CategoryTheory.Category ℱ]
 variable (F : 𝒜 ⥤ ℬ) (G : 𝒞 ⥤ ℬ) (H : 𝒞 ⥤ 𝒟) (I : ℰ ⥤ 𝒟) (P : ℬ ⥤ ℱ) (Q : 𝒟 ⥤ ℱ)
 
 /-- The object-level identification supplied by the commuting inner square: the middle join
@@ -45,41 +47,41 @@ of the underlying `congrFun`, which are only definitionally equal to them. `rw` 
 unify at reducible transparency, so a join spelled differently on the two sides is invisible
 to them. -/
 lemma CategoricalPullback.pr₀₂_obj_eq (h : G ⋙ P = H ⋙ Q)
-    (X : CategoricalPullback (CategoricalPullback.π₂ F G ⋙ H) I) :
-    P.obj (G.obj X.fst.snd) = Q.obj ((CategoricalPullback.π₂ F G ⋙ H).obj X.fst) :=
-  congrFun (congrArg Functor.obj h) X.fst.snd
+    (X : CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H) I) :
+    P.obj (G.obj X.fst.snd) = Q.obj ((CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H).obj X.fst) :=
+  congrFun (congrArg CategoryTheory.Functor.obj h) X.fst.snd
 
 /-- The composite isomorphism `P (F a) ≅ Q (I e)` underlying the object component of
 `CategoricalPullback.pr₀₂`: it is `Q(ψ) ∘ P(φ)` in diagrammatic order, spliced along
 `G ⋙ P = H ⋙ Q`. -/
 def CategoricalPullback.pr₀₂Iso (h : G ⋙ P = H ⋙ Q)
-    (X : CategoricalPullback (CategoricalPullback.π₂ F G ⋙ H) I) :
+    (X : CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H) I) :
     P.obj (F.obj X.fst.fst) ≅ Q.obj (I.obj X.snd) :=
-  P.mapIso X.fst.iso ≪≫ eqToIso (pr₀₂_obj_eq F G H I P Q h X) ≪≫
-    Q.mapIso (X := (CategoricalPullback.π₂ F G ⋙ H).obj X.fst) X.iso
+  P.mapIso X.fst.iso ≪≫ CategoryTheory.eqToIso (pr₀₂_obj_eq F G H I P Q h X) ≪≫
+    Q.mapIso (X := (CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H).obj X.fst) X.iso
 
 /-- Naturality of `CategoricalPullback.pr₀₂Iso`, which is the compatibility obligation for the
 morphism component of `CategoricalPullback.pr₀₂`. -/
 lemma CategoricalPullback.pr₀₂Iso_naturality (h : G ⋙ P = H ⋙ Q)
-    {X Y : CategoricalPullback (CategoricalPullback.π₂ F G ⋙ H) I} (f : X ⟶ Y) :
+    {X Y : CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H) I} (f : X ⟶ Y) :
     P.map (F.map f.fst.fst) ≫ (pr₀₂Iso F G H I P Q h Y).hom =
       (pr₀₂Iso F G H I P Q h X).hom ≫ Q.map (I.map f.snd) := by
   have hh0 : ∀ {c c' : 𝒞} (g : c ⟶ c'),
-      P.map (G.map g) ≫ (eqToHom (congrFun (congrArg Functor.obj h) c') :
+      P.map (G.map g) ≫ (CategoryTheory.eqToHom (congrFun (congrArg CategoryTheory.Functor.obj h) c') :
         P.obj (G.obj c') ⟶ Q.obj (H.obj c')) =
-      (eqToHom (congrFun (congrArg Functor.obj h) c) :
+      (CategoryTheory.eqToHom (congrFun (congrArg CategoryTheory.Functor.obj h) c) :
         P.obj (G.obj c) ⟶ Q.obj (H.obj c)) ≫ Q.map (H.map g) := by
     intro c c' g
     rw [show P.map (G.map g) = (G ⋙ P).map g from rfl,
         show Q.map (H.map g) = (H ⋙ Q).map g from rfl,
-        Functor.congr_hom h g]
+        CategoryTheory.Functor.congr_hom h g]
     simp
   -- `hh0 f.fst.snd`, restated with the joins spelled exactly as the goal spells them.
-  have hh : P.map (G.map f.fst.snd) ≫ eqToHom (pr₀₂_obj_eq F G H I P Q h Y) =
-      eqToHom (pr₀₂_obj_eq F G H I P Q h X) ≫
-        Q.map ((CategoricalPullback.π₂ F G ⋙ H).map f.fst) :=
+  have hh : P.map (G.map f.fst.snd) ≫ CategoryTheory.eqToHom (pr₀₂_obj_eq F G H I P Q h Y) =
+      CategoryTheory.eqToHom (pr₀₂_obj_eq F G H I P Q h X) ≫
+        Q.map ((CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H).map f.fst) :=
     hh0 f.fst.snd
-  simp only [pr₀₂Iso, Iso.trans_hom, eqToIso.hom, Functor.mapIso_hom, Category.assoc]
+  simp only [pr₀₂Iso, CategoryTheory.Iso.trans_hom, CategoryTheory.eqToIso.hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Category.assoc]
   slice_lhs 1 2 => rw [← P.map_comp, f.fst.w, P.map_comp]
   slice_lhs 2 3 => rw [hh]
   slice_lhs 3 4 => rw [← Q.map_comp, f.w, Q.map_comp]
@@ -89,8 +91,8 @@ lemma CategoricalPullback.pr₀₂Iso_naturality (h : G ⋙ P = H ⋙ Q)
 middle factor and transports the two structural isomorphisms into `ℱ`. -/
 @[stacks 04S7]
 def CategoricalPullback.pr₀₂ (h : G ⋙ P = H ⋙ Q) :
-    CategoricalPullback (CategoricalPullback.π₂ F G ⋙ H) I ⥤
-      CategoricalPullback (F ⋙ P) (I ⋙ Q) where
+    CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G ⋙ H) I ⥤
+      CategoryTheory.Limits.CategoricalPullback (F ⋙ P) (I ⋙ Q) where
   obj X :=
     { fst := X.fst.fst
       snd := X.snd
@@ -99,7 +101,8 @@ def CategoricalPullback.pr₀₂ (h : G ⋙ P = H ⋙ Q) :
     { fst := f.fst.fst
       snd := f.snd
       w := pr₀₂Iso_naturality F G H I P Q h f }
-  map_id _ := by apply CategoricalPullback.hom_ext <;> rfl
-  map_comp _ _ := by apply CategoricalPullback.hom_ext <;> rfl
+  map_id _ := by apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> rfl
+  map_comp _ _ := by apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> rfl
 
 end CategoryTheory.Limits
+end Stacks

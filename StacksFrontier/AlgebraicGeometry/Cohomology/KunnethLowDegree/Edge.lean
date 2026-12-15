@@ -66,20 +66,20 @@ theorem preservesInjectiveObjects_pushforward [Flat p] :
 
 /-- Global sections of a pushforward are the global sections, with scalars restricted. -/
 def pushforwardCompGlobalSectionsIso :
-    moduleGlobalSections W ⋙ ModuleCat.restrictScalars p.appTop.hom ≅
-      Scheme.Modules.pushforward p ⋙ moduleGlobalSections X :=
+    AlgebraicGeometry.moduleGlobalSections W ⋙ ModuleCat.restrictScalars p.appTop.hom ≅
+      Scheme.Modules.pushforward p ⋙ AlgebraicGeometry.moduleGlobalSections X :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (by intros; rfl)
 
 /-- The right derived functors of global sections of a pushforward are those of global sections,
 with scalars restricted. -/
 def rightDerivedPushforwardCompIso (n : ℕ) :
-    (moduleGlobalSections W).rightDerived n ⋙ ModuleCat.restrictScalars p.appTop.hom ≅
-      (Scheme.Modules.pushforward p ⋙ moduleGlobalSections X).rightDerived n :=
+    (AlgebraicGeometry.moduleGlobalSections W).rightDerived n ⋙ ModuleCat.restrictScalars p.appTop.hom ≅
+      (Scheme.Modules.pushforward p ⋙ AlgebraicGeometry.moduleGlobalSections X).rightDerived n :=
   haveI : (ModuleCat.restrictScalars p.appTop.hom).PreservesHomology :=
     Functor.preservesHomologyOfExact _
-  (Functor.rightDerivedCompIso (moduleGlobalSections W)
+  (CategoryTheory.Functor.rightDerivedCompIso (AlgebraicGeometry.moduleGlobalSections W)
       (ModuleCat.restrictScalars p.appTop.hom) n).symm ≪≫
-    Functor.rightDerivedIsoOfNatIso (pushforwardCompGlobalSectionsIso p) n
+    CategoryTheory.Functor.rightDerivedIsoOfNatIso (pushforwardCompGlobalSectionsIso p) n
 
 /-- Module pushforward is left exact, being a right adjoint. -/
 theorem preservesFiniteLimits_pushforward :
@@ -92,33 +92,33 @@ variable [Flat p]
 /-- **The degree-one edge morphism of the Leray sequence of a flat morphism** `p : W ⟶ X`,
 `H¹(X, p_* G) ⟶ H¹(W, G)`, as a `Γ(X, ⊤)`-linear map. -/
 def leray₁ (G : W.Modules) :
-    ((moduleGlobalSections X).rightDerived 1).obj ((Scheme.Modules.pushforward p).obj G) ⟶
+    ((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).obj ((Scheme.Modules.pushforward p).obj G) ⟶
       (ModuleCat.restrictScalars p.appTop.hom).obj
-        (((moduleGlobalSections W).rightDerived 1).obj G) :=
+        (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).obj G) :=
   have := preservesInjectiveObjects_pushforward p
   (Stacks.Cohomology.RightDerivedEdge.edge (Scheme.Modules.pushforward p)
-      (moduleGlobalSections X) 1).app G ≫ (rightDerivedPushforwardCompIso p 1).inv.app G
+      (AlgebraicGeometry.moduleGlobalSections X) 1).app G ≫ (rightDerivedPushforwardCompIso p 1).inv.app G
 
 /-- **The degree-one second edge morphism of the Leray sequence**, `H¹(W, G) ⟶ Γ(X, R¹p_* G)`. -/
 def leray₂ (G : W.Modules) :
     (ModuleCat.restrictScalars p.appTop.hom).obj
-        (((moduleGlobalSections W).rightDerived 1).obj G) ⟶
-      (moduleGlobalSections X).obj (((Scheme.Modules.pushforward p).rightDerived 1).obj G) :=
+        (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).obj G) ⟶
+      (AlgebraicGeometry.moduleGlobalSections X).obj (((Scheme.Modules.pushforward p).rightDerived 1).obj G) :=
   have := preservesInjectiveObjects_pushforward p
   (rightDerivedPushforwardCompIso p 1).hom.app G ≫
     (Stacks.Cohomology.RightDerivedCoEdge.secondEdge (Scheme.Modules.pushforward p)
-      (moduleGlobalSections X) 1).app G
+      (AlgebraicGeometry.moduleGlobalSections X) 1).app G
 
 /-- The edge morphism is natural in the module. -/
 @[reassoc]
 theorem leray₁_naturality {G G' : W.Modules} (φ : G ⟶ G') :
-    ((moduleGlobalSections X).rightDerived 1).map ((Scheme.Modules.pushforward p).map φ) ≫
+    ((AlgebraicGeometry.moduleGlobalSections X).rightDerived 1).map ((Scheme.Modules.pushforward p).map φ) ≫
         leray₁ p G' =
       leray₁ p G ≫ (ModuleCat.restrictScalars p.appTop.hom).map
-        (((moduleGlobalSections W).rightDerived 1).map φ) := by
+        (((AlgebraicGeometry.moduleGlobalSections W).rightDerived 1).map φ) := by
   have := preservesInjectiveObjects_pushforward p
   have h1 := (Stacks.Cohomology.RightDerivedEdge.edge (Scheme.Modules.pushforward p)
-      (moduleGlobalSections X) 1).naturality φ
+      (AlgebraicGeometry.moduleGlobalSections X) 1).naturality φ
   have h2 := (rightDerivedPushforwardCompIso p 1).inv.naturality φ
   dsimp only [Functor.comp_map] at h1 h2
   simp only [leray₁, ← Category.assoc, h1]
@@ -129,7 +129,7 @@ theorem mono_leray₁ (G : W.Modules) : Mono (leray₁ p G) := by
   have := preservesInjectiveObjects_pushforward p
   have := preservesFiniteLimits_pushforward p
   have h := Stacks.Cohomology.RightDerivedCoEdge.mono_edge_app_one
-      (Scheme.Modules.pushforward p) (moduleGlobalSections X) G
+      (Scheme.Modules.pushforward p) (AlgebraicGeometry.moduleGlobalSections X) G
   have h2 : Mono ((rightDerivedPushforwardCompIso p 1).inv.app G) :=
     inferInstanceAs (Mono ((rightDerivedPushforwardCompIso p 1).app G).symm.hom)
   exact @mono_comp _ _ _ _ _ _ h _ h2
@@ -138,7 +138,7 @@ theorem mono_leray₁ (G : W.Modules) : Mono (leray₁ p G) := by
 theorem leray₁_comp_leray₂ (G : W.Modules) : leray₁ p G ≫ leray₂ p G = 0 := by
   have := preservesInjectiveObjects_pushforward p
   have h := Stacks.Cohomology.RightDerivedCoEdge.edge_comp_secondEdge
-    (Scheme.Modules.pushforward p) (moduleGlobalSections X) 0 G
+    (Scheme.Modules.pushforward p) (AlgebraicGeometry.moduleGlobalSections X) 0 G
   rw [leray₁, leray₂, Category.assoc,
     ← Category.assoc ((rightDerivedPushforwardCompIso p 1).inv.app G),
     Iso.inv_hom_id_app, Category.id_comp]
@@ -152,7 +152,7 @@ theorem exact_leray₁_leray₂ (G : W.Modules) :
   have := preservesInjectiveObjects_pushforward p
   have := preservesFiniteLimits_pushforward p
   have h := Stacks.Cohomology.RightDerivedDeltaOne.exact_edge_secondEdge
-    (Scheme.Modules.pushforward p) (moduleGlobalSections X) G
+    (Scheme.Modules.pushforward p) (AlgebraicGeometry.moduleGlobalSections X) G
   refine ShortComplex.exact_of_iso ?_ h
   refine ShortComplex.isoMk (Iso.refl _) ((rightDerivedPushforwardCompIso p 1).app G).symm
     (Iso.refl _) ?_ ?_

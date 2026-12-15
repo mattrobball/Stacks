@@ -75,7 +75,8 @@ subscheme `V` and its structure morphism the open immersion of `V`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open scoped TensorProduct
 
 universe u
@@ -496,3 +497,4 @@ theorem sheafOfBijectiveAffineBaseChange_val
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

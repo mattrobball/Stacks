@@ -16,9 +16,10 @@ Results complementing
 `StacksFrontier.AlgebraicGeometry.Duality.CompactlySupportedCohomology.BaseChangeShriek`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -48,7 +49,7 @@ namespace ProSeq
 
 /-- For `F ⊣ G`, left Kan extension along `F` of functors to `Type v` is precomposition with
 `G`: both are left adjoint to precomposition with `F`. -/
-public def _root_.CategoryTheory.Adjunction.lanIsoProPointsWhisker {F : 𝒟 ⥤ 𝒟'} {G : 𝒟' ⥤ 𝒟}
+public def _root_.Stacks.CategoryTheory.Adjunction.lanIsoProPointsWhisker {F : 𝒟 ⥤ 𝒟'} {G : 𝒟' ⥤ 𝒟}
     (adj : F ⊣ G) [∀ A : 𝒟 ⥤ Type v, F.HasLeftKanExtension A] :
     F.lan (H := Type v) ≅ proPointsWhisker G :=
   Adjunction.leftAdjointUniq (F.lanAdjunction (Type v)) (adj.whiskerLeft (C := Type v))
@@ -59,7 +60,7 @@ functors of points being related by `CategoryTheory.Adjunction.lanIsoProPointsWh
 public def mapIsoPushforward {F : 𝒟 ⥤ 𝒟'} {G : 𝒟' ⥤ 𝒟} (adj : F ⊣ G)
     [∀ A : 𝒟 ⥤ Type v, F.HasLeftKanExtension A] : map F ≅ pushforward adj :=
   liftOpIso (fun P => isSequentialProObject_lan F P.property)
-    (fun P => isSequentialProObject_comp adj P.property) adj.lanIsoProPointsWhisker
+    (fun P => isSequentialProObject_comp adj P.property) (Adjunction.lanIsoProPointsWhisker adj)
 
 end ProSeq
 
@@ -78,3 +79,4 @@ end BaseChange
 end CategoryTheory
 
 end
+end Stacks

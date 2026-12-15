@@ -151,19 +151,22 @@ weak sheafification of
 * [Stacks Project, Tag 0096](https://stacks.math.columbia.edu/tag/0096)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d e
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The inverse-image ringed topos of a morphism of schemes -/
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
 
 /-- `f⁻¹𝒪_Y` with its type recorded as a sheaf for `Opens.grothendieckTopology ↥X` rather than
 as a `TopCat.Sheaf`.  The two spellings are definitionally equal; this one is what the
@@ -206,7 +209,7 @@ end Scheme.Hom
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) {Y : Scheme.{u}}
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) {Y : AlgebraicGeometry.Scheme.{u}}
   (f : X ⟶ Y)
 
 /-- **`ε⁻¹f⁻¹𝒪_Y`**, the inverse image along `ε = id_{small, étale, Zar}` of the inverse-image
@@ -337,3 +340,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

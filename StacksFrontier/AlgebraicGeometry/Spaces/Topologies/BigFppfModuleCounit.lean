@@ -26,17 +26,19 @@ on `(X_{spaces,étale}, 𝒪_X)` and on `((Spaces/X)_fppf, 𝒪)`.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_isContinuous
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
 
 variable (T X) in
 /-- The objects of `(Spaces/X)_fppf` represented by an affine scheme and mapping to an object of
@@ -73,7 +75,7 @@ instance isCoverDense_isAffineOverAffineEtale :
 affine object of the spaces-étale site**, for a quasi-coherent `H`. -/
 theorem isIso_counit_val_app_of_isAffineOverAffineEtale
     (H : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfRingedSite T X).O))
-    [H.IsQuasicoherentOnSite]
+    [(SheafOfModules.IsQuasicoherentOnSite H)]
     (Y : BigFppfSpaceOver T X) (hY : IsAffineOverAffineEtale T X Y) :
     IsIso (((fppfToSpacesEtaleRingedSiteHom
       T X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.counit.app H).val.app
@@ -81,7 +83,7 @@ theorem isIso_counit_val_app_of_isAffineOverAffineEtale
   let f := fppfToSpacesEtaleRingedSiteHom T X
   let adj := f.toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos
   let G := f.toRingedToposSiteHom.pushforwardTopos.obj H
-  have : G.IsQuasicoherentOnSite := isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite H
+  have : (SheafOfModules.IsQuasicoherentOnSite G) := isQuasicoherentOnSite_pushforward_of_isQuasicoherentOnSite H
   have hη : IsIso (adj.unit.app G) := isIso_unit_app_of_isQuasicoherentOnSite G
   let ε := adj.counit.app H
   have hF : IsIso (f.toRingedToposSiteHom.pushforwardTopos.map ε) := by
@@ -94,7 +96,7 @@ theorem isIso_counit_val_app_of_isAffineOverAffineEtale
   have hU : IsIso (ε.val.app (op U)) :=
     Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_val_app_of_isIso_pushforward_val_app
       f.toRingedToposSiteHom.fSharpRing ε (op W)
-      (Functor.map_isIso (SheafOfModules.evaluation _ (op W))
+      (Functor.map_isIso (_root_.SheafOfModules.evaluation _ (op W))
         (f.toRingedToposSiteHom.pushforwardTopos.map ε))
   let T₀ : BigFppfSpaceOver T X := (AffineSchemesOver.toOver T U).obj
     (AffineSchemesOver.ofIso V₀ hV₀ e)
@@ -131,7 +133,7 @@ theorem isIso_counit_val_app_of_isAffineOverAffineEtale
 `𝒪`-module `H` on `(Spaces/X)_fppf`. -/
 theorem isIso_counit_app_of_isQuasicoherentOnSite
     (H : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf (bigFppfRingedSite T X).O))
-    [H.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite H)] :
     IsIso ((fppfToSpacesEtaleRingedSiteHom
       T X).toRingedToposSiteHom.pullbackPushforwardAdjunctionTopos.counit.app H) :=
   Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_val_app_of_isCoverDense
@@ -141,3 +143,4 @@ theorem isIso_counit_app_of_isQuasicoherentOnSite
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

@@ -51,13 +51,15 @@ lying-over condition is used.
 inertia group, fixed field, strict henselization, Krull topology, fraction field
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace IsIntegralClosure
+open scoped _root_.IsIntegralClosure
 
 section Galois
 
@@ -247,3 +249,4 @@ end Galois
 end IsIntegralClosure
 
 end
+end Stacks

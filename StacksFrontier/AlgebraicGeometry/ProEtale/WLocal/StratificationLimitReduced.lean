@@ -52,9 +52,11 @@ because the stage identifications of `L` make its closed diagram isomorphic to t
 * [Stacks Project, Tag 0975](https://stacks.math.columbia.edu/tag/0975)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -67,21 +69,21 @@ variable {A : Type u} [CommRing A]
 
 /-- The inclusion of the stratum indexed by the vanishing pattern `E' ⊆ E` into `Z_E`. -/
 def closedStrataι (E : Finset A) (i : {E' : Finset A // E' ⊆ E}) :
-    Spec (CommRingCat.of (stratumCoordinateRing E i)) ⟶ closedStrata E :=
+    AlgebraicGeometry.Spec (CommRingCat.of (stratumCoordinateRing E i)) ⟶ closedStrata E :=
   Sigma.ι (fun j : {E' : Finset A // E' ⊆ E} =>
-    Spec (CommRingCat.of (stratumCoordinateRing E j))) i
+    AlgebraicGeometry.Spec (CommRingCat.of (stratumCoordinateRing E j))) i
 
 /-- The identification of the closed stratum `Z_E` with the spectrum of the product of the
 coordinate rings of its vanishing patterns. -/
 def closedStrataToSpecPi (E : Finset A) :
     closedStrata E ⟶
-      Spec (CommRingCat.of (∀ i : {E' : Finset A // E' ⊆ E}, stratumCoordinateRing E i)) :=
-  sigmaSpec fun i : {E' : Finset A // E' ⊆ E} => CommRingCat.of (stratumCoordinateRing E i)
+      AlgebraicGeometry.Spec (CommRingCat.of (∀ i : {E' : Finset A // E' ⊆ E}, stratumCoordinateRing E i)) :=
+  AlgebraicGeometry.sigmaSpec fun i : {E' : Finset A // E' ⊆ E} => CommRingCat.of (stratumCoordinateRing E i)
 
 /-- The identification of `Z_E` with an affine spectrum is an isomorphism, the index set of
 vanishing patterns being finite. -/
 private instance isIso_closedStrataToSpecPi (E : Finset A) : IsIso (closedStrataToSpecPi E) :=
-  inferInstanceAs (IsIso (sigmaSpec fun i : {E' : Finset A // E' ⊆ E} =>
+  inferInstanceAs (IsIso (AlgebraicGeometry.sigmaSpec fun i : {E' : Finset A // E' ⊆ E} =>
     CommRingCat.of (stratumCoordinateRing E i)))
 
 /-- The identification of `Z_E` with an affine spectrum restricts on each stratum to the
@@ -89,15 +91,15 @@ projection onto the corresponding factor. -/
 theorem closedStrataι_comp_closedStrataToSpecPi (E : Finset A)
     (i : {E' : Finset A // E' ⊆ E}) :
     closedStrataι E i ≫ closedStrataToSpecPi E =
-      Spec.map (CommRingCat.ofHom (Pi.evalRingHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom
         (fun j : {E' : Finset A // E' ⊆ E} => stratumCoordinateRing E j) i)) :=
-  ι_sigmaSpec _ i
+  AlgebraicGeometry.ι_sigmaSpec _ i
 
 /-- The component at the vanishing pattern `E' ⊆ E` of a global section of the closed stratum
 `Z_E`, an element of the coordinate ring of that stratum. -/
 def closedStrataSection (E : Finset A) (i : {E' : Finset A // E' ⊆ E}) :
     Γ(closedStrata E, ⊤) →+* stratumCoordinateRing E i :=
-  (Scheme.ΓSpecIso (CommRingCat.of (stratumCoordinateRing E i))).hom.hom.comp
+  (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (stratumCoordinateRing E i))).hom.hom.comp
     (closedStrataι E i).appTop.hom
 
 /-- The component of a section, unfolded to the restriction along the stratum inclusion followed
@@ -105,21 +107,21 @@ by the identification of the sections of an affine spectrum with its ring. -/
 private theorem closedStrataSection_apply (E : Finset A) (i : {E' : Finset A // E' ⊆ E})
     (t : Γ(closedStrata E, ⊤)) :
     closedStrataSection E i t =
-      (Scheme.ΓSpecIso (CommRingCat.of (stratumCoordinateRing E i))).hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (stratumCoordinateRing E i))).hom
         ((closedStrataι E i).appTop t) :=
   rfl
 
 /-- Naturality of the identification of sections of an affine spectrum with its ring, for a
 square `ι ≫ q = Spec.map φ ≫ ι'`. -/
-private theorem appTop_naturality_apply {X Y : Scheme.{u}} {R S : CommRingCat.{u}}
-    (q : X ⟶ Y) (ι : Spec R ⟶ X) (ι' : Spec S ⟶ Y) (φ : S ⟶ R)
-    (hq : ι ≫ q = Spec.map φ ≫ ι') (s : Γ(Y, ⊤)) :
-    (Scheme.ΓSpecIso R).hom (ι.appTop (q.appTop s)) =
-      φ.hom ((Scheme.ΓSpecIso S).hom (ι'.appTop s)) := by
-  have h2 : q.appTop ≫ ι.appTop = ι'.appTop ≫ (Spec.map φ).appTop :=
-    congrArg Scheme.Hom.appTop hq
+private theorem appTop_naturality_apply {X Y : AlgebraicGeometry.Scheme.{u}} {R S : CommRingCat.{u}}
+    (q : X ⟶ Y) (ι : AlgebraicGeometry.Spec R ⟶ X) (ι' : AlgebraicGeometry.Spec S ⟶ Y) (φ : S ⟶ R)
+    (hq : ι ≫ q = AlgebraicGeometry.Spec.map φ ≫ ι') (s : Γ(Y, ⊤)) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso R).hom (ι.appTop (q.appTop s)) =
+      φ.hom ((AlgebraicGeometry.Scheme.ΓSpecIso S).hom (ι'.appTop s)) := by
+  have h2 : q.appTop ≫ ι.appTop = ι'.appTop ≫ (AlgebraicGeometry.Spec.map φ).appTop :=
+    congrArg AlgebraicGeometry.Scheme.Hom.appTop hq
   have h3 := ConcreteCategory.congr_hom h2 s
-  have h4 := ConcreteCategory.congr_hom (Scheme.ΓSpecIso_naturality φ) (ι'.appTop s)
+  have h4 := ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality φ) (ι'.appTop s)
   simp only [CategoryTheory.comp_apply] at h3 h4
   rw [h3, h4]
 
@@ -127,11 +129,11 @@ private theorem appTop_naturality_apply {X Y : Scheme.{u}} {R S : CommRingCat.{u
 theorem eq_zero_of_closedStrataSection_eq_zero (E : Finset A) (t : Γ(closedStrata E, ⊤))
     (ht : ∀ i, closedStrataSection E i t = 0) : t = 0 := by
   classical
-  have hcomp (s : Γ(Spec (CommRingCat.of
+  have hcomp (s : Γ(AlgebraicGeometry.Spec (CommRingCat.of
         (∀ i : {E' : Finset A // E' ⊆ E}, stratumCoordinateRing E i)), ⊤))
       (i : {E' : Finset A // E' ⊆ E}) :
       closedStrataSection E i ((closedStrataToSpecPi E).appTop s) =
-        (Scheme.ΓSpecIso (CommRingCat.of
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
           (∀ j : {E' : Finset A // E' ⊆ E}, stratumCoordinateRing E j))).hom s i := by
     rw [closedStrataSection_apply]
     exact (appTop_naturality_apply (closedStrataToSpecPi E) (closedStrataι E i) (𝟙 _)
@@ -141,16 +143,16 @@ theorem eq_zero_of_closedStrataSection_eq_zero (E : Finset A) (t : Γ(closedStra
   obtain ⟨s, rfl⟩ : ∃ s, (closedStrataToSpecPi E).appTop s = t := by
     refine ⟨(inv (closedStrataToSpecPi E)).appTop t, ?_⟩
     have h0 : (inv (closedStrataToSpecPi E)).appTop ≫ (closedStrataToSpecPi E).appTop =
-        Scheme.Hom.appTop (𝟙 (closedStrata E)) :=
-      congrArg Scheme.Hom.appTop (IsIso.hom_inv_id (f := closedStrataToSpecPi E))
+        AlgebraicGeometry.Scheme.Hom.appTop (𝟙 (closedStrata E)) :=
+      congrArg AlgebraicGeometry.Scheme.Hom.appTop (IsIso.hom_inv_id (f := closedStrataToSpecPi E))
     have h1 := ConcreteCategory.congr_hom h0 t
-    simpa only [CategoryTheory.comp_apply, Scheme.Hom.id_appTop, CategoryTheory.id_apply]
+    simpa only [CategoryTheory.comp_apply, AlgebraicGeometry.Scheme.Hom.id_appTop, CategoryTheory.id_apply]
       using h1
-  have hzero : (Scheme.ΓSpecIso (CommRingCat.of
+  have hzero : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
       (∀ j : {E' : Finset A // E' ⊆ E}, stratumCoordinateRing E j))).hom s = 0 :=
     funext fun i => (hcomp s i).symm.trans (ht i)
   have hs0 : s = 0 := by
-    have := congrArg (Scheme.ΓSpecIso (CommRingCat.of
+    have := congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of
       (∀ j : {E' : Finset A // E' ⊆ E}, stratumCoordinateRing E j))).inv hzero
     simpa using this
   rw [hs0, map_zero]
@@ -160,7 +162,7 @@ pattern of the larger finite set. -/
 theorem closedStrataι_comp_closedStrataTransition (E₁ E₂ : Finset A) (h : E₁ ⊆ E₂)
     (i : {E' : Finset A // E' ⊆ E₂}) :
     closedStrataι E₂ i ≫ (closedStrataTransition E₁ E₂ h).val =
-      Spec.map (CommRingCat.ofHom (closedStratumCoordinateMap E₁ E₂ h i)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (closedStratumCoordinateMap E₁ E₂ h i)) ≫
         closedStrataι E₁ (restrictStratum E₁ E₂ h i) := by
   simp [closedStrataι, closedStrataTransition, closedStrata]
 
@@ -324,7 +326,7 @@ private def closedDiagramIso (L : StratificationLimit A) :
   NatIso.ofComponents
     (fun i =>
       have := closedStrata_isAffine i.unop
-      (L.closedStage i.unop).trans (Scheme.isoSpec (closedStrata i.unop)))
+      (L.closedStage i.unop).trans (AlgebraicGeometry.Scheme.isoSpec (closedStrata i.unop)))
     (by
       intro i i' f
       have := closedStrata_isAffine i.unop
@@ -332,33 +334,34 @@ private def closedDiagramIso (L : StratificationLimit A) :
       obtain ⟨hle, rfl⟩ : ∃ hle : i'.unop ⊆ i.unop, f = (homOfLE hle).op :=
         ⟨leOfHom f.unop, Subsingleton.elim _ _⟩
       change L.closedDiagram.map (homOfLE hle).op ≫ (L.closedStage i'.unop).hom ≫
-          (Scheme.isoSpec (closedStrata i'.unop)).hom =
-        ((L.closedStage i.unop).hom ≫ (Scheme.isoSpec (closedStrata i.unop)).hom) ≫
-          Spec.map ((closedStrataTransition i'.unop i.unop hle).val.appTop)
+          (AlgebraicGeometry.Scheme.isoSpec (closedStrata i'.unop)).hom =
+        ((L.closedStage i.unop).hom ≫ (AlgebraicGeometry.Scheme.isoSpec (closedStrata i.unop)).hom) ≫
+          AlgebraicGeometry.Spec.map ((closedStrataTransition i'.unop i.unop hle).val.appTop)
       rw [← Category.assoc, L.closedTransition, Category.assoc, Category.assoc,
-        Scheme.isoSpec_hom_naturality])
+        AlgebraicGeometry.Scheme.isoSpec_hom_naturality])
 
 /-- **Stacks 0975**, part (4): the limiting closed subscheme `Z` of `X_w` is a reduced scheme. -/
 @[stacks 0975 "reduced_z"]
 theorem stratificationLimit_closedScheme_isReduced (L : StratificationLimit A) :
-    IsReduced L.closedScheme := by
+    AlgebraicGeometry.IsReduced L.closedScheme := by
   have hc : IsLimit ((Cone.postcompose (closedDiagramIso L).hom).obj
       (Cone.mk L.closedScheme L.closedProjection)) :=
     (IsLimit.postcomposeHomEquiv (closedDiagramIso L) _).symm L.closedIsLimit
-  have : IsReduced (closedLimitCone (A := A)).pt :=
-    (affine_isReduced_iff (CommRingCat.of
+  have : AlgebraicGeometry.IsReduced (closedLimitCone (A := A)).pt :=
+    (AlgebraicGeometry.affine_isReduced_iff (CommRingCat.of
       (ringDirectLimit (closedSectionDiagram (A := A))))).mpr
       isReduced_ringDirectLimit_closedSectionDiagram
-  exact isReduced_of_isOpenImmersion
+  exact AlgebraicGeometry.isReduced_of_isOpenImmersion
     (hc.conePointUniqueUpToIso (closedLimitCone_isLimit (A := A))).hom
 
 /-- **Stacks 0975**, part (4): the limiting closed subscheme `Z` of `X_w` is a reduced
 scheme. -/
 @[stacks 0975 "reduced_z"]
 instance stratificationLimitClosedScheme_isReduced :
-    IsReduced (stratificationLimitClosedScheme (A := A)) :=
+    AlgebraicGeometry.IsReduced (stratificationLimitClosedScheme (A := A)) :=
   stratificationLimit_closedScheme_isReduced (stratificationLimit (A := A))
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

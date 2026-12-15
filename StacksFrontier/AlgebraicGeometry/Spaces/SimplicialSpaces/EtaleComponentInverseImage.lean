@@ -49,15 +49,17 @@ model of `U_{n, spaces, étale}` is the cohomology of `U_{n, étale}`.
 * [Stacks Project, Tag 03YU](https://stacks.math.columbia.edu/tag/03YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.EtaleComponent
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {A : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
 
 /-- The morphism of topoi `Sh(U_{n, étale}) → Sh(X_étale)` of Stacks 03G2 induced by the
@@ -71,12 +73,12 @@ abbrev baseChangeMorphism (n : SimplexCategory) :
 `a_n : U_n → X`**, read on the strict model of `U_{n, spaces, étale}`: it is the inverse image
 along base change by `a_n` followed by restriction along the realization. -/
 def componentAugmentationInverseImageRestrictIso (n : SimplexCategory) :
-    (SimplicialSiteSituation.Augmentation.componentAugmentation (etaleSituation A)
+    (CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation (etaleSituation A)
         (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
         (etaleAugmentation A) n).inverseImage ≅
       (baseChangeMorphism (A := A) n).inverseImage ⋙
         (sheafEquiv (A := A) n (Type (u + 1))).inverse :=
-  (SimplicialSiteSituation.Augmentation.restrictCompInverseImageIso (etaleSituation A)
+  (CategoryTheory.SimplicialSiteSituation.Augmentation.restrictCompInverseImageIso (etaleSituation A)
       (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
       (etaleAugmentation A) n).symm ≪≫
     etaleAugmentationRestrictInverseImageIso A n
@@ -97,18 +99,18 @@ def realizeMorphism (n : SimplexCategory) :
 `a_n : U_n → X`**, read on the strict model of `U_{n, spaces, étale}`: the abelian inverse image
 along base change by `a_n` followed by restriction of abelian sheaves along the realization. -/
 def componentInverseImageAbIso (n : SimplexCategory) :
-    SimplicialSiteSituation.Augmentation.componentInverseImageAb (etaleSituation A)
+    CategoryTheory.SimplicialSiteSituation.Augmentation.componentInverseImageAb (etaleSituation A)
         (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
         (etaleAugmentation A) n ≅
-      Sites.abelianInverseImage (baseChangeMorphism (A := A) n) ⋙
+      CategoryTheory.Sites.abelianInverseImage (baseChangeMorphism (A := A) n) ⋙
         (sheafEquiv (A := A) n AddCommGrpCat.{u + 1}).inverse :=
   StacksTag03LR.abelianInverseImageCompIso (baseChangeMorphism (A := A) n) (realizeMorphism n)
-      (SimplicialSiteSituation.Augmentation.componentAugmentation (etaleSituation A)
+      (CategoryTheory.SimplicialSiteSituation.Augmentation.componentAugmentation (etaleSituation A)
         (Cat.of (SpacesEtale B S hS A.right)) (SpacesEtale.topology B S hS A.right)
         (etaleAugmentation A) n)
       (componentAugmentationInverseImageRestrictIso n) ≪≫
-    Functor.isoWhiskerLeft (Sites.abelianInverseImage (baseChangeMorphism (A := A) n))
-      (Sites.abelianInverseImageIsoSheafPushforwardContinuous (realizeFunctor n)
+    Functor.isoWhiskerLeft (CategoryTheory.Sites.abelianInverseImage (baseChangeMorphism (A := A) n))
+      (CategoryTheory.Sites.abelianInverseImageIsoSheafPushforwardContinuous (realizeFunctor n)
         (precoverage (A := A) n).toGrothendieck
         (SpacesEtale.topology B S hS (A.left.obj (op n))) (realizeMorphism n) (Iso.refl _))
 
@@ -161,3 +163,4 @@ def realizeCohomologyIso (n : SimplexCategory) (q : ℕ) :
 end AlgebraicGeometry.Space.EtaleComponent
 
 end
+end Stacks

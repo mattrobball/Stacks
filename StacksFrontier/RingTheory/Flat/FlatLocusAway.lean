@@ -125,7 +125,7 @@ ring map, `M` a `B`-module and `T` a submonoid of `B`. If `M_q` is flat over `A`
 
 This is the direction of `Module.flat_localizedModule_iff_forall_flat_atPrime` that is not
 formal; see that statement and the implementation notes of this file. -/
-theorem _root_.Module.flat_localizedModule_of_forall_flat_atPrime {T : Submonoid B}
+theorem _root_.Stacks.Module.flat_localizedModule_of_forall_flat_atPrime {T : Submonoid B}
     (H : ∀ q : Ideal B, ∀ _ : q.IsPrime, T ≤ q.primeCompl →
       Module.Flat A (LocalizedModule q.primeCompl M)) :
     Module.Flat A (LocalizedModule T M) := by
@@ -163,7 +163,7 @@ of `B`, the localization `LocalizedModule T M` is flat over `A` exactly when `M_
 The forward implication is formal: `M_q` is a further localization of `LocalizedModule T M`, and
 a localization of an `A`-flat module is `A`-flat. The reverse implication is
 `Module.flat_localizedModule_of_forall_flat_atPrime`. -/
-theorem _root_.Module.flat_localizedModule_iff_forall_flat_atPrime {T : Submonoid B} :
+theorem _root_.Stacks.Module.flat_localizedModule_iff_forall_flat_atPrime {T : Submonoid B} :
     Module.Flat A (LocalizedModule T M) ↔
       ∀ q : Ideal B, ∀ _ : q.IsPrime, T ≤ q.primeCompl →
         Module.Flat A (LocalizedModule q.primeCompl M) := by
@@ -175,7 +175,7 @@ theorem _root_.Module.flat_localizedModule_iff_forall_flat_atPrime {T : Submonoi
 /-- **Flatness over a basic open from flatness at its primes.** If `M_q` is flat over `A` for
 every prime `q` of `B` with `g ∉ q`, then the localization of `M` away from `g` is flat over
 `A`. -/
-theorem _root_.Module.flat_localizedModule_away_of_forall_flat_atPrime {g : B}
+theorem _root_.Stacks.Module.flat_localizedModule_away_of_forall_flat_atPrime {g : B}
     (H : ∀ q : Ideal B, ∀ _ : q.IsPrime, g ∉ q →
       Module.Flat A (LocalizedModule q.primeCompl M)) :
     Module.Flat A (LocalizedModule (Submonoid.powers g) M) :=
@@ -189,7 +189,7 @@ of `B`, then there is `g ∉ q` such that the localization of `M` away from `g` 
 Openness of the flat locus is a statement about the *set* of primes at which the localization is
 flat; this is the same statement read as one flatness assertion over a basic open, which is the
 form in which it is used. -/
-theorem _root_.Module.exists_away_flat_localizedModule_of_flat_atPrime [IsNoetherianRing A]
+theorem _root_.Stacks.Module.exists_away_flat_localizedModule_of_flat_atPrime [IsNoetherianRing A]
     [Algebra.FiniteType A B] [Module.Finite B M] (q : Ideal B) [hq : q.IsPrime]
     (hflatq : Module.Flat A (LocalizedModule.AtPrime q M)) :
     ∃ g ∈ q.primeCompl, Module.Flat A (LocalizedModule (Submonoid.powers g) M) := by

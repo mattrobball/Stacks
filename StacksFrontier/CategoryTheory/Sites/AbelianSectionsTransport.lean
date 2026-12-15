@@ -37,9 +37,10 @@ All names are in the namespace `CategoryTheory`.
 * `opens_subcanonical`: the site of opens of a topological space is subcanonical.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe w v u
 
@@ -256,3 +257,4 @@ noncomputable def topPullbackYoneda {X Y : TopCat.{u}} (f : X ⟶ Y) (V : Opens 
 end CategoryTheory
 
 end
+end Stacks

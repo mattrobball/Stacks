@@ -23,9 +23,10 @@ The structure sheaf of a ringed site, viewed as a sheaf of (not necessarily comm
   commutativity forgotten.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -41,7 +42,7 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t s u v w
 
@@ -60,3 +61,4 @@ end RingedSite
 end AlgebraicGeometry
 
 end
+end Stacks

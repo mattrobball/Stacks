@@ -20,9 +20,11 @@ the `I`-adic completion of `B`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 namespace AdicCompletion
+open scoped _root_.AdicCompletion
 
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -31,7 +33,7 @@ the reduction of `A → B`. -/
 noncomputable def completionLevel (I : Ideal A) (n : ℕ) :
     AdicCompletion I A →ₐ[A] B ⧸ (I.map (algebraMap A B)) ^ n :=
   (Ideal.quotientMapₐ ((I.map (algebraMap A B)) ^ n) (Algebra.ofId A B)
-    (by rw [← Ideal.map_pow]; exact Ideal.le_comap_map)).comp (evalₐ I n)
+    (by rw [← Ideal.map_pow]; exact Ideal.le_comap_map)).comp (_root_.AdicCompletion.evalₐ I n)
 
 /-- The level maps `completionLevel` are compatible with the transition maps. -/
 theorem factor_completionLevel (I : Ideal A) {m n : ℕ} (hmn : m ≤ n) :
@@ -42,21 +44,21 @@ theorem factor_completionLevel (I : Ideal A) {m n : ℕ} (hmn : m ≤ n) :
   rw [← factorPow_evalₐ I hmn x]
   exact congr($(Ideal.Quotient.factorPow_comp_quotientMap (algebraMap A B) I
     (I.map (algebraMap A B)) hmn (by rw [← Ideal.map_pow]; exact Ideal.le_comap_map)
-    (by rw [← Ideal.map_pow]; exact Ideal.le_comap_map)) (evalₐ I n x))
+    (by rw [← Ideal.map_pow]; exact Ideal.le_comap_map)) (_root_.AdicCompletion.evalₐ I n x))
 
 /-- The completion of an algebra map, as an algebra map from the `I`-adic completion of the base
 to the completion of the algebra along the extended ideal. -/
 noncomputable def completionMap (I : Ideal A) :
     AdicCompletion I A →ₐ[A] AdicCompletion (I.map (algebraMap A B)) B :=
-  liftAlgHom _ (completionLevel I) (fun hmn => factor_completionLevel I hmn)
+  _root_.AdicCompletion.liftAlgHom _ (completionLevel I) (fun hmn => factor_completionLevel I hmn)
 
 /-- Level-`n` evaluation of `completionMap` sends a representative `a` of `x` to the class of
 `algebraMap A B a`. -/
 theorem evalₐ_completionMap (I : Ideal A) (n : ℕ) (x : AdicCompletion I A) (a : A)
-    (ha : evalₐ I n x = Ideal.Quotient.mk (I ^ n) a) :
-    evalₐ (I.map (algebraMap A B)) n (completionMap (B := B) I x) =
+    (ha : _root_.AdicCompletion.evalₐ I n x = Ideal.Quotient.mk (I ^ n) a) :
+    _root_.AdicCompletion.evalₐ (I.map (algebraMap A B)) n (completionMap (B := B) I x) =
       Ideal.Quotient.mk _ (algebraMap A B a) := by
-  rw [completionMap, evalₐ_liftAlgHom _ (completionLevel I)
+  rw [completionMap, _root_.AdicCompletion.evalₐ_liftAlgHom _ (completionLevel I)
     (fun hmn => factor_completionLevel I hmn)]
   simp [completionLevel, ha]
 
@@ -128,3 +130,4 @@ public lemma adicCompletionMap_comp_algebraMap {A : Type u} {B : Type v}
       (algebraMap B (AdicCompletion I B)).comp f :=
   RingHom.ext fun _ => AdicCompletion.ext_evalₐ fun _ => by
     simp [adicCompletionMap_evalₐ]
+end Stacks

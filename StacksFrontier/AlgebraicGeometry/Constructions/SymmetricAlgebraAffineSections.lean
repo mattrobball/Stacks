@@ -133,12 +133,12 @@ variable {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] {V : X.Opens}
 
 /-- The homogeneous pieces of `Sym(ℰ)`, as a `ℤ`-indexed family of presheaves of modules. -/
 abbrev symPiece (n : ℤ) : PresheafOfModules.{u} X.ringCatSheaf.obj :=
-  ((Scheme.Modules.symmetricAlgebra X E).piece n).val
+  ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece n).val
 
 /-- `Sym(ℰ)` read as a graded algebra of presheaves of modules, which is the shape its ungraded
 realization is formed from. -/
 abbrev symPresheafAlgebra : Stacks.GradedAlgebra (symPiece E) :=
-  (Scheme.Modules.symmetricAlgebra X E).toPresheafGradedAlgebra
+  (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).toPresheafGradedAlgebra
 
 /-- **`Sym(ℰ)` is a quasi-coherent algebra sheaf**, at the
 `AlgebraicGeometry.Scheme.Modules` spelling of the module sheaf. This restates
@@ -147,8 +147,8 @@ at the `SheafOfModules X.ringCatSheaf` spelling; `AlgebraicGeometry.Scheme.Modul
 and instance search does not see through it. -/
 instance isQuasicoherentAlgebra_symmetricAlgebraSheaf :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
-      (Scheme.Modules.symmetricAlgebraSheaf X E) :=
-  Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf X E
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E) :=
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf X E
 
 /-! ### The sheafification unit in a single degree -/
 
@@ -159,15 +159,15 @@ degree-`n` piece of the sectionwise symmetric algebra being `SymPow.symmetricPow
 which is `SymPow.symmetricPower n` on the nose. -/
 def pieceUnit (n : ℕ) :
     SymPow.symmetricPower n Γ(X, V) Γ(E, V) ≃+ ((symPiece E (n : ℤ)).obj (op V)) :=
-  AddEquiv.mk' (Scheme.Modules.symmetricAlgebraPieceEquiv E hV (n : ℤ))
-    fun x y => map_add ((sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-      (symPowInt (n : ℤ) E.val)).app (op V)).hom x y
+  AddEquiv.mk' (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceEquiv E hV (n : ℤ))
+    fun x y => map_add ((PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+      (PresheafOfModules.symPowInt (n : ℤ) E.val)).app (op V)).hom x y
 
 /-- `Stacks.SymAlgSections.pieceUnit` is evaluation of the sheafification unit at `V`. -/
 theorem pieceUnit_apply (n : ℕ) (x : SymPow.symmetricPower n Γ(X, V) Γ(E, V)) :
     pieceUnit E hV n x =
-      Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-        (symPowInt (n : ℤ) E.val)) (op V) x := rfl
+      Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+        (PresheafOfModules.symPowInt (n : ℤ) E.val)) (op V) x := rfl
 
 /-! ### The sheafification unit, assembled over the nonnegative degrees -/
 
@@ -237,10 +237,10 @@ theorem symPowerIncl_one (x : SymPow.symmetricPower 0 Γ(X, V) Γ(E, V))
     (hx : (x : SymmetricAlgebra Γ(X, V) Γ(E, V)) = 1) :
     symPowerIncl E hV 0 x = 1 :=
   (congrArg (DirectSum.of (fun m : ℤ => ((symPiece E m).obj (op V) : Type u)) 0)
-      ((congrArg (Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-            (symPowInt (0 : ℤ) E.val)) (op V))
-          (Subtype.ext hx : x = (symPowIntGradedAlgebra E.val).one.eval (op V))).trans
-        ((symPowIntGradedAlgebra E.val).sheafify_one_eval
+      ((congrArg (Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+            (PresheafOfModules.symPowInt (0 : ℤ) E.val)) (op V))
+          (Subtype.ext hx : x = (PresheafOfModules.symPowIntGradedAlgebra E.val).one.eval (op V))).trans
+        ((PresheafOfModules.symPowIntGradedAlgebra E.val).sheafify_one_eval
           (𝟙 X.ringCatSheaf.obj) (op V)).symm)).trans
     ((symPresheafAlgebra E).one_eq_incl (op V)).symm
 
@@ -256,10 +256,10 @@ theorem symPowerIncl_mul (i j : ℕ)
   Eq.symm
     (((symPresheafAlgebra E).incl_mul_incl (i : ℤ) (j : ℤ) _ _).trans
       (congrArg (DirectSum.of (fun m : ℤ => ((symPiece E m).obj (op V) : Type u)) _)
-        (((symPowIntGradedAlgebra E.val).sheafify_mul_unit (𝟙 X.ringCatSheaf.obj)
+        (((PresheafOfModules.symPowIntGradedAlgebra E.val).sheafify_mul_unit (𝟙 X.ringCatSheaf.obj)
             (i : ℤ) (j : ℤ) (op V) a b).trans
-          (congrArg (Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-              (symPowInt ((i : ℤ) + (j : ℤ)) E.val)) (op V))
+          (congrArg (Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+              (PresheafOfModules.symPowInt ((i : ℤ) + (j : ℤ)) E.val)) (op V))
             (Subtype.ext hc.symm)))))
 
 /-- **The degreewise sheafification unit as a ring homomorphism** out of the external direct sum
@@ -296,7 +296,7 @@ the homogeneous pieces of `Sym(ℰ)`.** The degreewise unit is bijective because
 `Sym(ℰ)` are zero. -/
 theorem bijective_ofSymPowers : Function.Bijective (ofSymPowers E hV) := by
   have hzero : ∀ n : ℤ, n < 0 → Subsingleton ((symPiece E n).obj (op V)) := fun n hn =>
-    subsingleton_of_isZero (Scheme.Modules.isZero_symmetricAlgebra_piece X E n hn) (op V)
+    subsingleton_of_isZero (AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece X E n hn) (op V)
   have hcomp : Function.Bijective fun z => directSumNatToIntApp (symPiece E) (op V)
       (natSumUnit E hV z) :=
     (bijective_directSumNatToIntApp (symPiece E) (op V) hzero).comp (bijective_natSumUnit E hV)
@@ -316,12 +316,12 @@ open of a scheme and `ℰ` a quasi-coherent `𝒪_X`-module: the sections of the
 the sections of `ℰ`. -/
 @[ega "II 1.7.6" "partial"]
 def symSectionsRingEquiv : SymmetricAlgebra Γ(X, V) Γ(E, V) ≃+*
-    ((Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op V)) :=
+    ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).right.obj.obj (op V)) :=
   (DirectSum.decomposeRingEquiv
       (fun n : ℕ => SymPow.symmetricPower n Γ(X, V) Γ(E, V))).trans
     ((symPowersRingEquiv E hV).trans
-      (Stacks.RelativeSpec.totalSectionsRingEquiv X (Scheme.Modules.symmetricAlgebra X E)
-        (Scheme.Modules.symmetricAlgebra_mul_comm X E) hV))
+      (Stacks.RelativeSpec.totalSectionsRingEquiv X (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) hV))
 
 /-- The image of `r : Γ(X, V)` in the degree-zero symmetric power `Sym⁰_{Γ(X, V)}(Γ(ℰ, V))`. -/
 def symOne (r : Γ(X, V)) : SymPow.symmetricPower 0 Γ(X, V) Γ(E, V) :=
@@ -346,22 +346,22 @@ private theorem structureMap_eq (r : X.ringCatSheaf.obj.obj (op V)) :
     (symPresheafAlgebra E).structureMap (op V) r =
       ofSymPowers E hV (DirectSum.of
         (fun m : ℕ => (SymPow.symmetricPower m Γ(X, V) Γ(E, V) : Type u)) 0 (symOne E r)) := by
-  have hone := (symPowIntGradedAlgebra E.val).sheafify_one_eval (𝟙 X.ringCatSheaf.obj) (op V)
-  have hlin := ((sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-    (symPowInt (0 : ℤ) E.val)).app (op V)).hom.map_smul r
-      ((symPowIntGradedAlgebra E.val).one.eval (op V))
-  have h3 : r • (Scheme.Modules.symmetricAlgebra X E).one.eval (op V) =
-      Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-        (symPowInt (0 : ℤ) E.val)) (op V) (symOne E r) :=
+  have hone := (PresheafOfModules.symPowIntGradedAlgebra E.val).sheafify_one_eval (𝟙 X.ringCatSheaf.obj) (op V)
+  have hlin := ((PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+    (PresheafOfModules.symPowInt (0 : ℤ) E.val)).app (op V)).hom.map_smul r
+      ((PresheafOfModules.symPowIntGradedAlgebra E.val).one.eval (op V))
+  have h3 : r • (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).one.eval (op V) =
+      Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+        (PresheafOfModules.symPowInt (0 : ℤ) E.val)) (op V) (symOne E r) :=
     ((congrArg (fun y => r • y) hone).trans hlin.symm).trans
-      (congrArg (Hom.app (sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
-          (symPowInt (0 : ℤ) E.val)) (op V))
+      (congrArg (Hom.app (PresheafOfModules.sheafifyUnit (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)
+          (PresheafOfModules.symPowInt (0 : ℤ) E.val)) (op V))
         (Subtype.ext
           (Algebra.algebraMap_eq_smul_one (R := Γ(X, V))
             (A := SymmetricAlgebra Γ(X, V) Γ(E, V)) r).symm))
   exact Eq.trans
     (((symPresheafAlgebra E).incl_smul (0 : ℤ) r
-          ((Scheme.Modules.symmetricAlgebra X E).one.eval (op V))).symm.trans
+          ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).one.eval (op V))).symm.trans
       (congrArg (DirectSum.of (fun m : ℤ => ((symPiece E m).obj (op V) : Type u)) 0) h3))
     ((ofSymPowers_of E hV 0 (symOne E r)).trans
       (symPowerIncl_apply E hV 0 (symOne E r))).symm
@@ -371,7 +371,7 @@ the structural ring map of `Sym(ℰ)` over an affine open *is* the structure map
 algebra, and not merely isomorphic to one in a way that forgets the base. -/
 theorem symSectionsRingEquiv_algebraMap (r : Γ(X, V)) :
     symSectionsRingEquiv E hV (algebraMap Γ(X, V) (SymmetricAlgebra Γ(X, V) Γ(E, V)) r) =
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom r := by
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom r := by
   have h : ofSymPowers E hV (DirectSum.decompose
       (fun n : ℕ => SymPow.symmetricPower n Γ(X, V) Γ(E, V))
       (algebraMap Γ(X, V) (SymmetricAlgebra Γ(X, V) Γ(E, V)) r)) =
@@ -379,8 +379,8 @@ theorem symSectionsRingEquiv_algebraMap (r : Γ(X, V)) :
     (congrArg (ofSymPowers E hV) (decompose_algebraMap E r)).trans
       (structureMap_eq E hV r).symm
   exact congrArg (fun z => Stacks.RelativeSpec.totalSectionsRingEquiv X
-    (Scheme.Modules.symmetricAlgebra X E)
-    (Scheme.Modules.symmetricAlgebra_mul_comm X E) hV z) h
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm X E) hV z) h
 
 /-! ### Finite presentation -/
 
@@ -392,7 +392,7 @@ of finite presentation.** Over an affine open it is the structure map of
 algebra by `Stacks.SymAlg.finitePresentation`. -/
 theorem finitePresentation_app [E.IsFinitePresentation] :
     RingHom.FinitePresentation
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom := by
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom := by
   have hmod : Module.FinitePresentation Γ(X, V) Γ(E, V) :=
     AlgebraicGeometry.finitePresentation_sections_on_affine E ⟨V, hV⟩
   have halg : RingHom.FinitePresentation
@@ -401,14 +401,14 @@ theorem finitePresentation_app [E.IsFinitePresentation] :
   have htr := RingHom.finitePresentation_respectsIso.1 _ (symSectionsRingEquiv E hV) halg
   refine (show (symSectionsRingEquiv E hV).toRingHom.comp
     (algebraMap Γ(X, V) (SymmetricAlgebra Γ(X, V) Γ(E, V))) =
-      ((Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom from ?_) ▸ htr
+      ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E).hom.hom.app (op V)).hom from ?_) ▸ htr
   exact RingHom.ext fun r => symSectionsRingEquiv_algebraMap E hV r
 
 /-- **`Sym(ℰ)` is an algebra sheaf of finite presentation** for `ℰ` quasi-coherent of finite
 presentation. -/
 theorem isFinitePresentation_symmetricAlgebraSheaf [E.IsFinitePresentation] :
     Stacks.RelativeSpec.AlgebraSheaf.IsFinitePresentation
-      (Scheme.Modules.symmetricAlgebraSheaf X E) :=
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E) :=
   fun _ hU => finitePresentation_app E hU
 
 /-- **`Sym(ℰ)` is a quasi-coherent algebra of finite presentation** for `ℰ` quasi-coherent of
@@ -416,16 +416,16 @@ finite presentation. This is the statement in the vocabulary of
 `AlgebraicGeometry.Scheme.QuasicoherentAlgebra`; quasi-coherence is
 `Stacks.SymAlgSections.isQuasicoherentAlgebra_symmetricAlgebraSheaf`. -/
 theorem isOfFinitePresentation_symmetricAlgebraSheaf [E.IsFinitePresentation] :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation
-      (Scheme.Modules.symmetricAlgebraSheaf X E) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E) :=
   isFinitePresentation_symmetricAlgebraSheaf E
 
 /-- **The projection `𝐕(ℰ) ⟶ X` of the vector bundle of a quasi-coherent module of finite
 presentation is locally of finite presentation.** -/
 theorem locallyOfFinitePresentation_vectorBundleToBase [E.IsFinitePresentation] :
-    LocallyOfFinitePresentation (Scheme.Modules.vectorBundleToBase X E) :=
+    LocallyOfFinitePresentation (AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X E) :=
   Stacks.AffineAlgebraEquivalence.locallyOfFinitePresentation_relativeSpecToBase
-    (Scheme.Modules.symmetricAlgebraSheaf X E)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E)
     (isFinitePresentation_symmetricAlgebraSheaf E)
 
 end Stacks.SymAlgSections

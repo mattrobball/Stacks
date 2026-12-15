@@ -92,9 +92,10 @@ needed for this implication.
 * [Stacks Project, Tag 0AIA](https://stacks.math.columbia.edu/tag/0AIA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -107,11 +108,11 @@ private theorem mono_sheafifiedYoneda_map_of_closedImmersion
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {U V : BigAffineFppf B S hS} (g : U ⟶ V)
     (hg : IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map g)) :
-    Mono ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    Mono ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       ((BigAffineFppf.inclusion B S hS).map g)) := by
   have : IsClosedImmersion ((BigFppfOver.toScheme B S hS).map
     ((BigAffineFppf.inclusion B S hS).map g)) := hg
-  exact Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS) _
+  exact CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS) _
     inferInstance
 
 /-- If the transition morphisms are closed immersions, each colimit injection of the represented
@@ -124,8 +125,8 @@ private theorem mono_colimit_ι_of_closedImmersion
       IsClosedImmersion ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (i : I) :
     Mono (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) :=
-  Sheaf.mono_colimit_ι_of_mono_transition _
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) :=
+  CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition _
     (fun _ _ g => mono_sheafifiedYoneda_map_of_closedImmersion B S hS (D.map g) (hD g)) i
 
 /-- The identity of a represented presheaf has the property `P` (after pulling it back to schemes)
@@ -165,7 +166,7 @@ private theorem exists_factor_through_thickening_no_affine_hypothesis
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hY : IsAlgebraicSpace B S hS Y)
     (hYqc : Space.IsQuasiCompactSpace B S hS Y)
@@ -173,17 +174,17 @@ private theorem exists_factor_through_thickening_no_affine_hypothesis
       (Type (u + 1))).obj (Y ⋙ uliftFunctor.{u + 1, u}) ⟶ X) :
     ∃ i : I, ∃ g : (presheafToSheaf (BigFppfOver.topology B S hS)
         (Type (u + 1))).obj (Y ⋙ uliftFunctor.{u + 1, u}) ⟶
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (D.obj i)),
       g ≫ colimit.ι
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫
         e.inv = f := by
   classical
   let J := BigFppfOver.topology B S hS
   let q := BigFppfOver.toScheme B S hS
   obtain ⟨U, a, hUcompact, hasurj, hYEtale⟩ := hYqc
-  have hloc := _root_.AlgebraicGeometry.isLocallySurjective_of_surjective_etale B S hS a hasurj
+  have hloc := isLocallySurjective_of_surjective_etale B S hS a hasurj
     (hYEtale U (𝟙 (yoneda.obj U))
       (presheaf_id_yoneda_of_isIso B S hS @Etale.{u} (fun _ _ => inferInstance) U))
   let aLift := Functor.whiskerRight a uliftFunctor.{u + 1, u}
@@ -192,33 +193,33 @@ private theorem exists_factor_through_thickening_no_affine_hypothesis
       (by rintro _ _ ⟨t, ht⟩; exact ⟨ULift.up t, congrArg ULift.up ht⟩)
       (hloc.imageSieve_mem s.down)⟩
   let A := (presheafToSheaf J (Type (u + 1))).obj (Y ⋙ uliftFunctor.{u + 1, u})
-  let p : (Sheaf.sheafifiedYoneda J).obj U ⟶ A :=
+  let p : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ A :=
     (presheafToSheaf J (Type (u + 1))).map aLift
   have hp : Epi p := (Sheaf.isLocallySurjective_iff_epi p).1
     ((Presheaf.isLocallySurjective_presheafToSheaf_map_iff J aLift).2 hlocLift)
-  let F := D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
+  let F := D ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
   have htrans : ∀ i j (g : i ⟶ j), Mono (F.map g) := fun i j g =>
     mono_sheafifiedYoneda_map_of_closedImmersion B S hS (D.map g) (hD g)
   let G := (sheafSections J (Type (u + 1))).obj (op U)
-  let α : (Sheaf.sheafifiedYoneda J).obj U ⟶ colimit F := p ≫ f ≫ e.hom
+  let α : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ colimit F := p ≫ f ≫ e.hom
   have hbij : Function.Bijective (colimit.post F G) :=
-    (Sheaf.injective_and_bijective_colimit_post_sheafSections J F U).2.2.1
+    (CategoryTheory.Sheaf.injective_and_bijective_colimit_post_sheafSections J F U).2.2.1
       (isQuasiCompactObject_over_of_compact_scheme B S hS U) htrans
-  obtain ⟨z, hz⟩ := hbij.2 ((Sheaf.sectionEquiv J) α)
+  obtain ⟨z, hz⟩ := hbij.2 ((CategoryTheory.Sheaf.sectionEquiv J) α)
   let Fsec := F ⋙ G
   obtain ⟨i, x, hx⟩ := Concrete.isColimit_exists_rep Fsec (colimit.isColimit Fsec) z
-  let gi : (Sheaf.sheafifiedYoneda J).obj U ⟶ F.obj i := (Sheaf.sectionEquiv J).symm x
+  let gi : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ F.obj i := (CategoryTheory.Sheaf.sectionEquiv J).symm x
   have hgi : gi ≫ colimit.ι F i = α := by
-    apply (Sheaf.sectionEquiv J).injective
+    apply (CategoryTheory.Sheaf.sectionEquiv J).injective
     calc
-      (Sheaf.sectionEquiv J) (gi ≫ colimit.ι F i) = (colimit.ι F i).hom.app (op U) x := by
-        rw [Sheaf.sectionEquiv_comp]
+      (CategoryTheory.Sheaf.sectionEquiv J) (gi ≫ colimit.ι F i) = (colimit.ι F i).hom.app (op U) x := by
+        rw [CategoryTheory.Sheaf.sectionEquiv_comp]
         exact congrArg ((colimit.ι F i).hom.app (op U))
-          ((Sheaf.sectionEquiv J).apply_symm_apply x)
+          ((CategoryTheory.Sheaf.sectionEquiv J).apply_symm_apply x)
       _ = colimit.post F G (colimit.ι Fsec i x) :=
         (ConcreteCategory.congr_hom (colimit.ι_post F G i) x).symm
       _ = colimit.post F G z := congrArg (colimit.post F G) hx
-      _ = (Sheaf.sectionEquiv J) α := hz
+      _ = (CategoryTheory.Sheaf.sectionEquiv J) α := hz
   have hmColim : Mono (colimit.ι F i) := mono_colimit_ι_of_closedImmersion B S hS I D hD i
   have : StrongEpi p := strongEpi_of_epi p
   let sq : CommSq gi p (colimit.ι F i) (f ≫ e.hom) := ⟨by simpa [α] using hgi⟩
@@ -238,19 +239,19 @@ private theorem exists_factor_from_affine_stage
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : X ≅ colimit
       (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (U : BigFppfOver B S hS)
     (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (f : (Sheaf.sheafifiedYoneda
+    (f : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).obj U ⟶ X) :
-    ∃ i : D, ∃ g : (Sheaf.sheafifiedYoneda
+    ∃ i : D, ∃ g : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).obj U ⟶
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj (E.obj i)),
       g ≫ colimit.ι
         (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda
+          CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS)) i ≫ e.inv = f := by
   let q := BigFppfOver.toScheme B S hS
   have hcompact : CompactSpace (q.obj U) := by
@@ -284,17 +285,17 @@ private theorem exists_factor_to_stage_of_closedImmersion
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : X ≅ colimit
       (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (V : BigAffineFppf B S hS)
-    (f : (Sheaf.sheafifiedYoneda
+    (f : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).obj ((BigAffineFppf.inclusion B S hS).obj V) ⟶ X) :
     ∃ (i : D) (g : V ⟶ E.obj i),
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map g) ≫
         colimit.ι
           (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda
+            CategoryTheory.Sheaf.sheafifiedYoneda
               (BigFppfOver.topology B S hS)) i ≫ e.inv = f := by
   let U := (BigAffineFppf.inclusion B S hS).obj V
   let q := BigFppfOver.toScheme B S hS
@@ -308,8 +309,8 @@ private theorem exists_factor_to_stage_of_closedImmersion
   obtain ⟨i, g', hg'⟩ := exists_factor_through_thickening_no_affine_hypothesis B S hS D E hE X e
     (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U) hqc f
   have : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
-  obtain ⟨g₀, hg₀⟩ := (Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)).map_surjective
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  obtain ⟨g₀, hg₀⟩ := (CategoryTheory.Sheaf.sheafifiedYoneda_full (BigFppfOver.topology B S hS)).map_surjective
     (show F.obj U ⟶ F.obj ((BigAffineFppf.inclusion B S hS).obj (E.obj i)) from g')
   obtain ⟨g, hg⟩ := Functor.Full.map_surjective (F := BigAffineFppf.inclusion B S hS) g₀
   exact ⟨i, g, by rwa [hg, hg₀]⟩
@@ -353,7 +354,7 @@ private theorem weak_quotient_colimit_injection_mono
     [IsDirected (WeakIdeals A) (· ≤ ·)] (J : WeakIdeals A) :
     Mono (colimit.ι
       (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)) J) := by
   exact mono_colimit_ι_of_closedImmersion B S hS _ P.diagram
     (fun _ _ f => weak_quotient_transition_closed_immersion B S hS A X P f) J
@@ -573,22 +574,22 @@ private theorem exists_factor_to_weak_stage
         ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)))
     (i : I) :
     ∃ (K : WeakIdeals A) (f : D.obj i ⟶ P.diagram.obj K),
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map f) ≫
         colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda
+          CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS)) K ≫ P.colimitIso.inv =
       colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)) i ≫ eD.inv := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let e : X ≅ colimit
       (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙ F) := P.colimitIso
   have : Nonempty (WeakIdeals A) := TopologicalRing.nonempty_weakIdealOfDefinitionIndex hA.1
@@ -616,18 +617,18 @@ theorem exists_factor_to_affine_stage
         ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)))
     (V : BigAffineFppf B S hS)
-    (a : (Sheaf.sheafifiedYoneda
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).obj
         ((BigAffineFppf.inclusion B S hS).obj V) ⟶ X) :
     ∃ (j : I) (g : V ⟶ D.obj j),
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map g) ≫
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda
+          CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS)) j ≫ eD.inv = a := by
   exact exists_factor_to_stage_of_closedImmersion B S hS I D (fun _ _ f => (hD f).1) X eD V a
 
@@ -637,18 +638,18 @@ private theorem eq_of_sheafifiedYoneda_map_comp_eq
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {U V : BigAffineFppf B S hS} {Z : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (a b : U ⟶ V)
-    (z : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+    (z : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
       ((BigAffineFppf.inclusion B S hS).obj V) ⟶ Z) [Mono z]
-    (h : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (h : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map a) ≫ z =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map b) ≫ z) :
     a = b := by
   have : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
-  have : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
-    Sheaf.sheafifiedYoneda_faithful (BigFppfOver.topology B S hS)
+  have : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).Faithful :=
+    CategoryTheory.Sheaf.sheafifiedYoneda_faithful (BigFppfOver.topology B S hS)
   exact Functor.map_injective (F := BigAffineFppf.inclusion B S hS)
-    (Functor.map_injective (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (Functor.map_injective (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       ((cancel_mono z).1 h))
 
 private theorem factor_map_isThickening
@@ -665,23 +666,23 @@ private theorem factor_map_isThickening
         ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)))
     (i : I) (K : WeakIdeals A) (f : D.obj i ⟶ P.diagram.obj K)
-    (hf : (Sheaf.sheafifiedYoneda
+    (hf : (CategoryTheory.Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map f) ≫
       colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K ≫
       P.colimitIso.inv =
       colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫
       eD.inv) :
     Stacks.Thickenings.IsThickening
       ((BigAffineFppf.toScheme B S hS).map f) := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigAffineFppf.inclusion B S hS
   let GD := D ⋙ T ⋙ F
   let GP := P.diagram ⋙ T ⋙ F
@@ -876,17 +877,17 @@ private theorem weak_stage_map_of_colimit_eq
     (P : WeakIdealColimitPresentation B S hS A X)
     [Nonempty (WeakIdeals A)] [IsDirected (WeakIdeals A) (· ≤ ·)]
     {J K : WeakIdeals A} (g : P.diagram.obj J ⟶ P.diagram.obj K)
-    (hcol : (Sheaf.sheafifiedYoneda
+    (hcol : (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map g) ≫
         colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K =
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) K =
         colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) J) :
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) J) :
     ∃ h : J ≤ K, g = P.diagram.map (homOfLE h) := by
   classical
   let T := BigAffineFppf.inclusion B S hS
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let GP := P.diagram ⋙ T ⋙ F
   obtain ⟨L, hJL, hKL⟩ := (inferInstance : IsDirected (WeakIdeals A) (· ≤ ·)).directed J K
   let tJL := P.diagram.map (homOfLE hJL)
@@ -1019,21 +1020,21 @@ public theorem presentation_quotients_cofinal
         ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     ∃ (J : I → WeakIdeals A) (e : ∀ i, D.obj i ≅ P.diagram.obj (J i)),
       (∀ ⦃i j : I⦄ (f : i ⟶ j),
         ∃ h : J i ≤ J j,
           D.map f ≫ (e j).hom =
             (e i).hom ≫ P.diagram.map (homOfLE h)) ∧
       (∀ i : I,
-        (Sheaf.sheafifiedYoneda
+        (CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)).map
             ((BigAffineFppf.inclusion B S hS).map (e i).hom) ≫
           colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (J i) ≫
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (J i) ≫
           P.colimitIso.inv =
         colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫
           eD.inv) ∧
       (∀ K : WeakIdeals A, ∃ i : I, K ≤ J i) := by
   classical
@@ -1055,23 +1056,23 @@ public theorem presentation_quotients_cofinal
     bigAffineIso_of_schemeIso_over B S hS (D.obj i) (P.diagram.obj (J i))
       (eScheme i) (hbase i)
   have htransitionColimit (i : I) :
-      (Sheaf.sheafifiedYoneda
+      (CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map
             (P.diagram.map (homOfLE (hJK i)))) ≫
         colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda
+          CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS)) (K i) =
       colimit.ι (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda
+        CategoryTheory.Sheaf.sheafifiedYoneda
           (BigFppfOver.topology B S hS)) (J i) := by
     change (P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda
+      CategoryTheory.Sheaf.sheafifiedYoneda
         (BigFppfOver.topology B S hS)).map
           (homOfLE (hJK i)) ≫ _ = _
     exact colimit.w (F := P.diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (homOfLE (hJK i))
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (homOfLE (hJK i))
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let T := BigAffineFppf.inclusion B S hS
   let GP := P.diagram ⋙ T ⋙ F
   let GD := D ⋙ T ⋙ F
@@ -1291,7 +1292,7 @@ public theorem exists_stageQuotientIso_of_weakIdealColimitPresentation
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     ∃ (J : I → WeakIdeals A)
       (χ : ∀ k : I, CommRingCat.of (A ⧸ (J k).val) ≅
         Scheme.Γ.obj (Opposite.op ((BigAffineFppf.toScheme B S hS).obj (D.obj k)))),
@@ -1374,7 +1375,7 @@ theorem hasSurjectiveSectionProjections_of_weakIdealColimitPresentation
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     (eD : X ≅ colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     HasSurjectiveSectionProjections B S hS D := by
   classical
   obtain ⟨J, χ, hcompat, -⟩ :=
@@ -1431,3 +1432,4 @@ theorem hasAllSurjectivePresentations_of_exists_weaklyAdmissible
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

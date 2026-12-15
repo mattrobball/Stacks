@@ -46,13 +46,15 @@ Sobriety (every irreducible closed subset has a *unique* generic point) is the c
 
 @[expose] public section
 
+namespace Stacks
 namespace TopologicalSpace
+open scoped _root_.TopologicalSpace
 
 /-- A topological space `X` is *locally Noetherian* if every point of `X` has
 an open neighbourhood that is Noetherian in the induced subspace topology. -/
 @[ega "0 2.2.1", sga "4 VI 2.15"]
 def IsLocallyNoetherianSpace (X : Type*) [TopologicalSpace X] : Prop :=
-  ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ NoetherianSpace U
+  ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ _root_.TopologicalSpace.NoetherianSpace U
 
 /-- A non-trivial specialization `x ⤳ y` (with `x ≠ y`) is *immediate* if
 there is no intermediate point `z`, i.e. no `z` with `x ⤳ z`, `z ⤳ y` and
@@ -481,7 +483,7 @@ of `W` lies in an irreducible component containing `x`, and every point `p ∈ W
 irreducible components `C₁`, `C₂` through `x` lies in an irreducible closed `D ⊆ C₁ ∩ C₂`
 containing `x`. -/
 lemma exists_overlap_controlled_open
-    (X : Type*) [TopologicalSpace X] [NoetherianSpace X]
+    (X : Type*) [TopologicalSpace X] [_root_.TopologicalSpace.NoetherianSpace X]
     (x : X) :
     ∃ W : Set X, IsOpen W ∧ x ∈ W ∧
       (∀ p ∈ W, ∃ C ∈ irreducibleComponents X, x ∈ C ∧ p ∈ C) ∧
@@ -489,7 +491,7 @@ lemma exists_overlap_controlled_open
         x ∈ C₁ → x ∈ C₂ → ∀ p ∈ W, p ∈ C₁ → p ∈ C₂ →
           ∃ D : Set X, IsIrreducible D ∧ IsClosed D ∧ D ⊆ C₁ ∧ D ⊆ C₂ ∧ x ∈ D ∧ p ∈ D) := by
   classical
-  have hfin : (irreducibleComponents X).Finite := NoetherianSpace.finite_irreducibleComponents
+  have hfin : (irreducibleComponents X).Finite := _root_.TopologicalSpace.NoetherianSpace.finite_irreducibleComponents
   have bad_pair : ∀ C₁ C₂ : Set X, C₁ ∈ irreducibleComponents X → C₂ ∈ irreducibleComponents X →
     x ∈ C₁ → x ∈ C₂ →
     ∃ bad₁₂ : Set X, IsClosed bad₁₂ ∧ x ∉ bad₁₂ ∧
@@ -503,7 +505,7 @@ lemma exists_overlap_controlled_open
     let x' : ↥(C₁ ∩ C₂) := ⟨x, hx_inter⟩
     set bad_comps := {D ∈ irreducibleComponents (↥(C₁ ∩ C₂)) | x' ∉ D}
     have hbad_comps_fin : bad_comps.Finite :=
-      (NoetherianSpace.finite_irreducibleComponents).subset (fun D hD => hD.1)
+      (_root_.TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).subset (fun D hD => hD.1)
     refine ⟨⋃ D ∈ bad_comps, (Subtype.val '' D : Set X), ?_, ?_, ?_⟩
     · apply hbad_comps_fin.isClosed_biUnion
       intro D hD
@@ -587,7 +589,7 @@ lemma exists_overlap_controlled_open
 `D ⊆ C₁ ∩ C₂` contains both `x` and `p`, then `codim (closure {p}) C₁ - codim (closure {x}) C₁`
 equals `codim (closure {p}) C₂ - codim (closure {x}) C₂`. -/
 lemma codim_sub_codim_eq_of_common_subset
-    {X : Type*} [TopologicalSpace X] [NoetherianSpace X]
+    {X : Type*} [TopologicalSpace X] [_root_.TopologicalSpace.NoetherianSpace X]
     [QuasiSober X] [T0Space X]
     (hCat : IsTopologicallyCatenary X)
     (x : X) (C₁ C₂ : Set X)
@@ -629,7 +631,7 @@ function, namely `δ p = codim (closure {x}) C - codim (closure {p}) C` for any 
 component `C` containing both `x` and `p`. -/
 @[sga "6 X 1.6" "special case"]
 lemma nonempty_dimensionFunction_of_overlap_controlled
-    (X : Type*) [TopologicalSpace X] [NoetherianSpace X]
+    (X : Type*) [TopologicalSpace X] [_root_.TopologicalSpace.NoetherianSpace X]
     [QuasiSober X] [T0Space X]
     (hCat : IsTopologicallyCatenary X)
     (x : X) (W : Set X) (hW_open : IsOpen W)
@@ -714,7 +716,7 @@ lemma nonempty_dimensionFunction_of_overlap_controlled
 /-- In a Noetherian sober catenary space every point has an open neighbourhood carrying a
 dimension function. -/
 lemma exists_isOpen_nonempty_dimensionFunction
-    (X : Type*) [TopologicalSpace X] [NoetherianSpace X]
+    (X : Type*) [TopologicalSpace X] [_root_.TopologicalSpace.NoetherianSpace X]
     [QuasiSober X] [T0Space X]
     (hCat : IsTopologicallyCatenary X)
     (x : X) :
@@ -786,3 +788,4 @@ theorem exists_open_nhd_with_dimension_function
     nonempty_dimensionFunction_image_val V W hWdim⟩
 
 end TopologicalSpace
+end Stacks

@@ -47,7 +47,7 @@ private theorem inverseImageBaseMap_eq_of_base_of_comp {W' X' : Scheme.{u}} (g' 
     (h : inverseImageBase f' ⟶ inverseImageBase c') (hb : h.hom.base = g'.base)
     (hc : h ≫ inverseImageBaseProjection c' = inverseImageBaseProjection f') :
     inverseImageBaseMap g' f' c' (𝟙 S) w = h := by
-  refine RingedSpace.inverseImage_hom_ext S.toRingedSpace c'.base _ _ ?_ ?_
+  refine AlgebraicGeometry.RingedSpace.inverseImage_hom_ext S.toRingedSpace c'.base _ _ ?_ ?_
   · change 𝟙 _ ≫ g'.base = h.hom.base
     exact (Category.id_comp _).trans hb.symm
   · refine (inverseImageBaseMap_comp_inverseImageBaseProjection g' f' c' (𝟙 S) w).trans ?_
@@ -73,7 +73,7 @@ theorem inverseImageBaseMap_eq_of_comp {W' : Scheme.{u}} (g' : W' ⟶ X) (f' : W
 /-- The transported canonical morphism has underlying map that of `p`. -/
 theorem relativeInverseImageProjectionOfFactors_base {W' X' S' : Scheme.{u}} (p : W' ⟶ X')
     (c' : X' ⟶ S') (g'' : W' ⟶ S') (hg : p ≫ c' = g'') :
-    (FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors
+    (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.relativeInverseImageProjectionOfFactors
         p c' g'' hg).hom.base = p.base := by
   subst hg
   rfl

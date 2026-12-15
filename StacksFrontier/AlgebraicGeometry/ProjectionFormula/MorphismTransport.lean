@@ -62,7 +62,7 @@ and of `f ∣_ V`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.RingedSpace
 open Stacks.AlgebraicGeometry
 open scoped CategoryTheory.Prod
@@ -84,7 +84,7 @@ comparison and the two relevant components of the counit are.** -/
 theorem isIso_map_adjunctionTensorMap (G : D) (H : C)
     (hα : IsIso (α.app (R.obj G, H))) (hε : IsIso (adj.counit.app G))
     (hεB : IsIso (adj.counit.app (B.obj (G, L.obj H)))) :
-    IsIso (L.map (adjunctionTensorMap adj A B α G H)) := by
+    IsIso (L.map (CategoryTheory.adjunctionTensorMap adj A B α G H)) := by
   have : IsIso (adj.counit.app G ×ₘ 𝟙 (L.obj H)) :=
     ((asIso (adj.counit.app G)).prod (Iso.refl (L.obj H))).isIso_hom
   rw [← isIso_comp_right_iff _ (adj.counit.app (B.obj (G, L.obj H))),
@@ -140,10 +140,10 @@ adjunction at the inner direct image, followed by the outer right adjoint applie
 the inner adjunction.  For the projection formula this reads
 `α^{g∘f}_{𝒢,ℋ} = α^f_{g_*𝒢,ℋ} ≫ f_*(α^g_{𝒢,f^*ℋ})`. -/
 lemma adjunctionTensorMap_comp (G : E) (H : C) :
-    adjunctionTensorMap (adj₁.comp adj₂) A K (comparisonComp α β) G H =
-      adjunctionTensorMap adj₁ A B α (R₂.obj G) H ≫
-        R₁.map (adjunctionTensorMap adj₂ B K β G (L₁.obj H)) := by
-  rw [adjunctionTensorMap, adjunctionTensorMap, adjunctionTensorMap,
+    CategoryTheory.adjunctionTensorMap (adj₁.comp adj₂) A K (comparisonComp α β) G H =
+      CategoryTheory.adjunctionTensorMap adj₁ A B α (R₂.obj G) H ≫
+        R₁.map (CategoryTheory.adjunctionTensorMap adj₂ B K β G (L₁.obj H)) := by
+  rw [CategoryTheory.adjunctionTensorMap, CategoryTheory.adjunctionTensorMap, CategoryTheory.adjunctionTensorMap,
     ← Adjunction.homEquiv_naturality_right, Adjunction.comp_homEquiv]
   dsimp only
   rw [← Adjunction.homEquiv_naturality_left]
@@ -165,9 +165,9 @@ lemma adjunctionTensorMap_comp (G : E) (H : C) :
 of the inner adjunction to an isomorphism, the map of the composite adjunction is invertible
 exactly when the map of the outer adjunction at the inner direct image is. -/
 theorem isIso_adjunctionTensorMap_comp_iff (G : E) (H : C)
-    (h : IsIso (R₁.map (adjunctionTensorMap adj₂ B K β G (L₁.obj H)))) :
-    IsIso (adjunctionTensorMap (adj₁.comp adj₂) A K (comparisonComp α β) G H) ↔
-      IsIso (adjunctionTensorMap adj₁ A B α (R₂.obj G) H) := by
+    (h : IsIso (R₁.map (CategoryTheory.adjunctionTensorMap adj₂ B K β G (L₁.obj H)))) :
+    IsIso (CategoryTheory.adjunctionTensorMap (adj₁.comp adj₂) A K (comparisonComp α β) G H) ↔
+      IsIso (CategoryTheory.adjunctionTensorMap adj₁ A B α (R₂.obj G) H) := by
   rw [adjunctionTensorMap_comp, isIso_comp_right_iff]
 
 end Comp
@@ -394,7 +394,7 @@ abbrev projectionFormulaMapComp :
         ((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor ⟨W.presheaf, W.IsSheaf⟩)).obj
           (G, (pullbackFunctor f ⋙ pullbackFunctor g).obj H)) :=
-  adjunctionTensorMap ((pullbackAdjunction f).comp (pullbackAdjunction g))
+  CategoryTheory.adjunctionTensorMap ((pullbackAdjunction f).comp (pullbackAdjunction g))
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, X.IsSheaf⟩))
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor ⟨W.presheaf, W.IsSheaf⟩))
     (comparisonComp (comparisonNatTrans f) (comparisonNatTrans g)) G H

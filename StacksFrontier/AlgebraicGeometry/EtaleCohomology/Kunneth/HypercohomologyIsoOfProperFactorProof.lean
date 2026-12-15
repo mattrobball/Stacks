@@ -74,7 +74,7 @@ theorem isIso_homology_map_smallEtaleDerivedGlobalSections_map_of_isIso {T Z : S
     (φ : A ⟶ B) (hφ : IsIso ((smallEtalePushforwardAb c).rightDerivedFunctorPlus.map φ)) (i : ℤ) :
     IsIso ((DerivedCategory.homologyFunctor Ab.{u + 1} i).map
       ((smallEtaleDerivedGlobalSections T).map (DerivedCategory.Plus.ι.map φ))) := by
-  have e := Functor.boundedDerivedIso (smallEtalePushforwardAb c) (smallEtaleDerivedPushforwardAb c)
+  have e := CategoryTheory.Functor.boundedDerivedIso (smallEtalePushforwardAb c) (smallEtaleDerivedPushforwardAb c)
     (smallEtaleDerivedPushforwardAbUnit c)
     (Stacks.Cohomology.MayerVietoris.exists_quasiIso_isKInjective _)
   have h₁ : IsIso ((smallEtaleDerivedPushforwardAb c).map (DerivedCategory.Plus.ι.map φ)) :=

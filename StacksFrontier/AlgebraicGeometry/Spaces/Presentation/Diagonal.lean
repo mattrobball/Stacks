@@ -30,9 +30,10 @@ same representing object, pulled back along the diagonal of the base.
 * [Stacks Project, Tag 0CB7](https://stacks.math.columbia.edu/tag/0CB7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -109,3 +110,4 @@ theorem presheaf_diagonal (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
 end AlgebraicGeometry.Space
 
 end
+end Stacks

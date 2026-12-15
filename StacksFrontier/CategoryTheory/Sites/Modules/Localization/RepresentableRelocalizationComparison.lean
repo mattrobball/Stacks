@@ -39,9 +39,10 @@ the inverse image of the relocalization of the ringed site along `f`.
 * [Stacks Project, Tag 04IR](https://stacks.math.columbia.edu/tag/04IR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -139,15 +140,15 @@ inverse image, is the inverse of `CategoryTheory.OverShriek.inverseImageCompShea
 -/
 theorem starIteratedSlice_relocalizeToposInverseImageIso_cancel
     (D : Sheaf (X.J.over U) (Type u)) :
-    (starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv.app
+    (CategoryTheory.starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv.app
           ((CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J).obj D) ≫
         (CategoryTheory.OverShriek.relocalizeToposInverseImageIso f X.J).inv.app D =
       (CategoryTheory.OverShriek.inverseImageCompSheafFunctorToOverIso f X.J).inv.app D :=
   Eq.trans
-    (congrArg (fun z => (starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv.app
+    (congrArg (fun z => (CategoryTheory.starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv.app
         ((CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J).obj D) ≫ z)
       (show (CategoryTheory.OverShriek.relocalizeToposInverseImageIso f X.J).inv.app D =
-          (starIteratedSliceForwardIsoPullback (representableSheafMap X f)).hom.app
+          (CategoryTheory.starIteratedSliceForwardIsoPullback (representableSheafMap X f)).hom.app
               ((CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J).obj D) ≫
             (CategoryTheory.OverShriek.inverseImageCompSheafFunctorToOverIso f X.J).inv.app D from
         rfl))
@@ -155,7 +156,7 @@ theorem starIteratedSlice_relocalizeToposInverseImageIso_cancel
       (Eq.trans
         (congrArg (fun z => z ≫
             (CategoryTheory.OverShriek.inverseImageCompSheafFunctorToOverIso f X.J).inv.app D)
-          ((starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv_hom_id_app
+          ((CategoryTheory.starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv_hom_id_app
             ((CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J).obj D)))
         (Category.id_comp _)))
 
@@ -168,7 +169,7 @@ private theorem sliceISI_split (D : Sheaf (X.J.over U) (Type u)) :
         (Over.pullback (representableSheafMap X f)).map
             ((representableSliceEquivalence X U).counitIso.hom.app
               ((CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J).obj D)) ≫
-          (starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv.app
+          (CategoryTheory.starIteratedSliceForwardIsoPullback (representableSheafMap X f)).inv.app
               ((CategoryTheory.OverShriek.sheafFunctorToOver (U := U) X.J).obj D) ≫
             (CategoryTheory.OverShriek.relocalizeToposInverseImageIso f X.J).inv.app D := by
   refine Eq.trans ?_ (CategoryTheory.whisker_eq _ (Category.id_comp _))
@@ -306,3 +307,4 @@ theorem representableRelocalizationSheafMapCompInverseImageIso_hom_app
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

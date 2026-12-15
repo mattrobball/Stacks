@@ -64,16 +64,18 @@ not found when the topology is presented in that form.
 * [Stacks Project, Tag 09W0](https://stacks.math.columbia.edu/tag/09W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {V U : SimplicialObject Scheme.{u}}
+variable {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}}
 
 /-- Pushforward of sheaves of modules along a morphism of simplicial schemes: the direct image
 on the total Zariski site, with the `𝒪_U`-action restricted along `f♯`. -/
@@ -99,7 +101,7 @@ public theorem modulePushforward_obj_obj (f : V ⟶ U) (G : Modules V) (W : (Zar
 
 /-- The inclusion of the open-set site of one simplicial degree into the total Zariski site is
 continuous, by Stacks 09W0. -/
-public instance levelFunctor_isContinuous_zariski (X : SimplicialObject Scheme.{u})
+public instance levelFunctor_isContinuous_zariski (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (n : SimplexCategoryᵒᵖ) :
     (levelFunctor (zariskiSpace X) n).IsContinuous
       (Opens.grothendieckTopology ((zariskiSpace X).obj n)) (zariskiTopology X) :=
@@ -108,7 +110,7 @@ public instance levelFunctor_isContinuous_zariski (X : SimplicialObject Scheme.{
 /-- The structure sheaf of the scheme in degree `n`, read as a morphism of sheaves of rings to
 the direct image of `𝒪_X` along the inclusion of the degree-`n` site. It is the inverse of the
 identification `structureComponentIso` of the degree-`n` component of `𝒪_X`. -/
-public noncomputable def componentStructureHom (X : SimplicialObject Scheme.{u})
+public noncomputable def componentStructureHom (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (n : SimplexCategoryᵒᵖ) :
     (X.obj n).ringCatSheaf ⟶
       ((levelFunctor (zariskiSpace X) n).sheafPushforwardContinuous RingCat.{u}
@@ -119,7 +121,7 @@ public noncomputable def componentStructureHom (X : SimplicialObject Scheme.{u})
 /-- The degree-`n` component `F_n` of a sheaf of `𝒪_X`-modules on the total Zariski site: its
 sections over an open `W` of the scheme `X_n` are the sections of `F` over the object `(n, W)`,
 as a module over `Γ(X_n, W)`. -/
-public noncomputable def componentModule (X : SimplicialObject Scheme.{u})
+public noncomputable def componentModule (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (n : SimplexCategoryᵒᵖ) : Modules X ⥤ (X.obj n).Modules :=
   SheafOfModules.pushforward.{u} (F := levelFunctor (zariskiSpace X) n)
     (J := Opens.grothendieckTopology ((zariskiSpace X).obj n)) (K := zariskiTopology X)
@@ -127,7 +129,7 @@ public noncomputable def componentModule (X : SimplicialObject Scheme.{u})
 
 /-- The sections of the degree-`n` component over an open `W` of `X_n` are the sections of the
 module over the object `(n, W)` of the total Zariski site. -/
-public theorem componentModule_obj_obj (X : SimplicialObject Scheme.{u})
+public theorem componentModule_obj_obj (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
     (n : SimplexCategoryᵒᵖ) (F : Modules X) (W : (Opens ((zariskiSpace X).obj n))ᵒᵖ) :
     (((componentModule X n).obj F).val.obj W : Type u) =
       F.val.obj (op ⟨n, W.unop⟩) :=
@@ -136,3 +138,4 @@ public theorem componentModule_obj_obj (X : SimplicialObject Scheme.{u})
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

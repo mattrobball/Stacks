@@ -16,6 +16,7 @@ homomorphism of K-groups induced by an exact functor (02MV).
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 variable (𝒜 : Type*) [Category 𝒜] [Abelian 𝒜]
@@ -129,3 +130,4 @@ theorem exactFunctor_induces_kZeroHom {C D : Type*} [Category C] [Abelian C] [Ca
     [Abelian D] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
     ∃! (φ : KZero C →+ KZero D), ∀ A : C, φ (KZero.mk C A) = KZero.mk D (F.obj A) :=
   KZero.universal _ fun _ hS => KZero.mk_of_shortExact _ (hS.map_of_exact F)
+end Stacks

@@ -32,13 +32,15 @@ along it: surjectivity, and commutativity of the target.
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe w v u
 
 namespace SheafOfModules.GradedAlgebra.UnitalHom
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}}
   {A B : GradedAlgebra.{w, w} R} (φ : UnitalHom A B)
@@ -138,3 +140,4 @@ theorem isCommutative_of_surjective [A.IsCommutative]
 end SheafOfModules.GradedAlgebra.UnitalHom
 
 end
+end Stacks

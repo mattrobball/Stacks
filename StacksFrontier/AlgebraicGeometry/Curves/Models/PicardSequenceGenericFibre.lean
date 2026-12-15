@@ -100,8 +100,8 @@ theorem isOpenImmersion_genericFiberToModel : IsOpenImmersion S.genericFiberToMo
 /-- **The total space of a regular model is integral**: it is flat over the integral scheme
 `Spec(R)` and its fibre over the generic point is the integral scheme `C`, which is
 [Stacks, Tag 0BCM]. -/
-theorem isIntegral_X : IsIntegral S.X := by
-  have : IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) :=
+theorem isIntegral_X : AlgebraicGeometry.IsIntegral S.X := by
+  have : AlgebraicGeometry.IsIntegral (S.X_to_R.fiber (genericPoint (Spec (.of S.R)))) :=
     S.isIntegral_fiber_genericPoint
   exact AlgebraicGeometry.isIntegral_of_flat_of_isIntegral_genericFiber S.X_to_R
 
@@ -230,7 +230,7 @@ variable (S : RegularProperModelSituation.{u})
 /-- **The total space of a regular proper model is a Noetherian scheme**: it is locally
 Noetherian because it is regular, and quasi-compact because it is proper over the quasi-compact
 scheme `Spec(R)`. -/
-theorem isNoetherian_X : IsNoetherian S.X :=
+theorem isNoetherian_X : AlgebraicGeometry.IsNoetherian S.X :=
   have : IsLocallyNoetherian S.X := S.isLocallyNoetherian_X
   have : CompactSpace S.X := QuasiCompact.compactSpace_of_compactSpace S.X_to_R
   ⟨⟩
@@ -238,7 +238,7 @@ theorem isNoetherian_X : IsNoetherian S.X :=
 /-- **The special fibre of a regular proper model is a Noetherian scheme**: it is locally of
 finite type and quasi-compact over the residue field, both by base change from the structure
 morphism of the model. -/
-theorem isNoetherian_specialFiber : IsNoetherian S.specialFiber :=
+theorem isNoetherian_specialFiber : AlgebraicGeometry.IsNoetherian S.specialFiber :=
   have : IsLocallyNoetherian S.specialFiber :=
     LocallyOfFiniteType.isLocallyNoetherian S.specialFiberToSpec
   have : CompactSpace S.specialFiber :=
@@ -250,7 +250,7 @@ being a Noetherian scheme. This is what makes the free abelian group on the comp
 the group `ℤ^{⊕n}` of the Picard sequence of [Stacks, Tag 0C63]. -/
 theorem finite_irreducibleComponents_specialFiber :
     (irreducibleComponents S.specialFiber).Finite :=
-  have : IsNoetherian S.specialFiber := S.isNoetherian_specialFiber
+  have : AlgebraicGeometry.IsNoetherian S.specialFiber := S.isNoetherian_specialFiber
   NoetherianSpace.finite_irreducibleComponents
 
 /-- **Every point of the special fibre lies on one of its irreducible components**, read on the
@@ -276,7 +276,7 @@ theorem exists_specialFiberIdeal_eq_prod :
     ∃ m : irreducibleComponents S.specialFiber →₀ ℕ,
       S.specialFiberIdeal =
         m.prod fun Z n => S.toRegularModelSituation.specialFiberComponentIdeal Z ^ n := by
-  have : IsNoetherian S.X := S.isNoetherian_X
+  have : AlgebraicGeometry.IsNoetherian S.X := S.isNoetherian_X
   exact AlgebraicGeometry.exists_finsupp_eq_prod_of_support_cover S.specialFiberIdeal
     inferInstance (S.toRegularModelSituation.specialFiberComponentIdeal)
     (fun Z => ⟨inferInstance, S.isEffectiveCartierDivisor_specialFiberComponent Z⟩)

@@ -23,13 +23,15 @@ Results about the objects of
 beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.VanishingSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (V : VanishingSituation.{u})
 
@@ -139,3 +141,4 @@ theorem not_isTrivial_conormalSheaf_unconditional [IsNormal V.X]
 end AlgebraicGeometry.VanishingSituation
 
 end
+end Stacks

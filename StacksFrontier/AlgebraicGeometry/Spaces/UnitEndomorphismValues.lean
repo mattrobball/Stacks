@@ -26,15 +26,17 @@ which a computation with matrices of functions needs:
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The structure sheaf of an algebraic space as a module over itself, as an object of the
 modules of the small étale ringed topos.  The structure ring is spelled through the small étale
@@ -165,3 +167,4 @@ theorem unitEndValue_bijective (T : BigFppfOver B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

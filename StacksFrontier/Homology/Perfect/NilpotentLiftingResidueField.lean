@@ -30,9 +30,10 @@ isomorphic to `B` by [stacks 0BC6] (`quot_iso_lift`), both being finite projecti
 on `k` is needed.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u
 
@@ -166,3 +167,4 @@ theorem nonempty_iso_singleFunctor_self_of_totalDerivedExtensionScalars_iso (φ 
 end StacksDraft.Perfect
 
 end
+end Stacks

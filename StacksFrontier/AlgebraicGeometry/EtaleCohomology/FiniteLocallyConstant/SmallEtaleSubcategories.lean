@@ -55,6 +55,7 @@ other, which is why three separate results are needed.
 * [Stacks Project, Tag 093U](https://stacks.math.columbia.edu/tag/093U)
 -/
 
+namespace Stacks
 @[expose] public section
 
 add_to_stacks 03RX "part (1), finite limits"
@@ -66,9 +67,10 @@ add_to_stacks 03RX "part (2)"
 add_to_stacks 03RX "part (3)"
   Stacks.ConstantSheaf.isWeakSerreClass_isFiniteTypeLocallyConstantModuleSheaf
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,3 +87,4 @@ public instance finiteLocallyConstantSheaf_hasFiniteProducts (B : BigEtaleSite.{
 end AlgebraicGeometry
 
 end
+end Stacks

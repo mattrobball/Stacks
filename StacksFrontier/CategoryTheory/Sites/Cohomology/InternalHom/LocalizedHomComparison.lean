@@ -44,15 +44,17 @@ ringed topoi on the slices.
 * [Stacks Project, Tag 08JP](https://stacks.math.columbia.edu/tag/08JP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory.Pretriangulated
 open scoped CategoryTheory.Prod
 open Stacks.Cohomology.DerivedInternalHomPullback
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -329,3 +331,4 @@ end Transfer
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

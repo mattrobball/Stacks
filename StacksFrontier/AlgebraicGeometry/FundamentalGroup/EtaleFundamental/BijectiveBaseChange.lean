@@ -20,20 +20,22 @@ automorphism groups with the étale fundamental groups.
 * `AlgebraicGeometry.essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A bijection on étale fundamental groups makes base change essentially surjective.** Let
 `j : U ⟶ X` be a morphism of connected schemes and `ū` a geometric point of `U`. If
 `π₁(U, ū) ⟶ π₁(X, ū)` is bijective, then every finite étale cover of `U` is isomorphic to the base
 change of a finite étale cover of `X`. -/
-theorem essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap {U X : Scheme.{u}}
+theorem essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap {U X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace U] [ConnectedSpace X] (j : U ⟶ X) (u : GeometricPoint U)
     (hbij : Function.Bijective (etaleFundamentalGroupMap j u)) :
     (finiteEtaleBaseChange j).EssSurj := by
@@ -41,12 +43,12 @@ theorem essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap {U X
   let F := finiteEtaleFiberFintypeFunctor X (u.map j)
   let F' := finiteEtaleFiberFintypeFunctor U u
   let t := finiteEtaleFiberFintypeFunctorBaseChangeIso j u
-  let d := galoisFunctorDataOfFiberIso F F' H t
-  let _gF : IsGaloisCategory (setValuedFiberFunctor F) :=
+  let d := CategoryTheory.galoisFunctorDataOfFiberIso F F' H t
+  let _gF : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F) :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor _ _
-  let _gF' : IsGaloisCategory (setValuedFiberFunctor F') :=
+  let _gF' : CategoryTheory.IsGaloisCategory (CategoryTheory.setValuedFiberFunctor F') :=
     isGaloisCategory_setValuedFiberFunctor_finiteEtaleFiberFintypeFunctor _ _
-  refine GaloisFunctorData.essSurj_of_bijective F F' H t d ?_
+  refine CategoryTheory.GaloisFunctorData.essSurj_of_bijective F F' H t d ?_
   have hcomp : (autMulEquivEtaleFundamentalGroup X (u.map j)) ∘ d.hom =
       (etaleFundamentalGroupMap j u) ∘ (autMulEquivEtaleFundamentalGroup U u) :=
     funext (autMulEquivEtaleFundamentalGroup_galoisFunctorData_hom j u d)
@@ -58,3 +60,4 @@ theorem essSurj_finiteEtaleBaseChange_of_bijective_etaleFundamentalGroupMap {U X
 end AlgebraicGeometry
 
 end
+end Stacks

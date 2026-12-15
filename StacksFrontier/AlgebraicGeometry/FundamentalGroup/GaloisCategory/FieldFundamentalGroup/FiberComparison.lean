@@ -39,15 +39,17 @@ algebraic closure is represented by a scalar tower `K → L → Ω`.
 * [Stacks Project, Tag 0BNE](https://stacks.math.columbia.edu/tag/0BNE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped FintypeCatDiscrete
 open scoped CategoryTheory.PreGaloisCategory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-- An equivalence between the small étale site of `Spec K` and continuous `Gal(L/K)`-sets,
@@ -55,12 +57,12 @@ compatible with geometric points, restricts to an equivalence between the finite
 finite continuous `Gal(L/K)`-sets. -/
 public def finiteEtaleSiteGSetEquivalence
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (E : (Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
-    (pointIso : ∀ X : (Spec (.of K)).Etale,
+    (E : (AlgebraicGeometry.Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
+    (pointIso : ∀ X : (AlgebraicGeometry.Spec (.of K)).Etale,
       (E.functor.obj X).obj.obj.V ≃
         (separableClosureGeometricPoint K L ⟶
-          (Scheme.Etale.forget (Spec (.of K))).obj X)) :
-    finiteEtaleObjectsInEtaleSite (Spec (.of K)) ≌
+          (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj X)) :
+    finiteEtaleObjectsInEtaleSite (AlgebraicGeometry.Spec (.of K)) ≌
       FiniteContinuousGSet Gal(L/K) where
   functor := finiteEtaleSiteToFiniteGSet K L E pointIso
   inverse := finiteGSetToFiniteEtaleSite K L E pointIso
@@ -84,14 +86,14 @@ finite sets, given an equivalence of the étale site with continuous `Gal(L/K)`-
 with geometric points. -/
 public def finiteEtaleSiteGaloisEquivalence
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (E : (Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
-    (pointIso : ∀ X : (Spec (.of K)).Etale,
+    (E : (AlgebraicGeometry.Spec (.of K)).Etale ≌ ContinuousGSet Gal(L/K))
+    (pointIso : ∀ X : (AlgebraicGeometry.Spec (.of K)).Etale,
       (E.functor.obj X).obj.obj.V ≃
         (separableClosureGeometricPoint K L ⟶
-          (Scheme.Etale.forget (Spec (.of K))).obj X)) :
-    FiniteEtaleOver (Spec (.of K)) ≌
+          (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj X)) :
+    FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)) ≌
       ContAction FintypeCat.{u} Gal(L/K) :=
-  ((finiteEtaleEtaleEquivalence (Spec (.of K))).trans
+  ((finiteEtaleEtaleEquivalence (AlgebraicGeometry.Spec (.of K))).trans
     (finiteEtaleSiteGSetEquivalence K L E pointIso)).trans
       (finiteContinuousGSetEquivalence (G := Gal(L/K)))
 
@@ -111,22 +113,22 @@ public noncomputable def fieldEtalePointIso
 /-- The identification `fieldEtalePointIso` is natural in morphisms of the étale site. -/
 theorem fieldEtalePointIso_map
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    {X Z : (Spec (.of K)).Etale} (f : X ⟶ Z)
+    {X Z : (AlgebraicGeometry.Spec (.of K)).Etale} (f : X ⟶ Z)
     (x : ((fieldEtaleEquivalence K L).functor.obj X).obj.obj.V) :
     fieldEtalePointIso K L Z
         (((fieldEtaleEquivalence K L).functor.map f).hom x) =
-      fieldEtalePointIso K L X x ≫ (Scheme.Etale.forget (Spec (.of K))).map f :=
+      fieldEtalePointIso K L X x ≫ (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).map f :=
   (Classical.choose_spec (Classical.choose_spec
     (etaleEquivalenceContinuousGSet K L))).1 f x
 
 private theorem fieldEtalePointIso_smul
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (X : (Spec (.of K)).Etale) (σ : Gal(L/K))
+    (X : (AlgebraicGeometry.Spec (.of K)).Etale) (σ : Gal(L/K))
     (x : ((fieldEtaleEquivalence K L).functor.obj X).obj.obj.V) :
     (fieldEtalePointIso K L X
         (ConcreteCategory.hom
           (((fieldEtaleEquivalence K L).functor.obj X).obj.obj.ρ σ).asHom x)).left =
-      Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
         (fieldEtalePointIso K L X x).left :=
   (Classical.choose_spec (Classical.choose_spec
     (etaleEquivalenceContinuousGSet K L))).2 X σ x
@@ -135,13 +137,13 @@ private theorem fieldEtalePointIso_smul
 `Y` is the set of `L`-points of `Y` over `K`. -/
 public noncomputable def finiteEtalePointEquiv
     (K L : Type u) [Field K] [Field L] [Algebra K L] [IsSepClosure K L]
-    (Y : FiniteEtaleOver (Spec (.of K))) [Etale Y.hom] :
-    ((fieldEtaleEquivalence K L).functor.obj (Scheme.Etale.mk Y.hom)).obj.obj.V ≃
-      { f : Spec (.of L) ⟶ Y.left //
-        f ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) } := by
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.Etale Y.hom] :
+    ((fieldEtaleEquivalence K L).functor.obj (AlgebraicGeometry.Scheme.Etale.mk Y.hom)).obj.obj.V ≃
+      { f : AlgebraicGeometry.Spec (.of L) ⟶ Y.left //
+        f ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) } := by
   let P := separableClosureGeometricPoint K L
-  let Q := (Scheme.Etale.forget (Spec (.of K))).obj (Scheme.Etale.mk Y.hom)
-  exact (fieldEtalePointIso K L (Scheme.Etale.mk Y.hom)).trans
+  let Q := (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj (AlgebraicGeometry.Scheme.Etale.mk Y.hom)
+  exact (fieldEtalePointIso K L (AlgebraicGeometry.Scheme.Etale.mk Y.hom)).trans
     (overHomPointEquiv P Q)
 
 /-- For a finite étale `K`-scheme `Y`, extending points along `Spec Ω ⟶ Spec L` identifies
@@ -150,17 +152,17 @@ public noncomputable def algebraicPointExtensionEquiv
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω] [Algebra K Ω]
     [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K))) :
-    {g : Spec (.of L) ⟶ Y.left //
-      g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L))} ≃
-    {g : Spec (.of Ω) ⟶ Y.left //
-      g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K Ω))} := by
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) :
+    {g : AlgebraicGeometry.Spec (.of L) ⟶ Y.left //
+      g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))} ≃
+    {g : AlgebraicGeometry.Spec (.of Ω) ⟶ Y.left //
+      g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω))} := by
   classical
-  letI : Etale Y.hom := Y.prop.2
-  letI : IsFinite Y.hom := Y.prop.1
+  letI : AlgebraicGeometry.Etale Y.hom := Y.prop.2
+  letI : AlgebraicGeometry.IsFinite Y.hom := Y.prop.1
   choose I E hField hAlg hFinite hSep e he using
     (etale_iff_iso_coproduct_spectra_finite_separable K Y.hom).mp
-      (inferInstance : Etale Y.hom)
+      (inferInstance : AlgebraicGeometry.Etale Y.hom)
   letI : ∀ i, Field (E i) := hField
   letI : ∀ i, Algebra K (E i) := hAlg
   letI : ∀ i, Module.Finite K (E i) := hFinite
@@ -174,9 +176,9 @@ public noncomputable def algebraicPointExtensionEquiv
 extension. -/
 public def algebraicClosureGeometricPoint (K Ω : Type u) [Field K]
     [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] :
-    GeometricPoint (Spec (.of K)) :=
+    GeometricPoint (AlgebraicGeometry.Spec (.of K)) :=
   { residueField := Ω
-    hom := Spec.map (CommRingCat.ofHom (algebraMap K Ω)) }
+    hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)) }
 
 /-- Finite étale covers of a field are finite continuous sets for its absolute
 Galois group. -/
@@ -186,7 +188,7 @@ public noncomputable def finiteEtaleEquivalenceGaloisSets
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω] :
-    FiniteEtaleOver (Spec (.of K)) ≌
+    FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)) ≌
       ContAction FintypeCat.{u} Gal(L/K) := by
   let E := fieldEtaleEquivalence K L
   let pointIso := fieldEtalePointIso K L
@@ -199,22 +201,22 @@ theorem finiteEtalePointEquiv_map
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    {Y Z : FiniteEtaleOver (Spec (.of K))}
-    [Etale Y.hom] [Etale Z.hom] (f : Y ⟶ Z)
+    {Y Z : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))}
+    [AlgebraicGeometry.Etale Y.hom] [AlgebraicGeometry.Etale Z.hom] (f : Y ⟶ Z)
     (y : ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj) :
     (finiteEtalePointEquiv K L Z
       (ConcreteCategory.hom
         ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.map f) y)).val =
       (finiteEtalePointEquiv K L Y y).val ≫ f.left := by
   classical
-  let : Etale Y.hom := Y.prop.2
-  let : Etale Z.hom := Z.prop.2
-  let Y' : (Spec (.of K)).Etale := Scheme.Etale.mk Y.hom
-  let Z' : (Spec (.of K)).Etale := Scheme.Etale.mk Z.hom
-  let fOver : (Scheme.Etale.forget (Spec (.of K))).obj Y' ⟶
-      (Scheme.Etale.forget (Spec (.of K))).obj Z' := Over.homMk f.left f.hom.w
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
+  let : AlgebraicGeometry.Etale Z.hom := Z.prop.2
+  let Y' : (AlgebraicGeometry.Spec (.of K)).Etale := AlgebraicGeometry.Scheme.Etale.mk Y.hom
+  let Z' : (AlgebraicGeometry.Spec (.of K)).Etale := AlgebraicGeometry.Scheme.Etale.mk Z.hom
+  let fOver : (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj Y' ⟶
+      (AlgebraicGeometry.Scheme.Etale.forget (AlgebraicGeometry.Spec (.of K))).obj Z' := Over.homMk f.left f.hom.w
   let f' : Y' ⟶ Z' :=
-    (Scheme.Etale.forgetFullyFaithful (Spec (.of K))).preimage fOver
+    (AlgebraicGeometry.Scheme.Etale.forgetFullyFaithful (AlgebraicGeometry.Spec (.of K))).preimage fOver
   have hcarrier :
       ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj =
         ((fieldEtaleEquivalence K L).functor.obj Y').obj.obj.V := rfl
@@ -233,9 +235,9 @@ theorem algebraicPointExtensionEquiv_map
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω] [Algebra K Ω]
     [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-    {Y Z : FiniteEtaleOver (Spec (.of K))} (f : Y ⟶ Z)
-    (p : {g : Spec (.of L) ⟶ Y.left //
-      g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L))}) :
+    {Y Z : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))} (f : Y ⟶ Z)
+    (p : {g : AlgebraicGeometry.Spec (.of L) ⟶ Y.left //
+      g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))}) :
     algebraicPointExtensionEquiv K L Ω Z
         ⟨p.val ≫ f.left, by
           have hcomp : f.left ≫ Z.hom = Y.hom := by simp
@@ -266,22 +268,22 @@ public noncomputable def finiteEtaleFiberIso
       forget FintypeCat.{u} ≅
       finiteEtaleFiberFunctor
         (algebraicClosureGeometricPoint K Ω) := by
-  let Φ (Y : FiniteEtaleOver (Spec (.of K))) :
+  let Φ (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) :
       ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj ≃
         (finiteEtaleFiberFunctor
           (algebraicClosureGeometricPoint K Ω)).obj Y := by
-    letI : Etale Y.hom := Y.prop.2
+    letI : AlgebraicGeometry.Etale Y.hom := Y.prop.2
     have hcarrier :
         ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj =
           ((fieldEtaleEquivalence K L).functor.obj
-            (Scheme.Etale.mk Y.hom)).obj.obj.V := rfl
+            (AlgebraicGeometry.Scheme.Etale.mk Y.hom)).obj.obj.V := rfl
     simpa only [hcarrier, finiteEtaleFiberFunctor,
       finiteEtaleFiber, algebraicClosureGeometricPoint] using
       (finiteEtalePointEquiv K L Y).trans (algebraicPointExtensionEquiv K L Ω Y)
   refine NatIso.ofComponents (fun Y => Equiv.toIso (Φ Y)) ?_
   intro Y Z f
-  let : Etale Y.hom := Y.prop.2
-  let : Etale Z.hom := Z.prop.2
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
+  let : AlgebraicGeometry.Etale Z.hom := Z.prop.2
   ext y
   change ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj at y
   change (algebraicPointExtensionEquiv K L Ω Z)
@@ -312,7 +314,7 @@ public theorem finite_finiteEtaleFiber_algebraicClosureGeometricPoint
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
-    [Algebra.IsAlgebraic K Ω] (Y : FiniteEtaleOver (Spec (.of K))) :
+    [Algebra.IsAlgebraic K Ω] (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) :
     Finite ((finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω)).obj Y) :=
   Finite.of_equiv ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj
     ((finiteEtaleFiberIso K L Ω).app Y).toEquiv
@@ -323,7 +325,7 @@ public def algebraicClosureFiberFintypeFunctor
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω] :
-    FiniteEtaleOver (Spec (.of K)) ⥤ FintypeCat.{u} :=
+    FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)) ⥤ FintypeCat.{u} :=
   ObjectProperty.lift Finite (finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω))
     (fun Y => finite_finiteEtaleFiber_algebraicClosureGeometricPoint K L Ω Y)
 
@@ -356,14 +358,14 @@ public noncomputable def separableFiberEquiv
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-  (Y : FiniteEtaleOver (Spec (.of K))) :
+  (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) :
     ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V ≃
-      { f : Spec (.of L) ⟶ Y.left //
-        f ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) } := by
-  letI : Etale Y.hom := Y.prop.2
+      { f : AlgebraicGeometry.Spec (.of L) ⟶ Y.left //
+        f ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) } := by
+  letI : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   have hcarrier :
       (((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V).obj =
-        ((fieldEtaleEquivalence K L).functor.obj (Scheme.Etale.mk Y.hom)).obj.obj.V := rfl
+        ((fieldEtaleEquivalence K L).functor.obj (AlgebraicGeometry.Scheme.Etale.mk Y.hom)).obj.obj.V := rfl
   simpa only [hcarrier] using finiteEtalePointEquiv K L Y
 
 private theorem separableFiberEquiv_apply_eq_pointEquiv
@@ -371,12 +373,12 @@ private theorem separableFiberEquiv_apply_eq_pointEquiv
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K))) [Etale Y.hom]
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) [AlgebraicGeometry.Etale Y.hom]
     (y : ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V) :
     (separableFiberEquiv K L Ω Y y).val =
       (finiteEtalePointEquiv K L Y
         (show ((fieldEtaleEquivalence K L).functor.obj
-          (Scheme.Etale.mk Y.hom)).obj.obj.V from y)).val := by
+          (AlgebraicGeometry.Scheme.Etale.mk Y.hom)).obj.obj.V from y)).val := by
   classical
   rfl
 
@@ -388,13 +390,13 @@ public theorem finiteEtaleFiberIso_apply
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K)))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))
     (y : ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V) :
     (((finiteEtaleFiberIso K L Ω).hom.app Y) y).val =
-      Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
         (separableFiberEquiv K L Ω Y y).val := by
   classical
-  let : Etale Y.hom := Y.prop.2
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
   change (algebraicPointExtensionEquiv K L Ω Y
       (finiteEtalePointEquiv K L Y y)).val = _
   rw [separableFiberEquiv_apply_eq_pointEquiv K L Ω Y]
@@ -407,14 +409,14 @@ public theorem separableFiberEquiv_map
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    {Y Z : FiniteEtaleOver (Spec (.of K))} (f : Y ⟶ Z)
+    {Y Z : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))} (f : Y ⟶ Z)
     (y : ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V) :
     (separableFiberEquiv K L Ω Z
       (ConcreteCategory.hom
         ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.map f) y)).val =
       (separableFiberEquiv K L Ω Y y).val ≫ f.left := by
-  let : Etale Y.hom := Y.prop.2
-  let : Etale Z.hom := Z.prop.2
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
+  let : AlgebraicGeometry.Etale Z.hom := Z.prop.2
   rw [separableFiberEquiv_apply_eq_pointEquiv K L Ω Z,
     separableFiberEquiv_apply_eq_pointEquiv K L Ω Y]
   exact finiteEtalePointEquiv_map K L Ω f y
@@ -427,17 +429,17 @@ public theorem separableFiberEquiv_smul
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω]
     [Algebra K Ω] [IsScalarTower K L Ω] [IsAlgClosed Ω]
     [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K)))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))
     (σ : Gal(L/K))
     (y : ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V) :
     (separableFiberEquiv K L Ω Y
       (ConcreteCategory.hom
         (((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.ρ σ).asHom y)).val =
-      Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
         (separableFiberEquiv K L Ω Y y).val := by
   classical
-  let : Etale Y.hom := Y.prop.2
-  let Y' : (Spec (.of K)).Etale := Scheme.Etale.mk Y.hom
+  let : AlgebraicGeometry.Etale Y.hom := Y.prop.2
+  let Y' : (AlgebraicGeometry.Spec (.of K)).Etale := AlgebraicGeometry.Scheme.Etale.mk Y.hom
   have hcarrier :
       ((finiteEtaleEquivalenceGaloisSets K L Ω).functor.obj Y).obj.V.obj =
         ((fieldEtaleEquivalence K L).functor.obj Y').obj.obj.V := rfl
@@ -455,3 +457,4 @@ public theorem separableFiberEquiv_smul
 end AlgebraicGeometry
 
 end
+end Stacks

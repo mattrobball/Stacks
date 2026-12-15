@@ -88,16 +88,18 @@ two sides of the equivalence.
 * [Stacks Project, Lemma 15.76.2 (Tag 0658)](https://stacks.math.columbia.edu/tag/0658)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StrictlyPerfect
-open StacksDraft.TorAmplitude (hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical
+open _root_.Stacks.StacksDraft.TorAmplitude (hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical
   hasTorAmplitudeCanonical_iff_hasFlatRepresentative)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R : CommRingCat.{u}}
 
@@ -113,15 +115,15 @@ private theorem exists_complex_iso [HasDerivedCategory.{_} (ModuleCat.{u} R)]
 only if the object `M̃` of `D(𝒪_{Spec R})` is pseudo-coherent. -/
 theorem isPseudoCoherent_mapDerivedCategory_tilde_iff (M : DerivedCategory (ModuleCat.{u} R)) :
     AlgebraicGeometry.RingedSpace.PseudoCoherence.IsPseudoCoherent
-        (X := (Spec R).toRingedSpace) ((tilde.functor R).mapDerivedCategory.obj M) ↔
+        (X := (AlgebraicGeometry.Spec R).toRingedSpace) ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ↔
       StacksDraft.PseudoCoherence.IsPseudoCoherent M := by
   obtain ⟨K, ⟨eK⟩⟩ := exists_complex_iso M
-  have eT : (tilde.functor R).mapDerivedCategory.obj M ≅
+  have eT : (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M ≅
       DerivedCategory.Q.obj (tildeComplexMod K) :=
-    (tilde.functor R).mapDerivedCategory.mapIso eK.symm ≪≫
-      (tilde.functor R).mapDerivedCategoryFactors.app K
+    (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso eK.symm ≪≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app K
   refine Iff.trans (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
-      (X := (Spec R).toRingedSpace) ((tilde.functor R).mapDerivedCategory.obj M))
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M))
     (Iff.trans ⟨fun h => h.of_iso eT, fun h => h.of_iso eT.symm⟩
       (Iff.trans (AlgebraicGeometry.RingedSpace.isPseudoCoherent_tilde_iff (A := (R : Type u)) K)
         ?_))
@@ -133,16 +135,16 @@ perfect object of `D(R)`. -/
 @[stacks 08EB]
 theorem isPerfect_tilde_iff (M : DerivedCategory (ModuleCat.{u} R)) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect
-        ((tilde.functor R).mapDerivedCategory.obj M) ↔
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ↔
       StacksDraft.Perfect.IsPerfect M :=
   Iff.trans
     (Stacks.Cohomology.TorAmplitude.isPerfect_iff_isPseudoCoherent_and_locallyHasFiniteTorDimension
-      (X := (Spec R).toRingedSpace) ((tilde.functor R).mapDerivedCategory.obj M))
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M))
     (Iff.trans
       (and_congr (isPseudoCoherent_mapDerivedCategory_tilde_iff M)
         (Iff.trans
           (AffineRelativeTorAmplitude.locallyHasFiniteTorDimension_iff_hasFiniteTorDimension
-            (X := (Spec R).toRingedSpace) ((tilde.functor R).mapDerivedCategory.obj M))
+            (X := (AlgebraicGeometry.Spec R).toRingedSpace) ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M))
           (Iff.trans (hasFiniteTorDimension_tilde_iff M)
             (Iff.trans
               (hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical _ M)
@@ -155,13 +157,13 @@ theorem isPerfect_tilde_iff (M : DerivedCategory (ModuleCat.{u} R)) :
 `D(𝒪_{Spec R})` if and only if `M^•` is a perfect object of `D(R)`. -/
 theorem isPerfect_tildeComplex_iff (M : CochainComplex (ModuleCat.{u} R) ℤ) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect
-        (X := (Spec R).toRingedSpace) (DerivedCategory.Q.obj (tildeComplexMod M)) ↔
+        (X := (AlgebraicGeometry.Spec R).toRingedSpace) (DerivedCategory.Q.obj (tildeComplexMod M)) ↔
       StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj M) := by
-  have e := (tilde.functor R).mapDerivedCategoryFactors.app M
+  have e := (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app M
   exact Iff.trans ⟨fun h => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (Spec R).toRingedSpace) e.symm h,
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) e.symm h,
     fun h => Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-      (X := (Spec R).toRingedSpace) e h⟩ (isPerfect_tilde_iff (DerivedCategory.Q.obj M))
+      (X := (AlgebraicGeometry.Spec R).toRingedSpace) e h⟩ (isPerfect_tilde_iff (DerivedCategory.Q.obj M))
 
 end AlgebraicGeometry
 
@@ -171,6 +173,7 @@ The declarations above speak only about the standard model, whose morphisms live
 `Type (u + 1)`. The statement below takes both models as free binders instead. -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe w w'
 
@@ -182,15 +185,15 @@ model of `D(𝒪_X)`, with the two morphism universes unrelated. Then the associ
 `D(𝒪_X)` is a perfect object of `D(𝒪_X)` if and only if `M` is a perfect object of `D(R)`. -/
 @[stacks 08EB]
 theorem isPerfect_tilde_iff_of_model [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    [hS : HasDerivedCategory.{w'} (Spec R).Modules] (M : DerivedCategory (ModuleCat.{u} R)) :
-    @Stacks.Cohomology.PerfectComplexes.IsPerfect (Spec R).toRingedSpace hS
-        ((tilde.functor R).mapDerivedCategory.obj M) ↔
+    [hS : HasDerivedCategory.{w'} (AlgebraicGeometry.Spec R).Modules] (M : DerivedCategory (ModuleCat.{u} R)) :
+    @Stacks.Cohomology.PerfectComplexes.IsPerfect (AlgebraicGeometry.Spec R).toRingedSpace hS
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M) ↔
       StacksDraft.Perfect.IsPerfect M := by
   obtain ⟨K, ⟨eK⟩⟩ := exists_complex_iso M
-  have eT : (@DerivedCategory.Q (Spec R).Modules _ _ hS).obj (tildeComplexMod K) ≅
-      (tilde.functor R).mapDerivedCategory.obj M :=
-    ((tilde.functor R).mapDerivedCategoryFactors.app K).symm ≪≫
-      (tilde.functor R).mapDerivedCategory.mapIso eK
+  have eT : (@DerivedCategory.Q (AlgebraicGeometry.Spec R).Modules _ _ hS).obj (tildeComplexMod K) ≅
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj M :=
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app K).symm ≪≫
+      (AlgebraicGeometry.tilde.functor R).mapDerivedCategory.mapIso eK
   refine Iff.trans ?_ (Iff.trans (isPerfect_tildeComplex_iff K) ?_)
   · exact Stacks.Cohomology.PerfectComplexes.isPerfect_iff_of_model _ _ eT (Iso.refl _)
   · exact StacksDraft.Perfect.isPerfect_iff_of_model _ _ (Iso.refl _) eK
@@ -198,3 +201,4 @@ theorem isPerfect_tilde_iff_of_model [HasDerivedCategory.{w} (ModuleCat.{u} R)]
 end AlgebraicGeometry
 
 end
+end Stacks

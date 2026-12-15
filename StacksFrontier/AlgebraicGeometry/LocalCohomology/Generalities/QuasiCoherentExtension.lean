@@ -89,7 +89,7 @@ Stacks 0BK0 (1), in the `complementZeroLocus` spelling of that open. -/
 @[ega "I 1.5.1" "a) ⇒ c)", ega "I 1.5.3", ega "I 9.4.8" "special case"]
 theorem exists_finiteModule_iso_restrict_tilde
     (R : Type u) [CommRing R] [IsNoetherianRing R] (I : Ideal R)
-    (F : (complementZeroLocus R I : Scheme).Modules) [hF : F.IsCoherent] :
+    (F : (complementZeroLocus R I : Scheme).Modules) [hF : (Root.SheafOfModules.IsCoherent F)] :
     ∃ M : ModuleCat.{u} R, Module.Finite R M ∧
       Nonempty
         (F ≅ ((tilde.functor (CommRingCat.of R)).obj M).restrict

@@ -56,8 +56,8 @@ the comparison `𝒪_P ⟶ f_*𝒪_H` is an isomorphism. It is one on every open
 affine opens inside charts cover `P`. -/
 theorem IsLocallyProjectiveSpace.isIso_c (hf : IsLocallyProjectiveSpace f m) : IsIso f.c := by
   have hloc : ∀ y : P, ∃ (W : P.Opens) (V : P.Opens), IsAffineOpen W ∧ y ∈ W ∧ W ≤ V ∧
-      ∃ e : (f ⁻¹ᵁ V).toScheme ≅ projectiveSpaceOver m V.toScheme,
-        e.hom ≫ (projectiveSpaceOver m V.toScheme ↘ V.toScheme) = f ∣_ V := by
+      ∃ e : (f ⁻¹ᵁ V).toScheme ≅ AlgebraicGeometry.projectiveSpaceOver m V.toScheme,
+        e.hom ≫ (AlgebraicGeometry.projectiveSpaceOver m V.toScheme ↘ V.toScheme) = f ∣_ V := by
     intro y
     obtain ⟨V, hyV, e, he⟩ := hf y
     obtain ⟨_, ⟨W, hW, rfl⟩, hyW, hWV⟩ :=

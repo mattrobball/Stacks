@@ -29,22 +29,25 @@ of the canonical map.
 * [Stacks Project, Tag 054M](https://stacks.math.columbia.edu/tag/054M)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The reduction of a scheme is universally homeomorphic to the scheme through its canonical
 closed immersion. -/
 @[stacks 054M, ega "IV 2.4.8" "(ii) univ. homeo"]
-instance universalHomeomorphism_nilradical_subschemeι (X : Scheme.{u}) :
+instance universalHomeomorphism_nilradical_subschemeι (X : AlgebraicGeometry.Scheme.{u}) :
     UniversalHomeomorphism X.nilradical.subschemeι :=
   (universalHomeomorphism_iff_integral_universallyInjective_surjective _).2
     ⟨inferInstance, inferInstance, by
-      simp [surjective_iff, ← Set.range_eq_univ, Scheme.IdealSheafData.range_subschemeι,
-        Scheme.support_nilradical]⟩
+      simp [AlgebraicGeometry.surjective_iff, ← Set.range_eq_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+        AlgebraicGeometry.Scheme.support_nilradical]⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

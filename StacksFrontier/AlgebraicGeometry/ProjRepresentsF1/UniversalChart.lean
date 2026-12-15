@@ -51,7 +51,7 @@ over `η` with that compatibility, which is the form that mentions no choice.
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry Stacks.RingedSpace
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge

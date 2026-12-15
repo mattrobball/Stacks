@@ -30,11 +30,12 @@ rig-surjectivity (Definition 0AQQ) accepts.
 * [Stacks Project, Tag 0GH6](https://stacks.math.columbia.edu/tag/0GH6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Cardinal
+open scoped _root_.Cardinal
 
 universe u
 
@@ -163,8 +164,9 @@ theorem exists_dvr_ker_eq_of_isPrime {A : Type u} [CommRing A] [TopologicalSpace
 end Rig
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An adic point of `Spf A` out of a complete discrete valuation ring with prescribed kernel.**
 Let `A` be a Noetherian ring with an adic topology, presented over `S` by a quotient system `D`,
@@ -238,3 +240,4 @@ theorem exists_adic_completeDvr_point_of_isPrime {A : Type u} [CommRing A] [Topo
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -123,7 +123,7 @@ abbrev qcTotalSituation (Xq : S.category) (Uq : SimplicialObject S.category)
 of Stacks 0DAF. -/
 abbrev qcAugmentationMorphism (Xq : S.category) (Uq : SimplicialObject S.category)
     (aq : Uq ⟶ (SimplicialObject.const S.category).obj Xq) :
-    _root_.MorphismOfTopoi
+    MorphismOfTopoi
       (Sheaf (qcTotalSituation S Xq Uq aq).totalTopology (Type u))
       (Sheaf (S.qcSite.smallOverTopology Xq) (Type u)) :=
   augmentationMorphismOfTopoi S.qcSite.smallPretopology (qcSmallSimplicialObject S Uq)

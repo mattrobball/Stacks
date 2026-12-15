@@ -98,6 +98,7 @@ monomorphism, and so they agree by rigidity.
 * [Stacks Project, Tag 0896](https://stacks.math.columbia.edu/tag/0896)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -105,6 +106,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (I : Ideal A)
 
@@ -115,9 +117,9 @@ private theorem surjective_factorPow_succ (n : ℕ) :
 
 /-- The transition map between consecutive adic thickenings is a closed immersion. -/
 public instance isClosedImmersion_adicThickeningSucc (n : ℕ) :
-    IsClosedImmersion (adicThickeningSucc A I n) := by
+    AlgebraicGeometry.IsClosedImmersion (adicThickeningSucc A I n) := by
   rw [adicThickeningSucc]
-  exact IsClosedImmersion.spec_of_surjective _
+  exact AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     (Ideal.Quotient.factor_surjective (Ideal.pow_le_pow_right (Nat.le_succ (n + 1))))
 
 /-- The kernel of `A ⧸ I ^ (n + 2) → A ⧸ I ^ (n + 1)` is a square-zero ideal, hence consists
@@ -153,7 +155,7 @@ public lemma bijective_base_adicThickeningSucc (n : ℕ) :
 
 /-- The transition maps between consecutive adic thickenings are surjective on points. -/
 public instance surjective_adicThickeningSucc (n : ℕ) :
-    Surjective (adicThickeningSucc A I n) :=
+    AlgebraicGeometry.Surjective (adicThickeningSucc A I n) :=
   ⟨(bijective_base_adicThickeningSucc A I n).2⟩
 
 /-- The transition map between consecutive adic thickenings is of finite presentation: it is
@@ -161,21 +163,21 @@ the spectrum of a surjective map of Noetherian rings. -/
 public lemma finitePresentation_adicThickeningSucc [IsNoetherianRing A] (n : ℕ) :
     FinitePresentation (adicThickeningSucc A I n) := by
   refine ⟨?_, inferInstance, inferInstance⟩
-  rw [adicThickeningSucc, LocallyOfFinitePresentation.SpecMap_iff]
+  rw [adicThickeningSucc, AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff]
   exact RingHom.FinitePresentation.of_finiteType.1
     (RingHom.FiniteType.of_surjective _ (surjective_factorPow_succ A I n))
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- The transition map between consecutive adic base changes is a closed immersion. -/
 public instance isClosedImmersion_adicBaseChangeSucc (n : ℕ) :
-    IsClosedImmersion (adicBaseChangeSucc A I f n) :=
+    AlgebraicGeometry.IsClosedImmersion (adicBaseChangeSucc A I f n) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_adicBaseChangeSucc A I f n).flip inferInstance
 
 /-- The transition map between consecutive adic base changes is surjective on points. -/
 public instance surjective_adicBaseChangeSucc (n : ℕ) :
-    Surjective (adicBaseChangeSucc A I f n) :=
+    AlgebraicGeometry.Surjective (adicBaseChangeSucc A I f n) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (isPullback_adicBaseChangeSucc A I f n).flip inferInstance
 
@@ -189,12 +191,12 @@ public lemma bijective_base_adicBaseChangeSucc (n : ℕ) :
 public lemma finitePresentation_adicBaseChangeSucc [IsNoetherianRing A] (n : ℕ) :
     FinitePresentation (adicBaseChangeSucc A I f n) := by
   obtain ⟨hlfp, hqc, hqs⟩ := finitePresentation_adicThickeningSucc A I n
-  have key : ∀ {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange],
+  have key : ∀ {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange],
       P (adicThickeningSucc A I n) → P (adicBaseChangeSucc A I f n) := fun h =>
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (isPullback_adicBaseChangeSucc A I f n).flip h
-  exact ⟨key (P := @LocallyOfFinitePresentation) hlfp, key (P := @QuasiCompact) hqc,
-    key (P := @QuasiSeparated) hqs⟩
+  exact ⟨key (P := @AlgebraicGeometry.LocallyOfFinitePresentation) hlfp, key (P := @AlgebraicGeometry.QuasiCompact) hqc,
+    key (P := @AlgebraicGeometry.QuasiSeparated) hqs⟩
 
 /-- The transition map between consecutive adic base changes is a morphism over `X`. -/
 @[reassoc]
@@ -212,16 +214,16 @@ so is every member.
 The transition map `Xₙ ⟶ X_{n+1}` is a closed immersion, bijective on points and of finite
 presentation, and the base change of `j (n + 1)` along it is `j n`; so Stacks 0896 applies. -/
 public lemma isClosedImmersion_of_isPullback_adicBaseChangeSucc [IsNoetherianRing A]
-    {Z : ℕ → Scheme.{u}} (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
+    {Z : ℕ → AlgebraicGeometry.Scheme.{u}} (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicBaseChangeSucc A I f n))
-    (hclosed : IsClosedImmersion (j 0)) (n : ℕ) : IsClosedImmersion (j n) := by
+    (hclosed : AlgebraicGeometry.IsClosedImmersion (j 0)) (n : ℕ) : AlgebraicGeometry.IsClosedImmersion (j n) := by
   induction n with
   | zero => exact hclosed
   | succ n ih =>
     have heq : (hcart n).isoPullback.inv ≫ j n =
         pullback.snd (j (n + 1)) (adicBaseChangeSucc A I f n) :=
       (Iso.inv_comp_eq _).2 (hcart n).isoPullback_hom_snd.symm
-    have : IsClosedImmersion (pullback.snd (j (n + 1)) (adicBaseChangeSucc A I f n)) := by
+    have : AlgebraicGeometry.IsClosedImmersion (pullback.snd (j (n + 1)) (adicBaseChangeSucc A I f n)) := by
       rw [← heq]
       have := ih
       infer_instance
@@ -243,11 +245,11 @@ complete Noetherian base it is proved by
 `AlgebraicGeometry.adicFiniteSystemAlgebraization_of_adicFiniteAlgebraAlgebraization` applied to
 `AlgebraicGeometry.adicFiniteAlgebraAlgebraization_holds`. -/
 public def AdicFiniteSystemAlgebraization : Prop :=
-  ∀ (Z : ℕ → Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1)),
+  ∀ (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1)),
     (∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicBaseChangeSucc A I f n)) →
-    (∀ n, IsFinite (j n)) →
-    IsProper (j 0 ≫ pullback.snd f (adicThickeningι A I 0)) →
-    ∃ (W : Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W), IsFinite g ∧ IsProper (g ≫ f) ∧
+    (∀ n, AlgebraicGeometry.IsFinite (j n)) →
+    AlgebraicGeometry.IsProper (j 0 ≫ pullback.snd f (adicThickeningι A I 0)) →
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W), AlgebraicGeometry.IsFinite g ∧ AlgebraicGeometry.IsProper (g ≫ f) ∧
       (∀ n, IsPullback (k n) (j n ≫ pullback.snd f (adicThickeningι A I n)) (g ≫ f)
         (adicThickeningι A I n)) ∧
       ∀ n, k n ≫ g = j n ≫ pullback.fst f (adicThickeningι A I n)
@@ -260,8 +262,8 @@ This is what the proof of Stacks 0899 needs in order to know that the algebraize
 monomorphism. Over a complete Noetherian base it is proved by
 `AlgebraicGeometry.adicMorphismRigidity`. -/
 public def AdicMorphismRigidity : Prop :=
-  ∀ {P W : Scheme.{u}} (fP : P ⟶ Spec (.of A)) (fW : W ⟶ Spec (.of A)),
-    IsProper fP → IsSeparated fW → LocallyOfFiniteType fW → QuasiCompact fW →
+  ∀ {P W : AlgebraicGeometry.Scheme.{u}} (fP : P ⟶ AlgebraicGeometry.Spec (.of A)) (fW : W ⟶ AlgebraicGeometry.Spec (.of A)),
+    AlgebraicGeometry.IsProper fP → AlgebraicGeometry.IsSeparated fW → AlgebraicGeometry.LocallyOfFiniteType fW → AlgebraicGeometry.QuasiCompact fW →
     ∀ (a : P ⟶ W) (ha : a ≫ fW = fP) (b : P ⟶ W) (hb : b ≫ fW = fP),
       (∀ n, adicBaseChangeMap A I a ha n = adicBaseChangeMap A I b hb n) → a = b
 
@@ -271,16 +273,16 @@ public def AdicMorphismRigidity : Prop :=
 closed immersion and `kₙ : Zₙ ⟶ W` exhibits `Zₙ` as `W ×_{Spec A} Sₙ` compatibly with
 `g : W ⟶ X`. Then two morphisms `p, q : T ⟶ W` that factor through `Sₙ` in the same way and agree
 after `g` are equal: they lift to `Zₙ`, and the lifts agree because `jₙ` is a monomorphism. -/
-public lemma hom_ext_adicThickening_of_isPullback {W : Scheme.{u}} (g : W ⟶ X) (n : ℕ)
-    {Zn : Scheme.{u}} (jn : Zn ⟶ adicBaseChange A I f n) (hjn : IsClosedImmersion jn)
+public lemma hom_ext_adicThickening_of_isPullback {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X) (n : ℕ)
+    {Zn : AlgebraicGeometry.Scheme.{u}} (jn : Zn ⟶ adicBaseChange A I f n) (hjn : AlgebraicGeometry.IsClosedImmersion jn)
     (kn : Zn ⟶ W)
     (hcart : IsPullback kn (jn ≫ pullback.snd f (adicThickeningι A I n)) (g ≫ f)
       (adicThickeningι A I n))
     (hkg : kn ≫ g = jn ≫ pullback.fst f (adicThickeningι A I n))
-    {T : Scheme.{u}} (p q : T ⟶ W) (β : T ⟶ adicThickening A I n)
+    {T : AlgebraicGeometry.Scheme.{u}} (p q : T ⟶ W) (β : T ⟶ adicThickening A I n)
     (hp : p ≫ g ≫ f = β ≫ adicThickeningι A I n)
     (hq : q ≫ g ≫ f = β ≫ adicThickeningι A I n) (hpq : p ≫ g = q ≫ g) : p = q := by
-  have hmono : Mono jn := ((IsClosedImmersion.iff_isFinite_and_mono jn).1 hjn).2
+  have hmono : Mono jn := ((AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono jn).1 hjn).2
   have hpk := hcart.lift_fst p β hp
   have hps := hcart.lift_snd p β hp
   have hqk := hcart.lift_fst q β hq
@@ -304,9 +306,9 @@ The argument is applied to the kernel pair `W ×_X W`, which is proper over `Spe
 projections have the same base change to every thickening by
 `AlgebraicGeometry.hom_ext_adicThickening_of_isPullback`, hence agree by rigidity. -/
 public lemma mono_of_adicBaseChange_isClosedImmersion (hrig : AdicMorphismRigidity A I)
-    {W : Scheme.{u}} (g : W ⟶ X) [IsProper g] [IsProper (g ≫ f)]
-    {Z : ℕ → Scheme.{u}} (j : ∀ n, Z n ⟶ adicBaseChange A I f n)
-    (hclosed : ∀ n, IsClosedImmersion (j n)) (k : ∀ n, Z n ⟶ W)
+    {W : AlgebraicGeometry.Scheme.{u}} (g : W ⟶ X) [AlgebraicGeometry.IsProper g] [AlgebraicGeometry.IsProper (g ≫ f)]
+    {Z : ℕ → AlgebraicGeometry.Scheme.{u}} (j : ∀ n, Z n ⟶ adicBaseChange A I f n)
+    (hclosed : ∀ n, AlgebraicGeometry.IsClosedImmersion (j n)) (k : ∀ n, Z n ⟶ W)
     (hcart : ∀ n, IsPullback (k n) (j n ≫ pullback.snd f (adicThickeningι A I n)) (g ≫ f)
       (adicThickeningι A I n))
     (hkg : ∀ n, k n ≫ g = j n ≫ pullback.fst f (adicThickeningι A I n)) : Mono g := by
@@ -360,27 +362,27 @@ tag. `IsNoetherianRing A` is moreover used directly, to see that the transition 
 system are of finite presentation. -/
 public theorem exists_closedImmersion_algebraization_of_isPullback [IsNoetherianRing A]
     (hcomplete : IsAdicComplete I A) (halg : AdicFiniteSystemAlgebraization A I f)
-    (hrig : AdicMorphismRigidity A I) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
-    (Z : ℕ → Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
+    (hrig : AdicMorphismRigidity A I) [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (Z : ℕ → AlgebraicGeometry.Scheme.{u}) (j : ∀ n, Z n ⟶ adicBaseChange A I f n) (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicBaseChangeSucc A I f n))
-    (hclosed : IsClosedImmersion (j 0))
-    (hproper : IsProper (j 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
-    ∃ (W : Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W),
-      IsClosedImmersion g ∧ IsProper (g ≫ f) ∧
+    (hclosed : AlgebraicGeometry.IsClosedImmersion (j 0))
+    (hproper : AlgebraicGeometry.IsProper (j 0 ≫ pullback.snd f (adicThickeningι A I 0))) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (g : W ⟶ X) (k : ∀ n, Z n ⟶ W),
+      AlgebraicGeometry.IsClosedImmersion g ∧ AlgebraicGeometry.IsProper (g ≫ f) ∧
       (∀ n, IsPullback (k n) (j n ≫ pullback.snd f (adicThickeningι A I n)) (g ≫ f)
         (adicThickeningι A I n)) ∧
       (∀ n, k n ≫ g = j n ≫ pullback.fst f (adicThickeningι A I n)) ∧
       ∀ n, t n ≫ k (n + 1) = k n := by
   have := hcomplete
-  have hclosed_all : ∀ n, IsClosedImmersion (j n) :=
+  have hclosed_all : ∀ n, AlgebraicGeometry.IsClosedImmersion (j n) :=
     isClosedImmersion_of_isPullback_adicBaseChangeSucc A I f j t hcart hclosed
   obtain ⟨W, g, k, hfinite_g, hproper_g, hkcart, hkg⟩ :=
     halg Z j t hcart (fun n => have := hclosed_all n; inferInstance) hproper
-  have : IsFinite g := hfinite_g
-  have : IsProper (g ≫ f) := hproper_g
+  have : AlgebraicGeometry.IsFinite g := hfinite_g
+  have : AlgebraicGeometry.IsProper (g ≫ f) := hproper_g
   have hmono : Mono g :=
     mono_of_adicBaseChange_isClosedImmersion A I f hrig g j hclosed_all k hkcart hkg
-  refine ⟨W, g, k, (IsClosedImmersion.iff_isFinite_and_mono g).2 ⟨hfinite_g, hmono⟩, hproper_g,
+  refine ⟨W, g, k, (AlgebraicGeometry.IsClosedImmersion.iff_isFinite_and_mono g).2 ⟨hfinite_g, hmono⟩, hproper_g,
     hkcart, hkg, fun n => ?_⟩
   refine (cancel_mono g).1 ?_
   rw [Category.assoc, hkg (n + 1), hkg n, ← Category.assoc, (hcart n).w, Category.assoc,
@@ -389,3 +391,4 @@ public theorem exists_closedImmersion_algebraization_of_isPullback [IsNoetherian
 end AlgebraicGeometry
 
 end
+end Stacks

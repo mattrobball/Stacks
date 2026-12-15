@@ -87,6 +87,7 @@ claimed: the section context of Stacks 03EG points out that, unlike in the situa
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
@@ -139,3 +140,4 @@ noncomputable def sheafPushforwardCocontinuousOverPostIso :
   (sheafPushforwardCocontinuousCompIso (J.over U) (K.over (u.obj U)) K
         (Over.post u) (Over.forget (u.obj U))).symm.trans
     (sheafPushforwardCocontinuousCompIso (J.over U) J K (Over.forget U) u)
+end Stacks

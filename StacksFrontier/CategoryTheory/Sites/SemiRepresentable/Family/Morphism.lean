@@ -55,9 +55,10 @@ instance term available by name instead of coining a second one.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w v u r
@@ -239,3 +240,4 @@ noncomputable def familyMorphism (X : RingedSite.{u, v, max u v w r})
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

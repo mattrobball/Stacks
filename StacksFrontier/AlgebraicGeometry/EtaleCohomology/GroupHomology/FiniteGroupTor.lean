@@ -112,7 +112,7 @@ end Coeffaceable
 
 section FiniteAlgebra
 
-open CompletedGroupAlgebra MonoidAlgebra
+open CompletedGroupAlgebra _root_.MonoidAlgebra
 
 variable (Λ : Type w) [Ring Λ] (Q : Type w) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q]
   [DiscreteTopology Q]
@@ -126,7 +126,7 @@ variable {Λ Q}
 omit [IsTopologicalGroup Q] in
 /-- **For a discrete group, `Λ[[Q]] → Λ[Q]` is injective.** -/
 theorem eval_bot_injective :
-    Function.Injective (eval (botOpenNormalSubgroup Q) : CompletedGroupAlgebra Λ Q →+* _) := by
+    Function.Injective (GroupHomology.CompletedGroupAlgebra.eval (botOpenNormalSubgroup Q) : CompletedGroupAlgebra Λ Q →+* _) := by
   intro a b h
   refine CompletedGroupAlgebra.ext fun U ↦ ?_
   have hU : botOpenNormalSubgroup Q ≤ U := fun g hg ↦ by
@@ -136,7 +136,7 @@ theorem eval_bot_injective :
 
 /-- The coefficient of `a ∈ Λ[[Q]]` at `q ∈ Q`, `Q` discrete. -/
 def coeffAt (a : CompletedGroupAlgebra Λ Q) (q : Q) : Λ :=
-  (eval (botOpenNormalSubgroup Q) a).coeff (q : Q ⧸ ((botOpenNormalSubgroup Q : Subgroup Q)))
+  (GroupHomology.CompletedGroupAlgebra.eval (botOpenNormalSubgroup Q) a).coeff (q : Q ⧸ ((botOpenNormalSubgroup Q : Subgroup Q)))
 
 omit [IsTopologicalGroup Q] in
 /-- The coefficients are additive. -/
@@ -149,7 +149,7 @@ variable [Finite Q]
 omit [IsTopologicalGroup Q] [Finite Q] in
 /-- The coefficient of `Σ_q c_q q` at `q₀` is `c_{q₀}`. -/
 theorem coeffAt_sum_const_mul_of [Fintype Q] (c : Q → Λ) (q₀ : Q) :
-    coeffAt (∑ q : Q, (const (c q) : CompletedGroupAlgebra Λ Q) * of q) q₀ = c q₀ := by
+    coeffAt (∑ q : Q, (const (c q) : CompletedGroupAlgebra Λ Q) * GroupHomology.CompletedGroupAlgebra.of q) q₀ = c q₀ := by
   rw [coeffAt, map_sum, MonoidAlgebra.coeff_sum, Finset.sum_apply']
   simp only [map_mul, eval_const, eval_of, MonoidAlgebra.single_mul_single, one_mul, mul_one,
     MonoidAlgebra.coeff_single]
@@ -167,7 +167,7 @@ theorem coeffAt_sum_const_mul_of [Fintype Q] (c : Q → Λ) (q₀ : Q) :
 omit [IsTopologicalGroup Q] [Finite Q] in
 /-- **An element of `Λ[[Q]]`, `Q` finite discrete, is `Σ_q a_q q`.** -/
 theorem eq_sum_const_mul_of [Fintype Q] (a : CompletedGroupAlgebra Λ Q) :
-    a = ∑ q : Q, const (coeffAt a q) * of q := by
+    a = ∑ q : Q, const (coeffAt a q) * GroupHomology.CompletedGroupAlgebra.of q := by
   apply eval_bot_injective
   apply MonoidAlgebra.coeff_injective
   ext x
@@ -453,7 +453,7 @@ theorem projective_freeModule (k : ℕ) :
       exact h1.symm.trans ((congrArg (fun v ↦ coeffAt (v j) q) h).trans h2)
   have hsurj : Function.Surjective i := by
     intro v
-    refine ⟨fun x j ↦ (eval (botOpenNormalSubgroup Q) (v j)).coeff x, ?_⟩
+    refine ⟨fun x j ↦ (GroupHomology.CompletedGroupAlgebra.eval (botOpenNormalSubgroup Q) (v j)).coeff x, ?_⟩
     funext j
     exact (eq_sum_const_mul_of (v j)).symm
   have hP : Module.Projective A N.obj.obj.obj.V :=

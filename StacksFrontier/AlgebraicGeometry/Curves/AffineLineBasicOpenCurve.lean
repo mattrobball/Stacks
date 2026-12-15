@@ -62,14 +62,14 @@ theorem isDomain_away {g : k[X]} (hg : g ≠ 0) : IsDomain (Localization.Away g)
 /-- **`D(g) ⊆ 𝔸¹_k` is a curve over `k`** for `g ≠ 0`: it is integral, affine, of finite type,
 and of dimension one, being nonempty and smooth of relative dimension one. -/
 theorem isCurve_specMap_away {g : k[X]} (hg : g ≠ 0) :
-    IsCurve k (Spec.map (CommRingCat.ofHom (algebraMap k (Localization.Away g)))) := by
+    AlgebraicGeometry.IsCurve k (Spec.map (CommRingCat.ofHom (algebraMap k (Localization.Away g)))) := by
   have := isDomain_away k hg
   have := smoothOfRelativeDimension_specMap_away k g
   have : Smooth (Spec.map (CommRingCat.ofHom (algebraMap k (Localization.Away g)))) :=
     SmoothOfRelativeDimension.smooth 1 _
-  have hdim := topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1
+  have hdim := AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1
     (Spec.map (CommRingCat.ofHom (algebraMap k (Localization.Away g))))
-  refine (isCurve_iff k _).2 ⟨
+  refine (AlgebraicGeometry.isCurve_iff k _).2 ⟨
     { toIsIntegral := inferInstance
       toIsSeparated := inferInstance
       toLocallyOfFiniteType := inferInstance
@@ -92,7 +92,7 @@ private theorem irreducibleSpace_of_isIso {X Y : Scheme} (f : X ⟶ Y) [IsIso f]
 the base change `D(g)_K` is a nonempty open of `𝔸¹_K = Spec K[X]`, which is irreducible. -/
 theorem connectedSpace_pullback_specMap_away {g : k[X]} (hg : g ≠ 0) (K : Type u) [Field K]
     [Algebra k K] :
-    ConnectedSpace ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap k (Localization.Away g))))
+    ConnectedSpace ↥(Limits.pullback (Spec.map (CommRingCat.ofHom (algebraMap k (Localization.Away g))))
       (Spec.map (CommRingCat.ofHom (algebraMap k K)))) := by
   have := isDomain_away k hg
   have := isDomain_polynomial_tensorProduct k K
@@ -105,20 +105,20 @@ theorem connectedSpace_pullback_specMap_away {g : k[X]} (hg : g ≠ 0) (K : Type
   -- `𝔸¹_K` is irreducible
   have : IrreducibleSpace ↥(Spec (.of (TensorProduct k k[X] K))) :=
     inferInstanceAs (IrreducibleSpace (PrimeSpectrum _))
-  have : IrreducibleSpace ↥(pullback h kb) :=
+  have : IrreducibleSpace ↥(Limits.pullback h kb) :=
     irreducibleSpace_of_isIso (pullbackSpecIso k k[X] K).hom
   -- `D(g)_K` is nonempty: `D(g)_K ⟶ D(g)` is surjective
   have : Nonempty ↥(Spec (.of (Localization.Away g))) :=
     inferInstanceAs (Nonempty (PrimeSpectrum _))
   have : Surjective kb := ⟨fun x => ⟨Nonempty.some inferInstance, Subsingleton.elim _ _⟩⟩
-  have : Nonempty ↥(pullback (e ≫ h) kb) := by
+  have : Nonempty ↥(Limits.pullback (e ≫ h) kb) := by
     obtain ⟨z, -⟩ := (pullback.fst (e ≫ h) kb).surjective (Nonempty.some inferInstance)
     exact ⟨z⟩
-  have : Nonempty ↥(pullback e (pullback.fst h kb)) :=
+  have : Nonempty ↥(Limits.pullback e (pullback.fst h kb)) :=
     ⟨(pullbackRightPullbackFstIso h kb e).inv.base (Nonempty.some inferInstance)⟩
-  have : IrreducibleSpace ↥(pullback e (pullback.fst h kb)) :=
+  have : IrreducibleSpace ↥(Limits.pullback e (pullback.fst h kb)) :=
     (pullback.snd e (pullback.fst h kb)).isOpenEmbedding.irreducibleSpace
-  have : IrreducibleSpace ↥(pullback (e ≫ h) kb) :=
+  have : IrreducibleSpace ↥(Limits.pullback (e ≫ h) kb) :=
     irreducibleSpace_of_isIso (pullbackRightPullbackFstIso h kb e).inv
   infer_instance
 

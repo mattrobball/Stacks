@@ -43,11 +43,13 @@ In the namespace `AlgebraicGeometry.RingedSpace`:
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect _root_.AlgebraicGeometry
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v u
 
@@ -58,12 +60,12 @@ by `g` in degree zero. Then `α` is an isomorphism on cohomology in degree zero.
 public theorem isIso_homologyMap_mkHomFromDouble_zero {C : Type u} [Category.{v} C] [Preadditive C]
     [HasZeroObject C] [HasBinaryBiproducts C] [CategoryWithHomology C] {A B M : C} (f : A ⟶ B)
     (g : B ⟶ M) (hfg : f ≫ g = 0) (hc : IsColimit (CokernelCofork.ofπ g hfg)) :
-    IsIso (homologyMap
-      (mkHomFromDouble (C := C) (c := ComplexShape.up ℤ) (i₀ := (ComplexShape.up ℤ).prev 0)
+    IsIso (HomologicalComplex.homologyMap
+      (HomologicalComplex.mkHomFromDouble (C := C) (c := ComplexShape.up ℤ) (i₀ := (ComplexShape.up ℤ).prev 0)
         (i₁ := 0) (f := f) (by rw [CochainComplex.prev]; simp [ComplexShape.up])
         (by rw [CochainComplex.prev]; omega)
-        (K := (single C (ComplexShape.up ℤ) 0).obj M) 0
-        (g ≫ (singleObjXSelf (ComplexShape.up ℤ) 0 M).inv)
+        (K := (HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M) 0
+        (g ≫ (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).inv)
         (by simp only [zero_comp]; rw [← Category.assoc, hfg, zero_comp])
         (by intro k _hk; simp)) 0) := by
   let c := ComplexShape.up ℤ
@@ -79,19 +81,19 @@ public theorem isIso_homologyMap_mkHomFromDouble_zero {C : Type u} [Category.{v}
     change (ComplexShape.up ℤ).next 0 ≠ 0
     rw [CochainComplex.next]
     omega
-  let K := double (c := c) (i₀ := c.prev 0) (i₁ := 0) f hrel
-  let L := (single C (ComplexShape.up ℤ) 0).obj M
-  let α := mkHomFromDouble (c := c) (i₀ := c.prev 0) (i₁ := 0) (f := f) hrel hne (K := L) 0
-    (g ≫ (singleObjXSelf c 0 M).inv)
+  let K := HomologicalComplex.double (c := c) (i₀ := c.prev 0) (i₁ := 0) f hrel
+  let L := (HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M
+  let α := HomologicalComplex.mkHomFromDouble (c := c) (i₀ := c.prev 0) (i₁ := 0) (f := f) hrel hne (K := L) 0
+    (g ≫ (HomologicalComplex.singleObjXSelf c 0 M).inv)
     (by simp only [zero_comp]; rw [← Category.assoc, hfg, zero_comp])
     (by
       intro k _hk
-      change (g ≫ (singleObjXSelf c 0 M).inv) ≫ L.d 0 k = 0
+      change (g ≫ (HomologicalComplex.singleObjXSelf c 0 M).inv) ≫ L.d 0 k = 0
       simp [L])
-  let e₀ := doubleXIso₀ (c := c) (i₀ := c.prev 0) (i₁ := 0) f hrel
-  let e₁ := doubleXIso₁ (c := c) (i₀ := c.prev 0) (i₁ := 0) f hrel hne
-  let s₀ := singleObjXSelf c 0 M
-  have hdK : K.d (c.prev 0) 0 = e₀.hom ≫ f ≫ e₁.inv := double_d f hrel hne
+  let e₀ := HomologicalComplex.doubleXIso₀ (c := c) (i₀ := c.prev 0) (i₁ := 0) f hrel
+  let e₁ := HomologicalComplex.doubleXIso₁ (c := c) (i₀ := c.prev 0) (i₁ := 0) f hrel hne
+  let s₀ := HomologicalComplex.singleObjXSelf c 0 M
+  have hdK : K.d (c.prev 0) 0 = e₀.hom ≫ f ≫ e₁.inv := HomologicalComplex.double_d f hrel hne
   have hdiff : K.d (c.prev 0) 0 ≫ e₁.hom = e₀.hom ≫ f := by
     rw [hdK, Category.assoc, Category.assoc, e₁.inv_hom_id, Category.comp_id]
   have hiff : ∀ ⦃W : C⦄ (φ : B ⟶ W),
@@ -102,7 +104,7 @@ public theorem isIso_homologyMap_mkHomFromDouble_zero {C : Type u} [Category.{v}
         (by rw [hdiff]; exact Category.assoc e₀.hom f φ)
     rw [key]
     exact (comp_eq_zero_iff_of_epi e₀.hom).symm
-  have hgS : K.d 0 (c.next 0) = 0 := double_d_eq_zero₁ f hrel 0 (c.next 0) hnxt
+  have hgS : K.d 0 (c.next 0) = 0 := HomologicalComplex.double_d_eq_zero₁ f hrel 0 (c.next 0) hnxt
   have hdL : L.d (c.prev 0) 0 = 0 := by simp [L]
   have hgT : L.d 0 (c.next 0) = 0 := by simp [L]
   have hfgs : f ≫ (g ≫ s₀.inv) = 0 := by rw [← Category.assoc, hfg, zero_comp]
@@ -110,13 +112,13 @@ public theorem isIso_homologyMap_mkHomFromDouble_zero {C : Type u} [Category.{v}
     IsCokernel.cokernelIso f (g ≫ s₀.inv) hc s₀.symm (by simp)
   have hc₁ := CokernelCofork.isColimitOfIsColimitOfIff hc₀ (K.d (c.prev 0) 0) e₁ hiff
   have hc₂ := CokernelCofork.IsColimit.ofId (L.d (c.prev 0) 0) hdL
-  have hcomm : ((shortComplexFunctor C c 0).map α).τ₂ ≫ 𝟙 (L.X 0) =
+  have hcomm : ((HomologicalComplex.shortComplexFunctor C c 0).map α).τ₂ ≫ 𝟙 (L.X 0) =
       (e₁.hom ≫ g ≫ s₀.inv) ≫ 𝟙 (L.X 0) := by
     change α.f 0 ≫ 𝟙 (L.X 0) = (e₁.hom ≫ g ≫ s₀.inv) ≫ 𝟙 (L.X 0)
-    rw [mkHomFromDouble_f₁]
+    rw [HomologicalComplex.mkHomFromDouble_f₁]
   let γ := ShortComplex.HomologyMapData.ofIsColimitCokernelCofork
-    ((shortComplexFunctor C c 0).map α) hgS _ hc₁ hgT _ hc₂ (𝟙 (L.X 0)) hcomm
-  change IsIso (ShortComplex.homologyMap ((shortComplexFunctor C c 0).map α))
+    ((HomologicalComplex.shortComplexFunctor C c 0).map α) hgS _ hc₁ hgT _ hc₂ (𝟙 (L.X 0)) hcomm
+  change IsIso (ShortComplex.homologyMap ((HomologicalComplex.shortComplexFunctor C c 0).map α))
   rw [γ.left.homologyMap_eq]
   have : IsIso γ.left.φH := inferInstanceAs (IsIso (𝟙 (L.X 0)))
   infer_instance
@@ -124,6 +126,7 @@ public theorem isIso_homologyMap_mkHomFromDouble_zero {C : Type u} [Category.{v}
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 /-- The predecessor of degree `0` in the cochain complex shape on `ℤ` is `-1`. -/
 public theorem prev_zero : (ComplexShape.up ℤ).prev 0 = -1 := by
@@ -185,6 +188,7 @@ public theorem isStrictlyPerfect_double {Y : AlgebraicGeometry.RingedSpace.{u, u
 end StrictlyPerfect
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v₁ u₁
 
@@ -201,6 +205,7 @@ public theorem IsFinitePresentation.of_iso {M N : SheafOfModules.{u} R}
 end SheafOfModules
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
@@ -305,7 +310,8 @@ public theorem isFinitePresentation_of_isPseudoCoherentFrom_singleFunctor_zero_n
     isFinitePresentation_homology_of_isPseudoCoherentFrom
       ((DerivedCategory.singleFunctor (OXMod.{u, u} X) 0).obj F) (-1) hF
       fun i hi => isZero_homology_singleFunctor_zero_of_ne_zero F i (by omega)
-  exact hH.of_iso ((DerivedCategory.singleFunctorCompHomologyFunctorIso (OXMod.{u, u} X) 0).app F)
+  exact Stacks.SheafOfModules.IsFinitePresentation.of_iso (R := structureSheafOfRings X) hH
+    ((DerivedCategory.singleFunctorCompHomologyFunctorIso (OXMod.{u, u} X) 0).app F)
 
 /-- An `𝒪_X`-module of finite presentation is `(-1)`-pseudo-coherent when viewed in degree zero as
 an object of the derived category of `𝒪_X`-modules. -/
@@ -345,3 +351,4 @@ public theorem isPseudoCoherentFrom_singleFunctor_zero_neg_one_iff_isFinitePrese
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

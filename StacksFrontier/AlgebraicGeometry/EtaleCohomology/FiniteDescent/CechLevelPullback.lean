@@ -84,8 +84,8 @@ abbrev cechLastLeg : cechScheme f (n + 1) ⟶ X :=
 theorem cechLastFace_comp_π (j : Fin (n + 1)) :
     cechLastFace f n ≫ WidePullback.π (fun _ : Fin (n + 1) => f) j
       = WidePullback.π (fun _ : Fin (n + 1 + 1) => f) j.castSucc := by
-  have : (Arrow.mk f).HasCechPullbacks := ⟨fun _ => inferInstance⟩
-  have h := Arrow.cechNerve_map_π (Arrow.mk f) (SimplexCategory.δ (Fin.last (n + 1))).op j
+  have : (CategoryTheory.Arrow.HasCechPullbacks (Arrow.mk f)) := ⟨fun _ => inferInstance⟩
+  have h := CategoryTheory.Arrow.cechNerve_map_π (Arrow.mk f) (SimplexCategory.δ (Fin.last (n + 1))).op j
   simp [SimplexCategory.δ]
 
 /-- The structure map of a level of the Čech nerve is the base map of the wide pullback of the
@@ -132,12 +132,12 @@ theorem isPullback_cechScheme_succ :
       rw [Fin.lastCases_castSucc, Category.assoc, WidePullback.π_arrow]
       exact congrArg (s.fst ≫ ·) (cechProjection_eq_base f n).symm
   · intro s
-    refine WidePullback.hom_ext_of_π (arrows := fun _ : Fin (n + 1) => f) _ _ fun j => ?_
+    refine CategoryTheory.Limits.WidePullback.hom_ext_of_π (arrows := fun _ : Fin (n + 1) => f) _ _ fun j => ?_
     rw [Category.assoc, cechLastFace_comp_π, WidePullback.lift_π, Fin.lastCases_castSucc]
   · intro s
     simp only [cechLastLeg, WidePullback.lift_π, Fin.lastCases_last]
   · intro s m hfst hsnd
-    refine WidePullback.hom_ext_of_π (arrows := fun _ : Fin (n + 1 + 1) => f) _ _ fun j => ?_
+    refine CategoryTheory.Limits.WidePullback.hom_ext_of_π (arrows := fun _ : Fin (n + 1 + 1) => f) _ _ fun j => ?_
     rw [WidePullback.lift_π]
     induction j using Fin.lastCases with
     | last => rw [Fin.lastCases_last]; exact hsnd
@@ -147,7 +147,7 @@ theorem isPullback_cechScheme_succ :
 pullback projection indexed by `0 : Fin 1`, is an isomorphism. -/
 instance isIso_cechLeg_zero : IsIso (WidePullback.π (fun _ : Fin 1 => f) 0) := by
   refine ⟨⟨WidePullback.lift f (fun _ => 𝟙 X) (fun _ => by simp), ?_, ?_⟩⟩
-  · refine WidePullback.hom_ext_of_π (arrows := fun _ : Fin 1 => f) _ _ fun j => ?_
+  · refine CategoryTheory.Limits.WidePullback.hom_ext_of_π (arrows := fun _ : Fin 1 => f) _ _ fun j => ?_
     obtain rfl : j = 0 := Subsingleton.elim _ _
     rw [Category.assoc, WidePullback.lift_π, Category.comp_id, Category.id_comp]
   · rw [WidePullback.lift_π]
@@ -195,16 +195,16 @@ schemes involved form the set `{X, Y} ∪ Set.range (cechScheme f)`, indexed by 
 with `ℕ`, hence `Small.{u}`; so
 `AlgebraicGeometry.BigEtaleSite.exists_contains_of_small` applies. -/
 theorem exists_bigEtaleSite_contains_cechScheme_and_source :
-    ∃ B : BigEtaleSite.{u}, B.Contains X ∧ B.Contains Y ∧ ∀ n, B.Contains (cechScheme f n) := by
+    ∃ B : AlgebraicGeometry.BigEtaleSite.{u}, B.Contains X ∧ B.Contains Y ∧ ∀ n, B.Contains (cechScheme f n) := by
   obtain ⟨B, hB⟩ :=
-    BigEtaleSite.exists_contains_of_small (insert X (insert Y (Set.range (cechScheme f))))
+    AlgebraicGeometry.BigEtaleSite.exists_contains_of_small (insert X (insert Y (Set.range (cechScheme f))))
   exact ⟨B, hB _ (Set.mem_insert _ _),
     hB _ (Set.mem_insert_of_mem _ (Set.mem_insert _ _)),
     fun n => hB _ (Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ ⟨n, rfl⟩))⟩
 
 /-- **A big étale site containing the base of `f` and every level of its Čech nerve.** -/
 theorem exists_bigEtaleSite_contains_cechScheme :
-    ∃ B : BigEtaleSite.{u}, B.Contains Y ∧ ∀ n, B.Contains (cechScheme f n) :=
+    ∃ B : AlgebraicGeometry.BigEtaleSite.{u}, B.Contains Y ∧ ∀ n, B.Contains (cechScheme f n) :=
   have ⟨B, _, hY, hlevel⟩ := exists_bigEtaleSite_contains_cechScheme_and_source f
   ⟨B, hY, hlevel⟩
 

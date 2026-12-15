@@ -283,7 +283,7 @@ theorem isIso_colimit_post_rightDerived_sheafSections_smallEtale
     [CompactSpace X] [QuasiSeparatedSpace X] (p : ℕ) (U : X.Etale)
     (hU : U ∈ qcSeparatedOver X) {I : Type (max (u + 1) v)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     IsIso (colimit.post F (((sheafSections X.smallEtaleTopology
       AddCommGrpCat.{max (u + 1) v}).obj (op U)).rightDerived p)) :=
   Stacks.Cohomology.isIso_colimit_post_rightDerived_sheafSections_largeCoefficients.{v, u, u, u + 1}
@@ -307,10 +307,10 @@ theorem isIso_colimit_post_rightDerived_Γ_smallEtale (X : Scheme.{u})
     [CompactSpace X] [QuasiSeparatedSpace X] (p : ℕ)
     {I : Type (max (u + 1) v)} [SmallCategory I] [IsFiltered I]
     (F : I ⥤ Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :
-    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
     IsIso (colimit.post F
       ((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}).rightDerived p)) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   by
   have := isIso_colimit_post_rightDerived_sheafSections_smallEtale.{v} p
     (Scheme.Etale.mk (𝟙 X)) (etaleMkId_mem_qcSeparatedOver X) F

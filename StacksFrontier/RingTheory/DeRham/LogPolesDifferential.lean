@@ -95,28 +95,28 @@ theorem exists_logDifferential (t : R) (p : ℕ) {ζ : ⋀[R]^p (Ω[R⁄A])}
     (hζ : KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) p ζ = 0) :
     ∃ ξ : ⋀[R]^(p + 1) (Ω[R⁄A]),
       KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) (p + 1) ξ = 0 ∧
-        t • ξ = t • deRhamDifferential (A := A) p ζ -
+        t • ξ = t • KaehlerDifferential.deRhamDifferential (A := A) p ζ -
           exteriorPower.wedgeLeft (KaehlerDifferential.D A R t) p ζ := by
   cases p with
   | zero =>
       rw [← LinearMap.mem_ker, ker_mapExteriorPower_quotient_zero] at hζ
       obtain ⟨ω, rfl⟩ := exists_smul_of_mem_span_singleton_smul_top t hζ
-      refine ⟨t • deRhamDifferential (A := A) 0 ω, ?_, ?_⟩
+      refine ⟨t • KaehlerDifferential.deRhamDifferential (A := A) 0 ω, ?_, ?_⟩
       · exact mapExteriorPower_quotient_succ_smul t 0 _
-      · rw [deRhamDifferential_smul, map_smul]
+      · rw [KaehlerDifferential.deRhamDifferential_smul, map_smul]
         module
   | succ q =>
       rw [← LinearMap.mem_ker, ker_mapExteriorPower_quotient_succ,
         logSubmodule_span_singleton] at hζ
       obtain ⟨a, ⟨η, rfl⟩, b, hb, rfl⟩ := Submodule.mem_sup.mp hζ
       obtain ⟨ω, rfl⟩ := exists_smul_of_mem_span_singleton_smul_top t hb
-      refine ⟨t • deRhamDifferential (A := A) (q + 1) ω -
+      refine ⟨t • KaehlerDifferential.deRhamDifferential (A := A) (q + 1) ω -
         exteriorPower.wedgeLeft (KaehlerDifferential.D A R t) (q + 1)
-          (deRhamDifferential (A := A) q η), ?_, ?_⟩
+          (KaehlerDifferential.deRhamDifferential (A := A) q η), ?_, ?_⟩
       · rw [map_sub, mapExteriorPower_quotient_succ_smul, zero_sub, neg_eq_zero,
           ← LinearMap.mem_ker, ker_mapExteriorPower_quotient_succ, logSubmodule_span_singleton]
         exact Submodule.mem_sup_left ⟨_, rfl⟩
-      · rw [map_add, deRhamDifferential_wedgeLeft_D, deRhamDifferential_smul, map_add,
+      · rw [map_add, KaehlerDifferential.deRhamDifferential_wedgeLeft_D, KaehlerDifferential.deRhamDifferential_smul, map_add,
           exteriorPower.wedgeLeft_wedgeLeft, map_smul]
         module
 
@@ -129,7 +129,7 @@ theorem existsUnique_logDifferential {t : R} (p : ℕ)
     (hζ : KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) p ζ = 0) :
     ∃! ξ : ⋀[R]^(p + 1) (Ω[R⁄A]),
       KaehlerDifferential.mapExteriorPower A R (R ⧸ Ideal.span {t}) (p + 1) ξ = 0 ∧
-        t • ξ = t • deRhamDifferential (A := A) p ζ -
+        t • ξ = t • KaehlerDifferential.deRhamDifferential (A := A) p ζ -
           exteriorPower.wedgeLeft (KaehlerDifferential.D A R t) p ζ := by
   obtain ⟨ξ, hker, heq⟩ := exists_logDifferential t p hζ
   exact ⟨ξ, ⟨hker, heq⟩, fun ξ' hξ' => ht (hξ'.2.trans heq.symm)⟩

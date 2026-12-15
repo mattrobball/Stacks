@@ -207,13 +207,13 @@ end BaseChange
 
 section Limit
 
-variable {J : Type w} [Category J] [IsConnected J] {X X' Y Y' : Scheme.{u}}
+variable {J : Type w} [Category J] [CategoryTheory.IsConnected J] {X X' Y Y' : Scheme.{u}}
   {D D' : J ⥤ Scheme.{u}} {st : D ⟶ (Functor.const J).obj Y}
   {st' : D' ⟶ (Functor.const J).obj Y'} {horiz : D' ⟶ D}
   {p : (Functor.const J).obj X ⟶ D} {p' : (Functor.const J).obj X' ⟶ D'}
   {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
 
-omit [IsConnected J] in
+omit [CategoryTheory.IsConnected J] in
 /-- The square comparing the two cones at a stage is cartesian: it is the left half of a
 horizontal pasting whose right half is the cartesian square at that stage and whose composite is
 the cartesian square on the limits. -/
@@ -315,7 +315,7 @@ variable {X X' Y Y' : Scheme.{u}} {g' : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y}
   (S : IntegralSquareLimitData g' f' f g)
 
 /-- The index category is connected, being the opposite of a nonempty directed preorder. -/
-instance isConnected_indexTypeOp : IsConnected (S.indexTypeᵒᵖ) := IsCofiltered.isConnected _
+instance isConnected_indexTypeOp : CategoryTheory.IsConnected (S.indexTypeᵒᵖ) := IsCofiltered.isConnected _
 
 /-- A transition morphism followed by a structure morphism is a structure morphism. -/
 lemma map_comp_structureMap {i j : S.indexTypeᵒᵖ} (a : i ⟶ j) :
@@ -455,7 +455,7 @@ theorem nonempty_integralSquareLimitData {X X' Y Y' : Scheme.{u}} (g' : X' ⟶ X
   let := P.indexPreorder
   let := P.indexNonempty
   let := P.indexDirected
-  have : IsConnected (P.indexTypeᵒᵖ) := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected (P.indexTypeᵒᵖ) := IsCofiltered.isConnected _
   have hfin : ∀ i, IsFinite (P.structureMap.app i) := P.stageFinite
   have haff : ∀ i, IsAffineHom (P.structureMap.app i) := fun i => (P.stageFinite i).toIsAffineHom
   have hcomp : ∀ i, P.limitCone.app i ≫ P.structureMap.app i = f := fun i => (P.compatible i).symm

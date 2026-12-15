@@ -85,7 +85,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance]
   Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedSite.{u, u, u}}
+variable {X' X Y' Y : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -100,18 +100,18 @@ variable {X' X Y' Y : RingedSite.{u, u, u}}
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)]
-  {f : RingedToposHom X Y} {g : RingedToposHom Y' Y} {f' : RingedToposHom X' Y'}
-  {g' : RingedToposHom X' X} (s : TwoIso (g.comp f') (f.comp g'))
+  {f : Stacks.AlgebraicGeometry.RingedToposHom X Y} {g : Stacks.AlgebraicGeometry.RingedToposHom Y' Y} {f' : Stacks.AlgebraicGeometry.RingedToposHom X' Y'}
+  {g' : Stacks.AlgebraicGeometry.RingedToposHom X' X} (s : Stacks.AlgebraicGeometry.RingedToposHom.TwoIso (g.comp f') (f.comp g'))
 
 /-- **The base change map of a 2-commutative square on sheaves of modules**,
 `f_* ⋙ g^* ⟶ (g')^* ⋙ f'_*`: the mate, for the adjunctions `f^* ⊣ f_*` and `(f')^* ⊣ f'_*` of
 Stacks 03D7, of the identification `m : (f')^* g^* ≅ (g')^* f^*` of the pullbacks around the
 square. -/
-def moduleBaseChange :
-    pushforwardModules f ⋙ g.toModulesHom.pullbackModules ⟶
-      g'.toModulesHom.pullbackModules ⋙ pushforwardModules f' :=
-  (mateEquiv (pullbackAdjPushforwardModules f) (pullbackAdjPushforwardModules f')
-    (squarePullbackIso s).hom)
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange :
+    Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f ⋙ g.toModulesHom.pullbackModules ⟶
+      g'.toModulesHom.pullbackModules ⋙ Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f' :=
+  (mateEquiv (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f) (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f')
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackIso s).hom)
 
 
 omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
@@ -119,24 +119,24 @@ omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify Y.J (Type u)] in
 /-- The defining property of the module base change map: `(f')^*` of it, followed by the counit of
 `(f')^* ⊣ f'_*`, is `m` followed by `(g')^*` of the counit of `f^* ⊣ f_*`. -/
-theorem pullback_moduleBaseChange_comp_counit (M) :
-    f'.toModulesHom.pullbackModules.map ((moduleBaseChange s).app M) ≫
-        (pullbackAdjPushforwardModules f').counit.app (g'.toModulesHom.pullbackModules.obj M) =
-      (squarePullbackIso s).hom.app ((pushforwardModules f).obj M) ≫
-        g'.toModulesHom.pullbackModules.map ((pullbackAdjPushforwardModules f).counit.app M) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullback_moduleBaseChange_comp_counit (M) :
+    f'.toModulesHom.pullbackModules.map ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange s).app M) ≫
+        (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f').counit.app (g'.toModulesHom.pullbackModules.obj M) =
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackIso s).hom.app ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).obj M) ≫
+        g'.toModulesHom.pullbackModules.map ((Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).counit.app M) :=
   mateEquiv_counit _ _ _ M
 
-attribute [local irreducible] moduleBaseChange
+attribute [local irreducible] Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange
 
 /-- The module base change map applied termwise to a complex `I` of `𝒪_𝒞`-modules. -/
-def moduleBaseChangeComplex
+def _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (g.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj
-        ((((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ⟶
-      ((pushforwardModules f').mapHomologicalComplex (ComplexShape.up ℤ)).obj
+        ((((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ⟶
+      ((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f').mapHomologicalComplex (ComplexShape.up ℤ)).obj
         ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) where
-  f n := (moduleBaseChange s).app (I.X n)
-  comm' i j _ := ((moduleBaseChange s).naturality (I.d i j)).symm
+  f n := (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange s).app (I.X n)
+  comm' i j _ := ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange s).naturality (I.d i j)).symm
 
 omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)] [HasSheafify Y'.J (Type u)]
@@ -144,16 +144,16 @@ omit [HasSheafify Y.J AddCommGrpCat] [Y.J.WEqualsLocallyBijective AddCommGrpCat]
 /-- The component in degree `n` of the termwise module base change map on a complex `I` is the
 module base change map at `I.X n`. -/
 @[simp]
-theorem moduleBaseChangeComplex_f
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_f
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ)
-    (n : ℤ) : (moduleBaseChangeComplex s I).f n = (moduleBaseChange s).app (I.X n) := rfl
+    (n : ℤ) : (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I).f n = (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange s).app (I.X n) := rfl
 
 omit [HasSheafify X'.J (Type u)] in
 /-- The counit of the adjunction `f^* ⊣ f_*` on unbounded homotopy categories, at the class of a
 complex, is the class of the termwise counit. -/
 theorem
   _root_.Stacks.Cohomology.DerivedPushforward.pullbackAdjPushforwardMapHomotopy_counit_app_quotient
-    {Z W : RingedSite.{u, u, u}}
+    {Z W : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}}
     [Z.J.HasSheafCompose (forget RingCat.{u})] [W.J.HasSheafCompose (forget RingCat.{u})]
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [W.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -161,12 +161,12 @@ theorem
     [W.J.HasSheafCompose (forget AddCommGrpCat.{u})]
     [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-    (φ : RingedToposHom Z W)
+    (φ : Stacks.AlgebraicGeometry.RingedToposHom Z W)
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) ℤ) :
     (pullbackAdjPushforwardMapHomotopy φ).counit.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I) =
       (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-        ((NatTrans.mapHomologicalComplex (pullbackAdjPushforwardModules φ).counit
+        ((NatTrans.mapHomologicalComplex (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules φ).counit
           (ComplexShape.up ℤ)).app I) := by
   unfold pullbackAdjPushforwardMapHomotopy
   rfl
@@ -174,56 +174,56 @@ theorem
 omit [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)] [HasSheafify Y'.J (Type u)]
   [HasSheafify Y.J (Type u)] in
 /-- The defining property of the module base change map, termwise on a complex. -/
-theorem moduleBaseChangeComplex_comp_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_comp_counit
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (f'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).map
-        (moduleBaseChangeComplex s I) ≫
-      (NatTrans.mapHomologicalComplex (pullbackAdjPushforwardModules f').counit
+        (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I) ≫
+      (NatTrans.mapHomologicalComplex (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f').counit
         (ComplexShape.up ℤ)).app
           ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) =
-      (squarePullbackComplexIso s
-          (((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).hom ≫
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso s
+          (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)).hom ≫
         (g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).map
-          ((NatTrans.mapHomologicalComplex (pullbackAdjPushforwardModules f).counit
+          ((NatTrans.mapHomologicalComplex (Stacks.AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules f).counit
             (ComplexShape.up ℤ)).app I) := by
   ext n : 1
   simp only [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f,
-    NatTrans.mapHomologicalComplex_app_f, squarePullbackComplexIso_hom_f,
-    moduleBaseChangeComplex_f]
-  exact pullback_moduleBaseChange_comp_counit s (I.X n)
+    NatTrans.mapHomologicalComplex_app_f, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackComplexIso_hom_f,
+    Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_f]
+  exact Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullback_moduleBaseChange_comp_counit s (I.X n)
 
 omit [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)] [HasSheafify Y'.J (Type u)]
   [HasSheafify Y.J (Type u)] in
 /-- The defining property of the module base change map, on the class of a complex in the
 homotopy category. -/
-theorem pullbackMapHomotopy_moduleBaseChangeComplex_comp_counit
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackMapHomotopy_moduleBaseChangeComplex_comp_counit
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (pullbackMapHomotopy f').map
-        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (moduleBaseChangeComplex s I)) ≫
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I)) ≫
       (pullbackAdjPushforwardMapHomotopy f').counit.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) =
-    (squarePullbackHomotopyIso s).hom.app
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-          (((pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
+          (((Stacks.AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)) ≫
       (pullbackMapHomotopy g').map ((pullbackAdjPushforwardMapHomotopy f).counit.app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) := by
   have h2 := congrArg (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-    (moduleBaseChangeComplex_comp_counit s I)
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_comp_counit s I)
   rw [Functor.map_comp, Functor.map_comp,
     ← pullbackAdjPushforwardMapHomotopy_counit_app_quotient f'] at h2
-  rw [pullbackAdjPushforwardMapHomotopy_counit_app_quotient f, squarePullbackHomotopyIso_hom_app]
+  rw [pullbackAdjPushforwardMapHomotopy_counit_app_quotient f, Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso_hom_app]
   exact h2
 
 /-- The adjunct under `L(f')^* ⊣ Rf'_*` of the left-hand side of `derivedBaseChange_fac`. -/
-theorem derivedBaseChange_adjunct_left
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_adjunct_left
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (derivedPullback f').map
         ((derivedPullback g).map
             (((pushforwardOnHomotopy f).totalRightDerivedUnit DerivedCategory.Qh
               (sourceQuasiIso X)).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
           Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
-            (derivedPullbackSquareIso s) (Iso.refl _)
+            (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
             (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
           (derivedPushforward f').map ((derivedPullbackComparison g').app
             ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) ≫
@@ -236,17 +236,17 @@ theorem derivedBaseChange_adjunct_left
       (derivedPullbackComparison f').app
         ((pullbackMapHomotopy g).obj ((pushforwardMapHomotopy f).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) ≫
-      DerivedCategory.Qh.map ((squarePullbackHomotopyIso s).hom.app
+      DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom.app
         ((pushforwardMapHomotopy f).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) ≫
       DerivedCategory.Qh.map ((pullbackMapHomotopy g').map
         ((pullbackAdjPushforwardMapHomotopy f).counit.app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) := by
   have hBC := Stacks.CategoryTheory.BaseChange.homEquiv_symm_map (derivedAdjunction f)
-    (derivedAdjunction f') (derivedPullbackSquareIso s) (Iso.refl _)
+    (derivedAdjunction f') (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
     (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))
   rw [Adjunction.homEquiv_counit] at hBC
-  have hS := (derivedPullbackSquareIso s).hom.naturality
+  have hS := (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s).hom.naturality
     (((pushforwardOnHomotopy f).totalRightDerivedUnit DerivedCategory.Qh (sourceQuasiIso X)).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))
   have hFPI := derivedAdjunction_counit_fac f
@@ -254,7 +254,7 @@ theorem derivedBaseChange_adjunct_left
   have hc := (derivedPullbackComparison g').naturality
     ((pullbackAdjPushforwardMapHomotopy f).counit.app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))
-  have hsq := derivedPullbackSquareIso_hom_app_comp s
+  have hsq := Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso_hom_app_comp s
     ((pushforwardMapHomotopy f).obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))
   have hε : (derivedPullback f').map ((derivedPushforward f').map
         ((derivedPullbackComparison g').app
@@ -292,7 +292,7 @@ omit [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget Ri
   [HasSheafify X'.J (Type u)] [HasSheafify X.J (Type u)]
   [HasSheafify Y'.J (Type u)] [HasSheafify Y.J (Type u)] in
 /-- The diagram chase behind `derivedBaseChange_adjunct_right`, over variables. -/
-private theorem chase_three_aux {𝒞 𝒟 ℋ : Type*} [Category 𝒞] [Category 𝒟]
+private theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.chase_three_aux {𝒞 𝒟 ℋ : Type*} [Category 𝒞] [Category 𝒟]
     [Category ℋ] (L : 𝒞 ⥤ 𝒟) (Q : ℋ ⥤ 𝒟) {a0 a1 a2 a3 : 𝒞} {h1 h2 h4 h5 : ℋ}
     (x : a0 ⟶ a1) (y : a1 ⟶ a2) (z : a2 ⟶ a3) (ε : L.obj a3 ⟶ Q.obj h5)
     (c : L.obj a1 ⟶ Q.obj h1) (c' : L.obj a2 ⟶ Q.obj h2) (w : h1 ⟶ h2)
@@ -306,13 +306,13 @@ private theorem chase_three_aux {𝒞 𝒟 ℋ : Type*} [Category 𝒞] [Categor
 
 omit [HasSheafify X.J (Type u)] in
 /-- The adjunct under `L(f')^* ⊣ Rf'_*` of the right-hand side of `derivedBaseChange_fac`. -/
-theorem derivedBaseChange_adjunct_right
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_adjunct_right
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (derivedPullback f').map
         ((derivedPullbackComparison g).app ((pushforwardMapHomotopy f).obj
             ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
           DerivedCategory.Qh.map
-            ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (moduleBaseChangeComplex s I)) ≫
+            ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I)) ≫
           ((pushforwardOnHomotopy f').totalRightDerivedUnit DerivedCategory.Qh
             (sourceQuasiIso X')).app
               ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
@@ -327,7 +327,7 @@ theorem derivedBaseChange_adjunct_right
       (derivedPullbackComparison f').app
         ((pullbackMapHomotopy g).obj ((pushforwardMapHomotopy f).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) ≫
-      DerivedCategory.Qh.map ((squarePullbackHomotopyIso s).hom.app
+      DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.squarePullbackHomotopyIso s).hom.app
         ((pushforwardMapHomotopy f).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) ≫
       DerivedCategory.Qh.map ((pullbackMapHomotopy g').map
@@ -337,38 +337,38 @@ theorem derivedBaseChange_adjunct_right
     ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
       ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
   have hc := (derivedPullbackComparison f').naturality
-    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (moduleBaseChangeComplex s I))
+    ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I))
   have hm := congrArg DerivedCategory.Qh.map
-    (pullbackMapHomotopy_moduleBaseChangeComplex_comp_counit s I)
+    (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.pullbackMapHomotopy_moduleBaseChangeComplex_comp_counit s I)
   simp only [Functor.comp_map] at hc
-  exact chase_three_aux (derivedPullback f') DerivedCategory.Qh _ _ _ _ _ _ _ _ _ _ hFPI hc hm
+  exact Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.chase_three_aux (derivedPullback f') DerivedCategory.Qh _ _ _ _ _ _ _ _ _ _ hFPI hc hm
 
 /-- **The derived base change map computed by the module base change map.** At the image of a
 complex `I` of `𝒪_𝒞`-modules, the derived base change map, preceded by `Lg^*` of the unit
 `f_* I ⟶ Rf_* I` and followed by `Rf'_*` of the comparison `L(g')^* I ⟶ (g')^* I`, is the
 comparison `Lg^* f_* I ⟶ g^* f_* I`, followed by the module base change map applied termwise
 and by the unit `f'_* (g')^* I ⟶ Rf'_* (g')^* I`. -/
-theorem derivedBaseChange_fac
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_fac
     (I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ) :
     (derivedPullback g).map (((pushforwardOnHomotopy f).totalRightDerivedUnit DerivedCategory.Qh
         (sourceQuasiIso X)).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
       Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
-        (derivedPullbackSquareIso s) (Iso.refl _)
+        (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
       (derivedPushforward f').map ((derivedPullbackComparison g').app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) =
     (derivedPullbackComparison g).app ((pushforwardMapHomotopy f).obj
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
       DerivedCategory.Qh.map
-        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (moduleBaseChangeComplex s I)) ≫
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I)) ≫
       ((pushforwardOnHomotopy f').totalRightDerivedUnit DerivedCategory.Qh
         (sourceQuasiIso X')).app
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
             ((g'.toModulesHom.pullbackModules.mapHomologicalComplex
               (ComplexShape.up ℤ)).obj I)) := by
   apply ((derivedAdjunction f').homEquiv _ _).symm.injective
-  exact ((Adjunction.homEquiv_counit _ _ _ _).trans (derivedBaseChange_adjunct_left s I)).trans
-    ((Adjunction.homEquiv_counit _ _ _ _).trans (derivedBaseChange_adjunct_right s I)).symm
+  exact ((Adjunction.homEquiv_counit _ _ _ _).trans (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_adjunct_left s I)).trans
+    ((Adjunction.homEquiv_counit _ _ _ _).trans (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_adjunct_right s I)).symm
 
 /-- **Unbounded base change for a 2-commutative square with exact horizontal pullbacks.** If the
 pullbacks of sheaves of modules along `g` and `g'` are exact, `(g')^*` carries K-injective
@@ -380,20 +380,20 @@ Every `K` is the image of a K-injective complex `I`; there the unit `f_* I ⟶ R
 unit at `(g')^* I` are invertible, and the comparisons `L(-)^* ⟶ (-)^*` along the exact `g` and
 `g'` are invertible everywhere, so `derivedBaseChange_fac` exhibits the derived base change map
 as a composite of isomorphisms. -/
-theorem isIso_derivedBaseChange_of_isIso_moduleBaseChange
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.isIso_derivedBaseChange_of_isIso_moduleBaseChange
     [PreservesFiniteLimits g.toModulesHom.pullbackModules]
     [PreservesFiniteLimits g'.toModulesHom.pullbackModules]
     (hK : ∀ I : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ℤ,
       I.IsKInjective → CochainComplex.IsKInjective
         ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))
-    (hb : ∀ M, IsIso ((moduleBaseChange s).app M))
+    (hb : ∀ M, IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChange s).app M))
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
     IsIso (Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
-      (derivedPullbackSquareIso s) (Iso.refl _) K) := by
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _) K) := by
   obtain ⟨I, hI, ⟨e⟩⟩ := Stacks.Cohomology.UnboundedComplexes.exists_isKInjective_iso
     DerivedCategory.Qh K
   have hI' : IsIso (Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f)
-        (derivedAdjunction f') (derivedPullbackSquareIso s) (Iso.refl _)
+        (derivedAdjunction f') (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) := by
     have h1 : IsIso (((pushforwardOnHomotopy f).totalRightDerivedUnit DerivedCategory.Qh
         (sourceQuasiIso X)).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
@@ -406,9 +406,9 @@ theorem isIso_derivedBaseChange_of_isIso_moduleBaseChange
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) :=
       isIso_derivedPullbackComparison_app g ⊤ hasResolutions_top
         (pullbackInvertsQuasiIso_top g) _ trivial
-    have h4 : IsIso (moduleBaseChangeComplex s I) := by
-      have : ∀ n, IsIso ((moduleBaseChangeComplex s I).f n) := fun n => by
-        rw [moduleBaseChangeComplex_f]; exact hb _
+    have h4 : IsIso (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I) := by
+      have : ∀ n, IsIso ((Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I).f n) := fun n => by
+        rw [Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex_f]; exact hb _
       exact HomologicalComplex.Hom.isIso_of_components _
     have h5 : IsIso (((pushforwardOnHomotopy f').totalRightDerivedUnit DerivedCategory.Qh
         (sourceQuasiIso X')).app
@@ -416,22 +416,22 @@ theorem isIso_derivedBaseChange_of_isIso_moduleBaseChange
             ((g'.toModulesHom.pullbackModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj I))) :=
       Stacks.Cohomology.UnboundedComplexes.isIso_app_of_isKInjective _ _ _ _ _ (hK I hI)
     have h4' : IsIso (DerivedCategory.Qh.map
-        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (moduleBaseChangeComplex s I))) :=
+        ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.moduleBaseChangeComplex s I))) :=
       Functor.map_isIso _ _
     rw [← isIso_comp_left_iff ((derivedPullback g).map
         (((pushforwardOnHomotopy f).totalRightDerivedUnit DerivedCategory.Qh
           (sourceQuasiIso X)).app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))),
       ← isIso_comp_right_iff _ ((derivedPushforward f').map ((derivedPullbackComparison g').app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))), Category.assoc,
-      derivedBaseChange_fac s I]
+      Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedBaseChange_fac s I]
     exact @IsIso.comp_isIso _ _ _ _ _ _ _ h3 (@IsIso.comp_isIso _ _ _ _ _ _ _ h4' h5)
   have hnat := Stacks.CategoryTheory.BaseChange.map_naturality (derivedAdjunction f)
-    (derivedAdjunction f') (derivedPullbackSquareIso s) (Iso.refl _) e.hom
+    (derivedAdjunction f') (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _) e.hom
   have : Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
-      (derivedPullbackSquareIso s) (Iso.refl _) K =
+      (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _) K =
       (derivedPullback g).map ((derivedPushforward f).map e.inv) ≫
       Stacks.CategoryTheory.BaseChange.map (derivedAdjunction f) (derivedAdjunction f')
-        (derivedPullbackSquareIso s) (Iso.refl _)
+        (Stacks.AlgebraicGeometry.RingedToposHom.TwoIso.derivedPullbackSquareIso s) (Iso.refl _)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) ≫
         (derivedPushforward f').map ((derivedPullback g').map e.hom) := by
     rw [← cancel_epi ((derivedPullback g).map ((derivedPushforward f).map e.hom)),

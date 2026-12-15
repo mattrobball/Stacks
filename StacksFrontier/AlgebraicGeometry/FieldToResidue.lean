@@ -15,6 +15,7 @@ from `k` to the residue field `κ(x)`. These present `𝒪_{X,x}` and `κ(x)` as
 * `AlgebraicGeometry.fieldToResidue` is the map from the ground field to the residue field.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -22,18 +23,20 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The map from the ground field to the local ring at a point of a scheme over that field. -/
-public def fieldToStalk {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) :
+public def fieldToStalk {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     CommRingCat.of k ⟶ X.presheaf.stalk x :=
-  (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial
 
 /-- The map from the ground field to the residue field at a point of a scheme over it. -/
-public def fieldToResidue {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (x : X) : CommRingCat.of k ⟶ X.residueField x :=
+public def fieldToResidue {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) : CommRingCat.of k ⟶ X.residueField x :=
   fieldToStalk f x ≫ X.residue x
 
 end AlgebraicGeometry
 
 end
+end Stacks

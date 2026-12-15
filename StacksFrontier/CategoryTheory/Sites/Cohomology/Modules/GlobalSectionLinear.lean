@@ -401,7 +401,7 @@ end IdealSmul
 def cohomologyDeltaFunctor :
     haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r w} J
     haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r w} J
-    DeltaFunctor (SheafOfModules.{max u v r w} O)
+    CategoryTheory.DeltaFunctor (SheafOfModules.{max u v r w} O)
       (ModuleCat.{max u v r w} ↥(GlobalSectionRing O)) :=
   haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v r w} J
   haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v r w} J

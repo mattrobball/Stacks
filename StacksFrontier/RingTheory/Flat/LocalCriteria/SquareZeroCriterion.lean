@@ -89,7 +89,7 @@ universe w
   ega "0 10.2.2" "special case",
   ega "IV 11.2.5" "special case",
   ega "IV 11.4.1.1" "special case", sga "1 IV 5.5" "special case", sga "1 IV 5.6" "special case"]
-theorem flat_of_sq_zero_local_criterion
+theorem _root_.Stacks.flat_of_sq_zero_local_criterion
     {S : Type*} [CommRing S] {N : Type*} [AddCommGroup N] [Module S N]
     (J : Ideal S) (hJ : J ^ 2 = ⊥)
     (hquot : Module.Flat (S ⧸ J) (N ⧸ J • (⊤ : Submodule S N)))
@@ -103,7 +103,7 @@ theorem flat_of_sq_zero_local_criterion
   -- (valid over the ring `S`) so the `AddCommGroup`-stated sub-lemmas apply.
   let : AddCommGroup P := Module.addCommMonoidToAddCommGroup S
   -- The J-filtration four-lemma chase.
-  exact step3_assembly_lTensor_subtype J hJ hquot htor K
+  exact Stacks.step3_assembly_lTensor_subtype J hJ hquot htor K
 
 -- this proof's elaboration needs more than the default heartbeat budget
 /-- The canonical `R`-linear quotient map `M → M ⧸ K•⊤` realizes `M ⧸ K•⊤` as the
@@ -111,7 +111,7 @@ base change of `M` along the quotient ring map `R → R ⧸ K`. (Concretely, the
 `(R ⧸ K)`-linear map `(R ⧸ K) ⊗[R] M → M ⧸ K•⊤` is the canonical isomorphism
 `quotTensorEquivQuotSMul`.) -/
 @[ega "0 22.4.5" "partial", sga "7 VIII 2.1" "special case"]
-theorem isBaseChange_mkQ_smul_top
+theorem _root_.Stacks.isBaseChange_mkQ_smul_top
     {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] (K : Ideal R) :
     IsBaseChange (R ⧸ K) ((K • (⊤ : Submodule R M)).mkQ) := by
   have hsurj : Function.Surjective (algebraMap R (R ⧸ K)) := Ideal.Quotient.mk_surjective
@@ -140,19 +140,19 @@ map `R⧸I → R⧸(I+I₂)`. Flatness is stable under base change
 (`Module.Flat.baseChange`), so from `h1`
 (`M⧸I•⊤` flat over `R⧸I`) we get `M⧸(I+I₂)•⊤` flat over `R⧸(I+I₂)`, i.e.
 `N⧸J•⊤` flat over `S⧸J`. -/
-theorem hquot_from_h1
+theorem _root_.Stacks.hquot_from_h1
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R']
     {M : Type*} [AddCommGroup M] [Module R M]
     (I : Ideal R)
     (h1 : Module.Flat (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M))) :
     Module.Flat
-      ((R ⧸ idealTwo I R') ⧸ Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I)
-      ((M ⧸ (idealTwo I R') • (⊤ : Submodule R M)) ⧸
-        (Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I) •
-          (⊤ : Submodule (R ⧸ idealTwo I R')
-            (M ⧸ (idealTwo I R') • (⊤ : Submodule R M)))) := by
+      ((R ⧸ Stacks.idealTwo I R') ⧸ Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I)
+      ((M ⧸ (Stacks.idealTwo I R') • (⊤ : Submodule R M)) ⧸
+        (Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I) •
+          (⊤ : Submodule (R ⧸ Stacks.idealTwo I R')
+            (M ⧸ (Stacks.idealTwo I R') • (⊤ : Submodule R M)))) := by
   -- Third-isomorphism + base change of `h1`.
-  set I₂ := idealTwo I R' with hI₂
+  set I₂ := Stacks.idealTwo I R' with hI₂
   -- Algebra/scalar-tower instances for `R⧸I → (R⧸I₂)⧸J` (Mathlib's quotient-map algebra).
   let alg : Algebra (R ⧸ I) ((R ⧸ I₂) ⧸ Ideal.map (Ideal.Quotient.mk I₂) I) :=
     Ideal.Quotient.algebraQuotientMapQuotient
@@ -161,16 +161,16 @@ theorem hquot_from_h1
     Ideal.Quotient.tower_quotient_map_quotient
   -- Base-change facts for each quotient layer.
   have hfN : IsBaseChange (R ⧸ I₂) ((I₂ • (⊤ : Submodule R M)).mkQ) :=
-    isBaseChange_mkQ_smul_top I₂
+    Stacks.isBaseChange_mkQ_smul_top I₂
   have hgN : IsBaseChange ((R ⧸ I₂) ⧸ Ideal.map (Ideal.Quotient.mk I₂) I)
       ((Ideal.map (Ideal.Quotient.mk I₂) I •
         (⊤ : Submodule (R ⧸ I₂) (M ⧸ I₂ • (⊤ : Submodule R M)))).mkQ) :=
-    isBaseChange_mkQ_smul_top (Ideal.map (Ideal.Quotient.mk I₂) I)
+    Stacks.isBaseChange_mkQ_smul_top (Ideal.map (Ideal.Quotient.mk I₂) I)
   -- Composite `M → N → Q` is a base change along `R → (R⧸I₂)⧸J`.
   have hc := hfN.comp hgN
   -- `M → M⧸I•⊤` is a base change along `R → R⧸I`.
   have hf0 : IsBaseChange (R ⧸ I) ((I • (⊤ : Submodule R M)).mkQ) :=
-    isBaseChange_mkQ_smul_top I
+    Stacks.isBaseChange_mkQ_smul_top I
   -- Assemble the `(R⧸I₂)⧸J`-linear isomorphism
   --   `((R⧸I₂)⧸J) ⊗[R⧸I] (M⧸I•⊤) ≃ Q`.
   let e3 := hc.equiv
@@ -192,7 +192,7 @@ flat over `A`, then for any ideal `K ⊆ A`, the R-linear inclusion-tensor
 `K ⊗[R] M → A ⊗[R] M` is injective. (Conjugate to the A-linear `rTensor (A⊗M) K.subtype`,
 which is injective by flatness, through `cancelBaseChange`.) -/
 @[sga "3 III 4.13" "partial", sga "3 VIB 11.7" "affine ideal inclusion"]
-theorem rTensor_subtype_baseChange_inj
+theorem _root_.Stacks.rTensor_subtype_baseChange_inj
     {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
     {M : Type*} [AddCommGroup M] [Module R M]
     (K : Ideal A) (hflat : Module.Flat A (A ⊗[R] M)) :
@@ -239,7 +239,7 @@ theorem rTensor_subtype_baseChange_inj
 
 /-- **`J`-killed helper.** The image ideal of `I` in an `R`-algebra `S`, when its
 square vanishes, is annihilated by `I` as an `R`-module. -/
-theorem killed_of_sq_bot
+theorem _root_.Stacks.killed_of_sq_bot
     {R : Type*} [CommRing R] (I : Ideal R)
     {S : Type*} [CommRing S] [Algebra R S] (K : Ideal S)
     (hmkI : ∀ i ∈ I, (algebraMap R S i) ∈ K) (hKsq : K ^ 2 = ⊥) :
@@ -267,7 +267,7 @@ The remaining content, in two steps: route through
 `h1` (`M/IM` flat over `R/I`) together with `ker(I → IR'/(IR')²) = I∩I₂`
 (the definition of `idealTwo`) gives `Ψ = f ⊗_{R/I} id` injective; the square
 `bar_μ₂ ∘ Ψ = ν ∘ (J.subtype ⊗ id)` then forces injectivity. -/
-theorem htor_core_rTensor_inj
+theorem _root_.Stacks.htor_core_rTensor_inj
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R']
     {M : Type*} [AddCommGroup M] [Module R M]
     (I : Ideal R)
@@ -275,10 +275,10 @@ theorem htor_core_rTensor_inj
     (h2 : Module.Flat R' (R' ⊗[R] M)) :
     Function.Injective
       (LinearMap.rTensor M
-        ((Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I).subtype.restrictScalars R)) := by
+        ((Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I).subtype.restrictScalars R)) := by
   set φ := algebraMap R R' with hφ
   set IR' := Ideal.map φ I with hIR
-  set I2 := idealTwo I R' with hI2
+  set I2 := Stacks.idealTwo I R' with hI2
   set S := R ⧸ I2 with hS
   set J : Ideal S := Ideal.map (Ideal.Quotient.mk I2) I with hJ
   set Rb := R' ⧸ IR'^2 with hRb
@@ -288,7 +288,7 @@ theorem htor_core_rTensor_inj
   -- `x ∈ I₂` exactly when `x` dies in `R' ⧸ (IR')²`.
   have hmem : ∀ x : R, algebraMap R Rb x = 0 ↔ x ∈ I2 := fun x => by
     change Ideal.Quotient.mk (IR'^2) (algebraMap R R' x) = 0 ↔ _
-    rw [Ideal.Quotient.eq_zero_iff_mem, hIR, ← Ideal.map_pow, hI2, idealTwo, Ideal.mem_comap]
+    rw [Ideal.Quotient.eq_zero_iff_mem, hIR, ← Ideal.map_pow, hI2, Stacks.idealTwo, Ideal.mem_comap]
   -- the image of `I` lies in `Jb`
   have hIJb : ∀ x ∈ I, algebraMap R Rb x ∈ Jb := fun x hx =>
     Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ hx)
@@ -335,9 +335,9 @@ theorem htor_core_rTensor_inj
     have hia : ιR a = ιR b := hg_inj hg2
     exact Subtype.ext hia
   -- killed facts
-  have hJsq : J ^ 2 = ⊥ := image_I_sq_eq_bot I
+  have hJsq : J ^ 2 = ⊥ := Stacks.image_I_sq_eq_bot I
   have hJkilled : I • (⊤ : Submodule R (↥J)) = ⊥ :=
-    killed_of_sq_bot I J (fun i hi => Ideal.mem_map_of_mem _ hi) hJsq
+    Stacks.killed_of_sq_bot I J (fun i hi => Ideal.mem_map_of_mem _ hi) hJsq
   have hJbsq : Jb ^ 2 = ⊥ := by
     have h := Ideal.map_eq_bot_iff_le_ker (Ideal.Quotient.mk (IR'^2)) (I := IR'^2)
     rw [Ideal.mk_ker] at h
@@ -345,19 +345,19 @@ theorem htor_core_rTensor_inj
       rw [hJb]; exact (Ideal.map_pow _ _ _).symm
     rw [he, h.mpr le_rfl]
   have hJbkilled : I • (⊤ : Submodule R (↥Jb)) = ⊥ := by
-    refine killed_of_sq_bot I Jb (fun i hi => ?_) hJbsq
+    refine Stacks.killed_of_sq_bot I Jb (fun i hi => ?_) hJbsq
     exact hIJb i hi
   -- Ψ injective via `factB_Jkilled'` (S:=R, J:=I, N:=M)
   have hΨ : Function.Injective (LinearMap.rTensor M f) := by
     rw [← LinearMap.lTensor_inj_iff_rTensor_inj]
-    exact factB_Jkilled' I h1 hJkilled hJbkilled f hf_inj
+    exact Stacks.factB_Jkilled' I h1 hJkilled hJbkilled f hf_inj
   -- barμ injective via base change + h2
   have hRbflat : Module.Flat Rb (Rb ⊗[R] M) := by
     have : Module.Flat Rb (Rb ⊗[R'] (R' ⊗[R] M)) := Module.Flat.baseChange R' Rb (R' ⊗[R] M)
     exact Module.Flat.of_linearEquiv
       (TensorProduct.AlgebraTensorModule.cancelBaseChange R R' Rb Rb M).symm
   have hbarμ : Function.Injective (LinearMap.rTensor M (Jb.subtype.restrictScalars R)) :=
-    rTensor_subtype_baseChange_inj Jb hRbflat
+    Stacks.rTensor_subtype_baseChange_inj Jb hRbflat
   -- The chase: rTensor M ιR z = 0 ⟹ z = 0.
   intro z w hzw
   rw [← sub_eq_zero] at hzw ⊢
@@ -376,20 +376,20 @@ theorem htor_core_rTensor_inj
 /-- The injectivity hypothesis of the local criterion, for the image of `I` in `R ⧸ I₂`
 acting on `M ⧸ I₂ M`, deduced from flatness of `M ⧸ IM` over `R ⧸ I` and of `R' ⊗ M` over
 `R'`. -/
-theorem htor_rTensor_subtype_injective
+theorem _root_.Stacks.htor_rTensor_subtype_injective
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R']
     {M : Type*} [AddCommGroup M] [Module R M]
     (I : Ideal R)
     (h1 : Module.Flat (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)))
     (h2 : Module.Flat R' (R' ⊗[R] M)) :
     Function.Injective
-      (LinearMap.rTensor (M ⧸ (idealTwo I R') • (⊤ : Submodule R M))
-        (Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I).subtype) := by
+      (LinearMap.rTensor (M ⧸ (Stacks.idealTwo I R') • (⊤ : Submodule R M))
+        (Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I).subtype) := by
   -- Base-change reduction: conjugate the `S`-linear `rTensor N J.subtype`
   -- to the R-linear core `htor_core_rTensor_inj` via `cancelBaseChange` +
   -- `quotTensorEquivQuotSMul`.
-  have Hcore := htor_core_rTensor_inj I h1 h2
-  set I₂ := idealTwo I R' with hI2
+  have Hcore := Stacks.htor_core_rTensor_inj I h1 h2
+  set I₂ := Stacks.idealTwo I R' with hI2
   set S := R ⧸ I₂ with hS
   set N := M ⧸ I₂ • (⊤ : Submodule R M) with hN
   set J := Ideal.map (Ideal.Quotient.mk I₂) I with hJ
@@ -458,7 +458,7 @@ combined with the previous step this forces `K = 0` already in
 `I ⊗_R M = I ⊗_{R/I} (M/IM) = J ⊗_S N`. The definition
 `I₂ = φ⁻¹(φ(I²)R')` is exactly what makes `φ : R/I₂ → R'/φ(I)²R'` injective so
 that the base-change comparison `I' ⊗_R M ≅ I' ⊗_{R'} M'` is faithful. -/
-theorem htor_from_base_change
+theorem _root_.Stacks.htor_from_base_change
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R']
     {M : Type*} [AddCommGroup M] [Module R M]
     (I : Ideal R)
@@ -466,37 +466,37 @@ theorem htor_from_base_change
     (h2 : Module.Flat R' (R' ⊗[R] M)) :
     Function.Injective
       (TensorProduct.lift
-        ((LinearMap.lsmul (R ⧸ idealTwo I R')
-            (M ⧸ (idealTwo I R') • (⊤ : Submodule R M))).comp
-          (Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I).subtype)) := by
-  set S := R ⧸ idealTwo I R' with hS
-  set N := M ⧸ (idealTwo I R') • (⊤ : Submodule R M) with hN
-  set J := Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I with hJ
+        ((LinearMap.lsmul (R ⧸ Stacks.idealTwo I R')
+            (M ⧸ (Stacks.idealTwo I R') • (⊤ : Submodule R M))).comp
+          (Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I).subtype)) := by
+  set S := R ⧸ Stacks.idealTwo I R' with hS
+  set N := M ⧸ (Stacks.idealTwo I R') • (⊤ : Submodule R M) with hN
+  set J := Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I with hJ
   -- The `lift`-form is `lid ∘ rTensor`; reduce to `rTensor`-of-inclusion injectivity.
   have hgoal : (TensorProduct.lift ((LinearMap.lsmul S N).comp J.subtype))
       = (TensorProduct.lid S N).toLinearMap.comp (LinearMap.rTensor N J.subtype) := by
     apply TensorProduct.ext'; intro j n; simp
   rw [hgoal, LinearMap.coe_comp]
-  exact (TensorProduct.lid S N).injective.comp (htor_rTensor_subtype_injective I h1 h2)
+  exact (TensorProduct.lid S N).injective.comp (Stacks.htor_rTensor_subtype_injective I h1 h2)
 
 /-- **Stacks Tag 051I, Lemma 10.101.4.** Wires the square-zero local criterion
 (`flat_of_sq_zero_local_criterion`) to the two base-change inputs
 (`hquot_from_h1`, `htor_from_base_change`), using that the image of `I` in
 `R ⧸ I₂` is square-zero (`image_I_sq_eq_bot`). -/
 @[stacks 051I]
-theorem flat_quot_idealTwo_smul_top_of_flat_quot_and_flat_baseChange
+theorem _root_.Stacks.flat_quot_idealTwo_smul_top_of_flat_quot_and_flat_baseChange
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R R']
     {M : Type*} [AddCommGroup M] [Module R M]
     (I : Ideal R)
     (h1 : Module.Flat (R ⧸ I) (M ⧸ I • (⊤ : Submodule R M)))
     (h2 : Module.Flat R' (R' ⊗[R] M)) :
-    Module.Flat (R ⧸ idealTwo I R')
-      (M ⧸ (idealTwo I R') • (⊤ : Submodule R M)) :=
-  flat_of_sq_zero_local_criterion
-    (Ideal.map (Ideal.Quotient.mk (idealTwo I R')) I)
-    (image_I_sq_eq_bot I)
-    (hquot_from_h1 I h1)
-    (htor_from_base_change I h1 h2)
+    Module.Flat (R ⧸ Stacks.idealTwo I R')
+      (M ⧸ (Stacks.idealTwo I R') • (⊤ : Submodule R M)) :=
+  Stacks.flat_of_sq_zero_local_criterion
+    (Ideal.map (Ideal.Quotient.mk (Stacks.idealTwo I R')) I)
+    (Stacks.image_I_sq_eq_bot I)
+    (Stacks.hquot_from_h1 I h1)
+    (Stacks.htor_from_base_change I h1 h2)
 
 end
 
@@ -569,7 +569,7 @@ namespace Module.Flat
 
 /-- For a module with compatible `R`- and `S`-actions, the `S`-submodule `(IS)M` and the
 `R`-submodule `IM` have the same elements; this is `Ideal.smul_restrictScalars` at `⊤`. -/
-public lemma mem_map_smul_top_iff {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
+public lemma _root_.Stacks.Module.Flat.mem_map_smul_top_iff {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] (I : Ideal R) (x : M) :
     x ∈ (I.map (algebraMap R S)) • (⊤ : Submodule S M) ↔ x ∈ I • (⊤ : Submodule R M) := by
   rw [← Submodule.restrictScalars_mem R ((I.map (algebraMap R S)) • (⊤ : Submodule S M)) x,
@@ -582,13 +582,13 @@ namespace TensorProduct
 variable {A : Type*} [CommRing A] (J : Ideal A) {X : Type*} [AddCommGroup X] [Module A X]
 
 /-- Every element of `(A/J) ⊗[A] X` is of the form `1 ⊗ y`. -/
-public theorem exists_one_tmul (t : (A ⧸ J) ⊗[A] X) : ∃ y : X, t = 1 ⊗ₜ[A] y := by
+public theorem _root_.Stacks.TensorProduct.exists_one_tmul (t : (A ⧸ J) ⊗[A] X) : ∃ y : X, t = 1 ⊗ₜ[A] y := by
   obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective (J • (⊤ : Submodule A X))
     (quotTensorEquivQuotSMul X J t)
   exact ⟨y, by rw [← quotTensorEquivQuotSMul_symm_mk J y, hy, LinearEquiv.symm_apply_apply]⟩
 
 /-- `1 ⊗ y` vanishes in `(A/J) ⊗[A] X` exactly when `y` lies in `JX`. -/
-public theorem one_tmul_eq_zero_iff_mem_smul_top (y : X) :
+public theorem _root_.Stacks.TensorProduct.one_tmul_eq_zero_iff_mem_smul_top (y : X) :
     (1 : A ⧸ J) ⊗ₜ[A] y = 0 ↔ y ∈ J • (⊤ : Submodule A X) := by
   rw [← Submodule.Quotient.mk_eq_zero, ← quotTensorEquivQuotSMul_mk_one_tmul J y,
     LinearEquiv.map_eq_zero_iff]
@@ -607,27 +607,27 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- The canonical local homomorphism `R_𝔭 → S_𝔮`, for `𝔭 = R ∩ 𝔮`, as an algebra structure. -/
 @[instance_reducible]
-public noncomputable def algebraLocalizationAtPrimeUnder (q : Ideal S) [q.IsPrime] :
+public noncomputable def _root_.Stacks.Ideal.algebraLocalizationAtPrimeUnder (q : Ideal S) [q.IsPrime] :
     Algebra (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
   (Localization.localRingHom (q.under R) q (algebraMap R S) rfl).toAlgebra
 
-attribute [local instance] algebraLocalizationAtPrimeUnder
+attribute [local instance] Stacks.Ideal.algebraLocalizationAtPrimeUnder
 
 /-- `R → S_𝔮` factors through `R_𝔭`, for `𝔭 = R ∩ 𝔮`. -/
-public theorem isScalarTower_localizationAtPrimeUnder (q : Ideal S) [q.IsPrime] :
+public theorem _root_.Stacks.Ideal.isScalarTower_localizationAtPrimeUnder (q : Ideal S) [q.IsPrime] :
     IsScalarTower R (Localization.AtPrime (q.under R)) (Localization.AtPrime q) :=
   IsScalarTower.of_algebraMap_eq fun x => by
     rw [IsScalarTower.algebraMap_apply R S (Localization.AtPrime q)]
     exact (Localization.localRingHom_to_map (q.under R) q (algebraMap R S) rfl x).symm
 
-attribute [local instance] isScalarTower_localizationAtPrimeUnder
+attribute [local instance] Stacks.Ideal.isScalarTower_localizationAtPrimeUnder
 
 /-- `R_𝔭 → S_𝔮` is a local homomorphism. -/
-public theorem isLocalHom_algebraMap_localizationAtPrimeUnder (q : Ideal S) [q.IsPrime] :
+public theorem _root_.Stacks.Ideal.isLocalHom_algebraMap_localizationAtPrimeUnder (q : Ideal S) [q.IsPrime] :
     IsLocalHom (algebraMap (Localization.AtPrime (q.under R)) (Localization.AtPrime q)) :=
   Localization.isLocalHom_localRingHom (q.under R) q (algebraMap R S) rfl
 
-attribute [local instance] isLocalHom_algebraMap_localizationAtPrimeUnder
+attribute [local instance] Stacks.Ideal.isLocalHom_algebraMap_localizationAtPrimeUnder
 
 end Ideal
 
@@ -643,7 +643,7 @@ of `𝔪_{R_𝔭}` along `R_𝔭 → S_𝔮` is the extension of `𝔭 = R ∩ �
 Stated for an arbitrary algebra structure on `S_𝔮` over `R_𝔭` making `R → R_𝔭 → S_𝔮` a tower, so
 that it applies both to the canonical `Ideal.algebraLocalizationAtPrimeUnder` and to any other
 such structure. -/
-public theorem map_maximalIdeal_eq_map_under {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+public theorem _root_.Stacks.Ideal.map_maximalIdeal_eq_map_under {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
     (q : Ideal S) [q.IsPrime]
     [Algebra (Localization.AtPrime (q.under R)) (Localization.AtPrime q)]
     [IsScalarTower R (Localization.AtPrime (q.under R)) (Localization.AtPrime q)] :
@@ -655,7 +655,7 @@ public theorem map_maximalIdeal_eq_map_under {R S : Type*} [CommRing R] [CommRin
 
 /-- If `B ⧸ I` is flat over `R`, then `I` meets the extension of an ideal `m` of `R` in exactly
 `mB · I`. -/
-public theorem inf_map_eq_smul_of_flat_quotient
+public theorem _root_.Stacks.Ideal.inf_map_eq_smul_of_flat_quotient
     {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
     (I : Ideal B) [Module.Flat R (B ⧸ I)] (m : Ideal R) :
     I ⊓ m.map (algebraMap R B) = m.map (algebraMap R B) • I := by
@@ -672,14 +672,14 @@ public theorem inf_map_eq_smul_of_flat_quotient
 /-- **Nakayama for a flat quotient.** A subideal `J` of a finitely generated ideal `I` which
 together with the extension of a Jacobson-small ideal `m` of the base covers `I` is all of `I`. -/
 @[sga "3 X 4.5" "partial"]
-public theorem eq_of_le_sup_map_of_flat_quotient
+public theorem _root_.Stacks.Ideal.eq_of_le_sup_map_of_flat_quotient
     {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
     {I J : Ideal B} (hI : I.FG) (hJI : J ≤ I) (m : Ideal R)
     (hm : m.map (algebraMap R B) ≤ (⊥ : Ideal B).jacobson)
     [Module.Flat R (B ⧸ I)] (h : I ≤ J ⊔ m.map (algebraMap R B)) : I = J := by
   refine le_antisymm (Submodule.le_of_le_smul_of_le_jacobson hI (hm.trans_eq Ideal.jacobson_bot) ?_)
     hJI
-  rw [← inf_map_eq_smul_of_flat_quotient I m]
+  rw [← Stacks.Ideal.inf_map_eq_smul_of_flat_quotient I m]
   intro x hx
   obtain ⟨y, hy, z, hz, hsum⟩ := Submodule.mem_sup.mp (h hx)
   refine Submodule.mem_sup.mpr ⟨y, hy, z, ⟨?_, hz⟩, hsum⟩

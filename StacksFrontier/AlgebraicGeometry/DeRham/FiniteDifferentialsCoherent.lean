@@ -53,50 +53,59 @@ over a locally Noetherian target, by `AlgebraicGeometry.isLocallyNoetherian_of_i
 * [Stacks Project, Tag 0AX6](https://stacks.math.columbia.edu/tag/0AX6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {S X Y : Scheme.{u}}
+variable {S X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The relative differentials of `Y ⟶ S` are coherent when those of `X ⟶ S` are and
 `Y ⟶ X` is finite.**  This is the first step of the proof of [Stacks, Tag 0AX6]: the exact
 sequence `f^*Ω_{X/S} ⟶ Ω_{Y/S} ⟶ Ω_{Y/X} ⟶ 0` has coherent outer terms, and coherent modules are
 closed under extensions. -/
 theorem isCoherent_relativeDifferentials_comp_of_isFinite (q : X ⟶ S) (f : Y ⟶ X)
-    [IsLocallyNoetherian X] [IsFinite f] [(relativeDifferentials q).IsCoherent] :
-    (relativeDifferentials (f ≫ q)).IsCoherent := by
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f
-  have : ((Scheme.Modules.pullback f).obj (relativeDifferentials q)).IsCoherent :=
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsFinite f] [(Root.SheafOfModules.IsCoherent (relativeDifferentials q))] :
+    (Root.SheafOfModules.IsCoherent (relativeDifferentials (f ≫ q))) := by
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f
+  have : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback f).obj (relativeDifferentials q))) :=
     isCoherent_pullback f _
-  have : (relativeDifferentials f).IsCoherent := isCoherent_relativeDifferentials f
-  have hepi : Epi (f.toRelativeDifferentials q) := toRelativeDifferentials_epi f q
+  have : (Root.SheafOfModules.IsCoherent (relativeDifferentials f)) := isCoherent_relativeDifferentials f
+  have hepi : Epi ((toRelativeDifferentials f q)) := toRelativeDifferentials_epi f q
   obtain ⟨hzero, hexact⟩ := toRelativeDifferentials_exact f q
-  have : (kernel (f.toRelativeDifferentials q)).IsCoherent := by
+  have : (Root.SheafOfModules.IsCoherent (kernel ((toRelativeDifferentials f q)))) := by
+    have : (relativeDifferentials (f ≫ q)).IsQuasicoherent :=
+      isQuasicoherent_relativeDifferentials (f ≫ q)
+    have : (relativeDifferentials f).IsQuasicoherent := isQuasicoherent_relativeDifferentials f
+    have hqc : (kernel (toRelativeDifferentials f q)).IsQuasicoherent :=
+      Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel (toRelativeDifferentials f q)
     let c := ShortComplex.mk _ _ hzero
     have : Epi c.toCycles := (ShortComplex.exact_iff_epi_toCycles _).mp hexact
-    exact Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi
-      (c.toCycles ≫ c.cyclesIsoKernel.hom)
+    have hepiKernel : Epi (c.toCycles ≫ c.cyclesIsoKernel.hom) := epi_comp _ _
+    exact @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi
+      Y inferInstance _ _ inferInstance hqc (c.toCycles ≫ c.cyclesIsoKernel.hom) hepiKernel
   exact CoherentAbelian.isCoherent_X₂_of_shortExact
-    (ShortComplex.ShortExact.mk' (ShortComplex.exact_kernel (f.toRelativeDifferentials q))
-      (show Mono (kernel.ι (f.toRelativeDifferentials q)) from inferInstance) hepi)
+    (ShortComplex.ShortExact.mk' (ShortComplex.exact_kernel ((toRelativeDifferentials f q)))
+      (show Mono (kernel.ι ((toRelativeDifferentials f q))) from inferInstance) hepi)
     ‹_› ‹_›
 
 /-- **The sheaf `Ω^n_{Y/S}` of relative differential `n`-forms is coherent when `Ω_{X/S}` is and
 `Y ⟶ X` is finite**, in every degree: it is the `n`-th exterior power of the coherent module
 `Ω_{Y/S}` on the locally Noetherian scheme `Y`. -/
 theorem isCoherent_relativeDifferentialForms_comp_of_isFinite (q : X ⟶ S) (f : Y ⟶ X)
-    [IsLocallyNoetherian X] [IsFinite f] [(relativeDifferentials q).IsCoherent] (n : ℕ) :
-    (relativeDifferentialForms (f ≫ q) (n : ℤ)).IsCoherent :=
-  have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f
-  have : (relativeDifferentials (f ≫ q)).IsCoherent :=
+    [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsFinite f] [(Root.SheafOfModules.IsCoherent (relativeDifferentials q))] (n : ℕ) :
+    (Root.SheafOfModules.IsCoherent (relativeDifferentialForms (f ≫ q) (n : ℤ))) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f
+  have : (Root.SheafOfModules.IsCoherent (relativeDifferentials (f ≫ q))) :=
     isCoherent_relativeDifferentials_comp_of_isFinite q f
   Scheme.Modules.isCoherent_exteriorPower (relativeDifferentials (f ≫ q)) n
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

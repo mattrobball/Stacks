@@ -90,15 +90,17 @@ claims a tag.
 * [Stacks Project, Tag 0263](https://stacks.math.columbia.edu/tag/0263)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Finite generation of the chart ideal of a finitely presented centre -/
 
@@ -137,13 +139,13 @@ theorem contains_relativeProj_reesSituation (T : BigFppfOver B S hS)
     (hfg : ∀ V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens, (I.ideal V).FG) :
     B.Contains (Stacks.Blowup.reesSituation I).relativeProj := by
   have hp : _root_.AlgebraicGeometry.IsProper
-      (_root_.AlgebraicGeometry.blowUpToBase I) :=
-    _root_.AlgebraicGeometry.isProper_blowUpToBase_of_fg I hfg
-  have hb : (_root_.AlgebraicGeometry.blowUp I).size < B.cutoff :=
+      (AlgebraicGeometry.blowUpToBase I) :=
+    isProper_blowUpToBase_of_fg I hfg
+  have hb : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.blowUp I)) < B.cutoff :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-      (_root_.AlgebraicGeometry.blowUpToBase I)
+      (AlgebraicGeometry.blowUpToBase I)
       (BigFppfOver.contains_objScheme B S hS T)
-  change (Stacks.Blowup.reesSituation I).relativeProj.size < B.cutoff
+  change (AlgebraicGeometry.Scheme.size (Stacks.Blowup.reesSituation I).relativeProj) < B.cutoff
   rw [Scheme.size_congr (Stacks.Blowup.reesSituationBlowUpIso I)]
   exact hb
 
@@ -208,3 +210,4 @@ theorem exists_isBlowupAlong_of_isFinitePresentation (Z : ClosedSubspaces B S hS
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -21,6 +21,7 @@ invalidate the reverse-dependency cone of a module much of the library imports.
   scheme are closed under kernels.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -28,11 +29,12 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Quasi-coherence is closed under kernels.** The object-property form of
 `Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel`, which is the shape instance
 search can use. -/
-public instance isClosedUnderKernels_isQuasicoherent (X : Scheme.{u}) :
+public instance isClosedUnderKernels_isQuasicoherent (X : AlgebraicGeometry.Scheme.{u}) :
     (SheafOfModules.isQuasicoherent X.ringCatSheaf).IsClosedUnderKernels where
   kernels_le := by
     rintro _ ⟨f, k, hk, ⟨hX, hY⟩⟩
@@ -43,3 +45,4 @@ public instance isClosedUnderKernels_isQuasicoherent (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

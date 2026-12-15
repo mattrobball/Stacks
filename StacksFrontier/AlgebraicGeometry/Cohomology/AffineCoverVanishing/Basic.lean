@@ -49,7 +49,7 @@ carried across the universe change by `CategoryTheory.Abelian.Ext.chgUniv`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite TopologicalSpace
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.AffineCover
 
@@ -198,12 +198,12 @@ theorem isZero_cohomologyPresheaf_of_affineCoveringNumber_le (X : Scheme.{u}) [C
     [IsAffineHom (pullback.diagonal (terminal.from X))]
     [HasExt.{w} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ)
-    (hn : minimalAffineCoverCardinality (⊤ : X.Opens) ≤ n) :
+    (hn : AlgebraicGeometry.minimalAffineCoverCardinality (⊤ : X.Opens) ≤ n) :
     IsZero ((((SheafOfModules.toSheaf X.ringCatSheaf).obj F).cohomologyPresheaf n).obj
       (op (⊤ : X.Opens))) := by
   classical
   let _ : HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) := inferInstance
-  obtain ⟨U, hU, hUcover⟩ := exists_affine_cover_card_eq (⊤ : X.Opens)
+  obtain ⟨U, hU, hUcover⟩ := AlgebraicGeometry.exists_affine_cover_card_eq (⊤ : X.Opens)
     (by simpa using (isCompact_univ : IsCompact (Set.univ : Set X)))
   have hExtU := isZero_cohomologyPresheaf_top_of_affine_cover U hU hUcover F hn
   let A := (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).obj

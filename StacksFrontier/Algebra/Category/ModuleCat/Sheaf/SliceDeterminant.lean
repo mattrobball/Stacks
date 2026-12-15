@@ -82,13 +82,15 @@ opens of a topological space the hypothesis is automatic.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe w v u
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 variable {C : Type u} [Category.{v} C] (U : C)
 
@@ -108,12 +110,13 @@ def homOfArrowOut {V : (Over U)ᵒᵖ} {W : Cᵒᵖ} (g : Opposite.op (Opposite.
 end CategoryTheory.Over
 
 namespace SheafOfModules.TensorExteriorSymmetricAlgebras
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {F : SheafOfModules.{w} (toRingCat J Osharp)}
+  {F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   (A : TensorExteriorSymmetricAlgebras J F) (U : C)
   [(J.over U).HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [(J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -221,15 +224,15 @@ theorem isExteriorAnnihilated_of_over (n : ℕ) {V : (Over U)ᵒᵖ}
 /-- The values of `annₙ(A)|_U ⟶ ⋀ⁿ(F|_U)` lie in `annₙ(B)`: the hypothesis of
 `SheafOfModules.Submodule.factorThru` for the forward comparison. -/
 theorem over_ι_mem_exteriorAnnihilator (n : ℕ) (V : (Over U)ᵒᵖ)
-    (y : ((A.exteriorAnnihilator n).over U).toSheafOfModules.val.obj V) :
-    ((((A.exteriorAnnihilator n).over U).ι ≫
+    (y : ((Submodule.over (A.exteriorAnnihilator n) U)).toSheafOfModules.val.obj V) :
+    ((((Submodule.over (A.exteriorAnnihilator n) U)).ι ≫
         (exteriorOverPieceIso A U B (n : ℤ)).hom).val.app V y) ∈
       (B.exteriorAnnihilator n).obj V :=
   (mem_exteriorAnnihilator_obj B n _).mpr
     (isExteriorAnnihilated_over A U B n
-      (x := ((A.exteriorAnnihilator n).over U).ι.val.app V y)
+      (x := ((Submodule.over (A.exteriorAnnihilator n) U)).ι.val.app V y)
       ((mem_exteriorAnnihilator_obj A n _).mp
-        (Submodule.ι_val_app_mem ((A.exteriorAnnihilator n).over U) V y)))
+        (Submodule.ι_val_app_mem ((Submodule.over (A.exteriorAnnihilator n) U)) V y)))
 
 /-- The values of `annₙ(B) ⟶ (⋀ⁿ F)|_U` lie in `annₙ(A)|_U`: the hypothesis of
 `SheafOfModules.Submodule.factorThru` for the inverse comparison. -/
@@ -237,7 +240,7 @@ theorem over_inv_ι_mem_exteriorAnnihilator (n : ℕ) (V : (Over U)ᵒᵖ)
     (y : (B.exteriorAnnihilator n).toSheafOfModules.val.obj V) :
     (((B.exteriorAnnihilator n).ι ≫
         (exteriorOverPieceIso A U B (n : ℤ)).inv).val.app V y) ∈
-      ((A.exteriorAnnihilator n).over U).obj V :=
+      ((Submodule.over (A.exteriorAnnihilator n) U)).obj V :=
   (mem_exteriorAnnihilator_obj A n _).mpr
     (isExteriorAnnihilated_of_over A U B n
       (y := (B.exteriorAnnihilator n).ι.val.app V y)
@@ -247,33 +250,33 @@ theorem over_inv_ι_mem_exteriorAnnihilator (n : ℕ) (V : (Over U)ᵒᵖ)
 /-- The comparison `annₙ(A)|_U ⟶ annₙ(B)`: the restricted inclusion followed by the
 comparison of exterior powers, factored through the annihilator of `B`. -/
 def exteriorAnnihilatorOverHom (n : ℕ) :
-    ((A.exteriorAnnihilator n).over U).toSheafOfModules ⟶
+    ((Submodule.over (A.exteriorAnnihilator n) U)).toSheafOfModules ⟶
       (B.exteriorAnnihilator n).toSheafOfModules :=
-  (B.exteriorAnnihilator n).factorThru
-    (((A.exteriorAnnihilator n).over U).ι ≫ (exteriorOverPieceIso A U B (n : ℤ)).hom)
-    (over_ι_mem_exteriorAnnihilator A U B n)
+  (Submodule.factorThru (B.exteriorAnnihilator n)
+    (((Submodule.over (A.exteriorAnnihilator n) U)).ι ≫ (exteriorOverPieceIso A U B (n : ℤ)).hom)
+    (over_ι_mem_exteriorAnnihilator A U B n))
 
 /-- The forward comparison of annihilators, composed with the inclusion of `annₙ(B)`, is the
 restricted inclusion followed by the comparison of exterior powers. -/
 @[reassoc (attr := simp)]
 theorem exteriorAnnihilatorOverHom_ι (n : ℕ) :
     exteriorAnnihilatorOverHom A U B n ≫ (B.exteriorAnnihilator n).ι =
-      ((A.exteriorAnnihilator n).over U).ι ≫ (exteriorOverPieceIso A U B (n : ℤ)).hom :=
+      ((Submodule.over (A.exteriorAnnihilator n) U)).ι ≫ (exteriorOverPieceIso A U B (n : ℤ)).hom :=
   Submodule.factorThru_ι _ _ _
 
 /-- The comparison `annₙ(B) ⟶ annₙ(A)|_U`. -/
 def exteriorAnnihilatorOverInv (n : ℕ) :
     (B.exteriorAnnihilator n).toSheafOfModules ⟶
-      ((A.exteriorAnnihilator n).over U).toSheafOfModules :=
-  ((A.exteriorAnnihilator n).over U).factorThru
+      ((Submodule.over (A.exteriorAnnihilator n) U)).toSheafOfModules :=
+  (Submodule.factorThru ((Submodule.over (A.exteriorAnnihilator n) U))
     ((B.exteriorAnnihilator n).ι ≫ (exteriorOverPieceIso A U B (n : ℤ)).inv)
-    (over_inv_ι_mem_exteriorAnnihilator A U B n)
+    (over_inv_ι_mem_exteriorAnnihilator A U B n))
 
 /-- The inverse comparison of annihilators, composed with the restricted inclusion, is the
 inclusion of `annₙ(B)` followed by the inverse comparison of exterior powers. -/
 @[reassoc (attr := simp)]
 theorem exteriorAnnihilatorOverInv_ι (n : ℕ) :
-    exteriorAnnihilatorOverInv A U B n ≫ ((A.exteriorAnnihilator n).over U).ι =
+    exteriorAnnihilatorOverInv A U B n ≫ ((Submodule.over (A.exteriorAnnihilator n) U)).ι =
       (B.exteriorAnnihilator n).ι ≫ (exteriorOverPieceIso A U B (n : ℤ)).inv :=
   Submodule.factorThru_ι _ _ _
 
@@ -282,25 +285,25 @@ degree-`n` exterior annihilator of `B`.** Both directions are the factorization 
 comparison of exterior powers through the annihilator, and the two round trips are equalities of
 morphisms into a subsheaf, hence can be cancelled against its inclusion. -/
 def exteriorAnnihilatorOverIso (n : ℕ) :
-    ((A.exteriorAnnihilator n).over U).toSheafOfModules ≅
+    ((Submodule.over (A.exteriorAnnihilator n) U)).toSheafOfModules ≅
       (B.exteriorAnnihilator n).toSheafOfModules where
   hom := exteriorAnnihilatorOverHom A U B n
   inv := exteriorAnnihilatorOverInv A U B n
   hom_inv_id := by
-    refine (cancel_mono ((A.exteriorAnnihilator n).over U).ι).mp ?_
-    refine Eq.trans ?_ (Category.id_comp ((A.exteriorAnnihilator n).over U).ι).symm
+    refine (cancel_mono ((Submodule.over (A.exteriorAnnihilator n) U)).ι).mp ?_
+    refine Eq.trans ?_ (Category.id_comp ((Submodule.over (A.exteriorAnnihilator n) U)).ι).symm
     refine (Category.assoc (exteriorAnnihilatorOverHom A U B n)
-      (exteriorAnnihilatorOverInv A U B n) ((A.exteriorAnnihilator n).over U).ι).trans ?_
+      (exteriorAnnihilatorOverInv A U B n) ((Submodule.over (A.exteriorAnnihilator n) U)).ι).trans ?_
     refine Eq.trans (congrArg (fun z => exteriorAnnihilatorOverHom A U B n ≫ z)
       (exteriorAnnihilatorOverInv_ι A U B n)) ?_
     refine (Category.assoc (exteriorAnnihilatorOverHom A U B n) (B.exteriorAnnihilator n).ι
       (exteriorOverPieceIso A U B (n : ℤ)).inv).symm.trans ?_
     refine Eq.trans (congrArg (fun z => z ≫ (exteriorOverPieceIso A U B (n : ℤ)).inv)
       (exteriorAnnihilatorOverHom_ι A U B n)) ?_
-    refine (Category.assoc ((A.exteriorAnnihilator n).over U).ι
+    refine (Category.assoc ((Submodule.over (A.exteriorAnnihilator n) U)).ι
       (exteriorOverPieceIso A U B (n : ℤ)).hom
       (exteriorOverPieceIso A U B (n : ℤ)).inv).trans ?_
-    refine Eq.trans (congrArg (fun z => ((A.exteriorAnnihilator n).over U).ι ≫ z)
+    refine Eq.trans (congrArg (fun z => ((Submodule.over (A.exteriorAnnihilator n) U)).ι ≫ z)
       (exteriorOverPieceIso A U B (n : ℤ)).hom_inv_id) ?_
     exact Category.comp_id _
   inv_hom_id := by
@@ -311,7 +314,7 @@ def exteriorAnnihilatorOverIso (n : ℕ) :
     refine Eq.trans (congrArg (fun z => exteriorAnnihilatorOverInv A U B n ≫ z)
       (exteriorAnnihilatorOverHom_ι A U B n)) ?_
     refine (Category.assoc (exteriorAnnihilatorOverInv A U B n)
-      ((A.exteriorAnnihilator n).over U).ι
+      ((Submodule.over (A.exteriorAnnihilator n) U)).ι
       (exteriorOverPieceIso A U B (n : ℤ)).hom).symm.trans ?_
     refine Eq.trans (congrArg (fun z => z ≫ (exteriorOverPieceIso A U B (n : ℤ)).hom)
       (exteriorAnnihilatorOverInv_ι A U B n)) ?_
@@ -328,26 +331,27 @@ variable [Limits.HasBinaryProducts C]
 Restriction preserves the `ℕ`-indexed coproduct, being a left adjoint, and the summands are
 compared degreewise by `exteriorAnnihilatorOverIso`. -/
 def determinantOverIso : A.determinant.over U ≅ B.determinant :=
-  letI : (SheafOfModules.overFunctor.{w} (toRingCat J Osharp) U).IsLeftAdjoint :=
+  letI : (SheafOfModules.overFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U).IsLeftAdjoint :=
     inferInstanceAs (SheafOfModules.pushforward.{w}
-      (𝟙 ((toRingCat J Osharp).over U))).IsLeftAdjoint
+      (𝟙 ((CategoryTheory.Sheaf.toRingCat J Osharp).over U))).IsLeftAdjoint
   letI : PreservesColimitsOfSize.{0, 0}
-      (SheafOfModules.overFunctor.{w} (toRingCat J Osharp) U) :=
+      (SheafOfModules.overFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U) :=
     (Adjunction.ofIsLeftAdjoint
-      (SheafOfModules.overFunctor.{w} (toRingCat J Osharp) U)).leftAdjoint_preservesColimits
+      (SheafOfModules.overFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U)).leftAdjoint_preservesColimits
   -- Instance search for these coproducts times out under Lean v4.35.0: supply them directly.
-  haveI := PresheafOfModules.hasColimitsOfShape (toRingCat J Osharp).obj (Discrete ℕ)
-  haveI := PresheafOfModules.hasColimitsOfShape ((toRingCat J Osharp).over U).obj (Discrete ℕ)
-  letI : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (toRingCat J Osharp)) :=
+  haveI := PresheafOfModules.hasColimitsOfShape (CategoryTheory.Sheaf.toRingCat J Osharp).obj (Discrete ℕ)
+  haveI := PresheafOfModules.hasColimitsOfShape ((CategoryTheory.Sheaf.toRingCat J Osharp).over U).obj (Discrete ℕ)
+  letI : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) :=
     SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-      (toRingCat J Osharp) (Discrete ℕ)
-  letI : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} ((toRingCat J Osharp).over U)) :=
+      (CategoryTheory.Sheaf.toRingCat J Osharp) (Discrete ℕ)
+  letI : HasColimitsOfShape (Discrete ℕ) (SheafOfModules.{w} ((CategoryTheory.Sheaf.toRingCat J Osharp).over U)) :=
     SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf
-      ((toRingCat J Osharp).over U) (Discrete ℕ)
-  PreservesCoproduct.iso (SheafOfModules.overFunctor.{w} (toRingCat J Osharp) U)
+      ((CategoryTheory.Sheaf.toRingCat J Osharp).over U) (Discrete ℕ)
+  PreservesCoproduct.iso (SheafOfModules.overFunctor.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) U)
       (fun n : ℕ => (A.exteriorAnnihilator n).toSheafOfModules) ≪≫
     Sigma.mapIso fun n : ℕ => exteriorAnnihilatorOverIso A U B n
 
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 end
+end Stacks

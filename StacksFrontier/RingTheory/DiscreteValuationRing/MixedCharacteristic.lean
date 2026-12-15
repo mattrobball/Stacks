@@ -44,7 +44,9 @@ from the universal property of localization.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- A discrete valuation ring has mixed characteristic `(0, p)` if `p` is positive, its residue
 field has characteristic `p`, and its fraction field has characteristic zero. -/
@@ -153,3 +155,4 @@ theorem hasMixedCharacteristic_iff_mixedCharZero_and_integerLocalization_extensi
         (Localization.AtPrime (Ideal.span {(p : ℤ)}))
 
 end IsDiscreteValuationRing
+end Stacks

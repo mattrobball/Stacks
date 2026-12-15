@@ -68,11 +68,13 @@ with each other and shown to transport, once, in the helper section.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing RingTheory.Sequence TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing _root_.RingTheory.Sequence _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
@@ -134,8 +136,8 @@ private lemma localPropForm_iff_of_isLocalizationAtPrime {R S : Type*} [CommRing
 
 /-- The ring of sections on a Noetherian affine open is Cohen–Macaulay exactly when all the
 stalks over that open are. -/
-private lemma affine_sections_iff_stalks {X : Scheme.{u}} {U : X.Opens}
-    (hU : IsAffineOpen U) [IsNoetherianRing Γ(X, U)] :
+private lemma affine_sections_iff_stalks {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) [IsNoetherianRing Γ(X, U)] :
     IsCohenMacaulayRing Γ(X, U) ↔ ∀ x : U,
       ∃ h : IsNoetherianRing (X.presheaf.stalk x),
         @IsCohenMacaulayLocalRing (X.presheaf.stalk x) _ h _ := by
@@ -182,13 +184,13 @@ end Transport
 local rings at every point, if and only if it is locally Noetherian with Cohen–Macaulay local
 rings at closed points. -/
 @[stacks 02IP, ega "IV 5.7.1"]
-theorem isCohenMacaulay_tfae_stalk (X : Scheme.{u}) :
+theorem isCohenMacaulay_tfae_stalk (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsCohenMacaulay X,
-      IsLocallyNoetherian X ∧
+      AlgebraicGeometry.IsLocallyNoetherian X ∧
         (∀ x : X, ∃ h : IsNoetherianRing (X.presheaf.stalk x),
           @IsCohenMacaulayLocalRing (X.presheaf.stalk x) _ h _),
-      IsLocallyNoetherian X ∧
+      AlgebraicGeometry.IsLocallyNoetherian X ∧
         (∀ x : X, x ∈ closedPoints X →
           ∃ h : IsNoetherianRing (X.presheaf.stalk x),
             @IsCohenMacaulayLocalRing (X.presheaf.stalk x) _ h _)] := by
@@ -200,7 +202,7 @@ theorem isCohenMacaulay_tfae_stalk (X : Scheme.{u}) :
     · let U : X → X.affineOpens := fun x => Classical.choose (hAff x)
       have hcover : (⨆ x : X, (U x).val) = ⊤ :=
         top_unique fun x _ => Opens.mem_iSup.mpr ⟨x, (Classical.choose_spec (hAff x)).1⟩
-      exact (isLocallyNoetherian_iff_of_iSup_eq_top hcover).2 fun x =>
+      exact (AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top hcover).2 fun x =>
         (Classical.choose_spec (hAff x)).2.fst
     · intro x
       obtain ⟨U, hxU, hN, hR⟩ := hAff x
@@ -210,7 +212,7 @@ theorem isCohenMacaulay_tfae_stalk (X : Scheme.{u}) :
     intro hX
     rw [isCohenMacaulay_iff]
     intro x
-    obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := X) (U := ⊤) (x := x) (by simp)
     let V : X.affineOpens := ⟨U, hU⟩
     let : IsNoetherianRing Γ(X, V) := hX.1.component_noetherian V
@@ -218,11 +220,11 @@ theorem isCohenMacaulay_tfae_stalk (X : Scheme.{u}) :
   tfae_have 2 → 3 := fun hX => ⟨hX.1, fun x _ => hX.2 x⟩
   tfae_have 3 → 2 := by
     intro hX
-    let : IsLocallyNoetherian X := hX.1
+    let : AlgebraicGeometry.IsLocallyNoetherian X := hX.1
     refine ⟨hX.1, ?_⟩
     intro x
     obtain ⟨y, hyClosed, hxy⟩ := exists_specializes_closedPoint X x
-    obtain ⟨U, hU, hyU, -⟩ := exists_isAffineOpen_mem_and_subset
+    obtain ⟨U, hU, hyU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (X := X) (U := ⊤) (x := y) (by simp)
     have hxU : x ∈ U := hxy.mem_open U.is_open' hyU
     let V : X.affineOpens := ⟨U, hU⟩
@@ -297,38 +299,38 @@ section Cover
 
 /-- The auxiliary pivot for the equivalences below: locally Noetherian with Cohen–Macaulay local
 rings at every point. -/
-private def locallyCohenMacaulay (X : Scheme.{u}) : Prop :=
-  IsLocallyNoetherian X ∧ ∀ x : X, ∃ h : IsNoetherianRing (X.presheaf.stalk x),
+private def locallyCohenMacaulay (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
+  AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X, ∃ h : IsNoetherianRing (X.presheaf.stalk x),
     @IsCohenMacaulayLocalRing (X.presheaf.stalk x) _ h _
 
 /-- A stalk of an open subscheme is a local ring, being isomorphic to a stalk of the ambient
 scheme. -/
-local instance openStalkIsLocalRing {X : Scheme.{u}} (U : X.Opens) (x : U) :
+local instance openStalkIsLocalRing {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : U) :
     IsLocalRing (U.toScheme.presheaf.stalk x) :=
   (U.stalkIso x).commRingCatIsoToRingEquiv.symm.isLocalRing
 
 /-- The defining condition is the pivot condition. -/
-private lemma isCohenMacaulay_iff_locallyCohenMacaulay (X : Scheme.{u}) :
+private lemma isCohenMacaulay_iff_locallyCohenMacaulay (X : AlgebraicGeometry.Scheme.{u}) :
     IsCohenMacaulay X ↔ locallyCohenMacaulay X := by
   have h := (isCohenMacaulay_tfae_stalk X).out 1 2
     (a := IsCohenMacaulay X)
-    (b := IsLocallyNoetherian X ∧ ∀ x : X,
+    (b := AlgebraicGeometry.IsLocallyNoetherian X ∧ ∀ x : X,
       ∃ h : IsNoetherianRing (X.presheaf.stalk x),
         @IsCohenMacaulayLocalRing (X.presheaf.stalk x) _ h _)
     (h₁ := by simp) (h₂ := by simp)
   simpa [locallyCohenMacaulay] using h
 
 /-- Testing the condition on every affine open gives the pivot condition. -/
-private lemma all_affine_opens_iff_locallyCohenMacaulay (X : Scheme.{u}) :
+private lemma all_affine_opens_iff_locallyCohenMacaulay (X : AlgebraicGeometry.Scheme.{u}) :
     (∀ U : X.affineOpens, ∃ h : IsNoetherianRing Γ(X, U.val),
       @IsCohenMacaulayRing Γ(X, U.val) _ h) ↔ locallyCohenMacaulay X := by
   constructor
   · intro h
     refine ⟨?_, ?_⟩
-    · exact (isLocallyNoetherian_iff_of_iSup_eq_top
-        (S := fun U : X.affineOpens => U) (iSup_affineOpens_eq_top X)).2 fun U => (h U).choose
+    · exact (AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top
+        (S := fun U : X.affineOpens => U) (AlgebraicGeometry.iSup_affineOpens_eq_top X)).2 fun U => (h U).choose
     · intro x
-      obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset
+      obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
         (X := X) (U := ⊤) (show x ∈ (⊤ : X.Opens) by simp)
       obtain ⟨hN, hCM⟩ := h ⟨V, hV⟩
       let : IsNoetherianRing Γ(X, V) := hN
@@ -339,14 +341,14 @@ private lemma all_affine_opens_iff_locallyCohenMacaulay (X : Scheme.{u}) :
       (affine_sections_iff_stalks U.property).mpr fun x => hstalk x.val⟩
 
 /-- Testing the condition on one affine open covering gives the pivot condition. -/
-private lemma affine_cover_iff_locallyCohenMacaulay (X : Scheme.{u}) :
+private lemma affine_cover_iff_locallyCohenMacaulay (X : AlgebraicGeometry.Scheme.{u}) :
     (∃ (I : Type u) (U : I → X.affineOpens),
       (⨆ i, (U i).val) = ⊤ ∧ ∀ i, ∃ h : IsNoetherianRing Γ(X, (U i).val),
         @IsCohenMacaulayRing Γ(X, (U i).val) _ h) ↔ locallyCohenMacaulay X := by
   constructor
   · rintro ⟨I, U, hcover, hCM⟩
     refine ⟨?_, ?_⟩
-    · exact (isLocallyNoetherian_iff_of_iSup_eq_top hcover).2 fun i => (hCM i).choose
+    · exact (AlgebraicGeometry.isLocallyNoetherian_iff_of_iSup_eq_top hcover).2 fun i => (hCM i).choose
     · intro x
       have hx : x ∈ (⨆ i, (U i).val : X.Opens) := by rw [hcover]; simp
       obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp hx
@@ -354,7 +356,7 @@ private lemma affine_cover_iff_locallyCohenMacaulay (X : Scheme.{u}) :
       let : IsNoetherianRing Γ(X, (U i).val) := hN
       exact (affine_sections_iff_stalks (U i).property).mp hCi ⟨x, hxi⟩
   · intro hLoc
-    refine ⟨X.affineOpens, id, iSup_affineOpens_eq_top X, ?_⟩
+    refine ⟨X.affineOpens, id, AlgebraicGeometry.iSup_affineOpens_eq_top X, ?_⟩
     intro i
     let : IsNoetherianRing Γ(X, (i : X.affineOpens).val) := hLoc.1.component_noetherian i
     exact ⟨hLoc.1.component_noetherian i,
@@ -362,7 +364,7 @@ private lemma affine_cover_iff_locallyCohenMacaulay (X : Scheme.{u}) :
 
 /-- A stalk of an open subscheme satisfies the local condition exactly when the corresponding
 stalk of the ambient scheme does. -/
-private lemma open_stalk_locallyCohenMacaulay_iff {X : Scheme.{u}} (U : X.Opens) (x : U) :
+private lemma open_stalk_locallyCohenMacaulay_iff {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens) (x : U) :
     (∃ h : IsNoetherianRing (U.toScheme.presheaf.stalk x),
       @IsCohenMacaulayLocalRing (U.toScheme.presheaf.stalk x) _ h _) ↔
     (∃ h : IsNoetherianRing (X.presheaf.stalk x.val),
@@ -381,28 +383,28 @@ private lemma open_stalk_locallyCohenMacaulay_iff {X : Scheme.{u}} (U : X.Opens)
     exact ⟨inferInstance, (localCohenMacaulay_ringEquiv e.symm).mp hCB⟩
 
 /-- Having an open covering by Cohen–Macaulay schemes gives the pivot condition. -/
-private lemma open_cover_iff_locallyCohenMacaulay (X : Scheme.{u}) :
+private lemma open_cover_iff_locallyCohenMacaulay (X : AlgebraicGeometry.Scheme.{u}) :
     (∃ (I : Type u) (U : I → X.Opens),
       (⨆ i, U i) = ⊤ ∧ ∀ i, IsCohenMacaulay (U i).toScheme) ↔
       locallyCohenMacaulay X := by
   constructor
   · rintro ⟨I, U, hcover, hCM⟩
     let 𝒰 := X.openCoverOfIsOpenCover U hcover
-    have hNoethEach : ∀ i : 𝒰.I₀, IsLocallyNoetherian (𝒰.X i) := by
+    have hNoethEach : ∀ i : 𝒰.I₀, AlgebraicGeometry.IsLocallyNoetherian (𝒰.X i) := by
       intro i
       have hLi := (isCohenMacaulay_iff_locallyCohenMacaulay (U i)).mp (hCM i)
-      simpa [𝒰, Scheme.openCoverOfIsOpenCover] using hLi.1
-    have hNoeth : IsLocallyNoetherian X :=
-      (isLocallyNoetherian_iff_openCover 𝒰).2 hNoethEach
+      simpa [𝒰, AlgebraicGeometry.Scheme.openCoverOfIsOpenCover] using hLi.1
+    have hNoeth : AlgebraicGeometry.IsLocallyNoetherian X :=
+      (AlgebraicGeometry.isLocallyNoetherian_iff_openCover 𝒰).2 hNoethEach
     refine ⟨hNoeth, fun x => ?_⟩
     have hx : x ∈ (⨆ i, U i : X.Opens) := by rw [hcover]; simp
     obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp hx
     have hLi := (isCohenMacaulay_iff_locallyCohenMacaulay (U i)).mp (hCM i)
     exact (open_stalk_locallyCohenMacaulay_iff (U i) ⟨x, hxi⟩).mp (hLi.2 ⟨x, hxi⟩)
   · rintro ⟨hNoeth, hstalk⟩
-    refine ⟨X.affineOpens, fun i => (i : X.Opens), iSup_affineOpens_eq_top X, ?_⟩
+    refine ⟨X.affineOpens, fun i => (i : X.Opens), AlgebraicGeometry.iSup_affineOpens_eq_top X, ?_⟩
     intro i
-    let : IsLocallyNoetherian X := hNoeth
+    let : AlgebraicGeometry.IsLocallyNoetherian X := hNoeth
     exact (isCohenMacaulay_iff_locallyCohenMacaulay (i : X.Opens).toScheme).mpr
       ⟨inferInstance, fun x => (open_stalk_locallyCohenMacaulay_iff _ x).mpr (hstalk x.val)⟩
 
@@ -410,7 +412,7 @@ private lemma open_cover_iff_locallyCohenMacaulay (X : Scheme.{u}) :
 every affine coordinate ring, to that condition on one affine open covering, and to having an
 open covering by Cohen–Macaulay schemes. -/
 @[stacks 02IQ "equivalent conditions", ega "IV 5.7.1" "more general"]
-theorem isCohenMacaulay_tfae_cover (X : Scheme.{u}) :
+theorem isCohenMacaulay_tfae_cover (X : AlgebraicGeometry.Scheme.{u}) :
     List.TFAE [
       IsCohenMacaulay X,
       ∀ U : X.affineOpens, ∃ h : IsNoetherianRing Γ(X, U.val),
@@ -433,10 +435,10 @@ theorem isCohenMacaulay_tfae_cover (X : Scheme.{u}) :
 
 /-- Every open subscheme of a Cohen–Macaulay scheme is Cohen–Macaulay. -/
 @[stacks 02IQ "open subschemes"]
-theorem IsCohenMacaulay.restrict {X : Scheme.{u}} (hX : IsCohenMacaulay X) (U : X.Opens) :
+theorem IsCohenMacaulay.restrict {X : AlgebraicGeometry.Scheme.{u}} (hX : IsCohenMacaulay X) (U : X.Opens) :
     IsCohenMacaulay U.toScheme := by
   have hLocX := (isCohenMacaulay_iff_locallyCohenMacaulay X).mp hX
-  let : IsLocallyNoetherian X := hLocX.1
+  let : AlgebraicGeometry.IsLocallyNoetherian X := hLocX.1
   exact (isCohenMacaulay_iff_locallyCohenMacaulay U.toScheme).mpr
     ⟨inferInstance, fun x => (open_stalk_locallyCohenMacaulay_iff U x).mpr (hLocX.2 x.val)⟩
 
@@ -496,7 +498,7 @@ private lemma localCohenMacaulay_iff_all_sk (R : Type*) [CommRing R]
 `(Sₖ)` for every nonnegative integer `k`. -/
 @[stacks 0342]
 theorem isCohenMacaulay_iff_forall_hasPropertySk
-    (X : Scheme.{u}) [IsLocallyNoetherian X] :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] :
     IsCohenMacaulay X ↔ ∀ k : ℕ, HasPropertySk X k := by
   have htfae := isCohenMacaulay_tfae_stalk X
   constructor
@@ -514,8 +516,8 @@ theorem isCohenMacaulay_iff_forall_hasPropertySk
 /-- **Stacks Project, Tag 0B3D.** A locally Noetherian normal scheme of dimension at most two is
 Cohen–Macaulay. -/
 @[stacks 0B3D, ega "IV 5.8.6" "(ii), dim ≤ 2"]
-theorem isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two (X : Scheme.{u})
-    [IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 2) :
+theorem isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 2) :
     IsCohenMacaulay X := by
   rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk] at hX
   refine (isCohenMacaulay_iff_forall_hasPropertySk X).2 fun k =>
@@ -530,3 +532,4 @@ theorem isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two (X : Scheme.{u
 end Serre
 
 end AlgebraicGeometry
+end Stacks

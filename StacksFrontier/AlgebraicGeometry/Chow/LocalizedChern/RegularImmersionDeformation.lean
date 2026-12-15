@@ -52,7 +52,7 @@ calls "immediately verified":
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -98,7 +98,7 @@ omit [IsClosedImmersion i] in
 theorem fibreIdealAtInfinity_le_strictTransformIdealAtInfinity :
     fibreIdealAtInfinity i.ker ≤ strictTransformIdealAtInfinity i.ker := by
   rw [fibreIdealAtInfinity_eq_mul_strictTransformIdealAtInfinity]
-  exact Scheme.IdealSheafData.mul_le_right _ _
+  exact AlgebraicGeometry.Scheme.IdealSheafData.mul_le_right _ _
 
 /-- **The strict transform `X' ⟶ W_∞` as a closed subscheme of the fibre at infinity** of the
 blowup at infinity, read as a modification of `X ×_S 𝐏¹_S`. -/
@@ -277,7 +277,7 @@ def derivedPullbackAffineChartLineIso :
   have sq := isPullback_lineToBlowupAtInfinity_affineChart f i
   haveI := flat_affineChartRestriction_blowupAtInfinity f i
   letI : PreservesFiniteLimits (modulePullback g.toLRSHom.toShHom) :=
-    preservesFiniteLimits_pullback_of_flat g
+    AlgebraicGeometry.preservesFiniteLimits_pullback_of_flat g
   letI : PreservesFiniteColimits (modulePullback g.toLRSHom.toShHom) :=
     RingedSpaceModuleAdjunction.preservesFiniteColimits_modulePullback _
   letI : (modulePullback g.toLRSHom.toShHom).PreservesHomology :=

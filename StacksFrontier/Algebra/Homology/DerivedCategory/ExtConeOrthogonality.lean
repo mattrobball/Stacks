@@ -45,13 +45,15 @@ The model of the derived category is arbitrary.  `Ext^i(E, M)` is `E ⟶ M⟦i�
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -62,27 +64,27 @@ theorem bijective_comp_shiftedHom_of_isLE_of_isGE {P E Q : DerivedCategory C} (�
     (β : E ⟶ Q) (γ : Q ⟶ P⟦(1 : ℤ)⟧) (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory C))
     (r : ℤ) [Q.IsLE r] (M : DerivedCategory C) (a : ℤ) [M.IsGE a] (i : ℤ) (hi : i + r + 2 ≤ a) :
     Function.Bijective (fun e : E ⟶ M⟦i⟧ => α ≫ e) := by
-  have hMi : (M⟦i⟧).IsGE (a - i) := TStructure.t.isGE_shift M a i (a - i) (by omega)
-  have hQ' : (Q⟦(-1 : ℤ)⟧).IsLE (r + 1) := TStructure.t.isLE_shift Q r (-1) (r + 1) (by omega)
+  have hMi : (M⟦i⟧).IsGE (a - i) := _root_.DerivedCategory.TStructure.t.isGE_shift M a i (a - i) (by omega)
+  have hQ' : (Q⟦(-1 : ℤ)⟧).IsLE (r + 1) := _root_.DerivedCategory.TStructure.t.isLE_shift Q r (-1) (r + 1) (by omega)
   refine ⟨fun e₁ e₂ h => ?_, fun g => ?_⟩
   · have h0 : α ≫ (e₁ - e₂) = 0 := by
       simp only [Preadditive.comp_sub]
       exact sub_eq_zero.2 h
     obtain ⟨g, hg⟩ := Triangle.yoneda_exact₂ _ hT (e₁ - e₂) h0
     have : g = 0 :=
-      TStructure.t.zero_of_isLE_of_isGE (X := Q) g r (a - i) (by omega) inferInstance hMi
+      _root_.DerivedCategory.TStructure.t.zero_of_isLE_of_isGE (X := Q) g r (a - i) (by omega) inferInstance hMi
     rw [this, comp_zero] at hg
     exact sub_eq_zero.1 hg
   · have hT' := inv_rot_of_distTriang _ hT
     obtain ⟨e, he⟩ := Triangle.yoneda_exact₂ _ hT' g
-      (TStructure.t.zero_of_isLE_of_isGE _ (r + 1) (a - i) (by omega) hQ' hMi)
+      (_root_.DerivedCategory.TStructure.t.zero_of_isLE_of_isGE _ (r + 1) (a - i) (by omega) hQ' hMi)
     exact ⟨e, he.symm⟩
 
 /-- **Precomposition with a morphism which is an isomorphism on cohomology above `s` is bijective
 on `Ext^i(-, M)` for `M ≥ a` and `i + s + 2 ≤ a`**: the cone of the morphism lives in degrees
 `≤ s`. -/
 theorem bijective_comp_shiftedHom_of_isIso_homologyFunctor_map {P E : DerivedCategory C}
-    (c : P ⟶ E) (s : ℤ) (hc : ∀ j : ℤ, s < j → IsIso ((homologyFunctor C j).map c))
+    (c : P ⟶ E) (s : ℤ) (hc : ∀ j : ℤ, s < j → IsIso ((_root_.DerivedCategory.homologyFunctor C j).map c))
     (M : DerivedCategory C) (a : ℤ) [M.IsGE a] (i : ℤ) (hi : i + s + 2 ≤ a) :
     Function.Bijective (fun e : E ⟶ M⟦i⟧ => c ≫ e) := by
   obtain ⟨Q, β, γ, hT⟩ := distinguished_cocone_triangle c
@@ -99,36 +101,36 @@ morphism `D ⟶ F[i]` vanishes for `F ∈ Pc` and `i ≤ N`.  Then `D` has no co
 `≥ -N`.  If `t ≥ -N` were the largest degree with `H^t(D) ≠ 0`, then `D ≤ t`, and by Stacks 06XS
 the classes `D ⟶ H^t(D)[0][-t]` would correspond to the endomorphisms of `H^t(D)`. -/
 theorem isLE_of_forall_eq_zero_of_isLE (D : DerivedCategory C) (t₀ : ℤ) [D.IsLE t₀] (N : ℤ)
-    (Pc : C → Prop) (hPc : ∀ j : ℤ, Pc ((homologyFunctor C j).obj D))
+    (Pc : C → Prop) (hPc : ∀ j : ℤ, Pc ((_root_.DerivedCategory.homologyFunctor C j).obj D))
     (hvan : ∀ F : C, Pc F → ∀ i : ℤ, i ≤ N →
-      ∀ g : D ⟶ ((singleFunctor C 0).obj F)⟦i⟧, g = 0) :
+      ∀ g : D ⟶ ((_root_.DerivedCategory.singleFunctor C 0).obj F)⟦i⟧, g = 0) :
     D.IsLE (-N - 1) := by
   -- Every cohomology object in the window `[-N, t₀]` vanishes, by descending induction.
   have key : ∀ k : ℕ, ∀ t : ℤ, t = t₀ - k → -N ≤ t → D.IsLE t →
-      IsZero ((homologyFunctor C t).obj D) := by
+      IsZero ((_root_.DerivedCategory.homologyFunctor C t).obj D) := by
     intro k t _ ht hDt
-    let A := (homologyFunctor C t).obj D
+    let A := (_root_.DerivedCategory.homologyFunctor C t).obj D
     have hbij := bijective_homologyFunctor_shiftMap_of_isLE_of_isGE D
-      ((singleFunctor C 0).obj A) t 0 (-t) 0 (by omega) le_rfl
-    have hsub : Subsingleton ((homologyFunctor C t).obj D ⟶
-        (homologyFunctor C 0).obj ((singleFunctor C 0).obj A)) := by
+      ((_root_.DerivedCategory.singleFunctor C 0).obj A) t 0 (-t) 0 (by omega) le_rfl
+    have hsub : Subsingleton ((_root_.DerivedCategory.homologyFunctor C t).obj D ⟶
+        (_root_.DerivedCategory.homologyFunctor C 0).obj ((_root_.DerivedCategory.singleFunctor C 0).obj A)) := by
       refine ⟨fun x y => ?_⟩
       obtain ⟨gx, rfl⟩ := hbij.2 x
       obtain ⟨gy, rfl⟩ := hbij.2 y
       rw [hvan A (hPc t) (-t) (by omega) gx, hvan A (hPc t) (-t) (by omega) gy]
-    let e : (homologyFunctor C 0).obj ((singleFunctor C 0).obj A) ≅ A :=
-      (singleFunctorCompHomologyFunctorIso C 0).app A
+    let e : (_root_.DerivedCategory.homologyFunctor C 0).obj ((_root_.DerivedCategory.singleFunctor C 0).obj A) ≅ A :=
+      (_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app A
     rw [IsZero.iff_id_eq_zero, ← e.inv_hom_id, hsub.allEq e.inv 0, zero_comp]
   -- Assemble.
   have step : ∀ k : ℕ, D.IsLE (max (t₀ - k) (-N - 1)) := by
     intro k
     induction k with
     | zero =>
-      exact TStructure.t.isLE_of_le D t₀ _ (by simp)
+      exact _root_.DerivedCategory.TStructure.t.isLE_of_le D t₀ _ (by simp)
     | succ k ih =>
       by_cases hk : t₀ - k ≤ -N - 1
       · rw [max_eq_right hk] at ih
-        exact TStructure.t.isLE_of_le D (-N - 1) _ (le_max_right _ _)
+        exact _root_.DerivedCategory.TStructure.t.isLE_of_le D (-N - 1) _ (le_max_right _ _)
       · rw [max_eq_left (by omega)] at ih
         have hz := key k (t₀ - k) rfl (by omega) ih
         rw [DerivedCategory.isLE_iff] at ih ⊢
@@ -138,7 +140,7 @@ theorem isLE_of_forall_eq_zero_of_isLE (D : DerivedCategory C) (t₀ : ℤ) [D.I
           exact hz
         · exact ih i (by push_cast at hi ⊢; omega)
   have hk := step (t₀ + N + 1).toNat
-  exact TStructure.t.isLE_of_le D (max (t₀ - ((t₀ + N + 1).toNat : ℕ)) (-N - 1)) (-N - 1)
+  exact _root_.DerivedCategory.TStructure.t.isLE_of_le D (max (t₀ - ((t₀ + N + 1).toNat : ℕ)) (-N - 1)) (-N - 1)
     (by omega)
 
 /-- **A morphism which is bijective on `Ext^i(-, F)` for `i ≤ N` and every `F ∈ Pc` is an
@@ -148,14 +150,14 @@ isomorphism on `H^j` for `j > -N`**, provided its cone `D` is bounded above with
 theorem isIso_homologyFunctor_map_of_bijective_comp_shiftedHom {A A' D : DerivedCategory C}
     (f : A ⟶ A') (g : A' ⟶ D) (h : D ⟶ A⟦(1 : ℤ)⟧)
     (hT : Triangle.mk f g h ∈ distTriang (DerivedCategory C)) (t₀ : ℤ) [D.IsLE t₀] (N : ℤ)
-    (Pc : C → Prop) (hPc : ∀ j : ℤ, Pc ((homologyFunctor C j).obj D))
+    (Pc : C → Prop) (hPc : ∀ j : ℤ, Pc ((_root_.DerivedCategory.homologyFunctor C j).obj D))
     (hbij : ∀ F : C, Pc F → ∀ i : ℤ, i ≤ N →
-      Function.Bijective (fun e : A' ⟶ ((singleFunctor C 0).obj F)⟦i⟧ => f ≫ e))
+      Function.Bijective (fun e : A' ⟶ ((_root_.DerivedCategory.singleFunctor C 0).obj F)⟦i⟧ => f ≫ e))
     (j : ℤ) (hj : -N < j) :
-    IsIso ((homologyFunctor C j).map f) := by
+    IsIso ((_root_.DerivedCategory.homologyFunctor C j).map f) := by
   have hD : D.IsLE (-N - 1) := by
     refine isLE_of_forall_eq_zero_of_isLE D t₀ N Pc hPc fun F hF i hi u => ?_
-    let M := (singleFunctor C 0).obj F
+    let M := (_root_.DerivedCategory.singleFunctor C 0).obj F
     -- `g ≫ u = 0` by injectivity in degree `i`.
     have hgu : g ≫ u = 0 :=
       (hbij F hF i hi).1 (by
@@ -176,12 +178,12 @@ theorem isIso_homologyFunctor_map_of_bijective_comp_shiftedHom {A A' D : Derived
     have h3 : h ≫ f⟦(1 : ℤ)⟧' = 0 := comp_distTriang_mor_zero₃₁ _ hT
     rw [hv, hv']
     simp only [Triangle.mk_mor₃, Functor.map_comp, ← Category.assoc, h3, zero_comp]
-  have hz : ∀ k : ℤ, -N ≤ k → IsZero ((homologyFunctor C k).obj D) := fun k hk =>
+  have hz : ∀ k : ℤ, -N ≤ k → IsZero ((_root_.DerivedCategory.homologyFunctor C k).obj D) := fun k hk =>
     (DerivedCategory.isLE_iff D (-N - 1)).1 hD k (by omega)
-  let F := homologyFunctor C 0
-  have hepi : Epi ((homologyFunctor C j).map f) :=
+  let F := _root_.DerivedCategory.homologyFunctor C 0
+  have hepi : Epi ((_root_.DerivedCategory.homologyFunctor C j).map f) :=
     (F.homologySequence_exact₂ _ hT j).epi_f ((hz j (by omega)).eq_of_tgt _ _)
-  have hmono : Mono ((homologyFunctor C j).map f) :=
+  have hmono : Mono ((_root_.DerivedCategory.homologyFunctor C j).map f) :=
     (F.homologySequence_exact₁ _ hT (j - 1) j (by omega)).mono_g
       ((hz (j - 1) (by omega)).eq_of_src _ _)
   exact isIso_of_mono_of_epi _
@@ -189,3 +191,4 @@ theorem isIso_homologyFunctor_map_of_bijective_comp_shiftedHom {A A' D : Derived
 end DerivedCategory
 
 end
+end Stacks

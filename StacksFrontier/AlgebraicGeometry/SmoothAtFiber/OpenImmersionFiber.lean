@@ -39,6 +39,7 @@ along that isomorphism.
 * [Stacks Project, Tag 01V9](https://stacks.math.columbia.edu/tag/01V9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -46,23 +47,25 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing with an isomorphism does not change the set of points in the image. -/
-public theorem Scheme.range_comp_of_isIso {A B C : Scheme.{u}} (i : A ⟶ B) [IsIso i]
+public theorem Scheme.range_comp_of_isIso {A B C : AlgebraicGeometry.Scheme.{u}} (i : A ⟶ B) [IsIso i]
     (h : B ⟶ C) : Set.range (i ≫ h) = Set.range h := by
   refine Set.Subset.antisymm ?_ ?_
   · rintro _ ⟨z, rfl⟩
-    exact ⟨i z, Scheme.Hom.comp_apply i h z⟩
+    exact ⟨i z, AlgebraicGeometry.Scheme.Hom.comp_apply i h z⟩
   · rintro _ ⟨z, rfl⟩
     refine ⟨inv i z, ?_⟩
     have h1 : i (inv i z) = z := by
-      rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
       simp
-    exact (Scheme.Hom.comp_apply i h (inv i z)).trans (congrArg (fun w => h w) h1)
+    exact (AlgebraicGeometry.Scheme.Hom.comp_apply i h (inv i z)).trans (congrArg (fun w => h w) h1)
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {P X Y : Scheme.{u}} (j : P ⟶ X) (f : X ⟶ Y) (y : Y)
+variable {P X Y : AlgebraicGeometry.Scheme.{u}} (j : P ⟶ X) (f : X ⟶ Y) (y : Y)
 
 /-- The fibre of `j ≫ f` over `y` as a scheme over the fibre of `f` over `y`; it is an open
 immersion when `j` is one. -/
@@ -73,12 +76,12 @@ public noncomputable def fiberMapOfComp : (j ≫ f).fiber y ⟶ f.fiber y :=
 
 /-- If `j` is an open immersion, then the map of fibres `fiberMapOfComp j f y` is an open
 immersion. -/
-instance isOpenImmersion_fiberMapOfComp [IsOpenImmersion j] :
-    IsOpenImmersion (fiberMapOfComp j f y) :=
-  MorphismProperty.comp_mem (W := @IsOpenImmersion)
+instance isOpenImmersion_fiberMapOfComp [AlgebraicGeometry.IsOpenImmersion j] :
+    AlgebraicGeometry.IsOpenImmersion (fiberMapOfComp j f y) :=
+  MorphismProperty.comp_mem (W := @AlgebraicGeometry.IsOpenImmersion)
     (pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) j).inv
     (pullback.snd j (f.fiberι y)) inferInstance
-    (MorphismProperty.pullback_snd (P := @IsOpenImmersion) _ _ inferInstance)
+    (MorphismProperty.pullback_snd (P := @AlgebraicGeometry.IsOpenImmersion) _ _ inferInstance)
 
 /-- The map from the fibre of `j ≫ f` to `Spec κ(y)` is the restriction of the corresponding
 map for `f`. -/
@@ -98,7 +101,7 @@ public theorem fiberMapOfComp_fiberι :
 its image in `X`. -/
 public theorem fiberι_fiberMapOfComp_apply (z : (j ≫ f).fiber y) :
     f.fiberι y (fiberMapOfComp j f y z) = j ((j ≫ f).fiberι y z) := by
-  rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, fiberMapOfComp_fiberι]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, fiberMapOfComp_fiberι]
 
 /-- The image of the map of fibres is the part of the fibre of `f` lying over the image
 of `j`. -/
@@ -107,10 +110,11 @@ public theorem range_fiberMapOfComp :
   (Scheme.range_comp_of_isIso
       (pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) j).inv
       (pullback.snd j (f.fiberι y))).trans
-    (Scheme.Pullback.range_snd j (f.fiberι y))
+    (AlgebraicGeometry.Scheme.Pullback.range_snd j (f.fiberι y))
 
 end Scheme.Hom
 
 end AlgebraicGeometry
 
 end
+end Stacks

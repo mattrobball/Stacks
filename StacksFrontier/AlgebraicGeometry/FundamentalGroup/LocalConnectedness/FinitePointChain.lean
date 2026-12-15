@@ -101,26 +101,28 @@ compares two geometric points of `B (j + 1)` which are only propositionally equa
 * [Stacks Project, Tag 0BSA](https://stacks.math.columbia.edu/tag/0BSA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.FundamentalGroup
+open _root_.CategoryTheory Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Open subschemes: connectedness, retrocompactness, and inclusions -/
 
 section Opens
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An open subscheme whose underlying space is connected is a connected subset of the ambient
 scheme. -/
 theorem isConnected_coe_opens (V : X.Opens) [ConnectedSpace V.toScheme] :
     _root_.IsConnected (V : Set X) := by
   have h := _root_.isConnected_range (f := V.ι.base) V.ι.continuous
-  rwa [Scheme.Opens.range_ι] at h
+  rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at h
 
 /-- An open of a scheme which is connected as a subset of the ambient space is connected as a
 scheme. -/
@@ -129,7 +131,7 @@ theorem connectedSpace_of_isConnected_coe_opens (V : X.Opens)
   obtain ⟨⟨y, hy⟩, hpre⟩ := h
   refine connectedSpace_iff_univ.mpr ⟨⟨⟨y, hy⟩, trivial⟩, ?_⟩
   rwa [← V.ι.isOpenEmbedding.isInducing.isPreconnected_image, Set.image_univ,
-    Scheme.Opens.range_ι]
+    AlgebraicGeometry.Scheme.Opens.range_ι]
 
 /-- The inclusion of a smaller open into the ambient scheme factors through a larger open. -/
 private theorem ι_base_eq_homOfLE_base {U V : X.Opens} (e : U ≤ V) (p : U.toScheme) :
@@ -144,7 +146,7 @@ theorem range_homOfLE {U V : X.Opens} (e : U ≤ V) :
   apply Set.eq_of_subset_of_subset
   · rintro _ ⟨p, rfl⟩
     change V.ι.base ((X.homOfLE e).base p) ∈ (U : Set X)
-    rw [← ι_base_eq_homOfLE_base e p, ← Scheme.Opens.range_ι U]
+    rw [← ι_base_eq_homOfLE_base e p, ← AlgebraicGeometry.Scheme.Opens.range_ι U]
     exact Set.mem_range_self p
   · intro q hq
     have hmem : V.ι.base q ∈ (U : Set X) := hq
@@ -153,23 +155,23 @@ theorem range_homOfLE {U V : X.Opens} (e : U ≤ V) :
 
 /-- **An open of a scheme is retrocompact exactly when its inclusion is quasi-compact.** -/
 theorem quasiCompact_ι_iff_isRetrocompact (V : X.Opens) :
-    QuasiCompact V.ι ↔ IsRetrocompact (V : Set X) := by
+    AlgebraicGeometry.QuasiCompact V.ι ↔ IsRetrocompact (V : Set X) := by
   refine ⟨fun hq W hWcompact hWopen ↦ ?_, fun h ↦ ⟨fun W hWopen hWcompact ↦ ?_⟩⟩
-  · have h := QuasiCompact.isCompact_preimage (f := V.ι) W hWopen hWcompact
+  · have h := AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := V.ι) W hWopen hWcompact
     rwa [V.ι.isOpenEmbedding.isEmbedding.isCompact_iff, Set.image_preimage_eq_range_inter,
-      Scheme.Opens.range_ι] at h
+      AlgebraicGeometry.Scheme.Opens.range_ι] at h
   · rw [V.ι.isOpenEmbedding.isEmbedding.isCompact_iff, Set.image_preimage_eq_range_inter,
-      Scheme.Opens.range_ι]
+      AlgebraicGeometry.Scheme.Opens.range_ι]
     exact h hWcompact hWopen
 
 /-- The inclusion of one open of a scheme into a larger one is quasi-compact as soon as the
 inclusion of the smaller one into the ambient scheme is. -/
-theorem quasiCompact_homOfLE {U V : X.Opens} (e : U ≤ V) [QuasiCompact U.ι] :
-    QuasiCompact (X.homOfLE e) := by
+theorem quasiCompact_homOfLE {U V : X.Opens} (e : U ≤ V) [AlgebraicGeometry.QuasiCompact U.ι] :
+    AlgebraicGeometry.QuasiCompact (X.homOfLE e) := by
   refine ⟨fun W hWopen hWcompact => ?_⟩
   have himg : IsOpen (V.ι.base '' W) := V.ι.isOpenEmbedding.isOpenMap W hWopen
   have hcimg : IsCompact (V.ι.base '' W) := hWcompact.image V.ι.continuous
-  have h := QuasiCompact.isCompact_preimage (f := U.ι) (V.ι.base '' W) himg hcimg
+  have h := AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := U.ι) (V.ι.base '' W) himg hcimg
   have hset : U.ι.base ⁻¹' (V.ι.base '' W) = (X.homOfLE e).base ⁻¹' W := by
     ext p
     simp only [Set.mem_preimage, ι_base_eq_homOfLE_base e p]
@@ -188,7 +190,7 @@ end Opens
 
 section AbstractChain
 
-variable {B : ℕ → Scheme.{u}}
+variable {B : ℕ → AlgebraicGeometry.Scheme.{u}}
 
 /-- The base points of an increasing chain of schemes `d j : B j ⟶ B (j + 1)` determined by a
 geometric point `u` of the bottom stage: the `j`-th one is the image of `u` in `B j`, defined by
@@ -226,7 +228,7 @@ def chainGroupMap (d : ∀ j, B j ⟶ B (j + 1)) (u : GeometricPoint (B 0)) :
 
 /-- The map of étale fundamental groups induced by a morphism respects a heterogeneous equality
 between elements of the fundamental groups at two equal geometric points of its source. -/
-private theorem heq_etaleFundamentalGroupMap_of_heq {Y Z : Scheme.{u}} [ConnectedSpace Y]
+private theorem heq_etaleFundamentalGroupMap_of_heq {Y Z : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y]
     [ConnectedSpace Z] (g : Y ⟶ Z) {p q : GeometricPoint Y} (hpq : p = q)
     {a : EtaleFundamentalGroup Y p} {b : EtaleFundamentalGroup Y q} (h : HEq a b) :
     HEq (etaleFundamentalGroupMap g p a) (etaleFundamentalGroupMap g q b) := by
@@ -235,7 +237,7 @@ private theorem heq_etaleFundamentalGroupMap_of_heq {Y Z : Scheme.{u}} [Connecte
 
 /-- Two heterogeneously equal elements of the étale fundamental groups at two equal geometric
 points are trivial together. -/
-private theorem eq_one_iff_heq_etaleFundamentalGroup {Y : Scheme.{u}} [ConnectedSpace Y]
+private theorem eq_one_iff_heq_etaleFundamentalGroup {Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace Y]
     {p q : GeometricPoint Y} (hpq : p = q) {a : EtaleFundamentalGroup Y p}
     {b : EtaleFundamentalGroup Y q} (h : HEq a b) : a = 1 ↔ b = 1 := by
   subst hpq
@@ -372,7 +374,7 @@ end AbstractChain
 
 section ConcreteChain
 
-variable {X : Scheme.{u}} {n : ℕ}
+variable {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
 
 /-- The points of `x : Fin n → X` still removed at stage `j`, namely the `x i` with `j ≤ i`. -/
 def chainRemoved (x : Fin n → X) (j : ℕ) : Set X := x '' {i : Fin n | j ≤ (i : ℕ)}
@@ -477,8 +479,8 @@ end ConcreteChain
 
 section Retrocompact
 
-variable {X : Scheme.{u}} {n : ℕ} (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))
-  [QuasiCompact (chainOpen x hclosed 0).ι]
+variable {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))
+  [AlgebraicGeometry.QuasiCompact (chainOpen x hclosed 0).ι]
 
 /-- **Every stage of the chain is retrocompact in `X`**, given that the bottom stage `U` is. -/
 theorem isRetrocompact_coe_chainOpen (j : ℕ) :
@@ -493,12 +495,12 @@ theorem isRetrocompact_coe_chainOpen (j : ℕ) :
 
 /-- **Every stage of the chain is retrocompact**, in the form of quasi-compactness of its
 inclusion into `X`. -/
-theorem quasiCompact_chainOpen_ι (j : ℕ) : QuasiCompact (chainOpen x hclosed j).ι :=
+theorem quasiCompact_chainOpen_ι (j : ℕ) : AlgebraicGeometry.QuasiCompact (chainOpen x hclosed j).ι :=
   (quasiCompact_ι_iff_isRetrocompact _).mpr (isRetrocompact_coe_chainOpen x hclosed j)
 
 /-- Every step of the chain is quasi-compact. -/
 theorem quasiCompact_chainOpen_homOfLE (j : ℕ) :
-    QuasiCompact (X.homOfLE (chainOpen_le_succ x hclosed j)) :=
+    AlgebraicGeometry.QuasiCompact (X.homOfLE (chainOpen_le_succ x hclosed j)) :=
   have := quasiCompact_chainOpen_ι x hclosed j
   quasiCompact_homOfLE _
 
@@ -508,22 +510,22 @@ end Retrocompact
 
 section Connected
 
-variable {X : Scheme.{u}} {n : ℕ} (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))
+variable {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))
   [ConnectedSpace (chainOpen x hclosed 0).toScheme] [ConnectedSpace X]
 
 /-- **The bottom stage of the chain is dense in `X`.** -/
 theorem dense_coe_chainOpen_zero : Dense ((chainOpen x hclosed 0 : X.Opens) : Set X) := by
-  have hdom : IsDominant (chainOpen x hclosed 0).ι := by
+  have hdom : AlgebraicGeometry.IsDominant (chainOpen x hclosed 0).ι := by
     refine isDominant_of_finite_isClosed_compl _ ?_ ?_
-    · rw [Scheme.Opens.range_ι, coe_chainOpen_zero, compl_compl]
+    · rw [AlgebraicGeometry.Scheme.Opens.range_ι, coe_chainOpen_zero, compl_compl]
       exact Set.finite_range x
     · intro y hy
-      rw [Scheme.Opens.range_ι, coe_chainOpen_zero] at hy
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, coe_chainOpen_zero] at hy
       obtain ⟨i, rfl⟩ := not_not.mp hy
       exact hclosed i
   have h : Dense (Set.range (chainOpen x hclosed 0).ι.base) :=
     (chainOpen x hclosed 0).ι.denseRange
-  rwa [Scheme.Opens.range_ι] at h
+  rwa [AlgebraicGeometry.Scheme.Opens.range_ι] at h
 
 /-- **Every stage of the chain is a connected subset of `X`.** -/
 theorem isConnected_coe_chainOpen (j : ℕ) :
@@ -543,9 +545,9 @@ end Connected
 
 section Surjective
 
-variable {X : Scheme.{u}} {n : ℕ} (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))
+variable {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ} (x : Fin n → X) (hclosed : ∀ i, IsClosed ({x i} : Set X))
   [ConnectedSpace (chainOpen x hclosed 0).toScheme] [ConnectedSpace X]
-  [QuasiCompact (chainOpen x hclosed 0).ι]
+  [AlgebraicGeometry.QuasiCompact (chainOpen x hclosed 0).ι]
 
 /-- **Every step of the chain is surjective on étale fundamental groups**, provided the
 punctured spectra of the strict henselizations of the local rings, at the points the step adds
@@ -564,7 +566,7 @@ theorem surjective_etaleFundamentalGroupMap_chainOpen_homOfLE (j : ℕ)
   have : ConnectedSpace (chainOpen x hclosed j).toScheme := connectedSpace_chainOpen x hclosed j
   have : ConnectedSpace (chainOpen x hclosed (j + 1)).toScheme :=
     connectedSpace_chainOpen x hclosed (j + 1)
-  have : QuasiCompact (X.homOfLE (chainOpen_le_succ x hclosed j)) :=
+  have : AlgebraicGeometry.QuasiCompact (X.homOfLE (chainOpen_le_succ x hclosed j)) :=
     quasiCompact_chainOpen_homOfLE x hclosed j
   exact surjective_etaleFundamentalGroupMap_of_finite_isClosed_compl _
     (finite_compl_range_chainOpen_homOfLE x hclosed j)
@@ -575,3 +577,4 @@ end Surjective
 end AlgebraicGeometry
 
 end
+end Stacks

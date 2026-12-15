@@ -166,10 +166,10 @@ instance preservesFiniteColimits_quasicoherentPushforward [IsAffineHom f] :
   let _ : F.Additive := (inferInstance : (Scheme.Modules.pushforward f).Additive)
   let _ : F.PreservesZeroMorphisms := Functor.preservesZeroMorphisms_of_additive F
   have hacyclic : ∀ M : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory,
-      F.rightAcyclic ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.obj M) := by
+      (CategoryTheory.Functor.rightAcyclic F ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.obj M)) := by
     intro M
     have := M.property
-    exact ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M.obj).2
+    exact ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F M.obj).2
       inferInstance).2 fun i hi ↦
         Stacks.Cohomology.Affine.isZero_rightDerived_pushforward_of_isAffineHom f M.obj i hi
   have hShort : ∀ S : ShortComplex
@@ -178,7 +178,7 @@ instance preservesFiniteColimits_quasicoherentPushforward [IsAffineHom f] :
     intro S hS
     have hmapped : ((S.map (quasicoherentPushforward f)).map
         (SheafOfModules.isQuasicoherent Y.ringCatSheaf).ι).ShortExact :=
-      ((Functor.rightAcyclic_and_shortExact_map_of_shortExact F
+      ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact F
         (S.map (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι)
         (hS.map_of_exact _)).1 (hacyclic S.X₁) (hacyclic S.X₃)).2
     exact CategoryTheory.ShortExact.reflects_shortExact_of_faithful

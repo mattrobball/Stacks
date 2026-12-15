@@ -43,13 +43,15 @@ same declaration.
 * [The Stacks Project, Lemma 17.9.5 (01C4)](https://stacks.math.columbia.edu/tag/01C4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -62,8 +64,8 @@ compatible pair of affine opens, where it is finiteness of type of the restricti
 source open; finiteness of type is inherited by restriction and is local on `X`, which gives the
 two implications. -/
 @[stacks 09UM "degree_zero"]
-public theorem isModulePseudoCoherentFrom_zero_iff_isFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F : X.Modules) :
+public theorem isModulePseudoCoherentFrom_zero_iff_isFiniteType {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F : X.Modules) :
     IsModulePseudoCoherentFrom f F 0 ↔ F.IsFiniteType := by
   refine ⟨fun hF => ?_, fun hF => ?_⟩
   · refine Scheme.Modules.isFiniteType_of_isFiniteType_restrict F
@@ -71,9 +73,9 @@ public theorem isModulePseudoCoherentFrom_zero_iff_isFiniteType {X S : Scheme.{u
       (fun p => (p.val.1 : X.Opens)) ?_ ?_
     · refine top_unique fun x _ => ?_
       obtain ⟨V, hV, hfxV, -⟩ :=
-        exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f.base x) (by simp)
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := f.base x) (by simp)
       obtain ⟨U, hU, hxU, hUV⟩ :=
-        exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
+        AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ V) (x := x) hfxV
       exact Opens.mem_iSup.mpr ⟨⟨(⟨U, hU⟩, ⟨V, hV⟩), hUV⟩, hxU⟩
     · intro p
       obtain ⟨n, i, hi, -, hpc⟩ :=
@@ -90,3 +92,4 @@ public theorem isModulePseudoCoherentFrom_zero_iff_isFiniteType {X S : Scheme.{u
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

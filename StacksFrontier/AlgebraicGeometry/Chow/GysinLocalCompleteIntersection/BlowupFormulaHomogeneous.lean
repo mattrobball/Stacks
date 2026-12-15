@@ -60,11 +60,11 @@ the Gysin map `b^!` of the blowing up is `c_s(𝓕^∨) ∘ π^*`. -/
 theorem bivariantRestriction_lciGysinClass_blowUpToBase (hi : IsRegularImmersion i)
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
     [IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker)]
-    [IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
+    [IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
     (hG : GysinMapExists (Stacks.Blowup.blowUpToBase i.ker)) (s : ℕ)
     (hF : haveI := isFiniteLocallyFree_blowupExcessConormal i hi hG
           haveI := isFiniteLocallyFree_dualSheaf (blowupExcessConormal i) this
-          ∀ a, Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
+          ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
     (hπ : haveI := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
       AlgebraicGeometry.RelativeDimension
         (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) s) :
@@ -195,11 +195,11 @@ of the Gysin map `b^!` of the blowing up, capped at the test scheme `i : Z ⟶ X
 theorem cap_lciGysinClass_blowUpToBase_fundamentalChowClass (hi : IsRegularImmersion i)
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
     [IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker)]
-    [IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
+    [IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
     (hG : GysinMapExists (Stacks.Blowup.blowUpToBase i.ker)) (s : ℕ)
     (hF : haveI := isFiniteLocallyFree_blowupExcessConormal i hi hG
           haveI := isFiniteLocallyFree_dualSheaf (blowupExcessConormal i) this
-          ∀ a, Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
+          ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
     (hπ : haveI := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
       AlgebraicGeometry.RelativeDimension
         (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) s)
@@ -231,11 +231,11 @@ blowing up, capped on `X'` with the class of the centre pushed into `X`, is the 
 theorem capTarget_lciGysinClass_blowUpToBase_pushforward (hi : IsRegularImmersion i)
     (sX : X ⟶ C.S) [LocallyOfFiniteType sX] [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
     [IsLocallyNoetherian (Stacks.Blowup.blowUp i.ker)]
-    [IsLocallyNoetherian (pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
+    [IsLocallyNoetherian (Limits.pullback (Stacks.Blowup.blowUpToBase i.ker) i)]
     (hG : GysinMapExists (Stacks.Blowup.blowUpToBase i.ker)) (s : ℕ)
     (hF : haveI := isFiniteLocallyFree_blowupExcessConormal i hi hG
           haveI := isFiniteLocallyFree_dualSheaf (blowupExcessConormal i) this
-          ∀ a, Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
+          ∀ a, AlgebraicGeometry.Scheme.Modules.rankOnConnectedComponent (dualSheaf (blowupExcessConormal i)) a = s)
     (hπ : haveI := Stacks.Blowup.smooth_pullbackSnd_blowUpToBase i hi
       AlgebraicGeometry.RelativeDimension
         (pullback.snd (Stacks.Blowup.blowUpToBase i.ker) i) s)

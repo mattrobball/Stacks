@@ -32,14 +32,14 @@ namespace AlgebraicGeometry.RingedToposSiteHom
 
 universe w
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : Stacks.AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  (φ ψ : RingedToposSiteHom X Y) (e : ψ.u ≅ φ.u)
+  (φ ψ : Stacks.AlgebraicGeometry.RingedToposSiteHom X Y) (e : ψ.u ≅ φ.u)
 
 /-- The condition that `e : ψ.u ≅ φ.u` carries the structure map of `φ` to that of `ψ`:
 `φ^♯ : 𝒪_Y ⟶ φ_*𝒪_X` followed by the map `φ_*𝒪_X ⟶ ψ_*𝒪_X` induced by `e` is `ψ^♯`. -/
-def FSharpCompatible : Prop :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible : Prop :=
   φ.fSharp ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom CommRingCat.{w} Y.J X.J).app X.O =
     ψ.fSharp
 
@@ -49,25 +49,25 @@ omit [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- The compatibility of the structure maps, read on sheaves of not necessarily commutative
 rings. -/
-theorem fSharpRing_comp_of_fSharpCompatible (he : FSharpCompatible φ ψ e) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.fSharpRing_comp_of_fSharpCompatible (he : Stacks.AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible φ ψ e) :
     φ.fSharpRing ≫ (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{w} Y.J X.J).app
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O) = ψ.fSharpRing := by
   ext U : 3
   exact congrArg (forget₂ CommRingCat.{w} RingCat.{w}).map
     (congrArg (fun t => t.hom.app U) he)
 
-variable (he : FSharpCompatible φ ψ e)
+variable (he : Stacks.AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible φ ψ e)
 
 /-- **The pushforwards along isomorphic morphisms of ringed topoi are isomorphic**: `φ_* ≅ ψ_*` on
 sheaves of modules, induced by `e` on sections. -/
-def pushforwardToposIsoOfIso : φ.pushforwardTopos ≅ ψ.pushforwardTopos :=
-  SheafOfModules.pushforwardCongr₂ _ e (fSharpRing_comp_of_fSharpCompatible he)
+def _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso : φ.pushforwardTopos ≅ ψ.pushforwardTopos :=
+  SheafOfModules.pushforwardCongr₂ _ e (Stacks.AlgebraicGeometry.RingedToposSiteHom.fSharpRing_comp_of_fSharpCompatible he)
 
 /-- **The pullbacks along isomorphic morphisms of ringed topoi are isomorphic**: `φ^* ≅ ψ^*` on
 sheaves of modules, the left adjoints of two isomorphic pushforwards. -/
-def pullbackToposIsoOfIso : φ.pullbackTopos ≅ ψ.pullbackTopos :=
+def _root_.Stacks.AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso : φ.pullbackTopos ≅ ψ.pullbackTopos :=
   ((φ.pullbackPushforwardAdjunctionTopos).ofNatIsoRight
-    (pushforwardToposIsoOfIso he)).leftAdjointUniq ψ.pullbackPushforwardAdjunctionTopos
+    (Stacks.AlgebraicGeometry.RingedToposSiteHom.pushforwardToposIsoOfIso he)).leftAdjointUniq ψ.pullbackPushforwardAdjunctionTopos
 
 end AlgebraicGeometry.RingedToposSiteHom
 
@@ -77,19 +77,19 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{w, w, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [HasSheafify Y.J AddCommGrpCat.{w}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
-  {φ ψ : RingedToposSiteHom X Y} {e : ψ.u ≅ φ.u}
-  (he : RingedToposSiteHom.FSharpCompatible φ ψ e)
+  {φ ψ : AlgebraicGeometry.RingedToposSiteHom X Y} {e : ψ.u ≅ φ.u}
+  (he : AlgebraicGeometry.RingedToposSiteHom.FSharpCompatible φ ψ e)
 
 /-- Degreewise pullback followed by localization, along isomorphic morphisms of ringed topoi. -/
 def pullbackOnHomotopyIsoOfIso : pullbackOnHomotopy φ ≅ pullbackOnHomotopy ψ :=
   Functor.isoWhiskerRight
-    { hom := NatTrans.mapHomotopyCategory (RingedToposSiteHom.pullbackToposIsoOfIso he).hom _
-      inv := NatTrans.mapHomotopyCategory (RingedToposSiteHom.pullbackToposIsoOfIso he).inv _
+    { hom := NatTrans.mapHomotopyCategory (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso he).hom _
+      inv := NatTrans.mapHomotopyCategory (AlgebraicGeometry.RingedToposSiteHom.pullbackToposIsoOfIso he).inv _
       hom_inv_id := by simp [← NatTrans.mapHomotopyCategory_comp]
       inv_hom_id := by simp [← NatTrans.mapHomotopyCategory_comp] }
     DerivedCategory.Qh

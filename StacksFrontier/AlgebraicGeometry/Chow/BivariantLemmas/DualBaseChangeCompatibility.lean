@@ -54,7 +54,7 @@ proofs given by `exact`, which tolerates them, rather than inside a `rw`, which 
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ReflexiveModules
 open Stacks.SheafOfModules.TensorStalkRingedSpace (tensorSheafMap_app_toTensorSheafSection)
 open Stacks.PullbackUnitGenerators
@@ -212,7 +212,7 @@ theorem pullbackEvaluation_comp (t : W ⟶ Y) (g : Y ⟶ X) (N : X.Modules) :
     (comp_val_app _ _ _ _).trans
       ((congrArg (fun z => ((Scheme.Modules.pullback t).map
             (pullbackDualMap g N)).val.app (op ((t ≫ g) ⁻¹ᵁ U)) z)
-          (Scheme.Modules.pullbackComp_inv_unit t g (dualSheaf N) U s)).trans
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit t g (dualSheaf N) U s)).trans
         (pullback_map_unit_app t (pullbackDualMap g N) (g ⁻¹ᵁ U) _))
   have hB : ((Scheme.Modules.pullbackComp t g).inv.app N).val.app (op ((t ≫ g) ⁻¹ᵁ U))
         (((modulePullbackPushforwardAdjunction (t ≫ g).toLRSHom.toShHom).unit.app
@@ -221,7 +221,7 @@ theorem pullbackEvaluation_comp (t : W ⟶ Y) (g : Y ⟶ X) (N : X.Modules) :
           ((modulePullback g.toLRSHom.toShHom).obj N)).val.app (op (g ⁻¹ᵁ U))
         (((modulePullbackPushforwardAdjunction g.toLRSHom.toShHom).unit.app N).val.app
           (op U) m) :=
-    Scheme.Modules.pullbackComp_inv_unit t g N U m
+    AlgebraicGeometry.Scheme.Modules.pullbackComp_inv_unit t g N U m
   have hinner : (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((W.toRingedSpace)).presheaf, ((W.toRingedSpace)).IsSheaf⟩)).map
         ((((Scheme.Modules.pullbackComp t g).inv.app (dualSheaf N) ≫

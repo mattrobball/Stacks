@@ -56,14 +56,16 @@ consumed by `AlgebraicGeometry.Space.PrincipalHomogeneousSpaces.isStackInGroupoi
 * [Stacks Project, Tag 04UP](https://stacks.math.columbia.edu/tag/04UP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped MonoidalCategory MonObj
 
 universe w u u₁ v₁ u₂ w₁
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 variable {C : Type u₁} [Category.{v₁} C]
 
@@ -250,10 +252,11 @@ theorem IsJointlyLocallySurjective.pullback_map {J : GrothendieckTopology C}
 end CategoryTheory.Presheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Presheaf
+open CategoryTheory.Presheaf _root_.CategoryTheory.Presheaf
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
   {G : GroupAlgebraicSpace 𝒞 S hS B hB} {P : CoveringPredicate 𝒞 S hS}
 
@@ -307,7 +310,7 @@ theorem comp_normalizedSection {T T' : TorsorsFor hB G P}
 /-- The total space of a restriction of a torsor along a morphism of the site is the base change
 of the total space. -/
 theorem Restriction.isPullback {U V : BigFppfOver 𝒞 S hS} (T : TorsorsFor hB G P)
-    (hT : T.base = U) (f : V ⟶ U) (r : Functor.Restriction (projection hB G P) f T hT) :
+    (hT : T.base = U) (f : V ⟶ U) (r : CategoryTheory.Functor.Restriction (projection hB G P) f T hT) :
     IsPullback (Hom.map r.hom) (normalizedProjection r.pt r.hpt)
       (normalizedProjection T hT) (yoneda.map f) :=
   isPullback_normalizedProjection r.hpt hT r.hom f (base_eq_of_isHomLift r.hom _ r.isHomLift)
@@ -316,13 +319,13 @@ theorem Restriction.isPullback {U V : BigFppfOver 𝒞 S hS} (T : TorsorsFor hB 
 site relating them. -/
 theorem Restriction.compTo_base {U V W : BigFppfOver 𝒞 S hS} (T : TorsorsFor hB G P)
     (hT : T.base = U) (f : V ⟶ U) (k : W ⟶ V) {l : W ⟶ U} (hl : l = k ≫ f)
-    (r : Functor.Restriction (projection hB G P) f T hT)
-    (s : Functor.Restriction (projection hB G P) l T hT) :
-    Hom.base (Functor.Restriction.compTo (projection hB G P) k f hl r s) =
+    (r : CategoryTheory.Functor.Restriction (projection hB G P) f T hT)
+    (s : CategoryTheory.Functor.Restriction (projection hB G P) l T hT) :
+    Hom.base (CategoryTheory.Functor.Restriction.compTo (projection hB G P) k f hl r s) =
       eqToHom s.hpt ≫ k ≫ eqToHom r.hpt.symm := by
   have hlift : (projection hB G P).IsHomLift (eqToHom s.hpt ≫ k ≫ eqToHom r.hpt.symm)
-      (Functor.Restriction.compTo (projection hB G P) k f hl r s) := by
-    unfold Functor.Restriction.compTo
+      (CategoryTheory.Functor.Restriction.compTo (projection hB G P) k f hl r s) := by
+    unfold CategoryTheory.Functor.Restriction.compTo
     infer_instance
   exact base_eq_of_isHomLift _ _ hlift
 
@@ -331,23 +334,23 @@ restrictions over the two members exhibit it as their fibre product. -/
 theorem Restriction.overlap_isPullback {U V₁ V₂ W : BigFppfOver 𝒞 S hS}
     (T : TorsorsFor hB G P) (hT : T.base = U) (f₁ : V₁ ⟶ U) (f₂ : V₂ ⟶ U)
     (p₁ : W ⟶ V₁) (p₂ : W ⟶ V₂) (hp : IsPullback p₁ p₂ f₁ f₂)
-    (r₁ : Functor.Restriction (projection hB G P) f₁ T hT)
-    (r₂ : Functor.Restriction (projection hB G P) f₂ T hT)
-    (s : Functor.Restriction (projection hB G P) (p₁ ≫ f₁) T hT) :
+    (r₁ : CategoryTheory.Functor.Restriction (projection hB G P) f₁ T hT)
+    (r₂ : CategoryTheory.Functor.Restriction (projection hB G P) f₂ T hT)
+    (s : CategoryTheory.Functor.Restriction (projection hB G P) (p₁ ≫ f₁) T hT) :
     IsPullback
-      (Hom.map (Functor.Restriction.compTo (projection hB G P) p₁ f₁ rfl r₁ s))
-      (Hom.map (Functor.Restriction.compTo (projection hB G P) p₂ f₂ hp.w r₂ s))
+      (Hom.map (CategoryTheory.Functor.Restriction.compTo (projection hB G P) p₁ f₁ rfl r₁ s))
+      (Hom.map (CategoryTheory.Functor.Restriction.compTo (projection hB G P) p₂ f₂ hp.w r₂ s))
       (Hom.map r₁.hom) (Hom.map r₂.hom) := by
-  let c₁ := Functor.Restriction.compTo (projection hB G P) p₁ f₁ rfl r₁ s
-  let c₂ := Functor.Restriction.compTo (projection hB G P) p₂ f₂ hp.w r₂ s
+  let c₁ := CategoryTheory.Functor.Restriction.compTo (projection hB G P) p₁ f₁ rfl r₁ s
+  let c₂ := CategoryTheory.Functor.Restriction.compTo (projection hB G P) p₂ f₂ hp.w r₂ s
   have hc₁ := isPullback_normalizedProjection s.hpt r₁.hpt c₁ p₁
     (Restriction.compTo_base T hT f₁ p₁ rfl r₁ s)
   have hc₂ := isPullback_normalizedProjection s.hpt r₂.hpt c₂ p₂
     (Restriction.compTo_base T hT f₂ p₂ hp.w r₂ s)
   have e₁ : Hom.map c₁ ≫ Hom.map r₁.hom = Hom.map s.hom :=
-    congrArg Hom.map (Functor.Restriction.compTo_hom (projection hB G P) p₁ f₁ rfl r₁ s)
+    congrArg Hom.map (CategoryTheory.Functor.Restriction.compTo_hom (projection hB G P) p₁ f₁ rfl r₁ s)
   have e₂ : Hom.map c₂ ≫ Hom.map r₂.hom = Hom.map s.hom :=
-    congrArg Hom.map (Functor.Restriction.compTo_hom (projection hB G P) p₂ f₂ hp.w r₂ s)
+    congrArg Hom.map (CategoryTheory.Functor.Restriction.compTo_hom (projection hB G P) p₂ f₂ hp.w r₂ s)
   have outer := hc₁.paste_vert (hp.map yoneda)
   rw [← hc₂.w, ← (Restriction.isPullback T hT f₁ r₁).w] at outer
   exact IsPullback.of_bot outer (e₁.trans e₂.symm) (Restriction.isPullback T hT f₂ r₂)
@@ -358,7 +361,7 @@ theorem Restriction.isJointlyLocallySurjective {U : BigFppfOver 𝒞 S hS}
     (T : TorsorsFor hB G P) (hT : T.base = U)
     {I : Type w} (V : I → BigFppfOver 𝒞 S hS) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ BigFppfOver.topology 𝒞 S hS U)
-    (r : ∀ i, Functor.Restriction (projection hB G P) (f i) T hT) :
+    (r : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) T hT) :
     IsJointlyLocallySurjective (BigFppfOver.topology 𝒞 S hS) (fun i => Hom.map (r i).hom) :=
   isJointlyLocallySurjective_of_isPullback _ (normalizedProjection T hT) f hf
     (fun i => Hom.map (r i).hom) (fun i => normalizedProjection (r i).pt (r i).hpt)
@@ -380,7 +383,7 @@ theorem Restriction.isJointlyLocallySurjective_action {U : BigFppfOver 𝒞 S hS
     (T : TorsorsFor hB G P) (hT : T.base = U)
     {I : Type w} (V : I → BigFppfOver 𝒞 S hS) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ BigFppfOver.topology 𝒞 S hS U)
-    (r : ∀ i, Functor.Restriction (projection hB G P) (f i) T hT) :
+    (r : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) T hT) :
     IsJointlyLocallySurjective (BigFppfOver.topology 𝒞 S hS)
       (fun i => actionBaseChange (Hom.base (r i).hom) (Hom.comp_sec (r i).hom)
         (Hom.map (r i).hom) (Hom.isPullback (r i).hom).w.symm) :=
@@ -406,7 +409,7 @@ theorem actionBaseChange_congr {T T' : TorsorsFor hB G P}
 /-- A morphism of torsors lying over an identity of the base has an isomorphism of total spaces. -/
 private theorem isIso_map_of_fibreHom {x y : TorsorsFor hB G P} {V : BigFppfOver 𝒞 S hS}
     (hx : x.base = V) (hy : y.base = V) (φ : x ⟶ y)
-    (hφ : Functor.FibreHom (projection hB G P) x y hx hy φ) : IsIso (Hom.map φ) := by
+    (hφ : CategoryTheory.Functor.FibreHom (projection hB G P) x y hx hy φ) : IsIso (Hom.map φ) := by
   have hb : Hom.base φ = eqToHom hx ≫ eqToHom hy.symm := base_eq_of_isHomLift φ _ hφ
   have : IsIso (Hom.base φ) := by
     rw [hb, eqToHom_trans]
@@ -422,19 +425,19 @@ theorem Restriction.exists_glued_iso {U : BigFppfOver 𝒞 S hS} (x y : TorsorsF
     (Vij : I → I → BigFppfOver 𝒞 S hS)
     (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
     (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
-    (xr : ∀ i, Functor.Restriction (projection hB G P) (f i) x hx)
-    (yr : ∀ i, Functor.Restriction (projection hB G P) (f i) y hy)
-    (xrij : ∀ i j, Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) x hx)
-    (yrij : ∀ i j, Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) y hy)
+    (xr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) x hx)
+    (yr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) y hy)
+    (xrij : ∀ i j, CategoryTheory.Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) x hx)
+    (yrij : ∀ i j, CategoryTheory.Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) y hy)
     (φ : ∀ i, (xr i).pt ⟶ (yr i).pt)
-    (hφ : ∀ i, Functor.FibreHom (projection hB G P) (xr i).pt (yr i).pt
+    (hφ : ∀ i, CategoryTheory.Functor.FibreHom (projection hB G P) (xr i).pt (yr i).pt
       (xr i).hpt (yr i).hpt (φ i))
     (hc : ∀ i j, ∃ (θ : (xrij i j).pt ⟶ (yrij i j).pt),
-      Functor.FibreHom (projection hB G P) (xrij i j).pt (yrij i j).pt
+      CategoryTheory.Functor.FibreHom (projection hB G P) (xrij i j).pt (yrij i j).pt
         (xrij i j).hpt (yrij i j).hpt θ ∧
-      Functor.IsRestrictionOf (projection hB G P) (pr₁ i j) rfl rfl
+      CategoryTheory.Functor.IsRestrictionOf (projection hB G P) (pr₁ i j) rfl rfl
         (xr i) (yr i) (xrij i j) (yrij i j) (φ i) θ ∧
-      Functor.IsRestrictionOf (projection hB G P) (pr₂ i j) (hVij i j).w (hVij i j).w
+      CategoryTheory.Functor.IsRestrictionOf (projection hB G P) (pr₂ i j) (hVij i j).w (hVij i j).w
         (xr j) (yr j) (xrij i j) (yrij i j) (φ j) θ) :
     ∃ e : x.total.left ≅ y.total.left,
       ∀ i, Hom.map (xr i).hom ≫ e.hom = Hom.map (φ i) ≫ Hom.map (yr i).hom := by
@@ -454,9 +457,9 @@ theorem Restriction.exists_glued_iso {U : BigFppfOver 𝒞 S hS} (x y : TorsorsF
     have py := Restriction.overlap_isPullback y hy (f i) (f j) (pr₁ i j) (pr₂ i j)
       (hVij i j) (yr i) (yr j) (yrij i j)
     have py' : IsPullback
-        (Hom.map (Functor.Restriction.compTo (projection hB G P) (pr₁ i j) (f i) rfl
+        (Hom.map (CategoryTheory.Functor.Restriction.compTo (projection hB G P) (pr₁ i j) (f i) rfl
           (xr i) (xrij i j)))
-        (Hom.map (Functor.Restriction.compTo (projection hB G P) (pr₂ i j) (f j) (hVij i j).w
+        (Hom.map (CategoryTheory.Functor.Restriction.compTo (projection hB G P) (pr₂ i j) (f j) (hVij i j).w
           (xr j) (xrij i j)))
         (Hom.map (φ i) ≫ Hom.map (yr i).hom) (Hom.map (φ j) ≫ Hom.map (yr j).hom) :=
       py.of_iso' (asIso (Hom.map θ)) (asIso (Hom.map (φ i))) (asIso (Hom.map (φ j)))
@@ -480,10 +483,10 @@ theorem Restriction.exists_glued_hom {U : BigFppfOver 𝒞 S hS} (x y : TorsorsF
     (hxy : x.base = y.base)
     {I : Type w} (V : I → BigFppfOver 𝒞 S hS) (f : ∀ i, V i ⟶ U)
     (hf : Sieve.ofArrows V f ∈ BigFppfOver.topology 𝒞 S hS U)
-    (xr : ∀ i, Functor.Restriction (projection hB G P) (f i) x hx)
-    (yr : ∀ i, Functor.Restriction (projection hB G P) (f i) y hy)
+    (xr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) x hx)
+    (yr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) y hy)
     (φ : ∀ i, (xr i).pt ⟶ (yr i).pt)
-    (hφ : ∀ i, Functor.FibreHom (projection hB G P) (xr i).pt (yr i).pt
+    (hφ : ∀ i, CategoryTheory.Functor.FibreHom (projection hB G P) (xr i).pt (yr i).pt
       (xr i).hpt (yr i).hpt (φ i))
     (e : x.total.left ≅ y.total.left)
     (he : ∀ i, Hom.map (xr i).hom ≫ e.hom = Hom.map (φ i) ≫ Hom.map (yr i).hom) :
@@ -586,11 +589,11 @@ theorem projection_isomIsSheaf :
       ∀ (Vij : I → I → BigFppfOver 𝒞 S hS)
         (pr₁ : ∀ i j, Vij i j ⟶ V i) (pr₂ : ∀ i j, Vij i j ⟶ V j)
         (hVij : ∀ i j, IsPullback (pr₁ i j) (pr₂ i j) (f i) (f j))
-        (xr : ∀ i, Functor.Restriction (projection hB G P) (f i) x hx)
-        (yr : ∀ i, Functor.Restriction (projection hB G P) (f i) y hy)
-        (xrij : ∀ i j, Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) x hx)
-        (yrij : ∀ i j, Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) y hy),
-        Functor.IsomIsSheafFor (projection hB G P) x y hx hy V f Vij pr₁ pr₂ hVij xr yr
+        (xr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) x hx)
+        (yr : ∀ i, CategoryTheory.Functor.Restriction (projection hB G P) (f i) y hy)
+        (xrij : ∀ i j, CategoryTheory.Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) x hx)
+        (yrij : ∀ i j, CategoryTheory.Functor.Restriction (projection hB G P) (pr₁ i j ≫ f i) y hy),
+        CategoryTheory.Functor.IsomIsSheafFor (projection hB G P) x y hx hy V f Vij pr₁ pr₂ hVij xr yr
           xrij yrij := by
   intro U x y hx hy I V f hf Vij pr₁ pr₂ hVij xr yr xrij yrij φ hφ _ hc
   obtain ⟨e, he⟩ :=
@@ -598,7 +601,7 @@ theorem projection_isomIsSheaf :
   have hxy : x.base = y.base := hx.trans hy.symm
   obtain ⟨g, hgf, -, hg⟩ :=
     Restriction.exists_glued_hom x y hx hy hxy V f hf xr yr φ hφ e he
-  have hgLift : Functor.FibreHom (projection hB G P) x y hx hy g := by
+  have hgLift : CategoryTheory.Functor.FibreHom (projection hB G P) x y hx hy g := by
     change (projection hB G P).IsHomLift (eqToHom hx ≫ eqToHom hy.symm) g
     have hmap : eqToHom hx ≫ eqToHom hy.symm = (projection hB G P).map g := by
       rw [eqToHom_trans]
@@ -620,3 +623,4 @@ end TorsorsFor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

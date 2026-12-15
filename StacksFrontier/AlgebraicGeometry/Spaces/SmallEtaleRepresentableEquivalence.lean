@@ -54,9 +54,10 @@ covering family of schemes.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v v' u u'
 
@@ -158,17 +159,18 @@ theorem inducedTopology_symm_of_equivalence {C : Type u} [Category.{v} C] {D : T
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w
 
-variable (B : BigFppfSite.{w}) (S : Scheme.{w}) (hS : B.Contains S)
+variable (B : BigFppfSite.{w}) (S : AlgebraicGeometry.Scheme.{w}) (hS : B.Contains S)
 
 /-- The small étale site of the presheaf represented by an object `U` of the big fppf site
 over `S` is the small étale site of the scheme underlying `U`, in the big étale site carried
 by the same category of schemes. -/
 noncomputable def representedSmallEtaleEquivalence (U : BigFppfOver B S hS) :
     SmallEtale B S hS (yoneda.obj U) ≌
-      _root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property := by
   letI := B.hasPullbacks_schemes
   letI : PreservesLimitsOfShape WalkingCospan (BigFppfOver.forget B S hS) := inferInstance
@@ -177,21 +179,21 @@ noncomputable def representedSmallEtaleEquivalence (U : BigFppfOver B S hS) :
     comp_preservesLimitsOfShape _ _
   let E := associatedBigEtaleSite B
   let T := (BigFppfOver.toScheme B S hS).obj U
-  let e₀ := yonedaCostructuredArrowOverEquiv U
+  let e₀ := CategoryTheory.yonedaCostructuredArrowOverEquiv U
   let e := e₀.trans (Over.iteratedSliceEquiv U)
   let P : ObjectProperty (CostructuredArrow yoneda (yoneda.obj U)) :=
     IsEtaleChart B S hS (yoneda.obj U)
   let Q : ObjectProperty (Over U.left) := BigEtaleOver.IsEtaleOver E T U.left.property
-  letI : (MorphismProperty.inverseImage (@Etale.{w} : MorphismProperty Scheme.{w})
+  letI : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{w} : MorphismProperty AlgebraicGeometry.Scheme.{w})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
     { of_isPullback := fun h hg => by
-        change Etale ((BigFppfOver.toScheme B S hS).map _) at hg ⊢
+        change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map _) at hg ⊢
         exact MorphismProperty.of_isPullback (h.map (BigFppfOver.toScheme B S hS)) hg }
   have hprop : Q.inverseImage e.functor = P := by
     funext V
     apply propext
-    change Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V.hom)) ↔
-      (MorphismProperty.inverseImage (@Etale.{w} : MorphismProperty Scheme.{w})
+    change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V.hom)) ↔
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{w} : MorphismProperty AlgebraicGeometry.Scheme.{w})
         (BigFppfOver.toScheme B S hS)).relative yoneda V.hom
     let f := yonedaEquiv V.hom
     have hmap : yoneda.map f = V.hom := by
@@ -208,36 +210,36 @@ noncomputable def representedSmallEtaleEquivalence (U : BigFppfOver B S hS) :
     constructor
     intro V W i hV
     dsimp [Q] at hV ⊢
-    change Etale (B.inclusion.map W.hom)
+    change AlgebraicGeometry.Etale (B.inclusion.map W.hom)
     have hi : IsIso (B.inclusion.map i.hom.left) := by
       let : IsIso i.hom.left := by
         change IsIso ((Over.forget U.left).map i.hom)
         infer_instance
       infer_instance
-    have hcompEtale : Etale (B.inclusion.map i.hom.left ≫ B.inclusion.map W.hom) := by
+    have hcompEtale : AlgebraicGeometry.Etale (B.inclusion.map i.hom.left ≫ B.inclusion.map W.hom) := by
       rw [← Functor.map_comp, Over.w i.hom]
       exact hV
     exact MorphismProperty.cancel_left_of_respectsIso
-      (P := @Etale.{w}) (B.inclusion.map i.hom.left) _ |>.mp hcompEtale
+      (P := @AlgebraicGeometry.Etale.{w}) (B.inclusion.map i.hom.left) _ |>.mp hcompEtale
   exact e.congrFullSubcategory hprop
 
 /-- A covering family of the small étale site of `yoneda.obj U` is carried by the equivalence
 to a covering family of the small étale site of the scheme underlying `U`, and conversely. -/
 private theorem representedSmallEtale_mapCovering (U : BigFppfOver B S hS)
     (E : Covering (SmallEtale B S hS (yoneda.obj U))) :
-    _root_.AlgebraicGeometry.SmallEtale.IsCovering (associatedBigEtaleSite B)
+    AlgebraicGeometry.SmallEtale.IsCovering (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property
         ⟨(representedSmallEtaleEquivalence B S hS U).functor.obj E.1,
           E.2.map (representedSmallEtaleEquivalence B S hS U).functor⟩ ↔
       SmallEtale.IsCovering B S hS (yoneda.obj U) E := by
-  let E' : Covering (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+  let E' : Covering (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :=
     ⟨(representedSmallEtaleEquivalence B S hS U).functor.obj E.1,
       E.2.map (representedSmallEtaleEquivalence B S hS U).functor⟩
   let Fsrc : Covering B.Schemes :=
     ⟨(SmallEtale.toSchemes B S hS (yoneda.obj U)).obj E.1,
       E.2.map (SmallEtale.toSchemes B S hS (yoneda.obj U))⟩
-  let inc := _root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
+  let inc := AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
   let forget := BigEtaleOver.forget (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
@@ -245,7 +247,7 @@ private theorem representedSmallEtale_mapCovering (U : BigFppfOver B S hS)
   let Ftgt : Covering B.Schemes := ⟨(inc.obj E'.1).left, Etgt⟩
   have hfamily : Ftgt = Fsrc := by
     dsimp [Ftgt, Etgt, Fsrc, E', inc, forget, representedSmallEtaleEquivalence,
-      yonedaCostructuredArrowOverEquiv]
+      CategoryTheory.yonedaCostructuredArrowOverEquiv]
     rfl
   change CovBounded (IsEtaleCovering (κ := B.cutoff)) B.coveringBound Ftgt ↔
     B.etaleCovering Fsrc
@@ -254,20 +256,20 @@ private theorem representedSmallEtale_mapCovering (U : BigFppfOver B S hS)
 
 /-- The inverse of the equivalence likewise matches covering families. -/
 private theorem representedSmallEtale_mapCovering_symm (U : BigFppfOver B S hS)
-    (E : Covering (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+    (E : Covering (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)) :
     SmallEtale.IsCovering B S hS (yoneda.obj U)
         ⟨(representedSmallEtaleEquivalence B S hS U).inverse.obj E.1,
           E.2.map (representedSmallEtaleEquivalence B S hS U).inverse⟩ ↔
-      _root_.AlgebraicGeometry.SmallEtale.IsCovering (associatedBigEtaleSite B)
+      AlgebraicGeometry.SmallEtale.IsCovering (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property E := by
   let e := representedSmallEtaleEquivalence B S hS U
   let E' : Covering (SmallEtale B S hS (yoneda.obj U)) :=
     ⟨e.inverse.obj E.1, E.2.map e.inverse⟩
-  let E'' : Covering (_root_.AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
+  let E'' : Covering (AlgebraicGeometry.SmallEtale (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property) :=
     ⟨e.functor.obj E'.1, E'.2.map e.functor⟩
-  let toSchemes := _root_.AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
+  let toSchemes := AlgebraicGeometry.SmallEtale.inclusion (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     BigEtaleOver.forget (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property
@@ -276,7 +278,7 @@ private theorem representedSmallEtale_mapCovering_symm (U : BigFppfOver B S hS)
   let Escheme : Covering B.Schemes := ⟨toSchemes.obj E.1, E.2.map toSchemes⟩
   have hfamily : E''scheme = Escheme := by
     dsimp [E''scheme, Escheme, E'', E', e, toSchemes, representedSmallEtaleEquivalence,
-      yonedaCostructuredArrowOverEquiv]
+      CategoryTheory.yonedaCostructuredArrowOverEquiv]
     rfl
   refine (representedSmallEtale_mapCovering B S hS U E').symm.trans ?_
   change CovBounded (IsEtaleCovering (κ := B.cutoff)) B.coveringBound E''scheme ↔
@@ -293,30 +295,30 @@ private theorem associatedBigEtaleSite_contains_chart (U : BigFppfOver B S hS) :
 of the scheme underlying `U` matches their small étale topologies. -/
 theorem representedSmallEtaleEquivalence_topology (U : BigFppfOver B S hS) :
     (representedSmallEtaleEquivalence B S hS U).functor.inducedTopology
-        (_root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+        (AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj U) U.left.property) =
       SmallEtale.topology B S hS (yoneda.obj U) := by
   let e := representedSmallEtaleEquivalence B S hS U
   let J := SmallEtale.topology B S hS (yoneda.obj U)
-  let K := _root_.AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
+  let K := AlgebraicGeometry.SmallEtale.topology (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property
   have hChart := associatedBigEtaleSite_contains_chart B S hS U
   have hforward : CoverPreserving J K e.functor := by
-    refine coverPreserving_toGrothendieck_of_equivalence e _ K ?_
+    refine CategoryTheory.coverPreserving_toGrothendieck_of_equivalence e _ K ?_
     intro V R hP
     rcases (SmallEtale.mem_precoverage_iff B S hS (yoneda.obj U)).mp hP with
       ⟨E, rfl, hcov⟩
     rw [← Sieve.generate_map_eq_functorPushforward]
     apply Precoverage.generate_mem_toGrothendieck
-    apply (_root_.AlgebraicGeometry.SmallEtale.mem_precoverage_iff
+    apply (AlgebraicGeometry.SmallEtale.mem_precoverage_iff
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) hChart).mpr
     refine ⟨E.map e.functor, ?_,
       (representedSmallEtale_mapCovering B S hS U ⟨V, E⟩).mpr hcov⟩
     simp [PreZeroHypercover.presieve₀_map]
   have hback : CoverPreserving K J e.inverse := by
-    refine coverPreserving_toGrothendieck_of_equivalence e.symm _ J ?_
+    refine CategoryTheory.coverPreserving_toGrothendieck_of_equivalence e.symm _ J ?_
     intro V R hP
-    rcases (_root_.AlgebraicGeometry.SmallEtale.mem_precoverage_iff
+    rcases (AlgebraicGeometry.SmallEtale.mem_precoverage_iff
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
       hChart).mp hP with ⟨E, rfl, hcov⟩
     rw [← Sieve.generate_map_eq_functorPushforward]
@@ -337,9 +339,10 @@ theorem representedSmallEtaleEquivalence_topology (U : BigFppfOver B S hS) :
       exact (K.pullback_mem_iff_of_isIso (i := e.symm.unitInv.app V) (S := R)).mp hF
     · exact Functor.le_inducedTopology_iff.2
         (Functor.isContinuous_iff_coverPreserving.2 hback)
-  have htop := inducedTopology_symm_of_equivalence e.symm J K hsym
+  have htop := CategoryTheory.inducedTopology_symm_of_equivalence e.symm J K hsym
   simpa only [Equivalence.symm_functor, Equivalence.symm_inverse] using htop
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -42,13 +42,15 @@ reflexivity. The universe of sections is the one of the site, as in
 * [Stacks Project, Tag 08SS](https://stacks.math.columbia.edu/tag/08SS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {B B' : Sheaf J CommRingCat.{max u v w}}
@@ -109,3 +111,4 @@ lemma targetModulesTransport_functor_obj_toSheaf (e : B ≅ B')
 end CategoryTheory.Sheaf
 
 end
+end Stacks

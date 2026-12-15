@@ -50,9 +50,10 @@ form the statement below needs.
 * [Stacks Project, Tag 0DC9](https://stacks.math.columbia.edu/tag/0DC9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -227,3 +228,4 @@ attribute [instance] LocallyGiven.category
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

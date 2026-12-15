@@ -45,38 +45,40 @@ and the restriction of étale abelian sheaves to the Zariski site is right exact
 * [Stacks Project, Tag 04GG](https://stacks.math.columbia.edu/tag/04GG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An étale morphism has a Zariski-local section at a strictly henselian point.** If
 `f : W ⟶ X` is étale, `w` is a point of `W`, and the local ring of `X` at `f w` is strictly
 henselian, then `f` has a section over some open neighbourhood of `f w`. -/
-public theorem exists_opens_section_of_etale {X W : Scheme.{u}} (f : W ⟶ X) [Etale f] (w : W)
+public theorem exists_opens_section_of_etale {X W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X) [AlgebraicGeometry.Etale f] (w : W)
     (hsh : StrictlyHenselianLocalRing ↥(X.presheaf.stalk (f.base w))) :
     ∃ (V : X.Opens) (_ : f.base w ∈ V) (g : V.toScheme ⟶ W), g ≫ f = V.ι := by
   let alg : W.residueField w ⟶ CommRingCat.of (AlgebraicClosure ↥(W.residueField w)) :=
     CommRingCat.ofHom (algebraMap ↥(W.residueField w) (AlgebraicClosure ↥(W.residueField w)))
-  have hp : Spec.map (X.residue (f.base w) ≫ f.residueFieldMap w ≫ alg) ≫
-      X.fromSpecStalk (f.base w) = Spec.map alg ≫ W.fromSpecResidueField w ≫ f := by
-    rw [Spec.map_comp, Spec.map_comp, Category.assoc, Category.assoc,
-      ← Scheme.fromSpecResidueField, Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
-  have hcl : (Spec.map (X.residue (f.base w) ≫ f.residueFieldMap w ≫ alg))
-      (default : Spec (CommRingCat.of (AlgebraicClosure ↥(W.residueField w)))) =
+  have hp : AlgebraicGeometry.Spec.map (X.residue (f.base w) ≫ f.residueFieldMap w ≫ alg) ≫
+      X.fromSpecStalk (f.base w) = AlgebraicGeometry.Spec.map alg ≫ W.fromSpecResidueField w ≫ f := by
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, Category.assoc,
+      ← AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+  have hcl : (AlgebraicGeometry.Spec.map (X.residue (f.base w) ≫ f.residueFieldMap w ≫ alg))
+      (default : AlgebraicGeometry.Spec (CommRingCat.of (AlgebraicClosure ↥(W.residueField w)))) =
       IsLocalRing.closedPoint ↥(X.presheaf.stalk (f.base w)) := by
-    rw [Spec.map_comp, Scheme.Hom.comp_apply, Spec.map_apply]
+    rw [AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Spec.map_apply]
     exact IsLocalRing.PrimeSpectrum.comap_residue _ _
   obtain ⟨t, ht, -⟩ := @exists_hom_of_strictlyHenselian X
     { residueField := AlgebraicClosure ↥(W.residueField w)
-      hom := Spec.map alg ≫ W.fromSpecResidueField w ≫ f }
+      hom := AlgebraicGeometry.Spec.map alg ≫ W.fromSpecResidueField w ≫ f }
     ↥(X.presheaf.stalk (f.base w)) _ hsh
     (X.fromSpecStalk (f.base w))
-    (Spec.map (X.residue (f.base w) ≫ f.residueFieldMap w ≫ alg)) hp hcl
-    W f _ (Spec.map alg ≫ W.fromSpecResidueField w) (by simp)
+    (AlgebraicGeometry.Spec.map (X.residue (f.base w) ≫ f.residueFieldMap w ≫ alg)) hp hcl
+    W f _ (AlgebraicGeometry.Spec.map alg ≫ W.fromSpecResidueField w) (by simp)
   obtain ⟨V, hxV, g, -, hg⟩ :=
     spread_out_of_locallyOfFinitePresentation' (𝟙 X) f (x := f.base w) t (by simpa using ht)
   exact ⟨V, hxV, g, by simpa using hg⟩
@@ -84,23 +86,23 @@ public theorem exists_opens_section_of_etale {X W : Scheme.{u}} (f : W ⟶ X) [E
 /-- **Étale coverings of a scheme with strictly henselian local rings are Zariski-refinable.**
 The inclusion of the open subschemes of `X` into its small étale site is cocontinuous: an étale
 covering sieve of an open subscheme `V` pulls back to a Zariski covering sieve of `V`. -/
-public theorem isCocontinuous_opensToEtale (X : Scheme.{u})
+public theorem isCocontinuous_opensToEtale (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x)) :
     (opensToEtale X).IsCocontinuous (Opens.grothendieckTopology ↑X)
-      (Scheme.smallEtaleTopology X) where
+      (AlgebraicGeometry.Scheme.smallEtaleTopology X) where
   cover_lift {V T} hT := by
     rw [Opens.mem_grothendieckTopology]
     intro x hxV
     obtain ⟨ι, Z, fam, rfl⟩ := T.exists_eq_ofArrows
-    rw [Scheme.ofArrows_mem_smallEtaleTopology_iff] at hT
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff] at hT
     have hmem : (⟨x, hxV⟩ : V.toScheme) ∈ ⋃ i, Set.range (fam i).left := by rw [hT]; trivial
     obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hmem
     have hTg : (Sieve.ofArrows Z fam).arrows (fam i) := Sieve.ofArrows_mk Z fam i
     have hw : ((Z i).hom : (Z i).left ⟶ X) = (fam i).left ≫ V.ι :=
       (MorphismProperty.Over.w (fam i)).symm
     have hyx : ((Z i).hom : (Z i).left ⟶ X).base y = x := by
-      rw [hw, Scheme.Hom.comp_apply (fam i).left V.ι y, hy]
-      exact Scheme.Opens.ι_apply _ _
+      rw [hw, AlgebraicGeometry.Scheme.Hom.comp_apply (fam i).left V.ι y, hy]
+      exact AlgebraicGeometry.Scheme.Opens.ι_apply _ _
     obtain ⟨V₀, hxV₀, s, hs⟩ :=
       exists_opens_section_of_etale ((Z i).hom : (Z i).left ⟶ X) y (hlocal _)
     rw [hyx] at hxV₀
@@ -120,10 +122,10 @@ public theorem isCocontinuous_opensToEtale (X : Scheme.{u})
 
 /-- **The open subschemes are an almost cocontinuous subsite of the small étale site**, for a
 scheme all of whose local rings are strictly henselian. -/
-public theorem isAlmostCocontinuous_opensToEtale (X : Scheme.{u})
+public theorem isAlmostCocontinuous_opensToEtale (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x)) :
     IsAlmostCocontinuous (opensToEtale X) (Opens.grothendieckTopology ↑X)
-      (Scheme.smallEtaleTopology X) :=
+      (AlgebraicGeometry.Scheme.smallEtaleTopology X) :=
   have := isCocontinuous_opensToEtale X hlocal
   isAlmostCocontinuous_of_isCocontinuous _ _ _
 
@@ -131,21 +133,21 @@ public theorem isAlmostCocontinuous_opensToEtale (X : Scheme.{u})
 `X` is strictly henselian, provided `AddCommGrpCat.{v}`-valued presheaves on the small étale site
 are sheafifiable and their sheafification inverts exactly the locally bijective morphisms. -/
 public theorem zariskiRestrictionFunctor_preservesFiniteColimits_of_strictlyHenselian
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x))
     [HasSheafify (Opens.grothendieckTopology ↑X) AddCommGrpCat.{v}]
-    [HasSheafify (Scheme.smallEtaleTopology X) AddCommGrpCat.{v}]
-    [(Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{v}] :
+    [HasSheafify (AlgebraicGeometry.Scheme.smallEtaleTopology X) AddCommGrpCat.{v}]
+    [(AlgebraicGeometry.Scheme.smallEtaleTopology X).WEqualsLocallyBijective AddCommGrpCat.{v}] :
     PreservesFiniteColimits (zariskiRestrictionFunctor.{u, v} X) := by
-  have h := Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
-    (opensToEtale X) (Opens.grothendieckTopology ↑X) (Scheme.smallEtaleTopology X)
+  have h := CategoryTheory.Functor.preservesFiniteColimits_sheafPushforwardContinuous_of_isAlmostCocontinuous
+    (opensToEtale X) (Opens.grothendieckTopology ↑X) (AlgebraicGeometry.Scheme.smallEtaleTopology X)
     (isAlmostCocontinuous_opensToEtale X hlocal)
   have e : zariskiRestrictionFunctor.{u, v} X ≅
       (opensToEtale X).sheafPushforwardContinuous AddCommGrpCat.{v}
-        (Opens.grothendieckTopology ↑X) (Scheme.smallEtaleTopology X) :=
+        (Opens.grothendieckTopology ↑X) (AlgebraicGeometry.Scheme.smallEtaleTopology X) :=
     (Functor.isoWhiskerLeft
       ((opensToEtale X).sheafPushforwardContinuous AddCommGrpCat.{v}
-        (Opens.grothendieckTopology ↑X) (Scheme.smallEtaleTopology X))
+        (Opens.grothendieckTopology ↑X) (AlgebraicGeometry.Scheme.smallEtaleTopology X))
       (asIso (sheafificationAdjunction (Opens.grothendieckTopology ↑X)
         AddCommGrpCat.{v}).counit)).trans (Functor.rightUnitor _)
   exact preservesFiniteColimits_of_natIso e.symm
@@ -153,7 +155,7 @@ public theorem zariskiRestrictionFunctor_preservesFiniteColimits_of_strictlyHens
 /-- **The Zariski restriction of étale abelian sheaves is right exact** when every local ring of
 `X` is strictly henselian, at the coefficient universe `u + 1` of the small étale site. -/
 public theorem zariskiRestrictionFunctor_preservesFiniteColimits_of_strictlyHenselian'
-    (X : Scheme.{u})
+    (X : AlgebraicGeometry.Scheme.{u})
     (hlocal : ∀ x : X, StrictlyHenselianLocalRing ↥(X.presheaf.stalk x))
     [HasSheafify (Opens.grothendieckTopology ↑X) AddCommGrpCat.{u + 1}] :
     PreservesFiniteColimits (zariskiRestrictionFunctor.{u, u + 1} X) :=
@@ -162,3 +164,4 @@ public theorem zariskiRestrictionFunctor_preservesFiniteColimits_of_strictlyHens
 end AlgebraicGeometry
 
 end
+end Stacks

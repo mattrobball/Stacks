@@ -112,9 +112,10 @@ topology of Stacks 04XL. That omission is inherited here.
 * [Stacks Project, Tag 0CJT](https://stacks.math.columbia.edu/tag/0CJT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 namespace CategoryTheory
 
@@ -158,6 +159,7 @@ end Bicategory
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -165,7 +167,7 @@ universe u w
 objects this is `AlgebraicGeometry.Stack.algebraicSpaceStack`, the category fibred in groupoids
 attached to the presheaf; on morphisms it is the 1-morphism attached to a morphism of presheaves
 by **Stacks 0458**. -/
-def algebraicSpaceStackFunctor (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+def algebraicSpaceStackFunctor (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     AlgebraicSpaces B S hS ⥤ AlgebraicStacks.{u, w} B S hS where
   obj X := algebraicSpaceStack.{u, w} B S hS X.obj X.property
   map f := Bicategory.InducedBicategory.mkHom (associatedMap B S hS f.hom).val
@@ -176,7 +178,7 @@ def algebraicSpaceStackFunctor (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Co
     rfl
   map_comp _ _ := rfl
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0CJP, the objects.** For a thickening `ι : 𝒳 ⟶ 𝒳'` of algebraic stacks over `S` and
 a smooth 1-morphism `x` from an algebraic space `W` to `𝒳`, a *smooth lift of an étale open of
@@ -188,7 +190,7 @@ filling the square with sides `a`, `x`, `ι`, `i`, `x'` which exhibits it as the
 The last condition forces `i` to be a thickening, so no thickening hypothesis is imposed on
 it. -/
 @[stacks 0CJP "objects"]
-structure EtaleSmoothLift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure EtaleSmoothLift (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒳' : AlgebraicStacks.{u, w} B S hS} (ι : 𝒳 ⟶ 𝒳') (_hι : IsThickening ι)
     (W : AlgebraicSpaces B S hS)
     (x : (algebraicSpaceStackFunctor B S hS).obj W ⟶ 𝒳)
@@ -207,10 +209,10 @@ structure EtaleSmoothLift (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contain
   comm : ((algebraicSpaceStackFunctor B S hS).map base.obj.hom ≫ x) ≫ ι ≅
       (algebraicSpaceStackFunctor B S hS).map inclusion ≫ ambientMap
   /-- The square filled by `α` is a 2-fibre product, i.e. `U = 𝒳 ×_{𝒳'} U'`. -/
-  isTwoFibreProduct : IsTwoFibreProduct
+  isTwoFibreProduct : CategoryTheory.Bicategory.IsTwoFibreProduct
     (⟨(algebraicSpaceStackFunctor B S hS).obj base.obj.left,
       (algebraicSpaceStackFunctor B S hS).map base.obj.hom ≫ x,
-      (algebraicSpaceStackFunctor B S hS).map inclusion, comm⟩ : TwoCommSq ι ambientMap)
+      (algebraicSpaceStackFunctor B S hS).map inclusion, comm⟩ : CategoryTheory.Bicategory.TwoCommSq ι ambientMap)
 
 namespace EtaleSmoothLift
 
@@ -251,7 +253,7 @@ theorem coherence_comp {𝒳' 𝒰 𝒱 𝒯 𝒰' 𝒱' 𝒯' : AlgebraicStacks
   have e₄ : eqToHom hP ≫ ((F ◁ β) ≫ (eqToHom (congrArg (· ≫ Y) hI) ≫ I ◁ (F' ◁ δ))) =
       eqToHom hP ≫ ((F ◁ β) ≫ (F ◁ (J ◁ δ) ≫ eqToHom (congrArg (· ≫ (G' ≫ Z)) hI))) :=
     congrArg (fun t => eqToHom hP ≫ ((F ◁ β) ≫ t))
-      (Bicategory.eqToHom_whiskerLeft_naturality hI δ)
+      (CategoryTheory.Bicategory.eqToHom_whiskerLeft_naturality hI δ)
   have e₅ : eqToHom hP ≫ ((F ◁ β) ≫ (F ◁ (J ◁ δ) ≫ eqToHom (congrArg (· ≫ (G' ≫ Z)) hI))) =
       eqToHom hP ≫ ((F ◁ (β ≫ J ◁ δ)) ≫ eqToHom (congrArg (· ≫ (G' ≫ Z)) hI)) :=
     congrArg (fun t => eqToHom hP ≫ t)
@@ -269,14 +271,14 @@ theorem coherence_comp {𝒳' 𝒰 𝒱 𝒯 𝒰' 𝒱' 𝒯' : AlgebraicStacks
         eqToHom (congrArg (fun p => F ≫ p) (congrArg (· ≫ Z) hJ))) ≫
           eqToHom (congrArg (· ≫ (G' ≫ Z)) hI)) :=
     congrArg (fun t => eqToHom hP ≫ (t ≫ eqToHom (congrArg (· ≫ (G' ≫ Z)) hI)))
-      (Bicategory.whiskerLeft_eqToHom_comp_eqToHom F hQ (G ◁ ε) (congrArg (· ≫ Z) hJ))
+      (CategoryTheory.Bicategory.whiskerLeft_eqToHom_comp_eqToHom F hQ (G ◁ ε) (congrArg (· ≫ Z) hJ))
   have e₈ : eqToHom hP ≫ ((eqToHom (congrArg (fun p => F ≫ p) hQ) ≫ (F ◁ (G ◁ ε)) ≫
         eqToHom (congrArg (fun p => F ≫ p) (congrArg (· ≫ Z) hJ))) ≫
           eqToHom (congrArg (· ≫ (G' ≫ Z)) hI)) =
       eqToHom (hP.trans (congrArg (fun p => F ≫ p) hQ)) ≫ (F ◁ (G ◁ ε)) ≫
         eqToHom ((congrArg (fun p => F ≫ p) (congrArg (· ≫ Z) hJ)).trans
           (congrArg (· ≫ (G' ≫ Z)) hI)) :=
-    eqToHom_sandwich_trans hP (congrArg (fun p => F ≫ p) hQ) (F ◁ (G ◁ ε))
+    CategoryTheory.eqToHom_sandwich_trans hP (congrArg (fun p => F ≫ p) hQ) (F ◁ (G ◁ ε))
       (congrArg (fun p => F ≫ p) (congrArg (· ≫ Z) hJ)) (congrArg (· ≫ (G' ≫ Z)) hI)
   have e₉ : eqToHom (hP.trans (congrArg (fun p => F ≫ p) hQ)) ≫ (F ◁ (G ◁ ε)) ≫
         eqToHom ((congrArg (fun p => F ≫ p) (congrArg (· ≫ Z) hJ)).trans
@@ -387,7 +389,7 @@ def Hom.id (ξ : EtaleSmoothLift B S hS ι hι W x hx) : Hom ξ ξ where
     have s₂ : ξ.comm.hom =
         (algebraicSpaceStackFunctor B S hS).map (𝟙 ξ.base.obj.left) ◁ ξ.comm.hom :=
       ((Category.id_comp ξ.comm.hom).symm.trans
-        (Bicategory.eqToHom_whiskerLeft_naturality
+        (CategoryTheory.Bicategory.eqToHom_whiskerLeft_naturality
           (CategoryTheory.Functor.map_id (algebraicSpaceStackFunctor B S hS)
             ξ.base.obj.left) ξ.comm.hom)).trans (Category.comp_id _)
     s₁.trans (s₂.trans ((Category.comp_id _).symm.trans (Category.id_comp _).symm))
@@ -423,7 +425,7 @@ theorem comm_id_comp {ξ η : EtaleSmoothLift B S hS ι hι W x hx} (m : Hom ξ 
   have hp := CategoryTheory.Functor.map_id (algebraicSpaceStackFunctor B S hS) ξ.ambient
   have s : (algebraicSpaceStackFunctor B S hS).map (𝟙 ξ.ambient) ◁ m.comm =
       eqToHom (congrArg (· ≫ ξ.ambientMap) hp) ≫ m.comm :=
-    ((Bicategory.eqToHom_whiskerLeft_naturality hp m.comm).trans
+    ((CategoryTheory.Bicategory.eqToHom_whiskerLeft_naturality hp m.comm).trans
       (Category.comp_id _)).symm
   (congrArg (fun t => eqToHom (ambientMap_eq_map_id_comp ξ) ≫ t) s).trans
     (((Category.assoc (eqToHom (ambientMap_eq_map_id_comp ξ))
@@ -469,3 +471,4 @@ end EtaleSmoothLift
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

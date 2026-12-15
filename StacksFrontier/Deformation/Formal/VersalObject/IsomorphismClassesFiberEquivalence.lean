@@ -25,9 +25,10 @@ consumer has to supply it from the structure at hand.
   equivalence on the fibre over `A` is bijective on isomorphism classes over `A`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -76,3 +77,4 @@ end
 end Deformation
 
 end
+end Stacks

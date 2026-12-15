@@ -74,7 +74,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {P Y : Scheme.{u}} (sP : P ⟶ C.S) [LocallyOfFiniteType sP]
-  [IsIntegral P] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [IsIntegral Y]
+  [AlgebraicGeometry.IsIntegral P] (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] [AlgebraicGeometry.IsIntegral Y]
 
 /-- The fibre of a dominant morphism of integral schemes of delta-dimension one over the generic
 point of the target is the generic point of the source. -/
@@ -139,11 +139,11 @@ theorem isFinite_of_isProper_of_isDominant_of_schemeDeltaDimension_eq_one
 /-- **The second projection out of the graph closure of Stacks 02RQ is finite**, when it is
 dominant and the curve `X` lies over the spectrum of a field. -/
 theorem isFinite_graphLineProjection (k : Type u) [Field k] (C : ChowSituation.{u})
-    [IsIntegral C.S] (hS : C.S = AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsIntegral C.S] (hS : C.S = AlgebraicGeometry.Spec (.of k))
     (hδ : ∀ p : C.S, C.dimensionFunction p = 0)
-    {X : Scheme.{u}} (sX : X ⟶ C.S) [IsProper sX] [IsIntegral X]
+    {X : Scheme.{u}} (sX : X ⟶ C.S) [IsProper sX] [AlgebraicGeometry.IsIntegral X]
     (U : X.Opens) (g : (Γ(X, U))ˣ)
-    (hYint : IsIntegral (graphClosure sX U ↑g))
+    (hYint : AlgebraicGeometry.IsIntegral (graphClosure sX U ↑g))
     (hYft : LocallyOfFiniteType (graphBaseMorphism sX U ↑g))
     (hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (1 : EInt))
     (hdom : IsDominant (graphLineProjection sX U ↑g)) :

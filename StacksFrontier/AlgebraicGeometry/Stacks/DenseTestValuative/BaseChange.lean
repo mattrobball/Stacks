@@ -23,9 +23,10 @@ Let `f : 𝒳 ⟶ 𝒴` and `h : 𝒰 ⟶ 𝒳` satisfy the hypothesis of **Stac
 * [Stacks Project, Tag 0CLE](https://stacks.math.columbia.edu/tag/0CLE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Bicategory
+open _root_.CategoryTheory _root_.CategoryTheory.Bicategory
 
 universe u w
 
@@ -54,8 +55,9 @@ theorem pastedFiller_transport {𝔅 : Type u'} [Bicategory.{w', v'} 𝔅]
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace ValuativeCriterion
 
@@ -66,7 +68,7 @@ variable {𝒰 𝒳 𝒴 𝒴' 𝒰' : AlgebraicStacks.{u, w} B S hS}
 `h' : 𝒰' ⟶ P.pt` satisfies `h' ≫ P.snd ≅ u ≫ h` for some `u : 𝒰' ⟶ 𝒰`, then `h'` and the base
 change `P.fst` satisfy it. -/
 theorem denseTestExistence_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P)
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (h : 𝒰 ⟶ 𝒳) (h' : 𝒰' ⟶ P.pt) (u : 𝒰' ⟶ 𝒰) (κ : h' ≫ P.snd ≅ u ≫ h)
     (hlift : DenseTestExistence B S hS h f) :
     DenseTestExistence B S hS h' P.fst := by
@@ -99,7 +101,7 @@ theorem denseTestExistence_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
   let E : Q.DominatingExtension := { e with }
   let E₀ : q₀.DominatingExtension := { e with }
   have hγ : IsIso E.inducedGamma :=
-    (CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
+    (CategoryTheory.CatFiberedInGroupoids.homGroupoid _ _).all_isIso E.inducedGamma
   obtain ⟨E'⟩ := CategoryTheory.DottedArrowBaseChange.dottedArrows_baseChange_equivalence
     E.j (E.k ≫ Q.x) P.snd.hom P.fst.hom f.hom (E.a ≫ Q.y) g.hom φ
     (asIso E.inducedGamma) hcart
@@ -111,10 +113,10 @@ theorem denseTestExistence_baseChange (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴)
     dsimp only [ValuativeSquare.DominatingExtension.inducedGamma]
     simp only [Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerRightIso_hom,
       Bicategory.whiskerLeftIso_hom]
-    exact CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y Q.x P.fst.hom P.snd.hom
+    exact CategoryTheory.CatFiberedInGroupoids.pastedGamma e.j e.a e.k q.j q.y Q.x P.fst.hom P.snd.hom
       g.hom f.hom e.commute Q.γ φ.hom
   have hgamma : E₀.inducedGamma = e.inducedGamma ≫ ((e.k ◁ θ₀.inv) ▷ f.hom) :=
-    Bicategory.pastedFiller_transport e.j e.a e.k q.j (q.y ≫ g.hom) (Q.x ≫ P.snd.hom)
+    CategoryTheory.Bicategory.pastedFiller_transport e.j e.a e.k q.j (q.y ≫ g.hom) (Q.x ≫ P.snd.hom)
       (q.x ≫ u.hom) h.hom f.hom e.commute ΓQ θ₀
   exact ⟨E, ⟨E'.inverse.obj
     { a := d.a
@@ -131,3 +133,4 @@ end ValuativeCriterion
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

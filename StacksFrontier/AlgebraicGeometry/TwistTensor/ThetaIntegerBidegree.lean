@@ -126,39 +126,39 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 attribute [local instance] Stacks.SheafInternalHom.monoidalCategory
   Stacks.SheafInternalHom.braidedCategory
 
-variable (L : _root_.SheafOfModules.{v} (structureSheaf 𝒪 h𝒪)) [IsInvertible 𝒪 h𝒪 L]
+variable (L : _root_.SheafOfModules.{v} (structureSheaf 𝒪 h𝒪)) [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 /-- **The associativity constraint on the multiplication of the tensor powers of an invertible
 sheaf of modules, in an arbitrary integer tridegree**, for the localized monoidal structure. -/
-theorem tensorPowAddIso_assoc_int (n m c : ℤ) :
-    (tensorPowAddIso 𝒪 h𝒪 L n m).hom ▷ tensorPow 𝒪 h𝒪 L c ≫
-        (tensorPowAddIso 𝒪 h𝒪 L (n + m) c).hom =
-      (α_ (tensorPow 𝒪 h𝒪 L n) (tensorPow 𝒪 h𝒪 L m) (tensorPow 𝒪 h𝒪 L c)).hom ≫
-        tensorPow 𝒪 h𝒪 L n ◁ (tensorPowAddIso 𝒪 h𝒪 L m c).hom ≫
-          (tensorPowAddIso 𝒪 h𝒪 L n (m + c)).hom ≫
-            (eqToIso (congrArg (tensorPow 𝒪 h𝒪 L)
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso_assoc_int (n m c : ℤ) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L n m).hom ▷ Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L c ≫
+        (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L (n + m) c).hom =
+      (α_ (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L n) (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L m) (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom ≫
+        Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L n ◁ (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L m c).hom ≫
+          (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L n (m + c)).hom ≫
+            (eqToIso (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L)
               (show n + (m + c) = n + m + c from by ring))).hom :=
-  Stacks.TensorPowers.TensorInverse.addIso_assoc (tensorInverse 𝒪 h𝒪 L)
-    (tensorInverse_snake 𝒪 h𝒪 L) n m c
+  Stacks.TensorPowers.TensorInverse.addIso_assoc (Stacks.AlgebraicGeometry.SheafOfModules.tensorInverse 𝒪 h𝒪 L)
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorInverse_snake 𝒪 h𝒪 L) n m c
 
 /-- **The left unit law of the addition law on the tensor powers of an invertible sheaf of
 modules, in every integer degree**, for the localized monoidal structure. -/
-theorem tensorPowAddIso_zero_left_int (c : ℤ) :
-    (tensorPowAddIso 𝒪 h𝒪 L 0 c).hom =
-      (λ_ (tensorPow 𝒪 h𝒪 L c)).hom ≫
-        eqToHom (congrArg (tensorPow 𝒪 h𝒪 L) (show c = 0 + c from by omega)) :=
-  Stacks.TensorPowers.TensorInverse.addIso_zero_left (tensorInverse 𝒪 h𝒪 L)
-    (tensorInverse_snake 𝒪 h𝒪 L) c
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_left_int (c : ℤ) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L 0 c).hom =
+      (λ_ (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom ≫
+        eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L) (show c = 0 + c from by omega)) :=
+  Stacks.TensorPowers.TensorInverse.addIso_zero_left (Stacks.AlgebraicGeometry.SheafOfModules.tensorInverse 𝒪 h𝒪 L)
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorInverse_snake 𝒪 h𝒪 L) c
 
 /-- `tensorPowAddIso_zero_left_int` with the transport moved to the other side, which is the form
 the transport to the tensor product sheaf of Stacks Tag 01CA consumes. -/
-theorem tensorPowAddIso_zero_left_int_hom (c : ℤ) :
-    (tensorPowAddIso 𝒪 h𝒪 L 0 c).hom ≫
-        eqToHom (congrArg (tensorPow 𝒪 h𝒪 L) (show (0 : ℤ) + c = c from by omega)) =
-      (λ_ (tensorPow 𝒪 h𝒪 L c)).hom := by
-  refine Eq.trans (congrArg (fun z ↦ z ≫ eqToHom (congrArg (tensorPow 𝒪 h𝒪 L)
-    (show (0 : ℤ) + c = c from by omega))) (tensorPowAddIso_zero_left_int 𝒪 h𝒪 L c)) ?_
-  exact CategoryTheory.comp_cancel_right (λ_ (tensorPow 𝒪 h𝒪 L c)).hom
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_left_int_hom (c : ℤ) :
+    (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L 0 c).hom ≫
+        eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L) (show (0 : ℤ) + c = c from by omega)) =
+      (λ_ (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom := by
+  refine Eq.trans (congrArg (fun z ↦ z ≫ eqToHom (congrArg (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L)
+    (show (0 : ℤ) + c = c from by omega))) (Stacks.AlgebraicGeometry.SheafOfModules.tensorPowAddIso_zero_left_int 𝒪 h𝒪 L c)) ?_
+  exact Stacks.CategoryTheory.comp_cancel_right (λ_ (Stacks.AlgebraicGeometry.SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom
     (by rw [eqToHom_trans]; rfl)
 
 end Loc
@@ -169,7 +169,7 @@ namespace Stacks.AlgebraicGeometry.ThetaMul
 
 section Bridge
 
-open AlgebraicGeometry.SheafOfModules
+open _root_.AlgebraicGeometry.SheafOfModules
 
 variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
   (𝒪 : Cᵒᵖ ⥤ CommRingCat.{u})
@@ -179,33 +179,33 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategory
 
-variable (L : SheafOfModules.{u} (structureSheaf 𝒪 h𝒪)) [IsInvertible 𝒪 h𝒪 L]
+variable (L : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf 𝒪 h𝒪)) [SheafOfModules.IsInvertible 𝒪 h𝒪 L]
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- The associativity constraint in an arbitrary integer tridegree at the localized structure,
 read at the retyping `Stacks.AlgebraicGeometry.ThetaMul.addIsoLoc`. -/
 theorem loc_addIso_assoc_int (n m c : ℤ) :
-    (addIsoLoc 𝒪 h𝒪 L n m).hom ▷ tensorPow 𝒪 h𝒪 L c ≫
+    (addIsoLoc 𝒪 h𝒪 L n m).hom ▷ SheafOfModules.tensorPow 𝒪 h𝒪 L c ≫
         (addIsoLoc 𝒪 h𝒪 L (n + m) c).hom =
-      (α_ (tensorPow 𝒪 h𝒪 L n) (tensorPow 𝒪 h𝒪 L m) (tensorPow 𝒪 h𝒪 L c)).hom ≫
-        tensorPow 𝒪 h𝒪 L n ◁ (addIsoLoc 𝒪 h𝒪 L m c).hom ≫
+      (α_ (SheafOfModules.tensorPow 𝒪 h𝒪 L n) (SheafOfModules.tensorPow 𝒪 h𝒪 L m) (SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom ≫
+        SheafOfModules.tensorPow 𝒪 h𝒪 L n ◁ (addIsoLoc 𝒪 h𝒪 L m c).hom ≫
           (addIsoLoc 𝒪 h𝒪 L n (m + c)).hom ≫
-            (eqToIso (congrArg (tensorPow 𝒪 h𝒪 L)
+            (eqToIso (congrArg (SheafOfModules.tensorPow 𝒪 h𝒪 L)
               (show n + (m + c) = n + m + c from by ring))).hom :=
-  tensorPowAddIso_assoc_int 𝒪 h𝒪 L n m c
+  SheafOfModules.tensorPowAddIso_assoc_int 𝒪 h𝒪 L n m c
 
 /-- **The associativity constraint with the tensor product sheaf of Stacks Tag 01CA as source, in
 an arbitrary integer tridegree.** -/
 theorem addIsoSheaf_assoc_int (n m c : ℤ) :
     MonoidalCategoryStruct.whiskerRight (self := strStruct 𝒪 h𝒪)
-          (tensorPowAddIsoSheaf 𝒪 h𝒪 L n m).hom (tensorPow 𝒪 h𝒪 L c) ≫
-        (tensorPowAddIsoSheaf 𝒪 h𝒪 L (n + m) c).hom =
-      (MonoidalCategoryStruct.associator (self := strStruct 𝒪 h𝒪) (tensorPow 𝒪 h𝒪 L n)
-          (tensorPow 𝒪 h𝒪 L m) (tensorPow 𝒪 h𝒪 L c)).hom ≫
-        MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) (tensorPow 𝒪 h𝒪 L n)
-            (tensorPowAddIsoSheaf 𝒪 h𝒪 L m c).hom ≫
-          (tensorPowAddIsoSheaf 𝒪 h𝒪 L n (m + c)).hom ≫
-            (eqToIso (congrArg (tensorPow 𝒪 h𝒪 L)
+          (SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L n m).hom (SheafOfModules.tensorPow 𝒪 h𝒪 L c) ≫
+        (SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L (n + m) c).hom =
+      (MonoidalCategoryStruct.associator (self := strStruct 𝒪 h𝒪) (SheafOfModules.tensorPow 𝒪 h𝒪 L n)
+          (SheafOfModules.tensorPow 𝒪 h𝒪 L m) (SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom ≫
+        MonoidalCategoryStruct.whiskerLeft (self := strStruct 𝒪 h𝒪) (SheafOfModules.tensorPow 𝒪 h𝒪 L n)
+            (SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L m c).hom ≫
+          (SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L n (m + c)).hom ≫
+            (eqToIso (congrArg (SheafOfModules.tensorPow 𝒪 h𝒪 L)
               (show n + (m + c) = n + m + c from by ring))).hom := by
   simp only [addIsoSheaf_hom 𝒪 h𝒪 L, str_whiskerRight 𝒪 h𝒪, str_whiskerLeft 𝒪 h𝒪,
     str_associator 𝒪 h𝒪, strStruct_tensorObj 𝒪 h𝒪,
@@ -222,20 +222,20 @@ the degree.  This is `Stacks.AlgebraicGeometry.ThetaMul.addIsoSheaf_zero_left` w
 natural-number degree replaced by an integer one. -/
 theorem addIsoSheaf_zero_left_int (c : ℤ) :
     MonoidalCategoryStruct.whiskerRight (self := strStruct 𝒪 h𝒪)
-          (tensorPowZeroIso 𝒪 h𝒪 L).hom (tensorPow 𝒪 h𝒪 L c) ≫
+          (SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom (SheafOfModules.tensorPow 𝒪 h𝒪 L c) ≫
         (MonoidalCategoryStruct.leftUnitor (self := strStruct 𝒪 h𝒪)
-          (tensorPow 𝒪 h𝒪 L c)).hom =
-      (tensorPowAddIsoSheaf 𝒪 h𝒪 L 0 c).hom ≫
-        eqToHom (congrArg (tensorPow 𝒪 h𝒪 L) (show (0 : ℤ) + c = c from by omega)) := by
+          (SheafOfModules.tensorPow 𝒪 h𝒪 L c)).hom =
+      (SheafOfModules.tensorPowAddIsoSheaf 𝒪 h𝒪 L 0 c).hom ≫
+        eqToHom (congrArg (SheafOfModules.tensorPow 𝒪 h𝒪 L) (show (0 : ℤ) + c = c from by omega)) := by
   rw [addIsoSheaf_hom 𝒪 h𝒪 L, str_whiskerRight_leftUnitor 𝒪 h𝒪,
-    _root_.AlgebraicGeometry.leftUnitor_sheafOfModulesMonoidal_hom, Category.assoc,
-    ← tensorPowAddIso_zero_left_int_hom 𝒪 h𝒪 L c]
+    leftUnitor_sheafOfModulesMonoidal_hom, Category.assoc,
+    ← SheafOfModules.tensorPowAddIso_zero_left_int_hom 𝒪 h𝒪 L c]
   exact congrArg (fun z ↦ (Stacks.SheafOfModules.tensorObjIso 𝒪 h𝒪
-      (tensorPow 𝒪 h𝒪 L 0) (tensorPow 𝒪 h𝒪 L c)).inv ≫ z)
+      (SheafOfModules.tensorPow 𝒪 h𝒪 L 0) (SheafOfModules.tensorPow 𝒪 h𝒪 L c)).inv ≫ z)
     (Stacks.AlgebraicGeometry.ThetaMul.whiskerRight_comp_cancel
-      (tensorPowZeroIso 𝒪 h𝒪 L).hom (unitIso 𝒪 h𝒪).inv
+      (SheafOfModules.tensorPowZeroIso 𝒪 h𝒪 L).hom (SheafOfModules.unitIso 𝒪 h𝒪).inv
       (tensorPowZeroIso_hom_comp_unitIso_inv 𝒪 h𝒪 L)
-      ((tensorPowAddIso 𝒪 h𝒪 L 0 c).hom ≫ _))
+      ((SheafOfModules.tensorPowAddIso 𝒪 h𝒪 L 0 c).hom ≫ _))
 
 end Bridge
 

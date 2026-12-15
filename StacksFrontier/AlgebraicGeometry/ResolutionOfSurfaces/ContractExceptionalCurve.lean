@@ -67,13 +67,15 @@ map and not merely its existence.
 * [Stacks Project, Tag 0C5K](https://stacks.math.columbia.edu/tag/0C5K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The stalk of the structure sheaf as a module over itself -/
 
@@ -144,33 +146,33 @@ locally Noetherian scheme, if the structure sheaf has depth at least two at ever
 an open `U`, then `𝒪_X ⟶ (U.ι)_* 𝒪_U` is an isomorphism: sections of the structure sheaf over
 any open extend uniquely across the complement of `U`. -/
 public theorem isIso_c_ι_of_depth_ge_two
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (U : X.Opens)
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens)
     (hdepth : ∀ x : X, x ∉ (U : Set X) →
       (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk x)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :
     IsIso U.ι.c := by
   let F : X.Modules := SheafOfModules.unit X.ringCatSheaf
-  have hF : F.IsCoherent := Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
+  have hF : (Root.SheafOfModules.IsCoherent F) := Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hη := AlgebraicGeometry.isIso_unit_restrict_pushforward_of_depth_ge_two X F U
     (fun x hx => (hdepth x hx).trans_eq
       (Module.depth_eq_depth_of_linearEquiv _ (unitStalkLinearEquiv X.presheaf x)).symm)
   have _ : (Opens.map U.ι.base).Final :=
     Functor.final_of_adjunction U.ι.isOpenEmbedding.isOpenMap.adjunction
   have _ : (SheafOfModules.pushforward U.ι.toRingCatSheafHom).IsRightAdjoint := by
-    change (Scheme.Modules.pushforward U.ι).IsRightAdjoint
+    change (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).IsRightAdjoint
     infer_instance
-  have hleft : IsIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) := hη
+  have hleft : IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F) := hη
   have hright : IsIso (SheafOfModules.pullbackObjUnitToUnit.{u} U.ι.toRingCatSheafHom) :=
     SheafOfModules.instIsIsoPullbackObjUnitToUnitOfFinal _
   have hunit : IsIso (SheafOfModules.unitToPushforwardObjUnit.{u} U.ι.toRingCatSheafHom) := by
     rw [← SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit
       (φ := U.ι.toRingCatSheafHom), Adjunction.homEquiv_unit]
-    change IsIso ((Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F ≫
-      (Scheme.Modules.pushforward U.ι).map
+    change IsIso ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction U.ι).unit.app F ≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map
         (SheafOfModules.pullbackObjUnitToUnit U.ι.toRingCatSheafHom))
-    have h2 : IsIso ((Scheme.Modules.pushforward U.ι).map
+    have h2 : IsIso ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).map
         (SheafOfModules.pullbackObjUnitToUnit U.ι.toRingCatSheafHom)) :=
-      (Functor.mapIso (Scheme.Modules.pushforward U.ι)
+      (Functor.mapIso (AlgebraicGeometry.Scheme.Modules.pushforward U.ι)
         (@asIso _ _ _ _
           (SheafOfModules.pullbackObjUnitToUnit U.ι.toRingCatSheafHom) hright)).isIso_hom
     exact IsIso.comp_isIso' hleft h2
@@ -178,25 +180,25 @@ public theorem isIso_c_ι_of_depth_ge_two
   intro V
   apply (ConcreteCategory.isIso_iff_bijective _).mpr
   exact ConcreteCategory.bijective_of_isIso
-    ((SheafOfModules.evaluation X.ringCatSheaf V).map
+    ((_root_.SheafOfModules.evaluation X.ringCatSheaf V).map
       (SheafOfModules.unitToPushforwardObjUnit.{u} U.ι.toRingCatSheafHom))
 
 /-! ### A contraction is proper and an isomorphism off its centre -/
 
 /-- A contraction is proper: it is the blowup of a Noetherian scheme in a closed point, up to an
 isomorphism of the source. -/
-public theorem IsContractionOfExceptionalCurve.isProper {X X' : Scheme.{u}}
+public theorem IsContractionOfExceptionalCurve.isProper {X X' : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) :
-    IsProper b := by
+    AlgebraicGeometry.IsProper b := by
   obtain ⟨x, hx, hreg, hdim, hD, e, he⟩ := hb.exists_blowUp_iso
-  have _ : IsNoetherian X' := hb.isNoetherian
+  have _ : AlgebraicGeometry.IsNoetherian X' := hb.isNoetherian
   rw [← he]
   infer_instance
 
 /-- A morphism exhibited as the blowup of an ideal sheaf supported at a single closed point is
 an isomorphism over the complement of that point. -/
 public theorem isIso_morphismRestrict_compl_of_blowUp_iso
-    {X X' : Scheme.{u}} {b : X ⟶ X'} (I : X'.IdealSheafData) (x : X')
+    {X X' : AlgebraicGeometry.Scheme.{u}} {b : X ⟶ X'} (I : X'.IdealSheafData) (x : X')
     (hx : IsClosed ({x} : Set X')) (hI : (I.support : Set X') = {x})
     (e : X ≅ blowUp I) (he : e.hom ≫ blowUpToBase I = b) :
     IsIso (b ∣_ (⟨({x} : Set X')ᶜ, hx.isOpen_compl⟩ : X'.Opens)) := by
@@ -210,7 +212,7 @@ public theorem isIso_morphismRestrict_compl_of_blowUp_iso
   have key : IsIso (e.hom ∣_
       (blowUpToBase I ⁻¹ᵁ (⟨({x} : Set X')ᶜ, hx.isOpen_compl⟩ : X'.Opens))) := inferInstance
   have hcomp := IsIso.comp_isIso' key hBiso
-  rw [← morphismRestrict_comp] at hcomp
+  rw [← AlgebraicGeometry.morphismRestrict_comp] at hcomp
   exact hcomp
 
 /-! ### The structure-sheaf comparison of a contraction -/
@@ -222,7 +224,7 @@ from the point the blowup is an isomorphism, sections extend across the point by
 the complement of the exceptional divisor is scheme-theoretically dense, which makes the
 comparison map of its inclusion a monomorphism. -/
 private theorem isIso_c_blowUpToBase_of_support_singleton
-    {X' : Scheme.{u}} [IsNoetherian X'] (I : X'.IdealSheafData) (x : X')
+    {X' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X'] (I : X'.IdealSheafData) (x : X')
     (hx : IsClosed ({x} : Set X')) (hI : (I.support : Set X') = {x})
     (hdepth : (2 : ℕ∞) ≤ Module.depth (X'.presheaf.stalk x)
       (IsLocalRing.maximalIdeal (X'.presheaf.stalk x)) (X'.presheaf.stalk x)) :
@@ -243,22 +245,22 @@ private theorem isIso_c_blowUpToBase_of_support_singleton
       refine Opens.ext ?_
       ext z
       change z ∉ (((I.comap (blowUpToBase I)).support) : Set (blowUp I)) ↔ _
-      rw [Scheme.IdealSheafData.support_comap, Closeds.coe_preimage, hI]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, Closeds.coe_preimage, hI]
       change blowUpToBase I z ∉ ({x} : Set X') ↔ blowUpToBase I z ∈ (U : Set X')
       simp [U]
     rwa [hopen] at h
   have hmono : Mono (blowUpToBase I ⁻¹ᵁ U).ι.c := by
     refine (isSchemeTheoreticallyDense_opensRange_iff_mono _).mp ?_
-    rwa [Scheme.Opens.opensRange_ι]
+    rwa [AlgebraicGeometry.Scheme.Opens.opensRange_ι]
   exact isIso_c_of_isIso_morphismRestrict (blowUpToBase I) U
 
 /-- **The structure-sheaf comparison of a contraction is an isomorphism.** The centre of the
 contraction is a regular local point of dimension two, hence of depth two, so sections of the
 structure sheaf extend across it. -/
-public theorem IsContractionOfExceptionalCurve.isIso_c {X X' : Scheme.{u}}
+public theorem IsContractionOfExceptionalCurve.isIso_c {X X' : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) :
     IsIso b.c := by
-  have _ : IsNoetherian X' := hb.isNoetherian
+  have _ : AlgebraicGeometry.IsNoetherian X' := hb.isNoetherian
   obtain ⟨x, hx, hreg, hdim, hD, e, he⟩ := hb.exists_blowUp_iso
   have _ : IsRegularLocalRing (X'.presheaf.stalk x) := hreg
   have hdepth : (2 : ℕ∞) ≤ Module.depth (X'.presheaf.stalk x)
@@ -273,19 +275,19 @@ public theorem IsContractionOfExceptionalCurve.isIso_c {X X' : Scheme.{u}}
     refine WithBot.coe_le_coe.mp ?_
     rw [hCM, hdim]
     norm_num
-  have hB : IsIso (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+  have hB : IsIso (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨{x}, hx⟩ : Closeds X'))).c :=
     isIso_c_blowUpToBase_of_support_singleton _ x hx
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal _) hdepth
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) hdepth
   have hec : IsIso e.hom.c := inferInstance
   have h2 : IsIso ((TopCat.Presheaf.pushforward CommRingCat
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+      (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
         (⟨{x}, hx⟩ : Closeds X'))).base).map e.hom.c) := inferInstance
   subst he
-  change IsIso ((blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+  change IsIso ((blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
     (⟨{x}, hx⟩ : Closeds X'))).c ≫
       (TopCat.Presheaf.pushforward CommRingCat
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal
+        (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
           (⟨{x}, hx⟩ : Closeds X'))).base).map e.hom.c)
   exact IsIso.comp_isIso' hB h2
 
@@ -295,12 +297,12 @@ public theorem IsContractionOfExceptionalCurve.isIso_c {X X' : Scheme.{u}}
 morphism out of `X` which is constant on the exceptional curve factors uniquely through a
 contraction of that curve whose comparison map of structure sheaves is an isomorphism. -/
 public theorem existsUnique_comp_eq_of_isContractionOfExceptionalCurve_of_isIso_c
-    {X X' Y : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
     (hb : IsContractionOfExceptionalCurve D b) (hO : IsIso b.c) (φ : X ⟶ Y)
     (hφ : ∃ y : Y, ∀ z : D.subscheme, φ (D.subschemeι z) = y) :
     ∃! ψ : X' ⟶ Y, b ≫ ψ = φ := by
   obtain ⟨x, hx, hreg, hdim, hD, e, he⟩ := hb.exists_blowUp_iso
-  have _ : IsNoetherian X' := hb.isNoetherian
+  have _ : AlgebraicGeometry.IsNoetherian X' := hb.isNoetherian
   have hclosed : IsClosedMap b.base := by
     have := hb.isProper
     exact b.isClosedMap
@@ -308,7 +310,7 @@ public theorem existsUnique_comp_eq_of_isContractionOfExceptionalCurve_of_isIso_
     rw [hdim]; decide
   have hoff : IsIso (b ∣_ (⟨({x} : Set X')ᶜ, hx.isOpen_compl⟩ : X'.Opens)) :=
     isIso_morphismRestrict_compl_of_blowUp_iso _ x hx
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal _) e he
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal _) e he
   exact existsUnique_comp_eq_of_isIso_morphismRestrict_compl b φ hclosed x hx hdim0 hoff hO
     (exists_const_on_fibre_of_const_on_subscheme D b φ x hx hD hφ)
 
@@ -318,7 +320,7 @@ Then every morphism `φ : X ⟶ Y` carrying `E` to a single point factors as `φ
 unique `ψ : X' ⟶ Y`. -/
 @[stacks 0C5J "unique factorization through the contraction"]
 public theorem existsUnique_comp_eq_of_isContractionOfExceptionalCurve
-    {X X' Y : Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
+    {X X' Y : AlgebraicGeometry.Scheme.{u}} (D : X.IdealSheafData) (b : X ⟶ X')
     (hb : IsContractionOfExceptionalCurve D b) (φ : X ⟶ Y)
     (hφ : ∃ y : Y, ∀ z : D.subscheme, φ (D.subschemeι z) = y) :
     ∃! ψ : X' ⟶ Y, b ≫ ψ = φ :=
@@ -327,18 +329,18 @@ public theorem existsUnique_comp_eq_of_isContractionOfExceptionalCurve
 /-! ### Uniqueness of the contraction -/
 
 /-- Every point of the support of the contracted ideal sheaf is sent to the centre. -/
-public theorem IsContractionOfExceptionalCurve.eq_centre_of_mem_support {X X' : Scheme.{u}}
+public theorem IsContractionOfExceptionalCurve.eq_centre_of_mem_support {X X' : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ X'} {x : X'} {hx : IsClosed ({x} : Set X')}
-    (hD : D = (Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X')).comap b)
+    (hD : D = (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X')).comap b)
     {p : X} (hp : p ∈ (D.support : Set X)) : b p = x := by
   rw [hD] at hp
-  simpa only [Scheme.IdealSheafData.support_comap, Closeds.coe_preimage,
-    Scheme.IdealSheafData.coe_support_vanishingIdeal, Closeds.coe_mk, Set.mem_preimage,
+  simpa only [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, Closeds.coe_preimage,
+    AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal, Closeds.coe_mk, Set.mem_preimage,
     Set.mem_singleton_iff] using hp
 
 /-- A contraction carries the curve it contracts to a single point, namely to its centre. This is
 the hypothesis under which another morphism factors through it. -/
-public theorem IsContractionOfExceptionalCurve.exists_const_on_subscheme {X X' : Scheme.{u}}
+public theorem IsContractionOfExceptionalCurve.exists_const_on_subscheme {X X' : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ X'} (hb : IsContractionOfExceptionalCurve D b) :
     ∃ y : X', ∀ z : D.subscheme, b (D.subschemeι z) = y := by
   obtain ⟨x, hx, -, -, hD, -, -⟩ := hb.exists_blowUp_iso
@@ -350,7 +352,7 @@ public theorem IsContractionOfExceptionalCurve.exists_const_on_subscheme {X X' :
 unique up to unique isomorphism: if `b₁ : X ⟶ X₁` and `b₂ : X ⟶ X₂` both contract the ideal
 sheaf `D`, there is exactly one isomorphism `X₁ ≅ X₂` compatible with them. -/
 @[stacks 0C5K "a contraction is unique up to unique isomorphism"]
-public theorem existsUnique_iso_of_isContractionOfExceptionalCurve {X X₁ X₂ : Scheme.{u}}
+public theorem existsUnique_iso_of_isContractionOfExceptionalCurve {X X₁ X₂ : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b₁ : X ⟶ X₁} {b₂ : X ⟶ X₂}
     (h₁ : IsContractionOfExceptionalCurve D b₁) (h₂ : IsContractionOfExceptionalCurve D b₂) :
     ∃! e : X₁ ≅ X₂, b₁ ≫ e.hom = b₂ := by
@@ -371,14 +373,14 @@ public theorem existsUnique_iso_of_isContractionOfExceptionalCurve {X X₁ X₂ 
   exact ⟨⟨ψ, χ, hid₁, hid₂⟩, hψ, fun e' he' => Iso.ext (hψu e'.hom he')⟩
 
 /-- The isomorphism identifying the targets of two contractions of the same ideal sheaf. -/
-public noncomputable def contractionIso {X X₁ X₂ : Scheme.{u}} {D : X.IdealSheafData}
+public noncomputable def contractionIso {X X₁ X₂ : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
     {b₁ : X ⟶ X₁} {b₂ : X ⟶ X₂} (h₁ : IsContractionOfExceptionalCurve D b₁)
     (h₂ : IsContractionOfExceptionalCurve D b₂) : X₁ ≅ X₂ :=
   (existsUnique_iso_of_isContractionOfExceptionalCurve h₁ h₂).choose
 
 /-- `AlgebraicGeometry.contractionIso` is compatible with the two contractions. -/
 @[simp]
-public theorem contractionIso_hom_comp {X X₁ X₂ : Scheme.{u}} {D : X.IdealSheafData}
+public theorem contractionIso_hom_comp {X X₁ X₂ : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
     {b₁ : X ⟶ X₁} {b₂ : X ⟶ X₂} (h₁ : IsContractionOfExceptionalCurve D b₁)
     (h₂ : IsContractionOfExceptionalCurve D b₂) :
     b₁ ≫ (contractionIso h₁ h₂).hom = b₂ :=
@@ -386,7 +388,7 @@ public theorem contractionIso_hom_comp {X X₁ X₂ : Scheme.{u}} {D : X.IdealSh
 
 /-- `AlgebraicGeometry.contractionIso` is the only isomorphism compatible with the two
 contractions. -/
-public theorem eq_contractionIso {X X₁ X₂ : Scheme.{u}} {D : X.IdealSheafData}
+public theorem eq_contractionIso {X X₁ X₂ : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
     {b₁ : X ⟶ X₁} {b₂ : X ⟶ X₂} (h₁ : IsContractionOfExceptionalCurve D b₁)
     (h₂ : IsContractionOfExceptionalCurve D b₂) (e : X₁ ≅ X₂) (he : b₁ ≫ e.hom = b₂) :
     e = contractionIso h₁ h₂ :=
@@ -395,7 +397,7 @@ public theorem eq_contractionIso {X X₁ X₂ : Scheme.{u}} {D : X.IdealSheafDat
 /-- The inverse of `AlgebraicGeometry.contractionIso` carries the second contraction to the
 first. -/
 @[simp]
-public theorem contractionIso_inv_comp {X X₁ X₂ : Scheme.{u}} {D : X.IdealSheafData}
+public theorem contractionIso_inv_comp {X X₁ X₂ : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData}
     {b₁ : X ⟶ X₁} {b₂ : X ⟶ X₂} (h₁ : IsContractionOfExceptionalCurve D b₁)
     (h₂ : IsContractionOfExceptionalCurve D b₂) :
     b₂ ≫ (contractionIso h₁ h₂).inv = b₁ :=
@@ -407,3 +409,4 @@ public theorem contractionIso_inv_comp {X X₁ X₂ : Scheme.{u}} {D : X.IdealSh
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,6 +41,7 @@ In Situation [Stacks, Tag 0DIK] the objects `Kₙ` of `D(𝒪_{Xₙ})` are pseud
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -50,12 +51,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 /-- **Hom-vanishing through an adjunction.** Let `L ⊣ R` be an adjunction `D(𝒜') ⇄ D(𝒜)` whose
 right adjoint carries `M[-c]` to `G(M)[-c]`. If `K'` lives in degrees `≤ c` and `L K' ≅ K` with
@@ -64,13 +66,13 @@ theorem homology_hom_eq_zero_of_adjunction {C C' : Type*} [Category* C] [Abelian
     [HasDerivedCategory C] [Category* C'] [Abelian C'] [HasDerivedCategory C'] (G : C ⥤ C')
     {L : DerivedCategory C' ⥤ DerivedCategory C} {R : DerivedCategory C ⥤ DerivedCategory C'}
     (adj : L ⊣ R) (c : ℤ) (M : C)
-    (eM : R.obj ((singleFunctor C c).obj M) ≅ (singleFunctor C' c).obj (G.obj M))
+    (eM : R.obj ((_root_.DerivedCategory.singleFunctor C c).obj M) ≅ (_root_.DerivedCategory.singleFunctor C' c).obj (G.obj M))
     (K' : DerivedCategory C') (K : DerivedCategory C) (φ : L.obj K' ≅ K)
-    (hK' : ∀ i : ℤ, c < i → IsZero ((homologyFunctor C' i).obj K'))
-    (hK : ∀ i : ℤ, c ≤ i → IsZero ((homologyFunctor C i).obj K))
-    (g : (homologyFunctor C' c).obj K' ⟶ G.obj M) : g = 0 := by
-  have : K'.IsLE c := (isLE_iff _ _).2 hK'
-  have : K.IsLE c := (isLE_iff _ _).2 fun i hi => hK i hi.le
+    (hK' : ∀ i : ℤ, c < i → IsZero ((_root_.DerivedCategory.homologyFunctor C' i).obj K'))
+    (hK : ∀ i : ℤ, c ≤ i → IsZero ((_root_.DerivedCategory.homologyFunctor C i).obj K))
+    (g : (_root_.DerivedCategory.homologyFunctor C' c).obj K' ⟶ G.obj M) : g = 0 := by
+  have : K'.IsLE c := (_root_.DerivedCategory.isLE_iff _ _).2 hK'
+  have : K.IsLE c := (_root_.DerivedCategory.isLE_iff _ _).2 fun i hi => hK i hi.le
   obtain ⟨f, rfl⟩ := (bijective_homologyToSingle_of_isLE K' (G.obj M) c).2 g
   have h1 : φ.inv ≫ (adj.homEquiv _ _).symm (f ≫ eM.inv) = 0 :=
     (bijective_homologyToSingle_of_isLE K M c).1 ((hK c le_rfl).eq_of_src _ _)
@@ -89,6 +91,7 @@ theorem CategoryTheory.Adjunction.isZero_obj_of_forall_eq_zero {A A' : Type*} [C
   (IsZero.iff_id_eq_zero _).2 <| (adj.homEquiv _ _).injective ((h _ _).trans (h _ _).symm)
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -96,9 +99,9 @@ variable (D : SeparatedDerivedExistenceSystem.{u})
 
 /-- The inverse-limit base `Spec A` is affine. -/
 theorem isAffine_limitBaseObject :
-    IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
       (limitBaseObject D.system D.B D.containsLimitBase)) :=
-  inferInstanceAs (IsAffine (limitBase D.system))
+  inferInstanceAs (AlgebraicGeometry.IsAffine (limitBase D.system))
 
 /-- `X` is quasi-compact. -/
 theorem isQuasiCompactSpace_X :
@@ -237,3 +240,5 @@ theorem exists_isZero_homology_towerObj_gt_uniform :
 end SeparatedDerivedExistenceSystem
 
 end AlgebraicGeometry.Space
+end
+end Stacks

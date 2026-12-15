@@ -41,15 +41,17 @@ points are the composites of that comparison with the images of the given points
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **The comparison of Stacks 03FP, part (1) is natural in the test object.** -/
@@ -76,8 +78,9 @@ theorem changeBigSiteYonedaHom_naturality {W T : BigFppfOver B S hS} (d : W ⟶ 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **A cartesian square over a morphism of algebraic spaces, with representable corners, stays
@@ -123,3 +126,4 @@ theorem isPullback_changeBigSiteChart {X Y : AlgebraicSpaces B S hS} (f : X ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -35,9 +35,11 @@ continuous map of the first pullback projection.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,12 +53,12 @@ private theorem isGeometricallyIrreducible_of_isSepClosed
 geometrically irreducible. -/
 @[stacks 020J, ega "IV 4.4.4" "more general", ega "IV 4.5.9" "(b) ⇒ (a), special case"]
 public theorem geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed
-    (k : Type u) [Field k] [IsSepClosed k] (X : Scheme.{u})
-    (f : X ⟶ Spec (.of k)) [IrreducibleSpace X] : GeometricallyIrreducible f := by
-  refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ g ↦ ?_⟩
-  let : Algebra k K := (Spec.fullyFaithful.preimage g).unop.hom.toAlgebra
+    (k : Type u) [Field k] [IsSepClosed k] (X : AlgebraicGeometry.Scheme.{u})
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IrreducibleSpace X] : AlgebraicGeometry.GeometricallyIrreducible f := by
+  refine ⟨AlgebraicGeometry.geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ g ↦ ?_⟩
+  let : Algebra k K := (AlgebraicGeometry.Spec.fullyFaithful.preimage g).unop.hom.toAlgebra
   have := isGeometricallyIrreducible_of_isSepClosed k K
-  rw [← show Spec.map (CommRingCat.ofHom (algebraMap k K)) = g from by
+  rw [← show AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)) = g from by
     simp [RingHom.algebraMap_toAlgebra]]
   infer_instance
 
@@ -70,19 +72,20 @@ on irreducible components. -/
   ega "IV 4.5.6" "(i), special case"]
 public theorem bijOn_irreducibleComponents_baseChange_of_isSepClosed
     (k k' : Type u) [Field k] [IsSepClosed k] [Field k'] [Algebra k k']
-    (X : Scheme.{u}) (f : X ⟶ Spec (of k)) :
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (of k)) :
     Set.BijOn
       (fun Z ↦
-        (pullback.fst (C := Scheme.{u}) f (Spec.map (ofHom (algebraMap k k')))).base '' Z)
+        (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))).base '' Z)
       (irreducibleComponents
-        (pullback (C := Scheme.{u}) f (Spec.map (ofHom (algebraMap k k')))))
+        (pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))))
       (irreducibleComponents X) := by
   have := isGeometricallyIrreducible_of_isSepClosed k k'
-  let p := pullback.fst (C := Scheme.{u}) f (Spec.map (ofHom (algebraMap k k')))
-  let e := Scheme.Hom.irreducibleComponentsEquiv p p.isOpenMap
+  let p := pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (ofHom (algebraMap k k')))
+  let e := AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv p p.isOpenMap
   exact Set.InvOn.bijOn (f' := (p.base ⁻¹' ·))
     ⟨fun _ hZ => congrArg Subtype.val (e.symm_apply_apply ⟨_, hZ⟩),
       fun _ _ => Set.image_preimage_eq _ p.surjective⟩
     (fun _ hZ => (e ⟨_, hZ⟩).property) fun _ hT => (e.symm ⟨_, hT⟩).property
 
 end AlgebraicGeometry
+end Stacks

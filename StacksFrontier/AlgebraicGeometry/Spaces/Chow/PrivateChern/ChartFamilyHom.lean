@@ -36,15 +36,17 @@ and holds for `φ_{V₂}` holds for `φ_X`.
 * [Stacks Project, Tag 07S3](https://stacks.math.columbia.edu/tag/07S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
 
 namespace CartesianChartFamily
 
@@ -166,7 +168,7 @@ include hsq in
 /-- **The cartesian square at a surjective chart**: `F(V₂) = F_X ×_{G_X} G(V₂)`. -/
 theorem isPullback_glued
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       V₂.obj.hom) :
     IsPullback (F.quotientChart pr₁ pr₂ hsq) (yoneda.map (φ.siteApp V₂))
       (φ.glued pr₁ pr₂ hsq).hom (G.quotientChart pr₁ pr₂ hsq) := by
@@ -194,3 +196,4 @@ end CartesianChartFamily
 end AlgebraicGeometry.Space
 
 end
+end Stacks

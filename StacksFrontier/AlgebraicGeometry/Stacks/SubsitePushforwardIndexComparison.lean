@@ -58,9 +58,10 @@ a bijection.
 * [Stacks Project, Tag 0FN1](https://stacks.math.columbia.edu/tag/0FN1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.SubsitePushforward
 
@@ -93,7 +94,7 @@ Stacks 07AK; the remaining identifications are bijections. -/
 theorem bijective_sectionsPrecomp_indexComparison
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳) {Q : ObjectProperty 𝒴}
     (hPQ : ∀ x : P.FullSubcategory, Q (f.obj x.obj))
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
     (y : Q.FullSubcategory) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     (J : GrothendieckTopology (ambientTwoFibreProduct p𝒳 p𝒴 f c y))
     (hℱ : Presieve.IsSheaf J ((ambientProjection p𝒳 p𝒴 f c y).op ⋙ ℱ))
@@ -133,7 +134,7 @@ applies. -/
 theorem bijective_sectionsPrecomp_structuredArrowDownwards
     (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (f : 𝒳 ⥤ 𝒴) (P : ObjectProperty 𝒳) {Q : ObjectProperty 𝒴}
     (hPQ : ∀ x : P.FullSubcategory, Q (f.obj x.obj))
-    (h𝒴 : p𝒴.IsFiberedInGroupoids) (hf : f ⋙ p𝒴 = p𝒳) (c : p𝒴.ChoiceOfPullbacks)
+    (h𝒴 : (Functor.IsFiberedInGroupoids p𝒴)) (hf : f ⋙ p𝒴 = p𝒳) (c : (Functor.ChoiceOfPullbacks p𝒴))
     (y : Q.FullSubcategory) (ℱ : 𝒳ᵒᵖ ⥤ Type w)
     (J : GrothendieckTopology (ambientTwoFibreProduct p𝒳 p𝒴 f c y))
     (hℱ : Presieve.IsSheaf J ((ambientProjection p𝒳 p𝒴 f c y).op ⋙ ℱ))
@@ -186,3 +187,4 @@ theorem bijective_sectionsPrecomp_structuredArrowDownwards
 end CategoryTheory.SubsitePushforward
 
 end
+end Stacks

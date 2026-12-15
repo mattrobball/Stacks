@@ -32,13 +32,15 @@ over `Λ`, is the derived reduction `AlgebraicGeometry.ProEtale.derivedReduction
 * [Stacks Project, Tag 09C6](https://stacks.math.columbia.edu/tag/09C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   Stacks.ModuleSheaf.derivedMonoidal
@@ -46,21 +48,22 @@ attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
 /-- Local isomorphisms of presheaves of modules on `X_proét` are stable under tensor products;
 this is the hypothesis under which the tensor product of sheaves of modules is defined. It is
 recorded as an instance here because its search through the general criterion is expensive. -/
-instance isMonoidal_W_moduleCat (X : Scheme.{u}) (R : Type (max (u + 1) w)) [CommRing R] :
-    ((Scheme.ProEt.topology X).W (A := ModuleCat.{max (u + 1) w} R)).IsMonoidal :=
+instance isMonoidal_W_moduleCat (X : AlgebraicGeometry.Scheme.{u}) (R : Type (max (u + 1) w)) [CommRing R] :
+    ((AlgebraicGeometry.Scheme.ProEt.topology X).W (A := ModuleCat.{max (u + 1) w} R)).IsMonoidal :=
   inferInstance
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
 
 /-- The tower `n ↦ K ⊗_Λ^L \underline{Λ/Iⁿ}` of derived reductions of an object `K` of the
 derived category of sheaves of `Λ`-modules on `X_proét`, with the transition maps induced by
 the reductions `Λ/Iⁿ⁺¹ → Λ/Iⁿ`: the tower `Stacks.ModuleSheaf.derivedReductionTower` of the
 pro-étale site. -/
 abbrev derivedReductionTower
-    (K : DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) :
-    ℕᵒᵖ ⥤ DerivedCategory (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
-  Stacks.ModuleSheaf.derivedReductionTower (Scheme.ProEt.topology X) Λ I K
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) :
+    ℕᵒᵖ ⥤ DerivedCategory (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) :=
+  Stacks.ModuleSheaf.derivedReductionTower (AlgebraicGeometry.Scheme.ProEt.topology X) Λ I K
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

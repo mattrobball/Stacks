@@ -71,11 +71,13 @@ All names below are in the namespace `AlgebraicGeometry`.
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -95,13 +97,13 @@ theorem isLimitPreserving_curvesSmall
 algebraic stack represented by `S` is limit preserving in the sense of Artin's Axioms,
 Definition 07XL: its structure morphism is locally of finite presentation, being the identity,
 and Stacks 0CMX applies. -/
-theorem Stack.isLimitPreserving_schemeStack_id (S : Scheme.{u}) (hS : B.Contains S) :
+theorem Stack.isLimitPreserving_schemeStack_id (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     Deformation.Artin.IsLimitPreserving.{u, u, u, u + 1, u} B S hS
       (Stack.schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val :=
   (Stack.AlgebraicStacks.isLimitPreserving_of_isLocallyOfFinitePresentation B S hS _
     (Stack.isLocallyOfFinitePresentation_structureMorphism_schemeStack B S hS _
       (by
-        change LocallyOfFinitePresentation (B.inclusion.map (𝟙 _))
+        change AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (𝟙 _))
         simp only [CategoryTheory.Functor.map_id]
         infer_instance))).1
 
@@ -148,13 +150,13 @@ theorem isLocallyOfFinitePresentation_diagonal_curvesAlgebraicStack
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hE : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) (curvesAlgebraicStack B hZ h).val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) (curvesAlgebraicStack B hZ h).val.val.p
         (Stack.AlgebraicStacks.twoFibreProduct B integerBase hZ
           (Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h))
           (Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h))).val.val.p y
-        (CatFiberedInGroupoids.homFunctor (Stack.AlgebraicStacks.relativeDiagonal B integerBase hZ
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (Stack.AlgebraicStacks.relativeDiagonal B integerBase hZ
           (Stack.structureMorphism B integerBase hZ (curvesAlgebraicStack B hZ h))).hom))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     Space.IsLocallyOfFinitePresentation B integerBase hZ
       (algebraicSpaceMap B integerBase hZ U
         ((spacesOverSmallerBaseFunctor B U.left.obj integerBase U.left.property hZ U.hom).obj
@@ -174,7 +176,7 @@ diagonal `Δ_f : 𝒳 ⟶ 𝒳 ×_𝒴 𝒳` of a 1-morphism of algebraic stacks
 sense of Properties of Stacks, Section 04XB, then it is quasi-compact and quasi-separated there,
 which is quasi-separatedness of `f` (Stacks 04YW). -/
 theorem Stack.AlgebraicStacks.isQuasiSeparated_of_isRelativelyFinitePresentation_relativeDiagonal
-    (S : Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {𝒳 𝒴 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴)
     (hΔ : Stack.AlgebraicStacks.IsRelativelyFinitePresentation B S hS
       (Stack.AlgebraicStacks.relativeDiagonal B S hS f)) :
@@ -207,3 +209,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
 end AlgebraicGeometry
 
 end
+end Stacks

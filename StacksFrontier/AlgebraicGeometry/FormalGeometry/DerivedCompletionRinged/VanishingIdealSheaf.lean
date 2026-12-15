@@ -127,9 +127,10 @@ not proved.
 * [Stacks Project, Tag 0BK6](https://stacks.math.columbia.edu/tag/0BK6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped IsMulCommutative
 
 attribute [local instance] HasDerivedCategory.standard
@@ -137,6 +138,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u v
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, max u v})
 
@@ -295,3 +297,4 @@ end Compare
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

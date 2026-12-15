@@ -118,8 +118,8 @@ theorem modificationInfinityLift_comp_projection :
 /-- The morphism `E' = W'_∞ ×_{X'} Z' ⟶ E = W_∞ ×_X Z` of the inverse images of `Z' = Z ×_X X'`
 and of `Z` induced by `k`. -/
 def modificationExceptionalLift (z : Z ⟶ X) :
-    pullback (modificationProjectionAtInfinity (h ≫ f) b') (pullback.snd z h) ⟶
-      pullback (modificationProjectionAtInfinity f b) z :=
+    Limits.pullback (modificationProjectionAtInfinity (h ≫ f) b') (pullback.snd z h) ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) z :=
   pullback.lift (pullback.fst _ _ ≫ modificationInfinityLift h k hk)
     (pullback.snd _ _ ≫ pullback.fst z h) (by
       rw [Category.assoc, modificationInfinityLift_comp_projection,
@@ -188,8 +188,8 @@ private instance isProper_modificationBaseChangeLift [IsProper (modificationProj
 /-- The morphism of base changes `W'_∞ ×_{X'} V ⟶ W_∞ ×_X V` of the fibres at infinity induced by
 `k`. -/
 private def modificationInfinityBaseChangeLift {V : Scheme.{u}} (g' : V ⟶ X') :
-    pullback (modificationProjectionAtInfinity (h ≫ f) b') g' ⟶
-      pullback (modificationProjectionAtInfinity f b) (g' ≫ h) :=
+    Limits.pullback (modificationProjectionAtInfinity (h ≫ f) b') g' ⟶
+      Limits.pullback (modificationProjectionAtInfinity f b) (g' ≫ h) :=
   pullback.lift (pullback.fst _ _ ≫ modificationInfinityLift h k hk) (pullback.snd _ _) (by
     rw [Category.assoc, modificationInfinityLift_comp_projection h k hk,
       pullback.condition_assoc])
@@ -403,7 +403,7 @@ theorem bivariantRestriction_localizedModificationClass
     (hq : BivariantClass.VanishesOver q (t ≫ modificationInclusionAtInfinity f b))
     (hq' : BivariantClass.VanishesOver q'
       (t' ≫ modificationInclusionAtInfinity (h ≫ f) (baseChangedModification f b h)))
-    (hqq' : ∀ {Y : Scheme.{u}} (y : Y ⟶ pullback b (familyBaseChange f h))
+    (hqq' : ∀ {Y : Scheme.{u}} (y : Y ⟶ Limits.pullback b (familyBaseChange f h))
       [LocallyOfFiniteType y] [LocallyOfFiniteType (y ≫ pullback.fst b (familyBaseChange f h))]
       (k : ℤ) (γ : chowGroup C
         (y ≫ (modificationProjection (h ≫ f) (baseChangedModification f b h) ≫ (h ≫ f))) k)

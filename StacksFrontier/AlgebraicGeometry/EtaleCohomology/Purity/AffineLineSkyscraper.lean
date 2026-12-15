@@ -29,7 +29,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] {ℓ : ℕ} (hℓ : IsUnit (ℓ 
 
 omit [IsAlgClosed k] in
 /-- `j⁻¹ μ_ℓ` is killed by `ℓ`, on every stalk. -/
-theorem nsmul_eq_zero_stalk_rootsOfUnityPunctured (t : GeometricPoint (punctured k).toScheme)
+theorem nsmul_eq_zero_stalk_rootsOfUnityPunctured (t : AlgebraicGeometry.GeometricPoint (punctured k).toScheme)
     (a : (smallEtaleStalkAb t.hom).obj (rootsOfUnityPunctured k (ℓ := ℓ))) : ℓ • a = 0 := by
   have hμ : ℓ • 𝟙 (Stacks.Kummer.rootsOfUnitySheaf.{u, 0} (affineLine k) ℓ) = 0 := by
     rw [← cancel_mono (Stacks.Kummer.rootsOfUnityι.{u, 0} (affineLine k) ℓ), Preadditive.nsmul_comp,

@@ -31,7 +31,7 @@ Stacks 0FHM compares it with the action `a ↦ pr₂,*(γ(c) ∪ pr₁^*a)` of S
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory MonoidalCategory CategoryTheory.GradedCategory Stacks.Chow
+open AlgebraicGeometry CategoryTheory MonoidalCategory _root_.Stacks.CategoryTheory.GradedCategory Stacks.Chow
 
 universe u w
 
@@ -187,7 +187,7 @@ theorem corrMapG_of_val_eq_graphHom {P Q : (SmoothProjectiveScheme k).FullSubcat
     (f : WeilData.dz P ⟶ WeilData.dz Q) (hf : DegreeZero.val f = graphHom g) (n : ℤ)
     (x : (G.cohAlg P).grade n) :
     (G.corrMapG f n x : (G.cohAlg Q).Total) = G.cohPull g x := by
-  rw [coe_corrMapG, coe_eq_of_gradeEquiv G n x, cohPull, Functor.cohomologyMap_of]
+  rw [coe_corrMapG, coe_eq_of_gradeEquiv G n x, cohPull, CategoryTheory.Functor.cohomologyMap_of]
   congr 1
   change (G.functorTK.map (corrHom f) n).hom _ = _
   rw [corrHom_of_val_eq_graphHom g f hf]

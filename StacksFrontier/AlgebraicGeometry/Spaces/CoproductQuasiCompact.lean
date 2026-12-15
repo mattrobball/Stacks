@@ -39,13 +39,15 @@ made a local instance here.
 * [Stacks Project, Tag 040T](https://stacks.math.columbia.edu/tag/040T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The schemes of a big fppf site are closed under finite coproducts, so the underlying
 category of the site has them: a finite coproduct of schemes below the cutoff is below the
@@ -57,9 +59,9 @@ theorem BigFppfSite.hasFiniteCoproducts_schemes (B : BigFppfSite.{u}) :
       (fun J _ ↦ by
         refine ⟨?_⟩
         rintro X ⟨hX⟩
-        set Y : J → Scheme.{u} := fun i ↦ hX.diag.obj ⟨i⟩ with hY
-        have hYsize : ∀ i, (Y i).size < B.cutoff := fun i ↦ hX.prop_diag_obj ⟨i⟩
-        have hsum : (∐ Y).size < B.cutoff :=
+        set Y : J → AlgebraicGeometry.Scheme.{u} := fun i ↦ hX.diag.obj ⟨i⟩ with hY
+        have hYsize : ∀ i, (AlgebraicGeometry.Scheme.size (Y i)) < B.cutoff := fun i ↦ hX.prop_diag_obj ⟨i⟩
+        have hsum : (AlgebraicGeometry.Scheme.size (∐ Y)) < B.cutoff :=
           Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
             Cardinal.mk_le_aleph0 Y hYsize
         have hsumColim : IsColimit ((Cocone.precompose
@@ -67,7 +69,7 @@ theorem BigFppfSite.hasFiniteCoproducts_schemes (B : BigFppfSite.{u}) :
           (IsColimit.precomposeHomEquiv (Discrete.natIsoFunctor (F := hX.diag)).symm
             hX.cocone).symm hX.isColimit
         let eX : X ≅ ∐ Y := hsumColim.coconePointUniqueUpToIso (coproductIsCoproduct Y)
-        change X.size < B.cutoff
+        change (AlgebraicGeometry.Scheme.size X) < B.cutoff
         rw [Scheme.size_congr eX]
         exact hsum)
   change HasFiniteCoproducts (schemeSizeBelow B.cutoff).FullSubcategory
@@ -77,7 +79,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The big fppf category over `S` has finite coproducts, being a slice of a category with
 finite coproducts over an object. -/
@@ -134,7 +136,7 @@ theorem isQuasiCompactSpace_finiteCoproduct {I : Type v} [Finite I]
   have hWopen (j) : IsOpenSubspace B S hS (W j) :=
     isOpenSubspace_range_cofan_inj ι' hG' j (hF' j)
   have hcover : IsZariskiCover B S hS (ULift.{u} (Fin (Fintype.card I))) W :=
-    ⟨hWopen, Sheaf.isLocallySurjective_sigmaDesc_of_range_le _ ι' hG' (fun j ↦ (W j).ι)
+    ⟨hWopen, CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_of_range_le _ ι' hG' (fun j ↦ (W j).ι)
       fun j ↦ by rw [Subfunctor.range_ι]⟩
   have hpoints := (isZariskiCover_iff_iUnion_points B S hS G.obj hAlg _ W hWopen).mp hcover
   -- Each range is the continuous image of the quasi-compact point space of a summand.
@@ -161,3 +163,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

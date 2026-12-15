@@ -83,7 +83,7 @@ elsewhere, as `…TopDegreeBaseChange.isIso_topDirectImageBaseChangeMap`
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 open Stacks.Cohomology.DerivedSectionsLeray
 open Stacks.Cohomology.AffineBase

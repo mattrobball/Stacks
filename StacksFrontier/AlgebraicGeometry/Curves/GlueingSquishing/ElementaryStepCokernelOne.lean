@@ -66,7 +66,7 @@ theorem finrank_cohomologyOverField_zero_cokernel_eq_one_of_isGlueingTwoPoints
     [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (a b : Spec (.of k) ⟶ X')
     (h : AlgebraicGeometry.IsGlueingTwoPoints f a b) :
-    Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k (X ↘ Spec (.of k))
       (cokernel (structureUnitHom f)) 0) = 1 := by
   obtain ⟨ha, hb, -, hfover, -, -, -, -, hab, -, ⟨W, hWset, hWiso⟩, -, hdesc, hsurj⟩ := h
   have := hWiso
@@ -137,28 +137,28 @@ constant dual number**, over any neighbourhood of the contracted point. This is
 open rather than over the whole space. -/
 theorem sectionsToDualNumber_constHom {k : Type u} [Field k] {Y : Scheme.{u}}
     [Y.Over (Spec (.of k))] (η : Spec (.of (DualNumber k)) ⟶ Y)
-    (hη : η ≫ (Y ↘ Spec (.of k)) = dualNumberToBase k) (U : Y.Opens)
+    (hη : η ≫ (Y ↘ Spec (.of k)) = AlgebraicGeometry.dualNumberToBase k) (U : Y.Opens)
     (hU : η.base (IsLocalRing.closedPoint (DualNumber k)) ∈ U)
     (hUle : U ≤ (Y ↘ Spec (.of k)) ⁻¹ᵁ ⊤) (c : k) :
-    Stacks.SquishSheafSequence.sectionsToDualNumber η U hU (constHom Y U hUle c)
+    Stacks.SquishSheafSequence.sectionsToDualNumber η U hU (AlgebraicGeometry.constHom Y U hUle c)
       = algebraMap k (DualNumber k) c := by
   have hres : (Y.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom
-      (constHom Y ⊤ (by simp) c) = constHom Y U hUle c :=
+      (AlgebraicGeometry.constHom Y ⊤ (by simp) c) = AlgebraicGeometry.constHom Y U hUle c :=
     constHom_res (le_top : U ≤ ⊤) (by simp) hUle c
   rw [← hres, Stacks.SquishSheafSequence.sectionsToDualNumber_res η (le_top : U ≤ ⊤) hU
-    (constHom Y ⊤ (by simp) c), constHom_top Y (by simp) c]
+    (AlgebraicGeometry.constHom Y ⊤ (by simp) c), constHom_top Y (by simp) c]
   exact Stacks.SquishSheafSequence.germ_stalkClosedPointTo_const' η hη c
 
 /-- An epimorphism onto the additive skyscraper sheaf with fibre `k` is nonzero. -/
 theorem ne_zero_of_epi_skyscraperAddSheaf {k : Type u} [Field k] {X : Scheme.{u}} {x : X}
-    {F : TopCat.Sheaf AddCommGrpCat.{u} X} (ψ : F ⟶ skyscraperAddSheaf (k := k) X x)
+    {F : TopCat.Sheaf AddCommGrpCat.{u} X} (ψ : F ⟶ AlgebraicGeometry.skyscraperAddSheaf (k := k) X x)
     [Epi ψ] : ψ ≠ 0 := by
   intro hψ0
-  have hid : 𝟙 (skyscraperAddSheaf (k := k) X x) = 0 :=
+  have hid : 𝟙 (AlgebraicGeometry.skyscraperAddSheaf (k := k) X x) = 0 :=
     (cancel_epi ψ).mp (by rw [Category.comp_id, hψ0, Limits.zero_comp])
   have hone :
       Stacks.SquishSheafSequence.skyscraperAddSheafMk X x (Opens.mem_top x) (1 : k) = 0 :=
-    congrArg (fun m : skyscraperAddSheaf (k := k) X x ⟶ skyscraperAddSheaf (k := k) X x =>
+    congrArg (fun m : AlgebraicGeometry.skyscraperAddSheaf (k := k) X x ⟶ AlgebraicGeometry.skyscraperAddSheaf (k := k) X x =>
       ConcreteCategory.hom (m.hom.app (op (⊤ : X.Opens)))
         (Stacks.SquishSheafSequence.skyscraperAddSheafMk X x (Opens.mem_top x) (1 : k))) hid
   exact one_ne_zero (Stacks.SquishSheafSequence.skyscraperAddSheafMk_injective (k := k) X x
@@ -175,7 +175,7 @@ theorem finrank_cohomologyOverField_zero_cokernel_eq_one_of_isSquishingTangentVe
     [X'.Over (Spec (.of k))] [X.Over (Spec (.of k))]
     (f : X' ⟶ X) (θ : Spec (.of (DualNumber k)) ⟶ X')
     (h : AlgebraicGeometry.IsSquishingTangentVector f θ) :
-    Module.finrank k (cohomologyOverField k (X ↘ Spec (.of k))
+    Module.finrank k (AlgebraicGeometry.cohomologyOverField k (X ↘ Spec (.of k))
       (cokernel (structureUnitHom f)) 0) = 1 := by
   obtain ⟨ψ, hzero, hshort, hψ⟩ :=
     Stacks.SquishSheafSequence.shortExact_of_isSquishingTangentVector f θ h
@@ -189,14 +189,14 @@ theorem finrank_cohomologyOverField_zero_cokernel_eq_one_of_isSquishingTangentVe
   · intro U hU c s
     rw [app_constHom f hfover U (by simp) (by simp) c]
     have hmul : Stacks.SquishSheafSequence.sectionsToDualNumber θ (f ⁻¹ᵁ U) hU
-          (constHom X' (f ⁻¹ᵁ U) (by simp) c * s) =
+          (AlgebraicGeometry.constHom X' (f ⁻¹ᵁ U) (by simp) c * s) =
         Stacks.SquishSheafSequence.sectionsToDualNumber θ (f ⁻¹ᵁ U) hU
-            (constHom X' (f ⁻¹ᵁ U) (by simp) c) *
+            (AlgebraicGeometry.constHom X' (f ⁻¹ᵁ U) (by simp) c) *
           Stacks.SquishSheafSequence.sectionsToDualNumber θ (f ⁻¹ᵁ U) hU s :=
       map_mul _ _ _
     have hc := sectionsToDualNumber_constHom θ hθ (f ⁻¹ᵁ U) hU (by simp) c
     change (Stacks.SquishSheafSequence.sectionsToDualNumber θ (f ⁻¹ᵁ U) hU
-      (constHom X' (f ⁻¹ᵁ U) (by simp) c * s)).snd = _
+      (AlgebraicGeometry.constHom X' (f ⁻¹ᵁ U) (by simp) c * s)).snd = _
     rw [hmul, hc, TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.snd_mul,
       TrivSqZeroExt.fst_inl, TrivSqZeroExt.snd_inl, smul_zero, add_zero, smul_eq_mul]
     exact congrArg (fun y : k => c * y)
@@ -250,7 +250,7 @@ theorem genus_eq_add_one_of_isGlueingTwoPoints (k : Type u) [Field k] [IsAlgClos
     (hcc : ConnectedComponents.mk (a.base (IsLocalRing.closedPoint k)) =
       ConnectedComponents.mk (b.base (IsLocalRing.closedPoint k)))
     (hdim : topologicalKrullDim X ≤ 1) (hdim' : topologicalKrullDim X' ≤ 1) :
-    (genus (X ↘ Spec (.of k)) : ℤ) = (genus (f ≫ X ↘ Spec (.of k)) : ℤ) + 1 := by
+    (AlgebraicGeometry.genus (X ↘ Spec (.of k)) : ℤ) = (AlgebraicGeometry.genus (f ≫ X ↘ Spec (.of k)) : ℤ) + 1 := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hfin, ⟨W, hWset, hWiso⟩, hker, -, -⟩ := id h
   have := hfin
   have := hWiso
@@ -285,7 +285,7 @@ theorem genus_eq_add_one_of_isSquishingTangentVector (k : Type u) [Field k] [IsA
     [IsProper (X ↘ Spec (.of k))] [IsProper (X' ↘ Spec (.of k))]
     [AlgebraicGeometry.IsReduced X']
     (hdim : topologicalKrullDim X ≤ 1) (hdim' : topologicalKrullDim X' ≤ 1) :
-    (genus (X ↘ Spec (.of k)) : ℤ) = (genus (f ≫ X ↘ Spec (.of k)) : ℤ) + 1 := by
+    (AlgebraicGeometry.genus (X ↘ Spec (.of k)) : ℤ) = (AlgebraicGeometry.genus (f ≫ X ↘ Spec (.of k)) : ℤ) + 1 := by
   obtain ⟨ψ, hzero, hshort, -⟩ :=
     Stacks.SquishSheafSequence.shortExact_of_isSquishingTangentVector f θ h
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hfin, ⟨W, hWset, hWiso⟩, -⟩ := id h

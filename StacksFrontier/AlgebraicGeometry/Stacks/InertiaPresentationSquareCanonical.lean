@@ -55,16 +55,18 @@ the conclusion.
 * [Stacks Project, Tag 06PR](https://stacks.math.columbia.edu/tag/06PR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B S hS)}
   (P : GroupoidPresentation B S hS 𝒳.val)
 
 /-- **The canonical input of Stacks 06PR.** The six data
@@ -99,7 +101,7 @@ of `AlgebraicGeometry.Stack.inertiaPresentationSquare`, built from the canonical
 `AlgebraicGeometry.Stack.inertiaQuotientStackInput` and hence depending on nothing but the
 presentation. -/
 noncomputable def presentationInertiaSquare :
-    Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳)
+    CategoryTheory.Bicategory.TwoCommSq (inertiaCatProjection B S hS 𝒳)
       (presentationObjectProjection B S hS P ≫ presentationMorphism B S hS P) :=
   inertiaPresentationSquare B S hS P (inertiaQuotientStackInput P)
 
@@ -135,7 +137,7 @@ second assertion of Stacks 06PB) pasted onto the inertia square of Stacks 06R5 f
 presentation — and the only datum it consumes is the presentation. -/
 @[stacks 06PR "the diagram is 2-cartesian"]
 noncomputable def isTwoFibreProduct_presentationInertiaSquare :
-    Bicategory.IsTwoFibreProduct (presentationInertiaSquare P) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (presentationInertiaSquare P) :=
   isTwoFibreProduct_inertiaPresentationSquare B S hS P (inertiaQuotientStackInput P)
 
 /-- **Stacks 06PR**, in propositional form: for a presentation `[U/R] ⟶ 𝒳` the diagram of the
@@ -143,9 +145,10 @@ stack of the stabilizer, the stack of the object space, the inertia of `𝒳` an
 product diagram. -/
 @[stacks 06PR "the diagram is a fibre product diagram"]
 theorem nonempty_isTwoFibreProduct_presentationInertiaSquare :
-    Nonempty (Bicategory.IsTwoFibreProduct (presentationInertiaSquare P)) :=
+    Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (presentationInertiaSquare P)) :=
   ⟨isTwoFibreProduct_presentationInertiaSquare P⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

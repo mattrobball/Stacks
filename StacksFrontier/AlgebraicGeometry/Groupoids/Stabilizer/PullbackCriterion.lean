@@ -31,9 +31,10 @@ source and target itself.
   the underlying morphisms of schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory
 open Stacks.Groupoids
 
@@ -131,3 +132,4 @@ theorem isPullback_stabilizerMap_left_of_isPullback_source
 end AlgebraicGeometry
 
 end
+end Stacks

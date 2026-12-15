@@ -81,7 +81,7 @@ theorem twistOrdCochainEquiv_twistScalarSheafMap {i : ℕ} {d e : ℤ}
     (hk : (i : ℤ) + d = e) (p : ℕ)
     (s : CechCochains.OrdCochain (X := TopCat.of (AlgebraicGeometry.Proj (polyGrading R n)))
       (basicOpenXAtUniverse R n)
-      (abSections (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
+      (abSections (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading R n) d)) p) :
     twistOrdCochainEquiv R n e p
         (ConcreteCategory.hom (ordCochainModuleMap
           (⊤ : (AlgebraicGeometry.Proj (polyGrading R n)).Opens) (basicOpenXAtUniverse R n)

@@ -25,11 +25,13 @@ comparison isomorphism, in both variables.
   isomorphism `T₂(G_A K, G_B L) ≅ G_D(T₁(K, L))` commutes with the shifts in both variables.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -133,7 +135,7 @@ theorem derivedBifunctorModelIso_hom_commShift₂Int :
     (@kFlatToDerived _ _ _ _ _ _ _ _ _ F _ _ _ hD₂) _ _ (Iso.refl _) ?_ ?_ ?_ ?_
   · intro X₁
     have := c₂.commShift_app X₁
-    refine NatTrans.commShift_of_eq
+    refine CategoryTheory.NatTrans.commShift_of_eq
         (θ := (Functor.associator (@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁) GB
           (T₂.obj (GA.obj ((@kFlatQLeft _ _ _ _ _ _ _ _ _ F _ _ _ hA₁).obj X₁)))).inv ≫
       Functor.whiskerLeft (@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁ ⋙ GB)
@@ -150,7 +152,7 @@ theorem derivedBifunctorModelIso_hom_commShift₂Int :
         (@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁)).obj T₁).CommShift₂Int :=
       inferInstanceAs ((@kFlatQLeft _ _ _ _ _ _ _ _ _ F _ _ _ hA₁ ⋙ (T₁ ⋙
         (Functor.whiskeringLeft _ _ _).obj (@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁))).CommShift₂Int)
-    refine NatTrans.commShift_of_eq (θ := (Functor.associator _ _ _).inv ≫
+    refine CategoryTheory.NatTrans.commShift_of_eq (θ := (Functor.associator _ _ _).inv ≫
       Functor.whiskerRight (j₁.hom.app X₁) GD ≫
       (Functor.associator (kFlatObjects F).ι
         ((homotopyBifunctor F).obj ((kFlatObjectsLeft F).ι.obj X₁) ⋙
@@ -166,7 +168,7 @@ theorem derivedBifunctorModelIso_hom_commShift₂Int :
     simp [kFlatToDerivedModelIso, j₁, T₁]
   · intro X₂
     have := c₂.commShift_flipApp X₂
-    refine NatTrans.commShift_of_eq
+    refine CategoryTheory.NatTrans.commShift_of_eq
         (θ := (Functor.associator (@kFlatQLeft _ _ _ _ _ _ _ _ _ F _ _ _ hA₁) GA
           (T₂.flip.obj (GB.obj ((@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁).obj X₂)))).inv ≫
       Functor.whiskerRight iL.hom
@@ -184,7 +186,7 @@ theorem derivedBifunctorModelIso_hom_commShift₂Int :
         (@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁)).obj T₁).CommShift₂Int :=
       inferInstanceAs ((@kFlatQLeft _ _ _ _ _ _ _ _ _ F _ _ _ hA₁ ⋙ (T₁ ⋙
         (Functor.whiskeringLeft _ _ _).obj (@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁))).CommShift₂Int)
-    refine NatTrans.commShift_of_eq
+    refine CategoryTheory.NatTrans.commShift_of_eq
         (θ := (Functor.associator (@kFlatQLeft _ _ _ _ _ _ _ _ _ F _ _ _ hA₁)
         (T₁.flip.obj ((@kFlatQ _ _ _ _ _ _ _ _ _ F _ _ _ hB₁).obj X₂)) GD).inv ≫
       Functor.whiskerRight (j₁.hom.flipApp X₂) GD ≫
@@ -204,3 +206,4 @@ theorem derivedBifunctorModelIso_hom_commShift₂Int :
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

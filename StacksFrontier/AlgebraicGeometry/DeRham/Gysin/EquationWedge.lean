@@ -89,13 +89,15 @@ closed subscheme cut out by the functions, is `AlgebraicGeometry.Scheme.Hom.gysi
 * [Stacks Project, Tag 0FQW](https://stacks.math.columbia.edu/tag/0FQW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace SheafOfModules.GradedAlgebra
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J RingCat}
 
@@ -165,8 +167,9 @@ theorem prodDegOne_map (A : SheafOfModules.GradedAlgebra R) {U V : Cᵒᵖ} (h :
 end SheafOfModules.GradedAlgebra
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The degree-one relative differential form `d b` of a local section `b` of the structure
 sheaf: the universal relative derivation of `b`, read in the algebra of relative differential
@@ -242,3 +245,4 @@ theorem gysinWedgeHom_empty_apply (π : X ⟶ S) (f : Fin 0 → Γ(X, ⊤)) (p :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

@@ -20,21 +20,23 @@ Stacks 065Z. Both directions are per-point: (1) ⟹ (2) reads (1) at the images 
 * `AlgebraicGeometry.Space.geometricPointwiseBaseChange_iff_affineChartwiseBaseChange_of`
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Conditions (1) and (2) of Stacks 0DKG are equivalent**, given the étale transport `hc` of
 the map 0DKF and its identification `h42` on cartesian squares of affine schemes. -/
@@ -46,10 +48,10 @@ theorem geometricPointwiseBaseChange_iff_affineChartwiseBaseChange_of
     (K' : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X')))
     (hK' : QcohDerived B S hS X' K')
     (φ : (smallEtaleDerivedModulePullback B S hS g').obj K ⟶ K')
-    (hc : ∀ (U V V' U' : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    (hc : ∀ (U V V' U' : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (a : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X)
       (b : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶ Y)
       (c : (⟨yoneda.obj V', isAlgebraicSpace_yoneda B S hS V'⟩ : AlgebraicSpaces B S hS) ⟶ Y')
@@ -74,10 +76,10 @@ theorem geometricPointwiseBaseChange_iff_affineChartwiseBaseChange_of
           (smallEtaleDerivedModulePullbackCongr B S hS ha').hom.app K ≫
           (smallEtaleDerivedModulePullbackCompIso B S hS a' g').inv.app K ≫
           (smallEtaleDerivedModulePullback B S hS a').map φ) n))
-    (h42 : ∀ {U V V' U' : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
-      [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    (h42 : ∀ {U V V' U' : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V')]
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
       (f₀ : U ⟶ V) (g₀ : V' ⟶ V) (f₀' : U' ⟶ V') (g₀' : U' ⟶ U) (w₀ : g₀' ≫ f₀ = f₀' ≫ g₀),
       IsPullback g₀' f₀' f₀ g₀ →
       ∀ (K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
@@ -113,3 +115,5 @@ theorem geometricPointwiseBaseChange_iff_affineChartwiseBaseChange_of
         (h2.isIso U V V' U' a b c a' f₀ g₀ f₀' g₀' hpb.w ha hb hc' hpb hfa hgb hfc ha') x'' n)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

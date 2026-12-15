@@ -97,7 +97,7 @@ section Family
 
 variable (Λ : Type) [Ring Λ] {Z U U₀ V : Scheme.{u}} (i : Z ⟶ U) [IsFinite i] (j : U₀ ⟶ U)
   [IsOpenImmersion j] (g : U ⟶ V) [IsSeparated g] [LocallyOfFiniteType g] [QuasiCompact g]
-  [CompactSpace V] [QuasiSeparatedSpace V] (jg : CompactificationOf (Over.mk g)) [IsProper (i ≫ g)]
+  [CompactSpace V] [QuasiSeparatedSpace V] (jg : AlgebraicGeometry.CompactificationOf (Over.mk g)) [IsProper (i ≫ g)]
   {J : Type*} [Category* J] (TG : J ⥤ EtaleModules.{u, 0} Λ U) (TM : J ⥤ EtaleModules.{u, 0} Λ Z)
 
 /-- The torsion sheaves: killed by a positive integer. -/

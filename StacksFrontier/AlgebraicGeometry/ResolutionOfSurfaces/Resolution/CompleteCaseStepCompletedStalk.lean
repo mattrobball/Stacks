@@ -48,13 +48,15 @@ Completeness enters only through precompleteness, which is all that [Stacks, Tag
 * [Stacks Project, Tag 0BGN](https://stacks.math.columbia.edu/tag/0BGN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Excellence ascends along algebras essentially of finite type. -/
 private theorem isExcellent_of_essFiniteType {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
@@ -66,7 +68,7 @@ excellent.** The local rings of the base are localizations of it, and the local 
 scheme are essentially of finite type over those ([Stacks, Tag 07QU]). -/
 @[ega "IV 7.8.3" "(ii), special case"]
 theorem isExcellent_stalk_of_locallyOfFiniteType_of_isExcellent (R : Type u) [CommRing R]
-    (hR : IsExcellent R) {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f]
+    (hR : IsExcellent R) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f]
     (x : X) : IsExcellent (X.presheaf.stalk x) := by
   let q := f.base x
   have : q.asIdeal.IsPrime := q.isPrime
@@ -75,28 +77,28 @@ theorem isExcellent_stalk_of_locallyOfFiniteType_of_isExcellent (R : Type u) [Co
     have : Algebra.EssFiniteType R (Localization.AtPrime q.asIdeal) :=
       Algebra.EssFiniteType.of_isLocalization _ q.asIdeal.primeCompl
     exact isExcellent_of_essFiniteType hR
-  have hbase : IsExcellent ((Spec (.of R)).presheaf.stalk q) := by
-    let e := (Spec.stalkIso (.of R) q).commRingCatIsoToRingEquiv.symm
-    let : Algebra (Localization.AtPrime q.asIdeal) ((Spec (.of R)).presheaf.stalk q) :=
+  have hbase : IsExcellent ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk q) := by
+    let e := (AlgebraicGeometry.Spec.stalkIso (.of R) q).commRingCatIsoToRingEquiv.symm
+    let : Algebra (Localization.AtPrime q.asIdeal) ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk q) :=
       e.toRingHom.toAlgebra
     have : Algebra.EssFiniteType (Localization.AtPrime q.asIdeal)
-        ((Spec (.of R)).presheaf.stalk q) := by
+        ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk q) := by
       rw [← RingHom.essFiniteType_algebraMap]
       exact (RingHom.FiniteType.of_surjective _ e.surjective).essFiniteType
     exact isExcellent_of_essFiniteType hloc
   -- the local ring of `X` is essentially of finite type over it
   algebraize [(f.stalkMap x).hom]
-  have hess : Algebra.EssFiniteType ((Spec (.of R)).presheaf.stalk q) (X.presheaf.stalk x) := by
+  have hess : Algebra.EssFiniteType ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk q) (X.presheaf.stalk x) := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFiniteType.stalkMap f x
+    exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   exact isExcellent_of_essFiniteType hbase
 
 /-- **The local rings of a scheme locally of finite type over a Noetherian complete local ring
 are excellent.** The base is excellent ([Stacks, Tag 07QW]). -/
 @[ega "IV 7.8.3" "more general"]
 theorem isExcellent_stalk_of_locallyOfFiniteType_of_isPrecomplete (R : Type u) [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (x : X) :
+    [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsExcellent (X.presheaf.stalk x) :=
   isExcellent_stalk_of_locallyOfFiniteType_of_isExcellent R
     ((isExcellent_of_standard_classes_and_finiteType.{u, u}).2.1 R) f x
@@ -104,8 +106,8 @@ theorem isExcellent_stalk_of_locallyOfFiniteType_of_isPrecomplete (R : Type u) [
 /-- **The local rings of a scheme locally of finite type over a Noetherian complete local ring
 are Nagata rings**, being excellent ([Stacks, Tag 07QV]). -/
 theorem isNagataRing_stalk_of_locallyOfFiniteType_of_isPrecomplete (R : Type u) [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (x : X) :
+    [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     IsNagataRing (X.presheaf.stalk x) :=
   isNagataRing_of_isQuasiExcellent
     (isExcellent_stalk_of_locallyOfFiniteType_of_isPrecomplete R f x).1
@@ -129,8 +131,8 @@ theorem isNormalDomain_adicCompletion_of_isExcellent (A : Type u) [CommRing A] [
 complete local ring is a normal domain**, the local ring being excellent. -/
 @[sga "4 XV 3.4" "special case"]
 theorem isNormalDomain_adicCompletion_stalk_of_locallyOfFiniteType (R : Type u) [CommRing R]
-    [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (x : X)
+    [IsNoetherianRing R] [IsLocalRing R] [IsPrecomplete (maximalIdeal R) R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : IsNormalRing (X.presheaf.stalk x)) :
     IsNormalDomain (AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x)) :=
   isNormalDomain_adicCompletion_of_isExcellent _
@@ -139,3 +141,4 @@ theorem isNormalDomain_adicCompletion_stalk_of_locallyOfFiniteType (R : Type u) 
 end AlgebraicGeometry
 
 end
+end Stacks

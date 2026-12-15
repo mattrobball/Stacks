@@ -68,6 +68,7 @@ categories of the components would then not be those of the base's Stacks 0D9T.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
 attribute [local instance]
@@ -79,7 +80,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 /-! ### The degree-one chase, over arbitrary categories -/
 
@@ -213,6 +214,7 @@ end CategoryTheory
 /-! ### The four statements about the strict components -/
 
 namespace AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -225,7 +227,7 @@ attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmen
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_strictRingedToposHom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Strict
 
@@ -251,7 +253,7 @@ def StrictPairRealization : Prop :=
   ∀ (K₀ : spacesEtaleDerivedModules B S hS (X.obj (op (SimplexCategory.mk 0))))
     (α : (spacesEtaleDerivedPull B S hS (X.δ (1 : Fin 2))).obj K₀ ≅
       (spacesEtaleDerivedPull B S hS (X.δ (0 : Fin 2))).obj K₀),
-    @IsHypercoverDescentCocycle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
+    @CategoryTheory.IsHypercoverDescentCocycle _ _ (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
       (fun f => spacesEtaleDerivedPull B S hS f)
       (fun f g => spacesEtaleDerivedPullComp B S hS f g) _ _ _ (X.δ (1 : Fin 2)) (X.δ (0 : Fin 2))
       (X.δ (2 : Fin 3)) (X.δ (0 : Fin 3)) (X.δ (1 : Fin 3)) _ α →
@@ -287,7 +289,7 @@ def StrictAugmentationTransitionCoherent {Z : AlgebraicSpaces B S hS}
     (a : X ⟶ (Functor.const _).obj Z) : Prop :=
   ∀ ⦃m n : SimplexCategory⦄ (φ : m ⟶ n) (hk : X.map φ.op ≫ a.app (op m) = a.app (op n))
     (M : spacesEtaleDerivedModules B S hS Z),
-    @IsRealizedHypercoverTriangle _ _ _ _ (AlgebraicSpaces B S hS) _
+    @CategoryTheory.IsRealizedHypercoverTriangle _ _ _ _ (AlgebraicSpaces B S hS) _
       (spacesEtaleDerivedModules B S hS) (fun _ => inferInstance)
       (fun f => spacesEtaleDerivedPull B S hS f)
       (fun f g => spacesEtaleDerivedPullComp B S hS f g) _ _ _ (a.app (op m)) (X.map φ.op)
@@ -398,7 +400,7 @@ theorem spacesEtaleHypercoverDescentOfRealization_of_strict
     obtain ⟨ι⟩ := hεk n.len
     exact isSpacesEtaleQuasicoherentComplex_of_iso
       (ι.symm ≪≫ (strictComponentDerivedRealize U.left n).mapIso
-        ((SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso e))
+        ((CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso e))
       (h4 U hU K₀ hQ n.len)
   obtain ⟨K', hK', ⟨γ⟩⟩ := exists_derivedPullback_obj_iso (T := bigFppfSpaceSiteOfSchemeSite B S hS)
     hU _ hQK
@@ -434,16 +436,16 @@ theorem spacesEtaleHypercoverDescentOfRealization_of_strict
             (SimplexCategory.δ i)).app ((derivedPullback (X := strictRingedTopos U.left)
             (Y := spacesEtaleRingedTopos B S hS U.right)
             (strictAugmentationRingedToposHom U.hom)).obj K') :=
-    ⟨fun n => (SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso e ≪≫
+    ⟨fun n => (CategoryTheory.SimplicialSiteSituation.SimplicialDerivedModuleSystem.evaluation n).mapIso e ≪≫
       ((strictSituation U.left).derivedComponentModuleRestriction (strictStructureSheaf U.left)
-        n).mapIso ν.symm, fun i => comp_map_inv_naturality _ _ _
+        n).mapIso ν.symm, fun i => CategoryTheory.comp_map_inv_naturality _ _ _
       ((strictSituation U.left).derivedComponentModuleTransition (strictStructureSheaf U.left)
         (SimplexCategory.δ i)) ν _ (e.hom.app _) (e.hom.app _)
       (e.hom.naturality (SimplexCategory.δ i))⟩
   have hδ : ∀ i : Fin 2, U.left.δ i ≫ U.hom.app (op (SimplexCategory.mk 0)) =
       U.hom.app (op (SimplexCategory.mk 1)) := fun i =>
     (U.hom.naturality (SimplexCategory.δ i).op).trans (Category.comp_id _)
-  refine ⟨K', _, hK', isHypercoverDescentCompatible_of_strict _ _ _ _ _ _ (hδ 1) (hδ 0)
+  refine ⟨K', _, hK', CategoryTheory.isHypercoverDescentCompatible_of_strict _ _ _ _ _ _ (hδ 1) (hδ 0)
     ((strictSituation U.left).derivedTransitionPullback (strictStructureSheaf U.left)
       (SimplexCategory.δ (0 : Fin 2)))
     ((strictSituation U.left).derivedTransitionPullback (strictStructureSheaf U.left)
@@ -461,3 +463,5 @@ theorem spacesEtaleHypercoverDescentOfRealization_of_strict
       (SimplexCategory.δ _) (by exact hδ _) K'
 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+end
+end Stacks

@@ -39,23 +39,25 @@ them — which is the class deformation theory tests against.
 * [Stacks Project, Tag 049S](https://stacks.math.columbia.edu/tag/049S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The lifting condition of `AlgebraicGeometry.Space.FormallySmooth` for the lifting problems
 along a square-zero closed immersion `T ⟶ T'` of affine objects whose larger object `T'`
 satisfies `P`. -/
 abbrev FormallySmoothOn (P : BigFppfOver B S hS → Prop)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v} (a : F ⟶ G) : Prop :=
-  ∀ (T T' : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T') → P T' → ∀ (i : T ⟶ T'),
+  ∀ (T T' : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') → P T' → ∀ (i : T ⟶ T'),
       IsSquareZeroClosedImmersion B S hS i → ∀ (x : F.obj (op T)) (y : G.obj (op T')),
         a.app (op T) x = G.map i.op y → ∃ z : F.obj (op T'), IsLift a i x y z
 
@@ -84,10 +86,10 @@ variable (B S hS) in
 maximal ideal has local global sections with nilpotent maximal ideal. -/
 theorem hasLocalNilpotentSections_of_iso (T : BigFppfOver B S hS) {R : Type u} [CommRing R]
     [IsLocalRing R] (hnil : IsNilpotent (IsLocalRing.maximalIdeal R))
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of R)) :
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of R)) :
     HasLocalNilpotentSections B S hS T := by
   let φ : R ≃+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-    ((Scheme.ΓSpecIso (.of R)).symm ≪≫ Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso e.op).commRingCatIsoToRingEquiv
   have : Nontrivial Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) := φ.symm.surjective.nontrivial
   have hloc : IsLocalRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     IsLocalRing.of_surjective' φ.toRingHom φ.surjective
@@ -110,7 +112,7 @@ variable (B S hS) in
 local global sections with nilpotent maximal ideal. -/
 theorem hasLocalNilpotentSections_of_iso_spec_isArtinianRing (T : BigFppfOver B S hS)
     {R : Type u} [CommRing R] [IsLocalRing R] [IsArtinianRing R]
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec (.of R)) :
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec (.of R)) :
     HasLocalNilpotentSections B S hS T :=
   hasLocalNilpotentSections_of_iso B S hS T
     (by simpa [IsLocalRing.ringJacobson_eq_maximalIdeal] using
@@ -143,3 +145,4 @@ theorem HasLocalNilpotentSections.hasFiniteLocalNilpotentSections {T : BigFppfOv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

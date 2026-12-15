@@ -115,7 +115,7 @@ interpose a transport along `AlgebraicGeometry.Scheme.Opens.ι_image_top`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AmplePullbackPart1 (restrictIsoPullback restrictGlobalSectionsIso
   sectionOfRestrictGlobalSection)
 open scoped Stacks.ModuleStalk

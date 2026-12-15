@@ -37,9 +37,11 @@ sites of algebraic geometry carry a derived tensor bifunctor but no monoidal str
 library. The products are bracketed to the right.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category* C] (T : C ⥤ C ⥤ C) (one : C)
 
@@ -52,25 +54,25 @@ def tensorList : List C → C
 
 /-- The tensor product of the empty list is `one`. -/
 @[simp]
-theorem tensorList_nil : T.tensorList one [] = one :=
+theorem tensorList_nil : (Functor.tensorList T one []) = one :=
   rfl
 
 /-- The tensor product of a one-element list `[A]` is `A`. -/
 @[simp]
-theorem tensorList_singleton (A : C) : T.tensorList one [A] = A :=
+theorem tensorList_singleton (A : C) : (Functor.tensorList T one [A]) = A :=
   rfl
 
 /-- The tensor product of `A :: A' :: l` is `A` tensored with the tensor product of `A' :: l`. -/
 @[simp]
 theorem tensorList_cons_cons (A A' : C) (l : List C) :
-    T.tensorList one (A :: A' :: l) = (T.obj A).obj (T.tensorList one (A' :: l)) :=
+    (Functor.tensorList T one (A :: A' :: l)) = (T.obj A).obj ((Functor.tensorList T one (A' :: l))) :=
   rfl
 
 /-- A property of objects which holds for `one` and is stable under `T` holds for the tensor
 product of a list of objects having it. -/
 theorem tensorList_mem (P : C → Prop) (hone : P one)
     (hT : ∀ A A', P A → P A' → P ((T.obj A).obj A')) :
-    ∀ l : List C, (∀ A ∈ l, P A) → P (T.tensorList one l)
+    ∀ l : List C, (∀ A ∈ l, P A) → P ((Functor.tensorList T one l))
   | [], _ => hone
   | [A], hl => hl A (List.mem_singleton_self A)
   | A :: A' :: l, hl =>
@@ -80,53 +82,53 @@ theorem tensorList_mem (P : C → Prop) (hone : P one)
 /-- The integer tensor power `E^{⊗ n}` of `E` with respect to the chosen dual `E'`: the tensor
 product of `n` copies of `E` for `n ≥ 0`, and of `-n` copies of `E'` for `n < 0`. -/
 def intTensorPow (E E' : C) : ℤ → C
-  | .ofNat n => T.tensorList one (List.replicate n E)
-  | .negSucc n => T.tensorList one (List.replicate (n + 1) E')
+  | .ofNat n => (Functor.tensorList T one (List.replicate n E))
+  | .negSucc n => (Functor.tensorList T one (List.replicate (n + 1) E'))
 
 /-- For `n : ℕ`, the power `E^{⊗ n}` is the tensor product of `n` copies of `E`. -/
 @[simp]
 theorem intTensorPow_natCast (E E' : C) (n : ℕ) :
-    T.intTensorPow one E E' n = T.tensorList one (List.replicate n E) :=
+    (Functor.intTensorPow T one E E' n) = (Functor.tensorList T one (List.replicate n E)) :=
   rfl
 
 /-- For `0 < n`, the power `E^{⊗ -n}` is the tensor product of `n` copies of `E'`. -/
 theorem intTensorPow_neg_natCast (E E' : C) {n : ℕ} (hn : 0 < n) :
-    T.intTensorPow one E E' (-n) = T.tensorList one (List.replicate n E') := by
+    (Functor.intTensorPow T one E E' (-n)) = (Functor.tensorList T one (List.replicate n E')) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hn
   rfl
 
 /-- The power `E^{⊗ 0}` is `one`. -/
 @[simp]
-theorem intTensorPow_zero (E E' : C) : T.intTensorPow one E E' 0 = one :=
+theorem intTensorPow_zero (E E' : C) : (Functor.intTensorPow T one E E' 0) = one :=
   rfl
 
 /-- The power `E^{⊗ 1}` is `E`. -/
 @[simp]
-theorem intTensorPow_one (E E' : C) : T.intTensorPow one E E' 1 = E :=
+theorem intTensorPow_one (E E' : C) : (Functor.intTensorPow T one E E' 1) = E :=
   rfl
 
 /-- The power `E^{⊗ -1}` is the chosen dual `E'`. -/
 @[simp]
-theorem intTensorPow_neg_one (E E' : C) : T.intTensorPow one E E' (-1) = E' :=
+theorem intTensorPow_neg_one (E E' : C) : (Functor.intTensorPow T one E E' (-1)) = E' :=
   rfl
 
 /-- A property of objects which holds for `one`, `E` and `E'` and is stable under `T` holds for
 every integer tensor power of `E`. -/
 theorem intTensorPow_mem (P : C → Prop) (hone : P one)
     (hT : ∀ A A', P A → P A' → P ((T.obj A).obj A')) {E E' : C} (hE : P E) (hE' : P E') :
-    ∀ n : ℤ, P (T.intTensorPow one E E' n)
-  | .ofNat _ => T.tensorList_mem one P hone hT _ fun _ hA ↦ (List.eq_of_mem_replicate hA) ▸ hE
-  | .negSucc _ => T.tensorList_mem one P hone hT _ fun _ hA ↦ (List.eq_of_mem_replicate hA) ▸ hE'
+    ∀ n : ℤ, P ((Functor.intTensorPow T one E E' n))
+  | .ofNat _ => (Functor.tensorList_mem T one P hone hT _) fun _ hA ↦ (List.eq_of_mem_replicate hA) ▸ hE
+  | .negSucc _ => (Functor.tensorList_mem T one P hone hT _) fun _ hA ↦ (List.eq_of_mem_replicate hA) ▸ hE'
 
 /-- The object `E_1^{⊗ n_1} ⊗ ⋯ ⊗ E_r^{⊗ n_r}` attached to families `E` and `E'` of objects and
 chosen duals and to `n ∈ ℤ^r`. -/
 def multiTensorPow {r : ℕ} (E E' : Fin r → C) (n : Fin r → ℤ) : C :=
-  T.tensorList one (List.ofFn fun j ↦ T.intTensorPow one (E j) (E' j) (n j))
+  (Functor.tensorList T one (List.ofFn fun j ↦ (Functor.intTensorPow T one (E j) (E' j) (n j))))
 
 /-- For a single object the multi-index tensor power is the integer tensor power. -/
 @[simp]
 theorem multiTensorPow_one (E E' : Fin 1 → C) (n : Fin 1 → ℤ) :
-    T.multiTensorPow one E E' n = T.intTensorPow one (E 0) (E' 0) (n 0) :=
+    (Functor.multiTensorPow T one E E' n) = (Functor.intTensorPow T one (E 0) (E' 0) (n 0)) :=
   rfl
 
 /-- A property of objects which holds for `one`, every `E j` and every `E' j` and is stable under
@@ -134,11 +136,12 @@ theorem multiTensorPow_one (E E' : Fin 1 → C) (n : Fin 1 → ℤ) :
 theorem multiTensorPow_mem (P : C → Prop) (hone : P one)
     (hT : ∀ A A', P A → P A' → P ((T.obj A).obj A')) {r : ℕ} {E E' : Fin r → C}
     (hE : ∀ j, P (E j)) (hE' : ∀ j, P (E' j)) (n : Fin r → ℤ) :
-    P (T.multiTensorPow one E E' n) :=
-  T.tensorList_mem one P hone hT _ fun A hA ↦ by
+    P ((Functor.multiTensorPow T one E E' n)) :=
+  (Functor.tensorList_mem T one P hone hT _) fun A hA ↦ by
     obtain ⟨j, rfl⟩ := List.mem_ofFn.mp hA
-    exact T.intTensorPow_mem one P hone hT (hE j) (hE' j) (n j)
+    exact (Functor.intTensorPow_mem T one P hone hT (hE j) (hE' j) (n j))
 
 end CategoryTheory.Functor
 
 end
+end Stacks

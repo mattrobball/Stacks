@@ -110,17 +110,19 @@ and omitting the hypothesis keeps the predicate total.
 * [Stacks Project, Tag 0652](https://stacks.math.columbia.edu/tag/0652)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 section Certificate
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- A derived tensor product on `D(𝒪_X)`, certified as the total left derived functor of an
 underived tensor product of `𝒪_X`-modules.
@@ -219,7 +221,7 @@ tensor product on each open subspace, not just on `X`. The restriction functor i
 
 section Local
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ U : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
 
@@ -263,7 +265,7 @@ It is emphatically *not* the derived tensor product; see the implementation note
 
 section Inhabited
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- The first projection `(ℰ, ℱ) ↦ ℰ` on `𝒪_X`-modules, as a bifunctor: the constant-functor
 functor. It stands in for an underived tensor product in
@@ -346,3 +348,4 @@ end Inhabited
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

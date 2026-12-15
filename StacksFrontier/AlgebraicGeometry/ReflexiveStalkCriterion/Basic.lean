@@ -212,7 +212,7 @@ This is the sheaf-level form of `Stacks.ReflexiveDual.isReflexive_dual_of_finite
 at a point is a Noetherian domain (integrality and local Noetherianity of `X`), the stalk of `F`
 there is a finite module (finite type of `F`), so the module dual of that stalk is reflexive; and
 the stalk of `F^∨` *is* that module dual, by `dualSheafStalkDualEquiv`. -/
-theorem isReflexive_dualSheaf [IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules)
+theorem isReflexive_dualSheaf [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (F : X.Modules)
     [F.IsFinitePresentation] [(dualSheaf F).IsFinitePresentation]
     [(dualSheaf (dualSheaf F)).IsFinitePresentation] :
     IsReflexive (dualSheaf F) := by
@@ -237,12 +237,12 @@ coherent module is coherent *and reflexive* -- which is the single hypothesis of
 The hypothesis is applied twice, to `F` and to `F^∨`, because the reflexivity half needs finite
 presentation of `F^∨` and of `F^∨∨`; a coherent module on any scheme is of finite presentation
 (`CoherentTFAE.isFinitePresentation_of_isCoherent'`). -/
-theorem isCoherent_and_isReflexive_dualSheaf [IsIntegral X] [IsLocallyNoetherian X]
-    (hcd : ∀ G : X.Modules, G.IsCoherent → (dualSheaf G).IsCoherent)
-    (F : X.Modules) (hF : F.IsCoherent) :
-    (dualSheaf F).IsCoherent ∧ IsReflexive (dualSheaf F) := by
-  have h1 : (dualSheaf F).IsCoherent := hcd F hF
-  have h2 : (dualSheaf (dualSheaf F)).IsCoherent := hcd (dualSheaf F) h1
+theorem isCoherent_and_isReflexive_dualSheaf [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hcd : ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) → (Root.SheafOfModules.IsCoherent (dualSheaf G)))
+    (F : X.Modules) (hF : (Root.SheafOfModules.IsCoherent F)) :
+    (Root.SheafOfModules.IsCoherent (dualSheaf F)) ∧ IsReflexive (dualSheaf F) := by
+  have h1 : (Root.SheafOfModules.IsCoherent (dualSheaf F)) := hcd F hF
+  have h2 : (Root.SheafOfModules.IsCoherent (dualSheaf (dualSheaf F))) := hcd (dualSheaf F) h1
   have fp := CoherentTFAE.isFinitePresentation_of_isCoherent' (X := X)
   have := fp F
   have := fp (dualSheaf F)
@@ -259,8 +259,8 @@ is Stacks Tag 01Y2 at target the structure sheaf, and nothing proves it here.  T
 therefore withheld -- the Stacks statement assumes only integrality and local Noetherianity,
 and a declaration carrying `hcd` does not prove it. -/
 noncomputable def reflexiveHullAdjunction_of_isCoherent_dualSheaf (X : Scheme.{u})
-    [IsIntegral X] [IsLocallyNoetherian X]
-    (hcd : ∀ G : X.Modules, G.IsCoherent → (dualSheaf G).IsCoherent) :
+    [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
+    (hcd : ∀ G : X.Modules, (Root.SheafOfModules.IsCoherent G) → (Root.SheafOfModules.IsCoherent (dualSheaf G))) :
     { p : (Σ L : ReflexiveHull.CoherentModules X ⥤ ReflexiveHull.CoherentReflexiveModules X,
         L ⊣ ReflexiveHull.inclusion X) //
       ∀ F : ReflexiveHull.CoherentModules X,

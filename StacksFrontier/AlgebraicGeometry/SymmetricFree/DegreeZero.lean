@@ -52,15 +52,17 @@ counterparts.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
 universe v u w
 
 /-! ## Degree zero of the symmetric algebra of a module -/
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 variable (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Module R M]
 
@@ -73,10 +75,10 @@ theorem algebraMap_mem_symmetricPowerInt_zero (r : R) :
 `SymmetricAlgebra.algebraMapInv` names that scalar. -/
 theorem algebraMap_algebraMapInv_of_mem_symmetricPowerInt_zero {x : SymmetricAlgebra R M}
     (hx : x ∈ SymPow.symmetricPowerInt 0 R M) :
-    algebraMap R (SymmetricAlgebra R M) (algebraMapInv x) = x := by
+    algebraMap R (SymmetricAlgebra R M) (SymmetricAlgebra.algebraMapInv x) = x := by
   rw [SymPow.symmetricPowerInt_zero_eq_one] at hx
   obtain ⟨r, rfl⟩ := Submodule.mem_one.1 hx
-  exact congrArg (algebraMap R (SymmetricAlgebra R M)) (algebraMap_leftInverse M r)
+  exact congrArg (algebraMap R (SymmetricAlgebra R M)) (SymmetricAlgebra.algebraMap_leftInverse M r)
 
 /-- **Base change on degree zero is the ring homomorphism itself**, read through
 `SymmetricAlgebra.algebraMapInv`. This is what makes the degree-zero piece of the sectionwise
@@ -84,15 +86,16 @@ symmetric algebra the structure presheaf. -/
 theorem algebraMapInv_mapₛₗ_of_mem_symmetricPowerInt_zero {S : Type*} [CommRing S] {N : Type*}
     [AddCommGroup N] [Module S N] (φ : R →+* S) (u : M →ₛₗ[φ] N) {x : SymmetricAlgebra R M}
     (hx : x ∈ SymPow.symmetricPowerInt 0 R M) :
-    algebraMapInv (mapₛₗ φ u x) = φ (algebraMapInv x) := by
+    SymmetricAlgebra.algebraMapInv (mapₛₗ φ u x) = φ (SymmetricAlgebra.algebraMapInv x) := by
   conv_lhs => rw [← algebraMap_algebraMapInv_of_mem_symmetricPowerInt_zero R M hx]
-  rw [mapₛₗ_algebraMap, algebraMap_leftInverse]
+  rw [mapₛₗ_algebraMap, SymmetricAlgebra.algebraMap_leftInverse]
 
 end SymmetricAlgebra
 
 /-! ## Degree zero of the sectionwise symmetric algebra -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
   (F : PresheafOfModules.{w} (O ⋙ forget₂ _ RingCat))
@@ -119,8 +122,8 @@ noncomputable def symmetricAlgebraPieceZeroEquiv (X : Cᵒᵖ) :
 Naturality is `SymmetricAlgebra.algebraMapInv_mapₛₗ_of_mem_symmetricPowerInt_zero`: base change
 on degree zero is the ring homomorphism. -/
 noncomputable def symmetricAlgebraPieceZeroIso :
-    symPowInt (0 : ℤ) F ≅ unit (O ⋙ forget₂ CommRingCat.{w} RingCat.{w}) := by
-  refine isoMk (fun X => (symmetricAlgebraPieceZeroEquiv F X).toModuleIso) ?_
+    symPowInt (0 : ℤ) F ≅ PresheafOfModules.unit (O ⋙ forget₂ CommRingCat.{w} RingCat.{w}) := by
+  refine PresheafOfModules.isoMk (fun X => (symmetricAlgebraPieceZeroEquiv F X).toModuleIso) ?_
   intro X Y f
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   exact SymmetricAlgebra.algebraMapInv_mapₛₗ_of_mem_symmetricPowerInt_zero _ _ _
@@ -130,12 +133,13 @@ noncomputable def symmetricAlgebraPieceZeroIso :
 @[simp]
 theorem symmetricAlgebraPieceZeroIso_hom_apply (X : Cᵒᵖ)
     (x : (symPowInt (0 : ℤ) F).obj X) :
-    Hom.app (symmetricAlgebraPieceZeroIso F).hom X x =
+    PresheafOfModules.Hom.app (symmetricAlgebraPieceZeroIso F).hom X x =
       SymmetricAlgebra.algebraMapInv (symPowIntVal x) := rfl
 
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Free
 
@@ -154,25 +158,25 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (F : SheafOfModules.{w} (toRingCat J Osharp))
+  (F : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **The degree-zero identification `Sym⁰(F) ≅ O`**: degree zero of the sectionwise symmetric
 algebra is the structure presheaf, whose sheafification is the structure sheaf. Unlike the
 degree-one identification `SheafOfModules.sheafifiedSymmetricPieceOneIso`, which is `F` itself,
 this one is independent of `F`. -/
 noncomputable def sheafifiedSymmetricPieceZeroIso :
-    (sheafifiedSymmetricAlgebra J F).piece 0 ≅ SheafOfModules.unit (toRingCat J Osharp) :=
-  (PresheafOfModules.sheafification (𝟙 (toRingCat J Osharp).obj)).mapIso
+    (sheafifiedSymmetricAlgebra J F).piece 0 ≅ SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp) :=
+  (PresheafOfModules.sheafification (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)).mapIso
       (PresheafOfModules.symmetricAlgebraPieceZeroIso F.val) ≪≫
-    PresheafOfModules.sheafifyCounitIso (𝟙 (toRingCat J Osharp).obj)
-      (SheafOfModules.unit (toRingCat J Osharp))
+    PresheafOfModules.sheafifyCounitIso (𝟙 (CategoryTheory.Sheaf.toRingCat J Osharp).obj)
+      (SheafOfModules.unit (CategoryTheory.Sheaf.toRingCat J Osharp))
 
 /-- **A global presentation of `Sym⁰(F)`, for an arbitrary sheaf of modules `F`.** This is the
 degree-zero case of clause (5) of Tag 01CK: the presentation sequences of Tag 01CJ exist only in
 degrees `≥ 1`, and in degree zero the symmetric piece is the structure sheaf. -/
 noncomputable def sheafifiedSymmetricPieceZeroPresentation [HasSheafify J AddCommGrpCat.{w}] :
     ((sheafifiedSymmetricAlgebra J F).piece 0).Presentation :=
-  Presentation.ofIsIso (sheafifiedSymmetricPieceZeroIso J F).inv
+  SheafOfModules.Presentation.ofIsIso (sheafifiedSymmetricPieceZeroIso J F).inv
     Stacks.SheafOfModules.Site.unitPresentation
 
 end Sheafified
@@ -180,3 +184,4 @@ end Sheafified
 end SheafOfModules
 
 end
+end Stacks

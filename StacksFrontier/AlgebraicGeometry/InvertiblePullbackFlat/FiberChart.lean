@@ -118,39 +118,41 @@ point of `X`). The tag attribute is therefore withheld from every declaration be
 * [Stacks Project, Tag 0BD7](https://stacks.math.columbia.edu/tag/0BD7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The chart's two scalar towers agree.** For `U ≤ f ⁻¹ᵁ V` and `x ∈ U`, the composite
 `Γ(Y, V) → 𝒪_{Y, f x} → 𝒪_{X, x}` is the composite `Γ(Y, V) → Γ(X, U) → 𝒪_{X, x}`. It is
 `AlgebraicGeometry.Scheme.Hom.germ_stalkMap` read through the restriction that turns `f.app V`
 into `f.appLE V U e`. -/
-theorem germ_stalkMap_appLE {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens)
+theorem germ_stalkMap_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Y.Opens) (U : X.Opens)
     (e : U ≤ f ⁻¹ᵁ V) (x : X) (hx : x ∈ U) :
     Y.presheaf.germ V (f x) (e hx) ≫ f.stalkMap x =
       f.appLE V U e ≫ X.presheaf.germ U x hx := by
-  rw [Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res]
-  exact Scheme.Hom.germ_stalkMap f V x (e hx)
+  rw [AlgebraicGeometry.Scheme.Hom.appLE, Category.assoc, X.presheaf.germ_res]
+  exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap f V x (e hx)
 
 /-- **The fibre of `j ≫ f` sits inside the fibre of `f`.** Pasting the pullback square defining
 `f.fiber y` with the one defining the base change of `j` along `f.fiberι y`
 (`CategoryTheory.Limits.pullbackRightPullbackFstIso`) presents `(j ≫ f).fiber y` as that base
 change; the morphism recorded here is the second projection, so it is the base change of `j`. -/
-noncomputable def fiberCompι {X' X Y : Scheme.{u}} (j : X' ⟶ X) (f : X ⟶ Y) (y : Y) :
+noncomputable def fiberCompι {X' X Y : AlgebraicGeometry.Scheme.{u}} (j : X' ⟶ X) (f : X ⟶ Y) (y : Y) :
     (j ≫ f).fiber y ⟶ f.fiber y :=
   (pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) j).inv ≫
     pullback.snd j (pullback.fst f (Y.fromSpecResidueField y))
 
 /-- **`AlgebraicGeometry.fiberCompι` is an open immersion when `j` is one**, being the base
 change of `j` up to an isomorphism of the source. -/
-theorem isOpenImmersion_fiberCompι {X' X Y : Scheme.{u}} (j : X' ⟶ X) [IsOpenImmersion j]
-    (f : X ⟶ Y) (y : Y) : IsOpenImmersion (fiberCompι j f y) :=
-  MorphismProperty.RespectsIso.precomp @IsOpenImmersion
+theorem isOpenImmersion_fiberCompι {X' X Y : AlgebraicGeometry.Scheme.{u}} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    (f : X ⟶ Y) (y : Y) : AlgebraicGeometry.IsOpenImmersion (fiberCompι j f y) :=
+  MorphismProperty.RespectsIso.precomp @AlgebraicGeometry.IsOpenImmersion
     (pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) j).inv
     (pullback.snd j (pullback.fst f (Y.fromSpecResidueField y))) inferInstance
 
@@ -160,11 +162,11 @@ right-hand leg `Y.fromSpecResidueField (m v)` factors through `m` because `m` in
 isomorphism of residue fields, and a pullback along `m` of two morphisms that both factor through
 the mono `m` is the pullback of the factors
 (`AlgebraicGeometry.pullbackMap_of_comp_mono_isIso`). -/
-noncomputable def fiberCompIsoFiber {X' V' Y : Scheme.{u}} (g : X' ⟶ V') (m : V' ⟶ Y)
-    [IsOpenImmersion m] (v : V') : g.fiber v ≅ (g ≫ m).fiber (m v) := by
-  have hr : Spec.map (m.residueFieldMap v) ≫ Y.fromSpecResidueField (m v) =
+noncomputable def fiberCompIsoFiber {X' V' Y : AlgebraicGeometry.Scheme.{u}} (g : X' ⟶ V') (m : V' ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion m] (v : V') : g.fiber v ≅ (g ≫ m).fiber (m v) := by
+  have hr : AlgebraicGeometry.Spec.map (m.residueFieldMap v) ≫ Y.fromSpecResidueField (m v) =
       V'.fromSpecResidueField v ≫ m :=
-    Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m v
+    AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField m v
   let m₀ : pullback g (V'.fromSpecResidueField v) ⟶
       pullback (g ≫ m) (V'.fromSpecResidueField v ≫ m) :=
     pullback.map g (V'.fromSpecResidueField v) (g ≫ m) (V'.fromSpecResidueField v ≫ m)
@@ -173,7 +175,7 @@ noncomputable def fiberCompIsoFiber {X' V' Y : Scheme.{u}} (g : X' ⟶ V') (m : 
   let m₁ : pullback (g ≫ m) (V'.fromSpecResidueField v ≫ m) ⟶
       pullback (g ≫ m) (Y.fromSpecResidueField (m v)) :=
     pullback.map (g ≫ m) (V'.fromSpecResidueField v ≫ m) (g ≫ m)
-      (Y.fromSpecResidueField (m v)) (𝟙 _) (Spec.map (m.residueFieldMap v)) (𝟙 _)
+      (Y.fromSpecResidueField (m v)) (𝟙 _) (AlgebraicGeometry.Spec.map (m.residueFieldMap v)) (𝟙 _)
       (by simp) (by simp [hr])
   have hm₁ : IsIso m₁ := by
     dsimp only [m₁]
@@ -184,12 +186,12 @@ noncomputable def fiberCompIsoFiber {X' V' Y : Scheme.{u}} (g : X' ⟶ V') (m : 
 `f x ∈ V` of `Y` with `U ≤ f ⁻¹ᵁ V`. Choose `V` affine around `f x`, then `U` affine around `x`
 inside the open `f ⁻¹ᵁ V`; both steps are
 `AlgebraicGeometry.exists_isAffineOpen_mem_and_subset`. -/
-theorem exists_affine_chart_mem {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
-    ∃ (V : Y.Opens) (U : X.Opens), IsAffineOpen V ∧ IsAffineOpen U ∧ U ≤ f ⁻¹ᵁ V ∧ x ∈ U := by
+theorem exists_affine_chart_mem {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
+    ∃ (V : Y.Opens) (U : X.Opens), AlgebraicGeometry.IsAffineOpen V ∧ AlgebraicGeometry.IsAffineOpen U ∧ U ≤ f ⁻¹ᵁ V ∧ x ∈ U := by
   obtain ⟨V, hV, hyV, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := Y) (x := f x) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := f x) (U := ⊤) trivial
   obtain ⟨U, hU, hxU, hsub⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hyV
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := X) (x := x) (U := f ⁻¹ᵁ V) hyV
   exact ⟨V, U, hV, hU, hsub, hxU⟩
 
 /-- **The fibre ring of the chart is a domain.** For affine opens `U ≤ f ⁻¹ᵁ V` and a prime `𝔮`
@@ -201,29 +203,29 @@ open immersion `hV.fromSpec` (`AlgebraicGeometry.fiberCompIsoFiber`) and the res
 
 The nonvanishing hypothesis is not removable: when the fibre misses `U` the fibre ring is the
 zero ring, which is not a domain however integral the fibre is. -/
-theorem isDomain_fiber_appLE_of_isIntegral_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
-    (q : PrimeSpectrum ↑Γ(Y, V)) (hint : IsIntegral (f.fiber (hV.fromSpec q)))
+theorem isDomain_fiber_appLE_of_isIntegral_fiber {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U) (e : U ≤ f ⁻¹ᵁ V)
+    (q : PrimeSpectrum ↑Γ(Y, V)) (hint : AlgebraicGeometry.IsIntegral (f.fiber (hV.fromSpec q)))
     (hnt : letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Nontrivial (q.asIdeal.Fiber ↑Γ(X, U))) :
     letI : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
     IsDomain (q.asIdeal.Fiber ↑Γ(X, U)) := by
   let _ : Algebra ↑Γ(Y, V) ↑Γ(X, U) := (f.appLE V U e).hom.toAlgebra
   have hnt' : Nontrivial (q.asIdeal.Fiber ↑Γ(X, U)) := hnt
-  have hcomm : Spec.map (f.appLE V U e) ≫ hV.fromSpec = hU.fromSpec ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hV hU e
+  have hcomm : AlgebraicGeometry.Spec.map (f.appLE V U e) ≫ hV.fromSpec = hU.fromSpec ≫ f :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU e
   let e₁ := specMapFiberIsoSpecFiberRing (R := ↑Γ(Y, V)) (S := ↑Γ(X, U)) q
-  let e₂ : (Spec.map (f.appLE V U e)).fiber q ≅ (hU.fromSpec ≫ f).fiber (hV.fromSpec q) :=
-    hcomm ▸ fiberCompIsoFiber (Spec.map (f.appLE V U e)) hV.fromSpec q
+  let e₂ : (AlgebraicGeometry.Spec.map (f.appLE V U e)).fiber q ≅ (hU.fromSpec ≫ f).fiber (hV.fromSpec q) :=
+    hcomm ▸ fiberCompIsoFiber (AlgebraicGeometry.Spec.map (f.appLE V U e)) hV.fromSpec q
   have : Nonempty ((hU.fromSpec ≫ f).fiber (hV.fromSpec q)) :=
     ((PrimeSpectrum.nonempty_iff_nontrivial.mpr hnt').map (fun z => e₁.inv z)).map
       (fun z => e₂.hom z)
-  have hoc : IsOpenImmersion (fiberCompι hU.fromSpec f (hV.fromSpec q)) :=
+  have hoc : AlgebraicGeometry.IsOpenImmersion (fiberCompι hU.fromSpec f (hV.fromSpec q)) :=
     isOpenImmersion_fiberCompι hU.fromSpec f (hV.fromSpec q)
-  have : IsIntegral ((hU.fromSpec ≫ f).fiber (hV.fromSpec q)) :=
-    isIntegral_of_isOpenImmersion (fiberCompι hU.fromSpec f (hV.fromSpec q))
-  have : IsIntegral ((Spec.map (f.appLE V U e)).fiber q) := IsIntegral.of_isIso e₂.symm.hom
-  exact (affine_isIntegral_iff _).mp (IsIntegral.of_isIso e₁.hom)
+  have : AlgebraicGeometry.IsIntegral ((hU.fromSpec ≫ f).fiber (hV.fromSpec q)) :=
+    AlgebraicGeometry.isIntegral_of_isOpenImmersion (fiberCompι hU.fromSpec f (hV.fromSpec q))
+  have : AlgebraicGeometry.IsIntegral ((AlgebraicGeometry.Spec.map (f.appLE V U e)).fiber q) := AlgebraicGeometry.IsIntegral.of_isIso e₂.symm.hom
+  exact (AlgebraicGeometry.affine_isIntegral_iff _).mp (AlgebraicGeometry.IsIntegral.of_isIso e₁.hom)
 
 /-- **Obstruction (i) of Stacks Tag 0BD7 at a general prime, on a given chart.** For `f` flat
 with integral fibres, and affine opens `x ∈ U ≤ f ⁻¹ᵁ V`, every fibre ring of
@@ -236,9 +238,9 @@ localizations are `AlgebraicGeometry.IsAffineOpen.isLocalization_stalk`, and the
 `Ideal.forall_isDomain_fiber_of_forall_isDomain_fiber_of_isLocalization`, whose single hypothesis
 is `AlgebraicGeometry.isDomain_fiber_appLE_of_isIntegral_fiber` with no adjustment: both ask for
 integrality of the chart's fibre ring exactly where that ring is nonzero. -/
-theorem forall_isDomain_fiber_stalkMap_of_chart {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] {x : X}
-    {V : Y.Opens} {U : X.Opens} (hV : IsAffineOpen V) (hU : IsAffineOpen U)
-    (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) (hfib : ∀ y : Y, IsIntegral (f.fiber y)) :
+theorem forall_isDomain_fiber_stalkMap_of_chart {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] {x : X}
+    {V : Y.Opens} {U : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (hU : AlgebraicGeometry.IsAffineOpen U)
+    (e : U ≤ f ⁻¹ᵁ V) (hx : x ∈ U) (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y)) :
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
     ∀ p : Ideal ↑(Y.presheaf.stalk (f x)), ∀ _ : p.IsPrime,
       IsDomain (p.Fiber ↑(X.presheaf.stalk x)) := by
@@ -269,8 +271,8 @@ fibres and any point `x` of `X`, every fibre ring of `𝒪_{Y, f x} → 𝒪_{X,
 the hypothesis `hfib` of `Ideal.exists_isUnit_mul_eq_of_isDomain_fiber`
 (`StalkGenerator.lean`), at `R = 𝒪_{Y, f x}` and `A = 𝒪_{X, x}`, read off the fibre hypothesis of
 the tag. -/
-theorem forall_isDomain_fiber_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    (hfib : ∀ y : Y, IsIntegral (f.fiber y)) (x : X) :
+theorem forall_isDomain_fiber_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y)) (x : X) :
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
     ∀ p : Ideal ↑(Y.presheaf.stalk (f x)), ∀ _ : p.IsPrime,
       IsDomain (p.Fiber ↑(X.presheaf.stalk x)) := by
@@ -282,23 +284,23 @@ integral fibres.** For `Y` integral the stalk `𝒪_{Y, f x}` is a domain, so
 `Ideal.isPrime_map_of_flat_of_isDomain_fiber` turns
 `AlgebraicGeometry.forall_isDomain_fiber_stalkMap` into primality of `𝔭 𝒪_{X, x}` for every prime
 `𝔭` of `𝒪_{Y, f x}` — the hypothesis `hprime` of `Ideal.exists_isUnit_mul_eq_of_isUnit`. -/
-theorem forall_isPrime_map_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [IsIntegral Y]
-    (hfib : ∀ y : Y, IsIntegral (f.fiber y)) (x : X) :
+theorem forall_isPrime_map_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.Flat f] [AlgebraicGeometry.IsIntegral Y]
+    (hfib : ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y)) (x : X) :
     letI : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
     ∀ p : Ideal ↑(Y.presheaf.stalk (f x)), ∀ _ : p.IsPrime,
       (p.map (algebraMap ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x))).IsPrime := by
   let _ : Algebra ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
-  have hfl : Module.Flat ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) := Flat.stalkMap f x
+  have hfl : Module.Flat ↑(Y.presheaf.stalk (f x)) ↑(X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   exact fun p hp =>
     Ideal.isPrime_map_of_flat_of_isDomain_fiber p (forall_isDomain_fiber_stalkMap f hfib x p hp)
 
 /-- **The identity of an integral scheme has integral fibres.** The fibre of `𝟙 X` over `y` is
 `Spec` of the residue field at `y`, because a pullback along an identity is the other projection,
 and the spectrum of a field is integral. -/
-theorem forall_isIntegral_fiber_id {X : Scheme.{u}} (y : X) :
-    IsIntegral (Scheme.Hom.fiber (𝟙 X) y) := by
-  have h1 : IsIntegral (Spec (X.residueField y)) := (affine_isIntegral_iff _).mpr inferInstance
-  have e : Spec (X.residueField y) ≅ Scheme.Hom.fiber (𝟙 X) y :=
+theorem forall_isIntegral_fiber_id {X : AlgebraicGeometry.Scheme.{u}} (y : X) :
+    AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Scheme.Hom.fiber (𝟙 X) y) := by
+  have h1 : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.Spec (X.residueField y)) := (AlgebraicGeometry.affine_isIntegral_iff _).mpr inferInstance
+  have e : AlgebraicGeometry.Spec (X.residueField y) ≅ AlgebraicGeometry.Scheme.Hom.fiber (𝟙 X) y :=
     (asIso (pullback.snd (𝟙 X) (X.fromSpecResidueField y))).symm
   exact h1.of_isIso e.hom
 
@@ -306,10 +308,11 @@ theorem forall_isIntegral_fiber_id {X : Scheme.{u}} (y : X) :
 `∀ y, IsIntegral (f.fiber y)` — hypothesis (3) of Stacks Tag 0BD7 — holds for the identity of any
 integral scheme, so `AlgebraicGeometry.forall_isDomain_fiber_stalkMap` and
 `AlgebraicGeometry.forall_isPrime_map_stalkMap` are not statements about an empty family. -/
-theorem exists_flat_forall_isIntegral_fiber (X : Scheme.{u}) :
-    ∃ (Y : Scheme.{u}) (f : X ⟶ Y), Flat f ∧ ∀ y : Y, IsIntegral (f.fiber y) :=
+theorem exists_flat_forall_isIntegral_fiber (X : AlgebraicGeometry.Scheme.{u}) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), AlgebraicGeometry.Flat f ∧ ∀ y : Y, AlgebraicGeometry.IsIntegral (f.fiber y) :=
   ⟨X, 𝟙 X, inferInstance, forall_isIntegral_fiber_id⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

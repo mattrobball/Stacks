@@ -65,9 +65,10 @@ sheaves.
 * [Stacks Project, Tag 0AI8](https://stacks.math.columbia.edu/tag/0AI8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -130,7 +131,7 @@ private theorem nonempty_iso_pullback_of_isPullback_diag
 the universe-lifted Yoneda embedding. -/
 private noncomputable def uliftYonedaIsoSheafifiedYoneda {C : Type (u + 1)} [Category.{u} C]
     (J : GrothendieckTopology C) [J.Subcanonical] :
-    J.uliftYoneda.{u + 1} ≅ Sheaf.sheafifiedYoneda J :=
+    J.uliftYoneda.{u + 1} ≅ CategoryTheory.Sheaf.sheafifiedYoneda J :=
   (Functor.isoWhiskerLeft J.uliftYoneda
     (sheafificationNatIso.{u, u + 1, u + 1, u + 2} J (Type (u + 1)))) ≪≫
     Functor.isoWhiskerRight J.uliftYonedaCompSheafToPresheaf (presheafToSheaf J (Type (u + 1)))
@@ -155,56 +156,56 @@ public theorem satisfiesSetTheoreticCondition_of_colimit_of_representable_epi
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hX : Nonempty (X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))))
     (U : BigFppfOver B S hS)
-    (fU : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
+    (fU : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ X)
     (hfU : Epi fU) :
     SatisfiesSetTheoreticCondition B S hS X := by
   classical
   let J := BigFppfOver.topology B S hS
   have : J.Subcanonical := subcanonical_bigFppfOver_topology B S hS
-  let K := D ⋙ BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J
+  let K := D ⋙ BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
   let eX : colimit K ≅ X := (Classical.choice hX).symm
   let eH := uliftYonedaIsoSheafifiedYoneda J
-  let : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda J) :=
+  let : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
     preservesLimitsOfShape_of_natIso eH
   let A := pullback (terminal.from U) (terminal.from U)
   let p₁ : A ⟶ U := pullback.fst _ _
   let p₂ : A ⟶ U := pullback.snd _ _
-  let gA : (Sheaf.sheafifiedYoneda J).obj A ⟶ X ⨯ X :=
-    prod.lift ((Sheaf.sheafifiedYoneda J).map p₁ ≫ fU) ((Sheaf.sheafifiedYoneda J).map p₂ ≫ fU)
+  let gA : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj A ⟶ X ⨯ X :=
+    prod.lift ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₁ ≫ fU) ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₂ ≫ fU)
   let hRep := (diagonal_isClosedImmersion B S hS D hD X eX).1
   let R := hRep.pullback gA
   have hpb := hRep.isPullback gA
-  let T := (Sheaf.sheafifiedYoneda J).obj (⊤_ (BigFppfOver B S hS))
-  let : PreservesLimit (Functor.empty (BigFppfOver B S hS)) (Sheaf.sheafifiedYoneda J) :=
+  let T := (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (⊤_ (BigFppfOver B S hS))
+  let : PreservesLimit (Functor.empty (BigFppfOver B S hS)) (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
     preservesLimit_of_natIso (Functor.empty _) eH
   have hT : IsTerminal T :=
     (terminalIsTerminal : IsTerminal (⊤_ (BigFppfOver B S hS))).isTerminalObj
-      (Sheaf.sheafifiedYoneda J)
+      (CategoryTheory.Sheaf.sheafifiedYoneda J)
   let eT : T ≅ ⊤_ (Sheaf J (Type (u + 1))) := hT.uniqueUpToIso terminalIsTerminal
   let i : X ⟶ ⊤_ (Sheaf J (Type (u + 1))) := terminal.from X
-  have hA0 : IsPullback ((Sheaf.sheafifiedYoneda J).map p₁) ((Sheaf.sheafifiedYoneda J).map p₂)
-      ((Sheaf.sheafifiedYoneda J).map (terminal.from U))
-      ((Sheaf.sheafifiedYoneda J).map (terminal.from U)) := by
-    simpa [p₁, p₂] using (Sheaf.sheafifiedYoneda J).map_isPullback
+  have hA0 : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₁) ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₂)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (terminal.from U))
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (terminal.from U)) := by
+    simpa [p₁, p₂] using (CategoryTheory.Sheaf.sheafifiedYoneda J).map_isPullback
       (IsPullback.of_hasPullback (terminal.from U) (terminal.from U))
-  have hA : IsPullback ((Sheaf.sheafifiedYoneda J).map p₁)
-      ((Sheaf.sheafifiedYoneda J).map p₂) (fU ≫ i) (fU ≫ i) := by
-    have hA1 : IsPullback ((Sheaf.sheafifiedYoneda J).map p₁)
-        ((Sheaf.sheafifiedYoneda J).map p₂)
-        ((Sheaf.sheafifiedYoneda J).map (terminal.from U) ≫ eT.hom)
-        ((Sheaf.sheafifiedYoneda J).map (terminal.from U) ≫ eT.hom) :=
+  have hA : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₁)
+      ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₂) (fU ≫ i) (fU ≫ i) := by
+    have hA1 : IsPullback ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₁)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).map p₂)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (terminal.from U) ≫ eT.hom)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (terminal.from U) ≫ eT.hom) :=
       hA0.of_iso (Iso.refl _) (Iso.refl _) (Iso.refl _) eT
         (by simp) (by simp) (by simp) (by simp)
     convert hA1 using 1 <;> exact terminalIsTerminal.hom_ext _ _
-  obtain ⟨eR⟩ := nonempty_iso_pullback_of_isPullback_diag (A := (Sheaf.sheafifiedYoneda J).obj A)
+  obtain ⟨eR⟩ := nonempty_iso_pullback_of_isPullback_diag (A := (CategoryTheory.Sheaf.sheafifiedYoneda J).obj A)
     fU hA hpb
   have hRepr (V : BigFppfOver B S hS) :
-      Nonempty (((Sheaf.sheafifiedYoneda J).obj V).obj ≅ (uliftYoneda.{u + 1}).obj V) :=
+      Nonempty (((CategoryTheory.Sheaf.sheafifiedYoneda J).obj V).obj ≅ (uliftYoneda.{u + 1}).obj V) :=
     ⟨((sheafToPresheaf J (Type (u + 1))).mapIso (eH.app V)).symm ≪≫
       J.uliftYonedaCompSheafToPresheaf.app V⟩
-  exact ⟨U, R, (Sheaf.sheafifiedYoneda J).obj U, (Sheaf.sheafifiedYoneda J).obj R,
+  exact ⟨U, R, (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U, (CategoryTheory.Sheaf.sheafifiedYoneda J).obj R,
     hRepr U, hRepr R, ⟨fU, hfU, ⟨eR.hom, inferInstance⟩⟩⟩
 
 /-- A directed colimit of affine fppf sheaves along thickenings satisfies the set-theoretic
@@ -220,12 +221,12 @@ public theorem satisfiesSetTheoreticCondition_of_colimit
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hX : Nonempty (X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))))
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))))
     (hU : ∃ (U : BigFppfOver B S hS)
       (F : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))),
       Nonempty (F.obj ≅ (uliftYoneda.{u + 1}).obj U) ∧
         Nonempty (F ≅ ∐ fun i : I ↦
-          (Sheaf.sheafifiedYoneda
+          (CategoryTheory.Sheaf.sheafifiedYoneda
             (BigFppfOver.topology B S hS)).obj
               ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))) :
     SatisfiesSetTheoreticCondition B S hS X := by
@@ -233,7 +234,7 @@ public theorem satisfiesSetTheoreticCondition_of_colimit
   let J := BigFppfOver.topology B S hS
   have : J.Subcanonical := subcanonical_bigFppfOver_topology B S hS
   let K := D ⋙ BigAffineFppf.inclusion B S hS ⋙
-    Sheaf.sheafifiedYoneda J
+    CategoryTheory.Sheaf.sheafifiedYoneda J
   let eX : colimit K ≅ X := (Classical.choice hX).symm
   obtain ⟨U, F, hFU, hFC⟩ := hU
   let eFU : F.obj ≅ (uliftYoneda.{u + 1}).obj U := Classical.choice hFU
@@ -243,8 +244,8 @@ public theorem satisfiesSetTheoreticCondition_of_colimit
   let eFH : F ≅ J.uliftYoneda.obj U :=
     (sheafificationIso F) ≪≫
       (presheafToSheaf J (Type (u + 1))).mapIso eFU ≪≫ eHU.symm
-  let eUF : (Sheaf.sheafifiedYoneda J).obj U ≅ F := eHU.symm ≪≫ eFH.symm
-  let fU : (Sheaf.sheafifiedYoneda J).obj U ⟶ X :=
+  let eUF : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ≅ F := eHU.symm ≪≫ eFH.symm
+  let fU : (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U ⟶ X :=
     eUF.hom ≫ eFC.hom ≫ Sigma.desc (fun i => colimit.ι K i) ≫ eX.hom
   exact satisfiesSetTheoreticCondition_of_colimit_of_representable_epi B S hS D hD X hX U fU
     inferInstance
@@ -252,3 +253,4 @@ public theorem satisfiesSetTheoreticCondition_of_colimit
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

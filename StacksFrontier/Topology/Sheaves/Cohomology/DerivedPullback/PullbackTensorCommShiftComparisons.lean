@@ -62,7 +62,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 
 attribute [local implicit_reducible] structureSheafRing
   StacksDraft.KFlat.modulePullback

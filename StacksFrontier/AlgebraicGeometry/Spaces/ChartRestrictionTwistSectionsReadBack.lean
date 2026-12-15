@@ -88,17 +88,19 @@ inducing each generating global section.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite
+open _root_.CategoryTheory MonoidalCategory Opposite
 
 universe u
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
   (L : Modules.{u, u} B S hS X.obj X.property) [IsInvertibleModule X L]
 
 /-- **The restriction to an étale chart of a twist `𝓕 ⊗ L^{⊗ k}`, with the chart side in the
@@ -110,7 +112,7 @@ monoidal spelling.**  This is
 The monoidal spelling is the one `Stacks.Ample.tensorPowModule` and the global-generation
 statements of Stacks 01Q3 are written in. -/
 def chartRestrictionSchemeModuleTensorPowModuleIso (A : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (k : ℤ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (k : ℤ) :
     chartRestrictionSchemeModule B S hS X
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
           (structureSheaf B S hS X.obj X.property)).obj F).obj
@@ -129,7 +131,7 @@ def chartRestrictionSchemeModuleTensorPowModuleIso (A : SmallEtale B S hS X.obj)
 étale chart `A`: the chart restriction of the section, read through
 `AlgebraicGeometry.Space.chartRestrictionSchemeModuleTensorPowModuleIso`. -/
 def chartTwistTopSection (A : SmallEtale B S hS X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (k : ℤ)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (k : ℤ)
     (s : (((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
       (structureSheaf B S hS X.obj X.property)).obj F).obj
           (intTensorPowModule B S hS X L k)).val.obj
@@ -147,7 +149,7 @@ The comparison of the two readings of the twist is an isomorphism, so bijective 
 `⊤`, and every global section of a chart restriction comes from a section over the chart
 (`AlgebraicGeometry.Space.surjective_chartRestrictionTopSection`). -/
 theorem surjective_chartTwistTopSection (A : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (k : ℤ) :
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (k : ℤ) :
     Function.Surjective (chartTwistTopSection B S hS X L A F k) := by
   have hiso : Function.Surjective
       ((chartRestrictionSchemeModuleTensorPowModuleIso B S hS X L A F k).hom.app ⊤) :=
@@ -157,7 +159,7 @@ theorem surjective_chartTwistTopSection (A : SmallEtale B S hS X.obj)
 
 /-- The existence form of `AlgebraicGeometry.Space.surjective_chartTwistTopSection`. -/
 theorem exists_chartTwistSection (A : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (k : ℤ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (k : ℤ)
     (t : Γ(chartRestrictionSchemeModule B S hS X F A ⊗
       Stacks.Ample.tensorPowModule (chartScheme A)
         (chartRestrictionSchemeModule B S hS X L A) k, ⊤)) :
@@ -177,7 +179,7 @@ This is the shape in which Stacks 01Q3 (7) — here
 `Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple` — hands its output to the
 proof of Stacks 0GUT; the index type is unchanged, so its finiteness is carried along. -/
 theorem exists_chartTwistSections_of_generatingSections (A : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (k : ℤ)
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (k : ℤ)
     (σ : (chartRestrictionSchemeModule B S hS X F A ⊗
       Stacks.Ample.tensorPowModule (chartScheme A)
         (chartRestrictionSchemeModule B S hS X L A) k).GeneratingSections) :
@@ -207,7 +209,7 @@ of `L` supplies on a chart lying over an affine chart of the target, through
 chart has to come from such a square for it to hold at all. -/
 theorem exists_generatingSections_chartTwistSections_of_isAmple (A : SmallEtale B S hS X.obj)
     (hamp : Stacks.Ample.IsAmple (chartScheme A) (chartRestrictionSchemeModule B S hS X L A))
-    (F : Modules.{u, u} B S hS X.obj X.property) [hFqc : F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X.obj X.property) [hFqc : (SheafOfModules.IsQuasicoherentOnSite F)]
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     ∃ n₀ : ℤ, ∀ n : ℤ, n₀ ≤ n →
       ∃ σ : (chartRestrictionSchemeModule B S hS X F A ⊗
@@ -232,3 +234,4 @@ theorem exists_generatingSections_chartTwistSections_of_isAmple (A : SmallEtale 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

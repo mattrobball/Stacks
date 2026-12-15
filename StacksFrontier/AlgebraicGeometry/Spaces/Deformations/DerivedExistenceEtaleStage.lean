@@ -42,14 +42,16 @@ presentation over `Spec A` when it is quasi-compact and quasi-separated.
 * [Stacks Project, Tag 0DIP](https://stacks.math.columbia.edu/tag/0DIP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace SeparatedDerivedExistenceSystem
 
@@ -129,9 +131,9 @@ theorem isAbsolutelyQuasiSeparated_limitBase :
     IsAbsolutelyQuasiSeparated D.B (limitBase D.system) D.containsLimitBase
       (BigFppfSite.contains_terminal D.B)
       (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).obj :=
-  have : IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B (limitBase D.system) D.containsLimitBase).obj
       (limitBaseObject D.system D.B D.containsLimitBase)) :=
-    inferInstanceAs (IsAffine (limitBase D.system))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (limitBase D.system))
   isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme D.B (limitBase D.system)
     D.containsLimitBase _ (BigFppfSite.contains_terminal D.B)
     ⟨_, inferInstance, ⟨Functor.RepresentableBy.yoneda _⟩⟩
@@ -156,3 +158,4 @@ end SeparatedDerivedExistenceSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

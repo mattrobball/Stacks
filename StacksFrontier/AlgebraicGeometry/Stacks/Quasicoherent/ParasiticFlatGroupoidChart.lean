@@ -73,19 +73,21 @@ Stacks 04T4 (5) identifies `x(c)` with `f(V → W)` up to a vertical isomorphism
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section General
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type (u + 1)} [Category.{u} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- Vanishing of the sections of a presheaf of modules is invariant under isomorphism of
 objects: restriction along an isomorphism is a bijection of sections. -/
@@ -144,7 +146,7 @@ theorem subsingleton_obj_of_hasFlatBaseChangePropertySheaf
     (ℱ : SheafOfModules.{u}
       (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)))
     (hℱ : HasFlatBaseChangePropertySheaf B E h S hS p hp ℱ)
-    {x z : 𝒳} (φ : z ⟶ x) (hφ : Flat (B.inclusion.map (p.map φ).left))
+    {x z : 𝒳} (φ : z ⟶ x) (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left))
     (hx : ∀ V, Subsingleton (ℱ.val.obj (op ((smallEtaleToStack B E h S hS p hp x).obj V)))) :
     Subsingleton (ℱ.val.obj (op z)) := by
   have hzx := isZero_restrictModuleToSmallEtaleSheafFunctor_obj B E h S hS p hp x ℱ hx
@@ -159,12 +161,12 @@ theorem subsingleton_obj_of_hasFlatBaseChangePropertySheaf
 /-- A morphism of schemes over a base which is isomorphic, over that base, to an étale one is
 étale. -/
 theorem etale_of_iso_of_etale {Y : B.Schemes} {W Z : Over Y}
-    (e : W ≅ Z) (hZ : Etale (B.inclusion.map Z.hom)) :
-    Etale (B.inclusion.map W.hom) := by
+    (e : W ≅ Z) (hZ : AlgebraicGeometry.Etale (B.inclusion.map Z.hom)) :
+    AlgebraicGeometry.Etale (B.inclusion.map W.hom) := by
   have h1 : Over.Hom.left e.hom ≫ Z.hom = W.hom := Over.w e.hom
   have hiso : IsIso (Over.Hom.left e.hom) := by
     simpa using (Over.forget Y).map_isIso e.hom
-  have het : Etale (B.inclusion.map (Over.Hom.left e.hom) ≫ B.inclusion.map Z.hom) :=
+  have het : AlgebraicGeometry.Etale (B.inclusion.map (Over.Hom.left e.hom) ≫ B.inclusion.map Z.hom) :=
     inferInstance
   exact h1 ▸ (B.inclusion.map_comp (Over.Hom.left e.hom) Z.hom ▸ het)
 
@@ -175,7 +177,7 @@ object, up to the counit of the equivalence. -/
 theorem exists_smallEtaleToStack_obj_hom_etale (x : 𝒳)
     (V : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) :
     ∃ g : (smallEtaleToStack B E h S hS p hp x).obj V ⟶ x,
-      Etale (B.inclusion.map (p.map g).left) := by
+      AlgebraicGeometry.Etale (B.inclusion.map (p.map g).left) := by
   have := isEquivalence_overPost B S hS p hp x
   exact ⟨((Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).inv.obj
       ((smallEtaleInclusion B E h (p.obj x).left.obj (contains_base B E h S hS p x)).obj V)).hom,
@@ -201,7 +203,7 @@ theorem subsingleton_obj_of_generate_singleton_mem {C : Type*} [Category* C]
 
 /-- A morphism property of schemes holding at the underlying morphism of schemes of a morphism
 `g` of the site holds at the image under the structure functor of any arrow lying over `g`. -/
-theorem prop_inclusion_map_left_of_isHomLift (P : MorphismProperty Scheme.{u})
+theorem prop_inclusion_map_left_of_isHomLift (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {a b : 𝒳} (φ : a ⟶ b) {T T' : BigFppfOver B S hS} (g : T ⟶ T') (hφ : p.IsHomLift g φ)
     (hg : P (B.inclusion.map g.left)) : P (B.inclusion.map (p.map φ).left) := by
   obtain rfl : p.obj a = T := IsHomLift.domain_eq p g φ
@@ -227,12 +229,12 @@ end General
 
 section Charts
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {W : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {W : BigFppfOver B S hS}
 
 /-- The morphism of schemes `V ⟶ W` named by an étale chart `yoneda V ⟶ yoneda W` of the algebraic
 space represented by `W` is étale. -/
 theorem etale_yonedaEquiv_of_smallEtale (c : Space.SmallEtale B S hS (yoneda.obj W)) :
-    Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv c.obj.hom)) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv c.obj.hom)) := by
   have hc : yoneda.map (yonedaEquiv c.obj.hom) = c.obj.hom :=
     yonedaEquiv.injective (yonedaEquiv_yoneda_map _)
   have := c.property
@@ -242,20 +244,20 @@ theorem etale_yonedaEquiv_of_smallEtale (c : Space.SmallEtale B S hS (yoneda.obj
 /-- The morphism of schemes `V ⟶ W` named by an étale chart of the algebraic space represented by
 `W` is flat. -/
 theorem flat_yonedaEquiv_of_smallEtale (c : Space.SmallEtale B S hS (yoneda.obj W)) :
-    Flat ((BigFppfOver.toScheme B S hS).map (yonedaEquiv c.obj.hom)) := by
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (yonedaEquiv c.obj.hom)) := by
   have := etale_yonedaEquiv_of_smallEtale c
   infer_instance
 
 /-- The étale chart of the algebraic space represented by `W` attached to an étale morphism of
 schemes `V ⟶ W`. -/
 def smallEtaleOfEtale {V : BigFppfOver B S hS} (e : V ⟶ W)
-    (he : Etale ((BigFppfOver.toScheme B S hS).map e)) :
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map e)) :
     Space.SmallEtale B S hS (yoneda.obj W) :=
   ⟨CostructuredArrow.mk (yoneda.map e), (Space.presheaf_yoneda_map_iff B S hS inferInstance e).2 he⟩
 
 /-- The étale chart attached to an étale morphism of schemes names that morphism. -/
 theorem yonedaEquiv_smallEtaleOfEtale {V : BigFppfOver B S hS} (e : V ⟶ W)
-    (he : Etale ((BigFppfOver.toScheme B S hS).map e)) :
+    (he : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map e)) :
     yonedaEquiv (smallEtaleOfEtale e he).obj.hom = e :=
   yonedaEquiv_yoneda_map e
 
@@ -265,7 +267,7 @@ namespace FlatGroupoidPresentation
 
 open SelfIntersection
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {W : BigFppfOver B S hS}
   (f : schemeFibredCategory B S hS W ⟶ 𝒳.val)
   (hf : IsRepresentableByAlgebraicSpaces B S hS f.hom)
@@ -276,7 +278,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {R : AlgebraicSpaces B S hS}
   (eR : StacksRepresentableCFG.EquivalenceOver
     (relation B S hS (schemeFibredCategory B S hS W) 𝒳.val f.hom).val.p
-    (presheafOfCategories (R.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (R.obj ⋙ typeToCat)).p)
 
 /-- The presenting 1-morphism `𝒮_W ⟶ 𝒳`, read in the 2-category of algebraic stacks. -/
 abbrev presentationHom : schemeStack.{u, w} B S hS W ⟶ 𝒳 :=
@@ -317,12 +319,12 @@ theorem isHomLift_presentation_map {z z' : Over W} (k : z ⟶ z') :
     𝒳.val.val.p.IsHomLift k.left (f.hom.map k) := by
   have : (schemeFibredCategory B S hS W).val.p.IsHomLift k.left k :=
     IsHomLift.map (Over.forget W) k
-  exact Functor.isHomLift_map_of_comp_eq f.hom.w k.left k
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq f.hom.w k.left k
 
 /-- An isomorphism of a category over the site lies over an isomorphism of schemes, which is
 flat. -/
 theorem flat_map_left_of_iso {𝒴 : Type*} [Category* 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS)
-    {a b : 𝒴} (e : a ≅ b) : Flat (B.inclusion.map (q.map e.hom).left) := by
+    {a b : 𝒴} (e : a ≅ b) : AlgebraicGeometry.Flat (B.inclusion.map (q.map e.hom).left) := by
   have : IsIso ((Over.forget (B.obj hS)).map (q.map e.hom)) := inferInstance
   have : IsIso (q.map e.hom).left := this
   infer_instance
@@ -339,11 +341,11 @@ include hsmooth in
 /-- The image under the presentation of a flat morphism of schemes `V ⟶ W` is a flat object of
 `𝒳`: it maps to the image of `1_W` over that flat morphism. -/
 theorem flatObject_presentation_obj {V : BigFppfOver B S hS} (e : V ⟶ W)
-    (he : Flat ((BigFppfOver.toScheme B S hS).map e)) :
+    (he : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map e)) :
     flatObject B S hS 𝒳.val (f.hom.obj (Over.mk e)) := by
   let k : Over.mk e ⟶ Over.mk (𝟙 W) := Over.homMk e
   exact flatObject_of_flat B S hS 𝒳 (f.hom.map k)
-    (prop_inclusion_map_left_of_isHomLift B S hS 𝒳.val.val.p @Flat (f.hom.map k) k.left
+    (prop_inclusion_map_left_of_isHomLift B S hS 𝒳.val.val.p @AlgebraicGeometry.Flat (f.hom.map k) k.left
       (isHomLift_presentation_map f k) he)
     (flatObject_presentation_unit f hf hsmooth)
 
@@ -361,7 +363,7 @@ theorem subsingleton_chart_of_isParasitic
       ((Space.restrictionFunctor B S hS (ofScheme f hf hsmooth hsurj eR).G.objects.obj
         (fibredCategory B S hS (ofScheme f hf hsmooth hsurj eR).G.objects.obj).val.p
         (StacksRepresentableCFG.EquivalenceOver.refl _)).obj c)))) := by
-  have hfl : Flat ((BigFppfOver.toScheme B S hS).map (yonedaEquiv c.obj.hom : c.obj.left ⟶ W)) :=
+  have hfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (yonedaEquiv c.obj.hom : c.obj.left ⟶ W)) :=
     flat_yonedaEquiv_of_smallEtale (W := W) c
   exact hℱ _ (flatObject_of_flat B S hS 𝒳 (chartObjIso f hf hsmooth hsurj eR c).hom
     (flat_map_left_of_iso _ _) (flatObject_presentation_obj f hf hsmooth _ hfl))
@@ -380,13 +382,13 @@ theorem subsingleton_of_hom_presentation_unit_etale
         (fibredCategory B S hS (ofScheme f hf hsmooth hsurj eR).G.objects.obj).val.p
         (StacksRepresentableCFG.EquivalenceOver.refl _)).obj c)))))
     {o : 𝒳.val.val.obj} (ψ : o ⟶ f.hom.obj (Over.mk (𝟙 W)))
-    (hψ : Etale (B.inclusion.map (𝒳.val.val.p.map ψ).left)) :
+    (hψ : AlgebraicGeometry.Etale (B.inclusion.map (𝒳.val.val.p.map ψ).left)) :
     Subsingleton (ℱ.obj (op o)) := by
   have h0 : 𝒳.val.val.p.obj (f.hom.obj (Over.mk (𝟙 W))) = W :=
     Functor.congr_obj f.hom.w (Over.mk (𝟙 W))
   let g : 𝒳.val.val.p.obj o ⟶ W := 𝒳.val.val.p.map ψ ≫ eqToHom h0
-  have hg : Etale ((BigFppfOver.toScheme B S hS).map g) := by
-    change Etale (B.inclusion.map (𝒳.val.val.p.map ψ ≫ eqToHom h0).left)
+  have hg : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map g) := by
+    change AlgebraicGeometry.Etale (B.inclusion.map (𝒳.val.val.p.map ψ ≫ eqToHom h0).left)
     rw [Over.comp_left, Functor.map_comp, Over.eqToHom_left, eqToHom_map]
     infer_instance
   let c : Space.SmallEtale B S hS (ofScheme f hf hsmooth hsurj eR).G.objects.obj :=
@@ -434,7 +436,7 @@ theorem isParasitic_of_forall_subsingleton_chart
     refine subsingleton_obj_of_hasFlatBaseChangePropertySheaf B (associatedBigEtaleSite B) rfl
       S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       ((fppfToEtaleSheafOfModules B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids).obj ℱ) hℱ
-      (f.hom.map k) (prop_inclusion_map_left_of_isHomLift B S hS 𝒳.val.val.p @Flat
+      (f.hom.map k) (prop_inclusion_map_left_of_isHomLift B S hS 𝒳.val.val.p @AlgebraicGeometry.Flat
         (f.hom.map k) k.left (isHomLift_presentation_map f k) hz) (fun V => ?_)
     obtain ⟨g, hg⟩ := exists_smallEtaleToStack_obj_hom_etale B (associatedBigEtaleSite B) rfl
       S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids _ V
@@ -443,7 +445,7 @@ theorem isParasitic_of_forall_subsingleton_chart
   have : 𝒳.val.val.p.IsFibered := 𝒳.val.isFiberedInGroupoids.isFibered
   have hcov : Sieve.generate (Presieve.singleton α) ∈
       BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf y := by
-    refine Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
+    refine CategoryTheory.Functor.generate_singleton_mem_inheritedTopology_of_isHomLift 𝒳.val.val.p
       (BigFppfOver.baseOverTopology B S hS .fppf) α
       (𝒳.val.isFiberedInGroupoids.isStronglyCartesian α) _ hα
       (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
@@ -484,7 +486,7 @@ For the converse, a flat object `y : V → 𝒳` is covered, in the fppf topolog
 scheme `T` flat over `U` (the source's `V ×_𝒳 U`), at which the sections vanish by flat base
 change from the charts of `U`. -/
 theorem isParasitic_iff_forall_subsingleton_flatGroupoidPresentation_chart
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (ℱ : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids .fppf))
@@ -514,8 +516,9 @@ theorem isParasitic_iff_forall_subsingleton_flatGroupoidPresentation_chart
 end AlgebraicGeometry.Stack
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U : AlgebraicSpaces B S hS}
   {𝒰 : Type*} [Category* 𝒰] {𝒳 : Type*} [Category* 𝒳]
   (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
 
@@ -524,11 +527,11 @@ restriction `f^*ℱ|_{U_étale}` of
 `AlgebraicGeometry.Space.etaleRestrictedModuleInverseImage` is zero if and only if the sections of
 `ℱ` vanish at the object `f(u_U W)` named by every étale chart `W` of `U`: those are its sections
 over `W`. -/
-theorem isZero_etaleRestrictedModuleInverseImage_iff (hp : p.IsFiberedInGroupoids)
-    (hr : r.IsFiberedInGroupoids)
+theorem isZero_etaleRestrictedModuleInverseImage_iff (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
+    (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
+      (CategoryTheory.presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : (CategoryTheory.Functor.IsFibredOneMorphism p r f))
     (ℱ : SheafOfModules.{v} (FibredSite.ringStructureSheafCore B S hS r hr .etale)) :
     IsZero (etaleRestrictedModuleInverseImage B S hS p r hp hr eU f hf ℱ) ↔
       ∀ W : SmallEtale B S hS U.obj,
@@ -542,3 +545,4 @@ theorem isZero_etaleRestrictedModuleInverseImage_iff (hp : p.IsFiberedInGroupoid
 end AlgebraicGeometry.Space
 
 end
+end Stacks

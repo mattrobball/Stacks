@@ -31,6 +31,7 @@ module; the characterization on classes of constant-rank modules determines it.
 * [Stacks Project, Tag 0AFX](https://stacks.math.columbia.edu/tag/0AFX)
 -/
 
+namespace Stacks
 section
 
 universe u v
@@ -171,3 +172,4 @@ public theorem K0.exists_determinant_hom (R : Type u) [CommRing R] :
   exact detClass_eq_of_linearEquiv M _ e
 
 end
+end Stacks

@@ -79,7 +79,7 @@ Stacks 03RG proved. -/
 @[stacks 03RK]
 theorem subsingleton_sheafH_genericPointDirectImage_multiplicativeSheaf_smoothCurve
     {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k))
-    [IsCurve k g] [Smooth g] (p : ℕ) (hp : 1 ≤ p) :
+    [AlgebraicGeometry.IsCurve k g] [Smooth g] (p : ℕ) (hp : 1 ≤ p) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((genericPointDirectImage.{u, u + 1} X).obj
       (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} (Spec X.functionField))) p) :=
   subsingleton_sheafH_genericPointDirectImage_multiplicativeSheaf g p hp
@@ -96,17 +96,17 @@ Stacks 03RK; the latter rests on Stacks 03RJ and Stacks 03RG, supplied here. -/
 @[stacks 03RM "the étale cohomology of the multiplicative group on a smooth curve over an \
   algebraically closed field vanishes in degrees at least 2"]
 theorem subsingleton_sheafH_multiplicativeSheaf_of_smoothCurve {k : Type u} [Field k]
-    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsCurve k g] [Smooth g]
+    [IsAlgClosed k] {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k g] [Smooth g]
     (q : ℕ) (hq : 2 ≤ q) :
     Subsingleton
       (Sheaf.H.{u + 1, u + 1} (Stacks.Kummer.multiplicativeSheaf.{u, u + 1} X) q) := by
-  let := functionFieldAlgebra k g
+  let := AlgebraicGeometry.functionFieldAlgebra k g
   exact subsingleton_sheafH_multiplicativeSheaf_smoothCurve g
     (divisorSequenceSecondMapOfCurve.{u, u + 1} g)
     (multiplicativeDirectImageComparison_comp_divisorSequenceSecondMapOfCurve.{u, u + 1} g)
     (shortExact_divisorSequenceOfCurve.{u} g)
     (isZero_rightDerived_genericPointDirectImage_multiplicativeSheaf_of_trdeg_eq_one k
-      (trdeg_functionField_eq_one k g))
+      (AlgebraicGeometry.trdeg_functionField_eq_one k g))
     (fun q hq ↦ subsingleton_sheafH_multiplicativeSheaf_spec_functionField k g q hq) q hq
 
 end Stacks.EtaleCohomology

@@ -48,11 +48,13 @@ These are **Chapter 74 results** (Descent on Spaces).
 * [Stacks Project, Tag 06ET](https://stacks.math.columbia.edu/tag/06ET)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
@@ -60,12 +62,12 @@ universe u v
 for the fpqc topology. -/
 @[stacks 06ET]
 instance isFlat_isLocalAtSource_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsFlat B S hS f.hom)
       (Topology.fpqc.precoverage.{u, v} B S hS) :=
   isLocalAtSource_fpqc_of_schemes B S hS
-    (@Flat.{u} : MorphismProperty Scheme.{u}) Flat.isEtaleLocalOnSourceAndTarget
+    (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Flat.isEtaleLocalOnSourceAndTarget
 
 /-- The base change of an fpqc covering family of algebraic spaces over `S` along a morphism of
 algebraic spaces, taken as the family of *first* projections out of the fibre products, is an
@@ -77,7 +79,7 @@ morphism to get an affine scheme-valued point of the old base, refined there by 
 fpqc family factoring through the original covering; each member of that refinement then
 factors through the corresponding fibre product by the universal property. -/
 theorem isFpqcCovering_pullback_fst
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {Y : AlgebraicSpaces B S hS} (Yi : I → AlgebraicSpaces B S hS)
     (g : ∀ i, Yi i ⟶ Y) (hcover : IsFpqcCovering B S hS (fun i => (g i).hom))
     (X : AlgebraicSpaces B S hS) (f : X ⟶ Y) :
@@ -109,7 +111,7 @@ theorem isFpqcCovering_pullback_fst
 for the fpqc topology. -/
 @[stacks 041W]
 instance isFlat_isLocalAtTarget_fpqc
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     MorphismProperty.IsLocalAtTarget
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsFlat B S hS f.hom)
       (Topology.fpqc.precoverage.{u, v} B S hS) := by
@@ -126,7 +128,7 @@ instance isFlat_isLocalAtTarget_fpqc
     simp only [eqToHom_refl, Category.id_comp] at hk
     subst k
     exact MorphismProperty.pullback_snd (P := P) f (g i) hf
-  let Pᵢ : I → AlgebraicSpaces B S hS := fun i => pullback f (g i)
+  let Pᵢ : I → AlgebraicSpaces B S hS := fun i => Limits.pullback f (g i)
   let p : ∀ i, Pᵢ i ⟶ X := fun i => pullback.fst f (g i)
   have hmem : Presieve.ofArrows Pᵢ p ∈ (Topology.fpqc.precoverage.{u, v} B S hS) X :=
     ⟨I, Pᵢ, p, rfl, X.property, fun i => (Pᵢ i).property,
@@ -148,3 +150,4 @@ instance isFlat_isLocalAtTarget_fpqc
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,11 +64,12 @@ degree `-1`, whose sign is `-1`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -533,3 +534,4 @@ theorem powPairFromTensor_bijective (f : R) (n t : ℕ) :
 end Composites
 
 end Koszul
+end Stacks

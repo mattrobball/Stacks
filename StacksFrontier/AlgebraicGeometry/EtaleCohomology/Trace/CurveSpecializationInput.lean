@@ -42,8 +42,8 @@ The proposition is not registered and is not a hypothesis of any registered stat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
-open AlgebraicGeometry.SmallEtale.LAdicSheaf
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
+open _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf
 open scoped Pointwise Matrix
 
 universe u
@@ -52,27 +52,27 @@ namespace Stacks.EtaleCohomology
 
 section Unit
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian Y.obj]
 
 /-- **The stalk at `s̄` of the unit `Fₙ → f_* f⁻¹ Fₙ`** of the level `n` of an ℓ-adic sheaf `F` on
 `Y`, for `f : X ⟶ Y`: the colimit over the étale neighbourhoods of `s̄` of the unit of the
 adjunction `f⁻¹ ⊣ f_*` at level `n`. -/
-public def levelUnitStalkMap (F : LAdicSheaf.{u, u + 1} B Y ℓ) (s : GeometricPoint Y.obj) (n : ℕ) :
-    finiteLevelStalk B Y ℓ F s n ⟶ etaleStalk B Y.obj Y.property s
+public def levelUnitStalkMap (F : LAdicSheaf.{u, u + 1} B Y ℓ) (s : AlgebraicGeometry.GeometricPoint Y.obj) (n : ℕ) :
+    finiteLevelStalk B Y ℓ F s n ⟶ AlgebraicGeometry.etaleStalk B Y.obj Y.property s
       ((levelPushforward f n).obj ((levelPullback f n).obj (F.level n))).obj :=
   colim.map (Functor.whiskerLeft
-    ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op)
+    ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B Y.obj Y.property s)).op)
     ((levelAdjunction f n).unit.app (F.level n)).hom)
 
 end Unit
@@ -88,27 +88,27 @@ kernels of the stalks at `ȳ` of the units `Gₙ → j_* j⁻¹ Gₙ` are all ki
 an injective `E`-linear map from the rational stalk `ℚ_ℓ ⊗ G_ȳ` to the `τ(I_y)`-invariants of `E^m`
 carrying the geometric Frobenius at `y` to `τ(φ Fr⁻¹)`. -/
 public def CurveSpecializationInput : Prop :=
-  ∀ (B : BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
+  ∀ (B : AlgebraicGeometry.BigEtaleSite.{u}) (V : B.Scheme) (ℓ : ℕ)
     [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+        (topology B S.obj S.property)
+        (topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
-        V.obj] [IsAffine V.obj]
+    [AlgebraicGeometry.IsNoetherian V.obj] [Fact ℓ.Prime] [ConnectedSpace V.obj] [IrreducibleSpace
+        V.obj] [AlgebraicGeometry.IsAffine V.obj]
     (k : Type u) [Field k] [Fintype k] (f : V.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-    (_j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+    (_j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
     [IsAlgClosure k kbar]
     [ConnectedSpace ↥(Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
     (p n : ℕ) [Fact p.Prime] [CharP k p] (_hcard : Fintype.card k = p ^ n) (_ : ℓ ≠ p)
     -- the curve `W ⊇ V` and the missing point `y`
-    (W : B.Scheme) [IsNoetherian W.obj] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
+    (W : B.Scheme) [AlgebraicGeometry.IsNoetherian W.obj] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
     [QuasiCompact fW] [IsSeparated fW] [SmoothOfRelativeDimension 1 fW]
     (eW : W.obj ⟶ Spec (.of (Polynomial k))) [IsOpenImmersion eW]
     (_ : eW ≫ Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k))) = fW)
@@ -148,7 +148,7 @@ public def CurveSpecializationInput : Prop :=
     (hOE : ∀ c : ℤ_[ℓ], algebraMap O E (algebraMap ℤ_[ℓ] O c) = algebraMap ℚ_[ℓ] E c)
     {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E)
     -- the representation of `G|_V` (the data of `exists_restrictScalarsRep_of_isLisse`)
-    (r : ℕ) (ρ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (r : ℕ) (ρ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
@@ -157,7 +157,7 @@ public def CurveSpecializationInput : Prop :=
     (ψ : LAdicSheaf.representationSheaf B V _ ρ hρ ⟶
       (G.inverseImage (ObjectProperty.homMk jW : V ⟶ W)).toLAdicSheaf) (N : ℕ)
     (hφψ : φ ≫ ψ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _)
-    (m : ℕ) (τ : EtaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+    (m : ℕ) (τ : AlgebraicGeometry.EtaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
       (V.obj.residueField (genericPoint V.obj)) Ω).map
           (V.obj.fromSpecResidueField (genericPoint V.obj)))
         →* GL (Fin m) E)
@@ -167,7 +167,7 @@ public def CurveSpecializationInput : Prop :=
         (G.inverseImage (ObjectProperty.homMk jW : V ⟶ W)) ρ hρ φ ψ N E hφψ hψφ hOE e * Pm =
       restrictScalarsMatrix b (Matrix.scalar (Fin m) e))
     (_ : ∀ g, Qm * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
-        (haveI := compactSpace_etaleFundamentalGroup V.obj ((algebraicClosureGeometricPoint
+        (haveI := AlgebraicGeometry.compactSpace_etaleFundamentalGroup V.obj ((AlgebraicGeometry.algebraicClosureGeometricPoint
           (V.obj.residueField (genericPoint V.obj)) Ω).map
             (V.obj.fromSpecResidueField (genericPoint V.obj)))
          integralModel ρ hρ g)).val * Pm = (restrictScalarsRep b τ g).val)
@@ -186,12 +186,12 @@ public def CurveSpecializationInput : Prop :=
           (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P).subtype),
       Function.Injective sp ∧
       sp ∘ₗ G.rationalStalkFrobenius E y hyf =
-        ((Matrix.toLin' ((τ ((galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) :
+        ((Matrix.toLin' ((τ ((AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr⁻¹) :
           GL (Fin m) E) : Matrix (Fin m) (Fin m) E)).restrict
         (toLin'_mem_invariants_of_mem_normalizer τ
           (Stacks.FundamentalGroup.curvePointInertia V.obj L Ω A P)
           (map_inv_mem_normalizer_map_inertia A (V.obj.residueField (genericPoint V.obj)) L P
-            (galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) ∘ₗ sp
+            (AlgebraicGeometry.galoisToFundamentalGroup V.obj L Ω).toMonoidHom Fr hFrD))) ∘ₗ sp
 
 /-- **Composing the specialization map with an equivariant isomorphism**: if `sp : S → T` is
 injective and carries `F_S` to `F_T`, and `e : H ≅ S` carries `Φ ^ d` to `F_S`, then `sp ∘ e` is

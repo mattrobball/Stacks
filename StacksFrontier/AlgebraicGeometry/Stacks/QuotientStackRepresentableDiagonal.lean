@@ -78,15 +78,17 @@ parts (1) and (2) already carry their site on
 * [Stacks Project, Tag 04WZ](https://stacks.math.columbia.edu/tag/04WZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Condition (2) of **Stacks 045G** holds as soon as every isomorphism sheaf of a fibre admits a
 pointwise bijection, natural in the slice, with a presheaf of `Type u` which is an algebraic
@@ -95,17 +97,17 @@ space.
 The conclusion compares the two presheaves after a universe lift on each side; the hypothesis is
 the `ULift`-free form a source statement produces. -/
 theorem isAlgebraicSpaceIsomPresheaf_of_pointwiseEquiv
-    (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS))
     (h : letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
       ∀ (U : BigFppfOver B S hS) (x y : 𝒳.val.p.Fiber U),
         ∃ F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u,
           IsAlgebraicSpace B U.left.obj U.left.property F ∧
             ∃ e : ∀ V, ((Over.iteratedSliceBackward U).op ⋙
-                𝒳.val.p.isomPresheaf x y).obj V ≃ F.obj V,
+                (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).obj V ≃ F.obj V,
               ∀ ⦃V W⦄ (f : V ⟶ W) (z : ((Over.iteratedSliceBackward U).op ⋙
-                  𝒳.val.p.isomPresheaf x y).obj V),
+                  (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).obj V),
                 e W (((Over.iteratedSliceBackward U).op ⋙
-                  𝒳.val.p.isomPresheaf x y).map f z) = F.map f (e V z)) :
+                  (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).map f z) = F.map f (e V z)) :
     IsAlgebraicSpaceIsomPresheaf B S hS 𝒳 := by
   let : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
   intro U x y
@@ -119,14 +121,14 @@ theorem isAlgebraicSpaceIsomPresheaf_of_pointwiseEquiv
   ext z
   change ULift.up ((e W).symm ((F.map f) z.down)) =
     ULift.up (((Over.iteratedSliceBackward U).op ⋙
-      𝒳.val.p.isomPresheaf x y).map f ((e V).symm z.down))
+      (CategoryTheory.Functor.isomPresheaf 𝒳.val.p x y)).map f ((e V).symm z.down))
   congr 1
   apply (e W).injective
   simpa using (he f ((e V).symm z.down)).symm
 
 section Quotient
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- **Stacks 04WZ, reduced to Stacks 04TB.** The diagonal of the quotient stack of a groupoid in
@@ -142,13 +144,13 @@ theorem hasRepresentableDiagonal_quotientStack_of_isomPresheafAlgebraic
       ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
         IsAlgebraicSpace C T.left.obj T.left.property F ∧
           ∃ e : ∀ U, ((Over.iteratedSliceBackward T).op ⋙
-              (quotientStack G).p.isomPresheaf x y).obj U ≃ F.obj U,
+              (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj U ≃ F.obj U,
             ∀ ⦃U V⦄ (f : U ⟶ V) (z : ((Over.iteratedSliceBackward T).op ⋙
-                (quotientStack G).p.isomPresheaf x y).obj U),
+                (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj U),
               e V (((Over.iteratedSliceBackward T).op ⋙
-                (quotientStack G).p.isomPresheaf x y).map f z) = F.map f (e U z)) :
+                (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).map f z) = F.map f (e U z)) :
     HasRepresentableDiagonal C S hS
-      (CatFiberedInGroupoids.mk (quotientStack G)
+      (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G)
         (isFiberedInGroupoids_quotientStack G)) :=
   (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf C S hS _).mpr
     (isAlgebraicSpaceIsomPresheaf_of_pointwiseEquiv C S hS _ h)
@@ -166,11 +168,11 @@ theorem representable_quotientStackProjectionHom_of_isomPresheafAlgebraic
       ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
         IsAlgebraicSpace C T.left.obj T.left.property F ∧
           ∃ e : ∀ U, ((Over.iteratedSliceBackward T).op ⋙
-              (quotientStack G).p.isomPresheaf x y).obj U ≃ F.obj U,
+              (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj U ≃ F.obj U,
             ∀ ⦃U V⦄ (f : U ⟶ V) (z : ((Over.iteratedSliceBackward T).op ⋙
-                (quotientStack G).p.isomPresheaf x y).obj U),
+                (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).obj U),
               e V (((Over.iteratedSliceBackward T).op ⋙
-                (quotientStack G).p.isomPresheaf x y).map f z) = F.map f (e U z)) :
+                (CategoryTheory.Functor.isomPresheaf (quotientStack G).p x y)).map f z) = F.map f (e U z)) :
     IsRepresentableByAlgebraicSpaces C S hS (quotientStackProjectionHom G).hom :=
   isRepresentableByAlgebraicSpaces_quotientStackProjectionHom G
     (representable_quotientStackProjection_of_hasRepresentableDiagonal C S hS G
@@ -182,15 +184,15 @@ end Quotient
 /-- The instance of **Stacks 04S6** part (3) that Stacks 04TB consumes, over every object of the
 big fppf site of `S`: a sheaf which receives a representable, surjective, flat, locally finitely
 presented morphism from an algebraic space is an algebraic space. -/
-abbrev Bootstrap04S6 (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S) : Prop :=
+abbrev Bootstrap04S6 (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S) : Prop :=
   ∀ (T : BigFppfOver C S hS) (F' : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
     Presheaf.IsSheaf (BigFppfOver.topology C T.left.obj T.left.property) F' →
     ∀ G' : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
       IsAlgebraicSpace C T.left.obj T.left.property G' →
     ∀ g : G' ⟶ F', yoneda.relativelyRepresentable g →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} ⊓ @Flat.{u} ⊓ @LocallyOfFinitePresentation.{u} :
-          MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat.{u} ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation.{u} :
+          MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C T.left.obj T.left.property))) g →
       IsAlgebraicSpace C T.left.obj T.left.property F'
 
@@ -202,17 +204,17 @@ of a fibre, which is **Stacks 04TB**; that result in turn rests on Stacks 04SK, 
 the bootstrap theorem. -/
 @[stacks 04WZ]
 theorem hasRepresentableDiagonal_quotientStack
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS A) :
     HasRepresentableDiagonal C S hS
-      (CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)) :=
+      (CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G)) :=
   hasRepresentableDiagonal_quotientStack_of_isomPresheafAlgebraic G
     (fun T x y => isAlgebraicSpace_isomPresheaf C S hS A G T x y)
 
 /-- The canonical projection `S_U ⟶ [U/R]` of **Stacks 044R** is representable by algebraic
 spaces: the diagonal of the quotient stack is (Stacks 04WZ). -/
 theorem representable_quotientStackProjectionHom
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS A) :
     IsRepresentableByAlgebraicSpaces C S hS (quotientStackProjectionHom G).hom :=
   representable_quotientStackProjectionHom_of_isomPresheafAlgebraic G
@@ -221,3 +223,4 @@ theorem representable_quotientStackProjectionHom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -72,6 +72,7 @@ case of the tag.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance]
   AlgebraicGeometry.Space.additive_representedZariskiDirectImageSchemeModules
@@ -84,13 +85,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `(-)^a ⊣ ε_*` for a represented algebraic space: the associated module of Stacks 03DU (4),
 transported to the small étale site of `h_U`, is left adjoint to the direct image to the Zariski
@@ -98,7 +100,7 @@ site of the scheme underlying `U`. -/
 def representedAssociatedModuleZariskiAdjunction (U : BigFppfOver B S hS) :
     representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U) ⊣
       representedZariskiDirectImageSchemeModules B S hS U :=
-  (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+  (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property).comp
     (representedModuleEquivalence.{u, u} B S hS U).toAdjunction
 
@@ -114,12 +116,12 @@ def representedZariskiDirectImageAssociatedModuleIso (U : BigFppfOver B S hS)
     (F : ((BigFppfOver.toScheme B S hS).obj U).Modules) (hF : F.IsQuasicoherent) :
     (representedZariskiDirectImageSchemeModules B S hS U).obj
         ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj F) ≅ F :=
-  have := _root_.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
+  have := SmallEtale.unitIsoOnQuasicoherent (associatedBigEtaleSite B)
     ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⟨F, hF⟩
-  (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+  (SmallEtale.restrictModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
       ((representedModuleEquivalence.{u, u} B S hS U).unitIso.app _).symm ≪≫
-    (asIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+    (asIso ((SmallEtale.associatedModuleAdjunction
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property).unit.app
         F)).symm
 
@@ -128,7 +130,7 @@ quasi-coherent module on the scheme (Stacks 03DX). -/
 theorem exists_isQuasicoherent_iso_representedAssociatedModule_of_isQuasicoherentOnSite
     (U : BigFppfOver B S hS)
     (M : Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     ∃ G : ((BigFppfOver.toScheme B S hS).obj U).Modules, G.IsQuasicoherent ∧
       Nonempty ((representedAssociatedModule B S hS U (isAlgebraicSpace_yoneda B S hS U)).obj G ≅
         M) := by
@@ -158,7 +160,7 @@ def representedZariskiDirectImagePushforwardIso :
     modulePushforward B S hS (representedSpaceMap B S hS g) ⋙
         representedZariskiDirectImageSchemeModules B S hS T ≅
       representedZariskiDirectImageSchemeModules B S hS T' ⋙
-        Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g) :=
+        AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g) :=
   let eT' := representedSmallEtaleModuleEquivalence B S hS T'
   let sq := representedModulePushforwardSquareIso B S hS g
     (relativelyRepresentable_yoneda_map B S hS g)
@@ -174,10 +176,10 @@ def representedZariskiDirectImagePushforwardIso :
           ((Functor.associator _ _ _).symm ≪≫
             Functor.isoWhiskerRight
               ((representedModuleEquivalence.{u, u} B S hS T).unitIso.symm)
-              (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+              (SmallEtale.restrictModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj T) T.left.property) ≪≫
             Functor.leftUnitor _) ≪≫
-        _root_.AlgebraicGeometry.SmallEtale.restrictModulePushforwardSquareIso
+        SmallEtale.restrictModulePushforwardSquareIso
           (associatedBigEtaleSite B) g.left) ≪≫
     (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight
@@ -199,7 +201,7 @@ and separated, and let `𝓕` be a quasi-coherent `𝒪_{T'}`-module. Then for e
 where `h_g = yoneda.map g` and `(-)^a` is the associated module on the small étale site of the
 represented algebraic space. -/
 theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
-    (hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
+    (hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g))
     (F : ((BigFppfOver.toScheme B S hS).obj T').Modules) (hF : F.IsQuasicoherent) (k : ℕ) :
     have :=
@@ -208,7 +210,7 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
     Nonempty (((modulePushforward B S hS (representedSpaceMap B S hS g)).rightDerived k).obj
         ((representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).obj F) ≅
       (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
-        (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived k).obj
+        (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived k).obj
           F)) := by
   intro _ _
   have : (modulePushforward B S hS (representedSpaceMap B S hS g) ⋙
@@ -217,11 +219,11 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
   have := enoughInjectives_modules B S hS (yoneda.obj T') (isAlgebraicSpace_yoneda B S hS T')
   have := enoughInjectives_modules B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)
   let P := modulePushforward B S hS (representedSpaceMap B S hS g)
-  let P₀ := Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)
+  let P₀ := AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)
   let E := representedZariskiDirectImageSchemeModules B S hS T
   let E' := representedZariskiDirectImageSchemeModules B S hS T'
   let A := (representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).obj F
-  have hA : A.IsQuasicoherentOnSite :=
+  have hA : (SheafOfModules.IsQuasicoherentOnSite A) :=
     isQuasicoherentOnSite_representedAssociatedModule B S hS T' _ F hF
   have : PreservesFiniteLimits E := preservesFiniteLimits_representedZariskiDirectImage B S hS T
   have : PreservesFiniteLimits E' := preservesFiniteLimits_representedZariskiDirectImage B S hS T'
@@ -229,7 +231,7 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
     isQuasiCompact_yoneda_map B S hS g hqc
   have hPs : IsSeparated B S hS (representedSpaceMap B S hS g).hom :=
     (isSeparated_yoneda_map_iff B S hS g).2 hsep
-  have hqcoh : ∀ q, ((P.rightDerived q).obj A).IsQuasicoherentOnSite := fun q ↦
+  have hqcoh : ∀ q, (SheafOfModules.IsQuasicoherentOnSite ((P.rightDerived q).obj A)) := fun q ↦
     isQuasicoherentOnSite_rightDerived_modulePushforward_of_isSeparated B S hS _ hP hPs A hA q
   let e₁ : ((P ⋙ E).rightDerived k).obj A ≅ E.obj ((P.rightDerived k).obj A) :=
     Stacks.RightDerivedComp.objIsoOfAcyclicHigherImages P E A
@@ -244,7 +246,7 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
       (fun n hn ↦ isZero_rightDerived_representedZariskiDirectImage_of_isQuasicoherentOnSite
         B S hS T' A hA n hn) P₀ k
   let e₃ : ((P ⋙ E).rightDerived k).obj A ≅ ((E' ⋙ P₀).rightDerived k).obj A :=
-    (Functor.rightDerivedIsoOfNatIso (representedZariskiDirectImagePushforwardIso B S hS g) k).app A
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso (representedZariskiDirectImagePushforwardIso B S hS g) k).app A
   let e : E.obj ((P.rightDerived k).obj A) ≅ (P₀.rightDerived k).obj F :=
     e₁.symm ≪≫ e₃ ≪≫ e₂ ≪≫ (P₀.rightDerived k).mapIso
       (representedZariskiDirectImageAssociatedModuleIso B S hS T' F hF)
@@ -257,3 +259,4 @@ theorem nonempty_rightDerived_modulePushforward_representedSpaceMap_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -60,17 +60,19 @@ the sections functor of an affine chart right exact on the sequence.
 * [Stacks Project, Tag 080W](https://stacks.math.columbia.edu/tag/080W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A X A' : AlgebraicSpaces B S hS} (f : X ⟶ A)
 
 /-- **Stacks 0869.**  In the situation of Stacks 0862 — a blowup `b : A' ⟶ A` of an algebraic
@@ -91,8 +93,8 @@ pinned down by the quotient maps onto the strict transforms"]
 theorem exists_strictTransformSheaf_shortComplex_of_isBlowupAlong {Z : ClosedSubspaces B S hS A.obj}
     {b : A' ⟶ A}
     (hb : IsBlowupAlong B S hS Z b) (C : ShortComplex (Modules.{u, u} B S hS X.obj X.property))
-    (hqc₁ : C.X₁.IsQuasicoherentOnSite) (hqc₂ : C.X₂.IsQuasicoherentOnSite)
-    (hqc₃ : C.X₃.IsQuasicoherentOnSite)
+    (hqc₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (hqc₂ : (SheafOfModules.IsQuasicoherentOnSite C.X₂))
+    (hqc₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hC : ∀ (Y P : AlgebraicSpaces B S hS) (t : Y ⟶ A) (pX : P ⟶ X) (pY : P ⟶ Y),
       IsPullback pX pY f t → (C.map (modulePullback B S hS pX)).ShortExact) :
     ∃ (f' : strictTransformSheaf B S hS f b (Z.val.preimage b.hom) C.X₁ ⟶
@@ -129,3 +131,4 @@ theorem exists_strictTransformSheaf_shortComplex_of_isBlowupAlong {Z : ClosedSub
 end AlgebraicGeometry.Space
 
 end
+end Stacks

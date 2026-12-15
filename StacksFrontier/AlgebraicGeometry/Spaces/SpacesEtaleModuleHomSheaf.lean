@@ -38,15 +38,17 @@ assumed: the two modules are arbitrary.
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Conj
 
@@ -57,7 +59,7 @@ its restricted reading of Stacks 03LU at the same factorization. -/
 theorem conjHom_modulePullbackTriangle_eq_restrictForm {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z}
     (hk : f ≫ g = k)
     (θ : (modulePullback B S hS g).obj M ⟶ (modulePullback B S hS g).obj N) :
-    Functor.conjHom (modulePullbackTriangle B S hS hk) θ =
+    CategoryTheory.Functor.conjHom (modulePullbackTriangle B S hS hk) θ =
       QuasiCoherentDescent.restrictForm B S hS f g k hk θ := by
   subst hk
   rw [modulePullbackTriangle_rfl, QuasiCoherentDescent.restrictForm_eq,
@@ -300,3 +302,4 @@ theorem isSheaf_spacesEtaleModuleHom (M N : Modules.{u, u} B S hS X.obj X.proper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

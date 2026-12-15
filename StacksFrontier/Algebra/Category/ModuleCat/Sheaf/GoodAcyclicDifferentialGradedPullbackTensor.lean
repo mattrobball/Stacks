@@ -44,13 +44,15 @@ the tensor product live on `C₁`.
 * [Stacks Project, Tag 0FTF](https://stacks.math.columbia.edu/tag/0FTF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe t m v u v₁ u₁ v₂ u₂ w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -63,7 +65,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J (Type (max u v))]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}] [HasSheafify J AddCommGrpCat.{max u v}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A B : DifferentialGradedAlgebra.{t, max u v} (toRingCat J Osharp)}
+  {A B : DifferentialGradedAlgebra.{t, max u v} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **Clause (1) of Tag 0FSI at a tensor product with a differential graded bimodule.** An
 acyclic K-flat right differential graded `A`-module `M` has acyclic tensor product with every
@@ -95,15 +97,15 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})] [HasWeakSheafify J (Type m)]
   [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrpCat.{m}]
   {Osharp : Sheaf J CommRingCat.{t}}
-  {A : DifferentialGradedAlgebra.{t, m} (toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{t, m} (CategoryTheory.Sheaf.toRingCat J Osharp)}
   {C₁ : Type u₁} [Category.{v₁} C₁] {J₁ : GrothendieckTopology C₁}
   [J₁.HasSheafCompose (forget₂ CommRingCat.{t} RingCat.{t})]
   [HasWeakSheafify J₁ (Type (max u₁ v₁))]
   [J₁.WEqualsLocallyBijective AddCommGrpCat.{max u₁ v₁}]
   [HasSheafify J₁ AddCommGrpCat.{max u₁ v₁}]
   {Osharp₁ : Sheaf J₁ CommRingCat.{t}} {w₁ : C ⥤ C₁}
-  {ρ₁ : (toRingCat J Osharp).obj ⟶ w₁.op ⋙ (toRingCat J₁ Osharp₁).obj}
-  {A₁ A₁' : DifferentialGradedAlgebra.{t, max u₁ v₁} (toRingCat J₁ Osharp₁)}
+  {ρ₁ : (CategoryTheory.Sheaf.toRingCat J Osharp).obj ⟶ w₁.op ⋙ (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁).obj}
+  {A₁ A₁' : DifferentialGradedAlgebra.{t, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat J₁ Osharp₁)}
   {φ₁ : DifferentialGradedAlgebra.SemilinearHom w₁ ρ₁ A A₁}
   {N : DifferentialGradedBimodule.{t, max u₁ v₁, max u₁ v₁} A₁ A₁'}
 
@@ -146,7 +148,7 @@ variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, max u₁ v₁}}
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{max u₁ v₁})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{max u₁ v₁}]
   [HasSheafify Y.J AddCommGrpCat.{max u₁ v₁}] [HasSheafify Y.J (Type (max u₁ v₁))]
-  {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat Y.J Y.O)}
+  {B : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   {X : AlgebraicGeometry.RingedSite.{u₁, v₁, max u₁ v₁}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u₁ v₁} RingCat.{max u₁ v₁})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{max u₁ v₁})]
@@ -168,13 +170,13 @@ theorem acyclic_pullbackTensor_of_isGoodToposBaseChange
     {Q : DifferentialGradedModule.{max u₁ v₁, max u₁ v₁, max u₁ v₁} B}
     (hQ : IsGoodToposBaseChange.{max u₁ v₁, v₁, u₁} Q)
     (f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y)
-    (A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat X.J X.O))
+    (A : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat X.J X.O))
     (ψ : B ⟶ toposPushforwardAlgebra (toposDirectImageModules f) A) (hψ : ψ.IsUnital)
     {T : DifferentialGradedModule.{max u₁ v₁, max u₁ v₁, max u₁ v₁} A}
     (e : (toposPushforward (toposDirectImageModules f) ψ hψ ⋙
       coyoneda.obj (Opposite.op Q)).CorepresentableBy T)
     (hTac : T.complex.Acyclic)
-    {A' : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (toRingCat X.J X.O)}
+    {A' : DifferentialGradedAlgebra.{max u₁ v₁, max u₁ v₁} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
     {N : DifferentialGradedBimodule.{max u₁ v₁, max u₁ v₁, max u₁ v₁} A A'}
     {TN : DifferentialGradedModule.{max u₁ v₁, max u₁ v₁, max u₁ v₁} A'}
     (hTN : IsTensorProduct T N TN) : TN.complex.Acyclic :=
@@ -188,3 +190,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

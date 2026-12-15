@@ -66,7 +66,7 @@ about its restrictions, since `Γ(U, 𝒪) → Γ(V, 𝒪)` is then not flat.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.Perfect.CechDerivedSupport (equationsClosedSet)
 open Stacks.Perfect.CechSupportRepresentation (mapHomologyIso)
@@ -85,21 +85,21 @@ Flatness of a quasi-coherent module is equivalent to flatness of each module of 
 affine open (`AlgebraicGeometry.isFlat_iff_forall_flat_sections`), an affine open `W` of the open
 subscheme `V` is the affine open `V.ι ''ᵁ W` of `X`, and the sections of the restriction over `W`
 are the sections of the module over that affine open, with the same scalars. -/
-public theorem isFlat_restrictFunctor {X : Scheme.{u}} (V : X.Opens) (F : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.isFlat_restrictFunctor {X : Scheme.{u}} (V : X.Opens) (F : X.Modules)
     [F.IsQuasicoherent]
-    (hF : AlgebraicGeometry.SheafOfModules.IsFlat
+    (hF : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) F) :
-    AlgebraicGeometry.SheafOfModules.IsFlat
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens V.toScheme.toTopCat)
       (J := Opens.grothendieckTopology V.toScheme.toTopCat) (O := V.toScheme.sheaf)
       ((Scheme.Modules.restrictFunctor V.ι).obj F) := by
   have hqc : ((Scheme.Modules.restrictFunctor V.ι).obj F).IsQuasicoherent :=
     Scheme.Modules.isQuasicoherent_restrictFunctor V.ι F
-  refine isFlat_of_forall_flat_sections _ ?_
+  refine Stacks.AlgebraicGeometry.isFlat_of_forall_flat_sections _ ?_
   intro W hW
   have himg : IsAffineOpen (V.ι ''ᵁ W) := hW.image_of_isOpenImmersion V.ι
-  have h := flat_sections_of_isFlat F hF himg
+  have h := Stacks.AlgebraicGeometry.flat_sections_of_isFlat F hF himg
   have e := Stacks.Conormal.CotangentAppIso.restrictFunctorSectionsIso F V W
   let iM : Module Γ(↑V, W) (F.val.obj (Opposite.op (V.ι ''ᵁ W))) :=
     (F.val.obj (Opposite.op (V.ι ''ᵁ W))).isModule

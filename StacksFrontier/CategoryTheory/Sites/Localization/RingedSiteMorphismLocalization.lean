@@ -40,9 +40,10 @@ file is what supplies that hypothesis and assembles the morphism of ringed sites
 * [Stacks Project, Tag 04J0](https://stacks.math.columbia.edu/tag/04J0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -62,7 +63,7 @@ comparison isomorphism intervenes. -/
 noncomputable def localized :
     RingedSite.Hom (X.over (f.u.obj V)) (Y.over V) where
   u := Over.post (X := V) f.u
-  isMorphismOfSites := Functor.isMorphismOfSites_overPost_of_isMorphismOfSites Y.J X.J f.u V
+  isMorphismOfSites := CategoryTheory.Functor.isMorphismOfSites_overPost_of_isMorphismOfSites Y.J X.J f.u V
     f.isMorphismOfSites
   fsharp := (Y.J.overPullback CommRingCat.{u} V).map f.fsharp
 
@@ -79,3 +80,4 @@ theorem localized_fsharp :
 end AlgebraicGeometry.RingedSite.Hom
 
 end
+end Stacks

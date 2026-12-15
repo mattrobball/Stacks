@@ -96,13 +96,13 @@ abbrev localizedTopology : GrothendieckTopology (CostructuredArrow (yoneda (C :=
 /-- **Stacks 0791:** the projection from the site of elements of a sheaf of sets is continuous. -/
 instance isContinuous_proj_of_isSheaf :
     (CostructuredArrow.proj (yoneda (C := C)) K.obj).IsContinuous (localizedTopology J K) J :=
-  (K.property.exists_sheafEquivalence_costructuredArrow_yoneda).2.2.choose
+  ((CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda K.property)).2.2.choose
 
 /-- **Stacks 0791:** the projection from the site of elements of a sheaf of sets is
 cocontinuous. -/
 instance isCocontinuous_proj_of_isSheaf :
     (CostructuredArrow.proj (yoneda (C := C)) K.obj).IsCocontinuous (localizedTopology J K) J :=
-  (K.property.exists_sheafEquivalence_costructuredArrow_yoneda).2.2.choose_spec.choose
+  ((CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda K.property)).2.2.choose_spec.choose
 
 /-- The inverse image `j⁻¹` of the localization morphism of topoi attached to a sheaf of sets `K`,
 on abelian sheaves: restriction of an abelian sheaf on `C` to the site of elements of `K`. -/
@@ -171,13 +171,13 @@ open Stacks.Sites.Elements
 /-- The free abelian presheaf on the terminal presheaf of sets of the site of elements of `K` is
 the constant presheaf `ℤ`. -/
 def freeAbelianConstPUnitIso :
-    (Presheaf.freeAbelian (C := CostructuredArrow (yoneda (C := C)) K.obj)).obj
+    (CategoryTheory.Presheaf.freeAbelian (C := CostructuredArrow (yoneda (C := C)) K.obj)).obj
         ((Functor.const _).obj PUnit.{u + 1}) ≅
       (Functor.const (CostructuredArrow (yoneda (C := C)) K.obj)ᵒᵖ).obj
         (AddCommGrpCat.of (ULift.{u} ℤ)) :=
   NatIso.ofComponents (fun _ => freeObjPUnitIso) (by
     intro X Y f
-    have h : (Presheaf.freeAbelian.obj
+    have h : (CategoryTheory.Presheaf.freeAbelian.obj
         ((Functor.const (CostructuredArrow (yoneda (C := C)) K.obj)ᵒᵖ).obj
           PUnit.{u + 1})).map f = 𝟙 _ := AddCommGrpCat.free.map_id _
     rw [h, Category.id_comp]
@@ -186,7 +186,7 @@ def freeAbelianConstPUnitIso :
 /-- The unit coefficient sheaf of the site of elements of `K` is the free abelian sheaf on the
 terminal presheaf of sets. -/
 def unitSheafIsoFreeAbelianSheaf :
-    (Presheaf.freeAbelianSheaf (localizedTopology J K)).obj
+    (CategoryTheory.Presheaf.freeAbelianSheaf (localizedTopology J K)).obj
         ((Functor.const _).obj PUnit.{u + 1}) ≅ unitSheaf J K :=
   (presheafToSheaf (localizedTopology J K) AddCommGrpCat.{u}).mapIso
     (freeAbelianConstPUnitIso J K)
@@ -194,17 +194,17 @@ def unitSheafIsoFreeAbelianSheaf :
 /-- The functor on abelian sheaves on `(C, J)` that both `j_!(ℤ)` and the free abelian sheaf on
 `K` corepresent: maps of presheaves of sets from `K` to the underlying presheaf. -/
 abbrev corepFunctor : Sheaf J AddCommGrpCat.{u} ⥤ Type u :=
-  (sheafToPresheaf J AddCommGrpCat.{u} ⋙ Presheaf.forgetAbelian) ⋙ coyoneda.obj (op K.obj)
+  (sheafToPresheaf J AddCommGrpCat.{u} ⋙ CategoryTheory.Presheaf.forgetAbelian) ⋙ coyoneda.obj (op K.obj)
 
 /-- The free abelian sheaf on `K` corepresents `corepFunctor`: this is the free-abelian-sheaf
 adjunction. -/
 def corepByFreeAbelianSheaf : (corepFunctor J K).CorepresentableBy (freeAbelianSheafOn J K) :=
-  (Presheaf.freeAbelianSheafAdj J).corepresentableBy K.obj
+  (CategoryTheory.Presheaf.freeAbelianSheafAdj J).corepresentableBy K.obj
 
 /-- The composite of the free-abelian, sheafification and `j_! ⊣ j⁻¹` adjunctions. Its left
 adjoint sends the terminal presheaf of sets on the site of elements of `K` to `j_!(ℤ)`. -/
 def extensionByZeroFreeAdjunction :=
-  Presheaf.freeAbelianAdj.comp
+  CategoryTheory.Presheaf.freeAbelianAdj.comp
     ((sheafificationAdjunction (localizedTopology J K) AddCommGrpCat.{u}).comp
       (extensionByZeroAdjunction J K))
 
@@ -217,7 +217,7 @@ def corepByExtensionByZeroUnit :
       ((Functor.const _).obj PUnit.{u + 1})).ofIsoObj
     ((extensionByZero J K).mapIso (unitSheafIsoFreeAbelianSheaf J K)).symm).ofIso
     (NatIso.ofComponents
-      (fun F => (elementsHomEquiv K.obj (Presheaf.forgetAbelian.obj F.obj)).toIso)
+      (fun F => (elementsHomEquiv K.obj (CategoryTheory.Presheaf.forgetAbelian.obj F.obj)).toIso)
       (fun _ => by ext θ; rfl))
 
 /-- **Extension by zero of the unit coefficient sheaf is the free abelian sheaf on `K`.** This is

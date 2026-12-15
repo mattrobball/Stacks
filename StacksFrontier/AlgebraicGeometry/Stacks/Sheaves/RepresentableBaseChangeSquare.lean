@@ -98,9 +98,10 @@ registration below names, and of the construction below.
 * [Stacks Project, Tag 0GQA](https://stacks.math.columbia.edu/tag/0GQA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -138,17 +139,18 @@ restricted derived direct image, is not proved; see the implementation notes of 
   through chosen equivalences of the apex with F' and of Y' with G'. The displayed base change
   identity of this tag is NOT proved"]
 noncomputable def inducedSquareSpacesHom
-    {𝒳 𝒴 𝒴' : CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
+    {𝒳 𝒴 𝒴' : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (max (u + 1) w) v}
       (BigFppfOver B S hS)}
-    {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴} (P : Bicategory.TwoCommSq g f)
+    {f : 𝒳 ⟶ 𝒴} {g : 𝒴' ⟶ 𝒴} (P : CategoryTheory.Bicategory.TwoCommSq g f)
     {F' G' : AlgebraicSpaces B S hS}
     (eF' : StacksRepresentableCFG.EquivalenceOver P.pt.val.p
-      (presheafOfCategories (F'.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F'.obj ⋙ typeToCat)).p)
     (eG' : StacksRepresentableCFG.EquivalenceOver 𝒴'.val.p
-      (presheafOfCategories (G'.obj ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (G'.obj ⋙ typeToCat)).p) :
     F' ⟶ G' :=
   Space.inducedSpacesHom B S hS P.pt.val.p 𝒴'.val.p eF' eG' P.fst.hom.toFunctor P.fst.hom.w
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

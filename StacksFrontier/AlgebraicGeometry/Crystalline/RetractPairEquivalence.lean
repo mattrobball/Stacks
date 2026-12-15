@@ -60,6 +60,7 @@ lemma all of them are proved, in
 * [Stacks Project, Tag 07KJ](https://stacks.math.columbia.edu/tag/07KJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,9 +70,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -108,7 +109,7 @@ variable (p : ℕ) (D : DividedPowerRing.{u}) {ι : Type u} [DecidableEq ι]
     {K : ι →₀ ℕ | thetaPow K m ∉ pPowSmul p (D : Type u) M n}.Finite)
   (hfin₂ : ∀ (n : ℕ) (m : M₂),
     {K : ι →₀ ℕ | thetaPow₂ K m ∉ pPowSmul p (D : Type u) M₂ n}.Finite)
-  (hN : IsAdicComplete (pAdicIdeal (A := (D : Type u)) p) N)
+  (hN : IsAdicComplete (DividedPowers.pAdicIdeal (A := (D : Type u)) p) N)
 
 omit [DecidableEq ι] in
 /-- **A Taylor sum precomposed with a map commuting with the operators** is the Taylor sum of the
@@ -136,10 +137,10 @@ variable (p : ℕ) {D : Type u} [CommRing D] {Omega : Type u} [AddCommGroup Omeg
 theorem horizontal_symm {M N : Type u} [AddCommGroup M] [Module D M] [AddCommGroup N]
     [Module D N] {nablaM : CompletedConnection p D Omega d M}
     {nablaN : CompletedConnection p D Omega d N} (e : M ≃ₗ[D] N)
-    (he : ∀ m, nablaN (e m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (he : ∀ m, nablaN (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega))) (nablaM m))
     (z : N) :
-    nablaM (e.symm z) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    nablaM (e.symm z) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e.symm.toLinearMap (LinearMap.id (R := D) (M := Omega))) (nablaN z) := by
   obtain ⟨m, rfl⟩ := e.surjective z
   rw [he, ← CompletedConnection.valuesMap_eq, ← CompletedConnection.valuesMap_eq,
@@ -151,7 +152,7 @@ theorem horizontal_symm {M N : Type u} [AddCommGroup M] [Module D M] [AddCommGro
 /-- **An isomorphism of pairs from a horizontal linear equivalence.** -/
 def Pair.isoOfHorizontalEquiv {P Q : Pair.{u, u, u, u} p D Omega dx d}
     (e : P.carrier ≃ₗ[D] Q.carrier)
-    (he : ∀ m, Q.nabla (e m) = AdicCompletion.map (pAdicIdeal (A := D) p)
+    (he : ∀ m, Q.nabla (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := D) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := D) (M := Omega))) (P.nabla m)) :
     P ≅ Q where
   hom := ⟨e.toLinearMap, he⟩
@@ -349,18 +350,18 @@ structure RetractData (p : ℕ) (D : DividedPowerRing.{u}) (C : CompletedCoordin
     algebraMap ring (D : Type u) (algebraMap (D : Type u) ring y) - y ∈ D.ideal
   /-- Taylor's formula `a = ∑_J ρ(∂_J a) ξ^{[J]}` modulo every `p^n`. -/
   taylor : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (C.ι →₀ ℕ),
-    (∀ J ∉ T, C.deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, C.deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       a - ∑ J ∈ T, algebraMap ring (D : Type u) (algebraMap (D : Type u) ring (C.deltaPow J a)) *
         taylorMonomial D (fun i ↦ C.coord i -
           algebraMap ring (D : Type u) (algebraMap (D : Type u) ring (C.coord i))) J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n
   /-- Taylor's formula `ρ(a) = ∑_J ∂_J(a) (-ξ)^{[J]}` modulo every `p^n`. -/
   taylor' : ∀ (a : (D : Type u)) (n : ℕ), ∃ T : Finset (C.ι →₀ ℕ),
-    (∀ J ∉ T, C.deltaPow J a ∈ pAdicIdeal (A := (D : Type u)) p ^ n) ∧
+    (∀ J ∉ T, C.deltaPow J a ∈ DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n) ∧
       algebraMap ring (D : Type u) (algebraMap (D : Type u) ring a) -
         ∑ J ∈ T, C.deltaPow J a * taylorMonomial D (-fun i ↦ C.coord i -
           algebraMap ring (D : Type u) (algebraMap (D : Type u) ring (C.coord i))) J ∈
-        pAdicIdeal (A := (D : Type u)) p ^ n
+        DividedPowers.pAdicIdeal (A := (D : Type u)) p ^ n
 
 attribute [instance] RetractData.commRing RetractData.algebraA RetractData.algebraB
   RetractData.retract RetractData.addCommGroup RetractData.module
@@ -412,7 +413,7 @@ attribute [instance] RetractPair.addCommGroup RetractPair.module
   toLinearMap : P.carrier →ₗ[R.ring] Q.carrier
   /-- Horizontality: the map commutes with the two connections. -/
   horizontal : ∀ m : P.carrier, Q.nabla (toLinearMap m) =
-    AdicCompletion.map (pAdicIdeal (A := R.ring) p)
+    AdicCompletion.map (DividedPowers.pAdicIdeal (A := R.ring) p)
       (TensorProduct.map toLinearMap (LinearMap.id (R := R.ring) (M := R.forms))) (P.nabla m)
 
 /-- The pairs over `D'` and their horizontal maps form a category. -/
@@ -438,7 +439,7 @@ instance : Category (RetractPair C R) where
 
 /-- **An isomorphism of pairs over `D'` from a horizontal linear equivalence.** -/
 def RetractPair.isoOfHorizontalEquiv {P Q : RetractPair C R} (e : P.carrier ≃ₗ[R.ring] Q.carrier)
-    (he : ∀ m, Q.nabla (e m) = AdicCompletion.map (pAdicIdeal (A := R.ring) p)
+    (he : ∀ m, Q.nabla (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := R.ring) p)
       (TensorProduct.map e.toLinearMap (LinearMap.id (R := R.ring) (M := R.forms))) (P.nabla m)) :
     P ≅ Q where
   hom := ⟨e.toLinearMap, he⟩
@@ -508,7 +509,7 @@ end Back
 theorem baseChangeCarrier_baseChangeCarrier_ext (p : ℕ) (D₀ D₁ D₂ : Type u) [CommRing D₀]
     [CommRing D₁] [CommRing D₂] [Algebra D₀ D₁] [Algebra D₁ D₂] (M : Type u) [AddCommGroup M]
     [Module D₀ M] {N : Type u} [AddCommGroup N] [Module D₂ N]
-    (hN : IsHausdorff (pAdicIdeal (A := D₂) p) N)
+    (hN : IsHausdorff (DividedPowers.pAdicIdeal (A := D₂) p) N)
     (f g : CompletedConnection.baseChangeCarrier p D₁ D₂
       (CompletedConnection.baseChangeCarrier p D₀ D₁ M) →ₗ[D₂] N)
     (h : ∀ m, f (CompletedConnection.baseChangeInclusion p D₁ D₂ _
@@ -718,7 +719,7 @@ horizontality and its formula.  This is `Crystalline.taylorRoundTripEquiv` for t
 `Crystalline.coordOp_taylorRoundTrip`. -/
 theorem Pair.exists_roundTripEquiv (P : Pair.{u, u, u, u} p D C.forms C.dx C.diff) :
     ∃ e : P.carrier ≃ₗ[(D : Type u)] roundTripCarrier C R P.carrier,
-      (∀ m, roundTripNabla C R P.nabla (e m) = AdicCompletion.map (pAdicIdeal (A := (D : Type u)) p)
+      (∀ m, roundTripNabla C R P.nabla (e m) = AdicCompletion.map (DividedPowers.pAdicIdeal (A := (D : Type u)) p)
             (TensorProduct.map e.toLinearMap (LinearMap.id (R := (D : Type u)) (M := C.forms)))
             (P.nabla m)) ∧
         ∀ m, e m = completeTaylorSum p D (Pair.thetaPow C P)
@@ -749,7 +750,7 @@ omits. -/
 theorem Pair.roundTripEquiv_horizontal (P : Pair.{u, u, u, u} p D C.forms C.dx C.diff)
     (m : P.carrier) :
     roundTripNabla C R P.nabla (Pair.roundTripEquiv C R P m) =
-      AdicCompletion.map (pAdicIdeal (A := (D : Type u)) p)
+      AdicCompletion.map (DividedPowers.pAdicIdeal (A := (D : Type u)) p)
         (TensorProduct.map (Pair.roundTripEquiv C R P).toLinearMap
           (LinearMap.id (R := (D : Type u)) (M := C.forms))) (P.nabla m) :=
   (Pair.exists_roundTripEquiv C R P).choose_spec.1 m
@@ -913,3 +914,4 @@ end Equivalence
 end Crystalline
 
 end
+end Stacks

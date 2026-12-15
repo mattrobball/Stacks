@@ -73,17 +73,19 @@ equivalence.
 * [Stacks Project, Tag 08H8](https://stacks.math.columbia.edu/tag/08H8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03ER (3), at the equivalence
 `QCoh(𝒪_S) ≌ QCoh(S_Zar, 𝒪)` of Descent, Proposition 03DX (2).**  A quasi-coherent
@@ -98,7 +100,7 @@ equivalence of ringed topoi
 of 03DX (2) itself, with no hypothesis"]
 theorem isFlat_iff_associatedModuleEquivalence
     (𝓕 : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕.obj ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕.obj ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (smallZariskiRingedSite B S hS).O)
         ((associatedModuleEquivalence B S hS).functor.obj 𝓕).obj :=
   isFlat_iff_associatedModule B S hS 𝓕.obj
@@ -107,7 +109,7 @@ end SmallZariski
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03ER (3), at the equivalence
 `QCoh(𝒪_S) ≌ QCoh(S_étale, 𝒪)` of Descent, Proposition 03DX (2).**  A quasi-coherent
@@ -122,7 +124,7 @@ reflects monomorphisms, both of which hold at `ε` by Stacks 08H8. -/
 QCoh(𝒪_S) ≌ QCoh(S_étale, 𝒪) of 03DX (2) itself, with no hypothesis"]
 theorem isFlat_iff_associatedModuleEquivalence
     (𝓕 : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕.obj ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕.obj ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (smallEtaleRingedSite B S hS).O)
         ((associatedModuleEquivalence' B S hS).functor.obj 𝓕).obj :=
   isFlat_associatedModule_iff B S hS 𝓕.obj
@@ -131,7 +133,7 @@ end SmallEtale
 
 namespace SmallFlatSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (κ : FlatSiteKind)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03ER (3), at the equivalence
 `QCoh(𝒪_S) ≌ QCoh(S_τ, 𝒪)` of the small site `S_τ`, for every `τ ∈ {smooth, syntomic, fppf}`.**
@@ -145,7 +147,7 @@ equational criterion of Stacks 08FC. -/
 equivalence QCoh(𝒪_S) ≌ QCoh(S_τ, 𝒪) of 03DX itself, with no hypothesis"]
 theorem isFlat_iff_associatedModuleEquivalence
     (𝓕 : (SheafOfModules.isQuasicoherent S.ringCatSheaf).FullSubcategory) :
-    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := S.zariskiRingedSite.O) 𝓕.obj ↔
+    Stacks.SheafOfModules.IsFlat.{u, u, u, u} (O := (AlgebraicGeometry.Scheme.zariskiRingedSite S).O) 𝓕.obj ↔
       Stacks.SheafOfModules.IsFlat.{u, u + 1, u, u} (O := (ringedSite B S hS κ).O)
         ((associatedModuleEquivalence B S hS κ).functor.obj 𝓕).obj :=
   have : 𝓕.obj.IsQuasicoherent := 𝓕.property
@@ -156,3 +158,4 @@ end SmallFlatSite
 end AlgebraicGeometry
 
 end
+end Stacks

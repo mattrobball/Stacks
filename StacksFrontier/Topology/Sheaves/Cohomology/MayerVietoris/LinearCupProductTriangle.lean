@@ -114,14 +114,14 @@ formal lemma applied in term mode is checked at default transparency and goes th
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace CategoryTheory.Pretriangulated
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open Stacks.Cohomology.LinearDerivedSections
 open Stacks.Cohomology.LinearMayerVietoris
 open Stacks.Cohomology.LinearCupProductFamily
 open Stacks.SheafOfModules.Tensor (sheafTensor)
-open KFlatTwoOutOfThree
+open _root_.Stacks.KFlatTwoOutOfThree
 
 universe u
 
@@ -771,7 +771,7 @@ theorem isIso_derivedLinearSectionsUnit_app (W : Opens X.carrier)
     (I : CochainComplex (Modules X) ℤ) (hI : I.IsKInjective) :
     IsIso ((derivedLinearSectionsUnit X W).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (homotopyLinearSections X W)
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective X)).2
       DerivedCategory.Qh (derivedLinearSections X W) (derivedLinearSectionsUnit X W) I hI

@@ -86,9 +86,9 @@ public theorem trivializingFun_one {W : Opens (ProjectiveSpectrum.top 𝒮)}
 in `D₊(f)`, written with the twist index in the form the Tag 01MS trivialization uses. -/
 public noncomputable def degreeOneSection (hf : f ∈ 𝒮 1) {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (_hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) :
-    moduleSections 𝒮 (twistGrading (S := S) 𝒮 ((1 : ℤ) * ((1 : ℕ) : ℤ))) W :=
-  (twistingSheaf 𝒮 (1 : ℤ)).val.map (homOfLE (le_top : W ≤ ⊤)).op
-    (degreeSection 𝒮 1 ⟨f, hf⟩)
+    ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((1 : ℤ) * ((1 : ℕ) : ℤ))) W :=
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (1 : ℤ)).val.map (homOfLE (le_top : W ≤ ⊤)).op
+    (ProjectiveSpectrum.Proj.degreeSection 𝒮 1 ⟨f, hf⟩)
 
 /-- **The trivializing section of Tag 01MS is the degree-one section of Tag 01MP.** For `f`
 homogeneous of degree one, the trivialization of `𝒪(1)` over `D₊(f)` is multiplication by the
@@ -124,7 +124,7 @@ public theorem bijective_smul_degreeOneSection (hf : f ∈ 𝒮 1)
 public theorem existsUnique_smul_degreeOneSection (hf : f ∈ 𝒮 1)
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (a : moduleSections 𝒮 (twistGrading (S := S) 𝒮 ((1 : ℤ) * ((1 : ℕ) : ℤ))) W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((1 : ℤ) * ((1 : ℕ) : ℤ))) W) :
     ∃! r : (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W),
       r • degreeOneSection 𝒮 hf hW = a :=
   (bijective_smul_degreeOneSection 𝒮 hf hW).existsUnique a

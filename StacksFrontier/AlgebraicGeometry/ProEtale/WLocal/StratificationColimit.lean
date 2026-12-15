@@ -36,11 +36,13 @@ their `A`-algebra maps.
 * [Stacks Project, Tag 0973](https://stacks.math.columbia.edu/tag/0973)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable {A : Type u} [CommRing A]
 
@@ -87,3 +89,4 @@ theorem stratificationColimitMap_comp_algebraMap (E : Finset A) :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

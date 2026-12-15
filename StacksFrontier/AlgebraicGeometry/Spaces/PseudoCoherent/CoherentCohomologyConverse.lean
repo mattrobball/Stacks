@@ -44,6 +44,7 @@ Let `S` be a scheme, `X` a Noetherian algebraic space over `S` and `E` an object
 * [Stacks Project, Tag 071Q](https://stacks.math.columbia.edu/tag/071Q)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance] AlgebraicGeometry.Space.etaleModulePullback_chartToSpace_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -63,13 +64,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -104,8 +106,8 @@ theorem isPseudoCoherentFrom_etaleModulePullback_chartToSpace (V : SmallEtale B 
     (hV : IsNoetherianAffineChart B S hS X.obj V)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (m b : ℤ)
     (hqc : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
-        E).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
+        E)))
     (hcoh : ∀ i : ℤ, m ≤ i →
       IsCoherent B S hS X.obj X.property ((DerivedCategory.homologyFunctor _ i).obj E))
     (hb : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor _ i).obj E)) :
@@ -157,11 +159,11 @@ theorem isPseudoCoherentFrom_etaleModulePullback_chartToSpace (V : SmallEtale B 
 of `D(𝒪_X)` with quasi-coherent cohomology sheaves which are coherent in every degree `≥ m` and
 vanish in every degree `> b`.  Then `E` is `m`-pseudo-coherent. -/
 theorem isPseudoCoherentFrom_of_isCoherent_homology
-    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+    (hN : HasEtaleLocalProperty B S hS X.obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (m b : ℤ)
     (hqc : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
-        E).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
+        E)))
     (hcoh : ∀ i : ℤ, m ≤ i →
       IsCoherent B S hS X.obj X.property ((DerivedCategory.homologyFunctor _ i).obj E))
     (hb : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor _ i).obj E)) :
@@ -175,11 +177,11 @@ theorem isPseudoCoherentFrom_of_isCoherent_homology
 degrees `≥ m` and zero in degrees `> b` is `m`-pseudo-coherent. -/
 @[stacks 08IK "(1) ⇒ (2)"]
 theorem isPseudoCoherentFrom_of_isCoherent_homology_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXN : IsNoetherian B S hS hZ X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXN : IsNoetherian B S hS hZ X.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) (m b : ℤ)
     (hqc : ∀ i : ℤ,
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
-        E).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
+        E)))
     (hcoh : ∀ i : ℤ, m ≤ i →
       IsCoherent B S hS X.obj X.property ((DerivedCategory.homologyFunctor _ i).obj E))
     (hb : ∀ i : ℤ, b < i → IsZero ((DerivedCategory.homologyFunctor _ i).obj E)) :
@@ -190,7 +192,7 @@ theorem isPseudoCoherentFrom_of_isCoherent_homology_of_isNoetherian
 vanishing in large degrees is pseudo-coherent. -/
 @[stacks 08IK "in particular: an object of D⁻_Coh is pseudo-coherent"]
 theorem isPseudoCoherent_of_isCoherent_homology_of_isNoetherian
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hXN : IsNoetherian B S hS hZ X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hXN : IsNoetherian B S hS hZ X.obj)
     (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
     (hcoh : ∀ i : ℤ,
         IsCoherent B S hS X.obj X.property ((DerivedCategory.homologyFunctor _ i).obj E))
@@ -208,3 +210,4 @@ theorem isPseudoCoherent_of_isCoherent_homology_of_isNoetherian
 end AlgebraicGeometry.Space
 
 end
+end Stacks

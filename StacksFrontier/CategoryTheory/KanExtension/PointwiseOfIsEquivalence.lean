@@ -18,11 +18,13 @@ categories involved.
   extensions along an equivalence exist.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category* C] {D : Type*} [Category* D] {H : Type*} [Category* H]
   (L : C тед D)
@@ -50,3 +52,4 @@ theorem hasPointwiseLeftKanExtension_of_isEquivalence [L.IsEquivalence] (F : C т
 end CategoryTheory.Functor
 
 end
+end Stacks

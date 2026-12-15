@@ -68,15 +68,17 @@ Stacks 03H5.
 * [Stacks Project, Tag 03L2](https://stacks.math.columbia.edu/tag/03L2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Morphisms
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -104,15 +106,15 @@ theorem isReasonableSpace_of_surjective_isQuasiCompact
   intro V hVaff φ hφet
   have hValg : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
   -- The base change of `f` along the chart is a quasi-compact algebraic space.
-  have hPalg : IsAlgebraicSpace B S hS (pullback φ f) :=
+  have hPalg : IsAlgebraicSpace B S hS (Limits.pullback φ f) :=
     isAlgebraicSpace_pullback B S hS φ f hValg hX hY
-  have hPqc : IsQuasiCompactSpace B S hS (pullback φ f) :=
+  have hPqc : IsQuasiCompactSpace B S hS (Limits.pullback φ f) :=
     hf (yoneda.obj V) hValg (isQuasiCompactSpace_yoneda_of_isAffine B S hS V hVaff) φ
   obtain ⟨W, w, hWaff, hwsurj, hwet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS _ hPalg).mp hPqc
   -- It carries an affine étale chart of the source, whose fibres reasonableness bounds.
   have hsndet : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd φ f) :=
     presheaf_of_isPullback B S hS (IsPullback.of_hasPullback φ f) hφet
   obtain ⟨n, hn⟩ := hXr W hWaff (w ≫ pullback.snd φ f)
@@ -128,15 +130,15 @@ theorem isReasonableSpace_of_surjective_isQuasiCompact
     (IsPullback.of_hasPullback ξ f).flip hsurj
     ((pointsEquivScheme B S hS A).symm (hA.inv.base (Nonempty.some inferInstance)))
   obtain ⟨c, -⟩ := Quot.exists_rep z
-  set γ : yoneda.obj c.siteObject ⟶ pullback ξ f :=
-    fieldMorphism B S hS (pullback ξ f) c with hγ
+  set γ : yoneda.obj c.siteObject ⟶ Limits.pullback ξ f :=
+    fieldMorphism B S hS (Limits.pullback ξ f) c with hγ
   set τ : c.siteObject ⟶ A := yoneda.preimage (γ ≫ pullback.fst ξ f) with hτ
   set β : yoneda.obj c.siteObject ⟶ X := γ ≫ pullback.snd ξ f with hβ
   have hτβ : β ≫ f = yoneda.map τ ≫ ξ := by
     rw [hτ, yoneda.map_preimage, hβ, Category.assoc, Category.assoc,
       pullback.condition (f := ξ) (g := f)]
   have hD : (BigFppfOver.toScheme B S hS).obj c.siteObject ≅
-      Spec (CommRingCat.of c.carrier) := Iso.refl _
+      AlgebraicGeometry.Spec (CommRingCat.of c.carrier) := Iso.refl _
   -- The fibre of the chart of the source over that point, finite of rank at most `n`.
   obtain ⟨W₀, pW, iW, r, hrn, hrank, hpullW⟩ := hn c.carrier c.siteObject hD β
   -- The fibre of the chart of the target over the extended point.
@@ -155,7 +157,7 @@ theorem isReasonableSpace_of_surjective_isQuasiCompact
     rw [hj, Functor.congr_map yoneda (hrep.lift'_fst _ _ _), yoneda.map_preimage]
   have hjsnd : j ≫ hrep.snd (yoneda.map τ ≫ ξ) = pW := hrep.lift'_snd _ _ _
   -- The fibre of the chart of the target sits over `P`, cartesianly.
-  set m : yoneda.obj (hrep.pullback (yoneda.map τ ≫ ξ)) ⟶ pullback φ f :=
+  set m : yoneda.obj (hrep.pullback (yoneda.map τ ≫ ξ)) ⟶ Limits.pullback φ f :=
     pullback.lift (yoneda.map (hrep.fst' (yoneda.map τ ≫ ξ)))
       (yoneda.map (hrep.snd (yoneda.map τ ≫ ξ)) ≫ β)
       (by rw [hfib'.w, Category.assoc, hτβ]) with hm
@@ -175,7 +177,7 @@ theorem isReasonableSpace_of_surjective_isQuasiCompact
       rw [hm₂, hpullW.w, ← hjsnd, Functor.map_comp, Category.assoc]
   have hjsq : IsPullback iW (yoneda.map j) w m :=
     IsPullback.of_bot (by rwa [← Functor.map_comp, hjsnd]) hjw hmsq
-  have hjP : ∀ Q : MorphismProperty Scheme.{u}, Q.IsStableUnderBaseChange →
+  have hjP : ∀ Q : MorphismProperty AlgebraicGeometry.Scheme.{u}, Q.IsStableUnderBaseChange →
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf w →
       Q ((BigFppfOver.toScheme B S hS).map j) := fun Q _ hQ =>
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS Q j).mp
@@ -213,3 +215,4 @@ theorem isReasonableSpace_of_surjective_isQuasiCompact
 end AlgebraicGeometry.Space
 
 end
+end Stacks

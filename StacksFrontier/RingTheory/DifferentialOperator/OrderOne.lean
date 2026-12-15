@@ -51,6 +51,7 @@ operators of order one.
 * [Stacks Project, Tag 0G34](https://stacks.math.columbia.edu/tag/0G34)
 -/
 
+namespace Stacks
 @[expose] public section
 variable {R S N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup N] [Module S N] [Module R N] [IsScalarTower R S N]
@@ -296,7 +297,7 @@ theorem principalPartsEquiv_apply (D : Diff1 R S N) (η : Ω[S⁄R]) (s : S) :
 /-- An `R`-linear map `E : S → N` is a differential operator of order at most `1` in the sense of
 `LinearMap.IsDifferentialOperatorOfOrderLE` exactly when it lies in `Diff¹(S, N)`. -/
 theorem isDifferentialOperatorOfOrderLE_one_iff_mem_diff1Submodule (E : S →ₗ[R] N) :
-    E.IsDifferentialOperatorOfOrderLE S 1 ↔ E ∈ diff1Submodule (R := R) :=
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1) ↔ E ∈ diff1Submodule (R := R) :=
   Iff.rfl
 
 variable (R S) in
@@ -312,7 +313,7 @@ noncomputable def kaehlerDProdId : S →ₗ[R] Ω[S⁄R] × S :=
 /-- The map `b ↦ (d b, b)` is a differential operator of order `≤ 1` from `S` to
 `Ω[S⁄R] × S`. -/
 theorem isDifferentialOperatorOfOrderLE_one_kaehlerDProdId :
-    (kaehlerDProdId R S).IsDifferentialOperatorOfOrderLE S 1 := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (kaehlerDProdId R S)) S 1) := by
   rw [isDifferentialOperatorOfOrderLE_one_iff_mem_diff1Submodule]
   have h : kaehlerDProdId R S =
       (((LinearMap.inl S (Ω[S⁄R]) S).compDer (KaehlerDifferential.D R S) :
@@ -326,7 +327,7 @@ theorem isDifferentialOperatorOfOrderLE_one_kaehlerDProdId :
 universe, factors as `E = α ∘ (b ↦ (d b, b))` for a unique `S`-linear `α : Ω[S⁄R] × S → N`,
 namely `principalPartsEquiv N E`. -/
 theorem existsUnique_comp_kaehlerDProdId (E : S →ₗ[R] N)
-    (hE : E.IsDifferentialOperatorOfOrderLE S 1) :
+    (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S 1)) :
     ∃! α : (Ω[S⁄R] × S) →ₗ[S] N, ∀ b : S, α (kaehlerDProdId R S b) = E b := by
   have hE' := (isDifferentialOperatorOfOrderLE_one_iff_mem_diff1Submodule E).mp hE
   set α := principalPartsEquiv N (⟨E, hE'⟩ : Diff1 R S N)
@@ -359,7 +360,7 @@ into an `S`-module factors as `α ∘ (b ↦ (d b, b))` for a unique `S`-linear 
 `(Ω[S⁄R] × S, b ↦ (d b, b))` is a module of principal parts of order `1` of `S`. The isomorphism
 with any other module of principal parts is `principalPartsOne_equiv_kaehler_prod`."]
 theorem isUniversalDifferentialOperatorOfOrderLE_kaehlerDProdId :
-    (kaehlerDProdId R S).IsUniversalDifferentialOperatorOfOrderLE S 1 :=
+    (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := (kaehlerDProdId R S)) S 1) :=
   ⟨isDifferentialOperatorOfOrderLE_one_kaehlerDProdId,
     fun _ _ _ _ _ E hE => existsUnique_comp_kaehlerDProdId E hE⟩
 
@@ -372,7 +373,7 @@ arbitrary module of principal parts `(P, D)` of order `1` of `S` (Definition 09C
 with `b ↦ (d b, b)`."]
 theorem principalPartsOne_equiv_kaehler_prod {P : Type*} [AddCommGroup P] [Module R P]
     [Module S P] [IsScalarTower R S P] {D : S →ₗ[R] P}
-    (hD : D.IsUniversalDifferentialOperatorOfOrderLE S 1) :
+    (hD : (LinearMap.IsUniversalDifferentialOperatorOfOrderLE (D := D) S 1)) :
     ∃ e : P ≃ₗ[S] Ω[S⁄R] × S, ∀ b : S, e (D b) = (KaehlerDifferential.D R S b, b) := by
   obtain ⟨α, hα, -⟩ := existsUnique_comp_kaehlerDProdId D hD.1
   obtain ⟨β₀, hβ₀, -⟩ := hD.2 (N := ULift (Ω[S⁄R] × S))
@@ -482,3 +483,6 @@ theorem deRham_isDiffOpOfOrder_one (i : ℕ)
       rw [smul_smul c a x]
       exact Px (c * a)
   simpa only [one_smul] using key 1
+end
+end
+end Stacks

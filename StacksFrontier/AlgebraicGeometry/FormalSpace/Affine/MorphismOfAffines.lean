@@ -111,14 +111,16 @@ fully faithful and preserves fibre products.
 * [Stacks Project, Tag 040W](https://stacks.math.columbia.edu/tag/040W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+open scoped _root_.AlgebraicGeometry
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Relative representability of a morphism transports along a natural isomorphism of the
 embedding functor: the fibre products that have to be represented are the same up to the
@@ -154,18 +156,19 @@ alias relative_of_iso_embedding' := relative_of_iso_embedding
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The underlying presheaf of a sheafified representable is the universe-lifted Yoneda
 presheaf, because the big fppf site of `S` is subcanonical. -/
 noncomputable def sheafifiedYonedaCompForgetIso' :
-    Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
+    CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) ⋙
         sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)) ≅
       uliftYoneda.{u + 1} (C := BigFppfOver B S hS) :=
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   Functor.isoWhiskerRight
-      (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
+      (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)) _ ≪≫
     (BigFppfOver.topology B S hS).uliftYonedaCompSheafToPresheaf
 
 /-- **The sheaf represented by an affine object of the site is an affine formal algebraic
@@ -180,11 +183,11 @@ the diagram of lifts of
 hypothesis of Stacks 0GVN, and what recognises the affine étale atlas of a quasi-compact
 algebraic space as an affine formal chart. -/
 theorem isAffineFormalAlgebraicSpace_sheafifiedYoneda' (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) :
     IsAffineFormalAlgebraicSpace B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V) := by
   classical
-  set X := (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V with hXdef
+  set X := (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V with hXdef
   refine ⟨⟨V, V, X, X, ⟨(sheafifiedYonedaCompForgetIso' B S hS).app V⟩,
     ⟨(sheafifiedYonedaCompForgetIso' B S hS).app V⟩, 𝟙 X, inferInstance,
     pullback.lift (𝟙 X) (𝟙 X) rfl, ?_⟩, PUnit.{u + 2}, inferInstance, inferInstance,
@@ -195,7 +198,7 @@ theorem isAffineFormalAlgebraicSpace_sheafifiedYoneda' (V : BigFppfOver B S hS)
     have hlift : pullback.lift (𝟙 X) (𝟙 X) rfl = inv (pullback.fst (𝟙 X) (𝟙 X)) := by
       refine (cancel_mono (pullback.fst (𝟙 X) (𝟙 X))).1 ?_
       rw [pullback.lift_fst, IsIso.inv_hom_id]
-    have : IsIso (pullback.lift (𝟙 X) (𝟙 X) rfl : X ⟶ pullback (𝟙 X) (𝟙 X)) := by
+    have : IsIso (pullback.lift (𝟙 X) (𝟙 X) rfl : X ⟶ Limits.pullback (𝟙 X) (𝟙 X)) := by
       rw [hlift]; infer_instance
     infer_instance
   · -- the only transition morphism is an identity
@@ -210,7 +213,7 @@ theorem isAffineFormalAlgebraicSpace_sheafifiedYoneda' (V : BigFppfOver B S hS)
     · intro i j f
       have h : (((Functor.const PUnit.{u + 2}).obj (⟨V, hV⟩ : BigAffineFppf B S hS)) ⋙
           BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f = 𝟙 X := by
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map f = 𝟙 X := by
         have h₀ : ((Functor.const PUnit.{u + 2}).obj
             (⟨V, hV⟩ : BigAffineFppf B S hS)).map f = 𝟙 _ := rfl
         rw [Functor.comp_map, h₀, CategoryTheory.Functor.map_id]
@@ -226,18 +229,18 @@ presheaves relative to the universe-lifted Yoneda embedding. -/
 private theorem relative_sheafifiedYoneda_iff_uliftYoneda
     (P : MorphismProperty (BigFppfOver B S hS))
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Y) :
-    P.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f ↔
+    P.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f ↔
       P.relative (uliftYoneda.{u + 1}) f.hom := by
   let J := BigFppfOver.topology B S hS
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
   let L := sheafToPresheaf J (Type (u + 1))
-  let _ : (Sheaf.sheafifiedYoneda J).Full :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : (Sheaf.sheafifiedYoneda J).Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : (CategoryTheory.Sheaf.sheafifiedYoneda J).Full :=
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : (CategoryTheory.Sheaf.sheafifiedYoneda J).Faithful :=
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   exact ⟨fun h ↦ Space.relative_of_iso_embedding (sheafifiedYonedaCompForgetIso' B S hS) P (L.map f)
-      ((Space.relative_comp_map_iff (Sheaf.sheafifiedYoneda J) L P f).mpr h),
-    fun h ↦ (Space.relative_comp_map_iff (Sheaf.sheafifiedYoneda J) L P f).mp
+      ((Space.relative_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) L P f).mpr h),
+    fun h ↦ (Space.relative_comp_map_iff (CategoryTheory.Sheaf.sheafifiedYoneda J) L P f).mp
       (Space.relative_of_iso_embedding (sheafifiedYonedaCompForgetIso' B S hS).symm P (L.map f) h)⟩
 
 /-- A property of morphisms of the big fppf site of `S` holds relative to the sheafified Yoneda
@@ -248,8 +251,8 @@ alias relative_sheafifiedYoneda_iff_uliftYoneda' := relative_sheafifiedYoneda_if
 /-- A thickening of schemes is surjective, being by definition a surjective closed
 immersion. -/
 private theorem isThickening_le_surjective :
-    (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u}) ≤
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+    (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   fun _ _ _ h ↦ ⟨h.2⟩
 
 /-- A relative property of a morphism of fppf sheaves descends to the value universe of the
@@ -264,7 +267,7 @@ private theorem presheaf_of_relative_sheafifiedYoneda
     (eY : Y0 ⋙ uliftFunctor.{u + 1, u} ≅ Y.obj)
     (g : X0 ⟶ Y0)
     (hg : Functor.whiskerRight g uliftFunctor.{u + 1, u} = eX.hom ≫ f.hom ≫ eY.inv)
-    (hf : P.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
+    (hf : P.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f) :
     P.presheaf g := by
   let C := BigFppfOver B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (u + 1))).obj uliftFunctor.{u + 1, u}
@@ -283,21 +286,21 @@ private theorem exists_descended_isThickening'
     {X0 : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (eX : X0 ⋙ uliftFunctor.{u + 1, u} ≅ X.obj)
     (T : BigFppfOver B S hS)
-    (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
-    (hι : MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (hι : MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ι) :
     ∃ s : yoneda.obj T ⟶ X0,
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf s ∧
       Functor.whiskerRight s uliftFunctor.{u + 1, u} =
         ((sheafifiedYonedaCompForgetIso' B S hS).app T).inv ≫ ι.hom ≫ eX.inv := by
   let C := BigFppfOver B S hS
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (u + 1))).obj uliftFunctor.{u + 1, u}
   let eT : (yoneda.obj T) ⋙ uliftFunctor.{u + 1, u} ≅
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T).obj :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T).obj :=
     ((sheafifiedYonedaCompForgetIso' B S hS).app T).symm
   refine ⟨H.preimage (eT.hom ≫ ι.hom ≫ eX.inv), ?_, H.map_preimage _⟩
   exact presheaf_of_relative_sheafifiedYoneda B S hS _ ι eT eX _ (H.map_preimage _) hι
@@ -310,15 +313,15 @@ private theorem mono_of_relative_isThickening
     {X0 : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (eX : X0 ⋙ uliftFunctor.{u + 1, u} ≅ X.obj)
     (T : BigFppfOver B S hS)
-    (ι : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
-    (hι : MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (ι : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X)
+    (hι : MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ι) :
     Mono ι := by
   obtain ⟨s, hs, hseq⟩ := exists_descended_isThickening' B S hS eX T ι hι
   have hle : MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
         MorphismProperty.monomorphisms (BigFppfOver B S hS) := fun _ _ q h ↦ by
     have _ : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map q) := h.1
@@ -353,20 +356,20 @@ private theorem exists_isIso_colimitι_aux
       ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X)
     (hXalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS X.obj) :
     ∃ i : I, IsIso (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
   classical
   let J := BigFppfOver.topology B S hS
   let C := BigFppfOver B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let H := (Functor.whiskeringRight Cᵒᵖ (Type u) (Type (u + 1))).obj uliftFunctor.{u + 1, u}
   -- descend `X` to the value universe of the site
   have hsmall := Space.small_of_isAlgebraicSpaceULift B S hS hXalg
   let X0 := FunctorToTypes.shrink.{u} X.obj
   let eX : X0 ⋙ uliftFunctor.{u + 1, u} ≅ X.obj := Space.shrinkCompUliftFunctorIso X.obj
-  have hX0 : _root_.AlgebraicGeometry.IsAlgebraicSpace B S hS X0 :=
+  have hX0 : IsAlgebraicSpace B S hS X0 :=
     (Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS X0).mp
       (Space.isAlgebraicSpaceULift_of_iso B S hS eX.symm hXalg)
   -- a stage
@@ -376,7 +379,7 @@ private theorem exists_isIso_colimitι_aux
     colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙ G) i₀ ≫ e.hom
   have hι : MorphismProperty.relative G
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)) ι :=
     isThickening_colimitι B S hS D hD X e i₀
   -- descend the stage inclusion
@@ -384,30 +387,30 @@ private theorem exists_isIso_colimitι_aux
     ((sheafifiedYonedaCompForgetIso' B S hS).app Xi).symm
   let σ : yoneda.obj Xi ⟶ X0 := H.preimage (eXi.hom ≫ ι.hom ≫ eX.inv)
   have hσ : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf σ :=
     presheaf_of_relative_sheafifiedYoneda B S hS _ ι eXi eX σ (H.map_preimage _) hι
   -- surjectivity on points of the descended stage inclusion
   have hle : MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
     MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) := fun _ _ _ h ↦ ⟨h.2⟩
   have hsurj : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf σ :=
     MorphismProperty.relative_monotone hle _ hσ
   have hsurjpts : Space.IsSurjective B S hS σ :=
     Space.isSurjective_of_presheafSurjective B S hS σ hsurj
   -- the stage is affine, hence quasi-compact
-  have hXiAff : IsAffine ((BigFppfOver.toScheme B S hS).obj Xi) :=
+  have hXiAff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Xi) :=
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj i₀)
   have hqcXi : Space.IsQuasiCompactSpace B S hS (yoneda.obj Xi) :=
     Space.isQuasiCompactSpace_yoneda_of_isAffine B S hS Xi hXiAff
   have hqc : Space.IsQuasiCompactSpace B S hS X0 :=
     Space.IsQuasiCompactSpace.of_isSurjective B S hS
-      (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Xi) hX0 hsurjpts hqcXi
+      (isAlgebraicSpace_yoneda B S hS Xi) hX0 hsurjpts hqcXi
   -- the model of `X` is already a sheaf, so sheafifying its universe lift returns `X`
   let fiso : (presheafToSheaf J (Type (u + 1))).obj (X0 ⋙ uliftFunctor.{u + 1, u}) ≅ X :=
     (presheafToSheaf J (Type (u + 1))).mapIso eX ≪≫
@@ -437,12 +440,12 @@ theorem exists_isIso_colimitι_of_isAlgebraicSpaceULift
     (hD : ∀ ⦃i j : I⦄ (g : i ⟶ j), Stacks.Thickenings.IsThickening
       ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X)
     (hXalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS X.obj) :
     ∃ i : I, IsIso (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
   have _ := hX
   exact exists_isIso_colimitι_aux B S hS D hD X e hXalg
 
@@ -461,10 +464,10 @@ theorem exists_isIso_colimitι_of_isAlgebraicSpaceULift'
       ((BigAffineFppf.toScheme B S hS).map (D.map g)))
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (e : colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X)
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ X)
     (hXalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS X.obj) :
     ∃ i : I, IsIso (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ e.hom) := by
   exact exists_isIso_colimitι_aux B S hS D hD X e hXalg
 
 /-- A morphism from a sheaf represented by an affine object of the site to a sheaf presented
@@ -472,37 +475,37 @@ by affine thickenings is representable by schemes and affine. -/
 private theorem relative_isAffineHom_aux
     (Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hY : HasThickeningPresentation B S hS Y)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     (MorphismProperty.inverseImage
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g := by
   classical
   let J := BigFppfOver.topology B S hS
   let C := BigFppfOver B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let P := MorphismProperty.inverseImage
-    (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : G.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : G.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : G.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : G.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let _ : HasPullbacks C := inferInstance
   let _ : PreservesLimitsOfShape WalkingCospan G := by
-    dsimp only [G, Sheaf.sheafifiedYoneda]
+    dsimp only [G, CategoryTheory.Sheaf.sheafifiedYoneda]
     infer_instance
   let _ : P.IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   let _ : P.IsMultiplicative :=
     { id_mem := fun V ↦ by
-        change IsAffineHom ((BigFppfOver.toScheme B S hS).map (𝟙 V))
+        change AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (𝟙 V))
         rw [(BigFppfOver.toScheme B S hS).map_id]
         infer_instance
       comp_mem := fun {V W Z} a b ha hb ↦ by
-        change IsAffineHom ((BigFppfOver.toScheme B S hS).map (a ≫ b))
+        change AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (a ≫ b))
         rw [(BigFppfOver.toScheme B S hS).map_comp]
-        have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map a) := ha
-        have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map b) := hb
+        have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map a) := ha
+        have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map b) := hb
         infer_instance }
   obtain ⟨I, pre, hI, hd, D, hD, ⟨eY⟩⟩ := id hY
   let _ : Preorder I := pre
@@ -515,24 +518,24 @@ private theorem relative_isAffineHom_aux
   -- the stage inclusion is a thickening, hence affine
   have hι : MorphismProperty.relative G
       (MorphismProperty.inverseImage
-        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+        (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
       (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙ G) μ ≫ eY.symm.hom) :=
     isThickening_colimitι B S hS D hD Y eY.symm μ
   have hleAff : MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤ P := fun _ _ _ h ↦ by
     have _ : _root_.AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map _) := h.1
-    exact inferInstanceAs (IsAffineHom _)
+    exact inferInstanceAs (AlgebraicGeometry.IsAffineHom _)
   have hιAff : MorphismProperty.relative G P
       (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙ G) μ ≫ eY.symm.hom) :=
     MorphismProperty.relative_monotone hleAff _ hι
   -- the factoring morphism is a morphism of affine objects of the site
   obtain ⟨q, hq⟩ := G.map_surjective g'
   have hqAff : P q := by
-    change IsAffineHom ((BigFppfOver.toScheme B S hS).map q)
+    change AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q)
     have _ := hU
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((BigAffineFppf.inclusion B S hS).obj (D.obj μ))) :=
       BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj μ)
     infer_instance
@@ -551,13 +554,13 @@ Stacks 0AIA it factors through an affine thickening stage, the stage inclusion i
 and hence affine, and the factoring morphism is a morphism of affine objects of the site. -/
 theorem relative_isAffineHom_of_isAffine_source
     (Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
-    (hY : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (hY : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     (MorphismProperty.inverseImage
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g := by
   exact relative_isAffineHom_aux B S hS Y hY.2 U hU g
 
 /-- A morphism from a sheaf represented by an object of the site whose underlying scheme is
@@ -571,12 +574,12 @@ it makes the target an affine formal algebraic space. -/
 theorem relative_isAffineHom_of_isAffine_source'
     (Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hY : HasThickeningPresentation B S hS Y)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     (MorphismProperty.inverseImage
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) g := by
   exact relative_isAffineHom_aux B S hS Y hY U hU g
 
 /-- The fibre product of a morphism representable by algebraic spaces with a morphism from a
@@ -585,8 +588,8 @@ private theorem isAlgebraicSpaceULift_pullback_obj
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Y)
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
     (U : BigFppfOver B S hS)
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
-    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback f g).obj := by
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback f g).obj := by
   have hmap := (IsPullback.of_hasPullback f g).map
     (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   have hUalg := Space.isAlgebraicSpaceULift_of_iso B S hS
@@ -603,22 +606,22 @@ private theorem exists_affine_baseChange_aux
     (hX : HasThickeningPresentation B S hS X)
     (hY : HasThickeningPresentation B S hS Y)
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     ∃ (V : BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := by
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := by
   classical
   let J := BigFppfOver.topology B S hS
   let C := BigFppfOver B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let P := MorphismProperty.inverseImage
-    (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : G.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : G.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : G.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : G.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let _ : (MorphismProperty.relative G P).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange P
   -- the test morphism is affine, hence so is its base change along `f`
@@ -628,8 +631,8 @@ private theorem exists_affine_baseChange_aux
   have hfstAff : MorphismProperty.relative G P (pullback.fst f g) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback hpb.flip hgAff
   -- so the fibre product is presented by affine thickenings as well
-  have hZ : HasThickeningPresentation B S hS (pullback f g) :=
-    _root_.AlgebraicGeometry.hasThickeningPresentation_of_affine B S hS
+  have hZ : HasThickeningPresentation B S hS (Limits.pullback f g) :=
+    hasThickeningPresentation_of_affine B S hS
       (pullback.fst f g) hX hfstAff
   -- and an algebraic space, since `f` is representable by algebraic spaces
   have hZalg := isAlgebraicSpaceULift_pullback_obj B S hS f hf U g
@@ -638,13 +641,13 @@ private theorem exists_affine_baseChange_aux
   let _ : Preorder I := pre
   let _ : Nonempty I := hI
   let _ : IsDirected I (· ≤ ·) := hd
-  obtain ⟨i, hiso⟩ := exists_isIso_colimitι_aux B S hS D hD (pullback f g)
+  obtain ⟨i, hiso⟩ := exists_isIso_colimitι_aux B S hS D hD (Limits.pullback f g)
     eZ.symm hZalg
   let V : C := (BigAffineFppf.inclusion B S hS).obj (D.obj i)
-  let ι : G.obj V ⟶ pullback f g :=
+  let ι : G.obj V ⟶ Limits.pullback f g :=
     colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙ G) i ≫ eZ.symm.hom
   let _ : IsIso ι := hiso
-  have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+  have hVaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
     BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj i)
   obtain ⟨q, hq⟩ := G.map_surjective (ι ≫ pullback.snd f g)
   refine ⟨V, ι ≫ pullback.fst f g, q, ?_, hVaff, ?_⟩
@@ -663,16 +666,16 @@ the site with affine underlying scheme, and the induced morphism to `U` is an af
 schemes: `f` is representable by schemes and affine over `U`. -/
 theorem exists_affine_baseChange_of_isRepresentableByAlgebraicSpaces
     {X Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} (f : X ⟶ Y)
-    (hX : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
-    (hY : _root_.AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
+    (hX : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS X)
+    (hY : AlgebraicGeometry.IsAffineFormalAlgebraicSpace B S hS Y)
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     ∃ (V : BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := by
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := by
   exact exists_affine_baseChange_aux B S hS f hX.2 hY.2 hf U hU g
 
 /-- **Stacks 0AKN** over the test objects with affine underlying scheme. Let `f : X ⟶ Y` be a
@@ -693,13 +696,13 @@ theorem exists_affine_baseChange_of_isRepresentableByAlgebraicSpaces'
     (hX : HasThickeningPresentation B S hS X)
     (hY : HasThickeningPresentation B S hS Y)
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U ⟶ Y) :
     ∃ (V : BigFppfOver B S hS)
-      (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
-      IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
-        IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
-        IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := by
+      (p : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj V ⟶ X) (q : V ⟶ U),
+      IsPullback p ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) f g ∧
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+        AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := by
   exact exists_affine_baseChange_aux B S hS f hX hY hf U hU g
 
 
@@ -715,28 +718,28 @@ morphism of the site into the test object with affine source is represented by a
 site with affine underlying scheme whose projection has `Q`; those base changes become the base
 changes `π₀` has to have, the universe lift being fully faithful and preserving fibre
 products. -/
-private theorem holdsOnAffineBaseChange_of_descended (Q : MorphismProperty Scheme.{u})
+private theorem holdsOnAffineBaseChange_of_descended (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {Z : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))} {U : BigFppfOver B S hS}
-    (π : Z ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U)
+    (π : Z ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U)
     {Z₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (eZ : ((Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
       uliftFunctor.{u + 1}).obj Z₀ ≅ Z.obj) (π₀ : Z₀ ⟶ yoneda.obj U)
     (hπ₀ : ((Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
       uliftFunctor.{u + 1}).map π₀ =
       eZ.hom ≫ π.hom ≫ (sheafifiedYonedaCompForgetIso' B S hS).hom.app U)
-    (hall : ∀ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (hall : ∀ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ t : T ⟶ U, ∃ (W : BigFppfOver B S hS) (p : W ⟶ T)
-        (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Z),
-        IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) π
-            ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t) ∧
-          IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
+        (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj W ⟶ Z),
+        IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map p) π
+            ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map t) ∧
+          AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) ∧
           Q ((BigFppfOver.toScheme B S hS).map p)) :
     Space.HoldsOnAffineBaseChange B S hS Q π₀ := by
   intro T hT t
   obtain ⟨t₀, rfl⟩ := yoneda.map_surjective t
   obtain ⟨W, p, r, hsq, hWaff, hQ⟩ := hall T hT t₀
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
     uliftFunctor.{u + 1}
   let κ := sheafifiedYonedaCompForgetIso' B S hS
@@ -790,20 +793,20 @@ theorem relative_isAffineHom_of_hasThickeningPresentation
     (hY : HasThickeningPresentation B S hS Y)
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom) :
     (MorphismProperty.inverseImage
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
   classical
   let J := BigFppfOver.topology B S hS
-  let G := Sheaf.sheafifiedYoneda J
+  let G := CategoryTheory.Sheaf.sheafifiedYoneda J
   let H := (Functor.whiskeringRight (BigFppfOver B S hS)ᵒᵖ (Type u) (Type (u + 1))).obj
     uliftFunctor.{u + 1}
   let κ := sheafifiedYonedaCompForgetIso' B S hS
   let P := MorphismProperty.inverseImage
-    (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : G.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : G.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : G.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : G.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let _ : P.IsStableUnderBaseChange :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   let _ : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -823,17 +826,17 @@ theorem relative_isAffineHom_of_hasThickeningPresentation
   have hZalg := isAlgebraicSpaceULift_pullback_obj B S hS f hf U g
   -- so it descends to the value universe of the site, and the projection to `U` with it
   have _ := Space.small_of_isAlgebraicSpaceULift B S hS hZalg
-  let Z₀ := FunctorToTypes.shrink.{u} (pullback f g).obj
-  let eZ : H.obj Z₀ ≅ (pullback f g).obj :=
-    Space.shrinkCompUliftFunctorIso (pullback f g).obj
-  have hZ₀ : _root_.AlgebraicGeometry.IsAlgebraicSpace B S hS Z₀ :=
+  let Z₀ := FunctorToTypes.shrink.{u} (Limits.pullback f g).obj
+  let eZ : H.obj Z₀ ≅ (Limits.pullback f g).obj :=
+    Space.shrinkCompUliftFunctorIso (Limits.pullback f g).obj
+  have hZ₀ : IsAlgebraicSpace B S hS Z₀ :=
     (Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS Z₀).mp
       (Space.isAlgebraicSpaceULift_of_iso B S hS eZ.symm hZalg)
   let π₀ : Z₀ ⟶ yoneda.obj U :=
     H.preimage (eZ.hom ≫ (pullback.snd f g).hom ≫ (k U).inv)
   -- the affine form of the tag is the affine-base-change condition of that projection
   have hπ₀ : Space.HoldsOnAffineBaseChange B S hS
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) π₀ := by
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) π₀ := by
     refine holdsOnAffineBaseChange_of_descended B S hS _ (pullback.snd f g) eZ π₀
       (H.map_preimage _) ?_
     intro T hT t
@@ -844,9 +847,9 @@ theorem relative_isAffineHom_of_hasThickeningPresentation
   -- glueing in the value universe of the site produces the representing object
   obtain ⟨V, e, q, hq, hqaff⟩ :=
     Space.exists_representing_over_of_holdsOnAffineBaseChange_of_isAlgebraicSpace B S hS
-      _root_.AlgebraicGeometry.isZariskiLocalAtTarget_isAffineHom hZ₀ π₀ hπ₀
-  let ψ : (pullback f g).obj ≅ (G.obj V).obj := eZ.symm ≪≫ H.mapIso e ≪≫ k V
-  let θ : pullback f g ≅ G.obj V :=
+      isZariskiLocalAtTarget_isAffineHom hZ₀ π₀ hπ₀
+  let ψ : (Limits.pullback f g).obj ≅ (G.obj V).obj := eZ.symm ≪≫ H.mapIso e ≪≫ k V
+  let θ : Limits.pullback f g ≅ G.obj V :=
     (sheafToPresheaf J (Type (u + 1))).preimageIso ψ
   have hψ : ψ.inv ≫ (pullback.snd f g).hom = (G.map q).hom := by
     have h1 : H.map e.inv ≫ H.map π₀ = H.map (yoneda.map q) := by
@@ -873,3 +876,4 @@ theorem relative_isAffineHom_of_hasThickeningPresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

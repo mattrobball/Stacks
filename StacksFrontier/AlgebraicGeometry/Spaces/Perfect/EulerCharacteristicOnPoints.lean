@@ -54,18 +54,20 @@ open because their preimages on the chart are.
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A function on the points of a presheaf on the big fppf site of `S` is the *derived-fibre
 Euler characteristic of a perfect object* étale locally when on every étale chart from an
@@ -114,3 +116,4 @@ theorem isLocallyConstant_of_isEtaleLocallyDerivedFibreChi
 end AlgebraicGeometry.Space
 
 end
+end Stacks

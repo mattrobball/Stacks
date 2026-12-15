@@ -42,24 +42,26 @@ neighbourhood of it.
 * [Stacks Project, Tag 0H78](https://stacks.math.columbia.edu/tag/0H78)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Cube
+open scoped _root_.AlgebraicGeometry
 
 /-- An isomorphism of `𝒪_X`-modules carries the nonvanishing locus of a global section to that
 of its image: the map on stalks is a linear isomorphism, so it preserves `𝔪_x · M_x`. -/
-theorem nonvanishingLocus_hom_app_top_of_iso {X : Scheme.{u}} {M M' : X.Modules} (e : M ≅ M')
+theorem nonvanishingLocus_hom_app_top_of_iso {X : AlgebraicGeometry.Scheme.{u}} {M M' : X.Modules} (e : M ≅ M')
     (t : Γ(M, ⊤)) :
     Stacks.Ample.nonvanishingLocus M' (e.hom.val.app (op ⊤) t) =
       Stacks.Ample.nonvanishingLocus M t := by
   ext x
   change _ ∉ Stacks.ModuleStalk.maximalSmul M' x ↔ _ ∉ Stacks.ModuleStalk.maximalSmul M x
   refine not_congr ?_
-  let φ := LinearEquiv.ofBijective (stalkLinearMap M M' e.hom x)
+  let φ := LinearEquiv.ofBijective (Root.AlgebraicGeometry.stalkLinearMap M M' e.hom x)
     (Stacks.EnriquesSeveriZariski.bijective_stalkLinearMap_of_inverse e.hom e.inv e.hom_inv_id
       e.inv_hom_id x)
   have hg : (M'.presheaf.Γgerm x).hom (e.hom.val.app (op ⊤) t) =
@@ -70,22 +72,22 @@ theorem nonvanishingLocus_hom_app_top_of_iso {X : Scheme.{u}} {M M' : X.Modules}
 
 /-- The pullback of a global section along the unit of the pullback adjunction, over `⊤`, is the
 pullback of [Stacks, Tag 0H78]. -/
-private theorem pullbackSectionHom_top_eq {X' X : Scheme.{u}} (i : X' ⟶ X) (M : X.Modules)
+private theorem pullbackSectionHom_top_eq {X' X : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X) (M : X.Modules)
     (h : (⊤ : X'.Opens) ≤ i ⁻¹ᵁ (⊤ : X.Opens)) (s : Γ(M, ⊤)) :
     pullbackSectionHom i M ⊤ ⊤ h s = Stacks.NonvanishingPullback.pullbackGlobalSection i M s := by
   have key : ∀ (a : op (⊤ : X'.Opens) ⟶ op (⊤ : X'.Opens))
-      (t : Γ((Scheme.Modules.pullback i).obj M, ⊤)),
-      ((Scheme.Modules.pullback i).obj M).presheaf.map a t = t := fun a t => by
+      (t : Γ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M, ⊤)),
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map a t = t := fun a t => by
     rw [Subsingleton.elim a (𝟙 _),
-      ((Scheme.Modules.pullback i).obj M).presheaf.map_id, ConcreteCategory.id_apply]
-  change ((Scheme.Modules.pullback i).obj M).presheaf.map (homOfLE h).op
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map_id, ConcreteCategory.id_apply]
+  change ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M).presheaf.map (homOfLE h).op
       (Stacks.NonvanishingPullback.pullbackGlobalSection i M s) = _
   exact key _ _
 
 /-- **[Stacks, Tag 0H78] for `AlgebraicGeometry.pullbackSectionHom`.** -/
-theorem nonvanishingLocus_pullbackSectionHom_top {X' X : Scheme.{u}} (i : X' ⟶ X) (M : X.Modules)
+theorem nonvanishingLocus_pullbackSectionHom_top {X' X : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X) (M : X.Modules)
     (h : (⊤ : X'.Opens) ≤ i ⁻¹ᵁ (⊤ : X.Opens)) (s : Γ(M, ⊤)) :
-    Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback i).obj M)
+    Stacks.Ample.nonvanishingLocus ((AlgebraicGeometry.Scheme.Modules.pullback i).obj M)
         (pullbackSectionHom i M ⊤ ⊤ h s) =
       i ⁻¹' Stacks.Ample.nonvanishingLocus M s := by
   rw [pullbackSectionHom_top_eq]
@@ -96,23 +98,23 @@ invertible `𝒪_X`-module, `𝔭` a prime of `R` and `s` a global section of `N
 fibre over `𝔭` is carried to a unit by an isomorphism of the pullback of `N` with the structure
 sheaf.
 Then `N` is trivial over `f⁻¹(D(g))` for some `g ∉ 𝔭`. -/
-theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of R)) [IsProper f] (N : X.Modules)
-    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatIsSheaf N)
+theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper f] (N : X.Modules)
+    (hN : Stacks.SheafOfModules.IsInvertible X.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf X) N)
     (𝔭 : PrimeSpectrum R) (s : Γ(N, ⊤))
-    (e : (Scheme.Modules.pullback (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj N ≅
+    (e : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))))).obj N ≅
       SheafOfModules.unit _)
-    (hs : IsUnit (show Γ(pullback f (Spec.map (CommRingCat.ofHom
+    (hs : IsUnit (show Γ(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap R 𝔭.asIdeal.ResidueField))), ⊤) from
       e.hom.val.app (op ⊤) (pullbackSectionHom (pullback.fst f _) N ⊤ ⊤ le_rfl s))) :
-    ∃ g : R, g ∉ 𝔭.asIdeal ∧ Nonempty ((Scheme.Modules.pullback
+    ∃ g : R, g ∉ 𝔭.asIdeal ∧ Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback
       (f ⁻¹ᵁ PrimeSpectrum.basicOpen (R := CommRingCat.of R) g).ι).obj N ≅
         SheafOfModules.unit _) := by
   have hN' : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hN
   have : Stacks.Ample.IsInvertibleModule X N := hN'
-  let φ := Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))
+  let φ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R 𝔭.asIdeal.ResidueField))
   let j := pullback.fst f φ
   let A : Set X := Stacks.Ample.nonvanishingLocus N s
   -- the fibre over `𝔭` lies in the nonvanishing locus of `s`
@@ -123,9 +125,9 @@ theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : Scheme
         (e.hom.val.app (op ⊤) (pullbackSectionHom j N ⊤ ⊤ le_rfl s)) := by
       intro hm
       have hmem := Stacks.Ample.mem_maximalIdeal_of_mem_maximalSmul _ y hm
-      have hg := Stacks.Ample.unitStalkFun_Γgerm (pullback f φ) y
+      have hg := Stacks.Ample.unitStalkFun_Γgerm (Limits.pullback f φ) y
         (e.hom.val.app (op ⊤) (pullbackSectionHom j N ⊤ ⊤ le_rfl s))
-      exact IsLocalRing.notMem_maximalIdeal.mpr (hs.map ((pullback f φ).presheaf.Γgerm y).hom)
+      exact IsLocalRing.notMem_maximalIdeal.mpr (hs.map ((Limits.pullback f φ).presheaf.Γgerm y).hom)
         (hg ▸ hmem)
     have hy := h1 ▸ h2 ▸ h3
     exact hy
@@ -133,7 +135,7 @@ theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : Scheme
   have hp : 𝔭 ∉ f '' Aᶜ := by
     rintro ⟨x, hx, hfx⟩
     have hx' : x ∈ Set.range j := by
-      rw [Scheme.Pullback.range_fst, Set.mem_preimage, hfx]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_fst, Set.mem_preimage, hfx]
       refine ⟨(⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum 𝔭.asIdeal.ResidueField), ?_⟩
       apply PrimeSpectrum.ext
       change Ideal.comap (algebraMap R 𝔭.asIdeal.ResidueField) ⊥ = 𝔭.asIdeal
@@ -150,7 +152,7 @@ theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : Scheme
   let U := f ⁻¹ᵁ PrimeSpectrum.basicOpen (R := CommRingCat.of R) g
   have hU : ∀ x ∈ U, x ∈ A := fun x hx =>
     Classical.byContradiction fun hxA => hsub hx ⟨x, hxA, rfl⟩
-  let L' := (Scheme.Modules.pullback U.ι).obj N
+  let L' := (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj N
   have : AlgebraicGeometry.SheafOfModules.IsInvertible U.toScheme.presheaf
       U.toScheme.ringCatSheaf.property L' := isInvertible_pullback U.ι N
   let t := pullbackSectionHom U.ι N ⊤ ⊤ le_rfl s
@@ -166,3 +168,4 @@ theorem exists_basicOpen_nonempty_iso_unit {R : Type u} [CommRing R] {X : Scheme
 end AlgebraicGeometry.Cube
 
 end
+end Stacks

@@ -16,18 +16,20 @@ left adjoint, and its affine étale charts have rings of sections flat over `A`.
 * `AlgebraicGeometry.Space.ProperFlatLift.shortExact_map_modelTensorFunctor_of_isFlat_algebraOver`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatLift
+open scoped _root_.AlgebraicGeometry
 
 open Deformation.Artin Stacks.Cohomology.SiteModules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- **`M ↦ 𝒪_X ⊗_A M` is exact on the model for a flat `g : X → Spec A`**: it is a left adjoint,
 hence right exact, and it preserves injections because the rings of the affine étale charts of
@@ -38,38 +40,39 @@ theorem shortExact_map_modelTensorFunctor_of_isFlat_algebraOver {X : AlgebraicSp
     (g : X ⟶ schemeSpace (algebraOver A B S hS toS hA)) (hg : IsFlat B S hS g.hom)
     {Sq : ShortComplex (ModuleCat.{u} A)} (hSq : Sq.ShortExact) :
     (Sq.map (modelTensorFunctor ((baseRingHomOfMap g).comp
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))).ShortExact := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))).ShortExact := by
   have adj := baseRingTensorAdjunction.{u, u, u, u, u} ((baseRingHomOfMap g).comp
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)
   have : (modelTensorFunctor ((baseRingHomOfMap g).comp
-    (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).IsLeftAdjoint := adj.isLeftAdjoint
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).IsLeftAdjoint := adj.isLeftAdjoint
   have := hSq.mono_f
   have := hSq.epi_g
   have hcov : ∀ W, ∃ (I : Type u) (Vi : I → SmallModel.{u} (SmallEtale B S hS X.obj))
       (g' : ∀ i, Vi i ⟶ W), Sieve.ofArrows Vi g' ∈ smallEtaleModelTopology B S hS X.obj W ∧
         ∀ i, let _ := baseRingSectionAlgebra ((baseRingHomOfMap g).comp
-          (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) (Opposite.op (Vi i))
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) (Opposite.op (Vi i))
           Module.Flat A
             ((smallEtaleModelStructureSheaf B S hS X).obj.obj (Opposite.op (Vi i))) := by
     intro W
     obtain ⟨I, Vi, g', hS', hfl⟩ := exists_ofArrows_mem_modelTopology_flat g hg
-      (inferInstanceAs (IsAffine (Spec (CommRingCat.of A)))) W
+      (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A)))) W
     refine ⟨I, Vi, g', hS', fun i => ?_⟩
     have h := RingHom.Flat.comp (RingHom.Flat.of_bijective
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of A)).inv)) (hfl i)
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv)) (hfl i)
     exact h
   have : Mono (Sq.map (modelTensorFunctor ((baseRingHomOfMap g).comp
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))).f :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))).f :=
     Stacks.Cohomology.SiteModules.mono_baseRingTensorFunctor_map ((baseRingHomOfMap g).comp
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) hcov Sq.f
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) hcov Sq.f
       ((ModuleCat.mono_iff_injective Sq.f).1 inferInstance)
   have : Epi (Sq.map (modelTensorFunctor ((baseRingHomOfMap g).comp
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))).g :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom))).g :=
     inferInstanceAs (Epi ((modelTensorFunctor ((baseRingHomOfMap g).comp
-      (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).map Sq.g))
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom)).map Sq.g))
   exact ShortComplex.ShortExact.mk' (hSq.exact.map_of_epi_of_preservesCokernel _ inferInstance
     inferInstance) inferInstance inferInstance
 
 end AlgebraicGeometry.Space.ProperFlatLift
 
 end
+end Stacks

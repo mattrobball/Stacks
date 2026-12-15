@@ -51,7 +51,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
 /-! ### Base change along `S`-schemes -/
 
 /-- The base change `X_T = X ×_S T` of `f` along an `S`-scheme `T`. -/
-abbrev bc (T : Over S) : Scheme.{u} := pullback f T.hom
+abbrev bc (T : Over S) : Scheme.{u} := Limits.pullback f T.hom
 
 /-- The projection `X_T ⟶ T`. -/
 abbrev bcProj (T : Over S) : bc f T ⟶ T.left := pullback.snd f T.hom
@@ -246,18 +246,18 @@ private theorem comp_sectionComp {T U W : Over S} (g : U ⟶ T) (b : W ⟶ U) (k
 /-- The restriction along a morphism of `S`-schemes of a homomorphism between the pullbacks of
 two modules on `X_T` along the induced section of `T`. -/
 def sectionRestrict {T : Over S} {L' M' : (bc f T).Modules}
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {U : Over S} (g : U ⟶ T) :
-    (modulePullbackPseudofunctor.map (bcSection f σ hσ U ≫ bcMap f g).op.toLoc).toFunctor.obj
+    (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ U ≫ bcMap f g).op.toLoc).toFunctor.obj
         L' ⟶
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ U ≫ bcMap f g).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ U ≫ bcMap f g).op.toLoc).toFunctor.obj
         M' :=
   pullHom β g.left _ _ (comp_bcSection_eq f σ hσ g) (comp_bcSection_eq f σ hσ g)
 
 private theorem pullHom_sectionRestrict' {T : Over S} {L' M' : (bc f T).Modules}
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {U W : Over S} (g : U ⟶ T) (b : W ⟶ U) (k : W ⟶ T) (hk : b ≫ g = k) :
     pullHom (sectionRestrict f σ hσ β g) b.left _ _ (comp_sectionComp f σ hσ g b k hk)
         (comp_sectionComp f σ hσ g b k hk) =
@@ -266,8 +266,8 @@ private theorem pullHom_sectionRestrict' {T : Over S} {L' M' : (bc f T).Modules}
   exact Stacks.Picard.pullHom_pullHom_of_eq β g.left _ _ _ _ b.left (b ≫ g).left rfl _ _ _ _ _ _
 
 private theorem sectionRestrict_hom_comp_inv {T : Over S} {L' M' : (bc f T).Modules}
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ≅
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ≅
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {U : Over S} (g : U ⟶ T) :
     sectionRestrict f σ hσ β.hom g ≫ sectionRestrict f σ hσ β.inv g = 𝟙 _ :=
   Stacks.Picard.pullHom_hom_comp_pullHom_inv β g.left _ _ _ _
@@ -278,13 +278,13 @@ private theorem comp_eq_id_of_pullHom_section_eq
     (hOiso : ∀ U : Over S, IsIso (bcProj f U).toLRSHom.toHom.c)
     {T : Over S} {L' M' : (bc f T).Modules}
     (hL' : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property L')
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ≅
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ≅
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {U : Over S} (g : U ⟶ T)
-    (a : (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M')
-    (b : (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M' ⟶
-      (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L')
+    (a : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M')
+    (b : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L')
     (ha : pullHom a (bcSection f σ hσ U) _ _ rfl rfl = sectionRestrict f σ hσ β.hom g)
     (hb : pullHom b (bcSection f σ hσ U) _ _ rfl rfl = sectionRestrict f σ hσ β.inv g) :
     a ≫ b = 𝟙 _ := by
@@ -294,7 +294,7 @@ private theorem comp_eq_id_of_pullHom_section_eq
   change pullHom (a ≫ b) _ _ _ rfl rfl = pullHom (𝟙 _) _ _ _ rfl rfl
   rw [Stacks.Picard.pullHom_comp' a b (bcSection f σ hσ U) _ _ _ rfl rfl rfl, ha, hb,
     sectionRestrict_hom_comp_inv]
-  exact (Stacks.Picard.pullHom_id' (F := modulePullbackPseudofunctor) L' (bcMap f g)
+  exact (Stacks.Picard.pullHom_id' (F := AlgebraicGeometry.modulePullbackPseudofunctor) L' (bcMap f g)
     (bcSection f σ hσ U) _ rfl).symm
 
 /-- **The normalised trivialisation on a member of a family.** -/
@@ -303,13 +303,13 @@ private theorem exists_pullHom_eq_sectionRestrict
     {T : Over S} (L' M' : (bc f T).Modules)
     (hL' : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property L')
     (hM' : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property M')
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ≅
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ≅
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {U : Over S} (g : U ⟶ T)
-    (e : (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ≅
-      (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M') :
-    ∃ ψ : (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ≅
-        (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M',
+    (e : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ≅
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M') :
+    ∃ ψ : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ≅
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M',
       pullHom ψ.hom (bcSection f σ hσ U) _ _ rfl rfl = sectionRestrict f σ hσ β.hom g := by
   have hsec : bcSection f σ hσ U ≫ bcProj f U = 𝟙 _ := bcSection_comp_snd f σ hσ U
   obtain ⟨a, ha⟩ := (Stacks.Picard.bijective_pullHom_section' (bcMap f g) (bcMap f g)
@@ -326,11 +326,11 @@ private theorem exists_pullHom_eq_sectionRestrict
     comp_eq_id_of_pullHom_section_eq f σ hσ hOiso hM' β.symm g b a hb' ha'⟩, ha'⟩
 
 private theorem pullHom_section_pullHom_bcMap {T : Over S} {L' M' : (bc f T).Modules}
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {U W : Over S} (g : U ⟶ T) (b : W ⟶ U) (k : W ⟶ T) (hk : b ≫ g = k)
-    (φ : (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M')
+    (φ : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f g).op.toLoc).toFunctor.obj M')
     (h : pullHom φ (bcSection f σ hσ U) _ _ rfl rfl = sectionRestrict f σ hσ β g) :
     pullHom (pullHom φ (bcMap f b) (bcMap f k) (bcMap f k) (bcMap_comp_eq f g b k hk)
           (bcMap_comp_eq f g b k hk))
@@ -359,16 +359,16 @@ private theorem pullHom_eq_of_pullHom_section_eq
     {T : Over S} (L' M' : (bc f T).Modules)
     (hL' : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property L')
     (hM' : Stacks.SheafOfModules.IsInvertible (bc f T).presheaf (bc f T).ringCatSheaf.property M')
-    (β : (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
+    (β : (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ T).op.toLoc).toFunctor.obj M')
     {ι : Type*} {U : ι → Over S} (g : ∀ i, U i ⟶ T)
-    (ψ : ∀ i, (modulePullbackPseudofunctor.map (bcMap f (g i)).op.toLoc).toFunctor.obj L' ⟶
-      (modulePullbackPseudofunctor.map (bcMap f (g i)).op.toLoc).toFunctor.obj M')
+    (ψ : ∀ i, (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f (g i)).op.toLoc).toFunctor.obj L' ⟶
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f (g i)).op.toLoc).toFunctor.obj M')
     (hψ : ∀ i, pullHom (ψ i) (bcSection f σ hσ (U i)) _ _ rfl rfl =
       sectionRestrict f σ hσ β (g i))
     (etriv : ∀ (V : Over S) (i : ι) (b : V ⟶ U i) (k : V ⟶ T), b ≫ g i = k →
-      Nonempty ((modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj L' ≅
-        (modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj M'))
+      Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj L' ≅
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj M'))
     ⦃Y : Scheme.{u}⦄ (q : Y ⟶ bc f T) ⦃i₁ i₂ : ι⦄
     (a₁ : Y ⟶ bc f (U i₁)) (a₂ : Y ⟶ bc f (U i₂))
     (ha₁ : a₁ ≫ bcMap f (g i₁) = q) (ha₂ : a₂ ≫ bcMap f (g i₂) = q) :
@@ -427,18 +427,18 @@ theorem eq_zero_of_section_eq_zero
   obtain ⟨β⟩ := Stacks.Picard.nonempty_pullHomIso_of_schemePullbackClass_eq_zero
     (bcSection f σ hσ T) c hc
   have etriv : ∀ (V : Over S) (i : ι) (b : V ⟶ U i) (k : V ⟶ T), b ≫ g i = k →
-      Nonempty ((modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj
+      Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj
           (Stacks.Picard.picardRepresentative (bc f T).toRingedSpace c).obj ≅
-        (modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f k).op.toLoc).toFunctor.obj
           (SheafOfModules.unit (bc f T).ringCatSheaf)) := by
     intro V i b k hk
     refine Stacks.Picard.nonempty_pullHomIso_of_schemePullbackClass_eq_zero (bcMap f k) c ?_
     rw [← bcMap_comp_eq f (g i) b k hk, ← Stacks.Picard.schemePullbackClass_comp, hloc i]
     exact map_zero (Stacks.Picard.schemePullbackClassHom (bcMap f b))
-  have hnorm : ∀ i : ι, ∃ ψ : (modulePullbackPseudofunctor.map
+  have hnorm : ∀ i : ι, ∃ ψ : (AlgebraicGeometry.modulePullbackPseudofunctor.map
           (bcMap f (g i)).op.toLoc).toFunctor.obj
             (Stacks.Picard.picardRepresentative (bc f T).toRingedSpace c).obj ≅
-        (modulePullbackPseudofunctor.map (bcMap f (g i)).op.toLoc).toFunctor.obj
+        (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f (g i)).op.toLoc).toFunctor.obj
             (SheafOfModules.unit (bc f T).ringCatSheaf),
       pullHom ψ.hom (bcSection f σ hσ (U i)) _ _ rfl rfl =
         sectionRestrict f σ hσ β.hom (g i) := fun i =>
@@ -484,9 +484,9 @@ restriction, with the structure sheaf of the base pulled back along `U ⟶ T` as
 private theorem nonempty_sectionTrivialization {T U : Over S} (g : U ⟶ T)
     (x : Stacks.Picard.ofScheme (bc f U))
     (hx : Stacks.Picard.schemePullbackClass (bcSection f σ hσ U) x = 0) :
-    Nonempty ((modulePullbackPseudofunctor.map (bcSection f σ hσ U).op.toLoc).toFunctor.obj
+    Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map (bcSection f σ hσ U).op.toLoc).toFunctor.obj
         (Stacks.Picard.picardRepresentative (bc f U).toRingedSpace x).obj ≅
-      (modulePullbackPseudofunctor.map g.left.op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map g.left.op.toLoc).toFunctor.obj
         (SheafOfModules.unit T.left.ringCatSheaf)) :=
   ((Stacks.Picard.schemePullbackClass_eq_zero_iff_nonempty_iso_unit
     (bcSection f σ hσ U) x).1 hx).map
@@ -498,9 +498,9 @@ private theorem nonempty_iso_pullback_representative {V U U' : Over S}
     (xj : Stacks.Picard.ofScheme (bc f U'))
     (h : Stacks.Picard.schemePullbackClass (bcMap f a) xi =
       Stacks.Picard.schemePullbackClass (bcMap f b) xj) :
-    Nonempty ((modulePullbackPseudofunctor.map (bcMap f a).op.toLoc).toFunctor.obj
+    Nonempty ((AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f a).op.toLoc).toFunctor.obj
         (Stacks.Picard.picardRepresentative (bc f U).toRingedSpace xi).obj ≅
-      (modulePullbackPseudofunctor.map (bcMap f b).op.toLoc).toFunctor.obj
+      (AlgebraicGeometry.modulePullbackPseudofunctor.map (bcMap f b).op.toLoc).toFunctor.obj
         (Stacks.Picard.picardRepresentative (bc f U').toRingedSpace xj).obj) := by
   refine (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _
     (Stacks.RingedSpace.modulePullback_isInvertible_of (bcMap f a).toLRSHom.toShHom _
@@ -522,7 +522,7 @@ private theorem exists_quasicoherentDescentData
     (hagree : ∀ (V : Over S) (i j : ι) (a : V ⟶ U i) (b : V ⟶ U j), a ≫ g i = b ≫ g j →
       Stacks.Picard.schemePullbackClass (bcMap f a) (x i) =
         Stacks.Picard.schemePullbackClass (bcMap f b) (x j)) :
-    ∃ D : QuasicoherentDescentData (bcHypercover f g).f,
+    ∃ D : AlgebraicGeometry.QuasicoherentDescentData (bcHypercover f g).f,
       ∀ i, Nonempty (D.component i ≅
         (Stacks.Picard.picardRepresentative (bc f (U i)).toRingedSpace (x i)).obj) := by
   classical
@@ -530,7 +530,7 @@ private theorem exists_quasicoherentDescentData
       (bc f (U i)).ringCatSheaf.property
       (Stacks.Picard.picardRepresentative (bc f (U i)).toRingedSpace (x i)).obj := fun i =>
     (Stacks.Picard.picardRepresentative (bc f (U i)).toRingedSpace (x i)).property
-  refine ⟨⟨(Pseudofunctor.DescentData'.toDescentDataFunctor modulePullbackPseudofunctor
+  refine ⟨⟨(Pseudofunctor.DescentData'.toDescentDataFunctor AlgebraicGeometry.modulePullbackPseudofunctor
       (fun i j => Stacks.Picard.mapChosenPullback (bcFunctor f)
         (overChosenPullback (g i) (g j)) (isPullback_bcChosen f (g i) (g j)))
       (Stacks.Picard.mapChosenPullback₃ (bcFunctor f)
@@ -538,14 +538,14 @@ private theorem exists_quasicoherentDescentData
         (fun i j k => overChosenPullback₃ (g i) (g j) (g k))
         (fun i j => isPullback_bcChosen f (g i) (g j))
         (fun i j k => isPullback_bcChosen₃ f (g i) (g j) (g k)))).obj
-      (Stacks.Picard.diagramDescentData (F := modulePullbackPseudofunctor) (bcFunctor f)
+      (Stacks.Picard.diagramDescentData (F := AlgebraicGeometry.modulePullbackPseudofunctor) (bcFunctor f)
         (fun i j => overChosenPullback (g i) (g j))
         (fun i j k => overChosenPullback₃ (g i) (g j) (g k))
         (fun i j => isPullback_bcChosen f (g i) (g j))
         (fun i j k => isPullback_bcChosen₃ f (g i) (g j) (g k))
         (fun i => (Stacks.Picard.picardRepresentative (bc f (U i)).toRingedSpace (x i)).obj)
         (fun {V} q {i j} a b ha hb =>
-          Stacks.Picard.normalizedHom (F := modulePullbackPseudofunctor)
+          Stacks.Picard.normalizedHom (F := AlgebraicGeometry.modulePullbackPseudofunctor)
             (Over.forget S) (bcFunctor f) (bcSectionNatTrans f σ hσ) g
             (fun i => (Stacks.Picard.picardRepresentative (bc f (U i)).toRingedSpace (x i)).obj)
             (SheafOfModules.unit T.left.ringCatSheaf)

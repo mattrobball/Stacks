@@ -75,8 +75,8 @@ structure SlicedObjectsSituation.{w₀, v₀, u₀, t₀}
 object `W` of `C/U` is covered by the arrows `V i ⟶ W` coming from a covering `{V i ⟶ W.left}`
 of its source by members of the collection. -/
 theorem hasEnoughObjects_over {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-    {B : ObjectProperty C} (hB : J.HasEnoughObjects B) (U : C) :
-    (J.over U).HasEnoughObjects (fun Z : Over U ↦ B Z.left) := by
+    {B : ObjectProperty C} (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B)) (U : C) :
+    (CategoryTheory.GrothendieckTopology.HasEnoughObjects (J.over U) (fun Z : Over U ↦ B Z.left)) := by
   intro W
   obtain ⟨I, V, f, hf, hV⟩ := hB W.left
   refine ⟨I, fun i ↦ Over.mk (f i ≫ W.hom), fun i ↦ Over.homMk (f i), ?_, hV⟩

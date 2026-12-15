@@ -35,14 +35,14 @@ constant complex `(ℤ/ℓⁿ)_{k̄}` identified with
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
 -- `AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives` (imported through Weil's formula) has a
 -- free universe `w`; with it in scope the instance problems `EnoughInjectives (EtaleModules Λ X)`
 -- of the statements below get stuck on a universe constraint.
-attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
+attribute [-instance] Stacks.AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
 universe u
 
@@ -51,9 +51,9 @@ namespace Stacks.EtaleCohomology
 section CoverWeil
 
 variable {k : Type u} [Field k] [Fintype k] [PerfectField k] {U V : Scheme.{u}}
-  {pU : U ⟶ Spec (.of k)} [IsCurve k pU] [Smooth pU] (Y : Over (Spec (.of k))) [IsProper Y.hom]
+  {pU : U ⟶ Spec (.of k)} [AlgebraicGeometry.IsCurve k pU] [Smooth pU] (Y : Over (Spec (.of k))) [IsProper Y.hom]
   {jU : U ⟶ Y.left} [IsOpenImmersion jU] (hjU : jU ≫ Y.hom = pU) {f : V ⟶ U} [IsFinite f]
-  [Etale f] [ConnectedSpace V] (C : CoverCompactification k Y.hom jU f) (a : V ≅ V)
+  [Etale f] [ConnectedSpace V] (C : AlgebraicGeometry.CoverCompactification k Y.hom jU f) (a : V ≅ V)
   (ha : a.hom ≫ f = f) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ)
   [Fact p.Prime] [CharP k p] [CharP kbar p] (hcard : Fintype.card k = p ^ q)
 
@@ -73,7 +73,7 @@ def etaleModuleConstantComplexZModIso (ℓ n : ℕ) :
     (constantSheaf (Spec (.of kbar)).smallEtaleTopology (ModuleCat.{u + 1} (ZMod (ℓ ^ n))))).app
       (ModuleCat.of (ZMod (ℓ ^ n)) (ULift.{u + 1} (ZMod (ℓ ^ n))))
 
-omit [IsCurve k pU] [Smooth pU] [IsFinite f] [Etale f] in
+omit [AlgebraicGeometry.IsCurve k pU] [Smooth pU] [IsFinite f] [Etale f] in
 include hjU in
 /-- **Steps 8 and 9 of [Stacks, Tag 03UG] for a Galois cover, with `Λ = ℤ/ℓⁿ`**: the Frobenius of
 `RΓ(Y_k̄, j_!(f_* j'^{-1} Λ_{V̄}))` composed with the deck transformation `a` has trace zero,
@@ -113,7 +113,7 @@ theorem perfectDerivedTrace_openDeck_coverCompactification_eq_zero_of_zmod
     (hΓ : StacksDraft.Perfect.IsPerfect.{0, u + 1, u + 2}
       (DerivedCategory.Q.obj (baseSectionsComplex (ZMod (ℓ ^ n))
         (etaleModuleConstantComplex (ZMod (ℓ ^ n)) kbar (zmodSingleComplex.{u} ℓ n)).obj))) :
-    perfectDerivedTrace (ZMod (ℓ ^ n)) ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace (ZMod (ℓ ^ n)) ⟨_, hY⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ n))
           (geometricFrobeniusBaseChange Y kbar p q hcard))
         (etaleModuleDirectImage.{u, 0} (ZMod (ℓ ^ n)) (pullback.snd Y.hom (specAlgebraMap k kbar)))

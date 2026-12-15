@@ -36,16 +36,18 @@ schemes, along which relative ampleness is carried by Stacks 0893.
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AmpleLocallyClosed (pullbackModule)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {W S : Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {W S : AlgebraicGeometry.Scheme.{u}} {hW : B.Contains W} {hS : B.Contains S}
   (h : B.obj hW ⟶ B.obj hS)
 
 /-- Pullbacks of presheaves on the big fppf site over `W` (instance search times out without
@@ -58,20 +60,20 @@ private instance (priority := high) hasPullback_presheaf_relativeAmpleRelocalize
 /-- **`Λ` reflects representability of morphisms.** -/
 theorem relativelyRepresentable_of_relocalize {X Y : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
     {f : X ⟶ Y}
-    (hf : yoneda.relativelyRepresentable ((OverShriek.relocalizePresheafFunctor h).map f)) :
+    (hf : yoneda.relativelyRepresentable ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f)) :
     yoneda.relativelyRepresentable f := by
-  have _ : PreservesLimitsOfShape WalkingCospan (OverShriek.relocalizePresheafFunctor h) :=
+  have _ : PreservesLimitsOfShape WalkingCospan (CategoryTheory.OverShriek.relocalizePresheafFunctor h) :=
     relocalizePresheaf_preservesConnectedLimits h
-  refine (yoneda_relativelyRepresentable_iff_pullback_representable f).2 fun T ξ => ?_
+  refine (CategoryTheory.yoneda_relativelyRepresentable_iff_pullback_representable f).2 fun T ξ => ?_
   set y := yonedaEquiv.symm ξ
-  have hsq := ((IsPullback.of_hasPullback y f).map (OverShriek.relocalizePresheafFunctor h)).flip
-  have hsq' : IsPullback ((OverShriek.relocalizePresheafFunctor h).map (pullback.snd y f))
-      ((OverShriek.relocalizePresheafFunctor h).map (pullback.fst y f) ≫
+  have hsq := ((IsPullback.of_hasPullback y f).map (CategoryTheory.OverShriek.relocalizePresheafFunctor h)).flip
+  have hsq' : IsPullback ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (pullback.snd y f))
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map (pullback.fst y f) ≫
         (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T).hom)
-      ((OverShriek.relocalizePresheafFunctor h).map f) (relocalizeChart B W S hW hS h y) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f) (relocalizeChart B W S hW hS h y) := by
     refine hsq.of_iso (Iso.refl _) (Iso.refl _) (relocalizedYonedaIso B (B.obj hW) (B.obj hS) h T)
       (Iso.refl _) ?_ ?_ ?_ ?_ <;> simp [relocalizeChart]
-  obtain ⟨T', -, ⟨e⟩⟩ := OverShriek.exists_left_eq_nonempty_iso_yoneda h
+  obtain ⟨T', -, ⟨e⟩⟩ := CategoryTheory.OverShriek.exists_left_eq_nonempty_iso_yoneda h
     (hsq'.isoIsPullback _ _ (hf.isPullback (relocalizeChart B W S hW hS h y)))
   exact Functor.IsRepresentable.mk' e.symm
 
@@ -110,7 +112,7 @@ theorem isRelativelyAmple_relocalize_of_isRelativelyAmple {X Y : AlgebraicSpaces
   have hsqS := isPullback_relocalizeChart_of_isPullback h hsqW
   let ρ := relocalizeBaseHom B W S hW hS h hψ
   have hsq₂ : IsPullback p' (yoneda.map (q' ≫ ρ))
-      ((OverShriek.relocalizePresheafFunctor h).map f.hom) (relocalizeChart B W S hW hS h g) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map f.hom) (relocalizeChart B W S hW hS h g) := by
     rw [hg] at hsq
     refine hsq.of_iso (Iso.refl _) (Iso.refl _) (yoneda.mapIso (asIso ρ)) (Iso.refl _) ?_ ?_ ?_ ?_
     · simp
@@ -173,3 +175,4 @@ theorem isRelativelyAmple_moduleDerelocalize_iff {X Y : AlgebraicSpaces B W hW}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

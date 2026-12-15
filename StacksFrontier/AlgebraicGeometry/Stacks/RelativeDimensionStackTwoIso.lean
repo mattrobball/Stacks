@@ -37,15 +37,17 @@ no transport of that property along `θ` is used or proved here.
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The relative dimension of Stacks 0DRL is unchanged by a 2-isomorphism of the 1-morphism.**
 If `θ : f ≅ f'` is an invertible 2-morphism of 1-morphisms `𝒯 ⟶ 𝒳`, locally of finite type, of
@@ -70,7 +72,7 @@ theorem relativeStackDimensionAt_congr_twoIso {𝒯 𝒳 : AlgebraicStacks.{u, w
     hp.trans (congrFun (pointsMap_eq_of_basedNatTrans B S hS 𝒯.val.val 𝒯.val.property
       𝒳.val.property θ.hom.hom.hom) t)
   obtain ⟨q, hq⟩ := exists_point_fieldFibreStackSquare.{u, w} B S hS f t p hp
-  have hR := Bicategory.isTwoFibreProduct_swap
+  have hR := CategoryTheory.Bicategory.isTwoFibreProduct_swap
     (isTwoFibreProduct_underlying_algebraicStacks B S hS (fieldFibreStackSquare B S hS f p)
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS
         (fieldValuedPointStackMorphism.{u, w} B S hS 𝒳 p) f))
@@ -79,8 +81,8 @@ theorem relativeStackDimensionAt_congr_twoIso {𝒯 𝒳 : AlgebraicStacks.{u, w
       h𝒯 h𝒳 t p hp hR (fieldFibreStackSquare B S hS f p).pt.property hRN q hq).symm.trans ?_
   exact dimensionAtPoint_eq_relativeStackDimensionAt_of_isTwoFibreProduct.{u, w} B S hS f' hf'
     h𝒯 h𝒳 t p hp'
-    (hR := Bicategory.isTwoFibreProduct_reindexFst
-      (Bicategory.InducedBicategory.isoHom θ) hR)
+    (hR := CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom θ) hR)
     (fieldFibreStackSquare B S hS f p).pt.property hRN q hq
 
 /-- **Postcomposing with a monomorphism does not change the relative dimension of Stacks 0DRL**,
@@ -107,3 +109,4 @@ theorem relativeStackDimensionAt_comp_of_isMonomorphism_of_twoIso
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

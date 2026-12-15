@@ -50,6 +50,7 @@ model and to a locally small one.
 * [Stacks Project, Tag 0CRP](https://stacks.math.columbia.edu/tag/0CRP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -57,6 +58,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe w u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- Countability of an abelian group, as an object property of the category of abelian
 groups. -/
@@ -69,7 +71,7 @@ lemma prop_isCountable_iff (M : AddCommGrpCat.{u}) : isCountable M ↔ Countable
 /-- **The countable abelian groups form a Serre class**: they contain a zero object and are
 closed under subobjects, quotients and extensions. -/
 instance : isCountable.{u}.IsSerreClass where
-  exists_zero := ⟨.of PUnit, isZero_of_subsingleton _,
+  exists_zero := ⟨.of PUnit, _root_.AddCommGrpCat.isZero_of_subsingleton _,
     by rw [prop_isCountable_iff]; infer_instance⟩
   prop_of_mono {M N} f hf hN := by
     rw [AddCommGrpCat.mono_iff_injective] at hf
@@ -130,3 +132,4 @@ theorem HasCountableCohomology.biprod {E F : DerivedCategory AddCommGrpCat.{u}}
 end AddCommGrpCat
 
 end
+end Stacks

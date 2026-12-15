@@ -78,7 +78,7 @@ Its value at `U` is the abelian group `Hom_{Ab(C/U)}(F|_U, G|_U)`, realized as
 natural transformations `(Over.forget U).op ⋙ F ⟶ (Over.forget U).op ⋙ G`.
 This is the `Ab`-valued upgrade of Mathlib's `Type`-valued `presheafHom`. -/
 @[ega "0 4.1.5" "special case", sga "3 I 2.1.1" "special case", sga "3 I 3.1.4" "special case"]
-noncomputable def internalHomPresheaf (F G : Cᵒᵖ ⥤ Ab.{max u v}) : Cᵒᵖ ⥤ Ab.{max u v} where
+noncomputable def _root_.Stacks.internalHomPresheaf (F G : Cᵒᵖ ⥤ Ab.{max u v}) : Cᵒᵖ ⥤ Ab.{max u v} where
   obj X := AddCommGrpCat.of ((Over.forget X.unop).op ⋙ F ⟶ (Over.forget X.unop).op ⋙ G)
   map {X Y} f := AddCommGrpCat.ofHom
     { toFun := fun a => (presheafHom F G).map f a
@@ -97,15 +97,15 @@ noncomputable def internalHomPresheaf (F G : Cᵒᵖ ⥤ Ab.{max u v}) : Cᵒᵖ
 
 /-- The restriction map of `internalHomPresheaf` is precomposition with
 `(Over.map f).op`, matching the `Type`-valued `presheafHom`. -/
-theorem internalHomPresheaf_map_apply (F G : Cᵒᵖ ⥤ Ab.{max u v}) {X Y : Cᵒᵖ} (f : X ⟶ Y)
+theorem _root_.Stacks.internalHomPresheaf_map_apply (F G : Cᵒᵖ ⥤ Ab.{max u v}) {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (a : (Over.forget X.unop).op ⋙ F ⟶ (Over.forget X.unop).op ⋙ G) :
-    (internalHomPresheaf F G).map f a = (Over.map f.unop).op.whiskerLeft a := rfl
+    (Stacks.internalHomPresheaf F G).map f a = (Over.map f.unop).op.whiskerLeft a := rfl
 
 /-- Functoriality in the (first) contravariant variable: a morphism `g : F ⟶ F'`
 induces, by precomposition, a morphism `ℋom(F', G) ⟶ ℋom(F, G)` of presheaves. -/
 @[ega "0 4.1.5" "partial"]
-noncomputable def internalHomPresheafMapLeft {F F' : Cᵒᵖ ⥤ Ab.{max u v}} (g : F ⟶ F')
-    (G : Cᵒᵖ ⥤ Ab.{max u v}) : internalHomPresheaf F' G ⟶ internalHomPresheaf F G where
+noncomputable def _root_.Stacks.internalHomPresheafMapLeft {F F' : Cᵒᵖ ⥤ Ab.{max u v}} (g : F ⟶ F')
+    (G : Cᵒᵖ ⥤ Ab.{max u v}) : Stacks.internalHomPresheaf F' G ⟶ Stacks.internalHomPresheaf F G where
   app X := AddCommGrpCat.ofHom
     { toFun := fun a => Functor.whiskerLeft (Over.forget X.unop).op g ≫ a
       map_zero' := by ext Z x; simp
@@ -113,7 +113,7 @@ noncomputable def internalHomPresheafMapLeft {F F' : Cᵒᵖ ⥤ Ab.{max u v}} (
   naturality {X Y} f := by
     apply AddCommGrpCat.hom_ext; apply AddMonoidHom.ext; intro a
     simp only [AddCommGrpCat.hom_comp, AddMonoidHom.coe_comp, Function.comp_apply]
-    rw [internalHomPresheaf_map_apply, internalHomPresheaf_map_apply]
+    rw [Stacks.internalHomPresheaf_map_apply, Stacks.internalHomPresheaf_map_apply]
     change (Over.forget Y.unop).op.whiskerLeft g ≫ (Over.map f.unop).op.whiskerLeft a
       = (Over.map f.unop).op.whiskerLeft ((Over.forget X.unop).op.whiskerLeft g ≫ a)
     ext Z x
@@ -128,9 +128,9 @@ and the sheaf condition for `Ab`-valued presheaves is checked on the underlying
   sga "4 IV 12.1" "special case",
   sga "4 IV 12.2" "Hom(F",
   sga "4 IV 12.4" "special case"]
-theorem internalHomPresheaf_isSheaf (K : GrothendieckTopology C) (F G : Sheaf K Ab.{max u v}) :
-    Presheaf.IsSheaf K (internalHomPresheaf F.obj G.obj) := by
-  rw [Presheaf.isSheaf_iff_isSheaf_forget K (internalHomPresheaf F.obj G.obj) (forget Ab.{max u v})]
+theorem _root_.Stacks.internalHomPresheaf_isSheaf (K : GrothendieckTopology C) (F G : Sheaf K Ab.{max u v}) :
+    Presheaf.IsSheaf K (Stacks.internalHomPresheaf F.obj G.obj) := by
+  rw [Presheaf.isSheaf_iff_isSheaf_forget K (Stacks.internalHomPresheaf F.obj G.obj) (forget Ab.{max u v})]
   change Presheaf.IsSheaf K (presheafHom F.obj G.obj)
   rw [isSheaf_iff_isSheaf_of_type]
   intro X S hS
@@ -138,28 +138,28 @@ theorem internalHomPresheaf_isSheaf (K : GrothendieckTopology C) (F G : Sheaf K 
     ((Presheaf.isSheaf_iff_isLimit K G.obj).mp G.property _ (K.pullback_stable f hS)).some
 
 /-- The internal-Hom sheaf `ℋom(F, J) ∈ Ab(C)`. -/
-noncomputable def internalHomSheaf (K : GrothendieckTopology C) (F J : Sheaf K Ab.{max u v}) :
+noncomputable def _root_.Stacks.internalHomSheaf (K : GrothendieckTopology C) (F J : Sheaf K Ab.{max u v}) :
     Sheaf K Ab.{max u v} :=
-  ⟨internalHomPresheaf F.obj J.obj, internalHomPresheaf_isSheaf K F J⟩
+  ⟨Stacks.internalHomPresheaf F.obj J.obj, Stacks.internalHomPresheaf_isSheaf K F J⟩
 
 /-- The contravariant internal-Hom functor `ℋom(-, J) : Ab(C)ᵒᵖ ⥤ Ab(C)`. -/
 @[ega "0 4.1.5" "special case",
   sga "4 IV 12.1" "special case",
   sga "4 IV 12.2" "partial, special case"]
-noncomputable def internalHomFunctor (K : GrothendieckTopology C) (J : Sheaf K Ab.{max u v}) :
+noncomputable def _root_.Stacks.internalHomFunctor (K : GrothendieckTopology C) (J : Sheaf K Ab.{max u v}) :
     (Sheaf K Ab.{max u v})ᵒᵖ ⥤ Sheaf K Ab.{max u v} where
-  obj F := internalHomSheaf K F.unop J
-  map {F F'} g := ⟨internalHomPresheafMapLeft g.unop.hom J.obj⟩
+  obj F := Stacks.internalHomSheaf K F.unop J
+  map {F F'} g := ⟨Stacks.internalHomPresheafMapLeft g.unop.hom J.obj⟩
   map_id F := by
     apply Sheaf.hom_ext_iff.mpr
     ext X a
-    simp only [internalHomPresheafMapLeft]
+    simp only [Stacks.internalHomPresheafMapLeft]
     change Functor.whiskerLeft (Over.forget X.unop).op (𝟙 _) ≫ a = a
     simp
   map_comp {F F' F''} g g' := by
     apply Sheaf.hom_ext_iff.mpr
     ext X a
-    simp only [internalHomPresheafMapLeft]
+    simp only [Stacks.internalHomPresheafMapLeft]
     change Functor.whiskerLeft (Over.forget X.unop).op (g'.unop.hom ≫ g.unop.hom) ≫ a
       = Functor.whiskerLeft (Over.forget X.unop).op g'.unop.hom
           ≫ (Functor.whiskerLeft (Over.forget X.unop).op g.unop.hom ≫ a)
@@ -167,8 +167,8 @@ noncomputable def internalHomFunctor (K : GrothendieckTopology C) (J : Sheaf K A
     simp
 
 /-- The internal-Hom functor preserves zero morphisms (it is additive). -/
-instance internalHomFunctor_preservesZero (K : GrothendieckTopology C) (J : Sheaf K Ab.{max u v}) :
-    (internalHomFunctor K J).PreservesZeroMorphisms where
+instance _root_.Stacks.internalHomFunctor_preservesZero (K : GrothendieckTopology C) (J : Sheaf K Ab.{max u v}) :
+    (Stacks.internalHomFunctor K J).PreservesZeroMorphisms where
   map_zero F F' := by
     apply Sheaf.hom_ext_iff.mpr
     ext X a
@@ -342,7 +342,7 @@ The naturality square is the residual analytic obligation.
 
 The coefficient universe `w` is only required to be at least as large as that of the site
 (`UnivLE.{max u v, w}`), which is what makes the colimits over the comma category exist. -/
-noncomputable def lan_compEvaluation_isoColim (U : C) (X : Cᵒᵖ) [UnivLE.{max u v, w}] :
+noncomputable def _root_.Stacks.lan_compEvaluation_isoColim (U : C) (X : Cᵒᵖ) [UnivLE.{max u v, w}] :
     (Over.forget U).op.lan ⋙ (evaluation Cᵒᵖ Ab.{w}).obj X ≅
       ((Functor.whiskeringLeft (CostructuredArrow (Over.forget U).op X) (Over U)ᵒᵖ Ab.{w}).obj
         (CostructuredArrow.proj (Over.forget U).op X)) ⋙ colim :=
@@ -379,72 +379,72 @@ namespace CostructuredArrowFiber
 /-- The discrete fiber functor: to a fiber index `u : X.unop ⟶ U` it associates the
 object `(Over.mk u)ᵒᵖ` of the comma category with structure map the (opposite of the)
 identity of `X.unop`. This is the opposite of the per-fiber terminal object `t_u`. -/
-noncomputable def fiberFunctor (U : C) (X : Cᵒᵖ) :
+noncomputable def _root_.Stacks.CostructuredArrowFiber.fiberFunctor (U : C) (X : Cᵒᵖ) :
     Discrete (X.unop ⟶ U) ⥤ CostructuredArrow (Over.forget U).op X :=
   Discrete.functor (fun u =>
     CostructuredArrow.mk (Y := Opposite.op (Over.mk u)) (Opposite.op (𝟙 X.unop)))
 
 /-- The fiber index of an object of the comma category. -/
-noncomputable def fiberIdx (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X) :
+noncomputable def _root_.Stacks.CostructuredArrowFiber.fiberIdx (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X) :
     X.unop ⟶ U :=
   d.hom.unop ≫ d.left.unop.hom
 
 /-- The underlying `C`-map of the structure morphism of an object of `StructuredArrow d Φ`
 is forced to be `d.hom.unop`. -/
-private theorem fiber_left_eq_aux (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
-    (Z : StructuredArrow d (fiberFunctor U X)) :
+private theorem _root_.Stacks.CostructuredArrowFiber.fiber_left_eq_aux (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
+    (Z : StructuredArrow d (Stacks.CostructuredArrowFiber.fiberFunctor U X)) :
     Z.hom.left.unop.left = d.hom.unop := by
-  simpa [fiberFunctor] using congrArg Quiver.Hom.unop Z.hom.w
+  simpa [Stacks.CostructuredArrowFiber.fiberFunctor] using congrArg Quiver.Hom.unop Z.hom.w
 
 /-- Every object of `StructuredArrow d (fiberFunctor U X)` lies over the fiber index of `d`. -/
-theorem fiber_eq (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
-    (Z : StructuredArrow d (fiberFunctor U X)) :
-    Z.right.as = fiberIdx U X d := by
+theorem _root_.Stacks.CostructuredArrowFiber.fiber_eq (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
+    (Z : StructuredArrow d (Stacks.CostructuredArrowFiber.fiberFunctor U X)) :
+    Z.right.as = Stacks.CostructuredArrowFiber.fiberIdx U X d := by
   have hw : Z.hom.left.unop.left ≫ d.left.unop.hom = Z.right.as := Over.w Z.hom.left.unop
-  rw [fiberIdx, ← fiber_left_eq_aux, hw]
+  rw [Stacks.CostructuredArrowFiber.fiberIdx, ← Stacks.CostructuredArrowFiber.fiber_left_eq_aux, hw]
 
 /-- The underlying `C`-map of the structure morphism of an object of `StructuredArrow d Φ`
 is forced to be `d.hom.unop`. -/
-theorem fiber_left_eq (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
-    (Z : StructuredArrow d (fiberFunctor U X)) :
+theorem _root_.Stacks.CostructuredArrowFiber.fiber_left_eq (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
+    (Z : StructuredArrow d (Stacks.CostructuredArrowFiber.fiberFunctor U X)) :
     Z.hom.left.unop.left = d.hom.unop :=
-  fiber_left_eq_aux U X d Z
+  Stacks.CostructuredArrowFiber.fiber_left_eq_aux U X d Z
 
 /-- The canonical object of `StructuredArrow d (fiberFunctor U X)`, at the fiber index of `d`. -/
-noncomputable def initObj (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X) :
-    StructuredArrow d (fiberFunctor U X) :=
-  StructuredArrow.mk (Y := Discrete.mk (fiberIdx U X d))
+noncomputable def _root_.Stacks.CostructuredArrowFiber.initObj (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X) :
+    StructuredArrow d (Stacks.CostructuredArrowFiber.fiberFunctor U X) :=
+  StructuredArrow.mk (Y := Discrete.mk (Stacks.CostructuredArrowFiber.fiberIdx U X d))
     (CostructuredArrow.homMk
-      (Quiver.Hom.op (Over.homMk d.hom.unop (by simp [fiberIdx])))
+      (Quiver.Hom.op (Over.homMk d.hom.unop (by simp [Stacks.CostructuredArrowFiber.fiberIdx])))
       (by
-        simp only [fiberFunctor]
+        simp only [Stacks.CostructuredArrowFiber.fiberFunctor]
         apply Quiver.Hom.unop_inj
         simp))
 
 /-- The unique morphism out of the canonical object to any other object. -/
-noncomputable def initHom (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
-    (Z : StructuredArrow d (fiberFunctor U X)) :
-    initObj U X d ⟶ Z := by
-  refine StructuredArrow.homMk (eqToHom (Discrete.ext ((fiber_eq U X d Z).symm))) ?_
+noncomputable def _root_.Stacks.CostructuredArrowFiber.initHom (U : C) (X : Cᵒᵖ) (d : CostructuredArrow (Over.forget U).op X)
+    (Z : StructuredArrow d (Stacks.CostructuredArrowFiber.fiberFunctor U X)) :
+    Stacks.CostructuredArrowFiber.initObj U X d ⟶ Z := by
+  refine StructuredArrow.homMk (eqToHom (Discrete.ext ((Stacks.CostructuredArrowFiber.fiber_eq U X d Z).symm))) ?_
   · apply CostructuredArrow.hom_ext
     apply Quiver.Hom.unop_inj
     apply Over.OverMorphism.ext
-    rw [fiber_left_eq]
-    simp only [initObj, fiberFunctor]
+    rw [Stacks.CostructuredArrowFiber.fiber_left_eq]
+    simp only [Stacks.CostructuredArrowFiber.initObj, Stacks.CostructuredArrowFiber.fiberFunctor]
     simp [eqToHom_map]
 
 /-- The canonical object is initial: each comma category is connected. -/
-noncomputable def isInitialInitObj (U : C) (X : Cᵒᵖ)
+noncomputable def _root_.Stacks.CostructuredArrowFiber.isInitialInitObj (U : C) (X : Cᵒᵖ)
     (d : CostructuredArrow (Over.forget U).op X) :
-    Limits.IsInitial (initObj U X d) :=
-  Limits.IsInitial.ofUniqueHom (initHom U X d) (fun Z m => by
+    Limits.IsInitial (Stacks.CostructuredArrowFiber.initObj U X d) :=
+  Limits.IsInitial.ofUniqueHom (Stacks.CostructuredArrowFiber.initHom U X d) (fun Z m => by
     apply StructuredArrow.hom_ext
     apply Subsingleton.elim)
 
 /-- The discrete fiber functor is final: each `StructuredArrow d Φ` has an initial object,
 hence is connected. -/
-instance fiberFunctor_final (U : C) (X : Cᵒᵖ) : (fiberFunctor U X).Final :=
-  ⟨fun d => isConnected_of_isInitial _ (isInitialInitObj U X d)⟩
+instance _root_.Stacks.CostructuredArrowFiber.fiberFunctor_final (U : C) (X : Cᵒᵖ) : (Stacks.CostructuredArrowFiber.fiberFunctor U X).Final :=
+  ⟨fun d => isConnected_of_isInitial _ (Stacks.CostructuredArrowFiber.isInitialInitObj U X d)⟩
 
 end CostructuredArrowFiber
 
@@ -465,7 +465,7 @@ applied: first lifted to `Type (max u v)` by `ULift.{u}`, then transported into 
 equivalences of discrete categories, hence final, so exactness pulls back along them. This is
 what lets the coefficient universe `w` be strictly larger than that of the site: AB4 is
 applied to `Ab.{w}` at an index type that genuinely lives in `Type w`. -/
-theorem costructuredArrow_hasExactColimitsOfShape (U : C) (X : Cᵒᵖ) [UnivLE.{max u v, w}] :
+theorem _root_.Stacks.costructuredArrow_hasExactColimitsOfShape (U : C) (X : Cᵒᵖ) [UnivLE.{max u v, w}] :
     HasExactColimitsOfShape (CostructuredArrow (Over.forget U).op X) Ab.{w} := by
   -- The discrete fiber functor `Φ = fiberFunctor U X` is final (each comma category
   -- `StructuredArrow d Φ` has an initial object at the fiber index of `d`); `Ab` has exact
@@ -485,10 +485,10 @@ theorem costructuredArrow_hasExactColimitsOfShape (U : C) (X : Cᵒᵖ) [UnivLE.
   have : HasExactColimitsOfShape
       (Discrete (Shrink.{w} (ULift.{u} (X.unop ⟶ U)))) Ab.{w} :=
     AB4OfSize.ofShape (C := Ab.{w}) (Shrink.{w} (ULift.{u} (X.unop ⟶ U)))
-  have hf : (e0 ⋙ e1 ⋙ CostructuredArrowFiber.fiberFunctor U X).Final :=
-    Functor.final_comp e0 (e1 ⋙ CostructuredArrowFiber.fiberFunctor U X)
+  have hf : (e0 ⋙ e1 ⋙ Stacks.CostructuredArrowFiber.fiberFunctor U X).Final :=
+    Functor.final_comp e0 (e1 ⋙ Stacks.CostructuredArrowFiber.fiberFunctor U X)
   exact hasExactColimitsOfShape_of_final Ab.{w}
-    (e0 ⋙ e1 ⋙ CostructuredArrowFiber.fiberFunctor U X)
+    (e0 ⋙ e1 ⋙ Stacks.CostructuredArrowFiber.fiberFunctor U X)
 
 /-- **(O2-keystone CORE)** The `Ab`-valued left Kan extension along `(Over.forget U).op`
 preserves finite limits. This is the unique remaining analytic input behind the
@@ -503,7 +503,7 @@ by CORE-B (`HasExactColimitsOfShape.preservesFiniteLimits`).
 The coefficient universe `w` need only dominate that of the site (`UnivLE.{max u v, w}`); in
 particular it may be strictly larger, which is what a site whose objects form a `Type (u + 1)`
 with morphisms in `Type u` and coefficients in `Ab.{max (u + 1) v}` requires. -/
-theorem lan_overForget_preservesFiniteLimits [UnivLE.{max u v, w}]
+theorem _root_.Stacks.lan_overForget_preservesFiniteLimits [UnivLE.{max u v, w}]
     (U : C) :
     PreservesFiniteLimits ((Over.forget U).op.lan :
       ((Over U)ᵒᵖ ⥤ Ab.{w}) ⥤ (Cᵒᵖ ⥤ Ab.{w})) := by
@@ -511,7 +511,7 @@ theorem lan_overForget_preservesFiniteLimits [UnivLE.{max u v, w}]
   apply preservesFiniteLimits_of_evaluation
   intro X
   have : HasExactColimitsOfShape (CostructuredArrow (Over.forget U).op X) Ab.{w} :=
-    costructuredArrow_hasExactColimitsOfShape (C := C) U X
+    Stacks.costructuredArrow_hasExactColimitsOfShape (C := C) U X
   have : PreservesFiniteLimits
       (colim : (CostructuredArrow (Over.forget U).op X ⥤ Ab.{w}) ⥤ Ab.{w}) :=
     HasExactColimitsOfShape.preservesFiniteLimits
@@ -520,7 +520,7 @@ theorem lan_overForget_preservesFiniteLimits [UnivLE.{max u v, w}]
           Ab.{w}).obj
         (CostructuredArrow.proj (Over.forget U).op X)) ⋙ colim) :=
     comp_preservesFiniteLimits _ _
-  exact preservesFiniteLimits_of_natIso (lan_compEvaluation_isoColim (C := C) U X).symm
+  exact preservesFiniteLimits_of_natIso (Stacks.lan_compEvaluation_isoColim (C := C) U X).symm
 
 /-- The left adjoint `j_!` of restriction `overPullback` preserves finite limits.
 This reduces to `lan_overForget_preservesFiniteLimits`: the abstract
@@ -529,14 +529,14 @@ canonically isomorphic (`Adjunction.leftAdjointUniq`) to the concrete `sheafPull
 whose finite-limit preservation Mathlib derives instance-automatically from
 `PreservesFiniteLimits ((Over.forget U).op.lan)`. -/
 @[sga "4 III 1.7" "Clause 1, special case", sga "4 V 2.2" "partial"]
-theorem leftAdjoint_preservesFiniteLimits [UnivLE.{max u v, w}]
+theorem _root_.Stacks.leftAdjoint_preservesFiniteLimits [UnivLE.{max u v, w}]
     (K : GrothendieckTopology C) [HasSheafify K Ab.{w}]
     [∀ (U : C), HasSheafify (K.over U) Ab.{w}]
     (U : C) :
     PreservesFiniteLimits ((K.overPullback Ab.{w} U).leftAdjoint) := by
   have : PreservesFiniteLimits ((Over.forget U).op.lan :
       ((Over U)ᵒᵖ ⥤ Ab.{w}) ⥤ (Cᵒᵖ ⥤ Ab.{w})) :=
-    lan_overForget_preservesFiniteLimits (C := C) U
+    Stacks.lan_overForget_preservesFiniteLimits (C := C) U
   have adj1 : ((K.overPullback Ab.{w} U).leftAdjoint) ⊣ (K.overPullback Ab.{w} U) :=
     Adjunction.ofIsRightAdjoint _
   have adj2 := Functor.sheafPullbackConstruction.sheafAdjunctionContinuous
@@ -566,7 +566,7 @@ coefficients `Ab.{max (u + 1) v}`. -/
 @[sga "4 IV 11.3.1" "Exactness clause",
   sga "4 XVII 5.1.1" "abelian-sheaf version",
   sga "4 XVII 5.1.3" "partial"]
-theorem extensionByZero_preservesMonos [UnivLE.{max u v, w}]
+theorem _root_.Stacks.extensionByZero_preservesMonos [UnivLE.{max u v, w}]
     (K : GrothendieckTopology C) [HasSheafify K Ab.{w}]
     [∀ (U : C), HasSheafify (K.over U) Ab.{w}]
     (U : C) :
@@ -575,7 +575,7 @@ theorem extensionByZero_preservesMonos [UnivLE.{max u v, w}]
   -- reduced to `PreservesFiniteLimits` of `j_!` (`leftAdjoint_preservesFiniteLimits`),
   -- itself reduced to `lan_overForget_preservesFiniteLimits`.
   have : PreservesFiniteLimits ((K.overPullback Ab.{w} U).leftAdjoint) :=
-    leftAdjoint_preservesFiniteLimits K U
+    Stacks.leftAdjoint_preservesFiniteLimits K U
   -- IMPORTANT: do NOT use bare `infer_instance` here — the draft libs expose a
   -- `sorryAx`-tainted `PreservesMonomorphisms` instance for `overPullback`/its
   -- left adjoint that `infer_instance` would latch onto. Route HONESTLY through the
@@ -596,7 +596,7 @@ preserves injectives). -/
   sga "4 V 4.12" "special case",
   sga "7 VII 1.4" "special case",
   sga "7 XIII 2.1.2" "special case"]
-theorem overPullback_preservesInjective [UnivLE.{max u v, w}]
+theorem _root_.Stacks.overPullback_preservesInjective [UnivLE.{max u v, w}]
     (K : GrothendieckTopology C) [HasSheafify K Ab.{w}]
     [∀ (U : C), HasSheafify (K.over U) Ab.{w}]
     (U : C) (J : Sheaf K Ab.{w}) [Injective J] :
@@ -604,7 +604,7 @@ theorem overPullback_preservesInjective [UnivLE.{max u v, w}]
   -- `j_! ⊣ overPullback` with `j_!` mono-preserving (the keystone) ⇒ `overPullback`
   -- preserves injectives.
   have : (K.overPullback Ab.{w} U).leftAdjoint.PreservesMonomorphisms :=
-    extensionByZero_preservesMonos K U
+    Stacks.extensionByZero_preservesMonos K U
   exact (Adjunction.ofIsRightAdjoint (K.overPullback Ab.{w} U)).map_injective J ‹_›
 
 /-- **(O3)** A morphism of abelian sheaves that is *surjective on every object's
@@ -613,7 +613,7 @@ than local surjectivity; the presheaf cokernel of an objectwise-surjective map i
 `0`, so its sheafification is `0`, so the map is epi. Mathlib pieces: sheaf cokernel
 = sheafified presheaf cokernel via `presheafToSheaf`/`sheafificationAdjunction`, and
 `epi_iff_cokernel`.) -/
-theorem sheaf_epi_of_objwise_surjective
+theorem _root_.Stacks.sheaf_epi_of_objwise_surjective
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     {A B : Sheaf K Ab.{max u v}} (φ : A ⟶ B)
     (h : ∀ (X : Cᵒᵖ), Function.Surjective (φ.hom.app X)) :
@@ -632,14 +632,14 @@ along the mono `i|_U` because `J|_U = overPullback U J` is injective there
 (`overPullback_preservesInjective`) and `i|_U = (overPullback U).map i` is a mono
 (right adjoint preserves monos). -/
 @[sga "4 V 4.10" "Clause 1 for A = Z"]
-theorem internalHomFunctor_objwise_surjective
+theorem _root_.Stacks.internalHomFunctor_objwise_surjective
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) [Injective J]
     {F' F : Sheaf K Ab.{max u v}} (i : F' ⟶ F) [Mono i] (U : C) :
     Function.Surjective
-      (⇑(((internalHomFunctor K J).map i.op).hom.app (Opposite.op U))) := by
+      (⇑(((Stacks.internalHomFunctor K J).map i.op).hom.app (Opposite.op U))) := by
   have : Injective ((K.overPullback Ab.{max u v} U).obj J) :=
-    overPullback_preservesInjective K U J
+    Stacks.overPullback_preservesInjective K U J
   have : Mono ((K.overPullback Ab.{max u v} U).map i) :=
     (K.overPullback Ab.{max u v} U).map_mono i
   intro a'
@@ -664,17 +664,17 @@ internal-Hom functor `ℋom(-, J)` preserves epimorphisms: an epimorphism in
 section (`internalHomFunctor_objwise_surjective`), hence epi by
 `sheaf_epi_of_objwise_surjective` (O3). -/
 @[sga "4 V 4.10" "Clause 1 for A = Z"]
-instance internalHomFunctor_preservesEpimorphisms
+instance _root_.Stacks.internalHomFunctor_preservesEpimorphisms
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) [Injective J] :
-    (internalHomFunctor K J).PreservesEpimorphisms := by
+    (Stacks.internalHomFunctor K J).PreservesEpimorphisms := by
   refine ⟨fun {X Y} φ _ => ?_⟩
   have : Mono φ.unop := unop_mono_of_epi φ
-  refine sheaf_epi_of_objwise_surjective K ((internalHomFunctor K J).map φ) ?_
+  refine Stacks.sheaf_epi_of_objwise_surjective K ((Stacks.internalHomFunctor K J).map φ) ?_
   intro Z
   have hφ : φ = φ.unop.op := rfl
   rw [hφ]
-  exact internalHomFunctor_objwise_surjective K J φ.unop Z.unop
+  exact Stacks.internalHomFunctor_objwise_surjective K J φ.unop Z.unop
 
 /-- The objectwise natural isomorphism realizing `ℋom(-, J)(U)` as a corepresentable
 additive functor on the slice sheaf category: `F ↦ Hom_{Sheaf (K.over U)}(F|_U, J|_U)`.
@@ -682,9 +682,9 @@ The section group `ℋom(F, J)(U)` is, definitionally, the hom-group
 `((overPullback U).obj F.unop ⟶ (overPullback U).obj J)` of sheaves on the slice site,
 so the components are the identity (packaged as an `AddEquiv`) and naturality is `rfl`. -/
 @[ega "0 4.1.5" "Γ(U, special case", sga "4 IV 12.1" "special case"]
-noncomputable def internalHomObjwiseCorepIso (K : GrothendieckTopology C)
+noncomputable def _root_.Stacks.internalHomObjwiseCorepIso (K : GrothendieckTopology C)
     [HasSheafify K Ab.{max u v}] (J : Sheaf K Ab.{max u v}) (U : C) :
-    internalHomFunctor K J ⋙ sheafToPresheaf K Ab.{max u v} ⋙
+    Stacks.internalHomFunctor K J ⋙ sheafToPresheaf K Ab.{max u v} ⋙
         (evaluation Cᵒᵖ Ab.{max u v}).obj (Opposite.op U) ≅
       (K.overPullback Ab.{max u v} U).op ⋙
         preadditiveYoneda.obj ((K.overPullback Ab.{max u v} U).obj J) :=
@@ -719,12 +719,12 @@ NOTE: do NOT close any `PreservesLimit`/`PreservesColimit` via a bare `inferInst
 `overPullback`/`internalHomFunctor` — those instances are `sorryAx`-tainted in the draft
 libs. Use the Mathlib `preadditiveYoneda` left-exactness honestly. -/
 @[ega "0 4.1.5" "special case", sga "4 IV 12.2" "special case"]
-theorem internalHomFunctor_preservesKernels_objectwise
+theorem _root_.Stacks.internalHomFunctor_preservesKernels_objectwise
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v})
     {X Y : (Sheaf K Ab.{max u v})ᵒᵖ} (g : X ⟶ Y) (U : Cᵒᵖ) :
     PreservesLimit (parallelPair g 0)
-      (internalHomFunctor K J ⋙ sheafToPresheaf K Ab.{max u v} ⋙
+      (Stacks.internalHomFunctor K J ⋙ sheafToPresheaf K Ab.{max u v} ⋙
         (evaluation Cᵒᵖ Ab.{max u v}).obj U) := by
   -- SANITY CHECK PASSED (STATUS: plausible; variance correct — this is the always-true
   -- left-exact `PreservesLimit` direction, no `Injective J`; the analytic-core prototype
@@ -753,7 +753,7 @@ theorem internalHomFunctor_preservesKernels_objectwise
       ((K.overPullback Ab.{max u v} U).op ⋙
         preadditiveYoneda.obj ((K.overPullback Ab.{max u v} U).obj J)) :=
     inferInstance
-  exact preservesLimit_of_natIso _ (internalHomObjwiseCorepIso K J U).symm
+  exact preservesLimit_of_natIso _ (Stacks.internalHomObjwiseCorepIso K J U).symm
 
 /-- **(O1) Kernel preservation / left-exactness of the contravariant internal Hom.**
 For every morphism `g : X ⟶ Y` in `(Sheaf K Ab)ᵒᵖ`, the contravariant internal-Hom
@@ -779,11 +779,11 @@ content lives entirely in `internalHomFunctor_preservesKernels_objectwise`. -/
 @[ega "0 4.1.5" "special case",
   sga "4 IV 12.2" "partial, special case",
   sga "4 V 4.10" "Clause 1 for A = Z"]
-theorem internalHomFunctor_preservesKernels
+theorem _root_.Stacks.internalHomFunctor_preservesKernels
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) :
     ∀ {X Y : (Sheaf K Ab.{max u v})ᵒᵖ} (g : X ⟶ Y),
-      PreservesLimit (parallelPair g 0) (internalHomFunctor K J) := by
+      PreservesLimit (parallelPair g 0) (Stacks.internalHomFunctor K J) := by
   -- SANITY CHECK PASSED (STATUS: plausible; variance NOT swapped — this is the
   -- always-true left-exact direction `PreservesLimit`, no `Injective J`; no counterexample).
   -- HONEST REDUCTION (no sorryAx): sheaf limits are reflected by `sheafToPresheaf`, and
@@ -792,11 +792,11 @@ theorem internalHomFunctor_preservesKernels
   -- (`internalHomFunctor_preservesKernels_objectwise`).
   intro X Y g
   have : PreservesLimit (parallelPair g 0)
-      (internalHomFunctor K J ⋙ sheafToPresheaf K Ab.{max u v}) :=
+      (Stacks.internalHomFunctor K J ⋙ sheafToPresheaf K Ab.{max u v}) :=
     preservesLimit_of_evaluation _ _
-      (fun U => internalHomFunctor_preservesKernels_objectwise K J g U)
+      (fun U => Stacks.internalHomFunctor_preservesKernels_objectwise K J g U)
   exact preservesLimit_of_reflects_of_preserves
-    (internalHomFunctor K J) (sheafToPresheaf K Ab.{max u v})
+    (Stacks.internalHomFunctor K J) (sheafToPresheaf K Ab.{max u v})
 
 /-- **SG-A assembly (left exactness).** Relocated below `internalHomFunctor_preservesKernels`
 so that the kernel-preservation hypothesis is available as a named lemma (avoiding the
@@ -808,14 +808,14 @@ EXPLICITLY by `internalHomFunctor_preservesKernels K J`. -/
 @[ega "0 4.1.5" "special case",
   sga "4 IV 12.2" "partial, special case",
   sga "4 V 4.10" "Clause 1 for A = Z"]
-theorem internalHomFunctor_preservesFiniteLimits
+theorem _root_.Stacks.internalHomFunctor_preservesFiniteLimits
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) :
-    PreservesFiniteLimits (internalHomFunctor K J) := by
+    PreservesFiniteLimits (Stacks.internalHomFunctor K J) := by
   have hker : ∀ {X Y : (Sheaf K Ab.{max u v})ᵒᵖ} (g : X ⟶ Y),
-      PreservesLimit (parallelPair g 0) (internalHomFunctor K J) :=
-    internalHomFunctor_preservesKernels K J
-  exact Functor.preservesFiniteLimits_of_preservesKernels (internalHomFunctor K J)
+      PreservesLimit (parallelPair g 0) (Stacks.internalHomFunctor K J) :=
+    Stacks.internalHomFunctor_preservesKernels K J
+  exact Functor.preservesFiniteLimits_of_preservesKernels (Stacks.internalHomFunctor K J)
 
 /-- **SG-B1 (cokernel preservation — the substance; uses `Injective J`).**
 For every morphism `f : X ⟶ Y` in `(Sheaf K Ab)ᵒᵖ`, the contravariant internal-Hom
@@ -837,11 +837,11 @@ NOTE: this sub-lemma is the mathematical heart of Tag 01DR and itself decomposes
 into the sub-obligations (O1) sheaf-level left exactness, (O2) restriction preserves
 injectives via an exact `j_!`, plus the sectionwise-surjective ⇒ sheaf-epi bridge. -/
 @[sga "4 V 4.10" "Clause 1 for A = Z"]
-theorem internalHomFunctor_preservesCokernels
+theorem _root_.Stacks.internalHomFunctor_preservesCokernels
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) [Injective J] :
     ∀ {X Y : (Sheaf K Ab.{max u v})ᵒᵖ} (f : X ⟶ Y),
-      PreservesColimit (parallelPair f 0) (internalHomFunctor K J) := by
+      PreservesColimit (parallelPair f 0) (Stacks.internalHomFunctor K J) := by
   -- CLEAN HONEST REDUCTION (NO sorryAx). The colimit of `parallelPair f 0` is the
   -- cokernel of `f`. For an additive (`PreservesZeroMorphisms`) functor between
   -- abelian categories, preservation of cokernels follows from preservation of
@@ -855,22 +855,22 @@ theorem internalHomFunctor_preservesCokernels
   --     i.e. that `ℋom(-, J)` sends cokernels of abelian sheaves to kernels. It is
   --     exactly the kernel-half of `internalHomFunctor_preservesFiniteLimits` (SG-A).
   intro X Y f
-  have : (internalHomFunctor K J).PreservesEpimorphisms :=
-    internalHomFunctor_preservesEpimorphisms K J
+  have : (Stacks.internalHomFunctor K J).PreservesEpimorphisms :=
+    Stacks.internalHomFunctor_preservesEpimorphisms K J
   have hker : ∀ {X Y : (Sheaf K Ab.{max u v})ᵒᵖ} (g : X ⟶ Y),
-      PreservesLimit (parallelPair g 0) (internalHomFunctor K J) :=
-    internalHomFunctor_preservesKernels K J
-  have : (internalHomFunctor K J).PreservesHomology :=
-    Functor.preservesHomology_of_preservesEpis_and_kernels (internalHomFunctor K J)
-  exact Functor.PreservesHomology.preservesCokernel (internalHomFunctor K J) f
+      PreservesLimit (parallelPair g 0) (Stacks.internalHomFunctor K J) :=
+    Stacks.internalHomFunctor_preservesKernels K J
+  have : (Stacks.internalHomFunctor K J).PreservesHomology :=
+    Functor.preservesHomology_of_preservesEpis_and_kernels (Stacks.internalHomFunctor K J)
+  exact Functor.PreservesHomology.preservesCokernel (Stacks.internalHomFunctor K J) f
 
 /-- For an injective abelian sheaf `J`, the contravariant internal Hom functor `ℋom(-, J)`
 preserves finite colimits. -/
 @[sga "4 V 4.10" "Clause 1 for A = Z"]
-theorem internalHomFunctor_preservesFiniteColimits
+theorem _root_.Stacks.internalHomFunctor_preservesFiniteColimits
     (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) [Injective J] :
-    PreservesFiniteColimits (internalHomFunctor K J) := by
+    PreservesFiniteColimits (Stacks.internalHomFunctor K J) := by
   -- Reduce finite-colimit preservation to: additivity (already an instance, gives
   -- finite-coproduct/biproduct preservation) + cokernel preservation, via the
   -- Mathlib lemma `Functor.preservesFiniteColimits_of_preservesCokernels`. The
@@ -882,9 +882,9 @@ theorem internalHomFunctor_preservesFiniteColimits
   -- does NOT latch onto a `sorryAx`-tainted `PreservesColimit` instance from the
   -- draft libraries.
   have hcok : ∀ {X Y : (Sheaf K Ab.{max u v})ᵒᵖ} (f : X ⟶ Y),
-      PreservesColimit (parallelPair f 0) (internalHomFunctor K J) :=
-    internalHomFunctor_preservesCokernels K J
-  exact Functor.preservesFiniteColimits_of_preservesCokernels (internalHomFunctor K J)
+      PreservesColimit (parallelPair f 0) (Stacks.internalHomFunctor K J) :=
+    Stacks.internalHomFunctor_preservesCokernels K J
+  exact Functor.preservesFiniteColimits_of_preservesCokernels (Stacks.internalHomFunctor K J)
 
 /-- **Statement 1 (Stacks Tag 01DR, abelian-sheaf level).**
 Let `J` be an injective abelian sheaf on a site `(C, K)`. Then the contravariant
@@ -894,19 +894,19 @@ internal-Hom functor `ℋom(-, J)` is exact: for every short exact sequence
 `(ℋom(-, J)) ∘ Sᵒᵖ`, i.e. `0 → ℋom(F'', J) → ℋom(F, J) → ℋom(F', J) → 0`,
 is again short exact. -/
 @[stacks 01DR, sga "4 V 4.10" "1), A = Z"]
-theorem internalHom_exact_of_injective (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
+theorem _root_.Stacks.internalHom_exact_of_injective (K : GrothendieckTopology C) [HasSheafify K Ab.{max u v}]
     (J : Sheaf K Ab.{max u v}) [Injective J]
     (S : ShortComplex (Sheaf K Ab.{max u v})) (hS : S.ShortExact) :
-    (S.op.map (internalHomFunctor K J)).ShortExact := by
+    (S.op.map (Stacks.internalHomFunctor K J)).ShortExact := by
   -- The opposite short complex of a short exact sequence is short exact.
   have hSop : S.op.ShortExact := hS.op
   -- `ℋom(-, J)` preserves zero morphisms (existing instance), finite limits
   -- (SG-A, any `J`) and finite colimits (SG-B, uses `Injective J`); hence by
   -- `ShortComplex.ShortExact.map_of_exact` it sends `S.op` to a short exact
   -- sequence.
-  have := internalHomFunctor_preservesFiniteLimits K J
-  have := internalHomFunctor_preservesFiniteColimits K J
-  exact hSop.map_of_exact (internalHomFunctor K J)
+  have := Stacks.internalHomFunctor_preservesFiniteLimits K J
+  have := Stacks.internalHomFunctor_preservesFiniteColimits K J
+  exact hSop.map_of_exact (Stacks.internalHomFunctor K J)
 
 /-! ### Statement 2: the module-valued dual, and its exactness
 

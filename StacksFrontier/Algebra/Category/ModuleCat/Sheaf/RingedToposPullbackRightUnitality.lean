@@ -125,7 +125,7 @@ monoidal hypothesis.
 
 open CategoryTheory Limits MonoidalCategory AlgebraicGeometry CategoryTheory.Sheaf
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe w w' v u v' u' v₁ u₁
@@ -155,35 +155,35 @@ variable {C₃ : Type u₁} [Category.{v₁} C₃] {J₃ : GrothendieckTopology 
 /-- **The pairing `(a, r) ↦ r · a`** of a sheaf of modules with the free module of rank one:
 the scalar action of a sheaf of rings, read in the order the *right* unitor presents it. -/
 def flipSMul (R : Sheaf J₃ RingCat.{w}) (G : _root_.SheafOfModules.{w} R) :
-    Sheaf.moduleSheaf R G ⨯ Sheaf.moduleSheaf R (_root_.SheafOfModules.unit R) ⟶
-      Sheaf.moduleSheaf R G :=
-  Limits.prod.lift Limits.prod.snd Limits.prod.fst ≫ Sheaf.moduleSMulHom R G
+    CategoryTheory.Sheaf.moduleSheaf R G ⨯ CategoryTheory.Sheaf.moduleSheaf R (_root_.SheafOfModules.unit R) ⟶
+      CategoryTheory.Sheaf.moduleSheaf R G :=
+  Limits.prod.lift Limits.prod.snd Limits.prod.fst ≫ CategoryTheory.Sheaf.moduleSMulHom R G
 
 /-- `Stacks.SheafOfModules.RingedToposPullback.flipSMul` on a pair of local sections. -/
 lemma pairingApp_flipSMul (R : Sheaf J₃ RingCat.{w})
     (G : _root_.SheafOfModules.{w} R) (U : C₃ᵒᵖ)
-    (a : (Sheaf.sectionsFunctor J₃ U).obj (Sheaf.moduleSheaf R G))
-    (b : (Sheaf.sectionsFunctor J₃ U).obj R.ringSheaf) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor J₃ U).obj (CategoryTheory.Sheaf.moduleSheaf R G))
+    (b : (CategoryTheory.Sheaf.sectionsFunctor J₃ U).obj (CategoryTheory.Sheaf.ringSheaf R)) :
     Stacks.SheafOfModules.pairingApp R (flipSMul R G) U a b = b • a := by
-  have hinner : (Sheaf.sectionsFunctor J₃ U).map
-        (Limits.prod.lift (Limits.prod.snd (X := Sheaf.moduleSheaf R G) (Y := R.ringSheaf))
+  have hinner : (CategoryTheory.Sheaf.sectionsFunctor J₃ U).map
+        (Limits.prod.lift (Limits.prod.snd (X := CategoryTheory.Sheaf.moduleSheaf R G) (Y := (CategoryTheory.Sheaf.ringSheaf R)))
           Limits.prod.fst)
-        (Functor.prodObjMk (P := Sheaf.sectionsFunctor J₃ U)
-          (A := Sheaf.moduleSheaf R G) (B := R.ringSheaf) a b) =
-      Functor.prodObjMk (P := Sheaf.sectionsFunctor J₃ U)
-        (A := R.ringSheaf) (B := Sheaf.moduleSheaf R G) b a := by
-    rw [Functor.map_lift_apply, Functor.map_fst_prodObjMk, Functor.map_snd_prodObjMk]
-  exact (((Sheaf.sectionsFunctor J₃ U).map_comp_apply
-      (Limits.prod.lift (Limits.prod.snd (X := Sheaf.moduleSheaf R G) (Y := R.ringSheaf))
-        Limits.prod.fst) (Sheaf.moduleSMulHom R G)
-      (Functor.prodObjMk (P := Sheaf.sectionsFunctor J₃ U)
-        (A := Sheaf.moduleSheaf R G) (B := R.ringSheaf) a b)).trans
-    ((congrArg (fun x ↦ (Sheaf.sectionsFunctor J₃ U).map (Sheaf.moduleSMulHom R G) x) hinner).trans
-      (Sheaf.sectionsFunctor_map_moduleSMulHom R G U b a)))
+        (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J₃ U)
+          (A := CategoryTheory.Sheaf.moduleSheaf R G) (B := (CategoryTheory.Sheaf.ringSheaf R)) a b) =
+      CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J₃ U)
+        (A := (CategoryTheory.Sheaf.ringSheaf R)) (B := CategoryTheory.Sheaf.moduleSheaf R G) b a := by
+    rw [CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk]
+  exact (((CategoryTheory.Sheaf.sectionsFunctor J₃ U).map_comp_apply
+      (Limits.prod.lift (Limits.prod.snd (X := CategoryTheory.Sheaf.moduleSheaf R G) (Y := (CategoryTheory.Sheaf.ringSheaf R)))
+        Limits.prod.fst) (CategoryTheory.Sheaf.moduleSMulHom R G)
+      (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor J₃ U)
+        (A := CategoryTheory.Sheaf.moduleSheaf R G) (B := (CategoryTheory.Sheaf.ringSheaf R)) a b)).trans
+    ((congrArg (fun x ↦ (CategoryTheory.Sheaf.sectionsFunctor J₃ U).map (CategoryTheory.Sheaf.moduleSMulHom R G) x) hinner).trans
+      (CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom R G U b a)))
 
 end Abstract
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -205,20 +205,20 @@ def rightUnitorHom (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
 `(a, r) ↦ r · a`, with its source ascribed at the underlying sheaf of sets of the unit object
 `𝟙_` of the structure of Tag 01CA rather than at the sheaf of rings. -/
 def smulUnitHom (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
-    Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F ⨯
-        Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+    CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
           (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) ⟶
-      Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F :=
+      CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F :=
   flipSMul (Tensor.ringSheaf Y.O) F
 
 /-- The same pairing over the inverse image `f⁻¹O_D` of the structure sheaf of the target. -/
 def smulUnitHomInvImage (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
-    Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
+    CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F) ⨯
-        Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))) ⟶
-      Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
+      CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
         ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F) :=
   flipSMul (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
     ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)
@@ -226,8 +226,8 @@ def smulUnitHomInvImage (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) 
 /-- `Stacks.SheafOfModules.RingedToposPullback.smulUnitHom` on a pair of local sections. -/
 theorem pairingApp_smulUnitHom (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (U : Y.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor Y.J U).obj (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F))
-    (r : (Sheaf.sectionsFunctor Y.J U).obj (Tensor.ringSheaf Y.O).ringSheaf) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F))
+    (r : (CategoryTheory.Sheaf.sectionsFunctor Y.J U).obj (CategoryTheory.Sheaf.ringSheaf (Tensor.ringSheaf Y.O))) :
     Stacks.SheafOfModules.pairingApp (Tensor.ringSheaf Y.O) (smulUnitHom F) U a r = r • a :=
   pairingApp_flipSMul (Tensor.ringSheaf Y.O) F U a r
 
@@ -275,14 +275,14 @@ theorem step2_rightUnitor (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)
     (m : F ⟶ (pushforwardModules f).obj N) :
     (pullbackTensorStep2 f F (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) N
         (rightUnitorHom F ≫ m)).val =
-      smulUnitHom F ≫ (Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map m :=
+      smulUnitHom F ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map m :=
   pairing_ext (Tensor.ringSheaf Y.O) fun U a r ↦
     (pairingApp_step2 f F _ N (rightUnitorHom F ≫ m) U a r).trans
       ((Stacks.SheafOfModules.comp_val_app_apply _ _ _ _).trans
         ((congrArg (fun z ↦ m.val.app U z)
             (Stacks.SheafOfModules.rightUnitor_hom_val_app_tmul Y.O.obj _ F U a r)).trans
-          ((congrArg (fun z ↦ (Sheaf.sectionsFunctor Y.J U).map
-                ((Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map m) z)
+          ((congrArg (fun z ↦ (CategoryTheory.Sheaf.sectionsFunctor Y.J U).map
+                ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map m) z)
               (pairingApp_smulUnitHom F U a r)).symm.trans
             (pairingApp_comp (smulUnitHom F) m U a r).symm)))
 
@@ -290,55 +290,55 @@ omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- The inverse image of the pairing `(a, r) ↦ r · a` is the same pairing over `f⁻¹O_D`. -/
 theorem invImage_smulUnitHom (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
     (PreservesLimitPair.iso f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).inv ≫
         f.toToposHom.inverseImage.map (smulUnitHom F) =
       smulUnitHomInvImage f F := by
   have hswap : Limits.prodComparison f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))) ≫
         smulUnitHomInvImage f F =
       f.toToposHom.inverseImage.map (smulUnitHom F) :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun m ↦ m ≫ Sheaf.moduleSMulHom
+      ((congrArg (fun m ↦ m ≫ CategoryTheory.Sheaf.moduleSMulHom
             (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
             ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F))
           (prodComparison_comp_lift_swap f.toToposHom.inverseImage
-            (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-            (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+            (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+            (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
               (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))))).trans
         ((Category.assoc _ _ _).trans
           ((congrArg (fun m ↦ f.toToposHom.inverseImage.map
                 (Limits.prod.lift (Limits.prod.snd
-                  (X := Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-                  (Y := Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+                  (X := CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+                  (Y := CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
                     (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))))
                   Limits.prod.fst) ≫ m)
               (Stacks.Sheaves.ToposPullback.moduleSMul_map_aux' X.J f.toToposHom.inverseImage
                 (Tensor.ringSheaf Y.O) F).symm).trans
             (f.toToposHom.inverseImage.map_comp _ _).symm)))
   have hid : (PreservesLimitPair.iso f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).inv ≫
         Limits.prodComparison f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))) = 𝟙 _ :=
     (congrArg (fun m ↦ (PreservesLimitPair.iso f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).inv ≫ m)
         (PreservesLimitPair.iso_hom f.toToposHom.inverseImage
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-          (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+          (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
             (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).symm).trans
       (Iso.inv_hom_id _)
   exact ((congrArg (fun m ↦ (PreservesLimitPair.iso f.toToposHom.inverseImage
-        (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-        (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+        (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+        (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
           (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).inv ≫ m)
       hswap).symm.trans ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun m ↦ m ≫ smulUnitHomInvImage f F) hid).trans
@@ -366,7 +366,7 @@ theorem step3_rightUnitor (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)
               (f.pullbackModules.obj F)
               (f.pullbackModules.map (rightUnitorHom F))))).val =
       smulUnitHomInvImage f F ≫
-        (Sheaf.moduleSheafFunctor
+        (CategoryTheory.Sheaf.moduleSheafFunctor
             (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))).map
           ((structureAdjunction f).unit.app
             ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)) := by
@@ -379,22 +379,22 @@ theorem step3_rightUnitor (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)
   refine Eq.trans (inverseImageBilinearEquiv_symm_apply_coe_eq_comp_counit f.toToposHom
     (Tensor.ringSheaf Y.O) F (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) _ _) ?_
   refine Eq.trans (congrArg (fun m ↦ (PreservesLimitPair.iso f.toToposHom.inverseImage
-        (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-        (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+        (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+        (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
           (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).inv ≫
       f.toToposHom.inverseImage.map m ≫ f.toToposHom.adj.counit.app _)
     (step2_rightUnitor f F (f.pullbackModules.obj F)
       ((pullbackAdjPushforwardModules f).unit.app F))) ?_
   refine Eq.trans (congrArg (fun z ↦ (PreservesLimitPair.iso f.toToposHom.inverseImage
-        (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
-        (Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
+        (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O) F)
+        (CategoryTheory.Sheaf.moduleSheaf (Tensor.ringSheaf Y.O)
           (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))))).inv ≫ z ≫
       f.toToposHom.adj.counit.app
-        (Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
+        (CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
           ((SheafOfModules.restrictScalars f.fSharpInverseImage).obj
             (f.pullbackModules.obj F))))
     (f.toToposHom.inverseImage.map_comp (smulUnitHom F)
-      ((Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
         ((pullbackAdjPushforwardModules f).unit.app F)))) ?_
   exact (assoc_mid _ _ _ _).trans
     (congrArg₂ (fun p q ↦ p ≫ q) (invImage_smulUnitHom f F)
@@ -409,7 +409,7 @@ longer occurs and no transpose of it is taken. Informally `h` says that `t • (
 right-hand side the one `(- ◁ ν) ≫ ρ` produces through steps 4 to 6. -/
 theorem rightUnitality_of_residual (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (h : smulUnitHomInvImage f F ≫
-          (Sheaf.moduleSheafFunctor
+          (CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))).map
             ((structureAdjunction f).unit.app
               ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)) =
@@ -431,7 +431,7 @@ theorem rightUnitality_of_residual (F : _root_.SheafOfModules.{w'} (Tensor.ringS
 
 section Residual
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -476,10 +476,10 @@ product sheaf on a local pure tensor. The two factors of `(- ◁ ν) ≫ ρ` are
 the value of `ν` is `pullbackUnitComparison_val_app_unit`. -/
 theorem step456_rightUnitor_pairingApp (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (U : X.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor X.J U).obj (Sheaf.moduleSheaf
+    (a : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj (CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
       ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)))
-    (t : (Sheaf.sectionsFunctor X.J U).obj (Sheaf.moduleSheaf
+    (t : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj (CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
       ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj
         (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))))) :
@@ -493,9 +493,9 @@ theorem step456_rightUnitor_pairingApp (F : _root_.SheafOfModules.{w'} (Tensor.r
                   (f.pullbackModules.obj F)).symm
                 ((f.pullbackModules.obj F ◁ (pullbackUnitComparison f).hom) ≫
                   (ρ_ (f.pullbackModules.obj F)).hom)))).val U a t =
-      Sheaf.moduleSMulObj (Tensor.ringSheaf X.O) (f.pullbackModules.obj F)
-        (Sheaf.sectionsFunctor X.J U)
-        ((Sheaf.sectionsFunctor X.J U).map
+      CategoryTheory.Sheaf.moduleSMulObj (Tensor.ringSheaf X.O) (f.pullbackModules.obj F)
+        (CategoryTheory.Sheaf.sectionsFunctor X.J U)
+        ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map
           ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage) t)
         (((structureAdjunction f).unit.app
           ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)).val.app U a) :=
@@ -521,10 +521,10 @@ theorem step456_rightUnitor_pairingApp (F : _root_.SheafOfModules.{w'} (Tensor.r
                 (Tensor.sheafificationForgetAdjunction_unit_app_app_apply X.O _ U _))).trans
           ((Stacks.SheafOfModules.rightUnitor_hom_val_app_tmul X.O.obj _
                 (f.pullbackModules.obj F) U _ _).trans
-            ((Sheaf.sectionsFunctor_map_moduleSMulHom (Tensor.ringSheaf X.O)
+            ((CategoryTheory.Sheaf.sectionsFunctor_map_moduleSMulHom (Tensor.ringSheaf X.O)
                   (f.pullbackModules.obj F) U _ _).symm.trans
-              (congrArg (fun r ↦ Sheaf.moduleSMulObj (Tensor.ringSheaf X.O)
-                  (f.pullbackModules.obj F) (Sheaf.sectionsFunctor X.J U) r _)
+              (congrArg (fun r ↦ CategoryTheory.Sheaf.moduleSMulObj (Tensor.ringSheaf X.O)
+                  (f.pullbackModules.obj F) (CategoryTheory.Sheaf.sectionsFunctor X.J U) r _)
                 (pullbackUnitComparison_val_app_unit f U t)))))))
 
 open Stacks.SheafOfModules in
@@ -534,28 +534,28 @@ the pairing `step3_rightUnitor` produces carries `(a, t)` to `1 ⊗ (t · a)`, w
 (`structureAdjunction_unit_sections_smul`). -/
 theorem step123_rightUnitor_pairingApp (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (U : X.Cᵒᵖ)
-    (a : (Sheaf.sectionsFunctor X.J U).obj (Sheaf.moduleSheaf
+    (a : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj (CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
       ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)))
-    (t : (Sheaf.sectionsFunctor X.J U).obj (Sheaf.moduleSheaf
+    (t : (CategoryTheory.Sheaf.sectionsFunctor X.J U).obj (CategoryTheory.Sheaf.moduleSheaf
       (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
       ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj
         (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)))))) :
     pairingApp (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
         (smulUnitHomInvImage f F ≫
-          (Sheaf.moduleSheafFunctor
+          (CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))).map
             ((structureAdjunction f).unit.app
               ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F))) U a t =
-      Sheaf.moduleSMulObj (Tensor.ringSheaf X.O) (f.pullbackModules.obj F)
-        (Sheaf.sectionsFunctor X.J U)
-        ((Sheaf.sectionsFunctor X.J U).map
+      CategoryTheory.Sheaf.moduleSMulObj (Tensor.ringSheaf X.O) (f.pullbackModules.obj F)
+        (CategoryTheory.Sheaf.sectionsFunctor X.J U)
+        ((CategoryTheory.Sheaf.sectionsFunctor X.J U).map
           ((sheafCompose X.J (forget RingCat.{w})).map f.fSharpInverseImage) t)
         (((structureAdjunction f).unit.app
           ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)).val.app U a) :=
   (pairingApp_comp (smulUnitHomInvImage f F) _ U a t).trans
-    ((congrArg (fun z ↦ (Sheaf.sectionsFunctor X.J U).map
-          ((Sheaf.moduleSheafFunctor
+    ((congrArg (fun z ↦ (CategoryTheory.Sheaf.sectionsFunctor X.J U).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))).map
             ((structureAdjunction f).unit.app
               ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F))) z)
@@ -570,7 +570,7 @@ pair of local sections both are `f♯(t) · (1 ⊗ a)`. This is the hypothesis `
 `rightUnitality_of_residual`. -/
 theorem residual_rightUnitality (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O)) :
     smulUnitHomInvImage f F ≫
-          (Sheaf.moduleSheafFunctor
+          (CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))).map
             ((structureAdjunction f).unit.app
               ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F)) =

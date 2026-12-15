@@ -62,9 +62,10 @@ the tensor square.
 * [Stacks Project, Tag 0728](https://stacks.math.columbia.edu/tag/0728)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u₁ u
 
@@ -382,3 +383,4 @@ end IsTorsorObject
 end CategoryTheory
 
 end
+end Stacks

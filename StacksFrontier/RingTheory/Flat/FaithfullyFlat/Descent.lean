@@ -17,6 +17,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 universe uR uS uM uT
 
 /-!
@@ -150,6 +151,7 @@ universe u v w t
 open scoped TensorProduct
 
 namespace Module
+open scoped _root_.Module
 
 /-- Let `R → S` be faithfully flat, let `l : P → M` be a surjection of `R`-modules with `P` finite
 over `R`, and assume the base change `S ⊗[R] M` is a finitely presented `S`-module. Then
@@ -344,6 +346,7 @@ add_to_ega "IV 2.7.1.1" "partial"
   Algebra.FinitePresentation.of_finitePresentation_tensorProduct_of_faithfullyFlat
 
 namespace Module
+open scoped _root_.Module
 
 /-- To find a submodule `K ≤ L` with a property `P` that is finitely generated under a hypothesis
 `Q`, it suffices that `L` has `P` and that `Q` yields a finitely generated `K ≤ L` with `P`. -/
@@ -757,7 +760,7 @@ theorem AlgHom.bijective_of_bijective_quotientMapₐ_of_le_nilradical
       (Ideal.quotientMap (I.map (algebraMap R S')) (f : S →+* S') hIS) := hf
   have hsurj : Function.Surjective f :=
     surjective_of_surjective_mod_locallyNilpotent I
-      (show I.IsLocallyNilpotent from fun _ hx => mem_nilradical.mp (hI hx)) f
+      (show (Stacks.Ideal.IsLocallyNilpotent I) from fun _ hx => mem_nilradical.mp (hI hx)) f
       (Ideal.quotientMap_comp_mk hIS ▸ hbij.surjective.comp Ideal.Quotient.mk_surjective)
       inferInstance
   have hjac : I.map (algebraMap R S) ≤ Ring.jacobson S :=
@@ -771,3 +774,4 @@ theorem AlgHom.bijective_of_bijective_quotientMapₐ_of_le_nilradical
     hsurj⟩
 
 end
+end Stacks

@@ -84,9 +84,9 @@ variable (C : ChowSituation.{u}) {X X₁ X₂ X' : Scheme.{u}} (sX : X ⟶ C.S)
   (hκ : chowCohomologyRestriction C (gysinSystemOfInvertible C) sX₂ (pullback.snd i₁ i₂) p
     (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso C) κ = 0)
   (q : X' ⟶ X) [LocallyOfFiniteType q]
-  (sX₁' : pullback i₁ q ⟶ C.S) [LocallyOfFiniteType sX₁']
+  (sX₁' : Limits.pullback i₁ q ⟶ C.S) [LocallyOfFiniteType sX₁']
   (hi₁' : pullback.snd i₁ q ≫ q ≫ sX = sX₁')
-  (sX₂' : pullback i₂ q ⟶ C.S) [LocallyOfFiniteType sX₂']
+  (sX₂' : Limits.pullback i₂ q ⟶ C.S) [LocallyOfFiniteType sX₂']
   (hi₂' : pullback.snd i₂ q ≫ q ≫ sX = sX₂')
   (κ' : chowCohomologyComponent C (gysinSystemOfInvertible C) sX₂' p)
   (hκ' : chowCohomologyRestriction C (gysinSystemOfInvertible C) sX₂'
@@ -110,7 +110,7 @@ class on `X'₂ = X₂ ×_X X'` operating on every test scheme `t : V ⟶ X'₂`
 `X = X₁ ∪ X₂`. Both satisfy the characterization of `Stacks.Chow.eq_closedCoverLocalizedClass`
 at `X'`. -/
 theorem closedCoverLocalizedClass_baseChange
-    (hres : ∀ {V : Scheme.{u}} (t : V ⟶ pullback i₂ q) [LocallyOfFiniteType t] (k : ℤ)
+    (hres : ∀ {V : Scheme.{u}} (t : V ⟶ Limits.pullback i₂ q) [LocallyOfFiniteType t] (k : ℤ)
       (α : chowGroup C (t ≫ sX₂') k)
       (β : chowGroup C ((t ≫ pullback.fst i₂ q) ≫ sX₂) k), α ≍ β →
       κ'.idRule C sX₂' (gysinSystemOfInvertible C) t k α ≍
@@ -289,9 +289,9 @@ theorem res_perfectChernClass_derivedPullback_of_eq (hE : HasDefinedChernClasses
 `r(Lh^*E)`, the Euler characteristic of the derived fibres of `Lh^*E` at `z` being that of `E` at
 `h(z)`. -/
 theorem res_perfectRankClass_derivedPullback
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E)
-    (perfect' : RingedSpace.IsPerfect.{u, u + 1} (X := Z.toRingedSpace)
+    (perfect' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := Z.toRingedSpace)
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h.toLRSHom.toShHom).obj E))
     (hE' : HasDefinedChernClasses
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h.toLRSHom.toShHom).obj E)) :
@@ -306,8 +306,8 @@ theorem res_perfectRankClass_derivedPullback
     (by rw [Category.assoc, hs]) m.down (by
       rintro _ ⟨z, rfl⟩
       refine (mem_eulerLocus perfect).mpr ?_
-      have h2 := congrFun (DerivedFibreBetti.chiDerivedFibre_derivedPullback h E
-        (DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect))
+      have h2 := congrFun (AlgebraicGeometry.DerivedFibreBetti.chiDerivedFibre_derivedPullback h E
+        (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_of_isPerfect E perfect))
         ((eulerLocus perfect' m.down).ι.base z)
       exact h2.symm.trans ((mem_eulerLocus perfect').mp (hz z)))
   have h3 := res_perfectRankClass_of_range perfect' C sZ hE' (eulerLocus perfect' m.down).ι rfl
@@ -319,9 +319,9 @@ theorem res_perfectRankClass_derivedPullback
 /-- **The classes `P_p` of a derived pullback**: the restriction of the total class
 `(r(E), P_1(E), P_2(E), …)` along `h : Z ⟶ X` is that of `Lh^*E`. -/
 theorem res_perfectPowerSumTotal_derivedPullback
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
     (hE : HasDefinedChernClasses E)
-    (perfect' : RingedSpace.IsPerfect.{u, u + 1} (X := Z.toRingedSpace)
+    (perfect' : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := Z.toRingedSpace)
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h.toLRSHom.toShHom).obj E))
     (hE' : HasDefinedChernClasses
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback h.toLRSHom.toShHom).obj E)) :
@@ -339,7 +339,7 @@ theorem res_perfectPowerSumTotal_derivedPullback
         TotalChowClass.res k rfl (TotalChowClass.newtonComponents c (n + 1)) =
           TotalChowClass.newtonComponents (TotalChowClass.res k rfl c) (n + 1) := by
       intro W W' sW _ k _ c
-      rw [TotalChowClass.newtonComponents, map_newtonPowerSum (TotalChowClass.res k rfl), map_zero]
+      rw [TotalChowClass.newtonComponents, AlgebraicGeometry.map_newtonPowerSum (TotalChowClass.res k rfl), map_zero]
       simp only [TotalChowClass.res_homComponent]
     rw [perfectPowerSumComponent_succ C sX hE, perfectPowerSumComponent_succ C (h ≫ sX) hE',
       ← TotalChowClass.res_rfl_apply, hnewton, res_perfectChernClass_derivedPullback C sX h hE hE']
@@ -372,7 +372,7 @@ variable (C : ChowSituation.{u}) {X X₁ X₂ X' : Scheme.{u}} (sX : X ⟶ C.S) 
 /-- The morphism `X'₁ ∩ X'₂ ⟶ X₁ ∩ X₂` of the scheme-theoretic intersections, for the base
 changes `X'_j = X_j ×_X X'` along `q : X' ⟶ X`. -/
 abbrev intersectionBaseChange :
-    pullback (pullback.snd i₁ q) (pullback.snd i₂ q) ⟶ pullback i₁ i₂ :=
+    Limits.pullback (pullback.snd i₁ q) (pullback.snd i₂ q) ⟶ Limits.pullback i₁ i₂ :=
   pullback.map _ _ _ _ (pullback.fst i₁ q) (pullback.fst i₂ q) q pullback.condition.symm
     pullback.condition.symm
 
@@ -396,18 +396,18 @@ omit [IsClosedImmersion i₁] [IsClosedImmersion i₂] [LocallyOfFiniteType q] i
 /-- If `E₂|_{X₁ ∩ X₂}` is finite locally free of rank `< p` in degree `0`, so is
 `E'₂|_{X'₁ ∩ X'₂}`. -/
 theorem exists_iso_single_baseChange
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M)) :
-    ∃ M : (pullback (pullback.snd i₁ q) (pullback.snd i₂ q)).Modules,
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M)) :
+    ∃ M : (Limits.pullback (pullback.snd i₁ q) (pullback.snd i₂ q)).Modules,
       IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd (pullback.snd i₁ q) (pullback.snd i₂ q)).toLRSHom.toShHom).obj
           ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
             (pullback.fst i₂ q).toLRSHom.toShHom).obj E₂) ≅
         (DerivedCategory.singleFunctor
-          (pullback (pullback.snd i₁ q) (pullback.snd i₂ q)).Modules 0).obj M) :=
+          (Limits.pullback (pullback.snd i₁ q) (pullback.snd i₂ q)).Modules 0).obj M) :=
   exists_iso_single_derivedPullback_of_comp_eq _ _ _ _ (intersectionBaseChange_comp_snd i₁ i₂ q)
     E₂ hres
 
@@ -425,11 +425,11 @@ theorem isZero_baseChange
 omit [IsClosedImmersion i₂] [LocallyOfFiniteType q] in
 /-- The pullback `E'₂ = (X'₂ ⟶ X₂)^* E₂` of a perfect object is perfect. -/
 theorem isPerfect_baseChange
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂) :
-    RingedSpace.IsPerfect.{u, u + 1} (X := (pullback i₂ q).toRingedSpace)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂) :
+    AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := (Limits.pullback i₂ q).toRingedSpace)
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
         (pullback.fst i₂ q).toLRSHom.toShHom).obj E₂) :=
-  RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E₂ perfect
+  AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ E₂ perfect
 
 /-- If `c'` is the restriction of `c` along `X'₂ ⟶ X₂`, then the components of `c'` operate on
 every test scheme `t : V ⟶ X'₂` as those of `c` do on `t ≫ (X'₂ ⟶ X₂)`. -/
@@ -437,7 +437,7 @@ private theorem idRule_heq_of_res_fst_eq {c : TotalChowClass C (i₂ ≫ sX)}
     {c' : TotalChowClass C (pullback.snd i₂ q ≫ q ≫ sX)}
     (hc : TotalChowClass.res (pullback.fst i₂ q)
       (pullbackSnd_comp_structureMorphism_eq C (i₂ ≫ sX) sX i₂ rfl q).symm c = c') (n : ℕ) :
-    ∀ {V : Scheme.{u}} (t : V ⟶ pullback i₂ q) [LocallyOfFiniteType t] (k : ℤ)
+    ∀ {V : Scheme.{u}} (t : V ⟶ Limits.pullback i₂ q) [LocallyOfFiniteType t] (k : ℤ)
       (α : chowGroup C (t ≫ pullback.snd i₂ q ≫ q ≫ sX) k)
       (β : chowGroup C ((t ≫ pullback.fst i₂ q) ≫ i₂ ≫ sX) k), α ≍ β →
       (c' n).idRule C (pullback.snd i₂ q ≫ q ≫ sX) (gysinSystemOfInvertible C) t k α ≍
@@ -458,10 +458,10 @@ the identity. -/
 @[stacks 0GUG "the classes c'_p: c'_p(E'₂) built from X' = X'₁ ∪ X'₂ and E'₂ is the restriction \
 of c'_p(E₂)"]
 theorem localizedChernClassOfClosedCover_baseChange
-    (hres : ∃ M : (pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
+    (hres : ∃ M : (Limits.pullback i₁ i₂).Modules, IsFiniteLocallyFreeOfRankLT M p ∧
       Nonempty ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
           (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂ ≅
-        (DerivedCategory.singleFunctor (pullback i₁ i₂).Modules 0).obj M)) :
+        (DerivedCategory.singleFunctor (Limits.pullback i₁ i₂).Modules 0).obj M)) :
     localizedChernClassOfClosedCover C (q ≫ sX) (pullback.snd i₁ q) (pullback.snd i₂ q)
         (range_pullbackSnd_union_range_pullbackSnd i₁ i₂ hcover q)
         (hasDefinedChernClasses_baseChange i₂ hE₂ q) p
@@ -488,7 +488,7 @@ read with the structure morphism `X'₂ ⟶ X' ⟶ S` as in
 @[stacks 0GUG "the classes P'_p: P'_p(E'₂) built from X' = X'₁ ∪ X'₂ and E'₂ is the restriction \
 of P'_p(E₂)"]
 theorem localizedPowerSumOfClosedCover_baseChange
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X₂.toRingedSpace) E₂)
     (hzero : IsZero ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
       (pullback.snd i₁ i₂).toLRSHom.toShHom).obj E₂)) :
     localizedPowerSumOfClosedCover C (q ≫ sX) (pullback.snd i₁ q) (pullback.snd i₂ q)

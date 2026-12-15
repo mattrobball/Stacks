@@ -69,7 +69,7 @@ sites.** The functor is `e.inverse` and the structure map is
 def reindexRingedSiteHomAnyUniverse {C' : Type u'} [Category.{v'} C']
     (J' : GrothendieckTopology C') [J'.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
-    (O : Sheaf J CommRingCat.{w}) [hmos : _root_.IsMorphismOfSites.{w} e.inverse J J'] :
+    (O : Sheaf J CommRingCat.{w}) [hmos : IsMorphismOfSites.{w} e.inverse J J'] :
     AlgebraicGeometry.RingedSite.HomGeneral (reindexRingedSiteAnyUniverse J' e O)
       (siteRingedSite J O) where
   u := e.inverse
@@ -83,7 +83,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 theorem reindexRingedSiteHomAnyUniverse_u {C' : Type u'} [Category.{v'} C']
     (J' : GrothendieckTopology C') [J'.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
-    (O : Sheaf J CommRingCat.{w}) [_root_.IsMorphismOfSites.{w} e.inverse J J'] :
+    (O : Sheaf J CommRingCat.{w}) [IsMorphismOfSites.{w} e.inverse J J'] :
     (reindexRingedSiteHomAnyUniverse J' e O).u = e.inverse := rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
@@ -93,7 +93,7 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 theorem reindexRingedSiteHomAnyUniverse_fsharp {C' : Type u'} [Category.{v'} C']
     (J' : GrothendieckTopology C') [J'.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
-    (O : Sheaf J CommRingCat.{w}) [_root_.IsMorphismOfSites.{w} e.inverse J J'] :
+    (O : Sheaf J CommRingCat.{w}) [IsMorphismOfSites.{w} e.inverse J J'] :
     (reindexRingedSiteHomAnyUniverse J' e O).fsharp = reindexBackSharpCommAnyUniverse J' e O :=
   rfl
 
@@ -108,7 +108,7 @@ topoi. -/
 abbrev reindexRingedToposModulesHomAnyUniverse {C' : Type u'} [Category.{v'} C']
     (J' : GrothendieckTopology C') [J'.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
-    (O : Sheaf J CommRingCat.{w}) [_root_.IsMorphismOfSites.{w} e.inverse J J']
+    (O : Sheaf J CommRingCat.{w}) [IsMorphismOfSites.{w} e.inverse J J']
     [J'.HasSheafCompose (forget RingCat.{w})] [J'.HasSheafCompose (forget AddCommGrpCat.{w})]
     [HasWeakSheafify J' AddCommGrpCat.{w}] [J'.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [LocallySmall.{w} C'] :
@@ -119,7 +119,7 @@ abbrev reindexRingedToposModulesHomAnyUniverse {C' : Type u'} [Category.{v'} C']
 variable {C' : Type u'} [Category.{v'} C']
   (J' : GrothendieckTopology C') [J'.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   (e : C' ≌ C) [e.functor.IsContinuous J' J] [e.inverse.IsContinuous J J']
-  (O : Sheaf J CommRingCat.{w}) [_root_.IsMorphismOfSites.{w} e.inverse J J']
+  (O : Sheaf J CommRingCat.{w}) [IsMorphismOfSites.{w} e.inverse J J']
   [J'.HasSheafCompose (forget RingCat.{w})] [J'.HasSheafCompose (forget AddCommGrpCat.{w})]
   [HasWeakSheafify J' AddCommGrpCat.{w}] [J'.WEqualsLocallyBijective AddCommGrpCat.{w}]
   [LocallySmall.{w} C']

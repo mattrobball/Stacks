@@ -104,7 +104,7 @@ seated by `HasDerivedCategory.standard`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.FlatBaseChange
 
@@ -121,7 +121,7 @@ global instance, and a consumer discharges them with this lemma. -/
 @[sga "4½ Etat_0 6.2" "special case"]
 theorem enoughInjectives_ringSheaf (X : RingedSpace.{u, u}) :
     EnoughInjectives (_root_.SheafOfModules.{u} (structureSheafRing X)) :=
-  _root_.SheafOfModules.enoughInjectives_opens.{u, u, u} X.carrier (structureSheafRing X)
+  SheafOfModules.enoughInjectives_opens.{u, u, u} X.carrier (structureSheafRing X)
 
 /-! ### Pullback along a flat morphism on bounded below derived categories -/
 

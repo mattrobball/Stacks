@@ -79,8 +79,8 @@ structure sheaf), and these are compared once, in a lemma of their own.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -90,7 +90,7 @@ open TopologicalSpace AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing tensorBase)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule totalCupPairing)
-open RingTheory.TorProducts (cycleClass)
+open _root_.Stacks.RingTheory.TorProducts (cycleClass)
 open scoped CategoryTheory.Prod TensorProduct
 
 universe w u
@@ -113,8 +113,8 @@ theorem paste_comp_eq {C : Type*} [Category* C] {o₀ o₁ o₂ o₃ o₄ o₅ o
   rw [← Category.assoc x, ← Category.assoc l, h1]
   simp only [Category.assoc, h2, reassoc_of% h3]
 
-open CochainComplex.DerivedTensor (canonicalDerivedTensorProductFunctor)
-open CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
+open _root_.Stacks.CochainComplex.DerivedTensor (canonicalDerivedTensorProductFunctor)
+open _root_.Stacks.CochainComplex.DerivedTensor.ToTotal (canonicalDerivedToTensorComp
   canonicalDerivedToTensorNatTrans)
 
 variable {R : Type u} [CommRing R]
@@ -1264,12 +1264,12 @@ end Cocycles
 
 section Hodge
 
-open AlgebraicGeometry.SheafOfModules (deRhamTerm moduleOfDifferentials formProduct
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (deRhamTerm moduleOfDifferentials formProduct
   exteriorProductComponent hodgeCohomologyComponent hodgeComponentCup baseRingedSpace)
 open Stacks.Cohomology.CechSheaf (abSections)
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-- **The wedge product `Ω^p × Ω^{p'} ⟶ Ω^{p + p'}` on sections**, as a bilinear map of
@@ -1382,7 +1382,7 @@ end Hodge
 
 section Scheme
 
-open AlgebraicGeometry.SheafOfModules (deRhamTerm hodgeCohomologyCup reindexHodgeDeg)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (deRhamTerm hodgeCohomologyCup reindexHodgeDeg)
 open Stacks.Cohomology.CechSheaf (abSections)
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) {I : Type u} (U : I → X.Opens)

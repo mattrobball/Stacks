@@ -42,7 +42,7 @@ namespace CochainComplex.InjectiveResolution
 variable {C : Type*} [Category* C] [Abelian C] {K : CochainComplex C ℤ}
 
 /-- The resolving complex of an injective resolution, as a bounded below complex. -/
-def cocomplexPlus (I : CochainComplex.InjectiveResolution K) : CochainComplex.Plus C :=
+def _root_.Stacks.CochainComplex.InjectiveResolution.cocomplexPlus (I : Stacks.CochainComplex.InjectiveResolution K) : CochainComplex.Plus C :=
   ⟨I.cocomplex, I.boundedBelow⟩
 
 end CochainComplex.InjectiveResolution
@@ -61,7 +61,7 @@ local instance (priority := 3000) etaleModules_enoughInjectives_resolutionModel 
   etaleModules_enoughInjectives.{u, 0} Λ Y
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra.IsSeparable k kbar]
 
 /-- Restriction to `X̄_k̄` preserves homology. -/
@@ -113,10 +113,10 @@ instance isIso_Q_map_compactSupportResolutionRestrictionMap (F : EtaleModules.{u
 theorem rightAcyclic_compactSupportResolutionRestriction (F : EtaleModules.{u, 0} Λ X)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) (n : ℤ) :
-    (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange (Over.mk j.toBase) kbar)).rightAcyclic
+    (CategoryTheory.Functor.rightAcyclic (etaleModuleGlobalSections.{u, 0} Λ (fieldBaseChange (Over.mk j.toBase) kbar))
       (((etaleModuleInverseImage.{u, 0} Λ
         (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.obj
-          I.cocomplexPlus).obj.X n) :=
+          I.cocomplexPlus).obj.X n)) :=
   rightAcyclic_etaleModuleGlobalSections_fieldBaseChange Λ (Over.mk j.toBase) kbar
     (I.cocomplex.X n)
 
@@ -133,8 +133,8 @@ def galoisCompactSupportResolutionIso (F : EtaleModules.{u, 0} Λ X)
             I.cocomplex)).homology m ≅
       galoisCompactSupportCohomologyGroup.{u, 0} Λ f j kbar
         ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj F) m :=
-  (etaleModuleGlobalSections.{u, 0} Λ
-      (fieldBaseChange (Over.mk j.toBase) kbar)).homologyIsoRightDerivedFunctorPlusOfRightAcyclic
+  (CategoryTheory.Functor.homologyIsoRightDerivedFunctorPlusOfRightAcyclic (etaleModuleGlobalSections.{u, 0} Λ
+      (fieldBaseChange (Over.mk j.toBase) kbar)))
       _ (rightAcyclic_compactSupportResolutionRestriction F I) m ≪≫
     (DerivedCategory.Plus.homologyFunctor _ m).mapIso
       ((etaleModuleGlobalSections.{u, 0} Λ
@@ -149,9 +149,9 @@ lemma galoisCompactSupportResolutionIso_hom (F : EtaleModules.{u, 0} Λ X)
     (I : CochainComplex.InjectiveResolution ((CochainComplex.singleFunctor _ 0).obj
       ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F))) (m : ℤ) :
     (galoisCompactSupportResolutionIso (f := f) kbar F I m).hom =
-      ((etaleModuleGlobalSections.{u, 0} Λ
-        (fieldBaseChange (Over.mk j.toBase) kbar)).homologyIsoRightDerivedFunctorPlusOfRightAcyclic
-          _ (rightAcyclic_compactSupportResolutionRestriction F I) m).hom ≫
+      ((CategoryTheory.Functor.homologyIsoRightDerivedFunctorPlusOfRightAcyclic (etaleModuleGlobalSections.{u, 0} Λ
+        (fieldBaseChange (Over.mk j.toBase) kbar))
+          _ (rightAcyclic_compactSupportResolutionRestriction F I) m)).hom ≫
       (DerivedCategory.Plus.homologyFunctor _ m).map ((etaleModuleGlobalSections.{u, 0} Λ
         (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedFunctorPlus.map
           (inv (DerivedCategory.Plus.Q.map
@@ -234,9 +234,9 @@ theorem galoisCompactSupportResolutionIso_hom_naturality {F F' : EtaleModules.{u
     ((etaleModuleGlobalSections.{u, 0} Λ
       (fieldBaseChange (Over.mk j.toBase) kbar)).rightDerivedFunctorPlus.map x)) hinv
   simp only [Functor.map_comp] at hinv'
-  have hac := (etaleModuleGlobalSections.{u, 0} Λ
+  have hac := (CategoryTheory.Functor.homologyIsoRightDerivedFunctorPlusOfRightAcyclic_hom_naturality (etaleModuleGlobalSections.{u, 0} Λ
     (fieldBaseChange (Over.mk j.toBase)
-      kbar)).homologyIsoRightDerivedFunctorPlusOfRightAcyclic_hom_naturality
+      kbar)))
     ((etaleModuleInverseImage.{u, 0} Λ
       (fieldBaseChangeProj (Over.mk j.toBase) kbar)).mapCochainComplexPlus.map
       (ObjectProperty.homMk φ : I.cocomplexPlus ⟶ I'.cocomplexPlus))

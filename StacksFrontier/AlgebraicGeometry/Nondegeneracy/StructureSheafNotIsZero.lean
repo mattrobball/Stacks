@@ -65,7 +65,7 @@ the local ring at any of its points.
 
 Nonemptiness is genuinely required — the empty scheme has `Γ(X, ⊤)` the zero ring and `𝒪_X = 0` —
 and it cannot be an instance, since `Scheme` carries no nonemptiness. -/
-theorem not_isZero_unit (X : Scheme.{u}) [Nonempty X] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.not_isZero_unit (X : Scheme.{u}) [Nonempty X] :
     ¬ IsZero (SheafOfModules.unit X.ringCatSheaf) := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨Classical.arbitrary X, trivial⟩⟩
   have : Nontrivial Γ(X, (⊤ : X.Opens)) := Scheme.component_nontrivial X ⊤
@@ -78,17 +78,17 @@ of the derived category of `𝒪_X`-modules.**  This is the `¬ IsZero` anchor t
 of the derived Künneth and de Rham constructions are measured against: those data are bare
 morphism types, inhabited by the zero morphism, so a certificate that one of them is not the
 zero morphism has to start from a nonzero object. -/
-theorem not_isZero_singleFunctor_unit (X : Scheme.{u}) [Nonempty X]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.not_isZero_singleFunctor_unit (X : Scheme.{u}) [Nonempty X]
     [HasDerivedCategory.{w} X.Modules] (n : ℤ) :
     ¬ IsZero ((DerivedCategory.singleFunctor X.Modules n).obj
       (SheafOfModules.unit X.ringCatSheaf)) :=
-  Stacks.Nondegeneracy.not_isZero_singleFunctor_obj n (not_isZero_unit X)
+  Stacks.Nondegeneracy.not_isZero_singleFunctor_obj n (Stacks.AlgebraicGeometry.Scheme.not_isZero_unit X)
 
 /-- **Over an empty scheme the structure sheaf really is a zero module.**  This is what makes
 the `Nonempty X` hypothesis of `AlgebraicGeometry.Scheme.not_isZero_unit` sharp rather than an
 artefact of the proof: the only open of an empty scheme is `⊥`, whose ring of sections is
 terminal. -/
-theorem isZero_unit_of_isEmpty (X : Scheme.{u}) [IsEmpty X] :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.isZero_unit_of_isEmpty (X : Scheme.{u}) [IsEmpty X] :
     IsZero (SheafOfModules.unit X.ringCatSheaf) := by
   have hsub : ∀ U : X.Opens, Subsingleton Γ(X, U) := by
     intro U
@@ -102,8 +102,8 @@ theorem isZero_unit_of_isEmpty (X : Scheme.{u}) [IsEmpty X] :
 spelling.**  This is the form the global Künneth and cup-product constructions use, since they
 are stated over an arbitrary `RingedSpace.{u, u}` rather than over a scheme; it exhibits a
 nonempty scheme as a ringed space to which they apply non-degenerately. -/
-theorem not_isZero_unit_toRingedSpace (X : Scheme.{u}) [Nonempty X] :
-    ¬ IsZero (SheafOfModules.unit (structureSheafRing X.toRingedSpace)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.not_isZero_unit_toRingedSpace (X : Scheme.{u}) [Nonempty X] :
+    ¬ IsZero (SheafOfModules.unit (Stacks.structureSheafRing X.toRingedSpace)) := by
   have : Nonempty (⊤ : X.Opens) := ⟨⟨Classical.arbitrary X, trivial⟩⟩
   have : Nontrivial Γ(X, (⊤ : X.Opens)) := Scheme.component_nontrivial X ⊤
   exact Stacks.Nondegeneracy.not_isZero_unit_ringedSpace_of_nontrivial X.toRingedSpace ⊤

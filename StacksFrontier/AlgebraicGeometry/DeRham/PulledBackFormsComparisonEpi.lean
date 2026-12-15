@@ -77,7 +77,7 @@ The same holds for the two spellings of a pullback-unit section,
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.PullbackUnitGenerators
 
 universe u
@@ -100,9 +100,9 @@ theorem mem_comparisonSections_of_mem_unitSections
       (Stacks.DeRhamDirectImage.relativeInverseImageToPullback f g F) W := by
   obtain ⟨V, k, s, rfl⟩ := hx
   refine ⟨((Stacks.DeRhamDirectImage.relativeInverseImage f g).obj
-    ((_root_.pushforward (Stacks.DeRhamDirectImage.toInverseImageBase g)).obj F)).val.map k
+    ((pushforward (Stacks.DeRhamDirectImage.toInverseImageBase g)).obj F)).val.map k
       (pullbackUnitSection (Stacks.DeRhamDirectImage.relativeInverseImageProjection f g)
-        ((_root_.pushforward (Stacks.DeRhamDirectImage.toInverseImageBase g)).obj F) V s), ?_⟩
+        ((pushforward (Stacks.DeRhamDirectImage.toInverseImageBase g)).obj F) V s), ?_⟩
   refine Eq.trans (PresheafOfModules.naturality_apply
     (Stacks.DeRhamDirectImage.relativeInverseImageToPullback f g F).val k _) ?_
   exact congrArg (fun t => ((Scheme.Modules.pullback f).obj F).val.map k t)
@@ -145,13 +145,13 @@ theorem mem_localSpan_comparisonSections_pulledBackFormsComparison (k : ℕ)
     (A := (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
     (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
     (Q := (pulledBackDeRhamComplex f g).X k)
-    (M := (Scheme.Modules.pullback f).obj (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))
+    (M := (Scheme.Modules.pullback f).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))
     (M' := (pulledBackDifferentialsAlgebras f g).exteriorPower k)
     (Stacks.DeRhamDirectImage.relativeInverseImageToPullback f g
-      (Scheme.Hom.relativeDifferentialForms g (k : ℤ)))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ)))
     (pulledBackFormsIso f g k)
     (mem_localSpan_comparisonSections_relativeInverseImageToPullback f g
-      (Scheme.Hom.relativeDifferentialForms g (k : ℤ))) W x
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (k : ℤ))) W x
 
 /-- **The surjection of Stacks Section 50.12.** The comparison
 
@@ -169,12 +169,12 @@ theorem epi_pulledBackFormsComparison_tensor_comp_laxComparison (k j : ℕ) :
           ((_root_.SheafOfModules.restrictScalars.{u}
             (AlgebraicGeometry.SheafOfModules.underlyingRingHom
               (φ := AlgebraicGeometry.inverseImageStructureMap (f ≫ g)))).obj
-            ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower j)) ≫
+            ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower j)) ≫
       Stacks.SheafOfModules.TensorRestrictScalars.laxComparison
         ((TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf) X.sheaf
         (AlgebraicGeometry.inverseImageStructureMap (f ≫ g))
         ((pulledBackDifferentialsAlgebras f g).exteriorPower k)
-        ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower j)) :=
+        ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower j)) :=
   AlgebraicGeometry.SheafOfModules.epi_tensorFunctor_map_comp_laxComparison
     (X := X.toRingedSpace)
     (A := (TopCat.Sheaf.pullback CommRingCat.{u} (f ≫ g).base).obj S.sheaf)
@@ -182,7 +182,7 @@ theorem epi_pulledBackFormsComparison_tensor_comp_laxComparison (k j : ℕ) :
     (Q := (pulledBackDeRhamComplex f g).X k)
     (M := (pulledBackDifferentialsAlgebras f g).exteriorPower k)
     (pulledBackFormsComparison f g k)
-    ((Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower j)
+    ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)).exteriorPower j)
     (mem_localSpan_comparisonSections_pulledBackFormsComparison f g k)
 
 /-! The abelian structures of the two categories of sheaves of modules, named rather than
@@ -208,24 +208,24 @@ theorem mapSubobjects_wedgeFiltrationStep_eq_exteriorFiltration'
     (k m : ℕ) (hk0 : 0 < k) (hk : k ≤ m) :
     (mapSubobjects (HomologicalComplex.eval _ (ComplexShape.up ℤ) (m : ℤ))
           (AlgebraicGeometry.SheafOfModules.deRhamComplexInt
-            (Scheme.Hom.deRhamAlgebras (f ≫ g))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
             (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-              (Scheme.Hom.deRhamAlgebras (f ≫ g))))).obj
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))))).obj
         (AlgebraicGeometry.SheafOfModules.wedgeFiltrationStep
-          (Scheme.Hom.deRhamAlgebras (f ≫ g))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras (f ≫ g)))
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))
           (pulledBackDeRhamComplex f g)
           (Stacks.DeRhamPullback.deRhamPullbackChain f g) (k : ℤ)) =
       (_root_.CategoryTheory.Subobject.map
             ((AlgebraicGeometry.SheafOfModules.deRhamComplex
-                (Scheme.Hom.deRhamAlgebras (f ≫ g))
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g))
                 (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                  (Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
+                  (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)))).extendXIso
               ComplexShape.embeddingUpNat (i := m) (i' := (m : ℤ)) rfl).inv).obj
         ((AlgebraicGeometry.SheafOfModules.exteriorPowerSubobjectRestriction
-            (Scheme.Hom.deRhamAlgebras (f ≫ g)) m).obj
-          (Scheme.Hom.relativeDifferentialsExteriorFiltration f g m k)) :=
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (f ≫ g)) m).obj
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialsExteriorFiltration f g m k)) :=
   mapSubobjects_wedgeFiltrationStep_eq_exteriorFiltration f g k m hk0 hk
     (epi_pulledBackFormsComparison_tensor_comp_laxComparison f g k (m - k))
 

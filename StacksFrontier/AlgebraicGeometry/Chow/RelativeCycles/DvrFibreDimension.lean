@@ -99,7 +99,7 @@ finite type over a discrete valuation ring `R`, with generic point lying on the 
 and of dimension `r` there. A point of the special fibre is the generic point of a prime divisor
 of `V`, that is has codimension one, exactly when its dimension inside the special fibre is
 `r`. -/
-theorem coheight_fiberι_closedPoint_eq_one_iff [IsIntegral V] {r : ℕ}
+theorem coheight_fiberι_closedPoint_eq_one_iff [AlgebraicGeometry.IsIntegral V] {r : ℕ}
     (ξ : sV.fiber (genericPoint (Spec (.of R))))
     (hξ : (sV.fiberι (genericPoint (Spec (.of R)))).base ξ = genericPoint V)
     (hdim : fiberPointDimension sV (genericPoint (Spec (.of R))) ξ = (r : ℤ))

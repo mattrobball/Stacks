@@ -77,10 +77,10 @@ the fundamental class of `X`
 for `dim_δ X ≤ n`. -/
 theorem virtualNormalGysinClass_cap_fundamentalChowClass_heq_of_isIso
     (hreg : IsRegularImmersion j)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) 0]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) 0]
     (𝒩₁ : VirtualNormalBundle (i ≫ j)) (𝒩' : VirtualNormalBundle i) (p : ℕ)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩₁.bundle (p + 0)]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle p]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩₁.bundle (p + 0)]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} 𝒩'.bundle p]
     (e : dualSheaf 𝒩₁.bundle ≅ dualSheaf 𝒩'.bundle)
     (he : e.hom ≫ 𝒩'.surjection = 𝒩₁.surjection ≫ Stacks.Immersion.conormalSequenceRightMap i j)
     (n : ℤ) (hX : schemeDeltaDimension C sX ≤ (n : EInt)) :
@@ -92,7 +92,7 @@ theorem virtualNormalGysinClass_cap_fundamentalChowClass_heq_of_isIso
             0)).cap (𝟙 X) n (fundamentalChowClass C (𝟙 X ≫ sX) n) := by
   have sq := isPullback_id_of_isIso (i := i) (j := j)
   have hij : i ≫ (j ≫ sX) = sZ := by rw [hj, hi]
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (𝒩₁.baseChange (i ≫ j) i (𝟙 Z) j sq).bundle (p + 0) :=
     isFiniteLocallyFreeOfRank_modulePullback (𝟙 Z) 𝒩₁.bundle (p + 0) inferInstance
   -- `𝒩₁|_Z ≅ 𝒩'` compatibly with the surjections onto `𝒞_{Z/Y}`
@@ -180,7 +180,7 @@ theorem compositionIsoCase (C : ChowSituation.{u}) : CompositionIsoCase C := by
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian sY
   have hreg : IsRegularImmersion j :=
     Stacks.AlgebraicGeometry.isRegularImmersion_of_smooth_of_smooth j (𝟙 X)
-  have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) 0 :=
+  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (conormalModule j) 0 :=
     isFiniteLocallyFreeOfRank_zero_of_isZero
       (hM := Stacks.Conormal.isZero_immersionConormalSheaf_of_isIso j)
   unfold CompositionFormulaAt compositeVirtualNormalGysinClass
@@ -192,7 +192,7 @@ theorem compositionIsoCase (C : ChowSituation.{u}) : CompositionIsoCase C := by
       rw [schemeDeltaDimension_eq_genericPoint, ← hk, Category.id_comp]
     -- the top row of the reduced datum identifies `𝒩₁^∨` with `(𝒩')^∨`
     have hse := D.shortExact_excessLeft_excessRight hreg
-    have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((Scheme.Modules.pullback i).obj (conormalModule j)) 0 :=
       AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback i _ 0
     have hiso : IsIso (D.excessRight hreg) :=

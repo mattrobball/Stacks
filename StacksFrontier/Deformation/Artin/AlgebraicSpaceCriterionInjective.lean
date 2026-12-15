@@ -38,15 +38,16 @@ set-theoretic condition [-1] holds for every algebraic space
 * [Stacks Project, Tag 07X1](https://stacks.math.columbia.edu/tag/07X1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace Deformation.Artin
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- For a monomorphism `a : F ⟶ G` the square formed by `a`, the two diagonals and `a × a` is
 cartesian: two sections of `F` with the same image in `G` are equal. -/
@@ -74,11 +75,11 @@ theorem isPullback_diag_of_mono {C : Type*} [Category C] [HasBinaryProducts C] {
 monomorphism of presheaves on the big fppf site of `S` and `G` is an algebraic space, then the
 diagonal of `F` is representable by algebraic spaces: it is the base change of the diagonal of
 `G` along `a × a`. -/
-theorem isRepresentableByAlgebraicSpaces_diag_of_mono {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (a : F ⟶ G) [Mono a] (hG : IsAlgebraicSpace B S hS G) :
-    Space.IsRepresentableByAlgebraicSpaces B S hS (diag F) :=
-  Space.IsRepresentableByAlgebraicSpaces.of_isPullback (isPullback_diag_of_mono a)
-    (Space.IsRepresentableByAlgebraicSpaces.of_relativelyRepresentable hG.diagonal_representable)
+theorem isRepresentableByAlgebraicSpaces_diag_of_mono {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (a : F ⟶ G) [Mono a] (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G) :
+    AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces B S hS (diag F) :=
+  AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces.of_isPullback (isPullback_diag_of_mono a)
+    (AlgebraicGeometry.Space.IsRepresentableByAlgebraicSpaces.of_relativelyRepresentable hG.diagonal_representable)
 
 /-! ### Fully faithful maps of predeformation categories -/
 
@@ -220,26 +221,26 @@ theorem map_eqToHom_comp_map_comp_eqToHom {C D E : Type*} [Category C] [Category
   subst hcomp hx hy
   simp
 
-variable {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The functor `𝒮_F ⥤ 𝒮_G` attached to a transformation `a : F ⟶ G` is faithful: morphisms of
 `𝒮_F` are determined by their image in the site, which the functor preserves. -/
 theorem faithful_homFunctor_associatedMap (a : F ⟶ G) :
-    (CatFiberedInGroupoids.homFunctor (Stack.associatedMap B S hS a).val).Faithful :=
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicGeometry.Stack.associatedMap B S hS a).val).Faithful :=
   ⟨fun {_ _} f g h => fibredCategory_hom_ext f g <| map_eq_map_of_comp_eq
-    (CatFiberedInGroupoids.homFunctor_comp_p (Stack.associatedMap B S hS a).val) h⟩
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (AlgebraicGeometry.Stack.associatedMap B S hS a).val) h⟩
 
 /-- The functor `𝒮_F ⥤ 𝒮_G` attached to an injective transformation `a : F ⟶ G` is full: a
 morphism between the images of `(U, x)` and `(V, y)` over `f : U ⟶ V` says `a(x) = a(F(f)(y))`,
 hence `x = F(f)(y)`. -/
 theorem full_homFunctor_associatedMap (a : F ⟶ G) (ha : ∀ U, Function.Injective (a.app U)) :
-    (CatFiberedInGroupoids.homFunctor (Stack.associatedMap B S hS a).val).Full := by
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicGeometry.Stack.associatedMap B S hS a).val).Full := by
   refine ⟨fun {x y} ψ => ?_⟩
-  let φ := CatFiberedInGroupoids.homFunctor (Stack.associatedMap B S hS a).val
-  have hx := Stack.associatedMap_obj B S hS a x
-  have hy := Stack.associatedMap_obj B S hS a y
+  let φ := CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicGeometry.Stack.associatedMap B S hS a).val
+  have hx := AlgebraicGeometry.Stack.associatedMap_obj B S hS a x
+  have hy := AlgebraicGeometry.Stack.associatedMap_obj B S hS a y
   let ψ' : (⟨x.base, Discrete.mk (a.app (op x.base) x.fiber.as)⟩ :
-      (Stack.fibredCategory B S hS G).val.obj) ⟶
+      (AlgebraicGeometry.Stack.fibredCategory B S hS G).val.obj) ⟶
         ⟨y.base, Discrete.mk (a.app (op y.base) y.fiber.as)⟩ :=
     eqToHom hx.symm ≫ ψ ≫ eqToHom hy
   have hfib : x.fiber.as = F.map ψ'.base.op y.fiber.as :=
@@ -249,7 +250,7 @@ theorem full_homFunctor_associatedMap (a : F ⟶ G) (ha : ∀ U, Function.Inject
   let f : x ⟶ y := ⟨ψ'.base, Discrete.eqToHom hfib⟩
   have key : eqToHom hx.symm ≫ φ.map f ≫ eqToHom hy = ψ' :=
     fibredCategory_hom_ext _ _ <| (map_eqToHom_comp_map_comp_eqToHom
-      (CatFiberedInGroupoids.homFunctor_comp_p (Stack.associatedMap B S hS a).val) hx hy rfl rfl
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (AlgebraicGeometry.Stack.associatedMap B S hS a).val) hx hy rfl rfl
         f).trans (by simp; rfl)
   refine ⟨f, ?_⟩
   rw [← eqToHom_comp_conj_comp_eqToHom hx hy (φ.map f), key]
@@ -268,56 +269,56 @@ through which `Spec k ⟶ S` factors with `Λ → k` finite, and an object `x₀
 by Stacks 07X1 for the algebraic stack `𝒮_G` (in the form of Stacks 0DQW), and a fully faithful map
 of deformation categories is injective on tangent spaces. -/
 theorem finiteDimensional_tangentSpaceArtinian_of_injective [IsLocallyNoetherian S]
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
-    (ha : ∀ U, Function.Injective (a.app U)) (hG : IsAlgebraicSpace B S hS G)
-    (hGft : Space.IsLocallyOfFiniteType B S hS (terminal.from G)) :
+    {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
+    (ha : ∀ U, Function.Injective (a.app U)) (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
+    (hGft : AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS (terminal.from G)) :
     ∀ {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] [Module.Finite Λ k]
       (iΛ : Spec (.of Λ) ⟶ S) [IsOpenImmersion iΛ]
-      (x₀ : (Stack.fibredCategory B S hS F).val.obj)
-      (hx₀ : ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion).obj x₀ =
+      (x₀ : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj)
+      (hx₀ : ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion).obj x₀ =
         Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)),
       LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
       QuasiCompact (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) →
-      letI := (predeformationCategory iΛ ((Stack.fibredCategory B S hS F).val.p ⋙
+      letI := (predeformationCategory iΛ ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙
         Over.post B.inclusion) x₀ hx₀).category
       ∀ hD : IsDeformationCategory (predeformationCategory iΛ
-          ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) x₀ hx₀).projection,
+          ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) x₀ hx₀).projection,
         letI : Fact (IsPredeformationCategory (BasedCategory.ofFunctor
-            (predeformationCategory iΛ ((Stack.fibredCategory B S hS F).val.p ⋙
+            (predeformationCategory iΛ ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙
               Over.post B.inclusion) x₀ hx₀).projection).p) := ⟨hD.predeformation⟩
         letI : Fact (SchlessingerConditionS2 (Functor.Elements.π (isomorphismClasses
             (BasedCategory.ofFunctor (predeformationCategory iΛ
-              ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) x₀
+              ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) x₀
                 hx₀).projection)
             hD.predeformation.cofibered))) := ⟨tangentConditionS2 hD⟩
         FiniteDimensional k (tangentSpaceArtinian Λ k (isomorphismClasses
           (BasedCategory.ofFunctor (predeformationCategory iΛ
-            ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) x₀
+            ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) x₀
               hx₀).projection)
           hD.predeformation.cofibered)) := by
   intro Λ k _ _ _ _ iΛ _ x₀ hx₀ hLFT hQC
-  let qF := (Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion
-  let qG := (Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion
+  let qF := (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion
+  let qG := (AlgebraicGeometry.Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion
   let Cx := predeformationCategory iΛ qF x₀ hx₀
   let := Cx.category
   intro hD
-  let D : Stack.VersalSituation.{u, u} :=
+  let D : AlgebraicGeometry.Stack.VersalSituation.{u, u} :=
     { B := B
       S := S
       hS := hS
-      𝒳 := Stack.algebraicSpaceStack.{u, u} B S hS G hG
+      𝒳 := AlgebraicGeometry.Stack.algebraicSpaceStack.{u, u} B S hS G hG
       locallyFiniteType :=
-        Stack.isLocallyOfFiniteType_structureMorphism_algebraicSpaceStack B S hS G hG hGft }
-  let φ := CatFiberedInGroupoids.homFunctor (Stack.associatedMap B S hS a).val
+        AlgebraicGeometry.Stack.isLocallyOfFiniteType_structureMorphism_algebraicSpaceStack B S hS G hG hGft }
+  let φ := CategoryTheory.CatFiberedInGroupoids.homFunctor (AlgebraicGeometry.Stack.associatedMap B S hS a).val
   have hφ : φ ⋙ qG = qF := congrArg (fun H => H ⋙ Over.post B.inclusion)
-    (CatFiberedInGroupoids.homFunctor_comp_p (Stack.associatedMap B S hS a).val)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (AlgebraicGeometry.Stack.associatedMap B S hS a).val)
   have := full_homFunctor_associatedMap a ha
   have := faithful_homFunctor_associatedMap a
   let T := mapPredeformationCategory iΛ qF qG φ hφ x₀ hx₀
   let y₀ := imageBasePoint (qY := qG) iΛ qF φ hφ x₀ hx₀
   let Cy := predeformationCategory iΛ qG (φ.obj x₀) y₀
   let := Cy.category
-  obtain ⟨hDG, hTG, -⟩ := Stack.isFiniteDimensionalDeformationCategory_of_versalSituation D iΛ
+  obtain ⟨hDG, hTG, -⟩ := AlgebraicGeometry.Stack.isFiniteDimensionalDeformationCategory_of_versalSituation D iΛ
     inferInstance (φ.obj x₀) y₀ ⟨hLFT, hQC⟩
   let : Fact (IsPredeformationCategory (BasedCategory.ofFunctor Cy.projection).p) :=
     ⟨hDG.predeformation⟩
@@ -356,39 +357,40 @@ spaces are finite-dimensional by Stacks 07X1; and the set-theoretic condition [-
 because it holds for the algebraic space `G` and `F(U) ⟶ G(U)` is injective. -/
 @[stacks 07Y2]
 theorem isAlgebraicSpace_of_injective_of_artinAxioms [IsLocallyNoetherian S]
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
+    {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G)
     (ha : ∀ U, Function.Injective (a.app U))
-    (hF : Presheaf.IsSheaf ((etaleTopology B).over (B.obj hS)) F)
-    (hlim : LimitPreserving.{u, u, u, u, u + 1} (BigFppfOver.toScheme B S hS) F)
+    (hF : Presheaf.IsSheaf ((AlgebraicGeometry.etaleTopology B).over (B.obj hS)) F)
+    (hlim : AlgebraicGeometry.LimitPreserving.{u, u, u, u, u + 1} (AlgebraicGeometry.BigFppfOver.toScheme B S hS) F)
     (hRS : SatisfiesRSFunctor B S hS F)
-    (heff : ∀ ξ : FormalObject B S hS (Stack.fibredCategory B S hS F).val.p,
-      FormalObject.IsEffective B S hS (Stack.fibredCategory B S hS F).val.p
-        (Stack.fibredCategory B S hS F).property ξ)
+    (heff : ∀ ξ : FormalObject B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p,
+      FormalObject.IsEffective B S hS (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p
+        (AlgebraicGeometry.Stack.fibredCategory B S hS F).property ξ)
     (hopen : ∀ (U : Over S), LocallyOfFiniteType U.hom →
-      ∀ (x : (Stack.fibredCategory B S hS F).val.obj)
-        (hx : ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion).obj x = U)
-        (u₀ : U.left), IsFiniteTypePoint u₀ →
-        IsVersalAt U ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧ ∀ u : U.left, u ∈ W.carrier → IsFiniteTypePoint u →
-          IsVersalAt U ((Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) u x hx)
-    (hGring : ∀ s : S, IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s))
-    (hG : IsAlgebraicSpace B S hS G)
-    (hGft : Space.IsLocallyOfFiniteType B S hS (terminal.from G)) :
-    IsAlgebraicSpace B S hS F := by
+      ∀ (x : (AlgebraicGeometry.Stack.fibredCategory B S hS F).val.obj)
+        (hx : ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion).obj x = U)
+        (u₀ : U.left), AlgebraicGeometry.IsFiniteTypePoint u₀ →
+        IsVersalAt U ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) u₀ x hx →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧ ∀ u : U.left, u ∈ W.carrier → AlgebraicGeometry.IsFiniteTypePoint u →
+          IsVersalAt U ((AlgebraicGeometry.Stack.fibredCategory B S hS F).val.p ⋙ Over.post B.inclusion) u x hx)
+    (hGring : ∀ s : S, AlgebraicGeometry.IsFiniteTypePoint s → IsGRing (S.presheaf.stalk s))
+    (hG : AlgebraicGeometry.IsAlgebraicSpace B S hS G)
+    (hGft : AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS (terminal.from G)) :
+    AlgebraicGeometry.IsAlgebraicSpace B S hS F := by
   have : ∀ U, Mono (a.app U) := fun U => (mono_iff_injective _).2 (ha U)
   have : Mono a := NatTrans.mono_of_mono_app a
   have hdiag := isRepresentableByAlgebraicSpaces_diag_of_mono a hG
-  have hGu : Space.IsAlgebraicSpaceULift.{u} B S hS (G ⋙ uliftFunctor.{u}) :=
-    (Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS G).2 hG
-  obtain ⟨T₀, hT₀⟩ := Space.exists_sizeBound_fieldPoints hGu
+  have hGu : AlgebraicGeometry.Space.IsAlgebraicSpaceULift.{u} B S hS (G ⋙ uliftFunctor.{u}) :=
+    (AlgebraicGeometry.Space.isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS G).2 hG
+  obtain ⟨T₀, hT₀⟩ := AlgebraicGeometry.Space.exists_sizeBound_fieldPoints hGu
   refine isAlgebraicSpace_of_artinAxioms hdiag ⟨T₀, fun U k _ he hl => ?_⟩
     hF hlim hRS (finiteDimensional_tangentSpaceArtinian_of_injective a ha hG hGft) heff hopen
     hGring
   have h : #(ULift.{u} (G.obj (op U))) ≤
-      Cardinal.lift.{u} ((BigFppfOver.toScheme B S hS).obj T₀).size := hT₀ U k he hl
+      Cardinal.lift.{u} (AlgebraicGeometry.Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T₀)) := hT₀ U k he hl
   rw [Cardinal.mk_uLift, Cardinal.lift_id, Cardinal.lift_id] at h
   exact (Cardinal.mk_le_of_injective (ha (op U))).trans h
 
 end Deformation.Artin
 
 end
+end Stacks

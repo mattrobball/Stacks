@@ -52,7 +52,7 @@ def sigmaYoneda {ι : Type (max w uD vD uC vC)} (x : ι → s.C) :
 /-- The abelian presheaves which are free on a coproduct of representables. -/
 def IsFreeSum : ObjectProperty (s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC}) := fun G =>
   ∃ (ι : Type (max w uD vD uC vC)) (x : ι → s.C),
-    Nonempty (Presheaf.freeAbelian.obj (sigmaYoneda s x) ≅ G)
+    Nonempty (CategoryTheory.Presheaf.freeAbelian.obj (sigmaYoneda s x) ≅ G)
 
 /-- The inclusion of the `i`th summand into `sigmaYoneda`. -/
 @[simps]
@@ -77,10 +77,10 @@ def isColimitSigmaYoneda {ι : Type (max w uD vD uC vC)} (x : ι → s.C) :
 /-- The free abelian presheaf on `sigmaYoneda` is the coproduct of the free abelian presheaves on
 the lifted representables. -/
 def freeSigmaYonedaIso {ι : Type (max w uD vD uC vC)} (x : ι → s.C) :
-    Presheaf.freeAbelian.obj (sigmaYoneda s x) ≅
-      ∐ fun i => Presheaf.freeAbelian.{max w uD vD uC vC}.obj
+    CategoryTheory.Presheaf.freeAbelian.obj (sigmaYoneda s x) ≅
+      ∐ fun i => CategoryTheory.Presheaf.freeAbelian.{max w uD vD uC vC}.obj
         (uliftYoneda.{max w uD vD uC}.obj (x i)) :=
-  (isColimitCofanMkObjOfIsColimit Presheaf.freeAbelian _ _
+  (isColimitCofanMkObjOfIsColimit CategoryTheory.Presheaf.freeAbelian _ _
       (isColimitSigmaYoneda s x)).coconePointUniqueUpToIso
     (coproductIsCoproduct _)
 
@@ -88,7 +88,7 @@ def freeSigmaYonedaIso {ι : Type (max w uD vD uC vC)} (x : ι → s.C) :
 coproduct of the free abelian presheaves on the representables. -/
 lemma isFreeSum_iff (G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC}) :
     IsFreeSum s G ↔ ∃ (ι : Type (max w uD vD uC vC)) (x : ι → s.C),
-      Nonempty ((∐ fun i => Presheaf.freeAbelian.{max w uD vD uC vC}.obj
+      Nonempty ((∐ fun i => CategoryTheory.Presheaf.freeAbelian.{max w uD vD uC vC}.obj
         (uliftYoneda.{max w uD vD uC}.obj (x i))) ≅ G) := by
   constructor
   · rintro ⟨ι, x, ⟨e⟩⟩
@@ -100,7 +100,7 @@ lemma isFreeSum_iff (G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC}) :
 the free abelian presheaf on the empty coproduct. -/
 instance containsZero_isFreeSum : (IsFreeSum s).ContainsZero := by
   let x : PEmpty.{max w uD vD uC vC + 1} → s.C := fun i => nomatch i
-  refine ⟨⟨Presheaf.freeAbelian.obj (sigmaYoneda s x), Functor.isZero _ fun y => ?_,
+  refine ⟨⟨CategoryTheory.Presheaf.freeAbelian.obj (sigmaYoneda s x), Functor.isZero _ fun y => ?_,
     PEmpty, x, ⟨Iso.refl _⟩⟩⟩
   have : IsEmpty ((sigmaYoneda s x).obj y) := ⟨fun g => nomatch g.1⟩
   exact @AddCommGrpCat.isZero_of_subsingleton _
@@ -115,14 +115,14 @@ lemma isFreeSum_biprod {F G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC}}
   obtain ⟨κ, V, ⟨eG⟩⟩ := hG
   refine ⟨ι ⊕ κ, Sum.elim U V, ?_⟩
   let A' : ι → s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC} :=
-    fun i => Presheaf.freeAbelian.obj (uliftYoneda.{max w uD vD uC}.obj (U i))
+    fun i => CategoryTheory.Presheaf.freeAbelian.obj (uliftYoneda.{max w uD vD uC}.obj (U i))
   let B' : κ → s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC} :=
-    fun j => Presheaf.freeAbelian.obj (uliftYoneda.{max w uD vD uC}.obj (V j))
-  have hAB : (fun i : ι ⊕ κ => Presheaf.freeAbelian.{max w uD vD uC vC}.obj
+    fun j => CategoryTheory.Presheaf.freeAbelian.obj (uliftYoneda.{max w uD vD uC}.obj (V j))
+  have hAB : (fun i : ι ⊕ κ => CategoryTheory.Presheaf.freeAbelian.{max w uD vD uC vC}.obj
       (uliftYoneda.{max w uD vD uC}.obj (Sum.elim U V i))) = Sum.elim A' B' := by
     funext i
     cases i <;> rfl
-  let e : Discrete.functor (fun i : ι ⊕ κ => Presheaf.freeAbelian.{max w uD vD uC vC}.obj
+  let e : Discrete.functor (fun i : ι ⊕ κ => CategoryTheory.Presheaf.freeAbelian.{max w uD vD uC vC}.obj
       (uliftYoneda.{max w uD vD uC}.obj (Sum.elim U V i))) ≅ Discrete.functor (Sum.elim A' B') :=
     NatIso.ofComponents (fun i => eqToIso (congrFun hAB i.as)) (by
       intro i j f
@@ -140,7 +140,7 @@ lemma exists_epi_isFreeSum (G : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC})
     ∃ (F : s.Cᵒᵖ ⥤ AddCommGrpCat.{max w uD vD uC vC}) (_ : IsFreeSum s F) (π : F ⟶ G), Epi π := by
   let ι : Type (max w uD vD uC vC) := Σ y : s.C, (G.obj (op y) : Type (max w uD vD uC vC))
   let x : ι → s.C := fun i => i.1
-  let π : Presheaf.freeAbelian.obj (sigmaYoneda s x) ⟶ G :=
+  let π : CategoryTheory.Presheaf.freeAbelian.obj (sigmaYoneda s x) ⟶ G :=
     { app := fun y => AddCommGrpCat.ofHom
         (FreeAddCommGroup.lift fun g : (sigmaYoneda s x).obj y => G.map g.2.down.op g.1.2)
       naturality := fun y y' f => by

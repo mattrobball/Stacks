@@ -172,7 +172,7 @@ public theorem exists_norm_eq_pow_of_isRoot_toSquareBlock_linear (ι : K →+* �
     have hi' : d i = t := hi
     rw [hi'] at hni
     rw [hβ_def, ← hni]
-    exact norm_pos_iff.mpr ((map_ne_zero ι).mpr h0)
+    exact norm_pos_iff.mpr ((_root_.map_ne_zero ι).mpr h0)
   set p : Fin r → Prop := fun i => β < rr (d i) with hp_def
   set W := coordSubspace (K := K) p with hW_def
   set N' := Fintype.card {i // p i} with hN'_def

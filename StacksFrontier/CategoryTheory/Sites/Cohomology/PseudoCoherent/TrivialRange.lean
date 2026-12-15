@@ -24,9 +24,10 @@ in every degree `≥ m`. Then `E` is `m`-pseudo-coherent.
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ZeroObject
 
 universe u v w d
 
@@ -44,6 +45,7 @@ public theorem IsStrictlyPerfect.zero_complex {C : Type u} [Category.{v} C]
   exact False.elim (hi (hX i))
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -93,3 +95,4 @@ public theorem isPseudoCoherentFrom_of_isZero_homology
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

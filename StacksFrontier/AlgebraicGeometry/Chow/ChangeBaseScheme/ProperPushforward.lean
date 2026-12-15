@@ -88,7 +88,7 @@ variable (B : FlatBaseChangeSituation.{u}) {X Y : Scheme.{u}} (sX : X ⟶ B.base
 /-- The morphism `Y ×_S S' ⟶ X ×_S S'` induced by a morphism `f : Y ⟶ X` over the base `S` of a
 flat base change of Chow situations. -/
 def baseChangeMorphism :
-    (pullback (f ≫ sX) B.g : Scheme.{u}) ⟶ (pullback sX B.g : Scheme.{u}) :=
+    (Limits.pullback (f ≫ sX) B.g : Scheme.{u}) ⟶ (Limits.pullback sX B.g : Scheme.{u}) :=
   pullback.map (f ≫ sX) B.g sX B.g f (𝟙 _) (𝟙 _) (by simp) (by simp)
 
 /-- The induced morphism `Y ×_S S' ⟶ X ×_S S'` followed by the first projection to `X` equals the
@@ -147,7 +147,7 @@ private theorem properPushforward_baseChangeCyclePullback_closedSubscheme
     {Z : Scheme.{u}} [LocallyOfFiniteType sX] [IsProper f] (i : Z ⟶ Y) [IsClosedImmersion i]
     (k : ℤ) (hZ : schemeDeltaDimension B.base (i ≫ f ≫ sX) ≤ (k : EInt))
     (hcoh : ∀ {W V : Scheme.{u}} (p : W ⟶ V) [IsProper p] [IsLocallyNoetherian V]
-      (G : W.Modules) [G.IsCoherent], ((Scheme.Modules.pushforward p).obj G).IsCoherent) :
+      (G : W.Modules) [(Root.SheafOfModules.IsCoherent G)], (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward p).obj G))) :
     letI : IsProper (baseChangeMorphism B sX f) := isProper_baseChangeMorphism B sX f
     properPushforward B.baseChange (pullback.snd (f ≫ sX) B.g) (pullback.snd sX B.g)
         (baseChangeMorphism B sX f) (baseChangeMorphism_comp_snd B sX f) (k + B.c)
@@ -159,9 +159,9 @@ private theorem properPushforward_baseChangeCyclePullback_closedSubscheme
   let _ : IsProper (baseChangeMorphism B sX f) := isProper_baseChangeMorphism B sX f
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let _ : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (f ≫ sX)
-  let _ : IsLocallyNoetherian (pullback sX B.g : Scheme.{u}) :=
+  let _ : IsLocallyNoetherian (Limits.pullback sX B.g : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd sX B.g)
-  let _ : IsLocallyNoetherian (pullback (f ≫ sX) B.g : Scheme.{u}) :=
+  let _ : IsLocallyNoetherian (Limits.pullback (f ≫ sX) B.g : Scheme.{u}) :=
     LocallyOfFiniteType.isLocallyNoetherian (pullback.snd (f ≫ sX) B.g)
   set pX := pullback.fst sX B.g with hpX
   set pY := pullback.fst (f ≫ sX) B.g with hpY
@@ -170,13 +170,13 @@ private theorem properPushforward_baseChangeCyclePullback_closedSubscheme
   -- the coherent sheaf `f_* 𝒪_Z` on `X` and its counterpart `f'_* 𝒪_{Z'}` on `X'`
   set F : Y.Modules := (Scheme.Modules.pushforward i).obj (Ample.unitModule Z) with hF
   set G : X.Modules := (Scheme.Modules.pushforward f).obj F with hG
-  let _ : G.IsCoherent := hcoh f F
-  set F' : (pullback (f ≫ sX) B.g : Scheme.{u}).Modules :=
-    (Scheme.Modules.pushforward i').obj (Ample.unitModule (pullback i pY : Scheme.{u})) with hF'
-  set G' : (pullback sX B.g : Scheme.{u}).Modules :=
+  let _ : (Root.SheafOfModules.IsCoherent G) := hcoh f F
+  set F' : (Limits.pullback (f ≫ sX) B.g : Scheme.{u}).Modules :=
+    (Scheme.Modules.pushforward i').obj (Ample.unitModule (Limits.pullback i pY : Scheme.{u})) with hF'
+  set G' : (Limits.pullback sX B.g : Scheme.{u}).Modules :=
     (Scheme.Modules.pushforward f').obj F' with hG'
-  let _ : G'.IsCoherent := hcoh f' F'
-  let _ : ((Scheme.Modules.pullback pX).obj G).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent G') := hcoh f' F'
+  let _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback pX).obj G)) :=
     AlgebraicGeometry.isCoherent_pullback pX G
   -- the dimension bounds making every cycle below well formed
   have hZ' : schemeDeltaDimension B.baseChange (i' ≫ pullback.snd (f ≫ sX) B.g) ≤
@@ -275,7 +275,7 @@ private theorem properPushforward_baseChangeCyclePullback_point
     [LocallyOfFiniteType sX] [IsProper f] (k : ℤ) (y : Y)
     (hy : relativeDimension B.base.dimensionFunction (f ≫ sX) y = k)
     (hcoh : ∀ {W V : Scheme.{u}} (p : W ⟶ V) [IsProper p] [IsLocallyNoetherian V]
-      (G : W.Modules) [G.IsCoherent], ((Scheme.Modules.pushforward p).obj G).IsCoherent) :
+      (G : W.Modules) [(Root.SheafOfModules.IsCoherent G)], (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward p).obj G))) :
     letI : IsProper (baseChangeMorphism B sX f) := isProper_baseChangeMorphism B sX f
     properPushforward B.baseChange (pullback.snd (f ≫ sX) B.g) (pullback.snd sX B.g)
         (baseChangeMorphism B sX f) (baseChangeMorphism_comp_snd B sX f) (k + B.c)
@@ -388,7 +388,7 @@ theorem properPushforward_baseChangeCyclePullback
     have hcomm : f.base ((pullback.fst (f ≫ sX) B.g).base w) =
         (pullback.fst sX B.g).base ((baseChangeMorphism B sX f).base w) := by
       simpa only [Scheme.Hom.comp_apply] using
-        congrArg (fun m : (pullback (f ≫ sX) B.g : Scheme.{u}) ⟶ X => m.base w)
+        congrArg (fun m : (Limits.pullback (f ≫ sX) B.g : Scheme.{u}) ⟶ X => m.base w)
           (isPullback_baseChangeMorphism B sX f).w
     rw [baseChangeCyclePullback_apply, baseChangeCyclePullback_apply,
       hβeval _ (hcomm.trans (congrArg (pullback.fst sX B.g).base hfw))]

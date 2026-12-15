@@ -50,26 +50,29 @@ part of the hypotheses under which Mathlib defines the relative normalization at
 * [Stacks Project, Tag 035H](https://stacks.math.columbia.edu/tag/035H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sections of a scheme over a quasi-compact open have cardinality at most the size of the
 scheme: such an open is a finite union of affine opens, and the sheaf separation axiom injects
 its sections into the finite product of the sections over those. -/
-theorem Scheme.mk_sections_le_size_of_isCompact (T : Scheme.{u}) (U : T.Opens)
-    (hU : IsCompact (U : Set T)) : #Γ(T, U) ≤ T.size := by
-  obtain ⟨s, hs, heq⟩ := isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
+theorem Scheme.mk_sections_le_size_of_isCompact (T : AlgebraicGeometry.Scheme.{u}) (U : T.Opens)
+    (hU : IsCompact (U : Set T)) : #Γ(T, U) ≤ (size T) := by
+  obtain ⟨s, hs, heq⟩ := AlgebraicGeometry.isCompact_iff_finite_and_eq_biUnion_affineOpens.mp hU
   have : Finite s := hs.to_subtype
   have hcov : U = ⨆ i : s, (i.val : T.Opens) := by
     simpa only [iSup_subtype] using heq
-  exact T.mk_sections_le_of_eq_iSup hcov T.aleph0_le_size fun i => T.mk_sections_le_size i.val
+  exact (mk_sections_le_of_eq_iSup (P := T) hcov (aleph0_le_size T)) fun i => (mk_sections_le_size T i.val)
 
 namespace Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **The relative normalization does not increase size.** For a quasi-compact quasi-separated
 morphism `f : X ⟶ Y` of schemes, the relative normalization of `Y` in `X` has size at most
@@ -79,10 +82,10 @@ The normalization is covered by the preimages of the affine opens `U ⊆ Y` unde
 structure morphism; each is affine with ring of sections the integral closure of `Γ(Y, U)` in
 `Γ(X, f⁻¹U)`, hence of cardinality at most `#Γ(X, f⁻¹U) ≤ size X`, and the index type of the
 covering is bounded by `size Y`. -/
-theorem size_normalization_le {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [QuasiCompact f] [QuasiSeparated f] :
-    f.normalization.size ≤ max X.size Y.size := by
-  have : Nonempty Y.AffineZariskiSite := ⟨⟨⊥, isAffineOpen_bot Y⟩⟩
+theorem size_normalization_le {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] :
+    (size f.normalization) ≤ max (size X) (size Y) := by
+  have : Nonempty Y.AffineZariskiSite := ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot Y⟩⟩
   have hcov : ⨆ U : Y.AffineZariskiSite, f.fromNormalization ⁻¹ᵁ U.val = ⊤ := by
     convert f.normalizationOpenCover.iSup_opensRange using 1
     congr 1
@@ -90,25 +93,26 @@ theorem size_normalization_le {X Y : Scheme.{u}} (f : X ⟶ Y)
     exact f.fromNormalization_preimage U
   refine (Scheme.size_le_of_iSup_eq_top
     (fun U : Y.AffineZariskiSite => f.fromNormalization ⁻¹ᵁ U.val) hcov).trans
-    (max_le (Y.mk_affineOpens_le_size.trans (le_max_right _ _)) (ciSup_le' fun U => ?_))
-  have hV : IsAffineOpen (f.fromNormalization ⁻¹ᵁ U.val) := U.property.preimage f.fromNormalization
-  have : IsAffine (f.fromNormalization ⁻¹ᵁ U.val).toScheme := hV
+    (max_le ((mk_affineOpens_le_size Y).trans (le_max_right _ _)) (ciSup_le' fun U => ?_))
+  have hV : AlgebraicGeometry.IsAffineOpen (f.fromNormalization ⁻¹ᵁ U.val) := U.property.preimage f.fromNormalization
+  have : AlgebraicGeometry.IsAffine (f.fromNormalization ⁻¹ᵁ U.val).toScheme := hV
   let _ : Algebra Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val) := (f.app U.val).hom.toAlgebra
-  have hΓ : #Γ(f.normalization, f.fromNormalization ⁻¹ᵁ U.val) ≤ X.size :=
+  have hΓ : #Γ(f.normalization, f.fromNormalization ⁻¹ᵁ U.val) ≤ (size X) :=
     calc #Γ(f.normalization, f.fromNormalization ⁻¹ᵁ U.val)
         = #(integralClosure Γ(Y, U.val) Γ(X, f ⁻¹ᵁ U.val)) :=
           mk_congr (f.normalizationObjIso U.property).commRingCatIsoToRingEquiv.toEquiv
       _ ≤ #Γ(X, f ⁻¹ᵁ U.val) := mk_le_of_injective Subtype.val_injective
-      _ ≤ X.size := X.mk_sections_le_size_of_isCompact _ (f.isCompact_preimage U.property.isCompact)
-  calc ((f.fromNormalization ⁻¹ᵁ U.val : f.normalization.Opens) : Scheme.{u}).size
+      _ ≤ (size X) := (mk_sections_le_size_of_isCompact X _ (f.isCompact_preimage U.property.isCompact))
+  calc (size ((f.fromNormalization ⁻¹ᵁ U.val : f.normalization.Opens) : AlgebraicGeometry.Scheme.{u}))
       = max ℵ₀ #Γ((f.fromNormalization ⁻¹ᵁ U.val).toScheme, ⊤) := Scheme.size_of_isAffine _
     _ = max ℵ₀ #Γ(f.normalization, f.fromNormalization ⁻¹ᵁ U.val) := by
         rw [Scheme.mk_sections_coe_opens]
-    _ ≤ X.size := max_le X.aleph0_le_size hΓ
-    _ ≤ max X.size Y.size := le_max_left _ _
+    _ ≤ (size X) := max_le (aleph0_le_size X) hΓ
+    _ ≤ max (size X) (size Y) := le_max_left _ _
 
 end Scheme.Hom
 
 end AlgebraicGeometry
 
 end
+end Stacks

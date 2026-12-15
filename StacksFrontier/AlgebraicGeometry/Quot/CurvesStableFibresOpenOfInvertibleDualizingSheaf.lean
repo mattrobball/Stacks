@@ -27,17 +27,19 @@ Unregistered step of Stacks 0E74 within prestable families.
 * [Stacks Project, Tag 0E6R](https://stacks.math.columbia.edu/tag/0E6R)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- The same choice of models as
 -- `AlgebraicGeometry.isOpenCurvesLocusWithin_hasStableFibres_of_affineDualizingComplex`.
@@ -52,7 +54,7 @@ prestable families with stable fibres form an open locus within the prestable fa
 other input, `a(𝒪_S) ∈ D^{≤ -1}`, is `AlgebraicGeometry.CurveFamily.isLE_affineDualizingComplex`.
 -/
 theorem isOpenCurvesLocusWithin_hasStableFibres_of_isInvertible_affineDualizingSheaf
-    (hinv : ∀ (G : CurveFamily B hZ) (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
+    (hinv : ∀ (G : CurveFamily B hZ) (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj
         G.base)), Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ G.toBase.hom →
       Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase hZ G.total.obj)
         ((Stacks.SheafOfModules.Tensor.ringSheaf
@@ -68,3 +70,4 @@ theorem isOpenCurvesLocusWithin_hasStableFibres_of_isInvertible_affineDualizingS
 end AlgebraicGeometry
 
 end
+end Stacks

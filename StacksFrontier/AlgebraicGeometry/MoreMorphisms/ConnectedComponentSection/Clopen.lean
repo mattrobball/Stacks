@@ -38,13 +38,15 @@ the fibres of the closure of `C` stay connected by Tag 055G.
 * [Stacks Project, Tag 055N](https://stacks.math.columbia.edu/tag/055N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The conclusion of **Stacks Project, Tag 055G**: a finite type morphism onto an irreducible
 base whose fibre over the generic point is geometrically connected has geometrically connected
@@ -53,10 +55,10 @@ fibres over a nonempty open subscheme of the base.
 This is the one input of Tag 055N which is not yet available in the library, so the results
 below take it as a hypothesis. -/
 def GeometricallyConnectedAfterShrinking : Prop :=
-  ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IrreducibleSpace Y → LocallyOfFiniteType f →
-    QuasiCompact f → ∀ η : Y, IsGenericPoint η Set.univ →
-      GeometricallyConnected (f.fiberToSpecResidueField η) →
-      ∃ V : Y.Opens, Nonempty V ∧ GeometricallyConnected (f ∣_ V)
+  ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), IrreducibleSpace Y → AlgebraicGeometry.LocallyOfFiniteType f →
+    AlgebraicGeometry.QuasiCompact f → ∀ η : Y, IsGenericPoint η Set.univ →
+      AlgebraicGeometry.GeometricallyConnected (f.fiberToSpecResidueField η) →
+      ∃ V : Y.Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyConnected (f ∣_ V)
 
 namespace ConnectedAlongSection
 
@@ -64,7 +66,7 @@ namespace ConnectedAlongSection
 connected spaces over an open neighbourhood of the generic point. -/
 theorem exists_open_connectedSpace_fiber_genericComponentClosure
     (H : GeometricallyConnectedAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFiniteType D.f] [QuasiCompact D.f] [IsReduced D.Y]
+    [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.IsReduced D.Y]
     (η : D.Y) (hη : IsGenericPoint η Set.univ) :
     ∃ V : D.Y.Opens, η ∈ V ∧
       ∀ y ∈ V, ConnectedSpace ((D.genericComponentClosure η hη).f.fiber y) := by
@@ -82,7 +84,7 @@ theorem exists_open_connectedSpace_fiber_genericComponentClosure
 separate the fibre, and the fibre of the closure of that component is connected, then the
 trace of that closure on the fibre over `y` is exactly the selected component of the fibre. -/
 theorem fiberι_preimage_closure_eq_fiberComponent
-    (D : ConnectedAlongSection.{u}) [LocallyOfFiniteType D.f] [QuasiCompact D.f] [IsReduced D.Y]
+    (D : ConnectedAlongSection.{u}) [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.IsReduced D.Y]
     (η : D.Y) (hη : IsGenericPoint η Set.univ) (y : D.Y)
     (hcover : ∀ x : D.f.fiber y,
       D.f.fiberι y x ∈ closure (D.f.fiberι η '' D.fiberComponent η) ∨
@@ -111,7 +113,7 @@ theorem fiberι_preimage_closure_eq_fiberComponent
 image of an open neighbourhood of the generic point. -/
 theorem exists_open_isClopen_locus_of_isGenericPoint
     (H : GeometricallyConnectedAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFiniteType D.f] [QuasiCompact D.f] [IsReduced D.Y]
+    [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.IsReduced D.Y]
     (η : D.Y) (hη : IsGenericPoint η Set.univ) :
     ∃ V : D.Y.Opens, η ∈ V ∧
       IsClopen {x : {x : D.X // D.f x ∈ V} | x.val ∈ D.locus} := by
@@ -150,18 +152,18 @@ sectioned morphism and any point `y` of the target, there is a nonempty open sub
 closure of `y` such that the locus `X⁰` is open and closed in the inverse image of `V`. -/
 theorem exists_open_isClopen_locus_of_geometricallyConnected
     (H : GeometricallyConnectedAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFiniteType D.f] [QuasiCompact D.f] (y : D.Y) :
+    [AlgebraicGeometry.LocallyOfFiniteType D.f] [AlgebraicGeometry.QuasiCompact D.f] (y : D.Y) :
     ∃ V : Opens (↑(closure ({y} : Set D.Y))), Nonempty V ∧
       IsClopen
         {x : {x : D.X // D.f x ∈ Set.range (fun z : V ↦ (z.val.val : D.Y))} |
           (x.val : D.X) ∈ D.locus} := by
   set C : Set D.Y := closure ({y} : Set D.Y)
-  let I : D.Y.IdealSheafData := Scheme.IdealSheafData.vanishingIdeal ⟨C, isClosed_closure⟩
+  let I : D.Y.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ⟨C, isClosed_closure⟩
   let e : I.subscheme ≃ₜ C :=
-    (IsPreimmersion.isEmbedding I.subschemeι).toHomeomorph.trans
+    (AlgebraicGeometry.IsPreimmersion.isEmbedding I.subschemeι).toHomeomorph.trans
       (Homeomorph.setCongr (by
-        rw [Scheme.IdealSheafData.range_subschemeι,
-          Scheme.IdealSheafData.coe_support_vanishingIdeal]
+        rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+          AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
         rfl))
   have hηQ : IsGenericPoint (⟨y, subset_closure rfl⟩ : C) Set.univ :=
     isGenericPoint_iff_specializes.mpr fun z => (subtype_specializes_iff _ z).trans
@@ -169,10 +171,10 @@ theorem exists_open_isClopen_locus_of_geometricallyConnected
   have hη : IsGenericPoint (e.symm ⟨y, subset_closure rfl⟩) Set.univ := by
     simpa using hηQ.image e.symm.continuous
   let D' := D.baseChange I.subschemeι
-  have : LocallyOfFiniteType D'.f :=
-    inferInstanceAs (LocallyOfFiniteType (pullback.snd D.f I.subschemeι))
-  have : QuasiCompact D'.f := inferInstanceAs (QuasiCompact (pullback.snd D.f I.subschemeι))
-  have : IsReduced D'.Y :=
+  have : AlgebraicGeometry.LocallyOfFiniteType D'.f :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (pullback.snd D.f I.subschemeι))
+  have : AlgebraicGeometry.QuasiCompact D'.f := inferInstanceAs (AlgebraicGeometry.QuasiCompact (pullback.snd D.f I.subschemeι))
+  have : AlgebraicGeometry.IsReduced D'.Y :=
     Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal ⟨C, isClosed_closure⟩
   obtain ⟨W, hηW, hW⟩ := D'.exists_open_isClopen_locus_of_isGenericPoint H _ hη
   refine ⟨Opens.comap ⟨e.symm, e.symm.continuous⟩ W, ⟨⟨⟨y, subset_closure rfl⟩, hηW⟩⟩, ?_⟩
@@ -187,19 +189,19 @@ theorem exists_open_isClopen_locus_of_geometricallyConnected
         change e.symm (e w) ∈ W
         rwa [e.symm_apply_apply]⟩, rfl⟩
   rw [hR]
-  let K : {p : ↥(pullback D.f I.subschemeι) // pullback.snd D.f I.subschemeι p ∈ (W : Set D'.Y)} ≃ₜ
+  let K : {p : ↥(Limits.pullback D.f I.subschemeι) // pullback.snd D.f I.subschemeι p ∈ (W : Set D'.Y)} ≃ₜ
       {x : D.X // D.f x ∈ I.subschemeι '' (W : Set D'.Y)} :=
     Topology.IsEmbedding.toHomeomorphOfSurjective
       (f := fun p ↦
           ⟨pullback.fst D.f I.subschemeι p.val, pullback.snd D.f I.subschemeι p.val, p.property,
-        by rw [← Scheme.Hom.comp_apply (pullback.snd D.f I.subschemeι) I.subschemeι,
-          ← pullback.condition, Scheme.Hom.comp_apply]⟩)
+        by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply (pullback.snd D.f I.subschemeι) I.subschemeι,
+          ← pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]⟩)
       (Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
-        ((IsPreimmersion.isEmbedding (pullback.fst D.f I.subschemeι)).comp .subtypeVal))
+        ((AlgebraicGeometry.IsPreimmersion.isEmbedding (pullback.fst D.f I.subschemeι)).comp .subtypeVal))
       fun x => by
         obtain ⟨w, hw, hx⟩ := x.property
         obtain ⟨p, hfst, hsnd⟩ :=
-          Scheme.Pullback.exists_preimage_pullback (f := D.f) (g := I.subschemeι) x.val w hx.symm
+          AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := D.f) (g := I.subschemeι) x.val w hx.symm
         exact ⟨⟨p, by rwa [hsnd]⟩, Subtype.ext hfst⟩
   have hpre : K ⁻¹' {x | (x.val : D.X) ∈ D.locus} = {p | (p.val : D'.X) ∈ D'.locus} := by
     ext p
@@ -214,3 +216,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

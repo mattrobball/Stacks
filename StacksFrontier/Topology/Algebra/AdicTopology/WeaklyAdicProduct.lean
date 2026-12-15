@@ -54,6 +54,7 @@ canonical uniformities of the factors.
 * [Stacks Project, Tag 0GXE](https://stacks.math.columbia.edu/tag/0GXE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -61,7 +62,7 @@ namespace TopologicalRing
 section Pi
 
 open Filter
-open scoped Topology
+open scoped _root_.Topology
 
 variable {ι : Type*} (A : ι → Type*) [∀ i, CommRing (A i)]
   [∀ i, TopologicalSpace (A i)] [∀ i, IsTopologicalRing (A i)]
@@ -252,3 +253,4 @@ end Pi
 end TopologicalRing
 
 end
+end Stacks

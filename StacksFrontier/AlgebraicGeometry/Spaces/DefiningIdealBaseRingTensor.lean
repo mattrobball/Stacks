@@ -63,18 +63,20 @@ charts cover.
 * [Stacks Project, Tag 04CN](https://stacks.math.columbia.edu/tag/04CN)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section SelfHom
 
@@ -183,7 +185,7 @@ def closedSubspaceBaseIdeal : Ideal (baseRing B S hS T) :=
 /-- The ideal of `Γ(T, 𝒪_T)` of `Z` is the kernel of pullback of functions to the base change of
 `Z` along the identity chart of `T`. -/
 theorem closedSubspaceBaseIdeal_eq_ker :
-    closedSubspaceBaseIdeal B S hS Z = RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
+    closedSubspaceBaseIdeal B S hS Z = RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
       (Z.property.2.rep.snd (selfChart B S hS T).obj.hom)).op).hom :=
   definingIdealAt_eq_ker B S hS (schemeSpace T) Z (selfChart B S hS T)
 
@@ -191,8 +193,8 @@ theorem closedSubspaceBaseIdeal_eq_ker :
 kills: it factors through `n`. -/
 theorem ker_Γ_map_le_of_range_le {a b c : BigFppfOver B S hS} (m : a ⟶ c) (n : b ⟶ c)
     (h : Subfunctor.range (yoneda.map m) ≤ Subfunctor.range (yoneda.map n)) :
-    RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom ≤
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom := by
+    RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map n).op).hom ≤
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map m).op).hom := by
   obtain ⟨v, hv⟩ := h (op a)
     (⟨𝟙 a, by simp⟩ : m ∈ (Subfunctor.range (yoneda.map m)).obj (op a))
   have hvm : v ≫ n = m := hv
@@ -210,7 +212,7 @@ abbrev rangeSubspace {T' : BigFppfOver B S hS} (i : T' ⟶ T)
 theorem closedSubspaceBaseIdeal_rangeSubspace {T' : BigFppfOver B S hS} (i : T' ⟶ T)
     (hi : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map i)) :
     closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS i hi) =
-      RingHom.ker (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map i).op).hom := by
+      RingHom.ker (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map i).op).hom := by
   rw [closedSubspaceBaseIdeal_eq_ker]
   have h : Subfunctor.range (yoneda.map ((rangeSubspace B S hS i hi).property.2.rep.snd
       (selfChart B S hS T).obj.hom)) = Subfunctor.range (yoneda.map i) :=
@@ -255,9 +257,9 @@ theorem unitModuleMul_val_app_mem (a : closedSubspaceBaseIdeal B S hS Z)
 to the defining ideal of `g⁻¹(Z)`. -/
 def preimageIdealSection (a : closedSubspaceBaseIdeal B S hS Z) :
     unitModule B S hS W.property ⟶ preimageIdeal B S hS g Z :=
-  (definingIdealSheaf B S hS W (preimageSubspace B S hS g Z)).factorThru
+  (SheafOfModules.Submodule.factorThru (definingIdealSheaf B S hS W (preimageSubspace B S hS g Z))
     (unitModuleMul B S hS W (globalFunctionsOfMap g a.val))
-    (fun U x => unitModuleMul_val_app_mem B S hS g Z a U.unop x)
+    (fun U x => unitModuleMul_val_app_mem B S hS g Z a U.unop x))
 
 /-- Composed with the inclusion of the ideal, `preimageIdealSection` is multiplication by the
 pullback of `a`. -/
@@ -373,7 +375,7 @@ theorem baseRingTensorPreimageIdealHom_ι :
 
 /-- For flat `g` and affine `T` the morphism `𝒪_W ⊗_R I ⟶ 𝓘` is a monomorphism. -/
 theorem mono_baseRingTensorPreimageIdealHom (hg : IsFlat B S hS g.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     Mono (baseRingTensorPreimageIdealHom B S hS g Z) := by
   have hm : Mono ((baseRingTensorModule B S hS W (baseRingHomOfMap g)).map
       (ModuleCat.ofHom (closedSubspaceBaseIdeal B S hS Z).subtype)) :=
@@ -425,7 +427,7 @@ theorem modelSectionsHomEquiv_unit_comp_baseRingTensorPreimageIdealHom_ι
 (`AlgebraicGeometry.Space.definingIdealAt_preimage_eq_map_chartDiagram`), which are the images of
 global sections of `𝒪_W ⊗_R I`, and the affine charts cover. -/
 theorem epi_baseRingTensorPreimageIdealHom
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     Epi (baseRingTensorPreimageIdealHom B S hS g Z) := by
   refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _ ⟨fun {U} s => ?_⟩
   refine GrothendieckTopology.superset_covering _ ?_
@@ -433,11 +435,11 @@ theorem epi_baseRingTensorPreimageIdealHom
   refine (Sieve.generate_le_iff _ _).2 ?_
   rintro _ _ ⟨O⟩
   set V := openChart B S hS W.obj U O.down.val
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := O.down.property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := O.down.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     (chartDiagramToBase B S hS g V).U.obj.left) := O.down.property
   set d := chartDiagramToBase B S hS g V
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj d.V.obj.left) := hT
   set s' := (preimageIdeal B S hS g Z).val.map (openChartInclusion B S hS W.obj U O.down.val).op s
   have hx : (preimageIdealι B S hS g Z).val.app (op V) s' ∈
       Ideal.map (chartDiagramPullback B S hS g d).hom (closedSubspaceBaseIdeal B S hS Z) := by
@@ -462,7 +464,7 @@ theorem epi_baseRingTensorPreimageIdealHom
 /-- **The defining ideal of `g⁻¹(Z) ⊆ W` is `𝒪_W ⊗_R I`** for a flat morphism `g : W ⟶ T` to an
 affine object `T` of the site, `R = Γ(T, 𝒪_T)` and `I ⊆ R` the ideal of `Z`. -/
 def definingIdealSheafPreimageIso (hg : IsFlat B S hS g.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     (baseRingTensorModule B S hS W (baseRingHomOfMap g)).obj
         (ModuleCat.of (baseRing B S hS T) (closedSubspaceBaseIdeal B S hS Z)) ≅
       preimageIdeal B S hS g Z :=
@@ -473,7 +475,7 @@ def definingIdealSheafPreimageIso (hg : IsFlat B S hS g.hom)
 
 /-- The forward morphism of `definingIdealSheafPreimageIso` is `baseRingTensorPreimageIdealHom`. -/
 theorem definingIdealSheafPreimageIso_hom (hg : IsFlat B S hS g.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     (definingIdealSheafPreimageIso B S hS g Z hg hT).hom =
       baseRingTensorPreimageIdealHom B S hS g Z :=
   rfl
@@ -492,7 +494,7 @@ theorem preimageSubspace_id (Z : ClosedSubspaces B S hS (schemeSpace T').obj) :
 
 /-- **The defining ideal of a closed subscheme `T ⊆ T'` of an affine `T'` is `𝒪_{T'} ⊗_{R'} I`**,
 `R' = Γ(T', 𝒪_{T'})`, `I = Ker(R' → Γ(T, 𝒪_T))`. -/
-def definingIdealSheafRangeIso (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+def definingIdealSheafRangeIso (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
     (baseRingTensorModule B S hS (schemeSpace T') (baseRingHomOfMap (𝟙 (schemeSpace T')))).obj
         (ModuleCat.of (baseRing B S hS T')
           (closedSubspaceBaseIdeal B S hS (rangeSubspace B S hS j hj))) ≅
@@ -509,7 +511,7 @@ of objects of the site with `T'` affine, `R' = Γ(T', 𝒪_{T'})` and `I = Ker(R
 `AlgebraicGeometry.Space.rangeSpaceIso`, is `𝒪_T ⊗_{R'} I`.  When `I² = 0` the `R'`-module `I` is
 a module over `Γ(T, 𝒪_T) = R'/I` and this is the conormal module `𝒪_T ⊗_{R₁} I` of the body of
 [Stacks Project, Tag 0D3X]. -/
-def conormalModuleRangeIso (hT' : IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
+def conormalModuleRangeIso (hT' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')) :
     (modulePullback B S hS (rangeSpaceIso B S hS j hj).hom).obj
         (conormalModule B S hS (schemeSpace T') (rangeSubspace B S hS j hj)) ≅
       (baseRingTensorModule B S hS (schemeSpace T) (baseRingHomOfMap (schemeSpaceMap j))).obj
@@ -530,3 +532,4 @@ end Conormal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

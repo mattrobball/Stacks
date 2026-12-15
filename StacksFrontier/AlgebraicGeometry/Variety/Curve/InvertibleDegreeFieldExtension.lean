@@ -58,13 +58,15 @@ pullback follows by `CategoryTheory.IsPullback.of_hasPullback`.
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **[Stacks, Tag 0B59] for an invertible module.** Let `k'/k` be an extension of fields, let `X`
 be a proper scheme of dimension at most one over `k` and let `ℒ` be an invertible `𝒪_X`-module.
@@ -75,19 +77,19 @@ Then the degree of `ℒ` over `k` equals the degree of its inverse image on the 
 invertible case, at invertibleCurveDegree
 -/
 theorem invertibleCurveDegree_baseChange_field (k k' : Type u) [Field k] [Field k'] [Algebra k k']
-    {X' X : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ Spec (.of k')) (f : X ⟶ Spec (.of k))
-    (h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k k')))) [IsProper f]
+    {X' X : AlgebraicGeometry.Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ AlgebraicGeometry.Spec (.of k')) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : IsPullback g' f' f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     @invertibleCurveDegree k' _ X' f'
-        (MorphismProperty.of_isPullback (P := @IsProper) h inferInstance)
+        (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) h inferInstance)
         ((topologicalKrullDim_baseChange k k' g' f' f h).trans_le hdim)
-        ((Scheme.Modules.pullback g').obj L)
+        ((AlgebraicGeometry.Scheme.Modules.pullback g').obj L)
         (Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry
           g'.toLRSHom.toShHom L hL) =
       invertibleCurveDegree k f hdim L := by
   have key : ∀ (M' : X'.Modules) (M : X.Modules) [M.IsQuasicoherent],
-      (M' ≅ (Scheme.Modules.pullback g').obj M) → ∀ n : ℕ, (-1 : ℤ) ^ n *
+      (M' ≅ (AlgebraicGeometry.Scheme.Modules.pullback g').obj M) → ∀ n : ℕ, (-1 : ℤ) ^ n *
       (Module.finrank k' (cohomologyOverField k' f' M' n) : ℤ) =
       (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k f M n) : ℤ) := fun M' M _ e n => by
     rw [finrank_cohomologyOverField_eq_of_iso k' f' e n,
@@ -100,23 +102,24 @@ theorem invertibleCurveDegree_baseChange_field (k k' : Type u) [Field k] [Field 
 /-- The degree of an invertible sheaf on a proper scheme of dimension at most one over a field is
 unchanged by extension of the ground field, stated for the chosen categorical base change. -/
 theorem invertibleCurveDegree_baseChange_field_pullback (k k' : Type u) [Field k] [Field k']
-    [Algebra k k'] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    [Algebra k k'] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
     [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
-    @invertibleCurveDegree k' _ (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-        (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-        (MorphismProperty.of_isPullback (P := @IsProper) (IsPullback.of_hasPullback _ _)
+    @invertibleCurveDegree k' _ (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))
+        (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))
+        (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) (IsPullback.of_hasPullback _ _)
           inferInstance)
         ((topologicalKrullDim_baseChange k k' _ _ f
           (IsPullback.of_hasPullback _ _)).trans_le hdim)
-        ((Scheme.Modules.pullback
-          (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k k'))))).obj L)
+        ((AlgebraicGeometry.Scheme.Modules.pullback
+          (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k'))))).obj L)
         (Stacks.RingedSpace.modulePullback_isInvertible_algebraicGeometry
           (pullback.fst f
-            (Spec.map (CommRingCat.ofHom (algebraMap k k')))).toLRSHom.toShHom L hL) =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')))).toLRSHom.toShHom L hL) =
       invertibleCurveDegree k f hdim L :=
   invertibleCurveDegree_baseChange_field k k' _ _ f (IsPullback.of_hasPullback _ _) hdim L
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -42,14 +42,16 @@ last vertices of an fppf hypercovering are fppf coverings (Stacks 0DER).
 * [Stacks Project, Tag 03G1](https://stacks.math.columbia.edu/tag/03G1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -58,7 +60,7 @@ open Stacks.Cohomology.DerivedPullbackOfToposHom Stacks.CategoryTheory.Hypercove
 attribute [local instance] AlgebraicGeometry.Space.instModulesHasDerivedCategory
   HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Quasi-coherent cohomology on the small étale sites -/
 
@@ -82,10 +84,10 @@ theorem isSpacesEtaleQuasicoherentComplex_smallEtaleSpacesEtaleDerivedFunctor_ob
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u + 1, u + 1, u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedTopos B S hS X).O))
     (fun M => ⟨fun hM => by
-        have : M.IsQuasicoherentOnSite := hM
+        have : (SheafOfModules.IsQuasicoherentOnSite M) := hM
         exact isQuasicoherentOnSite_toSpacesEtaleModules B S hS X M,
       fun hM => by
-        have : ((toSpacesEtaleModules B S hS X).obj M).IsQuasicoherentOnSite := hM
+        have : (SheafOfModules.IsQuasicoherentOnSite ((toSpacesEtaleModules B S hS X).obj M)) := hM
         exact isQuasicoherentOnSite_of_toSpacesEtaleModules B S hS X M⟩) K
 
 /-- Quasi-coherent cohomology is stable under shifts on the small étale sites. -/
@@ -129,7 +131,7 @@ variable {B S hS} in
 /-- The last vertex `U_n ⟶ U_0` of an fppf hypercovering is an fppf covering (Stacks 0DER). -/
 theorem fppfCoveringMorphisms_map_const_last
     {U : SimplicialObject.Augmented (AlgebraicSpaces B S hS)}
-    (hU : (fppfCoveringMorphisms B S hS).IsHypercovering U) (n : ℕ) :
+    (hU : (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS) U)) (n : ℕ) :
     fppfCoveringMorphisms B S hS (U.left.map (SimplexCategory.const (SimplexCategory.mk 0)
       (SimplexCategory.mk n) (Fin.last n)).op) := by
   induction n with
@@ -138,7 +140,7 @@ theorem fppfCoveringMorphisms_map_const_last
     exact MorphismProperty.id_mem _ _
   | succ k ih =>
     rw [SimplicialSpacesEtaleSite.const_last_succ_eq_comp_δ_zero, op_comp, U.left.map_comp]
-    exact MorphismProperty.comp_mem _ _ _ (MorphismProperty.IsHypercovering.face_mem _ hU k 0) ih
+    exact MorphismProperty.comp_mem _ _ _ (CategoryTheory.MorphismProperty.IsHypercovering.face_mem _ hU k 0) ih
 
 /-! ### The transfer and the comparison -/
 
@@ -150,11 +152,11 @@ theorem smallEtaleHypercoverDescentOfSpacesEtale :
   rintro ⟨Φ, ε, h1, h2, h3, h4, h5⟩ h'
   let : ∀ a, Category.{u + 2} (spacesEtaleDerivedModules B S hS a) := fun _ => inferInstance
   let : ∀ a, HasShift (spacesEtaleDerivedModules B S hS a) ℤ := fun _ => inferInstance
-  exact hypercoverDerivedDescent_of_comparison (D := derivedModules B S hS)
+  exact CategoryTheory.hypercoverDerivedDescent_of_comparison (D := derivedModules B S hS)
     (D' := spacesEtaleDerivedModules B S hS) (smallEtaleDerivedPullbackData B S hS).pull
     (smallEtaleDerivedPullbackData B S hS).compIso (fun f => spacesEtaleDerivedPull B S hS f)
     (fun f g => spacesEtaleDerivedPullComp B S hS f g) (fppfCoveringMorphisms B S hS) Φ ε
-    (fun U => (fppfCoveringMorphisms B S hS).IsHypercovering U)
+    (fun U => (CategoryTheory.MorphismProperty.IsHypercovering (fppfCoveringMorphisms B S hS) U))
     (fun U => IsHypercoveringAugmentation
       (bigFppfSpaceSiteOfSchemeSite B S hS).pretopologyBigFppfPretopology U.left U.hom)
     (IsSmallEtaleQuasicoherentComplex B S hS) (IsSpacesEtaleQuasicoherentComplex B S hS) h'
@@ -162,7 +164,7 @@ theorem smallEtaleHypercoverDescentOfSpacesEtale :
     (fun f hf K hK => isSmallEtaleQuasicoherentComplex_pull_of_isFlat B S hS f (hf.flat ()) K hK)
     (isSmallEtaleQuasicoherentComplex_shift B S hS)
     (fun U hU => isHypercoveringAugmentation_bigFppf_of_isHypercovering B S hS U hU)
-    (fun _ hU => hU.map_zero) (fun _ hU n i => MorphismProperty.IsHypercovering.face_mem _ hU n i)
+    (fun _ hU => hU.map_zero) (fun _ hU n i => CategoryTheory.MorphismProperty.IsHypercovering.face_mem _ hU n i)
     (fun _ hU n => fppfCoveringMorphisms_map_const_last hU n)
 
 /-- The functors `Φ_X = AlgebraicGeometry.Space.smallEtaleSpacesEtaleDerivedFunctor` with the
@@ -191,3 +193,5 @@ theorem smallEtaleHypercoverDescent_of_spacesEtaleHypercoverDescent
   smallEtaleHypercoverDescentOfSpacesEtale B S hS (smallEtaleSpacesEtaleDescentComparison B S hS) h
 
 end AlgebraicGeometry.Space
+end
+end Stacks

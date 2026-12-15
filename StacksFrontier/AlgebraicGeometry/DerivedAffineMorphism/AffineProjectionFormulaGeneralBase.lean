@@ -75,9 +75,10 @@ live in `SheafOfModules.{u} (structureSheafRing U.toScheme.toRingedSpace)`.
 * [Stacks Project, Tag 08I9](https://stacks.math.columbia.edu/tag/08I9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.DerivedProjectionFormula (pullbackPushforwardTensorMap'
@@ -172,3 +173,4 @@ theorem isIso_pullbackPushforwardTensorMap_unconditional {X S : Scheme.{u}} (f :
 end AlgebraicGeometry.AffineProjectionFormula
 
 end
+end Stacks

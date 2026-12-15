@@ -41,15 +41,17 @@ divisor lies exactly over `Q ∖ U₀`.
 * `AlgebraicGeometry.Space.isFlat_modificationSection_of_flat_strictTransformToBlowUp`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -105,8 +107,8 @@ def blowUpChartObj {V Q : BigFppfOver B S hS} (g : V ⟶ Q)
     (K : ((BigFppfOver.toScheme B S hS).obj Q).IdealSheafData) : BigFppfOver B S hS :=
   BigFppfOver.mk B S hS
     (Scheme.size_pullback_lt _ _ V.left.property (blowUpObj Q K).left.property)
-    (pullback.snd ((BigFppfOver.toScheme B S hS).map g) (_root_.AlgebraicGeometry.blowUpToBase K) ≫
-      _root_.AlgebraicGeometry.blowUpToBase K ≫ B.inclusion.map Q.hom)
+    (pullback.snd ((BigFppfOver.toScheme B S hS).map g) (AlgebraicGeometry.blowUpToBase K) ≫
+      AlgebraicGeometry.blowUpToBase K ≫ B.inclusion.map Q.hom)
 
 /-- The first projection `V ×_Q Bl_K Q ⟶ V`. -/
 def blowUpChartFst {V Q : BigFppfOver B S hS} (g : V ⟶ Q)
@@ -114,12 +116,12 @@ def blowUpChartFst {V Q : BigFppfOver B S hS} (g : V ⟶ Q)
   Over.homMk (ObjectProperty.homMk (pullback.fst _ _)) (by
     apply ObjectProperty.hom_ext
     change pullback.fst ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K) ≫ B.inclusion.map V.hom =
-      pullback.snd ((BigFppfOver.toScheme B S hS).map g) (_root_.AlgebraicGeometry.blowUpToBase K) ≫
-        _root_.AlgebraicGeometry.blowUpToBase K ≫ B.inclusion.map Q.hom
+        (AlgebraicGeometry.blowUpToBase K) ≫ B.inclusion.map V.hom =
+      pullback.snd ((BigFppfOver.toScheme B S hS).map g) (AlgebraicGeometry.blowUpToBase K) ≫
+        AlgebraicGeometry.blowUpToBase K ≫ B.inclusion.map Q.hom
     rw [← Category.assoc, ← pullback.condition, Category.assoc]
     exact congrArg (fun k => pullback.fst ((BigFppfOver.toScheme B S hS).map g)
-      (_root_.AlgebraicGeometry.blowUpToBase K) ≫ B.inclusion.map k) (Over.w g).symm)
+      (AlgebraicGeometry.blowUpToBase K) ≫ B.inclusion.map k) (Over.w g).symm)
 
 /-- The second projection `V ×_Q Bl_K Q ⟶ Bl_K Q`. -/
 def blowUpChartSnd {V Q : BigFppfOver B S hS} (g : V ⟶ Q)
@@ -137,7 +139,7 @@ theorem isPullback_blowUpChart {V Q : BigFppfOver B S hS} (g : V ⟶ Q)
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   exact IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS)
     (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map g)
-      (_root_.AlgebraicGeometry.blowUpToBase K))
+      (AlgebraicGeometry.blowUpToBase K))
 
 /-- The open of the chart over the inverse image of `U₀` is the open part of the strict
 transform: the exceptional divisor lies exactly over `Q ∖ U₀`. -/
@@ -147,19 +149,19 @@ theorem preimage_eq_exceptionalComplement {V Q : BigFppfOver B S hS} (g : V ⟶ 
     (hK : K.supportSet = (U₀ : Set _)ᶜ) :
     (BigFppfOver.toScheme B S hS).map (blowUpChartSnd g K ≫ blowUpObjHom Q K) ⁻¹ᵁ U₀ =
       Stacks.StrictTransform.exceptionalComplement ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K)
-        (_root_.AlgebraicGeometry.exceptionalIdeal K) := by
+        (AlgebraicGeometry.blowUpToBase K)
+        (exceptionalIdeal K) := by
   ext x
   have hmap : (BigFppfOver.toScheme B S hS).map (blowUpChartSnd g K ≫ blowUpObjHom Q K) =
       pullback.snd ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K) ≫ _root_.AlgebraicGeometry.blowUpToBase K :=
+        (AlgebraicGeometry.blowUpToBase K) ≫ AlgebraicGeometry.blowUpToBase K :=
     Functor.map_comp _ _ _
   have hsupp : ∀ y, y ∈ K.supportSet ↔ y ∉ (U₀ : Set _) := fun y => by
     rw [hK]
     rfl
   simp only [Stacks.StrictTransform.exceptionalComplement, SetLike.mem_coe,
     hmap]
-  rw [Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   constructor
   · intro hx hmem
     exact (hsupp _).1 hmem hx
@@ -178,7 +180,7 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
     (hus : IsSurjective B S hS u) (g : V ⟶ Q) (hg : u ≫ f = yoneda.map g)
     (K : ((BigFppfOver.toScheme B S hS).obj Q).IdealSheafData)
     (hK : K.supportSet = (U₀ : Set _)ᶜ)
-    (hflat : Flat (strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g) K))
+    (hflat : AlgebraicGeometry.Flat (strictTransformToBlowUp ((BigFppfOver.toScheme B S hS).map g) K))
     (hqc : IsQuasiCompact B S hS ((openSubspaceOfPoints B S hS (yoneda.obj Q)
       (pointsToScheme B S hS Q ⁻¹' (U₀ : Set _))).preimage (yoneda.map (blowUpObjHom Q K))).ι) :
     IsFlat B S hS ((schemeTheoreticImageSubfunctor B S hS (modificationSection f
@@ -191,7 +193,7 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
   have hQ := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Q
   have hP := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS (blowUpObj Q K)
   have hVP := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS (blowUpChartObj g K)
-  have hY : IsAlgebraicSpace B S hS (pullback f b) := isAlgebraicSpace_pullback B S hS f b hX hP hQ
+  have hY : IsAlgebraicSpace B S hS (Limits.pullback f b) := isAlgebraicSpace_pullback B S hS f b hX hP hQ
   have hU : IsOpenSubspace B S hS U :=
     isOpenSubspace_openSubspaceOfPoints_preimage_pointsToScheme Q U₀
   have hsq := isPullback_blowUpChart g K
@@ -199,7 +201,7 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
       (yoneda.map g) b := hsq.map yoneda
   have hw : (yoneda.map (blowUpChartFst g K) ≫ u) ≫ f = yoneda.map (blowUpChartSnd g K) ≫ b := by
     rw [Category.assoc, hg, hsqY.w]
-  set c : yoneda.obj (blowUpChartObj g K) ⟶ pullback f b :=
+  set c : yoneda.obj (blowUpChartObj g K) ⟶ Limits.pullback f b :=
     pullback.lift (yoneda.map (blowUpChartFst g K) ≫ u) (yoneda.map (blowUpChartSnd g K)) hw
     with hcdef
   have hcsnd : c ≫ pullback.snd f b = yoneda.map (blowUpChartSnd g K) := pullback.lift_snd _ _ _
@@ -213,7 +215,7 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
   have hO : IsOpenSubspace B S hS ((U.preimage b).preimage (pullback.snd f b)) :=
     isOpenSubspace_preimage B S hS (pullback.snd f b) _ hP hY hU'
   have hOqc : IsQuasiCompact B S hS ((U.preimage b).preimage (pullback.snd f b)).ι :=
-    isQuasiCompact_of_isPullback B S hS (Subfunctor.isPullback_preimage _ _) hqc
+    isQuasiCompact_of_isPullback B S hS (CategoryTheory.Subfunctor.isPullback_preimage _ _) hqc
   have himg : schemeTheoreticImageSubfunctor B S hS (modificationSection f U b) =
       schemeTheoreticClosure B S hS ((U.preimage b).preimage (pullback.snd f b)) :=
     schemeTheoreticImageSubfunctor_congr_range' B S hS _ _ hY
@@ -227,8 +229,8 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
   have hpre : (schemeTheoreticImageSubfunctor B S hS (modificationSection f U b)).preimage c =
       (closedSubspaceOfIdeal (blowUpChartObj g K)
         (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-          (_root_.AlgebraicGeometry.blowUpToBase K)
-          (_root_.AlgebraicGeometry.exceptionalIdeal K))).val := by
+          (AlgebraicGeometry.blowUpToBase K)
+          (exceptionalIdeal K))).val := by
     rw [himg, ← schemeTheoreticClosure_preimage_of_isEtale B S hS hY _ hO hOqc hVP c hcE, hOc,
       schemeTheoreticClosure, schemeTheoreticImageSubfunctor_congr_range' B S hS _ _ hVP
         (Subfunctor.range_ι _), schemeTheoreticImageSubfunctor_yoneda_openSubHom,
@@ -241,7 +243,7 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
   have hZcl : IsClosedSubspace B S hS (X'.preimage c) :=
     isClosedSubspace_preimage B S hS c X' hY hVP hX'cl
   have hsq' : IsPullback (X'.fromPreimage c) (X'.preimage c).ι X'.ι c :=
-    Subfunctor.isPullback_preimage c X'
+    CategoryTheory.Subfunctor.isPullback_preimage c X'
   have hc'E : IsEtale B S hS (X'.fromPreimage c) :=
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS hsq' hZcl.1 hX'cl.1 hVP hY hcE
   have hc'S : IsSurjective B S hS (X'.fromPreimage c) :=
@@ -255,23 +257,23 @@ theorem isFlat_modificationSection_of_flat_strictTransformToBlowUp {Q : BigFppfO
   have key : ∀ Z : Subfunctor (yoneda.obj (blowUpChartObj g K)),
       Z = (closedSubspaceOfIdeal (blowUpChartObj g K)
         (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-          (_root_.AlgebraicGeometry.blowUpToBase K)
-          (_root_.AlgebraicGeometry.exceptionalIdeal K))).val →
+          (AlgebraicGeometry.blowUpToBase K)
+          (exceptionalIdeal K))).val →
       IsFlat B S hS (Z.ι ≫ yoneda.map (blowUpChartSnd g K)) := by
     rintro Z rfl
     set j := closedSubschemeOverι B S hS (blowUpChartObj g K)
       (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K)
-        (_root_.AlgebraicGeometry.exceptionalIdeal K)) with hjdef
+        (AlgebraicGeometry.blowUpToBase K)
+        (exceptionalIdeal K)) with hjdef
     have : Mono j := (BigFppfOver.toScheme B S hS).mono_of_mono_map
       (inferInstanceAs (Mono (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K)
-        (_root_.AlgebraicGeometry.exceptionalIdeal K)).subschemeι))
+        (AlgebraicGeometry.blowUpToBase K)
+        (exceptionalIdeal K)).subschemeι))
     have hmono : Mono (yoneda.map j) := Functor.map_mono yoneda j
     have hiso : IsIso (Subfunctor.toRange (yoneda.map j)) := inferInstance
     have hι : (Subfunctor.range (yoneda.map j)).ι = inv (Subfunctor.toRange (yoneda.map j)) ≫
         yoneda.map j := (IsIso.eq_inv_comp _).2 (Subfunctor.toRange_ι _).symm
-    have hflat' : Flat ((BigFppfOver.toScheme B S hS).map (j ≫ blowUpChartSnd g K)) := by
+    have hflat' : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (j ≫ blowUpChartSnd g K)) := by
       rw [Functor.map_comp]
       exact hflat
     change IsFlat B S hS ((Subfunctor.range (yoneda.map j)).ι ≫ yoneda.map (blowUpChartSnd g K))
@@ -287,3 +289,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -6,6 +6,7 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
 @[expose] public section
 
+namespace Stacks
 open Finset
 
 @[to_additive (attr := stacks 09HX)]
@@ -19,3 +20,4 @@ theorem isCyclic_of_card_pow_eq_one_le_of_dvd
     ≤ #{x : G | x ^ d.gcd n = 1} := card_le_card fun x ↦ by simp [hpow]
   _ ≤ d.gcd n := by simpa [← Set.ncard_coe_finset] using hcard (d.gcd n) (d.gcd_dvd_right n)
   _ ≤ d := d.gcd_le_left n hd
+end Stacks

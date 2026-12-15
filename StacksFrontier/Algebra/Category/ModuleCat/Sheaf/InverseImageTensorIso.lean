@@ -84,7 +84,7 @@ comparison of Stacks 03CU is in
 @[expose] public noncomputable section
 
 open CategoryTheory Limits AlgebraicGeometry MonoidalCategory CategoryTheory.Sheaf
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
   Stacks.PresheafOfModules.ChangeOfRings
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
@@ -94,7 +94,7 @@ universe w w' v u v' u'
 
 section InverseImageChain
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}} {Y : AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -172,9 +172,9 @@ property of the tensor product sheaf over `O_D`. -/
 def inverseImageTensorStep2 :
     (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Y.O))).obj (F, G) ⟶
         (directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M) ≃
-      { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-          moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+      { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+          CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
             ((directImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M) //
         IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q } :=
@@ -186,20 +186,20 @@ def inverseImageTensorStep2 :
 /-- **Step 3 of the chain**: `Bilin_{O_D}(F × G, f_*M) = Bilin_{f⁻¹O_D}(f⁻¹F × f⁻¹G, M)`, the
 step the source of Stacks 03EL calls the interesting one. -/
 def inverseImageTensorStep3 :
-    { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M) //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q } ≃
-      { q : moduleSheaf (inverseImageRingSheaf f.toToposHom
+      { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
             ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F) ⨯
-          moduleSheaf (inverseImageRingSheaf f.toToposHom
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
             ((inverseImageModules f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G) ⟶
-          moduleSheaf (inverseImageRingSheaf f.toToposHom
+          CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) M //
         IsBilinearPairing (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q } :=
@@ -209,13 +209,13 @@ def inverseImageTensorStep3 :
 `Bilin_{f⁻¹O_D}(f⁻¹F × f⁻¹G, M) = Hom_{f⁻¹O_D}(f⁻¹F ⊗_{f⁻¹O_D} f⁻¹G, M)`, the universal property
 of the tensor product sheaf over `f⁻¹O_D`. -/
 def inverseImageTensorStep4 :
-    { q : moduleSheaf (inverseImageRingSheaf f.toToposHom
+    { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G) ⟶
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) M //
       IsBilinearPairing (inverseImageRingSheaf f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q } ≃
@@ -265,7 +265,7 @@ lemma inverseImageTensorStep2_naturality
     inverseImageTensorStep2 f F G M'
         (t ≫ (directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map k) =
       ⟨(inverseImageTensorStep2 f F G M t).val ≫
-          (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
             ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map k),
         (inverseImageTensorStep2 f F G M t).property.comp
           ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map k)⟩ :=
@@ -277,18 +277,18 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
   [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}] in
 /-- Step 3 is natural in the sheaf of values. -/
 lemma inverseImageTensorStep3_naturality
-    (p : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (p : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M) //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) (k : M ⟶ M') :
     inverseImageTensorStep3 f F G M'
-        ⟨p.val ≫ (moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
+        ⟨p.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map
             ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map k),
           p.property.comp ((directImageModules f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map k)⟩ =
       ⟨(inverseImageTensorStep3 f F G M p).val ≫
-          (moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
+          (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f.toToposHom
               (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map k,
         (inverseImageTensorStep3 f F G M p).property.comp k⟩ :=
   inverseImageBilinearEquiv_symm_naturality f.toToposHom
@@ -297,19 +297,19 @@ lemma inverseImageTensorStep3_naturality
 omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w'}] in
 /-- Step 4 is natural in the sheaf of values. -/
 lemma inverseImageTensorStep4_naturality
-    (q : { q : moduleSheaf (inverseImageRingSheaf f.toToposHom
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F) ⨯
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G) ⟶
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) M //
       IsBilinearPairing (inverseImageRingSheaf f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q })
     (k : M ⟶ M') :
     inverseImageTensorStep4 f F G M'
-        ⟨q.val ≫ (moduleSheafFunctor
+        ⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor
             (inverseImageRingSheaf f.toToposHom
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map k, q.property.comp k⟩ =
       inverseImageTensorStep4 f F G M q ≫ k :=
@@ -355,8 +355,8 @@ lemma inverseImageTensorStep2_precomp (u : F ⟶ F') (v : G ⟶ G')
       (directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M) :
     inverseImageTensorStep2 f F G M
         (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor Y.O))).map (u, v) ≫ t) =
-      ⟨prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map u)
-            ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map v) ≫
+      ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map u)
+            ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map v) ≫
           (inverseImageTensorStep2 f F' G' M t).val,
         (inverseImageTensorStep2 f F' G' M t).property.precomp u v⟩ :=
   by
@@ -370,20 +370,20 @@ omit [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCom
 lemma inverseImageTensorStep3_precomp (u : F ⟶ F') (v : G ⟶ G')
     (M : SheafOfModules.{w} (inverseImageRingSheaf f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (p : { q : moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F' ⨯
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G' ⟶
-        moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
+    (p : { q : CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F' ⨯
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G' ⟶
+        CategoryTheory.Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
           ((directImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj M) //
       IsBilinearPairing (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) q }) :
     inverseImageTensorStep3 f F G M
-        ⟨prod.map ((moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map u)
-            ((moduleSheafFunctor
+        ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map u)
+            ((CategoryTheory.Sheaf.moduleSheafFunctor
                 (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map v) ≫ p.val,
                     p.property.precomp u v⟩ =
-      ⟨prod.map ((moduleSheafFunctor
+      ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
             ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map u))
-            ((moduleSheafFunctor
+            ((CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
               ((inverseImageModules f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map v)) ≫
@@ -397,21 +397,21 @@ omit [HasWeakSheafify Y.J AddCommGrpCat.{w'}] [Y.J.WEqualsLocallyBijective AddCo
 lemma inverseImageTensorStep4_precomp (u : F ⟶ F') (v : G ⟶ G')
     (M : SheafOfModules.{w} (inverseImageRingSheaf f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)))
-    (q : { q : moduleSheaf (inverseImageRingSheaf f.toToposHom
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj F') ⨯
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G') ⟶
-        moduleSheaf (inverseImageRingSheaf f.toToposHom
+        CategoryTheory.Sheaf.moduleSheaf (inverseImageRingSheaf f.toToposHom
             (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) M //
       IsBilinearPairing (inverseImageRingSheaf f.toToposHom
           (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) q }) :
     inverseImageTensorStep4 f F G M
-        ⟨prod.map ((moduleSheafFunctor
+        ⟨prod.map ((CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
             ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map u))
-            ((moduleSheafFunctor
+            ((CategoryTheory.Sheaf.moduleSheafFunctor
               (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))).map
               ((inverseImageModules f.toToposHom
                   (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map v)) ≫ q.val,
@@ -499,7 +499,7 @@ def inverseImageTensorIso :
       Functor.prod (inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
           (inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ⋙
         inverseImageTensorBifunctor f :=
-  Functor.natIsoOfHomEquiv (fun FG M ↦ (inverseImageTensorHomEquiv f FG.1 FG.2 M).symm)
+  CategoryTheory.Functor.natIsoOfHomEquiv (fun FG M ↦ (inverseImageTensorHomEquiv f FG.1 FG.2 M).symm)
     (fun FG _ _ k g ↦ inverseImageTensorHomEquiv_symm_naturality f FG.1 FG.2 g k)
     (fun uv M g ↦ by
       obtain ⟨u, v⟩ := uv

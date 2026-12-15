@@ -74,7 +74,7 @@ namespace Stacks.Curves
 scheme. -/
 theorem isClosed_singleton_attachingPoint_subscheme
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
     IsClosed ({hC.attachingPoint} : Set C.subscheme) := by
   have hpre := hC.attachingPoint_isClosed.preimage C.subschemeι.continuous
   have heq : C.subschemeι ⁻¹' ({C.subschemeι hC.attachingPoint} : Set X) =
@@ -91,11 +91,11 @@ private alias attachingPoint_isClosed_in_tail := isClosed_singleton_attachingPoi
 attaching point is a retraction of the residue-field point. -/
 private theorem fromSpec_comp_canonicalMap
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
     C.subscheme.fromSpecResidueField hC.attachingPoint ≫
-      canonicalMapToAttachingPoint hC =
+      AlgebraicGeometry.canonicalMapToAttachingPoint hC =
         𝟙 (Spec (C.subscheme.residueField hC.attachingPoint)) := by
-  simp only [canonicalMapToAttachingPoint, Scheme.fromSpecResidueField,
+  simp only [AlgebraicGeometry.canonicalMapToAttachingPoint, Scheme.fromSpecResidueField,
     Category.assoc, Scheme.fromSpecStalk_toSpecΓ_assoc,
     ← AlgebraicGeometry.Spec.map_comp]
   rw [← AlgebraicGeometry.Spec.map_id, AlgebraicGeometry.Spec.map_inj]
@@ -105,12 +105,12 @@ private theorem fromSpec_comp_canonicalMap
 scheme, is a closed immersion cutting out the reduced attaching point. -/
 theorem ker_fromSpecResidueField_attachingPoint_comp_subschemeι
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
     (C.subscheme.fromSpecResidueField hC.attachingPoint ≫ C.subschemeι).ker =
       Scheme.IdealSheafData.vanishingIdeal
         ⟨{C.subschemeι hC.attachingPoint}, hC.attachingPoint_isClosed⟩ := by
   rw [Scheme.Hom.ker_comp,
-    fromSpecResidueField_ker_eq_vanishingIdeal hC.attachingPoint
+    AlgebraicGeometry.fromSpecResidueField_ker_eq_vanishingIdeal hC.attachingPoint
       (attachingPoint_isClosed_in_tail hC),
     Scheme.IdealSheafData.map_vanishingIdeal]
   congr 1
@@ -126,13 +126,13 @@ private alias attachingPoint_map_ker_eq := ker_fromSpecResidueField_attachingPoi
 /-- If two closed subschemes cut out by ideal sheaves with trivial intersection are given, a
 morphism out of the ambient scheme is the same as a pair of morphisms out of the two subschemes
 agreeing on the subscheme cut out by the sum of the ideals. -/
-theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_hom_of_inf_eq_bot
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_hom_of_inf_eq_bot
     {X Y : Scheme.{u}} {I J : X.IdealSheafData} (h : I ⊓ J = ⊥)
     (f : I.subscheme ⟶ Y) (g : J.subscheme ⟶ Y)
     (w : Scheme.IdealSheafData.inclusion (le_sup_left : I ≤ I ⊔ J) ≫ f =
       Scheme.IdealSheafData.inclusion (le_sup_right : J ≤ I ⊔ J) ≫ g) :
     ∃! c : X ⟶ Y, I.subschemeι ≫ c = f ∧ J.subschemeι ≫ c = g := by
-  have hpush := Scheme.IdealSheafData.isPushout_subscheme_inf I J
+  have hpush := AlgebraicGeometry.Scheme.IdealSheafData.isPushout_subscheme_inf I J
   have : IsIso (I ⊓ J).subschemeι := h ▸ inferInstance
   refine ⟨inv (I ⊓ J).subschemeι ≫ hpush.desc f g w, ⟨?_, ?_⟩, fun c' ⟨hf, hg⟩ => ?_⟩
   · rw [← Scheme.IdealSheafData.inclusion_subschemeι (inf_le_left : I ⊓ J ≤ I), Category.assoc,
@@ -149,16 +149,16 @@ closure of the complement, compatibly with the canonical morphism from the tail 
 attaching point. -/
 theorem exists_fromSpecResidueField_attachingPoint_lift_complementaryCurve
     {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
-    {C : X.IdealSheafData} (hC : IsRationalTail k X C) :
-    ∃ p : Spec (C.subscheme.residueField hC.attachingPoint) ⟶ complementaryCurve C,
-      p ≫ complementaryCurveι C =
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    ∃ p : Spec (C.subscheme.residueField hC.attachingPoint) ⟶ AlgebraicGeometry.complementaryCurve C,
+      p ≫ AlgebraicGeometry.complementaryCurveι C =
           C.subscheme.fromSpecResidueField hC.attachingPoint ≫ C.subschemeι ∧
-        Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ C ⊔ complementaryCurveIdeal C) ≫
-            canonicalMapToAttachingPoint hC ≫ p =
+        Scheme.IdealSheafData.inclusion (le_sup_left : C ≤ C ⊔ AlgebraicGeometry.complementaryCurveIdeal C) ≫
+            AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ p =
           Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤ C ⊔ complementaryCurveIdeal C) := by
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤ C ⊔ AlgebraicGeometry.complementaryCurveIdeal C) := by
   let x := hC.attachingPoint
-  let J : X.IdealSheafData := complementaryCurveIdeal C
+  let J : X.IdealSheafData := AlgebraicGeometry.complementaryCurveIdeal C
   let A : X.IdealSheafData := C ⊔ J
   let g : Spec (C.subscheme.residueField x) ⟶ X :=
     C.subscheme.fromSpecResidueField x ≫ C.subschemeι
@@ -177,7 +177,7 @@ theorem exists_fromSpecResidueField_attachingPoint_lift_complementaryCurve
     rw [Category.assoc, Scheme.IdealSheafData.inclusion_subschemeι, hq_fac]
   have : IsIso q := IsClosedImmersion.isIso_lift A.subschemeι g hker
   have hpoint : Scheme.IdealSheafData.inclusion le_sup_left ≫
-      canonicalMapToAttachingPoint hC ≫ q = 𝟙 A.subscheme := by
+      AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ q = 𝟙 A.subscheme := by
     apply (cancel_epi q).1
     rw [← Category.assoc, hqC, ← Category.assoc, fromSpec_comp_canonicalMap, Category.id_comp,
       Category.comp_id]
@@ -200,14 +200,14 @@ theorem existsUnique_contractionOfRationalTail
       (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (C : X.IdealSheafData)
-    (hC : IsRationalTail k X C) :
-    ∃! c : X ⟶ complementaryCurve C, IsContractionOfRationalTail hC c := by
+    (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    ∃! c : X ⟶ AlgebraicGeometry.complementaryCurve C, AlgebraicGeometry.IsContractionOfRationalTail hC c := by
   obtain ⟨p, hp_fac, hglue⟩ := exists_fromSpecResidueField_attachingPoint_lift_complementaryCurve hC
-  obtain ⟨c, ⟨hc_tail, hc_comp⟩, hc⟩ := Scheme.IdealSheafData.existsUnique_hom_of_inf_eq_bot
+  obtain ⟨c, ⟨hc_tail, hc_comp⟩, hc⟩ := AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_hom_of_inf_eq_bot
     (tail_inf_complementaryCurveIdeal_eq_bot k X hdim hnodal C hC)
-    (canonicalMapToAttachingPoint hC ≫ p) (𝟙 _) (hglue.trans (Category.comp_id _).symm)
+    (AlgebraicGeometry.canonicalMapToAttachingPoint hC ≫ p) (𝟙 _) (hglue.trans (Category.comp_id _).symm)
   refine ⟨c, ⟨hc_comp, p, hp_fac, hc_tail⟩, fun c' ⟨hc'comp, p', hp'fac, hp'tail⟩ => hc c' ?_⟩
-  obtain rfl : p' = p := (cancel_mono (complementaryCurveι C)).1 (hp'fac.trans hp_fac.symm)
+  obtain rfl : p' = p := (cancel_mono (AlgebraicGeometry.complementaryCurveι C)).1 (hp'fac.trans hp_fac.symm)
   exact ⟨hp'tail, hc'comp⟩
 
 /-- The canonical contraction of a rational tail onto the scheme-theoretic closure of its
@@ -221,7 +221,7 @@ def canonicalContraction
       (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (C : X.IdealSheafData)
-    (hC : IsRationalTail k X C) : X ⟶ complementaryCurve C :=
+    (hC : AlgebraicGeometry.IsRationalTail k X C) : X ⟶ AlgebraicGeometry.complementaryCurve C :=
   Classical.choose
     (existsUnique_contractionOfRationalTail k X hdim hnodal C hC).exists
 
@@ -235,8 +235,8 @@ theorem isContractionOfRationalTail_canonicalContraction
       (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (C : X.IdealSheafData)
-    (hC : IsRationalTail k X C) :
-    IsContractionOfRationalTail hC (canonicalContraction k X hdim hnodal C hC) :=
+    (hC : AlgebraicGeometry.IsRationalTail k X C) :
+    AlgebraicGeometry.IsContractionOfRationalTail hC (canonicalContraction k X hdim hnodal C hC) :=
   Classical.choose_spec
     (existsUnique_contractionOfRationalTail k X hdim hnodal C hC).exists
 
@@ -251,7 +251,7 @@ theorem isIso_structureSheaf_to_pushforward_canonicalContraction
       (X ↘ Spec (.of k)).appTop)]
     (hnodal : HasAtWorstNodalSingularities k X)
     (C : X.IdealSheafData)
-    (hC : IsRationalTail k X C) :
+    (hC : AlgebraicGeometry.IsRationalTail k X C) :
     IsIso (canonicalContraction k X hdim hnodal C hC).toRingCatSheafHom :=
   isIso_structureSheaf_to_pushforward k X hdim hnodal C hC
     (isContractionOfRationalTail_canonicalContraction k X hdim hnodal C hC)

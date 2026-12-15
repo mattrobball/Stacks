@@ -31,13 +31,15 @@ abstract morphism `g` has to be dealt with: no geometric point of `Y` correspond
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
   (g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
   (x : GeometricPoint B S hS X.obj)
@@ -69,3 +71,4 @@ instance strictlyHenselianLocalRing_structureStalk :
     (structureSheaf_locallyEitherUnit X) (structureSheaf_exists_root X)
 
 end AlgebraicGeometry.Space
+end Stacks

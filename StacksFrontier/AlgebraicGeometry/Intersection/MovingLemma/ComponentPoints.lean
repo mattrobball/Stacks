@@ -67,11 +67,13 @@ the source uses, that each maximal closed irreducible subset contains at least o
 * [Stacks Project, Tag 0B0E](https://stacks.math.columbia.edu/tag/0B0E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open Set TopologicalSpace
+open _root_.Set _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -217,3 +219,4 @@ public theorem exists_finite_isClosed_forall_maximal_exists_mem [JacobsonSpace X
 end AlgebraicGeometry
 
 end
+end Stacks

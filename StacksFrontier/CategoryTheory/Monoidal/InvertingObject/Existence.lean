@@ -25,18 +25,20 @@ and the extension is its inverse followed by the second projection.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.InvertingObject
+open scoped _root_.CategoryTheory
 
-open MonoidalCategory BraidedCategory Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
+open _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.BraidedCategory _root_.CategoryTheory.Functor.LaxMonoidal _root_.CategoryTheory.Functor.OplaxMonoidal _root_.CategoryTheory.Functor.Monoidal
 open Expr
 
-variable {𝒜 : Type u₁} [Category.{v₁} 𝒜] [MonoidalCategory 𝒜] [SymmetricCategory 𝒜]
-  {ℳ : Type u₂} [Category.{v₂} ℳ] [MonoidalCategory ℳ] [SymmetricCategory ℳ]
-  {𝒞 : Type u₃} [Category.{v₃} 𝒞] [MonoidalCategory 𝒞] [SymmetricCategory 𝒞]
+variable {𝒜 : Type u₁} [CategoryTheory.Category.{v₁} 𝒜] [CategoryTheory.MonoidalCategory 𝒜] [CategoryTheory.SymmetricCategory 𝒜]
+  {ℳ : Type u₂} [CategoryTheory.Category.{v₂} ℳ] [CategoryTheory.MonoidalCategory ℳ] [CategoryTheory.SymmetricCategory ℳ]
+  {𝒞 : Type u₃} [CategoryTheory.Category.{v₃} 𝒞] [CategoryTheory.MonoidalCategory 𝒞] [CategoryTheory.SymmetricCategory 𝒞]
   (K : 𝒜 ⥤ ℳ) [K.Braided] (F : 𝒜 ⥤ 𝒞) [F.Braided] {L : 𝒜} {T : ℳ}
-  (ℓ : K.obj L ⊗ T ≅ 𝟙_ ℳ) (hL : HasInverse (F.obj L))
+  (ℓ : K.obj L ⊗ T ≅ 𝟙_ ℳ) (hL : MonoidalCategory.HasInverse (F.obj L))
 
 namespace Pairs
 
@@ -45,36 +47,36 @@ abbrev ι : 𝒜 ⥤ Pairs K F ℓ hL := Graph.ι _ _ _ _
 
 /-- `ι` followed by the first projection is `K`. -/
 def ιPr₁ : ι K F ℓ hL ⋙ pr₁ K F ℓ hL ≅ K :=
-  NatIso.ofComponents (fun A => Iso.refl (K.obj A))
-    (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm)
+  CategoryTheory.NatIso.ofComponents (fun A => CategoryTheory.Iso.refl (K.obj A))
+    (fun _ => (CategoryTheory.Category.comp_id _).trans (CategoryTheory.Category.id_comp _).symm)
 
 /-- `ι` followed by the second projection is `F`. -/
 def ιPr₂ : ι K F ℓ hL ⋙ pr₂ K F ℓ hL ≅ F :=
-  NatIso.ofComponents (fun A => Iso.refl (F.obj A))
-    (fun _ => (Category.comp_id _).trans (Category.id_comp _).symm)
+  CategoryTheory.NatIso.ofComponents (fun A => CategoryTheory.Iso.refl (F.obj A))
+    (fun _ => (CategoryTheory.Category.comp_id _).trans (CategoryTheory.Category.id_comp _).symm)
 
 /-- The isomorphism `ιPr₁` is monoidal. -/
-instance : NatTrans.IsMonoidal (ιPr₁ K F ℓ hL).hom where
+instance : CategoryTheory.NatTrans.IsMonoidal (ιPr₁ K F ℓ hL).hom where
   unit := by
     change ((𝟙 _ ≫ (𝟙 _ : _ ⟶ _)) ≫ (ε (K.prod' F)).1) ≫ 𝟙 _ = ε K
-    rw [Category.comp_id, Category.id_comp, Category.id_comp, Functor.prod'_ε_fst]
+    rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.id_comp, CategoryTheory.Functor.prod'_ε_fst]
   tensor A B := by
     change ((𝟙 _ ≫ (𝟙 _ : _ ⟶ _)) ≫ (μ (K.prod' F) A B).1) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ K A B
-    rw [Category.comp_id, Category.id_comp, Category.id_comp, id_tensorHom_id, Category.id_comp,
-      Functor.prod'_μ_fst]
+    rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.id_comp, id_tensorHom_id, CategoryTheory.Category.id_comp,
+      CategoryTheory.Functor.prod'_μ_fst]
 
 /-- The isomorphism `ιPr₂` is monoidal. -/
-instance : NatTrans.IsMonoidal (ιPr₂ K F ℓ hL).hom where
+instance : CategoryTheory.NatTrans.IsMonoidal (ιPr₂ K F ℓ hL).hom where
   unit := by
     change ((𝟙 _ ≫ (𝟙 _ : _ ⟶ _)) ≫ (ε (K.prod' F)).2) ≫ 𝟙 _ = ε F
-    rw [Category.comp_id, Category.id_comp, Category.id_comp, Functor.prod'_ε_snd]
+    rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.id_comp, CategoryTheory.Functor.prod'_ε_snd]
   tensor A B := by
     change ((𝟙 _ ≫ (𝟙 _ : _ ⟶ _)) ≫ (μ (K.prod' F) A B).2) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ F A B
-    rw [Category.comp_id, Category.id_comp, Category.id_comp, id_tensorHom_id, Category.id_comp,
-      Functor.prod'_μ_snd]
+    rw [CategoryTheory.Category.comp_id, CategoryTheory.Category.id_comp, CategoryTheory.Category.id_comp, id_tensorHom_id, CategoryTheory.Category.id_comp,
+      CategoryTheory.Functor.prod'_μ_snd]
 
 variable [K.Full] [K.Faithful]
-  (hess : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ tensorPow T n))
+  (hess : ∀ M : ℳ, ∃ (A : 𝒜) (n : ℕ), Nonempty (M ≅ K.obj A ⊗ MonoidalCategory.tensorPow T n))
 
 include hess in
 /-- The first projection `pr₁` is an equivalence of categories. -/
@@ -83,12 +85,12 @@ theorem pr₁_isEquivalence : (pr₁ K F ℓ hL).IsEquivalence where
 
 /-- The first projection, as an equivalence. -/
 def pr₁Equiv : Pairs K F ℓ hL ≌ ℳ :=
-  @Functor.asEquivalence _ _ _ _ (pr₁ K F ℓ hL) (pr₁_isEquivalence K F ℓ hL hess)
+  @CategoryTheory.Functor.asEquivalence _ _ _ _ (pr₁ K F ℓ hL) (pr₁_isEquivalence K F ℓ hL hess)
 
 /-- The functor of `pr₁Equiv` is braided. -/
 instance : (pr₁Equiv K F ℓ hL hess).functor.Braided := inferInstanceAs (pr₁ K F ℓ hL).Braided
 
-attribute [local instance] Equivalence.inverseMonoidal Equivalence.inverseBraided
+attribute [local instance] CategoryTheory.Equivalence.inverseMonoidal Equivalence.inverseBraided
 
 /-- **The extension of `F` along `K`**: the inverse of the first projection, followed by the
 second projection. -/
@@ -98,44 +100,44 @@ abbrev ext : ℳ ⥤ 𝒞 := (pr₁Equiv K F ℓ hL hess).inverse ⋙ pr₂ K F 
 def ιPr₁' : ι K F ℓ hL ⋙ (pr₁Equiv K F ℓ hL hess).functor ≅ K := ιPr₁ K F ℓ hL
 
 /-- The isomorphism `ιPr₁'` is monoidal. -/
-instance : NatTrans.IsMonoidal (ιPr₁' K F ℓ hL hess).hom :=
-  inferInstanceAs (NatTrans.IsMonoidal (ιPr₁ K F ℓ hL).hom)
+instance : CategoryTheory.NatTrans.IsMonoidal (ιPr₁' K F ℓ hL hess).hom :=
+  inferInstanceAs (CategoryTheory.NatTrans.IsMonoidal (ιPr₁ K F ℓ hL).hom)
 
 /-- The isomorphism `K ⋙ ext ≅ F`. -/
 def extIso : K ⋙ ext K F ℓ hL hess ≅ F :=
-  Functor.isoWhiskerRight (ιPr₁' K F ℓ hL hess).symm _ ≪≫ Functor.associator _ _ _ ≪≫
-    Functor.isoWhiskerLeft _ ((Functor.associator _ _ _).symm ≪≫
-      Functor.isoWhiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.symm _ ≪≫ Functor.leftUnitor _) ≪≫
+  CategoryTheory.Functor.isoWhiskerRight (ιPr₁' K F ℓ hL hess).symm _ ≪≫ CategoryTheory.Functor.associator _ _ _ ≪≫
+    CategoryTheory.Functor.isoWhiskerLeft _ ((CategoryTheory.Functor.associator _ _ _).symm ≪≫
+      CategoryTheory.Functor.isoWhiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.symm _ ≪≫ CategoryTheory.Functor.leftUnitor _) ≪≫
     ιPr₂ K F ℓ hL
 
 /-- The isomorphism `extIso` is monoidal. -/
-instance : NatTrans.IsMonoidal (extIso K F ℓ hL hess).hom := by
-  have i₁ : NatTrans.IsMonoidal (Functor.whiskerRight (ιPr₁' K F ℓ hL hess).inv
-      (ext K F ℓ hL hess) ≫ (Functor.associator _ _ _).hom) := inferInstance
-  have i₂ : NatTrans.IsMonoidal ((Functor.associator (pr₁Equiv K F ℓ hL hess).functor
+instance : CategoryTheory.NatTrans.IsMonoidal (extIso K F ℓ hL hess).hom := by
+  have i₁ : CategoryTheory.NatTrans.IsMonoidal (CategoryTheory.Functor.whiskerRight (ιPr₁' K F ℓ hL hess).inv
+      (ext K F ℓ hL hess) ≫ (CategoryTheory.Functor.associator _ _ _).hom) := inferInstance
+  have i₂ : CategoryTheory.NatTrans.IsMonoidal ((CategoryTheory.Functor.associator (pr₁Equiv K F ℓ hL hess).functor
       (pr₁Equiv K F ℓ hL hess).inverse (pr₂ K F ℓ hL)).inv ≫
-        Functor.whiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.inv (pr₂ K F ℓ hL) ≫
+        CategoryTheory.Functor.whiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.inv (pr₂ K F ℓ hL) ≫
           (pr₂ K F ℓ hL).leftUnitor.hom) := inferInstance
-  have i₃ : NatTrans.IsMonoidal (Functor.whiskerLeft (ι K F ℓ hL)
-      ((Functor.associator (pr₁Equiv K F ℓ hL hess).functor
+  have i₃ : CategoryTheory.NatTrans.IsMonoidal (CategoryTheory.Functor.whiskerLeft (ι K F ℓ hL)
+      ((CategoryTheory.Functor.associator (pr₁Equiv K F ℓ hL hess).functor
       (pr₁Equiv K F ℓ hL hess).inverse (pr₂ K F ℓ hL)).inv ≫
-        Functor.whiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.inv (pr₂ K F ℓ hL) ≫
+        CategoryTheory.Functor.whiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.inv (pr₂ K F ℓ hL) ≫
           (pr₂ K F ℓ hL).leftUnitor.hom) ≫ (ιPr₂ K F ℓ hL).hom) := inferInstance
   have h : (extIso K F ℓ hL hess).hom =
-      Functor.whiskerRight (ιPr₁' K F ℓ hL hess).inv _ ≫ (Functor.associator _ _ _).hom ≫
-        Functor.whiskerLeft _ ((Functor.associator _ _ _).inv ≫
-          Functor.whiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.inv _ ≫
-            (Functor.leftUnitor _).hom) ≫ (ιPr₂ K F ℓ hL).hom := rfl
-  rw [h, ← Category.assoc]
+      CategoryTheory.Functor.whiskerRight (ιPr₁' K F ℓ hL hess).inv _ ≫ (CategoryTheory.Functor.associator _ _ _).hom ≫
+        CategoryTheory.Functor.whiskerLeft _ ((CategoryTheory.Functor.associator _ _ _).inv ≫
+          CategoryTheory.Functor.whiskerRight (pr₁Equiv K F ℓ hL hess).unitIso.inv _ ≫
+            (CategoryTheory.Functor.leftUnitor _).hom) ≫ (ιPr₂ K F ℓ hL).hom := rfl
+  rw [h, ← CategoryTheory.Category.assoc]
   infer_instance
 
 end Pairs
 
 section
 
-attribute [local instance] Equivalence.inverseMonoidal Equivalence.inverseBraided
+attribute [local instance] CategoryTheory.Equivalence.inverseMonoidal Equivalence.inverseBraided
 
-variable (𝒞 : Type u₃) [Category.{v₃} 𝒞] [MonoidalCategory 𝒞] [SymmetricCategory 𝒞]
+variable (𝒞 : Type u₃) [CategoryTheory.Category.{v₃} 𝒞] [CategoryTheory.MonoidalCategory 𝒞] [CategoryTheory.SymmetricCategory 𝒞]
   (K : 𝒜 ⥤ ℳ) [K.Braided] [K.Full] [K.Faithful] (L : 𝒜) (T : ℳ)
 
 /-- **(E)**: the existence statement `CategoryTheory.InvertingObject.Existence` holds. -/
@@ -147,3 +149,4 @@ theorem existence : Existence 𝒞 K L T := by
 end
 
 end CategoryTheory.InvertingObject
+end Stacks

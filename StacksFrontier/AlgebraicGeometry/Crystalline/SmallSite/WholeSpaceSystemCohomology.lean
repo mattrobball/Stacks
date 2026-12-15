@@ -60,6 +60,7 @@ coefficient sheaf satisfying `...SmallSite.Vanishing07JJ` and
 * [Stacks Project, Tag 07H8](https://stacks.math.columbia.edu/tag/07H8)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -69,7 +70,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
@@ -204,3 +205,4 @@ theorem computesCohomology_wholeSpaceSystem_tensorDifferentialFormsSheaf
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

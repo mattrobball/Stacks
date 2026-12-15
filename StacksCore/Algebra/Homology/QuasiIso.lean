@@ -20,6 +20,7 @@ Part 2 of those definitions, acyclic complexes, is in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits HomologicalComplex
 
 variable {C ι : Type*} [Category* C] [HasZeroMorphisms C] {c : ComplexShape ι}
@@ -43,3 +44,4 @@ lemma quasiIso_iff_isIso_homologyMap (f : K ⟶ L)
 add_to_stacks 0110 "part 2" HomotopyEquiv.quasiIso_hom
 
 add_to_stacks 0116 "part 2" HomotopyEquiv.quasiIso_hom
+end Stacks

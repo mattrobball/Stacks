@@ -29,17 +29,19 @@ when `f` is quasi-compact and quasi-separated and `E`, `K` have quasi-coherent c
 * [Stacks Project, Tag 07A4](https://stacks.math.columbia.edu/tag/07A4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **The projection formula map** `Rf_*(E) ⊗ᴸ K ⟶ Rf_*(E ⊗ᴸ Lf^*K)` of a morphism of algebraic
@@ -56,7 +58,7 @@ def smallEtaleProjectionFormulaMap (f : X ⟶ Y)
           (smallEtaleRingedToposHom B S hS f)).obj
         (((smallEtaleDerivedTensor B S hS X).obj E).obj
           ((smallEtaleDerivedModulePullback B S hS f).obj K)) :=
-  adjunctionTensorMap (smallEtaleDerivedModuleAdjunction B S hS f)
+  CategoryTheory.adjunctionTensorMap (smallEtaleDerivedModuleAdjunction B S hS f)
     (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS Y))
     (Functor.uncurry.obj (smallEtaleDerivedTensor B S hS X))
     (smallEtaleDerivedPullbackTensorIso f).hom E K
@@ -64,3 +66,4 @@ def smallEtaleProjectionFormulaMap (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

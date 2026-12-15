@@ -79,7 +79,9 @@ keeps the three names unambiguous. They are left alone here.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry hiding denominatorIdeal denominatorIdealι denominatorIdealMul
+open _root_.AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry hiding denominatorIdeal denominatorIdealι denominatorIdealMul
+open _root_.Stacks.Root.AlgebraicGeometry
 open CategoryTheory TopologicalSpace Opposite
 open Stacks.DenominatorIdeal Stacks.DenominatorColonIdeal Stacks.DenominatorLocalRatio
 

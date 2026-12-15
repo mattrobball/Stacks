@@ -29,8 +29,9 @@ turn these upper bounds into the lower bound.
 
 @[expose] public section
 
-open Polynomial Finset
-open scoped Polynomial.Bivariate Nat
+namespace Stacks
+open _root_.Polynomial Finset
+open scoped _root_.Polynomial.Bivariate Nat
 
 namespace Polynomial.Bivariate
 
@@ -634,3 +635,4 @@ theorem exists_card_ge_of_monic (m : ℕ) :
     hIcard key hpts
 
 end Polynomial.Bivariate
+end Stacks

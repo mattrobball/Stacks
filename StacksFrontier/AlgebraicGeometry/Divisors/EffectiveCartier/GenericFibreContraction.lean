@@ -43,7 +43,7 @@ universe u
 
 namespace Stacks.Divisors
 
-open Algebra.Smooth
+open _root_.Algebra.Smooth
 
 /-- Global sections turn an affine generic-fibre square into the tensor
 product pushout over the original base ring. -/

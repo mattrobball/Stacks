@@ -26,7 +26,7 @@ an element of `A'` so that it lies in `J₁`.
 
 @[expose] public noncomputable section
 
-open TensorProduct Module.Descent
+open TensorProduct _root_.Stacks.Module.Descent
 
 universe u
 

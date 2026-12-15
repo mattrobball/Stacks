@@ -44,6 +44,7 @@ Minimality of a prime over an ideal is transported by
 
 @[expose] public section
 
+namespace Stacks
 variable {R : Type*} [CommRing R] {R' : Type*} [CommRing R']
   {M : Type*} [AddCommGroup M] [Module R M] {M' : Type*} [AddCommGroup M'] [Module R' M']
 
@@ -116,3 +117,4 @@ public theorem weaklyAssociatedPrimes_finite_of_semilinearEquiv (e : R ≃+* R')
     (hφ : ∀ (r : R) (x : M), φ (r • x) = e r • φ x)
     (h : (weaklyAssociatedPrimes R M).Finite) : (weaklyAssociatedPrimes R' M').Finite :=
   (h.image _).subset (weaklyAssociatedPrimes_subset_comap_image_of_semilinearEquiv e φ hφ)
+end Stacks

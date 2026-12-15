@@ -40,15 +40,17 @@ to identities between morphisms of `𝒳`.
 * [Stacks Project, Tag 044S](https://stacks.math.columbia.edu/tag/044S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   {P : AlgebraicSpaces C S hS} (a : P ⟶ G.arrows)
 
@@ -93,8 +95,8 @@ noncomputable def reindexSourceChartIso :
 
 /-- The composite `x ∘ s ∘ a` is a 1-morphism of fibred categories. -/
 theorem isFibredOneMorphism_reindexSourceProj :
-    (fibredCategory C S hS P.obj).val.p.IsFibredOneMorphism (quotientStack G).p
-      (reindexLeg G a ⋙ (quotientStackSourceLeg G ⋙ quotientStackProj G)) :=
+    (CategoryTheory.Functor.IsFibredOneMorphism (fibredCategory C S hS P.obj).val.p (quotientStack G).p
+      (reindexLeg G a ⋙ (quotientStackSourceLeg G ⋙ quotientStackProj G))) :=
   (isFiberedInGroupoids_quotientStack G).isFibredOneMorphism
     (BasedFunctor.comp (associatedMap C S hS a.hom).val.hom
       (BasedFunctor.comp (associatedMap C S hS G.source.hom).val.hom
@@ -114,7 +116,7 @@ theorem fibredCategory_hom_ext {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
 category: if `α ≫ c_s = c_t` and the images of `c_s`, `c_t` under `L` are the components of the
 isomorphisms `σ`, `τ` followed by `d_s`, `d_t`, up to the same `c`, then
 `τ⁻¹ ≫ L(α) ≫ σ ≫ d_s = d_t`. -/
-theorem _root_.CategoryTheory.Functor.inv_map_comp_hom_comp {𝒰 𝒜 ℬ : Type*} {_ : Category 𝒰}
+theorem _root_.Stacks.CategoryTheory.Functor.inv_map_comp_hom_comp {𝒰 𝒜 ℬ : Type*} {_ : Category 𝒰}
     {_ : Category 𝒜} {_ : Category ℬ} (L : 𝒜 ⥤ ℬ) {T₁ T₂ : 𝒰 ⥤ 𝒜} {Lt Ls : 𝒰 ⥤ ℬ}
     (τ : T₁ ⋙ L ≅ Lt) (σ : T₂ ⋙ L ≅ Ls) {X : 𝒰} {Q : 𝒜} {α : T₁.obj X ⟶ T₂.obj X}
     {cs : T₂.obj X ⟶ Q} {ct : T₁.obj X ⟶ Q} (hα : α ≫ cs = ct) {H : ℬ} {c : L.obj Q ⟶ H}
@@ -131,7 +133,7 @@ theorem fibredCategory_hom_ext' {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     u = w :=
   fibredCategory_hom_ext u w h
 
-variable (F : QuotientStackModules G) (hF : F.IsQuasicoherentOnSite)
+variable (F : QuotientStackModules G) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The comparison map `(a ≫ t)^*𝒢 ⟶ (x ∘ s ∘ a)^*ℱ|_{P_étale}` of equation 076R of the triangle
 through `t ∘ a`, carried by the 2-morphism of Stacks 044S whiskered by `a`. -/
@@ -327,7 +329,7 @@ theorem modulePullback_map_sourceComparison_comp :
 maps: if `α ≫ c_s = c_t` and `a^*c_s`, `a^*c_t` are the comparisons of Stacks 03LU followed by
 `d_s`, `d_t` up to a common `c`, then the reindexed transition followed by `d_s` is `d_t`.  The
 hypotheses `hs`, `ht` come first so that they fix the module `M`. -/
-theorem _root_.AlgebraicGeometry.Space.groupoidPullbackTransition_comp_eq
+theorem _root_.Stacks.AlgebraicGeometry.Space.groupoidPullbackTransition_comp_eq
     {M : Space.Modules.{u, u} C S hS G.objects.obj G.objects.property}
     {Q : Space.Modules.{u, u} C S hS G.arrows.obj G.arrows.property}
     {cs : (Space.modulePullback C S hS G.source).obj M ⟶ Q}
@@ -343,9 +345,9 @@ theorem _root_.AlgebraicGeometry.Space.groupoidPullbackTransition_comp_eq
     (α : (Space.modulePullback C S hS G.target).obj M ⟶
       (Space.modulePullback C S hS G.source).obj M) (hα : α ≫ cs = ct) :
     Space.groupoidPullbackTransition C S hS G M α a ≫ ds = dt :=
-  (Space.modulePullback C S hS a).inv_map_comp_hom_comp
+  (CategoryTheory.Functor.inv_map_comp_hom_comp (Space.modulePullback C S hS a)
     (Space.modulePullbackCompIso C S hS a G.target) (Space.modulePullbackCompIso C S hS a G.source)
-    hα hs ht
+    hα hs ht)
 
 include hF in
 /-- **The reindexed transition morphism.**  For a quasi-coherent `ℱ` on `[U/R]` and `a : P ⟶ R`,
@@ -362,3 +364,4 @@ theorem groupoidPullbackTransition_quotientStackTransition :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -38,9 +38,11 @@ coefficient algebra is free.
 * [Stacks Project, Tag 09PN](https://stacks.math.columbia.edu/tag/09PN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -89,3 +91,4 @@ public theorem free_grade_of_finite_newIndices (R : Type u) (P : Type v) [CommRi
 end DividedPowers.TateResolution
 
 end
+end Stacks

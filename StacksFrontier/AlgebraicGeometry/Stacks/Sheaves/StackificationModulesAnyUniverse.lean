@@ -63,13 +63,15 @@ to have objects and morphisms in `Type u`.
 * [Stacks Project, Tag 06WY](https://stacks.math.columbia.edu/tag/06WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v₁ v₂ w m u₃ v₃ u₄ v₄
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u₃} [Category.{v₃} C] {D : Type u₄} [Category.{v₄} D]
 
@@ -84,30 +86,31 @@ def toInducedCategory (F : C ⥤ D) : C ⥤ InducedCategory D F.obj where
 /-- `F` is the composite of `CategoryTheory.Functor.toInducedCategory F` with the inclusion of the
 induced category. -/
 def toInducedCategoryCompInducedFunctorIso (F : C ⥤ D) :
-    F.toInducedCategory ⋙ inducedFunctor F.obj ≅ F :=
+    (Functor.toInducedCategory F) ⋙ inducedFunctor F.obj ≅ F :=
   Iso.refl _
 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v₁} [Category.{w} 𝒳] {𝒴 : Type v₂} [Category.{w} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (f : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (f : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
 
 include hp hq hF in
 /-- The category induced by `𝒴` on the objects of `𝒳` is fibred in groupoids over the base: lifts
 of base arrows come from `𝒳`, and their uniqueness from `𝒴`. -/
 theorem isFiberedInGroupoids_inducedFunctor_comp :
-    (inducedFunctor f.obj ⋙ q).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (inducedFunctor f.obj ⋙ q)) where
   exists_lift {V U} a x hx := by
     obtain ⟨y, φ, hφ⟩ := hp.exists_lift a x (by rwa [← hF.comp_eq])
     refine ⟨y, InducedCategory.homMk (f.map φ), ?_⟩
     have : (f ⋙ q).IsHomLift a φ := by rwa [hF.comp_eq]
-    exact (Functor.isHomLift_comp_iff (inducedFunctor f.obj) q a _).2
-      ((Functor.isHomLift_comp_iff f q a φ).1 this)
+    exact (CategoryTheory.Functor.isHomLift_comp_iff (inducedFunctor f.obj) q a _).2
+      ((CategoryTheory.Functor.isHomLift_comp_iff f q a φ).1 this)
   unique_lift {x y z} φ ψ a ha := by
     obtain ⟨χ, ⟨h₁, h₂⟩, huniq⟩ := hq.unique_lift φ.hom ψ.hom a ha
     exact ⟨InducedCategory.homMk χ, ⟨h₁, InducedCategory.hom_ext h₂⟩, fun γ hγ =>
@@ -116,7 +119,7 @@ theorem isFiberedInGroupoids_inducedFunctor_comp :
 include hp hq hF in
 /-- The first factor `𝒳 ⥤ 𝒵` of `f` is a 1-morphism of fibred categories. -/
 theorem isFibredOneMorphism_toInducedCategory :
-    p.IsFibredOneMorphism (inducedFunctor f.obj ⋙ q) f.toInducedCategory :=
+    (CategoryTheory.Functor.IsFibredOneMorphism p (inducedFunctor f.obj ⋙ q) (CategoryTheory.Functor.toInducedCategory f)) :=
   (isFiberedInGroupoids_inducedFunctor_comp B S hS p q hp hq f hF).isFibredOneMorphism
     hF.comp_eq
 
@@ -137,7 +140,7 @@ theorem isDenseSubsite_toInducedCategory
     (heq : letI : p.IsFibered := hp.isFibered
       letI : q.IsFibered := hq.isFibered
       hF.IsStackificationEquivalence' (BigFppfOver.topology B S hS)) :
-    f.toInducedCategory.IsDenseSubsite (associatedTopology B S hS p B.topology)
+    (CategoryTheory.Functor.toInducedCategory f).IsDenseSubsite (associatedTopology B S hS p B.topology)
       (inducedCategoryTopology B S hS q f) := by
   let : p.IsFibered := hp.isFibered
   let : q.IsFibered := hq.isFibered
@@ -145,22 +148,22 @@ theorem isDenseSubsite_toInducedCategory
   let : (inducedFunctor f.obj ⋙ q).IsFibered := hr.isFibered
   have hj := isFibredOneMorphism_toInducedCategory B S hS p q hp hq f hF
   let J := associatedTopology B S hS p B.topology
-  let : f.toInducedCategory.IsContinuous J (inducedCategoryTopology B S hS q f) :=
+  let : (CategoryTheory.Functor.toInducedCategory f).IsContinuous J (inducedCategoryTopology B S hS q f) :=
     (hj.isContinuous_and_isCocontinuous_inheritedTopology (B.topology.over (B.obj hS))).1
-  let : f.toInducedCategory.IsCocontinuous J (inducedCategoryTopology B S hS q f) :=
+  let : (CategoryTheory.Functor.toInducedCategory f).IsCocontinuous J (inducedCategoryTopology B S hS q f) :=
     (hj.isContinuous_and_isCocontinuous_inheritedTopology (B.topology.over (B.obj hS))).2
-  let : f.toInducedCategory.IsCoverDense (inducedCategoryTopology B S hS q f) :=
+  let : (CategoryTheory.Functor.toInducedCategory f).IsCoverDense (inducedCategoryTopology B S hS q f) :=
     ⟨fun Z => (inducedCategoryTopology B S hS q f).superset_covering
       (fun Y g _ => ⟨{ obj := Y, lift := 𝟙 _, map := g, fac := Category.id_comp g }⟩)
       ((inducedCategoryTopology B S hS q f).top_mem Z)⟩
-  refine Functor.isDenseSubsite_of_isCocontinuous f.toInducedCategory J
+  refine CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous (CategoryTheory.Functor.toInducedCategory f) J
     (inducedCategoryTopology B S hS q f)
     (CoverPreserving.of_isContinuous _ J (inducedCategoryTopology B S hS q f))
     (fun U' U a b hab => ?_) (fun U' U c => ?_)
-  · exact Functor.IsFibredOneMorphism.equalizerSieve_mem_inheritedTopology'
+  · exact CategoryTheory.Functor.IsFibredOneMorphism.equalizerSieve_mem_inheritedTopology'
       (B.topology.over (B.obj hS)) hp hq hF heq a b (congrArg InducedCategory.Hom.hom hab)
   · refine J.superset_covering (fun Z g hg => ?_)
-      (Functor.IsFibredOneMorphism.imageSieve_mem_inheritedTopology'
+      (CategoryTheory.Functor.IsFibredOneMorphism.imageSieve_mem_inheritedTopology'
         (B.topology.over (B.obj hS)) hp hF heq c.hom)
     obtain ⟨t, ht⟩ := hg
     exact ⟨t, InducedCategory.hom_ext ht⟩
@@ -172,12 +175,12 @@ theorem isOneHypercoverDense_toInducedCategory
     (heq : letI : p.IsFibered := hp.isFibered
       letI : q.IsFibered := hq.isFibered
       hF.IsStackificationEquivalence' (BigFppfOver.topology B S hS)) :
-    Functor.IsOneHypercoverDense.{u} f.toInducedCategory
+    Functor.IsOneHypercoverDense.{u} (CategoryTheory.Functor.toInducedCategory f)
       (associatedTopology B S hS p B.topology) (inducedCategoryTopology B S hS q f) where
   nonempty_oneHypercoverDenseData Z := by
     let : p.IsFibered := hp.isFibered
     let : q.IsFibered := hq.isFibered
-    obtain ⟨x, rfl⟩ : ∃ x : 𝒳, f.toInducedCategory.obj x = Z := ⟨Z, rfl⟩
+    obtain ⟨x, rfl⟩ : ∃ x : 𝒳, (CategoryTheory.Functor.toInducedCategory f).obj x = Z := ⟨Z, rfl⟩
     refine ⟨{
       I₀ := PUnit
       X _ := x
@@ -198,7 +201,7 @@ theorem isOneHypercoverDense_toInducedCategory
         rw [Category.comp_id, Category.comp_id] at hw
         exact congrArg InducedCategory.Hom.hom hw
       refine (associatedTopology B S hS p B.topology).superset_covering (fun T g hg => ?_)
-        (Functor.IsFibredOneMorphism.equalizerSieve_mem_inheritedTopology'
+        (CategoryTheory.Functor.IsFibredOneMorphism.equalizerSieve_mem_inheritedTopology'
           (B.topology.over (B.obj hS)) hp hq hF heq p₁ p₂ hw')
       exact ⟨PUnit.unit, g ≫ p₁, by simp, by simpa using hg.symm⟩
 
@@ -233,24 +236,24 @@ theorem isEquivalence_sheafPushforwardContinuous_of_isStackificationEquivalence
   let : (inducedFunctor f.obj).IsDenseSubsite (inducedCategoryTopology B S hS q f) K :=
     isDenseSubsite_of_full_of_faithful B S hS _ q hr hq (inducedFunctor f.obj) rfl
       (isCoverDense_of_forall_exists_ofArrows_mem B S hS q _ hloc)
-  let : f.toInducedCategory.IsDenseSubsite J (inducedCategoryTopology B S hS q f) :=
+  let : (CategoryTheory.Functor.toInducedCategory f).IsDenseSubsite J (inducedCategoryTopology B S hS q f) :=
     isDenseSubsite_toInducedCategory (hp := hp) (hq := hq) heq
   have : Limits.HasPullbacks 𝒴 := BigFppfOver.hasPullbacks_of_isFiberedInGroupoids B S hS q hq
   have : Functor.IsOneHypercoverDense.{u} (inducedFunctor f.obj)
       (inducedCategoryTopology B S hS q f) K :=
     Functor.IsOneHypercoverDense.of_hasPullbacks hloc
-  have : Functor.IsOneHypercoverDense.{u} f.toInducedCategory J
+  have : Functor.IsOneHypercoverDense.{u} (CategoryTheory.Functor.toInducedCategory f) J
       (inducedCategoryTopology B S hS q f) :=
     isOneHypercoverDense_toInducedCategory (hp := hp) (hq := hq) heq
   have : ((inducedFunctor f.obj).sheafPushforwardContinuous AddCommGrpCat.{max u m}
       (inducedCategoryTopology B S hS q f) K).IsEquivalence :=
     Functor.isEquivalence_of_isOneHypercoverDense.{u} _ _ _ _
-  have : (f.toInducedCategory.sheafPushforwardContinuous AddCommGrpCat.{max u m}
+  have : ((CategoryTheory.Functor.toInducedCategory f).sheafPushforwardContinuous AddCommGrpCat.{max u m}
       J (inducedCategoryTopology B S hS q f)).IsEquivalence :=
     Functor.isEquivalence_of_isOneHypercoverDense.{u} _ _ _ _
   exact inferInstanceAs ((inducedFunctor f.obj).sheafPushforwardContinuous AddCommGrpCat.{max u m}
       (inducedCategoryTopology B S hS q f) K ⋙
-      f.toInducedCategory.sheafPushforwardContinuous AddCommGrpCat.{max u m}
+      (CategoryTheory.Functor.toInducedCategory f).sheafPushforwardContinuous AddCommGrpCat.{max u m}
       J (inducedCategoryTopology B S hS q f)).IsEquivalence
 
 include hp hq in
@@ -327,10 +330,10 @@ theorem isEquivalence_quasicoherentPullback_of_isStackificationEquivalence_anyUn
     let N' : SheafOfModules.{max u m} (ringStructureSheafCore B S hS p hp B.topology le_rfl) :=
       N.obj
     have e : L.obj (L.objPreimage N') ≅ N' := L.objObjPreimageIso N'
-    have hLM : (L.obj (L.objPreimage N')).IsQuasicoherentOnSite :=
+    have hLM : (SheafOfModules.IsQuasicoherentOnSite (L.obj (L.objPreimage N'))) :=
       SheafOfModules.IsQuasicoherentOnSite.of_iso e.symm N.property
     exact ⟨⟨_, isQuasicoherentOnSite_of_modulePullback' B S hS p q hp hq f hF.comp_eq
-      (Functor.IsFibredOneMorphism.isCoverDense_of_isStackificationEquivalence'
+      (CategoryTheory.Functor.IsFibredOneMorphism.isCoverDense_of_isStackificationEquivalence'
         (BigFppfOver.topology B S hS) hq hF heq) _ hLM⟩, ⟨ObjectProperty.isoMk _ e⟩⟩
   exact Functor.IsEquivalence.mk
 
@@ -339,3 +342,4 @@ end Equivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

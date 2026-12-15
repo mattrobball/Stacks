@@ -59,7 +59,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- The identity morphism of a scheme acts on sections over an open as the identity ring map. -/
-public theorem Scheme.Hom.id_appLE_hom {S : Scheme.{u}} (U : S.Opens) :
+public theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.id_appLE_hom {S : Scheme.{u}} (U : S.Opens) :
     ((𝟙 S : S ⟶ S).appLE U U le_rfl).hom = RingHom.id Γ(S, U) := by
   have h1 : (𝟙 S : S ⟶ S).appLE U U le_rfl = (𝟙 S : S ⟶ S).app U :=
     Scheme.Hom.appLE_eq_app _
@@ -68,13 +68,13 @@ public theorem Scheme.Hom.id_appLE_hom {S : Scheme.{u}} (U : S.Opens) :
 
 /-- **The sections of a quasi-coherent module over an affine open are flat over the functions on
 that open, when the module is flat over its own scheme.** -/
-public theorem flat_sections_of_isFlatOver_id {S : Scheme.{u}} (F : S.Modules)
-    [F.IsQuasicoherent] (hF : IsFlatOver (𝟙 S : S ⟶ S).toLRSHom.toShHom F)
+public theorem _root_.Stacks.AlgebraicGeometry.flat_sections_of_isFlatOver_id {S : Scheme.{u}} (F : S.Modules)
+    [F.IsQuasicoherent] (hF : Stacks.AlgebraicGeometry.IsFlatOver (𝟙 S : S ⟶ S).toLRSHom.toShHom F)
     (U : S.Opens) (hU : IsAffineOpen U) :
     Module.Flat Γ(S, U) Γ(F, U) := by
-  have hcrit := ((isFlatOver_tfae (𝟙 S : S ⟶ S) F).out 1 2).mp hF
+  have hcrit := ((Stacks.AlgebraicGeometry.isFlatOver_tfae (𝟙 S : S ⟶ S) F).out 1 2).mp hF
   have h := hcrit U hU U hU le_rfl
-  rwa [Scheme.Hom.id_appLE_hom U] at h
+  rwa [Stacks.AlgebraicGeometry.Scheme.Hom.id_appLE_hom U] at h
 
 end AlgebraicGeometry
 
@@ -136,7 +136,7 @@ public theorem flat_away (N : ℕ)
       (GradedRing.projZeroRingHom' (A.grading U) |>.comp (A.strHom U))) := by
   let _ := A.sectionRingAlgebra U
   rw [← A.toGradeZero_eq U]
-  exact Away.flat_fromZeroRingHom_comp (A.grading U) (A.strHom_mem U) f hf N
+  exact HomogeneousLocalization.Away.flat_fromZeroRingHom_comp (A.grading U) (A.strHom_mem U) f hf N
     fun n hn => A.flat_grading U (hflat (n • d) (hn.trans (Nat.le_mul_of_pos_right n hd))) hU
 
 end Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra

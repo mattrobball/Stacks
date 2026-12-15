@@ -42,16 +42,18 @@ restriction is postcomposition on underlying presheaves.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.EtaleCohomology.ConstantTransport
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : S.Modules) [F.IsQuasicoherent]
 
 /-- The universe lift of the associated sheaf on Mathlib's small étale site restricts to the
@@ -106,3 +108,4 @@ theorem subsingleton_sheafH_one_uliftFunctor_associatedAbelianSheaf :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

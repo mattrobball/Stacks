@@ -36,9 +36,10 @@ smooth. So the hypothesis that would replace `hsyn` is smoothness, which Stacks 
 * [Stacks Project, Tag 0A6A](https://stacks.math.columbia.edu/tag/0A6A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -392,3 +393,4 @@ theorem not_surjective_precomp_cotangentComplex_quotient_X_sq
 end Deformation
 
 end
+end Stacks

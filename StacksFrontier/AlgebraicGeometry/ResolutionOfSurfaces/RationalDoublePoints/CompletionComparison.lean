@@ -25,13 +25,15 @@ completed local rings.
   point of the other with an isomorphic completed local ring.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A ring isomorphism of local rings induces an isomorphism of the blowups in the maximal
 ideals**, over `Spec` of the isomorphism. -/
@@ -39,11 +41,11 @@ theorem exists_iso_blowUp_maximalIdealSheaf_of_ringEquiv {A B : Type u} [CommRin
     [IsLocalRing A] [CommRing B] [IsLocalRing B] (e : A ≃+* B) :
     ∃ k : blowUp (maximalIdealSheaf B) ≅ blowUp (maximalIdealSheaf A),
       k.hom ≫ blowUpToBase (maximalIdealSheaf A) =
-        blowUpToBase (maximalIdealSheaf B) ≫ Spec.map (CommRingCat.ofHom (e : A →+* B)) := by
+        blowUpToBase (maximalIdealSheaf B) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e : A →+* B)) := by
   have : IsIso (CommRingCat.ofHom (e : A →+* B)) := e.toCommRingCatIso.isIso_hom
   rw [← comap_maximalIdealSheaf_specMap_ringEquiv e]
   obtain ⟨k, hsq⟩ := exists_isPullback_blowUpToBase_comap
-    (Spec.map (CommRingCat.ofHom (e : A →+* B))) (maximalIdealSheaf A)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (e : A →+* B))) (maximalIdealSheaf A)
   have : IsIso k := hsq.isIso_snd_of_isIso
   exact ⟨asIso k, hsq.w.symm⟩
 
@@ -51,9 +53,9 @@ theorem exists_iso_blowUp_maximalIdealSheaf_of_ringEquiv {A B : Type u} [CommRin
 point. -/
 private theorem base_spec_map_closedPoint {A B : Type u} [CommRing A] [IsLocalRing A] [CommRing B]
     [IsLocalRing B] (f : A →+* B) [IsLocalHom f] :
-    (Spec.map (CommRingCat.ofHom f)).base (IsLocalRing.closedPoint B) =
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)).base (IsLocalRing.closedPoint B) =
       IsLocalRing.closedPoint A :=
-  Spec_closedPoint (f := CommRingCat.ofHom f)
+  AlgebraicGeometry.Spec_closedPoint (f := CommRingCat.ofHom f)
 
 namespace RationalDoublePointSituation
 
@@ -83,8 +85,8 @@ theorem exists_hom_blowUp_completion (A : Type u) [CommRing A] [IsLocalRing A]
   have : Module.FaithfullyFlat A (AdicCompletion (IsLocalRing.maximalIdeal A) A) :=
     AdicCompletion.faithfullyFlat_of_le_ringJacobson _
       (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson ⊥)
-  have : Flat (specMapAdicCompletion A) :=
-    Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
+  have : AlgebraicGeometry.Flat (specMapAdicCompletion A) :=
+    AlgebraicGeometry.Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   rw [← comap_maximalIdealSheaf_specMapAdicCompletion]
   obtain ⟨pr, hsq⟩ := exists_isPullback_blowUpToBase_comap
     (specMapAdicCompletion A) (maximalIdealSheaf A)
@@ -96,7 +98,7 @@ theorem exists_hom_blowUp_completion (A : Type u) [CommRing A] [IsLocalRing A]
       (specMapAdicCompletion A).base
         (blowUpToBase ((maximalIdealSheaf A).comap (specMapAdicCompletion A)) y) := by
     intro y
-    simpa [Scheme.Hom.comp_apply] using (congrArg (fun t => t.base y) hsq.w).symm
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_apply] using (congrArg (fun t => t.base y) hsq.w).symm
   refine ⟨pr, fun y hy => ?_, fun x hx => ?_⟩
   · have hxo : blowUpToBase (maximalIdealSheaf A) (pr y) = IsLocalRing.closedPoint A := by
       rw [hcomm, hy, hcp]
@@ -105,7 +107,7 @@ theorem exists_hom_blowUp_completion (A : Type u) [CommRing A] [IsLocalRing A]
       (blowUpToBase ((maximalIdealSheaf A).comap (specMapAdicCompletion A)))
       hsq.flip y (pr y) rfl (by rw [hxo]; rfl)
     exact ⟨hxo, ⟨e⟩⟩
-  · obtain ⟨y, hy, hyx⟩ := Scheme.exists_preimage_of_isPullback hsq
+  · obtain ⟨y, hy, hyx⟩ := AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hsq
       (IsLocalRing.closedPoint (AdicCompletion (IsLocalRing.maximalIdeal A) A)) x
       (by rw [hcp, hx])
     exact ⟨y, hyx, hy⟩
@@ -138,7 +140,7 @@ theorem exists_mem_singularLocus_of_completion_ringEquiv (S S' : RationalDoubleP
   have hyo : blowUpToBase _ (k.hom y') =
       IsLocalRing.closedPoint (AdicCompletion (IsLocalRing.maximalIdeal S.A) S.A) := by
     have h := congrArg (fun t => t.base y') hk
-    simp only [Scheme.Hom.comp_apply] at h
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_apply] at h
     rw [h, hy'o]
     exact base_spec_map_closedPoint _
   obtain ⟨hxo, ⟨c2⟩⟩ := hpr1 (k.hom y') hyo
@@ -158,8 +160,8 @@ theorem exists_mem_singularLocus_of_completion_ringEquiv (S S' : RationalDoubleP
   refine ⟨pr (k.hom y'), fun hreg => hx' ?_, hiso⟩
   obtain ⟨c⟩ := hiso
   have hN (T : RationalDoublePointSituation.{u}) :
-      IsLocallyNoetherian (blowUp (maximalIdealSheaf T.A)) :=
-    LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase _)
+      AlgebraicGeometry.IsLocallyNoetherian (blowUp (maximalIdealSheaf T.A)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (blowUpToBase _)
   have := hN S
   have := hN S'
   change IsRegularLocalRing _ at hreg ⊢
@@ -171,3 +173,4 @@ end RationalDoublePointSituation
 end AlgebraicGeometry
 
 end
+end Stacks

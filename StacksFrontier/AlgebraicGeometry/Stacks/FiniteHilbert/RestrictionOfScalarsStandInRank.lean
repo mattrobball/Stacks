@@ -41,15 +41,17 @@ go through this file: it applies
 * [Stacks Project, Tag 05YJ](https://stacks.math.columbia.edu/tag/05YJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (d : ℕ)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (d : ℕ)
 
 /-- **Stacks 05YF over the covers of the site.** For every degree-`d` finite locally free cover
 `q : Z ⟶ U` of the big fppf site of `S`, every algebraic space `W` over `Z` and every
@@ -66,12 +68,12 @@ theorem restrictionOfScalarsIsAlgebraicSpace :
       Stacks.Morphisms.IsFiniteLocallyFreeOfRank ((BigFppfOver.toScheme B S hS).map q) d →
       ∀ (W : (BigFppfOver B (B.inclusion.obj Z.left) Z.left.property)ᵒᵖ ⥤ Type u),
         IsAlgebraicSpace B (B.inclusion.obj Z.left) Z.left.property W →
-        ∀ (w : (OverShriek.relocalizePresheafFunctor q.left).obj W ⟶
+        ∀ (w : (CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W ⟶
             yoneda.obj (Over.mk q.left :
               BigFppfOver B (B.inclusion.obj U.left) U.left.property)),
           IsAlgebraicSpace B (B.inclusion.obj U.left) U.left.property
             (Space.sectionSpace B (B.inclusion.obj U.left) U.left.property (Over.mk q.left)
-              ((OverShriek.relocalizePresheafFunctor q.left).obj W) w) := by
+              ((CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W) w) := by
   intro U Z q hq W hW w
   have hinst : Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((BigFppfOver.toScheme B (B.inclusion.obj U.left) U.left.property).map
@@ -81,10 +83,11 @@ theorem restrictionOfScalarsIsAlgebraicSpace :
     exact hq
   exact Space.isAlgebraicSpace_sectionSpace_of_isFiniteLocallyFreeOfRank B
     (B.inclusion.obj U.left) U.left.property (Over.mk q.left)
-    ((OverShriek.relocalizePresheafFunctor q.left).obj W) w
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor q.left).obj W) w
     (Space.isAlgebraicSpace_relocalizePresheaf B (B.inclusion.obj U.left) U.left.property
       (Over.mk q.left) W hW) d
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

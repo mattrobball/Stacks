@@ -103,8 +103,8 @@ end Stacks.PresheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
 
 /-! ### The squares of charts cut out by Zariski opens -/
 
@@ -112,111 +112,111 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 `k : A' ⟶ A` be a morphism of charts, let `V` be a Zariski open of `chartScheme A` and let `U` be
 a Zariski open of `chartScheme A'` inside the preimage of `V`.  The chart `openChart A' U` maps
 to `openChart A V`, over `k`. -/
-theorem openChartHomOfLE_comp_openChartRestrict_comp_openChartInclusion
-    {A A' : SmallEtale B S hS F} (k : A' ⟶ A) (V : (chartScheme A).Opens)
-    {U : (chartScheme A').Opens} (hU : U ≤ chartSchemeMap k ⁻¹ᵁ V) :
-    (openChartHomOfLE B S hS F A' hU ≫ openChartRestrict B S hS F k V) ≫
-        openChartInclusion B S hS F A V =
-      openChartInclusion B S hS F A' U ≫ k := by
-  rw [Category.assoc, openChartRestrict_comp_openChartInclusion, ← Category.assoc,
-    openChartHomOfLE_comp_openChartInclusion]
+theorem _root_.Stacks.AlgebraicGeometry.Space.openChartHomOfLE_comp_openChartRestrict_comp_openChartInclusion
+    {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (k : A' ⟶ A) (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    {U : (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens} (hU : U ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap k ⁻¹ᵁ V) :
+    (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F A' hU ≫ Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F k V) ≫
+        Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A V =
+      Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A' U ≫ k := by
+  rw [Category.assoc, Stacks.AlgebraicGeometry.Space.openChartRestrict_comp_openChartInclusion, ← Category.assoc,
+    Stacks.AlgebraicGeometry.Space.openChartHomOfLE_comp_openChartInclusion]
 
 /-- **A family of Zariski opens covering a chart's scheme induces a covering sieve of the
 chart** in the small étale site. -/
-theorem ofArrows_openChartInclusion_mem_topology (A : SmallEtale B S hS F) {ι : Type*}
-    (Ω : ι → (chartScheme A).Opens) (hΩ : ⨆ i, Ω i = ⊤) :
-    Sieve.ofArrows (fun i => openChart B S hS F A (Ω i))
-        (fun i => openChartInclusion B S hS F A (Ω i)) ∈
-      SmallEtale.topology B S hS F A := by
-  refine SmallEtale.ofArrows_mem_topology B S hS F _ _ ?_
-  rw [Scheme.ofArrows_mem_etalePrecoverage_iff]
-  refine ⟨fun x ↦ ?_, fun i ↦ etale_toScheme_toOver_map B S hS F _⟩
-  have hx : x ∈ (⊤ : (chartScheme A).Opens) := trivial
+theorem _root_.Stacks.AlgebraicGeometry.Space.ofArrows_openChartInclusion_mem_topology (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) {ι : Type*}
+    (Ω : ι → (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) (hΩ : ⨆ i, Ω i = ⊤) :
+    Sieve.ofArrows (fun i => Stacks.AlgebraicGeometry.Space.openChart B S hS F A (Ω i))
+        (fun i => Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A (Ω i)) ∈
+      Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F A := by
+  refine Stacks.AlgebraicGeometry.Space.SmallEtale.ofArrows_mem_topology B S hS F _ _ ?_
+  rw [Stacks.AlgebraicGeometry.Scheme.ofArrows_mem_etalePrecoverage_iff]
+  refine ⟨fun x ↦ ?_, fun i ↦ Stacks.AlgebraicGeometry.Space.etale_toScheme_toOver_map B S hS F _⟩
+  have hx : x ∈ (⊤ : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) := trivial
   rw [← hΩ] at hx
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
-  obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := chartScheme A) (Ω i)).ge hi
+  obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (X := Stacks.AlgebraicGeometry.Space.chartScheme A) (Ω i)).ge hi
   refine ⟨i, y, ?_⟩
-  rwa [toScheme_map_toOver_map_openChartInclusion B S hS F A (Ω i)]
+  rwa [Stacks.AlgebraicGeometry.Space.toScheme_map_toOver_map_openChartInclusion B S hS F A (Ω i)]
 
 /-! ### Naturality of the chart transport in the chart -/
 
-variable (M N : PresheafOfModules.{u} (Oforget (smallEtaleStructurePresheaf B S hS F hF)))
+variable (M N : PresheafOfModules.{u} (Stacks.Oforget (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF)))
 
 /-- **The naturality of the chart transport in the chart.**  Let `k : A' ⟶ A` be a morphism of
 étale charts and let `V` be a Zariski open of `chartScheme A`.  Relocalizing
 `α : M|_A ⟶ N|_A` to the chart which `V` cuts out and then along
 `AlgebraicGeometry.Space.openChartRestrict` agrees with relocalizing it along `k` and then to the
 chart which the preimage of `V` cuts out. -/
-theorem homRestr_openChartRestrict {A A' : SmallEtale B S hS F} (k : A' ⟶ A)
-    (V : (chartScheme A).Opens)
-    (α : (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
-      (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj N) :
-    homRestr (smallEtaleStructurePresheaf B S hS F hF) M N (openChartRestrict B S hS F k V)
-        (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-          (openChartInclusion B S hS F A V) α) =
-      homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-        (openChartInclusion B S hS F A' (chartSchemeMap k ⁻¹ᵁ V))
-        (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N k α) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_openChartRestrict {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (k : A' ⟶ A)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (α : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj N) :
+    Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N (Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F k V)
+        (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A V) α) =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A' (Stacks.AlgebraicGeometry.Space.chartSchemeMap k ⁻¹ᵁ V))
+        (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N k α) :=
   Stacks.PresheafOfModules.homRestr_of_comm_sq _ M N k _ _ _
-    (openChartRestrict_comp_openChartInclusion B S hS F k V) α
+    (Stacks.AlgebraicGeometry.Space.openChartRestrict_comp_openChartInclusion B S hS F k V) α
 
 /-- **The relocalization of `α` along a morphism of charts, read over an open of the smaller
 chart's scheme lying over a Zariski open of the larger one.**  It is the relocalization of the
 component of `α` over that Zariski open. -/
-theorem homRestr_openChartInclusion_comp {A A' : SmallEtale B S hS F} (k : A' ⟶ A)
-    (V : (chartScheme A).Opens) {U : (chartScheme A').Opens}
-    (hU : U ≤ chartSchemeMap k ⁻¹ᵁ V)
-    (α : (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
-      (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj N) :
-    homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-        (openChartInclusion B S hS F A' U ≫ k) α =
-      homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-        (openChartHomOfLE B S hS F A' hU ≫ openChartRestrict B S hS F k V)
-        (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-          (openChartInclusion B S hS F A V) α) :=
-  (homRestr_comp (smallEtaleStructurePresheaf B S hS F hF) M N
-      (openChartInclusion B S hS F A' U) k α).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_openChartInclusion_comp {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (k : A' ⟶ A)
+    (V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) {U : (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens}
+    (hU : U ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap k ⁻¹ᵁ V)
+    (α : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj N) :
+    Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+        (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A' U ≫ k) α =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+        (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F A' hU ≫ Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F k V)
+        (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A V) α) :=
+  (Stacks.homRestr_comp (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+      (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A' U) k α).trans
     (Stacks.PresheafOfModules.homRestr_of_comm_sq _ M N k _ _ _
-      (openChartHomOfLE_comp_openChartRestrict_comp_openChartInclusion B S hS F k V hU) α).symm
+      (Stacks.AlgebraicGeometry.Space.openChartHomOfLE_comp_openChartRestrict_comp_openChartInclusion B S hS F k V hU) α).symm
 
 /-! ### Equality of relocalizations is local on the chart's scheme -/
 
 /-- **Two morphisms `M|_A ⟶ N|_A` agreeing after relocalization along every arrow of a covering
 sieve of `A` are equal.** -/
-theorem homRestr_ext (hN : Presheaf.IsSheaf (SmallEtale.topology B S hS F) N.presheaf)
-    {A : SmallEtale B S hS F} {T : Sieve A} (hT : T ∈ SmallEtale.topology B S hS F A)
-    (β₁ β₂ : (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
-      (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj N)
-    (h : ∀ ⦃Z : SmallEtale B S hS F⦄ (f : Z ⟶ A), T f →
-      homRestr (smallEtaleStructurePresheaf B S hS F hF) M N f β₁ =
-        homRestr (smallEtaleStructurePresheaf B S hS F hF) M N f β₂) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_ext (hN : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) N.presheaf)
+    {A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} {T : Sieve A} (hT : T ∈ Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F A)
+    (β₁ β₂ : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj N)
+    (h : ∀ ⦃Z : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F⦄ (f : Z ⟶ A), T f →
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N f β₁ =
+        Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N f β₂) :
     β₁ = β₂ := by
-  have hsh := internalHom_isSheaf_forget (smallEtaleStructurePresheaf B S hS F hF) M N hN
+  have hsh := Stacks.internalHom_isSheaf_forget (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N hN
   rw [isSheaf_iff_isSheaf_of_type] at hsh
   exact (hsh T hT).isSeparatedFor.ext (t₁ := β₁) (t₂ := β₂) fun Z f hf ↦
-    (internalHomForget_map_apply _ M N f β₁).trans
-      ((h f hf).trans (internalHomForget_map_apply _ M N f β₂).symm)
+    (Stacks.internalHomForget_map_apply _ M N f β₁).trans
+      ((h f hf).trans (Stacks.internalHomForget_map_apply _ M N f β₂).symm)
 
 /-- **The equality of the two relocalizations of `α` along a pair of chart morphisms is local on
 the smaller chart's scheme.**  If the two relocalizations agree after being relocalized to the
 charts cut out by the members of an open cover of `chartScheme A'`, they are equal. -/
-theorem homRestr_eq_of_forall_openChart
-    (hN : Presheaf.IsSheaf (SmallEtale.topology B S hS F) N.presheaf)
-    {A A' : SmallEtale B S hS F} (p q : A' ⟶ A) {ι : Type*}
-    (Ω : ι → (chartScheme A').Opens) (hΩ : ⨆ i, Ω i = ⊤)
-    (α : (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
-      (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj N)
-    (h : ∀ i, homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-          (openChartInclusion B S hS F A' (Ω i) ≫ p) α =
-        homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-          (openChartInclusion B S hS F A' (Ω i) ≫ q) α) :
-    homRestr (smallEtaleStructurePresheaf B S hS F hF) M N p α =
-      homRestr (smallEtaleStructurePresheaf B S hS F hF) M N q α := by
-  refine homRestr_ext B S hS F hF M N hN
-    (ofArrows_openChartInclusion_mem_topology B S hS F A' Ω hΩ) _ _ ?_
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_eq_of_forall_openChart
+    (hN : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) N.presheaf)
+    {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (p q : A' ⟶ A) {ι : Type*}
+    (Ω : ι → (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens) (hΩ : ⨆ i, Ω i = ⊤)
+    (α : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj N)
+    (h : ∀ i, Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A' (Ω i) ≫ p) α =
+        Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+          (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A' (Ω i) ≫ q) α) :
+    Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N p α =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N q α := by
+  refine Stacks.AlgebraicGeometry.Space.homRestr_ext B S hS F hF M N hN
+    (Stacks.AlgebraicGeometry.Space.ofArrows_openChartInclusion_mem_topology B S hS F A' Ω hΩ) _ _ ?_
   rintro Z f ⟨Y, g, j, ⟨i⟩, hfac⟩
   subst hfac
-  simp only [homRestr_comp] at h ⊢
+  simp only [Stacks.homRestr_comp] at h ⊢
   rw [h i]
 
 /-- **The equality of the two relocalizations of `α` along a pair of chart morphisms, reduced to
@@ -226,29 +226,29 @@ Let `Ω` be an open cover of `chartScheme A'` such that `Ω i` lies over a Zaris
 `chartScheme A` under `p` and over `V' i` under `q`.  Then `homRestr … p α = homRestr … q α` as
 soon as, for each `i`, the relocalizations of the components of `α` over `V i` and over `V' i` to
 the chart cut out by `Ω i` agree. -/
-theorem homRestr_eq_of_forall_openChart_le
-    (hN : Presheaf.IsSheaf (SmallEtale.topology B S hS F) N.presheaf)
-    {A A' : SmallEtale B S hS F} (p q : A' ⟶ A) {ι : Type*}
-    (Ω : ι → (chartScheme A').Opens) (hΩ : ⨆ i, Ω i = ⊤)
-    (V V' : ι → (chartScheme A).Opens)
-    (hp : ∀ i, Ω i ≤ chartSchemeMap p ⁻¹ᵁ V i)
-    (hq : ∀ i, Ω i ≤ chartSchemeMap q ⁻¹ᵁ V' i)
-    (α : (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
-      (restrFun (smallEtaleStructurePresheaf B S hS F hF) A).obj N)
-    (h : ∀ i, homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-            (openChartHomOfLE B S hS F A' (hp i) ≫ openChartRestrict B S hS F p (V i))
-            (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-              (openChartInclusion B S hS F A (V i)) α) =
-          homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-            (openChartHomOfLE B S hS F A' (hq i) ≫ openChartRestrict B S hS F q (V' i))
-            (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-              (openChartInclusion B S hS F A (V' i)) α)) :
-    homRestr (smallEtaleStructurePresheaf B S hS F hF) M N p α =
-      homRestr (smallEtaleStructurePresheaf B S hS F hF) M N q α :=
-  homRestr_eq_of_forall_openChart B S hS F hF M N hN p q Ω hΩ α fun i ↦
-    (homRestr_openChartInclusion_comp B S hS F hF M N p (V i) (hp i) α).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.homRestr_eq_of_forall_openChart_le
+    (hN : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) N.presheaf)
+    {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (p q : A' ⟶ A) {ι : Type*}
+    (Ω : ι → (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens) (hΩ : ⨆ i, Ω i = ⊤)
+    (V V' : ι → (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens)
+    (hp : ∀ i, Ω i ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap p ⁻¹ᵁ V i)
+    (hq : ∀ i, Ω i ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap q ⁻¹ᵁ V' i)
+    (α : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj M ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) A).obj N)
+    (h : ∀ i, Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+            (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F A' (hp i) ≫ Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F p (V i))
+            (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+              (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A (V i)) α) =
+          Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+            (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F A' (hq i) ≫ Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F q (V' i))
+            (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+              (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F A (V' i)) α)) :
+    Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N p α =
+      Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N q α :=
+  Stacks.AlgebraicGeometry.Space.homRestr_eq_of_forall_openChart B S hS F hF M N hN p q Ω hΩ α fun i ↦
+    (Stacks.AlgebraicGeometry.Space.homRestr_openChartInclusion_comp B S hS F hF M N p (V i) (hp i) α).trans
       ((h i).trans
-        (homRestr_openChartInclusion_comp B S hS F hF M N q (V' i) (hq i) α).symm)
+        (Stacks.AlgebraicGeometry.Space.homRestr_openChartInclusion_comp B S hS F hF M N q (V' i) (hq i) α).symm)
 
 /-- **The one-chart gluing with its compatibility condition read at the opens of the kernel
 pair's scheme.**  Let `W` be an étale chart covering the final object of the small étale site and
@@ -256,30 +256,30 @@ let `α : M|_W ⟶ N|_W`.  Cover `chartScheme (W ⨯ W)` by opens `Ω i`, each l
 open `V i` of `chartScheme W` under the first projection and over `V' i` under the second.  If
 the relocalizations to the chart cut out by `Ω i` of the components of `α` over `V i` and over
 `V' i` agree for every `i`, then `α` is the restriction of a unique morphism `M ⟶ N`. -/
-theorem existsUnique_hom_of_single_chart_prod_openChart
-    (hN : Presheaf.IsSheaf (SmallEtale.topology B S hS F) N.presheaf)
-    (W : SmallEtale B S hS F)
-    (hW : (SmallEtale.topology B S hS F).CoversTop (fun _ : Unit => W))
-    (α : (restrFun (smallEtaleStructurePresheaf B S hS F hF) W).obj M ⟶
-      (restrFun (smallEtaleStructurePresheaf B S hS F hF) W).obj N)
-    {ι : Type*} (Ω : ι → (chartScheme (W ⨯ W : SmallEtale B S hS F)).Opens)
-    (hΩ : ⨆ i, Ω i = ⊤) (V V' : ι → (chartScheme W).Opens)
-    (hp : ∀ i, Ω i ≤ chartSchemeMap (Limits.prod.fst : (W ⨯ W : SmallEtale B S hS F) ⟶ W) ⁻¹ᵁ V i)
+theorem _root_.Stacks.AlgebraicGeometry.Space.existsUnique_hom_of_single_chart_prod_openChart
+    (hN : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F) N.presheaf)
+    (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (hW : (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS F).CoversTop (fun _ : Unit => W))
+    (α : (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) W).obj M ⟶
+      (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) W).obj N)
+    {ι : Type*} (Ω : ι → (Stacks.AlgebraicGeometry.Space.chartScheme (W ⨯ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)).Opens)
+    (hΩ : ⨆ i, Ω i = ⊤) (V V' : ι → (Stacks.AlgebraicGeometry.Space.chartScheme W).Opens)
+    (hp : ∀ i, Ω i ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap (Limits.prod.fst : (W ⨯ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) ⟶ W) ⁻¹ᵁ V i)
     (hq : ∀ i, Ω i ≤
-      chartSchemeMap (Limits.prod.snd : (W ⨯ W : SmallEtale B S hS F) ⟶ W) ⁻¹ᵁ V' i)
-    (h : ∀ i, homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-            (openChartHomOfLE B S hS F (W ⨯ W) (hp i) ≫
-              openChartRestrict B S hS F Limits.prod.fst (V i))
-            (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-              (openChartInclusion B S hS F W (V i)) α) =
-          homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-            (openChartHomOfLE B S hS F (W ⨯ W) (hq i) ≫
-              openChartRestrict B S hS F Limits.prod.snd (V' i))
-            (homRestr (smallEtaleStructurePresheaf B S hS F hF) M N
-              (openChartInclusion B S hS F W (V' i)) α)) :
-    ∃! φ : M ⟶ N, (restrFun (smallEtaleStructurePresheaf B S hS F hF) W).map φ = α :=
-  existsUnique_hom_of_single_chart_prod B S hS F hF M N hN W hW α
-    (homRestr_eq_of_forall_openChart_le B S hS F hF M N hN Limits.prod.fst Limits.prod.snd
+      Stacks.AlgebraicGeometry.Space.chartSchemeMap (Limits.prod.snd : (W ⨯ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) ⟶ W) ⁻¹ᵁ V' i)
+    (h : ∀ i, Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+            (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F (W ⨯ W) (hp i) ≫
+              Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F Limits.prod.fst (V i))
+            (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+              (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F W (V i)) α) =
+          Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+            (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F (W ⨯ W) (hq i) ≫
+              Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F Limits.prod.snd (V' i))
+            (Stacks.homRestr (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) M N
+              (Stacks.AlgebraicGeometry.Space.openChartInclusion B S hS F W (V' i)) α)) :
+    ∃! φ : M ⟶ N, (Stacks.restrFun (Stacks.AlgebraicGeometry.Space.smallEtaleStructurePresheaf B S hS F hF) W).map φ = α :=
+  Stacks.AlgebraicGeometry.Space.existsUnique_hom_of_single_chart_prod B S hS F hF M N hN W hW α
+    (Stacks.AlgebraicGeometry.Space.homRestr_eq_of_forall_openChart_le B S hS F hF M N hN Limits.prod.fst Limits.prod.snd
       Ω hΩ V V' hp hq α h)
 
 /-! ### The étale base-change comparison on sections -/
@@ -289,46 +289,46 @@ theorem existsUnique_hom_of_single_chart_prod_openChart
 `chartScheme A` and let `U` be an affine open of `chartScheme A'` lying over `V`.  Then the
 sections of a quasi-coherent `𝒪_F`-module over the chart cut out by `U` are the base change,
 along the induced map of rings of sections, of its sections over the chart cut out by `V`. -/
-theorem bijective_sectionsBaseChange_openChartRestrict (G : Modules.{u, u} B S hS F hF)
-    (hG : G.IsQuasicoherentOnSite) {A A' : SmallEtale B S hS F} (k : A' ⟶ A)
-    {V : (chartScheme A).Opens} {U : (chartScheme A').Opens}
-    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (hUV : U ≤ chartSchemeMap k ⁻¹ᵁ V) :
-    Function.Bijective (sectionsBaseChange G
-      (openChartHomOfLE B S hS F A' hUV ≫ openChartRestrict B S hS F k V)) :=
-  bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF G hG
-    (show IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS F A V)) from hV)
-    (show IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS F A' U)) from hU) _
+theorem _root_.Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_openChartRestrict (G : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F} (k : A' ⟶ A)
+    {V : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens} {U : (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens}
+    (hV : IsAffineOpen V) (hU : IsAffineOpen U) (hUV : U ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap k ⁻¹ᵁ V) :
+    Function.Bijective (Stacks.AlgebraicGeometry.Space.sectionsBaseChange G
+      (Stacks.AlgebraicGeometry.Space.openChartHomOfLE B S hS F A' hUV ≫ Stacks.AlgebraicGeometry.Space.openChartRestrict B S hS F k V)) :=
+  Stacks.AlgebraicGeometry.Space.bijective_sectionsBaseChange_of_isQuasicoherentOnSite B S hS F hF G hG
+    (show IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS F A V)) from hV)
+    (show IsAffine ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS F ⋙ Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      (Stacks.AlgebraicGeometry.Space.openChart B S hS F A' U)) from hU) _
 
 /-! ### Compatibility with the chartwise sheaf of ideals -/
 
 section IdealSheafData
 
-variable (X : AlgebraicSpaces B S hS)
-  (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-  (hI : IsCartesianOnAffineCharts I.toSheafOfModules)
+variable (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)
+  (I : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).Submodule)
+  (hI : Stacks.AlgebraicGeometry.Space.IsCartesianOnAffineCharts I.toSheafOfModules)
 
 /-- **The open over which the chartwise sheaf of ideals is trivial is pulled back along a
 morphism of charts.**  The complement of the support of
 `AlgebraicGeometry.Space.idealSheafDataOfChart` at the smaller chart is the preimage of the one
 at the larger chart. -/
-theorem support_compl_idealSheafDataOfChart {A A' : SmallEtale B S hS X.obj} (m : A' ⟶ A) :
-    ((idealSheafDataOfChart B S hS X I hI A').support.compl : (chartScheme A').Opens) =
-      chartSchemeMap m ⁻¹ᵁ
-        ((idealSheafDataOfChart B S hS X I hI A).support.compl : (chartScheme A).Opens) := by
-  rw [← comap_idealSheafDataOfChart B S hS X I hI m, Scheme.IdealSheafData.support_comap]
+theorem _root_.Stacks.AlgebraicGeometry.Space.support_compl_idealSheafDataOfChart {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (m : A' ⟶ A) :
+    ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hI A').support.compl : (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens) =
+      Stacks.AlgebraicGeometry.Space.chartSchemeMap m ⁻¹ᵁ
+        ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hI A).support.compl : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) := by
+  rw [← Stacks.AlgebraicGeometry.Space.comap_idealSheafDataOfChart B S hS X I hI m, Scheme.IdealSheafData.support_comap]
   rfl
 
 /-- **A Zariski open of a chart's scheme off the support of the chartwise sheaf of ideals lies
 over the complement of the support at any larger chart.** -/
-theorem le_preimage_support_compl_idealSheafDataOfChart {A A' : SmallEtale B S hS X.obj}
-    (m : A' ⟶ A) {U : (chartScheme A').Opens}
-    (hU : U ≤ ((idealSheafDataOfChart B S hS X I hI A').support.compl :
-      (chartScheme A').Opens)) :
-    U ≤ chartSchemeMap m ⁻¹ᵁ
-      ((idealSheafDataOfChart B S hS X I hI A).support.compl : (chartScheme A).Opens) :=
-  hU.trans (support_compl_idealSheafDataOfChart B S hS X I hI m).le
+theorem _root_.Stacks.AlgebraicGeometry.Space.le_preimage_support_compl_idealSheafDataOfChart {A A' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj}
+    (m : A' ⟶ A) {U : (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens}
+    (hU : U ≤ ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hI A').support.compl :
+      (Stacks.AlgebraicGeometry.Space.chartScheme A').Opens)) :
+    U ≤ Stacks.AlgebraicGeometry.Space.chartSchemeMap m ⁻¹ᵁ
+      ((Stacks.AlgebraicGeometry.Space.idealSheafDataOfChart B S hS X I hI A).support.compl : (Stacks.AlgebraicGeometry.Space.chartScheme A).Opens) :=
+  hU.trans (Stacks.AlgebraicGeometry.Space.support_compl_idealSheafDataOfChart B S hS X I hI m).le
 
 end IdealSheafData
 

@@ -65,6 +65,7 @@ their images in `Coh_{X/B}`.
 * [Stacks Project, Tag 0040](https://stacks.math.columbia.edu/tag/0040)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -72,7 +73,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -100,10 +101,11 @@ theorem exists_x_eq_iff {Z : ObjectProperty 𝒮} (hF : F ⋙ p𝒮 = p𝒳)
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace NumericalSituation
 
@@ -156,7 +158,7 @@ variable (D : QuotSituation B S hS) (N : NumericalSituation.{u, v, u} B S hS D.t
 /-- The category underlying `Quot^P_{F/X/B}`: the 2-fibre product over the big fppf site of the
 morphism `Quot_{F/X/B} ⟶ Coh_{X/B}` and the inclusion `Coh^P_{X/B} ⟶ Coh_{X/B}`. -/
 abbrev NumericalQuotObjects : Type (u + 1) :=
-  TwoFibreProductOver D.quotBasedCategory.p N.numericalBasedCategory.p
+  CategoryTheory.TwoFibreProductOver D.quotBasedCategory.p N.numericalBasedCategory.p
     (coherentBasedCategory D.toCoherentSituation.categoryData).p D.quotToCoherent.toFunctor
     N.numericalToCoherent.toFunctor
 
@@ -168,21 +170,21 @@ images in `Coh_{X/B}`. -/
 product over the site of Stacks 0040 of the morphism Quot ⟶ Coh and the inclusion Coh^P ⟶ Coh"]
 def numericalQuot : BasedCategory.{u + 1, u + 1} (BigFppfOver B S hS) :=
   BasedCategory.ofFunctor
-    (TwoFibreProductOver.structureFunctor D.quotBasedCategory.p N.numericalBasedCategory.p
+    (CategoryTheory.TwoFibreProductOver.structureFunctor D.quotBasedCategory.p N.numericalBasedCategory.p
       (coherentBasedCategory D.toCoherentSituation.categoryData).p D.quotToCoherent.toFunctor
       N.numericalToCoherent.toFunctor)
 
 /-- **The left vertical arrow `Quot^P_{F/X/B} ⟶ Quot_{F/X/B}`** of the square of Stacks 0DP6, as a
 1-morphism of categories over the big fppf site. -/
 def numericalQuotToQuot : D.numericalQuot N ⥤ᵇ D.quotBasedCategory where
-  toFunctor := TwoFibreProductOver.fst _ _ _ _ _
-  w := TwoFibreProductOver.fst_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.fst _ _ _ _ _
+  w := CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- **The upper arrow `Quot^P_{F/X/B} ⟶ Coh^P_{X/B}`** of the square of Stacks 0DP6, as a
 1-morphism of categories over the big fppf site. -/
 def numericalQuotToNumerical : D.numericalQuot N ⥤ᵇ N.numericalBasedCategory where
-  toFunctor := TwoFibreProductOver.snd _ _ _ _ _
-  w := TwoFibreProductOver.snd_comp_eq
+  toFunctor := CategoryTheory.TwoFibreProductOver.snd _ _ _ _ _
+  w := CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- **The 2-cell filling the square of Stacks 0DP6**: the two composites
 `Quot^P_{F/X/B} ⟶ Coh_{X/B}` are isomorphic, by the comparison isomorphism carried by the objects
@@ -190,7 +192,7 @@ of the fibre product. -/
 def numericalQuotSquareIso :
     (D.numericalQuotToQuot N).toFunctor ⋙ D.quotToCoherent.toFunctor ≅
       (D.numericalQuotToNumerical N).toFunctor ⋙ N.numericalToCoherent.toFunctor :=
-  TwoFibreProductOver.psiIso _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.psiIso _ _ _ _ _
 
 /-- The component of the filling 2-cell at an object of the fibre product is the comparison
 isomorphism it carries. -/
@@ -209,7 +211,7 @@ full subcategory of `Coh_{X/B}`. -/
 theorem faithful_numericalQuotToQuot : (D.numericalQuotToQuot N).toFunctor.Faithful :=
   let : Category.{u + 1} (CoherentObject D.toCoherentSituation) :=
     CoherentSituation.coherentCategory (modulePushforwardCoherence B S hS) D.toCoherentSituation
-  TwoFibreProductOver.faithful_fst_of_faithful
+  CategoryTheory.TwoFibreProductOver.faithful_fst_of_faithful
 
 /-- **The left vertical arrow `Quot^P_{F/X/B} ⟶ Quot_{F/X/B}` is full**: `Coh^P_{X/B}` is a full
 subcategory of `Coh_{X/B}`, so a morphism of `Quot_{F/X/B}` between objects of the fibre product
@@ -217,7 +219,7 @@ lifts. -/
 theorem full_numericalQuotToQuot : (D.numericalQuotToQuot N).toFunctor.Full :=
   let : Category.{u + 1} (CoherentObject D.toCoherentSituation) :=
     CoherentSituation.coherentCategory (modulePushforwardCoherence B S hS) D.toCoherentSituation
-  TwoFibreProductOver.full_fst D.quotToCoherent.w N.numericalToCoherent.w
+  CategoryTheory.TwoFibreProductOver.full_fst D.quotToCoherent.w N.numericalToCoherent.w
 
 /-- **The essential image of the left vertical arrow `Quot^P_{F/X/B} ⟶ Quot_{F/X/B}`**: a member
 `F_T ⟶ 𝒬` of `Quot_{F/X/B}` lifts to the fibre product exactly when the object `(T, 𝒬)` of
@@ -232,7 +234,7 @@ theorem exists_numericalQuot_x_eq_iff
       N.HasNumericalInvariants (D.cohObject x.T x.K x.mem) :=
   let : Category.{u + 1} (CoherentObject D.toCoherentSituation) :=
     CoherentSituation.coherentCategory (modulePushforwardCoherence B S hS) D.toCoherentSituation
-  TwoFibreProductOver.exists_x_eq_iff (Z := N.HasNumericalInvariants) D.quotToCoherent.w
+  CategoryTheory.TwoFibreProductOver.exists_x_eq_iff (Z := N.HasNumericalInvariants) D.quotToCoherent.w
     (fun e h => hQ e.hom h) x
 
 end QuotSituation
@@ -240,3 +242,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

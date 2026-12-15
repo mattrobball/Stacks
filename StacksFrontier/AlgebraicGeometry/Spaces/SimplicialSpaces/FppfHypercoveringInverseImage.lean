@@ -77,17 +77,19 @@ at the cartesian sheaves.
 * [Stacks Project, Tag 0D96](https://stacks.math.columbia.edu/tag/0D96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S)
 
 /-- **The inclusion `X_{spaces, étale} → (Spaces/X)_fppf` is continuous** for the topology of a
 big fppf site of algebraic spaces: an étale covering is an fppf covering (Stacks 0DFC). -/
@@ -147,11 +149,12 @@ theorem mem_essImage_spacesEtaleComparison_of_overMap
 end AlgebraicGeometry.BigFppfSpaceSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open Stacks.Topos.AbelianPushforward SimplicialSiteSituation.Augmentation
+open Stacks.Topos.AbelianPushforward _root_.Stacks.CategoryTheory.SimplicialSiteSituation.Augmentation
 open Stacks.CategoryTheory.Hypercovering
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0DGL on the inclusions `X_{spaces, étale} → (Spaces/X)_fppf`.** Let `f : Y ⟶ X` be a
 flat, locally finitely presented, surjective morphism of algebraic spaces over `S`, and `H` a sheaf
@@ -185,7 +188,7 @@ def IsFppfHypercovering.fullyFaithfulEtaleAugmentationInverseImage :
       IsIso (spacesEtaleComparisonMorphism (fppfTopology B S hS) X).adj.unit :=
     isIso_fppfComparison_unit
   have hffh := fullyFaithfulPhComparisonInverseImage (A := A) (fppfTopology B S hS) hX
-  have hffph := SimplicialOver.fullyFaithfulAugmentationInverseImage A.left A.hom
+  have hffph := CategoryTheory.SimplicialOver.fullyFaithfulAugmentationInverseImage A.left A.hom
     (fppfPretopology B S hS) (isHypercoveringAugmentation_of_isFppfHypercovering hA)
     (fppfPretopology_toGrothendieck B S hS)
   haveI := hX A.right
@@ -208,26 +211,26 @@ theorem IsFppfHypercovering.mem_essImage_etaleAugmentation_inverseImage
       IsIso (spacesEtaleComparisonMorphism (fppfTopology B S hS) X).adj.unit :=
     isIso_fppfComparison_unit
   have hffh := fullyFaithfulPhComparisonInverseImage (A := A) (fppfTopology B S hS) hX
-  let aph := SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom
+  let aph := CategoryTheory.SimplicialOver.augmentationMorphismOfTopoi (fppfTopology B S hS) A.left A.hom
   let F' := (phComparisonMorphism A (fppfTopology B S hS)).inverseImage.obj G
   have hF' := isCartesianOnSections_phComparison_inverseImage (A := A) (fppfTopology B S hS) hX hG
-  obtain ⟨H, ⟨e⟩⟩ := SimplicialOver.mem_essImage_augmentationInverseImage_of_isCartesianOnSections
+  obtain ⟨H, ⟨e⟩⟩ := CategoryTheory.SimplicialOver.mem_essImage_augmentationInverseImage_of_isCartesianOnSections
     A.left A.hom (fppfPretopology B S hS) (isHypercoveringAugmentation_of_isFppfHypercovering hA)
     (fppfPretopology_toGrothendieck B S hS) F' hF'
-  let a₀ : A.left.obj (op ⦋0⦌) ⟶ A.right := SimplicialOver.augmentationApp A.left A.hom (op ⦋0⦌)
-  have : (SimplicialOver.augmentationFibre A.left A.hom (op ⦋0⦌)).IsContinuous
+  let a₀ : A.left.obj (op ⦋0⦌) ⟶ A.right := CategoryTheory.SimplicialOver.augmentationApp A.left A.hom (op ⦋0⦌)
+  have : (CategoryTheory.SimplicialOver.augmentationFibre A.left A.hom (op ⦋0⦌)).IsContinuous
       ((fppfTopology B S hS).over (A.left.obj (op ⦋0⦌))) ((fppfTopology B S hS).over A.right) :=
     inferInstanceAs ((Over.map a₀).IsContinuous _ _)
   let eRestr : ((Over.map a₀).sheafPushforwardContinuous (Type (u + 1))
       ((fppfTopology B S hS).over (A.left.obj (op ⦋0⦌))) ((fppfTopology B S hS).over A.right)).obj
         H ≅ (phRestrict A (fppfTopology B S hS) (op ⦋0⦌)).obj F' :=
     (Functor.sheafPushforwardContinuousComp' (eqToIso
-        (SimplicialOver.ι_comp_augmentationFunctor A.left A.hom (op ⦋0⦌))) (Type (u + 1))
+        (CategoryTheory.SimplicialOver.ι_comp_augmentationFunctor A.left A.hom (op ⦋0⦌))) (Type (u + 1))
         ((fppfTopology B S hS).over (A.left.obj (op ⦋0⦌)))
-        (SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
+        (CategoryTheory.SimplicialOver.totalTopology (fppfTopology B S hS) A.left)
         ((fppfTopology B S hS).over A.right)).symm.app H ≪≫
       (phRestrict A (fppfTopology B S hS) (op ⦋0⦌)).mapIso
-        ((SimplicialOver.augmentationInverseImageIso A.left A.hom
+        ((CategoryTheory.SimplicialOver.augmentationInverseImageIso A.left A.hom
           (fppfTopology B S hS)).symm.app H ≪≫ e)
   have h₀ := (mem_essImage_phRestrict_inverseImage (fppfTopology B S hS) (op ⦋0⦌) G).ofIso
     eRestr.symm
@@ -256,7 +259,7 @@ theorem IsFppfHypercovering.etaleAugmentation_inverseImage_fullyFaithful :
   have := hff.faithful
   have hess : ∀ G, (etaleAugmentationMorphism A).inverseImage.essImage G ↔
       (etaleSituation A).IsCartesianSheaf G := fun G =>
-    ⟨fun ⟨K, ⟨e⟩⟩ => SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A) e
+    ⟨fun ⟨K, ⟨e⟩⟩ => CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A) e
       (isCartesianSheaf_totalMorphismOfTopoi_inverseImage (etaleSituation A) _ _
         (etaleAugmentation A) K),
       fun hG => hA.mem_essImage_etaleAugmentation_inverseImage hG⟩
@@ -271,9 +274,9 @@ Stacks 0DH6). For an fppf hypercovering `a : U → X`, the inverse image
 cartesian abelian sheaves, and the abelian direct image `a_*` is a quasi-inverse: the unit of
 `a⁻¹ ⊣ a_*` is invertible, and so is its counit at every cartesian abelian sheaf. -/
 theorem IsFppfHypercovering.etaleAugmentation_abelianInverseImage_fullyFaithful :
-    (Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
-      (Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
-      (∀ G, (Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
+    (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
+      (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
+      (∀ G, (CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
         (etaleSituation A).IsCartesianAbSheaf G) ∧
       (∀ F, IsIso ((abelianInverseImageAdjPushforward
         (etaleSimplicialSite A).totalTopology (etaleAugmentationMorphism A)).unit.app F)) ∧
@@ -297,7 +300,7 @@ theorem IsFppfHypercovering.etaleAugmentation_abelianInverseImage_fullyFaithful 
   have hff := adj.fullyFaithfulLOfIsIsoUnit
   refine ⟨hff.full, hff.faithful, fun G => ⟨fun ⟨K, ⟨e⟩⟩ => ?_, fun hG => ?_⟩, hunitAb,
     hcounitAb⟩
-  · exact SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A)
+  · exact CategoryTheory.SimplicialSiteSituation.isCartesianSheaf_of_iso (etaleSituation A)
       ((sheafCompose JU (forget AddCommGrpCat.{u + 1})).mapIso e)
       (isCartesianAbSheaf_totalInverseImageAb (etaleSituation A) _ _ (etaleAugmentation A) K)
   · have := hcounitAb G hG
@@ -307,7 +310,7 @@ theorem IsFppfHypercovering.etaleAugmentation_abelianInverseImage_fullyFaithful 
 an fppf hypercovering `a : U → X` (the content of Stacks 0DH6). -/
 theorem IsFppfHypercovering.mem_essImage_totalInverseImageAb
     (G : Sheaf (etaleSituation A).totalTopology AddCommGrpCat.{u + 1})
-    (hG : SimplicialSiteSituation.IsCartesianAbSheaf (etaleSituation A) G) :
+    (hG : CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf (etaleSituation A) G) :
     (totalInverseImageAb (etaleSituation A) _ _ (etaleAugmentation A)).essImage G :=
   (hA.etaleAugmentation_abelianInverseImage_fullyFaithful.2.2.1 G).2 hG
 
@@ -331,8 +334,9 @@ form `AlgebraicGeometry.Space.EffectiveFppfDescent`.
 -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Effective descent of spaces-étale sheaves along fppf coverings.** Along every morphism of
 algebraic spaces over `S` which is surjective, flat and locally of finite presentation, sheaves on
@@ -431,13 +435,13 @@ theorem smallEtale_inverseImage_fullyFaithful (hyp : IsFppfHypercovering A) :
           (SmallEtale.topology B S hS A.right.obj)
           (SpacesEtale.topology B S hS A.right)).asEquivalence).inverse ⋙
           (etaleAugmentationMorphism A).inverseImage).essImage G ↔
-        SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G) ∧
+        CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G) ∧
       (∀ F, IsIso (((((comparisonFunctor B S hS A.right).sheafPushforwardContinuous
           (Type (u + 1))
           (SmallEtale.topology B S hS A.right.obj)
           (SpacesEtale.topology B S hS A.right)).asEquivalence).symm.toAdjunction.comp
         (etaleAugmentationMorphism A).adj).unit.app F)) ∧
-      (∀ G, SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G →
+      (∀ G, CategoryTheory.SimplicialSiteSituation.IsCartesianSheaf (etaleSimplicialSite A).situation G →
         IsIso (((((comparisonFunctor B S hS A.right).sheafPushforwardContinuous
           (Type (u + 1))
           (SmallEtale.topology B S hS A.right.obj)
@@ -461,25 +465,25 @@ theorem smallEtale_abelianInverseImage_fullyFaithful (hyp : IsFppfHypercovering 
           AddCommGrpCat.{u + 1}
           (SmallEtale.topology B S hS A.right.obj)
           (SpacesEtale.topology B S hS A.right)).asEquivalence).inverse ⋙
-        Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
+        CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Full ∧
       ((((comparisonFunctor B S hS A.right).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1}
           (SmallEtale.topology B S hS A.right.obj)
           (SpacesEtale.topology B S hS A.right)).asEquivalence).inverse ⋙
-        Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
+        CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).Faithful ∧
       (∀ G, ((((comparisonFunctor B S hS A.right).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1}
           (SmallEtale.topology B S hS A.right.obj)
           (SpacesEtale.topology B S hS A.right)).asEquivalence).inverse ⋙
-          Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
-        SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G) ∧
+          CategoryTheory.Sites.abelianInverseImage (etaleAugmentationMorphism A)).essImage G ↔
+        CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G) ∧
       (∀ F, IsIso (((((comparisonFunctor B S hS A.right).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1}
           (SmallEtale.topology B S hS A.right.obj)
           (SpacesEtale.topology B S hS A.right)).asEquivalence).symm.toAdjunction.comp
         (Stacks.Topos.AbelianPushforward.abelianInverseImageAdjPushforward
           (etaleSimplicialSite A).totalTopology (etaleAugmentationMorphism A))).unit.app F)) ∧
-      (∀ G, SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G →
+      (∀ G, CategoryTheory.SimplicialSiteSituation.IsCartesianAbSheaf (etaleSimplicialSite A).situation G →
         IsIso (((((comparisonFunctor B S hS A.right).sheafPushforwardContinuous
           AddCommGrpCat.{u + 1}
           (SmallEtale.topology B S hS A.right.obj)
@@ -493,3 +497,4 @@ end EtaleComponent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

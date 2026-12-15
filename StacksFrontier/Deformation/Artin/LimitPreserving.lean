@@ -44,7 +44,8 @@ object and morphism universes to a common universe containing the index category
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 namespace Deformation.Artin
 
@@ -53,31 +54,31 @@ universe u v w uC vC uX vX
 section Comparison
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.chosenPullbacks
+  CategoryTheory.Functor.chosenPullbacks
 
 variable {C : Type uC} [Category.{vC} C] {X : Type uX} [Category.{vX} X]
   (p : X ⥤ C) [p.IsFibered]
 
 /-- Evaluation of the split fibre in the original fibre; it is an equivalence of categories
 (`CategoryTheory.Functor.SplitFiber.fiberEquiv`). -/
-public noncomputable def evaluateSplitFiber (V : C) : p.SplitFiber V ⥤ p.Fiber V :=
-  Functor.SplitFiber.evaluation p V
+public noncomputable def evaluateSplitFiber (V : C) : (CategoryTheory.Functor.SplitFiber p V) ⥤ p.Fiber V :=
+  CategoryTheory.Functor.SplitFiber.evaluation p V
 
 /-- The comparison between iterated pullback and restriction in the split model commutes with
 the projection to the first pullback. -/
 @[reassoc]
-public lemma pullbackComparison_proj {V W : C} (g : W ⟶ V) (x : p.SplitFiber V) :
+public lemma pullbackComparison_proj {V W : C} (g : W ⟶ V) (x : (CategoryTheory.Functor.SplitFiber p V)) :
     Functor.Fiber.fiberInclusion.map
-        (Functor.pullbackFiberCompIso x.obj x.hom g).hom ≫
-        Functor.pullbackFiberProj x.obj x.hom g =
+        (CategoryTheory.Functor.pullbackFiberCompIso x.obj x.hom g).hom ≫
+        CategoryTheory.Functor.pullbackFiberProj x.obj x.hom g =
       Functor.IsPreFibered.pullbackMap x.toFiber.property g :=
-  Functor.SplitFiber.pullbackFiberCompIso_hom_pullbackFiberProj p g x
+  CategoryTheory.Functor.SplitFiber.pullbackFiberCompIso_hom_pullbackFiberProj p g x
 
 /-- Evaluation intertwines strict restriction in the split model with the pullback functor. -/
 public noncomputable def evaluatePullbackIso {V W : C} (g : W ⟶ V) :
-    evaluateSplitFiber p V ⋙ (Functor.chosenPullbacks p).pullbackFunctor g ≅
-      Functor.SplitFiber.restrict p g ⋙ evaluateSplitFiber p W :=
-  Functor.SplitFiber.evaluationPullbackIso p g
+    evaluateSplitFiber p V ⋙ (CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor g ≅
+      CategoryTheory.Functor.SplitFiber.restrict p g ⋙ evaluateSplitFiber p W :=
+  CategoryTheory.Functor.SplitFiber.evaluationPullbackIso p g
 
 variable {I : Type v} [Category.{w} I] (D : I ⥤ C)
 
@@ -85,7 +86,7 @@ variable {I : Type v} [Category.{w} I] (D : I ⥤ C)
 model and a universe lift. -/
 public noncomputable def fiberDiagram : Iᵒᵖ ⥤
     Cat.{max v w vX uC uX vC, max v w vX uC uX vC} :=
-  D.op ⋙ Functor.splitPresheaf p ⋙ Cat.asSmallFunctor.{max v w}
+  D.op ⋙ CategoryTheory.Functor.splitPresheaf p ⋙ Cat.asSmallFunctor.{max v w}
 
 /-- The diagram of fibres has a colimit in `Cat`. -/
 public instance : HasColimit (fiberDiagram p D) := by
@@ -96,17 +97,17 @@ public instance : HasColimit (fiberDiagram p D) := by
 
 /-- The cone projections induce restriction from each stage to the cone point. -/
 public noncomputable def fiberCocone (c : Cone D) : Cocone (fiberDiagram p D) where
-  pt := ((Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).obj (op c.pt)
+  pt := ((CategoryTheory.Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).obj (op c.pt)
   ι :=
-    { app i := ((Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
+    { app i := ((CategoryTheory.Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
         (c.π.app i.unop).op
       naturality := by
         intro i j f
-        change ((Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
+        change ((CategoryTheory.Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
             (D.map f.unop).op ≫
-          ((Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
+          ((CategoryTheory.Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
             (c.π.app j.unop).op =
-          ((Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
+          ((CategoryTheory.Functor.splitPresheaf p) ⋙ Cat.asSmallFunctor.{max v w}).map
             (c.π.app i.unop).op ≫ 𝟙 _
         rw [← Functor.map_comp, ← op_comp, c.w f.unop, Category.comp_id] }
 
@@ -121,7 +122,7 @@ public noncomputable def colimitComparison (c : Cone D) :
 followed by evaluation in the original fibre. -/
 public lemma colimitComparison_ι (c : Cone D) (i : I) :
     (colimit.ι (fiberDiagram p D) (op i)).toFunctor ⋙ colimitComparison p D c =
-      AsSmall.down ⋙ Functor.SplitFiber.restrict p (c.π.app i) ⋙
+      AsSmall.down ⋙ CategoryTheory.Functor.SplitFiber.restrict p (c.π.app i) ⋙
         evaluateSplitFiber p c.pt := by
   rw [colimitComparison, ← Functor.assoc, ← Cat.Hom.comp_toFunctor, colimit.ι_desc]
   rfl
@@ -131,7 +132,7 @@ followed by pullback along the corresponding cone projection. -/
 public noncomputable def colimitComparisonStageIso (c : Cone D) (i : I) :
     (colimit.ι (fiberDiagram p D) (op i)).toFunctor ⋙ colimitComparison p D c ≅
       AsSmall.down ⋙ evaluateSplitFiber p (D.obj i) ⋙
-        (Functor.chosenPullbacks p).pullbackFunctor (c.π.app i) :=
+        (CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor (c.π.app i) :=
   eqToIso (colimitComparison_ι p D c i) ≪≫
     Functor.isoWhiskerLeft AsSmall.down (evaluatePullbackIso p (c.π.app i)).symm
 
@@ -142,15 +143,16 @@ limit of affine schemes the canonical comparison `colim 𝒳_{Tᵢ} ⥤ 𝒳_T` 
 of categories. -/
 @[stacks 07XL]
 public abbrev IsLimitPreserving
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX}
-      (BigFppfOver B S hS)) : Prop :=
+    (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX}
+      (AlgebraicGeometry.BigFppfOver B S hS)) : Prop :=
   letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   ∀ (I : Type v) [Category.{w} I] [IsCofiltered I]
-    (D : I ⥤ BigAffineFppf B S hS) (c : Cone D),
-    IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c) →
+    (D : I ⥤ AlgebraicGeometry.BigAffineFppf B S hS) (c : Cone D),
+    IsLimit ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).mapCone c) →
       (colimitComparison 𝒳.val.p
-        (D ⋙ BigAffineFppf.inclusion B S hS)
-        ((BigAffineFppf.inclusion B S hS).mapCone c)).IsEquivalence
+        (D ⋙ AlgebraicGeometry.BigAffineFppf.inclusion B S hS)
+        ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).mapCone c)).IsEquivalence
 
 end Deformation.Artin
+end Stacks

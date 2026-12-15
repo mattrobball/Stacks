@@ -45,13 +45,15 @@ algebraic-stack clause of Tag 05UN is applied to that inclusion.
 * [Stacks Project, Tag 04S6](https://stacks.math.columbia.edu/tag/04S6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -69,7 +71,7 @@ private theorem exists_isOpenCurvesLocus_open_over {P : ObjectProperty (CurveFam
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒳.val.val.obj)
     (hy : y ⋙ 𝒳.val.val.p = Over.map U.hom) :
     ∃ V : BigFppfOver B U.left.obj U.left.property,
-      IsOpenImmersion (B.inclusion.map V.hom) ∧
+      AlgebraicGeometry.IsOpenImmersion (B.inclusion.map V.hom) ∧
       ∀ T : BigFppfOver B U.left.obj U.left.property,
         P (E.inverse.obj (y.obj T)) ↔ Nonempty (T ⟶ V) := by
   classical
@@ -81,10 +83,10 @@ private theorem exists_isOpenCurvesLocus_open_over {P : ObjectProperty (CurveFam
   let β := curveFamilyBaseIsoAt B hZ 𝒳 E hE U y hy
   let j' : V ⟶ U := j ≫ β.hom
   let V' : BigFppfOver B U.left.obj U.left.property := Over.mk j'.left
-  have hj' : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j') := by
-    change IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
+  have hj' : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j') := by
+    change AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map (j ≫ β.hom))
     rw [Functor.map_comp]
-    have : IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) := hj
+    have : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) := hj
     infer_instance
   refine ⟨V', hj', fun T => ?_⟩
   let t : T ⟶ T₀ := Over.homMk T.hom rfl
@@ -155,8 +157,8 @@ def curvesOpenSubstackOfIsOpenCurvesLocus {P : ObjectProperty (CurveFamily B hZ)
       let R := propertyPresheaf.{u} (fun T => Q (y.obj T)) (fun f => hpre (y.map f))
       let eQ := fullSubcategoryBaseChangePresheafEquivalence
         𝒳.val.val.p (Over.map U.hom) y hy Q hpre
-      have hp : (TwoFibreProductOver.fst (Over.map U.hom)
-          (Q.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p y Q.ι).IsFiberedInGroupoids :=
+      have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
+          (Q.ι ⋙ 𝒳.val.val.p) 𝒳.val.val.p y Q.ι)) :=
         StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver eQ
           (elementsProjection_isFiberedInSetoids R).isFiberedInGroupoids
       let e : F ≅ R := presheafIsoOfEquivalenceOver hp F R (Classical.choice heF) eQ
@@ -211,3 +213,4 @@ theorem curvesOpenSubstackOfIsOpenCurvesLocus_mono
 end AlgebraicGeometry
 
 end
+end Stacks

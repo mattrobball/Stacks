@@ -23,21 +23,23 @@ These describe, in terms of fields, the open subgroups controlling a continuous 
 uniform in the constant field.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An element of `Gal(L/K)` commutes with the structure morphism `Spec L ⟶ Spec K`. -/
 theorem spec_map_algEquiv_comp_spec_map_algebraMap {K L : Type u} [Field K] [Field L]
     [Algebra K L] (σ : Gal(L/K)) :
-    Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) =
-      Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext z
   exact σ.commutes z
@@ -51,20 +53,20 @@ variable (K L Ω : Type u) [Field K] [Field L] [Field Ω] [Algebra K L] [IsSepCl
 The fibre at `Spec Ω` is identified with the `L`-points (`finiteEtaleFiberIso`,
 `separableFiberEquiv`), on which `σ` acts by `f ↦ Spec σ ≫ f`
 (`galoisEquivEtaleFundamentalGroup_apply`). -/
-theorem galoisEquivEtaleFundamentalGroup_apply_eq_self_iff (Y : FiniteEtaleOver (Spec (.of K)))
+theorem galoisEquivEtaleFundamentalGroup_apply_eq_self_iff (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))
     (σ : Gal(L/K)) :
     (∀ p : (finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω)).obj Y,
       (((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app Y).hom p = p) ↔
-    ∀ f : Spec (.of L) ⟶ Y.left, f ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) →
-      Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f = f := by
+    ∀ f : AlgebraicGeometry.Spec (.of L) ⟶ Y.left, f ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) →
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f = f := by
   let e := separableFiberEquiv K L Ω Y
   refine ⟨fun h f hf => ?_, fun h p => ?_⟩
-  · have hσf : (Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f) ≫ Y.hom =
-        Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
+  · have hσf : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f) ≫ Y.hom =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
       rw [Category.assoc, hf, spec_map_algEquiv_comp_spec_map_algebraMap]
-    have hp : ∀ g (hg : g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L))),
+    have hp : ∀ g (hg : g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))),
         ((finiteEtaleFiberIso K L Ω).hom.app Y (e.symm ⟨g, hg⟩)).val =
-          Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ g := fun g hg => by
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ g := fun g hg => by
       rw [finiteEtaleFiberIso_apply]
       change _ ≫ (e (e.symm ⟨g, hg⟩)).val = _
       rw [Equiv.apply_symm_apply]
@@ -77,7 +79,7 @@ theorem galoisEquivEtaleFundamentalGroup_apply_eq_self_iff (Y : FiniteEtaleOver 
   · let y := (finiteEtaleFiberIso K L Ω).inv.app Y p
     have hy : (finiteEtaleFiberIso K L Ω).hom.app Y y = p :=
       congrArg (fun φ => φ p) (congrArg (fun η => η.app Y) (finiteEtaleFiberIso K L Ω).inv_hom_id)
-    have hp : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ (e y).val := by
+    have hp : p.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ (e y).val := by
       rw [← hy]
       exact finiteEtaleFiberIso_apply K L Ω Y y
     apply Subtype.ext
@@ -86,7 +88,7 @@ theorem galoisEquivEtaleFundamentalGroup_apply_eq_self_iff (Y : FiniteEtaleOver 
 /-- **The elements of `Gal(L/K)` acting trivially on a geometric fibre form an open set**: a
 finite intersection of preimages of stabilizers, which are open (Tag 03VE). -/
 theorem isOpen_setOf_forall_galoisEquivEtaleFundamentalGroup_apply_eq
-    (W : FiniteEtaleOver (Spec (.of K))) :
+    (W : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K))) :
     IsOpen {σ : Gal(L/K) |
       ∀ p : (finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω)).obj W,
         (((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app W).hom p = p} := by
@@ -96,7 +98,7 @@ theorem isOpen_setOf_forall_galoisEquivEtaleFundamentalGroup_apply_eq
         (((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app W).hom p = p} =
       ⋂ p : (finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω)).obj W,
         (galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
-          (MulAction.stabilizer (EtaleFundamentalGroup (Spec (.of K))
+          (MulAction.stabilizer (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of K))
             (algebraicClosureGeometricPoint K Ω)) p : Set _) := by
     ext σ
     simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_preimage, SetLike.mem_coe,
@@ -111,21 +113,21 @@ end Field
 
 section Induced
 
-variable {X : Scheme.{u}} [ConnectedSpace X] (K L Ω : Type u) [Field K] [Field L] [Field Ω]
+variable {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (K L Ω : Type u) [Field K] [Field L] [Field Ω]
   [Algebra K L] [IsSepClosure K L] [Algebra L Ω] [Algebra K Ω] [IsScalarTower K L Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
 
 /-- **An element fixing every `L`-point of `Y` over `J` acts trivially on `F_x̄(Y)`**, through any
 homomorphism `Φ : π₁(Spec K) → π₁(X, x̄)` induced by base change along `J : Spec K ⟶ X`: an
 `L`-point of `J*Y` over `K` is determined by its `L`-point of `Y` and its structure map. -/
-theorem forall_apply_eq_of_forall_spec_comp_eq {x : GeometricPoint X} (J : Spec (.of K) ⟶ X)
-    {Φ : EtaleFundamentalGroup (Spec (.of K)) (algebraicClosureGeometricPoint K Ω) →*
+theorem forall_apply_eq_of_forall_spec_comp_eq {x : GeometricPoint X} (J : AlgebraicGeometry.Spec (.of K) ⟶ X)
+    {Φ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of K)) (algebraicClosureGeometricPoint K Ω) →*
       EtaleFundamentalGroup X x}
     (hΦ : IsEtaleFundamentalGroupHomInducedBy (finiteEtaleBaseChange J) Φ) (Y : FiniteEtaleOver X)
     (σ : Gal(L/K))
-    (hσ : ∀ g : Spec (.of L) ⟶ Y.left,
-      g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ J →
-        Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g) :
+    (hσ : ∀ g : AlgebraicGeometry.Spec (.of L) ⟶ Y.left,
+      g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ J →
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g) :
     ∀ w : (finiteEtaleFiberFunctor x).obj Y,
       ((Φ (galoisEquivEtaleFundamentalGroup K L Ω σ)).asIso.app Y).hom w = w := by
   obtain ⟨T, hT⟩ := hΦ
@@ -133,9 +135,9 @@ theorem forall_apply_eq_of_forall_spec_comp_eq {x : GeometricPoint X} (J : Spec 
   rw [hT]
   have htriv := (galoisEquivEtaleFundamentalGroup_apply_eq_self_iff K L Ω
     ((finiteEtaleBaseChange J).obj Y) σ).2 (fun f hf => by
-      let f' : Spec (.of L) ⟶ pullback Y.hom J := f
-      have hf' : f' ≫ pullback.snd Y.hom J = Spec.map (CommRingCat.ofHom (algebraMap K L)) := hf
-      change Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f' = f'
+      let f' : AlgebraicGeometry.Spec (.of L) ⟶ pullback Y.hom J := f
+      have hf' : f' ≫ pullback.snd Y.hom J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) := hf
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f' = f'
       apply pullback.hom_ext
       · rw [Category.assoc]
         exact hσ _ (by rw [Category.assoc, pullback.condition, ← Category.assoc, hf'])
@@ -146,20 +148,20 @@ theorem forall_apply_eq_of_forall_spec_comp_eq {x : GeometricPoint X} (J : Spec 
 omit [ConnectedSpace X] in
 /-- **Conversely, an element acting trivially on the geometric fibre of `J*Y` fixes every
 `L`-point of `Y` over `J`.** -/
-theorem forall_spec_comp_eq_of_forall_apply_eq (J : Spec (.of K) ⟶ X) (Y : FiniteEtaleOver X)
+theorem forall_spec_comp_eq_of_forall_apply_eq (J : AlgebraicGeometry.Spec (.of K) ⟶ X) (Y : FiniteEtaleOver X)
     (σ : Gal(L/K))
     (h : ∀ p : (finiteEtaleFiberFunctor (algebraicClosureGeometricPoint K Ω)).obj
       ((finiteEtaleBaseChange J).obj Y),
         (((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app _).hom p = p)
-    (g : Spec (.of L) ⟶ Y.left)
-    (hg : g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ J) :
-    Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g := by
+    (g : AlgebraicGeometry.Spec (.of L) ⟶ Y.left)
+    (hg : g ≫ Y.hom = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ J) :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = g := by
   have h1 := (galoisEquivEtaleFundamentalGroup_apply_eq_self_iff K L Ω _ σ).1 h
-    (pullback.lift g (Spec.map (CommRingCat.ofHom (algebraMap K L))) hg) (pullback.lift_snd _ _ _)
-  have h2 : (Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
-      (pullback.lift g (Spec.map (CommRingCat.ofHom (algebraMap K L))) hg :
-        Spec (.of L) ⟶ pullback Y.hom J)) ≫ pullback.fst Y.hom J =
-      pullback.lift g (Spec.map (CommRingCat.ofHom (algebraMap K L))) hg ≫ pullback.fst Y.hom J :=
+    (pullback.lift g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) hg) (pullback.lift_snd _ _ _)
+  have h2 : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫
+      (pullback.lift g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) hg :
+        AlgebraicGeometry.Spec (.of L) ⟶ pullback Y.hom J)) ≫ pullback.fst Y.hom J =
+      pullback.lift g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K L))) hg ≫ pullback.fst Y.hom J :=
     congrArg (· ≫ pullback.fst Y.hom J) h1
   rwa [Category.assoc, pullback.lift_fst] at h2
 
@@ -168,3 +170,4 @@ end Induced
 end AlgebraicGeometry
 
 end
+end Stacks

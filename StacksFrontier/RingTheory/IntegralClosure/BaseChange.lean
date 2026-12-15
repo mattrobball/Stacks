@@ -115,7 +115,7 @@ This is Mathlib's `TensorProduct.toIntegralClosure_bijective_of_smooth`, which c
 `@[stacks]` tag upstream. See the module docstring.",
   ega "IV 18.12.15" "more general",
   ega "IV 6.14.5" "smooth base change"]
-public theorem toIntegralClosure_bijective {R S B : Type*} [CommRing R] [CommRing S] [CommRing B]
+public theorem _root_.Stacks.Algebra.Smooth.toIntegralClosure_bijective {R S B : Type*} [CommRing R] [CommRing S] [CommRing B]
     [Algebra R S] [Algebra R B] [Algebra.Smooth R S] :
     Function.Bijective (TensorProduct.toIntegralClosure R S B) :=
   Stacks.IntegralClosure.SmoothBaseChange.solution
@@ -368,7 +368,7 @@ spelled as a colimit over a directed nonempty preorder, presented by an `R`-alge
 `DirectLimit G F ≃ₐ[R] S` so that the conclusion is about an abstract `S`; the isomorphism of the
 tag is bijectivity of Mathlib's canonical map `TensorProduct.toIntegralClosure`, as in the smooth
 case 03GG. See the module docstring."]
-public theorem TensorProduct.toIntegralClosure_bijective_of_directLimit
+public theorem _root_.Stacks.TensorProduct.toIntegralClosure_bijective_of_directLimit
     {R S B : Type*} [CommRing R] [CommRing S] [CommRing B] [Algebra R S] [Algebra R B]
     {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {G : ι → Type*} [∀ i, CommRing (G i)] [∀ i, Algebra R (G i)]
@@ -387,14 +387,14 @@ public theorem TensorProduct.toIntegralClosure_bijective_of_directLimit
 (`TensorProduct.toIntegralClosure_bijective_of_smooth`).",
   ega "IV 6.14.5" "colimit of smooth base",
   ega "IV 18.12.15"]
-public theorem TensorProduct.toIntegralClosure_bijective_of_directLimit_smooth
+public theorem _root_.Stacks.TensorProduct.toIntegralClosure_bijective_of_directLimit_smooth
     {R S B : Type*} [CommRing R] [CommRing S] [CommRing B] [Algebra R S] [Algebra R B]
     {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
     {G : ι → Type*} [∀ i, CommRing (G i)] [∀ i, Algebra R (G i)] [∀ i, Algebra.Smooth R (G i)]
     (F : ∀ i j, i ≤ j → (G i →ₐ[R] G j)) [DirectedSystem G fun i j h ↦ F i j h]
     (e : DirectLimit G F ≃ₐ[R] S) :
     Function.Bijective (TensorProduct.toIntegralClosure R S B) :=
-  toIntegralClosure_bijective_of_directLimit F e fun _ ↦
+  Stacks.TensorProduct.toIntegralClosure_bijective_of_directLimit F e fun _ ↦
     TensorProduct.toIntegralClosure_bijective_of_smooth
 
 end

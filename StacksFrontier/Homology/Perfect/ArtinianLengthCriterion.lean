@@ -43,7 +43,8 @@ No `@[stacks]` attribute is carried: these are tools.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u v
 
@@ -77,7 +78,7 @@ theorem length_homology_le_of_isArtinianRing (i : ℤ) :
         Module.length A A := by
   obtain ⟨-, -, -, P, -, ⟨hPX, ⟨e⟩⟩, -⟩ :=
     exists_unique_boundedAbove_free_complex_representing.{u, v} K hK
-  rw [(homologyIsoOfModel e i).moduleCat_length_eq]
+  rw [(CategoryTheory.Iso.moduleCat_length_eq (homologyIsoOfModel e i))]
   exact CochainComplex.moduleCat_length_homology_le_of_free.{v} P _ hPX i
 
 /-- **The length criterion for free cohomology over an Artinian local ring.** For a
@@ -101,12 +102,13 @@ theorem length_homology_eq_iff_free_of_isArtinianRing :
       exists_unique_boundedAbove_free_complex_representing.{u, v} K hK
     have hd := CochainComplex.moduleCat_d_eq_zero_of_length_homology_eq_of_free.{v} P _ hPX
       Module.length_ne_top (fun j => by
-        rw [← (homologyIsoOfModel e j).moduleCat_length_eq]; exact h j)
-    exact ⟨homologyIsoOfModel e i ≪≫ P.moduleCatHomologyIsoXOfDEqZero hd i ≪≫ (hPX i).some⟩
+        rw [← (CategoryTheory.Iso.moduleCat_length_eq (homologyIsoOfModel e j))]; exact h j)
+    exact ⟨homologyIsoOfModel e i ≪≫ (CochainComplex.moduleCatHomologyIsoXOfDEqZero P hd i) ≪≫ (hPX i).some⟩
   · intro h i
-    rw [(h i).some.moduleCat_length_eq]
+    rw [(CategoryTheory.Iso.moduleCat_length_eq (h i).some)]
     exact Module.length_ulift_fin_pi A _
 
 end StandardModel
 
 end StacksDraft.Perfect
+end Stacks

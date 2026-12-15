@@ -34,17 +34,19 @@ underlying morphism of schemes is a spectrum map acts.
   a spectrum map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace CoherentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : CoherentSituation B S hS)
 
 attribute [local instance] cohCategory
@@ -92,25 +94,25 @@ theorem toBaseElements_comp_p :
 
 /-- The maps on global sections induced by `eqToHom e` and `eqToHom e.symm` compose to the
 identity. -/
-theorem appTop_eqToHom_comp {X Y : Scheme.{u}} (e : X = Y) :
+theorem appTop_eqToHom_comp {X Y : AlgebraicGeometry.Scheme.{u}} (e : X = Y) :
     (eqToHom e).appTop ≫ (eqToHom e.symm).appTop = 𝟙 _ := by
   subst e
   rfl
 
 /-- The identification `A ⟶ Γ(T, 𝒪_T)` for a test scheme whose underlying scheme is `Spec A`. -/
 def testRingOfSpec (T : SchemesOver D.Y) {A : CommRingCat.{u}}
-    (e : (BigFppfOver.toScheme B S hS).obj T.left = Spec A) : A ⟶ D.testRing T :=
-  ((Scheme.ΓSpecIso A).symm ≪≫ Scheme.Γ.mapIso (eqToIso e).op).hom
+    (e : (BigFppfOver.toScheme B S hS).obj T.left = AlgebraicGeometry.Spec A) : A ⟶ D.testRing T :=
+  ((AlgebraicGeometry.Scheme.ΓSpecIso A).symm ≪≫ AlgebraicGeometry.Scheme.Γ.mapIso (eqToIso e).op).hom
 
 /-- `testRingOfSpec T e` is the inverse of `Scheme.ΓSpecIso A` followed by the map on global
 sections induced by `eqToHom e`. -/
 theorem testRingOfSpec_eq (T : SchemesOver D.Y) {A : CommRingCat.{u}}
-    (e : (BigFppfOver.toScheme B S hS).obj T.left = Spec A) :
-    D.testRingOfSpec T e = (Scheme.ΓSpecIso A).inv ≫ (eqToHom e).appTop := rfl
+    (e : (BigFppfOver.toScheme B S hS).obj T.left = AlgebraicGeometry.Spec A) :
+    D.testRingOfSpec T e = (AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ (eqToHom e).appTop := rfl
 
 /-- The map `testRingOfSpec T e : A ⟶ D.testRing T` is bijective. -/
 theorem bijective_testRingOfSpec (T : SchemesOver D.Y) {A : CommRingCat.{u}}
-    (e : (BigFppfOver.toScheme B S hS).obj T.left = Spec A) :
+    (e : (BigFppfOver.toScheme B S hS).obj T.left = AlgebraicGeometry.Spec A) :
     Function.Bijective (D.testRingOfSpec T e) :=
   ConcreteCategory.bijective_of_isIso (Iso.hom _ : A ⟶ D.testRing T)
 
@@ -118,13 +120,13 @@ theorem bijective_testRingOfSpec (T : SchemesOver D.Y) {A : CommRingCat.{u}}
 of a ring map is that ring map**, read through the identifications of the two rings of global
 functions. -/
 theorem siteΓ_testRingOfSpec {T₁ T₀ : SchemesOver D.Y} (g : T₁.left ⟶ T₀.left)
-    {A₀ A₁ : CommRingCat.{u}} (e₀ : (BigFppfOver.toScheme B S hS).obj T₀.left = Spec A₀)
-    (e₁ : (BigFppfOver.toScheme B S hS).obj T₁.left = Spec A₁) (φ : A₀ ⟶ A₁)
-    (hg : (BigFppfOver.toScheme B S hS).map g = eqToHom e₁ ≫ Spec.map φ ≫ eqToHom e₀.symm) :
+    {A₀ A₁ : CommRingCat.{u}} (e₀ : (BigFppfOver.toScheme B S hS).obj T₀.left = AlgebraicGeometry.Spec A₀)
+    (e₁ : (BigFppfOver.toScheme B S hS).obj T₁.left = AlgebraicGeometry.Spec A₁) (φ : A₀ ⟶ A₁)
+    (hg : (BigFppfOver.toScheme B S hS).map g = eqToHom e₁ ≫ AlgebraicGeometry.Spec.map φ ≫ eqToHom e₀.symm) :
     D.testRingOfSpec T₀ e₀ ≫ siteΓ g = φ ≫ D.testRingOfSpec T₁ e₁ := by
   rw [testRingOfSpec_eq, testRingOfSpec_eq, siteΓ, hg]
-  simp only [Scheme.Hom.comp_appTop, Category.assoc]
-  rw [reassoc_of% (appTop_eqToHom_comp e₀), ← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality,
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_appTop, Category.assoc]
+  rw [reassoc_of% (appTop_eqToHom_comp e₀), ← Category.assoc, ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality,
     Category.assoc]
 
 end CoherentSituation
@@ -132,3 +134,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -30,7 +30,7 @@ opens form a basis of `S`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (twistingSheaf degreeSection)
 open Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
@@ -155,8 +155,8 @@ public theorem isZero_pushforward_twist_of_neg {n : ℕ} (hn : 0 < n)
 [Stacks, Tag 05TD] followed by the inverse of `ψ_k`. -/
 public def zeroIso {n : ℕ} (hn : 0 < n)
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) (k : ℕ) :
-    ((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
+    ((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase))
       0).obj (D.algebra.piece (k : ℤ)) ≅
       (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece (k : ℤ) :=
   haveI := isIso_psi E hqc D hn hfree k
@@ -165,8 +165,8 @@ public def zeroIso {n : ℕ} (hn : 0 < n)
 /-- **`R⁰π_* 𝒪_{𝐏(E)}(d) = 0` for `d < 0`.** -/
 public theorem isZero_rightDerivedPlus_zero_of_neg {n : ℕ} (hn : 0 < n)
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) {d : ℤ} (hd : d < 0) :
-    IsZero (((Scheme.Modules.pushforward
-        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase).rightDerivedPlus
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward
+        (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase))
       0).obj (D.algebra.piece d)) :=
   (isZero_pushforward_twist_of_neg E hqc D hn hfree hd).of_iso
     ((Stacks.RightDerivedPlus.rightDerivedPlusZeroIso _).app _)

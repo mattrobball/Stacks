@@ -66,11 +66,11 @@ morphism `h : Y' ⟶ Y` over `X`: over an étale `X`-scheme `W` it pulls a local
 def locallyConstantPushforwardMap {X Y Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X)
     (h : Y' ⟶ Y) (hh : h ≫ f = f') :
     (etaleModuleDirectImage.{u, r} Λ f).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M) ⟶
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M) ⟶
       (etaleModuleDirectImage.{u, r} Λ f').obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y' M) where
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y' M) where
   hom := Functor.whiskerRight (NatTrans.op (pullbackMapNatTrans f f' h hh))
-    (locallyConstantMapsModule.{u, max (u + 1) r} Λ M)
+    (AlgebraicGeometry.locallyConstantMapsModule.{u, max (u + 1) r} Λ M)
 
 /-- The comparison map on sections over `W`. -/
 theorem locallyConstantPushforwardMap_hom_app {X Y Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X)
@@ -121,11 +121,11 @@ def pullbackFstNatTrans {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) :
 /-- The comparison `𝓛_Y(M) ⟶ g_* 𝓛_{Y'}(M)` for a morphism `g : Y' ⟶ Y`: over an étale
 `Y`-scheme `W` it pulls a locally constant map on `W` back to `W ×_Y Y'`. -/
 def locallyConstantToDirectImage {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) :
-    smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M ⟶
+    AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y M ⟶
       (etaleModuleDirectImage.{u, r} Λ g).obj
-        (smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y' M) where
+        (AlgebraicGeometry.smallEtaleLocallyConstantMapsModuleSheaf.{u, r} Λ Y' M) where
   hom := Functor.whiskerRight (NatTrans.op (pullbackFstNatTrans g))
-    (locallyConstantMapsModule.{u, max (u + 1) r} Λ M)
+    (AlgebraicGeometry.locallyConstantMapsModule.{u, max (u + 1) r} Λ M)
 
 /-- The comparison `𝓛_Y(M) ⟶ g_* 𝓛_{Y'}(M)` on sections over `W`. -/
 theorem locallyConstantToDirectImage_hom_app {Y Y' : Scheme.{u}} (g : Y' ⟶ Y) (W : Y.Etale) :

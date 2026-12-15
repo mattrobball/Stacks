@@ -21,9 +21,10 @@ local dimension is the same everywhere.
 * `AlgebraicGeometry.GoodNeighbourhood.subschemeSmoothAt_of_smoothAt`: the statement above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace Stacks.Chow
+open _root_.CategoryTheory _root_.AlgebraicGeometry _root_.Opposite _root_.TopologicalSpace Stacks.Chow
 
 universe u
 
@@ -101,3 +102,4 @@ theorem subschemeSmoothAt_of_smoothAt [LocallyOfFiniteType p] (T : X.IdealSheafD
 end AlgebraicGeometry.GoodNeighbourhood
 
 end
+end Stacks

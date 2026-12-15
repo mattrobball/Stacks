@@ -23,20 +23,22 @@ matrix `s D₀`.
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Matrix
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Matrix
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {c : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {c : BigFppfOver B S hS}
 
 section Opcycles
 
 variable (P : CochainComplex (toposModules B S hS ((schemeSpaceFunctor B S hS).obj c)) ℤ)
-  {n₁ n₀ r : ℕ} (e₁ : P.X (-1) ≅ freeObj (unitT c) n₁) (e₀ : P.X 0 ≅ freeObj (unitT c) n₀)
+  {n₁ n₀ r : ℕ} (e₁ : P.X (-1) ≅ CategoryTheory.freeObj (unitT c) n₁) (e₀ : P.X 0 ≅ CategoryTheory.freeObj (unitT c) n₀)
   (D₁ : Matrix (Fin n₁) (Fin n₀) (Gam c)) (hd : P.d (-1) 0 = e₁.hom ≫ matMap c D₁ ≫ e₀.inv)
   (q : Matrix (Fin n₀) (Fin r) (Gam c)) (s : Matrix (Fin r) (Fin n₀) (Gam c))
   (t : Matrix (Fin n₀) (Fin n₁) (Gam c)) (h₁ : D₁ * q = 0) (h₂ : s * q = 1)
@@ -50,7 +52,7 @@ theorem d_comp_matMap_eq_zero : P.d (-1) 0 ≫ e₀.hom ≫ matMap c q = 0 := by
 
 /-- **The degree-zero cohomology module of a split complex of free modules is free**: the
 opcycles in degree `0`, the cokernel of `D₁`, are `𝒪^r`. -/
-def opcyclesFreeIso : P.opcycles 0 ≅ freeObj (unitT c) r where
+def opcyclesFreeIso : P.opcycles 0 ≅ CategoryTheory.freeObj (unitT c) r where
   hom := P.descOpcycles (e₀.hom ≫ matMap c q) (-1) (by simp)
     (d_comp_matMap_eq_zero P e₁ e₀ D₁ hd q h₁)
   inv := matMap c s ≫ e₀.inv ≫ P.pOpcycles 0
@@ -76,7 +78,7 @@ theorem pOpcycles_opcyclesFreeIso_hom :
     P.pOpcycles 0 ≫ (opcyclesFreeIso P e₁ e₀ D₁ hd q s t h₁ h₂ h₃).hom = e₀.hom ≫ matMap c q :=
   HomologicalComplex.p_descOpcycles _ _ _ (by simp) (d_comp_matMap_eq_zero P e₁ e₀ D₁ hd q h₁)
 
-variable {m : ℕ} (e₁' : P.X 1 ≅ freeObj (unitT c) m) (D₀ : Matrix (Fin n₀) (Fin m) (Gam c))
+variable {m : ℕ} (e₁' : P.X 1 ≅ CategoryTheory.freeObj (unitT c) m) (D₀ : Matrix (Fin n₀) (Fin m) (Gam c))
   (hd₀ : P.d 0 1 = e₀.hom ≫ matMap c D₀ ≫ e₁'.inv)
 
 include hd₀ in
@@ -108,15 +110,15 @@ section Exactness
 
 variable {T : BigFppfOver B S hS}
   (F : CochainComplex (toposModules B S hS ((schemeSpaceFunctor B S hS).obj T)) ℤ)
-  {n₂ n₁ n₀ : ℕ} (e₂ : F.X (-2) ≅ freeObj (unitT T) n₂) (e₁ : F.X (-1) ≅ freeObj (unitT T) n₁)
-  (e₀ : F.X 0 ≅ freeObj (unitT T) n₀) (D₂ : Matrix (Fin n₂) (Fin n₁) (Gam T))
+  {n₂ n₁ n₀ : ℕ} (e₂ : F.X (-2) ≅ CategoryTheory.freeObj (unitT T) n₂) (e₁ : F.X (-1) ≅ CategoryTheory.freeObj (unitT T) n₁)
+  (e₀ : F.X 0 ≅ CategoryTheory.freeObj (unitT T) n₀) (D₂ : Matrix (Fin n₂) (Fin n₁) (Gam T))
   (D₁ : Matrix (Fin n₁) (Fin n₀) (Gam T))
   (hd₂ : F.d (-2) (-1) = e₂.hom ≫ matMap T D₂ ≫ e₁.inv)
   (hd₁ : F.d (-1) 0 = e₁.hom ≫ matMap T D₁ ≫ e₀.inv)
 
 /-- A vector `x` is in the kernel of `D` exactly when the morphism `𝒪 ⟶ 𝒪^n` of `x` is killed by
 `D`. -/
-theorem comp_matMap_eq_zero_iff {n m : ℕ} (x : unitT T ⟶ freeObj (unitT T) n)
+theorem comp_matMap_eq_zero_iff {n m : ℕ} (x : unitT T ⟶ CategoryTheory.freeObj (unitT T) n)
     (M : Matrix (Fin n) (Fin m) (Gam T)) :
     x ≫ matMap T M = 0 ↔ freePointEquiv T n x ᵥ* M = 0 := by
   rw [← freePointEquiv_comp_matMap, ← freePointEquiv_zero T m]
@@ -131,7 +133,7 @@ theorem dotProduct_eq_zero_of_isZero_homology (hz : IsZero (F.homology (-1)))
     x ⬝ᵥ l = 0 := by
   let X := (freePointEquiv T n₁).symm x
   let L : Matrix (Fin n₁) (Fin 1) (Gam T) := fun i _ => l i
-  let lm : freeObj (unitT T) n₁ ⟶ unitT T :=
+  let lm : CategoryTheory.freeObj (unitT T) n₁ ⟶ unitT T :=
     matMap T L ≫ biproduct.π (fun _ : Fin 1 => unitT T) 0
   have hX : X ≫ matMap T D₁ = 0 := by
     rw [comp_matMap_eq_zero_iff, Equiv.apply_symm_apply, hx]
@@ -172,3 +174,4 @@ end Exactness
 end AlgebraicGeometry.Space
 
 end
+end Stacks

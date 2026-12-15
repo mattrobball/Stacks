@@ -80,8 +80,8 @@ universe u
 
 namespace Stacks.Chow
 
-attribute [local instance] ObjectProperty.preservesFiniteLimits_ι
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+attribute [local instance] CategoryTheory.ObjectProperty.preservesFiniteLimits_ι
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
 
 
 /-- A shortcut for instance search: the lower dimension bound is closed under finite products
@@ -120,7 +120,7 @@ theorem dimLEToGradedCoherentKZero_mk (k : ℤ) (F : CoherentModulesDimLE C f k)
 /-- An element of `F_k K'₀(X)` which lies in `F_{k-1} K'₀(X)` has zero class in `gr_k K'₀(X)`. -/
 theorem toGradedCoherentKZero_eq_zero_iff (k : ℤ) (x : coherentKZeroFiltration C f k) :
     toGradedCoherentKZero C f k x = 0 ↔
-      (x : CoherentKZero X) ∈ coherentKZeroFiltration C f (k - 1) := by
+      (x : AlgebraicGeometry.CoherentKZero X) ∈ coherentKZeroFiltration C f (k - 1) := by
   rw [toGradedCoherentKZero, QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff,
     AddSubgroup.mem_addSubgroupOf]
 
@@ -197,7 +197,7 @@ theorem layerToGradedCoherentKZero_surjective (k : ℤ) :
 /-! ### The graded piece inside `K₀(Coh(X)/Coh_{≤k-1}(X))` -/
 
 /-- The localization `K'₀(X) ⟶ K₀(Coh(X)/Coh_{≤a}(X))`. -/
-abbrev coherentKZeroToQuotient (a : ℤ) : CoherentKZero X →+ coherentQuotientKZero C f a :=
+abbrev coherentKZeroToQuotient (a : ℤ) : AlgebraicGeometry.CoherentKZero X →+ coherentQuotientKZero C f a :=
   KZero.map (coherentModulesDimLE C f a).isoModSerre.Q
 
 /-- The localization `K'₀(X) ⟶ K₀(Coh(X)/Coh_{≤a}(X))` kills `F_a K'₀(X)`. -/
@@ -355,7 +355,7 @@ theorem cycleGroup_hom_ext [CompactSpace X] (k : ℤ) {A : Type*} [AddCommGroup 
 
 /-- **Stacks 02S9 in `gr_k K'₀(X)`**, for `X` Noetherian: the class in the graded piece of a
 coherent module of support dimension at most `k` is the image of its cycle `[F]_k`. -/
-theorem cycleToGradedCoherentKZero_dimensionLayerCycle [IsNoetherian X] (k : ℤ)
+theorem cycleToGradedCoherentKZero_dimensionLayerCycle [AlgebraicGeometry.IsNoetherian X] (k : ℤ)
     (F : CoherentModulesDimLE C f k) :
     cycleToGradedCoherentKZero C f k (dimensionLayerCycle C f k F) =
       toGradedCoherentKZero C f k ⟨KZero.mk _ F.obj, mk_mem_coherentKZeroFiltration C f k F⟩ := by
@@ -365,7 +365,7 @@ theorem cycleToGradedCoherentKZero_dimensionLayerCycle [IsNoetherian X] (k : ℤ
 
 /-- For `X` Noetherian, the image in `gr_k K'₀(X)` of the cycle `[Z]` of the integral closed
 subscheme `Z` attached to a point of relative dimension `k` is the class of `𝒪_Z`. -/
-theorem cycleToGradedCoherentKZero_integralComponent [IsNoetherian X] (k : ℤ) (x : X)
+theorem cycleToGradedCoherentKZero_integralComponent [AlgebraicGeometry.IsNoetherian X] (k : ℤ) (x : X)
     (hx : relativeDimension C.dimensionFunction f x = k) :
     cycleToGradedCoherentKZero C f k
         (cycleAssociatedToClosedSubscheme C f (integralComponentAt x).subschemeι k) =
@@ -377,7 +377,7 @@ theorem cycleToGradedCoherentKZero_integralComponent [IsNoetherian X] (k : ℤ) 
 /-- **The canonical map `CH_k(X) ⟶ gr_k K'₀(X)` on generators**, for `X` Noetherian: the class of
 the integral closed subscheme `Z` attached to a point of relative dimension `k` is sent to the
 class of `𝒪_Z`. -/
-theorem chowToGradedCoherentKZero_mk_integralComponent [IsNoetherian X] (k : ℤ) (x : X)
+theorem chowToGradedCoherentKZero_mk_integralComponent [AlgebraicGeometry.IsNoetherian X] (k : ℤ) (x : X)
     (hx : relativeDimension C.dimensionFunction f x = k) :
     chowToGradedCoherentKZero C f k (QuotientAddGroup.mk' (rationalEquivalences C f k)
         (cycleAssociatedToClosedSubscheme C f (integralComponentAt x).subschemeι k)) =
@@ -387,7 +387,7 @@ theorem chowToGradedCoherentKZero_mk_integralComponent [IsNoetherian X] (k : ℤ
 
 /-- On a Noetherian `X` the homomorphism `Z_k(X) ⟶ gr_k K'₀(X)` is surjective: the map of
 Stacks 02S9 is, and so is the homomorphism out of the dimension layer. -/
-theorem cycleToGradedCoherentKZero_surjective [IsNoetherian X] (k : ℤ) :
+theorem cycleToGradedCoherentKZero_surjective [AlgebraicGeometry.IsNoetherian X] (k : ℤ) :
     Function.Surjective (cycleToGradedCoherentKZero C f k) := by
   intro z
   obtain ⟨y, rfl⟩ := layerToGradedCoherentKZero_surjective C f k z
@@ -397,7 +397,7 @@ theorem cycleToGradedCoherentKZero_surjective [IsNoetherian X] (k : ℤ) :
     KZero.ofGrothendieckGroup_toGrothendieckGroup]
 
 /-- On a Noetherian `X` the canonical map `CH_k(X) ⟶ gr_k K'₀(X)` is surjective. -/
-theorem chowToGradedCoherentKZero_surjective [IsNoetherian X] (k : ℤ) :
+theorem chowToGradedCoherentKZero_surjective [AlgebraicGeometry.IsNoetherian X] (k : ℤ) :
     Function.Surjective (chowToGradedCoherentKZero C f k) := by
   intro z
   obtain ⟨c, rfl⟩ := cycleToGradedCoherentKZero_surjective C f k z

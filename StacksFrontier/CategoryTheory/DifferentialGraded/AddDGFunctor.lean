@@ -40,10 +40,11 @@ Tag 0FQF with the comparison `F(x[n]) ≅ F(x)[n]` an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory CategoryTheory.Limits
-open GradedSplitShortExact (connectingHom)
+open _root_.Stacks.DGCategory.GradedSplitShortExact (connectingHom)
 
 universe u v u' v' w w'
 
@@ -359,3 +360,4 @@ end CommShiftBIso
 end AddDGFunctor
 
 end DGCategory
+end Stacks

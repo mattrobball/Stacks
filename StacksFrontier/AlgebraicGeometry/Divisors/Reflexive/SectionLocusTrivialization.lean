@@ -68,14 +68,16 @@ than as an instance; instance search does not see through
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (unitModule)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Restriction to an open of a stalkwise isomorphism -/
 
@@ -84,42 +86,42 @@ namespace AlgebraicGeometry
 taking stalks, so naturality of `AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso` writes the
 stalk of the restricted morphism at `y` as a conjugate of the stalk of the original at `U.ι y`;
 a morphism of sheaves of modules invertible on every stalk is invertible. -/
-theorem isIso_restrictFunctor_map_of_forall_mem_isIso {X : Scheme.{u}} (U : X.Opens)
+theorem isIso_restrictFunctor_map_of_forall_mem_isIso {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     {M N : X.Modules} (φ : M ⟶ N)
     (h : ∀ x : X, x ∈ U → IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
-      ((Scheme.Modules.toPresheaf X).map φ))) :
-    IsIso ((Scheme.Modules.restrictFunctor U.ι).map φ) := by
+      ((AlgebraicGeometry.Scheme.Modules.toPresheaf X).map φ))) :
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).map φ) := by
   refine ExtensionByZeroModules.isIso_of_stalk_isIso U.toScheme.ringCatSheaf _ fun y => ?_
-  have : IsIso ((Scheme.Modules.toPresheaf X ⋙
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙
       TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (U.ι.base y)).map φ) :=
     h _ (U.range_ι.le (Set.mem_range_self y))
-  have : IsIso ((Scheme.Modules.restrictStalkNatIso U.ι y).hom.app M) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι y).hom.app M) :=
     NatIso.isIso_app_of_isIso _ _
-  have : IsIso ((Scheme.Modules.restrictStalkNatIso U.ι y).inv.app N) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι y).inv.app N) :=
     NatIso.isIso_app_of_isIso _ _
-  have key : (Scheme.Modules.restrictFunctor U.ι ⋙ Scheme.Modules.toPresheaf U.toScheme ⋙
+  have key : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.Scheme.Modules.toPresheaf U.toScheme ⋙
       TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map φ =
-      (Scheme.Modules.restrictStalkNatIso U.ι y).hom.app M ≫
-        (Scheme.Modules.toPresheaf X ⋙
+      (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι y).hom.app M ≫
+        (AlgebraicGeometry.Scheme.Modules.toPresheaf X ⋙
             TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (U.ι.base y)).map φ ≫
-          (Scheme.Modules.restrictStalkNatIso U.ι y).inv.app N := by
-    rw [← Category.assoc, ← (Scheme.Modules.restrictStalkNatIso U.ι y).hom.naturality φ,
+          (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι y).inv.app N := by
+    rw [← Category.assoc, ← (AlgebraicGeometry.Scheme.Modules.restrictStalkNatIso U.ι y).hom.naturality φ,
       Category.assoc, ← NatTrans.comp_app, Iso.hom_inv_id, NatTrans.id_app, Category.comp_id]
-  have : IsIso ((Scheme.Modules.restrictFunctor U.ι ⋙ Scheme.Modules.toPresheaf U.toScheme ⋙
+  have : IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι ⋙ AlgebraicGeometry.Scheme.Modules.toPresheaf U.toScheme ⋙
       TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} y).map φ) := key ▸ inferInstance
   exact this
 
 /-! ### The trivialization on the isomorphism locus of a section -/
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] [IsNormal X]
 
 /-- **On its isomorphism locus a section is an isomorphism.**  Membership of
 `AlgebraicGeometry.sectionIsomorphismLocus` is by definition invertibility at that point of the
 stalk of the morphism `𝒪_X ⟶ ℱ` attached to the section, which is exactly the hypothesis of
 `AlgebraicGeometry.isIso_restrictFunctor_map_of_forall_mem_isIso`. -/
-theorem isIso_restrict_unitHom_sectionIsomorphismOpen (F : X.Modules) [F.IsCoherent]
+theorem isIso_restrict_unitHom_sectionIsomorphismOpen (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (s : F.sections) :
-    IsIso ((Scheme.Modules.restrictFunctor (sectionIsomorphismOpen X F s).ι).map
+    IsIso ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (sectionIsomorphismOpen X F s).ι).map
       (F.unitHomEquiv.symm s)) :=
   isIso_restrictFunctor_map_of_forall_mem_isIso _ _ fun _ hx => hx
 
@@ -127,22 +129,23 @@ theorem isIso_restrict_unitHom_sectionIsomorphismOpen (F : X.Modules) [F.IsCoher
 [Stacks, Tag 0EBN] the section `s` is an isomorphism `𝒪_U ≅ ℱ|_U`.  It is the restriction to `U`
 of the morphism `𝒪_X ⟶ ℱ` attached to `s`, read through
 `AlgebraicGeometry.Scheme.Modules.restrictUnitIso`. -/
-def sectionIsomorphismOpenTrivialization (F : X.Modules) [F.IsCoherent] (s : F.sections) :
+def sectionIsomorphismOpenTrivialization (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (s : F.sections) :
     unitModule (sectionIsomorphismOpen X F s).toScheme ≅
-      Scheme.Modules.restrict F (sectionIsomorphismOpen X F s).ι :=
-  (Scheme.Modules.restrictUnitIso (sectionIsomorphismOpen X F s).ι).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrict F (sectionIsomorphismOpen X F s).ι :=
+  (AlgebraicGeometry.Scheme.Modules.restrictUnitIso (sectionIsomorphismOpen X F s).ι).symm ≪≫
     @asIso _ _ _ _ _ (isIso_restrict_unitHom_sectionIsomorphismOpen F s)
 
 /-- **`ℱ` is invertible on the isomorphism locus of a section**, being isomorphic there to the
 structure sheaf. -/
-theorem isInvertible_restrict_sectionIsomorphismOpen (F : X.Modules) [F.IsCoherent]
+theorem isInvertible_restrict_sectionIsomorphismOpen (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (s : F.sections) :
     SheafOfModules.IsInvertible (sectionIsomorphismOpen X F s).toScheme.sheaf.obj
       (sectionIsomorphismOpen X F s).toScheme.ringCatSheaf.property
-      (Scheme.Modules.restrict F (sectionIsomorphismOpen X F s).ι) :=
+      (AlgebraicGeometry.Scheme.Modules.restrict F (sectionIsomorphismOpen X F s).ι) :=
   Stacks.UFDExtensionGlobal.isInvertible_of_iso (sectionIsomorphismOpenTrivialization F s)
     (SheafOfModules.isInvertible_unit _ _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

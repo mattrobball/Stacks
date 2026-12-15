@@ -464,9 +464,9 @@ def ExtVanishes (G : Sheaf K (ModuleCat.{max u v} A)) : Prop :=
 /-- `ℋom_A(G, F)` is zero when `G` is zero. -/
 lemma isZero_moduleSheafHom_of_isZero {G : Sheaf K (ModuleCat.{max u v} A)} (hG : IsZero G)
     (F : Sheaf K (ModuleCat.{max u v} A)) : IsZero (moduleSheafHom K A G F) := by
-  refine Sheaf.isZero_of_forall_isZero_sections _ fun X => ?_
+  refine CategoryTheory.Sheaf.isZero_of_forall_isZero_sections _ fun X => ?_
   have hG' : IsZero ((K.overPullback (ModuleCat.{max u v} A) X).obj G) :=
-    Sheaf.isZero_of_forall_isZero_sections _ fun W =>
+    CategoryTheory.Sheaf.isZero_of_forall_isZero_sections _ fun W =>
       Functor.map_isZero ((sheafSections K (ModuleCat.{max u v} A)).obj (op W.left)) hG
   have : Subsingleton ((K.overPullback (ModuleCat.{max u v} A) X).obj G ⟶
       (K.overPullback (ModuleCat.{max u v} A) X).obj F) := ⟨fun a b => hG'.eq_of_src a b⟩

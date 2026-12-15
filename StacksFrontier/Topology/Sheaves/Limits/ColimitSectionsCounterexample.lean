@@ -49,6 +49,7 @@ about a quasi-compact space or about surjectivity.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
 
 namespace DirectedColimitOfSheaves
@@ -108,7 +109,7 @@ identifies two different constants, because the space has points above every ind
 lemma constSecColim_injective {c c' : ℤ} (h : constSecColim c = constSecColim c') : c = c' := by
   obtain ⟨m, g, hg⟩ :=
     (colimit_eq_iff_eventual sheafSystem ⊤ 0 (constSec c) (constSec c')).mp h
-  exact congrFun (congrFun hg ⟨m, trivial⟩) ⟨le_rfl⟩
+  exact congrFun (congrFun hg ⟨m, _root_.trivial⟩) ⟨le_rfl⟩
 
 /-- All germs of the sections `constSecColim c` coincide: at a point `x` the section
 restricts to a section over `{x}`, and there it becomes the unique section of `ℱₓ₊₁` over
@@ -193,7 +194,7 @@ inductive Point : Type
 contains `s₁` or `s₂`. -/
 instance : TopologicalSpace Point where
   IsOpen V := ∀ i, Point.s i ∈ V → ∀ n, Point.ξ n ∈ V
-  isOpen_univ _ _ _ := trivial
+  isOpen_univ _ _ _ := _root_.trivial
   isOpen_inter _ _ hV hW i h n := ⟨hV i h.1 n, hW i h.2 n⟩
   isOpen_sUnion S hS i h n := by
     obtain ⟨V, hVS, hV⟩ := h
@@ -286,7 +287,7 @@ instance compactSpace_space : CompactSpace space := by
   refine ⟨?_⟩
   have h : (Set.univ : Set space) = (nbhd true : Set space) ∪ (nbhd false : Set space) := by
     ext x
-    refine ⟨fun _ => ?_, fun _ => trivial⟩
+    refine ⟨fun _ => ?_, fun _ => _root_.trivial⟩
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (top_le_iSup_nbhd (Opens.mem_top x))
     cases i with
     | false => exact Or.inr hi
@@ -553,7 +554,7 @@ noncomputable def globalSectionsEquiv :
 /-- `colimₙ Γ(X, ℱₙ) ≃ M`. -/
 noncomputable def colimitGlobalSectionsEquiv :
     (colimitPresheaf sheafSystem).obj (op ⊤) ≃ tailColimit :=
-  colimitSectionsEquiv fun _ => trivial
+  colimitSectionsEquiv fun _ => _root_.trivial
 
 /-- Under the identifications `colimₙ Γ(X, ℱₙ) = M` and `Γ(X, ℱ) = M ⊕ M`, the canonical map
 of 009F is the diagonal `M → M ⊕ M`. -/
@@ -747,3 +748,4 @@ theorem compactSpace_and_canonicalMap_top_injective_not_surjective :
 end QuasiCompactCounterexample
 
 end DirectedColimitOfSheaves
+end Stacks

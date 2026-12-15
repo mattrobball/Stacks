@@ -37,31 +37,33 @@ the results of this file take it as a hypothesis.
 * [Stacks Project, Tag 0AF6](https://stacks.math.columbia.edu/tag/0AF6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.FormalGlueingSituation
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullback_presheaf_FormalGlueingSpacesHomSheafAffineBase
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (Limits.functorCategoryHasLimitsOfShape :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)).has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 variable (B S hS) in
 /-- Essential surjectivity in clause (1) of Stacks 0AF4 for every formal glueing situation whose
 ambient space is an affine scheme. -/
 def AffineBaseEssSurj : Prop :=
   ∀ D : FormalGlueingSituation B S hS, (∃ Z : BigFppfOver B S hS,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧ Nonempty (D.X ≅ yoneda.obj Z)) →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧ Nonempty (D.X ≅ yoneda.obj Z)) →
       (affineGlueingFunctor D).EssSurj
 
 variable (D : FormalGlueingSituation B S hS)
@@ -147,7 +149,7 @@ affine over `X` and `V` is affine; there it is clause (1) for the base change of
 whose ambient space is that affine scheme. -/
 theorem exists_map_eq_of_affineBaseEssSurj (hA : AffineBaseEssSurj B S hS)
     (T : spacesOverX D) (hT : affineOverX D T) (V : BigFppfOver B S hS)
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (w : yoneda.obj V ⟶ D.X)
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)) (w : yoneda.obj V ⟶ D.X)
     (φ : (formalGlueingFunctor D).1.obj ⟨Over.mk w, isAlgebraicSpace_yoneda B S hS V⟩ ⟶
       (formalGlueingFunctor D).1.obj T) :
     ∃ a, (formalGlueingFunctor D).1.map a = φ := by
@@ -182,7 +184,7 @@ affine over `X`**, from clause (1) of Stacks 0AF4 over affine bases: it is the s
 clause produces. -/
 theorem isAffineHom_homPresheafProjection_of_affine (hA : AffineBaseEssSurj B S hS)
     (hX : ∃ Z : BigFppfOver B S hS,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧ Nonempty (D.X ≅ yoneda.obj Z))
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) ∧ Nonempty (D.X ≅ yoneda.obj Z))
     (G : glueingData D) (hG : affineLegs D G) :
     IsAffineHom B S hS (homPresheafProjection D G) := by
   obtain ⟨⟨T, hT⟩, ⟨ε⟩⟩ := (hA D hX).mem_essImage ⟨G, hG⟩
@@ -195,3 +197,4 @@ theorem isAffineHom_homPresheafProjection_of_affine (hA : AffineBaseEssSurj B S 
 end AlgebraicGeometry.Space.FormalGlueingSituation
 
 end
+end Stacks

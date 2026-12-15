@@ -72,15 +72,17 @@ one-object category as well.
 * [Stacks Project, Tag 073K](https://stacks.math.columbia.edu/tag/073K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The associated-module equivalence carried by Stacks 08H0 does not exist at module universe
 `u`.**  Let `U` be an object of the big fppf site over `S` whose underlying scheme is affine and
@@ -99,7 +101,7 @@ A witness would compose with the affine identification
 of `ModuleCat.{u + 1}` of a ring in `Type (u + 1)` with `ModuleCat.{u}` of a ring in `Type u`, and
 `ModuleCat.not_nonempty_equivalence_of_category_succ` says there is none. -/
 theorem not_nonempty_equivalence_moduleCat_quasicoherentSheaves_yoneda
-    (U : BigFppfOver B S hS) (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     [Nontrivial (globalSectionRingSmallEtale B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))] :
     ¬ Nonempty (ModuleCat.{u + 1} (globalSectionRingSmallEtale B S hS (yoneda.obj U)
@@ -112,3 +114,4 @@ theorem not_nonempty_equivalence_moduleCat_quasicoherentSheaves_yoneda
 end AlgebraicGeometry.Space
 
 end
+end Stacks

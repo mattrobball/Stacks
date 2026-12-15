@@ -43,15 +43,17 @@ restriction along the projection of the site of elements. Hence it carries injec
 * [Stacks Project, Tag 03DH](https://stacks.math.columbia.edu/tag/03DH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' : AlgebraicSpaces B S hS} (i : X' ⟶ X)
 
 /-- The sections over an étale chart `W` of `X` of the presheaf of sets represented by
@@ -323,3 +325,4 @@ end Injectives
 end AlgebraicGeometry.Space
 
 end
+end Stacks

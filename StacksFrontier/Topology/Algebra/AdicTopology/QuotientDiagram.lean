@@ -25,9 +25,11 @@ of the source, reconstruct the target as their inverse limit.
 * [Stacks Project, Tag 0ANJ](https://stacks.math.columbia.edu/tag/0ANJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace RingHom.QuotientDiagram
+open scoped _root_.RingHom
 
 section
 
@@ -524,3 +526,4 @@ end
 end RingHom.QuotientDiagram
 
 end
+end Stacks

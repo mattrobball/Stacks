@@ -23,6 +23,7 @@ union of connected components.
 * `main_theorem04PL`: the two descriptions of such a subset agree.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -107,3 +108,4 @@ theorem main_theorem04PL
       isIntersectionOfClopens_of_isClosed_of_isUnionOfConnectedComponents hTcl hTunion⟩
 
 end
+end Stacks

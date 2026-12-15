@@ -53,44 +53,44 @@ local notation "𝒳" => Stacks.SheafOfModules.WedgeDuality.toRingedSite
 
 /-- **The wedge pairing of differential forms**, `Ω^a_{X/S} ⟶ SheafHom(Ω^b_{X/S}, Ω^{a+b}_{X/S})`,
 `ω ↦ (η ↦ ω ∧ η)`. -/
-noncomputable def formsWedgeHom (a b : ℤ) :
-    relativeDifferentialForms p a ⟶
-      RingedSite.internalHomSheaf 𝒳 (relativeDifferentialForms p b)
-        (relativeDifferentialForms p (a + b)) :=
-  Stacks.SheafOfModules.WedgeDuality.wedgeHom (relativeDifferentialFormsAlgebra p) a b
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeHom (a b : ℤ) :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p a ⟶
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf 𝒳 (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p b)
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p (a + b)) :=
+  Stacks.SheafOfModules.WedgeDuality.wedgeHom (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra p) a b
 
 /-- The value of the wedge pairing of `ω` on a form `η` over the same open is `ω ∧ η`. -/
-theorem formsWedgeHom_eval (a b : ℤ) (U : X.Opens)
-    (ω : (relativeDifferentialForms p a).val.obj (op U))
-    (η : (relativeDifferentialForms p b).val.obj (op U)) :
-    ((formsWedgeHom p a b).val.app (op U) ω).app (op (Over.mk (𝟙 U))) η =
-      ((relativeDifferentialFormsAlgebra p).mul a b).app (op U) ω η :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeHom_eval (a b : ℤ) (U : X.Opens)
+    (ω : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p a).val.obj (op U))
+    (η : (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p b).val.obj (op U)) :
+    ((Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeHom p a b).val.app (op U) ω).app (op (Over.mk (𝟙 U))) η =
+      ((Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra p).mul a b).app (op U) ω η :=
   Stacks.SheafOfModules.WedgeDuality.wedgeHom_eval _ a b U ω η
 
 /-- **For `p` smooth of relative dimension `a + b`, the wedge pairing
 `Ω^a_{X/S} ⟶ SheafHom(Ω^b_{X/S}, Ω^{a+b}_{X/S})` is an isomorphism.** -/
-theorem isIso_formsWedgeHom (a b : ℕ) [SmoothOfRelativeDimension (a + b) p] :
-    IsIso (formsWedgeHom p (a : ℤ) (b : ℤ)) :=
-  have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)
-      (relativeDifferentials p) (a + b) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsWedgeHom (a b : ℕ) [SmoothOfRelativeDimension (a + b) p] :
+    IsIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeHom p (a : ℤ) (b : ℤ)) :=
+  have : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (R := Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology X) X.sheaf)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p) (a + b) :=
     Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials p (a + b)
   Stacks.SheafOfModules.WedgeDuality.isIso_wedgeHom _
-    (Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (relativeDifferentials p)) a b
+    (Stacks.AlgebraicGeometry.Scheme.Modules.isExteriorAlgebra_exteriorAlgebra (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials p)) a b
 
 /-- **Forms of complementary degrees are dual**: for `p` smooth of relative dimension `a + b`,
 `Ω^a_{X/S} ≅ SheafHom(Ω^b_{X/S}, Ω^{a+b}_{X/S})` by the wedge pairing. -/
-noncomputable def formsWedgeIso (a b : ℕ) [SmoothOfRelativeDimension (a + b) p] :
-    relativeDifferentialForms p (a : ℤ) ≅
-      RingedSite.internalHomSheaf 𝒳 (relativeDifferentialForms p (b : ℤ))
-        (relativeDifferentialForms p ((a : ℤ) + (b : ℤ))) :=
-  haveI := isIso_formsWedgeHom p a b
-  asIso (formsWedgeHom p (a : ℤ) (b : ℤ))
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeIso (a b : ℕ) [SmoothOfRelativeDimension (a + b) p] :
+    Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p (a : ℤ) ≅
+      Stacks.AlgebraicGeometry.RingedSite.internalHomSheaf 𝒳 (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p (b : ℤ))
+        (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms p ((a : ℤ) + (b : ℤ))) :=
+  haveI := Stacks.AlgebraicGeometry.Scheme.Hom.isIso_formsWedgeHom p a b
+  asIso (Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeHom p (a : ℤ) (b : ℤ))
 
 /-- The forward map of `formsWedgeIso p a b` is the wedge pairing `formsWedgeHom p a b`. -/
 @[simp]
-theorem formsWedgeIso_hom (a b : ℕ) [SmoothOfRelativeDimension (a + b) p] :
-    (formsWedgeIso p a b).hom = formsWedgeHom p (a : ℤ) (b : ℤ) :=
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeIso_hom (a b : ℕ) [SmoothOfRelativeDimension (a + b) p] :
+    (Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeIso p a b).hom = Stacks.AlgebraicGeometry.Scheme.Hom.formsWedgeHom p (a : ℤ) (b : ℤ) :=
   rfl
 
 end AlgebraicGeometry.Scheme.Hom

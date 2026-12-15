@@ -72,7 +72,7 @@ variable {X : Scheme.{u}} (I : X.IdealSheafData) (V : X.affineOpens) (a : I.idea
 `AlgebraicGeometry.blowupChartι` and `Stacks.BlowUpChartCover.chart` are the same composite of
 the identification of [Stacks, Tag 0804], the inclusion of the standard open of the local Rees
 projective spectrum, and the relative-`Proj` chart over `V`. -/
-theorem chart_eq_blowupChartι : chart I V a = blowupChartι I V a := rfl
+theorem chart_eq_blowupChartι : chart I V a = AlgebraicGeometry.blowupChartι I V a := rfl
 
 /-! ### The support of an ideal sheaf over an affine open -/
 
@@ -105,7 +105,7 @@ private theorem span_algebraMap_eq_map_ideal_exceptionalIdeal :
     Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V a) (a : Γ(X, V.val))} :
         Set (chartRing I V a)) =
       Ideal.map (chartΓIso I V a).commRingCatIsoToRingEquiv
-        ((exceptionalIdeal I).ideal (chartOpen I V a)) := by
+        ((AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a)) := by
   rw [ideal_exceptionalIdeal_eq_span_chartGenerator, Ideal.map_span, Set.image_singleton]
   exact congrArg (fun z => Ideal.span {z}) (chartΓIso_hom_chartGenerator I V a).symm
 
@@ -116,8 +116,8 @@ theorem isDomain_quotient_ideal_exceptionalIdeal_chartOpen
     (h : IsDomain (chartRing I V a ⧸
       Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V a) (a : Γ(X, V.val))} :
         Set (chartRing I V a)))) :
-    IsDomain (Γ(blowUp I, (chartOpen I V a).val) ⧸
-      (exceptionalIdeal I).ideal (chartOpen I V a)) := by
+    IsDomain (Γ(AlgebraicGeometry.blowUp I, (chartOpen I V a).val) ⧸
+      (AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a)) := by
   have := h
   exact (Ideal.quotientEquiv _ _ (chartΓIso I V a).commRingCatIsoToRingEquiv
     (span_algebraMap_eq_map_ideal_exceptionalIdeal I V a)).toMulEquiv.isDomain _
@@ -128,7 +128,7 @@ theorem isPrime_ideal_exceptionalIdeal_chartOpen
     (h : IsDomain (chartRing I V a ⧸
       Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V a) (a : Γ(X, V.val))} :
         Set (chartRing I V a)))) :
-    ((exceptionalIdeal I).ideal (chartOpen I V a)).IsPrime :=
+    ((AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a)).IsPrime :=
   (Ideal.Quotient.isDomain_iff_prime _).mp
     (isDomain_quotient_ideal_exceptionalIdeal_chartOpen I V a h)
 
@@ -139,8 +139,8 @@ theorem isRegularRing_quotient_ideal_exceptionalIdeal_chartOpen
     (h : IsRegularRing (chartRing I V a ⧸
       Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V a) (a : Γ(X, V.val))} :
         Set (chartRing I V a)))) :
-    IsRegularRing (Γ(blowUp I, (chartOpen I V a).val) ⧸
-      (exceptionalIdeal I).ideal (chartOpen I V a)) := by
+    IsRegularRing (Γ(AlgebraicGeometry.blowUp I, (chartOpen I V a).val) ⧸
+      (AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a)) := by
   have := h
   exact IsRegularRing.of_ringEquiv (Ideal.quotientEquiv _ _
     (chartΓIso I V a).commRingCatIsoToRingEquiv
@@ -152,7 +152,7 @@ theorem isRegularRing_quotient_ideal_exceptionalIdeal_chartOpen
 of the exceptional ideal. -/
 theorem mem_supportSet_exceptionalIdeal_chart (q : PrimeSpectrum (chartRing I V a))
     (hq : algebraMap Γ(X, V.val) (chartRing I V a) (a : Γ(X, V.val)) ∈ q.asIdeal) :
-    chart I V a q ∈ (exceptionalIdeal I).supportSet := by
+    chart I V a q ∈ (AlgebraicGeometry.exceptionalIdeal I).supportSet := by
   have hmem : chart I V a q ∈ (chartOpen I V a).val := ⟨q, rfl⟩
   rw [Scheme.IdealSheafData.mem_supportSet_iff_of_mem hmem]
   have hpt : chart I V a q =
@@ -160,7 +160,7 @@ theorem mem_supportSet_exceptionalIdeal_chart (q : PrimeSpectrum (chartRing I V 
     conv_lhs => rw [← specMap_chartΓIso_hom_fromSpec I V a]
     rfl
   rw [hpt]
-  have hle : (exceptionalIdeal I).ideal (chartOpen I V a) ≤
+  have hle : (AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a) ≤
       Ideal.comap (chartΓIso I V a).hom.hom q.asIdeal := by
     rw [← Ideal.map_le_iff_le_comap, ideal_exceptionalIdeal_eq_span_chartGenerator,
       Ideal.map_span, Set.image_singleton, chartΓIso_hom_chartGenerator I V a,
@@ -168,7 +168,7 @@ theorem mem_supportSet_exceptionalIdeal_chart (q : PrimeSpectrum (chartRing I V 
     exact hq
   have hzl : Spec.map (chartΓIso I V a).hom q ∈
       PrimeSpectrum.zeroLocus
-        ((exceptionalIdeal I).ideal (chartOpen I V a) : Set (Γ(blowUp I, (chartOpen I V a).val))) :=
+        ((AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a) : Set (Γ(AlgebraicGeometry.blowUp I, (chartOpen I V a).val))) :=
     hle
   exact (IsAffineOpen.fromSpec_preimage_zeroLocus (chartOpen I V a).property _).ge hzl
 
@@ -181,47 +181,47 @@ theorem mem_chartOpen_chart_of_notMem (b : I.ideal V) (q : PrimeSpectrum (chartR
         (I.ideal V) (a : Γ(X, V.val)) 1
         ⟨(b : Γ(X, V.val)), by simp⟩ ∉ q.asIdeal) :
     chart I V a q ∈ (chartOpen I V b).val := by
-  let := (reesSituation I).sectionRingGradedRing V.val
-  let := (reesSituation I).sectionRingGradingGradedRing V.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradedRing V.val
+  let := (AlgebraicGeometry.reesSituation I).sectionRingGradingGradedRing V.val
   set z : Spec (.of (HomogeneousLocalization.Away
-      ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val)) :=
-    Spec.map (CommRingCat.ofHom (reesToAffineBlowupEquiv I V a).toRingHom) q with hzdef
+      ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val) (AlgebraicGeometry.reesDegreeOne I V a).val)) :=
+    Spec.map (CommRingCat.ofHom (AlgebraicGeometry.reesToAffineBlowupEquiv I V a).toRingHom) q with hzdef
   have hpt : chart I V a q =
-      Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V
-        (Proj.awayι ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val
-          (reesDegreeOne I V a).property Nat.one_pos z) := by
+      Stacks.RelativeProj.Situation.relativeProjChart (AlgebraicGeometry.reesSituation I) V
+        (Proj.awayι ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val) (AlgebraicGeometry.reesDegreeOne I V a).val
+          (AlgebraicGeometry.reesDegreeOne I V a).property Nat.one_pos z) := by
     conv_lhs => rw [Stacks.Blowup.chart_eq_specMap_awayι I V a]
     rfl
   rw [hpt]
-  change Proj.awayι ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val
-      (reesDegreeOne I V a).property Nat.one_pos z ∈
-    (Stacks.RelativeProj.Situation.relativeProjChart (reesSituation I) V ⁻¹ᵁ
+  change Proj.awayι ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val) (AlgebraicGeometry.reesDegreeOne I V a).val
+      (AlgebraicGeometry.reesDegreeOne I V a).property Nat.one_pos z ∈
+    (Stacks.RelativeProj.Situation.relativeProjChart (AlgebraicGeometry.reesSituation I) V ⁻¹ᵁ
       (chartOpen I V b).val)
   rw [preimage_relativeProjChart_chartOpen I V b]
-  change z ∈ (Proj.awayι ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V a).val
-      (reesDegreeOne I V a).property Nat.one_pos ⁻¹ᵁ
-    Proj.basicOpen ((reesSituation I).sectionRingGrading V.val) (reesDegreeOne I V b).val)
-  rw [Proj.awayι_preimage_basicOpen ((reesSituation I).sectionRingGrading V.val)
-    (reesDegreeOne I V a).property Nat.one_pos (reesDegreeOne I V b).property Nat.one_pos]
+  change z ∈ (Proj.awayι ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val) (AlgebraicGeometry.reesDegreeOne I V a).val
+      (AlgebraicGeometry.reesDegreeOne I V a).property Nat.one_pos ⁻¹ᵁ
+    Proj.basicOpen ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val) (AlgebraicGeometry.reesDegreeOne I V b).val)
+  rw [Proj.awayι_preimage_basicOpen ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val)
+    (AlgebraicGeometry.reesDegreeOne I V a).property Nat.one_pos (AlgebraicGeometry.reesDegreeOne I V b).property Nat.one_pos]
   have hlog : HomogeneousLocalization.Away.isLocalizationElem
-        (𝒜 := (reesSituation I).sectionRingGrading V.val)
-        (reesDegreeOne I V a).property (reesDegreeOne I V b).property =
-      HomogeneousLocalization.Away.mk ((reesSituation I).sectionRingGrading V.val)
-        (reesDegreeOne I V a).property 1 (reesDegreeOne I V b).val
+        (𝒜 := (AlgebraicGeometry.reesSituation I).sectionRingGrading V.val)
+        (AlgebraicGeometry.reesDegreeOne I V a).property (AlgebraicGeometry.reesDegreeOne I V b).property =
+      HomogeneousLocalization.Away.mk ((AlgebraicGeometry.reesSituation I).sectionRingGrading V.val)
+        (AlgebraicGeometry.reesDegreeOne I V a).property 1 (AlgebraicGeometry.reesDegreeOne I V b).val
           (by simp) := by
     apply HomogeneousLocalization.val_injective
     rw [HomogeneousLocalization.Away.isLocalizationElem, HomogeneousLocalization.Away.val_mk,
       HomogeneousLocalization.Away.val_mk, pow_one]
-  have heval : reesToAffineBlowupEquiv I V a
+  have heval : AlgebraicGeometry.reesToAffineBlowupEquiv I V a
       (HomogeneousLocalization.Away.isLocalizationElem
-        (𝒜 := (reesSituation I).sectionRingGrading V.val)
-        (reesDegreeOne I V a).property (reesDegreeOne I V b).property) =
+        (𝒜 := (AlgebraicGeometry.reesSituation I).sectionRingGrading V.val)
+        (AlgebraicGeometry.reesDegreeOne I V a).property (AlgebraicGeometry.reesDegreeOne I V b).property) =
       affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, V.val)))
         (I.ideal V) (a : Γ(X, V.val)) 1 ⟨(b : Γ(X, V.val)), by simp⟩ := by
-    rw [hlog, Stacks.Blowup.reesToAffineBlowupEquiv_awayMk I V a 1 (reesDegreeOne I V b).val
-      (reesDegreeOne I V b).property]
+    rw [hlog, Stacks.Blowup.reesToAffineBlowupEquiv_awayMk I V a 1 (AlgebraicGeometry.reesDegreeOne I V b).val
+      (AlgebraicGeometry.reesDegreeOne I V b).property]
     exact congrArg (affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, V.val)))
-      (I.ideal V) (a : Γ(X, V.val)) 1) (Subtype.ext (reesToBase_degreeOne I V b))
+      (I.ideal V) (a : Γ(X, V.val)) 1) (Subtype.ext (AlgebraicGeometry.reesToBase_degreeOne I V b))
   intro hmem
   exact hq (heval ▸ hmem)
 
@@ -311,7 +311,7 @@ open Stacks.BlowUpChartCover
 
 /-- Two sections of the centre whose span contains it give two charts covering the blowup, as an
 equality of opens. -/
-public theorem iSup_chartOpen_pair_eq_top {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem _root_.Stacks.AlgebraicGeometry.iSup_chartOpen_pair_eq_top {X : Scheme.{u}} (I : X.IdealSheafData)
     (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val) (a b : I.ideal V)
     (hspan : (I.ideal V : Ideal Γ(X, V.val)) ≤
       Ideal.span ({(a : Γ(X, V.val)), (b : Γ(X, V.val))} : Set Γ(X, V.val))) :
@@ -334,7 +334,7 @@ public theorem iSup_chartOpen_pair_eq_top {X : Scheme.{u}} (I : X.IdealSheafData
     rw [hrange]
     exact hspan
   refine eq_top_iff.mpr fun z _ => TopologicalSpace.Opens.mem_iSup.mpr ?_
-  obtain ⟨t, w, hw⟩ := exists_mem_range_blowupChartι I V
+  obtain ⟨t, w, hw⟩ := Stacks.AlgebraicGeometry.exists_mem_range_blowupChartι I V
     (fun t : Bool => ((bif t then b else a : I.ideal V) : Γ(X, V.val)))
     (fun t => (bif t then b else a : I.ideal V).property) hspan' z (hVtop _)
   exact ⟨t, w, hw⟩
@@ -343,7 +343,7 @@ public theorem iSup_chartOpen_pair_eq_top {X : Scheme.{u}} (I : X.IdealSheafData
 on `V` that generate an ideal containing `I(V)`. If on the chart at each of them the image of that
 section generates a prime, and the fraction of the other by it avoids that prime, then the
 exceptional ideal of the blowup has irreducible support. -/
-public theorem isIrreducible_supportSet_exceptionalIdeal_of_two_charts {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isIrreducible_supportSet_exceptionalIdeal_of_two_charts {X : Scheme.{u}}
     (I : X.IdealSheafData) (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val) (a b : I.ideal V)
     (hspan : (I.ideal V : Ideal Γ(X, V.val)) ≤
       Ideal.span ({(a : Γ(X, V.val)), (b : Γ(X, V.val))} : Set Γ(X, V.val)))
@@ -351,44 +351,44 @@ public theorem isIrreducible_supportSet_exceptionalIdeal_of_two_charts {X : Sche
       Set (chartRing I V a))).IsPrime)
     (hprimeb : (Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V b) (b : Γ(X, V.val))} :
       Set (chartRing I V b))).IsPrime)
-    (hfraca : affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, V.val)))
+    (hfraca : Stacks.affineBlowupAlgebra.fraction (S := Localization.Away (a : Γ(X, V.val)))
         (I.ideal V) (a : Γ(X, V.val)) 1 ⟨(b : Γ(X, V.val)), by simp⟩ ∉
       Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V a) (a : Γ(X, V.val))} :
         Set (chartRing I V a)))
-    (hfracb : affineBlowupAlgebra.fraction (S := Localization.Away (b : Γ(X, V.val)))
+    (hfracb : Stacks.affineBlowupAlgebra.fraction (S := Localization.Away (b : Γ(X, V.val)))
         (I.ideal V) (b : Γ(X, V.val)) 1 ⟨(a : Γ(X, V.val)), by simp⟩ ∉
       Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V b) (b : Γ(X, V.val))} :
         Set (chartRing I V b))) :
-    IsIrreducible ((exceptionalIdeal I).supportSet) := by
+    IsIrreducible ((Stacks.AlgebraicGeometry.exceptionalIdeal I).supportSet) := by
   classical
   have hpoint : ∀ (c d : I.ideal V)
       (hp : (Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V c) (c : Γ(X, V.val))} :
         Set (chartRing I V c))).IsPrime),
-      affineBlowupAlgebra.fraction (S := Localization.Away (c : Γ(X, V.val)))
+      Stacks.affineBlowupAlgebra.fraction (S := Localization.Away (c : Γ(X, V.val)))
           (I.ideal V) (c : Γ(X, V.val)) 1 ⟨(d : Γ(X, V.val)), by simp⟩ ∉
         Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V c) (c : Γ(X, V.val))} :
           Set (chartRing I V c)) →
-      ∃ z : blowUp I, z ∈ (exceptionalIdeal I).supportSet ∧
+      ∃ z : Stacks.AlgebraicGeometry.blowUp I, z ∈ (Stacks.AlgebraicGeometry.exceptionalIdeal I).supportSet ∧
         z ∈ (chartOpen I V c).val ∧ z ∈ (chartOpen I V d).val := by
     intro c d hp hfrac
     exact ⟨chart I V c ⟨_, hp⟩,
       mem_supportSet_exceptionalIdeal_chart I V c ⟨_, hp⟩ (Ideal.mem_span_singleton_self _),
       ⟨_, rfl⟩, mem_chartOpen_chart_of_notMem I V c d ⟨_, hp⟩ hfrac⟩
-  refine isIrreducible_of_isOpen_cover ?_
-    (fun t : Bool => ((chartOpen I V (bif t then b else a)).val : Set (blowUp I)))
+  refine Stacks.isIrreducible_of_isOpen_cover ?_
+    (fun t : Bool => ((chartOpen I V (bif t then b else a)).val : Set (Stacks.AlgebraicGeometry.blowUp I)))
     (fun t => (chartOpen I V (bif t then b else a)).val.is_open') ?_ ?_ ?_
   · obtain ⟨z, hz, -, -⟩ := hpoint a b hprimea hfraca
     exact ⟨z, hz⟩
   · intro z _
     exact Set.mem_iUnion.mpr (TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_chartOpen_pair_eq_top I V hVtop a b hspan).ge
-        (show z ∈ (⊤ : (blowUp I).Opens) from trivial)))
+      ((Stacks.AlgebraicGeometry.iSup_chartOpen_pair_eq_top I V hVtop a b hspan).ge
+        (show z ∈ (⊤ : (Stacks.AlgebraicGeometry.blowUp I).Opens) from trivial)))
   · intro t _
     cases t
-    · exact isIrreducible_supportSet_inter_affineOpen (exceptionalIdeal I) (chartOpen I V a)
+    · exact isIrreducible_supportSet_inter_affineOpen (Stacks.AlgebraicGeometry.exceptionalIdeal I) (chartOpen I V a)
         (isDomain_quotient_ideal_exceptionalIdeal_chartOpen I V a
           ((Ideal.Quotient.isDomain_iff_prime _).mpr hprimea))
-    · exact isIrreducible_supportSet_inter_affineOpen (exceptionalIdeal I) (chartOpen I V b)
+    · exact isIrreducible_supportSet_inter_affineOpen (Stacks.AlgebraicGeometry.exceptionalIdeal I) (chartOpen I V b)
         (isDomain_quotient_ideal_exceptionalIdeal_chartOpen I V b
           ((Ideal.Quotient.isDomain_iff_prime _).mpr hprimeb))
   · intro s t hs _
@@ -405,16 +405,16 @@ public theorem isIrreducible_supportSet_exceptionalIdeal_of_two_charts {X : Sche
 /-! ### The exceptional ideal is radical -/
 
 /-- The exceptional ideal is radical when it is prime on two covering charts. -/
-public theorem radical_exceptionalIdeal_eq_self_of_two_charts {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.radical_exceptionalIdeal_eq_self_of_two_charts {X : Scheme.{u}}
     (I : X.IdealSheafData) (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val) (a b : I.ideal V)
     (hspan : (I.ideal V : Ideal Γ(X, V.val)) ≤
       Ideal.span ({(a : Γ(X, V.val)), (b : Γ(X, V.val))} : Set Γ(X, V.val)))
-    (hpa : ((exceptionalIdeal I).ideal (chartOpen I V a)).IsPrime)
-    (hpb : ((exceptionalIdeal I).ideal (chartOpen I V b)).IsPrime) :
-    (exceptionalIdeal I).radical = exceptionalIdeal I := by
+    (hpa : ((Stacks.AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V a)).IsPrime)
+    (hpb : ((Stacks.AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V b)).IsPrime) :
+    (Stacks.AlgebraicGeometry.exceptionalIdeal I).radical = Stacks.AlgebraicGeometry.exceptionalIdeal I := by
   refine le_antisymm (Scheme.IdealSheafData.le_of_iSup_eq_top
     (fun t : Bool => chartOpen I V (bif t then b else a))
-    (iSup_chartOpen_pair_eq_top I V hVtop a b hspan) ?_)
+    (Stacks.AlgebraicGeometry.iSup_chartOpen_pair_eq_top I V hVtop a b hspan) ?_)
     (Scheme.IdealSheafData.le_radical _)
   intro t
   simp only [Scheme.IdealSheafData.radical_ideal]
@@ -426,7 +426,7 @@ public theorem radical_exceptionalIdeal_eq_self_of_two_charts {X : Scheme.{u}}
 
 /-- The two generators of the maximal ideal, read as sections of the centre, together with the
 inclusion of the centre in the ideal they span. -/
-private lemma span_pair_mem {X : Scheme.{u}} (I : X.IdealSheafData) (V : X.affineOpens)
+private lemma _root_.Stacks.AlgebraicGeometry.span_pair_mem {X : Scheme.{u}} (I : X.IdealSheafData) (V : X.affineOpens)
     [IsRegularLocalRing Γ(X, V.val)] (x y : Γ(X, V.val))
     (hIV : I.ideal V = maximalIdeal Γ(X, V.val))
     (hxy : Ideal.span ({x, y} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val)) :
@@ -438,16 +438,16 @@ private lemma span_pair_mem {X : Scheme.{u}} (I : X.IdealSheafData) (V : X.affin
 
 /-- The exceptional ideal of the blowup of an affine regular surface at its closed point is
 radical. -/
-public theorem radical_exceptionalIdeal_eq_self_of_span_pair {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.radical_exceptionalIdeal_eq_self_of_span_pair {X : Scheme.{u}}
     (I : X.IdealSheafData) (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val)
     [IsRegularLocalRing Γ(X, V.val)] (hdim : ringKrullDim Γ(X, V.val) = 2) (x y : Γ(X, V.val))
     (hIV : I.ideal V = maximalIdeal Γ(X, V.val))
     (hxy : Ideal.span ({x, y} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val)) :
-    (exceptionalIdeal I).radical = exceptionalIdeal I := by
+    (Stacks.AlgebraicGeometry.exceptionalIdeal I).radical = Stacks.AlgebraicGeometry.exceptionalIdeal I := by
   have hyx : Ideal.span ({y, x} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val) := by
     rwa [Set.pair_comm]
-  obtain ⟨hx, hy, hspan⟩ := span_pair_mem I V x y hIV hxy
-  refine radical_exceptionalIdeal_eq_self_of_two_charts I V hVtop ⟨x, hx⟩ ⟨y, hy⟩ hspan ?_ ?_
+  obtain ⟨hx, hy, hspan⟩ := Stacks.AlgebraicGeometry.span_pair_mem I V x y hIV hxy
+  refine Stacks.AlgebraicGeometry.radical_exceptionalIdeal_eq_self_of_two_charts I V hVtop ⟨x, hx⟩ ⟨y, hy⟩ hspan ?_ ?_
   · exact isPrime_ideal_exceptionalIdeal_chartOpen I V ⟨x, hx⟩
       ((Ideal.Quotient.isDomain_iff_prime _).mpr
         (Stacks.Blowup.isPrime_span_algebraMap_chartModel x y (I.ideal V) hdim hxy hIV))
@@ -459,26 +459,26 @@ public theorem radical_exceptionalIdeal_eq_self_of_span_pair {X : Scheme.{u}}
 irreducible support. The data is a scheme `X` whose sections over an affine open `V` covering
 it form a two-dimensional regular local ring, an ideal sheaf `I` whose ideal on `V` is the
 maximal ideal, and two generators `x, y` of that maximal ideal. -/
-public theorem isIrreducible_supportSet_exceptionalIdeal_of_span_pair {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isIrreducible_supportSet_exceptionalIdeal_of_span_pair {X : Scheme.{u}}
     (I : X.IdealSheafData) (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val)
     [IsRegularLocalRing Γ(X, V.val)] (hdim : ringKrullDim Γ(X, V.val) = 2) (x y : Γ(X, V.val))
     (hIV : I.ideal V = maximalIdeal Γ(X, V.val))
     (hxy : Ideal.span ({x, y} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val)) :
-    IsIrreducible ((exceptionalIdeal I).supportSet) := by
+    IsIrreducible ((Stacks.AlgebraicGeometry.exceptionalIdeal I).supportSet) := by
   have hyx : Ideal.span ({y, x} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val) := by
     rwa [Set.pair_comm]
-  obtain ⟨hx, hy, hspan⟩ := span_pair_mem I V x y hIV hxy
+  obtain ⟨hx, hy, hspan⟩ := Stacks.AlgebraicGeometry.span_pair_mem I V x y hIV hxy
   have hfrac : ∀ (c d : Γ(X, V.val)) (hc : c ∈ I.ideal V) (hd : d ∈ I.ideal V),
       Ideal.span ({c, d} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val) →
-      affineBlowupAlgebra.fraction (S := Localization.Away c) (I.ideal V) c 1
+      Stacks.affineBlowupAlgebra.fraction (S := Localization.Away c) (I.ideal V) c 1
           ⟨d, by simpa using hd⟩ ∉
         Ideal.span ({algebraMap Γ(X, V.val) (chartRing I V ⟨c, hc⟩) c} :
           Set (chartRing I V ⟨c, hc⟩)) := by
     intro c d hc hd hcd
     refine Stacks.Blowup.notMem_span_algebraMap_chartModel c d (I.ideal V) hdim hcd hIV _ ?_
-    simpa using affineBlowupAlgebra.algebraMap_pow_mul_fraction
+    simpa using Stacks.affineBlowupAlgebra.algebraMap_pow_mul_fraction
       (S := Localization.Away c) (I.ideal V) c 1 ⟨d, by simpa using hd⟩
-  exact isIrreducible_supportSet_exceptionalIdeal_of_two_charts I V hVtop ⟨x, hx⟩ ⟨y, hy⟩ hspan
+  exact Stacks.AlgebraicGeometry.isIrreducible_supportSet_exceptionalIdeal_of_two_charts I V hVtop ⟨x, hx⟩ ⟨y, hy⟩ hspan
     (Stacks.Blowup.isPrime_span_algebraMap_chartModel x y (I.ideal V) hdim hxy hIV)
     (Stacks.Blowup.isPrime_span_algebraMap_chartModel y x (I.ideal V) hdim hyx hIV)
     (hfrac x y hx hy hxy) (hfrac y x hy hx hyx)
@@ -487,7 +487,7 @@ public theorem isIrreducible_supportSet_exceptionalIdeal_of_span_pair {X : Schem
 holds once it holds for every affine open `V` of `Spec A` covering it whose sections form a
 two-dimensional regular local ring on which the centre is the maximal ideal, and for every two
 generators of that maximal ideal. -/
-private lemma reduce_to_span_pair {A : Type u} [CommRing A] [IsRegularLocalRing A]
+private lemma _root_.Stacks.AlgebraicGeometry.reduce_to_span_pair {A : Type u} [CommRing A] [IsRegularLocalRing A]
     (hdim : ringKrullDim A = 2) {P : Prop}
     (H : ∀ (V : (Spec (CommRingCat.of A)).affineOpens),
       (∀ z : Spec (CommRingCat.of A), z ∈ V.val) →
@@ -531,68 +531,68 @@ private lemma reduce_to_span_pair {A : Type u} [CommRing A] [IsRegularLocalRing 
 
 /-- The exceptional divisor of the blowup of a two-dimensional regular local ring at its closed
 point has irreducible support. -/
-public theorem isIrreducible_supportSet_exceptionalIdeal_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.isIrreducible_supportSet_exceptionalIdeal_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    IsIrreducible ((exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
+    IsIrreducible ((Stacks.AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
         (maximalIdeal A)))).supportSet) :=
-  reduce_to_span_pair hdim fun V hVtop _ hdimR x y hIV hxy =>
-    isIrreducible_supportSet_exceptionalIdeal_of_span_pair _ V hVtop hdimR x y hIV hxy
+  Stacks.AlgebraicGeometry.reduce_to_span_pair hdim fun V hVtop _ hdimR x y hIV hxy =>
+    Stacks.AlgebraicGeometry.isIrreducible_supportSet_exceptionalIdeal_of_span_pair _ V hVtop hdimR x y hIV hxy
 
 /-- The exceptional ideal of the blowup of a two-dimensional regular local ring at its closed
 point is radical. -/
-public theorem radical_exceptionalIdeal_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.radical_exceptionalIdeal_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    (exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
+    (Stacks.AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))).radical =
-      exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
+      Stacks.AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A))) :=
-  reduce_to_span_pair hdim fun V hVtop _ hdimR x y hIV hxy =>
-    radical_exceptionalIdeal_eq_self_of_span_pair _ V hVtop hdimR x y hIV hxy
+  Stacks.AlgebraicGeometry.reduce_to_span_pair hdim fun V hVtop _ hdimR x y hIV hxy =>
+    Stacks.AlgebraicGeometry.radical_exceptionalIdeal_eq_self_of_span_pair _ V hVtop hdimR x y hIV hxy
 
 /-! ### Regularity of the exceptional divisor -/
 
 /-- The exceptional divisor is a regular scheme as soon as it is a regular ring on the charts
 attached to a generating family of the centre over one affine open covering the base. -/
-public theorem isRegular_exceptionalDivisor_of_charts {X : Scheme.{u}} (I : X.IdealSheafData)
+public theorem _root_.Stacks.AlgebraicGeometry.isRegular_exceptionalDivisor_of_charts {X : Scheme.{u}} (I : X.IdealSheafData)
     (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val) {ι : Type*} (g : ι → Γ(X, V.val))
     (hg : ∀ j, g j ∈ I.ideal V)
     (hspan : (I.ideal V : Ideal Γ(X, V.val)) ≤ Ideal.span (Set.range g))
-    (hchart : ∀ j, IsRegularRing (Γ(blowUp I, (chartOpen I V ⟨g j, hg j⟩).val) ⧸
-      (exceptionalIdeal I).ideal (chartOpen I V ⟨g j, hg j⟩))) :
-    IsRegular (exceptionalDivisor I) := by
+    (hchart : ∀ j, IsRegularRing (Γ(Stacks.AlgebraicGeometry.blowUp I, (chartOpen I V ⟨g j, hg j⟩).val) ⧸
+      (Stacks.AlgebraicGeometry.exceptionalIdeal I).ideal (chartOpen I V ⟨g j, hg j⟩))) :
+    Stacks.AlgebraicGeometry.IsRegular (Stacks.AlgebraicGeometry.exceptionalDivisor I) := by
   intro ξ
-  obtain ⟨j, w, hw⟩ := exists_mem_range_blowupChartι I V g hg hspan
-    ((exceptionalIdeal I).subschemeι ξ) (hVtop _)
+  obtain ⟨j, w, hw⟩ := Stacks.AlgebraicGeometry.exists_mem_range_blowupChartι I V g hg hspan
+    ((Stacks.AlgebraicGeometry.exceptionalIdeal I).subschemeι ξ) (hVtop _)
   have haff : IsAffineOpen
-      ((exceptionalIdeal I).subschemeι ⁻¹ᵁ (chartOpen I V ⟨g j, hg j⟩).val) :=
-    (chartOpen I V ⟨g j, hg j⟩).property.preimage (exceptionalIdeal I).subschemeι
+      ((Stacks.AlgebraicGeometry.exceptionalIdeal I).subschemeι ⁻¹ᵁ (chartOpen I V ⟨g j, hg j⟩).val) :=
+    (chartOpen I V ⟨g j, hg j⟩).property.preimage (Stacks.AlgebraicGeometry.exceptionalIdeal I).subschemeι
   have := hchart j
   exact ⟨⟨_, haff⟩, ⟨w, hw⟩, IsRegularRing.of_ringEquiv
-    ((exceptionalIdeal I).subschemeObjIso
+    ((Stacks.AlgebraicGeometry.exceptionalIdeal I).subschemeObjIso
       (chartOpen I V ⟨g j, hg j⟩)).commRingCatIsoToRingEquiv.symm⟩
 
 /-- The exceptional divisor of the blowup of an affine regular surface at its closed point is
 a regular scheme. The data is a scheme `X` whose sections over an affine open `V` covering it
 form a two-dimensional regular local ring, an ideal sheaf `I` whose ideal on `V` is the maximal
 ideal, and two generators `x, y` of that maximal ideal. -/
-public theorem isRegular_exceptionalDivisor_of_span_pair {X : Scheme.{u}}
+public theorem _root_.Stacks.AlgebraicGeometry.isRegular_exceptionalDivisor_of_span_pair {X : Scheme.{u}}
     (I : X.IdealSheafData) (V : X.affineOpens) (hVtop : ∀ z : X, z ∈ V.val)
     [IsRegularLocalRing Γ(X, V.val)] (hdim : ringKrullDim Γ(X, V.val) = 2) (x y : Γ(X, V.val))
     (hIV : I.ideal V = maximalIdeal Γ(X, V.val))
     (hxy : Ideal.span ({x, y} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val)) :
-    IsRegular (exceptionalDivisor I) := by
+    Stacks.AlgebraicGeometry.IsRegular (Stacks.AlgebraicGeometry.exceptionalDivisor I) := by
   classical
   have hyx : Ideal.span ({y, x} : Set Γ(X, V.val)) = maximalIdeal Γ(X, V.val) := by
     rwa [Set.pair_comm]
-  obtain ⟨hx, hy, hspan⟩ := span_pair_mem I V x y hIV hxy
+  obtain ⟨hx, hy, hspan⟩ := Stacks.AlgebraicGeometry.span_pair_mem I V x y hIV hxy
   have hrange : Set.range (fun t : Bool => if t then y else x) =
       ({x, y} : Set Γ(X, V.val)) := by
     refine Set.ext fun w => ?_
     simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]
     exact ⟨fun ⟨t, ht⟩ => by cases t <;> simp_all,
       fun h => h.elim (fun h => ⟨false, by simp [h]⟩) fun h => ⟨true, by simp [h]⟩⟩
-  refine isRegular_exceptionalDivisor_of_charts I V hVtop
+  refine Stacks.AlgebraicGeometry.isRegular_exceptionalDivisor_of_charts I V hVtop
     (fun t : Bool => if t then y else x)
     (fun t => by cases t <;> simpa using ‹_›) (by rw [hrange]; exact hspan) fun t => ?_
   cases t
@@ -605,22 +605,22 @@ public theorem isRegular_exceptionalDivisor_of_span_pair {X : Scheme.{u}}
 
 /-- The exceptional divisor of the blowup of a two-dimensional regular local ring at its closed
 point is an irreducible scheme. -/
-public theorem irreducibleSpace_exceptionalDivisor_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.irreducibleSpace_exceptionalDivisor_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    IrreducibleSpace (exceptionalDivisor (Scheme.IdealSheafData.ofIdealTop
+    IrreducibleSpace (Stacks.AlgebraicGeometry.exceptionalDivisor (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))) := by
-  refine Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ ?_
+  refine Stacks.AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme _ _ ?_
   rw [Scheme.IdealSheafData.range_subschemeι]
-  exact isIrreducible_supportSet_exceptionalIdeal_maximalIdeal A hdim
+  exact Stacks.AlgebraicGeometry.isIrreducible_supportSet_exceptionalIdeal_maximalIdeal A hdim
 
 /-- The exceptional divisor of the blowup of a two-dimensional regular local ring `(A, 𝔪, κ)` at
 its closed point is a regular scheme. -/
-public theorem isRegular_exceptionalDivisor_maximalIdeal (A : Type u) [CommRing A]
+public theorem _root_.Stacks.AlgebraicGeometry.isRegular_exceptionalDivisor_maximalIdeal (A : Type u) [CommRing A]
     [IsRegularLocalRing A] (hdim : ringKrullDim A = 2) :
-    IsRegular (exceptionalDivisor (Scheme.IdealSheafData.ofIdealTop
+    Stacks.AlgebraicGeometry.IsRegular (Stacks.AlgebraicGeometry.exceptionalDivisor (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom (maximalIdeal A)))) :=
-  reduce_to_span_pair hdim fun V hVtop _ hdimR x y hIV hxy =>
-    isRegular_exceptionalDivisor_of_span_pair _ V hVtop hdimR x y hIV hxy
+  Stacks.AlgebraicGeometry.reduce_to_span_pair hdim fun V hVtop _ hdimR x y hIV hxy =>
+    Stacks.AlgebraicGeometry.isRegular_exceptionalDivisor_of_span_pair _ V hVtop hdimR x y hIV hxy
 
 end AlgebraicGeometry
 

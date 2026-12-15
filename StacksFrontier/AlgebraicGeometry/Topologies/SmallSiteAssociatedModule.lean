@@ -88,16 +88,17 @@ a module which is not quasi-coherent.
 * [Stacks Project, Tag 03DU](https://stacks.math.columbia.edu/tag/03DU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The presenting functor of the small Zariski site of `S` as a site of schemes over `S` is
 continuous for the localized fpqc topology.  Continuity *is* the assertion that every sheaf of
@@ -105,7 +106,7 @@ types on the schemes over `S` restricts to a sheaf on the small Zariski site, wh
 `AlgebraicGeometry.isSheaf_smallZariski_of_isSheaf_fpqc`. -/
 public instance isContinuous_toOver :
     (inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).IsContinuous
-      (topology B S hS) (Scheme.fpqcTopology.{u}.over S) where
+      (topology B S hS) (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) where
   op_comp_isSheaf_of_types P :=
     (isSheaf_iff_isSheaf_of_type _ _).mp
       (isSheaf_smallZariski_of_isSheaf_fpqc B S hS P.obj P.property)
@@ -150,7 +151,7 @@ Zariski site are the global sections of the pullback of `F` to that open subsche
 public theorem associatedModuleOfSections_presheaf_obj (T : (SmallZariski B S hS)ᵒᵖ) :
     (associatedModuleOfSections B S hS F).val.presheaf.obj T =
       AddCommGrpCat.of
-        Γ((Scheme.Modules.pullback
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback
           ((inclusion B S hS ⋙ Over.post (X := (⟨S, hS⟩ : B.Schemes)) B.inclusion).obj
             T.unop).hom).obj F, ⊤) :=
   rfl
@@ -159,7 +160,7 @@ end AlgebraicGeometry.SmallZariski
 
 namespace AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : S.Modules) [F.IsQuasicoherent]
 
 /-- **The sheaf condition of [Stacks, Tag 03DU] (4) at `τ = étale`, with no hypothesis.**
@@ -206,7 +207,7 @@ public theorem associatedModuleOfSections_presheaf :
 public theorem associatedModuleOfSections_presheaf_obj (T : (SmallEtale B S hS)ᵒᵖ) :
     (associatedModuleOfSections B S hS F).val.presheaf.obj T =
       AddCommGrpCat.of
-        Γ((Scheme.Modules.pullback
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback
           ((inclusion B S hS ⋙ Over.post (X := B.obj S hS) B.inclusion).obj T.unop).hom).obj
             F, ⊤) :=
   rfl
@@ -214,3 +215,4 @@ public theorem associatedModuleOfSections_presheaf_obj (T : (SmallEtale B S hS)�
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

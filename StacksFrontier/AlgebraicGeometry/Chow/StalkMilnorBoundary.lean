@@ -93,7 +93,7 @@ universe u
 
 namespace Stacks.Chow
 
-variable {W : Scheme.{u}} [IsIntegral W] {K : Type u} [Field K]
+variable {W : Scheme.{u}} [AlgebraicGeometry.IsIntegral W] {K : Type u} [Field K]
   (e : ↥W.functionField ≃+* K)
 
 /-! ### The function field read as a fraction field of every local ring -/
@@ -132,7 +132,7 @@ def stalkMilnorBoundary (z : W) (hdim : ringKrullDim (W.presheaf.stalk z) = 1) :
     MilnorKTheory K 2 →+ MilnorKTheory ↥(W.residueField z) 1 :=
   letI := stalkAlgebraOfFunctionFieldEquiv e z
   haveI := isFractionRing_stalkAlgebraOfFunctionFieldEquiv e z
-  milnorKTwoTameSymbol (A := ↥(W.presheaf.stalk z)) (K := K) hdim
+  AlgebraicGeometry.milnorKTwoTameSymbol (A := ↥(W.presheaf.stalk z)) (K := K) hdim
 
 /-- **The boundary kills a pure symbol of two units of the local ring.** This is Stacks 02Q2 read
 through the descent of the tame symbol to Milnor K-theory: the symbol of a unit against a unit is
@@ -144,12 +144,12 @@ theorem stalkMilnorBoundary_pureSymbol_eq_zero_of_isUnit (z : W)
       e (algebraMap ↥(W.presheaf.stalk z) ↥W.functionField u) = (f : K))
     (hg : ∃ v : ↥(W.presheaf.stalk z), IsUnit v ∧
       e (algebraMap ↥(W.presheaf.stalk z) ↥W.functionField v) = (g : K)) :
-    stalkMilnorBoundary e z hdim (milnorKTwoPureSymbol K f g) = 0 := by
+    stalkMilnorBoundary e z hdim (AlgebraicGeometry.milnorKTwoPureSymbol K f g) = 0 := by
   let _ := stalkAlgebraOfFunctionFieldEquiv e z
   have _ := isFractionRing_stalkAlgebraOfFunctionFieldEquiv e z
   obtain ⟨_, ⟨u, rfl⟩, hue⟩ := hf
   obtain ⟨_, ⟨v, rfl⟩, hve⟩ := hg
-  exact milnorKTwoTameSymbol_pureSymbol_eq_zero_of_eq_algebraMap_units
+  exact AlgebraicGeometry.milnorKTwoTameSymbol_pureSymbol_eq_zero_of_eq_algebraMap_units
     (A := ↥(W.presheaf.stalk z)) (K := K) hdim (u := u) (v := v) hue.symm hve.symm
 
 /-! ### Units of the local rings of an open set -/
@@ -183,7 +183,7 @@ theorem finite_coheight_eq_one_of_notMem_isOpen (V O : W.Opens) (hV : IsCompact 
     (hO : genericPoint W ∈ (O : Set W)) :
     {z : W | z ∈ (V : Set W) ∧ z ∉ (O : Set W) ∧ Order.coheight z = 1}.Finite := by
   have _ : CompactSpace V.toScheme := isCompact_iff_compactSpace.mp hV
-  have _ : IsNoetherian V.toScheme := ⟨⟩
+  have _ : AlgebraicGeometry.IsNoetherian V.toScheme := ⟨⟩
   have hnoeth : NoetherianSpace V.toScheme := inferInstance
   have hSclosed : IsClosed {z : V.toScheme | (z.val : W) ∉ (O : Set W)} :=
     (O.isOpen.isClosed_compl).preimage continuous_subtypeVal
@@ -226,7 +226,7 @@ theorem finite_stalkMilnorBoundary_ne_zero (V : W.Opens) (hV : IsCompact (V : Se
     (α : MilnorKTheory K 2) :
     {z : {z : W // ringKrullDim (W.presheaf.stalk z) = 1} |
       (z : W) ∈ (V : Set W) ∧ stalkMilnorBoundary e z.val z.property α ≠ 0}.Finite := by
-  induction α using milnorKTwo_induction with
+  induction α using AlgebraicGeometry.milnorKTwo_induction with
   | hsymb f g =>
     obtain ⟨Of, hOf, hOfu⟩ := exists_isOpen_forall_isUnit_stalk e (f : K) f.ne_zero
     obtain ⟨Og, hOg, hOgu⟩ := exists_isOpen_forall_isUnit_stalk e (g : K) g.ne_zero

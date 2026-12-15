@@ -62,6 +62,7 @@ presheafed spaces, which for objects of `LTRS` is the same as an isomorphism in 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
@@ -73,6 +74,7 @@ theorem Ideal.Quotient.factor_self {A : Type u} [CommRing A] (I : Ideal A) :
   ext _; rfl
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -247,7 +249,7 @@ theorem exists_spfIndex_forall_le (I : SpfIndex A P) {ι : Sort*} [Finite ι] (K
 
 /-- Every prime of `A ⧸ I`, for `I` in the family, pulls back to an open prime of `A`. -/
 theorem spfOfQuotientOn_mem (I : SpfIndex A P) (q : PrimeSpectrum (A ⧸ I.val)) :
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base q ∈ openPrimes A := by
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base q ∈ openPrimes A := by
   refine (mem_openPrimes_iff_le_of_isWeakIdealOfDefinition A I.isWeakIdealOfDefinition _).2
     fun a ha => ?_
   have h : Ideal.Quotient.mk I.val a ∈ q.asIdeal := by
@@ -261,30 +263,30 @@ theorem spfOfQuotientOn_mem (I : SpfIndex A P) (q : PrimeSpectrum (A ⧸ I.val))
 The ideals-of-definition case of `spfOfQuotientOn_mem`. -/
 @[ega "I 10.1.1" "partial"]
 theorem spfOfQuotient_mem (I : IdealsOfDefinition A) (q : PrimeSpectrum (A ⧸ I.val)) :
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base q ∈ openPrimes A :=
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base q ∈ openPrimes A :=
   spfOfQuotientOn_mem (A := A) (P := IsIdealOfDefinition) (I := I) (q := q)
 
 /-- For `I` in the family, the closed immersion `Spec (A/I) → Spec A` lands in the open primes,
 giving the identification of `Spec (A/I)` with the space of open primes used by the source. -/
 noncomputable def spfOfQuotientOn (I : SpfIndex A P) :
-    (Spec (spfQuotientOn A I)).toPresheafedSpace.carrier ⟶ spfSpace A :=
-  TopCat.ofHom ⟨fun q => ⟨(Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base q,
+    (AlgebraicGeometry.Spec (spfQuotientOn A I)).toPresheafedSpace.carrier ⟶ spfSpace A :=
+  TopCat.ofHom ⟨fun q => ⟨(AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base q,
       spfOfQuotientOn_mem A I q⟩,
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base.hom.continuous.subtype_mk _⟩
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I.val))).base.hom.continuous.subtype_mk _⟩
 
 /-- For an ideal of definition `I`, the closed immersion `Spec (A/I) → Spec A` lands in the open
 primes, giving the identification of `Spec (A/I)` with `Spf A` used by the source.
 
 The ideals-of-definition case of `spfOfQuotientOn`. -/
 @[reducible, ega "I 10.1.1"] noncomputable def spfOfQuotient (I : IdealsOfDefinition A) :
-    (Spec (spfQuotient A I)).toPresheafedSpace.carrier ⟶ spfSpace A :=
+    (AlgebraicGeometry.Spec (spfQuotient A I)).toPresheafedSpace.carrier ⟶ spfSpace A :=
   spfOfQuotientOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- The structure sheaf of `Spec (A/I)`, viewed as a sheaf of rings on the space of open primes
 of `A`. -/
 noncomputable def spfComponentOn (I : SpfIndex A P) :
     (spfSpace A).Presheaf CommRingCat.{u} :=
-  (spfOfQuotientOn A I) _* (Spec (spfQuotientOn A I)).presheaf
+  (spfOfQuotientOn A I) _* (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf
 
 /-- The structure sheaf of `Spec (A/I)`, viewed as a sheaf of rings on `Spf A`.
 
@@ -297,13 +299,13 @@ omit [TopologicalSpace A] [IsTopologicalRing A] [IsWeakIdealSystem A P] in
 /-- The identification of `Spec (A/I)` with itself induced by factoring `A/I` through itself is
 the identity. -/
 theorem spec_map_factor_self_spfQuotientOn (I : SpfIndex A P) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)))
-      = 𝟙 (Spec (spfQuotientOn A I)) := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)))
+      = 𝟙 (AlgebraicGeometry.Spec (spfQuotientOn A I)) := by
   have h : CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)) = 𝟙 (spfQuotientOn A I) := by
     rw [Ideal.Quotient.factor_self]
     exact CommRingCat.ofHom_id
   rw [h]
-  exact Spec.map_id _
+  exact AlgebraicGeometry.Spec.map_id _
 
 omit [IsTopologicalRing A] in
 /-- The identification of `Spec (A/I)` with itself induced by factoring `A/I` through itself is
@@ -311,8 +313,8 @@ the identity.
 
 The ideals-of-definition case of `spec_map_factor_self_spfQuotientOn`. -/
 theorem spec_map_factor_self (I : IdealsOfDefinition A) :
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)))
-      = 𝟙 (Spec (spfQuotient A I)) :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)))
+      = 𝟙 (AlgebraicGeometry.Spec (spfQuotient A I)) :=
   spec_map_factor_self_spfQuotientOn (A := A) (P := IsIdealOfDefinition) (I := I)
 
 /-- For members `I ⊆ J` of the family the surjection `A/I → A/J` induces a map of the structure
@@ -321,7 +323,7 @@ needed: the triangle of spectra over that space commutes definitionally, because
 composed with `A → A/I` is `A → A/J` on the nose. -/
 noncomputable def spfTransitionOn {I J : SpfIndex A P} (h : I.val ≤ J.val) :
     spfComponentOn A I ⟶ spfComponentOn A J :=
-  Functor.whiskerLeft _ (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).c
+  Functor.whiskerLeft _ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))).c
 
 /-- For ideals of definition `I ⊆ J` the surjection `A/I → A/J` induces a map of the structure
 sheaves of `Spec (A/I)` and `Spec (A/J)` viewed on `Spf A`. No transport is needed: the triangle
@@ -342,24 +344,24 @@ noncomputable def spfDiagramOn : SpfIndex A P ⥤ (spfSpace A).Presheaf CommRing
   map h := spfTransitionOn A (leOfHom h)
   map_id I := by
     refine NatTrans.ext (funext fun V => ?_)
-    change (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)))).c.app _ = _
-    rw [PresheafedSpace.congr_app
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (le_refl I.val)))).c.app _ = _
+    rw [AlgebraicGeometry.PresheafedSpace.congr_app
       (congrArg (fun k => k.toHom) (spec_map_factor_self_spfQuotientOn A I))]
-    change _ ≫ (Spec (spfQuotientOn A I)).presheaf.map (𝟙 _) = _
-    rw [(Spec (spfQuotientOn A I)).presheaf.map_id]
+    change _ ≫ (AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.map (𝟙 _) = _
+    rw [(AlgebraicGeometry.Spec (spfQuotientOn A I)).presheaf.map_id]
     exact Category.comp_id _
   map_comp {I _ K} h h' := by
-    have hm : Spec.map (CommRingCat.ofHom
+    have hm : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.factor ((leOfHom h).trans (leOfHom h'))))
-        = Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom h')))
-          ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom h))) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp]
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom h')))
+          ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom h))) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp]
     refine NatTrans.ext (funext fun V => ?_)
-    change (Spec.map (CommRingCat.ofHom
+    change (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.factor ((leOfHom h).trans (leOfHom h'))))).c.app _ = _
-    rw [PresheafedSpace.congr_app (congrArg (fun k => k.toHom) hm)]
-    change _ ≫ (Spec (spfQuotientOn A K)).presheaf.map (𝟙 _) = _
-    rw [(Spec (spfQuotientOn A K)).presheaf.map_id]
+    rw [AlgebraicGeometry.PresheafedSpace.congr_app (congrArg (fun k => k.toHom) hm)]
+    change _ ≫ (AlgebraicGeometry.Spec (spfQuotientOn A K)).presheaf.map (𝟙 _) = _
+    rw [(AlgebraicGeometry.Spec (spfQuotientOn A K)).presheaf.map_id]
     exact Category.comp_id _
 
 variable (P) in
@@ -376,7 +378,7 @@ carrying the limit over `P` of the pseudo-discretised structure sheaves of the `
 The source defers to a later point the verifications that its stalks are local rings and that it
 is a sheaf, so it is recorded here as a presheafed space of topological rings. -/
 @[ega "I 10.1.1", ega "I 10.1.2" "more general"]
-noncomputable def SpfOn : PresheafedSpace TopCommRingCat.{u} where
+noncomputable def SpfOn : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u} where
   carrier := spfSpace A
   presheaf := spfPresheafOn A P
 
@@ -396,7 +398,7 @@ sheaves of topological rings, so objectwise it is the limit of Stacks 0B23. -/
 /-- The *formal spectrum* `(Spf A, 𝒪_{Spf A})` of an admissible topological ring. The source
 defers to a later point the verifications that its stalks are local rings and that it is a
 sheaf, so it is recorded here as a presheafed space of topological rings. -/
-@[reducible, ega "I 10.1.2"] noncomputable def Spf : PresheafedSpace TopCommRingCat.{u} :=
+@[reducible, ega "I 10.1.2"] noncomputable def Spf : AlgebraicGeometry.PresheafedSpace TopCommRingCat.{u} :=
   SpfOn A IsIdealOfDefinition
 
 /-- The underlying space of the formal spectrum is the space of open primes. -/
@@ -493,40 +495,41 @@ The ideals-of-definition case of `spfDiscreteComponentIsoOn`. -/
 formal spectrum of a discrete ring, taken along any family of ideals containing the zero ideal,
 is the pseudo-discretisation of its spectrum. -/
 noncomputable def discreteSpecSpfIsoOn (hbot : P (⊥ : Ideal R)) :
-    pseudoDiscreteSpace (Spec (CommRingCat.of R)).toPresheafedSpace ≅ SpfOn R P := by
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (CommRingCat.of R)).toPresheafedSpace ≅ SpfOn R P := by
   let bottom : SpfIndex R P := ⟨⊥, hbot⟩
-  let fullSpace : spfSpace R ≅ (Spec (CommRingCat.of R)).toPresheafedSpace.carrier :=
+  let fullSpace : spfSpace R ≅ (AlgebraicGeometry.Spec (CommRingCat.of R)).toPresheafedSpace.carrier :=
     TopCat.isoOfHomeo ((Homeomorph.setCongr (Set.eq_univ_of_forall fun _ => by
       simp only [openPrimes, isOpen_discrete, Set.mem_ofPred_eq])).trans
         (Homeomorph.Set.univ (PrimeSpectrum R)))
-  let quotientSpaceIso := (LocallyRingedSpace.forgetToSheafedSpace ⋙
-    SheafedSpace.forgetToPresheafedSpace).mapIso (Spec.toLocallyRingedSpace.mapIso
+  let quotientSpaceIso := (AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace ⋙
+    AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace).mapIso (AlgebraicGeometry.Spec.toLocallyRingedSpace.mapIso
       (RingEquiv.quotientBot R).toCommRingCatIso.symm.op)
   have hbase : spfOfQuotientOn R bottom =
-      ((PresheafedSpace.forget CommRingCat).mapIso quotientSpaceIso).hom ≫ fullSpace.inv := by
+      ((AlgebraicGeometry.PresheafedSpace.forget CommRingCat).mapIso quotientSpaceIso).hom ≫ fullSpace.inv := by
     ext prime
     rfl
   have : IsIso (spfOfQuotientOn R bottom) := by
     rw [hbase]
-    exact ((PresheafedSpace.forget CommRingCat).mapIso quotientSpaceIso ≪≫
+    exact ((AlgebraicGeometry.PresheafedSpace.forget CommRingCat).mapIso quotientSpaceIso ≪≫
       fullSpace.symm).isIso_hom
-  let componentSpace : PresheafedSpace CommRingCat.{u} :=
+  let componentSpace : AlgebraicGeometry.PresheafedSpace CommRingCat.{u} :=
     ⟨spfSpace R, spfComponentOn R bottom⟩
-  let componentIso : (Spec (spfQuotientOn R bottom)).toPresheafedSpace ≅ componentSpace :=
-    PresheafedSpace.isoOfComponents (asIso (spfOfQuotientOn R bottom)) (Iso.refl _)
-  let ringIso : (Spec (CommRingCat.of R)).toPresheafedSpace ≅ componentSpace :=
+  let componentIso : (AlgebraicGeometry.Spec (spfQuotientOn R bottom)).toPresheafedSpace ≅ componentSpace :=
+    AlgebraicGeometry.PresheafedSpace.isoOfComponents (asIso (spfOfQuotientOn R bottom)) (Iso.refl _)
+  let ringIso : (AlgebraicGeometry.Spec (CommRingCat.of R)).toPresheafedSpace ≅ componentSpace :=
     quotientSpaceIso.symm ≪≫ componentIso
   exact pseudoDiscreteSpaceIso ringIso ≪≫
-    PresheafedSpace.isoOfComponents (Iso.refl _) (spfDiscreteComponentIsoOn R hbot).symm
+    AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _) (spfDiscreteComponentIsoOn R hbot).symm
 
 /-- **Stacks 0AHY**, the source's example that `Spf A = Spec A` for a discrete ring `A`: the
 formal spectrum of a discrete ring is the pseudo-discretisation of its spectrum.
 
 The ideals-of-definition case of `discreteSpecSpfIsoOn`. -/
 @[reducible] noncomputable def discreteSpecSpfIso :
-    pseudoDiscreteSpace (Spec (CommRingCat.of R)).toPresheafedSpace ≅ Spf R :=
+    pseudoDiscreteSpace (AlgebraicGeometry.Spec (CommRingCat.of R)).toPresheafedSpace ≅ Spf R :=
   discreteSpecSpfIsoOn R (isIdealOfDefinition_bot_discrete R)
 
 end Discrete
 
 end AlgebraicGeometry
+end Stacks

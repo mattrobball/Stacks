@@ -41,15 +41,17 @@ it is locally of finite type over the spectrum of a field.
 * [Stacks Project, Tag 0DRM](https://stacks.math.columbia.edu/tag/0DRM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Let `f : T ⟶ 𝒳` be a 1-morphism, locally of finite type, from the algebraic stack of an
 algebraic space to an algebraic stack, and let `t ∈ |T|`. Then the relative dimension of Stacks
@@ -92,7 +94,7 @@ section RepresentingChart
 variable (𝒯 : AlgebraicStacks.{u, w} B S hS)
   (Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hZ : IsAlgebraicSpace B S hS Z)
   (eZ : StacksRepresentableCFG.EquivalenceOver 𝒯.val.val.p
-    (presheafOfCategories (Z ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Z ⋙ typeToCat)).p)
 
 /-- Let `F : 𝒯 ⟶ 𝒳` be a 1-morphism, locally of finite type, of algebraic stacks, and let `𝒯` be
 represented by an algebraic space `Z` through the equivalence-over `eZ`. Then at the point
@@ -157,3 +159,4 @@ end RepresentableSource
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

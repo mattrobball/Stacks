@@ -43,9 +43,10 @@ rather than with `i.inv` on the other side, because that is the orientation
 * [Stacks Project, Tag 04SW](https://stacks.math.columbia.edu/tag/04SW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.PresheafOfCategories
 
@@ -92,10 +93,11 @@ theorem sectionOfObj_trans_equivalenceOverOfIso
 end CategoryTheory.PresheafOfCategories
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 04SW against an isomorphism of representing presheaves.** Let `𝒜` be equivalent over
 the big fppf site of `S` to the category of elements of `F`, let `i : F ≅ F'`, and let `𝒞` be
@@ -103,24 +105,25 @@ equivalent to the category of elements of `G`. Then the morphism `F' ⟶ G` indu
 `h : 𝒜 ⟶ 𝒞` through the transported equivalence, precomposed with `i`, is the morphism `F ⟶ G`
 induced through the original one. -/
 theorem representingMap_trans_equivalenceOverOfIso
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (F F' G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      𝒜.val.p (presheafOfCategories (F ⋙ typeToCat)).p)
+      𝒜.val.p (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
-      𝒞.val.p (presheafOfCategories (G ⋙ typeToCat)).p)
+      𝒞.val.p (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (i : F ≅ F') (h : 𝒜 ⟶ 𝒞) :
     representingMap B S hS 𝒜 𝒞 F G eF eG h =
       i.hom ≫ representingMap B S hS 𝒜 𝒞 F' G
-        (eF.trans (PresheafOfCategories.equivalenceOverOfIso i)) eG h := by
+        (eF.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso i)) eG h := by
   refine morphismSpaceEquiv_eq_of_sectionOfObj B S hS 𝒜 𝒞 F G eF eG _ _ (fun z W hz => ?_)
   change (representingMap B S hS 𝒜 𝒞 F' G
-      (eF.trans (PresheafOfCategories.equivalenceOverOfIso i)) eG h).app (op W)
-      (i.hom.app (op W) (PresheafOfCategories.sectionOfObj eF z hz)) = _
-  rw [← PresheafOfCategories.sectionOfObj_trans_equivalenceOverOfIso eF i z hz]
+      (eF.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso i)) eG h).app (op W)
+      (i.hom.app (op W) (CategoryTheory.PresheafOfCategories.sectionOfObj eF z hz)) = _
+  rw [← CategoryTheory.PresheafOfCategories.sectionOfObj_trans_equivalenceOverOfIso eF i z hz]
   exact morphismSpaceEquiv_app_sectionOfObj B S hS 𝒜 𝒞 F' G
-    (eF.trans (PresheafOfCategories.equivalenceOverOfIso i)) eG _ z hz
+    (eF.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso i)) eG _ z hz
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

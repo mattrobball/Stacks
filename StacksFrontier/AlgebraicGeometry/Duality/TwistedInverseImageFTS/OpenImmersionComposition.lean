@@ -28,7 +28,7 @@ composition isomorphisms `Lk^* ≅ Lj^* ∘ Li^*` of derived pullback.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -49,8 +49,8 @@ private lemma idIso_chase {C D : Type*} [Category C] [Category D] (L : C ⥤ D) 
 
 section IdSquare
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S] {X Y : FTS S}
-  (f : X ⟶ Y) (c : CompactificationOf (Over.mk f.left))
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S}
+  (f : X ⟶ Y) (c : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
 
 /-- **The base change map of the square `X ⊆ X̄` over itself is the identity**, against the units
 `a_𝟙 ≅ 𝟭`: at `ā(K)` for `K` bounded below, the map of [Stacks, Tag 0A9L] for the square formed
@@ -117,19 +117,19 @@ private lemma open_comp_chase {C E D : Type*} [Category C] [Category E] [Categor
 
 section OpenCompactifications
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S]
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S]
 
 /-- **`f^! = Lf^*` for an open immersion** at the compactification of `f` by its target
 ([Stacks, Tag 0AU0]): `a_𝟙 ≅ 𝟭` followed by the derived pullback, with the unit of the identity
 taken as the one compatible with composition. -/
-def upperShriekOpenIso {X Y : FTS S} (f : X ⟶ Y) [IsOpenImmersion f.left] :
+def upperShriekOpenIso {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) [IsOpenImmersion f.left] :
     upperShriek f (openCompactification f) ≅ quasiCoherentDerivedPullback' f.left :=
   Functor.isoWhiskerRight (twistedInverseImageIdIsoOfComp Y.left) _ ≪≫ Functor.leftUnitor _
 
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The component of `upperShriekOpenIso f` at `K` is the derived pullback `Lf^*` of the component
 of `a_𝟙 ≅ 𝟭` at `K`. -/
-theorem upperShriekOpenIso_hom_app {X Y : FTS S} (f : X ⟶ Y) [IsOpenImmersion f.left]
+theorem upperShriekOpenIso_hom_app {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y) [IsOpenImmersion f.left]
     (K : quasiCoherentDerivedCategory Y.left) :
     (upperShriekOpenIso f).hom.app K =
       (quasiCoherentDerivedPullback' f.left).map
@@ -137,7 +137,7 @@ theorem upperShriekOpenIso_hom_app {X Y : FTS S} (f : X ⟶ Y) [IsOpenImmersion 
   simp only [upperShriekOpenIso]
   exact Category.comp_id _
 
-variable {W U X : FTS S} (h : W ⟶ U) (j : U ⟶ X) [IsOpenImmersion h.left] [IsOpenImmersion j.left]
+variable {W U X : AlgebraicGeometry.FTS S} (h : W ⟶ U) (j : U ⟶ X) [IsOpenImmersion h.left] [IsOpenImmersion j.left]
 
 /-- The underlying morphism of a composition of open immersions of `FTS S` is an open immersion. -/
 instance isOpenImmersion_comp_left : IsOpenImmersion (h ≫ j).left :=
@@ -245,8 +245,8 @@ private lemma shriek_comp_chase {C C' : Type*} [Category C] [Category C'] (Lh : 
 
 /-- The isomorphisms of [Stacks, Tag 0AA0] in the two directions compose to the identity. -/
 private theorem upperShriekPlusIso_hom_app_comp_symm {S : Scheme.{u}}
-    [QuasiSeparatedSpace S] [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-    (c₁ c₂ : CompactificationOf (Over.mk f.left))
+    [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+    (c₁ c₂ : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
     (K : quasiCoherentDerivedCategoryPlusOfModel Y.left) :
     (DominatingCompactification.upperShriekPlusIso f c₁ c₂).hom.app K ≫
       (DominatingCompactification.upperShriekPlusIso f c₂ c₁).hom.app K = 𝟙 _ := by
@@ -256,7 +256,7 @@ private theorem upperShriekPlusIso_hom_app_comp_symm {S : Scheme.{u}}
 
 namespace UpperShriek
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **For a shriekable open immersion `j`, `j^!` is the derived pullback `Lj^*`** on `D⁺_QCoh`, at
 the compactification `c j` ([Stacks, Tag 0AU0] together with [Stacks, Tag 0AA0]). -/

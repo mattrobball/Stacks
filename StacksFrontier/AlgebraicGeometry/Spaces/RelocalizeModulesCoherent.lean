@@ -29,24 +29,26 @@ equivalence, preserves and reflects coherence on the site (Stacks 03DM) and cohe
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) (X : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B T hT X)
 
 /-- A module `M` on `Λ X` is coherent on the site if and only if its image
 `(relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M` on `X` is coherent on the site. -/
 theorem isCoherentOnSite_relocalizeModulesEquivalence_inverse_iff
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
-    ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M).IsCoherentOnSite ↔
-      M.IsCoherentOnSite :=
+    (SheafOfModules.IsCoherentOnSite ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M)) ↔
+      (SheafOfModules.IsCoherentOnSite M) :=
   (Stacks.Sheaves.SpecialCocontinuous.isCoherentOnSite_iff (SmallEtale.topology B T hT X)
     (SmallEtale.topology B S hS _) (SmallEtale.relocalize B hT hS g X hX).functor
     (relocalizeRingSheaf B hT hS g X hX) M).symm
@@ -54,7 +56,7 @@ theorem isCoherentOnSite_relocalizeModulesEquivalence_inverse_iff
 /-- A module `M` on `Λ X` is coherent if and only if its image
 `(relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M` on `X` is coherent. -/
 theorem isCoherent_relocalizeModulesEquivalence_inverse_iff
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
     IsCoherent B T hT X hX ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M) ↔
       IsCoherent B S hS _ (isAlgebraicSpace_relocalize' B hT hS g X hX) M := by
@@ -68,3 +70,4 @@ theorem isCoherent_relocalizeModulesEquivalence_inverse_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,9 +29,10 @@ We also record `Algebra.Etale.exists_square_presentation`: an étale algebra is
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- **A square standard-étale presentation of an étale algebra.** An étale `A`-algebra `B` is
 `A[x_k : k ∈ κ] ⧸ (g_k : k ∈ κ)` for a finite `κ` and a family `g` whose Jacobian determinant
@@ -77,6 +78,7 @@ theorem Algebra.Etale.exists_square_presentation (A B : Type*) [CommRing A] [Com
   simpa using hu.map E.symm
 
 namespace Module.Descent
+open scoped _root_.Module
 
 section Tensor
 
@@ -371,3 +373,4 @@ theorem isNerveReduction_bot_of_model (p₁ p₂ : B →ₐ[R] C) (δ : C →ₐ
 end Nerve
 
 end Module.Descent
+end Stacks

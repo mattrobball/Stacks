@@ -56,9 +56,10 @@ that theorem are discharged as follows.
 * [Stacks Project, Tag 07B4](https://stacks.math.columbia.edu/tag/07B4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Stack
 
@@ -74,7 +75,7 @@ variable {𝒞 : Type v} [Category.{v'} 𝒞] (p : 𝒞 ⥤ BigFppfOver B S hS) 
 finite jointly surjective family of arrows of `A` lying over étale morphisms, provided `P` is
 closed under arrows lying over étale morphisms. This is **Stacks 0218** localized at `S`, carried
 to `𝒞` by `AlgebraicGeometry.Stack.exists_chosenCovering_le_of_mem_associatedTopology`. -/
-theorem exists_isCover_etale_of_mem (hp : p.IsFiberedInGroupoids)
+theorem exists_isCover_etale_of_mem (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hP : ∀ ⦃x y : 𝒞⦄ (f : x ⟶ y), Etale ((p ⋙ BigFppfOver.toScheme B S hS).map f) → P y → P x)
     (X : (affineObject B S hS p P).FullSubcategory) (T : Sieve ((inclusion B S hS p P).obj X))
     (hT : T ∈ associatedTopology B S hS p (etaleTopology B) ((inclusion B S hS p P).obj X)) :
@@ -185,7 +186,7 @@ theorem coversAreCovering :
   rw [Functor.mem_inducedTopology_iff_of_isCoverDense]
   have h𝒳 : Sieve.ofArrows (fun i => G.obj (W i)) (fun i => G.map (g i)) ∈
       associatedTopology B S hS 𝒳.val.val.p (etaleTopology B) (G.obj X) := by
-    rw [associatedTopology, Functor.inheritedTopology_eq]
+    rw [associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     refine Precoverage.generate_mem_toGrothendieck
       ⟨fun _ q _ => 𝒳.val.isFiberedInGroupoids.isStronglyCartesian q, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, Presieve.map_ofArrows]
@@ -244,11 +245,11 @@ theorem hasFlatFactorizations :
 `Mod(𝒪_{𝒳_{lisse,étale}})`. -/
 @[stacks 07B4 "part (1)"]
 theorem isWeakSerreClass_isQuasicoherentOnSite :
-    (SheafOfModules.isQuasicoherentOnSite
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite
         (Stacks.SheafOfModules.Tensor.ringSheaf (ringedTopos'.{u, t} B S hS 𝒳).O) :
       ObjectProperty (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          (ringedTopos'.{u, t} B S hS 𝒳).O))).IsWeakSerreClass := by
+          (ringedTopos'.{u, t} B S hS 𝒳).O)))) := by
   have : MorphismProperty.IsStableUnderComposition (@Etale : MorphismProperty Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative @Etale).toIsStableUnderComposition
   have : (affineEtale B S hS 𝒳).IsStableUnderComposition :=
@@ -274,3 +275,4 @@ end LisseEtale
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

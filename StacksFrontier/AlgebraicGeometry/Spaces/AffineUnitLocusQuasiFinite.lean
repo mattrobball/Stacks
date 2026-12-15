@@ -62,20 +62,20 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance] pointTopology
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pointTopology
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
-local instance (priority := high) hasPullback_presheaf_affineUnitLocusQuasiFinite
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-    {P Q R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : P ⟶ R) (g : Q ⟶ R) :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_affineUnitLocusQuasiFinite
+    {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {P Q R : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : P ⟶ R) (g : Q ⟶ R) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The scheme underlying an object of the big fppf site, as a functor. -/
-local notation "𝔉" => BigFppfOver.toScheme B S hS
+local notation "𝔉" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- **The spectrum of a finite-type model of the global functions, as a scheme of the site.**
 Let `p : W ⟶ V` be a universally closed morphism from an algebraic space to an object of the
@@ -89,137 +89,137 @@ attached to `κ` restricted to `c`.
 
 This is the construction inside
 `AlgebraicGeometry.Space.isIntegral_of_universallyClosed_of_injective_of_finiteType`, exposed. -/
-theorem exists_universallyClosed_specModel
-    {W : AlgebraicSpaces B S hS} {V : BigFppfOver B S hS}
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
-    (p : W.obj ⟶ yoneda.obj V) (huc : UniversallyClosed B S hS p)
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_universallyClosed_specModel
+    {W : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} {V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+    (hV : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V))
+    (p : W.obj ⟶ yoneda.obj V) (huc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS p)
     (C : Type u) [CommRing C]
-    (ρ : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) →+* C)
+    (ρ : Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V, ⊤) →+* C)
     (hρ : RingHom.FiniteType ρ)
-    (κ : C →+* globalFunctions B S hS W.obj) (hκ : Function.Injective κ)
-    (hcompat : ∀ c : SmallEtale B S hS W.obj,
-      (globalFunctionsChartRestriction B S hS W c).comp (κ.comp ρ) =
-        ((BigFppfOver.toScheme B S hS).map (smallEtaleChartMapToBase B S hS p c)).appTop.hom) :
-    ∃ (Z : BigFppfOver B S hS) (z : Z ⟶ V)
-      (e : Spec (CommRingCat.of C) ≅ (BigFppfOver.toScheme B S hS).obj Z)
+    (κ : C →+* Stacks.AlgebraicGeometry.Space.globalFunctions B S hS W.obj) (hκ : Function.Injective κ)
+    (hcompat : ∀ c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj,
+      (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS W c).comp (κ.comp ρ) =
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.smallEtaleChartMapToBase B S hS p c)).appTop.hom) :
+    ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (z : Z ⟶ V)
+      (e : Spec (CommRingCat.of C) ≅ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj Z)
       (π : W.obj ⟶ yoneda.obj Z),
-      e.hom ≫ (BigFppfOver.toScheme B S hS).map z =
-          Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ∧
-        π ≫ yoneda.map z = p ∧ UniversallyClosed B S hS π ∧
-        _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map z) ∧
-        ∀ (c : SmallEtale B S hS W.obj) (g : (SmallEtale.toOver B S hS W.obj).obj c ⟶ Z),
+      e.hom ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z =
+          Spec.map (CommRingCat.ofHom ρ) ≫ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).isoSpec.inv ∧
+        π ≫ yoneda.map z = p ∧ Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS π ∧
+        _root_.AlgebraicGeometry.IsFinite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z) ∧
+        ∀ (c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj) (g : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS W.obj).obj c ⟶ Z),
           yoneda.map g = c.obj.hom ≫ π →
-          (BigFppfOver.toScheme B S hS).map g =
-            specMapOfGlobalHom C ((globalFunctionsChartRestriction B S hS W c).comp κ) ≫
+          (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g =
+            Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom C ((Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS W c).comp κ) ≫
               e.hom := by
   have := hV
   let : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom ρ)) :=
     (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).2 hρ
-  set zv : Spec (CommRingCat.of C) ⟶ (BigFppfOver.toScheme B S hS).obj V :=
-    Spec.map (CommRingCat.ofHom ρ) ≫ ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
+  set zv : Spec (CommRingCat.of C) ⟶ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V :=
+    Spec.map (CommRingCat.ofHom ρ) ≫ ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).isoSpec.inv
     with hzvdef
   have : LocallyOfFiniteType zv := by rw [hzvdef]; infer_instance
   have hzvaff : _root_.AlgebraicGeometry.IsAffineHom zv := by rw [hzvdef]; infer_instance
-  obtain ⟨Z, z, e, he⟩ := exists_siteObject_of_locallyOfFiniteType B S hS zv
-  have hzeq : (BigFppfOver.toScheme B S hS).map z = e.inv ≫ zv := by
+  obtain ⟨Z, z, e, he⟩ := Stacks.AlgebraicGeometry.Space.exists_siteObject_of_locallyOfFiniteType B S hS zv
+  have hzeq : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z = e.inv ≫ zv := by
     rw [← he, ← Category.assoc, e.inv_hom_id, Category.id_comp]
-  have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map z) := by
+  have : _root_.AlgebraicGeometry.IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z) := by
     rw [hzeq]; infer_instance
-  have hsep : IsSeparated B S hS (yoneda.map z) :=
-    (isSeparated_yoneda_map_iff B S hS z).2 (AlgebraicGeometry.IsSeparated.of_isAffineHom _)
+  have hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS (yoneda.map z) :=
+    (Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_iff B S hS z).2 (AlgebraicGeometry.IsSeparated.of_isAffineHom _)
   -- the canonical morphism to the spectrum
-  obtain ⟨π₀, hπ₀⟩ := exists_specMap_of_globalHom B S hS W C κ
+  obtain ⟨π₀, hπ₀⟩ := Stacks.AlgebraicGeometry.Space.exists_specMap_of_globalHom B S hS W C κ
   -- an affine surjective étale chart of `W`
-  have hWqc : IsQuasiCompactSpace B S hS W.obj :=
-    isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS V hV W.property
-      (isAlgebraicSpace_yoneda B S hS V) p huc
+  have hWqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS W.obj :=
+    Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS V hV W.property
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) p huc
   obtain ⟨c₀, hc₀aff, hc₀surj, hc₀etale⟩ :
-      ∃ c : SmallEtale B S hS W.obj,
-        IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS W.obj).obj c)) ∧
+      ∃ c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj,
+        IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS W.obj).obj c)) ∧
           (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
-            (BigFppfOver.toScheme B S hS)).presheaf c.obj.hom ∧
+            (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c.obj.hom ∧
           (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u})
-            (BigFppfOver.toScheme B S hS)).presheaf c.obj.hom := by
+            (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf c.obj.hom := by
     obtain ⟨P, a, hPaff, haSurj, haEtale⟩ :=
-      (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS W.obj
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS W.obj
         W.property).1 hWqc
-    exact ⟨chartFromEtaleHom B S hS W P a (presheaf_etale_of_isEtale B S hS haEtale), hPaff,
-      haSurj, presheaf_etale_of_isEtale B S hS haEtale⟩
+    exact ⟨Stacks.AlgebraicGeometry.Space.chartFromEtaleHom B S hS W P a (Stacks.AlgebraicGeometry.Space.presheaf_etale_of_isEtale B S hS haEtale), hPaff,
+      haSurj, Stacks.AlgebraicGeometry.Space.presheaf_etale_of_isEtale B S hS haEtale⟩
   have := hc₀aff
-  set χ : C →+* Γ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS W.obj).obj c₀), ⊤) :=
-    (globalFunctionsChartRestriction B S hS W c₀).comp κ with hχdef
+  set χ : C →+* Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+      ((Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS W.obj).obj c₀), ⊤) :=
+    (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS W c₀).comp κ with hχdef
   have hχinj : Function.Injective χ :=
-    (injective_globalFunctionsChartRestriction_of_isSurjective B S hS W c₀
-      ((presheafSurjective_iff_isSurjective_yoneda B S hS W.obj W.property _
+    (Stacks.AlgebraicGeometry.Space.injective_globalFunctionsChartRestriction_of_isSurjective B S hS W c₀
+      ((Stacks.AlgebraicGeometry.Space.presheafSurjective_iff_isSurjective_yoneda B S hS W.obj W.property _
         c₀.obj.hom).1 hc₀surj)).comp hκ
   -- the chart value of the canonical morphism, composed with `Spec C ⟶ V`
-  have hchart : specMapOfGlobalHom C χ ≫ zv =
-      (BigFppfOver.toScheme B S hS).map (smallEtaleChartMapToBase B S hS p c₀) := by
+  have hchart : Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom C χ ≫ zv =
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (Stacks.AlgebraicGeometry.Space.smallEtaleChartMapToBase B S hS p c₀) := by
     rw [hzvdef]
-    refine specMapOfGlobalHom_comp_specMap_comp_isoSpec_inv ρ χ _ ?_
+    refine Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom_comp_specMap_comp_isoSpec_inv ρ χ _ ?_
     rw [← hcompat c₀, hχdef]
     rfl
   -- a point of the chart, read in the functor of points of a scheme
-  have hpt : ∀ {P T : BigFppfOver B S hS} (g : P ⟶ T),
-      yonedaEquiv (yoneda.map g ≫ yonedaToSchemePoints B S hS T) =
-        (BigFppfOver.toScheme B S hS).map g := fun g => by
+  have hpt : ∀ {P T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (g : P ⟶ T),
+      yonedaEquiv (yoneda.map g ≫ Stacks.AlgebraicGeometry.Space.yonedaToSchemePoints B S hS T) =
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g := fun g => by
     rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map]
-    exact yonedaToSchemePoints_app B S hS _ _ g
+    exact Stacks.AlgebraicGeometry.Space.yonedaToSchemePoints_app B S hS _ _ g
   -- the canonical morphism on a chart, followed by a morphism out of `Spec C`
-  have hchartπ : ∀ (c : SmallEtale B S hS W.obj) {T : Scheme.{u}}
+  have hchartπ : ∀ (c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj) {T : Scheme.{u}}
       (f : Spec (CommRingCat.of C) ⟶ T),
-      yonedaEquiv (c.obj.hom ≫ π₀ ≫ schemePointsMap B S hS f) =
-        specMapOfGlobalHom C ((globalFunctionsChartRestriction B S hS W c).comp κ) ≫ f :=
+      yonedaEquiv (c.obj.hom ≫ π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS f) =
+        Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom C ((Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS W c).comp κ) ≫ f :=
     fun c _ f => by
-    rw [← Category.assoc, yonedaEquiv_comp_schemePointsMap]
+    rw [← Category.assoc, Stacks.AlgebraicGeometry.Space.yonedaEquiv_comp_schemePointsMap]
     exact congrArg (fun k => k ≫ f) (hπ₀ c)
   -- the canonical morphism agrees with `p` after `Spec C ⟶ V`
-  have hEq : π₀ ≫ schemePointsMap B S hS zv = p ≫ yonedaToSchemePoints B S hS V := by
-    refine hom_ext_of_etale_atlas B S hS W.property.isSheaf
-      (isSheaf_schemePoints B S hS ((BigFppfOver.toScheme B S hS).obj V)) c₀.obj.hom hc₀surj
+  have hEq : π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS zv = p ≫ Stacks.AlgebraicGeometry.Space.yonedaToSchemePoints B S hS V := by
+    refine Stacks.AlgebraicGeometry.Space.hom_ext_of_etale_atlas B S hS W.property.isSheaf
+      (Stacks.AlgebraicGeometry.Space.isSheaf_schemePoints B S hS ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)) c₀.obj.hom hc₀surj
       hc₀etale ?_
     refine yonedaEquiv.injective ((hchartπ c₀ zv).trans (hchart.trans ?_))
-    rw [← Category.assoc, ← yoneda_map_smallEtaleChartMapToBase B S hS p c₀, hpt]
+    rw [← Category.assoc, ← Stacks.AlgebraicGeometry.Space.yoneda_map_smallEtaleChartMapToBase B S hS p c₀, hpt]
   -- the canonical morphism, read as a morphism into the site object
-  have hq : ∀ (U : (BigFppfOver B S hS)ᵒᵖ) (w : W.obj.obj U),
-      (π₀ ≫ schemePointsMap B S hS e.hom).app U w ≫ (BigFppfOver.toScheme B S hS).map z =
-        (BigFppfOver.toScheme B S hS).map (p.app U w) := by
+  have hq : ∀ (U : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ) (w : W.obj.obj U),
+      (π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS e.hom).app U w ≫ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z =
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.app U w) := by
     intro U w
-    have h1 : (π₀ ≫ schemePointsMap B S hS e.hom).app U w = π₀.app U w ≫ e.hom := rfl
+    have h1 : (π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS e.hom).app U w = π₀.app U w ≫ e.hom := rfl
     rw [h1, Category.assoc, he]
     exact ConcreteCategory.congr_hom (NatTrans.congr_app hEq U) w
-  set π := liftToYoneda B S hS (π₀ ≫ schemePointsMap B S hS e.hom) z p hq with hπdef
+  set π := Stacks.AlgebraicGeometry.Space.liftToYoneda B S hS (π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS e.hom) z p hq with hπdef
   have hπz : π ≫ yoneda.map z = p :=
-    liftToYoneda_comp_yoneda_map B S hS (π₀ ≫ schemePointsMap B S hS e.hom) z p hq
-  have hπ0 : π ≫ yonedaToSchemePoints B S hS Z = π₀ ≫ schemePointsMap B S hS e.hom :=
-    liftToYoneda_comp_yonedaToSchemePoints B S hS (π₀ ≫ schemePointsMap B S hS e.hom) z p hq
-  have hgs : ∀ (c : SmallEtale B S hS W.obj) (g : (SmallEtale.toOver B S hS W.obj).obj c ⟶ Z),
+    Stacks.AlgebraicGeometry.Space.liftToYoneda_comp_yoneda_map B S hS (π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS e.hom) z p hq
+  have hπ0 : π ≫ Stacks.AlgebraicGeometry.Space.yonedaToSchemePoints B S hS Z = π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS e.hom :=
+    Stacks.AlgebraicGeometry.Space.liftToYoneda_comp_yonedaToSchemePoints B S hS (π₀ ≫ Stacks.AlgebraicGeometry.Space.schemePointsMap B S hS e.hom) z p hq
+  have hgs : ∀ (c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS W.obj) (g : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS W.obj).obj c ⟶ Z),
       yoneda.map g = c.obj.hom ≫ π →
-      (BigFppfOver.toScheme B S hS).map g =
-        specMapOfGlobalHom C ((globalFunctionsChartRestriction B S hS W c).comp κ) ≫
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g =
+        Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom C ((Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS W c).comp κ) ≫
           e.hom := by
     intro c g hg
     rw [← hpt, hg, Category.assoc, hπ0, ← hchartπ]
-  obtain ⟨g, hg⟩ : ∃ g : (SmallEtale.toOver B S hS W.obj).obj c₀ ⟶ Z,
+  obtain ⟨g, hg⟩ : ∃ g : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS W.obj).obj c₀ ⟶ Z,
       yoneda.map g = c₀.obj.hom ≫ π := ⟨yoneda.preimage _, yoneda.map_preimage _⟩
   -- the chart has dense image in `Spec C`
-  have hdense : DenseRange ((BigFppfOver.toScheme B S hS).map g).base := by
+  have hdense : DenseRange ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g).base := by
     rw [hgs c₀ g hg]
     exact ((Scheme.Hom.surjective e.hom).denseRange).comp
-      (denseRange_base_specMapOfGlobalHom χ hχinj) e.hom.base.hom.continuous
+      (Stacks.AlgebraicGeometry.Space.denseRange_base_specMapOfGlobalHom χ hχinj) e.hom.base.hom.continuous
   -- the canonical morphism is universally closed and surjective
-  have hπuc : UniversallyClosed B S hS π :=
-    universallyClosed_of_comp_of_isSeparated B S hS W.property
-      (isAlgebraicSpace_yoneda B S hS Z) (isAlgebraicSpace_yoneda B S hS V) π (yoneda.map z)
+  have hπuc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS π :=
+    Stacks.AlgebraicGeometry.Space.universallyClosed_of_comp_of_isSeparated B S hS W.property
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Z) (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) π (yoneda.map z)
       (by rw [hπz]; exact huc) hsep
-  have hsurjπ : IsSurjective B S hS π :=
-    isSurjective_of_universallyClosed_of_denseRange B S hS π hπuc c₀.obj.hom g hg hdense
-  have huczs : AlgebraicGeometry.UniversallyClosed ((BigFppfOver.toScheme B S hS).map z) :=
-    universallyClosed_toScheme_map_of_isSurjective B S hS p huc z π hπz hsurjπ
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map z) := by
+  have hsurjπ : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS π :=
+    Stacks.AlgebraicGeometry.Space.isSurjective_of_universallyClosed_of_denseRange B S hS π hπuc c₀.obj.hom g hg hdense
+  have huczs : AlgebraicGeometry.UniversallyClosed ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z) :=
+    Stacks.AlgebraicGeometry.Space.universallyClosed_toScheme_map_of_isSurjective B S hS p huc z π hπz hsurjπ
+  have : LocallyOfFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z) := by
     rw [hzeq]; infer_instance
-  have hint : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map z) :=
+  have hint : _root_.AlgebraicGeometry.IsIntegralHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map z) :=
     _root_.AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.2
       ⟨huczs, inferInstance⟩
   exact ⟨Z, z, e, π, he, hπz, hπuc,
@@ -235,24 +235,24 @@ that on every étale scheme chart `c` of `Y` the preimage of `O` under the induc
 
 Here `Z` is the spectrum of the `Γ(T, ⊤)`-subalgebra `C` generated by `g`, and `O` is the basic
 open of the generator. -/
-theorem exists_universallyClosed_basicOpen_model {Y : AlgebraicSpaces B S hS}
-    {T : BigFppfOver B S hS} (hT : IsAffine ((𝔉).obj T))
-    (f : Y.obj ⟶ yoneda.obj T) (huc : UniversallyClosed B S hS f)
-    (g : globalFunctions B S hS Y.obj) :
-    ∃ (Z : BigFppfOver B S hS) (z : Z ⟶ T) (π : Y.obj ⟶ yoneda.obj Z) (O : ((𝔉).obj Z).Opens),
-      π ≫ yoneda.map z = f ∧ UniversallyClosed B S hS π ∧
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_universallyClosed_basicOpen_model {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (hT : IsAffine ((𝔉).obj T))
+    (f : Y.obj ⟶ yoneda.obj T) (huc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS f)
+    (g : Stacks.AlgebraicGeometry.Space.globalFunctions B S hS Y.obj) :
+    ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (z : Z ⟶ T) (π : Y.obj ⟶ yoneda.obj Z) (O : ((𝔉).obj Z).Opens),
+      π ≫ yoneda.map z = f ∧ Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS π ∧
         _root_.AlgebraicGeometry.IsFinite ((𝔉).map z) ∧ IsAffine ((𝔉).obj Z) ∧
-        ∀ (c : SmallEtale B S hS Y.obj) (gc : (SmallEtale.toOver B S hS Y.obj).obj c ⟶ Z),
-          yoneda.map gc = c.obj.hom ≫ π → ∀ x : chartScheme c,
+        ∀ (c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (gc : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj c ⟶ Z),
+          yoneda.map gc = c.obj.hom ≫ π → ∀ x : Stacks.AlgebraicGeometry.Space.chartScheme c,
             (𝔉).map gc x ∈ O ↔
-              x ∈ (chartScheme c).basicOpen (globalFunctionsChartRestriction B S hS Y c g) := by
+              x ∈ (Stacks.AlgebraicGeometry.Space.chartScheme c).basicOpen (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c g) := by
   classical
   -- pullback of functions along `f`, and the subring generated by `g`
-  set ψ := pullbackToGlobalFunctions B S hS Y T (ObjectProperty.homMk f) with hψdef
-  have hψ : ∀ c : SmallEtale B S hS Y.obj,
-      (globalFunctionsChartRestriction B S hS Y c).comp ψ =
-        ((𝔉).map (smallEtaleChartMapToBase B S hS f c)).appTop.hom := fun _ => rfl
-  set φ : MvPolynomial (Fin 1) Γ((𝔉).obj T, ⊤) →+* globalFunctions B S hS Y.obj :=
+  set ψ := Stacks.AlgebraicGeometry.Space.pullbackToGlobalFunctions B S hS Y T (ObjectProperty.homMk f) with hψdef
+  have hψ : ∀ c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj,
+      (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c).comp ψ =
+        ((𝔉).map (Stacks.AlgebraicGeometry.Space.smallEtaleChartMapToBase B S hS f c)).appTop.hom := fun _ => rfl
+  set φ : MvPolynomial (Fin 1) Γ((𝔉).obj T, ⊤) →+* Stacks.AlgebraicGeometry.Space.globalFunctions B S hS Y.obj :=
     MvPolynomial.eval₂Hom ψ (fun _ => g) with hφdef
   set ρ : Γ((𝔉).obj T, ⊤) →+* MvPolynomial (Fin 1) Γ((𝔉).obj T, ⊤) ⧸ RingHom.ker φ :=
     (Ideal.Quotient.mk (RingHom.ker φ)).comp MvPolynomial.C with hρdef
@@ -269,7 +269,7 @@ theorem exists_universallyClosed_basicOpen_model {Y : AlgebraicSpaces B S hS}
   have hρft : RingHom.FiniteType ρ :=
     RingHom.FiniteType.comp_surjective hCft Ideal.Quotient.mk_surjective
   obtain ⟨Z, z, e, π, -, hπz, hπuc, hzfin, hchart⟩ :=
-    exists_universallyClosed_specModel B S hS hT f huc _ ρ hρft (RingHom.kerLift φ)
+    Stacks.AlgebraicGeometry.Space.exists_universallyClosed_specModel B S hS hT f huc _ ρ hρft (RingHom.kerLift φ)
       (RingHom.kerLift_injective φ) (by rw [hκρ]; exact hψ)
   obtain ⟨t, htdef⟩ : ∃ t : MvPolynomial (Fin 1) Γ((𝔉).obj T, ⊤) ⧸ RingHom.ker φ,
       t = Ideal.Quotient.mk (RingHom.ker φ) (MvPolynomial.X 0) := ⟨_, rfl⟩
@@ -277,13 +277,13 @@ theorem exists_universallyClosed_basicOpen_model {Y : AlgebraicSpaces B S hS}
     rw [htdef, RingHom.kerLift_mk, hφdef, MvPolynomial.eval₂Hom_X']
   refine ⟨Z, z, π, e.inv ⁻¹ᵁ PrimeSpectrum.basicOpen t, hπz, hπuc, hzfin,
     IsAffine.of_isIso e.inv, fun c gc hgc x => ?_⟩
-  have hx : e.inv ((𝔉).map gc x) = specMapOfGlobalHom _
-      ((globalFunctionsChartRestriction B S hS Y c).comp (RingHom.kerLift φ)) x := by
+  have hx : e.inv ((𝔉).map gc x) = Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom _
+      ((Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c).comp (RingHom.kerLift φ)) x := by
     have h := hchart c gc hgc
     rw [← Scheme.Hom.comp_apply, h, Category.assoc, e.hom_inv_id, Category.comp_id]
   change e.inv ((𝔉).map gc x) ∈ PrimeSpectrum.basicOpen t ↔ _
-  rw [hx, ← hκt, ← RingHom.comp_apply (globalFunctionsChartRestriction B S hS Y c),
-    ← Scheme.toSpecΓ_preimage_basicOpen, specMapOfGlobalHom, Scheme.Hom.comp_apply]
+  rw [hx, ← hκt, ← RingHom.comp_apply (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c),
+    ← Scheme.toSpecΓ_preimage_basicOpen, Stacks.AlgebraicGeometry.Space.specMapOfGlobalHom, Scheme.Hom.comp_apply]
   exact Iff.rfl
 
 /-- **Reading an open subspace off one affine surjective chart.**  Let `f : Y ⟶ h_T` be
@@ -292,49 +292,49 @@ site together with an open `O` of the scheme of `Z` whose preimage on every éta
 basic open of a global function `g`.  If the image of `u : h_W ⟶ Y` is, on every affine chart,
 the basic open of `g`, then a point of `Y` lies in the image of `u` exactly when its image in
 `Z` lies in `O`. -/
-theorem mem_range_pointsMap_iff_of_chart_basicOpen {Y : AlgebraicSpaces B S hS}
-    {T : BigFppfOver B S hS} (hT : IsAffine ((𝔉).obj T))
-    (f : Y.obj ⟶ yoneda.obj T) (huc : UniversallyClosed B S hS f)
-    (g : globalFunctions B S hS Y.obj) {Z : BigFppfOver B S hS} (π : Y.obj ⟶ yoneda.obj Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.mem_range_pointsMap_iff_of_chart_basicOpen {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (hT : IsAffine ((𝔉).obj T))
+    (f : Y.obj ⟶ yoneda.obj T) (huc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS f)
+    (g : Stacks.AlgebraicGeometry.Space.globalFunctions B S hS Y.obj) {Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (π : Y.obj ⟶ yoneda.obj Z)
     (O : ((𝔉).obj Z).Opens)
-    (hO : ∀ (c : SmallEtale B S hS Y.obj) (gc : (SmallEtale.toOver B S hS Y.obj).obj c ⟶ Z),
-      yoneda.map gc = c.obj.hom ≫ π → ∀ x : chartScheme c,
+    (hO : ∀ (c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj) (gc : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj c ⟶ Z),
+      yoneda.map gc = c.obj.hom ≫ π → ∀ x : Stacks.AlgebraicGeometry.Space.chartScheme c,
         (𝔉).map gc x ∈ O ↔
-          x ∈ (chartScheme c).basicOpen (globalFunctionsChartRestriction B S hS Y c g))
-    (W : BigFppfOver B S hS) (u : yoneda.obj W ⟶ Y.obj)
-    (hpts : ∀ c : SmallEtale B S hS Y.obj, IsAffine (chartScheme c) →
-      chartPointsMap c ⁻¹' Set.range (pointsMap B S hS (yoneda.obj W) u) =
-        ((chartScheme c).basicOpen (globalFunctionsChartRestriction B S hS Y c g) : Set _))
-    (y : points B S hS Y.obj) :
-    y ∈ Set.range (pointsMap B S hS (yoneda.obj W) u) ↔
-      pointsToScheme B S hS Z (pointsMap B S hS Y.obj π y) ∈ O := by
+          x ∈ (Stacks.AlgebraicGeometry.Space.chartScheme c).basicOpen (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c g))
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (u : yoneda.obj W ⟶ Y.obj)
+    (hpts : ∀ c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme c) →
+      Stacks.AlgebraicGeometry.Space.chartPointsMap c ⁻¹' Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj W) u) =
+        ((Stacks.AlgebraicGeometry.Space.chartScheme c).basicOpen (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c g) : Set _))
+    (y : Stacks.AlgebraicGeometry.Space.points B S hS Y.obj) :
+    y ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj W) u) ↔
+      Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Z (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y.obj π y) ∈ O := by
   -- an affine surjective étale chart of `Y`
-  have hYqc : IsQuasiCompactSpace B S hS Y.obj :=
-    isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS T hT Y.property
-      (isAlgebraicSpace_yoneda B S hS T) f huc
+  have hYqc : Stacks.AlgebraicGeometry.Space.IsQuasiCompactSpace B S hS Y.obj :=
+    Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS T hT Y.property
+      (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS T) f huc
   obtain ⟨c₀, hc₀aff, hc₀surj⟩ :
-      ∃ c : SmallEtale B S hS Y.obj, IsAffine (chartScheme c) ∧
+      ∃ c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme c) ∧
           (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) (𝔉)).presheaf
             c.obj.hom := by
     obtain ⟨P, a, hPaff, haSurj, haEtale⟩ :=
-      (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj
         Y.property).1 hYqc
-    exact ⟨chartFromEtaleHom B S hS Y P a (presheaf_etale_of_isEtale B S hS haEtale), hPaff,
+    exact ⟨Stacks.AlgebraicGeometry.Space.chartFromEtaleHom B S hS Y P a (Stacks.AlgebraicGeometry.Space.presheaf_etale_of_isEtale B S hS haEtale), hPaff,
       haSurj⟩
-  have hc₀s : IsSurjective B S hS c₀.obj.hom :=
-    (presheafSurjective_iff_isSurjective_yoneda B S hS Y.obj Y.property _ c₀.obj.hom).1 hc₀surj
-  obtain ⟨g₀, hg₀⟩ : ∃ g₀ : (SmallEtale.toOver B S hS Y.obj).obj c₀ ⟶ Z,
+  have hc₀s : Stacks.AlgebraicGeometry.Space.IsSurjective B S hS c₀.obj.hom :=
+    (Stacks.AlgebraicGeometry.Space.presheafSurjective_iff_isSurjective_yoneda B S hS Y.obj Y.property _ c₀.obj.hom).1 hc₀surj
+  obtain ⟨g₀, hg₀⟩ : ∃ g₀ : (Stacks.AlgebraicGeometry.Space.SmallEtale.toOver B S hS Y.obj).obj c₀ ⟶ Z,
       yoneda.map g₀ = c₀.obj.hom ≫ π := ⟨yoneda.preimage _, yoneda.map_preimage _⟩
   obtain ⟨q, rfl⟩ := hc₀s y
-  have hπq : pointsToScheme B S hS Z
-      (pointsMap B S hS Y.obj π (pointsMap B S hS _ c₀.obj.hom q)) =
-        (𝔉).map g₀ (pointsToScheme B S hS _ q) := by
-    rw [← pointsToScheme_pointsMap_yoneda, hg₀, pointsMap_comp]
+  have hπq : Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Z
+      (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y.obj π (Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ c₀.obj.hom q)) =
+        (𝔉).map g₀ (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ q) := by
+    rw [← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, hg₀, Stacks.AlgebraicGeometry.Space.pointsMap_comp]
     rfl
-  have hq : pointsMap B S hS _ c₀.obj.hom q =
-      chartPointsMap c₀ (pointsToScheme B S hS _ q) := by
-    change _ = pointsMap B S hS _ c₀.obj.hom
-      ((schemePointsHomeomorph B S hS _).symm (schemePointsHomeomorph B S hS _ q))
+  have hq : Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ c₀.obj.hom q =
+      Stacks.AlgebraicGeometry.Space.chartPointsMap c₀ (Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS _ q) := by
+    change _ = Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ c₀.obj.hom
+      ((Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph B S hS _).symm (Stacks.AlgebraicGeometry.Space.schemePointsHomeomorph B S hS _ q))
     rw [Homeomorph.symm_apply_apply]
   rw [hπq, hO c₀ g₀ hg₀, hq, ← Set.mem_preimage, hpts c₀ hc₀aff]
   rfl
@@ -342,33 +342,33 @@ theorem mem_range_pointsMap_iff_of_chart_basicOpen {Y : AlgebraicSpaces B S hS}
 /-- **A morphism of the site landing in an open factors through the open subobject.**  If the
 morphism of schemes underlying `m : W ⟶ Z` has image inside an open `O` of the scheme of `Z`,
 then `m` factors through `AlgebraicGeometry.Space.opensSiteObjectInclusion`. -/
-theorem exists_comp_opensSiteObjectInclusion_eq {W Z : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_comp_opensSiteObjectInclusion_eq {W Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (O : ((𝔉).obj Z).Opens) (m : W ⟶ Z)
     (hmO : Set.range ((𝔉).map m) ⊆ (O : Set ((𝔉).obj Z))) :
-    ∃ k : W ⟶ opensSiteObject B S hS Z O, k ≫ opensSiteObjectInclusion B S hS Z O = m := by
-  have hι : (𝔉).map (opensSiteObjectInclusion B S hS Z O) = O.ι :=
-    map_opensSiteObjectInclusion B S hS Z O
+    ∃ k : W ⟶ Stacks.AlgebraicGeometry.Space.opensSiteObject B S hS Z O, k ≫ Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O = m := by
+  have hι : (𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) = O.ι :=
+    Stacks.AlgebraicGeometry.Space.map_opensSiteObjectInclusion B S hS Z O
   have hrO : Set.range ((𝔉).map m) ⊆ Set.range O.ι := by
     rw [Scheme.Opens.range_ι]; exact hmO
-  obtain ⟨k₀, hk₀⟩ : ∃ k₀ : (𝔉).obj W ⟶ (𝔉).obj (opensSiteObject B S hS Z O),
-      k₀ ≫ (𝔉).map (opensSiteObjectInclusion B S hS Z O) = (𝔉).map m := by
+  obtain ⟨k₀, hk₀⟩ : ∃ k₀ : (𝔉).obj W ⟶ (𝔉).obj (Stacks.AlgebraicGeometry.Space.opensSiteObject B S hS Z O),
+      k₀ ≫ (𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) = (𝔉).map m := by
     let k₁ := _root_.AlgebraicGeometry.IsOpenImmersion.lift O.ι ((𝔉).map m) hrO
     have hk₁ : k₁ ≫ O.ι = (𝔉).map m := _root_.AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     exact ⟨k₁, (congrArg (fun φ => k₁ ≫ φ) hι).trans hk₁⟩
-  have hk₀s : k₀ ≫ B.inclusion.map (opensSiteObject B S hS Z O).hom =
+  have hk₀s : k₀ ≫ B.inclusion.map (Stacks.AlgebraicGeometry.Space.opensSiteObject B S hS Z O).hom =
       B.inclusion.map W.hom := by
-    rw [← BigFppfOver.toScheme_map_comp_structureHom B S hS
-      (opensSiteObjectInclusion B S hS Z O), ← Category.assoc, hk₀,
-      BigFppfOver.toScheme_map_comp_structureHom]
-  exact ⟨homOfSchemeHom B S hS k₀ hk₀s,
-    (𝔉).map_injective (by rw [Functor.map_comp, toScheme_map_homOfSchemeHom, hk₀])⟩
+    rw [← Stacks.AlgebraicGeometry.BigFppfOver.toScheme_map_comp_structureHom B S hS
+      (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O), ← Category.assoc, hk₀,
+      Stacks.AlgebraicGeometry.BigFppfOver.toScheme_map_comp_structureHom]
+  exact ⟨Stacks.AlgebraicGeometry.Space.homOfSchemeHom B S hS k₀ hk₀s,
+    (𝔉).map_injective (by rw [Functor.map_comp, Stacks.AlgebraicGeometry.Space.toScheme_map_homOfSchemeHom, hk₀])⟩
 
 /-- The morphism of schemes underlying `AlgebraicGeometry.Space.opensSiteObjectInclusion` has
 image inside the open it was built from. -/
-theorem range_map_opensSiteObjectInclusion_subset {Z : BigFppfOver B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_map_opensSiteObjectInclusion_subset {Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
     (O : ((𝔉).obj Z).Opens) :
-    Set.range ((𝔉).map (opensSiteObjectInclusion B S hS Z O)) ⊆ (O : Set ((𝔉).obj Z)) := by
-  have h := range_map_comp_opensSiteObjectInclusion B S hS O (𝟙 _)
+    Set.range ((𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) ⊆ (O : Set ((𝔉).obj Z)) := by
+  have h := Stacks.AlgebraicGeometry.Space.range_map_comp_opensSiteObjectInclusion B S hS O (𝟙 _)
   rwa [Category.id_comp] at h
 
 /-- **An open immersion whose image is the preimage of an open is a base change.**  Let
@@ -377,94 +377,94 @@ open immersion whose image contains every point mapping into `O`.  If `k : W ⟶
 `π ∘ u` (so the points of `h_W` map into `O`), then the morphism of schemes underlying `k` is
 universally closed: `h_W` is the base change of `π` along `h_O ⟶ h_Z`, since both are open
 subspaces of `Y` with the same points. -/
-theorem universallyClosed_toScheme_map_of_range_eq_preimage {Y : AlgebraicSpaces B S hS}
-    {Z W : BigFppfOver B S hS} (π : Y.obj ⟶ yoneda.obj Z) (hπuc : UniversallyClosed B S hS π)
-    (O : ((𝔉).obj Z).Opens) (u : yoneda.obj W ⟶ Y.obj) (hu : IsOpenImmersion B S hS u)
-    (hpre : ∀ y : points B S hS Y.obj,
-      pointsToScheme B S hS Z (pointsMap B S hS Y.obj π y) ∈ O →
-        y ∈ Set.range (pointsMap B S hS (yoneda.obj W) u))
-    (k : W ⟶ opensSiteObject B S hS Z O)
-    (hk : yoneda.map k ≫ yoneda.map (opensSiteObjectInclusion B S hS Z O) = u ≫ π) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.universallyClosed_toScheme_map_of_range_eq_preimage {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {Z W : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (π : Y.obj ⟶ yoneda.obj Z) (hπuc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS π)
+    (O : ((𝔉).obj Z).Opens) (u : yoneda.obj W ⟶ Y.obj) (hu : Stacks.AlgebraicGeometry.Space.IsOpenImmersion B S hS u)
+    (hpre : ∀ y : Stacks.AlgebraicGeometry.Space.points B S hS Y.obj,
+      Stacks.AlgebraicGeometry.Space.pointsToScheme B S hS Z (Stacks.AlgebraicGeometry.Space.pointsMap B S hS Y.obj π y) ∈ O →
+        y ∈ Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj W) u))
+    (k : W ⟶ Stacks.AlgebraicGeometry.Space.opensSiteObject B S hS Z O)
+    (hk : yoneda.map k ≫ yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) = u ≫ π) :
     AlgebraicGeometry.UniversallyClosed ((𝔉).map k) := by
-  have hιO := range_map_opensSiteObjectInclusion_subset B S hS O
-  have hWa : IsAlgebraicSpace B S hS (yoneda.obj W) := isAlgebraicSpace_yoneda B S hS W
-  have hZa : IsAlgebraicSpace B S hS (yoneda.obj Z) := isAlgebraicSpace_yoneda B S hS Z
-  have hZta : IsAlgebraicSpace B S hS (yoneda.obj (opensSiteObject B S hS Z O)) :=
-    isAlgebraicSpace_yoneda B S hS _
-  have hPa : IsAlgebraicSpace B S hS
-      (pullback (yoneda.map (opensSiteObjectInclusion B S hS Z O)) π) :=
-    isAlgebraicSpace_pullback B S hS _ π hZta Y.property hZa
+  have hιO := Stacks.AlgebraicGeometry.Space.range_map_opensSiteObjectInclusion_subset B S hS O
+  have hWa : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W) := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W
+  have hZa : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj Z) := Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Z
+  have hZta : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj (Stacks.AlgebraicGeometry.Space.opensSiteObject B S hS Z O)) :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS _
+  have hPa : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS
+      (pullback (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) π) :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS _ π hZta Y.property hZa
   have : _root_.AlgebraicGeometry.IsOpenImmersion
-      ((𝔉).map (opensSiteObjectInclusion B S hS Z O)) := by
+      ((𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) := by
     have h : _root_.AlgebraicGeometry.IsOpenImmersion O.ι := inferInstance
-    exact (map_opensSiteObjectInclusion B S hS Z O) ▸ h
-  have : Mono (opensSiteObjectInclusion B S hS Z O) := (𝔉).mono_of_mono_map inferInstance
-  have : Mono u := mono_of_isOpenImmersion B S hS u hu
-  obtain ⟨n₀, hn₀⟩ := (factorsThrough_openSubspace_iff_points B S hS Y.property hPa
-    (Subfunctor.range u) (isOpenSubspace_subfunctorRange B S hS hWa hu)
-    (pullback.snd (yoneda.map (opensSiteObjectInclusion B S hS Z O)) π)).2 (by
+    exact (Stacks.AlgebraicGeometry.Space.map_opensSiteObjectInclusion B S hS Z O) ▸ h
+  have : Mono (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) := (𝔉).mono_of_mono_map inferInstance
+  have : Mono u := Stacks.AlgebraicGeometry.Space.mono_of_isOpenImmersion B S hS u hu
+  obtain ⟨n₀, hn₀⟩ := (Stacks.AlgebraicGeometry.Space.factorsThrough_openSubspace_iff_points B S hS Y.property hPa
+    (Subfunctor.range u) (Stacks.AlgebraicGeometry.Space.isOpenSubspace_subfunctorRange B S hS hWa hu)
+    (pullback.snd (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) π)).2 (by
       rintro _ ⟨p, rfl⟩
-      have hy : pointsMap B S hS _ (pullback.snd _ π) p ∈
-          Set.range (pointsMap B S hS (yoneda.obj W) u) := by
+      have hy : Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (pullback.snd _ π) p ∈
+          Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj W) u) := by
         refine hpre _ ?_
-        have h2 := congrFun (pointsMap_comp B S hS _
-          (pullback.fst (yoneda.map (opensSiteObjectInclusion B S hS Z O)) π)
-          (yoneda.map (opensSiteObjectInclusion B S hS Z O))) p
-        have h3 := congrFun (pointsMap_comp B S hS _
-          (pullback.snd (yoneda.map (opensSiteObjectInclusion B S hS Z O)) π) π) p
+        have h2 := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS _
+          (pullback.fst (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) π)
+          (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O))) p
+        have h3 := congrFun (Stacks.AlgebraicGeometry.Space.pointsMap_comp B S hS _
+          (pullback.snd (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) π) π) p
         rw [pullback.condition] at h2
         rw [Function.comp_apply] at h2 h3
-        rw [← h3, h2, pointsToScheme_pointsMap_yoneda]
+        rw [← h3, h2, Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda]
         exact hιO ⟨_, rfl⟩
       obtain ⟨q, hq⟩ := hy
-      refine ⟨pointsMap B S hS _ (Subfunctor.toRange u) q, ?_⟩
-      rw [← hq, ← Function.comp_apply (f := pointsMap B S hS _ (Subfunctor.range u).ι),
-        ← pointsMap_comp, Subfunctor.toRange_ι])
+      refine ⟨Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (Subfunctor.toRange u) q, ?_⟩
+      rw [← hq, ← Function.comp_apply (f := Stacks.AlgebraicGeometry.Space.pointsMap B S hS _ (Subfunctor.range u).ι),
+        ← Stacks.AlgebraicGeometry.Space.pointsMap_comp, Subfunctor.toRange_ι])
   have hrι : inv (Subfunctor.toRange u) ≫ u = (Subfunctor.range u).ι :=
     (IsIso.inv_comp_eq _).2 (Subfunctor.toRange_ι u).symm
   have hn : (n₀ ≫ inv (Subfunctor.toRange u)) ≫ u =
-      pullback.snd (yoneda.map (opensSiteObjectInclusion B S hS Z O)) π := by
+      pullback.snd (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) π := by
     rw [Category.assoc, hrι, hn₀]
   have hℓn : pullback.lift (yoneda.map k) u hk ≫ n₀ ≫ inv (Subfunctor.toRange u) = 𝟙 _ := by
     rw [← cancel_mono u, Category.assoc, hn, pullback.lift_snd, Category.id_comp]
   have hnℓ : (n₀ ≫ inv (Subfunctor.toRange u)) ≫ pullback.lift (yoneda.map k) u hk = 𝟙 _ := by
     apply pullback.hom_ext
-    · rw [← cancel_mono (yoneda.map (opensSiteObjectInclusion B S hS Z O))]
+    · rw [← cancel_mono (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O))]
       simp only [Category.assoc, Category.id_comp, pullback.lift_fst_assoc]
       rw [hk, ← Category.assoc, ← Category.assoc, hn, pullback.condition]
     · rw [Category.assoc, pullback.lift_snd, hn, Category.id_comp]
   have : IsIso (pullback.lift (yoneda.map k) u hk) := ⟨⟨_, hℓn, hnℓ⟩⟩
-  have hkuc : UniversallyClosed B S hS (yoneda.map k) := by
-    have h := universallyClosed_comp B S hS hPa hZta (pullback.lift (yoneda.map k) u hk)
-      (pullback.fst (yoneda.map (opensSiteObjectInclusion B S hS Z O)) π)
-      (universallyClosed_of_isIso B S hS _)
-      (universallyClosed_pullback B S hS π _ hπuc)
+  have hkuc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS (yoneda.map k) := by
+    have h := Stacks.AlgebraicGeometry.Space.universallyClosed_comp B S hS hPa hZta (pullback.lift (yoneda.map k) u hk)
+      (pullback.fst (yoneda.map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) π)
+      (Stacks.AlgebraicGeometry.Space.universallyClosed_of_isIso B S hS _)
+      (Stacks.AlgebraicGeometry.Space.universallyClosed_pullback B S hS π _ hπuc)
     rwa [pullback.lift_fst] at h
-  exact (presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.UniversallyClosed.{u})
+  exact (Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.UniversallyClosed.{u})
       inferInstance k).mp
-    ((presheaf_universallyClosed_iff B S hS hWa hZta
+    ((Stacks.AlgebraicGeometry.Space.presheaf_universallyClosed_iff B S hS hWa hZta
       (Functor.relativelyRepresentable.map yoneda k)).mpr hkuc)
 
 /-- Let `f : Y ⟶ h_T` be universally closed and locally of finite type with `T` affine, and let
 `g` be a global regular function on `Y`. If the open subspace of `Y` on which `g` is invertible
 is the image of an open immersion `u : h_W ⟶ Y` from an affine scheme `W`, then
 `W ⟶ T` is locally quasi-finite. -/
-theorem locallyQuasiFinite_of_isAffine_unitLocus {Y : AlgebraicSpaces B S hS}
-    {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
-    (f : Y.obj ⟶ yoneda.obj T) (huc : UniversallyClosed B S hS f)
-    (hft : IsLocallyOfFiniteType B S hS f)
-    (g : globalFunctions B S hS Y.obj)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
-    (u : yoneda.obj W ⟶ Y.obj) (hu : IsOpenImmersion B S hS u)
-    (hpts : ∀ c : SmallEtale B S hS Y.obj, IsAffine (chartScheme c) →
-      chartPointsMap c ⁻¹' Set.range (pointsMap B S hS (yoneda.obj W) u) =
-        ((chartScheme c).basicOpen (globalFunctionsChartRestriction B S hS Y c g) : Set _))
+theorem _root_.Stacks.AlgebraicGeometry.Space.locallyQuasiFinite_of_isAffine_unitLocus {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {T : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (hT : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj T))
+    (f : Y.obj ⟶ yoneda.obj T) (huc : Stacks.AlgebraicGeometry.Space.UniversallyClosed B S hS f)
+    (hft : Stacks.AlgebraicGeometry.Space.IsLocallyOfFiniteType B S hS f)
+    (g : Stacks.AlgebraicGeometry.Space.globalFunctions B S hS Y.obj)
+    (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (hW : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj W))
+    (u : yoneda.obj W ⟶ Y.obj) (hu : Stacks.AlgebraicGeometry.Space.IsOpenImmersion B S hS u)
+    (hpts : ∀ c : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS Y.obj, IsAffine (Stacks.AlgebraicGeometry.Space.chartScheme c) →
+      Stacks.AlgebraicGeometry.Space.chartPointsMap c ⁻¹' Set.range (Stacks.AlgebraicGeometry.Space.pointsMap B S hS (yoneda.obj W) u) =
+        ((Stacks.AlgebraicGeometry.Space.chartScheme c).basicOpen (Stacks.AlgebraicGeometry.Space.globalFunctionsChartRestriction B S hS Y c g) : Set _))
     (w : W ⟶ T) (hw : yoneda.map w = u ≫ f) :
-    LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map w) := by
+    LocallyQuasiFinite ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map w) := by
   have := hW
   obtain ⟨Z, z, π, O, hπz, hπuc, hzfin, hZaff, hO⟩ :=
-    exists_universallyClosed_basicOpen_model B S hS hT f huc g
-  have hkey := mem_range_pointsMap_iff_of_chart_basicOpen B S hS hT f huc g π O hO W u hpts
+    Stacks.AlgebraicGeometry.Space.exists_universallyClosed_basicOpen_model B S hS hT f huc g
+  have hkey := Stacks.AlgebraicGeometry.Space.mem_range_pointsMap_iff_of_chart_basicOpen B S hS hT f huc g π O hO W u hpts
   -- the morphism `W ⟶ Z` and its factorization through `O`
   obtain ⟨m, hm⟩ : ∃ m : W ⟶ Z, yoneda.map m = u ≫ π :=
     ⟨yoneda.preimage _, yoneda.map_preimage _⟩
@@ -472,36 +472,36 @@ theorem locallyQuasiFinite_of_isAffine_unitLocus {Y : AlgebraicSpaces B S hS}
     yoneda.map_injective (by rw [Functor.map_comp, hm, Category.assoc, hπz, hw])
   have hmO : Set.range ((𝔉).map m) ⊆ (O : Set ((𝔉).obj Z)) := by
     rintro _ ⟨x, rfl⟩
-    obtain ⟨q, rfl⟩ := surjective_pointsToScheme B S hS W x
-    rw [← pointsToScheme_pointsMap_yoneda, hm, pointsMap_comp]
+    obtain ⟨q, rfl⟩ := Stacks.AlgebraicGeometry.Space.surjective_pointsToScheme B S hS W x
+    rw [← Stacks.AlgebraicGeometry.Space.pointsToScheme_pointsMap_yoneda, hm, Stacks.AlgebraicGeometry.Space.pointsMap_comp]
     exact (hkey _).1 ⟨q, rfl⟩
-  obtain ⟨k, hkι⟩ := exists_comp_opensSiteObjectInclusion_eq B S hS O m hmO
-  have hkucs := universallyClosed_toScheme_map_of_range_eq_preimage B S hS π hπuc O u hu
+  obtain ⟨k, hkι⟩ := Stacks.AlgebraicGeometry.Space.exists_comp_opensSiteObjectInclusion_eq B S hS O m hmO
+  have hkucs := Stacks.AlgebraicGeometry.Space.universallyClosed_toScheme_map_of_range_eq_preimage B S hS π hπuc O u hu
     (fun y hy => (hkey y).2 hy) k
     (by rw [← Functor.map_comp, hkι, hm])
   -- `W ⟶ O` is finite, and so is `Z ⟶ T`
   have : _root_.AlgebraicGeometry.IsOpenImmersion
-      ((𝔉).map (opensSiteObjectInclusion B S hS Z O)) := by
+      ((𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) := by
     have h : _root_.AlgebraicGeometry.IsOpenImmersion O.ι := inferInstance
-    exact (map_opensSiteObjectInclusion B S hS Z O) ▸ h
+    exact (Stacks.AlgebraicGeometry.Space.map_opensSiteObjectInclusion B S hS Z O) ▸ h
   have : _root_.AlgebraicGeometry.IsAffineHom
-      ((𝔉).map k ≫ (𝔉).map (opensSiteObjectInclusion B S hS Z O)) := by
+      ((𝔉).map k ≫ (𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O)) := by
     rw [← Functor.map_comp, hkι]; infer_instance
   have : _root_.AlgebraicGeometry.IsAffineHom ((𝔉).map k) :=
-    IsAffineHom.of_comp _ ((𝔉).map (opensSiteObjectInclusion B S hS Z O))
+    IsAffineHom.of_comp _ ((𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O))
   have hwft : LocallyOfFiniteType ((𝔉).map w) :=
-    hft W T u (yoneda.map (𝟙 T)) w (presheaf_etale_of_isOpenImmersion B S hS hu)
-      ((presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance
+    hft W T u (yoneda.map (𝟙 T)) w (Stacks.AlgebraicGeometry.Space.presheaf_etale_of_isOpenImmersion B S hS hu)
+      ((Stacks.AlgebraicGeometry.Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance
         (𝟙 T)).2 (by rw [CategoryTheory.Functor.map_id]; infer_instance))
       (by rw [CategoryTheory.Functor.map_id, Category.comp_id, hw])
-  have hwk : (𝔉).map w = (𝔉).map k ≫ (𝔉).map (opensSiteObjectInclusion B S hS Z O) ≫
+  have hwk : (𝔉).map w = (𝔉).map k ≫ (𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) ≫
       (𝔉).map z := by
     rw [← Functor.map_comp, ← Functor.map_comp, ← Category.assoc, hkι, hmw]
-  have : LocallyOfFiniteType ((𝔉).map k ≫ (𝔉).map (opensSiteObjectInclusion B S hS Z O) ≫
+  have : LocallyOfFiniteType ((𝔉).map k ≫ (𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) ≫
       (𝔉).map z) := by
     rw [← hwk]; exact hwft
   have : LocallyOfFiniteType ((𝔉).map k) := locallyOfFiniteType_of_comp _
-    ((𝔉).map (opensSiteObjectInclusion B S hS Z O) ≫ (𝔉).map z)
+    ((𝔉).map (Stacks.AlgebraicGeometry.Space.opensSiteObjectInclusion B S hS Z O) ≫ (𝔉).map z)
   have : _root_.AlgebraicGeometry.IsIntegralHom ((𝔉).map k) :=
     _root_.AlgebraicGeometry.IsIntegralHom.iff_universallyClosed_and_isAffineHom.2
       ⟨hkucs, inferInstance⟩

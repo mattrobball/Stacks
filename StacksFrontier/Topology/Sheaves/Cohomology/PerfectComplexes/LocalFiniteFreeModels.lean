@@ -49,15 +49,17 @@ open subspaces are arbitrary models.
 * [Stacks Project, Tag 08CN](https://stacks.math.columbia.edu/tag/08CN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d d'
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A bounded complex whose terms are finite locally free is a perfect complex: near every point
 its finitely many nonzero terms are simultaneously free, so its restriction there is strictly
@@ -136,3 +138,4 @@ theorem isPerfect_tfae [∀ x : X.carrier, IsLocalRing (ToType (X.presheaf.stalk
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

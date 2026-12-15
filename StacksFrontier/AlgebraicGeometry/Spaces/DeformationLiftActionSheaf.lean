@@ -46,15 +46,17 @@ of [Stacks Project, Tag 0CK6].
 * [Stacks Project, Tag 0CK6](https://stacks.math.columbia.edu/tag/0CK6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 section Preimage
 
@@ -266,3 +268,4 @@ theorem conormalLiftSheafAddAction_bijective (U' : SpacesEtale C S hS X')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

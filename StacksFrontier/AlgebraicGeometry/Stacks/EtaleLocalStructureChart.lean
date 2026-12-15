@@ -64,16 +64,18 @@ records exactly what Stacks 0DU4 still needs of it.
 * [Stacks Project, Tag 0DU5](https://stacks.math.columbia.edu/tag/0DU5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **The property "finite" of an algebraic space over an object of the site.** An algebraic
 space `G` over `U` is finite when its structure morphism `G ⟶ U` is a finite morphism of
@@ -107,31 +109,31 @@ def LocalStructureAt (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : AlgebraicStacks
     Prop :=
   ∃ (G : Stacks.Groupoids.GroupoidScheme S) (u : G.objects.left)
     (_hU : B.Contains G.objects.left) (_hR : B.Contains G.arrows.left)
-    (_hP : B.Contains (pullback G.source G.target).left)
-    (_hK : B.Contains (Spec (G.objects.left.residueField u))),
-    IsAffine G.objects.left ∧
+    (_hP : B.Contains (Limits.pullback G.source G.target).left)
+    (_hK : B.Contains (AlgebraicGeometry.Spec (G.objects.left.residueField u))),
+    AlgebraicGeometry.IsAffine G.objects.left ∧
     AlgebraicGeometry.IsSeparated G.source.left ∧ AlgebraicGeometry.IsSeparated G.target.left ∧
-    Flat G.source.left ∧ LocallyOfFinitePresentation G.source.left ∧
-    Flat G.target.left ∧ LocallyOfFinitePresentation G.target.left ∧
-    LocallyQuasiFinite G.source.left ∧
+    AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧
+    AlgebraicGeometry.Flat G.target.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
+    AlgebraicGeometry.LocallyQuasiFinite G.source.left ∧
     (AutomorphismGroupHasProperty B S hS (IsFiniteOverBase B S hS) x →
       Set.Finite {g : (AlgebraicGeometry.stabilizer G).left |
         (AlgebraicGeometry.stabilizer G).hom g = u}) ∧
     ((∃ p : FieldValuedPoint B S hS 𝒳.val.val,
         pointClass B S hS 𝒳.val.val 𝒳.val.isFiberedInGroupoids p = x ∧
           IsQuasiCompactFieldValuedPoint B S hS 𝒳.val p) →
-      CompactSpace ↑(pullback (G.objects.left.fromSpecResidueField u) G.target.left)) ∧
+      CompactSpace ↑(Limits.pullback (G.objects.left.fromSpecResidueField u) G.target.left)) ∧
     ∀ (K : Stacks.Groupoids.GroupoidScheme S) (ψ : Stacks.Groupoids.GroupoidScheme.Hom K G)
-      (u' : K.objects.left), Etale ψ.mapObjects.left →
+      (u' : K.objects.left), AlgebraicGeometry.Etale ψ.mapObjects.left →
       (∀ T : Over S, Nonempty (ψ.evaluation T).FullyFaithful) →
       ψ.mapObjects.left.base u' = u →
-      Flat K.source.left → LocallyOfFinitePresentation K.source.left →
-      Flat K.target.left → LocallyOfFinitePresentation K.target.left →
+      AlgebraicGeometry.Flat K.source.left → AlgebraicGeometry.LocallyOfFinitePresentation K.source.left →
+      AlgebraicGeometry.Flat K.target.left → AlgebraicGeometry.LocallyOfFinitePresentation K.target.left →
       ∀ (H : Stacks.Groupoids.GroupoidScheme S) (φ : Stacks.Groupoids.GroupoidScheme.Hom H K),
         (∃ hobj : H.objects = K.objects, φ.mapObjects = eqToHom hobj) →
         AlgebraicGeometry.IsOpenImmersion φ.mapArrows.left →
         ∀ (hHU : B.Contains H.objects.left) (hHR : B.Contains H.arrows.left)
-          (hHP : B.Contains (pullback H.source H.target).left),
+          (hHP : B.Contains (Limits.pullback H.source H.target).left),
         ∃ (𝒰 : AlgebraicStacks.{u, w} B S hS) (f : 𝒰 ⟶ 𝒳)
           (v : AlgebraicStacks.points B S hS 𝒰),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -184,15 +186,15 @@ theorem exists_etale_affineGroupoid_neighborhood_preserving_automorphisms_of_loc
     (hAut : AutomorphismGroupHasProperty B S hS (IsFiniteOverBase B S hS) x) :
     ∃ (𝒰 : AlgebraicStacks.{u, w} B S hS) (f : 𝒰 ⟶ 𝒳) (v : AlgebraicStacks.points B S hS 𝒰)
       (G : Stacks.Groupoids.GroupoidScheme S) (hU : B.Contains G.objects.left)
-      (hR : B.Contains G.arrows.left) (hP : B.Contains (pullback G.source G.target).left),
+      (hR : B.Contains G.arrows.left) (hP : B.Contains (Limits.pullback G.source G.target).left),
       AlgebraicStacks.pointsMap B S hS f v = x ∧
       InducesIsomorphismAt B S hS f v ∧
       IsRepresentableByAlgebraicSpaces B S hS f.hom.hom ∧
       IsEtale B S hS f ∧
-      IsAffine G.objects.left ∧ IsAffine G.arrows.left ∧
+      AlgebraicGeometry.IsAffine G.objects.left ∧ AlgebraicGeometry.IsAffine G.arrows.left ∧
       AlgebraicGeometry.IsFinite G.source.left ∧ AlgebraicGeometry.IsFinite G.target.left ∧
-      Flat G.source.left ∧ Flat G.target.left ∧
-      LocallyOfFinitePresentation G.source.left ∧ LocallyOfFinitePresentation G.target.left ∧
+      AlgebraicGeometry.Flat G.source.left ∧ AlgebraicGeometry.Flat G.target.left ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation G.source.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation G.target.left ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (quotientStack (G.realization B hS hU hR hP)).p 𝒰.val.val.p) := by
   obtain ⟨G, u, hU, hR, hP, hK, _, _, _, _, _, _, _, _, hfinImp, -, hiii⟩ :=
@@ -209,15 +211,15 @@ theorem exists_etale_affineGroupoid_neighborhood_preserving_automorphisms_of_loc
     exact Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact g.left hU
   have hHR : B.Contains H.arrows.left :=
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact H.source.left hHU
-  have hHP : B.Contains (pullback H.source H.target).left :=
+  have hHP : B.Contains (Limits.pullback H.source H.target).left :=
     BigFppfSite.contains_pullback_left B H.source H.target hHR hHR
-  have hRet : Etale R.hom.mapObjects.left := by
+  have hRet : AlgebraicGeometry.Etale R.hom.mapObjects.left := by
     rw [R.mapObjects_eq, Over.comp_left]
     have : IsIso (eqToHom R.objects_eq).left :=
       inferInstanceAs (IsIso ((Over.forget S).map (eqToHom R.objects_eq)))
     infer_instance
   have hRbase : R.hom.mapObjects.left.base ((eqToHom R.objects_eq.symm).left.base u'') = u := by
-    rw [R.mapObjects_eq, Over.comp_left, Scheme.Hom.comp_apply,
+    rw [R.mapObjects_eq, Over.comp_left, AlgebraicGeometry.Scheme.Hom.comp_apply,
       Stacks.Groupoids.GroupoidScheme.over_eqToHom_apply_symm, hbase]
   obtain ⟨𝒰, f, v, he, hpts, hrep, hét, -, hiv, -⟩ :=
     hiii R.groupoid R.hom ((eqToHom R.objects_eq.symm).left.base u'') hRet
@@ -233,14 +235,14 @@ represented by an object `V` of the site of `U`. If `G` is finite over `U`
 points. This is how the finiteness of an automorphism group in the sense of Remark 0DTU is read
 off a scheme representing it. -/
 theorem finite_of_isFiniteOverBase_of_iso (U : BigFppfOver B S hS)
-    [IsAffine U.left.obj] [Finite U.left.obj]
+    [AlgebraicGeometry.IsAffine U.left.obj] [Finite U.left.obj]
     (G : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u) (V : BigFppfOver B U.left.obj
         U.left.property)
     (eV : G ≅ yoneda.obj V) (hG : IsFiniteOverBase B S hS U G) :
     Finite V.left.obj := by
   let U' : BigFppfOver B U.left.obj U.left.property := Over.mk (𝟙 _)
-  have hU' : IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj U') :=
-    inferInstanceAs (IsAffine U.left.obj)
+  have hU' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj U') :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine U.left.obj)
   let ξ : yoneda.obj U' ⟶ siteTerminalSpace B S hS U := yoneda.map (terminal.from U')
   have : IsIso ξ := by
     have : IsIso (terminal.from U') :=
@@ -262,3 +264,4 @@ theorem finite_of_isFiniteOverBase_of_iso (U : BigFppfOver B S hS)
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

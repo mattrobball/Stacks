@@ -59,9 +59,10 @@ constant diagram with `F.obj i`
 square into the stage square.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v u
 
@@ -81,3 +82,4 @@ theorem equifibered_of_isPullback_colimit_ι {J : Type w} [Category J] {C : Type
 end CategoryTheory.Limits
 
 end
+end Stacks

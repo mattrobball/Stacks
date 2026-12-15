@@ -51,7 +51,7 @@ a contradiction with the invertibility of `L`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
+open _root_.Stacks.StrictlyPerfect Stacks.SheafOfModules.DerivedMonoidal
 
 universe u
 
@@ -62,7 +62,7 @@ variable {X : RingedSpace.{u, u}}
 /-- The homology of a quasi-isomorphic complex, read through the restriction functor: the `k`-th
 homology of the restriction of `E` to `U` is the restriction of the `k`-th homology of `E`, and a
 quasi-isomorphism out of a single complex computes it. -/
-public def restrictModulesHomologyIso (E : CochainComplex (Mod X.sheaf) ℤ)
+public def restrictModulesHomologyIso (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     (U : Opens X.carrier) (k : ℤ) :
     (HomologicalComplex.homologyFunctor (OXMod.{u, u} (X.restrict U.isOpenEmbedding))
         (ComplexShape.up ℤ) k).obj
@@ -75,7 +75,7 @@ public def restrictModulesHomologyIso (E : CochainComplex (Mod X.sheaf) ℤ)
 /-- **Off the local degree of clause (3) the cohomology of `E` vanishes.** If a single complex
 carrying a module in degree `n` is quasi-isomorphic to the restriction of `E` to `U`, then for
 every `k ≠ n` the restriction of `H^k(E)` to `U` is a zero object. -/
-public theorem isZero_restrictModules_homology_of_ne (E : CochainComplex (Mod X.sheaf) ℤ)
+public theorem isZero_restrictModules_homology_of_ne (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     {U : Opens X.carrier} {n : ℤ} {L : OXMod.{u, u} (X.restrict U.isOpenEmbedding)}
     (f : (CochainComplex.singleFunctor _ n).obj L ⟶
       ((restrictModules X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E)
@@ -95,7 +95,7 @@ public theorem isZero_restrictModules_homology_of_ne (E : CochainComplex (Mod X.
 /-- **In the local degree of clause (3) the cohomology of `E` is the module.** If a single complex
 carrying `L` in degree `n` is quasi-isomorphic to the restriction of `E` to `U`, then the
 restriction of `H^n(E)` to `U` is isomorphic to `L`. -/
-public theorem nonempty_restrictModules_homology_iso (E : CochainComplex (Mod X.sheaf) ℤ)
+public theorem nonempty_restrictModules_homology_iso (E : CochainComplex (SheafOfModules.DerivedMonoidal.Mod X.sheaf) ℤ)
     {U : Opens X.carrier} {n : ℤ} {L : OXMod.{u, u} (X.restrict U.isOpenEmbedding)}
     (f : (CochainComplex.singleFunctor _ n).obj L ⟶
       ((restrictModules X U).mapHomologicalComplex (ComplexShape.up ℤ)).obj E)

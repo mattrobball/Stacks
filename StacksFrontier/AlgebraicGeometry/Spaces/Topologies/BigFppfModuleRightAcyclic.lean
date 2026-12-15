@@ -22,18 +22,20 @@ the spaces-étale site of `X`. The module `a_X^*𝓕` is right acyclic for `ε_{
   `a_X^*𝓕` right acyclic for `ε_{X,*}` and for `a_{X,*}` (Stacks 0DGP).
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToBigEtaleRingedHom_isContinuous
 attribute [local instance] AlgebraicGeometry.BigFppfSpaceSite.fppfToSpacesEtale_isContinuous
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
+variable {S : AlgebraicGeometry.Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -63,8 +65,8 @@ is an isomorphism for a quasi-coherent `𝓕`. -/
 theorem rightAcyclic_pushforward_pullback
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] :
-    Functor.rightAcyclic.{u + 2, u + 2}
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
+    CategoryTheory.Functor.rightAcyclic.{u + 2, u + 2}
       (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos
       ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F) := by
   refine Stacks.Cohomology.ModuleDirectImageOnACover.rightAcyclic_pushforward_of_presieve.{
@@ -95,8 +97,8 @@ is an isomorphism for a quasi-coherent `𝓕`. -/
 theorem rightAcyclic_fppfToBigEtale_pushforward_pullback
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] :
-    Functor.rightAcyclic.{u + 2, u + 2}
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
+    CategoryTheory.Functor.rightAcyclic.{u + 2, u + 2}
       (fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos
       ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F) := by
   refine Stacks.Cohomology.ModuleDirectImageOnACover.rightAcyclic_pushforward_of_presieve.{
@@ -122,18 +124,18 @@ theorem isIso_derivedPushforward_pullback_of_quasicoherent
     (X : T.Spaces)
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite T.schemeSite S T.scheme_mem X).O))
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     (Nonempty ((BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
         (etaleSpace T E h X)).toRingedToposSiteHom.pullbackTopos.obj
           ((toEtaleSpaceModules T E h X).obj F) ≅
         (fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos.obj
           ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) ∧
-      Functor.rightAcyclic.{u + 2, u + 2}
+      CategoryTheory.Functor.rightAcyclic.{u + 2, u + 2}
         (fppfToBigEtaleRingedHom T E h X).toRingedToposSiteHom.pushforwardTopos
         ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) ∧
     (IsIso ((RingedToposSiteHom.pullbackPushforwardAdjunctionTopos
         (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom).unit.app F) ∧
-      Functor.rightAcyclic.{u + 2, u + 2}
+      CategoryTheory.Functor.rightAcyclic.{u + 2, u + 2}
         (fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pushforwardTopos
         ((fppfToSpacesEtaleRingedSiteHom T X).toRingedToposSiteHom.pullbackTopos.obj F)) := by
   obtain ⟨⟨e⟩, hunit⟩ := pushforward_pullback_of_quasicoherent T E h X F
@@ -142,3 +144,5 @@ theorem isIso_derivedPushforward_pullback_of_quasicoherent
 
 end AlgebraicGeometry.BigFppfSpaceSite
 
+end
+end Stacks

@@ -38,6 +38,7 @@ morphisms agree; this makes them applicable whichever spelling of the restrictio
 presents.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Opposite TopologicalSpace
@@ -97,12 +98,13 @@ def globalOpEquivRawOpTop : GlobalOp F G ≃ RawOp F G ⊤ where
 end DiffOp
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open Scheme
+open _root_.AlgebraicGeometry.Scheme
 
 /-- Conjugating a global operator on local sections by isomorphisms of the source and target
 module sheaves. -/
-noncomputable def globalOpCongr {Y : Scheme.{u}} {M M' N N' : Y.Modules} (eM : M ≅ M')
+noncomputable def globalOpCongr {Y : AlgebraicGeometry.Scheme.{u}} {M M' N N' : Y.Modules} (eM : M ≅ M')
     (eN : N ≅ N') : DiffOp.GlobalOp M N ≃ DiffOp.GlobalOp M' N' where
   toFun D V := ((eN.hom.app V.unop).hom.comp (D V)).comp (eM.inv.app V.unop).hom
   invFun D V := ((eN.inv.app V.unop).hom.comp (D V)).comp (eM.hom.app V.unop).hom
@@ -111,9 +113,9 @@ noncomputable def globalOpCongr {Y : Scheme.{u}} {M M' N N' : Y.Modules} (eM : M
     apply AddMonoidHom.ext
     intro x
     have hM : eM.hom.app V.unop ≫ eM.inv.app V.unop = 𝟙 _ := by
-      rw [← Scheme.Modules.Hom.comp_app, eM.hom_inv_id, Scheme.Modules.Hom.id_app]
+      rw [← Modules.Hom.comp_app, eM.hom_inv_id, Modules.Hom.id_app]
     have hN : eN.hom.app V.unop ≫ eN.inv.app V.unop = 𝟙 _ := by
-      rw [← Scheme.Modules.Hom.comp_app, eN.hom_inv_id, Scheme.Modules.Hom.id_app]
+      rw [← Modules.Hom.comp_app, eN.hom_inv_id, Modules.Hom.id_app]
     change (eN.inv.app V.unop).hom ((eN.hom.app V.unop).hom
       (D V ((eM.inv.app V.unop).hom ((eM.hom.app V.unop).hom x)))) = D V x
     rw [show (eM.inv.app V.unop).hom ((eM.hom.app V.unop).hom x) = x from
@@ -125,9 +127,9 @@ noncomputable def globalOpCongr {Y : Scheme.{u}} {M M' N N' : Y.Modules} (eM : M
     apply AddMonoidHom.ext
     intro x
     have hM : eM.inv.app V.unop ≫ eM.hom.app V.unop = 𝟙 _ := by
-      rw [← Scheme.Modules.Hom.comp_app, eM.inv_hom_id, Scheme.Modules.Hom.id_app]
+      rw [← Modules.Hom.comp_app, eM.inv_hom_id, Modules.Hom.id_app]
     have hN : eN.inv.app V.unop ≫ eN.hom.app V.unop = 𝟙 _ := by
-      rw [← Scheme.Modules.Hom.comp_app, eN.inv_hom_id, Scheme.Modules.Hom.id_app]
+      rw [← Modules.Hom.comp_app, eN.inv_hom_id, Modules.Hom.id_app]
     change (eN.hom.app V.unop).hom ((eN.inv.app V.unop).hom
       (D V ((eM.hom.app V.unop).hom ((eM.inv.app V.unop).hom x)))) = D V x
     rw [show (eM.hom.app V.unop).hom ((eM.inv.app V.unop).hom x) = x from
@@ -135,7 +137,7 @@ noncomputable def globalOpCongr {Y : Scheme.{u}} {M M' N N' : Y.Modules} (eM : M
       show (eN.hom.app V.unop).hom ((eN.inv.app V.unop).hom (D V x)) = D V x from
         ConcreteCategory.congr_hom hN (D V x)]
 
-variable {Z W : Scheme.{u}} (j : Z ⟶ W) [IsOpenImmersion j]
+variable {Z W : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ W) [AlgebraicGeometry.IsOpenImmersion j]
 
 /-- Restriction of sections of the restriction of `M` along an open immersion is restriction of
 sections of `M` between the images, for any choice of the two restriction morphisms. -/
@@ -157,8 +159,8 @@ theorem transportSections_restrict (M M' : W.Modules) {V V' : Z.Opens}
 /-- The sections of the inverse image of `M` along an open immersion `j` over an open `V` are the
 sections of `M` over the image `j ''ᵁ V`. -/
 noncomputable def Scheme.Modules.pullbackSectionsIso (M : W.Modules) (V : Z.Opens) :
-    Γ((Scheme.Modules.pullback j).obj M, V) ≅ Γ(M, j ''ᵁ V) :=
-  (asIso (((Scheme.Modules.restrictFunctorIsoPullback j).app M).hom.app V)).symm
+    Γ((Modules.pullback j).obj M, V) ≅ Γ(M, j ''ᵁ V) :=
+  (asIso (((Modules.restrictFunctorIsoPullback j).app M).hom.app V)).symm
 
 /-- The image of an open of the source of an open immersion, viewed as an open of the target below
 the image of the immersion. -/
@@ -172,7 +174,7 @@ theorem image_preimage_eq_of_le {V : W.Opens} (hV : V ≤ j.opensRange) : j ''�
 
 /-- Two objects of a slice category over an open of a space with the same underlying open are
 equal. -/
-theorem Scheme.overMk_congr {X : Scheme.{u}} {U V V' : X.Opens} (h : V = V') (hV : V ≤ U)
+theorem Scheme.overMk_congr {X : AlgebraicGeometry.Scheme.{u}} {U V V' : X.Opens} (h : V = V') (hV : V ≤ U)
     (hV' : V' ≤ U) : (Over.mk (homOfLE hV) : Over U) = Over.mk (homOfLE hV') := by
   subst h
   rfl
@@ -233,11 +235,12 @@ sections of `M` over the opens contained in the image of an open immersion `j : 
 datum as a global operator on the local sections of the inverse image of `M` along `j`. -/
 noncomputable def rawOpEquivGlobalOpPullback (M M' : W.Modules) :
     DiffOp.RawOp M M' j.opensRange ≃
-      DiffOp.GlobalOp ((Scheme.Modules.pullback j).obj M) ((Scheme.Modules.pullback j).obj M') :=
+      DiffOp.GlobalOp ((Modules.pullback j).obj M) ((Modules.pullback j).obj M') :=
   (rawOpEquivGlobalOpRestrict j M M').trans
-    (globalOpCongr ((Scheme.Modules.restrictFunctorIsoPullback j).app M)
-      ((Scheme.Modules.restrictFunctorIsoPullback j).app M'))
+    (globalOpCongr ((Modules.restrictFunctorIsoPullback j).app M)
+      ((Modules.restrictFunctorIsoPullback j).app M'))
 
 end AlgebraicGeometry
 
 end
+end Stacks

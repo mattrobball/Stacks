@@ -21,7 +21,9 @@ structure sheaf of `Y` to the structure sheaf of `X`.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory Opposite
 
@@ -29,9 +31,10 @@ universe u
 
 /-- The map `f⁻¹𝒪_Y ⟶ 𝒪_X` of sheaves of rings on `X`, adjoint to
 `Scheme.Hom.toRingCatSheafHom f`. -/
-noncomputable def Scheme.Hom.relativeStructureSheafMap {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable def Scheme.Hom.relativeStructureSheafMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     (TopCat.Sheaf.pullback RingCat f.base).obj Y.ringCatSheaf ⟶ X.ringCatSheaf :=
   (TopCat.Sheaf.pullbackPushforwardAdjunction RingCat f.base).homEquiv _ _ |>.symm
     f.toRingCatSheafHom
 
 end AlgebraicGeometry
+end Stacks

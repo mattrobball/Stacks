@@ -98,6 +98,7 @@ arbitrary model, `[HasDerivedCategory C]`. The identity holds for every presenta
 * [Stacks Project, Tag 0D6E](https://stacks.math.columbia.edu/tag/0D6E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_fibredSite_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.isGrothendieckAbelian_fibredSite_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.isGrothendieckAbelian_fibredSite_modules
@@ -112,11 +113,11 @@ attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_fibre
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u v w v' w' dX dY dY₂ dA dF dG mX mY mY₂ mA mF mG
 
-attribute [local instance] hasSheafCompose_forget_ringCat
+attribute [local instance] AlgebraicGeometry.hasSheafCompose_forget_ringCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
 
@@ -125,16 +126,16 @@ attribute [local instance] hasSheafCompose_forget_ringCat
 namespace StacksRepresentableCFG.EquivalenceOver
 
 variable {𝒞 : Type*} [Category 𝒞] {𝒳 : Type*} [Category 𝒳] {p : 𝒳 ⥤ 𝒞} {P : 𝒞ᵒᵖ ⥤ Type*}
-  (e : EquivalenceOver p (presheafOfCategories (P ⋙ typeToCat)).p)
+  (e : EquivalenceOver p (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
 
 include e in
 /-- A category over `𝒞` equivalent over `𝒞` to the category of elements of a presheaf of sets
 is faithful over `𝒞`: a morphism of elements is determined by the morphism of `𝒞` under it. -/
 theorem faithful_of_presheafOfCategories : p.Faithful := by
-  have : (presheafOfCategories (P ⋙ typeToCat)).p.Faithful :=
-    ⟨fun h => PresheafOfCategories.elements_hom_ext _ _ h⟩
+  have : (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p.Faithful :=
+    ⟨fun h => CategoryTheory.PresheafOfCategories.elements_hom_ext _ _ h⟩
   have : e.hom.functor.Faithful := e.toEquivalence.faithful_functor
-  have h : (e.hom.functor ⋙ (presheafOfCategories (P ⋙ typeToCat)).p).Faithful :=
+  have h : (e.hom.functor ⋙ (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p).Faithful :=
     inferInstance
   rwa [e.hom.w] at h
 
@@ -145,11 +146,11 @@ has equalizers as soon as the category of elements does, read as the comma categ
 theorem hasEqualizers_of_presheafOfCategories [HasEqualizers (CostructuredArrow yoneda P)] :
     HasEqualizers 𝒳 :=
   have : (e.toEquivalence.trans
-      (PresheafOfCategories.costructuredArrowToElements P).asEquivalence.symm).functor
+      (CategoryTheory.PresheafOfCategories.costructuredArrowToElements P).asEquivalence.symm).functor
       |>.IsEquivalence := inferInstance
   Adjunction.hasLimitsOfShape_of_equivalence
     (e.toEquivalence.trans
-      (PresheafOfCategories.costructuredArrowToElements P).asEquivalence.symm).functor
+      (CategoryTheory.PresheafOfCategories.costructuredArrowToElements P).asEquivalence.symm).functor
 
 end StacksRepresentableCFG.EquivalenceOver
 
@@ -163,8 +164,8 @@ open Stacks.Topos.AbelianPushforward
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  (F : 𝒳 ⥤ 𝒴) (hF : p.IsFibredOneMorphism q F) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  (F : 𝒳 ⥤ 𝒴) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) (τ : SiteKind)
   [∀ P : 𝒳ᵒᵖ ⥤ Type u, F.op.HasPointwiseRightKanExtension P]
   [∀ P : 𝒳ᵒᵖ ⥤ Type u, F.op.HasLeftKanExtension P]
   [HasWeakSheafify (BigFppfOver.associatedTopology B S hS q τ) (Type u)]
@@ -176,7 +177,7 @@ def abelianInverseImageRingedToposMorphismIso :
     letI := hq.isFibered
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology
       ((B.baseTopology τ).over (B.obj hS))).1
-    Sites.abelianInverseImage (ringedToposMorphism B S hS p q hp hq F hF τ).toToposHom ≅
+    CategoryTheory.Sites.abelianInverseImage (ringedToposMorphism B S hS p q hp hq F hF τ).toToposHom ≅
       F.sheafPushforwardContinuous AddCommGrpCat.{u}
         (BigFppfOver.associatedTopology B S hS p τ)
         (BigFppfOver.associatedTopology B S hS q τ) := by
@@ -188,7 +189,7 @@ def abelianInverseImageRingedToposMorphismIso :
   let K := BigFppfOver.associatedTopology B S hS q τ
   letI : (F.sheafPushforwardContinuous (Type u) J K).IsRightAdjoint :=
     (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous F (Type u) J K).isRightAdjoint
-  exact Sites.abelianInverseImageIsoSheafPushforwardContinuous F J K
+  exact CategoryTheory.Sites.abelianInverseImageIsoSheafPushforwardContinuous F J K
     (ringedToposMorphism B S hS p q hp hq F hF τ).toToposHom (Iso.refl _)
 
 /-- The direct image of abelian sheaves along the morphism of topoi a 1-morphism `F` of
@@ -239,8 +240,8 @@ extensions it would provide are already supplied by the essential smallness inst
 attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance]
-  Functor.hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
-  Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall
+  CategoryTheory.Functor.hasPointwiseRightKanExtension_of_essentiallySmall_of_locallySmall
+  CategoryTheory.Functor.hasPointwiseLeftKanExtension_of_essentiallySmall_of_locallySmall
 
 /-- Sheaves of sets on an essentially small site have a sheafification. -/
 local instance hasSheafify_type_of_essentiallySmall_baseChangeSquare {A : Type v}
@@ -252,27 +253,27 @@ local instance hasSheafify_type_of_essentiallySmall_baseChangeSquare {A : Type v
 local instance hasSheafify_addCommGrpCat_of_essentiallySmall_baseChangeSquare {A : Type v}
     [Category.{w} A] [EssentiallySmall.{u} A] (J : GrothendieckTopology A) :
     HasSheafify J AddCommGrpCat.{u} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} J
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{u} J
 
 /-- The inverse image of abelian sheaves along a morphism of topoi preserves finite limits. -/
 local instance preservesFiniteLimits_abelianInverseImage {C : Type v} [Category.{w} C]
     {D : Type v'} [Category.{w'} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (f : MorphismOfTopoi (Sheaf J (Type u)) (Sheaf K (Type u))) :
-    PreservesFiniteLimits (Sites.abelianInverseImage f) :=
-  ((exactFunctor_iff _).1 (Sites.abelianInverseImage_exact f)).1
+    PreservesFiniteLimits (CategoryTheory.Sites.abelianInverseImage f) :=
+  ((exactFunctor_iff _).1 (CategoryTheory.Sites.abelianInverseImage_exact f)).1
 
 /-- The inverse image of abelian sheaves along a morphism of topoi preserves finite colimits. -/
 local instance preservesFiniteColimits_abelianInverseImage {C : Type v} [Category.{w} C]
     {D : Type v'} [Category.{w'} D] {J : GrothendieckTopology C} {K : GrothendieckTopology D}
     (f : MorphismOfTopoi (Sheaf J (Type u)) (Sheaf K (Type u))) :
-    PreservesFiniteColimits (Sites.abelianInverseImage f) :=
-  ((exactFunctor_iff _).1 (Sites.abelianInverseImage_exact f)).2
+    PreservesFiniteColimits (CategoryTheory.Sites.abelianInverseImage f) :=
+  ((exactFunctor_iff _).1 (CategoryTheory.Sites.abelianInverseImage_exact f)).2
 
 /-- The underlying category of the ringed topos associated with a category fibred in groupoids
 over `(Sch/S)_{fppf}` is essentially small when that category is. -/
 local instance essentiallySmall_associatedRingedTopos (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {X : Type v} [Category.{w} X] [EssentiallySmall.{u} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (τ : SiteKind) :
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) :
     EssentiallySmall.{u} (FibredSite.associatedRingedTopos B S hS p hp τ).C :=
   inferInstanceAs (EssentiallySmall.{u} X)
 
@@ -282,22 +283,22 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The apex `𝒴' ×_𝒴 𝒳` of the canonical 2-fibre product square, as a category: the
 2-fibre product of Stacks 0040, with first factor `𝒳`. -/
 abbrev Apex : Type (u + 1) :=
-  TwoFibreProductOver 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  CategoryTheory.TwoFibreProductOver 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     g.hom.hom.toFunctor
 
 /-- The structure functor of the apex. -/
 abbrev apexP : Apex B S hS f g ⥤ BigFppfOver B S hS :=
-  TwoFibreProductOver.structureFunctor 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p
+  CategoryTheory.TwoFibreProductOver.structureFunctor 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor g.hom.hom.toFunctor
 
 /-- The apex of the square is fibred in groupoids over `(Sch/S)_{fppf}`. -/
-theorem apexP_isFiberedInGroupoids : (apexP B S hS f g).IsFiberedInGroupoids :=
-  TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ (𝒳.val.isFiberedInGroupoids)
+theorem apexP_isFiberedInGroupoids : (CategoryTheory.Functor.IsFiberedInGroupoids (apexP B S hS f g)) :=
+  CategoryTheory.TwoFibreProductOver.isFiberedInGroupoids _ _ _ _ _ (𝒳.val.isFiberedInGroupoids)
     (𝒴'.val.isFiberedInGroupoids) (𝒴.val.isFiberedInGroupoids) f.hom.hom.w g.hom.hom.w
 
 /-- The apex of the square is essentially small. -/
 instance essentiallySmall_apex : EssentiallySmall.{u} (Apex B S hS f g) :=
-  TwoFibreProductOver.essentiallySmall f.hom.hom.w g.hom.hom.w
+  CategoryTheory.TwoFibreProductOver.essentiallySmall f.hom.hom.w g.hom.hom.w
 
 /-- **The apex of the square is representable by an algebraic space**, when `f` is
 representable by algebraic spaces and `𝒴'` is representable by an algebraic space. This is
@@ -311,22 +312,22 @@ theorem exists_isAlgebraicSpace_apex (hf : IsRepresentableByAlgebraicSpaces B S 
     (h𝒴' : IsRepresentableByAlgebraicSpace B S hS 𝒴'.val) :
     ∃ F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u, IsAlgebraicSpace B S hS F' ∧
       Nonempty (StacksRepresentableCFG.EquivalenceOver (apexP B S hS f g)
-        (presheafOfCategories (F' ⋙ typeToCat)).p) := by
+        (CategoryTheory.presheafOfCategories (F' ⋙ typeToCat)).p) := by
   obtain ⟨F', hF', ⟨e⟩⟩ := isRepresentableByAlgebraicSpace_twoFibreProduct B S hS 𝒴.val 𝒴'.val
     𝒳.val g.hom.hom f.hom.hom hf h𝒴'
-  exact ⟨F', hF', ⟨(TwoFibreProductOver.swapEquivalenceOver _ _ _ _ _).trans e⟩⟩
+  exact ⟨F', hF', ⟨(CategoryTheory.TwoFibreProductOver.swapEquivalenceOver _ _ _ _ _).trans e⟩⟩
 
 /-- The projection `g' : 𝒴' ×_𝒴 𝒳 ⟶ 𝒳` is a 1-morphism of fibred categories. -/
 theorem fst_isFibredOneMorphism :
-    (apexP B S hS f g).IsFibredOneMorphism 𝒳.val.val.p
-      (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor) :=
-  (𝒳.val.isFiberedInGroupoids).isFibredOneMorphism TwoFibreProductOver.fst_comp_eq
+    (CategoryTheory.Functor.IsFibredOneMorphism (apexP B S hS f g) 𝒳.val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)) :=
+  (𝒳.val.isFiberedInGroupoids).isFibredOneMorphism CategoryTheory.TwoFibreProductOver.fst_comp_eq
 
 /-- The projection `f' : 𝒴' ×_𝒴 𝒳 ⟶ 𝒴'` is a 1-morphism of fibred categories. -/
 theorem snd_isFibredOneMorphism :
-    (apexP B S hS f g).IsFibredOneMorphism 𝒴'.val.val.p
-      (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor) :=
-  (𝒴'.val.isFiberedInGroupoids).isFibredOneMorphism TwoFibreProductOver.snd_comp_eq
+    (CategoryTheory.Functor.IsFibredOneMorphism (apexP B S hS f g) 𝒴'.val.val.p
+      (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)) :=
+  (𝒴'.val.isFiberedInGroupoids).isFibredOneMorphism CategoryTheory.TwoFibreProductOver.snd_comp_eq
 
 /-- The direct image `f_*` of abelian sheaves on the étale sites along `f : 𝒳 ⟶ 𝒴`. -/
 abbrev directImageAb :
@@ -344,7 +345,7 @@ abbrev inverseImageAb :
         (𝒴.val.isFiberedInGroupoids) .etale).J AddCommGrpCat.{u} ⥤
       Sheaf (FibredSite.associatedRingedTopos B S hS 𝒴'.val.val.p
         (𝒴'.val.isFiberedInGroupoids) .etale).J AddCommGrpCat.{u} :=
-  Sites.abelianInverseImage (FibredSite.ringedToposMorphism B S hS 𝒴'.val.val.p 𝒴.val.val.p
+  CategoryTheory.Sites.abelianInverseImage (FibredSite.ringedToposMorphism B S hS 𝒴'.val.val.p 𝒴.val.val.p
     (𝒴'.val.isFiberedInGroupoids) (𝒴.val.isFiberedInGroupoids) g.hom.hom.toFunctor
     ((𝒴.val.isFiberedInGroupoids).isFibredOneMorphism g.hom.hom.w) .etale).toToposHom
 
@@ -355,9 +356,9 @@ abbrev fstInverseImageAb :
         (𝒳.val.isFiberedInGroupoids) .etale).J AddCommGrpCat.{u} ⥤
       Sheaf (FibredSite.associatedRingedTopos B S hS (apexP B S hS f g)
         (apexP_isFiberedInGroupoids B S hS f g) .etale).J AddCommGrpCat.{u} :=
-  Sites.abelianInverseImage (FibredSite.ringedToposMorphism B S hS (apexP B S hS f g)
+  CategoryTheory.Sites.abelianInverseImage (FibredSite.ringedToposMorphism B S hS (apexP B S hS f g)
     𝒳.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (fst_isFibredOneMorphism B S hS f g) .etale).toToposHom
 
 /-- The direct image `f'_*` of abelian sheaves on the étale sites along the projection
@@ -369,7 +370,7 @@ abbrev sndDirectImageAb :
         (𝒴'.val.isFiberedInGroupoids) .etale).J AddCommGrpCat.{u} :=
   Space.abelianDirectImageFibred B S hS (apexP B S hS f g) 𝒴'.val.val.p
     (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (snd_isFibredOneMorphism B S hS f g)
 
 /-- **Stacks 075B at abelian coefficients, for the étale sites, in the spelling of morphisms of
@@ -393,11 +394,11 @@ def abelianBaseChangeIso :
     g.hom.hom.toFunctor hg .etale
   let eFst := FibredSite.abelianInverseImageRingedToposMorphismIso B S hS (apexP B S hS f g)
     𝒳.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (fst_isFibredOneMorphism B S hS f g) .etale
   let eSnd := FibredSite.abelianPushforwardRingedToposMorphismIso B S hS (apexP B S hS f g)
     𝒴'.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (snd_isFibredOneMorphism B S hS f g) .etale
   let base := abelianDirectImageBaseChangeIso B S hS 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p
     f.hom.hom.toFunctor g.hom.hom.toFunctor (B.baseTopology .etale)
@@ -409,15 +410,15 @@ def abelianBaseChangeIso :
 variable (F' G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF' : IsAlgebraicSpace B S hS F')
   (hG' : IsAlgebraicSpace B S hS G')
   (eF' : StacksRepresentableCFG.EquivalenceOver (apexP B S hS f g)
-    (presheafOfCategories (F' ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F' ⋙ typeToCat)).p)
   (eG' : StacksRepresentableCFG.EquivalenceOver 𝒴'.val.val.p
-    (presheafOfCategories (G' ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (G' ⋙ typeToCat)).p)
 
 /-- The morphism of algebraic spaces `f' : F' ⟶ G'` induced by the projection
 `𝒴' ×_𝒴 𝒳 ⟶ 𝒴'` through the two presentations. -/
 abbrev inducedHom : (⟨F', hF'⟩ : AlgebraicSpaces B S hS) ⟶ ⟨G', hG'⟩ :=
   Space.inducedAlgebraicSpacesHom B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF' hG' eF' eG'
-    (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (snd_isFibredOneMorphism B S hS f g)
 
 /-- The restriction `(-)|_{G'_étale}` of abelian sheaves on `𝒴'_étale`. -/
@@ -441,7 +442,7 @@ abbrev smallDirectImageAb :
     Sheaf (Space.smallEtaleRingedTopos B S hS ⟨F', hF'⟩).J AddCommGrpCat.{u} ⥤
       Sheaf (Space.smallEtaleRingedTopos B S hS ⟨G', hG'⟩).J AddCommGrpCat.{u} :=
   Space.abelianDirectImageSpace B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF' hG' eF' eG'
-    (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (snd_isFibredOneMorphism B S hS f g)
 
 /-- **Equation 075M for the projection `f' : 𝒴' ×_𝒴 𝒳 ⟶ 𝒴'`, at abelian coefficients**:
@@ -453,7 +454,7 @@ def restrictionSquareAbIso :
   abelianPushforwardPairIso
     (FibredSite.ringedToposMorphism B S hS (apexP B S hS f g) 𝒴'.val.val.p
       (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids)
-      (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+      (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
       (snd_isFibredOneMorphism B S hS f g) .etale).toToposHom
     (Space.projectionRingedToposHom B S hS G' 𝒴'.val.val.p (𝒴'.val.isFiberedInGroupoids) hG'
       eG').toToposHom
@@ -462,7 +463,7 @@ def restrictionSquareAbIso :
     (Space.smallEtaleRingedToposHom B S hS (inducedHom B S hS f g F' G' hF' hG' eF' eG')).toToposHom
     (Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F' G' (apexP B S hS f g)
       𝒴'.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids) hF'
-      hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+      hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
       (snd_isFibredOneMorphism B S hS f g)).e
 
 /-- The underived base change of the two composites around the square, at abelian
@@ -480,13 +481,13 @@ def underivedAbIso :
 presentations of the apex and of `𝒴'` by algebraic spaces. -/
 private theorem faithful_fst_and_hasEqualizers_apex
     (eF' : StacksRepresentableCFG.EquivalenceOver (apexP B S hS f g)
-      (presheafOfCategories (F' ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F' ⋙ typeToCat)).p)
     (eG' : StacksRepresentableCFG.EquivalenceOver 𝒴'.val.val.p
-      (presheafOfCategories (G' ⋙ typeToCat)).p) :
-    (TwoFibreProductOver.fst 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+      (CategoryTheory.presheafOfCategories (G' ⋙ typeToCat)).p) :
+    (CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
       g.hom.hom.toFunctor).Faithful ∧ HasEqualizers (Apex B S hS f g) :=
   have := eG'.faithful_of_presheafOfCategories
-  ⟨TwoFibreProductOver.faithful_fst_of_faithful_structureFunctor _ _ _ _ _,
+  ⟨CategoryTheory.TwoFibreProductOver.faithful_fst_of_faithful_structureFunctor _ _ _ _ _,
     eF'.hasEqualizers_of_presheafOfCategories⟩
 
 include eF' eG' in
@@ -503,7 +504,7 @@ theorem isKInjective_fstInverseImageAb (I : CochainComplex
   let := (𝒳.val.isFiberedInGroupoids).isFibered
   let := (apexP_isFiberedInGroupoids B S hS f g).isFibered
   obtain ⟨_, _⟩ := faithful_fst_and_hasEqualizers_apex B S hS f g F' G' eF' eG'
-  let fst := TwoFibreProductOver.fst 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
+  let fst := CategoryTheory.TwoFibreProductOver.fst 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p f.hom.hom.toFunctor
     g.hom.hom.toFunctor
   let hfst := fst_isFibredOneMorphism B S hS f g
   let := (hfst.isContinuous_and_isCocontinuous_inheritedTopology
@@ -513,7 +514,7 @@ theorem isKInjective_fstInverseImageAb (I : CochainComplex
   have hex := Stack.exact_sheafPullback_of_faithful.{u, u + 1, u + 1, u, u, u} B S hS
     (apexP B S hS f g) 𝒳.val.val.p fst
     (B.baseTopology .etale) (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    TwoFibreProductOver.fst_comp_eq
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq
   have hl : PreservesFiniteLimits (Functor.sheafPullbackConstruction.sheafPullback fst
       AddCommGrpCat.{u} J K) := ((exactFunctor_iff _).1 hex).1
   have hc : PreservesFiniteColimits (Functor.sheafPullbackConstruction.sheafPullback fst
@@ -612,7 +613,7 @@ def derivedAbIso :
       (fstInverseImageAb B S hS f g).mapDerivedCategory ⋙
         (restrictionF'Ab B S hS f g F' hF' eF').mapDerivedCategory ⋙
           Space.derivedAbelianDirectImageSpace B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF'
-            hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+            hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
             (snd_isFibredOneMorphism B S hS f g) := by
   let α := fstInverseImageAb B S hS f g ⋙ restrictionF'Ab B S hS f g F' hF' eF'
   let β := inverseImageAb B S hS g ⋙ restrictionG'Ab B S hS G' hG' eG'
@@ -626,13 +627,13 @@ def derivedAbIso :
   haveI : PreservesFiniteColimits β :=
     preservesFiniteColimits_inverseImageAb_comp B S hS g G' hG' eG'
   have hK := isKInjective_fstInverseImageAb_comp B S hS f g F' G' hF' eF' eG'
-  exact Functor.isoWhiskerLeft _ (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl β)) ≪≫
+  exact Functor.isoWhiskerLeft _ (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl β)) ≪≫
     (derivedBaseChangeIso α β (directImageAb B S hS f)
       (smallDirectImageAb B S hS f g F' G' hF' hG' eF' eG') _ _
       (Space.derivedAbelianDirectImageFibredUnit _ _ _ _ _ _ _ _ _)
       (Space.derivedAbelianDirectImageSpaceUnit _ _ _ _ _ _ _ _ _ _ _ _ _)
       (underivedAbIso B S hS f g F' G' hF' hG' eF' eG') hK).symm ≪≫
-    Functor.isoWhiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl α)).symm _ ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl α)).symm _ ≪≫
     Functor.associator _ _ _
 
 end DerivedAb
@@ -649,8 +650,8 @@ abbrev fstInverseImageMod :
         (apexP_isFiberedInGroupoids B S hS f g) .etale).Modules :=
   Stack.modulePullback.{u, u + 1, u, u, u + 1, u} B S hS (apexP B S hS f g) 𝒳.val.val.p
     (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
-    TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale) (B.baseTopology_le_topology .etale)
+    (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale) (B.baseTopology_le_topology .etale)
 
 /-- The inverse image `g^*` of sheaves of modules on the étale sites along `g : 𝒴' ⟶ 𝒴`. -/
 abbrev inverseImageMod :
@@ -683,7 +684,7 @@ abbrev sndDirectImageMod :
   RingedToposHom.pushforwardModules.{u, u + 1, u, u, u + 1, u}
     (FibredSite.ringedToposMorphism B S hS (apexP B S hS f g)
     𝒴'.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (snd_isFibredOneMorphism B S hS f g) .etale)
 
 /-- **Stacks 075B for sheaves of modules on the étale sites**: `(g')^* ⋙ f'_* ≅ f_* ⋙ g^*`. This
@@ -730,13 +731,13 @@ def restrictionSquareModIso :
   (RingedToposHom.pushforwardModulesCompIso
       (FibredSite.ringedToposMorphism B S hS (apexP B S hS f g) 𝒴'.val.val.p
         (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids)
-        (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+        (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
         (snd_isFibredOneMorphism B S hS f g) .etale)
       (Space.projectionRingedToposHom B S hS G' 𝒴'.val.val.p (𝒴'.val.isFiberedInGroupoids) hG'
         eG')).symm ≪≫
     (Space.restrictionRingedSquareInducedAlgebraicSpaces B S hS F' G' (apexP B S hS f g)
       𝒴'.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒴'.val.isFiberedInGroupoids) hF'
-      hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+      hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
       (snd_isFibredOneMorphism B S hS f g)).pushforwardModulesIso ≪≫
     RingedToposHom.pushforwardModulesCompIso
       (Space.projectionRingedToposHom B S hS F' (apexP B S hS f g)
@@ -777,8 +778,8 @@ theorem preservesFiniteLimits_fstInverseImageMod :
   Stack.preservesFiniteLimits_modulePullback' B S hS
     (apexP B S hS f g) 𝒳.val.val.p (apexP_isFiberedInGroupoids B S hS f g)
     (𝒳.val.isFiberedInGroupoids)
-    (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
-    TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale) (B.baseTopology_le_topology .etale)
+    (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale) (B.baseTopology_le_topology .etale)
 
 attribute [local instance]
   AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.preservesFiniteLimits_fstInverseImageMod
@@ -846,31 +847,31 @@ theorem isKInjective_fstInverseImageMod (I : CochainComplex
   let := (fst_isFibredOneMorphism B S hS f g).isContinuous_and_isCocontinuous_inheritedTopology
     ((B.baseTopology .etale).over (B.obj hS)) |>.1
   let φ := Stack.ringStructureSheafCoreHom B S hS (apexP B S hS f g)
-    𝒳.val.val.p (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    𝒳.val.val.p (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (B.baseTopology .etale) (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    TwoFibreProductOver.fst_comp_eq (B.baseTopology_le_topology .etale)
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq (B.baseTopology_le_topology .etale)
   let := Stack.isRightAdjoint_sheafOfModules_pushforward.{u, _, _, _, _, u} B S hS
     (apexP B S hS f g) 𝒳.val.val.p
-    (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (B.baseTopology .etale) (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    TwoFibreProductOver.fst_comp_eq (B.baseTopology_le_topology .etale)
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq (B.baseTopology_le_topology .etale)
   have hex := Stack.exactFunctor_sheafOfModules_pullback.{u, _, _, _, _, u} B S hS
     (apexP B S hS f g) 𝒳.val.val.p
-    (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (B.baseTopology .etale) (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-    TwoFibreProductOver.fst_comp_eq (B.baseTopology_le_topology .etale)
+    CategoryTheory.TwoFibreProductOver.fst_comp_eq (B.baseTopology_le_topology .etale)
   have hl : PreservesFiniteLimits (SheafOfModules.pullback.{u} φ) := ((exactFunctor_iff _).1 hex).1
   have hc : PreservesFiniteColimits (SheafOfModules.pullback.{u} φ) :=
     ((exactFunctor_iff _).1 hex).2
   have hψ : φ = ⟨eqToHom (Stack.ringStructureSheafCore_obj_eq B S hS (apexP B S hS f g)
       𝒳.val.val.p (apexP_isFiberedInGroupoids B S hS f g) (𝒳.val.isFiberedInGroupoids)
-      (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
-      TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale)
+      (CategoryTheory.TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+      CategoryTheory.TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale)
       (B.baseTopology_le_topology .etale))⟩ := by
     apply Sheaf.hom_ext
     ext x : 2
     simp only [φ, Stack.ringStructureSheafCoreHom]
-    rw [Sheaf.eqToHom_hom_app]
+    rw [CategoryTheory.Sheaf.eqToHom_hom_app]
     exact (eqToHom_app _ x).symm
   have heq : fstInverseImageMod B S hS f g = SheafOfModules.pushforward.{u} φ :=
     (congrArg (fun ψ => SheafOfModules.pushforward.{u} ψ) hψ).symm
@@ -1032,16 +1033,16 @@ theorem isIso_derivedDirectImageSpaceUnit_app (I : CochainComplex
         (𝒳.val.isFiberedInGroupoids) .etale).Modules ℤ) (hI : I.IsKInjective) :
     letI := additive_fstInverseImageMod_comp B S hS f g F' hF' eF'
     IsIso ((Space.derivedDirectImageSpaceUnit B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF'
-        hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+        hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
         (snd_isFibredOneMorphism B S hS f g)).app
       (((fstInverseImageMod B S hS f g ⋙ restrictionF'Mod B S hS f g F' hF' eF').mapHomotopyCategory
         (ComplexShape.up ℤ)).obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I))) := by
   have h := Space.pushforwardComputesDerived_smallEtaleRingedToposHom B S hS F' G'
     (apexP B S hS f g) 𝒴'.val.val.p (apexP_isFiberedInGroupoids B S hS f g) hF' hG' eF' eG'
-    (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+    (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     (snd_isFibredOneMorphism B S hS f g) _
     (Space.derivedDirectImageSpaceUnit B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF'
-        hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+        hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
         (snd_isFibredOneMorphism B S hS f g))
     (((fstInverseImageMod B S hS f g).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
     (isKInjective_fstInverseImageMod B S hS f g F' G' eF' eG' I)
@@ -1064,7 +1065,7 @@ def derivedModIso :
         (Space.projectionRingedToposHom B S hS F' (apexP B S hS f g)
           (apexP_isFiberedInGroupoids B S hS f g) hF' eF').derivedPushforwardOfExact ⋙
           Space.derivedDirectImageSpace B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF'
-            hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+            hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
             (snd_isFibredOneMorphism B S hS f g) := by
   let α := fstInverseImageMod B S hS f g ⋙ restrictionF'Mod B S hS f g F' hF' eF'
   let β := inverseImageMod B S hS g ⋙ restrictionG'Mod B S hS G' hG' eG'
@@ -1086,8 +1087,8 @@ def derivedModIso :
   have eqF := derivedPushforwardOfExact_projectionF' B S hS f g F' hF' eF'
   have eqG := derivedPushforwardOfExact_projectionG' B S hS G' hG' eG'
   refine Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _ (eqToIso eqG) ≪≫
-    Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl β)) ≪≫ base.symm ≪≫ ?_
-  refine Functor.isoWhiskerRight (Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl α)).symm _ ≪≫
+    CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl β)) ≪≫ base.symm ≪≫ ?_
+  refine Functor.isoWhiskerRight (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso (Iso.refl α)).symm _ ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _
       (Functor.isoWhiskerRight (eqToIso eqF).symm _)
 
@@ -1150,7 +1151,7 @@ def restrictedDerivedBaseChangeIsoClauses :
       (fstInverseImageAb B S hS f g).mapDerivedCategory ⋙
         (restrictionF'Ab B S hS f g F' hF' eF').mapDerivedCategory ⋙
           Space.derivedAbelianDirectImageSpace B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF'
-            hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+            hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
             (snd_isFibredOneMorphism B S hS f g)) ×
     (Space.derivedDirectImageFibred B S hS 𝒳.val.val.p 𝒴.val.val.p
         (𝒳.val.isFiberedInGroupoids) (𝒴.val.isFiberedInGroupoids) f.hom.hom.toFunctor
@@ -1162,7 +1163,7 @@ def restrictedDerivedBaseChangeIsoClauses :
         (Space.projectionRingedToposHom B S hS F' (apexP B S hS f g)
           (apexP_isFiberedInGroupoids B S hS f g) hF' eF').derivedPushforwardOfExact ⋙
           Space.derivedDirectImageSpace B S hS F' G' (apexP B S hS f g) 𝒴'.val.val.p hF'
-            hG' eF' eG' (TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
+            hG' eF' eG' (CategoryTheory.TwoFibreProductOver.snd _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
             (snd_isFibredOneMorphism B S hS f g)) :=
   ⟨derivedAbIso B S hS f g F' G' hF' hG' eF' eG', derivedModIso B S hS f g F' G' hF' hG' eF' eG'⟩
 
@@ -1173,3 +1174,4 @@ end DerivedMod
 end AlgebraicGeometry.Stack.RepresentableBaseChangeSquare
 
 end
+end Stacks

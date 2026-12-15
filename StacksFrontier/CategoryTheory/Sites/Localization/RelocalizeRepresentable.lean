@@ -88,9 +88,10 @@ relocalization only in the fppf setting of Stacks 03I4 (2), about sheaves rather
 * [Stacks Project, Tag 03I4](https://stacks.math.columbia.edu/tag/03I4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w w' v u
 
@@ -100,7 +101,7 @@ namespace CategoryTheory
 structure morphism is forgetting the structure morphism, and `Over.forget` both preserves and
 reflects limits of a connected shape. -/
 instance Over.preservesLimitsOfShape_map_of_isConnected {T : Type u} [Category.{v} T]
-    {J : Type w} [Category.{w'} J] [IsConnected J] {X Y : T} (h : X ⟶ Y) :
+    {J : Type w} [Category.{w'} J] [CategoryTheory.IsConnected J] {X Y : T} (h : X ⟶ Y) :
     PreservesLimitsOfShape J (Over.map h) :=
   have : PreservesLimitsOfShape J (Over.map h ⋙ Over.forget Y) :=
     preservesLimitsOfShape_of_natIso (Over.mapForget h).symm
@@ -132,7 +133,7 @@ limits and `Over.map` preserves the connected ones.  This is the relocalization 
 presheaf level, of Stacks 04BB, proved the same way.  It fails for non-connected shapes: `Λ` does
 not preserve the terminal presheaf, by `relocalizeTerminalIso`. -/
 instance preservesLimitsOfShape_relocalizePresheafFunctor
-    {J : Type w} [Category.{w'} J] [IsConnected J] :
+    {J : Type w} [Category.{w'} J] [CategoryTheory.IsConnected J] :
     PreservesLimitsOfShape J (relocalizePresheafFunctor f) :=
   inferInstanceAs (PreservesLimitsOfShape J
     (presheafFunctorToOver ⋙ Over.map (yoneda.map f) ⋙ fiberFunctor (𝟙 (yoneda.obj U))))
@@ -396,3 +397,4 @@ end OverShriek
 end CategoryTheory
 
 end
+end Stacks

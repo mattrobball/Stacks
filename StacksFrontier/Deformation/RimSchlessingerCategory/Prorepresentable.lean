@@ -32,10 +32,11 @@ Artinian local algebras along a surjection.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -231,3 +232,4 @@ theorem isDeformationFunctor_of_isProrepresentable
 end
 
 end Deformation
+end Stacks

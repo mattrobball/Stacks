@@ -162,12 +162,14 @@ and two transports between the same objects are equal.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v u
 
@@ -205,7 +207,7 @@ theorem eq_map_homOfCompForgetEq {G : Over X ⥤ Over Y}
   have hobj : ∀ T : Over X, G.obj T = (Over.map (homOfCompForgetEq h)).obj T := fun T =>
     CostructuredArrow.obj_ext _ _ (left_obj_of_comp_forget_eq h T)
       (by simpa using (hom_obj_of_comp_forget_eq h T).symm)
-  refine Functor.ext hobj fun T T' φ => Over.OverMorphism.ext ?_
+  refine CategoryTheory.Functor.ext hobj fun T T' φ => Over.OverMorphism.ext ?_
   have hm := Functor.congr_hom h φ
   simp only [Functor.comp_map, Over.forget_map] at hm
   simp [hm]
@@ -213,16 +215,17 @@ theorem eq_map_homOfCompForgetEq {G : Over X ⥤ Over Y}
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS) (F : 𝒳 ⥤ 𝒴)
   (X Y : BigFppfOver B S hS)
   (e : StacksRepresentableCFG.RepresentableBy p X)
   (d : StacksRepresentableCFG.RepresentableBy q Y)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- Reading a 1-morphism `F` through the two representing equivalences gives a functor between
@@ -237,7 +240,7 @@ theorem comp_forget_eq_of_representableBy (hF : F ⋙ q = p) :
 of slices that `F` becomes under the two representing equivalences. -/
 @[stacks 075J "the corresponding morphism of schemes"]
 def representingObjectHom (hF : F ⋙ q = p) : X ⟶ Y :=
-  Over.homOfCompForgetEq (comp_forget_eq_of_representableBy B S hS p q F X Y e d hF)
+  CategoryTheory.Over.homOfCompForgetEq (comp_forget_eq_of_representableBy B S hS p q F X Y e d hF)
 
 /-- **Stacks 075J.** Read through the two representing equivalences, the 1-morphism `F` *is*
 postcomposition with the corresponding morphism of schemes `g : X ⟶ Y`, as an equality of
@@ -246,7 +249,7 @@ functors `(Sch/S)/X ⥤ (Sch/S)/Y`. -/
 theorem eq_map_representingObjectHom (hF : F ⋙ q = p) :
     e.inv.functor ⋙ F ⋙ d.hom.functor =
       Over.map (representingObjectHom B S hS p q F X Y e d hF) :=
-  Over.eq_map_homOfCompForgetEq _
+  CategoryTheory.Over.eq_map_homOfCompForgetEq _
 
 /-- **Stacks 075J.** The square formed by `F`, the two representing equivalences and
 postcomposition with the corresponding morphism of schemes 2-commutes: its 2-cell is the unit of
@@ -285,7 +288,7 @@ that the 1-morphism is one of fibred categories is a proposition, so equal 1-mor
 equal morphisms of ringed topoi. -/
 theorem associatedRingedToposHom_congr [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴]
     {F₁ F₂ : 𝒳 ⥤ 𝒴} (h : F₁ = F₂)
-    (hF₁ : p.IsFibredOneMorphism q F₁) (hF₂ : p.IsFibredOneMorphism q F₂) :
+    (hF₁ : (CategoryTheory.Functor.IsFibredOneMorphism p q F₁)) (hF₂ : (CategoryTheory.Functor.IsFibredOneMorphism p q F₂)) :
     associatedRingedToposHom B S hS p q F₁ hp hq τ hτ hF₁ =
       associatedRingedToposHom B S hS p q F₂ hp hq τ hτ hF₂ := by
   subst h
@@ -295,7 +298,7 @@ theorem associatedRingedToposHom_congr [EssentiallySmall.{u} 𝒳] [EssentiallyS
 the projections, is continuous for the associated topologies. -/
 private theorem isContinuous_associatedTopology_of_comp_eq {𝒜 ℬ : Type*} [Category 𝒜]
     [Category ℬ] {P : 𝒜 ⥤ BigFppfOver B S hS} {Q : ℬ ⥤ BigFppfOver B S hS} {G : 𝒜 ⥤ ℬ}
-    (hP : P.IsFiberedInGroupoids) (hQ : Q.IsFiberedInGroupoids) (hG : G ⋙ Q = P) :
+    (hP : (CategoryTheory.Functor.IsFiberedInGroupoids P)) (hQ : (CategoryTheory.Functor.IsFiberedInGroupoids Q)) (hG : G ⋙ Q = P) :
     G.IsContinuous (associatedTopology B S hS P τ) (associatedTopology B S hS Q τ) := by
   have := hP.isFibered
   have := hQ.isFibered
@@ -316,12 +319,12 @@ same functor (`AlgebraicGeometry.Stack.eq_map_representingObjectHom`). Both side
 theorem associatedRingedToposHom_representingObjectHom (hF : F ⋙ q = p) :
     associatedRingedToposHom B S hS (Over.forget X) (Over.forget Y)
         (e.inv.functor ⋙ F ⋙ d.hom.functor) (.over_forget X) (.over_forget Y) τ hτ
-        ((Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
+        ((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
           (comp_forget_eq_of_representableBy B S hS p q F X Y e d hF)) =
       associatedRingedToposHom B S hS (Over.forget X) (Over.forget Y)
         (Over.map (representingObjectHom B S hS p q F X Y e d hF))
         (.over_forget X) (.over_forget Y) τ hτ
-        ((Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
+        ((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
           (Over.mapForget_eq (representingObjectHom B S hS p q F X Y e d hF))) :=
   associatedRingedToposHom_congr B S hS (Over.forget X) (Over.forget Y) (.over_forget X)
     (.over_forget Y) τ hτ (eq_map_representingObjectHom B S hS p q F X Y e d hF) _ _
@@ -345,7 +348,7 @@ equality `AlgebraicGeometry.Stack.sheafPushforwardContinuous_structureSheaf`; th
 identity on underlying sheaves of sets, so on sheaves of sets only `eqToHom` of that equality
 remains. -/
 theorem isTransport_fSharpInverseImageForget_associatedRingedToposHom
-    [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴] (hFib : p.IsFibredOneMorphism q F) :
+    [EssentiallySmall.{u} 𝒳] [EssentiallySmall.{u} 𝒴] (hFib : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) :
     Stacks.IsTransport
       (associatedRingedToposHom B S hS p q F hp hq τ hτ hFib).fSharpInverseImageForget := by
   have := isContinuous_associatedTopology_of_comp_eq B S hS τ hp hq hFib.comp_eq
@@ -373,7 +376,7 @@ noncomputable def representingObjectRingedToposHom (hF : F ⋙ q = p) :
       (associatedRingedTopos B S hS (Over.forget Y) (.over_forget Y) τ hτ) :=
   associatedRingedToposHom B S hS (Over.forget X) (Over.forget Y)
     (Over.map (representingObjectHom B S hS p q F X Y e d hF)) (.over_forget X) (.over_forget Y)
-    τ hτ ((Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
+    τ hτ ((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
       (Over.mapForget_eq (representingObjectHom B S hS p q F X Y e d hF)))
 
 /-- The structure map of the morphism of ringed topoi of the corresponding morphism of schemes is
@@ -404,7 +407,7 @@ noncomputable def conjugatedRingedToposHom (hF : F ⋙ q = p) :
     (Y := associatedRingedTopos B S hS q hq τ hτ)
     (Z := associatedRingedTopos B S hS (Over.forget Y) (.over_forget Y) τ hτ)
     (associatedRingedToposHom B S hS q (Over.forget Y) d.hom.functor hq (.over_forget Y) τ hτ
-      ((Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism d.hom.w))
+      ((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism d.hom.w))
     (RingedToposHom.comp
       (X := associatedRingedTopos B S hS (Over.forget X) (.over_forget X) τ hτ)
       (Y := associatedRingedTopos B S hS p hp τ hτ)
@@ -424,15 +427,15 @@ noncomputable def conjugatedRingedToposHomInverseImageIso (hF : F ⋙ q = p) :
         hF).toToposHom.inverseImage := by
   haveI : p.IsFibered := hp.isFibered
   haveI : q.IsFibered := hq.isFibered
-  haveI : (Over.forget X).IsFibered := (Functor.IsFiberedInGroupoids.over_forget X).isFibered
-  haveI : (Over.forget Y).IsFibered := (Functor.IsFiberedInGroupoids.over_forget Y).isFibered
+  haveI : (Over.forget X).IsFibered := (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X).isFibered
+  haveI : (Over.forget Y).IsFibered := (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibered
   haveI := ((hp.isFibredOneMorphism e.inv.w).isContinuous_and_isCocontinuous_inheritedTopology
     (τ.over (B.obj hS))).1
   haveI := ((hq.isFibredOneMorphism hF).isContinuous_and_isCocontinuous_inheritedTopology
     (τ.over (B.obj hS))).1
-  haveI := (((Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
+  haveI := (((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
     d.hom.w).isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
-  haveI := (((Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
+  haveI := (((CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y).isFibredOneMorphism
     (Over.mapForget_eq (representingObjectHom B S hS p q F X Y e d
       hF))).isContinuous_and_isCocontinuous_inheritedTopology (τ.over (B.obj hS))).1
   haveI := Functor.isContinuous_comp F d.hom.functor (associatedTopology B S hS p τ)
@@ -455,7 +458,7 @@ theorem isTransport_conjugatedRingedToposHomInverseImageIso_hom (hF : F ⋙ q = 
     (Over.mapForget_eq (representingObjectHom B S hS p q F X Y e d hF))
   have := Functor.isContinuous_comp F d.hom.functor (associatedTopology B S hS p τ)
     (associatedTopology B S hS q τ) (associatedTopology B S hS (Over.forget Y) τ)
-  exact Functor.isTransport_sheafPushforwardContinuousComp'_hom
+  exact CategoryTheory.Functor.isTransport_sheafPushforwardContinuousComp'_hom
     (eq_map_representingObjectHom B S hS p q F X Y e d hF) (Type u)
     (associatedTopology B S hS (Over.forget X) τ) (associatedTopology B S hS p τ)
     (associatedTopology B S hS (Over.forget Y) τ)
@@ -492,7 +495,7 @@ theorem fSharpInverseImage_conjugatedRingedToposHom (hF : F ⋙ q = p) :
       (pullbackCommRingSheafIsoOfNatIso (associatedTopology B S hS (Over.forget X) τ)
           (conjugatedRingedToposHomInverseImageIso B S hS p q F X Y e d hp hq τ hτ hF)
           (structureSheaf B S hS (Over.forget Y)
-            (Functor.IsFiberedInGroupoids.over_forget Y) τ hτ)).hom ≫
+            (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget Y) τ hτ)).hom ≫
         (representingObjectRingedToposHom B S hS p q F X Y e d τ hτ hF).fSharpInverseImage :=
   have : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_representableBy B S hS p X e
   have : EssentiallySmall.{u} 𝒴 := essentiallySmall_of_representableBy B S hS q Y d
@@ -523,7 +526,7 @@ theorem fSharp_conjugatedRingedToposHom (hF : F ⋙ q = p) :
             hF).toToposHom.adj).hom.app
           ((associatedRingedTopos B S hS (Over.forget X) (.over_forget X) τ hτ).forgetRing.obj
             (structureSheaf B S hS (Over.forget X)
-              (Functor.IsFiberedInGroupoids.over_forget X) τ hτ)) =
+              (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X) τ hτ)) =
       (associatedRingedTopos B S hS (Over.forget Y) (.over_forget Y) τ hτ).forgetRing.map
         (representingObjectRingedToposHom B S hS p q F X Y e d τ hτ hF).fSharp :=
   have : EssentiallySmall.{u} 𝒳 := essentiallySmall_of_representableBy B S hS p X e
@@ -541,3 +544,4 @@ end RingedTopoi
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

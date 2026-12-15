@@ -25,13 +25,15 @@ images along `g` (`AlgebraicGeometry.Space.RepresentedC3UnitCompat`).
 * [Stacks Project, Tag 084D](https://stacks.math.columbia.edu/tag/084D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u uCV vCV
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -100,7 +102,7 @@ theorem unitCompat_of_readings_of_heq {ZU ZV CU DU DV : Type*} {CV : Type uCV} [
 
 end Abstract
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The statement of `unitCompat_of_readings_of_heq` with Stacks 03LU round the square of `g`,
 the identifications of the structure sheaves and Stacks 03LU on schemes supplied. -/
@@ -110,38 +112,38 @@ theorem representedC3UnitCompat_reduction_square {V U : BigFppfOver B S hS} (g :
     (representedSquare_pullbackUnitIsoTransport_representedSquareMate B S hS g)
     _ rfl _ _ rfl rfl rfl
     (modulePullbackUnitIso B S hS (representedSpaceMap B S hS g)).hom (Category.id_comp _)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    (Scheme.Modules.pullback (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (AlgebraicGeometry.Scheme.Modules.pullback (SmallEtale.schemeHom
       (associatedBigEtaleSite B) g.left))
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleBaseChangeIso (associatedBigEtaleSite B)
       g.left)
     (OZU := (quasicoherentUnitObj B S hS U).obj) (OZV := (quasicoherentUnitObj B S hS V).obj)
     (Stacks.SheafOfModules.pullbackUnitIsoTransport
-      (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom (associatedBigEtaleSite B)
+      (SmallEtale.toZariskiRingedToposModulesHom (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
+      (SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property))
     (representedQuasicoherentSchemeUnitIso B S hS U)
     (representedQuasicoherentSchemeUnitIso_eq_representedReindexPullbackIso B S hS U)
     (Stacks.SheafOfModules.pullbackUnitIsoTransport
-      (_root_.AlgebraicGeometry.SmallEtale.toZariskiRingedToposModulesHom (associatedBigEtaleSite B)
+      (SmallEtale.toZariskiRingedToposModulesHom (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-      (_root_.AlgebraicGeometry.SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
+      (SmallEtale.pullbackModulesToZariskiIso (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property))
     (representedQuasicoherentSchemeUnitIso B S hS V)
     (representedQuasicoherentSchemeUnitIso_eq_representedReindexPullbackIso B S hS V)
-    (Stacks.PullbackAlgebra.pullbackUnitIso (_root_.AlgebraicGeometry.SmallEtale.schemeHom
+    (Stacks.PullbackAlgebra.pullbackUnitIso (SmallEtale.schemeHom
       (associatedBigEtaleSite B) g.left).toLRSHom.toShHom).hom
     (Stacks.SheafOfModules.pullbackUnitIsoTransport
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        g.left).zariskiRingedToposModulesHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        g.left).zariskiPullbackModulesIso).hom
-    ((_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        g.left).pullbackUnitIsoTransport_zariskiPullbackModulesIso_hom)
+      (AlgebraicGeometry.Scheme.Hom.zariskiRingedToposModulesHom (SmallEtale.schemeHom (associatedBigEtaleSite B)
+        g.left))
+      (AlgebraicGeometry.Scheme.Hom.zariskiPullbackModulesIso (SmallEtale.schemeHom (associatedBigEtaleSite B)
+        g.left))).hom
+    ((AlgebraicGeometry.Scheme.Hom.pullbackUnitIsoTransport_zariskiPullbackModulesIso_hom (SmallEtale.schemeHom (associatedBigEtaleSite B)
+        g.left)))
     (modulePullbackRepresentedQuasicoherentIso B S hS g (quasicoherentUnitObj B S hS U)).hom
     ((representedQuasicoherentSchemeEquivalence B S hS V).functor.map
       (quasicoherentPullbackUnitIso B S hS g).hom).hom
@@ -158,8 +160,8 @@ theorem representedC3UnitCompat_reduction_square {V U : BigFppfOver B S hS} (g :
     _ _
     (representedQuasicoherentSchemeUnitIso_eq_representedReindexPullbackIso B S hS V)
     _ _
-    ((_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
-        g.left).pullbackUnitIsoTransport_zariskiPullbackModulesIso_hom)
+    ((AlgebraicGeometry.Scheme.Hom.pullbackUnitIsoTransport_zariskiPullbackModulesIso_hom (SmallEtale.schemeHom (associatedBigEtaleSite B)
+        g.left)))
     _ _
     (representedQuasicoherentSchemeEquivalence_map_quasicoherentPullbackUnitIso_hom B S hS g)
 
@@ -184,10 +186,10 @@ theorem representedC3UnitCompat_reduction_readingHeq {V U : BigFppfOver B S hS} 
 square of the scheme morphism underlying `g` supplied. -/
 theorem representedC3UnitCompat_reduction_zariskiSquare {V U : BigFppfOver B S hS} (g : V ⟶ U) :
     type_of% (representedC3UnitCompat_reduction_readingHeq B S hS g _ _ _ _ _ _ _ _ _ _ _ _ _ _
-      _ _ _ _ _ _ _ (_root_.AlgebraicGeometry.SmallEtale.zariskiSquare_pullbackUnitIsoTransport
+      _ _ _ _ _ _ _ (SmallEtale.zariskiSquare_pullbackUnitIsoTransport
         (associatedBigEtaleSite B) g.left)) :=
   representedC3UnitCompat_reduction_readingHeq B S hS g _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
-    (_root_.AlgebraicGeometry.SmallEtale.zariskiSquare_pullbackUnitIsoTransport
+    (SmallEtale.zariskiSquare_pullbackUnitIsoTransport
       (associatedBigEtaleSite B) g.left)
 
 /-- The statement of `representedC3UnitCompat_reduction_zariskiSquare` with the category of the
@@ -233,3 +235,4 @@ theorem representedC3UnitCompat {V U : BigFppfOver B S hS} (g : V ⟶ U) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

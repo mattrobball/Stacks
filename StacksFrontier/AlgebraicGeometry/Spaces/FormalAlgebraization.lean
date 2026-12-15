@@ -76,25 +76,27 @@ is interchangeable with that term by `rfl` and a client may write either.
 * [Stacks Project, Tag 0A4Z](https://stacks.math.columbia.edu/tag/0A4Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
 
 /-! ### The thickenings as objects of the big fppf category over the base -/
 
 /-- The affine base, viewed as the terminal object of the big fppf category over itself. -/
-abbrev baseObject : BigFppfOver B (Spec (.of A)) hS := Over.mk (𝟙 (B.obj hS))
+abbrev baseObject : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS := Over.mk (𝟙 (B.obj hS))
 
 /-- The `n`-th positive-order adic thickening of the base, viewed as an object of the big
 fppf category over the base. -/
-def adicThickeningObject (n : ℕ) : BigFppfOver B (Spec (.of A)) hS :=
+def adicThickeningObject (n : ℕ) : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS :=
   Over.mk (ObjectProperty.homMk (adicThickeningι A I n) : B.obj (hSn n) ⟶ B.obj hS)
 
 /-- The structure morphism of an adic thickening to the base, in the big fppf category over
@@ -121,7 +123,7 @@ lemma adicThickeningSuccMap_adicThickeningMap (n : ℕ) :
 
 /-! ### Adic fibres of a presheaf over the base -/
 
-variable {F G H : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+variable {F G H : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
 
 /-- The `n`-th adic fibre of a presheaf over the base: its base change along the `n`-th
 adic thickening. -/
@@ -130,13 +132,13 @@ abbrev adicFibre (f : F ⟶ yoneda.obj (baseObject A B hS)) (n : ℕ) :=
 
 /-- Every adic fibre of an algebraic space over the base is again an algebraic space over
 the base. -/
-theorem isAlgebraicSpace_adicFibre (hF : IsAlgebraicSpace B (Spec (.of A)) hS F)
+theorem isAlgebraicSpace_adicFibre (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS F)
     (f : F ⟶ yoneda.obj (baseObject A B hS)) (n : ℕ) :
-    IsAlgebraicSpace B (Spec (.of A)) hS (adicFibre A I B hS hSn f n) :=
-  isAlgebraicSpace_pullback B (Spec (.of A)) hS f
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS (adicFibre A I B hS hSn f n) :=
+  isAlgebraicSpace_pullback B (AlgebraicGeometry.Spec (.of A)) hS f
     (yoneda.map (adicThickeningMap A I B hS hSn n)) hF
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hS (adicThickeningObject A I B hS hSn n))
-    (isAlgebraicSpace_yoneda B (Spec (.of A)) hS (baseObject A B hS))
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS (adicThickeningObject A I B hS hSn n))
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS (baseObject A B hS))
 
 /-- The canonical morphism from one adic fibre of a presheaf into the next. -/
 def adicFibreSucc (f : F ⟶ yoneda.obj (baseObject A B hS)) (n : ℕ) :
@@ -237,3 +239,4 @@ lemma adicFibreSucc_adicFibreMap {fF : F ⟶ yoneda.obj (baseObject A B hS)}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

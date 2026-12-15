@@ -57,6 +57,7 @@ splittings are produced from the graded splittings over `Aᵒᵖ ⊗_R B` by
 * [Stacks Project, Tag 09KK](https://stacks.math.columbia.edu/tag/09KK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -154,3 +155,4 @@ theorem exists_admissible_telescope (P : Bimodule A B)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

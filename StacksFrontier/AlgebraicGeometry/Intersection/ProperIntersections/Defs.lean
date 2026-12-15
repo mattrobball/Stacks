@@ -38,15 +38,17 @@ dimensions. The coefficients of a cycle may lie in any type with a zero.
 * [Stacks Project, Tag 0AZQ](https://stacks.math.columbia.edu/tag/0AZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two irreducible closed subsets of a scheme **intersect properly** when their intersection
 has at most the expected dimension, namely `dim (W ∩ V) ≤ dim W + dim V - dim X`. -/
@@ -73,16 +75,17 @@ public theorem intersectProperly_of_add_le (W V : IrreducibleCloseds X) {a b e m
   le_trans (add_le_add hint hamb) (le_trans (by exact_mod_cast h) (add_le_add hW hV))
 
 namespace AlgebraicCycle
+open scoped _root_.AlgebraicGeometry.AlgebraicCycle
 
 /-- Two algebraic cycles **intersect properly** when every pair of components occurring in them
 with a nonzero coefficient intersects properly. -/
 @[stacks 0AZQ "cycles"]
-public def IntersectProperly {R : Type*} [Zero R] (α β : AlgebraicCycle X R) : Prop :=
+public def IntersectProperly {R : Type*} [Zero R] (α β : AlgebraicGeometry.AlgebraicCycle X R) : Prop :=
   ∀ W V : IrreducibleCloseds X, α W.isIrreducible.genericPoint ≠ 0 →
     β V.isIrreducible.genericPoint ≠ 0 → AlgebraicGeometry.IntersectProperly W V
 
 /-- The componentwise criterion defining proper intersection of two cycles. -/
-public theorem intersectProperly_iff {R : Type*} [Zero R] (α β : AlgebraicCycle X R) :
+public theorem intersectProperly_iff {R : Type*} [Zero R] (α β : AlgebraicGeometry.AlgebraicCycle X R) :
     IntersectProperly α β ↔
       ∀ W V : IrreducibleCloseds X, α W.isIrreducible.genericPoint ≠ 0 →
         β V.isIrreducible.genericPoint ≠ 0 → AlgebraicGeometry.IntersectProperly W V :=
@@ -93,3 +96,4 @@ end AlgebraicCycle
 end AlgebraicGeometry
 
 end
+end Stacks

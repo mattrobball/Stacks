@@ -82,9 +82,9 @@ def chartOpen : D.parameterSpace.affineOpens :=
     (isAffineOpen_top 𝔸(D.basisIndex; U.toScheme)).image_of_isOpenImmersion _⟩
 
 /-- The chart of the parameter space over an open of `X` is the preimage of that open. -/
-theorem chartOpen_coe : (D.chartOpen U).val = AffineSpace.chart D.basisIndex U :=
+theorem chartOpen_coe : (D.chartOpen U).val = AlgebraicGeometry.AffineSpace.chart D.basisIndex U :=
   (Scheme.Hom.image_top_eq_opensRange _).trans
-    (TopologicalSpace.Opens.ext (AffineSpace.range_map_ι U))
+    (TopologicalSpace.Opens.ext (AlgebraicGeometry.AffineSpace.range_map_ι U))
 
 /-- The functions on the chart of the parameter space over an affine open `U` of `X` are the
 functions on `𝔸^r_U`. -/
@@ -104,7 +104,7 @@ are the polynomial ring `A[xᵢ]`. -/
 def chartMvPolynomialEquiv :
     Γ(D.parameterSpace, (D.chartOpen U).val) ≃+* MvPolynomial D.basisIndex Γ(U.toScheme, ⊤) :=
   (D.chartΓEquiv U).symm.trans
-    (AffineSpace.ΓIso D.basisIndex U.toScheme).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex U.toScheme).commRingCatIsoToRingEquiv
 
 /-- The tuple of functions representing the sections `ψ(v₁), …, ψ(v_r)` on a trivializing chart,
 indexed by the parameters of the family. -/
@@ -128,8 +128,8 @@ theorem chartMvPolynomialEquiv_chartΓEquiv_chartSection
     D.chartMvPolynomialEquiv U (D.chartΓEquiv U (D.chartSection eU)) =
       ∑ j, MvPolynomial.C (D.chartEquationIndex U eU j) * MvPolynomial.X j := by
   have hγ : D.chartMvPolynomialEquiv U (D.chartΓEquiv U (D.chartSection eU)) =
-      (AffineSpace.ΓIso D.basisIndex U.toScheme).hom (D.chartSection eU) := by
-    change (AffineSpace.ΓIso D.basisIndex U.toScheme).commRingCatIsoToRingEquiv
+      (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex U.toScheme).hom (D.chartSection eU) := by
+    change (AlgebraicGeometry.AffineSpace.ΓIso D.basisIndex U.toScheme).commRingCatIsoToRingEquiv
       ((D.chartΓEquiv U).symm (D.chartΓEquiv U (D.chartSection eU))) = _
     rw [RingEquiv.symm_apply_apply]
     rfl
@@ -257,7 +257,7 @@ theorem isIrreducible_supportSet_inter_chart
     (hcodim : ∀ p ∈ (Ideal.span (Set.range (D.chartEquation eU))).minimalPrimes,
       2 ≤ p.height) :
     IsIrreducible (D.universalDivisor.supportSet ∩
-      (AffineSpace.chart D.basisIndex U : Set D.parameterSpace)) := by
+      (AlgebraicGeometry.AffineSpace.chart D.basisIndex U : Set D.parameterSpace)) := by
   rw [← D.chartOpen_coe U, Scheme.IdealSheafData.supportSet_inter,
     ← (D.chartOpen U).property.fromSpec_image_zeroLocus]
   exact (D.isIrreducible_zeroLocus_ideal_universalDivisor_chartOpen U hnil eU hf hcodim).image _
@@ -285,17 +285,17 @@ theorem isIrreducible_supportSet_universalDivisor {ι : Sort*} (W : ι → D.X.O
     (hne : D.universalDivisor.supportSet.Nonempty)
     (hmeet : ∀ i j,
       (D.universalDivisor.supportSet ∩
-        (AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace)).Nonempty →
+        (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace)).Nonempty →
       (D.universalDivisor.supportSet ∩
-        (AffineSpace.chart D.basisIndex (W j) : Set D.parameterSpace)).Nonempty →
+        (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W j) : Set D.parameterSpace)).Nonempty →
       (D.universalDivisor.supportSet ∩
-        (AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace) ∩
-        (AffineSpace.chart D.basisIndex (W j) : Set D.parameterSpace)).Nonempty) :
+        (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace) ∩
+        (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W j) : Set D.parameterSpace)).Nonempty) :
     IsIrreducible D.universalDivisor.supportSet := by
   refine isIrreducible_of_isOpen_cover hne
-    (fun i => (AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace))
-    (fun i => (AffineSpace.chart D.basisIndex (W i)).isOpen) ?_ (fun i _ => ?_) hmeet
-  · rw [AffineSpace.iUnion_coe_chart D.basisIndex W hW]
+    (fun i => (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace))
+    (fun i => (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W i)).isOpen) ?_ (fun i _ => ?_) hmeet
+  · rw [AlgebraicGeometry.AffineSpace.iUnion_coe_chart D.basisIndex W hW]
     exact Set.subset_univ _
   · obtain ⟨j, hj⟩ := hf i
     exact D.isIrreducible_supportSet_inter_chart (W i) (hnil i) (eW i) hj (hcodim i)
@@ -321,15 +321,15 @@ theorem isIrreducible_supportSet_universalDivisor_of_directed {ι : Sort*} [None
       2 ≤ p.height) :
     IsIrreducible D.universalDivisor.supportSet := by
   have hpiece : ∀ i, IsIrreducible (D.universalDivisor.supportSet ∩
-      (AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace)) := fun i => by
+      (AlgebraicGeometry.AffineSpace.chart D.basisIndex (W i) : Set D.parameterSpace)) := fun i => by
     obtain ⟨j, hj⟩ := hf i
     exact D.isIrreducible_supportSet_inter_chart (W i) (hnil i) (eW i) hj (hcodim i)
   refine D.isIrreducible_supportSet_universalDivisor W hW hnil eW hf hcodim
     ((hpiece (Classical.arbitrary ι)).1.mono Set.inter_subset_left) fun i j _ _ => ?_
   obtain ⟨k, hk⟩ := hdir i j
   obtain ⟨x, hxS, hxk⟩ := (hpiece k).1
-  exact ⟨x, ⟨hxS, AffineSpace.chart_mono (hk.trans inf_le_left) hxk⟩,
-    AffineSpace.chart_mono (hk.trans inf_le_right) hxk⟩
+  exact ⟨x, ⟨hxS, AlgebraicGeometry.AffineSpace.chart_mono (hk.trans inf_le_left) hxk⟩,
+    AlgebraicGeometry.AffineSpace.chart_mono (hk.trans inf_le_right) hxk⟩
 
 /-- **`H_univ` is an irreducible scheme.** The closed subscheme of `𝔸^r_X` cut out by the
 universal divisor is irreducible as soon as the support of the universal divisor is; this is the
@@ -339,7 +339,7 @@ The scheme in the statement is `Stacks.Bertini.FamilyDivisors.universalDivisorSc
 theorem irreducibleSpace_universalDivisor_subscheme
     (h : IsIrreducible D.universalDivisor.supportSet) :
     IrreducibleSpace D.universalDivisor.subscheme :=
-  Scheme.IdealSheafData.irreducibleSpace_subscheme _ D.universalDivisor
+  AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme _ D.universalDivisor
     (by rwa [Scheme.IdealSheafData.range_subschemeι])
 
 end Stacks.Bertini.FamilyDivisors

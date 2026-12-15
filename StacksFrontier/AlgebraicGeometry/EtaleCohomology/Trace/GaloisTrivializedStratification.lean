@@ -61,13 +61,15 @@ source omits.
 * [Stacks Project, Tag 093U](https://stacks.math.columbia.edu/tag/093U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.EtaleCohomology.moduleCat_hasLimitsOfSize
 
@@ -89,7 +91,7 @@ public theorem exists_etaleGaloisCovering_iso_descentSheaf_sheafEquiv (B : BigEt
     ∃ (H : Type) (_ : Group H) (_ : Fintype H) (C : EtaleGaloisCovering T.obj H)
       (N : Type (max (u + 1) r)) (_ : AddCommGroup N) (_ : Module Λ N)
       (ρ : H →* Module.End Λ N),
-      Module.Finite Λ N ∧ IsFinite C.cover.hom ∧ ConnectedSpace C.cover.left ∧
+      Module.Finite Λ N ∧ AlgebraicGeometry.IsFinite C.cover.hom ∧ ConnectedSpace C.cover.left ∧
         Nonempty ((SmallEtale.sheafEquiv B T.obj T.property
           (ModuleCat.{max (u + 1) r} Λ)).functor.obj G ≅ C.descentSheaf Λ N ρ) := by
   let E := SmallEtale.sheafEquiv B T.obj T.property (ModuleCat.{max (u + 1) r} Λ)
@@ -118,20 +120,20 @@ becomes locally constant with finite projective values. Read on Mathlib's small 
 along a connected finite étale Galois covering of `T` with group `H`. -/
 @[sga "4½ Rapport 5.12" "partial", sga "4½ Th_finitude 2.2" "Clause (c), special case"]
 public theorem exists_etaleGaloisCovering_iso_descentSheaf_of_smooth {k : Type u} [Field k]
-    (f : X.obj ⟶ Spec (.of k))
+    (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
-    {T : B.Scheme} (g : T ⟶ X) [IrreducibleSpace T.obj] [Smooth (B.inclusion.map g ≫ f)]
+    {T : B.Scheme} (g : T ⟶ X) [IrreducibleSpace T.obj] [AlgebraicGeometry.Smooth (B.inclusion.map g ≫ f)]
     (hP : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
       (SmallEtale.topology B T.obj T.property) (smallEtalePullObj B g F)) :
     ∃ (H : Type) (_ : Group H) (_ : Fintype H) (C : EtaleGaloisCovering T.obj H)
       (N : Type (max (u + 1) r)) (_ : AddCommGroup N) (_ : Module Λ N)
       (ρ : H →* Module.End Λ N),
-      Module.Finite Λ N ∧ Module.Projective Λ N ∧ IsFinite C.cover.hom ∧
+      Module.Finite Λ N ∧ Module.Projective Λ N ∧ AlgebraicGeometry.IsFinite C.cover.hom ∧
         ConnectedSpace C.cover.left ∧
         Nonempty ((SmallEtale.sheafEquiv B T.obj T.property
           (ModuleCat.{max (u + 1) r} Λ)).functor.obj (smallEtalePullObj B g F) ≅
             C.descentSheaf Λ N ρ) := by
-  have : IsNormal (Spec (.of k)) :=
+  have : IsNormal (AlgebraicGeometry.Spec (.of k)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed k)
   have : IsNormal T.obj := isNormal_of_smooth (B.inclusion.map g ≫ f)
   have hT : IsGeometricallyUnibranch T.obj := isGeometricallyUnibranch_of_isNormal
@@ -161,19 +163,19 @@ Projectivity of the module is
 `AlgebraicGeometry.EtaleGaloisCovering.finite_projective_of_isFiniteProjectiveLocallyConstant`: the
 descent module is one of the finite projective values of `F|_Z`. -/
 public theorem exists_galoisTrivialized_stratification_of_isConstructibleFlatModuleSheaf
-    {k : Type u} [Field k] [PerfectField k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    [QuasiCompact f]
+    {k : Type u} [Field k] [PerfectField k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f]
     {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
     (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
     ∃ s : ConstructibleStratification B X ⊤, Nonempty s.ClosedFiltration ∧
-      ∀ i, IrreducibleSpace (s.piece i).obj ∧ Smooth (B.inclusion.map (s.inclusion i) ≫ f) ∧
+      ∀ i, IrreducibleSpace (s.piece i).obj ∧ AlgebraicGeometry.Smooth (B.inclusion.map (s.inclusion i) ≫ f) ∧
         Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
           (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
           (smallEtalePullObj B (s.inclusion i) F) ∧
         ∃ (H : Type) (_ : Group H) (_ : Fintype H) (C : EtaleGaloisCovering (s.piece i).obj H)
           (N : Type (max (u + 1) r)) (_ : AddCommGroup N) (_ : Module Λ N)
           (ρ : H →* Module.End Λ N),
-          Module.Finite Λ N ∧ Module.Projective Λ N ∧ IsFinite C.cover.hom ∧
+          Module.Finite Λ N ∧ Module.Projective Λ N ∧ AlgebraicGeometry.IsFinite C.cover.hom ∧
             ConnectedSpace C.cover.left ∧
             Nonempty ((SmallEtale.sheafEquiv B (s.piece i).obj (s.piece i).property
               (ModuleCat.{max (u + 1) r} Λ)).functor.obj (smallEtalePullObj B (s.inclusion i) F) ≅
@@ -193,13 +195,13 @@ are the strata of `Φ.toStageStratification`, definitionally, and `Φ.toStageFil
 closed filtration of that stratification. So the excision sequence of the open stage in the `i`-th
 member of the filtration and its closed complement lands on the strata themselves. -/
 public theorem exists_galoisTrivialized_stageStratification_of_isConstructibleFlatModuleSheaf
-    {k : Type u} [Field k] [PerfectField k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
-    [QuasiCompact f]
+    {k : Type u} [Field k] [PerfectField k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.QuasiCompact f]
     {F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ)}
     (hF : IsConstructibleFlatModuleSheaf B X Λ F) :
     ∃ (s : ConstructibleStratification B X ⊤) (Φ : s.ClosedFiltration), ∀ i : Fin s.n,
       IrreducibleSpace (Φ.stageOpenObj i).obj ∧
-      Smooth (B.inclusion.map (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) ≫ f) ∧
+      AlgebraicGeometry.Smooth (B.inclusion.map (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) ≫ f) ∧
       Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
         (SmallEtale.topology B (Φ.stageOpenObj i).obj (Φ.stageOpenObj i).property)
         (smallEtalePullObj B (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) F) ∧
@@ -207,7 +209,7 @@ public theorem exists_galoisTrivialized_stageStratification_of_isConstructibleFl
         (C : EtaleGaloisCovering (Φ.stageOpenObj i).obj H)
         (N : Type (max (u + 1) r)) (_ : AddCommGroup N) (_ : Module Λ N)
         (ρ : H →* Module.End Λ N),
-        Module.Finite Λ N ∧ Module.Projective Λ N ∧ IsFinite C.cover.hom ∧
+        Module.Finite Λ N ∧ Module.Projective Λ N ∧ AlgebraicGeometry.IsFinite C.cover.hom ∧
           ConnectedSpace C.cover.left ∧
           Nonempty ((SmallEtale.sheafEquiv B (Φ.stageOpenObj i).obj (Φ.stageOpenObj i).property
             (ModuleCat.{max (u + 1) r} Λ)).functor.obj
@@ -222,9 +224,9 @@ public theorem exists_galoisTrivialized_stageStratification_of_isConstructibleFl
   have := hsm i
   have : IrreducibleSpace (B.inclusion.obj (s.piece i)) := hirr i
   have : IrreducibleSpace (Φ.stageOpenObj i).obj :=
-    (Scheme.homeoOfIso (B.inclusion.mapIso e)).surjective.irreducibleSpace
-      (Scheme.homeoOfIso (B.inclusion.mapIso e)).continuous
-  have : Smooth (B.inclusion.map (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) ≫ f) := by
+    (AlgebraicGeometry.Scheme.homeoOfIso (B.inclusion.mapIso e)).surjective.irreducibleSpace
+      (AlgebraicGeometry.Scheme.homeoOfIso (B.inclusion.mapIso e)).continuous
+  have : AlgebraicGeometry.Smooth (B.inclusion.map (Φ.stageOpenInclusion i ≫ Φ.stageInclusion i) ≫ f) := by
     rw [hι, Functor.map_comp, Category.assoc]
     infer_instance
   have hP' : Stacks.ConstantSheaf.IsFiniteProjectiveLocallyConstant Λ
@@ -240,3 +242,4 @@ public theorem exists_galoisTrivialized_stageStratification_of_isConstructibleFl
 end AlgebraicGeometry
 
 end
+end Stacks

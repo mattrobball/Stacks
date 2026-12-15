@@ -29,20 +29,22 @@ with the projection to `𝒢` and fixes the factored multiplications.
   factored multiplications.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.CategoryTheory.Abelian
 
 attribute [local instance] Abelian.hasFiniteBiproducts
 
 universe w' u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If `p₁` is epi, `Φ` commutes with the multiplications `mᵢ = pᵢ ≫ fᵢ` and `Φ ≫ p₂ = p₁`, then
 `f₁ ≫ Φ = f₂`. -/
@@ -76,7 +78,7 @@ variable {X₀ X₁ X₂ : AlgebraicSpaces B S hS}
   {F₁ : Modules.{u, u} B S hS X₁.obj X₁.property} {F₂ : Modules.{u, u} B S hS X₂.obj X₂.property}
   {G : Modules.{u, u} B S hS X₀.obj X₀.property}
   (ψ₁ : (modulePullback B S hS i₁).obj F₁ ≅ G) (ψ₂ : (modulePullback B S hS i₂).obj F₂ ≅ G)
-  (hF₁ : F₁.IsQuasicoherentOnSite) (hF₂ : F₂.IsQuasicoherentOnSite)
+  (hF₁ : (SheafOfModules.IsQuasicoherentOnSite F₁)) (hF₂ : (SheafOfModules.IsQuasicoherentOnSite F₂))
 
 /-- **The transfer is compatible with the projections to `𝒢`.** -/
 theorem transferMap_comp_retractionProjection (h : X₂ ⟶ X₁) (hr : h ≫ r₁ = r₂)
@@ -92,7 +94,7 @@ theorem transferMap_comp_retractionProjection (h : X₂ ⟶ X₁) (hr : h ≫ r�
 
 variable [HasExt.{w'} (Modules.{u, u} B S hS X₀.obj X₀.property)]
   (hflat₁ : ∀ U : SmallEtale B S hS X₀.obj,
-    IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
     ∀ n : Fin (Module.finrank k M₁) → F₁.val.obj (op (retractionChartDiagram B S hS r₁ hrep₁ i₁
       hi₁ U).V),
       ∑ j, (ι₁ (Deformation.ModuleDeformation.stdBasis M₁ j)).val
@@ -103,7 +105,7 @@ variable [HasExt.{w'} (Modules.{u, u} B S hS X₀.obj X₀.property)]
                 (retractionChartDiagram B S hS r₁ hrep₁ i₁ hi₁ U).V)
               (F₁.val.obj (op (retractionChartDiagram B S hS r₁ hrep₁ i₁ hi₁ U).V))))
   (hflat₂ : ∀ U : SmallEtale B S hS X₀.obj,
-    IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X₀.obj ⋙ BigFppfOver.toScheme B S hS).obj U) →
     ∀ n : Fin (Module.finrank k M₂) → F₂.val.obj (op (retractionChartDiagram B S hS r₂ hrep₂ i₂
       hi₂ U).V),
       ∑ j, (ι₂ (Deformation.ModuleDeformation.stdBasis M₂ j)).val
@@ -127,11 +129,11 @@ theorem extensionClass_retractionCopowerExtension_transfer (f : M₁ ⟶ M₂) (
           (ι₂ (f.hom.hom v)).val (op ((smallBaseChange B S hS r₂ hrep₂).obj U))) :
     letI := retractionLinear B S hS (X₀ := X₀) ψ₀
     (retractionCopowerExtension B S hS F₁ G ψ₁ hF₁ hs₁ hflat₁).extensionClass.comp
-        (Ext.mk₀ ((copowerFunctor G).map f)) (add_zero 1) =
+        (Ext.mk₀ ((Deformation.ModuleDeformation.copowerFunctor G).map f)) (add_zero 1) =
       (retractionCopowerExtension B S hS F₂ G ψ₂ hF₂ hs₂ hflat₂).extensionClass := by
   let := retractionLinear B S hS (X₀ := X₀) ψ₀
   have := epi_retractionProjection B S hS F₁ G ψ₁ hF₁ hs₁
-  refine CopowerExtension.extensionClass_comp_mk₀_map _ _ f
+  refine Deformation.ModuleDeformation.CopowerExtension.extensionClass_comp_mk₀_map _ _ f
     (transferMap B S hS r₁ hrep₁ r₂ hrep₂ h hr θ)
     (transferMap_comp_retractionProjection B S hS ψ₁ ψ₂ h hr hih θ hψ) (fun v => ?_)
   rw [retractionCopowerExtension_μ, retractionCopowerExtension_μ]
@@ -158,7 +160,7 @@ variable {X₀ X' : AlgebraicSpaces B S hS} {r : X' ⟶ X₀}
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X'.obj X'.property).O)}
   (hs : IsSplitThickeningBy B S hS r hrep i hi M ψ₀ ψ' ι)
   {F : Modules.{u, u} B S hS X'.obj X'.property} {G : Modules.{u, u} B S hS X₀.obj X₀.property}
-  (ψ : (modulePullback B S hS i).obj F ≅ G) (hF : F.IsQuasicoherentOnSite)
+  (ψ : (modulePullback B S hS i).obj F ≅ G) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **The direct image of an endomorphism inducing the identity of `𝒢` is compatible with the
 projection.** -/
@@ -188,3 +190,4 @@ end Automorphism
 end AlgebraicGeometry.Space
 
 end
+end Stacks

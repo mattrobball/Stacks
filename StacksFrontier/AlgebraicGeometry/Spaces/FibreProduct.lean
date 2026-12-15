@@ -30,9 +30,10 @@ over `S`, taken over an fppf sheaf with representable diagonal, is again an alge
 * [Stacks Project, Tag 025Y](https://stacks.math.columbia.edu/tag/025Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Limits
 
@@ -89,6 +90,7 @@ lemma mono_prodLift {W X Y Z : C} {f : X ⟶ W} {g : Y ⟶ W} {p : Z ⟶ X} {q :
 end CategoryTheory.Limits
 
 namespace CategoryTheory.MorphismProperty
+open scoped _root_.CategoryTheory.MorphismProperty
 
 universe v u
 
@@ -103,24 +105,25 @@ lemma prod_map_mem (P : MorphismProperty C) [P.IsStableUnderBaseChange]
   have h : prod.map u v = prod.map u (𝟙 X') ≫ prod.map (𝟙 Y) v := by ext <;> simp
   rw [h]
   exact P.comp_mem _ _
-    (IsStableUnderBaseChange.of_isPullback (isPullback_prod_map_id_right u X') hu)
-    (IsStableUnderBaseChange.of_isPullback (isPullback_prod_map_id_left v Y) hv)
+    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (Limits.isPullback_prod_map_id_right u X') hu)
+    (MorphismProperty.IsStableUnderBaseChange.of_isPullback (Limits.isPullback_prod_map_id_left v Y) hv)
 
 /-- A morphism property stable under base change and under composition contains the diagonal of
 a binary product as soon as it contains the diagonals of the two factors. -/
 lemma diag_mem_of_prod (P : MorphismProperty C) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] {X Y : C} (hX : P (diag X)) (hY : P (diag Y)) :
     P (diag (X ⨯ Y)) := by
-  rw [diag_prod_eq X Y]
-  exact RespectsIso.postcomp P _ _ (prod_map_mem P hX hY)
+  rw [Limits.diag_prod_eq X Y]
+  exact MorphismProperty.RespectsIso.postcomp P _ _ (prod_map_mem P hX hY)
 
 end CategoryTheory.MorphismProperty
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F G H Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Let `F` and `G` be algebraic spaces over `S`, let `H` be an fppf sheaf on the big fppf site of
@@ -141,11 +144,11 @@ theorem isAlgebraicSpace_of_isPullback
     | none => exact hHsheaf
     | some WalkingPair.left => exact hF.isSheaf
     | some WalkingPair.right => exact hG.isSheaf
-  have _ : Mono (prod.lift p q) := mono_prodLift hZ
+  have _ : Mono (prod.lift p q) := CategoryTheory.Limits.mono_prodLift hZ
   have hdiag : yoneda.relativelyRepresentable (diag Z) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (isPullback_diag_of_mono (prod.lift p q))
-      (MorphismProperty.diag_mem_of_prod _ hF.diagonal_representable hG.diagonal_representable)
+      (CategoryTheory.Limits.isPullback_diag_of_mono (prod.lift p q))
+      (CategoryTheory.MorphismProperty.diag_mem_of_prod _ hF.diagonal_representable hG.diagonal_representable)
   obtain ⟨U, a, ha₁, ha₂⟩ := hF.exists_atlas
   obtain ⟨V, b, hb₁, hb₂⟩ := hG.exists_atlas
   obtain ⟨W, w, wfst, hW⟩ := Functor.relativelyRepresentable.of_diag hHdiag (a ≫ f) (b ≫ g)
@@ -164,7 +167,7 @@ theorem isAlgebraicSpace_of_isPullback
 representable diagonal is an algebraic space. -/
 @[stacks 04T9 "the chosen presheaf fibre product"]
 theorem isAlgebraicSpace_pullback_of_representable_diagonal
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H)
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (hH : Presheaf.IsSheaf (BigFppfOver.topology B S hS) H)
@@ -175,3 +178,4 @@ theorem isAlgebraicSpace_pullback_of_representable_diagonal
 end AlgebraicGeometry
 
 end
+end Stacks

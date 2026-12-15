@@ -66,15 +66,17 @@ The two functors are equal whenever the hypotheses of the first are supplied.
 * [Stacks Project, Tag 0GDR](https://stacks.math.columbia.edu/tag/0GDR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
@@ -145,7 +147,7 @@ theorem hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyNoetherian
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hXsp : IsAlgebraicSpace B S hS X)
     (hX : Space.IsLocallyNoetherian B S hS X) :
     Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V) :=
   (Space.exists_atlas_iff_forall_etale B S hS X _ hXsp).mpr fun W q hq ↦
     hX W q ((Space.isEtale_iff_presheaf_of_yoneda B S hS q).2 hq)
 
@@ -206,7 +208,7 @@ formal algebraic space.** For a morphism `e : X₁ ⟶ X` of algebraic spaces, `
 is a formal algebraic space: `X_{/T}` and `X_{1,/T}` are formal algebraic spaces by Stacks 0AIZ,
 and a fibre product of formal algebraic spaces over a formal algebraic space is one. -/
 theorem isFormalAlgebraicSpace_pullback_completionSheafMap :
-    IsFormalAlgebraicSpace B S hS (pullback W.obj.hom (Space.completionSheafMap B S hS e T)) :=
+    IsFormalAlgebraicSpace B S hS (Limits.pullback W.obj.hom (Space.completionSheafMap B S hS e T)) :=
   isFormalAlgebraicSpace_pullback_of_isFormalAlgebraicSpace B S hS _ _
     (isFormalAlgebraicSpace_completionSheaf_of_isClosed hXsp T hT) W.property.1
     (isFormalAlgebraicSpace_completionSheaf_of_isClosed hX₁ _
@@ -218,7 +220,7 @@ is locally Noetherian.** For an étale morphism `e : X₁ ⟶ X` of algebraic sp
 `W ×_{X/T} X_{1,/T} ⟶ W` is representable étale, so every affine chart of the fibre product is an
 affine chart of the locally Noetherian `W`, hence Noetherian. -/
 theorem isLocallyNoetherian_pullback_completionSheafMap :
-    IsLocallyNoetherian B S hS (pullback W.obj.hom (Space.completionSheafMap B S hS e T)) := by
+    IsLocallyNoetherian B S hS (Limits.pullback W.obj.hom (Space.completionSheafMap B S hS e T)) := by
   have hP := isFormalAlgebraicSpace_pullback_completionSheafMap hXsp hT W hX₁ e
   have hfst : IsRepresentableEtale B S hS
       (pullback.fst W.obj.hom (Space.completionSheafMap B S hS e T)) :=
@@ -275,7 +277,7 @@ theorem mem_essImage_completionModificationFunctor_of_cover
     {ι : Type v} {X : ι → (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {e : ∀ i, X i ⟶ Y₀}
     (hcov : Space.IsFppfCovering B S hS X e)
     (hXnoeth : ∀ i, Space.HasEtaleLocalProperty B S hS (X i)
-      (fun V : Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsLocallyNoetherian V))
     (he : ∀ i, Space.IsLocallyOfFiniteType B S hS (e i))
     (hloc : ∀ i, ∃ M : Space.FiniteTypeModification B S hS
         (Space.openSubspaceOfPoints B S hS (X i) (Space.pointsMap B S hS (X i) (e i) ⁻¹' T)ᶜ),
@@ -308,7 +310,7 @@ theorem mem_essImage_completionModificationFunctor_of_affine_charts
     (T : Set (Space.points B S hS X)) (hT : IsClosed T) (hXsp : IsAlgebraicSpace B S hS X)
     (hX : Space.IsLocallyNoetherian B S hS X) (W : RigEtaleOverCompletion B S hS X T)
     (hloc : ∀ (R : Type u) [CommRing R], IsNoetherianRing R →
-      ∀ (hR : B.Contains (Spec (.of R))) (s : Spec (.of R) ⟶ S)
+      ∀ (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
         (e : yoneda.obj (affineOver B S hS hR s) ⟶ X), Space.IsEtale B S hS e →
       ∃ M : Space.FiniteTypeModification B S hS
           (Space.openSubspaceOfPoints B S hS (yoneda.obj (affineOver B S hS hR s))
@@ -322,22 +324,22 @@ theorem mem_essImage_completionModificationFunctor_of_affine_charts
   let Y := (BigFppfOver.toScheme B S hS).obj U₀
   let K := Y.affineOpens
   let A : K → Type u := fun V ↦ Γ(Y, V.val)
-  have hopen : ∀ V : K, IsOpenImmersion (V.property.fromSpec : Spec (.of (A V)) ⟶ Y) := fun V ↦
-    IsAffineOpen.isOpenImmersion_fromSpec V.property
-  have hA : ∀ V : K, B.Contains (Spec (.of (A V))) := fun V ↦
-    Scheme.size_lt_of_isOpenImmersion (V.property.fromSpec : Spec (.of (A V)) ⟶ Y) U₀.left.property
-  let str : ∀ V : K, Spec (.of (A V)) ⟶ S := fun V ↦ V.property.fromSpec ≫ B.inclusion.map U₀.hom
+  have hopen : ∀ V : K, AlgebraicGeometry.IsOpenImmersion (V.property.fromSpec : AlgebraicGeometry.Spec (.of (A V)) ⟶ Y) := fun V ↦
+    AlgebraicGeometry.IsAffineOpen.isOpenImmersion_fromSpec V.property
+  have hA : ∀ V : K, B.Contains (AlgebraicGeometry.Spec (.of (A V))) := fun V ↦
+    Scheme.size_lt_of_isOpenImmersion (V.property.fromSpec : AlgebraicGeometry.Spec (.of (A V)) ⟶ Y) U₀.left.property
+  let str : ∀ V : K, AlgebraicGeometry.Spec (.of (A V)) ⟶ S := fun V ↦ V.property.fromSpec ≫ B.inclusion.map U₀.hom
   let ι : ∀ V : K, affineOver B S hS (hA V) (str V) ⟶ U₀ := fun V ↦
     Over.homMk (ObjectProperty.homMk V.property.fromSpec) rfl
   have hιet : ∀ V, Space.IsEtale B S hS (yoneda.map (ι V)) := fun V ↦
     (Space.isEtale_iff_presheaf_of_yoneda B S hS _).2
       ((Space.presheaf_yoneda_map_etale_iff B S hS (ι V)).2 (by
         have := hopen V
-        exact (inferInstance : Etale (V.property.fromSpec : Spec (.of (A V)) ⟶ Y))))
+        exact (inferInstance : AlgebraicGeometry.Etale (V.property.fromSpec : AlgebraicGeometry.Spec (.of (A V)) ⟶ Y))))
   have hcovx : ∀ x : (BigFppfOver.toScheme B S hS).obj U₀,
       ∃ V : K, x ∈ Set.range ((BigFppfOver.toScheme B S hS).map (ι V)) := by
     intro x
-    obtain ⟨V, hV, hxV, -⟩ := exists_isAffineOpen_mem_and_subset (X := Y) (x := x) (U := ⊤)
+    obtain ⟨V, hV, hxV, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := Y) (x := x) (U := ⊤)
       trivial
     exact ⟨⟨V, hV⟩, hV.range_fromSpec.ge hxV⟩
   have hcov₁ : Space.IsFppfCovering B S hS (fun _ : PUnit.{u + 1} => yoneda.obj U₀)
@@ -358,10 +360,11 @@ theorem mem_essImage_completionModificationFunctor_of_affine_charts
   · exact hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType
       (isAlgebraicSpace_yoneda B S hS _) hXsp _ (hlft q)
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyNoetherian hXsp hX)
-  · have : _root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of (A q.2))) :=
+  · have : _root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (A q.2))) :=
       hX (affineOver B S hS (hA q.2) (str q.2)) _ (het q)
-    exact hloc (A q.2) (isNoetherian_Spec.mp ⟨⟩) (hA q.2) (str q.2) _ (het q)
+    exact hloc (A q.2) (AlgebraicGeometry.isNoetherian_Spec.mp ⟨⟩) (hA q.2) (str q.2) _ (het q)
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

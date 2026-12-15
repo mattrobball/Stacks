@@ -62,7 +62,7 @@ attribute [local instance] evaluation_additive
 private lemma isEssentiallyConstantPro_of_eventually_isIso
     {A : Type*} [Category A] {D : ℕᵒᵖ ⥤ A} (c : Cone D) (N : ℕ)
     (h : ∀ n : ℕ, N ≤ n → IsIso (c.π.app (op n))) :
-    EssentiallyConstantPro.IsEssentiallyConstantPro D := by
+    CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro D := by
   have := h N le_rfl
   refine ⟨c, op N, inv (c.π.app (op N)), ⟨by simp, fun j ↦ ?_⟩⟩
   have := h (max N j.unop) (le_max_left _ _)
@@ -129,7 +129,7 @@ private lemma isEssentiallyConstantPro_shortComplexHomology_of_derived_cone
     (hc : (up ℤ).next b = c) (N : ℕ)
     (h : ∀ n : ℕ, N ≤ n → IsIso ((DerivedCategory.homologyFunctor Ab.{u} b).map
       (f ≫ DerivedCategory.Q.map (limit.π D (op n))))) :
-    EssentiallyConstantPro.IsEssentiallyConstantPro
+    CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro
       (D ⋙ HomologicalComplex.shortComplexFunctor' Ab.{u} (up ℤ) a b c ⋙
         ShortComplex.homologyFunctor Ab.{u}) := by
   let H := DerivedCategory.homologyFunctor Ab.{u} b
@@ -272,7 +272,7 @@ private lemma isIso_of_eventually_isIso_homologyLimit
     (D : ℕᵒᵖ ⥤ CochainComplex Ab.{u} ℤ) (a b c d : ℤ)
     (hA : (D ⋙ HomologicalComplex.eval Ab.{u} (up ℤ) a ⋙ forget Ab.{u}).IsMittagLeffler)
     (hB : (D ⋙ HomologicalComplex.eval Ab.{u} (up ℤ) b ⋙ forget Ab.{u}).IsMittagLeffler)
-    (hH : EssentiallyConstantPro.IsEssentiallyConstantPro
+    (hH : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro
       (homologyInvSystem (towerDifferential D a b) (towerDifferential D b c)
         (towerDifferential_comp D a b c)))
     {Y : Ab.{u}}
@@ -322,7 +322,7 @@ private lemma isIso_of_eventually_isIso_homology_tower_aux
   have hprevq : (up ℤ).prev q = q - 1 := by simp [CochainComplex.prev]
   have hnextq : (up ℤ).next q = q + 1 := by simp [CochainComplex.next]
   obtain ⟨N₁, hN₁⟩ := hev (q - 1)
-  have hprev : EssentiallyConstantPro.IsEssentiallyConstantPro
+  have hprev : CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro
       (homologyInvSystem (towerDifferential D (q - 2) (q - 1)) (towerDifferential D (q - 1) q)
         (towerDifferential_comp D (q - 2) (q - 1) q)) :=
     isEssentiallyConstantPro_shortComplexHomology_of_derived_cone D W w (q - 2) (q - 1) q

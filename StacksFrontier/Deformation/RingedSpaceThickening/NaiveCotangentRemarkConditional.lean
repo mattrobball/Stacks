@@ -44,9 +44,10 @@ the one formalized here.
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -149,3 +150,4 @@ theorem DeformationSolution.nonempty_iff_obstructionExtClass_eq_zero
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

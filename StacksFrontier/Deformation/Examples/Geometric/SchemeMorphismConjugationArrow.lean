@@ -124,9 +124,10 @@ arrow is packaged as the `k`-linear map
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u
 
@@ -238,3 +239,4 @@ end Arrow
 end Deformation.Examples
 
 end
+end Stacks

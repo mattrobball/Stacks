@@ -40,7 +40,8 @@ images `gInv` and `gStar`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry _root_.Cardinal
 
 universe u
 
@@ -370,7 +371,7 @@ public instance bigAffineFppfInclusion_isDenseSubsite
     have : HasPullbacks (AlgebraicGeometry.BigFppfOver B S hS) := inferInstance
     have : HasLimitsOfShape WalkingCospan
       (AlgebraicGeometry.BigFppfOver B S hS) := inferInstance
-    have : IsConnected WalkingCospan := inferInstance
+    have : CategoryTheory.IsConnected WalkingCospan := inferInstance
     have : PreservesLimitsOfShape WalkingCospan
         (AlgebraicGeometry.BigFppfOver.toScheme B S hS) := by infer_instance
     let P := AlgebraicGeometry.IsAffineOver B S hS
@@ -424,6 +425,7 @@ public instance bigAffineFppfInclusion_isDenseSubsite
     exact J.top_mem U'
   have : u.IsCocontinuous J K := bigAffineFppfInclusion_isCocontinuous B S hS
   have : u.IsCoverDense K := bigAffineFppfInclusion_isCoverDense B S hS
-  exact Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous u J K hcover hfaithful hfull
 
 end AlgebraicGeometry
+end Stacks

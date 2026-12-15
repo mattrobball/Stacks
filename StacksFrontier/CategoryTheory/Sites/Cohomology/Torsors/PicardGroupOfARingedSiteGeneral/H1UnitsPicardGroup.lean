@@ -30,7 +30,7 @@ chosen representative of the corresponding isomorphism class of invertible modul
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.picardToTorsorClasses`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-def picardToTorsorClasses' (X : RingedSite.{u, v, w})
+def picardToTorsorClasses' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}] :
@@ -55,7 +55,7 @@ def picardToTorsorClasses' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.picardToTorsorClasses_classOf`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem picardToTorsorClasses_classOf' (X : RingedSite.{u, v, w})
+theorem picardToTorsorClasses_classOf' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
@@ -74,7 +74,7 @@ theorem picardToTorsorClasses_classOf' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.picardToTorsorClasses_surjective`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem picardToTorsorClasses_surjective' (X : RingedSite.{u, v, w})
+theorem picardToTorsorClasses_surjective' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [EssentiallySmall.{w} X.C]
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -94,7 +94,7 @@ theorem picardToTorsorClasses_surjective' (X : RingedSite.{u, v, w})
 
 This generalizes `Stacks.Cohomology.Torsors.Generators.picardGroup_exists_classOf`,
 stated for `RingedSite.{u, u, u}`, to independent universes. -/
-theorem picardGroup_exists_classOf' (X : RingedSite.{u, v, w})
+theorem picardGroup_exists_classOf' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     (p : Stacks.SheafOfModules.Picard.PicardGroup X.O.obj
@@ -290,7 +290,7 @@ theorem torsorClass_add_of_equivariant' {D : Type u} [Category.{v} D]
 
 section
 
-variable (X : RingedSite.{u, v, w})
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
 
@@ -525,7 +525,7 @@ def picardToH1Hom' :
 This generalizes `Stacks.Cohomology.Torsors.Generators.classOf_unit_eq_zero`,
 stated for `RingedSite.{u, u, u}`, to independent universes; the universe-polymorphic ringed
 site and the hypotheses on it are spelled out in the signature. -/
-theorem classOf_unit_eq_zero' (X : RingedSite.{u, v, w})
+theorem classOf_unit_eq_zero' (X : AlgebraicGeometry.RingedSite.{u, v, w})
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [HasSheafify X.J AddCommGrpCat.{w}] [HasExt.{t} (Sheaf X.J AddCommGrpCat.{w})] :
     Stacks.SheafOfModules.Picard.classOf X.O.obj (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -623,7 +623,7 @@ end
 
 section
 
-variable (X : RingedSite.{u, v, w}) [EssentiallySmall.{w} X.C]
+variable (X : AlgebraicGeometry.RingedSite.{u, v, w}) [EssentiallySmall.{w} X.C]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     [HasWeakSheafify X.J AddCommGrpCat.{w}]
     (hX : AlgebraicGeometry.RingedSite.IsLocallyRinged X)

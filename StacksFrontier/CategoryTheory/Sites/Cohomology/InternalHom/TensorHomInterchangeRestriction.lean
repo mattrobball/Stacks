@@ -66,14 +66,16 @@ cannot match across the gap.
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory Opposite
 open Stacks.SheafOfModules.Tensor Stacks.SheafOfModules.UliftTensor
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.tensorComplex
@@ -185,3 +187,4 @@ theorem tensorHomInterchange_restrict_square :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

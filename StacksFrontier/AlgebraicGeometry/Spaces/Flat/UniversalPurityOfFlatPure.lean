@@ -71,15 +71,17 @@ argument here follows the same two steps over a Zariski local base, which suffic
 * [Stacks Project, Tag 0CW3](https://stacks.math.columbia.edu/tag/0CW3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ u₁
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -99,13 +101,13 @@ private local instance (priority := high) hasPullback_presheaf_UniversalPurityOf
 `(a, b)`). Then the square formed by `a : R ⟶ U`, the induced `R ⟶ T ×_Y X`, `L`, and the induced
 `T ×_Y X ⟶ Y₁ ×_Y X` is a pullback: base changing `L` along `T ⟶ Y₁` gives the induced morphism
 `R ⟶ T ×_Y X`. -/
-theorem _root_.CategoryTheory.Limits.isPullback_pullbackLift_baseChange {C : Type u₁}
+theorem _root_.Stacks.CategoryTheory.Limits.isPullback_pullbackLift_baseChange {C : Type u₁}
     [Category.{v₁} C] [HasPullbacks C] {U X Y Y₁ T R : C} (q : Y₁ ⟶ Y) (f : X ⟶ Y) (u : U ⟶ Y₁)
     (e : U ⟶ X) (hsq : u ≫ q = e ≫ f) (k : T ⟶ Y₁) (g' : T ⟶ Y) (hk : k ≫ q = g') (a : R ⟶ U)
     (b : R ⟶ T) (hab : IsPullback a b u k) :
     IsPullback a
       (pullback.lift b (a ≫ e) (by rw [← hk, ← Category.assoc, ← hab.w, Category.assoc, hsq,
-        Category.assoc]) : R ⟶ pullback g' f)
+        Category.assoc]) : R ⟶ Limits.pullback g' f)
       (pullback.lift u e hsq)
       (pullback.lift (pullback.fst g' f ≫ k) (pullback.snd g' f)
         (by rw [Category.assoc, hk, pullback.condition])) := by
@@ -125,7 +127,7 @@ theorem _root_.CategoryTheory.Limits.isPullback_pullbackLift_baseChange {C : Typ
 
 /-- Two points of a pullback square of schemes with the same images in both legs agree, provided
 the second leg of the cospan is an isomorphism on residue fields at their common image. -/
-private theorem _root_.CategoryTheory.IsPullback.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
+private theorem _root_.Stacks.CategoryTheory.IsPullback.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
     {P X Y T : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ T}
     {g : Y ⟶ T} (h : IsPullback fst snd f g) {z z' : P} (hfst : fst z = fst z')
     (hsnd : snd z = snd z') (hiso : IsIso (g.residueFieldMap (snd z'))) : z = z' := by
@@ -143,7 +145,7 @@ private theorem _root_.CategoryTheory.IsPullback.eq_of_fst_eq_of_snd_eq_of_isIso
 /-- In a pullback square of schemes `P = X ×_T Y`, let `g : Y ⟶ T` be an isomorphism on residue
 fields at `y`, and let `ℓ : Z ⟶ P` be such that the fibre of `f : X ⟶ T` over `g y` is the image
 of the fibre of `ℓ ≫ snd` over `y`. Then every point of `P` over `y` lies in the image of `ℓ`. -/
-private theorem _root_.CategoryTheory.IsPullback.mem_range_of_preimage_eq_image
+private theorem _root_.Stacks.CategoryTheory.IsPullback.mem_range_of_preimage_eq_image
     {P X Y T Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ T}
     {g : Y ⟶ T} (h : IsPullback fst snd f g) (ℓ : Z ⟶ P) {y : Y} {t : T} (hy : g y = t)
     (hcov : f ⁻¹' {t} = (ℓ ≫ fst) '' ((ℓ ≫ snd) ⁻¹' {y}))
@@ -154,43 +156,43 @@ private theorem _root_.CategoryTheory.IsPullback.mem_range_of_preimage_eq_image
       AlgebraicGeometry.Scheme.Hom.comp_apply, hp, hy]
   rw [hcov] at hfp
   obtain ⟨z, hz, hzp⟩ := hfp
-  refine ⟨z, h.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap
+  refine ⟨z, (CategoryTheory.IsPullback.eq_of_fst_eq_of_snd_eq_of_isIso_residueFieldMap h
     ((AlgebraicGeometry.Scheme.Hom.comp_apply ℓ fst z).symm.trans hzp)
-    ((AlgebraicGeometry.Scheme.Hom.comp_apply ℓ snd z).symm.trans (hz.trans hp.symm)) ?_⟩
+    ((AlgebraicGeometry.Scheme.Hom.comp_apply ℓ snd z).symm.trans (hz.trans hp.symm))) ?_⟩
   rwa [hp]
 
 /-- Let `σ : W ⟶ T` be an elementary étale neighbourhood of `t` at `x₀`, and let `P` be a fibre
 product of `g : U ⟶ T` with `Spec 𝒪_{W, x₀} ⟶ W ⟶ T`. If `ℓ : Z ⟶ P` is such that the fibre of
 `g` over `t` is the image under `c = ℓ ≫ fst` of the fibre of `a = ℓ ≫ snd` over the closed
 point, then every point of `P` over the closed point lies in the image of `ℓ`. -/
-private theorem _root_.CategoryTheory.IsPullback.mem_range_of_isElementary
-    {P U W T Z : AlgebraicGeometry.Scheme.{u}} {g : U ⟶ T} {σ : W ⟶ T} [Etale σ] {x₀ : W}
+private theorem _root_.Stacks.CategoryTheory.IsPullback.mem_range_of_isElementary
+    {P U W T Z : AlgebraicGeometry.Scheme.{u}} {g : U ⟶ T} {σ : W ⟶ T} [AlgebraicGeometry.Etale σ] {x₀ : W}
     {t : T} (hσ : σ x₀ = t) (hres : IsIso (σ.residueFieldMap x₀))
-    {k : Spec (.of (W.presheaf.stalk x₀)) ⟶ T} (hk : k = W.fromSpecStalk x₀ ≫ σ)
-    {fst : P ⟶ U} {snd : P ⟶ Spec (.of (W.presheaf.stalk x₀))} (h : IsPullback fst snd g k)
-    (ℓ : Z ⟶ P) {c : Z ⟶ U} {a : Z ⟶ Spec (.of (W.presheaf.stalk x₀))} (hc : ℓ ≫ fst = c)
+    {k : AlgebraicGeometry.Spec (.of (W.presheaf.stalk x₀)) ⟶ T} (hk : k = W.fromSpecStalk x₀ ≫ σ)
+    {fst : P ⟶ U} {snd : P ⟶ AlgebraicGeometry.Spec (.of (W.presheaf.stalk x₀))} (h : IsPullback fst snd g k)
+    (ℓ : Z ⟶ P) {c : Z ⟶ U} {a : Z ⟶ AlgebraicGeometry.Spec (.of (W.presheaf.stalk x₀))} (hc : ℓ ≫ fst = c)
     (ha : ℓ ≫ snd = a) (hcov : g ⁻¹' {t} = c '' (a ⁻¹' {IsLocalRing.closedPoint _}))
     {p : P} (hp : snd p = IsLocalRing.closedPoint _) : p ∈ Set.range ℓ := by
   subst hk hc ha
-  let N : _root_.AlgebraicGeometry.EtaleNeighborhood T t := ⟨W, x₀, σ, hσ⟩
+  let N : AlgebraicGeometry.EtaleNeighborhood T t := ⟨W, x₀, σ, hσ⟩
   have : N.IsElementary := N.isElementary_iff.2 hres
-  exact h.mem_range_of_preimage_eq_image ℓ
-    ((Scheme.Hom.comp_apply _ _ _).trans (by rw [Scheme.fromSpecStalk_closedPoint, hσ])) hcov
-    (neighborhood_base_residueFieldMap_isIso N) hp
+  exact (CategoryTheory.IsPullback.mem_range_of_preimage_eq_image h ℓ
+    ((AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _).trans (by rw [AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint, hσ])) hcov
+    (neighborhood_base_residueFieldMap_isIso N) hp)
 
 /-- Let `P` be a fibre product of `g : U ⟶ T` with `k : V ⟶ T`. A morphism `ℓ : Z ⟶ P` is étale as
 soon as the morphism `Z ⟶ U ×_T V` it induces on the chosen pullback is. -/
-private theorem _root_.CategoryTheory.IsPullback.etale_of_etale_lift
+private theorem _root_.Stacks.CategoryTheory.IsPullback.etale_of_etale_lift
     {P U V T Z : AlgebraicGeometry.Scheme.{u}} {fst : P ⟶ U} {snd : P ⟶ V} {g : U ⟶ T}
     {k : V ⟶ T} (h : IsPullback fst snd g k) (ℓ : Z ⟶ P) {c : Z ⟶ U} {a : Z ⟶ V}
     (hc : ℓ ≫ fst = c) (ha : ℓ ≫ snd = a) {k' : V ⟶ T} (hk : k = k')
-    (hca : c ≫ g = a ≫ k') (het : Etale (pullback.lift c a hca)) : Etale ℓ := by
+    (hca : c ≫ g = a ≫ k') (het : AlgebraicGeometry.Etale (pullback.lift c a hca)) : AlgebraicGeometry.Etale ℓ := by
   subst hc ha hk
   have hfac : ℓ ≫ h.isoPullback.hom = pullback.lift (ℓ ≫ fst) (ℓ ≫ snd) hca := by
     apply pullback.hom_ext
     · rw [Category.assoc, IsPullback.isoPullback_hom_fst, pullback.lift_fst]
     · rw [Category.assoc, IsPullback.isoPullback_hom_snd, pullback.lift_snd]
-  rwa [← MorphismProperty.cancel_right_of_respectsIso @Etale _ h.isoPullback.hom, hfac]
+  rwa [← MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.Etale _ h.isoPullback.hom, hfac]
 
 /-! ### Auxiliary properties of morphisms -/
 
@@ -203,10 +205,10 @@ theorem isDecent_comp_of_isEtale {F' F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
     (hG : IsAlgebraicSpace B S hS G) (g : F' ⟶ F) (hg : IsEtale B S hS g) (f : F ⟶ G)
     (hf : IsDecent B S hS f) : IsDecent B S hS (g ≫ f) := by
   intro T h
-  have hP : IsAlgebraicSpace B S hS (pullback h f) :=
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback h f) :=
     isAlgebraicSpace_pullback B S hS h f (isAlgebraicSpace_yoneda B S hS T) hF hG
   -- the projection to the base change of `f` is a base change of `g`, hence étale
-  let Psp : AlgebraicSpaces B S hS := ⟨pullback h f, hP⟩
+  let Psp : AlgebraicSpaces B S hS := ⟨Limits.pullback h f, hP⟩
   let Fsp : AlgebraicSpaces B S hS := ⟨F, hF⟩
   let F'sp : AlgebraicSpaces B S hS := ⟨F', hF'⟩
   let ksp : Psp ⟶ Fsp := ObjectProperty.homMk (pullback.snd h f)
@@ -224,7 +226,7 @@ theorem isDecent_comp_of_isEtale {F' F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 /-- A morphism of the site whose underlying morphism of schemes is affine and locally of finite
 type is of finite type as a morphism of algebraic spaces. -/
 theorem isFiniteType_yoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map k)]
     (haff : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map k)) :
     IsFiniteType B S hS (yoneda.map k) :=
   ⟨(holdsOnEveryEtaleChart_yoneda_map_iff B S hS
@@ -240,9 +242,9 @@ change `AlgebraicGeometry.Space.PrePureSituation.specStalkPointedOver` is flat a
 on the chart `q` it is the morphism of schemes `Spec 𝒪_{V, v} ⟶ V ⟶ Y₁`, a localization followed
 by an étale morphism. -/
 theorem PrePureSituation.isFlatAt_specStalkPointedOver (P : PrePureSituation.{u, u} B S hS)
-    {V Y₁ : BigFppfOver B S hS} (ν : V ⟶ Y₁) [Etale ((BigFppfOver.toScheme B S hS).map ν)]
+    {V Y₁ : BigFppfOver B S hS} (ν : V ⟶ Y₁) [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν)]
     (q : yoneda.obj Y₁ ⟶ P.Y)
-    (hq : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hq : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf q)
     (v : points B S hS (yoneda.obj V))
     (hv : pointsMap B S hS (yoneda.obj V) (yoneda.map ν ≫ q) v = P.y) :
@@ -255,14 +257,14 @@ theorem PrePureSituation.isFlatAt_specStalkPointedOver (P : PrePureSituation.{u,
     change yoneda.map _ ≫ yoneda.map ν ≫ q = _
     rw [Functor.map_comp, Category.assoc]
   obtain ⟨p, hp⟩ := Quot.exists_rep c.y'
-  have hflat : Flat ((BigFppfOver.toScheme B S hS).map hs) := by
+  have hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map hs) := by
     rw [Functor.map_comp, BigFppfOver.toScheme_map_specStalkTo]
-    exact MorphismProperty.comp_mem @Flat _ _ (flat_fromSpecStalk _ _) inferInstance
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.Flat _ _ (flat_fromSpecStalk _ _) inferInstance
   have h2 := (isFlatAt_chart_iff B S hS c.g SS Y₁ (yoneda.map (𝟙 SS)) q hs
     (presheaf_yoneda_map_id_etale B S hS SS) hq
     (by rw [hcg, yoneda.map_id]; exact Category.id_comp _)
     p (IsLocalRing.closedPoint p.carrier)).1
-    ((isFlatAt_yoneda_iff B S hS SS Y₁ hs p).2 (Flat.stalkMap _ _))
+    ((isFlatAt_yoneda_iff B S hS SS Y₁ hs p).2 (AlgebraicGeometry.Flat.stalkMap _ _))
   have hid : pointsMap B S hS (yoneda.obj SS) (yoneda.map (𝟙 SS))
       (p.class B S hS (yoneda.obj SS)) = c.y' := by
     rw [yoneda.map_id]
@@ -274,14 +276,14 @@ scheme chart of `X` and `cs : Z ⟶ U` a morphism of the site whose represented 
 by the chart, factors as `g ≫ pr`. Then the pullback of the chart module of `F` along `cs` is the
 represented chart module of `g^* pr^* F`. -/
 private noncomputable def chartModulePullbackIso {X : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (U : SmallEtale B S hS X.obj) {Z : BigFppfOver B S hS} (cs : Z ⟶ U.obj.left)
     {Y : AlgebraicSpaces B S hS}
     (g : (⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩ : AlgebraicSpaces B S hS) ⟶ Y)
     (pr : Y ⟶ X)
     (hmap : representedSpaceMap B S hS cs ≫
       (ObjectProperty.homMk U.obj.hom : schemeSpace U.obj.left ⟶ X) = g ≫ pr) :
-    (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).obj
         (chartModule B S hS X.property F U) ≅
       representedChartModule B S hS
         ((modulePullback B S hS (X := ⟨yoneda.obj Z, isAlgebraicSpace_yoneda B S hS Z⟩)
@@ -309,7 +311,7 @@ private noncomputable def chartModulePullbackIso {X : AlgebraicSpaces B S hS}
       eqToIso (congrArg (fun m : X'sp ⟶ X => (modulePullback B S hS m).obj F) hmap) ≪≫
       ((modulePullbackCompIso B S hS g pr).app F).symm ≪≫
       ((modulePullbackIdIso B S hS X'sp).app _).symm
-  (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).mapIso (e₁ ≪≫ e₂) ≪≫
+  (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map cs)).mapIso (e₁ ≪≫ e₂) ≪≫
     e₃.symm ≪≫
     (restrictToChartIsoRestrictToChartScheme B S hS _ _ (idEtaleChart B S hS Z)).symm ≪≫
     restrictToChartIso B S hS _ eG (idEtaleChart B S hS Z) ≪≫
@@ -340,8 +342,8 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
       (X := ⟨P.X, P.hX⟩) (Y := ⟨P.Y, P.hY⟩) (ObjectProperty.homMk P.f) P.finiteType P.F
       (fun U => isFiniteType_restrictToChart B S hS ⟨P.X, P.hX⟩ P.F P.moduleQuasicoherent
         P.moduleFiniteType U) P.y hflat
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) := hlft
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Y₁) := hY₁aff
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map ĝ) := hlft
   have : (chartModule B S hS P.hX P.F U).IsQuasicoherent :=
     isQuasicoherent_restrictToChart B S hS ⟨P.X, P.hX⟩ P.F P.moduleQuasicoherent U
   have : (chartModule B S hS P.hX P.F U).IsFiniteType :=
@@ -357,7 +359,7 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
   have hWc : B.Contains W := contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Y₀ := Y₁) σ
   let V : BigFppfOver B S hS := BigFppfOver.mk B S hS hWc (σ ≫ B.inclusion.map Y₁.hom)
   let ν : V ⟶ Y₁ := siteHomMk B S hS (T₁ := V) (T₂ := Y₁) σ rfl
-  have : Etale ((BigFppfOver.toScheme B S hS).map ν) := hσet
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν) := hσet
   obtain ⟨v, hv0⟩ : ∃ v : points B S hS (yoneda.obj V), pointsToScheme B S hS V v = wpt :=
     ⟨(pointsEquivScheme B S hS V).symm wpt, (pointsEquivScheme B S hS V).apply_symm_apply wpt⟩
   subst hv0
@@ -384,13 +386,13 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
     change yoneda.map hs ≫ q = yoneda.map _ ≫ yoneda.map ν ≫ q
     rw [Functor.map_comp, Category.assoc]
   -- `Z'` is an object `Zs` of the site over `Spec 𝒪_{V, v}`
-  have : Etale (pullback.lift cZ αZ hcommZ) := hetZ
-  have : LocallyOfFiniteType αZ := by
+  have : AlgebraicGeometry.Etale (pullback.lift cZ αZ hcommZ) := hetZ
+  have : AlgebraicGeometry.LocallyOfFiniteType αZ := by
     rw [← pullback.lift_snd cZ αZ hcommZ]
-    exact MorphismProperty.comp_mem @LocallyOfFiniteType _ _ inferInstance inferInstance
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.LocallyOfFiniteType _ _ inferInstance inferInstance
   let αZ' : Z' ⟶ (BigFppfOver.toScheme B S hS).obj SS := αZ
-  have : LocallyOfFiniteType αZ' := ‹LocallyOfFiniteType αZ›
-  have : QuasiCompact αZ' := (inferInstance : QuasiCompact αZ)
+  have : AlgebraicGeometry.LocallyOfFiniteType αZ' := ‹AlgebraicGeometry.LocallyOfFiniteType αZ›
+  have : AlgebraicGeometry.QuasiCompact αZ' := (inferInstance : AlgebraicGeometry.QuasiCompact αZ)
   have hZc : B.Contains Z' :=
     contains_of_locallyOfFiniteType_of_quasiCompact B S hS (Y₀ := SS) αZ'
   let Zs : BigFppfOver B S hS := BigFppfOver.mk B S hS hZc (αZ ≫ B.inclusion.map SS.hom)
@@ -409,20 +411,20 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
   have hℓ : cs ≫ ĝ = κ ≫ hs := by
     apply hom_ext_toScheme B S hS
     rwa [Functor.map_comp, Functor.map_comp, hTs]
-  let ℓ : Zs ⟶ pullback ĝ hs := pullback.lift cs κ hℓ
+  let ℓ : Zs ⟶ Limits.pullback ĝ hs := pullback.lift cs κ hℓ
   -- the base change of the cover `U ⟶ X ×_Y Y₁` to `Spec 𝒪_{V, v}`
   let L := pullback.lift (yoneda.map ĝ) U.obj.hom hsq
-  let m0 : yoneda.obj (pullback ĝ hs) ⟶ pullback c.g P.f :=
+  let m0 : yoneda.obj (Limits.pullback ĝ hs) ⟶ Limits.pullback c.g P.f :=
     pullback.lift (yoneda.map (pullback.snd ĝ hs)) (yoneda.map (pullback.fst ĝ hs) ≫ U.obj.hom)
       ((congrArg (yoneda.map (pullback.snd ĝ hs) ≫ ·) hcg.symm).trans
         (by rw [← Category.assoc, ← Functor.map_comp, ← pullback.condition,
           Functor.map_comp, Category.assoc, hsq, Category.assoc]; rfl))
-  let n0 : pullback c.g P.f ⟶ pullback q P.f :=
+  let n0 : Limits.pullback c.g P.f ⟶ Limits.pullback q P.f :=
     pullback.lift (pullback.fst c.g P.f ≫ yoneda.map hs) (pullback.snd c.g P.f)
       ((Category.assoc _ _ _).trans ((congrArg (pullback.fst c.g P.f ≫ ·) hcg).trans
         pullback.condition))
   have SQ : IsPullback (yoneda.map (pullback.fst ĝ hs)) m0 L n0 :=
-    isPullback_pullbackLift_baseChange q P.f (yoneda.map ĝ) U.obj.hom hsq
+    CategoryTheory.Limits.isPullback_pullbackLift_baseChange q P.f (yoneda.map ĝ) U.obj.hom hsq
       (yoneda.map hs) c.g hcg (yoneda.map (pullback.fst ĝ hs)) (yoneda.map (pullback.snd ĝ hs))
       ((IsPullback.of_hasPullback ĝ hs).map yoneda)
   have hm0et : IsEtale B S hS m0 :=
@@ -432,12 +434,12 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
       ((BigFppfOver.toScheme B S hS).map (pullback.snd ĝ hs))
       ((BigFppfOver.toScheme B S hS).map ĝ) ((BigFppfOver.toScheme B S hS).map hs) :=
     (IsPullback.of_hasPullback ĝ hs).map (BigFppfOver.toScheme B S hS)
-  have hℓet : Etale ((BigFppfOver.toScheme B S hS).map ℓ) :=
-    sqS.etale_of_etale_lift _ (c := cZ) (a := αZ)
+  have hℓet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ℓ) :=
+    (CategoryTheory.IsPullback.etale_of_etale_lift sqS _ (c := cZ) (a := αZ)
       ((Functor.map_comp _ _ _).symm.trans (congrArg _ (pullback.lift_fst _ _ _)))
       ((Functor.map_comp _ _ _).symm.trans (congrArg _ (pullback.lift_snd _ _ _))) hTs hcommZ
-      hetZ
-  let gmap : yoneda.obj Zs ⟶ pullback c.g P.f := yoneda.map ℓ ≫ m0
+      hetZ)
+  let gmap : yoneda.obj Zs ⟶ Limits.pullback c.g P.f := yoneda.map ℓ ≫ m0
   have hget : IsEtale B S hS gmap :=
     (isEtale_iff_presheaf_of_yoneda B S hS _).2
       (etale_comp_of_scheme B S hS ℓ m0 hℓet ((isEtale_iff_presheaf_of_yoneda B S hS m0).1 hm0et))
@@ -448,8 +450,8 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
     (Category.assoc _ _ _).trans ((congrArg (yoneda.map ℓ ≫ ·) (pullback.lift_snd _ _ _)).trans
       ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ U.obj.hom)
         ((yoneda.map_comp _ _).symm.trans (congrArg yoneda.map (pullback.lift_fst _ _ _))))))
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map κ) :=
-    ‹LocallyOfFiniteType αZ›
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map κ) :=
+    ‹AlgebraicGeometry.LocallyOfFiniteType αZ›
   have hκaff : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map κ) :=
     (inferInstance : _root_.AlgebraicGeometry.IsAffineHom αZ)
   let X'sp : AlgebraicSpaces B S hS := ⟨yoneda.obj Zs, isAlgebraicSpace_yoneda B S hS Zs⟩
@@ -470,39 +472,39 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
   · -- the image of `Z'` contains the fibre over the closed point
     intro x hx
     -- `m0`, a base change of the surjective cover, is surjective on points
-    have hsurjSt : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    have hsurjSt : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
       inverseImage_isStableUnderBaseChange B S hS inferInstance
-    have hm0s : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    have hm0s : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf m0 :=
       (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback SQ hLsurj
     obtain ⟨p, hp⟩ := isSurjective_of_presheafSurjective B S hS m0 hm0s x
     have hm0fst : m0 ≫ pullback.fst c.g P.f = yoneda.map (pullback.snd ĝ hs) :=
       pullback.lift_fst _ _ _
-    have h6 : pointsMap B S hS (yoneda.obj (pullback ĝ hs)) (yoneda.map (pullback.snd ĝ hs)) p
+    have h6 : pointsMap B S hS (yoneda.obj (Limits.pullback ĝ hs)) (yoneda.map (pullback.snd ĝ hs)) p
         = BigFppfOver.specStalkClosedPoint B S hS V x₀ :=
-      (congrArg (fun φ => pointsMap B S hS (yoneda.obj (pullback ĝ hs)) φ p) hm0fst).symm.trans
+      (congrArg (fun φ => pointsMap B S hS (yoneda.obj (Limits.pullback ĝ hs)) φ p) hm0fst).symm.trans
         (by rwa [pointsMap_comp_apply, hp])
     have hp₀ : (BigFppfOver.toScheme B S hS).map (pullback.snd ĝ hs)
-        (pointsToScheme B S hS (pullback ĝ hs) p) =
+        (pointsToScheme B S hS (Limits.pullback ĝ hs) p) =
           IsLocalRing.closedPoint (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk x₀) :=
       (pointsToScheme_pointsMap_yoneda B S hS _ p).symm.trans
         (by rw [h6]; exact BigFppfOver.pointsToScheme_specStalkClosedPoint B S hS V x₀)
-    obtain ⟨z, hz⟩ := sqS.mem_range_of_isElementary hσw hσres hTs
+    obtain ⟨z, hz⟩ := (CategoryTheory.IsPullback.mem_range_of_isElementary (h := sqS) hσw hσres hTs
       ((BigFppfOver.toScheme B S hS).map ℓ) (c := cZ) (a := αZ)
       ((Functor.map_comp _ _ _).symm.trans (congrArg _ (pullback.lift_fst _ _ _)))
-      ((Functor.map_comp _ _ _).symm.trans (congrArg _ (pullback.lift_snd _ _ _))) hcovZ hp₀
+      ((Functor.map_comp _ _ _).symm.trans (congrArg _ (pullback.lift_snd _ _ _))) hcovZ hp₀)
     refine ⟨(pointsEquivScheme B S hS Zs).symm z, ?_⟩
     change pointsMap B S hS (yoneda.obj Zs) (yoneda.map ℓ ≫ m0) _ = x
     rw [pointsMap_comp_apply, ← hp]
     congr 1
-    apply injective_pointsToScheme B S hS (pullback ĝ hs)
+    apply injective_pointsToScheme B S hS (Limits.pullback ĝ hs)
     rw [pointsToScheme_pointsMap_yoneda]
     exact (congrArg _ ((pointsEquivScheme B S hS Zs).apply_symm_apply z)).trans hz
   · -- the pullback of the module to `Z'` is universally pure, by Stacks 05K6
     let F₀ := chartModule B S hS P.hX P.F U
     let M : ((BigFppfOver.toScheme B S hS).obj Zs).Modules :=
-      (Scheme.Modules.pullback cZ).obj F₀
+      (AlgebraicGeometry.Scheme.Modules.pullback cZ).obj F₀
     have : M.IsQuasicoherent := pullback_isQuasicoherent' cZ F₀
     have : M.IsFiniteType := SheafOfModules.pullback_isFiniteType cZ.toLRSHom.toShHom F₀
     have hmap : representedSpaceMap B S hS cs ≫
@@ -517,9 +519,9 @@ theorem isUniversallyPureAbove_of_flat_of_isPureAbove (P : PrePureSituation.{u, 
     · change 𝟙 _ ≫ gmap ≫ pullback.fst c.g P.f = yoneda.map κ ≫ 𝟙 _
       rw [Category.id_comp, Category.comp_id, hgfst]
     · let α₂ : (BigFppfOver.toScheme B S hS).obj Zs ⟶
-          Spec (CommRingCat.of (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk x₀)) := αZ
-      have : LocallyOfFiniteType α₂ := ‹LocallyOfFiniteType αZ›
-      have : IsAffine ((BigFppfOver.toScheme B S hS).obj Zs) := hZaff
+          AlgebraicGeometry.Spec (CommRingCat.of (((BigFppfOver.toScheme B S hS).obj V).presheaf.stalk x₀)) := αZ
+      have : AlgebraicGeometry.LocallyOfFiniteType α₂ := ‹AlgebraicGeometry.LocallyOfFiniteType αZ›
+      have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Zs) := hZaff
       exact isUniversallyPureRelative_of_free_globalSections α₂ M hfreeZ _
 
 /-! ### Stacks 0CW5 -/
@@ -557,3 +559,4 @@ theorem isPureRelative_iff_isUniversallyPureRelative_of_flat (P : PrePureSituati
 end AlgebraicGeometry.Space
 
 end
+end Stacks

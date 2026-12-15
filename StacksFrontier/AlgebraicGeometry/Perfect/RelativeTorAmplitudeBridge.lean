@@ -92,9 +92,10 @@ subsumes the other.
 * [Stacks Project, Tag 0DJF](https://stacks.math.columbia.edu/tag/0DJF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
 open AlgebraicGeometry.BaseChangeTorAmplitude
@@ -102,6 +103,7 @@ open AlgebraicGeometry.BaseChangeTorAmplitude
 universe u
 
 namespace AlgebraicGeometry.AffineRelativeTorAmplitude
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -112,7 +114,7 @@ attribute [local instance] HasDerivedCategory.standard
 restricted along the comparison between them. This is
 `AlgebraicGeometry.restrictScalarsStalkObjIso` as an isomorphism of functors; naturality holds
 because both components are the identity on the underlying abelian group. -/
-def modulesStalkRestrictScalarsFunctorIso (X : Scheme.{u}) (x : X) :
+def modulesStalkRestrictScalarsFunctorIso (X : AlgebraicGeometry.Scheme.{u}) (x : X) :
     AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x ⋙
         ModuleCat.restrictScalars (AlgebraicGeometry.ringCatStalkRingEquiv x).symm.toRingHom ≅
       Stacks.ModuleSkyscraper.modulesStalkFunctor X x :=
@@ -129,32 +131,32 @@ passing directly. -/
 theorem specStalkRingEquiv_comp_ringCatStalkRingEquiv_symm (q : PrimeSpectrum A) :
     (specStalkRingEquiv A q).toRingHom.comp
         (AlgebraicGeometry.ringCatStalkRingEquiv
-          (X := Spec (CommRingCat.of A)) q).symm.toRingHom
-      = (Spec.stalkIso (CommRingCat.of A) q).hom.hom :=
+          (X := AlgebraicGeometry.Spec (CommRingCat.of A)) q).symm.toRingHom
+      = (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A) q).hom.hom :=
   congrArg RingCat.Hom.hom
-    ((SemilinearStalk.commStalkIso (Spec (CommRingCat.of A)).presheaf q).inv_hom_id_assoc
-      ((forget₂ CommRingCat.{u} RingCat.{u}).map (Spec.stalkIso (CommRingCat.of A) q).hom))
+    ((SemilinearStalk.commStalkIso (AlgebraicGeometry.Spec (CommRingCat.of A)).presheaf q).inv_hom_id_assoc
+      ((forget₂ CommRingCat.{u} RingCat.{u}).map (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A) q).hom))
 
 /-- **The stalk of `𝒪_{Spec R}` at the image of a prime `q` of `A` is `R_{q ∩ R}`**, as a ring
 isomorphism. This is `AlgebraicGeometry.Spec.stalkIso`, with the localisation named at the ideal
 `q ∩ R` rather than at the image point, which is the spelling the module API matches against. -/
 def baseStalkRingEquiv (q : PrimeSpectrum A) :
-    ToType ((Spec (CommRingCat.of R)).presheaf.stalk ((specMap R A).base q)) ≃+*
+    ToType ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk ((specMap R A).base q)) ≃+*
       Localization.AtPrime (Ideal.under R q.asIdeal) :=
-  (Spec.stalkIso (CommRingCat.of R) ((specMap R A).base q)).commRingCatIsoToRingEquiv
+  (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of R) ((specMap R A).base q)).commRingCatIsoToRingEquiv
 
 /-- **The stalk map of `f : Spec A ⟶ Spec R` is the localisation map `R_{q ∩ R} ⟶ A_q`**, read
 through `AlgebraicGeometry.Spec.stalkIso` at both ends. This is Mathlib's
 `AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso` with the target comparison moved to the
 other side. -/
 theorem stalkMap_comp_specStalkIso (q : PrimeSpectrum A) :
-    (specMap R A).stalkMap q ≫ (Spec.stalkIso (CommRingCat.of A) q).hom
-      = (Spec.stalkIso (CommRingCat.of R) ((specMap R A).base q)).hom ≫
+    (specMap R A).stalkMap q ≫ (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A) q).hom
+      = (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of R) ((specMap R A).base q)).hom ≫
         CommRingCat.ofHom (Localization.localRingHom (Ideal.under R q.asIdeal) q.asIdeal
           (algebraMap R A) rfl) :=
-  (Iso.eq_comp_inv (Spec.stalkIso (CommRingCat.of A) q)).mp
+  (Iso.eq_comp_inv (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of A) q)).mp
     ((Category.assoc _ _ _).trans
-      (Scheme.localRingHom_comp_stalkIso (CommRingCat.ofHom (algebraMap R A)) q)).symm
+      (AlgebraicGeometry.Scheme.localRingHom_comp_stalkIso (CommRingCat.ofHom (algebraMap R A)) q)).symm
 
 /-- **The ring homomorphism over which a relative stalk at a prime `q` of `A` is read.** The
 stalk map of `f : Spec A ⟶ Spec R` followed by the two comparisons that present the stalk of
@@ -167,7 +169,7 @@ theorem relativeStalkRingHom_eq_algebraMap (q : PrimeSpectrum A) :
       Localization.AtPrime.algebraOfLiesOver (Ideal.under R q.asIdeal) q.asIdeal
     (specStalkRingEquiv A q).toRingHom.comp
         ((AlgebraicGeometry.ringCatStalkRingEquiv
-            (X := Spec (CommRingCat.of A)) q).symm.toRingHom.comp
+            (X := AlgebraicGeometry.Spec (CommRingCat.of A)) q).symm.toRingHom.comp
           ((specMap R A).stalkMap q).hom)
       = (algebraMap (Localization.AtPrime (Ideal.under R q.asIdeal))
           (Localization.AtPrime q.asIdeal)).comp (baseStalkRingEquiv R A q).toRingHom :=
@@ -190,8 +192,8 @@ def relativeStalkTildeFunctorIso (q : PrimeSpectrum A) :
     letI : Algebra (Localization.AtPrime (Ideal.under R q.asIdeal))
         (Localization.AtPrime q.asIdeal) :=
       Localization.AtPrime.algebraOfLiesOver (Ideal.under R q.asIdeal) q.asIdeal
-    tilde.functor (CommRingCat.of A) ⋙
-        (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec (CommRingCat.of A)) q ⋙
+    AlgebraicGeometry.tilde.functor (CommRingCat.of A) ⋙
+        (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)) q ⋙
           ModuleCat.restrictScalars ((specMap R A).stalkMap q).hom) ≅
       ModuleCat.extendScalars.{u, u, u} (algebraMap A (Localization.AtPrime q.asIdeal)) ⋙
         (ModuleCat.restrictScalars.{u}
@@ -201,13 +203,13 @@ def relativeStalkTildeFunctorIso (q : PrimeSpectrum A) :
   letI : Algebra (Localization.AtPrime (Ideal.under R q.asIdeal))
       (Localization.AtPrime q.asIdeal) :=
     Localization.AtPrime.algebraOfLiesOver (Ideal.under R q.asIdeal) q.asIdeal
-  refine Functor.isoWhiskerLeft (tilde.functor (CommRingCat.of A))
+  refine Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor (CommRingCat.of A))
       (Functor.isoWhiskerRight
-        (modulesStalkRestrictScalarsFunctorIso (Spec (CommRingCat.of A)) q).symm
+        (modulesStalkRestrictScalarsFunctorIso (AlgebraicGeometry.Spec (CommRingCat.of A)) q).symm
         (ModuleCat.restrictScalars ((specMap R A).stalkMap q).hom)) ≪≫ ?_
-  refine Functor.isoWhiskerLeft (tilde.functor (CommRingCat.of A))
+  refine Functor.isoWhiskerLeft (AlgebraicGeometry.tilde.functor (CommRingCat.of A))
       (Functor.associator _ _ _) ≪≫ ?_
-  refine (Functor.associator (tilde.functor (CommRingCat.of A)) _ _).symm ≪≫ ?_
+  refine (Functor.associator (AlgebraicGeometry.tilde.functor (CommRingCat.of A)) _ _).symm ≪≫ ?_
   refine Functor.isoWhiskerRight
       (tildeStalkRestrictScalarsIso (CommRingCat.of A) q (specStalkRingEquiv A q)
         (algebraMap A (Localization.AtPrime q.asIdeal))
@@ -218,7 +220,7 @@ def relativeStalkTildeFunctorIso (q : PrimeSpectrum A) :
   refine Functor.isoWhiskerLeft _
       (ModuleCat.restrictScalarsComp'.{u} ((specMap R A).stalkMap q).hom
         (AlgebraicGeometry.ringCatStalkRingEquiv
-          (X := Spec (CommRingCat.of A)) q).symm.toRingHom _ rfl).symm ≪≫ ?_
+          (X := AlgebraicGeometry.Spec (CommRingCat.of A)) q).symm.toRingHom _ rfl).symm ≪≫ ?_
   exact (ModuleCat.restrictScalarsComp'.{u} _ (specStalkRingEquiv A q).toRingHom _
       (relativeStalkRingHom_eq_algebraMap R A q).symm).symm ≪≫
     ModuleCat.restrictScalarsComp'.{u} (baseStalkRingEquiv R A q).toRingHom
@@ -243,8 +245,8 @@ def relativeStalkComplexTildeIso (q : PrimeSpectrum A)
   letI : Algebra (Localization.AtPrime (Ideal.under R q.asIdeal))
       (Localization.AtPrime q.asIdeal) :=
     Localization.AtPrime.algebraOfLiesOver (Ideal.under R q.asIdeal) q.asIdeal
-  letI : (Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec (CommRingCat.of A)) q).Additive :=
-    AlgebraicGeometry.modulesStalkFunctor_additive (X := Spec (CommRingCat.of A)) q
+  letI : (Stacks.ModuleSkyscraper.modulesStalkFunctor (AlgebraicGeometry.Spec (CommRingCat.of A)) q).Additive :=
+    AlgebraicGeometry.modulesStalkFunctor_additive (X := AlgebraicGeometry.Spec (CommRingCat.of A)) q
   (NatIso.mapHomologicalComplex (relativeStalkTildeFunctorIso R A q)
     (ComplexShape.up ℤ)).app M
 
@@ -398,3 +400,4 @@ theorem hasFiniteTorDimension_iff_hasFiniteTorDimensionCanonical {S : Type u} [C
 end AlgebraicGeometry.AffineRelativeTorAmplitude
 
 end
+end Stacks

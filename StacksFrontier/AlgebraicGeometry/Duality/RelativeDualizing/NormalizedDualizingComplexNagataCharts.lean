@@ -40,7 +40,7 @@ Let `S` be a Noetherian scheme with a dualizing complex `ω_S^•`, `p : X ⟶ S
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -52,7 +52,7 @@ namespace Stacks.Duality
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X S : Scheme.{u}} {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
 
@@ -65,7 +65,7 @@ theorem exists_isAffine_restrict_iso_upperShriek
     haveI := hp.base_noetherian
     haveI := hp.locallyOfFiniteType
     ∃ (U : X.Opens) (_ : IsAffine U.toScheme) (_ : x ∈ U)
-      (j : CompactificationOf (Over.mk (ftsHomToBase (U.ι ≫ p)).left)),
+      (j : AlgebraicGeometry.CompactificationOf (Over.mk (ftsHomToBase (U.ι ≫ p)).left)),
       Nonempty ((Scheme.Modules.restrictFunctor U.ι).mapDerivedCategory.obj 𝒦.complex.obj.obj ≅
         ((upperShriek (ftsHomToBase (U.ι ≫ p)) j).obj ωS.obj).obj) := by
   have := hp.base_noetherian

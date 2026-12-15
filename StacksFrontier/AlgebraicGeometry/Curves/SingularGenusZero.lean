@@ -89,9 +89,10 @@ is a section of the structure morphism; the one through a point with residue fie
 * [Stacks Project, Tag 0AYT](https://stacks.math.columbia.edu/tag/0AYT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.CurveEulerBridge
 open Stacks.AlgebraicGeometry.FiniteDirectImageCoherent
 open Stacks.AlgebraicGeometry.NormalizationQuotient
@@ -105,56 +106,57 @@ open Stacks.NormalizationStalkAmbient
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The residue field at a closed point of a scheme locally of finite type over `k` is a finite
 extension of `k`** (Zariski's lemma), for the `k`-algebra structure through the structure
 morphism. -/
-theorem finite_residueField_over_field_of_isClosed [LocallyOfFiniteType f] (x : X)
+theorem finite_residueField_over_field_of_isClosed [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : IsClosed ({x} : Set X)) :
     letI : Algebra k (X.residueField x) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
     Module.Finite k (X.residueField x) := by
   let : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  have : LocallyOfFiniteType (X.fromSpecResidueField x) := by
-    have : IsClosedImmersion (X.fromSpecResidueField x) :=
-      isClosed_singleton_iff_isClosedImmersion.mp hx
-    exact ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp inferInstance).2
-  have hcomp : LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+  have : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x) := by
+    have : AlgebraicGeometry.IsClosedImmersion (X.fromSpecResidueField x) :=
+      AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hx
+    exact ((AlgebraicGeometry.IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mp inferInstance).2
+  have hcomp : AlgebraicGeometry.LocallyOfFiniteType (X.fromSpecResidueField x ≫ f) := inferInstance
   rw [← f.SpecMap_residueFieldMap_fromSpecResidueField x] at hcomp
-  simp only [Scheme.fromSpecResidueField, Spec.fromSpecStalk_eq, Spec.map_comp] at hcomp
-  simp only [← Spec.map_comp] at hcomp
-  change LocallyOfFiniteType (Spec.map _) at hcomp
-  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)] at hcomp
+  simp only [AlgebraicGeometry.Scheme.fromSpecResidueField, AlgebraicGeometry.Spec.fromSpecStalk_eq, AlgebraicGeometry.Spec.map_comp] at hcomp
+  simp only [← AlgebraicGeometry.Spec.map_comp] at hcomp
+  change AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map _) at hcomp
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)] at hcomp
   have : Algebra.FiniteType k (X.residueField x) := by
     change RingHom.FiniteType (algebraMap k (X.residueField x))
     convert hcomp using 1
     simp only [RingHom.algebraMap_toAlgebra]
-    rw [← Scheme.Γevaluation_naturality]
-    simp only [Scheme.Γevaluation, Scheme.evaluation, Category.assoc]
+    rw [← AlgebraicGeometry.Scheme.Γevaluation_naturality]
+    simp only [AlgebraicGeometry.Scheme.Γevaluation, AlgebraicGeometry.Scheme.evaluation, Category.assoc]
   exact finite_of_finite_type_of_isJacobsonRing _ _
 
 /-- **A point with residue field `k` is a `k`-rational point.** If the residue field of `X` at `x`
 is `k`, through the structure morphism, then `Spec k ≅ Spec κ(x) ⟶ X` is a section of
 `f : X ⟶ Spec k`. -/
 theorem fromSpecResidueField_comp_eq_id_of_bijective (x : X)
-    (h : Function.Bijective ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom) :
-    (Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ h).symm.toRingHom) ≫
+    (h : Function.Bijective ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom) :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ h).symm.toRingHom) ≫
       X.fromSpecResidueField x) ≫ f = 𝟙 _ := by
   rw [Category.assoc, ← f.SpecMap_residueFieldMap_fromSpecResidueField,
-    ← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
-  simp only [← Spec.map_comp]
-  rw [← Spec.map_id]
+    ← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField]
+  simp only [← AlgebraicGeometry.Spec.map_comp]
+  rw [← AlgebraicGeometry.Spec.map_id]
   congr 1
   refine (congrArg (fun t => (t ≫ f.residueFieldMap x) ≫ CommRingCat.ofHom
     (RingEquiv.ofBijective _ h).symm.toRingHom)
-    (Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (f x))).trans ?_
+    (AlgebraicGeometry.Scheme.Spec.algebraMap_residueFieldIso_inv (.of k) (f x))).trans ?_
   ext c
   change (RingEquiv.ofBijective _ h).symm
-    ((f.residueFieldMap x) ((Spec (.of k)).Γevaluation (f x) ((Scheme.ΓSpecIso (.of k)).inv c))) = c
-  rw [Scheme.Γevaluation_naturality_apply]
+    ((f.residueFieldMap x) ((AlgebraicGeometry.Spec (.of k)).Γevaluation (f x) ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c))) = c
+  rw [AlgebraicGeometry.Scheme.Γevaluation_naturality_apply]
   exact (RingEquiv.ofBijective _ h).symm_apply_apply c
 
 /-- On a global section, the evaluation at a point `y` of the stalk of `ν_* 𝒪_{X^ν}` is the value
@@ -183,7 +185,7 @@ extension `B = (ν_* 𝒪_{X^ν})_x` is maximal, then exactly one point `x'` of 
 and `κ(x') ≅ B / 𝔪_x B` compatibly with the evaluation of germs at `x'`. -/
 theorem existsUnique_normalization_fiber_of_isMaximal
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) (x : X)
-    [IsFinite (Scheme.normalization X hX)]
+    [AlgebraicGeometry.IsFinite (Scheme.normalization X hX)]
     (hmax : (letI := normalizationPushforwardStalkAlgebra X hX x
       Ideal.map (algebraMap (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x))
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))).IsMaximal) :
@@ -230,17 +232,17 @@ theorem isNormal_of_subset_regularLocus (U : X.Opens) (hU : (U : Set X) ⊆ regu
 /-- A morphism `Spec K ⟶ Spec κ(x) ⟶ X` through the residue field at `x` passes through `x`. -/
 theorem specMap_comp_fromSpecResidueField_apply {K : Type u} [Field K] (x : X) (e : X.residueField
     x →+* K)
-    (z : Spec (.of K)) : (Spec.map (CommRingCat.ofHom e) ≫ X.fromSpecResidueField x) z = x := by
-  rw [Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
+    (z : AlgebraicGeometry.Spec (.of K)) : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e) ≫ X.fromSpecResidueField x) z = x := by
+  rw [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
 
 /-- **The stalk of `ν_* 𝒪_{X^ν} / 𝒪_X` at a point with one-point fibre is `κ(x') / κ(x)`.** Let
 `y` be a point of the normalization `X^ν` of a reduced scheme `X`, finite over `X`, such that the
 extension `𝔪 B` of the maximal ideal of `A = 𝒪_{X, ν(y)}` to `B = (ν_* 𝒪_{X^ν})_{ν(y)}` is maximal
 and contained in the image of `A`. Then the stalk at `ν(y)` of the quotient `𝒬` is
 `κ(y) / A`, the quotient of `κ(y)` by the image of `A`, as an `A`-module. -/
-theorem nonempty_stalk_normalizationQuotient_linearEquiv [IsReduced X]
+theorem nonempty_stalk_normalizationQuotient_linearEquiv [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    [IsFinite (Scheme.normalization X hX)] (y : Scheme.normalizationScheme X hX)
+    [AlgebraicGeometry.IsFinite (Scheme.normalization X hX)] (y : Scheme.normalizationScheme X hX)
     (hmax : (letI := normalizationPushforwardStalkAlgebra X hX (Scheme.normalization X hX y)
       Ideal.map (algebraMap (X.presheaf.stalk (Scheme.normalization X hX y))
         (normalizationPushforwardStalk X hX (Scheme.normalization X hX y)))
@@ -354,16 +356,16 @@ def skyscraperModuleIsoOfIso (x : X) {N N' : ModuleCat.{u} (X.presheaf.stalk x)}
 
 section ZeroDimensionalSupport
 
-variable [IsProper f] (F : X.Modules) [F.IsCoherent]
-  (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0)
+variable [AlgebraicGeometry.IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+  (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
 
 /-- **`H⁰(X, ℱ) = ⨁_{x ∈ Supp ℱ} ℱ_x` as `k`-vector spaces**, for a coherent module `ℱ` with
 zero-dimensional support on a proper scheme over `k`, each stalk carrying the `k`-structure of the
 local ring. This is `AlgebraicGeometry.suppStalkPiAddEquiv` ([Stacks, Tag 0AYT] (2)) with its
 `k`-linearity: the germ maps are linear over the maps from global sections to the local rings. -/
 def cohomologyOverFieldZeroLinearEquivPiStalk :
-    cohomologyOverField k f F 0 ≃ₗ[k] ∀ x : ↥(_root_.SheafOfModules.supp F),
-      (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
+    cohomologyOverField k f F 0 ≃ₗ[k] ∀ x : ↥(SheafOfModules.supp F),
+      (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
         X.presheaf.germ ⊤ x.val trivial).hom).obj (OXModule.stalk F x.val) :=
   (cohomologyOverFieldZeroLinearIso k f F).toLinearEquiv.trans
     { toAddEquiv := suppStalkPiAddEquiv k f F hF
@@ -373,29 +375,29 @@ def cohomologyOverFieldZeroLinearEquivPiStalk :
 /-- Each stalk of a coherent module with zero-dimensional support on a proper scheme over `k` is
 finite-dimensional over `k`. -/
 private theorem finiteDimensional_stalk_of_supp_le_zero
-    (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0)
-    (x : ↥(_root_.SheafOfModules.supp F)) :
-    FiniteDimensional k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+    (hF : topologicalKrullDim (SheafOfModules.supp F) ≤ 0)
+    (x : ↥(SheafOfModules.supp F)) :
+    FiniteDimensional k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       f.appLE ⊤ ⊤ (by simp) ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
           (OXModule.stalk F x.val)) := by
   have := finiteDimensional_cohomologyOverField_of_isProper k f F 0
   have := Module.Finite.equiv (cohomologyOverFieldZeroLinearEquivPiStalk k f F hF)
   classical
   exact Module.Finite.of_surjective (LinearMap.proj (R := k)
-    (φ := fun y : ↥(_root_.SheafOfModules.supp F) =>
-      (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ _ ≫
+    (φ := fun y : ↥(SheafOfModules.supp F) =>
+      (ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ _ ≫
         X.presheaf.germ ⊤ y.val trivial).hom).obj (OXModule.stalk F y.val)) x)
     fun y => ⟨Pi.single x y, by simp⟩
 
 /-- **`dim_k H⁰(X, ℱ) = ∑_{x ∈ Supp ℱ} dim_k ℱ_x`** for a coherent module `ℱ` with
 zero-dimensional support on a proper scheme over `k`. -/
 theorem finrank_cohomologyOverField_zero_eq_sum_finrank_stalk :
-    letI : Fintype ↥(_root_.SheafOfModules.supp F) := (finite_supp_of_supp_le_zero k f F hF).fintype
+    letI : Fintype ↥(SheafOfModules.supp F) := (finite_supp_of_supp_le_zero k f F hF).fintype
     Module.finrank k (cohomologyOverField k f F 0) =
-      ∑ x : ↥(_root_.SheafOfModules.supp F), Module.finrank k
-        ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
+      ∑ x : ↥(SheafOfModules.supp F), Module.finrank k
+        ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
           X.presheaf.germ ⊤ x.val trivial).hom).obj (OXModule.stalk F x.val)) := by
-  let : Fintype ↥(_root_.SheafOfModules.supp F) := (finite_supp_of_supp_le_zero k f F hF).fintype
+  let : Fintype ↥(SheafOfModules.supp F) := (finite_supp_of_supp_le_zero k f F hF).fintype
   have e := cohomologyOverFieldZeroLinearEquivPiStalk k f F hF
   have := finiteDimensional_stalk_of_supp_le_zero k f F hF
   rw [e.finrank_eq, Module.finrank_pi_fintype]
@@ -416,12 +418,12 @@ theorem isCurve_normalizationOverField_comp : IsCurve k (normalizationOverField 
 
 /-- The support of the quotient `ν_* 𝒪_{X^ν} / 𝒪_X` of a curve is its singular locus. -/
 theorem supp_normalizationQuotient :
-    _root_.SheafOfModules.supp
+    SheafOfModules.supp
         (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)) =
       singularLocus X := by
   have hN := isNagataScheme_of_locallyOfFiniteType_over_field k f
   ext x
-  refine (_root_.SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_
+  refine (SheafOfModules.mem_supp_iff_nontrivial_stalk _ x).trans ?_
   rw [← normalizationQuotientStalk_nonzero_iff_mem_singularLocus X hN
       (IsCurve.topologicalKrullDim_eq_one f) x, ModuleCat.isZero_iff_subsingleton,
     not_subsingleton_iff_nontrivial]
@@ -429,17 +431,17 @@ theorem supp_normalizationQuotient :
 
 /-- The quotient `ν_* 𝒪_{X^ν} / 𝒪_X` of a curve is coherent. -/
 theorem isCoherent_normalizationQuotient :
-    (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)).IsCoherent
+    (Root.SheafOfModules.IsCoherent (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)))
         := by
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
-  have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have : IsLocallyNoetherian (normalizationSchemeOverField k f) :=
-    LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k f ≫ f)
-  have : (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf).IsCoherent :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (normalizationSchemeOverField k f) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k f ≫ f)
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
-  have hP : SheafOfModules.IsCoherent ((Scheme.Modules.pushforward (normalizationOverField k f)).obj
+  have hP : Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward (normalizationOverField k f)).obj
       (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) :=
     isCoherent_pushforward_of_isFinite _ _
   exact @isCoherent_cokernel X _ _ _ ‹_› hP
@@ -447,7 +449,7 @@ theorem isCoherent_normalizationQuotient :
 
 /-- The support of the quotient `ν_* 𝒪_{X^ν} / 𝒪_X` of a curve has dimension zero. -/
 theorem topologicalKrullDim_supp_normalizationQuotient_le_zero :
-    topologicalKrullDim (_root_.SheafOfModules.supp
+    topologicalKrullDim (SheafOfModules.supp
         (normalizationQuotient X
           (finite_irreducibleComponents_of_locallyOfFiniteType k f))) ≤ 0 := by
   refine topologicalKrullDim_supp_le_zero_of_forall_notMem_genericPointsOne
@@ -467,7 +469,7 @@ theorem shortExact_normalizationSequence :
   exact := ShortComplex.cokernelSequence_exact _
   mono_f := mono_normalizationModuleMap X _
 
-variable [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 /-- **The cohomology of the normalization sequence of a genus-zero curve.** For a proper curve `X`
 over `k` with `H⁰(X, 𝒪_X) = k` and genus zero, with normalization `ν : X^ν ⟶ X` and
@@ -477,7 +479,7 @@ from the long exact sequence of `0 ⟶ 𝒪_X ⟶ ν_* 𝒪_{X^ν} ⟶ 𝒬 ⟶ 
 zero-dimensional support. -/
 theorem normalization_cohomology_of_genus_eq_zero (hgenus : genus f = 0) :
     letI : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
     IsZero (cohomologyOverField k (normalizationOverField k f ≫ f)
         (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf) 1) ∧
       Module.finrank k (cohomologyOverField k f
@@ -485,18 +487,18 @@ theorem normalization_cohomology_of_genus_eq_zero (hgenus : genus f = 0) :
               1 =
         Module.finrank k Γ(normalizationSchemeOverField k f, ⊤) := by
   let : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
   have hdim : topologicalKrullDim X ≤ 1 := (IsCurve.topologicalKrullDim_eq_one (k := k) f).le
-  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  have : IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
-  have : IsLocallyNoetherian (normalizationSchemeOverField k f) :=
-    LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k f ≫ f)
+  have : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  have : AlgebraicGeometry.IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
+  have : AlgebraicGeometry.IsLocallyNoetherian (normalizationSchemeOverField k f) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (normalizationOverField k f ≫ f)
   have : (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
   have hS := shortExact_normalizationSequence k f
   have hQcoh := isCoherent_normalizationQuotient k f
   have hQsupp := topologicalKrullDim_supp_normalizationQuotient_le_zero k f
-  have hOX : (SheafOfModules.unit X.ringCatSheaf).IsCoherent := isCoherent_unit k f
+  have hOX : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) := isCoherent_unit k f
   -- vanishing of `H¹` of the outer terms
   have h1O : IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
     have := @finiteDimensional_cohomologyOverField_of_isProper k _ X f _ _ hOX 1
@@ -507,7 +509,7 @@ theorem normalization_cohomology_of_genus_eq_zero (hgenus : genus f = 0) :
       (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)) 1) :=
     @isZero_cohomologyOverField_of_topologicalKrullDim_supp_le_zero k _ X f _ _ hQcoh hQsupp 1
       Nat.one_pos
-  have h1P : IsZero (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have h1P : IsZero (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
       (normalizationOverField k f)).obj
       (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 1) :=
     isZero_cohomologyOverField_of_shortExact k f hS 1 h1O h1Q
@@ -523,10 +525,10 @@ theorem normalization_cohomology_of_genus_eq_zero (hgenus : genus f = 0) :
   rw [finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f _ (hvan _),
     finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f _ (hvan _),
     finsum_alternating_finrank_cohomologyOverField_eq_sub_of_isZero k f _ (hvan _)] at hsum
-  have key : (Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have key : (Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
         (normalizationOverField k f)).obj
         (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 0) : ℤ) -
-      (Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+      (Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
         (normalizationOverField k f)).obj
         (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 1) : ℤ) =
       ((Module.finrank k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 0) : ℤ) -
@@ -536,7 +538,7 @@ theorem normalization_cohomology_of_genus_eq_zero (hgenus : genus f = 0) :
         (Module.finrank k (cohomologyOverField k f (normalizationQuotient X
           (finite_irreducibleComponents_of_locallyOfFiniteType k f)) 1) : ℤ)) :=
     hsum
-  have e0 : Module.finrank k (cohomologyOverField k f ((Scheme.Modules.pushforward
+  have e0 : Module.finrank k (cohomologyOverField k f ((AlgebraicGeometry.Scheme.Modules.pushforward
       (normalizationOverField k f)).obj
       (SheafOfModules.unit (normalizationSchemeOverField k f).ringCatSheaf)) 0) =
       Module.finrank k Γ(normalizationSchemeOverField k f, ⊤) :=
@@ -560,14 +562,14 @@ over `k` with normalization `ν : X^ν ⟶ X`, let `s` be a singular point, `A =
 `A`. This is `Stacks.Curves.finrank_le_two_mul_finrank_quotient_range` and
 `Stacks.Curves.finrank_residueField_eq_one_of_finrank_quotient_range_add_one_eq` at `A → B`, the
 stalk `𝒬_s` being `B / A` by [Stacks, Tag 0C1R]. -/
-theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈ singularLocus X)
-    (hfin : FiniteDimensional k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+theorem normalization_stalk_count [IsCurve k f] [AlgebraicGeometry.IsProper f] (s : X) (hs : s ∈ singularLocus X)
+    (hfin : FiniteDimensional k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         f.appTop ≫ X.presheaf.germ ⊤ s trivial).hom).obj (OXModule.stalk
           (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)) s))) :
     letI : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
     letI : Algebra k (X.residueField s) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation s).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation s).hom.toAlgebra
     letI := normalizationPushforwardStalkAlgebra X
       (finite_irreducibleComponents_of_locallyOfFiniteType k f) s
     letI : Algebra Γ(normalizationSchemeOverField k f, ⊤) (normalizationPushforwardStalk X
@@ -575,11 +577,11 @@ theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈
       (((normalizationOverField k f).base _*
         (normalizationSchemeOverField k f).presheaf).germ ⊤ s trivial).hom.toAlgebra
     Module.finrank k Γ(normalizationSchemeOverField k f, ⊤) ≤ 2 * Module.finrank k
-        ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+        ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
           f.appTop ≫ X.presheaf.germ ⊤ s trivial).hom).obj (OXModule.stalk
             (normalizationQuotient X
               (finite_irreducibleComponents_of_locallyOfFiniteType k f)) s)) ∧
-      (Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+      (Module.finrank k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
           f.appTop ≫ X.presheaf.germ ⊤ s trivial).hom).obj (OXModule.stalk
             (normalizationQuotient X
               (finite_irreducibleComponents_of_locallyOfFiniteType k f)) s)) + 1 =
@@ -604,9 +606,9 @@ theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈
               (normalizationPushforwardStalk X
                 (finite_irreducibleComponents_of_locallyOfFiniteType k f) s))) := by
   let algΓ : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
   let algκ : Algebra k (X.residueField s) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation s).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation s).hom.toAlgebra
   set hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
   let algAB := normalizationPushforwardStalkAlgebra X hX s
   let algΓB : Algebra Γ(normalizationSchemeOverField k f, ⊤)
@@ -617,14 +619,14 @@ theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈
   have hcl : IsClosed ({s} : Set X) :=
     NormalizationQuotientDirectSum.isClosed_singleton_of_not_mem_regularLocus
       X hdim.le s hs
-  have : IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
+  have : AlgebraicGeometry.IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
   have hV : IsVariety k (normalizationOverField k f ≫ f) := isVariety_normalizationOverField k f
-  have : IsIntegral (normalizationSchemeOverField k f) := hV.toIsIntegral
-  have : IsProper (normalizationOverField k f ≫ f) := isProper_normalizationOverField_comp k f
+  have : AlgebraicGeometry.IsIntegral (normalizationSchemeOverField k f) := hV.toIsIntegral
+  have : AlgebraicGeometry.IsProper (normalizationOverField k f ≫ f) := isProper_normalizationOverField_comp k f
   obtain ⟨hΓfield, hΓfin⟩ := isField_and_finite_globalSections k (normalizationOverField k f ≫ f)
   let : Field Γ(normalizationSchemeOverField k f, ⊤) := hΓfield.toField
   let algA : Algebra k (X.presheaf.stalk s) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ s trivial).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ s trivial).hom.toAlgebra
   let algB : Algebra k (normalizationPushforwardStalk X hX s) :=
     ((algebraMap (X.presheaf.stalk s) _).comp (algebraMap k (X.presheaf.stalk s))).toAlgebra
   have : IsScalarTower k (X.presheaf.stalk s) (normalizationPushforwardStalk X hX s) :=
@@ -633,7 +635,7 @@ theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈
       (normalizationPushforwardStalk X hX s) :=
     IsScalarTower.of_algebraMap_eq fun c =>
       TopCat.Presheaf.stalkFunctor_map_germ_apply ⊤ s trivial (normalizationOverField k f).c
-        (f.appTop ((Scheme.ΓSpecIso (.of k)).inv c))
+        (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c))
   have : Module.Finite (X.presheaf.stalk s) (normalizationPushforwardStalk X hX s) :=
     Stacks.GlueSquishFactor.module_finite_stalk_pushforward (normalizationOverField k f) s
   have eκ : X.residueField s ≃ₗ[k] IsLocalRing.ResidueField (X.presheaf.stalk s) :=
@@ -644,7 +646,7 @@ theorem normalization_stalk_count [IsCurve k f] [IsProper f] (s : X) (hs : s ∈
   -- the stalk of the quotient is `B / A`
   have hN := isNagataScheme_of_locallyOfFiniteType_over_field k f
   obtain ⟨e0⟩ := normalizationQuotientStalk_linearEquiv_quotient_range X hX s
-  let e : ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+  let e : ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         f.appTop ≫ X.presheaf.germ ⊤ s trivial).hom).obj (OXModule.stalk
           (normalizationQuotient X hX) s)) ≃ₗ[k]
       (normalizationPushforwardStalk X hX s ⧸
@@ -693,40 +695,40 @@ point**, and at it the stalk of `𝒬 = ν_* 𝒪_{X^ν} / 𝒪_X` has dimension
 `k' = Γ(X^ν, 𝒪_{X^ν})`. The global sections of `𝒬` are the sum of its stalks at the singular
 points, of total dimension `[k' : k] - 1`, while each singular point contributes at least
 `[k' : k] / 2` by `AlgebraicGeometry.normalization_stalk_count`. -/
-theorem exists_singularLocus_eq_singleton [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+theorem exists_singularLocus_eq_singleton [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hsing : (singularLocus X).Nonempty) (hgenus : genus f = 0) :
     letI : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
     ∃ x : X, singularLocus X = {x} ∧
-      FiniteDimensional k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+      FiniteDimensional k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom).obj (OXModule.stalk
           (normalizationQuotient X (finite_irreducibleComponents_of_locallyOfFiniteType k f)) x)) ∧
-      Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+      Module.finrank k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
           f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom).obj (OXModule.stalk
             (normalizationQuotient X
               (finite_irreducibleComponents_of_locallyOfFiniteType k f)) x)) + 1 =
         Module.finrank k Γ(normalizationSchemeOverField k f, ⊤) := by
   classical
   let algΓ : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
   set hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
   have hQcoh := isCoherent_normalizationQuotient k f
   have hQsupp := topologicalKrullDim_supp_normalizationQuotient_le_zero k f
   have hsupp := supp_normalizationQuotient k f
   have hcount := (normalization_cohomology_of_genus_eq_zero k f hgenus).2
-  let : Fintype ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)) :=
+  let : Fintype ↥(SheafOfModules.supp (normalizationQuotient X hX)) :=
     (finite_supp_of_supp_le_zero k f _ hQsupp).fintype
   have hsum := @finrank_cohomologyOverField_zero_eq_sum_finrank_stalk k _ X f _ _ hQcoh hQsupp
-  have hφ : ∀ x : X, ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
+  have hφ : ∀ x : X, ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
       X.presheaf.germ ⊤ x trivial).hom =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom := fun x =>
-    congrArg (fun t : Γ(Spec (.of k), ⊤) ⟶ Γ(X, f ⁻¹ᵁ ⊤) =>
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ t ≫ X.presheaf.germ ⊤ x trivial).hom)
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial).hom := fun x =>
+    congrArg (fun t : Γ(AlgebraicGeometry.Spec (.of k), ⊤) ⟶ Γ(X, f ⁻¹ᵁ ⊤) =>
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ t ≫ X.presheaf.germ ⊤ x trivial).hom)
       (appLE_top_top_eq_appTop f (by simp))
   -- the dimension of the stalks
-  let d : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)) → ℕ := fun x =>
-    Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+  let d : ↥(SheafOfModules.supp (normalizationQuotient X hX)) → ℕ := fun x =>
+    Module.finrank k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       f.appTop ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
         (OXModule.stalk (normalizationQuotient X hX) x.val))
   have hsum' : Module.finrank k (cohomologyOverField k f (normalizationQuotient X hX) 0) =
@@ -734,20 +736,20 @@ theorem exists_singularLocus_eq_singleton [IsCurve k f] [IsProper f]
     rw [hsum]
     exact Finset.sum_congr rfl fun x _ => finrank_restrictScalars_congr (hφ x.val) _
   -- finite dimensionality of each stalk
-  have hfinS : ∀ x : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)),
-      FiniteDimensional k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+  have hfinS : ∀ x : ↥(SheafOfModules.supp (normalizationQuotient X hX)),
+      FiniteDimensional k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         f.appTop ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
           (OXModule.stalk (normalizationQuotient X hX) x.val)) := by
     intro x
     exact finiteDimensional_restrictScalars_congr (hφ x.val) _
       (@finiteDimensional_stalk_of_supp_le_zero k _ X f _ _ hQcoh hQsupp x)
-  have hlow : ∀ x : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)),
+  have hlow : ∀ x : ↥(SheafOfModules.supp (normalizationQuotient X hX)),
       Module.finrank k Γ(normalizationSchemeOverField k f, ⊤) ≤ 2 * d x := fun x =>
     (normalization_stalk_count k f x.val (hsupp ▸ x.property) (hfinS x)).1
   -- there is only one singular point
   obtain ⟨x, hx⟩ := hsing
-  have hxS : x ∈ _root_.SheafOfModules.supp (normalizationQuotient X hX) := hsupp ▸ hx
-  have huniq : ∀ y : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)), y = ⟨x, hxS⟩ := by
+  have hxS : x ∈ SheafOfModules.supp (normalizationQuotient X hX) := hsupp ▸ hx
+  have huniq : ∀ y : ↥(SheafOfModules.supp (normalizationQuotient X hX)), y = ⟨x, hxS⟩ := by
     intro y
     by_contra hne
     have h2 : d y + d ⟨x, hxS⟩ ≤ ∑ z, d z := by
@@ -792,20 +794,20 @@ The isomorphism `X' ≅ 𝐏¹_{k'}` comes from the degree-one invertible module
 `x'` by `AlgebraicGeometry.exists_iso_projectiveLine_of_invertibleCurveDegree_eq_one`. -/
 @[stacks 0DJB]
 theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [IsProper f]
-    [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f] [AlgebraicGeometry.IsProper f]
+    [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
     (hsing : (singularLocus X).Nonempty) (hgenus : genus f = 0) :
     ∃ (k' : Type u) (_ : Field k') (_ : Algebra k k')
-      (f' : normalizationSchemeOverField k f ⟶ Spec (.of k'))
-      (x' : Spec (.of k') ⟶ normalizationSchemeOverField k f) (x : Spec (.of k) ⟶ X),
+      (f' : normalizationSchemeOverField k f ⟶ AlgebraicGeometry.Spec (.of k'))
+      (x' : AlgebraicGeometry.Spec (.of k') ⟶ normalizationSchemeOverField k f) (x : AlgebraicGeometry.Spec (.of k) ⟶ X),
       -- the diagram commutes
-      normalizationOverField k f ≫ f = f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) ∧
-      x' ≫ normalizationOverField k f = Spec.map (CommRingCat.ofHom (algebraMap k k')) ≫ x ∧
+      normalizationOverField k f ≫ f = f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) ∧
+      x' ≫ normalizationOverField k f = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k')) ≫ x ∧
       -- (1)
       (Module.Finite k k' ∧ 1 < Module.finrank k k') ∧
       -- (2)
       (∃ e : normalizationSchemeOverField k f ≅
-          Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k' 1),
+          AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading k' 1),
         e.hom ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k' 1 = f') ∧
       -- (3)
       x' ≫ f' = 𝟙 _ ∧
@@ -839,20 +841,20 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
   have hx : x ∈ singularLocus X := by rw [hsingx]; rfl
   obtain ⟨-, hstalk⟩ := normalization_stalk_count k f x hx hfinx
   obtain ⟨hκ, hmax, hbij, hsub⟩ := hstalk hcountx
-  have : IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
+  have : AlgebraicGeometry.IsFinite (normalizationOverField k f) := isFinite_normalizationOverField k f
   have hV : IsVariety k (normalizationOverField k f ≫ f) := isVariety_normalizationOverField k f
-  have : IsIntegral (normalizationSchemeOverField k f) := hV.toIsIntegral
-  have : IsProper (normalizationOverField k f ≫ f) := isProper_normalizationOverField_comp k f
+  have : AlgebraicGeometry.IsIntegral (normalizationSchemeOverField k f) := hV.toIsIntegral
+  have : AlgebraicGeometry.IsProper (normalizationOverField k f ≫ f) := isProper_normalizationOverField_comp k f
   obtain ⟨hΓfield, hΓfin⟩ := isField_and_finite_globalSections k (normalizationOverField k f ≫ f)
   let : Field Γ(normalizationSchemeOverField k f, ⊤) := hΓfield.toField
   have : Nontrivial Γ(normalizationSchemeOverField k f, ⊤) := ⟨hΓfield.exists_pair_ne⟩
   let algΓ : Algebra k Γ(normalizationSchemeOverField k f, ⊤) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop).hom.toAlgebra
   -- `x` is a `k`-rational point
   let algκ : Algebra k (X.residueField x) :=
-    ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra
   have hψ : Function.Bijective
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom := by
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom := by
     have hinj : Function.Injective (Algebra.linearMap k (X.residueField x)) :=
       (algebraMap k (X.residueField x)).injective
     have : FiniteDimensional k (X.residueField x) :=
@@ -870,7 +872,7 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
   obtain ⟨y, hyuniq, e', he'⟩ := existsUnique_normalization_fiber_of_isMaximal hX x hmax
   obtain ⟨y, hy⟩ := y
   subst hy
-  set x₀ : Spec (.of k) ⟶ X := Spec.map (CommRingCat.ofHom
+  set x₀ : AlgebraicGeometry.Spec (.of k) ⟶ X := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (RingEquiv.ofBijective _ hψ).symm.toRingHom) ≫
       X.fromSpecResidueField (normalizationOverField k f y) with hx₀
   have hx₀f : x₀ ≫ f = 𝟙 _ := fromSpecResidueField_comp_eq_id_of_bijective k f _ hψ
@@ -889,29 +891,29 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
     rw [this]
     exact e'.symm.bijective.comp hbij
   -- the structure morphism of `X^ν` over `k' = Γ(X^ν, 𝒪)`
-  let f' : normalizationSchemeOverField k f ⟶ Spec (.of Γ(normalizationSchemeOverField k f, ⊤)) :=
+  let f' : normalizationSchemeOverField k f ⟶ AlgebraicGeometry.Spec (.of Γ(normalizationSchemeOverField k f, ⊤)) :=
     (normalizationSchemeOverField k f).toSpecΓ
-  have hf'top : (Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop =
+  have hf'top : (AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop =
       𝟙 _ := by
-    change (Scheme.ΓSpecIso Γ(normalizationSchemeOverField k f, ⊤)).inv ≫
+    change (AlgebraicGeometry.Scheme.ΓSpecIso Γ(normalizationSchemeOverField k f, ⊤)).inv ≫
       (normalizationSchemeOverField k f).toSpecΓ.appTop = 𝟙 _
-    rw [Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
+    rw [AlgebraicGeometry.Scheme.toSpecΓ_appTop, Iso.inv_hom_id]
   have hev' : Function.Bijective
-      ((Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫
       f'.appTop ≫ (normalizationSchemeOverField k f).Γevaluation y).hom := by
     rw [← Category.assoc, hf'top, Category.id_comp]
     exact hev
-  set x₀' : Spec (.of Γ(normalizationSchemeOverField k f, ⊤)) ⟶ normalizationSchemeOverField k f :=
-    Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
+  set x₀' : AlgebraicGeometry.Spec (.of Γ(normalizationSchemeOverField k f, ⊤)) ⟶ normalizationSchemeOverField k f :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
       (normalizationSchemeOverField k f).fromSpecResidueField y with hx₀'
   have hx₀'f' : x₀' ≫ f' = 𝟙 _ := fromSpecResidueField_comp_eq_id_of_bijective _ f' y hev'
   have hνf : normalizationOverField k f ≫ f =
-      f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) := by
-    apply ext_to_Spec
-    change (Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ (f' ≫ Spec.map (CommRingCat.ofHom
+      f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) := by
+    apply AlgebraicGeometry.ext_to_Spec
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (normalizationOverField k f ≫ f).appTop =
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k Γ(normalizationSchemeOverField k f, ⊤)))).appTop
-    rw [Scheme.Hom.comp_appTop (f := f'), ← Scheme.ΓSpecIso_inv_naturality_assoc, hf'top,
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop (f := f'), ← AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc, hf'top,
       Category.comp_id]
     rfl
   have hring : (normalizationOverField k f).residueFieldMap y ≫
@@ -921,49 +923,49 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
     ext t
     obtain ⟨c, rfl⟩ := hψ.2 t
     change (RingEquiv.ofBijective _ hev').symm ((normalizationOverField k f).residueFieldMap y
-      (X.Γevaluation _ (f.appTop ((Scheme.ΓSpecIso (.of k)).inv c)))) =
+      (X.Γevaluation _ (f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv c)))) =
       algebraMap k Γ(normalizationSchemeOverField k f, ⊤)
         ((RingEquiv.ofBijective _ hψ).symm (RingEquiv.ofBijective _ hψ c))
-    rw [RingEquiv.symm_apply_apply, RingEquiv.symm_apply_eq, Scheme.Γevaluation_naturality_apply]
+    rw [RingEquiv.symm_apply_apply, RingEquiv.symm_apply_eq, AlgebraicGeometry.Scheme.Γevaluation_naturality_apply]
     have h3 := ConcreteCategory.congr_hom hf'top
       (algebraMap k Γ(normalizationSchemeOverField k f, ⊤) c)
     change _ = (normalizationSchemeOverField k f).Γevaluation y
-      ((f'.appTop) ((Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv
+      ((f'.appTop) ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv
         (algebraMap k Γ(normalizationSchemeOverField k f, ⊤) c)))
     simp only [CommRingCat.comp_apply, CommRingCat.id_apply] at h3
     rw [h3]
     rfl
-  have hsq' : Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
-      Spec.map ((normalizationOverField k f).residueFieldMap y) =
-      Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) ≫
-        Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hψ).symm.toRingHom) := by
-    rw [← Spec.map_comp, ← Spec.map_comp]
-    exact congrArg Spec.map hring
+  have hsq' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
+      AlgebraicGeometry.Spec.map ((normalizationOverField k f).residueFieldMap y) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hψ).symm.toRingHom) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg AlgebraicGeometry.Spec.map hring
   have hsq : x₀' ≫ normalizationOverField k f =
-      Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) ≫ x₀ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) ≫ x₀ := by
     calc x₀' ≫ normalizationOverField k f
-        = Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
+        = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
             ((normalizationSchemeOverField k f).fromSpecResidueField y ≫
               normalizationOverField k f) := Category.assoc _ _ _
-      _ = Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
-            (Spec.map ((normalizationOverField k f).residueFieldMap y) ≫
+      _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
+            (AlgebraicGeometry.Spec.map ((normalizationOverField k f).residueFieldMap y) ≫
               X.fromSpecResidueField (normalizationOverField k f y)) := by
-          rw [Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
-      _ = (Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
-            Spec.map ((normalizationOverField k f).residueFieldMap y)) ≫
+          rw [AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField]
+      _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hev').symm.toRingHom) ≫
+            AlgebraicGeometry.Spec.map ((normalizationOverField k f).residueFieldMap y)) ≫
               X.fromSpecResidueField (normalizationOverField k f y) := (Category.assoc _ _ _).symm
-      _ = (Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) ≫
-            Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hψ).symm.toRingHom)) ≫
+      _ = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))) ≫
+            AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingEquiv.ofBijective _ hψ).symm.toRingHom)) ≫
               X.fromSpecResidueField (normalizationOverField k f y) := by rw [hsq']
       _ = _ := Category.assoc _ _ _
-  have hdpos : 0 < Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+  have hdpos : 0 < Module.finrank k ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       f.appTop ≫ X.presheaf.germ ⊤ (normalizationOverField k f y) trivial).hom).obj (OXModule.stalk
         (normalizationQuotient X hX) (normalizationOverField k f y))) := by
     have hne := (normalizationQuotientStalk_nonzero_iff_mem_singularLocus X
       (isNagataScheme_of_locallyOfFiniteType_over_field k f)
       (IsCurve.topologicalKrullDim_eq_one (k := k) f) _).mpr hx
     rw [ModuleCat.isZero_iff_subsingleton, not_subsingleton_iff_nontrivial] at hne
-    have : Nontrivial ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
+    have : Nontrivial ((ModuleCat.restrictScalars ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       f.appTop ≫ X.presheaf.germ ⊤ (normalizationOverField k f y) trivial).hom).obj (OXModule.stalk
         (normalizationQuotient X hX) (normalizationOverField k f y))) := hne
     exact Module.finrank_pos
@@ -1003,19 +1005,19 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
     skyscraperModuleIsoOfIso (normalizationOverField k f y) eN.toModuleIso
   -- `X^ν` is a projective line over `k'`
   have hP1 : ∃ e : normalizationSchemeOverField k f ≅
-      Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading
+      AlgebraicGeometry.Proj (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading
         Γ(normalizationSchemeOverField k f, ⊤) 1),
       e.hom ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff
         Γ(normalizationSchemeOverField k f, ⊤) 1 = f' := by
     have : IsNormal (normalizationSchemeOverField k f) := Scheme.isNormal_normalizationScheme X hX
     have hdim' : topologicalKrullDim (normalizationSchemeOverField k f) = 1 :=
       (isCurve_normalizationOverField_comp k f).topologicalKrullDim_eq_one
-    have : IsProper (f' ≫ Spec.map (CommRingCat.ofHom
+    have : AlgebraicGeometry.IsProper (f' ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k Γ(normalizationSchemeOverField k f, ⊤)))) := hνf ▸ inferInstance
-    have : IsProper f' := IsProper.of_comp f' (Spec.map (CommRingCat.ofHom
+    have : AlgebraicGeometry.IsProper f' := AlgebraicGeometry.IsProper.of_comp f' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (algebraMap k Γ(normalizationSchemeOverField k f, ⊤))))
     have : IsIso
-        ((Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop) := by
+        ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop) := by
       rw [hf'top]; infer_instance
     have hgenus' : genus f' = 0 := by
       have h1 := (normalization_cohomology_of_genus_eq_zero k f hgenus).1
@@ -1035,7 +1037,7 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
       { topologicalKrullDim_eq_one := hdim' }
     let : Algebra Γ(normalizationSchemeOverField k f, ⊤)
         ((normalizationSchemeOverField k f).residueField y) :=
-      ((Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of Γ(normalizationSchemeOverField k f, ⊤))).inv ≫ f'.appTop ≫
         (normalizationSchemeOverField k f).Γevaluation y).hom.toAlgebra
     have hκy : Module.finrank Γ(normalizationSchemeOverField k f, ⊤)
         ((normalizationSchemeOverField k f).residueField y) = 1 := by
@@ -1054,3 +1056,4 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
 end AlgebraicGeometry
 
 end
+end Stacks

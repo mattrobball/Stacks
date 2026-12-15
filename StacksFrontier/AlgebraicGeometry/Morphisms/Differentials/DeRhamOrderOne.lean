@@ -40,9 +40,10 @@ relative to the first of them.
 * [Stacks Project, Tag 0FKQ](https://stacks.math.columbia.edu/tag/0FKQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -75,8 +76,9 @@ theorem isGlobalDiffOpOfOrder_comp_structureMap (ψ : O₀ ⟶ O₁) (φ : O₁ 
 end DiffOp
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (a : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ S)
 
 /-- **The structure-sheaf component `a^♯` of a morphism of schemes factors through the unit of
 the inverse-image adjunction** followed by the direct image of the structural map
@@ -148,7 +150,7 @@ inverse images.** Hence a local section of `𝒪_X` which is a scalar for
 theorem inverseImageRingCatComparison_comp :
     inverseImageRingCatComparison a ≫
         SheafOfModules.underlyingRingHom (φ := inverseImageStructureMap a) =
-      a.relativeStructureSheafMap :=
+      (relativeStructureSheafMap a) :=
   (Adjunction.homEquiv_naturality_right_symm
       (TopCat.Sheaf.pullbackPushforwardAdjunction RingCat.{u} a.base)
       (X := S.ringCatSheaf)
@@ -167,7 +169,7 @@ theorem inverseImageRingCatComparison_comp :
 operator of order at most one on `X/S`**, that is, relative to the structural map
 `a⁻¹𝒪_S ⟶ 𝒪_X` of sheaves of rings. -/
 theorem deRhamGlobalOp_isGlobalDiffOpOfOrder_one (p : ℕ) :
-    DiffOp.IsGlobalDiffOpOfOrder a.relativeStructureSheafMap 1
+    DiffOp.IsGlobalDiffOpOfOrder (relativeStructureSheafMap a) 1
       (SheafOfModules.deRhamGlobalOp (deRhamAlgebras a) p) :=
   Eq.mp
     (congrArg (fun φ => DiffOp.IsGlobalDiffOpOfOrder φ 1
@@ -180,3 +182,4 @@ theorem deRhamGlobalOp_isGlobalDiffOpOfOrder_one (p : ℕ) :
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

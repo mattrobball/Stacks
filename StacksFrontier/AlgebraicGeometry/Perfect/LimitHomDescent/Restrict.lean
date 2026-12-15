@@ -34,7 +34,7 @@ restrictions to the affine opens.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-open TopologicalSpace RingedSpaceModuleAdjunction
+open TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.ExtensionByZero (derivedRestriction derivedExtensionRestriction)
 open Stacks.DerivedPullback (schemeFactorIso schemeFactorHom)

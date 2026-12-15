@@ -31,11 +31,13 @@ at a time.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace Module.Descent
+open scoped _root_.Module
 
 /-- The reduction of an étale ring map modulo an ideal and its extension is étale
 (`RingHom.Etale.quotientMap`), for an ideal given up to equality. -/
@@ -325,3 +327,4 @@ theorem isNerveReduction_bot_of_fg_of_le_nilradical (δ : C →ₐ[R] B)
 end Nerve
 
 end Module.Descent
+end Stacks

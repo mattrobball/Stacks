@@ -76,7 +76,7 @@ This is Stacks Project, Tag 0BTY read on the small étale site; the content is
 `Stacks.Etale.bijective_pullbackHom_of_universalHomeomorphism`. -/
 @[stacks 0BTY "fullness of base change on the small étale site"]
 instance smallEtaleBaseChange_full_of_universalHomeomorphism (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : (smallEtaleBaseChange f).Full where
+    [AlgebraicGeometry.UniversalHomeomorphism f] : (smallEtaleBaseChange f).Full where
   map_surjective {V W} a := by
     have hW : Etale ((Scheme.Etale.forget Y).obj W).hom := W.prop
     obtain ⟨b₀, hb₀⟩ := (Stacks.Etale.bijective_pullbackHom_of_universalHomeomorphism f
@@ -90,7 +90,7 @@ instance smallEtaleBaseChange_full_of_universalHomeomorphism (f : X ⟶ Y)
 /-- **Base change along a universal homeomorphism is fully faithful on small étale sites.**
 This is the hom-level half of Stacks Project, Tag 04DZ. -/
 noncomputable def smallEtaleBaseChangeFullyFaithful_of_universalHomeomorphism (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : (smallEtaleBaseChange f).FullyFaithful :=
+    [AlgebraicGeometry.UniversalHomeomorphism f] : (smallEtaleBaseChange f).FullyFaithful :=
   have := smallEtaleBaseChange_faithful_of_universalHomeomorphism f
   Functor.FullyFaithful.ofFullyFaithful _
 
@@ -103,7 +103,7 @@ Full faithfulness is now unconditional, by
 `Stacks.EtaleCohomology.smallEtaleBaseChangeFullyFaithful_of_universalHomeomorphism`, so this
 is the precise form in which Stacks Project, Tag 04DZ is still open in this development. -/
 theorem isEquivalence_of_universalHomeomorphism_of_essSurj (f : X ⟶ Y)
-    [UniversalHomeomorphism f] [(smallEtaleBaseChange f).EssSurj] :
+    [AlgebraicGeometry.UniversalHomeomorphism f] [(smallEtaleBaseChange f).EssSurj] :
     (smallEtaleBaseChange f).IsEquivalence :=
   have := smallEtaleBaseChange_faithful_of_universalHomeomorphism f
   { }
@@ -123,7 +123,7 @@ carried in
 the single statement that base change is cover-dense, spelled out in
 `Stacks.EtaleCohomology.isCoverDense_smallEtaleBaseChange_iff`. -/
 theorem isDenseSubsite_of_universalHomeomorphism_of_isCoverDense (f : X ⟶ Y)
-    [UniversalHomeomorphism f]
+    [AlgebraicGeometry.UniversalHomeomorphism f]
     [(smallEtaleBaseChange f).IsCoverDense (smallEtaleTopology X)] :
     (smallEtaleBaseChange f).IsDenseSubsite
       (smallEtaleTopology Y) (smallEtaleTopology X) :=

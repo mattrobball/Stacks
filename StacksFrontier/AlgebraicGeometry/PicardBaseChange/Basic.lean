@@ -107,7 +107,7 @@ map, let `M` be an `R`-module and let `f : M →ₗ[R] N` exhibit the `S`-module
 change of `M`. If `N` is an invertible `S`-module then `M` is an invertible `R`-module.
 
 This is the algebraic input of Tag 0CDX. -/
-theorem Module.Invertible.of_isBaseChange_of_faithfullyFlat
+theorem _root_.Stacks.Module.Invertible.of_isBaseChange_of_faithfullyFlat
     {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S]
     {M : Type w} [AddCommGroup M] [Module R M]
@@ -117,9 +117,9 @@ theorem Module.Invertible.of_isBaseChange_of_faithfullyFlat
   have : Module.Finite S (S ⊗[R] M) := Module.Finite.equiv hf.equiv.symm
   have : Module.Finite R M := Module.Finite.of_finite_tensorProduct_of_faithfullyFlat S
   have : Module.Projective R M :=
-    Module.Projective.of_finite_of_isBaseChange_of_faithfullyFlat f hf
+    Stacks.Module.Projective.of_finite_of_isBaseChange_of_faithfullyFlat f hf
   have : Module.Flat R M := Module.Flat.of_projective
-  have hN := ((Module.finite_projective_rankAtStalk_one_tfae_invertible_exists_tensor_inverse.{v,
+  have hN := ((Stacks.Module.finite_projective_rankAtStalk_one_tfae_invertible_exists_tensor_inverse.{v,
     t, 0} S N).1.out 2 1).mp ‹Module.Invertible S N›
   have key : Module.Finite R M ∧ Module.Projective R M ∧
       Module.rankAtStalk (R := R) M = Function.const (PrimeSpectrum R) 1 := by
@@ -127,14 +127,14 @@ theorem Module.Invertible.of_isBaseChange_of_faithfullyFlat
     obtain ⟨q, rfl⟩ := PrimeSpectrum.comap_surjective_of_faithfullyFlat (A := R) (B := S) p
     rw [← Module.rankAtStalk_isBaseChange hf q, hN.2.2]
     rfl
-  exact ((Module.finite_projective_rankAtStalk_one_tfae_invertible_exists_tensor_inverse.{u, w, 0}
+  exact ((Stacks.Module.finite_projective_rankAtStalk_one_tfae_invertible_exists_tensor_inverse.{u, w, 0}
     R M).1.out 1 2).mp key
 
 /-- A module whose base change along a faithfully flat ring map is free of rank one is
 invertible. This is the form in which Tag 0CDX uses descent of invertibility: the base change of
 `Γ(X, L)` to `Γ(X_B, 𝒪_{X_B})` is trivial because the pullback of `L` to `X_B` is. -/
 @[sga "4½ Arcata 1.4.2" "special case"]
-theorem Module.Invertible.of_trivial_baseChange_of_faithfullyFlat
+theorem _root_.Stacks.Module.Invertible.of_trivial_baseChange_of_faithfullyFlat
     {R : Type u} [CommRing R] {S : Type v} [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S]
     {M : Type w} [AddCommGroup M] [Module R M]
@@ -142,7 +142,7 @@ theorem Module.Invertible.of_trivial_baseChange_of_faithfullyFlat
     (f : M →ₗ[R] N) (hf : IsBaseChange S f) (hN : Nonempty (N ≃ₗ[S] S)) :
     Module.Invertible R M :=
   let : Module.Invertible S N := Module.Invertible.congr hN.some.symm
-  Module.Invertible.of_isBaseChange_of_faithfullyFlat f hf
+  Stacks.Module.Invertible.of_isBaseChange_of_faithfullyFlat f hf
 
 /-- A pairing of two invertible modules with values in the base ring that becomes surjective
 after a faithfully flat base change is an isomorphism, with the given pairing as its underlying
@@ -152,7 +152,7 @@ This is the multiplication clause of Tag 0CDX: the map
 `Γ(X, L) ⊗ Γ(X, L^{⊗ -1}) → Γ(X, 𝒪_X)` is surjective over `X_B`, because `L` becomes trivial
 there, and the two factors are invertible by the first two clauses. Surjectivity suffices to
 conclude because a surjection between invertible modules is bijective. -/
-theorem Module.Invertible.exists_mulEquiv_of_lTensor_surjective
+theorem _root_.Stacks.Module.Invertible.exists_mulEquiv_of_lTensor_surjective
     {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
     [Module.FaithfullyFlat R S] {M : Type w} [AddCommGroup M] [Module R M]
     [Module.Invertible R M] {N : Type t} [AddCommGroup N] [Module R N] [Module.Invertible R N]

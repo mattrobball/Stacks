@@ -75,7 +75,9 @@ image.
 
 @[expose] public section
 
+namespace Stacks
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 section Tower
 
@@ -85,49 +87,49 @@ variable (R : Type*) [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
 /-- The canonical alternating map `v ↦ v 0 ∧ ⋯ ∧ v (n-1)` into the exterior power over `S`,
 read as an `R`-alternating map: an `S`-multilinear map is `R`-multilinear through `R → S`. -/
 noncomputable def ιMultiRestrictScalars : M [⋀^Fin n]→ₗ[R] ⋀[S]^n M where
-  toMultilinearMap := (ιMulti S n).toMultilinearMap.restrictScalars R
-  map_eq_zero_of_eq' v _ _ h hij := (ιMulti S n).map_eq_zero_of_eq v h hij
+  toMultilinearMap := (exteriorPower.ιMulti S n).toMultilinearMap.restrictScalars R
+  map_eq_zero_of_eq' v _ _ h hij := (exteriorPower.ιMulti S n).map_eq_zero_of_eq v h hij
 
 /-- Restricting the scalars does not change the underlying function. -/
 @[simp]
 theorem ιMultiRestrictScalars_apply (v : Fin n → M) :
-    ιMultiRestrictScalars R S M n v = ιMulti S n v :=
+    ιMultiRestrictScalars R S M n v = exteriorPower.ιMulti S n v :=
   rfl
 
 /-- The comparison map `⋀ⁿ_R(M) → ⋀ⁿ_S(M)` between the exterior powers of `M` over the two
 rings of the tower, induced by the universal property over `R` from the wedge over `S`. -/
 noncomputable def towerMap : ⋀[R]^n M →ₗ[R] ⋀[S]^n M :=
-  alternatingMapLinearEquiv (ιMultiRestrictScalars R S M n)
+  exteriorPower.alternatingMapLinearEquiv (ιMultiRestrictScalars R S M n)
 
 /-- The comparison map carries the wedge `v 0 ∧ ⋯ ∧ v (n-1)` formed over `R` to the wedge of
 the same family formed over `S`. -/
 @[simp]
-theorem towerMap_ιMulti (v : Fin n → M) : towerMap R S M n (ιMulti R n v) = ιMulti S n v :=
-  alternatingMapLinearEquiv_apply_ιMulti _ v
+theorem towerMap_ιMulti (v : Fin n → M) : towerMap R S M n (exteriorPower.ιMulti R n v) = exteriorPower.ιMulti S n v :=
+  exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ v
 
 /-- The comparison map is surjective in every degree: the wedges span the exterior power over
 `S`, hence also over `R` since `R → S` is surjective, and they are in the image. -/
 theorem towerMap_surjective (hsurj : Function.Surjective (algebraMap R S)) :
     Function.Surjective (towerMap R S M n) := by
-  have hspan : Submodule.span R (Set.range (ιMulti S n (M := M))) =
+  have hspan : Submodule.span R (Set.range (exteriorPower.ιMulti S n (M := M))) =
       (⊤ : Submodule R (⋀[S]^n M)) := by
-    rw [← Submodule.restrictScalars_span R S hsurj, ιMulti_span S n M,
+    rw [← Submodule.restrictScalars_span R S hsurj, exteriorPower.ιMulti_span S n M,
       Submodule.restrictScalars_top]
   rw [← LinearMap.range_eq_top, eq_top_iff, ← hspan, Submodule.span_le]
   rintro x ⟨v, rfl⟩
-  exact ⟨ιMulti R n v, towerMap_ιMulti R S M n v⟩
+  exact ⟨exteriorPower.ιMulti R n v, towerMap_ιMulti R S M n v⟩
 
 /-- In degree `0` the comparison map is the ring map `R → S` itself, read through the canonical
 identifications `⋀⁰_R(M) ≃ R` and `⋀⁰_S(M) ≃ S`. -/
 theorem zeroEquiv_towerMap (x : ⋀[R]^0 M) :
-    zeroEquiv S M (towerMap R S M 0 x) = algebraMap R S (zeroEquiv R M x) := by
-  obtain ⟨c, rfl⟩ := (zeroEquiv R M).symm.surjective x
-  have h1 : (zeroEquiv R M).symm 1 = ιMulti R 0 (fun i : Fin 0 => i.elim0) :=
-    (LinearEquiv.symm_apply_eq _).2 (zeroEquiv_ιMulti _).symm
-  have hx : (zeroEquiv R M).symm c = c • ιMulti R 0 (fun i : Fin 0 => i.elim0) := by
+    exteriorPower.zeroEquiv S M (towerMap R S M 0 x) = algebraMap R S (exteriorPower.zeroEquiv R M x) := by
+  obtain ⟨c, rfl⟩ := (exteriorPower.zeroEquiv R M).symm.surjective x
+  have h1 : (exteriorPower.zeroEquiv R M).symm 1 = exteriorPower.ιMulti R 0 (fun i : Fin 0 => i.elim0) :=
+    (LinearEquiv.symm_apply_eq _).2 (exteriorPower.zeroEquiv_ιMulti _).symm
+  have hx : (exteriorPower.zeroEquiv R M).symm c = c • exteriorPower.ιMulti R 0 (fun i : Fin 0 => i.elim0) := by
     rw [← h1, ← map_smul, smul_eq_mul, mul_one]
   rw [LinearEquiv.apply_symm_apply, hx, map_smul, towerMap_ιMulti, ← algebraMap_smul S c,
-    map_smul, zeroEquiv_ιMulti, smul_eq_mul, mul_one]
+    map_smul, exteriorPower.zeroEquiv_ιMulti, smul_eq_mul, mul_one]
 
 variable {R S M n}
 
@@ -136,12 +138,12 @@ slot of a wedge it already annihilates `M`. -/
 theorem smul_eq_zero_of_algebraMap_eq_zero (hn : 0 < n) {r : R}
     (hr : algebraMap R S r = 0) (x : ⋀[R]^n M) : r • x = 0 := by
   have key : (r • LinearMap.id : ⋀[R]^n M →ₗ[R] ⋀[R]^n M) = 0 := by
-    refine linearMap_ext (AlternatingMap.ext fun v => ?_)
+    refine exteriorPower.linearMap_ext (AlternatingMap.ext fun v => ?_)
     have hv : r • v ⟨0, hn⟩ = (0 : M) := by
       rw [← algebraMap_smul S r (v ⟨0, hn⟩), hr, zero_smul]
-    have hmove : ιMulti R n (Function.update v ⟨0, hn⟩ (r • v ⟨0, hn⟩)) = r • ιMulti R n v := by
+    have hmove : exteriorPower.ιMulti R n (Function.update v ⟨0, hn⟩ (r • v ⟨0, hn⟩)) = r • exteriorPower.ιMulti R n v := by
       rw [AlternatingMap.map_update_smul, Function.update_eq_self]
-    change r • ιMulti R n v = 0
+    change r • exteriorPower.ιMulti R n v = 0
     rw [← hmove, hv, AlternatingMap.map_update_zero]
   simpa using LinearMap.congr_fun key x
 
@@ -168,20 +170,20 @@ theorem towerMap_injective (hsurj : Function.Surjective (algebraMap R S)) (hn : 
       rw [map_mul, Function.surjInv_eq hsurj s, Algebra.smul_def]
     rw [h1, hsmul, mul_smul, hsmul' s x]
   let alt : M [⋀^Fin n]→ₗ[S] ⋀[R]^n M :=
-    { toFun := ιMulti R n
-      map_update_add' m i x y := (ιMulti R n).map_update_add m i x y
+    { toFun := exteriorPower.ιMulti R n
+      map_update_add' m i x y := (exteriorPower.ιMulti R n).map_update_add m i x y
       map_update_smul' m i s x := by
         obtain ⟨r, rfl⟩ := hsurj s
         rw [RingHom.id_apply, algebraMap_smul, algebraMap_smul, AlternatingMap.map_update_smul]
-      map_eq_zero_of_eq' v _ _ h hij := (ιMulti R n).map_eq_zero_of_eq v h hij }
-  have key : (alternatingMapLinearEquiv alt).restrictScalars R ∘ₗ towerMap R S M n =
+      map_eq_zero_of_eq' v _ _ h hij := (exteriorPower.ιMulti R n).map_eq_zero_of_eq v h hij }
+  have key : (exteriorPower.alternatingMapLinearEquiv alt).restrictScalars R ∘ₗ towerMap R S M n =
       LinearMap.id := by
     ext v
     simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearMap.coe_restrictScalars, towerMap_ιMulti, alternatingMapLinearEquiv_apply_ιMulti,
+      LinearMap.coe_restrictScalars, towerMap_ιMulti, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
       LinearMap.id_coe, id_eq]
     rfl
-  exact Function.LeftInverse.injective (g := alternatingMapLinearEquiv alt)
+  exact Function.LeftInverse.injective (g := exteriorPower.alternatingMapLinearEquiv alt)
     (LinearMap.congr_fun key)
 
 variable (R S M n)
@@ -198,13 +200,13 @@ noncomputable def towerEquiv (hsurj : Function.Surjective (algebraMap R S)) (hn 
 same family formed over `S`. -/
 @[simp]
 theorem towerEquiv_ιMulti (hsurj : Function.Surjective (algebraMap R S)) (hn : 0 < n)
-    (v : Fin n → M) : towerEquiv R S M n hsurj hn (ιMulti R n v) = ιMulti S n v :=
+    (v : Fin n → M) : towerEquiv R S M n hsurj hn (exteriorPower.ιMulti R n v) = exteriorPower.ιMulti S n v :=
   towerMap_ιMulti R S M n v
 
 /-- The inverse isomorphism carries the wedge formed over `S` to the wedge formed over `R`. -/
 @[simp]
 theorem towerEquiv_symm_ιMulti (hsurj : Function.Surjective (algebraMap R S)) (hn : 0 < n)
-    (v : Fin n → M) : (towerEquiv R S M n hsurj hn).symm (ιMulti S n v) = ιMulti R n v :=
+    (v : Fin n → M) : (towerEquiv R S M n hsurj hn).symm (exteriorPower.ιMulti S n v) = exteriorPower.ιMulti R n v :=
   (LinearEquiv.symm_apply_eq _).2 (towerEquiv_ιMulti R S M n hsurj hn v).symm
 
 end Tower
@@ -224,16 +226,17 @@ noncomputable def quotientEquiv (hn : 0 < n) : ⋀[R]^n M ≃ₗ[R] ⋀[R ⧸ I]
 same family formed over `R ⧸ I`. -/
 @[simp]
 theorem quotientEquiv_ιMulti (hn : 0 < n) (v : Fin n → M) :
-    quotientEquiv R I M n hn (ιMulti R n v) = ιMulti (R ⧸ I) n v :=
+    quotientEquiv R I M n hn (exteriorPower.ιMulti R n v) = exteriorPower.ιMulti (R ⧸ I) n v :=
   towerMap_ιMulti R (R ⧸ I) M n v
 
 /-- The inverse isomorphism carries the wedge formed over `R ⧸ I` to the wedge formed
 over `R`. -/
 @[simp]
 theorem quotientEquiv_symm_ιMulti (hn : 0 < n) (v : Fin n → M) :
-    (quotientEquiv R I M n hn).symm (ιMulti (R ⧸ I) n v) = ιMulti R n v :=
+    (quotientEquiv R I M n hn).symm (exteriorPower.ιMulti (R ⧸ I) n v) = exteriorPower.ιMulti R n v :=
   (LinearEquiv.symm_apply_eq _).2 (quotientEquiv_ιMulti R I M n hn v).symm
 
 end Quotient
 
 end exteriorPower
+end Stacks

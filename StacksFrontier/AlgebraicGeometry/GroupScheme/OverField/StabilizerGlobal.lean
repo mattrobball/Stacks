@@ -34,69 +34,71 @@ the data; on `V_i` it is `J_i` itself, because every `V(J_j)` stabilises `f` and
 * D. Perrin, *Schémas en groupes quasi-compacts sur un corps*, thèse, I §2 and IV §1.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory
-open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CartesianMonoidalCategory
+open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory _root_.TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- The closed subscheme `V(J)` of an affine open `V` of a scheme, as a morphism to the scheme. -/
-noncomputable def affineOpenSubschemeι {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
-    (J : Ideal Γ(X, V)) : Spec (CommRingCat.of (Γ(X, V) ⧸ J)) ⟶ X :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ hV.fromSpec
+noncomputable def affineOpenSubschemeι {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
+    (J : Ideal Γ(X, V)) : AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J)) ⟶ X :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ≫ hV.fromSpec
 
 /-- The preimage of `V` under the closed immersion `V(J) ⟶ X` is all of `V(J)`. -/
-theorem affineOpenSubschemeι_preimage {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+theorem affineOpenSubschemeι_preimage {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (J : Ideal Γ(X, V)) : affineOpenSubschemeι hV J ⁻¹ᵁ V = ⊤ := by
-  rw [affineOpenSubschemeι, Scheme.Hom.comp_preimage, hV.fromSpec_preimage_self,
-    Scheme.Hom.preimage_top]
+  rw [affineOpenSubschemeι, AlgebraicGeometry.Scheme.Hom.comp_preimage, hV.fromSpec_preimage_self,
+    AlgebraicGeometry.Scheme.Hom.preimage_top]
 
 /-- On sections, the map `Γ(X, V) ⟶ Γ(V(J), ⊤)` induced by `V(J) ⟶ X` is the quotient map
 `Γ(X, V) ⟶ Γ(X, V) ⧸ J` followed by the inverse of `Scheme.ΓSpecIso`. -/
-theorem affineOpenSubschemeι_appLE {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+theorem affineOpenSubschemeι_appLE {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (J : Ideal Γ(X, V)) (e : ⊤ ≤ affineOpenSubschemeι hV J ⁻¹ᵁ V) :
     (affineOpenSubschemeι hV J).appLE V ⊤ e =
-      CommRingCat.ofHom (Ideal.Quotient.mk J) ≫ (Scheme.ΓSpecIso _).inv := by
+      CommRingCat.ofHom (Ideal.Quotient.mk J) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso _).inv := by
   have e₁ : ⊤ ≤ hV.fromSpec ⁻¹ᵁ V := hV.fromSpec_preimage_self.ge
-  have e₂ : (⊤ : (Spec (CommRingCat.of (Γ(X, V) ⧸ J))).Opens) ≤
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ⁻¹ᵁ ⊤ := le_top
-  have hsplit := Scheme.Hom.appLE_comp_appLE (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
+  have e₂ : (⊤ : (AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J))).Opens) ≤
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)) ⁻¹ᵁ ⊤ := le_top
+  have hsplit := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
     hV.fromSpec V ⊤ ⊤ e₁ e₂
-  have hfrom : hV.fromSpec.appLE V ⊤ e₁ = (Scheme.ΓSpecIso Γ(X, V)).inv := by
-    simp only [Scheme.Hom.appLE, IsAffineOpen.fromSpec_app_self, Category.assoc,
+  have hfrom : hV.fromSpec.appLE V ⊤ e₁ = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv := by
+    simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.IsAffineOpen.fromSpec_app_self, Category.assoc,
       ← Functor.map_comp]
     convert Category.comp_id _
     exact (congrArg _ (Subsingleton.elim _ _)).trans (CategoryTheory.Functor.map_id _ _)
-  have hspec : (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appLE ⊤ ⊤ e₂ =
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop := by
-    simp only [Scheme.Hom.appLE, Scheme.Hom.appTop]
-    rw [show (Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map (homOfLE e₂).op = 𝟙 _ from
-      (congrArg (Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map
+  have hspec : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appLE ⊤ ⊤ e₂ =
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop := by
+    simp only [AlgebraicGeometry.Scheme.Hom.appLE, AlgebraicGeometry.Scheme.Hom.appTop]
+    rw [show (AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map (homOfLE e₂).op = 𝟙 _ from
+      (congrArg (AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map
         (Subsingleton.elim (homOfLE e₂).op (𝟙 _))).trans (CategoryTheory.Functor.map_id _ _)]
     exact Category.comp_id _
   calc (affineOpenSubschemeι hV J).appLE V ⊤ e
       = hV.fromSpec.appLE V ⊤ e₁ ≫
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appLE ⊤ ⊤ e₂ := hsplit.symm
-    _ = (Scheme.ΓSpecIso Γ(X, V)).inv ≫
-          (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop := by rw [hfrom, hspec]
-    _ = _ := (Scheme.ΓSpecIso_inv_naturality _).symm
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appLE ⊤ ⊤ e₂ := hsplit.symm
+    _ = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, V)).inv ≫
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))).appTop := by rw [hfrom, hspec]
+    _ = _ := (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality _).symm
 
 /-- The kernel of the map on sections over `V` induced by `V(J) ⟶ X` is `J`. -/
-theorem ker_app_affineOpenSubschemeι {X : Scheme.{u}} {V : X.Opens} (hV : IsAffineOpen V)
+theorem ker_app_affineOpenSubschemeι {X : AlgebraicGeometry.Scheme.{u}} {V : X.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (J : Ideal Γ(X, V)) : RingHom.ker ((affineOpenSubschemeι hV J).app V).hom = J := by
   ext x
   have e := (affineOpenSubschemeι_preimage hV J).ge
   have hsplit : (affineOpenSubschemeι hV J).appLE V ⊤ e =
       (affineOpenSubschemeι hV J).app V ≫
-        (Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map (homOfLE e).op := rfl
+        (AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map (homOfLE e).op := rfl
   have hiso : Function.Injective
-      ((Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map (homOfLE e).op).hom := by
+      ((AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map (homOfLE e).op).hom := by
     have : (homOfLE e).op = eqToHom (by rw [affineOpenSubschemeι_preimage]) := Subsingleton.elim _ _
     rw [this]
-    exact (asIso ((Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map
+    exact (asIso ((AlgebraicGeometry.Spec (CommRingCat.of (Γ(X, V) ⧸ J))).presheaf.map
       (eqToHom (by rw [affineOpenSubschemeι_preimage])))).commRingCatIsoToRingEquiv.injective
   rw [RingHom.mem_ker]
   constructor
@@ -105,27 +107,27 @@ theorem ker_app_affineOpenSubschemeι {X : Scheme.{u}} {V : X.Opens} (hV : IsAff
       rw [hsplit, CommRingCat.comp_apply, hx, map_zero]
     rw [affineOpenSubschemeι_appLE, CommRingCat.comp_apply] at this
     have h2 :=
-      (Scheme.ΓSpecIso (CommRingCat.of (Γ(X, V) ⧸ J))).commRingCatIsoToRingEquiv.symm.injective
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Γ(X, V) ⧸ J))).commRingCatIsoToRingEquiv.symm.injective
       (this.trans (map_zero _).symm)
     exact Ideal.Quotient.eq_zero_iff_mem.mp h2
   · intro hx
     refine hiso ?_
     rw [map_zero, ← CommRingCat.comp_apply, ← hsplit, affineOpenSubschemeι_appLE,
       CommRingCat.comp_apply]
-    change (Scheme.ΓSpecIso (CommRingCat.of (Γ(X, V) ⧸ J))).inv.hom
+    change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Γ(X, V) ⧸ J))).inv.hom
       (Ideal.Quotient.mk J x) = 0
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
 
 /-- **An ideal sheaf which is finitely generated on an affine cover is finitely generated on every
 affine open.** -/
-theorem Scheme.IdealSheafData.fg_of_iSup_eq_top {X : Scheme.{u}} (K : X.IdealSheafData)
+theorem Scheme.IdealSheafData.fg_of_iSup_eq_top {X : AlgebraicGeometry.Scheme.{u}} (K : X.IdealSheafData)
     {n : Type*} (W : n → X.affineOpens) (hW : ⨆ i, (W i : X.Opens) = ⊤)
     (hfg : ∀ i, (K.ideal (W i)).FG) (V : X.affineOpens) : (K.ideal V).FG := by
   have : ∀ x : V.val, ∃ (i : n) (r : Γ(X, V.val)) (rW : Γ(X, W i)),
       X.basicOpen r = X.basicOpen rW ∧ x.val ∈ X.basicOpen r := by
     intro ⟨x, hxV⟩
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp (hW.ge (Set.mem_univ x))
-    exact ⟨i, exists_basicOpen_le_affine_inter V.property (W i).property _ ⟨hxV, hi⟩⟩
+    exact ⟨i, AlgebraicGeometry.exists_basicOpen_le_affine_inter V.property (W i).property _ ⟨hxV, hi⟩⟩
   choose i r rW e hxr using this
   have hspan : Ideal.span (Set.range r) = ⊤ := by
     rw [← V.property.self_le_iSup_basicOpen_iff]
@@ -161,13 +163,13 @@ theorem Scheme.IdealSheafData.fg_of_iSup_eq_top {X : Scheme.{u}} (K : X.IdealShe
 
 section Stabilizer
 
-variable {k : Type u} [Field k] {G T : Over (Spec (.of k))} [GrpObj G] {U V : G.left.Opens}
+variable {k : Type u} [Field k] {G T : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj G] {U V : G.left.Opens}
   {f : Γ(G.left, U)}
 
 /-- The fibre condition on universal chart data making the local representability apply: `b` is
 not nilpotent in any fibre over the chart. -/
 def StabilizerChartData.IsFibrewiseNonNilpotent (D : StabilizerChartData U V f)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V) : Prop :=
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V) : Prop :=
   letI := sectionsAlgebra G.hom U
   letI := sectionsAlgebra G.hom V
   ∀ p : PrimeSpectrum Γ(G.left, V), ¬ IsNilpotent
@@ -175,13 +177,13 @@ def StabilizerChartData.IsFibrewiseNonNilpotent (D : StabilizerChartData U V f)
       (IsScalarTower.toAlgHom k Γ(G.left, V) p.asIdeal.ResidueField)
       ((prodOpenTensorIso hU hV).inv D.b))
 
-variable (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+variable (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
   (hC : letI := sectionsAlgebra G.hom U
     ∀ (κ : Type u) [Field κ] [Algebra k κ] (z : Γ(G.left, U) ⊗[k] κ),
       z ∉ nonZeroDivisors (Γ(G.left, U) ⊗[k] κ) → IsNilpotent z)
 
 /-- A section pulled back along `φ` vanishes if it vanishes locally on a cover of `φ ⁻¹ᵁ W`. -/
-private theorem app_eq_zero_of_forall_exists_appLE_eq_zero {X Y : Scheme.{u}} (φ : X ⟶ Y)
+private theorem app_eq_zero_of_forall_exists_appLE_eq_zero {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y)
     (W : Y.Opens) (x : Γ(Y, W))
     (h : ∀ t ∈ φ ⁻¹ᵁ W, ∃ (V' : X.Opens) (_ : t ∈ V') (hle : V' ≤ φ ⁻¹ᵁ W),
       φ.appLE W V' hle x = 0) : φ.app W x = 0 := by
@@ -201,7 +203,7 @@ theorem StabilizerChartData.ideal_le_ker_app (D : StabilizerChartData U V f)
   intro x hx
   rw [RingHom.mem_ker]
   refine app_eq_zero_of_forall_exists_appLE_eq_zero _ _ _ fun t ht ↦ ?_
-  obtain ⟨V', hV', htV', hV'le⟩ := exists_isAffineOpen_mem_and_subset ht
+  obtain ⟨V', hV', htV', hV'le⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset ht
   have hst' := (rightStabilises_iff_forall_rightStabilisesOn φ U f).mp hst ⟨V', hV'⟩
   exact ⟨V', htV', hV'le, (D.rightStabilisesOn_iff hU hV hC hfib φ hV' hV'le).mp hst' hx⟩
 
@@ -211,19 +213,19 @@ every affine chart of the parameter scheme over the chart. -/
 theorem StabilizerChartData.rightStabilisesOn_of_ideal_le_ker_app (D : StabilizerChartData U V f)
     (hfib : D.IsFibrewiseNonNilpotent hU hV) (φ : T ⟶ G)
     (hker : D.ideal hU hV ≤ RingHom.ker (φ.left.app V).hom) {V' : T.left.Opens}
-    (hV' : IsAffineOpen V') (hle : V' ≤ φ.left ⁻¹ᵁ V) : RightStabilisesOn φ U V' f := by
+    (hV' : AlgebraicGeometry.IsAffineOpen V') (hle : V' ≤ φ.left ⁻¹ᵁ V) : RightStabilisesOn φ U V' f := by
   refine (D.rightStabilisesOn_iff hU hV hC hfib φ hV' hle).mpr fun x hx ↦ ?_
   rw [RingHom.mem_ker]
   change (φ.left.app V ≫ T.left.presheaf.map (homOfLE hle).op) x = 0
   rw [CommRingCat.comp_apply, hker hx, map_zero]
 
 /-- The closed subscheme `V(J)` of the chart `V`, as a scheme over `Spec k`. -/
-noncomputable def chartSubschemeOver (hV : IsAffineOpen V) (J : Ideal Γ(G.left, V)) :
-    Over (Spec (.of k)) :=
+noncomputable def chartSubschemeOver (hV : AlgebraicGeometry.IsAffineOpen V) (J : Ideal Γ(G.left, V)) :
+    Over (AlgebraicGeometry.Spec (.of k)) :=
   Over.mk (affineOpenSubschemeι hV J ≫ G.hom)
 
 /-- The inclusion of `V(J)` into `G`, over `Spec k`. -/
-noncomputable def chartSubschemeOverι (hV : IsAffineOpen V) (J : Ideal Γ(G.left, V)) :
+noncomputable def chartSubschemeOverι (hV : AlgebraicGeometry.IsAffineOpen V) (J : Ideal Γ(G.left, V)) :
     chartSubschemeOver hV J ⟶ G :=
   Over.homMk (affineOpenSubschemeι hV J) rfl
 
@@ -232,10 +234,10 @@ include hU hC in
 theorem StabilizerChartData.rightStabilises_chartSubschemeOverι (D : StabilizerChartData U V f)
     (hfib : D.IsFibrewiseNonNilpotent hU hV) :
     RightStabilises (chartSubschemeOverι hV (D.ideal hU hV)) U f := by
-  have : IsAffine (chartSubschemeOver hV (D.ideal hU hV)).left :=
-    inferInstanceAs (IsAffine (Spec _))
-  refine rightStabilises_of_forall_exists _ U f fun t ↦ ⟨⊤, isAffineOpen_top _, trivial, ?_⟩
-  refine D.rightStabilisesOn_of_ideal_le_ker_app hU hV hC hfib _ ?_ (isAffineOpen_top _)
+  have : AlgebraicGeometry.IsAffine (chartSubschemeOver hV (D.ideal hU hV)).left :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+  refine rightStabilises_of_forall_exists _ U f fun t ↦ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _, trivial, ?_⟩
+  refine D.rightStabilisesOn_of_ideal_le_ker_app hU hV hC hfib _ ?_ (AlgebraicGeometry.isAffineOpen_top _)
     (affineOpenSubschemeι_preimage hV _).ge
   exact (ker_app_affineOpenSubschemeι hV _).ge
 
@@ -249,12 +251,12 @@ supplied for any group scheme in characteristic zero by
 is an ideal sheaf `K` of `G`, of finite type (finitely generated on a finite affine cover), such
 that a `T`-point `h` of `G` right-stabilises `f` if and only if `h` factors through the closed
 subscheme `V(K)`, that is `K ≤ ker h`. -/
-theorem exists_idealSheafData_rightStabilises [GeometricallyIrreducible G.hom]
+theorem exists_idealSheafData_rightStabilises [AlgebraicGeometry.GeometricallyIrreducible G.hom]
     [CompactSpace G.left] (hne : (U : Set G.left).Nonempty) (f : Γ(G.left, U)) :
     ∃ K : G.left.IdealSheafData,
       (∃ (n : Type u) (_ : Finite n) (W : n → G.left.affineOpens),
         ⨆ i, (W i : G.left.Opens) = ⊤ ∧ ∀ i, (K.ideal (W i)).FG) ∧
-      ∀ (T : Over (Spec (.of k))) (h : T ⟶ G), RightStabilises h U f ↔ K ≤ h.left.ker := by
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (h : T ⟶ G), RightStabilises h U f ↔ K ≤ h.left.ker := by
   have : G.left.IsSeparated := isSeparated_of_groupScheme_over_field (Grp.mk G)
   choose V hV hvV D hD using fun v ↦ exists_stabilizerChartData hU hne f v
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun v ↦ (V v : Set G.left))
@@ -268,10 +270,10 @@ theorem exists_idealSheafData_rightStabilises [GeometricallyIrreducible G.hom]
   let K : G.left.IdealSheafData := ⨅ i, (π i).ker
   have hK : ∀ i : s, K.ideal ⟨V i.val, hV i.val⟩ = J i := by
     intro i
-    rw [Scheme.IdealSheafData.ideal_iInf, iInf_apply]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_iInf, iInf_apply]
     refine le_antisymm (iInf_le_of_le i ?_) (le_iInf fun i' ↦ ?_)
-    · rw [Scheme.Hom.ker_apply, ker_app_affineOpenSubschemeι]
-    · rw [Scheme.Hom.ker_apply]
+    · rw [AlgebraicGeometry.Scheme.Hom.ker_apply, ker_app_affineOpenSubschemeι]
+    · rw [AlgebraicGeometry.Scheme.Hom.ker_apply]
       exact (D i.val).ideal_le_ker_app hU (hV i.val) hC (hD i.val) (chartSubschemeOverι
           (hV i'.val) (J i'))
         ((D i'.val).rightStabilises_chartSubschemeOverι hU (hV i'.val) hC (hD i'.val))
@@ -282,7 +284,7 @@ theorem exists_idealSheafData_rightStabilises [GeometricallyIrreducible G.hom]
   · rw [hK]
     exact (D i.val).ideal_fg hU (hV i.val)
   · intro hst
-    refine Scheme.IdealSheafData.le_ofIdeals_iff.mpr fun W x hx ↦ ?_
+    refine AlgebraicGeometry.Scheme.IdealSheafData.le_ofIdeals_iff.mpr fun W x hx ↦ ?_
     rw [RingHom.mem_ker]
     refine app_eq_zero_of_forall_exists_appLE_eq_zero _ _ _ fun t ht ↦ ?_
     obtain ⟨i, hi⟩ := hcov (h.left t)
@@ -291,7 +293,7 @@ theorem exists_idealSheafData_rightStabilises [GeometricallyIrreducible G.hom]
     let Wg : G.left.affineOpens := ⟨G.left.basicOpen g, W.property.basicOpen g⟩
     have hWgW : Wg ≤ W := G.left.basicOpen_le g
     have hWgV : (Wg : G.left.Opens) ≤ V i.val := hg.trans inf_le_right
-    obtain ⟨V', hV', htV', hV'le'⟩ := exists_isAffineOpen_mem_and_subset (x := t)
+    obtain ⟨V', hV', htV', hV'le'⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := t)
       (U := h.left ⁻¹ᵁ Wg) htg
     have hV'le : V' ≤ h.left ⁻¹ᵁ Wg := hV'le'
     have hV'V : V' ≤ h.left ⁻¹ᵁ V i.val := fun y hy ↦ hWgV (hV'le hy)
@@ -303,16 +305,16 @@ theorem exists_idealSheafData_rightStabilises [GeometricallyIrreducible G.hom]
     have hker : Ideal.map (G.left.presheaf.map (homOfLE hWgV).op).hom (J i) ≤
         RingHom.ker (h.left.appLE Wg V' hV'le).hom := by
       refine Ideal.map_le_iff_le_comap.mpr fun y hy ↦ ?_
-      rw [Ideal.mem_comap, RingHom.mem_ker, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE]
+      rw [Ideal.mem_comap, RingHom.mem_ker, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE]
       exact hJ hy
     have h0 := hker hxg
-    rw [RingHom.mem_ker, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE] at h0
+    rw [RingHom.mem_ker, ← CommRingCat.comp_apply, AlgebraicGeometry.Scheme.Hom.map_appLE] at h0
     have hle' : V' ≤ h.left ⁻¹ᵁ W := fun y hy ↦ hWgW (hV'le hy)
     exact ⟨V', htV', hle', h0⟩
   · intro hle
     refine rightStabilises_of_forall_exists h U f fun t ↦ ?_
     obtain ⟨i, hi⟩ := hcov (h.left t)
-    obtain ⟨V', hV', htV', hV'le'⟩ := exists_isAffineOpen_mem_and_subset (x := t)
+    obtain ⟨V', hV', htV', hV'le'⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (x := t)
       (U := h.left ⁻¹ᵁ V i.val) hi
     have hV'le : V' ≤ h.left ⁻¹ᵁ V i.val := hV'le'
     refine ⟨V', hV', htV',
@@ -328,18 +330,18 @@ scheme over a field `k`, `U` a nonempty affine open satisfying Perrin's hypothes
 There is an ideal sheaf `K` of `G`, finitely generated on every
 affine open, such that a `T`-point `h` right-stabilises every `f i` if and only if `K ≤ ker h`,
 i.e. `h` factors through `V(K)`. -/
-theorem exists_idealSheafData_forall_rightStabilises [GeometricallyIrreducible G.hom]
+theorem exists_idealSheafData_forall_rightStabilises [AlgebraicGeometry.GeometricallyIrreducible G.hom]
     [CompactSpace G.left] (hne : (U : Set G.left).Nonempty) {n : Type*} [Finite n]
     (f : n → Γ(G.left, U)) :
     ∃ K : G.left.IdealSheafData, (∀ W : G.left.affineOpens, (K.ideal W).FG) ∧
-      ∀ (T : Over (Spec (.of k))) (h : T ⟶ G), (∀ i, RightStabilises h U (f i)) ↔
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (h : T ⟶ G), (∀ i, RightStabilises h U (f i)) ↔
         K ≤ h.left.ker := by
   choose K hfg hK using fun i ↦ exists_idealSheafData_rightStabilises hU hC hne (f i)
   refine ⟨⨆ i, K i, fun W ↦ ?_, fun T h ↦ ?_⟩
-  · rw [Scheme.IdealSheafData.ideal_iSup, iSup_apply]
+  · rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_iSup, iSup_apply]
     refine Submodule.fg_iSup _ fun i ↦ ?_
     obtain ⟨m, _, Wc, hWc, hWfg⟩ := hfg i
-    exact (K i).fg_of_iSup_eq_top Wc hWc hWfg W
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.fg_of_iSup_eq_top (K i) Wc hWc hWfg W)
   · rw [iSup_le_iff]
     exact forall_congr' fun i ↦ hK i T h
 
@@ -356,11 +358,11 @@ include hU in
 /-- `AlgebraicGeometry.exists_idealSheafData_forall_rightStabilises` for `Γ(U)` geometrically
 integral (for instance `G` reduced over an algebraically closed field). -/
 theorem exists_idealSheafData_forall_rightStabilises_of_isGeometricallyIntegral
-    [GeometricallyIrreducible G.hom] [CompactSpace G.left]
+    [AlgebraicGeometry.GeometricallyIrreducible G.hom] [CompactSpace G.left]
     [letI := sectionsAlgebra G.hom U; Algebra.IsGeometricallyIntegral k Γ(G.left, U)]
     (hne : (U : Set G.left).Nonempty) {n : Type*} [Finite n] (f : n → Γ(G.left, U)) :
     ∃ K : G.left.IdealSheafData, (∀ W : G.left.affineOpens, (K.ideal W).FG) ∧
-      ∀ (T : Over (Spec (.of k))) (h : T ⟶ G), (∀ i, RightStabilises h U (f i)) ↔
+      ∀ (T : Over (AlgebraicGeometry.Spec (.of k))) (h : T ⟶ G), (∀ i, RightStabilises h U (f i)) ↔
         K ≤ h.left.ker :=
   let := sectionsAlgebra G.hom U
   exists_idealSheafData_forall_rightStabilises hU
@@ -371,13 +373,13 @@ scheme over a field `k` and `U` a nonempty affine open.  Given ideal sheaves `K 
 the right stabilisers of subsets `F i ⊆ Γ(U)` which together contain every function on `U`, the
 supremum of the `K i` is the ideal sheaf of the unit section: the stabilisers of finite families
 of functions cut out the unit point. -/
-theorem iSup_eq_ker_one_of_rightStabilises [GeometricallyIrreducible G.hom] (hU : IsAffineOpen U)
+theorem iSup_eq_ker_one_of_rightStabilises [AlgebraicGeometry.GeometricallyIrreducible G.hom] (hU : AlgebraicGeometry.IsAffineOpen U)
     (hne : (U : Set G.left).Nonempty) {m : Type*} (K : m → G.left.IdealSheafData)
     (F : m → Set Γ(G.left, U))
-    (hK : ∀ i (T : Over (Spec (.of k))) (h : T ⟶ G),
+    (hK : ∀ i (T : Over (AlgebraicGeometry.Spec (.of k))) (h : T ⟶ G),
       (∀ f ∈ F i, RightStabilises h U f) ↔ K i ≤ h.left.ker)
     (hcov : ∀ f, ∃ i, f ∈ F i) :
-    ⨆ i, K i = (η[G] : 𝟙_ (Over (Spec (.of k))) ⟶ G).left.ker := by
+    ⨆ i, K i = (η[G] : 𝟙_ (Over (AlgebraicGeometry.Spec (.of k))) ⟶ G).left.ker := by
   refine le_antisymm (iSup_le fun i ↦ ?_) ?_
   · refine (hK i _ η[G]).mp fun f _ ↦ ?_
     rw [MonObj.one_eq_one G]
@@ -389,18 +391,19 @@ theorem iSup_eq_ker_one_of_rightStabilises [GeometricallyIrreducible G.hom] (hU 
       obtain ⟨i, hi⟩ := hcov f
       refine (hK i _ incl).mpr ?_ f hi
       change K i ≤ I.subschemeι.ker
-      rw [Scheme.IdealSheafData.ker_subschemeι]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
       exact le_iSup K i
     have h1 := eq_one_of_forall_rightStabilises incl hU hne hι
-    have hker : I = incl.left.ker := (Scheme.IdealSheafData.ker_subschemeι I).symm
+    have hker : I = incl.left.ker := (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι I).symm
     change _ ≤ I
     rw [hker, h1]
     change _ ≤ ((toUnit _ ≫ η[G]).left).ker
     rw [Over.comp_left]
-    exact Scheme.Hom.le_ker_comp _ _
+    exact AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
 
 end Stabilizer
 
 end AlgebraicGeometry
 
 end
+end Stacks

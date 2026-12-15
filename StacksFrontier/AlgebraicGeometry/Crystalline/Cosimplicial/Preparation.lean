@@ -43,11 +43,12 @@ endpoint and zero as its one endpoint.
 * [Stacks Project, Tag 07L7](https://stacks.math.columbia.edu/tag/07L7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped Simplicial
 
 universe u
@@ -181,3 +182,4 @@ public theorem simplexVertexModuleContractingHomotopy_apply_freeMk_objMk₁
 end Crystalline
 
 end
+end Stacks

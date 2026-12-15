@@ -70,6 +70,7 @@ of either.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
@@ -287,3 +288,4 @@ end MonomialRank
 end AlgebraicGeometry.SemistableReduction
 
 end
+end Stacks

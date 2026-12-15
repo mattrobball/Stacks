@@ -106,11 +106,13 @@ already tagged in `StacksFrontier/AlgebraicGeometry/Spaces/SubspacePreimage.lean
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Subfunctor
+open scoped _root_.CategoryTheory.Subfunctor
 
 universe u
 
@@ -127,7 +129,7 @@ theorem exists_iso_preimage_ι_comm {C : Type*} [Category C] {X : C ⥤ Type u} 
       e.hom ≫ (D.preimage A.ι).ι ≫ A.ι = (A.preimage D.ι).ι ≫ D.ι := by
   refine ⟨(isPullback_preimage D.ι A).isoIsPullback _ _ (isPullback_preimage A.ι D).flip, ?_⟩
   rw [← Category.assoc, IsPullback.isoIsPullback_hom_fst]
-  exact fromPreimage_ι A D.ι
+  exact CategoryTheory.Subfunctor.fromPreimage_ι A D.ι
 
 /-- **The intersection of the inverse images of two subfunctors is a fibre product of their
 intersection.** Let `q : Y ⟶ X` be a morphism of presheaves of types, let `A` and `D` be
@@ -149,7 +151,7 @@ theorem exists_isPullback_preimage_preimage_ι {C : Type*} [Category C] {X Y : C
       IsPullback (Gq.ι ≫ Zc.ι) δ q ((D.preimage A.ι).ι ≫ A.ι) := by
   subst hZc
   obtain rfl : Gq = (A.preimage D.ι).preimage (D.fromPreimage q) := by
-    rw [hGq, ← preimage_comp, ← fromPreimage_ι, preimage_comp]
+    rw [hGq, ← CategoryTheory.Subfunctor.preimage_comp, ← CategoryTheory.Subfunctor.fromPreimage_ι, CategoryTheory.Subfunctor.preimage_comp]
   obtain ⟨e, he⟩ := exists_iso_preimage_ι_comm A D
   exact ⟨(A.preimage D.ι).fromPreimage (D.fromPreimage q) ≫ e.hom,
     ((isPullback_preimage (D.fromPreimage q) (A.preimage D.ι)).flip.paste_horiz
@@ -160,10 +162,11 @@ theorem exists_isPullback_preimage_preimage_ι {C : Type*} [Category C] {X Y : C
 end CategoryTheory.Subfunctor
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Inner
 
@@ -176,10 +179,10 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (P Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eP : StacksRepresentableCFG.EquivalenceOver
     (twoFibreProductSquareAlgebraicStacks B S hS c f).pt.val.val.p
-    (presheafOfCategories (P ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (P ⋙ typeToCat)).p)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f 𝒲 c).pt.val.val.p
-    (presheafOfCategories (Q ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Q ⋙ typeToCat)).p)
 
 /-- **The square of representing algebraic spaces of the inner square is cartesian, for an
 arbitrary restriction of the source.** Let `f : U ⟶ 𝒳` be a 1-morphism from an algebraic space to
@@ -216,7 +219,7 @@ theorem isPullback_representingMap_restrictionInnerSquare_hom :
         (twoFibreProductSquareAlgebraicStacks B S hS c f).snd.hom)
       ι := by
   convert isPullback_representingMap_of_isTwoFibreProduct B S hS
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (twoFibreProductSquareAlgebraicStacks B S hS c f).snd.hom
       (algebraicSpaceStackMap.{u, w} B S hS hW hU ι).hom)
     P W U Q Q eP (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -229,20 +232,20 @@ section Fibre
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
   (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hW : IsAlgebraicSpace B S hS W)
   (ι : W ⟶ U)
   (Qq : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 W hW k hk toBase
       (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f) g).val.val.p
-    (presheafOfCategories (Qq ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Qq ⋙ typeToCat)).p)
 
 /-- **The fibre over a field-valued point of a restriction of the source is the base change of
 the fibre of the source.** Let `f : U ⟶ 𝒳` be a 1-morphism from an algebraic space, let
@@ -297,26 +300,26 @@ theorem exists_isPullback_fibreSpaceProjection_restriction :
   obtain ⟨mP, hmP, hmP1, hmP2⟩ := exists_isIso_representingMap_twoFibreProductSquare_swap
     B S hS 𝒳 f g Fsp P U (yoneda.obj (fieldPointObject B S hS k hk toBase))
     eF eP (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
   obtain ⟨n, hn, hn1, hn2⟩ := exists_isIso_representingMap_of_isTwoFibreProduct B S hS
-    (Bicategory.isTwoFibreProduct_swap
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f).hom g.hom))
-    (Bicategory.isTwoFibreProduct_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_underlying
       (twoFibreProductSquareAlgebraicStacks B S hS g
         (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f))
       (isTwoFibreProduct_restrictionSquare.{u, w} B S hS 𝒳 U W hU hW ι f
         (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)) g)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} g.hom
         (algebraicSpaceStackMap.{u, w} B S hS hW hU ι ≫ f).hom))
     Qq Q' (yoneda.obj (fieldPointObject B S hS k hk toBase)) W eQ eQ'
-    (PresheafOfCategories.sliceElementsEquivalenceOver _)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
   have hmP1' : mP ≫ representingMap B S hS
         (twoFibreProductSquareAlgebraicStacks B S hS g f).pt.val
         (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)).val P
         (yoneda.obj (fieldPointObject B S hS k hk toBase)) eP
-        (PresheafOfCategories.sliceElementsEquivalenceOver _)
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)
         (twoFibreProductSquareAlgebraicStacks B S hS g f).fst.hom =
       fibreSpaceStructureMorphism B S hS 𝒳 U hU k hk toBase f g Fsp eF := hmP1
   refine ⟨n ≫ representingMap B S hS
@@ -334,7 +337,7 @@ theorem exists_isPullback_fibreSpaceProjection_restriction :
     rw [← representingMap_restrictionSquare_fst.{u, w} B S hS 𝒳 U W hU hW ι f
       (schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase)) g P Q' eP
       (yoneda.obj (fieldPointObject B S hS k hk toBase))
-      (PresheafOfCategories.sliceElementsEquivalenceOver _) eQ']
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _) eQ']
     exact hn1
 
 end Fibre
@@ -343,13 +346,13 @@ section Slice
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
   {r : ℕ}
   (c : Fin r → (SheafOfModules.unit (Space.structureRingSheaf B S hS ⟨U, hU⟩)).sections)
   (V : Subfunctor U)
@@ -359,7 +362,7 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 Zsl.toFunctor hZslsp k hk toBase
       (algebraicSpaceStackMap.{u, w} B S hS hZslsp hU (Zsl.ι ≫ V.ι) ≫ f) g).val.val.p
-    (presheafOfCategories (Qq ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Qq ⋙ typeToCat)).p)
   (Zcl : Subfunctor Fsp)
   (hZcl : Zcl = Space.vanishingSubfunctor B S hS ⟨Fsp, hFsp⟩
     (fun i => Space.globalFunctionsMap B S hS
@@ -406,7 +409,7 @@ theorem exists_iso_fibreOverFieldPoint_zeroLocusOnOpen :
     k hk toBase f g Fsp eF
     ((Space.vanishingSubfunctor B S hS ⟨U, hU⟩ c).preimage V.ι).toFunctor hZslsp
     (((Space.vanishingSubfunctor B S hS ⟨U, hU⟩ c).preimage V.ι).ι ≫ V.ι) Qq eQ
-  obtain ⟨δ, hδ⟩ := Subfunctor.exists_isPullback_preimage_preimage_ι
+  obtain ⟨δ, hδ⟩ := CategoryTheory.Subfunctor.exists_isPullback_preimage_preimage_ι
     (fibreSpaceProjection B S hS 𝒳 U hU k hk toBase f g Fsp eF) V
     (Space.vanishingSubfunctor B S hS ⟨U, hU⟩ c) Zcl
     (hZcl.trans (Space.vanishingSubfunctor_globalFunctionsMap_eq_preimage B S hS
@@ -423,13 +426,13 @@ section Assembly
 
 variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (toBase : Spec (.of k) ⟶ S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (toBase : AlgebraicGeometry.Spec (.of k) ⟶ S)
   (f : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
   (g : schemeStack.{u, w} B S hS (fieldPointObject B S hS k hk toBase) ⟶ 𝒳)
   (Fsp : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hFsp : IsAlgebraicSpace B S hS Fsp)
   (eF : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 U hU k hk toBase f g).val.val.p
-    (presheafOfCategories (Fsp ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Fsp ⋙ typeToCat)).p)
   {r : ℕ}
   (c : Fin r → (SheafOfModules.unit (Space.structureRingSheaf B S hS ⟨U, hU⟩)).sections)
   (V : Subfunctor U)
@@ -439,7 +442,7 @@ variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
   (eQ : StacksRepresentableCFG.EquivalenceOver
     (fibreOverFieldPoint B S hS 𝒳 Zsl.toFunctor hZslsp k hk toBase
       (algebraicSpaceStackMap.{u, w} B S hS hZslsp hU (Zsl.ι ≫ V.ι) ≫ f) g).val.val.p
-    (presheafOfCategories (Qq ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Qq ⋙ typeToCat)).p)
   (Zc : Space.ClosedSubspaces B S hS Fsp)
   (hZc : Zc.val = Space.vanishingSubfunctor B S hS ⟨Fsp, hFsp⟩
     (fun i => Space.globalFunctionsMap B S hS
@@ -474,7 +477,7 @@ geometric inputs are the slicing sequence's germ clause, the criterion of **Stac
 chart and the point-set conclusion of **Stacks 06MD**, and all three are stated here exactly as
 those results deliver them. -/
 theorem exists_fibreIsUnramifiedNear_zeroLocusOnOpen_of_forall_germ_mem_maximalIdeal
-    (hWc : IsAffine (Space.chartScheme Wc))
+    (hWc : AlgebraicGeometry.IsAffine (Space.chartScheme Wc))
     (I : Ideal Γ(Space.chartScheme Wc, ⊤))
     (hI : Space.definingIdealAt B S hS ⟨Fsp, hFsp⟩ Zc (Opposite.op Wc) = I)
     (w : Space.chartScheme Wc)
@@ -482,7 +485,7 @@ theorem exists_fibreIsUnramifiedNear_zeroLocusOnOpen_of_forall_germ_mem_maximalI
       IsLocalRing.maximalIdeal ((Space.chartScheme Wc).presheaf.stalk w))
     (hunr : ∀ z : (BigFppfOver.toScheme B S hS).obj (Zc.property.2.rep.pullback Wc.obj.hom),
       Space.chartBaseChangeHom B S hS ⟨Fsp, hFsp⟩ Zc Wc z = w →
-        _root_.AlgebraicGeometry.UnramifiedAt
+        UnramifiedAt
           ((BigFppfOver.toScheme B S hS).map (Zc.property.2.rep.snd Wc.obj.hom ≫ β)) z)
     (O : Subfunctor Fsp) (hO : Space.IsOpenSubspace B S hS O)
     (hOV : O = V.preimage (fibreSpaceProjection B S hS 𝒳 U hU k hk toBase f g Fsp eF))
@@ -521,3 +524,4 @@ end Assembly
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

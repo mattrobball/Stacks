@@ -100,10 +100,10 @@ private alias relativeCycleWeightDvrFiberStalkLength :=
 /-- The two projections of the pullback of a closed immersion and a fibre inclusion agree in the
 ambient scheme. -/
 private theorem relativeCycleWeightDvr_apply_fst_eq_apply_snd {X S Z : Scheme.{u}} (f : X ⟶ S)
-    (i : Z ⟶ X) (s : S) (η : (pullback i (f.fiberι s) : Scheme.{u})) :
+    (i : Z ⟶ X) (s : S) (η : (Limits.pullback i (f.fiberι s) : Scheme.{u})) :
     i (pullback.fst i (f.fiberι s) η) = f.fiberι s (pullback.snd i (f.fiberι s) η) := by
   simpa only [Scheme.Hom.comp_apply] using
-    congrArg (fun m : (pullback i (f.fiberι s) : Scheme.{u}) ⟶ X ↦ m η)
+    congrArg (fun m : (Limits.pullback i (f.fiberι s) : Scheme.{u}) ⟶ X ↦ m η)
       (pullback.condition (f := i) (g := f.fiberι s))
 
 /-- The function attached to the family of fibre cycles of a closed subscheme vanishes at every
@@ -132,13 +132,13 @@ the fibre of the ambient morphism, is the local ring of the fibre of the structu
 the subscheme. -/
 private theorem relativeCycleWeightDvrStalkLength_fiber {X S Z : Scheme.{u}} (f : X ⟶ S)
     (i : Z ⟶ X) [IsClosedImmersion i] (z : Z)
-    (η : (pullback i (f.fiberι (f (i z))) : Scheme.{u}))
+    (η : (Limits.pullback i (f.fiberι (f (i z))) : Scheme.{u}))
     (hη : pullback.snd i (f.fiberι (f (i z))) η = f.asFiber (i z)) :
-    Module.length ((pullback i (f.fiberι (f (i z))) : Scheme.{u}).presheaf.stalk η)
-        ((pullback i (f.fiberι (f (i z))) : Scheme.{u}).presheaf.stalk η) =
+    Module.length ((Limits.pullback i (f.fiberι (f (i z))) : Scheme.{u}).presheaf.stalk η)
+        ((Limits.pullback i (f.fiberι (f (i z))) : Scheme.{u}).presheaf.stalk η) =
       Module.length (((i ≫ f).fiber ((i ≫ f) z)).presheaf.stalk ((i ≫ f).asFiber z))
         (((i ≫ f).fiber ((i ≫ f) z)).presheaf.stalk ((i ≫ f).asFiber z)) := by
-  let e : (pullback i (f.fiberι (f (i z))) : Scheme.{u}) ≅ (i ≫ f).fiber ((i ≫ f) z) :=
+  let e : (Limits.pullback i (f.fiberι (f (i z))) : Scheme.{u}) ≅ (i ≫ f).fiber ((i ≫ f) z) :=
     pullbackRightPullbackFstIso f (S.fromSpecResidueField (f (i z))) i
   have hh : e.hom ≫ (i ≫ f).fiberι ((i ≫ f) z) = pullback.fst i (f.fiberι (f (i z))) :=
     pullbackRightPullbackFstIso_hom_fst f (S.fromSpecResidueField (f (i z))) i
@@ -159,10 +159,10 @@ degree weighting of the structure morphism of the subscheme. -/
 private theorem relativeCycleWeightDvr_apply_of_mem_range {X S Z : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] (i : Z ⟶ X) [IsClosedImmersion i]
     (hdim : ∀ s : S,
-      topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤ (0 : WithBot ℕ∞))
+      topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤ (0 : WithBot ℕ∞))
     (z : Z) :
     relativeCycleWeight f (familyAssociatedToClosedSubscheme f i 0) (i z) =
-      flatQuasiFiniteWeight (i ≫ f) z := by
+      AlgebraicGeometry.flatQuasiFiniteWeight (i ≫ f) z := by
   have hmem : f.asFiber (i z) ∈ Set.range (fiberClosedImmersion f i (f (i z))) := by
     change f.asFiber (i z) ∈ Set.range (pullback.snd i (f.fiberι (f (i z))))
     rw [Scheme.Pullback.range_snd i (f.fiberι (f (i z)))]
@@ -187,7 +187,7 @@ private theorem relativeCycleWeightDvr_apply_of_mem_range {X S Z : Scheme.{u}} (
       relativeCycleWeightDvrComponentMultiplicity,
       relativeCycleWeightDvrStalkLength_fiber f i z η.val hη,
       ← relativeCycleWeightDvrFiberStalkLength (i ≫ f) z]
-  have hfq : flatQuasiFiniteWeight (i ≫ f) z =
+  have hfq : AlgebraicGeometry.flatQuasiFiniteWeight (i ≫ f) z =
       ((Module.length (Z.presheaf.stalk z) ((Z.presheaf.stalk z) ⧸
           Ideal.map ((i ≫ f).stalkMap z).hom
             (IsLocalRing.maximalIdeal (S.presheaf.stalk ((i ≫ f) z))))).toNat : ℤ) *
@@ -205,9 +205,9 @@ private theorem relativeCycleWeightDvrIsWeighting_of_generators {R : Type u} [Co
     [IsDomain R] [IsDiscreteValuationRing R] {W : Scheme.{u}}
     (p : W ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType p] [QuasiCompact p]
     (hgen : ∀ Z : HilbertCycleDatum p 0,
-      IsWeighting p (relativeCycleWeight p (Z.cycleFamily p)))
+      AlgebraicGeometry.IsWeighting p (relativeCycleWeight p (Z.cycleFamily p)))
     (γ : FamilyOfCycles p 0) (hγ : IsRelativeCycle p 0 γ) :
-    IsWeighting p (relativeCycleWeight p γ) := by
+    AlgebraicGeometry.IsWeighting p (relativeCycleWeight p γ) := by
   obtain ⟨β, hβ⟩ := surjective_relativeCycleClassMap (r := 0) p ⟨γ, hγ⟩
   have hγeq : γ = cycleClassMap p 0 β := by
     rw [← relativeCycleClassMap_val p β, hβ]
@@ -217,7 +217,7 @@ private theorem relativeCycleWeightDvrIsWeighting_of_generators {R : Type u} [Co
   | zero =>
     rw [map_zero, relativeCycleWeight_zero]
     intro U V h π g comm hg hU hπ
-    exact isWeighting_zero p h π g comm hg hU hπ
+    exact AlgebraicGeometry.isWeighting_zero p h π g comm hg hU hπ
   | of Z =>
     rw [cycleClassMap_of]
     intro U V h π g comm hg hU hπ
@@ -225,11 +225,11 @@ private theorem relativeCycleWeightDvrIsWeighting_of_generators {R : Type u} [Co
   | neg Z h =>
     rw [map_neg, relativeCycleWeight_neg]
     intro U V h' π g comm hg hU hπ
-    exact IsWeighting.neg h h' π g comm hg hU hπ
+    exact AlgebraicGeometry.IsWeighting.neg h h' π g comm hg hU hπ
   | add a b ha hb =>
     rw [map_add, relativeCycleWeight_add]
     intro U V h π g comm hg hU hπ
-    exact IsWeighting.add ha hb h π g comm hg hU hπ
+    exact AlgebraicGeometry.IsWeighting.add ha hb h π g comm hg hU hπ
 
 /-- The function attached to the family of fibre cycles of a member of `Hilb(X/S, 0)` is a
 weighting: on the member it is the canonical length–inseparable-degree weighting of its
@@ -238,17 +238,17 @@ off the member it vanishes. -/
 private theorem relativeCycleWeightDvrIsWeighting_cycleFamily {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] [LocallyOfFinitePresentation f]
     (Z : HilbertCycleDatum f 0) :
-    IsWeighting f (relativeCycleWeight f (Z.cycleFamily f)) := by
+    AlgebraicGeometry.IsWeighting f (relativeCycleWeight f (Z.cycleFamily f)) := by
   have hflat := Z.flat
   have hfp := Z.locallyFinitePresentation
   have hqf : LocallyQuasiFinite (Z.ideal.subschemeι ≫ f) := inferInstance
   have hdim : ∀ s : S, topologicalKrullDim
-      (pullback Z.ideal.subschemeι (f.fiberι s) : Scheme.{u}) ≤ (0 : WithBot ℕ∞) :=
+      (Limits.pullback Z.ideal.subschemeι (f.fiberι s) : Scheme.{u}) ≤ (0 : WithBot ℕ∞) :=
     fun s ↦ by simpa using Z.topologicalKrullDim_pullback_fiberι_le f s
   rw [Z.cycleFamily_eq_familyAssociatedToClosedSubscheme f]
   intro U V h π g comm hg hU hπ
-  exact IsWeighting.extendByZero_of_isClosedImmersion Z.ideal.subschemeι
-    (flatQuasiFiniteWeight_isWeighting (Z.ideal.subschemeι ≫ f)) _
+  exact AlgebraicGeometry.IsWeighting.extendByZero_of_isClosedImmersion Z.ideal.subschemeι
+    (AlgebraicGeometry.flatQuasiFiniteWeight_isWeighting (Z.ideal.subschemeι ≫ f)) _
     (fun x hx ↦ relativeCycleWeightDvr_eq_zero_of_notMem_range f Z.ideal.subschemeι x hx)
     (fun z ↦ relativeCycleWeightDvr_apply_of_mem_range f Z.ideal.subschemeι hdim z)
     h π g comm hg hU hπ

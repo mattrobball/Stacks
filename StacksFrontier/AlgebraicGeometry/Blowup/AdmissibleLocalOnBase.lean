@@ -63,15 +63,17 @@ change of the open immersion `(W j).ι` it is flat, so
 * [Stacks Project, Tag 080N](https://stacks.math.columbia.edu/tag/080N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks Project, Tag 080Y**, the locality on `S` of Remark 38.30.1, for a finite family of
 quasi-compact opens. Let `S` be quasi-compact and quasi-separated, `U ⊆ S` a quasi-compact open,
@@ -91,9 +93,9 @@ admissible blowup of the local solution"]
 public theorem exists_admissibleBlowup_forall_restrict_factors
     [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens) (hU : IsCompact (U : Set S))
     {ι : Type*} [Finite ι] (W : ι → S.Opens) (hW : ∀ j, IsCompact ((W j : S.Opens) : Set S))
-    (V : ι → Scheme.{u}) (c : ∀ j, V j ⟶ (W j).toScheme)
+    (V : ι → AlgebraicGeometry.Scheme.{u}) (c : ∀ j, V j ⟶ (W j).toScheme)
     (hc : ∀ j, Stacks.Blowup.IsAdmissibleBlowup ((W j).ι ⁻¹ᵁ U) (c j)) :
-    ∃ (S' : Scheme.{u}) (p : S' ⟶ S), Stacks.Blowup.IsAdmissibleBlowup U p ∧
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (p : S' ⟶ S), Stacks.Blowup.IsAdmissibleBlowup U p ∧
       ∀ j, ∃ r : (p ⁻¹ᵁ W j).toScheme ⟶ V j, r ≫ c j = p ∣_ (W j) ∧
         Stacks.Blowup.IsAdmissibleBlowup (c j ⁻¹ᵁ ((W j).ι ⁻¹ᵁ U)) r := by
   choose T q hq g hg using fun j ↦
@@ -103,19 +105,19 @@ public theorem exists_admissibleBlowup_forall_restrict_factors
   refine ⟨S', p, hp, fun j ↦ ?_⟩
   have hcomm : p ∣_ (W j) ≫ (W j).ι = ((p ⁻¹ᵁ W j).ι ≫ k j) ≫ q j := by
     rw [Category.assoc, hk j]
-    exact morphismRestrict_ι p (W j)
+    exact AlgebraicGeometry.morphismRestrict_ι p (W j)
   refine ⟨(hg j).lift (p ∣_ (W j)) ((p ⁻¹ᵁ W j).ι ≫ k j) hcomm, (hg j).lift_fst _ _ _, ?_⟩
   have hA : IsPullback ((hg j).lift (p ∣_ (W j)) ((p ⁻¹ᵁ W j).ι ≫ k j) hcomm)
       ((p ⁻¹ᵁ W j).ι) (g j) (k j) := by
     refine IsPullback.of_right ?_ ((hg j).lift_snd _ _ _) (hg j)
     rw [(hg j).lift_fst _ _ _, hk j]
-    exact isPullback_morphismRestrict p (W j)
-  have : IsOpenImmersion (g j) :=
+    exact AlgebraicGeometry.isPullback_morphismRestrict p (W j)
+  have : AlgebraicGeometry.IsOpenImmersion (g j) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
-      (P := @IsOpenImmersion) (hg j) inferInstance
+      (P := @AlgebraicGeometry.IsOpenImmersion) (hg j) inferInstance
   have hadm := Stacks.Blowup.IsAdmissibleBlowup.of_isPullback (hkadm j) hA
   have hopens : (g j) ⁻¹ᵁ (q j ⁻¹ᵁ U) = c j ⁻¹ᵁ ((W j).ι ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, (hg j).w]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, (hg j).w]
   rwa [hopens] at hadm
 
 /-- **Stacks Project, Tag 080Y**, the locality on `S` of Remark 38.30.1 in the paragraph's own
@@ -135,9 +137,9 @@ public theorem exists_admissibleBlowup_finite_cover_restrict_factors
     [CompactSpace S] [QuasiSeparatedSpace S] (U : S.Opens) (hU : IsCompact (U : Set S))
     (W : S → S.Opens) (hWmem : ∀ s : S, s ∈ W s)
     (hW : ∀ s : S, IsCompact ((W s : S.Opens) : Set S))
-    (V : S → Scheme.{u}) (c : ∀ s : S, V s ⟶ (W s).toScheme)
+    (V : S → AlgebraicGeometry.Scheme.{u}) (c : ∀ s : S, V s ⟶ (W s).toScheme)
     (hc : ∀ s : S, Stacks.Blowup.IsAdmissibleBlowup ((W s).ι ⁻¹ᵁ U) (c s)) :
-    ∃ (F : Finset S) (S' : Scheme.{u}) (p : S' ⟶ S),
+    ∃ (F : Finset S) (S' : AlgebraicGeometry.Scheme.{u}) (p : S' ⟶ S),
       (∀ x : S, ∃ s ∈ F, x ∈ W s) ∧ Stacks.Blowup.IsAdmissibleBlowup U p ∧
         ∀ s ∈ F, ∃ r : (p ⁻¹ᵁ W s).toScheme ⟶ V s, r ≫ c s = p ∣_ (W s) ∧
           Stacks.Blowup.IsAdmissibleBlowup (c s ⁻¹ᵁ ((W s).ι ⁻¹ᵁ U)) r := by
@@ -156,3 +158,4 @@ public theorem exists_admissibleBlowup_finite_cover_restrict_factors
 end AlgebraicGeometry
 
 end
+end Stacks

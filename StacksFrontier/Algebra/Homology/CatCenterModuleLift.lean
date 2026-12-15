@@ -277,7 +277,7 @@ variable {C : Type u} [Category.{v} C] [Preadditive C]
 /-- **The termwise action of the centre of `C` on complexes**, as a ring map into the centre
 of the category of complexes. -/
 def catCenterHomologicalComplex : CatCenter C →+* CatCenter (HomologicalComplex C c) where
-  toFun z := z.homologicalComplex c
+  toFun z := (CategoryTheory.CatCenter.homologicalComplex (z := z) c)
   map_one' := by ext K i; rfl
   map_mul' _ _ := by ext K i; rfl
   map_zero' := by ext K i; rfl

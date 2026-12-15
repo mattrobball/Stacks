@@ -71,9 +71,10 @@ site, and **Stacks 0B85**:
 This is part of `StacksFrontier.AlgebraicGeometry.Spaces.OverFields.PurelyTranscendentalDescent`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -98,7 +99,7 @@ private theorem isRepresentable_of_fg_baseChange_of_finite_of_approximation
     (A : Subalgebra k K) (hA : A.FG) (hAspec : B.Contains (Spec (.of A)))
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hk F)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hAspec ⟶ B.obj hk)).obj F).IsRepresentable)
     {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -162,7 +163,7 @@ private theorem hasSmallNoetherianApproximation_viewOverIntegers_changeBigSite
         (AlgebraicGeometry.BigFppfOver.toScheme B' (⊤_ Scheme.{u}) hZ')).presheaf a ∧
       (MorphismProperty.inverseImage (@Etale.{u})
         (AlgebraicGeometry.BigFppfOver.toScheme B' (⊤_ Scheme.{u}) hZ')).presheaf a ∧
-      ((AlgebraicGeometry.BigFppfOver.toScheme B' (⊤_ Scheme.{u}) hZ').obj U).size <
+      (Scheme.size ((AlgebraicGeometry.BigFppfOver.toScheme B' (⊤_ Scheme.{u}) hZ').obj U)) <
         B'.cutoff.ord.cof := by
     obtain ⟨U, q, -, hqsurj, hqet⟩ :=
       (AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B
@@ -191,7 +192,7 @@ private theorem isRepresentable_of_fg_baseChange_of_finite
     (hqc : AlgebraicGeometry.Space.IsQuasiCompactSpace B (Spec (.of k)) hk F)
     (hqs : AlgebraicGeometry.Space.IsAbsolutelyQuasiSeparated B (Spec (.of k)) hk
       B.contains_terminal F)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A))) :
         B.obj hAspec ⟶ B.obj hk)).obj F).IsRepresentable) :
     F.IsRepresentable := by
@@ -210,7 +211,7 @@ private theorem isRepresentable_of_fg_baseChange_of_finite
     hFT).2 (isRepresentable_prod_of_relocalizeRestrict φ F hbase)
   let φ' : B'.obj hAspec' ⟶ B'.obj hk' :=
     ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k A)))
-  have h3 : ((OverShriek.relocalizeRestrict φ').obj X'.obj).IsRepresentable :=
+  have h3 : ((CategoryTheory.OverShriek.relocalizeRestrict φ').obj X'.obj).IsRepresentable :=
     isRepresentable_relocalizeRestrict_of_prod φ' X'.obj h2
   have := locallyOfFiniteType_terminal_from_spec_of_finiteType k
   have hSfp := locallyOfFinitePresentation_terminal_from (Spec (.of k))
@@ -244,7 +245,7 @@ theorem isRepresentable_of_isRepresentable_purelyTranscendental_baseChange
     (F : (AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u)
     (hF : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of k)) hk F)
     (hqs : AlgebraicGeometry.Space.IsQuasiSeparatedOver B (Spec (.of k)) hk F)
-    (hbase : ((OverShriek.relocalizeRestrict
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
       (ObjectProperty.homMk
         (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           B.obj hK ⟶ B.obj hk)).obj F).IsRepresentable) :
@@ -260,12 +261,12 @@ theorem isRepresentable_of_isRepresentable_purelyTranscendental_baseChange
     B (Spec (.of k)) hk (U i) hqs
   let g : B.obj hK ⟶ B.obj hk := ObjectProperty.homMk
     (Spec.map (CommRingCat.ofHom (algebraMap k K)))
-  have hUi_base : ((OverShriek.relocalizeRestrict g).obj
+  have hUi_base : ((CategoryTheory.OverShriek.relocalizeRestrict g).obj
       (U i).toFunctor).IsRepresentable := by
     have hrel := (PurelyTranscendentalDescent.presheaf_property_restrict B (Spec (.of K))
       (Spec (.of k)) hK hk g (U i).ι (@AlgebraicGeometry.IsOpenImmersion.{u}) (hcover.1 i).2).1
     exact PurelyTranscendentalDescent.isRepresentable_of_relativelyRepresentable_of_isRepresentable
-      ((OverShriek.relocalizeRestrict g).map (U i).ι) hrel hbase
+      ((CategoryTheory.OverShriek.relocalizeRestrict g).map (U i).ι) hrel hbase
   have hUi_qs' := PurelyTranscendentalDescent.isQuasiSeparated_absolute_of_relative B
     (Spec (.of k)) hk B.contains_terminal (U i).toFunctor hUi hUi_qs
   obtain ⟨A, hA⟩ := AlgebraicGeometry.Space.exists_fgSubalgebra_isRepresentable_relocalizeRestrict
@@ -286,3 +287,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

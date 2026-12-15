@@ -53,16 +53,18 @@ the associativity cocycle of the comparison of Stacks 03G2, part (3), read on sh
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A rearrangement of composites used below: if `F.map v ≫ w = x ≫ y` and `F.map u ≫ x = z ≫ t`
 then `F.map (u ≫ v) ≫ w = z ≫ t ≫ y`.  Stated separately so that the composites it is applied to
@@ -495,3 +497,4 @@ end Naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -95,7 +95,7 @@ composite elaborates in a fraction of a second, and the specialisation is a sing
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 

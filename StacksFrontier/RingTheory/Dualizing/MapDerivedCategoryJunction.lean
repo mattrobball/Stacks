@@ -46,6 +46,7 @@ of `StacksFrontier.CategoryTheory.Sites.Modules.ConstantRingModulesDerivedCompat
 from.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -114,3 +115,4 @@ theorem mapDerivedCategoryComp_hom_app_Q (A : CochainComplex C ℤ) :
 end Dualizing
 
 end
+end Stacks

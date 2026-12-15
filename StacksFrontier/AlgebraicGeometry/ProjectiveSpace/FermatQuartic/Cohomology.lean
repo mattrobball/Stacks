@@ -39,15 +39,17 @@ when `X` is smooth over `k` it is therefore integral.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.ProjPolyChart (polyGrading projToSpecCoeff)
 open Stacks.ProjectiveSpace.Cohomology
 
 universe u
 
 namespace AlgebraicGeometry.FermatQuartic
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [Field k]
 
@@ -64,7 +66,7 @@ theorem isZero_structureSheafCohomology_one :
 /-- **`H¹(X, 𝒪_X) = 0` for the Fermat quartic**, for the right derived functor of evaluation on
 the whole space, as a module over the global functions. -/
 theorem isZero_cohomology_one_unit :
-    IsZero (((SheafOfModules.evaluation (fermatQuartic k).ringCatSheaf
+    IsZero (((_root_.SheafOfModules.evaluation (fermatQuartic k).ringCatSheaf
       (Opposite.op ⊤)).rightDerived 1).obj (SheafOfModules.unit _)) := by
   have h := (structureSheafCohomologyIsoCohomologyOverField k (toSpec k) 1).isZero_iff.1
     (isZero_structureSheafCohomology_one k)
@@ -92,14 +94,14 @@ theorem finrank_cohomologyOverField_unit_zero :
 
 /-- **The global functions on the Fermat quartic are the constants**: the structure map
 `k → Γ(X, 𝒪_X)` is an isomorphism. -/
-instance isIso_globalSections : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (toSpec k).appTop) :=
+instance isIso_globalSections : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ (toSpec k).appTop) :=
   isIso_globalSections_of_finrank_cohomologyOverField_unit_zero_eq_one (toSpec k)
     (finrank_cohomologyOverField_unit_zero k)
 
 /-- The Fermat quartic is proper over `k`: it is a closed subscheme of `𝐏³_k`. -/
-instance isProper_toSpec : IsProper (toSpec k) :=
+instance isProper_toSpec : AlgebraicGeometry.IsProper (toSpec k) :=
   have := Stacks.ProjCoherentCohomologyFinite.isProper_projToSpecCoeff k 3
-  inferInstanceAs (IsProper (toProjectiveSpace k ≫ projToSpecCoeff k 3))
+  inferInstanceAs (AlgebraicGeometry.IsProper (toProjectiveSpace k ≫ projToSpecCoeff k 3))
 
 /-- **The Fermat quartic is connected**: its global functions are `k`. -/
 instance connectedSpace : ConnectedSpace (fermatQuartic k) :=
@@ -107,10 +109,11 @@ instance connectedSpace : ConnectedSpace (fermatQuartic k) :=
 
 /-- **A smooth Fermat quartic is integral**: a connected scheme smooth over a field is
 integral. -/
-theorem isIntegral_fermatQuartic_of_smooth (h : Smooth (toSpec k)) :
-    IsIntegral (fermatQuartic k) :=
+theorem isIntegral_fermatQuartic_of_smooth (h : AlgebraicGeometry.Smooth (toSpec k)) :
+    AlgebraicGeometry.IsIntegral (fermatQuartic k) :=
   Stacks.Chow.isIntegral_of_connectedSpace_of_smooth (toSpec k)
 
 end AlgebraicGeometry.FermatQuartic
 
 end
+end Stacks

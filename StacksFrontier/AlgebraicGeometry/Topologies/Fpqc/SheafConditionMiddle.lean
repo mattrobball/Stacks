@@ -43,15 +43,17 @@ agreeing with `c`, and concludes the sheaf condition for the presieve generated 
 * [Stacks Project, Tag 0APK](https://stacks.math.columbia.edu/tag/0APK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace Space
 
@@ -61,10 +63,10 @@ change has étale underlying morphism of schemes. -/
 theorem etale_of_isPullback_yoneda {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U T' V : BigFppfOver B S hS} {u : yoneda.obj U ⟶ F} {c : yoneda.obj T' ⟶ F}
     {q : V ⟶ U} {p : V ⟶ T'}
-    (hu : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hu : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     (sq : IsPullback (yoneda.map q) (yoneda.map p) u c) :
-    Etale ((BigFppfOver.toScheme B S hS).map p) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) :=
   hu.property c (yoneda.map q) p sq
 
 /-- If the underlying scheme of `U` is separated and the square of `u : yoneda.obj U ⟶ F` over a
@@ -73,25 +75,25 @@ the base change has separated underlying morphism of schemes. -/
 theorem isSeparated_of_isPullback_yoneda {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {U T' V : BigFppfOver B S hS} {u : yoneda.obj U ⟶ F} {c : yoneda.obj T' ⟶ F}
     {q : V ⟶ U} {p : V ⟶ T'}
-    (hU : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
     (sq : IsPullback (yoneda.map q) (yoneda.map p) u c) :
     _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) := by
   have hstable : ((MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf).IsStableUnderBaseChange :=
     MorphismProperty.relative_isStableUnderBaseChange _
   refine (isSeparated_yoneda_map_iff B S hS p).1 ?_
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf.diagonal)
     sq (isSeparated_of_isSeparatedOver B S hS (isSeparatedOver_yoneda_obj B S hS U hU) u)
 
 end Space
 
 /-- A separated étale morphism of schemes is ind-quasi-affine. -/
-theorem isIndQuasiAffineHom_of_etale_of_isSeparated {X Y : Scheme.{u}} (g : X ⟶ Y)
-    (hsep : _root_.AlgebraicGeometry.IsSeparated g) (het : Etale g) :
+theorem isIndQuasiAffineHom_of_etale_of_isSeparated {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
+    (hsep : _root_.AlgebraicGeometry.IsSeparated g) (het : AlgebraicGeometry.Etale g) :
     IsIndQuasiAffineHom g := by
   have := het
   have := hsep
@@ -108,21 +110,21 @@ morphism `b : W ⟶ U`. -/
 @[sga "3 X 4.3" "Existence"]
 theorem exists_desc_of_surjective_flat_quasiCompact
     {T T' W U : BigFppfOver B S hS} {f : T' ⟶ T}
-    (hfs : Surjective ((toScheme B S hS).map f))
-    (hff : Flat ((toScheme B S hS).map f))
-    (hfqc : QuasiCompact ((toScheme B S hS).map f))
+    (hfs : AlgebraicGeometry.Surjective ((toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((toScheme B S hS).map f))
+    (hfqc : AlgebraicGeometry.QuasiCompact ((toScheme B S hS).map f))
     (w : W ⟶ T) (b' : pullback f w ⟶ U)
     (hinv : pullback.fst (pullback.snd f w) (pullback.snd f w) ≫ b' =
       pullback.snd (pullback.snd f w) (pullback.snd f w) ≫ b') :
     ∃ b : W ⟶ U, pullback.snd f w ≫ b = b' := by
   have hsq := (IsPullback.of_hasPullback f w).map (toScheme B S hS)
-  have hbc : ∀ (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange],
+  have hbc : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange],
       P ((toScheme B S hS).map f) → P ((toScheme B S hS).map (pullback.snd f w)) :=
     fun P _ => MorphismProperty.IsStableUnderBaseChange.of_isPullback hsq
-  have := hbc @Surjective hfs
-  have := hbc @Flat hff
-  have := hbc @QuasiCompact hfqc
-  have hinv' : ∀ {Z : Scheme.{u}} (g₁ g₂ : Z ⟶ (toScheme B S hS).obj (pullback f w)),
+  have := hbc @AlgebraicGeometry.Surjective hfs
+  have := hbc @AlgebraicGeometry.Flat hff
+  have := hbc @AlgebraicGeometry.QuasiCompact hfqc
+  have hinv' : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (g₁ g₂ : Z ⟶ (toScheme B S hS).obj (pullback f w)),
       g₁ ≫ (toScheme B S hS).map (pullback.snd f w) =
         g₂ ≫ (toScheme B S hS).map (pullback.snd f w) →
       g₁ ≫ (toScheme B S hS).map b' = g₂ ≫ (toScheme B S hS).map b' := by
@@ -173,20 +175,20 @@ surjective, flat and quasi-compact, given two hypotheses:
   over `W`. -/
 theorem isSheafFor_singleton_of_isEffectiveFpqcDescent (hF : IsAlgebraicSpace B S hS F)
     {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
-    (hfs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hff : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hfqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map f))
+    (hfs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hfqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f))
     (hchart : ∀ c : yoneda.obj T' ⟶ F, ∃ (U V : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F)
       (q : V ⟶ U) (p : V ⟶ T'),
-      Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U) ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u ∧
       IsPullback (yoneda.map q) (yoneda.map p) u c ∧
-      Surjective ((BigFppfOver.toScheme B S hS).map p))
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p))
     (hAPK : ∀ (U V : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F) (q : V ⟶ U) (p : V ⟶ T')
       (c : yoneda.obj T' ⟶ F), IsPullback (yoneda.map q) (yoneda.map p) u c →
-      Surjective ((BigFppfOver.toScheme B S hS).map p) →
-      Etale ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) →
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) →
       IsIndQuasiAffineHom ((BigFppfOver.toScheme B S hS).map p) →
       yoneda.map (pullback.fst f f) ≫ c = yoneda.map (pullback.snd f f) ≫ c →
@@ -198,20 +200,20 @@ theorem isSheafFor_singleton_of_isEffectiveFpqcDescent (hF : IsAlgebraicSpace B 
   have := hfs
   have := hff
   have := hfqc
-  have : IsZariskiLocalAtTarget (@Etale.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
+  have : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.Etale.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _ (Q := RingHom.Etale)
   have hR : Presieve.singleton f ∈
-      Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) T := by
     rw [Precoverage.mem_comap_iff, ← Presieve.ofArrows_pUnit.{0}, Presieve.map_ofArrows,
       Presieve.ofArrows_pUnit]
-    exact Scheme.Hom.singleton_mem_fpqcPrecoverage _
+    exact AlgebraicGeometry.Scheme.Hom.singleton_mem_fpqcPrecoverage _
   refine hF.isSheafFor_fpqc_of_exists_compatible_section hR ?_
   intro x hx
   set c : yoneda.obj T' ⟶ F := yonedaEquiv.symm (x f (Presieve.singleton_self f)) with hcdef
   have hce : yonedaEquiv c = x f (Presieve.singleton_self f) := by
     rw [hcdef, Equiv.apply_symm_apply]
   obtain ⟨U, V, u, q, p, hUsep, hu, sq, hpsurj⟩ := hchart c
-  have hpet : Etale ((BigFppfOver.toScheme B S hS).map p) :=
+  have hpet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) :=
     Space.etale_of_isPullback_yoneda hu sq
   have hpsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) :=
     Space.isSeparated_of_isPullback_yoneda hUsep sq
@@ -227,15 +229,15 @@ theorem isSheafFor_singleton_of_isEffectiveFpqcDescent (hF : IsAlgebraicSpace B 
   have hfsteq : (BigFppfOver.toScheme B S hS).map (pullback.fst f w) =
       (BigFppfOver.toScheme B S hS).map α.hom ≫ (BigFppfOver.toScheme B S hS).map p := by
     rw [← Functor.map_comp, hα]
-  have hQf : (@Surjective.{u} ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{u})
+  have hQf : (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u})
       ((BigFppfOver.toScheme B S hS).map f) := ⟨⟨hfs, hff⟩, hfqc⟩
-  have hdesc : ∀ (P : MorphismProperty Scheme.{u}) [P.DescendsAlong
-      (@Surjective.{u} ⊓ @Flat ⊓ @QuasiCompact)] [P.RespectsIso],
+  have hdesc : ∀ (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.DescendsAlong
+      (@AlgebraicGeometry.Surjective.{u} ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact)] [P.RespectsIso],
       P ((BigFppfOver.toScheme B S hS).map p) → P ((BigFppfOver.toScheme B S hS).map w) :=
     fun P _ _ hp => MorphismProperty.of_isPullback_of_descendsAlong hsq hQf
       (hfsteq ▸ MorphismProperty.RespectsIso.precomp P _ _ hp)
-  have hwet : Etale ((BigFppfOver.toScheme B S hS).map w) := hdesc @Etale hpet
-  have hwsurj : Surjective ((BigFppfOver.toScheme B S hS).map w) := hdesc @Surjective hpsurj
+  have hwet : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map w) := hdesc @AlgebraicGeometry.Etale hpet
+  have hwsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map w) := hdesc @AlgebraicGeometry.Surjective hpsurj
   obtain ⟨b, hb⟩ := BigFppfOver.exists_desc_of_surjective_flat_quasiCompact hfs hff hfqc w
     (α.hom ≫ q) hinv
   refine ⟨W, w, Space.sieve_generate_singleton_mem_topology_over B S hS w hwsurj hwet,
@@ -263,20 +265,20 @@ datum on `V/T'/T` as in
 `AlgebraicGeometry.IsAlgebraicSpace.isSheafFor_singleton_of_isEffectiveFpqcDescent`. -/
 theorem isSheafFor_singleton_of_isEffectiveFpqcDescent_of_atlas (hF : IsAlgebraicSpace B S hS F)
     {T T' : BigFppfOver B S hS} (f : T' ⟶ T)
-    (hfs : Surjective ((BigFppfOver.toScheme B S hS).map f))
-    (hff : Flat ((BigFppfOver.toScheme B S hS).map f))
-    (hfqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map f))
+    (hfs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map f))
+    (hff : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map f))
+    (hfqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map f))
     {U : BigFppfOver B S hS}
-    (hUsep : Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
+    (hUsep : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme B S hS).obj U))
     {u : yoneda.obj U ⟶ F}
-    (hus : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hus : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
-    (hue : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hue : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     (hAPK : ∀ (U V : BigFppfOver B S hS) (u : yoneda.obj U ⟶ F) (q : V ⟶ U) (p : V ⟶ T')
       (c : yoneda.obj T' ⟶ F), IsPullback (yoneda.map q) (yoneda.map p) u c →
-      Surjective ((BigFppfOver.toScheme B S hS).map p) →
-      Etale ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map p) →
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map p) →
       _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p) →
       IsIndQuasiAffineHom ((BigFppfOver.toScheme B S hS).map p) →
       yoneda.map (pullback.fst f f) ≫ c = yoneda.map (pullback.snd f f) ≫ c →
@@ -296,3 +298,4 @@ end IsAlgebraicSpace
 end AlgebraicGeometry
 
 end
+end Stacks

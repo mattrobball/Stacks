@@ -40,9 +40,10 @@ isomorphic.
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -51,7 +52,7 @@ universe u v w vb wb a
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type vb} [Category.{wb} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (τ : SiteKind)
 
 /-- The inverse image of sheaves of modules `Stacks.RelativeCech.moduleInverseImage` is equal to
@@ -135,3 +136,4 @@ end Derived
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

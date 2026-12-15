@@ -43,13 +43,14 @@ compatible with composition of squares. The map of cotangent complexes of a comm
 * [Stacks Project, Section 08UQ](https://stacks.math.columbia.edu/tag/08UQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
   CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory
 
@@ -74,9 +75,9 @@ lemma Adjunction.comonadSquareHom_comp (adj : F ⊣ U) (adj' : F' ⊣ U') (adj''
         K.map ((Adjunction.comonadSquareHom adj' adj'' i').app Z) := by
   apply (adj.homEquiv _ _).injective
   rw [adj.homEquiv_unit, adj.homEquiv_unit]
-  have h1 := adj.unit_comp_map_comonadSquareHom adj'' i'' Z
-  have h2 := adj.unit_comp_map_comonadSquareHom adj' i (K'.obj Z)
-  have h3 := adj'.unit_comp_map_comonadSquareHom adj'' i' Z
+  have h1 := (unit_comp_map_comonadSquareHom adj adj'' i'' Z)
+  have h2 := (unit_comp_map_comonadSquareHom adj adj' i (K'.obj Z))
+  have h3 := (unit_comp_map_comonadSquareHom adj' adj'' i' Z)
   have h4 := adj.unit_naturality (U.map (c.app Z))
   have h5 := i.inv.naturality ((Adjunction.comonadSquareHom adj' adj'' i').app Z)
   have h6 : U.map (c.app (F''.obj (U''.obj Z))) =
@@ -106,8 +107,8 @@ lemma Functor.iterateCompHom_comp (e : K ⋙ G ⟶ G' ⋙ K) (e' : K' ⋙ G' ⟶
     (e'' : K'' ⋙ G ⟶ G'' ⋙ K'') (c : K'' ⟶ K' ⋙ K)
     (he : ∀ Z, e''.app Z ≫ c.app (G''.obj Z) =
       G.map (c.app Z) ≫ e.app (K'.obj Z) ≫ K.map (e'.app Z)) (n : ℕ) (Z : E') :
-    (Functor.iterateCompHom e'' n).app Z ≫ c.app ((G''.iterate n).obj Z) =
-      (G.iterate n).map (c.app Z) ≫ (Functor.iterateCompHom e n).app (K'.obj Z) ≫
+    (Functor.iterateCompHom e'' n).app Z ≫ c.app (((iterate G'' n)).obj Z) =
+      ((iterate G n)).map (c.app Z) ≫ (Functor.iterateCompHom e n).app (K'.obj Z) ≫
         K.map ((Functor.iterateCompHom e' n).app Z) := by
   induction n generalizing Z with
   | zero => simp [Functor.iterateCompHom, Functor.iterate]
@@ -116,7 +117,7 @@ lemma Functor.iterateCompHom_comp (e : K ⋙ G ⟶ G' ⋙ K) (e' : K' ⋙ G' ⟶
     dsimp only [Functor.comp_map, Functor.comp_obj] at hn
     rw [Functor.iterateCompHom_succ_app, Functor.iterateCompHom_succ_app,
       Functor.iterateCompHom_succ_app, Category.assoc,
-      show e''.app _ ≫ c.app ((G''.iterate (n + 1)).obj Z) = _ from he ((G''.iterate n).obj Z),
+      show e''.app _ ≫ c.app (((iterate G'' (n + 1))).obj Z) = _ from he (((iterate G'' n)).obj Z),
       ← Category.assoc (G.map _), ← G.map_comp, ih]
     simp only [G.map_comp, Category.assoc, K.map_comp]
     rw [reassoc_of% hn]
@@ -129,12 +130,12 @@ lemma Functor.iterateCompHomObj_comp (e : K ⋙ G ⟶ G' ⋙ K) (e' : K' ⋙ G' 
       G.map (c.app Z) ≫ e.app (K'.obj Z) ≫ K.map (e'.app Z)) (n : ℕ)
     {X : D} {Z₁ : E} {Z₂ : E'} (u : X ⟶ K.obj Z₁) (u' : Z₁ ⟶ K'.obj Z₂)
     (u'' : X ⟶ K''.obj Z₂) (hu : u'' ≫ c.app Z₂ = u ≫ K.map u') :
-    Functor.iterateCompHomObj e'' n u'' ≫ c.app ((G''.iterate n).obj Z₂) =
+    Functor.iterateCompHomObj e'' n u'' ≫ c.app (((iterate G'' n)).obj Z₂) =
       Functor.iterateCompHomObj e n u ≫ K.map (Functor.iterateCompHomObj e' n u') := by
   have hn := (Functor.iterateCompHom e n).naturality u'
   dsimp only [Functor.comp_map, Functor.comp_obj] at hn
   simp only [Functor.iterateCompHomObj, Category.assoc, K.map_comp]
-  rw [Functor.iterateCompHom_comp e e' e'' c he n Z₂, ← Category.assoc ((G.iterate n).map u''),
+  rw [Functor.iterateCompHom_comp e e' e'' c he n Z₂, ← Category.assoc (((iterate G n)).map u''),
     ← Functor.map_comp, hu, Functor.map_comp, Category.assoc, reassoc_of% hn]
 
 /-- Transported morphisms are compatible with composition along a comparison
@@ -152,6 +153,7 @@ end Iterate
 end CategoryTheory
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -504,7 +506,7 @@ theorem towerCotangentUnit_comp_towerCotangentBaseChange :
   rw [HomologicalComplex.comp_f, Functor.mapHomologicalComplex_map_f, towerCotangentUnit_f,
     towerCotangentBaseChange_f, squareCotangentComplexMap_f, Functor.map_comp,
     Functor.map_comp, Category.assoc, Category.assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id,
-    Functor.map_id, Category.id_comp, ← Category.assoc
+    CategoryTheory.Functor.map_id, Category.id_comp, ← Category.assoc
       ((towerExtendRestrictAdjunction.{u, v, w} J h).unit.app _),
     baseChangeSimplicialMap_transpose]
 
@@ -544,3 +546,5 @@ theorem squareCotangentComplexMap_eq_towerCotangent (hsq : g ≫ β = α ≫ a) 
 end TowerFactorisation
 
 end CategoryTheory.Sheaf
+end
+end Stacks

@@ -23,26 +23,26 @@ the direct images at `v`:
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 open Stacks.Frobenius
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
   [AlgebraicGeometry.Etale (B.inclusion.map π)] {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj]
 
 omit [IsFinite (B.inclusion.map π)] [AlgebraicGeometry.IsNoetherian X.obj]
   [AlgebraicGeometry.IsNoetherian Y.obj] in
@@ -64,9 +64,9 @@ traces passes to the direct images along a finite étale `π`.** -/
 theorem LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow_of_pointwise
     (M N : LAdicSheaf.{u, u + 1} B X ℓ)
     (hM : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property) (M.level n))
+      (topology B X.obj X.property) (M.level n))
     (hN : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property) (N.level n)) (a : ℕ)
+      (topology B X.obj X.property) (N.level n)) (a : ℕ)
     (v : Y.obj) [Finite (Y.obj.residueField v)]
     (h : ∀ (x : X.obj), (B.inclusion.map π).base x = v → ∀ (hx : Finite (X.obj.residueField x))
       (k : ℕ), 1 ≤ k →
@@ -75,10 +75,10 @@ theorem LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow_of_pointwise
           LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B X ℓ N x hx ^ k))
     (m : ℕ) (hm : 1 ≤ m) :
     LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-        (SmallEtale.LAdicSheaf.directImage π M hM) v ‹_› ^ m) =
+        (LAdicSheaf.directImage π M hM) v ‹_› ^ m) =
       (Nat.card (Y.obj.residueField v) : ℚ_[ℓ]) ^ (a * m) *
         LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B Y ℓ
-          (SmallEtale.LAdicSheaf.directImage π N hN) v ‹_› ^ m) := by
+          (LAdicSheaf.directImage π N hN) v ‹_› ^ m) := by
   classical
   obtain ⟨e, rfl⟩ := Nat.exists_eq_add_one.mpr hm
   rw [LAdicSheaf.trace_rationalStalkFrobenius_directImage_pow_eq_sum π v M hM e,

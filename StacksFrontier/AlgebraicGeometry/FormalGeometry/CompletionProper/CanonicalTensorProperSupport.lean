@@ -56,9 +56,10 @@ states the reduction in that form.
 * [Stacks Project, Tag 088F](https://stacks.math.columbia.edu/tag/088F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.Algebraization (HasProperSupport)
 open Stacks.RelativeSpec (AlgebraSheaf)
 open Stacks.AffineAlgebraEquivalence (algebraPullback)
@@ -66,6 +67,7 @@ open Stacks.AffineAlgebraEquivalence (algebraPullback)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The support, the coherence and the proper support of a tensor product -/
 
@@ -74,9 +76,9 @@ tensor product bifunctor `Stacks.SheafOfModules.Tensor.sheafTensor` of [Stacks, 
 
 The stalk of a tensor product at a point is the tensor product of the stalks (Tag 01CB), which
 is zero once one factor's stalk is. -/
-theorem notMem_supp_tensorSheafBifunctor_of_notMem_supp {X : Scheme.{u}} (F G : X.Modules)
-    {y : X} (hy : y ∉ _root_.SheafOfModules.supp F) :
-    y ∉ _root_.SheafOfModules.supp
+theorem notMem_supp_tensorSheafBifunctor_of_notMem_supp {X : AlgebraicGeometry.Scheme.{u}} (F G : X.Modules)
+    {y : X} (hy : y ∉ SheafOfModules.supp F) :
+    y ∉ SheafOfModules.supp
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G) :=
   notMem_supp_tensorSheaf_of_notMem_supp F G hy
@@ -85,9 +87,9 @@ theorem notMem_supp_tensorSheafBifunctor_of_notMem_supp {X : Scheme.{u}} (F G : 
 tensor product bifunctor `Stacks.SheafOfModules.Tensor.sheafTensor` of [Stacks, Tag 0GMW]
 (Tag 01CE(6)). -/
 @[ega "0 5.3.5" "special case"]
-theorem isCoherent_tensorBifunctorObj {X : Scheme.{u}} (F G : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent.{u} F) (hG : _root_.SheafOfModules.IsCoherent.{u} G) :
-    _root_.SheafOfModules.IsCoherent.{u}
+theorem isCoherent_tensorBifunctorObj {X : AlgebraicGeometry.Scheme.{u}} (F G : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent.{u} F) (hG : Root.SheafOfModules.IsCoherent.{u} G) :
+    Root.SheafOfModules.IsCoherent.{u}
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G) :=
   @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace F G hF hG
@@ -100,9 +102,9 @@ The support of the tensor product is closed because the tensor product is cohere
 factor (`AlgebraicGeometry.notMem_supp_tensorSheafBifunctor_of_notMem_supp`), and a closed subset
 of a closed subset proper over the base is proper over the base
 (`AlgebraicGeometry.isProperOver_of_le`). -/
-theorem hasProperSupport_tensorSheafBifunctor {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] (F G : X.Modules)
-    (hF : _root_.SheafOfModules.IsCoherent.{u} F) (hG : _root_.SheafOfModules.IsCoherent.{u} G)
+theorem hasProperSupport_tensorSheafBifunctor {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] (F G : X.Modules)
+    (hF : Root.SheafOfModules.IsCoherent.{u} F) (hG : Root.SheafOfModules.IsCoherent.{u} G)
     (hFp : HasProperSupport f F) :
     HasProperSupport f
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -110,16 +112,16 @@ theorem hasProperSupport_tensorSheafBifunctor {X S : Scheme.{u}} (f : X ⟶ S)
   have := isCoherent_tensorBifunctorObj F G hF hG
   have : (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G).IsFiniteType :=
-    _root_.SheafOfModules.IsCoherent.isFiniteType
+    Root.SheafOfModules.IsCoherent.isFiniteType
       (M := ((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G)
   obtain ⟨Z, hZ, hZproper⟩ := hFp
-  refine ⟨⟨_root_.SheafOfModules.supp
+  refine ⟨⟨SheafOfModules.supp
       (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G),
-    _root_.SheafOfModules.isClosed_supp _⟩, rfl, ?_⟩
+    SheafOfModules.isClosed_supp _⟩, rfl, ?_⟩
   refine isProperOver_of_le f ?_ hZproper
-  change _root_.SheafOfModules.supp
+  change SheafOfModules.supp
     (((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X.toRingedSpace.presheaf, X.toRingedSpace.IsSheaf⟩).obj F).obj G) ≤ (Z : Set X)
   rw [hZ]
@@ -147,19 +149,19 @@ statement is stronger than the one it is built from: a `hdata` proved without th
 gives one here by discarding it. -/
 theorem adicFiniteAlgebraAlgebraization_of_moduleAlgebraData_of_isEquivalence
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    [IsAdicComplete I A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    [IsAdicComplete I A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (h088F : (adicThickeningCompletionFunctor A I f).IsEquivalence)
-    (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+    (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
       AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
     (hdata : (adicThickeningCompletionFunctor A I f).IsEquivalence →
-      ∀ (hpullback : ∀ {T S : Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
+      ∀ (hpullback : ∀ {T S : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ S) (E : AlgebraSheaf S),
           AlgebraSheaf.IsQuasicoherent E → AlgebraPullbackModuleIso g E)
         (B : ∀ n : ℕ, AlgebraSheaf (adicBaseChange A I f n))
         (hqc : ∀ n, AlgebraSheaf.IsQuasicoherent (B n))
         (hBtrans : ∀ n, Nonempty
           ((algebraPullback (adicBaseChangeSucc A I f n)).obj (B (n + 1)) ≅ B n))
-        (hMcoh : ∀ n, _root_.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
+        (hMcoh : ∀ n, Root.SheafOfModules.IsCoherent.{u} (AlgebraSheaf.underlyingModule (B n)))
         (hM0 : HasProperSupport (pullback.snd f (adicThickeningι A I 0))
           (AlgebraSheaf.underlyingModule (B 0)))
         (P : Stacks.Algebraization.CoherentModulesProperOver f),
@@ -174,3 +176,4 @@ theorem adicFiniteAlgebraAlgebraization_of_moduleAlgebraData_of_isEquivalence
 end AlgebraicGeometry
 
 end
+end Stacks

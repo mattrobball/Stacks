@@ -22,6 +22,7 @@ reduction map onto `B₀` is surjective with kernel `J` times the glued ring, an
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open TensorProduct
 
 universe u v
@@ -699,3 +700,4 @@ theorem isEtaleAt_glueRing (σ : Setup J f B₀)
 end Reduction
 
 end SquareZero
+end Stacks

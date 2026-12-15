@@ -54,13 +54,15 @@ characteristic and of the number of geometric connected components of the fibres
 * [Stacks Project, Tag 0E0E](https://stacks.math.columbia.edu/tag/0E0E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -68,23 +70,23 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- **Stacks 0FD1 over a field.** A proper scheme over a field `k` with `Γ(X, 𝒪_X) = k` is
 geometrically connected over `k`. -/
-theorem geometricallyConnected_of_isIso_appTop {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] [IsIso f.appTop] : GeometricallyConnected f := by
-  have hgc : GeometricallyConnected X.toSpecΓ := by
+theorem geometricallyConnected_of_isIso_appTop {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [IsIso f.appTop] : AlgebraicGeometry.GeometricallyConnected f := by
+  have hgc : AlgebraicGeometry.GeometricallyConnected X.toSpecΓ := by
     open Stacks.AlgebraicGeometry.ProperGeomConnected in
     exact geometricallyConnected_toSpecΓ_of_isProper_over_field k _ f
-  have hresp : MorphismProperty.RespectsIso @GeometricallyConnected :=
+  have hresp : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyConnected :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have h1 : GeometricallyConnected (X.toSpecΓ ≫ Spec.map f.appTop) :=
-    (MorphismProperty.cancel_right_of_respectsIso @GeometricallyConnected _
-      (Spec.map f.appTop)).mpr hgc
-  rw [← Scheme.toSpecΓ_naturality] at h1
-  exact (MorphismProperty.cancel_right_of_respectsIso @GeometricallyConnected
-    f (Spec (.of k)).toSpecΓ).mp h1
+  have h1 : AlgebraicGeometry.GeometricallyConnected (X.toSpecΓ ≫ AlgebraicGeometry.Spec.map f.appTop) :=
+    (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.GeometricallyConnected _
+      (AlgebraicGeometry.Spec.map f.appTop)).mpr hgc
+  rw [← AlgebraicGeometry.Scheme.toSpecΓ_naturality] at h1
+  exact (MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.GeometricallyConnected
+    f (AlgebraicGeometry.Spec (.of k)).toSpecΓ).mp h1
 
 /-- The field-valued point of the small model of the stack of curves given by a family of curves
 over the spectrum of a field of the site. -/
-def curvesFieldPoint {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
+def curvesFieldPoint {K : Type u} [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hK) :
     Stack.FieldValuedPoint B integerBase hZ (curvesSmall B hZ).val where
   carrier := K
@@ -95,7 +97,7 @@ def curvesFieldPoint {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
 
 /-- The family of curves of `AlgebraicGeometry.curvesFieldPoint` is the family it is built from,
 up to isomorphism. -/
-def curvesSmallFamilyCurvesFieldPointIso {K : Type u} [Field K] (hK : B.Contains (Spec (.of K)))
+def curvesSmallFamilyCurvesFieldPointIso {K : Type u} [Field K] (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
     (F : CurveFamily B hZ) (hF : F.base = integerSiteObject B hZ hK) :
     (curvesSmallFamily B hZ).obj (curvesFieldPoint hK F hF).obj ≅ F :=
   ((curvesSmallEquivalenceOver B hZ).unitIso.app F).symm
@@ -107,8 +109,8 @@ family of `p` over an isomorphism of bases; the field-valued point of the family
 represents the same point as `p`. -/
 theorem exists_curveFamilyOfScheme_hom
     (p : Stack.FieldValuedPoint B integerBase hZ (curvesSmall B hZ).val) :
-    ∃ (K : Type u) (_ : Field K) (hK : B.Contains (Spec (.of K))) (X : Over (Spec (.of K)))
-      (_ : IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1)
+    ∃ (K : Type u) (_ : Field K) (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (X : Over (AlgebraicGeometry.Spec (.of K)))
+      (_ : AlgebraicGeometry.IsProper X.hom) (hdim : topologicalKrullDim X.left ≤ 1)
       (φ : curveFamilyOfScheme X B hZ hK hdim ⟶ (curvesSmallFamily B hZ).obj p.obj),
       IsIso φ.baseMap ∧
         Stack.pointClass B integerBase hZ _ (curvesSmall B hZ).property
@@ -116,7 +118,7 @@ theorem exists_curveFamilyOfScheme_hom
         Stack.pointClass B integerBase hZ _ (curvesSmall B hZ).property p := by
   have hK := Stack.contains_spectrum_fieldValuedPoint B integerBase hZ p
   have hspec : Stack.spectrumSiteObject B integerBase hZ p = integerSiteObject B hZ hK :=
-    congrArg Over.mk (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+    congrArg Over.mk (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   let F₀ : CurveFamily B hZ := (curvesSmallFamily B hZ).obj p.obj
   let βi : integerSiteObject B hZ hK ≅ F₀.base :=
     eqToIso hspec.symm ≪≫ Stack.spectrumSiteObjectIso B integerBase hZ p ≪≫ eqToIso p.over.symm
@@ -156,9 +158,9 @@ theorem isHomLift_curvesSmallEquivalenceOver_map {F G : CurveFamily B hZ} (m : F
 the morphism an isomorphism on global functions. -/
 theorem bijective_appTop_of_hasUniversallyBijectiveGlobalFunctions_curveFamilyOfSchemeMorphism
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U)
-    (hflat : Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hproper : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hqc : Space.IsQuasiCompact B integerBase hZ (schemeSpaceMap g).hom)
     (hsep : Space.IsSeparated B integerBase hZ (schemeSpaceMap g).hom)
     (hqsep : Space.IsQuasiSeparated B integerBase hZ (schemeSpaceMap g).hom)
@@ -231,18 +233,18 @@ theorem mem_closure_curvesPointSet_isSmoothH0FamilyOfGenus {g : ℕ} (hg : 2 ≤
   obtain ⟨hlci, hfin⟩ := (isLciPlusFamily_curveFamilyOfScheme_iff B hZ k hk X hdim).1
     (isAtWorstNodal_le_lciPlus B hZ _ hQ.1.1.1)
   have hb := bijective_appTop_of_hasUniversallyBijectiveGlobalFunctions_curveFamilyOfSchemeMorphism
-    (integerSiteMap B hZ hX hk X.hom) (inferInstanceAs (Flat X.hom))
-    (inferInstanceAs (IsProper X.hom))
-    (inferInstanceAs (LocallyOfFinitePresentation X.hom))
+    (integerSiteMap B hZ hX hk X.hom) (inferInstanceAs (AlgebraicGeometry.Flat X.hom))
+    (inferInstanceAs (AlgebraicGeometry.IsProper X.hom))
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation X.hom))
     (Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ _
-      (inferInstanceAs (QuasiCompact X.hom)))
-    ((Space.isSeparated_yoneda_map_iff B integerBase hZ _).2 (inferInstanceAs (IsSeparated X.hom)))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom)))
+    ((Space.isSeparated_yoneda_map_iff B integerBase hZ _).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom)))
     ((Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ _).2
-      (inferInstanceAs (QuasiSeparated X.hom))) hdim (by exact hQ.1.1.2)
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))) hdim (by exact hQ.1.1.2)
   have : IsIso X.hom.appTop := (ConcreteCategory.isIso_iff_bijective _).2 hb
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := inferInstance
-  have : GeometricallyConnected X.hom := geometricallyConnected_of_isIso_appTop X.hom
-  have : GeometricallyReduced X.hom :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := inferInstance
+  have : AlgebraicGeometry.GeometricallyConnected X.hom := geometricallyConnected_of_isIso_appTop X.hom
+  have : AlgebraicGeometry.GeometricallyReduced X.hom :=
     Stacks.AlgebraicGeometry.NodalFamilyCohomology.geometricallyReduced_of_isAtWorstNodal X.hom
       hnodal
   have hgX : genus X.hom = g := genus_eq_of_hasGenus_curveFamilyOfScheme hk X hdim hQ.2
@@ -251,15 +253,15 @@ theorem mem_closure_curvesPointSet_isSmoothH0FamilyOfGenus {g : ℕ} (hg : 2 ≤
   obtain ⟨Y, f, hflat, hproj, hsm, e, he⟩ :=
     Deformation.Examples.Smoothing.exists_flat_isProjective_smoothing_of_isProper k X.hom hsyn hdim
       hfin
-  have : IsProper f := IsProjective.isProper hproj
-  have : Flat f := hflat
-  have : LocallyOfFinitePresentation f := inferInstance
+  have : AlgebraicGeometry.IsProper f := IsProjective.isProper hproj
+  have : AlgebraicGeometry.Flat f := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := inferInstance
   have := hsm
-  have hV : B.Contains (Spec (.of (PowerSeries k))) := BigFppfSite.contains_spec_powerSeries B hk
+  have hV : B.Contains (AlgebraicGeometry.Spec (.of (PowerSeries k))) := BigFppfSite.contains_spec_powerSeries B hk
   have hY : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hV
   let s := PowerSeriesFamily.specialPoint k
   let y₀ := curveFamilyOfFiberDimensionLE B hZ (integerSiteMap B hZ hY hV f) hflat
-    (inferInstanceAs (IsProper f)) (inferInstanceAs (LocallyOfFinitePresentation f))
+    (inferInstanceAs (AlgebraicGeometry.IsProper f)) (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation f))
     (fun x => topologicalKrullDimAt_fiber_le_one_of_specialFibre X.hom hdim f e he x)
   have hcart₂ : IsPullback (e.hom ≫ pullback.fst f s) X.hom f s :=
     IsPullback.of_iso_pullback ⟨by rw [Category.assoc, pullback.condition, ← he,
@@ -274,15 +276,15 @@ theorem mem_closure_curvesPointSet_isSmoothH0FamilyOfGenus {g : ℕ} (hg : 2 ≤
     Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (f.fiberToSpecResidueField η) hK
   have hdimη : topologicalKrullDim (f.fiber η) ≤ 1 :=
     (fiberDimension_le_one_of_specialFibre X.hom hdim f e he η).trans (by simp)
-  have hpη : IsProper (f.fiberToSpecResidueField η) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsProper)
-      (IsPullback.of_hasPullback f _) ‹IsProper f›
+  have hpη : AlgebraicGeometry.IsProper (f.fiberToSpecResidueField η) :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @AlgebraicGeometry.IsProper)
+      (IsPullback.of_hasPullback f _) ‹AlgebraicGeometry.IsProper f›
   let x₁ := curveFamilyOfProperFlatMorphism B hZ
     (integerSiteMap B hZ hYη hK (f.fiberToSpecResidueField η))
-    (inferInstanceAs (Flat (f.fiberToSpecResidueField η))) hpη
-    (inferInstanceAs (LocallyOfFinitePresentation (f.fiberToSpecResidueField η))) hdimη
+    (inferInstanceAs (AlgebraicGeometry.Flat (f.fiberToSpecResidueField η))) hpη
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (f.fiberToSpecResidueField η))) hdimη
   let m₁ : x₁ ⟶ y₀ :=
-    { baseMap := integerSiteMap B hZ hK hV ((Spec (.of (PowerSeries k))).fromSpecResidueField η)
+    { baseMap := integerSiteMap B hZ hK hV ((AlgebraicGeometry.Spec (.of (PowerSeries k))).fromSpecResidueField η)
       totalMap := schemeSpaceMap (integerSiteMap B hZ hYη hY (f.fiberι η))
       cartesian := isPullback_schemeSpaceMap_integerSiteMap (IsPullback.of_hasPullback f _) }
   have hPx₁ : IsSmoothH0FamilyOfGenus g x₁ := by
@@ -304,7 +306,7 @@ theorem mem_closure_curvesPointSet_isSmoothH0FamilyOfGenus {g : ℕ} (hg : 2 ≤
     exact closure_mono (Set.singleton_subset_iff.2 hmem) (specializes_iff_mem_closure.1 hspec)
   · have h₁ : Space.schemePoint B integerBase hZ ((curvesFiberedCategory B hZ).val.p.obj y₀)
         (spacePointOfHom q₁ m₁.baseMap) = η :=
-      (Spec (.of (PowerSeries k))).fromSpecResidueField_apply η _
+      (AlgebraicGeometry.Spec (.of (PowerSeries k))).fromSpecResidueField_apply η _
     rw [h₁]
     exact (PrimeSpectrum.le_iff_specializes η _).1 bot_le
 
@@ -349,3 +351,4 @@ theorem curvesPointSet_moduliSmoothOfGenus_isOpen_dense_in_stableOfGenus
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,9 +70,9 @@ theorem projectiveSpaceBundleIso_hom_projToSpecCoeff :
     (projectiveBundleIsoProjectiveSpace_hom_comp_fst (X := Spec (.of k)) d))
 
 /-- `Proj k[T₀, …, T_d] ⟶ Spec(k)` is projective. -/
-theorem isProjective_projToSpecCoeff : IsProjective (projToSpecCoeff k d) := by
-  have h := IsProjective.comp_iso (projectiveSpaceBundleIso k d).symm
-    (isProjective (bundle (point k) (projectiveSpaceModule k d) d))
+theorem isProjective_projToSpecCoeff : AlgebraicGeometry.IsProjective (projToSpecCoeff k d) := by
+  have h := AlgebraicGeometry.IsProjective.comp_iso (projectiveSpaceBundleIso k d).symm
+    (SmoothProjectiveScheme.isProjective (bundle (point k) (projectiveSpaceModule k d) d))
   rwa [Iso.symm_hom, ← projectiveSpaceBundleIso_hom_projToSpecCoeff, Iso.inv_hom_id_assoc] at h
 
 /-- **`ℙ^d_k = Proj k[T₀, …, T_d]` as a smooth projective scheme over `k`.** -/
@@ -84,7 +84,7 @@ def projectiveSpace : (SmoothProjectiveScheme k).FullSubcategory :=
 
 /-- `ℙ^d_k` is equidimensional of dimension `d`: its structure morphism has relative dimension
 `d`. -/
-theorem relativeDimension_projectiveSpace : RelativeDimension (projectiveSpace k d).obj.hom d :=
+theorem relativeDimension_projectiveSpace : AlgebraicGeometry.RelativeDimension (projectiveSpace k d).obj.hom d :=
   relativeDimension_projToSpecCoeff k d
 
 /-- `𝐏(𝒪^{d+1}) ≅ ℙ^d_k` in the category of smooth projective schemes. -/
@@ -114,14 +114,14 @@ theorem projectiveSpaceBundleInv_hom :
 
 /-- **The class of `𝒪(1)` in `K₀(Vect(ℙ^d_k))`**, `𝒪(1)` the Serre twist of the polynomial
 model. -/
-def projectiveSpaceTwistClass : VectorBundleKZero ((toScheme k).obj (projectiveSpace k d)) :=
+def projectiveSpaceTwistClass : AlgebraicGeometry.VectorBundleKZero ((toScheme k).obj (projectiveSpace k d)) :=
   haveI := Stacks.Chow.isFiniteLocallyFreeOfRank_one_of_isInvertible
     (X := AlgebraicGeometry.Proj (polyGrading k d))
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
   haveI := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (R := (AlgebraicGeometry.Proj (polyGrading k d)).ringCatSheaf)
-    (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
-  VectorBundleKZero.classOf _ (ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
+    (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1) 1
+  AlgebraicGeometry.VectorBundleKZero.classOf _ (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading k d) 1)
 
 end Stacks.WeilDeRham
 

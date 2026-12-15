@@ -110,13 +110,15 @@ composites are equal because they are equal as morphisms of schemes.
 * [Stacks Project, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v uI u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {I : Type uI} [Category.{v} I] {C : Type w} [Category.{u} C] (D : I ⥤ C)
 
@@ -268,14 +270,15 @@ end FullImage
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open CategoryTheory.Functor _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
 /-! ### Transfer of the hypotheses of the diagram to its full image -/
 
 section Transfer
 
-variable {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u})
+variable {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
 
 /-- The objects of the projection of the full image of `D` are quasi-compact when those of `D`
 are. -/
@@ -296,39 +299,39 @@ public instance nonempty_fullImage_obj [∀ i : I, Nonempty (D.obj i)]
 
 /-- The morphisms of the projection of the full image of `D` are affine when the transition
 morphisms of `D` are, each being the image under `D` of an index morphism. -/
-public instance isAffineHom_fullImage_map [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
-    {j k : FullImage D} (g : j ⟶ k) : IsAffineHom ((ι D).map g) :=
-  map_hom D g ▸ (inferInstance : IsAffineHom (D.map (hom D g)))
+public instance isAffineHom_fullImage_map [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
+    {j k : FullImage D} (g : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((ι D).map g) :=
+  map_hom D g ▸ (inferInstance : AlgebraicGeometry.IsAffineHom (D.map (CategoryTheory.Functor.FullImage.hom D g)))
 
 end Transfer
 
 /-! ### Mathlib's results with the index morphism universe freed -/
 
-variable {I : Type u} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 section
 
-variable [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [IsCofiltered I]
+variable [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)] [IsCofiltered I]
 
 include c in
 /-- `AlgebraicGeometry.isAffineHom_π_app` with the index morphism universe unrestricted. -/
-public lemma isAffineHom_π_app' (hc : IsLimit c) (i : I) : IsAffineHom (c.π.app i) :=
-  isAffineHom_π_app (ι D) (cone D c) (isLimitCone D hc) ⟨i⟩
+public lemma isAffineHom_π_app' (hc : IsLimit c) (i : I) : AlgebraicGeometry.IsAffineHom (c.π.app i) :=
+  AlgebraicGeometry.isAffineHom_π_app (ι D) (cone D c) (isLimitCone D hc) ⟨i⟩
 
 include c in
 /-- `AlgebraicGeometry.Scheme.compactSpace_of_isLimit` with the index morphism universe
 unrestricted. -/
 public lemma Scheme.compactSpace_of_isLimit' (hc : IsLimit c)
     [∀ i : I, CompactSpace (D.obj i)] : CompactSpace c.pt :=
-  Scheme.compactSpace_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+  AlgebraicGeometry.Scheme.compactSpace_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
 
 include c in
 /-- `AlgebraicGeometry.exists_map_eq_top` with the index morphism universe unrestricted. -/
 public lemma exists_map_eq_top' (hc : IsLimit c) [∀ i : I, CompactSpace (D.obj i)]
     {i : I} (U : (D.obj i).Opens) (hU : c.π.app i ⁻¹ᵁ U = ⊤) :
     ∃ (j : I) (f : j ⟶ i), D.map f ⁻¹ᵁ U = ⊤ := by
-  obtain ⟨j, g, hj⟩ := exists_map_eq_top (ι D) (cone D c) (isLimitCone D hc) (i := ⟨i⟩) U hU
-  exact ⟨j.as, hom D g, map_hom D g ▸ hj⟩
+  obtain ⟨j, g, hj⟩ := AlgebraicGeometry.exists_map_eq_top (ι D) (cone D c) (isLimitCone D hc) (i := ⟨i⟩) U hU
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D g, map_hom D g ▸ hj⟩
 
 include c in
 /-- `AlgebraicGeometry.exists_app_map_eq_zero_of_isLimit` with the index morphism universe
@@ -337,9 +340,9 @@ public lemma exists_app_map_eq_zero_of_isLimit' (hc : IsLimit c)
     {i : I} {U : (D.obj i).Opens} (hU : IsCompact (X := D.obj i) U) (s : Γ(D.obj i, U))
     (hs : (c.π.app i).app U s = 0) :
     ∃ (j : I) (f : j ⟶ i), (D.map f).app U s = 0 := by
-  obtain ⟨j, g, hj⟩ := exists_app_map_eq_zero_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+  obtain ⟨j, g, hj⟩ := AlgebraicGeometry.exists_app_map_eq_zero_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
     (i := ⟨i⟩) hU s hs
-  exact ⟨j.as, hom D g, map_hom D g ▸ hj⟩
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D g, map_hom D g ▸ hj⟩
 
 include c in
 /-- `AlgebraicGeometry.exists_app_map_eq_map_of_isLimit` with the index morphism universe
@@ -348,9 +351,9 @@ public lemma exists_app_map_eq_map_of_isLimit' (hc : IsLimit c)
     {i : I} {U : (D.obj i).Opens} (hU : IsCompact (X := D.obj i) U) (s t : Γ(D.obj i, U))
     (hs : (c.π.app i).app U s = (c.π.app i).app U t) :
     ∃ (j : I) (f : j ⟶ i), (D.map f).app U s = (D.map f).app U t := by
-  obtain ⟨j, g, hj⟩ := exists_app_map_eq_map_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+  obtain ⟨j, g, hj⟩ := AlgebraicGeometry.exists_app_map_eq_map_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
     (i := ⟨i⟩) hU s t hs
-  exact ⟨j.as, hom D g, map_hom D g ▸ hj⟩
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D g, map_hom D g ▸ hj⟩
 
 include c in
 /-- `AlgebraicGeometry.exists_appTop_π_eq_of_isLimit` with the index morphism universe
@@ -358,7 +361,7 @@ unrestricted. -/
 public lemma exists_appTop_π_eq_of_isLimit' (hc : IsLimit c) (s : Γ(c.pt, ⊤))
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)] :
     ∃ (i : I) (t : Γ(D.obj i, ⊤)), s = (c.π.app i).appTop t := by
-  obtain ⟨j, t, hj⟩ := exists_appTop_π_eq_of_isLimit (ι D) (cone D c) (isLimitCone D hc) s
+  obtain ⟨j, t, hj⟩ := AlgebraicGeometry.exists_appTop_π_eq_of_isLimit (ι D) (cone D c) (isLimitCone D hc) s
   exact ⟨j.as, t, hj⟩
 
 include c in
@@ -368,16 +371,16 @@ public lemma exists_appTop_map_eq_zero_of_isLimit' (hc : IsLimit c)
     [∀ i : I, CompactSpace (D.obj i)] (i : I) (s : Γ(D.obj i, ⊤))
     (hs : (c.π.app i).appTop s = 0) :
     ∃ (j : I) (f : j ⟶ i), (D.map f).appTop s = 0 := by
-  obtain ⟨j, g, hj⟩ := exists_appTop_map_eq_zero_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+  obtain ⟨j, g, hj⟩ := AlgebraicGeometry.exists_appTop_map_eq_zero_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
     (i := ⟨i⟩) s hs
-  exact ⟨j.as, hom D g, map_hom D g ▸ hj⟩
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D g, map_hom D g ▸ hj⟩
 
 include c in
 /-- **Stacks Project, Tag 01Z2**: `AlgebraicGeometry.Scheme.nonempty_of_isLimit` with the index
 morphism universe unrestricted. -/
 public lemma Scheme.nonempty_of_isLimit' (hc : IsLimit c) [∀ i : I, Nonempty (D.obj i)]
     [∀ i : I, CompactSpace (D.obj i)] : Nonempty c.pt :=
-  Scheme.nonempty_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+  AlgebraicGeometry.Scheme.nonempty_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
 
 include c in
 /-- **Stacks Project, Tag 01Z4 (1)**: `exists_preimage_eq` with the index morphism universe
@@ -385,7 +388,7 @@ unrestricted. -/
 public lemma exists_preimage_eq' (hc : IsLimit c) (U : c.pt.Opens)
     (hU : IsCompact (U : Set c.pt)) :
     ∃ (i : I) (V : (D.obj i).Opens), IsCompact (V : Set (D.obj i)) ∧ c.π.app i ⁻¹ᵁ V = U := by
-  obtain ⟨j, V, hV, hj⟩ := exists_preimage_eq (ι D) (cone D c) (isLimitCone D hc) U hU
+  obtain ⟨j, V, hV, hj⟩ := AlgebraicGeometry.exists_preimage_eq (ι D) (cone D c) (isLimitCone D hc) U hU
   exact ⟨j.as, V, hV, hj⟩
 
 include c in
@@ -393,24 +396,24 @@ include c in
 unrestricted. -/
 public lemma isBasis_preimage_isAffineOpen' (hc : IsLimit c) :
     TopologicalSpace.Opens.IsBasis
-      { (c.π.app i ⁻¹ᵁ V : c.pt.Opens) | (i : I) (V : (D.obj i).Opens) (_ : IsAffineOpen V) } := by
+      { (c.π.app i ⁻¹ᵁ V : c.pt.Opens) | (i : I) (V : (D.obj i).Opens) (_ : AlgebraicGeometry.IsAffineOpen V) } := by
   have hset : { (c.π.app i ⁻¹ᵁ V : c.pt.Opens) |
-        (i : I) (V : (D.obj i).Opens) (_ : IsAffineOpen V) } =
+        (i : I) (V : (D.obj i).Opens) (_ : AlgebraicGeometry.IsAffineOpen V) } =
       { ((cone D c).π.app j ⁻¹ᵁ V : (cone D c).pt.Opens) |
-        (j : FullImage D) (V : ((ι D).obj j).Opens) (_ : IsAffineOpen V) } := by
+        (j : FullImage D) (V : ((ι D).obj j).Opens) (_ : AlgebraicGeometry.IsAffineOpen V) } := by
     ext U
     exact ⟨fun ⟨i, V, hV, h⟩ => ⟨⟨i⟩, V, hV, h⟩, fun ⟨j, V, hV, h⟩ => ⟨j.as, V, hV, h⟩⟩
   rw [hset]
-  exact isBasis_preimage_isAffineOpen (ι D) (cone D c) (isLimitCone D hc)
+  exact AlgebraicGeometry.isBasis_preimage_isAffineOpen (ι D) (cone D c) (isLimitCone D hc)
 
 include c in
 /-- **Stacks Project, Tag 01Z5**: `AlgebraicGeometry.Scheme.exists_isQuasiAffine_of_isLimit` with
 the index morphism universe unrestricted. -/
 public lemma Scheme.exists_isQuasiAffine_of_isLimit' (hc : IsLimit c)
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    [IsQuasiAffine c.pt] : ∃ i : I, IsQuasiAffine (D.obj i) := by
-  have : IsQuasiAffine (cone D c).pt := inferInstanceAs (IsQuasiAffine c.pt)
-  obtain ⟨j, hj⟩ := Scheme.exists_isQuasiAffine_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+    [AlgebraicGeometry.Scheme.IsQuasiAffine c.pt] : ∃ i : I, AlgebraicGeometry.Scheme.IsQuasiAffine (D.obj i) := by
+  have : AlgebraicGeometry.Scheme.IsQuasiAffine (cone D c).pt := inferInstanceAs (AlgebraicGeometry.Scheme.IsQuasiAffine c.pt)
+  obtain ⟨j, hj⟩ := AlgebraicGeometry.Scheme.exists_isQuasiAffine_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
   exact ⟨j.as, hj⟩
 
 include c in
@@ -418,9 +421,9 @@ include c in
 index morphism universe unrestricted. -/
 public lemma Scheme.exists_isAffine_of_isLimit' (hc : IsLimit c)
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    [IsAffine c.pt] : ∃ i : I, IsAffine (D.obj i) := by
-  have : IsAffine (cone D c).pt := inferInstanceAs (IsAffine c.pt)
-  obtain ⟨j, hj⟩ := Scheme.exists_isAffine_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
+    [AlgebraicGeometry.IsAffine c.pt] : ∃ i : I, AlgebraicGeometry.IsAffine (D.obj i) := by
+  have : AlgebraicGeometry.IsAffine (cone D c).pt := inferInstanceAs (AlgebraicGeometry.IsAffine c.pt)
+  obtain ⟨j, hj⟩ := AlgebraicGeometry.Scheme.exists_isAffine_of_isLimit (ι D) (cone D c) (isLimitCone D hc)
   exact ⟨j.as, hj⟩
 
 include c in
@@ -430,17 +433,17 @@ public lemma exists_map_preimage_eq_map_preimage' (hc : IsLimit c)
     {i : I} {U V : (D.obj i).Opens} (hU : IsCompact (U : Set (D.obj i)))
     (hV : IsCompact (V : Set (D.obj i))) (H : c.π.app i ⁻¹ᵁ U = c.π.app i ⁻¹ᵁ V) :
     ∃ (j : I) (f : j ⟶ i), D.map f ⁻¹ᵁ U = D.map f ⁻¹ᵁ V := by
-  obtain ⟨j, g, hj⟩ := exists_map_preimage_eq_map_preimage (ι D) (cone D c) (isLimitCone D hc)
+  obtain ⟨j, g, hj⟩ := AlgebraicGeometry.exists_map_preimage_eq_map_preimage (ι D) (cone D c) (isLimitCone D hc)
     (i := ⟨i⟩) hU hV H
-  exact ⟨j.as, hom D g, map_hom D g ▸ hj⟩
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D g, map_hom D g ▸ hj⟩
 
 include c in
 /-- **Stacks Project, Tag 01Z4 (1)**: `exists_isAffineOpen_preimage_eq` with the index morphism
 universe unrestricted. -/
 public lemma exists_isAffineOpen_preimage_eq' (hc : IsLimit c)
-    [∀ i : I, QuasiSeparatedSpace (D.obj i)] (U : c.pt.Opens) (hU : IsAffineOpen U) :
-    ∃ (i : I) (V : (D.obj i).Opens), IsAffineOpen V ∧ c.π.app i ⁻¹ᵁ V = U := by
-  obtain ⟨j, V, hV, hj⟩ := exists_isAffineOpen_preimage_eq (ι D) (cone D c)
+    [∀ i : I, QuasiSeparatedSpace (D.obj i)] (U : c.pt.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    ∃ (i : I) (V : (D.obj i).Opens), AlgebraicGeometry.IsAffineOpen V ∧ c.π.app i ⁻¹ᵁ V = U := by
+  obtain ⟨j, V, hV, hj⟩ := AlgebraicGeometry.exists_isAffineOpen_preimage_eq (ι D) (cone D c)
     (isLimitCone D hc) U hU
   exact ⟨j.as, V, hV, hj⟩
 
@@ -450,10 +453,10 @@ universe unrestricted. -/
 public lemma Scheme.exists_isOpenCover_and_isAffine_of_finite' (hc : IsLimit c)
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     {J : Type*} [Finite J] (U : J → c.pt.Opens) (hU : TopologicalSpace.IsOpenCover U)
-    (hU' : ∀ j, IsAffineOpen (U j)) :
+    (hU' : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) :
     ∃ (i : I) (V : J → (D.obj i).Opens),
-      TopologicalSpace.IsOpenCover V ∧ ∀ j, IsAffineOpen (V j) ∧ U j = c.π.app i ⁻¹ᵁ (V j) := by
-  obtain ⟨j, V, hV, hj⟩ := Scheme.exists_isOpenCover_and_isAffine_of_finite (ι D) (cone D c)
+      TopologicalSpace.IsOpenCover V ∧ ∀ j, AlgebraicGeometry.IsAffineOpen (V j) ∧ U j = c.π.app i ⁻¹ᵁ (V j) := by
+  obtain ⟨j, V, hV, hj⟩ := AlgebraicGeometry.Scheme.exists_isOpenCover_and_isAffine_of_finite (ι D) (cone D c)
     (isLimitCone D hc) U hU hU'
   exact ⟨j.as, V, hV, hj⟩
 
@@ -461,7 +464,7 @@ end
 
 section
 
-variable [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+variable [IsCofiltered I] [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 include c in
@@ -487,7 +490,7 @@ public theorem exists_morphism_after_baseChange' (hc : IsLimit c)
         α.hom ≫ f = (Over.pullback (c.π.app j)).map g ≫ β.hom := by
   obtain ⟨j, e, h⟩ := exists_morphism_after_baseChange (ι D) (cone D c) (isLimitCone D hc)
     ⟨i⟩ X Y hX hY f
-  exact ⟨j.as, hom D e, map_hom D e ▸ h⟩
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D e, map_hom D e ▸ h⟩
 
 include c in
 /-- **Stacks Project, Tag 01ZM (3)**: `AlgebraicGeometry.eventually_eq_of_baseChange_eq` with the
@@ -501,7 +504,7 @@ public theorem eventually_eq_of_baseChange_eq' (hc : IsLimit c)
       (Over.pullback (D.map e)).map f = (Over.pullback (D.map e)).map g := by
   obtain ⟨j, e, h⟩ := eventually_eq_of_baseChange_eq (ι D) (cone D c) (isLimitCone D hc)
     ⟨i⟩ X Y hX hY f g hfg
-  exact ⟨j.as, hom D e, map_hom D e ▸ h⟩
+  exact ⟨j.as, CategoryTheory.Functor.FullImage.hom D e, map_hom D e ▸ h⟩
 
 end
 
@@ -515,17 +518,18 @@ the results of `StacksFrontier.AlgebraicGeometry.LimitUniverse.AffineTransitionL
 result in that file transfers the same way. -/
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Functor CategoryTheory.Functor.FullImage
+open CategoryTheory.Functor _root_.CategoryTheory.Functor CategoryTheory.Functor.FullImage
 
-variable {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-  [IsCofiltered I] [InitiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
+variable {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+  [IsCofiltered I] [InitiallySmall.{u} I] [∀ {i j : I} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map f)]
 
 include c in
 /-- `AlgebraicGeometry.isAffineHom_π_app_of_initiallySmall` with
 `CategoryTheory.LocallySmall.{u} I` dropped. -/
 public lemma isAffineHom_π_app_of_initiallySmall' (hc : IsLimit c)
-    (i : I) : IsAffineHom (c.π.app i) :=
+    (i : I) : AlgebraicGeometry.IsAffineHom (c.π.app i) :=
   isAffineHom_π_app_of_initiallySmall (ι D) (cone D c) (isLimitCone D hc) ⟨i⟩
 
 include c in
@@ -534,8 +538,8 @@ include c in
 `CategoryTheory.LocallySmall.{u} I` dropped. -/
 public lemma exists_isAffineOpen_preimage_eq_of_initiallySmall'
     [∀ i : I, QuasiSeparatedSpace (D.obj i)] (hc : IsLimit c)
-    (U : c.pt.Opens) (hU : IsAffineOpen U) :
-    ∃ (i : I) (V : (D.obj i).Opens), IsAffineOpen V ∧ c.π.app i ⁻¹ᵁ V = U := by
+    (U : c.pt.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
+    ∃ (i : I) (V : (D.obj i).Opens), AlgebraicGeometry.IsAffineOpen V ∧ c.π.app i ⁻¹ᵁ V = U := by
   obtain ⟨j, V, hV, hj⟩ := exists_isAffineOpen_preimage_eq_of_initiallySmall (ι D) (cone D c)
     (isLimitCone D hc) U hU
   exact ⟨j.as, V, hV, hj⟩
@@ -543,3 +547,4 @@ public lemma exists_isAffineOpen_preimage_eq_of_initiallySmall'
 end AlgebraicGeometry
 
 end
+end Stacks

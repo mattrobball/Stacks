@@ -168,7 +168,7 @@ section Fibres
 
 variable {N : ℕ} {B Y B' Y' : Scheme.{u}} (p : Y ⟶ B) [IsProper p] (g : B' ⟶ B) (g' : Y' ⟶ Y)
   (p' : Y' ⟶ B') (sq : IsPullback g' p' p g)
-  (c : Ext.{u + 1} (MonoidalCategory.tensorUnit (EtaleModules.{u, 0} (ZMod N) Y))
+  (c : Abelian.Ext.{u + 1} (MonoidalCategory.tensorUnit (EtaleModules.{u, 0} (ZMod N) Y))
     (MonoidalCategory.tensorUnit _) 2)
 
 include sq in
@@ -223,20 +223,20 @@ invertible at the restrictions of sheaves with flat fibres, the trace `ν` of `c
 every sheaf of `ℤ/N`-modules. -/
 theorem isIso_trace_of_fibres [IsProper p] (hfib : ∀ b : B, topologicalKrullDim (p.fiber b) ≤ 1)
     (hN : N ≠ 0)
-    (c : Ext.{u + 1} (MonoidalCategory.tensorUnit (EtaleModules.{u, 0} (ZMod N) Y))
+    (c : Abelian.Ext.{u + 1} (MonoidalCategory.tensorUnit (EtaleModules.{u, 0} (ZMod N) Y))
       (MonoidalCategory.tensorUnit _) 2)
     (hA : ∀ (b : B) (A : EtaleModules.{u, 0} (ZMod N) B) (hA : FlatFibres A),
-      IsIso (edge (pullback.snd p (GeometricPoint.ofPoint B b).hom)
-        (pullClass (pullback.fst p (GeometricPoint.ofPoint B b).hom) c)
-          ((etaleModuleInverseImage.{u, 0} (ZMod N) (GeometricPoint.ofPoint B b).hom).obj A)
+      IsIso (edge (pullback.snd p (AlgebraicGeometry.GeometricPoint.ofPoint B b).hom)
+        (pullClass (pullback.fst p (AlgebraicGeometry.GeometricPoint.ofPoint B b).hom) c)
+          ((etaleModuleInverseImage.{u, 0} (ZMod N) (AlgebraicGeometry.GeometricPoint.ofPoint B b).hom).obj A)
           ((hA.inverseImage _).inverseImage _)))
     (G : EtaleModules.{u, 0} (ZMod N) B) : IsIso ((trace p c).app G) := by
   refine isIso_of_geometricStalkAb_family
-    (Ω := fun b : B => (GeometricPoint.ofPoint B b).residueField)
-    (fun b => (GeometricPoint.ofPoint B b).hom) ?_ _ (fun b => ?_)
+    (Ω := fun b : B => (AlgebraicGeometry.GeometricPoint.ofPoint B b).residueField)
+    (fun b => (AlgebraicGeometry.GeometricPoint.ofPoint B b).hom) ?_ _ (fun b => ?_)
   · exact Set.eq_univ_of_forall fun b =>
-      Set.mem_iUnion.2 ⟨b, default, GeometricPoint.ofPoint_liesOver B b⟩
-  · exact isIso_stalk_of_isIso_etaleAbelianInverseImage_map (GeometricPoint.ofPoint B b) _
+      Set.mem_iUnion.2 ⟨b, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver B b⟩
+  · exact isIso_stalk_of_isIso_etaleAbelianInverseImage_map (AlgebraicGeometry.GeometricPoint.ofPoint B b) _
       (isIso_inverseImage_trace p _ _ _ (IsPullback.of_hasPullback p _) c hfib hN (hA b) G)
 
 end Fibres

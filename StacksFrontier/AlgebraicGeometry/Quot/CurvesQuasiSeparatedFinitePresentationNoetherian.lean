@@ -39,11 +39,13 @@ bases. The hypotheses are:
 * [Stacks Project, Tag 0CMY](https://stacks.math.columbia.edu/tag/0CMY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -62,12 +64,12 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
     (hsep : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       letI : (curvesSmall B hZ).val.p.IsFibered :=
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)))
     (hiso : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       letI : (curvesSmall B hZ).val.p.IsFibered :=
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
-      Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
+      Nonempty (Arrow.mk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
           yoneda.map (eqToHom y₁.property.symm)) ≅
         Arrow.mk (CurveFamily.isomFunctorProjection
@@ -76,8 +78,8 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
           ((ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ).toBase.hom ≫
             yoneda.map (eqToHom (y₂.property.trans y₁.property.symm))))))
     (hN : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
         Space.IsQuasiCompact B integerBase hZ
           (CurveFamily.isomFunctorProjection F' G' (G'.toBase.hom ≫ yoneda.map (eqToHom hb')))) :
     Stack.AlgebraicStacks.IsQuasiSeparated B integerBase hZ
@@ -104,12 +106,12 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
     (hsep : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       letI : (curvesSmall B hZ).val.p.IsFibered :=
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
-      Space.IsSeparated B integerBase hZ (OverShriek.relocalizeToYoneda U.hom
+      Space.IsSeparated B integerBase hZ (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
         (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂)))
     (hiso : ∀ (U : BigFppfOver B integerBase hZ) (y₁ y₂ : (curvesSmall B hZ).val.p.Fiber U),
       letI : (curvesSmall B hZ).val.p.IsFibered :=
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
-      Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
+      Nonempty (Arrow.mk (CategoryTheory.OverShriek.relocalizeToYoneda U.hom
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
           yoneda.map (eqToHom y₁.property.symm)) ≅
         Arrow.mk (CurveFamily.isomFunctorProjection
@@ -120,8 +122,8 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
     (hpol : ∀ X : CurveFamily B hZ, X.IsSmoothLocallyPolarized)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
-      IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj U) →
+      AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj U) →
       (∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ F.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) F.toBase (schemeSpaceMap φ) ∧
         IsProjectiveMorphism ((BigFppfOver.toScheme B integerBase hZ).map q)) →
@@ -143,3 +145,4 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,17 +53,19 @@ This is the implication (1) `⇒` (4) of [Stacks, Tag 0BHY].
 * [Stacks Project, Tag 0EDB](https://stacks.math.columbia.edu/tag/0EDB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace NormalizationData
 
@@ -103,11 +105,11 @@ space over `S` admitting an alteration `X ⟶ Y` with `X` regular. Then every no
 has finitely many singular points, and at each of them the completion of the henselian local
 ring of `Y^ν` is normal. -/
 theorem isSurfaceResolutionCriterion_of_exists_regular_alteration
-    (hZ : B.Contains (⊤_ Scheme.{u})) (Y : AlgebraicSpaces B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (Y : AlgebraicSpaces B S hS)
     (hYdim : dimension B S hS Y.obj Y.property = 2)
     (hYnoeth : IsNoetherian B S hS hZ Y.obj) (hYint : IsIntegralSpace B S hS Y.obj)
     (h : ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f : X ⟶ Y.obj), IsAlteration B S hS f ∧
-      HasEtaleLocalProperty B S hS X (fun T : Scheme.{u} => IsRegular T))
+      HasEtaleLocalProperty B S hS X (fun T : AlgebraicGeometry.Scheme.{u} => IsRegular T))
     (D : NormalizationData B S hS Y.obj) :
     D.IsSurfaceResolutionCriterion Y.property (hYint.isDecentSpace B S hS Y.obj) := by
   obtain ⟨X, f, hf, hXreg⟩ := h
@@ -121,7 +123,7 @@ theorem isSurfaceResolutionCriterion_of_exists_regular_alteration
   have hNdec : IsDecentSpace B S hS D.space := D.isDecentSpace hY (hYint.isDecentSpace B S hS Y.obj)
   have hNnorm : IsNormal B S hS D.space := D.isNormal hY
   have hNnoeth : HasEtaleLocalProperty B S hS D.space
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     isLocallyNoetherian_of_isLocallyOfFiniteType B S hS hN hY D.hom
       (isLocallyOfFiniteType_of_isFinite B S hS hN hY hfin) hYnoeth.2.2
   have hNqc : IsQuasiCompactSpace B S hS D.space := by
@@ -158,3 +160,4 @@ end NormalizationData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -124,50 +124,50 @@ variable {A B D : Type*} [Category A] [Category B] [Category D]
 inclusion of the `(0, 0)`-summand of `Tot(F(K, M[0]))` followed by
 `CochainComplex.KFlatBifunctor.totalSingleIso` is the image under `F(K^0, -)` of the
 identification of `M[0]` in degree zero with `M`. -/
-theorem ι_totalSingleIso_hom_f_zero (K : CochainComplex A ℤ) (M : B) :
+theorem _root_.Stacks.CochainComplex.KFlatBifunctor.ι_totalSingleIso_hom_f_zero (K : CochainComplex A ℤ) (M : B) :
     HomologicalComplex.ιMapBifunctor K
         ((HomologicalComplex.single B (ComplexShape.up ℤ) 0).obj M) F (ComplexShape.up ℤ)
-        0 0 0 rfl ≫ (totalSingleIso F K M).hom.f 0 =
+        0 0 0 rfl ≫ (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M).hom.f 0 =
       (F.obj (K.X 0)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).hom := by
-  let W := rowComplex F K M
-  let _hT : (StacksDraft.TotalSingleRow.singleRow W 0).HasTotal (ComplexShape.up ℤ) :=
-    HomologicalComplex₂.hasTotal_of_iso (mapBifunctorSingleIso F K M 0) _
-  have hiso : IsIso (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0) :=
-    StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
-  have hK0 : (totalSingleIso F K M).hom.f 0 =
-      (HomologicalComplex₂.total.map (mapBifunctorSingleIso F K M 0).hom
+  let W := Stacks.CochainComplex.KFlatBifunctor.rowComplex F K M
+  let _hT : (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).HasTotal (ComplexShape.up ℤ) :=
+    HomologicalComplex₂.hasTotal_of_iso (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0) _
+  have hiso : IsIso (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0) :=
+    Stacks.StacksDraft.TotalSingleRow.isIso_totalSingleRowUnit _ _
+  have hK0 : (Stacks.CochainComplex.KFlatBifunctor.totalSingleIso F K M).hom.f 0 =
+      (HomologicalComplex₂.total.map (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0).hom
           (ComplexShape.up ℤ)).f 0 ≫
-        (CategoryTheory.inv (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f 0 ≫
+        (CategoryTheory.inv (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f 0 ≫
           ((CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ)
             neg_zero).hom.app W).f 0 := rfl
   have hz : ((CategoryTheory.shiftFunctorZero' (CochainComplex D ℤ) (-0 : ℤ)
       neg_zero).hom.app W).f 0 = 𝟙 (W.X 0) := by
     simp [CategoryTheory.shiftFunctorZero', CochainComplex.shiftFunctorZero_hom_app_f,
       HomologicalComplex.XIsoOfEq]
-  have hU0 : (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f 0 =
+  have hU0 : (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (W.X 0)).inv ≫
-        (StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) 0 0 0 rfl := by
-    dsimp only [StacksDraft.TotalSingleRow.totalSingleRowUnit]
+        (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) 0 0 0 rfl := by
+    dsimp only [Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit]
     rw [show ((0 : ℤ) * 0).negOnePow = 1 by simp, one_smul]
     rfl
-  have h1 : (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f 0 ≫
-      (CategoryTheory.inv (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f 0 = 𝟙 _ :=
+  have h1 : (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0).f 0 ≫
+      (CategoryTheory.inv (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f 0 = 𝟙 _ :=
     congrArg (fun φ => HomologicalComplex.Hom.f φ 0)
-      (IsIso.hom_inv_id (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0))
+      (IsIso.hom_inv_id (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0))
   rw [hU0, Category.assoc] at h1
-  have hv : (StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) 0 0 0 rfl ≫
-        (CategoryTheory.inv (StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f 0 =
+  have hv : (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) 0 0 0 rfl ≫
+        (CategoryTheory.inv (Stacks.StacksDraft.TotalSingleRow.totalSingleRowUnit W 0)).f 0 =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (W.X 0)).hom :=
     ((Iso.inv_comp_eq _).1 h1).trans (Category.comp_id _)
   have hι : HomologicalComplex.ιMapBifunctor K
           ((HomologicalComplex.single B (ComplexShape.up ℤ) 0).obj M) F (ComplexShape.up ℤ)
           0 0 0 rfl ≫
-        (HomologicalComplex₂.total.map (mapBifunctorSingleIso F K M 0).hom
+        (HomologicalComplex₂.total.map (Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0).hom
           (ComplexShape.up ℤ)).f 0 =
-      ((mapBifunctorSingleIso F K M 0).hom.f 0).f 0 ≫
-        (StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) 0 0 0 rfl :=
+      ((Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0).hom.f 0).f 0 ≫
+        (Stacks.StacksDraft.TotalSingleRow.singleRow W 0).ιTotal (ComplexShape.up ℤ) 0 0 0 rfl :=
     HomologicalComplex₂.ιTotal_map _ _ _ _ 0 0 0 rfl
-  have he : ((mapBifunctorSingleIso F K M 0).hom.f 0).f 0 =
+  have he : ((Stacks.CochainComplex.KFlatBifunctor.mapBifunctorSingleIso F K M 0).hom.f 0).f 0 =
       (F.obj (K.X 0)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).hom ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 (W.X 0)).inv :=
     HomologicalComplex.singleMapHomologicalComplex_hom_app_self (F.obj (K.X 0))
@@ -318,7 +318,7 @@ theorem homologyMap_tensorSingleToSingle (A F : Modules R) :
 
 section TermwiseModel
 
-open CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory.MonoidalCategory
 
 /-- The monoidal structure on `Mod(O)` whose tensor product is
 `Stacks.SheafOfModules.Tensor.sheafTensor`. `Mod(O)` also carries a localized monoidal structure;
@@ -339,7 +339,7 @@ omit [HasDerivedCategory (Modules R)] in
 theorem totSingleIsoSingle_hom_eq_singleTensor (A F : Modules R) :
     (totSingleIsoSingle R F A).hom =
       (TotalTensorComplex.SingleTensor.singleTensorIso A (sg R F)).hom ≫
-        (Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom := by
+        (CategoryTheory.Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom := by
   refine HomologicalComplex.hom_ext _ _ fun n => ?_
   by_cases hn : n = 0
   · subst hn
@@ -378,9 +378,9 @@ theorem totSingleIsoSingle_hom_eq_singleTensor (A F : Modules R) :
       (congrArg (fun x => x ≫ (CochainComplex.KFlatBifunctor.totalSingleIso
         (Stacks.SheafOfModules.Tensor.sheafTensor R) (sg R A) F).hom.f 0) hinv).trans h1
     have hR : ((TotalTensorComplex.SingleTensor.singleTensorIso A (sg R F)).hom ≫
-          (Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom).f 0 =
+          (CategoryTheory.Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom).f 0 =
         (TotalTensorComplex.SingleTensor.singleTensorTermIso A (sg R F) 0).hom ≫
-          (Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom.f 0 := rfl
+          (CategoryTheory.Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom.f 0 := rfl
     have ha : (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 A).hom = 𝟙 A := rfl
     have e1 : (TotalTensorComplex.SingleTensor.singleTensorTermIso A (sg R F) 0).inv ≫
           (totSingleIsoSingle R F A).hom.f 0 =
@@ -397,11 +397,11 @@ theorem totSingleIsoSingle_hom_eq_singleTensor (A F : Modules R) :
           (Stacks.SheafOfModules.Tensor.sheafTensor R) _ ha F _)
     have e2 : (TotalTensorComplex.SingleTensor.singleTensorTermIso A (sg R F) 0).inv ≫
           ((TotalTensorComplex.SingleTensor.singleTensorIso A (sg R F)).hom ≫
-            (Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom).f 0 =
+            (CategoryTheory.Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom).f 0 =
         (tensorLeft A).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 F).hom ≫
           (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0
             ((tensorLeft A).obj F)).inv := by
-      rw [hR, Iso.inv_hom_id_assoc, Functor.mapHomologicalComplexSingleIso_hom_f_self]
+      rw [hR, Iso.inv_hom_id_assoc, CategoryTheory.Functor.mapHomologicalComplexSingleIso_hom_f_self]
     exact e1.trans e2.symm
   · exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0
       (((Stacks.SheafOfModules.Tensor.sheafTensor R).obj A).obj F) n hn).eq_of_tgt _ _
@@ -415,7 +415,7 @@ theorem tensorSingleToSingle_eq_singleTensor (A F : Modules R) :
       (canonicalDerivedTensorProduct R).toTensor (sg R A) (sg R F) ≫
         DerivedCategory.Q.map
           ((TotalTensorComplex.SingleTensor.singleTensorIso A (sg R F)).hom ≫
-            (Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom) := by
+            (CategoryTheory.Functor.mapHomologicalComplexSingleIso (tensorLeft A) 0 F).hom) := by
   rw [tensorSingleToSingle_eq]
   exact congrArg
     (fun x => (canonicalDerivedTensorProduct R).toTensor (sg R A) (sg R F) ≫

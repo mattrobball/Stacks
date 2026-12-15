@@ -35,13 +35,15 @@ are the spellings `AlgebraicGeometry.BigFppfSite.baseTopology` is assembled from
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSite
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -49,9 +51,9 @@ variable (B : BigFppfSite.{u})
 contains one of those families.** The collection is cut out of the families chosen by `B` by
 membership of the image family in a precoverage `Q` of all schemes which is below the fppf
 precoverage, has isomorphisms, and is stable under composition, base change and fibre products. -/
-theorem exists_chosenCovering_le_of_mem_chosenTopology (Q : Precoverage Scheme.{u})
+theorem exists_chosenCovering_le_of_mem_chosenTopology (Q : Precoverage AlgebraicGeometry.Scheme.{u})
     [Precoverage.HasIsos Q] [Q.IsStableUnderComposition] [Q.IsStableUnderBaseChange]
-    [Q.HasPullbacks] (hQ : Q ≤ Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
+    [Q.HasPullbacks] (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
     (hP : ∀ E : Covering B.Schemes,
       P E ↔ (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1))
     {X : B.Schemes} {R : Sieve X}
@@ -79,11 +81,11 @@ theorem exists_chosenCovering_le_of_mem_chosenTopology (Q : Precoverage Scheme.{
 /-- The chosen-covering refinement for the precoverage of jointly surjective families of
 `W`-morphisms, for a morphism property `W` stable under composition and base change. -/
 private theorem exists_chosenCovering_le_of_mem_chosenTopology_precoverage
-    (W : MorphismProperty Scheme.{u}) [W.IsStableUnderComposition] [W.IsStableUnderBaseChange]
-    (hW : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f], W f)
-    (hQ : Scheme.precoverage W ≤ Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
+    (W : MorphismProperty AlgebraicGeometry.Scheme.{u}) [W.IsStableUnderComposition] [W.IsStableUnderBaseChange]
+    (hW : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f], W f)
+    (hQ : AlgebraicGeometry.Scheme.precoverage W ≤ AlgebraicGeometry.Scheme.fppfPrecoverage) (P : Covering B.Schemes → Prop)
     (hP : ∀ E : Covering B.Schemes,
-      P E ↔ (E.2.map B.inclusion).presieve₀ ∈ Scheme.precoverage W (B.inclusion.obj E.1))
+      P E ↔ (E.2.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage W (B.inclusion.obj E.1))
     {X : B.Schemes} {R : Sieve X}
     (hR : R ∈ (B.chosenPrecoverage fun E => B.IsCovering E ∧ P E).toGrothendieck X) :
     ∃ E : PreZeroHypercover.{u + 1} X,
@@ -98,8 +100,8 @@ contains a chosen Zariski covering family. -/
 theorem exists_zariskiCovering_le_of_mem_zariskiTopology {X : B.Schemes} {R : Sieve X}
     (hR : R ∈ B.zariskiTopology X) :
     ∃ E : PreZeroHypercover.{u + 1} X, B.zariskiCovering ⟨X, E⟩ ∧ E.presieve₀ ≤ R.arrows :=
-  B.exists_chosenCovering_le_of_mem_chosenTopology Scheme.zariskiPrecoverage
-    Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage hR
+  B.exists_chosenCovering_le_of_mem_chosenTopology AlgebraicGeometry.Scheme.zariskiPrecoverage
+    AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ isZariskiCovering_iff_mem_precoverage hR
 
 /-- **Stacks 03FF.** A covering sieve of the big étale topology carried by a big fppf site
 contains a chosen étale covering family. -/
@@ -107,10 +109,10 @@ theorem exists_etaleCovering_le_of_mem_etaleTopology {X : B.Schemes} {R : Sieve 
     (hR : R ∈ B.etaleTopology X) :
     ∃ E : PreZeroHypercover.{u + 1} X, B.etaleCovering ⟨X, E⟩ ∧ E.presieve₀ ≤ R.arrows := by
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Etale : MorphismProperty Scheme.{u})).toIsStableUnderComposition
-  exact B.exists_chosenCovering_le_of_mem_chosenTopology_precoverage (@Etale)
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
+  exact B.exists_chosenCovering_le_of_mem_chosenTopology_precoverage (@AlgebraicGeometry.Etale)
     (fun _ _ => inferInstance) Scheme.etalePrecoverage_le_fppfPrecoverage _ (fun _ => Iff.rfl) hR
 
 /-- **Stacks 03FF.** A covering sieve of the big smooth topology carried by a big fppf site
@@ -118,7 +120,7 @@ contains a chosen smooth covering family. -/
 theorem exists_smoothCovering_le_of_mem_smoothTopology {X : B.Schemes} {R : Sieve X}
     (hR : R ∈ B.smoothTopology X) :
     ∃ E : PreZeroHypercover.{u + 1} X, B.smoothCovering ⟨X, E⟩ ∧ E.presieve₀ ≤ R.arrows :=
-  B.exists_chosenCovering_le_of_mem_chosenTopology_precoverage (@Smooth) (fun _ _ => inferInstance)
+  B.exists_chosenCovering_le_of_mem_chosenTopology_precoverage (@AlgebraicGeometry.Smooth) (fun _ _ => inferInstance)
     Scheme.smoothPrecoverage_le_fppfPrecoverage _ (smoothCovering_iff_mem_precoverage B.cutoff) hR
 
 /-- **Stacks 03FF.** A covering sieve of the big syntomic topology carried by a big fppf site
@@ -133,3 +135,4 @@ theorem exists_syntomicCovering_le_of_mem_syntomicTopology {X : B.Schemes} {R : 
 end AlgebraicGeometry.BigFppfSite
 
 end
+end Stacks

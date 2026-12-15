@@ -88,10 +88,11 @@ proves Stacks tag 09S2 from the same decomposition, consumes both.
 * [Stacks Project, Lemma 35.23.3 (Tag 0694)](https://stacks.math.columbia.edu/tag/0694)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
 
@@ -341,3 +342,4 @@ end AlgebraicGeometry.Space
 
 end
 
+end Stacks

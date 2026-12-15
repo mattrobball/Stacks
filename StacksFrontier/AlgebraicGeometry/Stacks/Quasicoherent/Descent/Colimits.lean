@@ -52,17 +52,19 @@ a bounded size under `UnivLE`, matching `CategoryTheory.Limits.AddCommGrpCat.has
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t' t w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Sheaves of modules over any sheaf of rings on one of the five big sites over `S` have
 colimits of every shape whose objects form a `u`-small type. -/
@@ -116,7 +118,7 @@ end BigFppfOver
 
 namespace FibredSite
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] [EssentiallySmall.{u} 𝒳]
   (p : 𝒳 ⥤ BigFppfOver B S hS)
 
@@ -146,7 +148,7 @@ public theorem hasColimits_sheafOfModules (τ : SiteKind)
 small category fibred in groupoids have colimits of every shape whose objects form a `u`-small
 type. -/
 public theorem hasColimitsOfShape_sheafOfModules_ringStructureSheafCore
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     (K : Type t) [Category.{t'} K] [Small.{u} K] :
     HasColimitsOfShape K (SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) :=
   hasColimitsOfShape_sheafOfModules B S hS p τ (ringStructureSheafCore B S hS p hp τ) K
@@ -155,7 +157,7 @@ public theorem hasColimitsOfShape_sheafOfModules_ringStructureSheafCore
 small category fibred in groupoids have all colimits indexed by shapes whose objects live at
 most `u` levels up. -/
 public theorem hasColimits_sheafOfModules_ringStructureSheafCore
-    (hp : p.IsFiberedInGroupoids) (τ : SiteKind) [UnivLE.{t, u}] :
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind) [UnivLE.{t, u}] :
     HasColimitsOfSize.{t', t}
       (SheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ)) :=
   hasColimits_sheafOfModules B S hS p τ (ringStructureSheafCore B S hS p hp τ)
@@ -165,6 +167,7 @@ end FibredSite
 end AlgebraicGeometry
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- Abelian groups whose sections lie in `Type u` have no coproducts indexed by `Type u`. -/
 public theorem not_hasColimitsOfShape_discrete_type :
@@ -199,3 +202,4 @@ public theorem not_hasColimitsOfSize_succ :
 end AddCommGrpCat
 
 end
+end Stacks

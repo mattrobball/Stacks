@@ -109,7 +109,7 @@ diagram back down, and `SheafOfModules.presentationOfIsCokernelFree` reads off t
 whose two index types are the finite sets `A` and `T`. -/
 theorem exists_isFinite_presentation_of_hasFiniteGlobalPresentation_of_small
     [∀ N : _root_.SheafOfModules.{r} R, Small.{r} N.sections]
-    {M : _root_.SheafOfModules.{r} R} (h : M.HasFiniteGlobalPresentation) :
+    {M : _root_.SheafOfModules.{r} R} (h : (HasFiniteGlobalPresentation M)) :
     ∃ P : M.Presentation, P.IsFinite := by
   classical
   obtain ⟨n, k, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := h
@@ -238,13 +238,13 @@ theorem isFinitePresentation_of_isFinitePresentationOnSite_of_small
     [∀ X : C, HasSheafify (J.over X) AddCommGrpCat.{r}]
     [∀ X : C, (J.over X).WEqualsLocallyBijective AddCommGrpCat.{r}]
     [∀ (X : C) (N : _root_.SheafOfModules.{r} (R.over X)), Small.{r} N.sections]
-    (M : _root_.SheafOfModules.{r} R) [M.IsFinitePresentationOnSite] :
+    (M : _root_.SheafOfModules.{r} R) [(IsFinitePresentationOnSite M)] :
     M.IsFinitePresentation := by
   rw [Stacks.SheafOfModules.isFinitePresentation_iff_exists_cover_finite_presentations]
-  refine ⟨{ X : C // (M.over X).HasFiniteGlobalPresentation }, Subtype.val, ?_, ?_⟩
+  refine ⟨{ X : C // (HasFiniteGlobalPresentation (M.over X)) }, Subtype.val, ?_, ?_⟩
   · intro X
     obtain ⟨I, V, f, hf, hV⟩ :=
-      _root_.SheafOfModules.IsFinitePresentationOnSite.locally_hasFiniteGlobalPresentation
+      IsFinitePresentationOnSite.locally_hasFiniteGlobalPresentation
         (F := M) X
     refine J.superset_covering ?_ hf
     refine (Sieve.generate_le_iff _ _).mpr ?_

@@ -34,6 +34,7 @@ object of the small site — *into* the object of `𝒞` attached to an object `
 * [Stacks Project, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -43,7 +44,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -58,13 +59,13 @@ variable {R : GlobalCrystallineSituation.{u}} [IsAffine R.X] [IsAffine R.S.schem
 
 /-- The object of `CRIS(X/S)` attached to an object of `Cris(Γ(X, ⊤)/Γ(S, ⊤))` by the inverse of
 `wholeSiteEquivLittleAffine`. -/
-abbrev inverseThickening (L : _root_.Crystalline.CrystallineThickening.{u, u, u}
+abbrev inverseThickening (L : Crystalline.CrystallineThickening.{u, u, u}
     (affineSituation R hp)) : Thickening R :=
   (wholeToBig R).obj ((wholeSiteEquivLittleAffine hp).inverse.obj L).unop
 
 /-- The structure morphism to `X` of `inverseThickening hp L` is an isomorphism. -/
 instance isIso_inverseThickening_toX
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)) :
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)) :
     IsIso (inverseThickening hp L).toX :=
   ((wholeSiteEquivLittleAffine hp).inverse.obj L).unop.property
 
@@ -72,7 +73,7 @@ instance isIso_inverseThickening_toX
 `L ⟶ Γ(B)` of `CRIS(Γ(X, ⊤)/Γ(S, ⊤))` it induces on global sections, preceded by the counit of
 the equivalence. -/
 def levelBridge (B : Thickening R) [IsAffine B.thickening.source]
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp))
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp))
     (k : B ⟶ inverseThickening hp L) : L.obj ⟶ wholeThickeningToAffine hp B :=
   ((wholeSiteEquivLittleAffine hp).counitIso.inv.app L).hom ≫ wholeHomToAffine hp k
 
@@ -81,7 +82,7 @@ variable {hp}
 /-- `levelBridge` turns precomposition into postcomposition with the map on global sections. -/
 theorem levelBridge_comp {B B' : Thickening R} [IsAffine B.thickening.source]
     [IsAffine B'.thickening.source]
-    {L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)}
+    {L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)}
     (m : B' ⟶ B) (k : B ⟶ inverseThickening hp L) :
     levelBridge hp B' L (m ≫ k) = levelBridge hp B L k ≫ wholeHomToAffine hp m :=
   (congrArg (((wholeSiteEquivLittleAffine hp).counitIso.inv.app L).hom ≫ ·)
@@ -90,7 +91,7 @@ theorem levelBridge_comp {B B' : Thickening R} [IsAffine B.thickening.source]
 /-- `levelBridge` turns postcomposition with the image of `ψ : L' ⟶ L` into precomposition with
 `ψ`. -/
 theorem levelBridge_comp_inverse_map {B : Thickening R} [IsAffine B.thickening.source]
-    {L L' : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)}
+    {L L' : Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)}
     (k : B ⟶ inverseThickening hp L) (ψ : L' ⟶ L) :
     levelBridge hp B L'
         (k ≫ (wholeToBig R).map ((wholeSiteEquivLittleAffine hp).inverse.map ψ).unop) =
@@ -118,7 +119,7 @@ theorem levelBridge_comp_inverse_map {B : Thickening R} [IsAffine B.thickening.s
 /-- **`levelBridge` is injective**: a morphism into an object of `𝒞` is determined by the
 morphism it induces on global sections (`wholeHomToAffine_injective`). -/
 theorem levelBridge_injective (B : Thickening R) [IsAffine B.thickening.source]
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)) :
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp)) :
     Function.Injective (levelBridge hp B L) := by
   intro k k' h
   refine wholeHomToAffine_injective hp ?_
@@ -130,7 +131,7 @@ theorem levelBridge_injective (B : Thickening R) [IsAffine B.thickening.source]
 object of `𝒞` attached to `L`, namely `Spec` of a morphism `L ⟶ Γ(B)` (`homOfAffineHom`) followed
 by `specIsoInverseObj`. -/
 theorem exists_levelBridge_eq (B : Thickening R) [IsAffine B.thickening.source]
-    (L : _root_.Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp))
+    (L : Crystalline.CrystallineThickening.{u, u, u} (affineSituation R hp))
     (φ : L.obj ⟶ wholeThickeningToAffine hp B) :
     ∃ k : B ⟶ inverseThickening hp L, levelBridge hp B L k = φ := by
   have : IsIso (specThickeningOfAffine hp L.obj).toX := isIso_specToX hp L.obj L.property
@@ -155,3 +156,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

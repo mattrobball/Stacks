@@ -19,7 +19,8 @@ localization functors (`StacksDraft.DerivedModel.modelCompQIso`).
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w z
 
@@ -54,3 +55,4 @@ theorem bijective_comp_Q_map_iff (h₁ : HasDerivedCategory.{w} C) (h₂ : HasDe
   rw [heq, Equiv.comp_bijective, Equiv.bijective_comp]
 
 end StacksDraft.DerivedModel
+end Stacks

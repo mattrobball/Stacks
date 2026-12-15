@@ -120,13 +120,15 @@ transposition above compares them directly.
   the small étale site.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v u w v' u' w'
 
 namespace AlgebraicGeometry.RingedToposHom
+open scoped _root_.AlgebraicGeometry
 
 variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
@@ -173,6 +175,7 @@ public theorem fSharp_comp_eq_of_fSharpInverseImageForget_comp_eq (f : RingedTop
 end AlgebraicGeometry.RingedToposHom
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   {F : SheafOfModules.{u} (structureSheaf B X.obj X.property)}
@@ -186,16 +189,16 @@ is the form in which the adjunction `f_small^{-1} ⊣ f_{small,*}` applies to it
 public noncomputable def derivationSetHom :
     (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)).forgetRing.obj
         (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)).O ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F :=
-  Sheaf.unaryOpHom (fun _ a => D.d a) (fun g a => (D.d_map g a).symm)
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F :=
+  CategoryTheory.Sheaf.unaryOpHom (fun _ a => D.d a) (fun g a => (D.d_map g a).symm)
 
 /-- The zero derivation, read as a morphism of the underlying sheaves of sets. -/
 public noncomputable def zeroSetHom
     (F : SheafOfModules.{u} (structureSheaf B X.obj X.property)) :
     (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)).forgetRing.obj
         (RingedSite.toRingedTopos (smallEtaleRingedSite B X.obj X.property)).O ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F :=
-  Sheaf.unaryOpHom (fun V _ => (0 : F.val.obj V)) (fun g _ => (F.val.map g).hom.map_zero)
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F :=
+  CategoryTheory.Sheaf.unaryOpHom (fun V _ => (0 : F.val.obj V)) (fun g _ => (F.val.map g).hom.map_zero)
 
 /-- The structure map of `f_small` in inverse-image form, read on underlying sheaves of sets, is
 the adjunct of its direct-image form. -/
@@ -281,7 +284,7 @@ public theorem d_etaleStructureMap_eq_zero
     (fun m : (smallEtaleRingedToposHom B f).toToposHom.inverseImage.obj
         ((RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).forgetRing.obj
           (commRingStructureSheaf B Y.obj Y.property)) ⟶
-      Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F =>
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F =>
       m.hom.app V s) hset) ?_
   exact fSharpInverseImageForget_comp_zeroSetHom_app B f V s
 
@@ -310,7 +313,7 @@ public theorem d_structureSharp_eq_zero
     (fun m : (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)).forgetRing.obj
         (commRingStructureSheaf B Y.obj Y.property) ⟶
       (smallEtaleRingedToposHom B f).toToposHom.pushforward.obj
-        (Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F) =>
+        (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureSheaf B X.obj X.property) F) =>
       m.hom.app V t) hset) ?_
   exact forgetFSharp_comp_zeroSetHom_app B f (F := F) V t
 
@@ -343,7 +346,7 @@ public theorem map_structureSharp_opens_eq_pullbackSection (W : Y.obj.Opens) (b 
         ((baseChangeOpensObjIso B f W).hom).op
         (((structureSharp B f).hom.app
           (op ((opensToSmallEtale B Y.obj Y.property).obj W))).hom
-            ((Scheme.Opens.topIso W).inv.hom b)) =
+            ((AlgebraicGeometry.Scheme.Opens.topIso W).inv.hom b)) =
       pullbackSection B X.property (schemeHom B f) W b := by
   have h := congrArg (fun m : CommRingCat.Hom _ _ => m.hom b)
     (topIso_inv_appTop_baseChangeOpens B f W)
@@ -365,7 +368,7 @@ public theorem d_pullbackSection_eq_zero
     (W : Y.obj.Opens) (b : Γ(Y.obj, W)) :
     D.d (pullbackSection B X.property (schemeHom B f) W b) = 0 := by
   have h0 := d_structureSharp_eq_zero B f D h
-    (op ((opensToSmallEtale B Y.obj Y.property).obj W)) ((Scheme.Opens.topIso W).inv.hom b)
+    (op ((opensToSmallEtale B Y.obj Y.property).obj W)) ((AlgebraicGeometry.Scheme.Opens.topIso W).inv.hom b)
   rw [← map_structureSharp_opens_eq_pullbackSection B f W b]
   refine Eq.trans (D.d_map ((baseChangeOpensObjIso B f W).hom).op _) ?_
   exact Eq.trans (congrArg _ h0) (map_zero _)
@@ -525,3 +528,4 @@ public theorem isIso_universalDifferentialsComparison :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

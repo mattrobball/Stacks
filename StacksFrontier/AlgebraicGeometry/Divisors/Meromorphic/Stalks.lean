@@ -44,19 +44,21 @@ presheaf: the images of regular sections on all neighbourhoods of the given poin
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On an affine open of a scheme, meromorphic functions form the total quotient ring of the
 ring of regular functions. No Noetherian hypothesis is needed: the denominator submonoid of
 the total quotient presheaf on an affine open is already all of `nonZeroDivisors Γ(X, U)`. -/
 @[stacks 02OV "affine_total_quotient"]
 theorem isLocalization_totalQuotientPresheaf_obj_of_isAffineOpen
-    (X : Scheme.{u}) (U : X.Opens)
-    (hU : IsAffineOpen U) :
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(X, U)
         ((X.presheaf.totalQuotientPresheaf).obj (Opposite.op U)) :=
       (X.presheaf.toTotalQuotientPresheaf.app (Opposite.op U)).hom.toAlgebra
@@ -146,8 +148,8 @@ private lemma regular_of_annihilator_killed
   exact mem_nonZeroDivisors_iff.mpr ⟨hleft, fun z hz =>
     hleft z (by simpa [mul_comm] using hz)⟩
 
-private lemma exists_regular_neighborhood (X : Scheme.{u})
-    [IsLocallyNoetherian X] (x : X)
+private lemma exists_regular_neighborhood (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
     (z : X.presheaf.stalk x) (hz : z ∈ nonZeroDivisors (X.presheaf.stalk x)) :
     ∃ (V : Opens X) (hxV : x ∈ V) (t : Γ(X, V)),
       X.presheaf.germ V x hxV t = z ∧
@@ -155,9 +157,9 @@ private lemma exists_regular_neighborhood (X : Scheme.{u})
         X.presheaf.germ V y hy t ∈ nonZeroDivisors (X.presheaf.stalk y) := by
   obtain ⟨U, hxU, hU, s, hs⟩ :=
     X.presheaf.exists_mem_germ_eq_of_isBasis X.isBasis_affineOpens x z
-  change IsAffineOpen U at hU
+  change AlgebraicGeometry.IsAffineOpen U at hU
   let : IsNoetherianRing Γ(X, U) :=
-    IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let P : Ideal Γ(X, U) := (hU.primeIdealOf ⟨x, hxU⟩).asIdeal
   let : P.IsPrime := (hU.primeIdealOf ⟨x, hxU⟩).isPrime
   let : Algebra Γ(X, U) (X.presheaf.stalk x) :=
@@ -181,7 +183,7 @@ private lemma exists_regular_neighborhood (X : Scheme.{u})
   refine ⟨V, hxV, t, ?_, ?_⟩
   · simpa only [t, X.presheaf.germ_res_apply] using hs
   · intro y hy
-    have hV : IsAffineOpen V := hU.basicOpen (f : Γ(X, U))
+    have hV : AlgebraicGeometry.IsAffineOpen V := hU.basicOpen (f : Γ(X, U))
     let : Algebra Γ(X, V) (X.presheaf.stalk y) :=
       X.presheaf.algebra_section_stalk ⟨y, hy⟩
     let : IsLocalization
@@ -198,7 +200,7 @@ end RegularStalk
 sections are exactly the non-zero-divisors in the local ring. -/
 @[stacks 02OV "regular_stalk"]
 theorem regularSectionGerms_eq_nonZeroDivisors_of_isLocallyNoetherian
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     (⨆ (U : Opens X) (hx : x ∈ U),
       ((X.presheaf.submonoidPresheafOfStalk
         (fun y ↦ nonZeroDivisors (X.presheaf.stalk y))).obj (Opposite.op U)).map
@@ -225,7 +227,7 @@ theorem regularSectionGerms_eq_nonZeroDivisors_of_isLocallyNoetherian
 functions is the total quotient ring of the local ring. -/
 @[stacks 02OV "stalk_total_quotient", ega "IV 21.6.7" "partial"]
 lemma stalk_totalQuotientPresheaf_isFractionRing_of_isLocallyNoetherian
-    (X : Scheme.{u}) [IsLocallyNoetherian X] (x : X) :
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X) :
     letI : Algebra (X.presheaf.stalk x) (X.presheaf.totalQuotientPresheaf.stalk x) :=
       ((TopCat.Presheaf.stalkFunctor CommRingCat x).map
         X.presheaf.toTotalQuotientPresheaf).hom.toAlgebra
@@ -234,8 +236,9 @@ lemma stalk_totalQuotientPresheaf_isFractionRing_of_isLocallyNoetherian
     ⟨X, X.presheaf, X.presheaf.submonoidPresheafOfStalk
       (fun y ↦ nonZeroDivisors (X.presheaf.stalk y))⟩
   have h := Stacks.Presheaf.Localization.localizationPresheaf_stalk_isLocalization D x
-  rw [show D.S.stalk x = nonZeroDivisors (X.presheaf.stalk x) from
+  rw [show (TopCat.Presheaf.SubmonoidPresheaf.stalk D.S) x = nonZeroDivisors (X.presheaf.stalk x) from
     regularSectionGerms_eq_nonZeroDivisors_of_isLocallyNoetherian X x] at h
   exact h
 
 end AlgebraicGeometry
+end Stacks

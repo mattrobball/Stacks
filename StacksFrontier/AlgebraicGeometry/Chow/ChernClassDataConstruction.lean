@@ -308,7 +308,7 @@ theorem ch_eq_one_of_not_isFiniteLocallyFree (E : X.Modules)
     (hE : ¬ Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) E) :
     D.ch hiso R E = R.one := by
   refine D.ch_eq_one_of_forall_not hiso R E fun r inst => hE ?_
-  have hL : SheafOfModules.IsFiniteLocallyFreeOfRank
+  have hL : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := Stacks.SheafOfModules.TensorSheafification.structureSheaf X.sheaf.obj
         X.ringCatSheaf.property) E r := inst
   exact

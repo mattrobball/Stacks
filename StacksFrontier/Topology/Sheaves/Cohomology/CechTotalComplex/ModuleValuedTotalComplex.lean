@@ -57,7 +57,7 @@ The space, the structure sheaf, the modules and the index type of the cover shar
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
 open Stacks.Cohomology.CechSheaf
 open Stacks.Cohomology.CechDerived
-open StacksDraft.TotalComplexQuasiIso
+open _root_.Stacks.StacksDraft.TotalComplexQuasiIso
 
 universe u
 

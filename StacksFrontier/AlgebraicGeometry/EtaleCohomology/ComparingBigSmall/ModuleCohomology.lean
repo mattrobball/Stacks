@@ -84,13 +84,15 @@ where the identity `Lf_small^* ≅ i_f^* ∘ Lπ_S^*` is established.
 * [Stacks Project, Tag 0D6J](https://stacks.math.columbia.edu/tag/0D6J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) (T S : B.Scheme) (f : T ⟶ S)
 
@@ -150,7 +152,7 @@ along a continuous functor (Stacks 04BD (2), left exact half). As for additivity
 to be named, instance search not unfolding `Stacks.SheafOfModules.inverseImage`. -/
 public instance smallEtaleModuleRestriction_preservesFiniteLimits :
     PreservesFiniteLimits (smallEtaleModuleRestriction B T S f) :=
-  SheafOfModules.preservesFiniteLimits_pushforward.{u + 1}
+  Root.SheafOfModules.preservesFiniteLimits_pushforward.{u + 1}
     (Stacks.SheafOfModules.structureMap
       (SmallEtale.topology B T.obj T.property)
       (BigEtaleOver.topology B S.obj S.property)
@@ -259,3 +261,4 @@ end Comparison
 end AlgebraicGeometry
 
 end
+end Stacks

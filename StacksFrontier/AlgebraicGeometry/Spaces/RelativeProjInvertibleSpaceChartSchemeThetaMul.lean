@@ -79,9 +79,9 @@ composite are compared.
 
 open CategoryTheory Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Scheme.Modules (pullbackSection)
+open _root_.Stacks.AlgebraicGeometry.Scheme.Modules (pullbackSection)
 open Stacks.AmpleProjectiveImmersion (tensorPowerModule)
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -90,8 +90,8 @@ open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
 
-attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafify
-  AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
+attribute [local instance 5000] Stacks.AlgebraicGeometry.Space.SmallEtale.instHasSheafify
+  Stacks.AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism.GradedPowerMap
 
@@ -115,7 +115,7 @@ theorem laurentOnSectionPieceIso_hom_pullbackSection (n : ℤ) (O' : P.coveringO
     (V : T.Opens) (h4 : V ≤ g ⁻¹ᵁ O')
     (t : Γ((tensorPowerModule T P.L n).restrict P.coveringOpen.ι, O')) :
     (P.laurentOnSectionPieceIso g hg n).hom.val.app (op V)
-        (pullbackSection g ((laurentOn P.L P.coveringOpen).piece n) O' V h4 t) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g ((laurentOn P.L P.coveringOpen).piece n) O' V h4 t) =
       (tensorPowerModule T P.L n).val.map
         (homOfLE (P.le_image_of_le_preimage g hg O' h4)).op t := by
   have hO : O' ≤ P.coveringOpen.ι ⁻¹ᵁ (P.coveringOpen.ι ''ᵁ O') :=
@@ -126,7 +126,7 @@ theorem laurentOnSectionPieceIso_hom_pullbackSection (n : ℤ) (O' : P.coveringO
   have g1 := (Scheme.Modules.pullbackSection_naturality g
     ((Scheme.Modules.restrictFunctorIsoPullback P.coveringOpen.ι).hom.app
       (tensorPowerModule T P.L n)) O' V h4 t).trans
-      (congrArg (pullbackSection g _ O' V h4)
+      (congrArg (AlgebraicGeometry.Scheme.Modules.pullbackSection g _ O' V h4)
         (restrictFunctorIsoPullback_hom_val_app P.coveringOpen.ι (tensorPowerModule T P.L n) O'
           hO t))
   have g2 := Scheme.Modules.pullbackSection_comp g P.coveringOpen.ι (tensorPowerModule T P.L n)
@@ -239,7 +239,7 @@ theorem pbMul_comp_thetaOnSection_self (i j : ℤ) :
         ((P.thetaOnSection g hg i, P.thetaOnSection g hg j) : (_, _) ⟶ (_, _)) ≫
         SheafOfModules.GradedAlgebra.mulSheaf (laurent P.L) i j :=
   mul_comp
-    (mul_inv ((Scheme.Modules.pullbackComp g (P.globalMorphism (relativeProj A))).app _)
+    (TwistMulLeg.mul_inv ((Scheme.Modules.pullbackComp g (P.globalMorphism (relativeProj A))).app _)
       ((Scheme.Modules.pullbackComp g (P.globalMorphism (relativeProj A))).app _)
       ((Scheme.Modules.pullbackComp g (P.globalMorphism (relativeProj A))).app _)
       (mul_pullbackComp g (P.globalMorphism (relativeProj A))
@@ -333,14 +333,14 @@ theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_thetaOnSection {F : Scheme.
             P.thetaOnSection g hg (i + j))) =
       @CategoryStruct.comp (SheafOfModules T.ringCatSheaf) _ _ _ _
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            T.zariskiRingedSite.toRingedTopos.O).map
+            (AlgebraicGeometry.Scheme.zariskiRingedSite T).toRingedTopos.O).map
             ((Scheme.Modules.pullbackComp C t).hom.app ((twD A).algebra.piece i) ≫
               (Scheme.Modules.pullbackCongr h).hom.app ((twD A).algebra.piece i) ≫
               P.thetaOnSection g hg i)).app
             ((Scheme.Modules.pullback C).obj
               ((Scheme.Modules.pullback t).obj ((twD A).algebra.piece j))) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            T.zariskiRingedSite.toRingedTopos.O).obj (tensorPowerModule T P.L i)).map
+            (AlgebraicGeometry.Scheme.zariskiRingedSite T).toRingedTopos.O).obj (tensorPowerModule T P.L i)).map
             ((Scheme.Modules.pullbackComp C t).hom.app ((twD A).algebra.piece j) ≫
               (Scheme.Modules.pullbackCongr h).hom.app ((twD A).algebra.piece j) ≫
               P.thetaOnSection g hg j))
@@ -376,12 +376,12 @@ theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_heq {F : Scheme.{u}} (C 
             (Scheme.Modules.pullbackCongr h).hom.app (G.piece (i + j)) ≫ Θ (i + j))) =
       @CategoryStruct.comp (SheafOfModules T.ringCatSheaf) _ _ _ _
         (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            T.zariskiRingedSite.toRingedTopos.O).map
+            (AlgebraicGeometry.Scheme.zariskiRingedSite T).toRingedTopos.O).map
             ((Scheme.Modules.pullbackComp C t).hom.app (G.piece i) ≫
               (Scheme.Modules.pullbackCongr h).hom.app (G.piece i) ≫ Θ i)).app
             ((Scheme.Modules.pullback C).obj ((Scheme.Modules.pullback t).obj (G.piece j))) ≫
           ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-            T.zariskiRingedSite.toRingedTopos.O).obj (tensorPowerModule T P.L i)).map
+            (AlgebraicGeometry.Scheme.zariskiRingedSite T).toRingedTopos.O).obj (tensorPowerModule T P.L i)).map
             ((Scheme.Modules.pullbackComp C t).hom.app (G.piece j) ≫
               (Scheme.Modules.pullbackCongr h).hom.app (G.piece j) ≫ Θ j))
         (SheafOfModules.GradedAlgebra.mulSheaf (laurent P.L) i j) := by
@@ -396,26 +396,26 @@ namespace AlgebraicGeometry.Space
 
 section PointLaurentMul
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
   (L : SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O))
-  [hL : Stacks.SheafOfModules.IsInvertible (smallEtaleRingedTopos B S hS X).O.obj
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O).property L]
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O))
+  [hL : Stacks.SheafOfModules.IsInvertible (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).property L]
 
 /-- **The multiplication `(x^*ℒ)^{⊗ i} ⊗ (x^*ℒ)^{⊗ j} ⟶ (x^*ℒ)^{⊗ (i + j)}`** of the Laurent
 algebra of the restriction `x^*ℒ` of `ℒ` to a scheme point `x : T ⟶ X`, as a morphism of
 quasi-coherent modules on `T`. -/
-def pointLaurentPieceMul (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) (i j : ℤ) :
-    quasicoherentTensorObj B S hS T (pointLaurentPieceQcoh L T x i)
-        (pointLaurentPieceQcoh L T x j) ⟶
-      pointLaurentPieceQcoh L T x (i + j) :=
+def _root_.Stacks.AlgebraicGeometry.Space.pointLaurentPieceMul (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) (i j : ℤ) :
+    Stacks.AlgebraicGeometry.Space.quasicoherentTensorObj B S hS T (Stacks.AlgebraicGeometry.Space.pointLaurentPieceQcoh L T x i)
+        (Stacks.AlgebraicGeometry.Space.pointLaurentPieceQcoh L T x j) ⟶
+      Stacks.AlgebraicGeometry.Space.pointLaurentPieceQcoh L T x (i + j) :=
   ObjectProperty.homMk
-    (SheafOfModules.GradedAlgebra.mulSheaf (laurent (pointLine B S hS L T x)) i j)
+    (Stacks.SheafOfModules.GradedAlgebra.mulSheaf (laurent (Stacks.AlgebraicGeometry.Space.pointLine B S hS L T x)) i j)
 
 /-- The underlying morphism of `AlgebraicGeometry.Space.pointLaurentPieceMul`. -/
-theorem pointLaurentPieceMul_hom (T : BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) (i j : ℤ) :
-    (pointLaurentPieceMul L T x i j).hom =
-      SheafOfModules.GradedAlgebra.mulSheaf (laurent (pointLine B S hS L T x)) i j :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.pointLaurentPieceMul_hom (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (x : yoneda.obj T ⟶ X.obj) (i j : ℤ) :
+    (Stacks.AlgebraicGeometry.Space.pointLaurentPieceMul L T x i j).hom =
+      Stacks.SheafOfModules.GradedAlgebra.mulSheaf (laurent (Stacks.AlgebraicGeometry.Space.pointLine B S hS L T x)) i j :=
   ObjectProperty.homMk_hom _
 
 end PointLaurentMul
@@ -426,10 +426,10 @@ open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
 section Restriction
 
-variable {s : RelativeProjSituation.{u, m}}
-  {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
+variable {s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m}}
+  {X : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
   (R : s.InvertibleTwistingRestriction f)
-  {W : BigFppfOver s.site s.base s.containsBase} (w : yoneda.obj W ⟶ X) (hw : R.locusOpen W w = ⊤)
+  {W : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (w : yoneda.obj W ⟶ X) (hw : R.locusOpen W w = ⊤)
 
 /-- **`θ` at a scheme point `w` of `U(ψ)` is multiplicative** (Stacks 0D2Z and 01O9), for a
 general restriction datum `R` and any morphism `c : W ⟶ W ×_Y Proj_Y(𝒜)` of the site with
@@ -439,22 +439,22 @@ general restriction datum `R` and any morphism `c : W ⟶ W ×_Y Proj_Y(𝒜)` o
 (`…InvertibleTwistingRestriction.chartTheta`), is the tensor product of the same maps in degrees
 `i` and `j` followed by the multiplication of the Laurent algebra `⨁_d (w^*ℒ)^{⊗ d}`; in the
 spelling of the quasi-coherent modules on schemes. -/
-theorem pullbackTensorIso_inv_comp_map_mulSheaf_comp_chartTheta
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.pullbackTensorIso_inv_comp_map_mulSheaf_comp_chartTheta
     (c : W ⟶ s.relativeProjPoints.fibre W (w ≫ f))
-    (h : (BigFppfOver.toScheme s.site s.base s.containsBase).map c ≫ s.toRelativeProj W (w ≫ f) =
+    (h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map c ≫ s.toRelativeProj W (w ≫ f) =
       R.chartMorphism w hw) (i j : ℤ) :
     type_of% (GradedPowerMap.pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_heq
       (toGradedPowerMap (R.twisting W w)) (R.chartLift w hw) (R.chartLift_ι w hw)
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map c) (s.toRelativeProj W (w ≫ f)) h
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map c) (s.toRelativeProj W (w ≫ f)) h
       (G := Stacks.AlgebraicGeometry.Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra W (w ≫ f)))
       rfl (Θ := fun n => R.chartTheta w hw n)
-      (fun n => heq_of_eq (InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n)) i j) :=
+      (fun n => heq_of_eq (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n)) i j) :=
   GradedPowerMap.pullbackTensorIso_inv_comp_map_mulSheaf_comp_of_heq
     (toGradedPowerMap (R.twisting W w)) (R.chartLift w hw) (R.chartLift_ι w hw)
-    ((BigFppfOver.toScheme s.site s.base s.containsBase).map c) (s.toRelativeProj W (w ≫ f)) h
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map c) (s.toRelativeProj W (w ≫ f)) h
     (G := Stacks.AlgebraicGeometry.Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra W (w ≫ f)))
     rfl (Θ := fun n => R.chartTheta w hw n)
-    (fun n => heq_of_eq (InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n)) i j
+    (fun n => heq_of_eq (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n)) i j
 
 end Restriction
 
@@ -630,10 +630,10 @@ open Stacks.AlgebraicGeometry.RelativeProjInvertibleMorphism
 
 section RestrictionUnit
 
-variable {s : RelativeProjSituation.{u, m}}
-  {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
+variable {s : Stacks.AlgebraicGeometry.Space.RelativeProjSituation.{u, m}}
+  {X : (Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
   (R : s.InvertibleTwistingRestriction f)
-  {W : BigFppfOver s.site s.base s.containsBase} (w : yoneda.obj W ⟶ X) (hw : R.locusOpen W w = ⊤)
+  {W : Stacks.AlgebraicGeometry.BigFppfOver s.site s.base s.containsBase} (w : yoneda.obj W ⟶ X) (hw : R.locusOpen W w = ⊤)
 
 /-- **`θ` at a scheme point `w` of `U(ψ)` is unital** (Stacks 0D2Z and 01O9), for a general
 restriction datum `R` and any morphism `c : W ⟶ W ×_Y Proj_Y(𝒜)` of the site with `c ≫ t = r_w`:
@@ -641,18 +641,18 @@ the pullback along `c` of the unit of the twists of Stacks 01NR on `W ×_Y Proj_
 Stacks 03LU), followed by `c^*𝒪(0) ≅ (c ≫ t)^*𝒪(0) = r_w^*𝒪(0) ⟶ (w^*ℒ)^{⊗ 0}`
 (`…InvertibleTwistingRestriction.chartTheta`), is the unit of the Laurent algebra
 `⨁_d (w^*ℒ)^{⊗ d}`. -/
-theorem pullbackUnitIso_inv_comp_map_oneHom_comp_chartTheta
+theorem _root_.Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.pullbackUnitIso_inv_comp_map_oneHom_comp_chartTheta
     (c : W ⟶ s.relativeProjPoints.fibre W (w ≫ f))
-    (h : (BigFppfOver.toScheme s.site s.base s.containsBase).map c ≫ s.toRelativeProj W (w ≫ f) =
+    (h : (Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map c ≫ s.toRelativeProj W (w ≫ f) =
       R.chartMorphism w hw) :
     type_of% (GradedPowerMap.pullbackUnitIso_inv_comp_map_oneHom_comp_of_heq
       (toGradedPowerMap (R.twisting W w)) (R.chartLift w hw) (R.chartLift_ι w hw)
-      ((BigFppfOver.toScheme s.site s.base s.containsBase).map c) (s.toRelativeProj W (w ≫ f)) h
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme s.site s.base s.containsBase).map c) (s.toRelativeProj W (w ≫ f)) h
       (G := Stacks.AlgebraicGeometry.Tag07ZGTwist.twistAlgebra (s.shrink.pointAlgebra W (w ≫ f)))
       rfl (Θ := fun n => R.chartTheta w hw n)
-      (fun n => heq_of_eq (InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n))) :=
+      (fun n => heq_of_eq (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n))) :=
   GradedPowerMap.pullbackUnitIso_inv_comp_map_oneHom_comp_of_heq _ _ _ _ _ h rfl
-    (fun n => heq_of_eq (InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n))
+    (fun n => heq_of_eq (Stacks.AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction.chartTheta.eq_1 R w hw n))
 
 end RestrictionUnit
 

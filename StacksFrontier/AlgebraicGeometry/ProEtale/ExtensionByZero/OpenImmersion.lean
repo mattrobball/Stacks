@@ -46,21 +46,23 @@ and counit are used rather than unspecified functor isomorphisms.
 * [Stacks Project, Tag 09BN](https://stacks.math.columbia.edu/tag/09BN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-private theorem proetalePostcompose_fullFaithful {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] :
+private theorem proetalePostcompose_fullFaithful {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] :
     Nonempty (proetalePostcompose j).FullyFaithful := by
-  let j' : X.ProEt := Scheme.ProEt.mk j
+  let j' : X.ProEt := AlgebraicGeometry.Scheme.ProEt.mk j
   have hsub : IsSubterminal j' := by
     intro Y f g
-    apply (Scheme.ProEt.forget X).map_injective
+    apply (AlgebraicGeometry.Scheme.ProEt.forget X).map_injective
     apply Over.OverMorphism.ext
     apply (cancel_mono j).1
     exact (MorphismProperty.Over.w f).trans (MorphismProperty.Over.w g).symm
@@ -71,75 +73,75 @@ private theorem proetalePostcompose_fullFaithful {U X : Scheme.{u}} (j : U ⟶ X
       (Functor.FullyFaithful.ofFullyFaithful (Over.forget j'))
   exact ⟨hcomp.ofIso (eqToIso (localizationEquivalence_forget (j := j')))⟩
 
-private theorem proetalePostcompose_isCocontinuous_of_object {X : Scheme.{u}}
+private theorem proetalePostcompose_isCocontinuous_of_object {X : AlgebraicGeometry.Scheme.{u}}
     (j : X.ProEt) :
     (proetalePostcompose j.hom).IsCocontinuous
-      (Scheme.ProEt.topology j.left) (Scheme.ProEt.topology X) := by
+      (AlgebraicGeometry.Scheme.ProEt.topology j.left) (AlgebraicGeometry.Scheme.ProEt.topology X) := by
   let e := localizationEquivalence j
-  have he : e.functor.IsCocontinuous (Scheme.ProEt.topology j.left)
-      ((Scheme.ProEt.topology X).over j) := by
+  have he : e.functor.IsCocontinuous (AlgebraicGeometry.Scheme.ProEt.topology j.left)
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).over j) := by
     rw [localizationEquivalence_inducedTopology]
     infer_instance
   have : (Over.forget j).IsCocontinuous
-      ((Scheme.ProEt.topology X).over j) (Scheme.ProEt.topology X) := inferInstance
+      ((AlgebraicGeometry.Scheme.ProEt.topology X).over j) (AlgebraicGeometry.Scheme.ProEt.topology X) := inferInstance
   have : (e.functor ⋙ Over.forget j).IsCocontinuous
-      (Scheme.ProEt.topology j.left) (Scheme.ProEt.topology X) :=
+      (AlgebraicGeometry.Scheme.ProEt.topology j.left) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
     isCocontinuous_comp e.functor (Over.forget j)
-      (Scheme.ProEt.topology j.left) ((Scheme.ProEt.topology X).over j)
+      (AlgebraicGeometry.Scheme.ProEt.topology j.left) ((AlgebraicGeometry.Scheme.ProEt.topology X).over j)
   exact Functor.IsCocontinuous.of_iso (eqToIso (localizationEquivalence_forget j))
 
-private theorem proetalePostcompose_isCocontinuous {U X : Scheme.{u}} (j : U ⟶ X)
-    [IsOpenImmersion j] :
+private theorem proetalePostcompose_isCocontinuous {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X)
+    [AlgebraicGeometry.IsOpenImmersion j] :
     (proetalePostcompose j).IsCocontinuous
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) :=
-  proetalePostcompose_isCocontinuous_of_object (Scheme.ProEt.mk j)
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
+  proetalePostcompose_isCocontinuous_of_object (AlgebraicGeometry.Scheme.ProEt.mk j)
 
 private theorem proetalePostcompose_unit_isIso
-    {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
+    {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     {A : Type w} [Category.{v} A]
     [(proetalePostcompose j).IsContinuous
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)]
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)]
     [∀ F : U.ProEtᵒᵖ ⥤ A,
       (proetalePostcompose j).op.HasPointwiseRightKanExtension F]
-    {L : Sheaf (Scheme.ProEt.topology U) A ⥤ Sheaf (Scheme.ProEt.topology X) A}
+    {L : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) A ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) A}
     (adj : L ⊣ (proetalePostcompose j).sheafPushforwardContinuous
-      A (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)) :
+      A (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)) :
     IsIso adj.unit := by
   have := proetalePostcompose_isCocontinuous j
   obtain ⟨hff⟩ := proetalePostcompose_fullFaithful j
   have := hff.full
   have := hff.faithful
-  exact Functor.isIso_unit_of_sheafPushforwardContinuous
+  exact CategoryTheory.Functor.isIso_unit_of_sheafPushforwardContinuous
     (proetalePostcompose j) A
-    (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) adj
+    (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) adj
 
 /-- Restriction along an open immersion has a right adjoint. -/
 private theorem exists_adjoint_proetalePostcompose
-    {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
+    {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (A : Type w) [Category.{v} A]
     [(proetalePostcompose j).IsContinuous
-      (Scheme.ProEt.topology U) (Scheme.ProEt.topology X)]
+      (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X)]
     [∀ F : U.ProEtᵒᵖ ⥤ A,
       (proetalePostcompose j).op.HasPointwiseRightKanExtension F] :
-    Nonempty (Σ R : Sheaf (Scheme.ProEt.topology U) A ⥤ Sheaf (Scheme.ProEt.topology X) A,
+    Nonempty (Σ R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) A ⥤ Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) A,
       (proetalePostcompose j).sheafPushforwardContinuous
-        A (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) ⊣ R) := by
+        A (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) ⊣ R) := by
   have := proetalePostcompose_isCocontinuous j
   exact ⟨⟨_, (proetalePostcompose j).sheafAdjunctionCocontinuous A _ _⟩⟩
 
 /-- The extension-by-zero unit for sheaves of sets along an open immersion
 is a natural isomorphism. -/
 @[stacks 09BN "sets: extension-by-zero unit"]
-theorem extensionByZero_unit_isIso_sets {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
+theorem extensionByZero_unit_isIso_sets {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     IsIso (Sets.extensionByZeroAdjunction.{u, v} j).unit := by
   have := proetalePostcompose_isContinuous j
   exact proetalePostcompose_unit_isIso j (Sets.extensionByZeroAdjunction.{u, v} j)
 
 /-- Extension by zero of pro-étale sheaves of sets is fully faithful. -/
 @[stacks 09BN "sets: extension by zero fully faithful"]
-theorem extensionByZero_fullyFaithful_sets {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
+theorem extensionByZero_fullyFaithful_sets {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     Nonempty (Sets.extensionByZero.{u, v} j).FullyFaithful := by
   let adj := Sets.extensionByZeroAdjunction.{u, v} j
   have hu : IsIso adj.unit := extensionByZero_unit_isIso_sets j
@@ -147,24 +149,24 @@ theorem extensionByZero_fullyFaithful_sets {U X : Scheme.{u}}
 
 private def smallProetalePostcompose
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     SmallProetale B T.obj T.property ⥤ SmallProetale B S.obj S.property := by
   refine (IsWeaklyEtaleOver B S.obj S.property).lift
     (SmallProetale.inclusion B T.obj T.property ⋙ Over.map j) ?_
   intro X
-  change WeaklyEtale (B.inclusion.map X.obj.hom ≫ B.inclusion.map j)
+  change AlgebraicGeometry.WeaklyEtale (B.inclusion.map X.obj.hom ≫ B.inclusion.map j)
   infer_instance
 
 private theorem smallProetalePostcompose_comp_inclusion
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     smallProetalePostcompose B j ⋙ SmallProetale.inclusion B S.obj S.property =
       SmallProetale.inclusion B T.obj T.property ⋙ Over.map j :=
   rfl
 
 private noncomputable def smallProetalePostcompose_adj
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     smallProetalePostcompose B j ⊣ smallProetaleBaseChange B T S j := by
   let iT := SmallProetale.inclusion B T.obj T.property
   let iS := SmallProetale.inclusion B S.obj S.property
@@ -179,7 +181,7 @@ private noncomputable def smallProetalePostcompose_adj
 
 private theorem openImmersion_mono_in_bigSite
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] : Mono j := by
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] : Mono j := by
   refine ⟨fun {Y} f g h => ?_⟩
   apply B.inclusion.map_injective
   apply (cancel_mono (B.inclusion.map j)).1
@@ -206,7 +208,7 @@ private noncomputable def overMap_fullyFaithful_of_mono
 
 private noncomputable def smallProetalePostcompose_fullFaithful
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     (smallProetalePostcompose B j).FullyFaithful := by
   have : Mono j := openImmersion_mono_in_bigSite B j
   let iT := SmallProetale.inclusion B T.obj T.property
@@ -229,7 +231,7 @@ private noncomputable def smallProetalePostcompose_fullFaithful
 
 private theorem smallProetalePostcompose_siteProperties
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     (smallProetalePostcompose B j).IsContinuous
         (SmallProetale.topology B T.obj T.property)
         (SmallProetale.topology B S.obj S.property) ∧
@@ -294,13 +296,13 @@ private theorem smallProetalePostcompose_siteProperties
     have hw : k ≫ j = Y.obj.hom := by
       dsimp [k]
       simpa [u, smallProetalePostcompose, Category.assoc] using Over.w f.hom
-    let hWeak : WeaklyEtale (B.inclusion.map k) := by
+    let hWeak : AlgebraicGeometry.WeaklyEtale (B.inclusion.map k) := by
       have hY := Y.property
-      change WeaklyEtale (B.inclusion.map Y.obj.hom) at hY
-      have : WeaklyEtale (B.inclusion.map k ≫ B.inclusion.map j) := by
+      change AlgebraicGeometry.WeaklyEtale (B.inclusion.map Y.obj.hom) at hY
+      have : AlgebraicGeometry.WeaklyEtale (B.inclusion.map k ≫ B.inclusion.map j) := by
         rw [← Functor.map_comp, hw]
         exact hY
-      exact WeaklyEtale.of_comp (B.inclusion.map k) (B.inclusion.map j)
+      exact AlgebraicGeometry.WeaklyEtale.of_comp (B.inclusion.map k) (B.inclusion.map j)
     let X' : SmallProetale B T.obj T.property :=
       ⟨Over.mk k, hWeak⟩
     refine ⟨X', ObjectProperty.isoMk _ (Over.isoMk (Iso.refl _) ?_)⟩
@@ -315,7 +317,7 @@ is a natural isomorphism. -/
 @[stacks 09BN "sets: direct-image counit", sga "4 I 5.7" "u_* half, sheaves of"]
 theorem directImage_counit_isIso_sets
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     IsIso (smallProetaleMorphism B T S j).adj.counit := by
   let post := smallProetalePostcompose B j
   let siteAdj := smallProetalePostcompose_adj B j
@@ -338,10 +340,10 @@ theorem directImage_counit_isIso_sets
     (smallProetaleBaseChange_isMorphismOfSites B T S j).toIsContinuous
   let canonical := post.sheafAdjunctionCocontinuous A JT JS
   have : IsIso canonical.counit :=
-    Functor.isIso_sheafAdjunctionCocontinuous_counit post A JT JS
+    CategoryTheory.Functor.isIso_sheafAdjunctionCocontinuous_counit post A JT JS
   have hpush : post.sheafPushforwardCocontinuous A JT JS ≅
       (smallProetaleBaseChange B T S j).sheafPushforwardContinuous A JS JT :=
-    siteAdj.sheafPushforwardCocontinuousIso A
+    (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := siteAdj) A)
   have hffR : (post.sheafPushforwardCocontinuous A JT JS).FullyFaithful :=
     Adjunction.fullyFaithfulROfIsIsoCounit canonical
   let hff' : ((smallProetaleBaseChange B T S j).sheafPushforwardContinuous
@@ -361,7 +363,7 @@ theorem directImage_counit_isIso_sets
 @[stacks 09BN "sets: direct image fully faithful"]
 theorem directImage_fullyFaithful_sets
     (B : BigProetaleSite.{u}) {T S : B.Scheme} (j : T ⟶ S)
-    [IsOpenImmersion (B.inclusion.map j)] :
+    [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)] :
     Nonempty (smallProetaleMorphism B T S j).pushforward.FullyFaithful := by
   let adj := (smallProetaleMorphism B T S j).adj
   have hc : IsIso adj.counit := directImage_counit_isIso_sets B j
@@ -370,8 +372,8 @@ theorem directImage_fullyFaithful_sets
 /-- The extension-by-zero unit for abelian pro-étale sheaves along an open
 immersion is a natural isomorphism. -/
 @[stacks 09BN "abelian: extension-by-zero unit"]
-theorem extensionByZero_unit_isIso_abelian {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
+theorem extensionByZero_unit_isIso_abelian {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     IsIso (Abelian.extensionByZero_adjunction.{u, v} j).unit := by
   let adj := Abelian.extensionByZero_adjunction.{u, v} j
   have := proetalePostcompose_isContinuous j
@@ -379,8 +381,8 @@ theorem extensionByZero_unit_isIso_abelian {U X : Scheme.{u}}
 
 /-- Extension by zero of abelian pro-étale sheaves is fully faithful. -/
 @[stacks 09BN "abelian: extension by zero fully faithful"]
-theorem extensionByZero_fullyFaithful_abelian {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
+theorem extensionByZero_fullyFaithful_abelian {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
     Nonempty (Abelian.extensionByZero.{u, v} j).FullyFaithful := by
   let adj := Abelian.extensionByZero_adjunction.{u, v} j
   have hu : IsIso adj.unit := extensionByZero_unit_isIso_abelian j
@@ -388,20 +390,20 @@ theorem extensionByZero_fullyFaithful_abelian {U X : Scheme.{u}}
 
 /-- Restriction of abelian pro-étale sheaves has a right adjoint. -/
 @[stacks 09BN "abelian: direct-image functor"]
-theorem exists_directImage_abelian {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] :
-    Nonempty (Σ R : Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
+theorem exists_directImage_abelian {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
+    Nonempty (Σ R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v},
       Abelian.proetaleRestriction j ⊣ R) := by
   have := proetalePostcompose_isContinuous j
   exact exists_adjoint_proetalePostcompose j _
 
 /-- The counit of restriction and any of its right adjoints is invertible. -/
 @[stacks 09BN "abelian: direct-image counit", sga "4 I 5.7" "u_* half, pro-étale"]
-theorem directImage_counit_isIso_abelian {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j]
-    (R : Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})
+theorem directImage_counit_isIso_abelian {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    (R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})
     (adj : Abelian.proetaleRestriction j ⊣ R) :
     IsIso adj.counit := by
   let left := Abelian.extensionByZero_adjunction j
@@ -410,10 +412,10 @@ theorem directImage_counit_isIso_abelian {U X : Scheme.{u}}
 
 /-- Direct image of abelian pro-étale sheaves is fully faithful. -/
 @[stacks 09BN "abelian: direct image fully faithful"]
-theorem directImage_fullyFaithful_abelian {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j]
-    (R : Sheaf (Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
-      Sheaf (Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})
+theorem directImage_fullyFaithful_abelian {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
+    (R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) AddCommGrpCat.{max (u + 1) v} ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) AddCommGrpCat.{max (u + 1) v})
     (adj : Abelian.proetaleRestriction j ⊣ R) :
     Nonempty R.FullyFaithful := by
   have hc : IsIso adj.counit := directImage_counit_isIso_abelian j R adj
@@ -422,8 +424,8 @@ theorem directImage_fullyFaithful_abelian {U X : Scheme.{u}}
 /-- The extension-by-zero unit for module pro-étale sheaves along an open
 immersion is a natural isomorphism. -/
 @[stacks 09BN "modules: extension-by-zero unit"]
-theorem extensionByZero_unit_isIso_modules {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] (Λ : Type v) [Ring Λ] :
+theorem extensionByZero_unit_isIso_modules {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (Λ : Type v) [Ring Λ] :
     IsIso (Modules.extensionByZero_adjunction.{u, v, w} j Λ).unit := by
   let adj := Modules.extensionByZero_adjunction j Λ
   have := proetalePostcompose_isContinuous j
@@ -431,8 +433,8 @@ theorem extensionByZero_unit_isIso_modules {U X : Scheme.{u}}
 
 /-- Extension by zero of module pro-étale sheaves is fully faithful. -/
 @[stacks 09BN "modules: extension by zero fully faithful"]
-theorem extensionByZero_fullyFaithful_modules {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] (Λ : Type v) [Ring Λ] :
+theorem extensionByZero_fullyFaithful_modules {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (Λ : Type v) [Ring Λ] :
     Nonempty (Modules.extensionByZero.{u, v, w} j Λ).FullyFaithful := by
   let adj := Modules.extensionByZero_adjunction j Λ
   have hu : IsIso adj.unit := extensionByZero_unit_isIso_modules j Λ
@@ -440,20 +442,20 @@ theorem extensionByZero_fullyFaithful_modules {U X : Scheme.{u}}
 
 /-- Restriction of module pro-étale sheaves has a right adjoint. -/
 @[stacks 09BN "modules: direct-image functor"]
-theorem exists_directImage_modules {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] (Λ : Type v) [Ring Λ] :
-    Nonempty (Σ R : Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ),
+theorem exists_directImage_modules {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (Λ : Type v) [Ring Λ] :
+    Nonempty (Σ R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ),
       Modules.proetaleRestriction j Λ ⊣ R) := by
   have := proetalePostcompose_isContinuous j
   exact exists_adjoint_proetalePostcompose j _
 
 /-- The counit of restriction and any of its right adjoints is invertible. -/
 @[stacks 09BN "modules: direct-image counit", sga "4 I 5.7" "u_* half, Λ-modules"]
-theorem directImage_counit_isIso_modules {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] (Λ : Type v) [Ring Λ]
-    (R : Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+theorem directImage_counit_isIso_modules {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (Λ : Type v) [Ring Λ]
+    (R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (adj : Modules.proetaleRestriction j Λ ⊣ R) :
     IsIso adj.counit := by
   let left := Modules.extensionByZero_adjunction j Λ
@@ -462,10 +464,10 @@ theorem directImage_counit_isIso_modules {U X : Scheme.{u}}
 
 /-- Direct image of module pro-étale sheaves is fully faithful. -/
 @[stacks 09BN "modules: direct image fully faithful"]
-theorem directImage_fullyFaithful_modules {U X : Scheme.{u}}
-    (j : U ⟶ X) [IsOpenImmersion j] (Λ : Type v) [Ring Λ]
-    (R : Sheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
-      Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
+theorem directImage_fullyFaithful_modules {U X : AlgebraicGeometry.Scheme.{u}}
+    (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] (Λ : Type v) [Ring Λ]
+    (R : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ) ⥤
+      Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))
     (adj : Modules.proetaleRestriction j Λ ⊣ R) :
     Nonempty R.FullyFaithful := by
   have hc : IsIso adj.counit := directImage_counit_isIso_modules j Λ R adj
@@ -474,3 +476,4 @@ theorem directImage_fullyFaithful_modules {U X : Scheme.{u}}
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

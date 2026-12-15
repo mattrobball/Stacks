@@ -55,9 +55,9 @@ variable {Z X : Scheme.{u}} (g : Z ⟶ X)
 /-- Over the whole preimage of an open the pullback of a section is the image of the section
 under the unit of `g^* ⊣ g_*`. -/
 lemma pullbackSection_self (M : X.Modules) (U : X.Opens) (a : M.val.obj (op U)) :
-    Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a =
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g M U (g ⁻¹ᵁ U) le_rfl a =
       ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app M).val.app (op U) a := by
-  unfold Scheme.Modules.pullbackSection
+  unfold AlgebraicGeometry.Scheme.Modules.pullbackSection
   have hid : (homOfLE (le_refl (g ⁻¹ᵁ U))).op = 𝟙 (op (g ⁻¹ᵁ U)) := Subsingleton.elim _ _
   rw [hid]
   simp
@@ -95,9 +95,9 @@ two homogeneous sections over an open `U` of the target is the pullback of their
 lemma gradedPullback_mul_pullbackSection (i j : ℤ) (U : X.Opens)
     (a : (A.piece i).val.obj (op U)) (b : (A.piece j).val.obj (op U)) :
     ((gradedPullback g A).mul i j).app (op (g ⁻¹ᵁ U))
-        (Scheme.Modules.pullbackSection g (A.piece i) U (g ⁻¹ᵁ U) le_rfl a)
-        (Scheme.Modules.pullbackSection g (A.piece j) U (g ⁻¹ᵁ U) le_rfl b) =
-      Scheme.Modules.pullbackSection g (A.piece (i + j)) U (g ⁻¹ᵁ U) le_rfl
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (A.piece i) U (g ⁻¹ᵁ U) le_rfl a)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g (A.piece j) U (g ⁻¹ᵁ U) le_rfl b) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (A.piece (i + j)) U (g ⁻¹ᵁ U) le_rfl
         ((A.mul i j).app (op U) a b) := by
   rw [pullbackSection_self g (A.piece i) U a, pullbackSection_self g (A.piece j) U b,
     pullbackSection_self g (A.piece (i + j)) U ((A.mul i j).app (op U) a b)]
@@ -118,7 +118,7 @@ lemma gradedPullback_mul_comm
 /-- **The unit of the pulled-back algebra is the pullback of the unit.** -/
 lemma gradedPullback_one_eval (U : X.Opens) :
     (gradedPullback g A).one.eval (op (g ⁻¹ᵁ U)) =
-      Scheme.Modules.pullbackSection g (A.piece 0) U (g ⁻¹ᵁ U) le_rfl (A.one.eval (op U)) := by
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (A.piece 0) U (g ⁻¹ᵁ U) le_rfl (A.one.eval (op U)) := by
   rw [pullbackSection_self g (A.piece 0) U (A.one.eval (op U))]
   exact Stacks.RingedSpace.pullbackGradedAlgebra_one_eval g.toLRSHom.toShHom A U
 

@@ -15,21 +15,23 @@ its pull-backs to the intersections induces the pull-back `f^* : H^*_{dR}(Y/S) �
 * `AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullbackModule_affineClassMap`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex Stacks.AlgebraicGeometry.SectionsBaseChange
 open Stacks.Cech.Hypercohomology (cocycleClass toMor)
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamKatzOdaCech
+open scoped _root_.AlgebraicGeometry
 
 section Theorem
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.Smooth f]
   {ι : Type u} [Fintype ι] [DecidableEq ι] (U : ι → X.Opens)
-  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
+  (haff : ∀ {m : ℕ} (t : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (inter U t)) (hU : ⊤ = ⨆ i, U i)
 
 /-- The form of `Ω^•_{A/R}` underlying a term of degree `b` of its `ℤ`-indexed extension. -/
 abbrev intForm (b : ℕ) (ν : (Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)).X b) :
@@ -38,7 +40,7 @@ abbrev intForm (b : ℕ) (ν : (Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)
     (((Stacks.AlgebraicGeometry.AffineDifferentialsIso.ringDeRhamComplex (baseMap g)).extendXIso
       ComplexShape.embeddingUpNat rfl).hom.hom ν)
 
-omit [IsAffine Y] [IsAffine S] in
+omit [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.IsAffine S] in
 /-- The form underlying a cocycle of the `ℤ`-indexed `Ω^•_{A/R}` is closed. -/
 theorem dForms_intForm (b : ℕ) (ν : (Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)).X b)
     (hν : ((Stacks.KatzOda.ShiftedSum.intComplex (baseMap g)).d b (b + 1)).hom ν = 0) :
@@ -90,3 +92,4 @@ end Theorem
 end AlgebraicGeometry.DeRhamKatzOdaCech
 
 end
+end Stacks

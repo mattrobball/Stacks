@@ -23,6 +23,7 @@ finite type.
 * [Stacks Project, Tag 01BB](https://stacks.math.columbia.edu/tag/01BB)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -30,13 +31,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The affine case.**  Let `W` be an affine algebraic space, `ℱ` a quasi-coherent
 `𝒪_W`-module, `g : T ⟶ W` étale with `T` quasi-compact and `𝒢 ⊆ ℱ|_T` a submodule of finite
@@ -44,14 +46,14 @@ type.  Then `𝒢` is contained in the restriction to `T` of a quasi-coherent su
 finite type. -/
 theorem exists_le_etaleSubmoduleRestrict_of_isAffineSpace (W : AlgebraicSpaces B S hS)
     (hWa : IsAffineSpace B S hS W.obj) (F : Modules.{u, u} B S hS W.obj W.property)
-    (hF : F.IsQuasicoherentOnSite) {T : AlgebraicSpaces B S hS} (g : T ⟶ W)
+    (hF : (IsQuasicoherentOnSite F)) {T : AlgebraicSpaces B S hS} (g : T ⟶ W)
     (hg : IsEtale B S hS g.hom) (hTqc : IsQuasiCompactSpace B S hS T.obj)
     (G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule)
     (hGf : G.toSheafOfModules.IsFiniteType) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ K : F.Submodule, (IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧ G ≤ etaleSubmoduleRestrict B S hS g hg K := by
   classical
-  have : F.IsQuasicoherentOnSite := hF
+  have : (IsQuasicoherentOnSite F) := hF
   have hesW : EssentiallySmall.{u} (smallEtaleRingedSite B S hS W.obj W.property).C := by
     change EssentiallySmall.{u} (SmallEtale B S hS W.obj)
     infer_instance
@@ -106,7 +108,7 @@ theorem exists_le_etaleSubmoduleRestrict_of_isAffineSpace (W : AlgebraicSpaces B
     (isColimitOfPreserves (etaleModulePullback.{u, u} B S hS g hg) hc'col) hLDmono G.ι hGf
   have hm : Mono (c'.ι.app k) := hιmono k
   let K := ImageSubsheaf.monoRangeSubmodule (c'.ι.app k)
-  have hKq : (D'.obj k).IsQuasicoherentOnSite := (eqv.functor.obj k).property.1
+  have hKq : (IsQuasicoherentOnSite (D'.obj k)) := (eqv.functor.obj k).property.1
   have hKf : (D'.obj k).IsFiniteType := (eqv.functor.obj k).property.2
   obtain ⟨hKq', hKf'⟩ :=
     isQuasicoherentOnSite_isFiniteType_monoRangeSubmodule_of_mono B S hS (c'.ι.app k) hKq hKf
@@ -117,3 +119,4 @@ theorem exists_le_etaleSubmoduleRestrict_of_isAffineSpace (W : AlgebraicSpaces B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

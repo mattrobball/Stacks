@@ -30,7 +30,9 @@ transitions).
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Pretriangulated.HomotopyColimitHomStable
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 /-! ### Inverse sequences of abelian groups -/
 
@@ -100,58 +102,59 @@ theorem exists_sub_shift_eq_of_surjective (N : ℕ) (t : ∀ n, A (n + 1) →+ A
     | succ m => exact hw' m
 
 end HomotopyColimitHomStable
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated
 
 /-! ### Morphisms out of a derived colimit -/
 
-open Limits HomotopyColimitHomStable
+open _root_.CategoryTheory.Limits HomotopyColimitHomStable
 
 /-- The map `id - shift` on `⊕ Kₙ`. -/
-private noncomputable abbrev idSubShift {C : Type*} [Category C] [Preadditive C] (F : ℕ ⥤ C)
+private noncomputable abbrev idSubShift {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C] (F : ℕ ⥤ C)
     [HasCoproduct F.obj] : ∐ F.obj ⟶ ∐ F.obj :=
-  Sigma.desc fun n ↦ Sigma.ι F.obj n - F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
+  Sigma.desc fun n ↦ Sigma.ι F.obj n - F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1)
 
-private theorem ι_comp_idSubShift {C : Type*} [Category C] [Preadditive C] (F : ℕ ⥤ C)
+private theorem ι_comp_idSubShift {C : Type*} [CategoryTheory.Category C] [CategoryTheory.Preadditive C] (F : ℕ ⥤ C)
     [HasCoproduct F.obj] (n : ℕ) : Sigma.ι F.obj n ≫ idSubShift F =
-      Sigma.ι F.obj n - F.map (homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) :=
+      Sigma.ι F.obj n - F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ Sigma.ι F.obj (n + 1) :=
   Sigma.ι_comp_desc _ _
 
-variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type*} [CategoryTheory.Category D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
 
 /-- The coprojections of a derived colimit are compatible with the transition maps. -/
 theorem IsHomotopyColimitWith.coprojection_eq {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (n : ℕ) :
-    c n = F.map (homOfLE (Nat.le_succ n)) ≫ c (n + 1) := by
+    c n = F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ c (n + 1) := by
   obtain ⟨p, q, hT, hc⟩ := h
-  have h0 := Sigma.ι F.obj n ≫= comp_distTriang_mor_zero₁₂ _ hT
-  simp only [Triangle.mk_mor₁, Triangle.mk_mor₂, comp_zero, Sigma.ι_comp_desc_assoc,
-    Preadditive.sub_comp, Category.assoc, hc] at h0
+  have h0 := Sigma.ι F.obj n ≫= CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₁₂ _ hT
+  simp only [CategoryTheory.Pretriangulated.Triangle.mk_mor₁, CategoryTheory.Pretriangulated.Triangle.mk_mor₂, comp_zero, Sigma.ι_comp_desc_assoc,
+    CategoryTheory.Preadditive.sub_comp, CategoryTheory.Category.assoc, hc] at h0
   exact sub_eq_zero.1 h0
 
-omit [HasZeroObject D] [Pretriangulated D] in
+omit [HasZeroObject D] [CategoryTheory.Pretriangulated D] in
 /-- **`lim¹ Hom(Kₙ[1], B)` vanishes for an eventually stable system.**  If, from the index `N` on,
 composing with `fₙ[1]` is surjective from `Hom(Kₙ₊₁[1], B)` to `Hom(Kₙ[1], B)`, then every
 morphism `(⊕ Kₙ)[1] ⟶ B` factors through `d[1]`, where `d = id - shift` on `⊕ Kₙ`. -/
 private theorem exists_eq_shift_map_comp_of_surjective {F : ℕ ⥤ D} [HasCoproduct F.obj]
     (B : D) (N : ℕ)
     (h₁ : ∀ n, N ≤ n → Function.Surjective (fun x : (F.obj (n + 1))⟦(1 : ℤ)⟧ ⟶ B =>
-      (F.map (homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧' ≫ x))
+      (F.map (CategoryTheory.homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧' ≫ x))
     (z : (∐ F.obj)⟦(1 : ℤ)⟧ ⟶ B) :
     ∃ w, z = (idSubShift F)⟦(1 : ℤ)⟧' ≫ w := by
-  let hs := isColimitOfPreserves (shiftFunctor D (1 : ℤ)) (colimit.isColimit
-    (Discrete.functor F.obj))
+  let hs := isColimitOfPreserves (CategoryTheory.shiftFunctor D (1 : ℤ)) (colimit.isColimit
+    (CategoryTheory.Discrete.functor F.obj))
   obtain ⟨w, hw⟩ := exists_sub_shift_eq_of_surjective (A := fun n => (F.obj n)⟦(1 : ℤ)⟧ ⟶ B) N
-    (fun n => Preadditive.leftComp B ((F.map (homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧'))
+    (fun n => CategoryTheory.Preadditive.leftComp B ((F.map (CategoryTheory.homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧'))
     h₁ (fun n => (Sigma.ι F.obj n)⟦(1 : ℤ)⟧' ≫ z)
-  let s : Cocone (Discrete.functor F.obj ⋙ shiftFunctor D (1 : ℤ)) :=
+  let s : Cocone (CategoryTheory.Discrete.functor F.obj ⋙ CategoryTheory.shiftFunctor D (1 : ℤ)) :=
     { pt := B
-      ι := Discrete.natTrans fun j => w j.as }
+      ι := CategoryTheory.Discrete.natTrans fun j => w j.as }
   refine ⟨hs.desc s, hs.hom_ext fun ⟨n⟩ => ?_⟩
   have f1 : ∀ m, (Sigma.ι F.obj m)⟦(1 : ℤ)⟧' ≫ hs.desc s = w m := fun m => hs.fac s ⟨m⟩
   change (Sigma.ι F.obj n)⟦(1 : ℤ)⟧' ≫ z =
     (Sigma.ι F.obj n)⟦(1 : ℤ)⟧' ≫ (idSubShift F)⟦(1 : ℤ)⟧' ≫ hs.desc s
-  rw [← Functor.map_comp_assoc, ι_comp_idSubShift, Functor.map_sub, Preadditive.sub_comp,
-    Functor.map_comp, Category.assoc, f1, f1]
+  rw [← CategoryTheory.Functor.map_comp_assoc, ι_comp_idSubShift, CategoryTheory.Functor.map_sub, CategoryTheory.Preadditive.sub_comp,
+    CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc, f1, f1]
   exact (hw n).symm
 
 /-- If, from the index `N` on, composing with `fₙ` is injective from `Hom(Kₙ₊₁, B)` to
@@ -161,32 +164,32 @@ private theorem IsHomotopyColimitWith.injective_comp_of_stable {F : ℕ ⥤ D}
     [HasCoproduct F.obj] {K : D}
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (B : D) (N : ℕ)
     (h₀ : ∀ n, N ≤ n →
-      Function.Injective (fun x : F.obj (n + 1) ⟶ B => F.map (homOfLE (Nat.le_succ n)) ≫ x))
+      Function.Injective (fun x : F.obj (n + 1) ⟶ B => F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ x))
     (h₁ : ∀ n, N ≤ n → Function.Surjective (fun x : (F.obj (n + 1))⟦(1 : ℤ)⟧ ⟶ B =>
-      (F.map (homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧' ≫ x)) :
+      (F.map (CategoryTheory.homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧' ≫ x)) :
     Function.Injective (fun x : K ⟶ B => c N ≫ x) := by
   have hcomp := h.coprojection_eq
   obtain ⟨p, q, hT, hc⟩ := h
   intro x x' hxx
   rw [← sub_eq_zero]
   have hN : c N ≫ (x - x') = 0 := by
-    simpa only [Preadditive.comp_sub] using sub_eq_zero.2 hxx
+    simpa only [CategoryTheory.Preadditive.comp_sub] using sub_eq_zero.2 hxx
   have hall := eq_zero_of_compatible (A := fun n => F.obj n ⟶ B) N
-    (fun n => Preadditive.leftComp B (F.map (homOfLE (Nat.le_succ n))))
+    (fun n => CategoryTheory.Preadditive.leftComp B (F.map (CategoryTheory.homOfLE (Nat.le_succ n))))
     (fun n hn => h₀ n hn) (fun n => c n ≫ (x - x'))
     (fun n => by
-      change c n ≫ (x - x') = F.map (homOfLE (Nat.le_succ n)) ≫ c (n + 1) ≫ (x - x')
-      rw [hcomp n, Category.assoc]) hN
+      change c n ≫ (x - x') = F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ c (n + 1) ≫ (x - x')
+      rw [hcomp n, CategoryTheory.Category.assoc]) hN
   have hp : p ≫ (x - x') = 0 :=
     Sigma.hom_ext _ _ fun n => by
-      rw [← Category.assoc, hc, comp_zero]
+      rw [← CategoryTheory.Category.assoc, hc, comp_zero]
       exact hall n
-  obtain ⟨g, hg⟩ := Triangle.yoneda_exact₃ _ hT (x - x') hp
+  obtain ⟨g, hg⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₃ _ hT (x - x') hp
   obtain ⟨w, hw⟩ := exists_eq_shift_map_comp_of_surjective B N h₁ g
   rw [hg, hw]
   change q ≫ (idSubShift F)⟦(1 : ℤ)⟧' ≫ w = 0
-  rw [← Category.assoc, show q ≫ (idSubShift F)⟦(1 : ℤ)⟧' = 0 from
-    comp_distTriang_mor_zero₃₁ _ hT, zero_comp]
+  rw [← CategoryTheory.Category.assoc, show q ≫ (idSubShift F)⟦(1 : ℤ)⟧' = 0 from
+    CategoryTheory.Pretriangulated.comp_distTriang_mor_zero₃₁ _ hT, zero_comp]
 
 /-- If, from the index `N` on, composing with `fₙ` is surjective from `Hom(Kₙ₊₁, B)` to
 `Hom(Kₙ, B)`, then composing with `c_N` is surjective from `Hom(K, B)` to `Hom(K_N, B)`. -/
@@ -194,22 +197,22 @@ private theorem IsHomotopyColimitWith.surjective_comp_of_stable {F : ℕ ⥤ D}
     [HasCoproduct F.obj] {K : D}
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (B : D) (N : ℕ)
     (h₀ : ∀ n, N ≤ n →
-      Function.Surjective (fun x : F.obj (n + 1) ⟶ B => F.map (homOfLE (Nat.le_succ n)) ≫ x)) :
+      Function.Surjective (fun x : F.obj (n + 1) ⟶ B => F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ x)) :
     Function.Surjective (fun x : K ⟶ B => c N ≫ x) := by
   obtain ⟨p, q, hT, hc⟩ := h
   intro β
   obtain ⟨b, hb, hbN⟩ := exists_compatible_of_surjective (A := fun n => F.obj n ⟶ B) N
-    (fun n => Preadditive.leftComp B (F.map (homOfLE (Nat.le_succ n)))) (fun n hn => h₀ n hn) β
+    (fun n => CategoryTheory.Preadditive.leftComp B (F.map (CategoryTheory.homOfLE (Nat.le_succ n)))) (fun n hn => h₀ n hn) β
   have hdb : idSubShift F ≫ Sigma.desc b = 0 :=
     Sigma.hom_ext _ _ fun n => by
-      rw [← Category.assoc, ι_comp_idSubShift, Preadditive.sub_comp, Category.assoc,
+      rw [← CategoryTheory.Category.assoc, ι_comp_idSubShift, CategoryTheory.Preadditive.sub_comp, CategoryTheory.Category.assoc,
         Sigma.ι_comp_desc, Sigma.ι_comp_desc, comp_zero, sub_eq_zero]
       exact hb n
-  obtain ⟨x, hx⟩ := Triangle.yoneda_exact₂ _ hT (Sigma.desc b) hdb
+  obtain ⟨x, hx⟩ := CategoryTheory.Pretriangulated.Triangle.yoneda_exact₂ _ hT (Sigma.desc b) hdb
   refine ⟨x, ?_⟩
   change c N ≫ x = β
-  rw [← hc, Category.assoc]
-  change Sigma.ι F.obj N ≫ (Triangle.mk (idSubShift F) p q).mor₂ ≫ x = β
+  rw [← hc, CategoryTheory.Category.assoc]
+  change Sigma.ι F.obj N ≫ (CategoryTheory.Pretriangulated.Triangle.mk (idSubShift F) p q).mor₂ ≫ x = β
   rw [← hx, Sigma.ι_comp_desc, hbN]
 
 /-- **Morphisms out of a derived colimit of an eventually stable system.**  Let
@@ -220,11 +223,12 @@ is a bijection `Hom(K, B) ⟶ Hom(K_N, B)`. -/
 theorem IsHomotopyColimitWith.bijective_comp_of_stable {F : ℕ ⥤ D} [HasCoproduct F.obj] {K : D}
     {c : ∀ n, F.obj n ⟶ K} (h : IsHomotopyColimitWith F K c) (B : D) (N : ℕ)
     (h₀ : ∀ n, N ≤ n →
-      Function.Bijective (fun x : F.obj (n + 1) ⟶ B => F.map (homOfLE (Nat.le_succ n)) ≫ x))
+      Function.Bijective (fun x : F.obj (n + 1) ⟶ B => F.map (CategoryTheory.homOfLE (Nat.le_succ n)) ≫ x))
     (h₁ : ∀ n, N ≤ n → Function.Surjective (fun x : (F.obj (n + 1))⟦(1 : ℤ)⟧ ⟶ B =>
-      (F.map (homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧' ≫ x)) :
+      (F.map (CategoryTheory.homOfLE (Nat.le_succ n)))⟦(1 : ℤ)⟧' ≫ x)) :
     Function.Bijective (fun x : K ⟶ B => c N ≫ x) :=
   ⟨IsHomotopyColimitWith.injective_comp_of_stable h B N (fun n hn => (h₀ n hn).1) h₁,
     IsHomotopyColimitWith.surjective_comp_of_stable h B N fun n hn => (h₀ n hn).2⟩
 
 end CategoryTheory.Pretriangulated
+end Stacks

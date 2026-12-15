@@ -150,7 +150,7 @@ transport to the base consumes, so the statement is taken in this form. -/
   ega "III 4.1.7.12" "more general",
   ega "III 4.1.7.7" "more general", sga "2 XII 5.8" "(ii), special case"]
 public theorem isCohomologyReesFiniteOfGradedModule_affineBaseChart [IsLocallyNoetherian Y]
-    [IsProper f] [F.IsCoherent] (V : Y.affineOpens) (p : ℕ) :
+    [IsProper f] [(Root.SheafOfModules.IsCoherent F)] (V : Y.affineOpens) (p : ℕ) :
     IsCohomologyReesFiniteOfGradedModule (I.ideal V) (affineBaseChart f V)
       (reesFiltrationModule (I.ideal V) (affineBaseChart f V)
         (affineBaseChartModule f F V)) p :=

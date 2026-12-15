@@ -75,11 +75,11 @@ variable (φ : 𝒜 →+*ᵍ ℬ) (hφ : ℬ₊ ≤ 𝒜₊.map φ)
   (fχ : M →ₛₗ[χ.toRingHom] P) (hfχ : ∀ (i : ℤ) {m : M}, m ∈ 𝒨 i → fχ m ∈ 𝒬 i)
 
 variable {X : Scheme.{u}} (f₂ : AlgebraicGeometry.Proj 𝒜 ⟶ X) [IsOpenImmersion f₂]
-  {N₀ : X.Modules} (e₂ : N₀.restrict f₂ ≅ associatedModuleSheaf 𝒜 𝒨)
+  {N₀ : X.Modules} (e₂ : N₀.restrict f₂ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)
   {f₁ : AlgebraicGeometry.Proj ℬ ⟶ X} [IsOpenImmersion f₁]
   (hl : f₁ = AlgebraicGeometry.Proj.map φ hφ ≫ f₂)
-  (e₁ : N₀.restrict f₁ ≅ associatedModuleSheaf ℬ 𝒩)
-  (hν : (Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
+  (e₁ : N₀.restrict f₁ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf ℬ 𝒩)
+  (hν : (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
           (AlgebraicGeometry.Proj.map φ hφ) hl).hom ≫ moduleMap φ hφ f hf
       = (((Scheme.Modules.restrictFunctorIsoPullback f₁).app N₀).symm ≪≫ e₁).hom)
   {hm : AlgebraicGeometry.Proj 𝒞 ⟶ X}
@@ -100,12 +100,12 @@ the two chart descriptions pulled back along `hm`, and in
 two relations are inverse to each other on it, so composing them gives the identity. -/
 public theorem moduleMap_comp_pullbackChartDesc (hc : χ = ψ.comp φ)
     (hfc : ∀ m : M, fχ m = f' (f m)) :
-    (Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
+    (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f₂ e₂
           (AlgebraicGeometry.Proj.map χ hχ) hfac₂).hom ≫ moduleMap χ hχ fχ hfχ
-      = (Scheme.Modules.pullbackIsoOfRestrictIso f₁ e₁
+      = (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso f₁ e₁
           (AlgebraicGeometry.Proj.map ψ hψ) hfac₁).hom ≫ moduleMap ψ hψ f' hf' := by
   have hmap := moduleMap_comp_of_eq φ hφ f hf ψ hψ f' hf' χ hχ fχ hfχ hc hfc
-  have hiso := Scheme.Modules.pullbackIsoOfRestrictIso_refine f₂ e₂
+  have hiso := AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso_refine f₂ e₂
     (AlgebraicGeometry.Proj.map φ hφ) hl e₁ (moduleMap φ hφ f hf) hν
     (AlgebraicGeometry.Proj.map ψ hψ) (projMapComp φ hφ ψ hψ χ hχ hc) hfac₂ hfac₁
   exact (whisker_eq _ hmap.symm).trans
@@ -125,9 +125,9 @@ public theorem map_moduleMap_comp_eq (hc : χ = ψ.comp φ) (hfc : ∀ m : M, f�
     (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map (moduleMap φ hφ f hf)
         ≫ moduleMap ψ hψ f' hf'
       = (Scheme.Modules.pullbackComp (AlgebraicGeometry.Proj.map ψ hψ)
-            (AlgebraicGeometry.Proj.map φ hφ)).hom.app (associatedModuleSheaf 𝒜 𝒨)
+            (AlgebraicGeometry.Proj.map φ hφ)).hom.app (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)
         ≫ (Scheme.Modules.pullbackCongr (projMapComp φ hφ ψ hψ χ hχ hc)).hom.app
-            (associatedModuleSheaf 𝒜 𝒨)
+            (AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)
         ≫ moduleMap χ hχ fχ hfχ :=
   (((whisker_eq _ (whisker_eq _
       (moduleMap_comp_of_eq φ hφ f hf ψ hψ f' hf' χ hχ fχ hfχ hc hfc).symm)).trans
@@ -140,13 +140,13 @@ section MemberNested
 
 variable {X' Y : Scheme.{u}} {M₀ : Y.Modules} (r : X' ⟶ Y)
   (d : AlgebraicGeometry.Proj 𝒜 ⟶ Y) [IsOpenImmersion d]
-  (eB : M₀.restrict d ≅ associatedModuleSheaf 𝒜 𝒨)
+  (eB : M₀.restrict d ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒜 𝒨)
   {N' : X'.Modules}
   (c₂ : AlgebraicGeometry.Proj ℬ ⟶ X') [IsOpenImmersion c₂]
-  (e'₂ : N'.restrict c₂ ≅ associatedModuleSheaf ℬ 𝒩)
+  (e'₂ : N'.restrict c₂ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf ℬ 𝒩)
   {c₁ : AlgebraicGeometry.Proj 𝒞 ⟶ X'} [IsOpenImmersion c₁]
   (hkc : AlgebraicGeometry.Proj.map ψ hψ ≫ c₂ = c₁)
-  (e'₁ : N'.restrict c₁ ≅ associatedModuleSheaf 𝒞 𝒬)
+  (e'₁ : N'.restrict c₁ ≅ AlgebraicGeometry.ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒞 𝒬)
   (hfac₂ : c₂ ≫ r = AlgebraicGeometry.Proj.map φ hφ ≫ d)
   (hfac₁ : c₁ ≫ r = AlgebraicGeometry.Proj.map χ hχ ≫ d)
 
@@ -161,7 +161,7 @@ bare graded data, is what keeps it checkable: the hypothesis `hmm` carries three
 cannot be stated at the graded section rings of a relative projective spectrum, while this
 conclusion carries two. -/
 public theorem moduleMap_chartMember_pullback_eq
-    (hν : (Scheme.Modules.pullbackIsoOfRestrictIso c₂ e'₂
+    (hν : (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso c₂ e'₂
           (AlgebraicGeometry.Proj.map ψ hψ) hkc.symm).hom ≫ moduleMap ψ hψ f' hf'
       = (((Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).hom)
     (hc : χ = ψ.comp φ) (hfc : ∀ m : M, fχ m = f' (f m)) :
@@ -170,18 +170,18 @@ public theorem moduleMap_chartMember_pullback_eq
             ((Scheme.Modules.pullback r).obj M₀)
         ≫ (Scheme.Modules.pullback (AlgebraicGeometry.Proj.map ψ hψ)).map
             ((Scheme.Modules.pullbackComp c₂ r).hom.app M₀
-              ≫ (Scheme.Modules.pullbackIsoOfRestrictIso d eB
+              ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso d eB
                   (AlgebraicGeometry.Proj.map φ hφ) hfac₂).hom
               ≫ moduleMap φ hφ f hf
               ≫ (((Scheme.Modules.restrictFunctorIsoPullback c₂).app N').symm ≪≫ e'₂).inv)
         ≫ (Scheme.Modules.pullbackComp (AlgebraicGeometry.Proj.map ψ hψ) c₂).hom.app N'
         ≫ (Scheme.Modules.pullbackCongr hkc).hom.app N'
       = (Scheme.Modules.pullbackComp c₁ r).hom.app M₀
-        ≫ (Scheme.Modules.pullbackIsoOfRestrictIso d eB
+        ≫ (AlgebraicGeometry.Scheme.Modules.pullbackIsoOfRestrictIso d eB
             (AlgebraicGeometry.Proj.map χ hχ) hfac₁).hom
         ≫ moduleMap χ hχ fχ hfχ
         ≫ (((Scheme.Modules.restrictFunctorIsoPullback c₁).app N').symm ≪≫ e'₁).inv :=
-  Scheme.Modules.chartMember_pullback_eq r d eB c₂ e'₂
+  AlgebraicGeometry.Scheme.Modules.chartMember_pullback_eq r d eB c₂ e'₂
     (AlgebraicGeometry.Proj.map ψ hψ) hkc e'₁
     (AlgebraicGeometry.Proj.map φ hφ) hfac₂ (projMapComp φ hφ ψ hψ χ hχ hc) hfac₁
     (moduleMap φ hφ f hf) (moduleMap χ hχ fχ hfχ) (moduleMap ψ hψ f' hf')

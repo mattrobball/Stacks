@@ -39,13 +39,15 @@ stalk map, and separability is converted to formal smoothness of that map.
 * [Stacks Project, Tag 09IL](https://stacks.math.columbia.edu/tag/09IL)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A flat morphism locally of finite presentation is smooth at a point where the stalk map is
 an adically formally smooth extension of discrete valuation rings.** If `𝒪_{S, f x}` and
@@ -55,8 +57,8 @@ the topology of the maximal ideal of `𝒪_{X, x}`, then `f` is smooth at `x`.
 By Tag 09E7 the hypothesis says that the extension is weakly unramified with separable
 residue-field extension, which are the two conditions of Tag 01V9 read on the stalk map. -/
 @[ega "IV 17.5.1" "c)⇒a)"]
-theorem smoothAt_of_formallySmoothNAdic_stalkMap {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [Flat f] (x : X)
+theorem smoothAt_of_formallySmoothNAdic_stalkMap {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f] (x : X)
     [IsDomain (S.presheaf.stalk (f x))] [IsDiscreteValuationRing (S.presheaf.stalk (f x))]
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)]
     (h : RingHom.FormallySmoothNAdic.{u} (f.stalkMap x).hom
@@ -65,7 +67,7 @@ theorem smoothAt_of_formallySmoothNAdic_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
   let : Algebra (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := (f.stalkMap x).hom.toAlgebra
   have hlh : IsLocalHom (algebraMap (S.presheaf.stalk (f x)) (X.presheaf.stalk x)) :=
     f.toLRSHom.prop x
-  have hflat : Module.Flat (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := Flat.stalkMap f x
+  have hflat : Module.Flat (S.presheaf.stalk (f x)) (X.presheaf.stalk x) := AlgebraicGeometry.Flat.stalkMap f x
   have hff : Module.FaithfullyFlat (S.presheaf.stalk (f x)) (X.presheaf.stalk x) :=
     Module.FaithfullyFlat.of_flat_of_isLocalHom
   have hext : IsDiscreteValuationRing.IsExtension
@@ -74,7 +76,7 @@ theorem smoothAt_of_formallySmoothNAdic_stalkMap {X S : Scheme.{u}} (f : X ⟶ S
     (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
       (S.presheaf.stalk (f x)) (X.presheaf.stalk x)).mp h
   refine Stacks.SmoothAtClosedFibre.smoothAt_of_flat_of_formallySmooth_residueFieldMap f x
-    (Flat.stalkMap f x)
+    (AlgebraicGeometry.Flat.stalkMap f x)
     ((IsDiscreteValuationRing.map_maximalIdeal_eq_iff_isWeaklyUnramified _ _).mpr hweak) ?_
   have hmap : algebraMap (IsLocalRing.ResidueField (S.presheaf.stalk (f x)))
       (IsLocalRing.ResidueField (X.presheaf.stalk x)) = (f.residueFieldMap x).hom := by
@@ -95,8 +97,8 @@ This is the form in which the local criterion is applied: the local rings `A` an
 localizations of rings of which the two stalks are only abstractly known to be localizations, so
 the two vertical maps are isomorphisms of rings and not algebra maps over a common base. -/
 @[ega "IV 17.5.1" "c)⇒a)"]
-theorem smoothAt_of_formallySmoothNAdic_of_arrowEquiv {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [Flat f] (x : X)
+theorem smoothAt_of_formallySmoothNAdic_of_arrowEquiv {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f] (x : X)
     [IsDomain (S.presheaf.stalk (f x))] [IsDiscreteValuationRing (S.presheaf.stalk (f x))]
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)]
     {A : Type v} {B : Type w} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
@@ -126,8 +128,8 @@ This is the smoothness step of the proof of Tag 09IL, the last paragraph, for a 
 already available; the existence of the finite extension and the identification supplying `eA`,
 `eB` and `hbase` are inputs. The full statement of that tag is
 `AlgebraicGeometry.exists_finiteExtension_smoothAt_genericPoints_fiber_normalization_pullback`. -/
-theorem smoothAt_of_formallySmoothNAdic_localRingHom {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFinitePresentation f] [Flat f] (x : X)
+theorem smoothAt_of_formallySmoothNAdic_localRingHom {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.Flat f] (x : X)
     [IsDomain (S.presheaf.stalk (f x))] [IsDiscreteValuationRing (S.presheaf.stalk (f x))]
     [IsDomain (X.presheaf.stalk x)] [IsDiscreteValuationRing (X.presheaf.stalk x)]
     {A : Type v} {B : Type w} [CommRing A] [CommRing B] [Algebra A B]
@@ -148,3 +150,4 @@ theorem smoothAt_of_formallySmoothNAdic_localRingHom {X S : Scheme.{u}} (f : X �
 end AlgebraicGeometry
 
 end
+end Stacks

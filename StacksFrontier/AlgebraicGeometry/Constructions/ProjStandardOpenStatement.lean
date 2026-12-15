@@ -67,7 +67,7 @@ the root namespace receive the same generated name and cannot both be imported.
 open Stacks.ProjStandardOpenBaseChange HomogeneousLocalization
 
 /-- The grading action used for a naturally graded ring acting on an integer-graded module. -/
-local instance instVAddNatIntProjStandardOpenStatement : VAdd ℕ ℤ where
+local instance _root_.Stacks.instVAddNatIntProjStandardOpenStatement : VAdd ℕ ℤ where
   vadd n z := (n : ℤ) + z
 
 namespace Stacks.ProjStandardOpenStatement

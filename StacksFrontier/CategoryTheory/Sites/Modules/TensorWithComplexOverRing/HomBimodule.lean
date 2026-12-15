@@ -33,9 +33,10 @@ postcomposition; the two actions commute, so `Hom(L, K)` is a differential grade
 * [Stacks Project, Tag 09SU](https://stacks.math.columbia.edu/tag/09SU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
+open _root_.CategoryTheory DifferentialGradedModule CochainComplex.HomComplex
 
 namespace AlgebraicGeometry.RingedSite
 
@@ -111,3 +112,4 @@ abbrev homBimodule : DifferentialGraded.Bimodule (Rep.{u, u, u, u, u, u} X R K).
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

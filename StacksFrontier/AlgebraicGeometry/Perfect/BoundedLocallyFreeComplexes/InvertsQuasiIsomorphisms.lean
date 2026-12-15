@@ -53,7 +53,7 @@ see through, while `exact` checks the definitional equality at default transpare
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory TopologicalSpace _root_.Stacks.StrictlyPerfect
   Stacks.Cohomology.PerfectComplexes
 
 universe u

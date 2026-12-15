@@ -43,9 +43,11 @@ structure.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace Module
+open scoped _root_.Module
 
 /-- Scalar multiplication by an element of the base ring is multiplication by its image. -/
 private theorem smul_eq_algebraMap
@@ -392,3 +394,4 @@ theorem depth_le_depth_at_prime_over
       exact depth_localized_maximal_eq (A := A) (B := B) (M := M) p Pm
 
 end Module
+end Stacks

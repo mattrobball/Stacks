@@ -48,6 +48,7 @@ isomorphism `f^*(ℱ, β) ≅ (t^*ℱ, can)` given by `β⁻¹` and through the 
 * [Stacks Project, Tag 077W](https://stacks.math.columbia.edu/tag/077W)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isIso_targetPairsAlpha
 
 
@@ -56,15 +57,16 @@ attribute [local instance] AlgebraicGeometry.Space.isIso_targetPairsAlpha
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism which agrees with another after conjugation by two isomorphisms is equal to it. -/
 theorem eq_of_comp_isIso_eq {C : Type*} [Category C] {W X Y Z : C} (a : W ⟶ X) (d : Y ⟶ Z)
@@ -571,3 +573,4 @@ end QuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,9 +70,10 @@ away from the chosen set.
 * [Stacks Project, Tag 0DX3](https://stacks.math.columbia.edu/tag/0DX3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -105,7 +106,7 @@ private noncomputable def supportedSectionsObject {X : Scheme.{u}} (T : Set X)
     (mono_supportedSectionsSubmodule_ι T F)
 
 private noncomputable def maximalQCSupportedSubobject {X : Scheme.{u}}
-    [IsNoetherian X] (T : Set X) (F : X.Modules) [F.IsCoherent] :
+    [AlgebraicGeometry.IsNoetherian X] (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     {W : Subobject ((supportedSectionsObject T F : Subobject F) : X.Modules) //
       (W : X.Modules).IsQuasicoherent} :=
   let S := supportedSectionsObject T F
@@ -113,42 +114,42 @@ private noncomputable def maximalQCSupportedSubobject {X : Scheme.{u}}
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
   Classical.choose (existsUnique_quasicoherentSubobject X F S)
 
-private noncomputable abbrev torsionModule {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] : X.Modules :=
+private noncomputable abbrev torsionModule {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : X.Modules :=
   (maximalQCSupportedSubobject T F).val
 
-private noncomputable def torsionModuleι {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] : torsionModule T F ⟶ F :=
+private noncomputable def torsionModuleι {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : torsionModule T F ⟶ F :=
   (maximalQCSupportedSubobject T F).val.arrow ≫ (supportedSectionsObject T F).arrow
 
-private instance torsionModuleι_mono {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] : Mono (torsionModuleι T F) := by
+private instance torsionModuleι_mono {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : Mono (torsionModuleι T F) := by
   dsimp [torsionModuleι]
   infer_instance
 
-private instance torsionModule_isCoherent {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] : (torsionModule T F).IsCoherent := by
+private instance torsionModule_isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : (Root.SheafOfModules.IsCoherent (torsionModule T F)) := by
   let : (torsionModule T F).IsQuasicoherent := (maximalQCSupportedSubobject T F).property
   exact isCoherent_of_mono
     (X := X) (F := F) (G := torsionModule T F) (torsionModuleι T F)
 
-private noncomputable def depthOneQuotientCandidate {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] : X.Modules :=
+private noncomputable def depthOneQuotientCandidate {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : X.Modules :=
   cokernel (torsionModuleι T F)
 
 private noncomputable def depthOneQuotientCandidateMap {X : Scheme.{u}}
-    [IsNoetherian X] (T : Set X) (F : X.Modules) [F.IsCoherent] :
+    [AlgebraicGeometry.IsNoetherian X] (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     F ⟶ depthOneQuotientCandidate T F :=
   cokernel.π (torsionModuleι T F)
 
 private instance depthOneQuotientCandidate_isCoherent {X : Scheme.{u}}
-    [IsNoetherian X] (T : Set X) (F : X.Modules) [F.IsCoherent] :
-    (depthOneQuotientCandidate T F).IsCoherent := by
+    [AlgebraicGeometry.IsNoetherian X] (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (depthOneQuotientCandidate T F)) := by
   exact SheafOfModules.cokernel_isCoherent (torsionModuleι T F)
 
-private lemma coimage_isCoherent {X : Scheme.{u}} [IsNoetherian X]
-    {F H : X.Modules} [F.IsCoherent] [H.IsCoherent] (f : F ⟶ H) :
-    (Abelian.coimage f).IsCoherent := by
+private lemma coimage_isCoherent {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {F H : X.Modules} [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent H)] (f : F ⟶ H) :
+    (Root.SheafOfModules.IsCoherent (Abelian.coimage f)) := by
   let : F.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent F).1
   let : F.IsFiniteType :=
@@ -157,13 +158,12 @@ private lemma coimage_isCoherent {X : Scheme.{u}} [IsNoetherian X]
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent H).1
   let : H.IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent H).2
-  let : (kernel f).IsCoherent := SheafOfModules.kernel_isCoherent f
-  have hcok : (cokernel (kernel.ι f)).IsCoherent :=
-    SheafOfModules.cokernel_isCoherent (kernel.ι f)
-  exact hcok
+  have hK : Root.SheafOfModules.IsCoherent (kernel f : X.Modules) :=
+    SheafOfModules.kernel_isCoherent f
+  exact @SheafOfModules.cokernel_isCoherent _ _ _ _ _ hK inferInstance (kernel.ι f)
 
-private lemma depthOneQuotientCandidateMap_epi {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] :
+private lemma depthOneQuotientCandidateMap_epi {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     Epi (depthOneQuotientCandidateMap T F) := by
   let f := torsionModuleι T F
   change Epi (cokernel.π f)
@@ -183,7 +183,7 @@ private lemma maximalIdeal_not_mem_associatedPrimes_of_one_le_depth
   simp at hbad
 
 private lemma exists_associatedPoint_of_nonempty_support
-    {X : Scheme.{u}} [IsNoetherian X] (H : X.Modules) [H.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (H : X.Modules) [(Root.SheafOfModules.IsCoherent H)]
     (hsupp : (SheafOfModules.supp H).Nonempty) :
     ∃ x : X, x ∈ SheafOfModules.supp H ∧ x ∈ Stacks.Divisors.associatedPoints H := by
   classical
@@ -395,15 +395,15 @@ private lemma support_subset_of_epi {X : Scheme.{u}} {F G : X.Modules}
   exact (nontrivial_iff_exists_ne (0 : _)).mpr ⟨a, ha0⟩
 
 private lemma supportedSectionsSubmodule_support_subset {X : Scheme.{u}}
-    [IsNoetherian X] (T : Set X) (F : X.Modules) [F.IsCoherent] :
+    [AlgebraicGeometry.IsNoetherian X] (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     SheafOfModules.supp ((Scheme.Modules.supportedSectionsSubmodule T F).toSheafOfModules) ⊆ T := by
   intro x hx
   by_contra hxT
   exact not_mem_supp_of_subsingleton_stalk _ x
     (AddCommGrpCat.isZero_iff_subsingleton.mp (supportedSections_stalk_isZero T F x hxT)) hx
 
-private lemma torsionModule_support_subset {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F : X.Modules) [F.IsCoherent] :
+private lemma torsionModule_support_subset {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     SheafOfModules.supp (torsionModule T F) ⊆ T := by
   let N := Scheme.Modules.supportedSectionsSubmodule T F
   have := mono_supportedSectionsSubmodule_ι T F
@@ -457,8 +457,8 @@ private lemma support_nonempty_of_not_isZero {X : Scheme.{u}}
   exact hsub.elim _ _
 
 private lemma isZero_of_mono_supported_and_no_associatedPoints
-    {X : Scheme.{u}} [IsNoetherian X] (T : Set X)
-    (K H : X.Modules) [K.IsCoherent] (f : K ⟶ H) [Mono f]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : Set X)
+    (K H : X.Modules) [(Root.SheafOfModules.IsCoherent K)] (f : K ⟶ H) [Mono f]
     (hKsupport : SheafOfModules.supp K ⊆ T)
     (hHass : ∀ x : X, x ∈ T → x ∉ Stacks.Divisors.associatedPoints H)
     (hKnonempty : (SheafOfModules.supp K).Nonempty) : IsZero K := by
@@ -477,7 +477,7 @@ private lemma finite_stalk_of_isFiniteType {X : Scheme.{u}}
   SheafOfModules.finite_stalk X.sheaf F x
 
 private lemma associatedPoints_disjoint_of_depth_one
-    {X : Scheme.{u}} [IsNoetherian X] (T : Set X) (H : X.Modules)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : Set X) (H : X.Modules)
     (hdepth : ∀ x : X, x ∈ T →
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf x) :=
@@ -505,12 +505,12 @@ private lemma associatedPoints_disjoint_of_depth_one
   exact maximalIdeal_not_isAssociatedPrimeStacks_of_one_le_depth (hdepth x hxT) hxass
 
 private lemma hom_eq_zero_of_supported_source_and_no_associatedPoints
-    {X : Scheme.{u}} [IsNoetherian X] (T : Set X)
-    (K H : X.Modules) [K.IsCoherent] [H.IsCoherent] (f : K ⟶ H)
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : Set X)
+    (K H : X.Modules) [(Root.SheafOfModules.IsCoherent K)] [(Root.SheafOfModules.IsCoherent H)] (f : K ⟶ H)
     (hKsupport : SheafOfModules.supp K ⊆ T)
     (hHass : ∀ x : X, x ∈ T → x ∉ Stacks.Divisors.associatedPoints H) : f = 0 := by
   let C := Abelian.coimage f
-  let : C.IsCoherent := coimage_isCoherent f
+  let : (Root.SheafOfModules.IsCoherent C) := coimage_isCoherent f
   have hCsupport : SheafOfModules.supp C ⊆ T :=
     (support_subset_of_epi (Abelian.coimage.π f)).trans hKsupport
   have : Mono (Abelian.factorThruCoimage f) := inferInstance
@@ -559,7 +559,7 @@ private lemma germ_smul_modules {X : Scheme.{u}} (F : X.Modules) (x : X) (U : X.
   F.val.germ_smul x U hx r s
 
 private lemma associatedPoint_mem_support_supportedClosure {X : Scheme.{u}}
-    [IsNoetherian X] (F : X.Modules) (x : X)
+    [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) (x : X)
     (hx : Stacks.Divisors.IsAssociatedPoint F x) :
     x ∈ SheafOfModules.supp
       (Scheme.Modules.supportedSectionsSubmodule (closure ({x} : Set X)) F).toSheafOfModules := by
@@ -670,7 +670,7 @@ private lemma isIso_map_cokernelπ_of_map_eq_zero {C D : Type*} [Category C] [Ca
   exact IsIso.of_isIso_comp_right _ (PreservesCokernel.iso G f).hom
 
 private lemma depthOneQuotientCandidateMap_stalk_isIso {X : Scheme.{u}}
-    [IsNoetherian X] (T : Set X) (F : X.Modules) [F.IsCoherent]
+    [AlgebraicGeometry.IsNoetherian X] (T : Set X) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (x : X) (hx : x ∉ T) :
     IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
       (depthOneQuotientCandidateMap T F).mapPresheaf) := by
@@ -698,19 +698,19 @@ private lemma depthOneQuotientCandidateMap_stalk_isIso {X : Scheme.{u}}
   exact key
 
 private lemma coherent_pullback {X : Scheme.{u}} {F G H : X.Modules}
-    [F.IsCoherent] [G.IsCoherent] [H.IsCoherent] (f : F ⟶ H) (g : G ⟶ H) :
-    (pullback f g).IsCoherent := by
-  let P : ObjectProperty X.Modules := fun M => M.IsCoherent
-  let : P.IsWeakSerreClass :=
-    SheafOfModules.coherentModules_isWeakSerreClass
-  have hp : P (F ⊞ G) := P.prop_biprod ‹F.IsCoherent› ‹G.IsCoherent›
+    [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent G)] [(Root.SheafOfModules.IsCoherent H)] (f : F ⟶ H) (g : G ⟶ H) :
+    (Root.SheafOfModules.IsCoherent (Limits.pullback f g)) := by
+  let P : ObjectProperty X.Modules := fun M => (Root.SheafOfModules.IsCoherent M)
+  let : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
+    Root.SheafOfModules.coherentModules_isWeakSerreClass
+  have hp : P (F ⊞ G) := P.prop_biprod ‹(Root.SheafOfModules.IsCoherent F)› ‹(Root.SheafOfModules.IsCoherent G)›
   exact P.prop_of_iso
     ((kernelIsKernel (biprod.desc f (-g))).conePointUniqueUpToIso
       (Abelian.PullbackToBiproductIsKernel.isLimitPullbackToBiproduct f g))
-    (P.prop_kernel (biprod.desc f (-g)) hp ‹H.IsCoherent›)
+    (P.prop_kernel (biprod.desc f (-g)) hp ‹(Root.SheafOfModules.IsCoherent H)›)
 
-private lemma factors_through_torsionModule {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F P : X.Modules) [F.IsCoherent] [P.IsQuasicoherent]
+private lemma factors_through_torsionModule {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F P : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [P.IsQuasicoherent]
     (f : P ⟶ F) (hP : SheafOfModules.supp P ⊆ T) :
     ∃ l : P ⟶ torsionModule T F, l ≫ torsionModuleι T F = f := by
   let N := Scheme.Modules.supportedSectionsSubmodule T F
@@ -754,13 +754,13 @@ private lemma factors_through_torsionModule {X : Scheme.{u}} [IsNoetherian X]
       ((congrArg (fun m => g ≫ m) (Subobject.underlyingIso_arrow N.ι)).trans hg)
   exact (Category.assoc _ _ _).symm.trans h3
 
-private lemma depthOneQuotientCandidate_not_associated {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [F.IsCoherent]
+private lemma depthOneQuotientCandidate_not_associated {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (hT : StableUnderSpecialization T) (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (x : X) (hxT : x ∈ T) :
     ¬ Stacks.Divisors.IsAssociatedPoint (depthOneQuotientCandidate T F) x := by
   intro hx
   let Q := depthOneQuotientCandidate T F
-  let : Q.IsCoherent := depthOneQuotientCandidate_isCoherent T F
+  let : (Root.SheafOfModules.IsCoherent Q) := depthOneQuotientCandidate_isCoherent T F
   let q := depthOneQuotientCandidateMap T F
   let : Epi q := depthOneQuotientCandidateMap_epi T F
   let : Q.IsQuasicoherent :=
@@ -774,10 +774,10 @@ private lemma depthOneQuotientCandidate_not_associated {X : Scheme.{u}} [IsNoeth
     supportedSectionsSubmodule_isQuasicoherent
       Z isClosed_closure (by intro U hU hc; exact TopologicalSpace.NoetherianSpace.isCompact _) Q
   have hmono : Mono (C := X.Modules) N.ι := mono_supportedSectionsSubmodule_ι Z Q
-  have : N.toSheafOfModules.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent N.toSheafOfModules) :=
     isCoherent_of_mono N.ι
-  let P := pullback q N.ι
-  have : P.IsCoherent := coherent_pullback q N.ι
+  let P := Limits.pullback q N.ι
+  have : (Root.SheafOfModules.IsCoherent P) := coherent_pullback q N.ι
   have : P.IsQuasicoherent :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent P).1
   let f : P ⟶ F := pullback.fst q N.ι
@@ -821,8 +821,8 @@ private lemma depthOneQuotientCandidate_not_associated {X : Scheme.{u}} [IsNoeth
   exact not_mem_supp_of_subsingleton_stalk _ x (AddCommGrpCat.isZero_iff_subsingleton.mp hn)
     (associatedPoint_mem_support_supportedClosure Q x hx)
 
-private lemma depthOneQuotientCandidate_lift {X : Scheme.{u}} [IsNoetherian X]
-    (T : Set X) (F H : X.Modules) [F.IsCoherent] [H.IsCoherent] (g : F ⟶ H)
+private lemma depthOneQuotientCandidate_lift {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    (T : Set X) (F H : X.Modules) [(Root.SheafOfModules.IsCoherent F)] [(Root.SheafOfModules.IsCoherent H)] (g : F ⟶ H)
     (hdepth : ∀ x : X, x ∈ T →
       letI : Module (X.presheaf.stalk x) (H.presheaf.stalk x) :=
         PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -851,7 +851,7 @@ the stalk map `F_x ⟶ G_x` is an isomorphism for `x ∉ T`, and
 `depth_{𝒪_{X,x}}(G_x) ≥ 1` (depth along the maximal ideal of the local ring) for `x ∈ T`. -/
 public def IsDepthOneQuotient {X : Scheme.{u}} (T : Set X)
     {F G : X.Modules} (f : F ⟶ G) : Prop :=
-  G.IsCoherent ∧ Epi f ∧
+  (Root.SheafOfModules.IsCoherent G) ∧ Epi f ∧
     (∀ x : X, x ∉ T → IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
       f.mapPresheaf)) ∧
     (∀ x : X, x ∈ T →
@@ -863,13 +863,13 @@ public def IsDepthOneQuotient {X : Scheme.{u}} (T : Set X)
         (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
         (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x))
 
-private lemma mono_of_depthOneQuotient_source {X : Scheme.{u}} [IsNoetherian X]
+private lemma mono_of_depthOneQuotient_source {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {T : Set X} {F Q G : X.Modules} (q : F ⟶ Q)
-    (hq : IsDepthOneQuotient T q) [G.IsCoherent] (l : Q ⟶ G)
+    (hq : IsDepthOneQuotient T q) [(Root.SheafOfModules.IsCoherent G)] (l : Q ⟶ G)
     (hl : ∀ x : X, x ∉ T →
       IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map l.mapPresheaf)) :
     Mono l := by
-  let : Q.IsCoherent := hq.1
+  let : (Root.SheafOfModules.IsCoherent Q) := hq.1
   let : Q.IsQuasicoherent :=
     (@Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent X Q hq.1).1
   let : Q.IsFiniteType :=
@@ -878,9 +878,11 @@ private lemma mono_of_depthOneQuotient_source {X : Scheme.{u}} [IsNoetherian X]
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G).1
   let : G.IsFiniteType :=
     (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent G).2
-  let : (kernel l).IsCoherent := SheafOfModules.kernel_isCoherent l
+  have hK : Root.SheafOfModules.IsCoherent (kernel l : X.Modules) :=
+    SheafOfModules.kernel_isCoherent l
   apply Abelian.mono_of_kernel_ι_eq_zero
-  apply hom_eq_zero_of_supported_source_and_no_associatedPoints T (kernel l) Q
+  refine @hom_eq_zero_of_supported_source_and_no_associatedPoints
+    X inferInstance T (kernel l) Q hK hq.1 (kernel.ι l) ?_ ?_
   · intro x hx
     by_contra hxT
     let S := Scheme.Modules.toPresheaf X ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} x
@@ -894,11 +896,11 @@ private lemma mono_of_depthOneQuotient_source {X : Scheme.{u}} [IsNoetherian X]
 
 /-- Existence of a depth-one quotient along a specialization-closed set, with
 the universal property of quotienting by sections supported on that set. -/
-public theorem exists_depthOneQuotient (X : Scheme.{u}) [IsNoetherian X]
+public theorem exists_depthOneQuotient (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (G : X.Modules) (f : F ⟶ G), IsDepthOneQuotient T f ∧
-      ∀ (H : X.Modules) (_ : H.IsCoherent) (g : F ⟶ H),
+      ∀ (H : X.Modules) (_ : (Root.SheafOfModules.IsCoherent H)) (g : F ⟶ H),
         (∀ x : X, x ∈ T →
           letI : Module (X.presheaf.stalk x)
               (TopCat.Presheaf.stalk (C := Ab.{u}) H.val.presheaf x) :=
@@ -913,7 +915,7 @@ public theorem exists_depthOneQuotient (X : Scheme.{u}) [IsNoetherian X]
       depthOneQuotientCandidateMap_stalk_isIso T F, ?_⟩, ?_⟩
   · intro x hx
     let Q := depthOneQuotientCandidate T F
-    let : Q.IsCoherent := depthOneQuotientCandidate_isCoherent T F
+    let : (Root.SheafOfModules.IsCoherent Q) := depthOneQuotientCandidate_isCoherent T F
     let : Q.IsFiniteType :=
       (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent Q).2
     let : Module (X.presheaf.stalk x) (Q.presheaf.stalk x) :=
@@ -933,23 +935,23 @@ public theorem exists_depthOneQuotient (X : Scheme.{u}) [IsNoetherian X]
     exact depthOneQuotientCandidate_lift T F H g hdepth
 
 /-- The canonical depth-one quotient of a coherent module along `T`. -/
-public noncomputable def depthOneQuotient (X : Scheme.{u}) [IsNoetherian X]
+public noncomputable def depthOneQuotient (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] : X.Modules :=
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : X.Modules :=
   Classical.choose (exists_depthOneQuotient X T hT F)
 
 /-- The canonical map onto the depth-one quotient. -/
-public noncomputable def toDepthOneQuotient (X : Scheme.{u}) [IsNoetherian X]
+public noncomputable def toDepthOneQuotient (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] : F ⟶ depthOneQuotient X T hT F :=
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] : F ⟶ depthOneQuotient X T hT F :=
   Classical.choose (Classical.choose_spec (exists_depthOneQuotient X T hT F))
 
 /-- The canonical quotient is coherent, surjective, unchanged away from `T`,
 and of depth at least one along `T`. -/
 @[stacks 0DX3 "depth_one_quotient"]
-public theorem depthOneQuotient_spec (X : Scheme.{u}) [IsNoetherian X]
+public theorem depthOneQuotient_spec (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent] :
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] :
     IsDepthOneQuotient T (toDepthOneQuotient X T hT F) := by
   exact (Classical.choose_spec
     (Classical.choose_spec (exists_depthOneQuotient X T hT F))).1
@@ -957,10 +959,10 @@ public theorem depthOneQuotient_spec (X : Scheme.{u}) [IsNoetherian X]
 /-- Every map to a coherent sheaf of depth at least one along `T` factors
 uniquely through the depth-one quotient. No epimorphy or isomorphism condition
 on the map to the target is needed. -/
-public theorem depthOneQuotient_lift (X : Scheme.{u}) [IsNoetherian X]
+public theorem depthOneQuotient_lift (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
-    (G : X.Modules) [G.IsCoherent] (g : F ⟶ G)
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (g : F ⟶ G)
     (hG : ∀ x : X, x ∈ T →
       letI : Module (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) G.val.presheaf x) :=
@@ -977,13 +979,13 @@ public theorem depthOneQuotient_lift (X : Scheme.{u}) [IsNoetherian X]
 /-- Every other quotient satisfying the defining properties is uniquely
 isomorphic to the canonical one over its source. The form with the conditions of
 [Stacks, Tag 0DX3] spelled out is `AlgebraicGeometry.depthOneQuotient_unique_of_epi_of_depth`. -/
-public theorem depthOneQuotient_unique (X : Scheme.{u}) [IsNoetherian X]
+public theorem depthOneQuotient_unique (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (G : X.Modules) (g : F ⟶ G) (hg : IsDepthOneQuotient T g) :
     ∃! e : depthOneQuotient X T hT F ≅ G,
       toDepthOneQuotient X T hT F ≫ e.hom = g := by
-  let : G.IsCoherent := hg.1
+  let : (Root.SheafOfModules.IsCoherent G) := hg.1
   let : Epi g := hg.2.1
   let q := toDepthOneQuotient X T hT F
   have hq := depthOneQuotient_spec X T hT F
@@ -1015,10 +1017,10 @@ module `G` such that the stalk map `F_x ⟶ G_x` is an isomorphism for `x ∉ T`
 `depth_{𝒪_{X,x}}(G_x) ≥ 1` for `x ∈ T`, then `G` is identified with the canonical depth-one
 quotient `depthOneQuotient X T hT F` by a unique isomorphism over `F`. -/
 @[stacks 0DX3 "depth_one_quotient"]
-public theorem depthOneQuotient_unique_of_epi_of_depth (X : Scheme.{u}) [IsNoetherian X]
+public theorem depthOneQuotient_unique_of_epi_of_depth (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (T : Set X) (hT : StableUnderSpecialization T)
-    (F : X.Modules) [F.IsCoherent]
-    (G : X.Modules) [G.IsCoherent] (g : F ⟶ G) [Epi g]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    (G : X.Modules) [(Root.SheafOfModules.IsCoherent G)] (g : F ⟶ G) [Epi g]
     (hstalk : ∀ x : X, x ∉ T → IsIso ((TopCat.Presheaf.stalkFunctor Ab.{u} x).map
       g.mapPresheaf))
     (hdepth : ∀ x : X, x ∈ T →
@@ -1036,3 +1038,4 @@ public theorem depthOneQuotient_unique_of_epi_of_depth (X : Scheme.{u}) [IsNoeth
 end AlgebraicGeometry
 
 end
+end Stacks

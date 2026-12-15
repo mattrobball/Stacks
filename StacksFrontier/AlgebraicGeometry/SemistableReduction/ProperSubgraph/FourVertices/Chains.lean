@@ -26,9 +26,11 @@ classification to the types `A₄`, `B₄`, `C₄` and `F₄`.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-- The rational intersection matrix of a numerical type is symmetric. -/
 private theorem intersection_matrix_isSymm (T : NumericalType) :
@@ -58,7 +60,7 @@ private theorem numericalType_dotProduct_nonpos (T : NumericalType)
       exact_mod_cast T.intersection_mul_multiplicity i
     change (∑ j, A i j * m j) = 0
     simpa [A, m] using hrow
-  exact dotProduct_mulVec_nonpos_of_positive_kernel (intersection_matrix_isSymm T) hAoff hmpos hAm x
+  exact Matrix.dotProduct_mulVec_nonpos_of_positive_kernel (intersection_matrix_isSymm T) hAoff hmpos hAm x
 
 /-- The intersection quadratic form supported on four distinct indices is nonpositive. -/
 private theorem four_term_quad_nonpos (T : NumericalType)
@@ -546,3 +548,4 @@ public theorem four_minus_two_indices
       (by simp_all [T.intersection_symm]; ring)).elim
 
 end AlgebraicGeometry.NumericalType
+end Stacks

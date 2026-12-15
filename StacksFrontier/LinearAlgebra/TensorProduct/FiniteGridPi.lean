@@ -41,6 +41,7 @@ The equivalence itself is not named. Its two halves are `TensorProduct.piRight` 
 `proj i ⊗ proj j`, which is what the existence statement records.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -57,7 +58,7 @@ variable {A A' A'' B B' B'' : Type*} [AddCommGroup A] [Module R A] [AddCommGroup
 
 /-- `TensorProduct.map` is subtractive in its first argument. -/
 theorem map_sub_left (u u' : A →ₗ[R] A') (q : B →ₗ[R] B') (w : A ⊗[R] B) :
-    map (u - u') q w = map u q w - map u' q w := by
+    TensorProduct.map (u - u') q w = TensorProduct.map u q w - TensorProduct.map u' q w := by
   induction w using TensorProduct.inductionOn with
   | tmul x y => simp [TensorProduct.sub_tmul]
   | add w w' hw hw' =>
@@ -66,7 +67,7 @@ theorem map_sub_left (u u' : A →ₗ[R] A') (q : B →ₗ[R] B') (w : A ⊗[R] 
 
 /-- `TensorProduct.map` is subtractive in its second argument. -/
 theorem map_sub_right (u : A →ₗ[R] A') (q q' : B →ₗ[R] B') (w : A ⊗[R] B) :
-    map u (q - q') w = map u q w - map u q' w := by
+    TensorProduct.map u (q - q') w = TensorProduct.map u q w - TensorProduct.map u q' w := by
   induction w using TensorProduct.inductionOn with
   | tmul x y => simp [TensorProduct.tmul_sub]
   | add w w' hw hw' =>
@@ -76,8 +77,8 @@ theorem map_sub_right (u : A →ₗ[R] A') (q q' : B →ₗ[R] B') (w : A ⊗[R]
 /-- Composites in the two arguments of `TensorProduct.map` may be applied in two steps. -/
 theorem map_comp_apply (u : A' →ₗ[R] A'') (v : B' →ₗ[R] B'') (pa : A →ₗ[R] A')
     (qb : B →ₗ[R] B') (w : A ⊗[R] B) :
-    map u v (map pa qb w) = map (u ∘ₗ pa) (v ∘ₗ qb) w := by
-  rw [map_comp]
+    TensorProduct.map u v (TensorProduct.map pa qb w) = TensorProduct.map (u ∘ₗ pa) (v ∘ₗ qb) w := by
+  rw [TensorProduct.map_comp]
   rfl
 
 variable {K : Type*} {C : K → Type*} [∀ κ, AddCommGroup (C κ)] [∀ κ, Module R (C κ)]
@@ -85,13 +86,13 @@ variable {K : Type*} {C : K → Type*} [∀ κ, AddCommGroup (C κ)] [∀ κ, Mo
 /-- Projecting the image of `LinearMap.rTensor` of a map into a product. -/
 theorem map_proj_rTensor_apply (d : A →ₗ[R] ∀ κ, C κ) (q : B →ₗ[R] B') (κ : K)
     (w : A ⊗[R] B) :
-    map (LinearMap.proj κ) q (d.rTensor B w) = map (LinearMap.proj κ ∘ₗ d) q w := by
+    TensorProduct.map (LinearMap.proj κ) q (d.rTensor B w) = TensorProduct.map (LinearMap.proj κ ∘ₗ d) q w := by
   rw [LinearMap.rTensor_def, map_comp_apply, LinearMap.comp_id]
 
 /-- Projecting the image of `LinearMap.lTensor` of a map into a product. -/
 theorem map_proj_lTensor_apply (d : B →ₗ[R] ∀ κ, C κ) (p : A →ₗ[R] A') (κ : K)
     (w : A ⊗[R] B) :
-    map p (LinearMap.proj κ) (d.lTensor A w) = map p (LinearMap.proj κ ∘ₗ d) w := by
+    TensorProduct.map p (LinearMap.proj κ) (d.lTensor A w) = TensorProduct.map p (LinearMap.proj κ ∘ₗ d) w := by
   rw [LinearMap.lTensor_def, map_comp_apply, LinearMap.comp_id]
 
 end Components
@@ -125,3 +126,4 @@ end Grid
 end TensorProduct
 
 end
+end Stacks

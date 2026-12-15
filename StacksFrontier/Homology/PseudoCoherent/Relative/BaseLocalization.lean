@@ -7,6 +7,7 @@ public import StacksFrontier.Homology.PseudoCoherent.FiniteFree
 public import StacksFrontier.Homology.PseudoCoherent.Relative.Composition
 public import StacksFrontier.Homology.PseudoCoherent.Relative.TowerModule
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -75,7 +76,7 @@ available statement; the direct presentation below avoids needing it.
 * [The Stacks Project, Definition 15.82.4 (065I)](https://stacks.math.columbia.edu/tag/065I)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open StacksDraft.PseudoCoherence
 
 namespace PseudoCoherence
@@ -275,3 +276,4 @@ public theorem moduleRelativelyPseudoCoherent_iff_baseLocalizationAway
 end PseudoCoherence
 
 end
+end Stacks

@@ -34,15 +34,17 @@ agree near the special point of the arc.
 * `AlgebraicGeometry.Space.mem_coincidenceLocus_of_mem_map`: the arc criterion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **A point of a scheme chart lies over a closed subspace exactly when it lies in the support
 of the chart ideal.** For any scheme point `φ : U ⟶ X` and any closed subspace `Z ⊆ X`, the
@@ -60,7 +62,7 @@ are the image of a point `w` of an étale scheme chart `φ : U ⟶ X` lying in a
 `U` on which the chart ideals of `C` and `E` agree. -/
 def coincidenceLocus (C E : ClosedSubspaces B S hS X.obj) : Set (points B S hS X.obj) :=
   {x | ∃ (U : BigFppfOver B S hS) (φ : yoneda.obj U ⟶ X.obj)
-      (_ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (_ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf φ)
       (A : ((BigFppfOver.toScheme B S hS).obj U).affineOpens),
       (chartKer B S hS X C φ).ideal A = (chartKer B S hS X E φ).ideal A ∧
@@ -93,7 +95,7 @@ theorem mem_subspacePointSet_of_mem_coincidenceLocus {C E : ClosedSubspaces B S 
     (hC : x ∈ subspacePointSet B S hS X.obj C.val) : x ∈ subspacePointSet B S hS X.obj E.val := by
   obtain ⟨U, φ, -, A, hA, w, hwA, rfl⟩ := hx
   rw [mem_subspacePointSet_iff_mem_support_chartKer] at hC ⊢
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem hwA] at hC ⊢
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem hwA] at hC ⊢
   rwa [← hA]
 
 /-- The coincidence locus of `C` and `E` avoids the points of `C` outside `E`. -/
@@ -110,26 +112,26 @@ Let `ψ : Γ(U) ⟶ A'` be a homomorphism to a local ring with `ψ t` a nonzerod
 of `C` and `E`. -/
 theorem mem_coincidenceLocus_of_mem_map (C E : ClosedSubspaces B S hS X.obj)
     {U : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ X.obj)
-    (hφ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hφ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf φ)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     {t : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)}
-    (hE : (chartKer B S hS X E φ).ideal ⟨⊤, isAffineOpen_top _⟩ = Ideal.span {t})
-    (hle : (chartKer B S hS X C φ).ideal ⟨⊤, isAffineOpen_top _⟩ ≤
-      (chartKer B S hS X E φ).ideal ⟨⊤, isAffineOpen_top _⟩)
+    (hE : (chartKer B S hS X E φ).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ = Ideal.span {t})
+    (hle : (chartKer B S hS X C φ).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ≤
+      (chartKer B S hS X E φ).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)
     {A' : Type*} [CommRing A'] [IsLocalRing A']
     (ψ : Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) →+* A')
     (ht : IsLeftRegular (ψ t))
-    (hmem : ψ t ∈ ((chartKer B S hS X C φ).ideal ⟨⊤, isAffineOpen_top _⟩).map ψ)
+    (hmem : ψ t ∈ ((chartKer B S hS X C φ).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map ψ)
     (w : points B S hS (yoneda.obj U))
     (hw : ∀ r, IsUnit (ψ r) →
       pointsToScheme B S hS U w ∈ ((BigFppfOver.toScheme B S hS).obj U).basicOpen r) :
     pointsMap B S hS (yoneda.obj U) φ w ∈ coincidenceLocus B S hS X C E := by
   obtain ⟨r, hr, htr⟩ := Ideal.exists_isUnit_map_mul_mem_of_mem_map ψ (hle.trans hE.le) ht hmem
   refine ⟨U, φ, hφ, ((BigFppfOver.toScheme B S hS).obj U).affineBasicOpen
-    (U := ⟨⊤, isAffineOpen_top _⟩) r, ?_, w, hw r hr, rfl⟩
-  have hC := (chartKer B S hS X C φ).map_ideal_basicOpen ⟨⊤, isAffineOpen_top _⟩ r
-  have hE' := (chartKer B S hS X E φ).map_ideal_basicOpen ⟨⊤, isAffineOpen_top _⟩ r
+    (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) r, ?_, w, hw r hr, rfl⟩
+  have hC := (chartKer B S hS X C φ).map_ideal_basicOpen ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ r
+  have hE' := (chartKer B S hS X E φ).map_ideal_basicOpen ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ r
   rw [← hC, ← hE']
   refine le_antisymm (Ideal.map_mono hle) ?_
   rw [hE, Ideal.map_span, Set.image_singleton]
@@ -143,7 +145,7 @@ theorem mem_coincidenceLocus_of_mem_map (C E : ClosedSubspaces B S hS X.obj)
     rw [map_mul, mul_left_comm, hv, mul_one]
   have key : algebraMap Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)
       Γ((BigFppfOver.toScheme B S hS).obj U, ((BigFppfOver.toScheme B S hS).obj U).basicOpen r) t ∈
-        ((chartKer B S hS X C φ).ideal ⟨⊤, isAffineOpen_top _⟩).map (algebraMap _ _) := by
+        ((chartKer B S hS X C φ).ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).map (algebraMap _ _) := by
     rw [hmul]
     exact Ideal.mul_mem_left _ v (Ideal.mem_map_of_mem _ htr)
   exact key
@@ -151,3 +153,4 @@ theorem mem_coincidenceLocus_of_mem_map (C E : ClosedSubspaces B S hS X.obj)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

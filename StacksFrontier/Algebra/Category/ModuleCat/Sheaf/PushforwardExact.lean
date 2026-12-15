@@ -127,12 +127,12 @@ namespace CategoryTheory.GrothendieckTopology
 instance covers the case `w = max u v`; the extra generality is the universe-inequality form of
 `hasSheafify_addCommGrpCat_of_essentiallySmall`, the inequality on the join giving the two
 inequalities that make the site essentially small at `w`. -/
-public theorem hasSheafify_addCommGrpCat {C : Type u} [Category.{v} C]
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat {C : Type u} [Category.{v} C]
     (J : GrothendieckTopology C) [UnivLE.{max u v, w}] :
     HasSheafify J AddCommGrpCat.{w} :=
   have : UnivLE.{u, w} := @UnivLE.trans.{u, max u v, w} univLE_max.{u, v} ‹_›
   have : UnivLE.{v, w} := @UnivLE.trans.{v, max u v, w} univLE_max.{v, u} ‹_›
-  hasSheafify_addCommGrpCat_of_essentiallySmall J
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall J
 
 /-! ### Sheafification inverts exactly the locally bijective morphisms, under `max u v ≤ w`
 
@@ -154,7 +154,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C) [UnivLE.{max
 open GrothendieckTopology.Plus in
 /-- The map to the plus construction of a presheaf of types is locally injective, for values
 in any `Type w` with `max u v ≤ w`. -/
-public theorem isLocallyInjective_toPlus_of_univLE (P : Cᵒᵖ ⥤ Type w) :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isLocallyInjective_toPlus_of_univLE (P : Cᵒᵖ ⥤ Type w) :
     Presheaf.IsLocallyInjective J (J.toPlus P) where
   equalizerSieve_mem {X} a b h := by
     rw [toPlus_eq_mk, toPlus_eq_mk, eq_mk_iff_exists] at h
@@ -166,7 +166,7 @@ open GrothendieckTopology.Plus in
 /-- The map to the plus construction of a presheaf of types is locally surjective, for values
 in any `Type w` with `max u v ≤ w`. -/
 @[sga "3 IV 4.3.11" "more general", sga "3 IV 4.3.12" "ℓ_R : R → LR is covering"]
-public theorem isLocallySurjective_toPlus_of_univLE (P : Cᵒᵖ ⥤ Type w) :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isLocallySurjective_toPlus_of_univLE (P : Cᵒᵖ ⥤ Type w) :
     Presheaf.IsLocallySurjective J (J.toPlus P) where
   imageSieve_mem a := by
     obtain ⟨S, a, rfl⟩ := exists_rep a
@@ -179,30 +179,30 @@ public theorem isLocallySurjective_toPlus_of_univLE (P : Cᵒᵖ ⥤ Type w) :
 
 /-- The plus-plus map `J.toSheafify` is the composite of the two `J.toPlus` maps it is defined
 to be, with the second one rewritten by `GrothendieckTopology.plusMap_toPlus`. -/
-public theorem toPlus_comp_toPlus (P : Cᵒᵖ ⥤ Type w) :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.toPlus_comp_toPlus (P : Cᵒᵖ ⥤ Type w) :
     J.toPlus P ≫ J.toPlus (J.plusObj P) = J.toSheafify P :=
   congrArg (fun m => J.toPlus P ≫ m) (J.plusMap_toPlus P).symm
 
 /-- The plus-plus sheafification map of a presheaf of types is locally injective, for values in
 any `Type w` with `max u v ≤ w`. -/
-public theorem isLocallyInjective_toSheafify_type_of_univLE (P : Cᵒᵖ ⥤ Type w) :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE (P : Cᵒᵖ ⥤ Type w) :
     Presheaf.IsLocallyInjective J (J.toSheafify P) :=
-  have := isLocallyInjective_toPlus_of_univLE J P
-  have := isLocallyInjective_toPlus_of_univLE J (J.plusObj P)
-  (Presheaf.isLocallyInjective_iff_of_fac J (toPlus_comp_toPlus J P)).2 inferInstance
+  have := Stacks.CategoryTheory.GrothendieckTopology.isLocallyInjective_toPlus_of_univLE J P
+  have := Stacks.CategoryTheory.GrothendieckTopology.isLocallyInjective_toPlus_of_univLE J (J.plusObj P)
+  (Presheaf.isLocallyInjective_iff_of_fac J (Stacks.CategoryTheory.GrothendieckTopology.toPlus_comp_toPlus J P)).2 inferInstance
 
 /-- The plus-plus sheafification map of a presheaf of types is locally surjective, for values in
 any `Type w` with `max u v ≤ w`. -/
-public theorem isLocallySurjective_toSheafify_type_of_univLE (P : Cᵒᵖ ⥤ Type w) :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE (P : Cᵒᵖ ⥤ Type w) :
     Presheaf.IsLocallySurjective J (J.toSheafify P) :=
-  have := isLocallySurjective_toPlus_of_univLE J P
-  have := isLocallySurjective_toPlus_of_univLE J (J.plusObj P)
+  have := Stacks.CategoryTheory.GrothendieckTopology.isLocallySurjective_toPlus_of_univLE J P
+  have := Stacks.CategoryTheory.GrothendieckTopology.isLocallySurjective_toPlus_of_univLE J (J.plusObj P)
   have h : Presheaf.IsLocallySurjective J (J.toPlus P ≫ J.toPlus (J.plusObj P)) := inferInstance
-  toPlus_comp_toPlus J P ▸ h
+  Stacks.CategoryTheory.GrothendieckTopology.toPlus_comp_toPlus J P ▸ h
 
 /-- Sheafification of `AddCommGrpCat.{w}`-valued presheaves commutes with the forgetful functor
 to types, under `max u v ≤ w`. -/
-public theorem preservesSheafification_forget_addCommGrpCat :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.preservesSheafification_forget_addCommGrpCat :
     J.PreservesSheafification (forget AddCommGrpCat.{w}) :=
   have : ∀ Y : C, PreservesColimitsOfShape (J.Cover Y)ᵒᵖ (forget AddCommGrpCat.{w}) := fun _ => by
     have : PreservesFilteredColimitsOfSize.{max u v, max u v} (forget AddCommGrpCat.{w}) :=
@@ -215,19 +215,19 @@ public theorem preservesSheafification_forget_addCommGrpCat :
 soon as `max u v ≤ w`. Mathlib's own instance covers the case `w = max u v`; this is what makes
 `Sheaf J AddCommGrpCat.{w}` abelian, and, together with
 `SheafOfModules.instAbelian`, what makes `SheafOfModules.{w} R` abelian. -/
-public theorem wEqualsLocallyBijective_addCommGrpCat :
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat :
     J.WEqualsLocallyBijective AddCommGrpCat.{w} := by
-  have := hasSheafify_addCommGrpCat.{w} J
-  have := preservesSheafification_forget_addCommGrpCat.{w} J
+  have := Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{w} J
+  have := Stacks.CategoryTheory.GrothendieckTopology.preservesSheafification_forget_addCommGrpCat.{w} J
   have : ∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w},
       Presheaf.IsLocallyInjective J (CategoryTheory.toSheafify J P) := fun P => by
-    have := isLocallyInjective_toSheafify_type_of_univLE J (P ⋙ forget AddCommGrpCat.{w})
+    have := Stacks.CategoryTheory.GrothendieckTopology.isLocallyInjective_toSheafify_type_of_univLE J (P ⋙ forget AddCommGrpCat.{w})
     rw [← Presheaf.isLocallyInjective_forget_iff, ← sheafComposeIso_hom_fac,
       ← toSheafify_plusPlusIsoSheafify_hom]
     infer_instance
   have : ∀ P : Cᵒᵖ ⥤ AddCommGrpCat.{w},
       Presheaf.IsLocallySurjective J (CategoryTheory.toSheafify J P) := fun P => by
-    have := isLocallySurjective_toSheafify_type_of_univLE J (P ⋙ forget AddCommGrpCat.{w})
+    have := Stacks.CategoryTheory.GrothendieckTopology.isLocallySurjective_toSheafify_type_of_univLE J (P ⋙ forget AddCommGrpCat.{w})
     rw [Presheaf.isLocallySurjective_iff_whisker_forget, ← sheafComposeIso_hom_fac,
       ← toSheafify_plusPlusIsoSheafify_hom]
     infer_instance
@@ -268,7 +268,7 @@ those, only cokernels and abelianness are universe-constrained, and both come fr
 
 Mathlib keeps `HasFiniteBiproducts.of_hasFiniteProducts` a theorem rather than an instance, so
 this is a theorem too and must be applied by name. -/
-public theorem hasFiniteCoproducts : HasFiniteCoproducts (SheafOfModules.{w} R) :=
+public theorem _root_.Stacks.SheafOfModules.hasFiniteCoproducts : HasFiniteCoproducts (SheafOfModules.{w} R) :=
   have : HasFiniteBiproducts (SheafOfModules.{w} R) := HasFiniteBiproducts.of_hasFiniteProducts
   inferInstance
 
@@ -284,7 +284,7 @@ every shape small relative to the module universe, and not merely finite ones: c
 inclusion of sheaves into presheaves it is the forgetful functor to presheaves of modules
 followed by the inclusion into presheaves of abelian groups, both of which preserve those
 limits, and the inclusion of sheaves into presheaves reflects them. -/
-public noncomputable instance preservesLimitsOfSize_toSheaf :
+public noncomputable instance _root_.Stacks.SheafOfModules.preservesLimitsOfSize_toSheaf :
     PreservesLimitsOfSize.{w, w} (toSheaf.{w} R) :=
   have : PreservesLimitsOfSize.{w, w} (toSheaf.{w} R ⋙ sheafToPresheaf K AddCommGrpCat.{w}) :=
     comp_preservesLimits (SheafOfModules.forget.{w} R) (PresheafOfModules.toPresheaf R.obj)
@@ -297,7 +297,7 @@ it is the preservation of limits by the direct image on `AddCommGrpCat`-valued s
 transported along the forgetful functor `SheafOfModules.toSheaf`, which reflects limits and makes
 the relevant square commute on the nose. -/
 @[sga "4 IV 13.6" "more general"]
-public noncomputable instance preservesLimitsOfSize_pushforward :
+public noncomputable instance _root_.Stacks.SheafOfModules.preservesLimitsOfSize_pushforward :
     PreservesLimitsOfSize.{w, w} (pushforward.{w} φ) := by
   have hr : ReflectsLimitsOfSize.{w, w} (toSheaf.{w} S) := reflectsLimits_of_reflectsIsomorphisms
   have hv : PreservesLimitsOfSize.{w, w}
@@ -314,7 +314,7 @@ cocontinuity: it is the left exactness of the direct image on `AddCommGrpCat`-va
 transported along the forgetful functor `SheafOfModules.toSheaf`, which reflects limits and makes
 the relevant square commute on the nose. -/
 @[ega "0 4.2.1" "more general", sga "4 IV 13.6" "more general"]
-public instance preservesFiniteLimits_pushforward :
+public instance _root_.Stacks.Root.SheafOfModules.preservesFiniteLimits_pushforward :
     PreservesFiniteLimits (pushforward.{w} φ) := by
   refine ⟨fun I _ _ => ?_⟩
   have hr : ReflectsLimitsOfShape I (toSheaf.{w} S) := reflectsLimitsOfShape_of_reflectsIsomorphisms

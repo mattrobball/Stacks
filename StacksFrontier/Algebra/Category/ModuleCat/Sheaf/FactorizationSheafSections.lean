@@ -99,72 +99,72 @@ matrix.  The sections functor preserves finite products, so this is a bijection 
 of the product; the three halves of the bijection are
 `map_factorizationCoeff_factorizationAmbientMk`, `map_factorizationGen_factorizationAmbientMk` and
 `map_factorizationMatrix_factorizationAmbientMk`, together with `factorizationAmbient_ext`. -/
-def factorizationAmbientMk (a : Fin n → (sectionsFunctor J X).obj (ringSheaf R))
-    (t : Fin l → (sectionsFunctor J X).obj (moduleSheaf R M))
-    (B : Fin l → Fin n → (sectionsFunctor J X).obj (ringSheaf R)) :
-    (sectionsFunctor J X).obj (factorizationAmbient R M n l) :=
-  prodObjMk (P := sectionsFunctor.{w} J X)
-    (A := ∏ᶜ fun _ : Fin n => ringSheaf R)
-    (B := (∏ᶜ fun _ : Fin l => moduleSheaf R M) ⨯
-      (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R))
-    (piObjMk (P := sectionsFunctor.{w} J X) (A := fun _ : Fin n => ringSheaf R) a)
-    (prodObjMk (P := sectionsFunctor.{w} J X)
-      (A := ∏ᶜ fun _ : Fin l => moduleSheaf R M)
-      (B := ∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R)
-      (piObjMk (P := sectionsFunctor.{w} J X) (A := fun _ : Fin l => moduleSheaf R M) t)
-      (piObjMk (P := sectionsFunctor.{w} J X)
-        (A := fun _ : Fin l => ∏ᶜ fun _ : Fin n => ringSheaf R)
-        fun k => piObjMk (P := sectionsFunctor.{w} J X)
-          (A := fun _ : Fin n => ringSheaf R) (B k)))
+def factorizationAmbientMk (a : Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (t : Fin l → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M))
+    (B : Fin l → Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l) :=
+  CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X)
+    (A := ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R)
+    (B := (∏ᶜ fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M) ⨯
+      (∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R))
+    (CategoryTheory.Functor.piObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X) (A := fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) a)
+    (CategoryTheory.Functor.prodObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X)
+      (A := ∏ᶜ fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M)
+      (B := ∏ᶜ fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R)
+      (CategoryTheory.Functor.piObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X) (A := fun _ : Fin l => CategoryTheory.Sheaf.moduleSheaf R M) t)
+      (CategoryTheory.Functor.piObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X)
+        (A := fun _ : Fin l => ∏ᶜ fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R)
+        fun k => CategoryTheory.Functor.piObjMk (P := CategoryTheory.Sheaf.sectionsFunctor.{w} J X)
+          (A := fun _ : Fin n => CategoryTheory.Sheaf.ringSheaf R) (B k)))
 
 /-- The `i`-th coefficient of `factorizationAmbientMk a t B` is `a i`. -/
 @[simp]
 lemma map_factorizationCoeff_factorizationAmbientMk
-    (a : Fin n → (sectionsFunctor J X).obj (ringSheaf R))
-    (t : Fin l → (sectionsFunctor J X).obj (moduleSheaf R M))
-    (B : Fin l → Fin n → (sectionsFunctor J X).obj (ringSheaf R)) (i : Fin n) :
-    (sectionsFunctor J X).map (factorizationCoeff R M n l i)
+    (a : Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (t : Fin l → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M))
+    (B : Fin l → Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)) (i : Fin n) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationCoeff R M n l i)
         (factorizationAmbientMk R M n l X a t B) = a i := by
-  rw [factorizationCoeff, Functor.map_comp_apply, factorizationAmbientMk, map_fst_prodObjMk,
-    map_piπ_piObjMk]
+  rw [factorizationCoeff, Functor.map_comp_apply, factorizationAmbientMk, CategoryTheory.Functor.map_fst_prodObjMk,
+    CategoryTheory.Functor.map_piπ_piObjMk]
 
 /-- The `k`-th generator of `factorizationAmbientMk a t B` is `t k`. -/
 @[simp]
 lemma map_factorizationGen_factorizationAmbientMk
-    (a : Fin n → (sectionsFunctor J X).obj (ringSheaf R))
-    (t : Fin l → (sectionsFunctor J X).obj (moduleSheaf R M))
-    (B : Fin l → Fin n → (sectionsFunctor J X).obj (ringSheaf R)) (k : Fin l) :
-    (sectionsFunctor J X).map (factorizationGen R M n l k)
+    (a : Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (t : Fin l → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M))
+    (B : Fin l → Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)) (k : Fin l) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationGen R M n l k)
         (factorizationAmbientMk R M n l X a t B) = t k := by
   rw [factorizationGen, Functor.map_comp_apply, Functor.map_comp_apply, factorizationAmbientMk,
-    map_snd_prodObjMk, map_fst_prodObjMk, map_piπ_piObjMk]
+    CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_fst_prodObjMk, CategoryTheory.Functor.map_piπ_piObjMk]
 
 /-- The `(k, i)`-th matrix entry of `factorizationAmbientMk a t B` is `B k i`. -/
 @[simp]
 lemma map_factorizationMatrix_factorizationAmbientMk
-    (a : Fin n → (sectionsFunctor J X).obj (ringSheaf R))
-    (t : Fin l → (sectionsFunctor J X).obj (moduleSheaf R M))
-    (B : Fin l → Fin n → (sectionsFunctor J X).obj (ringSheaf R)) (k : Fin l) (i : Fin n) :
-    (sectionsFunctor J X).map (factorizationMatrix R M n l k i)
+    (a : Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (t : Fin l → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M))
+    (B : Fin l → Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)) (k : Fin l) (i : Fin n) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i)
         (factorizationAmbientMk R M n l X a t B) = B k i := by
   rw [factorizationMatrix, Functor.map_comp_apply, Functor.map_comp_apply,
-    Functor.map_comp_apply, factorizationAmbientMk, map_snd_prodObjMk, map_snd_prodObjMk,
-    map_piπ_piObjMk, map_piπ_piObjMk]
+    Functor.map_comp_apply, factorizationAmbientMk, CategoryTheory.Functor.map_snd_prodObjMk, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Functor.map_piπ_piObjMk, CategoryTheory.Functor.map_piπ_piObjMk]
 
 /-- Two sections of `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)` with the same coefficients, the same generators and the
 same matrix agree. -/
 lemma factorizationAmbient_ext
-    {p q : (sectionsFunctor J X).obj (factorizationAmbient R M n l)}
-    (hc : ∀ i : Fin n, (sectionsFunctor J X).map (factorizationCoeff R M n l i) p =
-      (sectionsFunctor J X).map (factorizationCoeff R M n l i) q)
-    (hg : ∀ k : Fin l, (sectionsFunctor J X).map (factorizationGen R M n l k) p =
-      (sectionsFunctor J X).map (factorizationGen R M n l k) q)
+    {p q : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)}
+    (hc : ∀ i : Fin n, (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationCoeff R M n l i) p =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationCoeff R M n l i) q)
+    (hg : ∀ k : Fin l, (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationGen R M n l k) p =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationGen R M n l k) q)
     (hm : ∀ (k : Fin l) (i : Fin n),
-      (sectionsFunctor J X).map (factorizationMatrix R M n l k i) p =
-        (sectionsFunctor J X).map (factorizationMatrix R M n l k i) q) :
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i) p =
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i) q) :
     p = q := by
-  refine prodObjMk_ext (piObjMk_ext fun i => ?_)
-    (prodObjMk_ext (piObjMk_ext fun k => ?_) (piObjMk_ext fun k => piObjMk_ext fun i => ?_))
+  refine CategoryTheory.Functor.prodObjMk_ext (CategoryTheory.Functor.piObjMk_ext fun i => ?_)
+    (CategoryTheory.Functor.prodObjMk_ext (CategoryTheory.Functor.piObjMk_ext fun k => ?_) (CategoryTheory.Functor.piObjMk_ext fun k => CategoryTheory.Functor.piObjMk_ext fun i => ?_))
   · have h := hc i
     simp only [factorizationCoeff, Functor.map_comp_apply] at h
     exact h
@@ -179,11 +179,11 @@ lemma factorizationAmbient_ext
 generators and its matrix. -/
 @[simp]
 lemma factorizationAmbientMk_components
-    (p : (sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
     factorizationAmbientMk R M n l X
-        (fun i => (sectionsFunctor J X).map (factorizationCoeff R M n l i) p)
-        (fun k => (sectionsFunctor J X).map (factorizationGen R M n l k) p)
-        (fun k i => (sectionsFunctor J X).map (factorizationMatrix R M n l k i) p) = p :=
+        (fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationCoeff R M n l i) p)
+        (fun k => (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationGen R M n l k) p)
+        (fun k i => (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i) p) = p :=
   factorizationAmbient_ext R M n l X
     (fun i => map_factorizationCoeff_factorizationAmbientMk R M n l X _ _ _ i)
     (fun k => map_factorizationGen_factorizationAmbientMk R M n l X _ _ _ k)
@@ -191,10 +191,10 @@ lemma factorizationAmbientMk_components
 
 /-- The `k`-th row of `factorizationAmbientMk a t B` is `∑ᵢ Bₖᵢ aᵢ`. -/
 lemma map_factorizationRow_factorizationAmbientMk
-    (a : Fin n → (sectionsFunctor J X).obj (ringSheaf R))
-    (t : Fin l → (sectionsFunctor J X).obj (moduleSheaf R M))
-    (B : Fin l → Fin n → (sectionsFunctor J X).obj (ringSheaf R)) (k : Fin l) :
-    (sectionsFunctor J X).map (factorizationRow R M n l k)
+    (a : Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R))
+    (t : Fin l → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.moduleSheaf R M))
+    (B : Fin l → Fin n → (CategoryTheory.Sheaf.sectionsFunctor J X).obj (CategoryTheory.Sheaf.ringSheaf R)) (k : Fin l) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationRow R M n l k)
         (factorizationAmbientMk R M n l X a t B) = ∑ i : Fin n, B k i * a i := by
   rw [sections_factorizationRow]
   exact Finset.sum_congr rfl fun i _ => by
@@ -204,27 +204,27 @@ lemma map_factorizationRow_factorizationAmbientMk
 /-- The `k`-th component in `Rˡ` of the value of the matrix condition at a section of
 `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)` is the value of the `k`-th row at that section. -/
 lemma map_piπ_map_factorizationContract (k : Fin l)
-    (p : (sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
-    (sectionsFunctor J X).map (Limits.Pi.π (fun _ : Fin l => ringSheaf R) k)
-        ((sectionsFunctor J X).map (factorizationContract R M n l) p) =
-      (sectionsFunctor J X).map (factorizationRow R M n l k) p :=
-  (Functor.map_comp_apply (sectionsFunctor J X) (factorizationContract R M n l)
-      (Limits.Pi.π (fun _ : Fin l => ringSheaf R) k) p).symm.trans
-    (congrArg (fun m => (sectionsFunctor J X).map m p)
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k)
+        ((CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationContract R M n l) p) =
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationRow R M n l k) p :=
+  (Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X) (factorizationContract R M n l)
+      (Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k) p).symm.trans
+    (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m p)
       (Limits.Pi.lift_comp_π (factorizationRow R M n l) k))
 
 /-- The `k`-th component in `Rˡ` of the value of the zero morphism at a section of
 `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)` is zero. -/
 lemma map_piπ_map_factorizationZero (k : Fin l)
-    (p : (sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
-    (sectionsFunctor J X).map (Limits.Pi.π (fun _ : Fin l => ringSheaf R) k)
-        ((sectionsFunctor J X).map (factorizationZero R M n l) p) = 0 :=
-  ((Functor.map_comp_apply (sectionsFunctor J X) (factorizationZero R M n l)
-        (Limits.Pi.π (fun _ : Fin l => ringSheaf R) k) p).symm.trans
-      (congrArg (fun m => (sectionsFunctor J X).map m p)
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k)
+        ((CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationZero R M n l) p) = 0 :=
+  ((Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X) (factorizationZero R M n l)
+        (Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k) p).symm.trans
+      (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m p)
         (Limits.Pi.lift_comp_π
-          (fun _ : Fin l => (0 : factorizationAmbient R M n l ⟶ ringSheaf R)) k))).trans
-    (sectionsFunctor_map_hom_ringZero X p)
+          (fun _ : Fin l => (0 : factorizationAmbient R M n l ⟶ CategoryTheory.Sheaf.ringSheaf R)) k))).trans
+    (CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero X p)
 
 /-- **The equalizer condition, on a section, is the vanishing of the `l` rows.**  A section of
 `Rⁿ ⨯ (Mˡ ⨯ (Rⁿ)ˡ)` over `X` equalizes the matrix condition and the zero morphism into `Rˡ`
@@ -232,18 +232,18 @@ exactly when each of the `l` rows `∑ᵢ Bₖᵢ aᵢ` vanishes on it.  The for
 projection out of `Rˡ`; the converse is the joint monicity of those projections, which holds on
 sections because the sections functor preserves finite products. -/
 lemma sections_factorizationContract_eq_iff
-    (p : (sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
-    (sectionsFunctor J X).map (factorizationContract R M n l) p =
-        (sectionsFunctor J X).map (factorizationZero R M n l) p ↔
-      ∀ k : Fin l, (sectionsFunctor J X).map (factorizationRow R M n l k) p = 0 := by
+    (p : (CategoryTheory.Sheaf.sectionsFunctor J X).obj (factorizationAmbient R M n l)) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationContract R M n l) p =
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationZero R M n l) p ↔
+      ∀ k : Fin l, (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationRow R M n l k) p = 0 := by
   constructor
   · intro h k
     refine (map_piπ_map_factorizationContract R M n l X k p).symm.trans ?_
-    refine Eq.trans (congrArg (fun z => (sectionsFunctor J X).map
-      (Limits.Pi.π (fun _ : Fin l => ringSheaf R) k) z) h) ?_
+    refine Eq.trans (congrArg (fun z => (CategoryTheory.Sheaf.sectionsFunctor J X).map
+      (Limits.Pi.π (fun _ : Fin l => CategoryTheory.Sheaf.ringSheaf R) k) z) h) ?_
     exact map_piπ_map_factorizationZero R M n l X k p
   · intro h
-    refine piObjMk_ext fun k => ?_
+    refine CategoryTheory.Functor.piObjMk_ext fun k => ?_
     refine (map_piπ_map_factorizationContract R M n l X k p).trans ?_
     exact (h k).trans (map_piπ_map_factorizationZero R M n l X k p).symm
 
@@ -252,16 +252,16 @@ of rank-`l` factorizations.  This is the equalizer condition, read through
 `sections_factorizationRow` and `factorizationIota_comp_factorizationRow`. -/
 lemma sum_mul_factorizationIota_eq_zero (y : (factorizationSheaf R M n l).obj.obj X)
     (k : Fin l) :
-    ∑ i : Fin n, (sectionsFunctor J X).map (factorizationMatrix R M n l k i)
+    ∑ i : Fin n, (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationMatrix R M n l k i)
           ((factorizationIota R M n l).hom.app X y) *
-        (sectionsFunctor J X).map (factorizationCoeff R M n l i)
+        (CategoryTheory.Sheaf.sectionsFunctor J X).map (factorizationCoeff R M n l i)
           ((factorizationIota R M n l).hom.app X y) = 0 := by
   refine (sections_factorizationRow R M n l X k _).symm.trans ?_
-  refine (Functor.map_comp_apply (sectionsFunctor J X) (factorizationIota R M n l)
+  refine (Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X) (factorizationIota R M n l)
       (factorizationRow R M n l k) y).symm.trans ?_
-  refine Eq.trans (congrArg (fun m => (sectionsFunctor J X).map m y)
+  refine Eq.trans (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m y)
     (factorizationIota_comp_factorizationRow R M n l k)) ?_
-  exact sectionsFunctor_map_hom_ringZero X y
+  exact CategoryTheory.Sheaf.sectionsFunctor_map_hom_ringZero X y
 
 end Ambient
 
@@ -281,13 +281,13 @@ def factorizationSheafSectionsEquiv (O : Sheaf J CommRingCat.{w})
         (Stacks.commRingSheafToRingSheaf O) F n l).obj.obj X ≃
       Stacks.SheafOfModules.FactorizationData O F X n l where
   toFun y :=
-    { coeffs := fun i => (sectionsFunctor J X).map
+    { coeffs := fun i => (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (factorizationCoeff (Stacks.commRingSheafToRingSheaf O) F n l i)
         ((factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l).hom.app X y)
-      gens := fun k => (sectionsFunctor J X).map
+      gens := fun k => (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (factorizationGen (Stacks.commRingSheafToRingSheaf O) F n l k)
         ((factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l).hom.app X y)
-      matrix := fun k i => (sectionsFunctor J X).map
+      matrix := fun k i => (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (factorizationMatrix (Stacks.commRingSheafToRingSheaf O) F n l k i)
         ((factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l).hom.app X y)
       matrix_coeffs := fun k => sum_mul_factorizationIota_eq_zero
@@ -309,21 +309,21 @@ def factorizationSheafSectionsEquiv (O : Sheaf J CommRingCat.{w})
   right_inv d := by
     refine Stacks.SheafOfModules.FactorizationData.ext (funext fun i => ?_)
       (funext fun k => ?_) (funext fun k => funext fun i => ?_)
-    · refine (congrArg (fun z => (sectionsFunctor J X).map
+    · refine (congrArg (fun z => (CategoryTheory.Sheaf.sectionsFunctor J X).map
           (factorizationCoeff (Stacks.commRingSheafToRingSheaf O) F n l i) z)
         (Stacks.Sheaves.TypeSheaf.equalizerSectionsEquiv_symm_apply
           (factorizationContract (Stacks.commRingSheafToRingSheaf O) F n l)
           (factorizationZero (Stacks.commRingSheafToRingSheaf O) F n l) X _)).trans ?_
       exact map_factorizationCoeff_factorizationAmbientMk
         (Stacks.commRingSheafToRingSheaf O) F n l X _ _ _ i
-    · refine (congrArg (fun z => (sectionsFunctor J X).map
+    · refine (congrArg (fun z => (CategoryTheory.Sheaf.sectionsFunctor J X).map
           (factorizationGen (Stacks.commRingSheafToRingSheaf O) F n l k) z)
         (Stacks.Sheaves.TypeSheaf.equalizerSectionsEquiv_symm_apply
           (factorizationContract (Stacks.commRingSheafToRingSheaf O) F n l)
           (factorizationZero (Stacks.commRingSheafToRingSheaf O) F n l) X _)).trans ?_
       exact map_factorizationGen_factorizationAmbientMk
         (Stacks.commRingSheafToRingSheaf O) F n l X _ _ _ k
-    · refine (congrArg (fun z => (sectionsFunctor J X).map
+    · refine (congrArg (fun z => (CategoryTheory.Sheaf.sectionsFunctor J X).map
           (factorizationMatrix (Stacks.commRingSheafToRingSheaf O) F n l k i) z)
         (Stacks.Sheaves.TypeSheaf.equalizerSectionsEquiv_symm_apply
           (factorizationContract (Stacks.commRingSheafToRingSheaf O) F n l)
@@ -341,7 +341,7 @@ coefficient projections. -/
 lemma factorizationSheafSectionsEquiv_coeffs (X : Cᵒᵖ)
     (y : (factorizationSheaf (Stacks.commRingSheafToRingSheaf O) F n l).obj.obj X) (i : Fin n) :
     (factorizationSheafSectionsEquiv O F n l X y).coeffs i =
-      (sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (factorizationCoeff (Stacks.commRingSheafToRingSheaf O) F n l i)
         ((factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l).hom.app X y) :=
   rfl
@@ -353,7 +353,7 @@ generator projections. -/
 lemma factorizationSheafSectionsEquiv_gens (X : Cᵒᵖ)
     (y : (factorizationSheaf (Stacks.commRingSheafToRingSheaf O) F n l).obj.obj X) (k : Fin l) :
     (factorizationSheafSectionsEquiv O F n l X y).gens k =
-      (sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (factorizationGen (Stacks.commRingSheafToRingSheaf O) F n l k)
         ((factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l).hom.app X y) :=
   rfl
@@ -365,7 +365,7 @@ lemma factorizationSheafSectionsEquiv_matrix (X : Cᵒᵖ)
     (y : (factorizationSheaf (Stacks.commRingSheafToRingSheaf O) F n l).obj.obj X) (k : Fin l)
     (i : Fin n) :
     (factorizationSheafSectionsEquiv O F n l X y).matrix k i =
-      (sectionsFunctor J X).map
+      (CategoryTheory.Sheaf.sectionsFunctor J X).map
         (factorizationMatrix (Stacks.commRingSheafToRingSheaf O) F n l k i)
         ((factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l).hom.app X y) :=
   rfl
@@ -420,15 +420,15 @@ theorem relationSheafSectionsEquiv_factorizationToRelation (X : Cᵒᵖ)
         (fun m => factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l ≫ m)
         (factorizationToRelationAmbient_comp_relationCoeff
           (Stacks.commRingSheafToRingSheaf O) F n l i)
-    refine Eq.trans ((Functor.map_comp_apply (sectionsFunctor J X)
+    refine Eq.trans ((Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X)
         (factorizationToRelation (Stacks.commRingSheafToRingSheaf O) F n l hc)
         (relationIota (Stacks.commRingSheafToRingSheaf O) F n ≫
           relationCoeff (Stacks.commRingSheafToRingSheaf O) F n i) y).trans
-      (Functor.map_comp_apply (sectionsFunctor J X)
+      (Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X)
         (relationIota (Stacks.commRingSheafToRingSheaf O) F n)
         (relationCoeff (Stacks.commRingSheafToRingSheaf O) F n i) _)).symm ?_
-    refine Eq.trans (congrArg (fun m => (sectionsFunctor J X).map m y) hmor) ?_
-    exact Functor.map_comp_apply (sectionsFunctor J X)
+    refine Eq.trans (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m y) hmor) ?_
+    exact Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X)
       (factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l)
       (factorizationCoeff (Stacks.commRingSheafToRingSheaf O) F n l i) y
   · have hmor : factorizationToRelation (Stacks.commRingSheafToRingSheaf O) F n l hc ≫
@@ -446,15 +446,15 @@ theorem relationSheafSectionsEquiv_factorizationToRelation (X : Cᵒᵖ)
         (fun m => factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l ≫ m)
         (factorizationToRelationAmbient_comp_relationElt
           (Stacks.commRingSheafToRingSheaf O) F n l i)
-    refine Eq.trans ((Functor.map_comp_apply (sectionsFunctor J X)
+    refine Eq.trans ((Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X)
         (factorizationToRelation (Stacks.commRingSheafToRingSheaf O) F n l hc)
         (relationIota (Stacks.commRingSheafToRingSheaf O) F n ≫
           relationElt (Stacks.commRingSheafToRingSheaf O) F n i) y).trans
-      (Functor.map_comp_apply (sectionsFunctor J X)
+      (Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X)
         (relationIota (Stacks.commRingSheafToRingSheaf O) F n)
         (relationElt (Stacks.commRingSheafToRingSheaf O) F n i) _)).symm ?_
-    refine Eq.trans (congrArg (fun m => (sectionsFunctor J X).map m y) hmor) ?_
-    refine (Functor.map_comp_apply (sectionsFunctor J X)
+    refine Eq.trans (congrArg (fun m => (CategoryTheory.Sheaf.sectionsFunctor J X).map m y) hmor) ?_
+    refine (Functor.map_comp_apply (CategoryTheory.Sheaf.sectionsFunctor J X)
       (factorizationIota (Stacks.commRingSheafToRingSheaf O) F n l)
       (factorizationElt (Stacks.commRingSheafToRingSheaf O) F n l i) y).trans ?_
     exact sections_factorizationElt (Stacks.commRingSheafToRingSheaf O) F n l X i _

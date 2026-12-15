@@ -123,9 +123,10 @@ time.
 * [Stacks Project, Tag 05Y3](https://stacks.math.columbia.edu/tag/05Y3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v₁ u₁
 
@@ -145,8 +146,9 @@ theorem pullback.congrHom_inv_eq_symm_hom {Xc Yc Zc : C} {f₁ f₂ : Xc ⟶ Zc}
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Base change of a pair -/
 
@@ -177,20 +179,20 @@ noncomputable def RelativeMorphism.ofBaseChange (q : Q' ⟶ Q)
       (pullback.fst q z) (pullback.fst q x) T) :
     RelativeMorphism B S hS Z X Q z x T where
   base := p.base ≫ q
-  morphism := (pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x
+  morphism := (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x
   commutes := by
     have h1 : p.morphism ≫ pullback.snd q x ≫ x =
         pullback.snd p.base (pullback.fst q z) ≫ pullback.snd q z ≫ z := by
       rw [← pullback.condition (f := q) (g := x), ← Category.assoc, p.commutes, Category.assoc,
         pullback.condition (f := q) (g := z)]
-    calc ((pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x) ≫ x
-        = (pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x ≫ x := by
+    calc ((CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x) ≫ x
+        = (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x ≫ x := by
           simp only [Category.assoc]
-      _ = (pullbackBaseChangeIso q z p.base).inv ≫
+      _ = (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫
             (pullback.snd p.base (pullback.fst q z) ≫ pullback.snd q z) ≫ z := by
           rw [h1, Category.assoc]
       _ = pullback.snd (p.base ≫ q) z ≫ z := by
-          rw [← Category.assoc, pullbackBaseChangeIso_inv_snd]
+          rw [← Category.assoc, CategoryTheory.Limits.pullbackBaseChangeIso_inv_snd]
 
 /-- The first component of the pair underlying a pair for the base-changed morphisms. -/
 @[simp] theorem RelativeMorphism.ofBaseChange_base (q : Q' ⟶ Q)
@@ -203,7 +205,7 @@ noncomputable def RelativeMorphism.ofBaseChange (q : Q' ⟶ Q)
     (p : RelativeMorphism B S hS (pullback q z) (pullback q x) Q'
       (pullback.fst q z) (pullback.fst q x) T) :
     (RelativeMorphism.ofBaseChange q p).morphism =
-      (pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x := rfl
+      (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x := rfl
 
 /-- **The pair of Stacks 05Y1 for the base changes `z'` and `x'` along `q : Q' ⟶ Q` determined by
 a pair `(a, b)` for `z` and `x` together with a factorization `a = a' ≫ q` of its first
@@ -217,16 +219,16 @@ noncomputable def RelativeMorphism.baseChange (q : Q' ⟶ Q)
   base := a
   morphism :=
     pullback.lift (pullback.snd a (pullback.fst q z) ≫ pullback.fst q z)
-      ((pullbackBaseChangeIso q z a).hom ≫ (pullback.congrHom ha rfl).inv ≫ p.morphism) (by
+      ((CategoryTheory.Limits.pullbackBaseChangeIso q z a).hom ≫ (pullback.congrHom ha rfl).inv ≫ p.morphism) (by
         have h2 : (pullback.congrHom ha (rfl : z = z)).inv ≫ p.morphism ≫ x =
             pullback.snd (a ≫ q) z ≫ z := by
-          rw [p.commutes, ← Category.assoc, pullback.congrHom_inv_snd]
+          rw [p.commutes, ← Category.assoc, CategoryTheory.Limits.pullback.congrHom_inv_snd]
         calc (pullback.snd a (pullback.fst q z) ≫ pullback.fst q z) ≫ q
             = pullback.snd a (pullback.fst q z) ≫ pullback.snd q z ≫ z := by
               rw [Category.assoc, pullback.condition (f := q) (g := z)]
-          _ = (pullbackBaseChangeIso q z a).hom ≫ pullback.snd (a ≫ q) z ≫ z := by
-              simp only [pullbackBaseChangeIso_hom_snd_assoc]
-          _ = ((pullbackBaseChangeIso q z a).hom ≫ (pullback.congrHom ha rfl).inv ≫
+          _ = (CategoryTheory.Limits.pullbackBaseChangeIso q z a).hom ≫ pullback.snd (a ≫ q) z ≫ z := by
+              simp only [CategoryTheory.Limits.pullbackBaseChangeIso_hom_snd_assoc]
+          _ = ((CategoryTheory.Limits.pullbackBaseChangeIso q z a).hom ≫ (pullback.congrHom ha rfl).inv ≫
                 p.morphism) ≫ x := by
               rw [Category.assoc, Category.assoc, h2])
   commutes := pullback.lift_fst _ _ _
@@ -260,7 +262,7 @@ to `X`: it is the second component of the given pair. -/
 @[simp] theorem RelativeMorphism.baseChange_morphism_snd (q : Q' ⟶ Q)
     (p : RelativeMorphism B S hS Z X Q z x T) (a : T ⟶ Q') (ha : p.base = a ≫ q) :
     (RelativeMorphism.baseChange q p a ha).morphism ≫ pullback.snd q x =
-      (pullbackBaseChangeIso q z a).hom ≫ (pullback.congrHom ha rfl).inv ≫ p.morphism :=
+      (CategoryTheory.Limits.pullbackBaseChangeIso q z a).hom ≫ (pullback.congrHom ha rfl).inv ≫ p.morphism :=
   pullback.lift_snd _ _ _
 
 /-- **The two constructions are mutually inverse**, in the direction which forgets the
@@ -269,9 +271,9 @@ theorem RelativeMorphism.ofBaseChange_baseChange (q : Q' ⟶ Q)
     (p : RelativeMorphism B S hS Z X Q z x T) (a : T ⟶ Q') (ha : p.base = a ≫ q) :
     RelativeMorphism.ofBaseChange q (RelativeMorphism.baseChange q p a ha) = p := by
   refine RelativeMorphism.ext_of_base_eq ha.symm ?_
-  refine Eq.trans (congrArg (fun m => (pullbackBaseChangeIso q z a).inv ≫ m)
+  refine Eq.trans (congrArg (fun m => (CategoryTheory.Limits.pullbackBaseChangeIso q z a).inv ≫ m)
     (RelativeMorphism.baseChange_morphism_snd q p a ha)) ?_
-  rw [Iso.inv_hom_id_assoc, pullback.congrHom_inv_eq_symm_hom]
+  rw [Iso.inv_hom_id_assoc, CategoryTheory.Limits.pullback.congrHom_inv_eq_symm_hom]
   rfl
 
 /-- **A pair for the base-changed morphisms is determined by its first component together with
@@ -284,47 +286,47 @@ theorem RelativeMorphism.ofBaseChange_injective (q : Q' ⟶ Q)
       (pullback.fst q z) (pullback.fst q x) T} (hbase : p.base = p'.base)
     (h : RelativeMorphism.ofBaseChange q p = RelativeMorphism.ofBaseChange q p') : p = p' := by
   have h₀ : p.base ≫ q = p'.base ≫ q := congrArg (fun k => k ≫ q) hbase
-  have hm : (pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x =
+  have hm : (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x =
       (pullback.congrHom h₀ (rfl : z = z)).hom ≫
-        (pullbackBaseChangeIso q z p'.base).inv ≫ p'.morphism ≫ pullback.snd q x :=
+        (CategoryTheory.Limits.pullbackBaseChangeIso q z p'.base).inv ≫ p'.morphism ≫ pullback.snd q x :=
     RelativeMorphism.morphism_eq_of_eq h h₀
-  have hiso : (pullbackBaseChangeIso q z p.base).hom ≫
+  have hiso : (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).hom ≫
         (pullback.congrHom h₀ (rfl : z = z)).hom ≫
-          (pullbackBaseChangeIso q z p'.base).inv =
+          (CategoryTheory.Limits.pullbackBaseChangeIso q z p'.base).inv =
       (pullback.congrHom hbase (rfl : pullback.fst q z = pullback.fst q z)).hom := by
     refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_)
-    · simp only [Category.assoc, pullbackBaseChangeIso_inv_fst, pullback.congrHom_hom_fst,
-        pullbackBaseChangeIso_hom_fst]
-    · calc (pullbackBaseChangeIso q z p.base).hom ≫
+    · simp only [Category.assoc, CategoryTheory.Limits.pullbackBaseChangeIso_inv_fst, CategoryTheory.Limits.pullback.congrHom_hom_fst,
+        CategoryTheory.Limits.pullbackBaseChangeIso_hom_fst]
+    · calc (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).hom ≫
             (pullback.congrHom h₀ (rfl : z = z)).hom ≫
-              (pullbackBaseChangeIso q z p'.base).inv ≫
+              (CategoryTheory.Limits.pullbackBaseChangeIso q z p'.base).inv ≫
                 pullback.snd p'.base (pullback.fst q z) ≫ pullback.fst q z
-          = (pullbackBaseChangeIso q z p.base).hom ≫
+          = (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).hom ≫
               (pullback.congrHom h₀ (rfl : z = z)).hom ≫
-                (pullbackBaseChangeIso q z p'.base).inv ≫
+                (CategoryTheory.Limits.pullbackBaseChangeIso q z p'.base).inv ≫
                   pullback.fst p'.base (pullback.fst q z) ≫ p'.base := by
             rw [pullback.condition (f := p'.base) (g := pullback.fst q z)]
         _ = pullback.fst p.base (pullback.fst q z) ≫ p'.base := by
-            simp only [pullbackBaseChangeIso_inv_fst_assoc, pullback.congrHom_hom_fst_assoc,
-              pullbackBaseChangeIso_hom_fst_assoc]
+            simp only [CategoryTheory.Limits.pullbackBaseChangeIso_inv_fst_assoc, CategoryTheory.Limits.pullback.congrHom_hom_fst_assoc,
+              CategoryTheory.Limits.pullbackBaseChangeIso_hom_fst_assoc]
         _ = pullback.snd p.base (pullback.fst q z) ≫ pullback.fst q z := by
             rw [← hbase]
             exact pullback.condition
         _ = ((pullback.congrHom hbase (rfl : pullback.fst q z = pullback.fst q z)).hom ≫
               pullback.snd p'.base (pullback.fst q z)) ≫ pullback.fst q z := by
-            rw [pullback.congrHom_hom_snd]
-    · simp only [Category.assoc, pullbackBaseChangeIso_inv_snd, pullback.congrHom_hom_snd,
-        pullbackBaseChangeIso_hom_snd]
+            rw [CategoryTheory.Limits.pullback.congrHom_hom_snd]
+    · simp only [Category.assoc, CategoryTheory.Limits.pullbackBaseChangeIso_inv_snd, CategoryTheory.Limits.pullback.congrHom_hom_snd,
+        CategoryTheory.Limits.pullbackBaseChangeIso_hom_snd]
   refine RelativeMorphism.ext_of_base_eq hbase (pullback.hom_ext ?_ ?_)
   · rw [p.commutes, Category.assoc, p'.commutes, ← Category.assoc,
-      pullback.congrHom_hom_snd]
+      CategoryTheory.Limits.pullback.congrHom_hom_snd]
   · calc p.morphism ≫ pullback.snd q x
-        = (pullbackBaseChangeIso q z p.base).hom ≫
-            (pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x := by
+        = (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).hom ≫
+            (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv ≫ p.morphism ≫ pullback.snd q x := by
           rw [Iso.hom_inv_id_assoc]
-      _ = (pullbackBaseChangeIso q z p.base).hom ≫
+      _ = (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).hom ≫
             (pullback.congrHom h₀ (rfl : z = z)).hom ≫
-              (pullbackBaseChangeIso q z p'.base).inv ≫ p'.morphism ≫ pullback.snd q x := by
+              (CategoryTheory.Limits.pullbackBaseChangeIso q z p'.base).inv ≫ p'.morphism ≫ pullback.snd q x := by
           rw [hm]
       _ = (pullback.congrHom hbase (rfl : pullback.fst q z = pullback.fst q z)).hom ≫
             p'.morphism ≫ pullback.snd q x :=
@@ -350,9 +352,9 @@ theorem RelativeMorphism.restrict_ofBaseChange (q : Q' ⟶ Q) (t : T' ⟶ T)
     RelativeMorphism.restrict t (RelativeMorphism.ofBaseChange q p) =
       RelativeMorphism.ofBaseChange q (RelativeMorphism.restrict t p) := by
   have key : pullback.map (t ≫ p.base ≫ q) z (p.base ≫ q) z t (𝟙 Z) (𝟙 Q) (by simp) (by simp) ≫
-        (pullbackBaseChangeIso q z p.base).inv =
+        (CategoryTheory.Limits.pullbackBaseChangeIso q z p.base).inv =
       (pullback.congrHom (Category.assoc t p.base q).symm (rfl : z = z)).hom ≫
-        (pullbackBaseChangeIso q z (t ≫ p.base)).inv ≫
+        (CategoryTheory.Limits.pullbackBaseChangeIso q z (t ≫ p.base)).inv ≫
           pullback.map (t ≫ p.base) (pullback.fst q z) p.base (pullback.fst q z) t
             (𝟙 (pullback q z)) (𝟙 Q') (by simp) (by simp) := by
     refine pullback.hom_ext ?_ (pullback.hom_ext ?_ ?_)
@@ -449,7 +451,7 @@ noncomputable def relativeHomBaseChangeLift (q : Q' ⟶ Q)
       have hb : yonedaEquiv.symm (a.app U (W.map f w)) =
           yoneda.map f.unop ≫ yonedaEquiv.symm (a.app T w) :=
         (congrArg yonedaEquiv.symm (types_congr_hom (a.naturality f) w)).trans
-          (yonedaEquiv_symm_naturality (a.app T w) f.unop)
+          (CategoryTheory.yonedaEquiv_symm_naturality (a.app T w) f.unop)
       have ha' : (RelativeMorphism.restrict (yoneda.map f.unop)
             (H.sections T.unop (v.app T w))).base =
           (yoneda.map f.unop ≫ yonedaEquiv.symm (a.app T w)) ≫ q := by
@@ -886,3 +888,4 @@ theorem isPullback_relativeHomSheafOfBaseChange {Z X Q Q' : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

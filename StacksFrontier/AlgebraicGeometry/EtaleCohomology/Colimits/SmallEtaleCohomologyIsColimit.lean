@@ -314,7 +314,7 @@ private theorem exists_rep_and_exists_map_eq_zero_of_isColimit [IsDirected I (·
     (hc : IsColimit t) :
     (∀ y : t.pt, ∃ j z, t.ι.app j z = y) ∧
       ∀ j z, t.ι.app j z = 0 → ∃ k, ∃ f : j ⟶ k, F.map f z = 0 := by
-  let : PreservesFilteredColimitsOfSize.{v, v} (forget AddCommGrpCat.{u + 1}) :=
+  let : PreservesFilteredColimitsOfSize.{v, v} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
     preservesFilteredColimitsOfSize_of_univLE _
   refine ⟨Concrete.isColimit_exists_rep _ hc, fun j z hz => ?_⟩
   obtain ⟨k, f, g, hfg⟩ := Concrete.isColimit_exists_of_rep_eq _ hc z 0

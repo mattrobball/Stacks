@@ -54,7 +54,7 @@ theorem subsingleton_hom_derivedCategory_of_isEmpty {Y : Scheme.{u}} [IsEmpty Y]
       IsZero C := fun C => by
     rw [IsZero.iff_id_eq_zero]
     ext n : 1
-    exact (subsingleton_hom_of_isEmpty (Y := Y) (C.X n) (C.X n)).elim _ _
+    exact (AlgebraicGeometry.subsingleton_hom_of_isEmpty (Y := Y) (C.X n) (C.X n)).elim _ _
   have hA : IsZero A :=
     IsZero.of_iso (DerivedCategory.Q.map_isZero (hC _))
       (DerivedCategory.Q.objObjPreimageIso A).symm
@@ -355,7 +355,7 @@ theorem exists_restrictHom_eq_of_le_sup {U V Y : X.Opens} (hU : U ≤ Y) (hV : V
       restrictHom K E (inf_le_right : U ⊓ V ≤ V) b) :
     ∃ φ : OpenHom K E Y, restrictHom K E hU φ = a ∧ restrictHom K E hV φ = b :=
   exists_factorHom_eq_of_isPullback _ _ _ _
-    (Scheme.isPullback_toShHom (isPullback_opens_inf_le hU hV)) (range_homOfLE_union hU hV hY)
+    (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf_le hU hV)) (range_homOfLE_union hU hV hY)
     Y.ι.toLRSHom.toShHom U.ι.toLRSHom.toShHom V.ι.toLRSHom.toShHom (U ⊓ V).ι.toLRSHom.toShHom
     _ _ _ _ K E a b hab
 
@@ -369,7 +369,7 @@ theorem eq_of_restrictHom_eq_of_le_sup {U V Y : X.Opens} (hU : U ≤ Y) (hV : V 
     (φ ψ : OpenHom K E Y) (h₁ : restrictHom K E hU φ = restrictHom K E hU ψ)
     (h₂ : restrictHom K E hV φ = restrictHom K E hV ψ) : φ = ψ :=
   eq_of_factorHom_eq_of_isPullback _ _ _ _
-    (Scheme.isPullback_toShHom (isPullback_opens_inf_le hU hV)) (range_homOfLE_union hU hV hY)
+    (AlgebraicGeometry.Scheme.isPullback_toShHom (isPullback_opens_inf_le hU hV)) (range_homOfLE_union hU hV hY)
     Y.ι.toLRSHom.toShHom U.ι.toLRSHom.toShHom V.ι.toLRSHom.toShHom (U ⊓ V).ι.toLRSHom.toShHom
     _ _ (congrArg (fun m : (U ⊓ V).toScheme ⟶ X ↦ m.toLRSHom.toShHom)
       (X.homOfLE_ι (inf_le_right : U ⊓ V ≤ V))) K E hW φ ψ h₁ h₂

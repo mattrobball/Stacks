@@ -47,17 +47,17 @@ theorem exists_iso_comp_eq_specialFiberMap
     {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of S.R)) [IsProper pY] (c : S.X ⟶ Y)
     (hc : c ≫ pY = S.X_to_R) [IsProper c] (_hsurj : Function.Surjective c)
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom))
-    (h : Y₀ ⟶ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
+    (h : Y₀ ⟶ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))) [IsFinite h]
     (hh : c₀ ≫ h = S.specialFiberMap pY c hc)
     (hgen : IsIso (S.genericFiberMap pY c hc)) :
-    ∃ e : Y₀ ≅ pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))),
+    ∃ e : Y₀ ≅ Limits.pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))),
       c₀ ≫ e.hom = S.specialFiberMap pY c hc := by
   have hepi := S.epi_unitToPushforwardUnit_specialFiberMap hc₀ pY c hc hO h hh hgen
   have hmono := S.mono_unitToPushforwardUnit_specialFiberMap pY c hc hO
   have hk : IsIso (SheafOfModules.unitToPushforwardObjUnit
       (S.specialFiberMap pY c hc).toRingCatSheafHom) :=
     isIso_of_mono_of_epi (C := Scheme.Modules _)
-      (Scheme.Modules.unitToPushforwardUnit (S.specialFiberMap pY c hc))
+      (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (S.specialFiberMap pY c hc))
   rw [← hh] at hk
   have hhO := Stacks.Curves.StableModel.isIso_unitToPushforwardObjUnit_of_comp c₀ h
     hc₀.isIso_unitToPushforwardObjUnit hk

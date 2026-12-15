@@ -187,16 +187,16 @@ end Stacks.PresentedBijectivity
 
 namespace Crystalline.GlobalCrystallineSituation.Thickening
 
-variable {S : GlobalCrystallineSituation.{u}} {A B : Thickening S}
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}} {A B : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S}
 
 /-- The comparison of structure sheaves for the restriction to the ambient scheme of an object is
 the identity: the restriction of `𝒪_{X/S}` to the opens of the ambient scheme *is* its restriction
 along the restriction functor. -/
-noncomputable def restrictOpenStructureHom (A : Thickening S) :
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenStructureHom (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
     A.ringRestrictionSheaf ⟶
       (A.restrictOpenFunctor.sheafPushforwardContinuous RingCat.{u}
-        (Opens.grothendieckTopology ↥A.thickening.target.scheme) (topology S)).obj
-          (crystallineStructureSheaf S) :=
+        (Opens.grothendieckTopology ↥A.thickening.target.scheme) (Stacks.Crystalline.GlobalCrystallineSituation.topology S)).obj
+          (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S) :=
   𝟙 _
 
 /-- **The restriction `F ↦ F_T` of [Stacks, Tag 07IQ] as a functor, at an arbitrary module
@@ -204,90 +204,90 @@ universe.**  It is the pushforward of sheaves of modules along the restriction f
 object; at the module universe `u` it is
 `Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf`, by
 `Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor_obj`. -/
-noncomputable def moduleRestrictionSheafFunctor (A : Thickening S) :
-    SheafOfModules.{m} (crystallineStructureSheaf S) ⥤
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    SheafOfModules.{m} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S) ⥤
       SheafOfModules.{m} A.ringRestrictionSheaf :=
-  SheafOfModules.pushforward.{m} (restrictOpenStructureHom A)
+  SheafOfModules.pushforward.{m} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenStructureHom A)
 
 /-- At the module universe `u`, the restriction functor sends a sheaf of `𝒪_{X/S}`-modules `M` to
 `moduleRestrictionSheaf M A`. -/
 @[simp]
-theorem moduleRestrictionSheafFunctor_obj
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (A : Thickening S) :
-    (moduleRestrictionSheafFunctor.{u} A).obj M = moduleRestrictionSheaf M A := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor_obj
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} A).obj M = Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M A := rfl
 
 /-- **Restriction to the ambient scheme preserves colimits of size `u + 1`**, the size in which a
 global presentation on the big crystalline site is indexed.  The restriction functor is continuous
 and cocontinuous, so this is
 `Stacks.SheafOfModules.pushforward_preservesColimits`; the four sheafification hypotheses are
 discharged here, inside a statement mentioning only the module universe `u + 1`. -/
-theorem preservesColimitsOfSize_moduleRestrictionSheafFunctor (A : Thickening S) :
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_moduleRestrictionSheafFunctor (A : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S) :
     PreservesColimitsOfSize.{u + 1, u + 1}
-      (show SheafOfModules.{u + 1} (crystallineStructureSheaf S) ⥤
+      (show SheafOfModules.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S) ⥤
           SheafOfModules.{u + 1} A.ringRestrictionSheaf from
-        moduleRestrictionSheafFunctor.{u + 1} A) := by
-  have _ : HasSheafify (topology S) AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
-  have _ : (topology S).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
+        Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} A) := by
+  have _ : HasSheafify (Stacks.Crystalline.GlobalCrystallineSituation.topology S) AddCommGrpCat.{u + 1} :=
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  have _ : (Stacks.Crystalline.GlobalCrystallineSituation.topology S).WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u + 1, u} _
   have _ : HasSheafify (Opens.grothendieckTopology ↥A.thickening.target.scheme)
       AddCommGrpCat.{u + 1} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
+    Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
   have _ : GrothendieckTopology.WEqualsLocallyBijective
       (Opens.grothendieckTopology ↥A.thickening.target.scheme) AddCommGrpCat.{u + 1} :=
-    AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
+    Stacks.AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
   exact Stacks.SheafOfModules.pushforward_preservesColimits.{u, u, u + 1, u + 1, u, u}
-    A.restrictOpenFunctor (restrictOpenStructureHom A)
+    A.restrictOpenFunctor (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenStructureHom A)
 
 /-- **The `f`-map of [Stacks, Tag 07IQ] at an arbitrary module universe.** -/
-noncomputable def moduleFMapSheafOfUniv
-    (M : SheafOfModules.{m} (crystallineStructureSheaf S)) (g : A ⟶ B) :
-    (moduleRestrictionSheafFunctor.{m} B).obj M ⟶
-      (SheafOfModules.pushforward.{m} (ringRestrictionSheafFMap g)).obj
-        ((moduleRestrictionSheafFunctor.{m} A).obj M) :=
-  ⟨PresheafOfModules.pushforwardOfNatTrans (restrictOpenFunctorMap g) (crisRing S) M.val⟩
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheafOfUniv
+    (M : SheafOfModules.{m} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (g : A ⟶ B) :
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} B).obj M ⟶
+      (SheafOfModules.pushforward.{m} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).obj
+        ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} A).obj M) :=
+  ⟨Stacks.PresheafOfModules.pushforwardOfNatTrans (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenFunctorMap g) (Stacks.Crystalline.GlobalCrystallineSituation.crisRing S) M.val⟩
 
 /-- At the module universe `u`, `moduleFMapSheafOfUniv` is the `f`-map `moduleFMapSheaf`. -/
-theorem moduleFMapSheafOfUniv_eq (M : SheafOfModules.{u} (crystallineStructureSheaf S))
-    (g : A ⟶ B) : moduleFMapSheafOfUniv.{u} M g = moduleFMapSheaf M g := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheafOfUniv_eq (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
+    (g : A ⟶ B) : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheafOfUniv.{u} M g = Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf M g := rfl
 
 /-- **Composition with the `f`-map**, the transpose of postcomposition with the comparison map of
 sheaves of modules.  It is defined at an arbitrary module universe, and it mentions no pullback. -/
-noncomputable def fmapComp (M : SheafOfModules.{m} (crystallineStructureSheaf S)) (g : A ⟶ B)
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp (M : SheafOfModules.{m} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (g : A ⟶ B)
     (Z : SheafOfModules.{m} A.ringRestrictionSheaf) :
-    ((moduleRestrictionSheafFunctor.{m} A).obj M ⟶ Z) →
-      ((moduleRestrictionSheafFunctor.{m} B).obj M ⟶
-        (SheafOfModules.pushforward.{m} (ringRestrictionSheafFMap g)).obj Z) :=
-  fun k ↦ moduleFMapSheafOfUniv M g ≫
-    (SheafOfModules.pushforward.{m} (ringRestrictionSheafFMap g)).map k
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} A).obj M ⟶ Z) →
+      ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} B).obj M ⟶
+        (SheafOfModules.pushforward.{m} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).obj Z) :=
+  fun k ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheafOfUniv M g ≫
+    (SheafOfModules.pushforward.{m} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).map k
 
 /-- **Composition with the `f`-map is natural in the module**, contravariantly: this is
 `Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheaf_naturality` at an arbitrary
 module universe. -/
-theorem fmapComp_naturality {M N : SheafOfModules.{m} (crystallineStructureSheaf S)}
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp_naturality {M N : SheafOfModules.{m} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)}
     (ψ : M ⟶ N) (g : A ⟶ B) (Z : SheafOfModules.{m} A.ringRestrictionSheaf)
-    (k : (moduleRestrictionSheafFunctor.{m} A).obj N ⟶ Z) :
-    fmapComp M g Z ((moduleRestrictionSheafFunctor.{m} A).map ψ ≫ k) =
-      (moduleRestrictionSheafFunctor.{m} B).map ψ ≫ fmapComp N g Z k := by
-  have h : (moduleRestrictionSheafFunctor.{m} B).map ψ ≫ moduleFMapSheafOfUniv N g =
-      moduleFMapSheafOfUniv M g ≫
-        (SheafOfModules.pushforward.{m} (ringRestrictionSheafFMap g)).map
-          ((moduleRestrictionSheafFunctor.{m} A).map ψ) := by
+    (k : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} A).obj N ⟶ Z) :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp M g Z ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} A).map ψ ≫ k) =
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} B).map ψ ≫ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp N g Z k := by
+  have h : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} B).map ψ ≫ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheafOfUniv N g =
+      Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleFMapSheafOfUniv M g ≫
+        (SheafOfModules.pushforward.{m} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).map
+          ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{m} A).map ψ) := by
     apply SheafOfModules.Hom.ext
     ext W x
-    exact (PresheafOfModules.naturality_apply ψ.val (restrictOpenMap g W.unop).op x).symm
-  simp only [fmapComp, Functor.map_comp]
+    exact (PresheafOfModules.naturality_apply ψ.val (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.restrictOpenMap g W.unop).op x).symm
+  simp only [Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp, Functor.map_comp]
   rw [← Category.assoc, ← h, Category.assoc]
 
 /-- The transposition identity: composing with the `f`-map is the transpose of composing with the
 comparison map of sheaves of modules. -/
-theorem homEquiv_moduleComparisonSheaf_comp
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (g : A ⟶ B)
-    (Z : SheafOfModules.{u} A.ringRestrictionSheaf) (k : moduleRestrictionSheaf M A ⟶ Z) :
-    (SheafOfModules.pullbackPushforwardAdjunction.{u} (ringRestrictionSheafFMap g)).homEquiv
-        (moduleRestrictionSheaf M B) Z (moduleComparisonSheaf M g ≫ k) =
-      fmapComp.{u} M g Z k := by
-  rw [Adjunction.homEquiv_naturality_right, moduleComparisonSheaf, Equiv.apply_symm_apply]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.homEquiv_moduleComparisonSheaf_comp
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (g : A ⟶ B)
+    (Z : SheafOfModules.{u} A.ringRestrictionSheaf) (k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M A ⟶ Z) :
+    (SheafOfModules.pullbackPushforwardAdjunction.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).homEquiv
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M B) Z (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleComparisonSheaf M g ≫ k) =
+      Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u} M g Z k := by
+  rw [Adjunction.homEquiv_naturality_right, Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleComparisonSheaf, Equiv.apply_symm_apply]
   rfl
 
 /-- **The crystal condition at a morphism, tested without the pullback.**  The comparison map
@@ -298,32 +298,32 @@ map `F_T ⟶ Z` is a bijection onto the maps `F_{T'} ⟶ f_* Z`.
 Both sides of the equivalence are statements about the *same* morphism; what the right-hand side
 buys is that it names no pullback functor, so it transfers along a universe lift of the module
 sections, which the pullback does not. -/
-theorem isIso_moduleComparisonSheaf_iff_bijective_fmapComp
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (g : A ⟶ B) :
-    IsIso (moduleComparisonSheaf M g) ↔
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_moduleComparisonSheaf_iff_bijective_fmapComp
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (g : A ⟶ B) :
+    IsIso (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleComparisonSheaf M g) ↔
       ∀ Z : SheafOfModules.{u} A.ringRestrictionSheaf,
-        Function.Bijective (fmapComp.{u} M g Z) := by
+        Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u} M g Z) := by
   rw [isIso_iff_coyoneda_map_bijective]
   refine forall_congr' fun Z ↦ ?_
   have hE := Equiv.bijective ((SheafOfModules.pullbackPushforwardAdjunction.{u}
-    (ringRestrictionSheafFMap g)).homEquiv (moduleRestrictionSheaf M B) Z)
-  have hfun : (fun k : moduleRestrictionSheaf M A ⟶ Z ↦
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).homEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M B) Z)
+  have hfun : (fun k : Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M A ⟶ Z ↦
         (SheafOfModules.pullbackPushforwardAdjunction.{u}
-          (ringRestrictionSheafFMap g)).homEquiv (moduleRestrictionSheaf M B) Z
-            (moduleComparisonSheaf M g ≫ k)) = fmapComp.{u} M g Z :=
-    funext fun k ↦ homEquiv_moduleComparisonSheaf_comp M g Z k
+          (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).homEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheaf M B) Z
+            (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleComparisonSheaf M g ≫ k)) = Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u} M g Z :=
+    funext fun k ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.homEquiv_moduleComparisonSheaf_comp M g Z k
   rw [← hfun]
   exact (hE.of_comp_iff' _).symm
 
 /-- A universe lift of the module sections is bijective on morphisms: the lift is full and
 faithful. -/
-theorem bijective_uliftForPresentationMap {C₁ : Type u₁} [Category.{v₁} C₁]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_uliftForPresentationMap {C₁ : Type u₁} [Category.{v₁} C₁]
     {J : GrothendieckTopology C₁} {R : Sheaf J RingCat.{u}} (X Y : SheafOfModules.{u} R) :
     Function.Bijective fun k : X ⟶ Y ↦
-      SheafOfModules.uliftForPresentationMap.{u₁, v₁, u, u, u + 1} k :=
-  ⟨fun _ _ h ↦ SheafOfModules.uliftForPresentationMap_injective h,
-    fun v ↦ ⟨SheafOfModules.uliftForPresentationMapDown v,
-      SheafOfModules.uliftForPresentationMap_down v⟩⟩
+      Stacks.SheafOfModules.uliftForPresentationMap.{u₁, v₁, u, u, u + 1} k :=
+  ⟨fun _ _ h ↦ Stacks.SheafOfModules.uliftForPresentationMap_injective h,
+    fun v ↦ ⟨Stacks.SheafOfModules.uliftForPresentationMapDown v,
+      Stacks.SheafOfModules.uliftForPresentationMap_down v⟩⟩
 
 /-- **Composition with the `f`-map at the raised module universe, read on the universe lifts of
 the modules at the module universe `u`.**  This is
@@ -333,47 +333,47 @@ the lift *outside*, so that it composes with
 `SheafOfModules.uliftForPresentationMap` without the elaborator having to reconcile the two
 spellings each time.  The restriction to the ambient scheme and the pushforward along the map of
 ambient schemes are computed on sections, so the two spellings agree. -/
-noncomputable def fmapCompLift (N : SheafOfModules.{u} (crystallineStructureSheaf S))
+noncomputable def _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift (N : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
     (g : A ⟶ B) (Z : SheafOfModules.{u} A.ringRestrictionSheaf) :
-    (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
-          ((moduleRestrictionSheafFunctor.{u} A).obj N) ⟶
-        SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z) →
-      (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
-          ((moduleRestrictionSheafFunctor.{u} B).obj N) ⟶
-        SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
-          ((SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap g)).obj Z)) :=
-  fmapComp.{u + 1} (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1} N) g
-    (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)
+    (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
+          ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} A).obj N) ⟶
+        Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z) →
+      (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
+          ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} B).obj N) ⟶
+        Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1}
+          ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).obj Z)) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1} (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1} N) g
+    (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)
 
 /-- **Composition with the `f`-map commutes with a universe lift of the module sections.**  The
 restriction to the ambient scheme, the pushforward along the map of ambient schemes and the
 `f`-map are all computed on sections, so lifting the sections of the module and of the target
 commutes with all three; on sections both sides send a section to the lift of its image. -/
-theorem fmapCompLift_uliftForPresentationMap
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (g : A ⟶ B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift_uliftForPresentationMap
+    (N : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (g : A ⟶ B)
     (Z : SheafOfModules.{u} A.ringRestrictionSheaf)
-    (k : (moduleRestrictionSheafFunctor.{u} A).obj N ⟶ Z) :
-    fmapCompLift N g Z (SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} k) =
-      SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} (fmapComp.{u} N g Z k) := by
+    (k : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} A).obj N ⟶ Z) :
+    Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift N g Z (Stacks.SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} k) =
+      Stacks.SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u} N g Z k) := by
   apply SheafOfModules.Hom.ext
   ext W x
   rfl
 
 /-- **Composition with the `f`-map is bijective exactly when its universe lift is.** -/
-theorem bijective_fmapCompLift_iff (N : SheafOfModules.{u} (crystallineStructureSheaf S))
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_iff (N : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
     (g : A ⟶ B) (Z : SheafOfModules.{u} A.ringRestrictionSheaf) :
-    Function.Bijective (fmapCompLift N g Z) ↔ Function.Bijective (fmapComp.{u} N g Z) := by
-  have h₁ := bijective_uliftForPresentationMap.{u, u, u}
-    ((moduleRestrictionSheafFunctor.{u} A).obj N) Z
-  have h₂ := bijective_uliftForPresentationMap.{u, u, u}
-    ((moduleRestrictionSheafFunctor.{u} B).obj N)
-    ((SheafOfModules.pushforward.{u} (ringRestrictionSheafFMap g)).obj Z)
-  have hsq : (fmapCompLift N g Z) ∘
-        (fun k : (moduleRestrictionSheafFunctor.{u} A).obj N ⟶ Z ↦
-          SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} k) =
-      (fun k ↦ SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} k) ∘
-        (fmapComp.{u} N g Z) :=
-    funext fun k ↦ fmapCompLift_uliftForPresentationMap N g Z k
+    Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift N g Z) ↔ Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u} N g Z) := by
+  have h₁ := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_uliftForPresentationMap.{u, u, u}
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} A).obj N) Z
+  have h₂ := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_uliftForPresentationMap.{u, u, u}
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} B).obj N)
+    ((SheafOfModules.pushforward.{u} (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.ringRestrictionSheafFMap g)).obj Z)
+  have hsq : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift N g Z) ∘
+        (fun k : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u} A).obj N ⟶ Z ↦
+          Stacks.SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} k) =
+      (fun k ↦ Stacks.SheafOfModules.uliftForPresentationMap.{u, u, u, u, u + 1} k) ∘
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u} N g Z) :=
+    funext fun k ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift_uliftForPresentationMap N g Z k
   constructor
   · intro h
     refine (h₂.of_comp_iff' _).1 ?_
@@ -387,23 +387,23 @@ theorem bijective_fmapCompLift_iff (N : SheafOfModules.{u} (crystallineStructure
 /-- **Composition with the `f`-map is bijective at the structure sheaf**, at the raised module
 universe: the comparison map of `𝒪_{X/S}` is an isomorphism, by
 `Crystalline.GlobalCrystallineSituation.Thickening.isIso_moduleComparisonSheaf_unit`. -/
-theorem bijective_fmapCompLift_unit (g : A ⟶ B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_unit (g : A ⟶ B)
     (Z : SheafOfModules.{u} A.ringRestrictionSheaf) :
     Function.Bijective
-      (fmapCompLift (SheafOfModules.unit (crystallineStructureSheaf S)) g Z) :=
-  (bijective_fmapCompLift_iff _ g Z).2
-    ((isIso_moduleComparisonSheaf_iff_bijective_fmapComp _ g).1
-      (isIso_moduleComparisonSheaf_unit g) Z)
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift (SheafOfModules.unit (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) g Z) :=
+  (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_iff _ g Z).2
+    ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_moduleComparisonSheaf_iff_bijective_fmapComp _ g).1
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_moduleComparisonSheaf_unit g) Z)
 
 /-- Composition with the `f`-map at the raised universe, in its own spelling and in the spelling
 `Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift` gives it, are the same map. -/
-theorem bijective_fmapComp_uliftForPresentation_iff
-    (N : SheafOfModules.{u} (crystallineStructureSheaf S)) (g : A ⟶ B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapComp_uliftForPresentation_iff
+    (N : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (g : A ⟶ B)
     (Z : SheafOfModules.{u} A.ringRestrictionSheaf) :
-    Function.Bijective (fmapComp.{u + 1}
-        (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1} N) g
-        (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) ↔
-      Function.Bijective (fmapCompLift N g Z) :=
+    Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1}
+        (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1} N) g
+        (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) ↔
+      Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift N g Z) :=
   Iff.rfl
 
 /-- **A globally presented sheaf of `𝒪_{X/S}`-modules on `CRIS(X/S)` has bijective `f`-map
@@ -417,51 +417,51 @@ a pushforward along a continuous *and cocontinuous* functor, and composition wit
 bijective at `𝒪_{X/S}`; the two abstract steps are
 `Stacks.PresentedBijectivity.bijective_of_cofan` and
 `Stacks.PresentedBijectivity.bijective_of_cofork`. -/
-theorem bijective_fmapCompLift_of_hasGlobalPresentation
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S))
-    (hM : M.HasGlobalPresentation) (g : A ⟶ B)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_of_hasGlobalPresentation
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))
+    (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) (g : A ⟶ B)
     (Z : SheafOfModules.{u} A.ringRestrictionSheaf) :
-    Function.Bijective (fmapCompLift M g Z) := by
-  have hA := preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} A
-  have hB := preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} B
-  have hshrink : ∀ C : Thickening S, PreservesColimitsOfSize.{0, 0}
-      (show SheafOfModules.{u + 1} (crystallineStructureSheaf S) ⥤
+    Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapCompLift M g Z) := by
+  have hA := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} A
+  have hB := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} B
+  have hshrink : ∀ C : Stacks.Crystalline.GlobalCrystallineSituation.Thickening S, PreservesColimitsOfSize.{0, 0}
+      (show SheafOfModules.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S) ⥤
         SheafOfModules.{u + 1} C.ringRestrictionSheaf from
-          moduleRestrictionSheafFunctor.{u + 1} C) := fun C ↦
-    have := preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} C
+          Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} C) := fun C ↦
+    have := Stacks.Crystalline.GlobalCrystallineSituation.Thickening.preservesColimitsOfSize_moduleRestrictionSheafFunctor.{u} C
     preservesColimitsOfSize_shrink _
-  refine (bijective_fmapComp_uliftForPresentation_iff M g Z).1 ?_
+  refine (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapComp_uliftForPresentation_iff M g Z).1 ?_
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hcoker⟩⟩ := hM
-  have hθ : ∀ {M' N' : SheafOfModules.{u + 1} (crystallineStructureSheaf S)} (ψ : M' ⟶ N')
-      (k : (moduleRestrictionSheafFunctor.{u + 1} A).obj N' ⟶
-        SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z),
-      fmapComp.{u + 1} M' g (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)
-          ((moduleRestrictionSheafFunctor.{u + 1} A).map ψ ≫ k) =
-        (moduleRestrictionSheafFunctor.{u + 1} B).map ψ ≫
-          fmapComp.{u + 1} N' g (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z) k :=
-    fun ψ k ↦ fmapComp_naturality ψ g _ k
-  have hunit : Function.Bijective (fmapComp.{u + 1}
-      (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
-        (SheafOfModules.unit (crystallineStructureSheaf S))) g
-      (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) :=
-    (bijective_fmapComp_uliftForPresentation_iff _ g Z).2 (bijective_fmapCompLift_unit g Z)
-  have hcofan : ∀ {I : Type (u + 1)} {U N : SheafOfModules.{u + 1} (crystallineStructureSheaf S)}
+  have hθ : ∀ {M' N' : SheafOfModules.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)} (ψ : M' ⟶ N')
+      (k : (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} A).obj N' ⟶
+        Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z),
+      Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1} M' g (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)
+          ((Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} A).map ψ ≫ k) =
+        (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} B).map ψ ≫
+          Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1} N' g (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z) k :=
+    fun ψ k ↦ Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp_naturality ψ g _ k
+  have hunit : Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1}
+      (Stacks.SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u + 1}
+        (SheafOfModules.unit (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S))) g
+      (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) :=
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapComp_uliftForPresentation_iff _ g Z).2 (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_unit g Z)
+  have hcofan : ∀ {I : Type (u + 1)} {U N : SheafOfModules.{u + 1} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)}
       (ι : I → (U ⟶ N)), IsColimit (Cofan.mk (f := fun _ : I ↦ U) N ι) →
-      Function.Bijective (fmapComp.{u + 1} U g
-        (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) →
-      Function.Bijective (fmapComp.{u + 1} N g
-        (SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) :=
+      Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1} U g
+        (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) →
+      Function.Bijective (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.fmapComp.{u + 1} N g
+        (Stacks.SheafOfModules.uliftForPresentation.{u, u, u, u, u + 1} Z)) :=
     fun ι h ↦ Stacks.PresentedBijectivity.bijective_of_cofan hθ ι
-      ((Cofan.isColimitMapCoconeEquiv (moduleRestrictionSheafFunctor.{u + 1} A) _
+      ((Cofan.isColimitMapCoconeEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} A) _
         (Cofan.mk _ ι)) (isColimitOfPreserves _ h))
-      ((Cofan.isColimitMapCoconeEquiv (moduleRestrictionSheafFunctor.{u + 1} B) _
+      ((Cofan.isColimitMapCoconeEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} B) _
         (Cofan.mk _ ι)) (isColimitOfPreserves _ h))
   have hQbij := hcofan κ hQ hunit
   have hab' : a ≫ b = 0 ≫ b := by rw [hab, zero_comp]
   exact Stacks.PresentedBijectivity.bijective_of_cofork hθ
-    (isColimitMapCoconeCoforkEquiv (moduleRestrictionSheafFunctor.{u + 1} A) hab'
+    (isColimitMapCoconeCoforkEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} A) hab'
       (isColimitOfPreserves _ hcoker))
-    (isColimitMapCoconeCoforkEquiv (moduleRestrictionSheafFunctor.{u + 1} B) hab'
+    (isColimitMapCoconeCoforkEquiv (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.moduleRestrictionSheafFunctor.{u + 1} B) hab'
       (isColimitOfPreserves _ hcoker)) (hcofan ι hP hunit) hQbij.1
 
 /-- **Stacks Project, Tag 07IT, the implication (1) ⇒ (2)(b) for a globally presented module:** a
@@ -470,12 +470,12 @@ sheaf of `𝒪_{X/S}`-modules on `CRIS(X/S)` with a global presentation is a cry
 `isIso_moduleComparisonSheaf_iff_bijective_fmapComp`, which names no pullback and therefore
 survives the universe lift of the module sections at which a global presentation on a crystalline
 site lives. -/
-theorem isSheafCrystal_of_hasGlobalPresentation
-    (M : SheafOfModules.{u} (crystallineStructureSheaf S)) (hM : M.HasGlobalPresentation) :
-    IsSheafCrystal M := fun _ _ g ↦
-  (isIso_moduleComparisonSheaf_iff_bijective_fmapComp M g).2 fun Z ↦
-    (bijective_fmapCompLift_iff M g Z).1
-      (bijective_fmapCompLift_of_hasGlobalPresentation M hM g Z)
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isSheafCrystal_of_hasGlobalPresentation
+    (M : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.crystallineStructureSheaf S)) (hM : (Stacks.SheafOfModules.HasGlobalPresentation M)) :
+    Stacks.Crystalline.GlobalCrystallineSituation.IsSheafCrystal M := fun _ _ g ↦
+  (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.isIso_moduleComparisonSheaf_iff_bijective_fmapComp M g).2 fun Z ↦
+    (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_iff M g Z).1
+      (Stacks.Crystalline.GlobalCrystallineSituation.Thickening.bijective_fmapCompLift_of_hasGlobalPresentation M hM g Z)
 
 end Crystalline.GlobalCrystallineSituation.Thickening
 

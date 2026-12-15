@@ -72,13 +72,13 @@ inverse graded ring homomorphisms between `𝒜` and `ℬ`, `Hᵠ(Proj ℬ, 𝒪
 `Hᵠ(Proj 𝒜, 𝒪(d))` does. -/
 public theorem isZero_Hgroup_twistingSheaf_iff_of_inverse (ψ : 𝒜 →+*ᵍ ℬ) (χ : ℬ →+*ᵍ 𝒜)
     (hψχ : ∀ b, ψ (χ b) = b) (hχψ : ∀ a, χ (ψ a) = a) (d : ℤ) (q : ℕ) :
-    IsZero (Hgroup (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q (twistingSheaf ℬ d)) ↔
-      IsZero (Hgroup (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ q (twistingSheaf 𝒜 d)) := by
+    IsZero (Hgroup (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q (ProjectiveSpectrum.Proj.twistingSheaf ℬ d)) ↔
+      IsZero (Hgroup (AlgebraicGeometry.Proj 𝒜).ringCatSheaf ⊤ q (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d)) := by
   have htw := isIso_twistMap_of_inverse ψ χ hψχ hχψ d
   have := isIso_projMap_of_inverse ψ χ hψχ hχψ
   let e := asIso (AlgebraicGeometry.Proj.map ψ (irrelevant_le_map_of_inverse ψ χ hψχ))
   refine Iff.trans ?_ (Stacks.Cohomology.SchemeIso.isZero_Hgroup_pullback_iff e
-    (twistingSheaf 𝒜 d) q)
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 d) q)
   exact Iso.isZero_iff ((Hfunctor (AlgebraicGeometry.Proj ℬ).ringCatSheaf ⊤ q).mapIso
     (@asIso _ _ _ _ (Stacks.ProjTwistComparison.twistMap ψ (irrelevant_le_map_of_inverse ψ χ hψχ) d)
       htw)).symm

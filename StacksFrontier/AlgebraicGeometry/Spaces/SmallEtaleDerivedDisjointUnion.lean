@@ -80,15 +80,17 @@ stated for the standard model, is made at the use site.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w v v₁ v₂ u u₁ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section PiOfUnitFan
 
@@ -140,6 +142,7 @@ theorem isIso_proj_of_isZero {c : Fan f} (hc : IsLimit c) (i : ι)
 end CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section PiOfUnitFan
 
@@ -167,7 +170,7 @@ theorem isEquivalence_pi'_of_isLimit_unit [HasLimitsOfShape (Discrete ι) A]
   have : (Functor.pi' L).Faithful := hff.faithful
   refine { essSurj := ⟨fun N => ⟨∏ᶜ fun j => (R j).obj (N j), ⟨Pi.isoMk fun i => ?_⟩⟩⟩ }
   have hπ : IsIso ((L i).map (Pi.π (fun j => (R j).obj (N j)) i)) :=
-    isIso_proj_of_isZero (isLimitOfHasProductOfPreservesLimit (L i) _) i
+    Limits.isIso_proj_of_isZero (isLimitOfHasProductOfPreservesLimit (L i) _) i
       (fun j hj => hz i j (Ne.symm hj) (N j))
   exact @asIso _ _ _ _ ((L i).map (Pi.π (fun j => (R j).obj (N j)) i)) hπ ≪≫
     asIso ((adj i).counit.app (N i))
@@ -205,6 +208,7 @@ theorem bijective_pi_mapDerivedCategory_map {A : Type u₁} [Category.{v₁} A] 
 end CategoryTheory.Functor
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Opposite
 
@@ -238,7 +242,7 @@ theorem isZero_pushforward_pushforward_obj {C' : Type*} [Category* C']
     (φ : R' ⟶ (F.sheafPushforwardContinuous RingCat.{u₂} J' K).obj R'')
     (ψ : R'' ⟶ (G.sheafPushforwardContinuous RingCat.{u₂} K J).obj R)
     (N : SheafOfModules.{v₂} R) (h : ∀ W, (⊥ : Sieve (G.obj (F.obj W))) ∈ J (G.obj (F.obj W))) :
-    IsZero ((pushforward.{v₂} φ).obj ((pushforward.{v₂} ψ).obj N)) :=
+    IsZero ((_root_.SheafOfModules.pushforward.{v₂} φ).obj ((_root_.SheafOfModules.pushforward.{v₂} ψ).obj N)) :=
   isZero_of_isZero_presheaf_obj _ fun W => isZero_presheaf_obj_of_bot_mem N (h W.unop)
 
 end Zero
@@ -258,7 +262,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- **The counit of the adjoint pushforwards is an isomorphism when the unit of the adjunction of
 sites is.** -/
 theorem isIso_pushforwardPushforwardAdj_counit [IsIso adj.unit] :
-    IsIso (pushforwardPushforwardAdj.{v} adj φ ψ H₁ H₂).counit := by
+    IsIso (_root_.SheafOfModules.pushforwardPushforwardAdj.{v} adj φ ψ H₁ H₂).counit := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro M
   rw [← isIso_iff_of_reflects_iso _ (SheafOfModules.toSheaf.{v} S),
@@ -296,7 +300,7 @@ def isLimitFanUnitPushforwardPushforwardAdj (M : SheafOfModules.{v} R)
       (gk : Z ⟶ (F k).obj ((G k).obj U)),
       gi ≫ (adj i).counit.app U = gk ≫ (adj k).counit.app U → (⊥ : Sieve Z) ∈ K Z) :
     IsLimit (Fan.mk M fun k =>
-      (pushforwardPushforwardAdj.{v} (adj k) (φ k) (ψ k) (H₁ k) (H₂ k)).unit.app M) := by
+      (_root_.SheafOfModules.pushforwardPushforwardAdj.{v} (adj k) (φ k) (ψ k) (H₁ k) (H₂ k)).unit.app M) := by
   have : ReflectsLimitsOfShape (Discrete ι) (SheafOfModules.toSheaf.{v} R) :=
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   have : HasProducts.{v} (Dᵒᵖ ⥤ AddCommGrpCat.{v}) := ⟨fun _ => functorCategoryHasLimitsOfShape⟩
@@ -309,20 +313,21 @@ def isLimitFanUnitPushforwardPushforwardAdj (M : SheafOfModules.{v} R)
   refine (isLimitMapConeFanMkEquiv ((SheafOfModules.toSheaf.{v} R ⋙
     sheafToPresheaf K AddCommGrpCat.{v}) ⋙
       (CategoryTheory.evaluation Dᵒᵖ AddCommGrpCat.{v}).obj U) _ _).symm ?_
-  exact M.isSheaf.isLimitFanSectionsOfDisjointArrows (fun k => (adj k).counit.app U.unop)
-    (hcov U.unop) (hmono U.unop) (hdisj U.unop)
+  exact (CategoryTheory.Presheaf.IsSheaf.isLimitFanSectionsOfDisjointArrows M.isSheaf (fun k => (adj k).counit.app U.unop)
+    (hcov U.unop) (hmono U.unop) (hdisj U.unop))
 
 end DisjointUnit
 
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
   etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Modules
 
@@ -395,7 +400,7 @@ theorem isEquivalence_pi'_etaleModulePullback [∀ k, Mono (j k).hom]
       have : IsIso (smallEtalePostcompBaseChangeAdjunction B S hS (j k) (hj k) (hrep k)).unit :=
         NatIso.isIso_of_isIso_app _
       exact SheafOfModules.isIso_pushforwardPushforwardAdj_counit _ _ _ _ _
-  refine Functor.isEquivalence_pi'_of_isLimit_unit
+  refine CategoryTheory.Functor.isEquivalence_pi'_of_isLimit_unit
     (fun k => etaleModulePullbackSmallBaseChangeAdjunction B S hS (j k) (hj k) (hrep k))
     (fun M => SheafOfModules.isLimitFanUnitPushforwardPushforwardAdj
       (fun k => smallEtalePostcompBaseChangeAdjunction B S hS (j k) (hj k) (hrep k))
@@ -444,7 +449,7 @@ theorem bijective_mapDerivedCategory_etaleModulePullback_map [∀ k, Mono (j k).
     Function.Bijective fun φ : K ⟶ E => fun k =>
       (etaleModulePullback.{u, u} B S hS (j k) (hj k)).mapDerivedCategory.map φ := by
   have := isEquivalence_pi'_etaleModulePullback B S hS j hj hrep hcov hdisj
-  exact Functor.bijective_pi_mapDerivedCategory_map _ K E
+  exact CategoryTheory.Functor.bijective_pi_mapDerivedCategory_map _ K E
 
 end Modules
 
@@ -516,7 +521,7 @@ theorem ofArrows_counit_mem_topology_of_isPullback_cofan (hj : ∀ k, IsEtale B 
   obtain ⟨W', q, hq, hz, -, hcover, -⟩ := Sheaf.exists_clopen_decomposition_of_isColimit_cofan
     (fun k => (BigFppfOver.topology B S hS).yoneda.map (w k)) hP U.obj.left g
   choose z hz using hz
-  have hqe : ∀ k, Etale ((BigFppfOver.toScheme B S hS).map (q k)) := fun k => by
+  have hqe : ∀ k, AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (q k)) := fun k => by
     have := hq k
     infer_instance
   let c : ι → SmallEtale B S hS V.obj := fun k => SmallEtale.ofEtaleMap U (q k) (hqe k)
@@ -571,10 +576,11 @@ theorem bijective_mapDerivedCategory_etaleModulePullback_map_of_isPullback_cofan
     Function.Bijective fun φ : K ⟶ E => fun k =>
       (etaleModulePullback.{u, u} B S hS (j k) (hj k)).mapDerivedCategory.map φ :=
   have := isEquivalence_pi'_etaleModulePullback_of_isPullback_cofan hW hsq hj
-  Functor.bijective_pi_mapDerivedCategory_map _ K E
+  CategoryTheory.Functor.bijective_pi_mapDerivedCategory_map _ K E
 
 end SchemeCoproduct
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

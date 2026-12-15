@@ -102,31 +102,31 @@ namespace CategoryTheory.ObjectProperty
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
 /-- Two weak Serre classes intersect in a weak Serre class. -/
-theorem isWeakSerreClass_inf_general (P Q : ObjectProperty C) [P.IsWeakSerreClass]
-    [Q.IsWeakSerreClass] :
-    ObjectProperty.IsWeakSerreClass (fun X ↦ P X ∧ Q X : ObjectProperty C) :=
-  (isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_inf_general (P Q : ObjectProperty C) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
+    [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass Q)] :
+    Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (fun X ↦ P X ∧ Q X : ObjectProperty C) :=
+  (Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
     ⟨⟨0, P.prop_of_isZero (isZero_zero C), Q.prop_of_isZero (isZero_zero C)⟩,
-      fun S hS h₀ h₁ h₃ h₄ ↦ ⟨P.prop_obj₂_of_exact S hS h₀.1 h₁.1 h₃.1 h₄.1,
-        Q.prop_obj₂_of_exact S hS h₀.2 h₁.2 h₃.2 h₄.2⟩⟩
+      fun S hS h₀ h₁ h₃ h₄ ↦ ⟨(Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact P S hS h₀.1 h₁.1 h₃.1 h₄.1),
+        (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact Q S hS h₀.2 h₁.2 h₃.2 h₄.2)⟩⟩
 
 /-- The inverse image of a weak Serre class along an exact functor between abelian categories is
 a weak Serre class. -/
-theorem isWeakSerreClass_inverseImage_general (P : ObjectProperty D) [P.IsWeakSerreClass]
+theorem _root_.Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage_general (P : ObjectProperty D) [(Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] :
-    (P.inverseImage F).IsWeakSerreClass :=
-  (isWeakSerreClass_iff_prop_obj₂_of_exact _).2
+    (Stacks.CategoryTheory.ObjectProperty.IsWeakSerreClass (P.inverseImage F)) :=
+  (Stacks.CategoryTheory.ObjectProperty.isWeakSerreClass_iff_prop_obj₂_of_exact _).2
     ⟨⟨0, P.prop_of_isZero (F.map_isZero (isZero_zero C))⟩, fun S hS h₀ h₁ h₃ h₄ ↦
-      P.prop_obj₂_of_exact ((F.mapComposableArrows 4).obj S)
-        (Stacks.ConstantSheaf.mapComposableArrows_exact F S hS) h₀ h₁ h₃ h₄⟩
+      (Stacks.CategoryTheory.ObjectProperty.prop_obj₂_of_exact P ((F.mapComposableArrows 4).obj S)
+        (Stacks.ConstantSheaf.mapComposableArrows_exact F S hS) h₀ h₁ h₃ h₄)⟩
 
 end CategoryTheory.ObjectProperty
 
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 variable (Λ : Type r) [Ring Λ] {X : Scheme.{u}}
 
@@ -134,10 +134,10 @@ variable (Λ : Type r) [Ring Λ] {X : Scheme.{u}}
 sheaves of `Λ`-modules on Mathlib's small étale site of `X` are sheaves on the small étale site of
 Tag 021B cut out of `B`; this functor is restriction along the dense subsite inclusion, the inverse
 of `AlgebraicGeometry.SmallEtale.sheafEquiv`, hence an equivalence. -/
-abbrev etaleModuleToBoundedSite (B : BigEtaleSite.{u}) (hX : B.Contains X) :
+abbrev etaleModuleToBoundedSite (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X) :
     EtaleModules.{u, r} Λ X ⥤
-      Sheaf (SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) r} Λ) :=
-  (SmallEtale.sheafEquiv B X hX
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B X hX) (ModuleCat.{max (u + 1) r} Λ) :=
+  (AlgebraicGeometry.SmallEtale.sheafEquiv B X hX
     (ModuleCat.{max (u + 1) r} Λ)).inverse
 
 /-- **Local constancy of finite type is the same in the two models** (Tag 093U). A sheaf of
@@ -147,23 +147,23 @@ inclusion `AlgebraicGeometry.SmallEtale.toEtaleSite` is a fully faithful dense s
 so `Stacks.ConstantSheaf.isFiniteTypeLocallyConstantModuleSheaf_sheafPushforwardContinuous_iff`
 applies. -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_etaleModuleToBoundedSite_iff
-    (B : BigEtaleSite.{u}) (hX : B.Contains X) (F : EtaleModules.{u, r} Λ X) :
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (hX : B.Contains X) (F : EtaleModules.{u, r} Λ X) :
     Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r}
-        (SmallEtale.topology B X hX) Λ ((etaleModuleToBoundedSite Λ B hX).obj F) ↔
+        (AlgebraicGeometry.SmallEtale.topology B X hX) Λ ((etaleModuleToBoundedSite Λ B hX).obj F) ↔
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r}
         X.smallEtaleTopology Λ F :=
   Stacks.ConstantSheaf.isFiniteTypeLocallyConstantModuleSheaf_sheafPushforwardContinuous_iff
-    (SmallEtale.topology B X hX) X.smallEtaleTopology (SmallEtale.toEtaleSite B X hX) Λ F
+    (AlgebraicGeometry.SmallEtale.topology B X hX) X.smallEtaleTopology (AlgebraicGeometry.SmallEtale.toEtaleSite B X hX) Λ F
 
 /-- **Constructible sheaves of `Λ`-modules** (Tag 03RW part (3)) in the model `EtaleModules Λ X`:
 the transport of the sheaf to the small étale site of Tag 021B of the canonical big étale site
 `AlgebraicGeometry.BigEtaleSite.containing X` is constructible in the sense of
 `AlgebraicGeometry.IsConstructibleModuleSheaf`. -/
 abbrev IsConstructibleEtaleModule : ObjectProperty (EtaleModules.{u, r} Λ X) := fun F ↦
-  IsConstructibleModuleSheaf (BigEtaleSite.containing X)
-    ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X)) Λ
-    ((etaleModuleToBoundedSite Λ (BigEtaleSite.containing X)
-      (BigEtaleSite.contains_containing X)).obj F)
+  AlgebraicGeometry.IsConstructibleModuleSheaf (AlgebraicGeometry.BigEtaleSite.containing X)
+    ((AlgebraicGeometry.BigEtaleSite.containing X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)) Λ
+    ((etaleModuleToBoundedSite Λ (AlgebraicGeometry.BigEtaleSite.containing X)
+      (AlgebraicGeometry.BigEtaleSite.contains_containing X)).obj F)
 
 /-- **`D_c(X_étale, Λ)`** (Tag 0GK2): the objects of `D(X_étale, Λ)` all of whose cohomology
 sheaves are constructible sheaves of `Λ`-modules. -/
@@ -183,22 +183,22 @@ ring `Λ`, the constructible sheaves of `Λ`-modules form a weak Serre subcatego
 `AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf` transported along the
 equivalence `Stacks.EtaleCohomology.etaleModuleToBoundedSite`. -/
 instance isWeakSerreClass_isConstructibleEtaleModule [IsNoetherianRing Λ] :
-    (IsConstructibleEtaleModule.{u, r} Λ (X := X)).IsWeakSerreClass :=
-  have := SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r}
-    (BigEtaleSite.containing X)
-    ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X)) Λ
-  have : (etaleModuleToBoundedSite Λ (BigEtaleSite.containing X)
-      (BigEtaleSite.contains_containing X)).Additive :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (IsConstructibleEtaleModule.{u, r} Λ (X := X))) :=
+  have := AlgebraicGeometry.SmallEtale.isWeakSerreClass_isConstructibleModuleSheaf.{u, r, r}
+    (AlgebraicGeometry.BigEtaleSite.containing X)
+    ((AlgebraicGeometry.BigEtaleSite.containing X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)) Λ
+  have : (etaleModuleToBoundedSite Λ (AlgebraicGeometry.BigEtaleSite.containing X)
+      (AlgebraicGeometry.BigEtaleSite.contains_containing X)).Additive :=
     -- instance search is slow on the initial-object route, which it tries before fullness
     have := Functor.preservesZeroMorphisms_of_full (etaleModuleToBoundedSite Λ
-      (BigEtaleSite.containing X) (BigEtaleSite.contains_containing X))
+      (AlgebraicGeometry.BigEtaleSite.containing X) (AlgebraicGeometry.BigEtaleSite.contains_containing X))
     Functor.additive_of_preserves_binary_products _
-  ObjectProperty.isWeakSerreClass_inverseImage_general
-    (fun G : Sheaf (SmallEtale.topology (BigEtaleSite.containing X) X
-        (BigEtaleSite.contains_containing X)) (ModuleCat.{max (u + 1) r} Λ) ↦
-      IsConstructibleModuleSheaf (BigEtaleSite.containing X)
-        ((BigEtaleSite.containing X).obj X (BigEtaleSite.contains_containing X)) Λ G)
-    (etaleModuleToBoundedSite Λ (BigEtaleSite.containing X) (BigEtaleSite.contains_containing X))
+  CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage_general
+    (fun G : Sheaf (AlgebraicGeometry.SmallEtale.topology (AlgebraicGeometry.BigEtaleSite.containing X) X
+        (AlgebraicGeometry.BigEtaleSite.contains_containing X)) (ModuleCat.{max (u + 1) r} Λ) ↦
+      AlgebraicGeometry.IsConstructibleModuleSheaf (AlgebraicGeometry.BigEtaleSite.containing X)
+        ((AlgebraicGeometry.BigEtaleSite.containing X).obj X (AlgebraicGeometry.BigEtaleSite.contains_containing X)) Λ G)
+    (etaleModuleToBoundedSite Λ (AlgebraicGeometry.BigEtaleSite.containing X) (AlgebraicGeometry.BigEtaleSite.contains_containing X))
 
 attribute [local instance] Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp in
 /-- The torsion condition of Section 0F7H on a sheaf of `Λ`-modules is the torsion condition on its
@@ -213,17 +213,17 @@ attribute [local instance] Stacks.Cohomology.SiteModules.site_hasSheafify_addCom
 /-- **Torsion sheaves of `Λ`-modules form a weak Serre subcategory**: they are the inverse image of
 the Serre class of torsion abelian sheaves along the exact forgetful functor. -/
 instance isWeakSerreClass_isTorsionEtaleModule :
-    ObjectProperty.IsWeakSerreClass (IsTorsionEtaleModule.{u, r} Λ X) :=
-  ObjectProperty.isWeakSerreClass_inverseImage_general
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (IsTorsionEtaleModule.{u, r} Λ X) :=
+  CategoryTheory.ObjectProperty.isWeakSerreClass_inverseImage_general
     (Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology)
     (_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, r} Λ X)
 
 /-- For a Noetherian ring `Λ`, the torsion constructible sheaves of `Λ`-modules form a weak Serre
 subcategory; `D^+_{tors, c}(X_étale, Λ)` is cut out by it. -/
 instance isWeakSerreClass_isTorsion_and_isConstructibleEtaleModule [IsNoetherianRing Λ] :
-    ObjectProperty.IsWeakSerreClass (fun F : EtaleModules.{u, r} Λ X ↦
+    CategoryTheory.ObjectProperty.IsWeakSerreClass (fun F : EtaleModules.{u, r} Λ X ↦
       IsTorsionEtaleModule Λ X F ∧ IsConstructibleEtaleModule Λ F) :=
-  ObjectProperty.isWeakSerreClass_inf_general _ _
+  CategoryTheory.ObjectProperty.isWeakSerreClass_inf_general _ _
 
 end Stacks.EtaleCohomology
 

@@ -82,13 +82,14 @@ the statements below carries a `HasRightDerivedFunctor` hypothesis.
 * [Stacks Project, Tag 0D5V](https://stacks.math.columbia.edu/tag/0D5V)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 universe w' w u
@@ -646,7 +647,7 @@ private lemma isIso_tildeRestrict_homologyMap_extend (f : Fin r → A) (i : Fin 
     have h2 : IsIso ((tildeRestrict V).map
         (HomologicalComplex.homologyMap (koszulIdealAugmentation f e) j)) :=
       (NatIso.isIso_map_iff
-        ((tildeRestrict V).mapHomologicalComplexHomologyIso (ComplexShape.down ℕ) j)
+        ((CategoryTheory.Functor.mapHomologicalComplexHomologyIso (tildeRestrict V) (ComplexShape.down ℕ) j))
         (koszulIdealAugmentation f e)).mp h1
     have hnat := HomologicalComplex.extendHomologyIso_hom_naturality
       (φ := koszulIdealAugmentation f e) (e := ComplexShape.embeddingDownNat)
@@ -697,7 +698,7 @@ private lemma isIso_jStar_homology_canonical (f : Fin r → A) (e : ℕ) (n : �
       ((DerivedCategory.homologyFunctor (SheafOfModules.{u} O) n).map
         ((derivedSheafify A).map w))) :=
     (NatIso.isIso_map_iff
-      (Functor.isoWhiskerRight (T.mapDerivedCategoryHomologyIso n) J) w).mpr step2
+      (Functor.isoWhiskerRight ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso T n)) J) w).mpr step2
   rw [canonicalKoszulToStructureSheaf_eq]
   exact (Functor.map_comp (DerivedCategory.homologyFunctor (SheafOfModules.{u} O) n ⋙ J)
     _ _).symm ▸ @IsIso.comp_isIso _ _ _ _ _ _ _ step3 (Functor.map_isIso _ _)
@@ -709,7 +710,7 @@ public lemma isIso_restrictionToUnion_map_canonical (f : Fin r → A) (e : ℕ) 
   have h : IsIso ((jStar (unionOfBasicOpens f)
       (Spec A).ringCatSheaf).mapDerivedCategory.map
         (canonicalKoszulToStructureSheaf f e)) := by
-    rw [Functor.isIso_mapDerivedCategory_map_iff]
+    rw [CategoryTheory.Functor.isIso_mapDerivedCategory_map_iff]
     intro n
     exact isIso_jStar_homology_canonical f e n
   exact (NatIso.isIso_map_iff (derivedRestrictionMapIso (unionOfBasicOpens f))
@@ -733,3 +734,4 @@ public lemma restrictionIsoOfUnion_inv (f : Fin r → A) (e : ℕ) :
 end Koszul.DerivedSystem
 
 end
+end Stacks

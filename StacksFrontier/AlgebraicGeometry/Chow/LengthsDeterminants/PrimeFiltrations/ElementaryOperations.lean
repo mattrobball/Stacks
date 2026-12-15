@@ -51,7 +51,9 @@ rather than by an element of `Fin l`, which is what the inductions over the filt
 
 noncomputable section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v w
 
@@ -665,3 +667,4 @@ private theorem symbol_units_smul
   simpa only [he] using h Finset.univ
 
 end Module.FiniteLength
+end Stacks

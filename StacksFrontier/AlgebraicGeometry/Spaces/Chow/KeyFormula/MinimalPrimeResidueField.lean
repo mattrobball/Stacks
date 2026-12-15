@@ -56,14 +56,16 @@ same functions in the residue field `κ(q')` at the generic point `q'` of the br
 * [Stacks Project, Tag 02MA](https://stacks.math.columbia.edu/tag/02MA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace Ring
+open scoped _root_.Ring
 
 /-! ### A localization at a prime which is a field -/
 
@@ -196,8 +198,9 @@ end Ring
 /-! ### At a generization of a point of a scheme -/
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {T : Scheme.{u}} {y z : T} (h : z ⤳ y)
+variable {T : AlgebraicGeometry.Scheme.{u}} {y z : T} (h : z ⤳ y)
 
 /-- The map `𝒪_{T, y} → κ(z)` at a generization `z ⤳ y`: the generization map of stalks followed
 by the residue map at `z`. -/
@@ -308,10 +311,11 @@ end AlgebraicGeometry.Scheme
 /-! ### The residue fields of `W ×_X Z` and of `W` -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (Z : PrimeDivisor B S hS X) (W : SmallEtale B S hS X)
     (q' : chartScheme (Z.baseChangeChart B S hS hX W))
@@ -335,8 +339,9 @@ theorem PrimeDivisor.baseChangeChartResidueFieldEquiv_residue
       (chartScheme (Z.baseChangeChart B S hS hX W)).residue q'
         ((Z.baseChangeChartProj B S hS hX W).stalkMap q' a) :=
   ConcreteCategory.congr_hom
-    (Scheme.residue_residueFieldMap (Z.baseChangeChartProj B S hS hX W) q') a
+    (AlgebraicGeometry.Scheme.residue_residueFieldMap (Z.baseChangeChartProj B S hS hX W) q') a
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

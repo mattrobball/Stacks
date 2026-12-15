@@ -28,9 +28,10 @@ lift to `Y_B` by [Stacks, Tag 0G7X]; the base change of the Čech model to `B` i
   is geometrically reduced.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.ProperFlatGlobalSections
 
 universe u
@@ -44,7 +45,7 @@ variable {R : Type u} [CommRing R]
 def FibreGeometricallyReducedAt {Y : Scheme.{u}} (g : Y ⟶ Spec (.of R)) (p : Ideal R) : Prop :=
   ∀ ⦃K : Type u⦄ [Field K] (ψ : R →+* K), RingHom.ker ψ = p →
     ∀ ⦃Z : Scheme.{u}⦄ (a : Z ⟶ Y) (b : Z ⟶ Spec (.of K)),
-      IsPullback a b g (Spec.map (CommRingCat.ofHom ψ)) → IsReduced Z
+      IsPullback a b g (Spec.map (CommRingCat.ofHom ψ)) → AlgebraicGeometry.IsReduced Z
 
 /-- The residue field of a local ring at its closed point, in the sense of `Ideal.ResidueField`,
 is the residue field of the local ring. -/
@@ -70,7 +71,7 @@ theorem degreeZeroCyclesSurjective_residueField {Y : Scheme.{u}} (g : Y ⟶ Spec
     {I : Type u} [Finite I] (U : I → Y.Opens) (hU : (⊤ : Y.Opens) = ⨆ i, U i)
     (hUaff : ∀ i, IsAffineOpen (U i)) :
     DegreeZeroCyclesSurjective (algebraMap R p.ResidueField)
-      (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)) := by
+      (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)) := by
   classical
   let Rp := Localization.AtPrime p
   let K := AlgebraicClosure p.ResidueField
@@ -92,27 +93,27 @@ theorem degreeZeroCyclesSurjective_residueField {Y : Scheme.{u}} (g : Y ⟶ Spec
   let gB := pullback.snd g (Spec.map (CommRingCat.ofHom φB))
   let qB := pullback.fst g (Spec.map (CommRingCat.ofHom φB))
   have : IsProper gB := inferInstance
-  have : IsReduced (gB.fiber (IsLocalRing.closedPoint B)) := by
+  have : AlgebraicGeometry.IsReduced (gB.fiber (IsLocalRing.closedPoint B)) := by
     refine hred ψ hker (Scheme.Hom.fiberι gB (IsLocalRing.closedPoint B) ≫ qB)
       (fiberToSpec gB (IsLocalRing.closedPoint B)) ?_
     have := (isPullback_fiberι_fiberToSpec gB (IsLocalRing.closedPoint B)).paste_horiz hsqB
     rwa [← Spec.map_comp, ← CommRingCat.ofHom_comp] at this
-  let UB : I → (pullback g (Spec.map (CommRingCat.ofHom φB))).Opens := fun i => qB ⁻¹ᵁ U i
-  have hUB : (⊤ : (pullback g (Spec.map (CommRingCat.ofHom φB))).Opens) = ⨆ i, UB i :=
+  let UB : I → (Limits.pullback g (Spec.map (CommRingCat.ofHom φB))).Opens := fun i => qB ⁻¹ᵁ U i
+  have hUB : (⊤ : (Limits.pullback g (Spec.map (CommRingCat.ofHom φB))).Opens) = ⨆ i, UB i :=
     top_eq_iSup_preimage qB U hU
   have hUBaff : ∀ i, IsAffineOpen (UB i) := isAffineOpen_preimage φB hsqB U hUaff
   have hSB : DegreeZeroCyclesSurjective (algebraMap B T)
-      (baseAlternatingCechComplex gB UB hUB (Scheme.unitModule _)) :=
+      (baseAlternatingCechComplex gB UB hUB (AlgebraicGeometry.Scheme.unitModule _)) :=
     degreeZeroCyclesSurjective_of_mem_span (algebraMap B T)
       (isPullback_fiberι_fiberToSpec gB (IsLocalRing.closedPoint B)) UB hUB hUBaff
       (mem_span_range_appTop_closedFibre gB)
   have hS' : DegreeZeroCyclesSurjective (algebraMap B T)
-      (extendScalarsCx φB (baseAlternatingCechComplex g U hU (Scheme.unitModule Y))) :=
-    hSB.of_iso ((baseAlternatingCechComplexBaseChangeIso φB hsqB (Scheme.unitModule Y) U hU
+      (extendScalarsCx φB (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y))) :=
+    hSB.of_iso ((baseAlternatingCechComplexBaseChangeIso φB hsqB (AlgebraicGeometry.Scheme.unitModule Y) U hU
       hUaff) ≪≫ baseAlternatingCechComplexMapIso gB UB hUB
-        (Scheme.Modules.pullbackUnitIso qB)).symm
+        (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso qB)).symm
   have hψS : DegreeZeroCyclesSurjective ψ
-      (baseAlternatingCechComplex g U hU (Scheme.unitModule Y)) :=
+      (baseAlternatingCechComplex g U hU (AlgebraicGeometry.Scheme.unitModule Y)) :=
     DegreeZeroCyclesSurjective.of_flat_comp φB hφB (algebraMap B T) hS'
   obtain ⟨ι, hι⟩ := exists_residueField_comp_eq p ψ hker
   rw [← hι] at hψS
@@ -138,3 +139,4 @@ theorem geometricallyReduced_of_fibreGeometricallyReducedAt {Y Yp : Scheme.{u}}
 end StacksDraft.Perfect.GeomReducedFibre
 
 end
+end Stacks

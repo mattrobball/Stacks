@@ -51,6 +51,7 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,7 +62,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -166,7 +167,7 @@ theorem exists_unique_lift_openSubspaceCounit (A : CrystallineThickening S)
 
 end CrystallineThickening
 
-open _root_.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
+open _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.CrystallineThickening
 
 /-- The hom bijection of the adjunction `u ⊣ (-)|_V`. -/
 def openSubspaceHomEquiv (B : CrystallineThickening (openSubspace S V))
@@ -271,3 +272,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

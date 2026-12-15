@@ -27,10 +27,11 @@ determines the map: any morphism `I ⊗_O F ⟶ K` satisfying it is equal to `c_
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -59,7 +60,7 @@ lemma extensionActionMap_unique
     (hi : FirstOrderThickening i)
     {F K : SheafOfModules.{w'}
       (Stacks.SheafOfModules.Tensor.ringSheaf ((pushforwardCommRingFunctor i.toToposHom).obj X.O))}
-    (E : Abelian.YonedaExtension
+    (E : CategoryTheory.Abelian.YonedaExtension
       ((SheafOfModules.restrictScalars
         ((sheafCompose Y.J (forget₂ CommRingCat RingCat)).map i.fSharp)).obj F)
       ((SheafOfModules.restrictScalars
@@ -89,3 +90,4 @@ lemma extensionActionMap_unique
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -58,14 +58,16 @@ comparison identity `h` is untouched, and its frontier remains
 * [Stacks Project, Tag 06Y1](https://stacks.math.columbia.edu/tag/06Y1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
 universe uR uA v
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 variable {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
 
@@ -255,3 +257,4 @@ public def extendScalarsLiftChainIso (K : CochainComplex (ModuleCat.{max uR uA v
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

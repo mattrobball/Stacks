@@ -48,9 +48,10 @@ of `HomologicalComplex₂.total` and the naturality of
 as `CochainComplex.KFlatBifunctor.rowComplexMap` instead of being inherited.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace StacksDraft.TotalSingleRow
 
@@ -82,6 +83,7 @@ lemma totalSingleRowUnit_naturality {W W' : CochainComplex A ℤ} (φ : W ⟶ W'
 end StacksDraft.TotalSingleRow
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A B D : Type*} [Category A] [Category B] [Category D]
   [Abelian A] [Abelian B] [Abelian D]
@@ -230,3 +232,4 @@ end CochainComplex.KFlatBifunctor
 
 
 end
+end Stacks

@@ -43,13 +43,15 @@ which both rest is shared, and it is taken from
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u v w
 
 namespace AlgebraicGeometry.RingedSite.Raised
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 
@@ -200,3 +202,4 @@ def homUnitShortComplexIso (k i n j : ℤ) (hi : i + 1 = n) (hj : n + 1 = j)
 end AlgebraicGeometry.RingedSite.Raised
 
 end
+end Stacks

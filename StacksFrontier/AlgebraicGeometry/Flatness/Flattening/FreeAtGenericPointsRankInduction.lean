@@ -32,13 +32,15 @@ a given rank.
 * [Stacks Project, Tag 05UC](https://stacks.math.columbia.edu/tag/05UC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace FreeAtGenericPointsSituation
 
@@ -47,17 +49,17 @@ open Stacks.Flatness
 variable (D : FreeAtGenericPointsSituation.{u})
 
 /-- The generic-point condition of rank `p`, as a property of morphisms into the base. -/
-def condProp (p : ℕ) : ∀ T : Scheme.{u}, (T ⟶ D.S) → Prop :=
+def condProp (p : ℕ) : ∀ T : AlgebraicGeometry.Scheme.{u}, (T ⟶ D.S) → Prop :=
   fun _ a ↦ D.Condition p (Over.mk a)
 
 /-- The generic-point condition of rank `p` is stable under precomposition. -/
-theorem condProp_comp (p : ℕ) {T T' : Scheme.{u}} (g : T' ⟶ T) (a : T ⟶ D.S)
+theorem condProp_comp (p : ℕ) {T T' : AlgebraicGeometry.Scheme.{u}} (g : T' ⟶ T) (a : T ⟶ D.S)
     (h : D.condProp p T a) : D.condProp p T' (g ≫ a) :=
   D.condition_of_hom p (Over.homMk g rfl : Over.mk (g ≫ a) ⟶ Over.mk a) h
 
 /-- The generic-point condition of rank `p` holds for a morphism if it holds on each member of an
 open cover of its source. -/
-theorem condProp_sheaf (p : ℕ) {T : Scheme.{u}} (a : T ⟶ D.S) {K : Type u} (O : K → T.Opens)
+theorem condProp_sheaf (p : ℕ) {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ D.S) {K : Type u} (O : K → T.Opens)
     (hO : ∀ t, ∃ k, t ∈ O k) (h : ∀ k, D.condProp p _ ((O k).ι ≫ a)) : D.condProp p T a :=
   D.condition_of_openCover p a O hO h
 
@@ -83,26 +85,26 @@ namespace Chart
 variable (c : D.Chart)
 
 /-- A morphism with image in the chart's base factors through it. -/
-theorem exists_lift {T : Scheme.{u}} (a : T ⟶ D.S) (ha : Set.range a.base ⊆ c.V) :
+theorem exists_lift {T : AlgebraicGeometry.Scheme.{u}} (a : T ⟶ D.S) (ha : Set.range a.base ⊆ c.V) :
     ∃ a' : T ⟶ c.V.toScheme, a' ≫ c.V.ι = a :=
-  ⟨IsOpenImmersion.lift c.V.ι a (by rwa [Scheme.Opens.range_ι]),
-    IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift c.V.ι a (by rwa [AlgebraicGeometry.Scheme.Opens.range_ι]),
+    AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- The residue field map at a point of the chart's base factors through the chart, and the
 rank condition at that point transfers along the factorization. -/
 private theorem exists_lift_residueField {s : D.S} (hs : s ∈ c.V) {q : ℕ} (hq : D.RankAt q s) :
-    ∃ a' : Spec (D.S.residueField s) ⟶ c.V.toScheme,
+    ∃ a' : AlgebraicGeometry.Spec (D.S.residueField s) ⟶ c.V.toScheme,
       a' ≫ c.V.ι = D.S.fromSpecResidueField s ∧ D.Condition q (Over.mk (a' ≫ c.V.ι)) := by
   obtain ⟨a', ha'⟩ := c.exists_lift (D.S.fromSpecResidueField s) (by
-    rw [Scheme.range_fromSpecResidueField]; simpa using hs)
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField]; simpa using hs)
   exact ⟨a', ha', by rw [ha']; exact hq⟩
 
 /-- A compact open of the base pulls back to a compact open of the chart's base. -/
 private theorem isCompact_preimage_ι {U : D.S.Opens} (hU : (U : Set D.S) ⊆ c.V)
-    (hUaff : IsAffineOpen U) :
+    (hUaff : AlgebraicGeometry.IsAffineOpen U) :
     IsCompact ((c.V.ι ⁻¹ᵁ U : c.V.toScheme.Opens) : Set c.V.toScheme) := by
   refine (c.V.ι.isOpenEmbedding.isInducing.isCompact_preimage_iff ?_).mpr hUaff.isCompact
-  rw [Scheme.Opens.range_ι]; exact hU
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hU
 
 /-- The ranks at the points of the chart's base are at most the chart's number of generators. -/
 theorem rankBound : D.RankBound c.V c.n := by
@@ -115,24 +117,24 @@ theorem rankBound : D.RankBound c.V c.n := by
 end Chart
 
 /-- The empty scheme represents a property which holds only over the empty scheme. -/
-theorem representsOn_empty {S : Scheme.{u}} (P : ∀ T : Scheme.{u}, (T ⟶ S) → Prop)
+theorem representsOn_empty {S : AlgebraicGeometry.Scheme.{u}} (P : ∀ T : AlgebraicGeometry.Scheme.{u}, (T ⟶ S) → Prop)
     (V : S.Opens)
-    (h : ∀ (T : Scheme.{u}) (a : T ⟶ S), Set.range a.base ⊆ V → (P T a ↔ IsEmpty T)) :
-    RepresentsOn P V (Scheme.emptyTo S) := by
+    (h : ∀ (T : AlgebraicGeometry.Scheme.{u}) (a : T ⟶ S), Set.range a.base ⊆ V → (P T a ↔ IsEmpty T)) :
+    RepresentsOn P V (AlgebraicGeometry.Scheme.emptyTo S) := by
   refine ⟨inferInstance, ?_, fun T a ha ↦ ?_⟩
   · rintro _ ⟨x, rfl⟩
     exact (IsEmpty.false x).elim
   · rw [h T a ha]
     constructor
     · intro hT
-      exact ⟨isInitialOfIsEmpty.to _, isInitialOfIsEmpty.hom_ext _ _⟩
+      exact ⟨AlgebraicGeometry.isInitialOfIsEmpty.to _, AlgebraicGeometry.isInitialOfIsEmpty.hom_ext _ _⟩
     · rintro ⟨b, -⟩
       exact ⟨fun t ↦ (IsEmpty.false (b.base t)).elim⟩
 
 /-- The morphism from the empty scheme is quasi-compact over every open. -/
-theorem qcOn_empty {S : Scheme.{u}} (V : S.Opens) : QCOn V (Scheme.emptyTo S) := by
+theorem qcOn_empty {S : AlgebraicGeometry.Scheme.{u}} (V : S.Opens) : QCOn V (AlgebraicGeometry.Scheme.emptyTo S) := by
   intro U _ _
-  rw [Set.eq_empty_of_isEmpty ((Scheme.emptyTo S).base ⁻¹' (U : Set S))]
+  rw [Set.eq_empty_of_isEmpty ((AlgebraicGeometry.Scheme.emptyTo S).base ⁻¹' (U : Set S))]
   exact isCompact_empty
 
 variable (D)
@@ -142,10 +144,10 @@ at most `n`, every generic-rank functor is represented over the chart's base by 
 granted the statement for all bounds below `n` over all opens. -/
 theorem exists_representsOn_chart (n : ℕ)
     (IH : ∀ m < n, ∀ W : D.S.Opens, D.RankBound W m → ∀ p : ℕ,
-      ∃ (Z : Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) W i ∧
+      ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) W i ∧
         (D.F.IsFinitePresentation → QCOn W i))
     (c : D.Chart) (hn : c.n ≤ n) (p : ℕ) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) c.V i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) c.V i ∧
       (D.F.IsFinitePresentation → QCOn c.V i) := by
   obtain ⟨Zc, ic, hic, hfp, hrep⟩ := c.exists_closedImmersion
   rcases lt_trichotomy p c.n with hlt | heq | hgt
@@ -174,7 +176,7 @@ theorem exists_representsOn_chart (n : ℕ)
         let pt := IsLocalRing.closedPoint (D.S.residueField s)
         have hpt : c.V.ι (a' pt) = s := by
           change (a' ≫ c.V.ι).base pt = s
-          rw [ha']; exact Scheme.fromSpecResidueField_apply _ _
+          rw [ha']; exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
         obtain ⟨v, hv, hvs⟩ := hs
         have : v = a' pt := c.V.ι.isOpenEmbedding.injective (hvs.trans hpt.symm)
         apply hv
@@ -188,14 +190,14 @@ theorem exists_representsOn_chart (n : ℕ)
       change c.V.ι (a' t) ∈ W'
       rw [hmemW']
       rintro ⟨w, hw⟩
-      obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := a') (g := ic) t w hw.symm
+      obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback (f := a') (g := ic) t w hw.symm
       have h1 : D.Condition p (Over.mk (pullback.fst a' ic ≫ a' ≫ c.V.ι)) :=
         D.condProp_comp p (pullback.fst a' ic) _ hP
       have h2 : D.Condition c.n (Over.mk (pullback.fst a' ic ≫ a' ≫ c.V.ι)) := by
         rw [← Category.assoc]
         exact (hrep _ _).mpr ⟨pullback.snd a' ic, pullback.condition.symm⟩
       exact absurd (D.eq_of_condition_of_condition h1 h2 z) hlt.ne
-    · have hlfp : LocallyOfFinitePresentation ic := hfp hF
+    · have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ic := hfp hF
       have hO : IsCompact (O : Set c.V.toScheme) := isCompact_compl_range_of_isClosedImmersion ic
       intro U hU hUaff
       have hUW' : IsCompact ((U ⊓ W' : D.S.Opens) : Set D.S) := by
@@ -211,7 +213,7 @@ theorem exists_representsOn_chart (n : ℕ)
           · rintro _ ⟨v, ⟨hvU, hv⟩, rfl⟩
             exact ⟨hvU, v, hv, rfl⟩
         rw [heq]; exact himg
-      obtain ⟨t, ht, htU⟩ := isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp
+      obtain ⟨t, ht, htU⟩ := AlgebraicGeometry.isCompact_and_isOpen_iff_finite_and_eq_biUnion_affineOpens.mp
         ⟨hUW', (U ⊓ W').isOpen⟩
       have hpre : i'.base ⁻¹' (U : Set D.S) = i'.base ⁻¹' ((U ⊓ W' : D.S.Opens) : Set D.S) := by
         ext z
@@ -239,10 +241,10 @@ theorem exists_representsOn_chart (n : ℕ)
       · rintro ⟨b, hb⟩
         exact ⟨b, (cancel_mono c.V.ι).mp (by rw [Category.assoc, hb])⟩
     · intro U hU hUaff
-      exact QuasiCompact.isCompact_preimage (f := ic) _ (c.V.ι ⁻¹ᵁ U).isOpen
+      exact AlgebraicGeometry.QuasiCompact.isCompact_preimage (f := ic) _ (c.V.ι ⁻¹ᵁ U).isOpen
         (c.isCompact_preimage_ι hU hUaff)
   · -- above the chart's rank: empty
-    refine ⟨∅, Scheme.emptyTo D.S, representsOn_empty _ _ fun T a ha ↦ ?_, fun _ ↦ qcOn_empty _⟩
+    refine ⟨∅, AlgebraicGeometry.Scheme.emptyTo D.S, representsOn_empty _ _ fun T a ha ↦ ?_, fun _ ↦ qcOn_empty _⟩
     constructor
     · intro h
       obtain ⟨a', rfl⟩ := c.exists_lift a ha
@@ -253,10 +255,10 @@ theorem exists_representsOn_chart (n : ℕ)
 /-- Local representatives of a generic-rank functor over an open cover glue, together with
 quasi-compactness. -/
 private theorem exists_representsOn_of_cover_qc (p : ℕ) (W : D.S.Opens) {J : Type u}
-    (V : J → D.S.Opens) (hV : ∀ j, V j ≤ W) (hcov : ∀ s ∈ W, ∃ j, s ∈ V j) (Z : J → Scheme.{u})
+    (V : J → D.S.Opens) (hV : ∀ j, V j ≤ W) (hcov : ∀ s ∈ W, ∃ j, s ∈ V j) (Z : J → AlgebraicGeometry.Scheme.{u})
     (i : ∀ j, Z j ⟶ D.S) (hrep : ∀ j, RepresentsOn (D.condProp p) (V j) (i j))
     (hqc : ∀ j, D.F.IsFinitePresentation → QCOn (V j) (i j)) :
-    ∃ (Z₀ : Scheme.{u}) (i₀ : Z₀ ⟶ D.S), RepresentsOn (D.condProp p) W i₀ ∧
+    ∃ (Z₀ : AlgebraicGeometry.Scheme.{u}) (i₀ : Z₀ ⟶ D.S), RepresentsOn (D.condProp p) W i₀ ∧
       (D.F.IsFinitePresentation → QCOn W i₀) := by
   obtain ⟨Z₀, i₀, h₀⟩ := exists_representsOn_of_cover (D.condProp p) (D.condProp_comp p)
     (D.condProp_sheaf p) W V hV hcov Z i hrep
@@ -272,7 +274,7 @@ theorem exists_representsOn_of_rankBound
     (hchart : ∀ (s : D.S) (W : D.S.Opens), s ∈ W → ∀ q, D.RankAt q s →
       ∃ c : D.Chart, s ∈ c.V ∧ c.V ≤ W ∧ c.n = q) :
     ∀ n : ℕ, ∀ W : D.S.Opens, D.RankBound W n → ∀ p : ℕ,
-      ∃ (Z : Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) W i ∧
+      ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) W i ∧
         (D.F.IsFinitePresentation → QCOn W i) := by
   intro n
   induction n using Nat.strong_induction_on with
@@ -295,7 +297,7 @@ theorem exists_representsOn_top
     (hexists : ∀ s : D.S, ∃ q, D.RankAt q s)
     (hchart : ∀ (s : D.S) (W : D.S.Opens), s ∈ W → ∀ q, D.RankAt q s →
       ∃ c : D.Chart, s ∈ c.V ∧ c.V ≤ W ∧ c.n = q) (p : ℕ) :
-    ∃ (Z : Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) ⊤ i ∧
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (i : Z ⟶ D.S), RepresentsOn (D.condProp p) ⊤ i ∧
       (D.F.IsFinitePresentation → QCOn ⊤ i) := by
   have hc : ∀ s : D.S, ∃ c : D.Chart, s ∈ c.V := by
     intro s
@@ -314,3 +316,4 @@ end FreeAtGenericPointsSituation
 end AlgebraicGeometry
 
 end
+end Stacks

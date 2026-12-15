@@ -61,40 +61,42 @@ canonical morphism needs a finiteness hypothesis on `X`, so both are stated with
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 035M.** The coproduct of the spectra of the residue fields at the
 generic points of the irreducible components of `X`. -/
 @[stacks 035M "the source scheme"]
-noncomputable def genericPointResidueSpectrum (X : Scheme.{u}) : Scheme.{u} :=
-  ∐ fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))
+noncomputable def genericPointResidueSpectrum (X : AlgebraicGeometry.Scheme.{u}) : AlgebraicGeometry.Scheme.{u} :=
+  ∐ fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))
 
 /-- **Stacks Project, Tag 035M.** The canonical morphism from the spectra of the residue fields
 at the generic points of `X` to `X`. -/
 @[stacks 035M "the morphism"]
-noncomputable def fromGenericPointResidueFields (X : Scheme.{u}) :
+noncomputable def fromGenericPointResidueFields (X : AlgebraicGeometry.Scheme.{u}) :
     genericPointResidueSpectrum X ⟶ X :=
   Sigma.desc fun η : genericPoints X ↦ X.fromSpecResidueField η.val
 
 /-- The canonical morphism from the generic-point residue fields restricts on each summand to
 the corresponding residue-field morphism. -/
 @[simp, reassoc]
-theorem genericPointResidueSpectrum_ι_fromGenericPointResidueFields (X : Scheme.{u})
+theorem genericPointResidueSpectrum_ι_fromGenericPointResidueFields (X : AlgebraicGeometry.Scheme.{u})
     (η : genericPoints X) :
-    Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) η ≫
+    Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) η ≫
       fromGenericPointResidueFields X = X.fromSpecResidueField η.val := Sigma.ι_comp_desc _ _
 
 /-- A morphism out of the coproduct of the generic-point residue spectra is the canonical one
 exactly when its restriction to every summand is the corresponding residue-field morphism. -/
-theorem eq_fromGenericPointResidueFields_iff (X : Scheme.{u})
+theorem eq_fromGenericPointResidueFields_iff (X : AlgebraicGeometry.Scheme.{u})
     (f : genericPointResidueSpectrum X ⟶ X) :
     f = fromGenericPointResidueFields X ↔
       ∀ η : genericPoints X,
-        Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) η ≫ f =
+        Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) η ≫ f =
           X.fromSpecResidueField η.val :=
   ⟨fun h η ↦ h ▸ genericPointResidueSpectrum_ι_fromGenericPointResidueFields X η,
     fun h ↦ Sigma.hom_ext _ _ fun η ↦ (h η).trans
@@ -103,7 +105,7 @@ theorem eq_fromGenericPointResidueFields_iff (X : Scheme.{u})
 /-- The generic points of `X` that lie in an open subscheme `U` are exactly the generic points
 of `U`: an irreducible component of `U` is the part lying in `U` of a unique irreducible
 component of `X` meeting `U`. -/
-noncomputable def genericPointsInOpenEquiv (X : Scheme.{u}) (U : X.Opens) :
+noncomputable def genericPointsInOpenEquiv (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens) :
     {η : genericPoints X // η.val ∈ U} ≃ genericPoints (U : Set X) := by
   classical
   let toOpen (η : {η : genericPoints X // η.val ∈ U}) : genericPoints (U : Set X) :=
@@ -146,13 +148,13 @@ noncomputable def genericPointsInOpenEquiv (X : Scheme.{u}) (U : X.Opens) :
 /-- The generic point of `U` corresponding to a generic point `η` of `X` lying in `U` is `η`
 itself, viewed as a point of `U`. -/
 @[simp]
-theorem genericPointsInOpenEquiv_val (X : Scheme.{u}) (U : X.Opens)
+theorem genericPointsInOpenEquiv_val (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (η : {η : genericPoints X // η.val ∈ U}) :
     ((genericPointsInOpenEquiv X U) η).val.val = η.val.val := rfl
 
 /-- The generic point of `X` corresponding to a generic point `η` of `U` is the image of `η` in
 `X`. -/
-theorem genericPointsInOpenEquiv_symm_val (X : Scheme.{u}) (U : X.Opens)
+theorem genericPointsInOpenEquiv_symm_val (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (η : genericPoints (U : Set X)) :
     ((genericPointsInOpenEquiv X U).symm η).val.val = η.val.val := by
   simpa only [genericPointsInOpenEquiv_val] using
@@ -161,11 +163,11 @@ theorem genericPointsInOpenEquiv_symm_val (X : Scheme.{u}) (U : X.Opens)
 
 /-- Every quasi-compact open in the coproduct of the generic-point residue spectra has finitely
 many irreducible components. -/
-theorem genericPointResidueSpectrum_finite_irreducibleComponents (X : Scheme.{u})
+theorem genericPointResidueSpectrum_finite_irreducibleComponents (X : AlgebraicGeometry.Scheme.{u})
     (U : (genericPointResidueSpectrum X).Opens)
     (hU : IsCompact (U : Set (genericPointResidueSpectrum X))) :
     (irreducibleComponents U).Finite := by
-  let e := sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))
+  let e := AlgebraicGeometry.sigmaMk (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))
   obtain ⟨s, t, hs, _, heq⟩ := (e.isCompact_preimage.mpr hU).sigma_exists_finite_sigma_eq
   have hfin : (U : Set (genericPointResidueSpectrum X)).Finite := by
     rw [← e.image_preimage (U : Set (genericPointResidueSpectrum X)), ← heq]
@@ -174,18 +176,18 @@ theorem genericPointResidueSpectrum_finite_irreducibleComponents (X : Scheme.{u}
   exact Set.toFinite _
 
 /-- The canonical morphism from the generic-point residue spectra to a scheme is dominant. -/
-instance fromGenericPointResidueFields_isDominant (X : Scheme.{u}) :
-    IsDominant (fromGenericPointResidueFields X) := by
-  rw [isDominant_iff, denseRange_iff_closure_range]
+instance fromGenericPointResidueFields_isDominant (X : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.IsDominant (fromGenericPointResidueFields X) := by
+  rw [AlgebraicGeometry.isDominant_iff, denseRange_iff_closure_range]
   apply Set.eq_univ_iff_forall.mpr
   intro x
   have hsub : genericPoints X ⊆ Set.range (fromGenericPointResidueFields X) := by
     intro η hη
     let η' : genericPoints X := ⟨η, hη⟩
-    refine ⟨sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val)))
-      ⟨η', (default : Spec (.of (X.residueField η'.val)))⟩, ?_⟩
-    rw [sigmaMk_mk]
-    change (Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.val))) η' ≫
+    refine ⟨AlgebraicGeometry.sigmaMk (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val)))
+      ⟨η', (default : AlgebraicGeometry.Spec (.of (X.residueField η'.val)))⟩, ?_⟩
+    rw [AlgebraicGeometry.sigmaMk_mk]
+    change (Sigma.ι (fun η : genericPoints X ↦ AlgebraicGeometry.Spec (.of (X.residueField η.val))) η' ≫
       fromGenericPointResidueFields X) default = η
     rw [genericPointResidueSpectrum_ι_fromGenericPointResidueFields,
       X.fromSpecResidueField_apply]
@@ -194,3 +196,4 @@ instance fromGenericPointResidueFields_isDominant (X : Scheme.{u}) :
   exact hcl (Set.mem_univ x)
 
 end AlgebraicGeometry.Scheme
+end Stacks

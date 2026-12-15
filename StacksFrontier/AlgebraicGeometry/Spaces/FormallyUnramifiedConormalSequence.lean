@@ -72,15 +72,17 @@ middle term `h^*Ω_{X/Y}` is written as the iterated inverse image `ι^*(h')^*Ω
 * [Stacks Project, Tag 0607](https://stacks.math.columbia.edu/tag/0607)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z' : AlgebraicSpaces B S hS} {Z : Subfunctor Z'.obj} {h' : Z' ⟶ X}
 
 /-- The sequence `𝒞_{Z/Z'} ⟶ ι^*Ω_{Z'/Y} ⟶ Ω_{Z/Y}` of the closed subspace `Z ⊂ Z'` over `Y`
@@ -185,3 +187,4 @@ end IsUniversalFirstOrderThickening
 end AlgebraicGeometry.Space
 
 end
+end Stacks

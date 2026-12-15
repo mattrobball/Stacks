@@ -68,8 +68,8 @@ model. Normalization is `Dualizing.IsNormalizedDualizingComplex.{u, 0}`, the rea
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -119,12 +119,12 @@ cochain complex `E` of `𝒪_X`-modules, is the degreewise stalk of `E` read in
 modules involved agree up to `AlgebraicGeometry.restrictScalarsStalkFunctorIso`. -/
 def derivedStalkFunctorObjIsoDerivedStalkOfComplex {X : Scheme.{u}} (x : X)
     (E : CochainComplex X.Modules ℤ) :
-    (derivedStalkFunctor x).obj (DerivedCategory.Q.obj E) ≅ derivedStalkOfComplex x E :=
+    (AlgebraicGeometry.derivedStalkFunctor x).obj (DerivedCategory.Q.obj E) ≅ derivedStalkOfComplex x E :=
   (Stacks.ModuleSkyscraper.modulesStalkFunctor X x).mapDerivedCategoryFactors.app E ≪≫
     DerivedCategory.Q.mapIso
       ((NatIso.mapHomologicalComplex
         (show Stacks.ModuleSkyscraper.modulesStalkFunctor X x ≅ modulesStalkFunctor x from
-          (restrictScalarsStalkFunctorIso x).symm) (ComplexShape.up ℤ)).app E)
+          (AlgebraicGeometry.restrictScalarsStalkFunctorIso x).symm) (ComplexShape.up ℤ)).app E)
 
 /-- **Normalization of a derived stalk is read off a dualizing model.** Let `ω` be a dualizing
 model of `K` over an affine open `U ∋ x`. Then the derived stalk of `K` at `x` is a normalized
@@ -135,14 +135,14 @@ theorem isNormalizedDualizingComplex_derivedStalkFunctor_iff {X : Scheme.{u}}
     (ω : DerivedCategory (ModuleCat.{u} Γ(X, U))) (hω : IsDualizingModelOn K hU ω)
     (x : X) (hx : x ∈ U) :
     letI : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-    Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor x).obj K) ↔
+    Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor x).obj K) ↔
       Dualizing.dualizingDimension.{u, u} ω (hU.primeIdealOf ⟨x, hx⟩) = 0 := by
   let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let E := DerivedCategory.Q.objPreimage K
   let e : DerivedCategory.Q.obj E ≅ K := DerivedCategory.Q.objObjPreimageIso K
   have key := isNormalizedDualizingComplex_derivedStalkOfComplex_shift_iff E ⟨e⟩ hU x hx ω hω 0
-  let iso : (derivedStalkFunctor x).obj K ≅ (derivedStalkOfComplex x E)⟦-(0 : ℤ)⟧ :=
-    (derivedStalkFunctor x).mapIso e.symm ≪≫ derivedStalkFunctorObjIsoDerivedStalkOfComplex x E ≪≫
+  let iso : (AlgebraicGeometry.derivedStalkFunctor x).obj K ≅ (derivedStalkOfComplex x E)⟦-(0 : ℤ)⟧ :=
+    (AlgebraicGeometry.derivedStalkFunctor x).mapIso e.symm ≪≫ derivedStalkFunctorObjIsoDerivedStalkOfComplex x E ≪≫
       ((shiftFunctorZero' (DerivedCategory (ModuleCat.{u} (X.presheaf.stalk x))) (-(0 : ℤ))
         neg_zero).app _).symm
   exact ⟨fun h => (key.1 ((Dualizing.isNormalizedDualizingComplex_congr.{u, u} iso).1
@@ -167,8 +167,8 @@ theorem isNormalizedDualizingComplex_derivedStalkFunctor_iff_of_isDualizingModel
     (hω : IsDualizingModelOn K hU ω)
     (hE : IsDualizingModelOn E (hU.preimage i) ((Dualizing.derivedHom.{u, u} (i.app U).hom).obj ω))
     (y : Y) (hy : i y ∈ U) :
-    Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor y).obj E) ↔
-      Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor (i y)).obj K) := by
+    Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor y).obj E) ↔
+      Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor (i y)).obj K) := by
   let : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   let : IsNoetherianRing Γ(Y, i ⁻¹ᵁ U) :=
     IsLocallyNoetherian.component_noetherian ⟨i ⁻¹ᵁ U, hU.preimage i⟩
@@ -200,12 +200,12 @@ theorem isNormalizedDualizingComplex_derivedStalk_derivedSheafHomExactSupport
     (K : DerivedCategory X.Modules) (hK : IsDualizingComplex K) (y : Y)
     (hnorm : letI := HasDerivedCategory.standard X.Modules
       letI := HasDerivedCategory.standard (ModuleCat.{u} (X.presheaf.stalk (i y)))
-      Dualizing.IsNormalizedDualizingComplex.{u, 0} ((derivedStalkFunctor (i y)).obj K)) :
+      Dualizing.IsNormalizedDualizingComplex.{u, 0} ((AlgebraicGeometry.derivedStalkFunctor (i y)).obj K)) :
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian i
     letI := HasDerivedCategory.standard Y.Modules
     letI := HasDerivedCategory.standard (ModuleCat.{u} (Y.presheaf.stalk y))
     Dualizing.IsNormalizedDualizingComplex.{u, 0}
-      ((derivedStalkFunctor y).obj ((LocallySmall.derivedSheafHomExactSupport i).obj K)) := by
+      ((AlgebraicGeometry.derivedStalkFunctor y).obj ((LocallySmall.derivedSheafHomExactSupport i).obj K)) := by
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian i
   obtain ⟨-, ⟨U, hU, rfl⟩, hyU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (i y)) isOpen_univ

@@ -45,9 +45,10 @@ quasi-isomorphisms — and `mapDerivedCategoryFactors` is natural, so both sides
 their composites with `Q(R(f))`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits
+open _root_.CategoryTheory Category Limits
 
 universe w₁ w₂ v₁ v₂ u₁ u₂
 
@@ -98,3 +99,4 @@ theorem CategoryTheory.Functor.Q_map_mapHomologicalComplex_eq_of_Q_map_eq {A : T
   rw [← hx, ← hy, h]
 
 end
+end Stacks

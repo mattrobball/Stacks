@@ -21,17 +21,19 @@ geometric connected components is one is connected.
 * [Stacks Project, Tag 0E0D](https://stacks.math.columbia.edu/tag/0E0D)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -52,7 +54,7 @@ theorem connectedPullback_of_numberGeometricConnectedComponents_eq_one
     ConnectedPullback B S hS f (yonedaEquiv.symm p.val.value) := by
   rw [numberGeometricConnectedComponents_eq B S hS hF hG f p] at h
   set P := points B S hS (Limits.pullback f (yonedaEquiv.symm p.val.value))
-  have hcard : Cardinal.mk (ConnectedComponents P) = 1 := Cardinal.toENat_eq_one.mp h
+  have hcard : Cardinal.mk (_root_.ConnectedComponents P) = 1 := Cardinal.toENat_eq_one.mp h
   have := Cardinal.le_one_iff_subsingleton.mp hcard.le
   obtain ⟨c⟩ := Cardinal.mk_ne_zero_iff.mp (hcard ▸ one_ne_zero)
   obtain ⟨x, -⟩ := ConnectedComponents.surjective_coe c
@@ -64,3 +66,4 @@ theorem connectedPullback_of_numberGeometricConnectedComponents_eq_one
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

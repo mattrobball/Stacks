@@ -29,17 +29,19 @@ same algebraically closed field: `p ∘ x̄ = ȳ`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A quasi-finite point over a field is closed.** Let `π : W ⟶ Spec K` be locally of finite
 type, with `K` a field, and let `w` be a point at which `π` is quasi-finite.  Then `w` is a
 closed point of `W`. -/
-theorem isClosed_singleton_of_quasiFiniteAt {W : Scheme.{u}} {K : Type u} [Field K]
-    (π : W ⟶ Spec (.of K)) [LocallyOfFiniteType π] {w : W} (hw : π.QuasiFiniteAt w) :
+theorem isClosed_singleton_of_quasiFiniteAt {W : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (π : W ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType π] {w : W} (hw : π.QuasiFiniteAt w) :
     IsClosed ({w} : Set W) := by
   have h := (hw.isClopen_singleton_asFiber).1
   rw [← (π.fiberHomeo (π w)).isClosed_image, Set.image_singleton] at h
@@ -49,15 +51,16 @@ theorem isClosed_singleton_of_quasiFiniteAt {W : Scheme.{u}} {K : Type u} [Field
     exact Subsingleton.elim _ _
   have hclosed : IsClosed (π ⁻¹' {π w}) := hfib ▸ isClosed_univ
   have e : π.fiberHomeo (π w) (π.asFiber w) = ⟨w, rfl⟩ := by
-    simp only [Scheme.Hom.asFiber, Homeomorph.apply_symm_apply]
+    simp only [AlgebraicGeometry.Scheme.Hom.asFiber, Homeomorph.apply_symm_apply]
   have := hclosed.isClosedMap_subtypeVal _ h
   rwa [e, Set.image_singleton] at this
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -98,7 +101,7 @@ theorem exists_geometricPoint_lift_of_isQuasiFiniteAt {X Y : (BigFppfOver B S hS
   obtain ⟨x', hx'1, hx'2⟩ := exists_points_of_isPullback B S hS hpb
     x (pt0.class B S hS _) (hx.trans hapt.symm)
   have hO' : IsAlgebraicSpace B S hS (yoneda.obj O) := isAlgebraicSpace_yoneda B S hS O
-  have hP : IsAlgebraicSpace B S hS (pullback p a) := isAlgebraicSpace_pullback B S hS p a hX hO' hY
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback p a) := isAlgebraicSpace_pullback B S hS p a hX hO' hY
   have hsndlft : IsLocallyOfFiniteType B S hS (pullback.snd p a) :=
     IsLocallyOfFiniteType.of_isPullback B S hS hpb.flip hX hY hlft
   have hsndqf : IsQuasiFiniteAt B S hS (pullback.snd p a) x' :=
@@ -108,20 +111,20 @@ theorem exists_geometricPoint_lift_of_isQuasiFiniteAt {X Y : (BigFppfOver B S hS
   obtain ⟨τ, hτ⟩ : ∃ τ : W ⟶ O, yoneda.map τ = c ≫ pullback.snd p a :=
     ⟨Yoneda.fullyFaithful.preimage _, Yoneda.fullyFaithful.map_preimage _⟩
   set T := BigFppfOver.toScheme B S hS
-  have hτlft : LocallyOfFiniteType (T.map τ) :=
+  have hτlft : AlgebraicGeometry.LocallyOfFiniteType (T.map τ) :=
     locallyOfFiniteType_toScheme_map_of_chart B S hS hsndlft c hcE hτ
   set w₀ := pointsToScheme B S hS W w
   have hww₀ : (pointsEquivScheme B S hS W).symm w₀ = w := (Equiv.symm_apply_eq _).2 rfl
   have hτqf : AlgebraicGeometry.quasiFiniteAt (T.map τ) w₀ :=
     (quasiFiniteAt_toScheme_map_of_chart B S hS hP hsndlft c hcE hτ w₀).1
       (by rw [hww₀, hw]; exact hsndqf)
-  let π : T.obj W ⟶ Spec (.of ybar.val.carrier) := T.map τ
-  have : LocallyOfFiniteType π := hτlft
+  let π : T.obj W ⟶ AlgebraicGeometry.Spec (.of ybar.val.carrier) := T.map τ
+  have : AlgebraicGeometry.LocallyOfFiniteType π := hτlft
   have hclosed := isClosed_singleton_of_quasiFiniteAt π hτqf.2
-  set σ : Spec (.of ybar.val.carrier) ⟶ T.obj W := pointOfClosedPoint π w₀ hclosed
-  have hσ : σ ≫ π = 𝟙 _ := pointOfClosedPoint_comp π w₀ hclosed
+  set σ : AlgebraicGeometry.Spec (.of ybar.val.carrier) ⟶ T.obj W := AlgebraicGeometry.pointOfClosedPoint π w₀ hclosed
+  have hσ : σ ≫ π = 𝟙 _ := AlgebraicGeometry.pointOfClosedPoint_comp π w₀ hclosed
   have hσw : σ (IsLocalRing.closedPoint ybar.val.carrier) = w₀ :=
-    pointOfClosedPoint_apply π w₀ hclosed _
+    AlgebraicGeometry.pointOfClosedPoint_apply π w₀ hclosed _
   obtain ⟨σl, hσl⟩ : ∃ σl : O.left ⟶ W.left, B.inclusion.map σl = σ :=
     ⟨B.inclusion.preimage σ, B.inclusion.map_preimage (X := O.left) (Y := W.left) σ⟩
   have hover : σl ≫ W.hom = O.hom := by
@@ -162,3 +165,4 @@ theorem exists_geometricPoint_lift_of_isQuasiFiniteAt {X Y : (BigFppfOver B S hS
     exact congrArg (fun v : Y.obj (Opposite.op O) => { ybar.val with value := v }) hv
 
 end AlgebraicGeometry.Space
+end Stacks

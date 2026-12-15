@@ -39,6 +39,7 @@ carried by
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -46,6 +47,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Step D of Stacks Tag 0559.** Let `R` and `S` be domains with an injective ring
 homomorphism `R ⟶ S`, and let `X` be an integral scheme locally of finite type over `Spec R`
@@ -53,20 +55,21 @@ whose generic point lies over the generic point of `Spec R`. If the residue fiel
 generic point is a field of fractions of `S`, compatibly with the structure morphism of `X`,
 then `X` and `Spec S` have isomorphic nonempty open subschemes over `Spec R`. -/
 theorem exists_nonempty_open_iso_spec_of_isFractionRing {R S : CommRingCat.{u}} [IsDomain R]
-    [IsDomain S] (f : R ⟶ S) (hf : Function.Injective f.hom) {X : Scheme.{u}} [IsIntegral X]
-    (sX : X ⟶ Spec R) [LocallyOfFiniteType sX] [LocallyOfFiniteType (Spec.map f)]
-    (hX : sX (genericPoint X) = genericPoint (Spec R))
+    [IsDomain S] (f : R ⟶ S) (hf : Function.Injective f.hom) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    (sX : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.LocallyOfFiniteType sX] [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map f)]
+    (hX : sX (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
     [Algebra S (X.residueField (genericPoint X))]
     (hfrac : IsFractionRing S (X.residueField (genericPoint X)))
     (hcompat : f ≫ CommRingCat.ofHom (algebraMap S (X.residueField (genericPoint X))) =
-      (Scheme.ΓSpecIso R).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) :
-    ∃ (U : X.Opens) (V : (Spec S).Opens), (U : Set X).Nonempty ∧
-      (V : Set (Spec S)).Nonempty ∧
-      ∃ e' : U.toScheme ≅ V.toScheme, e'.hom ≫ V.ι ≫ Spec.map f = U.ι ≫ sX := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ sX.appTop ≫ X.Γevaluation (genericPoint X)) :
+    ∃ (U : X.Opens) (V : (AlgebraicGeometry.Spec S).Opens), (U : Set X).Nonempty ∧
+      (V : Set (AlgebraicGeometry.Spec S)).Nonempty ∧
+      ∃ e' : U.toScheme ≅ V.toScheme, e'.hom ≫ V.ι ≫ AlgebraicGeometry.Spec.map f = U.ι ≫ sX := by
   obtain ⟨e, he⟩ := exists_residueFieldIso_appTop_of_isFractionRing f sX hfrac hcompat
-  exact exists_nonempty_open_iso_of_residueFieldIso_of_appTop sX (Spec.map f) hX
+  exact exists_nonempty_open_iso_of_residueFieldIso_of_appTop sX (AlgebraicGeometry.Spec.map f) hX
     (map_genericPoint_Spec_map f hf) e he
 
 end AlgebraicGeometry
 
 end
+end Stacks

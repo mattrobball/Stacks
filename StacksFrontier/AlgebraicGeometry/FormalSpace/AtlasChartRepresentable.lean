@@ -29,15 +29,17 @@ site.
 * [Stacks Project, Tag 03WS](https://stacks.math.columbia.edu/tag/03WS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `g : X ⟶ Y` of fppf sheaves on the big fppf site of `S` whose source is an affine
 formal algebraic space, which is representable by algebraic spaces and étale, is representable by
@@ -74,3 +76,4 @@ theorem exists_atlas_relativelyRepresentable {X : FppfSheaf B S hS}
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

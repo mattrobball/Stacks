@@ -46,6 +46,7 @@ level proofs below out of reach of the elaborator's reducible transparency.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 
 universe u v
@@ -369,3 +370,4 @@ public theorem TopCat.Sheaf.isIso_inverseImageSectionFamilyHom
     exact (Equiv.apply_symm_apply _ _).trans (Equiv.apply_symm_apply _ _).symm
   rw [hc]
   infer_instance
+end Stacks

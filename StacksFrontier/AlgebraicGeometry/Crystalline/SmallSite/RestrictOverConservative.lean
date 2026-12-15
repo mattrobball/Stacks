@@ -40,6 +40,7 @@ modules on `Cris(X/S)` is in general not the restriction of one on `CRIS(X/S)`.
 * [Stacks Project, Tag 07IQ](https://stacks.math.columbia.edu/tag/07IQ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -49,7 +50,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe v u
 
@@ -115,7 +116,7 @@ noncomputable def isColimitCokernelCoforkOfForallRestrictOver
           moduleRestrictionSheafOverFunctor.{u + 1} Y.hom) :=
       preservesColimitsOfSize_shrink _
     infer_instance
-  isColimitCokernelCoforkOfConservativeFamily hab
+  CategoryTheory.Limits.isColimitCokernelCoforkOfConservativeFamily hab
     (fun Y : Over B ↦
       show SheafOfModules.{u + 1} ((structureSheaf S).over B) ⥤
           SheafOfModules.{u + 1} (Thickening.ringRestrictionSheaf Y.left.obj) from
@@ -127,3 +128,4 @@ end CohomologyRestriction
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

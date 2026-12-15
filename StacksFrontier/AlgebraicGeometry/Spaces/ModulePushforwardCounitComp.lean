@@ -84,15 +84,17 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The counit of the chartwise universal property along a composite is the composite of the
@@ -281,3 +283,4 @@ theorem modulePushforwardCounitApp_congr {k k' : X ⟶ Z} (h : k = k')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

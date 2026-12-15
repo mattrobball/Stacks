@@ -47,20 +47,22 @@ with the bundle of `g^*ℰ` glued over `W`, which is `𝐏(g^*ℰ)`.
 * [Stacks Project, Tag 0ERT](https://stacks.math.columbia.edu/tag/0ERT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
-  (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+  (g : X' ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : (SheafOfModules.IsQuasicoherentOnSite E)]
 
 /-- The inverse image of a quasi-coherent module is quasi-coherent. -/
 theorem isQuasicoherentOnSite_modulePullback_obj_instance :
-    ((modulePullback B S hS g).obj E).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS g).obj E)) :=
   isQuasicoherentOnSite_modulePullback_obj_of_isQuasicoherentOnSite g E hE
 
 attribute [local instance] AlgebraicGeometry.Space.isQuasicoherentOnSite_modulePullback_obj_instance
@@ -77,7 +79,7 @@ abbrev chartSiteSchemeHom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {V : Sma
     {C : SmallEtale B S hS G}
     (n : (SmallEtale.toOver B S hS F).obj V ⟶ (SmallEtale.toOver B S hS G).obj C) :
     chartScheme V ⟶ chartScheme C :=
-  _root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) n.left
+  AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) n.left
 
 /-- **The chart module of `g^*ℰ` on a chart `V` of `X'` is the pullback of the chart module of
 `ℰ` on a chart `C` of `X`** along a morphism `n : V ⟶ C` of the site lying over `g`. -/
@@ -85,7 +87,7 @@ def chartBundleModulePullbackIso
     (n : (SmallEtale.toOver B S hS X'.obj).obj V ⟶ (SmallEtale.toOver B S hS X.obj).obj C)
     (w : representedSpaceMap B S hS n ≫ chartToSpace B S hS X C = chartToSpace B S hS X' V ≫ g) :
     chartBundleModule ((modulePullback B S hS g).obj E) V ≅
-      (Scheme.Modules.pullback (chartSiteSchemeHom n)).obj (chartBundleModule E C) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback (chartSiteSchemeHom n)).obj (chartBundleModule E C) :=
   schemeReadingModulePullbackIso g E (chartToSpace B S hS X' V) ≪≫
     (schemeReadingPullbackIso E hE n w).symm
 
@@ -303,14 +305,14 @@ theorem isPullback_presentingFiberChart :
 
 /-- The projection `U' ×_X U ⟶ U'` is étale, as a base change of the étale chart `U ⟶ X`. -/
 theorem etale_presentingFiberChartSnd :
-    Etale ((BigFppfOver.toScheme B S hS).map (presentingFiberChartSnd g)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (presentingFiberChartSnd g)) :=
   (bundleBaseChart X).property.2 (presentingFiberChartMap g) _ _
     ((bundleBaseChart X).property.1.isPullback (presentingFiberChartMap g))
 
 /-- The projection `U' ×_X U ⟶ U'` is surjective, as a base change of the surjective chart
 `U ⟶ X`. -/
 theorem surjective_presentingFiberChartSnd :
-    Surjective ((BigFppfOver.toScheme B S hS).map (presentingFiberChartSnd g)) :=
+    AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (presentingFiberChartSnd g)) :=
   (surjective_projectiveBundlePresentation X).2 (presentingFiberChartMap g) _ _
     ((bundleBaseChart X).property.1.isPullback (presentingFiberChartMap g))
 
@@ -327,10 +329,10 @@ def presentingFiberChartHom : presentingFiberChart g ⟶ bundleBaseChart X' :=
 `U' ⟶ X'` is surjective. -/
 theorem surjective_presentingFiberChart :
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
       (presentingFiberChart g).obj.hom := by
   have := inverseImage_isStableUnderBaseChange B S hS
-    (inferInstance : MorphismProperty.IsStableUnderBaseChange (@Surjective.{u}))
+    (inferInstance : MorphismProperty.IsStableUnderBaseChange (@AlgebraicGeometry.Surjective.{u}))
   have := inverseImage_isStableUnderComposition B S hS surjective_isStableUnderComposition.{u}
   exact MorphismProperty.comp_mem _ _ _
     ((presheaf_yoneda_map_iff B S hS inferInstance (presentingFiberChartSnd g)).2
@@ -473,12 +475,12 @@ end ToBundle
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_ProjectiveBundleSpaceBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_ProjectiveBundleSpaceBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_ProjectiveBundleSpaceBaseChange B S hS).has_limit _
@@ -656,3 +658,4 @@ end Iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,9 +49,10 @@ preserved by the forgetful functor `forget₂ CommRingCat RingCat`.
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
@@ -83,7 +84,7 @@ structure Hom (X Y : RingedSite.{u, u, w}) where
   /-- The functor, in the direction opposite to the represented morphism of sites. -/
   u : Y.C ⥤ X.C
   /-- The assertion that `u` defines a morphism of sites. -/
-  isMorphismOfSites : u.IsMorphismOfSites Y.J X.J
+  isMorphismOfSites : (CategoryTheory.Functor.IsMorphismOfSites u Y.J X.J)
   /-- The structure map `O_Y ⟶ f_* O_X`. -/
   fsharp :
     letI : u.IsContinuous Y.J X.J := isMorphismOfSites.isContinuous
@@ -146,7 +147,7 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe t s u v w
 
@@ -172,3 +173,4 @@ end RingedSite
 end AlgebraicGeometry
 
 end
+end Stacks

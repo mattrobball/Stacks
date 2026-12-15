@@ -70,8 +70,8 @@ namespace Blowup
 /-- **The affine blowup chart of a domain is a domain.** For `R` a domain, `I ⊆ R` an ideal and
 `0 ≠ a ∈ I`, the chart `R[I/a] = Blowup I a` is isomorphic to a subalgebra of the fraction field
 of `R` by `Stacks.AffineBlowup.blowupEquivAffineBlowupImage'`, hence is a domain. -/
-theorem isDomain {R : Type u} [CommRing R] [IsDomain R] (I : Ideal R) (a : R) [Fact (a ∈ I)]
-    (ha0 : a ≠ 0) : IsDomain (Blowup I a) :=
+theorem _root_.Stacks.Blowup.isDomain {R : Type u} [CommRing R] [IsDomain R] (I : Ideal R) (a : R) [Fact (a ∈ I)]
+    (ha0 : a ≠ 0) : IsDomain (Stacks.Blowup I a) :=
   MulEquiv.isDomain _
     (Stacks.AffineBlowup.blowupEquivAffineBlowupImage' (K := FractionRing R) (I := I) (a := a)
       ha0).toRingEquiv.toMulEquiv
@@ -87,9 +87,9 @@ variable {R : Type u} [CommRing R] (I : Ideal R) (a : R) [ha : Fact (a ∈ I)]
 
 /-- **The image of `a` in the chart is nonzero** whenever the chart is nontrivial: it is a
 nonzerodivisor by Stacks Tag 07Z3 (1), and `0` is a nonzerodivisor only in the zero ring. -/
-theorem algebraMap_a_ne_zero [Nontrivial (Blowup I a)] :
-    algebraMap R (Blowup I a) a ≠ 0 :=
-  nonZeroDivisors.ne_zero (blowup_image_a_mem_nonZeroDivisors I a ha.out)
+theorem _root_.Stacks.strictTransform.algebraMap_a_ne_zero [Nontrivial (Stacks.Blowup I a)] :
+    algebraMap R (Stacks.Blowup I a) a ≠ 0 :=
+  nonZeroDivisors.ne_zero (Stacks.blowup_image_a_mem_nonZeroDivisors I a ha.out)
 
 /-- **A flat scalar extension has no `a`-power torsion.** If the scalar extension
 `R[I/a] ⊗[R] M` is flat over the chart `R[I/a]` and that chart is a domain, then the submodule
@@ -99,52 +99,52 @@ of Stacks Tag 053H is the quotient — is zero.
 Indeed a flat module over a domain is torsion free (Stacks Tag 0538,
 `Module.Flat.isTorsionFree`), and the image of `a` is a nonzerodivisor by Stacks Tag 07Z3 (1),
 hence nonzero, hence so is each of its powers. -/
-theorem torsionSubmodule_eq_bot [IsDomain (Blowup I a)]
-    [Module.Flat (Blowup I a) (TensorProduct R (Blowup I a) M)] :
-    strictTransform.torsionSubmodule I a M = ⊥ := by
+theorem _root_.Stacks.strictTransform.torsionSubmodule_eq_bot [IsDomain (Stacks.Blowup I a)]
+    [Module.Flat (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)] :
+    Stacks.strictTransform.torsionSubmodule I a M = ⊥ := by
   refine (Submodule.eq_bot_iff _).mpr fun x hx => ?_
-  obtain ⟨n, hn⟩ := (strictTransform.mem_torsionSubmodule_iff I a M).mp hx
+  obtain ⟨n, hn⟩ := (Stacks.strictTransform.mem_torsionSubmodule_iff I a M).mp hx
   rcases Module.isTorsionFree_iff_smul_eq_zero.mp
     (inferInstance :
-      Module.IsTorsionFree (Blowup I a) (TensorProduct R (Blowup I a) M)) _ _ hn with h | h
-  · exact absurd h (pow_ne_zero n (strictTransform.algebraMap_a_ne_zero I a))
+      Module.IsTorsionFree (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)) _ _ hn with h | h
+  · exact absurd h (pow_ne_zero n (Stacks.strictTransform.algebraMap_a_ne_zero I a))
   · exact h
 
 /-- **A flat strict transform is the scalar extension.** Under the hypotheses of
 `strictTransform.torsionSubmodule_eq_bot` the strict transform of Stacks Tag 053H is a quotient
 by the zero submodule, hence is identified with the scalar extension `R[I/a] ⊗[R] M` itself. -/
-noncomputable def linearEquivBaseChange [IsDomain (Blowup I a)]
-    [Module.Flat (Blowup I a) (TensorProduct R (Blowup I a) M)] :
-    strictTransform I a M ≃ₗ[Blowup I a] TensorProduct R (Blowup I a) M :=
-  Submodule.quotEquivOfEqBot (strictTransform.torsionSubmodule I a M)
-    (strictTransform.torsionSubmodule_eq_bot I a M)
+noncomputable def _root_.Stacks.strictTransform.linearEquivBaseChange [IsDomain (Stacks.Blowup I a)]
+    [Module.Flat (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)] :
+    Stacks.strictTransform I a M ≃ₗ[Stacks.Blowup I a] TensorProduct R (Stacks.Blowup I a) M :=
+  Submodule.quotEquivOfEqBot (Stacks.strictTransform.torsionSubmodule I a M)
+    (Stacks.strictTransform.torsionSubmodule_eq_bot I a M)
 
 /-- The identification of a flat strict transform with the scalar extension sends the class of
 `x` to `x`. -/
 @[simp]
-theorem linearEquivBaseChange_mkQ [IsDomain (Blowup I a)]
-    [Module.Flat (Blowup I a) (TensorProduct R (Blowup I a) M)]
-    (x : TensorProduct R (Blowup I a) M) :
-    strictTransform.linearEquivBaseChange I a M (strictTransform.mkQ I a M x) = x :=
+theorem _root_.Stacks.strictTransform.linearEquivBaseChange_mkQ [IsDomain (Stacks.Blowup I a)]
+    [Module.Flat (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)]
+    (x : TensorProduct R (Stacks.Blowup I a) M) :
+    Stacks.strictTransform.linearEquivBaseChange I a M (Stacks.strictTransform.mkQ I a M x) = x :=
   rfl
 
 /-- **The strict transform of a flat base change is flat.** If `R[I/a] ⊗[R] M` is flat over the
 chart `R[I/a]` and that chart is a domain, then so is the strict transform, being isomorphic to
 it by `strictTransform.linearEquivBaseChange`. -/
-theorem flat [IsDomain (Blowup I a)]
-    [Module.Flat (Blowup I a) (TensorProduct R (Blowup I a) M)] :
-    Module.Flat (Blowup I a) (strictTransform I a M) :=
-  Module.Flat.of_linearEquiv (strictTransform.linearEquivBaseChange I a M)
+theorem _root_.Stacks.strictTransform.flat [IsDomain (Stacks.Blowup I a)]
+    [Module.Flat (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)] :
+    Module.Flat (Stacks.Blowup I a) (Stacks.strictTransform I a M) :=
+  Module.Flat.of_linearEquiv (Stacks.strictTransform.linearEquivBaseChange I a M)
 
 /-- **The strict transform of a flat base change of finite presentation is of finite
 presentation.** Under the hypotheses of `strictTransform.torsionSubmodule_eq_bot`, finite
 presentation of the scalar extension transfers to the strict transform along
 `strictTransform.linearEquivBaseChange`. -/
-theorem finitePresentation [IsDomain (Blowup I a)]
-    [Module.Flat (Blowup I a) (TensorProduct R (Blowup I a) M)]
-    [Module.FinitePresentation (Blowup I a) (TensorProduct R (Blowup I a) M)] :
-    Module.FinitePresentation (Blowup I a) (strictTransform I a M) :=
-  Module.FinitePresentation.of_equiv (strictTransform.linearEquivBaseChange I a M).symm
+theorem _root_.Stacks.strictTransform.finitePresentation [IsDomain (Stacks.Blowup I a)]
+    [Module.Flat (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)]
+    [Module.FinitePresentation (Stacks.Blowup I a) (TensorProduct R (Stacks.Blowup I a) M)] :
+    Module.FinitePresentation (Stacks.Blowup I a) (Stacks.strictTransform I a M) :=
+  Module.FinitePresentation.of_equiv (Stacks.strictTransform.linearEquivBaseChange I a M).symm
 
 end strictTransform
 

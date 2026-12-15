@@ -51,13 +51,15 @@ beyond `i`, which is again a limit cone since that restriction is initial.
 * [Stacks Project, Tag 05F3](https://stacks.math.columbia.edu/tag/05F3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Index
 
@@ -264,9 +266,9 @@ variable {B Dg i W} in
 /-- The transition morphisms of the member system are affine when those of the original system
 are. -/
 public theorem memberSystem_isAffineHom
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     {p q : {j : I // i ≤ j}ᵒᵖ} (e : p ⟶ q) :
-    IsAffineHom (B.inclusion.map ((memberSystem B Dg i W).map e)) :=
+    AlgebraicGeometry.IsAffineHom (B.inclusion.map ((memberSystem B Dg i W).map e)) :=
   MorphismProperty.of_isPullback
     ((isPullback_memberSystemHom B Dg i W (leOfHom e.unop)).map B.inclusion).flip (haff _)
 
@@ -274,9 +276,9 @@ variable {B Dg i W} in
 /-- The projection `W ×_{X_i} X_j → W` is affine when the transition morphisms of the original
 system are. -/
 public theorem isAffineHom_memberSystem_fst
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (j : {j : I // i ≤ j}) :
-    IsAffineHom (B.inclusion.map (pullback.fst W.obj.hom (systemStageHom B Dg j.property))) :=
+    AlgebraicGeometry.IsAffineHom (B.inclusion.map (pullback.fst W.obj.hom (systemStageHom B Dg j.property))) :=
   MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback W.obj.hom (systemStageHom B Dg j.property)).map B.inclusion).flip
       (haff _)
@@ -285,24 +287,24 @@ variable {B Dg i W} in
 /-- The stages of the member system are quasi-compact when `W` is quasi-compact and the
 transition morphisms of the original system are affine. -/
 public theorem memberSystem_compactSpace
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hW : CompactSpace W.obj.left.obj) (p : {j : I // i ≤ j}) :
     CompactSpace ((memberSystem B Dg i W).obj (op p)).obj := by
   have := isAffineHom_memberSystem_fst haff (W := W) p
   have : CompactSpace (B.inclusion.obj W.obj.left) := hW
-  exact QuasiCompact.compactSpace_of_compactSpace
+  exact AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
     (B.inclusion.map (pullback.fst W.obj.hom (systemStageHom B Dg p.property)))
 
 variable {B Dg i W} in
 /-- The stages of the member system are quasi-separated when `W` is quasi-separated and the
 transition morphisms of the original system are affine. -/
 public theorem memberSystem_quasiSeparatedSpace
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hW : QuasiSeparatedSpace W.obj.left.obj) (p : {j : I // i ≤ j}) :
     QuasiSeparatedSpace ((memberSystem B Dg i W).obj (op p)).obj := by
   have := isAffineHom_memberSystem_fst haff (W := W) p
   have : QuasiSeparatedSpace (B.inclusion.obj W.obj.left) := hW
-  exact quasiSeparatedSpace_of_quasiSeparated
+  exact AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
     (B.inclusion.map (pullback.fst W.obj.hom (systemStageHom B Dg p.property)))
 
 /-- At the stage `i` itself, the first projection of `W ×_{X_i} X_i` followed by the structure
@@ -393,7 +395,7 @@ This strengthens `AlgebraicGeometry.smallEtaleStagesCoveringsRefine_of_isLimit`:
 covering at the stage it produces is refined once more, by a finite family of affine objects,
 using that the stage is quasi-compact. -/
 public theorem smallEtaleStagesCoveringsRefine_affine_of_isLimit (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (i : I) (K : Type (u + 1)) (V : K → SmallEtale B c.pt hX)
@@ -405,7 +407,7 @@ public theorem smallEtaleStagesCoveringsRefine_affine_of_isLimit (hc : IsLimit c
       Sieve.ofArrows W g' ∈
         SmallEtale.topology B (Dg.obj (op j)).obj (Dg.obj (op j)).property
           (SmallEtale.final B (Dg.obj (op j)).obj (Dg.obj (op j)).property) ∧
-      (∀ k, IsAffine (W k).obj.left.obj) ∧
+      (∀ k, AlgebraicGeometry.IsAffine (W k).obj.left.obj) ∧
       ∀ k, ∃ m : K, Nonempty
         ((smallEtaleBaseChange B (coneStageHom B Dg c hX j)).obj (W k) ⟶ V m) := by
   obtain ⟨j, hij, K', hK', W, g', hcov, href⟩ :=
@@ -437,7 +439,7 @@ every stage there is a stage from which on all stages are empty. This is Tag 05F
 identity of a stage. -/
 @[ega "IV 8.3.6" "special case"]
 public theorem exists_forall_isEmpty_stage_of_isEmpty (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) (he : IsEmpty c.pt) (i : I) :
     ∃ j, i ≤ j ∧ ∀ j', j ≤ j' → IsEmpty (Dg.obj (op j')).obj := by
@@ -445,7 +447,7 @@ public theorem exists_forall_isEmpty_stage_of_isEmpty (hc : IsLimit c)
   let D := descentSituationOfBigEtaleCone B Dg c hc haff hqc hqs i
   have : CompactSpace (D.system.obj (op D.base)) := hqc i
   have hT : IsEmpty (pullback (𝟙 (D.system.obj (op D.base)))
-      (D.limitCone.π.app (op D.base)) : Scheme) :=
+      (D.limitCone.π.app (op D.base)) : AlgebraicGeometry.Scheme) :=
     ⟨fun x => he.elim ((pullback.snd (𝟙 (D.system.obj (op D.base)))
       (D.limitCone.π.app (op D.base))) x)⟩
   obtain ⟨j₀, hj₀⟩ := Filter.eventually_atTop.mp
@@ -460,3 +462,4 @@ end Empty
 end AlgebraicGeometry
 
 end
+end Stacks

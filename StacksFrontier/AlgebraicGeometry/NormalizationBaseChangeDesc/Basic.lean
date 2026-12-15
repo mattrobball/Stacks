@@ -81,16 +81,18 @@ not reach this module; it is reinstated here.
 * [Stacks Project, Tag 035I](https://stacks.math.columbia.edu/tag/035I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (Spec (.of k)))
-  [LocallyOfFiniteType X.hom]
+variable {k K : Type u} [Field k] [Field K] [Algebra k K] (X : Over (AlgebraicGeometry.Spec (.of k)))
+  [AlgebraicGeometry.LocallyOfFiniteType X.hom]
 
 attribute [local instance] quasiSeparatedFromGenericPointResidueFields'
   quasiCompactFromGenericPointResidueFields_left
@@ -113,7 +115,7 @@ public theorem toBaseChangeNormalization_comp :
     toBaseChangeNormalization (k := k) (K := K) X ≫ baseChangeNormalization X =
       Scheme.fromGenericPointResidueFields (pullback X.hom (specMapAlgebraMap k K)) := by
   rw [Category.assoc, normalizationBaseChangeComparison_comp_baseChangeNormalization]
-  exact Scheme.Hom.toNormalization_fromNormalization
+  exact AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization
     (Scheme.fromGenericPointResidueFields (pullback X.hom (specMapAlgebraMap k K)))
 
 /-- The comparison of Tag 0C3N is the canonical descent morphism of the factorization of the
@@ -125,7 +127,7 @@ public theorem normalizationBaseChangeComparison_eq_normalizationDesc :
           (pullback X.hom (specMapAlgebraMap k K))).normalizationDesc
         (toBaseChangeNormalization (k := k) (K := K) X) (baseChangeNormalization X)
         (toBaseChangeNormalization_comp X).symm :=
-  Scheme.Hom.normalization.hom_ext
+  AlgebraicGeometry.Scheme.Hom.normalization.hom_ext
     (Scheme.fromGenericPointResidueFields (pullback X.hom (specMapAlgebraMap k K)))
     (normalizationBaseChangeComparison X) _ (baseChangeNormalization X)
     (((Scheme.fromGenericPointResidueFields
@@ -143,10 +145,10 @@ its canonical map from the generic-point residue fields and the comparison of Ta
 universal property of the relative normalization of `toBaseChangeNormalization` over the base
 change of the normalization of `X`. -/
 public theorem normalizationBaseChangeComparison_universalProperty
-    (T : Scheme.{u})
+    (T : AlgebraicGeometry.Scheme.{u})
     (j : Scheme.genericPointResidueSpectrum (pullback X.hom (specMapAlgebraMap k K)) ⟶ T)
     (q : T ⟶ pullback (normalizationOverField k X.hom ≫ X.hom) (specMapAlgebraMap k K))
-    (hq : IsIntegralHom q) (hjq : j ≫ q = toBaseChangeNormalization (k := k) (K := K) X) :
+    (hq : AlgebraicGeometry.IsIntegralHom q) (hjq : j ≫ q = toBaseChangeNormalization (k := k) (K := K) X) :
     ∃! l : normalizationSchemeOverField K (pullback.snd X.hom (specMapAlgebraMap k K)) ⟶ T,
       (Scheme.fromGenericPointResidueFields
           (pullback X.hom (specMapAlgebraMap k K))).toNormalization ≫ l = j ∧
@@ -159,13 +161,13 @@ public theorem normalizationBaseChangeComparison_universalProperty
 
 /-- The morphism `toBaseChangeNormalization` is quasi-compact. -/
 local instance quasiCompact_toBaseChangeNormalization :
-    QuasiCompact (toBaseChangeNormalization (k := k) (K := K) X) := by
+    AlgebraicGeometry.QuasiCompact (toBaseChangeNormalization (k := k) (K := K) X) := by
   dsimp only [toBaseChangeNormalization]
   infer_instance
 
 /-- The morphism `toBaseChangeNormalization` is quasi-separated. -/
 local instance quasiSeparated_toBaseChangeNormalization :
-    QuasiSeparated (toBaseChangeNormalization (k := k) (K := K) X) := by
+    AlgebraicGeometry.QuasiSeparated (toBaseChangeNormalization (k := k) (K := K) X) := by
   dsimp only [toBaseChangeNormalization]
   infer_instance
 
@@ -214,3 +216,4 @@ public theorem universalHomeomorphism_normalizationBaseChangeComparison_iff_from
 end AlgebraicGeometry
 
 end
+end Stacks

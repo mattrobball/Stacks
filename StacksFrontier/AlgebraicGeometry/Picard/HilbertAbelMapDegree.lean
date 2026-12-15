@@ -50,33 +50,33 @@ namespace AlgebraicGeometry
 /-- **The degree of a Picard class is invariant under isomorphism over the field.** If
 `g' : X' ⟶ X` is an isomorphism of schemes proper of dimension at most one over `k`, compatible
 with the structure morphisms, then pulling back along `g'` preserves the degree. -/
-theorem invertibleCurveDegreeHom_schemePullbackClass_of_isIso (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_of_isIso (k : Type u) [Field k]
     {X' X : Scheme.{u}} (g' : X' ⟶ X) [IsIso g'] {f' : X' ⟶ Spec (.of k)}
     {f : X ⟶ Spec (.of k)} (w : g' ≫ f = f') [hf : IsProper f] [hf' : IsProper f']
     (hdim : topologicalKrullDim X ≤ 1) (hdim' : topologicalKrullDim X' ≤ 1)
     (x : Stacks.Picard.ofScheme X) :
-    invertibleCurveDegreeHom k f' hdim' (Stacks.Picard.schemePullbackClass g' x) =
-      invertibleCurveDegreeHom k f hdim x := by
+    Stacks.AlgebraicGeometry.invertibleCurveDegreeHom k f' hdim' (Stacks.Picard.schemePullbackClass g' x) =
+      Stacks.AlgebraicGeometry.invertibleCurveDegreeHom k f hdim x := by
   have hid : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 _ := by
     rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
   have h : IsPullback g' f' f (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
     rw [hid]
     exact IsPullback.of_horiz_isIso ⟨by rw [w, Category.comp_id]⟩
-  exact invertibleCurveDegreeHom_schemePullbackClass_of_isPullback k k h hdim hdim' x
+  exact Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_of_isPullback k k h hdim hdim' x
 
 /-- **`deg 𝒪_X(D) = deg D` on Picard classes.** For `X` proper of dimension at most one over a
 field `k` and an effective Cartier divisor `D` on `X` which is finite locally free of rank `d`
 over `k`, the class of `𝒪_X(D)` has degree `d`. The rank-one case of the second assertion of
 [Stacks, Tag 0AYY]. -/
-theorem invertibleCurveDegreeHom_picardClass_of_isFiniteLocallyFreeOfRank (k : Type u) [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_picardClass_of_isFiniteLocallyFreeOfRank (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1)
     (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D] (d : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank (D.subschemeι ≫ f) d] :
-    invertibleCurveDegreeHom k f hdim (Stacks.Divisors.picardClass D) = d := by
-  rw [invertibleCurveDegreeHom_picardClass k f hdim (Stacks.Divisors.invertibleSheaf' _)
+    Stacks.AlgebraicGeometry.invertibleCurveDegreeHom k f hdim (Stacks.Divisors.picardClass D) = d := by
+  rw [Stacks.AlgebraicGeometry.invertibleCurveDegreeHom_picardClass k f hdim (Stacks.Divisors.invertibleSheaf' _)
     (Stacks.Divisors.isInvertible_invertibleSheaf_picard _)]
-  refine (invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections k f hdim D).trans ?_
-  exact congrArg Nat.cast (finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank
+  refine (Stacks.AlgebraicGeometry.invertibleCurveDegree_invertibleSheaf_eq_finrank_globalSections k f hdim D).trans ?_
+  exact congrArg Nat.cast (Stacks.AlgebraicGeometry.finite_and_finrank_sections_of_isFiniteLocallyFreeOfRank
     (D.subschemeι ≫ f) d).2
 
 end AlgebraicGeometry
@@ -101,7 +101,7 @@ theorem relativeInvertibleDegreeHomAt_abelClass {T : Over S} (Z : HilbertFamily 
     [hπ : IsProper ((Over.pullback T.hom).obj X).hom]
     (hdim : ∀ t : T.left,
       topologicalKrullDim ↥(((Over.pullback T.hom).obj X).hom.fiber t) ≤ 1) (t : T.left) :
-    relativeInvertibleDegreeHomAt ((Over.pullback T.hom).obj X).hom hdim t (abelClass Z) = d := by
+    AlgebraicGeometry.relativeInvertibleDegreeHomAt ((Over.pullback T.hom).obj X).hom hdim t (abelClass Z) = d := by
   set g := residueFieldOverHom T t
   set π := ((Over.pullback T.hom).obj X).hom
   set π' := ((Over.pullback (residueFieldOver T t).hom).obj X).hom
@@ -114,15 +114,15 @@ theorem relativeInvertibleDegreeHomAt_abelClass {T : Over S} (Z : HilbertFamily 
     (P := @IsProper) hpb inferInstance
   have hdim' : topologicalKrullDim ((Over.pullback (residueFieldOver T t).hom).obj X).left ≤ 1 :=
     ((IsHomeomorph.topologicalKrullDim_eq c c.homeomorph.isHomeomorph).trans_le (hdim t))
-  rw [relativeInvertibleDegreeHomAt_apply]
-  refine (invertibleCurveDegreeHom_schemePullbackClass_of_isIso (T.left.residueField t) c hc₂
-    (hf := isProper_fiberToSpecResidueField π t) (hdim t) hdim' _).symm.trans ?_
-  refine (congrArg (invertibleCurveDegreeHom (T.left.residueField t) π' hdim')
+  rw [AlgebraicGeometry.relativeInvertibleDegreeHomAt_apply]
+  refine (AlgebraicGeometry.invertibleCurveDegreeHom_schemePullbackClass_of_isIso (T.left.residueField t) c hc₂
+    (hf := AlgebraicGeometry.isProper_fiberToSpecResidueField π t) (hdim t) hdim' _).symm.trans ?_
+  refine (congrArg (AlgebraicGeometry.invertibleCurveDegreeHom (T.left.residueField t) π' hdim')
     (((Stacks.Picard.schemePullbackClass_comp _ _ _).trans
       (congrArg (fun φ => Stacks.Picard.schemePullbackClass φ (abelClass Z)) hc₁)).trans
         (abelClass_baseChange g Z))).trans ?_
   have := (baseChange X g Z).isFiniteLocallyFreeOfRank
-  exact invertibleCurveDegreeHom_picardClass_of_isFiniteLocallyFreeOfRank
+  exact AlgebraicGeometry.invertibleCurveDegreeHom_picardClass_of_isFiniteLocallyFreeOfRank
     (T.left.residueField t) π' hdim' (baseChange X g Z).ideal d
 
 end Stacks.Hilbert

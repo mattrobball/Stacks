@@ -50,14 +50,14 @@ Mathlib attaches to `f`:
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open TopologicalSpace
-open CochainComplex.KFlatBifunctor
+open _root_.Stacks.CochainComplex.KFlatBifunctor
 open Stacks.SheafOfModules.DerivedMonoidal (derivedMonoidal derivedSymmetric
   derivedTensorBifunctorIso canonicalUnitIso)
 
@@ -242,8 +242,8 @@ theorem isInvertible_pullback_obj
           (𝟙_ (DerivedCategory (_root_.SheafOfModules.{u} (modRingSheaf Y)))) ≅
         𝟙_ (DerivedCategory (_root_.SheafOfModules.{u} (modRingSheaf X))))
     (K : DerivedCategory (_root_.SheafOfModules.{u} (modRingSheaf Y)))
-    (hK : letI := mY; MonoidalCategory.IsInvertible K) :
-    letI := mX; MonoidalCategory.IsInvertible
+    (hK : letI := mY; CategoryTheory.MonoidalCategory.IsInvertible K) :
+    letI := mX; CategoryTheory.MonoidalCategory.IsInvertible
       ((pullbackEquivMod f).functor.mapDerivedCategory.obj K) :=
   isInvertible_mapDerivedCategory_of_isInvertible (modTensor Y) (modTensor X)
     (pullbackEquivMod f) (pullbackTensorIso f) (pullbackTensorIso_naturality_left f)
@@ -254,9 +254,9 @@ structure of [Stacks, Tag 0FPT] on both sides: if `K` is an invertible object of
 `f^*K` is an invertible object of `D(𝒪_X)`. -/
 theorem isInvertible_pullback
     (K : DerivedCategory (_root_.SheafOfModules.{u} (modRingSheaf Y)))
-    (hK : letI := derivedMonoidal (schemeRingSheaf Y); MonoidalCategory.IsInvertible K) :
+    (hK : letI := derivedMonoidal (schemeRingSheaf Y); CategoryTheory.MonoidalCategory.IsInvertible K) :
     letI := derivedMonoidal (schemeRingSheaf X)
-    MonoidalCategory.IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((pullbackEquivMod f).functor.mapDerivedCategory.obj K) :=
   isInvertible_pullback_obj f
     (derivedMonoidal (schemeRingSheaf Y)) (derivedMonoidal (schemeRingSheaf X))
@@ -281,11 +281,11 @@ categories**, at the symmetric monoidal structure of [Stacks, Tag 0FPT] on both 
 is an invertible object of `D(𝒪_Y)` then so is its restriction along `f`. -/
 theorem isInvertible_restrictFunctor
     (K : DerivedCategory (_root_.SheafOfModules.{u} (modRingSheaf Y)))
-    (hK : letI := derivedMonoidal (schemeRingSheaf Y); MonoidalCategory.IsInvertible K) :
+    (hK : letI := derivedMonoidal (schemeRingSheaf Y); CategoryTheory.MonoidalCategory.IsInvertible K) :
     letI := derivedMonoidal (schemeRingSheaf X)
-    MonoidalCategory.IsInvertible ((restrictMod f).mapDerivedCategory.obj K) :=
+    CategoryTheory.MonoidalCategory.IsInvertible ((restrictMod f).mapDerivedCategory.obj K) :=
   let _ := derivedMonoidal (schemeRingSheaf X)
-  MonoidalCategory.isInvertible_of_iso
+  CategoryTheory.MonoidalCategory.isInvertible_of_iso
     ((restrictFunctorDerivedIsoPullback f).app K).symm (isInvertible_pullback f K hK)
 
 end Derived

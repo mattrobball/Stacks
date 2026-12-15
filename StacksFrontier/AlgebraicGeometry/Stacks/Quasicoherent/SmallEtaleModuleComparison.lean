@@ -80,9 +80,10 @@ along it is part of being a presheaf of modules.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -100,7 +101,7 @@ This is a presheaf-level ingredient of Stacks 06WC, not its statement: the compa
 étale sheaves of modules the source defines is
 `AlgebraicGeometry.Stack.restrictSheafModulesPullbackComparison`. -/
 noncomputable def smallEtaleStructureComparison {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) :
     (SmallEtale.structureSheaf E (p.obj y).left.obj (contains_base B E h S hS p y)).obj ⟶
       (smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).op ⋙
@@ -119,7 +120,7 @@ This is the compatibility of the comparison map with `a_{small}^♯` that the so
 presheaf-level ingredient of Stacks 06WC; the comparison map of étale sheaves of modules the
 source defines is `AlgebraicGeometry.Stack.restrictSheafModulesPullbackComparison`. -/
 noncomputable def restrictModulePushforwardComparison {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj) :
     restrictModuleToSmallEtale B E h S hS p hp y τ hτ F ⟶
@@ -171,7 +172,7 @@ noncomputable def restrictModulePushforwardComparison {𝒳 : Type v} [Category.
 Stacks 06W2: putting the module structure on the comparison does not change it on sections. -/
 @[simp]
 theorem restrictModulePushforwardComparison_app {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj)
     (W : (SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))ᵒᵖ)
@@ -183,7 +184,7 @@ theorem restrictModulePushforwardComparison_app {𝒳 : Type v} [Category.{w} �
 section Pullback
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) {x y : 𝒳} (φ : x ⟶ y)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x y : 𝒳} (φ : x ⟶ y)
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The small étale site of the scheme below an object of `𝒳` is locally small in the universe
@@ -241,3 +242,4 @@ end Pullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

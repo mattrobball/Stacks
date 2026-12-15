@@ -19,10 +19,11 @@ map of Stacks 042V on sections of the presheaves `Mor(x, y)`, and the `𝒳`- an
 * [StacksProject 04Y2](https://stacks.math.columbia.edu/tag/04Y2)
 -/
 
+namespace Stacks
 @[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
-open CategoryTheory
+open _root_.CategoryTheory
 universe vb v u₀ u₁ u₂ u₃ u₄ u₅ u₆
 
 namespace CategoryTheory.TwoFibreProductOver
@@ -55,8 +56,8 @@ private lemma isHomLift_inv_app {𝒜 : Type*} [Category 𝒜] {p𝒜 : 𝒜 ⥤
     {F G : D ⥤ 𝒜} (e : F ≅ G) {V : 𝒞} (X : D) (h : p𝒜.IsHomLift (𝟙 V) (e.hom.app X)) :
     p𝒜.IsHomLift (𝟙 V) (e.inv.app X) := by
   have := h
-  have h3 : p𝒜.IsHomLift (𝟙 V) (inv (e.hom.app X)) := IsHomLift.lift_id_inv_isIso _ V (e.hom.app X)
-  have heq : inv (e.hom.app X) = e.inv.app X := IsIso.inv_eq_of_hom_inv_id (by simp)
+  have h3 : p𝒜.IsHomLift (𝟙 V) (CategoryTheory.inv (e.hom.app X)) := IsHomLift.lift_id_inv_isIso _ V (e.hom.app X)
+  have heq : CategoryTheory.inv (e.hom.app X) = e.inv.app X := IsIso.inv_eq_of_hom_inv_id (by simp)
   rwa [heq] at h3
 
 section
@@ -99,7 +100,7 @@ lemma comp_eq_of_gamma (hi : i ⋙ p𝒳' = p𝒳)
     have h3 := isHomLift_inv_app γ Q (hγ Q)
     rw [map_a_eq γ φ]
     infer_instance
-  refine Functor.ext (fun P => ?_) (fun P Q φ => ?_)
+  refine ext (fun P => ?_) (fun P Q φ => ?_)
   · have := hγ P
     exact ((H.obj P).hx).symm.trans (IsHomLift.domain_eq p𝒳' (𝟙 P.base) (γ.hom.app P))
   · have := isHomLift_of_isHomLift_a (H.map φ) φ.hbase (key P Q φ)
@@ -110,14 +111,14 @@ open Opposite _root_.CategoryTheory.Functor in
 lemma isIso_a {𝒜 ℬ 𝒮 : Type*} [Category 𝒜] [Category ℬ] [Category 𝒮] {p𝒜 : 𝒜 ⥤ 𝒞}
     {pℬ : ℬ ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F : 𝒜 ⥤ 𝒮} {G : ℬ ⥤ 𝒮} {P Q : TwoFibreProductOver p𝒜 pℬ p𝒮 F G}
     (Φ : P ⟶ Q) [IsIso Φ] : IsIso Φ.a :=
-  ⟨(inv Φ).a, by rw [← comp_a, IsIso.hom_inv_id, id_a], by rw [← comp_a, IsIso.inv_hom_id, id_a]⟩
+  ⟨(CategoryTheory.inv Φ).a, by rw [← comp_a, IsIso.hom_inv_id, id_a], by rw [← comp_a, IsIso.inv_hom_id, id_a]⟩
 
 open Opposite _root_.CategoryTheory.Functor in
 /-- The `𝒵`-component of an isomorphism of the 2-fibre product is an isomorphism. -/
 private lemma isIso_b {𝒜 ℬ 𝒮 : Type*} [Category 𝒜] [Category ℬ] [Category 𝒮] {p𝒜 : 𝒜 ⥤ 𝒞}
     {pℬ : ℬ ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F : 𝒜 ⥤ 𝒮} {G : ℬ ⥤ 𝒮} {P Q : TwoFibreProductOver p𝒜 pℬ p𝒮 F G}
     (Φ : P ⟶ Q) [IsIso Φ] : IsIso Φ.b :=
-  ⟨(inv Φ).b, by rw [← comp_b, IsIso.hom_inv_id, id_b], by rw [← comp_b, IsIso.inv_hom_id, id_b]⟩
+  ⟨(CategoryTheory.inv Φ).b, by rw [← comp_b, IsIso.hom_inv_id, id_b], by rw [← comp_b, IsIso.inv_hom_id, id_b]⟩
 
 open Opposite _root_.CategoryTheory.Functor in
 /-- The component of the compatibility hypothesis `hψ` at an object `P₁`, composed with a morphism
@@ -238,22 +239,22 @@ variable {𝒜 𝒮 : Type*} [Category 𝒜] [Category 𝒮] {p : 𝒜 ⥤ 𝒞}
 open Opposite _root_.CategoryTheory.Functor in
 /-- Base change of an isomorphism of a fibre is an isomorphism. -/
 private lemma isIso_pullbackFiberHom_hom {W : 𝒞} {y y' : p.Fiber W} (e : y ≅ y') {Z : 𝒞}
-    (b : Z ⟶ W) : IsIso (pullbackFiberHom e.hom b) := by
-  rw [← pullbackFiberIso_hom]
+    (b : Z ⟶ W) : IsIso (Functor.pullbackFiberHom e.hom b) := by
+  rw [← Functor.pullbackFiberIso_hom]
   infer_instance
 
 open Opposite _root_.CategoryTheory.Functor in
 /-- Base change of the inverse of an isomorphism of a fibre is an isomorphism. -/
 lemma isIso_pullbackFiberHom_inv {W : 𝒞} {y y' : p.Fiber W} (e : y ≅ y') {Z : 𝒞}
-    (b : Z ⟶ W) : IsIso (pullbackFiberHom e.inv b) := by
-  rw [← pullbackFiberIso_inv]
+    (b : Z ⟶ W) : IsIso (Functor.pullbackFiberHom e.inv b) := by
+  rw [← Functor.pullbackFiberIso_inv]
   infer_instance
 
 open Opposite _root_.CategoryTheory.Functor in
 /-- The underlying morphism of `𝒮` of a section of `Mor(F x, F y)` in the image of the map of
 Stacks 042V: the image under `F` of the section, conjugated by the comparisons. -/
 lemma fiberInclusion_morPresheafMap_app (hF : Functor.IsFibredOneMorphism p r F) {U : 𝒞}
-    (x y : p.Fiber U) (X : (Over U)ᵒᵖ) (m : (morPresheaf p x y).obj X) :
+    (x y : p.Fiber U) (X : (Over U)ᵒᵖ) (m : (Functor.morPresheaf p x y).obj X) :
     Fiber.fiberInclusion.map ((hF.morPresheafMap x y).app X m) =
       Fiber.fiberInclusion.map (hF.mapPullbackFiberIso x X.unop.hom).hom ≫
         F.map (Fiber.fiberInclusion.map m) ≫
@@ -265,7 +266,7 @@ open Opposite _root_.CategoryTheory.Functor in
 /-- The map of Stacks 042V is injective on sections exactly where `F` is: the two comparison
 isomorphisms cancel. -/
 lemma morPresheafMap_app_inj_iff (hF : Functor.IsFibredOneMorphism p r F) {U : 𝒞}
-    (x y : p.Fiber U) (X : (Over U)ᵒᵖ) (m n : (morPresheaf p x y).obj X) :
+    (x y : p.Fiber U) (X : (Over U)ᵒᵖ) (m n : (Functor.morPresheaf p x y).obj X) :
     (hF.morPresheafMap x y).app X m = (hF.morPresheafMap x y).app X n ↔
       F.map (Fiber.fiberInclusion.map m) = F.map (Fiber.fiberInclusion.map n) := by
   refine ⟨fun h => ?_, fun h => Fiber.hom_ext ?_⟩
@@ -278,10 +279,10 @@ open Opposite _root_.CategoryTheory.Functor in
 /-- A section of `Mor(F x, F y)` is the image of `m` under the map of Stacks 042V exactly when the
 image of `m` under `F`, conjugated by the comparisons, is its underlying morphism. -/
 private lemma morPresheafMap_app_eq_iff (hF : Functor.IsFibredOneMorphism p r F) {U : 𝒞}
-    (x y : p.Fiber U) (X : (Over U)ᵒᵖ) (m : (morPresheaf p x y).obj X)
+    (x y : p.Fiber U) (X : (Over U)ᵒᵖ) (m : (Functor.morPresheaf p x y).obj X)
     (w :
-      (morPresheaf r ((fiberFunctorOfCompEq hF.comp_eq U).obj x)
-            ((fiberFunctorOfCompEq hF.comp_eq U).obj y)).obj
+      (Functor.morPresheaf r ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj x)
+            ((Functor.fiberFunctorOfCompEq hF.comp_eq U).obj y)).obj
         X) :
     (hF.morPresheafMap x y).app X m = w ↔
       Fiber.fiberInclusion.map (hF.mapPullbackFiberIso x X.unop.hom).hom ≫
@@ -307,8 +308,8 @@ open Opposite _root_.CategoryTheory.Functor in
 the chosen pullbacks taken in `𝒳`; the first component of
 `CategoryTheory.TwoFibreProductOver.morSectionEquiv`. -/
 noncomputable def morFstSection {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U)
-    (X : (Over U)ᵒᵖ) (s : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
-    (morPresheaf p𝒳 (fibFst P) (fibFst Q)).obj X :=
+    (X : (Over U)ᵒᵖ) (s : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (Functor.morPresheaf p𝒳 (fibFst P) (fibFst Q)).obj X :=
   (pullbackFiberFstIso hf₁ hg₁ P X.unop.hom).homCongr (pullbackFiberFstIso hf₁ hg₁ Q X.unop.hom)
     (fibFstHom s)
 
@@ -316,8 +317,8 @@ open Opposite _root_.CategoryTheory.Functor in
 /-- The `𝒵`-component of a section of the morphism presheaf of the 2-fibre product, transported to
 the chosen pullbacks taken in `𝒵`. -/
 noncomputable def morSndSection {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U)
-    (X : (Over U)ᵒᵖ) (s : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
-    (morPresheaf p𝒵 (fibSnd P) (fibSnd Q)).obj X :=
+    (X : (Over U)ᵒᵖ) (s : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (Functor.morPresheaf p𝒵 (fibSnd P) (fibSnd Q)).obj X :=
   (pullbackFiberSndIso hf₁ hg₁ P X.unop.hom).homCongr (pullbackFiberSndIso hf₁ hg₁ Q X.unop.hom)
     (fibSndHom s)
 
@@ -325,7 +326,7 @@ open Opposite _root_.CategoryTheory.Functor in
 omit [p𝒴.IsFibered] in
 /-- The underlying morphism of `𝒳` of the `𝒳`-component of a section. -/
 private lemma fiberInclusion_morFstSection {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U)
-    (X : (Over U)ᵒᵖ) (s : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (X : (Over U)ᵒᵖ) (s : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
     Fiber.fiberInclusion.map (morFstSection hf₁ hg₁ P Q X s) =
       Fiber.fiberInclusion.map (pullbackFiberFstIso hf₁ hg₁ P X.unop.hom).inv ≫
         (Fiber.fiberInclusion.map s).a ≫
@@ -337,7 +338,7 @@ open Opposite _root_.CategoryTheory.Functor in
 omit [p𝒴.IsFibered] in
 /-- The underlying morphism of `𝒵` of the `𝒵`-component of a section. -/
 private lemma fiberInclusion_morSndSection {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U)
-    (X : (Over U)ᵒᵖ) (s : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (X : (Over U)ᵒᵖ) (s : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
     Fiber.fiberInclusion.map (morSndSection hf₁ hg₁ P Q X s) =
       Fiber.fiberInclusion.map (pullbackFiberSndIso hf₁ hg₁ P X.unop.hom).inv ≫
         (Fiber.fiberInclusion.map s).b ≫
@@ -350,7 +351,7 @@ omit [p𝒴.IsFibered] in
 /-- A section of the morphism presheaf of the 2-fibre product is determined by its two
 components. -/
 lemma section_ext {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U) (X : (Over U)ᵒᵖ)
-    (s t : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X)
+    (s t : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X)
     (ha : morFstSection hf₁ hg₁ P Q X s = morFstSection hf₁ hg₁ P Q X t)
     (hb : morSndSection hf₁ hg₁ P Q X s = morSndSection hf₁ hg₁ P Q X t) : s = t := by
   have ha' := congrArg Fiber.fiberInclusion.map ha
@@ -365,7 +366,7 @@ omit [p𝒴.IsFibered] in
 exactly where `i` is on the `𝒳`-components. -/
 lemma morPresheafMap_morFstSection_inj_iff (hi₁ : Functor.IsFibredOneMorphism p𝒳 p𝒳' i)
     {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U) (X : (Over U)ᵒᵖ)
-    (s t : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (s t : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
     (hi₁.morPresheafMap (fibFst P) (fibFst Q)).app X (morFstSection hf₁ hg₁ P Q X s) =
         (hi₁.morPresheafMap (fibFst P) (fibFst Q)).app X (morFstSection hf₁ hg₁ P Q X t) ↔
       i.map (Fiber.fiberInclusion.map s).a = i.map (Fiber.fiberInclusion.map t).a := by
@@ -379,7 +380,7 @@ omit [p𝒴.IsFibered] in
 exactly where `k` is on the `𝒵`-components. -/
 lemma morPresheafMap_morSndSection_inj_iff (hk₁ : Functor.IsFibredOneMorphism p𝒵 p𝒵' k)
     {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U) (X : (Over U)ᵒᵖ)
-    (s t : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (s t : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
     (hk₁.morPresheafMap (fibSnd P) (fibSnd Q)).app X (morSndSection hf₁ hg₁ P Q X s) =
         (hk₁.morPresheafMap (fibSnd P) (fibSnd Q)).app X (morSndSection hf₁ hg₁ P Q X t) ↔
       k.map (Fiber.fiberInclusion.map s).b = k.map (Fiber.fiberInclusion.map t).b := by
@@ -392,10 +393,10 @@ omit [p𝒴.IsFibered] in
 /-- Taking the `𝒳`-component of a section commutes with restriction. -/
 lemma morFstSection_naturality {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U)
     {W : Over U} {X : (Over U)ᵒᵖ} (hw : W ⟶ X.unop)
-    (s : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (s : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
     morFstSection hf₁ hg₁ P Q (op W)
-        ((morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).map hw.op s) =
-      (morPresheaf p𝒳 (fibFst P) (fibFst Q)).map hw.op (morFstSection hf₁ hg₁ P Q X s) := by
+        ((Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).map hw.op s) =
+      (Functor.morPresheaf p𝒳 (fibFst P) (fibFst Q)).map hw.op (morFstSection hf₁ hg₁ P Q X s) := by
   rw [morFstSection, morFstSection]
   exact morSectionEquiv_naturality_fst hf₁ hg₁ P Q hw s
 
@@ -404,10 +405,10 @@ omit [p𝒴.IsFibered] in
 /-- Taking the `𝒵`-component of a section commutes with restriction. -/
 lemma morSndSection_naturality {U : 𝒞} (P Q : (structureFunctor p𝒳 p𝒵 p𝒴 f g).Fiber U)
     {W : Over U} {X : (Over U)ᵒᵖ} (hw : W ⟶ X.unop)
-    (s : (morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
+    (s : (Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).obj X) :
     morSndSection hf₁ hg₁ P Q (op W)
-        ((morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).map hw.op s) =
-      (morPresheaf p𝒵 (fibSnd P) (fibSnd Q)).map hw.op (morSndSection hf₁ hg₁ P Q X s) := by
+        ((Functor.morPresheaf (structureFunctor p𝒳 p𝒵 p𝒴 f g) P Q).map hw.op s) =
+      (Functor.morPresheaf p𝒵 (fibSnd P) (fibSnd Q)).map hw.op (morSndSection hf₁ hg₁ P Q X s) := by
   rw [morSndSection, morSndSection]
   exact morSectionEquiv_naturality_snd hf₁ hg₁ P Q hw s
 
@@ -416,3 +417,4 @@ end
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

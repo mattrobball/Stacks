@@ -28,27 +28,29 @@ as the source's proof of 0D3Q does.
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation Deformation.AlgebraExtension
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation Deformation.AlgebraExtension
 open Deformation.ToposThickening
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X D D' : AlgebraicSpaces B S hS}
 
 /-- Every solution over the changed ideal module receives a solution of `P`, once
 post-composition with `φ` is injective on the maps out of the base ideal. -/
 theorem exists_kernelChangeHom_of_injective
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ D) (i : D ⟶ D')
     (P : RingedToposExtensionProblem (smallEtaleRingedTopos B S hS X)
@@ -108,7 +110,7 @@ be a morphism of `𝒪_X`-modules from the prescribed module of `P` with `DQ_X(�
 isomorphism. Then every solution `𝒪''` of the problem with ideal module `𝒢` receives a morphism
 over the change of ideal module along `φ` from a solution `𝒪'` of `P`. -/
 theorem exists_kernelChangeHom_of_isIso_coherator_map_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ D) (i : D ⟶ D') (hi : IsClosedImmersion B S hS i.hom)
     (P : RingedToposExtensionProblem (smallEtaleRingedTopos B S hS X)
@@ -136,3 +138,4 @@ theorem exists_kernelChangeHom_of_isIso_coherator_map_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

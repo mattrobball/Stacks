@@ -68,15 +68,17 @@ asked for here — and the commutation `p ≫ g = h_ψ` is
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pair `(X, g)` comes from an algebraic space over the smaller base.** For an algebraic
 space `X` over `S` with a morphism `g` to the representable presheaf of the object `Over.mk h` of
@@ -88,12 +90,12 @@ This is the counit of the equivalence of Stacks 04SG, read through the identific
 lower-shriek extension and the identification `AlgebraicGeometry.Space.relocalizeToYoneda_eq` of
 the structural morphism of that functor with the extension's own. -/
 theorem exists_relocalize_arrowIso_of_isAlgebraicSpace
-    (W : Scheme.{u}) (hW : B.Contains W) (h : B.obj hW ⟶ B.obj hS)
+    (W : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (h : B.obj hW ⟶ B.obj hS)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj (Over.mk h)) :
     ∃ (F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B W hW F)
-      (θ : (OverShriek.relocalizePresheafFunctor h).obj F ⟶ X),
-      IsIso θ ∧ θ ≫ g = OverShriek.relocalizeToYoneda h F := by
+      (θ : (CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F ⟶ X),
+      IsIso θ ∧ θ ≫ g = CategoryTheory.OverShriek.relocalizeToYoneda h F := by
   let Z : SpacesOverSmallerBase B W S hW hS h := ⟨Over.mk g, hX⟩
   let Fo : AlgebraicSpaces B W hW :=
     (spacesOverSmallerBaseEquivalence B W S hW hS h).inverse.obj Z
@@ -133,7 +135,7 @@ This is Stacks 089J over `Spec A`, transported along the equivalence of Stacks 0
 morphism inherits separatedness and finite type, and the Chow scheme cover of `F` extends to one
 of `X`. -/
 theorem exists_chowSchemeCover_over_base
-    (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (h : B.obj hA ⟶ B.obj hS)
+    (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (h : B.obj hA ⟶ B.obj hS)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj (Over.mk h))
     (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g) :
@@ -141,45 +143,45 @@ theorem exists_chowSchemeCover_over_base
       IsProper B S hS p ∧ IsSurjective B S hS p ∧ p ≫ g = yoneda.map ψ ∧
         IsHQuasiProjective ((BigFppfOver.toScheme B S hS).map ψ) := by
   obtain ⟨F, hF, θ, hθiso, hθ⟩ :=
-    exists_relocalize_arrowIso_of_isAlgebraicSpace B S hS (Spec A) hA h hX g
+    exists_relocalize_arrowIso_of_isAlgebraicSpace B S hS (AlgebraicGeometry.Spec A) hA h hX g
   have _ := hθiso
   -- The structural morphism of the extension is separated and of finite type over `S`.
-  have hsep₁ : IsSeparated B S hS (OverShriek.relocalizeToYoneda h F) := by
+  have hsep₁ : IsSeparated B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
     rw [← hθ]
     exact isSeparated_of_arrowIso B S hS g (θ ≫ g) (inv θ) (𝟙 _) (by simp) hsep
-  have hft₁ : IsFiniteType B S hS (OverShriek.relocalizeToYoneda h F) := by
+  have hft₁ : IsFiniteType B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) := by
     rw [← hθ]
     exact isFiniteType_of_arrowIso B S hS g (θ ≫ g) (inv θ) (𝟙 _) (by simp) hft
   -- Hence the structure morphism of `F` is separated and of finite type over `Spec A`.
-  have _ := isIso_relocalizeToYoneda_yonedaId B (Spec A) S hA hS h
-  have hkey := relocalizeToYoneda_eq_map_toYonedaId B (Spec A) S hA hS h F
-  have hsep₂ : IsSeparated B (Spec A) hA (toYonedaId B (Spec A) hA F) := by
-    refine isSeparated_of_relocalizeMap B (Spec A) S hA hS h _ ?_
-    refine isSeparated_of_arrowIso B S hS (OverShriek.relocalizeToYoneda h F) _ (𝟙 _)
-      (inv (OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hA)))))) ?_ hsep₁
+  have _ := isIso_relocalizeToYoneda_yonedaId B (AlgebraicGeometry.Spec A) S hA hS h
+  have hkey := relocalizeToYoneda_eq_map_toYonedaId B (AlgebraicGeometry.Spec A) S hA hS h F
+  have hsep₂ : IsSeparated B (AlgebraicGeometry.Spec A) hA (toYonedaId B (AlgebraicGeometry.Spec A) hA F) := by
+    refine isSeparated_of_relocalizeMap B (AlgebraicGeometry.Spec A) S hA hS h _ ?_
+    refine isSeparated_of_arrowIso B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) _ (𝟙 _)
+      (inv (CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hA)))))) ?_ hsep₁
     rw [← hkey]
     simp
-  have hft₂ : IsFiniteType B (Spec A) hA (toYonedaId B (Spec A) hA F) := by
-    refine (isFiniteType_relocalize_iff B (Spec A) hA S hS h (toYonedaId B (Spec A) hA F)).1 ?_
-    refine isFiniteType_of_arrowIso B S hS (OverShriek.relocalizeToYoneda h F) _ (𝟙 _)
-      (inv (OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hA)))))) ?_ hft₁
+  have hft₂ : IsFiniteType B (AlgebraicGeometry.Spec A) hA (toYonedaId B (AlgebraicGeometry.Spec A) hA F) := by
+    refine (isFiniteType_relocalize_iff B (AlgebraicGeometry.Spec A) hA S hS h (toYonedaId B (AlgebraicGeometry.Spec A) hA F)).1 ?_
+    refine isFiniteType_of_arrowIso B S hS (CategoryTheory.OverShriek.relocalizeToYoneda h F) _ (𝟙 _)
+      (inv (CategoryTheory.OverShriek.relocalizeToYoneda h (yoneda.obj (Over.mk (𝟙 (B.obj hA)))))) ?_ hft₁
     rw [← hkey]
     simp
   -- Chow's lemma over `Spec A`.
   obtain ⟨XA, pA, hpAproper, hpAsurj, hqp⟩ :=
     hasChowSchemeCover_of_isSeparated_isFiniteType B A hA F hF
-      (toYonedaId B (Spec A) hA F) hsep₂ hft₂
+      (toYonedaId B (AlgebraicGeometry.Spec A) hA F) hsep₂ hft₂
   -- Relocalize the cover to `S`.
-  have hΛp : IsProper B S hS ((OverShriek.relocalizePresheafFunctor h).map pA) :=
-    (isProper_relocalize_iff B (Spec A) hA S hS h
-      (isAlgebraicSpace_yoneda B (Spec A) hA XA) hF pA).2 hpAproper
-  have hΛs : IsSurjective B S hS ((OverShriek.relocalizePresheafFunctor h).map pA) :=
-    isSurjective_relocalize B (Spec A) hA S hS h pA hpAsurj
+  have hΛp : IsProper B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map pA) :=
+    (isProper_relocalize_iff B (AlgebraicGeometry.Spec A) hA S hS h
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec A) hA XA) hF pA).2 hpAproper
+  have hΛs : IsSurjective B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map pA) :=
+    isSurjective_relocalize B (AlgebraicGeometry.Spec A) hA S hS h pA hpAsurj
   obtain ⟨hcp, hcs⟩ := isProper_isSurjective_comp_isIso_comp B S hS
     (relocalizedYonedaIso B (B.obj hA) (B.obj hS) h XA).inv
-    ((OverShriek.relocalizePresheafFunctor h).map pA) θ hΛp hΛs
-  exact ⟨(Over.map h).obj XA, relocalizeOverHom B (Spec A) S hA hS h XA,
-    relocalizeChart B (Spec A) S hA hS h pA ≫ θ, hcp, hcs,
+    ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map pA) θ hΛp hΛs
+  exact ⟨(Over.map h).obj XA, relocalizeOverHom B (AlgebraicGeometry.Spec A) S hA hS h XA,
+    relocalizeChart B (AlgebraicGeometry.Spec A) S hA hS h pA ≫ θ, hcp, hcs,
     by rw [Category.assoc, hθ, relocalizeChart_comp_relocalizeToYoneda], hqp⟩
 
 /-- **Chow's lemma for algebraic spaces over an affine base object of the site,
@@ -187,7 +189,7 @@ theorem exists_chowSchemeCover_over_base
 `AlgebraicGeometry.Space.exists_chowSchemeCover_over_base` in which the base object of the big
 fppf site of `S` is presented as `AlgebraicGeometry.siteObject` of a morphism `Spec A ⟶ S`. -/
 theorem exists_chowSchemeCover_over_spec
-    (A : CommRingCat.{u}) (hA : B.Contains (Spec A)) (a : Spec A ⟶ S)
+    (A : CommRingCat.{u}) (hA : B.Contains (AlgebraicGeometry.Spec A)) (a : AlgebraicGeometry.Spec A ⟶ S)
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (g : X ⟶ yoneda.obj (siteObject B S hS hA a))
     (hsep : IsSeparated B S hS g) (hft : IsFiniteType B S hS g) :
@@ -200,3 +202,4 @@ theorem exists_chowSchemeCover_over_spec
 end AlgebraicGeometry.Space
 
 end
+end Stacks

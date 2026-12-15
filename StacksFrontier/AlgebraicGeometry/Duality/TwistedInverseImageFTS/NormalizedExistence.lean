@@ -56,13 +56,13 @@ members of a covering gives a dualizing complex normalized relative to `ω_S^•
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StacksDraft.DerivedModel (derivedPullbackCongr)
+open _root_.Stacks.StacksDraft.DerivedModel (derivedPullbackCongr)
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical)
 
 universe u w
@@ -221,7 +221,7 @@ end Normalized
 
 namespace UpperShriek
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X S : Scheme.{u}} {p : X ⟶ S} (hp : IsFiniteTypeOverNoetherian p)
   (ωS : quasiCoherentDerivedCategoryPlusOfModel S)
 
@@ -407,7 +407,7 @@ end UpperShriek
 
 namespace Normalized
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X S : Scheme.{u}} {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
 
@@ -519,7 +519,7 @@ end SeparatedCovering
 
 namespace NormalizedOnOpens
 
-variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+variable (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
   {X S : Scheme.{u}} {p : X ⟶ S} {hp : IsFiniteTypeOverNoetherian p}
   {ωS : quasiCoherentDerivedCategoryPlusOfModel S}
 
@@ -568,7 +568,7 @@ isomorphism (`Stacks.Duality.NormalizedOnOpens.existsUnique_iso_ofCompactificati
 normalized relative to `ω_S^•` and every finite covering of `X` by opens separated over `S`
 (`Stacks.Duality.NormalizedOnOpens.toNormalized`). -/
 def normalizedDualizingComplexOfCompactifications
-    (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → CompactificationOf (Over.mk f))
+    (c : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsShriekable f → AlgebraicGeometry.CompactificationOf (Over.mk f))
     {X S : Scheme.{u}} {p : X ⟶ S} (hp : IsFiniteTypeOverNoetherian p)
     (ωS : quasiCoherentDerivedCategoryPlusOfModel S)
     (hωS : haveI := hp.base_noetherian; IsDualizingComplex ωS.obj.obj) :

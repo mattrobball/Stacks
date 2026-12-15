@@ -98,17 +98,19 @@ than at every object of the site at once.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A family of objects of the big site, read downstairs -/
 
@@ -157,7 +159,7 @@ public theorem exists_coversTop_fppf_refinement {I : Type w} (X : I → BigFppfO
     (hX : (topology B S hS).CoversTop X) :
     ∃ (J : Type (u + 1)) (Y : J → BigFppfOver B S hS),
       (topology B S hS).CoversTop Y ∧
-        (objHypercover B S hS Y).presieve₀ ∈ Scheme.fppfPrecoverage.{u} S ∧
+        (objHypercover B S hS Y).presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.{u} S ∧
         ∀ j, ∃ i, Nonempty (Y j ⟶ X i) := by
   obtain ⟨J, W, m, hfac, hflat, hlfp, hsurj⟩ :=
     exists_family_of_mem_topology B S hS (hX (Over.mk (𝟙 (B.obj hS))))
@@ -171,7 +173,7 @@ public theorem exists_coversTop_fppf_refinement {I : Type w} (X : I → BigFppfO
       (mem_topology_of_family B S hS W m hflat hlfp hsurj)
     rintro V k ⟨T, a, b, ⟨j⟩, rfl⟩
     exact ⟨j, ⟨a ≫ (hiso j).inv⟩⟩
-  · rw [Scheme.fppfPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  · rw [AlgebraicGeometry.Scheme.fppfPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
     exact ⟨hsurj, fun j => ⟨hflat j, hlfp j⟩⟩
   · intro j
     obtain ⟨i, ⟨b⟩⟩ := hfac j
@@ -187,10 +189,10 @@ public theorem exists_coversTop_fpqc_refinement {I : Type w} (X : I → BigFppfO
     (hX : (topology B S hS).CoversTop X) :
     ∃ (J : Type (u + 1)) (Y : J → BigFppfOver B S hS),
       (topology B S hS).CoversTop Y ∧
-        (objHypercover B S hS Y).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S ∧
+        (objHypercover B S hS Y).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S ∧
         ∀ j, ∃ i, Nonempty (Y j ⟶ X i) := by
   obtain ⟨J, Y, hY, hfppf, hre⟩ := exists_coversTop_fppf_refinement B S hS X hX
-  exact ⟨J, Y, hY, Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf, hre⟩
+  exact ⟨J, Y, hY, AlgebraicGeometry.Scheme.fppfPrecoverage_le_fpqcPrecoverage _ hfppf, hre⟩
 
 /-! ### The residue of the gluing step -/
 
@@ -215,9 +217,9 @@ public abbrev AssociatedModuleDatumOfRefinement : Prop :=
       (∀ i, HasLocalAssociatedModule B S hS G (X i)) →
       ∀ (J : Type (u + 1)) (Y : J → BigFppfOver B S hS),
         (topology B S hS).CoversTop Y →
-        (objHypercover B S hS Y).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
+        (objHypercover B S hS Y).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
         (∀ j, ∃ i, Nonempty (Y j ⟶ X i)) →
-    ∃ (𝒰 : PreZeroHypercover.{u + 1} S) (_ : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    ∃ (𝒰 : PreZeroHypercover.{u + 1} S) (_ : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
       (D : QuasicoherentDescentData 𝒰.f), D.IsEffective →
         (associatedModuleQcoh B S hS).essImage G
 
@@ -269,3 +271,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

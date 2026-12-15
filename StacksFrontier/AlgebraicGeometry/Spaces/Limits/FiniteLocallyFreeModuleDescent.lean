@@ -112,28 +112,30 @@ statements below compose with that file and with Stacks 07SK itself.
 * [Stacks Project, Tag 03L6](https://stacks.math.columbia.edu/tag/03L6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 03L6 for the covering-family rendering of finite presentation**, as a named
 hypothesis: the tensor product of two finitely presented `𝒪_Z`-modules on an algebraic space `Z`
 is finitely presented in the sense of Stacks 03DL(7). -/
 def TensorFinitePresentationOnSite : Prop :=
   ∀ (Z : AlgebraicSpaces B S hS) (M N : Modules.{u, u} B S hS Z.obj Z.property),
-    M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
-      ((((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
+    (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsFinitePresentationOnSite N) →
+      (SheafOfModules.IsFinitePresentationOnSite ((((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
         ⟨(structureSheaf B S hS Z.obj Z.property).obj,
           Presheaf.isSheaf_of_isSheaf_comp _ ((structureSheaf B S hS Z.obj Z.property).obj)
             (forget₂ CommRingCat RingCat)
                 ((structureRingPresheaf_isSheaf B S hS Z.obj Z.property))⟩).obj
-          (M))).obj N).IsFinitePresentationOnSite
+          (M))).obj N))
 
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -149,10 +151,10 @@ def ModuleModelOverSystem : Prop :=
   ∀ M : Modules.{u, u} B S hS
       (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).obj
       (limitAlgebraicSpace B S hS D hSize hHomSize hD hAffine).property,
-    M.IsFinitePresentationOnSite →
+    (SheafOfModules.IsFinitePresentationOnSite M) →
       ∃ (i : I) (Mᵢ : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
           (stageAlgebraicSpace B S hS D hD i).property),
-        Mᵢ.IsFinitePresentationOnSite ∧
+        (SheafOfModules.IsFinitePresentationOnSite Mᵢ) ∧
           Nonempty (M ≅ (modulePullback B S hS
             (limitProjection B S hS D hSize hHomSize hD hAffine i)).obj Mᵢ)
 
@@ -163,7 +165,7 @@ transition morphism from a later stage. -/
 def EventualModuleIsoOverSystem : Prop :=
   ∀ (i : I) (M N : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
       (stageAlgebraicSpace B S hS D hD i).property),
-    M.IsFinitePresentationOnSite → N.IsFinitePresentationOnSite →
+    (SheafOfModules.IsFinitePresentationOnSite M) → (SheafOfModules.IsFinitePresentationOnSite N) →
       Nonempty ((modulePullback B S hS
             (limitProjection B S hS D hSize hHomSize hD hAffine i)).obj M ≅
           (modulePullback B S hS
@@ -178,7 +180,7 @@ finite locally free is finite locally free along some transition morphism from a
 def EventualFiniteLocallyFreeOverSystem : Prop :=
   ∀ (i : I) (Mᵢ : Modules.{u, u} B S hS (stageAlgebraicSpace B S hS D hD i).obj
       (stageAlgebraicSpace B S hS D hD i).property),
-    Mᵢ.IsFinitePresentationOnSite →
+    (SheafOfModules.IsFinitePresentationOnSite Mᵢ) →
       SheafOfModules.IsFiniteLocallyFreeOnSite ((modulePullback B S hS
           (limitProjection B S hS D hSize hHomSize hD hAffine i)).obj Mᵢ) →
         ∃ (j : I) (e : j ⟶ i), SheafOfModules.IsFiniteLocallyFreeOnSite
@@ -204,3 +206,4 @@ private def limitProjectionPullbackIso {i j : I} (t : j ⟶ i)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

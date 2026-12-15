@@ -225,7 +225,7 @@ zero the exterior power is the structure sheaf. -/
 theorem exists_isFinite_presentation_exteriorPower {Y : RingedSpace.{u, u}}
     {M : _root_.SheafOfModules.{u} (structureSheafRing Y)}
     (q : M.Presentation) [hq : q.IsFinite]
-    (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (A : TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology Y.carrier) M) (n : ℕ) :
     ∃ p : (A.exteriorPower n).Presentation, p.IsFinite := by
   let _ : HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u} := inferInstance
@@ -235,9 +235,9 @@ theorem exists_isFinite_presentation_exteriorPower {Y : RingedSpace.{u, u}}
   · exact ⟨presentationOfIso A.exteriorPieceZeroIsoUnit.symm presentationUnit, inferInstance⟩
   · obtain ⟨T, ιJ, ιK, hJ, hK, -, -, hT₃, hex, hepi, ⟨e₁⟩, ⟨e₂⟩⟩ :=
       exists_free_exteriorPower_presentation
-        (S := ShortComplex.mk q.relationsHom q.generators.π q.relationsHom_comp_π)
-        (ShortComplex.exact_of_g_is_cokernel _ q.isColimitRelationsHom) q.generators.epi
-        (_root_.SheafOfModules.ringedSpaceAlgebras Y _) A
+        (S := ShortComplex.mk (SheafOfModules.Presentation.relationsHom q) q.generators.π (SheafOfModules.Presentation.relationsHom_comp_π q))
+        (ShortComplex.exact_of_g_is_cokernel _ (SheafOfModules.Presentation.isColimitRelationsHom q)) q.generators.epi
+        (ringedSpaceAlgebras Y _) A
         q.relations.I q.generators.I (Iso.refl _) (Iso.refl _) n hn
     have := hepi
     have : Finite ιJ := hJ inferInstance inferInstance
@@ -252,7 +252,7 @@ section Over
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
   (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **A finite presentation of `F` over an open presents every exterior power of `F` finitely
@@ -262,7 +262,7 @@ over that same open.** This is the finite refinement of
 theorem exists_isFinite_presentation_exteriorPower_over
     (p : (F.over U).Presentation) [hp : p.IsFinite] (n : ℕ) :
     ∃ r : ((A.exteriorPower n).over U).Presentation, r.IsFinite := by
-  have hB := _root_.SheafOfModules.isExteriorAlgebra_sectionwiseExteriorAlgebra_val
+  have hB := isExteriorAlgebra_sectionwiseExteriorAlgebra_val
     (J := (Opens.grothendieckTopology X.carrier).over U) (Osharp := X.sheaf.over U) (F.over U)
   let η := (U.sheafOfModulesEquivOverUnit (structureSheafRing X)).symm
   obtain ⟨q, hq⟩ := exists_isFinite_presentation_exteriorPower
@@ -288,7 +288,7 @@ section Conclusions
 
 variable {X : RingedSpace.{u, u}}
   (F : _root_.SheafOfModules.{u} (structureSheafRing X))
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+  (A : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) F)
 
 /-- **Each exterior power of a sheaf of modules of finite presentation on a ringed space is of
@@ -320,7 +320,7 @@ theorem isFiniteType_exteriorPower [F.IsFinitePresentation] (n : ℕ) :
 /-- **Each exterior power of a coherent sheaf of modules on a ringed space is of finite type.**
 A coherent sheaf of modules is of finite presentation by Tag 01BW, and
 `Stacks.SheafOfModules.isFiniteType_exteriorPower` applies. -/
-theorem isFiniteType_exteriorPower_of_isCoherent [F.IsCoherent] (n : ℕ) :
+theorem isFiniteType_exteriorPower_of_isCoherent [(Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
     (A.exteriorPower n).IsFiniteType :=
   have := isFinitePresentation_of_isCoherent F
   isFiniteType_exteriorPower F A n
@@ -337,55 +337,55 @@ variable {X : Scheme.{u}} (F : X.Modules)
 
 /-- **Each exterior power of a sheaf of modules of finite presentation on a scheme is of finite
 presentation.** -/
-instance isFinitePresentation_exteriorPower [hF : F.IsFinitePresentation] (n : ℕ) :
-    (Scheme.Modules.exteriorPower F (n : ℤ)).IsFinitePresentation :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFinitePresentation_exteriorPower [hF : F.IsFinitePresentation] (n : ℕ) :
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)).IsFinitePresentation :=
   have : _root_.SheafOfModules.IsFinitePresentation.{u, u, u}
-    (R := structureSheafRing X.toRingedSpace) F := hF
+    (R := Stacks.structureSheafRing X.toRingedSpace) F := hF
   Stacks.SheafOfModules.isFinitePresentation_exteriorPower (X := X.toRingedSpace) F
-    (_root_.SheafOfModules.algebras _ F) n
+    (Stacks.SheafOfModules.algebras _ F) n
 
 /-- **Each exterior power of a sheaf of modules of finite presentation on a scheme is of finite
 type.** -/
-instance isFiniteType_exteriorPower [hF : F.IsFinitePresentation] (n : ℕ) :
-    _root_.SheafOfModules.IsFiniteType.{u, u, u} (Scheme.Modules.exteriorPower F (n : ℤ)) :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteType_exteriorPower [hF : F.IsFinitePresentation] (n : ℕ) :
+    _root_.SheafOfModules.IsFiniteType.{u, u, u} (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
   have : _root_.SheafOfModules.IsFinitePresentation.{u, u, u}
-    (R := structureSheafRing X.toRingedSpace) F := hF
+    (R := Stacks.structureSheafRing X.toRingedSpace) F := hF
   Stacks.SheafOfModules.isFiniteType_exteriorPower (X := X.toRingedSpace) F
-    (_root_.SheafOfModules.algebras _ F) n
+    (Stacks.SheafOfModules.algebras _ F) n
 
 /-- **Each exterior power of a coherent sheaf of modules on a scheme is of finite type.** This is
 the finiteness input of Tag 0B3T; its quasi-coherent companion is
 `Stacks.SheafOfModules.isQuasicoherent_exteriorPower`. -/
-instance isFiniteType_exteriorPower_of_isCoherent [hF : F.IsCoherent] (n : ℕ) :
-    _root_.SheafOfModules.IsFiniteType.{u, u, u} (Scheme.Modules.exteriorPower F (n : ℤ)) :=
-  have : _root_.SheafOfModules.IsCoherent
-    (R := structureSheafRing X.toRingedSpace) F := hF
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteType_exteriorPower_of_isCoherent [hF : (Stacks.Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
+    _root_.SheafOfModules.IsFiniteType.{u, u, u} (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
+  have : Stacks.Root.SheafOfModules.IsCoherent
+    (R := Stacks.structureSheafRing X.toRingedSpace) F := hF
   Stacks.SheafOfModules.isFiniteType_exteriorPower_of_isCoherent (X := X.toRingedSpace) F
-    (_root_.SheafOfModules.algebras _ F) n
+    (Stacks.SheafOfModules.algebras _ F) n
 
 /-- **Each exterior power of a quasi-coherent sheaf of modules on a scheme is quasi-coherent.**
 This is `Stacks.SheafOfModules.isQuasicoherent_exteriorPower` recorded as an instance for
 `AlgebraicGeometry.Scheme.Modules.exteriorPower`. -/
-instance isQuasicoherent_exteriorPower [hF : F.IsQuasicoherent] (n : ℕ) :
-    _root_.SheafOfModules.IsQuasicoherent.{u, u, u} (Scheme.Modules.exteriorPower F (n : ℤ)) :=
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower [hF : F.IsQuasicoherent] (n : ℕ) :
+    _root_.SheafOfModules.IsQuasicoherent.{u, u, u} (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
   have : _root_.SheafOfModules.IsQuasicoherent.{u, u, u}
-    (R := structureSheafRing X.toRingedSpace) F := hF
+    (R := Stacks.structureSheafRing X.toRingedSpace) F := hF
   Stacks.SheafOfModules.isQuasicoherent_exteriorPower (X := X.toRingedSpace) F
-    (_root_.SheafOfModules.algebras _ F) n
+    (Stacks.SheafOfModules.algebras _ F) n
 
 /-- **Each exterior power of a coherent sheaf of modules on a scheme is quasi-coherent.** A
 coherent sheaf of modules is quasi-coherent by Tag 01BW; the implication is a theorem and not an
 instance in this library, so the coherent case is recorded separately from
 `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower`. -/
-instance isQuasicoherent_exteriorPower_of_isCoherent [hF : F.IsCoherent] (n : ℕ) :
-    _root_.SheafOfModules.IsQuasicoherent.{u, u, u} (Scheme.Modules.exteriorPower F (n : ℤ)) :=
-  have _hFr : _root_.SheafOfModules.IsCoherent
-    (R := structureSheafRing X.toRingedSpace) F := hF
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isQuasicoherent_exteriorPower_of_isCoherent [hF : (Stacks.Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
+    _root_.SheafOfModules.IsQuasicoherent.{u, u, u} (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
+  have _hFr : Stacks.Root.SheafOfModules.IsCoherent
+    (R := Stacks.structureSheafRing X.toRingedSpace) F := hF
   have : _root_.SheafOfModules.IsQuasicoherent.{u, u, u}
-    (R := structureSheafRing X.toRingedSpace) F :=
-    isQuasicoherent_of_isCoherent F
+    (R := Stacks.structureSheafRing X.toRingedSpace) F :=
+    Stacks.isQuasicoherent_of_isCoherent F
   Stacks.SheafOfModules.isQuasicoherent_exteriorPower (X := X.toRingedSpace) F
-    (_root_.SheafOfModules.algebras _ F) n
+    (Stacks.SheafOfModules.algebras _ F) n
 
 /-- **On a locally Noetherian scheme every exterior power of a coherent sheaf of modules is
 coherent.** The exterior power is quasi-coherent by
@@ -397,23 +397,23 @@ Noetherian scheme those two conditions imply coherence — implication (2) ⇒ (
 This is the finiteness statement Tag 0B3T needs: the reflexive hull of the top exterior power of
 a coherent sheaf of modules can only be formed once that exterior power is known to be
 coherent. -/
-instance isCoherent_exteriorPower [IsLocallyNoetherian X] [hF : F.IsCoherent] (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent (Scheme.Modules.exteriorPower F (n : ℤ)) :=
-  have _hFr : _root_.SheafOfModules.IsCoherent
-    (R := structureSheafRing X.toRingedSpace) F := hF
+instance _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isCoherent_exteriorPower [IsLocallyNoetherian X] [hF : (Stacks.Root.SheafOfModules.IsCoherent F)] (n : ℕ) :
+    Stacks.Root.SheafOfModules.IsCoherent (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
+  have _hFr : Stacks.Root.SheafOfModules.IsCoherent
+    (R := Stacks.structureSheafRing X.toRingedSpace) F := hF
   have : _root_.SheafOfModules.IsQuasicoherent.{u, u, u}
-    (R := structureSheafRing X.toRingedSpace) F :=
-    isQuasicoherent_of_isCoherent F
+    (R := Stacks.structureSheafRing X.toRingedSpace) F :=
+    Stacks.isQuasicoherent_of_isCoherent F
   have : _root_.SheafOfModules.IsQuasicoherent.{u, u, u}
-      (Scheme.Modules.exteriorPower F (n : ℤ)) :=
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
     Stacks.SheafOfModules.isQuasicoherent_exteriorPower (X := X.toRingedSpace) F
-      (_root_.SheafOfModules.algebras _ F) n
+      (Stacks.SheafOfModules.algebras _ F) n
   have : _root_.SheafOfModules.IsFiniteType.{u, u, u}
-      (Scheme.Modules.exteriorPower F (n : ℤ)) :=
+      (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ)) :=
     Stacks.SheafOfModules.isFiniteType_exteriorPower_of_isCoherent (X := X.toRingedSpace) F
-      (_root_.SheafOfModules.algebras _ F) n
+      (Stacks.SheafOfModules.algebras _ F) n
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType
-    (Scheme.Modules.exteriorPower F (n : ℤ))
+    (Stacks.AlgebraicGeometry.Scheme.Modules.exteriorPower F (n : ℤ))
 
 end AlgebraicGeometry.Scheme.Modules
 

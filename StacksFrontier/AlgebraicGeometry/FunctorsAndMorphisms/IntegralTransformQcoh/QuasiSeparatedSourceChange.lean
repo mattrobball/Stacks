@@ -39,10 +39,11 @@ source.
 * [Stacks Project, Tag 0FZF](https://stacks.math.columbia.edu/tag/0FZF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -58,7 +59,7 @@ variable (R : Type u) [CommRing R] (X X' X'' Y : Over (Spec (.of R)))
   [CompactSpace X'.left] [QuasiSeparatedSpace X'.left]
   [CompactSpace X''.left] [QuasiSeparatedSpace X''.left]
   (f' : X' ⟶ X) (f'' : X'' ⟶ X') [IsAffineHom f'.left] [IsAffineHom f''.left]
-  (K : Scheme.QuasicoherentModules (pullback X.hom Y.hom))
+  (K : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom))
 
 omit [CompactSpace X''.left] [QuasiSeparatedSpace X''.left] [IsAffineHom f''.left] in
 /-- **Affine change of source with a quasi-separated source, after forgetting quasi-coherence of
@@ -139,7 +140,7 @@ morphism `φ : K ⟶ L` of quasi-coherent kernels on `X ×_R Y`, the integral tr
 precomposed with the direct image along `f'` corresponds, through the two change-of-source
 identifications, to the integral transform of the inverse image of `φ` on `X' ×_R Y`. -/
 theorem quasicoherentIntegralTransformSourceChangeIsoOfQuasiSeparated_naturality
-    {L : Scheme.QuasicoherentModules (pullback X.hom Y.hom)} (φ : K ⟶ L) :
+    {L : Scheme.QuasicoherentModules (Limits.pullback X.hom Y.hom)} (φ : K ⟶ L) :
     Functor.whiskerLeft (quasicoherentPushforward f'.left)
           ((integralTransformQcohFunctor R X Y).map φ) ≫
         (quasicoherentIntegralTransformSourceChangeIsoOfQuasiSeparated R X X' Y f' L).hom =
@@ -153,3 +154,4 @@ end QuasiSeparated
 end AlgebraicGeometry
 
 end
+end Stacks

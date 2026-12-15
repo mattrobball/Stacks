@@ -73,17 +73,19 @@ point carries no canonical one.
 * [Stacks Project, Tag 04FU](https://stacks.math.columbia.edu/tag/04FU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 open scoped ZeroObject
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Abelian sheaves on the small étale site of [Stacks, Tag 021B] form a Grothendieck abelian
 category** relative to `u + 1`, at the coefficient universe `u + 1`: the site is essentially
@@ -174,7 +176,7 @@ public theorem supportSheaf_subset_of_mono
 discrete subspace by [Stacks, Tag 0A2R], and a Noetherian discrete space is compact and discrete,
 hence finite. -/
 @[ega "I 6.2.2" "more general"]
-public theorem finite_of_isClosed_of_forall_isClosed_singleton {X : Scheme.{u}} [IsNoetherian X]
+public theorem finite_of_isClosed_of_forall_isClosed_singleton {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     {s : Set X} (hs : IsClosed s) (hcl : ∀ x ∈ s, IsClosed ({x} : Set X)) :
     s.Finite := by
   have hdisc :=
@@ -191,21 +193,22 @@ point, so the composite to the base is finite by the Nullstellensatz; the residu
 therefore an algebraic extension of the base, and an algebraic extension of a separably closed
 field is separably closed. -/
 public theorem isSepClosed_residueField_of_isClosed {K : Type u} [Field K] [IsSepClosed K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of K)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
     (hx : IsClosed ({x} : Set X)) :
     IsSepClosed (X.residueField x) := by
-  have hfin : (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.Finite := by
-    have : IsFinite (X.fromSpecResidueField x ≫ f) := by
-      rw [isClosed_singleton_iff_isClosedImmersion] at hx
-      rw [isFinite_iff_locallyOfFiniteType_of_jacobsonSpace]
+  have hfin : (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.Finite := by
+    have : AlgebraicGeometry.IsFinite (X.fromSpecResidueField x ≫ f) := by
+      rw [AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion] at hx
+      rw [AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace]
       infer_instance
-    rw [← IsFinite.SpecMap_iff, Spec.map_preimage]
+    rw [← AlgebraicGeometry.IsFinite.SpecMap_iff, AlgebraicGeometry.Spec.map_preimage]
     infer_instance
   let : Algebra K (X.residueField x) :=
-    (Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage (X.fromSpecResidueField x ≫ f)).hom.toAlgebra
   have : Module.Finite K (X.residueField x) := hfin
   exact Algebra.IsAlgebraic.isSepClosed (F := K) (E := X.residueField x)
 
 end AlgebraicGeometry
 
 end
+end Stacks

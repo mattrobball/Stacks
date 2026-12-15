@@ -79,6 +79,7 @@ which are `p`-adically complete by item (07JB) — the two readings agree.
 * [Stacks Project, Tag 07J9](https://stacks.math.columbia.edu/tag/07J9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -334,3 +335,4 @@ end Crystalline
 end
 
 end
+end Stacks

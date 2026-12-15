@@ -61,9 +61,10 @@ fixed one and the two must agree for the statements to match up.
 * [Stacks Project, Tag 09Z4](https://stacks.math.columbia.edu/tag/09Z4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe w v u
 
@@ -79,6 +80,7 @@ public theorem isFinitelyPresentable_of_isColimit_of_finCategory
   isCardinalPresentable_of_isColimit c hc _ ((hasCardinalLT_aleph0_iff _).2 inferInstance)
 
 namespace Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
@@ -95,7 +97,7 @@ quasi-compact fibre products commute with filtered colimits of sheaves of sets. 
 of **Stacks 0738**, read as preservation of colimits rather than as bijectivity of the comparison
 map `CategoryTheory.Limits.colimit.post`. -/
 public theorem preservesFilteredColimitsOfSize_sheafSections {U : C}
-    (H : J.HasFiniteQuasiCompactCoverings U) :
+    (H : (GrothendieckTopology.HasFiniteQuasiCompactCoverings J U)) :
     PreservesFilteredColimitsOfSize.{max u v, max u v}
       ((sheafSections J (Type max u v)).obj (op U)) := by
   refine ⟨fun {I} _ _ => ⟨fun {F} => ?_⟩⟩
@@ -108,7 +110,7 @@ sheaves of sets, for every object `U` of the site all of whose coverings are ref
 coverings with quasi-compact fibre products: part (4) of **Stacks 0738** as finite
 presentability. -/
 public theorem isFinitelyPresentable_sheafifiedYoneda {U : C}
-    (H : J.HasFiniteQuasiCompactCoverings U) :
+    (H : (GrothendieckTopology.HasFiniteQuasiCompactCoverings J U)) :
     IsFinitelyPresentable.{max u v} ((sheafifiedYoneda J).obj U) := by
   rw [isFinitelyPresentable_iff_preservesFilteredColimitsOfSize]
   have := preservesFilteredColimitsOfSize_sheafSections J H
@@ -117,7 +119,7 @@ public theorem isFinitelyPresentable_sheafifiedYoneda {U : C}
 /-- A finite coproduct of sheafified representables at objects whose coverings are refined by
 finite coverings with quasi-compact fibre products is finitely presentable. -/
 public theorem isFinitelyPresentable_sigmaSheafifiedYoneda {k : ℕ} (W : Fin k → C)
-    (hW : ∀ i, J.HasFiniteQuasiCompactCoverings (W i))
+    (hW : ∀ i, (GrothendieckTopology.HasFiniteQuasiCompactCoverings J (W i)))
     [HasColimitsOfShape (Discrete (Fin k)) (Sheaf J (Type max u v))] :
     IsFinitelyPresentable.{max u v} (∐ fun i ↦ (sheafifiedYoneda J).obj (W i)) := by
   have : ∀ j : Discrete (Fin k),
@@ -135,8 +137,8 @@ quasi-separated scheme, and hence the step of **Stacks 09Z4** for sheaves of set
 depend on the geometry of the small étale site. -/
 public theorem isFinitelyPresentable_coequalizer_sigmaSheafifiedYoneda {n m : ℕ}
     (U : Fin n → C) (V : Fin m → C)
-    (hU : ∀ i, J.HasFiniteQuasiCompactCoverings (U i))
-    (hV : ∀ j, J.HasFiniteQuasiCompactCoverings (V j))
+    (hU : ∀ i, (GrothendieckTopology.HasFiniteQuasiCompactCoverings J (U i)))
+    (hV : ∀ j, (GrothendieckTopology.HasFiniteQuasiCompactCoverings J (V j)))
     [HasColimitsOfShape (Discrete (Fin n)) (Sheaf J (Type max u v))]
     [HasColimitsOfShape (Discrete (Fin m)) (Sheaf J (Type max u v))]
     (f g : (∐ fun j ↦ (sheafifiedYoneda J).obj (V j)) ⟶
@@ -156,3 +158,4 @@ end Sheaf
 end CategoryTheory
 
 end
+end Stacks

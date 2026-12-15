@@ -95,18 +95,20 @@ The cocycle condition is therefore an identity between two composites in
 * [Stacks Project, Lemma 36.9.2 (Tag 08DW)](https://stacks.math.columbia.edu/tag/08DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
+open _root_.CategoryTheory
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars (totalDerivedExtensionScalars
   totalDerivedExtensionScalarsComp)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.DerivedPullback (schemeFactorIso)
-open AlgebraicGeometry.StandardModel (specDerivedPullback)
+open _root_.Stacks.AlgebraicGeometry.StandardModel (specDerivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -117,9 +119,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 `Spec g ≫ Spec f = Spec k`, derived pullback along `Spec f` followed by derived pullback along
 `Spec g` is derived pullback along `Spec k`. -/
 def specDerivedPullbackCompOf {R S T : CommRingCat.{u}} (f : R ⟶ S) (g : S ⟶ T) (k : R ⟶ T)
-    (hs : Spec.map g ≫ Spec.map f = Spec.map k) :
+    (hs : AlgebraicGeometry.Spec.map g ≫ AlgebraicGeometry.Spec.map f = AlgebraicGeometry.Spec.map k) :
     specDerivedPullback f ⋙ specDerivedPullback g ≅ specDerivedPullback k :=
-  schemeFactorIso (Spec.map g) (Spec.map f) (Spec.map k) hs
+  schemeFactorIso (AlgebraicGeometry.Spec.map g) (AlgebraicGeometry.Spec.map f) (AlgebraicGeometry.Spec.map k) hs
 
 /-- **The composition isomorphism of derived extension of scalars along a factorisation.** For
 ring maps `f : R ⟶ S`, `g : S ⟶ T` and `k : R ⟶ T` with `f ≫ g = k`, extending scalars along `f`
@@ -157,16 +159,16 @@ by the comparison for `g`, read through the composition isomorphisms
 This is `AlgebraicGeometry.affinePullbackComparison_comp`, which is the case `k = f ≫ g`. -/
 theorem StandardModel.affinePullbackComparison_comp_of_eq {R S T : CommRingCat.{u}}
     (f : R ⟶ S) (g : S ⟶ T) (k : R ⟶ T) (hk : f ≫ g = k)
-    (hs : Spec.map g ≫ Spec.map f = Spec.map k)
+    (hs : AlgebraicGeometry.Spec.map g ≫ AlgebraicGeometry.Spec.map f = AlgebraicGeometry.Spec.map k)
     (Y : DerivedCategory (ModuleCat.{u} R)) :
     (AlgebraicGeometry.StandardModel.affinePullbackComparison R T k).hom.app Y =
       (specDerivedPullbackCompOf f g k hs).inv.app
-          ((tilde.functor R).mapDerivedCategory.obj Y) ≫
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategory.obj Y) ≫
         (specDerivedPullback g).map
           ((AlgebraicGeometry.StandardModel.affinePullbackComparison R S f).hom.app Y) ≫
         (AlgebraicGeometry.StandardModel.affinePullbackComparison S T g).hom.app
           ((totalDerivedExtensionScalars.{u, u, u} f.hom).functor.obj Y) ≫
-        (tilde.functor T).mapDerivedCategory.map
+        (AlgebraicGeometry.tilde.functor T).mapDerivedCategory.map
           ((totalDerivedExtensionScalarsCompOf f g k hk).hom.app Y) := by
   subst hk
   exact affinePullbackComparison_comp R S T f g Y
@@ -178,10 +180,10 @@ square of [Stacks, Tag 08DW] part (2), the derived pullback along `Spec ρ` of i
 sheafification over `A`. This is the naturality of that square. -/
 theorem mapDerivedCategory_map_totalDerivedExtensionScalars_map {A B : CommRingCat.{u}}
     (ρ : A ⟶ B) {K K' : DerivedCategory (ModuleCat.{u} A)} (x : K ⟶ K') :
-    (tilde.functor B).mapDerivedCategory.map
+    (AlgebraicGeometry.tilde.functor B).mapDerivedCategory.map
         ((totalDerivedExtensionScalars.{u, u, u} ρ.hom).functor.map x) =
       (AlgebraicGeometry.StandardModel.affinePullbackComparison A B ρ).inv.app K ≫
-        (specDerivedPullback ρ).map ((tilde.functor A).mapDerivedCategory.map x) ≫
+        (specDerivedPullback ρ).map ((AlgebraicGeometry.tilde.functor A).mapDerivedCategory.map x) ≫
         (AlgebraicGeometry.StandardModel.affinePullbackComparison A B ρ).hom.app K' := by
   have hnat := (AlgebraicGeometry.StandardModel.affinePullbackComparison A B ρ).hom.naturality x
   dsimp only [Functor.comp_map] at hnat
@@ -189,17 +191,17 @@ theorem mapDerivedCategory_map_totalDerivedExtensionScalars_map {A B : CommRingC
 
 /-! ### The chart-restriction comparison after derived sheafification -/
 
-variable {X : Scheme.{u}} {V V' W : X.Opens}
+variable {X : AlgebraicGeometry.Scheme.{u}} {V V' W : X.Opens}
 
 /-- **The sheafified chart complex of an affine open is the restriction of `L` to its chart.**
 For an affine open `V` of `X` and `L` a perfect object of `D(𝒪_X)` of Tor amplitude in `[-1, 0]`,
 this is the counit `AlgebraicGeometry.DeterminantTwoTerm.tildeSourceComplexIso` of the affine
 derived equivalence of [Stacks, Tag 06Z0], read in `D(𝒪_{Spec Γ(X, V)})`. -/
-def tildeChartComplexIso (hV : IsAffineOpen V) (L : PerfectTwoTermAmplitude X) :
-    (tilde.functor Γ(X, V)).mapDerivedCategory.obj
+def tildeChartComplexIso (hV : AlgebraicGeometry.IsAffineOpen V) (L : PerfectTwoTermAmplitude X) :
+    (AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.obj
         (sourceComplex Γ(X, V) (derivedPullbackObj hV.fromSpec L)).obj ≅
       (derivedPullback hV.fromSpec.toLRSHom.toShHom).obj L.obj :=
-  (IsPerfectTwoTermAmplitude (Spec Γ(X, V))).ι.mapIso
+  (IsPerfectTwoTermAmplitude (AlgebraicGeometry.Spec Γ(X, V))).ι.mapIso
     (tildeSourceComplexIso Γ(X, V) (derivedPullbackObj hV.fromSpec L))
 
 /-- **The chart-restriction comparison, after derived sheafification.** Derived sheafification of
@@ -209,9 +211,9 @@ sheafified chart complex of `V` with the restriction of `L` there, the factorisa
 `W`, the identification of the restriction of `L` to the chart of `W` with the sheafified chart
 complex of `W`, and the affine comparison square of [Stacks, Tag 08DW] part (2); derived
 sheafification is fully faithful by [Stacks, Tag 06Z0]. -/
-theorem mapDerivedCategory_map_sourceComplexRestrictionIso (hV : IsAffineOpen V)
-    (hW : IsAffineOpen W) (h : V ≤ W) (L : PerfectTwoTermAmplitude X) :
-    (tilde.functor Γ(X, V)).mapDerivedCategory.map
+theorem mapDerivedCategory_map_sourceComplexRestrictionIso (hV : AlgebraicGeometry.IsAffineOpen V)
+    (hW : AlgebraicGeometry.IsAffineOpen W) (h : V ≤ W) (L : PerfectTwoTermAmplitude X) :
+    (AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.map
         (sourceComplexRestrictionIso hV hW h L).hom =
       (tildeChartComplexIso hV L).hom ≫
         (chartPullbackObjIso hV hW h L.obj).hom ≫
@@ -302,8 +304,8 @@ naturality of the composition isomorphism of [Stacks, Tag 0D5S], and the composi
 compatibility
 `AlgebraicGeometry.DeterminantTwoTerm.StandardModel.affinePullbackComparison_comp_of_eq` of the
 affine comparison square of [Stacks, Tag 08DW] part (2). -/
-theorem sourceComplexRestrictionIso_trans (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
-    (hW : IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (L : PerfectTwoTermAmplitude X) :
+theorem sourceComplexRestrictionIso_trans (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V')
+    (hW : AlgebraicGeometry.IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (L : PerfectTwoTermAmplitude X) :
     (sourceComplexRestrictionIso hV hW (h₁.trans h₂) L).hom =
       (sourceComplexRestrictionIso hV hV' h₁ L).hom ≫
         (totalDerivedExtensionScalars.{u, u, u} (chartRestriction X h₁).hom).functor.map
@@ -315,13 +317,13 @@ theorem sourceComplexRestrictionIso_trans (hV : IsAffineOpen V) (hV' : IsAffineO
   refine (AlgebraicGeometry.StandardModel.mapDerivedCategoryFullyFaithful
     Γ(X, V)).map_injective ?_
   refine Eq.trans ?_
-    (map_comp_three (tilde.functor Γ(X, V)).mapDerivedCategory _ _ _).symm
+    (map_comp_three (AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory _ _ _).symm
   have hσ : (specDerivedPullback (chartRestriction X (h₁.trans h₂))).map
           (tildeChartComplexIso hW L).inv ≫
         (specDerivedPullbackCompOf (chartRestriction X h₂) (chartRestriction X h₁)
             (chartRestriction X (h₁.trans h₂))
             (specMap_chartRestriction_comp h₁ h₂)).inv.app
-          ((tilde.functor Γ(X, W)).mapDerivedCategory.obj
+          ((AlgebraicGeometry.tilde.functor Γ(X, W)).mapDerivedCategory.obj
             (sourceComplex Γ(X, W) (derivedPullbackObj hW.fromSpec L)).obj) =
       (specDerivedPullbackCompOf (chartRestriction X h₂) (chartRestriction X h₁)
             (chartRestriction X (h₁.trans h₂))
@@ -351,7 +353,7 @@ theorem sourceComplexRestrictionIso_trans (hV : IsAffineOpen V) (hV' : IsAffineO
         (sourceComplexRestrictionIso hV' hW h₂ L).hom).trans
       (comp_map_comp_congr (specDerivedPullback (chartRestriction X h₁)) _ _
         (mapDerivedCategory_map_sourceComplexRestrictionIso hV' hW h₂ L)))
-    (map_congr (tilde.functor Γ(X, V)).mapDerivedCategory
+    (map_congr (AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory
       (totalDerivedExtensionScalarsCompOf_app_eq_baseChangeCompIsoOf (chartRestriction X h₂)
         (chartRestriction X h₁) (chartRestriction X (h₁.trans h₂)) (chartRestriction_comp h₁ h₂)
         (sourceComplex Γ(X, W) (derivedPullbackObj hW.fromSpec L))).symm)
@@ -374,8 +376,8 @@ scalars rather than as `TwoTermDeterminant.baseChangeCompIsoOf`; the two agree b
 
 In this spelling every object in the composite is a value of `totalDerivedExtensionScalars`, which
 is what the chart comparison of determinants on the spectra needs. -/
-theorem sourceComplexRestrictionIso_trans' (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
-    (hW : IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (L : PerfectTwoTermAmplitude X) :
+theorem sourceComplexRestrictionIso_trans' (hV : AlgebraicGeometry.IsAffineOpen V) (hV' : AlgebraicGeometry.IsAffineOpen V')
+    (hW : AlgebraicGeometry.IsAffineOpen W) (h₁ : V ≤ V') (h₂ : V' ≤ W) (L : PerfectTwoTermAmplitude X) :
     (sourceComplexRestrictionIso hV hW (h₁.trans h₂) L).hom =
       (sourceComplexRestrictionIso hV hV' h₁ L).hom ≫
         (totalDerivedExtensionScalars.{u, u, u} (chartRestriction X h₁).hom).functor.map
@@ -390,3 +392,4 @@ theorem sourceComplexRestrictionIso_trans' (hV : IsAffineOpen V) (hV' : IsAffine
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

@@ -42,19 +42,21 @@ assembled by `eqToHom_trans`.
 * [Stacks Project, Tag 0FXW](https://stacks.math.columbia.edu/tag/0FXW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Tor independence of two schemes over a common base is preserved by a flat base change. -/
 @[stacks 0FXW]
 lemma torIndependent_pullback_of_flat
-    {S X Y S' : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S' ⟶ S)
-    [Flat s] (h : TorIndependent f g) :
+    {S X Y S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S) (s : S' ⟶ S)
+    [AlgebraicGeometry.Flat s] (h : TorIndependent f g) :
     TorIndependent (pullback.snd f s) (pullback.snd g s) := by
   let pX := pullback.fst f s
   let pS := pullback.snd f s
@@ -104,17 +106,17 @@ lemma torIndependent_pullback_of_flat
     (pS.stalkMap x').hom at hφAR
   -- The scheme pullback stalk comparisons identify both factor extensions with localizations.
   dsimp only [pX, pS, qY, qS, R, R', A, B, A', B'] at hφAL hφAR hM_A hφBL hφBR hM_B
-  simp only [Scheme.Hom.comp_base] at hφAL hφAR hM_A hφBL hφBR hM_B
+  simp only [AlgebraicGeometry.Scheme.Hom.comp_base] at hφAL hφAR hM_A hφBL hφBR hM_B
   have hcompA :
       f.stalkMap x ≫ pX.stalkMap x' =
         eqToHom (congrArg S.presheaf.stalk hxbase) ≫ s.stalkMap (pS.base x') ≫
           pS.stalkMap x' := by
-    have e := (Scheme.Hom.stalkMap_congr_hom (pX ≫ f) (pS ≫ s)
+    have e := (AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (pX ≫ f) (pS ≫ s)
       pullback.condition x').symm
     rw [stalkCongr_of_eq S.presheaf
       (congrArg (fun k : pullback f s ⟶ S => k.base x') pullback.condition),
-      Scheme.Hom.stalkMap_comp] at e
-    rw [← Scheme.Hom.stalkMap_comp]
+      AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at e
+    rw [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
     exact e.symm
   let fA : A →ₐ[R] A' := AlgHom.mk' (pX.stalkMap x').hom (by
     intro r z
@@ -124,22 +126,22 @@ lemma torIndependent_pullback_of_flat
     rw [map_mul]
     congr 1
     exact DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hcompA) r)
-  have hstalkSquare := Scheme.Hom.stalkMap_congr s s rfl (pS.base x') (qS.base y') h'
+  have hstalkSquare := AlgebraicGeometry.Scheme.Hom.stalkMap_congr s s rfl (pS.base x') (qS.base y') h'
   rw [stalkCongr_of_eq S'.presheaf h',
     stalkCongr_of_eq S.presheaf (congrArg s.base h')] at hstalkSquare
   have hcompB :
       eqToHom (congrArg S.presheaf.stalk hbase) ≫ g.stalkMap y ≫ qY.stalkMap y' =
         eqToHom (congrArg S.presheaf.stalk hxbase) ≫ s.stalkMap (pS.base x') ≫
           eqToHom (congrArg S'.presheaf.stalk h') ≫ qS.stalkMap y' := by
-    have eY := (Scheme.Hom.stalkMap_congr_hom (qY ≫ g) (qS ≫ s)
+    have eY := (AlgebraicGeometry.Scheme.Hom.stalkMap_congr_hom (qY ≫ g) (qS ≫ s)
       pullback.condition y').symm
     dsimp [y] at eY
-    rw [stalkCongr_of_eq S.presheaf hybase, Scheme.Hom.stalkMap_comp] at eY
+    rw [stalkCongr_of_eq S.presheaf hybase, AlgebraicGeometry.Scheme.Hom.stalkMap_comp] at eY
     dsimp [y] at eY ⊢
     calc
       _ = eqToHom (congrArg S.presheaf.stalk hbase) ≫
           (qY ≫ g).stalkMap y' := by
-        simp only [← Scheme.Hom.stalkMap_comp]
+        simp only [← AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
       _ = eqToHom (congrArg S.presheaf.stalk hbase) ≫
           eqToHom (congrArg S.presheaf.stalk hybase) ≫
             s.stalkMap (qS.base y') ≫ qS.stalkMap y' := by
@@ -164,7 +166,7 @@ lemma torIndependent_pullback_of_flat
       s.stalkMap (pS.base x')).hom).Flat
     exact RingHom.Flat.comp
       (.of_bijective (ConcreteCategory.bijective_of_isIso _))
-      (Flat.stalkMap s (pS.base x'))
+      (AlgebraicGeometry.Flat.stalkMap s (pS.base x'))
   let R₀ := S.presheaf.stalk ((pX ≫ f).base x')
   let : Algebra R₀ A := (f.stalkMap (pX.base x')).hom.toAlgebra
   let : Algebra R₀ R' :=
@@ -309,7 +311,7 @@ lemma torIndependent_pullback_of_flat
       exact RingHom.flat_algebraMap_iff.mpr (IsLocalization.flat B' M_B)
     rw [hψB]
     exact RingHom.Flat.comp (.of_bijective eTB'.symm.bijective) hφflat
-  rw [_root_.Algebra.torIndependent_iff]
+  rw [Algebra.torIndependent_iff]
   intro i hi
   let e := TorChangeOfRings.extensionMap TorChangeOfRings.canonicalSystem_nonempty
     R R' A B A' B' i fA fB
@@ -326,3 +328,4 @@ lemma torIndependent_pullback_of_flat
 end AlgebraicGeometry
 
 end
+end Stacks

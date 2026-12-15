@@ -86,7 +86,7 @@ holds: the completion of `M` at the zero ideal is `M`.
 open AdicCompletion
 
 /-- **Upper cofinality inclusion** `(f_1^n, …, f_r^n) M ⊆ I^n M`, with `I = span (range f)`. -/
-theorem span_pow_range_smul_top_le
+theorem _root_.Stacks.span_pow_range_smul_top_le
     {A : Type*} [CommRing A] (M : Type*) [AddCommGroup M] [Module A M]
     {r : ℕ} (f : Fin r → A) (n : ℕ) :
     (Ideal.span (Set.range (fun i => f i ^ n))) • (⊤ : Submodule A M)
@@ -99,7 +99,7 @@ theorem span_pow_range_smul_top_le
 
 /-- **Lower cofinality inclusion** `I^{rn} M ⊆ (f_1^n, …, f_r^n) M`, with `I = span (range f)`
 and `r > 0`. -/
-theorem pow_span_range_smul_top_le
+theorem _root_.Stacks.pow_span_range_smul_top_le
     {A : Type*} [CommRing A] (M : Type*) [AddCommGroup M] [Module A M]
     {r : ℕ} (hr : 0 < r) (f : Fin r → A) (n : ℕ) :
     (Ideal.span (Set.range f)) ^ (r * n) • (⊤ : Submodule A M)
@@ -148,7 +148,7 @@ theorem pow_span_range_smul_top_le
   exact Ideal.mul_mem_right k _ hmem
 
 /-- Partial sums of terms lying in `S` between `N` and `N'` are congruent modulo `S`. -/
-private theorem sum_range_smodEq_of_mem {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M]
+private theorem _root_.Stacks.sum_range_smodEq_of_mem {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M]
     [Module A M] (S : Submodule A M) (w : ℕ → M) {N N' : ℕ} (h : N ≤ N')
     (hw : ∀ k ∈ Finset.Ico N N', w k ∈ S) :
     ∑ k ∈ Finset.range N, w k ≡ ∑ k ∈ Finset.range N', w k [SMOD S] := by
@@ -157,7 +157,7 @@ private theorem sum_range_smodEq_of_mem {A : Type*} [CommRing A] {M : Type*} [Ad
 
 /-- Precompleteness of the finitely generated ideal `I = span (range f)` follows from
 precompleteness of each principal ideal `(f i)`. -/
-theorem isPrecomplete_span_range_of_forall_singleton
+theorem _root_.Stacks.isPrecomplete_span_range_of_forall_singleton
     {A : Type*} [CommRing A] (M : Type*) [AddCommGroup M] [Module A M]
     {r : ℕ} (f : Fin r → A)
     (hp : ∀ i, IsPrecomplete (Ideal.span {f i}) M) :
@@ -173,8 +173,8 @@ theorem isPrecomplete_span_range_of_forall_singleton
       fun n => (Ideal.span (Set.range (fun i => f i ^ n))) • (⊤ : Submodule A M) with hJdef
     set P : Fin r → ℕ → Submodule A M :=
       fun i n => (Ideal.span {f i})^n • (⊤ : Submodule A M) with hP
-    have lower := fun n => pow_span_range_smul_top_le M hr f n
-    have upper := fun n => span_pow_range_smul_top_le M f n
+    have lower := fun n => Stacks.pow_span_range_smul_top_le M hr f n
+    have upper := fun n => Stacks.span_pow_range_smul_top_le M f n
     have decomp : ∀ (n : ℕ) (x : M), x ∈ J n →
         ∃ y : Fin r → M, (∀ i, y i ∈ P i n) ∧
           x = ∑ i, y i := by
@@ -224,7 +224,7 @@ theorem isPrecomplete_span_range_of_forall_singleton
     have hsCauchy : ∀ i, ∀ {N N' : ℕ}, N ≤ N' →
         s i N ≡ s i N' [SMOD P i N] := by
       intro i N N' hNN'
-      refine sum_range_smodEq_of_mem _ (fun k => w k i) hNN' fun k hk => ?_
+      refine Stacks.sum_range_smodEq_of_mem _ (fun k => w k i) hNN' fun k hk => ?_
       exact Submodule.smul_mono_left (Ideal.pow_le_pow_right (Finset.mem_Ico.mp hk).1) (hw1 k i)
     have key : ∀ i, ∃ L : M, ∀ n,
         s i n ≡ L [SMOD P i n] := by
@@ -278,7 +278,7 @@ theorem isPrecomplete_span_range_of_forall_singleton
 the canonical map `M → limₙ M/f_i^n M` is surjective for each `i`, then the canonical map
 `M → limₙ M/I^n M` is surjective. -/
 @[stacks 090S]
-theorem adicCompletion_of_surjective_of_forall_span_singleton_surjective
+theorem _root_.Stacks.adicCompletion_of_surjective_of_forall_span_singleton_surjective
     {A : Type*} [CommRing A] (M : Type*) [AddCommGroup M] [Module A M]
     {r : ℕ} (f : Fin r → A)
     (hf : ∀ i, Function.Surjective (AdicCompletion.of (Ideal.span {f i}) M))
@@ -288,7 +288,7 @@ theorem adicCompletion_of_surjective_of_forall_span_singleton_surjective
     AdicCompletion.of_surjective_iff.mp (hf i)
   subst hI
   have : IsPrecomplete (Ideal.span (Set.range f)) M :=
-    isPrecomplete_span_range_of_forall_singleton M f hprec
+    Stacks.isPrecomplete_span_range_of_forall_singleton M f hprec
   exact AdicCompletion.of_surjective _ M
 
 /-!
@@ -322,7 +322,7 @@ example {A : Type*} [CommRing A] (I : Ideal A) (M : Type*) [AddCommGroup M]
 
 /-- Decompose an element of `(span P) • N` (with `P` a finite set) as an explicit
 finite sum `∑ p ∈ P, p • g p` with coefficients `g p ∈ N`. -/
-theorem mem_span_smul_decomp {A : Type*} [CommRing A] (P : Finset A)
+theorem _root_.Stacks.mem_span_smul_decomp {A : Type*} [CommRing A] (P : Finset A)
     {M : Type*} [AddCommGroup M] [Module A M]
     (N : Submodule A M) (y : M) (hy : y ∈ (Ideal.span (P : Set A)) • N) :
     ∃ g : A → M, (∀ p ∈ P, g p ∈ N) ∧ y = ∑ p ∈ P, p • g p := by
@@ -346,7 +346,7 @@ theorem mem_span_smul_decomp {A : Type*} [CommRing A] (P : Finset A)
 If `M` is `J`-adically complete and `I` is a finitely generated ideal, then
 `M` is `I`-adically complete. -/
 @[stacks 090T, ega "0 7.2.3" "special case", ega "0 7.2.4" "Case M = A"]
-theorem isAdicComplete_of_le_of_fg_of_isAdicComplete
+theorem _root_.Stacks.isAdicComplete_of_le_of_fg_of_isAdicComplete
     {A : Type*} [CommRing A] {I J : Ideal A} (hIJ : I ≤ J)
     {M : Type*} [AddCommGroup M] [Module A M]
     (hM : IsAdicComplete J M) (hI : I.FG) :
@@ -390,14 +390,14 @@ theorem isAdicComplete_of_le_of_fg_of_isAdicComplete
           rw [hP, ← Submodule.mul_smul, ← pow_add]
         rw [this]
         exact hgmem (k + t)
-      exact mem_span_smul_decomp P _ _ hmem
+      exact Stacks.mem_span_smul_decomp P _ _ hmem
     choose h hh1 hh2 using hdecomp
     set D : ℕ → A → M := fun N p => ∑ t ∈ Finset.range N, h t p with hD
     have hwexist : ∀ p ∈ P, ∃ w, ∀ N, D N p ≡ w [SMOD J ^ N • (⊤ : Submodule A M)] := by
       intro p hp
       apply hM.toIsPrecomplete.prec
       intro N N' hNN'
-      refine sum_range_smodEq_of_mem _ (h · p) hNN' fun t ht => ?_
+      refine Stacks.sum_range_smodEq_of_mem _ (h · p) hNN' fun t ht => ?_
       exact Submodule.pow_smul_top_le J M (Finset.mem_Ico.mp ht).1 (mono I J hIJ t (hh1 t p hp))
     choose w hw using hwexist
     set S : M := ∑ p ∈ P.attach, (p.val : A) • w p.val p.property with hS
@@ -583,7 +583,7 @@ end Stacks.AdicCompletionComparison
 `R`-linear isomorphism between the `I`-adic and `J`-adic completions of `M`,
 compatible with the canonical maps from `M`. -/
 @[stacks 0319]
-theorem agreement_of_completions
+theorem _root_.Stacks.agreement_of_completions
     {R : Type*} [CommRing R] (I J : Ideal R)
     {c d : ℕ} (hc : 0 < c) (hd : 0 < d)
     (hIJ : I ^ c ≤ J) (hJI : J ^ d ≤ I)
@@ -601,7 +601,7 @@ theorem agreement_of_completions
 `R`-module `M` is `I`-adically complete if and only if it is `J`-adically
 complete. -/
 @[stacks 0319 "in particular"]
-theorem completeness_preserved
+theorem _root_.Stacks.completeness_preserved
     {R : Type*} [CommRing R] (I J : Ideal R)
     {c d : ℕ} (hc : 0 < c) (hd : 0 < d)
     (hIJ : I ^ c ≤ J) (hJI : J ^ d ≤ I)
@@ -650,7 +650,7 @@ Together they say that the canonical map `M → M^ = limₙ M/IⁿM` is an isomo
 $K = \bigcap_n (K + I^n M)$ holds if and only if the quotient $M/K$ is
 $I$-adically complete. -/
 @[stacks 031A]
-theorem main_theorem_031a {R : Type*} [CommRing R] (I : Ideal R) (M : Type*)
+theorem _root_.Stacks.main_theorem_031a {R : Type*} [CommRing R] (I : Ideal R) (M : Type*)
     [AddCommGroup M] [Module R M] [IsAdicComplete I M] (K : Submodule R M) :
     (K = ⨅ n : ℕ, (K ⊔ (I ^ n • ⊤ : Submodule R M))) ↔ IsAdicComplete I (M ⧸ K) := by
   have hmap : ∀ n : ℕ, Submodule.map K.mkQ (I ^ n • ⊤ : Submodule R M)
@@ -747,7 +747,7 @@ is `I`-adically complete.
 /-- A finite module `M` over an `I`-adically complete ring `R` is itself `I`-adically
 complete as soon as `⋂ₙ IⁿM = 0`. -/
 @[stacks 031B]
-theorem isAdicComplete_of_iInf_smul_eq_bot
+theorem _root_.Stacks.isAdicComplete_of_iInf_smul_eq_bot
     {R : Type*} [CommRing R] (I : Ideal R)
     {M : Type*} [AddCommGroup M] [Module R M]
     [IsAdicComplete I R] [Module.Finite R M]

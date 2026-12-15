@@ -35,20 +35,22 @@ maps `f⁻¹𝒥 ⟶ ℱ`, which the source leaves tacit: those are maps out of 
 * [Stacks Project, Tag 08UF](https://stacks.math.columbia.edu/tag/08UF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Deformation.ToposThickening
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Deformation.ToposThickening
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X D D' : AlgebraicSpaces B S hS}
 
 /-- **[Stacks Project, Tag 0D3Q].** Let `f : X ⟶ D` be a morphism of algebraic spaces with `X`
@@ -65,7 +67,7 @@ The source asks `D ⊂ D'` to be a first order thickening; the argument only use
 closed immersion, the square-zero condition being part of the problem `P`. -/
 @[stacks 0D3Q]
 theorem isEquivalence_of_isKernelPushoutFunctor_of_isIso_coherator_map_of_qcqs
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXc : IsQuasiCompactSpace B S hS X.obj) (hXs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ D) (i : D ⟶ D') (hi : IsClosedImmersion B S hS i.hom)
     (P : RingedToposExtensionProblem (smallEtaleRingedTopos B S hS X)
@@ -95,3 +97,4 @@ theorem isEquivalence_of_isKernelPushoutFunctor_of_isIso_coherator_map_of_qcqs
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -81,15 +81,17 @@ inputs that passage still needs.
 * [Stacks Project, Tag 0G08](https://stacks.math.columbia.edu/tag/0G08)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits MonoidalCategory
+open _root_.CategoryTheory Limits MonoidalCategory
 
 attribute [local instance] HasDerivedCategory.standard
 
 universe u
 
 namespace CochainComplex.Kunneth
+open scoped _root_.CochainComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -405,3 +407,4 @@ end Field
 end CochainComplex.Kunneth
 
 end
+end Stacks

@@ -32,15 +32,17 @@ that they agree over every `B_k ⊗_{A'} B_l`.
 
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+namespace Stacks
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmoothLift
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SmoothLift
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : Base B S hS}
   {𝔓 : Problem D}
 
 /-! ### Base change of the group of tangent vectors -/
@@ -405,3 +407,4 @@ theorem exists_compatible_lifts [Finite K] [∀ m, Module.Flat D.A (Bk m).R]
 end Exact
 
 end AlgebraicGeometry.Space.SmoothLift
+end Stacks

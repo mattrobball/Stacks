@@ -34,15 +34,17 @@ Through every point of `E` there is then an étale slice of `W`
   implication (1) ⇒ (2), (3).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An algebraic stack which is DM over `S` is Deligne–Mumford** (Stacks 06N3, (1) ⇒ (2)). -/
 theorem isDeligneMumfordStack_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -51,7 +53,7 @@ theorem isDeligneMumfordStack_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
   obtain ⟨W, b, hb, hbsurj, E, c, hc, hcsurj, s, t, ⟨es⟩, ⟨et⟩, hs, ht⟩ :=
     exists_smoothChart_etaleChart_twoFibreProduct.{u, w} B S hS 𝒳
   let F := BigFppfOver.toScheme B S hS
-  let Q₀ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b
+  let Q₀ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} b b
   obtain ⟨Z₀, P₀, ι₀, hZ₀, hP₀, hslice⟩ :=
     Stacks.AlgebraicGeometry.exists_etale_slice_cover_of_unramified_pair B E.left.property
       W.left.property (F.map s) (F.map t)
@@ -61,24 +63,24 @@ theorem isDeligneMumfordStack_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
   let ι : Z ⟶ W := Over.homMk (ObjectProperty.homMk ι₀) rfl
   have hpb : IsPullback (pullback.fst s ι) (pullback.snd s ι) s ι := IsPullback.of_hasPullback s ι
   have := Space.preservesLimitsOfShape_walkingCospan_toScheme B S hS
-  obtain ⟨p₀, hp₀, het₀, hsurj₀, hx₀⟩ := hslice (F.obj (pullback s ι)) (F.map (pullback.fst s ι))
+  obtain ⟨p₀, hp₀, het₀, hsurj₀, hx₀⟩ := hslice (F.obj (Limits.pullback s ι)) (F.map (pullback.fst s ι))
     (F.map (pullback.snd s ι)) (hpb.map F)
   let Pobj : BigFppfOver B S hS :=
     BigFppfOver.mk B S hS hP₀ (p₀ ≫ F.map (pullback.fst s ι) ≫ B.inclusion.map E.hom)
-  have hw : p₀ ≫ B.inclusion.map (pullback s ι).hom = B.inclusion.map Pobj.hom := by
+  have hw : p₀ ≫ B.inclusion.map (Limits.pullback s ι).hom = B.inclusion.map Pobj.hom := by
     rw [← Over.w (pullback.fst s ι)]
     rfl
-  let p : Pobj ⟶ pullback s ι :=
+  let p : Pobj ⟶ Limits.pullback s ι :=
     Over.homMk (ObjectProperty.homMk p₀) (ObjectProperty.hom_ext _ hw)
   have hp₂ : Function.Surjective (F.map (p ≫ pullback.snd s ι)).base := by
     rw [Functor.map_comp]
     exact hsurj₀
-  have hp₁ : Etale (F.map (p ≫ pullback.fst s ι ≫ t)) := by
+  have hp₁ : AlgebraicGeometry.Etale (F.map (p ≫ pullback.fst s ι ≫ t)) := by
     rw [Functor.map_comp, Functor.map_comp]
     exact het₀
   have hrel : IsRelativelyEtale B S hS (schemeFibredCategoryMap B S hS ι ≫ b) :=
     isRelativelyEtale_comp_of_etaleSlice B S hS b b hb Q₀
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b b)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} b b)
       c hc s t es et ι hpb p hp₀ hp₂ hp₁
   refine isDeligneMumfordStack_of_isRelativelyEtale_of_finiteTypePoints B S hS 𝒳 Z _ hrel ?_
   -- every point of `𝒳` is in the image
@@ -133,15 +135,15 @@ theorem isDeligneMumfordStack_of_isDMOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
       Equiv.apply_symm_apply] using h₁
   have hZpt : F.map ι ((p₀ ≫ F.map (pullback.snd s ι)) q) =
       F.map s ((p₀ ≫ F.map (pullback.fst s ι)) q) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, Category.assoc, Category.assoc,
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, Category.assoc,
       ← Functor.map_comp, ← Functor.map_comp, pullback.condition]
   change AlgebraicStacks.pointsMap B S hS (schemeStackMap.{u, w} B S hS ι ≫ b') _ = _
   rw [AlgebraicStacks.pointsMap_comp, Function.comp_apply, hnat,
-    Equiv.apply_symm_apply, hZpt, key, ← Scheme.Hom.comp_apply, Category.assoc, hq,
+    Equiv.apply_symm_apply, hZpt, key, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Category.assoc, hq,
     congrFun (AlgebraicStacks.pointsMap_eq_of_hom₂ B S hS θt.hom) z,
     AlgebraicStacks.pointsMap_comp, Function.comp_apply, hnat]
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 06N3, the implication (1) ⇒ (2), (3).** A DM algebraic stack is Deligne–Mumford:
 it has a surjective étale 1-morphism from a scheme of the site. -/
@@ -153,3 +155,4 @@ theorem existsEtalePresentationOfIsAbsolutelyDM :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -48,6 +48,7 @@ comparison `X'_T ≅ X_T` of the two base changes, in Remark 0DLI.
 * [Stacks Project, Tag 0DLI](https://stacks.math.columbia.edu/tag/0DLI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -57,7 +58,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derivedModuleFiber
   hasTorAmplitudeCanonical_derivedModuleFiber_over_iff
   locallyHasFiniteTorDimension_of_stalkwise_family)
@@ -65,6 +66,7 @@ open Stacks.SheafOfModules.DerivedTensorProduct (hasTorAmplitudeCanonical_derive
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
@@ -85,7 +87,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   Stacks.SheafOfModules.DerivedTensorProduct.sliceHasMapBifunctor
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The Tor clause of relative perfectness survives pullback along a cartesian square**,
 Stacks 0DKD (1).  Let `φ : Z ⟶ W`, `p : Z ⟶ V`, `q : W ⟶ U`, `h : V ⟶ U` be a cartesian square
@@ -144,7 +146,7 @@ theorem locallyHasFiniteTorDimension_pull_of_isPullback {Z W V U : AlgebraicSpac
       (etaleSitePoint B S hS W.obj x W.property) (smallEtaleRingedTopos B S hS W).O _ hLE hflat
   -- the objects of the small étale site of `W` on which `E` has bounded Tor amplitude
   have := isContinuous_smallBaseChange B S hS φ hg
-  have hcov := GrothendieckTopology.coversTop_obj_subtype
+  have hcov := CategoryTheory.GrothendieckTopology.coversTop_obj_subtype
     (smallBaseChange B S hS φ hg) (SmallEtale.topology B S hS W.obj)
     (SmallEtale.topology B S hS Z.obj) (coversTop_smallBaseChange B S hS φ hg) _ hE
   refine locallyHasFiniteTorDimension_of_stalkwise_family
@@ -259,7 +261,7 @@ theorem HasNoNegativeFibreExt.of_isPullback {T : SchemesOver D.Y}
   have hT := isPullback_baseChangeMap D.f y
   let φ : Z ≅ D.space T₀ := hpb.isoIsPullback _ _ hT
   have hφ : φ.hom ≫ D.relativeMap y = p := hpb.isoIsPullback_hom_fst _ _ hT
-  exact subsingleton_hom_shift_of_iso
+  exact CategoryTheory.subsingleton_hom_shift_of_iso
     (((smallEtaleDerivedPullbackData B S hS).triangle hφ).app E).symm i
     (subsingleton_hom_shift_pull_of_iso φ _ i (hE T₀ hT₀ y i hi))
 
@@ -268,3 +270,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -64,7 +64,7 @@ that of an ideal map.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal presentationScalar)
 open Stacks.Sites.FreeAlgebra (underlyingPresheaf freeAlgebraSheaf
   freeAlgebraSheafCoefficientMap freeAlgebraSheafCoefficientMap_comp_desc)
@@ -81,11 +81,11 @@ variable {C : Type u} [Category.{v} C] [Abelian C]
 /-- **A chain map into a two-term complex from a complex concentrated in degree `-1`, followed by
 the third map of the triangle of the cone on the differential.** It is minus the shifted
 degree `-1` component, read through the identification `(M[0])⟦1⟧ ≅ M[-1]`. -/
-theorem mkHom_comp_triangle_mor₃ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M ⟶ X₀)
+theorem _root_.Stacks.CochainComplex.mkHom_comp_triangle_mor₃ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M ⟶ X₀)
     (ψ : (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M ⟶
-      HomologicalComplex.double d ComplexShape.upIntRelNegOneZero)
+      HomologicalComplex.double d Stacks.ComplexShape.upIntRelNegOneZero)
     (hψ : ψ.f (-1) = (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (-1) M).hom ≫ a ≫
-      (HomologicalComplex.doubleXIso₀ d ComplexShape.upIntRelNegOneZero).inv)
+      (HomologicalComplex.doubleXIso₀ d Stacks.ComplexShape.upIntRelNegOneZero).inv)
     (e : ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M)⟦(1 : ℤ)⟧ ≅
       (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M)
     (he : e = ((CochainComplex.singleFunctors C).shiftIso 1 (-1) 0 (by norm_num)).app M)
@@ -93,7 +93,7 @@ theorem mkHom_comp_triangle_mor₃ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M 
       ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj X₀)⟦(1 : ℤ)⟧)
     (hm₃ : m₃ =
       (mappingCone.triangle ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map d)).mor₃) :
-    ψ ≫ doubleToMappingCone d ComplexShape.upIntRelNegOneZero ≫ m₃ =
+    ψ ≫ Stacks.CochainComplex.doubleToMappingCone d Stacks.ComplexShape.upIntRelNegOneZero ≫ m₃ =
       -(e.inv ≫ ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map a)⟦(1 : ℤ)⟧') := by
   subst he
   refine HomologicalComplex.from_single_hom_ext ?_
@@ -103,8 +103,8 @@ theorem mkHom_comp_triangle_mor₃ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M 
         (by norm_num)).inv := by
     rw [hm₃]
     exact mappingCone.inl_v_triangle_mor₃_f _ 0 (-1) (by norm_num)
-  have h₀ : (doubleToMappingCone d ComplexShape.upIntRelNegOneZero).f (-1) =
-      (HomologicalComplex.doubleXIso₀ d ComplexShape.upIntRelNegOneZero).hom ≫
+  have h₀ : (Stacks.CochainComplex.doubleToMappingCone d Stacks.ComplexShape.upIntRelNegOneZero).f (-1) =
+      (HomologicalComplex.doubleXIso₀ d Stacks.ComplexShape.upIntRelNegOneZero).hom ≫
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 X₀).inv ≫
           (mappingCone.inl ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map d)).v 0 (-1)
             (by norm_num) :=
@@ -123,9 +123,9 @@ theorem mkHom_comp_triangle_mor₃ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M 
 /-- The chain map from a complex concentrated in degree `-1` into the two-term complex
 `HomologicalComplex.double d` with `d` in degrees `-1` and `0`, given by a map `a` into the degree
 `-1` term killed by `d`. -/
-def singleNegOneToDouble {A X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : A ⟶ X₀) (ha : a ≫ d = 0) :
+def _root_.Stacks.CochainComplex.singleNegOneToDouble {A X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : A ⟶ X₀) (ha : a ≫ d = 0) :
     (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj A ⟶
-      HomologicalComplex.double d ComplexShape.upIntRelNegOneZero :=
+      HomologicalComplex.double d Stacks.ComplexShape.upIntRelNegOneZero :=
   HomologicalComplex.mkHomFromSingle (a ≫ (HomologicalComplex.doubleXIso₀ d _).inv)
     (fun k hk => by
       have hk' : k = 0 := by
@@ -137,37 +137,37 @@ def singleNegOneToDouble {A X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : A ⟶ X₀) 
 
 /-- The degree `-1` component of `singleNegOneToDouble d a ha` is `a`, up to the identifications
 of the degree `-1` terms of the two complexes. -/
-theorem singleNegOneToDouble_f {A X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : A ⟶ X₀) (ha : a ≫ d = 0) :
-    (singleNegOneToDouble d a ha).f (-1) =
+theorem _root_.Stacks.CochainComplex.singleNegOneToDouble_f {A X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : A ⟶ X₀) (ha : a ≫ d = 0) :
+    (Stacks.CochainComplex.singleNegOneToDouble d a ha).f (-1) =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (-1) A).hom ≫ a ≫
-        (HomologicalComplex.doubleXIso₀ d ComplexShape.upIntRelNegOneZero).inv :=
+        (HomologicalComplex.doubleXIso₀ d Stacks.ComplexShape.upIntRelNegOneZero).inv :=
   HomologicalComplex.mkHomFromSingle_f _ _
 
 /-- The chain map `singleNegOneToDouble d a ha` depends only on the map `a`. -/
-theorem singleNegOneToDouble_congr {A X₀ X₁ : C} (d : X₀ ⟶ X₁) {a a' : A ⟶ X₀} (ha : a ≫ d = 0)
+theorem _root_.Stacks.CochainComplex.singleNegOneToDouble_congr {A X₀ X₁ : C} (d : X₀ ⟶ X₁) {a a' : A ⟶ X₀} (ha : a ≫ d = 0)
     (ha' : a' ≫ d = 0) (h : a = a') :
-    singleNegOneToDouble d a ha = singleNegOneToDouble d a' ha' := by
+    Stacks.CochainComplex.singleNegOneToDouble d a ha = Stacks.CochainComplex.singleNegOneToDouble d a' ha' := by
   subst h
   rfl
 
 /-- `singleNegOneToDouble` is natural in the two-term complex. -/
-theorem singleNegOneToDouble_comp {A X₀ X₁ Y₀ Y₁ : C} (d : X₀ ⟶ X₁) (d' : Y₀ ⟶ Y₁) (a : A ⟶ X₀)
+theorem _root_.Stacks.CochainComplex.singleNegOneToDouble_comp {A X₀ X₁ Y₀ Y₁ : C} (d : X₀ ⟶ X₁) (d' : Y₀ ⟶ Y₁) (a : A ⟶ X₀)
     (ha : a ≫ d = 0)
-    (φ : HomologicalComplex.double d ComplexShape.upIntRelNegOneZero ⟶
-      HomologicalComplex.double d' ComplexShape.upIntRelNegOneZero) (p : X₀ ⟶ Y₀)
-    (hφ : φ.f (-1) = (HomologicalComplex.doubleXIso₀ d ComplexShape.upIntRelNegOneZero).hom ≫ p ≫
-      (HomologicalComplex.doubleXIso₀ d' ComplexShape.upIntRelNegOneZero).inv)
+    (φ : HomologicalComplex.double d Stacks.ComplexShape.upIntRelNegOneZero ⟶
+      HomologicalComplex.double d' Stacks.ComplexShape.upIntRelNegOneZero) (p : X₀ ⟶ Y₀)
+    (hφ : φ.f (-1) = (HomologicalComplex.doubleXIso₀ d Stacks.ComplexShape.upIntRelNegOneZero).hom ≫ p ≫
+      (HomologicalComplex.doubleXIso₀ d' Stacks.ComplexShape.upIntRelNegOneZero).inv)
     (ha' : (a ≫ p) ≫ d' = 0) :
-    singleNegOneToDouble d a ha ≫ φ = singleNegOneToDouble d' (a ≫ p) ha' :=
+    Stacks.CochainComplex.singleNegOneToDouble d a ha ≫ φ = Stacks.CochainComplex.singleNegOneToDouble d' (a ≫ p) ha' :=
   HomologicalComplex.from_single_hom_ext (by
-    rw [HomologicalComplex.comp_f, singleNegOneToDouble_f, singleNegOneToDouble_f, hφ]
+    rw [HomologicalComplex.comp_f, Stacks.CochainComplex.singleNegOneToDouble_f, Stacks.CochainComplex.singleNegOneToDouble_f, hφ]
     simp only [Category.assoc, Iso.inv_hom_id_assoc])
 
 variable [HasDerivedCategory.{w} C]
 
 /-- The identification `(M[0])⟦1⟧ ≅ M[-1]` in the derived category, with `M[-1]` the image of
 the complex concentrated in degree `-1`. -/
-def singleZeroShiftOneIso (M : C) :
+def _root_.Stacks.CochainComplex.singleZeroShiftOneIso (M : C) :
     ((DerivedCategory.singleFunctor C 0).obj M)⟦(1 : ℤ)⟧ ≅
       DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M) :=
   ((DerivedCategory.singleFunctors C).shiftIso 1 (-1) 0 (by norm_num)).app M ≪≫
@@ -175,16 +175,16 @@ def singleZeroShiftOneIso (M : C) :
 
 /-- `singleZeroShiftOneIso` is the commutation of `Q` with the shift followed by the image under
 `Q` of the identification `(M[0])⟦1⟧ ≅ M[-1]` of cochain complexes. -/
-theorem singleZeroShiftOneIso_hom (M : C)
+theorem _root_.Stacks.CochainComplex.singleZeroShiftOneIso_hom (M : C)
     (e : ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M)⟦(1 : ℤ)⟧ ≅
       (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M)
     (he : e = ((CochainComplex.singleFunctors C).shiftIso 1 (-1) 0 (by norm_num)).app M) :
-    (singleZeroShiftOneIso M).hom =
+    (Stacks.CochainComplex.singleZeroShiftOneIso M).hom =
       (DerivedCategory.Q.commShiftIso (1 : ℤ)).inv.app
           ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M) ≫
         DerivedCategory.Q.map e.hom := by
   subst he
-  simp only [Int.reduceNeg, DerivedCategory.Q_obj_single_obj, singleZeroShiftOneIso,
+  simp only [Int.reduceNeg, DerivedCategory.Q_obj_single_obj, Stacks.CochainComplex.singleZeroShiftOneIso,
     DerivedCategory.singleFunctors, SingleFunctors.postcomp, Functor.comp_obj, NatIso.trans_app,
     DerivedCategory.singleFunctorIsoCompQ, Iso.trans_assoc, Iso.trans_hom, Iso.app_hom,
     Functor.associator_hom_app, Functor.isoWhiskerLeft_hom, Iso.symm_hom, Functor.whiskerLeft_app,
@@ -196,13 +196,13 @@ theorem singleZeroShiftOneIso_hom (M : C)
 complex concentrated in degree `-1`.** For a chain map `ψ : M[-1] ⟶ (X₀ ⟶ X₁)` with degree `-1`
 component `a`, the composite `(M[0])⟦1⟧ ≅ M[-1] ⟶ (X₀ ⟶ X₁) ⟶ (X₀[0])⟦1⟧` is `-a⟦1⟧`; the sign
 is that of the triangle of a mapping cone. -/
-theorem singleZeroShiftOneIso_hom_comp_doubleProjQ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M ⟶ X₀)
+theorem _root_.Stacks.CochainComplex.singleZeroShiftOneIso_hom_comp_doubleProjQ {M X₀ X₁ : C} (d : X₀ ⟶ X₁) (a : M ⟶ X₀)
     (ψ : (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M ⟶
-      HomologicalComplex.double d ComplexShape.upIntRelNegOneZero)
+      HomologicalComplex.double d Stacks.ComplexShape.upIntRelNegOneZero)
     (hψ : ψ.f (-1) = (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (-1) M).hom ≫ a ≫
-      (HomologicalComplex.doubleXIso₀ d ComplexShape.upIntRelNegOneZero).inv) :
-    (singleZeroShiftOneIso M).hom ≫ DerivedCategory.Q.map ψ ≫
-        doubleProjQ d ComplexShape.upIntRelNegOneZero =
+      (HomologicalComplex.doubleXIso₀ d Stacks.ComplexShape.upIntRelNegOneZero).inv) :
+    (Stacks.CochainComplex.singleZeroShiftOneIso M).hom ≫ DerivedCategory.Q.map ψ ≫
+        Stacks.CochainComplex.doubleProjQ d Stacks.ComplexShape.upIntRelNegOneZero =
       -((DerivedCategory.singleFunctor C 0).map a)⟦(1 : ℤ)⟧' := by
   obtain ⟨e, he⟩ : ∃ e : ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M)⟦(1 : ℤ)⟧ ≅
       (HomologicalComplex.single C (ComplexShape.up ℤ) (-1)).obj M,
@@ -214,18 +214,18 @@ theorem singleZeroShiftOneIso_hom_comp_doubleProjQ {M X₀ X₁ : C} (d : X₀ �
         ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map d)).mor₃ :=
     ⟨_, rfl⟩
   let cs := DerivedCategory.Q.commShiftIso (C := CochainComplex C ℤ) (1 : ℤ)
-  have hcomp : e.hom ≫ ψ ≫ doubleToMappingCone d ComplexShape.upIntRelNegOneZero ≫ m₃ =
+  have hcomp : e.hom ≫ ψ ≫ Stacks.CochainComplex.doubleToMappingCone d Stacks.ComplexShape.upIntRelNegOneZero ≫ m₃ =
       -(((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map a)⟦(1 : ℤ)⟧') :=
-    (congrArg (e.hom ≫ ·) (mkHom_comp_triangle_mor₃ d a ψ hψ e he m₃ hm₃)).trans
+    (congrArg (e.hom ≫ ·) (Stacks.CochainComplex.mkHom_comp_triangle_mor₃ d a ψ hψ e he m₃ hm₃)).trans
       ((Preadditive.comp_neg _ _).trans (congrArg Neg.neg (e.hom_inv_id_assoc _)))
   have hQ : DerivedCategory.Q.map e.hom ≫ DerivedCategory.Q.map ψ ≫
-      DerivedCategory.Q.map (doubleToMappingCone d ComplexShape.upIntRelNegOneZero) ≫
+      DerivedCategory.Q.map (Stacks.CochainComplex.doubleToMappingCone d Stacks.ComplexShape.upIntRelNegOneZero) ≫
         DerivedCategory.Q.map m₃ =
       -DerivedCategory.Q.map
         (((HomologicalComplex.single C (ComplexShape.up ℤ) 0).map a)⟦(1 : ℤ)⟧') := by
     simpa only [Functor.map_comp, Functor.map_neg] using congrArg DerivedCategory.Q.map hcomp
-  have hproj : doubleProjQ d ComplexShape.upIntRelNegOneZero =
-      DerivedCategory.Q.map (doubleToMappingCone d ComplexShape.upIntRelNegOneZero) ≫
+  have hproj : Stacks.CochainComplex.doubleProjQ d Stacks.ComplexShape.upIntRelNegOneZero =
+      DerivedCategory.Q.map (Stacks.CochainComplex.doubleToMappingCone d Stacks.ComplexShape.upIntRelNegOneZero) ≫
         DerivedCategory.Q.map m₃ ≫
           cs.hom.app ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj X₀) := by
     rw [hm₃]
@@ -236,17 +236,17 @@ theorem singleZeroShiftOneIso_hom_comp_doubleProjQ {M X₀ X₁ : C} (d : X₀ �
       cs.hom.app ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj M) ≫
         ((DerivedCategory.singleFunctor C 0).map a)⟦(1 : ℤ)⟧' :=
     Functor.commShiftIso_hom_naturality _ _ _
-  rw [singleZeroShiftOneIso_hom M e he, hproj]
+  rw [Stacks.CochainComplex.singleZeroShiftOneIso_hom M e he, hproj]
   simp only [Category.assoc]
   rw [reassoc_of% hQ, Preadditive.neg_comp, Preadditive.comp_neg, hnat, Iso.inv_hom_id_app_assoc]
 
 /-- `singleZeroShiftOneIso_hom_comp_doubleProjQ` for `singleNegOneToDouble`. -/
-theorem singleZeroShiftOneIso_hom_comp_singleNegOneToDouble_comp_doubleProjQ {M X₀ X₁ : C}
+theorem _root_.Stacks.CochainComplex.singleZeroShiftOneIso_hom_comp_singleNegOneToDouble_comp_doubleProjQ {M X₀ X₁ : C}
     (d : X₀ ⟶ X₁) (a : M ⟶ X₀) (ha : a ≫ d = 0) :
-    (singleZeroShiftOneIso M).hom ≫ DerivedCategory.Q.map (singleNegOneToDouble d a ha) ≫
-        doubleProjQ d ComplexShape.upIntRelNegOneZero =
+    (Stacks.CochainComplex.singleZeroShiftOneIso M).hom ≫ DerivedCategory.Q.map (Stacks.CochainComplex.singleNegOneToDouble d a ha) ≫
+        Stacks.CochainComplex.doubleProjQ d Stacks.ComplexShape.upIntRelNegOneZero =
       -((DerivedCategory.singleFunctor C 0).map a)⟦(1 : ℤ)⟧' :=
-  singleZeroShiftOneIso_hom_comp_doubleProjQ d a _ (singleNegOneToDouble_f d a ha)
+  Stacks.CochainComplex.singleZeroShiftOneIso_hom_comp_doubleProjQ d a _ (Stacks.CochainComplex.singleNegOneToDouble_f d a ha)
 
 end CochainComplex
 
@@ -289,7 +289,7 @@ namespace Stacks.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
+  (A : Sheaf J CommRingCat.{w}) (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
   (B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
   (α₁ : E₁ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
   (α₂ : E₂ ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
@@ -310,7 +310,7 @@ theorem presentationNaiveCotangentComplexMap_f_negOne_doubleXIso₀ :
         (HomologicalComplex.doubleXIso₀
           (presentationConormalSequence.{v, u, w, z} J A B a E₂ α₂).f
           ComplexShape.upIntRelNegOneZero).inv := by
-  have e₀ : ∀ (E : Functor _ (Type _)) (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
+  have e₀ : ∀ (E : CategoryTheory.Functor _ (Type _)) (α : E ⟶ Stacks.Sites.FreeAlgebra.underlyingPresheaf J B)
       [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom],
       HomologicalComplex.doubleXIso₀ (presentationConormalSequence.{v, u, w, z} J A B a E α).f
         ComplexShape.upIntRelNegOneZero =
@@ -326,7 +326,7 @@ namespace AlgebraicGeometry.RingedSpaceThickening
 variable {X S S' : RingedSpace.{u, u}} {f : X ⟶ S} {t : S ⟶ S'}
 
 /-- Reassociation used to read off a composite through two known factorisations. -/
-private theorem comp_comp_comp_eq_neg {C : Type*} [Category C] [Preadditive C]
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_comp_comp_eq_neg {C : Type*} [Category C] [Preadditive C]
     {A B D D' E F : C} (σ : A ⟶ B) (q : B ⟶ D) (i : D ⟶ D') (q' : B ⟶ D') (p : D' ⟶ E)
     (s : E ⟶ F) (x : A ⟶ E) (h₁ : q ≫ i = q') (h₂ : σ ≫ q' ≫ p = -x) :
     (σ ≫ q) ≫ i ≫ p ≫ s = -(x ≫ s) := by
@@ -336,18 +336,18 @@ private theorem comp_comp_comp_eq_neg {C : Type*} [Category C] [Preadditive C]
 /-! ### The adjoint of an algebra structure on sections -/
 
 /-- The unit `𝒪_{S'} ⟶ g_* g⁻¹𝒪_{S'}` of `g⁻¹ ⊣ g_*` on sheaves of rings. -/
-abbrev baseUnit (g : X ⟶ S') :
-    S'.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g.hom.base).obj (inverseImageBaseRing g) :=
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (g : X ⟶ S') :
+    S'.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g.hom.base).obj (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing g) :=
   (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.hom.base).unit.app S'.sheaf
 
 /-- The adjoint `𝒪_{S'} ⟶ g_* ℛ` of a map `g⁻¹𝒪_{S'} ⟶ ℛ`, on sections: the map applied to the
 image of the section under the unit. -/
-theorem homEquiv_app_apply (g : X ⟶ S') {R : Sheaf (Opens.grothendieckTopology X.carrier)
-    CommRingCat.{u}} (b : inverseImageBaseRing g ⟶ R) (V : (Opens S'.carrier)ᵒᵖ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_app_apply (g : X ⟶ S') {R : Sheaf (Opens.grothendieckTopology X.carrier)
+    CommRingCat.{u}} (b : Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing g ⟶ R) (V : (Opens S'.carrier)ᵒᵖ)
     (s : S'.presheaf.obj V) :
     (((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.hom.base).homEquiv _ _
         b).hom.app V).hom s =
-      (b.hom.app (op ((Opens.map g.hom.base).obj V.unop))).hom (((baseUnit g).hom.app V).hom s) :=
+      (b.hom.app (op ((Opens.map g.hom.base).obj V.unop))).hom (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit g).hom.app V).hom s) :=
   congrArg (fun k : S'.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} g.hom.base).obj R =>
     (k.hom.app V).hom s)
     ((TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u} g.hom.base).homEquiv_unit
@@ -355,18 +355,18 @@ theorem homEquiv_app_apply (g : X ⟶ S') {R : Sheaf (Opens.grothendieckTopology
 
 /-- The image under the unit of a section of `𝒪_{S'}` killed by `t^♯` is carried by any map
 `(f ∘ t)⁻¹𝒪_{S'} ⟶ ℛ` over `𝒪_X` into the kernel of `ℛ ⟶ 𝒪_X`. -/
-theorem baseUnit_mem_kernelIdeal {R : Sheaf (Opens.grothendieckTopology X.carrier)
-    CommRingCat.{u}} (b : inverseImageBaseRing (f ≫ t) ⟶ R) (φ : R ⟶ X.sheaf)
-    (h : b ≫ φ = structureRingMap (f ≫ t)) (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit_mem_kernelIdeal {R : Sheaf (Opens.grothendieckTopology X.carrier)
+    CommRingCat.{u}} (b : Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t) ⟶ R) (φ : R ⟶ X.sheaf)
+    (h : b ≫ φ = Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V)
     (hs : (t.hom.c.app V).hom s = 0) :
-    (b.hom.app _).hom (((baseUnit (f ≫ t)).hom.app V).hom s) ∈
+    (b.hom.app _).hom (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (f ≫ t)).hom.app V).hom s) ∈
       kernelIdeal φ.hom (op ((Opens.map (f ≫ t).hom.base).obj V.unop)) := by
   have h1 := congrArg (fun k => (k.hom.app (op ((Opens.map (f ≫ t).hom.base).obj V.unop))).hom
-    (((baseUnit (f ≫ t)).hom.app V).hom s)) h
+    (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (f ≫ t)).hom.app V).hom s)) h
   have h3 : (TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat.{u}
-      (f ≫ t).hom.base).homEquiv _ _ (structureRingMap (f ≫ t)) = ⟨(f ≫ t).hom.c⟩ :=
+      (f ≫ t).hom.base).homEquiv _ _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) = ⟨(f ≫ t).hom.c⟩ :=
     Equiv.apply_symm_apply _ _
-  have h2 := (homEquiv_app_apply (f ≫ t) (structureRingMap (f ≫ t)) V s).symm.trans
+  have h2 := (Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_app_apply (f ≫ t) (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) V s).symm.trans
     (congrArg (fun k => (k.hom.app V).hom s) h3)
   change (φ.hom.app _).hom ((b.hom.app _).hom _) = 0
   refine h1.trans (h2.trans ?_)
@@ -376,27 +376,27 @@ theorem baseUnit_mem_kernelIdeal {R : Sheaf (Opens.grothendieckTopology X.carrie
 namespace AlgebraSquareZeroExtension
 
 variable {G : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  (E : AlgebraSquareZeroExtension (f ≫ t) G)
+  (E : Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (f ≫ t) G)
 
 /-- The adjoint of the algebra structure, on sections: the algebra structure applied to the
 image under the unit. -/
-theorem adjointBase_app_apply (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.adjointBase_app_apply (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V) :
     (E.adjointBase.hom.app V).hom s =
-      (E.base.hom.app _).hom (((baseUnit (f ≫ t)).hom.app V).hom s) :=
-  homEquiv_app_apply (f ≫ t) E.base V s
+      (E.base.hom.app _).hom (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (f ≫ t)).hom.app V).hom s) :=
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.homEquiv_app_apply (f ≫ t) E.base V s
 
 /-- The section of `𝒢` that the algebra structure of an extension carries a section of the ideal
 sheaf `𝒥` of `t` to. -/
-def idealSection (V : (Opens S'.carrier)ᵒᵖ)
-    (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.idealSection (V : (Opens S'.carrier)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
     G.val.obj (op ((Opens.map (f ≫ t).hom.base).obj V.unop)) :=
   E.ideal.app _ ⟨(E.adjointBase.hom.app V).hom ((Stacks.ClosedImmersion.idealSheafι t).val.app V y),
-    E.adjointBase_mem_kernelIdeal V _ (app_idealSheafι_eq_zero t V y)⟩
+    E.adjointBase_mem_kernelIdeal V _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y)⟩
 
 /-- The transposed ideal map `𝒥 ⟶ (f ∘ t)_* 𝒢` of an extension: a section of `𝒥` goes to the
 section of `𝒢` the algebra structure carries it to. -/
-def idealTranspose :
-    AlgebraicGeometry.SheafOfModules.idealSheaf t ⟶ (modulePushforward (f ≫ t)).obj G where
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.idealTranspose :
+    Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t ⟶ (modulePushforward (f ≫ t)).obj G where
   val :=
     { app := fun V => ConcreteCategory.ofHom
         { toFun := E.idealSection V
@@ -410,13 +410,13 @@ def idealTranspose :
               congrArg (fun k => (k.hom.app V).hom r) E.adjointBase_comp_reduction
             have hx : (⟨(E.adjointBase.hom.app V).hom
                 ((Stacks.ClosedImmersion.idealSheafι t).val.app V (r • y)),
-                E.adjointBase_mem_kernelIdeal V _ (app_idealSheafι_eq_zero t V (r • y))⟩ :
+                E.adjointBase_mem_kernelIdeal V _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V (r • y))⟩ :
                   ↥(kernelIdeal E.reduction.hom (op ((Opens.map (f ≫ t).hom.base).obj V.unop)))) =
                 (show E.sheaf.obj.obj (op ((Opens.map (f ≫ t).hom.base).obj V.unop)) from
                     (E.adjointBase.hom.app V).hom r) •
                   ⟨(E.adjointBase.hom.app V).hom
                     ((Stacks.ClosedImmersion.idealSheafι t).val.app V y),
-                    E.adjointBase_mem_kernelIdeal V _ (app_idealSheafι_eq_zero t V y)⟩ :=
+                    E.adjointBase_mem_kernelIdeal V _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y)⟩ :=
               Subtype.ext ((congrArg (E.adjointBase.hom.app V).hom
                 (map_smul ((Stacks.ClosedImmersion.idealSheafι t).val.app V).hom r y)).trans
                 (map_mul _ _ _))
@@ -427,15 +427,15 @@ def idealTranspose :
       naturality := fun {V W} k => by
         ext y
         refine Eq.trans ?_ (E.ideal.app_map ((Opens.map (f ≫ t).hom.base).op.map k)
-          ⟨_, E.adjointBase_mem_kernelIdeal V _ (app_idealSheafι_eq_zero t V y)⟩)
+          ⟨_, E.adjointBase_mem_kernelIdeal V _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y)⟩)
         refine congrArg (E.ideal.app _) (Subtype.ext ?_)
         exact (congrArg (E.adjointBase.hom.app W).hom
           (PresheafOfModules.naturality_apply (Stacks.ClosedImmersion.idealSheafι t).val k y)).trans
           (NatTrans.naturality_apply E.adjointBase.hom k _) }
 
 /-- On sections over `V`, the transposed ideal map sends `y` to `E.idealSection V y`. -/
-theorem idealTranspose_app (V : (Opens S'.carrier)ᵒᵖ)
-    (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.idealTranspose_app (V : (Opens S'.carrier)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
     (E.idealTranspose.val.app V).hom y = E.idealSection V y :=
   rfl
 
@@ -443,15 +443,15 @@ theorem idealTranspose_app (V : (Opens S'.carrier)ᵒᵖ)
 the transpose, along `(f ∘ t)^* ⊣ (f ∘ t)_*` and `(f ∘ t)^* = f^* t^*`, of the map
 `𝒥 ⟶ (f ∘ t)_* 𝒢` carrying a section of `𝒥` to the section of the square-zero ideal its image
 under the algebra structure is. -/
-def idealMap :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.idealMap :
     (modulePullback f).obj
-        ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G :=
+        ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G :=
   (modulePullbackCompUniq f t).inv.app _ ≫
     ((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv _ _).symm E.idealTranspose
 
 /-- The transposed ideal map is the transpose of the ideal map. -/
-theorem prescribedIdealMap_idealMap :
-    prescribedIdealMap (f := f) (t := t) E.idealMap = E.idealTranspose :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.prescribedIdealMap_idealMap :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap (f := f) (t := t) E.idealMap = E.idealTranspose :=
   (congrArg ((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv _ _)
     (Iso.hom_inv_id_app_assoc (modulePullbackCompUniq f t) _ _)).trans
     (Equiv.apply_symm_apply _ _)
@@ -462,114 +462,114 @@ end AlgebraSquareZeroExtension
 
 /-- `f^* t^* 𝒥`, the pullback to `X` of the ideal sheaf `𝒥` of `t`, as a sheaf of modules over
 the structure sheaf of `X` read as a sheaf of rings on the opens of `X`. -/
-abbrev pulledIdeal (f : X ⟶ S) (t : S ⟶ S') :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal (f : X ⟶ S) (t : S ⟶ S') :
     SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf) :=
-  (modulePullback f).obj ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t))
+  (modulePullback f).obj ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t))
 
 section Transpose
 
 variable {G G' : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
 
 /-- A map out of `f^* t^* 𝒥` is determined by its transpose. -/
-theorem prescribedIdealMap_injective {c c' : pulledIdeal f t ⟶ G}
-    (h : prescribedIdealMap c = prescribedIdealMap c') : c = c' :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_injective {c c' : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G}
+    (h : Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c = Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c') : c = c' :=
   (cancel_epi ((modulePullbackCompUniq f t).hom.app _)).1
     (((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv _ _).injective h)
 
 /-- The transpose of a composite is the transpose followed by the pushforward. -/
-theorem prescribedIdealMap_comp (c : pulledIdeal f t ⟶ G) (ψ : G ⟶ G') :
-    prescribedIdealMap (c ≫ ψ) = prescribedIdealMap c ≫ (modulePushforward (f ≫ t)).map ψ :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_comp (c : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G) (ψ : G ⟶ G') :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap (c ≫ ψ) = Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c ≫ (modulePushforward (f ≫ t)).map ψ :=
   (congrArg ((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv _ _)
     (Category.assoc _ _ _).symm).trans
     ((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv_naturality_right _ _)
 
 /-- The transpose of zero is zero. -/
-theorem prescribedIdealMap_zero :
-    prescribedIdealMap (f := f) (t := t) (0 : pulledIdeal f t ⟶ G) = 0 :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_zero :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap (f := f) (t := t) (0 : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G) = 0 :=
   (congrArg ((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv _ _) comp_zero).trans
     (((modulePullbackPushforwardAdjunction (f ≫ t)).homEquiv_unit _ _ _).trans
       ((congrArg ((modulePullbackPushforwardAdjunction (f ≫ t)).unit.app _ ≫ ·)
         ((modulePushforward (f ≫ t)).map_zero _ _)).trans comp_zero))
 
 /-- The transpose of a composite, on sections. -/
-theorem prescribedIdealMap_comp_app (c : pulledIdeal f t ⟶ G) (ψ : G ⟶ G')
-    (V : (Opens S'.carrier)ᵒᵖ) (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
-    ((prescribedIdealMap (c ≫ ψ)).val.app V).hom y =
-      (ψ.val.app _).hom (((prescribedIdealMap c).val.app V).hom y) :=
-  congrArg (fun k => (k.val.app V).hom y) (prescribedIdealMap_comp c ψ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_comp_app (c : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G) (ψ : G ⟶ G')
+    (V : (Opens S'.carrier)ᵒᵖ) (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap (c ≫ ψ)).val.app V).hom y =
+      (ψ.val.app _).hom (((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c).val.app V).hom y) :=
+  congrArg (fun k => (k.val.app V).hom y) (Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_comp c ψ)
 
 /-- The transpose of zero vanishes on sections. -/
-theorem prescribedIdealMap_zero_app (V : (Opens S'.carrier)ᵒᵖ)
-    (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
-    ((prescribedIdealMap (f := f) (t := t) (0 : pulledIdeal f t ⟶ G)).val.app V).hom y = 0 :=
-  congrArg (fun k => (k.val.app V).hom y) (prescribedIdealMap_zero (f := f) (t := t) (G := G))
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_zero_app (V : (Opens S'.carrier)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap (f := f) (t := t) (0 : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G)).val.app V).hom y = 0 :=
+  congrArg (fun k => (k.val.app V).hom y) (Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_zero (f := f) (t := t) (G := G))
 
 /-- Two maps out of `f^* t^* 𝒥` agree as soon as their transposes agree on sections. -/
-theorem prescribedIdealMap_ext {c c' : pulledIdeal f t ⟶ G}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_ext {c c' : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G}
     (h : ∀ (V : (Opens S'.carrier)ᵒᵖ)
-      (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V),
-      ((prescribedIdealMap c).val.app V).hom y = ((prescribedIdealMap c').val.app V).hom y) :
+      (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V),
+      ((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c).val.app V).hom y = ((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c').val.app V).hom y) :
     c = c' :=
-  prescribedIdealMap_injective (by ext V y; exact h V y)
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_injective (by ext V y; exact h V y)
 
 /-- A composite `c ≫ ψ` with a map out of `f^* t^* 𝒥` is `c'` as soon as `ψ` carries the transpose
 of `c` to the transpose of `c'` on sections. -/
-private theorem comp_eq_of_prescribedIdealMap_comp_app {c : pulledIdeal f t ⟶ G}
-    {c' : pulledIdeal f t ⟶ G'} (ψ : G ⟶ G')
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_eq_of_prescribedIdealMap_comp_app {c : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G}
+    {c' : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ G'} (ψ : G ⟶ G')
     (h : ∀ (V : (Opens S'.carrier)ᵒᵖ)
-      (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V),
-      (ψ.val.app _).hom (((prescribedIdealMap c).val.app V).hom y) =
-        ((prescribedIdealMap c').val.app V).hom y) :
+      (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V),
+      (ψ.val.app _).hom (((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c).val.app V).hom y) =
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c').val.app V).hom y) :
     c ≫ ψ = c' :=
-  prescribedIdealMap_ext fun V y => (prescribedIdealMap_comp_app _ _ V y).trans (h V y)
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_ext fun V y => (Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_comp_app _ _ V y).trans (h V y)
 
 end Transpose
 
 namespace AlgebraSquareZeroExtension
 
 variable {G : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  (E : AlgebraSquareZeroExtension (f ≫ t) G)
+  (E : Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (f ≫ t) G)
 
 /-- **The ideal map of an extension is `c` exactly when the extension induces `c` on sections of
 `𝒥`**: for every section `s` of `𝒪_{S'}` killed by `t^♯`, the section of the square-zero ideal
 the algebra structure carries `s` to is the value of `c` on `s`. -/
-theorem idealMap_eq_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.idealMap_eq_iff
     (c : (modulePullback f).obj
-      ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G) :
+      ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G) :
     E.idealMap = c ↔
       ∀ (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V) (hs : (t.hom.c.app V).hom s = 0),
         E.ideal.app _ ⟨(E.adjointBase.hom.app V).hom s, E.adjointBase_mem_kernelIdeal V s hs⟩ =
-          prescribedIdealSection c V s hs := by
+          Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealSection c V s hs := by
   constructor
   · rintro rfl V s hs
-    refine Eq.trans ?_ (congrArg (fun k => (k.val.app V).hom (baseIdealSection t V s hs))
+    refine Eq.trans ?_ (congrArg (fun k => (k.val.app V).hom (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseIdealSection t V s hs))
       E.prescribedIdealMap_idealMap).symm
     refine congrArg (E.ideal.app _) (Subtype.ext ?_)
-    exact congrArg (E.adjointBase.hom.app V).hom (idealSheafι_baseIdealSection t V s hs).symm
+    exact congrArg (E.adjointBase.hom.app V).hom (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSheafι_baseIdealSection t V s hs).symm
   · intro hc
-    refine prescribedIdealMap_injective (E.prescribedIdealMap_idealMap.trans ?_)
+    refine Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_injective (E.prescribedIdealMap_idealMap.trans ?_)
     ext V y
     set s := (Stacks.ClosedImmersion.idealSheafι t).val.app V y
-    have hs : (t.hom.c.app V).hom s = 0 := app_idealSheafι_eq_zero t V y
-    have hy : y = baseIdealSection t V s hs :=
+    have hs : (t.hom.c.app V).hom s = 0 := Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y
+    have hy : y = Stacks.AlgebraicGeometry.RingedSpaceThickening.baseIdealSection t V s hs :=
       Stacks.ClosedImmersion.injective_idealSheafι_val_app t V.unop
-        (idealSheafι_baseIdealSection t V s hs).symm
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSheafι_baseIdealSection t V s hs).symm
     refine (hc V s hs).trans ?_
-    change (prescribedIdealMap c).val.app V (baseIdealSection t V s hs) =
-      (prescribedIdealMap c).val.app V y
+    change (Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c).val.app V (Stacks.AlgebraicGeometry.RingedSpaceThickening.baseIdealSection t V s hs) =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap c).val.app V y
     rw [← hy]
 
 end AlgebraSquareZeroExtension
 
 namespace DeformationSolution
 
-variable {ht : IsFirstOrderThickening t} {G : SheafOfModules.{u} (structureSheafRing X)}
+variable {ht : Stacks.AlgebraicGeometry.RingedSpaceThickening.IsFirstOrderThickening t} {G : SheafOfModules.{u} (Stacks.structureSheafRing X)}
   {c : (modulePullback f).obj
-    ((modulePullback t).obj (AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
-  (Q : DeformationSolution t ht f G c)
+    ((modulePullback t).obj (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t)) ⟶ G}
+  (Q : Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution t ht f G c)
 
 /-- **The ideal map of the extension attached to a solution is the prescribed map `c`.** -/
-theorem toAlgebraExtension_idealMap : Q.toAlgebraExtension.idealMap = c :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.DeformationSolution.toAlgebraExtension_idealMap : Q.toAlgebraExtension.idealMap = c :=
   (Q.toAlgebraExtension.idealMap_eq_iff c).2 Q.toAlgebraExtension_ideal_adjointBase
 
 end DeformationSolution
@@ -578,171 +578,171 @@ end DeformationSolution
 
 section Presentation
 
-variable (f t) (E : Functor (Opens X.carrier)ᵒᵖ (Type u))
+variable (f t) (E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u))
   (α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
   [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-    (generatorsPresentation (f ≫ t) E α).hom]
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α).hom]
 
 /-- The conormal sheaf `𝒥'/𝒥'²` of the presentation `(f ∘ t)⁻¹𝒪_{S'}[ℰ] ⟶ 𝒪_X`. -/
-abbrev presentationConormal :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationConormal :
     SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf) :=
   Stacks.Sites.Conormal.conormalSheaf.{u, u, u, u} (Opens.grothendieckTopology X.carrier)
-    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E)
-    X.sheaf (generatorsPresentation (f ≫ t) E α)
+    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E)
+    X.sheaf (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α)
 
 omit [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-    (generatorsPresentation (f ≫ t) E α).hom] in
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α).hom] in
 /-- The coefficient image in `(f ∘ t)⁻¹𝒪_{S'}[ℰ]` of a section of `𝒪_{S'}` killed by `t^♯` is a
 local relation of the presentation. -/
-theorem coefficient_mem_kernelIdeal (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficient_mem_kernelIdeal (V : (Opens S'.carrier)ᵒᵖ) (s : S'.presheaf.obj V)
     (hs : (t.hom.c.app V).hom s = 0) :
     ((freeAlgebraSheafCoefficientMap (Opens.grothendieckTopology X.carrier)
-        (inverseImageBaseRing (f ≫ t)) E).hom.app _).hom
-        (((baseUnit (f ≫ t)).hom.app V).hom s) ∈
-      kernelIdeal (generatorsPresentation (f ≫ t) E α).hom
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E).hom.app _).hom
+        (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (f ≫ t)).hom.app V).hom s) ∈
+      kernelIdeal (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α).hom
         (op ((Opens.map (f ≫ t).hom.base).obj V.unop)) :=
-  baseUnit_mem_kernelIdeal _ _ (freeAlgebraSheafCoefficientMap_comp_desc
-    (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) X.sheaf E
-    (structureRingMap (f ≫ t)) α) V s hs
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit_mem_kernelIdeal _ _ (freeAlgebraSheafCoefficientMap_comp_desc
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) X.sheaf E
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) α) V s hs
 
 /-- The conormal class in `𝒥'/𝒥'²` of the coefficient image of a section of `𝒥`. -/
-def coefficientConormalClass (V : (Opens S'.carrier)ᵒᵖ)
-    (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficientConormalClass (V : (Opens S'.carrier)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :=
   Stacks.Sites.Conormal.conormalClass.{u, u, u, u} (Opens.grothendieckTopology X.carrier)
-    (inverseImageBaseRing (f ≫ t))
-    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t))
+    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E)
     X.sheaf (freeAlgebraSheafCoefficientMap (Opens.grothendieckTopology X.carrier)
-        (inverseImageBaseRing (f ≫ t)) E) (generatorsPresentation (f ≫ t) E α)
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E) (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α)
     (op ((Opens.map (f ≫ t).hom.base).obj V.unop))
-    ⟨_, coefficient_mem_kernelIdeal f t E α V _
-        (app_idealSheafι_eq_zero t V y)⟩
+    ⟨_, Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficient_mem_kernelIdeal f t E α V _
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y)⟩
 
 /-- **The section of `𝒢` that the extension attached to a conormal homomorphism `δ` carries a
 section of `𝒥` to is the value of `δ` on the conormal class of its coefficient image**: the
 algebra structure of the square-zero pushout is the inclusion of the coefficients followed by
 `r ↦ [(r, 0)]`, which on a local relation is the image of `δ` of its class. -/
-theorem idealSection_extensionOfConormalHom
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSection_extensionOfConormalHom
     {G : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-    (δ : presentationConormal f t E α ⟶ G) (V : (Opens S'.carrier)ᵒᵖ)
-    (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
-    (extensionOfConormalHom.{u} δ).idealSection V y =
-      (δ.val.app _).hom (coefficientConormalClass f t E α V y) :=
+    (δ : Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationConormal f t E α ⟶ G) (V : (Opens S'.carrier)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.extensionOfConormalHom.{u} δ).idealSection V y =
+      (δ.val.app _).hom (Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficientConormalClass f t E α V y) :=
   Stacks.Sites.SqZeroPushout.idealRestriction_app_eq_of_val.{u}
-    (generatorsPresentation (f ≫ t) E α) G (conormalPushoutData.{u} δ) _ _ _
-    (((extensionOfConormalHom.{u} δ).adjointBase_app_apply V
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α) G (Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalPushoutData.{u} δ) _ _ _
+    (((Stacks.AlgebraicGeometry.RingedSpaceThickening.extensionOfConormalHom.{u} δ).adjointBase_app_apply V
       ((Stacks.ClosedImmersion.idealSheafι t).val.app V y)).trans
-      (Stacks.Sites.SqZeroPushout.pushoutInl_app_kernel.{u} (generatorsPresentation (f ≫ t) E α)
-        (Stacks.Sites.SqZeroPushout.restrictAlong.{u} (generatorsPresentation (f ≫ t) E α) G)
-        (conormalPushoutData.{u} δ) _
-        ⟨_, coefficient_mem_kernelIdeal f t E α V _
-          (app_idealSheafι_eq_zero t V y)⟩))
+      (Stacks.Sites.SqZeroPushout.pushoutInl_app_kernel.{u} (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α)
+        (Stacks.Sites.SqZeroPushout.restrictAlong.{u} (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E α) G)
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalPushoutData.{u} δ) _
+        ⟨_, Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficient_mem_kernelIdeal f t E α V _
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y)⟩))
 
 /-- The universal square-zero extension of a presentation: the square-zero pushout of
 `(f ∘ t)⁻¹𝒪_{S'}[ℰ]` along the identity of its conormal sheaf, an extension of `𝒪_X` by
 `𝒥'/𝒥'²`. -/
-abbrev presentationExtension :
-    AlgebraSquareZeroExtension (f ≫ t) (presentationConormal f t E α) :=
-  extensionOfConormalHom.{u} (𝟙 (presentationConormal f t E α))
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationExtension :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (f ≫ t) (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationConormal f t E α) :=
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.extensionOfConormalHom.{u} (𝟙 (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationConormal f t E α))
 
 /-- **The map `f^* t^* 𝒥 ⟶ 𝒥'/𝒥'²` into the conormal sheaf of a presentation**, with
 `𝒥'/𝒥'²` read as the first term of the conormal sequence: the ideal map of the universal
 square-zero extension of the presentation. Its transpose sends a section of `𝒥` to the conormal
 class of its coefficient image (`prescribedIdealMap_presentationIdealMap`). -/
-def presentationIdealMap :
-    pulledIdeal f t ⟶ (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
-      (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) X.sheaf
-      (structureRingMap (f ≫ t)) E α).X₁ :=
-  (presentationExtension f t E α).idealMap
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
+      (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) X.sheaf
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) E α).X₁ :=
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationExtension f t E α).idealMap
 
 /-- The transpose of `presentationIdealMap` sends a section of `𝒥` to the conormal class of its
 coefficient image. -/
-theorem prescribedIdealMap_presentationIdealMap (V : (Opens S'.carrier)ᵒᵖ)
-    (y : (AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
-    ((prescribedIdealMap (presentationIdealMap f t E α)).val.app V).hom y =
-      coefficientConormalClass f t E α V y :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_presentationIdealMap (V : (Opens S'.carrier)ᵒᵖ)
+    (y : (Stacks.AlgebraicGeometry.SheafOfModules.idealSheaf t).val.obj V) :
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t E α)).val.app V).hom y =
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficientConormalClass f t E α V y :=
   (congrArg (fun k => (k.val.app V).hom y)
-    (AlgebraSquareZeroExtension.prescribedIdealMap_idealMap (presentationExtension f t E α))).trans
-    (idealSection_extensionOfConormalHom f t E α (𝟙 _) V y)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.prescribedIdealMap_idealMap (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationExtension f t E α))).trans
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealSection_extensionOfConormalHom f t E α (𝟙 _) V y)
 
 /-- The map into the conormal sheaf is killed by `𝒥'/𝒥'² ⟶ Ω ⊗ 𝒪_X`: the coefficients have zero
 differential. -/
-theorem presentationIdealMap_comp_conormalSequence_f :
-    presentationIdealMap f t E α ≫ (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
-      (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) X.sheaf
-      (structureRingMap (f ≫ t)) E α).f = 0 := by
-  refine comp_eq_of_prescribedIdealMap_comp_app _ (fun V y => ?_)
-  rw [prescribedIdealMap_zero_app, prescribedIdealMap_presentationIdealMap]
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalSequence_f :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t E α ≫ (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
+      (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) X.sheaf
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) E α).f = 0 := by
+  refine Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_eq_of_prescribedIdealMap_comp_app _ (fun V y => ?_)
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_zero_app, Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_presentationIdealMap]
   exact Stacks.Sites.Conormal.conormalSequence_f_conormalClass_coefficient.{u, u, u, u}
     (Opens.grothendieckTopology X.carrier) _ _ _ _ _ _ _ _
 
 /-- The chain map `(f^* t^* 𝒥)[-1] ⟶ 𝖭𝖫(α)` whose degree `-1` component is
 `presentationIdealMap`. -/
-abbrev presentationIdealChainMap :
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealChainMap :
     (HomologicalComplex.single
         (SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf))
-        (ComplexShape.up ℤ) (-1)).obj (pulledIdeal f t) ⟶
+        (ComplexShape.up ℤ) (-1)).obj (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t) ⟶
       HomologicalComplex.double (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) X.sheaf
-        (structureRingMap (f ≫ t)) E α).f
-        ComplexShape.upIntRelNegOneZero :=
-  CochainComplex.singleNegOneToDouble _ (presentationIdealMap f t E α)
-    (presentationIdealMap_comp_conormalSequence_f f t E α)
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) X.sheaf
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) E α).f
+        Stacks.ComplexShape.upIntRelNegOneZero :=
+  Stacks.CochainComplex.singleNegOneToDouble _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t E α)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalSequence_f f t E α)
 
 /-- A morphism of presentations carries the map into the conormal sheaf of the first to the one
 of the second: both send a section of `𝒥` to the conormal class of its coefficient image, and a
 morphism of free algebras over `(f ∘ t)⁻¹𝒪_{S'}` fixes the coefficients. -/
-theorem presentationIdealMap_comp_presentationConormalMap
-    {E₁ E₂ : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_presentationConormalMap
+    {E₁ E₂ : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
     (h : E₁ ⟶ E₂) {α₁ : E₁ ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
     {α₂ : E₂ ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
     [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-      (generatorsPresentation (f ≫ t) E₁ α₁).hom]
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E₁ α₁).hom]
     [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-      (generatorsPresentation (f ≫ t) E₂ α₂).hom] (hα : h ≫ α₂ = α₁) :
-    presentationIdealMap f t E₁ α₁ ≫
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E₂ α₂).hom] (hα : h ≫ α₂ = α₁) :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t E₁ α₁ ≫
         Stacks.SheafOfModules.presentationConormalMap.{u, u, u, u}
-          (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E₁ E₂ h X.sheaf
-          (structureRingMap (f ≫ t)) α₁ α₂ hα =
-      presentationIdealMap f t E₂ α₂ := by
-  refine comp_eq_of_prescribedIdealMap_comp_app _ (fun V y => ?_)
-  rw [prescribedIdealMap_presentationIdealMap, prescribedIdealMap_presentationIdealMap]
+          (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E₁ E₂ h X.sheaf
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) α₁ α₂ hα =
+      Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t E₂ α₂ := by
+  refine Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_eq_of_prescribedIdealMap_comp_app _ (fun V y => ?_)
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_presentationIdealMap, Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_presentationIdealMap]
   have := Stacks.Sites.Conormal.conormalSheafMapOfFac_conormalClass_coefficient.{u, u, u, u}
-    (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t))
-    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E₁)
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t))
+    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E₁)
     X.sheaf (freeAlgebraSheafCoefficientMap (Opens.grothendieckTopology X.carrier)
-        (inverseImageBaseRing (f ≫ t)) E₁) (generatorsPresentation (f ≫ t) E₁ α₁)
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E₁) (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E₁ α₁)
     (op ((Opens.map (f ≫ t).hom.base).obj V.unop))
-    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E₂)
+    (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E₂)
     (freeAlgebraSheafCoefficientMap (Opens.grothendieckTopology X.carrier)
-        (inverseImageBaseRing (f ≫ t)) E₂) (generatorsPresentation (f ≫ t) E₂ α₂)
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E₂) (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation (f ≫ t) E₂ α₂)
     (Stacks.SheafOfModules.freeAlgebraMap _ _ E₁ E₂ h)
     (Stacks.SheafOfModules.freeAlgebraMap_comp_presentation _ _ E₁ E₂ h _ _ α₁ α₂ hα)
     (Stacks.SheafOfModules.freeAlgebraSheafCoefficientMap_comp_freeAlgebraMap
-      (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) E₁ E₂ h)
-    (((baseUnit (f ≫ t)).hom.app V).hom ((Stacks.ClosedImmersion.idealSheafι t).val.app V y))
-    (coefficient_mem_kernelIdeal f t E₁ α₁ V _
-      (app_idealSheafι_eq_zero t V y))
-    (coefficient_mem_kernelIdeal f t E₂ α₂ V _
-      (app_idealSheafι_eq_zero t V y))
+      (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) E₁ E₂ h)
+    (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (f ≫ t)).hom.app V).hom ((Stacks.ClosedImmersion.idealSheafι t).val.app V y))
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficient_mem_kernelIdeal f t E₁ α₁ V _
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y))
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.coefficient_mem_kernelIdeal f t E₂ α₂ V _
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.app_idealSheafι_eq_zero t V y))
   exact this
 
 /-- **The map into the conormal sheaf of the presentation of an extension, followed by the
 homomorphism `𝒥/𝒥² ⟶ 𝒢` of the extension, is the ideal map of the extension**: the lift
 `(f ∘ t)⁻¹𝒪_{S'}[ℰ] ⟶ 𝒪_{X'}` restricts on the coefficients to the algebra structure. -/
-theorem presentationIdealMap_comp_conormalToIdeal
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalToIdeal
     {G : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-    (P : AlgebraSquareZeroExtension (f ≫ t) G) :
-    presentationIdealMap f t P.generators P.generatorsMap ≫ P.toPresented.conormalToIdeal =
+    (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (f ≫ t) G) :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t P.generators P.generatorsMap ≫ P.toPresented.conormalToIdeal =
       P.idealMap := by
-  refine comp_eq_of_prescribedIdealMap_comp_app _ (fun V y => ?_)
-  rw [prescribedIdealMap_presentationIdealMap,
-    AlgebraSquareZeroExtension.prescribedIdealMap_idealMap]
+  refine Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_eq_of_prescribedIdealMap_comp_app _ (fun V y => ?_)
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.prescribedIdealMap_presentationIdealMap,
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.prescribedIdealMap_idealMap]
   refine (Stacks.Sites.Conormal.conormalDesc_conormalClass _ G _ _ _ _ _).trans ?_
   refine congrArg (P.ideal.app _) (Subtype.ext ?_)
-  exact (congrArg (fun k => (k.hom.app _).hom (((baseUnit (f ≫ t)).hom.app V).hom
+  exact (congrArg (fun k => (k.hom.app _).hom (((Stacks.AlgebraicGeometry.RingedSpaceThickening.baseUnit (f ≫ t)).hom.app V).hom
       ((Stacks.ClosedImmersion.idealSheafι t).val.app V y)))
     (freeAlgebraSheafCoefficientMap_comp_desc (Opens.grothendieckTopology X.carrier)
-      (inverseImageBaseRing (f ≫ t)) P.sheaf P.generators P.base (𝟙 _))).trans
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) P.sheaf P.generators P.base (𝟙 _))).trans
     (P.adjointBase_app_apply V _).symm
 
 end Presentation
@@ -757,33 +757,33 @@ variable (f t)
 sheaf of the canonical presentation `(f ∘ t)⁻¹𝒪_{S'}[𝒪_X] ⟶ 𝒪_X`: its transpose sends a section
 `s` of `𝒥` to the conormal class of the coefficient image of `s`
 (`prescribedIdealMap_presentationIdealMap`). -/
-def idealConormalMap : pulledIdeal f t ⟶ (RingedSpace.naiveCotangentComplex (f ≫ t)).X (-1) :=
-  presentationIdealMap f t (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalMap : Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t ⟶ (Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex (f ≫ t)).X (-1) :=
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
       (𝟙 _) ≫
-    (HomologicalComplex.doubleXIso₀ _ ComplexShape.upIntRelNegOneZero).inv
+    (HomologicalComplex.doubleXIso₀ _ Stacks.ComplexShape.upIntRelNegOneZero).inv
 
 /-- The chain map `(f^* t^* 𝒥)[-1] ⟶ 𝖭𝖫_{X/S'}` whose degree `-1` component is
 `idealConormalMap`. -/
-def idealConormalChainMap :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap :
     (HomologicalComplex.single
         (SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf))
-        (ComplexShape.up ℤ) (-1)).obj (pulledIdeal f t) ⟶
-      RingedSpace.naiveCotangentComplex (f ≫ t) :=
-  presentationIdealChainMap f t (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
+        (ComplexShape.up ℤ) (-1)).obj (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t) ⟶
+      Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex (f ≫ t) :=
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealChainMap f t (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf)
     (𝟙 _)
 
 /-- The degree `-1` component of `idealConormalChainMap f t` is `idealConormalMap f t`. -/
-theorem idealConormalChainMap_f :
-    (idealConormalChainMap f t).f (-1) =
-      (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (-1) _).hom ≫ idealConormalMap f t :=
-  CochainComplex.singleNegOneToDouble_f _ _ (presentationIdealMap_comp_conormalSequence_f f t _ _)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap_f :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t).f (-1) =
+      (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (-1) _).hom ≫ Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalMap f t :=
+  Stacks.CochainComplex.singleNegOneToDouble_f _ _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalSequence_f f t _ _)
 
 /-- **The map into the conormal term is killed by the differential of `𝖭𝖫_{X/S'}`**: the
 coefficients of `(f ∘ t)⁻¹𝒪_{S'}[𝒪_X]` have zero differential. -/
-theorem idealConormalMap_comp_d :
-    idealConormalMap f t ≫ (RingedSpace.naiveCotangentComplex (f ≫ t)).d (-1) 0 = 0 := by
-  have h := (idealConormalChainMap f t).comm (-1) 0
-  rw [idealConormalChainMap_f, HomologicalComplex.single_obj_d, zero_comp, Category.assoc] at h
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalMap_comp_d :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalMap f t ≫ (Stacks.AlgebraicGeometry.RingedSpace.naiveCotangentComplex (f ≫ t)).d (-1) 0 = 0 := by
+  have h := (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t).comm (-1) 0
+  rw [Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap_f, HomologicalComplex.single_obj_d, zero_comp, Category.assoc] at h
   exact (cancel_epi _).1 (h.trans comp_zero.symm)
 
 section Derived
@@ -793,26 +793,26 @@ attribute [local instance] HasDerivedCategory.standard
 /-- **The map `(f^* t^* 𝒥)[1] ⟶ 𝖭𝖫_{X/S'}` in `D(𝒪_X)`**: the identification
 `(f^* t^* 𝒥)[0]⟦1⟧ ≅ (f^* t^* 𝒥)[-1]` followed by the chain map with degree `-1` component
 `idealConormalMap`. -/
-def idealToNaiveCotangent :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealToNaiveCotangent :
     ((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)) 0).obj
-        (pulledIdeal f t))⟦(1 : ℤ)⟧ ⟶ PresentedSquareZeroExtension.relativeObj (f ≫ t) :=
-  (CochainComplex.singleZeroShiftOneIso (pulledIdeal f t)).hom ≫
-    DerivedCategory.Q.map (idealConormalChainMap f t)
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t))⟦(1 : ℤ)⟧ ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.relativeObj (f ≫ t) :=
+  (Stacks.CochainComplex.singleZeroShiftOneIso (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t)).hom ≫
+    DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t)
 
 /-- `idealToNaiveCotangent f t` is the identification `(f^* t^* 𝒥)[0]⟦1⟧ ≅ (f^* t^* 𝒥)[-1]`
 followed by the image of `idealConormalChainMap f t` in the derived category. -/
-theorem idealToNaiveCotangent_eq :
-    idealToNaiveCotangent f t =
-      (CochainComplex.singleZeroShiftOneIso (pulledIdeal f t)).hom ≫
-        DerivedCategory.Q.map (idealConormalChainMap f t) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealToNaiveCotangent_eq :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.idealToNaiveCotangent f t =
+      (Stacks.CochainComplex.singleZeroShiftOneIso (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t)).hom ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t) :=
   rfl
 
 /-- The two spellings `𝖭𝖫_{X/S'}` of the naive cotangent complex of a morphism of ringed spaces
 in `D(𝒪_X)` agree: the two spellings of the structure map agree
 (`Stacks.NaiveCotangentFlatBaseChange.ringedSpaceStructureMap_eq_inverseImageStructureMap`). -/
-def relativeNaiveCotangentObjIso (g : X ⟶ S') :
-    relativeNaiveCotangentObj g ≅ PresentedSquareZeroExtension.relativeObj g :=
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObjIso (g : X ⟶ S') :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.relativeNaiveCotangentObj g ≅ Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.relativeObj g :=
   Iso.refl _
 
 /-- **The class of a square-zero extension restricted along `(f^* t^* 𝒥)[1] ⟶ 𝖭𝖫_{X/S'}` is
@@ -821,56 +821,56 @@ presentation factors through the presentation of the extension, and there the cl
 extension is the projection onto the shifted conormal term followed by the homomorphism
 `𝒥/𝒥² ⟶ 𝒢`; the sign is that of the triangle of a mapping cone
 (`CochainComplex.singleZeroShiftOneIso_hom_comp_doubleProjQ`). -/
-theorem idealToNaiveCotangent_comp_extClass
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.idealToNaiveCotangent_comp_extClass
     {G : SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-    (P : AlgebraSquareZeroExtension (f ≫ t) G) :
-    idealToNaiveCotangent f t ≫ P.toPresented.extClass =
+    (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension (f ≫ t) G) :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.idealToNaiveCotangent f t ≫ P.toPresented.extClass =
       -(((DerivedCategory.singleFunctor
         (SheafOfModules.{u} (ringSheaf (J := Opens.grothendieckTopology X.carrier) X.sheaf)) 0).map
           P.idealMap)⟦(1 : ℤ)⟧') := by
-  have hcomp := presentationIdealMap_comp_presentationConormalMap f t P.generatorsMap
+  have hcomp := Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_presentationConormalMap f t P.generatorsMap
     (α₂ := 𝟙 (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf))
     (Category.comp_id _)
   have hφ :=
     Stacks.SheafOfModules.presentationNaiveCotangentComplexMap_f_negOne_doubleXIso₀.{u, u, u, u}
-      (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) P.generators
+      (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) P.generators
       (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf) P.generatorsMap X.sheaf
-      (structureRingMap (f ≫ t)) P.generatorsMap (𝟙 _) (Category.comp_id _)
-  have ha' := presentationIdealMap_comp_conormalSequence_f f t
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) P.generatorsMap (𝟙 _) (Category.comp_id _)
+  have ha' := Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalSequence_f f t
     (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf) (𝟙 _)
-  have ha'' : (presentationIdealMap f t P.generators P.generatorsMap ≫
+  have ha'' : (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t P.generators P.generatorsMap ≫
       Stacks.SheafOfModules.presentationConormalMap.{u, u, u, u}
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) P.generators
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) P.generators
         (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf) P.generatorsMap X.sheaf
-        (structureRingMap (f ≫ t)) P.generatorsMap (𝟙 _) (Category.comp_id _)) ≫
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) P.generatorsMap (𝟙 _) (Category.comp_id _)) ≫
       (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) X.sheaf
-        (structureRingMap (f ≫ t))
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) X.sheaf
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t))
         (underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf) (𝟙 _)).f = 0 := by
     rw [hcomp]
     exact ha'
-  have hA : presentationIdealChainMap f t P.generators P.generatorsMap ≫
+  have hA : Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealChainMap f t P.generators P.generatorsMap ≫
       Stacks.SheafOfModules.naiveCotangentComplexComparison.{u, u, u, u}
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing (f ≫ t)) X.sheaf
-        (structureRingMap (f ≫ t)) P.generators P.generatorsMap = idealConormalChainMap f t :=
-    (CochainComplex.singleNegOneToDouble_comp _ _ _
-      (presentationIdealMap_comp_conormalSequence_f f t P.generators P.generatorsMap) _ _ hφ
-      ha'').trans (CochainComplex.singleNegOneToDouble_congr _ ha'' ha' hcomp)
-  have hQ : DerivedCategory.Q.map (idealConormalChainMap f t) ≫
-      (PresentedSquareZeroExtension.naiveCotangentIso (f ≫ t) P.generators P.generatorsMap).inv =
-      DerivedCategory.Q.map (presentationIdealChainMap f t P.generators P.generatorsMap) :=
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing (f ≫ t)) X.sheaf
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap (f ≫ t)) P.generators P.generatorsMap = Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t :=
+    (Stacks.CochainComplex.singleNegOneToDouble_comp _ _ _
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalSequence_f f t P.generators P.generatorsMap) _ _ hφ
+      ha'').trans (Stacks.CochainComplex.singleNegOneToDouble_congr _ ha'' ha' hcomp)
+  have hQ : DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t) ≫
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso (f ≫ t) P.generators P.generatorsMap).inv =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealChainMap f t P.generators P.generatorsMap) :=
     (Iso.comp_inv_eq _).2 ((congrArg DerivedCategory.Q.map hA).symm.trans (Functor.map_comp _ _ _))
-  have hB := CochainComplex.singleZeroShiftOneIso_hom_comp_singleNegOneToDouble_comp_doubleProjQ
-    _ (presentationIdealMap f t P.generators P.generatorsMap)
-    (presentationIdealMap_comp_conormalSequence_f f t P.generators P.generatorsMap)
-  have hC := presentationIdealMap_comp_conormalToIdeal f t P
-  unfold idealToNaiveCotangent PresentedSquareZeroExtension.extClass
-    PresentedSquareZeroExtension.presentedExtClass NaiveCotangentTwoTerm.conormalExtClass
-  refine (comp_comp_comp_eq_neg (CochainComplex.singleZeroShiftOneIso (pulledIdeal f t)).hom
-    (DerivedCategory.Q.map (idealConormalChainMap f t))
-    (PresentedSquareZeroExtension.naiveCotangentIso (f ≫ t) P.generators P.generatorsMap).inv
-    (DerivedCategory.Q.map (presentationIdealChainMap f t P.generators P.generatorsMap))
-    (PresentedSquareZeroExtension.twoTerm (f ≫ t) P.generators P.generatorsMap).proj
+  have hB := Stacks.CochainComplex.singleZeroShiftOneIso_hom_comp_singleNegOneToDouble_comp_doubleProjQ
+    _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap f t P.generators P.generatorsMap)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalSequence_f f t P.generators P.generatorsMap)
+  have hC := Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealMap_comp_conormalToIdeal f t P
+  unfold Stacks.AlgebraicGeometry.RingedSpaceThickening.idealToNaiveCotangent Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.conormalExtClass
+  refine (Stacks.AlgebraicGeometry.RingedSpaceThickening.comp_comp_comp_eq_neg (Stacks.CochainComplex.singleZeroShiftOneIso (Stacks.AlgebraicGeometry.RingedSpaceThickening.pulledIdeal f t)).hom
+    (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.idealConormalChainMap f t))
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso (f ≫ t) P.generators P.generatorsMap).inv
+    (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSpaceThickening.presentationIdealChainMap f t P.generators P.generatorsMap))
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm (f ≫ t) P.generators P.generatorsMap).proj
     _ _ hQ hB).trans (congrArg Neg.neg ?_)
   refine ((shiftFunctor _ (1 : ℤ)).map_comp _ _).symm.trans ?_
   refine congrArg (shiftFunctor _ (1 : ℤ)).map

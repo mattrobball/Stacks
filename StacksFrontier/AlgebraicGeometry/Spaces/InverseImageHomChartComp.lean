@@ -37,14 +37,16 @@ the chart component of `ψ` at `V` composed with pullback of functions along `V 
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- Transposing a map out of the left adjoint `L'` precomposed with the comparison of two left
 adjoints of isomorphic right adjoints. -/
@@ -63,8 +65,9 @@ theorem homEquiv_leftAdjointUniq_ofNatIsoRight_inv_app_comp {C : Type*} [Categor
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
 
@@ -223,7 +226,7 @@ theorem adj_homEquiv_compInverseImage
   have hc : (tq.comp tp).adj.homEquiv _ _ ξ = tq.adj.homEquiv _ _ (tp.adj.homEquiv _ _ ξ) :=
     congrArg (fun e ↦ (e _ _ : _ ≃ _) ξ)
       (Adjunction.comp_homEquiv (adj₁ := tq.adj) (adj₂ := tp.adj))
-  have hU := Adjunction.homEquiv_leftAdjointUniq_ofNatIsoRight_inv_app_comp (tq.comp tp).adj
+  have hU := CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_ofNatIsoRight_inv_app_comp (tq.comp tp).adj
     (smallEtaleRingedToposHom B S hS (p ≫ q)).toToposHom.adj
     (smallToposMorphismTypeU_comp B S hS p q) ξ
   have hN : tq.adj.homEquiv _ _ (tp.adj.homEquiv _ _ ξ) =
@@ -275,3 +278,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

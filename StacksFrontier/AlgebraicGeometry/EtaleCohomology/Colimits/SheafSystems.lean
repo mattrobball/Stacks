@@ -99,7 +99,7 @@ public def systemAdjunction {i j : Iᵒᵖ} (a : i ⟶ j) :
 the comparison adjoint to `Stacks.EtaleCohomology.systemPushforwardComp`. -/
 public def systemPullbackComp {i j k : Iᵒᵖ} (a : i ⟶ j) (b : j ⟶ k) :
     systemPullback D A b ⋙ systemPullback D A a ≅ systemPullback D A (a ≫ b) :=
-  Functor.sheafPullbackComp' (systemBaseChangeComp D a b) A
+  CategoryTheory.Functor.sheafPullbackComp' (systemBaseChangeComp D a b) A
     (smallEtaleTopology (D.obj k)) (smallEtaleTopology (D.obj j))
     (smallEtaleTopology (D.obj i))
 

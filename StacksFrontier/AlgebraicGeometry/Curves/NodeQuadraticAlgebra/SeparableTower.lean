@@ -51,11 +51,13 @@ No `@[stacks]` tag is carried here; the tagged statement of the characterization
 * [Stacks Project, Tag 030W](https://stacks.math.columbia.edu/tag/030W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open scoped TensorProduct
 
 namespace Algebra.IsTranscendentalSeparable
+open scoped _root_.Algebra _root_.Algebra.IsTranscendentalSeparable
 
 /-- A geometrically reduced field extension is separable (Stacks 030W, `(4) ⇒ (1)`). -/
 private theorem of_isGeometricallyReduced (k L : Type*) [Field k] [Field L] [Algebra k L]
@@ -102,3 +104,4 @@ public theorem of_algEquiv {k K L : Type*} [Field k] [Field K] [Field L] [Algebr
 end Algebra.IsTranscendentalSeparable
 
 end
+end Stacks

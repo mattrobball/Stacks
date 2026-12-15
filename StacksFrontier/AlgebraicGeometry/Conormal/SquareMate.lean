@@ -65,7 +65,7 @@ transport of the conormal sheaf carries the conormal quotient map of `j₁` to t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 
 universe u
@@ -78,7 +78,7 @@ variable {X Y Z : RingedSpace.{u, u}}
 
 /-- **The inverse of `RingedSpaceModuleAdjunction.modulePullbackComp` has the inverse of
 `RingedSpaceModuleAdjunction.modulePushforwardComp` as its mate.** -/
-theorem conjugateEquiv_modulePullbackComp_inv (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.conjugateEquiv_modulePullbackComp_inv (f : X ⟶ Y) (g : Y ⟶ Z) :
     conjugateEquiv (modulePullbackPushforwardAdjunction (f ≫ g))
         ((modulePullbackPushforwardAdjunction g).comp
           (modulePullbackPushforwardAdjunction f)) (modulePullbackComp f g).inv =
@@ -90,7 +90,7 @@ theorem conjugateEquiv_modulePullbackComp_inv (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 /-- **The mate of the transport of a pullback along an equality of morphisms of ringed spaces is
 the transport of the pushforward.** -/
-theorem conjugateEquiv_modulePullbackCongr {p q : X ⟶ Y} (h : p = q) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.conjugateEquiv_modulePullbackCongr {p q : X ⟶ Y} (h : p = q) :
     conjugateEquiv (modulePullbackPushforwardAdjunction q)
         (modulePullbackPushforwardAdjunction p) (modulePullbackCongr h).hom =
       (eqToIso (congrArg modulePushforward h)).inv := by
@@ -100,8 +100,8 @@ theorem conjugateEquiv_modulePullbackCongr {p q : X ⟶ Y} (h : p = q) :
 
 /-- The components of the transport of a pushforward along an equality of morphisms of ringed
 spaces are the transports of the objects. -/
-theorem modulePushforwardCongr_hom_app {p q : X ⟶ Y} (h : p = q)
-    (N : SheafOfModules.{u} (structureSheafRing X)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardCongr_hom_app {p q : X ⟶ Y} (h : p = q)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing X)) :
     (eqToIso (congrArg modulePushforward h)).hom.app N =
       eqToHom (congrArg (fun r : X ⟶ Y => (modulePushforward r).obj N) h) := by
   subst h
@@ -118,7 +118,7 @@ variable {Z₁ Z₂ X₁ X₂ : RingedSpace.{u, u}} (a : Z₁ ⟶ Z₂) (b : X�
 agree on pullbacks.** It is the composition law
 `RingedSpaceModuleAdjunction.modulePullbackComp` on each side, joined by the transport
 along the equality of the two composites. -/
-def modulePullbackSquareIso (comm : j₁ ≫ b = a ≫ j₂) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso (comm : j₁ ≫ b = a ≫ j₂) :
     modulePullback b ⋙ modulePullback j₁ ≅ modulePullback j₂ ⋙ modulePullback a :=
   (modulePullbackComp j₁ b).symm ≪≫ modulePullbackCongr comm ≪≫ modulePullbackComp a j₂
 
@@ -126,7 +126,7 @@ def modulePullbackSquareIso (comm : j₁ ≫ b = a ≫ j₂) :
 agree on pushforwards.** It is the composition law
 `RingedSpaceModuleAdjunction.modulePushforwardComp` on each side, joined by the transport along
 the equality of the two composites. -/
-def modulePushforwardSquareIso (comm : j₁ ≫ b = a ≫ j₂) :
+def _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardSquareIso (comm : j₁ ≫ b = a ≫ j₂) :
     modulePushforward j₁ ⋙ modulePushforward b ≅ modulePushforward a ⋙ modulePushforward j₂ :=
   modulePushforwardComp j₁ b ≪≫ eqToIso (congrArg modulePushforward comm) ≪≫
     (modulePushforwardComp a j₂).symm
@@ -134,7 +134,7 @@ def modulePushforwardSquareIso (comm : j₁ ≫ b = a ≫ j₂) :
 /-- **`RingedSpaceModuleAdjunction.modulePullbackSquareIso` written out backwards.** Its
 inverse is the inverse of the composition law at `(a, j₂)`, the transport along the square's
 commutativity read backwards, and the composition law at `(j₁, b)`. -/
-theorem modulePullbackSquareIso_inv (comm : j₁ ≫ b = a ≫ j₂) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePullbackSquareIso_inv (comm : j₁ ≫ b = a ≫ j₂) :
     (modulePullbackSquareIso a b j₁ j₂ comm).inv =
       ((modulePullbackComp a j₂).inv ≫ (modulePullbackCongr comm.symm).hom) ≫
         (modulePullbackComp j₁ b).hom :=
@@ -142,8 +142,8 @@ theorem modulePullbackSquareIso_inv (comm : j₁ ≫ b = a ≫ j₂) :
 
 /-- The components of `RingedSpaceModuleAdjunction.modulePushforwardSquareIso`: the two
 pushforward composition isomorphisms and the transport along the square's commutativity. -/
-theorem modulePushforwardSquareIso_hom_app (comm : j₁ ≫ b = a ≫ j₂)
-    (N : SheafOfModules.{u} (structureSheafRing Z₁)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.modulePushforwardSquareIso_hom_app (comm : j₁ ≫ b = a ≫ j₂)
+    (N : SheafOfModules.{u} (Stacks.structureSheafRing Z₁)) :
     (modulePushforwardSquareIso a b j₁ j₂ comm).hom.app N =
       ((modulePushforwardComp j₁ b).app N).hom ≫
         eqToHom (congrArg (fun r : Z₁ ⟶ X₂ => (modulePushforward r).obj N) comm) ≫
@@ -156,7 +156,7 @@ Under the mate bijection `CategoryTheory.conjugateEquiv` between natural transfo
 adjoints and natural transformations of the corresponding right adjoints,
 `RingedSpaceModuleAdjunction.modulePullbackSquareIso` corresponds to the inverse of
 `RingedSpaceModuleAdjunction.modulePushforwardSquareIso`. -/
-theorem conjugateEquiv_modulePullbackSquareIso_hom (comm : j₁ ≫ b = a ≫ j₂) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.conjugateEquiv_modulePullbackSquareIso_hom (comm : j₁ ≫ b = a ≫ j₂) :
     conjugateEquiv ((modulePullbackPushforwardAdjunction j₂).comp
           (modulePullbackPushforwardAdjunction a))
         ((modulePullbackPushforwardAdjunction b).comp
@@ -176,8 +176,8 @@ other.** For an `𝒪_{X₂}`-module `M`, the unit of `b^* ⊣ b_*` followed by 
 `RingedSpaceModuleAdjunction.modulePullbackSquareIso` and by
 `RingedSpaceModuleAdjunction.modulePushforwardSquareIso` is the unit of `(j₂)^* ⊣ (j₂)_*`
 followed by `(j₂)_*` of the unit of `a^* ⊣ a_*`. -/
-theorem unit_modulePullbackSquareIso (comm : j₁ ≫ b = a ≫ j₂)
-    (M : SheafOfModules.{u} (structureSheafRing X₂)) :
+theorem _root_.Stacks.RingedSpaceModuleAdjunction.unit_modulePullbackSquareIso (comm : j₁ ≫ b = a ≫ j₂)
+    (M : SheafOfModules.{u} (Stacks.structureSheafRing X₂)) :
     ((modulePullbackPushforwardAdjunction b).unit.app M ≫
         (modulePushforward b).map
           ((modulePullbackPushforwardAdjunction j₁).unit.app

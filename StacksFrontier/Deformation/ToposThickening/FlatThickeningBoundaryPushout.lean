@@ -91,10 +91,11 @@ at that universe; the base ringed topos is unconstrained, as are the two bases o
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u v₂ u₂ vB uB wB vB' uB' wB' e
@@ -134,7 +135,7 @@ noncomputable def coefficientPushoutData : S.lower.PushoutExtensionData :=
     (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).map S.lower.idealMap).app F)
     (by rw [Category.id_comp, Category.comp_id])
 
-variable (E₂ : Abelian.YonedaExtension
+variable (E₂ : CategoryTheory.Abelian.YonedaExtension
     ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj F)
     ((structureRestrict (reshapeHom i S.lower.O₂ S.lower.fSharp₂)).obj
       (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj F).obj S.lower.second.I))
@@ -148,7 +149,7 @@ functoriality of Stacks 08MJ produces from `ℱ'₂`, whose middle term is the p
 `Deformation.ToposThickening.MorphismOfFirstOrderThickenings.PushoutExtensionData`
 `.extensionOne_actionMap`. -/
 noncomputable def coefficientExtensionOne :
-    Abelian.YonedaExtension ((structureRestrict i).obj F)
+    CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj S.lower.first.I)) 0 :=
   (S.coefficientPushoutData F).extensionOne E₂ hE₂
@@ -304,3 +305,4 @@ end FirstOrderThickeningComplex
 end Deformation.ToposThickening
 
 end
+end Stacks

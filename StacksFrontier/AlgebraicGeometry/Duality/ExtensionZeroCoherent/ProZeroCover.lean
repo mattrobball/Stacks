@@ -59,9 +59,10 @@ the same morphisms.
 * [Stacks Project, Tag 08BV](https://stacks.math.columbia.edu/tag/08BV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -99,6 +100,7 @@ public theorem proZero_π₃_of_proInverse_mor₁ (T : J ⥤ Triangle D)
 end CategoryTheory.Pretriangulated
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Duality.OpenImmersion (derivedRestrict)
 open Stacks.Duality.Coherator (pushRestrictFunctor)
@@ -107,17 +109,17 @@ open Stacks.Duality.Coherator (pushRestrictFunctor)
 `k : Z ⟶ Y` and `g : Y ⟶ X` with composite `h`, a morphism of `D(𝒪_X)` vanishes after
 restriction along `h` if and only if it vanishes after restriction along `g` and then along
 `k`. -/
-public lemma derivedRestrict_map_eq_zero_iff_of_comp_eq {Z Y X : Scheme.{u}} (k : Z ⟶ Y)
-    (g : Y ⟶ X) (h : Z ⟶ X) [IsOpenImmersion k] [IsOpenImmersion g] [IsOpenImmersion h]
+public lemma derivedRestrict_map_eq_zero_iff_of_comp_eq {Z Y X : AlgebraicGeometry.Scheme.{u}} (k : Z ⟶ Y)
+    (g : Y ⟶ X) (h : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion k] [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion h]
     (hkg : k ≫ g = h) {A B : DerivedCategory X.Modules} (φ : A ⟶ B) :
     (derivedRestrict h).map φ = 0 ↔ (derivedRestrict k).map ((derivedRestrict g).map φ) = 0 := by
-  let : PreservesFiniteLimits (Scheme.Modules.restrictFunctor g ⋙
-      Scheme.Modules.restrictFunctor k) := comp_preservesFiniteLimits _ _
-  let : PreservesFiniteColimits (Scheme.Modules.restrictFunctor g ⋙
-      Scheme.Modules.restrictFunctor k) := comp_preservesFiniteColimits _ _
+  let : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor g ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor k) := comp_preservesFiniteLimits _ _
+  let : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor g ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor k) := comp_preservesFiniteColimits _ _
   let e : derivedRestrict h ≅ derivedRestrict g ⋙ derivedRestrict k :=
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
-        (Scheme.Modules.restrictFunctorCongr hkg.symm ≪≫ Scheme.Modules.restrictFunctorComp k g) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hkg.symm ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorComp k g) ≪≫
       Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _
   have hn := e.hom.naturality φ
   simp only [Functor.comp_map] at hn
@@ -129,21 +131,21 @@ public lemma derivedRestrict_map_eq_zero_iff_of_comp_eq {Z Y X : Scheme.{u}} (k 
 
 /-- A morphism vanishing after restriction along `g` vanishes after restriction along any open
 immersion `h` factoring through `g`. -/
-private lemma derivedRestrict_map_eq_zero_of_comp_eq {Z Y X : Scheme.{u}} (k : Z ⟶ Y) (g : Y ⟶ X)
-    (h : Z ⟶ X) [IsOpenImmersion k] [IsOpenImmersion g] [IsOpenImmersion h] (hkg : k ≫ g = h)
+private lemma derivedRestrict_map_eq_zero_of_comp_eq {Z Y X : AlgebraicGeometry.Scheme.{u}} (k : Z ⟶ Y) (g : Y ⟶ X)
+    (h : Z ⟶ X) [AlgebraicGeometry.IsOpenImmersion k] [AlgebraicGeometry.IsOpenImmersion g] [AlgebraicGeometry.IsOpenImmersion h] (hkg : k ≫ g = h)
     {A B : DerivedCategory X.Modules} {φ : A ⟶ B} (hφ : (derivedRestrict g).map φ = 0) :
     (derivedRestrict h).map φ = 0 :=
   (derivedRestrict_map_eq_zero_iff_of_comp_eq k g h hkg φ).2 (by rw [hφ, Functor.map_zero])
 
 /-- Restriction along an isomorphism of schemes detects the vanishing of morphisms of derived
 categories: it is an equivalence. -/
-public lemma derivedRestrict_map_eq_zero_iff_of_isIso {Y X : Scheme.{u}} (k : Y ⟶ X) [IsIso k]
+public lemma derivedRestrict_map_eq_zero_iff_of_isIso {Y X : AlgebraicGeometry.Scheme.{u}} (k : Y ⟶ X) [IsIso k]
     {A B : DerivedCategory X.Modules} (φ : A ⟶ B) : (derivedRestrict k).map φ = 0 ↔ φ = 0 := by
   have := Scheme.Modules.isEquivalence_mapDerivedCategory_restrictFunctor_of_isIso k
   exact ⟨fun h => (derivedRestrict k).map_injective (by rw [h, Functor.map_zero]),
     fun h => by rw [h, Functor.map_zero]⟩
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The image in `D(𝒪_X)` of the Mayer--Vietoris bicone of a complex `J` satisfies the biproduct
 identity `fst ≫ inl + snd ≫ inr = 𝟙`. -/
@@ -176,7 +178,7 @@ private lemma eq_zero_of_derivedRestrict_map_eq_zero_shift_pushRestrict (O : X.O
     ((DerivedCategory.Q.commShiftIso (-1 : ℤ)).app _).symm ≪≫
       DerivedCategory.Q.mapIso
         (((pushRestrictFunctor O).mapCochainComplexShiftIso (-1)).app J).symm
-  exact (bijective_map_of_iso_target (derivedRestrict O.ι) sIso.symm
+  exact (CategoryTheory.bijective_map_of_iso_target (derivedRestrict O.ι) sIso.symm
     (bijective_restrict_map_pushRestrict O (J⟦(-1 : ℤ)⟧)) A).1
     (hg.trans (Functor.map_zero _ _ _).symm)
 
@@ -271,13 +273,13 @@ public theorem proZero_restrict_sup (C : ℕᵒᵖ ⥤ DerivedCategory X.Modules
         (derivedRestrict (T.ι ⁻¹ᵁ O).ι).map ((derivedRestrict T.ι).map φ) = 0 :=
     fun O _ _ φ hφ =>
       (derivedRestrict_map_eq_zero_iff_of_comp_eq _ _ _ rfl φ).1
-        (derivedRestrict_map_eq_zero_of_comp_eq (T.ι ∣_ O) O.ι _ (morphismRestrict_ι T.ι O) hφ)
+        (derivedRestrict_map_eq_zero_of_comp_eq (T.ι ∣_ O) O.ι _ (AlgebraicGeometry.morphismRestrict_ι T.ι O) hφ)
   rw [hcomp hnm₁ hm₁m₂, Functor.map_comp]
   refine comp_eq_zero_of_sup_eq_top (T.ι ⁻¹ᵁ O₁) (T.ι ⁻¹ᵁ O₂) hcover _ _ ?_
     (restr O₁ _ b₁) (restr O₂ _ b₂)
   exact derivedRestrict_map_eq_zero_of_comp_eq
-    (Scheme.homOfLE _ (inf_le_left : T.ι ⁻¹ᵁ O₁ ⊓ T.ι ⁻¹ᵁ O₂ ≤ _)) (T.ι ⁻¹ᵁ O₁).ι _
-    (Scheme.homOfLE_ι _ _) (restr O₁ _ a₁)
+    (AlgebraicGeometry.Scheme.homOfLE _ (inf_le_left : T.ι ⁻¹ᵁ O₁ ⊓ T.ι ⁻¹ᵁ O₂ ≤ _)) (T.ι ⁻¹ᵁ O₁).ι _
+    (AlgebraicGeometry.Scheme.homOfLE_ι _ _) (restr O₁ _ a₁)
 
 /-- **Pro-zero is local on a quasi-compact scheme.** Let `X` be a quasi-compact scheme and
 `(K_n)` an inverse system in `D(𝒪_X)`. Suppose every point of `X` lies in the image of an open
@@ -286,11 +288,11 @@ there is `m ≥ n` with `K_m|_Y ⟶ K_n|_Y` zero. Then `(K_n)` is pro-zero.
 
 Finitely many of the images cover `X`, and the pro-zero property passes to a union of two opens
 by `AlgebraicGeometry.proZero_restrict_sup`. -/
-public theorem proZero_of_isOpenImmersion_cover {X : Scheme.{u}} [CompactSpace X]
+public theorem proZero_of_isOpenImmersion_cover {X : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
     (C : ℕᵒᵖ ⥤ DerivedCategory X.Modules)
-    (h : ∀ x : X, ∃ (Y : Scheme.{u}) (f : Y ⟶ X) (_ : IsOpenImmersion f), x ∈ Set.range f.base ∧
+    (h : ∀ x : X, ∃ (Y : AlgebraicGeometry.Scheme.{u}) (f : Y ⟶ X) (_ : AlgebraicGeometry.IsOpenImmersion f), x ∈ Set.range f.base ∧
       ∀ n : ℕ, ∃ (m : ℕ) (hnm : n ≤ m),
-        (Scheme.Modules.restrictFunctor f).mapDerivedCategory.map (C.map (homOfLE hnm).op) = 0) :
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory.map (C.map (homOfLE hnm).op) = 0) :
     ∀ n : ℕ, ∃ (m : ℕ) (hnm : n ≤ m), C.map (homOfLE hnm).op = 0 := by
   classical
   -- each point lies in an open on which the system is pro-zero
@@ -300,11 +302,11 @@ public theorem proZero_of_isOpenImmersion_cover {X : Scheme.{u}} [CompactSpace X
     obtain ⟨Y, f, hf, hx, hC⟩ := h x
     refine ⟨f.opensRange, ?_, fun n => ?_⟩
     · change x ∈ (f.opensRange : Set X)
-      rw [Scheme.Hom.coe_opensRange]
+      rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange]
       exact hx
     · obtain ⟨m, hnm, e⟩ := hC n
       exact ⟨m, hnm, derivedRestrict_map_eq_zero_of_comp_eq f.isoOpensRange.inv f _
-        (Scheme.Hom.isoOpensRange_inv_comp f) e⟩
+        (AlgebraicGeometry.Scheme.Hom.isoOpensRange_inv_comp f) e⟩
   choose O hxO hO using h'
   -- a finite subcovering
   obtain ⟨t, ht⟩ := CompactSpace.elim_nhds_subcover (fun x => (O x : Set X))
@@ -338,3 +340,4 @@ public theorem proZero_of_isOpenImmersion_cover {X : Scheme.{u}} [CompactSpace X
 end AlgebraicGeometry
 
 end
+end Stacks

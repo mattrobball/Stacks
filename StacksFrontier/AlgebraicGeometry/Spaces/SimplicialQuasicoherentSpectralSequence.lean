@@ -38,9 +38,10 @@ isomorphism for quasi-coherent `𝓕` (Stacks 0DHE), so that
 * [Stacks Project, Tag 0D7E](https://stacks.math.columbia.edu/tag/0D7E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering
 
 universe u
@@ -91,7 +92,7 @@ theorem moduleSpectralSequence_abutsTo_of_isFppfHypercovering
     {A : SimplicialObject.Augmented T.Spaces} (hA : IsFppfHypercovering A)
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (spacesEtaleRingedTopos T.schemeSite S T.scheme_mem A.right).O))
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     CategoryTheory.SpectralSequence.AbutsTo ((moduleSpectralSequence A.hom).obj F)
       (fun n => if 0 ≤ n then
         ((spacesEtaleRingedTopos T.schemeSite S T.scheme_mem
@@ -105,3 +106,4 @@ theorem moduleSpectralSequence_abutsTo_of_isFppfHypercovering
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

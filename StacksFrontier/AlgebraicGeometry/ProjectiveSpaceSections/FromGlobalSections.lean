@@ -25,6 +25,7 @@ construction for the pulled-back ring homomorphism `g.appTop.hom.comp f`.
 * [Stacks Project, Tag 01NE](https://stacks.math.columbia.edu/tag/01NE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -32,6 +33,7 @@ universe u
 open CategoryTheory Limits HomogeneousLocalization
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {σ : Type*} {A : Type u}
 variable [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -39,74 +41,74 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
 section Away
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical morphism `X_x ⟶ Spec Γ(X, ⊤)[1/x]`, the one used in the construction of
 `AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections`, becomes `Scheme.toSpecΓ` after composing
 with the open immersion `Spec Γ(X, ⊤)[1/x] ⟶ Spec Γ(X, ⊤)`. -/
-theorem homOfLE_toSpecΓ_restrict_ι (X : Scheme.{u}) (x : Γ(X, ⊤)) :
+theorem homOfLE_toSpecΓ_restrict_ι (X : AlgebraicGeometry.Scheme.{u}) (x : Γ(X, ⊤)) :
     X.homOfLE (X.toSpecΓ_preimage_basicOpen x).ge ≫
-        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ Scheme.Opens.ι _ =
+        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ AlgebraicGeometry.Scheme.Opens.ι _ =
       (X.basicOpen x).ι ≫ X.toSpecΓ :=
   (Category.assoc _ _ _).symm.trans
-    (Scheme.Hom.resLE_comp_ι X.toSpecΓ (X.toSpecΓ_preimage_basicOpen x).ge)
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι X.toSpecΓ (X.toSpecΓ_preimage_basicOpen x).ge)
 
 /-- `homOfLE_toSpecΓ_restrict_ι` with a trailing morphism. -/
-theorem homOfLE_toSpecΓ_restrict_ι_assoc (X : Scheme.{u}) (x : Γ(X, ⊤)) {Z : Scheme.{u}}
-    (h : Spec Γ(X, ⊤) ⟶ Z) :
+theorem homOfLE_toSpecΓ_restrict_ι_assoc (X : AlgebraicGeometry.Scheme.{u}) (x : Γ(X, ⊤)) {Z : AlgebraicGeometry.Scheme.{u}}
+    (h : AlgebraicGeometry.Spec Γ(X, ⊤) ⟶ Z) :
     X.homOfLE (X.toSpecΓ_preimage_basicOpen x).ge ≫
-        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ Scheme.Opens.ι _ ≫ h =
+        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ AlgebraicGeometry.Scheme.Opens.ι _ ≫ h =
       (X.basicOpen x).ι ≫ X.toSpecΓ ≫ h :=
   (Category.assoc _ _ _).symm.trans
-    (Scheme.Hom.resLE_comp_ι_assoc X.toSpecΓ (X.toSpecΓ_preimage_basicOpen x).ge h)
+    (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc X.toSpecΓ (X.toSpecΓ_preimage_basicOpen x).ge h)
 
 /-- The canonical morphism `X_x ⟶ Spec Γ(X, ⊤)[1/x]`, composed with the open immersion onto
 `Spec Γ(X, ⊤)`, is the restriction of `Scheme.toSpecΓ`. -/
-theorem homOfLE_toSpecΓ_restrict_basicOpenIsoSpecAway_hom_SpecMap (X : Scheme.{u})
+theorem homOfLE_toSpecΓ_restrict_basicOpenIsoSpecAway_hom_SpecMap (X : AlgebraicGeometry.Scheme.{u})
     (x : Γ(X, ⊤)) :
     X.homOfLE (X.toSpecΓ_preimage_basicOpen x).ge ≫
-        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ (basicOpenIsoSpecAway x).hom ≫
-          Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Localization.Away x))) =
+        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ (AlgebraicGeometry.basicOpenIsoSpecAway x).hom ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Localization.Away x))) =
       (X.basicOpen x).ι ≫ X.toSpecΓ := by
-  rw [basicOpenIsoSpecAway_hom_SpecMap]
+  rw [AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap]
   exact homOfLE_toSpecΓ_restrict_ι X x
 
 /-- **The canonical morphism `X_x ⟶ Spec Γ(X, ⊤)[1/x]` is natural in `X`.** -/
 @[reassoc]
 theorem resLE_comp_toSpecΓ_restrict_basicOpenIsoSpecAway_hom (g : Y ⟶ X) (x : Γ(X, ⊤)) :
     g.resLE (X.basicOpen x) (Y.basicOpen (g.appTop.hom x))
-        (by rw [Scheme.preimage_basicOpen_top]) ≫
+        (by rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top]) ≫
       X.homOfLE (X.toSpecΓ_preimage_basicOpen x).ge ≫
-        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ (basicOpenIsoSpecAway x).hom =
+        (X.toSpecΓ ∣_ PrimeSpectrum.basicOpen x) ≫ (AlgebraicGeometry.basicOpenIsoSpecAway x).hom =
       (Y.homOfLE (Y.toSpecΓ_preimage_basicOpen (g.appTop.hom x)).ge ≫
           (Y.toSpecΓ ∣_ PrimeSpectrum.basicOpen (g.appTop.hom x)) ≫
-            (basicOpenIsoSpecAway (g.appTop.hom x)).hom) ≫
-        Spec.map (CommRingCat.ofHom
+            (AlgebraicGeometry.basicOpenIsoSpecAway (g.appTop.hom x)).hom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (IsLocalization.map (M := .powers x) (T := .powers (g.appTop.hom x))
             (Localization.Away (g.appTop.hom x)) g.appTop.hom
             (Submonoid.powers_le.mpr (Submonoid.mem_powers _)))) := by
-  have hsuf : (basicOpenIsoSpecAway (g.appTop.hom x)).hom ≫
-      Spec.map (CommRingCat.ofHom
+  have hsuf : (AlgebraicGeometry.basicOpenIsoSpecAway (g.appTop.hom x)).hom ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (IsLocalization.map (M := .powers x) (T := .powers (g.appTop.hom x))
           (Localization.Away (g.appTop.hom x)) g.appTop.hom
           (Submonoid.powers_le.mpr (Submonoid.mem_powers _)))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Localization.Away x))) =
-      Scheme.Opens.ι (X := Spec Γ(Y, ⊤)) (PrimeSpectrum.basicOpen (g.appTop.hom x)) ≫
-        Spec.map g.appTop := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, IsLocalization.map_comp,
-      CommRingCat.ofHom_comp, Spec.map_comp, basicOpenIsoSpecAway_hom_SpecMap_assoc,
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Localization.Away x))) =
+      AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec Γ(Y, ⊤)) (PrimeSpectrum.basicOpen (g.appTop.hom x)) ≫
+        AlgebraicGeometry.Spec.map g.appTop := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, IsLocalization.map_comp,
+      CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap_assoc,
       CommRingCat.ofHom_hom]
-  rw [← cancel_mono (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Localization.Away x))))]
+  rw [← cancel_mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ(X, ⊤) (Localization.Away x))))]
   simp only [Category.assoc]
   rw [hsuf, homOfLE_toSpecΓ_restrict_basicOpenIsoSpecAway_hom_SpecMap,
-    homOfLE_toSpecΓ_restrict_ι_assoc, Scheme.Hom.resLE_comp_ι_assoc,
-    Scheme.toSpecΓ_naturality]
+    homOfLE_toSpecΓ_restrict_ι_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc,
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality]
 
 end Away
 
 section Naturality
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- The hypothesis of `AlgebraicGeometry.Proj.fromOfGlobalSections` is stable under
 precomposition with a scheme morphism. -/
@@ -122,29 +124,29 @@ chart morphism of the pulled-back ring homomorphism `g.appTop.hom.comp f`. -/
 theorem resLE_comp_toBasicOpenOfGlobalSections (g : Y ⟶ X) (f : A →+* Γ(X, ⊤)) {t : A} {d : ℕ}
     (h0d : 0 < d) (hd : t ∈ 𝒜 d) :
     g.resLE (X.basicOpen (f t)) (Y.basicOpen (g.appTop.hom (f t)))
-        (by rw [Scheme.preimage_basicOpen_top]) ≫
-      toBasicOpenOfGlobalSections 𝒜 f rfl h0d hd =
-      toBasicOpenOfGlobalSections 𝒜 (g.appTop.hom.comp f) rfl h0d hd := by
-  have hmap : ∀ {Z : Scheme.{u}} (h : Spec (CommRingCat.of (Localization.Away t)) ⟶ Z),
-      Spec.map (CommRingCat.ofHom
+        (by rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top]) ≫
+      AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 f rfl h0d hd =
+      AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 (g.appTop.hom.comp f) rfl h0d hd := by
+  have hmap : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (h : AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away t)) ⟶ Z),
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (IsLocalization.map (M := .powers (f t)) (T := .powers (g.appTop.hom (f t)))
             (Localization.Away (g.appTop.hom (f t))) g.appTop.hom
             (Submonoid.powers_le.mpr (Submonoid.mem_powers _)))) ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (IsLocalization.map (M := .powers t) (T := .powers (f t))
             (Localization.Away (f t)) f
             (Submonoid.powers_le.mpr (Submonoid.mem_powers _)))) ≫ h =
-      Spec.map (CommRingCat.ofHom
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (IsLocalization.map (M := .powers t) (T := .powers (g.appTop.hom (f t)))
             (Localization.Away (g.appTop.hom (f t))) (g.appTop.hom.comp f)
             (Submonoid.powers_le.mpr (Submonoid.mem_powers _)))) ≫ h := by
     intro Z h
-    rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       IsLocalization.map_comp_map]
-  rw [← cancel_mono (basicOpenIsoSpec 𝒜 t hd h0d).hom]
-  simp only [toBasicOpenOfGlobalSections, Scheme.isoOfEq_inv, Category.assoc,
+  rw [← cancel_mono (AlgebraicGeometry.Proj.basicOpenIsoSpec 𝒜 t hd h0d).hom]
+  simp only [AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections, AlgebraicGeometry.Scheme.isoOfEq_inv, Category.assoc,
     Iso.inv_hom_id, Category.comp_id]
-  rw [CommRingCat.ofHom_comp, Spec.map_comp, CommRingCat.ofHom_comp, Spec.map_comp,
+  rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp,
     resLE_comp_toSpecΓ_restrict_basicOpenIsoSpecAway_hom_assoc, hmap]
   rfl
 
@@ -155,11 +157,11 @@ Restricted to the nonvanishing locus of `f r` the morphism is
 theorem basicOpen_ι_comp_fromOfGlobalSections (f : A →+* Γ(X, ⊤))
     (hf : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map f = ⊤) {r : A} {n : ℕ} (hn : 0 < n)
     (hr : r ∈ 𝒜 n) :
-    (X.basicOpen (f r)).ι ≫ fromOfGlobalSections 𝒜 f hf =
-      toBasicOpenOfGlobalSections 𝒜 f rfl hn hr ≫ (basicOpen 𝒜 r).ι := by
-  rw [← Scheme.Hom.resLE_comp_ι (fromOfGlobalSections 𝒜 f hf)
-      (fromOfGlobalSections_preimage_basicOpen 𝒜 f hf hn hr).ge,
-    fromOfGlobalSections_resLE]
+    (X.basicOpen (f r)).ι ≫ AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hf =
+      AlgebraicGeometry.Proj.toBasicOpenOfGlobalSections 𝒜 f rfl hn hr ≫ (AlgebraicGeometry.Proj.basicOpen 𝒜 r).ι := by
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι (AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hf)
+      (AlgebraicGeometry.Proj.fromOfGlobalSections_preimage_basicOpen 𝒜 f hf hn hr).ge,
+    AlgebraicGeometry.Proj.fromOfGlobalSections_resLE]
 
 /-- **Source naturality of `AlgebraicGeometry.Proj.fromOfGlobalSections`.** Precomposing the
 morphism defined by `f` with `g : Y ⟶ X` gives the morphism defined by the pulled-back ring
@@ -167,22 +169,23 @@ homomorphism `g.appTop.hom.comp f`. -/
 theorem comp_fromOfGlobalSections (g : Y ⟶ X) (f : A →+* Γ(X, ⊤))
     (hf : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map f = ⊤)
     (hf' : (HomogeneousIdeal.irrelevant 𝒜).toIdeal.map (g.appTop.hom.comp f) = ⊤) :
-    g ≫ fromOfGlobalSections 𝒜 f hf =
-      fromOfGlobalSections 𝒜 (g.appTop.hom.comp f) hf' := by
-  refine (openCoverOfMapIrrelevantEqTop 𝒜 (g.appTop.hom.comp f) hf').hom_ext _ _ fun i ↦ ?_
+    g ≫ AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hf =
+      AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 (g.appTop.hom.comp f) hf' := by
+  refine (AlgebraicGeometry.Proj.openCoverOfMapIrrelevantEqTop 𝒜 (g.appTop.hom.comp f) hf').hom_ext _ _ fun i ↦ ?_
   obtain ⟨d, t, h0d, hd⟩ := i
-  change (Y.basicOpen ((g.appTop.hom.comp f) t)).ι ≫ g ≫ fromOfGlobalSections 𝒜 f hf =
+  change (Y.basicOpen ((g.appTop.hom.comp f) t)).ι ≫ g ≫ AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 f hf =
     (Y.basicOpen ((g.appTop.hom.comp f) t)).ι ≫
-      fromOfGlobalSections 𝒜 (g.appTop.hom.comp f) hf'
+      AlgebraicGeometry.Proj.fromOfGlobalSections 𝒜 (g.appTop.hom.comp f) hf'
   rw [basicOpen_ι_comp_fromOfGlobalSections 𝒜 (g.appTop.hom.comp f) hf' h0d hd,
-    ← Scheme.Hom.resLE_comp_ι_assoc g (U := X.basicOpen (f t))
+    ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc g (U := X.basicOpen (f t))
       (V := Y.basicOpen ((g.appTop.hom.comp f) t))
-      (e := by rw [Scheme.preimage_basicOpen_top]; exact le_rfl),
+      (e := by rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top]; exact le_rfl),
     basicOpen_ι_comp_fromOfGlobalSections 𝒜 f hf h0d hd]
-  exact resLE_comp_toBasicOpenOfGlobalSections_assoc 𝒜 g f h0d hd (basicOpen 𝒜 t).ι
+  exact resLE_comp_toBasicOpenOfGlobalSections_assoc 𝒜 g f h0d hd (AlgebraicGeometry.Proj.basicOpen 𝒜 t).ι
 
 end Naturality
 
 end AlgebraicGeometry.Proj
 
 end
+end Stacks

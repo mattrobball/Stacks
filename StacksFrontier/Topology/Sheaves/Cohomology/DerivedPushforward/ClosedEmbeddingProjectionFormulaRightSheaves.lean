@@ -64,7 +64,7 @@ action of the tensor product sheaf on morphisms by
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace MonoidalCategory
-open RingedSpaceModuleAdjunction Stacks.RingedSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace
 open scoped CategoryTheory.Prod
 
 universe u
@@ -96,11 +96,11 @@ theorem adjunctionTensorMapSnd_eq_comp (H : C) (G : D)
       b' ≫ B.map (𝟙 (L.obj H) ×ₘ adj.counit.app G))
     (h : L.map a ≫ α.app (R.obj G, H) ≫ b' = α.app (H, R.obj G)) :
     adjunctionTensorMapSnd adj A B α H G =
-      a ≫ adjunctionTensorMap adj A B α G H ≫ R.map b := by
+      a ≫ CategoryTheory.adjunctionTensorMap adj A B α G H ≫ R.map b := by
   apply (adj.homEquiv _ _).symm.injective
   rw [adjunctionTensorMapSnd, Equiv.symm_apply_apply, Adjunction.homEquiv_counit]
   simp only [Functor.map_comp, Category.assoc]
-  rw [map_comp_map_map_comp_counit, map_adjunctionTensorMap_comp_counit, Category.assoc, hb, ← h]
+  rw [map_comp_map_map_comp_counit, CategoryTheory.map_adjunctionTensorMap_comp_counit, Category.assoc, hb, ← h]
   simp only [Category.assoc]
 
 end Abstract

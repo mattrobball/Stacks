@@ -50,12 +50,14 @@ stages of the factors, and `Spf T` is identified with `Spf A₁ ×_{Spf A₀} Sp
 * [Stacks Project, Tag 0AIF](https://stacks.math.columbia.edu/tag/0AIF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,11 +79,11 @@ theorem hasBasis_nhds_zero_isWeakIdealOfDefinition {A : Type u} [CommRing A] [To
 private theorem spec_map_comp_eq {R₁ R₂ R₃ R₄ : Type u} [CommRing R₁] [CommRing R₂]
     [CommRing R₃] [CommRing R₄] (f : R₁ →+* R₂) (g : R₂ →+* R₄) (f' : R₁ →+* R₃)
     (g' : R₃ →+* R₄) (h : g.comp f = g'.comp f') :
-    Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) =
-      Spec.map (CommRingCat.ofHom g') ≫ Spec.map (CommRingCat.ofHom f') := by
-  rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, h]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom g') ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f') := by
+  rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, h]
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A₀ A₁ A₂ : Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A₀ A₁ A₂ : Type u}
   [CommRing A₀] [TopologicalSpace A₀] [IsTopologicalRing A₀] [IsLinearTopology A₀ A₀]
   [CommRing A₁] [TopologicalSpace A₁] [IsTopologicalRing A₁] [IsLinearTopology A₁ A₁]
   [CommRing A₂] [TopologicalSpace A₂] [IsTopologicalRing A₂] [IsLinearTopology A₂ A₂]
@@ -316,7 +318,7 @@ include hA₁ hA₂ D₁ D₂ in
 theorem contains_spec_completedTensor_quotient
     (L : { L : Ideal (TopologicalRing.CompletedTensorProduct (R := A₀) (M := A₁) (N := A₂)) //
       TopologicalRing.IsWeakIdealOfDefinition L }) :
-    B.Contains (Spec (.of (TopologicalRing.CompletedTensorProduct (R := A₀) (M := A₁)
+    B.Contains (AlgebraicGeometry.Spec (.of (TopologicalRing.CompletedTensorProduct (R := A₀) (M := A₁)
       (N := A₂) ⧸ L.val))) := by
   let I := completedTensorLeftIdeal A₀ hA₁ L
   let J := completedTensorRightIdeal A₀ hA₂ L
@@ -340,13 +342,13 @@ def completedTensorQuotientSystem :
     QuotientSystem B S hS (TopologicalRing.CompletedTensorProduct (R := A₀) (M := A₁) (N := A₂))
     where
   inSite L := contains_spec_completedTensor_quotient A₀ hA₁ hA₂ D₁ D₂ L
-  overS L := Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (completedTensorLeft A₀ A₁ A₂)
+  overS L := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (completedTensorLeft A₀ A₁ A₂)
     (completedTensorLeftIdeal_le A₀ hA₁ L))) ≫ D₁.overS (completedTensorLeftIdeal A₀ hA₁ L)
   compatible L L' h := by
     have hI : (completedTensorLeftIdeal A₀ hA₁ L).val ≤ (completedTensorLeftIdeal A₀ hA₁ L').val :=
       inf_le_inf_left _ (Ideal.comap_mono h)
-    rw [← D₁.compatible _ _ hI, ← Category.assoc, ← Category.assoc, ← Spec.map_comp,
-      ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+    rw [← D₁.compatible _ _ hI, ← Category.assoc, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp,
+      ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 3
     exact Ideal.Quotient.ringHom_ext (RingHom.ext fun a ↦ rfl)
 
@@ -359,10 +361,10 @@ def completedTensorLeftHom : ContinuousHom D₁ (completedTensorQuotientSystem A
       ⟨J.val ⊓ (completedTensorLeftIdeal A₀ hA₁ K).val,
         ⟨J.property.1.inter (completedTensorLeftIdeal A₀ hA₁ K).property.1,
         fun x hx ↦ J.property.2 x (Ideal.mem_inf.mp hx).1⟩⟩
-    change _ = Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (completedTensorLeft A₀ A₁ A₂)
+    change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (completedTensorLeft A₀ A₁ A₂)
       (completedTensorLeftIdeal_le A₀ hA₁ K))) ≫ D₁.overS (completedTensorLeftIdeal A₀ hA₁ K)
     rw [← D₁.compatible M J inf_le_left, ← D₁.compatible M _ inf_le_right, ← Category.assoc,
-      ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+      ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
       ← CommRingCat.ofHom_comp]
     congr 3
     exact Ideal.Quotient.ringHom_ext (RingHom.ext fun a ↦ rfl)
@@ -394,10 +396,10 @@ def completedTensorRightHom :
       rw [hφ₁]; exact inf_le_left.trans inf_le_right
     have h₂ : K₀.val ≤ J.val.comap φ₂.toRingHom := by
       rw [hφ₂]; exact inf_le_right
-    change _ = Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (completedTensorLeft A₀ A₁ A₂)
+    change _ = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val (completedTensorLeft A₀ A₁ A₂)
       (completedTensorLeftIdeal_le A₀ hA₁ K))) ≫ D₁.overS (completedTensorLeftIdeal A₀ hA₁ K)
     rw [← φ₂.overS K₀ J h₂, ← φ₁.overS K₀ _ h₁, ← Category.assoc, ← Category.assoc,
-      ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
+      ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
     congr 3
     refine Ideal.Quotient.ringHom_ext (RingHom.ext fun c ↦ ?_)
     change Ideal.Quotient.mk K.val (completedTensorRight A₀ A₁ A₂ (φ₂.toRingHom c)) =
@@ -507,13 +509,13 @@ lying over `S` through the stage `Spec (A₁/I)` of `A₁`. -/
 def completedTensorStage : BigFppfOver B S hS :=
   siteObject B S hS (BigFppfSite.contains_spec_tensorProduct B (R := A₀) (D₁.inSite I)
       (D₂.inSite J))
-    (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
       A₁ ⧸ I.val →+* (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val))) ≫ D₁.overS I)
 
 /-- The projection of `Spec (A₁/I ⊗_{A₀} A₂/J)` to the stage `Spec (A₁/I)`. -/
 def completedTensorStageFst :
     completedTensorStage A₀ D₁ D₂ I J ⟶ (BigAffineFppf.inclusion B S hS).obj (D₁.stage I) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeLeftRingHom : A₁ ⧸ I.val →+* (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val)))))
     (by apply ObjectProperty.hom_ext; rfl)
 
@@ -542,9 +544,9 @@ include hA₀ hφ₁ hφ₂ in
 /-- The two morphisms `Spec (A₁/I ⊗_{A₀} A₂/J) ⟶ S`, through the stage `Spec (A₂/J)` and through
 the stage `Spec (A₁/I)`, agree. -/
 theorem completedTensorStage_overS_right :
-    Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight :
         A₂ ⧸ J.val →ₐ[A₀] (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val)).toRingHom) ≫ D₂.overS J =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         A₁ ⧸ I.val →+* (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val))) ≫ D₁.overS I := by
   obtain ⟨K, h₁, h₂⟩ := exists_isWeakIdealOfDefinition_le_comap_of_isOpen hA₀ φ₁.continuous
     φ₂.continuous I.property.1 J.property.1
@@ -554,7 +556,7 @@ theorem completedTensorStage_overS_right :
 /-- The projection of `Spec (A₁/I ⊗_{A₀} A₂/J)` to the stage `Spec (A₂/J)`. -/
 def completedTensorStageSnd :
     completedTensorStage A₀ D₁ D₂ I J ⟶ (BigAffineFppf.inclusion B S hS).obj (D₂.stage J) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight :
       A₂ ⧸ J.val →ₐ[A₀] (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val)).toRingHom)))
     (ObjectProperty.hom_ext _ (completedTensorStage_overS_right A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J))
@@ -578,29 +580,29 @@ theorem isPullback_completedTensorStage
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   refine IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS) ?_
   change IsPullback
-    (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
       A₁ ⧸ I.val →+* (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val))))
-    (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight :
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight :
       A₂ ⧸ J.val →ₐ[A₀] (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val)).toRingHom))
-    (Spec.map (CommRingCat.ofHom (Ideal.quotientMap I.val φ₁.toRingHom h₁)))
-    (Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ₂.toRingHom h₂)))
-  have hsq := isPullback_SpecMap_of_isPushout _ _ _ _
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap I.val φ₁.toRingHom h₁)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ₂.toRingHom h₂)))
+  have hsq := AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _
     (CommRingCat.isPushout_tensorProduct A₀ (A₁ ⧸ I.val) (A₂ ⧸ J.val))
-  have e₁ : Spec.map (CommRingCat.ofHom (algebraMap A₀ (A₁ ⧸ I.val))) =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap I.val φ₁.toRingHom h₁)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  have e₁ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ (A₁ ⧸ I.val))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap I.val φ₁.toRingHom h₁)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     exact RingHom.ext fun c ↦ by simp [hφ₁, Ideal.Quotient.mk_algebraMap]
-  have e₂ : Spec.map (CommRingCat.ofHom (algebraMap A₀ (A₂ ⧸ J.val))) =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ₂.toRingHom h₂)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  have e₂ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A₀ (A₂ ⧸ J.val))) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap J.val φ₂.toRingHom h₂)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     exact RingHom.ext fun c ↦ by simp [hφ₂, Ideal.Quotient.mk_algebraMap]
   rw [e₁, e₂] at hsq
-  have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))) :=
-    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val))) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   exact isPullback_of_comp_mono _ hsq
 
 omit [IsTopologicalRing A₁] [IsLinearTopology A₁ A₁] [IsTopologicalRing A₂]
@@ -609,32 +611,32 @@ omit [IsTopologicalRing A₁] [IsLinearTopology A₁ A₁] [IsTopologicalRing A�
 `Spec (A₁/I ⊗_{A₀} A₂/J)`. -/
 theorem isPullback_completedTensorStage_formalSpectrum :
     IsPullback
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (completedTensorStageFst A₀ D₁ D₂ I J))
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         (completedTensorStageSnd A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J))
       (formalSpectrumInclusion D₁ (OrderDual.toDual I) ≫ formalSpectrumMap hA₀ φ₁)
       (formalSpectrumInclusion D₂ (OrderDual.toDual J) ≫ formalSpectrumMap hA₀ φ₂) := by
   obtain ⟨K, h₁, h₂⟩ := exists_isWeakIdealOfDefinition_le_comap_of_isOpen hA₀ φ₁.continuous
     φ₂.continuous I.property.1 J.property.1
   have : PreservesLimitsOfShape WalkingCospan
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
     inferInstanceAs (PreservesLimitsOfShape WalkingCospan
       (uliftYoneda.{u + 1} ⋙ presheafToSheaf (BigFppfOver.topology B S hS) (Type (u + 1))))
   have hmono : Mono (formalSpectrumInclusion D₀ (OrderDual.toDual K)) := by
     have : Nonempty (WeakIdeals A₀) := ⟨OrderDual.toDual ⟨_, hA₀.1.choose_spec⟩⟩
     have : IsDirectedOrder (WeakIdeals A₀) := isDirectedOrder_weakIdeals A₀
-    apply Sheaf.mono_colimit_ι_of_mono_transition
+    apply CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition
     intro J L g
-    apply Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
+    apply CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying
       (BigFppfOver.topology B S hS) (BigFppfOver.toScheme B S hS)
-    change Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
-    have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g)))) :=
-      IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective (leOfHom g))
+    change Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
+    have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g)))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective (leOfHom g))
     infer_instance
   have h := isPullback_comp_mono
     ((isPullback_completedTensorStage A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J K h₁ h₂).map
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
     (formalSpectrumInclusion D₀ (OrderDual.toDual K))
     hmono
   rwa [← formalSpectrumMap_spec hA₀ φ₁ K I h₁, ← formalSpectrumMap_spec hA₀ φ₂ K J h₂] at h
@@ -722,20 +724,20 @@ theorem completedTensorStageQuotientMap_mk
 omit [TopologicalSpace A₀] [IsTopologicalRing A₀] [IsLinearTopology A₀ A₀] in
 /-- `Spec (A₁/I ⊗_{A₀} A₂/J) ⟶ Spec (T/L)` lies over `S`. -/
 theorem completedTensorStageToQuotient_overS :
-    Spec.map (CommRingCat.ofHom (completedTensorStageQuotientMap A₀ hA₁ hA₂ I J)) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (completedTensorStageQuotientMap A₀ hA₁ hA₂ I J)) ≫
         (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂).overS
           (completedTensorStageIdeal A₀ hA₁ hA₂ I J) =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         A₁ ⧸ I.val →+* (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val))) ≫ D₁.overS I := by
   let L := completedTensorStageIdeal A₀ hA₁ hA₂ I J
   let I' := completedTensorLeftIdeal A₀ hA₁ L
   let M : { I : Ideal A₁ // TopologicalRing.IsWeakIdealOfDefinition I } :=
     ⟨I.val ⊓ I'.val,
         TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right I.property I'.property.1⟩
-  change _ ≫ Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (completedTensorLeft A₀ A₁ A₂)
+  change _ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap L.val (completedTensorLeft A₀ A₁ A₂)
       (completedTensorLeftIdeal_le A₀ hA₁ L))) ≫ D₁.overS I' = _
   rw [← D₁.compatible M I inf_le_left, ← D₁.compatible M I' inf_le_right]
-  simp only [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  simp only [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 3
   refine Ideal.Quotient.ringHom_ext (RingHom.ext fun a ↦ ?_)
   change completedTensorStageQuotientMap A₀ hA₁ hA₂ I J
@@ -749,7 +751,7 @@ def completedTensorStageToQuotient :
     completedTensorStage A₀ D₁ D₂ I J ⟶ (BigAffineFppf.inclusion B S hS).obj
       ((completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂).stage
         (completedTensorStageIdeal A₀ hA₁ hA₂ I J)) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (completedTensorStageQuotientMap A₀ hA₁ hA₂ I J))))
     (ObjectProperty.hom_ext _ (completedTensorStageToQuotient_overS A₀ hA₁ hA₂ D₁ D₂ I J))
 
@@ -792,11 +794,11 @@ theorem completedTensorStageTransition_overS
     {I I' : { I : Ideal A₁ // TopologicalRing.IsWeakIdealOfDefinition I }}
     {J J' : { J : Ideal A₂ // TopologicalRing.IsWeakIdealOfDefinition J }}
     (hI : I'.val ≤ I.val) (hJ : J'.val ≤ J.val) :
-    Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (Ideal.Quotient.factorₐ A₀ hI)
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (Ideal.Quotient.factorₐ A₀ hI)
         (Ideal.Quotient.factorₐ A₀ hJ)).toRingHom) ≫
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         A₁ ⧸ I'.val →+* (A₁ ⧸ I'.val) ⊗[A₀] (A₂ ⧸ J'.val))) ≫ D₁.overS I' =
-    Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
         A₁ ⧸ I.val →+* (A₁ ⧸ I.val) ⊗[A₀] (A₂ ⧸ J.val))) ≫ D₁.overS I := by
   rw [← D₁.compatible I' I hI, ← Category.assoc, ← Category.assoc,
     spec_map_comp_eq _ _ _ _ (tensorMap_comp_includeLeft A₀ hI hJ)]
@@ -807,7 +809,7 @@ def completedTensorStageTransition
     {J J' : { J : Ideal A₂ // TopologicalRing.IsWeakIdealOfDefinition J }}
     (hI : I'.val ≤ I.val) (hJ : J'.val ≤ J.val) :
     completedTensorStage A₀ D₁ D₂ I J ⟶ completedTensorStage A₀ D₁ D₂ I' J' :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.map (Ideal.Quotient.factorₐ A₀ hI)
       (Ideal.Quotient.factorₐ A₀ hJ)).toRingHom)))
     (ObjectProperty.hom_ext _ (completedTensorStageTransition_overS A₀ D₁ hI hJ))
@@ -965,11 +967,11 @@ omit [TopologicalSpace A₀] [IsTopologicalRing A₀] [IsLinearTopology A₀ A�
 theorem completedTensorQuotientToStage_overS
     (L : { L : Ideal (TopologicalRing.CompletedTensorProduct (R := A₀) (M := A₁) (N := A₂)) //
       TopologicalRing.IsWeakIdealOfDefinition L }) :
-    Spec.map (CommRingCat.ofHom (completedTensorQuotientRingHom A₀ hA₁ hA₂ L)) ≫
-        Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (completedTensorQuotientRingHom A₀ hA₁ hA₂ L)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) ≫
           D₁.overS (completedTensorLeftIdeal A₀ hA₁ L) =
       (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂).overS L := by
-  rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp,
     completedTensorQuotientRingHom_comp_includeLeft]
   rfl
 
@@ -982,7 +984,7 @@ def completedTensorQuotientToStage
         ((completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂).stage L) ⟶
       completedTensorStage A₀ D₁ D₂ (completedTensorLeftIdeal A₀ hA₁ L)
         (completedTensorRightIdeal A₀ hA₂ L) :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (completedTensorQuotientRingHom A₀ hA₁ hA₂ L))))
     (ObjectProperty.hom_ext _ (completedTensorQuotientToStage_overS A₀ hA₁ hA₂ D₁ D₂ L))
 
@@ -997,8 +999,8 @@ theorem completedTensorQuotientToStage_fst
       (BigAffineFppf.inclusion B S hS).map ((completedTensorLeftHom A₀ hA₁ hA₂ D₁ D₂).stageMap
         (completedTensorLeftIdeal A₀ hA₁ L) L (completedTensorLeftIdeal_le A₀ hA₁ L)) := by
   refine comp_eq_of_toScheme_map ?_
-  change Spec.map _ ≫ Spec.map _ = Spec.map _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, completedTensorQuotientRingHom_comp_includeLeft]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, completedTensorQuotientRingHom_comp_includeLeft]
   rfl
 
 /-- The map `Spec (T/L) ⟶ Spec (A₁/I ⊗_{A₀} A₂/J)` followed by the projection to `Spec (A₂/J)` is
@@ -1012,8 +1014,8 @@ theorem completedTensorQuotientToStage_snd
         ((completedTensorRightHom A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂).stageMap
           (completedTensorRightIdeal A₀ hA₂ L) L (completedTensorRightIdeal_le A₀ hA₂ L)) := by
   refine comp_eq_of_toScheme_map ?_
-  change Spec.map _ ≫ Spec.map _ = Spec.map _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, completedTensorQuotientRingHom_comp_includeRight]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, completedTensorQuotientRingHom_comp_includeRight]
   rfl
 
 omit [TopologicalSpace A₀] [IsTopologicalRing A₀] [IsLinearTopology A₀ A₀] in
@@ -1029,8 +1031,8 @@ theorem completedTensorQuotientToStage_toQuotient
       (BigAffineFppf.inclusion B S hS).map
         ((completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂).transition h) := by
   refine comp_eq_of_toScheme_map ?_
-  change Spec.map _ ≫ Spec.map _ = Spec.map _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   refine Ideal.Quotient.ringHom_ext (RingHom.ext fun x ↦ ?_)
   simp only [RingHom.coe_comp, Function.comp_apply, completedTensorStageQuotientMap_mk,
@@ -1057,7 +1059,7 @@ def completedTensorLeg
         (formalSpectrumInclusion D₂ (OrderDual.toDual J) ≫ formalSpectrumMap hA₀ φ₂) ⟶
       formalSpectrum (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂) :=
   (isPullback_completedTensorStage_formalSpectrum A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J).isoPullback.inv ≫
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
       (completedTensorStageToQuotient A₀ hA₁ hA₂ D₁ D₂ I J) ≫
     formalSpectrumInclusion _ (OrderDual.toDual (completedTensorStageIdeal A₀ hA₁ hA₂ I J))
 
@@ -1072,14 +1074,14 @@ theorem completedTensorLeg_comp
       pullback (formalSpectrumInclusion D₁ (OrderDual.toDual I') ≫ formalSpectrumMap hA₀ φ₁)
         (formalSpectrumInclusion D₂ (OrderDual.toDual J') ≫ formalSpectrumMap hA₀ φ₂))
     (h₁ : d ≫ pullback.fst _ _ = pullback.fst _ _ ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D₁.transition hI)))
     (h₂ : d ≫ pullback.snd _ _ = pullback.snd _ _ ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D₂.transition hJ))) :
     d ≫ completedTensorLeg A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I' J' =
       completedTensorLeg A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J := by
-  let Yo := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   have sq := isPullback_completedTensorStage_formalSpectrum A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J
   have sq' := isPullback_completedTensorStage_formalSpectrum A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I' J'
   let m := completedTensorStageToQuotient A₀ hA₁ hA₂ D₁ D₂ I J
@@ -1108,7 +1110,7 @@ theorem completedTensorLeg_comp
 /-- The cocone with vertex `Spf (A₁ ⊗̂_{A₀} A₂)` on the diagram of fibre products over `Spf A₀`
 of the stages of `Spf A₁` and `Spf A₂`. -/
 def completedTensorCocone :
-    Cocone (Functor.uncurry.obj (relativeProductDiagram
+    Cocone (Functor.uncurry.obj (CategoryTheory.Limits.relativeProductDiagram
       (colimit.cocone (formalSpectrumDiagram D₁)) (colimit.cocone (formalSpectrumDiagram D₂))
       (formalSpectrumMap hA₀ φ₁) (formalSpectrumMap hA₀ φ₂))) where
   pt := formalSpectrum (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂)
@@ -1118,15 +1120,15 @@ def completedTensorCocone :
       naturality := fun _ _ f ↦
         (completedTensorLeg_comp A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂
           (leOfHom f.1) (leOfHom f.2) _
-          (uncurry_relativeProductDiagram_map_fst _ _ _ _ f)
-          (uncurry_relativeProductDiagram_map_snd _ _ _ _ f)).trans (Category.comp_id _).symm }
+          (CategoryTheory.Limits.uncurry_relativeProductDiagram_map_fst _ _ _ _ f)
+          (CategoryTheory.Limits.uncurry_relativeProductDiagram_map_snd _ _ _ _ f)).trans (Category.comp_id _).symm }
 
 /-- The map `Spf A₁ ×_{Spf A₀} Spf A₂ ⟶ Spf (A₁ ⊗̂_{A₀} A₂)` out of the colimit of the fibre
 products of the stages. -/
 def completedTensorPullbackInv :
     pullback (formalSpectrumMap hA₀ φ₁) (formalSpectrumMap hA₀ φ₂) ⟶
       formalSpectrum (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂) :=
-  (isColimit_relativeProductCocone _ _ _ _ (isUniversalColimit_formalSpectrumDiagram hA₁.1 D₁)
+  (CategoryTheory.Limits.isColimit_relativeProductCocone _ _ _ _ (isUniversalColimit_formalSpectrumDiagram hA₁.1 D₁)
     (isUniversalColimit_formalSpectrumDiagram hA₂.1 D₂)).desc
       (completedTensorCocone A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂)
 
@@ -1135,12 +1137,12 @@ def completedTensorPullbackInv :
 theorem relativeProductLeg_completedTensorPullbackInv
     (I : { I : Ideal A₁ // TopologicalRing.IsWeakIdealOfDefinition I })
     (J : { J : Ideal A₂ // TopologicalRing.IsWeakIdealOfDefinition J }) :
-    relativeProductLeg (colimit.cocone (formalSpectrumDiagram D₁))
+    CategoryTheory.Limits.relativeProductLeg (colimit.cocone (formalSpectrumDiagram D₁))
         (colimit.cocone (formalSpectrumDiagram D₂)) (formalSpectrumMap hA₀ φ₁)
         (formalSpectrumMap hA₀ φ₂) (OrderDual.toDual I) (OrderDual.toDual J) ≫
       completedTensorPullbackInv A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ =
     completedTensorLeg A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J :=
-  (isColimit_relativeProductCocone _ _ _ _ (isUniversalColimit_formalSpectrumDiagram hA₁.1 D₁)
+  (CategoryTheory.Limits.isColimit_relativeProductCocone _ _ _ _ (isUniversalColimit_formalSpectrumDiagram hA₁.1 D₁)
     (isUniversalColimit_formalSpectrumDiagram hA₂.1 D₂)).fac _
       (OrderDual.toDual I, OrderDual.toDual J)
 
@@ -1152,7 +1154,7 @@ theorem completedTensorLeg_fst
     completedTensorLeg A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J ≫
         formalSpectrumMap hA₁ (completedTensorLeftHom A₀ hA₁ hA₂ D₁ D₂) =
       pullback.fst _ _ ≫ formalSpectrumInclusion D₁ (OrderDual.toDual I) := by
-  let Yo := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let L := completedTensorStageIdeal A₀ hA₁ hA₂ I J
   let M : { I : Ideal A₁ // TopologicalRing.IsWeakIdealOfDefinition I } :=
     ⟨I.val ⊓ L.val.comap (completedTensorLeft A₀ A₁ A₂),
@@ -1185,7 +1187,7 @@ theorem completedTensorLeg_snd
     completedTensorLeg A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J ≫
         formalSpectrumMap hA₂ (completedTensorRightHom A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) =
       pullback.snd _ _ ≫ formalSpectrumInclusion D₂ (OrderDual.toDual J) := by
-  let Yo := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let L := completedTensorStageIdeal A₀ hA₁ hA₂ I J
   let M : { J : Ideal A₂ // TopologicalRing.IsWeakIdealOfDefinition J } :=
     ⟨J.val ⊓ L.val.comap (completedTensorRight A₀ A₁ A₂),
@@ -1220,7 +1222,7 @@ theorem formalSpectrumInclusion_completedTensorLeft
       TopologicalRing.IsWeakIdealOfDefinition L }) :
     formalSpectrumInclusion (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂) (OrderDual.toDual L) ≫
         formalSpectrumMap hA₁ (completedTensorLeftHom A₀ hA₁ hA₂ D₁ D₂) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (completedTensorQuotientToStage A₀ hA₁ hA₂ D₁ D₂ L ≫
             completedTensorStageFst A₀ D₁ D₂ _ _) ≫
         formalSpectrumInclusion D₁ (OrderDual.toDual (completedTensorLeftIdeal A₀ hA₁ L)) := by
@@ -1235,7 +1237,7 @@ theorem formalSpectrumInclusion_completedTensorRight
       TopologicalRing.IsWeakIdealOfDefinition L }) :
     formalSpectrumInclusion (completedTensorQuotientSystem A₀ hA₁ hA₂ D₁ D₂) (OrderDual.toDual L) ≫
         formalSpectrumMap hA₂ (completedTensorRightHom A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           (completedTensorQuotientToStage A₀ hA₁ hA₂ D₁ D₂ L ≫
             completedTensorStageSnd A₀ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ _ _) ≫
         formalSpectrumInclusion D₂ (OrderDual.toDual (completedTensorRightIdeal A₀ hA₂ L)) := by
@@ -1250,7 +1252,7 @@ theorem formalSpectrumMap_completedTensor_comm :
       formalSpectrumMap hA₂ (completedTensorRightHom A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) ≫
         formalSpectrumMap hA₀ φ₂ := by
   refine colimit.hom_ext fun l ↦ ?_
-  let Yo := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let L := OrderDual.ofDual l
   have h₁ := formalSpectrumInclusion_completedTensorLeft A₀ hA₁ hA₂ D₁ D₂ L
   have h₂ := formalSpectrumInclusion_completedTensorRight A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ L
@@ -1274,7 +1276,7 @@ theorem completedTensorPullbackInv_lift :
         pullback.lift _ _
           (formalSpectrumMap_completedTensor_comm A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) =
       𝟙 _ := by
-  refine (isColimit_relativeProductCocone _ _ _ _
+  refine (CategoryTheory.Limits.isColimit_relativeProductCocone _ _ _ _
     (isUniversalColimit_formalSpectrumDiagram hA₁.1 D₁)
     (isUniversalColimit_formalSpectrumDiagram hA₂.1 D₂)).hom_ext fun ij ↦ ?_
   let I := OrderDual.ofDual ij.1
@@ -1287,10 +1289,10 @@ theorem completedTensorPullbackInv_lift :
   refine pullback.hom_ext ?_ ?_
   · exact (Category.assoc _ _ _).trans ((congrArg (leg ≫ ·) (pullback.lift_fst _ _ _)).trans
       ((completedTensorLeg_fst A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J).trans
-        (relativeProductLeg_fst _ _ _ _ _ _).symm))
+        (CategoryTheory.Limits.relativeProductLeg_fst _ _ _ _ _ _).symm))
   · exact (Category.assoc _ _ _).trans ((congrArg (leg ≫ ·) (pullback.lift_snd _ _ _)).trans
       ((completedTensorLeg_snd A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ I J).trans
-        (relativeProductLeg_snd _ _ _ _ _ _).symm))
+        (CategoryTheory.Limits.relativeProductLeg_snd _ _ _ _ _ _).symm))
 
 /-- The map `Spf (A₁ ⊗̂_{A₀} A₂) ⟶ Spf A₁ ×_{Spf A₀} Spf A₂` followed by
 `completedTensorPullbackInv` is the identity. -/
@@ -1298,7 +1300,7 @@ theorem lift_completedTensorPullbackInv :
     pullback.lift _ _ (formalSpectrumMap_completedTensor_comm A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) ≫
         completedTensorPullbackInv A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ = 𝟙 _ := by
   refine colimit.hom_ext fun l ↦ ?_
-  let Yo := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let L := OrderDual.ofDual l
   let I := completedTensorLeftIdeal A₀ hA₁ L
   let J := completedTensorRightIdeal A₀ hA₂ L
@@ -1322,16 +1324,16 @@ theorem lift_completedTensorPullbackInv :
   have e1 : colimit.ι _ l ≫ pullback.lift _ _
       (formalSpectrumMap_completedTensor_comm A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) =
       (Yo.map (completedTensorQuotientToStage A₀ hA₁ hA₂ D₁ D₂ L) ≫ sq.isoPullback.hom) ≫
-        relativeProductLeg (colimit.cocone (formalSpectrumDiagram D₁))
+        CategoryTheory.Limits.relativeProductLeg (colimit.cocone (formalSpectrumDiagram D₁))
           (colimit.cocone (formalSpectrumDiagram D₂)) (formalSpectrumMap hA₀ φ₁)
           (formalSpectrumMap hA₀ φ₂) (OrderDual.toDual I) (OrderDual.toDual J) := by
     refine pullback.hom_ext ?_ ?_
     · exact comp_lift_comp_eq_of_factor (pullback.lift_fst _ _ _)
         (formalSpectrumInclusion_completedTensorLeft A₀ hA₁ hA₂ D₁ D₂ L) (Yo.map_comp _ _)
-        (relativeProductLeg_fst _ _ _ _ _ _) kf
+        (CategoryTheory.Limits.relativeProductLeg_fst _ _ _ _ _ _) kf
     · exact comp_lift_comp_eq_of_factor (pullback.lift_snd _ _ _)
         (formalSpectrumInclusion_completedTensorRight A₀ hA₁ hA₂ D₁ D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂ L)
-        (Yo.map_comp _ _) (relativeProductLeg_snd _ _ _ _ _ _) ks
+        (Yo.map_comp _ _) (CategoryTheory.Limits.relativeProductLeg_snd _ _ _ _ _ _) ks
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ completedTensorPullbackInv A₀ hA₁ hA₂ D₁
     D₂ hA₀ φ₁ φ₂ hφ₁ hφ₂) e1).trans ((Category.assoc _ _ _).trans
       ((congrArg ((Yo.map (completedTensorQuotientToStage A₀ hA₁ hA₂ D₁ D₂ L) ≫
@@ -1373,3 +1375,4 @@ end Main
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

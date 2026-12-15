@@ -57,17 +57,19 @@ scheme-theoretic support of a module of finite type descends likewise.
 * [Stacks Project, Tag 08K2](https://stacks.math.columbia.edu/tag/08K2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Limit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -86,9 +88,9 @@ theorem isAlgebraicSpace_limit_of_siteContainsBaseChangeLimits_of_isQuasiCompact
       hQc
   obtain ⟨U, p, q, hp⟩ :=
     isAffineHom_limitπ_of_siteContainsBaseChangeLimits B S hS D hconv hAffine i ⟨U₀, hU₀⟩ p₀
-  let P := MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  let E := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let E := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   let : P.presheaf.IsStableUnderBaseChange := P.relative_isStableUnderBaseChange (F := yoneda)
   let : E.presheaf.IsStableUnderBaseChange := E.relative_isStableUnderBaseChange (F := yoneda)
@@ -104,8 +106,8 @@ end Limit
 `f₀ : X₀ ⟶ Y₀` of algebraic spaces over `B₀`, with `B₀`, `X₀` and `Y₀` quasi-compact and
 quasi-separated. Unlike `AlgebraicGeometry.Space.MorphismDescentSituation` it does not ask the
 limit to be an algebraic space. -/
-structure MorphismDescentData (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)] where
+structure MorphismDescentData (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u) [Preorder I] [IsDirected I (· ≤ ·)] where
   /-- The inverse system `(B_i)` of presheaves on the big fppf site over `S`. -/
   base : Iᵒᵖ ⥤ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   /-- Every member of the system is an algebraic space over `S`. -/
@@ -145,8 +147,8 @@ structure MorphismDescentData (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Con
 
 namespace MorphismDescentData
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
   (D : MorphismDescentData B S hS hZ I)
 
 /-- **Stacks 07SF for Situation 084W.** Under the chapter's convention the limit `B = lim B_i`
@@ -252,7 +254,7 @@ theorem exists_isProper_schemeTheoreticSupport_moduleAt
     (hconv : SiteContainsBaseChangeLimits B S hS D.base)
     (F₀ : Modules.{u, u} B S hS (D.toMorphismDescentSituation hconv).source₀Space.obj
       (D.toMorphismDescentSituation hconv).source₀Space.property)
-    (hqc : F₀.IsQuasicoherentOnSite)
+    (hqc : (SheafOfModules.IsQuasicoherentOnSite F₀))
     (hf₀ : IsLocallyOfFiniteType B S hS D.map₀)
     (hft : SheafOfModules.IsFiniteTypeOnSite F₀)
     (hproper : IsProper B S hS
@@ -272,3 +274,4 @@ end MorphismDescentData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

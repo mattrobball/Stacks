@@ -42,21 +42,23 @@ back by `AlgebraicGeometry.mem_fiberSupport_iff_of_sourceIso` and its companions
 * [Stacks Project, Tag 05HK](https://stacks.math.columbia.edu/tag/05HK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Stage
 
-variable {X S X' S' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {F : X.Modules} {F' : X'.Modules}
+variable {X S X' S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {F : X.Modules} {F' : X'.Modules}
   {s : S} {s' : S'} {h : S' ⟶ S}
-  [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
-  [LocallyOfFiniteType f'] [F'.IsQuasicoherent] [F'.IsFiniteType]
+  [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+  [AlgebraicGeometry.LocallyOfFiniteType f'] [F'.IsQuasicoherent] [F'.IsFiniteType]
 
 /-- The distinguished points of a stage and of a stage it is a base change of project to one
 another. -/
@@ -109,12 +111,12 @@ private lemma pointedStage_g_y {x : X} {D : DevissageStage f F s}
 /-- A stage which is a base change of a pointed stage is pointed, at the unique point above
 the distinguished point, as soon as the base change is along a cartesian square with affine
 new base inducing an isomorphism of residue fields. -/
-private def pointedStageIsBaseChange (hs : h s' = s) [IsAffine S']
+private def pointedStageIsBaseChange (hs : h s' = s) [AlgebraicGeometry.IsAffine S']
     (hres : IsIso (h.residueFieldMap s')) {x : X} {x' : X'}
     {D : DevissageStage f F s} {D' : DevissageStage f' F' s'} (pX : X' ⟶ X)
     (hX : IsPullback pX f' f h) (P : PointedDevissageStage f F s x D)
     (hstage : StageIsBaseChange h pX D D') (hx : pX x' = x) (hxbase : f x = s)
-    (hxbase' : f' x' = s') (eF : (Scheme.Modules.pullback pX).obj F ≅ F') :
+    (hxbase' : f' x' = s') (eF : (AlgebraicGeometry.Scheme.Modules.pullback pX).obj F ≅ F') :
     Σ P' : PointedDevissageStage f' F' s' x' D',
       PointedStageIsBaseChange h pX P P' hstage := by
   subst hxbase hxbase'
@@ -125,7 +127,7 @@ private def pointedStageIsBaseChange (hs : h s' = s) [IsAffine S']
       cases sameOneStep
       cases sameY
       let j : X' ≅ Limits.pullback f h := hX.isoPullback
-      let xc : (Limits.pullback f h : Scheme.{u}) := j.hom x'
+      let xc : (Limits.pullback f h : AlgebraicGeometry.Scheme.{u}) := j.hom x'
       have hjf : j.hom ≫ Limits.pullback.fst f h = pX := hX.isoPullback_hom_fst
       have hjg : j.hom ≫ Limits.pullback.snd f h = f' := hX.isoPullback_hom_snd
       have hji : j.inv ≫ f' = Limits.pullback.snd f h := hX.isoPullback_inv_snd
@@ -139,15 +141,15 @@ private def pointedStageIsBaseChange (hs : h s' = s) [IsAffine S']
       have := B₀.locallyOfFiniteType
       have := B₀.quasicoherent
       have := B₀.finiteType
-      let eFbc : (Scheme.Modules.pullback j.inv).obj F' ≅
-          (Scheme.Modules.pullback (Limits.pullback.fst f h)).obj F :=
-        (Scheme.Modules.pullback j.inv).mapIso eF.symm ≪≫
-          (Scheme.Modules.pullbackComp j.inv pX).app F ≪≫
-          (Scheme.Modules.pullbackCongr hX.isoPullback_inv_fst).app F
-      let eFl : (Scheme.Modules.pullback j.hom).obj
-          ((Scheme.Modules.pullback (Limits.pullback.fst f h)).obj F) ≅ F' :=
-        (Scheme.Modules.pullbackComp j.hom (Limits.pullback.fst f h)).app F ≪≫
-          (Scheme.Modules.pullbackCongr hjf).app F ≪≫ eF
+      let eFbc : (AlgebraicGeometry.Scheme.Modules.pullback j.inv).obj F' ≅
+          (AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f h)).obj F :=
+        (AlgebraicGeometry.Scheme.Modules.pullback j.inv).mapIso eF.symm ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp j.inv pX).app F ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr hX.isoPullback_inv_fst).app F
+      let eFl : (AlgebraicGeometry.Scheme.Modules.pullback j.hom).obj
+          ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.fst f h)).obj F) ≅ F' :=
+        (AlgebraicGeometry.Scheme.Modules.pullbackComp j.hom (Limits.pullback.fst f h)).app F ≪≫
+          (AlgebraicGeometry.Scheme.Modules.pullbackCongr hjf).app F ≪≫ eF
       let C := OneStepDevissage.ofSourceIso j.symm hji eFbc D'.oneStep
       have hsq : IsPullback hstage.pZ C.i atPoint.toOneStepDevissage.i
           (Limits.pullback.fst f h) := by
@@ -166,12 +168,12 @@ private def pointedStageIsBaseChange (hs : h s' = s) [IsAffine S']
           x_square := hsq
           z_square := hstage.z_square
           module_eq := hstage.G_eq }
-      choose z' hz hiz using Scheme.exists_preimage_of_isPullback hstage.x_square
+      choose z' hz hiz using AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hstage.x_square
         atPoint.z x' (by rw [atPoint.i_z, hx])
-      choose y' hy hgy using Scheme.exists_preimage_of_isPullback hstage.y_square
+      choose y' hy hgy using AlgebraicGeometry.Scheme.exists_preimage_of_isPullback hstage.y_square
         atPoint.y (f' x') (by rw [atPoint.g_y, hs])
       have hzs : (D'.oneStep.π ≫ D'.oneStep.g) z' = f' x' := by
-        rw [← D'.oneStep.over_base, Scheme.Hom.comp_apply, hiz]
+        rw [← D'.oneStep.over_base, AlgebraicGeometry.Scheme.Hom.comp_apply, hiz]
       choose E hEC hEz hEy using OneStepDevissageAt.exists_baseChange f F x atPoint
         (f' x') h hs B xc hxc hxcb z' hz hzs y' hy hgy
       have hgeo := oneStepDevissageAt_geometry E hxcb C hEC z' hEz y' hEy
@@ -194,20 +196,20 @@ end Stage
 
 /-- The distinguished points in every stage of two corresponding pointed dévissage chains
 project to one another. -/
-inductive PointedChainIsBaseChange {S S' : Scheme.{u}} {s : S} {s' : S'} (h : S' ⟶ S) :
-    {X : Scheme.{u}} → {f : X ⟶ S} → {F : X.Modules} → {hl : LocallyOfFiniteType f} →
+inductive PointedChainIsBaseChange {S S' : AlgebraicGeometry.Scheme.{u}} {s : S} {s' : S'} (h : S' ⟶ S) :
+    {X : AlgebraicGeometry.Scheme.{u}} → {f : X ⟶ S} → {F : X.Modules} → {hl : AlgebraicGeometry.LocallyOfFiniteType f} →
       {hq : F.IsQuasicoherent} → {ht : F.IsFiniteType} →
-      {X' : Scheme.{u}} → {f' : X' ⟶ S'} → {F' : X'.Modules} →
-      {hl' : LocallyOfFiniteType f'} → {hq' : F'.IsQuasicoherent} →
+      {X' : AlgebraicGeometry.Scheme.{u}} → {f' : X' ⟶ S'} → {F' : X'.Modules} →
+      {hl' : AlgebraicGeometry.LocallyOfFiniteType f'} → {hq' : F'.IsQuasicoherent} →
       {ht' : F'.IsFiniteType} → (pX : X' ⟶ X) → {x : X} → {x' : X'} →
       {chain : DevissageChain s X f F hl hq ht} →
       {chain' : DevissageChain s' X' f' F' hl' hq' ht'} →
       PointedDevissageChain s X f F hl hq ht x chain →
       PointedDevissageChain s' X' f' F' hl' hq' ht' x' chain' → Prop where
   /-- The final stages correspond. -/
-  | last {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : Scheme.{u}} {f' : X' ⟶ S'}
-      {F' : X'.Modules} [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
-      [ht : F.IsFiniteType] [hl' : LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
+  | last {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'}
+      {F' : X'.Modules} [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
+      [ht : F.IsFiniteType] [hl' : AlgebraicGeometry.LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
       [ht' : F'.IsFiniteType] {pX : X' ⟶ X} {x : X} {x' : X'}
       {D : @DevissageStage X S f F s hl hq ht}
       {D' : @DevissageStage X' S' f' F' s' hl' hq' ht'}
@@ -218,15 +220,15 @@ inductive PointedChainIsBaseChange {S S' : Scheme.{u}} {s : S} {s' : S'} (h : S'
       (hpoint : PointedStageIsBaseChange h pX P P' hstage) :
       PointedChainIsBaseChange h pX (.last x D hz P) (.last x' D' hz' P')
   /-- A nonfinal stage corresponds, and so does the dévissage of its cokernel. -/
-  | more {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : Scheme.{u}} {f' : X' ⟶ S'}
-      {F' : X'.Modules} [hl : LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
-      [ht : F.IsFiniteType] [hl' : LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
+  | more {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'}
+      {F' : X'.Modules} [hl : AlgebraicGeometry.LocallyOfFiniteType f] [hq : F.IsQuasicoherent]
+      [ht : F.IsFiniteType] [hl' : AlgebraicGeometry.LocallyOfFiniteType f'] [hq' : F'.IsQuasicoherent]
       [ht' : F'.IsFiniteType] {pX : X' ⟶ X} {x : X} {x' : X'}
       {D : @DevissageStage X S f F s hl hq ht}
       {D' : @DevissageStage X' S' f' F' s' hl' hq' ht'}
       {hqC : D.coker.IsQuasicoherent} {htC : D.coker.IsFiniteType}
-      {hlY : LocallyOfFiniteType D.oneStep.g} {hqC' : D'.coker.IsQuasicoherent}
-      {htC' : D'.coker.IsFiniteType} {hlY' : LocallyOfFiniteType D'.oneStep.g}
+      {hlY : AlgebraicGeometry.LocallyOfFiniteType D.oneStep.g} {hqC' : D'.coker.IsQuasicoherent}
+      {htC' : D'.coker.IsFiniteType} {hlY' : AlgebraicGeometry.LocallyOfFiniteType D'.oneStep.g}
       {tail : DevissageChain s D.oneStep.Y D.oneStep.g D.coker hlY hqC htC}
       {tail' : DevissageChain s' D'.oneStep.Y D'.oneStep.g D'.coker hlY' hqC' htC'}
       {P : @PointedDevissageStage X S f F s x hl hq ht D}
@@ -242,19 +244,19 @@ inductive PointedChainIsBaseChange {S S' : Scheme.{u}} {s : S} {s' : S'} (h : S'
 
 section Chain
 
-variable {S S' : Scheme.{u}} {s : S} {s' : S'} {h : S' ⟶ S}
+variable {S S' : AlgebraicGeometry.Scheme.{u}} {s : S} {s' : S'} {h : S' ⟶ S}
 
 /-- Compatible distinguished points can be chosen in a stagewise base change of a pointed
 dévissage chain. -/
-private theorem exists_pointedChainIsBaseChange (hs : h s' = s) [IsAffine S']
-    (hres : IsIso (h.residueFieldMap s')) {X : Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
-    {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
+private theorem exists_pointedChainIsBaseChange (hs : h s' = s) [AlgebraicGeometry.IsAffine S']
+    (hres : IsIso (h.residueFieldMap s')) {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {F : X.Modules}
+    {hl : AlgebraicGeometry.LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) :
-    ∀ {X' : Scheme.{u}} {f' : X' ⟶ S'} {F' : X'.Modules} {hl' : LocallyOfFiniteType f'}
+    ∀ {X' : AlgebraicGeometry.Scheme.{u}} {f' : X' ⟶ S'} {F' : X'.Modules} {hl' : AlgebraicGeometry.LocallyOfFiniteType f'}
       {hq' : F'.IsQuasicoherent} {ht' : F'.IsFiniteType}
       {chain' : DevissageChain s' X' f' F' hl' hq' ht'} (pX : X' ⟶ X) (x' : X'),
-      IsPullback pX f' f h → ((Scheme.Modules.pullback pX).obj F ≅ F') →
+      IsPullback pX f' f h → ((AlgebraicGeometry.Scheme.Modules.pullback pX).obj F ≅ F') →
       ChainIsBaseChange h pX chain chain' → pX x' = x → f x = s → f' x' = s' →
       ∃ P' : PointedDevissageChain s' X' f' F' hl' hq' ht' x' chain',
         PointedChainIsBaseChange h pX P P' := by
@@ -282,12 +284,12 @@ affine new base inducing an isomorphism of residue fields, is again a complete d
 point above it, with the distinguished points projecting to the original ones. Here the
 base-changed chain is given; `AlgebraicGeometry.CompleteDevissageAt.exists_isBaseChange`
 constructs it. -/
-theorem exists_completeDevissageAt_baseChange {X X' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
-    {F : X.Modules} {F' : X'.Modules} {x : X} {x' : X'} [IsAffine S']
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] [LocallyOfFiniteType f']
+theorem exists_completeDevissageAt_baseChange {X X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'}
+    {F : X.Modules} {F' : X'.Modules} {x : X} {x' : X'} [AlgebraicGeometry.IsAffine S']
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType] [AlgebraicGeometry.LocallyOfFiniteType f']
     [F'.IsQuasicoherent] [F'.IsFiniteType] (hs : h (f' x') = f x)
     (hres : IsIso (h.residueFieldMap (f' x'))) (D : NonemptyCompleteDevissageAt f F x) (pX : X' ⟶ X)
-    (hX : IsPullback pX f' f h) (eF : (Scheme.Modules.pullback pX).obj F ≅ F')
+    (hX : IsPullback pX f' f h) (eF : (AlgebraicGeometry.Scheme.Modules.pullback pX).obj F ≅ F')
     (hx : pX x' = x) (D' : NonemptyCompleteDevissage f' F' (f' x'))
     (hbc : ChainIsBaseChange h pX D.toNonemptyCompleteDevissage.chain D'.chain) :
     ∃ DAt' : NonemptyCompleteDevissageAt f' F' x',
@@ -301,25 +303,25 @@ end Chain
 
 section Full
 
-variable {S S' X X' : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {F : X.Modules} {F' : X'.Modules}
+variable {S S' X X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S'} {F : X.Modules} {F' : X'.Modules}
   {x : X} {x' : X'}
 
 /-- The base change of a locally finite type morphism along a cartesian square is locally of
 finite type. -/
 theorem CompleteDevissageAt.locallyOfFiniteType_of_isPullback {h : S' ⟶ S} {pX : X' ⟶ X}
-    [LocallyOfFiniteType f] (hX : IsPullback pX f' f h) : LocallyOfFiniteType f' :=
-  MorphismProperty.of_isPullback hX (P := @LocallyOfFiniteType) inferInstance
+    [AlgebraicGeometry.LocallyOfFiniteType f] (hX : IsPullback pX f' f h) : AlgebraicGeometry.LocallyOfFiniteType f' :=
+  MorphismProperty.of_isPullback hX (P := @AlgebraicGeometry.LocallyOfFiniteType) inferInstance
 
 /-- A module isomorphic to the pullback of a quasi-coherent module is quasi-coherent. -/
 theorem CompleteDevissageAt.isQuasicoherent_of_iso_pullback {pX : X' ⟶ X} [F.IsQuasicoherent]
-    (eF : (Scheme.Modules.pullback pX).obj F ≅ F') : F'.IsQuasicoherent :=
+    (eF : (AlgebraicGeometry.Scheme.Modules.pullback pX).obj F ≅ F') : F'.IsQuasicoherent :=
   SheafOfModules.isQuasicoherent_of_iso eF
     (Stacks.Modules.isQuasicoherent_pullback pX F inferInstance)
 
 /-- A module isomorphic to the pullback of a module of finite type is of finite type. -/
 theorem CompleteDevissageAt.isFiniteType_of_iso_pullback {pX : X' ⟶ X} [F.IsFiniteType]
-    (eF : (Scheme.Modules.pullback pX).obj F ≅ F') : F'.IsFiniteType :=
-  SheafOfModules.isFiniteType_of_iso eF
+    (eF : (AlgebraicGeometry.Scheme.Modules.pullback pX).obj F ≅ F') : F'.IsFiniteType :=
+  Root.SheafOfModules.isFiniteType_of_iso eF
     (SheafOfModules.pullback_isFiniteType pX.toLRSHom.toShHom F)
 
 /-- The relation between a complete dévissage of `F/X/S` at `x` and one of `F'/X'/S'` at `x'`
@@ -327,8 +329,8 @@ saying that the second is the stagewise base change of the first along `h`, with
 points projecting to the original ones: both are empty, or both are nonempty with chains
 related by `AlgebraicGeometry.ChainIsBaseChange` and distinguished points related by
 `AlgebraicGeometry.PointedChainIsBaseChange`. -/
-def CompleteDevissageAt.IsBaseChange [LocallyOfFiniteType f] [F.IsQuasicoherent]
-    [F.IsFiniteType] [LocallyOfFiniteType f'] [F'.IsQuasicoherent] [F'.IsFiniteType]
+def CompleteDevissageAt.IsBaseChange [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent]
+    [F.IsFiniteType] [AlgebraicGeometry.LocallyOfFiniteType f'] [F'.IsQuasicoherent] [F'.IsFiniteType]
     (h : S' ⟶ S) (pX : X' ⟶ X) :
     CompleteDevissageAt f F x → CompleteDevissageAt f' F' x' → Prop
   | .empty _, .empty _ => True
@@ -346,10 +348,10 @@ to a complete dévissage of `F'/X'/S'` at `x'` whose distinguished points lie ov
 ones. The finiteness properties of `f'` and `F'` are derived from the base change, not
 assumed. -/
 @[stacks 05HK]
-theorem CompleteDevissageAt.exists_isBaseChange {h : S' ⟶ S} [IsAffine S']
-    [LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
+theorem CompleteDevissageAt.exists_isBaseChange {h : S' ⟶ S} [AlgebraicGeometry.IsAffine S']
+    [AlgebraicGeometry.LocallyOfFiniteType f] [F.IsQuasicoherent] [F.IsFiniteType]
     (hres : IsIso (h.residueFieldMap (f' x'))) (pX : X' ⟶ X) (hX : IsPullback pX f' f h)
-    (eF : (Scheme.Modules.pullback pX).obj F ≅ F') (hx : pX x' = x)
+    (eF : (AlgebraicGeometry.Scheme.Modules.pullback pX).obj F ≅ F') (hx : pX x' = x)
     (D : CompleteDevissageAt f F x) :
     haveI := locallyOfFiniteType_of_isPullback hX
     haveI := isQuasicoherent_of_iso_pullback eF
@@ -359,10 +361,10 @@ theorem CompleteDevissageAt.exists_isBaseChange {h : S' ⟶ S} [IsAffine S']
   have := isQuasicoherent_of_iso_pullback eF
   have := isFiniteType_of_iso_pullback eF
   have hs : h (f' x') = f x := by
-    rw [← hx, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, hX.w]
+    rw [← hx, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hX.w]
   cases D with
   | empty hz =>
-    exact ⟨.empty (IsZero.of_iso ((Scheme.Modules.pullback pX).map_isZero hz) eF.symm),
+    exact ⟨.empty (IsZero.of_iso ((AlgebraicGeometry.Scheme.Modules.pullback pX).map_isZero hz) eF.symm),
       trivial⟩
   | nonempty D =>
     obtain ⟨D', hbc⟩ :=
@@ -376,3 +378,4 @@ end Full
 end AlgebraicGeometry
 
 end
+end Stacks

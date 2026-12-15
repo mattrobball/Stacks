@@ -61,9 +61,10 @@ transport to the identity on elements.
   modules themselves.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -175,3 +176,4 @@ instance degreeZeroComponentFunctor_commShift :
 end DifferentialGradedModule
 
 end
+end Stacks

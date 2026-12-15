@@ -38,7 +38,7 @@ localizations and locally constant rank function.
 
 namespace Stacks.LocallyFree.FiniteProjective
 
-open Module PrimeSpectrum
+open _root_.Module PrimeSpectrum
 
 
 
@@ -360,7 +360,7 @@ and its rank function `ρ_M = Module.rankAtStalk M` is locally constant on `Spec
   sga "6 I 1.3.1" "affine case; (i)⇔(iii)",
   sga "6 I 2.15.1" "affine case, (3)⇒(7)",
   sga "6 I 5.8.3" "commutative ring case", ega "III 7.9.1", sga "6 I 6.0" "special case"]
-public theorem Module.finite_projective_tfae (R : Type u) [CommRing R] (M : Type v)
+public theorem _root_.Stacks.Module.finite_projective_tfae (R : Type u) [CommRing R] (M : Type v)
     [AddCommGroup M] [Module R M] :
     List.TFAE
       [Module.FinitePresentation R M ∧ Module.Flat R M,

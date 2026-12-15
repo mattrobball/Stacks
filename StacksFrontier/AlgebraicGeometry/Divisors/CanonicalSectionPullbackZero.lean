@@ -36,7 +36,7 @@ open directly. -/
 theorem pullbackSectionHom_res (M : X.Modules) (U : X.Opens) {V V' : Y.Opens} (hV'V : V' ≤ V)
     (h : V ≤ f ⁻¹ᵁ U) (h' : V' ≤ f ⁻¹ᵁ U) (a : Γ(M, U)) :
     ((Scheme.Modules.pullback f).obj M).presheaf.map (homOfLE hV'V).op
-        (pullbackSectionHom f M U V h a) = pullbackSectionHom f M U V' h' a := by
+        (AlgebraicGeometry.pullbackSectionHom f M U V h a) = AlgebraicGeometry.pullbackSectionHom f M U V' h' a := by
   change ConcreteCategory.hom (((Scheme.Modules.pullback f).obj M).val.map (homOfLE hV'V).op)
       (ConcreteCategory.hom (((Scheme.Modules.pullback f).obj M).val.map (homOfLE h).op)
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app M).app U a)) =
@@ -65,7 +65,7 @@ theorem exists_affineOpen_canonicalSection_eq_smul (x : X) :
 /-- **The canonical section vanishes along a morphism into the divisor**: if `D ≤ ker f`, the
 pullback along `f` of the canonical section `1_D` is zero. -/
 theorem pullbackSectionHom_canonicalSection_eq_zero (hf : D ≤ f.ker) :
-    pullbackSectionHom f (invertibleSheaf' D) ⊤ ⊤ (by simp)
+    AlgebraicGeometry.pullbackSectionHom f (invertibleSheaf' D) ⊤ ⊤ (by simp)
       ((canonicalSection' D).val (op ⊤)) = 0 := by
   set N := (Scheme.Modules.pullback f).obj (invertibleSheaf' D)
   refine TopCat.Presheaf.section_ext ⟨N.presheaf, N.isSheaf⟩ ⊤ _ 0 fun y _ ↦ ?_
@@ -73,7 +73,7 @@ theorem pullbackSectionHom_canonicalSection_eq_zero (hf : D ≤ f.ker) :
   have hyV : y ∈ f ⁻¹ᵁ V := hxV
   have hres := pullbackSectionHom_res f (invertibleSheaf' D) ⊤ (le_top : f ⁻¹ᵁ V ≤ ⊤)
     (by simp) (by simp) ((canonicalSection' D).val (op ⊤))
-  have hmap := pullbackSectionHom_map f (invertibleSheaf' D) ⊤ V le_top (f ⁻¹ᵁ V) le_rfl
+  have hmap := AlgebraicGeometry.pullbackSectionHom_map f (invertibleSheaf' D) ⊤ V le_top (f ⁻¹ᵁ V) le_rfl
     (by simp) ((canonicalSection' D).val (op ⊤))
   have hsec : (invertibleSheaf' D).val.map (homOfLE (le_top : V ≤ ⊤)).op
       ((canonicalSection' D).val (op ⊤)) = (canonicalSection' D).val (op V) :=
@@ -82,11 +82,11 @@ theorem pullbackSectionHom_canonicalSection_eq_zero (hf : D ≤ f.ker) :
     rw [Scheme.Hom.appLE, CommRingCat.comp_apply,
       show (f.app V).hom a = 0 from f.ideal_ker_le ⟨V, hV⟩ (hf ⟨V, hV⟩ ha), map_zero]
   have hloc : N.presheaf.map (homOfLE (le_top : f ⁻¹ᵁ V ≤ ⊤)).op
-      (pullbackSectionHom f (invertibleSheaf' D) ⊤ ⊤ (by simp)
+      (AlgebraicGeometry.pullbackSectionHom f (invertibleSheaf' D) ⊤ ⊤ (by simp)
         ((canonicalSection' D).val (op ⊤))) = 0 := by
-    refine hres.trans (hmap.symm.trans ((congrArg (pullbackSectionHom f (invertibleSheaf' D) V
+    refine hres.trans (hmap.symm.trans ((congrArg (AlgebraicGeometry.pullbackSectionHom f (invertibleSheaf' D) V
       (f ⁻¹ᵁ V) le_rfl) (hsec.trans heq)).trans
-        ((pullbackSectionHom_smul f (divisorSheaf D) V (f ⁻¹ᵁ V) le_rfl a w).trans ?_)))
+        ((AlgebraicGeometry.pullbackSectionHom_smul f (divisorSheaf D) V (f ⁻¹ᵁ V) le_rfl a w).trans ?_)))
     rw [hzero, zero_smul]
   rw [← TopCat.Presheaf.germ_res_apply N.presheaf (homOfLE (le_top : f ⁻¹ᵁ V ≤ ⊤)) y hyV, hloc,
     map_zero, map_zero]

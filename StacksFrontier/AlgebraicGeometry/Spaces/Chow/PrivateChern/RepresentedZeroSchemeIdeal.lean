@@ -32,15 +32,17 @@ by the values of the linear functionals at the section, the sections of `𝒩` o
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (T : BigFppfOver B S hS)
 
 /-- The restriction of an `𝒪_{h_T}`-module to the Zariski site of the scheme `T`. -/
 abbrev representedRestriction
@@ -175,3 +177,4 @@ theorem exists_representedRestrictionSection_eq
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

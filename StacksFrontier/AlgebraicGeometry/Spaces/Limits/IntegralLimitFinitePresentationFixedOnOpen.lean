@@ -43,15 +43,17 @@ isomorphism for every `i`.
 * [Stacks Project, Tag 07V9](https://stacks.math.columbia.edu/tag/07V9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -118,7 +120,7 @@ theorem exists_isLimit_finite_finitePresentation_fixedOnOpen
     exists_directed_isColimit_isFinite_isIsoOver B S hS Ya hYqc hYqs A hA hint hV.2 hVqc
       (fun U hU hUV => (hfinfp U hU hUV).1) (fun U hU hUV => (hfinfp U hU hUV).2)
   have : IsFiltered I := inferInstance
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   obtain ⟨⟨hlim⟩, hcomp, hpb⟩ := isLimit_toRelativeSpecPointsCone_and_isPullback B S hS fa hV.2
     tA haff htA fun i => (hE i).2.2.2
   have hspec : ∀ i : I, IsAlgebraicSpace B S hS (relativeSpecPoints B S hS (E.obj i)) ∧
@@ -134,3 +136,4 @@ theorem exists_isLimit_finite_finitePresentation_fixedOnOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

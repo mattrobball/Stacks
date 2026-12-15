@@ -55,7 +55,7 @@ abbrev openComap (m : ℤ) (n : ℕ) : MilnorChainGroup C sX m n →+ MilnorChai
 abbrev openExtend (m : ℤ) (n : ℕ) : MilnorChainGroup C (jX ≫ sX) m n →+ MilnorChainGroup C sX m n :=
   milnorChainExtend C sX jX (injective_base_of_isOpenImmersion jX)
     (bijective_residueFieldMap_openImmersion jX)
-    (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType sX jX) m n
+    (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType sX jX) m n
 
 omit [LocallyOfFiniteType sX] in
 /-- Restriction to an open subscheme commutes with restriction to a set of points. -/
@@ -86,7 +86,7 @@ theorem openComap_openExtend {m : ℤ} {n : ℕ} (b : MilnorChainGroup C (jX ≫
     openComap C sX jX m n (openExtend C sX jX m n b) = b :=
   DFunLike.congr_fun (milnorChainComap_milnorChainExtend C sX jX
     (injective_base_of_isOpenImmersion jX) (bijective_residueFieldMap_openImmersion jX)
-    (quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType sX jX) m n) b
+    (AlgebraicGeometry.quasiCompact_of_isOpenImmersion_of_locallyOfFiniteType sX jX) m n) b
 
 omit [LocallyOfFiniteType sX] in
 /-- **Two chains supported in the image of an open immersion are determined by their

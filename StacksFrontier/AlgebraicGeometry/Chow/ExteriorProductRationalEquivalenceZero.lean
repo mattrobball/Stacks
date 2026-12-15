@@ -81,7 +81,7 @@ are supplied internally by
 is assumed here. -/
 @[stacks 0B0S "over a field, unconditionally"]
 theorem exteriorProduct_rationallyEquivalentToZero (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ t : C.S, IsClosed ({t} : Set C.S) → C.dimensionFunction t = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (r s : ℤ)
@@ -100,7 +100,7 @@ theorem exteriorProduct_rationallyEquivalentToZero (C : ChowSituation.{u}) [Subs
 `α × β - α' × β'` is the sum of `(α - α') × β` and `α' × (β - β')`, and each of those two is
 rationally equivalent to zero by Stacks 0B0S. -/
 theorem rationallyEquivalent_exteriorProduct (C : ChowSituation.{u}) [Subsingleton C.S]
-    [IsIntegral C.S] [JacobsonSpace C.S]
+    [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
     (hδ : ∀ t : C.S, IsClosed ({t} : Set C.S) → C.dimensionFunction t = 0)
     {X Y : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f] (g : Y ⟶ C.S)
     [LocallyOfFiniteType g] (r s : ℤ)

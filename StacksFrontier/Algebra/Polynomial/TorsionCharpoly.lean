@@ -292,7 +292,7 @@ theorem natCard_ker_mulVecMod {r : ℕ} (B : Matrix (Fin r) (Fin r) ℤ) (hB : B
       map_zero' := by funext; simp
       map_add' := fun _ _ => by funext; simp }
   have hπapp : ∀ x i, π x i = (x i : ZMod (ℓ ^ N)) := fun _ _ => rfl
-  have hπ : Function.Surjective π := fun y => ⟨fun i => ((y i).val : ℤ), funext fun i => by
+  have hπ : Function.Surjective π := fun y => ⟨fun i => ((y i).val : ℤ), _root_.funext fun i => by
     rw [hπapp]
     simp⟩
   have hπB : ∀ x, π (B.mulVec x) = mulVecMod (ℓ := ℓ) B N (π x) := fun x => by
@@ -324,8 +324,8 @@ theorem exists_mulVec_eq_zero_not_dvd {r : ℕ} (B : Matrix (Fin r) (Fin r) ℤ)
   by_contra hall
   push Not at hall
   choose u hu using hall
-  have hu0 : u ≠ 0 := fun h => hw0 (funext fun i => by rw [hu i, h, Pi.zero_apply, mul_zero])
-  have hwu : w = (ℓ : ℤ) • u := funext hu
+  have hu0 : u ≠ 0 := fun h => hw0 (_root_.funext fun i => by rw [hu i, h, Pi.zero_apply, mul_zero])
+  have hwu : w = (ℓ : ℤ) • u := _root_.funext hu
   have hℓ0 : (ℓ : ℤ) ≠ 0 := by exact_mod_cast hℓ.out.ne_zero
   have hBu : B.mulVec u = 0 := by
     rw [hwu, Matrix.mulVec_smul] at hw
@@ -366,7 +366,7 @@ theorem natCard_ker_mulVecMod_of_lt {r : ℕ} (B : Matrix (Fin r) (Fin r) ℤ) (
       omega
     have hord : addOrderOf w' = ℓ ^ N := by
       obtain ⟨N', rfl⟩ : ∃ N', N = N' + 1 := ⟨N - 1, by omega⟩
-      refine addOrderOf_eq_prime_pow (fun h0 => hi ?_) (funext fun j => ?_)
+      refine addOrderOf_eq_prime_pow (fun h0 => hi ?_) (_root_.funext fun j => ?_)
       · have := congrFun h0 i
         simp only [Pi.smul_apply, Pi.zero_apply, nsmul_eq_mul, w'] at this
         have h2 : ((ℓ ^ (N' + 1) : ℕ) : ℤ) ∣ (ℓ ^ N' : ℕ) * w i := by

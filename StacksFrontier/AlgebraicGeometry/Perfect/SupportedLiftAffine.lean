@@ -89,7 +89,7 @@ statements are then about a different category, with no error naming the cause.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.DerivedPullbackAlongIso (derivedPullbackEquivalence)
 open Stacks.Cohomology.SupportedComplexes (closedSubsetPreimage

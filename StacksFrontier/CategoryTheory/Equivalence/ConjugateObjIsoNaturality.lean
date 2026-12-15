@@ -107,7 +107,7 @@ theorem trans_naturality {𝒳 : Type u₁} [Category.{v₁} 𝒳] {P P' R R' Q 
     (hΘ : p ≫ Θ'.hom = Θ.hom ≫ r) (hγ : r ≫ γ'.hom = γ.hom ≫ q) :
     p ≫ Ξ'.hom = Ξ.hom ≫ q := by
   rw [hΞ, hΞ', Iso.trans_hom, Iso.trans_hom]
-  exact square_comp hΘ hγ
+  exact CategoryTheory.square_comp hΘ hγ
 
 end Stacks.Equivalence
 

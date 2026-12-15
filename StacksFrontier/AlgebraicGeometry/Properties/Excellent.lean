@@ -51,22 +51,24 @@ A Dedekind ring is `IsDedekindDomain`, which, as in the Stacks Project, includes
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A scheme is **quasi-excellent** if every point has an affine open neighbourhood whose ring of
 sections is quasi-excellent. -/
 @[stacks 0HA7 "quasi-excellent"]
-def IsQuasiExcellentScheme (X : Scheme.{u}) : Prop :=
+def IsQuasiExcellentScheme (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsQuasiExcellent Γ(X, U.val)
 
 /-- A scheme is **excellent** if every point has an affine open neighbourhood whose ring of
 sections is excellent. -/
 @[stacks 0HA7 "excellent"]
-def IsExcellentScheme (X : Scheme.{u}) : Prop :=
+def IsExcellentScheme (X : AlgebraicGeometry.Scheme.{u}) : Prop :=
   ∀ x : X, ∃ U : X.affineOpens, x ∈ U.val ∧ IsExcellent Γ(X, U.val)
 
 /-- Let `P` be a property of rings inherited by finite type algebras. If every point of `S` has an
@@ -76,7 +78,7 @@ private theorem exists_affineOpen_of_locallyOfFiniteType
     (P : ∀ (R : Type u) [CommRing R], Prop)
     (hP : ∀ (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S],
       P R → P S)
-    {X S : Scheme.{u}} (f : X ⟶ S) [hf : LocallyOfFiniteType f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [hf : AlgebraicGeometry.LocallyOfFiniteType f]
     (hS : ∀ s : S, ∃ U : S.affineOpens, s ∈ U.val ∧ P Γ(S, U.val)) :
     ∀ x : X, ∃ V : X.affineOpens, x ∈ V.val ∧ P Γ(X, V.val) := by
   intro x
@@ -85,14 +87,14 @@ private theorem exists_affineOpen_of_locallyOfFiniteType
     (show x ∈ f ⁻¹ᵁ (U.val : S.Opens) from hxU) (f ⁻¹ᵁ (U.val : S.Opens)).isOpen
   let _ : Algebra Γ(S, U.val) Γ(X, V) := (f.appLE U.val V hVU).hom.toAlgebra
   have : Algebra.FiniteType Γ(S, U.val) Γ(X, V) :=
-    HasRingHomProperty.appLE @LocallyOfFiniteType f hf U ⟨V, hV⟩ hVU
+    AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFiniteType f hf U ⟨V, hV⟩ hVU
   exact ⟨⟨V, hV⟩, hxV, hP _ _ hU⟩
 
 /-- **Stacks 0HAC.** A scheme locally of finite type over a quasi-excellent scheme is
 quasi-excellent, and a scheme locally of finite type over an excellent scheme is excellent. -/
 @[stacks 0HAC]
-theorem isQuasiExcellentScheme_and_isExcellentScheme_of_locallyOfFiniteType {X S : Scheme.{u}}
-    (f : X ⟶ S) [LocallyOfFiniteType f] :
+theorem isQuasiExcellentScheme_and_isExcellentScheme_of_locallyOfFiniteType {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f] :
     (IsQuasiExcellentScheme S → IsQuasiExcellentScheme X) ∧
       (IsExcellentScheme S → IsExcellentScheme X) := by
   have : ∀ (R T : Type u) [CommRing R] [CommRing T] [Algebra R T] [Algebra.FiniteType R T],
@@ -104,20 +106,20 @@ theorem isQuasiExcellentScheme_and_isExcellentScheme_of_locallyOfFiniteType {X S
 
 /-- The spectrum of an excellent ring is an excellent scheme. -/
 theorem isExcellentScheme_spec (A : Type u) [CommRing A] (hA : IsExcellent A) :
-    IsExcellentScheme (Spec (.of A)) := by
+    IsExcellentScheme (AlgebraicGeometry.Spec (.of A)) := by
   intro x
-  refine ⟨⟨⊤, isAffineOpen_top (Spec (.of A))⟩, by simp, ?_⟩
-  let φ : A →+* Γ(Spec (.of A), ⊤) := (Scheme.ΓSpecIso (.of A)).inv.hom
-  let _ : Algebra A Γ(Spec (.of A), ⊤) := φ.toAlgebra
-  have : Algebra.FiniteType A Γ(Spec (.of A), ⊤) :=
+  refine ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))⟩, by simp, ?_⟩
+  let φ : A →+* Γ(AlgebraicGeometry.Spec (.of A), ⊤) := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom
+  let _ : Algebra A Γ(AlgebraicGeometry.Spec (.of A), ⊤) := φ.toAlgebra
+  have : Algebra.FiniteType A Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
     RingHom.FiniteType.of_surjective φ
-      (Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).commRingCatIsoToRingEquiv.symm.surjective
   exact (isQuasiExcellent_and_isExcellent_of_essFiniteType
-    (R := A) (S := Γ(Spec (.of A), ⊤))).2 hA
+    (R := A) (S := Γ(AlgebraicGeometry.Spec (.of A), ⊤))).2 hA
 
 /-- A scheme locally of finite type over the spectrum of an excellent ring is excellent. -/
 theorem isExcellentScheme_of_locallyOfFiniteType_over_spec (A : Type u) [CommRing A]
-    (hA : IsExcellent A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
+    (hA : IsExcellent A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsExcellentScheme X :=
   (isQuasiExcellentScheme_and_isExcellentScheme_of_locallyOfFiniteType f).2
     (isExcellentScheme_spec A hA)
@@ -125,7 +127,7 @@ theorem isExcellentScheme_of_locallyOfFiniteType_over_spec (A : Type u) [CommRin
 /-- **Stacks 0HAD, clause (1).** A scheme locally of finite type over a field is excellent. -/
 @[stacks 0HAD "clause (1): over a field"]
 theorem isExcellentScheme_of_locallyOfFiniteType_over_field (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsExcellentScheme X :=
   isExcellentScheme_of_locallyOfFiniteType_over_spec k
     ((isExcellent_of_standard_classes_and_finiteType.{u, u}).1 k) f
@@ -136,7 +138,7 @@ ring is excellent. -/
 theorem isExcellentScheme_of_locallyOfFiniteType_over_completeLocalRing (R : Type u)
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [IsAdicComplete (IsLocalRing.maximalIdeal R) R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsExcellentScheme X :=
   isExcellentScheme_of_locallyOfFiniteType_over_spec R
     ((isExcellent_of_standard_classes_and_finiteType.{u, u}).2.1 R) f
@@ -152,8 +154,8 @@ private theorem isExcellent_uliftInt : IsExcellent (ULift.{u} ℤ) :=
 The base is `Spec (ULift ℤ)`, the terminal scheme of the ambient universe, so this is the
 statement for a scheme in an arbitrary universe. -/
 @[stacks 0HAD "clause (3): over the integers"]
-theorem isExcellentScheme_of_locallyOfFiniteType_over_int {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of (ULift.{u} ℤ))) [LocallyOfFiniteType f] :
+theorem isExcellentScheme_of_locallyOfFiniteType_over_int {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of (ULift.{u} ℤ))) [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsExcellentScheme X :=
   isExcellentScheme_of_locallyOfFiniteType_over_spec (ULift.{u} ℤ) isExcellent_uliftInt f
 
@@ -161,8 +163,8 @@ theorem isExcellentScheme_of_locallyOfFiniteType_over_int {X : Scheme.{u}}
 characteristic zero is excellent. -/
 @[stacks 0HAD "clause (4): over a Dedekind ring of characteristic zero"]
 theorem isExcellentScheme_of_locallyOfFiniteType_over_dedekindDomain (R : Type u) [CommRing R]
-    [IsDedekindDomain R] [CharZero R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] :
+    [IsDedekindDomain R] [CharZero R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] :
     IsExcellentScheme X :=
   have : CharZero (FractionRing R) :=
     (RingHom.charZero_iff (IsFractionRing.injective R (FractionRing R))).mp ‹_›
@@ -170,3 +172,4 @@ theorem isExcellentScheme_of_locallyOfFiniteType_over_dedekindDomain (R : Type u
     ((isExcellent_of_standard_classes_and_finiteType.{u, u}).2.2.2.1 R) f
 
 end AlgebraicGeometry
+end Stacks

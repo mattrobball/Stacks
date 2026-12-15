@@ -27,11 +27,13 @@ into an equality of 2-cells.
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Cat
+open scoped _root_.CategoryTheory.Cat
 
 universe u v w uD vD
 
@@ -65,3 +67,4 @@ end Stages
 end CategoryTheory.Cat
 
 end
+end Stacks

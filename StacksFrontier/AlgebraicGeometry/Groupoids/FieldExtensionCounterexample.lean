@@ -471,7 +471,7 @@ noncomputable def toBase : objects ⟶ Over.mk (𝟙 (Spec (.of ℚ))) :=
 groupoid scheme that Tag 0233 attaches to the full equivalence relation on `Spec ℚ(T)`
 (`AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_cechPreRelation`). -/
 noncomputable def groupoid : GroupoidScheme (Spec (.of ℚ)) :=
-  cechGroupoid toBase
+  AlgebraicGeometry.cechGroupoid toBase
 
 /-- The target map of the coarse groupoid, with codomain written as `Spec ℚ(T)`. -/
 noncomputable def tgt : groupoid.arrows.left ⟶ Spec (.of (RatFunc ℚ)) :=

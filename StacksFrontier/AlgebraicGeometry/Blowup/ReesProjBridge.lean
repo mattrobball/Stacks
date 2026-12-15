@@ -225,7 +225,7 @@ public theorem exists_iso_relativeProj_reesSheafGradedAlgebra_blowUp :
 /-- **A power of a finite-type ideal sheaf is of finite type.** Over an affine open the ideal of
 `I ^ n` is the `n`-th power of the ideal of `I`, and a power of a finitely generated ideal is
 finitely generated. -/
-public theorem isFiniteType_pow (hI : I.IsFiniteType) (n : ℕ) : (I ^ n).IsFiniteType := fun U => by
+public theorem isFiniteType_pow (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) (n : ℕ) : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I ^ n)) := fun U => by
   rw [Scheme.IdealSheafData.ideal_pow]
   exact (hI U).pow
 
@@ -233,7 +233,7 @@ public theorem isFiniteType_pow (hI : I.IsFiniteType) (n : ℕ) : (I ^ n).IsFini
 type.** The degree-`n` piece is the ideal sheaf `I ^ n` read as a submodule of the structure
 sheaf, which is of finite type because `I ^ n` is. This is the hypothesis `hA` of
 [Stacks, Tag 0803] at the Rees algebra. -/
-public theorem isFiniteType_reesSheafGradedAlgebra_piece (hI : I.IsFiniteType) (n : ℕ) :
+public theorem isFiniteType_reesSheafGradedAlgebra_piece (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) (n : ℕ) :
     SheafOfModules.IsFiniteType.{u, u, u} ((reesSheafGradedAlgebra I).piece (n : ℤ)) :=
   SheafOfModules.IsFiniteType.of_iso
     (Stacks.FiniteTypeIdealSheaf.isFiniteType_unitSubmodule (I ^ n) (isFiniteType_pow I hI n))
@@ -243,7 +243,7 @@ public theorem isFiniteType_reesSheafGradedAlgebra_piece (hI : I.IsFiniteType) (
 centre of finite type. This is the instance argument `[QuasiCompact (relativeProj A).toBase]` of
 [Stacks, Tag 0803] at the Rees algebra: the comparison with the blowup is an isomorphism over the
 base, and `Stacks.Blowup.quasiCompact_blowUpToBase` gives it for the blowup. -/
-public theorem quasiCompact_relativeProj_reesSheafGradedAlgebra_toBase (hI : I.IsFiniteType) :
+public theorem quasiCompact_relativeProj_reesSheafGradedAlgebra_toBase (hI : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType I)) :
     QuasiCompact (Stacks.AlgebraicGeometry.RelativeProj.relativeProj
       (reesSheafGradedAlgebra I)).toBase := by
   obtain ⟨e, he⟩ := exists_iso_relativeProj_reesSheafGradedAlgebra_blowUp I

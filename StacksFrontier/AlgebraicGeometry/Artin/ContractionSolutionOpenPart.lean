@@ -33,17 +33,19 @@ the cartesian square and the completion condition of the witness hold trivially.
 * [Stacks Project, Tag 0GHC](https://stacks.math.columbia.edu/tag/0GHC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS) {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- An object of the site carrying a section with point-set image in the empty set is covered by
@@ -220,10 +222,10 @@ theorem isLocallyOfFiniteType_terminal_of_isOpenSubspace {F : (BigFppfOver B S h
 locally Noetherian schemes over `S` from `U'` to `X ∖ T`. -/
 noncomputable def openPartTrans :
     (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.U'.toFunctor ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙ c.U'.toFunctor ⋙
           uliftFunctor.{u + 1} ⟶
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op ⋙
         (Space.openSubspaceOfPoints B S hS X (contractedLocus c α)ᶜ).toFunctor ⋙
           uliftFunctor.{u + 1} where
   app V := ↾fun a => ULift.up (openPartSection c α V.unop (yonedaEquiv.symm a.down))
@@ -290,7 +292,7 @@ theorem hom_ext_of_locallyNoetherian {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
   obtain ⟨_, _, hu⟩ := Space.existsUnique_hom_whiskerRight_whiskerLeft_eq B S hS hF hFft hG hGft
     (Functor.whiskerRight (Functor.whiskerLeft
       (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-        IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op f) uliftFunctor.{u + 1})
+        AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op f) uliftFunctor.{u + 1})
   refine (hu f rfl).trans (hu g ?_).symm
   ext V a
   apply ULift.ext
@@ -314,7 +316,7 @@ theorem existsUnique_openPartHom (hX : IsAlgebraicSpace B S hS X)
     ∃! f : c.U'.toFunctor ⟶ (Space.openSubspaceOfPoints B S hS X (contractedLocus c α)ᶜ).toFunctor,
       Functor.whiskerRight (Functor.whiskerLeft
         (ObjectProperty.ι (fun T : BigFppfOver B S hS =>
-          IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op f)
+          AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T))).op f)
           uliftFunctor.{u + 1} = openPartTrans c α := by
   have := c.isLocallyNoetherian_base
   exact Space.existsUnique_hom_whiskerRight_whiskerLeft_eq B S hS c.isOpenSubspace_U'.1
@@ -349,3 +351,4 @@ theorem comp_openPartHom_ι (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

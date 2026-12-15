@@ -18,20 +18,22 @@ subcomplexes indexed by multi-indices, the Koszul contraction on each of them, a
 * [Stacks Project, Tag 07LC](https://stacks.math.columbia.edu/tag/07LC)
 * [Stacks Project, Tag 0626](https://stacks.math.columbia.edu/tag/0626)
 -/
+namespace Stacks
 @[expose] public section
 
 universe u v w uA uW uM
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 attribute [local implicit_reducible] RestrictScalars
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 section OrdinaryExactness
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped RightActions
 
 variable (A : Type u) [CommRing A] (W : Type w)
@@ -46,19 +48,19 @@ attribute [local instance low] indexedDividedPowerPolynomialFinsuppModule
 attribute [local instance low] indexedDividedPowerPolynomialFinsuppModuleOp
 attribute [local instance low] indexedDividedPowerPolynomialFinsuppCentral
 
-open scoped ExteriorAlgebra
-open Module
+open scoped _root_.ExteriorAlgebra
+open _root_.Module
 
 /-- The terms of the augmented divided power de Rham complex. -/
 public noncomputable def augmentedDividedPowerDeRhamTerm (n : ℕ) :
     ModuleCat.{max u w} A :=
   match n with
   | 0 => ModuleCat.of A
-      (LinearMap.range (Algebra.linearMap A (setIndexedDividedPowerPolynomialAlgebra A W)))
+      (LinearMap.range (Algebra.linearMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)))
   | i + 1 => ModuleCat.of A
-      (RestrictScalars A (setIndexedDividedPowerPolynomialAlgebra A W)
+      (RestrictScalars A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
         (dividedPowerDifferentialForms (A := A)
-          (B := setIndexedDividedPowerPolynomialAlgebra A W) (polynomialDividedPowers A W) i))
+          (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) (polynomialDividedPowers A W) i))
 
 /-- The augmentation followed by the divided power de Rham differential. -/
 public noncomputable def augmentedDividedPowerDeRhamDifferential (n : ℕ) :
@@ -66,15 +68,15 @@ public noncomputable def augmentedDividedPowerDeRhamDifferential (n : ℕ) :
       augmentedDividedPowerDeRhamTerm A W (n + 1) :=
   match n with
   | 0 => ModuleCat.ofHom <|
-      ((exteriorPower.zeroEquiv (setIndexedDividedPowerPolynomialAlgebra A W)
+      ((exteriorPower.zeroEquiv (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
         (dividedPowerDifferentials (A := A)
-          (B := setIndexedDividedPowerPolynomialAlgebra A W)
+          (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
           (polynomialDividedPowers A W))).symm.toLinearMap.restrictScalars A).comp
         (Submodule.subtype
-          (LinearMap.range (Algebra.linearMap A (setIndexedDividedPowerPolynomialAlgebra A W))))
+          (LinearMap.range (Algebra.linearMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W))))
   | i + 1 => ModuleCat.ofHom <|
       (dividedPowerDeRhamComplex (A := A)
-        (B := setIndexedDividedPowerPolynomialAlgebra A W)
+        (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
         (polynomialDividedPowers A W)).differential i
 
 attribute [local implicit_reducible] augmentedDividedPowerDeRhamTerm
@@ -84,11 +86,11 @@ attribute [local implicit_reducible] augmentedDividedPowerDeRhamTerm
 differential is the usual coefficient-map augmentation into degree-zero forms. -/
 public theorem augmentedDividedPowerDeRhamDifferential_coefficient (a : A) :
     augmentedDividedPowerDeRhamDifferential A W 0 (coefficientLinearEquiv A W a) =
-      (exteriorPower.zeroEquiv (setIndexedDividedPowerPolynomialAlgebra A W)
+      (exteriorPower.zeroEquiv (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
         (dividedPowerDifferentials (A := A)
-          (B := setIndexedDividedPowerPolynomialAlgebra A W)
+          (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
           (polynomialDividedPowers A W))).symm
-        (algebraMap A (setIndexedDividedPowerPolynomialAlgebra A W) a) := by
+        (algebraMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) a) := by
   rfl
 
 /-- The degree-zero part of an exterior power is recovered by `exteriorPower.zeroEquiv`. -/
@@ -116,7 +118,7 @@ theorem augmentedDividedPowerDeRhamDifferential_comp (n : ℕ) :
     cases hCR
     let Bq := DividedPowerAlgebra (↑(coefficientDividedPowerRing A))
       (W →₀ ↑(coefficientDividedPowerRing A))
-    have hB : Bq = setIndexedDividedPowerPolynomialAlgebra A W := rfl
+    have hB : Bq = Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W := rfl
     let q : ↑(coefficientDividedPowerRing A) →+* Bq :=
       (RingCon.mkₐ (↑(coefficientDividedPowerRing A))
         (DividedPowerAlgebra.ringCon (↑(coefficientDividedPowerRing A))
@@ -132,11 +134,11 @@ theorem augmentedDividedPowerDeRhamDifferential_comp (n : ℕ) :
     let instOrig : Algebra A Bq := qStd.toAlgebra
     let C : (inst : Algebra A Bq) →
         @DividedPowerDeRhamComplex A Bq _ _ inst
-          (dividedPowerPolynomialIdeal (coefficientDividedPowerRing A).ideal W)
+          (Stacks.DividedPowers.dividedPowerPolynomialIdeal (coefficientDividedPowerRing A).ideal W)
           (polynomialDividedPowers A W) := fun inst => by
       let : Algebra A Bq := inst
       exact @dividedPowerDeRhamComplex A Bq _ _ inst
-        (dividedPowerPolynomialIdeal (coefficientDividedPowerRing A).ideal W)
+        (Stacks.DividedPowers.dividedPowerPolynomialIdeal (coefficientDividedPowerRing A).ideal W)
         (polynomialDividedPowers A W)
     let : Algebra A Bq := instOrig
     obtain ⟨a, ha⟩ := x.property
@@ -228,13 +230,13 @@ theorem augmentedDividedPowerDeRhamDifferential_comp (n : ℕ) :
     convert hStd using 1 <;> rfl
   | succ n =>
     change ((dividedPowerDeRhamComplex (A := A)
-      (B := setIndexedDividedPowerPolynomialAlgebra A W)
+      (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
       (polynomialDividedPowers A W)).differential (n + 1)).comp
       ((dividedPowerDeRhamComplex (A := A)
-        (B := setIndexedDividedPowerPolynomialAlgebra A W)
+        (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
         (polynomialDividedPowers A W)).differential n) x = 0
     exact congrArg (fun f => f x) (dividedPowerDeRhamComplex_differential_squared
-        (A := A) (B := setIndexedDividedPowerPolynomialAlgebra A W)
+        (A := A) (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
         (polynomialDividedPowers A W) n)
 
 /-- The augmented divided power de Rham cochain complex, indexed with the augmentation
@@ -250,10 +252,10 @@ private noncomputable def augmentedContractionOne :
       augmentedDividedPowerDeRhamTerm A W 0 :=
   ModuleCat.ofHom <|
     (coefficientLinearEquiv A W).toLinearMap.comp <|
-      (dividedPowerPolynomialAugmentation A W).toLinearMap.comp <|
-        ((exteriorPower.zeroEquiv (setIndexedDividedPowerPolynomialAlgebra A W)
+      (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W).toLinearMap.comp <|
+        ((exteriorPower.zeroEquiv (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
           (dividedPowerDifferentials (A := A)
-            (B := setIndexedDividedPowerPolynomialAlgebra A W)
+            (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
             (polynomialDividedPowers A W))).toLinearMap.restrictScalars A)
 
 private theorem augmentedContractionOne_leftInverse :
@@ -266,19 +268,19 @@ private theorem augmentedContractionOne_leftInverse :
     exact ha.symm
   subst x
   change coefficientLinearEquiv A W
-      (dividedPowerPolynomialAugmentation A W
-        ((exteriorPower.zeroEquiv (setIndexedDividedPowerPolynomialAlgebra A W)
+      (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W
+        ((exteriorPower.zeroEquiv (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
           (dividedPowerDifferentials (A := A)
-            (B := setIndexedDividedPowerPolynomialAlgebra A W) (polynomialDividedPowers A W)))
-          ((exteriorPower.zeroEquiv (setIndexedDividedPowerPolynomialAlgebra A W)
+            (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) (polynomialDividedPowers A W)))
+          ((exteriorPower.zeroEquiv (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
             (dividedPowerDifferentials (A := A)
-              (B := setIndexedDividedPowerPolynomialAlgebra A W)
+              (B := Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)
               (polynomialDividedPowers A W))).symm
-            (algebraMap A (setIndexedDividedPowerPolynomialAlgebra A W) a)))) =
+            (algebraMap A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) a)))) =
       coefficientLinearEquiv A W a
   rw [LinearEquiv.apply_symm_apply]
   congr 1
-  exact (dividedPowerPolynomialAugmentation A W).commutes a
+  exact (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W).commutes a
 
 noncomputable section
 /-- The linear order on `W` given by a well-ordering of `W`. -/
@@ -349,7 +351,7 @@ private theorem mem_finset_of_notMem_sub_support {I : Type*}
   · omega
 
 private abbrev dpRing :=
-  setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W
+  Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing (coefficientDividedPowerRing A) W
 
 private abbrev dpForms (n : ℕ) :=
   dividedPowerDifferentialForms (A := A) (B := ↑(dpRing A W)) (dpRing A W).dividedPowers n
@@ -359,7 +361,7 @@ private def dpD (n : ℕ) : dpForms A W n →ₗ[A] dpForms A W (n + 1) :=
     (dpRing A W).dividedPowers).differential n
 
 private def dpDx (i : W) := dividedPowerDifferential (A := A) (dpRing A W).dividedPowers
-  (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
+  (Stacks.DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)
 
 private def sectorSubset (K : W →₀ ℕ) (n : ℕ)
     (I : Set.powersetCard K.support n) : Set.powersetCard W n :=
@@ -385,7 +387,7 @@ private theorem dpSectorMap_basis (K : W →₀ ℕ) (n : ℕ)
 private theorem dpSectorMap_basis_wedge (K : W →₀ ℕ) (n : ℕ)
     (I : Set.powersetCard K.support n) :
     dpSectorMap A W K n (sectorBasis A W K n I) =
-      (dividedPowerPolynomialMonomial A
+      (Stacks.DividedPowers.dividedPowerPolynomialMonomial A
         (K - finsetMultiIndex (sectorSubset W K n I).val) : ↑(dpRing A W)) •
       exteriorPower.ιMulti (↑(dpRing A W)) n
         (dpDx A W ∘ Subtype.val ∘ Set.powersetCard.ofFinEmbEquiv.symm I) := by
@@ -399,13 +401,13 @@ private theorem dpSectorMap_ιMulti (K : W →₀ ℕ) (n : ℕ)
     (v : Fin n → K.support) :
     dpSectorMap A W K n
       (exteriorPower.ιMulti A n (fun j => Finsupp.single (v j) 1)) =
-      (dividedPowerPolynomialMonomial A
+      (Stacks.DividedPowers.dividedPowerPolynomialMonomial A
         (K - finsetMultiIndex (Finset.univ.image (Subtype.val ∘ v))) : ↑(dpRing A W)) •
         exteriorPower.ιMulti (↑(dpRing A W)) n (dpDx A W ∘ Subtype.val ∘ v) := by
   classical
   by_cases hv : Function.Injective v
   · let f : (Fin n → K.support) → dpForms A W n := fun v =>
-      (dividedPowerPolynomialMonomial A
+      (Stacks.DividedPowers.dividedPowerPolynomialMonomial A
         (K - finsetMultiIndex (Finset.univ.image (Subtype.val ∘ v))) : ↑(dpRing A W)) •
         exteriorPower.ιMulti (↑(dpRing A W)) n (dpDx A W ∘ Subtype.val ∘ v)
     have hf (v : Fin n → K.support) (σ : Equiv.Perm (Fin n)) :
@@ -508,7 +510,7 @@ private theorem dpSectorMap_differential_ιMulti (K : W →₀ ℕ) (n : ℕ)
         (exteriorWedgeLeft (sectorVector A W K) n
           (exteriorPower.ιMulti A n (fun j => Finsupp.single (v j) 1))) =
       ∑ i ∈ K.support,
-        (dividedPowerPolynomialMonomial A (K - finsetMultiIndex (insert i s)) : ↑(dpRing A W)) •
+        (Stacks.DividedPowers.dividedPowerPolynomialMonomial A (K - finsetMultiIndex (insert i s)) : ↑(dpRing A W)) •
           wedge i := by
     rw [sectorVector, exteriorWedgeLeft_sum_ιMulti, map_sum]
     rw [← Finset.sum_coe_sort K.support]
@@ -526,11 +528,11 @@ private theorem dpSectorMap_differential_ιMulti (K : W →₀ ℕ) (n : ℕ)
   have hd := dividedPowerDeRhamDifferential_monomial A W n L (Subtype.val ∘ v)
   refine hd.trans ?_
   change (∑ i ∈ L.support,
-      (dividedPowerPolynomialMonomial A (L.erase i + Finsupp.single i (L i - 1)) : ↑(dpRing A W)) •
+      (Stacks.DividedPowers.dividedPowerPolynomialMonomial A (L.erase i + Finsupp.single i (L i - 1)) : ↑(dpRing A W)) •
         wedge i) = _
   calc
     _ = ∑ i ∈ K.support,
-        (dividedPowerPolynomialMonomial A (L.erase i + Finsupp.single i (L i - 1)) :
+        (Stacks.DividedPowers.dividedPowerPolynomialMonomial A (L.erase i + Finsupp.single i (L i - 1)) :
           ↑(dpRing A W)) •
           wedge i := by
       apply Finset.sum_subset (support_sub_finsetMultiIndex_subset K s)
@@ -716,38 +718,38 @@ private theorem dpFormsHomotopy_zero (x : dpForms A W 0) :
         (sectorFunctional_vector A W K hK)]
 
 private theorem augmentation_monomial (K : W →₀ ℕ) :
-    dividedPowerPolynomialAugmentation A W (dividedPowerPolynomialMonomial A K) =
+    Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W (Stacks.DividedPowers.dividedPowerPolynomialMonomial A K) =
       if K = 0 then 1 else 0 := by
   classical
   by_cases hK : K = 0
   · simp [hK, dividedPowerPolynomialMonomial_zero]
   · rw [ite_eq_right hK]
     obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.mpr hK
-    unfold dividedPowerPolynomialMonomial Finsupp.prod
+    unfold Stacks.DividedPowers.dividedPowerPolynomialMonomial Finsupp.prod
     rw [map_prod]
     apply Finset.prod_eq_zero hi
-    simp [dividedPowerPolynomialAugmentation, dividedPowersBot_dpow_eq,
+    simp [Stacks.DividedPowers.dividedPowerPolynomialAugmentation, dividedPowersBot_dpow_eq,
       Finsupp.mem_support_iff.mp hi]
 
 private theorem zeroEquiv_basis (K : W →₀ ℕ) (I : Set.powersetCard W 0) :
     exteriorPower.zeroEquiv (↑(dpRing A W))
       (dividedPowerDifferentials (A := A) (dpRing A W).dividedPowers)
       (dividedPowerDifferentialFormsABasis A W 0 (K, I)) =
-      dividedPowerPolynomialMonomial A K := by
+      Stacks.DividedPowers.dividedPowerPolynomialMonomial A K := by
   rw [dividedPowerDifferentialFormsABasis_apply_monomial]
   exact zeroEquiv_smul_ιMulti (R := ↑(dpRing A W)) _ _
 
 private def dpAugmentation : (↑(dpRing A W)) →ₗ[A] A where
-  toFun := dividedPowerPolynomialAugmentation A W
-  map_add' := (dividedPowerPolynomialAugmentation A W).map_add
+  toFun := Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W
+  map_add' := (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W).map_add
   map_smul' a p := by
-    change dividedPowerPolynomialAugmentation A W
+    change Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W
       ((indexedDividedPowerPolynomialCoefficientMap A W) a * p) =
-      a * dividedPowerPolynomialAugmentation A W p
+      a * Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W p
     rw [map_mul]
-    have hc : dividedPowerPolynomialAugmentation A W
+    have hc : Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W
         ((indexedDividedPowerPolynomialCoefficientMap A W) a) = a :=
-      (dividedPowerPolynomialAugmentation A W).commutes a
+      (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W).commutes a
     rw [hc]
 
 private def dpAugmentationProjection : dpForms A W 0 →ₗ[A] dpForms A W 0 :=
@@ -769,7 +771,7 @@ private theorem augmentedProjection_eq (x : dpForms A W 0) :
   change (exteriorPower.zeroEquiv (↑(dpRing A W))
       (dividedPowerDifferentials (A := A) (dpRing A W).dividedPowers)).symm
       (algebraMap A (↑(dpRing A W))
-        (dividedPowerPolynomialAugmentation A W
+        (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W
           (exteriorPower.zeroEquiv (↑(dpRing A W))
             (dividedPowerDifferentials (A := A) (dpRing A W).dividedPowers)
             (dividedPowerDifferentialFormsABasis A W 0 (K, I))))) = _
@@ -807,7 +809,7 @@ private theorem restrictContraction (A P : Type*) [CommRing A] [CommRing P] [Alg
 
 private theorem nativePolynomialContraction :
     nativeContractionData A (↑(dpRing A W)) (dpRing A W).dividedPowers
-    (dividedPowerPolynomialAugmentation A W) := by
+    (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W) := by
   refine ⟨dpFormsHomotopy A W, dpFormsHomotopy_identity A W, ?_⟩
   intro x
   change dpAugmentationProjection A W x + dpFormsHomotopy A W 0 (dpD A W 0 x) = x
@@ -815,16 +817,16 @@ private theorem nativePolynomialContraction :
   exact dpFormsHomotopy_zero A W x
 
 private def dividedPowerContractionData
-    (inst : Algebra A (setIndexedDividedPowerPolynomialAlgebra A W)) : Prop :=
-  @restrictedContractionData A (setIndexedDividedPowerPolynomialAlgebra A W) _ _ inst _
-    (polynomialDividedPowers A W) (dividedPowerPolynomialAugmentation A W)
+    (inst : Algebra A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)) : Prop :=
+  @restrictedContractionData A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W) _ _ inst _
+    (polynomialDividedPowers A W) (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W)
 
 private theorem dividedPowerContractionData_custom : dividedPowerContractionData A W
     (indexedDividedPowerPolynomialCoefficientMap A W).toAlgebra := by
   have h := restrictContraction A (↑(dpRing A W)) (dpRing A W).dividedPowers
-    (dividedPowerPolynomialAugmentation A W) (nativePolynomialContraction A W)
+    (Stacks.DividedPowers.dividedPowerPolynomialAugmentation A W) (nativePolynomialContraction A W)
   dsimp +instances only [dividedPowerContractionData, dpRing,
-    setIndexedDividedPowerPolynomialDividedPowerRing,
+    Stacks.DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing,
     polynomialDividedPowers, coefficientDividedPowerRing,
     setIndexedDividedPowerPolynomialDividedPowerRingAlgebra] at h ⊢
   exact h
@@ -832,7 +834,7 @@ private theorem dividedPowerContractionData_custom : dividedPowerContractionData
 private theorem dividedPowerContractionData_standard :
     dividedPowerContractionData A W inferInstance := by
   have hAlg : (indexedDividedPowerPolynomialCoefficientMap A W).toAlgebra =
-      (inferInstance : Algebra A (setIndexedDividedPowerPolynomialAlgebra A W)) := by
+      (inferInstance : Algebra A (Stacks.DividedPowers.setIndexedDividedPowerPolynomialAlgebra A W)) := by
     apply Algebra.algebra_ext
     intro a
     rfl
@@ -897,3 +899,4 @@ end OrdinaryExactness
 end Crystalline
 
 end
+end Stacks

@@ -59,19 +59,21 @@ The two uses of Noetherianness in the Noetherian case are replaced as follows.
 * [Stacks Project, Tag 01Z4](https://stacks.math.columbia.edu/tag/01Z4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section
 
-variable {K : Type u} [Category.{u} K] [IsCofiltered K] (D : K ⥤ Scheme.{u})
-  [∀ {i j : K} (g : i ⟶ j), IsAffineHom (D.map g)] (c : Cone D)
+variable {K : Type u} [Category.{u} K] [IsCofiltered K] (D : K ⥤ AlgebraicGeometry.Scheme.{u})
+  [∀ {i j : K} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] (c : Cone D)
   [∀ i : K, CompactSpace (D.obj i)] [∀ i : K, QuasiSeparatedSpace (D.obj i)]
 
 include c in
@@ -84,7 +86,7 @@ theorem exists_hasResolutionProperty_of_isLimit_of_quasiSeparated (hc : IsLimit 
   classical
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := K)
   -- a finite affine open covering of the stage `i₀`
-  have hbasis : ∀ x : (D.obj i₀), ∃ W : (D.obj i₀).Opens, IsAffineOpen W ∧ x ∈ W := by
+  have hbasis : ∀ x : (D.obj i₀), ∃ W : (D.obj i₀).Opens, AlgebraicGeometry.IsAffineOpen W ∧ x ∈ W := by
     intro x
     obtain ⟨-, ⟨W, hW, rfl⟩, hxW, -⟩ :=
       (D.obj i₀).isBasis_affineOpens.exists_subset_of_mem_open
@@ -97,7 +99,7 @@ theorem exists_hasResolutionProperty_of_isLimit_of_quasiSeparated (hc : IsLimit 
     (fun x _ => Set.mem_iUnion.mpr ⟨x, hWmem x⟩)
   set ξ : Fin fs.card → (D.obj i₀) := fun j => (fs.equivFin.symm j).val with hξ
   set V : Fin fs.card → (D.obj i₀).Opens := fun j => W (ξ j) with hV
-  have hVaff : ∀ j, IsAffineOpen (V j) := fun j => hWaff (ξ j)
+  have hVaff : ∀ j, AlgebraicGeometry.IsAffineOpen (V j) := fun j => hWaff (ξ j)
   have hVcov : ⨆ j, V j = ⊤ := by
     refine le_antisymm (iSup_le fun _ => le_top) fun x _ => ?_
     obtain ⟨y, hy, hxy⟩ : ∃ y ∈ fs, x ∈ (W y : Set (D.obj i₀)) := by
@@ -127,7 +129,7 @@ theorem exists_hasResolutionProperty_of_isLimit_of_quasiSeparated (hc : IsLimit 
     coe_preimage_support_idealSheafDataOfHom_of_epi_factor (c.π.app (l j)) (c.π.app i₀)
       (E j) (θ j) (J j) (ε j) (hεeq j)
   have hcone : ∀ j, c.π.app (l j) ⁻¹ᵁ (D.map (e j) ⁻¹ᵁ V j) = c.π.app i₀ ⁻¹ᵁ V j := fun j => by
-    rw [← Scheme.Hom.comp_preimage, c.w (e j)]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w (e j)]
   have hleft : ∀ j, c.π.app (l j) ⁻¹ᵁ
         ((@idealSheafDataOfHom _ (E j) (hEqc j) (θ j)).support.compl : (D.obj (l j)).Opens)
       = c.π.app i₀ ⁻¹ᵁ V j := fun j => by
@@ -147,38 +149,38 @@ theorem exists_hasResolutionProperty_of_isLimit_of_quasiSeparated (hc : IsLimit 
     simp only [TopologicalSpace.Closeds.coe_compl, compl_compl]
   -- Tag 01Z4 (2): the two quasi-compact opens agree at a stage
   choose k t ht using fun j : Fin fs.card =>
-    exists_map_preimage_eq_map_preimage D c hc (hcI j) (hcV j) ((hleft j).trans (hcone j).symm)
+    AlgebraicGeometry.exists_map_preimage_eq_map_preimage D c hc (hcI j) (hcV j) ((hleft j).trans (hcone j).symm)
   -- one stage below all of them
   obtain ⟨kk, hkk⟩ := IsCofiltered.inf_objs_exists (Finset.univ.image k)
   have r : ∀ j, kk ⟶ k j := fun j =>
     (hkk (Finset.mem_image_of_mem _ (Finset.mem_univ j))).some
   -- Tag 01Z4: the covering becomes a covering at a stage
   have hcovlim : c.π.app kk ⁻¹ᵁ (⨆ j, D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) = ⊤ := by
-    rw [Scheme.Hom.preimage_iSup]
+    rw [AlgebraicGeometry.Scheme.Hom.preimage_iSup]
     have hj : ∀ j, c.π.app kk ⁻¹ᵁ (D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) = c.π.app i₀ ⁻¹ᵁ V j :=
-      fun j => by rw [← Scheme.Hom.comp_preimage, c.w (r j ≫ t j ≫ e j)]
-    rw [iSup_congr hj, ← Scheme.Hom.preimage_iSup, hVcov]
+      fun j => by rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, c.w (r j ≫ t j ≫ e j)]
+    rw [iSup_congr hj, ← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hVcov]
     simp
   obtain ⟨kk', s, hs⟩ :=
-    exists_map_eq_top D c hc (⨆ j, D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) hcovlim
+    AlgebraicGeometry.exists_map_eq_top D c hc (⨆ j, D.map (r j ≫ t j ≫ e j) ⁻¹ᵁ V j) hcovlim
   refine ⟨kk', ?_⟩
   have hpre : ∀ j, D.map (s ≫ r j ≫ t j) ⁻¹ᵁ
         ((@idealSheafDataOfHom _ (E j) (hEqc j) (θ j)).support.compl : (D.obj (l j)).Opens)
       = D.map (s ≫ r j ≫ t j ≫ e j) ⁻¹ᵁ V j := fun j => by
-    simp only [D.map_comp, Scheme.Hom.comp_preimage]
+    simp only [D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]
     rw [ht j]
   refine hasResolutionProperty_of_coe_support_idealSheafDataOfHom
     (fun j => D.map (s ≫ r j ≫ t j ≫ e j) ⁻¹ᵁ V j)
-    (fun j => (Scheme.Modules.pullback (D.map (s ≫ r j ≫ t j))).obj (E j))
+    (fun j => (AlgebraicGeometry.Scheme.Modules.pullback (D.map (s ≫ r j ≫ t j))).obj (E j))
     (fun j => SheafOfModules.IsFiniteLocallyFree.pullback_scheme
       (D.map (s ≫ r j ≫ t j)) (E j) (hE j))
-    (fun j => (Scheme.Modules.pullback (D.map (s ≫ r j ≫ t j))).map (θ j) ≫
+    (fun j => (AlgebraicGeometry.Scheme.Modules.pullback (D.map (s ≫ r j ≫ t j))).map (θ j) ≫
       (Scheme.Modules.pullbackUnitIso (D.map (s ≫ r j ≫ t j))).hom)
     (fun j => have _ := hEqc j; inferInstance)
     (fun j => (hVaff j).preimage (D.map (s ≫ r j ≫ t j ≫ e j))) ?_ ?_
-  · rw [← hs, Scheme.Hom.preimage_iSup]
+  · rw [← hs, AlgebraicGeometry.Scheme.Hom.preimage_iSup]
     refine iSup_congr fun j => ?_
-    simp only [D.map_comp, Scheme.Hom.comp_preimage]
+    simp only [D.map_comp, AlgebraicGeometry.Scheme.Hom.comp_preimage]
   · intro j
     have _ := hEqc j
     have hkey := coe_support_idealSheafDataOfHom_pullback_of_appLE
@@ -207,16 +209,17 @@ opposite of a directed preorder, which is the shape [Stacks, Tag 01ZA] produces.
 quasi-compactness and quasi-separatedness of the stages, and the affineness of the transition
 morphisms, taken as explicit hypotheses. -/
 theorem hasResolutionProperty_stage_of_quasiSeparated {A : Type u} [Preorder A] [Nonempty A]
-    [IsDirected A (· ≤ ·)] (D : Aᵒᵈ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    (haff : ∀ {i j : Aᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g))
+    [IsDirected A (· ≤ ·)] (D : Aᵒᵈ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    (haff : ∀ {i j : Aᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g))
     (hcs : ∀ i, CompactSpace (D.obj i)) (hqs : ∀ i, QuasiSeparatedSpace (D.obj i))
     (hRP : HasResolutionProperty c.pt) :
     ∃ i, HasResolutionProperty (D.obj i) :=
   have _ : IsCofiltered Aᵒᵈ := inferInstance
-  have _ : ∀ {i j : Aᵒᵈ} (g : i ⟶ j), IsAffineHom (D.map g) := fun g => haff g
+  have _ : ∀ {i j : Aᵒᵈ} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g) := fun g => haff g
   have _ : HasResolutionProperty c.pt := hRP
   exists_hasResolutionProperty_of_isLimit_of_quasiSeparated D c hc
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -96,15 +96,17 @@ convention is used by `AlgebraicGeometry.Spaces.QuasicoherentCokernelsOnSite`,
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The kernel of a morphism of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted the
@@ -115,14 +117,14 @@ Everything else is discharged by
 `SheafOfModules.IsQuasicoherentOnSite.of_hasGlobalPresentation_pair_of_coverDense` against the
 cover density of the affine étale charts, Stacks 04JS.  The module universe is free. -/
 theorem isQuasicoherentOnSite_kernel_of_affineCharts {M N : Modules.{u, m} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (φ : M ⟶ N)
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] (φ : M ⟶ N)
     (hlocal : ∀ V : (smallEtaleRingedSite B S hS F hF).C, IsAffineChart B S hS F V →
-      (M.over V).HasGlobalPresentation → (N.over V).HasGlobalPresentation →
-        ((kernel φ).over V).HasGlobalPresentation) :
-    (kernel φ).IsQuasicoherentOnSite :=
+      (SheafOfModules.HasGlobalPresentation (M.over V)) → (SheafOfModules.HasGlobalPresentation (N.over V)) →
+        (SheafOfModules.HasGlobalPresentation ((kernel φ).over V))) :
+    (SheafOfModules.IsQuasicoherentOnSite (kernel φ)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_hasGlobalPresentation_pair_of_coverDense
     (AffineEtale.inclusion B S hS F) (coverByImage_affineEtaleInclusion_mem B S hS F hF)
-    ‹M.IsQuasicoherentOnSite› ‹N.IsQuasicoherentOnSite›
+    ‹(SheafOfModules.IsQuasicoherentOnSite M)› ‹(SheafOfModules.IsQuasicoherentOnSite N)›
     fun W => hlocal _ W.property
 
 /-- **The kernel of a morphism of quasi-coherent `𝒪_F`-modules is quasi-coherent, granted the
@@ -131,13 +133,13 @@ local kernel step.**  The form of
 asked of every étale chart; it is the weaker of the two, and is recorded because it is the shape
 in which this library states Stacks 03M1. -/
 theorem isQuasicoherentOnSite_kernel {M N : Modules.{u, m} B S hS F hF}
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] (φ : M ⟶ N)
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] (φ : M ⟶ N)
     (hlocal : ∀ V : (smallEtaleRingedSite B S hS F hF).C,
-      (M.over V).HasGlobalPresentation → (N.over V).HasGlobalPresentation →
-        ((kernel φ).over V).HasGlobalPresentation) :
-    (kernel φ).IsQuasicoherentOnSite :=
+      (SheafOfModules.HasGlobalPresentation (M.over V)) → (SheafOfModules.HasGlobalPresentation (N.over V)) →
+        (SheafOfModules.HasGlobalPresentation ((kernel φ).over V))) :
+    (SheafOfModules.IsQuasicoherentOnSite (kernel φ)) :=
   SheafOfModules.IsQuasicoherentOnSite.of_hasGlobalPresentation_pair
-    ‹M.IsQuasicoherentOnSite› ‹N.IsQuasicoherentOnSite› hlocal
+    ‹(SheafOfModules.IsQuasicoherentOnSite M)› ‹(SheafOfModules.IsQuasicoherentOnSite N)› hlocal
 
 /-- **The kernel clause of Stacks 03M1(3), conditional on Descent, Proposition 03DX(2).**  The
 kernel of a morphism of quasi-coherent `𝒪_F`-modules on an algebraic space is quasi-coherent.
@@ -155,11 +157,11 @@ free. -/
 theorem isQuasicoherentOnSite_kernel_of_isCartesian {M N : Modules.{u, m} B S hS F hF}
     (φ : M ⟶ N)
     (h03DX : ∀ G : Modules.{u, m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G)
-    [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] :
-    (kernel φ).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G)
+    [(SheafOfModules.IsQuasicoherentOnSite M)] [(SheafOfModules.IsQuasicoherentOnSite N)] :
+    (SheafOfModules.IsQuasicoherentOnSite (kernel φ)) :=
   (h03DX _).2 (isCartesianOnAffineCharts_kernel φ
-    ((h03DX M).1 ‹M.IsQuasicoherentOnSite›) ((h03DX N).1 ‹N.IsQuasicoherentOnSite›))
+    ((h03DX M).1 ‹(SheafOfModules.IsQuasicoherentOnSite M)›) ((h03DX N).1 ‹(SheafOfModules.IsQuasicoherentOnSite N)›))
 
 /-- **Quasi-coherence of `𝒪_F`-modules is closed under kernels, conditional on Descent,
 Proposition 03DX(2).**  This is
@@ -175,7 +177,7 @@ The class asks about the vertex of an arbitrary limiting kernel fork, so the can
 transported along `CategoryTheory.Limits.IsLimit.conePointUniqueUpToIso`. -/
 theorem isClosedUnderKernels_quasicoherentSheaves
     (h03DX : ∀ G : Modules.{u, m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G) :
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, m}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderKernels where
@@ -205,7 +207,7 @@ hypothesis is the cokernel clause of Stacks 03M1(3), for which see
       ((Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedSite B S hS F hF).O))).IsClosedUnderCokernels]
     (h03DX : ∀ G : Modules.{u, m} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G) :
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G) :
     Abelian (QuasicoherentSheaves.{u, m} B S hS F hF) :=
   haveI := isClosedUnderKernels_quasicoherentSheaves B S hS F hF h03DX
   quasicoherentSheaves_abelian_of_closure B S hS F hF
@@ -213,3 +215,4 @@ hypothesis is the cokernel clause of Stacks 03M1(3), for which see
 end AlgebraicGeometry.Space
 
 end
+end Stacks

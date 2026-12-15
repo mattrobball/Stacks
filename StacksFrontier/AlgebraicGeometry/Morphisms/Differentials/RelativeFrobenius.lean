@@ -68,21 +68,23 @@ comparison of the sections of `Ω_{X/S}` with Kähler differentials.
 * [Stacks Project, Tag 01UV](https://stacks.math.columbia.edu/tag/01UV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Sheaves.RingedSpaceDifferentials (derivationConstantsSubring)
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generalities on the canonical map of a composable pair -/
 
 /-- Two morphisms out of the sheaf of relative differentials which agree on the universal
 differentials of all local sections of the structure sheaf are equal. -/
-theorem Scheme.Hom.relativeDifferentials_hom_ext {X S : Scheme.{u}} {f : X ⟶ S} {T : X.Modules}
+theorem Scheme.Hom.relativeDifferentials_hom_ext {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {T : X.Modules}
     {ψ₁ ψ₂ : relativeDifferentials f ⟶ T}
     (e : ∀ (U : X.Opens) (a : Γ(X, U)),
       (ψ₁.val.app (.op U)).hom ((universalRelativeDerivation f).d a)
@@ -100,41 +102,41 @@ theorem Scheme.Hom.relativeDifferentials_hom_ext {X S : Scheme.{u}} {f : X ⟶ S
 functor is the unit of the pullback-pushforward adjunction. Both are inverse to the
 components of that identification, which is how the conjugation relating the two is read on
 an open set. -/
-theorem Scheme.Modules.pullbackId_inv_val_app {X : Scheme.{u}} (M : X.Modules) (U : X.Opens) :
-    ((Scheme.Modules.pullbackId X).inv.app M).val.app (.op U) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app M).val.app (.op U) := by
+theorem Scheme.Modules.pullbackId_inv_val_app {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) (U : X.Opens) :
+    ((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app M).val.app (.op U) =
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app M).val.app (.op U) := by
   have h := unit_conjugateEquiv Adjunction.id
-    (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
-    (Scheme.Modules.pullbackId X).hom M
-  rw [Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
-  have h2 := congrArg (fun k : M ⟶ (Scheme.Modules.pushforward (𝟙 X)).obj M =>
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
+    (AlgebraicGeometry.Scheme.Modules.pullbackId X).hom M
+  rw [AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackId_hom] at h
+  have h2 := congrArg (fun k : M ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward (𝟙 X)).obj M =>
     k.val.app (Opposite.op U)) h
-  have hu : ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app M).val.app (.op U) ≫
-      ((Scheme.Modules.pullbackId X).hom.app M).val.app (.op U) = 𝟙 _ := h2.symm
-  have hi : ((Scheme.Modules.pullbackId X).inv.app M).val.app (.op U) ≫
-      ((Scheme.Modules.pullbackId X).hom.app M).val.app (.op U) = 𝟙 _ :=
+  have hu : ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X)).unit.app M).val.app (.op U) ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M).val.app (.op U) = 𝟙 _ := h2.symm
+  have hi : ((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app M).val.app (.op U) ≫
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M).val.app (.op U) = 𝟙 _ :=
     congrArg (fun k : M ⟶ M => k.val.app (Opposite.op U))
-      ((Scheme.Modules.pullbackId X).inv_hom_id_app M)
-  have : IsIso (((Scheme.Modules.pullbackId X).hom.app M).val.app (Opposite.op U)) :=
-    ⟨((Scheme.Modules.pullbackId X).inv.app M).val.app (.op U),
-      congrArg (fun k : (Scheme.Modules.pullback (𝟙 X)).obj M ⟶
-        (Scheme.Modules.pullback (𝟙 X)).obj M => k.val.app (Opposite.op U))
-        ((Scheme.Modules.pullbackId X).hom_inv_id_app M), hi⟩
-  exact (cancel_mono (((Scheme.Modules.pullbackId X).hom.app M).val.app (Opposite.op U))).mp
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv_hom_id_app M)
+  have : IsIso (((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M).val.app (Opposite.op U)) :=
+    ⟨((AlgebraicGeometry.Scheme.Modules.pullbackId X).inv.app M).val.app (.op U),
+      congrArg (fun k : (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj M ⟶
+        (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj M => k.val.app (Opposite.op U))
+        ((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom_inv_id_app M), hi⟩
+  exact (cancel_mono (((AlgebraicGeometry.Scheme.Modules.pullbackId X).hom.app M).val.app (Opposite.op U))).mp
     (hi.trans hu.symm)
 
 /-- The canonical map `Ω_{X/S} ⟶ Ω_{X/Y}` of a composable pair `X ⟶ Y ⟶ S` sends the
 universal relative differential over `S` of a local section to its universal relative
 differential over `Y`. -/
-theorem Scheme.Hom.toRelativeDifferentials_val_app_d {X Y S : Scheme.{u}} (f : X ⟶ Y)
+theorem Scheme.Hom.toRelativeDifferentials_val_app_d {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ S) (U : X.Opens) (a : Γ(X, U)) :
     ((toRelativeDifferentials f g).val.app (.op U)).hom
         ((universalRelativeDerivation (f ≫ g)).d a)
       = (universalRelativeDerivation f).d a := by
   have hcomm : (𝟙 X) ≫ (f ≫ g) = f ≫ g := Category.id_comp _
   have key := relativeDifferentialsMap_app_d (f := 𝟙 X) (p := f ≫ g) (p' := f) g hcomm U a
-  have hid : (Scheme.Hom.app (𝟙 X) U).hom a = a := by
-    rw [Scheme.Hom.id_app]
+  have hid : (AlgebraicGeometry.Scheme.Hom.app (𝟙 X) U).hom a = a := by
+    rw [AlgebraicGeometry.Scheme.Hom.id_app]
     rfl
   rw [hid] at key
   exact (congrArg (fun z => (ModuleCat.Hom.hom
@@ -148,8 +150,8 @@ as soon as the universal relative derivation of `X` over `S` annihilates the ima
 structural map `f⁻¹ 𝒪_Y ⟶ 𝒪_X`: the hypothesis says that derivations relative to `S` are
 already derivations relative to `Y`, so the two sheaves represent the same functor. -/
 theorem Scheme.Hom.isIso_toRelativeDifferentials_of_d_inverseImageStructureMap
-    {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    (h : ∀ (U : (Opens X)ᵒᵖ)
+    {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    (h : ∀ (U : (AlgebraicGeometry.Scheme.Opens X)ᵒᵖ)
         (a : ((TopCat.Sheaf.pullback CommRingCat f.base).obj Y.sheaf).obj.obj U),
       (universalRelativeDerivation (f ≫ g)).d
         (((inverseImageStructureMap f).hom.app U).hom a) = 0) :
@@ -177,7 +179,7 @@ theorem Scheme.Hom.isIso_toRelativeDifferentials_of_d_inverseImageStructureMap
 
 /-- A relative derivation of the structure sheaf of a scheme in characteristic `p`
 annihilates the `p`-th power of every local section. -/
-theorem d_pow_eq_zero_of_isInCharacteristic {X S : Scheme.{u}} (f : X ⟶ S) (p : ℕ)
+theorem d_pow_eq_zero_of_isInCharacteristic {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (p : ℕ)
     (hX : IsInCharacteristic X p) (M : X.Modules)
     (D : SheafOfModules.SheafDerivation (inverseImageStructureMap f) M)
     (U : X.Opens) (s : Γ(X, U)) : D.d (s ^ p) = 0 := by
@@ -194,7 +196,7 @@ theorem d_pow_eq_zero_of_isInCharacteristic {X S : Scheme.{u}} (f : X ⟶ S) (p 
 
 section
 
-variable {S X' W : Scheme.{u}} (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
+variable {S X' W : AlgebraicGeometry.Scheme.{u}} (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
   {b : W ⟶ X'} {c : W ⟶ S} (F : X' ⟶ W)
   (hPB : IsPullback b c (F ≫ c) (absoluteFrobenius S p hS))
   (hb : F ≫ b = absoluteFrobenius X' p (isInCharacteristic_of_hom (F ≫ c) p hS))
@@ -211,8 +213,8 @@ forming a commutative square with the absolute Frobenius of the base, hence a mo
 `Γ(X, U)` is integral over `K`, that factorization is through the whole of `Spec K` and the
 section is a section of `K`. -/
 theorem d_appLE_relativeFrobenius_eq_zero_of_isAffineOpen
-    (V : W.Opens) (b₀ : Γ(W, V)) {S₀ : S.Opens} (hS₀ : IsAffineOpen S₀)
-    {U : X'.Opens} (hU : IsAffineOpen U) (hUV : U ≤ F ⁻¹ᵁ V)
+    (V : W.Opens) (b₀ : Γ(W, V)) {S₀ : S.Opens} (hS₀ : AlgebraicGeometry.IsAffineOpen S₀)
+    {U : X'.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (hUV : U ≤ F ⁻¹ᵁ V)
     (hUS : U ≤ (F ≫ c) ⁻¹ᵁ S₀) :
     (Scheme.Hom.universalRelativeDerivation (F ≫ c)).d ((F.appLE V U hUV).hom b₀) = 0 := by
   have hX : IsInCharacteristic X' p := isInCharacteristic_of_hom (F ≫ c) p hS
@@ -257,21 +259,21 @@ theorem d_appLE_relativeFrobenius_eq_zero_of_isAffineOpen
       = ((F ≫ c).appLE S₀ U hUS).hom
           (((absoluteFrobenius S p hS).appLE S₀ S₀ heS).hom γ)
     rw [absoluteFrobenius_appLE_apply, absoluteFrobenius_appLE_apply, map_pow]
-  set ψ₁ : Spec Kc ⟶ X' := Spec.map frobK ≫ hU.fromSpec with hψ₁
-  set ψ₂ : Spec Kc ⟶ S := Spec.map qK ≫ hS₀.fromSpec with hψ₂
+  set ψ₁ : AlgebraicGeometry.Spec Kc ⟶ X' := AlgebraicGeometry.Spec.map frobK ≫ hU.fromSpec with hψ₁
+  set ψ₂ : AlgebraicGeometry.Spec Kc ⟶ S := AlgebraicGeometry.Spec.map qK ≫ hS₀.fromSpec with hψ₂
   have hcomm : ψ₁ ≫ (F ≫ c) = ψ₂ ≫ absoluteFrobenius S p hS := by
     rw [hψ₁, hψ₂, Category.assoc, Category.assoc,
-      ← IsAffineOpen.SpecMap_appLE_fromSpec (F ≫ c) hS₀ hU hUS,
-      ← IsAffineOpen.SpecMap_appLE_fromSpec (absoluteFrobenius S p hS) hS₀ hS₀ heS,
-      ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, hcommring]
-  set ψ : Spec Kc ⟶ W := hPB.lift ψ₁ ψ₂ hcomm with hψ
-  set j : Spec Γ(X', U) ⟶ Spec Kc := Spec.map incl with hj
+      ← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec (F ≫ c) hS₀ hU hUS,
+      ← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec (absoluteFrobenius S p hS) hS₀ hS₀ heS,
+      ← AlgebraicGeometry.Spec.map_comp_assoc, ← AlgebraicGeometry.Spec.map_comp_assoc, hcommring]
+  set ψ : AlgebraicGeometry.Spec Kc ⟶ W := hPB.lift ψ₁ ψ₂ hcomm with hψ
+  set j : AlgebraicGeometry.Spec Γ(X', U) ⟶ AlgebraicGeometry.Spec Kc := AlgebraicGeometry.Spec.map incl with hj
   have hjψ : j ≫ ψ = hU.fromSpec ≫ F := by
     apply hPB.hom_ext
-    · rw [Category.assoc, hPB.lift_fst, hψ₁, hj, ← Spec.map_comp_assoc, hfrobincl,
-        IsAffineOpen.SpecMap_appLE_fromSpec, Category.assoc, hb]
-    · rw [Category.assoc, hPB.lift_snd, hψ₂, hj, ← Spec.map_comp_assoc, hqincl,
-        IsAffineOpen.SpecMap_appLE_fromSpec, Category.assoc]
+    · rw [Category.assoc, hPB.lift_fst, hψ₁, hj, ← AlgebraicGeometry.Spec.map_comp_assoc, hfrobincl,
+        AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec, Category.assoc, hb]
+    · rw [Category.assoc, hPB.lift_snd, hψ₂, hj, ← AlgebraicGeometry.Spec.map_comp_assoc, hqincl,
+        AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec, Category.assoc]
   have hint : (K.subtype : K →+* Γ(X', U)).IsIntegral := by
     intro a
     refine ⟨Polynomial.X ^ p - Polynomial.C ⟨a ^ p, hpow a⟩,
@@ -279,36 +281,36 @@ theorem d_appLE_relativeFrobenius_eq_zero_of_isAffineOpen
     simp
   have hjsurj : Function.Surjective j.base :=
     RingHom.IsIntegral.comap_surjective hint Subtype.coe_injective
-  have hψV : (⊤ : (Spec Kc).Opens) ≤ ψ ⁻¹ᵁ V := by
+  have hψV : (⊤ : (AlgebraicGeometry.Spec Kc).Opens) ≤ ψ ⁻¹ᵁ V := by
     rintro z -
     obtain ⟨w, rfl⟩ := hjsurj z
     have h1 : ψ.base (j.base w) = F.base (hU.fromSpec.base w) :=
-      congrArg (fun k : Spec Γ(X', U) ⟶ W => k.base w) hjψ
+      congrArg (fun k : AlgebraicGeometry.Spec Γ(X', U) ⟶ W => k.base w) hjψ
     change ψ.base (j.base w) ∈ V
     rw [h1]
     refine hUV ?_
     have hmem : hU.fromSpec.base w ∈ Set.range hU.fromSpec.base := Set.mem_range_self w
     rwa [hU.range_fromSpec] at hmem
-  have heTop : (⊤ : (Spec Γ(X', U)).Opens) ≤ j ⁻¹ᵁ (⊤ : (Spec Kc).Opens) := le_top
-  have heU' : (⊤ : (Spec Γ(X', U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U :=
+  have heTop : (⊤ : (AlgebraicGeometry.Spec Γ(X', U)).Opens) ≤ j ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Spec Kc).Opens) := le_top
+  have heU' : (⊤ : (AlgebraicGeometry.Spec Γ(X', U)).Opens) ≤ hU.fromSpec ⁻¹ᵁ U :=
     le_of_eq hU.fromSpec_preimage_self.symm
-  have hfromSpec : hU.fromSpec.appLE U ⊤ heU' = (Scheme.ΓSpecIso Γ(X', U)).inv := by
-    rw [Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc, ← Functor.map_comp,
+  have hfromSpec : hU.fromSpec.appLE U ⊤ heU' = (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X', U)).inv := by
+    rw [AlgebraicGeometry.Scheme.Hom.appLE, hU.fromSpec_app_self, Category.assoc, ← Functor.map_comp,
       Subsingleton.elim ((eqToHom hU.fromSpec_preimage_self).op ≫ (homOfLE heU').op)
-        (𝟙 (Opposite.op (⊤ : (Spec Γ(X', U)).Opens)))]
+        (𝟙 (Opposite.op (⊤ : (AlgebraicGeometry.Spec Γ(X', U)).Opens)))]
     simp
   have hjtop : j.appLE ⊤ ⊤ heTop = j.appTop := rfl
-  have hfac : F.appLE V U hUV ≫ (Scheme.ΓSpecIso Γ(X', U)).inv
+  have hfac : F.appLE V U hUV ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X', U)).inv
       = ψ.appLE V ⊤ hψV ≫ j.appTop := by
-    rw [← hfromSpec, ← hjtop, Scheme.Hom.appLE_comp_appLE, Scheme.Hom.appLE_comp_appLE]
+    rw [← hfromSpec, ← hjtop, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE]
     exact (Stacks.AffineAlgebraEquivalence.appLE_congr_hom hjψ _ _).symm
-  have hfinal : F.appLE V U hUV = ψ.appLE V ⊤ hψV ≫ (Scheme.ΓSpecIso Kc).hom ≫ incl := by
-    have h := congrArg (fun k : Γ(W, V) ⟶ Γ(Spec Γ(X', U), ⊤) =>
-      k ≫ (Scheme.ΓSpecIso Γ(X', U)).hom) hfac
+  have hfinal : F.appLE V U hUV = ψ.appLE V ⊤ hψV ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Kc).hom ≫ incl := by
+    have h := congrArg (fun k : Γ(W, V) ⟶ Γ(AlgebraicGeometry.Spec Γ(X', U), ⊤) =>
+      k ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X', U)).hom) hfac
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h
-    rw [h, hj, Scheme.ΓSpecIso_naturality]
+    rw [h, hj, AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
   rw [hfinal]
-  exact (((Scheme.ΓSpecIso Kc).hom.hom) ((ψ.appLE V ⊤ hψV).hom b₀)).property
+  exact (((AlgebraicGeometry.Scheme.ΓSpecIso Kc).hom.hom) ((ψ.appLE V ⊤ hψV).hom b₀)).property
 
 include hPB hb in
 /-- The universal relative derivation of `X` over `S` annihilates every local section of the
@@ -317,7 +319,7 @@ condition, so this follows from the affine case. -/
 theorem d_relativeFrobenius_app_eq_zero (V : W.Opens) (b₀ : Γ(W, V)) :
     (Scheme.Hom.universalRelativeDerivation (F ≫ c)).d ((F.app V).hom b₀) = 0 := by
   refine TopCat.Presheaf.IsSheaf.section_ext
-    (Scheme.Modules.isSheaf (Scheme.Hom.relativeDifferentials (F ≫ c))) fun y hy => ?_
+    (AlgebraicGeometry.Scheme.Modules.isSheaf (Scheme.Hom.relativeDifferentials (F ≫ c))) fun y hy => ?_
   obtain ⟨S₀, hS₀mem, hyS₀, -⟩ := Opens.isBasis_iff_nbhd.mp S.isBasis_affineOpens
     (show (F ≫ c).base y ∈ (⊤ : S.Opens) from trivial)
   obtain ⟨U, hUmem, hyU, hUle⟩ := Opens.isBasis_iff_nbhd.mp X'.isBasis_affineOpens
@@ -339,7 +341,7 @@ theorem isIso_toRelativeDifferentials_relativeFrobenius :
     IsIso (Scheme.Hom.toRelativeDifferentials F c) :=
   Scheme.Hom.isIso_toRelativeDifferentials_of_d_inverseImageStructureMap F c fun U a =>
     Stacks.Sheaves.RingedSpaceDifferentials.derivation_d_inverseImageStructureMap_eq_zero
-      F.toLRSHom.toShHom (Scheme.Modules.isSheaf _)
+      F.toLRSHom.toShHom (AlgebraicGeometry.Scheme.Modules.isSheaf _)
       (Scheme.Hom.universalRelativeDerivation (F ≫ c))
       (fun V b₀ => d_relativeFrobenius_app_eq_zero p hS F hPB hb V b₀) U a
 
@@ -350,7 +352,7 @@ end
 isomorphism. -/
 @[stacks 0CCC, instance, ega "0 21.3.2" "more general"]
 theorem relativeFrobenius_toRelativeDifferentials_isIso
-    (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over S) :
+    (S : AlgebraicGeometry.Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p) (X : Over S) :
     IsIso (Scheme.Hom.toRelativeDifferentials
       (relativeFrobenius S p hS X).left ((frobeniusTwist S p hS).obj X).hom) := by
   refine isIso_toRelativeDifferentials_relativeFrobenius
@@ -363,3 +365,4 @@ theorem relativeFrobenius_toRelativeDifferentials_isIso
 end AlgebraicGeometry
 
 end
+end Stacks

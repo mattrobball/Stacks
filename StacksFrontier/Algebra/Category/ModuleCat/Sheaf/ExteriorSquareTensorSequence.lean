@@ -114,17 +114,19 @@ No finiteness of the basis is used.
 * [Stacks Project, Tag 00DP](https://stacks.math.columbia.edu/tag/00DP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe v u w
 
 /-! ### The commutator bilinear map -/
 
 namespace TensorAlgebra
+open scoped _root_.TensorAlgebra
 
 variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
 
@@ -145,7 +147,7 @@ theorem commBilin_apply (x y : M) :
 /-- In the tensor algebra, `commBilin x y` is the commutator `ι x * ι y - ι y * ι x`. -/
 @[simp]
 theorem coe_commBilin (x y : M) :
-    (commBilin (R := R) x y : TensorAlgebra R M) = ι R x * ι R y - ι R y * ι R x := by
+    (commBilin (R := R) x y : TensorAlgebra R M) = TensorAlgebra.ι R x * TensorAlgebra.ι R y - TensorAlgebra.ι R y * TensorAlgebra.ι R x := by
   rw [commBilin_apply]
   exact coe_altTwo_mulTwo _ _
 
@@ -218,7 +220,7 @@ theorem extTwoToTensor_ιMulti_pair (x y : M) :
 /-- In the tensor algebra, the antisymmetriser carries `x ∧ y` to `ι x * ι y - ι y * ι x`. -/
 theorem coe_extTwoToTensor_ιMulti_pair (x y : M) :
     (extTwoToTensor (exteriorPower.ιMulti R 2 ![x, y]) : TensorAlgebra R M) =
-      ι R x * ι R y - ι R y * ι R x := by
+      TensorAlgebra.ι R x * TensorAlgebra.ι R y - TensorAlgebra.ι R y * TensorAlgebra.ι R x := by
   rw [extTwoToTensor_ιMulti_pair, coe_commBilin]
 
 /-! ### Exactness at the tensor square -/
@@ -470,6 +472,7 @@ end TensorAlgebra
 /-! ### The sectionwise sequence of presheaves of modules -/
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 section Sectionwise
 
@@ -495,11 +498,11 @@ def extTwoToTensorHom : extPow 2 F ⟶ tensorPow 2 F where
 `TensorAlgebra.extTwoToTensor`. -/
 @[simp]
 theorem extTwoToTensorHom_app_apply (X : Cᵒᵖ) (z : (extPow 2 F).obj X) :
-    Hom.app (extTwoToTensorHom F) X z = TensorAlgebra.extTwoToTensor z := rfl
+    PresheafOfModules.Hom.app (extTwoToTensorHom F) X z = TensorAlgebra.extTwoToTensor z := rfl
 
 /-- The composite `⋀² ⟶ T² ⟶ Sym²` of morphisms of presheaves of modules is zero. -/
 theorem extTwoToTensorHom_comp_symQuotHom : extTwoToTensorHom F ≫ symQuotHom F 2 = 0 :=
-  hom_ext fun _ => ModuleCat.hom_ext (LinearMap.ext fun z =>
+  PresheafOfModules.hom_ext fun _ => ModuleCat.hom_ext (LinearMap.ext fun z =>
     TensorAlgebra.symQuot_extTwoToTensor z)
 
 /-- **The three-term complex `⋀² ⟶ T² ⟶ Sym²` of presheaves of modules.** -/
@@ -531,16 +534,17 @@ end PresheafOfModules
 /-! ### The two maps of sheaves of modules -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Sheafify
 
-open PresheafOfModules
+open PresheafOfModules _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   {Osharp : Sheaf J CommRingCat.{w}}
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  {G : SheafOfModules.{w} (toRingCat J Osharp)}
+  {G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
 
 /-- **The antisymmetriser `⋀²(F) ⟶ T²(F)` of sheaves of modules**: the sheafification of the
 sectionwise antisymmetriser, read through `SheafOfModules.exteriorPowerSheafifyIso` and
@@ -570,7 +574,7 @@ instance epi_symmetricPowerQuotHom (A : TensorExteriorSymmetricAlgebras J G) (n 
     Epi (symmetricPowerQuotHom J A n) := by
   have hadj : (PresheafOfModules.moduleSheafification J (𝟙 Osharp.obj)).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_adjunction
-      (PresheafOfModules.sheafificationAdjunction (toRingCatMap J (𝟙 Osharp.obj)))
+      (PresheafOfModules.sheafificationAdjunction (CategoryTheory.Sheaf.toRingCatMap J (𝟙 Osharp.obj)))
   rw [symmetricPowerQuotHom]
   infer_instance
 
@@ -587,3 +591,4 @@ end Sheafify
 end SheafOfModules
 
 end
+end Stacks

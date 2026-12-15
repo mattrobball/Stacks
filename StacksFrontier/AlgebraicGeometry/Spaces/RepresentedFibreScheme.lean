@@ -54,15 +54,17 @@ morphism of schemes presented by the canonical representative above `v` is
 * [Stacks Project, Tag 03BV](https://stacks.math.columbia.edu/tag/03BV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {W V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {W V : BigFppfOver B S hS}
 
 /-- The fibre of a morphism of represented algebraic spaces over a field-valued point of the
 target is represented by the fibre product formed in the site. -/
@@ -125,3 +127,4 @@ theorem isPullback_toScheme_fibre_schemePointRepresentative (α : W ⟶ V)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

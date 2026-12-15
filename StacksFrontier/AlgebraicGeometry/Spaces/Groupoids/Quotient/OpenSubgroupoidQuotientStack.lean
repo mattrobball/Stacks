@@ -195,15 +195,17 @@ u + 1}`; the universes of Stacks 03YK and of Stacks 06D7 are pinned accordingly.
 * [Stacks Project, Tag 0DU2](https://stacks.math.columbia.edu/tag/0DU2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-! ### The pre-relation cut out by a subspace of the arrow space -/
@@ -645,12 +647,13 @@ end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section SurjectiveOnObjects
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 universe uX uY uZ vX vY vZ
 
@@ -694,7 +697,7 @@ end SurjectiveOnObjects
 
 section QuotientSurjective
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
 /-- **The canonical map from the pointwise groupoid fibration to the quotient stack is surjective
@@ -706,7 +709,7 @@ pointwise groupoid fibration (part (1) of Stacks 044X). -/
 theorem isSurjectiveOnObjects_pointwiseToQuotientStack
     (G : GroupoidInAlgebraicSpaces C S hS A) :
     IsSurjectiveOnObjects C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
       (quotientStack G).p (pointwiseToQuotientStack G) := by
   refine isSurjectiveOnObjects_of_comp _ _ _ (pointwiseObjectInclusion G) _ ?_
     (isSurjectiveOnObjects_quotientStackProjection G)
@@ -721,8 +724,8 @@ theorem isSurjectiveOnObjects_quotientPointwiseMap
     {G H : GroupoidInAlgebraicSpaces C S hS A} (φ : GroupoidInAlgebraicSpaces.Hom G H)
     (hobj : IsIso φ.toGroupoidHom.mapObjects) :
     IsSurjectiveOnObjects C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
-      (presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)).p
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor H.toGroupoidInFunctors)).p
       (quotientPointwiseMap φ).toFunctor := by
   intro U hU y hy
   have hprop := (quotientPointwiseMapData φ).property.1 y.base
@@ -750,7 +753,7 @@ theorem isSurjectiveOnObjects_quotientStackMap
     IsSurjectiveOnObjects C S hS (quotientStack G).p (quotientStack H).p
       (quotientStackMap φ).toFunctor := by
   have hPK : IsSurjectiveOnObjects C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
       (quotientStack H).p
       ((quotientPointwiseMap φ).toFunctor ⋙ pointwiseToQuotientStack H) :=
     isSurjectiveOnObjects_comp C S hS _ _ _ _ _
@@ -758,7 +761,7 @@ theorem isSurjectiveOnObjects_quotientStackMap
       (isSurjectiveOnObjects_quotientPointwiseMap φ hobj)
       (isSurjectiveOnObjects_pointwiseToQuotientStack H)
   have hIF : IsSurjectiveOnObjects C S hS
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p
       (quotientStack H).p
       (pointwiseToQuotientStack G ⋙ (quotientStackMap φ).toFunctor) := by
     refine isSurjectiveOnObjects_of_natIso _ _
@@ -774,7 +777,7 @@ section Faithful
 
 universe u1 v1 w1 u2 u3 u4 v2
 
-open CategoryTheory.Functor CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Pseudofunctor
 open scoped CategoryTheory.Pseudofunctor.StrongTrans
 
 /-- **A locally injective morphism of sheaves of types is injective on sections.**  Local
@@ -837,17 +840,17 @@ private theorem faithful_of_locally_injective
     {D : Type u1} [Category.{v1} D]
     {A₁ : Type u2} {A₂ : Type u3} [Category.{w1} A₁] [Category.{w1} A₂]
     {p : A₁ ⥤ D} {q : A₂ ⥤ D} [p.IsFibered] [q.IsFibered]
-    {F : A₁ ⥤ A₂} (hF : p.IsFibredOneMorphism q F)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (J : GrothendieckTopology D) (hps : p.IsStack J) (hqs : q.IsStack J)
+    {F : A₁ ⥤ A₂} (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (J : GrothendieckTopology D) (hps : (CategoryTheory.Functor.IsStack p J)) (hqs : (CategoryTheory.Functor.IsStack q J))
     (hlocal : ∀ U (x y : p.Fiber U), ∃ R ∈ J U, ∀ {V} (f : V ⟶ U), R f →
-      Function.Injective ((fiberFunctorOfCompEq hF.comp_eq V).map :
-        (pullbackFiber p x f ⟶ pullbackFiber p y f) → _)) :
+      Function.Injective ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V).map :
+        (CategoryTheory.Functor.pullbackFiber p x f ⟶ CategoryTheory.Functor.pullbackFiber p y f) → _)) :
     F.Faithful := by
-  rw [IsFiberedInGroupoids.faithful_iff_forall_fiber p q hp hq F hF.comp_eq]
+  rw [CategoryTheory.Functor.IsFiberedInGroupoids.faithful_iff_forall_fiber p q hp hq F hF.comp_eq]
   intro U
   suffices hh : ∀ x y : p.Fiber U,
-      Function.Injective ((fiberFunctorOfCompEq hF.comp_eq U).map : (x ⟶ y) → _) from
+      Function.Injective ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).map : (x ⟶ y) → _) from
     ⟨fun {x y} {m n} hmn => hh x y hmn⟩
   intro x y
   obtain ⟨R, hR, hl⟩ := hlocal U x y
@@ -859,10 +862,10 @@ private theorem faithful_of_locally_injective
     (hps.isMorSheaf U x y) (hqs.isMorSheaf U _ _) (op (Over.mk (𝟙 U)))
   let e := (hF.mapPullbackFiberIso x (𝟙 U)).symm.homCongr
     (hF.mapPullbackFiberIso y (𝟙 U)).symm
-  have hh : Function.Injective ((fiberFunctorOfCompEq hF.comp_eq U).map :
-      (pullbackFiber p x (𝟙 U) ⟶ pullbackFiber p y (𝟙 U)) → _) :=
+  have hh : Function.Injective ((CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq U).map :
+      (CategoryTheory.Functor.pullbackFiber p x (𝟙 U) ⟶ CategoryTheory.Functor.pullbackFiber p y (𝟙 U)) → _) :=
     (e.injective.of_comp_iff _).1 hb
-  exact map_injective_of_iso _ (pullbackFiberIdIso x).symm (pullbackFiberIdIso y).symm hh
+  exact map_injective_of_iso _ (CategoryTheory.Functor.pullbackFiberIdIso x).symm (CategoryTheory.Functor.pullbackFiberIdIso y).symm hh
 
 /-- **The Grothendieck construction of a componentwise faithful strong transformation of
 pseudofunctors is faithful.**  Two arrows with the same image have the same component on the
@@ -905,11 +908,11 @@ private theorem faithful_of_locally_essImage
     [Category.{w1} A₀] [Category.{w1} A₁] [Category.{w1} A₂]
     {p₀ : A₀ ⥤ D} {p : A₁ ⥤ D} {q : A₂ ⥤ D} [p.IsFibered] [q.IsFibered]
     (I : A₀ ⥤ A₁) (hI : I ⋙ p = p₀) (hi : I.FullyFaithful)
-    {F : A₁ ⥤ A₂} (hF : p.IsFibredOneMorphism q F) (hIF : (I ⋙ F).Faithful)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (J : GrothendieckTopology D) (hps : p.IsStack J) (hqs : q.IsStack J)
+    {F : A₁ ⥤ A₂} (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F)) (hIF : (I ⋙ F).Faithful)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (J : GrothendieckTopology D) (hps : (CategoryTheory.Functor.IsStack p J)) (hqs : (CategoryTheory.Functor.IsStack q J))
     (hlocal : ∀ U (x : p.Fiber U), ∃ R ∈ J U, ∀ {V} (f : V ⟶ U), R f →
-      (fiberFunctorOfCompEq hI V).essImage (pullbackFiber p x f)) :
+      (CategoryTheory.Functor.fiberFunctorOfCompEq hI V).essImage (CategoryTheory.Functor.pullbackFiber p x f)) :
     F.Faithful := by
   apply faithful_of_locally_injective hF hp hq J hps hqs
   intro U x y
@@ -919,15 +922,15 @@ private theorem faithful_of_locally_essImage
   intro V f hf
   obtain ⟨a, ⟨ea⟩⟩ := hx f hf.1
   obtain ⟨b, ⟨eb⟩⟩ := hy f hf.2
-  let If := fiberFunctorOfCompEq hI V
-  let Ff := fiberFunctorOfCompEq hF.comp_eq V
+  let If := CategoryTheory.Functor.fiberFunctorOfCompEq hI V
+  let Ff := CategoryTheory.Functor.fiberFunctorOfCompEq hF.comp_eq V
   have : I.Full := hi.full
   have : I.Faithful := hi.faithful
   have : (I ⋙ F).Faithful := hIF
-  have : If.Full := Fiber.full_mapOfComp hI V
-  have : If.Faithful := Fiber.faithful_mapOfComp hI V
+  have : If.Full := CategoryTheory.Functor.Fiber.full_mapOfComp hI V
+  have : If.Faithful := CategoryTheory.Functor.Fiber.faithful_mapOfComp hI V
   have hw : (I ⋙ F) ⋙ q = p₀ := by rw [Functor.assoc, hF.comp_eq, hI]
-  have : (If ⋙ Ff).Faithful := Fiber.faithful_mapOfComp hw V
+  have : (If ⋙ Ff).Faithful := CategoryTheory.Functor.Fiber.faithful_mapOfComp hw V
   apply map_injective_of_iso Ff ea.symm eb.symm
   exact (Function.Injective.of_comp_iff' _
     ((FullyFaithful.ofFullyFaithful If).map_bijective a b)).1
@@ -937,10 +940,10 @@ end Faithful
 
 section QuotientFaithful
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS}
 
-open CategoryTheory.Functor CategoryTheory.Pseudofunctor
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Pseudofunctor
 open scoped CategoryTheory.Pseudofunctor.StrongTrans
 
 /-- **The evaluated functors of a morphism of groupoids in algebraic spaces whose map on arrow
@@ -981,7 +984,7 @@ faithful.**  Part (2) of Stacks 044X makes it fully faithful on every fibre, and
 turns that into full faithfulness. -/
 noncomputable def toQuotientStackFullyFaithful
     (G : GroupoidInAlgebraicSpaces C S hS A) : (toQuotientStack G).FullyFaithful := by
-  have h := (IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
+  have h := (CategoryTheory.Functor.IsFiberedInGroupoids.full_and_faithful_iff_forall_fiber
     (quotientPrestack G).p (quotientStack G).p
     (isFiberedInGroupoids_quotientPrestack G)
     (isFiberedInGroupoids_quotientStack G)
@@ -1023,7 +1026,7 @@ theorem faithful_quotientStackMap_of_evaluation_faithful
     ((quotientPrestackEquivalence H).fullyFaithfulFunctor.comp
       (toQuotientStackFullyFaithful H)).faithful
   have hPK : ((BasedNatTrans.forgetful
-      (presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
+      (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G.toGroupoidInFunctors))
       (quotientStack H)).obj
       (BasedFunctor.comp (quotientPointwiseMap φ) (pointwiseToQuotientStackBased H))).Faithful :=
     Faithful.comp (F := (quotientPointwiseMap φ).toFunctor)
@@ -1042,7 +1045,7 @@ theorem faithful_quotientStackMap_of_evaluation_faithful
   exact faithful_of_locally_essImage (toQuotientStack G)
     (isFibredOneMorphism_toQuotientStack G).comp_eq
     (toQuotientStackFullyFaithful G)
-    (IsFibredOneMorphism.of_isFiberedInGroupoids
+    (CategoryTheory.Functor.IsFibredOneMorphism.of_isFiberedInGroupoids
       (isFiberedInGroupoids_quotientStack H) (quotientStackMap φ).w)
     hEF (isFiberedInGroupoids_quotientStack G) (isFiberedInGroupoids_quotientStack H)
     (BigFppfOver.topology C S hS)
@@ -1067,7 +1070,7 @@ end QuotientFaithful
 
 section Transfer
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {A : AlgebraicSpaces C S hS} {G H : GroupoidInAlgebraicSpaces C S hS A}
 
 /-- **Naturality of the arrow map of a morphism of groupoids in algebraic spaces against the
@@ -1207,7 +1210,7 @@ end Transfer
 
 section Conclusions
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- **Stacks 04Y5, the implication (2) ⟹ (3), as a hypothesis**: a 1-morphism of categories
 fibred in groupoids over the big fppf site of `S` whose underlying functor is faithful is
@@ -1221,7 +1224,7 @@ library has only the surjective *étale* version.  Deliberately untagged, for th
 the absent implication of Stacks 04SZ is. -/
 abbrev Theorem04Y5 : Prop :=
   ∀ (𝒳 𝒴 : BasedCategory.{u + 1, u + 1} (BigFppfOver C S hS)),
-    𝒳.p.IsFiberedInGroupoids → 𝒴.p.IsFiberedInGroupoids →
+    (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p) → (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p) →
       ∀ f : 𝒳 ⥤ᵇ 𝒴, f.toFunctor.Faithful → IsRepresentableByAlgebraicSpaces C S hS f
 
 variable {C S hS} {A : AlgebraicSpaces C S hS}
@@ -1231,8 +1234,8 @@ of categories fibred in groupoids over the big fppf site of `S`.  This is the sh
 Stacks 03YK and Stacks 06D7 consume it. -/
 noncomputable def quotientStackMapCFGHom {G H : GroupoidInAlgebraicSpaces C S hS A}
     (φ : GroupoidInAlgebraicSpaces.Hom G H) :
-    CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) ⟶
-      CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (quotientStack G) (isFiberedInGroupoids_quotientStack G) ⟶
+      CategoryTheory.CatFiberedInGroupoids.mk (quotientStack H) (isFiberedInGroupoids_quotientStack H) :=
   Bicategory.InducedBicategory.mkHom (quotientStackMap φ)
 
 end Conclusions
@@ -1240,3 +1243,4 @@ end Conclusions
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

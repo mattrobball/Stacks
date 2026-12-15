@@ -70,15 +70,17 @@ through `CategoryTheory.ObjectProperty.homMk`.
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A closed immersion whose composite with a morphism locally of finite type is of finite
 presentation is itself of finite presentation.**
@@ -127,3 +129,4 @@ theorem isFinitePresentation_comp_iff_of_isClosedImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

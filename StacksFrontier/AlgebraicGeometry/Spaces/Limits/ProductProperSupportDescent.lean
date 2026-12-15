@@ -53,17 +53,19 @@ Stacks 0CZF and Stacks 07TZ part (3).
 * [Stacks Project, Tag 084W](https://stacks.math.columbia.edu/tag/084W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Properness over the base of a closed subset depends only on the subset. -/
 theorem IsProperOver.of_eq {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -74,8 +76,8 @@ theorem IsProperOver.of_eq {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   subst h
   exact hp
 
-variable {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] (hZ : B.Contains (⊤_ Scheme.{u}))
-  (T : Jᵒᵖ ⥤ BigFppfOver B S hS) [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
+variable {J : Type u} [Preorder J] [IsDirected J (· ≤ ·)] (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
+  (T : Jᵒᵖ ⥤ BigFppfOver B S hS) [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))]
   {c : Cone T} (hc : IsLimit c) (hcS : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c))
   (X₀ : AlgebraicSpaces B S hS) (j₀ : J)
   (hqc : IsQuasiCompactSpace B S hS (productSpace X₀ (T.obj (op j₀))).obj)
@@ -122,7 +124,7 @@ theorem siteContainsBaseChangeLimits_productMorphismDescentData :
   have : IsDirectedOrder J := inferInstance
   have : IsFiltered J := inferInstance
   (HasContainedChartLimits.of_relocalize hZ (HasContainedChartLimits.of_iso
-    (Functor.isoWhiskerLeft T (OverShriek.relocalizeYonedaIso (integersMap B S hS hZ)))
+    (Functor.isoWhiskerLeft T (CategoryTheory.OverShriek.relocalizeYonedaIso (integersMap B S hS hZ)))
     (HasContainedChartLimits.of_isLimit_toScheme (T ⋙ Over.map (integersMap B S hS hZ))
       (c := (Over.map (integersMap B S hS hZ)).mapCone c) hcS))).siteContainsBaseChangeLimits
 
@@ -159,7 +161,7 @@ theorem productSourceAtIso_hom_comp (i : J) (hi : j₀ ≤ i) :
 /-- The section `h_{T i} ⟶ h_{T i} ×_{h_{T j₀}} h_{T j₀}` of the first projection. -/
 noncomputable def stageTargetLift (i : J) (hi : j₀ ≤ i) :
     yoneda.obj (T.obj (op i)) ⟶
-      pullback (yoneda.map (T.map (homOfLE hi).op)) (𝟙 (yoneda.obj (T.obj (op j₀)))) :=
+      Limits.pullback (yoneda.map (T.map (homOfLE hi).op)) (𝟙 (yoneda.obj (T.obj (op j₀)))) :=
   pullback.lift (𝟙 _) (yoneda.map (T.map (homOfLE hi).op)) (by simp)
 
 /-- The section `stageTargetLift` is an isomorphism. -/
@@ -210,14 +212,14 @@ noncomputable def productLimitIso :
     yoneda.obj c.pt ≅ limit (T ⋙ yoneda) :=
   (isLimitOfPreserves yoneda hc).conePointUniqueUpToIso (limit.isLimit _)
 
-omit [IsDirected J (· ≤ ·)] [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))] in
+omit [IsDirected J (· ≤ ·)] [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))] in
 /-- The isomorphism `productLimitIso` followed by the projection to `h_{T j}` is the map induced
 by `c.pt ⟶ T j`. -/
 theorem productLimitIso_hom_π (j : Jᵒᵖ) :
     (productLimitIso T hc).hom ≫ limit.π (T ⋙ yoneda) j = yoneda.map (c.π.app j) :=
   (isLimitOfPreserves yoneda hc).conePointUniqueUpToIso_hom_comp (limit.isLimit _) j
 
-omit [IsDirected J (· ≤ ·)] [∀ i, IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))] in
+omit [IsDirected J (· ≤ ·)] [∀ i, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.obj i))] in
 /-- The inverse of `productLimitIso` followed by the map induced by `c.pt ⟶ T j` is the projection
 to `h_{T j}`. -/
 theorem productLimitIso_inv_map (j : Jᵒᵖ) :
@@ -253,7 +255,7 @@ theorem productSourceLimitIso_hom_comp :
 /-- The comparison `Y ⟶ h_{c.pt}` of the target at the limit of the product situation. -/
 noncomputable def productTargetLimitHom :
     productTargetLimitSpace hZ T hc X₀ j₀ hqc hqs ⟶ schemeSpace c.pt :=
-  ObjectProperty.homMk (show pullback (limit.π (T ⋙ yoneda) (op j₀))
+  ObjectProperty.homMk (show Limits.pullback (limit.π (T ⋙ yoneda) (op j₀))
       (𝟙 (yoneda.obj (T.obj (op j₀)))) ⟶ yoneda.obj c.pt from
     pullback.fst _ _ ≫ (productLimitIso T hc).inv)
 
@@ -289,7 +291,7 @@ along the composite. -/
 private theorem preimage_supportOfSheaf_modulePullback_eq {A A' X : AlgebraicSpaces B S hS}
     (e : A ⟶ A') (g : A' ⟶ X) (h : A ⟶ X) (he : e ≫ g =
         h) (G : Modules.{u, u} B S hS X.obj X.property)
-    (hG : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G) :
     pointsMap B S hS _ e.hom ⁻¹' supportOfSheaf B S hS A'.obj
         ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g).obj G)) =
       supportOfSheaf B S hS A.obj
@@ -310,7 +312,7 @@ theorem exists_hasProperSupport_productSpaceMap
     (hlft : IsLocallyOfFiniteType B S hS (productSpaceFst X₀ (T.obj (op j₀))).hom)
     (G : Modules.{u, u} B S hS (productSpace X₀ (T.obj (op j₀))).obj
       (productSpace X₀ (T.obj (op j₀))).property)
-    (hG : G.IsQuasicoherentOnSite) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (hGft : SheafOfModules.IsFiniteTypeOnSite G)
     (hlftL : IsLocallyOfFiniteType B S hS (productSpaceFst X₀ c.pt).hom)
     (hprop : HasProperSupport B S hS (productSpace X₀ c.pt).property (schemeSpace c.pt).property
       (productSpaceFst X₀ c.pt).hom hlftL ((SheafOfModules.toSheaf _).obj
@@ -349,3 +351,4 @@ theorem exists_hasProperSupport_productSpaceMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

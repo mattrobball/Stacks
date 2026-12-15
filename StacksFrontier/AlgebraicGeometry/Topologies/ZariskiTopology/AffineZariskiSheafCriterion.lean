@@ -52,78 +52,78 @@ variable (X : Scheme.{u})
 
 /-- The standard open cut out by a product of two sections of an affine open is contained in the
 standard open cut out by the first of them. -/
-private lemma affineBasisOpen_mul_le_left (U : X.affineOpens) (f g : Γ(X, U.val)) :
-    (Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-      (Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj := by
+private lemma _root_.Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_left (U : X.affineOpens) (f g : Γ(X, U.val)) :
+    (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj := by
   change X.basicOpen (f * g) ≤ X.basicOpen f
   rw [X.basicOpen_mul]
   exact inf_le_left
 
 /-- The standard open cut out by a product of two sections of an affine open is contained in the
 standard open cut out by the second of them. -/
-private lemma affineBasisOpen_mul_le_right (U : X.affineOpens) (f g : Γ(X, U.val)) :
-    (Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
-      (Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj := by
+private lemma _root_.Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_right (U : X.affineOpens) (f g : Γ(X, U.val)) :
+    (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj := by
   change X.basicOpen (f * g) ≤ X.basicOpen g
   rw [X.basicOpen_mul]
   exact inf_le_right
 
 /-- The standard open cut out by a section of an affine open is contained in that affine
 open. -/
-private lemma affineBasisOpen_affineBasicOpen_le (U : X.affineOpens) (f : Γ(X, U.val)) :
-    (Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj ≤
-      (Scheme.affineBasisOpen X U).obj :=
+private lemma _root_.Stacks.AlgebraicGeometry.affineBasisOpen_affineBasicOpen_le (U : X.affineOpens) (f : Γ(X, U.val)) :
+    (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj ≤
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U).obj :=
   X.affineBasicOpen_le f
 
 /-- The standard-pair gluing condition for a presheaf on the affine-open basis: over an affine
 open presented as the union of the two standard opens cut out by `f` and `g`, a pair of sections
 agreeing on the standard open cut out by `f * g` glues to a unique section. -/
-private def StandardPairGluing (G : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v) : Prop :=
+private def _root_.Stacks.AlgebraicGeometry.StandardPairGluing (G : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v) : Prop :=
   ∀ (U : X.affineOpens) (f g : Γ(X, U.val))
     (_hcov : U.val = X.basicOpen f ⊔ X.basicOpen g)
-    (s : G.obj (op (Scheme.affineBasisOpen X (X.affineBasicOpen f))))
-    (t : G.obj (op (Scheme.affineBasisOpen X (X.affineBasicOpen g)))),
-    basisRestrictMap X.affineOpens G (affineBasisOpen_mul_le_left X U f g) s =
-      basisRestrictMap X.affineOpens G (affineBasisOpen_mul_le_right X U f g) t →
-    ∃! r : G.obj (op (Scheme.affineBasisOpen X U)),
-      (basisRestrictMap X.affineOpens G (affineBasisOpen_affineBasicOpen_le X U f) r = s) ∧
-      (basisRestrictMap X.affineOpens G (affineBasisOpen_affineBasicOpen_le X U g) r = t)
+    (s : G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f))))
+    (t : G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)))),
+    basisRestrictMap X.affineOpens G (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_left X U f g) s =
+      basisRestrictMap X.affineOpens G (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_right X U f g) t →
+    ∃! r : G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U)),
+      (basisRestrictMap X.affineOpens G (Stacks.AlgebraicGeometry.affineBasisOpen_affineBasicOpen_le X U f) r = s) ∧
+      (basisRestrictMap X.affineOpens G (Stacks.AlgebraicGeometry.affineBasisOpen_affineBasicOpen_le X U g) r = t)
 
 variable (G : (BasisCat X.affineOpens)ᵒᵖ ⥤ Type v)
 
 /-- A cover of an affine open by affine opens is refined by finitely many standard opens that
 cover it. -/
-private lemma exists_basicOpen_refinement_affineBasis (affine : X.affineOpens) {ι : Type*}
+private lemma _root_.Stacks.AlgebraicGeometry.exists_basicOpen_refinement_affineBasis (affine : X.affineOpens) {ι : Type*}
     (cover : ι → BasisCat X.affineOpens) (hcover : (⨆ index, (cover index).obj) = affine.val) :
     ∃ (count : ℕ) (functions : Fin count → Γ(X, affine.val)) (indices : Fin count → ι),
       (⨆ index, X.basicOpen (functions index)) = affine.val ∧ ∀ index,
-        (Scheme.affineBasisOpen X (X.affineBasicOpen (functions index))).obj ≤
+        (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (functions index))).obj ≤
           (cover (indices index)).obj :=
-  Scheme.exists_finite_basicOpen_refinement_affine affine.property
+  Stacks.AlgebraicGeometry.Scheme.exists_finite_basicOpen_refinement_affine affine.property
     (fun index => (cover index).obj) hcover.ge
 
 /-- Restrictions of two sections to the standard opens cut out by `f` and `g` agree on the
 standard open cut out by `f * g` as soon as the sections agree there. -/
-private lemma basisRestrictMap_mul_eq (affine : X.affineOpens) (f g : Γ(X, affine.val))
+private lemma _root_.Stacks.AlgebraicGeometry.basisRestrictMap_mul_eq (affine : X.affineOpens) (f g : Γ(X, affine.val))
     {V W : BasisCat X.affineOpens} (v : G.obj (op V)) (w : G.obj (op W))
-    (hf : (Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj ≤ V.obj)
-    (hg : (Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj ≤ W.obj)
-    (h : ∀ (hv : (Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤ V.obj)
-      (hw : (Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤ W.obj),
+    (hf : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen f)).obj ≤ V.obj)
+    (hg : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen g)).obj ≤ W.obj)
+    (h : ∀ (hv : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤ V.obj)
+      (hw : (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (f * g))).obj ≤ W.obj),
       basisRestrictMap X.affineOpens G hv v = basisRestrictMap X.affineOpens G hw w) :
-    basisRestrictMap X.affineOpens G (affineBasisOpen_mul_le_left X affine f g)
+    basisRestrictMap X.affineOpens G (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_left X affine f g)
         (basisRestrictMap X.affineOpens G hf v) =
-      basisRestrictMap X.affineOpens G (affineBasisOpen_mul_le_right X affine f g)
+      basisRestrictMap X.affineOpens G (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_right X affine f g)
         (basisRestrictMap X.affineOpens G hg w) := by
-  rw [Scheme.basisRestrictMap_comp, Scheme.basisRestrictMap_comp]
+  rw [Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp]
   exact h _ _
 
 /-- A section of a presheaf on the affine-open basis satisfying the empty-open and standard-pair
 gluing conditions is determined by its restrictions to any cover of an affine open by affine
 opens. -/
-private lemma affineBasis_sections_ext
-    (hempty : ∃! _s : G.obj (op (Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
-    (hpair : StandardPairGluing X G)
+private lemma _root_.Stacks.AlgebraicGeometry.affineBasis_sections_ext
+    (hempty : ∃! _s : G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
+    (hpair : Stacks.AlgebraicGeometry.StandardPairGluing X G)
     {U : BasisCat X.affineOpens} {ι : Type*} (cover : ι → BasisCat X.affineOpens)
     (hcover : (⨆ index, (cover index).obj) = U.obj)
     {first second : G.obj (op U)}
@@ -135,35 +135,35 @@ private lemma affineBasis_sections_ext
   classical
   let affine : X.affineOpens := ⟨U.obj, U.property⟩
   obtain ⟨count, functions, indices, refinementCover, refinementLe'⟩ :=
-    exists_basicOpen_refinement_affineBasis X affine cover hcover
+    Stacks.AlgebraicGeometry.exists_basicOpen_refinement_affineBasis X affine cover hcover
   let sections : ∀ index : Fin count,
-      G.obj (op (Scheme.affineBasisOpen X (X.affineBasicOpen (functions index)))) :=
+      G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (functions index)))) :=
     fun index => basisRestrictMap X.affineOpens G
-      (affineBasisOpen_affineBasicOpen_le X affine (functions index)) first
+      (Stacks.AlgebraicGeometry.affineBasisOpen_affineBasicOpen_le X affine (functions index)) first
   have compatibility : ∀ firstIndex secondIndex,
       basisRestrictMap X.affineOpens G
-          (affineBasisOpen_mul_le_left X affine (functions firstIndex)
+          (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_left X affine (functions firstIndex)
             (functions secondIndex)) (sections firstIndex) =
         basisRestrictMap X.affineOpens G
-          (affineBasisOpen_mul_le_right X affine (functions firstIndex)
+          (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_right X affine (functions firstIndex)
             (functions secondIndex)) (sections secondIndex) := fun _ _ =>
-    basisRestrictMap_mul_eq X G affine _ _ first first _ _ fun _ _ => rfl
-  obtain ⟨glued, gluing, unique⟩ := Scheme.finite_basicOpen_glue X G hempty hpair
+    Stacks.AlgebraicGeometry.basisRestrictMap_mul_eq X G affine _ _ first first _ _ fun _ _ => rfl
+  obtain ⟨glued, gluing, unique⟩ := Stacks.AlgebraicGeometry.Scheme.finite_basicOpen_glue X G hempty hpair
     affine count functions refinementCover sections compatibility
   refine (unique first fun _ => rfl).trans (unique second fun index => ?_).symm
   dsimp only [sections]
-  simpa only [Scheme.basisRestrictMap_comp] using (congrArg
+  simpa only [Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp] using (congrArg
     (basisRestrictMap X.affineOpens G
-      (V := Scheme.affineBasisOpen X (X.affineBasicOpen (functions index)))
+      (V := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (functions index)))
       (refinementLe' index))
     (agreement (indices index))).symm
 
 /-- A presheaf on the affine-open basis satisfying the empty-open and standard-pair gluing
 conditions glues a compatible family of sections over any cover of an affine open by affine
 opens, uniquely. -/
-private lemma affineBasis_sections_glue
-    (hempty : ∃! _s : G.obj (op (Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
-    (hpair : StandardPairGluing X G)
+private lemma _root_.Stacks.AlgebraicGeometry.affineBasis_sections_glue
+    (hempty : ∃! _s : G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
+    (hpair : Stacks.AlgebraicGeometry.StandardPairGluing X G)
     {U : BasisCat X.affineOpens} {ι : Type*} (cover : ι → BasisCat X.affineOpens)
     (hcover : (⨆ index, (cover index).obj) = U.obj)
     (sections : ∀ index, G.obj (op (cover index)))
@@ -179,21 +179,21 @@ private lemma affineBasis_sections_glue
   classical
   let affine : X.affineOpens := ⟨U.obj, U.property⟩
   obtain ⟨count, functions, indices, refinementCover, refinementLe'⟩ :=
-    exists_basicOpen_refinement_affineBasis X affine cover hcover
+    Stacks.AlgebraicGeometry.exists_basicOpen_refinement_affineBasis X affine cover hcover
   let refinedSections : ∀ index : Fin count,
-      G.obj (op (Scheme.affineBasisOpen X (X.affineBasicOpen (functions index)))) :=
+      G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (functions index)))) :=
     fun index =>
       basisRestrictMap X.affineOpens G (refinementLe' index) (sections (indices index))
   have refinedCompatibility : ∀ firstIndex secondIndex,
       basisRestrictMap X.affineOpens G
-          (affineBasisOpen_mul_le_left X affine (functions firstIndex)
+          (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_left X affine (functions firstIndex)
             (functions secondIndex)) (refinedSections firstIndex) =
         basisRestrictMap X.affineOpens G
-          (affineBasisOpen_mul_le_right X affine (functions firstIndex)
+          (Stacks.AlgebraicGeometry.affineBasisOpen_mul_le_right X affine (functions firstIndex)
             (functions secondIndex)) (refinedSections secondIndex) := fun _ _ =>
-    basisRestrictMap_mul_eq X G affine _ _ _ _ _ _ fun _ _ =>
+    Stacks.AlgebraicGeometry.basisRestrictMap_mul_eq X G affine _ _ _ _ _ _ fun _ _ =>
       compatibility _ _ _ _ _
-  obtain ⟨glued, gluing, unique⟩ := Scheme.finite_basicOpen_glue X G hempty hpair
+  obtain ⟨glued, gluing, unique⟩ := Stacks.AlgebraicGeometry.Scheme.finite_basicOpen_glue X G hempty hpair
     affine count functions refinementCover refinedSections refinedCompatibility
   have gluedRestriction : ∀ index,
       basisRestrictMap X.affineOpens G
@@ -214,13 +214,13 @@ private lemma affineBasis_sections_glue
       change (⨆ refinedIndex, X.basicOpen (localFunctions refinedIndex)) = (cover index).obj
       simp only [localBasic, ← inf_iSup_eq, refinementCover]
       exact inf_eq_left.mpr localLe
-    apply affineBasis_sections_ext X G hempty hpair
-      (fun refinedIndex => Scheme.affineBasisOpen X
+    apply Stacks.AlgebraicGeometry.affineBasis_sections_ext X G hempty hpair
+      (fun refinedIndex => Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X
         (X.affineBasicOpen (localFunctions refinedIndex))) localCover
     intro refinedIndex
-    let localOpen := Scheme.affineBasisOpen X (X.affineBasicOpen (localFunctions refinedIndex))
+    let localOpen := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (localFunctions refinedIndex))
     have localRefinementLe : localOpen.obj ≤
-        (Scheme.affineBasisOpen X (X.affineBasicOpen (functions refinedIndex))).obj := by
+        (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (functions refinedIndex))).obj := by
       change X.basicOpen (localFunctions refinedIndex) ≤ X.basicOpen (functions refinedIndex)
       rw [localBasic]
       exact inf_le_right
@@ -231,26 +231,26 @@ private lemma affineBasis_sections_glue
     calc
       _ = basisRestrictMap X.affineOpens G localRefinementLe
           (basisRestrictMap X.affineOpens G
-            (affineBasisOpen_affineBasicOpen_le X affine (functions refinedIndex)) glued) := by
-        rw [Scheme.basisRestrictMap_comp, Scheme.basisRestrictMap_comp]
+            (Stacks.AlgebraicGeometry.affineBasisOpen_affineBasicOpen_le X affine (functions refinedIndex)) glued) := by
+        rw [Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp, Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp]
       _ = basisRestrictMap X.affineOpens G localRefinementLe
           (refinedSections refinedIndex) := congrArg _ (gluing refinedIndex)
       _ = basisRestrictMap X.affineOpens G
           (localRefinementLe.trans (refinementLe' refinedIndex))
           (sections (indices refinedIndex)) := by
         dsimp only [refinedSections]
-        rw [Scheme.basisRestrictMap_comp]
+        rw [Stacks.AlgebraicGeometry.Scheme.basisRestrictMap_comp]
       _ = basisRestrictMap X.affineOpens G localCoverLe (sections index) :=
         compatibility (indices refinedIndex) index localOpen _ _
   exact ⟨glued, gluedRestriction, fun other otherRestriction =>
-    affineBasis_sections_ext X G hempty hpair cover hcover
+    Stacks.AlgebraicGeometry.affineBasis_sections_ext X G hempty hpair cover hcover
       fun index => (otherRestriction index).trans (gluedRestriction index).symm⟩
 
 /-- A presheaf on the affine-open basis satisfying the empty-open and standard-pair gluing
 conditions satisfies the sheaf condition for every cover of an affine open by affine opens. -/
-private lemma isSheafFor_affineBasis_cover
-    (hempty : ∃! _s : G.obj (op (Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
-    (hpair : StandardPairGluing X G)
+private lemma _root_.Stacks.AlgebraicGeometry.isSheafFor_affineBasis_cover
+    (hempty : ∃! _s : G.obj (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True)
+    (hpair : Stacks.AlgebraicGeometry.StandardPairGluing X G)
     {U : BasisCat X.affineOpens} {ι : Type w} (cover : ι → BasisCat X.affineOpens)
     (arrows : ∀ index, cover index ⟶ U)
     (hcover : (⨆ index, (cover index).obj) = U.obj) :
@@ -260,7 +260,7 @@ private lemma isSheafFor_affineBasis_cover
     exact Subsingleton.elim _ _
   rw [Presieve.isSheafFor_arrows_iff]
   intro sections compatibility
-  obtain ⟨value, gluing, unique⟩ := affineBasis_sections_glue X G hempty hpair
+  obtain ⟨value, gluing, unique⟩ := Stacks.AlgebraicGeometry.affineBasis_sections_glue X G hempty hpair
     cover hcover sections (fun firstIndex secondIndex V firstLe secondLe =>
       compatibility firstIndex secondIndex V (basisHom X.affineOpens firstLe)
         (basisHom X.affineOpens secondLe) (hom_eq _ _))
@@ -273,24 +273,24 @@ private lemma isSheafFor_affineBasis_cover
 
 end Basis
 
-variable (B : BigZariskiSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
 
 /-! ### The small affine Zariski site as the affine-open basis -/
 
 /-- The small affine Zariski site of `X` is the category of affine opens of `X`: an object is
 sent to the open image of its structure morphism. -/
-noncomputable def smallAffineZariskiEquivAffineBasis :
-    SmallAffineZariski B X hX ≌ BasisCat X.affineOpens := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis :
+    Stacks.AlgebraicGeometry.SmallAffineZariski B X hX ≌ BasisCat X.affineOpens := by
   letI : (basisProp X.affineOpens).IsClosedUnderIsomorphisms := ⟨by
     intro source target iso hsource
     have heq : source = target := le_antisymm (leOfHom iso.hom) (leOfHom iso.inv)
     simpa only [← heq] using hsource⟩
-  exact (smallZariskiSiteEquiv B X hX).congrFullSubcategory
-    (P := SmallZariski.IsAffine B X hX) (Q := basisProp X.affineOpens) (by
+  exact (Stacks.AlgebraicGeometry.smallZariskiSiteEquiv B X hX).congrFullSubcategory
+    (P := Stacks.AlgebraicGeometry.SmallZariski.IsAffine B X hX) (Q := basisProp X.affineOpens) (by
       ext object
-      change IsAffineOpen (smallZariskiOpenImmersion B X hX object).opensRange ↔
-        IsAffine ((SmallZariski.toScheme B X hX).obj object)
-      let immersion := smallZariskiOpenImmersion B X hX object
+      change IsAffineOpen (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX object).opensRange ↔
+        IsAffine ((Stacks.AlgebraicGeometry.SmallZariski.toScheme B X hX).obj object)
+      let immersion := Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX object
       constructor
       · intro hopen
         exact (IsAffine.iff_of_isIso immersion.isoOpensRange.hom).2 hopen
@@ -299,12 +299,12 @@ noncomputable def smallAffineZariskiEquivAffineBasis :
         exact isAffineOpen_opensRange immersion)
 
 /-- An affine open of `X`, viewed as an object of the small affine Zariski site of `X`. -/
-noncomputable def affineBasisToSmallAffineZariski :
-    BasisCat X.affineOpens ⥤ SmallAffineZariski B X hX where
+noncomputable def _root_.Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski :
+    BasisCat X.affineOpens ⥤ Stacks.AlgebraicGeometry.SmallAffineZariski B X hX where
   obj U :=
     ⟨⟨Over.mk (ObjectProperty.homMk
       (X := ⟨Scheme.Opens.toScheme (X := X) U.obj,
-        Scheme.size_lt_of_isOpenImmersion (Scheme.Opens.ι (X := X) U.obj) hX⟩)
+        Stacks.AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (Scheme.Opens.ι (X := X) U.obj) hX⟩)
       (Y := ⟨X, hX⟩) (Scheme.Opens.ι (X := X) U.obj)), by
         change IsOpenImmersion (Scheme.Opens.ι (X := X) U.obj)
         infer_instance⟩,
@@ -329,111 +329,111 @@ noncomputable def affineBasisToSmallAffineZariski :
 
 /-- The scheme of an affine open viewed in the small affine Zariski site is the open subscheme
 it cuts out. -/
-lemma affineBasisToSmallAffineZariski_toScheme_obj (U : BasisCat X.affineOpens) :
-    (SmallAffineZariski.toScheme B X hX).obj
-      ((affineBasisToSmallAffineZariski B X hX).obj U) =
+lemma _root_.Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski_toScheme_obj (U : BasisCat X.affineOpens) :
+    (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).obj
+      ((Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).obj U) =
         Scheme.Opens.toScheme (X := X) U.obj := rfl
 
 /-- An inclusion of affine opens viewed in the small affine Zariski site is the inclusion of the
 corresponding open subschemes. -/
-lemma affineBasisToSmallAffineZariski_toScheme_map
+lemma _root_.Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski_toScheme_map
     {U V : BasisCat X.affineOpens} (arrow : U ⟶ V) :
-    (SmallAffineZariski.toScheme B X hX).map
-      ((affineBasisToSmallAffineZariski B X hX).map arrow) = X.homOfLE arrow.hom.le :=
+    (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).map
+      ((Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).map arrow) = X.homOfLE arrow.hom.le :=
   rfl
 
 /-- A morphism in the small affine Zariski site is determined by its source and target: its
 scheme map is cut out by the structure morphism of the target, which is a monomorphism. -/
-lemma smallAffineZariski_hom_ext {U V : SmallAffineZariski B X hX} (first second : U ⟶ V) :
+lemma _root_.Stacks.AlgebraicGeometry.smallAffineZariski_hom_ext {U V : Stacks.AlgebraicGeometry.SmallAffineZariski B X hX} (first second : U ⟶ V) :
     first = second := by
-  apply (SmallAffineZariski.toScheme B X hX).map_injective
-  apply (cancel_mono (smallZariskiOpenImmersion B X hX V.obj)).mp
-  exact (smallZariskiOpenImmersion_comp B X hX first.hom).trans
-    (smallZariskiOpenImmersion_comp B X hX second.hom).symm
+  apply (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).map_injective
+  apply (cancel_mono (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX V.obj)).mp
+  exact (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion_comp B X hX first.hom).trans
+    (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion_comp B X hX second.hom).symm
 
 /-- The affine open attached to an object of the small affine Zariski site is the open image of
 its structure morphism. -/
-lemma smallAffineZariskiEquivAffineBasis_obj (U : SmallAffineZariski B X hX) :
-    ((smallAffineZariskiEquivAffineBasis B X hX).functor.obj U).obj =
-      (smallZariskiOpenImmersion B X hX U.obj).opensRange := rfl
+lemma _root_.Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis_obj (U : Stacks.AlgebraicGeometry.SmallAffineZariski B X hX) :
+    ((Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX).functor.obj U).obj =
+      (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX U.obj).opensRange := rfl
 
 /-- Viewing an object of the small affine Zariski site as an affine open and back recovers the
 object. -/
-noncomputable def smallAffineZariskiAffineBasisCounitIso :
-    (smallAffineZariskiEquivAffineBasis B X hX).functor ⋙
-      affineBasisToSmallAffineZariski B X hX ≅ 𝟭 (SmallAffineZariski B X hX) := by
-  let component : ∀ U : SmallAffineZariski B X hX,
-      ((smallAffineZariskiEquivAffineBasis B X hX).functor ⋙
-        affineBasisToSmallAffineZariski B X hX).obj U ≅ U := fun U =>
+noncomputable def _root_.Stacks.AlgebraicGeometry.smallAffineZariskiAffineBasisCounitIso :
+    (Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX).functor ⋙
+      Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX ≅ 𝟭 (Stacks.AlgebraicGeometry.SmallAffineZariski B X hX) := by
+  let component : ∀ U : Stacks.AlgebraicGeometry.SmallAffineZariski B X hX,
+      ((Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX).functor ⋙
+        Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).obj U ≅ U := fun U =>
     ObjectProperty.isoMk _ (ObjectProperty.isoMk _ (Over.isoMk
       (ObjectProperty.isoMk _
-        (smallZariskiOpenImmersion B X hX U.obj).isoOpensRange.symm)
+        (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX U.obj).isoOpensRange.symm)
       (by
         apply ObjectProperty.hom_ext
-        change (smallZariskiOpenImmersion B X hX U.obj).isoOpensRange.inv ≫
-          smallZariskiOpenImmersion B X hX U.obj = _
+        change (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX U.obj).isoOpensRange.inv ≫
+          Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX U.obj = _
         exact Scheme.Hom.isoOpensRange_inv_comp _)))
   exact NatIso.ofComponents component
-    (fun _ => smallAffineZariski_hom_ext B X hX _ _)
+    (fun _ => Stacks.AlgebraicGeometry.smallAffineZariski_hom_ext B X hX _ _)
 
 /-- Viewing affine opens of `X` as objects of the small affine Zariski site is an
 equivalence. -/
-instance affineBasisToSmallAffineZariski_isEquivalence :
-    (affineBasisToSmallAffineZariski B X hX).IsEquivalence := by
-  let equivalence := smallAffineZariskiEquivAffineBasis B X hX
+instance _root_.Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski_isEquivalence :
+    (Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).IsEquivalence := by
+  let equivalence := Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX
   let _ : equivalence.functor.IsEquivalence := equivalence.isEquivalence_functor
-  let _ : (equivalence.functor ⋙ affineBasisToSmallAffineZariski B X hX).IsEquivalence :=
-    Functor.isEquivalence_of_iso (smallAffineZariskiAffineBasisCounitIso B X hX).symm
+  let _ : (equivalence.functor ⋙ Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).IsEquivalence :=
+    Functor.isEquivalence_of_iso (Stacks.AlgebraicGeometry.smallAffineZariskiAffineBasisCounitIso B X hX).symm
   exact Functor.isEquivalence_of_comp_left equivalence.functor _
 
 /-- A family of maps in the small affine Zariski site whose schemes cover the target has open
 images covering the affine open attached to the target. -/
-lemma iSup_smallAffineZariskiEquivAffineBasis_obj
-    {U : SmallAffineZariski B X hX} (E : PreZeroHypercover.{u + 1} U)
-    (hE : (E.map (SmallAffineZariski.toScheme B X hX)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((SmallAffineZariski.toScheme B X hX).obj U)) :
-    (⨆ index, ((smallAffineZariskiEquivAffineBasis B X hX).functor.obj (E.X index)).obj) =
-      ((smallAffineZariskiEquivAffineBasis B X hX).functor.obj U).obj := by
-  let immersion := smallZariskiOpenImmersion B X hX U.obj
-  let cover : ((SmallAffineZariski.toScheme B X hX).obj U).OpenCover :=
-    ⟨E.map (SmallAffineZariski.toScheme B X hX), hE⟩
+lemma _root_.Stacks.AlgebraicGeometry.iSup_smallAffineZariskiEquivAffineBasis_obj
+    {U : Stacks.AlgebraicGeometry.SmallAffineZariski B X hX} (E : PreZeroHypercover.{u + 1} U)
+    (hE : (E.map (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX)).presieve₀ ∈
+      Scheme.zariskiPrecoverage ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).obj U)) :
+    (⨆ index, ((Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX).functor.obj (E.X index)).obj) =
+      ((Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX).functor.obj U).obj := by
+  let immersion := Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX U.obj
+  let cover : ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).obj U).OpenCover :=
+    ⟨E.map (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX), hE⟩
   have : ∀ index, IsOpenImmersion
-      ((SmallAffineZariski.toScheme B X hX).map (E.f index)) :=
+      ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).map (E.f index)) :=
     fun index => cover.map_prop index
   have h := congrArg (immersion ''ᵁ ·) cover.iSup_opensRange
-  change (⨆ index, (smallZariskiOpenImmersion B X hX
+  change (⨆ index, (Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX
     (E.X index).obj).opensRange) = immersion.opensRange
   change (immersion ''ᵁ ⨆ index,
-    ((SmallAffineZariski.toScheme B X hX).map (E.f index)).opensRange) =
+    ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).map (E.f index)).opensRange) =
       immersion ''ᵁ ⊤ at h
   rw [Scheme.Hom.image_iSup, Scheme.Hom.image_top_eq_opensRange] at h
   simpa only [← Scheme.Hom.opensRange_comp, immersion,
-    show ∀ index, (SmallAffineZariski.toScheme B X hX).map (E.f index) ≫
-      smallZariskiOpenImmersion B X hX U.obj =
-        smallZariskiOpenImmersion B X hX (E.X index).obj from
-      fun index => smallZariskiOpenImmersion_comp B X hX (E.f index).hom] using h
+    show ∀ index, (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).map (E.f index) ≫
+      Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX U.obj =
+        Stacks.AlgebraicGeometry.smallZariskiOpenImmersion B X hX (E.X index).obj from
+      fun index => Stacks.AlgebraicGeometry.smallZariskiOpenImmersion_comp B X hX (E.f index).hom] using h
 
 /-! ### From the affine-open basis to the small affine Zariski site -/
 
 /-- A presheaf on the small affine Zariski site satisfying the sheaf condition for the covers of
 an affine open by affine opens satisfies it for every covering family of the site. -/
-lemma isSheafFor_smallAffineZariski_cover
-    (F : (SmallAffineZariski B X hX)ᵒᵖ ⥤ Type v)
+lemma _root_.Stacks.AlgebraicGeometry.isSheafFor_smallAffineZariski_cover
+    (F : (Stacks.AlgebraicGeometry.SmallAffineZariski B X hX)ᵒᵖ ⥤ Type v)
     (hbasis : ∀ {W : BasisCat X.affineOpens} {ι : Type (u + 1)}
       (cover : ι → BasisCat X.affineOpens) (arrows : ∀ index, cover index ⟶ W),
       (⨆ index, (cover index).obj) = W.obj →
-      Presieve.IsSheafFor ((affineBasisToSmallAffineZariski B X hX).op ⋙ F)
+      Presieve.IsSheafFor ((Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).op ⋙ F)
         (Presieve.ofArrows cover arrows))
-    {U : SmallAffineZariski B X hX} (E : PreZeroHypercover.{u + 1} U)
-    (hE : (E.map (SmallAffineZariski.toScheme B X hX)).presieve₀ ∈
-      Scheme.zariskiPrecoverage ((SmallAffineZariski.toScheme B X hX).obj U)) :
+    {U : Stacks.AlgebraicGeometry.SmallAffineZariski B X hX} (E : PreZeroHypercover.{u + 1} U)
+    (hE : (E.map (Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX)).presieve₀ ∈
+      Scheme.zariskiPrecoverage ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).obj U)) :
     Presieve.IsSheafFor F E.presieve₀ := by
-  let equivalence := smallAffineZariskiEquivAffineBasis B X hX
-  let G := (affineBasisToSmallAffineZariski B X hX).op ⋙ F
+  let equivalence := Stacks.AlgebraicGeometry.smallAffineZariskiEquivAffineBasis B X hX
+  let G := (Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).op ⋙ F
   let comparison : equivalence.functor.op ⋙ G ≅ F :=
     (Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight
-        (NatIso.op (smallAffineZariskiAffineBasisCounitIso B X hX)).symm F ≪≫
+        (NatIso.op (Stacks.AlgebraicGeometry.smallAffineZariskiAffineBasisCounitIso B X hX)).symm F ≪≫
         Functor.leftUnitor F
   apply Presieve.isSheafFor_iso comparison
   apply (Presieve.IsSheafFor.comp_iff_of_preservesPairwisePullbacks
@@ -441,23 +441,23 @@ lemma isSheafFor_smallAffineZariski_cover
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows]
   exact hbasis (fun index => equivalence.functor.obj (E.X index))
     (fun index => equivalence.functor.map (E.f index))
-    (iSup_smallAffineZariskiEquivAffineBasis_obj B X hX E hE)
+    (Stacks.AlgebraicGeometry.iSup_smallAffineZariskiEquivAffineBasis_obj B X hX E hE)
 
 /-- A presheaf on the small affine Zariski site of `X` is a sheaf as soon as it satisfies the
 sheaf condition for the covers of an affine open of `X` by affine opens. -/
-lemma isSheaf_smallAffineZariski_of_isSheafFor_affineBasis
-    (F : (SmallAffineZariski B X hX)ᵒᵖ ⥤ Type v)
+lemma _root_.Stacks.AlgebraicGeometry.isSheaf_smallAffineZariski_of_isSheafFor_affineBasis
+    (F : (Stacks.AlgebraicGeometry.SmallAffineZariski B X hX)ᵒᵖ ⥤ Type v)
     (hbasis : ∀ {W : BasisCat X.affineOpens} {ι : Type (u + 1)}
       (cover : ι → BasisCat X.affineOpens) (arrows : ∀ index, cover index ⟶ W),
       (⨆ index, (cover index).obj) = W.obj →
-      Presieve.IsSheafFor ((affineBasisToSmallAffineZariski B X hX).op ⋙ F)
+      Presieve.IsSheafFor ((Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).op ⋙ F)
         (Presieve.ofArrows cover arrows)) :
-    Presheaf.IsSheaf (SmallAffineZariski.topology B X hX) F := by
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallAffineZariski.topology B X hX) F := by
   rw [isSheaf_iff_isSheaf_of_type, Precoverage.isSheaf_toGrothendieck_iff]
   intro U V arrow presieve covering
-  rw [SmallAffineZariski.mem_precoverage_iff] at covering
+  rw [Stacks.AlgebraicGeometry.SmallAffineZariski.mem_precoverage_iff] at covering
   obtain ⟨E, rfl, hE⟩ := covering
-  let schemeFunctor := SmallAffineZariski.toScheme B X hX
+  let schemeFunctor := Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX
   obtain ⟨-, hscheme, -⟩ := hE
   change (E.map schemeFunctor).presieve₀ ∈ Scheme.zariskiPrecoverage
     (schemeFunctor.obj U) at hscheme
@@ -474,19 +474,19 @@ lemma isSheaf_smallAffineZariski_of_isSheafFor_affineBasis
     exact ((IsPullback.of_hasPullback (E.f index) arrow).map schemeFunctor).flip
   rw [← Sieve.pullbackArrows_comm, ← Presieve.isSheafFor_iff_generate,
     ← PreZeroHypercover.presieve₀_pullback₁]
-  exact isSheafFor_smallAffineZariski_cover B X hX F hbasis (E.pullback₂ arrow) hpullback
+  exact Stacks.AlgebraicGeometry.isSheafFor_smallAffineZariski_cover B X hX F hbasis (E.pullback₂ arrow) hpullback
 
 /-! ### Standard-open cover squares -/
 
 /-- The square of affine opens cut out by two sections of an affine open: the two standard opens
 they define, their intersection, and the affine open itself. -/
-noncomputable def affineBasisStandardSquare
+noncomputable def _root_.Stacks.AlgebraicGeometry.affineBasisStandardSquare
     (U : X.affineOpens) (firstFunction secondFunction : Γ(X, U.val)) :
     Square (BasisCat X.affineOpens) where
-  X₁ := Scheme.affineBasisOpen X (X.affineBasicOpen (firstFunction * secondFunction))
-  X₂ := Scheme.affineBasisOpen X (X.affineBasicOpen firstFunction)
-  X₃ := Scheme.affineBasisOpen X (X.affineBasicOpen secondFunction)
-  X₄ := Scheme.affineBasisOpen X U
+  X₁ := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen (firstFunction * secondFunction))
+  X₂ := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen firstFunction)
+  X₃ := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X (X.affineBasicOpen secondFunction)
+  X₄ := Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X U
   f₁₂ := basisHom X.affineOpens (by
     change X.basicOpen (firstFunction * secondFunction) ≤ X.basicOpen firstFunction
     rw [X.basicOpen_mul]
@@ -503,7 +503,7 @@ noncomputable def affineBasisStandardSquare
 
 /-- The open image of a standard open of `X` inside an affine open containing it is the standard
 open cut out there by the restricted section. -/
-lemma basicOpen_homOfLE_range (U : X.affineOpens) (function : Γ(X, U.val)) :
+lemma _root_.Stacks.AlgebraicGeometry.basicOpen_homOfLE_range (U : X.affineOpens) (function : Γ(X, U.val)) :
     (X.homOfLE (X.basicOpen_le function)).opensRange =
       U.val.toScheme.basicOpen (U.val.topIso.inv function) := by
   apply U.val.ι.image_injective
@@ -517,16 +517,16 @@ lemma basicOpen_homOfLE_range (U : X.affineOpens) (function : Γ(X, U.val)) :
 
 /-- Two sections covering an affine open of `X` cut out a standard open cover square in the
 small affine Zariski site. -/
-lemma isStandardOpenCoverSquare_affineBasisStandardSquare
+lemma _root_.Stacks.AlgebraicGeometry.isStandardOpenCoverSquare_affineBasisStandardSquare
     (U : X.affineOpens) (firstFunction secondFunction : Γ(X, U.val))
     (covering : U.val = X.basicOpen firstFunction ⊔ X.basicOpen secondFunction) :
-    SmallAffineZariski.IsStandardOpenCoverSquare B X hX
-      ((affineBasisStandardSquare X U firstFunction secondFunction).map
-        (affineBasisToSmallAffineZariski B X hX)) := by
+    Stacks.AlgebraicGeometry.SmallAffineZariski.IsStandardOpenCoverSquare B X hX
+      ((Stacks.AlgebraicGeometry.affineBasisStandardSquare X U firstFunction secondFunction).map
+        (Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX)) := by
   let firstArrow := X.homOfLE (X.basicOpen_le firstFunction)
   let secondArrow := X.homOfLE (X.basicOpen_le secondFunction)
-  have firstRange := basicOpen_homOfLE_range X U firstFunction
-  have secondRange := basicOpen_homOfLE_range X U secondFunction
+  have firstRange := Stacks.AlgebraicGeometry.basicOpen_homOfLE_range X U firstFunction
+  have secondRange := Stacks.AlgebraicGeometry.basicOpen_homOfLE_range X U secondFunction
   let firstIso := firstArrow.isoOpensRange ≪≫
     (U.val.toScheme.restrictFunctor ⋙ Over.forget _).mapIso (eqToIso firstRange)
   let secondIso := secondArrow.isoOpensRange ≪≫
@@ -570,30 +570,30 @@ lemma isStandardOpenCoverSquare_affineBasisStandardSquare
 /-- A sheaf of sets on the affine opens of `X`, for a topology under which the empty sieve covers
 every empty affine open, is a sheaf for the Zariski topology as soon as it turns every standard
 open cover square into a pullback. -/
-theorem isSheaf_smallAffineZariski_of_isPullback_standardOpenCoverSquare
-    {J : GrothendieckTopology (SmallAffineZariski B X hX)}
-    (hbot : ∀ U : SmallAffineZariski B X hX,
-      IsEmpty ((SmallAffineZariski.toScheme B X hX).obj U) → (⊥ : Sieve U) ∈ J U)
+theorem _root_.Stacks.AlgebraicGeometry.isSheaf_smallAffineZariski_of_isPullback_standardOpenCoverSquare
+    {J : GrothendieckTopology (Stacks.AlgebraicGeometry.SmallAffineZariski B X hX)}
+    (hbot : ∀ U : Stacks.AlgebraicGeometry.SmallAffineZariski B X hX,
+      IsEmpty ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).obj U) → (⊥ : Sieve U) ∈ J U)
     (F : Sheaf J (Type v))
-    (pullbacks : ∀ sq : Square (SmallAffineZariski B X hX),
-      SmallAffineZariski.IsStandardOpenCoverSquare B X hX sq → (sq.op.map F.obj).IsPullback) :
-    Presheaf.IsSheaf (SmallAffineZariski.topology B X hX) F.obj := by
-  have hempty : ∃! _s : ((affineBasisToSmallAffineZariski B X hX).op ⋙ F.obj).obj
-      (op (Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True := by
-    let emptyObject := (affineBasisToSmallAffineZariski B X hX).obj
-      (Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)
-    have hisEmpty : IsEmpty ((SmallAffineZariski.toScheme B X hX).obj emptyObject) := by
+    (pullbacks : ∀ sq : Square (Stacks.AlgebraicGeometry.SmallAffineZariski B X hX),
+      Stacks.AlgebraicGeometry.SmallAffineZariski.IsStandardOpenCoverSquare B X hX sq → (sq.op.map F.obj).IsPullback) :
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallAffineZariski.topology B X hX) F.obj := by
+  have hempty : ∃! _s : ((Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).op ⋙ F.obj).obj
+      (op (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)), True := by
+    let emptyObject := (Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).obj
+      (Stacks.AlgebraicGeometry.Scheme.affineBasisOpen X ⟨⊥, isAffineOpen_bot X⟩)
+    have hisEmpty : IsEmpty ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B X hX).obj emptyObject) := by
       change IsEmpty (Scheme.Opens.toScheme (X := X) ⊥)
       exact ⟨fun point => point.property⟩
     have terminal := F.isTerminalOfBotCover emptyObject (hbot emptyObject hisEmpty)
     let unique := (Types.isTerminalEquivUnique _).toFun terminal
     exact ⟨unique.default, trivial, fun _ _ => unique.uniq _⟩
-  have hpair : StandardPairGluing X ((affineBasisToSmallAffineZariski B X hX).op ⋙ F.obj) := by
+  have hpair : Stacks.AlgebraicGeometry.StandardPairGluing X ((Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX).op ⋙ F.obj) := by
     intro U firstFunction secondFunction covering firstValue secondValue agreement
     have pullback := pullbacks
-      ((affineBasisStandardSquare X U firstFunction secondFunction).map
-        (affineBasisToSmallAffineZariski B X hX))
-      (isStandardOpenCoverSquare_affineBasisStandardSquare B X hX U
+      ((Stacks.AlgebraicGeometry.affineBasisStandardSquare X U firstFunction secondFunction).map
+        (Stacks.AlgebraicGeometry.affineBasisToSmallAffineZariski B X hX))
+      (Stacks.AlgebraicGeometry.isStandardOpenCoverSquare_affineBasisStandardSquare B X hX U
         firstFunction secondFunction covering)
     obtain ⟨value, firstRestriction, secondRestriction⟩ :=
       Types.exists_of_isPullback pullback firstValue secondValue agreement
@@ -602,19 +602,19 @@ theorem isSheaf_smallAffineZariski_of_isPullback_standardOpenCoverSquare
     exact Types.ext_of_isPullback pullback
       (restrictions.1.trans firstRestriction.symm)
       (restrictions.2.trans secondRestriction.symm)
-  exact isSheaf_smallAffineZariski_of_isSheafFor_affineBasis B X hX F.obj
-    fun cover arrows hcover => isSheafFor_affineBasis_cover X _ hempty hpair cover arrows hcover
+  exact Stacks.AlgebraicGeometry.isSheaf_smallAffineZariski_of_isSheafFor_affineBasis B X hX F.obj
+    fun cover arrows hcover => Stacks.AlgebraicGeometry.isSheafFor_affineBasis_cover X _ hempty hpair cover arrows hcover
 
 /-- A sheaf for the almost chaotic topology on the affine opens of `X` is a sheaf for the Zariski
 topology as soon as it turns every standard open cover square into a pullback. -/
-theorem isSheaf_smallAffineZariski_of_almostChaotic
-    (F : Sheaf (SmallAffineZariski.almostChaotic B X hX) (Type v))
-    (pullbacks : ∀ sq : Square (SmallAffineZariski B X hX),
-      SmallAffineZariski.IsStandardOpenCoverSquare B X hX sq →
+theorem _root_.Stacks.AlgebraicGeometry.isSheaf_smallAffineZariski_of_almostChaotic
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallAffineZariski.almostChaotic B X hX) (Type v))
+    (pullbacks : ∀ sq : Square (Stacks.AlgebraicGeometry.SmallAffineZariski B X hX),
+      Stacks.AlgebraicGeometry.SmallAffineZariski.IsStandardOpenCoverSquare B X hX sq →
         (sq.op.map F.obj).IsPullback) :
-    Presheaf.IsSheaf (SmallAffineZariski.topology B X hX) F.obj :=
-  isSheaf_smallAffineZariski_of_isPullback_standardOpenCoverSquare B X hX
-    (fun _ hU => SmallAffineZariski.bot_mem_almostChaotic B X hX hU) F pullbacks
+    Presheaf.IsSheaf (Stacks.AlgebraicGeometry.SmallAffineZariski.topology B X hX) F.obj :=
+  Stacks.AlgebraicGeometry.isSheaf_smallAffineZariski_of_isPullback_standardOpenCoverSquare B X hX
+    (fun _ hU => Stacks.AlgebraicGeometry.SmallAffineZariski.bot_mem_almostChaotic B X hX hU) F pullbacks
 
 end AlgebraicGeometry
 

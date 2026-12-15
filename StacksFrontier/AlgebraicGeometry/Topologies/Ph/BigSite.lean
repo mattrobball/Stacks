@@ -53,7 +53,8 @@ in all schemes.
 
 @[expose] public section
 
-open Cardinal CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.Cardinal _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -87,7 +88,7 @@ public structure BigPHSite where
   /-- The cutoff has uncountable cofinality. -/
   aleph0_lt_cutoff_cof : ℵ₀ < cutoff.ord.cof
   /-- Every initially chosen scheme is in the cutoff category. -/
-  initialSchemes_mem : ∀ X ∈ initialSchemes, X.size < cutoff
+  initialSchemes_mem : ∀ X ∈ initialSchemes, (AlgebraicGeometry.Scheme.size X) < cutoff
   /-- The initially chosen ph covering families among the initial schemes. -/
   initialCoverings : Set (Covering (AlgebraicGeometry.SchemeBelow cutoff))
   /-- The initial collection of coverings is small. -/
@@ -132,7 +133,7 @@ public abbrev inclusion (B : BigPHSite.{u}) : B.Schemes ⥤ Scheme.{u} :=
   AlgebraicGeometry.schemeBelowInclusion B.cutoff
 
 /-- A scheme lies in a big ph site precisely when it is below the site's cutoff. -/
-public abbrev Contains (B : BigPHSite.{u}) (X : Scheme.{u}) : Prop := X.size < B.cutoff
+public abbrev Contains (B : BigPHSite.{u}) (X : Scheme.{u}) : Prop := (AlgebraicGeometry.Scheme.size X) < B.cutoff
 
 /-- A scheme contained in a big ph site, regarded as an object of its category. -/
 public abbrev obj (B : BigPHSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) : B.Schemes :=
@@ -340,3 +341,4 @@ public lemma isSite (B : BigPHSite.{u}) (S : Scheme.{u})
 end BigAffinePH
 
 end AlgebraicGeometry
+end Stacks

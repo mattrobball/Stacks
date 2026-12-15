@@ -61,7 +61,7 @@ files are the same one and no comparison is needed.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 universe u
 

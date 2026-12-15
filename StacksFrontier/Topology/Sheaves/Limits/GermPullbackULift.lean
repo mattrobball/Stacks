@@ -27,15 +27,17 @@ further map.
   `GermPullback.comap`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace TopCat Opposite
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.TopCat Opposite
 
 universe u
 
 noncomputable section
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat.Presheaf
 
 variable {X : TopCat.{u}} (𝒢 : X.Presheaf (Type u))
 
@@ -64,24 +66,24 @@ variable {Y Z Z' : TopCat.{u}} (𝒢 : Y.Presheaf (Type u))
 
 /-- The germs of the universe lift of a presheaf of types are the germs of the presheaf. -/
 def germsULiftEquiv : Germs.{u, u} 𝒢 ≃ Germs.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u}) :=
-  Equiv.sigmaCongrRight fun y => Equiv.ulift.symm.trans (Presheaf.stalkOfSizeULiftEquiv 𝒢 y)
+  Equiv.sigmaCongrRight fun y => Equiv.ulift.symm.trans (Stacks.TopCat.Presheaf.stalkOfSizeULiftEquiv 𝒢 y)
 
 /-- The comparison of germs carries the germ of a section to the germ of the lifted section. -/
 @[simp]
 lemma germsULiftEquiv_mk {V : Opens Y} (y : Y) (hy : y ∈ V) (s : 𝒢.obj (op V)) :
-    germsULiftEquiv 𝒢 (⟨y, Presheaf.germOfSize.{u, u} 𝒢 V y hy s⟩ : Germs.{u, u} 𝒢) =
-      (⟨y, Presheaf.germOfSize.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u}) V y hy (ULift.up s)⟩ :
+    germsULiftEquiv 𝒢 (⟨y, Stacks.TopCat.Presheaf.germOfSize.{u, u} 𝒢 V y hy s⟩ : Germs.{u, u} 𝒢) =
+      (⟨y, Stacks.TopCat.Presheaf.germOfSize.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u}) V y hy (ULift.up s)⟩ :
         Germs.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u})) :=
-  congrArg (Sigma.mk y) (Presheaf.stalkOfSizeULiftEquiv_germOfSize 𝒢 y hy s)
+  congrArg (Sigma.mk y) (Stacks.TopCat.Presheaf.stalkOfSizeULiftEquiv_germOfSize 𝒢 y hy s)
 
 /-- The inverse comparison of germs carries the germ of a lifted section to the germ of the
 section. -/
 lemma germsULiftEquiv_symm_mk {V : Opens Y} (y : Y) (hy : y ∈ V)
     (t : (𝒢 ⋙ uliftFunctor.{u + 1, u}).obj (op V)) :
     (germsULiftEquiv 𝒢).symm
-        (⟨y, Presheaf.germOfSize.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u}) V y hy t⟩ :
+        (⟨y, Stacks.TopCat.Presheaf.germOfSize.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u}) V y hy t⟩ :
           Germs.{u, u + 1} (𝒢 ⋙ uliftFunctor.{u + 1, u})) =
-      (⟨y, Presheaf.germOfSize.{u, u} 𝒢 V y hy t.down⟩ : Germs.{u, u} 𝒢) :=
+      (⟨y, Stacks.TopCat.Presheaf.germOfSize.{u, u} 𝒢 V y hy t.down⟩ : Germs.{u, u} 𝒢) :=
   (Equiv.symm_apply_eq _).2 (germsULiftEquiv_mk 𝒢 y hy t.down).symm
 
 variable {g : Z → Y}
@@ -118,3 +120,4 @@ end GermPullback
 end
 
 end
+end Stacks

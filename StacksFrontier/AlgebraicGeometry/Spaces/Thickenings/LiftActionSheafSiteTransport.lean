@@ -138,15 +138,17 @@ across that equivalence asserts neither tag.
 * [Stacks Project, Tag 061D](https://stacks.math.columbia.edu/tag/061D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 /-! ### The acting sheaf on the small étale site of the ambient space -/
@@ -276,10 +278,10 @@ sheaf reads it.  Both sides are now indexed by the chart `U'` of `X'`, the chart
 sheaf of lifts is read. -/
 def transportActionSectionEquiv (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U') ≃ P.ActionSection :=
   (((liftActionSheafTypeSheaf C S hS Z q a).obj.mapIso
@@ -292,10 +294,10 @@ corresponds to.  Both the acting sheaf and the sheaf of lifts are now read at th
 `U'` of the small étale site of `X'`. -/
 def translateTransportSection (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
     (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U') :=
@@ -310,10 +312,10 @@ and the chart-level identification of the acting group with the transported shea
 a bijection. -/
 theorem translateTransportSection_bijective (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     Function.Bijective (P.translateTransportSection C S hS hG hw hv) :=
   ⟨(P.translateActionSection_injective hw).comp
@@ -328,10 +330,10 @@ granted that the two charts of `q` of a presentation at `U'` are étale: the bij
 action on the presented lift. -/
 def transportLiftsEquiv (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U') ≃
       (liftsSubfunctor C S hS p q a.hom).toFunctor.obj (op U') :=
@@ -341,10 +343,10 @@ def transportLiftsEquiv (hG : IsThickening C S hS X' Z.val)
 action of the transported acting sheaf's sections on the presented lift. -/
 theorem transportLiftsEquiv_apply (hG : IsThickening C S hS X' Z.val)
     (hw : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.tgtChart)
     (hv : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart)
     (θ : (liftActionSheafTransport C S hS Z hG q a).obj.obj (op U')) :
     P.transportLiftsEquiv C S hS hG hw hv θ =
@@ -379,10 +381,10 @@ theorem exists_chartLiftPresentation_transportSimplyTransitive_ofArrows (p : X' 
     ∃ (I : Type u) (W : I → SmallEtale C S hS X'.obj) (r : ∀ i, W i ⟶ U')
       (P : ∀ i, ChartLiftPresentation C S hS p q a.hom (W i))
       (hw : ∀ i, (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (P i).tgtChart)
       (hv : ∀ i, (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme C S hS)).presheaf (P i).bseChart),
       (∀ i, (P i).liftSection =
         (liftsSubfunctor C S hS p q a.hom).toFunctor.map (r i).op β) ∧
@@ -398,3 +400,4 @@ theorem exists_chartLiftPresentation_transportSimplyTransitive_ofArrows (p : X' 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

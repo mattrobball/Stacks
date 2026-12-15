@@ -33,13 +33,15 @@ the finitely presented module `F = 𝒪_X`.
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuotSituation
 
@@ -48,7 +50,7 @@ variable {B : BigFppfSite.{u}}
 /-- A model of `Quot^{P, L}_{𝒪_X/X/Y}` which is an algebraic space proper over `Y` is a model of
 `Hilb^{P, L}_{X/Y}` over `Y`, through `Hilb^{P, L}_{X/Y} ≅ Quot^{P, L}_{𝒪_X/X/Y}`
 (Stacks 0D00). -/
-theorem exists_hilbertPolynomialHilbert_isProper_model_of_quot {S : Scheme.{u}} {hS : B.Contains S}
+theorem exists_hilbertPolynomialHilbert_isProper_model_of_quot {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
     (L : Modules.{u, u} B S hS X.obj X.property)
     [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X.obj)
@@ -110,3 +112,4 @@ theorem exists_hilbertPolynomialHilbert_isProper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

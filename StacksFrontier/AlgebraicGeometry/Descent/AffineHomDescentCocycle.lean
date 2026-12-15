@@ -103,13 +103,15 @@ immersions.
 * [Stacks Project, Tag 01S6](https://stacks.math.columbia.edu/tag/01S6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits TensorProduct CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct _root_.CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 /-! ### The transition isomorphism together with its cocycle condition -/
@@ -328,9 +330,9 @@ transition isomorphism, and the pushout square is the bijectivity of the canonic
 `AlgebraicGeometry.exists_transition_unitCoassoc_of_isPushout`. Faithful flatness of
 `Γ(Sa) → Γ(Sc)` is `AlgebraicGeometry.faithfullyFlat_appTop_of_flat_of_surjective`. -/
 theorem exists_descentPushout_of_isPullback
-    {Sa Sc Sv P₁ P₂ W : Scheme.{u}} [IsAffine Sa] [IsAffine Sc]
+    {Sa Sc Sv P₁ P₂ W : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Sa] [AlgebraicGeometry.IsAffine Sc]
     [CompactSpace Sv] [QuasiSeparatedSpace Sv]
-    {Q : Sc ⟶ Sa} {w : Sv ⟶ Sc} (hQs : Surjective Q) (hQf : Flat Q)
+    {Q : Sc ⟶ Sa} {w : Sv ⟶ Sc} (hQs : AlgebraicGeometry.Surjective Q) (hQf : AlgebraicGeometry.Flat Q)
     {π₁ : P₁ ⟶ Sv} {π₂ : P₁ ⟶ Sc} (sq₁ : IsPullback π₁ π₂ (w ≫ Q) Q)
     {ρ₁ : P₂ ⟶ Sc} {ρ₂ : P₂ ⟶ Sv} (sq₂ : IsPullback ρ₁ ρ₂ Q (w ≫ Q))
     {ω₁ : W ⟶ Sc} {ω₂ : W ⟶ P₂} (sq₃ : IsPullback ω₁ ω₂ Q (ρ₁ ≫ Q))
@@ -343,11 +345,11 @@ theorem exists_descentPushout_of_isPullback
     ∃ (C : CommRingCat.{u}) (k : Γ(Sa, ⊤) ⟶ C) (p : C ⟶ Γ(Sv, ⊤)),
       Function.Injective p.hom ∧ p ≫ s.appTop = p ≫ ρ₂.appTop ∧
         IsPushout Q.appTop k w.appTop p := by
-  have _ : Flat Q := hQf
+  have _ : AlgebraicGeometry.Flat Q := hQf
   have _ : _root_.AlgebraicGeometry.IsAffineHom ρ₂ :=
     MorphismProperty.of_isPullback sq₂ (_root_.AlgebraicGeometry.isAffineHom_of_isAffine Q)
-  have _ : CompactSpace P₂ := QuasiCompact.compactSpace_of_compactSpace ρ₂
-  have _ : QuasiSeparatedSpace P₂ := quasiSeparatedSpace_of_quasiSeparated ρ₂
+  have _ : CompactSpace P₂ := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ρ₂
+  have _ : QuasiSeparatedSpace P₂ := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ρ₂
   let _ : Algebra ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) := Q.appTop.hom.toAlgebra
   let _ : Algebra ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤) := w.appTop.hom.toAlgebra
   let _ : Algebra ↥Γ(Sa, ⊤) ↥Γ(Sv, ⊤) := (w ≫ Q).appTop.hom.toAlgebra
@@ -359,7 +361,7 @@ theorem exists_descentPushout_of_isPullback
     (w ≫ Q).appTop.hom.algebraMap_toAlgebra
   have : IsScalarTower ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤) := by
     refine IsScalarTower.of_algebraMap_eq fun x => ?_
-    rw [hQ, hW, hWQ, Scheme.Hom.comp_appTop]
+    rw [hQ, hW, hWQ, AlgebraicGeometry.Scheme.Hom.comp_appTop]
     rfl
   have hQ' : (ofHom (algebraMap ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤)) : Γ(Sa, ⊤) ⟶ Γ(Sc, ⊤)) = Q.appTop := by
     rw [hQ]; rfl
@@ -373,34 +375,34 @@ theorem exists_descentPushout_of_isPullback
   have po₃ := (isPushout_appTop_of_flat sq₃.flip).flip
   rw [← hWQ', ← hQ'] at po₁
   rw [← hWQ', ← hQ'] at po₂
-  rw [Scheme.Hom.comp_appTop, ← hQ'] at po₃
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, ← hQ'] at po₃
   have happIso : (Scheme.appTopIso φ).hom = φ.inv.appTop := rfl
   have hsapp : π₁.appTop ≫ φ.inv.appTop = s.appTop := by
-    rw [← Scheme.Hom.comp_appTop, hφ₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hφ₁]
   have h1 : (ofHom (algebraMap ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)) : Γ(Sc, ⊤) ⟶ Γ(Sv, ⊤)) ≫
       π₁.appTop ≫ (Scheme.appTopIso φ).hom = ρ₁.appTop := by
-    rw [hW', happIso, hsapp, ← Scheme.Hom.comp_appTop, hs₁]
+    rw [hW', happIso, hsapp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hs₁]
   have h2 : π₂.appTop ≫ (Scheme.appTopIso φ).hom
       = (ofHom (algebraMap ↥Γ(Sc, ⊤) ↥Γ(Sv, ⊤)) : Γ(Sc, ⊤) ⟶ Γ(Sv, ⊤)) ≫ ρ₂.appTop := by
-    rw [hW', happIso, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hφ₂]
+    rw [hW', happIso, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hφ₂]
   have hΛ₁ : ρ₁.appTop ≫ l.appTop = ω₁.appTop := by
-    rw [← Scheme.Hom.comp_appTop, hl₁]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₁]
   have hΛ₂ : ρ₂.appTop ≫ l.appTop = (π₁.appTop ≫ (Scheme.appTopIso φ).hom) ≫ ω₂.appTop := by
-    rw [happIso, hsapp, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hl₂]
+    rw [happIso, hsapp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₂]
   have hΛ₁' : ρ₁.appTop ≫ l'.appTop = ω₁.appTop := by
-    rw [← Scheme.Hom.comp_appTop, hl₁']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₁']
   have hΛ₂' : ρ₂.appTop ≫ l'.appTop = ρ₂.appTop ≫ ω₂.appTop := by
-    rw [← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hl₂']
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hl₂']
   have hcocr : (π₁.appTop ≫ (Scheme.appTopIso φ).hom) ≫ l.appTop
       = (π₁.appTop ≫ (Scheme.appTopIso φ).hom) ≫ l'.appTop := by
-    rw [happIso, hsapp, ← Scheme.Hom.comp_appTop, ← Scheme.Hom.comp_appTop, hcoc]
+    rw [happIso, hsapp, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, ← AlgebraicGeometry.Scheme.Hom.comp_appTop, hcoc]
   obtain ⟨τ, hτ, hinv, hkey⟩ := exists_transition_unitCoassoc_of_isPushout po₁ po₂ po₃
     (Scheme.appTopIso φ) h1 h2 hΛ₁ hΛ₂ hΛ₁' hΛ₂' hcocr
   have hff : Module.FaithfullyFlat ↥Γ(Sa, ⊤) ↥Γ(Sc, ⊤) :=
     RingHom.faithfullyFlat_algebraMap_iff.1
       (by
-        have _ : Flat Q := hQf
-        have _ : Surjective Q := hQs
+        have _ : AlgebraicGeometry.Flat Q := hQf
+        have _ : AlgebraicGeometry.Surjective Q := hQs
         rw [hQ]
         exact faithfullyFlat_appTop_of_flat_of_surjective Q)
   have hbij := ModuleCat.bijective_productMap_descentInvariants_of_unitCoassoc
@@ -436,7 +438,7 @@ theorem exists_descentPushout_of_isPullback
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c v : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a} {w : v ⟶ c}
     {Fst : yoneda.obj v ⟶ X}
@@ -523,7 +525,7 @@ The extra output over the earlier statement is the single equation
 condition available: feed it to `AlgebraicGeometry.Space.descentAction_assoc`. The isomorphism
 `φ` is here constructed from `s` and from the action `s'` of the opposite pair, rather than taken
 from `CategoryTheory.IsPullback.isoIsPullback`; the two agree, by uniqueness of the action. -/
-theorem exists_descentAction_of_isPullback {P : MorphismProperty Scheme.{u}}
+theorem exists_descentAction_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf r) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
@@ -586,9 +588,9 @@ theorem exists_affineDescentAction_of_isPullback
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r)
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c)) :
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c)) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
       e.hom ≫ yoneda.map w = r ∧
       ∃ (P₁ P₂ : BigFppfOver B S hS) (π₁ : P₁ ⟶ v) (π₂ : P₁ ⟶ c)
@@ -598,7 +600,7 @@ theorem exists_affineDescentAction_of_isPullback
         yoneda.map s ≫ e.inv ≫ m = yoneda.map ρ₂ ≫ e.inv ≫ m ∧
         φ.inv ≫ π₁ = s ∧ φ.inv ≫ π₂ = ρ₂ ≫ w := by
   obtain ⟨v, w, e, hwaff, hew, rest⟩ := exists_descentAction_of_isPullback sq hr
-  exact ⟨v, w, e, isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map w), hwaff, hew,
+  exact ⟨v, w, e, AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map w), hwaff, hew,
     rest⟩
 
 /-- **Effective descent on global sections for the datum of a quasi-compact quasi-separated
@@ -630,15 +632,15 @@ do is put `Spec C` back into the site; see the implementation notes of this file
 its equation over `Spec C` are consumed by
 `AlgebraicGeometry.Space.descentSection_eq_of_comp_eq` of
 `StacksFrontier.AlgebraicGeometry.Descent.AffineHomEffectiveDescent`. -/
-theorem exists_descentPushout_appTop_of_isPullback {P : MorphismProperty Scheme.{u}}
-    (hPqc : P ≤ (@QuasiCompact.{u} : MorphismProperty Scheme.{u}))
-    (hPqs : P ≤ (@QuasiSeparated.{u} : MorphismProperty Scheme.{u}))
+theorem exists_descentPushout_appTop_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hPqc : P ≤ (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+    (hPqs : P ≤ (@AlgebraicGeometry.QuasiSeparated.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf r)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqf : Flat ((BigFppfOver.toScheme B S hS).map q)) :
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
       P ((BigFppfOver.toScheme B S hS).map w) ∧
       e.hom ≫ yoneda.map w = r ∧
@@ -670,12 +672,12 @@ theorem exists_descentPushout_appTop_of_isPullback {P : MorphismProperty Scheme.
   have hcoc : l ≫ s = l' ≫ s :=
     descentAction_assoc vsq hs₁ hs₂ hl₁ hl₂ hl₁' hl₂'
   -- pass to schemes
-  have _ : QuasiCompact ((BigFppfOver.toScheme B S hS).map w) := hPqc _ hwaff
-  have _ : QuasiSeparated ((BigFppfOver.toScheme B S hS).map w) := hPqs _ hwaff
+  have _ : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map w) := hPqc _ hwaff
+  have _ : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map w) := hPqs _ hwaff
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj v) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map w)
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B S hS).map w)
   have _ : QuasiSeparatedSpace ((BigFppfOver.toScheme B S hS).obj v) :=
-    quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map w)
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated ((BigFppfOver.toScheme B S hS).map w)
   set F := BigFppfOver.toScheme B S hS with hF
   have msq₁ : IsPullback (F.map π₁) (F.map π₂) (F.map w ≫ F.map q) (F.map q) := by
     rw [← Functor.map_comp]; exact sq₁.map F
@@ -695,3 +697,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

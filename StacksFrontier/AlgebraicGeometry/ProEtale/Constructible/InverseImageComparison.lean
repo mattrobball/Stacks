@@ -25,13 +25,15 @@ Let `Λ` be a ring. Inverse image of sheaves of `Λ`-modules on small pro-étale
 * `AlgebraicGeometry.ProEtale.forget₂ProetaleModuleInverseImageIso`: the second comparison.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] proetalePostcompose_isContinuous
 
@@ -56,16 +58,16 @@ theorem preservesSheafification_forget₂_moduleCat_ofLeftAdjoint {C : Type*} [C
 /-- **Inverse image along a weakly étale morphism is restriction.** For a weakly étale
 `j : U ⟶ X`, inverse image of pro-étale sheaves of `Λ`-modules along `j` is restriction along
 composition with `j`: both are left adjoint to restriction along base change. -/
-def proetaleModuleInverseImageIsoRestriction {U X : Scheme.{u}} (j : U ⟶ X) [WeaklyEtale j] :
+def proetaleModuleInverseImageIsoRestriction {U X : AlgebraicGeometry.Scheme.{u}} (j : U ⟶ X) [AlgebraicGeometry.WeaklyEtale j] :
     proetaleModuleInverseImage.{u, v, w} j Λ ≅
       (proetalePostcompose j).sheafPushforwardContinuous (ModuleCat.{max (u + 1) v w} Λ)
-        (Scheme.ProEt.topology U) (Scheme.ProEt.topology X) :=
+        (AlgebraicGeometry.Scheme.ProEt.topology U) (AlgebraicGeometry.Scheme.ProEt.topology X) :=
   (proetaleModuleInverseImageAdjunction.{u, v, w} Λ j).leftAdjointUniq
     ((proetalePostcomposeAdjunction j).sheafPushforwardContinuous _ _)
 
 /-- **Inverse image commutes with passing to underlying abelian sheaves.** -/
-def forget₂ProetaleModuleInverseImageIso {Z X : Scheme.{u}} (g : Z ⟶ X)
-    (G : Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :
+def forget₂ProetaleModuleInverseImageIso {Z X : AlgebraicGeometry.Scheme.{u}} (g : Z ⟶ X)
+    (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) v w} Λ)) :
     (sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) v w} Λ) AddCommGrpCat.{max (u + 1) v w})).obj
         ((proetaleModuleInverseImage.{u, v, w} g Λ).obj G) ≅
       (Abelian.proetaleInverseImage.{u, max v w} g).obj
@@ -75,7 +77,7 @@ def forget₂ProetaleModuleInverseImageIso {Z X : Scheme.{u}} (g : Z ⟶ X)
   by
   let bc := Scheme.proetaleBaseChange g
   have := preservesSheafification_forget₂_moduleCat_ofLeftAdjoint.{v, max (u + 1) w} Λ
-    (Scheme.ProEt.topology Z)
+    (AlgebraicGeometry.Scheme.ProEt.topology Z)
   have hcolim (W : Z.ProEtᵒᵖ) : PreservesColimitsOfShape (CostructuredArrow bc.op W)
       (forget₂ (ModuleCat.{max (u + 1) v w} Λ) AddCommGrpCat.{max (u + 1) v w}) := by
     have : PreservesColimitsOfSize.{u, u + 1}
@@ -84,12 +86,13 @@ def forget₂ProetaleModuleInverseImageIso {Z X : Scheme.{u}} (g : Z ⟶ X)
     exact @PreservesColimitsOfSize.preservesColimitsOfShape _ _ _ _ _ this _ _
   exact (sheafCompose _ _).mapIso ((proetaleModuleInverseImageIsoSheafPullback.{u, v, w} Λ g).app
       G) ≪≫
-    (bc.sheafPullbackSheafComposeIso (ModuleCat.{max (u + 1) v w} Λ) (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z) (forget₂ _ AddCommGrpCat.{max (u + 1) v w}) G).symm ≪≫
-    ((bc.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v w} (Scheme.ProEt.topology X)
-      (Scheme.ProEt.topology Z)).leftAdjointUniq
+    ((CategoryTheory.Functor.sheafPullbackSheafComposeIso bc (ModuleCat.{max (u + 1) v w} Λ) (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z) (forget₂ _ AddCommGrpCat.{max (u + 1) v w}) G)).symm ≪≫
+    ((bc.sheafAdjunctionContinuous AddCommGrpCat.{max (u + 1) v w} (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (AlgebraicGeometry.Scheme.ProEt.topology Z)).leftAdjointUniq
         (Abelian.proetaleInverseImageDirectImageAdj.{u, max v w} g)).app _
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

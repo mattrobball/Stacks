@@ -46,15 +46,17 @@ chart, from regularity of the restricted functions on a fibre.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The value of a global regular function on the étale chart cut out by a Zariski open `O` of a
 chart `U` is the restriction to `O` of its value on `U`. -/
@@ -74,14 +76,14 @@ theorem isFlat_preimage_vanishingSubfunctor_openSubspaceOfPoints
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (Vobj : BigFppfOver B S hS) (cY : yoneda.obj Vobj ⟶ Y.obj)
     (hcY : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf cY)
     (A : SmallEtale B S hS X.obj)
-    (hA : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj A))
     (gAV : (SmallEtale.toOver B S hS X.obj).obj A ⟶ Vobj)
     (hcomm : yoneda.map gAV ≫ cY = A.obj.hom ≫ g)
     (hflat : _root_.AlgebraicGeometry.Flat
-      ((Scheme.IdealSheafData.ofIdealTop
+      ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
         (Ideal.ofList (List.ofFn fun i => (f i).eval (op A)))).subschemeι ≫
           (BigFppfOver.toScheme B S hS).map gAV)) :
     IsFlat B S hS
@@ -106,7 +108,7 @@ theorem isFlat_preimage_vanishingSubfunctor_openSubspaceOfPoints
     (range_le_openSubspaceOfPoints_range_pointsMap A.obj.hom) with hℓdef
   have hℓι : ℓ ≫ W.ι = A.obj.hom := Subfunctor.lift_ι _ _
   have hright : IsPullback (Z.val.fromPreimage W.ι) (Z.val.preimage W.ι).ι Z.val.ι W.ι :=
-    Subfunctor.isPullback_preimage W.ι Z.val
+    CategoryTheory.Subfunctor.isPullback_preimage W.ι Z.val
   have hpb := Z.property.2.rep.isPullback A.obj.hom
   have hQ := isClosedSubspace_preimage B S hS W.ι Z.val X.property hWopen.1 Z.property
   set p := hright.lift (Z.property.2.rep.fst A.obj.hom)
@@ -121,7 +123,7 @@ theorem isFlat_preimage_vanishingSubfunctor_openSubspaceOfPoints
   have hleft : IsPullback p (yoneda.map (Z.property.2.rep.snd A.obj.hom))
       (Z.val.preimage W.ι).ι ℓ :=
     IsPullback.of_right houter hpsnd hright
-  have hbc := fun (P : MorphismProperty Scheme.{u}) =>
+  have hbc := fun (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) =>
     (MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
       (P.inverseImage (BigFppfOver.toScheme B S hS))).of_isPullback hleft.flip
   have hpEt := hbc _ hlEt
@@ -137,7 +139,7 @@ theorem isFlat_preimage_vanishingSubfunctor_openSubspaceOfPoints
   · rw [← Category.assoc, hpsnd, Category.assoc,
       ← Category.assoc ℓ W.ι g, hℓι, ← hcomm, Functor.map_comp, Category.assoc]
   · refine (holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-      _root_.AlgebraicGeometry.Flat.isEtaleLocalOnSourceAndTarget _).mpr ?_
+      Flat.isEtaleLocalOnSourceAndTarget _).mpr ?_
     rw [Functor.map_comp]
     change _root_.AlgebraicGeometry.Flat
       (chartBaseChangeHom B S hS X Z A ≫ (BigFppfOver.toScheme B S hS).map gAV)
@@ -158,18 +160,18 @@ theorem exists_affineOpen_isFlat_preimage_vanishingSubfunctor
     (f : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     (Vobj : BigFppfOver B S hS) (cY : yoneda.obj Vobj ⟶ Y.obj)
     (hcY : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf cY)
     (Uc : SmallEtale B S hS X.obj)
     (gUV : (SmallEtale.toOver B S hS X.obj).obj Uc ⟶ Vobj)
     (hcomm : yoneda.map gUV ≫ cY = Uc.obj.hom ≫ g)
-    [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map gUV)]
+    [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map gUV)]
     (x : chartScheme Uc)
     (y : (((BigFppfOver.toScheme B S hS).map gUV).fiber
       (((BigFppfOver.toScheme B S hS).map gUV) x)))
     (hy : ((BigFppfOver.toScheme B S hS).map gUV).fiberι
       (((BigFppfOver.toScheme B S hS).map gUV) x) y = x)
-    (hflatAt : _root_.AlgebraicGeometry.IsFlatAt
+    (hflatAt : AlgebraicGeometry.IsFlatAt
       ((BigFppfOver.toScheme B S hS).map gUV).toLRSHom.toShHom x)
     (hreg : RingTheory.Sequence.IsRegular
       ((((BigFppfOver.toScheme B S hS).map gUV).fiber
@@ -213,9 +215,10 @@ theorem exists_affineOpen_isFlat_preimage_vanishingSubfunctor
       (m : chartScheme (openChart B S hS X.obj Uc O.val) ⟶
         (BigFppfOver.toScheme B S hS).obj Vobj) =>
       _root_.AlgebraicGeometry.Flat
-        ((Scheme.IdealSheafData.ofIdealTop (Ideal.ofList l)).subschemeι ≫ m))
+        ((AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.ofList l)).subschemeι ≫ m))
       eq2 eq1).mpr hflat
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

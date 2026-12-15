@@ -159,7 +159,7 @@ open Stacks.Algebraization
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -313,7 +313,7 @@ direct image of the completion of `M`, followed by
 `i_* i^* F_n` with `F_n / 𝒦 ᵉ⁺¹ F_n`. -/
 @[stacks 088A "proof step 3: hypothesis (1) algebraizes the 𝒦ᵉ-reduction"]
 public theorem exists_coherent_annihilated_completion_iso_idealPowerQuotientSystem
-    [IsNoetherian X] (I K : X.IdealSheafData) (e : ℕ) (Fsys : CoherentAdicSystems I)
+    [AlgebraicGeometry.IsNoetherian X] (I K : X.IdealSheafData) (e : ℕ) (Fsys : CoherentAdicSystems I)
     (h : letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
         LocallyOfFiniteType.isLocallyNoetherian (K ^ (e + 1)).subschemeι
       (completionFunctor (K ^ (e + 1)).subscheme
@@ -327,12 +327,12 @@ public theorem exists_coherent_annihilated_completion_iso_idealPowerQuotientSyst
     LocallyOfFiniteType.isLocallyNoetherian i
   have : CompactSpace (K ^ (e + 1)).subscheme :=
     (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding i).compactSpace
-  have : IsNoetherian (K ^ (e + 1)).subscheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian (K ^ (e + 1)).subscheme := ⟨⟩
   have := h
   obtain ⟨M, ⟨cmp⟩⟩ := h.essSurj.mem_essImage ((coherentAdicPullback i I).obj Fsys)
-  have hMc : M.obj.IsCoherent := M.property
-  have hGc : ((Scheme.Modules.pushforward i).obj M.obj).IsCoherent :=
-    isCoherent_pushforward_of_isClosedImmersion i M.obj
+  have hMc : (Root.SheafOfModules.IsCoherent M.obj) := M.property
+  have hGc : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj M.obj)) :=
+    AlgebraicGeometry.isCoherent_pushforward_of_isClosedImmersion i M.obj
   have hGa : idealPowerMultiple K (e + 1) ((Scheme.Modules.pushforward i).obj M.obj) = ⊥ :=
     (annihilatedByKer_subschemeι_pow_iff K (e + 1) _).1
       ((Stacks.ClosedImmersion.annihilatedByKer_iff_ker_ideal i _).mp
@@ -372,7 +372,7 @@ The conclusion keeps the sequence `G` alongside the assembled system, because th
 source's argument speaks about the terms: the comparison with `H ^∧` is built level by level. -/
 @[stacks 088A "proof step 4: the algebraizations G_e assemble into an object of Coh(X, 𝒦)"]
 public theorem exists_coherentAdicSystem_completion_iso_idealPowerQuotientSystem
-    [IsNoetherian X] (I K : X.IdealSheafData) (Fsys : CoherentAdicSystems I)
+    [AlgebraicGeometry.IsNoetherian X] (I K : X.IdealSheafData) (Fsys : CoherentAdicSystems I)
     (h : ∀ e : ℕ,
       letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
         LocallyOfFiniteType.isLocallyNoetherian (K ^ (e + 1)).subschemeι
@@ -420,7 +420,7 @@ This is the datum that
 `(G_e) ⟶ H ^∧_𝒦` along `𝒦`. -/
 @[stacks 088A "proof step 4, natural form: the algebraizations G_e form a tower whose \
 ℐ-completion is the tower of 𝒦-power reductions of (F_n)"]
-public theorem exists_lifted_quotient_tower [IsNoetherian X] (I K : X.IdealSheafData)
+public theorem exists_lifted_quotient_tower [AlgebraicGeometry.IsNoetherian X] (I K : X.IdealSheafData)
     (Fsys : CoherentAdicSystems I)
     (h : ∀ e : ℕ,
       letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
@@ -487,7 +487,7 @@ to `γ` algebraizes it, and its uniqueness clause, threaded through the two towe
 `(F_n)` with the completion of the resulting module. -/
 @[stacks 088A "proof step 5: the comparison (G_e) ⟶ H^∧_𝒦 along 𝒦, with its levelwise kernels \
 and cokernels annihilated by a power of 𝒦"]
-public theorem exists_lifted_quotient_tower_comparison [IsNoetherian X]
+public theorem exists_lifted_quotient_tower_comparison [AlgebraicGeometry.IsNoetherian X]
     (I K : X.IdealSheafData) (Fsys : CoherentAdicSystems I)
     (h : ∀ e : ℕ,
       letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=
@@ -531,7 +531,7 @@ The source's own application has `ℐ` the pullback of an ideal of the base and 
 the complement of the dense open on which Chow's lemma is an isomorphism; no power of `ℐ` is
 contained in `𝒦` there, so this case does not cover it. -/
 @[stacks 088A "the case ℐᵐ ≤ 𝒦, hypothesis (1) unused; incomparable case not claimed"]
-public theorem essImage_completionFunctor_of_pow_le [IsNoetherian X] {I K : X.IdealSheafData}
+public theorem essImage_completionFunctor_of_pow_le [AlgebraicGeometry.IsNoetherian X] {I K : X.IdealSheafData}
     {m : ℕ} (hm : 0 < m) (hIK : I ^ m ≤ K)
     (H : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (Fsys : CoherentAdicSystems I)
@@ -577,7 +577,7 @@ clause of Tag 0889 applied termwise then identifies the two systems, which is
 `Stacks.Coherent.essImage_completionFunctor_of_pow_le` is the special case `ℐ ᵐ ≤ 𝒦`, where
 hypothesis (1) is not needed. -/
 @[stacks 088A]
-public theorem essImage_completionFunctor_of_isKernelCokernelAnnihilatedByPower [IsNoetherian X]
+public theorem essImage_completionFunctor_of_isKernelCokernelAnnihilatedByPower [AlgebraicGeometry.IsNoetherian X]
     (I K : X.IdealSheafData) (Fsys : CoherentAdicSystems I)
     (h : ∀ e : ℕ,
       letI : IsLocallyNoetherian (K ^ (e + 1)).subscheme :=

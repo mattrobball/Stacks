@@ -23,7 +23,8 @@ comparison, once `G(F(K))` and `H(K)` are identified along `e`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 attribute [-instance] CategoryTheory.catToReflQuiver
 
@@ -123,3 +124,4 @@ theorem unitQ_comp_map_unitQ
 end Comp
 
 end StacksDraft.DerivedUnitSquare
+end Stacks

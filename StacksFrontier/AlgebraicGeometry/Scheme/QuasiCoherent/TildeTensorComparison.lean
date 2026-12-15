@@ -104,9 +104,10 @@ Mathlib's instance by definition.
 * [Stacks Project, Tag 01CB](https://stacks.math.columbia.edu/tag/01CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
@@ -533,3 +534,4 @@ def tildeTensorIso :
 end AlgebraicGeometry.TildeTensor
 
 end
+end Stacks

@@ -81,13 +81,15 @@ costs nothing and lets the geometric supplier choose that composite.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The numerical content of [Stacks, Tag 0BEU].**  Let `i : Z ⟶ X` be a closed subscheme of
 dimension at most `d + 1` of a scheme `X` proper over a field `k`, let `j : W ⟶ X` be a closed
@@ -104,8 +106,8 @@ The hypothesis `hdiff` is what the twisted divisor sequence of an effective Cart
 `D ⊂ Z` with `𝓛_1|_Z ≅ 𝒪_Z(D)` supplies, through additivity of the Euler characteristic, and
 `P` is [Stacks, Tag 0BEM]; neither is proved here, so no tag attribute is attached. -/
 public theorem intersectionNumber_eq_of_sub_eulerCharacteristic_eq (k : Type u) [Field k]
-    {X Z W : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (i : Z ⟶ X) [IsClosedImmersion i]
-    (j : W ⟶ X) [IsClosedImmersion j] (d : ℕ)
+    {X Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+    (j : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d + 1 : ℕ)) (hdW : topologicalKrullDim W ≤ d)
     (L : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L t)]
@@ -113,25 +115,25 @@ public theorem intersectionNumber_eq_of_sub_eulerCharacteristic_eq (k : Type u) 
     (hP : ∀ n : Fin (d + 1) → ℤ, MvPolynomial.eval (fun t => (n t : ℚ)) P =
       ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-          (fun t => (Scheme.Modules.pullback i).obj (L t)) n)
+          (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t)) n)
         (isCoherent_twistedSheafUnitPullback k f i L n) : ℤ) : ℚ))
     (hPdeg : P.totalDegree ≤ d + 1)
     (hdiff : ∀ S : Finset (Fin d),
       (@eulerCharacteristic k _ Z (i ≫ f) inferInstance
           (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (L t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
             (Fin.cons 0 fun t => if t ∈ S then 1 else 0))
           (isCoherent_twistedSheafUnitPullback k f i L
             (Fin.cons 0 fun t => if t ∈ S then 1 else 0)) : ℤ) -
         (@eulerCharacteristic k _ Z (i ≫ f) inferInstance
           (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (L t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
             (Fin.cons (-1) fun t => if t ∈ S then 1 else 0))
           (isCoherent_twistedSheafUnitPullback k f i L
             (Fin.cons (-1) fun t => if t ∈ S then 1 else 0)) : ℤ) =
       (@eulerCharacteristic k _ W (j ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit W.ringCatSheaf)
-          (fun t : Fin d => (Scheme.Modules.pullback j).obj (L t.succ))
+          (fun t : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback j).obj (L t.succ))
           (fun t => if t ∈ S then 1 else 0))
         (isCoherent_twistedSheafUnitPullback k f j (fun t : Fin d => L t.succ)
           fun t => if t ∈ S then 1 else 0) : ℤ)) :
@@ -153,7 +155,7 @@ public theorem intersectionNumber_eq_of_sub_eulerCharacteristic_eq (k : Type u) 
           (Fin.cons q fun l => if l ∈ S then (1 : ℚ) else 0 : Fin (d + 1) → ℚ) P =
         ((@eulerCharacteristic k _ Z (i ≫ f) inferInstance
           (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (L t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
             (Fin.cons m fun l => if l ∈ S then (1 : ℤ) else 0))
           (isCoherent_twistedSheafUnitPullback k f i L
             (Fin.cons m fun l => if l ∈ S then (1 : ℤ) else 0)) : ℤ) : ℚ) := by
@@ -194,49 +196,50 @@ here.  Both are discharged in
 `StacksFrontier/AlgebraicGeometry/Variety/NumericalIntersections/DivisorIntersectionProper.lean`,
 which is where the attribute sits. -/
 public theorem intersectionNumber_eq_of_sub_eulerCharacteristic_eq_of_finiteDimensional
-    (k : Type u) [Field k] {X Z W : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
-    (i : Z ⟶ X) [IsClosedImmersion i] (j : W ⟶ X) [IsClosedImmersion j] (d : ℕ)
+    (k : Type u) [Field k] {X Z W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
+    (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] (j : W ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] (d : ℕ)
     (hd : topologicalKrullDim Z ≤ (d + 1 : ℕ)) (hdW : topologicalKrullDim W ≤ d)
     (L : Fin (d + 1) → X.Modules)
     [∀ t, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L t)]
-    (hfin : ∀ G : Z.Modules, _root_.SheafOfModules.IsCoherent G →
+    (hfin : ∀ G : Z.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k (i ≫ f) G m))
     (hdiff : ∀ S : Finset (Fin d),
       (@eulerCharacteristic k _ Z (i ≫ f) inferInstance
           (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (L t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
             (Fin.cons 0 fun t => if t ∈ S then 1 else 0))
           (isCoherent_twistedSheafUnitPullback k f i L
             (Fin.cons 0 fun t => if t ∈ S then 1 else 0)) : ℤ) -
         (@eulerCharacteristic k _ Z (i ≫ f) inferInstance
           (twistedSheaf (SheafOfModules.unit Z.ringCatSheaf)
-            (fun t => (Scheme.Modules.pullback i).obj (L t))
+            (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t))
             (Fin.cons (-1) fun t => if t ∈ S then 1 else 0))
           (isCoherent_twistedSheafUnitPullback k f i L
             (Fin.cons (-1) fun t => if t ∈ S then 1 else 0)) : ℤ) =
       (@eulerCharacteristic k _ W (j ≫ f) inferInstance
         (twistedSheaf (SheafOfModules.unit W.ringCatSheaf)
-          (fun t : Fin d => (Scheme.Modules.pullback j).obj (L t.succ))
+          (fun t : Fin d => (AlgebraicGeometry.Scheme.Modules.pullback j).obj (L t.succ))
           (fun t => if t ∈ S then 1 else 0))
         (isCoherent_twistedSheafUnitPullback k f j (fun t : Fin d => L t.succ)
           fun t => if t ∈ S then 1 else 0) : ℤ)) :
     intersectionNumber k f i (d + 1) hd L =
       intersectionNumber k f j d hdW fun t : Fin d => L t.succ := by
-  have hunit : _root_.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
+  have hunit : Root.SheafOfModules.IsCoherent (SheafOfModules.unit Z.ringCatSheaf) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k (i ≫ f)
   obtain ⟨P, hdeg, hP⟩ :=
     exists_eulerPolynomial_twistedSheaf_of_finiteDimensional_cohomology k (i ≫ f)
-      (fun t => (Scheme.Modules.pullback i).obj (L t)) hfin
+      (fun t => (AlgebraicGeometry.Scheme.Modules.pullback i).obj (L t)) hfin
       (SheafOfModules.unit Z.ringCatSheaf) hunit
   refine intersectionNumber_eq_of_sub_eulerCharacteristic_eq k f i j d hd hdW L P hP ?_ hdiff
   rcases hdeg with h | h
   · rw [h]
     simp
   · have hsupp : topologicalKrullDim
-        (_root_.SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ (d + 1 : ℕ) :=
+        (SheafOfModules.supp (SheafOfModules.unit Z.ringCatSheaf)) ≤ (d + 1 : ℕ) :=
       le_trans (topologicalKrullDim_subspace_le _ _) hd
     exact_mod_cast le_trans h hsupp
 
 end AlgebraicGeometry
 
 end
+end Stacks

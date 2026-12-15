@@ -35,13 +35,14 @@ hence an algebraic space affine and of finite presentation over `X`.
 * [Stacks Project, Tag 08JX](https://stacks.math.columbia.edu/tag/08JX)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
 attribute [local instance] AlgebraicGeometry.Space.toposPullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction (IsKFlat)
 
 namespace CategoryTheory.PullbackData
@@ -199,6 +200,7 @@ end CategoryTheory.PullbackData
 /-! ### Morphisms out of a single object into a complex concentrated in degrees `≥ 0` -/
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 
@@ -206,41 +208,41 @@ variable {C : Type*} [Category* C] [Abelian C] [HasDerivedCategory C]
 morphisms of complexes**, that is the morphisms `A ⟶ Z⁰` killed by the differential. -/
 theorem bijective_Q_map_mkHomFromSingle (A : C) (Z : CochainComplex C ℤ) [Z.IsStrictlyGE 0] :
     Function.Bijective (fun t : {t : A ⟶ Z.X 0 // t ≫ Z.d 0 1 = 0} =>
-      Q.map (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
+      _root_.DerivedCategory.Q.map (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
         (fun k hk => by
           obtain rfl : k = 1 := by simpa using hk.symm
           exact t.property))) := by
-  have hZ : (Q.obj Z).IsGE 0 := inferInstance
+  have hZ : (_root_.DerivedCategory.Q.obj Z).IsGE 0 := inferInstance
   -- `H⁰` is bijective on the morphisms out of `A[0]` into an object concentrated in degrees `≥ 0`
-  have hH : Function.Bijective (fun β : Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ)
-      0).obj A) ⟶ Q.obj Z => (homologyFunctor C 0).map β) := by
-    have h := bijective_homologyFromSingle_of_isGE A (Q.obj Z) 0
-    have key : (fun β : Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj A) ⟶
-        Q.obj Z => (homologyFunctor C 0).map β) =
-        (fun k => ((singleFunctorCompHomologyFunctorIso C 0).app A).hom ≫ k) ∘
-          (homologyFromSingle A (Q.obj Z) 0 : _ → _) := by
+  have hH : Function.Bijective (fun β : _root_.DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ)
+      0).obj A) ⟶ _root_.DerivedCategory.Q.obj Z => (_root_.DerivedCategory.homologyFunctor C 0).map β) := by
+    have h := bijective_homologyFromSingle_of_isGE A (_root_.DerivedCategory.Q.obj Z) 0
+    have key : (fun β : _root_.DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj A) ⟶
+        _root_.DerivedCategory.Q.obj Z => (_root_.DerivedCategory.homologyFunctor C 0).map β) =
+        (fun k => ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app A).hom ≫ k) ∘
+          (homologyFromSingle A (_root_.DerivedCategory.Q.obj Z) 0 : _ → _) := by
       funext β
       simp only [Function.comp_apply, homologyFromSingle_apply, Iso.app_hom,
         ← Category.assoc, Iso.hom_inv_id_app, Category.id_comp]
     rw [key]
     exact ((Iso.homFromEquiv
-      ((singleFunctorCompHomologyFunctorIso C 0).app A).symm).bijective).comp h
+      ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso C 0).app A).symm).bijective).comp h
   have hπ : IsIso (Z.homologyπ 0) := Z.isIso_homologyπ (-1) 0 (by simp)
     ((Z.isZero_of_isStrictlyGE 0 (-1) (by omega)).eq_of_src _ _)
   -- the identifications of `H⁰` of the two objects with the cohomology of the complexes
-  let eS : (homologyFunctor C 0).obj (Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ)
+  let eS : (_root_.DerivedCategory.homologyFunctor C 0).obj (_root_.DerivedCategory.Q.obj ((HomologicalComplex.single C (ComplexShape.up ℤ)
       0).obj A)) ≅ ((HomologicalComplex.single C (ComplexShape.up ℤ) 0).obj A).homology 0 :=
-    (homologyFunctorFactors C 0).app _
-  let eZ : (homologyFunctor C 0).obj (Q.obj Z) ≅ Z.homology 0 := (homologyFunctorFactors C 0).app Z
+    (_root_.DerivedCategory.homologyFunctorFactors C 0).app _
+  let eZ : (_root_.DerivedCategory.homologyFunctor C 0).obj (_root_.DerivedCategory.Q.obj Z) ≅ Z.homology 0 := (_root_.DerivedCategory.homologyFunctorFactors C 0).app Z
   have hcomp : ∀ t : {t : A ⟶ Z.X 0 // t ≫ Z.d 0 1 = 0},
       (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) 0 A).inv ≫ eS.inv ≫
-        (homologyFunctor C 0).map (Q.map (HomologicalComplex.mkHomFromSingle
+        (_root_.DerivedCategory.homologyFunctor C 0).map (_root_.DerivedCategory.Q.map (HomologicalComplex.mkHomFromSingle
           (c := ComplexShape.up ℤ) (j := 0) t.val (fun k hk => by
             obtain rfl : k = 1 := by simpa using hk.symm
             exact t.property))) ≫ eZ.hom =
       Z.liftCycles t.val 1 (by simp) t.property ≫ Z.homologyπ 0 := by
     intro t
-    have n : (homologyFunctor C 0).map (Q.map (HomologicalComplex.mkHomFromSingle
+    have n : (_root_.DerivedCategory.homologyFunctor C 0).map (_root_.DerivedCategory.Q.map (HomologicalComplex.mkHomFromSingle
         (c := ComplexShape.up ℤ) (j := 0) t.val (fun k hk => by
           obtain rfl : k = 1 := by simpa using hk.symm
           exact t.property))) ≫ eZ.hom = eS.hom ≫ HomologicalComplex.homologyMap
@@ -248,7 +250,7 @@ theorem bijective_Q_map_mkHomFromSingle (A : C) (Z : CochainComplex C ℤ) [Z.Is
           (fun k hk => by
             obtain rfl : k = 1 := by simpa using hk.symm
             exact t.property)) 0 :=
-      (homologyFunctorFactors C 0).hom.naturality _
+      (_root_.DerivedCategory.homologyFunctorFactors C 0).hom.naturality _
     rw [n, Iso.inv_hom_id_assoc,
       ← HomologicalComplex.singleObjCyclesSelfIso_inv_homologyπ_assoc,
       HomologicalComplex.homologyπ_naturality, ← Category.assoc]
@@ -274,9 +276,9 @@ theorem bijective_Q_map_mkHomFromSingle (A : C) (Z : CochainComplex C ℤ) [Z.Is
       Z.liftCycles t.val 1 (by simp) t.property ≫ Z.homologyπ 0) =
       (Iso.homCongr
         (eS ≪≫ HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) 0 A) eZ) ∘
-        (fun β => (homologyFunctor C 0).map β) ∘
+        (fun β => (_root_.DerivedCategory.homologyFunctor C 0).map β) ∘
         (fun t : {t : A ⟶ Z.X 0 // t ≫ Z.d 0 1 = 0} =>
-          Q.map (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
+          _root_.DerivedCategory.Q.map (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
             (fun k hk => by
               obtain rfl : k = 1 := by simpa using hk.symm
               exact t.property))) := by
@@ -289,30 +291,30 @@ theorem bijective_Q_map_mkHomFromSingle (A : C) (Z : CochainComplex C ℤ) [Z.Is
 /-- `DerivedCategory.bijective_Q_map_mkHomFromSingle` read through the homotopy category. -/
 theorem bijective_Qh_map_mkHomFromSingle (A : C) (Z : CochainComplex C ℤ) [Z.IsStrictlyGE 0] :
     Function.Bijective (fun t : {t : A ⟶ Z.X 0 // t ≫ Z.d 0 1 = 0} =>
-      Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
+      _root_.DerivedCategory.Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
         (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
           (fun k hk => by
             obtain rfl : k = 1 := by simpa using hk.symm
             exact t.property)))) := by
   have key : (fun t : {t : A ⟶ Z.X 0 // t ≫ Z.d 0 1 = 0} =>
-      Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
+      _root_.DerivedCategory.Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
         (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
           (fun k hk => by
             obtain rfl : k = 1 := by simpa using hk.symm
             exact t.property)))) =
-      (fun β => ((quotientCompQhIso C).app _).hom ≫ β ≫ ((quotientCompQhIso C).app Z).inv) ∘
+      (fun β => ((_root_.DerivedCategory.quotientCompQhIso C).app _).hom ≫ β ≫ ((_root_.DerivedCategory.quotientCompQhIso C).app Z).inv) ∘
         (fun t : {t : A ⟶ Z.X 0 // t ≫ Z.d 0 1 = 0} =>
-          Q.map (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
+          _root_.DerivedCategory.Q.map (HomologicalComplex.mkHomFromSingle (c := ComplexShape.up ℤ) (j := 0) t.val
             (fun k hk => by
               obtain rfl : k = 1 := by simpa using hk.symm
               exact t.property))) := by
     funext t
     simp only [Function.comp_apply, Iso.app_hom, Iso.app_inv]
-    rw [← (quotientCompQhIso C).hom.naturality_assoc, Iso.hom_inv_id_app, Category.comp_id]
+    rw [← (_root_.DerivedCategory.quotientCompQhIso C).hom.naturality_assoc, Iso.hom_inv_id_app, Category.comp_id]
     rfl
   rw [key]
-  exact (Iso.homCongr ((quotientCompQhIso C).app _).symm
-    ((quotientCompQhIso C).app Z).symm).bijective.comp (bijective_Q_map_mkHomFromSingle A Z)
+  exact (Iso.homCongr ((_root_.DerivedCategory.quotientCompQhIso C).app _).symm
+    ((_root_.DerivedCategory.quotientCompQhIso C).app Z).symm).bijective.comp (bijective_Q_map_mkHomFromSingle A Z)
 
 end DerivedCategory
 
@@ -320,6 +322,7 @@ end DerivedCategory
 /-! ### The canonical truncation in degrees `≥ 0` under a right exact functor -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C D : Type*} [Category* C] [Abelian C] [Category* D] [Abelian D]
 
@@ -361,7 +364,7 @@ theorem quasiIso_map_πTruncGE (Y : CochainComplex C ℤ)
   let φ := G.map (Y.πTruncGE 0)
   have hF : F.PreservesEpimorphisms := inferInstance
   have hpos : ∀ j : ℤ, 0 < j → IsIso (φ.f j) := fun j hj => by
-    have := Y.isIso_πTruncGE_f_of_lt 0 j hj
+    have := (isIso_πTruncGE_f_of_lt Y 0 j hj)
     change IsIso (F.map ((Y.πTruncGE 0).f j))
     infer_instance
   have hzero : Epi (φ.f 0) := by
@@ -378,15 +381,15 @@ theorem quasiIso_map_πTruncGE (Y : CochainComplex C ℤ)
     have := hY
     rw [quasiIsoAt_iff_exactAt _ _ (CochainComplex.exactAt_of_isGE (G.obj Y) 0 i hi)]
     rw [HomologicalComplex.exactAt_iff_isZero_homology]
-    exact (G.obj (Y.truncGE 0)).isZero_homology_of_isZero_X i (hZneg i hi)
+    exact (HomologicalComplex.isZero_homology_of_isZero_X (G.obj (Y.truncGE 0)) i (hZneg i hi))
   · -- degree zero: the opcycles agree and the next differential is unchanged
     rw [quasiIsoAt_iff_isIso_homologyMap]
     have hp : IsIso ((G.obj (Y.truncGE 0)).pOpcycles 0) :=
       (G.obj (Y.truncGE 0)).isIso_pOpcycles (-1) 0 (by simp) ((hZneg (-1) (by omega)).eq_of_src _ _)
-    let m := Y.mapOpcyclesIsoOfPreservesCokernel F (-1) 0 (by norm_num)
+    let m := (HomologicalComplex.mapOpcyclesIsoOfPreservesCokernel (K := Y) F (-1) 0 (by norm_num))
     have hm : HomologicalComplex.opcyclesMap φ 0 =
         m.inv ≫ F.map (Y.truncGEXIsoOpcycles 0).inv ≫ (G.obj (Y.truncGE 0)).pOpcycles 0 := by
-      have := Y.epi_map_pOpcycles F (-1) 0 (by norm_num)
+      have := (HomologicalComplex.epi_map_pOpcycles (K := Y) F (-1) 0 (by norm_num))
       rw [← cancel_epi ((G.obj Y).pOpcycles 0), HomologicalComplex.p_opcyclesMap,
         ← HomologicalComplex.map_pOpcycles_mapOpcyclesIso_hom_assoc (K := Y) F (-1) 0 (by norm_num),
         Iso.hom_inv_id_assoc, ← F.map_comp_assoc]
@@ -419,6 +422,7 @@ end CochainComplex
 /-! ### The comparison `F(H⁰(K)) ⟶ H⁰(F(K))` for a right exact functor -/
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {C D : Type*} [Category* C] [Abelian C] [Category* D] [Abelian D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteColimits F]
@@ -429,10 +433,10 @@ identification of the opcycles of `F(K)` with the image of those of `K`, factors
 kernel `H⁰(F(K))` of the map to the next term. -/
 noncomputable def homologyZeroComparison (K : CochainComplex C ℤ) :
     F.obj (K.homology 0) ⟶ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homology 0 :=
-  ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homToHomologyEquiv 0 1 (by norm_num) _
-    ⟨F.map (K.homologyι 0) ≫ (K.mapOpcyclesIsoOfPreservesCokernel F (-1) 0 (by norm_num)).hom, by
+  (homToHomologyEquiv ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) 0 1 (by norm_num) _
+    ⟨F.map (K.homologyι 0) ≫ ((mapOpcyclesIsoOfPreservesCokernel (K := K) F (-1) 0 (by norm_num))).hom, by
       rw [Category.assoc, mapOpcyclesIso_hom_fromOpcycles, ← F.map_comp,
-        homologyι_comp_fromOpcycles, F.map_zero]⟩
+        HomologicalComplex.homologyι_comp_fromOpcycles, F.map_zero]⟩)
 
 /-- The comparison `F(H⁰(K)) ⟶ H⁰(F(K))` followed by the inclusion of `H⁰(F(K))` into the
 opcycles is the image of the inclusion of `H⁰(K)`, followed by the identification of the opcycles
@@ -440,19 +444,19 @@ of `F(K)` with the image of those of `K`. -/
 @[reassoc (attr := simp)]
 theorem homologyZeroComparison_homologyι (K : CochainComplex C ℤ) :
     homologyZeroComparison F K ≫ ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homologyι 0 =
-      F.map (K.homologyι 0) ≫ (K.mapOpcyclesIsoOfPreservesCokernel F (-1) 0 (by norm_num)).hom :=
+      F.map (K.homologyι 0) ≫ ((mapOpcyclesIsoOfPreservesCokernel (K := K) F (-1) 0 (by norm_num))).hom :=
   homToHomologyEquiv_apply_comp _ _ _ _ _ _
 
 /-- The comparison of degree-zero cohomology is natural in the complex. -/
 @[reassoc]
 theorem homologyZeroComparison_naturality {K K' : CochainComplex C ℤ} (φ : K ⟶ K') :
     homologyZeroComparison F K ≫
-        homologyMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) 0 =
-      F.map (homologyMap φ 0) ≫ homologyZeroComparison F K' := by
+        HomologicalComplex.homologyMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) 0 =
+      F.map (HomologicalComplex.homologyMap φ 0) ≫ homologyZeroComparison F K' := by
   rw [← cancel_mono (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K').homologyι 0),
-    Category.assoc, homologyι_naturality, homologyZeroComparison_homologyι_assoc,
+    Category.assoc, HomologicalComplex.homologyι_naturality, homologyZeroComparison_homologyι_assoc,
     Category.assoc, homologyZeroComparison_homologyι, ← map_opcyclesMap_mapOpcyclesIso_hom,
-    ← F.map_comp_assoc, ← F.map_comp_assoc, homologyι_naturality]
+    ← F.map_comp_assoc, ← F.map_comp_assoc, HomologicalComplex.homologyι_naturality]
 
 end HomologicalComplex
 
@@ -517,7 +521,7 @@ def ofTruncCycle (i : I)
         (P₀.truncGE 0)).d 0 1 = 0}) :
     P.relKerObj κ O (P₀.fromOpcycles 0 1) i :=
   ⟨t.val ≫ (P.pull (κ.leg i)).map (P₀.truncGEXIsoOpcycles 0).hom, by
-    have : IsIso ((P₀.πTruncGE 0).f 1) := P₀.isIso_πTruncGE_f_of_lt 0 1 (by norm_num)
+    have : IsIso ((P₀.πTruncGE 0).f 1) := (Stacks.CochainComplex.isIso_πTruncGE_f_of_lt P₀ 0 1 (by norm_num))
     have h : t.val ≫ (P.pull (κ.leg i)).map ((P₀.truncGE 0).d 0 1) = 0 := t.property
     rw [CochainComplex.truncGE_d_zero_one, Functor.map_comp, Functor.map_comp] at h
     rw [Category.assoc, ← cancel_mono ((P.pull (κ.leg i)).map ((P₀.πTruncGE 0).f 1)),
@@ -536,12 +540,12 @@ def truncCycleEquiv (i : I) :
   left_inv s := Subtype.ext (by
     change (s.val ≫ (P.pull (κ.leg i)).map (P₀.truncGEXIsoOpcycles 0).inv) ≫
       (P.pull (κ.leg i)).map (P₀.truncGEXIsoOpcycles 0).hom = s.val
-    rw [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, Functor.map_id]
+    rw [Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
     exact Category.comp_id _)
   right_inv t := Subtype.ext (by
     change (t.val ≫ (P.pull (κ.leg i)).map (P₀.truncGEXIsoOpcycles 0).hom) ≫
       (P.pull (κ.leg i)).map (P₀.truncGEXIsoOpcycles 0).inv = t.val
-    rw [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id]
+    rw [Category.assoc, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id]
     exact Category.comp_id _)
 
 /-- The morphism of complexes from the pullback of `O[0]` to the pullback of `τ_{≥ 0}P₀` attached
@@ -596,7 +600,7 @@ theorem truncChainOf_relKerMap (hP : P.IsCoherent) {j i : I} (g : j ⟶ i)
     have n₂ := (P.triangle (κ.w g)).inv.naturality (P₀.truncGEXIsoOpcycles 0).inv
     simp only [Functor.comp_map] at n₁ n₂
     rw [reassoc_of% n₁, ← (P.pull (π.map g)).map_comp_assoc (HomologicalComplex.singleObjXSelf
-      (ComplexShape.up ℤ) 0 ((P.pull (κ.leg i)).obj O)).inv, Iso.inv_hom_id, Functor.map_id,
+      (ComplexShape.up ℤ) 0 ((P.pull (κ.leg i)).obj O)).inv, Iso.inv_hom_id, CategoryTheory.Functor.map_id,
       Category.id_comp, n₂]
   · exact (((P.pull (κ.leg j)).map_isZero
       (HomologicalComplex.isZero_single_obj_X _ _ _ _ hk))).eq_of_src _ _
@@ -979,12 +983,13 @@ end DerivedSections
 end CategoryTheory.PullbackData
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The inverse image of `𝒪`-modules along the morphism of small étale ringed topoi is right
 exact: it is isomorphic to the inverse image of Stacks 03LU, a left adjoint. -/
@@ -995,7 +1000,7 @@ instance toposPullbackModules_preservesFiniteColimits {X Y : AlgebraicSpaces B S
 /-- The derived pullback datum of the small étale ringed topoi is the left derived datum of the
 inverse image of modules. -/
 example : (derivedPullbackCoherence B S hS).toPullbackData =
-    PullbackData.derivedDatum (P := toposPullbackData B S hS)
+    CategoryTheory.PullbackData.derivedDatum (P := toposPullbackData B S hS)
       (L := fun f => smallEtaleDerivedModulePullback B S hS f)
       (c := fun f => smallEtaleDerivedModulePullbackComparison B S hS f)
       (hL := fun f => isLeftDerivedFunctor_smallEtaleDerivedModulePullback f)
@@ -1074,11 +1079,11 @@ when the pullbacks of `K` to the schemes over `X` have no cohomology in negative
 def derivedPullbackSectionFunctorIso :
     derivedPullbackSectionFunctor (derivedPullbackCoherence B S hS) K ≅
       degreeZeroSectionsFunctor (schemesOverCone X) P₀ :=
-  PullbackData.relHomFunctorIso (derivedPullbackCoherence B S hS).toPullbackData
+  CategoryTheory.PullbackData.relHomFunctorIso (derivedPullbackCoherence B S hS).toPullbackData
       (derivedPullbackCoherence B S hS).isCoherent (schemesOverCone X)
       ((DerivedCategory.singleFunctorIsoCompQh _ 0).app (SheafOfModules.unit _))
       (e.symm ≪≫ ((DerivedCategory.quotientCompQhIso _).app P₀).symm) ≪≫
-    (PullbackData.relKerFunctorIsoDerivedRelHom (P := toposPullbackData B S hS)
+    (CategoryTheory.PullbackData.relKerFunctorIsoDerivedRelHom (P := toposPullbackData B S hS)
       (L := fun f => smallEtaleDerivedModulePullback B S hS f)
       (c := fun f => smallEtaleDerivedModulePullbackComparison B S hS f)
       (hL := fun f => isLeftDerivedFunctor_smallEtaleDerivedModulePullback f)
@@ -1095,7 +1100,7 @@ def derivedPullbackSectionFunctorIso :
         (Stacks.Cohomology.LerayOfToposHom.isKFlat_single_unit (smallEtaleRingedTopos B S hS X)))
       (fun {_ T} _ => isIso_comparison_app_pull _ ((schemesOverCone X).leg T) P₀ hP₀)
       (toposPullbackData_isCoherent B S hS)).symm ≪≫
-    PullbackData.relKerTransportIso (toposModulePullbackData B S hS)
+    CategoryTheory.PullbackData.relKerTransportIso (toposModulePullbackData B S hS)
       (fun f => (smallEtaleRingedToposHom B S hS f).toModulesHom.pullbackModules)
       (fun f => toposPullbackModulesIso f) (toposModulePullbackData_isCoherent B S hS)
       (schemesOverCone X) (SheafOfModules.unit _) (P₀.fromOpcycles 0 1)
@@ -1124,3 +1129,4 @@ theorem isAffineFinitePresentationSectionFunctor_of_hasVanishingNegativeDerivedP
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,15 +29,15 @@ universe u
 
 namespace Stacks.RigidifiedPicard
 
-variable (B : BigFppfSite.{u}) {k : Type u} [Field k] {X : Scheme.{u}} (hX : B.Contains X)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) {k : Type u} [Field k] {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
 
 /-- An `S`-scheme of the site, as a scheme over `S`. -/
-abbrev siteOver (T : BigFppfOver B (Spec (.of k)) hk) : Over (Spec (.of k)) :=
+abbrev siteOver (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) : Over (Spec (.of k)) :=
   Over.mk (B.inclusion.map T.hom)
 
 /-- A morphism of `S`-schemes of the site, as a morphism of schemes over `S`. -/
-abbrev siteHom {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) :
+abbrev siteHom {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U) :
     siteOver B hk T ⟶ siteOver B hk U :=
   Over.homMk (B.inclusion.map g.left) (by
     change B.inclusion.map g.left ≫ B.inclusion.map U.hom = B.inclusion.map T.hom
@@ -49,7 +49,7 @@ variable [Flat (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.ma
   (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
 
 /-- The class in `Pic_{X/k}(T)` of an element of `Pic_{X/k,σ}(T)`. -/
-def toSite (T : BigFppfOver B (Spec (.of k)) hk)
+def toSite (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk)
     (x : (functor (B.inclusion.map f) σ hσ ⋙ forget GrpCat).obj (op (siteOver B hk T))) :
     (Stacks.PicardFunctor.picardFunctor B hX hk f).obj (op T) :=
   Stacks.PicardFunctor.toPicardFunctorHom B hX hk f T
@@ -61,7 +61,7 @@ omit [Flat (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)
   [LocallyOfFiniteType (B.inclusion.map f)] in
 /-- `toSite` is natural in `T`: it commutes with pullback along a morphism `g : T ⟶ U` of the
 site. -/
-theorem toSite_naturality {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U)
+theorem toSite_naturality {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U)
     (x : (functor (B.inclusion.map f) σ hσ ⋙ forget GrpCat).obj (op (siteOver B hk U))) :
     toSite B hX hk f σ hσ T
         ((functor (B.inclusion.map f) σ hσ ⋙ forget GrpCat).map (siteHom B hk g).op x) =
@@ -76,9 +76,9 @@ omit [Flat (B.inclusion.map f)] [LocallyOfFinitePresentation (B.inclusion.map f)
 /-- If `𝒪_U ⟶ f_{U,*}𝒪_{X_U}` is an isomorphism for every `U`, then `toSite` is a bijection from
 `Pic_{X/k,σ}(T)` onto `Pic_{X/k}(T)`. -/
 theorem toSite_bijective
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (Stacks.PicardFunctor.baseChangeProj B hX hk f U).toLRSHom.toHom.c)
-    (T : BigFppfOver B (Spec (.of k)) hk) :
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     Function.Bijective (toSite B hX hk f σ hσ T) := by
   refine ⟨fun x y hxy => ?_, fun z => ?_⟩
   · have mem := fun w : (functor (B.inclusion.map f) σ hσ ⋙ forget GrpCat).obj
@@ -104,7 +104,7 @@ variable (P : Grp (Over (Spec (.of k)))) (e : yonedaGrp.obj P ≅ functor (B.inc
   (hP : B.Contains P.X.left)
 
 /-- The object of the site underlying a group scheme `P` over `k` contained in the site. -/
-abbrev siteObj : BigFppfOver B (Spec (.of k)) hk :=
+abbrev siteObj : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk :=
   Over.mk (B.inclusion.preimage P.X.hom : B.obj hP ⟶ B.obj hk)
 
 /-- The structure morphism of `siteObj P` is that of `P`. -/
@@ -113,23 +113,23 @@ theorem siteObj_hom : B.inclusion.map (siteObj B hk P hP).hom = P.X.hom :=
 
 /-- A morphism `a : T ⟶ siteObj P` of the site is, as a morphism of schemes, a morphism over
 `k`. -/
-theorem toOverHom_w {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ siteObj B hk P hP) :
+theorem toOverHom_w {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ siteObj B hk P hP) :
     B.inclusion.map a.left ≫ P.X.hom = (siteOver B hk T).hom := by
   rw [← siteObj_hom B hk P hP, ← Functor.map_comp, Over.w a]
   rfl
 
 /-- A morphism of the site to `siteObj P`, as a morphism of schemes over `k` to `P`. -/
-def toOverHom {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ siteObj B hk P hP) :
+def toOverHom {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ siteObj B hk P hP) :
     siteOver B hk T ⟶ P.X :=
   Over.homMk (B.inclusion.map a.left) (toOverHom_w B hk P hP a)
 
 /-- The underlying morphism of schemes of `toOverHom a` is that of `a`. -/
-theorem toOverHom_left {T : BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ siteObj B hk P hP) :
+theorem toOverHom_left {T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (a : T ⟶ siteObj B hk P hP) :
     (toOverHom B hk P hP a).left = B.inclusion.map a.left := rfl
 
 /-- `toOverHom` is a bijection from morphisms `T ⟶ siteObj P` of the site to morphisms of schemes
 over `k` from `T` to `P`. -/
-theorem toOverHom_bijective (T : BigFppfOver B (Spec (.of k)) hk) :
+theorem toOverHom_bijective (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     Function.Bijective (toOverHom B hk P hP (T := T)) := by
   refine ⟨fun a a' h => ?_, fun b => ?_⟩
   · apply Over.OverMorphism.ext
@@ -146,7 +146,7 @@ theorem toOverHom_bijective (T : BigFppfOver B (Spec (.of k)) hk) :
     exact Functor.map_preimage _ _
 
 /-- `toOverHom` is compatible with precomposition by a morphism `g : T ⟶ U` of the site. -/
-theorem toOverHom_comp {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U)
+theorem toOverHom_comp {T U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U)
     (a : U ⟶ siteObj B hk P hP) :
     toOverHom B hk P hP (g ≫ a) = siteHom B hk g ≫ toOverHom B hk P hP a := by
   apply Over.OverMorphism.ext
@@ -156,7 +156,7 @@ theorem toOverHom_comp {T U : BigFppfOver B (Spec (.of k)) hk} (g : T ⟶ U)
 /-- **`Pic_{X/k}` is represented by any group scheme representing `Pic_{X/k,σ}`**, when
 `𝒪_T ⟶ f_{T,*}𝒪_{X_T}` is an isomorphism for every `T` ([Stacks, Tag 0B9N]). -/
 def picardFunctorRepresentableBy
-    (hOiso : ∀ U : BigFppfOver B (Spec (.of k)) hk,
+    (hOiso : ∀ U : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk,
       IsIso (Stacks.PicardFunctor.baseChangeProj B hX hk f U).toLRSHom.toHom.c) :
     (Stacks.PicardFunctor.picardFunctor B hX hk f).RepresentableBy (siteObj B hk P hP) where
   homEquiv {T} := Equiv.ofBijective
@@ -203,7 +203,7 @@ theorem contains_of_degreeLocus {k : Type u} [Field k] {X : Scheme.{u}} (F : X �
     exact rfl
   · have := hqc d.down
     have := hlft d.down
-    exact (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
+    exact (AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact
       ((degreeLocus F hdim σ hσ P e d.down).ι ≫ P.X.hom)).trans (le_max_right _ _)
 
 end Stacks.RigidifiedPicard
@@ -214,16 +214,16 @@ namespace Stacks.RigidifiedPicard
 over `k`. The Picard functor `Pic_{X/k}` is representable. -/
 @[stacks 0B9Z]
 theorem isRepresentable_picardFunctor_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
-    (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (hk : B.Contains (Spec (.of k)))
-    (f : B.obj hX ⟶ B.obj hk) [IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
-    (hproj : IsProjectiveMorphism (B.inclusion.map f)) :
+    (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X) (hk : B.Contains (Spec (.of k)))
+    (f : B.obj hX ⟶ B.obj hk) [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [Smooth (B.inclusion.map f)]
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism (B.inclusion.map f)) :
     (Stacks.PicardFunctor.picardFunctor B hX hk f).IsRepresentable := by
-  have : IsProper (B.inclusion.map f) := isProper_of_isProjectiveMorphism _ hproj
-  have : GeometricallyIrreducible (B.inclusion.map f) :=
+  have : IsProper (B.inclusion.map f) := AlgebraicGeometry.isProper_of_isProjectiveMorphism _ hproj
+  have : AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f) :=
     geometricallyIrreducible_of_isCurve_of_isSepClosed k _
   have : SmoothOfRelativeDimension 1 (B.inclusion.map f) :=
     smoothOfRelativeDimension_one_of_isCurve k _
-  have : IsIntegral X := isIntegral_of_smooth_geometricallyIrreducible (B.inclusion.map f)
+  have : AlgebraicGeometry.IsIntegral X := isIntegral_of_smooth_geometricallyIrreducible (B.inclusion.map f)
   obtain ⟨σ, hσ, P, e, -, -, h1, -⟩ := exists_picardScheme_of_claim k (B.inclusion.map f) hproj
     (Stacks.WeilCohomology.cohomologyLocusDivisorExistence k)
     (Stacks.WeilCohomology.cohomologyLocusDivisorUniqueness k)
@@ -231,7 +231,7 @@ theorem isRepresentable_picardFunctor_of_isSepClosed (k : Type u) [Field k] [IsS
     (topologicalKrullDim_fiber_le_one_of_isCurve k _) σ hσ P e hk
     (fun d => (h1 d).2.1.toQuasiCompact)
     (fun d => have := (h1 d).2.2.1
-      have := SmoothOfRelativeDimension.smooth (genus (B.inclusion.map f))
+      have := SmoothOfRelativeDimension.smooth (AlgebraicGeometry.genus (B.inclusion.map f))
         ((degreeLocus (B.inclusion.map f) (topologicalKrullDim_fiber_le_one_of_isCurve k _) σ hσ P e
           d).ι ≫ P.X.hom)
       inferInstance)

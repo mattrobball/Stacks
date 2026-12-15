@@ -88,15 +88,17 @@ itself being compared with `U`.
   of modules are the locally surjective morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Transport of a submodule between affine charts -/
 
@@ -112,10 +114,10 @@ the sections over the larger one, so they are spanned by the restrictions of the
 (`AlgebraicGeometry.Space.chartBaseChange_surjective_iff_span_eq_top`); those restrictions lie in
 the submodule because it is stable under restriction. -/
 theorem mem_submodule_of_forall_mem_of_isAffine_hom (N : Modules.{u, u} B S hS F hF)
-    (hN : N.IsQuasicoherentOnSite) (K : N.val.Submodule)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (K : N.val.Submodule)
     {A A' : SmallEtale B S hS F} (m : A' ⟶ A)
-    (hA : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
-    (hA' : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A'))
+    (hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A))
+    (hA' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A'))
     (hfull : ∀ w : N.val.obj (op A), w ∈ K.obj (op A)) (z : N.val.obj (op A')) :
     z ∈ K.obj (op A') := by
   let _ := chartAlgebra (hF := hF) m
@@ -159,9 +161,9 @@ The chart is covered by the affine opens of its chart scheme which lie over an a
 `chartScheme U`, and over each of those
 `AlgebraicGeometry.Space.mem_submodule_of_forall_mem_of_isAffine_hom` carries the hypothesis across
 the factorisation of the chart over the affine open of `chartScheme U`. -/
-theorem mem_localSpan_of_hom_of_affineOpens (hN : N.IsQuasicoherentOnSite)
+theorem mem_localSpan_of_hom_of_affineOpens (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     {U : SmallEtale B S hS F}
-    (hgen : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ w : N.val.obj (op (openChart B S hS F U O)),
         Stacks.SheafOfModules.spanSieve N T w ∈
           SmallEtale.topology B S hS F (openChart B S hS F U O))
@@ -175,9 +177,9 @@ theorem mem_localSpan_of_hom_of_affineOpens (hN : N.IsQuasicoherentOnSite)
       (iSup_affineOpens_le_preimage_affineOpens_eq_top c))
   intro V h hh
   obtain ⟨p, k, rfl⟩ := Sieve.ofArrows.exists hh
-  have hA : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+  have hA : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS F U p.val.2.val)) := p.val.2.property
-  have hA' : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
+  have hA' : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
       (openChart B S hS F Z p.val.1.val)) := p.val.1.property
   have hmem : ∀ z : N.val.obj (op (openChart B S hS F Z p.val.1.val)),
       z ∈ (Stacks.SheafOfModules.localSpan N T).obj (op (openChart B S hS F Z p.val.1.val)) :=
@@ -204,9 +206,9 @@ The chart `U` covers the final object of the small étale site by Stacks 03M0
 (`AlgebraicGeometry.Space.SmallEtale.coversTop_of_isSurjective`), so every chart is covered by
 charts admitting a morphism to `U`, over which
 `AlgebraicGeometry.Space.mem_localSpan_of_hom_of_affineOpens` applies. -/
-theorem spanSieve_mem_of_affineOpens_of_isSurjective (hN : N.IsQuasicoherentOnSite)
+theorem spanSieve_mem_of_affineOpens_of_isSurjective (hN : (SheafOfModules.IsQuasicoherentOnSite N))
     (U : SmallEtale B S hS F) (hU : IsSurjective B S hS U.obj.hom)
-    (hgen : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ w : N.val.obj (op (openChart B S hS F U O)),
         Stacks.SheafOfModules.spanSieve N T w ∈
           SmallEtale.topology B S hS F (openChart B S hS F U O))
@@ -224,9 +226,9 @@ surjective étale chart**, with the hypothesis in the sharper form: it is enough
 section of `N` over an affine open of `chartScheme U` lie in the span of the restrictions of
 members of `T` *over that chart*, with no further covering. -/
 theorem spanSieve_mem_of_mem_spanSubmodule_affineOpens_of_isSurjective
-    (hN : N.IsQuasicoherentOnSite) (U : SmallEtale B S hS F)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (U : SmallEtale B S hS F)
     (hU : IsSurjective B S hS U.obj.hom)
-    (hgen : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ w : N.val.obj (op (openChart B S hS F U O)),
         w ∈ (Stacks.SheafOfModules.spanSubmodule N T).obj (op (openChart B S hS F U O)))
     (W : SmallEtale B S hS F) (x : N.val.obj (op W)) :
@@ -299,10 +301,10 @@ the `𝒪_X`-span of the restrictions of members of `T`.
 
 The index type of the generating family is arbitrary: finiteness is not used. -/
 theorem spanSieve_mem_of_span_chartSectionsToRestrict_of_isSurjective
-    (hN : N.IsQuasicoherentOnSite) (U : SmallEtale B S hS X.obj)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (U : SmallEtale B S hS X.obj)
     (hU : IsSurjective B S hS U.obj.hom) {I : Type*} (a : I → N.val.obj (op U))
     (ha : ∀ i, a i ∈ T (op U))
-    (hgen : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ y : (restrictToChartScheme B S hS X.obj X.property N U).val.obj (op O),
         y ∈ Submodule.span ((chartScheme U).ringCatSheaf.obj.obj (op O))
           (Set.range fun i => chartSectionsToRestrict X N U O
@@ -335,10 +337,10 @@ of `N` there — which is exactly what the epimorphism criterion asks for.
 
 The index type of the generating family is arbitrary: finiteness is not used. -/
 theorem spanSieve_moduleFMapSpanningSet_mem_of_span_chartSectionsToRestrict
-    (hN : N.IsQuasicoherentOnSite) (u : (modulePullback B S hS g).obj M ⟶ N)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (u : (modulePullback B S hS g).obj M ⟶ N)
     (d : ChartDiagram B S hS X.obj X'.obj g.hom) (hd : IsSurjective B S hS d.U.obj.hom)
     {I : Type*} (s : I → M.val.obj (op d.V))
-    (hgen : ∀ O : (chartScheme d.U).Opens, IsAffineOpen O →
+    (hgen : ∀ O : (chartScheme d.U).Opens, AlgebraicGeometry.IsAffineOpen O →
       ∀ y : (restrictToChartScheme B S hS X.obj X.property N d.U).val.obj (op O),
         y ∈ Submodule.span ((chartScheme d.U).ringCatSheaf.obj.obj (op O))
           (Set.range fun i => chartSectionsToRestrict X N d.U O
@@ -359,3 +361,4 @@ end Pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

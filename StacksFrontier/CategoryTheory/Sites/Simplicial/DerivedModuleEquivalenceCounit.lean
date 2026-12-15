@@ -87,10 +87,10 @@ theorem mapDerivedCategoryAdjunction_counit_eq_derivedCounitIso :
 the comparison of the derived functor of a composite with the composite of the derived functors
 and of the derived functor of the identity with the identity. -/
 theorem derivedNatTrans_counitIso_eq_derivedCounitIso :
-    derivedNatTrans ((moduleEquivalence J).inverse ⋙ (moduleEquivalence J).functor)
+    CategoryTheory.derivedNatTrans ((moduleEquivalence J).inverse ⋙ (moduleEquivalence J).functor)
           (𝟭 (Sheaf J Ab.{u})) (moduleEquivalence J).counitIso.hom ≫
-        (derivedIdIso (A := Sheaf J Ab.{u})).hom =
-      (derivedCompIso (moduleEquivalence J).inverse (moduleEquivalence J).functor
+        (CategoryTheory.derivedIdIso (A := Sheaf J Ab.{u})).hom =
+      (CategoryTheory.derivedCompIso (moduleEquivalence J).inverse (moduleEquivalence J).functor
           ((moduleEquivalence J).inverse ⋙ (moduleEquivalence J).functor) (Iso.refl _)).hom ≫
         (derivedCounitIso J).hom := by
   rw [← mapDerivedCategoryAdjunction_counit_eq_derivedCounitIso]

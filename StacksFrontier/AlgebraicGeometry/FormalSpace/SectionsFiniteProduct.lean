@@ -29,15 +29,17 @@ have disjoint images, so an object of the site mapping to both has an empty sche
 an object the empty sieve covers, so the sheaf has at most one section there.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A sheaf on the big fppf site has at most one section over an object with empty scheme. -/
 theorem subsingleton_of_isEmpty {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
@@ -50,10 +52,10 @@ theorem subsingleton_of_isEmpty {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
 immersion. -/
 theorem isOpenImmersion_specMap_evalRingHom {ι : Type u} [Finite ι] (T : ι → Type u)
     [∀ i, CommRing (T i)] (i : ι) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (Pi.evalRingHom T i))) := by
-  rw [← ι_sigmaSpec (fun i => CommRingCat.of (T i)) i]
-  have : IsOpenImmersion (Sigma.ι (fun i => Spec (CommRingCat.of (T i))) i) :=
-    (sigmaOpenCover (fun i => Spec (CommRingCat.of (T i)))).map_prop i
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom T i))) := by
+  rw [← AlgebraicGeometry.ι_sigmaSpec (fun i => CommRingCat.of (T i)) i]
+  have : AlgebraicGeometry.IsOpenImmersion (Sigma.ι (fun i => AlgebraicGeometry.Spec (CommRingCat.of (T i))) i) :=
+    (AlgebraicGeometry.sigmaOpenCover (fun i => AlgebraicGeometry.Spec (CommRingCat.of (T i)))).map_prop i
   infer_instance
 
 attribute [-instance] CategoryTheory.catToReflQuiver in
@@ -65,32 +67,32 @@ sections `x i` over the `U i` is the family of restrictions of a unique section 
 theorem existsUnique_section_of_pi {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     (hF : Presheaf.IsSheaf (topology B S hS) F)
     {ι : Type u} [Finite ι] (T : ι → Type u) [∀ i, CommRing (T i)]
-    (U : BigFppfOver B S hS) (eU : (toScheme B S hS).obj U ≅ Spec (.of (Π i, T i)))
-    (Ui : ι → BigFppfOver B S hS) (eUi : ∀ i, (toScheme B S hS).obj (Ui i) ≅ Spec (.of (T i)))
+    (U : BigFppfOver B S hS) (eU : (toScheme B S hS).obj U ≅ AlgebraicGeometry.Spec (.of (Π i, T i)))
+    (Ui : ι → BigFppfOver B S hS) (eUi : ∀ i, (toScheme B S hS).obj (Ui i) ≅ AlgebraicGeometry.Spec (.of (T i)))
     (j : ∀ i, Ui i ⟶ U)
     (hj : ∀ i, (toScheme B S hS).map (j i) ≫ eU.hom =
-      (eUi i).hom ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom T i)))
+      (eUi i).hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Pi.evalRingHom T i)))
     (x : ∀ i, F.obj (op (Ui i))) :
     ∃! y : F.obj (op U), ∀ i, F.map (j i).op y = x i := by
   classical
   let R : ι → CommRingCat.{u} := fun i => CommRingCat.of (T i)
-  have hopen : ∀ i, IsOpenImmersion ((toScheme B S hS).map (j i)) := fun i => by
+  have hopen : ∀ i, AlgebraicGeometry.IsOpenImmersion ((toScheme B S hS).map (j i)) := fun i => by
     rw [(Iso.eq_comp_inv eU).2 (hj i)]
     have := isOpenImmersion_specMap_evalRingHom T i
     infer_instance
   have hsurj : ∀ z : (toScheme B S hS).obj U, ∃ (i : ι) (y : (toScheme B S hS).obj (Ui i)),
       ((toScheme B S hS).map (j i)).base y = z := by
     intro z
-    obtain ⟨w, hw⟩ : ∃ w, (sigmaSpec R).base w = eU.hom.base z :=
-      ⟨(inv (sigmaSpec R)).base (eU.hom.base z), by
-        rw [← Scheme.Hom.comp_apply, IsIso.inv_hom_id]
+    obtain ⟨w, hw⟩ : ∃ w, (AlgebraicGeometry.sigmaSpec R).base w = eU.hom.base z :=
+      ⟨(inv (AlgebraicGeometry.sigmaSpec R)).base (eU.hom.base z), by
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, IsIso.inv_hom_id]
         rfl⟩
-    obtain ⟨⟨i, w'⟩, rfl⟩ := (sigmaMk (fun i => Spec (R i))).surjective w
+    obtain ⟨⟨i, w'⟩, rfl⟩ := (AlgebraicGeometry.sigmaMk (fun i => AlgebraicGeometry.Spec (R i))).surjective w
     refine ⟨i, (eUi i).inv.base w', ?_⟩
-    rw [sigmaMk_mk, ← Scheme.Hom.comp_apply, ι_sigmaSpec] at hw
+    rw [AlgebraicGeometry.sigmaMk_mk, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.ι_sigmaSpec] at hw
     apply eU.hom.homeomorph.injective
     change ((toScheme B S hS).map (j i) ≫ eU.hom).base ((eUi i).inv.base w') = _
-    rwa [hj i, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply (eUi i).inv, Iso.inv_hom_id]
+    rwa [hj i, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply (eUi i).inv, Iso.inv_hom_id]
   refine (Presieve.isSheafFor_arrows_iff _ _).1 ((Presieve.isSheafFor_iff_generate _).2
     (((isSheaf_iff_isSheaf_of_type (topology B S hS) F).1 hF) _
       (Space.generate_ofArrows_mem_topology_of_openCover B S hS Ui j hopen hsurj))) x
@@ -100,14 +102,15 @@ theorem existsUnique_section_of_pi {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type v}
     have : Mono (j i) := (toScheme B S hS).mono_of_mono_map inferInstance
     rw [(cancel_mono (j i)).1 hgk]
   · have hZ : IsEmpty ((toScheme B S hS).obj Z) := by
-      refine isEmpty_of_commSq_sigmaι_of_ne (g := fun i => Spec (R i))
+      refine AlgebraicGeometry.isEmpty_of_commSq_sigmaι_of_ne (g := fun i => AlgebraicGeometry.Spec (R i))
         (a := (toScheme B S hS).map gi ≫ (eUi i).hom)
         (b := (toScheme B S hS).map gk ≫ (eUi k).hom) ⟨?_⟩ hik
-      rw [← cancel_mono (sigmaSpec R)]
-      simp only [Category.assoc, ι_sigmaSpec]
+      rw [← cancel_mono (AlgebraicGeometry.sigmaSpec R)]
+      simp only [Category.assoc, AlgebraicGeometry.ι_sigmaSpec]
       rw [← hj i, ← hj k, ← Functor.map_comp_assoc, ← Functor.map_comp_assoc, hgk]
     exact (subsingleton_of_isEmpty hF Z hZ).elim _ _
 
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

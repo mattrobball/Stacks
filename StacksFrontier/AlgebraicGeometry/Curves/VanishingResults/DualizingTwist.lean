@@ -78,15 +78,17 @@ statement about schemes in general and not about `X` and `ℒ`.
 * [Stacks Project, Tag 0CDY](https://stacks.math.columbia.edu/tag/0CDY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible IsTrivial)
 open Stacks.SheafOfModules.Invertible (tensorPowerModule globalSectionsMulNegOne)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The step supplied by global generation, carried as a hypothesis -/
 
@@ -99,7 +101,7 @@ not in the library at the spelling of `globalSectionsMulNegOne`. It is quantifie
 scheme over `k` and every invertible module on it, so a theorem carrying it assumes a statement
 about schemes in general. -/
 public def GlobalGenerationPairsNontrivially (k : Type u) [Field k] : Prop :=
-  ∀ (Y : Scheme.{u}) (_g : Y ⟶ Spec (.of k)) (M : Y.Modules)
+  ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (M : Y.Modules)
     [IsInvertible Y.presheaf Y.ringCatSheaf.property M],
     Nonempty M.GeneratingSections →
     ∀ t : Γ(tensorPowerModule M (-1), ⊤), t ≠ 0 →
@@ -114,7 +116,7 @@ variable (S : CohenMacaulayCurveSituation.{u})
 /-- **A nonzero global regular function on `X` is a unit.** The only global regular functions are
 the constants from the base field, and a nonzero constant is invertible. -/
 public theorem isUnit_of_ne_zero (a : Γ(S.X, ⊤)) (ha : a ≠ 0) : IsUnit a := by
-  set g := (Scheme.ΓSpecIso (.of S.k)).inv ≫ S.f.appTop with hg
+  set g := (AlgebraicGeometry.Scheme.ΓSpecIso (.of S.k)).inv ≫ S.f.appTop with hg
   let φ : S.k →+* Γ(S.X, ⊤) := g.hom
   let ψ : Γ(S.X, ⊤) →+* S.k := (inv g).hom
   have hφψ : φ (ψ a) = a := by
@@ -181,3 +183,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

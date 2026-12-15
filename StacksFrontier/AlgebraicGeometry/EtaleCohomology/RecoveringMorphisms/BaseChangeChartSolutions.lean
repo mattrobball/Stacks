@@ -67,13 +67,15 @@ chart.  The tag is `AlgebraicGeometry.existsUnique_schemeHom_twoIso_of_isLocally
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (V : SmallEtale B Y.obj Y.property) (U : SmallEtale B X.obj X.property)
@@ -148,7 +150,7 @@ theorem appTop_schemeStructureHom_comp_inclusion_map :
     (schemeStructureHom B X.obj X.property U ≫ B.inclusion.map f).appTop.hom =
       (schemeStructureHom B X.obj X.property U).appTop.hom.comp
         (B.inclusion.map f).appTop.hom := by
-  rw [Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
+  rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp]
 
 /-- **The sections of the representable sheaf of the base-changed chart, as a solution set.**
 For an affine chart `V` of `Y` with a standard presentation
@@ -184,3 +186,4 @@ def baseChangeHomEquivSolutions [_root_.AlgebraicGeometry.IsAffine Y.obj]
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

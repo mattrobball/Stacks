@@ -65,15 +65,16 @@ recorded data says. `adicCompletionFunctor` chooses one such functor.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u w
 
 namespace Deformation.Examples
 
-open AdicCompletion
-open TensorProduct
-open scoped TensorProduct
+open _root_.AdicCompletion
+open _root_.TensorProduct
+open scoped _root_.TensorProduct
 
 private theorem completionMap_congr {A B : Type*} [CommRing A] [CommRing B]
     {f g : A →+* B} (hfg : f = g) (J : Ideal A) (I : Ideal B)
@@ -155,7 +156,7 @@ private noncomputable def completionCongrOfCofinalPowers
     rw [← RingHom.comp_assoc, hquot, RingHom.comp_assoc]
     congr 1
     ext x
-    exact factorPow_evalₐ J hmn' x
+    exact Stacks.AdicCompletion.factorPow_evalₐ J hmn' x
   let backward : AdicCompletion J R →+* AdicCompletion I R :=
     AdicCompletion.liftRingHom I level compatible
   refine RingEquiv.ofRingHom forward backward ?_ ?_
@@ -179,7 +180,7 @@ private noncomputable def completionCongrOfCofinalPowers
       ext a
       rfl
     rw [← RingHom.comp_apply, hfactor]
-    exact factorPow_evalₐ J (Nat.le_add_right n c) x
+    exact Stacks.AdicCompletion.factorPow_evalₐ J (Nat.le_add_right n c) x
   · apply RingHom.ext
     intro x
     apply AdicCompletion.ext_evalₐ
@@ -201,7 +202,7 @@ private noncomputable def completionCongrOfCofinalPowers
       ext a
       rfl
     rw [← RingHom.comp_apply, hfactor]
-    exact factorPow_evalₐ I (Nat.le_add_right n c) x
+    exact Stacks.AdicCompletion.factorPow_evalₐ I (Nat.le_add_right n c) x
 
 private theorem map_comap_ideal_le {A B C : Type*} [CommRing A] [CommRing B]
     [CommRing C] (f : A →+* B) (g : B →+* C) (h : A →+* C)
@@ -1078,3 +1079,4 @@ public theorem isBaseCompatible_adicCompletionFunctor [IsNoetherianRing P] :
   (baseCompatibleAdicCompletionFunctor P J).property
 
 end Deformation.Examples
+end Stacks

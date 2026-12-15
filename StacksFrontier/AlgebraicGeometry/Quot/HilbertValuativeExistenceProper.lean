@@ -54,15 +54,17 @@ morphisms to the base equal.
 * [Stacks Project, Tag 03IX](https://stacks.math.columbia.edu/tag/03IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 namespace HilbertPresheafModel
 
@@ -113,3 +115,4 @@ theorem HilbertPresheafModel.valuativeCriterionExistence_toBase {f : X ⟶ Y}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

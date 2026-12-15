@@ -63,20 +63,22 @@ and cocontinuity of the forgetful functor apply to it directly.
 * [Stacks Project, Tag 0DBY](https://stacks.math.columbia.edu/tag/0DBY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Cardinal
+open _root_.CategoryTheory _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 /-- A covering family in the category of algebraic spaces over `S` is an *étale covering
 family* when the corresponding family of natural transformations is an étale covering in the
 sense of Stacks 041E. -/
-abbrev IsEtaleCoveringFamily (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsEtaleCoveringFamily (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (E : Covering (AlgebraicSpaces B S hS)) : Prop :=
   IsEtaleCovering B S hS (fun i => (E.2.X i).obj) (fun i => (E.2.f i).hom)
 
@@ -86,7 +88,7 @@ end Space
 of schemes containing `S`, the category of algebraic spaces over `S`, and the set-sized
 system of étale covering families supplied by Stacks 000X. -/
 @[stacks 0DBX]
-structure BigEtaleSpaceSite (S : Scheme.{u}) where
+structure BigEtaleSpaceSite (S : AlgebraicGeometry.Scheme.{u}) where
   /-- The chosen big étale site of schemes. -/
   schemeSite : BigEtaleSite.{u}
   /-- The base scheme belongs to the chosen big étale scheme site. -/
@@ -124,7 +126,7 @@ structure BigEtaleSpaceSite (S : Scheme.{u}) where
 
 namespace BigEtaleSpaceSite
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The chosen big étale category of schemes over the base scheme. -/
 abbrev Schemes (T : BigEtaleSpaceSite S) :=
@@ -190,3 +192,4 @@ end BigEtaleSpaceSite
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -41,17 +41,19 @@ the hypotheses of Stacks 0DT9.
   an invariant open is cartesian.
 -/
 
+namespace Stacks
 universe u
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 noncomputable section
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Twisted base change data for a groupoid scheme `G`.** A scheme `U'` over `S` with two jointly
 monic morphisms `p : U' ⟶ U` and `q : U' ⟶ V`, and an action of the arrows of `G`: a point `u'`
@@ -181,13 +183,14 @@ end
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 noncomputable section
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 namespace TwistedBaseChange
 
@@ -246,7 +249,7 @@ theorem isPullback_target :
 
 /-- **An arrow of the twisted base change whose image has equal source and target has equal source
 and target**: the two points of `U'` have the same images in `U` and in `V`. -/
-theorem source_eq_target {T : Scheme.{u}} (r : T ⟶ D.groupoid.arrows.left)
+theorem source_eq_target {T : AlgebraicGeometry.Scheme.{u}} (r : T ⟶ D.groupoid.arrows.left)
     (hr : (r ≫ D.hom.mapArrows.left) ≫ G.source.left = (r ≫ D.hom.mapArrows.left) ≫ G.target.left) :
     r ≫ D.groupoid.source.left = r ≫ D.groupoid.target.left := by
   let r' : (Over.mk (r ≫ D.groupoid.arrows.hom) : Over S) ⟶ D.groupoid.arrows := Over.homMk r
@@ -273,14 +276,14 @@ section Restriction
 
 /-- A square of open immersions over a morphism, with the open upstairs the preimage of the open
 downstairs, is cartesian. -/
-theorem isPullback_opens_ι_of_eq_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) (B : Y.Opens)
+theorem isPullback_opens_ι_of_eq_preimage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (B : Y.Opens)
     (A : X.Opens) (hA : A = f ⁻¹ᵁ B) (g : A.toScheme ⟶ B.toScheme) (hg : g ≫ B.ι = A.ι ≫ f) :
     IsPullback A.ι g f B.ι := by
   subst hA
   have : g = f ∣_ B := by
-    rw [← cancel_mono B.ι, hg, morphismRestrict_ι]
+    rw [← cancel_mono B.ι, hg, AlgebraicGeometry.morphismRestrict_ι]
   subst this
-  exact (isPullback_morphismRestrict f B).flip
+  exact (AlgebraicGeometry.isPullback_morphismRestrict f B).flip
 
 variable (H : GroupoidScheme S) (W : H.objects.left.Opens) (hW : IsInvariantOpen H W)
 
@@ -308,3 +311,4 @@ end AlgebraicGeometry.GroupoidScheme
 end
 
 end
+end Stacks

@@ -96,17 +96,19 @@ used below for the same reason.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (R : CommRingCat.{u})
 
@@ -122,21 +124,21 @@ The left-hand side is read in `D(𝒪_{Spec R})`, that is after the fully faithf
 complexes with quasi-coherent cohomology, because that is where the coherence predicate of a
 cohomology sheaf lives. -/
 def homologyDerivedTildeObjIso (E : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
-    (DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
         ((DerivedCategoryB.derivedCategoryB
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
             ((derivedTilde R).obj E)) ≅
-      tilde ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj E) :=
-  (DerivedCategory.homologyFunctor (Spec R).Modules n).mapIso ((derivedTildeCompι R).app E) ≪≫
-    ((tilde.functor R).mapDerivedCategoryHomologyIso n).app E
+      AlgebraicGeometry.tilde ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj E) :=
+  (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).mapIso ((derivedTildeCompι R).app E) ≪≫
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (AlgebraicGeometry.tilde.functor R) n)).app E
 
 /-- **A cohomology sheaf of `E^~` of finite type has finite cohomology module.** If the `n`-th
 cohomology sheaf of `E^~` on `Spec R` is of finite type, then `Hⁿ E` is a finite `R`-module. -/
 theorem finite_of_isFiniteType_homologyDerivedTilde
     (E : DerivedCategory (ModuleCat.{u} R)) (n : ℤ)
-    (h : ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+    (h : ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
       ((DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
           ((derivedTilde R).obj E))).IsFiniteType) :
     Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj E) :=
   have := h
@@ -149,9 +151,9 @@ cohomology module gives a cohomology sheaf of finite type, by the other directio
 theorem isFiniteType_homologyDerivedTilde_of_finite
     (E : DerivedCategory (ModuleCat.{u} R)) (n : ℤ)
     (h : Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj E)) :
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+    ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
       ((DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
           ((derivedTilde R).obj E))).IsFiniteType :=
   have := (tilde_isFiniteType_iff
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj E)).mpr h
@@ -169,18 +171,18 @@ quasi-coherence that criterion also wants is free: an object of `D_QCoh` has qua
 cohomology by definition. -/
 theorem isCoherent_homologyDerivedTilde_iff (hR : IsNoetherianRing R)
     (E : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
         ((DerivedCategoryB.derivedCategoryB
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
-            ((derivedTilde R).obj E))).IsCoherent ↔
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
+            ((derivedTilde R).obj E)))) ↔
       Module.Finite R ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) n).obj E) := by
-  have _ : IsLocallyNoetherian (Spec R) := isLocallyNoetherian_Spec.mpr hR
+  have _ : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec R) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr hR
   refine ⟨fun h => finite_of_isFiniteType_homologyDerivedTilde R E n h.isFiniteType,
     fun h => ?_⟩
   have _ := isFiniteType_homologyDerivedTilde_of_finite R E n h
-  have _ : ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+  have _ : ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
       ((DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
           ((derivedTilde R).obj E))).IsQuasicoherent := ((derivedTilde R).obj E).property n
   exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
@@ -193,17 +195,17 @@ theorem isCoherent_homologyDerivedTilde_iff (hR : IsNoetherianRing R)
 This is what makes the input of the example below the structure sheaf of the base, as the source
 of [Stacks, Tag 0A9G] has it. -/
 def homologyZeroDerivedTildeSelfIso :
-    (DerivedCategory.homologyFunctor (Spec R).Modules 0).obj
+    (DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules 0).obj
         ((DerivedCategoryB.derivedCategoryB
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
             ((derivedTilde R).obj ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
               (ModuleCat.of R R)))) ≅
-      SheafOfModules.unit (Spec R).ringCatSheaf :=
+      SheafOfModules.unit (AlgebraicGeometry.Spec R).ringCatSheaf :=
   homologyDerivedTildeObjIso R _ 0 ≪≫
-    (tilde.functor R).mapIso
+    (AlgebraicGeometry.tilde.functor R).mapIso
       ((DerivedCategory.singleFunctorCompHomologyFunctorIso (ModuleCat.{u} R) 0).app
         (ModuleCat.of R R)) ≪≫
-    tildeSelf
+    AlgebraicGeometry.tildeSelf
 
 /-- **A finite module, placed in degree zero and sheafified, lies in `D_Coh(𝒪_{Spec R})`**: every
 cohomology sheaf of `(M[0])^~` is coherent, for `R` Noetherian and `M` a finite `R`-module.
@@ -214,11 +216,11 @@ is a zero object and is coherent by `Stacks.SheafOfModules.isCoherent_of_isZero`
 hypothesis is not used there. -/
 theorem isCoherent_homologyDerivedTildeSingle (hR : IsNoetherianRing R)
     (M : ModuleCat.{u} R) (hM : Module.Finite R M) (n : ℤ) :
-    ((DerivedCategory.homologyFunctor (Spec R).Modules n).obj
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (AlgebraicGeometry.Spec R).Modules n).obj
       ((DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).ι.obj
           ((derivedTilde R).obj
-            ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M)))).IsCoherent := by
+            ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M))))) := by
   by_cases hn : n = 0
   · subst hn
     refine (isCoherent_homologyDerivedTilde_iff R hR _ 0).mpr ?_
@@ -234,7 +236,7 @@ theorem isCoherent_homologyDerivedTildeSingle (hR : IsNoetherianRing R)
         ((CochainComplex.singleFunctor (ModuleCat.{u} R) 0).obj M))
     exact Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isCoherent'
       (Stacks.SheafOfModules.isCoherent_of_isZero
-        (((tilde.functor R).map_isZero hz).of_iso (homologyDerivedTildeObjIso R _ n)))
+        (((AlgebraicGeometry.tilde.functor R).map_isZero hz).of_iso (homologyDerivedTildeObjIso R _ n)))
 
 /-! ### The affine line: the right adjoint does not preserve coherent cohomology -/
 
@@ -263,20 +265,20 @@ The existence of `a` is not asserted, exactly as the source does not assert it: 
 @[stacks 0A9G]
 theorem polynomialRightAdjoint_homologyZero_not_isCoherent (k : Type u) [Field k]
     {a : (DerivedCategoryB.derivedCategoryB
-        (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of k)).ringCatSheaf)).FullSubcategory ⥤
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent
-          (Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).FullSubcategory}
-    (adjP : derivedQuasicoherentPushforward (Spec.map
+          (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).FullSubcategory}
+    (adjP : derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) ⊣ a) :
-    ¬ ((DerivedCategory.homologyFunctor
-          (Spec (CommRingCat.of (Polynomial k))).Modules 0).obj
+    ¬ (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor
+          (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Modules 0).obj
         ((DerivedCategoryB.derivedCategoryB
           (SheafOfModules.isQuasicoherent
-            (Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).ι.obj
+            (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).ι.obj
           (a.obj ((derivedTilde (CommRingCat.of k)).obj
             ((DerivedCategory.singleFunctor (ModuleCat.{u} k) 0).obj
-              (ModuleCat.of k k)))))).IsCoherent := by
+              (ModuleCat.of k k))))))) := by
   intro hcoh
   obtain ⟨iso⟩ := derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom
     (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k)) adjP
@@ -292,11 +294,12 @@ theorem polynomialRightAdjoint_homologyZero_not_isCoherent (k : Type u) [Field k
     (finite_of_isFiniteType_homologyDerivedTilde (CommRingCat.of (Polynomial k)) _ 0
       (Stacks.SheafOfModules.isFiniteType_of_iso.{u}
         ((DerivedCategory.homologyFunctor
-            (Spec (CommRingCat.of (Polynomial k))).Modules 0).mapIso
+            (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Modules 0).mapIso
           ((DerivedCategoryB.derivedCategoryB
             (SheafOfModules.isQuasicoherent
-              (Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).ι.mapIso e0))))
+              (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).ι.mapIso e0))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

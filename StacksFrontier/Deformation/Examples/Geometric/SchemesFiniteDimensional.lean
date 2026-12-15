@@ -65,9 +65,10 @@ because `b(α, 0) = 0` says that conjugating `id_{X'}` by `(α, id)` fixes it, i
 * [Stacks Project, Tag 06L8](https://stacks.math.columbia.edu/tag/06L8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -83,20 +84,20 @@ cohomological degrees `≤ 0` and its cohomology sheaves are coherent
 (`AlgebraicGeometry.Scheme.isCoherent_homology_naiveCotangentComplex`). -/
 theorem derivedCategoryBMinus_naiveCotangentComplex [HasDerivedCategory X.left.Modules]
     [LocallyOfFiniteType X.hom] :
-    DerivedCategoryB.derivedCategoryBMinus (fun M : X.left.Modules => M.IsCoherent)
-      (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex X.hom) :
+    DerivedCategoryB.derivedCategoryBMinus (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M))
+      (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex X.hom) :
         DerivedCategory X.left.Modules) := by
   have e : ∀ n : ℤ, (DerivedCategory.homologyFunctor X.left.Modules n).obj
-      (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex X.hom) :
+      (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex X.hom) :
         DerivedCategory X.left.Modules) ≅
-      (Scheme.naiveCotangentComplex X.hom).homology n :=
+      (AlgebraicGeometry.Scheme.naiveCotangentComplex X.hom).homology n :=
     fun n => (DerivedCategory.homologyFunctorFactors X.left.Modules n).app _
   refine ⟨⟨0, fun n hn => ?_⟩, fun n => ?_⟩
-  · exact (Scheme.isZero_homology_naiveCotangentComplex X.hom n (by omega) (by omega)).of_iso
+  · exact (AlgebraicGeometry.Scheme.isZero_homology_naiveCotangentComplex X.hom n (by omega) (by omega)).of_iso
       (e n)
   · exact ObjectProperty.prop_of_iso
-      (P := fun N : SheafOfModules.{u} X.left.ringCatSheaf => N.IsCoherent) (e n).symm
-      (Scheme.isCoherent_homology_naiveCotangentComplex X.hom n)
+      (P := fun N : SheafOfModules.{u} X.left.ringCatSheaf => (Root.SheafOfModules.IsCoherent N)) (e n).symm
+      (AlgebraicGeometry.Scheme.isCoherent_homology_naiveCotangentComplex X.hom n)
 
 /-- **Stacks 0DYA, the tangent space.** For a scheme `X` proper over the field `k`, the tangent
 space `T𝓓_X` of its deformation category ([Stacks Project, Tag 0DY7]) — the isomorphism classes
@@ -128,18 +129,18 @@ theorem finiteDimensional_schemeTangentSpace [IsProper X.hom] :
   let := schemeTangentExtStdModule X (structureSheafModules X.left)
   let E := (schemeTangentSpaceLinearEquivExtRankOne (Λ := Λ) X).trans
     (schemeTangentExtRankOneLinearEquiv X)
-  let : Linear k X.left.Modules := modulesLinear k X
+  let : Linear k X.left.Modules := AlgebraicGeometry.modulesLinear k X
   let : HasDerivedCategory X.left.Modules := HasDerivedCategory.standard _
   have : IsLocallyNoetherian X.left := LocallyOfFiniteType.isLocallyNoetherian X.hom
-  have : (SheafOfModules.unit X.left.ringCatSheaf).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.left.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit
   have hL := derivedCategoryBBounded_singleFunctor_isCoherent X.left
     (SheafOfModules.unit X.left.ringCatSheaf) inferInstance
   have hfin := Stacks.AlgebraicGeometry.ProperSupportCoherent.moduleFinite_ext_of_proper X
-    (DerivedCategory.Q.obj (Scheme.naiveCotangentComplex X.hom) : DerivedCategory X.left.Modules)
+    (DerivedCategory.Q.obj (AlgebraicGeometry.Scheme.naiveCotangentComplex X.hom) : DerivedCategory X.left.Modules)
     ((DerivedCategory.singleFunctor X.left.Modules 0).obj (SheafOfModules.unit X.left.ringCatSheaf))
     (derivedCategoryBMinus_naiveCotangentComplex X) ⟨hL.1.1, hL.2⟩ 1
-  have : FiniteDimensional k (RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom
+  have : FiniteDimensional k (AlgebraicGeometry.RingedSpaceThickening.extOneNaiveCotangent X.hom.toLRSHom.toShHom
       (structureSheafModules X.left)) := hfin
   exact E.symm.finiteDimensional
 
@@ -298,3 +299,4 @@ theorem hasSmoothPresentation_schemeDeformationCategoryProjection [IsNoetherianR
 end Deformation.Examples
 
 end
+end Stacks

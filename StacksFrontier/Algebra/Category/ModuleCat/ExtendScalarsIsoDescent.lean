@@ -36,11 +36,13 @@ and monoidal.
 
 @[expose] public section
 
+namespace Stacks
 open TensorProduct CategoryTheory MonoidalCategory
 
 universe u
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable {R C : Type*} [CommRing R] [CommRing C] [Algebra R C] [Module.FaithfullyFlat R C]
   {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
@@ -96,6 +98,7 @@ theorem amitsurDiff₀_eq_zero_iff {S : Type*} [CommRing S] [Algebra R S] (x : S
 end Module.Descent
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R C : Type u} [CommRing R] [CommRing C] (f : R →+* C) (hf : f.FaithfullyFlat)
 
@@ -103,7 +106,7 @@ include hf in
 /-- **Extension of scalars along a faithfully flat ring map is faithful.** -/
 @[ega "IV 4.8.3" "special case", sga "4 XVII 6.3.29" "special case"]
 theorem extendScalars_map_injective_of_faithfullyFlat {M N : ModuleCat.{u} R} {g₁ g₂ : M ⟶ N}
-    (h : (extendScalars f).map g₁ = (extendScalars f).map g₂) : g₁ = g₂ := by
+    (h : (_root_.ModuleCat.extendScalars f).map g₁ = (_root_.ModuleCat.extendScalars f).map g₂) : g₁ = g₂ := by
   let := f.toAlgebra
   have : Module.FaithfullyFlat R C := hf
   ext m
@@ -111,7 +114,7 @@ theorem extendScalars_map_injective_of_faithfullyFlat {M N : ModuleCat.{u} R} {g
     (congrArg (fun φ ↦ φ.hom ((1 : C) ⊗ₜ[R] m)) h)
 
 variable {𝒞 : Type*} [Category 𝒞] {F G : 𝒞 ⥤ ModuleCat.{u} R}
-  (θ : F ⋙ extendScalars f ≅ G ⋙ extendScalars f)
+  (θ : F ⋙ _root_.ModuleCat.extendScalars f ≅ G ⋙ _root_.ModuleCat.extendScalars f)
   (hθ : letI := f.toAlgebra
     ∀ X (m : F.obj X), Module.Descent.amitsurDiff₀ R C (G.obj X)
       ((θ.hom.app X).hom ((1 : C) ⊗ₜ[R] m)) = 0)
@@ -122,7 +125,7 @@ two inclusions `C → C ⊗_R C`, agree — which is what the agreement of the t
 to `C ⊗_R C` says on the generators `1 ⊗ 1 ⊗ m` — then `θ` satisfies the descent compatibility
 `hθ` of `ModuleCat.descendIsoOfFaithfullyFlat`. -/
 theorem amitsurDiff₀_hom_app_eq_zero_of_rTensor_eq
-    (θ : F ⋙ extendScalars f ≅ G ⋙ extendScalars f)
+    (θ : F ⋙ _root_.ModuleCat.extendScalars f ≅ G ⋙ _root_.ModuleCat.extendScalars f)
     (h : letI := f.toAlgebra
       ∀ X (m : F.obj X),
         (Algebra.TensorProduct.includeLeft : C →ₐ[R] C ⊗[R] C).toLinearMap.rTensor (G.obj X)
@@ -139,11 +142,11 @@ theorem amitsurDiff₀_hom_app_eq_zero_of_rTensor_eq
 noncomputable def descendHomOfFaithfullyFlat (X : 𝒞) : F.obj X ⟶ G.obj X :=
   letI := f.toAlgebra
   haveI : Module.FaithfullyFlat R C := hf
-  ofHom (Module.Descent.existsUnique_baseChange_eq (θ.hom.app X).hom (hθ X)).exists.choose
+  _root_.ModuleCat.ofHom (Module.Descent.existsUnique_baseChange_eq (θ.hom.app X).hom (hθ X)).exists.choose
 
 /-- The base change of `descendHomOfFaithfullyFlat` is the component of `θ`. -/
 theorem extendScalars_map_descendHomOfFaithfullyFlat (X : 𝒞) :
-    (extendScalars f).map (descendHomOfFaithfullyFlat f hf θ hθ X) = θ.hom.app X := by
+    (_root_.ModuleCat.extendScalars f).map (descendHomOfFaithfullyFlat f hf θ hθ X) = θ.hom.app X := by
   let := f.toAlgebra
   have : Module.FaithfullyFlat R C := hf
   exact ModuleCat.hom_ext
@@ -168,8 +171,8 @@ noncomputable def descendIsoOfFaithfullyFlat : F ≅ G :=
   NatIso.ofComponents (fun X ↦ (LinearEquiv.ofBijective _
       (bijective_descendHomOfFaithfullyFlat f hf θ hθ X)).toModuleIso)
     fun {X Y} φ ↦ extendScalars_map_injective_of_faithfullyFlat f hf (by
-      change (extendScalars f).map (F.map φ ≫ descendHomOfFaithfullyFlat f hf θ hθ Y) =
-        (extendScalars f).map (descendHomOfFaithfullyFlat f hf θ hθ X ≫ G.map φ)
+      change (_root_.ModuleCat.extendScalars f).map (F.map φ ≫ descendHomOfFaithfullyFlat f hf θ hθ Y) =
+        (_root_.ModuleCat.extendScalars f).map (descendHomOfFaithfullyFlat f hf θ hθ X ≫ G.map φ)
       rw [Functor.map_comp, Functor.map_comp, extendScalars_map_descendHomOfFaithfullyFlat,
         extendScalars_map_descendHomOfFaithfullyFlat]
       exact θ.hom.naturality φ)
@@ -181,7 +184,7 @@ theorem descendIsoOfFaithfullyFlat_hom_app (X : 𝒞) :
 
 /-- The base change of `descendIsoOfFaithfullyFlat` is `θ`. -/
 theorem extendScalars_map_descendIso_hom_app (X : 𝒞) :
-    (extendScalars f).map ((descendIsoOfFaithfullyFlat f hf θ hθ).hom.app X) = θ.hom.app X :=
+    (_root_.ModuleCat.extendScalars f).map ((descendIsoOfFaithfullyFlat f hf θ hθ).hom.app X) = θ.hom.app X :=
   extendScalars_map_descendHomOfFaithfullyFlat f hf θ hθ X
 
 open Functor.LaxMonoidal in
@@ -195,7 +198,7 @@ theorem isMonoidal_descendIsoOfFaithfullyFlat [MonoidalCategory 𝒞] [F.Monoida
     rw [Functor.map_comp, extendScalars_map_descendIso_hom_app]
     have h := NatTrans.IsMonoidal.unit (τ := θ.hom)
     rw [comp_ε, comp_ε, Category.assoc] at h
-    exact (cancel_epi (ε (extendScalars f))).1 h)
+    exact (cancel_epi (ε (_root_.ModuleCat.extendScalars f))).1 h)
   tensor X Y := extendScalars_map_injective_of_faithfullyFlat f hf (by
     have h := NatTrans.IsMonoidal.tensor (τ := θ.hom) X Y
     rw [comp_μ, comp_μ, ← extendScalars_map_descendIso_hom_app f hf θ hθ (X ⊗ Y),
@@ -206,3 +209,4 @@ theorem isMonoidal_descendIsoOfFaithfullyFlat [MonoidalCategory 𝒞] [F.Monoida
     exact (cancel_epi _).1 h)
 
 end ModuleCat
+end Stacks

@@ -76,9 +76,10 @@ site's own universe.
 * [Stacks Project, Tag 04JB](https://stacks.math.columbia.edu/tag/04JB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -135,7 +136,7 @@ private def localizedSourceIso :=
         ((Over.post (X := V) f.u).sheafPullback (Type u) (Y.J.over V)
           (X.J.over (f.u.obj V))) Y.O ≪≫
     pullbackCommRingSheafIsoOfNatIso (X.J.over (f.u.obj V))
-        (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+        (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
           f.isMorphismOfSites) Y.O ≪≫
     (pullbackCommRingSheafComp X.J (X.J.over (f.u.obj V)) f.toposHom.inverseImage
         (X.J.overPullback (Type u) (f.u.obj V)) Y.O).symm
@@ -222,7 +223,7 @@ private theorem forget_localizedSourceIso_factors :
             ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O)) ≫
           (sheafCompose (X.J.over (f.u.obj V)) (forget CommRingCat.{u})).map
               (pullbackCommRingSheafIsoOfNatIso (X.J.over (f.u.obj V))
-                (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+                (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
                   f.isMorphismOfSites) Y.O).hom ≫
             𝟙 ((f.toposHom.inverseImage ⋙ X.J.overPullback (Type u) (f.u.obj V)).obj
               ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O)) := by
@@ -240,7 +241,7 @@ private theorem forget_localizedSourceIso_factors :
                 (X.J.over (f.u.obj V))) Y.O).hom ≫
           (sheafCompose (X.J.over (f.u.obj V)) (forget CommRingCat.{u})).map
               (pullbackCommRingSheafIsoOfNatIso (X.J.over (f.u.obj V))
-                (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+                (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
                   f.isMorphismOfSites) Y.O).hom ≫
             (sheafCompose (X.J.over (f.u.obj V)) (forget CommRingCat.{u})).map
               (pullbackCommRingSheafComp X.J (X.J.over (f.u.obj V)) f.toposHom.inverseImage
@@ -257,7 +258,7 @@ private theorem forget_localizedSourceIso_factors :
 private theorem forget_localizedSourceIso_hom :
     (sheafCompose (X.J.over (f.u.obj V)) (forget CommRingCat.{u})).map
         (localizedSourceIso f V).hom =
-      (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+      (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
           f.isMorphismOfSites).hom.app
         ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O) := by
   refine (forget_localizedSourceIso_factors f V).trans ?_
@@ -267,7 +268,7 @@ private theorem forget_localizedSourceIso_hom :
     (Y := (f.toposHom.inverseImage ⋙ X.J.overPullback (Type u) (f.u.obj V)).obj
       ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O)) _) ?_
   exact pullbackCommRingSheafIsoOfNatIso_hom_forget (X.J.over (f.u.obj V))
-    (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V f.isMorphismOfSites) Y.O
+    (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V f.isMorphismOfSites) Y.O
 
 /-- The image under `sheafCompose _ (forget CommRingCat)` of the asserted factorization of the
 localized structure map: Stacks 03CF's clause (b) followed by the restriction of the structure
@@ -280,7 +281,7 @@ private theorem forget_localizedFactorization :
               (X.J.overPullback (Type u) (f.u.obj V)) f.ringedToposHom.fSharpInverseImage ≫
             (restrictionCommRingIso (X.J.over (f.u.obj V)) X.J
               (Over.forget (f.u.obj V)) X.O).hom) =
-      (SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
+      (CategoryTheory.SliceTopos.overPullbackCompSheafPullbackOverPostIso Y.J X.J f.u V
           f.isMorphismOfSites).hom.app
           ((sheafCompose Y.J (forget CommRingCat.{u})).obj Y.O) ≫
         (X.J.overPullback (Type u) (f.u.obj V)).map
@@ -343,11 +344,11 @@ theorem isFlatMapULift_localizedRingedToposHom_fSharpInverseImage
   -- Abelian sheaves at the site universe are sheafifiable on these three sites, and the maps
   -- sheafification inverts are the locally bijective ones; both are needed to read the unlifted
   -- flatness predicate, which `AlgebraicGeometry.SheafOfModules.IsFlatMapULift` builds internally.
-  have := (GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} X.J).isRightAdjoint
+  have := (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} X.J).isRightAdjoint
   have := SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} X.J
-  have := (GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} Y.J).isRightAdjoint
+  have := (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u} Y.J).isRightAdjoint
   have := SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} Y.J
-  have := (GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u}
+  have := (CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u, u, u}
       (X.J.over (f.u.obj V))).isRightAdjoint
   have := SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u, u, u} (X.J.over (f.u.obj V))
   have hjU : (X.J.overPullback (Type u) (f.u.obj V)).IsLeftAdjoint :=
@@ -377,3 +378,4 @@ theorem isFlatMapULift_localized_ringedToposHom_fSharpInverseImage
 end AlgebraicGeometry.RingedSite.Hom
 
 end
+end Stacks

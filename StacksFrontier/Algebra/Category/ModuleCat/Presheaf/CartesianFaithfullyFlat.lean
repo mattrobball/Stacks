@@ -50,7 +50,7 @@ namespace Module.FaithfullyFlat
 /-- A linear map is bijective as soon as its base changes to the factors of a faithfully flat
 finite product are. -/
 @[ega "0 6.4.1" "more general", ega "IV 2.5.8.7" "more general"]
-theorem bijective_of_lTensor_pi {A : Type*} [CommRing A] {ι : Type*} [Finite ι]
+theorem _root_.Stacks.Module.FaithfullyFlat.bijective_of_lTensor_pi {A : Type*} [CommRing A] {ι : Type*} [Finite ι]
     (B : ι → Type*) [∀ i, AddCommGroup (B i)] [∀ i, Module A (B i)]
     [Module.FaithfullyFlat A (∀ i, B i)] {N N' : Type*} [AddCommGroup N] [Module A N]
     [AddCommGroup N'] [Module A N'] (φ : N →ₗ[A] N')

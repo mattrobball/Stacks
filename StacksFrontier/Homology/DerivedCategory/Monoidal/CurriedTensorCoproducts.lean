@@ -51,14 +51,16 @@ degreewise, and so does totalisation.
 coproducts over the fibres of `ComplexShape.up ℤ`'s addition, which are types in `Type 0`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -136,7 +138,7 @@ theorem preservesColimitsOfShape_discrete_derivedMonoidal_tensorRight
     (K : DerivedCategory A) :
     letI := kFlatQ_isLocalization (curriedTensor A) hres
     letI := derivedMonoidal A hres
-    PreservesColimitsOfShape (Discrete J) (tensorRight K) := by
+    PreservesColimitsOfShape (Discrete J) (MonoidalCategory.tensorRight K) := by
   let := kFlatQ_isLocalization (curriedTensor A) hres
   let := derivedMonoidal A hres
   let := derivedSymmetric A hres
@@ -148,3 +150,4 @@ end Derived
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

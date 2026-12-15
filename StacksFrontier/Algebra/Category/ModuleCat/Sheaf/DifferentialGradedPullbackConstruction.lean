@@ -115,21 +115,21 @@ noncomputable abbrev pushforwardLaxMonoidal :
 
 attribute [local instance] pushforwardLaxMonoidal
 
-variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp)}
-  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)}
+variable {A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)}
 
 /-- **`f_*A` as a sheaf of differential graded `O`-algebras**: its cochain complex is the direct
 image of that of `A` degreewise. -/
 noncomputable def pushforwardAlgebra
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) :
-    SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp) :=
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
+    SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp) :=
   SheafOfModules.DifferentialGradedAlgebra.transport
     (SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)) hP hO A
 
 /-- The cochain complex of `f_*A` is the direct image of the cochain complex of `A`,
 degreewise. -/
 theorem pushforwardAlgebra_complex
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) :
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     (pushforwardAlgebra α hO hP A).complex =
       ((SheafOfModules.pushforward.{u} (inverseImageRingHom α hO hP)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj A.complex :=
@@ -139,8 +139,8 @@ theorem pushforwardAlgebra_complex
 `A' ⟶ f_*A`**, the adjunction of part (3) of the functoriality of sheaves of differential graded
 algebras at a continuous functor of sites. -/
 noncomputable def structureMapEquiv
-    (A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat J Osharp))
-    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (toRingCat K Psharp)) :
+    (A' : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat J Osharp))
+    (A : SheafOfModules.DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat K Psharp)) :
     (inverseImageAlgebra α hO hP A' ⟶ A) ≃ (A' ⟶ pushforwardAlgebra α hO hP A) :=
   SheafOfModules.DifferentialGradedAlgebra.transportHomEquiv
     (inverseImageAdjunction α hO hP) hP hO A A'

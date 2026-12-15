@@ -33,7 +33,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Stacks.ConstantSheaf
 
 universe u
 
-attribute [local instance] discreteForget₂AddCommGrpCat
+attribute [local instance] Stacks.discreteForget₂AddCommGrpCat
 
 open scoped Stacks.DiscreteModuleTopology Matrix
 
@@ -153,14 +153,14 @@ section Sheaves
 
 open AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (e : (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).FullSubcategory)
+      (topology B X.obj X.property)).FullSubcategory ≌
+    (CategoryTheory.ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)).FullSubcategory)
   [e.functor.Additive]
-  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-  {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
-  {ρ'' : EtaleFundamentalGroup X.obj x →* GL (Fin r'') ℤ_[ℓ]} (hρ'' : Continuous ρ'')
+  {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+  {ρ' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
+  {ρ'' : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r'') ℤ_[ℓ]} (hρ'' : Continuous ρ'')
 
 /-- The image under `e` of the map of level modules, as a morphism of abelian sheaves with scalar
 operations. -/
@@ -178,7 +178,7 @@ public def representationLevelScalarsMap (A : Matrix (Fin r') (Fin r) ℤ_[ℓ])
 public def representationLevelMap (A : Matrix (Fin r') (Fin r) ℤ_[ℓ])
     (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (k : ℕ) :
     representationLevelSheaf B X x e ρ hρ k ⟶ representationLevelSheaf B X x e ρ' hρ' k :=
-  (scalarActionToModuleSheaf (SmallEtale.topology B X.obj X.property) (ZMod (ℓ ^ k))).map
+  (CategoryTheory.scalarActionToModuleSheaf (topology B X.obj X.property) (ZMod (ℓ ^ k))).map
     (representationLevelScalarsMap B X x e hρ hρ' A hA k)
 
 /-- On sections, the morphism of level sheaves is the image of the map of level modules. -/
@@ -190,11 +190,11 @@ public theorem representationLevelMap_hom_app_apply (A : Matrix (Fin r') (Fin r)
   rfl
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-  ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+  ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
 
 /-- **The morphism of ℓ-adic sheaves `ℱ_ρ → ℱ_{ρ'}` induced by an intertwiner** `A` of `ρ` and
 `ρ'`: on each level, the image under `e` of multiplication by `A` modulo `ℓ ^ (n + 1)`. -/

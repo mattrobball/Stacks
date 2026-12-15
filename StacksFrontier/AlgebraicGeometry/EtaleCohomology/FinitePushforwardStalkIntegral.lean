@@ -34,9 +34,10 @@ a Zariski neighbourhood of `y`.
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -284,3 +285,4 @@ public theorem finitePushforwardStalkComponent_injective_of_isIntegralHom
 end AlgebraicGeometry
 
 end
+end Stacks

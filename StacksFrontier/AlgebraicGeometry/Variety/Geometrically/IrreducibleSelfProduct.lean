@@ -38,17 +38,19 @@ irreducibility is equivalent to the separable closure of `k` inside it being tri
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 /-- A scheme whose self-product over a base is irreducible is itself irreducible, because the
 diagonal splits the first projection. -/
 private lemma irreducibleSpace_of_irreducible_self_pullback
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [IrreducibleSpace ↥(pullback f f)] : IrreducibleSpace X := by
   have hsurj : Function.Surjective (pullback.fst f f) := fun x =>
     ⟨pullback.diagonal f x, congrArg (fun g : X ⟶ X => g x) (pullback.diagonal_fst f)⟩
@@ -57,12 +59,12 @@ private lemma irreducibleSpace_of_irreducible_self_pullback
 /-- Restricting both legs of a fibre product to open subschemes preserves irreducibility, as
 long as the restricted product is nonempty. -/
 private lemma irreducibleSpace_pullback_open_both
-    {S X Y X' Y' : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
-    (i : X' ⟶ X) (j : Y' ⟶ Y) [IsOpenImmersion i] [IsOpenImmersion j]
+    {S X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+    (i : X' ⟶ X) (j : Y' ⟶ Y) [AlgebraicGeometry.IsOpenImmersion i] [AlgebraicGeometry.IsOpenImmersion j]
     [Nonempty ↥(pullback (i ≫ f) (j ≫ g))] [IrreducibleSpace ↥(pullback f g)] :
     IrreducibleSpace ↥(pullback (i ≫ f) (j ≫ g)) := by
   let m := pullback.map (i ≫ f) (j ≫ g) f g i j (𝟙 _) (by simp) (by simp)
-  have : IsOpenImmersion m := by
+  have : AlgebraicGeometry.IsOpenImmersion m := by
     dsimp [m]
     infer_instance
   exact m.isOpenEmbedding.irreducibleSpace
@@ -287,7 +289,7 @@ private theorem isGeometricallyIrreducible_of_irreducible_self_tensor
   have hsc : separableClosure k K = ⊥ :=
     sepClosure_eq_bot_of_irred_selfProduct k R K hRR
   have hK : Algebra.IsGeometricallyIrreducible k K := by
-    change GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+    change AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
     exact (separableClosure.eq_bot_iff_geometricallyIrreducible k K).mp hsc
   let : Algebra.IsGeometricallyIrreducible k K := hK
   have hRgeom : Algebra.IsGeometricallyIrreducible k R :=
@@ -309,11 +311,11 @@ private theorem isGeometricallyIrreducible_of_irreducible_self_tensor
 if and only if its self-product over the field is irreducible. -/
 @[stacks 0H8G, ega "IV 4.5.8" "(i), special case"]
 public theorem geometricallyIrreducible_iff_irreducibleSpace_self_pullback
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) :
-    GeometricallyIrreducible f ↔ IrreducibleSpace ↥(pullback f f) := by
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) :
+    AlgebraicGeometry.GeometricallyIrreducible f ↔ IrreducibleSpace ↥(pullback f f) := by
   constructor
   · intro hf
-    have := GeometricallyIrreducible.irreducibleSpace f f.isOpenMap
+    have := AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace f f.isOpenMap
     infer_instance
   · intro h
     have := irreducibleSpace_of_irreducible_self_pullback k X f
@@ -322,26 +324,27 @@ public theorem geometricallyIrreducible_iff_irreducibleSpace_self_pullback
     intro U hU
     let A := Γ(X, U.val)
     let : Algebra k A :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ U.val (by simp)).hom.toAlgebra
     change Algebra.IsGeometricallyIrreducible k A
-    let g := Spec.map (CommRingCat.ofHom (algebraMap k A))
+    let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k A))
     have hg : g = U.property.fromSpec ≫ f := by
-      change Spec.map ((Scheme.ΓSpecIso (.of k)).inv ≫
+      change AlgebraicGeometry.Spec.map ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         f.appLE ⊤ U.val (by simp)) = U.property.fromSpec ≫ f
-      rw [← IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top _) U.property (by simp),
-        Spec.map_comp, IsAffineOpen.fromSpec_top]
+      rw [← AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f (AlgebraicGeometry.isAffineOpen_top _) U.property (by simp),
+        AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.IsAffineOpen.fromSpec_top]
       congr 1
-      rw [← cancel_mono (Spec (.of k)).toSpecΓ]
+      rw [← cancel_mono (AlgebraicGeometry.Spec (.of k)).toSpecΓ]
       simp
     obtain ⟨x, hx⟩ := hU
     have : Nonempty ↥(pullback (U.property.fromSpec ≫ f) (U.property.fromSpec ≫ f)) := by
       rw [← hg]
       exact ⟨pullback.diagonal g (U.property.isoSpec.hom ⟨x, hx⟩)⟩
-    have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+    have : AlgebraicGeometry.IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
     have hG : IrreducibleSpace ↥(pullback g g) := by
       rw [hg]
       exact irreducibleSpace_pullback_open_both f f U.property.fromSpec U.property.fromSpec
     exact isGeometricallyIrreducible_of_irreducible_self_tensor k A
-      ((pullbackSpecIso k A A).schemeIsoToHomeo.irreducibleSpace_iff.mp hG)
+      ((AlgebraicGeometry.pullbackSpecIso k A A).schemeIsoToHomeo.irreducibleSpace_iff.mp hG)
 
 end AlgebraicGeometry
+end Stacks

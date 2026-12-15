@@ -129,13 +129,14 @@ it here. Dropping `local` there and deleting this copy is a free deduplication.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] SheafOfModules.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.QuasicoherentDerived
 
 universe u
@@ -272,6 +273,7 @@ end AnyModel
 end Dualizing
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The right adjoint of derived pushforward between affine schemes is derived Hom.** Let
 `φ : R ⟶ S` be a homomorphism of commutative rings. Suppose the comparison functor
@@ -291,16 +293,16 @@ attached, because the version of this with `hR` and `hS` discharged is the one t
 `AlgebraicGeometry.derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom`
 just below. -/
 theorem derivedTilde_comp_rightAdjointIsoDerivedHom {R S : CommRingCat.{u}} (φ : R ⟶ S)
-    (hR : (derivedQuasicoherentComparison.{u} (Spec R)).IsEquivalence)
-    (hS : (derivedQuasicoherentComparison.{u} (Spec S)).IsEquivalence)
-    {P : (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory}
-    {a : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory}
+    (hR : (derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec R)).IsEquivalence)
+    (hS : (derivedQuasicoherentComparison.{u} (AlgebraicGeometry.Spec S)).IsEquivalence)
+    {P : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory}
+    {a : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory}
     (adjP : P ⊣ a)
     (hP : derivedTilde S ⋙ P ≅
       (ModuleCat.restrictScalars.{u} φ.hom).mapDerivedCategory ⋙ derivedTilde R) :
@@ -343,11 +345,11 @@ nothing beyond the ring map. This form is kept because quantifying over an arbit
 adjoint says more, a right adjoint being unique up to canonical isomorphism"]
 theorem derivedTilde_comp_rightAdjoint_derivedQuasicoherentPushforwardIsoDerivedHom
     {R S : CommRingCat.{u}} (φ : R ⟶ S)
-    {a : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory}
-    (adjP : derivedQuasicoherentPushforward (Spec.map φ) ⊣ a) :
+    {a : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory}
+    (adjP : derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ⊣ a) :
     Nonempty (derivedTilde R ⋙ a ≅
       Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom ⋙ derivedTilde S) :=
   derivedTilde_comp_rightAdjointIsoDerivedHom φ
@@ -365,10 +367,10 @@ read through the equivalences of [Stacks, Tag 06Z0].
 is right adjoint to `Rf_*`, so it is the functor [Stacks, Tag 0A9E] produces, here for a morphism
 of affine schemes and without Brown representability. -/
 def affineTwistedInverseImage {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-        (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
-      (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-        (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory :=
+    (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤
+      (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory :=
   (derivedTilde R).inv ⋙ Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom ⋙ derivedTilde S
 
 /-- **Stacks 0A9F, the existence of the right adjoint in the affine case.** Let `φ : R ⟶ S` be a
@@ -389,10 +391,10 @@ is a right adjoint of `Rf_*`, which is
 @[stacks 0A9F "the right adjoint exists, affine case"]
 theorem derivedQuasicoherentPushforward_adj_affineTwistedInverseImage
     {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    Nonempty (derivedQuasicoherentPushforward (Spec.map φ) ⊣ affineTwistedInverseImage φ) := by
+    Nonempty (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ⊣ affineTwistedInverseImage φ) := by
   obtain ⟨adjRes⟩ :=
     Dualizing.AnyModel.restrictScalarsDerived_adj_derivedHom.{u, u, u, u, u} φ.hom
-  exact ⟨Adjunction.ofSquare (derivedTilde R).asEquivalence (derivedTilde S).asEquivalence
+  exact ⟨CategoryTheory.Adjunction.ofSquare (derivedTilde R).asEquivalence (derivedTilde S).asEquivalence
     adjRes (derivedTildeCompDerivedQuasicoherentPushforwardIso φ)⟩
 
 /-- The twisted inverse image of a morphism of affine schemes corresponds to `RHom_R(S, -)` under
@@ -425,11 +427,11 @@ derived restriction of scalars, is
 @[stacks 0A9F "existence and identification of the right adjoint, affine case"]
 theorem exists_adj_derivedQuasicoherentPushforward_isoDerivedHom
     {R S : CommRingCat.{u}} (φ : R ⟶ S) :
-    ∃ a : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
-          (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory ⥤
-        (DerivedCategoryB.derivedCategoryB (A := (Spec S).Modules)
-          (SheafOfModules.isQuasicoherent (Spec S).ringCatSheaf)).FullSubcategory,
-      Nonempty (derivedQuasicoherentPushforward (Spec.map φ) ⊣ a) ∧
+    ∃ a : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec R).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec R).ringCatSheaf)).FullSubcategory ⥤
+        (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec S).Modules)
+          (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec S).ringCatSheaf)).FullSubcategory,
+      Nonempty (derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map φ) ⊣ a) ∧
         Nonempty (derivedTilde R ⋙ a ≅
           Dualizing.AnyModel.derivedHom.{u, u, u, u, u} φ.hom ⋙ derivedTilde S) :=
   ⟨affineTwistedInverseImage φ,
@@ -459,13 +461,13 @@ tag. [Stacks, Tag 0A9G] asserts that the right adjoint does not map `D_Coh(𝒪_
 sheafification being an equivalence; the dictionary carrying this module-side statement across to
 the sheaf-side one is `AlgebraicGeometry.isCoherent_homologyDerivedTilde_iff` in the same file. -/
 theorem polynomialRightAdjoint_homologyZero_not_finite (k : Type u) [Field k]
-    {a : (DerivedCategoryB.derivedCategoryB (A := (Spec (CommRingCat.of k)).Modules)
-        (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of k)).ringCatSheaf)).FullSubcategory ⥤
+    {a : (DerivedCategoryB.derivedCategoryB (A := (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules)
+        (SheafOfModules.isQuasicoherent (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf)).FullSubcategory ⥤
       (DerivedCategoryB.derivedCategoryB
-          (A := (Spec (CommRingCat.of (Polynomial k))).Modules)
+          (A := (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).Modules)
         (SheafOfModules.isQuasicoherent
-          (Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).FullSubcategory}
-    (adjP : derivedQuasicoherentPushforward (Spec.map
+          (AlgebraicGeometry.Spec (CommRingCat.of (Polynomial k))).ringCatSheaf)).FullSubcategory}
+    (adjP : derivedQuasicoherentPushforward (AlgebraicGeometry.Spec.map
       (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))) ⊣ a)
     (E : DerivedCategory (ModuleCat.{u} (Polynomial k)))
     (hE : Nonempty ((derivedTilde (CommRingCat.of (Polynomial k))).obj E ≅
@@ -492,3 +494,4 @@ theorem polynomialRightAdjoint_homologyZero_not_finite (k : Type u) [Field k]
 end AlgebraicGeometry
 
 end
+end Stacks

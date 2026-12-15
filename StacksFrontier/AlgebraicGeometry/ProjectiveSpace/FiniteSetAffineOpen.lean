@@ -37,7 +37,9 @@ This applies in particular to projective space `Proj k[x_i : i ∈ ι]` over a f
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 universe u
 
@@ -46,11 +48,11 @@ variable (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
 /-- A finite set `E` of points of an open `U` of `Proj A` is contained in a standard open
 `D₊(f) ⊆ U` for some `f` homogeneous of positive degree. -/
-theorem exists_basicOpen_le_and_subset (U : (Proj 𝒜).Opens) (E : Set (Proj 𝒜))
+theorem exists_basicOpen_le_and_subset (U : (AlgebraicGeometry.Proj 𝒜).Opens) (E : Set (AlgebraicGeometry.Proj 𝒜))
     (hE : E.Finite) (hEU : E ⊆ U) :
-    ∃ (f : A) (m : ℕ), 0 < m ∧ f ∈ 𝒜 m ∧ basicOpen 𝒜 f ≤ U ∧ E ⊆ basicOpen 𝒜 f := by
+    ∃ (f : A) (m : ℕ), 0 < m ∧ f ∈ 𝒜 m ∧ AlgebraicGeometry.Proj.basicOpen 𝒜 f ≤ U ∧ E ⊆ AlgebraicGeometry.Proj.basicOpen 𝒜 f := by
   classical
-  set Z : Set (ProjectiveSpectrum 𝒜) := (U : Set (Proj 𝒜))ᶜ
+  set Z : Set (ProjectiveSpectrum 𝒜) := (U : Set (AlgebraicGeometry.Proj 𝒜))ᶜ
   have hZc : IsClosed Z := U.isOpen.isClosed_compl
   set I : HomogeneousIdeal 𝒜 :=
     ProjectiveSpectrum.vanishingIdeal Z ⊓ HomogeneousIdeal.irrelevant 𝒜 with hIdef
@@ -76,22 +78,22 @@ theorem exists_basicOpen_le_and_subset (U : (Proj 𝒜).Opens) (E : Set (Proj �
   have hfZ : f ∈ ProjectiveSpectrum.vanishingIdeal Z := HomogeneousIdeal.mem_iff.mp hfI.1
   refine ⟨f, d, hd, hfd, fun y hy => ?_, fun x hx => ?_⟩
   · by_contra hyU
-    exact (mem_basicOpen 𝒜 f y).mp hy
+    exact (AlgebraicGeometry.Proj.mem_basicOpen 𝒜 f y).mp hy
       ((ProjectiveSpectrum.mem_vanishingIdeal Z f).mp hfZ y hyU)
-  · exact (mem_basicOpen 𝒜 f x).mpr fun h =>
+  · exact (AlgebraicGeometry.Proj.mem_basicOpen 𝒜 f x).mpr fun h =>
       hfavoid x (hE.mem_toFinset.mpr hx) (HomogeneousIdeal.mem_iff.mpr h)
 
 /-- **Finite sets of points of an open subscheme of `Proj A` lie in an affine open.** If `U` is
 an open subscheme of `Proj A` and `E` is a finite set of points of `U`, there is an affine open
 `O` of `U` containing `E`; it can be taken to be the preimage of a standard open `D₊(f) ⊆ U`. -/
-theorem exists_isAffineOpen_finite_subset (U : (Proj 𝒜).Opens) (E : Set U.toScheme)
-    (hE : E.Finite) : ∃ O : U.toScheme.Opens, IsAffineOpen O ∧ E ⊆ O := by
+theorem exists_isAffineOpen_finite_subset (U : (AlgebraicGeometry.Proj 𝒜).Opens) (E : Set U.toScheme)
+    (hE : E.Finite) : ∃ O : U.toScheme.Opens, AlgebraicGeometry.IsAffineOpen O ∧ E ⊆ O := by
   obtain ⟨f, m, hm, hf, hfU, hEf⟩ :=
     exists_basicOpen_le_and_subset 𝒜 U (U.ι '' E) (hE.image _)
       (by rintro _ ⟨x, -, rfl⟩; exact x.property)
-  refine ⟨U.ι ⁻¹ᵁ basicOpen 𝒜 f,
-    (isAffineOpen_basicOpen 𝒜 f hf hm).preimage_of_isOpenImmersion U.ι
-      (by rw [Scheme.Opens.opensRange_ι]; exact hfU), fun x hx => ?_⟩
+  refine ⟨U.ι ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 f,
+    (AlgebraicGeometry.Proj.isAffineOpen_basicOpen 𝒜 f hf hm).preimage_of_isOpenImmersion U.ι
+      (by rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι]; exact hfU), fun x hx => ?_⟩
   exact hEf ⟨x, hx, rfl⟩
 
 section MvPolynomial
@@ -102,10 +104,11 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 For a commutative ring `k` (for instance a field) and an open subscheme `U` of
 `Proj k[x_i : i ∈ ι]`, every finite set of points of `U` lies in an affine open of `U`. -/
 theorem exists_isAffineOpen_finite_subset_mvPolynomial {ι : Type*} (k : Type*) [CommRing k]
-    (U : (Proj (MvPolynomial.homogeneousSubmodule ι k)).Opens) (E : Set U.toScheme)
-    (hE : E.Finite) : ∃ O : U.toScheme.Opens, IsAffineOpen O ∧ E ⊆ O :=
+    (U : (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule ι k)).Opens) (E : Set U.toScheme)
+    (hE : E.Finite) : ∃ O : U.toScheme.Opens, AlgebraicGeometry.IsAffineOpen O ∧ E ⊆ O :=
   exists_isAffineOpen_finite_subset _ U E hE
 
 end MvPolynomial
 
 end AlgebraicGeometry.Proj
+end Stacks

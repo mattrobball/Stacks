@@ -64,27 +64,29 @@ the bookkeeping of the two residue-field algebra structures is
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u w
 
 namespace AlgebraicGeometry.FlatDimensionSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (D : FlatDimensionSituation.{u})
 
 /-- If the base-changed module is flat over `T'` at a point `x'` and `T' ⟶ T` is flat, then the
 base-changed module over `T` is flat at the image of `x'` in `X ×_S T`. -/
 private theorem isFlatOverAt_baseChangeModule_of_flat_hom {T T' : Over D.S} (g : T' ⟶ T)
-    (hg : Flat g.left) (x' : ↥(pullback D.f T'.hom))
+    (hg : AlgebraicGeometry.Flat g.left) (x' : ↥(Limits.pullback D.f T'.hom))
     (h : IsFlatOverAt (D.baseChangeMap T').toLRSHom.toShHom (D.baseChangeModule T') x') :
     IsFlatOverAt (D.baseChangeMap T).toLRSHom.toShHom (D.baseChangeModule T)
       ((Stacks.BaseChange.transition D.f g).base x') := by
   have hbase : IsFlatAt g.left.toLRSHom.toShHom ((D.baseChangeMap T') x') := by
     change (g.left.stalkMap ((D.baseChangeMap T') x')).hom.Flat
-    exact Flat.stalkMap g.left _
+    exact AlgebraicGeometry.Flat.stalkMap g.left _
   have _ : SheafOfModules.IsQuasicoherent
-      (R := structureSheafRing (pullback D.f T.hom).toRingedSpace) (D.baseChangeModule T) :=
+      (R := structureSheafRing (Limits.pullback D.f T.hom).toRingedSpace) (D.baseChangeModule T) :=
     D.baseChangeModule_isQuasicoherent T
   exact isFlatOverAt_of_modulePullback (Stacks.BaseChange.transition_isPullback D.f g)
     (D.baseChangeModule T) x' hbase
@@ -95,11 +97,11 @@ private theorem isFlatOverAt_baseChangeModule_of_flat_hom {T T' : Over D.S} (g :
 the scheme over the base: it holds over `T` exactly when it holds over every member of an fpqc
 covering of `T`. This locality is what the fpqc sheaf condition for `F_n` amounts to. -/
 public theorem isFlatInDimensionsGEAfterBaseChange_iff_fpqcCover (T : Over D.S)
-    (𝒰 : Precoverage.ZeroHypercover.{w} Scheme.fpqcPrecoverage T.left) :
+    (𝒰 : Precoverage.ZeroHypercover.{w} AlgebraicGeometry.Scheme.fpqcPrecoverage T.left) :
     D.IsFlatInDimensionsGEAfterBaseChange T ↔
       ∀ i, D.IsFlatInDimensionsGEAfterBaseChange (Over.mk (𝒰.f i ≫ T.hom)) := by
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff (P := @Flat) 𝒰.toPreZeroHypercover).mp
-    (Scheme.propQCPrecoverage_le_precoverage (P := @Flat) T.left 𝒰.mem₀)
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Flat) 𝒰.toPreZeroHypercover).mp
+    (AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage (P := @AlgebraicGeometry.Flat) T.left 𝒰.mem₀)
   let g (i) : Over.mk (𝒰.f i ≫ T.hom) ⟶ T := Over.homMk (𝒰.f i) (by simp)
   refine ⟨fun hT i ↦ D.isFlatInDimensionsGEAfterBaseChange_of_hom (g i) hT, fun h ↦ ?_⟩
   refine (isFlatOverInDimensionsGE_iff_forall_toENat_trdeg_lt (D.baseChangeMap T)
@@ -126,16 +128,16 @@ This is part (1) of the tag; the whole tag is
 `AlgebraicGeometry.FlatDimensionSituation.flatDimensionFunctor_isSheaf_fpqc_and_limitPreserving`,
 which carries the tag. -/
 public theorem flatDimensionFunctor_isSheaf_fpqc :
-    Presheaf.IsSheaf (Scheme.fpqcTopology.over D.S) D.flatDimensionFunctor := by
+    Presheaf.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.over D.S) D.flatDimensionFunctor := by
   rw [isSheaf_iff_isSheaf_of_type]
-  change Presieve.IsSheaf ((Scheme.fpqcPrecoverage.toGrothendieck).over D.S)
+  change Presieve.IsSheaf ((AlgebraicGeometry.Scheme.fpqcPrecoverage.toGrothendieck).over D.S)
     D.flatDimensionFunctor
   rw [CategoryTheory.over_toGrothendieck_eq_toGrothendieck_comap_forget
-    Scheme.fpqcPrecoverage D.S,
+    AlgebraicGeometry.Scheme.fpqcPrecoverage D.S,
     Precoverage.isSheaf_toGrothendieck_iff_of_isStableUnderBaseChange]
   intro T R hR
   obtain ⟨ι, Y, g, rfl⟩ := R.exists_eq_ofArrows
-  let 𝒰 : Scheme.fpqcPrecoverage.ZeroHypercover T.left :=
+  let 𝒰 : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover T.left :=
     ⟨⟨ι, fun i ↦ (Y i).left, fun i ↦ (g i).left⟩, by
       simpa [Precoverage.mem_comap_iff] using hR⟩
   rw [Presieve.isSheafFor_arrows_iff]
@@ -154,3 +156,4 @@ public theorem flatDimensionFunctor_isSheaf_fpqc :
     rfl
 
 end AlgebraicGeometry.FlatDimensionSituation
+end Stacks

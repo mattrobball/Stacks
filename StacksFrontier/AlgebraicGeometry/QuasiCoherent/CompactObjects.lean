@@ -58,13 +58,15 @@ the affine opens back into the sheaf.
 * [Stacks Project, Tag 01PK](https://stacks.math.columbia.edu/tag/01PK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.SheafOfModules _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- `AlgebraicGeometry.Scheme.Modules` is a plain definition for `SheafOfModules X.ringCatSheaf`
 carrying its own `Category` instance, whose `Hom` field is
@@ -76,7 +78,7 @@ three definitions implicitly reducible is the repo's idiom for this. -/
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
   AlgebraicGeometry.Scheme.Modules.Hom AlgebraicGeometry.Scheme.Modules.instCategory
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### Finite presentation of a direct summand -/
 
@@ -84,9 +86,9 @@ variable {X : Scheme.{u}}
 the commutative ring `Γ(X, U)` of functions on that open. -/
 private def sectionsLinearMap {M N : X.Modules} (φ : M ⟶ N) (U : X.Opens) :
     Γ(M, U) →ₗ[Γ(X, U)] Γ(N, U) where
-  toFun := Scheme.Modules.Hom.app φ U
+  toFun := AlgebraicGeometry.Scheme.Modules.Hom.app φ U
   map_add' a b := map_add _ a b
-  map_smul' c a := Scheme.Modules.Hom.app_smul φ c a
+  map_smul' c a := AlgebraicGeometry.Scheme.Modules.Hom.app_smul φ c a
 
 /-- **The sections of a direct summand over an open are a direct summand of the sections.**  A
 retract in the category of `𝒪_X`-modules is carried to a retract of `Γ(X, U)`-modules by taking
@@ -97,9 +99,9 @@ private lemma finitePresentation_sections_of_retract {M N : X.Modules} (h : Retr
   refine Module.FinitePresentation.of_retract (sectionsLinearMap h.i U)
     (sectionsLinearMap h.r U) ?_
   ext x
-  change (Scheme.Modules.Hom.app h.r U) ((Scheme.Modules.Hom.app h.i U) x) = x
-  rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, h.retract,
-    Scheme.Modules.Hom.id_app, ConcreteCategory.id_apply]
+  change (AlgebraicGeometry.Scheme.Modules.Hom.app h.r U) ((AlgebraicGeometry.Scheme.Modules.Hom.app h.i U) x) = x
+  rw [← ConcreteCategory.comp_apply, ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, h.retract,
+    AlgebraicGeometry.Scheme.Modules.Hom.id_app, ConcreteCategory.id_apply]
 
 /-- **A direct summand of a module of finite presentation is of finite presentation.**  The
 summand is quasi-coherent, so finite presentation may be checked on the sections over the affine
@@ -108,7 +110,7 @@ private lemma isFinitePresentation_of_retract {M N : X.Modules} (h : Retract M N
     [M.IsQuasicoherent] [N.IsQuasicoherent] [N.IsFinitePresentation] :
     M.IsFinitePresentation := by
   refine Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_of_affineCover
-    M (fun V : X.affineOpens => (V : X.Opens)) (IsOpenCover.mk (iSup_affineOpens_eq_top X))
+    M (fun V : X.affineOpens => (V : X.Opens)) (IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top X))
     (fun V => V.property) fun V => ?_
   have hN : Module.FinitePresentation Γ(X, (V : X.Opens)) Γ(N, (V : X.Opens)) :=
     Stacks.AlgebraicGeometry.FinitePresentationLocal.finitePresentation_sections_of_restrict
@@ -122,7 +124,7 @@ private lemma isFinitePresentation_of_retract {M N : X.Modules} (h : Retract M N
 morphisms out of it in the category of all `𝒪_X`-modules: the covariant Hom functor on
 `QCoh(𝒪_X)` is the restriction along the inclusion of the covariant Hom functor on
 `𝒪_X`-modules. -/
-private def coyonedaIsoιCompCoyoneda (X : Scheme.{u})
+private def coyonedaIsoιCompCoyoneda (X : AlgebraicGeometry.Scheme.{u})
     (M : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     coyoneda.obj (op M) ≅
       (SheafOfModules.isQuasicoherent X.ringCatSheaf).ι ⋙ coyoneda.obj (op M.obj) :=
@@ -136,7 +138,7 @@ private def coyonedaIsoιCompCoyoneda (X : Scheme.{u})
 
 /-- A quasi-compact and quasi-separated scheme has a cofinal system of finite open coverings with
 quasi-compact pairwise intersections, which is hypothesis (3) of [Stacks, Tag 01BS]. -/
-private lemma hasFiniteCompactCofinalCovers_top (X : Scheme.{u}) [CompactSpace X]
+private lemma hasFiniteCompactCofinalCovers_top (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :
     DirectedColimitOfSheaves.HasFiniteCompactCofinalCovers (X := TopCat.of X) ⊤ := by
   let : PrespectralSpace (TopCat.of X) := inferInstanceAs (PrespectralSpace X)
@@ -150,7 +152,7 @@ scheme is a categorically compact object of the category of quasi-coherent modul
 it is of finite presentation. -/
 @[stacks 0GPE]
 theorem isFinitelyPresentable_iff_isFinitePresentation
-    (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
+    (X : AlgebraicGeometry.Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     (F : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory) :
     IsFinitelyPresentable.{u} F ↔ F.obj.IsFinitePresentation := by
   let Q := SheafOfModules.isQuasicoherent X.ringCatSheaf
@@ -188,3 +190,4 @@ theorem isFinitelyPresentable_iff_isFinitePresentation
 end AlgebraicGeometry
 
 end
+end Stacks

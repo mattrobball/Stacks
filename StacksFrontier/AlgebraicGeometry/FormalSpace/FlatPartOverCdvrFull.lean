@@ -47,15 +47,17 @@ is affine; the theorem here takes none of them.
 * [Stacks Project, Tag 0GD8](https://stacks.math.columbia.edu/tag/0GD8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   (D : QuotientSystem B S hS A)
 
@@ -125,3 +127,4 @@ theorem exists_flatPart_of_isLocallyNoetherian_of_isAdicComplete
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -19,11 +19,12 @@ components of `Λ` and proves that `T` is of finite type over `R`.
 * `Rig.SquareZeroLift.GlueDatum.finiteType_glued`: the glued ring is of finite type over `R`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig.SquareZeroLift.GlueDatum
 
-open TensorProduct Cech FormalGlueing
+open _root_.TensorProduct Cech _root_.Stacks.Root.Cech FormalGlueing
 
 universe u
 
@@ -181,3 +182,4 @@ theorem finiteType_glued [Algebra.FiniteType R S] :
 end Rig.SquareZeroLift.GlueDatum
 
 end
+end Stacks

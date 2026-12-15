@@ -162,7 +162,7 @@ private lemma exists_model_stalk_module_translation [HasDerivedCategory.{w} X.Mo
   refine ⟨ω, hω, fun i y hy => ?_⟩
   let := Stacks.ModuleStalkSpecialization.sectionsStalkModule
     ((DerivedCategory.homologyFunctor X.Modules i).obj K) hy
-  have : _root_.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
+  have : Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K) :=
     isCoherent_homology_of_isDualizingComplex hK i
   have : ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsQuasicoherent :=
     (isQuasicoherent_isFiniteType_of_isCoherent _).1
@@ -189,7 +189,7 @@ public theorem isGorensteinLocalRing_stalk_iff_isInvertible_derivedStalk
     letI := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
       (X.presheaf.stalk x)).choose
     Dualizing.IsGorensteinLocalRing (X.presheaf.stalk x) ↔
-      MonoidalCategory.IsInvertible ((AlgebraicGeometry.derivedStalkFunctor x).obj K) := by
+      CategoryTheory.MonoidalCategory.IsInvertible ((AlgebraicGeometry.derivedStalkFunctor x).obj K) := by
   let := HasDerivedCategory.standard (ModuleCat.{u} (X.presheaf.stalk x))
   let := (DerivedCategory.Invertible.derivedCategory_symmetricMonoidalCategory
     (X.presheaf.stalk x)).choose

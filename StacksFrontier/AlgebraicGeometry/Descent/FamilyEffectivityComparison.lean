@@ -53,6 +53,7 @@ to the elaborator and not only to `exact`.
 * [Stacks Project, Tag 02VU](https://stacks.math.columbia.edu/tag/02VU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -60,12 +61,13 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.DescentData
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 attribute [local implicit_reducible] CanonicalDatum.datum CanonicalDatum.functor
 
-variable {S X : Scheme.{u}} {f : X ⟶ S}
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
 
 /-- A descent datum relative to the identity morphism of `S` has nothing to glue: its gluing
 action on `V ×_S S` is the first projection. -/
@@ -156,3 +158,4 @@ end AlgebraicGeometry.DescentData
 end
 
 end
+end Stacks

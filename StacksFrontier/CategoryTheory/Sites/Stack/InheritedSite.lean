@@ -94,13 +94,13 @@ morphism is again strongly cartesian: if `φ : x ⟶ z` is strongly cartesian, t
 This is Stacks 06N5 stated for an arbitrary fibre product square instead of the chosen pullback:
 the square is canonically isomorphic to the chosen one, and composing with an isomorphism preserves
 strong cartesianness. Only the one fibre product of the images is assumed to exist in `𝒞`. -/
-lemma isStronglyCartesian_of_isPullback_of_hasPullback {x y z w : 𝒮} {φ : x ⟶ z}
+lemma _root_.Stacks.CategoryTheory.Functor.isStronglyCartesian_of_isPullback_of_hasPullback {x y z w : 𝒮} {φ : x ⟶ z}
     (hφ : p.IsStronglyCartesian (p.map φ) φ) (g : y ⟶ z) [HasPullback (p.map φ) (p.map g)]
     {q₁ : w ⟶ y} {q₂ : w ⟶ x} (hq : IsPullback q₁ q₂ g φ) :
     p.IsStronglyCartesian (p.map q₁) q₁ := by
   have := hφ
-  have : HasPullback φ g := IsFibered.hasPullback_of_isStronglyCartesian p φ g
-  have := IsFibered.snd_isStronglyCartesian p φ g
+  have : HasPullback φ g := Stacks.CategoryTheory.Functor.IsFibered.hasPullback_of_isStronglyCartesian p φ g
+  have := Stacks.CategoryTheory.Functor.IsFibered.snd_isStronglyCartesian p φ g
   have he : hq.flip.isoPullback.hom ≫ pullback.snd φ g = q₁ := hq.flip.isoPullback_hom_snd
   rw [← he, p.map_comp]
   infer_instance
@@ -110,13 +110,13 @@ lemma isStronglyCartesian_of_isPullback_of_hasPullback {x y z w : 𝒮} {φ : x 
 the fibre product square to a fibre product square in `𝒞`: `p w` is `p y ×_{p z} p x`.
 This is Stacks 06N5 again, stated for an arbitrary fibre product square; only the one fibre
 product of the images is assumed to exist in `𝒞`. -/
-lemma map_isPullback_of_isPullback_of_hasPullback {x y z w : 𝒮} {φ : x ⟶ z}
+lemma _root_.Stacks.CategoryTheory.Functor.map_isPullback_of_isPullback_of_hasPullback {x y z w : 𝒮} {φ : x ⟶ z}
     (hφ : p.IsStronglyCartesian (p.map φ) φ) (g : y ⟶ z) [HasPullback (p.map φ) (p.map g)]
     {q₁ : w ⟶ y} {q₂ : w ⟶ x} (hq : IsPullback q₁ q₂ g φ) :
     IsPullback (p.map q₁) (p.map q₂) (p.map g) (p.map φ) := by
   have := hφ
-  have : HasPullback φ g := IsFibered.hasPullback_of_isStronglyCartesian p φ g
-  have hmap := IsFibered.map_isPullback_of_isStronglyCartesian p φ g
+  have : HasPullback φ g := Stacks.CategoryTheory.Functor.IsFibered.hasPullback_of_isStronglyCartesian p φ g
+  have hmap := Stacks.CategoryTheory.Functor.IsFibered.map_isPullback_of_isStronglyCartesian p φ g
   refine (IsPullback.of_iso_pullback ⟨?_⟩
     (p.mapIso hq.flip.isoPullback ≪≫ hmap.isoPullback) ?_ ?_).flip
   · rw [← p.map_comp, ← p.map_comp, hq.flip.w]
@@ -127,18 +127,18 @@ lemma map_isPullback_of_isPullback_of_hasPullback {x y z w : 𝒮} {φ : x ⟶ z
 
 /-- `CategoryTheory.Functor.isStronglyCartesian_of_isPullback_of_hasPullback` when `𝒞` has all
 pullbacks. -/
-lemma isStronglyCartesian_of_isPullback [HasPullbacks 𝒞] {x y z w : 𝒮} {φ : x ⟶ z}
+lemma _root_.Stacks.CategoryTheory.Functor.isStronglyCartesian_of_isPullback [HasPullbacks 𝒞] {x y z w : 𝒮} {φ : x ⟶ z}
     (hφ : p.IsStronglyCartesian (p.map φ) φ) (g : y ⟶ z) {q₁ : w ⟶ y} {q₂ : w ⟶ x}
     (hq : IsPullback q₁ q₂ g φ) : p.IsStronglyCartesian (p.map q₁) q₁ :=
-  isStronglyCartesian_of_isPullback_of_hasPullback p hφ g hq
+  Stacks.CategoryTheory.Functor.isStronglyCartesian_of_isPullback_of_hasPullback p hφ g hq
 
 /-- `CategoryTheory.Functor.map_isPullback_of_isPullback_of_hasPullback` when `𝒞` has all
 pullbacks. -/
-lemma map_isPullback_of_isPullback [HasPullbacks 𝒞] {x y z w : 𝒮} {φ : x ⟶ z}
+lemma _root_.Stacks.CategoryTheory.Functor.map_isPullback_of_isPullback [HasPullbacks 𝒞] {x y z w : 𝒮} {φ : x ⟶ z}
     (hφ : p.IsStronglyCartesian (p.map φ) φ) (g : y ⟶ z) {q₁ : w ⟶ y} {q₂ : w ⟶ x}
     (hq : IsPullback q₁ q₂ g φ) :
     IsPullback (p.map q₁) (p.map q₂) (p.map g) (p.map φ) :=
-  map_isPullback_of_isPullback_of_hasPullback p hφ g hq
+  Stacks.CategoryTheory.Functor.map_isPullback_of_isPullback_of_hasPullback p hφ g hq
 
 end BaseChange
 
@@ -148,7 +148,7 @@ end BaseChange
 `p : 𝒮 ⥤ 𝒞` over a site `(𝒞, K)`: a family of morphisms of `𝒮` with fixed target is a covering
 when each of its members is strongly cartesian over its image and the family of images is a
 covering of `𝒞`. -/
-def inheritedPrecoverage (p : 𝒮 ⥤ 𝒞) (K : Precoverage 𝒞) : Precoverage 𝒮 where
+def _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage (p : 𝒮 ⥤ 𝒞) (K : Precoverage 𝒞) : Precoverage 𝒮 where
   coverings x := {S | (∀ ⦃y : 𝒮⦄ (g : y ⟶ x), S g → p.IsStronglyCartesian (p.map g) g) ∧
     S.map p ∈ K (p.obj x)}
 
@@ -157,8 +157,8 @@ variable (p : 𝒮 ⥤ 𝒞) (K : Precoverage 𝒞)
 /-- **Stacks 06NU**, axiom (1) of a site: a family consisting of a single isomorphism of `𝒮` is a
 covering, because an isomorphism is strongly cartesian and its image is an isomorphism of `𝒞`. -/
 @[stacks 06NU "Axiom (1): isomorphisms cover."]
-instance inheritedPrecoverage_hasIsos [Precoverage.HasIsos K] :
-    Precoverage.HasIsos (p.inheritedPrecoverage K) where
+instance _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage_hasIsos [Precoverage.HasIsos K] :
+    Precoverage.HasIsos ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p K)) where
   mem_coverings_of_isIso f := by
     refine ⟨?_, ?_⟩
     · rintro _ _ ⟨⟩
@@ -170,9 +170,9 @@ instance inheritedPrecoverage_hasIsos [Precoverage.HasIsos K] :
 because a composition of strongly cartesian morphisms is strongly cartesian (Stacks 02XL) and the
 images compose to a covering of `𝒞`. -/
 @[stacks 06NU "Axiom (2): coverings are stable under composition."]
-instance inheritedPrecoverage_isStableUnderComposition
+instance _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage_isStableUnderComposition
     [Precoverage.IsStableUnderComposition K] :
-    Precoverage.IsStableUnderComposition (p.inheritedPrecoverage K) where
+    Precoverage.IsStableUnderComposition ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p K)) where
   comp_mem_coverings := by
     intro ι x X f hf σ Y g hg
     refine ⟨?_, ?_⟩
@@ -194,14 +194,14 @@ assumed to have the fibre products of its own axiom (3), `K.HasPullbacks`: as `{
 is a covering of `𝒞`, the fibre product `p (x i) ×_{p x} p y` exists, and Stacks 06N5, applied to
 the strongly cartesian morphism `x i ⟶ x`, produces `x i ×_x y`. -/
 @[stacks 06NU "Axiom (3), existence of the fibre products, for a site with `K.HasPullbacks`."]
-instance inheritedPrecoverage_hasPullbacks_of_hasPullbacks [p.IsFibered] [K.HasPullbacks] :
-    (p.inheritedPrecoverage K).HasPullbacks where
+instance _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage_hasPullbacks_of_hasPullbacks [p.IsFibered] [K.HasPullbacks] :
+    ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p K)).HasPullbacks where
   hasPullbacks_of_mem f hR :=
     { hasPullback := fun {_} {u} hu ↦
         have := hR.1 u hu
         have : HasPullback (p.map u) (p.map f) :=
           (K.hasPullbacks_of_mem (p.map f) hR.2).hasPullback (Presieve.map_map hu)
-        IsFibered.hasPullback_of_isStronglyCartesian p u f }
+        Stacks.CategoryTheory.Functor.IsFibered.hasPullback_of_isStronglyCartesian p u f }
 
 /-- **Stacks 06NU**, the covering half of axiom (3) of a site: the family of projections
 `{ x i ×_x y ⟶ y }` of a covering `{ x i ⟶ x }` along `y ⟶ x` is again a covering. The site
@@ -209,9 +209,9 @@ instance inheritedPrecoverage_hasPullbacks_of_hasPullbacks [p.IsFibered] [K.HasP
 conditions transfer from `{ x i ⟶ x }` by the two base-change lemmas above, applied to the fibre
 products `p (x i) ×_{p x} p y`, which exist because `{ p (x i) ⟶ p x }` is a covering. -/
 @[stacks 06NU "Axiom (3), base change of a covering is a covering, given `K.HasPullbacks`."]
-instance inheritedPrecoverage_isStableUnderBaseChange_of_hasPullbacks [p.IsFibered]
+instance _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage_isStableUnderBaseChange_of_hasPullbacks [p.IsFibered]
     [K.HasPullbacks] [Precoverage.IsStableUnderBaseChange K] :
-    Precoverage.IsStableUnderBaseChange (p.inheritedPrecoverage K) where
+    Precoverage.IsStableUnderBaseChange ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p K)) where
   mem_coverings_of_isPullback := by
     intro ι x X f hR y g P q₁ q₂ h
     have hcart : ∀ i, p.IsStronglyCartesian (p.map (f i)) (f i) := fun i ↦
@@ -221,27 +221,27 @@ instance inheritedPrecoverage_isStableUnderBaseChange_of_hasPullbacks [p.IsFiber
         (Presieve.map_map (Presieve.ofArrows.mk i))
     refine ⟨?_, ?_⟩
     · rintro _ _ ⟨i⟩
-      exact isStronglyCartesian_of_isPullback_of_hasPullback p (hcart i) g (h i)
+      exact Stacks.CategoryTheory.Functor.isStronglyCartesian_of_isPullback_of_hasPullback p (hcart i) g (h i)
     · rw [Presieve.map_ofArrows]
       refine Precoverage.mem_coverings_of_isPullback (fun i ↦ p.map (f i)) ?_ (p.map g)
         (fun i ↦ p.map (q₁ i)) (fun i ↦ p.map (q₂ i)) fun i ↦ ?_
       · rw [← Presieve.map_ofArrows]; exact hR.2
-      · exact map_isPullback_of_isPullback_of_hasPullback p (hcart i) g (h i)
+      · exact Stacks.CategoryTheory.Functor.map_isPullback_of_isPullback_of_hasPullback p (hcart i) g (h i)
 
 /-- The existence half of axiom (3) of Stacks 06NU when `𝒞` has all pullbacks; the tagged form,
 which only asks for the fibre products along coverings of `K`, is
 `CategoryTheory.Functor.inheritedPrecoverage_hasPullbacks_of_hasPullbacks`. -/
-instance inheritedPrecoverage_hasPullbacks [p.IsFibered] [HasPullbacks 𝒞] :
-    (p.inheritedPrecoverage K).HasPullbacks :=
-  inheritedPrecoverage_hasPullbacks_of_hasPullbacks p K
+instance _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage_hasPullbacks [p.IsFibered] [HasPullbacks 𝒞] :
+    ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p K)).HasPullbacks :=
+  Stacks.CategoryTheory.Functor.inheritedPrecoverage_hasPullbacks_of_hasPullbacks p K
 
 /-- The covering half of axiom (3) of Stacks 06NU when `𝒞` has all pullbacks; the tagged form,
 which only asks for the fibre products along coverings of `K`, is
 `CategoryTheory.Functor.inheritedPrecoverage_isStableUnderBaseChange_of_hasPullbacks`. -/
-instance inheritedPrecoverage_isStableUnderBaseChange [p.IsFibered] [HasPullbacks 𝒞]
+instance _root_.Stacks.CategoryTheory.Functor.inheritedPrecoverage_isStableUnderBaseChange [p.IsFibered] [HasPullbacks 𝒞]
     [Precoverage.IsStableUnderBaseChange K] :
-    Precoverage.IsStableUnderBaseChange (p.inheritedPrecoverage K) :=
-  inheritedPrecoverage_isStableUnderBaseChange_of_hasPullbacks p K
+    Precoverage.IsStableUnderBaseChange ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p K)) :=
+  Stacks.CategoryTheory.Functor.inheritedPrecoverage_isStableUnderBaseChange_of_hasPullbacks p K
 
 /-! ### The inherited topology -/
 
@@ -250,13 +250,13 @@ base: the topology generated by the collection `CategoryTheory.Functor.inherited
 Stacks 06NU, whose covering families are the families of strongly `p`-cartesian morphisms whose
 family of images covers in `(𝒞, J)`. -/
 @[stacks 06NV]
-def inheritedTopology (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) : GrothendieckTopology 𝒮 :=
-  (p.inheritedPrecoverage J.toPrecoverage).toGrothendieck
+def _root_.Stacks.CategoryTheory.Functor.inheritedTopology (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) : GrothendieckTopology 𝒮 :=
+  ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p J.toPrecoverage)).toGrothendieck
 
 /-- The inherited topology `p.inheritedTopology J` is the Grothendieck topology generated by the
 precoverage `p.inheritedPrecoverage J.toPrecoverage`. -/
-lemma inheritedTopology_eq (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) :
-    p.inheritedTopology J = (p.inheritedPrecoverage J.toPrecoverage).toGrothendieck :=
+lemma _root_.Stacks.CategoryTheory.Functor.inheritedTopology_eq (p : 𝒮 ⥤ 𝒞) (J : GrothendieckTopology 𝒞) :
+    (Stacks.CategoryTheory.Functor.inheritedTopology p J) = ((Stacks.CategoryTheory.Functor.inheritedPrecoverage p J.toPrecoverage)).toGrothendieck :=
   rfl
 
 end Functor

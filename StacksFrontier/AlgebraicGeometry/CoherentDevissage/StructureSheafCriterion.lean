@@ -87,20 +87,20 @@ hypothesis applies, and if it is all of `T` the sequence
 `0 ⟶ i_* ℐ ⟶ i_* 𝒪_Z ⟶ i_* (𝒪_Z / ℐ) ⟶ 0` is short exact with middle term the structure sheaf of
 the integral closed subscheme attached to `i (genericPoint Z)` and with quotient term supported
 strictly inside `T`. -/
-private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} [IsNoetherian X]
+private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop)
     (hiso : ∀ {F F' : X.Modules}, (F ≅ F') → P F → P F')
     (hzero : ∀ F : X.Modules, CategoryTheory.Limits.IsZero F → P F)
     (hsub : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ →
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ →
       SheafOfModules.supp S.X₂ = SheafOfModules.supp S.X₁ →
       P S.X₂ → P S.X₃ → P S.X₁)
     (hstr : ∀ x : X, P (AlgebraicGeometry.TorFormula.structureSheafAt x))
     (T : TopologicalSpace.Closeds X)
     (ih : ∀ T' : TopologicalSpace.Closeds X, T' < T → ∀ F : X.Modules,
-      _root_.SheafOfModules.IsCoherent F → SheafOfModules.supp F ⊆ (T' : Set X) → P F)
-    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsIntegral Z]
+      Root.SheafOfModules.IsCoherent F → SheafOfModules.supp F ⊆ (T' : Set X) → P F)
+    {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.IsIntegral Z]
     (I : (_root_.SheafOfModules.unit Z.ringCatSheaf).Submodule)
     (hI : I.toSheafOfModules.IsQuasicoherent)
     (hsuppT : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj I.toSheafOfModules)
@@ -112,9 +112,9 @@ private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} 
     Stacks.SchemeCohomology.pushforward_additive i
   have := CoherenceCriteria.structureSheaf_isCoherent Z
   have hmono : Mono I.ι := _root_.SheafOfModules.Submodule.instMonoι I
-  have hIc : I.toSheafOfModules.IsCoherent := CoherentSubquotients.isCoherent_of_mono I.ι
+  have hIc : (Root.SheafOfModules.IsCoherent I.toSheafOfModules) := CoherentSubquotients.isCoherent_of_mono I.ι
   let := hIc
-  have hX1c : _root_.SheafOfModules.IsCoherent
+  have hX1c : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj I.toSheafOfModules) :=
     IrreducibleSupportDevissage.coherent_pushforward_ideal i I
   by_cases hIz : IsZero I.toSheafOfModules
@@ -136,7 +136,7 @@ private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} 
   have hTeq : (T : Set X) = Set.range (ConcreteCategory.hom i.base) :=
     congrArg (fun S : TopologicalSpace.Closeds X => (S : Set X))
       ((hle.lt_or_eq).resolve_left hlt).symm
-  have hS := _root_.AlgebraicGeometry.shortExact_map_pushforward_cokernelSequence_of_mono
+  have hS := shortExact_map_pushforward_cokernelSequence_of_mono
     i I.ι hmono
   have e2 : (Scheme.Modules.pushforward i).obj (_root_.SheafOfModules.unit Z.ringCatSheaf) ≅
       AlgebraicGeometry.TorFormula.structureSheafAt (i (genericPoint Z)) :=
@@ -147,19 +147,19 @@ private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} 
   have hsupp2 : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj
       (_root_.SheafOfModules.unit Z.ringCatSheaf))
       = Set.range (ConcreteCategory.hom i.base) := by
-    rw [_root_.SheafOfModules.supp_eq_of_iso e2,
+    rw [SheafOfModules.supp_eq_of_iso e2,
       AlgebraicGeometry.TorFormula.supp_structureSheafAt,
       ← Stacks.Chow.range_eq_closure_singleton i]
-  have hX2c : _root_.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
+  have hX2c : Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward i).obj
       (_root_.SheafOfModules.unit Z.ringCatSheaf)) :=
     PushforwardCoherent.pushforward_isCoherent_of_isFinite i
       (_root_.SheafOfModules.unit Z.ringCatSheaf)
-  have hcokc : (cokernel I.ι).IsCoherent := _root_.SheafOfModules.cokernel_isCoherent I.ι
+  have hcokc : (Root.SheafOfModules.IsCoherent (cokernel I.ι)) := SheafOfModules.cokernel_isCoherent I.ι
   let := hcokc
   have hcokq : (cokernel I.ι).IsQuasicoherent :=
-    _root_.isQuasicoherent_of_isCoherent (cokernel I.ι)
+    isQuasicoherent_of_isCoherent (cokernel I.ι)
   let := hcokq
-  have hX3c : _root_.SheafOfModules.IsCoherent
+  have hX3c : Root.SheafOfModules.IsCoherent
       ((Scheme.Modules.pushforward i).obj (cokernel I.ι)) :=
     @PushforwardCoherent.pushforward_isCoherent_of_isFinite Z X i inferInstance inferInstance
       (cokernel I.ι) hcokq hcokc
@@ -167,15 +167,15 @@ private theorem property_pushforward_ideal_of_structureSheafAt {X : Scheme.{u}} 
   have hmem_iff : ∀ M : Z.Modules, i (genericPoint Z) ∈
       SheafOfModules.supp ((Scheme.Modules.pushforward i).obj M) ↔
       genericPoint Z ∈ SheafOfModules.supp M := fun M => by
-    rw [_root_.AlgebraicGeometry.supp_pushforward_of_isClosedImmersion i M,
+    rw [supp_pushforward_of_isClosedImmersion i M,
       i.isClosedEmbedding.injective.mem_set_image]
   have hηI : genericPoint Z ∈ SheafOfModules.supp I.toSheafOfModules :=
     (hmem_iff _).mp (hsupp1 ▸ Set.mem_range_self _)
   have hcok : genericPoint Z ∉ SheafOfModules.supp (cokernel I.ι) :=
-    _root_.AlgebraicGeometry.notMem_supp_cokernel_genericPoint_of_mono I.ι hmono hηI
+    notMem_supp_cokernel_genericPoint_of_mono I.ι hmono hηI
   have hsupp3 : SheafOfModules.supp ((Scheme.Modules.pushforward i).obj (cokernel I.ι))
       = ConcreteCategory.hom i.base '' SheafOfModules.supp (cokernel I.ι) :=
-    _root_.AlgebraicGeometry.supp_pushforward_of_isClosedImmersion i (cokernel I.ι)
+    supp_pushforward_of_isClosedImmersion i (cokernel I.ι)
   have hxinot : i (genericPoint Z) ∉ SheafOfModules.supp
       ((Scheme.Modules.pushforward i).obj (cokernel I.ι)) := fun h => hcok ((hmem_iff _).mp h)
   have hX3closed : IsClosed (SheafOfModules.supp
@@ -206,25 +206,25 @@ because `X` is Noetherian. At `T` the criterion of [Stacks, Tag 01YG] is applied
 `fun F => SheafOfModules.supp F ⊆ T → P F`: the zero module is handled by `hzero`, extensions by
 `hext` because the outer terms of a short exact sequence are supported inside the middle one, and
 the test family by `property_pushforward_ideal_of_structureSheafAt`. -/
-private theorem property_of_supp_subset_of_structureSheafAt (X : Scheme.{u}) [IsNoetherian X]
+private theorem property_of_supp_subset_of_structureSheafAt (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop)
     (hiso : ∀ {F F' : X.Modules}, (F ≅ F') → P F → P F')
     (hzero : ∀ F : X.Modules, CategoryTheory.Limits.IsZero F → P F)
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
     (hsub : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ →
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ →
       SheafOfModules.supp S.X₂ = SheafOfModules.supp S.X₁ →
       P S.X₂ → P S.X₃ → P S.X₁)
     (hstr : ∀ x : X, P (AlgebraicGeometry.TorFormula.structureSheafAt x)) :
     ∀ T : TopologicalSpace.Closeds X, ∀ F : X.Modules,
-      _root_.SheafOfModules.IsCoherent F → SheafOfModules.supp F ⊆ (T : Set X) → P F := by
+      Root.SheafOfModules.IsCoherent F → SheafOfModules.supp F ⊆ (T : Set X) → P F := by
   intro T
   refine (wellFounded_lt : WellFounded ((· < ·) :
     TopologicalSpace.Closeds X → TopologicalSpace.Closeds X → Prop)).induction
-      (C := fun T => ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F →
+      (C := fun T => ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F →
         SheafOfModules.supp F ⊆ (T : Set X) → P F) T ?_
   clear T
   intro T ih
@@ -238,7 +238,7 @@ private theorem property_of_supp_subset_of_structureSheafAt (X : Scheme.{u}) [Is
       (hp3 ((Stacks.Chow.supp_subset_of_epi S.g).trans hsupp2))
   · intro Z i hci hint I hI
     let : IsClosedImmersion i := hci
-    let : IsIntegral Z := hint
+    let : AlgebraicGeometry.IsIntegral Z := hint
     exact property_pushforward_ideal_of_structureSheafAt P hiso hzero hsub hstr T ih i I hI
 
 /-- **Dévissage down to the structure sheaves of the closed subvarieties.** Let `X` be a
@@ -257,20 +257,20 @@ Then `P` holds on every coherent `𝒪_X`-module.
 This is [Stacks, Tag 01YG] run down to the structure sheaves: see the implementation notes of
 this file. -/
 @[ega "III 3.1.2" "Case X' = X"]
-public theorem property_of_isCoherent_of_structureSheafAt (X : Scheme.{u}) [IsNoetherian X]
+public theorem property_of_isCoherent_of_structureSheafAt (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (P : X.Modules → Prop)
     (hiso : ∀ {F F' : X.Modules}, (F ≅ F') → P F → P F')
     (hzero : ∀ F : X.Modules, CategoryTheory.Limits.IsZero F → P F)
     (hext : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ → P S.X₁ → P S.X₃ → P S.X₂)
     (hsub : ∀ S : ShortComplex X.Modules, S.ShortExact →
-      _root_.SheafOfModules.IsCoherent S.X₁ → _root_.SheafOfModules.IsCoherent S.X₂ →
-      _root_.SheafOfModules.IsCoherent S.X₃ →
+      Root.SheafOfModules.IsCoherent S.X₁ → Root.SheafOfModules.IsCoherent S.X₂ →
+      Root.SheafOfModules.IsCoherent S.X₃ →
       SheafOfModules.supp S.X₂ = SheafOfModules.supp S.X₁ →
       P S.X₂ → P S.X₃ → P S.X₁)
     (hstr : ∀ x : X, P (AlgebraicGeometry.TorFormula.structureSheafAt x)) :
-    ∀ F : X.Modules, _root_.SheafOfModules.IsCoherent F → P F := fun F hF =>
+    ∀ F : X.Modules, Root.SheafOfModules.IsCoherent F → P F := fun F hF =>
   property_of_supp_subset_of_structureSheafAt X P hiso hzero hext hsub hstr ⊤ F hF
     (by simp)
 

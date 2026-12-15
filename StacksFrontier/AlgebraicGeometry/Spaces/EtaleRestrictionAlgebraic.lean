@@ -38,13 +38,15 @@ intersection, so no `MorphismProperty.IsStableUnderBaseChange.inf` is needed.
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A sheaf whose restriction to a surjective étale object of the site is an algebraic space is
 an algebraic space.** The projection `h_V × F ⟶ F` is the base change of `V ⟶ S` along the
@@ -54,18 +56,19 @@ This is the step that Stacks 04SK takes along a surjective, flat, locally finite
 member of an fppf covering, where it consumes the bootstrap theorem Stacks 04S6. Along an étale
 member no bootstrap is needed. -/
 theorem isAlgebraicSpace_of_surjective_etale_restriction
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (V : BigFppfOver B S hS)
-    (hsurj : Surjective ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from V)))
-    (hetale : Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from V)))
+    (hsurj : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from V)))
+    (hetale : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (Over.mkIdTerminal.from V)))
     (hVF : IsAlgebraicSpace B S hS (yoneda.obj V ⨯ F)) :
     IsAlgebraicSpace B S hS F :=
   isAlgebraicSpace_of_relativelyRepresentable_surjective_etale B S hS hVF hF prod.snd
-    (presheaf_prod_snd (P := @Surjective.{u}) inferInstance V F hsurj)
-    (presheaf_prod_snd (P := @Etale.{u}) inferInstance V F hetale)
+    (presheaf_prod_snd (P := @AlgebraicGeometry.Surjective.{u}) inferInstance V F hsurj)
+    (presheaf_prod_snd (P := @AlgebraicGeometry.Etale.{u}) inferInstance V F hetale)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

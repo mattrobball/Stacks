@@ -61,9 +61,10 @@ definition of finite presentability — into preservation by the abelian-group-v
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w v u a
 
@@ -115,6 +116,7 @@ public theorem preservesFilteredColimitsOfSize_preadditiveCoyoneda
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A finite locally constant sheaf of abelian groups becomes, under the equivalence with
 `ℤ`-modules, a locally constant sheaf of finitely generated `ℤ`-modules: the same trivializing
@@ -135,7 +137,7 @@ public theorem isFiniteTypeLocallyConstant_moduleCatIntEquivalence
   have := hA
   refine ⟨AddCommGrpCat.moduleCatIntEquivalence.functor.obj A,
     (ModuleCat.isFG_iff _).2 (AddCommGrpCat.moduleFinite_moduleCatIntEquivalence_obj A), ⟨?_⟩⟩
-  exact ((Sheaf.constantSheafCoefficientIso (J.over (V i))
+  exact ((CategoryTheory.Sheaf.constantSheafCoefficientIso (J.over (V i))
       AddCommGrpCat.moduleCatIntEquivalence.{max u v a}).app A).symm ≪≫
     (sheafCompose (J.over (V i))
       AddCommGrpCat.moduleCatIntEquivalence.{max u v a}.functor).mapIso eA ≪≫
@@ -162,13 +164,13 @@ public theorem isConstructibleModuleSheaf_moduleCatIntEquivalence
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hF : IsConstructibleAbelianSheaf B X F) :
     IsConstructibleModuleSheaf B X ℤ
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F) := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   refine ⟨s, fun i => ?_⟩
   exact isFiniteTypeLocallyConstant_moduleCatIntEquivalence.{u, u + 1, 0} _ _ (hs i) _
-    ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
+    ((CategoryTheory.Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (s.inclusion i))
       (SmallEtale.topology B X.obj X.property)
       (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).app F)
@@ -182,11 +184,11 @@ private theorem isFinitelyPresentable_of_coefficientEquivalence_int (B : BigEtal
       HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} ℤ)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hFP : IsFinitelyPresentable.{w}
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F)) :
     IsFinitelyPresentable.{w} F :=
   (isCardinalPresentable_iff_of_isEquivalence F Cardinal.aleph0.{w}
-    (Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+    (CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
       AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor).1 hFP
 
 /-- **The abelian case of Stacks 09Z4, reduced to its module case.** If the sheaf of
@@ -204,11 +206,11 @@ public theorem preservesFilteredColimits_preadditiveCoyoneda_of_isFinitelyPresen
       HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} ℤ)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hFP : IsFinitelyPresentable.{w}
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F)) :
     PreservesFilteredColimitsOfSize.{w, w} (preadditiveCoyoneda.obj (op F)) := by
   have := isFinitelyPresentable_of_coefficientEquivalence_int B X F hFP
-  exact preservesFilteredColimitsOfSize_preadditiveCoyoneda F
+  exact CategoryTheory.preservesFilteredColimitsOfSize_preadditiveCoyoneda F
 
 attribute [local instance 2000] Sheaf.instHasColimitsOfShape Sheaf.instHasFiniteCoproducts
 
@@ -222,15 +224,15 @@ enters it only through a `max`, so the same argument applies verbatim; the state
 repeated only because `ℤ` is not a ring in `Type (u + 1)`. -/
 public theorem isFinitelyPresentable_moduleShriekConstant_int (B : BigEtaleSite.{u})
     (X : B.Scheme) (U : SmallEtale B X.obj X.property)
-    (H : (SmallEtale.topology B X.obj X.property).HasFiniteQuasiCompactCoverings U) :
+    (H : (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings (SmallEtale.topology B X.obj X.property) U)) :
     IsFinitelyPresentable.{u + 1} (moduleShriekConstant.{u, 0, u + 1} B X ℤ U) := by
   let := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B X ℤ
   let := SmallEtale.hasSheafify_moduleCat.{u, 0, u + 1} B U.obj.left ℤ
   let := ModuleCat.isFinitelyPresentable_uliftSelf.{0, u + 1} ℤ
-  refine Sheaf.isFinitelyPresentable_sheafPullback_constantSheaf
+  refine CategoryTheory.Sheaf.isFinitelyPresentable_sheafPullback_constantSheaf
     (smallEtalePostcompose B X.obj X.property U) _ _ _
     (SmallEtale.finalIsTerminal B U.obj.left.obj U.obj.left.property) _ ?_
-  have h := Sheaf.preservesFilteredColimitsOfSize_sheafSections_moduleCat.{0, u, u + 1}
+  have h := CategoryTheory.Sheaf.preservesFilteredColimitsOfSize_sheafSections_moduleCat.{0, u, u + 1}
     (SmallEtale.topology B X.obj X.property) ℤ H
   refine ⟨fun {I} _ _ => ?_⟩
   exact preservesColimitsOfShape_of_natIso
@@ -242,7 +244,7 @@ public theorem isFinitelyPresentable_moduleShriekConstant_int (B : BigEtaleSite.
 lives in `Type 0` rather than in `Type (u + 1)`. -/
 public theorem isFinitelyPresentable_of_hasFiniteShriekPresentation_int (B : BigEtaleSite.{u})
     (X : B.Scheme) (P : SmallEtale B X.obj X.property → Prop)
-    (hP : ∀ W, P W → (SmallEtale.topology B X.obj X.property).HasFiniteQuasiCompactCoverings W)
+    (hP : ∀ W, P W → (CategoryTheory.GrothendieckTopology.HasFiniteQuasiCompactCoverings (SmallEtale.topology B X.obj X.property) W))
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ))
     (h : HasFiniteShriekPresentation.{u, 0, u + 1} B X ℤ P F) :
     IsFinitelyPresentable.{u + 1} F := by
@@ -257,7 +259,7 @@ public theorem isFinitelyPresentable_of_hasFiniteShriekPresentation_int (B : Big
           moduleShriekConstant.{u, 0, u + 1} B X ℤ (W i)).obj j) := by
       rintro ⟨i⟩
       exact isFinitelyPresentable_moduleShriekConstant_int B X (W i) (hP _ (hW i))
-    exact isFinitelyPresentable_of_isColimit_of_finCategory _ (colimit.isColimit _)
+    exact CategoryTheory.isFinitelyPresentable_of_isColimit_of_finCategory _ (colimit.isColimit _)
   have h0 := hsig V hV
   have h1 := hsig U hU
   have hcoker : IsFinitelyPresentable.{u + 1} (cokernel f) := by
@@ -266,7 +268,7 @@ public theorem isFinitelyPresentable_of_hasFiniteShriekPresentation_int (B : Big
       rintro (_ | _)
       · exact h0
       · exact h1
-    exact isFinitelyPresentable_of_isColimit_of_finCategory _
+    exact CategoryTheory.isFinitelyPresentable_of_isColimit_of_finCategory _
       (colimit.isColimit (parallelPair f 0))
   let eF : cokernel f ≅ F :=
     (sheafToPresheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} ℤ)).preimageIso
@@ -308,7 +310,7 @@ public theorem isFinitelyPresentable_of_isConstructibleAbelianSheaf (B : BigEtal
     (hF : IsConstructibleAbelianSheaf B X F) :
     IsFinitelyPresentable.{u + 1} F := by
   have hFP : IsFinitelyPresentable.{u + 1}
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
+      ((CategoryTheory.Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
         AddCommGrpCat.moduleCatIntEquivalence.{u + 1}).functor.obj F) :=
     isFinitelyPresentable_of_hasFiniteShriekPresentation_int B X _
       (fun W hW ↦ SmallEtale.hasFiniteQuasiCompactCoverings B X W hW.1 hW.2) _
@@ -318,3 +320,4 @@ public theorem isFinitelyPresentable_of_isConstructibleAbelianSheaf (B : BigEtal
 end AlgebraicGeometry
 
 end
+end Stacks

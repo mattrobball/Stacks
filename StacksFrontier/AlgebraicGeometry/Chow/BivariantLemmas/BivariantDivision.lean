@@ -79,7 +79,7 @@ private theorem properChowPushforward_bijective_divisorBaseChangeIso (C : ChowSi
     (s : Γ(L, ⊤)) (k : ℤ) :
     Function.Bijective (properChowPushforward C
       (pullback.fst g ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ t) ≫ sY)
-      ((Stacks.Divisors.zeroScheme (pullback g t)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback g t)
         ((Scheme.Modules.pullback (pullback.snd g t)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s)).subschemeι ≫
           pullback.fst g t ≫ sY)
@@ -118,7 +118,7 @@ theorem middleCap_quotientCap {T : Scheme.{u}} (t : T ⟶ Z) [LocallyOfFiniteTyp
 omit [LocallyOfFiniteType g] in
 /-- A morphism of test schemes over `Z` determines the map of base changes along `g`. -/
 theorem eq_compositeMiddleBaseChange {T T' : Scheme.{u}} (t : T ⟶ Z) (h : T' ⟶ T)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) :
     h' = compositeMiddleBaseChange g t h := by
@@ -129,7 +129,7 @@ theorem eq_compositeMiddleBaseChange {T T' : Scheme.{u}} (t : T ⟶ Z) (h : T' �
 /-- **Stacks 0B76 (1)** for the quotient: it commutes with proper pushforward. -/
 theorem quotientCap_properChowPushforward {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [IsProper h]
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (α : chowGroup C ((h ≫ t) ≫ sZ) k) :
@@ -170,7 +170,7 @@ theorem heq_of_middleCap_heq {T : Scheme.{u}} (t : T ⟶ Z) [LocallyOfFiniteType
 theorem quotientCap_flatPullbackChow {T T' : Scheme.{u}} (t : T ⟶ Z)
     [LocallyOfFiniteType t] (h : T' ⟶ T) [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (hr : AlgebraicGeometry.RelativeDimension h r)
-    (h' : pullback g (h ≫ t) ⟶ pullback g t)
+    (h' : Limits.pullback g (h ≫ t) ⟶ Limits.pullback g t)
     (sq : IsPullback (pullback.snd g (h ≫ t)) h' h (pullback.snd g t))
     (hfst : h' ≫ pullback.fst g t = pullback.fst g (h ≫ t)) (k : ℤ)
     (α : chowGroup C (t ≫ sZ) k) :
@@ -221,8 +221,8 @@ theorem quotientCap_gysin (hgys : G.IsNaturalUnderBaseChangeIso)
     let D := Stacks.Divisors.zeroScheme T L s
     let L' := (Scheme.Modules.pullback (pullback.snd g t)).obj L
     let s' := AlgebraicGeometry.pullbackGlobalSections (pullback.snd g t) L s
-    let E := Stacks.Divisors.zeroScheme (pullback g t) L' s'
-    ∀ (e : pullback g (D.subschemeι ≫ t) ≅ E.subscheme)
+    let E := Stacks.Divisors.zeroScheme (Limits.pullback g t) L' s'
+    ∀ (e : Limits.pullback g (D.subschemeι ≫ t) ≅ E.subscheme)
       (_he : e.hom ≫ E.subschemeι = bivariantBaseChangeMap g t D.subschemeι)
       (hbase : e.hom ≫ (E.subschemeι ≫ pullback.fst g t ≫ sY) =
         pullback.fst g (D.subschemeι ≫ t) ≫ sY)

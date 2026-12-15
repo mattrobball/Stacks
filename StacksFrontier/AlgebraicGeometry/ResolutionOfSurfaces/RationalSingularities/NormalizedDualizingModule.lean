@@ -154,11 +154,12 @@ the underlying type of `Γ(X, 𝒪_X)` is not the one instance search finds ther
 * [Stacks Project, Tag 0B5H](https://stacks.math.columbia.edu/tag/0B5H)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.AffineBase
 
 universe u
@@ -166,6 +167,7 @@ universe u
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace RationalSingularitySituation
 
@@ -203,9 +205,9 @@ public theorem globalSectionsMap_comp {F G H : S.X.Modules} (φ : F ⟶ G) (ψ :
 /-- **`Γ(X, 𝒪_X) = A`.** The ring homomorphism induced by `f`, as an isomorphism: this is
 [Stacks, Tag 0B4Y]. -/
 public def structureRingEquiv : S.A ≃+* Γ(S.X, ⊤) :=
-  have : IsIso ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop) := S.isIso_globalFunctions
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop) := S.isIso_globalFunctions
   RingEquiv.ofBijective S.structureRingHom (ConcreteCategory.bijective_of_isIso
-    ((Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop))
+    ((AlgebraicGeometry.Scheme.ΓSpecIso (.of S.A)).inv ≫ S.f.appTop))
 
 /-- `structureRingEquiv` is the ring homomorphism induced by `f`. -/
 @[simp]
@@ -278,7 +280,7 @@ trace is bijective against every quasi-coherent module whose first cohomology va
 
 This is the shape Grothendieck duality takes for `ω_X[2] = f^!(ω_A[2])` once the shift is
 removed and `Rf_*ℱ` is concentrated in degree zero; see the module documentation. -/
-public structure NormalizedDualizingModule [IsLocallyNoetherian S.X]
+public structure NormalizedDualizingModule [AlgebraicGeometry.IsLocallyNoetherian S.X]
     (ωA : ModuleCat.{u} S.A) (ωX : S.X.Modules) where
   /-- `ω_X` is a dualizing module on `X`. -/
   isDualizing : Stacks.Duality.IsDualizingModule ωX
@@ -288,10 +290,10 @@ public structure NormalizedDualizingModule [IsLocallyNoetherian S.X]
   cohomology, composing with the trace identifies morphisms into `ω_X` with `A`-linear maps of
   global sections into `ω_A`. -/
   bijective_tracePairing : ∀ F : S.X.Modules, F.IsQuasicoherent →
-    IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj F) →
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj F) →
     Function.Bijective (S.tracePairing trace F)
 
-variable [IsLocallyNoetherian S.X] {ωA : ModuleCat.{u} S.A} {ωX ωX' : S.X.Modules}
+variable [AlgebraicGeometry.IsLocallyNoetherian S.X] {ωA : ModuleCat.{u} S.A} {ωX ωX' : S.X.Modules}
 
 /-! ### The trace isomorphism -/
 
@@ -306,7 +308,7 @@ identifications the pairing *is* the trace. -/
 public theorem bijective_trace_of_normalized (N : S.NormalizedDualizingModule ωA ωX) :
     Function.Bijective N.trace.hom := by
   have hpair := N.bijective_tracePairing (SheafOfModules.unit S.X.ringCatSheaf)
-    (_root_.isQuasicoherent_of_isCoherent _) S.isZero_firstCohomologyStructureSheaf
+    (isQuasicoherent_of_isCoherent _) S.isZero_firstCohomologyStructureSheaf
   have hcomp : (S.unitGlobalSectionsHomEquiv ωA) ∘
       S.tracePairing N.trace (SheafOfModules.unit S.X.ringCatSheaf) =
       N.trace.hom ∘ S.unitSectionHom ωX := rfl
@@ -342,11 +344,11 @@ coherent, turns the trace of `ω_X'` into a unique morphism `ω_X' ⟶ ω_X` ove
 The vanishing `h'` of `H¹(X, ω_X')` is the content of [Stacks, Tag 0AXD] at `ω_X'`. -/
 public theorem existsUnique_hom_of_normalized (N : S.NormalizedDualizingModule ωA ωX)
     (N' : S.NormalizedDualizingModule ωA ωX')
-    (h' : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX')) :
+    (h' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX')) :
     ∃! φ : ωX' ⟶ ωX, S.globalSectionsMap φ ≫ N.trace = N'.trace := by
   have hqc : ωX'.IsQuasicoherent :=
     let := N'.isDualizing.1
-    _root_.isQuasicoherent_of_isCoherent ωX'
+    isQuasicoherent_of_isCoherent ωX'
   obtain ⟨hinj, hsurj⟩ := N.bijective_tracePairing ωX' hqc h'
   obtain ⟨φ, hφ⟩ := hsurj N'.trace
   exact ⟨φ, hφ, fun ψ hψ => hinj (hψ.trans hφ.symm)⟩
@@ -358,8 +360,8 @@ the identities by the uniqueness of `existsUnique_hom_of_normalized`.
 The two vanishing hypotheses are the content of [Stacks, Tag 0AXD] at `ω_X` and at `ω_X'`. -/
 public def normalizedDualizingIso (N : S.NormalizedDualizingModule ωA ωX)
     (N' : S.NormalizedDualizingModule ωA ωX')
-    (h : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX))
-    (h' : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX')) :
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX))
+    (h' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX')) :
     ωX' ≅ ωX where
   hom := (S.existsUnique_hom_of_normalized N N' h').choose
   inv := (S.existsUnique_hom_of_normalized N' N h).choose
@@ -379,16 +381,16 @@ public def normalizedDualizingIso (N : S.NormalizedDualizingModule ωA ωX)
 /-- The comparison isomorphism is compatible with the traces. -/
 public theorem globalSectionsMap_normalizedDualizingIso_hom
     (N : S.NormalizedDualizingModule ωA ωX) (N' : S.NormalizedDualizingModule ωA ωX')
-    (h : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX))
-    (h' : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX')) :
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX))
+    (h' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX')) :
     S.globalSectionsMap (S.normalizedDualizingIso N N' h h').hom ≫ N.trace = N'.trace :=
   (S.existsUnique_hom_of_normalized N N' h').choose_spec.1
 
 /-- The comparison isomorphism is the only trace-compatible morphism. -/
 public theorem eq_normalizedDualizingIso_hom (N : S.NormalizedDualizingModule ωA ωX)
     (N' : S.NormalizedDualizingModule ωA ωX')
-    (h : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX))
-    (h' : IsZero (((moduleGlobalSections S.X).rightDerivedPlus 1).obj ωX'))
+    (h : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX))
+    (h' : IsZero (((CategoryTheory.Functor.rightDerivedPlus (moduleGlobalSections S.X) 1)).obj ωX'))
     (φ : ωX' ⟶ ωX) (hφ : S.globalSectionsMap φ ≫ N.trace = N'.trace) :
     φ = (S.normalizedDualizingIso N N' h h').hom :=
   (S.existsUnique_hom_of_normalized N N' h').unique hφ
@@ -401,3 +403,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

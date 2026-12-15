@@ -43,11 +43,13 @@ is along the canonical map induced by the scheme morphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 noncomputable section
@@ -58,8 +60,8 @@ noncomputable section
 regarded as `A`-modules through `φ`. -/
 theorem flat_tilde_stalk_iff_localizedModule
     {A B : CommRingCat.{u}} (φ : A ⟶ B) (M : ModuleCat.{u} B)
-    (q : Spec B) :
-    let N := (tilde M).presheaf.stalk q
+    (q : AlgebraicGeometry.Spec B) :
+    let N := (AlgebraicGeometry.tilde M).presheaf.stalk q
     let : q.asIdeal.IsPrime := q.isPrime
     let : Algebra A B := φ.hom.toAlgebra
     let : Module B N :=
@@ -68,7 +70,7 @@ theorem flat_tilde_stalk_iff_localizedModule
     let : Module A (LocalizedModule q.asIdeal.primeCompl (↑M)) :=
       Module.compHom _ φ.hom
     Module.Flat A N ↔ Module.Flat A (LocalizedModule q.asIdeal.primeCompl (↑M)) := by
-  let N := (tilde M).presheaf.stalk q
+  let N := (AlgebraicGeometry.tilde M).presheaf.stalk q
   let : q.asIdeal.IsPrime := q.isPrime
   let : Algebra A B := φ.hom.toAlgebra
   let : Module A (↑M) := Module.compHom (↑M) φ.hom
@@ -95,55 +97,55 @@ theorem flat_tilde_stalk_iff_localizedModule
 
 
 private theorem germ_fromSpec_stalkMap
-    {S : Scheme.{u}} {U : S.Opens} (hU : IsAffineOpen U)
-    (p : Spec Γ(S, U)) (hp : hU.fromSpec p ∈ U) :
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (p : AlgebraicGeometry.Spec Γ(S, U)) (hp : hU.fromSpec p ∈ U) :
     S.presheaf.germ U (hU.fromSpec p) hp ≫ hU.fromSpec.stalkMap p =
-      (Scheme.ΓSpecIso Γ(S, U)).inv ≫
-        (Spec Γ(S, U)).presheaf.germ ⊤ p (TopologicalSpace.Opens.mem_top _) := by
-  rw [Scheme.Hom.germ_stalkMap, hU.fromSpec_app_self, Category.assoc]
-  exact congrArg (fun t => (Scheme.ΓSpecIso Γ(S, U)).inv ≫ t)
-    ((Spec Γ(S, U)).presheaf.germ_res
+      (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv ≫
+        (AlgebraicGeometry.Spec Γ(S, U)).presheaf.germ ⊤ p (TopologicalSpace.Opens.mem_top _) := by
+  rw [AlgebraicGeometry.Scheme.Hom.germ_stalkMap, hU.fromSpec_app_self, Category.assoc]
+  exact congrArg (fun t => (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv ≫ t)
+    ((AlgebraicGeometry.Spec Γ(S, U)).presheaf.germ_res
       (eqToHom hU.fromSpec_preimage_self) p hp)
 
 private theorem germ_spec_comp_stalkMap
-    {S : Scheme.{u}} {U : S.Opens} (hU : IsAffineOpen U)
-    {B : CommRingCat.{u}} (φ : Γ(S, U) ⟶ B) (q : Spec B)
-    (hq : (Spec.map φ ≫ hU.fromSpec) q ∈ U) :
-    S.presheaf.germ U ((Spec.map φ ≫ hU.fromSpec) q) hq ≫
-      (Spec.map φ ≫ hU.fromSpec).stalkMap q =
-      φ ≫ (Scheme.ΓSpecIso B).inv ≫
-        (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) := by
+    {S : AlgebraicGeometry.Scheme.{u}} {U : S.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    {B : CommRingCat.{u}} (φ : Γ(S, U) ⟶ B) (q : AlgebraicGeometry.Spec B)
+    (hq : (AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec) q ∈ U) :
+    S.presheaf.germ U ((AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec) q) hq ≫
+      (AlgebraicGeometry.Spec.map φ ≫ hU.fromSpec).stalkMap q =
+      φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫
+        (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) := by
   calc
-    _ = (S.presheaf.germ U (hU.fromSpec (Spec.map φ q)) hq ≫
-          hU.fromSpec.stalkMap (Spec.map φ q)) ≫
-          (Spec.map φ).stalkMap q := by
-            rw [Scheme.Hom.stalkMap_comp]
+    _ = (S.presheaf.germ U (hU.fromSpec (AlgebraicGeometry.Spec.map φ q)) hq ≫
+          hU.fromSpec.stalkMap (AlgebraicGeometry.Spec.map φ q)) ≫
+          (AlgebraicGeometry.Spec.map φ).stalkMap q := by
+            rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
             rfl
-    _ = ((Scheme.ΓSpecIso Γ(S, U)).inv ≫
-          (Spec Γ(S, U)).presheaf.germ ⊤ (Spec.map φ q) (TopologicalSpace.Opens.mem_top _)) ≫
-          (Spec.map φ).stalkMap q := by
-            rw [germ_fromSpec_stalkMap hU (Spec.map φ q) hq]
+    _ = ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv ≫
+          (AlgebraicGeometry.Spec Γ(S, U)).presheaf.germ ⊤ (AlgebraicGeometry.Spec.map φ q) (TopologicalSpace.Opens.mem_top _)) ≫
+          (AlgebraicGeometry.Spec.map φ).stalkMap q := by
+            rw [germ_fromSpec_stalkMap hU (AlgebraicGeometry.Spec.map φ q) hq]
     _ = _ := by
-      rw [Category.assoc, Scheme.Hom.germ_stalkMap]
-      change (Scheme.ΓSpecIso Γ(S, U)).inv ≫
-        (Spec.map φ).appTop ≫
-          (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) =
-        φ ≫ (Scheme.ΓSpecIso B).inv ≫
-          (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _)
+      rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.germ_stalkMap]
+      change (AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv ≫
+        (AlgebraicGeometry.Spec.map φ).appTop ≫
+          (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) =
+        φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫
+          (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _)
       calc
-        _ = ((Scheme.ΓSpecIso Γ(S, U)).inv ≫ (Spec.map φ).appTop) ≫
-            (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) := by
+        _ = ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(S, U)).inv ≫ (AlgebraicGeometry.Spec.map φ).appTop) ≫
+            (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) := by
               rw [Category.assoc]
-        _ = (φ ≫ (Scheme.ΓSpecIso B).inv) ≫
-            (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) :=
-              congrArg (fun t => t ≫ (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _))
-                (Scheme.ΓSpecIso_inv_naturality φ).symm
+        _ = (φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv) ≫
+            (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) :=
+              congrArg (fun t => t ≫ (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _))
+                (AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality φ).symm
         _ = _ := Category.assoc _ _ _
 
 
 private theorem isFlatOverAt_iff_flat_sectionsStalk
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
-    {V : S.Opens} (hV : IsAffineOpen V) (x : X) (hx : f x ∈ V) :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
+    {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V) (x : X) (hx : f x ∈ V) :
     IsFlatOverAt f.toLRSHom.toShHom F x ↔
       let M : PresheafOfModules.{u}
         (X.presheaf ⋙ forget₂ CommRingCat.{u} RingCat.{u}) := F.val
@@ -174,79 +176,79 @@ private theorem isFlatOverAt_iff_flat_sectionsStalk
     (hV.primeIdealOf ⟨f x, hx⟩).asIdeal.primeCompl (F.presheaf.stalk x)
 
 private theorem isFlatOverAt_iff_flat_localizedSections
-    {B : CommRingCat.{u}} {S : Scheme.{u}} {V : S.Opens}
-    (hV : IsAffineOpen V) (φ : Γ(S, V) ⟶ B)
-    (F : (Spec B).Modules) [F.IsQuasicoherent] (q : Spec B) :
-    IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
-      let M := (modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
-      let : Module B ((tilde M).presheaf.stalk q) :=
+    {B : CommRingCat.{u}} {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (φ : Γ(S, V) ⟶ B)
+    (F : (AlgebraicGeometry.Spec B).Modules) [F.IsQuasicoherent] (q : AlgebraicGeometry.Spec B) :
+    IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
+      let M := (AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
+      let : Module B ((AlgebraicGeometry.tilde M).presheaf.stalk q) :=
         AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf M q
-      let : Module Γ(S, V) ((tilde M).presheaf.stalk q) :=
+      let : Module Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q) :=
         Module.compHom _ φ.hom
-      Module.Flat Γ(S, V) ((tilde M).presheaf.stalk q) := by
-  let M := (modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
-  let e : F ≅ tilde M := (asIso F.fromTildeΓ).symm
-  let : Module B ((tilde M).presheaf.stalk q) :=
+      Module.Flat Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q) := by
+  let M := (AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
+  let e : F ≅ AlgebraicGeometry.tilde M := (asIso F.fromTildeΓ).symm
+  let : Module B ((AlgebraicGeometry.tilde M).presheaf.stalk q) :=
     AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf M q
-  let : Module Γ(S, V) ((tilde M).presheaf.stalk q) :=
+  let : Module Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q) :=
     Module.compHom _ φ.hom
   change IsFlatOverAt
-      (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
-    Module.Flat Γ(S, V) ((tilde M).presheaf.stalk q)
-  rw [isFlatOverAt_iff_of_moduleIso (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom e q]
-  have hx : (Spec.map φ ≫ hV.fromSpec) q ∈ V := by
-    change (Spec.map φ q) ∈ hV.fromSpec ⁻¹ᵁ V
+      (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
+    Module.Flat Γ(S, V) ((AlgebraicGeometry.tilde M).presheaf.stalk q)
+  rw [isFlatOverAt_iff_of_moduleIso (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom e q]
+  have hx : (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q ∈ V := by
+    change (AlgebraicGeometry.Spec.map φ q) ∈ hV.fromSpec ⁻¹ᵁ V
     rw [hV.fromSpec_preimage_self]
     trivial
   rw [isFlatOverAt_iff_flat_sectionsStalk
-    (Spec.map φ ≫ hV.fromSpec) (tilde M) hV q hx]
-  let N := (tilde M).presheaf.stalk q
-  let : Module ((Spec B).presheaf.stalk q) N :=
-    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (tilde M) q
+    (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) (AlgebraicGeometry.tilde M) hV q hx]
+  let N := (AlgebraicGeometry.tilde M).presheaf.stalk q
+  let : Module ((AlgebraicGeometry.Spec B).presheaf.stalk q) N :=
+    AlgebraicGeometry.Scheme.Modules.moduleStalkPresheaf (AlgebraicGeometry.tilde M) q
   let : Module B N := AlgebraicGeometry.tilde.instModuleCarrierCarrierStalkAbPresheaf M q
-  let : Algebra B ((Spec B).presheaf.stalk q) := StructureSheaf.stalkAlgebra B q
+  let : Algebra B ((AlgebraicGeometry.Spec B).presheaf.stalk q) := AlgebraicGeometry.StructureSheaf.stalkAlgebra B q
   have hB (b : B) (m : N) :
-      (algebraMap B ((Spec B).presheaf.stalk q) b) • m = b • m := by
+      (algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q) b) • m = b • m := by
     rfl
   have hr :
-      S.presheaf.germ V ((Spec.map φ ≫ hV.fromSpec) q) hx ≫
-          (Spec.map φ ≫ hV.fromSpec).stalkMap q =
-        φ ≫ CommRingCat.ofHom (algebraMap B ((Spec B).presheaf.stalk q)) := by
+      S.presheaf.germ V ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q) hx ≫
+          (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q =
+        φ ≫ CommRingCat.ofHom (algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q)) := by
     calc
-      _ = φ ≫ (Scheme.ΓSpecIso B).inv ≫
-          (Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) :=
+      _ = φ ≫ (AlgebraicGeometry.Scheme.ΓSpecIso B).inv ≫
+          (AlgebraicGeometry.Spec B).presheaf.germ ⊤ q (TopologicalSpace.Opens.mem_top _) :=
         germ_spec_comp_stalkMap hV φ q hx
       _ = _ := by
         ext a
         rfl
-  let moduleS : Module (S.presheaf.stalk ((Spec.map φ ≫ hV.fromSpec) q)) N :=
-    Module.compHom N ((Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
+  let moduleS : Module (S.presheaf.stalk ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q)) N :=
+    Module.compHom N ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
   let moduleLeft : Module Γ(S, V) N :=
-    let : Module (S.presheaf.stalk ((Spec.map φ ≫ hV.fromSpec) q)) N := moduleS
+    let : Module (S.presheaf.stalk ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec) q)) N := moduleS
     Module.compHom N (S.presheaf.germ V _ hx).hom
   let moduleRight : Module Γ(S, V) N := Module.compHom N φ.hom
   have hmodule : moduleLeft = moduleRight := by
     apply Module.ext'
     intro a m
-    change ((Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
+    change ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
       ((S.presheaf.germ V _ hx).hom a) • m = (φ.hom a) • m
     have hval := congrArg
-      (fun t : Γ(S, V) ⟶ (Spec B).presheaf.stalk q => t a) hr
-    change ((Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
+      (fun t : Γ(S, V) ⟶ (AlgebraicGeometry.Spec B).presheaf.stalk q => t a) hr
+    change ((AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).stalkMap q).hom
         ((S.presheaf.germ V _ hx).hom a) =
-      algebraMap B ((Spec B).presheaf.stalk q) (φ.hom a) at hval
+      algebraMap B ((AlgebraicGeometry.Spec B).presheaf.stalk q) (φ.hom a) at hval
     rw [hval, hB]
   change @Module.Flat Γ(S, V) N _ _ moduleLeft ↔
     @Module.Flat Γ(S, V) N _ _ moduleRight
   rw [hmodule]
 
 private theorem isFlatOverAt_iff_flat_localizedSectionsAtPrime
-    {B : CommRingCat.{u}} {S : Scheme.{u}} {V : S.Opens}
-    (hV : IsAffineOpen V) (φ : Γ(S, V) ⟶ B)
-    (F : (Spec B).Modules) [F.IsQuasicoherent] (q : Spec B) :
-    IsFlatOverAt (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
+    {B : CommRingCat.{u}} {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (φ : Γ(S, V) ⟶ B)
+    (F : (AlgebraicGeometry.Spec B).Modules) [F.IsQuasicoherent] (q : AlgebraicGeometry.Spec B) :
+    IsFlatOverAt (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F q ↔
       let _hq : q.asIdeal.IsPrime := q.isPrime
-      let M := (modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
+      let M := (AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
       let : Algebra Γ(S, V) B := φ.hom.toAlgebra
       let : Module Γ(S, V) (↑M) := Module.compHom _ φ.hom
       let : Module Γ(S, V)
@@ -254,7 +256,7 @@ private theorem isFlatOverAt_iff_flat_localizedSectionsAtPrime
       Module.Flat Γ(S, V)
         (LocalizedModule q.asIdeal.primeCompl (↑M)) := by
   let _hq : q.asIdeal.IsPrime := q.isPrime
-  let M := (modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
+  let M := (AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
   let : Algebra Γ(S, V) B := φ.hom.toAlgebra
   let : Module Γ(S, V) (↑M) := Module.compHom _ φ.hom
   let : Module Γ(S, V)
@@ -318,15 +320,15 @@ private theorem flat_iff_localized_maximal
         exact h P hP)
 
 private theorem isFlatOver_spec_iff_flat_sections
-    {B : CommRingCat.{u}} {S : Scheme.{u}} {V : S.Opens}
-    (hV : IsAffineOpen V) (φ : Γ(S, V) ⟶ B)
-    (F : (Spec B).Modules) [F.IsQuasicoherent] :
-    IsFlatOver (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F ↔
-      let M := (modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
+    {B : CommRingCat.{u}} {S : AlgebraicGeometry.Scheme.{u}} {V : S.Opens}
+    (hV : AlgebraicGeometry.IsAffineOpen V) (φ : Γ(S, V) ⟶ B)
+    (F : (AlgebraicGeometry.Spec B).Modules) [F.IsQuasicoherent] :
+    IsFlatOver (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F ↔
+      let M := (AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
       let : Algebra Γ(S, V) B := φ.hom.toAlgebra
       let : Module Γ(S, V) (↑M) := Module.compHom _ φ.hom
       Module.Flat Γ(S, V) (↑M) := by
-  let M := (modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
+  let M := (AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)
   let : Algebra Γ(S, V) B := φ.hom.toAlgebra
   let : Module Γ(S, V) (↑M) := Module.compHom _ φ.hom
   let : IsScalarTower (Γ(S, V)) B (↑M) :=
@@ -339,10 +341,10 @@ private theorem isFlatOver_spec_iff_flat_sections
     intro P hP
     let : P.IsPrime := hP.isPrime
     have hq : IsFlatOverAt
-        (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F ⟨P, hP.isPrime⟩ := h _
+        (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom F ⟨P, hP.isPrime⟩ := h _
     have hlocP := (isFlatOverAt_iff_flat_localizedSectionsAtPrime hV φ F
       ⟨P, hP.isPrime⟩).mp hq
-    simpa only [show (⟨P, hP.isPrime⟩ : Spec B).asIdeal = P from rfl] using hlocP
+    simpa only [show (⟨P, hP.isPrime⟩ : AlgebraicGeometry.Spec B).asIdeal = P from rfl] using hlocP
   · intro h q
     let : q.asIdeal.IsPrime := q.isPrime
     let : Module Γ(S, V)
@@ -354,48 +356,48 @@ private theorem isFlatOver_spec_iff_flat_sections
       flat_localizedModule_of_flat q.asIdeal.primeCompl
     change Module.Flat (Γ(S, V))
       (LocalizedModule q.asIdeal.primeCompl
-        ((modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤))) at hloc'
+        ((AlgebraicGeometry.modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤))) at hloc'
     exact (isFlatOverAt_iff_flat_localizedSectionsAtPrime hV φ F q).mpr
       (by simpa only using hloc')
 
 private theorem flat_restrictAppIso
-    {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+    {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     {A : CommRingCat.{u}} (φ : A ⟶ Γ(X, U)) (F : X.Modules) :
     let j := hU.fromSpec
     let G := F.restrict j
-    let M := (modulesSpecToSheaf.obj G).presheaf.obj (.op ⊤)
+    let M := (AlgebraicGeometry.modulesSpecToSheaf.obj G).presheaf.obj (.op ⊤)
     let : Module A M := Module.compHom _ φ.hom
     let : Module A Γ(F, U) := Module.compHom _ φ.hom
     Module.Flat A M ↔ Module.Flat A Γ(F, U) := by
   let j := hU.fromSpec
-  let : IsOpenImmersion j := hU.isOpenImmersion_fromSpec
+  let : AlgebraicGeometry.IsOpenImmersion j := hU.isOpenImmersion_fromSpec
   let G := F.restrict j
-  let M := (modulesSpecToSheaf.obj G).presheaf.obj (.op ⊤)
+  let M := (AlgebraicGeometry.modulesSpecToSheaf.obj G).presheaf.obj (.op ⊤)
   let : Module A M := Module.compHom _ φ.hom
   let : Module A Γ(F, U) := Module.compHom _ φ.hom
   let : Module A Γ(G, ⊤) := Module.compHom _ φ.hom
-  have hrange : j ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) = U := by
+  have hrange : j ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) = U := by
     apply Opens.ext
-    rw [Scheme.Hom.coe_image, Opens.coe_top, Set.image_univ, hU.range_fromSpec]
-  let e₀ : Γ(G, ⊤) ≅ Γ(F, j ''ᵁ (⊤ : (Spec Γ(X, U)).Opens)) :=
+    rw [AlgebraicGeometry.Scheme.Hom.coe_image, Opens.coe_top, Set.image_univ, hU.range_fromSpec]
+  let e₀ : Γ(G, ⊤) ≅ Γ(F, j ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)) :=
     F.restrictAppIso j ⊤
-  have hImage : U = j ''ᵁ (⊤ : (Spec Γ(X, U)).Opens) := hrange.symm
-  let eRing : Γ(X, j ''ᵁ (⊤ : (Spec Γ(X, U)).Opens)) ≅ Γ(X, U) :=
+  have hImage : U = j ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens) := hrange.symm
+  let eRing : Γ(X, j ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)) ≅ Γ(X, U) :=
     X.presheaf.mapIso (eqToIso hImage).op
   have hR (a : Γ(X, U)) :
-      eRing.hom ((j.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv
-        ((Scheme.ΓSpecIso Γ(X, U)).inv a)) = a := by
+      eRing.hom ((j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv
+        ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv a)) = a := by
     have hpreEq : j ⁻¹ᵁ U = ⊤ := by
       simp [j]
     have hpre : ⊤ ≤ j ⁻¹ᵁ U := le_of_eq hpreEq.symm
-    have hAEq : eRing.hom ≫ (Scheme.ΓSpecIso Γ(X, U)).inv =
-        (j.appIso (⊤ : (Spec Γ(X, U)).Opens)).hom := by
+    have hAEq : eRing.hom ≫ (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv =
+        (j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).hom := by
       simp only [eRing, Functor.mapIso_hom, Iso.op_hom,
-        Scheme.Hom.appIso_hom']
+        AlgebraicGeometry.Scheme.Hom.appIso_hom']
       have hAppLE : j.appLE U ⊤ hpre =
-          (Scheme.ΓSpecIso Γ(X, U)).inv := by
+          (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv := by
         change j.app U ≫
-          (Spec Γ(X, U)).presheaf.map (homOfLE hpre).op = _
+          (AlgebraicGeometry.Spec Γ(X, U)).presheaf.map (homOfLE hpre).op = _
         rw [hU.fromSpec_app_self, Category.assoc, ← Functor.map_comp, ← op_comp]
         have hcomp : homOfLE hpre ≫ eqToHom hpreEq = 𝟙 _ := Subsingleton.elim _ _
         rw [hcomp]
@@ -405,8 +407,8 @@ private theorem flat_restrictAppIso
         (hU.fromSpec.map_appLE' (V := ⊤)
           (by rw [← hImage]; exact hpre) hImage)
     have hAEq' : eRing.hom =
-        (j.appIso (⊤ : (Spec Γ(X, U)).Opens)).hom ≫
-          (Scheme.ΓSpecIso Γ(X, U)).hom := by
+        (j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).hom ≫
+          (AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).hom := by
       rw [← hAEq, Category.assoc, Iso.inv_hom_id, Category.comp_id]
     simp only [hAEq', ConcreteCategory.comp_apply, Iso.inv_hom_id_apply]
   let e : Γ(G, ⊤) ≅ Γ(F, U) :=
@@ -419,50 +421,50 @@ private theorem flat_restrictAppIso
     map_add' := e.hom.hom.map_add
     map_smul' := by
       intro a m
-      let r : Γ(Spec Γ(X, U), ⊤) := (Spec Γ(X, U)).presheaf.map
-          (Opens.leTop (⊤ : (Spec Γ(X, U)).Opens)).op
-          ((Scheme.ΓSpecIso Γ(X, U)).inv (φ.hom a))
-      have hs := Scheme.Modules.smul_restrictAppIso_hom_apply j F ⊤ r m
+      let r : Γ(AlgebraicGeometry.Spec Γ(X, U), ⊤) := (AlgebraicGeometry.Spec Γ(X, U)).presheaf.map
+          (Opens.leTop (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).op
+          ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv (φ.hom a))
+      have hs := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply j F ⊤ r m
       have hscalar : X.presheaf.map (eqToHom hrange.symm).op
-          ((j.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv
+          ((j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv
             r) = φ.hom a :=
         hR (φ.hom a)
       change e.hom (φ.hom a • m) = φ.hom a • e.hom m
       calc
         e.hom (φ.hom a • m) = e.hom
-            (((Spec Γ(X, U)).presheaf.map
-              (Opens.leTop (⊤ : (Spec Γ(X, U)).Opens)).op
-              ((Scheme.ΓSpecIso Γ(X, U)).inv (φ.hom a))) • m) := by
-                rw [Scheme.Modules.smul_Spec_def]
+            (((AlgebraicGeometry.Spec Γ(X, U)).presheaf.map
+              (Opens.leTop (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).op
+              ((AlgebraicGeometry.Scheme.ΓSpecIso Γ(X, U)).inv (φ.hom a))) • m) := by
+                rw [AlgebraicGeometry.Scheme.Modules.smul_Spec_def]
         _ = φ.hom a • e.hom m := by
           dsimp [e, e₀]
           have h' := congrArg (F.presheaf.map (eqToHom hrange.symm).op) hs
           have hmap : F.presheaf.map (eqToHom hrange.symm).op
-              (((j.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv r) • e₀.hom m) =
+              (((j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv r) • e₀.hom m) =
             (X.presheaf.map (eqToHom hrange.symm).op
-                ((j.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv r)) •
+                ((j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv r)) •
               F.presheaf.map (eqToHom hrange.symm).op (e₀.hom m) :=
             F.val.map_smul (eqToHom hImage).op
-              ((j.appIso (⊤ : (Spec Γ(X, U)).Opens)).inv r) (e₀.hom m)
+              ((j.appIso (⊤ : (AlgebraicGeometry.Spec Γ(X, U)).Opens)).inv r) (e₀.hom m)
           rw [hmap, hscalar] at h'
           exact h' }
   exact Module.Flat.equiv_iff eA
 
 /-- Flatness of the sections over a compatible affine pair gives flatness at every point of `U`. -/
 private theorem isFlatOverAt_of_flat_sections
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
-    {U : X.Opens} (hU : IsAffineOpen U) {V : S.Opens} (hV : IsAffineOpen V)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent]
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : S.Opens} (hV : AlgebraicGeometry.IsAffineOpen V)
     (hUV : U ≤ f ⁻¹ᵁ V)
     (h : let : Module Γ(S, V) Γ(F, U) := Module.compHom Γ(F, U) (f.appLE V U hUV).hom
       Module.Flat Γ(S, V) Γ(F, U))
     {x : X} (hx : x ∈ U) : IsFlatOverAt f.toLRSHom.toShHom F x := by
   let j := hU.fromSpec
   let φ : Γ(S, V) ⟶ Γ(X, U) := f.appLE V U hUV
-  have hj : IsOpenImmersion j := hU.isOpenImmersion_fromSpec
+  have hj : AlgebraicGeometry.IsOpenImmersion j := hU.isOpenImmersion_fromSpec
   let G := F.restrict j
-  have : G.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j F
-  have hjf : Spec.map φ ≫ hV.fromSpec = j ≫ f :=
-    IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
+  have : G.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j F
+  have hjf : AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec = j ≫ f :=
+    AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
   let : Module Γ(S, V) Γ(F, U) := Module.compHom _ φ.hom
   have hM := (flat_restrictAppIso hU φ F).mpr h
   have hG := (isFlatOver_spec_iff_flat_sections hV φ G).mpr hM
@@ -473,9 +475,9 @@ private theorem isFlatOverAt_of_flat_sections
   simpa [hq] using hxflat
 
 private theorem isFlatOver_iff_affineSections
-    {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent] :
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsQuasicoherent] :
     IsFlatOver f.toLRSHom.toShHom F ↔
-      ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+      ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
         (hUV : U ≤ f ⁻¹ᵁ V),
         let : Module Γ(S, V) Γ(F, U) :=
           Module.compHom Γ(F, U) (f.appLE V U hUV).hom
@@ -484,17 +486,17 @@ private theorem isFlatOver_iff_affineSections
   · intro h U hU V hV hUV
     let j := hU.fromSpec
     let φ : Γ(S, V) ⟶ Γ(X, U) := f.appLE V U hUV
-    have hj : IsOpenImmersion j := hU.isOpenImmersion_fromSpec
+    have hj : AlgebraicGeometry.IsOpenImmersion j := hU.isOpenImmersion_fromSpec
     let G := F.restrict j
-    have : G.IsQuasicoherent := Scheme.Modules.isQuasicoherent_restrictFunctor j F
-    have hjf : Spec.map φ ≫ hV.fromSpec = j ≫ f :=
-      IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
+    have : G.IsQuasicoherent := AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor j F
+    have hjf : AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec = j ≫ f :=
+      AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f hV hU hUV
     have hG : IsFlatOver
-        (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom G := by
+        (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom G := by
       intro q
       have hq := (AlgebraicGeometry.isFlatOverAt_restrict_iff j f F q).mpr (h (j q))
       change IsFlatOverAt
-        (Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom G q
+        (AlgebraicGeometry.Spec.map φ ≫ hV.fromSpec).toLRSHom.toShHom G q
       simpa only [← hjf] using hq
     have hM := (isFlatOver_spec_iff_flat_sections hV φ G).mp hG
     let : Module Γ(S, V) Γ(F, U) := Module.compHom _ φ.hom
@@ -509,7 +511,7 @@ private theorem isFlatOver_iff_affineSections
     exact isFlatOverAt_of_flat_sections f F hU hV hUV (h U hU V hV hUV) hxU
 
 private theorem isFlatOverAt_iff_resLE
-    {X S : Scheme.{u}} {f : X ⟶ S} (F : X.Modules)
+    {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (F : X.Modules)
     (U : X.Opens) (V : S.Opens) (hUV : U ≤ f ⁻¹ᵁ V)
     (w : U.toScheme) :
     IsFlatOverAt
@@ -521,7 +523,7 @@ private theorem isFlatOverAt_iff_resLE
   let R := V.toScheme.presheaf.stalk y
   let T := S.presheaf.stalk (f x)
   let M := (F.restrict U.ι).presheaf.stalk w
-  let q := Scheme.Hom.resLEStalkMap f hUV w
+  let q := AlgebraicGeometry.Scheme.Hom.resLEStalkMap f hUV w
   have : IsIso q.hom.left := by infer_instance
   let e : R ≃+* T := (asIso q.hom.left).commRingCatIsoToRingEquiv
   let : Algebra R T := e.toRingHom.toAlgebra
@@ -541,7 +543,7 @@ private theorem isFlatOverAt_iff_resLE
     calc
       ((U.ι ≫ f).stalkMap w).hom (e r) =
           (U.ι.stalkMap w).hom ((f.stalkMap x).hom (e r)) := by
-        rw [Scheme.Hom.stalkMap_comp]
+        rw [AlgebraicGeometry.Scheme.Hom.stalkMap_comp]
         rfl
       _ = (U.ι.stalkMap w).hom
           (q.hom.right ((g.stalkMap w).hom r)) := by rw [hsquare]
@@ -549,7 +551,7 @@ private theorem isFlatOverAt_iff_resLE
         have hr : q.hom.right ≫ U.ι.stalkMap w = 𝟙 _ := by
           change (U.stalkIso w).hom ≫ U.ι.stalkMap w = 𝟙 _
           have h0 := (U.stalkIso w).hom_inv_id
-          rwa [Scheme.Opens.stalkIso_inv U w] at h0
+          rwa [AlgebraicGeometry.Scheme.Opens.stalkIso_inv U w] at h0
         exact congrArg (fun k : CommRingCat.Hom _ _ => k.hom ((g.stalkMap w).hom r)) hr
   let : IsScalarTower R T M := IsScalarTower.of_algebraMap_smul fun r m => by
     change ((U.ι ≫ f).stalkMap w).hom (e r) • m =
@@ -558,7 +560,7 @@ private theorem isFlatOverAt_iff_resLE
   exact (Module.flat_iff_of_isLocalization T (IsUnit.submonoid R) M).symm.trans
     (AlgebraicGeometry.isFlatOverAt_restrict_iff U.ι f F w)
 
-private theorem affineSubopens_iSup (X : Scheme.{u}) (O : X.Opens) :
+private theorem affineSubopens_iSup (X : AlgebraicGeometry.Scheme.{u}) (O : X.Opens) :
     (⨆ W : {W : X.affineOpens // W.val ≤ O}, (W.val : X.Opens)) = O := by
   apply Opens.ext
   ext x
@@ -583,11 +585,11 @@ are equivalent:
 4. there is an affine open cover `V` of `S` and, for each `j`, an affine open cover `U` of
    `f ⁻¹ᵁ V j` such that each `Γ(F, U i)` is flat over `Γ(S, V j)`. -/
 @[stacks 01U4 "flatness characterization"]
-public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
+public theorem isFlatOver_tfae {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (F : X.Modules) [F.IsQuasicoherent] :
     List.TFAE [
       IsFlatOver f.toLRSHom.toShHom F,
-      ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+      ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
         (hUV : U ≤ f ⁻¹ᵁ V),
         let : Module Γ(S, V) Γ(F, U) :=
           Module.compHom Γ(F, U) (f.appLE V U hUV).hom
@@ -601,10 +603,10 @@ public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
               (F.restrict (U i).ι),
       ∃ (J : Type u) (V : J → S.Opens),
         IsOpenCover V ∧
-          (∀ j, IsAffineOpen (V j)) ∧
+          (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
           ∀ j, ∃ (I : Type u) (U : I → X.Opens)
             (hU : (⨆ i, U i) = f ⁻¹ᵁ V j),
-            (∀ i, IsAffineOpen (U i)) ∧
+            (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
               ∀ i,
                 let hUV : U i ≤ f ⁻¹ᵁ V j := (le_iSup U i).trans hU.le
                 let : Module Γ(S, V j) Γ(F, U i) :=
@@ -612,7 +614,7 @@ public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
                 Module.Flat Γ(S, V j) Γ(F, U i)] := by
   let C1 : Prop := IsFlatOver f.toLRSHom.toShHom F
   let C2 : Prop :=
-    ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+    ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
       (hUV : U ≤ f ⁻¹ᵁ V),
       let : Module Γ(S, V) Γ(F, U) :=
         Module.compHom Γ(F, U) (f.appLE V U hUV).hom
@@ -626,10 +628,10 @@ public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
           (F.restrict (U i).ι)
   let C4 : Prop :=
     ∃ (J : Type u) (V : J → S.Opens), IsOpenCover V ∧
-      (∀ j, IsAffineOpen (V j)) ∧
+      (∀ j, AlgebraicGeometry.IsAffineOpen (V j)) ∧
       ∀ j, ∃ (I : Type u) (U : I → X.Opens)
         (hU : (⨆ i, U i) = f ⁻¹ᵁ V j),
-        (∀ i, IsAffineOpen (U i)) ∧
+        (∀ i, AlgebraicGeometry.IsAffineOpen (U i)) ∧
         ∀ i,
           let hUV : U i ≤ f ⁻¹ᵁ V j := (le_iSup U i).trans hU.le
           let : Module Γ(S, V j) Γ(F, U i) :=
@@ -638,7 +640,7 @@ public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
   have h13 : C1 → C3 := by
     intro h
     refine ⟨S.affineOpens, fun V => (V : S.Opens),
-      IsOpenCover.mk (iSup_affineOpens_eq_top S), ?_⟩
+      IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top S), ?_⟩
     intro j
     let V : S.Opens := (j : S.Opens)
     refine ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V},
@@ -658,16 +660,16 @@ public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
   have h14 : C1 → C4 := by
     intro h
     refine ⟨S.affineOpens, fun V => (V : S.Opens),
-      IsOpenCover.mk (iSup_affineOpens_eq_top S), fun j => j.property, ?_⟩
+      IsOpenCover.mk (AlgebraicGeometry.iSup_affineOpens_eq_top S), fun j => j.property, ?_⟩
     intro j
     let V : S.Opens := (j : S.Opens)
-    let hV : IsAffineOpen V := (j : S.affineOpens).property
+    let hV : AlgebraicGeometry.IsAffineOpen V := (j : S.affineOpens).property
     refine ⟨{U : X.affineOpens // U.val ≤ f ⁻¹ᵁ V},
       fun i => (i.val : X.affineOpens).val,
       affineSubopens_iSup X (f ⁻¹ᵁ V), fun i => i.val.property, ?_⟩
     intro i
     let U : X.Opens := (i.val : X.affineOpens).val
-    let hU : IsAffineOpen U := (i.val : X.affineOpens).property
+    let hU : AlgebraicGeometry.IsAffineOpen U := (i.val : X.affineOpens).property
     let hUV : U ≤ f ⁻¹ᵁ V := i.property
     let : Module Γ(S, V) Γ(F, U) :=
       Module.compHom Γ(F, U) (f.appLE V U hUV).hom
@@ -693,7 +695,7 @@ public theorem isFlatOver_tfae {X S : Scheme.{u}} (f : X ⟶ S)
 /-- A module flat over the target remains flat over any compatible open
 subscheme of the target after restriction to an open of the source. -/
 @[stacks 01U4 "restriction to open subschemes"]
-public theorem isFlatOver_resLE {X S : Scheme.{u}} {f : X ⟶ S}
+public theorem isFlatOver_resLE {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (F : X.Modules) (hF : IsFlatOver f.toLRSHom.toShHom F)
     (U : X.Opens) (V : S.Opens) (hUV : U ≤ f ⁻¹ᵁ V) :
     IsFlatOver (f.resLE V U hUV).toLRSHom.toShHom
@@ -703,3 +705,4 @@ public theorem isFlatOver_resLE {X S : Scheme.{u}} {f : X ⟶ S}
 end
 
 end AlgebraicGeometry
+end Stacks

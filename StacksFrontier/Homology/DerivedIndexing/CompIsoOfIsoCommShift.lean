@@ -50,7 +50,7 @@ theorem rightDerivedFunctorPlusIsoOfCompIso_hom_eq (e : F ⋙ G ≅ H) :
         DerivedCategory.Plus.Qh) =
     Functor.rightDerivedNatTrans _ _ (F ⋙ G).rightDerivedFunctorPlusUnith
       H.rightDerivedFunctorPlusUnith (HomotopyCategory.Plus.quasiIso C)
-      (Functor.whiskerRight (Functor.mapHomotopyCategoryPlusNatTrans e.hom) DerivedCategory.Plus.Qh)
+      (Functor.whiskerRight (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans e.hom) DerivedCategory.Plus.Qh)
   congr 2
   exact NatTrans.ext (funext fun K ↦ Category.id_comp _)
 
@@ -61,13 +61,13 @@ direction `RF ⋙ RG ⟶ RH`. -/
 instance natTransCommShift_rightDerivedFunctorPlusCompIsoOfIso_inv (e : F ⋙ G ≅ H) :
     NatTrans.CommShift
       (Stacks.EtaleCohomology.rightDerivedFunctorPlusCompIsoOfIso F G H e).inv ℤ := by
-  have : NatTrans.CommShift (Functor.rightDerivedFunctorPlusCompIso F G).hom ℤ :=
+  have : NatTrans.CommShift (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F G).hom ℤ :=
     natTransCommShift_rightDerivedPlusCompTrans F G
   have : NatTrans.CommShift
       (Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso F G H e).hom ℤ := by
     rw [rightDerivedFunctorPlusIsoOfCompIso_hom_eq]
     exact natTransCommShift_rightDerivedFunctorPlusNatTrans e.hom
-  change NatTrans.CommShift ((Functor.rightDerivedFunctorPlusCompIso F G).inv ≫
+  change NatTrans.CommShift ((CategoryTheory.Functor.rightDerivedFunctorPlusCompIso F G).inv ≫
     (Stacks.EtaleCohomology.rightDerivedFunctorPlusIsoOfCompIso F G H e).hom) ℤ
   infer_instance
 

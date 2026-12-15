@@ -40,6 +40,7 @@ corresponding data in `Functor.FullyFaithful`.
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 noncomputable section
@@ -48,6 +49,7 @@ open CategoryTheory TensorProduct
 open scoped ChangeOfRings
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Algebra R A]
 
@@ -249,3 +251,4 @@ abbrev IsEffectiveDescentMorphismForModules : Prop :=
 end ModuleCat
 
 end
+end Stacks

@@ -32,11 +32,11 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opp
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange (presheaf_map_homOfLE_comp)
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -79,7 +79,7 @@ theorem mem_cechCompatible_of_pairs {R : Type*} [CommRing R] {r : ℕ} (f : Fin 
 /-- The degree-`e` part of the degree-one Čech term, coordinatewise. -/
 theorem mem_gradedCechTerm_one_iff {R : Type*} [CommRing R] {σ' τ' : Type*} [SetLike σ' R]
     (𝒜 : ℕ → σ') {r : ℕ} (f : Fin r → R) (M : ModuleCat R) [SetLike τ' M] (𝒢 : ℤ → τ') (e : ℤ)
-    (z : Cech.cechTerm f (M : Type _) 1) :
+    (z : Root.Cech.cechTerm f (M : Type _) 1) :
     z ∈ Cech.gradedCechTerm 𝒜 𝒢 f e 1 ↔
       ∀ j : Fin r, Stacks.LocalCohomology.cechTermOneEquiv f M z j ∈
         Stacks.GradedLocalization.gradedPiece 𝒜 𝒢 (∏ i ∈ ({j} : Finset (Fin r)), f i) e := by
@@ -142,8 +142,8 @@ theorem cechTermOneEquiv_globalCechSection (m : ℕ) (σ : Γ(natTensorPow L m, 
 
 /-- The Čech cocycle of a global section of `L^{⊗ m}` has degree `m`. -/
 theorem globalCechSection_mem_kerDegree (m : ℕ) (σ : Γ(natTensorPow L m, ⊤)) :
-    globalCechSection L hL fam m σ ∈ kerDegree (grading L) (famRing L fam)
-      (sectionRingModule (L := L)) (integerGrading (S := sectionRing L) (grading L)) (m : ℤ) := by
+    globalCechSection L hL fam m σ ∈ kerDegree (AmpleFiniteAvoidance.grading L) (famRing L fam)
+      (sectionRingModule (L := L)) (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (m : ℤ) := by
   refine (mem_gradedCechTerm_one_iff _ _ _ _ _ _).2 fun j => ?_
   change Stacks.LocalCohomology.cechTermOneEquiv _ _ (globalCechSection L hL fam m σ).val j ∈ _
   rw [cechTermOneEquiv_globalCechSection]
@@ -165,8 +165,8 @@ theorem globalCechSection_injective (hcov : ⨆ j, nvOpen L (fam j) = ⊤) (m : 
 theorem exists_globalCechSection_eq (hcov : ⨆ j, nvOpen L (fam j) = ⊤) (m : ℕ)
     (x : LinearMap.ker (Cech.cechD (famRing L fam)
       ((sectionRingModule (L := L) : ModuleCat _) : Type u) 1))
-    (hx : x ∈ kerDegree (grading L) (famRing L fam) (sectionRingModule (L := L))
-      (integerGrading (S := sectionRing L) (grading L)) (m : ℤ)) :
+    (hx : x ∈ kerDegree (AmpleFiniteAvoidance.grading L) (famRing L fam) (sectionRingModule (L := L))
+      (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (m : ℤ)) :
     ∃ σ, globalCechSection L hL fam m σ = x := by
   set e := Stacks.LocalCohomology.cechTermOneEquiv (famRing L fam) (sectionRingModule (L := L))
   replace hx := (mem_gradedCechTerm_one_iff _ _ _ _ _ _).1 hx

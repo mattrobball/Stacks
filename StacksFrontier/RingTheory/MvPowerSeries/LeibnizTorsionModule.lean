@@ -49,12 +49,14 @@ submodule killed by the first one, and renames the remaining variables to reduce
 
 @[expose] public section
 
-open CategoryTheory Stacks.MvPowerSeries.RegularParameters
+namespace Stacks
+open _root_.CategoryTheory Stacks.MvPowerSeries.RegularParameters
 open scoped DirectSum
 
 universe u v
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 
 /-- The residue field of a formal power series ring over a field is linearly equivalent to the
@@ -762,3 +764,4 @@ theorem exists_linearEquiv_directSum_injectiveHull_of_leibniz
     ⟨(DirectSum.lmap_injective _).2 fun _ => ULift.moduleEquiv.injective,
       (DirectSum.lmap_surjective _).2 fun _ => ULift.moduleEquiv.surjective⟩)⟩⟩
 end MvPowerSeries
+end Stacks

@@ -49,15 +49,17 @@ relative weak assassin `WeakAss_{X/Y}(i_*G)` is the image of `WeakAss_{Z/Y}(G)`.
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -82,9 +84,9 @@ scheme of the site**: for such a morphism `f` and a quasi-coherent `𝒪_X`-modu
 associated points of `f_*F` are the images of those of `F`. -/
 def FiniteAffineTargetWeaklyAssociatedImage : Prop :=
   ∀ {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS),
-    IsAffine ((BigFppfOver.toScheme B S hS).obj V) → IsAffineSpace B S hS X.obj →
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) → IsAffineSpace B S hS X.obj →
       ∀ f : X ⟶ schemeSpace V, IsFinite B S hS f.hom →
-        ∀ F : Modules.{u, u} B S hS X.obj X.property, F.IsQuasicoherentOnSite →
+        ∀ F : Modules.{u, u} B S hS X.obj X.property, (SheafOfModules.IsQuasicoherentOnSite F) →
           weaklyAssociatedPoints B S hS (schemeSpace V)
               ((modulePushforward B S hS f).obj F) =
             pointsMap B S hS X.obj f.hom '' weaklyAssociatedPoints B S hS X F
@@ -100,14 +102,14 @@ theorem finiteAffineTargetWeaklyAssociatedImage :
     IsPullback.of_horiz_isIso ⟨by simp⟩
   obtain ⟨e, hesnd⟩ : ∃ e : yoneda.obj W ≅ X.obj, e.hom ≫ f.hom = yoneda.map p :=
     ⟨sq.isoIsPullback _ _ sq2, sq.isoIsPullback_hom_snd _ _ sq2⟩
-  let ψ : (⟨yoneda.obj W, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩ :
+  let ψ : (⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ :
       AlgebraicSpaces B S hS) ⟶ X := ObjectProperty.homMk e.hom
   have : IsIso ψ := (ObjectProperty.isIso_hom_iff ψ).1 (by change IsIso e.hom; infer_instance)
-  let fV : X ⟶ (⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ :
+  let fV : X ⟶ (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ :
       AlgebraicSpaces B S hS) := ObjectProperty.homMk f.hom
-  let g0 : (⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ :
+  let g0 : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ :
       AlgebraicSpaces B S hS) ⟶
-      ⟨yoneda.obj V, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V⟩ :=
+      ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ :=
     ObjectProperty.homMk (𝟙 (yoneda.obj V))
   have : IsIso g0 := (ObjectProperty.isIso_hom_iff g0).1
     (by change IsIso (𝟙 (yoneda.obj V)); infer_instance)
@@ -118,7 +120,7 @@ theorem finiteAffineTargetWeaklyAssociatedImage :
     IsPullback.of_horiz_isIso ⟨ObjectProperty.hom_ext _ (hesnd.trans (Category.comp_id _).symm)⟩
   have hψEt : IsEtale B S hS ψ.hom :=
     isEtale_of_isPullback B S hS (representedSpaceMap B S hS p) ψ g0 fV sqS.flip hid
-  have hG : ((etaleModulePullback B S hS ψ hψEt).obj F).IsQuasicoherentOnSite :=
+  have hG : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS ψ hψEt).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS ψ hψEt F hF
   have hrep := weaklyAssociatedPoints_modulePushforward_representedSpaceMap_eq_image B S hS p hp
     ((etaleModulePullback B S hS ψ hψEt).obj F) hG
@@ -133,7 +135,7 @@ theorem finiteAffineTargetWeaklyAssociatedImage :
     rw [← pointsMap_comp_apply, e.inv_hom_id, pointsMap_id, id_eq]
   have himg : pointsMap B S hS (yoneda.obj W) (yoneda.map p) ''
         weaklyAssociatedPoints B S hS
-          ⟨yoneda.obj W, _root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS W⟩
+          ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩
           ((etaleModulePullback B S hS ψ hψEt).obj F) =
       pointsMap B S hS X.obj f.hom '' weaklyAssociatedPoints B S hS X F := by
     refine Set.ext fun t => ⟨?_, ?_⟩
@@ -163,7 +165,7 @@ of algebraic spaces over a scheme `S` and let `F` be a quasi-coherent `𝒪_X`-m
 theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isFinite
     {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsFinite B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     weaklyAssociatedPoints B S hS Y ((modulePushforward B S hS f).obj F) =
       pointsMap B S hS X.obj f.hom '' weaklyAssociatedPoints B S hS X F := by
   ext y
@@ -178,7 +180,7 @@ theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isFinite
   have hsqp : IsPullback i.hom f'.hom f.hom g.hom :=
     (IsPullback.of_hasPullback g.hom f.hom).flip
   have hf' : IsFinite B S hS f'.hom := isFinite_of_isPullback B S hS hsqp hf
-  have hFi : ((etaleModulePullback B S hS i hiEt).obj F).IsQuasicoherentOnSite :=
+  have hFi : (SheafOfModules.IsQuasicoherentOnSite ((etaleModulePullback B S hS i hiEt).obj F)) :=
     isQuasicoherentOnSite_etaleModulePullback B S hS i hiEt F hF
   have hX'aff : IsAffineSpace B S hS X'.obj :=
     hf'.isAffineSpace_source (isAffineSpace_yoneda B S hS V hV)
@@ -224,7 +226,7 @@ under `i` of `WeakAss_{Z/Y}(G)`. -/
 theorem relativeWeaklyAssociatedPoints_modulePushforward_eq_image_of_isFinite
     (f : X ⟶ Y) (i : Z ⟶ X)
     (hi : IsFinite B S hS i.hom) (G : Modules.{u, u} B S hS Z.obj Z.property)
-    (hG : G.IsQuasicoherentOnSite) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) :
     relativeWeaklyAssociatedPoints B S hS f ((modulePushforward B S hS i).obj G) =
       pointsMap B S hS Z.obj i.hom '' relativeWeaklyAssociatedPoints B S hS (i ≫ f) G := by
   have hcomp : ∀ w : points B S hS Z.obj,
@@ -277,3 +279,4 @@ theorem relativeWeaklyAssociatedPoints_modulePushforward_eq_image_of_isFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

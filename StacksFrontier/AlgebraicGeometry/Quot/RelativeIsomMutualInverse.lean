@@ -56,11 +56,13 @@ comparison conjugates homomorphisms of all four pairs of modules.
 * [Stacks Project, Tag 08JT](https://stacks.math.columbia.edu/tag/08JT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type*} [Category* C] {D₁ : Type*} [Category* D₁] {D₂ : Type*} [Category* D₂]
 
@@ -80,10 +82,11 @@ theorem conjHom_comp_morphism {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (s : HomSituation B S hS)
 
 /-- The situation of Stacks 08JT with the two modules exchanged: its relative Hom functor is
@@ -144,16 +147,16 @@ abbrev MutualInverseAt (T : s.SchemesOver) : Type (u + 1) :=
 conjugated by the comparison of the two base changes. -/
 def mutualInverseMap {U T : s.SchemesOver} (g : U ⟶ T) (q : s.MutualInverseAt T) :
     s.MutualInverseAt U :=
-  ⟨(Functor.conjHom (s.baseChangeComparison g) q.val.1,
-      Functor.conjHom (s.baseChangeComparison g) q.val.2),
-    by rw [← Functor.conjHom_comp_morphism, q.property.1, Functor.conjHom_id_morphism],
-    by rw [← Functor.conjHom_comp_morphism, q.property.2, Functor.conjHom_id_morphism]⟩
+  ⟨(CategoryTheory.Functor.conjHom (s.baseChangeComparison g) q.val.1,
+      CategoryTheory.Functor.conjHom (s.baseChangeComparison g) q.val.2),
+    by rw [← CategoryTheory.Functor.conjHom_comp_morphism, q.property.1, CategoryTheory.Functor.conjHom_id_morphism],
+    by rw [← CategoryTheory.Functor.conjHom_comp_morphism, q.property.2, CategoryTheory.Functor.conjHom_id_morphism]⟩
 
 /-- Pullback of mutually inverse pairs along the identity is the identity. -/
 theorem mutualInverseMap_id (T : s.SchemesOver) (q : s.MutualInverseAt T) :
     s.mutualInverseMap (𝟙 T) q = q := by
   refine Subtype.ext (Prod.ext ?_ ?_) <;>
-    exact Functor.conjHom_id _ _
+    exact CategoryTheory.Functor.conjHom_id _ _
       (s.baseChangeComparison_id (modulePushforwardCoherence B S hS) T) _
 
 /-- Pullback of mutually inverse pairs along a composite is the composite of the
@@ -162,7 +165,7 @@ theorem mutualInverseMap_comp {V U T : s.SchemesOver} (g : V ⟶ U) (h : U ⟶ T
     (q : s.MutualInverseAt T) :
     s.mutualInverseMap (g ≫ h) q = s.mutualInverseMap g (s.mutualInverseMap h q) := by
   refine Subtype.ext (Prod.ext ?_ ?_) <;>
-    exact Functor.conjHom_comp (s.baseChangeComparison h) (s.baseChangeComparison g)
+    exact CategoryTheory.Functor.conjHom_comp (s.baseChangeComparison h) (s.baseChangeComparison g)
       (s.baseChangeComparison (g ≫ h))
       (modulePullbackTriangle B S hS (baseChangeMap_comp s.f g h).symm)
       (s.baseChangeComparison_comp (modulePushforwardCoherence B S hS) g h) _
@@ -210,7 +213,7 @@ the homomorphism underlying the section. -/
 theorem toModuleHom_isomFunctor_map {V W : (s.SchemesOver)ᵒᵖ} (i : V ⟶ W)
     (α : s.isomFunctor.obj V) :
     s.toModuleHom ((s.isomFunctor.map i) α).val =
-      Functor.conjHom (s.baseChangeComparison i.unop) (s.toModuleHom α.val) := by
+      CategoryTheory.Functor.conjHom (s.baseChangeComparison i.unop) (s.toModuleHom α.val) := by
   have e : (s.homFunctor (modulePushforwardCoherence B S hS)).map i =
       TypeCat.ofHom (s.homMap i.unop) := by
     rw [← Quiver.Hom.op_unop i]
@@ -249,7 +252,7 @@ theorem isomOfMutualInverse_naturality {V W : (s.SchemesOver)ᵒᵖ} (i : V ⟶ 
   refine (s.toModuleHom_isomOfMutualInverse _).trans ?_
   rw [s.mutualInverseFunctor_map i]
   exact ((s.toModuleHom_isomFunctor_map i (s.isomOfMutualInverse q)).trans
-    (congrArg (fun β ↦ Functor.conjHom (s.baseChangeComparison i.unop) β)
+    (congrArg (fun β ↦ CategoryTheory.Functor.conjHom (s.baseChangeComparison i.unop) β)
       (s.toModuleHom_isomOfMutualInverse q))).symm
 
 /-- The functor of mutually inverse pairs `(H' ×_B H) ×_{c, I ×_B I', σ} B` is isomorphic to
@@ -267,3 +270,4 @@ def isomFunctorIsoMutualInverse : s.isomFunctor ≅ s.mutualInverseFunctor :=
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

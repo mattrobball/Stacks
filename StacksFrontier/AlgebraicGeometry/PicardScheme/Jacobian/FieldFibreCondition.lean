@@ -20,13 +20,15 @@ condition of [Stacks, Tag 0B9V] on a field-valued point, in the proofs of
   the criterion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -34,8 +36,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 be proper and of finite presentation and `ℱ` an `𝒪_Y`-module of finite presentation, flat over
 `K`. If `dim_K Hⁱ(Y, ℱ) = r` and `dim_K Hʲ(Y, ℱ) = 0` for every `j ≠ i` with `j ≥ 0`, then
 `Rg_*ℱ` is a finite locally free module of rank `r` placed in degree `i`. -/
-theorem hasDerivedPushforwardRank_of_finrank (K : Type u) [Field K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) (hfp : FinitePresentation g) [IsProper g] (F : Y.Modules)
+theorem hasDerivedPushforwardRank_of_finrank (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (hfp : FinitePresentation g) [AlgebraicGeometry.IsProper g] (F : Y.Modules)
     (hF : F.IsFinitePresentation) (hflat : IsFlatOver g.toLRSHom.toShHom F) (i : ℕ) (r : ℕ)
     (hi : Module.finrank K (cohomologyOverField K g F i) = r)
     (hj : ∀ j : ℕ, j ≠ i → Module.finrank K (cohomologyOverField K g F j) = 0) :
@@ -45,11 +47,11 @@ theorem hasDerivedPushforwardRank_of_finrank (K : Type u) [Field K] {Y : Scheme.
   have hpc := DerivedFibreBetti.isPseudoCoherent_of_isPerfect _ hperf
   set E := derivedPushforwardModule g F
   set U := Scheme.Modules.singleDegreeRankOpen E (i : ℤ) r
-  have hU : ∀ pt : Spec (.of K), pt ∈ U := by
+  have hU : ∀ pt : AlgebraicGeometry.Spec (.of K), pt ∈ U := by
     intro pt
     rw [Scheme.Modules.mem_singleDegreeRankOpen_iff E (i : ℤ) r hperf pt]
     intro j
-    have hb := DerivedFibreBetti.derivedFiberBetti_apply (Spec (.of K)) E hpc j pt
+    have hb := DerivedFibreBetti.derivedFiberBetti_apply (AlgebraicGeometry.Spec (.of K)) E hpc j pt
     rw [← hb]
     rcases lt_or_ge j 0 with hneg | hnn
     · rw [DerivedFibreOverField.derivedFiberBetti_derivedPushforwardModule_of_neg K g F hpc hneg,
@@ -59,9 +61,9 @@ theorem hasDerivedPushforwardRank_of_finrank (K : Type u) [Field K] {Y : Scheme.
       by_cases hn : n = i
       · subst hn; rw [ite_eq_left rfl, hi]
       · rw [ite_eq_right (by exact_mod_cast hn), hj n hn]
-  have hfac : ∃ h : Spec (.of K) ⟶ U.toScheme, h ≫ U.ι = 𝟙 _ :=
-    ⟨IsOpenImmersion.lift U.ι (𝟙 _) (by rintro _ ⟨pt, rfl⟩; simpa using hU pt),
-      IsOpenImmersion.lift_fac _ _ _⟩
+  have hfac : ∃ h : AlgebraicGeometry.Spec (.of K) ⟶ U.toScheme, h ≫ U.ι = 𝟙 _ :=
+    ⟨AlgebraicGeometry.IsOpenImmersion.lift U.ι (𝟙 _) (by rintro _ ⟨pt, rfl⟩; simpa using hU pt),
+      AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _⟩
   obtain ⟨M, hM, ⟨e⟩⟩ :=
     (Scheme.Modules.factorsThrough_singleDegreeRankOpen_iff_derivedPullback E (i : ℤ) r hperf
       (𝟙 _)).1 hfac
@@ -71,3 +73,4 @@ theorem hasDerivedPushforwardRank_of_finrank (K : Type u) [Field K] {Y : Scheme.
 end AlgebraicGeometry.ProperFlatFibreEulerCharacteristic
 
 end
+end Stacks

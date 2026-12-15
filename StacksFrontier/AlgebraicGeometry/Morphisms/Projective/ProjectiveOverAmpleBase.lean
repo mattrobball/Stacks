@@ -179,15 +179,17 @@ gone from both, and the registration for the whole tag is on
 * [Stacks Project, Tag 01OE](https://stacks.math.columbia.edu/tag/01OE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Clause (8), from a closed subscheme of a relative Proj generated in degree one -/
 
@@ -206,11 +208,11 @@ source's one-line observation that the graded quotient "works", which is
 `Stacks.AlgebraicGeometry.GluedTwistAlgebra.twistDataOfGradedAlgebra` produces a `TwistData` for
 every quasi-coherent graded algebra on every scheme with no hypothesis, which is Tag 01NR's
 existence assertion. -/
-theorem exists_sheafGradedAlgebra_of_isClosedImmersion {T : Scheme.{u}}
+theorem exists_sheafGradedAlgebra_of_isClosedImmersion {T : AlgebraicGeometry.Scheme.{u}}
     (A₀ : SheafGradedAlgebra.{u} T)
-    (hgen : ∀ U : T.Opens, IsAffineOpen U → A₀.IsGeneratedInDegreeOneAt U)
-    (hfin : (A₀.piece 1).IsFiniteType) [QuasiCompact (relativeProj A₀).toBase]
-    {Z : Scheme.{u}} (j : Z ⟶ (relativeProj A₀).scheme) (hj : IsClosedImmersion j) :
+    (hgen : ∀ U : T.Opens, AlgebraicGeometry.IsAffineOpen U → A₀.IsGeneratedInDegreeOneAt U)
+    (hfin : (A₀.piece 1).IsFiniteType) [AlgebraicGeometry.QuasiCompact (relativeProj A₀).toBase]
+    {Z : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ (relativeProj A₀).scheme) (hj : AlgebraicGeometry.IsClosedImmersion j) :
     ∃ A : SheafGradedAlgebra.{u} T,
       Stacks.AlgebraicGeometry.ProjRepresentsF1.IsGeneratedInDegreeOne A ∧
         (A.piece 1).IsFiniteType ∧
@@ -242,7 +244,7 @@ hypotheses on `Sym(ℰ)` are proved —
 `Stacks.SymGraded.quasiCompact_schemeProjectiveBundleToBase`, and, for the degree-one piece,
 `AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGenIso`, which identifies `Sym¹(ℰ)` with `ℰ`. -/
 @[stacks 0B45 "clause (8), reached from clause (1)"]
-theorem exists_sheafGradedAlgebra_of_isProjective {X S : Scheme.{u}} {f : X ⟶ S}
+theorem exists_sheafGradedAlgebra_of_isProjective {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : IsProjective f) :
     ∃ A : SheafGradedAlgebra.{u} S,
       Stacks.AlgebraicGeometry.ProjRepresentsF1.IsGeneratedInDegreeOne A ∧
@@ -251,12 +253,12 @@ theorem exists_sheafGradedAlgebra_of_isProjective {X S : Scheme.{u}} {f : X ⟶ 
   replace hf : ∃ (E : S.Modules) (_ : E.IsQuasicoherent) (_ : E.IsFiniteType)
       (hqc : Stacks.SymGraded.IsQuasicoherentPieces E)
       (i : X ⟶ (Stacks.SymGraded.schemeProjectiveBundle E hqc).scheme),
-      IsClosedImmersion i ∧
+      AlgebraicGeometry.IsClosedImmersion i ∧
         i ≫ (Stacks.SymGraded.schemeProjectiveBundle E hqc).toBase = f := hf
   obtain ⟨E, hEqc, hEft, hqc, j, hj, hjf⟩ := hf
   let := hEqc
   let := hEft
-  have : QuasiCompact (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase :=
+  have : AlgebraicGeometry.QuasiCompact (relativeProj (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc)).toBase :=
     Stacks.SymGraded.quasiCompact_schemeProjectiveBundleToBase E hqc
   have hfin : ((Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece 1).IsFiniteType :=
     Stacks.SheafOfModules.isFiniteType_of_iso (Scheme.Modules.symmetricAlgebraGenIso S E)
@@ -269,11 +271,11 @@ theorem exists_sheafGradedAlgebra_of_isProjective {X S : Scheme.{u}} {f : X ⟶ 
 /-! ### The criteria -/
 
 /-- A proper morphism with a relatively ample invertible module is quasi-projective. -/
-private theorem isQuasiProjective_and_isProper_of_isRelativelyAmple {X S : Scheme.{u}}
-    (f : X ⟶ S) (hp : IsProper f) (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L)
+private theorem isQuasiProjective_and_isProper_of_isRelativelyAmple {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (hp : AlgebraicGeometry.IsProper f) (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L)
     (h : letI : Stacks.Ample.IsInvertibleModule X L := hL
       Stacks.RelativeAmple.IsRelativelyAmple f L) :
-    IsQuasiProjective f ∧ IsProper f :=
+    IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f :=
   have := hp
   ⟨⟨⟨inferInstance, inferInstance⟩, L, hL, h⟩, hp⟩
 
@@ -305,26 +307,26 @@ assumes nothing beyond the source's hypothesis on the base. A tag goes only on a
 stating the whole tag, and this theorem is a component of it. It is the cycle closed on its own,
 and a consumer that does not need clause (8) should use it. -/
 theorem isProjective_tfae_seven_of_exists_isAmple
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M) :
     List.TFAE
       [IsProjective f,
         IsProjectiveMorphism f,
-        IsQuasiProjective f ∧ IsProper f,
-        IsHQuasiProjective f ∧ IsProper f,
-        IsProper f ∧
+        IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f,
+        IsHQuasiProjective f ∧ AlgebraicGeometry.IsProper f,
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Ample.IsAmple X L,
-        IsProper f ∧
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
               X.ringCatSheaf.property L),
             letI : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
               X.ringCatSheaf.property L := hL
             Stacks.RelativeAmple.IsRelativelyAmple f L,
-        IsProper f ∧
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L] := by
@@ -374,26 +376,26 @@ source's other citation, Tag 0801, applied to the closed immersion `X ⟶ 𝐏(�
 *is*, which is `AlgebraicGeometry.exists_sheafGradedAlgebra_of_isProjective` above. -/
 @[stacks 0B45]
 theorem isProjective_tfae_of_exists_isAmple
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M) :
     List.TFAE
       [IsProjective f,
         IsProjectiveMorphism f,
-        IsQuasiProjective f ∧ IsProper f,
-        IsHQuasiProjective f ∧ IsProper f,
-        IsProper f ∧
+        IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f,
+        IsHQuasiProjective f ∧ AlgebraicGeometry.IsProper f,
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Ample.IsAmple X L,
-        IsProper f ∧
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
               X.ringCatSheaf.property L),
             letI : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
               X.ringCatSheaf.property L := hL
             Stacks.RelativeAmple.IsRelativelyAmple f L,
-        IsProper f ∧
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L,
@@ -426,26 +428,26 @@ agree and neither assumes anything. -/
 -- No second `@[stacks 0B45]` here: this is the previous theorem restated, and the registration
 -- belongs on the declaration that proves it.
 theorem isProjective_tfae_of_exists_isAmple'
-    {X S : Scheme.{u}} (f : X ⟶ S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (hS : ∃ (M : S.Modules) (hM : Stacks.Ample.IsInvertibleModule S M),
       letI : Stacks.Ample.IsInvertibleModule S M := hM
       Stacks.Ample.IsAmple S M) :
     List.TFAE
       [IsProjective f,
         IsProjectiveMorphism f,
-        IsQuasiProjective f ∧ IsProper f,
-        IsHQuasiProjective f ∧ IsProper f,
-        IsProper f ∧
+        IsQuasiProjective f ∧ AlgebraicGeometry.IsProper f,
+        IsHQuasiProjective f ∧ AlgebraicGeometry.IsProper f,
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Ample.IsAmple X L,
-        IsProper f ∧
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
               X.ringCatSheaf.property L),
             letI : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf
               X.ringCatSheaf.property L := hL
             Stacks.RelativeAmple.IsRelativelyAmple f L,
-        IsProper f ∧
+        AlgebraicGeometry.IsProper f ∧
           ∃ (L : X.Modules) (hL : Stacks.Ample.IsInvertibleModule X L),
             letI : Stacks.Ample.IsInvertibleModule X L := hL
             Stacks.Tag01VMVeryAmple.IsRelativelyVeryAmple f L,
@@ -459,3 +461,4 @@ theorem isProjective_tfae_of_exists_isAmple'
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -74,7 +74,7 @@ namespace Stacks.Divisors
 a regular element of the local ring. -/
 theorem exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor {X : Scheme.{u}}
     (I : X.IdealSheafData) (hI : IsEffectiveCartierDivisor I) (x : X) :
-    ∃ a : X.presheaf.stalk x, IsRegular a ∧ IdealSheafData.stalk I x = Ideal.span {a} := by
+    ∃ a : X.presheaf.stalk x, IsRegular a ∧ AlgebraicGeometry.IdealSheafData.stalk I x = Ideal.span {a} := by
   by_cases hx : x ∈ I.support
   · obtain ⟨U, hU, hxU, f, hf, e, he⟩ :=
       (isEffectiveCartierDivisor_iff_affineLocal I).mp hI x hx
@@ -86,22 +86,22 @@ theorem exists_isRegular_stalk_eq_span_of_isEffectiveCartierDivisor {X : Scheme.
     refine ⟨(X.presheaf.germ U x hxU).hom f, ?_, ?_⟩
     · exact isRegular_iff_mem_nonZeroDivisors.mpr <| IsLocalization.map_nonZeroDivisors_le
         p.asIdeal.primeCompl (X.presheaf.stalk x) ⟨f, hf.mem_nonZeroDivisors, rfl⟩
-    · rw [IdealSheafData.stalk_eq_map_germ I x ⟨U, hU⟩ hxU,
+    · rw [AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ I x ⟨U, hU⟩ hxU,
         ideal_eq_quotient_of_chart I U hU (Ideal.span {f}) e he, Ideal.map_span]
       simp only [Set.image_singleton]
   · exact ⟨1, isRegular_one,
-      ((IdealSheafData.stalk_eq_top_iff_not_mem_support I x).mpr hx).trans
+      ((AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support I x).mpr hx).trans
         Ideal.span_singleton_one.symm⟩
 
 /-- The local ring of `D.subscheme` at `z` has the Krull dimension of the quotient of the local
 ring of `X` by any ideal equal to the stalk of the ideal sheaf. -/
 private theorem ringKrullDim_stalk_subscheme_eq_quotient {X : Scheme.{u}} (D : X.IdealSheafData)
     (z : D.subscheme) (J : Ideal (X.presheaf.stalk (D.subschemeι z)))
-    (hJ : IdealSheafData.stalk D (D.subschemeι z) = J) :
+    (hJ : AlgebraicGeometry.IdealSheafData.stalk D (D.subschemeι z) = J) :
     ringKrullDim (D.subscheme.presheaf.stalk z) =
       ringKrullDim (X.presheaf.stalk (D.subschemeι z) ⧸ J) := by
   have hker : RingHom.ker ((D.subschemeι).stalkMap z).hom = J := by
-    rw [← IdealSheafData.stalk_ker_of_isClosedImmersion D.subschemeι z,
+    rw [← AlgebraicGeometry.IdealSheafData.stalk_ker_of_isClosedImmersion D.subschemeι z,
       Scheme.IdealSheafData.ker_subschemeι]
     exact hJ
   have heq := (((D.subschemeι).stalkMap z).hom.quotientKerEquivOfSurjective
@@ -123,7 +123,7 @@ theorem ringKrullDim_stalk_subscheme_add_one {X : Scheme.{u}} [IsLocallyNoetheri
     rw [← Scheme.IdealSheafData.range_subschemeι]
     exact Set.mem_range_self z
   have hna : ¬ IsUnit a := fun hunit ↦
-    (IdealSheafData.stalk_eq_top_iff_not_mem_support D (i z)).mp
+    (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_not_mem_support D (i z)).mp
       (hDa.trans (Ideal.span_singleton_eq_top.mpr hunit)) hzSupport
   have ham : a ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk (i z)) :=
     (IsLocalRing.mem_maximalIdeal a).2 (by simpa [mem_nonunits_iff] using hna)
@@ -138,7 +138,7 @@ theorem ringKrullDim_stalk_subscheme_add_length {X : Scheme.{u}} [IsLocallyNoeth
     (D : X.IdealSheafData) (z : D.subscheme)
     (rs : List (X.presheaf.stalk (D.subschemeι z)))
     (hreg : RingTheory.Sequence.IsRegular (X.presheaf.stalk (D.subschemeι z)) rs)
-    (hstalk : IdealSheafData.stalk D (D.subschemeι z) = Ideal.ofList rs) :
+    (hstalk : AlgebraicGeometry.IdealSheafData.stalk D (D.subschemeι z) = Ideal.ofList rs) :
     ringKrullDim (D.subscheme.presheaf.stalk z) + rs.length
       = ringKrullDim (X.presheaf.stalk (D.subschemeι z)) := by
   rw [ringKrullDim_stalk_subscheme_eq_quotient D z _ hstalk]
@@ -150,7 +150,7 @@ namespace AlgebraicGeometry
 
 /-- A closed point of an integral scheme of dimension one has a local ring of Krull dimension
 one. -/
-theorem ringKrullDim_stalk_eq_one_of_integral_curve (C : Scheme.{u}) [IsIntegral C]
+theorem _root_.Stacks.AlgebraicGeometry.ringKrullDim_stalk_eq_one_of_integral_curve (C : Scheme.{u}) [IsIntegral C]
     (hCdim : topologicalKrullDim C = 1) (x : C) (hx : IsClosed ({x} : Set C)) :
     ringKrullDim (C.presheaf.stalk x) = 1 := by
   let : IrreducibleSpace C := AlgebraicGeometry.irreducibleSpace_of_isIntegral C

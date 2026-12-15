@@ -105,14 +105,14 @@ variable {X : Scheme.{u}} (E : X.Modules)
 symmetric power is the free presheaf of rank one, and sheafification carries that to the free
 sheaf of rank one. -/
 def pieceZeroIso :
-    (Scheme.Modules.symmetricAlgebra X E).piece 0 ≅ SheafOfModules.unit X.ringCatSheaf :=
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).piece 0 ≅ SheafOfModules.unit X.ringCatSheaf :=
   (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).mapIso
       (PresheafOfModules.symPowZeroIso E.val).symm ≪≫
     PresheafOfModules.sheafificationObjUnitIso (𝟙 X.ringCatSheaf.obj)
 
 /-- **The degree-zero identification carries the unit of `Sym(E)` to `1`.** -/
 theorem pieceZeroIso_hom_one (U : (TopologicalSpace.Opens X.carrier)ᵒᵖ) :
-    (pieceZeroIso E).hom.val.app U ((Scheme.Modules.symmetricAlgebra X E).one.eval U) =
+    (pieceZeroIso E).hom.val.app U ((AlgebraicGeometry.Scheme.Modules.symmetricAlgebra X E).one.eval U) =
       (1 : X.ringCatSheaf.obj.obj U) := by
   change (PresheafOfModules.sheafificationObjUnitIso (𝟙 X.ringCatSheaf.obj)).hom.val.app U
       (((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).map

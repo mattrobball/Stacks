@@ -382,7 +382,7 @@ theorem proj_map_tensorGradedRingHom_comp :
           Spec.map (CommRingCat.ofHom (algebraMap K
             ↥(Stacks.ProjBaseChange.grading (univGrading.{u} n M m) K 0))) =
       baseToSpec n M m K := by
-  rw [Proj.map_toSpecZero_assoc, ← Spec.map_comp]
+  rw [AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp]
   congr 2
   ext k
   exact (tensorGradedAlgHom n M m K).toAlgHom.commutes k

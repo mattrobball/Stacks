@@ -25,6 +25,7 @@ import all StacksFrontier.RingTheory.Rig.RigSmoothStability
   rig-étaleness is stable under base change by adic morphisms, in the same bundled form.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace TopologicalRing
@@ -34,9 +35,9 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 universe u
 
 open Filter
-open CategoryTheory
+open _root_.CategoryTheory
 open Rig
-open scoped Topology TensorProduct
+open scoped Topology _root_.TensorProduct
 
 /-- A Noetherian adic ring has a finitely generated ideal of definition. -/
 private theorem exists_fg_isAdic_of_isAdic_noetherian {R : Type u} [CommRing R]
@@ -173,3 +174,4 @@ public theorem rigEtale_isStableUnderBaseChangeByAdic'
 end TopologicalRing
 
 end
+end Stacks

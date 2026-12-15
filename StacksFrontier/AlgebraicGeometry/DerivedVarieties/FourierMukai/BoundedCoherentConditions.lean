@@ -111,13 +111,14 @@ forms at once.
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.Cohomology.MixedDerivedTensorOnARingedSpace StacksPullbackFactorization
 
 universe u
@@ -160,7 +161,7 @@ theorem isGE_of_isGE_derivedRestrictTensor (E : DerivedCategory (Limits.pullback
     exact Functor.zero_of_map_zero F (𝟙 A) (by rwa [F.map_id])
   exact (DerivedCategory.isGE_iff _ n).2 fun i hi =>
     key _ (((DerivedCategory.isGE_iff _ n).1 h i hi).of_iso
-      ((F.mapDerivedCategoryHomologyIso i).app E).symm)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app E).symm)
 
 /-- **The inverse image `pr_1^{-1} : D(𝒪_X) ⥤ D(pr_1^{-1}𝒪_X)` preserves a bound below.** It is
 the derived pullback along the geometric half of the factorization of `pr₁` through
@@ -219,7 +220,7 @@ theorem notMem_supp_homology_derivedTensor (Z : Scheme.{u}) (L K : DerivedCatego
     rw [DerivedCategory.isZero_iff_forall_isZero_homology]
     intro j
     exact ((notMem_supp_iff_isZero_stalkFunctor _ _ z).1 (hz j)).of_iso
-      ((St.mapDerivedCategoryHomologyIso j).app K)
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso St j)).app K)
   have hRHS : IsZero (((CochainComplex.KFlatBifunctor.derivedBifunctor
       (MonoidalCategory.curriedTensor
         (ModuleCat.{u} (Stacks.SheafOfModules.DerivedTensorStalk.stalkRing R z)))).obj
@@ -240,7 +241,7 @@ theorem notMem_supp_homology_derivedTensor (Z : Scheme.{u}) (L K : DerivedCatego
       Stacks.SheafOfModules.DerivedTensorStalk.derivedTensorStalkObjIso R z L K)
   rw [DerivedCategory.isZero_iff_forall_isZero_homology] at hT
   exact (notMem_supp_iff_isZero_stalkFunctor (Stacks.SheafOfModules.Tensor.ringSheaf R) _ z).2
-    ((hT i).of_iso ((St.mapDerivedCategoryHomologyIso i).app _).symm)
+    ((hT i).of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso St i)).app _).symm)
 
 /-- **The support of `H^i` of a complex is contained in the support of its term in degree `i`**,
 `H^i` being a subquotient of that term and the stalk functor being exact. -/
@@ -259,7 +260,7 @@ theorem supp_homology_Q_obj_subset (Z : Scheme.{u}) (C : CochainComplex Z.Module
     ShortComplex.isZero_homology_of_isZero_X₂ _ hX
   have hD : IsZero (St.obj ((DerivedCategory.homologyFunctor Z.Modules i).obj
       (DerivedCategory.Q.obj C))) :=
-    hH.of_iso (((St.mapDerivedCategoryHomologyIso i).app _).symm ≪≫
+    hH.of_iso ((((CategoryTheory.Functor.mapDerivedCategoryHomologyIso St i)).app _).symm ≪≫
       (DerivedCategory.homologyFunctor _ i).mapIso (St.mapDerivedCategoryFactors.app C) ≪≫
         (DerivedCategory.homologyFunctorFactors _ i).app _)
   exact (notMem_supp_iff_isZero_stalkFunctor (Stacks.SheafOfModules.Tensor.ringSheaf R) _ z).2
@@ -314,10 +315,10 @@ theorem isGE_fourierMukaiTensor_of_hasTorAmplitude
 
 section FiniteType
 
-variable [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
+variable [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
   [LocallyOfFiniteType g] [QuasiCompact g]
 
-omit [IsNoetherian S] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g] in
+omit [AlgebraicGeometry.IsNoetherian S] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g] in
 /-- **The supports of the cohomology sheaves of `L pr_1^* M ⊗^𝐋 K` are proper over `Y`** when
 those of `K` are: they lie in the union of the supports of the finitely many nonzero `H^j(K)`,
 which is proper over `Y` by [Stacks, Tag 0CYR], and a closed subset of a closed subset proper
@@ -325,7 +326,7 @@ over `Y` is proper over `Y` ([Stacks, Tag 0CYN]). -/
 theorem isProperOver_supp_homology_fourierMukaiTensor
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (hsupp : ∀ (j : ℤ) (hcl : IsClosed (SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj K))),
       IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩)
@@ -365,11 +366,11 @@ bounded-below `K` gives a bounded-below object. -/
 theorem isBoundedBelow_fourierMukaiTensor_of_isRegular (hX : IsRegular X)
     (K : DerivedCategory (Limits.pullback f g).Modules) (hK : DerivedCategoryB.IsBoundedBelow K)
     (M : DerivedCategory X.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) M) :
+    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M) :
     DerivedCategoryB.IsBoundedBelow
       ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)) := by
-  have hYN : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
-  have hPN : IsNoetherian (Limits.pullback f g) :=
+  have hYN : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have hPN : AlgebraicGeometry.IsNoetherian (Limits.pullback f g) :=
     isNoetherian_of_locallyOfFiniteType (Limits.pullback.snd f g)
   have hMp : RingedSpace.IsPerfect (X := X.toRingedSpace) M :=
     Stacks.AlgebraicGeometry.PerfectCohomology.isPerfect_of_isBoundedCoherent_of_isRegular hX M hM
@@ -390,8 +391,8 @@ theorem isBoundedBelow_fourierMukaiTensor_of_isPerfect_of_flat [Flat g]
     (M : DerivedCategory X.Modules) (hM : DerivedCategoryB.IsBoundedBelow M) :
     DerivedCategoryB.IsBoundedBelow
       ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)) := by
-  have hYN : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
-  have hPN : IsNoetherian (Limits.pullback f g) :=
+  have hYN : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have hPN : AlgebraicGeometry.IsNoetherian (Limits.pullback f g) :=
     isNoetherian_of_locallyOfFiniteType (Limits.pullback.snd f g)
   have hflat : AlgebraicGeometry.IsFlat (fourierMukaiFst f g) := fun x => Flat.stalkMap _ x
   have hfin := Stacks.Cohomology.TorAmplitude.hasFiniteTorDimension_of_isPerfect
@@ -427,14 +428,14 @@ the cohomology sheaves of `K` are proper over `Y` and `L pr_1^* M ⊗^𝐋 K` is
 theorem derivedCategoryBBounded_fourierMukai_of_isGE
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (hsupp : ∀ (i : ℤ) (hcl : IsClosed (SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj K))),
       IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩)
     (M : DerivedCategory X.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) M)
+    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M)
     (d : ℤ) (hGE : ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)).IsGE d) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => (Root.SheafOfModules.IsCoherent N))
       ((fourierMukai f g K).obj M) :=
   derivedCategoryBBounded_fourierMukai_of_isProperOver_supp f g K hK M hM d hGE
     (isProperOver_supp_homology_fourierMukaiTensor f g K hK hsupp M)
@@ -444,7 +445,7 @@ theorem derivedCategoryBBounded_fourierMukai_of_isGE
 theorem derivedCategoryBBounded_fourierMukai_of_hasFiniteTorDimension
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (hsupp : ∀ (i : ℤ) (hcl : IsClosed (SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj K))),
       IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩)
@@ -452,15 +453,15 @@ theorem derivedCategoryBBounded_fourierMukai_of_hasFiniteTorDimension
       (RingedSpace.inverseImage X.toRingedSpace (Limits.pullback.fst f g).base)
       ((Scheme.Hom.derivedScalarRestriction (Limits.pullback.fst f g)).obj K))
     (M : DerivedCategory X.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) M) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => N.IsCoherent)
+    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M) :
+    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => (Root.SheafOfModules.IsCoherent N))
       ((fourierMukai f g K).obj M) := by
   obtain ⟨a, b, hab⟩ := htor
   obtain ⟨n, hn⟩ := (DerivedCategoryB.isBoundedBelow_iff_exists_isGE M).1 hM.1.1
   exact derivedCategoryBBounded_fourierMukai_of_isGE f g K hK hsupp M hM (a + n)
     (isGE_fourierMukaiTensor_of_hasTorAmplitude f g K a b hab M n hn)
 
-omit [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
+omit [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
   [QuasiCompact g] in
 /-- **A bounded complex flat over `X` has Tor amplitude where it lives.** A complex of
 `𝒪_{X ×_S Y}`-modules flat over `X`, living in `[a, b]`, has Tor amplitude in `[a, b]` over
@@ -484,7 +485,7 @@ theorem hasTorAmplitude_of_flatOver_representative
   simp only [Set.mem_Icc, not_and_or, not_le] at hi
   exact hi.elim (fun h => C.isZero_of_isStrictlyGE a i h) fun h => C.isZero_of_isStrictlyLE b i h
 
-omit [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
+omit [AlgebraicGeometry.IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f] [LocallyOfFiniteType g]
   [QuasiCompact g] in
 /-- **The reduction of case (2) to case (1).** A bounded complex of `𝒪_{X ×_S Y}`-modules flat
 over `X`, living in `[a, b]`, has Tor amplitude in `[a, b]` over `pr_1^{-1}𝒪_X`, by
@@ -499,7 +500,7 @@ theorem hasFiniteTorDimension_of_flatOver_representative
       ((Scheme.Hom.derivedScalarRestriction (Limits.pullback.fst f g)).obj K) :=
   ⟨a, b, hasTorAmplitude_of_flatOver_representative f g K C eC a b hCa hCb hflat⟩
 
-omit [IsNoetherian S] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g] in
+omit [AlgebraicGeometry.IsNoetherian S] [QuasiCompact f] [LocallyOfFiniteType g] [QuasiCompact g] in
 /-- **The support requirement of case (2) gives the one of case (1).** If the terms of a complex
 representing `K` are supported in a closed subset proper over `Y`, so are the cohomology sheaves
 of `K`. -/
@@ -544,7 +545,7 @@ requirement is automatic when X → S is proper", sga "6 I 5.8.4" "5.8.4 b), spe
 theorem fourierMukai_derivedCategoryBBounded
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K) :
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K) :
     ((((∀ (i : ℤ) (hcl : IsClosed (SheafOfModules.supp
           ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj K))),
           IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩) ∧
@@ -553,7 +554,7 @@ theorem fourierMukai_derivedCategoryBBounded
           ((Scheme.Hom.derivedScalarRestriction (Limits.pullback.fst f g)).obj K)) ∨
       (∃ C : CochainComplex (Limits.pullback f g).Modules ℤ,
         (∃ a b : ℤ, C.IsStrictlyGE a ∧ C.IsStrictlyLE b) ∧
-        (∀ i : ℤ, (C.X i).IsCoherent) ∧
+        (∀ i : ℤ, (Root.SheafOfModules.IsCoherent (C.X i))) ∧
         (∀ i : ℤ, IsFlatOver (Limits.pullback.fst f g).toLRSHom.toShHom (C.X i)) ∧
         (∃ Z : Closeds (Limits.pullback f g : Scheme.{u}),
           IsProperOver (Limits.pullback.snd f g) Z ∧
@@ -567,8 +568,8 @@ theorem fourierMukai_derivedCategoryBBounded
           ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj K))),
           IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩) ∧ Flat g)) →
       ∀ M : DerivedCategory X.Modules,
-        DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) M →
-        DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => N.IsCoherent)
+        DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M →
+        DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => (Root.SheafOfModules.IsCoherent N))
           ((fourierMukai f g K).obj M)) ∧
     (IsProper f → ∀ T : Closeds (Limits.pullback f g : Scheme.{u}),
       IsProperOver (Limits.pullback.snd f g) T) := by
@@ -591,3 +592,4 @@ end FiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

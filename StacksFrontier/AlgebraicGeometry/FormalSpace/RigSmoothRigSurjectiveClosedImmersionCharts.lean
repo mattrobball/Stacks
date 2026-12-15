@@ -39,15 +39,17 @@ here is the source's "trivial combination" with Stacks 0GD4
 * [Stacks Project, Tag 0GD6](https://stacks.math.columbia.edu/tag/0GD6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GD6.** Let `f : X ⟶ Y` be a closed immersion of locally Noetherian formal
 algebraic spaces over `S`. Then the following are equivalent: (1) `f` is rig-smooth and
@@ -83,3 +85,4 @@ theorem isRigSmooth_and_isRigSurjective_tfae_of_isClosedImmersion' {X Y : FppfSh
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

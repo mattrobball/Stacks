@@ -73,7 +73,7 @@ theorem exists_closedSubscheme_quasiFiniteAt_meeting_open
     (hx : IsClosed ({f.asFiber x} : Set (f.fiber (f x))))
     (hU : ∃ x' : X, x' ∈ U.carrier ∧ x' ⤳ x ∧ f x' ≠ f x) :
     ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧
-      ∃ xZ : Z, i xZ = x ∧ quasiFiniteAt (i ≫ f) xZ ∧
+      ∃ xZ : Z, i xZ = x ∧ AlgebraicGeometry.quasiFiniteAt (i ≫ f) xZ ∧
         ∃ zZ : Z, i zZ ∈ U.carrier ∧ zZ ⤳ xZ ∧ f (i zZ) ≠ f x := by
   classical
   let A := S.presheaf.stalk (f x)
@@ -100,7 +100,7 @@ theorem exists_closedSubscheme_quasiFiniteAt_meeting_open
       (IsLocalRing.ResidueField.map φ).toAlgebra.toModule
     let : Algebra (S.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
-    exact (isClosed_asFiber_iff_finite_residueField f x).mp hx
+    exact (AlgebraicGeometry.isClosed_asFiber_iff_finite_residueField f x).mp hx
   let V : Set (PrimeSpectrum B) := (X.fromSpecStalk x).base ⁻¹' U.carrier
   have hV : IsOpen V := U.is_open'.preimage (X.fromSpecStalk x).continuous
   obtain ⟨x', hx'U, hspec, hfx'⟩ := hU
@@ -140,7 +140,7 @@ theorem exists_closedSubscheme_quasiFiniteAt_meeting_open
     intro hEq
     have hqmax := (specMap_stalkMap_eq_closedPoint_iff f x q).mpr (by rw [← hEq, hzZ])
     exact hqnot (congrArg PrimeSpectrum.asIdeal hqmax)
-  have hqfinite : quasiFiniteAt (i ≫ f) xZ := by
+  have hqfinite : AlgebraicGeometry.quasiFiniteAt (i ≫ f) xZ := by
     let g := i ≫ f
     have : LocallyOfFiniteType g := inferInstance
     have hgx : g xZ = f x := by simp [g, hxZ]
@@ -246,7 +246,7 @@ theorem exists_closedSubscheme_quasiFiniteAt_meeting_open
     have hcond : IsClosed ({g.asFiber xZ} : Set (g.fiber (g xZ))) ∧
         ¬ ∃ w : g.fiber (g xZ), w ≠ g.asFiber xZ ∧ w ⤳ g.asFiber xZ :=
       ⟨hclosed, hnoSpec⟩
-    exact ((quasiFiniteAt_tfae g xZ).out 3 1).mp hcond
+    exact ((AlgebraicGeometry.quasiFiniteAt_tfae g xZ).out 3 1).mp hcond
   exact ⟨Z, i, inferInstance, xZ, by simpa [Scheme.IdealSheafData.subschemeι_apply] using hxZ,
     hqfinite, zZ, hzU, hspecXZ, hfxneq⟩
 
@@ -263,7 +263,7 @@ theorem exists_closedSubscheme_quasiFiniteAt_meeting_open_of_mem_closure
     (hU : ∀ y : X, y ∈ U.carrier → f y ≠ f x)
     (hclosure : x ∈ closure (U.carrier : Set X)) :
     ∃ (Z : Scheme.{u}) (i : Z ⟶ X), IsClosedImmersion i ∧
-      ∃ xZ : Z, i xZ = x ∧ quasiFiniteAt (i ≫ f) xZ ∧
+      ∃ xZ : Z, i xZ = x ∧ AlgebraicGeometry.quasiFiniteAt (i ≫ f) xZ ∧
         ∃ zZ : Z, i zZ ∈ U.carrier ∧ zZ ⤳ xZ ∧ f (i zZ) ≠ f x := by
   classical
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -275,7 +275,7 @@ theorem exists_closedSubscheme_quasiFiniteAt_meeting_open_of_mem_closure
   obtain ⟨z, hz⟩ : x ∈ Set.range g.imageι.base := by
     apply (g.imageι.isClosedEmbedding.isClosed_range.closure_subset_iff.mpr hrange)
     simpa [show Set.range g = (U.carrier : Set X) from U.range_ι] using hclosure
-  obtain ⟨y, hspec⟩ := exists_specializes_of_image_point g z
+  obtain ⟨y, hspec⟩ := AlgebraicGeometry.exists_specializes_of_image_point g z
   exact exists_closedSubscheme_quasiFiniteAt_meeting_open f x U hx
     ⟨g y, y.property, by simpa [hz] using hspec, hU (g y) y.property⟩
 

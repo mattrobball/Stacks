@@ -85,7 +85,7 @@ This is the analogue, for a left derived functor, of
 computes the same transpose when extension of scalars is exact and so needs no derived correction.
 Only the normalization of the derived counit
 (`derivedExtensionScalarsAdjunction_counit_app_eq`) and the naturality of `comparison` enter. -/
-public theorem derivedExtensionScalarsAdjunction_homEquiv_symm
+public theorem _root_.Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_homEquiv_symm
     {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)
     [HasDerivedCategory.{wR} (ModuleCat.{max uR uA uM} R)]
     [HasDerivedCategory.{wA} (ModuleCat.{max uR uA uM} A)] :
@@ -108,15 +108,15 @@ public theorem derivedExtensionScalarsAdjunction_homEquiv_symm
     (Y : CochainComplex (ModuleCat.{max uR uA uM} A) ℤ)
     (g : X ⟶ ((ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj Y),
-    ((derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv
+    ((Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction.{uR, uA, uM} f F comparison).homEquiv
           (DerivedCategory.Q.obj X) (DerivedCategory.Q.obj Y)).symm
         (DerivedCategory.Q.map g ≫
           (ModuleCat.restrictScalars.{max uR uA uM, uR, uA}
             f).mapDerivedCategoryFactors.inv.app Y) =
       comparison.app X ≫
         DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).mapHomologicalComplex
-            (ComplexShape.up ℤ)).homEquiv X Y |>.symm g) := by
+          (((Stacks.CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f)
+            (ComplexShape.up ℤ))).homEquiv X Y |>.symm g) := by
   let _ : (ModuleCat.extendScalars.{uR, uA, max uR uA uM} f).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max uR uM, uR, uA} f).isLeftAdjoint
   let _ : (ModuleCat.restrictScalars.{max uR uA uM, uR, uA} f).IsRightAdjoint :=
@@ -135,7 +135,7 @@ public theorem derivedExtensionScalarsAdjunction_homEquiv_symm
           (ComplexShape.up ℤ)).map g) :=
     comparison.naturality g
   rw [Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
-    derivedExtensionScalarsAdjunction_counit_app_eq.{uR, uA, uM} f F comparison Y,
+    Stacks.CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_counit_app_eq.{uR, uA, uM} f F comparison Y,
     ← Category.assoc (F.map ((ModuleCat.restrictScalars.{max uR uA uM, uR, uA}
       f).mapDerivedCategoryFactors.inv.app Y)) (F.map _), ← F.map_comp, Iso.inv_hom_id_app,
     F.map_id, Category.id_comp, ← Category.assoc, hnat, Category.assoc,

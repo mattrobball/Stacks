@@ -55,7 +55,7 @@ Finite typeness of the chart is read off the presentation `R[u, v]/(uv - h)` of
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing Stacks.Curves
-open StacksDraft.ArtinApproximation
+open _root_.Stacks.StacksDraft.ArtinApproximation
 
 universe u
 

@@ -19,6 +19,7 @@ being quasi-compact it is covered by finitely many affine opens inside the cobor
 * `AlgebraicGeometry.exists_isCompact_opens_isClosedImmersion_of_isImmersion`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -26,17 +27,18 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An immersion `i : X ⟶ P` with `X` quasi-compact factors as a closed immersion `c : X ⟶ V`
 followed by the inclusion `V.ι` of a quasi-compact open `V` of `P`. -/
-theorem exists_isCompact_opens_isClosedImmersion_of_isImmersion {X P : Scheme.{u}} (i : X ⟶ P)
-    [IsImmersion i] [CompactSpace X] :
-    ∃ (V : P.Opens) (c : X ⟶ V.toScheme), IsCompact (V : Set P) ∧ IsClosedImmersion c ∧
+theorem exists_isCompact_opens_isClosedImmersion_of_isImmersion {X P : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ P)
+    [AlgebraicGeometry.IsImmersion i] [CompactSpace X] :
+    ∃ (V : P.Opens) (c : X ⟶ V.toScheme), IsCompact (V : Set P) ∧ AlgebraicGeometry.IsClosedImmersion c ∧
       c ≫ V.ι = i := by
   have hrc : IsCompact (Set.range i.base) := isCompact_range i.base.hom.continuous
-  have hcob : ∀ y ∈ Set.range i.base, ∃ W : P.Opens, IsAffineOpen W ∧ y ∈ W ∧
+  have hcob : ∀ y ∈ Set.range i.base, ∃ W : P.Opens, AlgebraicGeometry.IsAffineOpen W ∧ y ∈ W ∧
       (W : Set P) ⊆ i.coborderRange := fun _ hy =>
-    exists_isAffineOpen_mem_and_subset (U := i.coborderRange) (subset_coborder hy)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := i.coborderRange) (subset_coborder hy)
   choose W hW hyW hWs using hcob
   obtain ⟨t, ht⟩ := hrc.elim_finite_subcover (fun y : Set.range i.base =>
       (W y.val y.property : Set P))
@@ -49,27 +51,28 @@ theorem exists_isCompact_opens_isClosedImmersion_of_isImmersion {X P : Scheme.{u
   have hrV : Set.range i.base ⊆ V := hV ▸ ht
   have hVc : IsCompact (V : Set P) := hV ▸ t.isCompact_biUnion fun y _ => (hW y.val
       y.property).isCompact
-  let c : X ⟶ V.toScheme := IsOpenImmersion.lift V.ι i (by simpa using hrV)
-  have hc : c ≫ V.ι = i := IsOpenImmersion.lift_fac _ _ _
-  have : IsPreimmersion (c ≫ V.ι) := by rw [hc]; infer_instance
-  have : IsPreimmersion c := .of_comp c V.ι
+  let c : X ⟶ V.toScheme := AlgebraicGeometry.IsOpenImmersion.lift V.ι i (by simpa using hrV)
+  have hc : c ≫ V.ι = i := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have : AlgebraicGeometry.IsPreimmersion (c ≫ V.ι) := by rw [hc]; infer_instance
+  have : AlgebraicGeometry.IsPreimmersion c := .of_comp c V.ι
   refine ⟨V, c, hVc, .of_isPreimmersion c ?_, hc⟩
   have hrange : Set.range c.base = V.ι.base ⁻¹' closure (Set.range i.base) := by
     ext z
     constructor
     · rintro ⟨x, rfl⟩
       refine subset_closure ?_
-      simp only [← Scheme.Hom.comp_apply, hc, Set.mem_range_self]
+      simp only [← AlgebraicGeometry.Scheme.Hom.comp_apply, hc, Set.mem_range_self]
     · intro hz
       have hz' : V.ι.base z ∈ Set.range i.base := by
         have := hVcob (by simpa using Set.mem_range_self (f := V.ι.base) z)
         exact (mem_coborder_iff_imp.1 this) hz
       obtain ⟨x, hx⟩ := hz'
       refine ⟨x, V.ι.isOpenEmbedding.injective ?_⟩
-      rw [← hx, ← Scheme.Hom.comp_apply, hc]
+      rw [← hx, ← AlgebraicGeometry.Scheme.Hom.comp_apply, hc]
   rw [hrange]
   exact isClosed_closure.preimage V.ι.base.hom.continuous
 
 end AlgebraicGeometry
 
 end
+end Stacks

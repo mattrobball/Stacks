@@ -69,9 +69,9 @@ def EnvelopePresentation.derivedPullback (H : EnvelopePresentation E) {X' : Sche
     (g : X' ⟶ X) :
     EnvelopePresentation
       ((Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback g.toLRSHom.toShHom).obj E) where
-  Y := pullback H.f g
+  Y := Limits.pullback H.f g
   f := pullback.snd H.f g
-  envelope := isEnvelope_isStableUnderBaseChange.of_isPullback
+  envelope := AlgebraicGeometry.isEnvelope_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback H.f g) H.envelope
   P := pullbackComplex (pullback.fst H.f g) H.P
   locallyBounded := Stacks.BlowUpComplexes.isLocallyBoundedFiniteLocallyFree_pullback _ H.P
@@ -144,7 +144,7 @@ variable (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : Y ⟶ C.S) [LocallyOfFin
 private theorem isFiniteLocallyFree_of_isZero {Y : Scheme.{u}} {M : Y.Modules} (h : IsZero M) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M :=
   @AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ _ _ _
-    _ _ M 0 (isFiniteLocallyFreeOfRank_zero_of_isZero h)
+    _ _ M 0 (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero h)
 
 /-- All terms of the zero complex are zero. -/
 private theorem isZero_zero_X (n : ℤ) : IsZero ((0 : CochainComplex Y.Modules ℤ).X n) :=
@@ -162,7 +162,7 @@ theorem complexChern_of_isZero_X {P : CochainComplex Y.Modules ℤ}
     (hP : IsLocallyBoundedFiniteLocallyFree P) (h : ∀ n, IsZero (P.X n)) :
     complexChern C sY hP = 1 := by
   rw [complexChern_eq_complexChernBounded C sY hP 0
-    (fun n => isFiniteLocallyFreeOfRank_zero_of_isZero (h n))]
+    (fun n => AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero (h n))]
   simp [complexChernBounded, complexChernProd]
 
 /-- **The total Chern class of a complex which is zero in `D(𝒪_Y)` is `1`**: by Stacks 0ESZ it is
@@ -230,8 +230,8 @@ theorem complexChern_single (M : X.Modules)
   · have hs : ∀ n ∉ ({0} : Finset ℤ), ρ.down n = 0 := fun n hn => by
       have hzero : IsZero ((pullbackComplex ι S).X n) := Functor.map_isZero _
         (HomologicalComplex.isZero_single_obj_X _ _ _ _ (by simpa using hn))
-      exact Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ (hρ n)
-        (isFiniteLocallyFreeOfRank_zero_of_isZero hzero) y
+      exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_unique _ (hρ n)
+        (AlgebraicGeometry.isFiniteLocallyFreeOfRank_zero_of_isZero hzero) y
     rw [complexChernBounded_eq_prod C _ _ ρ.down hρ {0} hs, complexChernProd]
     simp only [Finset.sort_singleton, List.map_cons, List.map_nil, List.prod_cons,
       List.prod_nil, mul_one, complexChernFactor, Int.negOnePow_zero, Units.val_one, zpow_one,
@@ -250,7 +250,7 @@ theorem moduleRank_lt_of_isFiniteLocallyFreeOfRankLT {M : X.Modules} {p : ℕ}
       ((Scheme.Modules.restrictFunctor U.ι).obj M) r :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       ((Stacks.AlgebraicGeometry.PerfectCohomology.restrictModulesIsoRestrict X U).app M) hU
-  have h2 := Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank
+  have h2 := AlgebraicGeometry.Scheme.Modules.fiberRank_eq_of_isFiniteLocallyFreeOfRank
     ((Scheme.Modules.restrictFunctor U.ι).obj M) r (⟨x, hx⟩ : (U : Scheme.{u}))
   rw [show (Scheme.Modules.restrictFunctor U.ι).obj M = M.restrict U.ι from rfl,
     Stacks.FiniteLocallyFree.Reduced.fiberRank_restrict U.ι M ⟨x, hx⟩] at h2

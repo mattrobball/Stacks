@@ -113,24 +113,26 @@ both `X` and `Y`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The morphism to the scheme-theoretic image has trivial kernel: the image is the smallest
 closed subscheme through which the morphism factors. -/
-lemma Hom.ker_toImage {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] :
+lemma Hom.ker_toImage {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.QuasiCompact f] :
     f.toImage.ker = ⊥ := by
-  refine Scheme.IdealSheafData.ext_of_iSup_eq_top
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
     (fun V : Y.affineOpens ↦
-        ⟨f.imageι ⁻¹ᵁ V.val, (V.property : IsAffineOpen V.val).preimage f.imageι⟩)
+        ⟨f.imageι ⁻¹ᵁ V.val, (V.property : AlgebraicGeometry.IsAffineOpen V.val).preimage f.imageι⟩)
     ?_ ?_
-  · rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top]
+  · rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, AlgebraicGeometry.iSup_affineOpens_eq_top]
     simp
   · intro V
-    rw [Scheme.Hom.ker_apply, Scheme.IdealSheafData.ideal_bot]
+    rw [AlgebraicGeometry.Scheme.Hom.ker_apply, AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot]
     change RingHom.ker _ = ⊥
     rw [← RingHom.injective_iff_ker_eq_bot]
     exact f.toImage_app_injective V
@@ -138,13 +140,14 @@ lemma Hom.ker_toImage {X Y : Scheme.{u}} (f : X ⟶ Y) [QuasiCompact f] :
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
 namespace GoodDiagram
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-  {D : LimitNoetherianSituation.{v, u} I} {X : Scheme.{u}} {f : X ⟶ D.limitScheme}
+  {D : LimitNoetherianSituation.{v, u} I} {X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ D.limitScheme}
 
 /-! ### Properties of the morphism a good diagram is for
 
@@ -156,26 +159,26 @@ about it.
 
 /-- The base change of the model of a good diagram to the limit is quasi-compact. -/
 theorem quasiCompact_pullback_fst (G : GoodDiagram D f) :
-    QuasiCompact (pullback.fst (D.limitCone.π.app (op G.index)) G.modelMap) :=
-  have _ : QuasiCompact G.modelMap := G.quasiCompact
+    AlgebraicGeometry.QuasiCompact (pullback.fst (D.limitCone.π.app (op G.index)) G.modelMap) :=
+  have _ : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
   MorphismProperty.of_isPullback
     (IsPullback.of_hasPullback (D.limitCone.π.app (op G.index)) G.modelMap).flip inferInstance
 
 /-- The base change of the model of a good diagram to the limit is locally of finite type. -/
 theorem locallyOfFiniteType_pullback_fst (G : GoodDiagram D f) :
-    LocallyOfFiniteType (pullback.fst (D.limitCone.π.app (op G.index)) G.modelMap) :=
-  have _ : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+    AlgebraicGeometry.LocallyOfFiniteType (pullback.fst (D.limitCone.π.app (op G.index)) G.modelMap) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
   MorphismProperty.of_isPullback
     (IsPullback.of_hasPullback (D.limitCone.π.app (op G.index)) G.modelMap).flip inferInstance
 
 /-- The base change of the model of a good diagram to the limit is quasi-separated: the model is
 of finite type over a Noetherian scheme, hence Noetherian. -/
 theorem quasiSeparated_pullback_fst (G : GoodDiagram D f) :
-    QuasiSeparated (pullback.fst (D.limitCone.π.app (op G.index)) G.modelMap) :=
-  have _ : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
-  have _ : QuasiCompact G.modelMap := G.quasiCompact
-  have _ : IsNoetherian (D.system.obj (op G.index)) := D.noetherian G.index
-  have _ : IsNoetherian G.W := isNoetherian_of_locallyOfFiniteType G.modelMap
+    AlgebraicGeometry.QuasiSeparated (pullback.fst (D.limitCone.π.app (op G.index)) G.modelMap) :=
+  have _ : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+  have _ : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
+  have _ : AlgebraicGeometry.IsNoetherian (D.system.obj (op G.index)) := D.noetherian G.index
+  have _ : AlgebraicGeometry.IsNoetherian G.W := isNoetherian_of_locallyOfFiniteType G.modelMap
   MorphismProperty.of_isPullback
     (IsPullback.of_hasPullback (D.limitCone.π.app (op G.index)) G.modelMap).flip inferInstance
 
@@ -185,22 +188,22 @@ private theorem induced_comp_fst (G : GoodDiagram D f) :
   pullback.lift_fst _ _ _
 
 /-- A morphism admitting a good diagram is quasi-compact. -/
-theorem quasiCompact_toLimit (G : GoodDiagram D f) : QuasiCompact f := by
-  have _ : IsClosedImmersion G.induced := G.isClosedImmersion
+theorem quasiCompact_toLimit (G : GoodDiagram D f) : AlgebraicGeometry.QuasiCompact f := by
+  have _ : AlgebraicGeometry.IsClosedImmersion G.induced := G.isClosedImmersion
   have _ := G.quasiCompact_pullback_fst
   rw [← G.induced_comp_fst]
   infer_instance
 
 /-- A morphism admitting a good diagram is locally of finite type. -/
-theorem locallyOfFiniteType_toLimit (G : GoodDiagram D f) : LocallyOfFiniteType f := by
-  have _ : IsClosedImmersion G.induced := G.isClosedImmersion
+theorem locallyOfFiniteType_toLimit (G : GoodDiagram D f) : AlgebraicGeometry.LocallyOfFiniteType f := by
+  have _ : AlgebraicGeometry.IsClosedImmersion G.induced := G.isClosedImmersion
   have _ := G.locallyOfFiniteType_pullback_fst
   rw [← G.induced_comp_fst]
   infer_instance
 
 /-- A morphism admitting a good diagram is quasi-separated. -/
-theorem quasiSeparated_toLimit (G : GoodDiagram D f) : QuasiSeparated f := by
-  have _ : IsClosedImmersion G.induced := G.isClosedImmersion
+theorem quasiSeparated_toLimit (G : GoodDiagram D f) : AlgebraicGeometry.QuasiSeparated f := by
+  have _ : AlgebraicGeometry.IsClosedImmersion G.induced := G.isClosedImmersion
   have _ := G.quasiSeparated_pullback_fst
   rw [← G.induced_comp_fst]
   infer_instance
@@ -275,9 +278,9 @@ lemma stageTargetMap_id (G : GoodDiagram D f) (j : Over (op G.index)) :
 /-- The base change of the model to a later stage is Noetherian, being of finite type over the
 Noetherian stage scheme. -/
 instance isNoetherian_stageTarget (G : GoodDiagram D f) (j : Over (op G.index)) :
-    IsNoetherian (pullback (D.system.map j.hom) G.modelMap) :=
-  have : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
-  have : QuasiCompact G.modelMap := G.quasiCompact
+    AlgebraicGeometry.IsNoetherian (pullback (D.system.map j.hom) G.modelMap) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+  have : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
   isNoetherian_of_locallyOfFiniteType (pullback.fst (D.system.map j.hom) G.modelMap)
 
 /-- The canonical transition between the scheme-theoretic images at two stages. This is the
@@ -303,7 +306,7 @@ This is `@[reducible]` so that the objects and morphisms of a restriction
 module system hides the definition at `instances` transparency and no rewrite about a
 restricted system elaborates. -/
 @[reducible] noncomputable def imageSystem (G : GoodDiagram D f) :
-    Over (op G.index) ⥤ Scheme.{u} where
+    Over (op G.index) ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := (stageMap G j).image
   map a := imageTransition G a
   map_id j := by
@@ -334,8 +337,8 @@ same reason as `imageSystem`. -/
       intro j k a
       change (stageMap G k).toImage = (stageMap G j).toImage ≫ imageTransition G a
       apply (cancel_mono (stageMap G k).imageι).mp
-      simp only [Category.assoc, imageTransition_imageι, Scheme.Hom.toImage_imageι]
-      rw [← Category.assoc, Scheme.Hom.toImage_imageι]
+      simp only [Category.assoc, imageTransition_imageι, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
+      rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
       exact (stageMap_comp_stageTargetMap G a).symm
   }
 
@@ -352,7 +355,7 @@ lemma imageCone_π_app (G : GoodDiagram D f) (j : Over (op G.index)) :
 /-- The base-changed model transitions are affine, being base changes of the transition
 morphisms of the system. -/
 instance isAffineHom_stageTargetMap (G : GoodDiagram D f) {j k : Over (op G.index)}
-    (a : j ⟶ k) : IsAffineHom (stageTargetMap G a) := by
+    (a : j ⟶ k) : AlgebraicGeometry.IsAffineHom (stageTargetMap G a) := by
   have hpb : IsPullback (stageTargetMap G a) (pullback.fst (D.system.map j.hom) G.modelMap)
       (pullback.fst (D.system.map k.hom) G.modelMap) (D.system.map a.left) := by
     refine IsPullback.of_right ?_ (stageTargetMap_fst G a)
@@ -366,7 +369,7 @@ instance isAffineHom_stageTargetMap (G : GoodDiagram D f) {j k : Over (op G.inde
 
 /-- The transition morphisms of the image system are affine. -/
 instance isAffineHom_imageTransition (G : GoodDiagram D f) {j k : Over (op G.index)} (a : j ⟶ k) :
-    IsAffineHom (imageTransition G a) :=
+    AlgebraicGeometry.IsAffineHom (imageTransition G a) :=
   Scheme.Hom.isAffineHom_imageMap _ _ _ _ _
 
 end GoodDiagram
@@ -376,6 +379,7 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -387,23 +391,23 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 `AlgebraicGeometry.LimitNoetherianSituation.isAffineHom_π` with the weaker hypothesis
 `CategoryTheory.FinallySmall` in place of `CategoryTheory.EssentiallySmall`. -/
 theorem isAffineHom_π_of_finallySmall [FinallySmall.{u} I]
-    (D : LimitNoetherianSituation.{v, u} I) (i : Iᵒᵖ) : IsAffineHom (D.limitCone.π.app i) :=
+    (D : LimitNoetherianSituation.{v, u} I) (i : Iᵒᵖ) : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app i) :=
   isAffineHom_π_app_of_initiallySmall D.system D.limitCone D.isLimit i
 
 section Tail
 
-variable {D : LimitNoetherianSituation.{v, u} I} {X : Scheme.{u}} {p : X ⟶ D.limitScheme}
+variable {D : LimitNoetherianSituation.{v, u} I} {X : AlgebraicGeometry.Scheme.{u}} {p : X ⟶ D.limitScheme}
 
 /-- A stage map of a good diagram is quasi-compact: it is so after composition with the
 projection to the base-changed model, which is quasi-separated. -/
-theorem GoodDiagram.quasiCompact_stageMap [QuasiCompact p]
-    (G : GoodDiagram D p) (j : Over (op G.index)) : QuasiCompact (stageMap G j) := by
-  have htr : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), IsAffineHom (D.system.map g) := D.transition_affine
-  have h₁ : IsAffineHom (D.limitCone.π.app j.left) :=
+theorem GoodDiagram.quasiCompact_stageMap [AlgebraicGeometry.QuasiCompact p]
+    (G : GoodDiagram D p) (j : Over (op G.index)) : AlgebraicGeometry.QuasiCompact (stageMap G j) := by
+  have htr : ∀ {a b : Iᵒᵖ} (g : a ⟶ b), AlgebraicGeometry.IsAffineHom (D.system.map g) := D.transition_affine
+  have h₁ : AlgebraicGeometry.IsAffineHom (D.limitCone.π.app j.left) :=
     EventualLimit.isAffineHom_π_app D.system D.limitCone D.isLimit j.left
-  have h₂ : QuasiCompact (stageMap G j ≫ pullback.fst (D.system.map j.hom) G.modelMap) := by
+  have h₂ : AlgebraicGeometry.QuasiCompact (stageMap G j ≫ pullback.fst (D.system.map j.hom) G.modelMap) := by
     rw [stageMap_fst]; infer_instance
-  exact QuasiCompact.of_comp _ (pullback.fst (D.system.map j.hom) G.modelMap)
+  exact AlgebraicGeometry.QuasiCompact.of_comp _ (pullback.fst (D.system.map j.hom) G.modelMap)
 
 /-- The transition of the image system, followed by the projection to the stage scheme and any
 morphism of the system out of it, is the projection at the earlier stage: the index category is
@@ -422,8 +426,8 @@ stage, is the canonical map at that earlier stage. -/
 lemma GoodDiagram.toImage_comp_imageTransition (G : GoodDiagram D p) {j k : Over (op G.index)}
     (a : j ⟶ k) : (stageMap G j).toImage ≫ imageTransition G a = (stageMap G k).toImage := by
   refine (cancel_mono (stageMap G k).imageι).mp ?_
-  rw [Category.assoc, imageTransition_imageι, Scheme.Hom.toImage_imageι,
-    Scheme.Hom.toImage_imageι_assoc, stageMap_comp_stageTargetMap]
+  rw [Category.assoc, imageTransition_imageι, AlgebraicGeometry.Scheme.Hom.toImage_imageι,
+    AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, stageMap_comp_stageTargetMap]
 
 /-- The transitions of the image system compose. -/
 @[reassoc]
@@ -480,15 +484,15 @@ theorem GoodDiagram.quasiSeparatedSpace_imageSystem (G : GoodDiagram D p) {i₀ 
 theorem GoodDiagram.isAffineHom_imageSystem (G : GoodDiagram D p) {i₀ : I}
     (h : G.index ≤ i₀) :
     ∀ {j k : Over (op i₀)} (a : j ⟶ k),
-      IsAffineHom ((Over.map ((homOfLE h).op) ⋙ imageSystem G).map a) :=
+      AlgebraicGeometry.IsAffineHom ((Over.map ((homOfLE h).op) ⋙ imageSystem G).map a) :=
   fun {_ _} a ↦ inferInstanceAs
-    (IsAffineHom (imageTransition G ((Over.map ((homOfLE h).op)).map a)))
+    (AlgebraicGeometry.IsAffineHom (imageTransition G ((Over.map ((homOfLE h).op)).map a)))
 
 /-- The projections from `X` to the stages of the restricted image system are scheme-theoretically
 dominant. -/
-private theorem GoodDiagram.isSchemeTheoreticallyDominant_whisker [QuasiCompact p]
+private theorem GoodDiagram.isSchemeTheoreticallyDominant_whisker [AlgebraicGeometry.QuasiCompact p]
     (G : GoodDiagram D p) {i₀ : I} (h : G.index ≤ i₀) :
-    ∀ j, IsSchemeTheoreticallyDominant
+    ∀ j, AlgebraicGeometry.IsSchemeTheoreticallyDominant
       (((imageCone G).whisker (Over.map ((homOfLE h).op))).π.app j) := fun j ↦ by
   have := G.quasiCompact_stageMap ((Over.map ((homOfLE h).op)).obj j)
   exact ⟨Scheme.Hom.ker_toImage (stageMap G ((Over.map ((homOfLE h).op)).obj j))⟩
@@ -507,6 +511,7 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -517,7 +522,7 @@ variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 /-- A morphism between the systems attached to two good diagrams, starting at a common
 stage, over the base system and inducing the specified morphism on their limits. -/
 structure MorphismAt (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀) where
   /-- The compatible morphisms at all stages above `i₀`. -/
@@ -539,7 +544,7 @@ structure MorphismAt (D : LimitNoetherianSituation.{v, u} I)
 section Construction
 
 variable {D : LimitNoetherianSituation.{v, u} I}
-  {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+  {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
   {f : X ⟶ Y} {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
   {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
   {h : (GoodDiagram.stageMap GX (Over.mk ((homOfLE hX).op))).image ⟶ GY.W}
@@ -581,7 +586,7 @@ lemma toImage_comp_stageHomAux (j : Over (op i₀)) :
     (stageMap GX ((Over.map ((homOfLE hX).op)).obj j)).toImage ≫ stageHomAux hh₂ j =
       f ≫ stageMap GY ((Over.map ((homOfLE hY).op)).obj j) := by
   apply pullback.hom_ext
-  · rw [Category.assoc, stageHomAux_fst, Scheme.Hom.toImage_imageι_assoc, stageMap_fst,
+  · rw [Category.assoc, stageHomAux_fst, AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, stageMap_fst,
       Category.assoc, stageMap_fst, ← Category.assoc, hf]
     rfl
   · rw [Category.assoc, stageHomAux_snd, Category.assoc, stageMap_snd, ← Category.assoc,
@@ -589,38 +594,38 @@ lemma toImage_comp_stageHomAux (j : Over (op i₀)) :
 
 include hf hh₁ in
 /-- The kernel condition letting the stage morphism factor through the image of `GY`. -/
-lemma ker_le_ker_stageHomAux [QuasiCompact pX] (j : Over (op i₀)) :
+lemma ker_le_ker_stageHomAux [AlgebraicGeometry.QuasiCompact pX] (j : Over (op i₀)) :
     (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).imageι.ker ≤
       (stageHomAux hh₂ j).ker := by
-  have hqc : QuasiCompact (stageMap GX ((Over.map ((homOfLE hX).op)).obj j)) :=
+  have hqc : AlgebraicGeometry.QuasiCompact (stageMap GX ((Over.map ((homOfLE hX).op)).obj j)) :=
     GX.quasiCompact_stageMap _
   have hbot : (stageMap GX ((Over.map ((homOfLE hX).op)).obj j)).toImage.ker = ⊥ :=
     Scheme.Hom.ker_toImage _
   have key : (stageHomAux hh₂ j).ker =
       (f ≫ stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).ker := by
-    rw [← toImage_comp_stageHomAux hf hh₁ hh₂ j, Scheme.Hom.ker_comp, hbot,
-      Scheme.IdealSheafData.map_bot]
-  refine le_trans (le_of_eq (Scheme.IdealSheafData.ker_subschemeι _)) ?_
-  exact le_trans (Scheme.Hom.le_ker_comp f
+    rw [← toImage_comp_stageHomAux hf hh₁ hh₂ j, AlgebraicGeometry.Scheme.Hom.ker_comp, hbot,
+      AlgebraicGeometry.Scheme.IdealSheafData.map_bot]
+  refine le_trans (le_of_eq (AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι _)) ?_
+  exact le_trans (AlgebraicGeometry.Scheme.Hom.le_ker_comp f
     (stageMap GY ((Over.map ((homOfLE hY).op)).obj j))) (le_of_eq key.symm)
 
 /-- The stage morphism of image systems produced by a morphism `X_{i₀} ⟶ V`. -/
-noncomputable def stageMorphismAux [QuasiCompact pX] (j : Over (op i₀)) :
+noncomputable def stageMorphismAux [AlgebraicGeometry.QuasiCompact pX] (j : Over (op i₀)) :
     (stageMap GX ((Over.map ((homOfLE hX).op)).obj j)).image ⟶
       (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).image :=
-  IsClosedImmersion.lift (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).imageι
+  AlgebraicGeometry.IsClosedImmersion.lift (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).imageι
     (stageHomAux hh₂ j) (ker_le_ker_stageHomAux hf hh₁ hh₂ j)
 
 /-- The stage morphism followed by the closed embedding of the image of `GY` is
 `stageHomAux`. -/
 @[reassoc (attr := simp)]
-lemma stageMorphismAux_imageι [QuasiCompact pX] (j : Over (op i₀)) :
+lemma stageMorphismAux_imageι [AlgebraicGeometry.QuasiCompact pX] (j : Over (op i₀)) :
     stageMorphismAux hf hh₁ hh₂ j ≫
         (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).imageι = stageHomAux hh₂ j :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 /-- The morphism of restricted image systems produced by a morphism `X_{i₀} ⟶ V`. -/
-noncomputable def systemMorphismAux [QuasiCompact pX] :
+noncomputable def systemMorphismAux [AlgebraicGeometry.QuasiCompact pX] :
     (Over.map ((homOfLE hX).op) ⋙ imageSystem GX) ⟶
       (Over.map ((homOfLE hY).op) ⋙ imageSystem GY) where
   app := stageMorphismAux hf hh₁ hh₂
@@ -644,7 +649,7 @@ noncomputable def systemMorphismAux [QuasiCompact pX] :
 include h hf hh₁ hh₂ in
 /-- **Stacks Project, Tag 0CNR, existence**, reduced to its one external input: a morphism
 `X_{i₀} ⟶ V` over `S_{i₂}` inducing `X ⟶ Y ⟶ V`. -/
-theorem nonempty_morphismAt_of_hom_model [QuasiCompact pX] :
+theorem nonempty_morphismAt_of_hom_model [AlgebraicGeometry.QuasiCompact pX] :
     Nonempty (MorphismAt D f GX GY i₀ hX hY) := by
   refine ⟨systemMorphismAux hf hh₁ hh₂, fun j ↦ ?_, fun j ↦ ?_⟩
   · change stageMorphismAux hf hh₁ hh₂ j ≫ _ ≫ _ = _
@@ -653,7 +658,7 @@ theorem nonempty_morphismAt_of_hom_model [QuasiCompact pX] :
     change ((stageMap GX ((Over.map ((homOfLE hX).op)).obj j)).toImage ≫
         stageMorphismAux hf hh₁ hh₂ j) ≫ _ =
       (f ≫ (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).toImage) ≫ _
-    rw [Category.assoc, stageMorphismAux_imageι, Category.assoc, Scheme.Hom.toImage_imageι]
+    rw [Category.assoc, stageMorphismAux_imageι, Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
     exact toImage_comp_stageHomAux hf hh₁ hh₂ j
 
 end Construction
@@ -663,6 +668,7 @@ end LimitNoetherianSituation
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace LimitNoetherianSituation
 
@@ -670,7 +676,7 @@ open GoodDiagram
 
 variable {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
   {D : LimitNoetherianSituation.{v, u} I}
-  {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+  {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
   {f : X ⟶ Y} {GX : GoodDiagram D pX} {GY : GoodDiagram D pY}
   {i₀ : I} {hX : GX.index ≤ i₀} {hY : GY.index ≤ i₀}
 
@@ -706,7 +712,7 @@ lemma toImage_comp_snd (M : MorphismAt D f GX GY i₀ hX hY) (j : Over (op i₀)
   rw [reassoc_of% (M.induces j)]
   change f ≫ (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).toImage ≫
     (stageMap GY ((Over.map ((homOfLE hY).op)).obj j)).imageι ≫ pullback.snd _ _ = _
-  rw [Scheme.Hom.toImage_imageι_assoc, stageMap_snd]
+  rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, stageMap_snd]
 
 end MorphismAt
 
@@ -717,10 +723,10 @@ systems of images on a sufficiently late common tail.
 `AlgebraicGeometry.LimitNoetherianSituation.exists_morphismAt` discharges `hGX`; this form is
 stated here because Tag 0CNQ is proved in a module above this one. -/
 theorem exists_morphismAt_of_isLimit (D : LimitNoetherianSituation.{v, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (hGX : IsLimit (GoodDiagram.imageCone GX)) :
     ∃ (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀),
@@ -732,11 +738,11 @@ theorem exists_morphismAt_of_isLimit (D : LimitNoetherianSituation.{v, u} I)
   have _ : ∀ j, QuasiSeparatedSpace
       ((Over.map ((homOfLE h₁').op) ⋙ imageSystem GX).obj j) :=
     GX.quasiSeparatedSpace_imageSystem h₁'
-  have _ : ∀ {j k : Over (op i')} (a : j ⟶ k), IsAffineHom
+  have _ : ∀ {j k : Over (op i')} (a : j ⟶ k), AlgebraicGeometry.IsAffineHom
       ((Over.map ((homOfLE h₁').op) ⋙ imageSystem GX).map a) :=
     GX.isAffineHom_imageSystem h₁'
-  have _ : LocallyOfFiniteType GY.modelMap := GY.locallyOfFiniteType
-  have _ : LocallyOfFinitePresentation GY.modelMap := inferInstance
+  have _ : AlgebraicGeometry.LocallyOfFiniteType GY.modelMap := GY.locallyOfFiniteType
+  have _ : AlgebraicGeometry.LocallyOfFinitePresentation GY.modelMap := inferInstance
   have _ := GX.isSchemeTheoreticallyDominant_whisker h₁'
   obtain ⟨j₀, g, hg₁, hg₂⟩ :=
     Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation_of_dominant_slice
@@ -750,7 +756,7 @@ theorem exists_morphismAt_of_isLimit (D : LimitNoetherianSituation.{v, u} I)
             (stageMap GX ((Over.map ((homOfLE h₁').op)).obj j)).imageι ≫
               pullback.fst _ _ ≫ D.system.map (j.hom ≫ (homOfLE h₂').op) =
           (f ≫ GY.toModel) ≫ GY.modelMap
-        rw [Scheme.Hom.toImage_imageι_assoc, stageMap_fst_assoc, D.limitCone.w,
+        rw [AlgebraicGeometry.Scheme.Hom.toImage_imageι_assoc, stageMap_fst_assoc, D.limitCone.w,
           Category.assoc, ← GY.commutes, ← Category.assoc, hf])
   refine ⟨unop j₀.left, h₁'.trans (leOfHom j₀.hom.unop),
     h₂'.trans (leOfHom j₀.hom.unop), ?_⟩
@@ -769,7 +775,7 @@ every sufficiently late stage.
 
 `AlgebraicGeometry.LimitNoetherianSituation.eventually_eq_morphismAt` discharges `hGX`. -/
 theorem eventually_eq_morphismAt_of_isLimit
-    (D : LimitNoetherianSituation.{v, u} I) {X Y : Scheme.{u}}
+    (D : LimitNoetherianSituation.{v, u} I) {X Y : AlgebraicGeometry.Scheme.{u}}
     {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
@@ -784,10 +790,10 @@ theorem eventually_eq_morphismAt_of_isLimit
   have _ : ∀ j, CompactSpace
       ((Over.map ((homOfLE hX).op) ⋙ imageSystem GX).obj j) :=
     GX.compactSpace_imageSystem hX
-  have _ : ∀ {j k : Over (op i₀)} (a : j ⟶ k), IsAffineHom
+  have _ : ∀ {j k : Over (op i₀)} (a : j ⟶ k), AlgebraicGeometry.IsAffineHom
       ((Over.map ((homOfLE hX).op) ⋙ imageSystem GX).map a) :=
     GX.isAffineHom_imageSystem hX
-  have _ : LocallyOfFiniteType GY.modelMap := GY.locallyOfFiniteType
+  have _ : AlgebraicGeometry.LocallyOfFiniteType GY.modelMap := GY.locallyOfFiniteType
   have _ := GX.isSchemeTheoreticallyDominant_whisker hX
   obtain ⟨k, hik, hjk, hk⟩ :=
     Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant_slice
@@ -827,3 +833,4 @@ theorem eventually_eq_morphismAt_of_isLimit
 end LimitNoetherianSituation
 
 end AlgebraicGeometry
+end Stacks

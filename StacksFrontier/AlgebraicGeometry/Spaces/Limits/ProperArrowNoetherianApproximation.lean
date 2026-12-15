@@ -82,13 +82,15 @@ Nothing here is registered.
 * [Stacks Project, Tag 0CP9](https://stacks.math.columbia.edu/tag/0CP9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Tails of a directed set -/
 
@@ -143,11 +145,11 @@ end Tail
 
 section Integers
 
-variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The presheaf represented by the identity of the base is the terminal presheaf. -/
 def yonedaOverIdIsoTerminalOverIntegers :
-    yoneda.obj (Over.mk (𝟙 (B.obj hZ))) ≅ ⊤_ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
+    yoneda.obj (Over.mk (𝟙 (B.obj hZ))) ≅ ⊤_ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u) :=
   ((Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _).uniqueUpToIso terminalIsTerminal
 
 variable {B hZ}
@@ -157,41 +159,41 @@ quasi-compact and locally Noetherian** (Stacks 06G4 and 04ZK over the Noetherian
 with finite type read through `AlgebraicGeometry.Space.viewOverIntegers` as in
 `AlgebraicGeometry.Space.NoetherianApproximation`. -/
 theorem isFinitePresentation_terminal_of_isFiniteType_viewOverIntegers {F :
-  ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
-    (hF : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ F)
-    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ F)
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ
-      (terminal.from (viewOverIntegers B (⊤_ Scheme.{u}) hZ hZ F))) :
-    IsFinitePresentation B (⊤_ Scheme.{u}) hZ (terminal.from F) ∧
-      IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ F ∧
-      HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ F
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) := by
+  ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
+    (hF : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F)
+    (hqs : IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F)
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (terminal.from (viewOverIntegers B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ F))) :
+    IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from F) ∧
+      IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F ∧
+      HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ F
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := by
   -- the isomorphism to the terminal presheaf has any such property of schemes
-  have hiso (Q : MorphismProperty Scheme.{u}) [Q.IsMultiplicative] [Q.IsStableUnderBaseChange] :
+  have hiso (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) [Q.IsMultiplicative] [Q.IsStableUnderBaseChange] :
       (Q.inverseImage (BigFppfOver.toScheme B _ hZ)).presheaf
         (yonedaOverIdIsoTerminalOverIntegers B hZ).hom :=
     have := MorphismProperty.IsStableUnderBaseChange.respectsIso (P := Q)
     presheaf_of_isIso B _ hZ (MorphismProperty.RespectsIso.inverseImage _ _)
       (fun U => by simpa using Q.id_mem _) _
   -- the terminal presheaf is represented by the terminal scheme, which is locally Noetherian
-  have hN₀ : IsLocallyNoetherian (⊤_ Scheme.{u}) := by
+  have hN₀ : AlgebraicGeometry.IsLocallyNoetherian (⊤_ AlgebraicGeometry.Scheme.{u}) := by
     have : IsNoetherianRing (ULift.{u} ℤ) :=
       isNoetherianRing_of_ringEquiv ℤ ULift.ringEquiv.symm
-    exact LocallyOfFiniteType.isLocallyNoetherian
-      (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
-  have hN : HasEtaleLocalProperty B (⊤_ Scheme.{u}) hZ (⊤_
-    ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
-      (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
+    exact AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+      (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv
+  have hN : HasEtaleLocalProperty B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (⊤_
+    ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) :=
     ⟨Over.mk (𝟙 (B.obj hZ)), (yonedaOverIdIsoTerminalOverIntegers B hZ).hom,
-      hiso (@Surjective.{u}), hiso (@Etale.{u}),
+      hiso (@AlgebraicGeometry.Surjective.{u}), hiso (@AlgebraicGeometry.Etale.{u}),
       hN₀⟩
-  have hqc₀ : IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ (⊤_
-    ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
+  have hqc₀ : IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (⊤_
+    ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) :=
     isQuasiCompactSpace_of_iso B _ hZ (yonedaOverIdIsoTerminalOverIntegers B hZ)
       (isQuasiCompactSpace_yoneda_of_isAffine B _ hZ (Over.mk (𝟙 (B.obj hZ)))
-        (IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv))
+        (AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv))
   let e := viewOverIntegersOfTerminalIso F
-  have hft : IsFiniteType B (⊤_ Scheme.{u}) hZ (terminal.from F) :=
+  have hft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (terminal.from F) :=
     ⟨(isLocallyOfFiniteType_terminal_iff_of_iso B _ hZ e).mp h.1, by
       rw [show terminal.from F = e.inv ≫ terminal.from _ from terminal.hom_ext _ _]
       exact (isQuasiCompact_isIso_comp_iff B _ hZ e.inv _).2 h.2⟩
@@ -208,13 +210,13 @@ end Integers
 
 section TailSituations
 
-variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B : BigFppfSite.{u}} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [Nonempty I] [IsDirected I (· ≤ ·)]
 
 /-- The tail `j ≥ i₁` of a Noetherian limit system, as a descent situation. -/
 def NoetherianLimitSystem.tailDescentSituation (N : NoetherianLimitSystem B _ hZ hZ I) (i₁ : I) :
     haveI := isDirected_tail i₁
-    DescentSituation B (⊤_ Scheme.{u}) hZ hZ {j : I // i₁ ≤ j} :=
+    DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ {j : I // i₁ ≤ j} :=
   haveI := isDirected_tail i₁
   haveI := final_tailInclusion i₁
   { system := (tailInclusion i₁).op ⋙ N.system
@@ -230,7 +232,7 @@ def NoetherianLimitSystem.tailDescentSituation (N : NoetherianLimitSystem B _ hZ
 namespace GoodDiagram
 
 variable {N : NoetherianLimitSystem B _ hZ hZ I}
-  {X : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ N.limitCone.pt}
+  {X : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {f : X ⟶ N.limitCone.pt}
   (G : GoodDiagram B _ hZ hZ N f)
 
 /-- The members of the system of scheme-theoretic images of a good diagram with quasi-separated
@@ -249,7 +251,7 @@ descent situation, when the model is quasi-separated and `X` is the limit of the
 def tailDescentSituation (hX : IsAlgebraicSpace B _ hZ X)
     (hW : IsAbsolutelyQuasiSeparated B _ hZ hZ G.model) (hG : IsLimit (imageCone G)) :
     haveI := isDirected_tail G.index
-    DescentSituation B (⊤_ Scheme.{u}) hZ hZ {j : I // G.index ≤ j} :=
+    DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ {j : I // G.index ≤ j} :=
   haveI := isDirected_tail G.index
   haveI := initial_tailOver G.index
   { system := tailOver G.index ⋙ imageSystem G
@@ -312,15 +314,15 @@ theorem isFinitePresentation_tailDescentHom_app (hX : IsAlgebraicSpace B _ hZ X)
 
 /-- The good diagram `X ⟶ W ⟶ B_i` of a closed immersion `ι : X ⟶ X'`, with `X' ⟶ B` the base
 change of a model `w : W₀ ⟶ B_j` and `W` its base change to a later stage `i`. -/
-def ofIsPullback {X' W₀ : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {ι : X ⟶ X'}
+def ofIsPullback {X' W₀ : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {ι : X ⟶ X'}
     (hι : IsClosedImmersion B _ hZ ι) {p : X' ⟶ N.limitCone.pt} (hιp : ι ≫ p = f) {j i : I}
     (hji : j ≤ i) {w : W₀ ⟶ N.system.obj (op j)} {q : X' ⟶ W₀}
     (hsq : IsPullback q p w (N.limitCone.π.app (op j)))
-    (hW : IsAlgebraicSpace B _ hZ (pullback (N.system.map (homOfLE hji).op) w))
+    (hW : IsAlgebraicSpace B _ hZ (Limits.pullback (N.system.map (homOfLE hji).op) w))
     (hft : IsFiniteType B _ hZ (pullback.fst (N.system.map (homOfLE hji).op) w)) :
     GoodDiagram B _ hZ hZ N f where
   index := i
-  model := pullback (N.system.map (homOfLE hji).op) w
+  model := Limits.pullback (N.system.map (homOfLE hji).op) w
   model_isAlgebraicSpace := hW
   modelMap := pullback.fst _ _
   toModel := ι ≫ pullback.lift _ _
@@ -350,11 +352,11 @@ end TailSituations
 
 section Assembly
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- The base change of `w` along `a` is proper if and only if its comparison map to the base
 change of the identity is. -/
-theorem isProper_pullback_map_id_iff {A S W : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+theorem isProper_pullback_map_id_iff {A S W : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     (hA : IsAlgebraicSpace B _ hZ A) (hS : IsAlgebraicSpace B _ hZ S)
     (hW : IsAlgebraicSpace B _ hZ W) (a : A ⟶ S) (w : W ⟶ S) :
     IsProper B _ hZ (pullback.map a w a (𝟙 S) (𝟙 _) w (𝟙 _) (by simp) (by simp)) ↔
@@ -373,7 +375,7 @@ theorem isProper_pullback_map_id_iff {A S W : (BigFppfOver B (⊤_ Scheme.{u}) h
 
 /-- A model `W₀ ⟶ T` of `p : X' ⟶ Y`, given as an isomorphism of `p` with the base change of
 `W₀` along `πL : L ⟶ T` for `Y ≅ L`, makes `p` the base change of `W₀ ⟶ T`. -/
-theorem isPullback_of_iso_overPullback {X' Y L T : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
+theorem isPullback_of_iso_overPullback {X' Y L T : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u}
     {p : X' ⟶ Y} {eL : Y ≅ L} {πL : L ⟶ T} {π : Y ⟶ T} (hπ : eL.hom ≫ πL = π) {W₀ : Over T}
     (e₀ : Over.mk (p ≫ eL.hom) ≅ (Over.pullback πL).obj W₀) :
     IsPullback (e₀.hom.left ≫ pullback.fst W₀.hom πL) p W₀.hom π := by
@@ -390,7 +392,7 @@ theorem isPullback_of_iso_overPullback {X' Y L T : (BigFppfOver B (⊤_ Scheme.{
 /-- The base change of a model `W₀ ⟶ T` of a proper morphism `p : X' ⟶ Y` along
 `πL : L ⟶ T`, for `Y ≅ L`, is proper. -/
 theorem isProper_pullback_fst_of_iso_overPullback
-    {X' Y L T : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {p : X' ⟶ Y} (eL : Y ≅ L)
+    {X' Y L T : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u} {p : X' ⟶ Y} (eL : Y ≅ L)
     {πL : L ⟶ T} {W₀ : Over T} (e₀ : Over.mk (p ≫ eL.hom) ≅ (Over.pullback πL).obj W₀)
     (hp : IsProper B _ hZ p) : IsProper B _ hZ (pullback.fst πL W₀.hom) := by
   refine isProper_of_arrowIso B _ hZ p _
@@ -407,19 +409,19 @@ inputs about Stacks 07SU, the W-systems `hW` and the choice `hconv` of an approx
 algebraic space over `ℤ` has a Noetherian approximation whose system satisfies `Conv`. The other
 inputs are those of `AlgebraicGeometry.Space.exists_descentSituation_arrow_of_approximations`. -/
 theorem exists_descentSituation_arrow_of_convNoetherianApproximation
-    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
       → Prop)
-    (Conv' : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (Conv' : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
       → Prop)
-    (h07SU : ∀ Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
+    (h07SU : ∀ Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
       IsQuasiCompactSpace B _ hZ Y → IsAbsolutelyQuasiSeparated B _ hZ hZ Y →
       ∃ A : NoetherianApproximation B _ hZ hZ Y, letI := A.preorder; Conv A.diagram)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -428,7 +430,7 @@ theorem exists_descentSituation_arrow_of_convNoetherianApproximation
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h07SK : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) →
       (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       (∀ j, IsQuasiCompactSpace B _ hZ (D.obj j)) →
@@ -438,11 +440,11 @@ theorem exists_descentSituation_arrow_of_convNoetherianApproximation
           IsFinitePresentation B _ hZ Yⱼ.hom ∧
           Nonempty (Y ≅ (Over.pullback (limit.π D j)).obj Yⱼ))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -456,23 +458,23 @@ theorem exists_descentSituation_arrow_of_convNoetherianApproximation
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
     (h0CP9 : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : NoetherianLimitSystem B _ hZ hZ I), Conv D.system →
-      ∀ {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
+      ∀ {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
         GoodDiagram B _ hZ hZ D f),
         IsAlgebraicSpace B _ hZ X → Nonempty (IsLimit (GoodDiagram.imageCone G)))
     (hTail : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (i₁ : I),
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (i₁ : I),
       Conv D → Conv' ((tailInclusion i₁).op ⋙ D))
     (hImage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : NoetherianLimitSystem B _ hZ hZ I) {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
+      (D : NoetherianLimitSystem B _ hZ hZ I) {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
         {f : X ⟶ D.limitCone.pt}
       (G : GoodDiagram B _ hZ hZ D f), Conv D.system →
         Conv' (tailOver G.index ⋙ GoodDiagram.imageSystem G))
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -513,12 +515,12 @@ theorem exists_descentSituation_arrow_of_convNoetherianApproximation
       (isProper_pullback_fst_of_iso_overPullback hZ eL e₀ (ht _).1))
     (isFiniteType_of_isFinitePresentation B _ hZ hW₀fp).1
   set e : op i₁ ⟶ op j₀ := (homOfLE hi₁).op
-  have hWalg : IsAlgebraicSpace B _ hZ (pullback (D.map e) W₀.hom) :=
+  have hWalg : IsAlgebraicSpace B _ hZ (Limits.pullback (D.map e) W₀.hom) :=
     isAlgebraicSpace_pullback B _ hZ _ _ (A.isAlgebraicSpace _) hW₀ (A.isAlgebraicSpace _)
   have hmodel : IsProper B _ hZ (pullback.fst (D.map e) W₀.hom) :=
     (isProper_pullback_map_id_iff hZ (A.isAlgebraicSpace _) (A.isAlgebraicSpace _) hW₀ _ _).1
       hprop
-  have hWqs : IsAbsolutelyQuasiSeparated B _ hZ hZ (pullback (D.map e) W₀.hom) :=
+  have hWqs : IsAbsolutelyQuasiSeparated B _ hZ hZ (Limits.pullback (D.map e) W₀.hom) :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B _ hZ hZ hWalg
       (A.isAbsolutelyQuasiSeparated _) (isQuasiSeparated_of_isSeparated B _ hZ hmodel.1)
   let N : NoetherianLimitSystem B _ hZ hZ A.I :=
@@ -567,21 +569,21 @@ standing convention of Section 70.2 (tag 07SD), read as an abstract property `Co
 The systems produced are a tail of the approximation of `Y` and the system of scheme-theoretic
 images over that tail; `hTail` and `hImage` say what is known of `Conv'` for such systems. -/
 theorem exists_descentSituation_arrow_of_approximations
-    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
       → Prop)
-    (Conv' : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (Conv' : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
       → Prop)
     (hW : ElementaryChart.HasWSystems B hZ)
-    (hconv : ∀ Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
+    (hconv : ∀ Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
       IsQuasiCompactSpace B _ hZ Y →
       IsAbsolutelyQuasiSeparated B _ hZ hZ Y → HasNoetherianApproximation B _ hZ hZ Y →
       ∃ A : NoetherianApproximation B _ hZ hZ Y, letI := A.preorder; Conv A.diagram)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -590,7 +592,7 @@ theorem exists_descentSituation_arrow_of_approximations
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h07SK : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) →
       (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       (∀ j, IsQuasiCompactSpace B _ hZ (D.obj j)) →
@@ -600,11 +602,11 @@ theorem exists_descentSituation_arrow_of_approximations
           IsFinitePresentation B _ hZ Yⱼ.hom ∧
           Nonempty (Y ≅ (Over.pullback (limit.π D j)).obj Yⱼ))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -618,23 +620,23 @@ theorem exists_descentSituation_arrow_of_approximations
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
     (h0CP9 : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : NoetherianLimitSystem B _ hZ hZ I), Conv D.system →
-      ∀ {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
+      ∀ {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
         GoodDiagram B _ hZ hZ D f),
         IsAlgebraicSpace B _ hZ X → Nonempty (IsLimit (GoodDiagram.imageCone G)))
     (hTail : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (i₁ : I),
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (i₁ : I),
       Conv D → Conv' ((tailInclusion i₁).op ⋙ D))
     (hImage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : NoetherianLimitSystem B _ hZ hZ I) {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
+      (D : NoetherianLimitSystem B _ hZ hZ I) {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
         {f : X ⟶ D.limitCone.pt}
       (G : GoodDiagram B _ hZ hZ D f), Conv D.system →
         Conv' (tailOver G.index ⋙ GoodDiagram.imageSystem G))
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -660,19 +662,19 @@ The hypotheses beyond the source's are the inputs of
 and 0CP9 under the convention of Section 70.2 read as `Conv` (`h07SK`, `h08K1`, `h0CP9`). There
 is no bound on the index set. -/
 theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_approximations
-    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
       → Prop)
     (hW : ElementaryChart.HasWSystems B hZ)
-    (hconv : ∀ Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
+    (hconv : ∀ Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
       IsQuasiCompactSpace B _ hZ Y →
       IsAbsolutelyQuasiSeparated B _ hZ hZ Y → HasNoetherianApproximation B _ hZ hZ Y →
       ∃ A : NoetherianApproximation B _ hZ hZ Y, letI := A.preorder; Conv A.diagram)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -681,7 +683,7 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_approximations
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h07SK : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) →
       (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       (∀ j, IsQuasiCompactSpace B _ hZ (D.obj j)) →
@@ -691,11 +693,11 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_approximations
           IsFinitePresentation B _ hZ Yⱼ.hom ∧
           Nonempty (Y ≅ (Over.pullback (limit.π D j)).obj Yⱼ))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -709,15 +711,15 @@ theorem exists_isLimit_isProper_isFinitePresentation_arrow_of_approximations
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
     (h0CP9 : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : NoetherianLimitSystem B _ hZ hZ I), Conv D.system →
-      ∀ {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
+      ∀ {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
         GoodDiagram B _ hZ hZ D f),
         IsAlgebraicSpace B _ hZ X → Nonempty (IsLimit (GoodDiagram.imageCone G)))
-    {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
+    {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (hX : IsAlgebraicSpace B _ hZ X) (hY :
       IsAlgebraicSpace B _ hZ Y)
     (f : X ⟶ Y) (hf : IsProper B _ hZ f) (hYqc : IsQuasiCompactSpace B _ hZ Y)
     (hYqs : IsAbsolutelyQuasiSeparated B _ hZ hZ Y) :
     ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-      (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+      (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
       (eX : DX.limitCone.pt ≅ X) (eY : DY.limitCone.pt ≅ Y),
       (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
         eX.hom ≫ f ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -742,19 +744,19 @@ and two consequences of the convention for the systems the proof produces: that 
 tail of a system (`hTail`) and to the system of scheme-theoretic images of Stacks 0CP9 over a tail
 (`hImage`). -/
 theorem exists_descentSituation_arrow_conv_of_approximations
-    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
+    (Conv : ∀ {J : Type u} [Category.{u} J], (J ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u))
       → Prop)
     (hW : ElementaryChart.HasWSystems B hZ)
-    (hconv : ∀ Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
+    (hconv : ∀ Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B _ hZ Y →
       IsQuasiCompactSpace B _ hZ Y →
       IsAbsolutelyQuasiSeparated B _ hZ hZ Y → HasNoetherianApproximation B _ hZ hZ Y →
       ∃ A : NoetherianApproximation B _ hZ hZ Y, letI := A.preorder; Conv A.diagram)
-    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
+    (h0A0W : ∀ {X Y : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (_ : IsAlgebraicSpace B _ hZ
       X) (_ : IsAlgebraicSpace B _ hZ Y)
       (f : X ⟶ Y) (_ : IsProper B _ hZ f) (_ : IsQuasiCompactSpace B _ hZ Y)
       (_ : IsAbsolutelyQuasiSeparated B _ hZ B.contains_terminal Y),
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·)) (_ : Nonempty I)
-        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
+        (D : Iᵒᵖ ⥤ ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (t : D ⟶ (Functor.const
           Iᵒᵖ).obj Y) (π : (Functor.const Iᵒᵖ).obj X ⟶ D),
         (∀ i, IsAlgebraicSpace B _ hZ (D.obj i)) ∧
         (∀ i, IsProper B _ hZ (t.app i) ∧ IsFinitePresentation B _ hZ (t.app i)) ∧
@@ -763,7 +765,7 @@ theorem exists_descentSituation_arrow_conv_of_approximations
         π ≫ t = (Functor.const Iᵒᵖ).map f ∧
         Nonempty (IsLimit (Cone.mk X π)))
     (h07SK : ∀ {J : Type u} [Category.{u} J] [IsCofiltered J] (D : J ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ j, IsAlgebraicSpace B _ hZ (D.obj j)) →
       (∀ {i j : J} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       (∀ j, IsQuasiCompactSpace B _ hZ (D.obj j)) →
@@ -773,11 +775,11 @@ theorem exists_descentSituation_arrow_conv_of_approximations
           IsFinitePresentation B _ hZ Yⱼ.hom ∧
           Nonempty (Y ≅ (Over.pullback (limit.π D j)).obj Yⱼ))
     (h08K1 : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)), Conv D →
       (∀ i : I, IsAlgebraicSpace B _ hZ (D.obj (op i))) →
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j), IsAffineHom B _ hZ (D.map g)) →
       IsAlgebraicSpace B _ hZ (limit D) →
-      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
+      ∀ (i₀ : I) {X₀ Y₀ : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} (a : X₀ ⟶ D.obj (op i₀))
         (b : Y₀ ⟶ D.obj (op i₀)) (f₀ : X₀ ⟶ Y₀)
         (hf₀ : f₀ ≫ b = a), IsAlgebraicSpace B _ hZ X₀ → IsAlgebraicSpace B _ hZ Y₀ →
         IsQuasiCompactSpace B _ hZ (D.obj (op i₀)) →
@@ -791,23 +793,23 @@ theorem exists_descentSituation_arrow_conv_of_approximations
           (D.map (homOfLE hi).op) b (𝟙 _) f₀ (𝟙 _) (by simp) (by simp [hf₀])))
     (h0CP9 : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
       (D : NoetherianLimitSystem B _ hZ hZ I), Conv D.system →
-      ∀ {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
+      ∀ {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)} {f : X ⟶ D.limitCone.pt} (G :
         GoodDiagram B _ hZ hZ D f),
         IsAlgebraicSpace B _ hZ X → Nonempty (IsLimit (GoodDiagram.imageCone G)))
     (hTail : ∀ {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : Iᵒᵖ ⥤
-      ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (i₁ : I),
+      ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)) (i₁ : I),
       Conv D → Conv ((tailInclusion i₁).op ⋙ D))
     (hImage : ∀ {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-      (D : NoetherianLimitSystem B _ hZ hZ I) {X : ((BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
+      (D : NoetherianLimitSystem B _ hZ hZ I) {X : ((BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)}
         {f : X ⟶ D.limitCone.pt}
       (G : GoodDiagram B _ hZ hZ D f), Conv D.system →
         Conv (tailOver G.index ⋙ GoodDiagram.imageSystem G)) :
-    ∀ (U : BigFppfOver B (⊤_ Scheme.{u}) hZ),
-      IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
-      ∀ {X' : AlgebraicSpaces B (⊤_ Scheme.{u}) hZ}
+    ∀ (U : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ),
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ hZ).obj U) →
+      ∀ {X' : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ}
         (f' : X' ⟶ representedAlgebraicSpace B _ hZ U), IsProper B _ hZ f'.hom →
       ∃ (I : Type u) (_ : Preorder I) (_ : IsDirected I (· ≤ ·))
-        (DX DY : DescentSituation B (⊤_ Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
+        (DX DY : DescentSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ I) (φ : DX.system ⟶ DY.system)
         (eX : DX.limitCone.pt ≅ X'.obj) (eY : DY.limitCone.pt ≅ yoneda.obj U),
         (∀ i : I, DX.limitCone.π.app (op i) ≫ φ.app (op i) =
           eX.hom ≫ f'.hom ≫ eY.inv ≫ DY.limitCone.π.app (op i)) ∧
@@ -825,3 +827,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

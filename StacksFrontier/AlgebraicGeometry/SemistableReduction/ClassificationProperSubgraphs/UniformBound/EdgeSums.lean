@@ -19,9 +19,11 @@ indices.
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 lemma sum_if_fin_val_eq {t : ℕ} (n : ℕ) (hn : n < t)
     (f : Fin t → ℤ) :
@@ -273,3 +275,4 @@ private lemma sum_edge_C_penultimate {t : ℕ} (ht : 2 < t) (f : Fin t → ℤ) 
       ring
 
 end AlgebraicGeometry.NumericalType
+end Stacks

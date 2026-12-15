@@ -87,7 +87,7 @@ attribute [local instance] isIntegral_integralComponentAt
 /-- A height-one prime of `A`, as a prime ideal of height one. This is the index type of
 `Stacks.Chow.heightOnePrimeEquivIntermediatePoint` and of the identifications attached to it. -/
 def heightOnePrimeIdeal {A : Type u} [CommRing A] (𝔮 : HeightOnePrime A) :
-    {q : Ideal A // q.IsPrime ∧ q.height = 1} :=
+    {q : _root_.Ideal A // q.IsPrime ∧ q.height = 1} :=
   ⟨𝔮.val.asIdeal, 𝔮.val.isPrime, 𝔮.property⟩
 
 variable {X : Scheme.{u}}
@@ -119,7 +119,7 @@ theorem localizationEquivStalkOfHeightOnePrime_algebraMap {x : X}
 
 section Compatibility
 
-variable [IsIntegral X]
+variable [AlgebraicGeometry.IsIntegral X]
 
 /-- **The identification `A_𝔮 ≅ 𝒪_{X, z}` is compatible with the two structure maps into
 `Frac(A) = R(X)`.** Both are maps out of a localization of `A` extending `A → Frac(A)`, so they
@@ -160,7 +160,7 @@ end Compatibility
 
 section SymbolComparison
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- **The tame symbol at the point cut out by a height-one prime is the tame symbol of the
 localization.** Let `x` be a point of an integral, locally Noetherian scheme, let `𝔮` be a
@@ -252,7 +252,7 @@ theorem pointClosureFunctionFieldEquiv_eq_functionFieldIntegralComponentEquiv (z
     pointClosureFunctionFieldEquiv z f = functionFieldIntegralComponentEquiv z f :=
   rfl
 
-variable [IsIntegral X] [IsLocallyNoetherian X]
+variable [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- The integral component at a point of a locally Noetherian scheme is locally Noetherian, its
 inclusion being locally of finite type. -/
@@ -269,7 +269,7 @@ theorem coheight_closurePointOfHeightOnePrime {x : X}
     (hdim : ringKrullDim (X.presheaf.stalk x) = 2)
     (𝔮 : HeightOnePrime (X.presheaf.stalk x)) :
     coheight (closurePointOfHeightOnePrime 𝔮) = 1 := by
-  have himm : IsImmediateSpecialization (pointOfHeightOnePrime 𝔮) x :=
+  have himm : TopologicalSpace.IsImmediateSpecialization (pointOfHeightOnePrime 𝔮) x :=
     isImmediateSpecialization_intermediatePointOfHeightOnePrime hdim (heightOnePrimeIdeal 𝔮)
   have hgen : (integralComponentAt (pointOfHeightOnePrime 𝔮)).subschemeι
         (genericPoint (integralComponentAt (pointOfHeightOnePrime 𝔮)).subscheme) =
@@ -302,7 +302,7 @@ theorem coheight_closurePointOfHeightOnePrime {x : X}
     · exact Or.inl (hinj _ _ (h.trans hgen.symm))
     · exact Or.inr (hinj _ _ h)
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- **The two identifications of `A ⧸ 𝔮` with the local ring at `x` of the prime divisor cut out
 by `𝔮` are compatible with the identifications of their fraction fields.** This is the square
 that `Stacks.Chow.ordFrac_ringEquiv` consumes; checked on the class of a germ at `x`, where both
@@ -429,7 +429,7 @@ theorem fracTameSymbolOrderAt_canonical_eq_ord_tameSymbolAtCoheightOne {x : X}
     heightOneOrd_eq_ord_integralComponentAt, hval]
   rfl
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] in
 /-- The tame symbol, read as a rational function on `Z_ξ` in the `Stacks.Chow.rationalFunctions`
 spelling that `Stacks.Chow.KeyFormulaData` uses, is the one read through
 `Stacks.Chow.functionFieldIntegralComponentEquiv`. -/

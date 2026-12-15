@@ -72,16 +72,18 @@ right.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8), the structure map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- **The base-changed chart of a composite, as an index of the one-step limit attached to a pair
@@ -119,7 +121,7 @@ theorem smallBaseChangeComp_smallEtaleRingedToposHom_representable (f : X ⟶ Y)
     (hfg : yoneda.relativelyRepresentable (f ≫ g).hom)
     (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) (W : SmallEtale B S hS Z.obj)
     (α : (smallEtaleDirectImage B S hS g ⋙
-      Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z.obj) (op W)).obj
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Z.obj) (op W)).obj
       ((smallEtaleDirectImage B S hS f).obj F)) :
     F.obj.map ((smallBaseChangeComp B S hS f g hf hg hfg).hom.app W).op
         (((smallEtaleRingedToposHom_representable B S hS (f ≫ g) hfg).hom.app F).hom.app
@@ -198,25 +200,25 @@ theorem smallBaseChangeComp_smallEtaleRingedToposHom_compRingIso (f : X ⟶ Y) (
       (SmallEtale.topology B S hS Z.obj) R (smallToposMorphismTypeU_comp B S hS f g)
   have e0 : (pushforwardCommRingCompIso (smallEtaleRingedToposHom B S hS f).toToposHom
         (smallEtaleRingedToposHom B S hS g).toToposHom R).hom.hom.app (op W) a = a :=
-    Sheaf.hom_congr_app_apply hcompIso (op W) a
+    CategoryTheory.Sheaf.hom_congr_app_apply hcompIso (op W) a
   have e1 : ((smallEtaleRingedToposHom_compRingIso B S hS f g).hom.app R).hom.app (op W)
         ((pushforwardCommRingCompIso (smallEtaleRingedToposHom B S hS f).toToposHom
           (smallEtaleRingedToposHom B S hS g).toToposHom R).hom.hom.app (op W) a) =
       ((smallToposMorphismTypeU_comp B S hS f g).hom.app
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj R)).hom.app (op W) a :=
-    (Sheaf.hom_congr_app_apply hcomp (op W) _).trans
+    (CategoryTheory.Sheaf.hom_congr_app_apply hcomp (op W) _).trans
       (congrArg (((smallToposMorphismTypeU_comp B S hS f g).hom.app
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj R)).hom.app (op W)) e0)
-  have e2 := Sheaf.hom_congr_app_apply
+  have e2 := CategoryTheory.Sheaf.hom_congr_app_apply
     (smallEtaleRingedToposHom_representableRing_forget B S hS (f ≫ g) hfg R) (op W)
     (((smallEtaleRingedToposHom_compRingIso B S hS f g).hom.app R).hom.app (op W)
       ((pushforwardCommRingCompIso (smallEtaleRingedToposHom B S hS f).toToposHom
         (smallEtaleRingedToposHom B S hS g).toToposHom R).hom.hom.app (op W) a))
-  have e3 := Sheaf.hom_congr_app_apply
+  have e3 := CategoryTheory.Sheaf.hom_congr_app_apply
     (smallEtaleRingedToposHom_representableRing_forget B S hS g hg
       ((pushforwardCommRingFunctor (smallEtaleRingedToposHom B S hS f).toToposHom).obj R))
     (op W) a
-  have e4 := Sheaf.hom_congr_app_apply
+  have e4 := CategoryTheory.Sheaf.hom_congr_app_apply
     (smallEtaleRingedToposHom_representableRing_forget B S hS f hf R)
     (op ((smallBaseChange B S hS g hg).obj W))
     (((smallEtaleRingedToposHom_representableRing B S hS g hg).hom.app
@@ -238,3 +240,4 @@ theorem smallBaseChangeComp_smallEtaleRingedToposHom_compRingIso (f : X ⟶ Y) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

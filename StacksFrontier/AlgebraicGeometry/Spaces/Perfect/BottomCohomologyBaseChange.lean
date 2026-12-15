@@ -27,19 +27,21 @@ free kernel splitting.
   isomorphism for a bottom model whose matrix has a free kernel splitting.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullback of modules along a morphism of algebraic spaces is right exact, being a left
 adjoint. -/
@@ -66,8 +68,8 @@ theorem isIso_homologyComparison_congr {Z : AlgebraicSpaces B S hS} {f f' : Y �
     (N : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Z)) ℤ) (a : ℤ)
     [(pb f).Additive] [PreservesFiniteColimits (pb f)] [(pb f').Additive]
     [PreservesFiniteColimits (pb f')] :
-    IsIso ((pb f).homologyComparisonRightExactHomologyComparison N a) ↔
-      IsIso ((pb f').homologyComparisonRightExactHomologyComparison N a) := by
+    IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f) N a)) ↔
+      IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f') N a)) := by
   subst h
   rfl
 
@@ -113,13 +115,13 @@ theorem isIso_homologyComparison_iff_of_isIso_Q_map (f : Y ⟶ X)
     (hK' : smallEtaleModuleKFlat B S hS X
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K'))
     [IsIso (DerivedCategory.Q.map u)] (a : ℤ) :
-    IsIso ((pb f).homologyComparisonRightExactHomologyComparison K a) ↔
-      IsIso ((pb f).homologyComparisonRightExactHomologyComparison K' a) := by
+    IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f) K a)) ↔
+      IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f) K' a)) := by
   have := isIso_Q_map_pb f u hK hK'
   have : QuasiIso u := (DerivedCategory.isIso_Q_map_iff_quasiIso _ u).1 inferInstance
   have : QuasiIso (((pb f).mapHomologicalComplex (ComplexShape.up ℤ)).map u) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).1 inferInstance
-  have w := (pb f).homologyComparison_naturality_rightExactHomologyComparison a u
+  have w := (CategoryTheory.Functor.homologyComparison_naturality_rightExactHomologyComparison (pb f) a u)
   rw [← isIso_comp_left_iff ((pb f).map (HomologicalComplex.homologyMap u a)), w,
     isIso_comp_right_iff]
 
@@ -131,8 +133,8 @@ theorem isIso_homologyComparison_iff_of_iso (f : Y ⟶ X)
     (hN : smallEtaleModuleKFlat B S hS X ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj N))
     (hP : smallEtaleModuleKFlat B S hS X ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj P))
     (φ : DerivedCategory.Q.obj N ≅ DerivedCategory.Q.obj P) (a : ℤ) :
-    IsIso ((pb f).homologyComparisonRightExactHomologyComparison N a) ↔
-      IsIso ((pb f).homologyComparisonRightExactHomologyComparison P a) := by
+    IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f) N a)) ↔
+      IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f) P a)) := by
   obtain ⟨X', s, hs, g, hφ⟩ := DerivedCategory.right_fac φ.hom
   have hg : IsIso (DerivedCategory.Q.map g) := by
     rw [show DerivedCategory.Q.map g = DerivedCategory.Q.map s ≫ φ.hom by
@@ -161,32 +163,32 @@ variable {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf
 The kernel of the differential in degree `a` is split, so every additive functor preserves
 it. -/
 theorem isIso_homologyComparison (M : BottomModel K a ψ A) {r : ℕ}
-    (h : A.HasFreeKernelSplittingKernelRankStratum r) (f : Y ⟶ X) :
-    IsIso ((pb f).homologyComparisonRightExactHomologyComparison M.P a) := by
+    (h : (Matrix.HasFreeKernelSplittingKernelRankStratum A r)) (f : Y ⟶ X) :
+    IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb f) M.P a)) := by
   obtain ⟨U, V, W, -, h₂, h₃⟩ := h
   let O := ringedToposUnit X
-  let u : freeObjMatrixKernelSplitting O r ⟶ M.P.X a :=
-    matrixHomMatrixKernelSplitting O ψ U ≫ M.e₀.inv
-  let v : M.P.X a ⟶ freeObjMatrixKernelSplitting O r :=
-    M.e₀.hom ≫ matrixHomMatrixKernelSplitting O ψ V
-  let w : M.P.X (a + 1) ⟶ M.P.X a := M.e₁.hom ≫ matrixHomMatrixKernelSplitting O ψ W ≫ M.e₀.inv
+  let u : CategoryTheory.freeObjMatrixKernelSplitting O r ⟶ M.P.X a :=
+    CategoryTheory.matrixHomMatrixKernelSplitting O ψ U ≫ M.e₀.inv
+  let v : M.P.X a ⟶ CategoryTheory.freeObjMatrixKernelSplitting O r :=
+    M.e₀.hom ≫ CategoryTheory.matrixHomMatrixKernelSplitting O ψ V
+  let w : M.P.X (a + 1) ⟶ M.P.X a := M.e₁.hom ≫ CategoryTheory.matrixHomMatrixKernelSplitting O ψ W ≫ M.e₀.inv
   have e₂ : u ≫ M.P.d a (a + 1) = 0 := by
     rw [M.d_eq]
     simp only [u, Category.assoc, Iso.inv_hom_id_assoc]
-    rw [← Category.assoc, ← matrixHom_mul_matrixKernelSplitting, h₂,
-      matrixHom_zero_matrixKernelSplitting, zero_comp]
+    rw [← Category.assoc, ← CategoryTheory.matrixHom_mul_matrixKernelSplitting, h₂,
+      CategoryTheory.matrixHom_zero_matrixKernelSplitting, zero_comp]
   have e₃ : M.P.d a (a + 1) ≫ w + v ≫ u = 𝟙 _ := by
     rw [M.d_eq]
     simp only [u, v, w, Category.assoc, Iso.inv_hom_id_assoc]
-    rw [← Category.assoc (matrixHomMatrixKernelSplitting O ψ A),
-      ← matrixHom_mul_matrixKernelSplitting,
-      ← Category.assoc (matrixHomMatrixKernelSplitting O ψ V),
-      ← matrixHom_mul_matrixKernelSplitting,
-      ← Preadditive.comp_add, ← Preadditive.add_comp, ← matrixHom_add_matrixKernelSplitting, h₃,
-      matrixHom_one_matrixKernelSplitting, Category.id_comp, Iso.hom_inv_id]
+    rw [← Category.assoc (CategoryTheory.matrixHomMatrixKernelSplitting O ψ A),
+      ← CategoryTheory.matrixHom_mul_matrixKernelSplitting,
+      ← Category.assoc (CategoryTheory.matrixHomMatrixKernelSplitting O ψ V),
+      ← CategoryTheory.matrixHom_mul_matrixKernelSplitting,
+      ← Preadditive.comp_add, ← Preadditive.add_comp, ← CategoryTheory.matrixHom_add_matrixKernelSplitting, h₃,
+      CategoryTheory.matrixHom_one_matrixKernelSplitting, Category.id_comp, Iso.hom_inv_id]
   have :=
-    (pb f).isIso_cyclesComparison_of_splitting_rightExactHomologyComparison M.P a u v w e₂ e₃
-  exact (pb f).isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison M.P a
+    (CategoryTheory.Functor.isIso_cyclesComparison_of_splitting_rightExactHomologyComparison (pb f) M.P a u v w e₂ e₃)
+  exact (CategoryTheory.Functor.isIso_homologyComparison_of_isIso_cyclesComparison_rightExactHomologyComparison (pb f) M.P a)
 
 /-- The complex of a bottom model is K-flat with flat terms. -/
 theorem smallEtaleModuleKFlat_P (M : BottomModel K a ψ A) :
@@ -223,23 +225,25 @@ theorem isIso_homologyComparison_of_bottomModel {Z : AlgebraicSpaces B S hS}
     {a : ℤ} {m n r : ℕ} {A : Matrix (Fin m) (Fin n) (repRing U)}
     (M : BottomModel (Y := representedAlgebraicSpace B S hS U)
       ((smallEtaleDerivedModulePullback B S hS φ).obj (DerivedCategory.Q.obj N)) a (repRho U) A)
-    (hA : A.HasFreeKernelSplittingKernelRankStratum r) {Y' : AlgebraicSpaces B S hS}
+    (hA : (Matrix.HasFreeKernelSplittingKernelRankStratum A r)) {Y' : AlgebraicSpaces B S hS}
     (t : Y' ⟶ representedAlgebraicSpace B S hS U) :
     haveI : (pb (t ≫ φ)).Additive := modulePullback_additive _
     haveI := preservesFiniteColimits_pb (t ≫ φ)
-    IsIso ((pb (t ≫ φ)).homologyComparisonRightExactHomologyComparison N a) := by
+    IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb (t ≫ φ)) N a)) := by
   have : ∀ {W V : AlgebraicSpaces B S hS} (g : W ⟶ V), (pb g).Additive :=
     fun g => modulePullback_additive g
   have := @preservesFiniteColimits_pb B S hS
-  have : IsIso ((pb φ).homologyComparisonRightExactHomologyComparison N a) :=
-    (pb φ).isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison N a
+  have : IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb φ) N a)) :=
+    (CategoryTheory.Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison (pb φ) N a)
   have hN' := smallEtaleModuleKFlat_pb φ N hN
-  have : IsIso ((pb t).homologyComparisonRightExactHomologyComparison
-      (((pb φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) a) :=
+  have : IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb t)
+      (((pb φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) a)) :=
     (isIso_homologyComparison_iff_of_iso t hN' M.smallEtaleModuleKFlat_P
       ((smallEtaleDerivedModulePullbackObjQIsoOfKFlat φ N hN).symm ≪≫ M.iso) a).2
       (M.isIso_homologyComparison hA _)
-  exact Functor.isIso_homologyComparison_of_comp_rightExactHomologyComparison (pb φ) (pb t)
+  exact CategoryTheory.Functor.isIso_homologyComparison_of_comp_rightExactHomologyComparison (pb φ) (pb t)
     (pb (t ≫ φ)) (modulePullbackCompIso B S hS t φ) N a
 
 end AlgebraicGeometry.Space
+end
+end Stacks

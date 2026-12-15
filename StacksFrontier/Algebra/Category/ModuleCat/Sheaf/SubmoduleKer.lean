@@ -46,6 +46,7 @@ submodule is a monomorphism.
 * [Stacks Project, Tag 01AP](https://stacks.math.columbia.edu/tag/01AP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v v₁ u₁ u
@@ -53,26 +54,28 @@ universe v v₁ u₁ u
 open CategoryTheory CategoryTheory.Limits Opposite
 
 namespace PresheafOfModules.Submodule
+open scoped _root_.PresheafOfModules _root_.PresheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {R : Cᵒᵖ ⥤ RingCat.{u}}
 
 /-- The kernel of a morphism `f : M ⟶ N` of presheaves of modules, as a submodule of `M`: over
 an object it is the kernel of the component of `f` there. -/
 noncomputable def ker {M N : PresheafOfModules.{v} R} (f : M ⟶ N) : M.Submodule where
-  obj X := LinearMap.ker (Hom.app f X).hom
+  obj X := LinearMap.ker (_root_.PresheafOfModules.Hom.app f X).hom
   map {X Y} g x hx := by
     refine _root_.Submodule.mem_comap.mpr (LinearMap.mem_ker.mpr ?_)
-    change Hom.app f Y (M.map g x) = 0
-    rw [naturality_apply f g x, LinearMap.mem_ker.mp hx]
+    change _root_.PresheafOfModules.Hom.app f Y (M.map g x) = 0
+    rw [_root_.PresheafOfModules.naturality_apply f g x, LinearMap.mem_ker.mp hx]
     exact map_zero _
 
 /-- A section of `M` lies in `ker f` exactly when `f` annihilates it. -/
 lemma mem_ker {M N : PresheafOfModules.{v} R} (f : M ⟶ N) (X : Cᵒᵖ) (x : M.obj X) :
-    x ∈ (ker f).obj X ↔ Hom.app f X x = 0 := Iff.rfl
+    x ∈ (ker f).obj X ↔ _root_.PresheafOfModules.Hom.app f X x = 0 := Iff.rfl
 
 end PresheafOfModules.Submodule
 
 namespace SheafOfModules.Submodule
+open scoped _root_.SheafOfModules _root_.SheafOfModules.Submodule
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -112,10 +115,10 @@ monomorphism. -/
 noncomputable def isLimitKernelFork {M N : SheafOfModules.{v} R} (f : M ⟶ N) :
     IsLimit (KernelFork.ofι (ker f).ι (ker_ι_comp f)) :=
   KernelFork.IsLimit.ofι' _ _ fun {P} k hk ↦
-    ⟨(ker f).factorThru k fun X x ↦ (mem_ker f X _).2
+    ⟨(factorThru (ker f) k) fun X x ↦ (mem_ker f X _).2
       (by rw [show PresheafOfModules.Hom.app f.val X (PresheafOfModules.Hom.app k.val X x)
           = PresheafOfModules.Hom.app (k ≫ f).val X x from rfl, hk]; rfl),
-      (ker f).factorThru_ι k _⟩
+      (factorThru_ι (ker f) k _)⟩
 
 /-- The sheaf of modules associated to `ker f` is the categorical kernel of `f`. -/
 noncomputable def kerIsoKernel {M N : SheafOfModules.{v} R} (f : M ⟶ N) [HasKernel f] :
@@ -141,3 +144,4 @@ lemma kerIsoKernel_inv_comp_ι {M N : SheafOfModules.{v} R} (f : M ⟶ N) [HasKe
 end SheafOfModules.Submodule
 
 end
+end Stacks

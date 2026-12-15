@@ -31,18 +31,19 @@ algebraic space. For `W` étale over `X` this identification is compatible with 
   commutes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 /-- A continuous functor with a left adjoint is a morphism of sites, being representably flat. -/
 private theorem isMorphismOfSites_of_adjunction {C D : Type u} [Category.{u} C] [Category.{u} D]
     {F : D ⥤ C} {G : C ⥤ D} (adj : F ⊣ G) (J : GrothendieckTopology C)
-    (K : GrothendieckTopology D) [G.IsContinuous J K] : G.IsMorphismOfSites J K :=
+    (K : GrothendieckTopology D) [G.IsContinuous J K] : (CategoryTheory.Functor.IsMorphismOfSites G J K) :=
   haveI : G.IsRightAdjoint := ⟨_, ⟨adj⟩⟩
-  Functor.isMorphismOfSites_of_representablyFlat _ _ _
+  CategoryTheory.Functor.isMorphismOfSites_of_representablyFlat _ _ _
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
 
@@ -51,8 +52,8 @@ variable {S : Scheme.{u}} (E : BigEtaleSpaceSite S) {X : E.Spaces}
 /-- The iterated slice functor `Spaces/Y ⥤ (Spaces/X)/W` is a morphism of the big étale sites:
 it is continuous and, being a right adjoint, representably flat. -/
 theorem iteratedSliceBackward_isMorphismOfSites (W : Over X) :
-    (Over.iteratedSliceBackward W).IsMorphismOfSites (E.bigEtaleTopology W.left)
-      ((E.bigEtaleTopology X).over W) := by
+    (CategoryTheory.Functor.IsMorphismOfSites (Over.iteratedSliceBackward W) (E.bigEtaleTopology W.left)
+      ((E.bigEtaleTopology X).over W)) := by
   exact isMorphismOfSites_of_adjunction (Over.iteratedSliceEquiv W).toAdjunction _ _
 
 /-- **The slice at `W : Y ⟶ X` of the big étale ringed site of `X` is the big étale ringed site
@@ -81,9 +82,9 @@ theorem localized_spacesEtaleRestriction_comp :
 /-- `smallToSlice` is a morphism of sites: it is continuous and, being an equivalence, a right
 adjoint. -/
 theorem smallToSlice_isMorphismOfSites (Q : Space.SpacesEtale E.fppfSite S E.fppf_mem X) :
-    (Space.SpacesEtale.smallToSlice E.fppfSite S E.fppf_mem Q).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (Space.SpacesEtale.smallToSlice E.fppfSite S E.fppf_mem Q)
       (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem Q.obj.left)
-      ((Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X).over Q) := by
+      ((Space.SpacesEtale.topology E.fppfSite S E.fppf_mem X).over Q)) := by
   exact isMorphismOfSites_of_adjunction
     (G := Space.SpacesEtale.smallToSlice E.fppfSite S E.fppf_mem Q)
     (Space.SpacesEtale.sliceEquivSmall E.fppfSite S E.fppf_mem Q).toAdjunction _ _
@@ -117,8 +118,8 @@ variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) {X : T.Spaces}
 
 /-- The iterated slice functor is a morphism of the big fppf sites. -/
 theorem iteratedSliceBackward_isMorphismOfSites (W : Over X) :
-    (Over.iteratedSliceBackward W).IsMorphismOfSites (BigFppfSpaceOver.topology T W.left)
-      ((BigFppfSpaceOver.topology T X).over W) := by
+    (CategoryTheory.Functor.IsMorphismOfSites (Over.iteratedSliceBackward W) (BigFppfSpaceOver.topology T W.left)
+      ((BigFppfSpaceOver.topology T X).over W)) := by
   exact isMorphismOfSites_of_adjunction (Over.iteratedSliceEquiv W).toAdjunction _ _
 
 /-- **The slice at `W : Y ⟶ X` of the big fppf ringed site of `X` is the big fppf ringed site of
@@ -132,3 +133,4 @@ def sliceRingedSiteHom (W : Over X) :
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

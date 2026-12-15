@@ -85,23 +85,23 @@ isomorphic, as an `R`-algebra, to a localization of an `R`-algebra of finite pre
 We package this as: there is an intermediate `R`-algebra `T` of finite presentation over `R`,
 together with a submonoid `M ≤ T` realizing `S` as the localization `T[M⁻¹]` (compatibly with
 the `R`-algebra structures, i.e. `R → T → S` equals `R → S`). -/
-def Algebra.EssFinitePresentation (R : Type u) (S : Type u) [CommRing R] [CommRing S]
+def _root_.Stacks.Algebra.EssFinitePresentation (R : Type u) (S : Type u) [CommRing R] [CommRing S]
     [Algebra R S] : Prop :=
   ∃ (T : Type u) (_ : CommRing T) (_ : Algebra R T) (_ : Algebra T S) (_ : IsScalarTower R T S),
     Algebra.FinitePresentation R T ∧ ∃ M : Submonoid T, IsLocalization M S
 
 /-- A ring map `f : R →+* S` is *essentially of finite presentation* if `S` is essentially of
 finite presentation as an `R`-algebra via `f`. -/
-def RingHom.EssFinitePresentation {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
+def _root_.Stacks.RingHom.EssFinitePresentation {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
   letI := f.toAlgebra
-  Algebra.EssFinitePresentation R S
+  Stacks.Algebra.EssFinitePresentation R S
 
 /-- Condition (4) for a single comparison `i ≤ j`: with the algebra structures coming
 from the local maps `ψ_i : R_i → S_i`, the transition maps `R_i → R_j`, `S_i → S_j`, and
 `ψ_j : R_j → S_j`, the canonical base-change map
 `S_i ⊗_{R_i} R_j → S_j` (the `R_i`-algebra map sending `s ⊗ r ↦ (S_i → S_j)(s) · (R_j → S_j)(r)`)
 presents `S_j` as the localization of `S_i ⊗_{R_i} R_j` at a prime ideal. -/
-def IsLocalizationAtPrimeOfBaseChange
+def _root_.Stacks.IsLocalizationAtPrimeOfBaseChange
     {Λ : Type u} [Preorder Λ]
     {Robj : Λ → Type u} {Sobj : Λ → Type u}
     [∀ i, CommRing (Robj i)] [∀ i, CommRing (Sobj i)]
@@ -444,7 +444,7 @@ contractions `p_λ` are compatible, so `colim_λ (A_λ)_{p_λ} = R_{𝔪_R} = R`
 local). Each transition map `(A_λ)_{p_λ} → (A_μ)_{p_μ}` is local because `p_μ ∩ A_λ = p_λ`, and
 the colimit map to `R` is local because `p_λ = A_λ ∩ 𝔪_R`. -/
 @[sga "3 X 4.4" "partial"]
-theorem tag_00QT (R : Type u) [CommRing R] [IsLocalRing R] :
+theorem _root_.Stacks.tag_00QT (R : Type u) [CommRing R] [IsLocalRing R] :
     ∃ (Λ : Type u) (_ : Preorder Λ) (_ : Nonempty Λ) (_ : IsDirected Λ (· ≤ ·))
       (Robj : Λ → Type u) (_ : ∀ i, CommRing (Robj i)) (_ : ∀ i, IsLocalRing (Robj i))
       (fR : ∀ i j, i ≤ j → Robj i →+* Robj j),

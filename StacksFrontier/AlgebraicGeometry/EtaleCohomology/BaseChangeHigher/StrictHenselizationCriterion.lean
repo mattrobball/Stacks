@@ -47,8 +47,9 @@ a universal δ-functor, so it is checked in degree zero, on germs of sections.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -68,7 +69,7 @@ variable (f g) (x : GeometricPoint X)
 /-- The canonical morphism `T ×_S Spec(𝒪^{sh}_{X,x}) ⟶ T ×_S Spec(𝒪^{sh}_{S,f(x)})`, the identity
 on `T` and the morphism of strict henselizations on the second factor. -/
 def strictHenselizationBaseChangeMap :
-    pullback g (strictHenselizationToBase B X hX x ≫ f) ⟶
+    Limits.pullback g (strictHenselizationToBase B X hX x ≫ f) ⟶
       strictHenselizationBaseChange B hS g (x.map f) :=
   pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ strictHenselizationSquareMap B hX hS f x)
     (pullback.condition.trans ((congrArg (_ ≫ ·)
@@ -97,7 +98,7 @@ variable {f g} (sq : IsPullback h e f g)
 /-- The canonical morphism `Y ×_X Spec(𝒪^{sh}_{X,x}) ⟶ T ×_S Spec(𝒪^{sh}_{X,x})`. It is an
 isomorphism because `Y = X ×_S T`. -/
 def strictHenselizationBaseChangeComparison :
-    strictHenselizationBaseChange B hX h x ⟶ pullback g (strictHenselizationToBase B X hX x ≫ f) :=
+    strictHenselizationBaseChange B hX h x ⟶ Limits.pullback g (strictHenselizationToBase B X hX x ≫ f) :=
   pullback.lift (pullback.fst _ _ ≫ e) (pullback.snd _ _)
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) sq.w.symm).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ f) pullback.condition).trans
@@ -105,7 +106,7 @@ def strictHenselizationBaseChangeComparison :
 
 /-- The inverse of `AlgebraicGeometry.strictHenselizationBaseChangeComparison`. -/
 def strictHenselizationBaseChangeComparisonInv :
-    pullback g (strictHenselizationToBase B X hX x ≫ f) ⟶ strictHenselizationBaseChange B hX h x :=
+    Limits.pullback g (strictHenselizationToBase B X hX x ≫ f) ⟶ strictHenselizationBaseChange B hX h x :=
   pullback.lift (sq.lift (pullback.snd _ _ ≫ strictHenselizationToBase B X hX x)
       (pullback.fst _ _) ((Category.assoc _ _ _).trans pullback.condition.symm))
     (pullback.snd _ _) (sq.lift_fst _ _ _)
@@ -580,7 +581,7 @@ restriction `H^•(T ×_S Spec(𝒪^{sh}_{S,f(x)}), F) ⟶ H^•(T ×_S Spec(�
 the identification of `T ×_S Spec(𝒪^{sh}_{X,x})` with `Y ×_X Spec(𝒪^{sh}_{X,x})`. -/
 theorem higherBaseChangeStalkHom_comp_comparison :
     (higherBaseChangeStalkHom f g h e sq.w x.hom ≫
-        DeltaFunctor.precompHom (smallEtalePullbackAb e)
+        CategoryTheory.DeltaFunctor.precompHom (smallEtalePullbackAb e)
           (higherDirectImageStalkComparison B hX h x) :
       higherDirectImageStalkDeltaFunctor g (x.map f) ⟶ _) =
       higherDirectImageStalkComparison B hS g (x.map f) ≫
@@ -595,7 +596,7 @@ theorem higherBaseChangeStalkHom_comp_comparison :
           ((smallEtalePullbackAbComp' _ _ _ (strictHenselizationBaseChangeComparison_fst B hX x
             sq)).hom ≫ (smallEtalePullbackAbComp' (strictHenselizationBaseChangeToSource B hX h x) e
               _ rfl).inv) := by
-  apply DeltaFunctor.IsUniversal.hom_ext_zero
+  apply CategoryTheory.DeltaFunctor.IsUniversal.hom_ext_zero
   refine NatTrans.ext (funext fun F => ?_)
   refine (cancel_epi ((smallEtaleStalkAb (x.map f).hom).map
     ((pushforwardIsoRightDerivedZero g).hom.app F))).1 ?_
@@ -641,7 +642,7 @@ theorem isIso_higherBaseChangeMapAb_app_iff_forall_bijective
   have : QuasiSeparated h := MorphismProperty.of_isPullback sq.flip inferInstance
   rw [← isIso_higherBaseChangeMapAb_app_iff_forall_isIso_stalk f h e g sq F q]
   refine forall_congr' fun x => ?_
-  have hsq := congrArg (fun η => (DeltaFunctor.Hom.app η q).app F)
+  have hsq := congrArg (fun η => (CategoryTheory.DeltaFunctor.Hom.app η q).app F)
     (higherBaseChangeStalkHom_comp_comparison B hX hS sq x)
   have iαX := isIso_higherDirectImageStalkComparison_app B hX h x q ((smallEtalePullbackAb e).obj F)
   have iαS := isIso_higherDirectImageStalkComparison_app B hS g (x.map f) q F
@@ -679,3 +680,4 @@ theorem isIso_higherBaseChangeMapAb_app_iff_forall_bijective
 end Statement
 
 end AlgebraicGeometry
+end Stacks

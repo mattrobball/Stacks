@@ -35,6 +35,7 @@ whose first component is bijective and whose second is surjective is an isomorph
 * [Stacks Project, Tag 07RU](https://stacks.math.columbia.edu/tag/07RU)
 -/
 
+namespace Stacks
 section
 
 open CategoryTheory
@@ -508,3 +509,4 @@ public theorem compatiblePairsRightAdjoint_counit_isIso
 end MilnorPatching
 
 end
+end Stacks

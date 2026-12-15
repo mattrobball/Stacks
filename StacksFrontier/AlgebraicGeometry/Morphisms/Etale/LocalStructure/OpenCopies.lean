@@ -55,6 +55,7 @@ pullback pasting isomorphisms `CategoryTheory.Limits.pullbackLeftPullbackSndIso`
 * [Stacks Project, Tag 04HL](https://stacks.math.columbia.edu/tag/04HL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -62,51 +63,52 @@ open CategoryTheory CategoryTheory.Limits
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The restriction of an étale neighbourhood of `(S, s)` to an open subset of its underlying
 scheme containing the distinguished point. It is again an étale neighbourhood of `(S, s)`,
 because an open immersion is étale. -/
-public def EtaleNeighborhood.restrict {S : Scheme.{u}} {s : S} (U : EtaleNeighborhood S s)
+public def EtaleNeighborhood.restrict {S : AlgebraicGeometry.Scheme.{u}} {s : S} (U : EtaleNeighborhood S s)
     (Q : U.scheme.Opens) (hQ : U.point ∈ Q) : EtaleNeighborhood S s :=
   U.comp (EtaleNeighborhood.ofEtale Q.ι ⟨U.point, hQ⟩)
 
 /-- The scheme underlying a restricted étale neighbourhood is the open subscheme. -/
 @[simp]
-public lemma EtaleNeighborhood.restrict_scheme {S : Scheme.{u}} {s : S}
+public lemma EtaleNeighborhood.restrict_scheme {S : AlgebraicGeometry.Scheme.{u}} {s : S}
     (U : EtaleNeighborhood S s) (Q : U.scheme.Opens) (hQ : U.point ∈ Q) :
     (U.restrict Q hQ).scheme = Q.toScheme := rfl
 
 /-- The distinguished point of a restricted étale neighbourhood is the original one. -/
 @[simp]
-public lemma EtaleNeighborhood.restrict_point {S : Scheme.{u}} {s : S}
+public lemma EtaleNeighborhood.restrict_point {S : AlgebraicGeometry.Scheme.{u}} {s : S}
     (U : EtaleNeighborhood S s) (Q : U.scheme.Opens) (hQ : U.point ∈ Q) :
     (U.restrict Q hQ).point = ⟨U.point, hQ⟩ := rfl
 
 /-- The structure morphism of a restricted étale neighbourhood is the original one, precomposed
 with the inclusion of the open subscheme. -/
 @[simp]
-public lemma EtaleNeighborhood.restrict_toBase {S : Scheme.{u}} {s : S}
+public lemma EtaleNeighborhood.restrict_toBase {S : AlgebraicGeometry.Scheme.{u}} {s : S}
     (U : EtaleNeighborhood S s) (Q : U.scheme.Opens) (hQ : U.point ∈ Q) :
     (U.restrict Q hQ).toBase = Q.ι ≫ U.toBase := rfl
 
 /-- A property of morphisms of schemes which is Zariski local at the source holds for the
 restriction of a morphism to a supremum of open sets as soon as it holds for the restriction to
 each of them. -/
-public lemma IsZariskiLocalAtSource.comp_iSup_ι {P : MorphismProperty Scheme.{u}}
-    [IsZariskiLocalAtSource P] {X S : Scheme.{u}} (f : X ⟶ S) {ι : Type v} (U : ι → X.Opens)
+public lemma IsZariskiLocalAtSource.comp_iSup_ι {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsZariskiLocalAtSource P] {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {ι : Type v} (U : ι → X.Opens)
     (hU : ∀ i, P ((U i).ι ≫ f)) : P ((⨆ i, U i).ι ≫ f) := by
   set W : X.Opens := ⨆ i, U i with hW
-  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := P) (f := W.ι ≫ f)
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (P := P) (f := W.ι ≫ f)
     (fun i ↦ W.ι ⁻¹ᵁ U i) ?_ fun i ↦ ?_
   · refine le_antisymm le_top fun y _ ↦ ?_
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp y.property
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨i, hi⟩
   · have hrange : Set.range ((W.ι ⁻¹ᵁ U i).ι ≫ W.ι) = Set.range (U i).ι := by
-      simp only [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Scheme.Opens.range_ι]
+      simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, AlgebraicGeometry.Scheme.Opens.range_ι]
       change W.ι '' (W.ι ⁻¹' (U i : Set X)) = (U i : Set X)
-      rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
+      rw [Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι]
       exact Set.inter_eq_left.mpr (le_iSup U i)
-    have hfac : (IsOpenImmersion.isoOfRangeEq ((W.ι ⁻¹ᵁ U i).ι ≫ W.ι) (U i).ι hrange).hom ≫
+    have hfac : (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq ((W.ι ⁻¹ᵁ U i).ι ≫ W.ι) (U i).ι hrange).hom ≫
         (U i).ι = (W.ι ⁻¹ᵁ U i).ι ≫ W.ι := by simp
     rw [← Category.assoc, ← hfac, Category.assoc, P.cancel_left_of_respectsIso]
     exact hU i
@@ -114,16 +116,16 @@ public lemma IsZariskiLocalAtSource.comp_iSup_ι {P : MorphismProperty Scheme.{u
 /-- A morphism of schemes which is étale at a point is étale over an open neighbourhood of that
 point: there is an open set containing the point whose inclusion, followed by the morphism, is
 étale. -/
-public lemma exists_open_etale_of_etaleAt {X S : Scheme.{u}} (f : X ⟶ S) {x : X}
-    (hx : EtaleAt f x) : ∃ U : X.Opens, x ∈ U ∧ Etale (U.ι ≫ f) := by
+public lemma exists_open_etale_of_etaleAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {x : X}
+    (hx : EtaleAt f x) : ∃ U : X.Opens, x ∈ U ∧ AlgebraicGeometry.Etale (U.ι ≫ f) := by
   obtain ⟨U, hU, hxU, V, hV, hUV, hEt⟩ := hx
-  have : IsAffine U.toScheme := hU
-  have : IsAffine V.toScheme := hV
-  have : Etale (f.resLE V U hUV) :=
-    (HasRingHomProperty.iff_of_isAffine (P := @Etale)).2
-      ((RingHom.Etale.respectsIso.arrow_mk_iso_iff (arrowResLEAppIso f V U hUV)).2 hEt)
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.Etale (f.resLE V U hUV) :=
+    (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Etale)).2
+      ((RingHom.Etale.respectsIso.arrow_mk_iso_iff (AlgebraicGeometry.arrowResLEAppIso f V U hUV)).2 hEt)
   refine ⟨U, hxU, ?_⟩
-  rw [← Scheme.Hom.resLE_comp_ι f hUV]
+  rw [← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hUV]
   infer_instance
 
 /-- **Stacks Project, Tag 04HL.** A morphism which is étale at finitely many distinct points of
@@ -132,21 +134,21 @@ isomorphically onto the new base, meet one another nowhere over the distinguishe
 together contain every point of that fibre lying over one of the given points. -/
 @[stacks 04HL]
 public theorem exists_etaleNeighborhood_openCopies_cover_fibers
-    {X S : Scheme.{u}} (f : X ⟶ S) (n : ℕ) (x : Fin n → X) (s : S)
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (n : ℕ) (x : Fin n → X) (s : S)
     (hinj : Function.Injective x) (hx : ∀ i, f (x i) = s) (hetale : ∀ i, EtaleAt f (x i)) :
     ∃ (U : EtaleNeighborhood S s) (m : Fin n → ℕ)
       (V : (Σ i, Fin (m i)) → (pullback f U.toBase).Opens),
       (∀ a, IsIso ((V a).ι ≫ pullback.snd f U.toBase)) ∧
-      (∀ a b, a ≠ b → ∀ z : (pullback f U.toBase : Scheme.{u}),
+      (∀ a b, a ≠ b → ∀ z : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u}),
         z ∈ (V a).carrier → z ∈ (V b).carrier → pullback.snd f U.toBase z ≠ U.point) ∧
-      (∀ i (z : (pullback f U.toBase : Scheme.{u})),
+      (∀ i (z : (pullback f U.toBase : AlgebraicGeometry.Scheme.{u})),
         pullback.snd f U.toBase z = U.point → pullback.fst f U.toBase z = x i →
           ∃ j : Fin (m i), z ∈ (V ⟨i, j⟩).carrier) := by
   choose U₀ hxU₀ hU₀et using fun i ↦ exists_open_etale_of_etaleAt f (hetale i)
   let W : X.Opens := ⨆ i, U₀ i
-  have : IsZariskiLocalAtSource @Etale :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale)
-  have hW : Etale (W.ι ≫ f) := IsZariskiLocalAtSource.comp_iSup_ι (P := @Etale) f U₀ hU₀et
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.Etale :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale)
+  have hW : AlgebraicGeometry.Etale (W.ι ≫ f) := IsZariskiLocalAtSource.comp_iSup_ι (P := @AlgebraicGeometry.Etale) f U₀ hU₀et
   let x₀ : Fin n → W.toScheme := fun i ↦
     ⟨x i, TopologicalSpace.Opens.mem_iSup.mpr ⟨i, hxU₀ i⟩⟩
   have hinj₀ : Function.Injective x₀ := fun i j hij ↦ hinj (congrArg Subtype.val hij)
@@ -158,8 +160,8 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
       (W.ι ≫ f) n x₀ s hx hinj₀ hunram₀
   let q (a : Σ i, Fin (m i)) : (V a).toScheme ⟶ U.scheme :=
     (V a).ι ≫ pullback.snd (W.ι ≫ f) U.toBase
-  have hqOpen (a : Σ i, Fin (m i)) : IsOpenImmersion (q a) := by
-    have : IsClosedImmersion (q a) := (hclosed a).1
+  have hqOpen (a : Σ i, Fin (m i)) : AlgebraicGeometry.IsOpenImmersion (q a) := by
+    have : AlgebraicGeometry.IsClosedImmersion (q a) := (hclosed a).1
     infer_instance
   let I : U.scheme.Opens := ⨅ a, (q a).opensRange
   have hUI : (U.point : U.scheme) ∈ I := by
@@ -167,8 +169,8 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
     rw [TopologicalSpace.Opens.coe_iInf]
     exact Set.mem_iInter.mpr fun a ↦ let ⟨y, hy, hys⟩ := (hclosed a).2; ⟨⟨y, hy⟩, hys⟩
   let u : I.toScheme := ⟨U.point, hUI⟩
-  let P₀ : Scheme.{u} := pullback (W.ι ≫ f) U.toBase
-  let Pbase : Scheme.{u} := pullback (pullback.snd (W.ι ≫ f) U.toBase) I.ι
+  let P₀ : AlgebraicGeometry.Scheme.{u} := pullback (W.ι ≫ f) U.toBase
+  let Pbase : AlgebraicGeometry.Scheme.{u} := pullback (pullback.snd (W.ι ≫ f) U.toBase) I.ι
   let Ebase : Pbase ≅ pullback (W.ι ≫ f) (I.ι ≫ U.toBase) :=
     pullbackLeftPullbackSndIso (W.ι ≫ f) U.toBase I.ι
   have hbase (p : Pbase)
@@ -177,7 +179,7 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
         (pullback.fst (pullback.snd (W.ι ≫ f) U.toBase) I.ι p) = U.point := by
     have h := congrArg (fun g ↦ g p)
       (pullback.condition (f := pullback.snd (W.ι ≫ f) U.toBase) (g := I.ι))
-    rwa [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hp] at h
+    rwa [AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hp] at h
   let K : pullback (W.ι ≫ f) (I.ι ≫ U.toBase) ⟶ pullback f (I.ι ≫ U.toBase) :=
     pullback.map (W.ι ≫ f) (I.ι ≫ U.toBase) f (I.ι ≫ U.toBase) W.ι (𝟙 _) (𝟙 _)
       (by simp) (by simp)
@@ -193,12 +195,12 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
     pullback.snd (V a).ι (pullback.fst (pullback.snd (W.ι ≫ f) U.toBase) I.ι) ≫ Ebase.hom ≫ K
   let Ecopy (a : Σ i, Fin (m i)) :=
     pullbackRightPullbackFstIso (pullback.snd (W.ι ≫ f) U.toBase) I.ι (V a).ι
-  have hLopen (a : Σ i, Fin (m i)) : IsOpenImmersion (L a) := by
+  have hLopen (a : Σ i, Fin (m i)) : AlgebraicGeometry.IsOpenImmersion (L a) := by
     dsimp only [L]
     infer_instance
   have hqIso (a : Σ i, Fin (m i)) : IsIso (pullback.snd (q a) I.ι) := by
-    refine isIso_of_isOpenImmersion_of_opensRange_eq_top _ ?_
-    rw [Scheme.Hom.opensRange_pullbackSnd]
+    refine AlgebraicGeometry.isIso_of_isOpenImmersion_of_opensRange_eq_top _ ?_
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_pullbackSnd]
     refine TopologicalSpace.Opens.ext (Set.eq_univ_iff_forall.mpr fun y ↦ ?_)
     exact (iInf_le (fun a ↦ (q a).opensRange) a) y.property
   have hLbase (a : Σ i, Fin (m i)) :
@@ -222,15 +224,15 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
       p ∈ Set.range (pullback.snd (V c).ι
         (pullback.fst (pullback.snd (W.ι ≫ f) U.toBase) I.ι)) ↔
         pullback.fst (pullback.snd (W.ι ≫ f) U.toBase) I.ι p ∈ V c := by
-    rw [IsOpenImmersion.range_pullbackSnd]
+    rw [AlgebraicGeometry.IsOpenImmersion.range_pullbackSnd]
     simp
   have hsep (a b : Σ i, Fin (m i)) (hab : a ≠ b)
-      (z : (pullback f (I.ι ≫ U.toBase) : Scheme.{u}))
+      (z : (pullback f (I.ι ≫ U.toBase) : AlgebraicGeometry.Scheme.{u}))
       (hza : z ∈ (V' a).carrier) (hzb : z ∈ (V' b).carrier) :
       pullback.snd f (I.ι ≫ U.toBase) z ≠ u := by
     intro hz
-    obtain ⟨ya, hya⟩ := (Scheme.Hom.mem_opensRange (f := L a)).mp (by simpa [V'] using hza)
-    obtain ⟨yb, hyb⟩ := (Scheme.Hom.mem_opensRange (f := L b)).mp (by simpa [V'] using hzb)
+    obtain ⟨ya, hya⟩ := (AlgebraicGeometry.Scheme.Hom.mem_opensRange (f := L a)).mp (by simpa [V'] using hza)
+    obtain ⟨yb, hyb⟩ := (AlgebraicGeometry.Scheme.Hom.mem_opensRange (f := L b)).mp (by simpa [V'] using hzb)
     let pa : Pbase := pullback.snd (V a).ι
       (pullback.fst (pullback.snd (W.ι ≫ f) U.toBase) I.ι) ya
     let pb : Pbase := pullback.snd (V b).ι
@@ -247,24 +249,24 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
     refine hdisjoint a b hab y hyA hyB ?_
     have hpoint : pullback.snd (q a) I.ι ((Ecopy a).hom ya) = u := by
       have h := congrArg (pullback.snd f (I.ι ≫ U.toBase)) hya
-      rw [← Scheme.Hom.comp_apply, hLbase a] at h
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hLbase a] at h
       exact h.trans hz
     refine hbase pa ?_
     have h := congrArg (fun g ↦ g ya)
       (pullbackRightPullbackFstIso_hom_snd (pullback.snd (W.ι ≫ f) U.toBase) I.ι (V a).ι)
-    simpa [Ecopy, pa, Pbase, Scheme.Hom.comp_apply] using h.symm.trans hpoint
-  have hcov (i : Fin n) (z : (pullback f (I.ι ≫ U.toBase) : Scheme.{u}))
+    simpa [Ecopy, pa, Pbase, AlgebraicGeometry.Scheme.Hom.comp_apply] using h.symm.trans hpoint
+  have hcov (i : Fin n) (z : (pullback f (I.ι ≫ U.toBase) : AlgebraicGeometry.Scheme.{u}))
       (hzU : pullback.snd f (I.ι ≫ U.toBase) z = u)
       (hzX : pullback.fst f (I.ι ≫ U.toBase) z = x i) :
       ∃ j : Fin (m i), z ∈ (V' ⟨i, j⟩).carrier := by
     have hzK : z ∈ Set.range K := by
       dsimp only [K]
-      rw [Scheme.Pullback.range_map]
+      rw [AlgebraicGeometry.Scheme.Pullback.range_map]
       exact ⟨⟨x₀ i, by simpa [x₀] using hzX.symm⟩, ⟨u, by simpa using hzU.symm⟩⟩
     obtain ⟨p₁, hp₁⟩ := hzK
     have hp₁U : pullback.snd (W.ι ≫ f) (I.ι ≫ U.toBase) p₁ = u := by
       have h := congrArg (pullback.snd f (I.ι ≫ U.toBase)) hp₁
-      rw [← Scheme.Hom.comp_apply, hKsnd] at h
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hKsnd] at h
       exact h.trans hzU
     let pbase : Pbase := Ebase.inv p₁
     have hEb : Ebase.hom pbase = p₁ := by simp [pbase]
@@ -274,19 +276,19 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
       have h := congrArg (fun g ↦ g pbase)
         (pullbackLeftPullbackSndIso_hom_snd (W.ι ≫ f) U.toBase I.ι)
       have h' := congrArg (pullback.snd (W.ι ≫ f) (I.ι ≫ U.toBase)) hEb
-      rw [← Scheme.Hom.comp_apply, h] at h'
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h] at h'
       simpa [Pbase] using h'.trans hp₁U
     have hyx : pullback.fst (W.ι ≫ f) U.toBase y = x₀ i := by
       refine W.ι.isOpenEmbedding.injective ?_
       have h := congrArg (pullback.fst f (I.ι ≫ U.toBase)) hp₁
-      rw [← Scheme.Hom.comp_apply, hKfst] at h
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hKfst] at h
       have h' := congrArg (fun g ↦ g pbase)
         (pullbackLeftPullbackSndIso_hom_fst (W.ι ≫ f) U.toBase I.ι)
       have h'' := congrArg (pullback.fst (W.ι ≫ f) (I.ι ≫ U.toBase)) hEb
-      rw [← Scheme.Hom.comp_apply, h'] at h''
+      rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h'] at h''
       calc W.ι (pullback.fst (W.ι ≫ f) U.toBase y)
           = (pullback.fst (W.ι ≫ f) (I.ι ≫ U.toBase) ≫ W.ι) p₁ := by
-            simpa [y, Pbase, Scheme.Hom.comp_apply] using congrArg W.ι h''
+            simpa [y, Pbase, AlgebraicGeometry.Scheme.Hom.comp_apply] using congrArg W.ι h''
         _ = pullback.fst f (I.ι ≫ U.toBase) z := h
         _ = x i := hzX
     obtain ⟨j, hyV⟩ := hcover i y hybase hyx
@@ -303,3 +305,4 @@ public theorem exists_etaleNeighborhood_openCopies_cover_fibers
 end AlgebraicGeometry
 
 end
+end Stacks

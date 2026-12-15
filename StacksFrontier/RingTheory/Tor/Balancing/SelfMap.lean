@@ -36,6 +36,7 @@ and it is conjugate to `swapMap`, whose eigenspaces are computed in
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory MonoidalCategory
 
 universe u
@@ -130,3 +131,4 @@ theorem torSymm_zero_self_ne_one_and_ne_neg_one (k : Type u) [Field k] (V : Modu
     apply hz
     have := congrArg (fun f => ModuleCat.Hom.hom f z) hconj
     simpa using this.symm
+end Stacks

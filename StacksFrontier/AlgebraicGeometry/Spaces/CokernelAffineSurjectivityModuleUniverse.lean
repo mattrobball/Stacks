@@ -47,17 +47,19 @@ supplies them, and the statements here then specialise to their namesakes withou
 * [Stacks Project, Tag 023M](https://stacks.math.columbia.edu/tag/023M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.TensorProduct
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Implicit
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The sheaf condition for a presheaf quotient of modules cartesian on affine charts, for a
@@ -71,14 +73,14 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian'
     (a : K ⟶ P) (π : P.val ⟶ C) (hπ : PresheafOfModules.IsPresheafCokernel a.val π)
     (hK : IsCartesianOnAffineCharts K) (hP : IsCartesianOnAffineCharts P)
     {W : SmallEtale B S hS F}
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     {ι : Type*} [Finite ι] (Y : ι → SmallEtale B S hS F) (g : ∀ i, Y i ⟶ W)
-    (hY : ∀ i, IsAffine
+    (hY : ∀ i, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hfppf : Presieve.ofArrows
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i))
         (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (g i)) ∈
-      Scheme.fppfPrecoverage
+      AlgebraicGeometry.Scheme.fppfPrecoverage
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Presieve.IsSheafFor (C.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
       (Presieve.ofArrows Y g) := by
@@ -89,7 +91,7 @@ theorem isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian'
     ⟨fun i j ↦ pullback (g i) (g j), fun i j ↦ pullback.fst (g i) (g j),
       fun i j ↦ pullback.snd (g i) (g j), fun i j ↦ IsPullback.of_hasPullback (g i) (g j)⟩
   have hpq : ∀ i j, pr₁ i j ≫ g i = pr₂ i j ≫ g j := fun i j ↦ (hpb i j).w
-  have hPbaff : ∀ i j, IsAffine
+  have hPbaff : ∀ i j, AlgebraicGeometry.IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Pb i j)) := fun i j ↦
     SmallEtale.isAffine_of_isPullback_charts (hpb i j) hW (hY i) (hY j)
   let algY : ∀ i, Algebra (chartRing B S hS F hF W) (chartRing B S hS F hF (Y i)) := fun i ↦
@@ -203,13 +205,13 @@ theorem isSeparatedFor_of_isPresheafCokernel_of_cartesian'
     (a : K ⟶ P) (π : P.val ⟶ C) (hπ : PresheafOfModules.IsPresheafCokernel a.val π)
     (hK : IsCartesianOnAffineCharts K) (hP : IsCartesianOnAffineCharts P)
     (Z : SmallEtale B S hS F)
-    (hZ : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z))
+    (hZ : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj Z))
     (T : Sieve Z) (hT : T ∈ SmallEtale.topology B S hS F Z) :
     Presieve.IsSeparatedFor (C.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{m})
       (T : Presieve Z) := by
   obtain ⟨k, V, φ, hVaff, hmem, hcov, het⟩ :=
     SmallEtale.exists_finite_affine_etale_ofArrows_le B S hS F hZ hT
-  exact Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le _ T φ hmem
+  exact CategoryTheory.Presheaf.isSeparatedFor_of_exists_isSeparatedFor_le _ T φ hmem
     (isSheafFor_ofArrows_of_isPresheafCokernel_of_cartesian' a π hπ hK hP hZ V φ hVaff
       (Scheme.etalePrecoverage_le_fppfPrecoverage _ het)).isSeparatedFor
 
@@ -240,16 +242,16 @@ theorem exists_finite_affine_ofArrows_lift_of_epi'
     [HasSheafify (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{m}]
     [(smallEtaleRingedSite B S hS F hF).J.WEqualsLocallyBijective AddCommGrpCat.{m}]
     {P Q : Modules.{u, m} B S hS F hF} (q : P ⟶ Q) [Epi q] (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (n : Q.val.obj (op W)) :
     ∃ (k : ℕ) (Z : Fin k → SmallEtale B S hS F) (φ : ∀ i, Z i ⟶ W),
-      (∀ i, IsAffine
+      (∀ i, AlgebraicGeometry.IsAffine
         ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Z i))) ∧
         Sieve.ofArrows Z φ ∈ SmallEtale.topology B S hS F W ∧
         Presieve.ofArrows
             (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Z i))
             (fun i ↦ (SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).map (φ i)) ∈
-          Scheme.fppfPrecoverage
+          AlgebraicGeometry.Scheme.fppfPrecoverage
             ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
         ∀ i, ∃ s : P.val.obj (op (Z i)),
           q.val.app (op (Z i)) s = Q.val.map (φ i).op n := by
@@ -284,7 +286,7 @@ theorem surjective_val_app_of_epi_of_cartesian'
     (hP : IsCartesianOnAffineCharts P)
     (hker : IsCartesianOnAffineCharts (kernel q))
     (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective (q.val.app (op W)) := by
   have hab' : (kernel.ι q).val ≫ q.val = 0 := by
     rw [← SheafOfModules.comp_val, kernel.condition q]
@@ -332,7 +334,7 @@ theorem surjective_val_app_factorThruImage_of_cartesian'
     {M N : Modules.{u, m} B S hS F hF} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((Abelian.factorThruImage f).val.app (op U)) :=
   surjective_val_app_of_epi_of_cartesian' (Abelian.factorThruImage f) hM
     (isCartesianOnAffineCharts_kernel_factorThruImage' f hM hN) U hU
@@ -369,7 +371,7 @@ theorem surjective_val_app_cokernel_π_of_cartesian'
     {M N : Modules.{u, m} B S hS F hF} (f : M ⟶ N)
     (hM : IsCartesianOnAffineCharts M) (hN : IsCartesianOnAffineCharts N)
     (U : SmallEtale B S hS F)
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Function.Surjective ((cokernel.π f).val.app (op U)) :=
   surjective_val_app_of_epi_of_cartesian' (cokernel.π f) hN
     (isCartesianOnAffineCharts_image_of_cartesian' f hM hN) U hU
@@ -393,7 +395,7 @@ end Implicit
 
 section Explicit
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **A section dies in the quotient by a sheaf submodule exactly when it is a section of that
@@ -405,7 +407,7 @@ theorem cokernel_π_app_eq_zero_iff'
     {M : Modules.{u, m} B S hS F hF} (P : M.Submodule)
     (X : (SmallEtale B S hS F)ᵒᵖ) (s : M.val.obj X) :
     (cokernel.π P.ι).val.app X s = 0 ↔ s ∈ P.obj X := by
-  let T := SheafOfModules.evaluation
+  let T := _root_.SheafOfModules.evaluation
     ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) X
   let _ : T.PreservesZeroMorphisms := ⟨by intros; rfl⟩
   let _ : PreservesFiniteLimits T :=
@@ -424,3 +426,4 @@ end Explicit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,13 +70,15 @@ stage 1 and is supplied from `IsProper g` and `IsAffine T` at the Stacks 0DBF ca
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The inner affine refinement.** Let `q : W' ⟶ W` be a quasi-compact morphism of schemes and
 let `κ s : Y s ⟶ W` be a finite family of open immersions covering `W` whose sources are
@@ -93,18 +95,18 @@ finitely many affine opens are obtained in all and they cover `W'`.
 The sources `Y s` are *not* assumed affine: nothing more than quasi-compactness of their ranges
 is used, and the conclusion does not place `Y s` in the covering. -/
 @[ega "IV 1.8.1" "more general"]
-theorem exists_finite_affine_cover_of_quasiCompact {W' W : Scheme.{u}} (q : W' ⟶ W)
-    [QuasiCompact q] {S : Type v} [Finite S] {Y : S → Scheme.{u}} (κ : ∀ s, Y s ⟶ W)
-    [∀ s, IsOpenImmersion (κ s)] [∀ s, CompactSpace (Y s)]
+theorem exists_finite_affine_cover_of_quasiCompact {W' W : AlgebraicGeometry.Scheme.{u}} (q : W' ⟶ W)
+    [AlgebraicGeometry.QuasiCompact q] {S : Type v} [Finite S] {Y : S → AlgebraicGeometry.Scheme.{u}} (κ : ∀ s, Y s ⟶ W)
+    [∀ s, AlgebraicGeometry.IsOpenImmersion (κ s)] [∀ s, CompactSpace (Y s)]
     (hκ : (⋃ s, Set.range (κ s)) = Set.univ) :
-    ∃ (n : ℕ) (A : Fin n → Scheme.{u}) (α : ∀ k, A k ⟶ W') (σ : Fin n → S)
-      (b : ∀ k, A k ⟶ Y (σ k)), (∀ k, IsAffine (A k)) ∧ (∀ k, IsOpenImmersion (α k)) ∧
+    ∃ (n : ℕ) (A : Fin n → AlgebraicGeometry.Scheme.{u}) (α : ∀ k, A k ⟶ W') (σ : Fin n → S)
+      (b : ∀ k, A k ⟶ Y (σ k)), (∀ k, AlgebraicGeometry.IsAffine (A k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) ∧
       (∀ k, α k ≫ q = b k ≫ κ (σ k)) ∧ (⋃ k, Set.range (α k)) = Set.univ := by
   classical
   have hc : ∀ s, IsCompact ((q ⁻¹ᵁ (κ s).opensRange : W'.Opens) : Set W') := by
     intro s
     have h : IsCompact (((κ s).opensRange : W.Opens) : Set W) := isCompact_range (κ s).continuous
-    rw [Scheme.Hom.coe_preimage]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_preimage]
     exact q.isCompact_preimage h
   choose m V hVaff hVle hVcov using
     fun s => exists_finite_affineOpens_subset_of_isCompact (q ⁻¹ᵁ (κ s).opensRange) (hc s)
@@ -112,22 +114,22 @@ theorem exists_finite_affine_cover_of_quasiCompact {W' W : Scheme.{u}} (q : W' �
     intro s l x hx
     obtain ⟨y, rfl⟩ := hx
     have hy : (V s l).ι y ∈ (q ⁻¹ᵁ (κ s).opensRange : W'.Opens) := hVle s l y.property
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hy
   obtain ⟨N, ⟨e⟩⟩ := Finite.exists_equiv_fin (Σ s : S, Fin (m s))
   refine ⟨N, fun k => (V (e.symm k).1 (e.symm k).2).toScheme,
     fun k => (V (e.symm k).1 (e.symm k).2).ι, fun k => (e.symm k).1,
-    fun k => IsOpenImmersion.lift (κ (e.symm k).1) ((V (e.symm k).1 (e.symm k).2).ι ≫ q)
+    fun k => AlgebraicGeometry.IsOpenImmersion.lift (κ (e.symm k).1) ((V (e.symm k).1 (e.symm k).2).ι ≫ q)
       (hrange _ _),
     fun k => hVaff _ _, fun k => inferInstance,
-    fun k => (IsOpenImmersion.lift_fac _ _ (hrange _ _)).symm, ?_⟩
+    fun k => (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ (hrange _ _)).symm, ?_⟩
   rw [e.symm.surjective.iUnion_comp fun p : Σ s : S, Fin (m s) => Set.range (V p.1 p.2).ι,
     Set.eq_univ_iff_forall]
   intro x
   obtain ⟨s, hs⟩ := Set.mem_iUnion.mp (hκ ▸ Set.mem_univ (q x))
   have hx : x ∈ (q ⁻¹ᵁ (κ s).opensRange : W'.Opens) := hs
   obtain ⟨l, hl⟩ := Set.mem_iUnion.mp (hVcov s hx)
-  exact Set.mem_iUnion.mpr ⟨⟨s, l⟩, by rw [Scheme.Opens.range_ι]; exact hl⟩
+  exact Set.mem_iUnion.mpr ⟨⟨s, l⟩, by rw [AlgebraicGeometry.Scheme.Opens.range_ι]; exact hl⟩
 
 /-- **Stage 1 of the proof of Stacks 0DBF part (2), granted Chow's lemma for the morphism it is
 applied to.** Let `jj : Uj ⟶ U` be an affine open of a quasi-separated scheme `U`, let
@@ -144,26 +146,26 @@ opens of `Wj` are transported to `W'` by
 `AlgebraicGeometry.exists_isProper_surjective_affine_cover_of_isClosedImmersion` takes the
 scheme-theoretic closure of `W'` in `ℙⁿ_U` and glues a closed subscheme of `U` onto the
 complement of `Uj` to make it surjective. -/
-theorem exists_isProper_surjective_affine_cover_of_hasChowModification {U Uj Wj : Scheme.{u}}
-    [QuasiSeparatedSpace U] (jj : Uj ⟶ U) [IsOpenImmersion jj] [IsAffine Uj] (gj : Wj ⟶ Uj)
-    [IsProper gj] [Surjective gj] (hchow : HasChowModification gj) {S : Type v} [Finite S]
-    {Y : S → Scheme.{u}} (κ : ∀ s, Y s ⟶ Wj) (y : ∀ s, Y s ⟶ U) [∀ s, IsOpenImmersion (κ s)]
-    [∀ s, IsAffine (Y s)] (hκ : (⋃ s, Set.range (κ s)) = Set.univ)
+theorem exists_isProper_surjective_affine_cover_of_hasChowModification {U Uj Wj : AlgebraicGeometry.Scheme.{u}}
+    [QuasiSeparatedSpace U] (jj : Uj ⟶ U) [AlgebraicGeometry.IsOpenImmersion jj] [AlgebraicGeometry.IsAffine Uj] (gj : Wj ⟶ Uj)
+    [AlgebraicGeometry.IsProper gj] [AlgebraicGeometry.Surjective gj] (hchow : HasChowModification gj) {S : Type v} [Finite S]
+    {Y : S → AlgebraicGeometry.Scheme.{u}} (κ : ∀ s, Y s ⟶ Wj) (y : ∀ s, Y s ⟶ U) [∀ s, AlgebraicGeometry.IsOpenImmersion (κ s)]
+    [∀ s, AlgebraicGeometry.IsAffine (Y s)] (hκ : (⋃ s, Set.range (κ s)) = Set.univ)
     (hy : ∀ s, κ s ≫ gj ≫ jj = y s) :
-    ∃ (V : Scheme.{u}) (π : V ⟶ U), IsProper π ∧ Surjective π ∧
-      ∃ (n : ℕ) (A : Fin n → Scheme.{u}) (α : ∀ k, A k ⟶ V) (σ : Fin n → S)
-        (b : ∀ k, A k ⟶ Y (σ k)), (∀ k, IsAffine (A k)) ∧ (∀ k, IsOpenImmersion (α k)) ∧
+    ∃ (V : AlgebraicGeometry.Scheme.{u}) (π : V ⟶ U), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
+      ∃ (n : ℕ) (A : Fin n → AlgebraicGeometry.Scheme.{u}) (α : ∀ k, A k ⟶ V) (σ : Fin n → S)
+        (b : ∀ k, A k ⟶ Y (σ k)), (∀ k, AlgebraicGeometry.IsAffine (A k)) ∧ (∀ k, AlgebraicGeometry.IsOpenImmersion (α k)) ∧
         (∀ k, α k ≫ π = b k ≫ y (σ k)) ∧
         π ⁻¹' Set.range jj ⊆ ⋃ k, Set.range (α k) := by
   obtain ⟨n, W', p, imm, hp, hps, himm, hcomm⟩ :=
     exists_isClosedImmersion_projectiveSpace_of_hasChowModification gj hchow
-  have hpp : IsProper p := hp
-  have hpsurj : Surjective p := hps
-  have hcs : CompactSpace W' := QuasiCompact.compactSpace_of_compactSpace (p ≫ gj)
+  have hpp : AlgebraicGeometry.IsProper p := hp
+  have hpsurj : AlgebraicGeometry.Surjective p := hps
+  have hcs : CompactSpace W' := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (p ≫ gj)
   have hqs : QuasiSeparatedSpace (ProjectiveSpace n U) :=
-    quasiSeparatedSpace_of_quasiSeparated (ProjectiveSpace n U ↘ U)
-  have hci : IsClosedImmersion imm := himm
-  have hqc : QuasiCompact (imm ≫ ProjectiveSpace.baseChangeMap n jj) := inferInstance
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (ProjectiveSpace n U ↘ U)
+  have hci : AlgebraicGeometry.IsClosedImmersion imm := himm
+  have hqc : AlgebraicGeometry.QuasiCompact (imm ≫ ProjectiveSpace.baseChangeMap n jj) := inferInstance
   have hkey : imm ≫ ProjectiveSpace.baseChangeMap n jj ≫ (ProjectiveSpace n U ↘ U)
       = p ≫ gj ≫ jj := by
     rw [ProjectiveSpace.baseChangeMap_over, ← Category.assoc, ← hcomm, Category.assoc]
@@ -174,7 +176,7 @@ theorem exists_isProper_surjective_affine_cover_of_hasChowModification {U Uj Wj 
     rintro _ ⟨t, rfl⟩
     obtain ⟨z, hz⟩ := gj.surjective t
     obtain ⟨r, hr⟩ := p.surjective z
-    exact ⟨r, by rw [hkey, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hr, hz]⟩
+    exact ⟨r, by rw [hkey, AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.Hom.comp_apply, hr, hz]⟩
   have hfac : ∀ k, α k ≫ imm ≫ ProjectiveSpace.baseChangeMap n jj ≫
       (ProjectiveSpace n U ↘ U) = b k ≫ y (σ k) := by
     intro k
@@ -198,28 +200,28 @@ owes here. Given it, stage 1 is
 
 This statement carries no Stacks 0DBF attribute: it assumes Stacks 0202, so tagging it would
 assert part (2) on the strength of an unproved hypothesis. -/
-theorem exists_standardPHCovering_refinement_bind_of_chowLemma {T : Scheme.{u}} [IsAffine T]
+theorem exists_standardPHCovering_refinement_bind_of_chowLemma {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
     (E : PreZeroHypercover.{v} T) (hE : StandardPHCovering E.f)
     (F : ∀ i, PreZeroHypercover.{w} (E.X i))
     (hF : ∀ i, @StandardPHCovering (F i).I₀ (E.X i) (hE.isAffine i) (F i).X (F i).f)
-    (hchow : ∀ (X Y : Scheme.{u}) (f : X ⟶ Y), IsAffine Y → IsProper f →
+    (hchow : ∀ (X Y : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ Y), AlgebraicGeometry.IsAffine Y → AlgebraicGeometry.IsProper f →
       HasChowModification f) :
     ∃ G : PreZeroHypercover.{max v w} T,
       StandardPHCovering G.f ∧ Nonempty (G.Hom (E.bind F)) := by
   obtain ⟨U, g, jj, hgp, hgs, hjjopen, hjjcov, hjjfac⟩ := hE.exists_presentation
   have : Finite E.I₀ := hE.finite
-  have : ∀ i, IsAffine (E.X i) := hE.isAffine
-  have : ∀ i, IsOpenImmersion (jj i) := hjjopen
-  have : IsProper g := hgp
-  have : Surjective g := hgs
-  have hqsU : QuasiSeparatedSpace U := quasiSeparatedSpace_of_quasiSeparated g
+  have : ∀ i, AlgebraicGeometry.IsAffine (E.X i) := hE.isAffine
+  have : ∀ i, AlgebraicGeometry.IsOpenImmersion (jj i) := hjjopen
+  have : AlgebraicGeometry.IsProper g := hgp
+  have : AlgebraicGeometry.Surjective g := hgs
+  have hqsU : QuasiSeparatedSpace U := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
   refine exists_standardPHCovering_refinement_bind_of_extension g jj hjjcov hjjfac F fun i => ?_
   obtain ⟨Wj, gj, κ, hgjp, hgjs, hκopen, hκcov, hκfac⟩ := (hF i).exists_presentation
   have : Finite (F i).I₀ := (hF i).finite
-  have : ∀ s, IsAffine ((F i).X s) := (hF i).isAffine
-  have : ∀ s, IsOpenImmersion (κ s) := hκopen
-  have : IsProper gj := hgjp
-  have : Surjective gj := hgjs
+  have : ∀ s, AlgebraicGeometry.IsAffine ((F i).X s) := (hF i).isAffine
+  have : ∀ s, AlgebraicGeometry.IsOpenImmersion (κ s) := hκopen
+  have : AlgebraicGeometry.IsProper gj := hgjp
+  have : AlgebraicGeometry.Surjective gj := hgjs
   obtain ⟨V, π, hπ, hπs, n, A, α, σ, b, haff, hopen, hfac, hcov⟩ :=
     exists_isProper_surjective_affine_cover_of_hasChowModification (jj i) gj
       (hchow _ _ gj (hE.isAffine i) hgjp) κ (fun s => (F i).f s ≫ jj i) hκcov
@@ -229,3 +231,4 @@ theorem exists_standardPHCovering_refinement_bind_of_chowLemma {T : Scheme.{u}} 
 end AlgebraicGeometry
 
 end
+end Stacks

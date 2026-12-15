@@ -24,7 +24,9 @@ the direct sum of the homogeneous components of `Ω_{A/R}`.
 
 @[expose] public section
 
+namespace Stacks
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 open DirectSum
 
@@ -771,3 +773,4 @@ private theorem homogeneousExteriorAlgebraIotaDirectSumMap_of
   rfl
 
 end KaehlerDifferential
+end Stacks

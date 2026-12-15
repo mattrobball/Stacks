@@ -20,15 +20,17 @@ description being quasi-coherence.
 * [Stacks Project, Tag 03LZ](https://stacks.math.columbia.edu/tag/03LZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- **Datum (1) of Stacks 03LZ pulled back along the canonical chartwise description is
@@ -51,3 +53,4 @@ theorem inverseImage_isChartwiseQuasicoherent :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

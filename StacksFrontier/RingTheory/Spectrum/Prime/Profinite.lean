@@ -66,6 +66,7 @@ conjunction of `CompactSpace`, `T2Space` and `TotallyDisconnectedSpace` on `Prim
 * `spec_profinite_tfae`: the eight conditions above are equivalent.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open PrimeSpectrum
@@ -214,3 +215,4 @@ theorem spec_profinite_tfae (R : Type*) [CommRing R] :
 end
 
 add_to_stacks 090M "the spectrum of a ring is a spectral space" PrimeSpectrum.instSpectralSpace
+end Stacks

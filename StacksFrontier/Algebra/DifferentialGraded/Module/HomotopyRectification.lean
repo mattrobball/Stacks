@@ -48,6 +48,7 @@ on the conclusion.
 
 @[expose] public section
 
+namespace Stacks
 namespace DifferentialGradedModule
 
 universe u v w
@@ -336,3 +337,4 @@ theorem comp_homotopic_zero_of_isAdmissibleShortExact
 end NullHomotopy
 
 end DifferentialGradedModule
+end Stacks

@@ -32,15 +32,17 @@ product by `CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst`. So the inject
 * [Stacks Project, Tag 0CI3](https://stacks.math.columbia.edu/tag/0CI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0CI3.** The base change of a universally injective 1-morphism `f : 𝒳 ⟶ 𝒴` of
 algebraic stacks over `S` along any `g : 𝒵 ⟶ 𝒴` is universally injective: in a 2-fibre-product
@@ -48,11 +50,12 @@ square over `(g, f)`, the projection to `𝒵` is universally injective. -/
 @[stacks 0CI3, ega "IV 11.9.14" "base change stability"]
 theorem universallyInjective_baseChange {𝒳 𝒴 𝒵 : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒵 ⟶ 𝒴) (hf : UniversallyInjective B S hS f)
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     UniversallyInjective B S hS P.fst := by
   intro 𝒲 k Q hQ
-  exact hf 𝒲 (k ≫ g) (P.pasteFst Q) (Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ)
+  exact hf 𝒲 (k ≫ g) (P.pasteFst Q) (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst P hP Q hQ)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

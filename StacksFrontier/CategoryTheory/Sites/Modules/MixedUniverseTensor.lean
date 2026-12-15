@@ -79,6 +79,7 @@ means rewriting the universe applications of both APIs.
 * [Stacks Project, Tag 05NA](https://stacks.math.columbia.edu/tag/05NA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe m n t v v₁ u₁ u
@@ -86,6 +87,7 @@ universe m n t v v₁ u₁ u
 open CategoryTheory MonoidalCategory TensorProduct
 
 namespace ModuleCat.MixedTensor
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [CommRing R]
 
@@ -207,13 +209,14 @@ end Semilinear
 end ModuleCat.MixedTensor
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C]
 
 /-- The restriction of a section along an identity morphism is the section itself. -/
 public theorem restrictₛₗ_id {R₀ : Cᵒᵖ ⥤ RingCat.{u}} (M : PresheafOfModules.{v} R₀) (X : Cᵒᵖ)
     (x : M.obj X) : M.restrictₛₗ (𝟙 X) x = x := by
-  rw [restrictₛₗ_apply, M.map_id]
+  rw [_root_.PresheafOfModules.restrictₛₗ_apply, M.map_id]
   rfl
 
 /-- Restriction of sections along a composite is the composite of the restrictions. -/
@@ -237,32 +240,32 @@ public noncomputable def uliftSections (M : PresheafOfModules.{v} R₀) :
     { toFun := fun x ↦ ULift.up (M.restrictₛₗ f x.down)
       map_add' := fun x y ↦ congrArg ULift.up (map_add (M.restrictₛₗ f) x.down y.down)
       map_smul' := fun a x ↦ congrArg ULift.up (map_smulₛₗ (M.restrictₛₗ f) a x.down) }
-  map_id X := by ext x; exact congrArg ULift.up (M.restrictₛₗ_id X x.down)
-  map_comp f g := by ext x; exact congrArg ULift.up (M.restrictₛₗ_comp f g x.down)
+  map_id X := by ext x; exact congrArg ULift.up ((Stacks.PresheafOfModules.restrictₛₗ_id M X x.down))
+  map_comp f g := by ext x; exact congrArg ULift.up ((Stacks.PresheafOfModules.restrictₛₗ_comp M f g x.down))
 
 @[simp] public theorem uliftSections_map_up (M : PresheafOfModules.{v} R₀) {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (x : M.obj X) :
-    ((M.uliftSections.{t}).map f).hom (ULift.up x) = ULift.up (M.restrictₛₗ f x) := rfl
+    (((Stacks.PresheafOfModules.uliftSections.{t} M)).map f).hom (ULift.up x) = ULift.up (M.restrictₛₗ f x) := rfl
 
 /-- A morphism out of a presheaf of modules with raised sections is determined by its values on
 the lifts of the original sections. -/
 public theorem uliftSections_hom_ext {M : PresheafOfModules.{v} R₀}
-    {N : PresheafOfModules.{max t v} R₀} {f g : M.uliftSections.{t} ⟶ N}
+    {N : PresheafOfModules.{max t v} R₀} {f g : (Stacks.PresheafOfModules.uliftSections.{t} M) ⟶ N}
     (h : ∀ (X : Cᵒᵖ) (x : M.obj X), (f.app X).hom (ULift.up x) = (g.app X).hom (ULift.up x)) :
     f = g :=
-  hom_ext fun X ↦ ModuleCat.hom_ext (LinearMap.ext fun x ↦ h X x.down)
+  _root_.PresheafOfModules.hom_ext fun X ↦ ModuleCat.hom_ext (LinearMap.ext fun x ↦ h X x.down)
 
 /-- Raising the universe of the sections of a presheaf of modules is functorial. -/
 public noncomputable def ulift :
     PresheafOfModules.{v} R₀ ⥤ PresheafOfModules.{max t v} R₀ where
-  obj M := M.uliftSections
+  obj M := (Stacks.PresheafOfModules.uliftSections M)
   map {_ _} φ :=
     { app := fun X ↦ ModuleCat.ofHom
         { toFun := fun x ↦ ULift.up ((φ.app X).hom x.down)
           map_add' := fun x y ↦ congrArg ULift.up (map_add (φ.app X).hom x.down y.down)
           map_smul' := fun a x ↦ congrArg ULift.up (map_smul (φ.app X).hom a x.down) }
       naturality := fun {_ _} f ↦ ModuleCat.hom_ext (LinearMap.ext fun x ↦
-        congrArg ULift.up (naturality_apply φ f x.down)) }
+        congrArg ULift.up (_root_.PresheafOfModules.naturality_apply φ f x.down)) }
   map_id _ := uliftSections_hom_ext fun _ _ ↦ rfl
   map_comp _ _ := uliftSections_hom_ext fun _ _ ↦ rfl
 
@@ -271,7 +274,7 @@ public noncomputable def ulift :
     ((ulift.{t}.map φ).app X).hom (ULift.up x) = ULift.up ((φ.app X).hom x) := rfl
 
 @[simp] public theorem ulift_obj (M : PresheafOfModules.{v} R₀) :
-    ulift.{t}.obj M = M.uliftSections.{t} := rfl
+    ulift.{t}.obj M = (Stacks.PresheafOfModules.uliftSections.{t} M) := rfl
 
 end ULift
 
@@ -306,7 +309,7 @@ end
     {M₁ : PresheafOfModules.{m} (R ⋙ forget₂ CommRingCat RingCat)}
     {M₂ : PresheafOfModules.{n} (R ⋙ forget₂ CommRingCat RingCat)} {X Y : Cᵒᵖ} (f : X ⟶ Y)
     (x : M₁.obj X) (y : M₂.obj X) :
-    (((tensorObj M₁ M₂).uliftSections.{u}).map f).hom (ULift.up (x ⊗ₜ y)) =
+    (((Stacks.PresheafOfModules.uliftSections.{u} (tensorObj M₁ M₂))).map f).hom (ULift.up (x ⊗ₜ y)) =
       ULift.up (M₁.restrictₛₗ f x ⊗ₜ M₂.restrictₛₗ f y) := rfl
 
 section Compatibility
@@ -331,3 +334,4 @@ end MixedTensor
 end PresheafOfModules
 
 end
+end Stacks

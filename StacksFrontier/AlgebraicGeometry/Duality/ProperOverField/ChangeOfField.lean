@@ -42,9 +42,9 @@ proves [Stacks, Tag 0FW1]:
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -165,7 +165,7 @@ theorem nonempty_twistedInverseImage_specMap_structureSheaf_iso
     (eV ≪≫ₗ (ModuleCat.CoextendScalars.equiv φ.hom (ModuleCat.of k k)).symm).toModuleIso
   exact ⟨(twistedInverseImage _ _).mapIso (derivedStructureSheafIsoDerivedTilde (.of k)) ≪≫
     e.app _ ≪≫
-    (derivedTilde (.of k')).mapIso
+    (AlgebraicGeometry.derivedTilde (.of k')).mapIso
       (((Dualizing.AnyModel.coextendScalarsMapDerivedCategoryIsoDerivedHom φ.hom).app _).symm ≪≫
         ((ModuleCat.coextendScalars φ.hom).mapDerivedCategorySingleFunctor 0).app _ ≪≫
         (DerivedCategory.singleFunctor (ModuleCat.{u} (CommRingCat.of k')) 0).mapIso eM.symm) ≪≫
@@ -238,11 +238,11 @@ theorem nonempty_derivedPullback_relativeDualizingComplex_iso (K : Type u) [Fiel
   have sq := IsPullback.of_hasPullback f L
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
-  have : CompactSpace ↥(pullback f L : Scheme.{u}) :=
+  have : CompactSpace ↥(Limits.pullback f L : Scheme.{u}) :=
     QuasiCompact.compactSpace_of_compactSpace (pullback.snd f L)
-  have : QuasiSeparatedSpace ↥(pullback f L : Scheme.{u}) :=
+  have : QuasiSeparatedSpace ↥(Limits.pullback f L : Scheme.{u}) :=
     quasiSeparatedSpace_of_quasiSeparated (pullback.snd f L)
-  have hTor : TorIndependent f L := torIndependent_of_flat_left f L
+  have hTor : AlgebraicGeometry.TorIndependent f L := AlgebraicGeometry.torIndependent_of_flat_left f L
   have := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq hTor
   have hiso : IsIso ((twistedInverseImageBaseChangeMap (pullback.fst f L) (pullback.snd f L) f L
       (isQuasicoherent_homology_derivedPushforward_of_qcqs _)
@@ -269,9 +269,9 @@ theorem nonempty_pullback_relativeDualizingModule_iso (K : Type u) [Field K] [Al
   set L := Spec.map (CommRingCat.ofHom (algebraMap k K))
   obtain ⟨e⟩ := nonempty_derivedPullback_relativeDualizingComplex_iso f K
   have : PreservesFiniteLimits (Scheme.Modules.pullback (pullback.fst f L)) :=
-    preservesFiniteLimits_modulesPullback_of_flat _
-  have hdim : topologicalKrullDim ↥(pullback f L : Scheme.{u}) = topologicalKrullDim X :=
-    topologicalKrullDim_pullback_spec_algebraMap k K f
+    AlgebraicGeometry.preservesFiniteLimits_modulesPullback_of_flat _
+  have hdim : topologicalKrullDim ↥(Limits.pullback f L : Scheme.{u}) = topologicalKrullDim X :=
+    AlgebraicGeometry.topologicalKrullDim_pullback_spec_algebraMap k K f
   refine ⟨homologyDerivedPullbackIso (pullback.fst f L) _ _ ≪≫
     (DerivedCategory.homologyFunctor _ _).mapIso ((ObjectProperty.ι _).mapIso e) ≪≫
     eqToIso ?_⟩

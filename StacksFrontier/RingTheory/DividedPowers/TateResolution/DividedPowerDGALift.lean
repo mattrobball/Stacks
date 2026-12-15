@@ -36,9 +36,11 @@ are zero on both sides.
 * [Stacks Project, Tag 09PP](https://stacks.math.columbia.edu/tag/09PP)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w z
 
@@ -1133,3 +1135,4 @@ public theorem exists_dividedPowerDGAMap_lift
 end DividedPowers.TateResolution
 
 end
+end Stacks

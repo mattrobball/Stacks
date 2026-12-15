@@ -125,12 +125,14 @@ variant hypothesis "`C` has fibre products and equalizers", and Stacks 00WM, 00W
 inclusions as monomorphisms.
 -/
 
+namespace Stacks
 namespace CategoryTheory.OverShriek
+open scoped _root_.CategoryTheory
 
 section
 
 universe w' w v u v₂ u₂ v₁ u₁
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 namespace Stacks.Sites.ConnectedLimits
 
@@ -141,7 +143,7 @@ connected ones (`CategoryTheory.Over.preservesLimitsOfShape_forget_of_isConnecte
 @[sga "4 IV 5.11.1" "special case", sga "4 IV 5.3" "partial"]
 private lemma preservesLimitsOfShape_comp_overForget {A : Type u₁} [Category.{v₁} A]
     {B : Type u₂} [Category.{v₂} B] {X : B} (F : A ⥤ Over X) [F.IsEquivalence]
-    (K : Type w) [Category.{w'} K] [IsConnected K] :
+    (K : Type w) [Category.{w'} K] [CategoryTheory.IsConnected K] :
     Limits.PreservesLimitsOfShape K (F ⋙ Over.forget X) :=
   have : Limits.PreservesLimitsOfSize.{w', w} F := Adjunction.isEquivalencePreservesLimits F
   inferInstance
@@ -163,9 +165,9 @@ public theorem preservesLimitsOfShape_of_isConnected {C : Type u} [Category.{v} 
     (J : GrothendieckTopology C) (U : C) [HasWeakSheafify J (Type v)]
     [HasWeakSheafify (J.over U) (Type v)] [J.WEqualsLocallyBijective (Type v)]
     {L : Sheaf (J.over U) (Type v) ⥤ Sheaf J (Type v)} (adj : L ⊣ J.overPullback (Type v) U)
-    {K : Type w} [Category.{w'} K] [IsConnected K] :
+    {K : Type w} [Category.{w'} K] [CategoryTheory.IsConnected K] :
     Limits.PreservesLimitsOfShape K L :=
-  have := preservesLimitsOfShape_comp_overForget (OverShriek.sheafFunctorToOver (U := U) J) K
+  have := Stacks.Sites.ConnectedLimits.preservesLimitsOfShape_comp_overForget (OverShriek.sheafFunctorToOver (U := U) J) K
   Limits.preservesLimitsOfShape_of_natIso (OverShriek.sheafFunctorToOverForgetIsoOfAdjunction J adj)
 end
 
@@ -174,6 +176,7 @@ end
 end CategoryTheory.OverShriek
 
 namespace CategoryTheory.OverShriek
+open scoped _root_.CategoryTheory
 
 section
 
@@ -254,7 +257,7 @@ Stacks Project, tag 0E8E (`sites-lemma-j-shriek-reflects-injections-surjections`
 
 @[expose] public section
 
-open CategoryTheory in
+open CategoryTheory _root_.CategoryTheory in
 /-- **Stacks 0E8E.** Let `C` be a site and let `U` be an object of `C`. Let `L` be a left adjoint
 of the restriction functor `j_U^{-1} = J.overPullback : Sh(C) ⥤ Sh(C/U)`, i.e. let `L` be
 `j_{U!}`. Then `L` reflects monomorphisms and epimorphisms, that is (Stacks 00WN), if `j_{U!}φ` is
@@ -273,3 +276,4 @@ end
 end
 
 end CategoryTheory.OverShriek
+end Stacks

@@ -95,7 +95,7 @@ spelling `Functor.rightDerivedPlus`. -/
 public theorem isZero_rightDerivedPlus_pushforward_of_const (g : U ⟶ S)
     (hg : ∀ u v : U, g.base u = g.base v) (F : U.Modules) [F.IsQuasicoherent] (n : ℕ)
     (hn : 0 < n) (hvan : IsZero (Hgroup U.ringCatSheaf ⊤ n F)) :
-    IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus (n : ℤ)).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) (n : ℤ))).obj F) := by
   refine
     Stacks.AffineHigherDirectImage.isZero_rightDerivedPlus_pushforward_of_isZero_hgroup_preimage
     g F n S.isBasis_affineOpens fun V _ ↦ ?_

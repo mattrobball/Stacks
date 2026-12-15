@@ -35,7 +35,7 @@ open Stacks.SymGraded
 universe u
 
 /-- Smoothness of morphisms of schemes is local on the target. -/
-theorem isZariskiLocalAtTarget_smooth :
+theorem _root_.Stacks.isZariskiLocalAtTarget_smooth :
     IsZariskiLocalAtTarget (@Smooth : MorphismProperty Scheme.{u}) :=
   HasRingHomProperty.instIsZariskiLocalAtTarget (P := @Smooth) (Q := RingHom.Smooth)
 
@@ -49,7 +49,7 @@ instance smooth_freeProjectiveBundleToBase :
     Smooth (freeProjectiveBundle (X := X) n).toBase := by
   rw [← projectiveBundleIsoProjectiveSpace_hom_comp_fst (X := X) n]
   exact inferInstanceAs (Smooth
-    ((projectiveBundleIsoProjectiveSpace (X := X) n).hom ≫ (projectiveSpaceOver n X ↘ X)))
+    ((projectiveBundleIsoProjectiveSpace (X := X) n).hom ≫ (AlgebraicGeometry.projectiveSpaceOver n X ↘ X)))
 
 end Stacks.SymGraded
 

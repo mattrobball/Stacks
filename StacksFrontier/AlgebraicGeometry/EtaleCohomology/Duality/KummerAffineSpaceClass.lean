@@ -119,7 +119,7 @@ theorem subsingleton_sheafH_one_rootsOfUnity_affineSpace [IsAlgClosed K] {ℓ : 
 /-- **`H¹(𝔸^n, ℤ/ℓ) = 0`**, as `Ext¹(Λ, Λ)`. -/
 theorem subsingleton_ext_one_unitSheaf_affineSpace [IsAlgClosed K] {ℓ : ℕ} {ζ : K}
     (hζ : IsPrimitiveRoot ζ ℓ) (hℓ : IsUnit (ℓ : K)) :
-    Subsingleton (Ext (unitSheaf (X := 𝔸(ULift.{u} (Fin n); Spec (.of K))) ℓ)
+    Subsingleton (Abelian.Ext (unitSheaf (X := 𝔸(ULift.{u} (Fin n); Spec (.of K))) ℓ)
       (unitSheaf (X := 𝔸(ULift.{u} (Fin n); Spec (.of K))) ℓ) 1) := by
   have hℓ0 : ℓ ≠ 0 := ne_zero_of_isUnit hℓ
   have := subsingleton_sheafH_one_rootsOfUnity_affineSpace K n (Nat.pos_of_ne_zero hℓ0) hℓ
@@ -189,13 +189,13 @@ variable {U V W : Scheme.{u}} (fU : U ⟶ Spec (.of k)) (j : V ⟶ U) [IsOpenImm
 /-- **The Kummer divisor class is nonzero** when the Kummer class of the unit is nonzero and
 `H¹(U, ℤ/N) = 0`. -/
 theorem kummerDivisorClass_ne_zero
-    (hU : Subsingleton (Ext (unitSheaf (X := U) N) (unitSheaf (X := U) N) 1)) (a : (Γ(V, ⊤))ˣ)
+    (hU : Subsingleton (Abelian.Ext (unitSheaf (X := U) N) (unitSheaf (X := U) N) 1)) (a : (Γ(V, ⊤))ˣ)
     (hκ : kummerUnitClass hζ hN (j ≫ fU) a ≠ 0) :
     kummerDivisorClass hζ hN fU j i hij a ≠ 0 := by
   intro h0
   have := etaleModules_enoughInjectives.{u, 0} (ZMod N) U
   let adj := etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) j
-  let w : Ext ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := U) N))
+  let w : Abelian.Ext ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := U) N))
       ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := U) N)) 1 :=
     (Ext.mk₀ (restrictionUnitSheafIso (N := N) j).hom).comp
       ((kummerUnitClass hζ hN (j ≫ fU) a).comp

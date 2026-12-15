@@ -65,14 +65,16 @@ form Stacks 0BND asserts; its underlying multiplicative equivalence is
 * [Stacks Project, Tag 0BMY](https://stacks.math.columbia.edu/tag/0BMY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.FundamentalGroup
+open _root_.CategoryTheory Stacks.FundamentalGroup
 open scoped FintypeCatDiscrete
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tags 0BND (1) and 03VF (3).** Finite étale covers of a connected scheme `X`
 are equivalent to finite sets with a continuous action of `π₁(X, x)`, by an equivalence whose
@@ -82,7 +84,7 @@ automorphisms. -/
 not covered here", stacks 03VF "(3) the functor sending a finite étale Y/X to F_x(Y) with its \
 natural action is an equivalence onto the finite discrete continuous π₁(X, x)-sets; (1) and (2) \
 are not covered here"]
-theorem exists_finiteEtaleEquivalence (X : Scheme.{u}) [ConnectedSpace X]
+theorem exists_finiteEtaleEquivalence (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x : GeometricPoint X) :
     ∃ E : FiniteEtaleOver X ≌ ContAction FintypeCat.{u} (EtaleFundamentalGroup X x),
       ∃ α : E.functor ⋙
@@ -101,7 +103,7 @@ second geometric point `x'` of a connected scheme `X`, there is an isomorphism
 two base points; the comparison of fundamental groups it induces, that comparison's independence \
 up to inner conjugation and its compatibility with (1) are separate, and (1) and (3) are not \
 covered here"]
-theorem nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace (X : Scheme.{u}) [ConnectedSpace X]
+theorem nonempty_finiteEtaleFiberFunctorIso_of_connectedSpace (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x x' : GeometricPoint X) :
     Nonempty (finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :=
   nonempty_finiteEtaleFiberFunctorIso X x x'
@@ -113,14 +115,14 @@ isomorphism. -/
 @[stacks 0BND "(2) existence of the comparison of two base points, as topological groups; its \
 independence up to inner conjugation and its compatibility with (1) are separate, and (1) and \
 (3) are not covered here"]
-theorem nonempty_etaleFundamentalGroupContinuousMulEquiv (X : Scheme.{u}) [ConnectedSpace X]
+theorem nonempty_etaleFundamentalGroupContinuousMulEquiv (X : AlgebraicGeometry.Scheme.{u}) [ConnectedSpace X]
     (x x' : GeometricPoint X) :
     Nonempty (EtaleFundamentalGroup X x ≃ₜ* EtaleFundamentalGroup X x') :=
   (nonempty_finiteEtaleFiberFunctorIso X x x').map etaleFundamentalGroupContinuousMulEquiv
 
 /-- The transport of étale fundamental groups along an isomorphism of geometric fibre functors acts
 as conjugation, whether it is read as an isomorphism of topological groups or of groups. -/
-theorem etaleFundamentalGroupContinuousMulEquiv_apply {X : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroupContinuousMulEquiv_apply {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     {x x' : GeometricPoint X} (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x')
     (σ : EtaleFundamentalGroup X x) :
     etaleFundamentalGroupContinuousMulEquiv t σ = etaleFundamentalGroupMulEquiv t σ :=
@@ -131,10 +133,10 @@ fibre functors at two geometric points induce isomorphisms of étale fundamental
 by an inner automorphism of the target. -/
 @[stacks 0BND "(2) independence of the base-point comparison up to inner conjugation; its \
 existence and its compatibility with (1) are separate, and (1) and (3) are not covered here"]
-theorem isInnerConjugate_etaleFundamentalGroupContinuousMulEquiv {X : Scheme.{u}}
+theorem isInnerConjugate_etaleFundamentalGroupContinuousMulEquiv {X : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] {x x' : GeometricPoint X}
     (t₁ t₂ : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x') :
-    IsInnerConjugate (etaleFundamentalGroupContinuousMulEquiv t₁).toMulEquiv.toMonoidHom
+    CategoryTheory.IsInnerConjugate (etaleFundamentalGroupContinuousMulEquiv t₁).toMulEquiv.toMonoidHom
       (etaleFundamentalGroupContinuousMulEquiv t₂).toMulEquiv.toMonoidHom :=
   isInnerConjugate_etaleFundamentalGroupMulEquiv t₁ t₂
 
@@ -144,7 +146,7 @@ two equivalences of Tag 0BND (1) at the two base points. -/
 @[stacks 0BND "(2) compatibility of the base-point comparison with the actions of (1); its \
 existence and its independence up to inner conjugation are separate, and (1) and (3) are not \
 covered here"]
-theorem etaleFundamentalGroupContinuousMulEquiv_action {X : Scheme.{u}} [ConnectedSpace X]
+theorem etaleFundamentalGroupContinuousMulEquiv_action {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     {x x' : GeometricPoint X} (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor x')
     (Y : FiniteEtaleOver X) (σ : EtaleFundamentalGroup X x)
     (y : ((finiteEtaleEquivalenceOfIsGaloisCategory X x).functor.obj Y).obj.V.obj) :
@@ -168,7 +170,7 @@ the canonical projection of geometric fibres. -/
 @[stacks 0BND "(3) the square comparing base change with restriction along the induced \
 homomorphism; the homomorphism and the equation determining it are separate, and (1) and (2) are \
 not covered here"]
-theorem exists_finiteEtaleEquivalence_mapIso {X Y : Scheme.{u}} [ConnectedSpace X]
+theorem exists_finiteEtaleEquivalence_mapIso {X Y : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X]
     [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X) :
     ∃ η : (finiteEtaleEquivalenceOfIsGaloisCategory Y (x.map f)).functor ⋙
           ContAction.res FintypeCat (etaleFundamentalGroupMap f x) ≅
@@ -187,3 +189,4 @@ theorem exists_finiteEtaleEquivalence_mapIso {X Y : Scheme.{u}} [ConnectedSpace 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -70,13 +70,15 @@ comparisons as variables and proved by `subst`.
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- **Two morphisms out of the two left adjoints of one right adjoint which have the same
 transpose are carried to one another by the comparison of the two left adjoints.**
@@ -96,6 +98,7 @@ theorem eq_leftAdjointUniq_hom_app_comp {C : Type*} [Category C] {D : Type*} [Ca
 end CategoryTheory.Adjunction
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Comparison
 
@@ -112,8 +115,8 @@ sections both are the composite of the two maps of rings. -/
 theorem unitToPushforwardObjUnit_comparisonComp_eq_comp_map
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R')
     (ψ : R' ⟶ (G.sheafPushforwardContinuous RingCat.{u} K L).obj R'') :
-    unitToPushforwardObjUnit (comparisonComp φ ψ) =
-      unitToPushforwardObjUnit φ ≫ (pushforward φ).map (unitToPushforwardObjUnit ψ) := by
+    SheafOfModules.unitToPushforwardObjUnit (comparisonComp φ ψ) =
+      SheafOfModules.unitToPushforwardObjUnit φ ≫ (SheafOfModules.pushforward φ).map (SheafOfModules.unitToPushforwardObjUnit ψ) := by
   ext X
   rfl
 
@@ -122,9 +125,9 @@ the unit module.**  On sections both sides are the map of rings followed by rest
 component of the natural transformation. -/
 theorem unitToPushforwardObjUnit_comp_natTrans {H : C ⥤ D} [H.IsContinuous J K] (α : H ⟶ F)
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R') :
-    unitToPushforwardObjUnit
+    SheafOfModules.unitToPushforwardObjUnit
         (φ ≫ (Functor.sheafPushforwardContinuousNatTrans α RingCat.{u} J K).app R') =
-      unitToPushforwardObjUnit φ ≫ (pushforwardNatTrans φ α).app (unit R') := by
+      SheafOfModules.unitToPushforwardObjUnit φ ≫ (SheafOfModules.pushforwardNatTrans φ α).app (SheafOfModules.unit R') := by
   ext X
   rfl
 
@@ -135,8 +138,8 @@ sections; the statement exists because the type of
 rewritten with directly. -/
 theorem unitToPushforwardObjUnit_comp_pushforwardCongr
     {φ ψ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj R'} (h : φ = ψ) :
-    unitToPushforwardObjUnit φ ≫ (pushforwardCongr h).hom.app (unit R') =
-      unitToPushforwardObjUnit ψ := by
+    SheafOfModules.unitToPushforwardObjUnit φ ≫ (SheafOfModules.pushforwardCongr h).hom.app (SheafOfModules.unit R') =
+      SheafOfModules.unitToPushforwardObjUnit ψ := by
   subst h
   ext X
   rfl
@@ -158,8 +161,8 @@ variable {C : Type u₁} [Category.{v₁} C] {C' : Type u₂} [Category.{v₂} C
   (φb : RC' ⟶ (b.sheafPushforwardContinuous RingCat.{u} J' K').obj RD')
   (φc : RC ⟶ (c.sheafPushforwardContinuous RingCat.{u} J K).obj RD)
   (φd : RD ⟶ (d.sheafPushforwardContinuous RingCat.{u} K K').obj RD')
-  [(pushforward.{u} φa).IsRightAdjoint] [(pushforward.{u} φb).IsRightAdjoint]
-  [(pushforward.{u} φc).IsRightAdjoint] [(pushforward.{u} φd).IsRightAdjoint]
+  [(SheafOfModules.pushforward.{u} φa).IsRightAdjoint] [(SheafOfModules.pushforward.{u} φb).IsRightAdjoint]
+  [(SheafOfModules.pushforward.{u} φc).IsRightAdjoint] [(SheafOfModules.pushforward.{u} φd).IsRightAdjoint]
 
 /-- **The comparison of the two composite pullbacks of modules round a square of ringed sites is
 compatible with the canonical maps out of the pullback of the unit module.**  Going round the
@@ -174,25 +177,25 @@ theorem pullbackSquareIso_hom_app_unit (e : a ⋙ b ≅ c ⋙ d)
     (he : comparisonComp φc φd ≫
         (Functor.sheafPushforwardContinuousNatTrans e.hom RingCat.{u} J K').app RD' =
       comparisonComp φa φb) :
-    (pullback.{u} φb).map (pullbackObjUnitToUnit φa) ≫ pullbackObjUnitToUnit φb =
-      (pullbackSquareIso.{u} φa φb φc φd e he).hom.app (unit RC) ≫
-        (pullback.{u} φd).map (pullbackObjUnitToUnit φc) ≫ pullbackObjUnitToUnit φd := by
-  refine Adjunction.eq_leftAdjointUniq_hom_app_comp
-    ((pullbackPushforwardAdjunction.{u} φa).comp (pullbackPushforwardAdjunction.{u} φb))
-    (((pullbackPushforwardAdjunction.{u} φc).comp
-        (pullbackPushforwardAdjunction.{u} φd)).ofNatIsoRight
-      (pushforwardComp.{u} φc φd ≪≫ pushforwardCongr₂.{u} _ e he ≪≫
-        (pushforwardComp.{u} φa φb).symm)) (unit RC) _ _ ?_
+    (SheafOfModules.pullback.{u} φb).map (SheafOfModules.pullbackObjUnitToUnit φa) ≫ SheafOfModules.pullbackObjUnitToUnit φb =
+      (pullbackSquareIso.{u} φa φb φc φd e he).hom.app (SheafOfModules.unit RC) ≫
+        (SheafOfModules.pullback.{u} φd).map (SheafOfModules.pullbackObjUnitToUnit φc) ≫ SheafOfModules.pullbackObjUnitToUnit φd := by
+  refine CategoryTheory.Adjunction.eq_leftAdjointUniq_hom_app_comp
+    ((SheafOfModules.pullbackPushforwardAdjunction.{u} φa).comp (SheafOfModules.pullbackPushforwardAdjunction.{u} φb))
+    (((SheafOfModules.pullbackPushforwardAdjunction.{u} φc).comp
+        (SheafOfModules.pullbackPushforwardAdjunction.{u} φd)).ofNatIsoRight
+      (SheafOfModules.pushforwardComp.{u} φc φd ≪≫ SheafOfModules.pushforwardCongr₂.{u} _ e he ≪≫
+        (SheafOfModules.pushforwardComp.{u} φa φb).symm)) (SheafOfModules.unit RC) _ _ ?_
   rw [Adjunction.comp_homEquiv, Adjunction.homEquiv_ofNatIsoRight_apply,
     Adjunction.comp_homEquiv, Equiv.trans_apply, Equiv.trans_apply,
     Adjunction.homEquiv_naturality_left,
-    pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
+    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
     Adjunction.homEquiv_naturality_right,
-    pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
+    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
     Adjunction.homEquiv_naturality_left,
-    pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
+    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit,
     Adjunction.homEquiv_naturality_right,
-    pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
+    SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit]
   simp only [← unitToPushforwardObjUnit_comparisonComp_eq_comp_map]
   rw [← unitToPushforwardObjUnit_comp_pushforwardCongr he,
     unitToPushforwardObjUnit_comp_natTrans]
@@ -203,6 +206,7 @@ end Square
 end SheafOfModules
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
@@ -232,3 +236,4 @@ theorem pullbackObjUnitToUnit_associatedModuleBaseChangeIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

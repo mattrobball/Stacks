@@ -88,17 +88,19 @@ and say what Tag 03Q6 at its own hypotheses needs instead.
 * [Stacks Project, Tag 08DR](https://stacks.math.columbia.edu/tag/08DR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.EtaleCohomology.BigEtale
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
-  {X : Scheme.{u}} (f : X ⟶ S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+  {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-! ### The index -/
 
@@ -176,7 +178,7 @@ theorem isIso_etaleNeighborhoodComparison_sup (U V : X.Opens)
 neighbourhoods of `s`: for a quasi-compact quasi-separated `X`, invertibility of the comparison
 over every affine open of `X` in every degree gives invertibility over `X` itself. -/
 theorem isIso_etaleNeighborhoodComparison_top [QuasiSeparatedSpace X] [CompactSpace X]
-    (haffine : ∀ U : X.Opens, IsAffineOpen U →
+    (haffine : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U →
       ∀ n : ℕ, IsIso (etaleNeighborhoodComparison B S hS s f 𝓕 U n)) :
     ∀ n : ℕ, IsIso (etaleNeighborhoodComparison B S hS s f 𝓕 ⊤ n) :=
   Stacks.EtaleCohomology.QcqsReduction.isIso_comparison_top _ _ _
@@ -186,9 +188,9 @@ theorem isIso_etaleNeighborhoodComparison_top [QuasiSeparatedSpace X] [CompactSp
 affine base.** This is the shape in which [Stacks, Tag 03Q9] reduces to the affine opens of `X`:
 the hypothesis on `f` is the one that tag makes, and no quasi-compactness of `X` is assumed — it
 follows from that of `f` and affineness of `S`. -/
-theorem isIso_etaleNeighborhoodComparison_top_of_qcqs [IsAffine S] [QuasiCompact f]
-    [QuasiSeparated f]
-    (haffine : ∀ U : X.Opens, IsAffineOpen U →
+theorem isIso_etaleNeighborhoodComparison_top_of_qcqs [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.QuasiCompact f]
+    [AlgebraicGeometry.QuasiSeparated f]
+    (haffine : ∀ U : X.Opens, AlgebraicGeometry.IsAffineOpen U →
       ∀ n : ℕ, IsIso (etaleNeighborhoodComparison B S hS s f 𝓕 U n)) :
     ∀ n : ℕ, IsIso (etaleNeighborhoodComparison B S hS s f 𝓕 ⊤ n) :=
   Stacks.EtaleCohomology.QcqsReduction.isIso_comparison_top_of_qcqs_over_affine _ _ _
@@ -197,3 +199,4 @@ theorem isIso_etaleNeighborhoodComparison_top_of_qcqs [IsAffine S] [QuasiCompact
 end AlgebraicGeometry
 
 end
+end Stacks

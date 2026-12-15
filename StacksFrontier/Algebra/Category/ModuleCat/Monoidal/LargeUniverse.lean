@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Closed
 public import Mathlib.Algebra.Module.ULift
 public import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -40,6 +41,7 @@ open CategoryTheory MonoidalCategory
 universe u v
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 open scoped TensorProduct
 
@@ -161,8 +163,8 @@ def liftedModuleMonoidalClosedHomEquiv {R : Type u} [CommRing R]
     (M N P : ModuleCat.{max u v} R) :
     ((MonoidalCategory.tensorLeft M).obj N ⟶ P) ≃
       (N ⟶ ((linearCoyoneda R (ModuleCat.{max u v} R)).obj (Opposite.op M)).obj P) where
-  toFun f := ofHom₂ (TensorProduct.curry f.hom).flip
-  invFun f := ofHom (TensorProduct.lift f.hom₂.flip)
+  toFun f := _root_.ModuleCat.ofHom₂ (TensorProduct.curry f.hom).flip
+  invFun f := _root_.ModuleCat.ofHom (TensorProduct.lift f.hom₂.flip)
   left_inv f := by
     ext : 1
     exact TensorProduct.ext' fun _ _ ↦ rfl
@@ -192,3 +194,4 @@ abbrev moduleTensorLarge (R : Type u) [CommRing R] :
 end ModuleCat
 
 end
+end Stacks

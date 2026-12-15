@@ -98,9 +98,10 @@ covered. The source's case is `N = 𝒪_X`, where
 * [Stacks Project, Tag 06IH](https://stacks.math.columbia.edu/tag/06IH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 open Stacks.Sheaves.RingedSpaceDifferentials (SDerivation)
 open Stacks.Thickenings (immersionConormalSheaf)
@@ -382,3 +383,4 @@ theorem exists_schemeMorphismDerivationTangentMap
 end Deformation.Examples
 
 end
+end Stacks

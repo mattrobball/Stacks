@@ -110,8 +110,8 @@ invariance of part (3) of Stacks 08CG under isomorphism of the ringed space, ass
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open RingedSpaceModuleAdjunction
+open CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 namespace Stacks.Cohomology.TorAmplitude
@@ -150,7 +150,7 @@ theorem compactSpace_of_iso [CompactSpace X.carrier] : CompactSpace Y.carrier :=
   exact (TopCat.homeoOfIso
     ((AlgebraicGeometry.SheafedSpace.forget CommRingCat.{u}).mapIso e)).compactSpace
 
-open AlgebraicGeometry.AffineRelativeTorAmplitude
+open _root_.Stacks.AlgebraicGeometry.AffineRelativeTorAmplitude
   (locallyHasFiniteTorDimension_iff_hasFiniteTorDimension) in
 /-- **Locally finite Tor dimension transports along an isomorphism of a quasi-compact ringed
 space.**  For `e : X ≅ Y` with `X` quasi-compact and `E` in `D(𝒪_Y)`, the derived pullback `Le^*E`
@@ -183,9 +183,9 @@ attribute [local instance] HasDerivedCategory.standard
 
 /-- The inverse-image ringed space has the same underlying topological space, so it is
 quasi-compact as soon as that space is. -/
-instance compactSpace_inverseImage (X : RingedSpace.{u, u}) {Z : TopCat.{u}}
+instance _root_.Stacks.AlgebraicGeometry.RingedSpace.compactSpace_inverseImage (X : RingedSpace.{u, u}) {Z : TopCat.{u}}
     (i : Z ⟶ X.carrier) [CompactSpace Z] :
-    CompactSpace (RingedSpace.inverseImage X i).carrier :=
+    CompactSpace (Stacks.AlgebraicGeometry.RingedSpace.inverseImage X i).carrier :=
   inferInstanceAs (CompactSpace Z)
 
 /-- **The Tor-dimension clause of Stacks 0DI0 transports along an isomorphism of ringed spaces.**
@@ -198,16 +198,16 @@ The certificate-carrying predicate is the pinned one at the canonical certificat
 that identification.  It is the transport the implementation notes of
 `StacksFrontier/AlgebraicGeometry/Perfect/RelativeDescentAffineEssentialSurjectivity.lean` report
 missing; see the implementation notes above for what a consumer still owes. -/
-theorem locallyHasFiniteTorDimension_canonicalCertificate_iso_iff
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iso_iff
     {X Y : RingedSpace.{u, u}} (e : X ≅ Y) [CompactSpace X.carrier]
     (E : DerivedCategory (OXMod.{u, u} Y)) :
-    LocallyHasFiniteTorDimension X (canonicalCertifiedDerivedSheafTensoringFamily X)
+    Stacks.AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension X (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily X)
         ((derivedPullback e.hom).obj E) ↔
-      LocallyHasFiniteTorDimension Y (canonicalCertifiedDerivedSheafTensoringFamily Y) E :=
-  (locallyHasFiniteTorDimension_canonicalCertificate_iff X _).trans
+      Stacks.AlgebraicGeometry.RingedSpace.LocallyHasFiniteTorDimension Y (Stacks.AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily Y) E :=
+  (Stacks.AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iff X _).trans
     ((Stacks.Cohomology.TorAmplitude.locallyHasFiniteTorDimension_derivedPullback_iso_iff e
         E).trans
-      (locallyHasFiniteTorDimension_canonicalCertificate_iff Y E).symm)
+      (Stacks.AlgebraicGeometry.RingedSpace.locallyHasFiniteTorDimension_canonicalCertificate_iff Y E).symm)
 
 end AlgebraicGeometry.RingedSpace
 

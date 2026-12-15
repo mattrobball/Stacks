@@ -40,7 +40,7 @@ the sections attached to the classes of `H₁` of the chart rings.
   the section of `𝒦₀` attached to a chart class to the section of `𝒦` attached to it.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
 
 @[expose] public noncomputable section
 
@@ -249,390 +249,390 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- **Affine Zariski squares of a represented morphism.**  Pairs of affine opens `Z` of `X₀` and
 `W` of `Y₀` with `Z ⊆ f_0^{-1}W`, where `f₀ : X₀ ⟶ Y₀` represents `φ`. -/
-def RepresentedAffineSquare : Type u :=
-  {p : ((BigFppfOver.toScheme B S hS).obj U).Opens × ((BigFppfOver.toScheme B S hS).obj V).Opens //
-    IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ p.1 ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ p.2}
+def _root_.Stacks.AlgebraicGeometry.Space.RepresentedAffineSquare : Type u :=
+  {p : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens × ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens //
+    IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ p.1 ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ p.2}
 
 /-- **The affine Zariski squares cover `X₀`.** -/
-theorem coversTop_representedAffineSquare :
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J.CoversTop
-      (fun i : RepresentedAffineSquare B S hS φ ↦ i.val.1) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.coversTop_representedAffineSquare :
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).J.CoversTop
+      (fun i : Stacks.AlgebraicGeometry.Space.RepresentedAffineSquare B S hS φ ↦ i.val.1) := by
   intro O₀ x hx
-  let O : ((BigFppfOver.toScheme B S hS).obj U).Opens := O₀
+  let O : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens := O₀
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, -⟩ :=
-    ((BigFppfOver.toScheme B S hS).obj V).isBasis_affineOpens.exists_subset_of_mem_open
-      (show (BigFppfOver.toScheme B S hS).map φ x ∈ (⊤ : Set _) from trivial) isOpen_univ
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).isBasis_affineOpens.exists_subset_of_mem_open
+      (show (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ x ∈ (⊤ : Set _) from trivial) isOpen_univ
   obtain ⟨_, ⟨Z, hZ, rfl⟩, hxZ, hZle⟩ :=
-    ((BigFppfOver.toScheme B S hS).obj U).isBasis_affineOpens.exists_subset_of_mem_open
-      (show x ∈ ((O ⊓ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W :
-        ((BigFppfOver.toScheme B S hS).obj U).Opens) : Set _) from ⟨hx, hxW⟩)
-      (O ⊓ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W).isOpen
+    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).isBasis_affineOpens.exists_subset_of_mem_open
+      (show x ∈ ((O ⊓ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W :
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens) : Set _) from ⟨hx, hxW⟩)
+      (O ⊓ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W).isOpen
   exact ⟨Z, homOfLE fun y hy ↦ (hZle hy).1,
     ⟨⟨⟨Z, W⟩, hZ, hW, fun y hy ↦ (hZle hy).2⟩, ⟨𝟙 _⟩⟩, hxZ⟩
 
 /-- **The étale charts of the affine Zariski squares cover the small étale site of `X = h_U`.** -/
-theorem coversTop_representedEpsilonFunctor_affineSquare :
-    (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J.CoversTop
-      (fun i : RepresentedAffineSquare B S hS φ ↦
-          (representedEpsilonFunctor B S hS U).obj i.val.1) :=
-  Stacks.Sheaves.LocalizedPullback.coversTop_map (representedEpsilonFunctor B S hS U) ⊤
-    ((_root_.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (associatedBigEtaleSite B)
-      ((BigFppfOver.toScheme B S hS).obj U) U.left.property).isTerminalObj
-        (representedSmallEtaleEquivalence B S hS U).inverse _)
-    (coversTop_representedAffineSquare B S hS φ)
+theorem _root_.Stacks.AlgebraicGeometry.Space.coversTop_representedEpsilonFunctor_affineSquare :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).J.CoversTop
+      (fun i : Stacks.AlgebraicGeometry.Space.RepresentedAffineSquare B S hS φ ↦
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj i.val.1) :=
+  Stacks.Sheaves.LocalizedPullback.coversTop_map (Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U) ⊤
+    ((Stacks.AlgebraicGeometry.SmallEtale.isTerminalOpensObjTop (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U) U.left.property).isTerminalObj
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleEquivalence B S hS U).inverse _)
+    (Stacks.AlgebraicGeometry.Space.coversTop_representedAffineSquare B S hS φ)
 
 /-- **There is at most one morphism from an étale chart of `X = h_U` into the chart of a Zariski
 open `Z` of `X₀`**: such morphisms correspond to inclusions of the image open into `Z`. -/
-instance subsingleton_hom_representedEpsilonFunctor_obj (A : SmallEtale B S hS (yoneda.obj U))
-    (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
-    Subsingleton (A ⟶ (representedEpsilonFunctor B S hS U).obj Z) :=
-  ⟨fun _ _ ↦ ((representedImageOpenEpsilonAdjunction B S hS U).homEquiv A Z).symm.injective
+instance _root_.Stacks.AlgebraicGeometry.Space.subsingleton_hom_representedEpsilonFunctor_obj (A : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (yoneda.obj U))
+    (Z : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens) :
+    Subsingleton (A ⟶ (Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj Z) :=
+  ⟨fun _ _ ↦ ((Stacks.AlgebraicGeometry.Space.representedImageOpenEpsilonAdjunction B S hS U).homEquiv A Z).symm.injective
     (Subsingleton.elim _ _)⟩
 
 /-- **The two descriptions of the degree `-1` cohomology sheaf of `NL_{X/Y}` agree**: the
 kernel `𝒦` of the conormal map of the canonical presentation of `f♯` is the kernel of the
 differential of `NL_{X/Y}`. -/
-def naiveCotangentKernelIso {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
-    naiveCotangentKernel B S hS f ≅ kernel ((naiveCotangentComplex B S hS f).d (-1) 0) :=
+def _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentKernelIso {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) :
+    Stacks.AlgebraicGeometry.Space.naiveCotangentKernel B S hS f ≅ kernel ((Stacks.AlgebraicGeometry.Space.naiveCotangentComplex B S hS f).d (-1) 0) :=
   Stacks.SheafOfModules.canonicalConormalKernelIso.{u, u + 1, u, u} _
-    (inverseImageStructureSheaf B S hS f) _ (structureSharpInverseImage B S hS f)
+    (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) _ (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)
 
 /-- `naiveCotangentKernelIso` followed by the inclusion of the kernel of the differential of
 `NL_{X/Y}` is the inclusion of `𝒦`, followed by the identification of the degree `-1` term. -/
-theorem naiveCotangentKernelIso_hom_ι {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
-    (naiveCotangentKernelIso B S hS f).hom ≫ kernel.ι _ =
+theorem _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentKernelIso_hom_ι {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) :
+    (Stacks.AlgebraicGeometry.Space.naiveCotangentKernelIso B S hS f).hom ≫ kernel.ι _ =
       kernel.ι _ ≫ eqToHom (Stacks.SheafOfModules.naiveCotangentComplex_X_negOne.{u, u + 1, u, u}
-        _ (inverseImageStructureSheaf B S hS f) _ (structureSharpInverseImage B S hS f)).symm :=
+        _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) _ (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f)).symm :=
   Stacks.SheafOfModules.canonicalConormalKernelIso_hom_ι.{u, u + 1, u, u} _ _ _ _
 
 /-! ### The chart class at the chart itself -/
 
 section ChartSpelling
 
-variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+variable {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : Stacks.AlgebraicGeometry.Space.ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-- `AlgebraicGeometry.Space.chartH1Map` at the chart itself, with target the sections over
 `d.U`. -/
-abbrev chartH1MapAt :=
-  @Stacks.NaiveCotangent.h1CotangentMapOfSquare _ _ _ _ _ _ _ _ (chartDiagramAlgebraInst B S hS f d)
-    (Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
-      (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op d.U))
-    (chartDiagramRestrictBase B S hS f d (Over.mk (𝟙 d.U)))
-    (chartDiagramRestrictO B S hS f d (Over.mk (𝟙 d.U))) (chartSquare_comm B S hS f d _)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.chartH1MapAt :=
+  @Stacks.NaiveCotangent.h1CotangentMapOfSquare _ _ _ _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS f d)
+    (Stacks.SheafOfModules.algebraSections _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f)
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U))
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictBase B S hS f d (Over.mk (𝟙 d.U)))
+    (Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS f d (Over.mk (𝟙 d.U))) (Stacks.AlgebraicGeometry.Space.chartSquare_comm B S hS f d _)
 
 /-- `AlgebraicGeometry.Space.naiveCotangentKernelι_chartKernelSection` with the chart class
 read through `chartH1MapAt`: the section of `𝒦` over `d.U` attached to a chart class `h` maps to
 the image of `chartH1MapAt h` in the sections of `NL^{-1}`. -/
-theorem naiveCotangentKernelι_chartKernelSection_at (h : chartH1 B S hS f d) :
-    naiveCotangentKernelι B S hS f d.U (chartKernelSection B S hS f d h) =
+theorem _root_.Stacks.AlgebraicGeometry.Space.naiveCotangentKernelι_chartKernelSection_at (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS f d) :
+    Stacks.AlgebraicGeometry.Space.naiveCotangentKernelι B S hS f d.U (Stacks.AlgebraicGeometry.Space.chartKernelSection B S hS f d h) =
       Stacks.SheafOfModules.sectionsH1Comparison.{u, u + 1, u, u} _
-        (inverseImageStructureSheaf B S hS f) (smallEtaleRingedTopos B S hS X).O
-        (structureSharpInverseImage B S hS f) (op d.U) (chartH1MapAt B S hS f d h) :=
-  naiveCotangentKernelι_chartKernelSection B S hS f d h
+        (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS f) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O
+        (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS f) (op d.U) (Stacks.AlgebraicGeometry.Space.chartH1MapAt B S hS f d h) :=
+  Stacks.AlgebraicGeometry.Space.naiveCotangentKernelι_chartKernelSection B S hS f d h
 
 end ChartSpelling
 
 /-! ### The chart `H₁` of a Zariski square and the Zariski `H₁` -/
 
-variable {Z : ((BigFppfOver.toScheme B S hS).obj U).Opens}
-  {W : ((BigFppfOver.toScheme B S hS).obj V).Opens}
+variable {Z : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens}
+  {W : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V).Opens}
 
 /-- The base ring map `𝒪_Y(ε W) = 𝒪_{Y₀}(W) ⟶ (f_0^{-1}𝒪_{Y₀})(Z)` of a Zariski square
 `Z ⊆ f_0^{-1}W`. -/
-abbrev representedChartToZariskiBase (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
-    ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).V)) →+*
-      ToType (((inverseImageCommRingFunctor (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-        ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj (op Z)) :=
-  (Scheme.Hom.inverseImageSections ((BigFppfOver.toScheme B S hS).map φ) hZW).hom.comp
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedChartToZariskiBase (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
+    ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).V)) →+*
+      ToType (((inverseImageCommRingFunctor (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).toToposHom).obj
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).O).obj.obj (op Z)) :=
+  (Stacks.AlgebraicGeometry.Scheme.Hom.inverseImageSections ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ) hZW).hom.comp
     (Scheme.Opens.topIso W).hom.hom
 
 /-- `ε_*(f♯)` on sections over a Zariski open `Z` is `f♯` over the chart `ε(Z)`. -/
-theorem representedEpsilonCommRingPushforward_map_fSharpInverseImage_app_apply
-    (y : ToType (((representedEpsilonCommRingPushforward B S hS U).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonCommRingPushforward_map_fSharpInverseImage_app_apply
+    (y : ToType (((Stacks.AlgebraicGeometry.Space.representedEpsilonCommRingPushforward B S hS U).obj
       ((inverseImageCommRingFunctor
-        (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).obj
-          (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O)).obj.obj (op Z))) :
-    (((representedEpsilonCommRingPushforward B S hS U).map
-        (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).fSharpInverseImage).hom.app
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).toToposHom).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O)).obj.obj (op Z))) :
+    (((Stacks.AlgebraicGeometry.Space.representedEpsilonCommRingPushforward B S hS U).map
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).fSharpInverseImage).hom.app
           (op Z)).hom y =
-      ((structureSharpInverseImage B S hS (representedSpaceMap B S hS φ)).hom.app
-        (op ((representedEpsilonFunctor B S hS U).obj Z))).hom y :=
+      ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).hom.app
+        (op ((Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj Z))).hom y :=
   rfl
 
 /-- **The square of step 2 of the proof of Stacks 0D0X on sections over a Zariski open `Z`**:
 `(f_0^{-1}𝒪_{Y₀})(Z) ⟶ 𝒪_{X₀}(Z) ⟶ 𝒪_X(ε Z)` is
 `(f_0^{-1}𝒪_{Y₀})(Z) ⟶ (f⁻¹𝒪_Y)(ε Z) ⟶ 𝒪_X(ε Z)`. -/
-theorem representedEpsilonPushforwardSquare_app_apply
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonPushforwardSquare_app_apply
     (x : ToType (((inverseImageCommRingFunctor
-        (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O).obj.obj (op Z))) :
-    ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
-        (((representedZariskiSchemeHom B S hS φ).fSharpInverseImage.hom.app (op Z)).hom x) =
-      ((structureSharpInverseImage B S hS (representedSpaceMap B S hS φ)).hom.app
-        (op ((representedEpsilonFunctor B S hS U).obj Z))).hom
-        (((representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom x) :=
+        (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).toToposHom).obj
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).O).obj.obj (op Z))) :
+    ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
+        (((Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).fSharpInverseImage.hom.app (op Z)).hom x) =
+      ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).hom.app
+        (op ((Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj Z))).hom
+        (((Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom x) :=
   (Stacks.SheafOfModules.sheafHom_app_apply_of_comp_eq _
-    (representedEpsilonPushforwardSquare_commutes B S hS φ) (op Z) x).trans
-    (representedEpsilonCommRingPushforward_map_fSharpInverseImage_app_apply B S hS φ _)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonPushforwardSquare_commutes B S hS φ) (op Z) x).trans
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonCommRingPushforward_map_fSharpInverseImage_app_apply B S hS φ _)
 
 /-- The adjunct of the base ring map of a Zariski square carries the base ring map of the chart
 to the unit ring map of the chart diagram. -/
-private theorem representedEpsilonBaseRingAdjunct_app_chartToZariskiBase
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).V))) :
-    ((representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom
-        (representedChartToZariskiBase B S hS φ hZW r) =
-      inverseImageChartUnitRingHom B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) r := by
-  have e1 := representedEpsilonBaseRingAdjunct_app_inverseImageSections B S hS φ hZW
+private theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct_app_chartToZariskiBase
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (r : ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).V))) :
+    ((Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom
+        (Stacks.AlgebraicGeometry.Space.representedChartToZariskiBase B S hS φ hZW r) =
+      Stacks.AlgebraicGeometry.Space.inverseImageChartUnitRingHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) r := by
+  have e1 := Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct_app_inverseImageSections B S hS φ hZW
     ((Scheme.Opens.topIso W).hom.hom r)
-  have e2 : (AlgebraicGeometry.RingedToposHom.forgetFSharp
-      (representedToSchemeZariskiRingedToposHom B S hS V)).hom.app (op W)
+  have e2 : (Stacks.AlgebraicGeometry.RingedToposHom.forgetFSharp
+      (Stacks.AlgebraicGeometry.Space.representedToSchemeZariskiRingedToposHom B S hS V)).hom.app (op W)
         ((Scheme.Opens.topIso W).hom.hom r) = r :=
-    (representedToSchemeZariskiRingedToposHom_forgetFSharp_app B S hS V W _).trans
+    (Stacks.AlgebraicGeometry.Space.representedToSchemeZariskiRingedToposHom_forgetFSharp_app B S hS V W _).trans
       (ConcreteCategory.congr_hom (Scheme.Opens.topIso W).hom_inv_id r)
   rwa [e2] at e1
 
 /-- **The square from the chart diagram of a Zariski square to the Zariski sections commutes**:
 `𝒪_Y(ε W) ⟶ 𝒪_X(ε Z) = 𝒪_{X₀}(Z)` is `𝒪_Y(ε W) = 𝒪_{Y₀}(W) ⟶ (f_0^{-1}𝒪_{Y₀})(Z) ⟶ 𝒪_{X₀}(Z)`. -/
-theorem representedChartToZariski_comm (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).V))) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedChartToZariski_comm (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (r : ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).V))) :
     (Scheme.Opens.topIso Z).hom.hom
-        (@algebraMap _ _ _ _ (chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW)) r) =
+        (@algebraMap _ _ _ _ (Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) r) =
       @algebraMap _ _ _ _ (Stacks.SheafOfModules.algebraSections
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
-        ((inverseImageCommRingFunctor (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-          ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O
-        (representedZariskiSchemeHom B S hS φ).fSharpInverseImage (op Z))
-        (representedChartToZariskiBase B S hS φ hZW r) := by
-  have e1 := representedEpsilonBaseRingAdjunct_app_chartToZariskiBase B S hS φ hZW r
-  have e3 := representedEpsilonPushforwardSquare_app_apply B S hS φ
-    (representedChartToZariskiBase B S hS φ hZW r)
-  have e4 := structureSharpInverseImage_inverseImageChartUnit B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) r
-  have e5 := representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z
-    (((representedZariskiSchemeHom B S hS φ).fSharpInverseImage.hom.app (op Z)).hom
-      (representedChartToZariskiBase B S hS φ hZW r))
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).J
+        ((inverseImageCommRingFunctor (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).toToposHom).obj
+          (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).O)
+        (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O
+        (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).fSharpInverseImage (op Z))
+        (Stacks.AlgebraicGeometry.Space.representedChartToZariskiBase B S hS φ hZW r) := by
+  have e1 := Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct_app_chartToZariskiBase B S hS φ hZW r
+  have e3 := Stacks.AlgebraicGeometry.Space.representedEpsilonPushforwardSquare_app_apply B S hS φ
+    (Stacks.AlgebraicGeometry.Space.representedChartToZariskiBase B S hS φ hZW r)
+  have e4 := Stacks.AlgebraicGeometry.Space.structureSharpInverseImage_inverseImageChartUnit B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) r
+  have e5 := Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z
+    (((Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).fSharpInverseImage.hom.app (op Z)).hom
+      (Stacks.AlgebraicGeometry.Space.representedChartToZariskiBase B S hS φ hZW r))
   exact (congrArg (Scheme.Opens.topIso Z).hom.hom (e4.symm.trans
-    ((congrArg ((structureSharpInverseImage B S hS (representedSpaceMap B S hS φ)).hom.app
-      (op ((representedEpsilonFunctor B S hS U).obj Z))).hom e1.symm).trans
+    ((congrArg ((Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).hom.app
+      (op ((Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj Z))).hom e1.symm).trans
         (e3.symm.trans e5)))).trans
     (ConcreteCategory.congr_hom (Scheme.Opens.topIso Z).inv_hom_id _)
 
 /-- `AlgebraicGeometry.Space.naiveCotangentKernelIso` for the represented morphism `h_φ`, with
 target the kernel of the differential of `NL_{X/Y}` written out. -/
-def representedNaiveCotangentKernelIso :
-    naiveCotangentKernel B S hS (representedSpaceMap B S hS φ) ≅
-      kernel ((representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0) :=
-  naiveCotangentKernelIso B S hS (representedSpaceMap B S hS φ)
+def _root_.Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso :
+    Stacks.AlgebraicGeometry.Space.naiveCotangentKernel B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ) ≅
+      kernel ((Stacks.AlgebraicGeometry.Space.representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0) :=
+  Stacks.AlgebraicGeometry.Space.naiveCotangentKernelIso B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
 
 /-- `naiveCotangentKernelIso_hom_ι` for the represented morphism `h_φ`. -/
-theorem representedNaiveCotangentKernelIso_hom_ι :
-    (representedNaiveCotangentKernelIso B S hS φ).hom ≫ kernel.ι _ =
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso_hom_ι :
+    (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom ≫ kernel.ι _ =
       kernel.ι _ ≫ eqToHom (Stacks.SheafOfModules.naiveCotangentComplex_X_negOne.{u, u + 1, u, u}
-        _ (inverseImageStructureSheaf B S hS (representedSpaceMap B S hS φ)) _
-          (structureSharpInverseImage B S hS (representedSpaceMap B S hS φ))).symm :=
-  naiveCotangentKernelIso_hom_ι B S hS (representedSpaceMap B S hS φ)
+        _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)) _
+          (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ))).symm :=
+  Stacks.AlgebraicGeometry.Space.naiveCotangentKernelIso_hom_ι B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
 
 /-! ### `κ_{-1}` on the sections attached to chart classes -/
 
 /-- The sheaf `f⁻¹𝒪_Y` in the spelling of `NL_{X/Y}`. -/
-abbrev representedNLBase :
-    Sheaf (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J CommRingCat.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedNLBase :
+    Sheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).J CommRingCat.{u} :=
   (inverseImageCommRingFunctor
-      (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).toToposHom).obj
-    (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).toToposHom).obj
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O
 
 /-- The map `f♯ : f⁻¹𝒪_Y ⟶ 𝒪_X` in the spelling of `NL_{X/Y}`. -/
-abbrev representedNLSharp :
-    representedNLBase B S hS φ ⟶
-      (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O :=
-  (smallEtaleRingedToposHom B S hS (representedSpaceMap B S hS φ)).fSharpInverseImage
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedNLSharp :
+    Stacks.AlgebraicGeometry.Space.representedNLBase B S hS φ ⟶
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O :=
+  (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).fSharpInverseImage
 
 /-- The algebra `(f⁻¹𝒪_Y)(ε Z) → 𝒪_X(ε Z)` in the spelling of `NL_{X/Y}`. -/
-abbrev representedNLAlgebra (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedNLAlgebra (Z : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens) :=
   Stacks.SheafOfModules.algebraSections
-    (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J
-    (representedNLBase B S hS φ)
-    (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O
-    (representedNLSharp B S hS φ)
-    (op ((representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).J
+    (Stacks.AlgebraicGeometry.Space.representedNLBase B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O
+    (Stacks.AlgebraicGeometry.Space.representedNLSharp B S hS φ)
+    (op ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))
 
 /-- The base map of the chart square of a Zariski square, into `(f⁻¹𝒪_Y)(ε Z)`. -/
-abbrev representedChartRestrictBase (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
-    ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).V)) →+*
-      ToType ((representedNLBase B S hS φ).obj.obj
-        (op ((representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))) :=
-  chartDiagramRestrictBase B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) (Over.mk (𝟙 _))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedChartRestrictBase (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
+    ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).V)) →+*
+      ToType ((Stacks.AlgebraicGeometry.Space.representedNLBase B S hS φ).obj.obj
+        (op ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))) :=
+  Stacks.AlgebraicGeometry.Space.chartDiagramRestrictBase B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) (Over.mk (𝟙 _))
 
 /-- The identity of `𝒪_X(ε Z)`, the structure map of the chart square of a Zariski square. -/
-abbrev representedChartRestrictO (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
-    ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).U)) →+*
-      ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O.obj.obj
-        (op ((representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))) :=
-  chartDiagramRestrictO B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW) (Over.mk (𝟙 _))
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedChartRestrictO (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
+    ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)) →+*
+      ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.obj
+        (op ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))) :=
+  Stacks.AlgebraicGeometry.Space.chartDiagramRestrictO B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) (Over.mk (𝟙 _))
 
 /-- The unit square of a Zariski square `Z ⊆ f_0^{-1}W` commutes: restricting along
 `representedChartRestrictO` after the chart's algebra map is the algebra map of
 `representedNLAlgebra` after `representedChartRestrictBase`. -/
-theorem representedChartSquare_comm (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (r : ToType ((smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS V)).O.obj.obj
-      (op (representedEpsilonChartDiagram B S hS φ hZW).V))) :
-    representedChartRestrictO B S hS φ hZW
-        (@algebraMap _ _ _ _ (chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW)) r) =
-      @algebraMap _ _ _ _ (representedNLAlgebra B S hS φ Z)
-        (representedChartRestrictBase B S hS φ hZW r) :=
-  chartSquare_comm B S hS _ _ _ r
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedChartSquare_comm (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (r : ToType ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS V)).O.obj.obj
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).V))) :
+    Stacks.AlgebraicGeometry.Space.representedChartRestrictO B S hS φ hZW
+        (@algebraMap _ _ _ _ (Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) r) =
+      @algebraMap _ _ _ _ (Stacks.AlgebraicGeometry.Space.representedNLAlgebra B S hS φ Z)
+        (Stacks.AlgebraicGeometry.Space.representedChartRestrictBase B S hS φ hZW r) :=
+  Stacks.AlgebraicGeometry.Space.chartSquare_comm B S hS _ _ _ r
 
 /-- **The chart map `H ⟶ H₁` of a Zariski square, in the spelling of `NL_{X/Y}`**: the map
 `H₁(L_{𝒪_X(ε Z)/𝒪_Y(ε W)}) ⟶ H₁(L_{𝒪_X(ε Z)/(f⁻¹𝒪_Y)(ε Z)})` of the unit square. -/
-abbrev representedChartH1Map (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedChartH1Map (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :=
   @Stacks.NaiveCotangent.h1CotangentMapOfSquare _ _ _ _ _ _ _ _
-    (chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW))
-    (representedNLAlgebra B S hS φ Z) (representedChartRestrictBase B S hS φ hZW)
-    (representedChartRestrictO B S hS φ hZW) (representedChartSquare_comm B S hS φ hZW)
+    (Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW))
+    (Stacks.AlgebraicGeometry.Space.representedNLAlgebra B S hS φ Z) (Stacks.AlgebraicGeometry.Space.representedChartRestrictBase B S hS φ hZW)
+    (Stacks.AlgebraicGeometry.Space.representedChartRestrictO B S hS φ hZW) (Stacks.AlgebraicGeometry.Space.representedChartSquare_comm B S hS φ hZW)
 
 /-- `chartH1MapAt` at the chart of a Zariski square agrees, up to the spelling of its source and
 target, with `representedChartH1Map`. -/
-theorem chartH1MapAt_heq_representedChartH1Map
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
-    HEq (chartH1MapAt B S hS (representedSpaceMap B S hS φ)
-        (representedEpsilonChartDiagram B S hS φ hZW) h)
-      (representedChartH1Map B S hS φ hZW h) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.chartH1MapAt_heq_representedChartH1Map
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
+    HEq (Stacks.AlgebraicGeometry.Space.chartH1MapAt B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+        (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h)
+      (Stacks.AlgebraicGeometry.Space.representedChartH1Map B S hS φ hZW h) := by
   refine Stacks.SheafOfModules.h1CotangentMapOfSquare_algebraSections_heq ?_ ?_ ?_ ?_ ?_ ?_ ?_ h
   all_goals rfl
 
 /-- The algebra `f_0^{-1}𝒪_{Y₀}(Z) → 𝒪_{X₀}(Z)` of a Zariski open `Z`. -/
-abbrev representedZariskiAlgebra (Z : ((BigFppfOver.toScheme B S hS).obj U).Opens) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedZariskiAlgebra (Z : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U).Opens) :=
   Stacks.SheafOfModules.algebraSections
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
-    ((inverseImageCommRingFunctor (representedZariskiSchemeHom B S hS φ).toToposHom).obj
-      ((BigFppfOver.toScheme B S hS).obj V).zariskiRingedTopos.O)
-    ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O
-    (representedZariskiSchemeHom B S hS φ).fSharpInverseImage (op Z)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).J
+    ((inverseImageCommRingFunctor (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).toToposHom).obj
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V)).O)
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)).O
+    (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).fSharpInverseImage (op Z)
 
 /-- The chart class of a Zariski square carried to `H₁` of the Zariski sections over `Z`. -/
-abbrev representedChartToZariskiH1 (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.representedChartToZariskiH1 (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :=
   @Stacks.NaiveCotangent.h1CotangentMapOfSquare _ _ _ _ _ _ _ _
-    (chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW))
-    (representedZariskiAlgebra B S hS φ Z)
-    (representedChartToZariskiBase B S hS φ hZW) (Scheme.Opens.topIso Z).hom.hom
-    (representedChartToZariski_comm B S hS φ hZW)
+    (Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW))
+    (Stacks.AlgebraicGeometry.Space.representedZariskiAlgebra B S hS φ Z)
+    (Stacks.AlgebraicGeometry.Space.representedChartToZariskiBase B S hS φ hZW) (Scheme.Opens.topIso Z).hom.hom
+    (Stacks.AlgebraicGeometry.Space.representedChartToZariski_comm B S hS φ hZW)
 
 /-- **The two routes from the chart `H₁` to `H₁` of the sections over `ε Z` agree**: the class
 `h ∈ H₁(L_{𝒪_X(ε Z)/𝒪_Y(ε W)})` carried to the Zariski sections over `Z` and then along the
 square of step 2 is the image of `h` under the chart map. -/
-theorem representedChartH1Map_comp (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW))
-    (hc : ∀ r, ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
-      (@algebraMap _ _ _ _ (representedZariskiAlgebra B S hS φ Z) r) =
-        @algebraMap _ _ _ _ (representedNLAlgebra B S hS φ Z)
-          (((representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom r)) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedChartH1Map_comp (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW))
+    (hc : ∀ r, ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom
+      (@algebraMap _ _ _ _ (Stacks.AlgebraicGeometry.Space.representedZariskiAlgebra B S hS φ Z) r) =
+        @algebraMap _ _ _ _ (Stacks.AlgebraicGeometry.Space.representedNLAlgebra B S hS φ Z)
+          (((Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom r)) :
     @Stacks.NaiveCotangent.h1CotangentMapOfSquare _ _ _ _ _ _ _ _
-        (representedZariskiAlgebra B S hS φ Z) (representedNLAlgebra B S hS φ Z)
-        ((representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom
-        ((representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom hc
-        (representedChartToZariskiH1 B S hS φ hZW h) =
-      representedChartH1Map B S hS φ hZW h := by
-  let := chartDiagramAlgebraInst B S hS (representedSpaceMap B S hS φ)
-    (representedEpsilonChartDiagram B S hS φ hZW)
-  let := representedZariskiAlgebra B S hS φ Z
-  let := representedNLAlgebra B S hS φ Z
+        (Stacks.AlgebraicGeometry.Space.representedZariskiAlgebra B S hS φ Z) (Stacks.AlgebraicGeometry.Space.representedNLAlgebra B S hS φ Z)
+        ((Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct B S hS φ).hom.app (op Z)).hom
+        ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).fSharp.hom.app (op Z)).hom hc
+        (Stacks.AlgebraicGeometry.Space.representedChartToZariskiH1 B S hS φ hZW h) =
+      Stacks.AlgebraicGeometry.Space.representedChartH1Map B S hS φ hZW h := by
+  let := Stacks.AlgebraicGeometry.Space.chartDiagramAlgebraInst B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)
+  let := Stacks.AlgebraicGeometry.Space.representedZariskiAlgebra B S hS φ Z
+  let := Stacks.AlgebraicGeometry.Space.representedNLAlgebra B S hS φ Z
   refine (Stacks.NaiveCotangent.h1CotangentMapOfSquare_comp _ _ _ _ _ _ h).trans ?_
   refine Stacks.NaiveCotangent.h1CotangentMapOfSquare_congr _ _ (RingHom.ext fun r => ?_)
     (RingHom.ext fun a => ?_) h
-  · exact (representedEpsilonBaseRingAdjunct_app_chartToZariskiBase B S hS φ hZW r).trans
-      (ConcreteCategory.congr_hom ((inverseImageStructureSheaf B S hS
-      (representedSpaceMap B S hS φ)).obj.map_id
-        (op ((representedEpsilonFunctor B S hS U).obj Z))).symm _)
-  · exact ((representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z _).trans
+  · exact (Stacks.AlgebraicGeometry.Space.representedEpsilonBaseRingAdjunct_app_chartToZariskiBase B S hS φ hZW r).trans
+      (ConcreteCategory.congr_hom ((Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)).obj.map_id
+        (op ((Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj Z))).symm _)
+  · exact ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom_fSharp_app_apply B S hS U Z _).trans
       (ConcreteCategory.congr_hom (Scheme.Opens.topIso Z).hom_inv_id a)).trans
-      (ConcreteCategory.congr_hom ((smallEtaleRingedTopos B S hS
-        (representedAlgebraicSpace B S hS U)).O.obj.map_id
-          (op ((representedEpsilonFunctor B S hS U).obj Z))).symm a)
+      (ConcreteCategory.congr_hom ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+        (Stacks.AlgebraicGeometry.Space.representedAlgebraicSpace B S hS U)).O.obj.map_id
+          (op ((Stacks.AlgebraicGeometry.Space.representedEpsilonFunctor B S hS U).obj Z))).symm a)
 
 /-- **The chart section of `𝒦` at the chart of a Zariski square, read in the kernel of the
 differential of `NL_{X/Y}`**, is the image of the chart class in `NL^{-1}_{X/Y}`. -/
-theorem representedChartKernelSection_heq (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW)) :
-    HEq ((kernel.ι ((representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app
-        (op ((representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))
-        ((representedNaiveCotangentKernelIso B S hS φ).hom.val.app
-          (op ((representedToZariskiRingedToposSiteHom B S hS U).u.obj Z))
-          (chartKernelSection B S hS (representedSpaceMap B S hS φ)
-            (representedEpsilonChartDiagram B S hS φ hZW) h)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedChartKernelSection_heq (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW)) :
+    HEq ((kernel.ι ((Stacks.AlgebraicGeometry.Space.representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app
+        (op ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).u.obj (unop (op Z))))
+        ((Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app
+          (op ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).u.obj Z))
+          (Stacks.AlgebraicGeometry.Space.chartKernelSection B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+            (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h)))
       ((eqToHom (Stacks.SheafOfModules.naiveCotangentComplex_X_negOne.{u, u + 1, u, u}
-          _ (inverseImageStructureSheaf B S hS (representedSpaceMap B S hS φ)) _
-          (structureSharpInverseImage B S hS (representedSpaceMap B S hS φ))).symm).val.app
-        (op (representedEpsilonChartDiagram B S hS φ hZW).U)
+          _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)) _
+          (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ))).symm).val.app
+        (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
         (Stacks.SheafOfModules.sectionsH1Comparison.{u, u + 1, u, u} _
-          (inverseImageStructureSheaf B S hS (representedSpaceMap B S hS φ)) _
-          (structureSharpInverseImage B S hS (representedSpaceMap B S hS φ))
-          (op (representedEpsilonChartDiagram B S hS φ hZW).U)
-          (chartH1MapAt B S hS (representedSpaceMap B S hS φ)
-            (representedEpsilonChartDiagram B S hS φ hZW) h))) := by
+          (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)) _
+          (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ))
+          (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+          (Stacks.AlgebraicGeometry.Space.chartH1MapAt B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+            (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h))) := by
   refine (Stacks.SheafOfModules.sheafOfModules_app_app_heq
-    (representedNaiveCotangentKernelIso B S hS φ).hom (kernel.ι _)
-    (X' := op (representedEpsilonChartDiagram B S hS φ hZW).U) rfl HEq.rfl).trans (heq_of_eq ?_)
-  refine (congrArg (fun g => g.val.app (op (representedEpsilonChartDiagram B S hS φ hZW).U)
-    (chartKernelSection B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW) h))
-    (representedNaiveCotangentKernelIso_hom_ι B S hS φ)).trans ?_
+    (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom (kernel.ι _)
+    (X' := op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U) rfl HEq.rfl).trans (heq_of_eq ?_)
+  refine (congrArg (fun g => g.val.app (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U)
+    (Stacks.AlgebraicGeometry.Space.chartKernelSection B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h))
+    (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso_hom_ι B S hS φ)).trans ?_
   exact congrArg (fun t => (eqToHom
       (Stacks.SheafOfModules.naiveCotangentComplex_X_negOne.{u, u + 1, u, u}
-        _ (inverseImageStructureSheaf B S hS (representedSpaceMap B S hS φ)) _
-        (structureSharpInverseImage B S hS (representedSpaceMap B S hS φ))).symm).val.app
-      (op (representedEpsilonChartDiagram B S hS φ hZW).U) t)
-    (naiveCotangentKernelι_chartKernelSection_at B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW) h)
+        _ (Stacks.AlgebraicGeometry.Space.inverseImageStructureSheaf B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)) _
+        (Stacks.AlgebraicGeometry.Space.structureSharpInverseImage B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ))).symm).val.app
+      (op (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW).U) t)
+    (Stacks.AlgebraicGeometry.Space.naiveCotangentKernelι_chartKernelSection_at B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h)
 
 /-- **`κ_{-1}` on the section of `𝒦₀` attached to a chart class.**  Let `h` be a class of
 `H₁(L_{𝒪_X(ε Z)/𝒪_Y(ε W)})` for a Zariski square `Z ⊆ f_0^{-1}W`, and `m` a section of `𝒦₀` over
 `Z` whose image in `NL^{-1}_{X₀/Y₀}` is the image of `h` carried to the Zariski sections.  Then
 `κ_{-1}(m)` is the section of `𝒦` over `ε Z` attached to `h`. -/
-theorem representedEpsilonKernelHom_app_chartKernelSection
-    (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
-    (h : chartH1 B S hS (representedSpaceMap B S hS φ)
-      (representedEpsilonChartDiagram B S hS φ hZW))
-    (m : ToType ((kernel ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedEpsilonKernelHom_app_chartKernelSection
+    (hZW : Z ≤ (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W)
+    (h : Stacks.AlgebraicGeometry.Space.chartH1 B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+      (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW))
+    (m : ToType ((kernel ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.obj
       (op Z)))
-    (hm : (kernel.ι ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app
+    (hm : (kernel.ι ((Stacks.AlgebraicGeometry.Space.representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)).val.app
         (op Z) m = Stacks.SheafOfModules.sectionsH1NaiveCotangent.{u, u, u, u + 1} _ _ _
-          (representedZariskiSchemeHom B S hS φ).fSharpInverseImage (op Z)
-          (representedChartToZariskiH1 B S hS φ hZW h)) :
-    (representedEpsilonKernelHom B S hS φ).val.app (op Z) m =
-      (representedNaiveCotangentKernelIso B S hS φ).hom.val.app
-        (op ((representedToZariskiRingedToposSiteHom B S hS U).u.obj Z))
-        (chartKernelSection B S hS (representedSpaceMap B S hS φ)
-          (representedEpsilonChartDiagram B S hS φ hZW) h) := by
+          (Stacks.AlgebraicGeometry.Space.representedZariskiSchemeHom B S hS φ).fSharpInverseImage (op Z)
+          (Stacks.AlgebraicGeometry.Space.representedChartToZariskiH1 B S hS φ hZW h)) :
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelHom B S hS φ).val.app (op Z) m =
+      (Stacks.AlgebraicGeometry.Space.representedNaiveCotangentKernelIso B S hS φ).hom.val.app
+        (op ((Stacks.AlgebraicGeometry.Space.representedToZariskiRingedToposSiteHom B S hS U).u.obj Z))
+        (Stacks.AlgebraicGeometry.Space.chartKernelSection B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS φ)
+          (Stacks.AlgebraicGeometry.Space.representedEpsilonChartDiagram B S hS φ hZW) h) := by
   refine @Stacks.SheafOfModules.app_eq_of_comp_eq_naiveCotangentComplexPushforwardSquareMap_f_negOne
     _ _ _ _ _ _ _ _ _ _ _ inferInstance _ _ _ _ _ _ _ _ _ _ _ _
-    (representedEpsilonKernelHom_comp_ι B S hS φ) (op Z) _ m hm _
-    (representedChartH1Map B S hS φ hZW h) ?_ (representedChartH1Map_comp B S hS φ hZW h _)
-  refine eq_of_heq ((representedChartKernelSection_heq B S hS φ hZW h).trans ?_)
+    (Stacks.AlgebraicGeometry.Space.representedEpsilonKernelHom_comp_ι B S hS φ) (op Z) _ m hm _
+    (Stacks.AlgebraicGeometry.Space.representedChartH1Map B S hS φ hZW h) ?_ (Stacks.AlgebraicGeometry.Space.representedChartH1Map_comp B S hS φ hZW h _)
+  refine eq_of_heq ((Stacks.AlgebraicGeometry.Space.representedChartKernelSection_heq B S hS φ hZW h).trans ?_)
   refine Stacks.SheafOfModules.sectionsH1NaiveCotangent_heq ?_ ?_ ?_ ?_ ?_
-    (chartH1MapAt_heq_representedChartH1Map B S hS φ hZW h)
+    (Stacks.AlgebraicGeometry.Space.chartH1MapAt_heq_representedChartH1Map B S hS φ hZW h)
   all_goals rfl
 
 end AlgebraicGeometry.Space

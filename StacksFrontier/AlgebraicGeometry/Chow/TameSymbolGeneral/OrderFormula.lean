@@ -54,12 +54,12 @@ omit [IsDomain A] in
 theorem ordIntHom_apply [Ring.KrullDimLE 1 A] (x : Fˣ) :
     Multiplicative.toAdd (ordIntHom A F x) = ordInt A (x : F) x.ne_zero := rfl
 
-variable [Ring.DimensionLEOne A] (hA : maximalIdeal A ≠ ⊥)
+variable [Ring.DimensionLEOne A] (hA : IsLocalRing.maximalIdeal A ≠ ⊥)
 
 /-- The valuation `v_𝔪` as a homomorphism `F^* → ℤ`, written multiplicatively. -/
 def normalizationOrdHom (m : MaximalSpectrum ↥(integralClosure A F)) :
     Fˣ →* Multiplicative ℤ :=
-  letI := localizationAlgebra A F m.asIdeal
+  letI := Normalization.localizationAlgebra A F m.asIdeal
   haveI := isFractionRing_localization A F m.asIdeal
   haveI := isDiscreteValuationRing_localization A F hA m.asIdeal
   { toFun := fun x ↦ Multiplicative.ofAdd (normalizationOrd A F hA m x)
@@ -83,7 +83,7 @@ theorem isIntegral_of_forall_normalizationOrd_eq_zero {y : Fˣ}
   have hmem : (y : F) ∈ (⊥ : Subalgebra ↥(integralClosure A F) F) := by
     rw [← MaximalSpectrum.iInf_localization_eq_bot ↥(integralClosure A F) F, Algebra.mem_iInf]
     intro m
-    let := localizationAlgebra A F m.asIdeal
+    let := Normalization.localizationAlgebra A F m.asIdeal
     have := isFractionRing_localization A F m.asIdeal
     have := isDiscreteValuationRing_localization A F hA m.asIdeal
     obtain ⟨u, hu, -⟩ := exists_val_eq_algebraMap_of_dvrFracOrd_eq_zero

@@ -27,17 +27,19 @@ proper. It is one factor of Stacks Remark 088T,
 * [Stacks Project, Tag 088R](https://stacks.math.columbia.edu/tag/088R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ProjectiveSpaceImmersion
 
@@ -62,3 +64,4 @@ end ProjectiveSpaceImmersion
 end AlgebraicGeometry.Space
 
 end
+end Stacks

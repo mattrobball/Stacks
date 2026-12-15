@@ -42,15 +42,17 @@ case.  This file only assembles them under the source's hypotheses.
 * [Stacks Project, Tag 088G](https://stacks.math.columbia.edu/tag/088G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -75,7 +77,7 @@ theorem isOpenImmersion_and_dense_toSchemeTheoreticImage_of_qc_or_reduced
     {Z X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hZ : IsAlgebraicSpace B S hS Z)
     (hX : IsAlgebraicSpace B S hS X) (h : Z ⟶ X) (hh : IsImmersion B S hS h)
     (hq_or_hr : IsQuasiCompact B S hS h ∨
-      HasEtaleLocalProperty B S hS Z (fun W : Scheme.{u} => IsReduced W)) :
+      HasEtaleLocalProperty B S hS Z (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W)) :
     IsOpenImmersion B S hS (toSchemeTheoreticImage B S hS h) ∧
       IsIso (Subfunctor.toRange (toSchemeTheoreticImage B S hS h)) ∧
       IsOpenSubspace B S hS (Subfunctor.range (toSchemeTheoreticImage B S hS h)) ∧
@@ -92,3 +94,4 @@ theorem isOpenImmersion_and_dense_toSchemeTheoreticImage_of_qc_or_reduced
 end AlgebraicGeometry.Space
 
 end
+end Stacks

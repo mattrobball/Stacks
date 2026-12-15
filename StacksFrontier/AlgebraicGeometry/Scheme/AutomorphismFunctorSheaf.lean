@@ -38,13 +38,15 @@ and the same holds for automorphisms.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable {S : Scheme.{u}} (X : Over S) {T : Over S} (𝒰 : T.left.OpenCover)
+variable {S : AlgebraicGeometry.Scheme.{u}} (X : Over S) {T : Over S} (𝒰 : T.left.OpenCover)
 
 /-! ### The members of a cover as `S`-schemes -/
 
@@ -74,10 +76,10 @@ abbrev baseChangeOpenCover : (pullback X.hom T.hom).OpenCover where
   X i := pullback (pullback.snd X.hom T.hom) (𝒰.f i)
   f i := pullback.fst _ _
   mem₀ := by
-    rw [presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨fun x ↦ ?_, inferInstance⟩
     obtain ⟨y, hy⟩ := 𝒰.covers (pullback.snd X.hom T.hom x)
-    obtain ⟨z, hz, -⟩ := Pullback.exists_preimage_pullback x y hy.symm
+    obtain ⟨z, hz, -⟩ := AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback x y hy.symm
     exact ⟨𝒰.idx _, z, hz⟩
 
 /-- The `i`-th member of `AlgebraicGeometry.Scheme.baseChangeOpenCover` maps to `X_T` by the first
@@ -274,3 +276,4 @@ theorem exists_autFunctor_map_eq_of_openCover
   first | exact (ψ _).asIso.hom_inv_id | exact (ψ _).asIso.inv_hom_id
 
 end AlgebraicGeometry.Scheme
+end Stacks

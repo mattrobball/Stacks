@@ -36,9 +36,10 @@ instances and the leaves are compared only as types.
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe v₁ u₁ u m
@@ -47,6 +48,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 /-- **A composite of three morphisms, read in a second spelling of the category**: if `a` is
 heterogeneously equal to `e₁ ≫ i₁ ≫ m₁` in a category `C₁` equal to `C₂`, with heterogeneously
@@ -70,7 +72,7 @@ theorem eq_comp_comp_of_heq_comp_comp {C₁ C₂ : Type u₁} {inst₁ : Categor
 /-- `…eq_comp_comp_of_heq_comp_comp` with the second category the modules on an algebraic space,
 its instance found at variables (the spelling of the paste
 `…InvertibleTwistingRestriction.modulePullback_map_comp_eq_of_shaped_squares`). -/
-theorem eq_comp_comp_of_heq_modules {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem eq_comp_comp_of_heq_modules {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} {C₁ : Type _} {inst₁ : Category C₁}
     {G₁ M₁ N₁ H₁ : C₁} {e₁ : G₁ ⟶ M₁} {i₁ : M₁ ⟶ N₁} {m₁ : N₁ ⟶ H₁}
     {G₂ M₂ N₂ H₂ : Modules.{u, u} B S hS X.obj X.property} (a : G₂ ⟶ H₂) {e₂ : G₂ ⟶ M₂}
@@ -120,3 +122,4 @@ theorem clauseOneProjLeg_eq_comp_comp :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

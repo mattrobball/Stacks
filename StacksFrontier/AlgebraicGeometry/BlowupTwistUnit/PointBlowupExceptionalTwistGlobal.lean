@@ -117,7 +117,7 @@ theorem nonempty_stalkLinearEquiv_exceptionalTwistPushforward (w : W)
       ≃ₗ[W.presheaf.stalk w] W.presheaf.stalk w) := by
   set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W) with hM
   let := stalkModule (exceptionalTwistPushforward M) w
-  have hflat : Flat (W.fromSpecStalk w) := flat_fromSpecStalk W w
+  have hflat : Flat (W.fromSpecStalk w) := AlgebraicGeometry.flat_fromSpecStalk W w
   have hEC : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.exceptionalIdeal M) :=
     Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal M
   have hEC' := hEC

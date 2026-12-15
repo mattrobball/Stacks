@@ -49,15 +49,17 @@ point closed in its fibre `U_y`, a finite type point, whose residue field is fin
 * [Stacks Project, Tag 0822](https://stacks.math.columbia.edu/tag/0822)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0E1C.**  Let `f : X ⟶ Y` be a universally closed and quasi-separated morphism of
 algebraic spaces over `S` and `X ⟶ Y' ⟶ Y` its Stein factorization of Stacks 0A19, the
@@ -70,12 +72,12 @@ it. -/
 theorem exists_isAffine_finite_fibres_normalizationInQcqs {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (huc : UniversallyClosed B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (hlft : IsLocallyOfFiniteType B S hS f.hom)
-    (T : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (eY : yoneda.obj T ⟶ Y.obj) [IsIso eY] :
     ∃ (T' : BigFppfOver B S hS) (p : T' ⟶ T)
       (e : yoneda.obj T' ⟶ (normalizationInQcqs B S hS f
         (isQuasiCompact_of_universallyClosed B S hS X.property Y.property f.hom huc) hfqs).obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj T') ∧ IsIso e ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') ∧ IsIso e ∧
       yoneda.map p ≫ eY = e ≫ (normalizationInQcqsHom B S hS f
         (isQuasiCompact_of_universallyClosed B S hS X.property Y.property f.hom huc) hfqs).hom ∧
       ∀ y : (BigFppfOver.toScheme B S hS).obj T,
@@ -92,7 +94,7 @@ theorem exists_isAffine_finite_fibres_normalizationInQcqs {X Y : AlgebraicSpaces
       hfqc hlft
   have _ : _root_.AlgebraicGeometry.IsIntegralHom ((BigFppfOver.toScheme B S hS).map p) := hpint
   have _ : CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := hUcpt
-  have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
+  have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g ≫
     (BigFppfOver.toScheme B S hS).map p) := hglft
   exact ⟨T', p, e, hT', inferInstance, hpb.w.symm, fun y =>
     ⟨finite_preimage_singleton_of_surjective_of_locallyOfFiniteType _ _ hgsurj y, fun y' _ =>
@@ -101,3 +103,4 @@ theorem exists_isAffine_finite_fibres_normalizationInQcqs {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

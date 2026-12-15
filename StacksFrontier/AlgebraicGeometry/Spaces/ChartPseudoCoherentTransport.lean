@@ -132,6 +132,7 @@ predicate across identifications already covered in the tree — and not a claus
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -140,11 +141,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uX vX uY vY u v w d dX dY
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 /-- **The image of an equivalence covers the final object.**  For an equivalence `e : C' ≌ C` of
 categories and any topology `J` on `C`, the family `fun W => e.functor.obj W` covers the final
@@ -162,6 +164,7 @@ theorem coversTop_functor_obj_of_equivalence {C : Type u} [Category.{v} C] {C' :
 end CategoryTheory.GrothendieckTopology
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Pseudo-coherence in all degrees along a functor with an exact localization square -/
 
@@ -303,10 +306,10 @@ theorem isPseudoCoherent_of_pushforwardPushforwardEquivalence_functor
     X.IsPseudoCoherent E := by
   obtain ⟨K, hK, ⟨e⟩⟩ :=
     isPseudoCoherent_pushforwardPushforwardEquivalence_inverse eqv φ ψ H₁ H₂ hTop _ hE
-  exact ⟨K, hK, ⟨e ≪≫ (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
+  exact ⟨K, hK, ⟨e ≪≫ (CategoryTheory.Equivalence.mapDerivedCategoryInverseFunctorObjIso (SheafOfModules.pushforwardPushforwardEquivalence eqv φ ψ H₁ H₂ :
     SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ≌
       SheafOfModules.{w}
-        (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).mapDerivedCategoryInverseFunctorObjIso E⟩⟩
+        (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) E)⟩⟩
 
 end Equivalence
 
@@ -369,10 +372,11 @@ private theorem isPseudoCoherent_pushforwardPushforwardEquivalence_functor_iff
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The ringed sites and the two comparisons -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- The sheafification data of the slices and of the iterated slices of a ringed site, derived
 -- from that of its first slices; these are the `local instance`s of
@@ -1027,3 +1031,4 @@ theorem isPseudoCoherent_chartSchemeReindex_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

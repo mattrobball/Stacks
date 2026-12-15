@@ -101,7 +101,7 @@ unevaluated composite cannot see through them.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.DerivedPullback.Composition
 
@@ -132,7 +132,7 @@ An instance of `CategoryTheory.Functor.commShift_mapHomotopyCategoryCompIso_hom`
 instance commShift_pullbackOnHomotopyCompIso_hom {X Y Z : RingedSpace.{u, u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) :
     NatTrans.CommShift (pullbackOnHomotopyCompIso f g).hom ℤ :=
-  Functor.commShift_mapHomotopyCategoryCompIso_hom (modulePullbackComp f g)
+  CategoryTheory.Functor.commShift_mapHomotopyCategoryCompIso_hom (modulePullbackComp f g)
 
 section
 
@@ -202,7 +202,7 @@ theorem isIso_app_of_resolving
     (hinv : Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.PullbackInvertsQuasiIso f Q)
     (M : HomotopyCategory (ModuleSheaves Y) (ComplexShape.up ℤ)) (hM : Q M) :
     IsIso (εf.app M) :=
-  LeftDerivedByResolutions.isIso_app_of_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isIso_app_of_resolutions
     (HomotopyCategory.quasiIso (ModuleSheaves Y) (ComplexShape.up ℤ)) Q
     hQ (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy f) hinv
     DerivedCategory.Qh Lf εf M hM
@@ -244,7 +244,7 @@ theorem isLeftDerivedFunctor_comp
       IsIso (εf.app M)) :
     (Lg ⋙ Lf).IsLeftDerivedFunctor (derivedPullbackCompCounit f g Lf Lg εf εg)
       (HomotopyCategory.quasiIso (ModuleSheaves Z) (ComplexShape.up ℤ)) :=
-  LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
+  CategoryTheory.LeftDerivedByResolutions.isLeftDerivedFunctor_of_isIso_on_resolutions
     (HomotopyCategory.quasiIso (ModuleSheaves Z) (ComplexShape.up ℤ)) P
     hP (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.pullbackOnHomotopy (f ≫ g)) hinvgf
     DerivedCategory.Qh (Lg ⋙ Lf) (derivedPullbackCompCounit f g Lf Lg εf εg)

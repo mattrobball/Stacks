@@ -56,9 +56,11 @@ matching of the two supports — is not needed for maximal Cohen–Macaulayness 
 * [Stacks Project, Tag 00NF](https://stacks.math.columbia.edu/tag/00NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 variable {A B : Type*} [CommRing A] [CommRing B] {M N : Type*}
   [AddCommGroup M] [Module A M] [AddCommGroup N] [Module B N]
@@ -115,3 +117,4 @@ public theorem min_supportDim_le_depth_of_isMaximalCohenMacaulay [IsLocalRing A]
 end Module
 
 end
+end Stacks

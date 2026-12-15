@@ -23,15 +23,17 @@ pieces flat over `Y` and `Z'`, into flatness of `G(W)` over `Γ(T)` (Stacks 07RW
 * [Stacks Project, Tag 08KV](https://stacks.math.columbia.edu/tag/08KV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ThickeningPushoutSpaces
 
@@ -56,26 +58,26 @@ variable {A : Modules.{u, u} B S hS V.obj V.property}
 
 /-- The first projection of the glued module, read on the chart `W_Y` of `V`. -/
 def glueFst :
-    (pullback φ ψ).val.obj (op dT.U) →ₛₗ[chartDiagramRestrict B S hS a (E.dWY dT)]
+    (Limits.pullback φ ψ).val.obj (op dT.U) →ₛₗ[chartDiagramRestrict B S hS a (E.dWY dT)]
       A.val.obj (op (E.WY dT)) :=
   (modulePushforwardCounitAppₛₗ B S hS a A (E.dWY dT)).comp
     ((pullback.fst φ ψ).val.app (op dT.U)).hom
 
 /-- `glueFst` sends a section of the glued module to the counit image of its first projection. -/
-theorem glueFst_apply (m : (pullback φ ψ).val.obj (op dT.U)) :
+theorem glueFst_apply (m : (Limits.pullback φ ψ).val.obj (op dT.U)) :
     E.glueFst dT φ ψ m = modulePushforwardCounitApp B S hS a A (E.dWY dT)
       ((pullback.fst φ ψ).val.app (op dT.U) m) :=
   rfl
 
 /-- The second projection of the glued module, read on the chart `W_{Z'}` of `U'`. -/
 def glueSnd :
-    (pullback φ ψ).val.obj (op dT.U) →ₛₗ[chartDiagramRestrict B S hS b (E.dWZ' dT)]
+    (Limits.pullback φ ψ).val.obj (op dT.U) →ₛₗ[chartDiagramRestrict B S hS b (E.dWZ' dT)]
       B'.val.obj (op (E.WZ' dT)) :=
   (modulePushforwardCounitAppₛₗ B S hS b B' (E.dWZ' dT)).comp
     ((pullback.snd φ ψ).val.app (op dT.U)).hom
 
 /-- `glueSnd` sends a section of the glued module to the counit image of its second projection. -/
-theorem glueSnd_apply (m : (pullback φ ψ).val.obj (op dT.U)) :
+theorem glueSnd_apply (m : (Limits.pullback φ ψ).val.obj (op dT.U)) :
     E.glueSnd dT φ ψ m = modulePushforwardCounitApp B S hS b B' (E.dWZ' dT)
       ((pullback.snd φ ψ).val.app (op dT.U) m) :=
   rfl
@@ -111,12 +113,12 @@ theorem glue_comm
         (E.dWZW dT) (ψ.val.app (op dT.U) y) =
       θ.val.app (op (E.WZ dT)) (modulePullbackChartSection B S hS d B' (E.dWZZ' dT)
         (modulePushforwardCounitApp B S hS b B' (E.dWZ' dT) y)))
-    (m : (pullback φ ψ).val.obj (op dT.U)) :
+    (m : (Limits.pullback φ ψ).val.obj (op dT.U)) :
     E.glueα dT (E.glueFst dT φ ψ m) = E.glueβ dT θ (E.glueSnd dT φ ψ m) := by
   have hc : φ.val.app (op dT.U) ((pullback.fst φ ψ).val.app (op dT.U) m) =
       ψ.val.app (op dT.U) ((pullback.snd φ ψ).val.app (op dT.U) m) :=
     ((comp_val_app_op _ _ dT.U m).symm.trans
-      (congrArg (fun k : pullback φ ψ ⟶ _ => k.val.app (op dT.U) m)
+      (congrArg (fun k : Limits.pullback φ ψ ⟶ _ => k.val.app (op dT.U) m)
         (pullback.condition (f := φ) (g := ψ)))).trans
       (comp_val_app_op _ _ dT.U m)
   have h1 := (hφ ((pullback.fst φ ψ).val.app (op dT.U) m)).symm
@@ -126,7 +128,7 @@ theorem glue_comm
   exact h1.trans (h2.trans h3)
 
 /-- A section of the glued module over `W` is determined by its two projections. -/
-theorem glue_injective (m₁ m₂ : (pullback φ ψ).val.obj (op dT.U))
+theorem glue_injective (m₁ m₂ : (Limits.pullback φ ψ).val.obj (op dT.U))
     (h₁ : E.glueFst dT φ ψ m₁ = E.glueFst dT φ ψ m₂)
     (h₂ : E.glueSnd dT φ ψ m₁ = E.glueSnd dT φ ψ m₂) : m₁ = m₂ :=
   SheafOfModules.pullback_section_ext φ ψ (op dT.U)
@@ -213,32 +215,32 @@ theorem isGlued
 section Affine
 
 variable
-    (hU : IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
-    (hV : IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS P.obj ⋙ BigFppfOver.toScheme B S hS).obj dT.U))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS ((schemeSpaceFunctor B S hS).obj Y').obj ⋙
       BigFppfOver.toScheme B S hS).obj dT.V))
 
 include hU in
 /-- The chart `W_Y` of `V` is affine when `W` is. -/
 theorem isAffine_WY :
-    IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj (E.WY dT)) :=
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS V.obj ⋙ BigFppfOver.toScheme B S hS).obj (E.WY dT)) :=
   isAffine_smallBaseChange_obj B S hS a E.rep_a E.isAffineHom_a dT.U hU
 
 include hU in
 /-- The chart `W_{Z'}` of `U'` is affine when `W` is. -/
 theorem isAffine_WZ' :
-    IsAffine ((SmallEtale.toOver B S hS U'.obj ⋙ BigFppfOver.toScheme B S hS).obj (E.WZ' dT)) :=
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U'.obj ⋙ BigFppfOver.toScheme B S hS).obj (E.WZ' dT)) :=
   isAffine_smallBaseChange_obj B S hS b E.rep_b E.isAffineHom_b dT.U hU
 
 include hU in
 /-- The chart `W_Z` of `U` is affine when `W` is. -/
 theorem isAffine_WZ :
-    IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj (E.WZ dT)) :=
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS U.obj ⋙ BigFppfOver.toScheme B S hS).obj (E.WZ dT)) :=
   isAffine_smallBaseChange_obj B S hS c E.rep_c E.isAffineHom_c (E.WY dT) (E.isAffine_WY dT hU)
 
 include hU in
 /-- For quasi-coherent `A` and affine `W`, the sections of `c^*A` over `W_Z` are the base change
 of the sections of `A` over `W_Y`. -/
-theorem isBaseChangeAlong_glueα (hA : A.IsQuasicoherentOnSite) :
+theorem isBaseChangeAlong_glueα (hA : (SheafOfModules.IsQuasicoherentOnSite A)) :
     MilnorPatching.IsBaseChangeAlong (chartDiagramRestrict B S hS c (E.dWZ dT))
       (E.glueα dT (A := A)) :=
   isBaseChangeAlong_modulePullbackChartSectionₛₗ B S hS c A hA (E.dWZ dT) (E.isAffine_WZ dT hU)
@@ -247,7 +249,7 @@ theorem isBaseChangeAlong_glueα (hA : A.IsQuasicoherentOnSite) :
 include hU in
 /-- For quasi-coherent `B'`, affine `W` and `θ` an isomorphism, the sections of `c^*A` over `W_Z`
 are the base change of the sections of `B'` over `W_{Z'}` along `glueβ`. -/
-theorem isBaseChangeAlong_glueβ (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ) :
+theorem isBaseChangeAlong_glueβ (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ) :
     MilnorPatching.IsBaseChangeAlong (chartDiagramRestrict B S hS d (E.dWZZ' dT))
       (E.glueβ dT θ) :=
   (isBaseChangeAlong_modulePullbackChartSectionₛₗ B S hS d B' hB (E.dWZZ' dT)
@@ -258,8 +260,8 @@ include hU hV in
 /-- **The glued module recovers its two pieces on the charts** (Stacks 08KM): over an affine
 chart diagram `W ⟶ T` of `P` over `Y'`, the sections of `A` over `W_Y` and of `B'` over
 `W_{Z'}` are the base changes of the sections of the glued module over `W`. -/
-theorem isBaseChangeAlong_glueFst_glueSnd (hA : A.IsQuasicoherentOnSite)
-    (hB : B'.IsQuasicoherentOnSite) (hθ : IsIso θ)
+theorem isBaseChangeAlong_glueFst_glueSnd (hA : (SheafOfModules.IsQuasicoherentOnSite A))
+    (hB : (SheafOfModules.IsQuasicoherentOnSite B')) (hθ : IsIso θ)
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
         (E.dWZW dT) (φ.val.app (op dT.U) x) =
       modulePullbackChartSection B S hS c A (E.dWZ dT)
@@ -279,7 +281,7 @@ include hU hV in
 /-- **The glued module of flat pieces is flat on the charts** (Stacks 07RW): over an affine chart
 diagram `W ⟶ T` of `P` over `Y'`, the sections of the glued module over `W` are flat over
 `Γ(T)` when `A` is flat over `Y` and `B'` over `Z'`. -/
-theorem flat_glue_sections (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicoherentOnSite)
+theorem flat_glue_sections (hA : (SheafOfModules.IsQuasicoherentOnSite A)) (hB : (SheafOfModules.IsQuasicoherentOnSite B'))
     (hθ : IsIso θ)
     (hAf : IsFlatOver B S hS V.property pV.hom A) (hBf : IsFlatOver B S hS U'.property pU'.hom B')
     (hφ : ∀ x, modulePushforwardCounitApp B S hS (c ≫ a) ((modulePullback B S hS c).obj A)
@@ -291,7 +293,7 @@ theorem flat_glue_sections (hA : A.IsQuasicoherentOnSite) (hB : B'.IsQuasicohere
       θ.val.app (op (E.WZ dT)) (modulePullbackChartSection B S hS d B' (E.dWZZ' dT)
         (modulePushforwardCounitApp B S hS b B' (E.dWZ' dT) y))) :
     @Module.Flat (chartRing B S hS ((schemeSpaceFunctor B S hS).obj Y').obj
-        ((schemeSpaceFunctor B S hS).obj Y').property dT.V) ((pullback φ ψ).val.obj (op dT.U)) _ _
+        ((schemeSpaceFunctor B S hS).obj Y').property dT.V) ((Limits.pullback φ ψ).val.obj (op dT.U)) _ _
       (Module.compHom _ (chartDiagramRestrict B S hS p dT)) := by
   have hTY := isAffine_smallBaseChange_obj B S hS _ (rep_h (h := h)) E.isAffineHom_sp_h dT.V hV
   have hTZ' := isAffine_smallBaseChange_obj B S hS _ (rep_g (g := g)) E.isAffineHom_sp_g dT.V hV
@@ -311,3 +313,4 @@ end ThickeningPushoutSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

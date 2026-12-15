@@ -47,10 +47,11 @@ ordinals `f` sends the slot `e` to the slot `f(e)`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Crystalline
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite Simplicial
-  AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite Simplicial
+  _root_.AlgebraicTopology
 
 universe u
 
@@ -178,3 +179,4 @@ theorem isZero_homology_tensor_exteriorPower (M : CosimplicialModule A) {a : ℕ
 end SlotDecomposition
 
 end Crystalline
+end Stacks

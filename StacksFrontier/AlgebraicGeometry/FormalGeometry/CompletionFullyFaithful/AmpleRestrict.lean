@@ -85,7 +85,7 @@ public theorem isAmple_pullback_ι (V : X.Opens) [CompactSpace V.toScheme] (L : 
   modulesIsAmple_pullbackModule_ι V L ((Stacks.AmpleBridge.isAmple_iff_isAmple X L).mpr hL)
 
 /-- An open subscheme of a Noetherian scheme is quasi-compact. -/
-public theorem compactSpace_opens_toScheme [IsNoetherian X] (V : X.Opens) :
+public theorem compactSpace_opens_toScheme [AlgebraicGeometry.IsNoetherian X] (V : X.Opens) :
     CompactSpace V.toScheme :=
   have : TopologicalSpace.NoetherianSpace (V.toScheme : Type u) :=
     TopologicalSpace.NoetherianSpace.set (V : Set X)
@@ -93,14 +93,14 @@ public theorem compactSpace_opens_toScheme [IsNoetherian X] (V : X.Opens) :
 
 /-- An open subscheme of a Noetherian scheme is Noetherian. -/
 @[ega "I 10.4.4" "special case", ega "I 6.1.4" "special case"]
-public theorem isNoetherian_opens_toScheme [IsNoetherian X] (V : X.Opens) :
-    IsNoetherian V.toScheme :=
+public theorem isNoetherian_opens_toScheme [AlgebraicGeometry.IsNoetherian X] (V : X.Opens) :
+    AlgebraicGeometry.IsNoetherian V.toScheme :=
   have : CompactSpace V.toScheme := compactSpace_opens_toScheme V
   { }
 
 /-- The restriction `(AlgebraicGeometry.Scheme.Modules.pullback V.ι).obj L` of an ample invertible
 module `L` on a Noetherian scheme to any open `V` is ample ([Stacks, Tag 0B3E]). -/
-public theorem isAmple_pullback_ι_of_isNoetherian [IsNoetherian X] (V : X.Opens)
+public theorem isAmple_pullback_ι_of_isNoetherian [AlgebraicGeometry.IsNoetherian X] (V : X.Opens)
     (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
       (structureSheafRing X.toRingedSpace).property L]

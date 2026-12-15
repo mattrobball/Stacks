@@ -56,48 +56,50 @@ of `Quot^P_{OO/Pn/Z}(U)` (`AlgebraicGeometry.ProjectiveQuot.hilbertFamilies`) wh
 * [Stacks Project, Tag 0E96](https://stacks.math.columbia.edu/tag/0E96)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.AlgebraicGeometry.ClosedImmersionTFAE (isLocallySurjective_c_of_isClosedImmersion)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow
   (isInvertibleModule_twistOver tensorPowModuleProjectiveTwistIso)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace ProjectiveQuot
 
-variable {n : ℕ} {T : Scheme.{u}}
+variable {n : ℕ} {T : AlgebraicGeometry.Scheme.{u}}
 
 /-- The structure-sheaf map of a closed immersion is an epimorphism. -/
-theorem epi_structureMap {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] :
+theorem epi_structureMap {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] :
     Epi (Stacks.IdealSheafRestrict.structureMap i) :=
   Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _
     ⟨fun {_} s ↦ (isLocallySurjective_c_of_isClosedImmersion i).imageSieve_mem s⟩
 
 /-- The projection `𝒪^{⊕ 1} ⟶ i_* 𝒪_Z` attached to `i : Z ⟶ ℙⁿ_T`. -/
-def unitProjection {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T) :
-    freeModule n 1 T ⟶ (Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) :=
+def unitProjection {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T) :
+    freeModule n 1 T ⟶ (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) :=
   (freeModuleOneIso n T).hom ≫ Stacks.IdealSheafRestrict.structureMap i
 
 /-- `AlgebraicGeometry.ProjectiveQuot.unitProjection` is an epimorphism for a closed
 immersion. -/
-theorem epi_unitProjection {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T)
-    [IsClosedImmersion i] : Epi (unitProjection i) :=
+theorem epi_unitProjection {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T)
+    [AlgebraicGeometry.IsClosedImmersion i] : Epi (unitProjection i) :=
   @epi_comp _ _ _ _ _ _ inferInstance _ (epi_structureMap i)
 
 /-- The member of `Quot_{𝒪/ℙⁿ/ℤ}(T)` read off a closed immersion `i : Z ⟶ ℙⁿ_T`. -/
-def familyOfClosedImmersion {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T) :
+def familyOfClosedImmersion {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T) :
     Subobject (freeModule n 1 T) :=
   Subobject.mk (SheafOfModules.Submodule.ker (unitProjection i)).ι
 
 /-- The quotient by that member is `i_* 𝒪_Z`. -/
-def quotientFamilyOfClosedImmersionIso {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T)
-    [IsClosedImmersion i] :
+def quotientFamilyOfClosedImmersionIso {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T)
+    [AlgebraicGeometry.IsClosedImmersion i] :
     quotient (familyOfClosedImmersion i) ≅
-      (Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) :=
   (Stacks.AlgebraicGeometry.Tag01YHTopIdeals.cokernelIsoOfIsoComp
         (Subobject.underlyingIso (SheafOfModules.Submodule.ker (unitProjection i)).ι).symm
         (SheafOfModules.Submodule.ker (unitProjection i)).ι
@@ -109,58 +111,58 @@ def quotientFamilyOfClosedImmersionIso {Z : Scheme.{u}} (i : Z ⟶ projectiveSpa
 /-- Over a base `T` isomorphic to `Spec k`, the fibrewise Hilbert function of `i_* 𝒪_Z` at `t`
 is the Hilbert function of `𝒪(1)|_Z`: its value at `d` is the Euler characteristic over `k` of
 the `d`-th tensor power of `i^* 𝒪(1)`. -/
-theorem fibreHilbert_pushforward_unitModule (k : Type u) [Field k] (e : T ≅ Spec (.of k))
-    {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T) [IsClosedImmersion i]
-    (hfpF : ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsFinitePresentation)
+theorem fibreHilbert_pushforward_unitModule (k : Type u) [Field k] (e : T ≅ AlgebraicGeometry.Spec (.of k))
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n T) [AlgebraicGeometry.IsClosedImmersion i]
+    (hfpF : ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsFinitePresentation)
     (t : T) (d : ℤ)
-    (hproperZ : IsProper ((i ≫ (projectiveSpaceOver n T ↘ T)) ≫ e.hom))
+    (hproperZ : AlgebraicGeometry.IsProper ((i ≫ (projectiveSpaceOver n T ↘ T)) ≫ e.hom))
     (hinvL : AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
-      (structureSheafRing Z.toRingedSpace).property ((Scheme.Modules.pullback i).obj
+      (structureSheafRing Z.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n T)))
-    (hcohL : (@Scheme.Modules.tensorPowerModules Z ((Scheme.Modules.pullback i).obj
-      (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n T)) hinvL d).IsCoherent) :
-    @fibreHilbert n T ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) hfpF t d =
+    (hcohL : (Root.SheafOfModules.IsCoherent (@Scheme.Modules.tensorPowerModules Z ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
+      (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n T)) hinvL d))) :
+    @fibreHilbert n T ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) hfpF t d =
       @eulerCharacteristic k _ Z ((i ≫ (projectiveSpaceOver n T ↘ T)) ≫ e.hom) hproperZ
         (@Scheme.Modules.tensorPowerModules Z _ hinvL d) hcohL := by
   have := hfpF
   have := hinvL
-  have hln : IsLocallyNoetherian (projectiveSpaceOver n T) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((projectiveSpaceOver n T ↘ T) ≫ e.hom)
-  have hlnZ : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
-  have hcohZ : (Stacks.Ample.unitModule Z).IsCoherent :=
+  have hln : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n T) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((projectiveSpaceOver n T ↘ T) ≫ e.hom)
+  have hlnZ : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have hcohZ : (Root.SheafOfModules.IsCoherent (Stacks.Ample.unitModule Z)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit Z
-  have hcohF : ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)).IsCoherent :=
+  have hcohF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) :=
     isCoherent_pushforward_of_isClosedImmersion i _
   have hinvE : AlgebraicGeometry.SheafOfModules.IsInvertible
       (projectiveSpaceOver n T).presheaf (projectiveSpaceOver n T).ringCatSheaf.property
       (twistingSheaf n T d) :=
     (isInvertibleModule_twistOver n T d).toAlgebraicGeometry
-  have hcohE : (twistingSheaf n T d).IsCoherent :=
+  have hcohE : (Root.SheafOfModules.IsCoherent (twistingSheaf n T d)) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible _ _
   have hinvpE : AlgebraicGeometry.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property
-      ((Scheme.Modules.pullback i).obj (twistingSheaf n T d)) :=
+      ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistingSheaf n T d)) :=
     Stacks.RingedSpace.algebraicGeometryIsInvertible_modulePullback i.toLRSHom.toShHom _
-  have hcohpE : ((Scheme.Modules.pullback i).obj (twistingSheaf n T d)).IsCoherent :=
+  have hcohpE : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistingSheaf n T d))) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible _ _
-  have hcohtw : (twist d ((Scheme.Modules.pushforward i).obj
-      (Stacks.Ample.unitModule Z))).IsCoherent :=
+  have hcohtw : (Root.SheafOfModules.IsCoherent (twist d ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+      (Stacks.Ample.unitModule Z)))) :=
     @SheafOfModules.tensorSheaf_isCoherent (projectiveSpaceOver n T).toRingedSpace _ _ hcohF hcohE
-  have hfptw : (twist d ((Scheme.Modules.pushforward i).obj
+  have hfptw : (twist d ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
       (Stacks.Ample.unitModule Z))).IsFinitePresentation :=
     isFinitePresentation_twist d _ hfpF
-  have hcohfib : (fibre t (twist d ((Scheme.Modules.pushforward i).obj
-      (Stacks.Ample.unitModule Z)))).IsCoherent := isCoherent_fibre t _
-  have hcohfib' : (projectiveTwist n (fibre t ((Scheme.Modules.pushforward i).obj
-      (Stacks.Ample.unitModule Z))) d).IsCoherent :=
+  have hcohfib : (Root.SheafOfModules.IsCoherent (fibre t (twist d ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+      (Stacks.Ample.unitModule Z))))) := isCoherent_fibre t _
+  have hcohfib' : (Root.SheafOfModules.IsCoherent (projectiveTwist n (fibre t ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+      (Stacks.Ample.unitModule Z))) d)) :=
     isCoherent_of_isFinitePresentation_projectiveSpace _
-      (twist d (fibre t ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))))
+      (twist d (fibre t ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))))
   let : Algebra k (T.residueField t) :=
-    (Spec.preimage (T.fromSpecResidueField t ≫ e.hom)).hom.toAlgebra
+    (AlgebraicGeometry.Spec.preimage (T.fromSpecResidueField t ≫ e.hom)).hom.toAlgebra
   have hspec : specMapAlgebraMap k (T.residueField t) = T.fromSpecResidueField t ≫ e.hom := by
     rw [specMapAlgebraMap, RingHom.algebraMap_toAlgebra]
-    exact Spec.map_preimage _
+    exact AlgebraicGeometry.Spec.map_preimage _
   have hsq : IsPullback (fibreMap n t)
-      (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ Spec (.of (T.residueField t)))
+      (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ AlgebraicGeometry.Spec (.of (T.residueField t)))
       ((projectiveSpaceOver n T ↘ T) ≫ e.hom) (specMapAlgebraMap k (T.residueField t)) := by
     rw [hspec]
     have h2 : IsPullback (𝟙 (projectiveSpaceOver n T)) (projectiveSpaceOver n T ↘ T)
@@ -169,35 +171,35 @@ theorem fibreHilbert_pushforward_unitModule (k : Type u) [Field k] (e : T ≅ Sp
     simp only [Category.comp_id] at h
     exact h
   have hbc := eulerCharacteristic_baseChange_field k (T.residueField t) (fibreMap n t)
-    (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ Spec (.of (T.residueField t)))
+    (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ AlgebraicGeometry.Spec (.of (T.residueField t)))
     ((projectiveSpaceOver n T ↘ T) ≫ e.hom) hsq
-    (twist d ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)))
-  have eL : (Scheme.Modules.pullback i).obj (twistingSheaf n T d) ≅
-      @Scheme.Modules.tensorPowerModules Z ((Scheme.Modules.pullback i).obj
+    (twist d ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)))
+  have eL : (AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistingSheaf n T d) ≅
+      @Scheme.Modules.tensorPowerModules Z ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n T)) hinvL d :=
-    (Scheme.Modules.pullback i).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pullback i).mapIso
         (tensorPowModuleProjectiveTwistIso n T d).symm ≪≫
       Stacks.AlgebraicGeometry.HyperplaneTwistSequence.pullbackTensorPowModuleIntIso i
         (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n T) d ≪≫
       (Stacks.PowerFamilyBridge.invertibleTensorPowerModuleIso Z
-        ((Scheme.Modules.pullback i).obj
+        ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
           (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n T)) d).symm
-  calc @fibreHilbert n T ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) hfpF t d
+  calc @fibreHilbert n T ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)) hfpF t d
       = eulerCharacteristic (T.residueField t)
-          (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ Spec (.of (T.residueField t)))
-          (projectiveTwist n (fibre t ((Scheme.Modules.pushforward i).obj
+          (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ AlgebraicGeometry.Spec (.of (T.residueField t)))
+          (projectiveTwist n (fibre t ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
             (Stacks.Ample.unitModule Z))) d) := rfl
     _ = eulerCharacteristic (T.residueField t)
-          (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ Spec (.of (T.residueField t)))
-          ((Scheme.Modules.pullback (fibreMap n t)).obj
-            (twist d ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)))) :=
+          (projectiveSpaceOverRing n (.of (T.residueField t)) ↘ AlgebraicGeometry.Spec (.of (T.residueField t)))
+          ((AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).obj
+            (twist d ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)))) :=
         eulerCharacteristic_eq_of_iso _ _
           (twistPullbackIso (T.fromSpecResidueField t) d
-            ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)))
+            ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z)))
     _ = eulerCharacteristic k ((projectiveSpaceOver n T ↘ T) ≫ e.hom)
-          (twist d ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) := hbc.symm
+          (twist d ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z))) := hbc.symm
     _ = @eulerCharacteristic k _ Z (i ≫ ((projectiveSpaceOver n T ↘ T) ≫ e.hom)) _
-          ((Scheme.Modules.pullback i).obj (twistingSheaf n T d)) _ :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback i).obj (twistingSheaf n T d)) _ :=
         eulerCharacteristic_tensorSheaf_pushforward_unit_of_isClosedImmersion k i
           ((projectiveSpaceOver n T ↘ T) ≫ e.hom) (twistingSheaf n T d) hcohE hcohZ hcohF hcohpE
     _ = @eulerCharacteristic k _ Z (i ≫ ((projectiveSpaceOver n T ↘ T) ≫ e.hom)) _
@@ -219,9 +221,9 @@ composite to `U` is flat and of finite presentation. If the Hilbert function of 
 family `(Z, 𝒪(1)|_Z)` of `AlgebraicGeometry.hilbertPolarizedFamily` takes the values of `P`, then
 `i` cuts out a member `K` of `Quot^P_{𝒪/ℙⁿ/ℤ}(U)` whose quotient is `i_* 𝒪_Z`. -/
 theorem hilbertFamilies_of_polarizedHilbertFunction
-    {n : ℕ} (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ Spec (.of k))
-    {Z : Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [IsClosedImmersion i]
-    (hfl : Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
+    {n : ℕ} (U : B.Schemes) (k : Type u) [Field k] (e : B.inclusion.obj U ≅ AlgebraicGeometry.Spec (.of k))
+    {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ projectiveSpaceOver n (B.inclusion.obj U)) [AlgebraicGeometry.IsClosedImmersion i]
+    (hfl : AlgebraicGeometry.Flat (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
     (hfp : FinitePresentation
       (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)))
     (P : Polynomial ℚ)
@@ -229,19 +231,19 @@ theorem hilbertFamilies_of_polarizedHilbertFunction
       = P.eval (d : ℚ)) :
     ∃ K : Subobject (ProjectiveQuot.freeModule n 1 (B.inclusion.obj U)),
       K ∈ ProjectiveQuot.hilbertFamilies n 1 P (B.inclusion.obj U) ∧
-        Nonempty ((Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) ≅
+        Nonempty ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj (Stacks.Ample.unitModule Z) ≅
           ProjectiveQuot.quotient K) := by
-  have hln : IsLocallyNoetherian (projectiveSpaceOver n (B.inclusion.obj U)) :=
-    LocallyOfFiniteType.isLocallyNoetherian
+  have hln : AlgebraicGeometry.IsLocallyNoetherian (projectiveSpaceOver n (B.inclusion.obj U)) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
       ((projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U) ≫ e.hom)
   have := hfl
-  have hlnZ : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
-  have hcohF : ((Scheme.Modules.pushforward i).obj
-      (Stacks.Ample.unitModule Z)).IsCoherent :=
+  have hlnZ : AlgebraicGeometry.IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  have hcohF : (Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
+      (Stacks.Ample.unitModule Z))) :=
     isCoherent_pushforward_of_isClosedImmersion i _
-  have hfpF : ((Scheme.Modules.pushforward i).obj
+  have hfpF : ((AlgebraicGeometry.Scheme.Modules.pushforward i).obj
       (Stacks.Ample.unitModule Z)).IsFinitePresentation :=
-    _root_.isFinitePresentation_of_isCoherent _
+    isFinitePresentation_of_isCoherent _
   refine ⟨ProjectiveQuot.familyOfClosedImmersion i,
     ⟨ProjectiveQuotOverSpace.isFlatFamily_of_iso
       (ProjectiveQuot.quotientFamilyOfClosedImmersionIso i).symm
@@ -251,16 +253,16 @@ theorem hilbertFamilies_of_polarizedHilbertFunction
       (ProjectiveQuot.familyOfClosedImmersion i)).IsFinitePresentation :=
     SheafOfModules.IsFinitePresentation.of_iso hfpF
       (ProjectiveQuot.quotientFamilyOfClosedImmersionIso i).symm
-  have hpx : IsProper (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)) :=
+  have hpx : AlgebraicGeometry.IsProper (i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)) :=
     (hilbertPolarizedFamily n U i hfl hfp).proper
-  have hpZ : IsProper
+  have hpZ : AlgebraicGeometry.IsProper
       ((i ≫ (projectiveSpaceOver n (B.inclusion.obj U) ↘ B.inclusion.obj U)) ≫ e.hom) :=
     inferInstance
   have hinvL : AlgebraicGeometry.SheafOfModules.IsInvertible Z.toRingedSpace.presheaf
-      (structureSheafRing Z.toRingedSpace).property ((Scheme.Modules.pullback i).obj
+      (structureSheafRing Z.toRingedSpace).property ((AlgebraicGeometry.Scheme.Modules.pullback i).obj
         (Stacks.AmpleProjectiveImmersion.projectiveSpaceTwistingSheaf n (B.inclusion.obj U))) :=
     (hilbertPolarizedFamily n U i hfl hfp).invertible
-  have hcohL : ∀ d : ℤ, (@Scheme.Modules.tensorPowerModules Z _ hinvL d).IsCoherent := fun d =>
+  have hcohL : ∀ d : ℤ, (Root.SheafOfModules.IsCoherent (@Scheme.Modules.tensorPowerModules Z _ hinvL d)) := fun d =>
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible Z _
   rw [ProjectiveQuot.hasFibreHilbertPolynomial_iff]
   intro t d
@@ -272,3 +274,4 @@ theorem hilbertFamilies_of_polarizedHilbertFunction
 end AlgebraicGeometry
 
 end
+end Stacks

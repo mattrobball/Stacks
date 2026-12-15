@@ -575,7 +575,7 @@ public theorem exists_relativeDualizingModule :
     ∃ (M : Y.Modules)
       (c : ∀ (i : AdaptedOpen f) (W : Y.Opens), W ≤ i.source.val →
         Γ(M, W) ≃ₗ[Γ(Y, W)] Γ(adaptedChartSheaf f i, W)),
-      M.IsQuasicoherent ∧ _root_.SheafOfModules.IsCoherent M ∧
+      M.IsQuasicoherent ∧ Root.SheafOfModules.IsCoherent M ∧
         (∀ (i : AdaptedOpen f) (W W' : Y.Opens) (hW : W ≤ i.source.val) (h : W' ≤ W)
           (s : Γ(M, W)),
           c i W' (h.trans hW) (M.presheaf.map (homOfLE h).op s) =

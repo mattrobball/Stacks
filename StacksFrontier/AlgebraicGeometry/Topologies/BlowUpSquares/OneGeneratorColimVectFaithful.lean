@@ -72,9 +72,10 @@ rewrite can move between them.
 * [Stacks Project, Tag 0EXC](https://stacks.math.columbia.edu/tag/0EXC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Frobenius
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Frobenius
 
 universe v u u₂
 
@@ -91,7 +92,7 @@ variable {F : C ⥤ C}
 /-- **A transport of exponents is injective.** The two exponent equalities are substituted, after
 which the transports disappear. -/
 lemma endoHomCast_injective {E G : C} {m n m' n' : ℕ} (hm : m = m') (hn : n = n')
-    {x y : (F.endoIter m).obj E ⟶ (F.endoIter n).obj G}
+    {x y : ((Functor.endoIter F m)).obj E ⟶ ((Functor.endoIter F n)).obj G}
     (h : endoHomCast hm hn x = endoHomCast hm hn y) : x = y := by
   subst hm hn
   exact h
@@ -101,7 +102,7 @@ universally quantified variables, so their equality can be substituted; this is 
 rewrite, which is unavailable because raising by different amounts lands in different
 Hom-sets. -/
 lemma map_endoRaise_congr (Φ : C ⥤ C') {E G : C} {a : ℕ}
-    {x y : (F.endoIter a).obj E ⟶ (F.endoIter a).obj G} {t t' : ℕ} (htt : t = t')
+    {x y : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F a)).obj G} {t t' : ℕ} (htt : t = t')
     (h : Φ.map (endoRaise x t) = Φ.map (endoRaise y t)) :
     Φ.map (endoRaise x t') = Φ.map (endoRaise y t') := by
   subst htt
@@ -113,8 +114,8 @@ namespace EndoColim
 level.** Each is raised to the level `k + l`, where `k` and `l` are the levels at which they are
 presented. -/
 lemma exists_of_common_level {A B : EndoColim F} (u v : A ⟶ B) :
-    ∃ (K : ℕ) (x y : (F.endoIter (B.stage + K)).obj A.obj ⟶
-      (F.endoIter (A.stage + K)).obj B.obj), u = Hom.of K x ∧ v = Hom.of K y := by
+    ∃ (K : ℕ) (x y : ((Functor.endoIter F (B.stage + K))).obj A.obj ⟶
+      ((Functor.endoIter F (A.stage + K))).obj B.obj), u = Hom.of K x ∧ v = Hom.of K y := by
   obtain ⟨k, x, rfl⟩ := Hom.exists_of u
   obtain ⟨l, y, rfl⟩ := Hom.exists_of v
   exact ⟨k + l, _, _, (Hom.of_raise k x l).symm,
@@ -148,7 +149,7 @@ lemma map_endoMap_eq_of_map_eq (α : F ⋙ Φ ≅ Φ ⋙ F') {W₁ W₂ : C} {x 
 /-- **Raising preserves an identity between images under `Φ`.** Raising by `s` is applying `F` to
 the morphism `s` times, and each application is `map_endoMap_eq_of_map_eq`. -/
 lemma map_endoRaise_eq_of_map_eq (α : F ⋙ Φ ≅ Φ ⋙ F') {a : ℕ} {E G : C}
-    {x y : (F.endoIter a).obj E ⟶ (F.endoIter a).obj G} {t : ℕ}
+    {x y : ((Functor.endoIter F a)).obj E ⟶ ((Functor.endoIter F a)).obj G} {t : ℕ}
     (h : Φ.map (endoRaise x t) = Φ.map (endoRaise y t)) (s : ℕ) :
     Φ.map (endoRaise x (t + s)) = Φ.map (endoRaise y (t + s)) := by
   induction s with
@@ -163,7 +164,7 @@ the image of the presenting morphism under `Φ`, conjugated by the iterated comp
 `CategoryTheory.EndoColim.Hom.of_eq_of_iff` turns the hypothesis into an identity of those
 conjugates after a raise, and the conjugation cancels. -/
 lemma exists_map_endoRaise_eq_of_map_map_eq (α : F ⋙ Φ ≅ Φ ⋙ F') (n K : ℕ) {E G : C}
-    (x y : (F.endoIter (n + K)).obj E ⟶ (F.endoIter (n + K)).obj G)
+    (x y : ((Functor.endoIter F (n + K))).obj E ⟶ ((Functor.endoIter F (n + K))).obj G)
     (h : (map F F' Φ α).map (Hom.of K x : (⟨E, n⟩ : EndoColim F) ⟶ ⟨G, n⟩) =
       (map F F' Φ α).map (Hom.of K y : (⟨E, n⟩ : EndoColim F) ⟶ ⟨G, n⟩)) :
     ∃ t : ℕ, Φ.map (endoRaise x t) = Φ.map (endoRaise y t) := by
@@ -184,7 +185,7 @@ lemma exists_map_endoRaise_eq_of_map_map_eq (α : F ⋙ Φ ≅ Φ ⋙ F') (n K :
 /-- Once `Φ` identifies two presenting morphisms after a raise, it identifies them after every
 larger raise. -/
 private theorem exists_forall_map_endoRaise_eq_of_map_map_eq (α : F ⋙ Φ ≅ Φ ⋙ F') (n K : ℕ)
-    {E G : C} (x y : (F.endoIter (n + K)).obj E ⟶ (F.endoIter (n + K)).obj G)
+    {E G : C} (x y : ((Functor.endoIter F (n + K))).obj E ⟶ ((Functor.endoIter F (n + K))).obj G)
     (h : (map F F' Φ α).map (Hom.of K x : (⟨E, n⟩ : EndoColim F) ⟶ ⟨G, n⟩) =
       (map F F' Φ α).map (Hom.of K y : (⟨E, n⟩ : EndoColim F) ⟶ ⟨G, n⟩)) :
     ∃ t : ℕ, ∀ s, t ≤ s → Φ.map (endoRaise x s) = Φ.map (endoRaise y s) := by
@@ -200,6 +201,7 @@ end EndoColim
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The Frobenius-twist faithfulness input, for a pair of morphisms -/
 
@@ -211,16 +213,16 @@ morphisms, which is formed on the underlying linear maps after presenting both b
 projective modules with `AlgebraicGeometry.exists_tildeVect_presentation`. -/
 theorem vect_pullback_frobeniusPow_map_eq (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (n : ℕ) (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
-    (N : ℕ) (hN : n + 1 ≤ p ^ N) {M₀ N₀ : (Spec (CommRingCat.of A)).Vect} (h h' : M₀ ⟶ N₀)
-    (hJ : (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))).map h =
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))).map h')
-    (hf : (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (N : ℕ) (hN : n + 1 ≤ p ^ N) {M₀ N₀ : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))} (h h' : M₀ ⟶ N₀)
+    (hJ : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))).map h =
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))).map h')
+    (hf : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (Ideal.span {f}))))).map h =
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (Ideal.Quotient.mk (Ideal.span {f}))))).map h') :
-    (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N)))).map h =
-    (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N)))).map h' := by
   obtain ⟨L, L', e, e', hpres⟩ := exists_tildeVect_presentation (CommRingCat.of A) M₀ N₀
   obtain ⟨ψ, hψ⟩ := hpres h
@@ -228,13 +230,13 @@ theorem vect_pullback_frobeniusPow_map_eq (A : Type u) [CommRing A] (f : A) (J :
   let χ : L ⟶ L' := ObjectProperty.homMk (ModuleCat.ofHom (ψ.hom.hom - ψ'.hom.hom))
   have hχ : χ.hom.hom = ψ.hom.hom - ψ'.hom.hom := rfl
   have hbc : ∀ I : Ideal A,
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).map h =
-        (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).map h' →
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).map h =
+        (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).map h' →
       LinearMap.baseChange (A ⧸ I) χ.hom.hom = 0 := by
     intro I hI
     rw [hχ, LinearMap.baseChange_sub, sub_eq_zero]
     refine (tildeVect_map_pullback_ofHom_eq_iff_baseChange (Ideal.Quotient.mk I) ψ ψ').mp ?_
-    refine (Functor.map_comp_comp_eq_map_comp_comp_iff _ e.inv e'.hom _ _).mp ?_
+    refine (CategoryTheory.Functor.map_comp_comp_eq_map_comp_comp_iff _ e.inv e'.hom _ _).mp ?_
     rwa [← hψ, ← hψ']
   have key := vect_pullback_frobeniusPow_map_eq_zero A f J n hann p hp N hN
     ((tildeVect (CommRingCat.of A)).map χ)
@@ -247,7 +249,7 @@ theorem vect_pullback_frobeniusPow_map_eq (A : Type u) [CommRing A] (f : A) (J :
     exact (tildeVect_map_pullback_ofHom_eq_zero_iff_baseChange
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N) χ).mp key
   rw [hψ, hψ']
-  exact (Functor.map_comp_comp_eq_map_comp_comp_iff _ e.inv e'.hom _ _).mpr
+  exact (CategoryTheory.Functor.map_comp_comp_eq_map_comp_comp_iff _ e.inv e'.hom _ _).mpr
     ((tildeVect_map_pullback_ofHom_eq_iff_baseChange
       (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N) ψ ψ').mpr hfinal)
 
@@ -256,27 +258,27 @@ theorem vect_pullback_frobeniusPow_map_eq (A : Type u) [CommRing A] (f : A) (J :
 `N`-fold Frobenius pullback, which is that restriction by
 `AlgebraicGeometry.frobeniusPullbackIterSpecIso`. -/
 theorem endoRaise_eq_of_vect_pullback_frobeniusPow_map_eq (A : Type u) [CommRing A] (p : ℕ)
-    [Fact p.Prime] (hp : (p : A) = 0) (N : ℕ) {E G : (Spec (CommRingCat.of A)).Vect} {a : ℕ}
-    {x y : ((frobeniusPullback (Spec (CommRingCat.of A)) p
-          (isInCharacteristic_spec A p hp)).endoIter a).obj E ⟶
-      ((frobeniusPullback (Spec (CommRingCat.of A)) p
-        (isInCharacteristic_spec A p hp)).endoIter a).obj G}
-    (h : (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+    [Fact p.Prime] (hp : (p : A) = 0) (N : ℕ) {E G : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))} {a : ℕ}
+    {x y : ((CategoryTheory.Functor.endoIter (frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of A)) p
+          (isInCharacteristic_spec A p hp)) a)).obj E ⟶
+      ((CategoryTheory.Functor.endoIter (frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of A)) p
+        (isInCharacteristic_spec A p hp)) a)).obj G}
+    (h : (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N)))).map x =
-      (Scheme.Vect.pullback (Spec.map (CommRingCat.ofHom
+      (Scheme.Vect.pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (MilnorPatching.OneGeneratorFrobenius.frobeniusPow A p hp N)))).map y) :
-    endoRaise x N = endoRaise y N := by
-  have hiter : ((frobeniusPullback (Spec (CommRingCat.of A)) p
-        (isInCharacteristic_spec A p hp)).endoIter N).map x =
-      ((frobeniusPullback (Spec (CommRingCat.of A)) p
-        (isInCharacteristic_spec A p hp)).endoIter N).map y :=
-    (NatIso.map_eq_map_iff (frobeniusPullbackIterSpecIso A p hp N) x y).mpr h
-  rw [EndoColim.endoRaise_eq_eqToHom_endoIter_map _ x N
-      (EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl E).symm
-      (EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl G),
-    EndoColim.endoRaise_eq_eqToHom_endoIter_map _ y N
-      (EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl E).symm
-      (EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl G), hiter]
+    CategoryTheory.endoRaise x N = CategoryTheory.endoRaise y N := by
+  have hiter : ((CategoryTheory.Functor.endoIter (frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of A)) p
+        (isInCharacteristic_spec A p hp)) N)).map x =
+      ((CategoryTheory.Functor.endoIter (frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of A)) p
+        (isInCharacteristic_spec A p hp)) N)).map y :=
+    (CategoryTheory.NatIso.map_eq_map_iff (frobeniusPullbackIterSpecIso A p hp N) x y).mpr h
+  rw [CategoryTheory.EndoColim.endoRaise_eq_eqToHom_endoIter_map _ x N
+      (CategoryTheory.EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl E).symm
+      (CategoryTheory.EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl G),
+    CategoryTheory.EndoColim.endoRaise_eq_eqToHom_endoIter_map _ y N
+      (CategoryTheory.EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl E).symm
+      (CategoryTheory.EndoColim.endoIter_obj_endoIter_obj_of_eq _ rfl G), hiter]
 
 /-! ### Faithfulness on the colimit categories -/
 
@@ -285,33 +287,33 @@ the modification of the almost blowup square of Stacks Example 0EVG.** -/
 theorem eq_of_toCentre_map_eq_of_toModification_map_eq
     (A : Type u) [CommRing A] (f : A) (J : Ideal A) (n : ℕ)
     (hann : ∀ x ∈ J, f ^ n * x = 0) (p : ℕ) [Fact p.Prime] (hp : (p : A) = 0)
-    {E G : (Spec (CommRingCat.of A)).Vect} {m : ℕ}
+    {E G : (Scheme.Vect (AlgebraicGeometry.Spec (CommRingCat.of A)))} {m : ℕ}
     (u v : (⟨E, m⟩ : OneGeneratorSquare.colimVectBase A p hp) ⟶ ⟨G, m⟩)
     (hc : (OneGeneratorSquare.toCentre A f p hp).map u =
       (OneGeneratorSquare.toCentre A f p hp).map v)
     (hm : (OneGeneratorSquare.toModification A J p hp).map u =
       (OneGeneratorSquare.toModification A J p hp).map v) :
     u = v := by
-  obtain ⟨K, x, y, rfl, rfl⟩ := EndoColim.exists_of_common_level u v
-  obtain ⟨tc, hc'⟩ := EndoColim.exists_forall_map_endoRaise_eq_of_map_map_eq
-    (frobeniusVectPullbackIso (Spec.map (OneGeneratorSquare.toCtr A f)) p
+  obtain ⟨K, x, y, rfl, rfl⟩ := CategoryTheory.EndoColim.exists_of_common_level u v
+  obtain ⟨tc, hc'⟩ := CategoryTheory.EndoColim.exists_forall_map_endoRaise_eq_of_map_map_eq
+    (frobeniusVectPullbackIso (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toCtr A f)) p
       (OneGeneratorSquare.charCtr A f p hp) (OneGeneratorSquare.charBase A p hp))
     m K x y hc
-  obtain ⟨tm, hm'⟩ := EndoColim.exists_forall_map_endoRaise_eq_of_map_map_eq
-    (frobeniusVectPullbackIso (Spec.map (OneGeneratorSquare.toMod A J)) p
+  obtain ⟨tm, hm'⟩ := CategoryTheory.EndoColim.exists_forall_map_endoRaise_eq_of_map_map_eq
+    (frobeniusVectPullbackIso (AlgebraicGeometry.Spec.map (OneGeneratorSquare.toMod A J)) p
       (OneGeneratorSquare.charMod A J p hp) (OneGeneratorSquare.charBase A p hp))
     m K x y hm
   have hfrob := vect_pullback_frobeniusPow_map_eq A f J n hann p hp (n + 1)
     (Nat.lt_pow_self (Fact.out : Nat.Prime p).one_lt).le
-    (endoRaise x (tc + tm)) (endoRaise y (tc + tm)) (hm' _ (by omega)) (hc' _ (by omega))
-  have hraise : endoRaise (endoRaise x (tc + tm)) (n + 1) =
-      endoRaise (endoRaise y (tc + tm)) (n + 1) :=
+    (CategoryTheory.endoRaise x (tc + tm)) (CategoryTheory.endoRaise y (tc + tm)) (hm' _ (by omega)) (hc' _ (by omega))
+  have hraise : CategoryTheory.endoRaise (CategoryTheory.endoRaise x (tc + tm)) (n + 1) =
+      CategoryTheory.endoRaise (CategoryTheory.endoRaise y (tc + tm)) (n + 1) :=
     endoRaise_eq_of_vect_pullback_frobeniusPow_map_eq A p hp (n + 1) hfrob
-  exact (EndoColim.Hom.of_eq_of_iff x y).mpr
-    (EndoColim.HomRep.agree_of_endoRaise_eq (tc + tm + (n + 1))
-      (endoHomCast_injective _ _
-        (((endoRaise_endoRaise x (tc + tm) (n + 1)).symm.trans hraise).trans
-          (endoRaise_endoRaise y (tc + tm) (n + 1)))))
+  exact (CategoryTheory.EndoColim.Hom.of_eq_of_iff x y).mpr
+    (CategoryTheory.EndoColim.HomRep.agree_of_endoRaise_eq (tc + tm + (n + 1))
+      (CategoryTheory.endoHomCast_injective _ _
+        (((CategoryTheory.endoRaise_endoRaise x (tc + tm) (n + 1)).symm.trans hraise).trans
+          (CategoryTheory.endoRaise_endoRaise y (tc + tm) (n + 1)))))
 
 /-- **The pair of restrictions to the centre and to the modification is faithful**: on the
 Hom-sets of `colim_F Vect(Spec A)` between arbitrary objects, a morphism is determined by the
@@ -330,11 +332,11 @@ theorem injective_toCentre_toModification_map
   intro u v huv
   simp only [Prod.mk.injEq] at huv
   obtain ⟨hc, hm⟩ := huv
-  set Fr := frobeniusPullback (Spec (CommRingCat.of R)) p (OneGeneratorSquare.charBase R p hp)
-  have e₁ := EndoColim.objShiftIso Fr a b E
-  have e₂ := EndoColim.stageCastIso Fr ((Fr.endoIter a).obj G) (Nat.add_comm a b) ≪≫
-    EndoColim.objShiftIso Fr b a G
-  exact (comp_comp_eq_comp_comp_iff e₁.hom e₂.inv u v).mp
+  set Fr := frobeniusPullback (AlgebraicGeometry.Spec (CommRingCat.of R)) p (OneGeneratorSquare.charBase R p hp)
+  have e₁ := CategoryTheory.EndoColim.objShiftIso Fr a b E
+  have e₂ := CategoryTheory.EndoColim.stageCastIso Fr (((CategoryTheory.Functor.endoIter Fr a)).obj G) (Nat.add_comm a b) ≪≫
+    CategoryTheory.EndoColim.objShiftIso Fr b a G
+  exact (CategoryTheory.comp_comp_eq_comp_comp_iff e₁.hom e₂.inv u v).mp
     (eq_of_toCentre_map_eq_of_toModification_map_eq R f J n hann p hp
       (e₁.hom ≫ u ≫ e₂.inv) (e₁.hom ≫ v ≫ e₂.inv)
       (by simp only [Functor.map_comp, hc]) (by simp only [Functor.map_comp, hm]))
@@ -342,3 +344,4 @@ theorem injective_toCentre_toModification_map
 end AlgebraicGeometry
 
 end
+end Stacks

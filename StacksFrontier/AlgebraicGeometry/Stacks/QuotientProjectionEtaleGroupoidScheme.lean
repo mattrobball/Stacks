@@ -49,13 +49,13 @@ invariants and `R` is the arrow scheme of the quotient groupoid of the division.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.Stack
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Stack
 
 namespace Stacks.Groupoids.GroupoidScheme
 
 universe u
 
-variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : BigFppfSite.{u}) (hS : C.Contains S)
+variable {S : Scheme.{u}} (G : GroupoidScheme S) (C : AlgebraicGeometry.BigFppfSite.{u}) (hS : C.Contains S)
   (hU : C.Contains G.objects.left) (hR : C.Contains G.arrows.left)
   (hP : C.Contains (Limits.pullback G.source G.target).left)
 
@@ -67,8 +67,8 @@ This is `AlgebraicGeometry.Stack.QuotientAtlas.relativeProperty_of_prop_source` 
 realization of the groupoid scheme, whose source map is the Yoneda image of the source map of
 schemes. -/
 theorem relativeProperty_quotientStackProjection_realization
-    (P : MorphismProperty (AlgebraicSpaces C S hS)) [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} C S hS)]
+    (P : MorphismProperty (AlgebraicGeometry.AlgebraicSpaces C S hS)) [P.IsStableUnderBaseChange]
+    [P.IsLocalAtTarget (AlgebraicGeometry.Space.Topology.fppf.precoverage.{u, u} C S hS)]
     (hPs : P (realization G C hS hU hR hP).source) :
     RelativeProperty.{u, u + 1, u + 1} C S hS P
       (quotientStackProjectionHom (realization G C hS hU hR hP)) :=
@@ -89,14 +89,14 @@ the source map of the realization is the Yoneda image of `s`, and
 morphism of algebraic spaces. -/
 theorem isRelativelyEtale_quotientStackProjection_realization
     (hs : Etale G.source.left) :
-    RelativeProperty.{u, u + 1, u + 1} C S hS (Space.etaleMorphisms C S hS)
+    RelativeProperty.{u, u + 1, u + 1} C S hS (AlgebraicGeometry.Space.etaleMorphisms C S hS)
       (quotientStackProjectionHom (realization G C hS hU hR hP)) := by
   refine relativeProperty_quotientStackProjection_realization G C hS hU hR hP
-    (Space.etaleMorphisms C S hS) ?_
-  change Space.IsEtale C S hS (realization G C hS hU hR hP).source.hom
+    (AlgebraicGeometry.Space.etaleMorphisms C S hS) ?_
+  change AlgebraicGeometry.Space.IsEtale C S hS (realization G C hS hU hR hP).source.hom
   rw [realization_source G C hS hU hR hP]
-  refine (Space.isEtale_yoneda_map_iff C S hS (Space.schemeSiteMap C hS hR hU G.source)).2 ?_
-  rw [Space.toScheme_map_schemeSiteMap_eq C hS hR hU G.source]
+  refine (AlgebraicGeometry.Space.isEtale_yoneda_map_iff C S hS (AlgebraicGeometry.Space.schemeSiteMap C hS hR hU G.source)).2 ?_
+  rw [AlgebraicGeometry.Space.toScheme_map_schemeSiteMap_eq C hS hR hU G.source]
   exact hs
 
 end Stacks.Groupoids.GroupoidScheme

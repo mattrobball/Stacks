@@ -136,9 +136,10 @@ assumes any of it.
 * [Stacks Project, Tag 08MB](https://stacks.math.columbia.edu/tag/08MB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u w v' u' vS uS wS vS' uS' wS' e
 
@@ -213,7 +214,7 @@ theorem pullback_shortExact {S : ShortComplex D} (hS : S.ShortExact) {F : D} (u 
 /-- The pulled back sequence splits exactly when the map it was pulled back along factors
 through the middle term of the original sequence. -/
 theorem pullback_retraction_iff {S : ShortComplex D} (hS : S.ShortExact) {F : D} (u : F ⟶ S.X₃) :
-    (∃ r : pullback u S.g ⟶ S.X₁,
+    (∃ r : Limits.pullback u S.g ⟶ S.X₁,
       pullback.lift (f := u) (g := S.g) (0 : S.X₁ ⟶ F) S.f
         (by rw [zero_comp, S.zero]) ≫ r = 𝟙 _) ↔
       ∃ t : F ⟶ S.X₂, t ≫ S.g = u := by
@@ -291,7 +292,7 @@ end Generic
 
 section IdealAction
 
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (multiplicationMap multiplicationMap_natural ringMap)
 
 attribute [local instance] Stacks.SheafOfModules.TensorColimits.tensorLeft_preservesColimits
@@ -421,7 +422,7 @@ end IdealAction
 
 section Relative
 
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
 variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
@@ -536,3 +537,4 @@ end Relative
 end Deformation.ToposThickening
 
 end
+end Stacks

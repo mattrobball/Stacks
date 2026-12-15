@@ -59,9 +59,10 @@ the gluing condition available at each step.
 * [Stacks Project, Tag 048T](https://stacks.math.columbia.edu/tag/048T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w v u
 
@@ -83,8 +84,9 @@ theorem IsUniversalColimit.isColimit_cofan_pullback {C : Type w} [Category.{w₁
 end CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-- A countable coproduct of algebraic spaces over an algebraic space `B` is a universal
@@ -97,7 +99,7 @@ theorem isUniversalColimit_cofan_over {I : Type v} [Small.{u} I] [Countable I]
   refine IsUniversalColimit.of_mapCocone K ?_
   let e : Discrete.functor (fun i => K.obj (X i)) ≅ Discrete.functor X ⋙ K :=
     (Discrete.natIsoFunctor (F := Discrete.functor X ⋙ K)).symm
-  have hVK := SemiRepresentable.isVanKampenColimit_sheafCoproduct _
+  have hVK := CategoryTheory.SemiRepresentable.isVanKampenColimit_sheafCoproduct _
     ((IsColimit.precomposeHomEquiv e _).symm (isColimitOfPreserves K hc))
   exact ((IsVanKampenColimit.precompose_isIso_iff e.hom).mp hVK).isUniversal
 
@@ -256,7 +258,7 @@ theorem allPaths_pullback_coproduct (P : PathConstruction j) {T : Over B}
     (f : T ⟶ P.allPaths) :
     Nonempty (IsColimit (Cofan.mk T
       (fun n : ℕ => pullback.fst f (P.pathInclusion n)))) :=
-  IsUniversalColimit.isColimit_cofan_pullback
+  CategoryTheory.Limits.IsUniversalColimit.isColimit_cofan_pullback
     (isUniversalColimit_cofan_over P.path _ P.allPathsIsCoproduct) f
 
 /-- Pulling the inclusions of the one-step coproduct back along a link decomposes its source
@@ -265,7 +267,7 @@ theorem firstPath_pullback_coproduct (P : PathConstruction j) {T : Over B}
     (f : T ⟶ P.path 0) :
     Nonempty (IsColimit (Cofan.mk T
       (fun i : Fin 3 => pullback.fst f (P.firstInclusion i)))) :=
-  IsUniversalColimit.isColimit_cofan_pullback
+  CategoryTheory.Limits.IsUniversalColimit.isColimit_cofan_pullback
     (isUniversalColimit_cofan_over (pathComponent R U) _ P.firstIsCoproduct) f
 
 /-- The target of a finite path is the target of its first link. -/
@@ -305,3 +307,4 @@ theorem finitePath_to_hom_source (P : PathConstruction j) {T : Over B}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

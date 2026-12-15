@@ -51,13 +51,15 @@ simplicial modules therefore has to use `Stacks.SimplicialModules.abelian` itsel
 * [Stacks Project, Tag 09D3](https://stacks.math.columbia.edu/tag/09D3), the functor `Lπ_!`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v w
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -126,3 +128,4 @@ end Instantiated
 end CategoryTheory.Sheaf
 
 end
+end Stacks

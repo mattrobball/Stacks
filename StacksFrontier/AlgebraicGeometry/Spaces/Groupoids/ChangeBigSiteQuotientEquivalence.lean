@@ -86,16 +86,18 @@ than synthesised.
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable (B B' : BigFppfSite.{u}) (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S) {Bs : AlgebraicSpaces B S hS}
   (G : GroupoidInAlgebraicSpaces B S hS Bs)
 
@@ -107,10 +109,10 @@ instance isFibered_pullbackQuotientStack :
 /-- **Stacks 04WH** for the quotient stack along the localized inclusion of big fppf sites:
 `u_p [U/R]` is fibred in groupoids, because `[U/R]` is. -/
 theorem isFiberedInGroupoids_pullbackQuotientStackProj :
-    (pullbackQuotientStackProj h S hS G).IsFiberedInGroupoids :=
+    (CategoryTheory.Functor.IsFiberedInGroupoids (pullbackQuotientStackProj h S hS G)) :=
   have : HasNonemptyFiniteLimits (BigFppfOver B S hS) :=
     hasNonemptyFiniteLimits_bigFppfOver S hS
-  Comma.isFiberedInGroupoids_pullbackProj _ _ (isFiberedInGroupoids_quotientStack G)
+  CategoryTheory.Comma.isFiberedInGroupoids_pullbackProj _ _ (isFiberedInGroupoids_quotientStack G)
     (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
 
 /-- **Clause (1) of Stacks 02ZN for `u_p [U/R] ⟶ f⁻¹[U/R]`**: the canonical 1-morphism
@@ -121,7 +123,7 @@ theorem isLocallyBijective_toPullbackQuotientStack (V : BigFppfOver B' S (larger
         ((isFibredOneMorphism_toPullbackQuotientStack h S hS G).morPresheafMap x y) ∧
       Presheaf.IsLocallySurjective ((BigFppfOver.topology B' S (largerContains h hS)).over V)
         ((isFibredOneMorphism_toPullbackQuotientStack h S hS G).morPresheafMap x y) :=
-  Functor.isLocallyBijective_morPresheafMap_toStageThree.{u, u, u + 1, u + 1} _ _ V x y
+  CategoryTheory.Functor.isLocallyBijective_morPresheafMap_toStageThree.{u, u, u + 1, u + 1} _ _ V x y
 
 /-- **Clause (2) of Stacks 02ZN for `u_p [U/R] ⟶ f⁻¹[U/R]`**: every object of a fibre of
 `f⁻¹[U/R]` is, along a covering sieve, in the essential image on fibres of the canonical
@@ -130,16 +132,16 @@ theorem essImage_toPullbackQuotientStack (V : BigFppfOver B' S (largerContains h
     (x : (pullbackQuotientStack h S hS G).p.Fiber V) :
     ∃ R ∈ BigFppfOver.topology B' S (largerContains h hS) V,
       ∀ ⦃W : BigFppfOver B' S (largerContains h hS)⦄ ⦃g : W ⟶ V⦄, R.arrows g →
-        (Functor.fiberFunctorOfCompEq
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_toPullbackQuotientStack h S hS G).comp_eq W).essImage
-          (Functor.pullbackFiber (pullbackQuotientStack h S hS G).p x g) :=
-  Functor.essImage_pullbackFiber_toStageThree.{u, u, u + 1, u + 1} _ _ V x
+          (CategoryTheory.Functor.pullbackFiber (pullbackQuotientStack h S hS G).p x g) :=
+  CategoryTheory.Functor.essImage_pullbackFiber_toStageThree.{u, u, u + 1, u + 1} _ _ V x
 
 /-- **Stacks 02ZP** for `f⁻¹[U/R]`: the stackification of a category fibred in groupoids is
 fibred in groupoids. -/
 theorem isFiberedInGroupoids_pullbackQuotientStack :
-    (pullbackQuotientStack h S hS G).p.IsFiberedInGroupoids :=
-  Functor.Stackification.isFiberedInGroupoids_of_isStackification
+    (CategoryTheory.Functor.IsFiberedInGroupoids (pullbackQuotientStack h S hS G).p) :=
+  CategoryTheory.Functor.Stackification.isFiberedInGroupoids_of_isStackification
     (isFiberedInGroupoids_pullbackQuotientStackProj B B' h S hS G)
     (isStack_pullbackQuotientStack h S hS G)
     (isFibredOneMorphism_toPullbackQuotientStack h S hS G)
@@ -150,9 +152,9 @@ theorem isFiberedInGroupoids_pullbackQuotientStack :
 over the enlarged localized big fppf site, with its source projection written in the folded
 form. -/
 theorem isFibredOneMorphism_changeBigSiteQuotientComparison' :
-    (pullbackQuotientStackProj h S hS G).IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (pullbackQuotientStackProj h S hS G)
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
-      (changeBigSiteQuotientComparison B B' h S hS G) :=
+      (changeBigSiteQuotientComparison B B' h S hS G)) :=
   isFibredOneMorphism_changeBigSiteQuotientComparison B B' h S hS G
 
 /-- **Clause (1) of Stacks 02ZN for the canonical comparison `u_p [U/R] ⟶ [f⁻¹U/f⁻¹R]`**: the
@@ -173,35 +175,35 @@ theorem essImage_changeBigSiteQuotientComparison'
     (x : (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.Fiber V) :
     ∃ R ∈ BigFppfOver.topology B' S (largerContains h hS) V,
       ∀ ⦃W : BigFppfOver B' S (largerContains h hS)⦄ ⦃g : W ⟶ V⦄, R.arrows g →
-        (Functor.fiberFunctorOfCompEq
+        (CategoryTheory.Functor.fiberFunctorOfCompEq
             (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G).comp_eq
               W).essImage
-          (Functor.pullbackFiber (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p x g) :=
+          (CategoryTheory.Functor.pullbackFiber (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p x g) :=
   essImage_changeBigSiteQuotientComparison B B' h S hS G V x
 
 /-- **Clause (1) of Stacks 02ZN for the comparison, from its two raw forms.** It suffices that
 the comparison identify only locally equal morphisms, and that every morphism between values of
 the comparison be, over a covering sieve of the base, the image of a morphism. -/
 theorem sheafifiesMorPresheaves_of_locally
-    (hinj : ∀ {A Bo : Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
+    (hinj : ∀ {A Bo : CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
       (v v' : A ⟶ Bo),
       (changeBigSiteQuotientComparison B B' h S hS G).map v =
         (changeBigSiteQuotientComparison B B' h S hS G).map v' →
-      (pullbackQuotientStackProj h S hS G).LocallyEqual
-        (BigFppfOver.topology B' S (largerContains h hS)) v v')
-    (hsurj : ∀ {A Bo : Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
+      (CategoryTheory.Functor.LocallyEqual (pullbackQuotientStackProj h S hS G)
+        (BigFppfOver.topology B' S (largerContains h hS)) v v'))
+    (hsurj : ∀ {A Bo : CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)}
       (θ : (changeBigSiteQuotientComparison B B' h S hS G).obj A ⟶
         (changeBigSiteQuotientComparison B B' h S hS G).obj Bo),
       ∃ T ∈ BigFppfOver.topology B' S (largerContains h hS)
         ((pullbackQuotientStackProj h S hS G).obj A),
-      ∀ ⦃w : Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)⦄ (ρ : w ⟶ A),
+      ∀ ⦃w : CategoryTheory.Comma.pullbackLocalization (quotientStack G).p (inclusionOver h S hS)⦄ (ρ : w ⟶ A),
         T.arrows ((pullbackQuotientStackProj h S hS G).map ρ) →
         ∃ k : w ⟶ Bo, (changeBigSiteQuotientComparison B B' h S hS G).map ρ ≫ θ =
           (changeBigSiteQuotientComparison B B' h S hS G).map k) :
     SheafifiesMorPresheaves B B' h S hS G := fun V a b =>
-  ⟨Functor.isLocallyInjective_morPresheafMap
+  ⟨CategoryTheory.Functor.isLocallyInjective_morPresheafMap
       (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G) hinj V a b,
-    Functor.isLocallySurjective_morPresheafMap
+    CategoryTheory.Functor.isLocallySurjective_morPresheafMap
       (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G) hsurj V a b⟩
 
 variable (hmor : SheafifiesMorPresheaves B B' h S hS G)
@@ -211,7 +213,7 @@ of the canonical 1-morphism `u_p [U/R] ⟶ f⁻¹[U/R]` by the universal propert
 def changeBigSiteQuotientEquivalenceFunctor :
     (quotientStack (changeBigSiteGroupoid B B' h S hS G)).obj ⥤
       (pullbackQuotientStack h S hS G).obj :=
-  Functor.Stackification.extend
+  CategoryTheory.Functor.Stackification.extend
     (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G)
     (isFibredOneMorphism_toPullbackQuotientStack h S hS G)
     hmor
@@ -225,14 +227,14 @@ theorem changeBigSiteQuotientEquivalenceFunctor_comp :
     changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor ⋙
         (pullbackQuotientStack h S hS G).p =
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p :=
-  Functor.Stackification.extend_comp_eq _ _ _ _ _ _
+  CategoryTheory.Functor.Stackification.extend_comp_eq _ _ _ _ _ _
 
 /-- The 1-morphism `[f⁻¹U/f⁻¹R] ⟶ f⁻¹[U/R]` is a 1-morphism of fibred categories over the
 enlarged localized big fppf site. -/
 theorem isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor :
-    (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p.IsFibredOneMorphism
+    (CategoryTheory.Functor.IsFibredOneMorphism (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
       (pullbackQuotientStack h S hS G).p
-      (changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor) :=
+      (changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor)) :=
   (isFiberedInGroupoids_pullbackQuotientStack B B' h S hS G).isFibredOneMorphism
     (changeBigSiteQuotientEquivalenceFunctor_comp B B' h S hS G hmor)
 
@@ -243,7 +245,7 @@ def changeBigSiteQuotientEquivalenceUnit :
     changeBigSiteQuotientComparison B B' h S hS G ⋙
         changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor ≅
       toPullbackQuotientStack h S hS G :=
-  Functor.Stackification.unit _ _ _ _ _ _
+  CategoryTheory.Functor.Stackification.unit _ _ _ _ _ _
 
 /-- The composite of the comparison with the 1-morphism `[f⁻¹U/f⁻¹R] ⟶ f⁻¹[U/R]` sheafifies the
 morphism presheaves of `u_p [U/R]`, being 2-isomorphic to the canonical 1-morphism into
@@ -259,19 +261,19 @@ theorem isLocallyBijective_comp_changeBigSiteQuotientEquivalenceFunctor
         (((isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G).comp
           (isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor
             B B' h S hS G hmor)).morPresheafMap a b) :=
-  Functor.Stackification.isLocallyBijective_morPresheafMap_of_natIso
+  CategoryTheory.Functor.Stackification.isLocallyBijective_morPresheafMap_of_natIso
     (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G)
     (isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor)
     (BigFppfOver.topology B' S (largerContains h hS))
     (isFibredOneMorphism_toPullbackQuotientStack h S hS G)
     (changeBigSiteQuotientEquivalenceUnit B B' h S hS G hmor)
-    (Functor.Stackification.isHomLift_unit_app _ _ _ _ _ _)
+    (CategoryTheory.Functor.Stackification.isHomLift_unit_app _ _ _ _ _ _)
     (isLocallyBijective_toPullbackQuotientStack B B' h S hS G) V a b
 
 /-- **Stacks 04WQ** for the 1-morphism `[f⁻¹U/f⁻¹R] ⟶ f⁻¹[U/R]`: it is full. -/
 theorem full_changeBigSiteQuotientEquivalenceFunctor :
     (changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor).Full :=
-  Functor.Stackification.full_of_extension
+  CategoryTheory.Functor.Stackification.full_of_extension
     (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G)
     (isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor)
     (BigFppfOver.topology B' S (largerContains h hS))
@@ -284,7 +286,7 @@ theorem full_changeBigSiteQuotientEquivalenceFunctor :
 /-- **Stacks 04WQ** for the 1-morphism `[f⁻¹U/f⁻¹R] ⟶ f⁻¹[U/R]`: it is faithful. -/
 theorem faithful_changeBigSiteQuotientEquivalenceFunctor :
     (changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor).Faithful :=
-  Functor.Stackification.faithful_of_extension
+  CategoryTheory.Functor.Stackification.faithful_of_extension
     (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G)
     (isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor)
     (BigFppfOver.topology B' S (largerContains h hS))
@@ -298,7 +300,7 @@ theorem faithful_changeBigSiteQuotientEquivalenceFunctor :
 Every object of a fibre of `f⁻¹[U/R]` is, along a covering sieve, in the essential image on
 fibres of the canonical 1-morphism out of `u_p [U/R]`, which factors through it. -/
 theorem locallyEssSurjOnFibers_changeBigSiteQuotientEquivalenceFunctor :
-    Functor.LocallyEssSurjOnFibers (isStack_pullbackQuotientStack h S hS G).isFibered
+    CategoryTheory.Functor.LocallyEssSurjOnFibers (isStack_pullbackQuotientStack h S hS G).isFibered
       (isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor
         B B' h S hS G hmor).comp_eq
       (BigFppfOver.topology B' S (largerContains h hS)) := by
@@ -307,15 +309,15 @@ theorem locallyEssSurjOnFibers_changeBigSiteQuotientEquivalenceFunctor :
   refine ⟨R, hR, ?_⟩
   intro W f hf
   obtain ⟨z, ⟨e⟩⟩ := hloc hf
-  refine ⟨(Functor.fiberFunctorOfCompEq
+  refine ⟨(CategoryTheory.Functor.fiberFunctorOfCompEq
       (isFibredOneMorphism_changeBigSiteQuotientComparison' B B' h S hS G).comp_eq W).obj z, ⟨?_⟩⟩
   refine ?_ ≪≫ e
-  refine Functor.Fiber.isoMk
+  refine CategoryTheory.Functor.Fiber.isoMk
     ((changeBigSiteQuotientEquivalenceUnit B B' h S hS G hmor).app z.val) ?_
   have hz : (pullbackQuotientStack h S hS G).p.IsHomLift
       (𝟙 ((pullbackQuotientStackProj h S hS G).obj z.val))
       ((changeBigSiteQuotientEquivalenceUnit B B' h S hS G hmor).hom.app z.val) :=
-    Functor.Stackification.isHomLift_unit_app _ _ _ _ _ _ z.val
+    CategoryTheory.Functor.Stackification.isHomLift_unit_app _ _ _ _ _ _ z.val
   rw [z.property] at hz
   exact hz
 
@@ -327,13 +329,13 @@ so Stacks 046N turns local essential surjectivity on fibres into an equivalence.
 This is the assertion of Stacks 04WX, under the hypothesis that the canonical comparison
 sheafifies the morphism presheaves of `u_p [U/R]`. -/
 theorem isEquivalenceOver_changeBigSiteQuotientEquivalenceFunctor :
-    Nonempty (Functor.IsEquivalenceOver
+    Nonempty (CategoryTheory.Functor.IsEquivalenceOver
       (quotientStack (changeBigSiteGroupoid B B' h S hS G)).p
       (pullbackQuotientStack h S hS G).p
       (changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor)) :=
   have := full_changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor
   have := faithful_changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor
-  (Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
+  (CategoryTheory.Functor.isEquivalenceOver_iff_locallyEssSurjOnFibers
     (isStack_quotientStack (changeBigSiteGroupoid B B' h S hS G))
     (isStack_pullbackQuotientStack h S hS G)
     (isFibredOneMorphism_changeBigSiteQuotientEquivalenceFunctor B B' h S hS G hmor)).2
@@ -342,3 +344,4 @@ theorem isEquivalenceOver_changeBigSiteQuotientEquivalenceFunctor :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -43,13 +43,15 @@ No hypothesis beyond `P.IsWeakSerreClass` is used, and only its closure under ke
 * [Stacks Project, Tag 0720](https://stacks.math.columbia.edu/tag/0720)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v u
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 variable {C : Type u} [Category.{v} C] [Abelian C] (P : ObjectProperty C)
 
@@ -59,7 +61,7 @@ morphism with `B` in `P` and `ker b` in `P` — an exact sequence `0 ⟶ ker b �
 `M` by two objects of `P`.  Then `ker δ` lies in `P`.
 
 Closure under kernels alone does not give this: `M` itself need not lie in `P`. -/
-theorem prop_kernel_of_prop_kernel_comp [P.IsWeakSerreClass] {W M B : C} (δ : W ⟶ M) (b : M ⟶ B)
+theorem prop_kernel_of_prop_kernel_comp [(IsWeakSerreClass P)] {W M B : C} (δ : W ⟶ M) (b : M ⟶ B)
     (hW : P W) (hB : P B) (hA : P (kernel b)) : P (kernel δ) := by
   let k : kernel (δ ≫ b) ⟶ kernel b :=
     kernel.lift b (kernel.ι (δ ≫ b) ≫ δ) (by rw [Category.assoc, kernel.condition])
@@ -79,3 +81,4 @@ theorem prop_kernel_of_prop_kernel_comp [P.IsWeakSerreClass] {W M B : C} (δ : W
 end CategoryTheory.ObjectProperty
 
 end
+end Stacks

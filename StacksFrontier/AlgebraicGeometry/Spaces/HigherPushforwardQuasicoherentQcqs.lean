@@ -88,6 +88,7 @@ instances.
 * [Stacks Project, Tag 0734](https://stacks.math.columbia.edu/tag/0734)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves'
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.modules_enoughInjectives
@@ -96,13 +97,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] hasInjectiveResolutions_modules enoughInjectives_modules
 
@@ -123,16 +125,16 @@ theorem isQuasicoherentOnSite_rightDerived_obj_of_surjective_etale_chart (f : X 
     (hgs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g.hom)
     (hgq : ∀ H : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property,
-      H.IsQuasicoherentOnSite → ∀ q,
-        (((modulePushforward B S hS g).rightDerived q).obj H).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite H) → ∀ q,
+        (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS g).rightDerived q).obj H)))
     (hfgq : ∀ H : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property,
-      H.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS (g ≫ f)).obj H).IsQuasicoherentOnSite)
+      (SheafOfModules.IsQuasicoherentOnSite H) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (g ≫ f)).obj H)))
     (hfg : ∀ H : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property,
-      H.IsQuasicoherentOnSite → ∀ q, 0 < q →
+      (SheafOfModules.IsQuasicoherentOnSite H) → ∀ q, 0 < q →
         IsZero (((modulePushforward B S hS (g ≫ f)).rightDerived q).obj H))
-    (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite := by
+    (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) := by
   have := quasicoherentSheaves_isWeakSerreClass_of_isAlgebraicSpace B S hS X.obj X.property
   have := quasicoherentSheaves_isWeakSerreClass_of_isAlgebraicSpace B S hS Y.obj Y.property
   have := preservesFiniteLimits_etaleModulePullback B S hS g hg
@@ -166,8 +168,8 @@ theorem isQuasicoherentOnSite_rightDerived_obj_of_surjective_etale_chart (f : X 
 quasi-coherent by Stacks 07U8 and `R^nf_*F = 0` for `n > 0` by Stacks 073H. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_obj_of_isAffineHom (f : X ⟶ Y)
     (hf : IsAffineHom B S hS f.hom) (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) := by
   have := quasicoherentSheaves_isWeakSerreClass_of_isAlgebraicSpace B S hS Y.obj Y.property
   obtain _ | n := n
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -184,10 +186,10 @@ private theorem isQuasicoherentOnSite_rightDerived_obj_of_affine_comp (f : X ⟶
     (hgs : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u})
       (BigFppfOver.toScheme B S hS)).presheaf g.hom) (hfg : IsAffineHom B S hS (g ≫ f).hom)
     (hgq : ∀ H : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property,
-      H.IsQuasicoherentOnSite → ∀ q,
-        (((modulePushforward B S hS g).rightDerived q).obj H).IsQuasicoherentOnSite)
-    (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite :=
+      (SheafOfModules.IsQuasicoherentOnSite H) → ∀ q,
+        (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS g).rightDerived q).obj H)))
+    (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) :=
   isQuasicoherentOnSite_rightDerived_obj_of_surjective_etale_chart B S hS f U g hg hgs hgq
     (fun H hH => isQuasicoherentOnSite_modulePushforward_of_isAffineHom_unconditional B S hS
       (g ≫ f) hfg H hH)
@@ -201,8 +203,8 @@ images along `g` and `g ≫ f` are those of affine morphisms. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_obj_of_isSeparated_of_isAffineSpace
     (f : X ⟶ Y) (hY : IsAffineSpace B S hS Y.obj) (hX : IsQuasiCompactSpace B S hS X.obj)
     (hf : IsSeparated B S hS f.hom) (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) := by
   obtain ⟨U, g, hU, hgs, hg⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 hX
   let g' : schemeSpace U ⟶ X := ObjectProperty.homMk g
@@ -228,8 +230,8 @@ being affine. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_isAffineSpace_of_qcqs (f : X ⟶ Y)
     (hY : IsAffineSpace B S hS Y.obj) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (n : ℕ) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) :
-    (((modulePushforward B S hS f).rightDerived n).obj F).IsQuasicoherentOnSite := by
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived n).obj F)) := by
   obtain ⟨U, g, hg, hgs, hgsep, hgqc, hfg⟩ :=
     exists_surjective_etale_chart_of_isAffineSpace B S hS f hY hfqc hfqs
   refine isQuasicoherentOnSite_rightDerived_obj_of_affine_comp B S hS f U g hg hgs hfg
@@ -258,8 +260,8 @@ quasi-compact and quasi-separated, and the affine-target case is
 `Space.isQuasicoherentOnSite_rightDerived_modulePushforward_of_isAffineSpace_of_qcqs`. -/
 theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_qcqs {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] (i : ℕ) :
-    (((modulePushforward B S hS f).rightDerived i).obj F).IsQuasicoherentOnSite :=
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] (i : ℕ) :
+    (SheafOfModules.IsQuasicoherentOnSite (((modulePushforward B S hS f).rightDerived i).obj F)) :=
   isQuasicoherentOnSite_rightDerived_of_forall_affine_chart_general B S hS f hfqc hfqs F i
     fun V hV hqc hqs _ ↦
       isQuasicoherentOnSite_rightDerived_modulePushforward_of_isAffineSpace_of_qcqs B S hS _
@@ -271,3 +273,4 @@ theorem isQuasicoherentOnSite_rightDerived_modulePushforward_of_qcqs {X Y : Alge
 end AlgebraicGeometry.Space
 
 end
+end Stacks

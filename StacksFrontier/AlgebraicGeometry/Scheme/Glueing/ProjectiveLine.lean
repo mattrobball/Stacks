@@ -54,6 +54,7 @@ be used directly, and the base morphism is registered as the `Scheme.Over (Spec 
 * [Stacks Project, Tag 01JE](https://stacks.math.columbia.edu/tag/01JE)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -63,32 +64,33 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (k : Type u) [CommRing k]
 
 /-- The open immersion `Spec k[T,T⁻¹] ⟶ Spec k[X]` induced by the localization map at `X`. -/
 abbrev projectiveLinePuncturedChart :
-    Spec (.of (LaurentPolynomial k)) ⟶ Spec (.of (Polynomial k)) :=
-  Spec.map (CommRingCat.ofHom (Polynomial.toLaurent (R := k)))
+    AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) ⟶ AlgebraicGeometry.Spec (.of (Polynomial k)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.toLaurent (R := k)))
 
 /-- The map `projectiveLinePuncturedChart k` is an open immersion. -/
-instance : IsOpenImmersion (projectiveLinePuncturedChart k) := by
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLinePuncturedChart k) := by
   dsimp [projectiveLinePuncturedChart]
-  exact IsOpenImmersion.of_isLocalization Polynomial.X
+  exact AlgebraicGeometry.IsOpenImmersion.of_isLocalization Polynomial.X
 
 /-- The isomorphism `φ₁₂` of the gluing datum: the automorphism of the punctured affine line
 induced by `T ↦ T⁻¹`, which is the identification `y = 1/x` of the two coordinates on the
 overlap. -/
 @[stacks 01JE "projective_line_gluing", ega "I 2.3.2" "partial"]
 noncomputable def projectiveLineInversionIso :
-    Spec (.of (LaurentPolynomial k)) ≅ Spec (.of (LaurentPolynomial k)) :=
-  Scheme.Spec.mapIso LaurentPolynomial.invert.toRingEquiv.toCommRingCatIso.op
+    AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) ≅ AlgebraicGeometry.Spec (.of (LaurentPolynomial k)) :=
+  AlgebraicGeometry.Scheme.Spec.mapIso LaurentPolynomial.invert.toRingEquiv.toCommRingCatIso.op
 
 /-- Auxiliary two-chart gluing data before adjoining the diagonal overlaps. -/
-def projectiveLineGluingData' : CategoryTheory.GlueData' Scheme.{u} where
+def projectiveLineGluingData' : CategoryTheory.GlueData' AlgebraicGeometry.Scheme.{u} where
   J := ULift.{u} Bool
-  U _ := Spec (.of (Polynomial k))
-  V _ _ _ := Spec (.of (LaurentPolynomial k))
+  U _ := AlgebraicGeometry.Spec (.of (Polynomial k))
+  V _ _ _ := AlgebraicGeometry.Spec (.of (LaurentPolynomial k))
   f _ _ _ := projectiveLinePuncturedChart k
   t i _ _ :=
     if i.down then (projectiveLineInversionIso k).inv
@@ -123,7 +125,7 @@ def projectiveLineGluingData' : CategoryTheory.GlueData' Scheme.{u} where
 /-- The gluing datum for the projective line: two copies of `Spec k[X]`, glued along
 `D(X) = Spec k[T,T⁻¹]` by inversion. -/
 @[stacks 01JE "projective_line_gluing"]
-noncomputable def projectiveLineGluingData : Scheme.GlueData.{u} where
+noncomputable def projectiveLineGluingData : AlgebraicGeometry.Scheme.GlueData.{u} where
   toGlueData := CategoryTheory.GlueData.ofGlueData' (projectiveLineGluingData' k)
   f_open := by
     intro i j
@@ -133,7 +135,7 @@ noncomputable def projectiveLineGluingData : Scheme.GlueData.{u} where
 
 /-- The projective line over `k`, constructed by gluing its two standard affine charts. -/
 @[stacks 01JE "projective_line_gluing", ega "I 2.3.2" "gluing construction"]
-noncomputable abbrev projectiveLine : Scheme.{u} :=
+noncomputable abbrev projectiveLine : AlgebraicGeometry.Scheme.{u} :=
   (projectiveLineGluingData k).glued
 
 /-- The index of the affine chart with coordinate `x`. -/
@@ -143,31 +145,31 @@ abbrev projectiveLineXIndex : (projectiveLineGluingData k).J := ULift.up false
 abbrev projectiveLineYIndex : (projectiveLineGluingData k).J := ULift.up true
 
 /-- The inclusion of the affine chart with coordinate `x` into the projective line. -/
-abbrev projectiveLineXChart : Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
+abbrev projectiveLineXChart : AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
   (projectiveLineGluingData k).ι (projectiveLineXIndex k)
 
 /-- The inclusion of the affine chart with coordinate `y` into the projective line. -/
-abbrev projectiveLineYChart : Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
+abbrev projectiveLineYChart : AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ projectiveLine k :=
   (projectiveLineGluingData k).ι (projectiveLineYIndex k)
 
 /-- The `x`-chart of the projective line is an open immersion. -/
-instance : IsOpenImmersion (projectiveLineXChart k) := by
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLineXChart k) := by
   exact (projectiveLineGluingData k).ι_isOpenImmersion (projectiveLineXIndex k)
 
 /-- The `y`-chart of the projective line is an open immersion. -/
-instance : IsOpenImmersion (projectiveLineYChart k) := by
+instance : AlgebraicGeometry.IsOpenImmersion (projectiveLineYChart k) := by
   exact (projectiveLineGluingData k).ι_isOpenImmersion (projectiveLineYIndex k)
 
 /-- The standard structure morphism on either affine-line chart. -/
 abbrev projectiveLineAffineStructureMorphism :
-    Spec (.of (Polynomial k)) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))
+    AlgebraicGeometry.Spec (.of (Polynomial k)) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Polynomial.C : k →+* Polynomial k))
 
 /-- The morphism from the projective line to `Spec k` whose restriction to each chart is the
 standard structure morphism of the affine line. Its existence is the descent of the two affine
 structure maps. -/
 noncomputable def projectiveLineStructureMorphism :
-    { f : projectiveLine k ⟶ Spec (.of k) //
+    { f : projectiveLine k ⟶ AlgebraicGeometry.Spec (.of k) //
       ∀ i : (projectiveLineGluingData k).J,
         (projectiveLineGluingData k).ι i ≫ f =
           projectiveLineAffineStructureMorphism k } := by
@@ -183,31 +185,31 @@ noncomputable def projectiveLineStructureMorphism :
       simp [D, projectiveLineGluingData, CategoryTheory.GlueData.ofGlueData',
         CategoryTheory.GlueData'.f', projectiveLineGluingData', projectiveLinePuncturedChart,
         projectiveLineInversionIso, projectiveLineAffineStructureMorphism,
-        ← Spec.map_comp, CategoryTheory.eqToHom_comp_iff,
+        ← AlgebraicGeometry.Spec.map_comp, CategoryTheory.eqToHom_comp_iff,
         CategoryTheory.eqToHom_trans_assoc, CategoryTheory.eqToHom_refl, Category.id_comp,
-        Spec.map_inj, CommRingCat.hom_ext_iff, RingHom.ext_iff,
+        AlgebraicGeometry.Spec.map_inj, CommRingCat.hom_ext_iff, RingHom.ext_iff,
         Polynomial.toLaurent_C, LaurentPolynomial.invert_C]
 
 /-- The projective line is a scheme over `Spec k` via `projectiveLineStructureMorphism`. -/
-instance : (projectiveLine k).Over (Spec (.of k)) where
+instance : (projectiveLine k).Over (AlgebraicGeometry.Spec (.of k)) where
   hom := (projectiveLineStructureMorphism k).val
 
 /-- The restriction of the structure morphism of the projective line to the `x`-chart is the
 standard structure morphism of the affine line. -/
 @[simp] theorem projectiveLineXChart_comp_structureMorphism :
-    projectiveLineXChart k ≫ (projectiveLine k ↘ Spec (.of k)) =
+    projectiveLineXChart k ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
       projectiveLineAffineStructureMorphism k :=
   (projectiveLineStructureMorphism k).property (projectiveLineXIndex k)
 
 /-- The restriction of the structure morphism of the projective line to the `y`-chart is the
 standard structure morphism of the affine line. -/
 @[simp] theorem projectiveLineYChart_comp_structureMorphism :
-    projectiveLineYChart k ≫ (projectiveLine k ↘ Spec (.of k)) =
+    projectiveLineYChart k ≫ (projectiveLine k ↘ AlgebraicGeometry.Spec (.of k)) =
       projectiveLineAffineStructureMorphism k :=
   (projectiveLineStructureMorphism k).property (projectiveLineYIndex k)
 
 /-- The origin of an affine-line chart, represented by the prime ideal `(X)`. -/
-def affineLineOrigin [IsDomain k] : Spec (.of (Polynomial k)) :=
+def affineLineOrigin [IsDomain k] : AlgebraicGeometry.Spec (.of (Polynomial k)) :=
   ⟨Ideal.span {Polynomial.X},
     (Ideal.span_singleton_prime Polynomial.X_ne_zero).2 Polynomial.prime_X⟩
 
@@ -226,3 +228,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

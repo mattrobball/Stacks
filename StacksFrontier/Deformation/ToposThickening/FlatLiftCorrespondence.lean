@@ -86,10 +86,11 @@ consumes, and condition (1) supplies the remaining comparison.
 * [Stacks Project, Tag 08M9](https://stacks.math.columbia.edu/tag/08M9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
@@ -139,7 +140,7 @@ theorem isFlat_baseModule_of_fixedActionIdentity
     (hstrictP : IsStrictPullbackIdealMap i t f f' hi ht comm)
     (hFred : AlgebraicGeometry.SheafOfModules.IsFlat (reducedBaseModule i t f f' comm F))
     (hcff : IsIso (canonicalFirstFactor i t f f' hi ht comm F))
-    (E : Abelian.YonedaExtension ((structureRestrict i).obj F)
+    (E : CategoryTheory.Abelian.YonedaExtension ((structureRestrict i).obj F)
       ((structureRestrict i).obj (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing i)).flip.obj
           F).obj hi.I)) 0)
     (hE : (extensionActionMap hi E).val = 𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor (baseRing
@@ -198,7 +199,7 @@ theorem isFlatLiftCorrespondence :
     have hiso : IsIso (((Stacks.SheafOfModules.Tensor.sheafTensor X'.O).flip.obj
         ((SheafOfModules.restrictScalars (ringMap i.fSharp)).obj F)).map
           (pullbackIdealIso t f' ht).hom) :=
-      Functor.isIso_map_of_isIso _ _ (pullbackIdealIso t f' ht).isIso_hom
+      CategoryTheory.Functor.isIso_map_of_isIso _ _ (pullbackIdealIso t f' ht).isIso_hom
     rw [hfac]
     refine Iff.trans
       ⟨fun h ↦ AlgebraicGeometry.RingedSpaceThickening.isIso_of_isIso_comp_left _ _ hiso h,
@@ -277,3 +278,4 @@ theorem hasFlatLift_iff_obstruction_eq_zero'
 end Deformation.ToposThickening
 
 end
+end Stacks

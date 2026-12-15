@@ -52,7 +52,7 @@ cochain complexes and maps `f n : τ_{≥ -n} K ⟶ 𝓘ₙ` commuting with the 
 of `K`, this is the induced map `K ⟶ lim 𝓘`. For the tower of Stacks 070F the target is the
 candidate K-injective complex of Stacks 070L. -/
 @[stacks 070P]
-def toLimitOfTruncGEResolutions (𝓘 : ℕᵒᵖ ⥤ CochainComplex A ℤ) [HasLimit 𝓘]
+def _root_.Stacks.CochainComplex.toLimitOfTruncGEResolutions (𝓘 : ℕᵒᵖ ⥤ CochainComplex A ℤ) [HasLimit 𝓘]
     (K : CochainComplex A ℤ) (f : ∀ n : ℕ, K.truncGE (-(n : ℤ)) ⟶ 𝓘.obj ⟨n⟩)
     (hladder : ∀ n : ℕ, K.πTruncGE (-((n + 1 : ℕ) : ℤ)) ≫ f (n + 1) ≫
       𝓘.map (homOfLE (Nat.le_succ n)).op = K.πTruncGE (-(n : ℤ)) ≫ f n) :
@@ -69,18 +69,18 @@ variable {𝓘 : ℕᵒᵖ ⥤ CochainComplex A ℤ} [HasLimit 𝓘] {K : Cochai
 
 /-- The arrow of Stacks 070P composed with the `n`-th projection is `K ⟶ τ_{≥ -n} K ⟶ 𝓘ₙ`. -/
 @[simp]
-lemma toLimitOfTruncGEResolutions_π (n : ℕ) :
-    toLimitOfTruncGEResolutions 𝓘 K f hladder ≫ limit.π 𝓘 ⟨n⟩ =
+lemma _root_.Stacks.CochainComplex.toLimitOfTruncGEResolutions_π (n : ℕ) :
+    Stacks.CochainComplex.toLimitOfTruncGEResolutions 𝓘 K f hladder ≫ limit.π 𝓘 ⟨n⟩ =
       K.πTruncGE (-(n : ℤ)) ≫ f n :=
   limit.lift_π (F := 𝓘) _ (Opposite.op n)
 
 /-- The arrow of Stacks 070P is the only map `K ⟶ lim 𝓘` compatible with the projections. -/
-lemma eq_toLimitOfTruncGEResolutions (γ : K ⟶ limit 𝓘)
+lemma _root_.Stacks.CochainComplex.eq_toLimitOfTruncGEResolutions (γ : K ⟶ limit 𝓘)
     (hγ : ∀ n : ℕ, γ ≫ limit.π 𝓘 ⟨n⟩ = K.πTruncGE (-(n : ℤ)) ≫ f n) :
-    γ = toLimitOfTruncGEResolutions 𝓘 K f hladder := by
+    γ = Stacks.CochainComplex.toLimitOfTruncGEResolutions 𝓘 K f hladder := by
   refine limit.hom_ext fun j => ?_
   obtain ⟨n⟩ := j
-  rw [hγ n, toLimitOfTruncGEResolutions_π]
+  rw [hγ n, Stacks.CochainComplex.toLimitOfTruncGEResolutions_π]
 
 end CochainComplex
 

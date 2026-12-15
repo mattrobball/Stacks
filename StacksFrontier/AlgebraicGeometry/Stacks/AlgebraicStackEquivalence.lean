@@ -67,72 +67,74 @@ final object, is an algebraic stack and is a product in the 2-category of algebr
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t v₁ t₁ w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The unit of an equivalence `e` over the site, whiskered by a 1-morphism `f` into its source:
 an isomorphism `f ≅ (f ⋙ e.functor) ⋙ e.inverse` of 1-morphisms over the site. -/
 noncomputable def whiskerUnitIso
     {𝒳 𝒴 : BasedCategory.{v, t} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳 𝒴)
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴)
     {𝒵 : BasedCategory.{v₁, t₁} (BigFppfOver B S hS)} (f : 𝒵 ⥤ᵇ 𝒳) :
     BasedFunctor.comp (BasedFunctor.id 𝒵) f ≅
       BasedFunctor.comp (BasedFunctor.comp f e.functor) e.inverse :=
   BasedNatIso.mkNatIso
     (Functor.isoWhiskerLeft f.toFunctor
-      (BasedFunctor.toFunctorIso e.functor e.inverse e.unitIso).symm)
+      (CategoryTheory.BasedFunctor.toFunctorIso e.functor e.inverse e.unitIso).symm)
     (fun a => e.unitIso.inv.isHomLift (f.w_obj a))
 
 /-- A category over the big fppf site of `S` equivalent over that site to an algebraic stack is an
 algebraic stack. -/
 theorem isAlgebraicStack_of_equivalence
     {𝒳 𝒴 : BasedCategory.{v, t} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳 𝒴)
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴)
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳) :
     IsAlgebraicStack.{u, w} B S hS 𝒴 := by
   obtain ⟨hfib, hst, hdiag, U, f, -, hprops⟩ := h𝒳
-  have hfib' : 𝒴.p.IsFiberedInGroupoids :=
-    (BasedCategory.isFiberedInGroupoids_iff_of_equivalence e).1 hfib
-  have hst' : 𝒴.p.IsStack (BigFppfOver.topology B S hS) :=
-    (BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).1 hst.1
+  have hfib' : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p) :=
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_iff_of_equivalence e).1 hfib
+  have hst' : (CategoryTheory.Functor.IsStack 𝒴.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.BasedCategory.isStack_iff_of_equivalence e (BigFppfOver.topology B S hS)).1 hst.1
   have hinv : Functor.IsEquivalence e.inverse.toFunctor :=
     e.symm.equiv.isEquivalence_functor
   have hidU : Functor.IsEquivalence (BasedFunctor.id (schemeFibredCategory B S hS U).val).toFunctor
     := inferInstanceAs (Functor.IsEquivalence (𝟭 (schemeFibredCategory B S hS U).val.obj))
-  have h₃ : IsRepresentableFromSchemes B S hS (CatFiberedInGroupoids.mk 𝒳 hfib) :=
+  have h₃ : IsRepresentableFromSchemes B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS
-        (CatFiberedInGroupoids.mk 𝒳 hfib)).1
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)).1
       ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
-        (CatFiberedInGroupoids.mk 𝒳 hfib)).1 hdiag)
-  have h₃' : IsRepresentableFromSchemes B S hS (CatFiberedInGroupoids.mk 𝒴 hfib') := fun V x ↦
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)).1 hdiag)
+  have h₃' : IsRepresentableFromSchemes B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib') := fun V x ↦
     (isRepresentableByAlgebraicSpaces_iff_of_equivalence_target B S hS
-      (𝒳 := schemeFibredCategory B S hS V) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳 := schemeFibredCategory B S hS V) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp x e.inverse) x e.inverse (Iso.refl _)).1
       (h₃ V (BasedFunctor.comp x e.inverse))
   refine ⟨hfib', ⟨hst', hst'.isStackInGroupoids hfib'⟩,
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS
-        (CatFiberedInGroupoids.mk 𝒴 hfib')).2
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')).2
       ((isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS
-        (CatFiberedInGroupoids.mk 𝒴 hfib')).2 h₃'),
+        (CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')).2 h₃'),
     U, BasedFunctor.comp f e.functor, h₃' U (BasedFunctor.comp f e.functor),
     fun V y hy F hF hE => ⟨?_, ?_⟩⟩
   · exact relativeProperty_of_equivalences B S hS (Space.surjectiveMorphismProperty B S hS)
-      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp f e.functor) f (BasedFunctor.id _) e.inverse
       (whiskerUnitIso B S hS e f)
       (fun V y hy F hF h => (hprops V y hy F hF h).1) V y hy F hF hE
   · exact relativeProperty_of_equivalences B S hS (Space.smoothMorphismProperty B S hS)
-      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp f e.functor) f (BasedFunctor.id _) e.inverse
       (whiskerUnitIso B S hS e f)
       (fun V y hy F hF h => (hprops V y hy F hF h).2) V y hy F hF hE
@@ -142,7 +144,7 @@ site are algebraic stacks at the same time. -/
 @[stacks 03YQ "algebraic_stack_iff_of_equivalence"]
 theorem isAlgebraicStack_iff_of_equivalence
     {𝒳 𝒴 : BasedCategory.{v, t} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳 𝒴) :
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 ↔ IsAlgebraicStack.{u, w} B S hS 𝒴 :=
   ⟨isAlgebraicStack_of_equivalence.{u, v, t, w} B S hS e,
     isAlgebraicStack_of_equivalence.{u, v, t, w} B S hS e.symm⟩
@@ -151,12 +153,12 @@ theorem isAlgebraicStack_iff_of_equivalence
 is a Deligne-Mumford stack. -/
 theorem isDeligneMumfordStack_of_equivalence
     {𝒳 𝒴 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳 𝒴)
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴)
     (h𝒳 : IsDeligneMumfordStack.{u, w} B S hS 𝒳) :
     IsDeligneMumfordStack.{u, w} B S hS 𝒴 := by
   obtain ⟨halg, hfib, U, f, hrep, hprops⟩ := h𝒳
-  have hfib' : 𝒴.p.IsFiberedInGroupoids :=
-    (BasedCategory.isFiberedInGroupoids_iff_of_equivalence e).1 hfib
+  have hfib' : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p) :=
+    (CategoryTheory.BasedCategory.isFiberedInGroupoids_iff_of_equivalence e).1 hfib
   have hinv : Functor.IsEquivalence e.inverse.toFunctor :=
     e.symm.equiv.isEquivalence_functor
   have hidU : Functor.IsEquivalence (BasedFunctor.id (schemeFibredCategory B S hS U).val).toFunctor
@@ -165,22 +167,22 @@ theorem isDeligneMumfordStack_of_equivalence
       (BasedFunctor.comp f.hom e.functor) :=
     (isRepresentableByAlgebraicSpaces_iff_of_equivalence_target B S hS
       (𝒳 := schemeFibredCategory B S hS U)
-      (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       f.hom (BasedFunctor.comp f.hom e.functor) e.inverse
       (whiskerUnitIso B S hS e f.hom)).1 hrep
   refine ⟨isAlgebraicStack_of_equivalence.{u, u, u + 1, w} B S hS e halg, hfib',
     U, Bicategory.InducedBicategory.mkHom (BasedFunctor.comp f.hom e.functor), hrep',
     fun V y hy F hF hE => ⟨?_, ?_⟩⟩
   · exact relativeProperty_of_equivalences B S hS (Space.surjectiveMorphismProperty B S hS)
-      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp f.hom e.functor) f.hom (BasedFunctor.id _) e.inverse
       (whiskerUnitIso B S hS e f.hom)
       (fun V y hy F hF h => (hprops V y hy F hF h).1) V y hy F hF hE
   · exact relativeProperty_of_equivalences B S hS (Space.etaleMorphisms B S hS)
-      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CatFiberedInGroupoids.mk 𝒴 hfib')
-      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳' := schemeFibredCategory B S hS U) (𝒴' := CategoryTheory.CatFiberedInGroupoids.mk 𝒴 hfib')
+      (𝒳 := schemeFibredCategory B S hS U) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp f.hom e.functor) f.hom (BasedFunctor.id _) e.inverse
       (whiskerUnitIso B S hS e f.hom)
       (fun V y hy F hF h => (hprops V y hy F hF h).2) V y hy F hF hE
@@ -190,7 +192,7 @@ site are Deligne-Mumford stacks at the same time. -/
 @[stacks 03YQ "deligne_mumford_iff_of_equivalence"]
 theorem isDeligneMumfordStack_iff_of_equivalence
     {𝒳 𝒴 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
-    (e : BasedCategory.Equivalence 𝒳 𝒴) :
+    (e : CategoryTheory.BasedCategory.Equivalence 𝒳 𝒴) :
     IsDeligneMumfordStack.{u, w} B S hS 𝒳 ↔ IsDeligneMumfordStack.{u, w} B S hS 𝒴 :=
   ⟨isDeligneMumfordStack_of_equivalence.{u, w} B S hS e,
     isDeligneMumfordStack_of_equivalence.{u, w} B S hS e.symm⟩
@@ -200,11 +202,11 @@ whose underlying functor is an equivalence of categories exhibits `𝒳` and `�
 at the same time. -/
 theorem isAlgebraicStack_iff_of_isEquivalence
     {𝒳 𝒴 : BasedCategory.{v, t} (BigFppfOver B S hS)}
-    (a : 𝒳 ⥤ᵇ 𝒴) (h𝒳 : 𝒳.p.IsFiberedInGroupoids) (h𝒴 : 𝒴.p.IsFiberedInGroupoids)
+    (a : 𝒳 ⥤ᵇ 𝒴) (h𝒳 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p)) (h𝒴 : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.p))
     (ha : Functor.IsEquivalence a.toFunctor) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 ↔ IsAlgebraicStack.{u, w} B S hS 𝒴 := by
   obtain ⟨F, hF, η, ε, hη, hε⟩ :=
-    Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳.p 𝒴.p h𝒳 h𝒴 a.toFunctor a.w ha
+    CategoryTheory.Functor.IsFiberedInGroupoids.isEquivalence_over 𝒳.p 𝒴.p h𝒳 h𝒴 a.toFunctor a.w ha
   exact isAlgebraicStack_iff_of_equivalence.{u, v, t, w} B S hS
     { functor := a
       inverse := ⟨F, hF⟩
@@ -240,10 +242,10 @@ theorem isAlgebraicStack_terminal :
 /-- The product `CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒴` of two algebraic stacks over
 `S` is an algebraic stack. -/
 theorem isAlgebraicStack_product
-    (𝒳 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒴 : IsAlgebraicStack.{u, w} B S hS 𝒴.val) :
-    IsAlgebraicStack.{u, w} B S hS (CatFiberedInGroupoids.product 𝒳 𝒴).val := by
+    IsAlgebraicStack.{u, w} B S hS (CategoryTheory.CatFiberedInGroupoids.product 𝒳 𝒴).val := by
   obtain ⟨hTfib, hTst, hTdiag, hTatlas⟩ := isAlgebraicStack_terminal.{u, w} B S hS
   exact isAlgebraicStack_twoFibreProduct.{u, w} B S hS 𝒳.val 𝒴.val
     (BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
@@ -267,7 +269,7 @@ def toTerminalStack (𝒳 : AlgebraicStacks.{u, w} B S hS) : 𝒳 ⟶ terminalSt
 /-- The canonical square over the cospan of structure 1-morphisms of two algebraic stacks over `S`
 to the final object, read in the 2-category of algebraic stacks. -/
 def productSquare (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS) :
-    Bicategory.TwoCommSq (toTerminalStack B S hS 𝒳) (toTerminalStack B S hS 𝒴) :=
+    CategoryTheory.Bicategory.TwoCommSq (toTerminalStack B S hS 𝒳) (toTerminalStack B S hS 𝒴) :=
   twoFibreProductSquare B S hS (toTerminalStack B S hS 𝒳) (toTerminalStack B S hS 𝒴)
 
 /-- The product `𝒳 × 𝒴` of two algebraic stacks over `S`, as an object of the 2-category of
@@ -278,7 +280,7 @@ def product (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS) : AlgebraicStacks.{u, w}
 /-- The apex of `AlgebraicGeometry.Stack.AlgebraicStacks.productSquare` is the product of the
 underlying categories fibred in groupoids. -/
 theorem product_val (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS) :
-    (product B S hS 𝒳 𝒴).val = CatFiberedInGroupoids.product 𝒳.val 𝒴.val :=
+    (product B S hS 𝒳 𝒴).val = CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒴.val :=
   rfl
 
 /-- The product `𝒳 ×_{(Sch/S)_fppf} 𝒴` of two algebraic stacks over `S` is a product in the
@@ -287,7 +289,7 @@ theorem product_val (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS) :
 to the final object is a 2-fibre product in that 2-category. -/
 @[stacks 04TE]
 noncomputable def isTwoFibreProduct_productSquare (𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS) :
-    Bicategory.IsTwoFibreProduct (productSquare B S hS 𝒳 𝒴) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (productSquare B S hS 𝒳 𝒴) :=
   isTwoFibreProduct_twoFibreProductSquare B S hS (toTerminalStack B S hS 𝒳)
     (toTerminalStack B S hS 𝒴)
 
@@ -296,3 +298,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -26,15 +26,17 @@ interchanges with the sheaf condition.
 * [Stacks Project, Tag 0EUW](https://stacks.math.columbia.edu/tag/0EUW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 namespace AlgebraicGeometry.ExtendingFunctors
+open scoped _root_.AlgebraicGeometry
 
 universe v w u
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-! ### The analogue of condition (b) for the extension -/
 
@@ -56,37 +58,37 @@ the limit and at every stage, so the colimit and the sheaf condition interchange
 theorem nonempty_isColimit_extension_of_orderBot (hP1 : HasAffineOpens P)
     (hP2 : HasFinitePresentationAffines P) (haF : IsZariskiSheafOnSubcategory P F)
     {Λ : Type u} [PartialOrder Λ] [OrderBot Λ] [IsDirectedOrder Λ] (D : Λᵒᵖ ⥤ Over S)
-    (hDaff : ∀ l, IsAffine (D.obj l).left) (c : Cone D) (hc : IsLimit c) :
+    (hDaff : ∀ l, AlgebraicGeometry.IsAffine (D.obj l).left) (c : Cone D) (hc : IsLimit c) :
     Nonempty (IsColimit ((extension P F).mapCocone c.op)) := by
   classical
-  have hbot : IsAffine (D.obj (op (⊥ : Λ))).left := hDaff _
-  have hDa : ∀ l, IsAffine ((D ⋙ Over.forget S).obj l) := hDaff
-  have hAffHom : ∀ {i j : Λᵒᵖ} (f : i ⟶ j), IsAffineHom ((D ⋙ Over.forget S).map f) := by
+  have hbot : AlgebraicGeometry.IsAffine (D.obj (op (⊥ : Λ))).left := hDaff _
+  have hDa : ∀ l, AlgebraicGeometry.IsAffine ((D ⋙ Over.forget S).obj l) := hDaff
+  have hAffHom : ∀ {i j : Λᵒᵖ} (f : i ⟶ j), AlgebraicGeometry.IsAffineHom ((D ⋙ Over.forget S).map f) := by
     intro i j f
     have := hDa i
     have := hDa j
-    exact isAffineHom_of_isAffine _
+    exact AlgebraicGeometry.isAffineHom_of_isAffine _
   have hcsch : IsLimit ((Over.forget S).mapCone c) := isLimitOfPreserves (Over.forget S) hc
-  have hπaff : ∀ l, IsAffineHom (c.π.app l).left := fun l =>
-    isAffineHom_π_app (D ⋙ Over.forget S) ((Over.forget S).mapCone c) hcsch l
-  have hEaff : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens), IsAffineOpen V →
+  have hπaff : ∀ l, AlgebraicGeometry.IsAffineHom (c.π.app l).left := fun l =>
+    AlgebraicGeometry.isAffineHom_π_app (D ⋙ Over.forget S) ((Over.forget S).mapCone c) hcsch l
+  have hEaff : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens), AlgebraicGeometry.IsAffineOpen V →
       IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) V) → ∀ l : Λᵒᵖ,
       IsAffineOverAffineOpen (overOpen (D.obj l) (overOpenAt D V l.unop)) :=
     fun V hV hVo l => isAffineOverAffineOpen_overOpenDiagram_obj D hDaff hV hVo l
-  have hptaff : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens), IsAffineOpen V →
+  have hptaff : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens), AlgebraicGeometry.IsAffineOpen V →
       IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) V) →
       IsAffineOverAffineOpen (overOpen c.pt ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ V)) := by
     intro V hV hVo
     have := hπaff (op (⊥ : Λ))
     exact isAffineOverAffineOpen_of_hom ((overOpenCone D V c).π.app (op (⊥ : Λ)))
       (hEaff V hV hVo (op (⊥ : Λ))) (hV.preimage _)
-  have hcolA : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : IsAffineOpen V)
+  have hcolA : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (hVo : IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) V)),
       Nonempty (IsColimit ((affineExtension P F).mapCocone (overOpenCone D V c).op)) :=
     fun V hV hVo => nonempty_isColimit_affineExtension F hP2 (overOpenDiagram D V)
       (fun l => hEaff V hV hVo l) (overOpenCone D V c)
       (isLimitOverOpenCone D hDaff V c hc) (hptaff V hV hVo)
-  have hsurjA : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : IsAffineOpen V)
+  have hsurjA : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (hVo : IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) V))
       (x : (affineExtension P F).obj
         (op (overOpen c.pt ((c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ V)))),
@@ -95,7 +97,7 @@ theorem nonempty_isColimit_extension_of_orderBot (hP1 : HasAffineOpens P)
         (affineExtension P F).map ((overOpenCone D V c).π.app (op l)).op y = x :=
     fun V hV hVo x => exists_map_eq_of_isColimit_op (affineExtension P F) (overOpenDiagram D V)
       (overOpenCone D V c) (hcolA V hV hVo).some x
-  have hinjA : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : IsAffineOpen V)
+  have hinjA : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (hVo : IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) V)) (l : Λ)
       (y y' : (affineExtension P F).obj
         (op (overOpen (D.obj (op l)) (overOpenAt D V l)))),
@@ -106,7 +108,7 @@ theorem nonempty_isColimit_extension_of_orderBot (hP1 : HasAffineOpens P)
           = (affineExtension P F).map ((overOpenDiagram D V).map (homOfLE hm).op).op y' :=
     fun V hV hVo l y y' h => exists_le_map_eq_of_isColimit_op (affineExtension P F)
       (overOpenDiagram D V) (overOpenCone D V c) (hcolA V hV hVo).some y y' h
-  have hcmp : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : IsAffineOpen V)
+  have hcmp : ∀ (V : (D.obj (op (⊥ : Λ))).left.Opens) (hV : AlgebraicGeometry.IsAffineOpen V)
       (hVo : IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) V)) (l : Λᵒᵖ)
       (z : (extension P F).obj (op (D.obj l))),
       (affineExtension P F).map ((overOpenCone D V c).π.app l).op
@@ -125,13 +127,13 @@ theorem nonempty_isColimit_extension_of_orderBot (hP1 : HasAffineOpens P)
   -- a finite covering of the least stage by affine opens lying over affine opens of `S`
   obtain ⟨κ, hκ, W, hWcov, hWaff, hWover⟩ :=
     exists_finite_isAffineOverAffineOpen_cover (D.obj (op (⊥ : Λ)))
-  have hWaff2 : ∀ a b : κ, IsAffineOpen (W a ⊓ W b) := fun a b => (hWaff a).inf (hWaff b)
+  have hWaff2 : ∀ a b : κ, AlgebraicGeometry.IsAffineOpen (W a ⊓ W b) := fun a b => (hWaff a).inf (hWaff b)
   have hWover2 : ∀ a b : κ, IsAffineOverAffineOpen (overOpen (D.obj (op (⊥ : Λ))) (W a ⊓ W b)) :=
     fun a b => isAffineOverAffineOpen_of_hom
       (overOpenLE (D.obj (op (⊥ : Λ))) (inf_le_left : W a ⊓ W b ≤ W a)) (hWover a) (hWaff2 a b)
   have hcovAt : ∀ l : Λ, ⨆ a, overOpenAt D (W a) l = ⊤ := iSup_overOpenAt D W hWcov
   have hcovPt : ⨆ a, (c.π.app (op (⊥ : Λ))).left ⁻¹ᵁ W a = ⊤ := by
-    rw [← Scheme.Hom.preimage_iSup, hWcov]
+    rw [← AlgebraicGeometry.Scheme.Hom.preimage_iSup, hWcov]
     simp
   -- the inclusions of a pairwise intersection into its two members, at a stage and at the limit
   have hresL : ∀ (a b : κ) (l : Λᵒᵖ),
@@ -539,3 +541,4 @@ end CaseB
 end AlgebraicGeometry.ExtendingFunctors
 
 end
+end Stacks

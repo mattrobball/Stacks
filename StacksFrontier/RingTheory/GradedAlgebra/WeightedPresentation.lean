@@ -60,11 +60,13 @@ finite-dimensional, which is all its proof uses, and it is the only declaration 
 the weighted-homogeneous presentations that consume it import it from here.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace GradedAlgebra
+open scoped _root_.GradedAlgebra
 
 section Base
 
@@ -191,7 +193,7 @@ theorem exists_weightedGradedPresentation (grading : ℕ → Submodule k P)
       (weightedHomogeneousSubmodule k d) := (HomogeneousIdeal.comap f ⊥).isHomogeneous
   have hfg : (RingHom.ker (aeval x : MvPolynomial (Fin n) k →ₐ[k] P)).FG :=
     IsNoetherian.noetherian _
-  obtain ⟨S, hShom, hSspan⟩ := hker.exists_finset_homogeneous_span_eq hfg
+  obtain ⟨S, hShom, hSspan⟩ := (Stacks.Submodule.IsHomogeneous.exists_finset_homogeneous_span_eq hker hfg)
   let eqv := S.equivFin
   refine ⟨n, d, x, hx, hsurj,
     fun _ _ hF => aeval_mem_grading_of_isWeightedHomogeneous grading hx hF,
@@ -210,3 +212,4 @@ theorem exists_weightedGradedPresentation (grading : ℕ → Submodule k P)
 end GradedAlgebra
 
 end
+end Stacks

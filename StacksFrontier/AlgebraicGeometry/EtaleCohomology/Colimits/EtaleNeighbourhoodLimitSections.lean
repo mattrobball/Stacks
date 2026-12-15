@@ -124,7 +124,7 @@ theorem limitSections_colimit [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (W
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a) := fun a =>
     inferInstanceAs (IsAffineHom (W.map a).left)
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), Etale (D.map a) := fun a => etale_left (W.map a)
-  obtain ⟨B, hB⟩ := BigEtaleSite.exists_contains_of_small (Set.range D.obj ∪ {c.pt})
+  obtain ⟨B, hB⟩ := AlgebraicGeometry.BigEtaleSite.exists_contains_of_small (Set.range D.obj ∪ {c.pt})
   have hD : ∀ i, B.Contains (D.obj i) := fun i => hB _ (Or.inl ⟨i, rfl⟩)
   have hX : B.Contains c.pt := hB _ (Or.inr rfl)
   -- the bottom level, its structure morphism to `X`, and the restriction of `F` to it

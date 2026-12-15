@@ -56,13 +56,15 @@ degreewise splitting of the cone recorded by
 * [Stacks Project, Tag 0FS5](https://stacks.math.columbia.edu/tag/0FS5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 variable {X : AlgebraicGeometry.RingedSite.{u, u, u}}
   {A : DifferentialGradedAlgebra.{u, v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}
@@ -206,3 +208,4 @@ end Abelian
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

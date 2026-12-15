@@ -60,7 +60,7 @@ theorem idealOfClosedSubscheme_blowUpSpecToProjSpace_maximalIdeal_eq_span_relati
     (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
     (x : Fin 2 → A) (hx : ∀ i, x i ∈ maximalIdeal A)
     (hspan : maximalIdeal A = Ideal.span (Set.range x)) :
-    idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 2) A)
+    AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 2) A)
         (blowUpSpecToProjSpace (maximalIdeal A) x hx hspan) =
       Ideal.span {(C (x 1) * X 0 - C (x 0) * X 1 : MvPolynomial (Fin 2) A)} := by
   have : IsClosedImmersion (AlgebraicGeometry.Proj.map
@@ -68,7 +68,7 @@ theorem idealOfClosedSubscheme_blowUpSpecToProjSpace_maximalIdeal_eq_span_relati
       (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
         (surjective_reesPresentation (maximalIdeal A) x hx hspan))) :=
     isClosedImmersion_blowUpSpecToProjSpace (maximalIdeal A) x hx hspan
-  exact idealOfClosedSubscheme_map_eq_of_ker_eq_of_saturated _ (reesGrading (maximalIdeal A))
+  exact AlgebraicGeometry.ProjectiveSpectrum.Proj.idealOfClosedSubscheme_map_eq_of_ker_eq_of_saturated _ (reesGrading (maximalIdeal A))
     (reesPresentation (maximalIdeal A) x hx)
     (AlgebraicGeometry.Proj.irrelevant_le_map_of_surjective _
       (surjective_reesPresentation (maximalIdeal A) x hx hspan))

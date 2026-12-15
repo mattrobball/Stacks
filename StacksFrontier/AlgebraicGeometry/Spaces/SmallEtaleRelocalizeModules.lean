@@ -46,15 +46,17 @@ direction is read off the unit of the equivalence.
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (W S : Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (W S : AlgebraicGeometry.Scheme.{u}) (hW : B.Contains W) (hS : B.Contains S)
   (h : B.obj hW ⟶ B.obj hS) {F : (BigFppfOver B W hW)ᵒᵖ ⥤ Type u}
 
 namespace SmallEtale
@@ -63,28 +65,28 @@ namespace SmallEtale
 families. -/
 theorem relocalizeEquivalence_functor_coverPreserving :
     CoverPreserving (topology B W hW F)
-      (topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+      (topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       (relocalizeEquivalence B W S hW hS h F).functor :=
   Functor.isContinuous_iff_coverPreserving.1 inferInstance
 
 /-- The inverse of the equivalence of small étale sites carries covering families to covering
 families. -/
 theorem relocalizeEquivalence_inverse_coverPreserving :
-    CoverPreserving (topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+    CoverPreserving (topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       (topology B W hW F) (relocalizeEquivalence B W S hW hS h F).inverse :=
   Functor.isContinuous_iff_coverPreserving.1 inferInstance
 
 /-- The functor of the equivalence of small étale sites is cocontinuous. -/
 instance isCocontinuous_relocalizeEquivalence_functor :
     (relocalizeEquivalence B W S hW hS h F).functor.IsCocontinuous (topology B W hW F)
-      (topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)) :=
+      (topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)) :=
   ((relocalizeEquivalence B W S hW hS h F).toAdjunction.isCocontinuous_iff_coverPreserving _ _).2
     (relocalizeEquivalence_inverse_coverPreserving B W S hW hS h)
 
 /-- The inverse of the equivalence of small étale sites is cocontinuous. -/
 instance isCocontinuous_relocalizeEquivalence_inverse :
     (relocalizeEquivalence B W S hW hS h F).inverse.IsCocontinuous
-      (topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)) (topology B W hW F) :=
+      (topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)) (topology B W hW F) :=
   ((relocalizeEquivalence B W S hW hS h F).symm.toAdjunction.isCocontinuous_iff_coverPreserving
     _ _).2 (relocalizeEquivalence_functor_coverPreserving B W S hW hS h)
 
@@ -92,17 +94,17 @@ instance isCocontinuous_relocalizeEquivalence_inverse :
 equivalence of small étale sites. -/
 instance isDenseSubsite_relocalizeEquivalence_functor :
     (relocalizeEquivalence B W S hW hS h F).functor.IsDenseSubsite (topology B W hW F)
-      (topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F)) :=
+      (topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F)) :=
   Equivalence.isDenseSubsite_functor_of_isCocontinuous _ _ (relocalizeEquivalence B W S hW hS h F)
 
 end SmallEtale
 
 variable (hF : IsAlgebraicSpace B W hW F)
-  (hF' : IsAlgebraicSpace B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+  (hF' : IsAlgebraicSpace B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
 
 /-- The structure sheaf of rings of `Λ_h F`, typed at the small étale topology. -/
 abbrev relocalizeRingSheafSE :
-    Sheaf (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor h).obj F))
+    Sheaf (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).obj F))
       RingCat.{u} :=
   Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS _ hF').O
 
@@ -135,8 +137,8 @@ theorem relocalizeModulesEquivalence_inverse_obj_val_obj
 /-- **Quasi-coherence is carried from `Λ_h F` to `F` and back.** -/
 theorem isQuasicoherentOnSite_relocalizeModulesEquivalence_inverse_iff
     (M : Modules.{u, u} B S hS _ hF') :
-    ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').inverse.obj M).IsQuasicoherentOnSite ↔
-      M.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').inverse.obj M)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite M) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_reindex_iff (J' := SmallEtale.topology B W hW F)
     (J := SmallEtale.topology B S hS _)
     (SmallEtale.relocalizeEquivalence B W S hW hS h F) (relocalizeRingSheafSE B W S hW hS h hF') M
@@ -144,8 +146,8 @@ theorem isQuasicoherentOnSite_relocalizeModulesEquivalence_inverse_iff
 /-- **Quasi-coherence is carried from `F` to `Λ_h F` and back.** -/
 theorem isQuasicoherentOnSite_relocalizeModulesEquivalence_functor_iff
     (N : Modules.{u, u} B W hW F hF) :
-    ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').functor.obj N).IsQuasicoherentOnSite ↔
-      N.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').functor.obj N)) ↔
+      (SheafOfModules.IsQuasicoherentOnSite N) :=
   (isQuasicoherentOnSite_relocalizeModulesEquivalence_inverse_iff B W S hW hS h hF hF' _).symm.trans
     ⟨fun hN => SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').unitIso.app N).symm hN,
@@ -156,8 +158,8 @@ theorem isQuasicoherentOnSite_relocalizeModulesEquivalence_functor_iff
 case of Stacks 03DM. -/
 theorem isCoherentOnSite_relocalizeModulesEquivalenceSE_inverse_iff
     (M : Modules.{u, u} B S hS _ hF') :
-    ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').inverse.obj M).IsCoherentOnSite ↔
-      M.IsCoherentOnSite :=
+    (SheafOfModules.IsCoherentOnSite ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').inverse.obj M)) ↔
+      (SheafOfModules.IsCoherentOnSite M) :=
   (Stacks.Sheaves.SpecialCocontinuous.isCoherentOnSite_iff (SmallEtale.topology B W hW F)
     (SmallEtale.topology B S hS _) (SmallEtale.relocalizeEquivalence B W S hW hS h F).functor
     (relocalizeRingSheafSE B W S hW hS h hF') M).symm
@@ -165,8 +167,8 @@ theorem isCoherentOnSite_relocalizeModulesEquivalenceSE_inverse_iff
 /-- **Coherence on the site is carried from `F` to `Λ_h F` and back.** -/
 theorem isCoherentOnSite_relocalizeModulesEquivalence_functor_iff
     (N : Modules.{u, u} B W hW F hF) :
-    ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').functor.obj N).IsCoherentOnSite ↔
-      N.IsCoherentOnSite :=
+    (SheafOfModules.IsCoherentOnSite ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').functor.obj N)) ↔
+      (SheafOfModules.IsCoherentOnSite N) :=
   (isCoherentOnSite_relocalizeModulesEquivalenceSE_inverse_iff B W S hW hS h hF hF' _).symm.trans
     ⟨fun hN => Stacks.SheafOfModules.isCoherentOnSite_of_iso
       ((relocalizeModulesEquivalenceSE B W S hW hS h hF hF').unitIso.app N).symm hN,
@@ -175,12 +177,12 @@ theorem isCoherentOnSite_relocalizeModulesEquivalence_functor_iff
 
 /-- Coherence of modules on two algebraic spaces agrees as soon as quasi-coherence and coherence
 on the site do. -/
-private theorem isCoherent_iff_of_iff {B₁ B₂ : BigFppfSite.{u}} {W₁ W₂ : Scheme.{u}}
+private theorem isCoherent_iff_of_iff {B₁ B₂ : BigFppfSite.{u}} {W₁ W₂ : AlgebraicGeometry.Scheme.{u}}
     {hW₁ : B₁.Contains W₁} {hW₂ : B₂.Contains W₂} {F₁ : (BigFppfOver B₁ W₁ hW₁)ᵒᵖ ⥤ Type u}
     {F₂ : (BigFppfOver B₂ W₂ hW₂)ᵒᵖ ⥤ Type u} {hF₁ : IsAlgebraicSpace B₁ W₁ hW₁ F₁}
     {hF₂ : IsAlgebraicSpace B₂ W₂ hW₂ F₂} {M : Modules.{u, u} B₁ W₁ hW₁ F₁ hF₁}
-    {N : Modules.{u, u} B₂ W₂ hW₂ F₂ hF₂} (hq : M.IsQuasicoherentOnSite ↔ N.IsQuasicoherentOnSite)
-    (hc : M.IsCoherentOnSite ↔ N.IsCoherentOnSite) :
+    {N : Modules.{u, u} B₂ W₂ hW₂ F₂ hF₂} (hq : (SheafOfModules.IsQuasicoherentOnSite M) ↔ (SheafOfModules.IsQuasicoherentOnSite N))
+    (hc : (SheafOfModules.IsCoherentOnSite M) ↔ (SheafOfModules.IsCoherentOnSite N)) :
     IsCoherent B₁ W₁ hW₁ F₁ hF₁ M ↔ IsCoherent B₂ W₂ hW₂ F₂ hF₂ N :=
   ⟨fun h => IsCoherent.mk (toIsQuasicoherentOnSite := hq.1 h.toIsQuasicoherentOnSite)
       (toIsCoherentOnSite := hc.1 h.toIsCoherentOnSite),
@@ -206,3 +208,4 @@ theorem isCoherent_relocalizeModulesEquivalence_functor_iff (N : Modules.{u, u} 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

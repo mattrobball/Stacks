@@ -43,6 +43,7 @@ immersions of 1-morphisms are `AlgebraicGeometry.Stack.IsFlat`,
 * [Stacks Project, Tag 03E2](https://stacks.math.columbia.edu/tag/03E2)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -50,15 +51,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.NumericalSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {D : CoherentSituation B S hS} (N : NumericalSituation.{u, v, u} B S hS D)
 
 /-- The condition `χ_i = P(i)` is inherited along the morphisms of `Coh_{X/B}`. -/
@@ -113,3 +115,4 @@ theorem numericalSubstackι_isOpenAndClosedImmersion_of_isLocallyNoetherian
 end AlgebraicGeometry.Space.NumericalSituation
 
 end
+end Stacks

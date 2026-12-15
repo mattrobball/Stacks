@@ -62,15 +62,17 @@ index set that lemma fails (`AlgebraicGeometry.DescentSituation.exists_not_isHom
 * [Stacks Project, Situation 36.29.1 (Tag 09RD)](https://stacks.math.columbia.edu/tag/09RD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 open Stacks.Cohomology.PerfectComplexes (IsPerfect)
 
 universe u
 
 namespace AlgebraicGeometry.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -213,3 +215,4 @@ theorem perfect_isColimit :
 end AlgebraicGeometry.DescentSituation
 
 end
+end Stacks

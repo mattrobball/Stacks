@@ -104,8 +104,8 @@ here is a property of the comparison those proofs produce.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open Stacks.Blowup RingedSpaceModuleAdjunction
-open SheafOfModules.GradedAlgebra (UnitalHom)
+open Stacks.Blowup _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.SheafOfModules.GradedAlgebra (UnitalHom)
 open Stacks.Conormal (gradedPullback)
 
 universe u
@@ -130,7 +130,7 @@ theorem comparisonAlong_app_restrict (m : Z ⟶ S) (hm : m = i ≫ f) (n : ℤ) 
     (hW' : W ≤ i ⁻¹ᵁ (f ⁻¹ᵁ V)) :
     ((Scheme.Modules.pullback i).obj (reesPiece (I.comap f) n)).val.map
         (homOfLE hW).op (((comparisonAlong i f I m hm).app n).val.app (op V) a) =
-      Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) (f ⁻¹ᵁ V) W hW'
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) (f ⁻¹ᵁ V) W hW'
         ((reesPieceComap f I n).val.app (op V) a) := by
   subst hm
   rw [comparisonAlong_self, totalComparison_app]
@@ -165,7 +165,7 @@ theorem fibreAlgebraHom_app_pullbackUnit (hsq : i ≫ f = g ≫ j) (n : ℤ) (V'
 theorem innerFibreHom_app_pullbackSection (hsq : i ≫ f = g ≫ j) (n : ℤ) (V : S.Opens)
     (a : (reesPiece I n).val.obj (op V)) :
     ((innerFibreHom i f g j I hsq).app n).val.app (op (j ⁻¹ᵁ V))
-        (Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a) =
       ((comparisonAlong i f I (g ≫ j) hsq.symm).app n).val.app (op V) a := by
   rw [Stacks.Conormal.pullbackSection_self j (reesPiece I n) V a]
   exact Stacks.RingedSpace.transposeApp_pullbackUnit (A := reesGradedAlgebra I)
@@ -183,18 +183,18 @@ theorem fibreAlgebraHom_app_pullbackSection (hsq : i ≫ f = g ≫ j) (n : ℤ) 
     (a : (reesPiece I n).val.obj (op V)) (W : Z.Opens) (hW : W ≤ g ⁻¹ᵁ (j ⁻¹ᵁ V))
     (hW' : W ≤ i ⁻¹ᵁ (f ⁻¹ᵁ V)) :
     ((fibreAlgebraHom i f g j I hsq).app n).val.app (op W)
-        (Scheme.Modules.pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((gradedPullback j (reesGradedAlgebra I)).piece n) (j ⁻¹ᵁ V) W hW
-          (Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a)) =
-      Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) (f ⁻¹ᵁ V) W hW'
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) (f ⁻¹ᵁ V) W hW'
         ((reesPieceComap f I n).val.app (op V) a) := by
   refine (PresheafOfModules.naturality_apply
     ((fibreAlgebraHom i f g j I hsq).app n).val (homOfLE hW).op
     (Stacks.RingedSpace.pullbackUnit g.toLRSHom.toShHom
       ((gradedPullback j (reesGradedAlgebra I)).piece n) (op (j ⁻¹ᵁ V))
-      (Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a))).trans ?_
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a))).trans ?_
   have h3 := (fibreAlgebraHom_app_pullbackUnit i f g j I hsq n (j ⁻¹ᵁ V)
-      (Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a)).trans
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection j (reesPiece I n) V (j ⁻¹ᵁ V) le_rfl a)).trans
     (innerFibreHom_app_pullbackSection i f g j I hsq n V a)
   exact (congrArg _ h3).trans
     (comparisonAlong_app_restrict i f I (g ≫ j) hsq.symm n V a W hW hW')
@@ -207,7 +207,7 @@ theorem reesGradedPullbackHom_app_pullbackSection {Z' X' : Scheme.{u}} (g' : Z' 
     (J : X'.IdealSheafData) (n : ℤ) (V : X'.Opens) (a : (reesPiece J n).val.obj (op V))
     (W : Z'.Opens) (hW : W ≤ g' ⁻¹ᵁ V) :
     ((reesGradedPullbackHom g' J).app n).val.app (op W)
-        (Scheme.Modules.pullbackSection g' (reesPiece J n) V W hW a) =
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g' (reesPiece J n) V W hW a) =
       (reesPiece (J.comap g') n).val.map (homOfLE hW).op
         ((reesPieceComap g' J n).val.app (op V) a) := by
   refine (PresheafOfModules.naturality_apply ((reesGradedPullbackHom g' J).app n).val
@@ -244,15 +244,15 @@ section both sides are the pullback along `i` of the inverse image of the sectio
 theorem mem_range_fibreAlgebraHomLinear_pullbackSection [IsAffine S] (hsq : i ≫ f = g ≫ j)
     (n : ℤ) {U : X.Opens} {V' : Z.Opens} (hV'U : V' ≤ i ⁻¹ᵁ U) (hUtop : U ≤ f ⁻¹ᵁ ⊤)
     (a : (reesPiece I n).val.obj (op ⊤)) :
-    Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U
+    AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U
         ((reesPullbackComparisonLinear f I n U)
           (pullbackSectionΓ f (Stacks.Conormal.reesModule I n) ⊤ U hUtop a)) ∈
       LinearMap.range (fibreAlgebraHomLinear i f g j I hsq n V') := by
   have hx : ((fibreAlgebraHom i f g j I hsq).app n).val.app (op V')
-        (Scheme.Modules.pullbackSection g
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g
           ((gradedPullback j (reesGradedAlgebra I)).piece n) (j ⁻¹ᵁ ⊤) V' le_top
-          (Scheme.Modules.pullbackSection j (reesPiece I n) ⊤ (j ⁻¹ᵁ ⊤) le_rfl a)) =
-      Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection j (reesPiece I n) ⊤ (j ⁻¹ᵁ ⊤) le_rfl a)) =
+      AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U
         ((reesPullbackComparisonLinear f I n U)
           (pullbackSectionΓ f (Stacks.Conormal.reesModule I n) ⊤ U hUtop a)) :=
     (fibreAlgebraHom_app_pullbackSection i f g j I hsq n ⊤ a V' le_top le_top).trans
@@ -272,7 +272,7 @@ additive and semilinear, so the span induction reduces to the generating case. -
 theorem mem_range_fibreAlgebraHomLinear [IsAffine S] (hsq : i ≫ f = g ≫ j)
     (n : ℤ) (hn : 0 ≤ n) {U : X.Opens} (hU : IsAffineOpen U) {V' : Z.Opens}
     (hV'U : V' ≤ i ⁻¹ᵁ U) (t : Γ(reesPiece (I.comap f) n, U)) :
-    Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U t ∈
+    AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U t ∈
       LinearMap.range (fibreAlgebraHomLinear i f g j I hsq n V') := by
   obtain ⟨w, hw⟩ := surjective_reesPullbackComparisonLinear f I n hn
     ⟨⊤, isAffineOpen_top S⟩ ⟨U, hU⟩ le_top t
@@ -285,7 +285,7 @@ theorem mem_range_fibreAlgebraHomLinear [IsAffine S] (hsq : i ≫ f = g ≫ j)
       (isAffineOpen_top S) hU le_top]
     exact Submodule.mem_top
   set PB := fun z : Γ(reesPiece (I.comap f) n, U) =>
-    Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U z with hPBdef
+    AlgebraicGeometry.Scheme.Modules.pullbackSection i (reesPiece (I.comap f) n) U V' hV'U z with hPBdef
   set Φ := reesPullbackComparisonLinear f I n U with hΦdef
   set Θ := fibreAlgebraHomLinear i f g j I hsq n V' with hΘdef
   induction hspan using Submodule.span_induction with

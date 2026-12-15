@@ -150,7 +150,7 @@ include e in
 /-- **The displayed map of Stacks 0DXR is an isomorphism of abelian groups.** It is injective with
 no hypothesis beyond `A` Noetherian and `ℱ` coherent, and surjective because the comparison at one
 neighbourhood is. -/
-public theorem isIso_comparisonMap_of_dimensionBound [Fm.IsCoherent]
+public theorem isIso_comparisonMap_of_dimensionBound [(Root.SheafOfModules.IsCoherent Fm)]
     (hcomplete : IsAdicComplete I A)
     (omega : DerivedCategory (ModuleCat.{u} A)) (hdualizing : Dualizing.IsDualizingComplex omega)
     (hdim : ∀ x : (complementZeroLocus A (maximalIdeal A) : Scheme),
@@ -300,7 +300,7 @@ an isomorphism of A-modules, and both of its two sides are finite A-modules"]
 public theorem isIso_comparisonModuleMap_and_finite_maximalIdeal
     (hcomplete : IsAdicComplete I A)
     (hdualizing : ∃ K : DerivedCategory (ModuleCat.{u} A), Dualizing.IsDualizingComplex K)
-    (F : (complementZeroLocus A (maximalIdeal A) : Scheme).Modules) [F.IsCoherent]
+    (F : (complementZeroLocus A (maximalIdeal A) : Scheme).Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hdim : ∀ x : (complementZeroLocus A (maximalIdeal A) : Scheme),
       x ∈ Stacks.Divisors.associatedPoints F →
       ((cohomologicalDimension A I I.fg_of_isNoetherianRing + 1 : ℤ) : EInt) <

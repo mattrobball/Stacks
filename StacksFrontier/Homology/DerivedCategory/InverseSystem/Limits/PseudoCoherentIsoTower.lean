@@ -32,7 +32,8 @@ compatible with the transitions. This file transports 0CQF along such an isomorp
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.Pretriangulated
 
 namespace StacksDraft.DerivedInverseLimit
 
@@ -65,7 +66,7 @@ theorem derivedLimit_isPseudoCoherent_and_baseChange_iso_of_iso
     (hSurjective : ∀ n : ℕ,
       Function.Surjective (A.map (homOfLE (Nat.le_succ n)).op).hom)
     (hLocallyNilpotent : ∀ n : ℕ,
-      (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom).IsLocallyNilpotent)
+      (Ideal.IsLocallyNilpotent (RingHom.ker (A.map (homOfLE (Nat.le_succ n)).op).hom)))
     (hPseudoCoherent : (∀ n : ℕ, PseudoCoherence.IsPseudoCoherent (Kₙ n)) ∨
       ∃ n₀ : ℕ, PseudoCoherence.IsPseudoCoherent (Kₙ n₀) ∧
         ∀ n : ℕ, n₀ ≤ n →
@@ -122,3 +123,4 @@ theorem derivedLimit_isPseudoCoherent_and_baseChange_iso_of_iso
   rwa [Category.assoc, hEπ] at h
 
 end StacksDraft.DerivedInverseLimit
+end Stacks

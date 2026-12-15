@@ -193,8 +193,8 @@ category structure, so instance search does not cross between the two. -/
 instance isQuasicoherent_symmetricAlgebraSheaf_modules {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] :
     Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
-      (Scheme.Modules.symmetricAlgebraSheaf X E) :=
-  Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf X E
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraSheaf X E) :=
+  AlgebraicGeometry.Scheme.Modules.isQuasicoherent_symmetricAlgebraSheaf X E
 
 /-- **[Stacks, Tag 02U9], rank preservation.** The pullback of a finite locally free module of
 constant rank `r` is again of rank `r`. This is
@@ -228,11 +228,11 @@ the scheme over `X` that [Stacks, Tag 0FAA] is about. It is
 by `Stacks.Chow.isQuasicoherent_dualSheaf_of_isFiniteLocallyFree`. -/
 @[ega "II 1.7.8" "special case", sga "5 VII 4.6"]
 def dualVectorBundle : Scheme.{u} :=
-  Scheme.Modules.vectorBundle X (dualSheaf N)
+  AlgebraicGeometry.Scheme.Modules.vectorBundle X (dualSheaf N)
 
 /-- **The projection `p : 𝐕(𝒩^∨) ⟶ X`** of the vector bundle of the dual of `𝒩`. -/
 def dualVectorBundleToBase : dualVectorBundle N ⟶ X :=
-  Scheme.Modules.vectorBundleToBase X (dualSheaf N)
+  AlgebraicGeometry.Scheme.Modules.vectorBundleToBase X (dualSheaf N)
 
 /-- **The morphism `i : N' ⟶ N` of [Stacks, Tag 0FAA]**: the morphism of vector bundles over `X`
 induced by the dual `𝒩^∨ ⟶ (𝒩')^∨` of an inclusion `𝒩' ⟶ 𝒩`, that is, the relative spectrum of
@@ -241,12 +241,12 @@ induced by the dual `𝒩^∨ ⟶ (𝒩')^∨` of an inclusion `𝒩' ⟶ 𝒩`,
 That it is a *closed* embedding is `Stacks.Chow.isClosedImmersion_subbundleEmbedding`, and it is
 there that the short exact sequence of the tag is used. -/
 def subbundleEmbedding (inc : N' ⟶ N) : dualVectorBundle N' ⟶ dualVectorBundle N :=
-  (Scheme.Modules.vectorBundleMap X (dualMap inc)).left
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap X (dualMap inc)).left
 
 /-- `i` is a morphism of schemes over `X`: `i ≫ p = p'`. -/
 theorem subbundleEmbedding_comp_dualVectorBundleToBase (inc : N' ⟶ N) :
     subbundleEmbedding N' N inc ≫ dualVectorBundleToBase N = dualVectorBundleToBase N' :=
-  Scheme.Modules.vectorBundleMap_left_comp X (dualMap inc)
+  AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp X (dualMap inc)
 
 /-- `i` is compatible with any morphism out of `X`, in particular with the structure morphism to
 the base scheme of the Chow situation: `i ≫ (p ≫ q) = p' ≫ q`. -/
@@ -271,7 +271,7 @@ gives a closed immersion of relative spectra, specialised to `Sym`. The closed e
 section. -/
 def VectorBundleEpiClosedImmersion : Prop :=
   ∀ {Y : Scheme.{u}} (F G : Y.Modules) [F.IsQuasicoherent] [G.IsQuasicoherent] (f : F ⟶ G),
-    Epi f → IsClosedImmersion (Scheme.Modules.vectorBundleMap Y f).left
+    Epi f → IsClosedImmersion (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Y f).left
 
 /-- **The closed embedding of the setup of [Stacks, Tag 0FAA], from
 `Stacks.Chow.VectorBundleEpiClosedImmersion`.** Given a short exact sequence

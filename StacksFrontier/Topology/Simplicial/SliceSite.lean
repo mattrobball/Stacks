@@ -80,7 +80,7 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- **An equivalence of sites induces an equivalence of slices.** For a functor `F` that is an
 equivalence of sites, the induced functor on slices at `Z` and `F.obj Z` is an equivalence of the
 slice sites. -/
-instance overPost_isDenseSubsite (F : C ⥤ D) [F.IsDenseSubsite J K] [F.IsEquivalence]
+instance _root_.Stacks.CategoryTheory.Functor.overPost_isDenseSubsite (F : C ⥤ D) [F.IsDenseSubsite J K] [F.IsEquivalence]
     (Z : C) : (Over.post (X := Z) F).IsDenseSubsite (J.over Z) (K.over (F.obj Z)) where
   functorPushforward_mem_iff {V S} := by
     rw [GrothendieckTopology.mem_over_iff, GrothendieckTopology.mem_over_iff,
@@ -89,21 +89,21 @@ instance overPost_isDenseSubsite (F : C ⥤ D) [F.IsDenseSubsite J K] [F.IsEquiv
 
 /-- For an equivalence `e` whose functor is an equivalence of sites, the functor of the induced
 equivalence of slices at `Z` and `e.functor.obj Z` is an equivalence of the slice sites. -/
-instance overPostEquiv_functor_isDenseSubsite (e : C ≌ D) [e.functor.IsDenseSubsite J K]
+instance _root_.Stacks.CategoryTheory.Functor.overPostEquiv_functor_isDenseSubsite (e : C ≌ D) [e.functor.IsDenseSubsite J K]
     (Z : C) :
     (Over.postEquiv (X := Z) e).functor.IsDenseSubsite (J.over Z)
       (K.over (e.functor.obj Z)) :=
-  overPost_isDenseSubsite J K e.functor Z
+  Stacks.CategoryTheory.Functor.overPost_isDenseSubsite J K e.functor Z
 
 /-- The inverse of `(Over.postEquiv e).symm`, which is the functor of `Over.postEquiv e`, is an
 equivalence of the slice sites. -/
-instance (e : C ≌ D) [e.functor.IsDenseSubsite J K] (Z : C) :
+instance _root_.Stacks.CategoryTheory.Functor.instIsDenseSubsiteOverObjFunctorOverInverseSymmPostEquiv_stacksFrontier (e : C ≌ D) [e.functor.IsDenseSubsite J K] (Z : C) :
     (Over.postEquiv (X := Z) e).symm.inverse.IsDenseSubsite (J.over Z)
       (K.over (e.functor.obj Z)) :=
   inferInstanceAs ((Over.postEquiv (X := Z) e).functor.IsDenseSubsite ..)
 
 /-- **An equivalence of sites induces an equivalence of slices, inverse direction.** -/
-instance overPostEquiv_inverse_isDenseSubsite (e : C ≌ D) [e.functor.IsDenseSubsite J K]
+instance _root_.Stacks.CategoryTheory.Functor.overPostEquiv_inverse_isDenseSubsite (e : C ≌ D) [e.functor.IsDenseSubsite J K]
     (Z : C) :
     (Over.postEquiv (X := Z) e).inverse.IsDenseSubsite (K.over (e.functor.obj Z)) (J.over Z) :=
   inferInstanceAs ((Over.postEquiv (X := Z) e).symm.functor.IsDenseSubsite ..)

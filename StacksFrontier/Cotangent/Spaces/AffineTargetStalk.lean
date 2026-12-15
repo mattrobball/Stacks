@@ -42,15 +42,17 @@ the point fibres of the small étale site are.
 * [Stacks Project, Tag 08R2](https://stacks.math.columbia.edu/tag/08R2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : BigFppfOver B S hS}
   (y : GeometricPoint B S hS (schemeSpace T).obj)
 
 /-- The identity chart of `T`, with the geometric point itself as the lift: a small étale
@@ -96,8 +98,8 @@ theorem bijective_chartBaseConstantGerm : Function.Bijective (chartBaseConstantG
         (toSheafify (SmallEtale.topology B S hS (schemeSpace T).obj)
           ((Functor.const (SmallEtale B S hS (schemeSpace T).obj)ᵒᵖ).obj
             (CommRingCat.of (baseRing B S hS T)))))).comp
-    ((schemeSpaceEtalePoint y).bijective_toPresheafFiber_const (CommRingCat.of (baseRing B S hS T))
-      (schemeSpaceNeighborhood y).chart (schemeSpaceLift y))
+    ((CategoryTheory.GrothendieckTopology.Point.bijective_toPresheafFiber_const (schemeSpaceEtalePoint y) (CommRingCat.of (baseRing B S hS T))
+      (schemeSpaceNeighborhood y).chart (schemeSpaceLift y)))
 
 /-- The stalk of the constant sheaf `Λ̲` at a geometric point of `T`, identified with `Λ`. -/
 def chartBaseConstantFiberEquiv :
@@ -156,13 +158,13 @@ stalk `𝒪_{T, ȳ}` is a strict henselization of the local ring `Λ_𝔭` of `T
 (Stacks 04KF, at the identity chart), and `Λ_𝔭` is a localization of `Λ` since `T` is affine; so
 items (3), (7) and (8) of Stacks 08R2 apply to the tower `Λ → Λ_𝔭 → 𝒪_{T, ȳ}`. -/
 theorem acyclic_cotangentComplex_schemeSpaceStalkMap
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     letI : Algebra (baseRing B S hS T) (schemeSpaceStalk y) := (schemeSpaceStalkMap y).toAlgebra
     (CommAlgCat.cotangentComplex.{u, u} (baseRing B S hS T)
       (CommAlgCat.of (baseRing B S hS T) (schemeSpaceStalk y))).Acyclic := by
   let V := schemeSpaceNeighborhood y
   let X := chartScheme V.chart
-  have : IsAffine X := hT
+  have : AlgebraicGeometry.IsAffine X := hT
   let p : X := chartPoint B S hS (schemeSpace T).obj V
   let C := schemeSpaceStalk y
   let Ψ := pointStalkRingEquiv B S hS (schemeSpace T) y
@@ -171,24 +173,24 @@ theorem acyclic_cotangentComplex_schemeSpaceStalkMap
   let algE : Algebra ↥(chartLocalRing B S hS (schemeSpace T).obj V)
       (etaleLocalRing B S hS (schemeSpace T).obj y) :=
     (chartLocalRingToEtaleLocalRing B S hS _ (schemeSpace T).property V).toAlgebra
-  have : IsHenselization ↥(chartLocalRing B S hS (schemeSpace T).obj V)
+  have : IsLocalRing.IsHenselization ↥(chartLocalRing B S hS (schemeSpace T).obj V)
       (separableClosure (ResidueField ↥(chartLocalRing B S hS (schemeSpace T).obj V))
         (chartGeometricPoint V).residueField)
       (etaleLocalRing B S hS (schemeSpace T).obj y) :=
-    IsHenselization.of_ringEquiv
+    IsLocalRing.IsHenselization.of_ringEquiv
       (chartStrictHenselizationEquiv B S hS _ (schemeSpace T).property V) fun _ ↦ rfl
   let algC : Algebra ↥(chartLocalRing B S hS (schemeSpace T).obj V) C :=
     (Ψ.symm.toRingHom.comp
         (chartLocalRingToEtaleLocalRing B S hS _ (schemeSpace T).property V)).toAlgebra
-  have : IsHenselization ↥(chartLocalRing B S hS (schemeSpace T).obj V)
+  have : IsLocalRing.IsHenselization ↥(chartLocalRing B S hS (schemeSpace T).obj V)
       (separableClosure (ResidueField ↥(chartLocalRing B S hS (schemeSpace T).obj V))
         (chartGeometricPoint V).residueField) C :=
-    IsHenselization.of_ringEquiv Ψ.symm fun _ ↦ rfl
+    IsLocalRing.IsHenselization.of_ringEquiv Ψ.symm fun _ ↦ rfl
   let algL : Algebra Γ(X, ⊤) ↥(chartLocalRing B S hS (schemeSpace T).obj V) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf (U := ⊤) ⟨p, trivial⟩
-  have : IsLocalization ((isAffineOpen_top X).primeIdealOf ⟨p, trivial⟩).asIdeal.primeCompl
+  have : IsLocalization ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨p, trivial⟩).asIdeal.primeCompl
       ↥(chartLocalRing B S hS (schemeSpace T).obj V) :=
-    (isAffineOpen_top X).isLocalization_stalk ⟨p, trivial⟩
+    (AlgebraicGeometry.isAffineOpen_top X).isLocalization_stalk ⟨p, trivial⟩
   let algΛ : Algebra Γ(X, ⊤) C := (schemeSpaceStalkMap y).toAlgebra
   have : IsScalarTower Γ(X, ⊤) ↥(chartLocalRing B S hS (schemeSpace T).obj V) C := by
     refine IsScalarTower.of_algebraMap_eq fun a => Ψ.injective ?_
@@ -196,7 +198,7 @@ theorem acyclic_cotangentComplex_schemeSpaceStalkMap
     refine Eq.trans ?_ (Ψ.apply_symm_apply _).symm
     exact (chartLocalRingToEtaleLocalRing_germ B S hS _ (schemeSpace T).property V a).symm
   have key := CommAlgCat.isZero_cotangentComplexDerived_henselization_localization
-    Γ(X, ⊤) ((isAffineOpen_top X).primeIdealOf ⟨p, trivial⟩).asIdeal.primeCompl
+    Γ(X, ⊤) ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨p, trivial⟩).asIdeal.primeCompl
     ↥(chartLocalRing B S hS (schemeSpace T).obj V)
     (separableClosure (ResidueField ↥(chartLocalRing B S hS (schemeSpace T).obj V))
       (chartGeometricPoint V).residueField) C
@@ -205,3 +207,4 @@ theorem acyclic_cotangentComplex_schemeSpaceStalkMap
 end AlgebraicGeometry.Space
 
 end
+end Stacks

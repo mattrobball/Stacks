@@ -27,19 +27,19 @@ immersion.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -128,21 +128,21 @@ end ClosedImmersion
 
 section RankOne
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left)) (D : f.left.DiagonalOpen) [Flat f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f.left)) [Flat f.left]
 
 open DiagonalUpperShriek in
 /-- **`Hom(Δ_*𝒪_X, L p^* f^!𝒪_Y)` is free of rank one over `End(Δ_*𝒪_X)`** in `D_QCoh(𝒪_W)`,
 `p = pr₁|_W`: by adjunction it is `Hom(𝒪_X, Δ^! L p^* f^!𝒪_Y) = Hom(𝒪_X, 𝒪_X)`
 (`Stacks.Duality.diagonalUpperShriekIso`), and `Δ_*` is fully faithful on `𝒪_X`. -/
 theorem isRankOneHom_quasiCoherentDerivedPushforward_diag :
-    IsRankOneHom
+    CategoryTheory.IsRankOneHom
       ((quasiCoherentDerivedPushforward D.diag
           (isQuasicoherent_homology_derivedPushforward_of_qcqs D.diag)).obj
         (DerivedPushforward.derivedStructureSheaf X.left))
       ((quasiCoherentDerivedPullback' D.proj).obj
         ((upperShriek f j).obj (DerivedPushforward.derivedStructureSheaf Y.left))) :=
-  IsRankOneHom.of_adjunction
+  CategoryTheory.IsRankOneHom.of_adjunction
     (twistedInverseImageAdjunction D.diag
       (isQuasicoherent_homology_derivedPushforward_of_qcqs D.diag))
     (derivedStructureSheaf_endomorphisms_commute (Z := X.left))
@@ -173,8 +173,8 @@ def quasiCoherentDerivedPullbackProjIso :
 /-- **`Hom(Δ_*𝒪_X, L pr₁^* f^!𝒪_Y|_W)` is free of rank one over `End(Δ_*𝒪_X)`**, at the standard
 model of `D(𝒪_W)` at which relative dualizing complexes are stated. -/
 theorem isRankOneHom_diagonalObject :
-    IsRankOneHom D.diagonalObject (D.derivedPullbackProj (relativeDualizingComplexObj f j)) :=
-  IsRankOneHom.of_fullyFaithful
+    CategoryTheory.IsRankOneHom D.diagonalObject (D.derivedPullbackProj (relativeDualizingComplexObj f j)) :=
+  CategoryTheory.IsRankOneHom.of_fullyFaithful
     (Stacks.Injectives.grothendieckModelEquiv D.W.Modules).fullyFaithfulFunctor
     (((isRankOneHom_quasiCoherentDerivedPushforward_diag f j D).map
       (ObjectProperty.fullyFaithfulι _)).of_iso (quasiCoherentDerivedPushforwardDiagIso f D)
@@ -189,7 +189,7 @@ theorem nonempty_derivedSheafHomExactSupport_pullbackProj_iso :
         ((quasiCoherentDerivedPullback' D.proj).obj
           ((upperShriek f j).obj (DerivedPushforward.derivedStructureSheaf Y.left))).obj ≅
       (DerivedPushforward.derivedStructureSheaf X.left).obj) := by
-  have hpc : PseudoCoherent D.diag := FTS.pseudoCoherent_left_of_isClosedImmersion (diagHom f D)
+  have hpc : AlgebraicGeometry.PseudoCoherent D.diag := AlgebraicGeometry.FTS.pseudoCoherent_left_of_isClosedImmersion (diagHom f D)
   have hq := isQuasicoherent_homology_derivedPushforward_of_qcqs D.diag
   have hbdd : DerivedCategoryB.IsBoundedBelow
       ((quasiCoherentDerivedPullback' D.proj).obj
@@ -208,14 +208,14 @@ section DualIso
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left)) (D : f.left.DiagonalOpen) [Flat f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f.left)) [Flat f.left]
 
 /-- `Δ_*𝒪_X` in `D(𝒪_W)` is `Ri_*𝒪_X` for the exact functor `i_*`, at the standard model. -/
 def diagonalObjectIso :
     D.diagonalObject ≅
       (modulePushforward (Stacks.Duality.closedQuotient D.diag).i).mapDerivedCategory.obj
-        (RingedSite.derivedStructureSheaf
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf
           (Stacks.SheafOfModules.ringedSite (Stacks.Duality.closedQuotient D.diag).Z.sheaf)) :=
   (DerivedCategory.singleFunctor _ 0).mapIso (modulePushforwardUnitIso D.diag).symm ≪≫
     ((modulePushforward (Stacks.Duality.closedQuotient D.diag).i).mapDerivedCategorySingleFunctor
@@ -226,7 +226,7 @@ small model (`nonempty_derivedSheafHomExactSupport_pullbackProj_iso`). -/
 theorem nonempty_derivedSheafHomExactSupport_derivedPullbackProj_iso :
     Nonempty ((Stacks.Duality.closedQuotient D.diag).derivedSheafHomExactSupport.obj
         (D.derivedPullbackProj (relativeDualizingComplexObj f j)) ≅
-      RingedSite.derivedStructureSheaf
+      AlgebraicGeometry.RingedSite.derivedStructureSheaf
         (Stacks.SheafOfModules.ringedSite (Stacks.Duality.closedQuotient D.diag).Z.sheaf)) := by
   obtain ⟨χ⟩ := nonempty_derivedSheafHomExactSupport_pullbackProj_iso f j D
   exact ⟨(Stacks.Injectives.grothendieckModelEquiv (SheafOfModules.{u}
@@ -260,8 +260,8 @@ section Main
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f.left)) [Flat f.left]
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) [Flat f.left]
 
 /-- **Stacks Project, Tag 0E9W.** In Situation 48.16.1 (`S` Noetherian), let
 `f : X ⟶ Y` be a flat morphism of `FTS S`, with `f^!` computed at any compactification `j`. Then
@@ -270,12 +270,12 @@ variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
 immersion `Δ : X ⟶ W` there is `ξ : Δ_*𝒪_X ⟶ L pr₁^* f^!𝒪_Y|_W` making `(f^!𝒪_Y, ξ)` a relative
 dualizing complex. -/
 @[stacks 0E9W]
-theorem exists_isRelativeDualizingComplex_upperShriek (D : f.left.DiagonalOpen) :
+theorem exists_isRelativeDualizingComplex_upperShriek (D : (AlgebraicGeometry.Scheme.Hom.DiagonalOpen f.left)) :
     letI := locallyOfFinitePresentation_left f
     ∃ ξ : D.diagonalObject ⟶ D.derivedPullbackProj (relativeDualizingComplexObj f j),
-      Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f.left
-        (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)) D
+      AlgebraicGeometry.Scheme.Hom.IsRelativeDualizingComplex.{u + 1, u} f.left
+        (AlgebraicGeometry.RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+          (AlgebraicGeometry.RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)) D
         (relativeDualizingComplexObj f j) ξ := by
   let := locallyOfFinitePresentation_left f
   obtain ⟨ψ⟩ := nonempty_diagonalObject_iso_derivedSheafHom f j D

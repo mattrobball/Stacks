@@ -96,6 +96,7 @@ is `Polynomial.derivative` and the computation is exactly `Polynomial.integral` 
 * [Stacks 0FKG](https://stacks.math.columbia.edu/tag/0FKG), the de Rham differentials
 -/
 
+namespace Stacks
 open CategoryTheory Polynomial
 
 open scoped TensorProduct
@@ -193,6 +194,7 @@ theorem derivative_surjective : Function.Surjective (derivative (R := A)) :=
 end Polynomial
 
 namespace exteriorPower
+open scoped _root_.exteriorPower
 
 variable {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
   [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [Module S N]
@@ -202,37 +204,38 @@ variable {R S M N : Type*} [CommRing R] [CommRing S] [Algebra R S]
 over an `R`-algebra `S`.  Unlike `exteriorPower.map` the two exterior powers are taken over
 different rings; the map is `R`-linear only. -/
 def mapTower (n : ℕ) (f : M →ₗ[R] N) : ⋀[R]^n M →ₗ[R] ⋀[S]^n N :=
-  alternatingMapLinearEquiv
-    (({ (ιMulti S n (M := N)).toMultilinearMap.restrictScalars R with
-        map_eq_zero_of_eq' := fun v _ _ h hij ↦ (ιMulti S n).map_eq_zero_of_eq v h hij } :
+  exteriorPower.alternatingMapLinearEquiv
+    (({ (exteriorPower.ιMulti S n (M := N)).toMultilinearMap.restrictScalars R with
+        map_eq_zero_of_eq' := fun v _ _ h hij ↦ (exteriorPower.ιMulti S n).map_eq_zero_of_eq v h hij } :
       N [⋀^Fin n]→ₗ[R] ⋀[S]^n N).compLinearMap f)
 
 /-- `exteriorPower.mapTower` sends `v₁ ∧ ⋯ ∧ vₙ` to `f v₁ ∧ ⋯ ∧ f vₙ`. -/
 @[simp]
 theorem mapTower_ιMulti (n : ℕ) (f : M →ₗ[R] N) (v : Fin n → M) :
-    mapTower n f (ιMulti R n v) = ιMulti S n fun i ↦ f (v i) :=
-  alternatingMapLinearEquiv_apply_ιMulti _ _
+    mapTower n f (exteriorPower.ιMulti R n v) = exteriorPower.ιMulti S n fun i ↦ f (v i) :=
+  exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ _
 
 end exteriorPower
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 universe u
 
 /-- Linear maps on `Ω[A⁄R]` agreeing on every `d a` are equal. -/
 private theorem linearMap_ext_D {R A M : Type*} [CommRing R] [CommRing A] [Algebra R A]
     [AddCommGroup M] [Module A M] {f g : Ω[A⁄R] →ₗ[A] M}
-    (h : ∀ a, f (D R A a) = g (D R A a)) : f = g :=
-  LinearMap.ext_on (span_range_derivation R A) (by rintro _ ⟨a, rfl⟩; exact h a)
+    (h : ∀ a, f (KaehlerDifferential.D R A a) = g (KaehlerDifferential.D R A a)) : f = g :=
+  LinearMap.ext_on (KaehlerDifferential.span_range_derivation R A) (by rintro _ ⟨a, rfl⟩; exact h a)
 
 /-- `R`-linear maps on `⋀[A]^p Ω[A⁄R]` agreeing on every `b₀ • d b₁ ∧ ⋯ ∧ d b_p` are equal. -/
 private theorem exteriorPower_ext_smul_ιMulti_D {R A M : Type*} [CommRing R] [CommRing A]
     [Algebra R A] [AddCommGroup M] [Module R M] {p : ℕ} {f g : ⋀[A]^p (Ω[A⁄R]) →ₗ[R] M}
     (h : ∀ b : Fin (p + 1) → A,
-      f (b 0 • exteriorPower.ιMulti A p fun i ↦ D R A (b i.succ)) =
-        g (b 0 • exteriorPower.ιMulti A p fun i ↦ D R A (b i.succ))) : f = g :=
-  LinearMap.ext_on (Crystalline.span_range_smul_ιMulti_eq_top (R := R) (D R A)
-    (span_range_derivation R A) p) (by rintro _ ⟨b, rfl⟩; exact h b)
+      f (b 0 • exteriorPower.ιMulti A p fun i ↦ KaehlerDifferential.D R A (b i.succ)) =
+        g (b 0 • exteriorPower.ιMulti A p fun i ↦ KaehlerDifferential.D R A (b i.succ))) : f = g :=
+  LinearMap.ext_on (Crystalline.span_range_smul_ιMulti_eq_top (R := R) (KaehlerDifferential.D R A)
+    (KaehlerDifferential.span_range_derivation R A) p) (by rintro _ ⟨b, rfl⟩; exact h b)
 
 section DegreeZero
 
@@ -242,11 +245,11 @@ variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 through the canonical identifications `⋀[B]^0 M ≅ B` and `⋀[B]^1 M ≅ M`. -/
 theorem oneEquiv_deRhamDifferential_zero (ξ : ⋀[B]^0 (Ω[B⁄A])) :
     exteriorPower.oneEquiv B (Ω[B⁄A]) (deRhamDifferential (A := A) 0 ξ) =
-      D A B (exteriorPower.zeroEquiv B (Ω[B⁄A]) ξ) := by
+      KaehlerDifferential.D A B (exteriorPower.zeroEquiv B (Ω[B⁄A]) ξ) := by
   refine LinearMap.congr_fun (exteriorPower_ext_smul_ιMulti_D
     (f := (exteriorPower.oneEquiv B (Ω[B⁄A])).toLinearMap.restrictScalars A ∘ₗ
       deRhamDifferential (A := A) 0)
-    (g := (D A B).toLinearMap ∘ₗ
+    (g := (KaehlerDifferential.D A B).toLinearMap ∘ₗ
       (exteriorPower.zeroEquiv B (Ω[B⁄A])).toLinearMap.restrictScalars A) fun b ↦ ?_) ξ
   simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply,
     LinearEquiv.coe_toLinearMap, deRhamDifferential_smul_ιMulti_D, map_smul,
@@ -262,14 +265,14 @@ variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [
 exterior power of `KaehlerDifferential.map R R A B`, taken over `A` on the source and over `B`
 on the target. -/
 def mapExteriorPower (p : ℕ) : ⋀[A]^p (Ω[A⁄R]) →ₗ[A] ⋀[B]^p (Ω[B⁄R]) :=
-  exteriorPower.mapTower p (map R R A B)
+  exteriorPower.mapTower p (KaehlerDifferential.map R R A B)
 
 /-- `KaehlerDifferential.mapExteriorPower` sends `ω₁ ∧ ⋯ ∧ ω_p` to the wedge product of the
 images of the `ωᵢ` under `KaehlerDifferential.map R R A B`. -/
 @[simp]
 theorem mapExteriorPower_ιMulti (p : ℕ) (ω : Fin p → Ω[A⁄R]) :
     mapExteriorPower R A B p (exteriorPower.ιMulti A p ω) =
-      exteriorPower.ιMulti B p fun i ↦ map R R A B (ω i) :=
+      exteriorPower.ιMulti B p fun i ↦ KaehlerDifferential.map R R A B (ω i) :=
   exteriorPower.mapTower_ιMulti _ _ _
 
 /-- The maps `Ω^p_{A/R} → Ω^p_{B/R}` induced by a tower `A → B` commute with the de Rham
@@ -285,7 +288,7 @@ theorem mapExteriorPower_deRhamDifferential (p : ℕ) (ω : ⋀[A]^p (Ω[A⁄R])
     simp only [LinearMap.coe_comp, LinearMap.coe_restrictScalars, Function.comp_apply]
     rw [deRhamDifferential_smul_ιMulti_D p b, mapExteriorPower_ιMulti, map_smul,
       mapExteriorPower_ιMulti]
-    simp only [map_D]
+    simp only [KaehlerDifferential.map_D]
     simpa only [algebraMap_smul] using
       (deRhamDifferential_smul_ιMulti_D (A := R) (B := B) p fun i ↦ algebraMap A B (b i)).symm
   exact LinearMap.congr_fun key ω
@@ -309,7 +312,7 @@ end KaehlerDifferential
 
 namespace PolynomialDeRham
 
-open KaehlerDifferential
+open KaehlerDifferential _root_.KaehlerDifferential
 
 universe u
 
@@ -334,24 +337,24 @@ local instance isScalarTowerEvalZero : IsScalarTower R A[X] A :=
 
 /-- On differentials the inclusion sends `d a` to `d a`, the constant polynomial. -/
 @[simp]
-theorem map_incl_D (a : A) : map R R A A[X] (D R A a) = D R A[X] (C a) := by
+theorem map_incl_D (a : A) : KaehlerDifferential.map R R A A[X] (D R A a) = D R A[X] (C a) := by
   rw [map_D]
   simp
 
 /-- On differentials evaluation at `0` sends `d g` to `d g(0)`. -/
 @[simp]
-theorem map_evalZero_D (q : A[X]) : map R R A[X] A (D R A[X] q) = D R A (q.eval 0) := by
+theorem map_evalZero_D (q : A[X]) : KaehlerDifferential.map R R A[X] A (D R A[X] q) = D R A (q.eval 0) := by
   rw [map_D, algebraMap_polynomial_apply]
 
 /-- Evaluation at `0` kills `dX`. -/
 @[simp]
-theorem map_evalZero_D_X : map R R A[X] A (D R A[X] (X : A[X])) = 0 := by
+theorem map_evalZero_D_X : KaehlerDifferential.map R R A[X] A (D R A[X] (X : A[X])) = 0 := by
   rw [map_evalZero_D, eval_X, map_zero]
 
 /-- Evaluation at `0` retracts `Ω[A⁄R] → Ω[A[X]⁄R]`. -/
-theorem map_evalZero_map (ω : Ω[A⁄R]) : map R R A[X] A (map R R A A[X] ω) = ω := by
+theorem map_evalZero_map (ω : Ω[A⁄R]) : KaehlerDifferential.map R R A[X] A (KaehlerDifferential.map R R A A[X] ω) = ω := by
   refine LinearMap.congr_fun (linearMap_ext_D
-    (f := (map R R A[X] A).restrictScalars A ∘ₗ map R R A A[X]) (g := LinearMap.id) fun a ↦ ?_) ω
+    (f := (KaehlerDifferential.map R R A[X] A).restrictScalars A ∘ₗ KaehlerDifferential.map R R A A[X]) (g := LinearMap.id) fun a ↦ ?_) ω
   simp [algebraMap_polynomial_apply]
 
 /-- Evaluation at `0` retracts `Ω^p_{A/R} → Ω^p_{A[X]/R}` in every degree. -/
@@ -398,9 +401,9 @@ theorem pderivX_D_X : pderivX R A (D R A[X] (X : A[X])) = 1 := by
 
 /-- The `dX`-component of a form pulled back from `Ω[A⁄R]` vanishes. -/
 @[simp]
-theorem pderivX_map_incl (ω : Ω[A⁄R]) : pderivX R A (map R R A A[X] ω) = 0 := by
+theorem pderivX_map_incl (ω : Ω[A⁄R]) : pderivX R A (KaehlerDifferential.map R R A A[X] ω) = 0 := by
   refine LinearMap.congr_fun (linearMap_ext_D
-    (f := (pderivX R A).restrictScalars A ∘ₗ map R R A A[X]) (g := 0) fun a ↦ ?_) ω
+    (f := (pderivX R A).restrictScalars A ∘ₗ KaehlerDifferential.map R R A A[X]) (g := 0) fun a ↦ ?_) ω
   simp
 
 /-- `g ↦ g dX` is split by the `dX`-component, so `A[X] dX` is a free rank-one summand of
@@ -486,9 +489,9 @@ theorem coeffProj_D_X : coeffProj R A (D R A[X] (X : A[X])) = 0 := by
 /-- The coefficient component of a form `ω` pulled back from `Ω[A⁄R]` is `1 ⊗ ω`. -/
 @[simp]
 theorem coeffProj_map (ω : Ω[A⁄R]) :
-    coeffProj R A (map R R A A[X] ω) = (1 : A[X]) ⊗ₜ[A] ω := by
+    coeffProj R A (KaehlerDifferential.map R R A A[X] ω) = (1 : A[X]) ⊗ₜ[A] ω := by
   refine LinearMap.congr_fun (linearMap_ext_D
-    (f := (coeffProj R A).restrictScalars A ∘ₗ map R R A A[X])
+    (f := (coeffProj R A).restrictScalars A ∘ₗ KaehlerDifferential.map R R A A[X])
     (g := TensorProduct.mk A A[X] (Ω[A⁄R]) 1) fun a ↦ ?_) ω
   simp
 
@@ -593,14 +596,14 @@ variable [Algebra ℚ A]
 /-- Over a `ℚ`-algebra every relative `1`-form of `A[X]` over `A` is exact, since every
 polynomial has an antiderivative. -/
 theorem surjective_D_polynomial : Function.Surjective (D A A[X]) := fun ω ↦
-  ⟨integral (polynomialEquiv A ω), (polynomialEquiv A).injective <| by
-    rw [polynomialEquiv_D, derivative_integral]⟩
+  ⟨Polynomial.integral (polynomialEquiv A ω), (polynomialEquiv A).injective <| by
+    rw [polynomialEquiv_D, Polynomial.derivative_integral]⟩
 
 /-- Over a `ℚ`-algebra a polynomial has vanishing relative differential exactly when it is
 constant. -/
 theorem D_polynomial_eq_zero_iff (q : A[X]) : D A A[X] q = 0 ↔ q = C (q.coeff 0) := by
   rw [← (polynomialEquiv A).map_eq_zero_iff, polynomialEquiv_D]
-  exact ⟨eq_C_coeff_zero_of_derivative_eq_zero, fun h ↦ by rw [h]; simp⟩
+  exact ⟨Polynomial.eq_C_coeff_zero_of_derivative_eq_zero, fun h ↦ by rw [h]; simp⟩
 
 /-- Over a `ℚ`-algebra every differential of `Ω^•_{A[X]/A}` is surjective: in degree zero because
 every polynomial has an antiderivative, and in higher degrees because the target vanishes. -/
@@ -665,3 +668,6 @@ def kerDeRhamDifferentialPolynomialZeroEquiv :
 end Relative
 
 end PolynomialDeRham
+end
+end
+end Stacks

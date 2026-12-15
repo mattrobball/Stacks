@@ -36,7 +36,7 @@ namespace Stacks.SheafOfModules
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable {Y : RingedSite.{u, v, w}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [HasSheafify Y.J AddCommGrpCat.{w}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
 
@@ -49,8 +49,8 @@ theorem isFlat_free_of_anyIndex (I : Type w) :
     fun _ => DerivedTensorProduct.isFlat_unit
 
 /-- **A retract of a finite biproduct of copies of `O` is flat.** -/
-theorem isFlat_of_isRetractOfFiniteFree (F : RingedSite.Modules.{u, v, w} Y)
-    (hF : IsRetractOfFiniteFree
+theorem isFlat_of_isRetractOfFiniteFree (F : AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y)
+    (hF : CategoryTheory.IsRetractOfFiniteFree
       (_root_.SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) F) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := Y.O) F := by
   obtain ⟨n, i, r, hir⟩ := hF
@@ -64,7 +64,7 @@ variable [∀ U : Y.C, HasSheafify (Y.J.over U) AddCommGrpCat.{w}]
 attribute [local instance] sliceHasSheafify sliceWEqualsLocallyBijective
 
 /-- **A sheaf of modules which is locally free of finite rank is flat.** -/
-theorem isFlat_of_isLocallyFreeData (M : RingedSite.Modules.{u, v, w} Y)
+theorem isFlat_of_isLocallyFreeData (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y)
     (q : _root_.SheafOfModules.LocalGeneratorsData.{u} M) [q.IsLocallyFreeData]
     (hq : ∀ i, Finite (q.generators i).I) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := Y.O) M := by
@@ -75,7 +75,7 @@ theorem isFlat_of_isLocallyFreeData (M : RingedSite.Modules.{u, v, w} Y)
     (isFlat_free_of_anyIndex (Y := Y.over (q.X i)) (q.generators i).I)
 
 /-- **A sheaf of modules which is finite locally free of an integer rank is flat.** -/
-theorem isFlat_of_isFiniteLocallyFreeOfIntRank (M : RingedSite.Modules.{u, v, w} Y) {r : ℤ}
+theorem isFlat_of_isFiniteLocallyFreeOfIntRank (M : AlgebraicGeometry.RingedSite.Modules.{u, v, w} Y) {r : ℤ}
     (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfIntRank.{w, v, u} M r) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{v, u, w, w} (O := Y.O) M := by
   obtain ⟨q, hq, hn⟩ := hM

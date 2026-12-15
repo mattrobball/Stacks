@@ -18,9 +18,10 @@ of finite type.
   finite type.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -36,12 +37,13 @@ end Algebra
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 section Geometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS}
 
@@ -68,3 +70,4 @@ end Geometry
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

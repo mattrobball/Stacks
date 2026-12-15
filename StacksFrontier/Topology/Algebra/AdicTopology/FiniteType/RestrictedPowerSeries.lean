@@ -32,6 +32,7 @@ cofinal family.  Their equivalence is proved in
 * [Stacks Project, Tag 0ANU](https://stacks.math.columbia.edu/tag/0ANU)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -286,3 +287,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

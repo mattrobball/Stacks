@@ -10,20 +10,22 @@ a representative of the class of the inclusion of the fibre (Tag 0B3V), also whe
 `(u ∘ h ∘ f')^*ℰ ≅ (v ∘ f')^* g^*ℰ`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
 variable {T : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj)
 variable {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X) {T' : BigFppfOver B S hS}
 variable (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T) (hvh : v ≫ g.hom = yoneda.map h ≫ u)
-variable (hE : E.IsQuasicoherentOnSite)
+variable (hE : (SheafOfModules.IsQuasicoherentOnSite E))
 variable (hb' : SymmetricAlgebraBounded X' ((modulePullback B S hS g).obj E))
 
 include u h hE hb' in
@@ -475,3 +477,4 @@ theorem overQuotient_pointBundleSection_twoSpace_transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

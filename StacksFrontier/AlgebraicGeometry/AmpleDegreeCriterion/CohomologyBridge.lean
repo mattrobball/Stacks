@@ -57,15 +57,17 @@ comparison isomorphism is stated over needs no lemma of its own.
 * [Stacks Project, Tag 01E3](https://stacks.math.columbia.edu/tag/01E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Limits Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- **The two spellings of `Hⁿ(X, ℱ)` are the same abelian group.** The `k`-module of
 `AlgebraicGeometry.cohomologyOverField` and the group of `Hgroup` are identified by the
@@ -86,7 +88,7 @@ public theorem cohomologyOverFieldMap_apply {F G : X.Modules} (φ : F ⟶ G) (n 
 
 /-- The module-valued cohomology functor with the module structure forgotten, which is the
 source of the comparison isomorphism. -/
-public abbrev derivedSectionsForget (X : Scheme.{u}) (n : ℕ) :=
+public abbrev derivedSectionsForget (X : AlgebraicGeometry.Scheme.{u}) (n : ℕ) :=
   (SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n ⋙
     forget₂ (ModuleCat.{u} ↑(X.ringCatSheaf.obj.obj (op (⊤ : X.Opens)))) AddCommGrpCat.{u}
 
@@ -151,3 +153,4 @@ public theorem surjective_hfunctorMap_of_surjective_cohomologyOverFieldMap {F G 
 end AlgebraicGeometry
 
 end
+end Stacks

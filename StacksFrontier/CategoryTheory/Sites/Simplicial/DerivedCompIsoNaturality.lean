@@ -28,9 +28,10 @@ map `g_{n!}ℤ ⟶ g_{m!}ℤ` acts in the middle of that conjugation.
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -169,3 +170,4 @@ end WhiskerRight
 end CategoryTheory
 
 end
+end Stacks

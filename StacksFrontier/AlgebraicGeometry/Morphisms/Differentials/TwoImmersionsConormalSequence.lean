@@ -83,7 +83,7 @@ the stalkwise proof of exactness at `𝒞_{Z/X}` is an instance of.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

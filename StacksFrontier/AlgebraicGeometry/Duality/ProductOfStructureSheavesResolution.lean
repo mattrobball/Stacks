@@ -84,7 +84,7 @@ lemma exact_sections_cocomplex (W : Y.Opens) (hW : IsAffineOpen W) (n : ℕ)
     (y : (R0.cocomplex.X (n + 1)).val.obj (op W))
     (hy : (R0.cocomplex.d (n + 1) (n + 2)).val.app (op W) y = 0) :
     ∃ x : (R0.cocomplex.X n).val.obj (op W), (R0.cocomplex.d n (n + 1)).val.app (op W) x = y := by
-  have hz := isZero_rightDerived_evaluation_of_isAffineOpen Y
+  have hz := AlgebraicGeometry.isZero_rightDerived_evaluation_of_isAffineOpen Y
     (SheafOfModules.unit Y.ringCatSheaf) W hW (n + 1) (Nat.succ_pos n)
   have h2 := hz.of_iso (R0.isoRightDerivedObj
     (SheafOfModules.evaluation Y.ringCatSheaf (op W)) (n + 1)).symm

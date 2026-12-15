@@ -24,6 +24,7 @@ transition map has locally nilpotent kernel the kernels of the projections are w
 definition, and hence the limit is weakly admissible.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -164,7 +165,7 @@ noncomputable def quotientEquiv (ht : ∀ n, Function.Surjective (t n)) (n : ℕ
 of a projection is topologically nilpotent: a power of it dies in the next ring of the sequence,
 a power of that one in the one after, and so on. -/
 theorem isTopologicallyNilpotent_of_mem_ker
-    (hnil : ∀ n, (RingHom.ker (t n)).LocallyNilpotent) {n : ℕ} {a : SequentialLimit t}
+    (hnil : ∀ n, (Stacks.Ideal.LocallyNilpotent (RingHom.ker (t n)))) {n : ℕ} {a : SequentialLimit t}
     (ha : a ∈ RingHom.ker (proj t n)) : IsTopologicallyNilpotent a := by
   have hstep : ∀ m p : ℕ, a ^ p ∈ RingHom.ker (proj t m) →
       ∃ q, a ^ q ∈ RingHom.ker (proj t (m + 1)) := by
@@ -237,13 +238,13 @@ theorem completeSpace_and_t2Space :
 
 /-- If the kernel of each transition map is locally nilpotent, the kernel of each projection is
 a weak ideal of definition. -/
-theorem isWeakIdealOfDefinition_ker (hnil : ∀ n, (RingHom.ker (t n)).LocallyNilpotent) (n : ℕ) :
+theorem isWeakIdealOfDefinition_ker (hnil : ∀ n, (Stacks.Ideal.LocallyNilpotent (RingHom.ker (t n)))) (n : ℕ) :
     TopologicalRing.IsWeakIdealOfDefinition (RingHom.ker (proj t n)) :=
   ⟨isOpen_ker t n, fun _ ha ↦ isTopologicallyNilpotent_of_mem_ker t hnil ha⟩
 
 /-- The inverse limit of a sequence of rings whose transition maps have locally nilpotent
 kernels is weakly admissible. -/
-theorem isWeaklyAdmissible (hnil : ∀ n, (RingHom.ker (t n)).LocallyNilpotent) :
+theorem isWeaklyAdmissible (hnil : ∀ n, (Stacks.Ideal.LocallyNilpotent (RingHom.ker (t n)))) :
     TopologicalRing.IsWeaklyAdmissible (SequentialLimit t) :=
   ⟨⟨RingHom.ker (proj t 0), isWeakIdealOfDefinition_ker t hnil 0⟩,
     (completeSpace_and_t2Space t).1, (completeSpace_and_t2Space t).2⟩
@@ -253,3 +254,4 @@ end SequentialLimit
 end TopologicalRing
 
 end
+end Stacks

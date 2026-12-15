@@ -60,9 +60,10 @@ category by accident. A reader using this instance is working in the standard de
 * [Stacks Project, Tag 01BY](https://stacks.math.columbia.edu/tag/01BY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 attribute [local instance] HasDerivedCategory.standard
@@ -70,6 +71,7 @@ attribute [local instance] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`D^b_{Coh}(𝒪_X)` is a triangulated subcategory of `D(𝒪_X)`.** The objects of `D(𝒪_X)` that
 are cohomologically bounded with coherent cohomology sheaves are closed under the operations of
@@ -82,10 +84,11 @@ coherent sheaves of modules, [Stacks, Tag 01BY] (5), which
 
 The derived category here is the one for `HasDerivedCategory.standard`; see the note in the
 module documentation on why that choice is pinned rather than quantified over. -/
-public instance isTriangulated_boundedCoherentDerived (X : Scheme.{u}) :
+public instance isTriangulated_boundedCoherentDerived (X : AlgebraicGeometry.Scheme.{u}) :
     (boundedCoherentDerived X).IsTriangulated :=
   DerivedCategoryB.isTriangulated_derivedCategoryBBounded _
 
 end AlgebraicGeometry
 
 end
+end Stacks

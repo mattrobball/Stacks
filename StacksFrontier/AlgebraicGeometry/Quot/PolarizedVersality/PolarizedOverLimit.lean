@@ -31,18 +31,20 @@ preservation (`Deformation.Artin.DescentObj`, `Deformation.Artin.DescentHom`,
 * [Stacks Project, Tag 0D1N](https://stacks.math.columbia.edu/tag/0D1N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Deformation.Artin
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
 
 namespace AlgebraicGeometry.PolarizedVersality.PolarizedOver
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T : Scheme.{u}}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T : AlgebraicGeometry.Scheme.{u}}
   {hT' : B.Contains T} (hT : IsTerminal (B.obj hT'))
 
 /-- An object of the big fppf site of `S`, read over the terminal base. -/
@@ -54,7 +56,7 @@ terminal base. -/
 theorem polarizedSliceProjection_obj_eq {x : Family B S hS} {V : BigFppfOver B S hS}
     (hx : (projection B S hS).obj x = V) :
     (polarizedSliceProjection B hT' hT).obj x.polarized = (toTerminal hT).obj V :=
-  (polarizedProjection B).sliceAtTerminal_obj_eq hT (congrArg Comma.left hx)
+  (CategoryTheory.Functor.sliceAtTerminal_obj_eq (polarizedProjection B) hT (congrArg Comma.left hx))
 
 /-- A morphism of polarized families between objects of `S-𝒫olarized` lying over `V` and `W`
 lies over a morphism between `V` and `W` read over the terminal base as soon as it lies over its
@@ -64,7 +66,7 @@ theorem isHomLift_slice {V W : BigFppfOver B S hS}
     (φ : x.polarized ⟶ y.polarized) (hx : (projection B S hS).obj x = V)
     (hy : (projection B S hS).obj y = W) (h : (polarizedProjection B).IsHomLift g.left φ) :
     (polarizedSliceProjection B hT' hT).IsHomLift g φ :=
-  isHomLift_sliceAtTerminal_of_left (polarizedProjection B) hT g φ
+  CategoryTheory.Functor.isHomLift_sliceAtTerminal_of_left (polarizedProjection B) hT g φ
     (polarizedSliceProjection_obj_eq hT hx) (polarizedSliceProjection_obj_eq hT hy) h
 
 /-- The object of `S-𝒫olarized` over `V` given by an object of `𝒫olarized` over `V` read over the
@@ -106,7 +108,7 @@ theorem descentObj_of_slice
   obtain ⟨i, xi, δ, hδ⟩ := h (toSliceFiber hT x)
   let xi' := liftFiber hT (V := D.obj i) xi
   exact ⟨i, xi', liftHom x.property xi'.property (c.π.app i) δ
-      (isHomLift_left_of_sliceAtTerminal _ hT _ δ hδ),
+      (CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal _ hT _ δ hδ),
     isHomLift_liftHom _ _ _ _ _⟩
 
 /-- Descent of vertical morphisms passes from `𝒫olarized` to `S-𝒫olarized`. -/
@@ -128,11 +130,11 @@ theorem descentHom_of_slice
   let xk' := liftFiber hT (V := D.obj k) xk
   let yk' := liftFiber hT (V := D.obj k) yk
   refine ⟨k, s, xk', yk',
-    liftHom xk'.property xi.property (D.map s) dx (isHomLift_left_of_sliceAtTerminal _ hT _ dx h1),
-    liftHom yk'.property yi.property (D.map s) dy (isHomLift_left_of_sliceAtTerminal _ hT _ dy h2),
-    liftHom x.property xk'.property (c.π.app k) δk (isHomLift_left_of_sliceAtTerminal _ hT _ δk h3),
+    liftHom xk'.property xi.property (D.map s) dx (CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal _ hT _ dx h1),
+    liftHom yk'.property yi.property (D.map s) dy (CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal _ hT _ dy h2),
+    liftHom x.property xk'.property (c.π.app k) δk (CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal _ hT _ δk h3),
     liftHom xk'.property yk'.property (𝟙 (D.obj k)) ψ
-        (isHomLift_left_of_sliceAtTerminal _ hT _ ψ h4),
+        (CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal _ hT _ ψ h4),
     isHomLift_liftHom _ _ _ _ _, isHomLift_liftHom _ _ _ _ _, isHomLift_liftHom _ _ _ _ _,
     isHomLift_liftHom _ _ _ _ _, PolarizedFamilyOver.Hom.ext e1, PolarizedFamilyOver.Hom.ext e2⟩
 
@@ -154,7 +156,7 @@ theorem descentEq_of_slice
       (congrArg PolarizedFamilyOver.Hom.polarizedHom hδψ)
   let xk' := liftFiber hT (V := D.obj k) xk
   exact ⟨k, s, xk',
-    liftHom xk'.property xi.property (D.map s) dx (isHomLift_left_of_sliceAtTerminal _ hT _ dx h1),
+    liftHom xk'.property xi.property (D.map s) dx (CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal _ hT _ dx h1),
     isHomLift_liftHom _ _ _ _ _, PolarizedFamilyOver.Hom.ext e⟩
 
 variable (B S hS) in
@@ -162,8 +164,8 @@ variable (B S hS) in
 theorem isLimitPreserving_stack :
     IsLimitPreserving.{u, u, u, u + 1, u} B S hS (stack B S hS) := by
   intro I _ _ D c hc
-  have hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))) := by
-    change (Spec (CommRingCat.of (ULift.{u} ℤ))).size < B.cutoff
+  have hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) := by
+    change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ)))) < B.cutoff
     rw [Scheme.size_Spec]
     simpa using B.aleph0_lt_cutoff
   let hT := isTerminal_obj_specULiftZ B hZ
@@ -172,7 +174,7 @@ theorem isLimitPreserving_stack :
   have hc' : IsLimit ((BigAffineFppf.toScheme B _ hZ).mapCone (Φa.mapCone c)) := hc
   let : (polarizedSliceProjection B hZ hT).IsFibered :=
     (polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal hT).isFibered
-  have hp : (polarizedSliceProjection B hZ hT).IsFiberedInGroupoids :=
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids (polarizedSliceProjection B hZ hT)) :=
     polarizedProjection_isFiberedInGroupoids_unconditional.sliceAtTerminal hT
   have h0 : (colimitComparison (polarizedSliceProjection B hZ hT)
       ((D ⋙ BigAffineFppf.inclusion B S hS) ⋙ toTerminal hT)
@@ -197,3 +199,4 @@ theorem isLimitPreserving_stack :
 end AlgebraicGeometry.PolarizedVersality.PolarizedOver
 
 end
+end Stacks

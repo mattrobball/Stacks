@@ -77,7 +77,7 @@ theorem bivariantDivisorBaseChangeIso_hom_comp_structureMorphism {S X Y T : Sche
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) :
     (bivariantDivisorBaseChangeIso f g L s).hom ≫
-        ((Stacks.Divisors.zeroScheme (pullback f g)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
           ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
           pullback.fst f g ≫ sX) =
@@ -156,7 +156,7 @@ theorem chowGroupRestrict_sum_properChowPushforward {Z : Scheme.{u}} (sZ : Z ⟶
     [LocallyOfFiniteType sZ] {I : Type*} [Fintype I] {W : I → Scheme.{u}}
     (s : ∀ i, W i ⟶ C.S) [∀ i, LocallyOfFiniteType (s i)] (m : ∀ i, W i ⟶ Z)
     [∀ i, IsOpenImmersion (m i)] [∀ i, IsProper (m i)] (hm : ∀ i, m i ≫ sZ = s i)
-    (hdisj : Pairwise fun i j ↦ Disjoint (Set.range (m i).base) (Set.range (m j).base))
+    (hdisj : _root_.Pairwise fun i j ↦ Disjoint (Set.range (m i).base) (Set.range (m j).base))
     (k : ℤ) (y : ∀ i, chowGroup C (s i) k) (j : I) :
     chowGroupRestrict C sZ (s j) (m j) (hm j) k
         (∑ i, properChowPushforward C (s i) sZ (m i) (hm i) k
@@ -251,7 +251,7 @@ structure BivariantChowClass (C : ChowSituation.{u}) {X Y : Scheme.{u}}
       (s : Γ(L, ⊤)) (k : ℤ) (α : chowGroup C (g ≫ sY) (k + 1)),
       properChowPushforward C
           (pullback.fst f ((Stacks.Divisors.zeroScheme Y' L s).subschemeι ≫ g) ≫ sX)
-          ((Stacks.Divisors.zeroScheme (pullback f g)
+          ((Stacks.Divisors.zeroScheme (Limits.pullback f g)
             ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
             (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι ≫
             pullback.fst f g ≫ sX)
@@ -309,7 +309,7 @@ the identity of the test scheme: pushforward along it carries the cap operation 
 morphism to the cap operation at `g`. -/
 theorem properChowPushforward_cap_of_eq (c : BivariantChowClass C sX sY f hf p) {T : Scheme.{u}}
     {g g' : T ⟶ Y} [LocallyOfFiniteType g] [LocallyOfFiniteType g'] (hg : g' = g)
-    (hgY : g ≫ sY = g' ≫ sY) (v : pullback f g' ⟶ pullback f g) [IsProper v]
+    (hgY : g ≫ sY = g' ≫ sY) (v : Limits.pullback f g' ⟶ Limits.pullback f g) [IsProper v]
     (hvfst : v ≫ pullback.fst f g = pullback.fst f g')
     (hvsnd : v ≫ pullback.snd f g = pullback.snd f g')
     (hv : v ≫ pullback.fst f g ≫ sX = pullback.fst f g' ≫ sX) (k : ℤ)
@@ -329,7 +329,7 @@ theorem cap_add (c : BivariantChowClass C sX sY f hf p) {T : Scheme.{u}} (g : T 
   classical
   let Z : ULift.{u} Bool → Scheme.{u} := fun _ ↦ T
   let ι : ∀ _ : ULift.{u} Bool, T ⟶ ∐ Z := fun i ↦ Sigma.ι Z i
-  let ν : (∐ Z) ⟶ T := Sigma.desc fun _ ↦ 𝟙 T
+  let ν : (∐ Z) ⟶ T := Limits.Sigma.desc fun _ ↦ 𝟙 T
   have hιν (i : ULift.{u} Bool) : ι i ≫ ν = 𝟙 T := Sigma.ι_comp_desc _ _
   have : ∀ i, IsOpenImmersion (ι i) := fun i ↦ inferInstanceAs (IsOpenImmersion (Sigma.ι Z i))
   have : ∀ i, IsClosedImmersion (ι i) := fun i ↦ isClosedImmersion_sigmaι Z i
@@ -368,7 +368,7 @@ theorem cap_add (c : BivariantChowClass C sX sY f hf p) {T : Scheme.{u}} (g : T 
     simp only [γ, map_sum]
     rw [hsum2, key, key]
     rfl
-  let m : ∀ i, pullback f (ι i ≫ ν ≫ g) ⟶ pullback f (ν ≫ g) := fun i ↦
+  let m : ∀ i, Limits.pullback f (ι i ≫ ν ≫ g) ⟶ Limits.pullback f (ν ≫ g) := fun i ↦
     bivariantBaseChangeMap f (ν ≫ g) (ι i)
   have hm (i : ULift.{u} Bool) : m i ≫ pullback.fst f (ν ≫ g) ≫ sX =
       pullback.fst f (ι i ≫ ν ≫ g) ≫ sX :=
@@ -377,9 +377,9 @@ theorem cap_add (c : BivariantChowClass C sX sY f hf p) {T : Scheme.{u}} (g : T 
       Set.range (m i).base = (pullback.snd f (ν ≫ g)).base ⁻¹' Set.range (ι i).base :=
     range_base_of_isPullback _ (m i) (ι i) _
       (isPullback_bivariantBaseChangeMap f (ν ≫ g) (ι i)).flip
-  have hdisjι : Pairwise fun i j ↦ Disjoint (Set.range (ι i).base) (Set.range (ι j).base) :=
+  have hdisjι : _root_.Pairwise fun i j ↦ Disjoint (Set.range (ι i).base) (Set.range (ι j).base) :=
     pairwise_disjoint_range_sigmaι Z
-  have hdisjm : Pairwise fun i j ↦ Disjoint (Set.range (m i).base) (Set.range (m j).base) :=
+  have hdisjm : _root_.Pairwise fun i j ↦ Disjoint (Set.range (m i).base) (Set.range (m j).base) :=
     fun i j hij ↦ by simpa only [hrange] using (hdisjι hij).preimage _
   have hdec : IsClopenDecomposition fun i ↦ (m i).opensRange :=
     isClopenDecomposition_of_isOpenImmersion_cover m
@@ -434,7 +434,7 @@ omit [LocallyOfFiniteType f] in
 /-- A morphism between two base changes of `f` making the defining square cartesian and lying
 over `X` is the canonical one. -/
 theorem eq_bivariantBaseChangeMap {T T' : Scheme.{u}} (g : T ⟶ Y) (h : T' ⟶ T)
-    (h' : pullback f (h ≫ g) ⟶ pullback f g)
+    (h' : Limits.pullback f (h ≫ g) ⟶ Limits.pullback f g)
     (sq : IsPullback (pullback.snd f (h ≫ g)) h' h (pullback.snd f g))
     (hfst : h' ≫ pullback.fst f g = pullback.fst f (h ≫ g)) :
     h' = bivariantBaseChangeMap f g h := by
@@ -448,17 +448,17 @@ map is the canonical identification of Remark 0B6Y. -/
 theorem eq_bivariantDivisorBaseChangeIso {T : Scheme.{u}} (g : T ⟶ Y) (L : T.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible T.sheaf.obj T.ringCatSheaf.property L]
     (s : Γ(L, ⊤))
-    (e : pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
-      (Stacks.Divisors.zeroScheme (pullback f g)
+    (e : Limits.pullback f ((Stacks.Divisors.zeroScheme T L s).subschemeι ≫ g) ≅
+      (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subscheme)
-    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (pullback f g)
+    (he : e.hom ≫ (Stacks.Divisors.zeroScheme (Limits.pullback f g)
         ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι =
       bivariantBaseChangeMap f g (Stacks.Divisors.zeroScheme T L s).subschemeι) :
     e = bivariantDivisorBaseChangeIso f g L s := by
   refine Iso.ext ?_
-  rw [← cancel_mono (Stacks.Divisors.zeroScheme (pullback f g)
+  rw [← cancel_mono (Stacks.Divisors.zeroScheme (Limits.pullback f g)
       ((Scheme.Modules.pullback (pullback.snd f g)).obj L)
       (AlgebraicGeometry.pullbackGlobalSections (pullback.snd f g) L s)).subschemeι, he,
     bivariantDivisorBaseChangeIso_hom_subschemeι]

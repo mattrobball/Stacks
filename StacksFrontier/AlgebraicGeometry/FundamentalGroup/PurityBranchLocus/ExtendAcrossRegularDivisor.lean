@@ -45,13 +45,15 @@ predicate [Stacks, Tag 0H2W] is stated with.
 * [Stacks Project, Lemma 10.106.3 (00NU)](https://stacks.math.columbia.edu/tag/00NU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0EYE.** Let `X` be a locally Noetherian scheme and let `D ⊆ X` be an
 effective Cartier divisor such that `D` is a regular scheme. Let `f : Y ⟶ X ∖ D` be a finite
@@ -65,17 +67,17 @@ open subscheme `D.support.compl`. -/
 regular effective Cartier divisor `D`; the special case `U = X ∖ D` of Tag 0H2W",
   sga "7 II 2.3.1" "Extension clause"]
 public theorem exists_finiteEtale_extension_of_isEffectiveCartierDivisor
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (D : X.IdealSheafData)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (D : X.IdealSheafData)
     (hD : Stacks.Divisors.IsEffectiveCartierDivisor D) (hDreg : IsRegular D.subscheme)
-    {Y : Scheme.{u}} (f : Y ⟶ D.support.compl) [IsFinite f] [Etale f]
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ D.support.compl) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hunr : Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne
-      (Scheme.Opens.ι D.support.compl) f) :
-    ∃ (Y' : Scheme.{u}) (p : Y' ⟶ X), IsFinite p ∧ Etale p ∧
-      ∃ e : pullback p (Scheme.Opens.ι D.support.compl) ≅ Y,
-        e.hom ≫ f = pullback.snd p (Scheme.Opens.ι D.support.compl) := by
+      (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) f) :
+    ∃ (Y' : AlgebraicGeometry.Scheme.{u}) (p : Y' ⟶ X), AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧
+      ∃ e : Limits.pullback p (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) ≅ Y,
+        e.hom ≫ f = pullback.snd p (AlgebraicGeometry.Scheme.Opens.ι D.support.compl) := by
   refine exists_finiteEtale_extension_of_isUnramifiedInCodimensionOne D.support.compl ?_ f hunr
     fun x hx ↦ ?_
-  · rw [DenseRange, Scheme.Opens.range_ι]
+  · rw [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact dense_of_isSchemeTheoreticallyDense _
       (Stacks.CartierAffineLocal.isSchemeTheoreticallyDense_supportCompl D hD)
   · have hxD : x ∈ D.support := by
@@ -88,3 +90,4 @@ public theorem exists_finiteEtale_extension_of_isEffectiveCartierDivisor
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -68,9 +68,10 @@ open.
 * [Stacks Project, Tag 0DYX](https://stacks.math.columbia.edu/tag/0DYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StacksRepresentableCFG
+open _root_.AlgebraicGeometry _root_.CategoryTheory StacksRepresentableCFG
 
 universe u
 
@@ -84,7 +85,7 @@ section ChartRestriction
 
 variable {X : Over (Spec (.of k))} {U V : X.left.Opens} (h : V ≤ U)
   {P Q : Type u} [CommRing P] [Algebra k P] [CommRing Q] [Algebra k Q]
-  (eU : Over.mk (U.ι ≫ X.hom) ≅ specOver k P) (eV : Over.mk (V.ι ≫ X.hom) ≅ specOver k Q)
+  (eU : Over.mk (U.ι ≫ X.hom) ≅ AlgebraicGeometry.specOver k P) (eV : Over.mk (V.ι ≫ X.hom) ≅ AlgebraicGeometry.specOver k Q)
 
 /-- The ring map `P → Q` of two charts `U ≅ Spec P` and `V ≅ Spec Q` of opens `V ≤ U`: the ring
 map whose spectrum is `Spec Q ≅ V ⊆ U ≅ Spec P`. -/
@@ -255,7 +256,7 @@ theorem isHomLift_chartRestrictLeftIso
         ((chartOverlap S).toFunctor.obj ((restrictLeft S).toFunctor.obj D))))
       ((chartRestrictLeftIso S).hom.app D) := by
   have := (chartEquivalenceOver (Λ := Λ) S.P₁ S.affine₁).isHomLift_unitIso_hom_app D
-  exact Functor.isHomLift_map_of_comp_eq
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
     (p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) _)
     (q := (ringDeformationCategoryOver Λ k S.P₁₂).p)
     (BasedFunctor.comp (restrictLeft S) (chartOverlap S)).w
@@ -270,7 +271,7 @@ theorem isHomLift_chartRestrictRightIso
         ((chartOverlap S).toFunctor.obj ((restrictRight S).toFunctor.obj D))))
       ((chartRestrictRightIso S).hom.app D) := by
   have := (chartEquivalenceOver (Λ := Λ) S.P₂ S.affine₂).isHomLift_unitIso_hom_app D
-  exact Functor.isHomLift_map_of_comp_eq
+  exact CategoryTheory.Functor.isHomLift_map_of_comp_eq
     (p := schemeDeformationCategoryProjection (Λ := Λ) (k := k) _)
     (q := (ringDeformationCategoryOver Λ k S.P₁₂).p)
     (BasedFunctor.comp (restrictRight S) (chartOverlap S)).w
@@ -282,14 +283,14 @@ theorem isHomLift_chartRestrictRightIso
 /-- The 2-fibre product `Def_{P₁} ×_{Def_{P₁₂}} Def_{P₂}` over `𝒞_Λ` of the deformation
 categories of the three coordinate rings, along the two restriction functors. -/
 abbrev RingChartDeformations :=
-  TwoFibreProductOver (ringDeformationCategoryOver Λ k S.P₁).p
+  CategoryTheory.TwoFibreProductOver (ringDeformationCategoryOver Λ k S.P₁).p
     (ringDeformationCategoryOver Λ k S.P₂).p (ringDeformationCategoryOver Λ k S.P₁₂).p
     (chartRestrictLeft S).toFunctor (chartRestrictRight S).toFunctor
 
 /-- The structure functor of `Def_{P₁} ×_{Def_{P₁₂}} Def_{P₂}` to `𝒞_Λ`. -/
 abbrev ringChartDeformationsProjection :
     RingChartDeformations S ⥤ ArtinianLocalAlgCat.{u, u, u} Λ k :=
-  TwoFibreProductOver.structureFunctor (ringDeformationCategoryOver Λ k S.P₁).p
+  CategoryTheory.TwoFibreProductOver.structureFunctor (ringDeformationCategoryOver Λ k S.P₁).p
     (ringDeformationCategoryOver Λ k S.P₂).p (ringDeformationCategoryOver Λ k S.P₁₂).p
     (chartRestrictLeft S).toFunctor (chartRestrictRight S).toFunctor
 
@@ -298,13 +299,13 @@ abbrev ringChartDeformationsProjection :
 the three corners. -/
 def chartMapCorners : TwoOpenDeformations (Λ := Λ) (k := k) S.X S.U₁ S.U₂ ⥤
     RingChartDeformations S :=
-  TwoFibreProductOver.mapCorners (chartLeft S).w (chartRight S).w (chartOverlap S).w
+  CategoryTheory.TwoFibreProductOver.mapCorners (chartLeft S).w (chartRight S).w (chartOverlap S).w
     (chartRestrictLeftIso S) (chartRestrictRightIso S) (isHomLift_chartRestrictLeftIso S)
     (isHomLift_chartRestrictRightIso S)
 
 /-- Passing from the opens to their coordinate rings is an equivalence. -/
 theorem isEquivalence_chartMapCorners : (chartMapCorners S).IsEquivalence :=
-  TwoFibreProductOver.isEquivalence_mapCorners (chartEquivalenceOver (Λ := Λ) S.P₁ S.affine₁)
+  CategoryTheory.TwoFibreProductOver.isEquivalence_mapCorners (chartEquivalenceOver (Λ := Λ) S.P₁ S.affine₁)
     (chartEquivalenceOver (Λ := Λ) S.P₂ S.affine₂)
     (chartEquivalenceOver (Λ := Λ) S.P₁₂ S.affine₁₂) (chartRestrictLeft S).w
     (chartRestrictRight S).w (chartRestrictLeftIso S) (chartRestrictRightIso S)
@@ -371,3 +372,4 @@ end GluingSituation
 end Deformation.Examples
 
 end
+end Stacks

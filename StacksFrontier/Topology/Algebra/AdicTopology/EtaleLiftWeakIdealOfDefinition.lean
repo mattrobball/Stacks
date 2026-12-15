@@ -58,6 +58,7 @@ equivalence on étale algebras and the pair is henselian.
 * [Stacks: Tag 0AMV](https://stacks.math.columbia.edu/tag/0AMV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 section LocallyNilpotent
@@ -71,7 +72,7 @@ The differences of the two maps on a finite set of algebra generators span a fin
 subideal of `J`, which is therefore nilpotent, and the two maps already agree modulo it. -/
 @[ega "0 19.10.2" "special case"]
 theorem AlgHom.ext_of_isLocallyNilpotent [Algebra.FiniteType R S]
-    [Algebra.FormallyUnramified R S] {J : Ideal T} (hJ : J.IsLocallyNilpotent)
+    [Algebra.FormallyUnramified R S] {J : Ideal T} (hJ : (Stacks.Ideal.IsLocallyNilpotent J))
     {f g : S →ₐ[R] T}
     (h : (Ideal.Quotient.mkₐ R J).comp f = (Ideal.Quotient.mkₐ R J).comp g) : f = g := by
   obtain ⟨t, ht⟩ := Algebra.FiniteType.out (R := R) (A := S)
@@ -93,7 +94,7 @@ theorem AlgHom.ext_of_isLocallyNilpotent [Algebra.FiniteType R S]
 every `R`-algebra map `S → T ⧸ J` has a unique lift to an `R`-algebra map `S → T`. -/
 @[sga "4 XIII 1.5" "special case"]
 theorem Algebra.Etale.existsUnique_lift_of_isLocallyNilpotent [Algebra.Etale R S]
-    {J : Ideal T} (hJ : J.IsLocallyNilpotent) (g : S →ₐ[R] T ⧸ J) :
+    {J : Ideal T} (hJ : (Stacks.Ideal.IsLocallyNilpotent J)) (g : S →ₐ[R] T ⧸ J) :
     ∃! f : S →ₐ[R] T, (Ideal.Quotient.mkₐ R J).comp f = g := by
   obtain ⟨f, hf⟩ := main_theorem07K4 R S T J hJ g
   exact ⟨f, hf, fun f' hf' => AlgHom.ext_of_isLocallyNilpotent hJ (hf'.trans hf.symm)⟩
@@ -102,7 +103,7 @@ theorem Algebra.Etale.existsUnique_lift_of_isLocallyNilpotent [Algebra.Etale R S
 For an étale `R`-algebra `S` and an ideal `J` of an `R`-algebra `T` all of whose elements are
 nilpotent, composing with `T → T ⧸ J` is a bijection on `R`-algebra maps out of `S`. -/
 theorem Algebra.Etale.bijective_mkₐ_comp_of_isLocallyNilpotent [Algebra.Etale R S]
-    {J : Ideal T} (hJ : J.IsLocallyNilpotent) :
+    {J : Ideal T} (hJ : (Stacks.Ideal.IsLocallyNilpotent J)) :
     Function.Bijective fun f : S →ₐ[R] T => (Ideal.Quotient.mkₐ R J).comp f :=
   ⟨fun _ _ h => AlgHom.ext_of_isLocallyNilpotent hJ h,
     fun g => (Algebra.Etale.existsUnique_lift_of_isLocallyNilpotent hJ g).exists⟩
@@ -111,7 +112,7 @@ theorem Algebra.Etale.bijective_mkₐ_comp_of_isLocallyNilpotent [Algebra.Etale 
 `ψ' ∘ ψ` is the identity. -/
 private theorem comp_eq_id_of_isLocallyNilpotent
     {R A C : Type*} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
-    [Algebra.Etale R A] {JA : Ideal A} {JC : Ideal C} (hA : JA.IsLocallyNilpotent)
+    [Algebra.Etale R A] {JA : Ideal A} {JC : Ideal C} (hA : (Stacks.Ideal.IsLocallyNilpotent JA))
     (φ : (A ⧸ JA) ≃ₐ[R] (C ⧸ JC)) (ψ : A →ₐ[R] C) (ψ' : C →ₐ[R] A)
     (hψ : (Ideal.Quotient.mkₐ R JC).comp ψ = φ.toAlgHom.comp (Ideal.Quotient.mkₐ R JA))
     (hψ' : (Ideal.Quotient.mkₐ R JA).comp ψ' = φ.symm.toAlgHom.comp (Ideal.Quotient.mkₐ R JC)) :
@@ -141,8 +142,8 @@ lifts the identity of a reduction, so uniqueness of lifts identifies them. -/
 theorem Algebra.Etale.existsUnique_algEquiv_of_isLocallyNilpotent
     {R A C : Type*} [CommRing R] [CommRing A] [CommRing C] [Algebra R A] [Algebra R C]
     [Algebra.Etale R A] [Algebra.Etale R C] (I : Ideal R)
-    (hA : (I.map (algebraMap R A)).IsLocallyNilpotent)
-    (hC : (I.map (algebraMap R C)).IsLocallyNilpotent)
+    (hA : (Stacks.Ideal.IsLocallyNilpotent (I.map (algebraMap R A))))
+    (hC : (Stacks.Ideal.IsLocallyNilpotent (I.map (algebraMap R C))))
     (φ : (A ⧸ I.map (algebraMap R A)) ≃ₐ[R] (C ⧸ I.map (algebraMap R C))) :
     ∃! ψ : A ≃ₐ[R] C,
       (Ideal.Quotient.mkₐ R (I.map (algebraMap R C))).comp (ψ : A →ₐ[R] C) =
@@ -244,3 +245,4 @@ end WeakIdealEtale
 end TopologicalRing
 
 end
+end Stacks

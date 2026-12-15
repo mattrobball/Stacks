@@ -36,15 +36,17 @@ arbitrary `M` by right exactness of the tensor product (`LinearMap.lTensor_exact
 canonical presentation `(K →₀ Γ) ⟶ (M →₀ Γ) ⟶ M ⟶ 0`, with `K` the kernel of the second map.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TensorProduct
 
 universe w v u t
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : Point.{w} J)
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (Φ : CategoryTheory.GrothendieckTopology.Point.{w} J)
   [LocallySmall.{w} C] (P : Cᵒᵖ ⥤ CommRingCat.{w}) {Γ : Type t} [CommRing Γ]
   (ε : ∀ X : C, Γ →+* P.obj (op X))
   (hε : ∀ {X Y : C} (f : Y ⟶ X) (γ : Γ), P.map f.op (ε X γ) = ε Y γ)
@@ -149,8 +151,8 @@ theorem exists_germTensor_eq {X₀ : C} (x₀ : Φ.fiber.obj X₀)
         germTensor Φ P ε εΦ hεΦ M X x t = ξ := by
   let := εΦ.toAlgebra
   obtain ⟨T, rfl⟩ := TensorProduct.exists_finset ξ
-  obtain ⟨X, g, x, hx, s, hs⟩ := Φ.exists_toPresheafFiber_eq_fin x₀ T.card
-    (fun k => (T.equivFin.symm k).val.1)
+  obtain ⟨X, g, x, hx, s, hs⟩ := (exists_toPresheafFiber_eq_fin Φ x₀ T.card
+    (fun k => (T.equivFin.symm k).val.1))
   let := (ε X).toAlgebra
   refine ⟨X, g, x, hx, ∑ k : Fin T.card, s k ⊗ₜ (T.equivFin.symm k).val.2, ?_⟩
   simp only [map_sum, germTensor_tmul, hs]
@@ -182,8 +184,8 @@ theorem exists_restrictTensor_eq_zero_finsupp {ι : Type*} {X : C} (x : Φ.fiber
   have hzero : ∀ i, Φ.toPresheafFiber X x P (e t i) = 0 := fun i => by
     rw [hcoord t, ht, map_zero, Finsupp.zero_apply]
   let S := (e t).support
-  obtain ⟨Y, h, y, hy, hvan⟩ := Φ.exists_map_eq_zero_fin x S.card
-    (fun k => e t (S.equivFin.symm k).val) (fun k => hzero _)
+  obtain ⟨Y, h, y, hy, hvan⟩ := (exists_map_eq_zero_fin Φ x S.card
+    (fun k => e t (S.equivFin.symm k).val) (fun k => hzero _))
   let := (ε Y).toAlgebra
   let eY := TensorProduct.finsuppScalarRight Γ Γ (P.obj (op Y)) ι
   refine ⟨Y, h, y, hy, eY.injective ?_⟩
@@ -272,3 +274,4 @@ theorem exists_restrictTensor_eq_zero {X : C} (x : Φ.fiber.obj X)
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

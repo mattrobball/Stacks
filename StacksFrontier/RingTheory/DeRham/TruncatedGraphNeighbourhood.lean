@@ -39,7 +39,8 @@ truncated polynomial algebra is graded by degree in `y` with weight-zero part `R
 
 @[expose] public noncomputable section
 
-open CategoryTheory KaehlerDifferential DirectSum
+namespace Stacks
+open _root_.CategoryTheory _root_.KaehlerDifferential _root_.DirectSum
 
 universe u
 
@@ -48,7 +49,7 @@ namespace GradedDeRham
 section Quotient
 
 variable {R P : Type u} [CommRing R] [CommRing P] [Algebra R P]
-  (𝒜 : ℕ → Submodule R P) [GradedAlgebra 𝒜] (J : Ideal P)
+  (𝒜 : ℕ → Submodule R P) [_root_.GradedAlgebra 𝒜] (J : Ideal P)
 
 /-- The grading of `P ⧸ J` by the images of the graded pieces of `P`. -/
 def quotientGrading (n : ℕ) : Submodule R (P ⧸ J) :=
@@ -56,7 +57,7 @@ def quotientGrading (n : ℕ) : Submodule R (P ⧸ J) :=
 
 variable {𝒜 J}
 
-omit [GradedAlgebra 𝒜] in
+omit [_root_.GradedAlgebra 𝒜] in
 /-- The image in `P ⧸ J` of an element of degree `n` has degree `n`. -/
 theorem mk_mem_quotientGrading {n : ℕ} {p : P} (hp : p ∈ 𝒜 n) :
     Ideal.Quotient.mk J p ∈ quotientGrading 𝒜 J n :=
@@ -97,7 +98,7 @@ theorem isInternal_quotientGrading (hJ : J.IsHomogeneous 𝒜) :
 /-- **The quotient of a graded algebra by a homogeneous ideal is graded** by the images of the
 graded pieces. -/
 @[instance_reducible]
-def quotientGradedAlgebra (hJ : J.IsHomogeneous 𝒜) : GradedAlgebra (quotientGrading 𝒜 J) :=
+def quotientGradedAlgebra (hJ : J.IsHomogeneous 𝒜) : _root_.GradedAlgebra (quotientGrading 𝒜 J) :=
   { (isInternal_quotientGrading hJ).chooseDecomposition with
     one_mem := mk_mem_quotientGrading SetLike.GradedOne.one_mem
     mul_mem := by
@@ -109,14 +110,14 @@ end Quotient
 section RestrictScalars
 
 variable {A R T : Type u} [CommRing A] [CommRing R] [CommRing T] [Algebra A R] [Algebra R T]
-  [Algebra A T] [IsScalarTower A R T] (𝒜 : ℕ → Submodule R T) [GradedAlgebra 𝒜]
+  [Algebra A T] [IsScalarTower A R T] (𝒜 : ℕ → Submodule R T) [_root_.GradedAlgebra 𝒜]
 
 /-- A grading by `R`-submodules, read as a grading by `A`-submodules. -/
 def restrictGrading (n : ℕ) : Submodule A T := (𝒜 n).restrictScalars A
 
 /-- The restricted grading is a grading. -/
 @[instance_reducible]
-def restrictGradedAlgebra : GradedAlgebra (restrictGrading (A := A) 𝒜) :=
+def restrictGradedAlgebra : _root_.GradedAlgebra (restrictGrading (A := A) 𝒜) :=
   { DirectSum.IsInternal.chooseDecomposition (ℳ := restrictGrading (A := A) 𝒜)
       (DirectSum.Decomposition.isInternal 𝒜) with
     one_mem := SetLike.GradedOne.one_mem (A := 𝒜)
@@ -205,7 +206,7 @@ def truncatedGrading : ℕ → Submodule A (TruncatedAlgebra (R := R) m d N) :=
 
 /-- The truncated algebra is graded by degree in `y`. -/
 @[instance_reducible]
-def truncatedGradedAlgebra : GradedAlgebra (truncatedGrading (R := R) m d N) := by
+def truncatedGradedAlgebra : _root_.GradedAlgebra (truncatedGrading (R := R) m d N) := by
   letI := quotientGradedAlgebra (isHomogeneous_truncationIdeal (R := R) m d N)
   exact restrictGradedAlgebra _
 
@@ -226,7 +227,7 @@ theorem truncatedEval_mk (hN : m ^ N = ⊥) (p : MvPolynomial (Fin d) R) :
 forms `Ω^•_{R/A} → Ω^•_{T/A}` to the truncated polynomial algebra
 `T = R[y_1, …, y_d]/((y) + 𝔪 R[y])^N` is a quasi-isomorphism. -/
 theorem quasiIso_deRhamComplexMap_truncatedAlgebra [Algebra ℚ A] (hN : m ^ N = ⊥) :
-    QuasiIso (deRhamComplexMap A R (TruncatedAlgebra (R := R) m d N)) := by
+    QuasiIso (KaehlerDifferential.deRhamComplexMap A R (TruncatedAlgebra (R := R) m d N)) := by
   let := truncatedGradedAlgebra (R := R) m d N
   let : Algebra (TruncatedAlgebra (R := R) m d N) R := (truncatedEval hN).toAlgebra
   have : IsScalarTower A (TruncatedAlgebra (R := R) m d N) R :=
@@ -669,7 +670,7 @@ restriction of forms `Ω^•_{R/A} → Ω^•_{(R ⊗_A R')/I^N / A}` is a quasi
 theorem quasiIso_deRhamComplexMap_graphNeighbourhood [Algebra ℚ A] (hN0 : N ≠ 0)
     (hN : m ^ N = ⊥) (hsurj : Function.Surjective π)
     (hker : RingHom.ker π = m.map (algebraMap A R)) :
-    QuasiIso (deRhamComplexMap A R (GraphNeighbourhood π π' N)) := by
+    QuasiIso (KaehlerDifferential.deRhamComplexMap A R (GraphNeighbourhood π π' N)) := by
   choose x hx using fun i : Fin d => hsurj (π' (coord (A := A) i))
   have h : GraphHyp π π' m N x := ⟨hN0, hN, hsurj, hker, hx⟩
   let e := graphEquiv h
@@ -682,15 +683,16 @@ theorem quasiIso_deRhamComplexMap_graphNeighbourhood [Algebra ℚ A] (hN0 : N �
       rw [IsScalarTower.algebraMap_apply A R (TruncatedAlgebra (R := R) m d N),
         IsScalarTower.algebraMap_apply A R (GraphNeighbourhood π π' N)]
       exact (e.symm.commutes _).symm
-  have hcomp := deRhamComplexMap_comp A R (TruncatedAlgebra (R := R) m d N)
+  have hcomp := KaehlerDifferential.deRhamComplexMap_comp A R (TruncatedAlgebra (R := R) m d N)
     (GraphNeighbourhood π π' N)
   have := quasiIso_deRhamComplexMap_truncatedAlgebra (R := R) (d := d) hN
-  have : IsIso (deRhamComplexMap A (TruncatedAlgebra (R := R) m d N)
+  have : IsIso (KaehlerDifferential.deRhamComplexMap A (TruncatedAlgebra (R := R) m d N)
       (GraphNeighbourhood π π' N)) :=
-    isIso_deRhamComplexMap_of_algEquiv A (e.symm.restrictScalars A) rfl
+    KaehlerDifferential.isIso_deRhamComplexMap_of_algEquiv A (e.symm.restrictScalars A) rfl
   rw [← hcomp]
   infer_instance
 
 end Graph
 
 end GradedDeRham
+end Stacks

@@ -65,9 +65,10 @@ exactly the chart diagrams over `V`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
@@ -99,10 +100,11 @@ theorem Equivalence.counit_comp_hom_eq_map_rightAdjointUniq {C : Type u₁} [Cat
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The pointwise limit of chart sections, for an arbitrary sheaf -/
@@ -563,7 +565,7 @@ theorem counit_comp_presentation (X : AlgebraicSpaces B S hS)
         i.hom =
       (smallEtaleComparisonRestriction B S hS X).map
         (presentationComparison B S hS X P H i) :=
-  Equivalence.counit_comp_hom_eq_map_rightAdjointUniq
+  CategoryTheory.Equivalence.counit_comp_hom_eq_map_rightAdjointUniq
     (smallEtaleComparisonRestriction B S hS X).asEquivalence _ P H i
 
 /-- For a presentation of `P` by a sheaf `H` on the spaces-étale site, the chart projection of a
@@ -709,3 +711,4 @@ noncomputable def fmapInverseImageEquiv (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

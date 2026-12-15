@@ -53,6 +53,7 @@ used: it demands the stronger `IsClosedUnder{Kernels, Cokernels, FiniteProducts}
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe v w u
@@ -289,3 +290,4 @@ theorem exists_small_abelian_full_subcategory (A : S → 𝒜) :
   exact ⟨inferInstance, Functor.fullSubcategoryInclusion_additive P,
     nonempty_preservesFiniteLimits_of_closureCore hclos,
     nonempty_preservesFiniteColimits_of_closureCore hclos⟩
+end Stacks

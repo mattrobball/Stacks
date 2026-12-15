@@ -56,28 +56,30 @@ present file is the one with the interior fixed.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A structured arrow of schemes over `S` is a compactification of its source when its
 arrow is an open immersion and its target is proper over `S`. -/
-def IsCompactificationOf {S : Scheme.{u}} (X : Over S)
+def IsCompactificationOf {S : AlgebraicGeometry.Scheme.{u}} (X : Over S)
     (j : StructuredArrow X (𝟭 (Over S))) : Prop :=
-  IsOpenImmersion j.hom.left ∧ IsProper j.right.hom
+  AlgebraicGeometry.IsOpenImmersion j.hom.left ∧ AlgebraicGeometry.IsProper j.right.hom
 
 /-- The category of compactifications of the `S`-scheme `X`. -/
-abbrev CompactificationOf {S : Scheme.{u}} (X : Over S) :=
+abbrev CompactificationOf {S : AlgebraicGeometry.Scheme.{u}} (X : Over S) :=
   ObjectProperty.FullSubcategory (IsCompactificationOf X)
 
 namespace CompactificationOf
 
-variable {S : Scheme.{u}} {X : Over S}
+variable {S : AlgebraicGeometry.Scheme.{u}} {X : Over S}
 
 /-- The ambient scheme of a compactification. -/
-abbrev space (j : CompactificationOf X) : Scheme.{u} := j.obj.right.left
+abbrev space (j : CompactificationOf X) : AlgebraicGeometry.Scheme.{u} := j.obj.right.left
 
 /-- The open immersion of a compactification. -/
 abbrev immersion (j : CompactificationOf X) : X.left ⟶ j.space := j.obj.hom.left
@@ -90,10 +92,10 @@ abbrev Hom.map {j k : CompactificationOf X} (f : j ⟶ k) : j.space ⟶ k.space 
   f.hom.right.left
 
 /-- The structure map of a compactification is an open immersion. -/
-instance (j : CompactificationOf X) : IsOpenImmersion j.immersion := j.property.1
+instance (j : CompactificationOf X) : AlgebraicGeometry.IsOpenImmersion j.immersion := j.property.1
 
 /-- The ambient scheme of a compactification is proper over the base. -/
-instance (j : CompactificationOf X) : IsProper j.toBase := j.property.2
+instance (j : CompactificationOf X) : AlgebraicGeometry.IsProper j.toBase := j.property.2
 
 end CompactificationOf
 
@@ -102,7 +104,7 @@ quasi-separated base. The distinguished existence assertion includes quasi-compa
 the open immersion, as in the source situation. -/
 structure CategoryOfCompactifications where
   /-- The base scheme. -/
-  S : Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   /-- The scheme over the base. -/
   X : Over S
   /-- The base scheme is quasi-compact. -/
@@ -111,7 +113,7 @@ structure CategoryOfCompactifications where
   isQuasiSeparated : QuasiSeparatedSpace S
   /-- The scheme admits a quasi-compact open immersion into a scheme proper over the base. -/
   exists_quasiCompact_compactification :
-    ∃ j : CompactificationOf X, QuasiCompact j.immersion
+    ∃ j : CompactificationOf X, AlgebraicGeometry.QuasiCompact j.immersion
 
 namespace CategoryOfCompactifications
 
@@ -148,7 +150,7 @@ lemma preimage_range_immersion_eq
   have hcomp : j'.immersion ≫ F = j.immersion := congrArg (Over.forget D.S).map f.hom.w
   have hbase (k : D.category) : k.immersion ≫ k.toBase = D.X.hom := by
     simp [CompactificationOf.immersion, CompactificationOf.toBase]
-  have happ {A B : Scheme.{u}} {k l : A ⟶ B} (h : k = l) (x : A) : k.base x = l.base x := by
+  have happ {A B : AlgebraicGeometry.Scheme.{u}} {k l : A ⟶ B} (h : k = l) (x : A) : k.base x = l.base x := by
     rw [h]
   have hbaseF : F ≫ j.toBase = j'.toBase := by
     simp [F, CompactificationOf.Hom.map, CompactificationOf.toBase]
@@ -160,15 +162,15 @@ lemma preimage_range_immersion_eq
     change (Set.univ : Set D.X.left) ⊆ (j'.immersion ⁻¹ᵁ V : Set D.X.left)
     intro x _; exact hVmem ⟨x, rfl⟩
   let q : D.X.left ⟶ V.toScheme :=
-    (Scheme.topIso D.X.left).inv ≫ j'.immersion.resLE V ⊤ hq
+    (AlgebraicGeometry.Scheme.topIso D.X.left).inv ≫ j'.immersion.resLE V ⊤ hq
   have hqι : q ≫ V.ι = j'.immersion := by
-    dsimp [q]; rw [Category.assoc, Scheme.Hom.resLE_comp_ι]; simp
+    dsimp [q]; rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]; simp
   have hqbase : (V.ι ∘ q : D.X.left → j'.space) = j'.immersion := by
     funext x
     exact happ hqι x
   have hqdense : DenseRange q.base := by
     change Dense (Set.range q)
-    apply (Scheme.Hom.isOpenEmbedding V.ι).isInducing.dense_iff.mpr
+    apply (AlgebraicGeometry.Scheme.Hom.isOpenEmbedding V.ι).isInducing.dense_iff.mpr
     intro y; rw [← Set.range_comp, hqbase]
     exact hdense.closure_range ▸ Set.mem_univ _
   have hIso : j.immersion.isoOpensRange.inv ≫ D.X.hom =
@@ -180,7 +182,7 @@ lemma preimage_range_immersion_eq
   have hs : s ≫ D.X.hom = V.ι ≫ j'.toBase := by
     dsimp [s]
     simp only [Category.assoc, hIso]
-    rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hbaseF]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc, hbaseF]
   let Vobj : Over D.S := Over.mk (V.ι ≫ j'.toBase)
   let qO : D.X ⟶ Vobj := Over.homMk q (by
     change q ≫ (V.ι ≫ j'.toBase) = D.X.hom
@@ -192,8 +194,8 @@ lemma preimage_range_immersion_eq
     apply (cancel_mono U.ι).1
     change (q ≫ F.resLE U V le_rfl) ≫ U.ι =
       j.immersion.isoOpensRange.hom ≫ U.ι
-    rw [Category.assoc, Scheme.Hom.resLE_comp_ι, ← Category.assoc,
-      hqι, hcomp, Scheme.Hom.isoOpensRange_hom_ι]
+    rw [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, ← Category.assoc,
+      hqι, hcomp, AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι]
   have hqs : q ≫ s = 𝟙 D.X.left := by
     dsimp [s]
     rw [← Category.assoc, hqf]
@@ -209,7 +211,7 @@ lemma preimage_range_immersion_eq
     simp [g, ← Category.assoc, hqOsO]
   have hclosed : IsClosed
       (Set.range (Over.Hom.left (CategoryTheory.Limits.equalizer.ι inc g)).base) := by
-    simpa using (isClosedImmersion_equalizer_ι_left inc g).isClosedEmbedding.isClosed_range
+    simpa using (AlgebraicGeometry.isClosedImmersion_equalizer_ι_left inc g).isClosedEmbedding.isClosed_range
   let e : D.X ⟶ CategoryTheory.Limits.equalizer inc g :=
     CategoryTheory.Limits.equalizer.lift qO hfactor
   have hrange : Set.range q.base ⊆
@@ -244,3 +246,4 @@ lemma preimage_range_immersion_eq
   · exact fun hy ↦ hVmem hy
 
 end AlgebraicGeometry
+end Stacks

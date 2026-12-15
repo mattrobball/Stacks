@@ -26,9 +26,11 @@ regular module off its value at `1`; Remark 0FU7 supplies the linearity of `ξ' 
 
 @[expose] public section
 
+namespace Stacks
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 /-- **Linear morphisms out of a unital algebra are determined after the unit.** Let `T` be a
 bifunctor, `μ : T(A, A) ⟶ A` and `ν : T(N, A) ⟶ N` actions and `u : O ⟶ A` a morphism with
@@ -36,13 +38,14 @@ bifunctor, `μ : T(A, A) ⟶ A` and `ν : T(N, A) ⟶ N` actions and `u : O ⟶ 
 `u ≫ F₁ = u ≫ F₂` are equal: both satisfy `(T(u, 1) ≫ μ) ≫ F_i = T(u ≫ F_i, 1) ≫ ν`. -/
 theorem eq_of_comp_eq_of_linear {C : Type*} [Category* C] (T : C × C ⥤ C) {O A N : C}
     (u : O ⟶ A) (μ : T.obj (A, A) ⟶ A) (ν : T.obj (N, A) ⟶ N)
-    [IsIso (T.map (u ×ₘ 𝟙 A) ≫ μ)] {F₁ F₂ : A ⟶ N}
+    [CategoryTheory.IsIso (T.map (u ×ₘ 𝟙 A) ≫ μ)] {F₁ F₂ : A ⟶ N}
     (h₁ : T.map (F₁ ×ₘ 𝟙 A) ≫ ν = μ ≫ F₁) (h₂ : T.map (F₂ ×ₘ 𝟙 A) ≫ ν = μ ≫ F₂)
     (hu : u ≫ F₁ = u ≫ F₂) : F₁ = F₂ := by
   have key : ∀ F : A ⟶ N, T.map (F ×ₘ 𝟙 A) ≫ ν = μ ≫ F →
       (T.map (u ×ₘ 𝟙 A) ≫ μ) ≫ F = T.map ((u ≫ F) ×ₘ 𝟙 A) ≫ ν := by
     intro F hF
-    rw [Category.assoc, ← hF, ← Category.assoc, ← T.map_comp, prod_comp, Category.comp_id]
-  rw [← cancel_epi (T.map (u ×ₘ 𝟙 A) ≫ μ), key F₁ h₁, key F₂ h₂, hu]
+    rw [CategoryTheory.Category.assoc, ← hF, ← CategoryTheory.Category.assoc, ← T.map_comp, CategoryTheory.prod_comp, CategoryTheory.Category.comp_id]
+  rw [← CategoryTheory.cancel_epi (T.map (u ×ₘ 𝟙 A) ≫ μ), key F₁ h₁, key F₂ h₂, hu]
 
 end CategoryTheory
+end Stacks

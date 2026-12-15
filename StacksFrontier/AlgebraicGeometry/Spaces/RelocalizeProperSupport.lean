@@ -29,9 +29,10 @@ proper over `Y` exactly when the corresponding one on `Λ X` has support proper 
   support is preserved and reflected.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
@@ -55,44 +56,45 @@ instance relocalizePresheafFunctor_preservesMonomorphisms {C : Type*} [Category.
 end CategoryTheory.OverShriek
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) {T S : Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {T S : AlgebraicGeometry.Scheme.{u}} (hT : B.Contains T) (hS : B.Contains S)
   (g : B.obj hT ⟶ B.obj hS) {X Y : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u}
 
 private instance : (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).RespectsIso := by
   have : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   exact MorphismProperty.RespectsIso.inverseImage _ _
 
 /-- **Closed immersions are preserved by the lower-shriek extension.** -/
 theorem isClosedImmersion_relocalize_map {X' : (BigFppfOver B T hT)ᵒᵖ ⥤ Type u} {k : X' ⟶ X}
     (hk : IsClosedImmersion B T hT k) :
-    IsClosedImmersion B S hS ((OverShriek.relocalizePresheafFunctor g).map k) := by
-  exact OverShriek.presheaf_map_relocalize g (fun _ h => h) hk
+    IsClosedImmersion B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map k) := by
+  exact CategoryTheory.OverShriek.presheaf_map_relocalize g (fun _ h => h) hk
 
 /-- The subfunctor of `Λ X` cut out by a subfunctor of `X`: the image of its extension. -/
 def relocalizeSubfunctor (Z : Subfunctor X) :
-    Subfunctor ((OverShriek.relocalizePresheafFunctor g).obj X) :=
-  Subfunctor.range ((OverShriek.relocalizePresheafFunctor g).map Z.ι)
+    Subfunctor ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X) :=
+  Subfunctor.range ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map Z.ι)
 
 /-- The extension of a subfunctor is the subfunctor it cuts out. -/
 def relocalizeSubfunctorIso (Z : Subfunctor X) :
-    (OverShriek.relocalizePresheafFunctor g).obj Z.toFunctor ≅
+    (CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj Z.toFunctor ≅
       (relocalizeSubfunctor B hT hS g Z).toFunctor :=
-  @asIso _ _ _ _ (Subfunctor.toRange ((OverShriek.relocalizePresheafFunctor g).map Z.ι))
+  @asIso _ _ _ _ (Subfunctor.toRange ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map Z.ι))
     (@Subfunctor.instIsIsoFunctorTypeToRangeOfMono _ _ _ _ _
-      (Functor.map_mono (OverShriek.relocalizePresheafFunctor g) Z.ι))
+      (Functor.map_mono (CategoryTheory.OverShriek.relocalizePresheafFunctor g) Z.ι))
 
 /-- The isomorphism `AlgebraicGeometry.Space.relocalizeSubfunctorIso` is compatible with the
 inclusions into `Λ X`. -/
 theorem relocalizeSubfunctorIso_hom_ι (Z : Subfunctor X) :
     (relocalizeSubfunctorIso B hT hS g Z).hom ≫ (relocalizeSubfunctor B hT hS g Z).ι =
-      (OverShriek.relocalizePresheafFunctor g).map Z.ι :=
+      (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map Z.ι :=
   Subfunctor.toRange_ι _
 
 /-- **The subfunctor of `Λ X` cut out by a closed subspace of `X` is a closed subspace.** -/
@@ -128,7 +130,7 @@ theorem isProperOver_relocalize_iff (hf : IsLocallyOfFiniteType B T hT f)
     (Z : Set (points B T hT X)) (hZ : IsClosed Z) :
     IsProperOver B S hS (isAlgebraicSpace_relocalize' B hT hS g X hX)
         (isAlgebraicSpace_relocalize' B hT hS g Y hY)
-        ((OverShriek.relocalizePresheafFunctor g).map f)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
         ((isLocallyOfFiniteType_relocalize_iff B T hT S hS g f).2 hf)
         (pointsRelocalize B T S hT hS g X '' Z)
         (isClosedMap_pointsRelocalize B T S hT hS g X Z hZ) ↔
@@ -141,7 +143,7 @@ theorem isProperOver_relocalize_iff (hf : IsLocallyOfFiniteType B T hT f)
     rw [range_pointsMap_relocalizeSubfunctor_ι,
       range_pointsMap_ι_reducedClosedSubspace B T hT X hX Z hZ]
   have key : IsProper B S hS ((relocalizeSubfunctor B hT hS g R).ι ≫
-        (OverShriek.relocalizePresheafFunctor g).map f) ↔ IsProper B T hT (R.ι ≫ f) := by
+        (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f) ↔ IsProper B T hT (R.ι ≫ f) := by
     refine (isProper_isIso_comp_iff B S hS
       (relocalizeSubfunctorIso B hT hS g R).hom _).symm.trans ?_
     rw [← Category.assoc, relocalizeSubfunctorIso_hom_ι, ← Functor.map_comp]
@@ -172,14 +174,14 @@ private theorem isProperOver_congr {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 small étale site of `X` has support proper over `Y` exactly when `M` has support proper over
 `Λ Y`. -/
 theorem hasProperSupport_relocalize_iff (hf : IsLocallyOfFiniteType B T hT f)
-    (M : Sheaf (SmallEtale.topology B S hS ((OverShriek.relocalizePresheafFunctor g).obj X))
+    (M : Sheaf (SmallEtale.topology B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X))
       AddCommGrpCat.{v}) :
     HasProperSupport B T hT hX hY f hf
         (((SmallEtale.relocalize B hT hS g X hX).functor.sheafPushforwardContinuous
           AddCommGrpCat.{v} (SmallEtale.topology B T hT X) (SmallEtale.topology B S hS _)).obj M) ↔
       HasProperSupport B S hS (isAlgebraicSpace_relocalize' B hT hS g X hX)
         (isAlgebraicSpace_relocalize' B hT hS g Y hY)
-        ((OverShriek.relocalizePresheafFunctor g).map f)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
         ((isLocallyOfFiniteType_relocalize_iff B T hT S hS g f).2 hf) M := by
   have hsupp := supportOfSheaf_relocalize_eq_image B hT hS g hX M
   constructor
@@ -187,7 +189,7 @@ theorem hasProperSupport_relocalize_iff (hf : IsLocallyOfFiniteType B T hT f)
     have hcl₁ := isClosedMap_pointsRelocalize B T S hT hS g X _ hcl
     have hcl₂ : IsClosed (supportOfSheaf B S hS _ M) := hsupp ▸ hcl₁
     exact ⟨hcl₂, (isProperOver_congr B hS (isAlgebraicSpace_relocalize' B hT hS g X hX)
-      (isAlgebraicSpace_relocalize' B hT hS g Y hY) ((OverShriek.relocalizePresheafFunctor g).map f)
+      (isAlgebraicSpace_relocalize' B hT hS g Y hY) ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
       ((isLocallyOfFiniteType_relocalize_iff B T hT S hS g f).2 hf) hsupp.symm hcl₁ hcl₂).1
       ((isProperOver_relocalize_iff B hT hS g hX hY f hf _ hcl).2 hp)⟩
   · rintro ⟨hcl, hp⟩
@@ -200,7 +202,7 @@ theorem hasProperSupport_relocalize_iff (hf : IsLocallyOfFiniteType B T hT f)
     exact ⟨hcl', (isProperOver_relocalize_iff B hT hS g hX hY f hf _ hcl').1
       ((isProperOver_congr B hS (isAlgebraicSpace_relocalize' B hT hS g X hX)
         (isAlgebraicSpace_relocalize' B hT hS g Y hY)
-        ((OverShriek.relocalizePresheafFunctor g).map f)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
         ((isLocallyOfFiniteType_relocalize_iff B T hT S hS g f).2 hf) hsupp hcl
         (isClosedMap_pointsRelocalize B T S hT hS g X _ hcl')).1 hp)⟩
 
@@ -208,7 +210,7 @@ omit hY f in
 /-- The abelian sheaf of the `𝒪_X`-module attached to an `𝒪_{Λ X}`-module is the restriction of
 the abelian sheaf of the latter. -/
 theorem toSheaf_relocalizeModulesEquivalence_inverse_obj
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
     (SheafOfModules.toSheaf _).obj ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M) =
       ((SmallEtale.relocalize B hT hS g X hX).functor.sheafPushforwardContinuous
@@ -221,13 +223,13 @@ attached to an `𝒪_{Λ X}`-module `M` has support proper over `Y` exactly when
 proper over `Λ Y`. -/
 theorem hasProperSupport_relocalizeModulesEquivalence_inverse_iff
     (hf : IsLocallyOfFiniteType B T hT f)
-    (M : Modules.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
+    (M : Modules.{u, u} B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).obj X)
       (isAlgebraicSpace_relocalize' B hT hS g X hX)) :
     HasProperSupport B T hT hX hY f hf ((SheafOfModules.toSheaf _).obj
         ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M)) ↔
       HasProperSupport B S hS (isAlgebraicSpace_relocalize' B hT hS g X hX)
         (isAlgebraicSpace_relocalize' B hT hS g Y hY)
-        ((OverShriek.relocalizePresheafFunctor g).map f)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
         ((isLocallyOfFiniteType_relocalize_iff B T hT S hS g f).2 hf)
         ((SheafOfModules.toSheaf _).obj M) :=
   hasProperSupport_relocalize_iff B hT hS g hX hY f hf ((SheafOfModules.toSheaf _).obj M)
@@ -239,7 +241,7 @@ theorem hasProperSupport_relocalizeModulesEquivalence_functor_iff
     (hf : IsLocallyOfFiniteType B T hT f) (F : Modules.{u, u} B T hT X hX) :
     HasProperSupport B S hS (isAlgebraicSpace_relocalize' B hT hS g X hX)
         (isAlgebraicSpace_relocalize' B hT hS g Y hY)
-        ((OverShriek.relocalizePresheafFunctor g).map f)
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map f)
         ((isLocallyOfFiniteType_relocalize_iff B T hT S hS g f).2 hf)
         ((SheafOfModules.toSheaf _).obj
           ((relocalizeModulesEquivalence B hT hS g X hX).functor.obj F)) ↔
@@ -265,3 +267,4 @@ theorem hasProperSupport_relocalizeModulesEquivalence_functor_iff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

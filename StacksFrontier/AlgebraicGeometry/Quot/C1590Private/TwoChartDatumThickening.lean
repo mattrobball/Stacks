@@ -50,11 +50,13 @@ is `I · Γ(X', L'^{⊗ k})` because the Čech differential is a surjection onto
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A pushout of rings along a surjection is a quotient -/
 
@@ -111,21 +113,21 @@ theorem surjective_and_ker_eq_of_isPushout {A B C D : CommRingCat.{u}} {f : A �
 namespace TwoChartDatum
 
 /-- The structure map `R → Γ(X, W)` of an open `W` of a scheme `X` over `Spec R`. -/
-abbrev baseOfSpecOn {X : Scheme.{u}} {R : Type u} [CommRing R] (π : X ⟶ Spec (.of R))
+abbrev baseOfSpecOn {X : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R] (π : X ⟶ AlgebraicGeometry.Spec (.of R))
     (W : X.Opens) : R →+* Γ(X, W) :=
   (X.presheaf.map (homOfLE le_top : W ⟶ ⊤).op).hom.comp (baseOfSpec π)
 
 /-- The structure map `R → Γ(X, W)` is `π.appLE ⊤ W` composed with `R ≅ Γ(Spec R, ⊤)`. -/
-theorem baseOfSpecOn_eq_appLE {X : Scheme.{u}} {R : Type u} [CommRing R]
-    (π : X ⟶ Spec (.of R)) (W : X.Opens) :
+theorem baseOfSpecOn_eq_appLE {X : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R]
+    (π : X ⟶ AlgebraicGeometry.Spec (.of R)) (W : X.Opens) :
     baseOfSpecOn π W =
-      (π.appLE ⊤ W (by simp)).hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom :=
+      (π.appLE ⊤ W (by simp)).hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv.hom :=
   rfl
 
 /-- For `W' ≤ W`, restriction `Γ(X, W) → Γ(X, W')` carries the structure map of `W` to that
 of `W'`. -/
-theorem res_comp_baseOfSpecOn {X : Scheme.{u}} {R : Type u} [CommRing R]
-    (π : X ⟶ Spec (.of R)) {W W' : X.Opens} (hWW' : W' ≤ W) :
+theorem res_comp_baseOfSpecOn {X : AlgebraicGeometry.Scheme.{u}} {R : Type u} [CommRing R]
+    (π : X ⟶ AlgebraicGeometry.Spec (.of R)) {W W' : X.Opens} (hWW' : W' ≤ W) :
     (X.presheaf.map (homOfLE hWW').op).hom.comp (baseOfSpecOn π W) = baseOfSpecOn π W' := by
   rw [baseOfSpecOn, ← RingHom.comp_assoc, ← CommRingCat.hom_comp, ← Functor.map_comp]
   rfl
@@ -137,13 +139,13 @@ open TwoChartDatum
 section Thickening
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] {g : R' →+* R}
-  {X X' : Scheme.{u}} {π : X ⟶ Spec (.of R)} {π' : X' ⟶ Spec (.of R')} {i : X ⟶ X'}
+  {X X' : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ AlgebraicGeometry.Spec (.of R)} {π' : X' ⟶ AlgebraicGeometry.Spec (.of R')} {i : X ⟶ X'}
 
 /-- The spectrum of a surjection with square-zero kernel is a thickening. -/
 theorem isThickening_specMap_of_sq_eq_bot (hg : Function.Surjective g)
     (hI : RingHom.ker g ^ 2 = ⊥) :
-    Stacks.Thickenings.IsThickening (Spec.map (CommRingCat.ofHom g)) := by
-  refine ⟨IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom g) hg, ?_⟩
+    Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)) := by
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom g) hg, ?_⟩
   change Function.Surjective (PrimeSpectrum.comap g)
   intro p
   have hp : p ∈ PrimeSpectrum.zeroLocus (RingHom.ker g : Set R') := fun x hx =>
@@ -156,10 +158,10 @@ theorem isThickening_specMap_of_sq_eq_bot (hg : Function.Surjective g)
 
 /-- `Γ(Spec R', ⊤) → Γ(Spec R, ⊤)` is `g`, up to the identifications with `R'` and `R`. -/
 theorem ΓSpecIso_inv_comp_specMap_appLE (g : R' →+* R)
-    (hle : (⊤ : (Spec (.of R)).Opens) ≤ Spec.map (CommRingCat.ofHom g) ⁻¹ᵁ ⊤) :
-    (Scheme.ΓSpecIso (.of R')).inv ≫ (Spec.map (CommRingCat.ofHom g)).appLE ⊤ ⊤ hle =
-      CommRingCat.ofHom g ≫ (Scheme.ΓSpecIso (.of R)).inv := by
-  rw [Scheme.ΓSpecIso_inv_naturality, Scheme.Hom.appLE]
+    (hle : (⊤ : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ⁻¹ᵁ ⊤) :
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R')).inv ≫ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)).appLE ⊤ ⊤ hle =
+      CommRingCat.ofHom g ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv := by
+  rw [AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, AlgebraicGeometry.Scheme.Hom.appLE]
   rfl
 
 /-- A ring map identified with `g` by isomorphisms is onto with kernel the image of `Ker g`,
@@ -188,18 +190,18 @@ theorem surjective_and_ker_of_inv_comp_eq {A B : CommRingCat.{u}} (e' : A ≅ .o
 /-- **Sections along the thickening.** For an affine open `W'` of `X'` with preimage `W` in
 `X = X' ×_{R'} R`, restriction `Γ(X', W') → Γ(X, W)` is onto with kernel `I Γ(X', W')`. -/
 theorem surjective_appLE_and_ker_of_isPullback (hg : Function.Surjective g)
-    (H : IsPullback i π π' (Spec.map (CommRingCat.ofHom g))) {W' : X'.Opens}
-    (hW' : IsAffineOpen W') {W : X.Opens} (hW : i ⁻¹ᵁ W' = W) :
+    (H : IsPullback i π π' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g))) {W' : X'.Opens}
+    (hW' : AlgebraicGeometry.IsAffineOpen W') {W : X.Opens} (hW : i ⁻¹ᵁ W' = W) :
     Function.Surjective (i.appLE W' W hW.ge).hom ∧
       RingHom.ker (i.appLE W' W hW.ge).hom = (RingHom.ker g).map (baseOfSpecOn π' W') := by
-  have hUST : (⊤ : (Spec (.of R)).Opens) ≤ Spec.map (CommRingCat.ofHom g) ⁻¹ᵁ ⊤ := le_top
+  have hUST : (⊤ : (AlgebraicGeometry.Spec (.of R)).Opens) ≤ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) ⁻¹ᵁ ⊤ := le_top
   have hUSX : W' ≤ π' ⁻¹ᵁ ⊤ := by simp
   have hUY : W = i ⁻¹ᵁ W' ⊓ π ⁻¹ᵁ ⊤ := by simp [hW]
-  have hP := (isIso_pushoutSection_iff H hUST hUSX hUY).1
-    (isIso_pushoutSection_of_isAffineOpen H hUST hUSX hUY (isAffineOpen_top _)
-      (isAffineOpen_top _) hW')
-  obtain ⟨hsurj, hker⟩ := surjective_and_ker_of_inv_comp_eq (Scheme.ΓSpecIso (.of R'))
-    (Scheme.ΓSpecIso (.of R)) _ (ΓSpecIso_inv_comp_specMap_appLE g hUST) hg
+  have hP := (AlgebraicGeometry.isIso_pushoutSection_iff H hUST hUSX hUY).1
+    (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen H hUST hUSX hUY (AlgebraicGeometry.isAffineOpen_top _)
+      (AlgebraicGeometry.isAffineOpen_top _) hW')
+  obtain ⟨hsurj, hker⟩ := surjective_and_ker_of_inv_comp_eq (AlgebraicGeometry.Scheme.ΓSpecIso (.of R'))
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)) _ (ΓSpecIso_inv_comp_specMap_appLE g hUST) hg
   obtain ⟨h1, h2⟩ := surjective_and_ker_eq_of_isPushout hP hsurj
   refine ⟨h1, ?_⟩
   rw [h2, hker, Ideal.map_map]
@@ -207,8 +209,8 @@ theorem surjective_appLE_and_ker_of_isPullback (hg : Function.Surjective g)
 
 /-- An open of `X'` whose preimage under a thickening is affine is affine. -/
 theorem isAffineOpen_of_isThickening (hi : Stacks.Thickenings.IsThickening i) {W' : X'.Opens}
-    (hW : IsAffineOpen (i ⁻¹ᵁ W')) : IsAffineOpen W' :=
-  have : IsAffine (i ⁻¹ᵁ W') := hW
+    (hW : AlgebraicGeometry.IsAffineOpen (i ⁻¹ᵁ W')) : AlgebraicGeometry.IsAffineOpen W' :=
+  have : AlgebraicGeometry.IsAffine (i ⁻¹ᵁ W') := hW
   Stacks.Thickenings.isAffine_of_isThickening (hi.morphismRestrict W')
 
 /-- Along a thickening, the non-vanishing locus of a section is determined by that of its
@@ -216,44 +218,44 @@ restriction. -/
 theorem basicOpen_eq_of_isThickening (hi : Stacks.Thickenings.IsThickening i) {W' T' : X'.Opens}
     {W : X.Opens} (hW : i ⁻¹ᵁ W' = W) (s : Γ(X', W'))
     (hs : X.basicOpen (i.appLE W' W hW.ge s) = i ⁻¹ᵁ T') : X'.basicOpen s = T' := by
-  rw [Scheme.basicOpen_appLE, ← hW, ← Scheme.Hom.preimage_inf,
+  rw [AlgebraicGeometry.Scheme.basicOpen_appLE, ← hW, ← AlgebraicGeometry.Scheme.Hom.preimage_inf,
     inf_eq_right.2 (X'.basicOpen_le s)] at hs
   rw [← hi.opensCongr_preimage (X'.basicOpen s), hs, hi.opensCongr_preimage]
 
 /-- Every open of `Y` lies in the preimage of the whole of `Z`. -/
-theorem le_top_preimage {Y Z : Scheme.{u}} (f : Y ⟶ Z) (W : Y.Opens) : W ≤ f ⁻¹ᵁ ⊤ := by
+theorem le_top_preimage {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ Z) (W : Y.Opens) : W ≤ f ⁻¹ᵁ ⊤ := by
   simp
 
 /-- Restriction along `i` intertwines the structure maps with `g`. -/
-theorem appLE_comp_baseOfSpecOn (H : IsPullback i π π' (Spec.map (CommRingCat.ofHom g)))
+theorem appLE_comp_baseOfSpecOn (H : IsPullback i π π' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)))
     {W' : X'.Opens} {W : X.Opens} (hWW : W ≤ i ⁻¹ᵁ W') :
     (i.appLE W' W hWW).hom.comp (baseOfSpecOn π' W') = (baseOfSpecOn π W).comp g := by
   have hw : (i ≫ π').appLE ⊤ W (le_top_preimage _ _) =
-      (π ≫ Spec.map (CommRingCat.ofHom g)).appLE ⊤ W
+      (π ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)).appLE ⊤ W
       (le_top_preimage _ _) := by
     rw [H.w]
-  have h : (Scheme.ΓSpecIso (.of R')).inv ≫ π'.appLE ⊤ W' (le_top_preimage _ _) ≫ i.appLE W' W hWW =
-      CommRingCat.ofHom g ≫ (Scheme.ΓSpecIso (.of R)).inv ≫ π.appLE ⊤ W (le_top_preimage _ _) := by
-    rw [Scheme.Hom.appLE_comp_appLE, hw,
-      ← Scheme.Hom.appLE_comp_appLE _ _ ⊤ ⊤ W (le_top_preimage _ _)
+  have h : (AlgebraicGeometry.Scheme.ΓSpecIso (.of R')).inv ≫ π'.appLE ⊤ W' (le_top_preimage _ _) ≫ i.appLE W' W hWW =
+      CommRingCat.ofHom g ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (.of R)).inv ≫ π.appLE ⊤ W (le_top_preimage _ _) := by
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE, hw,
+      ← AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ ⊤ ⊤ W (le_top_preimage _ _)
       (le_top_preimage _ _), ← Category.assoc, ΓSpecIso_inv_comp_specMap_appLE, Category.assoc]
   exact congrArg CommRingCat.Hom.hom h
 
 /-- Sections of a flat scheme over an affine open are flat over the base. -/
-theorem flat_baseOfSpecOn (hπ' : Flat π') {W' : X'.Opens} (hW' : IsAffineOpen W') :
+theorem flat_baseOfSpecOn (hπ' : AlgebraicGeometry.Flat π') {W' : X'.Opens} (hW' : AlgebraicGeometry.IsAffineOpen W') :
     (baseOfSpecOn π' W').Flat := by
   rw [baseOfSpecOn_eq_appLE]
   exact RingHom.Flat.comp
-    (RingHom.Flat.of_bijective (Scheme.ΓSpecIso (.of R')).symm.commRingCatIsoToRingEquiv.bijective)
-    (HasRingHomProperty.appLE @Flat π' hπ' ⟨⊤, isAffineOpen_top _⟩ ⟨W', hW'⟩ (by simp))
+    (RingHom.Flat.of_bijective (AlgebraicGeometry.Scheme.ΓSpecIso (.of R')).symm.commRingCatIsoToRingEquiv.bijective)
+    (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat π' hπ' ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩ ⟨W', hW'⟩ (by simp))
 
 /-- **The Čech hypotheses along the thickening.** For affine opens `U'`, `V'` of `X'` with affine
 intersection, and their preimages `U`, `V` in `X`, the sections over `U'`, `V'`, `U' ∩ V'` and
 their reductions satisfy `AlgebraicGeometry.C1590Private.IsCechThickening`. -/
 theorem isCechThickening_of_isPullback (hg : Function.Surjective g)
-    (hI : RingHom.ker g ^ 2 = ⊥) (H : IsPullback i π π' (Spec.map (CommRingCat.ofHom g)))
-    {U' V' : X'.Opens} (hU'a : IsAffineOpen U') (hV'a : IsAffineOpen V')
-    (hUV'a : IsAffineOpen (U' ⊓ V')) {U V : X.Opens} (hU : i ⁻¹ᵁ U' = U) (hV : i ⁻¹ᵁ V' = V)
+    (hI : RingHom.ker g ^ 2 = ⊥) (H : IsPullback i π π' (AlgebraicGeometry.Spec.map (CommRingCat.ofHom g)))
+    {U' V' : X'.Opens} (hU'a : AlgebraicGeometry.IsAffineOpen U') (hV'a : AlgebraicGeometry.IsAffineOpen V')
+    (hUV'a : AlgebraicGeometry.IsAffineOpen (U' ⊓ V')) {U V : X.Opens} (hU : i ⁻¹ᵁ U' = U) (hV : i ⁻¹ᵁ V' = V)
     (hUV : i ⁻¹ᵁ (U' ⊓ V') = U ⊓ V) :
     IsCechThickening (baseOfSpecOn π' U') (baseOfSpecOn π' V')
       (X'.presheaf.map (homOfLE inf_le_left : U' ⊓ V' ⟶ U').op).hom
@@ -267,11 +269,11 @@ theorem isCechThickening_of_isPullback (hg : Function.Surjective g)
   exact
     { comp_σ := by rw [res_comp_baseOfSpecOn, res_comp_baseOfSpecOn]
       comp_U := by
-        rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, Scheme.Hom.map_appLE,
-          Scheme.Hom.appLE_map]
+        rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.map_appLE,
+          AlgebraicGeometry.Scheme.Hom.appLE_map]
       comp_V := by
-        rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, Scheme.Hom.map_appLE,
-          Scheme.Hom.appLE_map]
+        rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.map_appLE,
+          AlgebraicGeometry.Scheme.Hom.appLE_map]
       surjective_U := hSU.1
       surjective_V := hSV.1
       surjective_W := hSW.1
@@ -286,7 +288,7 @@ end Thickening
 
 namespace TwoChartDatum
 
-variable {X : Scheme.{u}} (D : TwoChartDatum X) {R : Type u} [CommRing R] (σ : R →+* Γ(X, ⊤))
+variable {X : AlgebraicGeometry.Scheme.{u}} (D : TwoChartDatum X) {R : Type u} [CommRing R] (σ : R →+* Γ(X, ⊤))
 
 /-- The Čech differential sends `(x, y)` to `x|_{U ∩ V} - b^k y|_{U ∩ V}`. -/
 theorem cechDiff_apply (k : ℕ) (q : Γ(X, D.U) × Γ(X, D.V)) :
@@ -351,7 +353,7 @@ end TwoChartDatum
 section MainResults
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] {g : R' →+* R}
-  {X X' : Scheme.{u}} {π : X ⟶ Spec (.of R)} {π' : X' ⟶ Spec (.of R')} {i : X ⟶ X'}
+  {X X' : AlgebraicGeometry.Scheme.{u}} {π : X ⟶ AlgebraicGeometry.Spec (.of R)} {π' : X' ⟶ AlgebraicGeometry.Spec (.of R')} {i : X ⟶ X'}
 
 /-- The surjectivity of the Čech differential of a datum, in the shape consumed by
 `AlgebraicGeometry.C1590Private.IsCechThickening`. -/
@@ -375,8 +377,8 @@ private theorem exists_cechDiff_appLE_eq {D : TwoChartDatum X} {k : ℕ}
 datum on `X` with kernel `Ker(R' → R) · Γ(X', L'^{⊗ k})`. -/
 theorem twoChartGoodOfThickening : TwoChartGoodOfThickening.{u} := by
   intro R R' _ _ g hg hI X X' π π' i H hπ' D D' hU hV hU' hV' hb ha hD
-  have hUV' : IsAffineOpen (D'.U ⊓ D'.V) := D'.basicOpen_b ▸ D'.isAffineOpen_U.basicOpen D'.b
-  have hUV : i ⁻¹ᵁ (D'.U ⊓ D'.V) = D.U ⊓ D.V := by rw [Scheme.Hom.preimage_inf, hU', hV']
+  have hUV' : AlgebraicGeometry.IsAffineOpen (D'.U ⊓ D'.V) := D'.basicOpen_b ▸ D'.isAffineOpen_U.basicOpen D'.b
+  have hUV : i ⁻¹ᵁ (D'.U ⊓ D'.V) = D.U ⊓ D.V := by rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, hU', hV']
   have hC := isCechThickening_of_isPullback hg hI H D'.isAffineOpen_U D'.isAffineOpen_V hUV' hU'
     hV' hUV
   have hbk := fun k hk => exists_cechDiff_appLE_eq (hD.1 k hk) hU' hb
@@ -435,7 +437,7 @@ theorem twoChartGoodOfThickening : TwoChartGoodOfThickening.{u} := by
           q' ∈ RingHom.ker g • D'.sections σ' k := by
       rintro ⟨x, y⟩ hq h0
       simp only [Prod.mk_eq_zero] at h0
-      have hside : ∀ {W' : X'.Opens} (hW' : IsAffineOpen W') {W : X.Opens} (hW : i ⁻¹ᵁ W' = W)
+      have hside : ∀ {W' : X'.Opens} (hW' : AlgebraicGeometry.IsAffineOpen W') {W : X.Opens} (hW : i ⁻¹ᵁ W' = W)
           {z : Γ(X', W')}, (i.appLE W' W hW.ge).hom z = 0 →
             z ∈ (RingHom.ker g).map (baseOfSpecOn π' W') := fun {_} hW' {_} hW {_} h => by
         rw [← (surjective_appLE_and_ker_of_isPullback hg H hW' hW).2]
@@ -512,15 +514,15 @@ theorem twoChartDatumLifts : TwoChartDatumLifts.{u} := by
   set V' := hthick.opensCongr D.V with hV'def
   have hU' : i ⁻¹ᵁ U' = D.U := hthick.preimage_opensCongr D.U
   have hV' : i ⁻¹ᵁ V' = D.V := hthick.preimage_opensCongr D.V
-  have hU'a : IsAffineOpen U' := isAffineOpen_of_isThickening hthick (hU' ▸ D.isAffineOpen_U)
-  have hV'a : IsAffineOpen V' := isAffineOpen_of_isThickening hthick (hV' ▸ D.isAffineOpen_V)
-  have hUV : i ⁻¹ᵁ (U' ⊓ V') = D.U ⊓ D.V := by rw [Scheme.Hom.preimage_inf, hU', hV']
+  have hU'a : AlgebraicGeometry.IsAffineOpen U' := isAffineOpen_of_isThickening hthick (hU' ▸ D.isAffineOpen_U)
+  have hV'a : AlgebraicGeometry.IsAffineOpen V' := isAffineOpen_of_isThickening hthick (hV' ▸ D.isAffineOpen_V)
+  have hUV : i ⁻¹ᵁ (U' ⊓ V') = D.U ⊓ D.V := by rw [AlgebraicGeometry.Scheme.Hom.preimage_inf, hU', hV']
   obtain ⟨β₀, hβ₀⟩ := (surjective_appLE_and_ker_of_isPullback hg H hU'a hU').1 D.b
   obtain ⟨α₀, hα₀⟩ := (surjective_appLE_and_ker_of_isPullback hg H hV'a hV').1 D.a
   have hbo : X'.basicOpen β₀ = U' ⊓ V' :=
     basicOpen_eq_of_isThickening hthick hU' β₀ (by
       rw [show (i.appLE U' D.U hU'.ge) β₀ = D.b from hβ₀, D.basicOpen_b, hUV])
-  have hUV'a : IsAffineOpen (U' ⊓ V') := hbo ▸ hU'a.basicOpen β₀
+  have hUV'a : AlgebraicGeometry.IsAffineOpen (U' ⊓ V') := hbo ▸ hU'a.basicOpen β₀
   have hC := isCechThickening_of_isPullback hg hI H hU'a hV'a hUV'a hU' hV' hUV
   have hsurj2 := exists_cechDiff_appLE_eq (hD.1 2 (by norm_num)) hU' hβ₀
   have hab : (X.presheaf.map (homOfLE inf_le_left : D.U ⊓ D.V ⟶ D.U).op).hom
@@ -549,3 +551,4 @@ theorem twoChartDatumLifts : TwoChartDatumLifts.{u} := by
 end MainResults
 
 end AlgebraicGeometry.C1590Private
+end Stacks

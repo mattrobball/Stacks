@@ -157,13 +157,13 @@ is the adjoint transpose, under `b^* ⊣ b_*`, of the canonical map `b^*Ω^a_{X/
 the commutative square with horizontal arrows `b` and `𝟙 S`. -/
 def blowupFormsDirectImage {S X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (f : X ⟶ S)
     (a : ℤ) :
-    Scheme.Hom.relativeDifferentialForms f a ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a ⟶
       (Scheme.Modules.pushforward (Stacks.Blowup.blowUpToBase i.ker)).obj
-        (Scheme.Hom.relativeDifferentialForms
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
           (Stacks.Blowup.blowUpToBase i.ker ≫ f) a) :=
   (Scheme.Modules.pullbackPushforwardAdjunction
     (Stacks.Blowup.blowUpToBase i.ker)).homEquiv _ _
-      (Scheme.Hom.relativeDifferentialFormsMap (Stacks.Blowup.blowUpToBase i.ker) f
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (Stacks.Blowup.blowUpToBase i.ker) f
         (Stacks.Blowup.blowUpToBase i.ker ≫ f) (𝟙 S) (by simp) a)
 
 /-- **The comparison map `Ω^a_{Z/S} ⟶ p_*Ω^a_{E/S}` of [Stacks, Tag 0FUU] clause (2).**  Here
@@ -173,13 +173,13 @@ of the canonical map `p^*Ω^a_{Z/S} ⟶ Ω^a_{E/S}` of the commutative square wi
 arrows `p` and `𝟙 S`. -/
 def exceptionalFormsDirectImage {S X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     (f : X ⟶ S) (a : ℤ) :
-    Scheme.Hom.relativeDifferentialForms (i ≫ f) a ⟶
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ f) a ⟶
       (Scheme.Modules.pushforward (Stacks.Blowup.exceptionalToCentre i)).obj
-        (Scheme.Hom.relativeDifferentialForms
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
           (Stacks.Blowup.exceptionalToCentre i ≫ i ≫ f) a) :=
   (Scheme.Modules.pullbackPushforwardAdjunction
     (Stacks.Blowup.exceptionalToCentre i)).homEquiv _ _
-      (Scheme.Hom.relativeDifferentialFormsMap (Stacks.Blowup.exceptionalToCentre i) (i ≫ f)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (Stacks.Blowup.exceptionalToCentre i) (i ≫ f)
         (Stacks.Blowup.exceptionalToCentre i ≫ i ≫ f) (𝟙 S) (by simp) a)
 
 /-! ### The carried hypotheses -/
@@ -198,14 +198,14 @@ def BlowupFormsFlatBaseChange : Prop :=
   ∀ {S X Z X₁ Z₁ : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i] (ε : X₁ ⟶ X)
     [Flat ε] (δ : Z₁ ⟶ Z) (i₁ : Z₁ ⟶ X₁) [IsClosedImmersion i₁] (_ : IsPullback δ i₁ i ε)
     (f₁ : X₁ ⟶ S) (_ : ε ≫ f = f₁) (a : ℤ),
-    ∃ (α : (Scheme.Modules.pullback ε).obj (Scheme.Hom.relativeDifferentialForms f a) ≅
-          Scheme.Hom.relativeDifferentialForms f₁ a)
+    ∃ (α : (Scheme.Modules.pullback ε).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) ≅
+          AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f₁ a)
       (β : (Scheme.Modules.pullback ε).obj
             ((Scheme.Modules.pushforward (Stacks.Blowup.blowUpToBase i.ker)).obj
-              (Scheme.Hom.relativeDifferentialForms
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
                 (Stacks.Blowup.blowUpToBase i.ker ≫ f) a)) ≅
           (Scheme.Modules.pushforward (Stacks.Blowup.blowUpToBase i₁.ker)).obj
-            (Scheme.Hom.relativeDifferentialForms
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
               (Stacks.Blowup.blowUpToBase i₁.ker ≫ f₁) a)),
       (Scheme.Modules.pullback ε).map (blowupFormsDirectImage i f a) ≫ β.hom =
         α.hom ≫ blowupFormsDirectImage i₁ f₁ a
@@ -220,14 +220,14 @@ def ExceptionalFormsFlatBaseChange : Prop :=
   ∀ {S X Z X₁ Z₁ : Scheme.{u}} (f : X ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i] (ε : X₁ ⟶ X)
     (δ : Z₁ ⟶ Z) [Flat δ] (i₁ : Z₁ ⟶ X₁) [IsClosedImmersion i₁] (_ : IsPullback δ i₁ i ε)
     (f₁ : X₁ ⟶ S) (_ : ε ≫ f = f₁) (a : ℤ),
-    ∃ (α : (Scheme.Modules.pullback δ).obj (Scheme.Hom.relativeDifferentialForms (i ≫ f) a) ≅
-          Scheme.Hom.relativeDifferentialForms (i₁ ≫ f₁) a)
+    ∃ (α : (Scheme.Modules.pullback δ).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ f) a) ≅
+          AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i₁ ≫ f₁) a)
       (β : (Scheme.Modules.pullback δ).obj
             ((Scheme.Modules.pushforward (Stacks.Blowup.exceptionalToCentre i)).obj
-              (Scheme.Hom.relativeDifferentialForms
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
                 (Stacks.Blowup.exceptionalToCentre i ≫ i ≫ f) a)) ≅
           (Scheme.Modules.pushforward (Stacks.Blowup.exceptionalToCentre i₁)).obj
-            (Scheme.Hom.relativeDifferentialForms
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms
               (Stacks.Blowup.exceptionalToCentre i₁ ≫ i₁ ≫ f₁) a)),
       (Scheme.Modules.pullback δ).map (exceptionalFormsDirectImage i f a) ≫ β.hom =
         α.hom ≫ exceptionalFormsDirectImage i₁ f₁ a
@@ -278,9 +278,9 @@ isomorphism of schemes is an isomorphism. -/
 private theorem isIso_homEquiv_relativeDifferentialFormsMap_of_isIso {S X Y : Scheme.{u}}
     (g : X ⟶ Y) [IsIso g] (f : Y ⟶ S) (a : ℤ) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv _ _
-      (Scheme.Hom.relativeDifferentialFormsMap g f (g ≫ f) (𝟙 S) (by simp) a)) := by
-  have := Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale g f (g ≫ f) (𝟙 S) (by simp) a
-  have := isIso_unit_app_of_isIso g (Scheme.Hom.relativeDifferentialForms f a)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap g f (g ≫ f) (𝟙 S) (by simp) a)) := by
+  have := AlgebraicGeometry.Scheme.Hom.isIso_relativeDifferentialFormsMap_of_etale g f (g ≫ f) (𝟙 S) (by simp) a
+  have := isIso_unit_app_of_isIso g (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)
   rw [Adjunction.homEquiv_unit]
   infer_instance
 
@@ -384,7 +384,7 @@ theorem isIso_pullback_blowupFormsDirectImage_of_restrict
     IsIso ((Scheme.Modules.pullback U.ι).map (blowupFormsDirectImage i f a)) := by
   obtain ⟨α, β, hsq⟩ := hbc f i U.ι (i ⁻¹ᵁ U).ι (restrictCentre i U)
     (isPullback_restrictCentre i U) (U.ι ≫ f) rfl a
-  exact (isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).2 h
+  exact (CategoryTheory.isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).2 h
 
 /-- **Clause (2) on an open is clause (2) restricted to that open.**  The inverse image along the
 inclusion of the open `i⁻¹U ⊆ Z` of the comparison map of clause (2) is invertible as soon as the
@@ -395,7 +395,7 @@ theorem isIso_pullback_exceptionalFormsDirectImage_of_restrict
     IsIso ((Scheme.Modules.pullback (i ⁻¹ᵁ U).ι).map (exceptionalFormsDirectImage i f a)) := by
   obtain ⟨α, β, hsq⟩ := hbc f i U.ι (i ⁻¹ᵁ U).ι (restrictCentre i U)
     (isPullback_restrictCentre i U) (U.ι ≫ f) rfl a
-  exact (isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).2 h
+  exact (CategoryTheory.isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).2 h
 
 variable {m n : ℕ} {U : X.Opens}
   {π : U.toScheme ⟶ AffineSpace (ULift.{u} (Fin (m + n))) S}
@@ -416,7 +416,7 @@ theorem isIso_blowupFormsDirectImage_of_chart (hbc : BlowupFormsFlatBaseChange.{
     (Stacks.AlgebraicGeometry.coordinateSubspaceEmbedding S m n) π q (restrictCentre i U)
     hchart.flip (U.ι ≫ f) hbase (a : ℤ)
   have := h0FUR S m n a
-  exact (isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).1
+  exact (CategoryTheory.isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).1
     (Functor.map_isIso (Scheme.Modules.pullback π) _)
 
 /-- **Clause (2) on an étale coordinate chart.**  If the restriction of the situation to an open
@@ -435,7 +435,7 @@ theorem isIso_exceptionalFormsDirectImage_of_chart (hbc : ExceptionalFormsFlatBa
     (Stacks.AlgebraicGeometry.coordinateSubspaceEmbedding S m n) π q (restrictCentre i U)
     hchart.flip (U.ι ≫ f) hbase (a : ℤ)
   have := h0FUR S m n a
-  exact (isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).1
+  exact (CategoryTheory.isIso_iff_of_sq_of_isIso α.isIso_hom β.isIso_hom hsq.symm).1
     (Functor.map_isIso (Scheme.Modules.pullback q) _)
 
 end Reduction
@@ -505,7 +505,7 @@ theorem isIso_formsDirectImage_of_smooth (hbc1 : BlowupFormsFlatBaseChange.{u})
         exact ⟨W, hxW, isIso_pullback_blowupFormsDirectImage_of_restrict f i hbc1 W _
           (isIso_blowupFormsDirectImage_of_isIso_blowUpToBase _ _ _)⟩
     choose U hxU hU using hcov
-    refine Scheme.Modules.isIso_of_isIso_pullback_ι U ?_ _ hU
+    refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι U ?_ _ hU
     exact top_le_iff.1 fun x _ => TopologicalSpace.Opens.mem_iSup.2 ⟨x, hxU x⟩
   · -- Clause (2): the opens `i⁻¹U` of the charts cover `Z`.
     have hcov : ∀ z : Z, ∃ V : Z.Opens, z ∈ V ∧
@@ -516,7 +516,7 @@ theorem isIso_formsDirectImage_of_smooth (hbc1 : BlowupFormsFlatBaseChange.{u})
       exact ⟨i ⁻¹ᵁ U, hzU,
         isIso_pullback_exceptionalFormsDirectImage_of_restrict f i hbc2 U _ h2⟩
     choose V hzV hV using hcov
-    refine Scheme.Modules.isIso_of_isIso_pullback_ι V ?_ _ hV
+    refine AlgebraicGeometry.Scheme.Modules.isIso_of_isIso_pullback_ι V ?_ _ hV
     exact top_le_iff.1 fun z _ => TopologicalSpace.Opens.mem_iSup.2 ⟨z, hzV z⟩
 
 /-! ### Clauses (1) and (2) of Stacks 0FUU for a divisorial centre -/

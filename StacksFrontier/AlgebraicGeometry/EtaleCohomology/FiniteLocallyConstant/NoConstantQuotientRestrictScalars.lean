@@ -56,7 +56,7 @@ a constant sheaf.** -/
 theorem constantSheaf_map_eq_id_of_irreducibleSpace {Λ : Type} [Ring Λ] {C : Scheme.{u}}
     (M : ModuleCat.{u + 1} Λ) {U : C.Etale} [IrreducibleSpace U.left] (g : U ⟶ U) :
     ((constantSheaf C.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M).obj.map g.op = 𝟙 _ := by
-  have hb := Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ M U
+  have hb := AlgebraicGeometry.Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ M U
   ext s
   obtain ⟨m, rfl⟩ := hb.2 s
   exact ConcreteCategory.congr_hom (constantSheafUnitApp_comp_map M g) m
@@ -86,7 +86,7 @@ morphism of commutative rings with `Λ` Noetherian and `N` a finite type locally
 sheaf `E₀` vanishes. -/
 theorem eq_zero_of_hasNoConstantSimpleQuotient_restrictScalars {Λ₀ Λ : Type} [CommRing Λ₀]
     [CommRing Λ] [IsNoetherianRing Λ] (ρ : Λ₀ →+* Λ) {C : Scheme.{u}} [IrreducibleSpace C]
-    (hC : IsGeometricallyUnibranch C) (N : EtaleModules.{u, 0} Λ C)
+    (hC : AlgebraicGeometry.IsGeometricallyUnibranch C) (N : EtaleModules.{u, 0} Λ C)
     (hN : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ C.smallEtaleTopology N)
     (hNQ : HasNoConstantSimpleQuotient Λ N) (E₀ : ModuleCat.{u + 1} Λ₀)
     (φ : (etaleModuleRestrictScalars ρ C).obj N ⟶
@@ -94,8 +94,8 @@ theorem eq_zero_of_hasNoConstantSimpleQuotient_restrictScalars {Λ₀ Λ : Type}
   have hCne : Nonempty C := IrreducibleSpace.toNonempty
   have hCconn : ConnectedSpace C :=
     connectedSpace_iff_univ.2 (IrreducibleSpace.isIrreducible_univ C).isConnected
-  let x : GeometricPoint C := GeometricPoint.ofPoint C (Classical.arbitrary C)
-  obtain ⟨A, M, hM, ⟨e⟩⟩ := trivializedByPointedGaloisCovers hC x Λ N hN
+  let x : AlgebraicGeometry.GeometricPoint C := AlgebraicGeometry.GeometricPoint.ofPoint C (Classical.arbitrary C)
+  obtain ⟨A, M, hM, ⟨e⟩⟩ := AlgebraicGeometry.trivializedByPointedGaloisCovers hC x Λ N hN
   let G := A.etaleGaloisCovering hC
   let W : C.Etale := G.cover
   have : IrreducibleSpace W.left := G.irreducibleSpace
@@ -146,7 +146,7 @@ theorem eq_zero_of_hasNoConstantSimpleQuotient_restrictScalars {Λ₀ Λ : Type}
   obtain ⟨ψ, hψ⟩ := G.exists_hom_app_cover_eq e f' hf'
   have hψ0 := hNQ E hE ψ
   obtain ⟨y, -, hy⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.2 hP.1)
-  have hb := Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ E W
+  have hb := AlgebraicGeometry.Scheme.bijective_toSheafify_const_app_of_irreducibleSpace Λ E W
   have h1 : f' y = 0 := by
     have : f' = 0 := by rw [← hψ, hψ0]; rfl
     rw [this]; rfl

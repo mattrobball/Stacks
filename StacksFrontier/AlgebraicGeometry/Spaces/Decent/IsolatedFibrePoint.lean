@@ -68,28 +68,30 @@ in this repository yet. Once they are, the resulting equivalences belong beside 
 * [Stacks Project, Tag 06LS](https://stacks.math.columbia.edu/tag/06LS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_presheaf_isolatedFibrePoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
 local instance (priority := high) hasPullback_presheaf_isolatedFibrePoint
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ H) (g : G ⟶ H) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_isolatedFibrePoint B S hS).has_limit _
@@ -178,7 +180,7 @@ theorem dimensionAtPoint_fieldFibre_eq_zero_iff_isQuasiFiniteAt
           (pullback.fst f (yonedaEquiv.symm p.value)) z) := by
   have hsub : Subsingleton
       ((BigFppfOver.toScheme B S hS).obj (p.siteObject B S hS Y)) :=
-    inferInstanceAs (Subsingleton (Spec (.of p.carrier)))
+    inferInstanceAs (Subsingleton (AlgebraicGeometry.Spec (.of p.carrier)))
   refine ⟨isQuasiFiniteAt_of_dimensionAtPoint_fiber_eq_zero B S hS hX hY f hf p z,
     fun hq ↦ ?_⟩
   let X' : AlgebraicSpaces B S hS := ⟨X, hX⟩
@@ -199,3 +201,4 @@ theorem dimensionAtPoint_fieldFibre_eq_zero_iff_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

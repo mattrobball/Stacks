@@ -54,9 +54,10 @@ Stacks 08KZ, where it is the compatibility of `h'^♯` with the two base ideals.
 * [Stacks Project, Tag 0DY9](https://stacks.math.columbia.edu/tag/0DY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Sites.Conormal (IdealRestriction kernelIdeal kernelIdeal_le_comap hom_of_comp_eq)
 
@@ -413,3 +414,4 @@ theorem isomorphic_fiberSolution_baseChange {V W : FGModuleCat.{u} k} (g : V ⟶
 end Deformation.Examples
 
 end
+end Stacks

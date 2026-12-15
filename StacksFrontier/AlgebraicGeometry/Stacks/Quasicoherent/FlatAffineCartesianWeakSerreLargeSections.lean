@@ -39,44 +39,46 @@ weak Serre class by `CategoryTheory.ObjectProperty.isWeakSerreClass_isoLocus_of_
 * [Stacks Project, Tag 03OJ](https://stacks.math.columbia.edu/tag/03OJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The arrows of `𝒳` lying over flat morphisms between affine schemes. -/
 abbrev FlatAffineArrowIndex {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) :=
-  {a : Σ (x y : 𝒳), x ⟶ y // Flat (B.inclusion.map (p.map a.2.2).left) ∧
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj a.1)) ∧
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj a.2.1))}
+  {a : Σ (x y : 𝒳), x ⟶ y // AlgebraicGeometry.Flat (B.inclusion.map (p.map a.2.2).left) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj a.1)) ∧
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj a.2.1))}
 
 /-- The ring map `𝒪(y) ⟶ 𝒪(x)` of the structure sheaf along an arrow `φ : x ⟶ y` lying over a
 flat morphism of affine schemes is flat. -/
 theorem flat_structureSheaf_map_of_flat {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology) {x y : 𝒳} (φ : x ⟶ y)
-    (hφ : Flat (B.inclusion.map (p.map φ).left))
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
-    (hy : IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y))) :
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left))
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x)))
+    (hy : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y))) :
     ((structureSheaf B S hS p hp τ hτ).obj.map φ.op).hom.Flat := by
-  change (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (p.map φ)).op).hom.Flat
-  rw [Scheme.Γ_map_op]
-  have : Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) := hφ
-  exact (HasRingHomProperty.iff_of_isAffine (P := @Flat)
+  change (AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map (p.map φ)).op).hom.Flat
+  rw [AlgebraicGeometry.Scheme.Γ_map_op]
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (p.map φ)) := hφ
+  exact (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.Flat)
     (f := (BigFppfOver.toScheme B S hS).map (p.map φ))).1 inferInstance
 
 section Succ
 
 variable {𝒵 : Type (u + 1)} [Category.{u} 𝒵] (r : 𝒵 ⥤ BigFppfOver B S hS)
-  (hr : r.IsFiberedInGroupoids)
+  (hr : (CategoryTheory.Functor.IsFiberedInGroupoids r))
 
 /-- **Sections over an object over an affine scheme of a short exact sequence with locally
 quasi-coherent kernel**, at module universe `u + 1`: for a short exact sequence
@@ -87,7 +89,7 @@ theorem surjective_val_app_of_shortExact_succ
       (etaleTopology B) (etaleTopology_le_topology B))))
     (hTc : letI := abelian_etaleModuleSheavesSucc B S hS r hr; Tc.ShortExact)
     (h₁ : IsLocallyQuasicoherent B E h S hS r hr Tc.X₁.val) (x : 𝒵)
-    (hx : IsAffine ((BigFppfOver.toScheme B S hS).obj (r.obj x))) :
+    (hx : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (r.obj x))) :
     Function.Surjective (Tc.g.val.app (op x)) := by
   let := abelian_etaleModuleSheavesSucc B S hS r hr
   let : HasSheafify (SmallEtale.topology E (r.obj x).left.obj (contains_base B E h S hS r x))
@@ -105,11 +107,11 @@ theorem surjective_val_app_of_shortExact_succ
     B E h S hS r hr x
   have := preservesFiniteColimits_restrictSheafToSmallEtale_freeModuleUniverse.{u, u + 1, u, u}
     B E h S hS r hr x
-  have hW : IsAffine ((SmallEtale.toScheme E _ _).obj (etaleTop B E h S hS r x)) := hx
+  have hW : AlgebraicGeometry.IsAffine ((SmallEtale.toScheme E _ _).obj (etaleTop B E h S hS r x)) := hx
   have hs := SmallEtale.surjective_val_app_of_shortExact_freeModuleUniverse.{u, u} B E h
     (r.obj x).left.obj (contains_base B E h S hS r x) (Tc.map rx) (hTc.map_of_exact rx)
     ((isLocallyQuasicoherent_iff B E h S hS r hr Tc.X₁).1 h₁ x) (etaleTop B E h S hS r x) hW
-  have hf : Etale (B.inclusion.map (r.map (𝟙 x)).left) := by
+  have hf : AlgebraicGeometry.Etale (B.inclusion.map (r.map (𝟙 x)).left) := by
     rw [r.map_id, Over.id_left, CategoryTheory.Functor.map_id]
     infer_instance
   obtain ⟨-, e₂, -⟩ := exists_arrowIso_etaleIndex B E h S hS r hr (𝟙 x) hf
@@ -121,7 +123,7 @@ cartesian on flat arrows between objects over affine schemes form a weak Serre s
 étale sheaves of modules at module universe `u + 1`. -/
 theorem isWeakSerreClass_isLocallyQuasicoherent_isCartesianOnFlatAffineArrows_succ :
     letI := abelian_etaleModuleSheavesSucc B S hS r hr
-    ObjectProperty.IsWeakSerreClass
+    CategoryTheory.ObjectProperty.IsWeakSerreClass
       (C := SheafOfModules.{u + 1} (ringStructureSheafCore B S hS r hr (etaleTopology B)
         (etaleTopology_le_topology B)))
       (fun F => IsLocallyQuasicoherent B E h S hS r hr F.val ∧
@@ -129,7 +131,7 @@ theorem isWeakSerreClass_isLocallyQuasicoherent_isCartesianOnFlatAffineArrows_su
           (etaleTopology_le_topology B) F.val) := by
   let := abelian_etaleModuleSheavesSucc B S hS r hr
   let Q := isLocallyQuasicoherent.{u, u + 1, u, u + 1} B E h S hS r hr
-  have : Q.IsWeakSerreClass := isWeakSerreClass_isLocallyQuasicoherent_succ B E h S hS r hr
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass Q) := isWeakSerreClass_isLocallyQuasicoherent_succ B E h S hS r hr
   let O := (structureSheaf B S hS r hr (etaleTopology B) (etaleTopology_le_topology B)).obj
   let 𝒪 := ringStructureSheafCore B S hS r hr (etaleTopology B) (etaleTopology_le_topology B)
   let fo : SheafOfModules.{u + 1} 𝒪 ⥤ PresheafOfModules.{u + 1} (O ⋙ forget₂ CommRingCat RingCat) :=
@@ -176,7 +178,7 @@ theorem isWeakSerreClass_isLocallyQuasicoherent_isCartesianOnFlatAffineArrows_su
     have : Epi ((fo ⋙ ev (op i.val.2.1)).map Sc.g) := (ModuleCat.epi_iff_surjective _).2
       (surjective_val_app_of_shortExact_succ B E h S hS r hr Sc hSc h₁ i.val.2.1 i.property.2.2)
     exact Functor.map_epi (ex i) ((fo ⋙ ev (op i.val.2.1)).map Sc.g)
-  have hmain := ObjectProperty.isWeakSerreClass_isoLocus_of_epi Q T R c hT hR
+  have hmain := CategoryTheory.ObjectProperty.isWeakSerreClass_isoLocus_of_epi Q T R c hT hR
   convert hmain using 1
   funext F
   apply propext
@@ -190,3 +192,4 @@ end Succ
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

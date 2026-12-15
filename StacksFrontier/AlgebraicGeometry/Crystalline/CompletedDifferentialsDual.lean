@@ -81,6 +81,7 @@ across that equivalence.
 * [Stacks Project, Tag 07JE](https://stacks.math.columbia.edu/tag/07JE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -90,13 +91,14 @@ attribute [local instance high]
 
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v uI w
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
-open DividedPowers
+open _root_.DividedPowers
 
 attribute [local instance low] setIndexedDividedPowerPolynomialCommRing
   coefficientDividedPowerRingAlgebra setIndexedDividedPowerPolynomialAlgebra'
@@ -211,19 +213,19 @@ completion is the `Ω` of the completed divided power ring, the module [Stacks, 
 [Stacks, Tag 07L0] call `Ω_D` and `Ω_{D(n)}`. -/
 theorem isCoordinateDual_completedDividedPowerDifferentials
     {dx : W → AdicCompletion
-      (DividedPowers.pAdicIdeal (A := ↑(setIndexedDividedPowerPolynomialDividedPowerRing
+      (DividedPowers.pAdicIdeal (A := ↑(DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
         (coefficientDividedPowerRing A) W)) p)
       (dividedPowerDifferentials (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers)}
     (hdx : ∀ i, dx i = AdicCompletion.of _ _
       (dividedPowerDifferential (A := A)
-        (setIndexedDividedPowerPolynomialDividedPowerRing
+        (DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W).dividedPowers
-        (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i))) :
+        (DividedPowers.dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i))) :
     IsCoordinateDual dx
       (adicDualFamily (DividedPowers.pAdicIdeal (A := ↑(
-        setIndexedDividedPowerPolynomialDividedPowerRing
+        DividedPowers.setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W)) p)
         (dividedPowerDifferentialsBasis A W)) :=
   isCoordinateDual_adicDualFamily _ (dividedPowerDifferentialsBasis A W)
@@ -234,3 +236,4 @@ end DividedPower
 end Crystalline
 
 end
+end Stacks

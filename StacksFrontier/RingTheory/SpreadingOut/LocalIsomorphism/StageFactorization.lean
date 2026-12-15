@@ -56,6 +56,7 @@ some `f ∉ p`, using that `R_p` is the filtered colimit of the localizations `R
 
 @[expose] public section
 
+namespace Stacks
 universe u v v' w w'
 
 @[expose] public section
@@ -373,3 +374,5 @@ theorem exists_stage_factorization (R S : Type) [CommRing R] [CommRing S] [Algeb
   simp only [RingHom.comp_apply] at hh
   rw [hh]
   rfl
+end
+end Stacks

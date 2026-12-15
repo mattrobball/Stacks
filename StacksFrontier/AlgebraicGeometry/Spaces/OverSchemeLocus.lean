@@ -52,11 +52,13 @@ representability is available.  Uniqueness of `t` is what makes the construction
 the factorization chosen.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 universe v₁ u₁ w
 
@@ -169,6 +171,7 @@ def supportedReprIso : P ≅ yoneda.obj (Over.mk (q ≫ j)) ⋙ uliftFunctor.{w}
 end CategoryTheory.Over
 
 namespace CategoryTheory.Functor.relativelyRepresentable
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.relativelyRepresentable
 
 universe v₁ u₁
 
@@ -194,10 +197,11 @@ theorem mono_of_iso_comp_eq_yoneda_map {Z₀ : C} (i : Z₀ ⟶ Z) (e : yoneda.o
 end CategoryTheory.Functor.relativelyRepresentable
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The equalizer of two morphisms from a scheme -/
 
@@ -219,9 +223,9 @@ theorem exists_mono_yoneda_comp_eq_iff {U : BigFppfOver B S hS}
     ∃ (Z : BigFppfOver B S hS) (j : Z ⟶ U), Mono j ∧
       ∀ ⦃V : BigFppfOver B S hS⦄ (v : V ⟶ U),
         (yoneda.map v ≫ g = yoneda.map v ≫ g' ↔ ∃ t : V ⟶ Z, t ≫ j = v) := by
-  obtain ⟨Z, j, e, he⟩ := Functor.relativelyRepresentable.exists_iso_yoneda
+  obtain ⟨Z, j, e, he⟩ := CategoryTheory.Functor.relativelyRepresentable.exists_iso_yoneda
     (relative_locallyOfFiniteType_equalizer_ι B S hS hY g g').rep
-  refine ⟨Z, j, Functor.relativelyRepresentable.mono_of_iso_comp_eq_yoneda_map j e _
+  refine ⟨Z, j, CategoryTheory.Functor.relativelyRepresentable.mono_of_iso_comp_eq_yoneda_map j e _
     inferInstance he, fun V v => ⟨fun h => ?_, ?_⟩⟩
   · refine exists_comp_eq_of_comp_yoneda_map j v (equalizer.lift _ h ≫ e.inv) ?_
     rw [Category.assoc, ← he]
@@ -427,7 +431,7 @@ theorem exists_iso_yoneda_overSchemeTest_of_mono {Z₀ Z : BigFppfOver B S hS} (
   obtain ⟨H₀, p, hp, ⟨c⟩⟩ := hA
   obtain ⟨Y₁, e, P, he, -⟩ :=
     exists_representing_over_of_isAffineHom B S hS (T := Z₀) H₀.property p.hom hp
-  refine ⟨Y₁, P ≫ i, ⟨Over.supportedReprIso i P ((overSchemeTest Z).op ⋙ R)
+  refine ⟨Y₁, P ≫ i, ⟨CategoryTheory.Over.supportedReprIso i P ((overSchemeTest Z).op ⋙ R)
     (Functor.isoWhiskerRight (NatIso.op (overSchemeTestMapIso i)) R ≪≫
       Functor.isoWhiskerLeft (overSchemeTest Z₀).op c.symm ≪≫
       Functor.isoWhiskerRight (overSchemeTestPointsIso p e P he) uliftFunctor.{u + 1, u})
@@ -464,8 +468,8 @@ theorem exists_iso_yoneda_overSchemeTest {Z : BigFppfOver B S hS} {W : Algebraic
     (hA : IsAffineAlgebraicSpaceOver W ((CostructuredArrow.map j).op ⋙ R)) :
     ∃ (H : BigFppfOver B S hS) (q : H ⟶ Z),
       Nonempty ((overSchemeTest Z).op ⋙ R ≅ yoneda.obj (Over.mk q) ⋙ uliftFunctor.{u + 1}) := by
-  obtain ⟨Z₀, i, e, he⟩ := Functor.relativelyRepresentable.exists_iso_yoneda (Z := Z) hj.rep
-  have : Mono i := Functor.relativelyRepresentable.mono_of_iso_comp_eq_yoneda_map i e _
+  obtain ⟨Z₀, i, e, he⟩ := CategoryTheory.Functor.relativelyRepresentable.exists_iso_yoneda (Z := Z) hj.rep
+  have : Mono i := CategoryTheory.Functor.relativelyRepresentable.mono_of_iso_comp_eq_yoneda_map i e _
     (mono_of_isOpenImmersion B S hS j.hom hj) he
   let φ : (schemeSpaceFunctor B S hS).obj Z₀ ≅ W := ObjectProperty.isoMk _ e
   have hφ : φ.hom ≫ j = (schemeSpaceFunctor B S hS).map i := ObjectProperty.hom_ext _ he
@@ -493,3 +497,4 @@ theorem exists_iso_yoneda_overSchemeTest_of_isAffineFinitePresentation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

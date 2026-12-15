@@ -95,9 +95,10 @@ moves a condition between the two; that is
   `Ω_{X/Y}|_{U_étale} = Ω_{U/V}` on a square of étale charts.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.CategoryTheory.Functor
 open Opposite
 
 universe w u
@@ -132,8 +133,9 @@ theorem comp_eq_of_sections {A A' A'' : Sheaf J (Type w)} (n : A ⟶ A') (m m' :
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### The sections of the direct image of an arbitrary sheaf of sets -/
@@ -202,11 +204,11 @@ private theorem chartProjection_app_map_aux (f : X ⟶ Y) (V : SmallEtale B S hS
     {E E' : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (ε : E ⟶ E')
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
     (a : (smallEtaleDirectImageRan B S hS f ⋙
-      sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj E) :
+      CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj E) :
     (chartProjection B S hS f V j).app E'
         ((smallEtaleDirectImageRan B S hS f ⋙
-          sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map ε a) =
-      (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
+          CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map ε a) =
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
         ((chartProjection B S hS f V j).app E a) := by
   have h := ConcreteCategory.congr_hom ((chartProjection B S hS f V j).naturality ε) a
   rwa [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at h
@@ -216,12 +218,12 @@ chart projection of that section. -/
 theorem chartProjection_app_map (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj)
     {E E' : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)} (ε : E ⟶ E')
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
-    (a : (sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
+    (a : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).obj
       ((smallEtaleDirectImageRan B S hS f).obj E)) :
     (chartProjection B S hS f V j).app E'
-        ((sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
+        ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
           ((smallEtaleDirectImageRan B S hS f).map ε) a) =
-      (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
+      (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
         ((chartProjection B S hS f V j).app E a) :=
   chartProjection_app_map_aux B S hS f V ε j a
 
@@ -263,25 +265,25 @@ theorem structureSharpSet_comp_eq_iff_chartPullback (f : X ⟶ Y)
       ∀ (V : SmallEtale B S hS Y.obj)
         (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
         (g : (structureSetSheaf B S hS Y).obj.obj (op V)),
-        (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
+        (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
             (chartPullback B S hS f V j g) =
-          (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε'
+          (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε'
             (chartPullback B S hS f V j g) := by
   rw [structureSharpSet_comp_eq_iff_ran B S hS f ε ε']
   have hp : ∀ (V : SmallEtale B S hS Y.obj)
       (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
       (g : (structureSetSheaf B S hS Y).obj.obj (op V)),
       (chartProjection B S hS f V j).app (structureSetSheaf B S hS X)
-          ((sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
+          ((CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS Y.obj) (op V)).map
             (structureSharpRanSet B S hS f) g) =
         chartPullback B S hS f V j g :=
     fun V j g ↦ chartProjection_structureMapApp B S hS f V j g
   refine ⟨fun h V j g ↦ ?_, fun h ↦ ?_⟩
-  · have hs := congr_sections_comp (structureSharpRanSet B S hS f) h (op V) g
+  · have hs := CategoryTheory.Sheaf.congr_sections_comp (structureSharpRanSet B S hS f) h (op V) g
     have hc := congrArg ((chartProjection B S hS f V j).app E) hs
     rwa [chartProjection_app_map B S hS f V ε j _,
       chartProjection_app_map B S hS f V ε' j _, hp V j g] at hc
-  · refine comp_eq_of_sections (structureSharpRanSet B S hS f) _ _ (fun W g ↦ ?_)
+  · refine CategoryTheory.Sheaf.comp_eq_of_sections (structureSharpRanSet B S hS f) _ _ (fun W g ↦ ?_)
     refine chartProjection_ext_sheaf B S hS f W.unop E (fun j ↦ ?_)
     rw [chartProjection_app_map B S hS f W.unop ε j _,
       chartProjection_app_map B S hS f W.unop ε' j _, hp W.unop j g]
@@ -302,9 +304,9 @@ theorem structureSharpInverseImageSet_comp_eq_iff_chartPullback (f : X ⟶ Y)
       ∀ (V : SmallEtale B S hS Y.obj)
         (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
         (g : (structureSetSheaf B S hS Y).obj.obj (op V)),
-        (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
+        (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε
             (chartPullback B S hS f V j g) =
-          (sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε'
+          (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) j.right).map ε'
             (chartPullback B S hS f V j g) :=
   ⟨fun h ↦ (structureSharpSet_comp_eq_iff_chartPullback B S hS f ε ε').1
       (structureSharpSetComp_of_structureSharpInverseImage B S hS f ε ε' h),
@@ -324,26 +326,26 @@ sheaves of sets.  This is `AlgebraicGeometry.Space.universalDerivationHom` for a
 derivation. -/
 noncomputable def derivationSetHom (D : PresheafOfModulesOfCommRing.Derivation' F.val ψ) :
     structureSetSheaf B S hS X ⟶
-      moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F :=
-  unaryOpHom (fun _ a ↦ D.d a) (fun g a ↦ (D.d_map g a).symm)
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F :=
+  CategoryTheory.Sheaf.unaryOpHom (fun _ a ↦ D.d a) (fun g a ↦ (D.d_map g a).symm)
 
 /-- The zero derivation, read as a morphism of the underlying sheaves of sets. -/
 noncomputable def zeroSetHom (F : Modules.{u, u} B S hS X.obj X.property) :
     structureSetSheaf B S hS X ⟶
-      moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F :=
-  unaryOpHom (fun W (_ : (structureRingSheaf B S hS X).obj.obj W) ↦ (0 : F.val.obj W))
+      CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) F :=
+  CategoryTheory.Sheaf.unaryOpHom (fun W (_ : (structureRingSheaf B S hS X).obj.obj W) ↦ (0 : F.val.obj W))
     (fun g _ ↦ (F.val.map g).hom.map_zero)
 
 /-- On sections, the morphism of sheaves of sets attached to a derivation is the derivation. -/
 theorem sectionsFunctor_map_derivationSetHom (D : PresheafOfModulesOfCommRing.Derivation' F.val ψ)
     {W : (SmallEtale B S hS X.obj)ᵒᵖ} (a : (structureRingSheaf B S hS X).obj.obj W) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) W).map (derivationSetHom B S hS D) a =
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) W).map (derivationSetHom B S hS D) a =
       D.d a := rfl
 
 /-- On sections, the morphism of sheaves of sets attached to the zero derivation is zero. -/
 theorem sectionsFunctor_map_zeroSetHom (F : Modules.{u, u} B S hS X.obj X.property)
     {W : (SmallEtale B S hS X.obj)ᵒᵖ} (a : (structureRingSheaf B S hS X).obj.obj W) :
-    (sectionsFunctor (SmallEtale.topology B S hS X.obj) W).map (zeroSetHom B S hS F) a =
+    (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B S hS X.obj) W).map (zeroSetHom B S hS F) a =
       (0 : F.val.obj W) := rfl
 
 /-- **A `Y`-derivation of `𝒪_X` kills every chartwise pullback of a regular function from an
@@ -360,7 +362,7 @@ theorem derivation_d_chartPullback_eq_zero (f : X ⟶ Y)
     D.d (chartPullback B S hS f V j g) = 0 :=
   (structureSharpInverseImageSet_comp_eq_iff_chartPullback B S hS f
       (derivationSetHom B S hS D) (zeroSetHom B S hS F)).1
-    (comp_eq_of_sections (structureSharpInverseImageSet B S hS f) _ _
+    (CategoryTheory.Sheaf.comp_eq_of_sections (structureSharpInverseImageSet B S hS f) _ _
       (fun _ s ↦ D.d_app s)) V j g
 
 /-- **A derivation of `𝒪_X` killing every chartwise pullback of a regular function from an étale
@@ -381,7 +383,7 @@ noncomputable def Derivation'.ofChartPullback (f : X ⟶ Y)
   d_mul := D.d_mul
   d_map := D.d_map
   d_app {W} s :=
-    congr_sections_comp (structureSharpInverseImageSet B S hS f)
+    CategoryTheory.Sheaf.congr_sections_comp (structureSharpInverseImageSet B S hS f)
       ((structureSharpInverseImageSet_comp_eq_iff_chartPullback B S hS f
         (derivationSetHom B S hS D) (zeroSetHom B S hS F)).2 h) W s
 
@@ -402,3 +404,4 @@ end Derivation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

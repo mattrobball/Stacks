@@ -121,20 +121,22 @@ What is forced and what is chosen.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace PresheafOfModules
+open _root_.CategoryTheory Opposite TopologicalSpace _root_.PresheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
-variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
+  (B : SheafOfModules.TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
 
 /-! ### The comparison after restriction of scalars -/
@@ -231,7 +233,7 @@ theorem deRhamDifferentialHom_app_exactWedgeComparison (p : ℕ) (U : (Opens X.c
   have h3 := PresheafOfModules.unit_naturality_apply
     (α := 𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A).obj)
     (PresheafOfModules.sectionwiseDeRhamDifferential φ.hom p) U z
-  have h4 := _root_.SheafOfModules.hom_congr_app_apply
+  have h4 := SheafOfModules.hom_congr_app_apply
     (deRhamTermIso_hom_comp_deRhamDifferentialHom B p) U
     (PresheafOfModules.Hom.app ((PresheafOfModules.sheafificationAdjunction
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} A).obj)).unit.app
@@ -400,3 +402,4 @@ theorem deRhamComplex_eq_relativeDeRhamComplex (D : DeRhamDifferential B) :
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

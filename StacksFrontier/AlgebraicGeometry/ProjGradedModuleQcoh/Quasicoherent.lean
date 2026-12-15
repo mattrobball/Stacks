@@ -55,10 +55,12 @@ the degree-zero fractions `a / f ^ n`; for such a fraction the corresponding ope
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite TopCat DirectSum Stacks.GradedLocalization
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe u
 
@@ -269,3 +271,4 @@ end
 end ProjGraded
 
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
+end Stacks

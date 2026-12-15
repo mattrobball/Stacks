@@ -150,21 +150,23 @@ private `isIsoAt_secondMap_iff_isZeroAt_of` of
 * [Stacks Project, Tag 082T](https://stacks.math.columbia.edu/tag/082T)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u m w w'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace ModuleMapSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The test category over the schemes -/
 
@@ -172,7 +174,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 structure morphism to `Y`, then take the underlying scheme of the object of the big fppf site.
 
 This is the datum `AlgebraicGeometry.LimitPreserving` consumes. -/
-def testScheme (D : ModuleMapSituation.{u, m} B S hS) : D.SchemesOver ⥤ Scheme.{u} :=
+def testScheme (D : ModuleMapSituation.{u, m} B S hS) : D.SchemesOver ⥤ AlgebraicGeometry.Scheme.{u} :=
   CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.Y ⋙ BigFppfOver.toScheme B S hS
 
 /-- A property of the test schemes of a situation of Stacks 083F **descends along limits of
@@ -183,7 +185,7 @@ def DescendsAlongAffineLimits (D : ModuleMapSituation.{u, m} B S hS)
     (Q : D.SchemesOver → Prop) : Prop :=
   ∀ (I : Type (max w w')) [Category.{w'} I] [IsCofiltered I] (E : I ⥤ D.SchemesOver)
     (c : Cone E), IsLimit (D.testScheme.mapCone c) →
-      (∀ i, IsAffine (D.testScheme.obj (E.obj i))) → IsAffine (D.testScheme.obj c.pt) →
+      (∀ i, AlgebraicGeometry.IsAffine (D.testScheme.obj (E.obj i))) → AlgebraicGeometry.IsAffine (D.testScheme.obj c.pt) →
         Q c.pt → ∃ i, Q (E.obj i)
 
 /-! ### Limit preservation of a subterminal locus -/
@@ -203,11 +205,11 @@ theorem limitPreserving_subterminalFunctor_iff (D : ModuleMapSituation.{u, m} B 
     fun _ => ⟨fun a b => Subtype.ext (Subsingleton.elim a.val b.val)⟩
   constructor
   · intro h I _ _ E c hc hE hpt hQ
-    obtain ⟨i, hi⟩ := (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+    obtain ⟨i, hi⟩ := (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
       (D.subterminalFunctor Q stable) E c).mp (h I E c hc hE hpt) ⟨⟨PUnit.unit, hQ⟩⟩
     exact ⟨i, hi.some.property⟩
   · intro h I _ _ E c hc hE hpt
-    refine (nonempty_isColimit_mapCocone_op_iff_of_subsingleton
+    refine (CategoryTheory.nonempty_isColimit_mapCocone_op_iff_of_subsingleton
       (D.subterminalFunctor Q stable) E c).mpr fun hne => ?_
     obtain ⟨i, hi⟩ := h I E c hc hE hpt hne.some.property
     exact ⟨i, ⟨⟨PUnit.unit, hi⟩⟩⟩
@@ -252,7 +254,7 @@ private theorem isUniversallyInjectiveAt_of_isIsoAt (D : ModuleMapSituation.{u, 
 balanced category of modules. -/
 private theorem isIsoAt_of_epi_of_mono (D : ModuleMapSituation.{u, m} B S hS)
     (P : ModulePullbackSystem.{u, m} B S hS) (T : D.SchemesOver)
-    [Balanced (Modules.{u, m} B S hS (D.baseChangeSpace T).obj (D.baseChangeSpace T).property)]
+    [CategoryTheory.Balanced (Modules.{u, m} B S hS (D.baseChangeSpace T).obj (D.baseChangeSpace T).property)]
     [Epi (D.baseChangeHom P T)] [Mono (D.baseChangeHom P T)] : D.IsIsoAt P T :=
   isIso_of_mono_of_epi _
 
@@ -263,7 +265,7 @@ two descents produce. -/
 theorem descendsAlongAffineLimits_isIsoAt_of_surj_of_inj
     (D : ModuleMapSituation.{u, m} B S hS) (P : ModulePullbackSystem.{u, m} B S hS)
     (balanced : ∀ T : D.SchemesOver,
-      Balanced (Modules.{u, m} B S hS (D.baseChangeSpace T).obj (D.baseChangeSpace T).property))
+      CategoryTheory.Balanced (Modules.{u, m} B S hS (D.baseChangeSpace T).obj (D.baseChangeSpace T).property))
     (hsurj : D.DescendsAlongAffineLimits.{u, m, w, w'} (D.IsSurjectiveAt P))
     (hinj : D.DescendsAlongAffineLimits.{u, m, w, w'} (D.IsUniversallyInjectiveAt P)) :
     D.DescendsAlongAffineLimits.{u, m, w, w'} (D.IsIsoAt P) := by
@@ -286,7 +288,7 @@ the universal injectivity locus `F_inj` are, in a balanced category of modules. 
 theorem limitPreserving_isoFunctor_of_surj_of_inj_of_balanced
     (D : ModuleMapSituation.{u, m} B S hS) (P : ModulePullbackSystem.{u, m} B S hS)
     (balanced : ∀ T : D.SchemesOver,
-      Balanced (Modules.{u, m} B S hS (D.baseChangeSpace T).obj (D.baseChangeSpace T).property))
+      CategoryTheory.Balanced (Modules.{u, m} B S hS (D.baseChangeSpace T).obj (D.baseChangeSpace T).property))
     (hsurj : LimitPreserving.{u, u, w, w'} D.testScheme (D.surjFunctor P))
     (hinj : LimitPreserving.{u, u, w, w'} D.testScheme (D.injFunctor P)) :
     LimitPreserving.{u, u, w, w'} D.testScheme (D.isoFunctor P) :=
@@ -368,7 +370,7 @@ section Cokernel
 variable (D : ModuleMapSituation.{u, u} B S hS)
 
 /-- The cokernel of the map of modules of a situation of Stacks 083F is quasi-coherent. -/
-theorem isQuasicoherentOnSite_cokernel_u : (cokernel D.u).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_cokernel_u : (SheafOfModules.IsQuasicoherentOnSite (cokernel D.u)) :=
   @isQuasicoherentOnSite_cokernel_unconditional B S hS D.X.obj D.X.property D.F D.G
     D.quasicoherent_F D.quasicoherent_G D.u
 
@@ -430,7 +432,7 @@ sequence of quasi-coherent modules are read off the same pullback functor, so th
 comparison of the two conditions is literally a comparison of the pulled-back maps. -/
 private lemma isSurjectiveAt_iff_secondMap_isZeroAt_of
     (D : ModuleMapSituation.{u, m} B S hS) (P : ModulePullbackSystem.{u, m} B S hS)
-    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : H.IsQuasicoherentOnSite) (v : D.G ⟶ H)
+    (H : Modules.{u, m} B S hS D.X.obj D.X.property) (hH : (SheafOfModules.IsQuasicoherentOnSite H)) (v : D.G ⟶ H)
     (T : D.SchemesOver)
     (h : Epi ((P.functor (D.baseChangeProjection T)).map D.u) ↔
       (P.functor (D.baseChangeProjection T)).map v = 0) :
@@ -487,7 +489,7 @@ variable (D : ModuleMapSituation.{u, u} B S hS)
 
 /-- The kernel of the map of modules of a situation of Stacks 083F is quasi-coherent, by the
 kernel clause of Stacks 03M1 (3) on the small étale site of the source space. -/
-theorem isQuasicoherentOnSite_kernel_u : (kernel D.u).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_kernel_u : (SheafOfModules.IsQuasicoherentOnSite (kernel D.u)) :=
   @isQuasicoherentOnSite_kernel_of_isCartesian B S hS D.X.obj D.X.property D.F D.G D.u
     (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS D.X.obj D.X.property)
     D.quasicoherent_F D.quasicoherent_G
@@ -585,3 +587,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

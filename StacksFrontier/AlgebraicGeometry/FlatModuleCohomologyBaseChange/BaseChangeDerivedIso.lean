@@ -83,10 +83,10 @@ right acyclic for `F'`. -/
 private theorem isIso_unit_mapHomotopyCategoryPlus [G'.PreservesInjectiveObjects]
     (M : HomotopyCategory.Plus A) (hM : ∀ n : ℤ, Injective (M.obj.as.X n)) :
     IsIso (F'.rightDerivedFunctorPlusUnith.app (G'.mapHomotopyCategoryPlus.obj M)) := by
-  refine Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
+  refine CategoryTheory.Functor.isIso_rightDerivedFunctorPlusUnit_app_of_rightAcyclic _ _ fun n => ?_
   have := hM n
-  exact (show F'.rightAcyclic (G'.obj (M.obj.as.X n)) from
-    Functor.rightAcyclic_of_injective F' (G'.obj (M.obj.as.X n)))
+  exact (show (CategoryTheory.Functor.rightAcyclic F') (G'.obj (M.obj.as.X n)) from
+    CategoryTheory.Functor.rightAcyclic_of_injective F' (G'.obj (M.obj.as.X n)))
 
 /-- **`RG' ⋙ RF'` is a right derived functor of the degreewise comparison** when `τ` is
 invertible and `G'` preserves injective objects.  At a bounded below complex `K` of injective

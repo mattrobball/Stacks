@@ -52,7 +52,7 @@ omit [CompactSpace G] in
 theorem cohomologyFunctor_eq_rightDerivedPlus
     [HasDerivedCategory.{d} (Stacks.Injectives.ContinuousModule.{u, v, max u v w} R G)]
     [HasDerivedCategory.{d} (ModuleCat.{max u v w} R)] (i : ℕ) :
-    (continuousModuleInvariants.{u, v, max u v w} R G).rightDerivedPlus (i : ℤ) =
+    (CategoryTheory.Functor.rightDerivedPlus (continuousModuleInvariants.{u, v, max u v w} R G) (i : ℤ)) =
       cohomologyFunctor.{d, u, v, w} R G i := rfl
 
 /-- **The underlying abelian group of `Hⁱ(G, M)` computed by `invariantsDelta` is the continuous

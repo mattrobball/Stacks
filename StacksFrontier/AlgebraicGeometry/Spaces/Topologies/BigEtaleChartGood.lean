@@ -31,6 +31,7 @@ across equivalences, the cohomology by
 * `AlgebraicGeometry.BigFppfSpaceSite.homologyIn_good_derivedPullback_of_locallyGood`.
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.BigEtaleSpaceSite.hasLeftDerivedFunctor_spacesEtaleRestriction
 attribute [local instance]
@@ -45,7 +46,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 open Stacks.DerivedCategory.AdjunctionUnitTruncations
 
@@ -102,7 +103,7 @@ theorem locallyGood_sliceHomology {X : T.Spaces}
           ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ Y)) →
       ∀ KY : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h Y)).O)),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj KY).IsQuasicoherentOnSite) →
+      (∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj KY))) →
       ∀ q : ℤ, LocallyGood T E h Y ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
           (E.bigEtaleRingedSite (etaleSpace T E h Y))).O)) q).obj
@@ -110,13 +111,13 @@ theorem locallyGood_sliceHomology {X : T.Spaces}
           (etaleSpace T E h Y)).toRingedToposSiteHom).obj KY)))
     (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h X)).O)))
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherentOnSite) (q : ℤ)
+    (hK : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj K))) (q : ℤ)
     (W₀ : Space.SpacesEtale T.schemeSite S T.scheme_mem X)
     (hW₀ : Space.SpacesEtale.IsAffineScheme T.schemeSite S T.scheme_mem X W₀) :
     LocallyGood T E h W₀.obj.left (sliceHomology K q W₀) := by
   obtain ⟨KQ, hKQ, hiso⟩ :=
     BigEtaleSpaceSite.exists_slice_homology_derivedPullback_iso E (etaleChart T E h W₀) K
-  have hKQqc : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj KQ).IsQuasicoherentOnSite :=
+  have hKQqc : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj KQ)) :=
     fun i ↦ SheafOfModules.IsQuasicoherentOnSite.of_iso (hKQ i).some.symm
       (Space.SpacesEtale.isQuasicoherentOnSite_moduleToSmall _ S _ _ (etaleChart T E h W₀) _ (hK i))
   exact LocallyGood.of_iso T E h (hiso q).some.symm (hloc W₀.obj.left hW₀ KQ hKQqc q)
@@ -128,7 +129,7 @@ attribute [local instance 2000] BigEtaleSpaceSite.enoughInjectives_modules
 /-- The underlying abelian sheaf of the restriction of `𝓖` to the slice at `W`, read on the big
 étale site of `W.left`, is the restriction of the underlying abelian sheaf of `𝓖` along
 `Over.map W.hom`. -/
-def _root_.AlgebraicGeometry.BigEtaleSpaceSite.toSheafSlicePushforwardIso {X' : E.Spaces}
+def _root_.Stacks.AlgebraicGeometry.BigEtaleSpaceSite.toSheafSlicePushforwardIso {X' : E.Spaces}
     (G : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (E.bigEtaleRingedSite X')).O)) (W : Over X') :
     (SheafOfModules.toSheaf _).obj
@@ -165,11 +166,11 @@ theorem isZero_moduleCohomology_bigEtale_of_slice {X' : E.Spaces}
         (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (E.bigEtaleRingedSite X')).O) V p G) := by
   obtain ⟨p, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
-  have hEv : (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+  have hEv : (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (E.bigEtaleRingedSite X')).O)
         (Opposite.op V)).Additive := by
-    dsimp [SheafOfModules.evaluation]; infer_instance
-  change IsZero (((SheafOfModules.evaluation.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    dsimp [_root_.SheafOfModules.evaluation]; infer_instance
+  change IsZero (((_root_.SheafOfModules.evaluation.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (E.bigEtaleRingedSite X')).O)
         (Opposite.op V)).rightDerived (p + 1)).obj G)
   have : HasExt.{u + 1} (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -262,7 +263,7 @@ theorem isIso_localized_unit_iff {X : T.Spaces}
           rfl W₀).obj)
     have := hQ.full
     have := hQ.faithful
-    exact Adjunction.isIso_unit_app_iff_of_isEquivalence _ _ _ _ (pullbackToposCompEqIso hsq) N
+    exact CategoryTheory.Adjunction.isIso_unit_app_iff_of_isEquivalence _ _ _ _ (pullbackToposCompEqIso hsq) N
 
 /-- **The localized unit at an étale chart is invertible** when the restriction to the chart is
 locally good. -/
@@ -380,11 +381,11 @@ theorem isZero_moduleCohomology_bigFppf_of_slice {X' : T.Spaces}
         (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X')).O) V p G) := by
   obtain ⟨p, rfl⟩ : ∃ k, p = k + 1 := ⟨p - 1, by omega⟩
-  have hEv : (SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
+  have hEv : (_root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X')).O)
         (Opposite.op V)).Additive := by
-    dsimp [SheafOfModules.evaluation]; infer_instance
-  change IsZero (((SheafOfModules.evaluation.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
+    dsimp [_root_.SheafOfModules.evaluation]; infer_instance
+  change IsZero (((_root_.SheafOfModules.evaluation.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (RingedSite.ringedTopos.{u + 1, u + 1, u + 1} (bigFppfRingedSite T X')).O)
         (Opposite.op V)).rightDerived (p + 1)).obj G)
   have : HasExt.{u + 1} (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -585,7 +586,7 @@ theorem homologyIn_good_derivedPullback_of_locallyGood {X : T.Spaces}
           ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj W ≅ Y)) →
       ∀ KY : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
         (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h Y)).O)),
-      (∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj KY).IsQuasicoherentOnSite) →
+      (∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj KY))) →
       ∀ q : ℤ, LocallyGood T E h Y ((DerivedCategory.homologyFunctor (SheafOfModules.{u + 1}
         (Stacks.SheafOfModules.Tensor.ringSheaf (RingedSite.ringedTopos.{u + 1, u + 1, u + 1}
           (E.bigEtaleRingedSite (etaleSpace T E h Y))).O)) q).obj
@@ -593,7 +594,7 @@ theorem homologyIn_good_derivedPullback_of_locallyGood {X : T.Spaces}
           (etaleSpace T E h Y)).toRingedToposSiteHom).obj KY)))
     (K : DerivedCategory (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (Space.spacesEtaleRingedSite E.fppfSite S E.fppf_mem (etaleSpace T E h X)).O)))
-    (hK : ∀ i : ℤ, ((DerivedCategory.homologyFunctor _ i).obj K).IsQuasicoherentOnSite) :
+    (hK : ∀ i : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor _ i).obj K))) :
     HomologyIn (FppfToBigEtaleGood T E h X {V | IsAffineOverAffineEtale T X V})
       ((derivedPullback (BigEtaleSpaceSite.spacesEtaleRestrictionRingedSiteHom E
         (etaleSpace T E h X)).toRingedToposSiteHom).obj K) := by
@@ -619,3 +620,4 @@ theorem homologyIn_good_derivedPullback_of_locallyGood {X : T.Spaces}
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

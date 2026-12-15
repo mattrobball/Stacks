@@ -86,32 +86,32 @@ variable {X Y Z S : Scheme.{u}}
 
 /-- The identification of the two geometric fibre functors attached to the two descriptions of
 the image of a geometric point under a composite. -/
-def fiberFunctorMapCompIso (f : X ⟶ Y) (g : Y ⟶ Z) (x : GeometricPoint X) :
-    finiteEtaleFiberFunctor (x.map (f ≫ g)) ≅ finiteEtaleFiberFunctor ((x.map f).map g) :=
-  eqToIso (by rw [GeometricPoint.map_map])
+def _root_.Stacks.AlgebraicGeometry.fiberFunctorMapCompIso (f : X ⟶ Y) (g : Y ⟶ Z) (x : Stacks.AlgebraicGeometry.GeometricPoint X) :
+    Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map (f ≫ g)) ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor ((x.map f).map g) :=
+  eqToIso (by rw [Stacks.AlgebraicGeometry.GeometricPoint.map_map])
 
 /-- The map induced by a composite is the composite of the induced maps, compared through
 `AlgebraicGeometry.fiberFunctorMapCompIso`. -/
-theorem etaleFundamentalGroupMulEquiv_mapCompIso [ConnectedSpace X] [ConnectedSpace Y]
-    [ConnectedSpace Z] (f : X ⟶ Y) (g : Y ⟶ Z) (x : GeometricPoint X)
-    (σ : EtaleFundamentalGroup X x) :
-    etaleFundamentalGroupMulEquiv (fiberFunctorMapCompIso f g x)
-        (etaleFundamentalGroupMap (f ≫ g) x σ)
-      = etaleFundamentalGroupMap g (x.map f) (etaleFundamentalGroupMap f x σ) := by
-  have h := etaleFundamentalGroupMap_comp f g x σ
-  cases GeometricPoint.map_map f g x
+theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_mapCompIso [ConnectedSpace X] [ConnectedSpace Y]
+    [ConnectedSpace Z] (f : X ⟶ Y) (g : Y ⟶ Z) (x : Stacks.AlgebraicGeometry.GeometricPoint X)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) :
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv (Stacks.AlgebraicGeometry.fiberFunctorMapCompIso f g x)
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap (f ≫ g) x σ)
+      = Stacks.AlgebraicGeometry.etaleFundamentalGroupMap g (x.map f) (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x σ) := by
+  have h := Stacks.AlgebraicGeometry.etaleFundamentalGroupMap_comp f g x σ
+  cases Stacks.AlgebraicGeometry.GeometricPoint.map_map f g x
   rw [eq_of_heq h]
-  simp only [fiberFunctorMapCompIso, etaleFundamentalGroupMulEquiv]
+  simp only [Stacks.AlgebraicGeometry.fiberFunctorMapCompIso, Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv]
   rfl
 
 /-- Transport along a composite of fibre-functor isomorphisms is the composite of the
 transports. -/
-theorem etaleFundamentalGroupMulEquiv_trans [ConnectedSpace X] {x y z : GeometricPoint X}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor y)
-    (s : finiteEtaleFiberFunctor y ≅ finiteEtaleFiberFunctor z)
-    (σ : EtaleFundamentalGroup X x) :
-    etaleFundamentalGroupMulEquiv (t ≪≫ s) σ
-      = etaleFundamentalGroupMulEquiv s (etaleFundamentalGroupMulEquiv t σ) := by
+theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_trans [ConnectedSpace X] {x y z : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y)
+    (s : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor z)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) :
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv (t ≪≫ s) σ
+      = Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv s (Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ) := by
   apply Aut.ext
   apply Iso.ext
   apply NatTrans.ext
@@ -120,59 +120,59 @@ theorem etaleFundamentalGroupMulEquiv_trans [ConnectedSpace X] {x y z : Geometri
 
 /-- The component of a transported automorphism at a point carried across by the fibre-functor
 isomorphism. -/
-theorem etaleFundamentalGroupMulEquiv_app_apply [ConnectedSpace X] {x y : GeometricPoint X}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor y)
-    (σ : EtaleFundamentalGroup X x) (V : FiniteEtaleOver X) (z : finiteEtaleFiber x V) :
-    ((etaleFundamentalGroupMulEquiv t σ).asIso.app V).hom (t.hom.app V z)
+theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_app_apply [ConnectedSpace X] {x y : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) (V : Stacks.AlgebraicGeometry.FiniteEtaleOver X) (z : Stacks.AlgebraicGeometry.finiteEtaleFiber x V) :
+    ((Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ).asIso.app V).hom (t.hom.app V z)
       = t.hom.app V ((σ.asIso.app V).hom z) :=
   conjAut_app_apply t σ V z
 
 /-- An isomorphism of the geometric fibre functors at two points of `X` transported along a
 morphism `f : X ⟶ Y`, through the fibre projections of base change along `f`. -/
-def fiberFunctorTransportIso (f : X ⟶ Y) {x y : GeometricPoint X}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor y) :
-    finiteEtaleFiberFunctor (x.map f) ≅ finiteEtaleFiberFunctor (y.map f) :=
-  (finiteEtaleFiberProjectionIso f x).symm ≪≫
-    Functor.isoWhiskerLeft (finiteEtaleBaseChange f) t ≪≫ finiteEtaleFiberProjectionIso f y
+def _root_.Stacks.AlgebraicGeometry.fiberFunctorTransportIso (f : X ⟶ Y) {x y : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y) :
+    Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map f) ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (y.map f) :=
+  (Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f x).symm ≪≫
+    Functor.isoWhiskerLeft (Stacks.AlgebraicGeometry.finiteEtaleBaseChange f) t ≪≫ Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionIso f y
 
 /-- The transported isomorphism acts on fibre projections by applying the original isomorphism
 upstairs. -/
-theorem fiberFunctorTransportIso_hom_app (f : X ⟶ Y) {x y : GeometricPoint X}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor y) (V : FiniteEtaleOver Y)
-    (p : finiteEtaleFiber x ((finiteEtaleBaseChange f).obj V)) :
-    (fiberFunctorTransportIso f t).hom.app V (finiteEtaleFiberProjection f x V p)
-      = finiteEtaleFiberProjection f y V (t.hom.app _ p) := by
-  change finiteEtaleFiberProjection f y V
-    (t.hom.app _ ((finiteEtaleFiberProjectionEquiv f x V).symm
-      ((finiteEtaleFiberProjectionEquiv f x V) p))) = _
+theorem _root_.Stacks.AlgebraicGeometry.fiberFunctorTransportIso_hom_app (f : X ⟶ Y) {x y : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y) (V : Stacks.AlgebraicGeometry.FiniteEtaleOver Y)
+    (p : Stacks.AlgebraicGeometry.finiteEtaleFiber x ((Stacks.AlgebraicGeometry.finiteEtaleBaseChange f).obj V)) :
+    (Stacks.AlgebraicGeometry.fiberFunctorTransportIso f t).hom.app V (Stacks.AlgebraicGeometry.finiteEtaleFiberProjection f x V p)
+      = Stacks.AlgebraicGeometry.finiteEtaleFiberProjection f y V (t.hom.app _ p) := by
+  change Stacks.AlgebraicGeometry.finiteEtaleFiberProjection f y V
+    (t.hom.app _ ((Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionEquiv f x V).symm
+      ((Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionEquiv f x V) p))) = _
   rw [Equiv.symm_apply_apply]
 
 /-- A change of geometric base point commutes with the map induced by a morphism, the
 fibre-functor isomorphism downstairs being the transport of the one upstairs. -/
-theorem etaleFundamentalGroupMulEquiv_transportIso [ConnectedSpace X] [ConnectedSpace Y]
-    (f : X ⟶ Y) {x y : GeometricPoint X}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor y)
-    (σ : EtaleFundamentalGroup X x) :
-    etaleFundamentalGroupMulEquiv (fiberFunctorTransportIso f t)
-        (etaleFundamentalGroupMap f x σ)
-      = etaleFundamentalGroupMap f y (etaleFundamentalGroupMulEquiv t σ) := by
+theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_transportIso [ConnectedSpace X] [ConnectedSpace Y]
+    (f : X ⟶ Y) {x y : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) :
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv (Stacks.AlgebraicGeometry.fiberFunctorTransportIso f t)
+        (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x σ)
+      = Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f y (Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ) := by
   apply Aut.ext
   apply Iso.ext
   apply NatTrans.ext
   funext V
   ext q
-  obtain ⟨q, rfl⟩ := (asIso ((fiberFunctorTransportIso f t).hom.app V)).toEquiv.surjective q
-  obtain ⟨q, rfl⟩ := (finiteEtaleFiberProjectionEquiv f x V).surjective q
-  change ((etaleFundamentalGroupMulEquiv (fiberFunctorTransportIso f t)
-      (etaleFundamentalGroupMap f x σ)).asIso.app V).hom
-      ((fiberFunctorTransportIso f t).hom.app V (finiteEtaleFiberProjection f x V q))
-    = ((etaleFundamentalGroupMap f y (etaleFundamentalGroupMulEquiv t σ)).asIso.app V).hom
-      ((fiberFunctorTransportIso f t).hom.app V (finiteEtaleFiberProjection f x V q))
-  rw [etaleFundamentalGroupMulEquiv_app_apply,
-    ← etaleFundamentalGroupMap_finiteEtaleFiberProjection,
-    fiberFunctorTransportIso_hom_app, fiberFunctorTransportIso_hom_app,
-    ← etaleFundamentalGroupMap_finiteEtaleFiberProjection,
-    etaleFundamentalGroupMulEquiv_app_apply]
+  obtain ⟨q, rfl⟩ := (asIso ((Stacks.AlgebraicGeometry.fiberFunctorTransportIso f t).hom.app V)).toEquiv.surjective q
+  obtain ⟨q, rfl⟩ := (Stacks.AlgebraicGeometry.finiteEtaleFiberProjectionEquiv f x V).surjective q
+  change ((Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv (Stacks.AlgebraicGeometry.fiberFunctorTransportIso f t)
+      (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f x σ)).asIso.app V).hom
+      ((Stacks.AlgebraicGeometry.fiberFunctorTransportIso f t).hom.app V (Stacks.AlgebraicGeometry.finiteEtaleFiberProjection f x V q))
+    = ((Stacks.AlgebraicGeometry.etaleFundamentalGroupMap f y (Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).asIso.app V).hom
+      ((Stacks.AlgebraicGeometry.fiberFunctorTransportIso f t).hom.app V (Stacks.AlgebraicGeometry.finiteEtaleFiberProjection f x V q))
+  rw [Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_app_apply,
+    ← Stacks.AlgebraicGeometry.etaleFundamentalGroupMap_finiteEtaleFiberProjection,
+    Stacks.AlgebraicGeometry.fiberFunctorTransportIso_hom_app, Stacks.AlgebraicGeometry.fiberFunctorTransportIso_hom_app,
+    ← Stacks.AlgebraicGeometry.etaleFundamentalGroupMap_finiteEtaleFiberProjection,
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_app_apply]
 
 
 /-! ### Lifting residue-field points along an ind-étale algebra
@@ -186,7 +186,7 @@ larger field, so the first two lemmas descend such a point to the residue field,
 open scoped Classical in
 /-- A point of a finite product of finite separable field extensions of a separably closed
 field `k`, valued in a `k`-algebra field, takes values in the image of `k`. -/
-private theorem exists_algHom_pi_of_isSepClosed
+private theorem _root_.Stacks.AlgebraicGeometry.exists_algHom_pi_of_isSepClosed
     {k L : Type*} [Field k] [Field L] [Algebra k L] [IsSepClosed k]
     {I : Type*} [Finite I] (A : I → Type*) [∀ i, Field (A i)] [∀ i, Algebra k (A i)]
     (hsep : ∀ i, Module.Finite k (A i) ∧ Algebra.IsSeparable k (A i))
@@ -245,7 +245,7 @@ private theorem exists_algHom_pi_of_isSepClosed
 open scoped Classical in
 /-- A point of an étale algebra over a separably closed field `k`, valued in a `k`-algebra
 field, takes values in the image of `k`: such an algebra is a finite product of copies of `k`. -/
-private theorem exists_algHom_of_isSepClosed {k L : Type*} [Field k] [Field L] [Algebra k L]
+private theorem _root_.Stacks.AlgebraicGeometry.exists_algHom_of_isSepClosed {k L : Type*} [Field k] [Field L] [Algebra k L]
     [IsSepClosed k] (B : Type*) [CommRing B] [Algebra k B] [Algebra.Etale k B]
     (g : B →ₐ[k] L) :
     ∃ g' : B →ₐ[k] k, ∀ b, algebraMap k L (g' b) = g b := by
@@ -254,14 +254,14 @@ private theorem exists_algHom_of_isSepClosed {k L : Type*} [Field k] [Field L] [
   let _ := Fintype.ofFinite I
   let _ : ∀ i, Field (A i) := hfield
   let _ : ∀ i, Algebra k (A i) := halg
-  obtain ⟨g', hg'⟩ := exists_algHom_pi_of_isSepClosed A hsep (g.comp e.symm.toAlgHom)
+  obtain ⟨g', hg'⟩ := Stacks.AlgebraicGeometry.exists_algHom_pi_of_isSepClosed A hsep (g.comp e.symm.toAlgHom)
   exact ⟨g'.comp e.toAlgHom, fun b ↦ by simpa using hg' (e b)⟩
 
 /-- An étale algebra point prescribed through a field extension of the residue field lifts
 uniquely to the henselian local ring. This is
 `HenselianLocalRing.existsUnique_algHom_residue_of_etale` after descending the prescribed point
 to the residue field, which is separably closed. -/
-private theorem existsUnique_algHom_of_etale
+private theorem _root_.Stacks.AlgebraicGeometry.existsUnique_algHom_of_etale
     {R A B L : Type u} [CommRing R] [CommRing A] [CommRing B] [Field L]
     [Algebra R A] [Algebra R B] [Algebra R L] [Algebra.Etale R A]
     [HenselianLocalRing B] [IsSepClosed (ResidueField B)]
@@ -270,7 +270,7 @@ private theorem existsUnique_algHom_of_etale
   let _ : Algebra (ResidueField B) L := δ.toRingHom.toAlgebra
   let _ : IsScalarTower R (ResidueField B) L :=
     IsScalarTower.of_algebraMap_eq fun r ↦ (δ.commutes r).symm
-  obtain ⟨g', hg'⟩ := exists_algHom_of_isSepClosed (k := ResidueField B) (ResidueField B ⊗[R] A)
+  obtain ⟨g', hg'⟩ := Stacks.AlgebraicGeometry.exists_algHom_of_isSepClosed (k := ResidueField B) (ResidueField B ⊗[R] A)
     (Algebra.TensorProduct.lift (Algebra.ofId _ _) ψ fun _ _ ↦ mul_comm _ _)
   let ψ' : A →ₐ[R] ResidueField B :=
     (g'.restrictScalars R).comp Algebra.TensorProduct.includeRight
@@ -278,7 +278,7 @@ private theorem existsUnique_algHom_of_etale
     (hg' (1 ⊗ₜ[R] a)).trans <| by
       change algebraMap (ResidueField B) L 1 * ψ a = ψ a
       rw [map_one, one_mul]
-  obtain ⟨f, hf, hu⟩ := HenselianLocalRing.existsUnique_algHom_residue_of_etale ψ'
+  obtain ⟨f, hf, hu⟩ := Stacks.HenselianLocalRing.existsUnique_algHom_residue_of_etale ψ'
   refine ⟨f, fun a ↦ by rw [hf, hψ'], fun f' hf' ↦
     hu f' fun a ↦ δ.injective ((hf' a).trans (hψ' a).symm)⟩
 
@@ -286,7 +286,7 @@ private theorem existsUnique_algHom_of_etale
 of an ind-étale algebra prescribed through a field extension of the residue field of a henselian
 local algebra lifts uniquely. The ind-étale algebra is a filtered colimit of étale ones, and the
 lift is assembled from the unique lifts of the stages. -/
-private theorem existsUnique_algHom_of_indEtale
+private theorem _root_.Stacks.AlgebraicGeometry.existsUnique_algHom_of_indEtale
     {R A B L : Type u} [CommRing R] [CommRing A] [CommRing B] [Field L]
     [Algebra R A] [Algebra R B] [Algebra R L]
     [HenselianLocalRing B] [IsSepClosed (ResidueField B)]
@@ -295,7 +295,7 @@ private theorem existsUnique_algHom_of_indEtale
     ∃! f : A →ₐ[R] B, ∀ a, δ (residue B (f a)) = ψ a := by
   classical
   obtain ⟨J, _, _, pres, het⟩ := hind
-  have lift (j : J) := @existsUnique_algHom_of_etale R (pres.diag.obj j) B L
+  have lift (j : J) := @Stacks.AlgebraicGeometry.existsUnique_algHom_of_etale R (pres.diag.obj j) B L
     _ _ _ _ _ _ _ (het j) _ _ δ (ψ.comp (pres.ι.app j).hom)
   choose fs hfs huniq using lift
   let c : Cocone pres.diag :=
@@ -326,39 +326,39 @@ private theorem existsUnique_algHom_of_indEtale
 
 /-- The fibre of a morphism of schemes over a geometric point of its target. -/
 @[sga "1 IX 6.1", sga "3 XII 1.3" "more general", sga "4½ Th_finitude 2.11"]
-abbrev fiberOverGeometricPoint (f : X ⟶ S) (s : GeometricPoint S) : Scheme.{u} :=
+abbrev _root_.Stacks.AlgebraicGeometry.fiberOverGeometricPoint (f : X ⟶ S) (s : Stacks.AlgebraicGeometry.GeometricPoint S) : Scheme.{u} :=
   pullback f s.hom
 
 /-- The fibre of a geometrically connected morphism over a geometric point is connected. -/
-instance connectedSpace_fiberOverGeometricPoint (f : X ⟶ S) [GeometricallyConnected f]
-    (s : GeometricPoint S) : ConnectedSpace (fiberOverGeometricPoint f s) :=
+instance _root_.Stacks.AlgebraicGeometry.connectedSpace_fiberOverGeometricPoint (f : X ⟶ S) [GeometricallyConnected f]
+    (s : Stacks.AlgebraicGeometry.GeometricPoint S) : ConnectedSpace (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) :=
   GeometricallyConnected.geometrically_connectedSpace _ _ _ (.of_hasPullback _ _)
 
 /-- The map from the fibre over a geometric point into a base change through which the
 geometric point factors. -/
-def fiberOverGeometricPointMap (f : X ⟶ S) (s : GeometricPoint S) {T : Scheme.{u}} (g : T ⟶ S)
+def _root_.Stacks.AlgebraicGeometry.fiberOverGeometricPointMap (f : X ⟶ S) (s : Stacks.AlgebraicGeometry.GeometricPoint S) {T : Scheme.{u}} (g : T ⟶ S)
     (p : s.source ⟶ T) (hp : p ≫ g = s.hom) :
-    fiberOverGeometricPoint f s ⟶ pullback f g :=
+    Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s ⟶ pullback f g :=
   pullback.lift (pullback.fst f s.hom) (pullback.snd f s.hom ≫ p) (by
     rw [Category.assoc, hp, pullback.condition])
 
 
 /-- The map between base changes of `f` induced by a morphism of the two base schemes over
 `S`. -/
-def pullbackBaseChangeMap (f : X ⟶ S) {T U : Scheme.{u}} (g : T ⟶ S) (h : U ⟶ S)
+def _root_.Stacks.AlgebraicGeometry.pullbackBaseChangeMap (f : X ⟶ S) {T U : Scheme.{u}} (g : T ⟶ S) (h : U ⟶ S)
     (c : T ⟶ U) (hc : c ≫ h = g) : pullback f g ⟶ pullback f h :=
   pullback.lift (pullback.fst f g) (pullback.snd f g ≫ c) (by
     rw [Category.assoc, hc, pullback.condition])
 
 /-- Factoring a geometric point through `T` and then pushing to `U` gives the same map of
 geometric fibres as factoring it through `U` directly. -/
-theorem geometricFiberMap_comp_pullbackBaseChangeMap (f : X ⟶ S) (s : GeometricPoint S)
+theorem _root_.Stacks.AlgebraicGeometry.geometricFiberMap_comp_pullbackBaseChangeMap (f : X ⟶ S) (s : Stacks.AlgebraicGeometry.GeometricPoint S)
     {T U : Scheme.{u}} (g : T ⟶ S) (p : s.source ⟶ T) (hp : p ≫ g = s.hom)
     (h : U ⟶ S) (c : T ⟶ U) (hc : c ≫ h = g) :
-    fiberOverGeometricPointMap f s g p hp ≫ pullbackBaseChangeMap f g h c hc
-      = fiberOverGeometricPointMap f s h (p ≫ c) (by rw [Category.assoc, hc, hp]) := by
+    Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s g p hp ≫ Stacks.AlgebraicGeometry.pullbackBaseChangeMap f g h c hc
+      = Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s h (p ≫ c) (by rw [Category.assoc, hc, hp]) := by
   apply pullback.hom_ext <;>
-    rw [fiberOverGeometricPointMap, pullbackBaseChangeMap, fiberOverGeometricPointMap]
+    rw [Stacks.AlgebraicGeometry.fiberOverGeometricPointMap, Stacks.AlgebraicGeometry.pullbackBaseChangeMap, Stacks.AlgebraicGeometry.fiberOverGeometricPointMap]
   · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, pullback.lift_fst]
   · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, pullback.lift_snd,
     Category.assoc]
@@ -367,7 +367,7 @@ theorem geometricFiberMap_comp_pullbackBaseChangeMap (f : X ⟶ S) (s : Geometri
 factors through an ind-étale algebra `A` over the stalk of `S` at a point `z` whose structure
 morphism it dominates, compatibly with a given field point of both. This is the geometric form
 of the functoriality of strict henselization used to compose specialization maps. -/
-private theorem exists_comp_eq_of_indEtale {S : Scheme.{u}} (z : S) (A B K : Type u)
+private theorem _root_.Stacks.AlgebraicGeometry.exists_comp_eq_of_indEtale {S : Scheme.{u}} (z : S) (A B K : Type u)
     [CommRing A] [CommRing B] [Field K] [Algebra (S.presheaf.stalk z) A]
     [HenselianLocalRing B] [IsSepClosed (ResidueField B)]
     (hind : (CommAlgCat.etale (S.presheaf.stalk z)).ind.{u}
@@ -417,7 +417,7 @@ private theorem exists_comp_eq_of_indEtale {S : Scheme.{u}} (z : S) (A B K : Typ
   let ψ : A →ₐ[S.presheaf.stalk z] K :=
     { __ := (Spec.preimage q).hom
       commutes' := fun x ↦ RingHom.congr_fun hcomm x }
-  obtain ⟨c, hc, -⟩ := existsUnique_algHom_of_indEtale hind δ ψ
+  obtain ⟨c, hc, -⟩ := Stacks.AlgebraicGeometry.existsUnique_algHom_of_indEtale hind δ ψ
   refine ⟨Spec.map (CommRingCat.ofHom c.toRingHom), ?_, ?_⟩
   · rw [← Spec.map_comp_assoc]
     change Spec.map (CommRingCat.ofHom
@@ -439,12 +439,12 @@ both geometric points factor through `Spec A`, the special one through its close
 change along `X_{s̄} ⟶ X_A` is an equivalence on finite étale covers, and the homomorphism
 satisfies the defining equation against the canonical maps. -/
 @[sga "1 XIII 2.10" "special case"]
-def IsSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
-    (s' s : GeometricPoint S)
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (sp : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.IsSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
+    (s' s : Stacks.AlgebraicGeometry.GeometricPoint S)
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (sp : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x) : Prop :=
   let z : S := s.hom (closedPoint s.residueField)
   let R := S.presheaf.stalk z
   ∃ (A : Type u) (hA : CommRing A) (hAloc : IsLocalRing A) (hAlg : Algebra R A),
@@ -458,20 +458,20 @@ def IsSpecializationMap (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
     ∃ (p' : s'.source ⟶ Spec (.of A)) (hp' : p' ≫ g = s'.hom)
       (p : s.source ⟶ Spec (.of A)) (hp : p ≫ g = s.hom),
       p (closedPoint s.residueField) = closedPoint A ∧
-      let i' : fiberOverGeometricPoint f s' ⟶ pullback f g :=
-        fiberOverGeometricPointMap f s' g p' hp'
-      let i : fiberOverGeometricPoint f s ⟶ pullback f g := fiberOverGeometricPointMap f s g p hp
+      let i' : Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s' ⟶ pullback f g :=
+        Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' g p' hp'
+      let i : Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s ⟶ pullback f g := Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s g p hp
       ∃ (hXA : ConnectedSpace (pullback f g : Scheme.{u}))
-        (_hi : (finiteEtaleBaseChange i).IsEquivalence),
+        (_hi : (Stacks.AlgebraicGeometry.finiteEtaleBaseChange i).IsEquivalence),
         letI : ConnectedSpace (pullback f g : Scheme.{u}) := hXA
-        ∃ t : finiteEtaleFiberFunctor (x'.map i') ≅ finiteEtaleFiberFunctor (x.map i),
-          ∀ γ, etaleFundamentalGroupMap i x (sp γ)
-            = etaleFundamentalGroupMulEquiv t (etaleFundamentalGroupMap i' x' γ)
+        ∃ t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x'.map i') ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x.map i),
+          ∀ γ, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap i x (sp γ)
+            = Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap i' x' γ)
 
 /-- Transport along the identity fibre-functor isomorphism is the identity. -/
-theorem etaleFundamentalGroupMulEquiv_refl [ConnectedSpace X] {x : GeometricPoint X}
-    (σ : EtaleFundamentalGroup X x) :
-    etaleFundamentalGroupMulEquiv (Iso.refl (finiteEtaleFiberFunctor x)) σ = σ := by
+theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_refl [ConnectedSpace X] {x : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) :
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv (Iso.refl (Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x)) σ = σ := by
   apply Aut.ext
   apply Iso.ext
   apply NatTrans.ext
@@ -479,62 +479,62 @@ theorem etaleFundamentalGroupMulEquiv_refl [ConnectedSpace X] {x : GeometricPoin
   rfl
 
 /-- Transport along a fibre-functor isomorphism and back along its inverse is the identity. -/
-theorem etaleFundamentalGroupMulEquiv_symm_apply_apply [ConnectedSpace X]
-    {x y : GeometricPoint X}
-    (t : finiteEtaleFiberFunctor x ≅ finiteEtaleFiberFunctor y)
-    (σ : EtaleFundamentalGroup X x) :
-    etaleFundamentalGroupMulEquiv t.symm (etaleFundamentalGroupMulEquiv t σ) = σ := by
-  rw [← etaleFundamentalGroupMulEquiv_trans, t.self_symm_id,
-    etaleFundamentalGroupMulEquiv_refl]
+theorem _root_.Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_symm_apply_apply [ConnectedSpace X]
+    {x y : Stacks.AlgebraicGeometry.GeometricPoint X}
+    (t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor x ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor y)
+    (σ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup X x) :
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t.symm (Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ) = σ := by
+  rw [← Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_trans, t.self_symm_id,
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_refl]
 
 /-- Two consecutive defining equations for specialization maps compose to one, over the
 composite morphism of base changes: the required fibre-functor isomorphism is assembled from
 the transport of the first one and the second one. -/
-private theorem exists_fiberFunctorIso_comp {Y₀ Y₁ Y₂ T₁ T₂ : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.exists_fiberFunctorIso_comp {Y₀ Y₁ Y₂ T₁ T₂ : Scheme.{u}}
     [ConnectedSpace Y₀] [ConnectedSpace Y₁] [ConnectedSpace Y₂]
     [ConnectedSpace T₁] [ConnectedSpace T₂]
     (a₀ : Y₀ ⟶ T₁) (a₁ : Y₁ ⟶ T₁) (b₀ : Y₀ ⟶ T₂) (b₁ : Y₁ ⟶ T₂) (b₂ : Y₂ ⟶ T₂)
     (c : T₁ ⟶ T₂) (hb₀ : a₀ ≫ c = b₀) (hb₁ : a₁ ≫ c = b₁)
-    (x₀ : GeometricPoint Y₀) (x₁ : GeometricPoint Y₁) (x₂ : GeometricPoint Y₂)
-    (h₁ : EtaleFundamentalGroup Y₀ x₀ →ₜ* EtaleFundamentalGroup Y₁ x₁)
-    (h₂ : EtaleFundamentalGroup Y₁ x₁ →ₜ* EtaleFundamentalGroup Y₂ x₂)
-    (t₁ : finiteEtaleFiberFunctor (x₀.map a₀) ≅ finiteEtaleFiberFunctor (x₁.map a₁))
-    (t₂ : finiteEtaleFiberFunctor (x₁.map b₁) ≅ finiteEtaleFiberFunctor (x₂.map b₂))
-    (hh₁ : ∀ σ, etaleFundamentalGroupMap a₁ x₁ (h₁ σ)
-      = etaleFundamentalGroupMulEquiv t₁ (etaleFundamentalGroupMap a₀ x₀ σ))
-    (hh₂ : ∀ σ, etaleFundamentalGroupMap b₂ x₂ (h₂ σ)
-      = etaleFundamentalGroupMulEquiv t₂ (etaleFundamentalGroupMap b₁ x₁ σ)) :
-    ∃ t : finiteEtaleFiberFunctor (x₀.map b₀) ≅ finiteEtaleFiberFunctor (x₂.map b₂),
-      ∀ σ, etaleFundamentalGroupMap b₂ x₂ (h₂ (h₁ σ))
-        = etaleFundamentalGroupMulEquiv t (etaleFundamentalGroupMap b₀ x₀ σ) := by
+    (x₀ : Stacks.AlgebraicGeometry.GeometricPoint Y₀) (x₁ : Stacks.AlgebraicGeometry.GeometricPoint Y₁) (x₂ : Stacks.AlgebraicGeometry.GeometricPoint Y₂)
+    (h₁ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y₀ x₀ →ₜ* Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y₁ x₁)
+    (h₂ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y₁ x₁ →ₜ* Stacks.AlgebraicGeometry.EtaleFundamentalGroup Y₂ x₂)
+    (t₁ : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x₀.map a₀) ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x₁.map a₁))
+    (t₂ : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x₁.map b₁) ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x₂.map b₂))
+    (hh₁ : ∀ σ, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap a₁ x₁ (h₁ σ)
+      = Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t₁ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap a₀ x₀ σ))
+    (hh₂ : ∀ σ, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap b₂ x₂ (h₂ σ)
+      = Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t₂ (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap b₁ x₁ σ)) :
+    ∃ t : Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x₀.map b₀) ≅ Stacks.AlgebraicGeometry.finiteEtaleFiberFunctor (x₂.map b₂),
+      ∀ σ, Stacks.AlgebraicGeometry.etaleFundamentalGroupMap b₂ x₂ (h₂ (h₁ σ))
+        = Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (Stacks.AlgebraicGeometry.etaleFundamentalGroupMap b₀ x₀ σ) := by
   subst hb₀
   subst hb₁
-  refine ⟨fiberFunctorMapCompIso a₀ c x₀ ≪≫ fiberFunctorTransportIso c t₁ ≪≫
-    (fiberFunctorMapCompIso a₁ c x₁).symm ≪≫ t₂, fun σ ↦ ?_⟩
-  rw [etaleFundamentalGroupMulEquiv_trans, etaleFundamentalGroupMulEquiv_trans,
-    etaleFundamentalGroupMulEquiv_trans, etaleFundamentalGroupMulEquiv_mapCompIso,
-    etaleFundamentalGroupMulEquiv_transportIso, ← hh₁,
-    ← etaleFundamentalGroupMulEquiv_mapCompIso,
-    etaleFundamentalGroupMulEquiv_symm_apply_apply, hh₂]
+  refine ⟨Stacks.AlgebraicGeometry.fiberFunctorMapCompIso a₀ c x₀ ≪≫ Stacks.AlgebraicGeometry.fiberFunctorTransportIso c t₁ ≪≫
+    (Stacks.AlgebraicGeometry.fiberFunctorMapCompIso a₁ c x₁).symm ≪≫ t₂, fun σ ↦ ?_⟩
+  rw [Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_trans, Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_trans,
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_trans, Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_mapCompIso,
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_transportIso, ← hh₁,
+    ← Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_mapCompIso,
+    Stacks.AlgebraicGeometry.etaleFundamentalGroupMulEquiv_symm_apply_apply, hh₂]
 
 /-- **Stacks Project, Tag 0C0L.** For a proper morphism with geometrically connected fibres and
 specializations `s'' ⇝ s' ⇝ s`, the composite of a specialization map
 `π₁(X_{s̄''}) → π₁(X_{s̄'})` with a specialization map `π₁(X_{s̄'}) → π₁(X_{s̄})` is again a
 specialization map `π₁(X_{s̄''}) → π₁(X_{s̄})`. -/
 @[stacks 0C0L]
-theorem isSpecializationMap_comp (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
-    (s'' s' s : GeometricPoint S)
-    (x'' : GeometricPoint (fiberOverGeometricPoint f s''))
-    (x' : GeometricPoint (fiberOverGeometricPoint f s'))
-    (x : GeometricPoint (fiberOverGeometricPoint f s))
-    (h₁ : EtaleFundamentalGroup (fiberOverGeometricPoint f s'') x'' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s') x')
-    (h₂ : EtaleFundamentalGroup (fiberOverGeometricPoint f s') x' →ₜ*
-      EtaleFundamentalGroup (fiberOverGeometricPoint f s) x)
-    (hs₁ : IsSpecializationMap f s'' s' x'' x' h₁)
-    (hs₂ : IsSpecializationMap f s' s x' x h₂) :
-    IsSpecializationMap f s'' s x'' x (h₂.comp h₁) := by
-  simp only [IsSpecializationMap] at hs₁ hs₂ ⊢
+theorem _root_.Stacks.AlgebraicGeometry.isSpecializationMap_comp (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
+    (s'' s' s : Stacks.AlgebraicGeometry.GeometricPoint S)
+    (x'' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s''))
+    (x' : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'))
+    (x : Stacks.AlgebraicGeometry.GeometricPoint (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s))
+    (h₁ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s'') x'' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x')
+    (h₂ : Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s') x' →ₜ*
+      Stacks.AlgebraicGeometry.EtaleFundamentalGroup (Stacks.AlgebraicGeometry.fiberOverGeometricPoint f s) x)
+    (hs₁ : Stacks.AlgebraicGeometry.IsSpecializationMap f s'' s' x'' x' h₁)
+    (hs₂ : Stacks.AlgebraicGeometry.IsSpecializationMap f s' s x' x h₂) :
+    Stacks.AlgebraicGeometry.IsSpecializationMap f s'' s x'' x (h₂.comp h₁) := by
+  simp only [Stacks.AlgebraicGeometry.IsSpecializationMap] at hs₁ hs₂ ⊢
   obtain ⟨A₁, hA₁, hLoc₁, hAlg₁, hSH₁, p₁', hp₁', p₁, hp₁, hclosed₁, hXA₁, hi₁, t₁,
     hform₁⟩ := hs₁
   obtain ⟨A₂, hA₂, hLoc₂, hAlg₂, hSH₂, p₂', hp₂', p₂, hp₂, hclosed₂, hXA₂, hi₂, t₂,
@@ -547,8 +547,8 @@ theorem isSpecializationMap_comp (f : X ⟶ S) [IsProper f] [GeometricallyConnec
   let _ : Algebra (S.presheaf.stalk (s.hom (closedPoint s.residueField))) A₂ := hAlg₂
   let _ : HenselianLocalRing A₁ := hSH₁.some.henselian
   let _ : IsSepClosed (ResidueField A₁) :=
-    (have := hSH₁.some.sepClosed; isSepClosed_residueField_of_maximalIdeal A₁)
-  obtain ⟨c, hc, hpc⟩ := exists_comp_eq_of_indEtale
+    (have := hSH₁.some.sepClosed; Stacks.AlgebraicGeometry.isSepClosed_residueField_of_maximalIdeal A₁)
+  obtain ⟨c, hc, hpc⟩ := Stacks.AlgebraicGeometry.exists_comp_eq_of_indEtale
     (s.hom (closedPoint s.residueField)) A₂ A₁ s'.residueField
     ((CommAlgCat.etale _).ind.prop_of_iso (CommAlgCat.isoMk (ULift.algEquiv))
       hSH₂.some.isFilteredColimitEtale)
@@ -564,18 +564,18 @@ theorem isSpecializationMap_comp (f : X ⟶ S) [IsProper f] [GeometricallyConnec
   let _ : ConnectedSpace (pullback f g₁ : Scheme.{u}) := hXA₁
   let _ : ConnectedSpace (pullback f g₂ : Scheme.{u}) := hXA₂
   have hp₀ : (p₁' ≫ c) ≫ g₂ = s''.hom := by rw [Category.assoc, hc]; exact hp₁'
-  have hd : fiberOverGeometricPointMap f s' g₁ p₁ hp₁ ≫ pullbackBaseChangeMap f g₁ g₂ c hc
-      = fiberOverGeometricPointMap f s' g₂ p₂' hp₂' := by
-    rw [geometricFiberMap_comp_pullbackBaseChangeMap]
+  have hd : Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' g₁ p₁ hp₁ ≫ Stacks.AlgebraicGeometry.pullbackBaseChangeMap f g₁ g₂ c hc
+      = Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' g₂ p₂' hp₂' := by
+    rw [Stacks.AlgebraicGeometry.geometricFiberMap_comp_pullbackBaseChangeMap]
     congr 1
-  have hd₀ : fiberOverGeometricPointMap f s'' g₁ p₁' hp₁' ≫ pullbackBaseChangeMap f g₁ g₂ c hc
-      = fiberOverGeometricPointMap f s'' g₂ (p₁' ≫ c) hp₀ :=
-    geometricFiberMap_comp_pullbackBaseChangeMap f s'' g₁ p₁' hp₁' g₂ c hc
-  obtain ⟨t, ht⟩ := exists_fiberFunctorIso_comp
-    (fiberOverGeometricPointMap f s'' g₁ p₁' hp₁') (fiberOverGeometricPointMap f s' g₁ p₁ hp₁)
-    (fiberOverGeometricPointMap f s'' g₂ (p₁' ≫ c) hp₀)
-    (fiberOverGeometricPointMap f s' g₂ p₂' hp₂')
-    (fiberOverGeometricPointMap f s g₂ p₂ hp₂) (pullbackBaseChangeMap f g₁ g₂ c hc) hd₀ hd
+  have hd₀ : Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s'' g₁ p₁' hp₁' ≫ Stacks.AlgebraicGeometry.pullbackBaseChangeMap f g₁ g₂ c hc
+      = Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s'' g₂ (p₁' ≫ c) hp₀ :=
+    Stacks.AlgebraicGeometry.geometricFiberMap_comp_pullbackBaseChangeMap f s'' g₁ p₁' hp₁' g₂ c hc
+  obtain ⟨t, ht⟩ := Stacks.AlgebraicGeometry.exists_fiberFunctorIso_comp
+    (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s'' g₁ p₁' hp₁') (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' g₁ p₁ hp₁)
+    (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s'' g₂ (p₁' ≫ c) hp₀)
+    (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s' g₂ p₂' hp₂')
+    (Stacks.AlgebraicGeometry.fiberOverGeometricPointMap f s g₂ p₂ hp₂) (Stacks.AlgebraicGeometry.pullbackBaseChangeMap f g₁ g₂ c hc) hd₀ hd
     x'' x' x h₁ h₂ t₁ t₂ hform₁ hform₂
   exact ⟨A₂, hA₂, hLoc₂, hAlg₂, hSH₂, p₁' ≫ c, hp₀, p₂, hp₂, hclosed₂, hXA₂, hi₂, t, ht⟩
 

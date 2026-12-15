@@ -20,12 +20,13 @@ are the inputs of `Deformation.ModuleDeformation.CopowerQuotientLift.difference_
 * `AlgebraicGeometry.Space.QuotSituation.sqμ_comp_sqTransferQ`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -51,15 +52,16 @@ theorem CategoryTheory.Functor.comparison_hom_eq_of_fac {C₀ C₁ C₂ : Type*}
   simp only [Category.assoc]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
 variable (D : QuotSituation B S hS)
   (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
   [hY : ∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
-  {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
+  {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
   (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
   {V W : FGModuleCat.{u} k} (f : V ⟶ W)
 
@@ -181,3 +183,4 @@ end QuotSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

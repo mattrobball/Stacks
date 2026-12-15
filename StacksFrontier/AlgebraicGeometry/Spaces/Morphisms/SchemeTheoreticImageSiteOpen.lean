@@ -26,17 +26,19 @@ Both were carried, identically, by
 algebraic space, scheme-theoretic image, open subobject
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An open subscheme of an object of the big fppf category over `S`, as an object of that
 category; its size is bounded by that of the ambient object. -/
@@ -64,7 +66,7 @@ lemma schemeTheoreticImageSubfunctor_congr_range
 inverse image of `Etale` along the forgetful functor is stable under composition. -/
 lemma isEtale_of_presheafEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (hf : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsEtale B S hS f :=
   fun _ psi hpsi => MorphismProperty.comp_mem _ psi f hpsi hf
@@ -73,13 +75,13 @@ lemma isEtale_of_presheafEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f 
 morphisms of presheaves, is stable under composition. -/
 lemma presheafEtale_comp {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {a : F ⟶ G} {b : G ⟶ H}
     (ha : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hb : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a ≫ b) :=
   MorphismProperty.comp_mem _ a b ha hb
 
@@ -88,3 +90,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

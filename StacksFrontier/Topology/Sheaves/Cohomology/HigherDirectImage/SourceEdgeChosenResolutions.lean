@@ -36,7 +36,7 @@ comparison `Stacks.Cohomology.HigherDirectImage.restrictChosenResolutionComparis
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction (modulePushforward)
+open _root_.Stacks.RingedSpaceModuleAdjunction (modulePushforward)
 open Stacks.Cohomology.DerivedCompTransport
 
 universe u
@@ -54,7 +54,7 @@ theorem restrictChosenResolutionComparison_ι_f_zero :
         (restrictChosenResolutionComparison f V M).f 0 =
       (Stacks.Cohomology.CompositeRightDerived.mapInjRes (moduleRestriction X (preimageOpen f V))
         (injectiveResolution M)).ι.f 0 :=
-  (InjectiveResolution.desc_mapOfPreservesInjectives_f_zero _ _ _).trans
+  (CategoryTheory.InjectiveResolution.desc_mapOfPreservesInjectives_f_zero _ _ _).trans
     (mapInjRes_ι_f_zero (moduleRestriction X (preimageOpen f V)) (injectiveResolution M)).symm
 
 variable {W : Type*} [Category* W] [Abelian W]

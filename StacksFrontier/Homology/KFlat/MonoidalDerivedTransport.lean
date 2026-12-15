@@ -49,11 +49,13 @@ bifunctors `CategoryTheory.MonoidalCategory.curriedTensor`, which is the spellin
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 namespace CochainComplex.KFlatBifunctor
+open scoped _root_.CochainComplex
 
 variable {A A' : Type*} [Category A] [Category A'] [Abelian A] [Abelian A']
   [MonoidalCategory A] [MonoidalCategory A']
@@ -108,3 +110,4 @@ def monoidalDerivedTransportIso
 end CochainComplex.KFlatBifunctor
 
 end
+end Stacks

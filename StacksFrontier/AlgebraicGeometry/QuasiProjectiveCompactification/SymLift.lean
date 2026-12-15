@@ -61,9 +61,9 @@ theorem pairwiseCommutes_of_sheafGradedAlgebra :
 /-- The extension of `v : E ⟶ 𝒜_1` to a unital homomorphism `Sym(E) ⟶ 𝒜` of sheaves of graded
 algebras, by the universal property of the symmetric algebra. -/
 def symLiftUnitalHom :
-    SheafOfModules.GradedAlgebra.UnitalHom (Scheme.Modules.symmetricAlgebra S E)
+    SheafOfModules.GradedAlgebra.UnitalHom (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E)
       B.asGradedAlgebra :=
-  ((Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S E).2 B.asGradedAlgebra v
+  ((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S E).2 B.asGradedAlgebra v
     (pairwiseCommutes_of_sheafGradedAlgebra E B v)).choose
 
 /-- **The homomorphism of graded algebras `Sym(E) ⟶ 𝒜` extending `v : E ⟶ 𝒜_1`.** -/
@@ -72,15 +72,15 @@ def symLift : SheafGradedAlgebraHom (Stacks.Tag01VMRelativeVeryAmple.symAlgebra 
 
 /-- **`symLift` restricts to `v` on the degree-one generators.** -/
 theorem symmetricAlgebraGen_comp_symLift_app_one :
-    Scheme.Modules.symmetricAlgebraGen S E ≫ (symLift E B v).app 1 = v :=
-  ((Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S E).2 B.asGradedAlgebra v
+    AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E ≫ (symLift E B v).app 1 = v :=
+  ((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S E).2 B.asGradedAlgebra v
     (pairwiseCommutes_of_sheafGradedAlgebra E B v)).choose_spec.1
 
 /-- `symLift` restricts to `v` on the degree-one generators, sectionwise: over an open `U` it
 sends the generator of a section `x` of `E` to `v x`. -/
 theorem symLift_app_one_symmetricAlgebraGen (U : S.Opens) (x : Γ(E, U)) :
     ((symLift E B v).app 1).app U
-        (Scheme.Modules.Hom.app (Scheme.Modules.symmetricAlgebraGen S E) U x) =
+        (Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E) U x) =
       v.app U x :=
   congrArg (fun g : E ⟶ B.piece 1 => Scheme.Modules.Hom.app g U x)
     (symmetricAlgebraGen_comp_symLift_app_one E B v)
@@ -89,11 +89,11 @@ theorem symLift_app_one_symmetricAlgebraGen (U : S.Opens) (x : Γ(E, U)) :
 `v` on the degree-one generators is `symLift E B v`. -/
 theorem symLift_unique
     (ψ : SheafGradedAlgebraHom (Stacks.Tag01VMRelativeVeryAmple.symAlgebra E) B)
-    (hψ : Scheme.Modules.symmetricAlgebraGen S E ≫ ψ.app 1 = v) : ψ = symLift E B v :=
+    (hψ : AlgebraicGeometry.Scheme.Modules.symmetricAlgebraGen S E ≫ ψ.app 1 = v) : ψ = symLift E B v :=
   SheafGradedAlgebraHom.ext fun n =>
     congrArg (fun g : SheafOfModules.GradedAlgebra.UnitalHom
-        (Scheme.Modules.symmetricAlgebra S E) B.asGradedAlgebra => g.app n)
-      (((Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S E).2 B.asGradedAlgebra v
+        (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra S E) B.asGradedAlgebra => g.app n)
+      (((AlgebraicGeometry.Scheme.Modules.isSymmetricAlgebra_symmetricAlgebra S E).2 B.asGradedAlgebra v
         (pairwiseCommutes_of_sheafGradedAlgebra E B v)).choose_spec.2
           (SheafGradedAlgebraHom.toUnitalHom ψ) hψ)
 

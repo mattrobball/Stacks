@@ -58,7 +58,8 @@ existence of a natural-number upper bound on its injective dimension.
 * [Stacks Project, Tag 0A5V](https://stacks.math.columbia.edu/tag/0A5V)
 -/
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace StacksDraft.InjectiveDimension
 
@@ -74,7 +75,7 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 private lemma single_hom_eq_zero_iff (N : C) (K : DerivedCategory C) (i : ℤ) :
     (∀ f : (DerivedCategory.singleFunctor C i).obj N ⟶ K, f = 0) ↔
-      (∀ f : DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj N) K i,
+      (∀ f : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj N) K i,
         f = 0) := by
   let e := ((DerivedCategory.singleFunctors C).shiftIso i 0 i (by omega)).app N
   constructor
@@ -210,7 +211,7 @@ public lemma eq_zero_of_isGE_of_hasInjectiveAmplitude_shift (X Y : DerivedCatego
 private lemma ext_eq_zero_of_injective_amplitude (K : DerivedCategory C) (a b : ℤ)
     (hK : HasInjectiveAmplitude K a b) (N : C) (i : ℤ)
     (hi : i < a ∨ b < i) :
-    ∀ f : DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj N) K i,
+    ∀ f : CategoryTheory.DerivedCategory.Ext ((DerivedCategory.singleFunctor C 0).obj N) K i,
       f = 0 := by
   obtain ⟨I, ha, hb, hI, ⟨e⟩⟩ := hK
   let := hI
@@ -320,7 +321,7 @@ private lemma injective_cycles_of_quotient_hom_eq_zero
 private lemma hasInjectiveAmplitude_of_quotient_ext_vanishing
     (K : DerivedCategory (ModuleCat.{v} R)) (a b : ℤ)
     (h : ∀ (J : Ideal R) (n : ℤ), n < a ∨ b < n →
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
           (ModuleCat.of R (Shrink.{v} (R ⧸ J)))) K n)) :
     HasInjectiveAmplitude K a b := by
@@ -365,25 +366,25 @@ public lemma hasInjectiveAmplitude_iff_ext_vanishing_iff_quotient_vanishing
     (HasInjectiveAmplitude K a b ↔
       ∀ (N : ModuleCat.{v} R) (i : ℤ), i < a ∨ b < i →
         Subsingleton
-          (DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) K i)) ∧
     ((∀ (N : ModuleCat.{v} R) (i : ℤ), i < a ∨ b < i →
         Subsingleton
-          (DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) K i)) ↔
       ∀ (I : Ideal R) (i : ℤ), i < a ∨ b < i →
         Subsingleton
-          (DerivedCategory.Ext
+          (CategoryTheory.DerivedCategory.Ext
             ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
               (ModuleCat.of R (Shrink.{v} (R ⧸ I)))) K i)) := by
   have forward := ext_eq_zero_of_injective_amplitude K a b
   have backward := hasInjectiveAmplitude_of_quotient_ext_vanishing K a b
   have restrict :
       (∀ (N : ModuleCat.{v} R) (i : ℤ), i < a ∨ b < i →
-        Subsingleton (DerivedCategory.Ext
+        Subsingleton (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) K i)) →
       (∀ (I : Ideal R) (i : ℤ), i < a ∨ b < i →
-        Subsingleton (DerivedCategory.Ext
+        Subsingleton (CategoryTheory.DerivedCategory.Ext
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj
             (ModuleCat.of R (Shrink.{v} (R ⧸ I)))) K i)) :=
     fun h I => h (ModuleCat.of R (Shrink.{v} (R ⧸ I)))
@@ -469,7 +470,7 @@ private lemma hasInjectiveAmplitude_of_filtration
         (CategoryTheory.ObjectProperty.limitsClosure_monotone _ hbase) _)
     exact hK
   have hvanish (N : C) (i : ℤ) (hi : i ∉ Set.Icc (a + 0) (d + b)) :
-      Subsingleton (DerivedCategory.Ext
+      Subsingleton (CategoryTheory.DerivedCategory.Ext
         ((DerivedCategory.singleFunctor C 0).obj N) K i) := by
     let H := preadditiveCoyoneda.obj
       (Opposite.op ((DerivedCategory.singleFunctor C 0).obj N))
@@ -545,3 +546,4 @@ public theorem hasFiniteInjectiveDimension_of_bounded
 end BoundedCriterion
 
 end StacksDraft.InjectiveDimension
+end Stacks

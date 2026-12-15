@@ -128,9 +128,10 @@ stated below, is proved and kernel-clean.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -540,3 +541,4 @@ theorem conormalMap_sectionTarget_comp_inv_eq_id (δ : Section G)
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

@@ -29,13 +29,15 @@ the cycles produced by the canonical choices at each step, so its class is the s
 cap product of the class of the cycle it is applied to.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (D : BaseSpaceDimensionSituation.{u})
     {X : (BigFppfOver D.site D.base D.base_mem)ᵒᵖ ⥤ Type u} (sX : X ⟶ D.space)
@@ -78,3 +80,4 @@ theorem iteratedFirstChernCapCycle_succ {d : ℕ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -68,11 +68,13 @@ overlap statement `…exists_lift_reduced_chart_overlap`.
 * [Stacks Project, Tag 0DEA](https://stacks.math.columbia.edu/tag/0DEA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -182,7 +184,7 @@ theorem isPullback_of_preimage_eq_range {C : Type*} [Category C] {F U V : C ⥤ 
     apply (cancel_mono G.ι).1
     rw [Category.assoc, hk, ← Category.assoc, hl, hab]
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A representable thickening of fppf sheaves is a monomorphism -/
 
@@ -203,9 +205,9 @@ being étale over it, so it lifts along the chart's own reduced closed subscheme
 is carried along. -/
 theorem exists_lift_siteReductionMap_of_relative_etale
     {R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (T V : BigFppfOver B S hS)
-    (hV : IsReduced ((BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj V))
     (p : (uliftYoneda.{u + 1}).obj T ⟶ R)
-    (hp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) p)
     (kk : (uliftYoneda.{u + 1}).obj V ⟶ R) (U : (BigFppfOver B S hS)ᵒᵖ)
     (x : ((uliftYoneda.{u + 1}).obj T).obj U) (y : ((uliftYoneda.{u + 1}).obj V).obj U)
@@ -213,9 +215,9 @@ theorem exists_lift_siteReductionMap_of_relative_etale
     ∃ z, ((uliftYoneda.{u + 1}).map (siteReductionMap B S hS T)).app U z = x := by
   let Hs := BigFppfOver.toScheme B S hS
   let r := siteReductionMap B S hS T
-  have _ : Etale (Hs.map (hp.rep.snd kk)) := hp.property_snd kk
-  have _ : IsReduced (Hs.obj V) := hV
-  have hW : IsReduced (Hs.obj (hp.rep.pullback kk)) :=
+  have _ : AlgebraicGeometry.Etale (Hs.map (hp.rep.snd kk)) := hp.property_snd kk
+  have _ : AlgebraicGeometry.IsReduced (Hs.obj V) := hV
+  have hW : AlgebraicGeometry.IsReduced (Hs.obj (hp.rep.pullback kk)) :=
     isReduced_of_smooth (Hs.map (hp.rep.snd kk))
   let b : hp.rep.pullback kk ⟶ T := (uliftYoneda.{u + 1}).preimage (hp.rep.fst kk)
   have hb : (uliftYoneda.{u + 1}).map b = hp.rep.fst kk :=
@@ -238,13 +240,13 @@ the chart over that reduced member is reduced, so the chart's reduced closed sub
 locally surjective onto it. -/
 theorem isReduced_of_relative_etale_into_sheafify_iSup_range {I : Type (u + 1)}
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) (Ti : I → BigFppfOver B S hS)
-    (hTi : ∀ i, IsReduced ((BigFppfOver.toScheme B S hS).obj (Ti i)))
+    (hTi : ∀ i, AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj (Ti i)))
     (a : ∀ i, (uliftYoneda.{u + 1}).obj (Ti i) ⟶ X) (T : BigFppfOver B S hS)
     (p : (uliftYoneda.{u + 1}).obj T ⟶
       ((⨆ i, Subfunctor.range (a i)).sheafify (BigFppfOver.topology B S hS)).toFunctor)
-    (hp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative (uliftYoneda.{u + 1}) p) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj T) := by
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj T) := by
   let J := BigFppfOver.topology B S hS
   let A : Subfunctor X := ⨆ i, Subfunctor.range (a i)
   let kk (i : I) : (uliftYoneda.{u + 1}).obj (Ti i) ⟶ (A.sheafify J).toFunctor :=
@@ -279,3 +281,4 @@ noncomputable def reduction (X : FppfSheaf B S hS) (hX : IsFormalAlgebraicSpace 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

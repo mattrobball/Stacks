@@ -66,13 +66,15 @@ isomorphisms.
 * [The Stacks Project, Tag 064M](https://stacks.math.columbia.edu/tag/064M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace CochainComplex.DerivedTensor.OneSided
+open scoped _root_.CochainComplex
 
 variable (R : Type u) [CommRing R]
 
@@ -187,3 +189,4 @@ end Packaged
 end CochainComplex.DerivedTensor.OneSided
 
 end
+end Stacks

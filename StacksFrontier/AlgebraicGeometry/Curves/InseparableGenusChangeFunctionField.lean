@@ -76,7 +76,7 @@ needs `f` read on the sections of this chart and so the whole of
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
 open Stacks.ProjectiveChart (dehomCoeff subschemeChart chartQuotientEquiv
   isAffineOpen_subschemeChart)
 
@@ -86,22 +86,22 @@ universe u
 
 /-- **A regular scheme is reduced.** A regular scheme is normal, so its local rings are domains.
 -/
-theorem AlgebraicGeometry.isReduced_of_isRegular {X : Scheme.{u}} (hX : IsRegular X) :
-    IsReduced X := by
-  have hnormal : IsNormal X := isNormal_of_isRegular X hX
+theorem _root_.Stacks.AlgebraicGeometry.isReduced_of_isRegular {X : Scheme.{u}} (hX : Stacks.AlgebraicGeometry.IsRegular X) :
+    AlgebraicGeometry.IsReduced X := by
+  have hnormal : Stacks.AlgebraicGeometry.IsNormal X := Stacks.AlgebraicGeometry.isNormal_of_isRegular X hX
   let hstalk : ∀ x : X, _root_.IsReduced (X.presheaf.stalk x) := fun x => by
     let : IsDomain (X.presheaf.stalk x) := hnormal.stalk_isDomain x
     infer_instance
   exact isReduced_of_isReduced_stalk X
 
 /-- **An irreducible regular scheme is integral.** -/
-theorem AlgebraicGeometry.isIntegral_of_isRegular {X : Scheme.{u}} [IrreducibleSpace X]
-    (hX : IsRegular X) : IsIntegral X :=
-  let := isReduced_of_isRegular hX
+theorem _root_.Stacks.AlgebraicGeometry.isIntegral_of_isRegular {X : Scheme.{u}} [IrreducibleSpace X]
+    (hX : Stacks.AlgebraicGeometry.IsRegular X) : AlgebraicGeometry.IsIntegral X :=
+  let := Stacks.AlgebraicGeometry.isReduced_of_isRegular hX
   isIntegral_of_irreducibleSpace_of_isReduced X
 
 /-- **An affine open with a nonzero ring of functions is nonempty.** -/
-theorem AlgebraicGeometry.IsAffineOpen.nonempty_of_nontrivial {X : Scheme.{u}} {U : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.IsAffineOpen.nonempty_of_nontrivial {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) [Nontrivial Γ(X, U)] : Nonempty U := by
   obtain ⟨p⟩ : Nonempty (Spec Γ(X, U)) := inferInstance
   exact ⟨⟨hU.fromSpec.base p, hU.range_fromSpec.subset ⟨p, rfl⟩⟩⟩
@@ -144,7 +144,7 @@ instance nontrivial_sections_subschemeChart_zero (k : Type u) [Field k] (a : k) 
 /-- **The chart `Z ∩ D₊(T₀)` of the curve is nonempty.** -/
 instance nonempty_subschemeChart_zero (k : Type u) [Field k] (a : k) :
     Nonempty (subschemeChart (planeCubicEmbedding k a) 0) :=
-  (isAffineOpen_subschemeChart (planeCubicEmbedding k a) 0).nonempty_of_nontrivial
+  (AlgebraicGeometry.IsAffineOpen.nonempty_of_nontrivial (isAffineOpen_subschemeChart (planeCubicEmbedding k a) 0))
 
 /-! ### The curve is integral -/
 

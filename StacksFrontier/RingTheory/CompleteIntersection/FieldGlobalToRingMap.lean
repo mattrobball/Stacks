@@ -32,9 +32,10 @@ Over a field the first notion is a special case of the second, and the second im
 * [Stacks 07D2](https://stacks.math.columbia.edu/tag/07D2), Lemma 10.137.3
 -/
 
+namespace Stacks
 @[expose] public section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 /-! ### Packaging a surjection with prescribed kernel as a presentation -/
 
@@ -77,13 +78,13 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.of_isGlobalCompleteIntersec
         Ideal.span (Set.range (fun _ : Fin 1 ↦ (1 : MvPolynomial (Fin 0) k))) := by
       rw [Set.range_const, Ideal.span_singleton_one]
       exact (Ideal.eq_top_iff_one _).mpr (RingHom.mem_ker.mpr (Subsingleton.elim _ _))
-    have hP : (presentationOfKerEqSpanRange (aeval (R := k) (fun _ : Fin 0 ↦ (0 : C)))
+    have hP : (Presentation.IsRelativeGlobalCompleteIntersection (presentationOfKerEqSpanRange (aeval (R := k) (fun _ : Fin 0 ↦ (0 : C)))
         (fun _ : Fin 1 ↦ (1 : MvPolynomial (Fin 0) k))
-        (fun x ↦ ⟨0, Subsingleton.elim _ _⟩) hker).IsRelativeGlobalCompleteIntersection :=
+        (fun x ↦ ⟨0, Subsingleton.elim _ _⟩) hker)) :=
       ⟨fun p _ hnt ↦ absurd (fiberAlgEquivOfField' C p).toEquiv.subsingleton
         (not_subsingleton_iff_nontrivial.mpr hnt)⟩
     exact Algebra.IsRelativeGlobalCompleteIntersection.of_presentation _ (hP := hP)
-  · have hP : (presentationOfKerEqSpanRange π f hπ hker).IsRelativeGlobalCompleteIntersection := by
+  · have hP : (Presentation.IsRelativeGlobalCompleteIntersection (presentationOfKerEqSpanRange π f hπ hker)) := by
       refine ⟨fun p _ _ ↦ ?_⟩
       rwa [ringKrullDim_fiber_eq_of_field C p, Nat.card_eq_fintype_card,
         Nat.card_eq_fintype_card, Fintype.card_fin, Fintype.card_fin]
@@ -112,3 +113,4 @@ theorem RingHom.IsLocalCompleteIntersection.of_isRelativeGlobalCompleteIntersect
     (RingHom.isKoszulRegular_relation_of_isRelativeGlobalCompleteIntersection P hP)
 
 end
+end Stacks

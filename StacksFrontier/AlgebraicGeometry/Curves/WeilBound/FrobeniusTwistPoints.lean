@@ -34,6 +34,7 @@ concludes.
 * `AlgebraicGeometry.WeilBound.natCard_fixed_frobeniusTwist`: the count of fixed points.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Limits
@@ -41,6 +42,7 @@ open CategoryTheory Limits
 universe u
 
 namespace AlgebraicGeometry.WeilBound
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.EtaleCohomology
 
@@ -75,28 +77,28 @@ private theorem frobeniusAlgEquiv_symm_pow_apply_eq_self_iff (m : ℕ) (a : Ω) 
   rw [← AlgEquiv.aut_inv, inv_pow, AlgEquiv.aut_inv, AlgEquiv.symm_apply_eq, eq_comm,
     frobeniusAlgEquiv_pow_apply]
 
-variable {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-- The structure morphism `Spec Ω ⟶ Spec k`. -/
-abbrev baseMap (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] : Spec (.of Ω) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k Ω))
+abbrev baseMap (k Ω : Type u) [Field k] [Field Ω] [Algebra k Ω] : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k Ω))
 
 /-- `Spec σ` commutes with the structure morphism `Spec Ω ⟶ Spec k`. -/
 theorem specMap_frobenius_comp_baseMap :
     baseMap k Ω ≫ 𝟙 _ =
-      Spec.map (CommRingCat.ofHom (frobeniusAlgEquiv Ω p e hq : Ω →+* Ω)) ≫ baseMap k Ω := by
-  simp only [baseMap, Category.comp_id, ← Spec.map_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusAlgEquiv Ω p e hq : Ω →+* Ω)) ≫ baseMap k Ω := by
+  simp only [baseMap, Category.comp_id, ← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext c
   exact ((frobeniusAlgEquiv Ω p e hq).commutes c).symm
 
 /-- **The Frobenius twist** `Ψ = 𝟙_X × Spec σ` of `X_Ω = X ×_k Spec Ω`. -/
 def frobeniusTwist : pullback f (baseMap k Ω) ≅ pullback f (baseMap k Ω) :=
-  haveI : IsIso (Spec.map (CommRingCat.ofHom (frobeniusAlgEquiv Ω p e hq : Ω →+* Ω))) :=
-    inferInstanceAs (IsIso (Spec.map
+  haveI : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusAlgEquiv Ω p e hq : Ω →+* Ω))) :=
+    inferInstanceAs (IsIso (AlgebraicGeometry.Spec.map
       ((frobeniusAlgEquiv Ω p e hq).toRingEquiv.toCommRingCatIso).hom))
   asIso (pullback.map f (baseMap k Ω) f (baseMap k Ω) (𝟙 X)
-    (Spec.map (CommRingCat.ofHom (frobeniusAlgEquiv Ω p e hq : Ω →+* Ω))) (𝟙 _)
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (frobeniusAlgEquiv Ω p e hq : Ω →+* Ω))) (𝟙 _)
     (by simp) (specMap_frobenius_comp_baseMap Ω p e hq))
 
 /-- `Ψ` commutes with the projection `X_Ω ⟶ X`. -/
@@ -111,13 +113,13 @@ theorem frobeniusTwist_hom_comp_fst :
 @[reassoc]
 theorem frobeniusTwist_hom_comp_snd :
     (frobeniusTwist Ω p e hq f).hom ≫ pullback.snd f (baseMap k Ω) =
-      pullback.snd f (baseMap k Ω) ≫ Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p e)) := by
+      pullback.snd f (baseMap k Ω) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (iterateFrobenius Ω p e)) := by
   simp only [frobeniusTwist, asIso_hom, pullback.map, frobeniusAlgEquiv_toRingHom]
   exact pullback.lift_snd _ _ _
 
 /-- `X(Ω)` is the set of sections of `X_Ω ⟶ Spec Ω`. -/
 def sectionsEquiv :
-    {s : Spec (.of Ω) ⟶ pullback f (baseMap k Ω) // s ≫ pullback.snd f (baseMap k Ω) = 𝟙 _} ≃
+    {s : AlgebraicGeometry.Spec (.of Ω) ⟶ pullback f (baseMap k Ω) // s ≫ pullback.snd f (baseMap k Ω) = 𝟙 _} ≃
       fieldValuedPoints f Ω where
   toFun s := ⟨s.val ≫ pullback.fst f (baseMap k Ω), by
     rw [Category.assoc, pullback.condition, ← Category.assoc, s.property, Category.id_comp]⟩
@@ -128,24 +130,24 @@ def sectionsEquiv :
   right_inv t := Subtype.ext (pullback.lift_fst _ _ _)
 
 /-- The base change `X_Ω = X ×_k Spec Ω`. -/
-abbrev geometricBaseChange : Scheme.{u} := pullback f (baseMap k Ω)
+abbrev geometricBaseChange : AlgebraicGeometry.Scheme.{u} := pullback f (baseMap k Ω)
 
-variable [LocallyOfFiniteType f]
+variable [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-- The closed points of `X_Ω` are `X(Ω)`: a closed point is the image of a unique section. -/
 def closedPointsEquiv : closedPoints (geometricBaseChange Ω f) ≃ fieldValuedPoints f Ω :=
-  (pointEquivClosedPoint (pullback.snd f (baseMap k Ω))).symm.trans (sectionsEquiv Ω f)
+  (AlgebraicGeometry.pointEquivClosedPoint (pullback.snd f (baseMap k Ω))).symm.trans (sectionsEquiv Ω f)
 
 omit [Fintype k] in
 /-- The point of `X(Ω)` attached to a closed point `x` of `X_Ω` is `s_x ≫ pr₁`, where `s_x` is
 the section of `X_Ω ⟶ Spec Ω` with image `x`. -/
 theorem closedPointsEquiv_apply (x : closedPoints (geometricBaseChange Ω f)) :
     (closedPointsEquiv Ω f x).val =
-      pointOfClosedPoint (pullback.snd f
+      AlgebraicGeometry.pointOfClosedPoint (pullback.snd f
           (baseMap k Ω)) x.val x.property ≫ pullback.fst f (baseMap k Ω) :=
   rfl
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- `Ψ` maps closed points of `X_Ω` to closed points. -/
 theorem isClosed_frobeniusTwist (x : closedPoints (geometricBaseChange Ω f)) :
     (frobeniusTwist Ω p e hq f).hom.base x.val ∈ closedPoints (geometricBaseChange Ω f) := by
@@ -158,33 +160,33 @@ theorem closedPointsEquiv_frobeniusTwist (x : closedPoints (geometricBaseChange 
     closedPointsEquiv Ω f ⟨_, isClosed_frobeniusTwist Ω p e hq f x⟩ =
       fieldValuedPointsPrecomp f (frobeniusAlgEquiv Ω p e hq).symm.toAlgHom
         (closedPointsEquiv Ω f x) := by
-  have hs := pointOfClosedPoint_comp (pullback.snd f (baseMap k Ω)) x.val x.property
-  have hs' : (Spec.map (CommRingCat.ofHom ((frobeniusAlgEquiv Ω p e hq).symm : Ω →+* Ω)) ≫
-      pointOfClosedPoint (pullback.snd f (baseMap k Ω)) x.val x.property ≫
+  have hs := AlgebraicGeometry.pointOfClosedPoint_comp (pullback.snd f (baseMap k Ω)) x.val x.property
+  have hs' : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((frobeniusAlgEquiv Ω p e hq).symm : Ω →+* Ω)) ≫
+      AlgebraicGeometry.pointOfClosedPoint (pullback.snd f (baseMap k Ω)) x.val x.property ≫
         (frobeniusTwist Ω p e hq f).hom) ≫ pullback.snd f (baseMap k Ω) = 𝟙 _ := by
     rw [Category.assoc, Category.assoc, frobeniusTwist_hom_comp_snd,
-      ← frobeniusAlgEquiv_toRingHom Ω p e hq, reassoc_of% hs, ← Spec.map_comp,
-      ← Spec.map_id]
+      ← frobeniusAlgEquiv_toRingHom Ω p e hq, reassoc_of% hs, ← AlgebraicGeometry.Spec.map_comp,
+      ← AlgebraicGeometry.Spec.map_id]
     congr 1
     ext a
     exact (frobeniusAlgEquiv Ω p e hq).symm_apply_apply a
-  have heq : Spec.map (CommRingCat.ofHom ((frobeniusAlgEquiv Ω p e hq).symm : Ω →+* Ω)) ≫
-      pointOfClosedPoint (pullback.snd f (baseMap k Ω)) x.val x.property ≫
+  have heq : AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((frobeniusAlgEquiv Ω p e hq).symm : Ω →+* Ω)) ≫
+      AlgebraicGeometry.pointOfClosedPoint (pullback.snd f (baseMap k Ω)) x.val x.property ≫
         (frobeniusTwist Ω p e hq f).hom =
-      pointOfClosedPoint (pullback.snd f (baseMap k Ω)) _
+      AlgebraicGeometry.pointOfClosedPoint (pullback.snd f (baseMap k Ω)) _
         (isClosed_frobeniusTwist Ω p e hq f x) :=
-    ext_of_apply_closedPoint_eq (pullback.snd f (baseMap k Ω)) hs'
-      (pointOfClosedPoint_comp _ _ _)
+    AlgebraicGeometry.ext_of_apply_closedPoint_eq (pullback.snd f (baseMap k Ω)) hs'
+      (AlgebraicGeometry.pointOfClosedPoint_comp _ _ _)
       ((congrArg (fun y => (frobeniusTwist Ω p e hq f).hom.base y)
-        (pointOfClosedPoint_apply _ x.val x.property _)).trans
-        (pointOfClosedPoint_apply _ _ (isClosed_frobeniusTwist Ω p e hq f x) _).symm)
+        (AlgebraicGeometry.pointOfClosedPoint_apply _ x.val x.property _)).trans
+        (AlgebraicGeometry.pointOfClosedPoint_apply _ _ (isClosed_frobeniusTwist Ω p e hq f x) _).symm)
   apply Subtype.ext
   simp only [fieldValuedPointsPrecomp, closedPointsEquiv_apply]
   rw [← heq]
   simp only [Category.assoc, frobeniusTwist_hom_comp_fst]
   rfl
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- Every iterate `Ψ ^ m` maps closed points of `X_Ω` to closed points. -/
 theorem isClosed_frobeniusTwist_iterate (m : ℕ) (x : closedPoints (geometricBaseChange Ω f)) :
     (frobeniusTwist Ω p e hq f).hom.base^[m] x.val ∈ closedPoints (geometricBaseChange Ω f) := by
@@ -205,8 +207,8 @@ theorem closedPointsEquiv_frobeniusTwist_iterate (m : ℕ)
   | zero =>
     apply Subtype.ext
     simp only [fieldValuedPointsPrecomp, pow_zero]
-    change _ = Spec.map (𝟙 _) ≫ _
-    rw [Spec.map_id, Category.id_comp]
+    change _ = AlgebraicGeometry.Spec.map (𝟙 _) ≫ _
+    rw [AlgebraicGeometry.Spec.map_id, Category.id_comp]
     rfl
   | succ m ih =>
     have hpt : (⟨_, isClosed_frobeniusTwist_iterate Ω p e hq f (m + 1) x⟩ :
@@ -216,7 +218,7 @@ theorem closedPointsEquiv_frobeniusTwist_iterate (m : ℕ)
       Subtype.ext (Function.iterate_succ_apply' _ _ _)
     rw [hpt, closedPointsEquiv_frobeniusTwist, ih]
     apply Subtype.ext
-    simp only [fieldValuedPointsPrecomp, ← Category.assoc, ← Spec.map_comp]
+    simp only [fieldValuedPointsPrecomp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 3
     ext a
     rw [pow_succ']
@@ -265,3 +267,4 @@ theorem natCard_fixed_frobeniusTwist (K : Type u) [Field K] [Finite K] [Algebra 
 end AlgebraicGeometry.WeilBound
 
 end
+end Stacks

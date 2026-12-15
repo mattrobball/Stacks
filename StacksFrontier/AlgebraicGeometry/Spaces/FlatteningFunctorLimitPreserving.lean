@@ -98,17 +98,19 @@ above and is proved separately as
 * [Stacks Project, Tag 03M0](https://stacks.math.columbia.edu/tag/03M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace FlatnessSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The hypotheses of Stacks 05LY on a chart of `X_T` -/
 
@@ -118,11 +120,11 @@ a quasi-compact algebraic space, and quasi-compactness of `f` is exactly the ass
 Stacks 03HE that its base change along such a morphism is quasi-compact. -/
 theorem isQuasiCompactSpace_baseChangeSpace (D : FlatnessSituation.{u} B S hS)
     (hqc : IsQuasiCompact B S hS D.f.hom) (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
     IsQuasiCompactSpace B S hS (baseChangeSpace D.f T).obj := by
   have := hT
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj T.left) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   exact IsQuasiCompactSpace.of_iso B S hS
     (hqc (yoneda.obj T.left) (isAlgebraicSpace_yoneda B S hS T.left)
       (isQuasiCompact_yoneda_of_compact B S hS T.left inferInstance) T.hom.hom)
@@ -154,9 +156,9 @@ identity chart of `T` — `AlgebraicGeometry.Space.prop_toScheme_map_of_holdsOnE
 theorem exists_affine_testChart (D : FlatnessSituation.{u} B S hS)
     (hqc : IsQuasiCompact B S hS D.f.hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS D.f.hom) (T : SchemesOver D.Y)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
-    ∃ C : TestChart D T, IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj) ∧
-      LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map C.down) := by
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T.left)) :
+    ∃ C : TestChart D T, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map C.down) := by
   obtain ⟨U, a, hUaff, hasurj, haet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS
       (baseChangeSpace D.f T).obj (baseChangeSpace D.f T).property).mp
@@ -224,16 +226,16 @@ theorem flatFunctor_limitPreserving (D : FlatnessSituation.{u} B S hS)
   intro I _ _ E c hc haff _hpt hflat
   obtain ⟨i₀⟩ := (IsCofiltered.nonempty : Nonempty I)
   obtain ⟨C, hCaff, hClfp⟩ := D.exists_affine_testChart hqc hlfp (E.obj i₀) (haff i₀)
-  have (i : I) : IsAffine ((E ⋙ D.testScheme).obj i) := haff i
+  have (i : I) : AlgebraicGeometry.IsAffine ((E ⋙ D.testScheme).obj i) := haff i
   have (i : I) : CompactSpace ((E ⋙ D.testScheme).obj i) :=
-    Scheme.compactSpace_of_isAffine _
+    AlgebraicGeometry.Scheme.compactSpace_of_isAffine _
   have (i : I) : QuasiSeparatedSpace ((E ⋙ D.testScheme).obj i) := inferInstance
   have : ∀ {i j : I} (e : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((E ⋙ D.testScheme).map e) :=
     fun _ => _root_.AlgebraicGeometry.isAffineHom_of_isAffine _
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj) := hCaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i₀).left) := haff i₀
-  have : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map C.down) := hClfp
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj C.obj) := hCaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (E.obj i₀).left) := haff i₀
+  have : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map C.down) := hClfp
   have : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map C.down) :=
     _root_.AlgebraicGeometry.isAffineHom_of_isAffine _
   have hXfp : FinitePresentation ((BigFppfOver.toScheme B S hS).map C.down) :=
@@ -241,13 +243,13 @@ theorem flatFunctor_limitPreserving (D : FlatnessSituation.{u} B S hS)
   have hYfp : FinitePresentation (𝟙 ((E ⋙ D.testScheme).obj i₀)) :=
     FinitePresentation.mk inferInstance inferInstance inferInstance
   have : SheafOfModules.IsQuasicoherent
-      (R := _root_.structureSheafRing
+      (R := structureSheafRing
         ((BigFppfOver.toScheme B S hS).obj C.obj).toRingedSpace)
       (restrictToChart B S hS (baseChangeSpace D.f (E.obj i₀)).property
         (D.baseChangeModule (E.obj i₀)) (etaleChartOfIsEtale B S hS C.chart C.etale)) :=
     C.isQuasicoherent_restrictToChartModule
   have : SheafOfModules.IsFinitePresentation
-      (R := _root_.structureSheafRing
+      (R := structureSheafRing
         ((BigFppfOver.toScheme B S hS).obj C.obj).toRingedSpace)
       (restrictToChart B S hS (baseChangeSpace D.f (E.obj i₀)).property
         (D.baseChangeModule (E.obj i₀)) (etaleChartOfIsEtale B S hS C.chart C.etale)) :=
@@ -274,3 +276,4 @@ end FlatnessSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

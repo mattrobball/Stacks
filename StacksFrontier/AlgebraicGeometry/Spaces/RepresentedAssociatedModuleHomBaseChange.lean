@@ -66,15 +66,17 @@ compatibility.
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The characterising equation of the identification of morphisms of associated modules with
 linear maps of global sections.**  The linear map attached to `βᵃ` is `β` read on global
@@ -86,7 +88,7 @@ values; but `β ↦ βᵃ` is surjective, so every morphism of associated module
 equation determines the identification everywhere. -/
 theorem representedAssociatedModuleHomEquivLinearMap_map (U : BigFppfOver B S hS)
     (hF : IsAlgebraicSpace B S hS (yoneda.obj U))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (M N : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent] (β : M ⟶ N) :
     representedAssociatedModuleHomEquivLinearMap B S hS U hF M N
@@ -114,7 +116,7 @@ theorem associatedModule_map_pullback
             ((representedAssociatedModule B S hS T hT).map β) ≫
           (representedAssociatedModulePullbackIso B S hS g hg N).hom =
       (representedAssociatedModule B S hS T' hT').map
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map β) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).map β) :=
   (congrArg (fun z => (representedAssociatedModulePullbackIso B S hS g hg M).inv ≫ z)
       (representedAssociatedModulePullbackIso_naturality B S hS g hg β)).trans
     (Iso.inv_hom_id_assoc _ _)
@@ -131,16 +133,16 @@ chart-level section of an internal Hom with a Zariski linear map needs. -/
 theorem representedAssociatedModuleHomEquivLinearMap_pullbackSection
     (hT : IsAlgebraicSpace B S hS (yoneda.obj T))
     (hT' : IsAlgebraicSpace B S hS (yoneda.obj T'))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
     (M N : ((BigFppfOver.toScheme B S hS).obj T).Modules)
     [M.IsQuasicoherent] [N.IsQuasicoherent]
     (χ : (representedAssociatedModule B S hS T hT).obj M ⟶
       (representedAssociatedModule B S hS T hT).obj N)
     (x : Γ(M, (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens))) :
     representedAssociatedModuleHomEquivLinearMap B S hS T' hT'
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M)
-        ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj N)
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M)
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj N)
         ((representedAssociatedModulePullbackIso B S hS g hg M).inv ≫
           (modulePullback B S hS (representedSpaceMap B S hS g)).map χ ≫
             (representedAssociatedModulePullbackIso B S hS g hg N).hom)
@@ -151,8 +153,8 @@ theorem representedAssociatedModuleHomEquivLinearMap_pullbackSection
   have hβ' : (representedAssociatedModule B S hS T hT).map β = χ := hβ
   subst hβ'
   refine Eq.trans (congrArg (fun z => representedAssociatedModuleHomEquivLinearMap B S hS T' hT'
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M)
-      ((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj N) z
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj M)
+      ((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj N) z
       (Scheme.Modules.pullbackSection ((BigFppfOver.toScheme B S hS).map g) M ⊤ ⊤ le_top x))
     (associatedModule_map_pullback B S hS g hg hT hT' β)) ?_
   rw [representedAssociatedModuleHomEquivLinearMap_map,
@@ -163,3 +165,4 @@ theorem representedAssociatedModuleHomEquivLinearMap_pullbackSection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

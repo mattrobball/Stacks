@@ -254,8 +254,8 @@ of `Spec_X(f^* B̃)` with the base change. -/
 def reesRelativeSpecToPullback
     (ψ : (algebraPullback X.hom).obj (specReesAlgebraSheaf I) ⟶
       reesAlgebraSheaf (baseIdealSheaf A I X.hom)) :
-    (reesRelativeSpec I X).left ⟶ pullback (reesSpecToBase I) X.hom :=
-  (relativeSpecMapOfAlgebraHom ((algebraPullback X.hom).obj (specReesAlgebraSheaf I))
+    (reesRelativeSpec I X).left ⟶ Limits.pullback (reesSpecToBase I) X.hom :=
+  (AlgebraicGeometry.relativeSpecMapOfAlgebraHom ((algebraPullback X.hom).obj (specReesAlgebraSheaf I))
       (reesAlgebraSheaf (baseIdealSheaf A I X.hom)) ψ).left ≫
     (reesBaseChangeRelativeSpecIso I X).inv.left
 
@@ -295,7 +295,7 @@ theorem isCohomologyReesFiniteOfGradedModule_of_algebraPullbackHom [IsNoetherian
     (ψ : (algebraPullback X.hom).obj (specReesAlgebraSheaf I) ⟶
       reesAlgebraSheaf (baseIdealSheaf A I X.hom))
     (hψ : CategoryTheory.Sheaf.IsLocallySurjective ψ.right)
-    (F' : (reesRelativeSpec I X).left.Modules) [F'.IsCoherent]
+    (F' : (reesRelativeSpec I X).left.Modules) [(Root.SheafOfModules.IsCoherent F')]
     (cmp :
       letI := gradedCohomologySumModuleRees I X M p hneg
       gradedCohomologySum M p ≃ₗ[↥(reesAlgebra I)]

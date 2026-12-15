@@ -28,9 +28,10 @@ Let `g' ≫ f = f' ≫ g` be a commutative square of algebraic spaces, `E ∈ D(
   on `X`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChangePasting
 open scoped CategoryTheory.Prod
@@ -38,10 +39,11 @@ open scoped CategoryTheory.Prod
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Cube
 
@@ -233,3 +235,4 @@ end Local
 end AlgebraicGeometry.Space
 
 end
+end Stacks

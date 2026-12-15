@@ -55,7 +55,7 @@ attribute [local instance] HasDerivedCategory.standard
 sheaves on the small étale sites. This is the abelian form of [Stacks, Tag 03SI], part (2),
 transported to `smallEtalePullbackAb`. -/
 theorem smallEtalePullbackAb_isEquivalence_of_universalHomeomorphism {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [UniversalHomeomorphism f] : (smallEtalePullbackAb f).IsEquivalence :=
+    (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] : (smallEtalePullbackAb f).IsEquivalence :=
   have := etaleAbelianInverseImage_isEquivalence_of_universalHomeomorphism.{u, u + 1} f
   Functor.isEquivalence_of_iso (smallEtalePullbackAbIsoEtaleAbelianInverseImage f).symm
 
@@ -112,7 +112,7 @@ commutative square `h ≫ f' = e ≫ g` of schemes in which `f'` and `e` are uni
 homeomorphisms, the comparison `R(f')⁻¹ Rg_* ⟶ Rh_* Re⁻¹` on bounded below derived categories of
 abelian sheaves on the small étale sites is an isomorphism. -/
 theorem isIso_smallEtaleDerivedBaseChangeAb_of_universalHomeomorphism
-    [UniversalHomeomorphism f'] [UniversalHomeomorphism e] :
+    [AlgebraicGeometry.UniversalHomeomorphism f'] [AlgebraicGeometry.UniversalHomeomorphism e] :
     IsIso (smallEtaleDerivedBaseChangeAb f' g h e w) :=
   have := smallEtalePullbackAb_isEquivalence_of_universalHomeomorphism f'
   have := smallEtalePullbackAb_isEquivalence_of_universalHomeomorphism e

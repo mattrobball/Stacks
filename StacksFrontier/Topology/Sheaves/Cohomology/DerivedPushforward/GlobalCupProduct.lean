@@ -52,7 +52,7 @@ in `Hⁱ⁺ʲ(RΓ(S, K) ⊗^𝐋_A RΓ(S, M))` and applying `μ`.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedRelativeCupProduct
 open Stacks.Cohomology.GlobalKunneth
 open Stacks.DerivedTensor.RingedSite
@@ -66,14 +66,14 @@ section CocycleProduct
 
 namespace RingTheory.TorProducts
 
-open CochainComplex.DerivedTensor
+open _root_.Stacks.CochainComplex.DerivedTensor
 
 attribute [local instance] HasDerivedCategory.standard
 
 variable {R : Type u} [CommRing R]
 
 /-- The type of maps `Hⁱ(K) ⊗_R Hʲ(L) ⟶ Hⁱ⁺ʲ(K ⊗^𝐋_R L)` over a commutative ring `R`. -/
-abbrev CohomologyProductMap (K L : DObj R) (i j : ℤ) :=
+abbrev _root_.Stacks.RingTheory.TorProducts.CohomologyProductMap (K L : DObj R) (i j : ℤ) :=
   (DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj K ⊗
       (DerivedCategory.homologyFunctor (ModuleCat.{u} R) j).obj L ⟶
     (DerivedCategory.homologyFunctor (ModuleCat.{u} R) (i + j)).obj
@@ -84,10 +84,10 @@ abbrev CohomologyProductMap (K L : DObj R) (i j : ℤ) :=
 choice when, read through those representatives and through the comparison of `⊗^𝐋_R` with the
 tensor product of K-flat complexes, it is induced by a tensoring of cocycles
 `Zⁱ(P) ⊗_R Zʲ(Q) ⟶ Zⁱ⁺ʲ(P ⊗ Q)`. -/
-def IsCocycleProduct (K L : DObj R) (i j : ℤ)
-    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hQ : Q.KFlat)
+def _root_.Stacks.RingTheory.TorProducts.IsCocycleProduct (K L : DObj R) (i j : ℤ)
+    (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q))
     (eP : DerivedCategory.Q.obj P ≅ K) (eQ : DerivedCategory.Q.obj Q ≅ L)
-    (f : CohomologyProductMap K L i j) : Prop :=
+    (f : Stacks.RingTheory.TorProducts.CohomologyProductMap K L i j) : Prop :=
   ∃ z : P.cycles i ⊗ Q.cycles j ⟶ (P ⊗ Q).cycles (i + j),
     z ≫ (P ⊗ Q).iCycles (i + j) =
         (P.iCycles i ⊗ₘ Q.iCycles j) ≫
@@ -102,32 +102,32 @@ def IsCocycleProduct (K L : DObj R) (i j : ℤ)
               (((canonicalDerivedTensorProductFunctor R).map eP.inv).app L ≫
                 ((canonicalDerivedTensorProductFunctor R).obj
                   (DerivedCategory.Q.obj P)).map eQ.inv ≫
-                ((canonicalDerivedTensorProduct R).comparison P Q hP hQ).hom) ≫
+                ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).comparison P Q hP hQ).hom) ≫
             (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) (i + j)).hom.app (P ⊗ Q) =
           z ≫ (P ⊗ Q).homologyπ (i + j)
 
 /-- Every cohomology tensor product is a cocycle product at some choice of K-flat
 representatives. -/
-theorem CohomologyTensorProduct.isCocycleProduct {K L : DObj R} {i j : ℤ}
-    (p : CohomologyTensorProduct K L i j) :
-    ∃ (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hQ : Q.KFlat)
+theorem _root_.Stacks.RingTheory.TorProducts.CohomologyTensorProduct.isCocycleProduct {K L : DObj R} {i j : ℤ}
+    (p : Stacks.RingTheory.TorProducts.CohomologyTensorProduct K L i j) :
+    ∃ (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q))
       (eP : DerivedCategory.Q.obj P ≅ K) (eQ : DerivedCategory.Q.obj Q ≅ L),
-      IsCocycleProduct K L i j P Q hP hQ eP eQ p.map :=
+      Stacks.RingTheory.TorProducts.IsCocycleProduct K L i j P Q hP hQ eP eQ p.map :=
   p.maps_cocycles
 
 /-- Two maps which are cocycle products at the same choice of K-flat representatives are
 equal. -/
-theorem IsCocycleProduct.eq {K L : DObj R} {i j : ℤ}
-    {P Q : CochainComplex (ModuleCat.{u} R) ℤ} {hP : P.KFlat} {hQ : Q.KFlat}
+theorem _root_.Stacks.RingTheory.TorProducts.IsCocycleProduct.eq {K L : DObj R} {i j : ℤ}
+    {P Q : CochainComplex (ModuleCat.{u} R) ℤ} {hP : (Stacks.CochainComplex.KFlat P)} {hQ : (Stacks.CochainComplex.KFlat Q)}
     {eP : DerivedCategory.Q.obj P ≅ K} {eQ : DerivedCategory.Q.obj Q ≅ L}
-    {f g : CohomologyProductMap K L i j}
-    (hf : IsCocycleProduct K L i j P Q hP hQ eP eQ f)
-    (hg : IsCocycleProduct K L i j P Q hP hQ eP eQ g) : f = g := by
+    {f g : Stacks.RingTheory.TorProducts.CohomologyProductMap K L i j}
+    (hf : Stacks.RingTheory.TorProducts.IsCocycleProduct K L i j P Q hP hQ eP eQ f)
+    (hg : Stacks.RingTheory.TorProducts.IsCocycleProduct K L i j P Q hP hQ eP eQ g) : f = g := by
   obtain ⟨z, hz, hzf⟩ := hf
   obtain ⟨z', hz', hzg⟩ := hg
   obtain rfl : z = z' := by
     rw [← cancel_mono ((P ⊗ Q).iCycles (i + j)), hz, hz']
-  have h₁ : Epi (P.homologyπ i ⊗ₘ Q.homologyπ j) := epi_tensorHom _ _
+  have h₁ : Epi (P.homologyπ i ⊗ₘ Q.homologyπ j) := Stacks.RingTheory.TorProducts.epi_tensorHom _ _
   obtain ⟨α, hα⟩ :
       ∃ α : P.homology i ⊗ Q.homology j ≅
           (DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj K ⊗
@@ -151,13 +151,13 @@ theorem IsCocycleProduct.eq {K L : DObj R} {i j : ℤ}
               (((canonicalDerivedTensorProductFunctor R).map eP.inv).app L ≫
                 ((canonicalDerivedTensorProductFunctor R).obj
                   (DerivedCategory.Q.obj P)).map eQ.inv ≫
-                ((canonicalDerivedTensorProduct R).comparison P Q hP hQ).hom) ≫
+                ((Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).comparison P Q hP hQ).hom) ≫
             (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) (i + j)).hom.app (P ⊗ Q) :=
     ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} R) (i + j)).mapIso
           (((canonicalDerivedTensorProductFunctor R).mapIso eP.symm).app L ≪≫
             ((canonicalDerivedTensorProductFunctor R).obj
                 (DerivedCategory.Q.obj P)).mapIso eQ.symm ≪≫
-              (canonicalDerivedTensorProduct R).comparison P Q hP hQ) ≪≫
+              (Stacks.CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R).comparison P Q hP hQ) ≪≫
         (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} R) (i + j)).app (P ⊗ Q), rfl⟩
   have e : (P.homologyπ i ⊗ₘ Q.homologyπ j) ≫ α.hom ≫ f ≫ β.hom =
       (P.homologyπ i ⊗ₘ Q.homologyπ j) ≫ α.hom ≫ g ≫ β.hom := by
@@ -167,13 +167,13 @@ theorem IsCocycleProduct.eq {K L : DObj R} {i j : ℤ}
 
 /-- A map which is a cocycle product at every choice of K-flat representatives is the map of
 `RingTheory.TorProducts.cohomologyTensorProduct`. -/
-theorem eq_cohomologyTensorProduct_of_forall {K L : DObj R} {i j : ℤ}
-    (f : CohomologyProductMap K L i j)
-    (hf : ∀ (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : P.KFlat) (hQ : Q.KFlat)
+theorem _root_.Stacks.RingTheory.TorProducts.eq_cohomologyTensorProduct_of_forall {K L : DObj R} {i j : ℤ}
+    (f : Stacks.RingTheory.TorProducts.CohomologyProductMap K L i j)
+    (hf : ∀ (P Q : CochainComplex (ModuleCat.{u} R) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q))
       (eP : DerivedCategory.Q.obj P ≅ K) (eQ : DerivedCategory.Q.obj Q ≅ L),
-      IsCocycleProduct K L i j P Q hP hQ eP eQ f) :
-    f = (cohomologyTensorProduct K L i j).map := by
-  obtain ⟨P, Q, hP, hQ, eP, eQ, h⟩ := (cohomologyTensorProduct K L i j).isCocycleProduct
+      Stacks.RingTheory.TorProducts.IsCocycleProduct K L i j P Q hP hQ eP eQ f) :
+    f = (Stacks.RingTheory.TorProducts.cohomologyTensorProduct K L i j).map := by
+  obtain ⟨P, Q, hP, hQ, eP, eQ, h⟩ := (Stacks.RingTheory.TorProducts.cohomologyTensorProduct K L i j).isCocycleProduct
   exact (hf P Q hP hQ eP eQ).eq h
 
 end RingTheory.TorProducts
@@ -324,7 +324,7 @@ theorem cupPairing_eq_of_isCocycleProduct (κ : GlobalCupProduct S)
     (K M : DerivedCategory (SheafOfModules.{u} (structureSheafRing S))) (i j : ℤ)
     (f : RingTheory.TorProducts.CohomologyProductMap ((baseSections S).obj K)
       ((baseSections S).obj M) i j)
-    (hf : ∀ (P Q : CochainComplex (ModuleCat.{u} (baseRing S)) ℤ) (hP : P.KFlat) (hQ : Q.KFlat)
+    (hf : ∀ (P Q : CochainComplex (ModuleCat.{u} (baseRing S)) ℤ) (hP : (Stacks.CochainComplex.KFlat P)) (hQ : (Stacks.CochainComplex.KFlat Q))
       (eP : DerivedCategory.Q.obj P ≅ (baseSections S).obj K)
       (eQ : DerivedCategory.Q.obj Q ≅ (baseSections S).obj M),
       RingTheory.TorProducts.IsCocycleProduct ((baseSections S).obj K) ((baseSections S).obj M)

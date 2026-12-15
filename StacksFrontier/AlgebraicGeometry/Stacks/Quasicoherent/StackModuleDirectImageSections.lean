@@ -36,24 +36,26 @@ proof, via **Stacks 075P**) and **Stacks 0765**.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴) (τ : SiteKind)
 
 /-- The two spellings of the inverse image of **Stacks 06WE** at module universe `u` agree. -/
 def stackModuleInverseImageIsoModulePullback :
     Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, u} B S hS 𝒳.val.val.p
         𝒴.val.val.p 𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         τ ≅
       modulePullback.{u, u + 1, u, u, u + 1, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         (B.baseTopology τ) (B.baseTopology_le_topology τ) :=
   eqToIso (modulePullback_eq_pushforward_ringStructureSheafCoreHom B S hS _ _ _ _ _ _ _ _).symm
 
@@ -65,7 +67,7 @@ def stackModuleDirectImageIsoModuleDirectImage :
     stackModuleDirectImage B S hS f τ ≅
       moduleDirectImage.{u, u + 1, u, u + 1, u, u} B S hS 𝒳.val.val.p 𝒴.val.val.p
         𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids
-        (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor_comp_p f.hom)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom)
         (B.baseTopology τ) (B.baseTopology_le_topology τ) :=
   ((stackModuleInverseDirectImageAdjunction B S hS f τ).ofNatIsoLeft
     (stackModuleInverseImageIsoModulePullback B S hS f τ)).rightAdjointUniq
@@ -76,7 +78,7 @@ def stackModuleDirectImageIsoModuleDirectImage :
 naturally in the `𝒪_𝒳`-module `G`, for the direct image of modules on the `τ`-sites at module
 universe `u`. -/
 def stackModuleDirectImageSectionsIsoOfIsTerminal {y : 𝒴.val.val.obj}
-    {t : CostructuredArrow (CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
+    {t : CostructuredArrow (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) y} (ht : IsTerminal t) :
     stackModuleDirectImage B S hS f τ ⋙ Stacks.SheafOfModules.toAbelianPresheaf.{u} _ ⋙
         (evaluation 𝒴.val.val.objᵒᵖ AddCommGrpCat.{u}).obj (op y) ≅
       Stacks.SheafOfModules.toAbelianPresheaf.{u} _ ⋙
@@ -85,3 +87,4 @@ def stackModuleDirectImageSectionsIsoOfIsTerminal {y : 𝒴.val.val.obj}
     Stacks.SheafOfModules.pushforwardCocontinuousSectionsIsoOfIsTerminal _ ht
 
 end AlgebraicGeometry.Stack
+end Stacks

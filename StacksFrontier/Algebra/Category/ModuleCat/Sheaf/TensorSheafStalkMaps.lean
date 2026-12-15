@@ -51,14 +51,16 @@ basic constructions on tensor products of sheaves are read through that identifi
 * [Stacks Project, Tag 01CB](https://stacks.math.columbia.edu/tag/01CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace CategoryTheory.Sheaf MonoidalCategory
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace _root_.CategoryTheory.Sheaf _root_.CategoryTheory.MonoidalCategory
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace SheafOfModules.TensorStalkMaps
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
 
@@ -161,7 +163,7 @@ end Germs
 
 section GermFormula
 
-variable {A B A' B' : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {A B A' B' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The inverse of the stalk identification of Tag 01CB on a pure tensor of germs is the germ of
 the image of the pure tensor of sections. -/
@@ -178,7 +180,7 @@ theorem tensorSheafStalkEquiv_symm_germ_tmul (x : ↥X) (W : Opens ↥X) (hx : x
 preimage of the image of the germ of `m` to the image of the germ of `n`, for any
 identifications `e`, `e'` of the stalks. -/
 private theorem stalkMapL_symm_apply_of_germ {M N : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} {x : ↥X} {S S' : Type u}
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} {x : ↥X} {S S' : Type u}
     [AddCommGroup S] [Module ↑(TopCat.Presheaf.stalk Osharp.obj x) S] [AddCommGroup S']
     [Module ↑(TopCat.Presheaf.stalk Osharp.obj x) S'] (φ : M ⟶ N)
     (e : ↑(TopCat.Presheaf.stalk M.val.presheaf x) ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)] S)
@@ -214,7 +216,7 @@ end GermFormula
 
 section TensorHom
 
-variable {A B A' B' : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+variable {A B A' B' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- The tensor product `f ⊗ g : A ⊗ B ⟶ A' ⊗ B'` of two morphisms of sheaves of modules. -/
 def tensorHom (f : A ⟶ A') (g : B ⟶ B') : (A ⊗ₛ B) ⟶ (A' ⊗ₛ B') :=
@@ -251,7 +253,7 @@ with the stalk maps taken of `φ.val`. Stated for arbitrary sheaves, so that app
 morphism between tensor product sheaves never compares their sections with the
 `restrictScalars` spelling of `SheafOfModules.SymPresentation.valHom`. -/
 private theorem epi_of_surjective_stalkMapL {M N : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (φ : M ⟶ N)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (φ : M ⟶ N)
     (h : ∀ x : ↥X, Function.Surjective (PresheafOfModules.stalkMapL x φ.val)) : Epi φ :=
   (SheafOfModules.SymPresentation.epi_iff_surjective_stalkMapL φ).2 h
 
@@ -277,13 +279,13 @@ end TensorHom
 
 section Braid
 
-variable (A B : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable (A B : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 /-- The structure ring presheaf of `O♯` is a sheaf. -/
 theorem isSheaf_structureRingPresheaf :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥X)
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf Osharp.obj) :=
-  (toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
+  (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp).property
 
 /-- The symmetry `A ⊗ B ⟶ B ⊗ A` of the tensor product of sheaves of modules. -/
 def braid : (A ⊗ₛ B) ⟶ (B ⊗ₛ A) :=
@@ -322,7 +324,7 @@ section MiddleFour
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (A B C D : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp))
+variable (A B C D : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp))
 
 /-- **The stalk of `(A ⊗ B) ⊗ (C ⊗ D)` is `(Aₓ ⊗ Bₓ) ⊗ (Cₓ ⊗ Dₓ)`**: the identification of
 Tag 01CB, applied to the outer tensor product and then to each of the two inner ones. -/
@@ -364,7 +366,7 @@ theorem tensorTensorStalkEquiv_germ (x : ↥X) (W : Opens ↥X) (hx : x ∈ W)
 
 /-- The associator of Tag 01CA on local pure tensors, at the `sheafTensor` spelling. -/
 theorem associator_hom_unit (M N P : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (V : (Opens ↥X)ᵒᵖ)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (V : (Opens ↥X)ᵒᵖ)
     (m : M.val.obj V) (n : N.val.obj V) (p : P.val.obj V) :
     (α_ M N P).hom.val.app V
         ((PresheafOfModules.tensorSheafUnit (M ⊗ₛ N) P).app V
@@ -376,7 +378,7 @@ theorem associator_hom_unit (M N P : SheafOfModules.{u}
 
 /-- The inverse associator of Tag 01CA on local pure tensors, at the `sheafTensor` spelling. -/
 theorem associator_inv_unit (M N P : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (V : (Opens ↥X)ᵒᵖ)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (V : (Opens ↥X)ᵒᵖ)
     (m : M.val.obj V) (n : N.val.obj V) (p : P.val.obj V) :
     (α_ M N P).inv.val.app V
         ((PresheafOfModules.tensorSheafUnit M (N ⊗ₛ P)).app V
@@ -405,7 +407,7 @@ theorem comp_val_app_apply {R : Sheaf (Opens.grothendieckTopology ↥X) RingCat.
 
 /-- The identity morphism of a sheaf of modules on sections. -/
 theorem id_val_app_apply {M : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (V : (Opens ↥X)ᵒᵖ) (y : M.val.obj V) :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (V : (Opens ↥X)ᵒᵖ) (y : M.val.obj V) :
     (𝟙 M : M ⟶ M).val.app V y = y :=
   rfl
 
@@ -426,8 +428,8 @@ theorem leftInterchange_unit (V : (Opens ↥X)ᵒᵖ) (b : B.val.obj V) (c : C.v
       (congrArg (fun t => (PresheafOfModules.tensorSheafUnit (C ⊗ₛ B) D).app V (t ⊗ₜ d))
         (braid_unit B C V b c))
   unfold leftInterchange
-  refine (comp_val_app_apply (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) _ _ V _).trans
-    ((comp_val_app_apply (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) _ _ V _).trans ?_)
+  refine (comp_val_app_apply (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) _ _ V _).trans
+    ((comp_val_app_apply (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) _ _ V _).trans ?_)
   rw [associator_inv_unit B C D V b c d]
   exact (congrArg (ConcreteCategory.hom ((α_ C B D).hom.val.app V)) h2b).trans
     (associator_hom_unit C B D V c b d)
@@ -444,7 +446,7 @@ theorem middleFour_unit (V : (Opens ↥X)ᵒᵖ) (a : A.val.obj V) (b : B.val.ob
         ((PresheafOfModules.tensorSheafUnit A C).app V (a ⊗ₜ c) ⊗ₜ
           (PresheafOfModules.tensorSheafUnit B D).app V (b ⊗ₜ d)) := by
   unfold middleFour
-  refine (comp_val_app_apply (R := toRingCat (Opens.grothendieckTopology ↥X) Osharp) _ _ V _).trans
+  refine (comp_val_app_apply (R := CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) _ _ V _).trans
     ((comp_val_app_apply (R := Stacks.SheafOfModules.Tensor.ringSheaf Osharp)
       (M := A ⊗ₛ (B ⊗ₛ (C ⊗ₛ D))) _ _ V _).trans ?_)
   rw [associator_hom_unit A B (C ⊗ₛ D) V a b
@@ -483,7 +485,7 @@ end MiddleFour
 section TensorHomTensorHom
 
 variable {A B C D A' B' C' D' :
-  SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **The stalk of `(f ⊗ g) ⊗ (h ⊗ k)` is `(fₓ ⊗ gₓ) ⊗ (hₓ ⊗ kₓ)`**, under the identifications
 `tensorTensorStalkEquiv`. -/
@@ -511,3 +513,4 @@ end TensorHomTensorHom
 end SheafOfModules.TensorStalkMaps
 
 end
+end Stacks

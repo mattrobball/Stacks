@@ -48,20 +48,22 @@ already available.
 * [Stacks Project, Tag 01CU](https://stacks.math.columbia.edu/tag/01CU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A morphism vanishing on the stalks at the associated points of its target is zero.** The
 projection to the cokernel of `f` is then injective on those stalks, so it is a monomorphism by
 [Stacks, Tag 0AVL], and `f` composed with it is zero. -/
-theorem eq_zero_of_stalkFunctor_map_eq_zero_on_associatedPoints [IsLocallyNoetherian X]
+theorem eq_zero_of_stalkFunctor_map_eq_zero_on_associatedPoints [AlgebraicGeometry.IsLocallyNoetherian X]
     {A F : X.Modules} [A.IsQuasicoherent] [F.IsQuasicoherent] (f : A ⟶ F)
     (hf : ∀ x ∈ Stacks.Divisors.associatedPoints F,
       (Scheme.Modules.stalkFunctor X x).map f = 0) : f = 0 := by
@@ -80,12 +82,12 @@ zero: tensoring on the right by `L^{⊗ -1}` keeps them zero, so the twisted mor
 the cancellation isomorphism `(F ⊗ L) ⊗ L^{⊗ -1} ≅ F` is zero by the untwisted statement, and
 tensoring by an invertible module reflects vanishing. -/
 theorem eq_zero_of_stalkLinearMap_eq_zero_on_associatedPoints_tensorInvertible
-    [IsLocallyNoetherian X] {A F L : X.Modules} [A.IsQuasicoherent] [F.IsQuasicoherent]
+    [AlgebraicGeometry.IsLocallyNoetherian X] {A F L : X.Modules} [A.IsQuasicoherent] [F.IsQuasicoherent]
     [hLinv : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       X.ringCatSheaf.property L]
     (f : A ⟶ Scheme.Modules.tensorObj F L)
     (hf : ∀ x ∈ Stacks.Divisors.associatedPoints F,
-      stalkLinearMap A (Scheme.Modules.tensorObj F L) f x = 0) : f = 0 := by
+      Root.AlgebraicGeometry.stalkLinearMap A (Scheme.Modules.tensorObj F L) f x = 0) : f = 0 := by
   have _ := Scheme.Modules.isInvertible_tensorInverse L
   have _ : (Scheme.Modules.tensorObj A (Scheme.Modules.tensorInverse L)).IsQuasicoherent :=
     Scheme.Modules.isQuasicoherent_tensorObj _ _ (inferInstanceAs A.IsQuasicoherent)
@@ -104,3 +106,4 @@ theorem eq_zero_of_stalkLinearMap_eq_zero_on_associatedPoints_tensorInvertible
 end AlgebraicGeometry
 
 end
+end Stacks

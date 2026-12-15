@@ -82,13 +82,15 @@ restriction, so that `f⁻¹(𝒢)(x) = 𝒢(F x)`, and whose direct image is th
 * [StacksProject 06NW](https://stacks.math.columbia.edu/tag/06NW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe v₁ v₂ v₃ u₁ u₂ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
   {𝒴 : Type u₃} [Category.{v₃} 𝒴]
@@ -116,7 +118,7 @@ public lemma exists_comp_eq_of_isStronglyCartesian (r : 𝒴 ⥤ 𝒞) {c d e : 
     [r.IsStronglyCartesian (r.map ψ) ψ] (χ : e ⟶ d) (α : r.obj e ⟶ r.obj c)
     (hα : r.map χ = α ≫ r.map ψ) : ∃ θ : e ⟶ c, θ ≫ ψ = χ := by
   obtain ⟨θ, ⟨-, hθ⟩, -⟩ :=
-    IsStronglyCartesian.universal_property r (r.map ψ) ψ α (r.map χ) hα χ
+    Functor.IsStronglyCartesian.universal_property r (r.map ψ) ψ α (r.map χ) hα χ
   exact ⟨θ, hθ⟩
 
 /-- A commuting square of `𝒴` whose image under `r` is a fibre product square is itself a fibre
@@ -132,7 +134,7 @@ private lemma isPullback_of_isPullback_map (r : 𝒴 ⥤ 𝒞) {W X Y Z : 𝒴}
       (m m' : e ⟶ c), r.map m = r.map m' → m ≫ ψ = m' ≫ ψ → m = m' := by
     intro c d e ψ _ m m' hm h
     have : r.IsHomLift (r.map m') m := by rw [← hm]; infer_instance
-    exact IsStronglyCartesian.ext r (r.map ψ) ψ (r.map m') h
+    exact Functor.IsStronglyCartesian.ext r (r.map ψ) ψ (r.map m') h
   have key : ∀ s : PullbackCone f g, ∃ t : s.pt ⟶ W, t ≫ a = s.fst ∧ t ≫ b = s.snd ∧
       ∀ m : s.pt ⟶ W, m ≫ a = s.fst → m ≫ b = s.snd → m = t := by
     intro s
@@ -142,7 +144,7 @@ private lemma isPullback_of_isPullback_map (r : 𝒴 ⥤ 𝒞) {W X Y Z : 𝒴}
         α ≫ r.map a = r.map s.fst ∧ α ≫ r.map b = r.map s.snd :=
       ⟨hbase.lift _ _ hcond, hbase.lift_fst _ _ hcond, hbase.lift_snd _ _ hcond⟩
     obtain ⟨t, ⟨htα, htb⟩, -⟩ :=
-      IsStronglyCartesian.universal_property r (r.map b) b α (r.map s.snd) hα₂.symm s.snd
+      Functor.IsStronglyCartesian.universal_property r (r.map b) b α (r.map s.snd) hα₂.symm s.snd
     have htmap : r.map t = α := (IsHomLift.eq_of_isHomLift r α t).symm
     have hta : t ≫ a = s.fst :=
       ext_of_map_eq f (t ≫ a) s.fst (by rw [r.map_comp, htmap, hα₁])
@@ -190,13 +192,13 @@ This is the special case of Stacks 06NW in which `𝒞` has fibre products; the 
 `IsFibredOneMorphism.isCocontinuous_inheritedTopology`. -/
 public theorem IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopology
     [HasPullbacks 𝒞] (J : GrothendieckTopology 𝒞) {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
-    [p.IsFibered] [q.IsFibered] (hF : p.IsFibredOneMorphism q F) :
-    F.IsContinuous (p.inheritedTopology J) (q.inheritedTopology J) ∧
-      F.IsCocontinuous (p.inheritedTopology J) (q.inheritedTopology J) := by
+    [p.IsFibered] [q.IsFibered] (hF : (IsFibredOneMorphism p q F)) :
+    F.IsContinuous ((inheritedTopology p J)) ((inheritedTopology q J)) ∧
+      F.IsCocontinuous ((inheritedTopology p J)) ((inheritedTopology q J)) := by
   obtain ⟨rfl, hcart⟩ := hF
   refine ⟨?_, ?_⟩
-  · have hle : (F ⋙ q).inheritedPrecoverage J.toPrecoverage ≤
-        (q.inheritedPrecoverage J.toPrecoverage).comap F := by
+  · have hle : (inheritedPrecoverage (F ⋙ q) J.toPrecoverage) ≤
+        ((inheritedPrecoverage q J.toPrecoverage)).comap F := by
       intro x R hR
       rw [Precoverage.mem_comap_iff]
       refine ⟨?_, ?_⟩
@@ -204,7 +206,7 @@ public theorem IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopo
         exact hcart _ _ (hR.1 _ hg)
       · obtain ⟨ι, Y, v, rfl⟩ := R.exists_eq_ofArrows
         simpa using hR.2
-    have hpres : ((F ⋙ q).inheritedPrecoverage J.toPrecoverage).PullbacksPreservedBy F := by
+    have hpres : ((inheritedPrecoverage (F ⋙ q) J.toPrecoverage)).PullbacksPreservedBy F := by
       constructor
       intro x R hR
       constructor
@@ -213,7 +215,7 @@ public theorem IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopo
     exact F.isContinuous_toGrothendieck_of_pullbacksPreservedBy _ _ hle
   · constructor
     intro x S hS
-    have hS' : S ∈ (q.inheritedPrecoverage J.toPrecoverage).toGrothendieck (F.obj x) := hS
+    have hS' : S ∈ ((inheritedPrecoverage q J.toPrecoverage)).toGrothendieck (F.obj x) := hS
     rw [Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hS'
     obtain ⟨R, hR, hRS⟩ := hS'
     obtain ⟨ι, Y, v, rfl⟩ := R.exists_eq_ofArrows
@@ -225,7 +227,7 @@ public theorem IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopo
       have := hu i
       exact IsStronglyCartesian.isStronglyCartesian_map (F ⋙ q) (u i) (q.map (v i))
     have hmem : Presieve.ofArrows W u ∈
-        (F ⋙ q).inheritedPrecoverage J.toPrecoverage x := by
+        (inheritedPrecoverage (F ⋙ q) J.toPrecoverage x) := by
       refine ⟨?_, ?_⟩
       · rintro _ _ ⟨i⟩
         exact hucart i
@@ -271,7 +273,7 @@ universe v₄ u₄
 section MorphismOfTopoi
 
 variable [HasPullbacks 𝒞] (J : GrothendieckTopology 𝒞) {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒴}
-  [p.IsFibered] [q.IsFibered] (hF : p.IsFibredOneMorphism q F)
+  [p.IsFibered] [q.IsFibered] (hF : (IsFibredOneMorphism p q F))
   (A : Type u₄) [Category.{v₄} A]
 
 /-- The inverse image of the morphism of topoi induced by a 1-morphism of fibred categories is
@@ -279,9 +281,9 @@ plain restriction along `F.op`: as a functor to presheaves on `𝒳` it is `shea
 by precomposition with `F.op`, with no sheafification intervening. -/
 def IsFibredOneMorphism.inverseImageCompSheafToPresheafIso :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
-    F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⋙
-        sheafToPresheaf (p.inheritedTopology J) A ≅
-      sheafToPresheaf (q.inheritedTopology J) A ⋙ (whiskeringLeft _ _ _).obj F.op :=
+    F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology p J)) A ≅
+      sheafToPresheaf ((inheritedTopology q J)) A ⋙ (Functor.whiskeringLeft _ _ _).obj F.op :=
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
   F.sheafPushforwardContinuousCompSheafToPresheafIso A _ _
 
@@ -289,9 +291,9 @@ def IsFibredOneMorphism.inverseImageCompSheafToPresheafIso :
 over an object `x` of `𝒳` are the sections of `𝒢` over `F x`. -/
 theorem IsFibredOneMorphism.inverseImage_obj_obj_obj :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
-    ∀ (𝒢 : Sheaf (q.inheritedTopology J) A) (x : 𝒳),
-      ((F.sheafPushforwardContinuous A (p.inheritedTopology J)
-            (q.inheritedTopology J)).obj 𝒢).obj.obj (Opposite.op x) =
+    ∀ (𝒢 : Sheaf ((inheritedTopology q J)) A) (x : 𝒳),
+      ((F.sheafPushforwardContinuous A ((inheritedTopology p J))
+            ((inheritedTopology q J))).obj 𝒢).obj.obj (Opposite.op x) =
         𝒢.obj.obj (Opposite.op (F.obj x)) :=
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
   fun 𝒢 x ↦ F.sheafPushforwardContinuous_obj_obj_obj A _ _ 𝒢 (Opposite.op x)
@@ -300,14 +302,14 @@ theorem IsFibredOneMorphism.inverseImage_obj_obj_obj :
 preserves finite limits. -/
 theorem IsFibredOneMorphism.preservesFiniteLimits_inverseImage [HasFiniteLimits A] :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
-    PreservesFiniteLimits (F.sheafPushforwardContinuous A (p.inheritedTopology J)
-      (q.inheritedTopology J)) := by
+    PreservesFiniteLimits (F.sheafPushforwardContinuous A ((inheritedTopology p J))
+      ((inheritedTopology q J))) := by
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
   constructor
   intro S _ _
   have h2 : PreservesLimitsOfShape S
-      (F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⋙
-        sheafToPresheaf (p.inheritedTopology J) A) :=
+      (F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology p J)) A) :=
     preservesLimitsOfShape_of_natIso
       (F.sheafPushforwardContinuousCompSheafToPresheafIso A _ _).symm
   exact preservesLimitsOfShape_of_reflects_of_preserves _ (sheafToPresheaf _ A)
@@ -317,9 +319,9 @@ sheaves: as a functor to presheaves on `𝒴` it is `sheafToPresheaf` followed b
 noncomputable def IsFibredOneMorphism.directImageCompSheafToPresheafIso
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).2
-    F.sheafPushforwardCocontinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⋙
-        sheafToPresheaf (q.inheritedTopology J) A ≅
-      sheafToPresheaf (p.inheritedTopology J) A ⋙ F.op.ran :=
+    F.sheafPushforwardCocontinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⋙
+        sheafToPresheaf ((inheritedTopology q J)) A ≅
+      sheafToPresheaf ((inheritedTopology p J)) A ⋙ F.op.ran :=
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).2
   F.sheafPushforwardCocontinuousCompSheafToPresheafIso A _ _
 
@@ -331,8 +333,8 @@ noncomputable def IsFibredOneMorphism.sheafAdjunctionInheritedTopology
     [∀ (G : 𝒳ᵒᵖ ⥤ A), F.op.HasPointwiseRightKanExtension G] :
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
     letI := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).2
-    F.sheafPushforwardContinuous A (p.inheritedTopology J) (q.inheritedTopology J) ⊣
-      F.sheafPushforwardCocontinuous A (p.inheritedTopology J) (q.inheritedTopology J) :=
+    F.sheafPushforwardContinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) ⊣
+      F.sheafPushforwardCocontinuous A ((inheritedTopology p J)) ((inheritedTopology q J)) :=
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).1
   have := (hF.isContinuous_and_isCocontinuous_inheritedTopology J).2
   F.sheafAdjunctionCocontinuous A _ _
@@ -349,3 +351,4 @@ example {𝒳' : Type u₄} [SmallCategory 𝒳'] {𝒴' : Type u₄} [SmallCate
 end CategoryTheory.Functor
 
 end
+end Stacks

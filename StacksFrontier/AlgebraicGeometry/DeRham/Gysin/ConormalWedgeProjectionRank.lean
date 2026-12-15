@@ -66,7 +66,7 @@ namespace Stacks.Gysin
 variable {Z X S : Scheme.{u}}
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] isQuasicoherent_relativeDifferentialForms
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms
 
 variable (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {c : ℕ} (p : ℕ)
 
@@ -91,13 +91,13 @@ theorem iSup_equationChart_option [LocallyOfFinitePresentation i] (hE : Conormal
 derived excision of [Stacks, Tag 0G78] is unchanged. -/
 def conormalClsHomOfClassMap (V : X.Opens) (f : Fin c → Γ(V.toScheme, ⊤))
     (hTf : equationsClosedSet f ⊆ V.ι ⁻¹' Set.range i.base) :
-    Scheme.Modules.restrict (relativeDifferentialForms π (c : ℤ)) V.ι ⟶
+    Scheme.Modules.restrict (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) V.ι ⟶
       Scheme.Modules.restrict (conormalSource i π c) V.ι :=
   classMapToSupport f
-      ((Scheme.Modules.restrictFunctor V.ι).obj (relativeDifferentialForms π (c : ℤ)))
+      ((Scheme.Modules.restrictFunctor V.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))
       (isClosed_preimage_range_base i V) hTf ≫
     (supportCohomologyRestrictIso V (isClosed_range_base i) (isClosed_preimage_range_base i V)
-      (c : ℤ) (relativeDifferentialForms π (c : ℤ))).inv
+      (c : ℤ) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))).inv
 
 /-- **The degree comparison moves across the class map, for any number of equations.**  This is
 `Stacks.Gysin.chartClsHom_comp_gysinDegreeShift` with the class map of
@@ -105,14 +105,14 @@ def conormalClsHomOfClassMap (V : X.Opens) (f : Fin c → Γ(V.toScheme, ⊤))
 `Stacks.Gysin.classMapToSupport_naturality`, whose naturality hypothesis is carried. -/
 theorem chartClsHomOfClassMap_comp_gysinDegreeShift (V : X.Opens) (f : Fin c → Γ(V.toScheme, ⊤))
     (hTf : equationsClosedSet f ⊆ V.ι ⁻¹' Set.range i.base)
-    (σ : relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
-      relativeDifferentialForms π (c : ℤ))
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     (hfrac : fracTermTop f
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))) ≫
         (cplxMap f ((Scheme.Modules.restrictFunctor V.ι).map σ)).f c =
       (Scheme.Modules.restrictFunctor V.ι).map σ ≫ fracTermTop f
-        ((Scheme.Modules.restrictFunctor V.ι).obj (relativeDifferentialForms π (c : ℤ))))
+        ((Scheme.Modules.restrictFunctor V.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))))
     {D : V.toScheme.Modules}
     (ρ : Scheme.Modules.restrict (conormalSource i π c) V.ι ⟶ D) :
     chartClsHomOfClassMap i π 0 V f (isClosed_preimage_range_base i V) hTf ≫
@@ -135,13 +135,13 @@ class map of `Stacks.Gysin.chartClsHomOfClassMap`. -/
 theorem conormalClsHomOfClassMap_comp_conormalWedgeHom (V : X.Opens)
     (f : Fin c → Γ(V.toScheme, ⊤))
     (hTf : equationsClosedSet f ⊆ V.ι ⁻¹' Set.range i.base)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V))
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V))
     (hfrac : fracTermTop f
-        ((Scheme.Modules.restrictFunctor V.ι).obj (relativeDifferentialForms π (c : ℤ))) ≫
+        ((Scheme.Modules.restrictFunctor V.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) ≫
         (cplxMap f (localFormWedgeHom π p V ω)).f c =
       localFormWedgeHom π p V ω ≫ fracTermTop f
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))) :
     conormalClsHomOfClassMap i π V f hTf ≫ conormalWedgeHom i π p V ω =
       localFormWedgeHom π p V ω ≫
         chartClsHomOfClassMap i π p V f (isClosed_preimage_range_base i V) hTf :=
@@ -158,22 +158,22 @@ equations**, on the sections over `V`.  This is `Stacks.Gysin.conormalWedgeVal_c
 class map of `Stacks.Gysin.chartClsOfClassMap`. -/
 theorem conormalWedgeVal_chartClsOfClassMap (V : X.Opens) (f : Fin c → Γ(V.toScheme, ⊤))
     (hTf : equationsClosedSet f ⊆ V.ι ⁻¹' Set.range i.base)
-    (σ : relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
-      relativeDifferentialForms π (c : ℤ))
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     (hfracσ : fracTermTop f
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))) ≫
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)))) ≫
         (cplxMap f ((Scheme.Modules.restrictFunctor V.ι).map σ)).f c =
       (Scheme.Modules.restrictFunctor V.ι).map σ ≫ fracTermTop f
-        ((Scheme.Modules.restrictFunctor V.ι).obj (relativeDifferentialForms π (c : ℤ))))
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V))
+        ((Scheme.Modules.restrictFunctor V.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))))
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V))
     (hfracω : fracTermTop f
-        ((Scheme.Modules.restrictFunctor V.ι).obj (relativeDifferentialForms π (c : ℤ))) ≫
+        ((Scheme.Modules.restrictFunctor V.ι).obj (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))) ≫
         (cplxMap f (localFormWedgeHom π p V ω)).f c =
       localFormWedgeHom π p V ω ≫ fracTermTop f
         ((Scheme.Modules.restrictFunctor V.ι).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
-    (y : Γ(relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)), V)) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))))
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)), V)) :
     conormalWedgeVal i π p V ω
         ((gysinDegreeShift i π σ).app V
           (chartClsOfClassMap i π 0 V f (isClosed_preimage_range_base i V) hTf V le_rfl y)) =
@@ -209,7 +209,7 @@ theorem conormalWedgeVal_chartClsOfClassMap (V : X.Opens) (f : Fin c → Γ(V.to
 the wedge of `ω` with the empty wedge. -/
 private theorem gysinHom_app_subschemeFormPullback_zero (γ : pushforwardRelativeForms i π (p : ℤ) ⟶
       gysinTarget i π 0 p) (hγ : IsGysinHom i π p γ) (a : EquationChart i 0) (V : X.Opens)
-    (hV : V ≤ a.ambient) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (hV : V ≤ a.ambient) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     γ.app V (subschemeFormPullback i π (p : ℤ) V ω) =
       chartClsOfClassMap i π p V (restrictEquations V
           (fun k => X.presheaf.map (homOfLE hV).op (a.equations k)))
@@ -250,8 +250,8 @@ any-number-of-equations forms: the Gysin formula of [Stacks, Tag 0G83] is
 discharged at the empty family by `Stacks.Gysin.fracTermTop_naturality_zero` and
 `Stacks.Gysin.map_fracTermTop_comp_restrictCplxIso_zero`. -/
 theorem conormalUnitClass_eval_zero
-    (σ : relativeDifferentialForms π (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)) ⟶
-      relativeDifferentialForms π ((0 : ℕ) : ℤ))
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 : ℕ) : ℤ))
     (γ₀ : pushforwardRelativeForms i π ((0 : ℕ) : ℤ) ⟶ gysinTarget i π 0 0)
     (hγ₀ : IsGysinHom i π 0 γ₀) (a : EquationChart i 0) (V : X.Opens) (hV : V ≤ a.ambient) :
     (conormalUnitClass i π σ γ₀).eval (op V) =
@@ -263,7 +263,7 @@ theorem conormalUnitClass_eval_zero
             (isCutOutByEquationsOn_restrict hV
               (isCutOutByEquationsOn_of_isGeneratedByOn i a.gen a.vanish))).le V le_rfl
           (gysinWedgeOn π a.equations ((0 : ℕ) : ℤ) hV
-            ((relativeDifferentialFormsAlgebra π).one.eval (op V)))) := by
+            ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (op V)))) := by
   refine Eq.trans (comp_val_app γ₀ (gysinDegreeShift i π σ) V
     ((subschemeFormUnit i π).eval (op V))) ?_
   refine congrArg ((gysinDegreeShift i π σ).app V) ?_
@@ -284,17 +284,17 @@ there for no reason at all; over an open of a chart they are both the class, for
 family of equations restricted to that open, of `ω ∧ (` the empty wedge `)`. -/
 theorem formRestriction_comp_gysinHom_zero [LocallyOfFinitePresentation i]
     (hE : ConormalRank i 0)
-    (σ : relativeDifferentialForms π (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)) ⟶
-      relativeDifferentialForms π ((0 : ℕ) : ℤ))
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + ((0 : ℕ) : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((0 : ℕ) : ℤ))
     (hσ : ∀ (W : X.Opens) (f : Fin 0 → Γ(X, W)) (V : X.Opens) (hV : V ≤ W),
       σ.app V (gysinWedgeOn π f ((0 : ℕ) : ℤ) hV
-          ((relativeDifferentialFormsAlgebra π).one.eval (op V))) =
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (op V))) =
         equationsWedgeOn π f hV)
     (γ : pushforwardRelativeForms i π (p : ℤ) ⟶ gysinTarget i π 0 p)
     (hγ : IsGysinHom i π p γ)
     (γ₀ : pushforwardRelativeForms i π ((0 : ℕ) : ℤ) ⟶ gysinTarget i π 0 0)
     (hγ₀ : IsGysinHom i π 0 γ₀) :
-    formRestriction i π (p : ℤ) ≫ γ =
+    AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ) ≫ γ =
       Stacks.Cohomology.rightMulHom (conormalWedgePair i π 0 p)
         (conormalUnitClass i π σ γ₀) := by
   refine hom_ext_of_cover
@@ -307,7 +307,7 @@ theorem formRestriction_comp_gysinHom_zero [LocallyOfFinitePresentation i]
         (disjoint_of_le_complRangeOpens i hV)
       exact Subsingleton.elim _ _
   | some a, hV =>
-      have hleft : (formRestriction i π (p : ℤ) ≫ γ).app V ω =
+      have hleft : (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ) ≫ γ).app V ω =
           chartClsOfClassMap i π p V (restrictEquations V
               (fun k => X.presheaf.map (homOfLE hV).op (a.equations k)))
               (isClosed_preimage_range_base i V)
@@ -315,7 +315,7 @@ theorem formRestriction_comp_gysinHom_zero [LocallyOfFinitePresentation i]
                 (isCutOutByEquationsOn_restrict hV
                   (isCutOutByEquationsOn_of_isGeneratedByOn i a.gen a.vanish))).le V le_rfl
             (gysinWedgeOn π a.equations (p : ℤ) hV ω) := by
-        refine Eq.trans (comp_val_app (formRestriction i π (p : ℤ)) γ V ω) ?_
+        refine Eq.trans (comp_val_app (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) γ V ω) ?_
         exact gysinHom_app_subschemeFormPullback_zero i π p γ hγ a V hV ω
       refine Eq.trans hleft ?_
       refine Eq.trans ?_ (Stacks.Cohomology.rightMulHom_app_apply (conormalWedgePair i π 0 p)
@@ -367,17 +367,17 @@ assumed.  The proof splits on `c` and nothing else does:
   the covering is augmented by its complement. -/
 theorem formRestriction_comp_gysinHom [LocallyOfFinitePresentation i]
     (hE : ConormalRank i c)
-    (σ : relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
-      relativeDifferentialForms π (c : ℤ))
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     (hσ : ∀ (W : X.Opens) (f : Fin c → Γ(X, W)) (V : X.Opens) (hV : V ≤ W),
       σ.app V (gysinWedgeOn π f ((0 : ℕ) : ℤ) hV
-          ((relativeDifferentialFormsAlgebra π).one.eval (op V))) =
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (op V))) =
         equationsWedgeOn π f hV)
     (γ : pushforwardRelativeForms i π (p : ℤ) ⟶ gysinTarget i π c p)
     (hγ : IsGysinHom i π p γ)
     (γ₀ : pushforwardRelativeForms i π ((0 : ℕ) : ℤ) ⟶ gysinTarget i π c 0)
     (hγ₀ : IsGysinHom i π 0 γ₀) :
-    formRestriction i π (p : ℤ) ≫ γ =
+    AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ) ≫ γ =
       Stacks.Cohomology.rightMulHom (conormalWedgePair i π c p)
         (conormalUnitClass i π σ γ₀) := by
   match c, hE, σ, hσ, γ, hγ, γ₀, hγ₀ with
@@ -413,23 +413,23 @@ instance at the tag's own maps, with those hypotheses discharged, is
 `Stacks.Gysin.conormalGysin_formRestriction_cupDegreeZero`. -/
 theorem gysinHom_formRestriction_cupDegreeZero [LocallyOfFinitePresentation i]
     (hE : ConormalRank i c)
-    (σ : relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
-      relativeDifferentialForms π (c : ℤ))
+    (σ : AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ)) ⟶
+      AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     (hσ : ∀ (W : X.Opens) (f : Fin c → Γ(X, W)) (V : X.Opens) (hV : V ≤ W),
       σ.app V (gysinWedgeOn π f ((0 : ℕ) : ℤ) hV
-          ((relativeDifferentialFormsAlgebra π).one.eval (op V))) =
+          ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π).one.eval (op V))) =
         equationsWedgeOn π f hV)
     (γ : pushforwardRelativeForms i π (p : ℤ) ⟶ gysinTarget i π c p)
     (hγ : IsGysinHom i π p γ)
     (γ₀ : pushforwardRelativeForms i π ((0 : ℕ) : ℤ) ⟶ gysinTarget i π c 0)
     (hγ₀ : IsGysinHom i π 0 γ₀) (q : ℕ) :
-    (_root_.Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
-        (_root_.Hfunctor X.ringCatSheaf ⊤ q).map γ =
+    (Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
+        (Hfunctor X.ringCatSheaf ⊤ q).map γ =
       Stacks.Cohomology.cupDegreeZero X.ringCatSheaf (conormalWedgePair i π c p)
         (conormalUnitClass i π σ γ₀) q :=
-  Eq.trans ((_root_.Hfunctor X.ringCatSheaf ⊤ q).map_comp
-      (formRestriction i π (p : ℤ)) γ).symm
-    (congrArg (_root_.Hfunctor X.ringCatSheaf ⊤ q).map
+  Eq.trans ((Hfunctor X.ringCatSheaf ⊤ q).map_comp
+      (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) γ).symm
+    (congrArg (Hfunctor X.ringCatSheaf ⊤ q).map
       (formRestriction_comp_gysinHom i π p hE σ hσ γ hγ γ₀ hγ₀))
 
 /-- **Stacks Project, Tag 0G88 at the canonical Gysin maps of [Stacks, Tag 0G86], with nothing
@@ -448,12 +448,12 @@ transport, whose one equation is `Stacks.Gysin.eqToHom_app_gysinWedgeOn_one`. -/
 @[stacks 0G88]
 theorem conormalGysin_formRestriction_cupDegreeZero [LocallyOfFinitePresentation i]
     (hE : ConormalRank i c) (q : ℕ) :
-    (_root_.Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
-        (_root_.Hfunctor X.ringCatSheaf ⊤ q).map
+    (Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
+        (Hfunctor X.ringCatSheaf ⊤ q).map
           (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π p hE) =
       Stacks.Cohomology.cupDegreeZero X.ringCatSheaf (conormalWedgePair i π c p)
         (conormalUnitClass i π
-          (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+          (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
           (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE)) q :=
   gysinHom_formRestriction_cupDegreeZero i π p hE _
     (fun _ f _ hV => eqToHom_app_gysinWedgeOn_one π f hV) _

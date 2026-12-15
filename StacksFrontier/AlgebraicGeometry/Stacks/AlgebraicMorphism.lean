@@ -32,9 +32,10 @@ this is no weaker than quantifying over 1-morphisms of a single bundled 2-catego
 * [Stacks Project, Tag 06CF](https://stacks.math.columbia.edu/tag/06CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
 
@@ -43,10 +44,10 @@ scheme-valued point of its target is an algebraic stack. -/
 @[stacks 06CF]
 abbrev IsAlgebraicMorphism.{u, wX, wY, w, vX, uX, vY, uY}
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 : StackInGroupoids.{wX, u, vX, u + 1, uX}
+    {𝒳 : CategoryTheory.StackInGroupoids.{wX, u, vX, u + 1, uX}
       (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS)}
-    {𝒴 : StackInGroupoids.{wY, u, vY, u + 1, uY}
+    {𝒴 : CategoryTheory.StackInGroupoids.{wY, u, vY, u + 1, uY}
       (BigFppfOver B S hS)
       (BigFppfOver.topology B S hS)}
     (f : 𝒳.toBasedCategory ⥤ᵇ 𝒴.toBasedCategory) : Prop :=
@@ -55,9 +56,10 @@ abbrev IsAlgebraicMorphism.{u, wX, wY, w, vX, uX, vY, uY}
     (_hy : y ⋙ 𝒴.toBasedCategory.p = Over.map U.hom),
     IsAlgebraicStack.{u, w} B S hS
       (BasedCategory.ofFunctor
-        (TwoFibreProductOver.structureFunctor (Over.map U.hom)
+        (CategoryTheory.TwoFibreProductOver.structureFunctor (Over.map U.hom)
           𝒳.toBasedCategory.p 𝒴.toBasedCategory.p y f.toFunctor))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

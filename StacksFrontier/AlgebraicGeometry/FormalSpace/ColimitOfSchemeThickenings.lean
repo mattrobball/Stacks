@@ -66,16 +66,18 @@ is built out of the transported affine opens of a single stage.
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Thickenings
-open AlgebraicGeometry.FormalSpace.CartesianColimit (constantColimitIso)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Thickenings
+open _root_.Stacks.AlgebraicGeometry.FormalSpace.CartesianColimit (constantColimitIso)
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The sheaf represented by an affine object of the site -/
 
@@ -84,9 +86,9 @@ surjects onto it and its kernel pair is the sheaf itself, so both presentations 
 the representable sheaf. -/
 theorem satisfiesSetTheoreticCondition_sheafifiedYoneda (U : BigFppfOver B S hS) :
     SatisfiesSetTheoreticCondition B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) := by
   let J := BigFppfOver.topology B S hS
-  set X := (Sheaf.sheafifiedYoneda J).obj U
+  set X := (CategoryTheory.Sheaf.sheafifiedYoneda J).obj U
   have hpre : X.obj ≅ (uliftYoneda.{u + 1}).obj U :=
     (sheafifiedYonedaPresheafIso B S hS).app U
   refine ⟨U, U, X, X, ⟨hpre⟩, ⟨hpre⟩, 𝟙 X, inferInstance, ?_⟩
@@ -98,9 +100,9 @@ formal algebraic space.** Its presentation is the constant one on a one-point in
 identity is a thickening, and the colimit of a constant diagram over a connected index is its
 value. -/
 theorem isAffineFormalAlgebraicSpace_sheafifiedYoneda (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     IsAffineFormalAlgebraicSpace B S hS
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) := by
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U) := by
   let J := BigFppfOver.topology B S hS
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   refine ⟨satisfiesSetTheoreticCondition_sheafifiedYoneda B S hS U,
@@ -113,13 +115,13 @@ theorem isAffineFormalAlgebraicSpace_sheafifiedYoneda (U : BigFppfOver B S hS)
     exact ⟨inferInstance, fun x ↦ ⟨x, rfl⟩⟩
   · refine ?_ ≪≫ (HasColimit.isoOfNatIso
       (Functor.constComp PUnit.{u + 2} (⟨U, hU⟩ : BigAffineFppf B S hS)
-        (BigAffineFppf.inclusion B S hS ⋙ Sheaf.sheafifiedYoneda J))).symm
-    exact (constantColimitIso PUnit.{u + 2} ((Sheaf.sheafifiedYoneda J).obj U)).symm
+        (BigAffineFppf.inclusion B S hS ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J))).symm
+    exact (constantColimitIso PUnit.{u + 2} ((CategoryTheory.Sheaf.sheafifiedYoneda J).obj U)).symm
 
 /-! ### The colimit -/
 
 /-- Every point lies in a member of a family of opens whose supremum is `⊤`. -/
-private theorem exists_mem_of_iSup_eq_top {X : Scheme.{u}} {ι : Sort*} {V : ι → X.Opens}
+private theorem exists_mem_of_iSup_eq_top {X : AlgebraicGeometry.Scheme.{u}} {ι : Sort*} {V : ι → X.Opens}
     (h : ⨆ k, V k = ⊤) (x : X) : ∃ k, x ∈ V k :=
   TopologicalSpace.Opens.mem_iSup.mp (h ▸ trivial)
 
@@ -145,13 +147,13 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
     (Z : FppfSheaf B S hS) (hZset : SatisfiesSetTheoreticCondition B S hS Z)
     (hZ : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Nonempty (Z ≅ colimit (D ⋙ Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
+      Nonempty (Z ≅ colimit (D ⋙ CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
     IsFormalAlgebraicSpace B S hS Z := by
   classical
   let J := BigFppfOver.topology B S hS
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have : PreservesLimitsOfShape WalkingCospan (Sheaf.sheafifiedYoneda J) :=
+  have : PreservesLimitsOfShape WalkingCospan (CategoryTheory.Sheaf.sheafifiedYoneda J) :=
     preservesLimitsOfShape_walkingCospan_sheafifiedYoneda B S hS
   obtain ⟨eZ⟩ := hZ
   have o : Λ := Nonempty.some ‹Nonempty Λ›
@@ -162,25 +164,25 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
       IsThickening ((BigFppfOver.toScheme B S hS).map (D'.map f)) := fun _ _ f ↦ hD _
   set o' : Λ' := ⟨o, le_refl o⟩
   have ho' : ∀ i : Λ', o' ≤ i := fun i ↦ i.property
-  set E : Λ' ⥤ FppfSheaf B S hS := D' ⋙ Sheaf.sheafifiedYoneda J
+  set E : Λ' ⥤ FppfSheaf B S hS := D' ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J
   -- the colimit over the up-set is the colimit over `Λ`
   have hcolim : Nonempty (Z ≅ colimit E) := by
     obtain ⟨hc⟩ := CategoryTheory.nonempty_isColimit_whiskerLeft_upSetInclusion o
-      (colimit.isColimit (D ⋙ Sheaf.sheafifiedYoneda J))
+      (colimit.isColimit (D ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J))
     exact ⟨eZ.trans (hc.coconePointUniqueUpToIso (colimit.isColimit E))⟩
   -- the chart index: the affine opens of the least stage
-  set W : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (D'.obj o')
+  set W : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B S hS).obj (D'.obj o')
   set V : ULift.{u + 1, u} W.affineOpens → W.Opens := fun k ↦ (k.down.val : W.Opens)
-  have hVaff : ∀ k, IsAffineOpen (V k) := fun k ↦ k.down.property
+  have hVaff : ∀ k, AlgebraicGeometry.IsAffineOpen (V k) := fun k ↦ k.down.property
   have hVtop : (⨆ k, V k) = ⊤ := by
     refine eq_top_iff.mpr fun x _ ↦ ?_
-    obtain ⟨A, hA⟩ := exists_mem_of_iSup_eq_top (iSup_affineOpens_eq_top W) x
+    obtain ⟨A, hA⟩ := exists_mem_of_iSup_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top W) x
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨ULift.up A, hA⟩
   refine isFormalAlgebraicSpace_of_openChartSystem_of_affineStages B S hS E ?_
     (fun k : ULift.{u + 1, u} W.affineOpens ↦
-      transportedOpenDiagram B S hS D' hD'thick o' ho' (V k) ⋙ Sheaf.sheafifiedYoneda J)
+      transportedOpenDiagram B S hS D' hD'thick o' ho' (V k) ⋙ CategoryTheory.Sheaf.sheafifiedYoneda J)
     (fun k ↦ Functor.whiskerRight
-      (transportedOpenInclusion B S hS D' hD'thick o' ho' (V k)) (Sheaf.sheafifiedYoneda J))
+      (transportedOpenInclusion B S hS D' hD'thick o' ho' (V k)) (CategoryTheory.Sheaf.sheafifiedYoneda J))
     ?_ ?_ ?_ ?_ ?_ Z hZset hcolim
   · -- the transitions of `E` are monomorphisms
     intro i j f
@@ -190,7 +192,7 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
     have : Mono ((BigFppfOver.toScheme B S hS).map (D'.map f)) := inferInstance
     have : Mono (D'.map f) :=
       (BigFppfOver.toScheme B S hS).mono_of_mono_map inferInstance
-    change Mono ((Sheaf.sheafifiedYoneda J).map (D'.map f))
+    change Mono ((CategoryTheory.Sheaf.sheafifiedYoneda J).map (D'.map f))
     exact CategoryTheory.preserves_mono_of_preservesLimit _ (D'.map f)
   · -- the stages of each chart diagram are affine formal algebraic spaces
     intro k i
@@ -199,21 +201,21 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
   · -- the transitions of each chart diagram are representable thickenings
     intro k i j g
     have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-      (@IsThickening : MorphismProperty Scheme.{u})
+      (@IsThickening : MorphismProperty AlgebraicGeometry.Scheme.{u})
     exact MorphismProperty.relative_map
       (isThickening_transportedOpenDiagram_map B S hS D' hD'thick o' ho' (V k) g)
   · -- each chart morphism base changes to an open subscheme over every point of its stage
     intro k i U ξ
     have := BigFppfOver.isStableUnderBaseChange_inverseImage B S hS
-      (@_root_.AlgebraicGeometry.IsOpenImmersion : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
     have hrel : (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsOpenImmersion : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).relative (Sheaf.sheafifiedYoneda J)
-        ((Sheaf.sheafifiedYoneda J).map
+        (@_root_.AlgebraicGeometry.IsOpenImmersion : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B S hS)).relative (CategoryTheory.Sheaf.sheafifiedYoneda J)
+        ((CategoryTheory.Sheaf.sheafifiedYoneda J).map
           (transportedOpenι B S hS D' hD'thick o' ho' (V k) i)) :=
       MorphismProperty.relative_map
         (isOpenImmersion_transportedOpenι B S hS D' hD'thick o' ho' (V k) i)
-    set eG := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+    set eG := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
     obtain ⟨Wk, pr, c, hpb⟩ := hrel.rep (eG.hom.app U ≫ ξ)
     refine ⟨Wk, pr, (eG.app Wk).inv ≫ c, ?_, hrel.property _ c pr hpb⟩
     refine hpb.of_iso (eG.app Wk) (Iso.refl _) (eG.app U) (Iso.refl _) ?_ ?_ ?_ ?_
@@ -224,7 +226,7 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
   · -- each chart diagram is equifibered over the diagram of stages
     intro k i j f
     exact ((isPullback_transportedOpenInclusion B S hS D' hD'thick o' ho' (V k)
-      f).map (Sheaf.sheafifiedYoneda J))
+      f).map (CategoryTheory.Sheaf.sheafifiedYoneda J))
   · -- the charts cover each stage
     intro i
     refine
@@ -241,3 +243,4 @@ theorem isFormalAlgebraicSpace_of_colimit_siteThickenings
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -78,13 +78,15 @@ overlaps by `Stacks.Smooth.lift_unique` and glue by
 * [Stacks Project, Tag 04GD](https://stacks.math.columbia.edu/tag/04GD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Replacing a square-zero extension by one of bounded cardinality -/
 
@@ -197,13 +199,13 @@ private noncomputable def boundedSquareZeroPresentation
       pFactor := fun x => (RingHom.codRestrict_apply p A₀ hpA₀ x).symm }
 
 private lemma spec_size_lt_cutoff_of_mk (B : BigFppfSite.{u}) {A : Type u} [CommRing A]
-    (hA : Cardinal.mk A < B.cutoff) : (Spec (CommRingCat.of A)).size < B.cutoff := by
+    (hA : Cardinal.mk A < B.cutoff) : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of A))) < B.cutoff := by
   rw [Scheme.size_Spec]
   exact max_lt B.aleph0_lt_cutoff hA
 
 /-! ### From the site to schemes -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A formally étale transformation of presheaves is formally unramified: uniqueness of lifts is
 part of the `∃!`. -/
@@ -226,7 +228,7 @@ big fppf site, then a lifting problem of schemes for `ψ` is a lifting problem o
 formal étaleness of `yoneda.map ψ` solves it. -/
 theorem exists_lift_of_formallyEtale_yonedaMap_of_contains
     {U V : BigFppfOver B S hS} (ψ : U ⟶ V) (hψ : FormallyEtale (yoneda.map ψ))
-    {T T' : Scheme.{u}} [IsAffine T] [IsAffine T']
+    {T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T']
     (hT : B.Contains T) (hT' : B.Contains T')
     (i : T ⟶ T') (hi : Stacks.Thickenings.IsFirstOrderThickening i)
     (g : T ⟶ (BigFppfOver.toScheme B S hS).obj U)
@@ -251,8 +253,8 @@ theorem exists_lift_of_formallyEtale_yonedaMap_of_contains
   let i₁ : A ⟶ A' := Over.homMk i₀ (by
     change i₀ ≫ (p₀ ≫ V.hom) = g₀ ≫ U.hom
     rw [← Category.assoc, ← hc₀, Category.assoc, ψ.w])
-  have hAi : IsAffine ((BigFppfOver.toScheme B S hS).obj A) := inferInstanceAs (IsAffine T)
-  have hA'i : IsAffine ((BigFppfOver.toScheme B S hS).obj A') := inferInstanceAs (IsAffine T')
+  have hAi : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A) := inferInstanceAs (AlgebraicGeometry.IsAffine T)
+  have hA'i : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj A') := inferInstanceAs (AlgebraicGeometry.IsAffine T')
   have hi₁ : IsSquareZeroClosedImmersion B S hS i₁ := by
     change _root_.AlgebraicGeometry.IsClosedImmersion (B.inclusion.map i₀) ∧
       (B.inclusion.map i₀).ker ^ 2 = ⊥
@@ -267,15 +269,15 @@ theorem exists_lift_of_formallyEtale_yonedaMap_of_contains
     change B.inclusion.map h.left ≫ B.inclusion.map ψ.left = B.inclusion.map p₀ at he
     rwa [hp₀] at he
 
-private lemma isoSpec_hom_comp_spec_map_eq_of_appTop_eq_subtype {X Y : Scheme.{u}}
-    [IsAffine X] [IsAffine Y] (f : X ⟶ Y) (D : Subring Γ(X, ⊤)) (φ : Γ(Y, ⊤) →+* D)
+private lemma isoSpec_hom_comp_spec_map_eq_of_appTop_eq_subtype {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] (f : X ⟶ Y) (D : Subring Γ(X, ⊤)) (φ : Γ(Y, ⊤) →+* D)
     (hφ : ∀ x, f.appTop.hom x = D.subtype (φ x)) :
-    (X.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom D.subtype)) ≫
-      Spec.map (CommRingCat.ofHom φ) ≫ Y.isoSpec.inv = f := by
-  simp only [Category.assoc, ← Spec.map_comp_assoc]
+    (X.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.subtype)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ Y.isoSpec.inv = f := by
+  simp only [Category.assoc, ← AlgebraicGeometry.Spec.map_comp_assoc]
   rw [show CommRingCat.ofHom φ ≫ CommRingCat.ofHom D.subtype = f.appTop from
       CommRingCat.hom_ext (RingHom.ext fun x => (hφ x).symm),
-    Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
+    AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- **The lifting property of `yoneda.map ψ` for an affine `ψ`, over an arbitrary thickening of
 affine schemes.** The square of rings presented by the lifting problem factors through one
@@ -284,9 +286,9 @@ of the site, so `AlgebraicGeometry.Space.exists_lift_of_formallyEtale_yonedaMap_
 applies. -/
 theorem exists_lift_of_formallyEtale_yonedaMap_of_isAffine
     {U V : BigFppfOver B S hS} (ψ : U ⟶ V) (hψ : FormallyEtale (yoneda.map ψ))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
-    {T T' : Scheme.{u}} [IsAffine T] [IsAffine T']
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    {T T' : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T']
     (i : T ⟶ T') (hi : Stacks.Thickenings.IsFirstOrderThickening i)
     (g : T ⟶ (BigFppfOver.toScheme B S hS).obj U)
     (p : T' ⟶ (BigFppfOver.toScheme B S hS).obj V)
@@ -295,15 +297,15 @@ theorem exists_lift_of_formallyEtale_yonedaMap_of_isAffine
       i ≫ h = g ∧ h ≫ (BigFppfOver.toScheme B S hS).map ψ = p := by
   classical
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion i := hi.1
-  have hsurj := (IsClosedImmersion.isAffine_surjective_of_isAffine i).2
-  have hcard (W : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] :
+  have hsurj := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine i).2
+  have hcard (W : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] :
       Cardinal.mk Γ(((BigFppfOver.toScheme B S hS).obj W), ⊤) < B.cutoff :=
-    (Scheme.mk_sections_le_size _ ⟨⊤, isAffineOpen_top _⟩).trans_lt W.left.property
+    (Scheme.mk_sections_le_size _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).trans_lt W.left.property
   let D := boundedSquareZeroPresentation B.aleph0_lt_cutoff i.appTop.hom hsurj
     g.appTop.hom p.appTop.hom (hcard U) (hcard V) (Stacks.Smooth.ker_appTop_sq_eq_bot hi)
   have hring : i.appTop.hom.comp p.appTop.hom =
       g.appTop.hom.comp ((BigFppfOver.toScheme B S hS).map ψ).appTop.hom := by
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
       congrArg (fun k => k.appTop.hom) hc.symm
   have hD : D.sourceToQuotient.comp D.pSmall =
       D.gSmall.comp ((BigFppfOver.toScheme B S hS).map ψ).appTop.hom := by
@@ -312,29 +314,29 @@ theorem exists_lift_of_formallyEtale_yonedaMap_of_isAffine
       D.quotient.subtype (D.gSmall (((BigFppfOver.toScheme B S hS).map ψ).appTop.hom x))
     rw [← D.quotientFactor, ← D.pFactor, ← D.gFactor]
     exact DFunLike.congr_fun hring x
-  have hc₀ : (Spec.map (CommRingCat.ofHom D.gSmall) ≫
+  have hc₀ : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.gSmall) ≫
         ((BigFppfOver.toScheme B S hS).obj U).isoSpec.inv) ≫
       (BigFppfOver.toScheme B S hS).map ψ =
-    Spec.map (CommRingCat.ofHom D.sourceToQuotient) ≫
-      Spec.map (CommRingCat.ofHom D.pSmall) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.sourceToQuotient) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.pSmall) ≫
         ((BigFppfOver.toScheme B S hS).obj V).isoSpec.inv := by
-    rw [Category.assoc, ← Scheme.isoSpec_inv_naturality
+    rw [Category.assoc, ← AlgebraicGeometry.Scheme.isoSpec_inv_naturality
       (f := (BigFppfOver.toScheme B S hS).map ψ)]
-    simp only [← Category.assoc, ← Spec.map_comp]
+    simp only [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
     exact CommRingCat.hom_ext hD.symm
   obtain ⟨h, hh, hfh⟩ := exists_lift_of_formallyEtale_yonedaMap_of_contains B S hS ψ hψ
     (spec_size_lt_cutoff_of_mk B D.quotientSmall) (spec_size_lt_cutoff_of_mk B D.sourceSmall)
-    (Spec.map (CommRingCat.ofHom D.sourceToQuotient))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.sourceToQuotient))
     (specMap_isFirstOrderThickening _ D.sourceToQuotientSurjective
       D.sourceToQuotientKernelSq) _ _ hc₀
-  have hab : i ≫ T'.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom D.source.subtype) =
-      (T.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom D.quotient.subtype)) ≫
-        Spec.map (CommRingCat.ofHom D.sourceToQuotient) := by
-    rw [← Scheme.isoSpec_hom_naturality_assoc]
-    simp only [Category.assoc, ← Spec.map_comp]
+  have hab : i ≫ T'.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.source.subtype) =
+      (T.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.quotient.subtype)) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.sourceToQuotient) := by
+    rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality_assoc]
+    simp only [Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
     congr 2
-  refine ⟨(T'.isoSpec.hom ≫ Spec.map (CommRingCat.ofHom D.source.subtype)) ≫ h, ?_, ?_⟩
+  refine ⟨(T'.isoSpec.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom D.source.subtype)) ≫ h, ?_, ?_⟩
   · rw [← Category.assoc, hab, Category.assoc, hh,
       isoSpec_hom_comp_spec_map_eq_of_appTop_eq_subtype g D.quotient D.gSmall D.gFactor]
   · rw [Category.assoc, hfh,
@@ -345,9 +347,9 @@ theorem exists_lift_of_formallyEtale_yonedaMap_of_isAffine
 schemes is formally étale. -/
 private theorem schemeFormallyEtale_of_formallyEtale_yonedaMap_of_isAffine
     {U V : BigFppfOver B S hS} (ψ : U ⟶ V) (hψ : FormallyEtale (yoneda.map ψ))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
-    _root_.AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map ψ) := by
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] :
+    AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map ψ) := by
   have := schemeFormallyUnramified_of_formallyEtale_yonedaMap B S hS ψ hψ
   intro Z Z' _ _ i hi p g hc
   obtain ⟨h, hh⟩ := exists_lift_of_formallyEtale_yonedaMap_of_isAffine B S hS ψ hψ i hi g p hc
@@ -364,7 +366,7 @@ private theorem formallyEtale_yonedaMap_of_comp_eq_comp_of_etale
     (hb : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map b))
     (hdiag : ψ' ≫ b = a ≫ ψ) : FormallyEtale (yoneda.map ψ') := by
   let E := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)
   have := B.hasPullbacks_schemes
   have : HasPullbacks (BigFppfOver B S hS) := inferInstance
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
@@ -372,7 +374,7 @@ private theorem formallyEtale_yonedaMap_of_comp_eq_comp_of_etale
   have : E.IsStableUnderBaseChange :=
     inverseImage_isStableUnderBaseChange B S hS
       (inferInstance : MorphismProperty.IsStableUnderBaseChange
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}))
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
   have haF := formallyEtale_of_etale B S hS (yoneda.map a)
     ((MorphismProperty.relative_map_iff (F := yoneda) (P := E)).2 ha)
   have hbF := formallyEtale_of_etale B S hS (yoneda.map b)
@@ -397,9 +399,9 @@ theorem formallyEtale_resLE_of_formallyEtale_yonedaMap
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q) (hψ : FormallyEtale (yoneda.map ψ))
     (U : ((BigFppfOver.toScheme B S hS).obj Q).Opens)
     (V : ((BigFppfOver.toScheme B S hS).obj P).Opens)
-    (hU : IsAffineOpen U) (hV : IsAffineOpen V)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (hV : AlgebraicGeometry.IsAffineOpen V)
     (hVU : V ≤ ((BigFppfOver.toScheme B S hS).map ψ) ⁻¹ᵁ U) :
-    _root_.AlgebraicGeometry.FormallyEtale
+    AlgebraicGeometry.FormallyEtale
       (((BigFppfOver.toScheme B S hS).map ψ).resLE U V hVU) := by
   classical
   let f := (BigFppfOver.toScheme B S hS).map ψ
@@ -418,7 +420,7 @@ theorem formallyEtale_resLE_of_formallyEtale_yonedaMap
   let fOpen : V.toScheme ⟶ U.toScheme := f.resLE U V hVU
   let fOpenBase : P'.left ⟶ Q'.left := B.inclusion.preimage fOpen
   have hMapFOpen : B.inclusion.map fOpenBase = fOpen := B.inclusion.map_preimage _
-  have hres : fOpen ≫ U.ι = V.ι ≫ f := Scheme.Hom.resLE_comp_ι f hVU
+  have hres : fOpen ≫ U.ι = V.ι ≫ f := AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f hVU
   let ψOpen : P' ⟶ Q' := Over.homMk fOpenBase (by
     apply B.inclusion.map_injective
     change B.inclusion.map fOpenBase ≫ B.inclusion.map uBase ≫
@@ -444,8 +446,8 @@ theorem formallyEtale_resLE_of_formallyEtale_yonedaMap
     change AlgebraicGeometry.Etale (B.inclusion.map uBase)
     rw [hMapU]
     infer_instance
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj P') := hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Q') := hU
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj P') := hV
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Q') := hU
   have hGmap : (BigFppfOver.toScheme B S hS).map ψOpen =
       ((BigFppfOver.toScheme B S hS).map ψ).resLE U V hVU := hMapψOpen
   rw [← hGmap]
@@ -456,17 +458,17 @@ theorem formallyEtale_resLE_of_formallyEtale_yonedaMap
 first-order thickening and `a t₀ ∈ W`, then `i t₀` has an affine open neighbourhood `V'` with
 `i ⁻¹ᵁ V' ≤ a ⁻¹ᵁ W`, since `i` is a homeomorphism on points. -/
 private theorem exists_isAffineOpen_preimage_le_of_isFirstOrderThickening
-    {T T' X : Scheme.{u}} {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i)
+    {T T' X : AlgebraicGeometry.Scheme.{u}} {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i)
     (a : T ⟶ X) (W : X.Opens) {t₀ : T} (ht₀ : a.base t₀ ∈ W) :
-    ∃ V' : T'.Opens, IsAffineOpen V' ∧ i.base t₀ ∈ V' ∧ i ⁻¹ᵁ V' ≤ a ⁻¹ᵁ W := by
+    ∃ V' : T'.Opens, AlgebraicGeometry.IsAffineOpen V' ∧ i.base t₀ ∈ V' ∧ i ⁻¹ᵁ V' ≤ a ⁻¹ᵁ W := by
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion i := hi.1
   have homeo : IsHomeomorph i.base :=
     isHomeomorph_iff_isEmbedding_surjective.mpr
       ⟨i.isClosedEmbedding.isEmbedding, hi.isThickening.2⟩
   let Ω : T'.Opens := ⟨i.base '' (a ⁻¹ᵁ W : Set T), homeo.isOpenMap _ (a ⁻¹ᵁ W).isOpen⟩
   obtain ⟨V', hV', htV', hV'le⟩ :
-      ∃ V' : T'.Opens, IsAffineOpen V' ∧ i.base t₀ ∈ V' ∧ V' ≤ Ω :=
-    exists_isAffineOpen_mem_and_subset (show i.base t₀ ∈ Ω from ⟨t₀, ht₀, rfl⟩)
+      ∃ V' : T'.Opens, AlgebraicGeometry.IsAffineOpen V' ∧ i.base t₀ ∈ V' ∧ V' ≤ Ω :=
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show i.base t₀ ∈ Ω from ⟨t₀, ht₀, rfl⟩)
   refine ⟨V', hV', htV', fun x hx => ?_⟩
   obtain ⟨y, hy, hxy⟩ := hV'le hx
   exact homeo.injective hxy ▸ hy
@@ -480,56 +482,56 @@ source and the target, and `V'` is shrunk so that `i ⁻¹ᵁ V'` maps into the 
 which is possible because a thickening is a homeomorphism on points. -/
 theorem exists_isAffineOpen_lift_of_formallyEtale_yonedaMap
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q) (hψ : FormallyEtale (yoneda.map ψ))
-    {T T' : Scheme.{u}} {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i)
+    {T T' : AlgebraicGeometry.Scheme.{u}} {i : T ⟶ T'} (hi : Stacks.Thickenings.IsFirstOrderThickening i)
     (a : T ⟶ (BigFppfOver.toScheme B S hS).obj P)
     (h : T' ⟶ (BigFppfOver.toScheme B S hS).obj Q)
     (hcomm : a ≫ (BigFppfOver.toScheme B S hS).map ψ = i ≫ h) (t : T') :
-    ∃ V' : T'.Opens, IsAffineOpen V' ∧ t ∈ V' ∧
-      ∃ b : (V' : Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj P,
+    ∃ V' : T'.Opens, AlgebraicGeometry.IsAffineOpen V' ∧ t ∈ V' ∧
+      ∃ b : (V' : AlgebraicGeometry.Scheme.{u}) ⟶ (BigFppfOver.toScheme B S hS).obj P,
         b ≫ (BigFppfOver.toScheme B S hS).map ψ = V'.ι ≫ h ∧
           (i ∣_ V') ≫ b = (i ⁻¹ᵁ V').ι ≫ a := by
   classical
   have hci : _root_.AlgebraicGeometry.IsClosedImmersion i := hi.1
   obtain ⟨t₀, rfl⟩ := hi.isThickening.2 t
-  obtain ⟨U, hU, htU, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤)
+  obtain ⟨U, hU, htU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤)
     (Set.mem_univ (((BigFppfOver.toScheme B S hS).map ψ).base (a.base t₀)))
   obtain ⟨W, hW, htW, hWU⟩ : ∃ W : ((BigFppfOver.toScheme B S hS).obj P).Opens,
-      IsAffineOpen W ∧ a.base t₀ ∈ W ∧
+      AlgebraicGeometry.IsAffineOpen W ∧ a.base t₀ ∈ W ∧
         W ≤ ((BigFppfOver.toScheme B S hS).map ψ) ⁻¹ᵁ U :=
-    exists_isAffineOpen_mem_and_subset
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
       (show a.base t₀ ∈ ((BigFppfOver.toScheme B S hS).map ψ) ⁻¹ᵁ U from htU)
   obtain ⟨V', hV', htV', hpre⟩ :=
     exists_isAffineOpen_preimage_le_of_isFirstOrderThickening hi a W htW
-  have hV'a : IsAffine (V' : Scheme.{u}) := hV'
+  have hV'a : AlgebraicGeometry.IsAffine (V' : AlgebraicGeometry.Scheme.{u}) := hV'
   have hthick : Stacks.Thickenings.IsFirstOrderThickening (i ∣_ V') :=
     Stacks.Smooth.isFirstOrderThickening_morphismRestrict hi V'
   have hciV' : _root_.AlgebraicGeometry.IsClosedImmersion (i ∣_ V') := hthick.1
-  have : IsAffine ((i ⁻¹ᵁ V' : T.Opens) : Scheme.{u}) :=
-    (IsClosedImmersion.isAffine_surjective_of_isAffine (i ∣_ V')).1
+  have : AlgebraicGeometry.IsAffine ((i ⁻¹ᵁ V' : T.Opens) : AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine (i ∣_ V')).1
   have hsolid : ((i ⁻¹ᵁ V').ι ≫ a) ≫ (BigFppfOver.toScheme B S hS).map ψ =
       (i ∣_ V') ≫ V'.ι ≫ h := by
-    rw [Category.assoc, hcomm, ← Category.assoc, ← morphismRestrict_ι, Category.assoc]
+    rw [Category.assoc, hcomm, ← Category.assoc, ← AlgebraicGeometry.morphismRestrict_ι, Category.assoc]
   have hranW : Set.range ((i ⁻¹ᵁ V').ι ≫ a).base ⊆
       (W : Set ((BigFppfOver.toScheme B S hS).obj P)) := by
     rintro y ⟨x, rfl⟩
-    rw [Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hpre x.property
   have hranW' : Set.range ((i ⁻¹ᵁ V').ι ≫ a).base ⊆ Set.range W.ι.base := by
-    rwa [Scheme.Opens.range_ι]
+    rwa [AlgebraicGeometry.Scheme.Opens.range_ι]
   have hranU : Set.range (V'.ι ≫ h).base ⊆ Set.range U.ι.base := by
     rintro y ⟨x, rfl⟩
     obtain ⟨x₀, rfl⟩ := hthick.isThickening.2 x
-    rw [Scheme.Opens.range_ι, ← Scheme.Hom.comp_apply, ← hsolid, Scheme.Hom.comp_apply]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hsolid, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hWU (hranW ⟨x₀, rfl⟩)
   obtain ⟨b₀, hb₀, -⟩ := formallyEtale_resLE_of_formallyEtale_yonedaMap B S hS ψ hψ U W hU hW
-    hWU (i ∣_ V') hthick (IsOpenImmersion.lift U.ι _ hranU)
-    (IsOpenImmersion.lift W.ι _ hranW')
-    (by rw [← cancel_mono U.ι, Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc,
-      IsOpenImmersion.lift_fac, ← Category.assoc, IsOpenImmersion.lift_fac, hsolid])
+    hWU (i ∣_ V') hthick (AlgebraicGeometry.IsOpenImmersion.lift U.ι _ hranU)
+    (AlgebraicGeometry.IsOpenImmersion.lift W.ι _ hranW')
+    (by rw [← cancel_mono U.ι, Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, Category.assoc,
+      AlgebraicGeometry.IsOpenImmersion.lift_fac, ← Category.assoc, AlgebraicGeometry.IsOpenImmersion.lift_fac, hsolid])
   refine ⟨V', hV', htV', b₀ ≫ W.ι, ?_, ?_⟩
-  · rw [Category.assoc, ← Scheme.Hom.resLE_comp_ι ((BigFppfOver.toScheme B S hS).map ψ) hWU,
-      ← Category.assoc, hb₀.2, IsOpenImmersion.lift_fac]
-  · rw [← Category.assoc, hb₀.1, IsOpenImmersion.lift_fac]
+  · rw [Category.assoc, ← AlgebraicGeometry.Scheme.Hom.resLE_comp_ι ((BigFppfOver.toScheme B S hS).map ψ) hWU,
+      ← Category.assoc, hb₀.2, AlgebraicGeometry.IsOpenImmersion.lift_fac]
+  · rw [← Category.assoc, hb₀.1, AlgebraicGeometry.IsOpenImmersion.lift_fac]
 
 /-- **The morphism of schemes underlying a morphism of the site with formally étale
 `yoneda.map` is formally étale.** Uniqueness of fillers is formal unramifiedness; existence is
@@ -539,7 +541,7 @@ fillers agree on overlaps by `Stacks.Smooth.lift_unique` applied to the restrict
 and so they glue by `Stacks.Smooth.exists_lift_of_isOpenCover`. -/
 theorem schemeFormallyEtale_of_formallyEtale_yonedaMap
     {P Q : BigFppfOver B S hS} (ψ : P ⟶ Q) (hψ : FormallyEtale (yoneda.map ψ)) :
-    _root_.AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map ψ) := by
+    AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map ψ) := by
   classical
   have hfu : _root_.AlgebraicGeometry.FormallyUnramified
       ((BigFppfOver.toScheme B S hS).map ψ) :=
@@ -557,12 +559,12 @@ theorem schemeFormallyEtale_of_formallyEtale_yonedaMap
         (i ∣_ (V' j ⊓ V' k)) ≫ T'.homOfLE e ≫ b l = (i ⁻¹ᵁ (V' j ⊓ V' k)).ι ≫ g := by
       intro l e
       rw [← Category.assoc, Stacks.Smooth.morphismRestrict_comp_homOfLE, Category.assoc, hba l,
-        ← Category.assoc, Scheme.homOfLE_ι]
+        ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     have hresf : ∀ (l : T') (e : V' j ⊓ V' k ≤ V' l),
         (T'.homOfLE e ≫ b l) ≫ (BigFppfOver.toScheme B S hS).map ψ =
           (V' j ⊓ V' k).ι ≫ p := by
       intro l e
-      rw [Category.assoc, hbf l, ← Category.assoc, Scheme.homOfLE_ι]
+      rw [Category.assoc, hbf l, ← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     have hthick := Stacks.Smooth.isFirstOrderThickening_morphismRestrict hi (V' j ⊓ V' k)
     have hci' : _root_.AlgebraicGeometry.IsClosedImmersion (i ∣_ (V' j ⊓ V' k)) := hthick.1
     exact _root_.AlgebraicGeometry.FormallyUnramified.hom_ext (i ∣_ (V' j ⊓ V' k))
@@ -582,14 +584,14 @@ the site is full and faithful, and the filler lies over `S` because composing it
 the structure morphism. -/
 theorem formallyEtale_yonedaMap_of_schemeFormallyEtale
     {U V : BigFppfOver B S hS} (ψ : U ⟶ V)
-    (hψ : _root_.AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map ψ)) :
+    (hψ : AlgebraicGeometry.FormallyEtale ((BigFppfOver.toScheme B S hS).map ψ)) :
     FormallyEtale (yoneda.map ψ) := by
   intro T T' hT hT' i hi x y hxy
   let t : T ⟶ U := x
   let p : T' ⟶ V := y
   have hsquare : t ≫ ψ = i ≫ p := hxy
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := hT'
   have hi' : Stacks.Thickenings.IsFirstOrderThickening
       ((BigFppfOver.toScheme B S hS).map i) := ⟨hi.1, hi.2⟩
   obtain ⟨k, hk, hku⟩ := hψ ((BigFppfOver.toScheme B S hS).map i) hi'
@@ -620,3 +622,4 @@ theorem formallyEtale_yonedaMap_of_schemeFormallyEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

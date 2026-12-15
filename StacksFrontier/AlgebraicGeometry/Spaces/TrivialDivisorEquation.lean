@@ -32,17 +32,19 @@ the zero locus of the defining ideal of `D` on `U`, which is the zero locus of `
 * [Stacks Project, Tag 0845](https://stacks.math.columbia.edu/tag/0845)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If the invertible sheaf `𝒪_X(D)` of an effective Cartier divisor `D` is trivial, then `D` is
 cut out by one global regular function `g`: on every affine étale chart the points over `D`
@@ -51,7 +53,7 @@ theorem exists_globalFunctions_zeroLocus_of_isTrivial (X : AlgebraicSpaces B S h
     (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D)
     (htriv : AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B S hS X)
       (structureRingSheaf B S hS X).property (associatedInvertibleSheaf B S hS X D hD)) :
-    ∃ g : globalFunctions B S hS X.obj, ∀ c : SmallEtale B S hS X.obj, IsAffine (chartScheme c) →
+    ∃ g : globalFunctions B S hS X.obj, ∀ c : SmallEtale B S hS X.obj, AlgebraicGeometry.IsAffine (chartScheme c) →
       chartPointsMap c ⁻¹' Set.range (pointsMap B S hS D.val.toFunctor D.val.ι) =
         (chartScheme c).zeroLocus (U := ⊤) {globalFunctionsChartRestriction B S hS X c g} := by
   obtain ⟨e⟩ := htriv
@@ -65,8 +67,9 @@ theorem exists_globalFunctions_zeroLocus_of_isTrivial (X : AlgebraicSpaces B S h
     sectionEvaluationIdealAt_eq_span_singleton B S hS X _ s c
       (1 : ToType ((structureRingSheaf B S hS X).obj.obj (op c))) LinearMap.id
       (fun x : ToType ((structureRingSheaf B S hS X).obj.obj (op c)) => mul_one x)]
-  exact Scheme.zeroLocus_span (X := chartScheme c) _
+  exact AlgebraicGeometry.Scheme.zeroLocus_span (X := chartScheme c) _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

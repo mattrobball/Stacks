@@ -30,15 +30,17 @@ the fundamental one-cycle `[X]_1` of [Stacks, Tag 02QU], and `deg` the degree of
 * [Stacks Project, Tag 02U0](https://stacks.math.columbia.edu/tag/02U0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Chow
+open _root_.CategoryTheory Stacks.Chow
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
 
 /-- **Riemann-Roch**: on a proper scheme `X` of dimension at most one over a field `k`, a finite
 locally free `𝒪_X`-module `ℰ` of constant rank `r` satisfies
@@ -74,3 +76,4 @@ theorem eulerCharacteristic_eq_chowDegree_firstChernCapOnCycles_add
 end AlgebraicGeometry
 
 end
+end Stacks

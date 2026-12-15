@@ -96,8 +96,8 @@ public theorem pushforward_injective_rightAcyclic
     {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
     (I : SheafOfModules.{u} (structureSheafRing X)) [Injective I]
     (V : Opens Y.carrier) :
-    (SheafOfModules.evaluation (structureSheafRing Y) (op V)).rightAcyclic
-      ((RingedSpaceModuleAdjunction.modulePushforward f).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation (structureSheafRing Y) (op V))
+      ((RingedSpaceModuleAdjunction.modulePushforward f).obj I)) := by
   let R := structureSheafRing Y
   let P := (RingedSpaceModuleAdjunction.modulePushforward f).obj I
   let ev := SheafOfModules.evaluation R (op V)

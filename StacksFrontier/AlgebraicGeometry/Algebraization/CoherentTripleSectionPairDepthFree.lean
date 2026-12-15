@@ -61,8 +61,8 @@ variable {X Y : Scheme.{u}}
 
 /-! ### Restriction to an open set, in its two spellings -/
 
-private theorem pullbackGlobalSections_eq_unit_app (g : X ⟶ Y) (F : Y.Modules) (s : Γ(F, ⊤)) :
-    pullbackGlobalSections g F s =
+private theorem _root_.Stacks.AlgebraicGeometry.pullbackGlobalSections_eq_unit_app (g : X ⟶ Y) (F : Y.Modules) (s : Γ(F, ⊤)) :
+    Stacks.AlgebraicGeometry.pullbackGlobalSections g F s =
       ((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).app ⊤ s := by
   change ((Scheme.Modules.pullback g).obj F).presheaf.map (𝟙 (op (⊤ : X.Opens)))
       (((Scheme.Modules.pullbackPushforwardAdjunction g).unit.app F).app (⊤ : Y.Opens) s) = _
@@ -70,9 +70,9 @@ private theorem pullbackGlobalSections_eq_unit_app (g : X ⟶ Y) (F : Y.Modules)
 
 /-- Along an open immersion the canonical pullback map on global sections is restriction to the
 image, read through `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`. -/
-public theorem pullbackGlobalSections_restrictFunctorIsoPullback (i : Y ⟶ X)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackGlobalSections_restrictFunctorIsoPullback (i : Y ⟶ X)
     [IsOpenImmersion i] (F : X.Modules) (s : Γ(F, ⊤)) :
-    pullbackGlobalSections i F s =
+    Stacks.AlgebraicGeometry.pullbackGlobalSections i F s =
       ((Scheme.Modules.restrictFunctorIsoPullback i).hom.app F).app ⊤
         (F.presheaf.map (homOfLE (show i ''ᵁ (⊤ : Y.Opens) ≤ ⊤ from le_top)).op s) := by
   have h := CategoryTheory.Adjunction.unit_leftAdjointUniq_hom_app
@@ -80,24 +80,24 @@ public theorem pullbackGlobalSections_restrictFunctorIsoPullback (i : Y ⟶ X)
   have h' := congrArg (fun ψ => (Scheme.Modules.Hom.app ψ ⊤) s) h
   simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.pushforward_map_app,
     Scheme.Modules.restrictAdjunction_unit_app_app] at h'
-  exact (pullbackGlobalSections_eq_unit_app i F s).trans h'.symm
+  exact (Stacks.AlgebraicGeometry.pullbackGlobalSections_eq_unit_app i F s).trans h'.symm
 
 /-- The sections of the restriction of `F` along an open immersion are the sections of `F` over
 the image, `AlgebraicGeometry.Scheme.Modules.restrictAppIso` being the identity. -/
-private theorem restrictAppIso_hom_apply (i : Y ⟶ X) [IsOpenImmersion i] (F : X.Modules)
+private theorem _root_.Stacks.AlgebraicGeometry.restrictAppIso_hom_apply (i : Y ⟶ X) [IsOpenImmersion i] (F : X.Modules)
     (V : Y.Opens) (x : Γ((Scheme.Modules.restrictFunctor i).obj F, V)) :
     (Scheme.Modules.restrictAppIso i F V).hom x = x := rfl
 
 /-- Multiplying a section of the restriction of `F` by a function on the source is multiplying
 the corresponding section of `F` by the corresponding function on the image. -/
-private theorem smul_restrict_eq (i : Y ⟶ X) [IsOpenImmersion i] (F : X.Modules) (V : Y.Opens)
+private theorem _root_.Stacks.AlgebraicGeometry.smul_restrict_eq (i : Y ⟶ X) [IsOpenImmersion i] (F : X.Modules) (V : Y.Opens)
     (r : Γ(Y, V)) (x : Γ((Scheme.Modules.restrictFunctor i).obj F, V)) :
     r • x = (show Γ((Scheme.Modules.restrictFunctor i).obj F, V) from
       (i.appIso V).inv r • (show Γ(F, i ''ᵁ V) from x)) := rfl
 
 /-- The function on the image corresponding to the pullback of a global function is the
 restriction of that function to the image. -/
-private theorem appIso_inv_appTop (i : Y ⟶ X) [IsOpenImmersion i] (a : Γ(X, ⊤)) :
+private theorem _root_.Stacks.AlgebraicGeometry.appIso_inv_appTop (i : Y ⟶ X) [IsOpenImmersion i] (a : Γ(X, ⊤)) :
     (i.appIso (⊤ : Y.Opens)).inv (i.appTop a)
       = X.presheaf.map (homOfLE (show i ''ᵁ (⊤ : Y.Opens) ≤ ⊤ from le_top)).op a := by
   have h := ConcreteCategory.congr_hom (Scheme.Hom.app_appIso_inv i (⊤ : X.Opens)) a
@@ -198,7 +198,7 @@ public def HasPowerExtendableClosedFibreSections {A : Type u} [CommRing A] [IsLo
     ∀ t : Γ((Scheme.Modules.pullback (puncturedClosedFibre A f).ι).obj F₀, ⊤),
       ∃ (N : ℕ) (t₀ : Γ(F₀, ⊤)),
         puncturedClosedFibreScalars A f g ^ N • t =
-          pullbackGlobalSections (puncturedClosedFibre A f).ι F₀ t₀
+          AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι F₀ t₀
 
 /-- For a Noetherian local ring `A`, an `f ∈ 𝔪` and a quasi-coherent module `ℒ₀` on the closed
 fibre, every section of `ℒ₀` over the punctured closed fibre becomes the restriction of a global
@@ -252,7 +252,7 @@ public theorem exists_sectionPair_nonvanishing_on_associatedPoints_depthFree {A 
     letI := hL.invertible_F
     ∃ (x : Γ(L.F, ⊤)) (x₀ : Γ(L.F₀, ⊤)),
       globalSectionsMap A f L x =
-          pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀ ∧
+          AlgebraicGeometry.pullbackGlobalSections (puncturedClosedFibre A f).ι L.F₀ x₀ ∧
         (Stacks.Divisors.associatedPoints T.F ∪
             Stacks.Divisors.associatedPoints
               (cokernel (smulPowHom T.F (scalarOnOpen A f ⊤) 1))) ⊆
@@ -260,7 +260,7 @@ public theorem exists_sectionPair_nonvanishing_on_associatedPoints_depthFree {A 
             (Stacks.Divisors.puncturedSpectrum A).toScheme L.F x : Set _) := by
   let := hL.invertible_F
   have := L.coherent_F₀
-  have : L.F₀.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent L.F₀
+  have : L.F₀.IsQuasicoherent := isQuasicoherent_of_isCoherent L.F₀
   obtain ⟨g, hgm, x, hx⟩ := exists_mem_maximalIdeal_nonvanishing_smul_pow hL T
   obtain ⟨N, x₀, hx₀⟩ := hasPowerExtendableClosedFibreSections hf L.F₀ g hgm
     (globalSectionsMap A f L x)
@@ -277,7 +277,7 @@ public theorem exists_homUnit_nonvanishing_on_associatedPoints_depthFree {A : Ty
     letI := hL.invertible_F
     ∃ (x : Γ(L.F, ⊤))
       (φ : (CoherentTriple.unit A f hL.isFTorsionFree_unitModule).Hom L),
-      φ.onPunctured = Scheme.Modules.unitHomEquivTop L.F x ∧
+      φ.onPunctured = AlgebraicGeometry.Scheme.Modules.unitHomEquivTop L.F x ∧
         (Stacks.Divisors.associatedPoints T.F ∪
             Stacks.Divisors.associatedPoints
               (cokernel (smulPowHom T.F (scalarOnOpen A f ⊤) 1))) ⊆

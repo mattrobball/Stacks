@@ -34,6 +34,7 @@ some weak ideal of definition. Both are statements about *all* schemes `T`, not 
 * [Stacks Project, Tag 0AIV](https://stacks.math.columbia.edu/tag/0AIV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -41,6 +42,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -74,9 +76,9 @@ a weakly admissible topological ring. -/
 theorem IsWeakAffineFormalOpen.isCompact {X : LTRS.{u}} {U : Opens X}
     (hU : IsWeakAffineFormalOpen X U) : IsCompact (U : Set X) := by
   obtain ⟨A, hlinear, hA, ⟨e⟩⟩ := hU
-  have : CompactSpace ((PresheafedSpace.forget _).obj (Spfw A.α)) :=
+  have : CompactSpace ((AlgebraicGeometry.PresheafedSpace.forget _).obj (Spfw A.α)) :=
     compactSpace_spfSpace_of_isWeaklyPreAdmissible A.α hA.1
-  let h := TopCat.homeoOfIso ((PresheafedSpace.forget _).mapIso e)
+  let h := TopCat.homeoOfIso ((AlgebraicGeometry.PresheafedSpace.forget _).mapIso e)
   have : CompactSpace U := h.symm.compactSpace
   exact isCompact_iff_compactSpace.mpr this
 
@@ -93,7 +95,7 @@ those that factor: it is the condition, analogous to quasi-coherence, that singl
 weak ideals of definition the ones cut out by thickenings. -/
 def IsCutOutOn (I : IdealSheaf X) (𝒜 : Opens X → Prop) : Prop :=
   ∀ U : Opens X, 𝒜 U → ∀ V : Opens X, V ≤ U → ∀ s : (X.presheaf.obj (op V)).α,
-    s ∈ I.ideal V ↔ ∀ (T : Scheme.{u}) (f : schemeToLTRSObj T ⟶ X),
+    s ∈ I.ideal V ↔ ∀ (T : AlgebraicGeometry.Scheme.{u}) (f : schemeToLTRSObj T ⟶ X),
       Set.range f.toHom.base ⊆ (U : Set X) →
         (∀ t ∈ I.ideal U, (f.toHom.c.app (op U)).val t = 0) → (f.toHom.c.app (op V)).val s = 0
 
@@ -106,13 +108,13 @@ variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 /-- The quotient point `Spec (A/J) → Spfw A` attached to a weak ideal of definition. -/
 noncomputable abbrev spfwQuotientPoint (J : WeakIdealsOfDefinition A) :
-    schemeToLTRSObj (Spec (spfQuotientOn A J)) ⟶ spfwLTRS A hA.1 :=
+    schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A J)) ⟶ spfwLTRS A hA.1 :=
   spfQuotientPointOn A (weaklyPreAdmissibleSpfIndex A hA.1) J
 
 omit [IsLinearTopology A A] in
 /-- The ring homomorphism `A → Γ(T, 𝒪_T)` of a point precomposed with a morphism of schemes is the
 composite with the map that morphism induces on global sections. -/
-theorem spfPointGammaHomOn_schemeToLTRS_map_comp (hA : IsWeaklyPreAdmissible A) {T T' : Scheme.{u}}
+theorem spfPointGammaHomOn_schemeToLTRS_map_comp (hA : IsWeaklyPreAdmissible A) {T T' : AlgebraicGeometry.Scheme.{u}}
     (h : T' ⟶ T) (g : schemeToLTRSObj T ⟶ spfwLTRS A hA) :
     spfPointGammaHomOn A (schemeToLTRS.map h ≫ g) = spfPointGammaHomOn A g ≫ h.appTop :=
   rfl
@@ -122,15 +124,15 @@ global sections.** Over an affine scheme this is
 `AlgebraicGeometry.schemeToLTRS_hom_ext_of_spfPointGammaHomOn_eq`, through Stacks 0AHY for a
 weakly admissible ring; in general both points agree on every affine open, whose induced
 homomorphisms are the restrictions, and morphisms out of a scheme glue along its affine opens. -/
-theorem spfwPoint_hom_ext {T : Scheme.{u}} {u v : schemeToLTRSObj T ⟶ spfwLTRS A hA.1}
+theorem spfwPoint_hom_ext {T : AlgebraicGeometry.Scheme.{u}} {u v : schemeToLTRSObj T ⟶ spfwLTRS A hA.1}
     (h : spfPointGammaHomOn A u = spfPointGammaHomOn A v) : u = v := by
   have hloc : ∀ V : T.affineOpens, schemeToLTRS.map V.val.ι ≫ u = schemeToLTRS.map V.val.ι ≫ v :=
     fun V => by
-      have : IsAffine V.val.toScheme := V.property
+      have : AlgebraicGeometry.IsAffine V.val.toScheme := V.property
       exact schemeToLTRS_hom_ext_of_spfPointGammaHomOn_eq A _ (isIso_spfwGammaHom A hA) _
         (congrArg (fun φ => φ ≫ V.val.ι.appTop) h)
   obtain ⟨f, -, huniq⟩ := existsUnique_ltrsHom_of_openCover_scheme
-    (fun V : T.affineOpens => V.val) (iSup_affineOpens_eq_top T)
+    (fun V : T.affineOpens => V.val) (AlgebraicGeometry.iSup_affineOpens_eq_top T)
     (fun V => schemeToLTRS.map V.val.ι ≫ v) fun V W =>
       ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ v)
         ((schemeToLTRS.map_comp _ _).symm.trans (congrArg schemeToLTRS.map
@@ -142,32 +144,32 @@ theorem spfwPoint_hom_ext {T : Scheme.{u}} {u v : schemeToLTRSObj T ⟶ spfwLTRS
 /-- The ring homomorphism induced by the quotient point `Spec (A/J) → Spfw A` precomposed with a
 morphism of schemes `b : T → Spec (A/J)` is the quotient map followed by the map `b` induces on
 global sections. -/
-theorem spfPointGammaHomOn_comp_spfwQuotientPoint (J : WeakIdealsOfDefinition A) {T : Scheme.{u}}
-    (b : T ⟶ Spec (spfQuotientOn A J)) :
+theorem spfPointGammaHomOn_comp_spfwQuotientPoint (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}}
+    (b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)) :
     spfPointGammaHomOn A (schemeToLTRS.map b ≫ spfwQuotientPoint A hA J) =
-      CommRingCat.ofHom (Ideal.Quotient.mk J.val) ≫ (Scheme.ΓSpecIso (spfQuotientOn A J)).inv ≫
+      CommRingCat.ofHom (Ideal.Quotient.mk J.val) ≫ (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J)).inv ≫
         b.appTop :=
   spfPointGammaHomOn_comp_spfQuotientPointOn A _ J b
 
 /-- A point that factors through the quotient point of `J` kills `J`. -/
 theorem spfPointGammaHomOn_comp_spfwQuotientPoint_apply (J : WeakIdealsOfDefinition A)
-    {T : Scheme.{u}} (b : T ⟶ Spec (spfQuotientOn A J)) {a : A} (ha : a ∈ J.val) :
+    {T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)) {a : A} (ha : a ∈ J.val) :
     (spfPointGammaHomOn A (schemeToLTRS.map b ≫ spfwQuotientPoint A hA J)).hom a = 0 := by
   refine (congrArg (fun φ => φ.hom a) (spfPointGammaHomOn_comp_spfwQuotientPoint A hA J b)).trans ?_
-  change b.appTop.hom ((Scheme.ΓSpecIso _).inv.hom (Ideal.Quotient.mk J.val a)) = 0
+  change b.appTop.hom ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv.hom (Ideal.Quotient.mk J.val a)) = 0
   rw [Ideal.Quotient.eq_zero_iff_mem.mpr ha, map_zero, map_zero]
 
 /-- The quotient point of `J` is a monomorphism on points over schemes: two morphisms
 `T → Spec (A/J)` with the same composite to `Spfw A` induce the same homomorphism `A → Γ(T, 𝒪_T)`,
 hence, `A → A/J` being surjective, the same homomorphism `A/J → Γ(T, 𝒪_T)`. -/
-theorem spfwQuotientPoint_cancel (J : WeakIdealsOfDefinition A) {T : Scheme.{u}}
-    {b b' : T ⟶ Spec (spfQuotientOn A J)}
+theorem spfwQuotientPoint_cancel (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}}
+    {b b' : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)}
     (h : schemeToLTRS.map b ≫ spfwQuotientPoint A hA J =
       schemeToLTRS.map b' ≫ spfwQuotientPoint A hA J) : b = b' := by
   have hγ := (spfPointGammaHomOn_comp_spfwQuotientPoint A hA J b).symm.trans
     ((congrArg (spfPointGammaHomOn A) h).trans
       (spfPointGammaHomOn_comp_spfwQuotientPoint A hA J b'))
-  refine ext_of_isAffine ((cancel_epi (Scheme.ΓSpecIso (spfQuotientOn A J)).inv).mp ?_)
+  refine AlgebraicGeometry.ext_of_isAffine ((cancel_epi (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J)).inv).mp ?_)
   refine CommRingCat.hom_ext (RingHom.ext fun z => ?_)
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective z
   exact congrArg (fun φ : CommRingCat.of A ⟶ Γ(T, ⊤) => φ.hom a) hγ
@@ -177,16 +179,16 @@ homomorphism `A → Γ(T, 𝒪_T)` induced by `g : T → Spfw A` kills `J`, then
 `T → Spec (A/J) → Spfw A`, and uniquely. The factoring morphism is the one the induced
 homomorphism `A/J → Γ(T, 𝒪_T)` corresponds to; both composites induce the same homomorphism on
 global sections, so they agree by `AlgebraicGeometry.spfwPoint_hom_ext`. -/
-theorem existsUnique_spfwQuotientPoint_factor (J : WeakIdealsOfDefinition A) {T : Scheme.{u}}
+theorem existsUnique_spfwQuotientPoint_factor (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj T ⟶ spfwLTRS A hA.1)
     (hg : ∀ a ∈ J.val, (spfPointGammaHomOn A g).hom a = 0) :
-    ∃! b : T ⟶ Spec (spfQuotientOn A J), schemeToLTRS.map b ≫ spfwQuotientPoint A hA J = g := by
+    ∃! b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J), schemeToLTRS.map b ≫ spfwQuotientPoint A hA J = g := by
   set ψ : spfQuotientOn A J ⟶ Γ(T, ⊤) :=
     CommRingCat.ofHom (Ideal.Quotient.lift J.val (spfPointGammaHomOn A g).hom hg) with hψ
-  have key : schemeToLTRS.map ((ΓSpec.adjunction.homEquiv T (op (spfQuotientOn A J))) ψ.op) ≫
+  have key : schemeToLTRS.map ((AlgebraicGeometry.ΓSpec.adjunction.homEquiv T (op (spfQuotientOn A J))) ψ.op) ≫
       spfwQuotientPoint A hA J = g := by
     refine spfwPoint_hom_ext A hA ((spfPointGammaHomOn_comp_spfwQuotientPoint A hA J _).trans ?_)
-    rw [ΓSpecIso_inv_ΓSpec_adjunction_homEquiv]
+    rw [AlgebraicGeometry.ΓSpecIso_inv_ΓSpec_adjunction_homEquiv]
     exact CommRingCat.hom_ext (Ideal.Quotient.lift_comp_mk J.val _ hg)
   exact ⟨_, key, fun b' hb' => spfwQuotientPoint_cancel A hA J (hb'.trans key.symm)⟩
 
@@ -195,7 +197,7 @@ omit [IsLinearTopology A A] in
 global sections of the pseudo-discretised structure sheaf of a quasi-compact scheme are discrete,
 so the continuous homomorphism `A → Γ(T, 𝒪_T)` has open kernel, and its meet with a weak ideal of
 definition is one. -/
-theorem exists_weakIdeal_kill_of_compactSpace (hA : IsWeaklyPreAdmissible A) {T : Scheme.{u}}
+theorem exists_weakIdeal_kill_of_compactSpace (hA : IsWeaklyPreAdmissible A) {T : AlgebraicGeometry.Scheme.{u}}
     [CompactSpace T] (g : schemeToLTRSObj T ⟶ spfwLTRS A hA) :
     ∃ J : WeakIdealsOfDefinition A, ∀ a ∈ J.val, (spfPointGammaHomOn A g).hom a = 0 := by
   set χ : TopCommRingCat.of A ⟶ (schemeToLTRSObj T).presheaf.obj (op ⊤) :=
@@ -232,14 +234,14 @@ noncomputable def weakChartEmbedding : spfwLTRS A hA.1 ⟶ X :=
 /-- The embedding `Spfw A → X` of a weak affine formal chart is an open immersion of presheafed
 spaces. -/
 instance isOpenImmersion_weakChartEmbedding :
-    PresheafedSpace.IsOpenImmersion (weakChartEmbedding A hA χ).toHom := by
-  have : PresheafedSpace.IsOpenImmersion (X.ofRestrict U).toHom :=
-    PresheafedSpace.IsOpenImmersion.ofRestrict _ _
-  have : PresheafedSpace.IsOpenImmersion χ.inv.toHom :=
-    PresheafedSpace.IsOpenImmersion.ofIso
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (weakChartEmbedding A hA χ).toHom := by
+  have : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (X.ofRestrict U).toHom :=
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict _ _
+  have : AlgebraicGeometry.PresheafedSpace.IsOpenImmersion χ.inv.toHom :=
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofIso
       ((LocallyTopologicallyRingedSpace.forgetToSheafedSpace ⋙
-        SheafedSpace.forgetToPresheafedSpace).mapIso χ.symm)
-  exact PresheafedSpace.IsOpenImmersion.comp (f := χ.inv.toHom) (X.ofRestrict U).toHom
+        AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace).mapIso χ.symm)
+  exact AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.comp (f := χ.inv.toHom) (X.ofRestrict U).toHom
 
 /-- The image of the open embedding of a weak affine formal chart is the open of the chart. -/
 theorem range_weakChartEmbedding :
@@ -257,7 +259,7 @@ theorem range_weakChartEmbedding :
 theorem weakChartEmbedding_cancel {Z : LTRS.{u}} {g₁ g₂ : Z ⟶ spfwLTRS A hA.1}
     (h : g₁ ≫ weakChartEmbedding A hA χ = g₂ ≫ weakChartEmbedding A hA χ) : g₁ = g₂ :=
   LocallyTopologicallyRingedSpace.Hom.ext'
-    ((PresheafedSpace.IsOpenImmersion.mono (weakChartEmbedding A hA χ).toHom).right_cancellation
+    ((AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.mono (weakChartEmbedding A hA χ).toHom).right_cancellation
       g₁.toHom g₂.toHom (congrArg (fun g => g.toHom) h))
 
 /-- The preimage of the open of a weak affine formal chart under its open embedding is
@@ -273,7 +275,7 @@ theorem preimage_weakChartEmbedding :
 isomorphism. -/
 instance isIso_weakChartEmbedding_c_app :
     IsIso ((weakChartEmbedding A hA χ).toHom.c.app (op U)) :=
-  PresheafedSpace.IsOpenImmersion.c_iso' _ ⊤ (by
+  AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.c_iso' _ ⊤ (by
     ext1
     change (U : Set X) = (weakChartEmbedding A hA χ).toHom.base '' Set.univ
     rw [Set.image_univ, range_weakChartEmbedding])
@@ -298,7 +300,7 @@ instance isIso_weakChartSections : IsIso (weakChartSections A hA χ) := by
 /-- The effect on the sections over `U` of a point of `X` factoring through the chart is the map
 it induces on global sections, up to the restriction along the equality of `⊤` with the preimage
 of `U`. -/
-theorem weakChartEmbedding_comp_c_app_weakChartSections {T : Scheme.{u}}
+theorem weakChartEmbedding_comp_c_app_weakChartSections {T : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj T ⟶ spfwLTRS A hA.1) (a : A) :
     ((g ≫ weakChartEmbedding A hA χ).toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) =
       (T.presheaf.map (homOfLE le_top : (Opens.map g.toHom.base).obj
@@ -317,19 +319,19 @@ theorem weakChartEmbedding_comp_c_app_weakChartSections {T : Scheme.{u}}
     (g.toHom.c.naturality (homOfLE le_top : (Opens.map ψ.toHom.base).obj U ⟶ ⊤).op)
   have hcomp : (g ≫ ψ).toHom.c.app (op U) =
       ψ.toHom.c.app (op U) ≫ g.toHom.c.app (op ((Opens.map ψ.toHom.base).obj U)) :=
-    PresheafedSpace.comp_c_app g.toHom ψ.toHom (op U)
+    AlgebraicGeometry.PresheafedSpace.comp_c_app g.toHom ψ.toHom (op U)
   rw [hcomp]
   change (g.toHom.c.app _).val ((weakChartSections A hA χ ≫ ψ.toHom.c.app (op U)).val a) = _
   exact (congrArg (g.toHom.c.app _).val h1).trans hnat
 
 /-- A point of `X` landing in the open of a weak affine formal chart, lifted to `Spfw A`. -/
-noncomputable def weakChartLift {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
+noncomputable def weakChartLift {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
     (hf : Set.range f.toHom.base ⊆ (U : Set X)) : schemeToLTRSObj T ⟶ spfwLTRS A hA.1 :=
   liftToRestrict U f (fun _ hx => ⟨⟨_, hf hx⟩, rfl⟩) ≫ χ.hom
 
 /-- The lift to `Spfw A` of a morphism `T → X` landing in the open of a chart, composed with the
 open embedding of the chart, is the original morphism. -/
-theorem weakChartLift_comp {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
+theorem weakChartLift_comp {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
     (hf : Set.range f.toHom.base ⊆ (U : Set X)) :
     weakChartLift A hA χ f hf ≫ weakChartEmbedding A hA χ = f := by
   simp only [weakChartLift, weakChartEmbedding, Category.assoc, Iso.hom_inv_id_assoc]
@@ -337,7 +339,7 @@ theorem weakChartLift_comp {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
 
 /-- A point of `X` factoring through a weak affine formal chart kills the image of an element of
 `A` in `𝒪_X(U)` exactly when the factoring point of `Spfw A` kills the element. -/
-private theorem c_app_comp_weakChartEmbedding_eq_zero_iff {T : Scheme.{u}}
+private theorem c_app_comp_weakChartEmbedding_eq_zero_iff {T : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj T ⟶ spfwLTRS A hA.1) (a : A) :
     ((g ≫ weakChartEmbedding A hA χ).toHom.c.app
         (op U)).val ((weakChartSections A hA χ).val a) = 0 ↔
@@ -353,7 +355,7 @@ private theorem c_app_comp_weakChartEmbedding_eq_zero_iff {T : Scheme.{u}}
 
 /-- A point landing in the open of a chart kills the image of an element of `A` in `𝒪_X(U)` exactly
 when its lift to `Spfw A` kills the element. -/
-theorem c_app_weakChartSections_eq_zero_iff {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
+theorem c_app_weakChartSections_eq_zero_iff {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ X)
     (hf : Set.range f.toHom.base ⊆ (U : Set X)) (a : A) :
     (f.toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0 ↔
       (spfPointGammaHomOn A (weakChartLift A hA χ f hf)).hom a = 0 := by
@@ -362,7 +364,7 @@ theorem c_app_weakChartSections_eq_zero_iff {T : Scheme.{u}} (f : schemeToLTRSOb
 
 /-- A point of `X` factoring through a weak affine formal chart kills the image of an element of
 `A` in `𝒪_X(U)` exactly when the factoring point of `Spfw A` kills the element. -/
-theorem c_app_weakChartSections_eq_zero_iff_of_comp {T : Scheme.{u}}
+theorem c_app_weakChartSections_eq_zero_iff_of_comp {T : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj T ⟶ spfwLTRS A hA.1) (f : schemeToLTRSObj T ⟶ X)
     (h : g ≫ weakChartEmbedding A hA χ = f) (a : A) :
     (f.toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0 ↔
@@ -382,12 +384,12 @@ theorem range_subset_of_comp_weakChartEmbedding {Z : LTRS.{u}} (g : Z ⟶ spfwLT
 /-- The quotient point `Spec (A/J) → X` of a weak affine formal chart `X|_U ≅ Spfw A` at a weak
 ideal of definition `J` of `A`. -/
 noncomputable def weakChartPoint (J : WeakIdealsOfDefinition A) :
-    schemeToLTRSObj (Spec (spfQuotientOn A J)) ⟶ X :=
+    schemeToLTRSObj (AlgebraicGeometry.Spec (spfQuotientOn A J)) ⟶ X :=
   spfwQuotientPoint A hA J ≫ weakChartEmbedding A hA χ
 
 /-- The quotient points of a chart are compatible with the transition maps of the quotients. -/
 theorem schemeToLTRS_map_comp_weakChartPoint {J K : WeakIdealsOfDefinition A} (h : J.val ≤ K.val) :
-    schemeToLTRS.map (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫
+    schemeToLTRS.map (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) ≫
       weakChartPoint A hA χ J = weakChartPoint A hA χ K :=
   (Category.assoc _ _ _).symm.trans (congrArg (· ≫ weakChartEmbedding A hA χ)
     (spfQuotientTransitionOn_comp_spfQuotientPointOn A _ h))
@@ -399,10 +401,10 @@ theorem range_weakChartPoint_subset (J : WeakIdealsOfDefinition A) :
 
 /-- **A point of `X` landing in a weak affine formal chart and killing the image of a weak ideal of
 definition `J` of `A` factors uniquely through the quotient point `Spec (A/J) → X`.** -/
-theorem existsUnique_weakChartPoint_factor (J : WeakIdealsOfDefinition A) {T : Scheme.{u}}
+theorem existsUnique_weakChartPoint_factor (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}}
     (f : schemeToLTRSObj T ⟶ X) (hf : Set.range f.toHom.base ⊆ (U : Set X))
     (hkill : ∀ a ∈ J.val, (f.toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0) :
-    ∃! b : T ⟶ Spec (spfQuotientOn A J), schemeToLTRS.map b ≫ weakChartPoint A hA χ J = f := by
+    ∃! b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J), schemeToLTRS.map b ≫ weakChartPoint A hA χ J = f := by
   obtain ⟨b, hb, -⟩ := existsUnique_spfwQuotientPoint_factor A hA J
     (weakChartLift A hA χ f hf) fun a ha =>
       (c_app_weakChartSections_eq_zero_iff_of_comp A hA χ _ f (weakChartLift_comp A hA χ f hf)
@@ -416,7 +418,7 @@ theorem existsUnique_weakChartPoint_factor (J : WeakIdealsOfDefinition A) {T : S
 
 /-- A point of `X` factoring through the quotient point of `J` kills the image of `J`. -/
 theorem c_app_weakChartSections_of_comp_weakChartPoint (J : WeakIdealsOfDefinition A)
-    {T : Scheme.{u}} (b : T ⟶ Spec (spfQuotientOn A J)) (f : schemeToLTRSObj T ⟶ X)
+    {T : AlgebraicGeometry.Scheme.{u}} (b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)) (f : schemeToLTRSObj T ⟶ X)
     (hf : schemeToLTRS.map b ≫ weakChartPoint A hA χ J = f) {a : A} (ha : a ∈ J.val) :
     (f.toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0 :=
   (c_app_weakChartSections_eq_zero_iff_of_comp A hA χ
@@ -430,23 +432,23 @@ theorem weakChartPoint_c_app_weakChartSections_eq_zero_iff (J : WeakIdealsOfDefi
     ((weakChartPoint A hA χ J).toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0 ↔
       a ∈ J.val := by
   refine (c_app_weakChartSections_eq_zero_iff_of_comp A hA χ _ _ rfl a).trans ?_
-  have hid : schemeToLTRS.map (𝟙 (Spec (spfQuotientOn A J))) ≫ spfwQuotientPoint A hA J =
+  have hid : schemeToLTRS.map (𝟙 (AlgebraicGeometry.Spec (spfQuotientOn A J))) ≫ spfwQuotientPoint A hA J =
       spfwQuotientPoint A hA J :=
     (congrArg (· ≫ spfwQuotientPoint A hA J) (schemeToLTRS.map_id _)).trans (Category.id_comp _)
   have hγ := congrArg (fun φ : CommRingCat.of A ⟶ _ => φ.hom a)
     ((congrArg (spfPointGammaHomOn A) hid).symm.trans
       (spfPointGammaHomOn_comp_spfwQuotientPoint A hA J (𝟙 _)))
-  simp only [Scheme.Hom.id_appTop, Category.comp_id] at hγ
+  simp only [AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id] at hγ
   rw [hγ]
-  change (Scheme.ΓSpecIso (spfQuotientOn A J)).inv.hom (Ideal.Quotient.mk J.val a) = 0 ↔ _
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J)).inv.hom (Ideal.Quotient.mk J.val a) = 0 ↔ _
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   refine ⟨fun h => ?_, fun h => by rw [h, map_zero]⟩
-  exact (Scheme.ΓSpecIso (spfQuotientOn A J)).commRingCatIsoToRingEquiv.symm.injective
+  exact (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J)).commRingCatIsoToRingEquiv.symm.injective
     (h.trans (map_zero _).symm)
 
 /-- **Over a quasi-compact scheme a point of `X` landing in a weak affine formal chart kills the
 image of some weak ideal of definition of `A`.** -/
-theorem exists_weakIdeal_kill_weakChartSections {T : Scheme.{u}} [CompactSpace T]
+theorem exists_weakIdeal_kill_weakChartSections {T : AlgebraicGeometry.Scheme.{u}} [CompactSpace T]
     (f : schemeToLTRSObj T ⟶ X) (hf : Set.range f.toHom.base ⊆ (U : Set X)) :
     ∃ J : WeakIdealsOfDefinition A,
       ∀ a ∈ J.val, (f.toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0 := by
@@ -497,3 +499,4 @@ end Chart
 end AlgebraicGeometry
 
 end
+end Stacks

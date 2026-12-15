@@ -278,7 +278,7 @@ theorem transition_comp_chartToProjectiveSpace {U V : X.AffineZariskiSite} (φ :
     (irrelevant_le_map_chartCoordHom n V.toOpens)
     (Stacks.AlgebraicGeometry.RelativeProjGlue.irrelevant_le_map_res_of_le
       (freeSymGradedAlgebra (X := X) (coordIndex.{u} n)).toGradedAlgebra φ.le _)).symm ?_
-  exact Proj.map_congr
+  exact AlgebraicGeometry.Proj.map_congr
     (res_comp_chartCoordHom n (Scheme.AffineZariskiSite.toOpens_mono φ.le)) _ _
 
 /-- **The charts, compared with projective space, form a cocone on the chart functor.** -/
@@ -359,7 +359,7 @@ def chartIsoProjPoly (U : X.Opens) :
     AlgebraicGeometry.Proj ((freeSymGradedAlgebra (X := X) (coordIndex.{u} n)).grading U) ≅
       AlgebraicGeometry.Proj (polyGrading ↥(siteRing X (op U)) n) :=
   haveI : IsIso (Proj.map (chartGradedHom n U) (irrelevant_le_map_chartGradedHom n U)) :=
-    Proj.isIso_map _
+    AlgebraicGeometry.Proj.isIso_map _
       (Stacks.GradedRegrading.irrelevant_le_map_of_comp_eq_id (chartGradedInv_comp_hom n U))
       (chartGradedInv_comp_hom n U) (chartGradedHom_comp_inv n U)
   asIso (Proj.map (chartGradedHom n U) (irrelevant_le_map_chartGradedHom n U)) ≪≫
@@ -418,11 +418,11 @@ theorem chartIsoProjPoly_hom_comp_coordinateProjMap (U : X.Opens) :
                 ↥(siteRing X (op U)) n)
               (Stacks.AlgebraicGeometry.ProjPoly.irrelevant_le_map_renameGradedHom
                 ↥(siteRing X (op U)) (Equiv.ulift.{u, 0}).symm)).symm.trans
-            (Proj.map_congr (renameGradedHom_symm_comp_integralGradedHom n U) _ _))).trans
+            (AlgebraicGeometry.Proj.map_congr (renameGradedHom_symm_comp_integralGradedHom n U) _ _))).trans
         (Proj.map_comp (coordGradedHom n U) (chartGradedHom n U)
           (irrelevant_le_map_coordGradedHom n U)
           (irrelevant_le_map_chartGradedHom n U)).symm).trans
-      (Proj.map_congr rfl _ (irrelevant_le_map_chartCoordHom n U)))
+      (AlgebraicGeometry.Proj.map_congr rfl _ (irrelevant_le_map_chartCoordHom n U)))
 
 /-! ### The `fst` leg of the chart comparison: the structure morphism -/
 
@@ -502,7 +502,7 @@ theorem chartIsoProjPoly_hom_comp_projToSpecCoeff (U : X.Opens) (hU : IsAffineOp
     (Iso.eq_comp_inv hU.isoSpec).mp (Category.assoc _ _ _).symm
   rw [hRHS]
   simp only [chartIsoProjPoly_hom, projIsoULiftIndex_hom, projToSpecCoeff, Category.assoc,
-    Proj.map_toSpecZero_assoc, ← Spec.map_comp]
+    AlgebraicGeometry.Proj.map_toSpecZero_assoc, ← Spec.map_comp]
   exact congrArg (fun φ => Proj.toSpecZero _ ≫ Spec.map φ) (strZero_eq_comp n U hU)
 
 /-! ### The comparison is an isomorphism, chart by chart -/

@@ -66,8 +66,8 @@ public theorem forall_lt_depth_add_height_iff_forall_isCoherent_rightDerivedZero
               (LocalizedModule p.asIdeal.primeCompl M) +
             (q.asIdeal.map (Ideal.Quotient.mk p.asIdeal)).height) ↔
       ∀ p : ℕ, p < n →
-        (((Scheme.Modules.pushforward (zeroLocusCompl I).ι).rightDerived p).obj
-          ((tilde M).restrict (zeroLocusCompl I).ι)).IsCoherent := by
+        (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (AlgebraicGeometry.zeroLocusCompl I).ι).rightDerived p).obj
+          ((tilde M).restrict (AlgebraicGeometry.zeroLocusCompl I).ι))) := by
   have hn := ENat.natCast_ne_top n
   refine Iff.trans ?_
     (lt_localCohomologyCutoff_iff_forall_isCoherent_rightDerivedZeroLocus I M hA n hformal)

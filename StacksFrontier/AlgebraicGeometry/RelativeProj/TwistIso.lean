@@ -92,21 +92,21 @@ from the pullback along `projInclusionMap` of the `n`-th twisting sheaf of `Proj
 public theorem isIso_projInclusionTwistComposite (U V : S.Opens) (h : U ≤ V)
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) (n : ℤ) :
     IsIso (((Scheme.Modules.pullbackCongr (projInclusionMap_eq_comp A U V h hU hV)).inv.app
-          (twistingSheaf (A.grading V) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≫
         (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
             (projMapData (A.grading V) (A.grading U) (A.res h)).hom).inv.app
-          (twistingSheaf (A.grading V) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ≫
         (Scheme.Modules.pullback (projInclusionTopSection A U V h hU hV)).map
           ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap n) ≫
         (Scheme.Modules.pullbackComp (projInclusionTopSection A U V h hU hV)
             (mapDomain (A.grading V) (A.grading U) (A.res h)).ι).hom.app
-          (twistingSheaf (A.grading U) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
         (Scheme.Modules.pullbackCongr (projInclusionTopSection_ι A U V h hU hV)).hom.app
-          (twistingSheaf (A.grading U) n) ≫
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) ≫
         (Scheme.Modules.pullbackId
-          (AlgebraicGeometry.Proj (A.grading U))).hom.app (twistingSheaf (A.grading U) n) :
+          (AlgebraicGeometry.Proj (A.grading U))).hom.app (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :
       (Scheme.Modules.pullback (projInclusionMap A U V h hU hV)).obj
-          (twistingSheaf (A.grading V) n) ⟶ twistingSheaf (A.grading U) n)) := by
+          (ProjectiveSpectrum.Proj.twistingSheaf (A.grading V) n) ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n)) := by
   have _hD : IsIso ((projMapData (A.grading V) (A.grading U) (A.res h)).twistMap n) :=
     TwistBaseChange.isIso_projMapData_twistMap_res_of_le_opens A.toGradedAlgebra
       (U := ⟨U, hU⟩) (V := ⟨V, hV⟩) h n

@@ -28,13 +28,15 @@ generating family of a module and a generating family of its relations.
 * [Stacks Project, Tag 0GR9](https://stacks.math.columbia.edu/tag/0GR9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u v w
 
 namespace Module.BaseChange
+open scoped _root_.Module
 
 variable {A Bc : Type*} [CommRing A] [CommRing Bc] [Algebra A Bc]
 
@@ -154,9 +156,10 @@ end Span
 end Module.BaseChange
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : p.IsFiberedInGroupoids)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {𝒳 : Type v} [Category.{w} 𝒳] {p : 𝒳 ⥤ BigFppfOver B S hS} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Kernels stay cartesian along flat morphisms.** If the base change comparisons of `ℱ` and
 `𝒢` along `g : y ⟶ x` are bijective and `𝒪(x) ⟶ 𝒪(y)` is flat, then the base change comparison
@@ -211,3 +214,4 @@ theorem bijective_fibredSectionsBaseChange_kernel
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

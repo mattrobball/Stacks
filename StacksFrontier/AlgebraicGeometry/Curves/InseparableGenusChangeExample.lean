@@ -114,7 +114,7 @@ extension for the embedding of `k(x)` that `f` itself gives.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
 open Stacks.ProjectiveChart (dehomCoeff dehomCoeff_eq_aeval subschemeChart chartQuotientEquiv
   isAffineOpen_subschemeChart)
 open Stacks.AlgebraicGeometry.ProjShared (mapDomain mem_mapDomain_iff)
@@ -128,7 +128,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 /-! ### A derivation of the coefficients -/
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- Differentiating the coefficients of a polynomial: a derivation of `R` acts on `R[X]`
 coefficientwise, killing `X`. -/
 def coeffDerivation {R : Type*} [CommRing R] (D : Derivation ℤ R R) :
@@ -136,39 +136,39 @@ def coeffDerivation {R : Type*} [CommRing R] (D : Derivation ℤ R R) :
   let E := PolynomialModule.equivPolynomialSelf.compDer D.mapCoeffs
   Derivation.mk' E.toLinearMap E.leibniz
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- The coefficientwise derivation `coeffDerivation D` sends the constant `C r` to `C (D r)`. -/
 @[simp] theorem coeffDerivation_C {R : Type*} [CommRing R] (D : Derivation ℤ R R) (r : R) :
     coeffDerivation D (C r) = C (D r) := by
   ext n
   simp [coeffDerivation]
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- The coefficientwise derivation `coeffDerivation D` kills the variable `X`. -/
 @[simp] theorem coeffDerivation_X {R : Type*} [CommRing R] (D : Derivation ℤ R R) :
-    coeffDerivation D (X : R[X]) = 0 := by
+    coeffDerivation D (Polynomial.X : R[X]) = 0 := by
   ext n
   simp [coeffDerivation, Derivation.mapCoeffs_X]
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- The two-variable polynomial ring as an iterated one-variable polynomial ring. -/
 def bivariateEquiv (k : Type u) [CommRing k] : MvPolynomial (Fin 2) k ≃+* k[X][X] :=
   (MvPolynomial.finSuccEquiv k 1).toRingEquiv.trans
     (Polynomial.mapEquiv (MvPolynomial.uniqueAlgEquiv k (Fin 1)).toRingEquiv)
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- `bivariateEquiv k` sends the constant `r` to the doubly constant polynomial `C (C r)`. -/
 @[simp] theorem bivariateEquiv_C (k : Type u) [CommRing k] (r : k) :
     bivariateEquiv k (MvPolynomial.C r) = C (C r) := by
   simp [bivariateEquiv, MvPolynomial.finSuccEquiv_apply, MvPolynomial.uniqueAlgEquiv_apply]
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- `bivariateEquiv k` sends the variable `X 0` to the outer variable `X`. -/
 @[simp] theorem bivariateEquiv_X_zero (k : Type u) [CommRing k] :
     bivariateEquiv k (MvPolynomial.X 0) = Polynomial.X := by
   simp [bivariateEquiv, MvPolynomial.finSuccEquiv_apply]
 
-open Polynomial in
+open _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in
 /-- `bivariateEquiv k` sends the variable `X 1` to the inner variable, the constant `C X`. -/
 @[simp] theorem bivariateEquiv_X_one (k : Type u) [CommRing k] :
     bivariateEquiv k (MvPolynomial.X 1) = C Polynomial.X := by
@@ -284,7 +284,7 @@ theorem isRegularRing_dehomCoeff_planeCubic (k : Type u) [Field k] [ExpChar k 3]
 homogeneous ideal, so the standard open of the equation pulls back to the standard open of `0`,
 which is empty. -/
 theorem planeCubic_mem_asHomogeneousIdeal {k : Type u} [Field k] (a : k) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) (x : Z) :
     planeCubic k a ∈ (i.base x).asHomogeneousIdeal := by
@@ -349,10 +349,10 @@ nonsingularity the source asserts; the squarefreeness of `y³ - a` is only its s
 chart. -/
 theorem isRegular_of_idealOfClosedSubscheme_eq_span {k : Type u} [Field k] [ExpChar k 3] (a : k)
     (ha : ∀ b : k, b ^ 3 ≠ a) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
-    IsRegular Z := by
+    AlgebraicGeometry.IsRegular Z := by
   have hF : planeCubic k a ∈ MvPolynomial.homogeneousSubmodule (Fin 3) k (3 • 1) := by
     simpa using (MvPolynomial.mem_homogeneousSubmodule 3 _).2 (planeCubic_isHomogeneous k a)
   intro x
@@ -416,10 +416,10 @@ The construction is [Stacks, Tag 01MY]: the graded homomorphism `Sⱼ ↦ Tⱼ` 
 the open `U` of `𝐏²_k` where some `Tⱼ`, `j ∈ {0, 1}`, is invertible, that open is the complement
 of `(0 : 0 : 1)`, and the curve lies in it because its equation gives `T₂³ = T₁²T₀ + aT₀³`. -/
 theorem exists_coordProj_hom {k : Type u} [Field k] (a : k) {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k)) [IsClosedImmersion i]
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
-    ∃ f : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
+    ∃ f : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
       ∀ (G : MvPolynomial (Fin 2) k) (d : ℕ),
         G ∈ MvPolynomial.homogeneousSubmodule (Fin 2) k d → 0 < d →
         f ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
@@ -461,14 +461,14 @@ induces — is `Stacks.Curves.InseparableGenus.planeCubicProjection_inseparable_
 theorem isRegular_and_exists_coordProj_and_genus_ne {k : Type u} [Field k] [ExpChar k 3] (a : k)
     (ha : ∀ b : k, b ^ 3 ≠ a)
     {Z : Scheme.{u}} [Nonempty Z]
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
-    [IsClosedImmersion i] (hno : HasNoEmbeddedPoints Z)
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 3) k))
+    [IsClosedImmersion i] (hno : AlgebraicGeometry.HasNoEmbeddedPoints Z)
     (hdim : ∀ W ∈ irreducibleComponents Z, topologicalKrullDim W = 1)
     (hI : idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin 3) k) i =
       Ideal.span {planeCubic k a}) :
-    IsCurve k (i ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 2) ∧
-      IsRegular Z ∧
-      (∃ f : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
+    AlgebraicGeometry.IsCurve k (i ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 2) ∧
+      AlgebraicGeometry.IsRegular Z ∧
+      (∃ f : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
         ∀ (G : MvPolynomial (Fin 2) k) (d : ℕ),
           G ∈ MvPolynomial.homogeneousSubmodule (Fin 2) k d → 0 < d →
           f ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen
@@ -477,10 +477,10 @@ theorem isRegular_and_exists_coordProj_and_genus_ne {k : Type u} [Field k] [ExpC
               (MvPolynomial.homogeneousSubmodule (Fin 3) k) (coordProjHom k G)) ∧
       IsPurelyInseparable (RatFunc k) (curveFunctionField k a) ∧
       Module.finrank (RatFunc k) (curveFunctionField k a) = 3 ∧
-      genus (i ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 2) = 1 ∧
-      genus (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) = 0 ∧
-      genus (i ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 2) ≠
-        genus (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) := by
+      AlgebraicGeometry.genus (i ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 2) = 1 ∧
+      AlgebraicGeometry.genus (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) = 0 ∧
+      AlgebraicGeometry.genus (i ≫ Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 2) ≠
+        AlgebraicGeometry.genus (Stacks.AlgebraicGeometry.ProjPolyChart.projToSpecCoeff k 1) := by
   obtain ⟨-, hcurve, hone, hline, hne, hins, hrank⟩ :=
     isCurve_and_genus_ne_genus_projectiveLine a ha i hno hdim hI
   exact ⟨hcurve, isRegular_of_idealOfClosedSubscheme_eq_span a ha i hI,

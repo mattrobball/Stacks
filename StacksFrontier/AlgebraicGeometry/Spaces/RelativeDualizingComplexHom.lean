@@ -25,22 +25,24 @@ affine étale charts of `Y`, provided `Rf_* ω₁` lies in `D^{≤ 0}`.
 * `AlgebraicGeometry.Space.RelativeDualizingPair.hom_of_forall_baseChange_hom`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -308,7 +310,7 @@ the base change of `φ : ω₁ ⟶ ω₂` to `X ×_Y V` is a morphism of pairs f
 `V` of `Y`, then `Rf_* φ ≫ τ₂ = τ₁`. -/
 theorem hom_of_forall_baseChange_hom
     (hle : ((derivedModulePushforward B S hS f).obj D₁.ω).IsLE 0) (φ : D₁.ω ⟶ D₂.ω)
-    (h : ∀ V : {U : SmallEtale B S hS Y.obj // IsAffine ((BigFppfOver.toScheme B S hS).obj
+    (h : ∀ V : {U : SmallEtale B S hS Y.obj // AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
         ((SmallEtale.toOver B S hS Y.obj).obj U))},
       (derivedModulePushforward B S hS (pullback.snd f (chartToSpace B S hS Y V.val))).map
           ((smallEtaleDerivedModulePullback B S hS
@@ -334,3 +336,4 @@ end RelativeDualizingPair
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -97,7 +97,7 @@ namespace Stacks.FundamentalGroup
 
 /-- Being finite and étale, as a property of ring homomorphisms: the property that cuts the
 category of finite étale algebras out of the category of algebras. -/
-def _root_.RingHom.FiniteEtale {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
+def _root_.Stacks.RingHom.FiniteEtale {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) : Prop :=
   RingHom.Finite f ∧ RingHom.Etale f
 
 section Split
@@ -753,11 +753,11 @@ section Category
 open CategoryTheory CategoryTheory.Limits
 
 /-- Being finite étale is stable under composition with isomorphisms. -/
-lemma _root_.RingHom.FiniteEtale.respectsIso : RingHom.RespectsIso @RingHom.FiniteEtale :=
+lemma _root_.Stacks.RingHom.FiniteEtale.respectsIso : RingHom.RespectsIso @RingHom.FiniteEtale :=
   RingHom.finite_respectsIso.and RingHom.Etale.respectsIso
 
 /-- A finite product of finite étale algebras is finite étale. -/
-lemma _root_.RingHom.FiniteEtale.hasFiniteProducts :
+lemma _root_.Stacks.RingHom.FiniteEtale.hasFiniteProducts :
     RingHom.HasFiniteProducts @RingHom.FiniteEtale := by
   intro R _ ι _ S _ _ h
   have hfin : ∀ i, Module.Finite R (S i) := fun i ↦ RingHom.finite_algebraMap.mp (h i).1
@@ -767,7 +767,7 @@ lemma _root_.RingHom.FiniteEtale.hasFiniteProducts :
 /-- **Stacks 0BN9**, the ring-theoretic form of right exactness: the property of being finite
 étale has equalizers, that is, the equalizer of two maps of finite étale algebras is again a
 finite étale algebra. -/
-lemma _root_.RingHom.FiniteEtale.hasEqualizers : RingHom.HasEqualizers @RingHom.FiniteEtale := by
+lemma _root_.Stacks.RingHom.FiniteEtale.hasEqualizers : RingHom.HasEqualizers @RingHom.FiniteEtale := by
   intro R S T _ _ _ _ _ f g hS hT
   have : Module.Finite R S := RingHom.finite_algebraMap.mp hS.1
   have : Algebra.Etale R S := RingHom.etale_algebraMap.mp hS.2

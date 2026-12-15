@@ -55,14 +55,16 @@ them.  Morphisms are compared in degree zero, by
 * [Stacks Project, Tag 023H](https://stacks.math.columbia.edu/tag/023H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TensorProduct Simplicial
 open scoped ChangeOfRings
 
 universe u w
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable (R A : Type u) [CommRing R] [CommRing A] [Algebra R A]
 
@@ -114,7 +116,7 @@ noncomputable def cechDescHom (n : SimplexCategory) {X : Type u} [CommRing X] [A
     (cechCosimplicialAlgebra R A).obj n ⟶ uliftAlgObj R X :=
   let := ULift.algebra' R (ULift.{u} A)
   let := ULift.algebra' R X
-  WidePushout.desc (arrows := Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n)
+  WidePushout.desc (arrows := CategoryTheory.Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n)
       (X := uliftAlgObj R X) (CommAlgCat.ofHom (Algebra.ofId _ _))
       (fun i => CommAlgCat.ofHom (uliftAlgHom R A (f i)))
       (fun _ => Stacks.Descent.algebraArrow_left_hom_ext (ULift.{u} R) (ULift.{u} A) _ _)
@@ -135,7 +137,7 @@ theorem cechDesc_cechLeg (n : SimplexCategory) {X : Type u} [CommRing X] [Algebr
   let := ULift.algebra' R (ULift.{u} A)
   let := ULift.algebra' R X
   have h := congrArg (fun φ : _ ⟶ uliftAlgObj R X => φ.hom a)
-    (WidePushout.ι_desc (arrows := Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n)
+    (WidePushout.ι_desc (arrows := CategoryTheory.Arrow.cechLegs (AlgebraicTopology.algebraMapArrow R A) n)
       (X := uliftAlgObj R X) (CommAlgCat.ofHom (Algebra.ofId _ _))
       (fun i => CommAlgCat.ofHom (uliftAlgHom R A (f i)))
       (fun _ => Stacks.Descent.algebraArrow_left_hom_ext (ULift.{u} R) (ULift.{u} A) _ _) i)
@@ -359,7 +361,7 @@ section CartesianModule
 /-! ### The descent datum of a cartesian module -/
 
 /-- The cosimplicial ring `(A / R)_•`, as a presheaf of rings. -/
-noncomputable abbrev cechRing := cosimplicialRingPresheaf (cechCosimplicialAlgebra R A)
+noncomputable abbrev cechRing := CategoryTheory.cosimplicialRingPresheaf (cechCosimplicialAlgebra R A)
 
 /-- The `i`-th coprojection `A → (A / R)_n`. -/
 noncomputable abbrev coproj (n : ℕ) (i : Fin (n + 1)) : A →+* (cechRing R A).obj (op (op ⦋n⦌)) :=
@@ -1261,3 +1263,4 @@ end EssSurj
 end ModuleCat
 
 end
+end Stacks

@@ -40,13 +40,13 @@ Let `f : X ⟶ Y` be quasi-compact, quasi-separated and smooth over `g : Y ⟶ S
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.HigherDirectImage
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRhamSmooth
@@ -249,7 +249,7 @@ end Local
 
 section Action
 
-open CochainComplex.HomComplex
+open _root_.CochainComplex.HomComplex
 
 variable [QuasiCompact f] [QuasiSeparated f] [Smooth f] (U : Y.Opens)
 
@@ -257,7 +257,7 @@ variable [QuasiCompact f] [QuasiSeparated f] [Smooth f] (U : Y.Opens)
 `ω ∈ Ω^p_{Y/S}(U)` and `k + p = k'`, the morphism of complexes
 `gr^kΩ^•_{X/S}|_V ⟶ (gr^{k'}Ω^•_{X/S}|_V)[p]`, `V = f⁻¹U`, induced by left multiplication with
 `ρ(f⁻¹ω)` (`CochainComplex.Filtered.actionGr`). -/
-abbrev wedgeActionGr (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k k' : ℤ)
+abbrev wedgeActionGr (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k k' : ℤ)
     (hk : k + p = k') :=
   CochainComplex.Filtered.actionGr (respectsFiltration_restrictedLeftMulCochain f g U p ω)
     (respectsFiltration_δ_restrictedLeftMulCochain f g U p ω) k k' hk
@@ -266,7 +266,7 @@ abbrev wedgeActionGr (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj 
 identification of Section 0FMK of the graded pieces at the cuts `k` and `k + p`, the action of
 `ρ(f⁻¹ω)` on `gr^k|_V` is `(ω ∧ -) ⊗ 1`, tested on the global maps out of
 `f^{-1}(j_!(Ω^k|_U))[-k] ⊗ Ω^•_{X/Y}` given by the counit and by the extension of `ω ∧ -`. -/
-def WedgeStepSquare (p : ℕ) (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k : ℕ) :
+def WedgeStepSquare (p : ℕ) (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (k : ℕ) :
     Prop :=
   ((moduleRestriction (inverseImageBase (f ≫ g))
     (preimageOpen (relativeBase f g) U)).mapHomologicalComplex
@@ -295,7 +295,7 @@ variable (hflat : ∀ q : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u,
 /-- **The action of `ρ(f⁻¹ω)` on the restricted first page is `(ω ∧ -) ⊗ 1`**, at any names
 `k = k₀`, `k' = k₀ + p` of the two cuts, granted the step-square compatibility at `k₀`. -/
 theorem restrictedHigherDirectImageAction_wedgeActionGr (p : ℕ)
-    (ω : ((Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (q : ℤ) (k₀ : ℕ)
+    (ω : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex g).X p).val.obj (op U)) (q : ℤ) (k₀ : ℕ)
     (hμ : WedgeStepSquare f g U p ω k₀) (k k' : ℤ) (hk : (k₀ : ℤ) = k)
     (hk' : ((k₀ + p : ℕ) : ℤ) = k') (hkk : k + p = k') :
     (moduleRestriction (inverseImageBase g) U).map

@@ -88,7 +88,8 @@ structure those statements quantify over and states no new source result.
 * [Stacks Project, Tag 0H75](https://stacks.math.columbia.edu/tag/0H75)
 -/
 
-open CategoryTheory CategoryTheory.Functor CochainComplex.DerivedTensor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Functor CochainComplex.DerivedTensor
 
 namespace StacksDraft.TorAmplitude
 
@@ -363,3 +364,4 @@ public theorem hasTorAmplitudeIn_derivedExtensionScalars_mixed_iff
     (mixedCertifiedDerivedTensoring.{v, max u w} R) K a b
 
 end StacksDraft.TorAmplitude
+end Stacks

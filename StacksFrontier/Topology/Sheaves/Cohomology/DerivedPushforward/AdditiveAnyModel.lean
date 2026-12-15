@@ -21,7 +21,7 @@ standard one conjugated by the comparison equivalences of the models
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory StacksDraft.DerivedModel RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory _root_.Stacks.StacksDraft.DerivedModel _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe w₁ w₂ u
 

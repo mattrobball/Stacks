@@ -32,6 +32,7 @@ closed immersion into `X` is surjective, hence a thickening.
 * [Stacks Project, Tag 01J3](https://stacks.math.columbia.edu/tag/01J3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace
@@ -39,52 +40,54 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The closed subscheme cut out by an ideal sheaf is a thickening of the ambient scheme exactly
 when that ideal sheaf is supported everywhere. -/
-theorem IdealSheafData.isThickening_subschemeι_iff {X : Scheme.{u}} (I : X.IdealSheafData) :
+theorem IdealSheafData.isThickening_subschemeι_iff {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) :
     Stacks.Thickenings.IsThickening I.subschemeι ↔ I.support = ⊤ := by
   have h : Function.Surjective I.subschemeι ↔ I.support = ⊤ := by
-    rw [← Set.range_eq_univ, range_subschemeι]
+    rw [← Set.range_eq_univ, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
     exact ⟨fun h ↦ SetLike.coe_injective (by simpa using h), fun h ↦ by rw [h]; simp⟩
   exact ⟨fun hI ↦ h.mp hI.2, fun hI ↦ ⟨inferInstance, h.mpr hI⟩⟩
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The **reduction** `X_red` of a scheme `X`: the closed subscheme cut out by the nilradical
 ideal sheaf, that is the reduced induced closed subscheme structure on all of `X`. -/
 @[stacks 01J4 "the reduction X_red of X", ega "I 5.1.3"]
-noncomputable def reduction : Scheme.{u} :=
+noncomputable def reduction : AlgebraicGeometry.Scheme.{u} :=
   X.nilradical.subscheme
 
 /-- The canonical closed immersion `X_red ⟶ X` from the reduction of a scheme. -/
-noncomputable def reductionι : X.reduction ⟶ X :=
+noncomputable def reductionι : (AlgebraicGeometry.Scheme.reduction X) ⟶ X :=
   X.nilradical.subschemeι
 
 /-- The morphism `X_red ⟶ X` from the reduction of a scheme is a closed immersion. -/
-instance isClosedImmersion_reductionι : IsClosedImmersion X.reductionι :=
-  inferInstanceAs (IsClosedImmersion X.nilradical.subschemeι)
+instance isClosedImmersion_reductionι : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Scheme.reductionι X) :=
+  inferInstanceAs (AlgebraicGeometry.IsClosedImmersion X.nilradical.subschemeι)
 
 /-- The reduction of a scheme is reduced. -/
 @[ega "I 5.1.2" "partial"]
-instance isReduced_reduction : IsReduced X.reduction :=
-  inferInstanceAs (IsReduced (IdealSheafData.radical (⊥ : X.IdealSheafData)).subscheme)
+instance isReduced_reduction : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.reduction X) :=
+  inferInstanceAs (AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.IdealSheafData.radical (⊥ : X.IdealSheafData)).subscheme)
 
 /-- The image of the closed immersion `X_red ⟶ X` is all of `X`. -/
 @[simp]
-theorem range_reductionι : Set.range X.reductionι = Set.univ := by
+theorem range_reductionι : Set.range (AlgebraicGeometry.Scheme.reductionι X) = Set.univ := by
   change Set.range X.nilradical.subschemeι = Set.univ
-  rw [IdealSheafData.range_subschemeι, support_nilradical]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.Scheme.support_nilradical]
   simp
 
 /-- The closed immersion `X_red ⟶ X` is surjective. -/
-theorem surjective_reductionι : Function.Surjective X.reductionι :=
-  Set.range_eq_univ.mp X.range_reductionι
+theorem surjective_reductionι : Function.Surjective (AlgebraicGeometry.Scheme.reductionι X) :=
+  Set.range_eq_univ.mp (AlgebraicGeometry.Scheme.range_reductionι X)
 
 /-- The closed immersion `X_red ⟶ X` from the reduction of a scheme is a thickening. -/
-theorem isThickening_reductionι : Stacks.Thickenings.IsThickening X.reductionι :=
-  (IdealSheafData.isThickening_subschemeι_iff X.nilradical).mpr (support_nilradical X)
+theorem isThickening_reductionι : Stacks.Thickenings.IsThickening (AlgebraicGeometry.Scheme.reductionι X) :=
+  (IdealSheafData.isThickening_subschemeι_iff X.nilradical).mpr (AlgebraicGeometry.Scheme.support_nilradical X)
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -51,8 +51,8 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
@@ -62,21 +62,21 @@ variable (Λ : Type r) [Ring Λ]
 of `Λ`-modules on Mathlib's small étale sites (topological invariance of the étale site,
 Stacks 04DZ). -/
 public instance etaleModuleDirectImage_isEquivalence {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : (etaleModuleDirectImage.{u, r} Λ f).IsEquivalence := by
+    [AlgebraicGeometry.UniversalHomeomorphism f] : (etaleModuleDirectImage.{u, r} Λ f).IsEquivalence := by
   have := isDenseSubsite_of_universalHomeomorphism f
   infer_instance
 
 /-- **Inverse image along a universal homeomorphism is an equivalence** of the categories of
 sheaves of `Λ`-modules on Mathlib's small étale sites. -/
 public instance etaleModuleInverseImage_isEquivalence {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : (etaleModuleInverseImage.{u, r} Λ f).IsEquivalence :=
+    [AlgebraicGeometry.UniversalHomeomorphism f] : (etaleModuleInverseImage.{u, r} Λ f).IsEquivalence :=
   (etaleModuleInverseImageAdj.{u, r} Λ f).isEquivalence_left_of_isEquivalence_right
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- The empty scheme belongs to every big étale site. -/
 theorem bigEtaleSite_contains_empty : B.Contains (∅ : Scheme.{u}) :=
-  lt_of_le_of_lt Scheme.size_empty_le_aleph0 B.aleph0_lt_cutoff
+  lt_of_le_of_lt AlgebraicGeometry.Scheme.size_empty_le_aleph0 B.aleph0_lt_cutoff
 
 /-- **Representability descends along a closed immersion which is a universal homeomorphism.** Let
 `j : W' ⟶ W` be a closed immersion and a universal homeomorphism, `W` quasi-compact and
@@ -84,7 +84,7 @@ quasi-separated. If `j⁻¹ L` is represented by a bounded complex of constructi
 is `L`. -/
 theorem IsRepresentedByConstructibleFlatEtaleComplex.of_inverseImage {W W' : B.Scheme}
     [CompactSpace W.obj] [QuasiSeparatedSpace W.obj] (j : W' ⟶ W)
-    [IsClosedImmersion (B.inclusion.map j)] [UniversalHomeomorphism (B.inclusion.map j)]
+    [IsClosedImmersion (B.inclusion.map j)] [AlgebraicGeometry.UniversalHomeomorphism (B.inclusion.map j)]
     {L : DerivedCategory (EtaleModules.{u, r} Λ W.obj)}
     (hL : IsRepresentedByConstructibleFlatEtaleComplex B W' Λ
       ((etaleModuleRingDerivedInverseImage.{u, r} Λ (B.inclusion.map j)).obj L)) :
@@ -130,13 +130,13 @@ theorem IsRepresentedByConstructibleFlatEtaleComplex.of_inverseImage {W W' : B.S
 homeomorphism, for instance the inclusion of the reduction of `X`. An object `K` of `D(X_étale, Λ)`
 lies in `D_ctf(X_étale, Λ)` if and only if `i⁻¹ K` lies in `D_ctf(Z_étale, Λ)`. -/
 public theorem isCtf_iff_inverseImage {X Z : B.Scheme} (i : Z ⟶ X)
-    [IsClosedImmersion (B.inclusion.map i)] [UniversalHomeomorphism (B.inclusion.map i)]
+    [IsClosedImmersion (B.inclusion.map i)] [AlgebraicGeometry.UniversalHomeomorphism (B.inclusion.map i)]
     (K : DerivedCategory (EtaleModules.{u, r} Λ X.obj)) :
     IsCtf B X Λ K ↔
       IsCtf B Z Λ ((etaleModuleRingDerivedInverseImage.{u, r} Λ (B.inclusion.map i)).obj K) := by
   refine ⟨fun hK => hK.pullback B Λ i, fun hK W g hc hq => ?_⟩
-  have := hasPullbacks_bigEtaleSite B
-  have := preservesPullbacks_bigEtaleSiteInclusion B
+  have := AlgebraicGeometry.hasPullbacks_bigEtaleSite B
+  have := AlgebraicGeometry.preservesPullbacks_bigEtaleSiteInclusion B
   let W' : B.Scheme := pullback g i
   let j : W' ⟶ W := pullback.fst g i
   let g' : W' ⟶ Z := pullback.snd g i
@@ -145,7 +145,7 @@ public theorem isCtf_iff_inverseImage {X Z : B.Scheme} (i : Z ⟶ X)
     (IsPullback.of_hasPullback g i).map B.inclusion
   have : IsClosedImmersion (B.inclusion.map j) :=
     MorphismProperty.of_isPullback (P := @IsClosedImmersion) hsq.flip inferInstance
-  have : UniversalHomeomorphism (B.inclusion.map j) :=
+  have : AlgebraicGeometry.UniversalHomeomorphism (B.inclusion.map j) :=
     Stacks.Etale.universalHomeomorphism_of_isPullback hsq
   have : CompactSpace ↥(B.inclusion.obj W) := inferInstanceAs (CompactSpace W.obj)
   have : QuasiSeparatedSpace ↥(B.inclusion.obj W) := inferInstanceAs (QuasiSeparatedSpace W.obj)

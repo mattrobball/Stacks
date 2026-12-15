@@ -58,6 +58,7 @@ Both identifications are assembled from `TensorProduct.comm` and
 * [Stacks Project, Tag 0E2H](https://stacks.math.columbia.edu/tag/0E2H)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -319,3 +320,4 @@ end ExternalTensor
 end Dualizing
 
 end
+end Stacks

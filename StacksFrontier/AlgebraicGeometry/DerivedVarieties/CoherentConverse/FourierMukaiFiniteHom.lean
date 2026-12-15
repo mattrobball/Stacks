@@ -86,7 +86,7 @@ commutativity used are those of the second.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite MonoidalCategory
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry Opposite MonoidalCategory
 
 universe u
 
@@ -301,22 +301,22 @@ noncomputable abbrev qk : overPullback k X Y ⟶ Y :=
 
 /-- `Lq^*A` on `X ×_k Y`. -/
 noncomputable abbrev pulledA (A : DerivedCategory Y.left.Modules) :
-    DerivedCategory (pullback X.hom Y.hom).Modules :=
+    DerivedCategory (Limits.pullback X.hom Y.hom).Modules :=
   (dpull (pullback.snd X.hom Y.hom)).obj A
 
 /-- `E' ⊗^𝐋 (Lq^*A)^∨` on `X ×_k Y`. -/
-noncomputable abbrev kernelQ (E' : DerivedCategory (pullback X.hom Y.hom).Modules)
-    (A : DerivedCategory Y.left.Modules) : DerivedCategory (pullback X.hom Y.hom).Modules :=
+noncomputable abbrev kernelQ (E' : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+    (A : DerivedCategory Y.left.Modules) : DerivedCategory (Limits.pullback X.hom Y.hom).Modules :=
   ((tens _).obj E').obj (dualD _ (pulledA X Y A))
 
 /-- `F = Rp_*(E' ⊗^𝐋 (Lq^*A)^∨)` on `X`. -/
-noncomputable abbrev kernelF (E' : DerivedCategory (pullback X.hom Y.hom).Modules)
+noncomputable abbrev kernelF (E' : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
     (A : DerivedCategory Y.left.Modules) : DerivedCategory X.left.Modules :=
   (dpush (pullback.fst X.hom Y.hom)).obj (kernelQ X Y E' A)
 
 /-- **The perfect object `E = F^∨ = (Rp_*(E' ⊗^𝐋 (Lq^*A)^∨))^∨` on `X`** that represents
 `T ↦ Hom(A, Φ_{E'}(T))` on `D_QCoh(𝒪_X)`. -/
-noncomputable abbrev kernelDual (E' : DerivedCategory (pullback X.hom Y.hom).Modules)
+noncomputable abbrev kernelDual (E' : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
     (A : DerivedCategory Y.left.Modules) : DerivedCategory X.left.Modules :=
   dualD _ (kernelF X Y E' A)
 
@@ -325,29 +325,29 @@ variable {X Y}
 section Perfect
 
 variable [Flat Y.hom] [IsProper Y.hom] [LocallyOfFinitePresentation Y.hom]
-  {E' : DerivedCategory (pullback X.hom Y.hom).Modules}
-  (hE' : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) E')
+  {E' : DerivedCategory (Limits.pullback X.hom Y.hom).Modules}
+  (hE' : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) E')
   {A : DerivedCategory Y.left.Modules} (hA : IsPerfect (X := Y.left.toRingedSpace) A)
 
 omit [Flat Y.hom] [IsProper Y.hom] [LocallyOfFinitePresentation Y.hom] in
 include hA in
 /-- `Lq^*A` is perfect ([Stacks, Tag 09UA]). -/
 theorem isPerfect_pulledA :
-    IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) (pulledA X Y A) :=
+    IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) (pulledA X Y A) :=
   RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ A hA
 
 omit [Flat Y.hom] [IsProper Y.hom] [LocallyOfFinitePresentation Y.hom] in
 include hA in
 /-- `(Lq^*A)^∨` is perfect ([Stacks, Tag 08DQ]). -/
 theorem isPerfect_dual_pulledA :
-    IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) (dualD _ (pulledA X Y A)) :=
+    IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) (dualD _ (pulledA X Y A)) :=
   Stacks.SheafOfModules.isPerfect_derivedDual_of_isPerfectSpace _ _ (isPerfect_pulledA hA)
 
 omit [Flat Y.hom] [IsProper Y.hom] [LocallyOfFinitePresentation Y.hom] in
 include hE' hA in
 /-- `E' ⊗^𝐋 (Lq^*A)^∨` is perfect ([Stacks, Tag 09J5]). -/
 theorem isPerfect_kernelQ :
-    IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) (kernelQ X Y E' A) :=
+    IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) (kernelQ X Y E' A) :=
   isPerfect_dtenR _ _ hE' (isPerfect_dual_pulledA hA)
 
 include hE' hA in
@@ -376,7 +376,7 @@ noncomputable def homFourierMukaiLinearEquiv (T : DerivedCategory X.left.Modules
       p inferInstance inferInstance _ T
       (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ _ (isPerfect_kernelQ hE' hA))
       hT
-  let uZ : (dpull p).obj (unitD X.left) ≅ unitD (pullback X.hom Y.hom) :=
+  let uZ : (dpull p).obj (unitD X.left) ≅ unitD (Limits.pullback X.hom Y.hom) :=
     Stacks.Cohomology.DerivedPullbackUnit.derivedPullbackUnitIso p.toLRSHom.toShHom
   let ι : (dpush p).obj V ≅ ((tens X.left).obj T).obj (dualD _ (kernelDual X Y E' A)) :=
     (asIso (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap
@@ -406,15 +406,15 @@ duality of perfect objects ([Stacks, Tags 0FPC, 08DQ]) and the projection formul
 ([Stacks, Tag 08EU]); every step is `k`-linear. -/
 theorem hasFiniteTotalHom_fourierMukai_of_isPerfect
     [Flat Y.hom] [IsProper Y.hom] [LocallyOfFinitePresentation Y.hom]
-    (E' : DerivedCategory (pullback X.hom Y.hom).Modules)
-    (hE' : IsPerfect (X := (pullback X.hom Y.hom).toRingedSpace) E')
+    (E' : DerivedCategory (Limits.pullback X.hom Y.hom).Modules)
+    (hE' : IsPerfect (X := (Limits.pullback X.hom Y.hom).toRingedSpace) E')
     (K : DerivedCategory X.left.Modules)
     (hK : DerivedCategoryB.derivedCategoryB (A := X.left.Modules)
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) K)
     (h2 : ∀ E : DerivedCategory X.left.Modules, IsPerfect (X := X.left.toRingedSpace) E →
       Stacks.AlgebraicGeometry.BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K)
     (A : DerivedCategory Y.left.Modules) (hA : IsPerfect (X := Y.left.toRingedSpace) A) :
-    Pretriangulated.HasFiniteTotalHom k A ((fourierMukai X.hom Y.hom E').obj K) := by
+    CategoryTheory.Pretriangulated.HasFiniteTotalHom k A ((fourierMukai X.hom Y.hom E').obj K) := by
   have hKs : ∀ j : ℤ, DerivedCategoryB.derivedCategoryB (A := X.left.Modules)
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) (K⟦j⟧) := by
     have := DerivedCategoryB.derivedCategoryB_isTriangulated (A := X.left.Modules)
@@ -470,10 +470,10 @@ theorem hasFiniteTotalHom_seqE_fourierMukai (X : Over (Spec (CommRingCat.of k)))
       (SheafOfModules.isQuasicoherent X.left.ringCatSheaf) K)
     (h2 : ∀ E : DerivedCategory X.left.Modules, IsPerfect (X := X.left.toRingedSpace) E →
       Stacks.AlgebraicGeometry.BeilinsonCoherentCharacterization.HasFiniteTotalExt k X E K)
-    (m : ℕ) (E' : DerivedCategory (pullback X.hom (projToSpecCoeff k m)).Modules)
-    (hE' : IsPerfect (X := (pullback X.hom (projToSpecCoeff k m)).toRingedSpace) E')
+    (m : ℕ) (E' : DerivedCategory (Limits.pullback X.hom (projToSpecCoeff k m)).Modules)
+    (hE' : IsPerfect (X := (Limits.pullback X.hom (projToSpecCoeff k m)).toRingedSpace) E')
     (a : Fin (m + 1)) :
-    Pretriangulated.HasFiniteTotalHom k (seqE k m a)
+    CategoryTheory.Pretriangulated.HasFiniteTotalHom k (seqE k m a)
       ((fourierMukai X.hom (projToSpecCoeff k m) E').obj K) := by
   have : Smooth (Stacks.AlgebraicGeometry.TwistEndomorphisms.projOver k m).hom :=
     smooth_projToSpecCoeff k m

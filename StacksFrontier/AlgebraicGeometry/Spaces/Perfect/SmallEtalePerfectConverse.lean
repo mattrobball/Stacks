@@ -69,12 +69,12 @@ universes.
 * [Stacks Project, Tag 08FD](https://stacks.math.columbia.edu/tag/08FD)
 -/
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
-attribute [local instance] AlgebraicGeometry.SmallEtale.hasSheafify_smallEtaleRingedSiteOver
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.hasSheafify_smallEtaleRingedSiteOver
 attribute [local instance]
-  AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_smallEtaleRingedSiteOver
-attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
+  Stacks.AlgebraicGeometry.SmallEtale.wEqualsLocallyBijective_smallEtaleRingedSiteOver
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -102,44 +102,44 @@ namespace AlgebraicGeometry.SmallEtale
 
 section LocalModel
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)]
-  [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
+  [HasDerivedCategory.{d'} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
 
 /-- **The étale datum at a point.** If `ε^*E` is perfect, represented by a perfect complex `E'`,
 every point `x` of an open `U` of `S` lies in the image open of an étale object `T` over `U`,
 and there is an integer `a` such that `E'` is represented over `T` by a strictly perfect complex
 vanishing below `a` and the cohomology sheaves of `E` vanish below `a` on that image open. -/
-theorem exists_etale_model_of_isPerfectComplex
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_etale_model_of_isPerfectComplex
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf))
-    (E' : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ)
-    (hE' : (smallEtaleRingedSite B S hS).IsPerfectComplex E')
-    (eE' : DerivedCategory.Q.obj E' ≅ (associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
+    (E' : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) ℤ)
+    (hE' : (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).IsPerfectComplex E')
+    (eE' : DerivedCategory.Q.obj E' ≅ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
     (U : S.Opens) (x : ↥S) (hx : x ∈ U) :
-    ∃ (T : SmallEtale B S hS) (a : ℤ)
-      (P : CochainComplex (SheafOfModules.{u} ((structureSheaf B S hS).over T)) ℤ),
-      imageOpen B S hS T ≤ U ∧ x ∈ imageOpen B S hS T ∧
-      IsStrictlyPerfect _ P ∧ (∀ i, i < a → IsZero (P.X i)) ∧
-      (∃ α : P ⟶ ((SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T).mapHomologicalComplex
+    ∃ (T : Stacks.AlgebraicGeometry.SmallEtale B S hS) (a : ℤ)
+      (P : CochainComplex (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over T)) ℤ),
+      Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T ≤ U ∧ x ∈ Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T ∧
+      Stacks.IsStrictlyPerfect _ P ∧ (∀ i, i < a → IsZero (P.X i)) ∧
+      (∃ α : P ⟶ ((SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) T).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E', QuasiIso α) ∧
       ∀ i, i < a → IsZero ((((DerivedCategory.homologyFunctor _ i).obj E)).over
-        (imageOpen B S hS T)) := by
-  obtain ⟨Sp0, hSp0, hmod0⟩ := hE' ((opensToSmallEtale B S hS).obj U)
-  obtain ⟨Z0, g0, hg0, hxZ0⟩ := exists_mem_arrows_mem_range B S hS hSp0
-    (⟨x, hx⟩ : (toScheme B S hS).obj ((opensToSmallEtale B S hS).obj U))
+        (Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T)) := by
+  obtain ⟨Sp0, hSp0, hmod0⟩ := hE' ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj U)
+  obtain ⟨Z0, g0, hg0, hxZ0⟩ := Stacks.AlgebraicGeometry.SmallEtale.exists_mem_arrows_mem_range B S hS hSp0
+    (⟨x, hx⟩ : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj U))
   obtain ⟨T, q, f₀, hf₀, rfl⟩ := hg0
   obtain ⟨P0, hP0, α0, hα0⟩ := hmod0 f₀ hf₀
   obtain ⟨a, ha⟩ := Stacks.SheafOfModules.exists_isZero_X_lt_of_isStrictlyPerfect hP0
-  have hxZ : x ∈ imageOpen B S hS T := by
+  have hxZ : x ∈ Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T := by
     obtain ⟨z, hz⟩ := hxZ0
-    refine imageOpen_le_imageOpen B S hS q ⟨z, ?_⟩
-    rw [BigEtaleOver.hom_hom_eq B S hS (q ≫ f₀).hom]
+    refine Stacks.AlgebraicGeometry.SmallEtale.imageOpen_le_imageOpen B S hS q ⟨z, ?_⟩
+    rw [Stacks.AlgebraicGeometry.BigEtaleOver.hom_hom_eq B S hS (q ≫ f₀).hom]
     exact congrArg Subtype.val hz
-  refine ⟨T, a, P0, (imageOpen_le_imageOpen B S hS f₀).trans (imageOpen_opensObj B S hS U).le,
+  refine ⟨T, a, P0, (Stacks.AlgebraicGeometry.SmallEtale.imageOpen_le_imageOpen B S hS f₀).trans (Stacks.AlgebraicGeometry.SmallEtale.imageOpen_opensObj B S hS U).le,
     hxZ, hP0, ha, ⟨α0, hα0⟩, fun i hi => ?_⟩
-  refine isZero_homology_over_of_isZero_homology_over_associatedModule B S hS _ E i ?_
-  refine isZero_over_opensObj_imageOpen_of_isZero_over B S hS T _ ?_
-  let G := SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T
+  refine Stacks.AlgebraicGeometry.SmallEtale.isZero_homology_over_of_isZero_homology_over_associatedModule B S hS _ E i ?_
+  refine Stacks.AlgebraicGeometry.SmallEtale.isZero_over_opensObj_imageOpen_of_isZero_over B S hS T _ ?_
+  let G := SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) T
   have : PreservesFiniteLimits G :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits.{u + 1, u, u, u} _
   have : G.Additive := Functor.additive_of_preserves_binary_products _
@@ -149,7 +149,7 @@ theorem exists_etale_model_of_isPerfectComplex
     (ShortComplex.mapHomologyIso (E'.sc i) G).symm ≪≫
       (have := hα0; (asIso (HomologicalComplex.homologyMap α0 i)).symm)
   have e2 : (DerivedCategory.homologyFunctor _ i).obj
-      ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E) ≅ E'.homology i :=
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E) ≅ E'.homology i :=
     (DerivedCategory.homologyFunctor _ i).mapIso eE'.symm ≪≫
       (DerivedCategory.homologyFunctorFactors _ i).app E'
   exact (HomologicalComplex.ExactAt.of_isZero (ha i hi)).isZero_homology.of_iso
@@ -160,58 +160,58 @@ theorem exists_etale_model_of_isPerfectComplex
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 /-- The restriction along an arrow of the small étale site is exact. -/
-local instance etaleOverMapPreservesFiniteLimits {Z Z' : SmallEtale B S hS} (f : Z' ⟶ Z) :
-    PreservesFiniteLimits (SheafOfModules.overMap.{u} (structureSheaf B S hS) f) :=
+local instance _root_.Stacks.AlgebraicGeometry.SmallEtale.etaleOverMapPreservesFiniteLimits {Z Z' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (f : Z' ⟶ Z) :
+    PreservesFiniteLimits (SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) f) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteLimits.{u + 1, u, u} f
 
 /-- The restriction along an arrow of the small étale site is exact. -/
-local instance etaleOverMapPreservesFiniteColimits {Z Z' : SmallEtale B S hS} (f : Z' ⟶ Z) :
-    PreservesFiniteColimits (SheafOfModules.overMap.{u} (structureSheaf B S hS) f) :=
+local instance _root_.Stacks.AlgebraicGeometry.SmallEtale.etaleOverMapPreservesFiniteColimits {Z Z' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (f : Z' ⟶ Z) :
+    PreservesFiniteColimits (SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) f) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits.{u + 1, u, u} f
 
-private instance etaleOverMapAdditive {Z Z' : SmallEtale B S hS} (f : Z' ⟶ Z) :
-    (SheafOfModules.overMap.{u} (structureSheaf B S hS) f).Additive := ⟨by intros; ext; rfl⟩
+private instance _root_.Stacks.AlgebraicGeometry.SmallEtale.etaleOverMapAdditive {Z Z' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (f : Z' ⟶ Z) :
+    (SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) f).Additive := ⟨by intros; ext; rfl⟩
 
-private instance etaleOverMapPreservesHomology {Z Z' : SmallEtale B S hS} (f : Z' ⟶ Z) :
-    (SheafOfModules.overMap.{u} (structureSheaf B S hS) f).PreservesHomology :=
+private instance _root_.Stacks.AlgebraicGeometry.SmallEtale.etaleOverMapPreservesHomology {Z Z' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (f : Z' ⟶ Z) :
+    (SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) f).PreservesHomology :=
   Functor.preservesHomologyOfExact _
 
 /-- Over an étale object `Z` mapping to both `ε(W)` and `T`, the restriction of the étale model `P`
 and that of `ε_W^*(K'|_W)` are isomorphic in the derived category. -/
-theorem nonempty_iso_Q_overMap_sliceAssociatedModule_restrictComplex
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.nonempty_iso_Q_overMap_sliceAssociatedModule_restrictComplex
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf))
-    (E' : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ)
-    (eE' : DerivedCategory.Q.obj E' ≅ (associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
-    (T : SmallEtale B S hS)
-    (P : CochainComplex (SheafOfModules.{u} ((structureSheaf B S hS).over T)) ℤ)
-    (α₀ : P ⟶ ((SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T).mapHomologicalComplex
+    (E' : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) ℤ)
+    (eE' : DerivedCategory.Q.obj E' ≅ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
+    (T : Stacks.AlgebraicGeometry.SmallEtale B S hS)
+    (P : CochainComplex (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over T)) ℤ)
+    (α₀ : P ⟶ ((SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) T).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E') (hα₀ : QuasiIso α₀)
     (K' : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
-    (eK' : DerivedCategory.Q.obj K' ≅ E) (W : S.Opens) {Z : SmallEtale B S hS}
-    (g : Z ⟶ (opensToSmallEtale B S hS).obj W) (h : Z ⟶ T)
-    [HasDerivedCategory (SheafOfModules.{u} ((structureSheaf B S hS).over Z))] :
+    (eK' : DerivedCategory.Q.obj K' ≅ E) (W : S.Opens) {Z : Stacks.AlgebraicGeometry.SmallEtale B S hS}
+    (g : Z ⟶ (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj W) (h : Z ⟶ T)
+    [HasDerivedCategory (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over Z))] :
     Nonempty (DerivedCategory.Q.obj
-        (((SheafOfModules.overMap.{u} (structureSheaf B S hS) h).mapHomologicalComplex
+        (((SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) h).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj P) ≅
       DerivedCategory.Q.obj
-        (((SheafOfModules.overMap.{u} (structureSheaf B S hS) g).mapHomologicalComplex
-          (ComplexShape.up ℤ)).obj (((sliceAssociatedModule B S hS W).mapHomologicalComplex
-            (ComplexShape.up ℤ)).obj (S.zariskiRingedSite.restrictComplex K' W)))) := by
-  let F := associatedModuleOfSheaf B S hS
-  let G := SheafOfModules.overMap.{u} (structureSheaf B S hS) g
-  let H := SheafOfModules.overMap.{u} (structureSheaf B S hS) h
+        (((SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g).mapHomologicalComplex
+          (ComplexShape.up ℤ)).obj (((Stacks.AlgebraicGeometry.SmallEtale.sliceAssociatedModule B S hS W).mapHomologicalComplex
+            (ComplexShape.up ℤ)).obj ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex K' W)))) := by
+  let F := Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS
+  let G := SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g
+  let H := SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) h
   let GC := G.mapHomologicalComplex (ComplexShape.up ℤ)
   let HC := H.mapHomologicalComplex (ComplexShape.up ℤ)
-  let oZ := SheafOfModules.overFunctor.{u} (structureSheaf B S hS) Z
+  let oZ := SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) Z
   have : PreservesFiniteLimits oZ :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits.{u + 1, u, u, u} Z
   have : PreservesFiniteColimits oZ :=
     Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits.{u + 1, u, u, u} Z
   have : oZ.Additive := Functor.additive_of_preserves_binary_products _
-  let oT := SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T
+  let oT := SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) T
   let c₁ : HC.obj ((oT.mapHomologicalComplex (ComplexShape.up ℤ)).obj E') ≅
       (oZ.mapHomologicalComplex (ComplexShape.up ℤ)).obj E' :=
-    (Stacks.SheafOfModules.overFunctorMapComplexIso (structureSheaf B S hS) h).app E'
+    (Stacks.SheafOfModules.overFunctorMapComplexIso (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) h).app E'
   have := (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
     (inferInstance : QuasiIso (HC.map α₀ ≫ c₁.hom))
   exact ⟨asIso (DerivedCategory.Q.map (HC.map α₀ ≫ c₁.hom)) ≪≫
@@ -219,64 +219,64 @@ theorem nonempty_iso_Q_overMap_sliceAssociatedModule_restrictComplex
       oZ.mapDerivedCategory.mapIso (eE' ≪≫ F.mapDerivedCategory.mapIso eK'.symm ≪≫
         F.mapDerivedCategoryFactors.app K') ≪≫
       oZ.mapDerivedCategoryFactors.app _ ≪≫ DerivedCategory.Q.mapIso
-        (((Stacks.SheafOfModules.overFunctorMapComplexIso (structureSheaf B S hS) g).app
+        (((Stacks.SheafOfModules.overFunctorMapComplexIso (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g).app
           ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K')).symm ≪≫
-        GC.mapIso ((associatedModuleOverComplexIso B S hS W).app K').symm)⟩
+        GC.mapIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOverComplexIso B S hS W).app K').symm)⟩
 
 /-- **Étale-local flatness of the lowest opcycles.** In the setting of
 `AlgebraicGeometry.SmallEtale.isFlat_opcycles_of_etale_model`, over an étale object `Z` mapping to
 both `ε(W)` and `T`, the lowest opcycles of `ε_W^*R` restricted to `Z` are flat étale locally. -/
-theorem exists_coveringSieve_isFlat_opcycles_overMap_sliceAssociatedModule
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_coveringSieve_isFlat_opcycles_overMap_sliceAssociatedModule
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf))
-    (E' : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ)
-    (eE' : DerivedCategory.Q.obj E' ≅ (associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
-    (T : SmallEtale B S hS) (a : ℤ)
-    (P : CochainComplex (SheafOfModules.{u} ((structureSheaf B S hS).over T)) ℤ)
-    (hP : IsStrictlyPerfect _ P) (hPa : ∀ i, i < a → IsZero (P.X i))
-    (α₀ : P ⟶ ((SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T).mapHomologicalComplex
+    (E' : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) ℤ)
+    (eE' : DerivedCategory.Q.obj E' ≅ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
+    (T : Stacks.AlgebraicGeometry.SmallEtale B S hS) (a : ℤ)
+    (P : CochainComplex (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over T)) ℤ)
+    (hP : Stacks.IsStrictlyPerfect _ P) (hPa : ∀ i, i < a → IsZero (P.X i))
+    (α₀ : P ⟶ ((SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) T).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E') (hα₀ : QuasiIso α₀)
     (K' : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
     (eK' : DerivedCategory.Q.obj K' ≅ E) (W : S.Opens)
     (R : CochainComplex (SheafOfModules.{u} (S.ringCatSheaf.over W)) ℤ)
-    (hR : IsStrictlyPerfect _ R) (α : R ⟶ S.zariskiRingedSite.restrictComplex K' W)
+    (hR : Stacks.IsStrictlyPerfect _ R) (α : R ⟶ (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex K' W)
     (hα : ∀ i, a ≤ i → IsIso (HomologicalComplex.homologyMap α i))
-    (hK' : ∀ i, i < a → IsZero ((K'.homology i).over W)) {Z : SmallEtale B S hS}
-    (g : Z ⟶ (opensToSmallEtale B S hS).obj W) (h : Z ⟶ T) :
-    ∃ SZ : Sieve Z, SZ ∈ topology B S hS Z ∧ ∀ ⦃Z' : SmallEtale B S hS⦄ (f : Z' ⟶ Z), SZ f →
-      AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u}
-        (O := ((smallEtaleRingedSite B S hS).over Z').O)
-        ((SheafOfModules.overMap.{u} (structureSheaf B S hS) f).obj
-          ((((SheafOfModules.overMap.{u} (structureSheaf B S hS) g).mapHomologicalComplex
-            (ComplexShape.up ℤ)).obj (((sliceAssociatedModule B S hS W).mapHomologicalComplex
+    (hK' : ∀ i, i < a → IsZero ((K'.homology i).over W)) {Z : Stacks.AlgebraicGeometry.SmallEtale B S hS}
+    (g : Z ⟶ (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj W) (h : Z ⟶ T) :
+    ∃ SZ : Sieve Z, SZ ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B S hS Z ∧ ∀ ⦃Z' : Stacks.AlgebraicGeometry.SmallEtale B S hS⦄ (f : Z' ⟶ Z), SZ f →
+      Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u + 1, u, u}
+        (O := ((Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).over Z').O)
+        ((SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) f).obj
+          ((((SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g).mapHomologicalComplex
+            (ComplexShape.up ℤ)).obj (((Stacks.AlgebraicGeometry.SmallEtale.sliceAssociatedModule B S hS W).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj R)).opcycles a)) := by
-  let Es := smallEtaleRingedSite B S hS
-  let L := sliceAssociatedModule B S hS W
+  let Es := Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS
+  let L := Stacks.AlgebraicGeometry.SmallEtale.sliceAssociatedModule B S hS W
   have : L.PreservesHomology := Functor.preservesHomologyOfExact _
-  let G := SheafOfModules.overMap.{u} (structureSheaf B S hS) g
-  let H := SheafOfModules.overMap.{u} (structureSheaf B S hS) h
-  let : HasDerivedCategory (SheafOfModules.{u} ((structureSheaf B S hS).over Z)) :=
+  let G := SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g
+  let H := SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) h
+  let : HasDerivedCategory (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over Z)) :=
     HasDerivedCategory.standard _
   let GC := G.mapHomologicalComplex (ComplexShape.up ℤ)
   let LC := L.mapHomologicalComplex (ComplexShape.up ℤ)
   let K'W : CochainComplex (SheafOfModules.{u} (S.ringCatSheaf.over W)) ℤ :=
-    S.zariskiRingedSite.restrictComplex K' W
+    (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex K' W
   have hY' : ∀ i, i < a → IsZero ((GC.obj (LC.obj K'W)).homology i) := fun i hi =>
-    (G.map_isZero ((L.map_isZero ((hK' i hi).of_iso (restrictComplexHomologyIso S W K' i))).of_iso
+    (G.map_isZero ((L.map_isZero ((hK' i hi).of_iso (Stacks.AlgebraicGeometry.SmallEtale.restrictComplexHomologyIso S W K' i))).of_iso
       (ShortComplex.mapHomologyIso (K'W.sc i) L))).of_iso
         (ShortComplex.mapHomologyIso ((LC.obj K'W).sc i) G)
   obtain ⟨e⟩ :=
-    nonempty_iso_Q_overMap_sliceAssociatedModule_restrictComplex B S hS E E' eE' T P α₀ hα₀ K' eK'
+    Stacks.AlgebraicGeometry.SmallEtale.nonempty_iso_Q_overMap_sliceAssociatedModule_restrictComplex B S hS E E' eE' T P α₀ hα₀ K' eK'
       W g h
   let : HasDerivedCategory (SheafOfModules.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf Es.O).over Z)) :=
-    ‹HasDerivedCategory (SheafOfModules.{u} ((structureSheaf B S hS).over Z))›
+    ‹HasDerivedCategory (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over Z))›
   exact Stacks.SheafOfModules.exists_coveringSieve_isFlat_opcycles Es Z
     (Stacks.SheafOfModules.isStrictlyPerfect_restrictComplexAlong_general _ h hP)
     (Stacks.SheafOfModules.isStrictlyPerfect_restrictComplexAlong_general _ g
-      (isStrictlyPerfect_sliceAssociatedModule B S hS W hR))
+      (Stacks.AlgebraicGeometry.SmallEtale.isStrictlyPerfect_sliceAssociatedModule B S hS W hR))
     (GC.map (LC.map α)) a
-    (fun i hi => AlgebraicGeometry.RingedSite.isIso_homologyMap_map G _ i
-      (AlgebraicGeometry.RingedSite.isIso_homologyMap_map L α i (hα i hi))) hY' e
+    (fun i hi => Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_map G _ i
+      (Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_map L α i (hα i hi))) hY' e
     (fun i hi => H.map_isZero (hPa i hi))
 
 /-- **The lowest opcycles of a Zariski approximation are flat.** Let `E` be an object of `D(𝒪_S)`
@@ -292,62 +292,62 @@ represented by the strictly perfect complex `P|_Z` vanishing below `a`; so its l
 which are `ε^*` of those of `R`, are flat étale locally on `Z`
 (`Stacks.SheafOfModules.exists_coveringSieve_isFlat_opcycles`). Flatness descends along `ε`
 (`AlgebraicGeometry.SmallEtale.isFlat_over_of_isFlat_over_associatedModule`). -/
-theorem isFlat_opcycles_of_etale_model
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isFlat_opcycles_of_etale_model
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf))
-    (E' : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ)
-    (eE' : DerivedCategory.Q.obj E' ≅ (associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
-    (T : SmallEtale B S hS) (a : ℤ)
-    (P : CochainComplex (SheafOfModules.{u} ((structureSheaf B S hS).over T)) ℤ)
-    (hP : IsStrictlyPerfect _ P) (hPa : ∀ i, i < a → IsZero (P.X i))
-    (α₀ : P ⟶ ((SheafOfModules.overFunctor.{u} (structureSheaf B S hS) T).mapHomologicalComplex
+    (E' : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS)) ℤ)
+    (eE' : DerivedCategory.Q.obj E' ≅ (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E)
+    (T : Stacks.AlgebraicGeometry.SmallEtale B S hS) (a : ℤ)
+    (P : CochainComplex (SheafOfModules.{u} ((Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS).over T)) ℤ)
+    (hP : Stacks.IsStrictlyPerfect _ P) (hPa : ∀ i, i < a → IsZero (P.X i))
+    (α₀ : P ⟶ ((SheafOfModules.overFunctor.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) T).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj E') (hα₀ : QuasiIso α₀)
     (K' : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
     (eK' : DerivedCategory.Q.obj K' ≅ E)
-    (W : S.Opens) (hW : W ≤ imageOpen B S hS T)
+    (W : S.Opens) (hW : W ≤ Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T)
     (R : CochainComplex (SheafOfModules.{u} (S.ringCatSheaf.over W)) ℤ)
-    (hR : IsStrictlyPerfect _ R) (α : R ⟶ S.zariskiRingedSite.restrictComplex K' W)
+    (hR : Stacks.IsStrictlyPerfect _ R) (α : R ⟶ (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex K' W)
     (hα : ∀ i, a ≤ i → IsIso (HomologicalComplex.homologyMap α i))
     (hK' : ∀ i, i < a → IsZero ((K'.homology i).over W)) :
-    AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := (S.zariskiRingedSite.over W).O)
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).O)
       (R.opcycles a) := by
-  let Es := smallEtaleRingedSite B S hS
-  let εW := (opensToSmallEtale B S hS).obj W
-  let L := sliceAssociatedModule B S hS W
+  let Es := Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS
+  let εW := (Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).obj W
+  let L := Stacks.AlgebraicGeometry.SmallEtale.sliceAssociatedModule B S hS W
   have : L.PreservesHomology := Functor.preservesHomologyOfExact _
   -- The étale objects over `ε(W)` which factor through `T`.
   let Sv₀ : Sieve εW := (Sieve.ofArrows (fun _ : Unit => T)
-    (fun _ => toImageOpen B S hS T)).pullback ((opensToSmallEtale B S hS).map (homOfLE hW))
-  have hSv₀ : Sv₀ ∈ topology B S hS εW :=
-    (topology B S hS).pullback_stable _ (ofArrows_toImageOpen_mem_topology B S hS T)
-  have key := fun ⦃Z : SmallEtale B S hS⦄ (g : Z ⟶ εW) (hg : Sv₀ g) =>
-    exists_coveringSieve_isFlat_opcycles_overMap_sliceAssociatedModule B S hS E E' eE' T a P
+    (fun _ => Stacks.AlgebraicGeometry.SmallEtale.toImageOpen B S hS T)).pullback ((Stacks.AlgebraicGeometry.SmallEtale.opensToSmallEtale B S hS).map (homOfLE hW))
+  have hSv₀ : Sv₀ ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B S hS εW :=
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).pullback_stable _ (Stacks.AlgebraicGeometry.SmallEtale.ofArrows_toImageOpen_mem_topology B S hS T)
+  have key := fun ⦃Z : Stacks.AlgebraicGeometry.SmallEtale B S hS⦄ (g : Z ⟶ εW) (hg : Sv₀ g) =>
+    Stacks.AlgebraicGeometry.SmallEtale.exists_coveringSieve_isFlat_opcycles_overMap_sliceAssociatedModule B S hS E E' eE' T a P
       hP hPa α₀ hα₀ K' eK' W R hR α hα hK' g
       ((Sieve.mem_ofArrows_iff _ _ _).1 hg).choose_spec.choose
   choose SZ hSZ hflatZ using key
   let Sv : Sieve εW := Sieve.bind Sv₀.arrows (fun Z g hg => SZ g hg)
-  have hSv : Sv ∈ topology B S hS εW :=
-    (topology B S hS).bind_covering hSv₀ (fun Z g hg => hSZ g hg)
-  let N := (opensRestrictionSection S W).obj (R.opcycles a)
-  refine Stacks.SheafOfModules.isFlat_of_iso_freeUniverse (X := S.zariskiRingedSite.over W)
-    ((opensRestrictionSectionIso S W).app (R.opcycles a))
-    (isFlat_over_of_isFlat_over_associatedModule B S hS N W Sv hSv ?_)
+  have hSv : Sv ∈ Stacks.AlgebraicGeometry.SmallEtale.topology B S hS εW :=
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).bind_covering hSv₀ (fun Z g hg => hSZ g hg)
+  let N := (Stacks.AlgebraicGeometry.SmallEtale.opensRestrictionSection S W).obj (R.opcycles a)
+  refine Stacks.SheafOfModules.isFlat_of_iso_freeUniverse (X := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).over W)
+    ((Stacks.AlgebraicGeometry.SmallEtale.opensRestrictionSectionIso S W).app (R.opcycles a))
+    (Stacks.AlgebraicGeometry.SmallEtale.isFlat_over_of_isFlat_over_associatedModule B S hS N W Sv hSv ?_)
   intro Z' k hk
   obtain ⟨Z, f, g, hg, hf, rfl⟩ := hk
-  let G := SheafOfModules.overMap.{u} (structureSheaf B S hS) g
+  let G := SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g
   let LC := L.mapHomologicalComplex (ComplexShape.up ℤ)
   let i₁ : ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj (LC.obj R)).opcycles a ≅
       G.obj (L.obj (R.opcycles a)) :=
     ShortComplex.mapOpcyclesIso ((LC.obj R).sc a) G ≪≫
       G.mapIso (ShortComplex.mapOpcyclesIso (R.sc a) L)
-  let i₂ : L.obj (R.opcycles a) ≅ ((associatedModule B S hS).obj N).over εW :=
-    L.mapIso ((opensRestrictionSectionIso S W).app (R.opcycles a)).symm ≪≫
-      (associatedModuleOverIso B S hS W).app N
-  let i₃ := (Stacks.SheafOfModules.overMapCompIso (structureSheaf B S hS) g f).app
-    (((associatedModule B S hS).obj N).over εW)
-  let i₄ := (SheafOfModules.overFunctorMap.{u} (structureSheaf B S hS) (f ≫ g)).app
-    ((associatedModule B S hS).obj N)
+  let i₂ : L.obj (R.opcycles a) ≅ ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj N).over εW :=
+    L.mapIso ((Stacks.AlgebraicGeometry.SmallEtale.opensRestrictionSectionIso S W).app (R.opcycles a)).symm ≪≫
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOverIso B S hS W).app N
+  let i₃ := (Stacks.SheafOfModules.overMapCompIso (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) g f).app
+    (((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj N).over εW)
+  let i₄ := (SheafOfModules.overFunctorMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) (f ≫ g)).app
+    ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj N)
   exact Stacks.SheafOfModules.isFlat_of_iso_freeUniverse (X := Es.over Z')
-    ((SheafOfModules.overMap.{u} (structureSheaf B S hS) f).mapIso (i₁ ≪≫ G.mapIso i₂) ≪≫
+    ((SheafOfModules.overMap.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS) f).mapIso (i₁ ≪≫ G.mapIso i₂) ≪≫
       i₃ ≪≫ i₄) (hflatZ g hg f hf)
 
 /-! ### The Zariski side: flat opcycles give strictly perfect models -/
@@ -359,15 +359,15 @@ variable (S : Scheme.{u})
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 /-- The restriction along an arrow of the small Zariski site is exact. -/
-local instance zariskiOverMapPreservesFiniteLimits {W W' : S.Opens} (f : W' ⟶ W) :
+local instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiOverMapPreservesFiniteLimits {W W' : S.Opens} (f : W' ⟶ W) :
     PreservesFiniteLimits (SheafOfModules.overMap.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) f) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O) f) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteLimits f
 
 /-- The restriction along an arrow of the small Zariski site is exact. -/
-local instance zariskiOverMapPreservesFiniteColimits {W W' : S.Opens} (f : W' ⟶ W) :
+local instance _root_.Stacks.AlgebraicGeometry.SmallEtale.zariskiOverMapPreservesFiniteColimits {W W' : S.Opens} (f : W' ⟶ W) :
     PreservesFiniteColimits (SheafOfModules.overMap.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) f) :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O) f) :=
   Stacks.SheafOfModules.LocalCokernel.overMap_preservesFiniteColimits f
 
 /-- **Flat lowest opcycles make a strictly perfect approximation a local model.** Let `W` be an
@@ -380,23 +380,23 @@ Stacks 08FD makes the opcycles, which are of finite presentation (Stacks 0H98), 
 of a finite free module locally; there `τ_{≥ a}R` is strictly perfect and represents `K'`, and
 Stacks 08FR turns that derived isomorphism into a quasi-isomorphism of complexes locally. This
 is the end of the proof of Stacks 08G7, with the flatness obtained otherwise. -/
-theorem exists_strictlyPerfect_model_of_isFlat_opcycles (W : S.Opens)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_strictlyPerfect_model_of_isFlat_opcycles (W : S.Opens)
     {R K' : CochainComplex (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O).over W)) ℤ}
-    (hR : IsStrictlyPerfect _ R) (α : R ⟶ K') (a : ℤ)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O).over W)) ℤ}
+    (hR : Stacks.IsStrictlyPerfect _ R) (α : R ⟶ K') (a : ℤ)
     (hα : ∀ i, a ≤ i → IsIso (HomologicalComplex.homologyMap α i))
     (hK' : ∀ i, i < a → IsZero (K'.homology i))
-    (hflat : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
-      (O := (S.zariskiRingedSite.over W).O) (R.opcycles a))
+    (hflat : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
+      (O := ((Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).over W).O) (R.opcycles a))
     (x : ↥S) (hx : x ∈ W) :
     ∃ (W'' : S.Opens) (f : W'' ⟶ W), x ∈ W'' ∧
       ∃ P : CochainComplex (SheafOfModules.{u}
-          ((Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O).over W'')) ℤ,
-        IsStrictlyPerfect _ P ∧
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O).over W'')) ℤ,
+        Stacks.IsStrictlyPerfect _ P ∧
         ∃ q : P ⟶ ((SheafOfModules.overMap.{u}
-            (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) f).mapHomologicalComplex
+            (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O) f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K', QuasiIso q := by
-  let X := S.zariskiRingedSite
+  let X := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S)
   let R₀ := Stacks.SheafOfModules.Tensor.ringSheaf X.O
   open Stacks.SheafOfModules.DerivedTensorProduct in
   obtain ⟨S₁, hS₁, h₁⟩ :=
@@ -414,20 +414,20 @@ theorem exists_strictlyPerfect_model_of_isFlat_opcycles (W : S.Opens)
   have : F.Additive := ⟨by intros; ext; rfl⟩
   have : F.PreservesHomology := Functor.preservesHomologyOfExact _
   let Y : CochainComplex (SheafOfModules.{u} (R₀.over W')) ℤ := FC.obj R
-  have hRf : IsStrictlyPerfect (R₀.over W') Y :=
+  have hRf : Stacks.IsStrictlyPerfect (R₀.over W') Y :=
     Stacks.SheafOfModules.isStrictlyPerfect_restrictComplexAlong_general R₀ f hR
-  have hP₁ : IsStrictlyPerfect (R₀.over W') (Y.truncGE a) :=
-    SheafOfModules.isStrictlyPerfect_truncGE_general hRf a
-      (IsDirectSummandOfFiniteFree.of_iso _ (ShortComplex.mapOpcyclesIso (R.sc a) F) hsum)
+  have hP₁ : Stacks.IsStrictlyPerfect (R₀.over W') (Y.truncGE a) :=
+    Stacks.SheafOfModules.isStrictlyPerfect_truncGE_general hRf a
+      (Stacks.IsDirectSummandOfFiniteFree.of_iso _ (ShortComplex.mapOpcyclesIso (R.sc a) F) hsum)
   let : HasDerivedCategory (SheafOfModules.{u} (R₀.over W')) := HasDerivedCategory.standard _
   have : (DerivedCategory.Q.obj (FC.obj K')).IsGE a := (DerivedCategory.isGE_iff _ _).2
     fun i hi => (F.map_isZero (hK' i hi)).of_iso
       ((DerivedCategory.homologyFunctorFactors _ i).app (FC.obj K') ≪≫
         ShortComplex.mapHomologyIso (K'.sc i) F)
-  obtain ⟨e⟩ := CochainComplex.exists_iso_Q_truncGE_of_isIso_homologyMap a (FC.map α)
-    fun i hi => AlgebraicGeometry.RingedSite.isIso_homologyMap_map F α i (hα i hi)
+  obtain ⟨e⟩ := Stacks.CochainComplex.exists_iso_Q_truncGE_of_isIso_homologyMap a (FC.map α)
+    fun i hi => Stacks.AlgebraicGeometry.RingedSite.isIso_homologyMap_map F α i (hα i hi)
   obtain ⟨S₂, hS₂, h₂⟩ :=
-    AlgebraicGeometry.RingedSite.exists_coveringSieve_quasiIso_of_derivedIso_general X W' hP₁ e
+    Stacks.AlgebraicGeometry.RingedSite.exists_coveringSieve_quasiIso_of_derivedIso_general X W' hP₁ e
   obtain ⟨W'', g, hg, hxW''⟩ := ((Opens.mem_grothendieckTopology _).1 hS₂) x hxW'
   obtain ⟨β, hβ⟩ := h₂ g hg
   refine ⟨W'', g ≫ f, hxW'', _,
@@ -446,32 +446,32 @@ section Converse
 /-- **A strictly perfect local model at every point.** If `ε^*E` is perfect and `K` represents
 `E`, every point of an open `U` of `S` has an open neighbourhood `W ≤ U` over which `K` receives
 a quasi-isomorphism from a strictly perfect complex. -/
-theorem exists_local_model_of_isPerfect_associatedModule
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.exists_local_model_of_isPerfect_associatedModule
     (E : DerivedCategory (SheafOfModules.{u} S.ringCatSheaf))
-    (hE : (smallEtaleRingedSite B S hS).IsPerfect
-      ((associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E))
+    (hE : (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS).IsPerfect
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleOfSheaf B S hS).mapDerivedCategory.obj E))
     (K : CochainComplex (SheafOfModules.{u} S.ringCatSheaf) ℤ)
     (eK : DerivedCategory.Q.obj K ≅ E) (U : S.Opens) (x : ↥S) (hx : x ∈ U) :
     ∃ W : S.Opens, W ≤ U ∧ x ∈ W ∧
       ∃ P : CochainComplex (SheafOfModules.{u}
-          ((Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O).over W)) ℤ,
-        IsStrictlyPerfect _ P ∧
-        ∃ q : P ⟶ S.zariskiRingedSite.restrictComplex K W, QuasiIso q := by
-  let Zs := S.zariskiRingedSite
+          ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O).over W)) ℤ,
+        Stacks.IsStrictlyPerfect _ P ∧
+        ∃ q : P ⟶ (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex K W, QuasiIso q := by
+  let Zs := (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S)
   let R₀ := Stacks.SheafOfModules.Tensor.ringSheaf Zs.O
   let : HasDerivedCategory.{d} (SheafOfModules.{u} R₀) :=
     ‹HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf)›
   obtain ⟨E', hE', ⟨eE'⟩⟩ := hE
   obtain ⟨T, a, P₀, hTU, hxT, hP₀, hP₀a, ⟨α₀, hα₀⟩, hvan⟩ :=
-    exists_etale_model_of_isPerfectComplex B S hS E E' hE' eE' U x hx
+    Stacks.AlgebraicGeometry.SmallEtale.exists_etale_model_of_isPerfectComplex B S hS E E' hE' eE' U x hx
   -- An `(a - 1)`-pseudo-coherent representative of `E`, Stacks 08HE (2) ⇒ (1).
-  obtain ⟨K', hK', ⟨eK'⟩⟩ := associatedModuleToPseudoCoherent B S hS E (a - 1)
-    (AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isPerfect_general
-      (smallEtaleRingedSite B S hS) ⟨E', hE', ⟨eE'⟩⟩ (a - 1))
-  obtain ⟨Sp, hSp, hmod⟩ := hK' (imageOpen B S hS T)
+  obtain ⟨K', hK', ⟨eK'⟩⟩ := Stacks.AlgebraicGeometry.SmallEtale.associatedModuleToPseudoCoherent B S hS E (a - 1)
+    (Stacks.AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_isPerfect_general
+      (Stacks.AlgebraicGeometry.smallEtaleRingedSite B S hS) ⟨E', hE', ⟨eE'⟩⟩ (a - 1))
+  obtain ⟨Sp, hSp, hmod⟩ := hK' (Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T)
   obtain ⟨V, f, ⟨W₁, h, g, hg, rfl⟩, hxV⟩ := (Opens.mem_grothendieckTopology _).1 hSp x hxT
   obtain ⟨R, hR, α, hα, -⟩ := hmod g hg
-  have hW₁ : W₁ ≤ imageOpen B S hS T := leOfHom g
+  have hW₁ : W₁ ≤ Stacks.AlgebraicGeometry.SmallEtale.imageOpen B S hS T := leOfHom g
   -- The cohomology of `K'` vanishes below `a` over `W₁`.
   have hK'van : ∀ i, i < a → IsZero ((K'.homology i).over W₁) := by
     intro i hi
@@ -482,10 +482,10 @@ theorem exists_local_model_of_isPerfect_associatedModule
       ((SheafOfModules.overFunctor.{u} R₀ W₁).mapIso e₀)
   have hα' : ∀ i, a ≤ i → IsIso (HomologicalComplex.homologyMap α i) :=
     fun i hi => hα i (by omega)
-  have hflat := isFlat_opcycles_of_etale_model B S hS E E' eE' T a P₀ hP₀ hP₀a α₀ hα₀ K' eK'
+  have hflat := Stacks.AlgebraicGeometry.SmallEtale.isFlat_opcycles_of_etale_model B S hS E E' eE' T a P₀ hP₀ hP₀a α₀ hα₀ K' eK'
     W₁ hW₁ R hR α hα' hK'van
-  obtain ⟨W₂, f₂, hxW₂, P₂, hP₂, q₂, hq₂⟩ := exists_strictlyPerfect_model_of_isFlat_opcycles S W₁
-    hR α a hα' (fun i hi => (hK'van i hi).of_iso (restrictComplexHomologyIso S W₁ K' i)) hflat
+  obtain ⟨W₂, f₂, hxW₂, P₂, hP₂, q₂, hq₂⟩ := Stacks.AlgebraicGeometry.SmallEtale.exists_strictlyPerfect_model_of_isFlat_opcycles S W₁
+    hR α a hα' (fun i hi => (hK'van i hi).of_iso (Stacks.AlgebraicGeometry.SmallEtale.restrictComplexHomologyIso S W₁ K' i)) hflat
     x (leOfHom h hxV)
   -- Pass from the representative `K'` to `K`.
   let : HasDerivedCategory (SheafOfModules.{u} (R₀.over W₂)) := HasDerivedCategory.standard _
@@ -499,7 +499,7 @@ theorem exists_local_model_of_isPerfect_associatedModule
       (o₂.mapDerivedCategoryFactors.app K').symm ≪≫
       o₂.mapDerivedCategory.mapIso (eK' ≪≫ eK.symm) ≪≫ o₂.mapDerivedCategoryFactors.app K
   obtain ⟨S₃, hS₃, h₃⟩ :=
-    AlgebraicGeometry.RingedSite.exists_coveringSieve_quasiIso_of_derivedIso_general Zs W₂ hP₂ e
+    Stacks.AlgebraicGeometry.RingedSite.exists_coveringSieve_quasiIso_of_derivedIso_general Zs W₂ hP₂ e
   obtain ⟨W, f₃, hf₃, hxW⟩ := (Opens.mem_grothendieckTopology _).1 hS₃ x hxW₂
   obtain ⟨β, hβ⟩ := h₃ f₃ hf₃
   refine ⟨W, (leOfHom f₃).trans ((leOfHom f₂).trans (hW₁.trans hTU)), hxW, _,
@@ -514,10 +514,10 @@ end LocalModel
 
 section Statement
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
-  [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
+  [HasDerivedCategory.{d'} (SheafOfModules.{u} (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf B S hS))]
 
 /-- **The converse direction of Stacks 08HG**: if `ε^*E` is a perfect object of `D(𝒪_étale)`
 then `E` is a perfect object of `D(𝒪_S)`.
@@ -525,25 +525,25 @@ then `E` is a perfect object of `D(𝒪_S)`.
 Every point of every open of `S` has a neighbourhood carrying a strictly perfect model of a fixed
 representative of `E` (`exists_local_model_of_isPerfect_associatedModule`), which is the
 definition of perfectness, Stacks 08G5. -/
-theorem isPerfectZariski_of_isPerfectSmallEtale
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isPerfectZariski_of_isPerfectSmallEtale
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
-    (hE : IsPerfectSmallEtale B S hS E) : IsPerfectZariski S E := by
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
+    (hE : Stacks.AlgebraicGeometry.SmallEtale.IsPerfectSmallEtale B S hS E) : Stacks.AlgebraicGeometry.SmallEtale.IsPerfectZariski S E := by
   let : HasDerivedCategory.{d} (SheafOfModules.{u} S.ringCatSheaf) :=
     ‹HasDerivedCategory.{d} (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))›
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O))›
   obtain ⟨K, eK⟩ : Σ' K : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ℤ,
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) ℤ,
       DerivedCategory.Q.obj K ≅ E :=
     ⟨DerivedCategory.Q.objPreimage E, DerivedCategory.Q.objObjPreimageIso E⟩
   refine ⟨K, fun U => ⟨fun W _ => ∃ P : CochainComplex (SheafOfModules.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O).over W)) ℤ,
-        IsStrictlyPerfect _ P ∧
-        ∃ q : P ⟶ S.zariskiRingedSite.restrictComplex K W, QuasiIso q, ?_,
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O).over W)) ℤ,
+        Stacks.IsStrictlyPerfect _ P ∧
+        ∃ q : P ⟶ (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).restrictComplex K W, QuasiIso q, ?_,
       fun W _ hW => hW⟩, ⟨eK⟩⟩
   refine (Opens.mem_grothendieckTopology _).2 fun x hx => ?_
   obtain ⟨W, hWU, hxW, hmodel⟩ :=
-    exists_local_model_of_isPerfect_associatedModule B S hS E hE K eK U x hx
+    Stacks.AlgebraicGeometry.SmallEtale.exists_local_model_of_isPerfect_associatedModule B S hS E hE K eK U x hx
   exact ⟨W, homOfLE hWU, ⟨W, 𝟙 W, homOfLE hWU, hmodel, Category.id_comp _⟩, hxW⟩
 
 /-- **Stacks 08HG.** Let `S` be a scheme and `E` an object of `D(𝒪_S)`. Then `E` is a perfect
@@ -556,12 +556,12 @@ Perfectness on either side is Stacks 08G5. The direction `E` perfect ⟹ `ε^*E`
 `AlgebraicGeometry.SmallEtale.perfectToAssociatedModule_of_slice_exact`; the converse is
 `AlgebraicGeometry.SmallEtale.isPerfectZariski_of_isPerfectSmallEtale`. -/
 @[stacks 08HG]
-theorem isPerfectZariski_iff_isPerfectSmallEtale
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isPerfectZariski_iff_isPerfectSmallEtale
     (E : DerivedCategory (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) :
-    IsPerfectZariski S E ↔ IsPerfectSmallEtale B S hS E :=
-  ⟨perfectToAssociatedModule_of_slice_exact B S hS E,
-    isPerfectZariski_of_isPerfectSmallEtale B S hS E⟩
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S).O))) :
+    Stacks.AlgebraicGeometry.SmallEtale.IsPerfectZariski S E ↔ Stacks.AlgebraicGeometry.SmallEtale.IsPerfectSmallEtale B S hS E :=
+  ⟨Stacks.AlgebraicGeometry.SmallEtale.perfectToAssociatedModule_of_slice_exact B S hS E,
+    Stacks.AlgebraicGeometry.SmallEtale.isPerfectZariski_of_isPerfectSmallEtale B S hS E⟩
 
 end Statement
 

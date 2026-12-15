@@ -123,7 +123,7 @@ compatibility with the homogeneous scalar actions of `twistedSectionsGModule` an
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj
   (associatedModuleSheaf twistSheafOfModules twistingSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjShiftedSections
   (shiftedSectionsComponent shiftedModuleGlobalSections globalSectionsModuleMap

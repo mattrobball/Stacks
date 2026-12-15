@@ -61,11 +61,11 @@ variable {X Y : Scheme.{u}}
 This is Stacks Project, Tag 04DZ read on `Stacks.EtaleCohomology.smallEtaleBaseChange`, which is
 by definition the functor the tag is proved about. -/
 theorem smallEtaleBaseChange_isEquivalence_of_universalHomeomorphism (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : (smallEtaleBaseChange f).IsEquivalence := by
+    [AlgebraicGeometry.UniversalHomeomorphism f] : (smallEtaleBaseChange f).IsEquivalence := by
   obtain ⟨hint, hinj, hsurj⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp inferInstance
   have : IsIntegralHom f := hint
-  have : UniversallyInjective f := hinj
+  have : AlgebraicGeometry.UniversallyInjective f := hinj
   have : Surjective f := hsurj
   have h := Stacks.Etale.etalePullback_isEquivalence f
   exact h
@@ -85,14 +85,14 @@ well.",
   sga "1 IX 4.10",
   sga "4 XIV 1.11" "more general",
   sga "4½ Th_finitude 2.7" "more general"]
-theorem smallEtaleSite_iso_of_universalHomeomorphism (f : X ⟶ Y) [UniversalHomeomorphism f] :
+theorem smallEtaleSite_iso_of_universalHomeomorphism (f : X ⟶ Y) [AlgebraicGeometry.UniversalHomeomorphism f] :
     (smallEtaleBaseChange f).IsEquivalence ∧
       ∀ (V : Y.Etale) (S : Sieve V),
         S.functorPushforward (smallEtaleBaseChange f) ∈
             smallEtaleTopology X ((smallEtaleBaseChange f).obj V) ↔
           S ∈ smallEtaleTopology Y V := by
   have hsurj : Surjective f :=
-    ((universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
+    ((AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
       inferInstance).2.2
   have : Surjective f := hsurj
   exact ⟨smallEtaleBaseChange_isEquivalence_of_universalHomeomorphism f,

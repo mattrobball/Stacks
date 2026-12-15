@@ -35,9 +35,10 @@ neither Lemma 00SU nor a Noetherian base.
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- For `R`-algebras `A` and `B → C`, the square `B → C`, `A ⊗_R B → A ⊗_R C` is a pushout:
@@ -297,3 +298,4 @@ theorem Algebra.Syntomic.exists_stage_tensorProduct
       letI := (Algebra.TensorProduct.map (AlgHom.id (A i₀) (A i)) φ₀).toRingHom.toAlgebra
       Algebra.Syntomic (A i ⊗[A i₀] B₀) (A i ⊗[A i₀] C₀) :=
   (Algebra.TensorProduct.exists_stage_of_directed_aux a ρ hρ hρs hρz φ₀ hfp).2 h
+end Stacks

@@ -33,7 +33,9 @@ proof is irrelevant, these identities rewrite against any other proof of the sam
 
 @[expose] public section
 
+namespace Stacks
 namespace Module.FiniteLength
+open scoped _root_.Module
 
 universe u v
 
@@ -112,3 +114,4 @@ public theorem toAdd_unzero_ordFrac_neg_one_pow (k : ℕ) :
     show ((-1 : K) ^ k) * ((-1 : K) ^ k) = 1 from by rw [← mul_pow]; norm_num, map_one]
 
 end Module.FiniteLength
+end Stacks

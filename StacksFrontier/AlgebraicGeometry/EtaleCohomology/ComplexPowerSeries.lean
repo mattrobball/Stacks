@@ -296,7 +296,7 @@ private theorem kummer_canonicalMap_injective
   have : FaithfulSMul R (Stacks.KummerExtension.K1 K t n) :=
     (faithfulSMul_iff_algebraMap_injective _ _).mpr
       (algebraMap_injective_of_isFractionRing R K _)
-  have hi : IsIntegral R (Stacks.KummerExtension.piRoot K t n) :=
+  have hi : _root_.IsIntegral R (Stacks.KummerExtension.piRoot K t n) :=
     ⟨Stacks.KummerExtension.kummerPolyA t n, Stacks.KummerExtension.kummerPolyA_monic t n hn,
       Stacks.KummerExtension.kummerPolyA_eval_piRoot K t n⟩
   rw [injective_iff_map_eq_zero]

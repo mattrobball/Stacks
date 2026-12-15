@@ -28,13 +28,15 @@ This is the chart-level step of the essential surjectivity of Stacks 07WN.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Stack.ThickeningPushout
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Gluing two scheme charts over a thickening-and-affine pushout, inside the site.** Let
 `i : X ⟶ X'` be a thickening and `f : X ⟶ Y` an affine morphism of objects of the big fppf site
@@ -45,7 +47,7 @@ with a morphism `q : P ⟶ Y'` restricting to `t` and `t'`, both comparison squa
 theorem exists_gluedChart {X X' Y Y' : BigFppfOver B S hS}
     {i : X ⟶ X'} {f : X ⟶ Y} {a : X' ⟶ Y'} {b : Y ⟶ Y'}
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
-    [IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
+    [AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map f)]
     (hpo : IsPushout ((BigFppfOver.toScheme B S hS).map i)
       ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map a)
       ((BigFppfOver.toScheme B S hS).map b))
@@ -63,16 +65,16 @@ theorem exists_gluedChart {X X' Y Y' : BigFppfOver B S hS}
         ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map a) ∧
       IsPullback ((BigFppfOver.toScheme B S hS).map u₂) ((BigFppfOver.toScheme B S hS).map t)
         ((BigFppfOver.toScheme B S hS).map q) ((BigFppfOver.toScheme B S hS).map b) ∧
-      (Smooth ((BigFppfOver.toScheme B S hS).map t) →
-        Smooth ((BigFppfOver.toScheme B S hS).map t') →
-          Smooth ((BigFppfOver.toScheme B S hS).map q)) ∧
-      (Flat ((BigFppfOver.toScheme B S hS).map t) →
-        Flat ((BigFppfOver.toScheme B S hS).map t') →
-          Flat ((BigFppfOver.toScheme B S hS).map q)) ∧
+      (AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map t) →
+        AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map t') →
+          AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map q)) ∧
+      (AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t) →
+        AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t') →
+          AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)) ∧
       (Function.Surjective ((BigFppfOver.toScheme B S hS).map t) →
         Function.Surjective ((BigFppfOver.toScheme B S hS).map q)) := by
   set Φ := BigFppfOver.toScheme B S hS
-  have : IsAffineHom (Φ.map g) := MorphismProperty.of_isPullback hg.flip inferInstance
+  have : AlgebraicGeometry.IsAffineHom (Φ.map g) := MorphismProperty.of_isPullback hg.flip inferInstance
   obtain ⟨P, u₁, u₂, hP⟩ := Space.C1573.exists_isPushout_toScheme_of_isThickening B S hS k g
     (Stacks.Thickenings.isThickening_of_isPullback hk hi)
   have hw : Φ.map k ≫ (Φ.map t' ≫ Φ.map a) = Φ.map g ≫ (Φ.map t ≫ Φ.map b) := by
@@ -103,6 +105,7 @@ theorem exists_gluedChart {X X' Y Y' : BigFppfOver B S hS}
       hq₂').2 ⟨ht, ht'⟩, fun ht y ↦ ?_⟩
   obtain ⟨z, rfl⟩ := (Stacks.Pushout.isThickening_of_isPushout_of_isThickening hpo hi).2 y
   obtain ⟨v, rfl⟩ := ht z
-  exact ⟨Φ.map u₂ v, by rw [← Scheme.Hom.comp_apply, hq₂', Scheme.Hom.comp_apply]⟩
+  exact ⟨Φ.map u₂ v, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hq₂', AlgebraicGeometry.Scheme.Hom.comp_apply]⟩
 
 end AlgebraicGeometry.Stack.ThickeningPushout
+end Stacks

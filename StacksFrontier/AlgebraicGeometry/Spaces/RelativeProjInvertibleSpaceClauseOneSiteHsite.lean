@@ -35,9 +35,10 @@ are compared.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -46,6 +47,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
   AlgebraicGeometry.Space.SmallEtale.instWEqualsLocallyBijective
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -73,20 +75,20 @@ its Zariski reading (the fourth factor of `…RelativeProjSituation.fibrePsiSour
 the unit law `(𝟙)^* ≅ 𝟭` of Stacks 03LU, is the comparison `(𝟙)^*(f ∘ x)^* ≅ (𝟙 ≫ (f ∘ x))^*` at
 `𝒜_d`, the transport along `𝟙 ≫ (f ∘ x) = f ∘ x` and `ζ`. -/
 theorem targetSquareSite_hsite :
-    type_of% ((fun (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    type_of% ((fun (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y)
         (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Y))
-        (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite) (T : BigFppfOver B S hS)
+        (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (T : BigFppfOver B S hS)
         (x : yoneda.obj T ⟶ X.obj) (n : ℤ) =>
       modulePullback_map_comp_idIso_app_hom_comp_id_eqToHom (pointHom (x ≫ f.hom)) (A.piece n)
         (zariskiReadingQuasicoherentIso T _
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA (x ≫ f.hom) n)))
       s.site s.base s.containsBase X s.space f s.shrink.algebra s.shrink.isQuasicoherent W
       (locusPoint w) (d : ℤ)) :=
-  (fun (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (fun (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y)
       (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS Y))
-      (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite) (T : BigFppfOver B S hS)
+      (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n))) (T : BigFppfOver B S hS)
       (x : yoneda.obj T ⟶ X.obj) (n : ℤ) =>
     modulePullback_map_comp_idIso_app_hom_comp_id_eqToHom (pointHom (x ≫ f.hom)) (A.piece n)
       (zariskiReadingQuasicoherentIso T _
@@ -97,3 +99,4 @@ theorem targetSquareSite_hsite :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

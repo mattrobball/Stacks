@@ -106,7 +106,7 @@ instance additive_layerToModules (b : ℤ) : (layerToModules C f b).Additive :=
 /-- The underlying module of an object of a dimension layer is coherent, at the spelling the
 cycle constructions use. -/
 theorem isCoherent_layerToModules (b : ℤ) (A : CoherentModulesDimLE C f b) :
-    _root_.SheafOfModules.IsCoherent A.obj.obj :=
+    Root.SheafOfModules.IsCoherent A.obj.obj :=
   AlgebraicGeometry.CoherentAbelian.isCoherent_of_stacksIsCoherent A.obj.property
 
 /-- A short exact sequence of a dimension layer stays short exact in `𝒪_X`-modules. -/
@@ -133,11 +133,11 @@ theorem layerCycleOfLE_add (k : ℤ) {b : ℤ} ⦃S : ShortComplex (CoherentModu
     (h₂ : coherentModulesDimLE C f k S.X₂.obj) (h₃ : coherentModulesDimLE C f k S.X₃.obj) :
     layerCycleOfLE C f k S.X₂ h₂ =
       layerCycleOfLE C f k S.X₁ h₁ + layerCycleOfLE C f k S.X₃ h₃ := by
-  have i₁ : _root_.SheafOfModules.IsCoherent (S.map (layerToModules C f b)).X₁ :=
+  have i₁ : Root.SheafOfModules.IsCoherent (S.map (layerToModules C f b)).X₁ :=
     isCoherent_layerToModules C f b S.X₁
-  have i₂ : _root_.SheafOfModules.IsCoherent (S.map (layerToModules C f b)).X₂ :=
+  have i₂ : Root.SheafOfModules.IsCoherent (S.map (layerToModules C f b)).X₂ :=
     isCoherent_layerToModules C f b S.X₂
-  have i₃ : _root_.SheafOfModules.IsCoherent (S.map (layerToModules C f b)).X₃ :=
+  have i₃ : Root.SheafOfModules.IsCoherent (S.map (layerToModules C f b)).X₃ :=
     isCoherent_layerToModules C f b S.X₃
   exact cycleAssociatedToCoherentSheaf_add C f (S.map (layerToModules C f b))
     (shortExact_map_layerToModules C f b hS) k h₁ h₂ h₃
@@ -146,9 +146,9 @@ theorem layerCycleOfLE_add (k : ℤ) {b : ℤ} ⦃S : ShortComplex (CoherentModu
 theorem layerCycleOfLE_eq_of_iso (k : ℤ) {b : ℤ} {A B : CoherentModulesDimLE C f b} (e : A ≅ B)
     (hA : coherentModulesDimLE C f k A.obj) (hB : coherentModulesDimLE C f k B.obj) :
     layerCycleOfLE C f k A hA = layerCycleOfLE C f k B hB := by
-  have i₁ : _root_.SheafOfModules.IsCoherent ((layerToModules C f b).obj A) :=
+  have i₁ : Root.SheafOfModules.IsCoherent ((layerToModules C f b).obj A) :=
     isCoherent_layerToModules C f b A
-  have i₂ : _root_.SheafOfModules.IsCoherent ((layerToModules C f b).obj B) :=
+  have i₂ : Root.SheafOfModules.IsCoherent ((layerToModules C f b).obj B) :=
     isCoherent_layerToModules C f b B
   exact cycleAssociatedToCoherentSheaf_eq_of_iso C f ((layerToModules C f b).mapIso e) k hA hB
 
@@ -188,7 +188,7 @@ include hφψ hψφ
 /-- The `ZMod 2`-indexed cochain complex of `𝒪_X`-modules of a `(2, 1)`-periodic complex of a
 dimension layer. -/
 def layerPeriodicComplex : CochainComplex X.Modules (ZMod 2) :=
-  twoPeriodicObjectComplex ((layerToModules C f b).map φ) ((layerToModules C f b).map ψ)
+  CategoryTheory.twoPeriodicObjectComplex ((layerToModules C f b).map φ) ((layerToModules C f b).map ψ)
     (layerToModules_map_comp_eq_zero C f b hφψ) (layerToModules_map_comp_eq_zero C f b hψφ)
 
 /-- Every term of the cochain complex is the underlying module of `M`. -/
@@ -201,7 +201,7 @@ object `H⁰ = Ker φ / Im ψ` of the periodic complex. -/
 def layerPeriodicHomologyIsoZero :
     (layerPeriodicComplex C f φ ψ hφψ hψφ).homology 0 ≅
       (layerToModules C f b).obj (ShortComplex.mk ψ φ hψφ).homology :=
-  twoPeriodicObjectComplexHomologyIsoZero ((layerToModules C f b).map φ)
+  CategoryTheory.twoPeriodicObjectComplexHomologyIsoZero ((layerToModules C f b).map φ)
       ((layerToModules C f b).map ψ) (layerToModules_map_comp_eq_zero C f b hφψ)
       (layerToModules_map_comp_eq_zero C f b hψφ) ≪≫
     (ShortComplex.mk ψ φ hψφ).mapHomologyIso (layerToModules C f b)
@@ -211,7 +211,7 @@ object `H¹ = Ker ψ / Im φ` of the periodic complex. -/
 def layerPeriodicHomologyIsoOne :
     (layerPeriodicComplex C f φ ψ hφψ hψφ).homology 1 ≅
       (layerToModules C f b).obj (ShortComplex.mk φ ψ hφψ).homology :=
-  twoPeriodicObjectComplexHomologyIsoOne ((layerToModules C f b).map φ)
+  CategoryTheory.twoPeriodicObjectComplexHomologyIsoOne ((layerToModules C f b).map φ)
       ((layerToModules C f b).map ψ) (layerToModules_map_comp_eq_zero C f b hφψ)
       (layerToModules_map_comp_eq_zero C f b hψφ) ≪≫
     (ShortComplex.mk φ ψ hφψ).mapHomologyIso (layerToModules C f b)
@@ -237,15 +237,15 @@ theorem rationallyEquivalent_layerCycleOfLE_of_mk_eq (k : ℤ)
     layerPeriodicHomologyIsoZero C f φ ψ hφψ hψφ ≪≫ (layerToModules C f (k + 1)).mapIso e₁
   have iso₁ : (layerPeriodicComplex C f φ ψ hφψ hψφ).homology 1 ≅ A.obj.obj :=
     layerPeriodicHomologyIsoOne C f φ ψ hφψ hψφ ≪≫ (layerToModules C f (k + 1)).mapIso e₀
-  have hHk : ∀ (i : ZMod 2) (x : X), x ∈ _root_.SheafOfModules.supp
+  have hHk : ∀ (i : ZMod 2) (x : X), x ∈ SheafOfModules.supp
       ((layerPeriodicComplex C f φ ψ hφψ hψφ).homology i) →
       relativeDimension C.dimensionFunction f x ≤ k := by
     intro i x hx
     fin_cases i
     · exact relativeDimension_le_of_mem_supp C f B.obj.obj hB
-        (_root_.SheafOfModules.supp_eq_of_iso iso₀ ▸ hx)
+        (SheafOfModules.supp_eq_of_iso iso₀ ▸ hx)
     · exact relativeDimension_le_of_mem_supp C f A.obj.obj hA
-        (_root_.SheafOfModules.supp_eq_of_iso iso₁ ▸ hx)
+        (SheafOfModules.supp_eq_of_iso iso₁ ▸ hx)
   obtain ⟨c₀, c₁, d₀, d₁, hrat⟩ := rationallyEquivalent_cycles_of_twoPeriodicComplex C f
     M.obj.obj (layerPeriodicComplex C f φ ψ hφψ hψφ)
     (layerPeriodicComplexXIso C f φ ψ hφψ hψφ) k M.property hHk

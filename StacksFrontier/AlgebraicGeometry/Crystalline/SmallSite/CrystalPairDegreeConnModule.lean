@@ -27,6 +27,7 @@ stated for a `ConnModule`.
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -38,9 +39,10 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory AlgebraicGeometry Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Simplicial
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp] (Fc : QuasiCoherentCrystal S)
@@ -80,3 +82,4 @@ theorem crystalPairDegreeConnModule_complex (b : ℕ) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

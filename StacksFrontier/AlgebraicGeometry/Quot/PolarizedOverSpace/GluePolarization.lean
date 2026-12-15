@@ -39,20 +39,22 @@ polarization of `X/T`:
   left-hand side of Stacks 0E94.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
-  Scheme.Modules.pullback Space.representedSmallEtaleModuleEquivalence SmallEtale.restrictModule
+  AlgebraicGeometry.Scheme.Modules.pullback Space.representedSmallEtaleModuleEquivalence SmallEtale.restrictModule
 
 variable {B : BigFppfSite.{u}}
 
@@ -68,7 +70,7 @@ theorem isInvertibleModule_of_isRepresentedPolarized (X : RepresentedPolarizedOb
   exact Space.isInvertibleModule_of_iso
     ((Space.representedSmallEtaleModuleEquivalence B integerBase (hZ B)
         X.obj.base.left).functor.mapIso
-      (asIso ((_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction
+      (asIso ((SmallEtale.associatedModuleAdjunction
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B integerBase (hZ B)).obj X.obj.base.left)
         X.obj.base.left.left.property).counit.app ((etaleInverse X.obj.base).obj X.obj.fiber))) ≪≫
       (Space.representedSmallEtaleModuleEquivalence B integerBase (hZ B)
@@ -146,12 +148,12 @@ theorem isRelativelyAmple_baseChange_glueModule (U U' : Site B) (g : yoneda.obj 
         AlgebraicSpaces B integerBase (hZ B)) ⟶ glueTotal G) :=
     ObjectProperty.hom_ext _
       ((congrArg (· ≫ SpacesOverSpace.famToGlue (glueFamilies G) a) hy).trans he₁)
-  let ι : (Scheme.Modules.pullback (sch B eU.hom)).obj (zariskiPolarization B (G.obj a).obj.obj) ≅
+  let ι : (AlgebraicGeometry.Scheme.Modules.pullback (sch B eU.hom)).obj (zariskiPolarization B (G.obj a).obj.obj) ≅
       Space.baseChangeModule B integerBase (hZ B) (glueModule G) U' p :=
     Space.representedZariskiModulePullbackIso B integerBase (hZ B) eU.hom
         (Space.relativelyRepresentable_yoneda_map B integerBase (hZ B) eU.hom)
         (chartModule G a) hP.quasicoherent ≪≫
-      (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+      (SmallEtale.restrictModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B integerBase (hZ B)).obj U') U'.left.property).mapIso
         ((Space.representedSmallEtaleModuleEquivalence B integerBase (hZ B) U').inverse.mapIso
           ((Space.modulePullback B integerBase (hZ B)
@@ -183,3 +185,4 @@ def gluePolarized : PolarizedSpacesOver B T :=
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

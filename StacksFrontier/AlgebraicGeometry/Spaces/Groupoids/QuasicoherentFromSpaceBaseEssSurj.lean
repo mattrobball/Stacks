@@ -82,9 +82,10 @@ back.
 * [Stacks Project, Tag 04W6](https://stacks.math.columbia.edu/tag/04W6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -101,10 +102,11 @@ theorem iso_trans₃_hom {C : Type u₁} [Category.{v₁} C] {W X Y Z : C} (α :
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open QuasiCoherentDescent
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Unflattening and the canonical comparison of Stacks 04W5 -/
 
@@ -142,7 +144,7 @@ private theorem trans_hom_eq_unflatten (a b : X ⟶ Y) (φ : Y ⟶ Z) (h : a ≫
         ((modulePullbackCompIso B S hS b φ).app M).symm).hom =
       modulePullbackUnflatten φ (pullbackTransport M h) := by
   rw [modulePullbackUnflatten_eq, CategoryTheory.iso_trans₃_hom]
-  exact comp₃_congr rfl rfl rfl
+  exact CategoryTheory.comp₃_congr rfl rfl rfl
 
 /-- The canonical comparison of Stacks 04W5 of two inverse images, for two morphisms with equal
 composites to the base, is the unflattened transport along that equality. -/
@@ -370,7 +372,7 @@ variable {A : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS A)
 between the two transports along the equations of the lift. -/
 private theorem legTransition_eq' (a b : P ⟶ G.objects) (hab : a ≫ φ = b ≫ φ) :
     legTransition B S hS G φ hpb Z a b hab =
-      comp₃ (pullbackTransport Z.F.obj (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
+      CategoryTheory.comp₃ (pullbackTransport Z.F.obj (arrowLift_comp_target B S hS G φ hpb a b hab).symm)
         (transitionReindex B S hS Z.F.obj Z.alpha (arrowLift B S hS G φ hpb a b hab))
         (pullbackTransport Z.F.obj (arrowLift_comp_source B S hS G φ hpb a b hab)) :=
   rfl
@@ -392,13 +394,13 @@ theorem legTransition_comp_target_source (w : P ⟶ G.arrows)
       transitionReindex B S hS Z.F.obj Z.alpha w := by
   have key : ∀ (v : P ⟶ G.arrows), v = w →
       ∀ (e₁ : w ≫ G.target = v ≫ G.target) (e₂ : v ≫ G.source = w ≫ G.source),
-      comp₃ (pullbackTransport Z.F.obj e₁)
+      CategoryTheory.comp₃ (pullbackTransport Z.F.obj e₁)
           (transitionReindex B S hS Z.F.obj Z.alpha v) (pullbackTransport Z.F.obj e₂) =
         transitionReindex B S hS Z.F.obj Z.alpha w := by
     rintro v rfl e₁ e₂
     obtain rfl : e₁ = rfl := rfl
     obtain rfl : e₂ = rfl := rfl
-    simp [comp₃, pullbackTransport]
+    simp [CategoryTheory.comp₃, pullbackTransport]
   rw [legTransition_eq']
   exact key _ (arrowLift_unique B S hS G φ hpb hab w rfl rfl).symm _ _
 
@@ -797,3 +799,4 @@ end Final
 end AlgebraicGeometry.Space
 
 end
+end Stacks

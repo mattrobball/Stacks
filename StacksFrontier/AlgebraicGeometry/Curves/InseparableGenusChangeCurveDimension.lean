@@ -52,7 +52,7 @@ In dimension one the absence of embedded points is Cohen–Macaulayness ([Stacks
 
 open CategoryTheory TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (idealOfClosedSubscheme)
 open Stacks.RingTheory.HomogeneousQuotient (quotientGrading)
 open Stacks.ProjectiveChart (dehomCoeff subschemeChart chartQuotientEquiv
   isAffineOpen_subschemeChart)
@@ -65,40 +65,40 @@ universe u w
 /-- **A regular ring is Cohen–Macaulay.** Every localization at a prime is a regular local ring,
 and the depth of a regular local ring at its maximal ideal is its Krull dimension, by
 [Stacks, Tag 00NQ]. -/
-theorem isCohenMacaulayRing_of_isRegularRing (B : Type*) [CommRing B] [IsRegularRing B] :
-    IsCohenMacaulayRing B := by
-  rw [isCohenMacaulayRing_iff]
+theorem _root_.Stacks.isCohenMacaulayRing_of_isRegularRing (B : Type*) [CommRing B] [IsRegularRing B] :
+    Stacks.IsCohenMacaulayRing B := by
+  rw [Stacks.isCohenMacaulayRing_iff]
   intro q _
   let R := Localization.AtPrime q
   have hne : IsLocalRing.maximalIdeal R • (⊤ : Submodule R R) ≠ ⊤ := by
     simpa using (IsLocalRing.maximalIdeal.isMaximal R).ne_top
-  have hd : localRingDepth R =
-      Module.depth R (IsLocalRing.maximalIdeal R) R := by
-    rw [localRingDepth, Module.depth, ite_eq_right hne]
+  have hd : Stacks.localRingDepth R =
+      Stacks.Module.depth R (IsLocalRing.maximalIdeal R) R := by
+    rw [Stacks.localRingDepth, Stacks.Module.depth, ite_eq_right hne]
     exact le_antisymm (iSup_le fun s => le_iSup₂_of_le s.val s.property le_rfl)
       (iSup_le fun rs => iSup_le fun hrs => le_iSup_of_le ⟨rs, hrs⟩ le_rfl)
-  change (localRingDepth R : WithBot ℕ∞) = ringKrullDim R
+  change (Stacks.localRingDepth R : WithBot ℕ∞) = ringKrullDim R
   rw [hd]
   exact_mod_cast
-    (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).2
+    (Stacks.IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay R).2
 
 /-- **A regular scheme is Cohen–Macaulay**, [Stacks, Tag 02IS] implies [Stacks, Tag 02IO]. Each
 point has an affine open on which the ring of sections is regular, and a regular ring is
 Cohen–Macaulay. -/
 @[ega "IV 7.3.8", ega "IV 7.3.9" "(iv)"]
-theorem AlgebraicGeometry.isCohenMacaulay_of_isRegular {X : Scheme.{u}} (hX : IsRegular X) :
-    IsCohenMacaulay X := by
-  rw [isCohenMacaulay_iff]
+theorem _root_.Stacks.AlgebraicGeometry.isCohenMacaulay_of_isRegular {X : Scheme.{u}} (hX : Stacks.AlgebraicGeometry.IsRegular X) :
+    Stacks.AlgebraicGeometry.IsCohenMacaulay X := by
+  rw [Stacks.AlgebraicGeometry.isCohenMacaulay_iff]
   intro x
   obtain ⟨U, hx, hreg⟩ := hX x
-  exact ⟨U, hx, inferInstance, isCohenMacaulayRing_of_isRegularRing _⟩
+  exact ⟨U, hx, inferInstance, Stacks.isCohenMacaulayRing_of_isRegularRing _⟩
 
 /-! ### The dimension of an affine open, and `Proj` of a graded domain -/
 
 /-- **The dimension of an affine open is the Krull dimension of its ring of sections.** The affine
 open is homeomorphic to the spectrum of that ring. -/
 @[ega "IV 5.1.1" "more general"]
-theorem AlgebraicGeometry.topologicalKrullDim_coe_eq_ringKrullDim_of_isAffineOpen
+theorem _root_.Stacks.AlgebraicGeometry.topologicalKrullDim_coe_eq_ringKrullDim_of_isAffineOpen
     {X : Scheme.{u}} (U : X.Opens) (hU : IsAffineOpen U) :
     topologicalKrullDim (U : Set X) = ringKrullDim Γ(X, U) := by
   rw [← PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim]
@@ -107,7 +107,7 @@ theorem AlgebraicGeometry.topologicalKrullDim_coe_eq_ringKrullDim_of_isAffineOpe
 /-- **The zero ideal as a point of `Proj` of a graded domain.** It is a homogeneous prime, and it
 is a *relevant* one as soon as `Proj 𝒜` has any point at all, since the irrelevant ideal is then
 not contained in the zero ideal. -/
-def AlgebraicGeometry.projBot {A : Type u} {σ : Type w} [CommRing A] [SetLike σ A]
+def _root_.Stacks.AlgebraicGeometry.projBot {A : Type u} {σ : Type w} [CommRing A] [SetLike σ A]
     [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [_root_.GradedRing 𝒜] [IsDomain A]
     [Nonempty (AlgebraicGeometry.Proj 𝒜)] : ProjectiveSpectrum 𝒜 :=
   ⟨⊥, by simpa using (inferInstance : (⊥ : Ideal A).IsPrime), by
@@ -115,30 +115,30 @@ def AlgebraicGeometry.projBot {A : Type u} {σ : Type w} [CommRing A] [SetLike �
     exact fun h => x.not_irrelevant_le (h.trans bot_le)⟩
 
 /-- The homogeneous ideal of `AlgebraicGeometry.projBot 𝒜` is the zero ideal. -/
-@[simp] theorem AlgebraicGeometry.asHomogeneousIdeal_projBot {A : Type u} {σ : Type w}
+@[simp] theorem _root_.Stacks.AlgebraicGeometry.asHomogeneousIdeal_projBot {A : Type u} {σ : Type w}
     [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [_root_.GradedRing 𝒜]
     [IsDomain A] [Nonempty (AlgebraicGeometry.Proj 𝒜)] :
-    (AlgebraicGeometry.projBot 𝒜).asHomogeneousIdeal = ⊥ := rfl
+    (Stacks.AlgebraicGeometry.projBot 𝒜).asHomogeneousIdeal = ⊥ := rfl
 
 /-- **The zero ideal is the generic point of `Proj` of a graded domain**: every homogeneous prime
 contains it, so every point lies in the closure of that one. -/
-theorem AlgebraicGeometry.isGenericPoint_projBot {A : Type u} {σ : Type w} [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.isGenericPoint_projBot {A : Type u} {σ : Type w} [CommRing A]
     [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [_root_.GradedRing 𝒜] [IsDomain A]
     [Nonempty (AlgebraicGeometry.Proj 𝒜)] :
-    closure ({AlgebraicGeometry.projBot 𝒜} : Set (ProjectiveSpectrum 𝒜)) = Set.univ :=
+    closure ({Stacks.AlgebraicGeometry.projBot 𝒜} : Set (ProjectiveSpectrum 𝒜)) = Set.univ :=
   Set.eq_univ_of_forall fun x =>
-    (ProjectiveSpectrum.le_iff_mem_closure 𝒜 (AlgebraicGeometry.projBot 𝒜) x).mp
-      (show (AlgebraicGeometry.projBot 𝒜).asHomogeneousIdeal ≤ x.asHomogeneousIdeal from bot_le)
+    (ProjectiveSpectrum.le_iff_mem_closure 𝒜 (Stacks.AlgebraicGeometry.projBot 𝒜) x).mp
+      (show (Stacks.AlgebraicGeometry.projBot 𝒜).asHomogeneousIdeal ≤ x.asHomogeneousIdeal from bot_le)
 
 /-- **`Proj` of a nonempty graded domain is irreducible.** The zero ideal is a relevant
 homogeneous prime, hence a generic point by
 `AlgebraicGeometry.isGenericPoint_projBot`, and a space with a generic point is irreducible. -/
-theorem AlgebraicGeometry.irreducibleSpace_proj_of_isDomain {A : Type u} {σ : Type w} [CommRing A]
+theorem _root_.Stacks.AlgebraicGeometry.irreducibleSpace_proj_of_isDomain {A : Type u} {σ : Type w} [CommRing A]
     [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [_root_.GradedRing 𝒜] [IsDomain A]
     [Nonempty (AlgebraicGeometry.Proj 𝒜)] : IrreducibleSpace (AlgebraicGeometry.Proj 𝒜) := by
   refine (irreducibleSpace_def _).mpr ?_
   change IsIrreducible (Set.univ : Set (ProjectiveSpectrum 𝒜))
-  rw [← AlgebraicGeometry.isGenericPoint_projBot 𝒜]
+  rw [← Stacks.AlgebraicGeometry.isGenericPoint_projBot 𝒜]
   exact isIrreducible_singleton.closure
 
 namespace Stacks.Curves.InseparableGenus
@@ -278,7 +278,7 @@ Cohen–Macaulayness, by [Stacks, Tag 0BYB] for a closed subscheme of `𝐏²_k`
 Cohen–Macaulay because it is regular. -/
 theorem hasNoEmbeddedPoints_planeCubicCurve (k : Type u) [Field k] [ExpChar k 3] (a : k)
     (ha : ∀ b : k, b ^ 3 ≠ a) :
-    HasNoEmbeddedPoints (planeCubicCurve k a) :=
+    AlgebraicGeometry.HasNoEmbeddedPoints (planeCubicCurve k a) :=
   (AlgebraicGeometry.ProjectiveSpectrum.Proj.projectivePlane_isCohenMacaulay_iff_hasNoEmbeddedPoints
       k (planeCubicEmbedding k a)
       (forall_mem_irreducibleComponents_topologicalKrullDim_planeCubicCurve k a)).mp
@@ -300,8 +300,8 @@ be a field of characteristic three in which `a` is not a cube — such a pair ex
 Here the purely inseparable extension is `RatFunc k ⊆ curveFunctionField k a`. -/
 theorem planeCubicCurve_isRegular_and_genus_ne (k : Type u) [Field k] [ExpChar k 3] (a : k)
     (ha : ∀ b : k, b ^ 3 ≠ a) :
-    IsCurve k (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ∧
-      IsRegular (planeCubicCurve k a) ∧
+    AlgebraicGeometry.IsCurve k (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ∧
+      AlgebraicGeometry.IsRegular (planeCubicCurve k a) ∧
       (∃ f : planeCubicCurve k a ⟶
           AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin 2) k),
         ∀ (G : MvPolynomial (Fin 2) k) (d : ℕ),
@@ -312,9 +312,9 @@ theorem planeCubicCurve_isRegular_and_genus_ne (k : Type u) [Field k] [ExpChar k
               (MvPolynomial.homogeneousSubmodule (Fin 3) k) (coordProjHom k G)) ∧
       IsPurelyInseparable (RatFunc k) (curveFunctionField k a) ∧
       Module.finrank (RatFunc k) (curveFunctionField k a) = 3 ∧
-      genus (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) = 1 ∧
-      genus (projToSpecCoeff k 1) = 0 ∧
-      genus (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ≠ genus (projToSpecCoeff k 1) :=
+      AlgebraicGeometry.genus (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) = 1 ∧
+      AlgebraicGeometry.genus (projToSpecCoeff k 1) = 0 ∧
+      AlgebraicGeometry.genus (planeCubicEmbedding k a ≫ projToSpecCoeff k 2) ≠ AlgebraicGeometry.genus (projToSpecCoeff k 1) :=
   have := nonempty_planeCubicCurve k a
   isRegular_and_exists_coordProj_and_genus_ne a ha (planeCubicEmbedding k a)
     (hasNoEmbeddedPoints_planeCubicCurve k a ha)

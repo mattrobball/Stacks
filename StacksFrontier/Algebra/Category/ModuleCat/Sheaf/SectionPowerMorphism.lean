@@ -57,7 +57,7 @@ with the comparison `L^{⊗ n} ⊗ L ≅ L^{⊗ (n + 1)}` and multiplication doe
 
 namespace Stacks.SheafOfModules
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w
 

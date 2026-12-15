@@ -60,7 +60,7 @@ representative of a given morphism between open-subspace restrictions.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
-open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
+open _root_.Stacks.ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 namespace Stacks.SheafOfModules
 

@@ -146,7 +146,7 @@ public theorem sheafify_mul_one_one_comm
     (U : Cᵒᵖ) (s u : ((A.sheafify α).piece 1).val.obj U) :
     ((A.sheafify α).mul 1 1).app U s u = ((A.sheafify α).mul 1 1).app U u s := by
   have hid : A.sheafifyGen α (𝟙 (P 1)) = 𝟙 ((A.sheafify α).piece 1) :=
-    (sheafification α).map_id (P 1)
+    (_root_.PresheafOfModules.sheafification α).map_id (P 1)
   have h := A.pairwiseCommutes_sheafifyGen α (gen := 𝟙 (P 1)) hc
   rw [hid] at h
   exact h U s u
@@ -177,11 +177,11 @@ public lemma mulSheafHom_comm (i : ℤ)
           pieceSheaf A i ⨯ pieceSheaf A i ⟶ pieceSheaf A i ⨯ pieceSheaf A i) ≫
         mulSheafHom A i i =
       mulSheafHom A i i := by
-  refine hom_ext_sections fun V s ↦ ?_
-  have hs : s = Functor.prodObjMk ((sectionsFunctor K V).map prod.fst s)
-      ((sectionsFunctor K V).map prod.snd s) :=
-    (Functor.prodObjMk_map_fst_map_snd s).symm
-  rw [Functor.map_comp_apply, Functor.map_lift_apply, sections_mulSheafHom]
+  refine CategoryTheory.Sheaf.hom_ext_sections fun V s ↦ ?_
+  have hs : s = CategoryTheory.Functor.prodObjMk ((CategoryTheory.Sheaf.sectionsFunctor K V).map prod.fst s)
+      ((CategoryTheory.Sheaf.sectionsFunctor K V).map prod.snd s) :=
+    (CategoryTheory.Functor.prodObjMk_map_fst_map_snd s).symm
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, sections_mulSheafHom]
   conv_rhs => rw [hs]
   rw [sections_mulSheafHom]
   exact hc V _ _
@@ -210,11 +210,11 @@ public theorem transportMulApp_comm (i : ℤ)
     (X : Cᵒᵖ) (x y : (transportSections J Φ X).obj (pieceSheaf A i)) :
     transportMulApp J Φ A i i X x y = transportMulApp J Φ A i i X y x := by
   have hm := mulSheafHom_comm A i hc
-  change (transportSections J Φ X).map (mulSheafHom A i i) (Functor.prodObjMk x y) =
-    (transportSections J Φ X).map (mulSheafHom A i i) (Functor.prodObjMk y x)
+  change (transportSections J Φ X).map (mulSheafHom A i i) (CategoryTheory.Functor.prodObjMk x y) =
+    (transportSections J Φ X).map (mulSheafHom A i i) (CategoryTheory.Functor.prodObjMk y x)
   conv_lhs => rw [← hm]
-  rw [Functor.map_comp_apply, Functor.map_lift_apply, Functor.map_snd_prodObjMk,
-    Functor.map_fst_prodObjMk]
+  rw [Functor.map_comp_apply, CategoryTheory.Functor.map_lift_apply, CategoryTheory.Functor.map_snd_prodObjMk,
+    CategoryTheory.Functor.map_fst_prodObjMk]
 
 /-- **A transported sheaf of graded algebras inherits commutativity of the degree-`(1,1)`
 multiplication.** -/
@@ -292,7 +292,7 @@ namespace Stacks.Sheaves.GradedAlgebraPullback
 
 universe w v u
 
-variable {X Y : RingedSite.{u, v, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

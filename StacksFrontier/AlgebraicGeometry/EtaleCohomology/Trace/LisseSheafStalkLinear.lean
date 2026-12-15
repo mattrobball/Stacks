@@ -93,11 +93,11 @@ end Equivariant
 
 section SMul
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type) [CommRing Λ]
 
 /-- **Multiplication by `a` on a sheaf of modules over a commutative ring**, as an endomorphism of
 sheaves of modules on the site of Stacks 021B. -/
-def etaleModuleSheafSMul (F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) (a : Λ) :
+def etaleModuleSheafSMul (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) (a : Λ) :
     F ⟶ F :=
   ObjectProperty.homMk
     { app := fun _ => ModuleCat.ofHom (a • LinearMap.id)
@@ -108,20 +108,20 @@ def etaleModuleSheafSMul (F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u +
 /-- On underlying abelian sheaves, multiplication by `a` is the scalar operation `a` of the
 dictionary of Tag 0DV5 (3). -/
 theorem sheafCompose_forget₂_map_etaleModuleSheafSMul
-    (F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) (a : Λ) :
-    (sheafCompose (SmallEtale.topology B S hS)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) (a : Λ) :
+    (sheafCompose (AlgebraicGeometry.SmallEtale.topology B S hS)
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).map
         (etaleModuleSheafSMul B S hS Λ F a) =
-      (moduleSheafScalarFunctor (SmallEtale.topology B S hS) Λ F).map
+      (CategoryTheory.moduleSheafScalarFunctor (AlgebraicGeometry.SmallEtale.topology B S hS) Λ F).map
         (show SingleObj.star Λ ⟶ SingleObj.star Λ from a) := by
   ext U y
   rfl
 
 /-- On the stalk, multiplication by `a` induces multiplication by `a`. -/
-theorem etaleStalk_map_etaleModuleSheafSMul_apply (s : GeometricPoint S)
-    (F : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) (a : Λ)
-    (v : (etaleStalkPresheafFunctor B S hS s (ModuleCat.{u + 1} Λ)).obj F.obj) :
-    (colim.map (Functor.whiskerLeft ((Functor.Elements.π (geometricPointFiber B S hS s)).op)
+theorem etaleStalk_map_etaleModuleSheafSMul_apply (s : AlgebraicGeometry.GeometricPoint S)
+    (F : Sheaf (AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) (a : Λ)
+    (v : (AlgebraicGeometry.etaleStalkPresheafFunctor B S hS s (ModuleCat.{u + 1} Λ)).obj F.obj) :
+    (colim.map (Functor.whiskerLeft ((Functor.Elements.π (AlgebraicGeometry.geometricPointFiber B S hS s)).op)
       (etaleModuleSheafSMul B S hS Λ F a).hom)).hom v = a • v :=
   colimMap_smulNatEnd_apply _ a v
 
@@ -129,46 +129,46 @@ end SMul
 
 section Stalk
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   (Λ : Type) [CommRing Λ] [Finite Λ]
 
-local notation "𝔈" => finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ
+local notation "𝔈" => AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafEquivalence B X x Λ
 
 /-- The finite locally constant abelian sheaf underlying a finite type locally constant sheaf of
 `Λ`-modules, as an object of the source of the equivalence of Tag 0DV5 (2). -/
 abbrev finiteTypeLocallyConstantAbelian (F : ObjectProperty.FullSubcategory
-      (IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property))) :
+      (IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))) :
     (Stacks.ConstantSheaf.isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.obj X.property)).FullSubcategory :=
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).FullSubcategory :=
   ((Stacks.ConstantSheaf.finiteLocallyConstantModuleSheafScalarActionEquivalence
-    (SmallEtale.topology B X.obj X.property) Λ).functor.obj
-      ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj.obj
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ).functor.obj
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj.obj
     (SingleObj.star Λ)
 
 /-- **The stalk of a finite type locally constant sheaf of `Λ`-modules is the module that Tag 0DV5
 (3) attaches to it**, as abelian groups, along a path `t` from `s̄` to `x̄`. -/
-def finiteTypeLocallyConstantStalkAddEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (F : ObjectProperty.FullSubcategory
-      (IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property))) :
-    (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj ≃+
+def finiteTypeLocallyConstantStalkAddEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (F : ObjectProperty.FullSubcategory
+      (IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))) :
+    (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj ≃+
       ((𝔈).functor.obj F).obj.obj.obj.V :=
   (etaleStalkForget₂Iso B X.obj X.property s Λ F.obj).addCommGroupIsoToAddEquiv.trans
     ((finiteLocallyConstantAbelianStalkIso B X t).app
       (finiteTypeLocallyConstantAbelian B X Λ F)).addCommGroupIsoToAddEquiv
 
 /-- **The identification of the stalk is `Λ`-linear.** -/
-theorem finiteTypeLocallyConstantStalkAddEquiv_smul {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+theorem finiteTypeLocallyConstantStalkAddEquiv_smul {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (F : ObjectProperty.FullSubcategory
-      (IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property))) (a : Λ)
-    (v : (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj) :
+      (IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))) (a : Λ)
+    (v : (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj) :
     finiteTypeLocallyConstantStalkAddEquiv B X x Λ t F (a • v) =
       a • finiteTypeLocallyConstantStalkAddEquiv B X x Λ t F v := by
   let φ := etaleModuleSheafSMul B X.obj X.property Λ F.obj a
   let A := finiteTypeLocallyConstantAbelian B X Λ F
   let G := ((Stacks.ConstantSheaf.finiteLocallyConstantModuleSheafScalarActionEquivalence
-    (SmallEtale.topology B X.obj X.property) Λ).functor.obj
-      ((finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) Λ).functor.obj
+      ((AlgebraicGeometry.finiteTypeLocallyConstantModuleSheafBridge B X Λ).inverse.obj F)).obj
   let α : SingleObj.star Λ ⟶ SingleObj.star Λ := a
   have h0 := etaleStalk_map_etaleModuleSheafSMul_apply B X.obj X.property Λ s F.obj a v
   have h1 := ConcreteCategory.congr_hom
@@ -176,10 +176,10 @@ theorem finiteTypeLocallyConstantStalkAddEquiv_smul {s : GeometricPoint X.obj}
   have h2 := ConcreteCategory.congr_hom
     ((finiteLocallyConstantAbelianStalkIso B X t).hom.naturality (G.map α))
     ((etaleStalkForget₂Iso B X.obj X.property s Λ F.obj).hom v)
-  have hφ : (abelianEtaleStalkFunctor.{u, u + 1} B X.obj X.property s).map
-      ((sheafCompose (SmallEtale.topology B X.obj X.property)
+  have hφ : (AlgebraicGeometry.abelianEtaleStalkFunctor.{u, u + 1} B X.obj X.property s).map
+      ((sheafCompose (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
         (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).map φ) =
-      (ObjectProperty.ι _ ⋙ abelianEtaleStalkFunctor.{u, u + 1} B X.obj X.property
+      (ObjectProperty.ι _ ⋙ AlgebraicGeometry.abelianEtaleStalkFunctor.{u, u + 1} B X.obj X.property
           s).map (G.map α) := by
     rw [sheafCompose_forget₂_map_etaleModuleSheafSMul]
     rfl
@@ -196,21 +196,21 @@ theorem finiteTypeLocallyConstantStalkAddEquiv_smul {s : GeometricPoint X.obj}
 
 /-- **The stalk of a finite type locally constant sheaf of `Λ`-modules is the module that Tag 0DV5
 (3) attaches to it**, linearly over `Λ`, along a path `t` from `s̄` to `x̄`. -/
-def finiteTypeLocallyConstantStalkLinearEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (F : ObjectProperty.FullSubcategory
-      (IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property))) :
-    (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj ≃ₗ[Λ]
+def finiteTypeLocallyConstantStalkLinearEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (F : ObjectProperty.FullSubcategory
+      (IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))) :
+    (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj ≃ₗ[Λ]
       ((𝔈).functor.obj F).obj.obj.obj.V :=
   { finiteTypeLocallyConstantStalkAddEquiv B X x Λ t F with
     map_smul' := finiteTypeLocallyConstantStalkAddEquiv_smul B X x Λ t F }
 
 /-- `finiteTypeLocallyConstantStalkLinearEquiv` agrees with
 `finiteTypeLocallyConstantStalkAddEquiv` on elements. -/
-theorem finiteTypeLocallyConstantStalkLinearEquiv_apply {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
+theorem finiteTypeLocallyConstantStalkLinearEquiv_apply {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
     (F : ObjectProperty.FullSubcategory
-      (IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property)))
-    (v : (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj) :
+      (IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)))
+    (v : (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj F.obj.obj) :
     finiteTypeLocallyConstantStalkLinearEquiv B X x Λ t F v =
       finiteTypeLocallyConstantStalkAddEquiv B X x Λ t F v :=
   rfl
@@ -224,19 +224,19 @@ def finiteTypeContinuousModuleLinearEquiv {G : Type (u + 1)} [Group G] [Topologi
 
 /-- **The stalk at `s̄` of the lisse sheaf `ℱ_P` is `P`, linearly over `Λ`**, along a path `t`
 from `s̄` to `x̄`; its underlying additive map is `lisseSheafStalkAddEquiv`. -/
-def lisseSheafStalkLinearEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
-    (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj
+def lisseSheafStalkLinearEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
+    (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj
       ((lisseSheaf B X x Λ).obj P).obj ≃ₗ[Λ] P.obj.obj.obj.V :=
   (finiteTypeLocallyConstantStalkLinearEquiv B X x Λ t ((𝔈).inverse.obj P)).trans
     (finiteTypeContinuousModuleLinearEquiv Λ ((𝔈).counitIso.app P))
 
 /-- The two descriptions of the abelian stalk identification of `ℱ_P` agree. -/
-theorem lisseSheafAbelianStalkAddEquiv_lisseSheafForget₂StalkAddEquiv {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
-    (v : (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj
+theorem lisseSheafAbelianStalkAddEquiv_lisseSheafForget₂StalkAddEquiv {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
+    (v : (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj
       ((lisseSheaf B X x Λ).obj P).obj) :
     lisseSheafAbelianStalkAddEquiv B X x Λ t P (lisseSheafForget₂StalkAddEquiv B X x Λ s P v) =
       finiteTypeLocallyConstantStalkAddEquiv B X x Λ t ((𝔈).inverse.obj P) v := rfl
@@ -250,10 +250,10 @@ theorem finiteTypeContinuousModuleLinearEquiv_apply {G : Type (u + 1)} [Group G]
     finiteTypeContinuousModuleLinearEquiv Λ e v = finiteTypeContinuousModuleAddEquiv Λ e v := rfl
 
 /-- `lisseSheafStalkLinearEquiv` agrees with `lisseSheafStalkAddEquiv` on elements. -/
-theorem lisseSheafStalkLinearEquiv_apply {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
-    (v : (etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj
+theorem lisseSheafStalkLinearEquiv_apply {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
+    (v : (AlgebraicGeometry.etaleStalkPresheafFunctor B X.obj X.property s (ModuleCat.{u + 1} Λ)).obj
       ((lisseSheaf B X x Λ).obj P).obj) :
     lisseSheafStalkLinearEquiv B X x Λ t P v = lisseSheafStalkAddEquiv B X x Λ t P v := by
   rw [lisseSheafStalkLinearEquiv, LinearEquiv.trans_apply, lisseSheafStalkAddEquiv,
@@ -263,39 +263,39 @@ theorem lisseSheafStalkLinearEquiv_apply {s : GeometricPoint X.obj}
 
 /-- **The stalk of `ℱ_P` on Mathlib's small étale site is `P`**, as `Λ`-modules, for any finite
 commutative ring `Λ`. -/
-def lisseEtaleSheafModuleFiberIso {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
+def lisseEtaleSheafModuleFiberIso {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
     (Scheme.pointSmallEtale s.hom).sheafFiber.obj ((lisseEtaleSheaf B X x Λ).obj P) ≅
       P.obj.obj.obj.V :=
-  (sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ s).app ((lisseSheaf B X x Λ).obj P) ≪≫
+  (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ s).app ((lisseSheaf B X x Λ).obj P) ≪≫
     (lisseSheafStalkLinearEquiv B X x Λ t P).toModuleIso
 
 /-- **The action of an endomorphism `a` of the geometric point on the stalk of `ℱ_P` on Mathlib's
 small étale site is the action of an element of `π₁`**, for any finite commutative ring `Λ`: if
 the automorphism `σ` of the fibre functor at `s̄` is precomposition with `a`, it is the action on
 `P` of the element that the path `t` transports `σ` to. -/
-theorem sheafFiber_comp_lisseEtaleSheafModuleFiberIso_hom {s : GeometricPoint X.obj}
-    (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x) (a : GeometricPoint.Hom s s)
-    (σ : EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = finiteEtaleFiberMap a)
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
-    (GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X.obj a)).app
+theorem sheafFiber_comp_lisseEtaleSheafModuleFiberIso_hom {s : AlgebraicGeometry.GeometricPoint X.obj}
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x) (a : AlgebraicGeometry.GeometricPoint.Hom s s)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj s) (hσ : σ.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a)
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x)) :
+    (GrothendieckTopology.Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X.obj a)).app
         ((lisseEtaleSheaf B X x Λ).obj P) ≫ (lisseEtaleSheafModuleFiberIso B X x Λ t P).hom =
       (lisseEtaleSheafModuleFiberIso B X x Λ t P).hom ≫
-        (P.obj.obj.obj.ρ (etaleFundamentalGroupMulEquiv t σ)).asHom := by
+        (P.obj.obj.obj.ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).asHom := by
   have R2' := congrArg (fun α => α.app ((lisseSheaf B X x Λ).obj P))
-    (sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X Λ a)
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso_inv_naturality.{u, u + 1, 0} B X Λ a)
   have hsq := moduleCat_iso_hom_comm_of_inv_comm
-    ((sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ s).app ((lisseSheaf B X x Λ).obj P))
-    ((GrothendieckTopology.Point.Hom.sheafFiber (smallEtalePointHom X.obj a)).app
+    ((AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, u + 1, 0} B X Λ s).app ((lisseSheaf B X x Λ).obj P))
+    ((GrothendieckTopology.Point.Hom.sheafFiber (AlgebraicGeometry.smallEtalePointHom X.obj a)).app
       ((lisseEtaleSheaf B X x Λ).obj P))
-    ((geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app
+    ((AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app
       ((lisseSheaf B X x Λ).obj P).obj) R2'
-  have h3 : (geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app
+  have h3 : (AlgebraicGeometry.geometricPointStalkMap B X.obj X.property a (ModuleCat.{u + 1} Λ)).app
         ((lisseSheaf B X x Λ).obj P).obj ≫
           (lisseSheafStalkLinearEquiv B X x Λ t P).toModuleIso.hom =
       (lisseSheafStalkLinearEquiv B X x Λ t P).toModuleIso.hom ≫
-        (P.obj.obj.obj.ρ (etaleFundamentalGroupMulEquiv t σ)).asHom := by
+        (P.obj.obj.obj.ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t σ)).asHom := by
     ext v
     simp only [ModuleCat.hom_comp, LinearMap.comp_apply, LinearEquiv.toModuleIso_hom,
       ModuleCat.hom_ofHom, LinearEquiv.coe_toLinearMap]
@@ -307,25 +307,25 @@ theorem sheafFiber_comp_lisseEtaleSheafModuleFiberIso_hom {s : GeometricPoint X.
 sheaf on that module**, as sheaves of `Λ`-modules on Mathlib's small étale site, for any finite
 commutative ring `Λ`. -/
 theorem nonempty_lisseEtaleSheaf_iso_constantSheaf_of_trivial
-    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x))
+    (P : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (AlgebraicGeometry.EtaleFundamentalGroup X.obj x))
     (hP : ∀ g, P.obj.obj.obj.ρ g = 1) :
     Nonempty ((lisseEtaleSheaf B X x Λ).obj P ≅
       etaleModuleConstantSheaf Λ P.obj.obj.obj.V X.obj) := by
   let M : ModuleCat.{u + 1} Λ := P.obj.obj.obj.V
   have : Finite (ToType M) := (moduleCat_isFG_iff_finite Λ M).mp P.property
-  let c := constantSheafFiniteTypeLocallyConstantModule B X Λ M
+  let c := AlgebraicGeometry.constantSheafFiniteTypeLocallyConstantModule B X Λ M
   let Qc := (𝔈).functor.obj c
   let f : Qc.obj.obj.obj.V ≃ₗ[Λ] M :=
     (finiteTypeLocallyConstantStalkLinearEquiv B X x Λ (Iso.refl _) c).symm.trans
       (etaleStalkConstantSheafIso B X.obj X.property x Λ M).toLinearEquiv
   let i : P ≅ Qc := finiteTypeContinuousModuleIsoOfLinearEquiv Λ f.symm fun g v => by
-    rw [hP g, rho_eq_one_finiteTypeLocallyConstantModuleSheafEquivalence_constantSheaf B X Λ x M g]
+    rw [hP g, AlgebraicGeometry.rho_eq_one_finiteTypeLocallyConstantModuleSheafEquivalence_constantSheaf B X Λ x M g]
     rfl
   refine ⟨(lisseEtaleSheaf B X x Λ).mapIso i ≪≫
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.mapIso
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).functor.mapIso
       ((ObjectProperty.ι _).mapIso ((𝔈).unitIso.app c).symm ≪≫
-        (sheafEquivInverseConstantSheafModuleIso B X Λ M).symm) ≪≫
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).counitIso.app _⟩
+        (AlgebraicGeometry.sheafEquivInverseConstantSheafModuleIso B X Λ M).symm) ≪≫
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} Λ)).counitIso.app _⟩
 
 end Stalk
 

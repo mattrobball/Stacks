@@ -67,15 +67,17 @@ from the base system to the image system by composition; that is
 * [Stacks Project, Tag 0CNV](https://stacks.math.columbia.edu/tag/0CNV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Order-theoretic auxiliaries -/
 
@@ -132,27 +134,27 @@ namespace GoodDiagram
 the stages of the base system are. A stage is a closed subscheme of a base change of the
 diagram's model, which is of finite type over a stage of the base system. -/
 theorem finiteType_terminalFrom_image {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{u, u} I) {X : Scheme.{u}}
+    [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{u, u} I) {X : AlgebraicGeometry.Scheme.{u}}
     {f : X ⟶ D.limitScheme} (G : GoodDiagram D f)
-    (hlft : ∀ i : I, LocallyOfFiniteType (terminal.from (D.system.obj (op i))))
-    (hqc : ∀ i : I, QuasiCompact (terminal.from (D.system.obj (op i))))
+    (hlft : ∀ i : I, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.system.obj (op i))))
+    (hqc : ∀ i : I, AlgebraicGeometry.QuasiCompact (terminal.from (D.system.obj (op i))))
     (j : Over (op G.index)) :
-    LocallyOfFiniteType (terminal.from ((stageMap G j).image)) ∧
-      QuasiCompact (terminal.from ((stageMap G j).image)) := by
-  have _hmlft : LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
-  have _hmqc : QuasiCompact G.modelMap := G.quasiCompact
-  have _hblft : LocallyOfFiniteType (terminal.from (D.system.obj j.left)) := hlft j.left.unop
-  have _hbqc : QuasiCompact (terminal.from (D.system.obj j.left)) := hqc j.left.unop
-  have hP : terminal.from (pullback (D.system.map j.hom) G.modelMap) =
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((stageMap G j).image)) ∧
+      AlgebraicGeometry.QuasiCompact (terminal.from ((stageMap G j).image)) := by
+  have _hmlft : AlgebraicGeometry.LocallyOfFiniteType G.modelMap := G.locallyOfFiniteType
+  have _hmqc : AlgebraicGeometry.QuasiCompact G.modelMap := G.quasiCompact
+  have _hblft : AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.system.obj j.left)) := hlft j.left.unop
+  have _hbqc : AlgebraicGeometry.QuasiCompact (terminal.from (D.system.obj j.left)) := hqc j.left.unop
+  have hP : terminal.from (Limits.pullback (D.system.map j.hom) G.modelMap) =
       pullback.fst (D.system.map j.hom) G.modelMap ≫ terminal.from (D.system.obj j.left) :=
     terminalIsTerminal.hom_ext _ _
-  have _hPlft : LocallyOfFiniteType
-      (terminal.from (pullback (D.system.map j.hom) G.modelMap)) := by
+  have _hPlft : AlgebraicGeometry.LocallyOfFiniteType
+      (terminal.from (Limits.pullback (D.system.map j.hom) G.modelMap)) := by
     rw [hP]; infer_instance
-  have _hPqc : QuasiCompact (terminal.from (pullback (D.system.map j.hom) G.modelMap)) := by
+  have _hPqc : AlgebraicGeometry.QuasiCompact (terminal.from (Limits.pullback (D.system.map j.hom) G.modelMap)) := by
     rw [hP]; infer_instance
   have hι : terminal.from ((stageMap G j).image) =
-      (stageMap G j).imageι ≫ terminal.from (pullback (D.system.map j.hom) G.modelMap) :=
+      (stageMap G j).imageι ≫ terminal.from (Limits.pullback (D.system.map j.hom) G.modelMap) :=
     terminalIsTerminal.hom_ext _ _
   exact ⟨by rw [hι]; infer_instance, by rw [hι]; infer_instance⟩
 
@@ -170,19 +172,19 @@ presentation, which is the input
 asks for, is [Stacks, Tag 09ZR]. -/
 theorem eventually_isProper_morphismAt {I : Type u} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{u, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY]
-    [IsProper f] [CompactSpace D.limitScheme] [QuasiSeparatedSpace D.limitScheme]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY]
+    [AlgebraicGeometry.IsProper f] [CompactSpace D.limitScheme] [QuasiSeparatedSpace D.limitScheme]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → IsProper (F.maps.app j) := by
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.IsProper (F.maps.app j) := by
   have _hFS : FinallySmall.{u} I := finallySmall_of_essentiallySmall I
-  have _hYc : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace pY
-  have _hYq : QuasiSeparatedSpace Y := quasiSeparatedSpace_of_quasiSeparated pY
+  have _hYc : CompactSpace Y := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace pY
+  have _hYq : QuasiSeparatedSpace Y := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated pY
   exact eventually_isProper_morphismAt_of_exists_factorisation D f hf GX GY i₀ hX hY F
     (exists_isClosedImmersion_isProper_finitePresentation f)
 
@@ -195,15 +197,15 @@ and its transition morphisms affine, so no hypothesis on its underlying space is
 @[stacks 0CNV]
 theorem eventually_isProper_morphismAt' {I : Type u} [Preorder I] [Nonempty I]
     [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{u, u} I)
-    {X Y : Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {pX : X ⟶ D.limitScheme} {pY : Y ⟶ D.limitScheme}
     (f : X ⟶ Y) (hf : f ≫ pY = pX)
-    [QuasiSeparated pX] [LocallyOfFiniteType pX] [QuasiCompact pX]
-    [QuasiSeparated pY] [LocallyOfFiniteType pY] [QuasiCompact pY] [IsProper f]
+    [AlgebraicGeometry.QuasiSeparated pX] [AlgebraicGeometry.LocallyOfFiniteType pX] [AlgebraicGeometry.QuasiCompact pX]
+    [AlgebraicGeometry.QuasiSeparated pY] [AlgebraicGeometry.LocallyOfFiniteType pY] [AlgebraicGeometry.QuasiCompact pY] [AlgebraicGeometry.IsProper f]
     (GX : GoodDiagram D pX) (GY : GoodDiagram D pY)
     (i₀ : I) (hX : GX.index ≤ i₀) (hY : GY.index ≤ i₀)
     (F : MorphismAt D f GX GY i₀ hX hY) :
     ∃ (i₃ : I) (_ : i₀ ≤ i₃),
-      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → IsProper (F.maps.app j) :=
+      ∀ (j : Over (op i₀)), i₃ ≤ unop j.left → AlgebraicGeometry.IsProper (F.maps.app j) :=
   have : EssentiallySmall.{u} I := ⟨⟨I, inferInstance, ⟨CategoryTheory.Equivalence.refl⟩⟩⟩
   have := D.compactSpace_limitScheme
   have := D.quasiSeparatedSpace_limitScheme
@@ -215,8 +217,8 @@ end LimitNoetherianSituation
 
 /-- The image cone of a good diagram stays limiting after whiskering by an initial functor. -/
 private def isLimit_whisker_imageCone {I : Type u} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{u, u} I) {X : Scheme.{u}}
-    (f : X ⟶ D.limitScheme) [QuasiSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    [IsDirected I (· ≤ ·)] (D : LimitNoetherianSituation.{u, u} I) {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ D.limitScheme) [AlgebraicGeometry.QuasiSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (G : LimitNoetherianSituation.GoodDiagram D f)
     {K : Type u} [Category.{u} K] (F : K ⥤ Over (op G.index)) [F.Initial] :
     IsLimit ((LimitNoetherianSituation.GoodDiagram.imageCone G).whisker F) :=
@@ -228,16 +230,16 @@ inverse limit, over a directed set, of an inverse system of proper morphisms who
 finite type over `ℤ` and whose transition morphisms are affine on both sources and targets. -/
 @[stacks 0A0P]
 theorem exists_isLimit_isProper_finiteType_arrow
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     [CompactSpace S] [QuasiSeparatedSpace S] :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirectedOrder I)
-      (D : Iᵒᵖ ⥤ Arrow Scheme.{u}) (c : Cone D),
-      (∀ i, IsProper (D.obj i).hom) ∧
+      (D : Iᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u}) (c : Cone D),
+      (∀ i, AlgebraicGeometry.IsProper (D.obj i).hom) ∧
       (∀ i,
-        LocallyOfFiniteType (terminal.from (D.obj i).right) ∧
-          QuasiCompact (terminal.from (D.obj i).right)) ∧
+        AlgebraicGeometry.LocallyOfFiniteType (terminal.from (D.obj i).right) ∧
+          AlgebraicGeometry.QuasiCompact (terminal.from (D.obj i).right)) ∧
       (∀ {i j : Iᵒᵖ} (g : i ⟶ j),
-        IsAffineHom (D.map g).left ∧ IsAffineHom (D.map g).right) ∧
+        AlgebraicGeometry.IsAffineHom (D.map g).left ∧ AlgebraicGeometry.IsAffineHom (D.map g).right) ∧
       Nonempty (IsLimit c) ∧ Nonempty (c.pt ≅ Arrow.mk f) := by
   classical
   -- **Step 1** ([Stacks, Tag 01ZA]): an absolute Noetherian approximation of the base.
@@ -245,9 +247,9 @@ theorem exists_isLimit_isProper_finiteType_arrow
     Scheme.FiniteTypeApproximation.exists_limitNoetherianSituation_of_isOneAffineOpenStep
       Scheme.FiniteTypeApproximation.isOneAffineOpenStep S
   subst hBS
-  have hBqc : ∀ i : J, QuasiCompact (terminal.from (B.system.obj (op i))) := by
+  have hBqc : ∀ i : J, AlgebraicGeometry.QuasiCompact (terminal.from (B.system.obj (op i))) := by
     intro i
-    have _hn : IsNoetherian (B.system.obj (op i)) := B.noetherian i
+    have _hn : AlgebraicGeometry.IsNoetherian (B.system.obj (op i)) := B.noetherian i
     have _hc : CompactSpace (B.system.obj (op i)) := inferInstance
     infer_instance
   let : IsCofilteredOrEmpty (Jᵒᵖ) := isCofilteredOrEmpty_opposite_of_isDirected
@@ -281,10 +283,10 @@ theorem exists_isLimit_isProper_finiteType_arrow
   have hKY : KY.Initial := Functor.initial_comp (E ⋙ R) HY
   let : KX.Initial := hKX
   let : KY.Initial := hKY
-  let SX : Kᵒᵖ ⥤ Scheme.{u} := KX ⋙ LimitNoetherianSituation.GoodDiagram.imageSystem GX
-  let SY : Kᵒᵖ ⥤ Scheme.{u} := KY ⋙ LimitNoetherianSituation.GoodDiagram.imageSystem GY
+  let SX : Kᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := KX ⋙ LimitNoetherianSituation.GoodDiagram.imageSystem GX
+  let SY : Kᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := KY ⋙ LimitNoetherianSituation.GoodDiagram.imageSystem GY
   -- **Step 6**: the system of arrows and its cone.
-  let AA : Kᵒᵖ ⥤ Arrow Scheme.{u} :=
+  let AA : Kᵒᵖ ⥤ Arrow AlgebraicGeometry.Scheme.{u} :=
     { obj j := Arrow.mk (M.maps.app (R.obj (E.obj j)))
       map := fun {j k} g => Arrow.homMk' (SX.map g) (SY.map g) (by
         simpa [SX, SY, KX, KY, Functor.comp_map] using M.maps.naturality (R.map (E.map g)))
@@ -330,3 +332,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

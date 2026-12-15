@@ -48,9 +48,10 @@ closed, which is all the properness argument needs.
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -130,3 +131,4 @@ public theorem closure_image_ambLine_movingFamilySet {ι : Type*} [Fintype ι]
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

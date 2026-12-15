@@ -56,16 +56,18 @@ line over the function field, so either `𝒦_η = 0` or `𝒦_η = ℱ_η`.
 * [Stacks Project, Tag 0AVR](https://stacks.math.columbia.edu/tag/0AVR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open Stacks.ModuleStalk
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **A monomorphism of `𝒪_X`-modules is injective on sections over every open.** -/
 theorem Scheme.Modules.injective_app_of_mono {M N : X.Modules} (j : M ⟶ N) [Mono j] (U : X.Opens) :
@@ -83,7 +85,7 @@ private theorem injective_mapFun_of_mono {M N : X.Modules} (j : M ⟶ N) [Mono j
 generic point is supported in dimension zero.** Its support is closed and misses the generic
 point, so it is nowhere dense, and a nowhere dense closed subset of a Noetherian space has
 dimension at most one less than the space. -/
-theorem topologicalKrullDim_supp_le_zero_of_genericPoint_notMem [IsIntegral X]
+theorem topologicalKrullDim_supp_le_zero_of_genericPoint_notMem [AlgebraicGeometry.IsIntegral X]
     [NoetherianSpace X] (hdim : topologicalKrullDim X ≤ 1) (M : X.Modules) (hM : M.IsFiniteType)
     (h : genericPoint X ∉ SheafOfModules.supp M) :
     topologicalKrullDim (SheafOfModules.supp M) ≤ 0 := by
@@ -92,7 +94,7 @@ theorem topologicalKrullDim_supp_le_zero_of_genericPoint_notMem [IsIntegral X]
   have hnd : IsNowhereDense (SheafOfModules.supp M) := by
     rw [IsNowhereDense, hcl.closure_eq, interior_eq_empty_iff_dense_compl]
     exact hcl.isOpen_compl.dense ⟨genericPoint X, h⟩
-  have h1 := le_trans (hnd.topologicalKrullDim_add_one_le hcl) hdim
+  have h1 := le_trans ((IsNowhereDense.topologicalKrullDim_add_one_le hnd hcl)) hdim
   rcases eq_or_ne (topologicalKrullDim (SheafOfModules.supp M)) ⊥ with hb | hb
   · exact hb.trans_le bot_le
   obtain ⟨n, hn⟩ := WithBot.ne_bot_iff_exists.mp hb
@@ -108,7 +110,7 @@ theorem topologicalKrullDim_supp_le_zero_of_genericPoint_notMem [IsIntegral X]
 invertible module.** The germ at the generic point of an integral scheme is injective on the
 sections of a torsion-free quasi-coherent module, and every nonempty open contains the generic
 point; so a module of this kind with zero stalk at the generic point is zero. -/
-theorem isZero_of_mono_of_genericPoint_notMem [IsIntegral X] [IsLocallyNoetherian X]
+theorem isZero_of_mono_of_genericPoint_notMem [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
     {K L : X.Modules} [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     [K.IsQuasicoherent] (j : K ⟶ L) [Mono j] (h : genericPoint X ∉ SheafOfModules.supp K) :
     IsZero K := by
@@ -134,8 +136,8 @@ has cokernel vanishing there.** For `ψ : 𝒦 ⟶ ℱ` and `ι : ℱ ⟶ ℒ` w
 invertible on an integral scheme, the stalk `ℒ_η` is a line over the function field; if the
 image of `𝒦_η` in it is nonzero it is all of `ℒ_η`, so `ℱ_η` is the image of `𝒦_η` and the
 cokernel of `ψ` has zero stalk at `η`. -/
-theorem genericPoint_notMem_supp_cokernel_of_genericPoint_mem_supp [IsIntegral X]
-    [IsLocallyNoetherian X] {K F L : X.Modules}
+theorem genericPoint_notMem_supp_cokernel_of_genericPoint_mem_supp [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsLocallyNoetherian X] {K F L : X.Modules}
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (ψ : K ⟶ F) (ι : F ⟶ L)
     [Mono ι] (hK : ∃ a : TopCat.Presheaf.stalk (C := Ab.{u}) K.presheaf (genericPoint X),
       mapFun (ψ ≫ ι) (genericPoint X) a ≠ 0) :
@@ -172,33 +174,34 @@ The coimage of `φ` vanishes at the generic point unless the kernel does. In the
 coimage is supported in dimension zero, so it has no first cohomology and, by clause (5) of
 [Stacks, Tag 0BS2], no nonzero map to `ω_X`, forcing `φ = 0`; in the second the kernel is a
 torsion-free module vanishing at the generic point, hence zero. -/
-theorem mono_of_ne_zero_of_mono [IsIntegral S.X] {F L : S.X.Modules}
+theorem mono_of_ne_zero_of_mono [AlgebraicGeometry.IsIntegral S.X] {F L : S.X.Modules}
     [SheafOfModules.IsInvertible S.X.presheaf S.X.ringCatSheaf.property L] (ι : F ⟶ L) [Mono ι]
-    (hFc : F.IsCoherent) (φ : F ⟶ Stacks.Duality.dualizingSheafOverField S.f) (hφ : φ ≠ 0) :
+    (hFc : (Root.SheafOfModules.IsCoherent F)) (φ : F ⟶ Stacks.Duality.dualizingSheafOverField S.f) (hφ : φ ≠ 0) :
     Mono φ := by
-  have : IsLocallyNoetherian S.X := LocallyOfFiniteType.isLocallyNoetherian S.f
-  have : IsNoetherian S.X := isNoetherian_of_locallyOfFiniteType S.f
+  have : AlgebraicGeometry.IsLocallyNoetherian S.X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian S.f
+  have : AlgebraicGeometry.IsNoetherian S.X := isNoetherian_of_locallyOfFiniteType S.f
   have hdim : topologicalKrullDim S.X ≤ 1 := S.dimension_one.le
   have hFq : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   have hωq := Stacks.Duality.isQuasicoherent_dualizingSheafOverField S.f
-  have hKc : (kernel φ).IsCoherent :=
-    Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent hFc
-      (kernel.ι φ)
-  have hKq : (kernel φ).IsQuasicoherent := isQuasicoherent_of_isCoherent _
+  have hKq := @Stacks.AlgebraicGeometry.QcohLimits.isQuasicoherent_kernel
+    S.X F _ φ hFq hωq
   refine Preadditive.mono_of_kernel_zero ?_
   by_cases hη : genericPoint S.X ∈ SheafOfModules.supp (kernel φ)
   · exfalso
     obtain ⟨a, ha⟩ := hη
     have hC := genericPoint_notMem_supp_cokernel_of_genericPoint_mem_supp (kernel.ι φ) ι
       ⟨a, fun h0 => ha (injective_mapFun_of_mono (kernel.ι φ ≫ ι) _ (h0.trans (map_zero _).symm))⟩
-    have hCc : (cokernel (kernel.ι φ)).IsCoherent :=
-      Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent hFc
-        (cokernel.π (kernel.ι φ))
+    have hCq := @Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel
+      S.X (kernel φ) F (kernel.ι φ) hKq hFq
+    have hπepi : Epi (cokernel.π (kernel.ι φ)) :=
+      ⟨fun {_} _ _ h => Cofork.IsColimit.hom_ext (cokernelIsCokernel (kernel.ι φ)) h⟩
+    have hCc : Root.SheafOfModules.IsCoherent (cokernel (kernel.ι φ)) :=
+      @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_epi_of_isQuasicoherent
+        S.X inferInstance F _ hCq hFc (cokernel.π (kernel.ι φ)) hπepi
     have hCdim := topologicalKrullDim_supp_le_zero_of_genericPoint_notMem hdim _
-      (@_root_.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ hCc) hC
+      (@Root.SheafOfModules.IsCoherent.isFiniteType _ _ _ _ hCc) hC
     have hzero : Abelian.factorThruCoimage φ = 0 := by
-      refine (Stacks.Duality.homDualizingSheafAddEquiv S.f hdim _
-        (isQuasicoherent_of_isCoherent _)).injective ?_
+      refine (Stacks.Duality.homDualizingSheafAddEquiv S.f hdim (Abelian.coimage φ) hCq).injective ?_
       rw [map_zero]
       exact (S.isZero_firstCohomology_of_supp_dim_le_zero hCc hCdim).eq_of_src _ _
     exact hφ (by rw [← Abelian.coimage.fac φ, hzero, comp_zero])
@@ -209,3 +212,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -46,9 +46,10 @@ coefficient sheaf of rings used here with the one that Stacks 06WG is stated ove
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m
 
@@ -79,7 +80,7 @@ in the sense of Stacks 06WG asserts in particular that `F` is a sheaf for the in
 topology, and the inherited étale topology is coarser. Stacks 06WK itself is
 `Stack.isQuasicoherentFppf_iff_isLocallyQuasicoherent_and_isIso_sheafifiedRestrictComparison`. -/
 theorem isSheaf_etale_of_isQuasicoherent {𝒳 : Type v} [Category.{w} 𝒳]
-    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp
       (etaleTopology B) (etaleTopology_le_topology B)).obj)
     (hF : ∃ h : Presheaf.IsSheaf (associatedTopology B S hS p B.topology) F.presheaf,
@@ -93,3 +94,4 @@ theorem isSheaf_etale_of_isQuasicoherent {𝒳 : Type v} [Category.{w} 𝒳]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

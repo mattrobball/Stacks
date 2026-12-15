@@ -158,9 +158,10 @@ divided power ring through `Crystalline.derivationFun`.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open scoped TensorProduct
 
 universe u v w uA uI uM
@@ -575,3 +576,4 @@ end Functor
 end Crystalline
 
 end
+end Stacks

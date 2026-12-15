@@ -44,9 +44,10 @@ degree, that are compatible with the maps of the standard resolution.
   of relative derivations.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.SimplicialModules (projection projectionTopology projectionRing projectionCommRing
   fibreInclusion fibreRestrictionMod fibrewiseModMap augmentationCommRingMap)
 
@@ -82,6 +83,7 @@ theorem PresheafOfModules.map_apply_of_comp_eq {D' : Type u₁} [Category.{v₁}
 end CategoryTheory
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{u}} (f : A ⟶ B)
@@ -213,3 +215,4 @@ theorem simplicialDerivationFibre_simplicialDerivationOfFamily
 end CategoryTheory.Sheaf
 
 end
+end Stacks

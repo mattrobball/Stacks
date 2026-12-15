@@ -30,8 +30,8 @@ and a model of `D(𝒪_X)`.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public section
 
@@ -47,7 +47,7 @@ exactly those whose underlying object of `D(𝒪_X)` is perfect, in any model of
 @[stacks 09M1]
 theorem isCompactObject_eq_isPerfect (X : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]
     [h : HasDerivedCategory.{w} X.Modules] :
-    (IsCompactObject.{u} : ObjectProperty (quasiCoherentDerivedCategory X)) =
+    (CategoryTheory.IsCompactObject.{u} : ObjectProperty (quasiCoherentDerivedCategory X)) =
       fun K => @Stacks.Cohomology.PerfectComplexes.IsPerfect X.toRingedSpace h K.obj :=
   funext fun K => propext (isCompactObject_iff_isPerfect K)
 

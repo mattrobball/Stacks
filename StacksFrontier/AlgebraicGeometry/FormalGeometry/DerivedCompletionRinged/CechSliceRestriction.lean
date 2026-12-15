@@ -84,9 +84,10 @@ names separately, and neither is its base change along `𝒞/U ⥤ 𝒞`. It is 
 * [Stacks Project, Tag 099H](https://stacks.math.columbia.edu/tag/099H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -116,11 +117,12 @@ theorem comp_hom_eq_hom_comp_of_hom_ext {𝒞 : Type*} [Category 𝒞] {A₁ A�
 end CategoryTheory
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 section Bijective
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **For `S ⊆ T` every power of `f_S` acts bijectively on the sections of `𝒪_{f_T}`**: it acts
 by multiplication by its image, which
@@ -141,7 +143,7 @@ section System
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C)
   [HasWeakSheafify (X.over U).J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 /-- **The identification of the Čech terms is natural in the subset.** For `S ⊆ T` it carries the
 restriction of the transition map `𝒪_{f_S} ⟶ 𝒪_{f_T}` to the transition map
@@ -157,7 +159,7 @@ theorem overFunctor_map_awayModuleTransition_comp_awayModuleProdOverIso
         (awayModuleProdOverIso X U f T).hom =
       (awayModuleProdOverIso X U f S).hom ≫
         awayModuleTransition (X.over U) (fun i ↦ globalSectionOver X U (f i)) hST :=
-  comp_hom_eq_hom_comp_of_hom_ext (awayModuleProdOverIso X U f S)
+  CategoryTheory.comp_hom_eq_hom_comp_of_hom_ext (awayModuleProdOverIso X U f S)
     (awayModuleProdOverIso X U f T)
     ((SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).map
       (awayModuleTransition X f hST))
@@ -195,7 +197,7 @@ section Complex
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}] (U : X.C)
   [HasWeakSheafify (X.over U).J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify (X.over U).J CommRingCat.{u}] in
 /-- Restriction of sheaves of modules to a slice is additive: it is a sectionwise reindexing, so
@@ -231,19 +233,19 @@ def extendedAlternatingCechOverIso :
           ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj (extendedAlternatingCech X f) ≅
       extendedAlternatingCech (X.over U) (fun i ↦ globalSectionOver X U (f i)) :=
-  AlternatingCech.mapComplexIso
+  CategoryTheory.AlternatingCech.mapComplexIso
       (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U)
       (awayLocalizationFunctor X f) ≪≫
-    AlternatingCech.complexMapIso (awayLocalizationFunctorOverIso X U f)
+    CategoryTheory.AlternatingCech.complexMapIso (awayLocalizationFunctorOverIso X U f)
 
 /-- In degree `p`, the isomorphism `Č(f)|_U ≅ Č(f|_U)` is the exchange of restriction with the
 degree-`p` term followed by the degree-`p` term of `awayLocalizationFunctorOverIso`. -/
 theorem extendedAlternatingCechOverIso_hom_f (p : ℤ) :
     (extendedAlternatingCechOverIso X U f).hom.f p =
-      (AlternatingCech.mapTermIso
+      (CategoryTheory.AlternatingCech.mapTermIso
           (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U)
           (awayLocalizationFunctor X f) p).hom ≫
-        AlternatingCech.mapTerm (awayLocalizationFunctorOverIso X U f).hom p :=
+        CategoryTheory.AlternatingCech.mapTerm (awayLocalizationFunctorOverIso X U f).hom p :=
   rfl
 
 /-- **The identification `Č(f)|_U ≅ Č(f|_U)` is compatible with the augmentations:** it carries
@@ -259,7 +261,7 @@ theorem overFunctor_map_extendedAlternatingCechAugmentation_comp :
           (extendedAlternatingCechAugmentation X f) ≫
         (extendedAlternatingCechOverIso X U f).hom.f 0 =
       extendedAlternatingCechAugmentation (X.over U) (fun i ↦ globalSectionOver X U (f i)) :=
-  AlternatingCech.mapTermIso_hom_comp_mapTerm_comp_lift
+  CategoryTheory.AlternatingCech.mapTermIso_hom_comp_mapTerm_comp_lift
     (SheafOfModules.overFunctor.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) U)
     (awayLocalizationFunctor X f)
     (awayLocalizationFunctorOverIso X U f)
@@ -273,3 +275,4 @@ end Complex
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

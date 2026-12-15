@@ -76,14 +76,14 @@ theorem Situation.realizationIsoAt_imageCycleClass
           (Stacks.Cohomology.RightDerivedBoundary.toSC D.residueAbelianSequence) 0).hom.app
             (op ⊤) t) =
       (AlgebraicGeometry.SheafOfModules.deRhamDifferentialGradedAlgebra
-        (Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
         (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-          (Scheme.Hom.deRhamAlgebras D.f))).one.eval (op ⊤)) :
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).one.eval (op ⊤)) :
     (realizationIsoAt D.baseSpace D.deRhamPlus 0).hom
         (Stacks.DerivedIndexing.imageCycleClass (sectionsFunctor D.baseSpace.carrier ⊤)
           D.residueAbelianSequence t) =
-      AlgebraicGeometry.SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) := by
+      AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) := by
   have h1 :=
     Stacks.Cohomology.RealizationAgreement.realizationIso_hom_comp_derivedSectionsFunctorIso
       D.baseSpace D.deRhamPlus 0
@@ -92,8 +92,8 @@ theorem Situation.realizationIsoAt_imageCycleClass
       (sectionsFunctor D.baseSpace.carrier ⊤) D.residueAbelianSequence) t
   refine (ConcreteCategory.congr_hom h1.symm _).trans ?_
   refine (Stacks.Cech.Hypercohomology.realizationUnbounded_abelianGlobalClass D.deRhamPlus 0 _
-    (AlgebraicGeometry.SheafOfModules.deRhamOneCycle (Scheme.Hom.deRhamAlgebras D.f)
-      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)))
+    (AlgebraicGeometry.SheafOfModules.deRhamOneCycle (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)))
     ?_).trans
     (AlgebraicGeometry.SheafOfModules.deRhamOneClass_eq_globalClass_one _ _).symm
   refine (hi.trans ?_).trans

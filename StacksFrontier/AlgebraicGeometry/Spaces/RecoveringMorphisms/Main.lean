@@ -82,17 +82,19 @@ and `g♯` is local on stalks (Stacks 04GX).  Uniqueness is Stacks 04M6.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] smallEtaleTopology_subcanonical
 
 /-- The uniqueness half: over any base, two morphisms whose morphisms of small étale ringed topoi
 are 2-isomorphic to the same `(g, g♯)` are equal (Stacks 04M6). -/
-theorem eq_of_twoIso_of_twoIso {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem eq_of_twoIso_of_twoIso {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     (g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
     (a b : X ⟶ Y)
@@ -105,15 +107,15 @@ theorem eq_of_twoIso_of_twoIso {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Co
 algebraic spaces whose stalk comparisons have the Hensel lifting property and its uniqueness, and
 for which the stalks of the inverse images of representable sheaves lift to affine opens and do
 not all vanish, is 2-isomorphic to `(f_small, f♯)` for the recovered morphism `f`. -/
-theorem nonempty_twoIso_recoveredHom' {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem nonempty_twoIso_recoveredHom' {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     (g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
     (hover : IsChartOverBase g)
     (hRS : ∀ (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-      [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀),
+      [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀),
       RelSurjAt' x (isChartCompatible_recoveredHom' g hover) c)
     (hRI : ∀ (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-      [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀),
+      [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀),
       RelInjAt' x (isChartCompatible_recoveredHom' g hover) c)
     (hT1 : ∀ (x : GeometricPoint B S hS X.obj) (P : SmallEtale B S hS Y.obj)
       (τ : (invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj P)),
@@ -123,7 +125,7 @@ theorem nonempty_twoIso_recoveredHom' {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS
         (invStalk g x).map ((SmallEtale.topology B S hS Y.obj).yoneda.map
           (chartOpenRestrictionHom B S hS Y.obj P O.val)) τ' = τ)
     (hT6 : ∀ x : GeometricPoint B S hS X.obj, ∃ (V₀ : SmallEtale B S hS Y.obj)
-      (_ : IsAffine (chartSch V₀)),
+      (_ : AlgebraicGeometry.IsAffine (chartSch V₀)),
       Nonempty ((invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V₀))) :
     Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
       (smallEtaleRingedToposHom B S hS (recoveredHom' g hover))) :=
@@ -134,13 +136,13 @@ theorem nonempty_twoIso_recoveredHom' {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS
 
 /-- The Hensel lifting property of the stalk comparison along every morphism of affine charts,
 for a morphism of locally ringed topoi. -/
-theorem relSurjAt_of_isLocallyRinged' {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem relSurjAt_of_isLocallyRinged' {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     {hover : IsChartOverBase g}
     (hg : g.IsLocallyRinged) {f : X ⟶ Y} (hf : OverBase.IsChartCompatible hover f)
     (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀) :
+    [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀) :
     RelSurjAt' x hf c := by
   obtain ⟨n, P, ⟨pres⟩, hP⟩ := Stacks.EtaleCohomology.exists_standardPresentationOver
     ((BigFppfOver.toScheme B S hS).map c.hom.left)
@@ -149,13 +151,13 @@ theorem relSurjAt_of_isLocallyRinged' {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS
 
 /-- The uniqueness of the Hensel lift along every morphism of affine charts, for a morphism of
 locally ringed topoi. -/
-theorem relInjAt_of_isLocallyRinged' {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem relInjAt_of_isLocallyRinged' {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     {hover : IsChartOverBase g}
     (hg : g.IsLocallyRinged) {f : X ⟶ Y} (hf : OverBase.IsChartCompatible hover f)
     (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀) :
+    [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀) :
     RelInjAt' x hf c := by
   obtain ⟨n, P, ⟨pres⟩, hP⟩ := Stacks.EtaleCohomology.exists_standardPresentationOver
     ((BigFppfOver.toScheme B S hS).map c.hom.left)
@@ -170,14 +172,14 @@ Then there is a unique morphism of algebraic spaces `f : X ⟶ Y` such that `(g,
 2-isomorphic to `(f_small, f♯)` (Stacks 04IC, 03G8). -/
 @[stacks 04KL]
 theorem existsUnique_spaceHom_twoIso_of_isLocallyRinged (B : BigFppfSite.{u})
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
-    {X Y : AlgebraicSpaces B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
+    {X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ}
     (g : RingedToposHom (smallEtaleRingedTopos B _ hZ X) (smallEtaleRingedTopos B _ hZ Y))
     (hg : g.IsLocallyRinged) :
     ∃! f : X ⟶ Y, Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
       (smallEtaleRingedToposHom B _ hZ f)) := by
   let hover : IsChartOverBase g :=
-    isChartOverBase_of_isTerminal specULiftZIsTerminal g
+    isChartOverBase_of_isTerminal AlgebraicGeometry.specULiftZIsTerminal g
   have h := nonempty_twoIso_recoveredHom' g hover
     (fun x _ _ _ _ c ↦ relSurjAt_of_isLocallyRinged' hg _ x c)
     (fun x _ _ _ _ c ↦ relInjAt_of_isLocallyRinged' hg _ x c)
@@ -188,7 +190,7 @@ theorem existsUnique_spaceHom_twoIso_of_isLocallyRinged (B : BigFppfSite.{u})
 
 section FullyFaithful
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X Y : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X Y : AlgebraicSpaces B S hS)
 
 /-- Morphisms of locally ringed topoi between the small étale ringed topoi of `X` and `Y`, up to
 2-isomorphism (Stacks 04IC). -/
@@ -200,7 +202,7 @@ def locallyRingedTwoIsoSetoid : Setoid {h : RingedToposHom (smallEtaleRingedTopo
 
 /-- The class, up to 2-isomorphism, of the morphism of locally ringed topoi `(f_small, f♯)` of a
 morphism of algebraic spaces (Stacks 03G8, 04KJ). -/
-def smallEtaleLocallyRingedClass (f : X ⟶ Y) : Quotient (locallyRingedTwoIsoSetoid B S hS X Y) :=
+def smallEtaleLocallyRingedClass (f : X ⟶ Y) : _root_.Quotient (locallyRingedTwoIsoSetoid B S hS X Y) :=
   Quotient.mk _ ⟨smallEtaleRingedToposHom B S hS f,
     smallEtaleRingedToposHom_isLocallyRinged B S hS f⟩
 
@@ -214,8 +216,8 @@ topoi `(Sh(X_étale), 𝒪_X) ⟶ (Sh(Y_étale), 𝒪_Y)`. -/
 @[stacks 04KL "the reformulation: X ↦ (X_étale, 𝒪_X) is fully faithful, morphisms of locally
   ringed topoi being taken up to 2-isomorphism"]
 theorem bijective_smallEtaleLocallyRingedClass (B : BigFppfSite.{u})
-    (hZ : B.Contains (Spec (CommRingCat.of (ULift.{u} ℤ))))
-    (X Y : AlgebraicSpaces B (Spec (CommRingCat.of (ULift.{u} ℤ))) hZ) :
+    (hZ : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))))
+    (X Y : AlgebraicSpaces B (AlgebraicGeometry.Spec (CommRingCat.of (ULift.{u} ℤ))) hZ) :
     Function.Bijective (smallEtaleLocallyRingedClass B _ hZ X Y) := by
   refine ⟨fun a b h ↦ ?_, fun q ↦ ?_⟩
   · obtain ⟨t⟩ := Quotient.exact h
@@ -240,14 +242,14 @@ attribute [local instance] smallEtaleTopology_subcanonical
 algebraic spaces whose stalk comparisons have the Hensel lifting property and its uniqueness, and
 for which the stalks of the inverse images of representable sheaves lift to affine opens and do
 not all vanish, is 2-isomorphic to `(f_small, f♯)` for the recovered morphism `f`. -/
-theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (hS₀ : IsTerminal S) {X Y : AlgebraicSpaces B S hS}
     (g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
     (hRS : ∀ (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-      [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀),
+      [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀),
       RelSurjAt x (isChartCompatible_recoveredHom hS₀ g) c)
     (hRI : ∀ (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-      [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀),
+      [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀),
       RelInjAt x (isChartCompatible_recoveredHom hS₀ g) c)
     (hT1 : ∀ (x : GeometricPoint B S hS X.obj) (P : SmallEtale B S hS Y.obj)
       (τ : (invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj P)),
@@ -257,7 +259,7 @@ theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
         (invStalk g x).map ((SmallEtale.topology B S hS Y.obj).yoneda.map
           (chartOpenRestrictionHom B S hS Y.obj P O.val)) τ' = τ)
     (hT6 : ∀ x : GeometricPoint B S hS X.obj, ∃ (V₀ : SmallEtale B S hS Y.obj)
-      (_ : IsAffine (chartSch V₀)),
+      (_ : AlgebraicGeometry.IsAffine (chartSch V₀)),
       Nonempty ((invStalk g x).obj ((SmallEtale.topology B S hS Y.obj).yoneda.obj V₀))) :
     Nonempty (RingedToposHom.TwoIso.{u, u + 1, u, u, u + 1, u} g
       (smallEtaleRingedToposHom B S hS (recoveredHom hS₀ g))) :=
@@ -265,26 +267,27 @@ theorem nonempty_twoIso_recoveredHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 
 /-- The Hensel lifting property of the stalk comparison along every morphism of affine charts,
 for a morphism of locally ringed topoi. -/
-theorem relSurjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem relSurjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {hS₀ : IsTerminal S} {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     (hg : g.IsLocallyRinged) {f : X ⟶ Y} (hf : IsChartCompatible hS₀ g f)
     (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀) :
+    [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀) :
     RelSurjAt x hf c := by
   exact relSurjAt_of_isLocallyRinged' (hover := isChartOverBase_of_isTerminal hS₀ g) hg hf x c
 
 /-- The uniqueness of the Hensel lift along every morphism of affine charts, for a morphism of
 locally ringed topoi. -/
-theorem relInjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem relInjAt_of_isLocallyRinged {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {hS₀ : IsTerminal S} {X Y : AlgebraicSpaces B S hS}
     {g : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y)}
     (hg : g.IsLocallyRinged) {f : X ⟶ Y} (hf : IsChartCompatible hS₀ g f)
     (x : GeometricPoint B S hS X.obj) {V₀ V' : SmallEtale B S hS Y.obj}
-    [IsAffine (chartSch V₀)] [IsAffine (chartSch V')] (c : V' ⟶ V₀) :
+    [AlgebraicGeometry.IsAffine (chartSch V₀)] [AlgebraicGeometry.IsAffine (chartSch V')] (c : V' ⟶ V₀) :
     RelInjAt x hf c := by
   exact relInjAt_of_isLocallyRinged' (hover := isChartOverBase_of_isTerminal hS₀ g) hg hf x c
 
 end TopBaseForm
 
 end AlgebraicGeometry.Space
+end Stacks

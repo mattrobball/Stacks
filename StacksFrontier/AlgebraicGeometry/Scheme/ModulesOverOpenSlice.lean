@@ -84,7 +84,7 @@ open are morphisms of their geometric restrictions to the open subscheme.**
 The left-hand side is the Hom-set in which the first display of [Stacks, Tag 01YB] states its
 bijection; the right-hand side is the Hom-set of modules on the scheme `W.toScheme`, which is
 where a construction performed on an open subscheme lands. -/
-noncomputable def overHomEquivRestrict (M N : T.Modules) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.overHomEquivRestrict (M N : T.Modules) :
     (M.over W ⟶ N.over W) ≃
       ((restrictFunctor W.ι).obj M ⟶ (restrictFunctor W.ι).obj N) :=
   (overEquiv W).fullyFaithfulFunctor.homEquiv.trans
@@ -93,8 +93,8 @@ noncomputable def overHomEquivRestrict (M N : T.Modules) :
 /-- **On a morphism restricted from the ambient scheme the bijection is the geometric restriction
 functor.**  This pins `AlgebraicGeometry.Scheme.Modules.overHomEquivRestrict` down: without it
 the bijection would be an unidentified transport. -/
-theorem overHomEquivRestrict_map {M N : T.Modules} (f : M ⟶ N) :
-    overHomEquivRestrict W M N (f.over W) = (restrictFunctor W.ι).map f := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.overHomEquivRestrict_map {M N : T.Modules} (f : M ⟶ N) :
+    Stacks.AlgebraicGeometry.Scheme.Modules.overHomEquivRestrict W M N (f.over W) = (restrictFunctor W.ι).map f := by
   refine Eq.trans (Iso.homCongr_apply ((overFunctorEquiv W).app M) ((overFunctorEquiv W).app N)
     ((overEquiv W).functor.map (f.over W))) ?_
   exact Stacks.CategoryTheory.inv_comp_comp_hom ((overFunctorEquiv W).app M)

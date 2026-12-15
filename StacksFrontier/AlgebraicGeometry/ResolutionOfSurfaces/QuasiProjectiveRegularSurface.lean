@@ -64,7 +64,7 @@ universe u
 namespace AlgebraicGeometry
 
 /-- A scheme of finite type over a Noetherian scheme is Noetherian. -/
-theorem isNoetherian_of_finiteType {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.isNoetherian_of_finiteType {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] : IsNoetherian X := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
@@ -77,45 +77,45 @@ remark of [Stacks, Section 0C2I]). It lies over a single point of the base, so
 by [Stacks, Tag 0C2N] (2) it has a contraction which is quasi-projective over the base; the blowup
 itself is a contraction of it, and by [Stacks, Tag 0C5K] and [Stacks, Tag 0C5J] the two
 contractions are the same scheme over the base. -/
-theorem isQuasiProjective_of_isQuasiProjective_blowUpToBase_comp {W S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isQuasiProjective_of_isQuasiProjective_blowUpToBase_comp {W S : Scheme.{u}}
     [IsNoetherian S] (g : W ⟶ S) [LocallyOfFiniteType g] [QuasiCompact g] (w : W)
     (hw : IsClosed ({w} : Set W)) (hreg : IsRegularLocalRing (W.presheaf.stalk w))
     (hdim : ringKrullDim (W.presheaf.stalk w) = 2)
-    (h : IsQuasiProjective
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ g)) :
-    IsQuasiProjective g := by
-  have : IsNoetherian W := isNoetherian_of_finiteType g
+    (h : Stacks.AlgebraicGeometry.IsQuasiProjective
+      (Stacks.AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ g)) :
+    Stacks.AlgebraicGeometry.IsQuasiProjective g := by
+  have : IsNoetherian W := Stacks.AlgebraicGeometry.isNoetherian_of_finiteType g
   set M := Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)
   obtain ⟨e, hEk⟩ :=
     Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal
       w hw hreg hdim
-  have : LocallyOfFiniteType (blowUpToBase M ≫ g) := h.1.1
-  have : QuasiCompact (blowUpToBase M ≫ g) := h.1.2
-  have hb : IsContractionOfExceptionalCurve (exceptionalIdeal M) (blowUpToBase M) :=
-    isContractionOfExceptionalCurve_blowUpToBase w hw hreg hdim
+  have : LocallyOfFiniteType (Stacks.AlgebraicGeometry.blowUpToBase M ≫ g) := h.1.1
+  have : QuasiCompact (Stacks.AlgebraicGeometry.blowUpToBase M ≫ g) := h.1.2
+  have hb : Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve (Stacks.AlgebraicGeometry.exceptionalIdeal M) (Stacks.AlgebraicGeometry.blowUpToBase M) :=
+    Stacks.AlgebraicGeometry.isContractionOfExceptionalCurve_blowUpToBase w hw hreg hdim
   -- the exceptional curve lies over the image of `w`
-  have hfib : ∀ x ∈ ((exceptionalIdeal M).support : Set (blowUp M)),
-      (blowUpToBase M ≫ g).base x = g.base w := by
+  have hfib : ∀ x ∈ ((Stacks.AlgebraicGeometry.exceptionalIdeal M).support : Set (Stacks.AlgebraicGeometry.blowUp M)),
+      (Stacks.AlgebraicGeometry.blowUpToBase M ≫ g).base x = g.base w := by
     intro x hx
-    change g.base ((blowUpToBase M).base x) = g.base w
-    rw [IsContractionOfExceptionalCurve.eq_centre_of_mem_support (hx := hw) rfl hx]
+    change g.base ((Stacks.AlgebraicGeometry.blowUpToBase M).base x) = g.base w
+    rw [Stacks.AlgebraicGeometry.IsContractionOfExceptionalCurve.eq_centre_of_mem_support (hx := hw) rfl hx]
   obtain ⟨X', b, g', hb', hbg, hg'⟩ :=
-    exists_isContractionOfExceptionalCurve_isQuasiProjective (blowUpToBase M ≫ g) hEk (g.base w)
+    Stacks.AlgebraicGeometry.exists_isContractionOfExceptionalCurve_isQuasiProjective (Stacks.AlgebraicGeometry.blowUpToBase M ≫ g) hEk (g.base w)
       hfib h
   -- the two contractions agree
-  let φ := contractionIso hb' hb
-  have hconst : ∃ y : S, ∀ z : (exceptionalIdeal M).subscheme,
-      (blowUpToBase M ≫ g) ((exceptionalIdeal M).subschemeι z) = y := by
+  let φ := Stacks.AlgebraicGeometry.contractionIso hb' hb
+  have hconst : ∃ y : S, ∀ z : (Stacks.AlgebraicGeometry.exceptionalIdeal M).subscheme,
+      (Stacks.AlgebraicGeometry.blowUpToBase M ≫ g) ((Stacks.AlgebraicGeometry.exceptionalIdeal M).subschemeι z) = y := by
     obtain ⟨y, hy⟩ := hb.exists_const_on_subscheme
     exact ⟨g y, fun z => by rw [Scheme.Hom.comp_apply, hy z]⟩
-  obtain ⟨ψ, -, hψu⟩ := existsUnique_comp_eq_of_isContractionOfExceptionalCurve
-    (exceptionalIdeal M) (blowUpToBase M) hb (blowUpToBase M ≫ g) hconst
-  have e1 : blowUpToBase M ≫ φ.inv ≫ g' = blowUpToBase M ≫ g := by
-    rw [← Category.assoc, contractionIso_inv_comp, hbg]
+  obtain ⟨ψ, -, hψu⟩ := Stacks.AlgebraicGeometry.existsUnique_comp_eq_of_isContractionOfExceptionalCurve
+    (Stacks.AlgebraicGeometry.exceptionalIdeal M) (Stacks.AlgebraicGeometry.blowUpToBase M) hb (Stacks.AlgebraicGeometry.blowUpToBase M ≫ g) hconst
+  have e1 : Stacks.AlgebraicGeometry.blowUpToBase M ≫ φ.inv ≫ g' = Stacks.AlgebraicGeometry.blowUpToBase M ≫ g := by
+    rw [← Category.assoc, Stacks.AlgebraicGeometry.contractionIso_inv_comp, hbg]
   have h1 : φ.inv ≫ g' = g := by
     rw [hψu (φ.inv ≫ g') e1, hψu g rfl]
   rw [← h1]
-  exact IsQuasiProjective.comp φ.inv g' (isQuasiProjective_of_isImmersion φ.inv) hg'
+  exact Stacks.AlgebraicGeometry.IsQuasiProjective.comp φ.inv g' (Stacks.AlgebraicGeometry.isQuasiProjective_of_isImmersion φ.inv) hg'
 
 end AlgebraicGeometry
 
@@ -126,11 +126,11 @@ be a Noetherian scheme all of whose local rings are regular, and `T` a set of cl
 `X` whose local rings have dimension two. For a sequence `p : Z ⟶ X` of blowups at closed points
 lying over `T`, the scheme `Z` is Noetherian with regular local rings, `p` is proper, and the
 local ring of `Z` at a closed point lying over `T` has dimension two. -/
-theorem PointBlowupChain.isNoetherian_and_regular {X : Scheme.{u}} [IsNoetherian X] {T : Set X}
+theorem PointBlowupChain.isNoetherian_and_regular {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T : Set X}
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x))
     (hT : ∀ x ∈ T, ringKrullDim (X.presheaf.stalk x) = 2)
     {Z : Scheme.{u}} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p) :
-    IsNoetherian Z ∧ IsProper p ∧ (∀ z : Z, IsRegularLocalRing (Z.presheaf.stalk z)) ∧
+    AlgebraicGeometry.IsNoetherian Z ∧ IsProper p ∧ (∀ z : Z, IsRegularLocalRing (Z.presheaf.stalk z)) ∧
       ∀ z : Z, IsClosed ({z} : Set Z) → p.base z ∈ T →
         ringKrullDim (Z.presheaf.stalk z) = 2 := by
   induction hp with
@@ -140,44 +140,44 @@ theorem PointBlowupChain.isNoetherian_and_regular {X : Scheme.{u}} [IsNoetherian
     obtain ⟨hWN, hhp, hWreg, hWdim⟩ := ih
     set M := Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩
     have hwdim : ringKrullDim (W.presheaf.stalk w) = 2 := hWdim w hw hwT
-    refine ⟨isNoetherian_of_finiteType (blowUpToBase M), inferInstance, fun z => ?_,
+    refine ⟨AlgebraicGeometry.isNoetherian_of_finiteType (AlgebraicGeometry.blowUpToBase M), inferInstance, fun z => ?_,
       fun z hz hzT => ?_⟩
-    · exact isRegularLocalRing_stalk_blowUp_of_isRegularLocalRing_stalk_blowUpToBase M w hw rfl
+    · exact AlgebraicGeometry.isRegularLocalRing_stalk_blowUp_of_isRegularLocalRing_stalk_blowUpToBase M w hw rfl
         (hWreg w) hwdim z (hWreg _)
-    · have hbz : IsClosed ({(blowUpToBase M).base z} : Set _) := by
+    · have hbz : IsClosed ({(AlgebraicGeometry.blowUpToBase M).base z} : Set _) := by
         rw [← Set.image_singleton]
-        exact (blowUpToBase M).isClosedMap _ hz
-      exact ringKrullDim_stalk_blowUp_eq_two_of_isClosed M w hw rfl (hWreg w) hwdim z hz
+        exact (AlgebraicGeometry.blowUpToBase M).isClosedMap _ hz
+      exact AlgebraicGeometry.ringKrullDim_stalk_blowUp_eq_two_of_isClosed M w hw rfl (hWreg w) hwdim z hz
         (hWdim _ hbz (by simpa [Scheme.Hom.comp_base] using hzT))
 
 /-- **A sequence of blowups at closed points of a Noetherian scheme is projective** ([Stacks,
 Tag 02NS] for each blowup and [Stacks, Tag 0C4P] for the composite). -/
-theorem PointBlowupChain.isProjective {X : Scheme.{u}} [IsNoetherian X] {T : Set X}
-    {Z : Scheme.{u}} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p) : IsProjective p := by
+theorem PointBlowupChain.isProjective {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T : Set X}
+    {Z : Scheme.{u}} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p) : AlgebraicGeometry.IsProjective p := by
   induction hp with
-  | refl => exact isProjective_id X
+  | refl => exact AlgebraicGeometry.isProjective_id X
   | @step W q hh w hw hwT ih =>
-    have : IsNoetherian W := by
+    have : AlgebraicGeometry.IsNoetherian W := by
       have := ih.isProper
-      exact isNoetherian_of_finiteType q
-    exact IsProjective.comp (isProjective_blowUpToBase _
-      (Scheme.IdealSheafData.isFiniteType_of_isLocallyNoetherian _)) ih
+      exact AlgebraicGeometry.isNoetherian_of_finiteType q
+    exact AlgebraicGeometry.IsProjective.comp (AlgebraicGeometry.isProjective_blowUpToBase _
+      (AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_of_isLocallyNoetherian _)) ih
 
 /-- **Quasi-projectivity descends along a sequence of blowups at closed points of a regular
 surface**: if `p : Z ⟶ X` is a sequence of blowups at closed points lying over a set of points
 with two-dimensional local rings and `p ≫ f` is quasi-projective, then so is `f`. -/
-theorem PointBlowupChain.isQuasiProjective_of_comp {X S : Scheme.{u}} [IsNoetherian S]
+theorem PointBlowupChain.isQuasiProjective_of_comp {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S]
     (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] {T : Set X}
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x))
     (hT : ∀ x ∈ T, ringKrullDim (X.presheaf.stalk x) = 2)
     {Z : Scheme.{u}} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p)
-    (hZ : IsQuasiProjective (p ≫ f)) : IsQuasiProjective f := by
-  have : IsNoetherian X := isNoetherian_of_finiteType f
+    (hZ : AlgebraicGeometry.IsQuasiProjective (p ≫ f)) : AlgebraicGeometry.IsQuasiProjective f := by
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_finiteType f
   induction hp with
   | refl => simpa using hZ
   | @step W q hh w hw hwT ih =>
     obtain ⟨hWN, hhp, hWreg, hWdim⟩ := hh.isNoetherian_and_regular hreg hT
-    exact ih (isQuasiProjective_of_isQuasiProjective_blowUpToBase_comp (q ≫ f) w hw (hWreg w)
+    exact ih (AlgebraicGeometry.isQuasiProjective_of_isQuasiProjective_blowUpToBase_comp (q ≫ f) w hw (hWreg w)
       (hWdim w hw hwT) (by simpa using hZ))
 
 end Stacks.ResolutionOfSurfaces
@@ -189,15 +189,15 @@ morphism of finite type with `X` regular of dimension (at most) two. Then `f` is
 
 The source assumes `dim X = 2`; the argument only uses `dim X ≤ 2`, which is what is assumed. -/
 @[stacks 0C5N]
-theorem isQuasiProjective_of_isRegular_of_topologicalKrullDim_le_two
+theorem _root_.Stacks.AlgebraicGeometry.isQuasiProjective_of_isRegular_of_topologicalKrullDim_le_two
     {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [IsSeparated f]
-    [LocallyOfFiniteType f] [QuasiCompact f] (hreg : IsRegular X)
-    (hdim : topologicalKrullDim X ≤ 2) : IsQuasiProjective f := by
-  have : IsNoetherian X := isNoetherian_of_finiteType f
+    [LocallyOfFiniteType f] [QuasiCompact f] (hreg : Stacks.AlgebraicGeometry.IsRegular X)
+    (hdim : topologicalKrullDim X ≤ 2) : Stacks.AlgebraicGeometry.IsQuasiProjective f := by
+  have : IsNoetherian X := Stacks.AlgebraicGeometry.isNoetherian_of_finiteType f
   have hstalk : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) :=
-    (((isRegular_tfae X).out 1 2 rfl rfl).mp hreg).2
+    (((Stacks.AlgebraicGeometry.isRegular_tfae X).out 1 2 rfl rfl).mp hreg).2
   -- Chow's lemma
-  obtain ⟨n, X', π, i, U, hπ, -, hi, hcomm, hU, hiso⟩ := hasDenseChowModification f
+  obtain ⟨n, X', π, i, U, hπ, -, hi, hcomm, hU, hiso⟩ := Stacks.AlgebraicGeometry.hasDenseChowModification f
   let : X.Over X := ⟨𝟙 X⟩
   let : X'.Over X := ⟨π⟩
   have : IsProper (X' ↘ X) := hπ
@@ -209,21 +209,21 @@ theorem isQuasiProjective_of_isRegular_of_topologicalKrullDim_le_two
   -- resolve it by a sequence of blowups at closed points ([Stacks, Tag 0C5H])
   obtain ⟨T, Z, p, h, -, hTdim, -, hchain, hS, -⟩ :=
     Stacks.ResolutionOfSurfaces.exists_pointBlowupChain_resolving_partialMap_of_isNoetherian
-      (S := X) hstalk (fun x => (ringKrullDim_stalk_le_topologicalKrullDim x).trans hdim)
+      (S := X) hstalk (fun x => (Stacks.AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim x).trans hdim)
       φ
   have hS' : h ≫ π = p := by
     have := hS
     change h ≫ π = p ≫ 𝟙 X at this
     simpa using this
-  have : IsNoetherian X' := isNoetherian_of_finiteType π
-  have hh : IsProjective h := IsProjective.of_comp h π (by rw [hS']; exact hchain.isProjective)
-  have hX' : IsQuasiProjective (π ≫ f) := by
+  have : IsNoetherian X' := Stacks.AlgebraicGeometry.isNoetherian_of_finiteType π
+  have hh : Stacks.AlgebraicGeometry.IsProjective h := Stacks.AlgebraicGeometry.IsProjective.of_comp h π (by rw [hS']; exact hchain.isProjective)
+  have hX' : Stacks.AlgebraicGeometry.IsQuasiProjective (π ≫ f) := by
     rw [hcomm]
-    exact isQuasiProjective_of_isHQuasiProjective _
+    exact Stacks.AlgebraicGeometry.isQuasiProjective_of_isHQuasiProjective _
       ⟨n, i, hi, quasiCompact_of_noetherianSpace_source i, rfl⟩
-  have hZ : IsQuasiProjective (p ≫ f) := by
+  have hZ : Stacks.AlgebraicGeometry.IsQuasiProjective (p ≫ f) := by
     rw [← hS', Category.assoc]
-    exact IsQuasiProjective.comp h (π ≫ f) (isQuasiProjective_of_isProjective hh) hX'
+    exact Stacks.AlgebraicGeometry.IsQuasiProjective.comp h (π ≫ f) (Stacks.AlgebraicGeometry.isQuasiProjective_of_isProjective hh) hX'
   exact Stacks.ResolutionOfSurfaces.PointBlowupChain.isQuasiProjective_of_comp f hstalk hTdim
     hchain hZ
 
@@ -234,11 +234,11 @@ This is [Stacks, Tag 0C5N] together with [Stacks, Tag 0BCL]: a proper quasi-proj
 to a quasi-compact quasi-separated scheme is projective. The source assumes `dim X = 2`; the
 argument only uses `dim X ≤ 2`. -/
 @[stacks 0C5P, sga "7 X 1.10" "more general"]
-theorem isProjective_of_isRegular_of_topologicalKrullDim_le_two {X S : Scheme.{u}}
-    [IsNoetherian S] (f : X ⟶ S) [IsProper f] (hreg : IsRegular X)
-    (hdim : topologicalKrullDim X ≤ 2) : IsProjective f :=
-  (isProjective_iff_isQuasiProjective_and_isProper f).mpr
-    ⟨isQuasiProjective_of_isRegular_of_topologicalKrullDim_le_two f hreg hdim, inferInstance⟩
+theorem _root_.Stacks.AlgebraicGeometry.isProjective_of_isRegular_of_topologicalKrullDim_le_two {X S : Scheme.{u}}
+    [IsNoetherian S] (f : X ⟶ S) [IsProper f] (hreg : Stacks.AlgebraicGeometry.IsRegular X)
+    (hdim : topologicalKrullDim X ≤ 2) : Stacks.AlgebraicGeometry.IsProjective f :=
+  (Stacks.AlgebraicGeometry.isProjective_iff_isQuasiProjective_and_isProper f).mpr
+    ⟨Stacks.AlgebraicGeometry.isQuasiProjective_of_isRegular_of_topologicalKrullDim_le_two f hreg hdim, inferInstance⟩
 
 end AlgebraicGeometry
 

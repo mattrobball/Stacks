@@ -62,7 +62,8 @@ complex becomes exact in `D` is stated in its equivalent form that both lie in `
 
 @[expose] public section
 
-open CategoryTheory Limits ZeroObject
+namespace Stacks
+open _root_.CategoryTheory Limits ZeroObject
 
 namespace KZero
 
@@ -119,8 +120,8 @@ section Serre
 variable {C : Type*} [Category C] [Abelian C] (P : ObjectProperty C) [P.IsSerreClass]
   {D : Type*} [Category D] [Abelian D] (L : C ⥤ D) [L.IsLocalization P.isoModSerre] [L.Additive]
 
-attribute [local instance] ObjectProperty.preservesFiniteLimits_ι
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+attribute [local instance] CategoryTheory.ObjectProperty.preservesFiniteLimits_ι
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
 
 /-- The map induced by the inclusion of `P` sends `[X]` to `[X.obj]`. -/
 @[simp]
@@ -451,8 +452,8 @@ private lemma kZeroRelations_le_comap_inl :
     kZeroRelations C ≤ (realizable P).comap (AddMonoidHom.inl _ _) :=
   (AddSubgroup.closure_le _).2 fun _ ⟨S, hS, h⟩ => h ▸ mem_realizable_of_shortExact P S hS
 
-attribute [local instance] ObjectProperty.preservesFiniteLimits_ι
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
+attribute [local instance] CategoryTheory.ObjectProperty.preservesFiniteLimits_ι
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass
 
 /-- **Stacks 02MX, part (2).** An element of `K₀(P)` dies in `K₀(C)` if and only if it is
 `[H⁰(M, φ, ψ)] - [H¹(M, φ, ψ)]` for a complex `(M, φ, ψ)` (endomorphisms `φ, ψ` of an object `M`
@@ -497,3 +498,4 @@ theorem map_ι_eq_zero_iff (x : KZero P.FullSubcategory) :
 end Complexes
 
 end KZero
+end Stacks

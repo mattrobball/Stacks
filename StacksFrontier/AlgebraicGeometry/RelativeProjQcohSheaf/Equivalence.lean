@@ -209,7 +209,7 @@ multiplication `L^{⊗ i} ⊗ L^{⊗ j} ≅ L^{⊗ (i + j)}` of Tag 01CU, which 
 theorem isIso_mulSheaf_laurent (i j : ℤ) :
     IsIso (SheafOfModules.GradedAlgebra.mulSheaf (laurent L) i j) := by
   rw [mulSheaf_laurent]
-  exact (mulIso L i j).isIso_hom
+  exact (LaurentPullback.mulIso L i j).isIso_hom
 
 /-- The homogeneous multiplication of the Laurent algebra is surjective, being invertible.
 
@@ -584,7 +584,7 @@ its content is that the two quotients coincide. The argument is formal: no local
 
 section Descent
 
-open CategoryTheory.Limits
+open _root_.CategoryTheory.Limits
 
 attribute [local instance] modulesAbelian
 

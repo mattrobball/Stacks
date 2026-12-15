@@ -30,16 +30,18 @@ index set.
 * [Stacks Project, Tag 04W1](https://stacks.math.columbia.edu/tag/04W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- Separatedness transfers along a commuting square whose horizontal arrows are isomorphisms. -/
 private theorem isSeparated_of_conj_iso {F F' G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -76,7 +78,7 @@ theorem exists_isSeparated_pullbackMap_of_siteContainsBaseChangeLimits {I : Type
   obtain ⟨B', h, hSize', hHomSize', eL, heL⟩ := exists_changeBigSite_limit_iso B S hS base hbase
     hAffine hconv hQc
   let hS' : B'.Contains S := largerContains h hS
-  let hZ' : B'.Contains (⊤_ Scheme.{u}) := largerContains h hZ
+  let hZ' : B'.Contains (⊤_ AlgebraicGeometry.Scheme.{u}) := largerContains h hZ
   have : ∀ {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z),
       HasPullback f g := fun _ _ => inferInstance
   have : ∀ {X Y Z : (BigFppfOver B' S hS')ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z),
@@ -127,9 +129,9 @@ theorem exists_isSeparated_pullbackMap_of_siteContainsBaseChangeLimits {I : Type
         (X := Y₀a) hY₀qc hY₀qs }
   let πa : La ⟶ Da.obj (op i₀) := ObjectProperty.homMk (limit.π base (op i₀))
   let PXa : AlgebraicSpaces B S hS :=
-    ⟨pullback (limit.π base (op i₀)) p, isAlgebraicSpace_pullback B S hS _ _ hL hX₀ (hbase _)⟩
+    ⟨Limits.pullback (limit.π base (op i₀)) p, isAlgebraicSpace_pullback B S hS _ _ hL hX₀ (hbase _)⟩
   let PYa : AlgebraicSpaces B S hS :=
-    ⟨pullback (limit.π base (op i₀)) q, isAlgebraicSpace_pullback B S hS _ _ hL hY₀ (hbase _)⟩
+    ⟨Limits.pullback (limit.π base (op i₀)) q, isAlgebraicSpace_pullback B S hS _ _ hL hY₀ (hbase _)⟩
   let fX : PXa ⟶ La := ObjectProperty.homMk (pullback.fst _ _)
   let sX : PXa ⟶ X₀a := ObjectProperty.homMk (pullback.snd _ _)
   let fY : PYa ⟶ La := ObjectProperty.homMk (pullback.fst _ _)
@@ -164,10 +166,10 @@ theorem exists_isSeparated_pullbackMap_of_siteContainsBaseChangeLimits {I : Type
   refine ⟨i, hi, ?_⟩
   let ba : Da.obj (op i) ⟶ Da.obj (op i₀) := Da.map (homOfLE hi).op
   let SXa : AlgebraicSpaces B S hS :=
-    ⟨pullback (base.map (homOfLE hi).op) p, isAlgebraicSpace_pullback B S hS _ _ (hbase _) hX₀
+    ⟨Limits.pullback (base.map (homOfLE hi).op) p, isAlgebraicSpace_pullback B S hS _ _ (hbase _) hX₀
       (hbase _)⟩
   let SYa : AlgebraicSpaces B S hS :=
-    ⟨pullback (base.map (homOfLE hi).op) q, isAlgebraicSpace_pullback B S hS _ _ (hbase _) hY₀
+    ⟨Limits.pullback (base.map (homOfLE hi).op) q, isAlgebraicSpace_pullback B S hS _ _ (hbase _) hY₀
       (hbase _)⟩
   let gX : SXa ⟶ Da.obj (op i) := ObjectProperty.homMk (pullback.fst _ _)
   let tX : SXa ⟶ X₀a := ObjectProperty.homMk (pullback.snd _ _)
@@ -200,3 +202,4 @@ theorem exists_isSeparated_pullbackMap_of_siteContainsBaseChangeLimits {I : Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

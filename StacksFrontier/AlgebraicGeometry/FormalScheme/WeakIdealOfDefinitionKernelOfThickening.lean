@@ -56,6 +56,7 @@ sheaf is the ideal sheaf attached to the thickening.
 * [Stacks Project, Tag 0AI3](https://stacks.math.columbia.edu/tag/0AI3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -75,20 +76,21 @@ theorem IsTopologicallyNilpotent.of_pow {R : Type*} [CommRing R] [TopologicalSpa
   exact I.mul_mem_left _ hk
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
 /-- A global function on an affine scheme `Spec R` that is killed by a surjective morphism of
 schemes is nilpotent: its basic open has empty preimage, hence is empty. -/
-theorem isNilpotent_of_surjective_of_appTop_eq_zero {X : Scheme.{u}} {R : CommRingCat.{u}}
-    (f : X ⟶ Spec R) (hf : Function.Surjective f) {r : R}
-    (hr : f.appTop ((Scheme.ΓSpecIso R).inv r) = 0) : IsNilpotent r := by
-  rw [← PrimeSpectrum.basicOpen_eq_bot_iff, ← basicOpen_eq_of_affine]
-  have h := Scheme.preimage_basicOpen_top f ((Scheme.ΓSpecIso R).inv r)
-  rw [hr, Scheme.basicOpen_zero] at h
+theorem isNilpotent_of_surjective_of_appTop_eq_zero {X : AlgebraicGeometry.Scheme.{u}} {R : CommRingCat.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec R) (hf : Function.Surjective f) {r : R}
+    (hr : f.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r) = 0) : IsNilpotent r := by
+  rw [← PrimeSpectrum.basicOpen_eq_bot_iff, ← AlgebraicGeometry.basicOpen_eq_of_affine]
+  have h := AlgebraicGeometry.Scheme.preimage_basicOpen_top f ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r)
+  rw [hr, AlgebraicGeometry.Scheme.basicOpen_zero] at h
   refine eq_bot_iff.2 fun y hy => ?_
   obtain ⟨x, rfl⟩ := hf y
-  have hx : x ∈ f ⁻¹ᵁ (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv r) := hy
+  have hx : x ∈ f ⁻¹ᵁ (AlgebraicGeometry.Spec R).basicOpen ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv r) := hy
   rw [h] at hx
   exact hx.elim
 
@@ -96,7 +98,7 @@ theorem isNilpotent_of_surjective_of_appTop_eq_zero {X : Scheme.{u}} {R : CommRi
 surjective: every prime of `A/K` pulls back to an open prime of `A`, which contains `J`. -/
 theorem surjective_spec_map_factor_of_weakIdeal (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] {J K : WeakIdealsOfDefinition A} (h : K.val ≤ J.val) :
-    Function.Surjective (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) := by
+    Function.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor h))) := by
   intro y
   have hJ := (mem_openPrimes_iff_le_of_isWeakIdealOfDefinition A J.property _).1
     (spfOfQuotientOn_mem A K y)
@@ -115,8 +117,8 @@ theorem surjective_spec_map_factor_of_weakIdeal (A : Type u) [CommRing A] [Topol
 over schemes. -/
 theorem weakChartPoint_cancel_left {X : LTRS.{u}} {U : Opens X} (A : Type u) [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] (hA : IsWeaklyAdmissible A)
-    (χ : X.restrict U ≅ spfwLTRS A hA.1) (J : WeakIdealsOfDefinition A) {T : Scheme.{u}}
-    {b b' : T ⟶ Spec (spfQuotientOn A J)}
+    (χ : X.restrict U ≅ spfwLTRS A hA.1) (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}}
+    {b b' : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)}
     (h : schemeToLTRS.map b ≫ weakChartPoint A hA χ J =
       schemeToLTRS.map b' ≫ weakChartPoint A hA χ J) : b = b' :=
   spfwQuotientPoint_cancel A hA J (weakChartEmbedding_cancel A hA χ
@@ -127,17 +129,17 @@ namespace LocallyTopologicallyRingedSpace.IdealSheaf
 /-- Restricting a point `h : T → X` to an open `W` of `T` containing the preimage of `V` does not
 change its kernel over `V`: the restriction of sections to `W` is injective over opens inside
 `W`. -/
-theorem mem_ker_of_mem_ker_schemeToLTRS_map_ι_comp {X : LTRS.{u}} {T : Scheme.{u}}
+theorem mem_ker_of_mem_ker_schemeToLTRS_map_ι_comp {X : LTRS.{u}} {T : AlgebraicGeometry.Scheme.{u}}
     (h : schemeToLTRSObj T ⟶ X) {V : Opens X} (W : T.Opens)
     (hW : (Opens.map h.toHom.base).obj V ≤ W) {s : (X.presheaf.obj (op V)).α}
     (hs : s ∈ (ker (schemeToLTRS.map W.ι ≫ h)).ideal V) : s ∈ (ker h).ideal V := by
   rw [mem_ker_iff] at hs ⊢
   have hcomp : (schemeToLTRS.map W.ι ≫ h).toHom.c.app (op V) = h.toHom.c.app (op V) ≫
       (schemeToLTRS.map W.ι).toHom.c.app (op ((Opens.map h.toHom.base).obj V)) :=
-    PresheafedSpace.comp_c_app _ _ _
+    AlgebraicGeometry.PresheafedSpace.comp_c_app _ _ _
   rw [hcomp] at hs
   have key : ∀ O : T.Opens, O ≤ W → W.ι ''ᵁ W.ι ⁻¹ᵁ O = O := fun O hO => by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
     exact inf_eq_right.2 hO
   have heq := key _ hW
   have hinj : Function.Injective
@@ -146,7 +148,7 @@ theorem mem_ker_of_mem_ker_schemeToLTRS_map_ι_comp {X : LTRS.{u}} {T : Scheme.{
   exact hinj (hs.trans (map_zero _).symm)
 
 /-- Precomposing a point `h` with the image of a composite of morphisms of schemes. -/
-private theorem schemeToLTRS_map_comp_comp {X : LTRS.{u}} {S T R : Scheme.{u}} (a : S ⟶ T)
+private theorem schemeToLTRS_map_comp_comp {X : LTRS.{u}} {S T R : AlgebraicGeometry.Scheme.{u}} (a : S ⟶ T)
     (b : T ⟶ R) (h : schemeToLTRSObj R ⟶ X) :
     schemeToLTRS.map (a ≫ b) ≫ h = schemeToLTRS.map a ≫ schemeToLTRS.map b ≫ h :=
   (congrArg (· ≫ h) (schemeToLTRS.map_comp a b)).trans (Category.assoc _ _ _)
@@ -155,12 +157,12 @@ private theorem schemeToLTRS_map_comp_comp {X : LTRS.{u}} {S T R : Scheme.{u}} (
 
 section Thickening
 
-variable {𝔛 : McQuillanFormalScheme.{u}} {Z : Scheme.{u}}
+variable {𝔛 : McQuillanFormalScheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
   {i : yoneda.obj Z ⟶ mcQuillanFormalSchemePoints 𝔛}
 
 /-- A morphism `h_Z → h_𝔛` acts by precomposition with the morphism `Z → 𝔛` it corresponds to
 under the Yoneda lemma. -/
-theorem app_hom_eq_schemeToLTRS_map_comp {T : Scheme.{u}} (k : T ⟶ Z) :
+theorem app_hom_eq_schemeToLTRS_map_comp {T : AlgebraicGeometry.Scheme.{u}} (k : T ⟶ Z) :
     (i.app (op T) k).hom = schemeToLTRS.map k ≫ (yonedaEquiv i).hom := by
   have : i.app (op T) k = (mcQuillanFormalSchemePoints 𝔛).map k.op (yonedaEquiv i) := by
     rw [yonedaEquiv_naturality, yonedaEquiv_comp, yonedaEquiv_yoneda_map]
@@ -178,7 +180,7 @@ theorem mono_of_presheaf_isThickening : Mono i :=
     exact (inferInstance : Mono f)) hi
 
 /-- The morphism `Z → 𝔛` underlying a thickening is a monomorphism on points over schemes. -/
-theorem schemeToLTRS_map_cancel_of_isThickening {T : Scheme.{u}} {k k' : T ⟶ Z}
+theorem schemeToLTRS_map_cancel_of_isThickening {T : AlgebraicGeometry.Scheme.{u}} {k k' : T ⟶ Z}
     (h : schemeToLTRS.map k ≫ (yonedaEquiv i).hom = schemeToLTRS.map k' ≫ (yonedaEquiv i).hom) :
     k = k' := by
   have := (NatTrans.mono_iff_mono_app i).1 (mono_of_presheaf_isThickening hi) (op T)
@@ -197,22 +199,22 @@ variable {𝔛 : McQuillanFormalScheme.{u}} {U : Opens 𝔛.obj} (A : Type u) [C
 /-- The quotient point `Spec (A/J) → 𝔛` of a weak affine formal chart, as a morphism of functors
 of points `h_{Spec (A/J)} → h_𝔛`. -/
 noncomputable def weakChartPointMap (J : WeakIdealsOfDefinition A) :
-    yoneda.obj (Spec (spfQuotientOn A J)) ⟶ mcQuillanFormalSchemePoints 𝔛 :=
+    yoneda.obj (AlgebraicGeometry.Spec (spfQuotientOn A J)) ⟶ mcQuillanFormalSchemePoints 𝔛 :=
   yonedaEquiv.symm (ObjectProperty.homMk (weakChartPoint A hA χ J))
 
 /-- The morphism of functors of points of a quotient point acts by precomposition. -/
-theorem weakChartPointMap_app_hom (J : WeakIdealsOfDefinition A) {T : Scheme.{u}}
-    (b : T ⟶ Spec (spfQuotientOn A J)) :
+theorem weakChartPointMap_app_hom (J : WeakIdealsOfDefinition A) {T : AlgebraicGeometry.Scheme.{u}}
+    (b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)) :
     ((weakChartPointMap A hA χ J).app (op T) b).hom =
       schemeToLTRS.map b ≫ weakChartPoint A hA χ J :=
   rfl
 
-variable {Z : Scheme.{u}} {i : yoneda.obj Z ⟶ mcQuillanFormalSchemePoints 𝔛}
+variable {Z : AlgebraicGeometry.Scheme.{u}} {i : yoneda.obj Z ⟶ mcQuillanFormalSchemePoints 𝔛}
 
 /-- A commutative square of points over schemes of `𝔛` gives a commutative square of functors of
 points. -/
 theorem yoneda_map_comp_eq_yoneda_map_comp_weakChartPointMap (J : WeakIdealsOfDefinition A)
-    {T : Scheme.{u}} {a : T ⟶ Z} {b : T ⟶ Spec (spfQuotientOn A J)}
+    {T : AlgebraicGeometry.Scheme.{u}} {a : T ⟶ Z} {b : T ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J)}
     (h : schemeToLTRS.map a ≫ (yonedaEquiv i).hom = schemeToLTRS.map b ≫ weakChartPoint A hA χ J) :
     yoneda.map a ≫ i = yoneda.map b ≫ weakChartPointMap A hA χ J := by
   refine yonedaEquiv.injective ?_
@@ -225,7 +227,7 @@ variable (hi : MorphismProperty.presheaf @Stacks.Thickenings.IsThickening.{u} i)
 
 /-- The fibre product `Z ×_𝔛 Spec (A/J)` of a thickening with the quotient point of a weak affine
 formal chart at a weak ideal of definition `J`. -/
-noncomputable abbrev thickeningPullback (J : WeakIdealsOfDefinition A) : Scheme.{u} :=
+noncomputable abbrev thickeningPullback (J : WeakIdealsOfDefinition A) : AlgebraicGeometry.Scheme.{u} :=
   hi.rep.pullback (weakChartPointMap A hA χ J)
 
 /-- The first projection `Z ×_𝔛 Spec (A/J) → Z`. -/
@@ -235,7 +237,7 @@ noncomputable abbrev thickeningPullbackFst (J : WeakIdealsOfDefinition A) :
 
 /-- The second projection `Z ×_𝔛 Spec (A/J) → Spec (A/J)`, a thickening. -/
 noncomputable abbrev thickeningPullbackSnd (J : WeakIdealsOfDefinition A) :
-    thickeningPullback A hA χ hi J ⟶ Spec (spfQuotientOn A J) :=
+    thickeningPullback A hA χ hi J ⟶ AlgebraicGeometry.Spec (spfQuotientOn A J) :=
   hi.rep.snd (weakChartPointMap A hA χ J)
 
 /-- The projection `Z ×_𝔛 Spec (A/J) → Spec (A/J)` is a thickening. -/
@@ -279,17 +281,17 @@ theorem exists_thickeningPullbackFst_eq (J : WeakIdealsOfDefinition A) (z : Z)
     have key : ∀ x : Z, x = z → (yonedaEquiv i).hom.toHom.base x ∈ U := by
       rintro _ rfl
       exact hz
-    exact key (p s) (Scheme.fromSpecResidueField_apply z s)
+    exact key (p s) (AlgebraicGeometry.Scheme.fromSpecResidueField_apply z s)
   obtain ⟨K, hK⟩ := exists_weakIdeal_kill_weakChartSections A hA χ _ hp
   let L := spfIndexMeet A J K
   obtain ⟨b, hb, -⟩ := existsUnique_weakChartPoint_factor A hA χ L _ hp fun a ha => hK a ha.2
   have hpb := yoneda_map_comp_eq_yoneda_map_comp_weakChartPointMap A hA χ L hb.symm
   let l := hi.rep.lift' p b hpb
-  let s0 : Spec (Z.residueField z) := IsLocalRing.closedPoint _
+  let s0 : AlgebraicGeometry.Spec (Z.residueField z) := IsLocalRing.closedPoint _
   have hl : thickeningPullbackFst A hA χ hi L (l s0) = z := by
-    rw [← Scheme.Hom.comp_apply, hi.rep.lift'_fst p b hpb, Scheme.fromSpecResidueField_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hi.rep.lift'_fst p b hpb, AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
   have hLJ : L.val ≤ J.val := inf_le_left
-  let π := Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hLJ))
+  let π := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hLJ))
   obtain ⟨y, hy⟩ := surjective_spec_map_factor_of_weakIdeal A hLJ
     (thickeningPullbackSnd A hA χ hi L (l s0))
   obtain ⟨w, hw⟩ := (isThickening_thickeningPullbackSnd A hA χ hi J).2 y
@@ -302,9 +304,9 @@ theorem exists_thickeningPullbackFst_eq (J : WeakIdealsOfDefinition A) (z : Z)
   have htw : t w = l s0 := by
     have := (isThickening_thickeningPullbackSnd A hA χ hi L).1
     refine (thickeningPullbackSnd A hA χ hi L).isClosedEmbedding.injective ?_
-    rw [← Scheme.Hom.comp_apply, hi.rep.lift'_snd _ _ htpb, Scheme.Hom.comp_apply, hw, hy]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hi.rep.lift'_snd _ _ htpb, AlgebraicGeometry.Scheme.Hom.comp_apply, hw, hy]
   refine ⟨w, ?_⟩
-  rw [← hi.rep.lift'_fst _ _ htpb, Scheme.Hom.comp_apply]
+  rw [← hi.rep.lift'_fst _ _ htpb, AlgebraicGeometry.Scheme.Hom.comp_apply]
   change thickeningPullbackFst A hA χ hi L (t w) = z
   rw [htw, hl]
 
@@ -315,7 +317,7 @@ theorem isCompact_pointPreimage_of_isThickening :
     IsCompact ((pointPreimage (yonedaEquiv i).hom U : Z.Opens) : Set Z) := by
   let J₁ := weaklyPreAdmissibleSpfIndex A hA.1
   have := (isThickening_thickeningPullbackSnd A hA χ hi J₁).1
-  have := (IsClosedImmersion.isAffine_surjective_of_isAffine
+  have := (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
     (thickeningPullbackSnd A hA χ hi J₁)).1
   have heq : ((pointPreimage (yonedaEquiv i).hom U : Z.Opens) : Set Z) =
       Set.range (thickeningPullbackFst A hA χ hi J₁) := by
@@ -334,7 +336,7 @@ theorem exists_weakIdeal_ker_eq_of_isThickening :
     ∃ J' : WeakIdealsOfDefinition A,
       (∀ a, a ∈ J'.val ↔
         ((yonedaEquiv i).hom.toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0) ∧
-      ∃ c : Spec (spfQuotientOn A J') ⟶ Z,
+      ∃ c : AlgebraicGeometry.Spec (spfQuotientOn A J') ⟶ Z,
         schemeToLTRS.map c ≫ (yonedaEquiv i).hom = weakChartPoint A hA χ J' := by
   let W := pointPreimage (yonedaEquiv i).hom U
   have : CompactSpace W.toScheme :=
@@ -353,17 +355,17 @@ theorem exists_weakIdeal_ker_eq_of_isThickening :
     obtain ⟨w, hw⟩ := (isThickening_thickeningPullbackSnd A hA χ hi J₀).2 y
     have hrange : Set.range (thickeningPullbackFst A hA χ hi J₀) ⊆ Set.range W.ι := by
       rintro _ ⟨w', rfl⟩
-      rw [Scheme.Opens.range_ι]
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι]
       exact range_thickeningPullbackFst_subset A hA χ hi J₀ w'
-    let e := IsOpenImmersion.lift W.ι _ hrange
-    have he : e ≫ W.ι = thickeningPullbackFst A hA χ hi J₀ := IsOpenImmersion.lift_fac _ _ _
+    let e := AlgebraicGeometry.IsOpenImmersion.lift W.ι _ hrange
+    have he : e ≫ W.ι = thickeningPullbackFst A hA χ hi J₀ := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
     have hcomp : e ≫ b₀ = thickeningPullbackSnd A hA χ hi J₀ :=
       weakChartPoint_cancel_left A hA χ J₀ (by
         rw [schemeToLTRS_map_comp_comp, hb₀]
         have := thickeningPullback_w A hA χ hi J₀
         rw [← he] at this
         exact (schemeToLTRS_map_comp_comp e W.ι _).symm.trans this)
-    exact ⟨e w, by rw [← Scheme.Hom.comp_apply, hcomp, hw]⟩
+    exact ⟨e w, by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, hcomp, hw]⟩
   let K : Ideal A :=
     Ideal.comap (weakChartSectionsRingEquiv A hA χ) ((ker (yonedaEquiv i).hom).ideal U)
   have hK : ∀ a, a ∈ K ↔
@@ -378,7 +380,7 @@ theorem exists_weakIdeal_ker_eq_of_isThickening :
       (schemeToLTRS.map b₀ ≫ spfwQuotientPoint A hA J₀) g
       ((Category.assoc _ _ _).trans hb₀) a).1 h1
     rw [spfPointGammaHomOn_comp_spfwQuotientPoint] at h2
-    have h3 : b₀.appTop ((Scheme.ΓSpecIso (spfQuotientOn A J₀)).inv
+    have h3 : b₀.appTop ((AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J₀)).inv
         (Ideal.Quotient.mk J₀.val a)) = 0 := h2
     obtain ⟨n, hn⟩ := isNilpotent_of_surjective_of_appTop_eq_zero b₀ hsurj h3
     rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem] at hn
@@ -395,10 +397,10 @@ theorem exists_weakIdeal_ker_eq_of_isThickening :
   have hinj : Function.Injective (thickeningPullbackSnd A hA χ hi J').appTop := by
     refine (injective_iff_map_eq_zero (thickeningPullbackSnd A hA χ hi J').appTop.hom).2
       fun x hx => ?_
-    obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective ((Scheme.ΓSpecIso (spfQuotientOn A J')).hom x)
-    have hxa : x = (Scheme.ΓSpecIso (spfQuotientOn A J')).inv (Ideal.Quotient.mk J'.val a) := by
+    obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective ((AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J')).hom x)
+    have hxa : x = (AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J')).inv (Ideal.Quotient.mk J'.val a) := by
       rw [ha]
-      exact ((Scheme.ΓSpecIso (spfQuotientOn A J')).hom_inv_id_apply x).symm
+      exact ((AlgebraicGeometry.Scheme.ΓSpecIso (spfQuotientOn A J')).hom_inv_id_apply x).symm
     have h1 : ((schemeToLTRS.map (thickeningPullbackFst A hA χ hi J') ≫
         (yonedaEquiv i).hom).toHom.c.app (op U)).val ((weakChartSections A hA χ).val a) = 0 := by
       refine (c_app_weakChartSections_eq_zero_iff_of_comp A hA χ
@@ -406,7 +408,7 @@ theorem exists_weakIdeal_ker_eq_of_isThickening :
         ((Category.assoc _ _ _).trans (thickeningPullback_w A hA χ hi J').symm) a).2 ?_
       rw [spfPointGammaHomOn_comp_spfwQuotientPoint]
       change (thickeningPullbackSnd A hA χ hi J').appTop
-        ((Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk J'.val a)) = 0
+        ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv (Ideal.Quotient.mk J'.val a)) = 0
       rw [← hxa]
       exact hx
     have h2 : g = schemeToLTRS.map sct ≫ (schemeToLTRS.map (thickeningPullbackFst A hA χ hi J') ≫
@@ -419,7 +421,7 @@ theorem exists_weakIdeal_ker_eq_of_isThickening :
       exact mem_ker_iff.1 this
     have h4 : a ∈ J'.val := (hK a).2 ((hiff _).1 h3)
     rw [hxa, (Ideal.Quotient.eq_zero_iff_mem).2 h4, map_zero]
-  have := IsClosedImmersion.isIso_of_injective_of_isAffine hinj
+  have := AlgebraicGeometry.IsClosedImmersion.isIso_of_injective_of_isAffine hinj
   refine ⟨inv (thickeningPullbackSnd A hA χ hi J') ≫ thickeningPullbackFst A hA χ hi J', ?_⟩
   exact (schemeToLTRS_map_comp_comp _ _ _).trans
     ((congrArg (schemeToLTRS.map _ ≫ ·) (thickeningPullback_w A hA χ hi J')).trans
@@ -435,7 +437,7 @@ end Chart
 
 section Main
 
-variable {𝔛 : McQuillanFormalScheme.{u}} {Z : Scheme.{u}}
+variable {𝔛 : McQuillanFormalScheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
   {i : yoneda.obj Z ⟶ mcQuillanFormalSchemePoints 𝔛}
   (hi : MorphismProperty.presheaf @Stacks.Thickenings.IsThickening.{u} i)
 include hi
@@ -468,7 +470,7 @@ theorem isWeakIdealOfDefinitionOn_ker_of_isThickening :
 /-- A point of `𝔛` landing in a weak affine formal open `U` and killing the sections of the kernel
 of a thickening over `U` factors through the thickening. -/
 theorem exists_factor_of_isThickening {U : Opens 𝔛.obj} (hU : IsWeakAffineFormalOpen 𝔛.obj U)
-    {T : Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj) (hf : Set.range f.toHom.base ⊆ U)
+    {T : AlgebraicGeometry.Scheme.{u}} (f : schemeToLTRSObj T ⟶ 𝔛.obj) (hf : Set.range f.toHom.base ⊆ U)
     (hkill : ∀ t ∈ (ker (yonedaEquiv i).hom).ideal U, (f.toHom.c.app (op U)).val t = 0) :
     ∃ k : T ⟶ Z, schemeToLTRS.map k ≫ (yonedaEquiv i).hom = f := by
   obtain ⟨J', hJ', c, hc⟩ := exists_weakIdeal_ker_eq_of_isThickening hU.chart.ring.α
@@ -500,7 +502,7 @@ theorem isCutOutOn_ker_of_isThickening :
 /-- **A point of `𝔛` killing the kernel of a thickening `Z → 𝔛` factors uniquely through `Z`.**
 Over the preimage of each weak affine formal open the point factors through `Z`, and these
 factorisations glue, the thickening being a monomorphism. -/
-theorem existsUnique_factor_of_kills_ker_of_isThickening {T : Scheme.{u}}
+theorem existsUnique_factor_of_kills_ker_of_isThickening {T : AlgebraicGeometry.Scheme.{u}}
     (f : schemeToLTRSObj T ⟶ 𝔛.obj) (hf : (ker (yonedaEquiv i).hom).Kills f) :
     ∃! k : T ⟶ Z, schemeToLTRS.map k ≫ (yonedaEquiv i).hom = f := by
   choose U hxU hU using (isMcQuillanFormalScheme_iff_forall_isWeakAffineFormalOpen _).1
@@ -512,12 +514,12 @@ theorem existsUnique_factor_of_kills_ker_of_isThickening {T : Scheme.{u}}
     exists_factor_of_isThickening hi (hU _) _ (range_pointPreimage_subset f _)
       fun t ht => mem_ker_iff.1 ((hf.comp _) _ ht)
   choose k hk using hloc
-  have hcomp : ∀ p {S : Scheme.{u}} (a : S ⟶ (W p).toScheme),
+  have hcomp : ∀ p {S : AlgebraicGeometry.Scheme.{u}} (a : S ⟶ (W p).toScheme),
       schemeToLTRS.map (a ≫ k p) ≫ (yonedaEquiv i).hom =
         schemeToLTRS.map (a ≫ (W p).ι) ≫ f := fun p S a =>
     (schemeToLTRS_map_comp_comp a (k p) _).trans ((congrArg (schemeToLTRS.map a ≫ ·) (hk p)).trans
       (schemeToLTRS_map_comp_comp a (W p).ι f).symm)
-  let 𝒰 : T.OpenCover := Scheme.Cover.mkOfCovers T (fun p => (W p).toScheme) (fun p => (W p).ι)
+  let 𝒰 : T.OpenCover := AlgebraicGeometry.Scheme.Cover.mkOfCovers T (fun p => (W p).toScheme) (fun p => (W p).ι)
     (fun p => ⟨p, ⟨p, hxU _⟩, rfl⟩)
   have hcompat : ∀ p q, pullback.fst (𝒰.f p) (𝒰.f q) ≫ k p = pullback.snd _ _ ≫ k q :=
     fun p q => schemeToLTRS_map_cancel_of_isThickening hi ((hcomp p _).trans
@@ -542,3 +544,4 @@ end LocallyTopologicallyRingedSpace.IdealSheaf
 end AlgebraicGeometry
 
 end
+end Stacks

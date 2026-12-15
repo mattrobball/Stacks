@@ -67,14 +67,16 @@ through the chain of base-change isomorphisms.
 * [Stacks Project, Tag 03FN](https://stacks.math.columbia.edu/tag/03FN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Polynomial.algebra
 
@@ -300,9 +302,9 @@ lemma polynomialTensorSplitSecond_includeRight (hdegree : Module.finrank k K = 2
 
 /-- The splitting of the self-product of the chart, on spectra. -/
 def coverTensorSplitSpecIso (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) :
-    Spec (.of (Polynomial K ⊗[Polynomial k] Polynomial K)) ≅
-      Spec (.of (Polynomial K × Polynomial K)) :=
-  Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
+    AlgebraicGeometry.Spec (.of (Polynomial K ⊗[Polynomial k] Polynomial K)) ≅
+      AlgebraicGeometry.Spec (.of (Polynomial K × Polynomial K)) :=
+  AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
     (polynomialFiberProductTensorSplit k K hdegree σ hσ).symm.toRingEquiv).op
 
 /-- **Stacks 03FN.** The self-product of the chart over the base is the disjoint union of
@@ -317,27 +319,27 @@ def coverFiberProductSplitIso (hdegree : Module.finrank k K = 2) (σ : K ≃ₐ[
 the pullback is `Spec.map` of the corresponding composite of ring maps. -/
 private lemma coprod_comp_splitIso_inv_comp_eq (hdegree : Module.finrank k K = 2)
     (σ : K ≃ₐ[k] K) (hσ : σ ≠ 1) (i : cover K ⟶ cover K ⨿ cover K)
-    (P : pullback (Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K))))
-      (Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K)))) ⟶ cover K)
+    (P : pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K))))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (Polynomial k) (Polynomial K)))) ⟶ cover K)
     (c : Polynomial K × Polynomial K →+* Polynomial K)
     (ι : Polynomial K →+* Polynomial K ⊗[Polynomial k] Polynomial K)
     (r : Polynomial K →+* Polynomial K)
     (hi : i ≫ AlgebraicGeometry.coprodSpec (Polynomial K) (Polynomial K) =
-      Spec.map (CommRingCat.ofHom c))
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom c))
     (hP : (AlgebraicGeometry.pullbackSpecIso (Polynomial k) (Polynomial K) (Polynomial K)).inv ≫
-      P = Spec.map (CommRingCat.ofHom ι))
+      P = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι))
     (hr : c.comp ((polynomialFiberProductTensorSplit k K hdegree σ hσ).toRingEquiv.toRingHom.comp
       ι) = r) :
-    i ≫ (coverFiberProductSplitIso k K hdegree σ hσ).inv ≫ P = Spec.map (CommRingCat.ofHom r) := by
+    i ≫ (coverFiberProductSplitIso k K hdegree σ hσ).inv ≫ P = AlgebraicGeometry.Spec.map (CommRingCat.ofHom r) := by
   change (i ≫ AlgebraicGeometry.coprodSpec (Polynomial K) (Polynomial K) ≫
     (coverTensorSplitSpecIso k K hdegree σ hσ).inv ≫
       (AlgebraicGeometry.pullbackSpecIso (Polynomial k) (Polynomial K) (Polynomial K)).inv) ≫
         P = _
   rw [← Category.assoc, hi]
-  simp only [Category.assoc, hP, coverTensorSplitSpecIso, Scheme.Spec.mapIso_inv]
-  rw [Scheme.Spec_map (f := (RingEquiv.toCommRingCatIso
+  simp only [Category.assoc, hP, coverTensorSplitSpecIso, AlgebraicGeometry.Scheme.Spec.mapIso_inv]
+  rw [AlgebraicGeometry.Scheme.Spec_map (f := (RingEquiv.toCommRingCatIso
     (polynomialFiberProductTensorSplit k K hdegree σ hσ).symm.toRingEquiv).op.inv),
-    ← Spec.map_comp, ← Spec.map_comp, ← hr]
+    ← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp, ← hr]
   rfl
 
 /-- The first summand of the split self-product is the diagonal of the chart. -/
@@ -393,3 +395,4 @@ theorem coverFiberProductSplitIso_second_factor (hdegree : Module.finrank k K = 
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

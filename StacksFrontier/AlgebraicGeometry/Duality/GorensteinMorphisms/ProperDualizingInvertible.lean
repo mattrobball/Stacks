@@ -45,9 +45,9 @@ isomorphism.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -62,21 +62,21 @@ namespace CategoryTheory.MonoidalCategory
 `(X, Y)` is an exact pairing in a braided monoidal category and `F X` is invertible, then the
 evaluation of the mapped pairing is an isomorphism, hence so is the evaluation `Y ⊗ X ⟶ 𝟙` of
 `(X, Y)`, and `X` is invertible. -/
-theorem isInvertible_of_isInvertible_map {C D : Type*} [Category C] [Category D]
+theorem _root_.Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_isInvertible_map {C D : Type*} [Category C] [Category D]
     [MonoidalCategory C] [BraidedCategory C] [MonoidalCategory D]
     (F : C ⥤ D) [F.Monoidal] [F.Full] [F.Faithful] (X Y : C) [ExactPairing X Y]
-    (h : IsInvertible (F.obj X)) : IsInvertible X := by
-  let := ExactPairing.map F X Y
+    (h : Stacks.CategoryTheory.MonoidalCategory.IsInvertible (F.obj X)) : Stacks.CategoryTheory.MonoidalCategory.IsInvertible X := by
+  let := Stacks.CategoryTheory.ExactPairing.map F X Y
   obtain ⟨H⟩ := h
   have : (tensorRight (F.obj X)).IsEquivalence := H.tensorRightEquivalence.isEquivalence_functor
   have : IsIso (Functor.LaxMonoidal.μ F Y X ≫ F.map (ε_ X Y) ≫ Functor.OplaxMonoidal.η F) :=
-    ExactPairing.isIso_evaluation (F.obj X) (F.obj Y)
+    Stacks.CategoryTheory.ExactPairing.isIso_evaluation (F.obj X) (F.obj Y)
   have : IsIso (F.map (ε_ X Y)) := by
     have : IsIso (F.map (ε_ X Y) ≫ Functor.OplaxMonoidal.η F) :=
       IsIso.of_isIso_comp_left (Functor.LaxMonoidal.μ F Y X) _
     exact IsIso.of_isIso_comp_right _ (Functor.OplaxMonoidal.η F)
   have : IsIso (ε_ X Y) := isIso_of_fully_faithful F _
-  exact isInvertible_of_isIso_tensorHom_unit (ε_ X Y) inferInstance
+  exact Stacks.CategoryTheory.MonoidalCategory.isInvertible_of_isIso_tensorHom_unit (ε_ X Y) inferInstance
 
 end CategoryTheory.MonoidalCategory
 
@@ -90,38 +90,38 @@ perfect ([Stacks, Tag 0FPD]), so it has its derived dual as a dual in `D_QCoh(�
 functor. -/
 theorem isInvertible_quasiCoherentDerivedCategory_of_isInvertible
     (ω : quasiCoherentDerivedCategory Y)
-    (h : letI := Scheme.Modules.derivedMonoidal Y; IsInvertible ω.obj) :
-    IsInvertible ω := by
+    (h : letI := AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y; CategoryTheory.MonoidalCategory.IsInvertible ω.obj) :
+    CategoryTheory.MonoidalCategory.IsInvertible ω := by
   have hperf : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := Y.toRingedSpace) ω.obj := by
-    obtain ⟨N, ⟨p⟩⟩ := @IsInvertible.exists_exactPairing _ _
+    obtain ⟨N, ⟨p⟩⟩ := @CategoryTheory.MonoidalCategory.IsInvertible.exists_exactPairing _ _
       (Stacks.Cohomology.MonoidalDerived.derivedCategoryMonoidalCategory Y.toRingedSpace) ω.obj h
     exact Stacks.Cohomology.LeftDualPerfect.isPerfect_of_exactPairing Y.toRingedSpace ω.obj N p
   let := exactPairingPerfectDual ω hperf
-  let := Scheme.Modules.canonicalDerivedMonoidal Y
-  have hc : IsInvertible ((ObjectProperty.ι _ : quasiCoherentDerivedCategory Y ⥤ _).obj ω) :=
-    @MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
-      (Scheme.Modules.derivedMonoidal Y) _ _ (Scheme.Modules.canonicalDerivedMonoidal Y)
+  let := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y
+  have hc : CategoryTheory.MonoidalCategory.IsInvertible ((ObjectProperty.ι _ : quasiCoherentDerivedCategory Y ⥤ _).obj ω) :=
+    @CategoryTheory.MonoidalCategory.isInvertible_of_tensorComparison_of_braided _ _
+      (AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y) _ _ (AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal Y)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric Y.sheaf).toBraidedCategory
       (𝟭 _)
       (fun A B => ((Stacks.SheafOfModules.DerivedMonoidal.monoidalTensorCanonicalIso
         Y.sheaf).app A).app B)
       (Stacks.SheafOfModules.DerivedMonoidal.canonicalUnitIso Y.sheaf) _ h
-  exact isInvertible_of_isInvertible_map (ObjectProperty.ι _) ω (perfectDual ω hperf) hc
+  exact CategoryTheory.MonoidalCategory.isInvertible_of_isInvertible_map (ObjectProperty.ι _) ω (perfectDual ω hperf) hc
 
 /-- **The relative dualizing complex of a flat proper Gorenstein morphism is invertible.** Let
 `S` be Noetherian and `g : Y ⟶ S` flat, proper and Gorenstein. Then `ω^•_{Y/S} = a_g(𝒪_S)` is an
 invertible object of `D_QCoh(𝒪_Y)`. -/
 theorem isInvertible_twistedInverseImage_unit_of_isGorenstein {S : Scheme.{u}}
     [AlgebraicGeometry.IsNoetherian S] [QuasiSeparatedSpace S] (g : Y ⟶ S) [IsProper g] [Flat g]
-    (hfib : ∀ s : S, IsLocallyNoetherian (g.fiber s)) (hG : g.IsGorenstein hfib)
+    (hfib : ∀ s : S, IsLocallyNoetherian (g.fiber s)) (hG : (AlgebraicGeometry.Scheme.Hom.IsGorenstein g hfib))
     [CompactSpace Y] [QuasiSeparatedSpace Y] :
-    IsInvertible
+    CategoryTheory.MonoidalCategory.IsInvertible
       ((twistedInverseImage g (isQuasicoherent_homology_derivedPushforward_of_qcqs g)).obj
         (𝟙_ (quasiCoherentDerivedCategory S))) := by
-  let Ŷ : FTS S := FTS.mk g
-  let Ŝ : FTS S := FTS.mk (𝟙 S)
+  let Ŷ : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk g
+  let Ŝ : AlgebraicGeometry.FTS S := AlgebraicGeometry.FTS.mk (𝟙 S)
   let ĝ : Ŷ ⟶ Ŝ := MorphismProperty.Over.homMk g (Category.comp_id g)
-  let j : CompactificationOf (Over.mk ĝ.left) :=
+  let j : AlgebraicGeometry.CompactificationOf (Over.mk ĝ.left) :=
     ⟨StructuredArrow.mk (Y := Over.mk g)
       (Over.homMk (U := Over.mk ĝ.left) (V := Over.mk g) (𝟙 Y) (Category.id_comp g)),
       ⟨inferInstanceAs (IsOpenImmersion (𝟙 Y)), inferInstanceAs (IsProper g)⟩⟩
@@ -130,8 +130,8 @@ theorem isInvertible_twistedInverseImage_unit_of_isGorenstein {S : Scheme.{u}}
     (relativeDualizingComplexObj ĝ j)
     fun y : Y => ((isGorensteinAt_iff_exists_isInvertible_upperShriek ĝ j).1 y).1 (hG y)
   refine isInvertible_quasiCoherentDerivedCategory_of_isInvertible _ ?_
-  let := Scheme.Modules.derivedMonoidal Y
-  exact MonoidalCategory.isInvertible_of_iso ((derivedPullbackIdIso Y).app _ ≪≫ eqToIso (by
+  let := AlgebraicGeometry.Scheme.Modules.derivedMonoidal Y
+  exact CategoryTheory.MonoidalCategory.isInvertible_of_iso ((derivedPullbackIdIso Y).app _ ≪≫ eqToIso (by
     rw [tensorUnit_quasiCoherentDerivedCategory]; rfl)) hglob
 
 end Stacks.Duality

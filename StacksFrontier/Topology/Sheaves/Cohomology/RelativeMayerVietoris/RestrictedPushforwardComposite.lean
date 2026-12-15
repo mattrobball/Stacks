@@ -52,7 +52,7 @@ makes [Stacks, Tag 08HZ] usable, the source taking the identification for grante
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -92,7 +92,7 @@ def canonicalRestrictedPushforwardIso {X Y U : RingedSpace.{u, u}} (f : X ⟶ Y)
     composite_isRightDerivedFunctor
       (DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective X)
       (modulePullback i) (modulePushforward (i ≫ f)) Ri Rg αi αg fun K _ ↦
-        (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+        (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
           (G ⋙ DerivedCategory.Qh)
           (DerivedAdjunctionOnRingedSpaces.exists_quasiIso_isKInjective U)).2
           DerivedCategory.Qh Rg αg

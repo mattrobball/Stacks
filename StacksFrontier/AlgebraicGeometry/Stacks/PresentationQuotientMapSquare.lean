@@ -49,17 +49,19 @@ is a 2-fibre product. This file proves it in the 2-category of algebraic stacks 
 * [Stacks Project, Tag 04ZN](https://stacks.math.columbia.edu/tag/04ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 open AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (P : GroupoidPresentation B S hS 𝒳.val.val)
   {G' : GroupoidInAlgebraicSpaces B S hS (baseSpace B S hS)}
   (hG' : GroupoidInAlgebraicSpaces.IsSmooth B S hS G') (φ : Hom G' P.groupoid)
@@ -134,12 +136,12 @@ theorem presentationQuotientMapSquareIso_isHomLift
       (P.basedFunctor.toFunctor.map ((quotientStackMap φ).toFunctor.map
         ((smoothQuotientAlgebraicStackEquivalenceOver.{u, w} hG').unitIso.inv.app
           ((quotientStackProjection G').toFunctor.obj x)))) :=
-    Functor.isHomLift_map_of_comp_eq
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq
       (G := (quotientStackMap φ).toFunctor ⋙ P.basedFunctor.toFunctor)
       (by rw [Functor.assoc, P.basedFunctor.w, (quotientStackMap φ).w]) _ _
   have h₅ : 𝒳.val.val.p.IsHomLift (𝟙 ((fibredCategory B S hS G'.objects.obj).val.p.obj x))
       (P.basedFunctor.toFunctor.map ((functorialityProjectionCellUnlifted φ).hom.app x)) :=
-    Functor.isHomLift_map_of_comp_eq P.basedFunctor.w _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq P.basedFunctor.w _ _
   infer_instance
 
 /-- **The square of Stacks 04ZN over a presentation**, in the 2-category of algebraic stacks over
@@ -158,7 +160,7 @@ Stacks 0458 induced by the map `U' ⟶ U` of object spaces on the left, the 1-mo
 `AlgebraicGeometry.Stack.presentationObjectMorphismAlgebraicStacks` of the presentation at the
 bottom. -/
 noncomputable def presentationQuotientMapSquare :
-    Bicategory.TwoCommSq (presentationQuotientMap B S hS P hG' φ)
+    CategoryTheory.Bicategory.TwoCommSq (presentationQuotientMap B S hS P hG' φ)
       (presentationObjectMorphismAlgebraicStacks B S hS P) where
   pt := algebraicSpaceStack.{u, w} B S hS G'.objects.obj G'.objects.property
   fst := quotientStackModelProjection.{u, w} B S hS (baseSpace B S hS) G'
@@ -194,14 +196,14 @@ categories fibred in groupoids with morphisms in universe `u + 1`, to the cospan
 `AlgebraicGeometry.Stack.presentationQuotientMapSquare`: the hom-shrunk model on the first
 corner, the universe lowering on the second, the presentation on the base. -/
 noncomputable def presentationQuotientMapCorners :
-    TwoFibreProductOver (quotientStack G').p (liftedSpaceStack P.groupoid.objects).val.p
+    CategoryTheory.TwoFibreProductOver (quotientStack G').p (liftedSpaceStack P.groupoid.objects).val.p
         (quotientStack P.groupoid).p (quotientStackMap φ).toFunctor
         (liftedQuotientStackProjection P.groupoid).toFunctor ⥤
-      TwoFibreProductOver (smoothQuotientAlgebraicStack.{u, w} hG').val.val.p
+      CategoryTheory.TwoFibreProductOver (smoothQuotientAlgebraicStack.{u, w} hG').val.val.p
         (fibredCategory B S hS P.groupoid.objects.obj).val.p 𝒳.val.val.p
         (presentationQuotientMap B S hS P hG' φ).hom.hom.toFunctor
         (presentationObjectMorphismAlgebraicStacks B S hS P).hom.hom.toFunctor :=
-  TwoFibreProductOver.mapCorners (smoothQuotientAlgebraicStackEquivalenceOver.{u, w} hG').hom.w
+  CategoryTheory.TwoFibreProductOver.mapCorners (smoothQuotientAlgebraicStackEquivalenceOver.{u, w} hG').hom.w
     (liftedFibredCategoryDownEquivalenceOver B S hS P.groupoid.objects).hom.w
     P.equivalence.hom.w
     (Functor.isoWhiskerRight (smoothQuotientAlgebraicStackEquivalenceOver.{u, w} hG').unitIso
@@ -212,11 +214,11 @@ noncomputable def presentationQuotientMapCorners :
       have h' : (quotientStack P.groupoid).p.IsHomLift (𝟙 ((quotientStack G').p.obj x))
           ((quotientStackMap φ).toFunctor.map
             ((smoothQuotientAlgebraicStackEquivalenceOver.{u, w} hG').unitIso.hom.app x)) :=
-        Functor.isHomLift_map_of_comp_eq (quotientStackMap φ).w _ _
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq (quotientStackMap φ).w _ _
       have h'' : 𝒳.val.val.p.IsHomLift (𝟙 ((quotientStack G').p.obj x))
           (P.basedFunctor.toFunctor.map ((quotientStackMap φ).toFunctor.map
             ((smoothQuotientAlgebraicStackEquivalenceOver.{u, w} hG').unitIso.hom.app x))) :=
-        Functor.isHomLift_map_of_comp_eq P.basedFunctor.w _ _
+        CategoryTheory.Functor.isHomLift_map_of_comp_eq P.basedFunctor.w _ _
       have hx :
           𝒳.val.val.p.obj (P.equivalence.hom.functor.obj ((quotientStackMap φ).toFunctor.obj x)) =
             (quotientStack G').p.obj x := by
@@ -231,7 +233,7 @@ noncomputable def presentationQuotientMapCorners :
 equivalence. -/
 theorem isEquivalence_presentationQuotientMapCorners :
     (presentationQuotientMapCorners B S hS P hG' φ).IsEquivalence :=
-  TwoFibreProductOver.isEquivalence_mapCorners _ _ _
+  CategoryTheory.TwoFibreProductOver.isEquivalence_mapCorners _ _ _
     (presentationQuotientMap B S hS P hG' φ).hom.hom.w
     (presentationObjectMorphismAlgebraicStacks B S hS P).hom.hom.w _ _ _ _
 
@@ -241,22 +243,22 @@ theorem isEquivalence_lift_presentationQuotientMapSquare
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G'.source.hom P.groupoid.source.hom
       φ.toGroupoidHom.mapObjects) :
     Functor.IsEquivalence
-      (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1}
         (presentationQuotientMap B S hS P hG' φ).hom
         (presentationObjectMorphismAlgebraicStacks B S hS P).hom
         (presentationQuotientMapSquare B S hS P hG' φ).underlying).hom.toFunctor := by
   have hK : Functor.IsEquivalence
-      (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+      (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
         (functorialitySquareFibred φ)).hom.toFunctor :=
-    Bicategory.isEquivalence_of_isTwoFibreProduct
+    CategoryTheory.Bicategory.isEquivalence_of_isTwoFibreProduct
       (isTwoFibreProduct_functorialitySquareFibred φ hφ)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
         (functorialitySquareFibred φ))
   have hM := isEquivalence_presentationQuotientMapCorners B S hS P hG' φ
-  exact @isEquivalence_comp₃ _ _ _ _ _ TwoFibreProductOver.instCategory _
-    TwoFibreProductOver.instCategory (liftedFibredCategoryUp G'.objects).toFunctor
-    (CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
+  exact @isEquivalence_comp₃ _ _ _ _ _ CategoryTheory.TwoFibreProductOver.instCategory _
+    CategoryTheory.TwoFibreProductOver.instCategory (liftedFibredCategoryUp G'.objects).toFunctor
+    (CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u + 1, u + 1, u + 1} _ _
       (functorialitySquareFibred φ)).hom.toFunctor (presentationQuotientMapCorners B S hS P hG' φ)
     (isEquivalence_liftedFibredCategoryUp _) hK hM
 
@@ -287,14 +289,15 @@ is a 2-fibre product in the 2-category of algebraic stacks over `S` (Stacks 03YP
 noncomputable def isTwoFibreProduct_presentationQuotientMapSquare
     (hφ : IsPullback φ.toGroupoidHom.mapArrows G'.source.hom P.groupoid.source.hom
       φ.toGroupoidHom.mapObjects) :
-    Bicategory.IsTwoFibreProduct (presentationQuotientMapSquare B S hS P hG' φ) :=
-  Bicategory.isTwoFibreProduct_of_underlying
-    (Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+    CategoryTheory.Bicategory.IsTwoFibreProduct (presentationQuotientMapSquare B S hS P hG' φ) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying
+    (CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _
         (presentationQuotientMapSquare B S hS P hG' φ).underlying)
       (isEquivalence_lift_presentationQuotientMapSquare B S hS P hG' φ hφ))
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

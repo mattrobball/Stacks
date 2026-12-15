@@ -59,20 +59,22 @@ argument, is `AlgebraicGeometry.Space.enoughInjectives_modules` at this module u
 * [Stacks Project, Tag 04JS](https://stacks.math.columbia.edu/tag/04JS)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks Project, Tag 08F6, given the product of the tower.**  Let `S` be a scheme, let `X` be
@@ -93,8 +95,8 @@ The product of the tower is an instance argument here; it always exists, and
 it supplied. -/
 theorem isIso_of_isDerivedLimit_truncGETower_unconditional
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) q).obj E).IsQuasicoherentOnSite)
+    (hE : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) q).obj E)))
     [HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower
       (Modules.{u, u} B S hS F hF) E).obj ⟨n⟩]
     (L : DerivedCategory (Modules.{u, u} B S hS F hF))
@@ -125,3 +127,4 @@ theorem isIso_of_isDerivedLimit_truncGETower_unconditional
 end AlgebraicGeometry.Space
 
 end
+end Stacks

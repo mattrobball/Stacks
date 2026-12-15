@@ -52,32 +52,34 @@ diagram extends to an automorphism of `X` over `A`.** It is not the identity, si
 
 noncomputable section
 
-open CategoryTheory Limits Polynomial
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable (k : Type u) [Field k] (pts : Fin 3 → k) (hpts : Function.Injective pts)
 
 /-- The structure morphism `Spec k[ε] ⟶ Spec k` of the dual numbers. -/
-abbrev dualNumbersToBase : Spec (.of (DualNumber k)) ⟶ Spec (.of k) :=
-  Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
+abbrev dualNumbersToBase : AlgebraicGeometry.Spec (.of (DualNumber k)) ⟶ AlgebraicGeometry.Spec (.of k) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (DualNumber k)))
 
 /-- `Spec k[ε] ⟶ Spec k` is flat. -/
-theorem flat_dualNumbersToBase : Flat (dualNumbersToBase k) := by
-  rw [HasRingHomProperty.Spec_iff (P := @Flat), CommRingCat.hom_ofHom,
+theorem flat_dualNumbersToBase : AlgebraicGeometry.Flat (dualNumbersToBase k) := by
+  rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Flat), CommRingCat.hom_ofHom,
     RingHom.flat_algebraMap_iff]
   infer_instance
 
 /-- `Spec k[ε] ⟶ Spec k` is finite. -/
-theorem isFinite_dualNumbersToBase : IsFinite (dualNumbersToBase k) := by
-  rw [IsFinite.SpecMap_iff, CommRingCat.hom_ofHom, RingHom.finite_algebraMap]
+theorem isFinite_dualNumbersToBase : AlgebraicGeometry.IsFinite (dualNumbersToBase k) := by
+  rw [AlgebraicGeometry.IsFinite.SpecMap_iff, CommRingCat.hom_ofHom, RingHom.finite_algebraMap]
   exact inferInstanceAs (Module.Finite k (k × k))
 
 /-- **The glued curve over the dual numbers**, `X_A = X ×_{Spec k} Spec k[ε]`. -/
-abbrev gluedCurveDualNumbers : Scheme.{u} :=
-  pullback (gluedCurveToBase k pts hpts) (dualNumbersToBase k)
+abbrev gluedCurveDualNumbers : AlgebraicGeometry.Scheme.{u} :=
+  Limits.pullback (gluedCurveToBase k pts hpts) (dualNumbersToBase k)
 
 /-- The base change morphism `ℙ¹_{k[ε]} ⟶ ℙ¹_k`. -/
 abbrev projectiveLineDualNumbersMap : projectiveLine (DualNumber k) ⟶ projectiveLine k :=
@@ -87,7 +89,7 @@ abbrev projectiveLineDualNumbersMap : projectiveLine (DualNumber k) ⟶ projecti
 def gluedCurveDualNumbersComponent (b : Bool) :
     projectiveLine (DualNumber k) ⟶ gluedCurveDualNumbers k pts hpts :=
   pullback.lift (projectiveLineDualNumbersMap k ≫ gluedCurveComponent k pts hpts b)
-    (projectiveLine (DualNumber k) ↘ Spec (.of (DualNumber k))) (by
+    (projectiveLine (DualNumber k) ↘ AlgebraicGeometry.Spec (.of (DualNumber k))) (by
       rw [Category.assoc, gluedCurveComponent_comp_toBase,
         projectiveLineMap_comp_structureMorphism])
 
@@ -104,7 +106,7 @@ structure morphism. -/
 @[reassoc (attr := simp)]
 theorem gluedCurveDualNumbersComponent_snd (b : Bool) :
     gluedCurveDualNumbersComponent k pts hpts b ≫ pullback.snd _ _ =
-      projectiveLine (DualNumber k) ↘ Spec (.of (DualNumber k)) :=
+      projectiveLine (DualNumber k) ↘ AlgebraicGeometry.Spec (.of (DualNumber k)) :=
   pullback.lift_snd _ _ _
 
 /-- **The copies of `ℙ¹_{k[ε]}` are the base changes of the copies of `ℙ¹_k`.** -/
@@ -120,17 +122,17 @@ theorem isPullback_gluedCurveDualNumbersComponent (b : Bool) :
 /-! ### The three double points over the dual numbers -/
 
 /-- The three double points `∐ᵢ Spec(k[ε][t]/(t - aᵢ)²)` over the dual numbers. -/
-abbrev doublePointsDualNumbers : Scheme.{u} :=
-  Spec (.of (DoublePoints (algebraMap k (DualNumber k) ∘ pts)))
+abbrev doublePointsDualNumbers : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (DoublePoints (algebraMap k (DualNumber k) ∘ pts)))
 
 /-- The three double points over the dual numbers inside `ℙ¹_{k[ε]}`. -/
 def doublePointsDualNumbersToProjectiveLine :
     doublePointsDualNumbers k pts ⟶ projectiveLine (DualNumber k) :=
-  Spec.map (CommRingCat.ofHom (doublePointsMk _)) ≫ projectiveLineXChart (DualNumber k)
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (doublePointsMk _)) ≫ projectiveLineXChart (DualNumber k)
 
 /-- The projection of the three double points over the dual numbers to those over `k`. -/
 def doublePointsDualNumbersProjection : doublePointsDualNumbers k pts ⟶ doublePointsScheme k pts :=
-  Spec.map (CommRingCat.ofHom (doublePointsMap (algebraMap k (DualNumber k)) pts))
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (doublePointsMap (algebraMap k (DualNumber k)) pts))
 
 include hpts in
 /-- The pairwise differences of distinct points of a field are units. -/
@@ -144,10 +146,10 @@ theorem isPullback_doublePointsDualNumbers :
     IsPullback (doublePointsDualNumbersToProjectiveLine k pts)
       (doublePointsDualNumbersProjection k pts) (projectiveLineDualNumbersMap k)
       (doublePointsToProjectiveLine k pts) := by
-  have hc := isPullback_projectiveLineXChart_projectiveLineHom (algebraMap k (DualNumber k)) X X
-    toLaurent_X_mul_overlapInverseCoordinate_X (dvd_refl X)
+  have hc := isPullback_projectiveLineXChart_projectiveLineHom (algebraMap k (DualNumber k)) Polynomial.X Polynomial.X
+    toLaurent_X_mul_overlapInverseCoordinate_X (dvd_refl Polynomial.X)
   rw [eval₂RingHom_C_comp_X] at hc
-  have ha := (isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_doublePointsMk
+  have ha := (AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_doublePointsMk
     (algebraMap k (DualNumber k)) pts (isUnit_sub_of_injective k pts hpts))).flip
   exact ha.paste_horiz hc
 
@@ -162,10 +164,10 @@ abbrev gluedCurveDualNumbersOver : gluedCurveDualNumbers k pts hpts ⟶
 
 /-- The morphism `X_A ⟶ X` is flat, separated, locally of finite type and locally quasi-finite. -/
 theorem gluedCurveDualNumbersOver_properties :
-    Flat (gluedCurveDualNumbersOver k pts hpts) ∧
-      IsSeparated (gluedCurveDualNumbersOver k pts hpts) ∧
-        LocallyOfFiniteType (gluedCurveDualNumbersOver k pts hpts) ∧
-          LocallyQuasiFinite (gluedCurveDualNumbersOver k pts hpts) := by
+    AlgebraicGeometry.Flat (gluedCurveDualNumbersOver k pts hpts) ∧
+      AlgebraicGeometry.IsSeparated (gluedCurveDualNumbersOver k pts hpts) ∧
+        AlgebraicGeometry.LocallyOfFiniteType (gluedCurveDualNumbersOver k pts hpts) ∧
+          AlgebraicGeometry.LocallyQuasiFinite (gluedCurveDualNumbersOver k pts hpts) := by
   have := flat_dualNumbersToBase k
   have := isFinite_dualNumbersToBase k
   exact ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
@@ -253,7 +255,7 @@ theorem isPushout_gluedCurveDualNumbers :
       d.j' ≫ pullback.fst w.hom (pushoutInr s) := by
     rw [← hcl, ← hcr, ← Category.assoc, ← Category.assoc]
     exact congrArg (· ≫ c.hom) hP.w
-  let jj : d.Z' ⟶ pullback w.hom (pushoutInr s) := d.j'
+  let jj : d.Z' ⟶ Limits.pullback w.hom (pushoutInr s) := d.j'
   have hji' : d.i' ≫ pullback.fst w.hom (pushoutInl s) = jj ≫ pullback.fst w.hom (pushoutInr s) :=
     hji
   have hjg : jj ≫ pullback.snd w.hom (pushoutInr s) = d.h ≫ doublePointsToProjectiveLine k pts :=
@@ -281,7 +283,7 @@ theorem isPushout_gluedCurveDualNumbers :
             congrArg (_ ≫ ·) (IsPullback.isoPullback_hom_fst hY).symm
         _ = (doublePointsDualNumbersToProjectiveLine k pts ≫ eY.hom) ≫
               pullback.fst w.hom (pushoutInr s) := (Category.assoc _ _ _).symm
-    · let sndY : pullback w.hom (pushoutInr s) ⟶ projectiveLine k :=
+    · let sndY : Limits.pullback w.hom (pushoutInr s) ⟶ projectiveLine k :=
         pullback.snd w.hom (pushoutInr s)
       change (eZ.hom ≫ jj) ≫ sndY = (doublePointsDualNumbersToProjectiveLine k pts ≫ eY.hom) ≫ sndY
       let hh : d.Z' ⟶ doublePointsScheme k pts := d.h
@@ -305,14 +307,14 @@ theorem isPushout_gluedCurveDualNumbers :
 
 /-- The `R`-algebra endomorphism of `R[t]` sending `t` to `t + c` is the translation by `c`. -/
 theorem eval₂RingHom_X_add_C {R : Type u} [CommRing R] (c : R) :
-    eval₂RingHom (C.comp (RingHom.id R)) (X + C c) = (translate c).toRingHom :=
+    eval₂RingHom (C.comp (RingHom.id R)) (Polynomial.X + C c) = (translate c).toRingHom :=
   Polynomial.ringHom_ext (fun r ↦ by simp) (by simp)
 
 /-- The translation of `ℙ¹` maps the three double points into themselves. -/
 theorem doublePointsDualNumbersToProjectiveLine_comp_translation {c : DualNumber k}
     (h2 : (2 : DualNumber k) = 0) (hc : c * c = 0) :
     doublePointsDualNumbersToProjectiveLine k pts ≫ projectiveLineTranslation c hc =
-      Spec.map (CommRingCat.ofHom (doublePointsTranslate _ h2 hc)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (doublePointsTranslate _ h2 hc)) ≫
         doublePointsDualNumbersToProjectiveLine k pts := by
   rw [doublePointsDualNumbersToProjectiveLine, Category.assoc, projectiveLineTranslation,
     projectiveLineXChart_comp_projectiveLineHom, ← Category.assoc, ← Category.assoc,
@@ -343,7 +345,7 @@ theorem gluedCurveDualNumbersComponent_comp_translation {c : DualNumber k}
     (isPushout_gluedCurveDualNumbers k pts hpts).inr_desc _ _ _]
 
 /-- Two morphisms out of `X_A` agree if they agree on both copies of `ℙ¹_{k[ε]}`. -/
-theorem gluedCurveDualNumbers_hom_ext {Y : Scheme.{u}} {f g : gluedCurveDualNumbers k pts hpts ⟶ Y}
+theorem gluedCurveDualNumbers_hom_ext {Y : AlgebraicGeometry.Scheme.{u}} {f g : gluedCurveDualNumbers k pts hpts ⟶ Y}
     (h : ∀ b, gluedCurveDualNumbersComponent k pts hpts b ≫ f =
       gluedCurveDualNumbersComponent k pts hpts b ≫ g) : f = g :=
   (isPushout_gluedCurveDualNumbers k pts hpts).hom_ext (h false) (h true)
@@ -384,7 +386,7 @@ def gluedCurveDualNumbersTranslationAut {c : DualNumber k} (h2 : (2 : DualNumber
 
 /-- The copies of `ℙ¹_A` are closed subschemes of `X_A`. -/
 instance isClosedImmersion_gluedCurveDualNumbersComponent (b : Bool) :
-    IsClosedImmersion (gluedCurveDualNumbersComponent k pts hpts b) :=
+    AlgebraicGeometry.IsClosedImmersion (gluedCurveDualNumbersComponent k pts hpts b) :=
   MorphismProperty.of_isPullback (isPullback_gluedCurveDualNumbersComponent k pts hpts b).flip
     inferInstance
 
@@ -416,7 +418,7 @@ substitution `t ↦ t + ε`** of the equalizer diagram
 theorem projectiveLineXChart_comp_gluedCurveDualNumbersAut (b : Bool) :
     projectiveLineXChart (DualNumber k) ≫ gluedCurveDualNumbersComponent k pts hpts b ≫
         (gluedCurveDualNumbersAut k pts hpts).asIso.hom.left =
-      Spec.map (CommRingCat.ofHom (translate (DualNumber.eps : DualNumber k)).toRingHom) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (translate (DualNumber.eps : DualNumber k)).toRingHom) ≫
         projectiveLineXChart (DualNumber k) ≫ gluedCurveDualNumbersComponent k pts hpts b := by
   rw [gluedCurveDualNumbersComponent_comp_aut, projectiveLineTranslation,
     projectiveLineXChart_comp_projectiveLineHom_assoc, eval₂RingHom_X_add_C]
@@ -455,10 +457,11 @@ theorem gluedCurveDualNumbersAut_ne_one : gluedCurveDualNumbersAut k pts hpts �
     cancel_mono] at e'
   have e'' := (cancel_mono (projectiveLineXChart (DualNumber k))).1 e'
   have := congrArg (fun φ : CommRingCat.of (DualNumber k)[X] ⟶ CommRingCat.of (DualNumber k) ↦
-    φ.hom X) (Spec.map_injective e'')
+    φ.hom Polynomial.X) (AlgebraicGeometry.Spec.map_injective e'')
   simp only [CommRingCat.hom_ofHom, coe_evalRingHom, eval_X] at this
   have h' := congrArg TrivSqZeroExt.snd this
   rw [DualNumber.snd_eps, TrivSqZeroExt.snd_zero] at h'
   exact zero_ne_one h'
 
 end AlgebraicGeometry
+end Stacks

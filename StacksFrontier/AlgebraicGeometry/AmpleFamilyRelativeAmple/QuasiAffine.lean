@@ -49,8 +49,8 @@ namespace Stacks.AmpleFamilyRelativeAmple
 modules from its target: the structure sheaf is ample relative to a quasi-affine morphism, so
 Stacks 0GTP applies to it. -/
 theorem exists_isAmpleFamily_of_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsQuasiAffineHom f] {I : Type v} (N : I → Y.Modules) (hN : Y.IsAmpleFamily N) :
-    ∃ (J : Type v) (M : J → X.Modules), X.IsAmpleFamily M :=
+    [AlgebraicGeometry.IsQuasiAffineHom f] {I : Type v} (N : I → Y.Modules) (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N)) :
+    ∃ (J : Type v) (M : J → X.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X M) :=
   exists_isAmpleFamily f N hN ⟨unitModule X, isInvertibleModule_unit X,
     Stacks.AmplePullback.isRelativelyAmple_of_isQuasiAffineHom_of_iso_unitModule f
       (unitModule X) (Iso.refl _)⟩
@@ -59,11 +59,11 @@ theorem exists_isAmpleFamily_of_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y
 an ample family of invertible modules, then so does `X`. -/
 @[stacks 0GTQ]
 theorem exists_isAmpleFamily_of_isAffineHom_or_isQuasiAffineHom {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : IsAffineHom f ∨ IsQuasiAffineHom f) {I : Type v} (N : I → Y.Modules)
-    (hN : Y.IsAmpleFamily N) :
-    ∃ (J : Type v) (M : J → X.Modules), X.IsAmpleFamily M :=
-  have : IsQuasiAffineHom f :=
-    hf.elim (fun h ↦ @isQuasiAffineHom_of_isAffineHom X Y f h) id
+    (hf : IsAffineHom f ∨ AlgebraicGeometry.IsQuasiAffineHom f) {I : Type v} (N : I → Y.Modules)
+    (hN : (AlgebraicGeometry.Scheme.IsAmpleFamily Y N)) :
+    ∃ (J : Type v) (M : J → X.Modules), (AlgebraicGeometry.Scheme.IsAmpleFamily X M) :=
+  have : AlgebraicGeometry.IsQuasiAffineHom f :=
+    hf.elim (fun h ↦ @AlgebraicGeometry.isQuasiAffineHom_of_isAffineHom X Y f h) id
   exists_isAmpleFamily_of_isQuasiAffineHom f N hN
 
 end Stacks.AmpleFamilyRelativeAmple

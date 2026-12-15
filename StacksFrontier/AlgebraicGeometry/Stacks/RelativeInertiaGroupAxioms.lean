@@ -72,9 +72,10 @@ only where `Spaces/𝒳` enters.
 * [Stacks Project, Tag 050R](https://stacks.math.columbia.edu/tag/050R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.RelativeInertia
 
@@ -175,7 +176,7 @@ equal. -/
 private theorem functor_ext_of_hom_eq {T : Type*} [Category T] {F : S ⥤ S'}
     {G H : T ⥤ RelativeInertia F} (hobj : ∀ A, G.obj A = H.obj A)
     (hmap : ∀ {A B : T} (φ : A ⟶ B), HEq (G.map φ).hom (H.map φ).hom) : G = H :=
-  Functor.ext hobj fun A B φ => RelativeInertiaHom.ext (by
+  CategoryTheory.Functor.ext hobj fun A B φ => RelativeInertiaHom.ext (by
     rw [RelativeInertia.comp_hom, RelativeInertia.comp_hom, RelativeInertiaHom.eqToHom_hom,
       RelativeInertiaHom.eqToHom_hom]
     exact eq_of_heq ((hmap φ).trans (by simp)))
@@ -459,10 +460,11 @@ end Assoc
 end CategoryTheory.RelativeInertia
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 
@@ -497,8 +499,8 @@ the identity as comparison 2-morphism. -/
 noncomputable def relativeInertiaCompositionHom (f : 𝒳 ⟶ 𝒴) :
     relativeInertiaPairOverStack B S hS f ⟶ relativeInertiaOverStack B S hS f where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.composition f.hom.hom.toFunctor 𝒳.val.val.p
-      w := RelativeInertia.composition_comp_struct f.hom.hom.toFunctor 𝒳.val.val.p })
+    { toFunctor := CategoryTheory.RelativeInertia.composition f.hom.hom.toFunctor 𝒳.val.val.p
+      w := CategoryTheory.RelativeInertia.composition_comp_struct f.hom.hom.toFunctor 𝒳.val.val.p })
   comm := 𝟙 _
 
 /-- The inverse as a 1-morphism of `Spaces/𝒳`: the functor `i : I_{𝒳/𝒴} ⟶ I_{𝒳/𝒴}`,
@@ -508,7 +510,7 @@ noncomputable def relativeInertiaCompositionHom (f : 𝒳 ⟶ 𝒴) :
 noncomputable def relativeInertiaInverseHom (f : 𝒳 ⟶ 𝒴) :
     relativeInertiaOverStack B S hS f ⟶ relativeInertiaOverStack B S hS f where
   map := Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.inverse f.hom.hom.toFunctor, w := rfl })
+    { toFunctor := CategoryTheory.RelativeInertia.inverse f.hom.hom.toFunctor, w := rfl })
   comm := 𝟙 _
 
 /-- The neutral element as a 1-morphism of algebraic stacks: `e : 𝒳 ⟶ I_{𝒳/𝒴}`,
@@ -517,7 +519,7 @@ noncomputable def relativeInertiaInverseHom (f : 𝒳 ⟶ 𝒴) :
 noncomputable def relativeInertiaNeutralHom (f : 𝒳 ⟶ 𝒴) :
     𝒳 ⟶ (relativeInertiaOverStack B S hS f).source :=
   Bicategory.InducedBicategory.mkHom (Bicategory.InducedBicategory.mkHom
-    { toFunctor := RelativeInertia.neutralSection f.hom.hom.toFunctor, w := rfl })
+    { toFunctor := CategoryTheory.RelativeInertia.neutralSection f.hom.hom.toFunctor, w := rfl })
 
 /-- The neutral element is a section of the projection: `e ≫ π = 𝟙 𝒳`, an equality of
 1-morphisms of algebraic stacks. -/
@@ -528,3 +530,4 @@ theorem relativeInertiaNeutralHom_comp_map (f : 𝒳 ⟶ 𝒴) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

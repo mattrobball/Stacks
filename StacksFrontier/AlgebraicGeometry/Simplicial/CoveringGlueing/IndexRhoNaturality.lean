@@ -35,15 +35,17 @@ can be tested on the slices of `C`, before transport to the iterated slices.
   restriction with the isomorphisms attached to the overlaps is inherited by its restrictions.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.derivedIteratedSliceTransport_isEquivalence
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -125,6 +127,7 @@ theorem restrictAlong_comp_left {U V W W' : X.C} (a : V ⟶ U) (c : W ⟶ V) {x 
 end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.RingedSite.CoveringGlueing
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -215,3 +218,4 @@ theorem indexRho_comm_iff_preimage {b b' : IndexCategory f} (g : b' ⟶ b)
 end AlgebraicGeometry.RingedSite.CoveringGlueing
 
 end
+end Stacks

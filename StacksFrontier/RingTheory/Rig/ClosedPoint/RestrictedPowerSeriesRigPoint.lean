@@ -43,6 +43,7 @@ apply, and the transport across those identifications is
 * [Stacks Project, Tag 0GGG](https://stacks.math.columbia.edu/tag/0GGG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -91,7 +92,7 @@ the topological nilradical.**  The two ideals have the same vanishing locus, bec
 topological nilradical is the radical of any ideal defining the topology. -/
 public theorem isClosedPointAwayFrom_topologicalNilradical_of_isAdic
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
-    (L : Ideal A) (hL : IsAdic L) (q : Ideal A) [q.IsPrime]
+    (L : Ideal A) (hL : _root_.IsAdic L) (q : Ideal A) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom L q) :
     Ideal.IsClosedPointAwayFrom (topologicalNilradical A) q := by
   have hzero : PrimeSpectrum.zeroLocus (L : Set A) =
@@ -854,7 +855,7 @@ public theorem flat_atPrime_restrictedPowerSeriesMap_of_rigPoint
   exact flat_atPrime_restrictedPowerSeriesMap_descent I hI hJ σ hLadic hft hflat q f hunit ψ₀ hcomm₀
     hq'prime hp'prime hq'closed hp'closed
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **Flatness of `A{σ} → B ⊗̂[A] A{σ}` at a rig-closed point, with no hypothesis on the
 contraction to `A`.**  `Rig.flat_atPrime_completedTensorProduct_restrictedPowerSeries` with the
@@ -928,3 +929,4 @@ end Main
 end Rig
 
 end
+end Stacks

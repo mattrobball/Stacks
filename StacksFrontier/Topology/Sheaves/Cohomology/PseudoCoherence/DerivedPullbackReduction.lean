@@ -42,12 +42,14 @@ on the object of the derived category.
 * [Stacks Project, Tag 09U7](https://stacks.math.columbia.edu/tag/09U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry TopologicalSpace
 open StrictlyPerfect RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u
 
@@ -91,3 +93,4 @@ theorem isPseudoCoherentFrom_derivedPullback_of_complexLevel
 end AlgebraicGeometry.RingedSpace.KFlatDerivedPullback
 
 end
+end Stacks

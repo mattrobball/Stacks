@@ -47,9 +47,10 @@ transport of the derived-limit property along a map of towers with eventual inve
 * [Stacks Project, Tag 0921](https://stacks.math.columbia.edu/tag/0921)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -73,7 +74,7 @@ private theorem isDerivedLimit_of_hasEventualInverses
     {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩]
     [HasProduct fun n : ℕ ↦ G.obj ⟨n⟩]
     (φ : F ⟶ G) (hφ : NoetherianAdicCompletion.HasEventualInverses φ)
-    {K : D} (h : IsDerivedLimit F K) : IsDerivedLimit G K := by
+    {K : D} (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit G K := by
   obtain ⟨p, δ, hp⟩ := h
   have hπ : (Pi.lift fun n : ℕ ↦ p ≫ Pi.π (fun n : ℕ ↦ F.obj ⟨n⟩) n) = p := by
     apply Pi.hom_ext
@@ -92,7 +93,7 @@ theorem isDerivedLimit_of_natIso
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F G : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩]
     [HasProduct fun n : ℕ ↦ G.obj ⟨n⟩]
-    (e : F ≅ G) {K : D} (h : IsDerivedLimit F K) : IsDerivedLimit G K := by
+    (e : F ≅ G) {K : D} (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit G K := by
   exact isDerivedLimit_of_hasEventualInverses e.hom
     (hasEventualInverses_of_iso e) h
 
@@ -101,7 +102,7 @@ theorem isDerivedLimit_of_iso
     {D : Type*} [Category D] [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
     {F : ℕᵒᵖ ⥤ D} [HasProduct fun n : ℕ ↦ F.obj ⟨n⟩]
-    {K K' : D} (e : K ≅ K') (h : IsDerivedLimit F K) : IsDerivedLimit F K' := by
+    {K K' : D} (e : K ≅ K') (h : CategoryTheory.Pretriangulated.IsDerivedLimit F K) : CategoryTheory.Pretriangulated.IsDerivedLimit F K' := by
   obtain ⟨p, δ, hp⟩ := h
   let d := Pi.lift fun n : ℕ ↦ Pi.π (fun n : ℕ ↦ F.obj ⟨n⟩) n -
     Pi.π (fun n : ℕ ↦ F.obj ⟨n⟩) (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op
@@ -235,7 +236,7 @@ private theorem koszulTensor_homology_isZero_outside
   let (j : ℕ) : Projective (K.X j) :=
     ModuleCat.projective_of_free ((Pi.basisFun R (Fin r)).exteriorPower j)
   let (j : ℤ) : Module.Flat R (E.X j) := inferInstance
-  have hE : E.KFlat := CochainComplex.KFlat.kFlat_of_flat E 0
+  have hE : (CochainComplex.KFlat E) := CochainComplex.KFlat.kFlat_of_flat E 0
   let e := (T.tensor.flip.obj (DerivedCategory.Q.obj E)).mapIso
     ((DerivedCategory.singleFunctorIsoCompQ (ModuleCat.{u} R) 0).app M) ≪≫
     (KoszulCompletion.tensorComparisonIso T S E hE).symm
@@ -639,7 +640,7 @@ end TensorHomology
 
 section BoundedTowers
 
-open DerivedCategory
+open _root_.DerivedCategory _root_.CategoryTheory.DerivedCategory
 
 variable {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
 
@@ -695,7 +696,7 @@ private theorem boundedTower_to_truncGE_hasEventualInverses
       · simpa using hz.symm
       · exact (hG i (by omega) ⟨m⟩).eq_of_src _ _
   intro n
-  obtain ⟨m, g, e, he₁, he₂⟩ := exists_proInverse_of_proInverse_homology
+  obtain ⟨m, g, e, he₁, he₂⟩ := Stacks.DerivedCategory.exists_proInverse_of_proInverse_homology
     (φ ≫ Functor.whiskerLeft G (t.truncGEπ 0)) (min a 0) 0
     (fun i hi n => by
       have := hbound n
@@ -965,11 +966,11 @@ theorem isDerivedLimit_tensor_adicQuotient
     (I : Ideal R) (hI : I.FG) (M : ModuleCat.{u} R) [Module.Finite R M]
     (C K : DerivedCategory (ModuleCat.{u} R))
     (hK : let T := CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R
-      IsDerivedLimit (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
+      CategoryTheory.Pretriangulated.IsDerivedLimit (NoetherianAdicCompletion.idealPowerQuotientSystem I ⋙
         T.tensor.obj ((T.tensor.obj C).obj
           ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj M))) K) :
     let T := CochainComplex.DerivedTensor.canonicalDerivedTensorProduct R
-    IsDerivedLimit
+    CategoryTheory.Pretriangulated.IsDerivedLimit
       (AlgebraicGeometry.ProEtale.adicQuotientModuleSystem R I M ⋙
         DerivedCategory.singleFunctor (ModuleCat.{u} R) 0 ⋙ T.tensor.obj C) K := by
   obtain ⟨r, f, hf⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hI
@@ -1076,3 +1077,4 @@ theorem isDerivedLimitWithProjections_tensor_adicQuotient
 end Dualizing.AdicQuotientComparison
 
 end
+end Stacks

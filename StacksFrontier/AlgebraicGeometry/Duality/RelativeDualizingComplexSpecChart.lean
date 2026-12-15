@@ -29,18 +29,20 @@ Let `A` be an `R`-algebra and `f : X ⟶ S` a morphism of schemes identified wit
   left coprojection `A ⟶ A ⊗_R A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) {R A : CommRingCat.{u}} [Algebra R A]
-  (eX : X ≅ Spec A) (eS : S ≅ Spec R)
-  (hf : eX.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap R A)) = f ≫ eS.hom)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {R A : CommRingCat.{u}} [Algebra R A]
+  (eX : X ≅ AlgebraicGeometry.Spec A) (eS : S ≅ AlgebraicGeometry.Spec R)
+  (hf : eX.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) = f ≫ eS.hom)
 
 variable (R A) in
 /-- The ring `A ⊗_R A`. -/
@@ -76,12 +78,12 @@ theorem envelopingRight_comp_envelopingMul : envelopingRight R A ≫ envelopingM
 
 include hf in
 /-- The structure morphism `Spec A ⟶ Spec R` followed by `eS.inv` is `eX.inv ≫ f`. -/
-theorem spec_comp_inv : Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ eS.inv = eX.inv ≫ f := by
+theorem spec_comp_inv : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ eS.inv = eX.inv ≫ f := by
   rw [Iso.eq_inv_comp, ← Category.assoc, hf, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- `Spec(A ⊗_R A) ⟶ X ×_S X`, the isomorphism exhibiting `Spec(A ⊗_R A)` as `X ×_S X`. -/
-def ofSpecι : Spec (envelopingRing R A) ⟶ pullback f f :=
-  (pullbackSpecIso R A A).inv ≫
+def ofSpecι : AlgebraicGeometry.Spec (envelopingRing R A) ⟶ Limits.pullback f f :=
+  (AlgebraicGeometry.pullbackSpecIso R A A).inv ≫
     pullback.map _ _ f f eX.inv eX.inv eS.inv (spec_comp_inv f eX eS hf)
       (spec_comp_inv f eX eS hf)
 
@@ -94,44 +96,44 @@ instance : IsIso (ofSpecι f eX eS hf) := by
 followed by `eX.inv`. -/
 @[reassoc]
 theorem ofSpecι_fst :
-    ofSpecι f eX eS hf ≫ pullback.fst f f = Spec.map (envelopingLeft R A) ≫ eX.inv := by
+    ofSpecι f eX eS hf ≫ pullback.fst f f = AlgebraicGeometry.Spec.map (envelopingLeft R A) ≫ eX.inv := by
   simp only [ofSpecι, Category.assoc, pullback.lift_fst]
-  rw [← Category.assoc, pullbackSpecIso_inv_fst]
+  rw [← Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst]
 
 /-- The second projection of `X ×_S X` restricts along `ofSpecι` to `Spec` of the right
 coprojection followed by `eX.inv`. -/
 @[reassoc]
 theorem ofSpecι_snd :
-    ofSpecι f eX eS hf ≫ pullback.snd f f = Spec.map (envelopingRight R A) ≫ eX.inv := by
+    ofSpecι f eX eS hf ≫ pullback.snd f f = AlgebraicGeometry.Spec.map (envelopingRight R A) ≫ eX.inv := by
   simp only [ofSpecι, Category.assoc, pullback.lift_snd]
-  rw [← Category.assoc, pullbackSpecIso_inv_snd]
+  rw [← Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd]
   rfl
 
 /-- `Spec` of the multiplication `A ⊗_R A ⟶ A` is a closed immersion. -/
-instance : IsClosedImmersion (Spec.map (envelopingMul R A)) := by
-  refine IsClosedImmersion.spec_of_surjective _ fun a => ⟨a ⊗ₜ 1, ?_⟩
+instance : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (envelopingMul R A)) := by
+  refine AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ fun a => ⟨a ⊗ₜ 1, ?_⟩
   simp
 
 /-- **The diagonal open `Spec(A ⊗_R A)` of a morphism of spectra.** The open is all of
 `X ×_S X`, read as `Spec(A ⊗_R A)`, and the diagonal is `Spec` of the multiplication. -/
 def ofSpec : DiagonalOpen f where
-  W := Spec (envelopingRing R A)
+  W := AlgebraicGeometry.Spec (envelopingRing R A)
   ι := ofSpecι f eX eS hf
   isOpenImmersion := inferInstance
-  diag := eX.hom ≫ Spec.map (envelopingMul R A)
+  diag := eX.hom ≫ AlgebraicGeometry.Spec.map (envelopingMul R A)
   isClosedImmersion := inferInstance
   fac := by
     apply pullback.hom_ext
     · rw [Category.assoc, ofSpecι_fst, pullback.diagonal_fst, ← Category.assoc,
-        Category.assoc eX.hom, ← Spec.map_comp, envelopingLeft_comp_envelopingMul, Spec.map_id,
+        Category.assoc eX.hom, ← AlgebraicGeometry.Spec.map_comp, envelopingLeft_comp_envelopingMul, AlgebraicGeometry.Spec.map_id,
         Category.comp_id, Iso.hom_inv_id]
     · rw [Category.assoc, ofSpecι_snd, pullback.diagonal_snd, ← Category.assoc,
-        Category.assoc eX.hom, ← Spec.map_comp, envelopingRight_comp_envelopingMul, Spec.map_id,
+        Category.assoc eX.hom, ← AlgebraicGeometry.Spec.map_comp, envelopingRight_comp_envelopingMul, AlgebraicGeometry.Spec.map_id,
         Category.comp_id, Iso.hom_inv_id]
 
 /-- The first projection of the diagonal open `ofSpec f eX eS hf` is `Spec` of the left
 coprojection `A ⟶ A ⊗_R A` followed by `eX.inv`. -/
-theorem ofSpec_proj : (ofSpec f eX eS hf).proj = Spec.map (envelopingLeft R A) ≫ eX.inv :=
+theorem ofSpec_proj : (ofSpec f eX eS hf).proj = AlgebraicGeometry.Spec.map (envelopingLeft R A) ≫ eX.inv :=
   ofSpecι_fst f eX eS hf
 
 /-! ### `Δ_*𝒪_X` on `Spec(A ⊗_R A)` -/
@@ -145,41 +147,41 @@ attribute [local instance 10000] HasDerivedCategory.standard
 def ofSpecDiagonalModuleIso :
     (RingedSpaceModuleAdjunction.modulePushforward (ofSpec f eX eS hf).diagQuotient.i).obj
         (SheafOfModules.unit X.ringCatSheaf) ≅
-      (tilde.functor (envelopingRing R A)).obj
+      (AlgebraicGeometry.tilde.functor (envelopingRing R A)).obj
         ((ModuleCat.restrictScalars (envelopingMul R A).hom).obj (ModuleCat.of A A)) :=
-  (Scheme.Modules.pushforwardComp eX.hom (Spec.map (envelopingMul R A))).app _ ≪≫
-    (Scheme.Modules.pushforward (Spec.map (envelopingMul R A))).mapIso
+  (AlgebraicGeometry.Scheme.Modules.pushforwardComp eX.hom (AlgebraicGeometry.Spec.map (envelopingMul R A))).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pushforward (AlgebraicGeometry.Spec.map (envelopingMul R A))).mapIso
       ((Stacks.AlgebraicGeometry.OpenBaseChange.restrictFunctorIsoPushforwardInv
-        eX.symm).symm.app _ ≪≫ Scheme.Modules.restrictUnitIso eX.inv ≪≫ tildeSelf.symm) ≪≫
+        eX.symm).symm.app _ ≪≫ AlgebraicGeometry.Scheme.Modules.restrictUnitIso eX.inv ≪≫ AlgebraicGeometry.tildeSelf.symm) ≪≫
     (pushforwardTildeIso (envelopingRing R A) A (envelopingMul R A)).app (ModuleCat.of A A)
 
 /-- **`Δ_*𝒪_X` on `Spec(A ⊗_R A)` is the sheaf associated to the diagonal `A`**, the
 `A ⊗_R A`-module `A` in degree zero. -/
 def ofSpecDiagonalObjectIso :
     (ofSpec f eX eS hf).diagonalObject ≅
-      (tilde.functor (envelopingRing R A)).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor (envelopingRing R A)).mapDerivedCategory.obj
         (Dualizing.diagonalSingle R A) :=
   (ofSpec f eX eS hf).diagonalObjectIso ≪≫
     ((RingedSpaceModuleAdjunction.modulePushforward
       (ofSpec f eX eS hf).diagQuotient.i).mapDerivedCategorySingleFunctor 0).app _ ≪≫
     (DerivedCategory.singleFunctor _ 0).mapIso (ofSpecDiagonalModuleIso f eX eS hf) ≪≫
-    (((tilde.functor (envelopingRing R A)).mapDerivedCategorySingleFunctor 0).app _).symm
+    (((AlgebraicGeometry.tilde.functor (envelopingRing R A)).mapDerivedCategorySingleFunctor 0).app _).symm
 
 /-- **`L pr₁^*K` on `Spec(A ⊗_R A)`.** If `K` read on `Spec A` is the sheaf associated to `K_A`,
 then `L pr₁^*K` is the sheaf associated to `K_A ⊗ᴸ_A (A ⊗_R A)`. -/
 def ofSpecDerivedPullbackProjIso [Module.Flat R A] (K : DerivedCategory X.Modules)
     (KA : DerivedCategory (ModuleCat.{u} A))
     (eK : (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-        eX.inv.toLRSHom.toShHom).obj K ≅ (tilde.functor A).mapDerivedCategory.obj KA) :
+        eX.inv.toLRSHom.toShHom).obj K ≅ (AlgebraicGeometry.tilde.functor A).mapDerivedCategory.obj KA) :
     (ofSpec f eX eS hf).derivedPullbackProj K ≅
-      (tilde.functor (envelopingRing R A)).mapDerivedCategory.obj
+      (AlgebraicGeometry.tilde.functor (envelopingRing R A)).mapDerivedCategory.obj
         ((Dualizing.diagonalDerivedExtension R A).obj KA) :=
   Scheme.derivedPullbackCongrObj (ofSpec_proj f eX eS hf) K ≪≫
     (Scheme.derivedPullbackCompObj _ _ K).symm ≪≫
     (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
-      (Spec.map (envelopingLeft R A)).toLRSHom.toShHom).mapIso eK ≪≫
+      (AlgebraicGeometry.Spec.map (envelopingLeft R A)).toLRSHom.toShHom).mapIso eK ≪≫
     (StandardModel.affinePullbackComparison A (envelopingRing R A) (envelopingLeft R A)).app KA ≪≫
-    (tilde.functor (envelopingRing R A)).mapDerivedCategory.mapIso
+    (AlgebraicGeometry.tilde.functor (envelopingRing R A)).mapDerivedCategory.mapIso
       ((Dualizing.diagonalDerivedExtensionIsoTotalDerived R A).app KA)
 
 end Dictionary
@@ -187,3 +189,4 @@ end Dictionary
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

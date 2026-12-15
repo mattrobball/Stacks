@@ -579,14 +579,16 @@ the cartesianness of the square applies to the morphisms occurring here on the n
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius Stacks.AlmostBlowUp
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -597,21 +599,21 @@ include hpA
 omit [Fact p.Prime] in
 /-- **The center of the two-generator square is in characteristic `p`.** -/
 lemma isInCharacteristic_twoGeneratorCenter :
-    IsInCharacteristic (Spec (.of (centerRing A f₁ f₂))) p :=
+    IsInCharacteristic (AlgebraicGeometry.Spec (.of (centerRing A f₁ f₂))) p :=
   isInCharacteristic_of_hom (centerToBase A f₁ f₂) p (isInCharacteristic_spec A p hpA)
 
 omit [Fact p.Prime] in
 /-- **The modification of the two-generator square is in characteristic `p`.** -/
 lemma isInCharacteristic_twoGeneratorModification :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    IsInCharacteristic (Proj (modificationGrading A f₁ f₂)) p :=
+    IsInCharacteristic (AlgebraicGeometry.Proj (modificationGrading A f₁ f₂)) p :=
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   isInCharacteristic_of_hom (modificationToBase A f₁ f₂) p (isInCharacteristic_spec A p hpA)
 
 omit [Fact p.Prime] in
 /-- **The exceptional fibre of the two-generator square is in characteristic `p`.** -/
 lemma isInCharacteristic_twoGeneratorExceptional :
-    IsInCharacteristic (Proj (exceptionalGrading A f₁ f₂)) p :=
+    IsInCharacteristic (AlgebraicGeometry.Proj (exceptionalGrading A f₁ f₂)) p :=
   isInCharacteristic_of_hom (exceptionalToCenter A f₁ f₂) p
     (isInCharacteristic_twoGeneratorCenter A f₁ f₂ p hpA)
 
@@ -626,7 +628,7 @@ over the finite locally free `colim_F 𝒪_E`-modules. Tag 0EXD asserts that it 
 that assertion is not proved here, so this file carries no `@[stacks 0EXD]` attribute. -/
 noncomputable def twoGeneratorFrobeniusColimitComparison :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
-    frobeniusColimitVectorBundles (Spec (.of A)) p (isInCharacteristic_spec A p hpA) ⥤
+    frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA) ⥤
       CategoricalPullback
         (frobeniusColimitVectorBundlesPullback p (exceptionalToCenter A f₁ f₂)
           (isInCharacteristic_twoGeneratorExceptional A f₁ f₂ p hpA)
@@ -646,3 +648,4 @@ noncomputable def twoGeneratorFrobeniusColimitComparison :
 end AlgebraicGeometry
 
 end
+end Stacks

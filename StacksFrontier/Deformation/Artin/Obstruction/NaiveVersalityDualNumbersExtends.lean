@@ -77,9 +77,10 @@ Nothing here is special to the dual numbers, so the module `M` is left arbitrary
 * [Stacks Project, Tag 06IU](https://stacks.math.columbia.edu/tag/06IU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace Deformation.Artin
 
@@ -97,7 +98,7 @@ namespace NaiveVersalityDualNumbersExtends
 -- structure, whose second field is a proposition. The other, the structure map of a slice
 -- equality, was used only by the lemma below and is now dead.
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 -- Objects of the big fppf site over `S` are determined by their images over `S`:
 -- `AlgebraicGeometry.BigFppfOver.obj_injective_post_inclusion`, public in
@@ -105,33 +106,33 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 -- re-declaration stood here, with the same `(B) (S) (hS) {Y Z} (h)` binder shape, so its two
 -- uses are renames.
 
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- **The converse of `Deformation.Artin.schemeMap_eq_of_isHomLift`.** An arrow of the total
 category whose underlying morphism of schemes is the one underlying an arrow `ν` of the site
 factors, through the given identifications of its source and target, as `ν`: an arrow of the
 site is determined by its underlying morphism of schemes. -/
-private theorem map_eq_of_schemeMap_eq {Y₀ Z₀ : BigFppfOver B S hS} (ν : Y₀ ⟶ Z₀)
+private theorem map_eq_of_schemeMap_eq {Y₀ Z₀ : AlgebraicGeometry.BigFppfOver B S hS} (ν : Y₀ ⟶ Z₀)
     {y z : X} (φ : y ⟶ z) (hy₀ : p.obj y = Y₀) (hz₀ : p.obj z = Z₀)
     (h : schemeMap (p ⋙ Over.post B.inclusion)
         (congrArg (Over.post B.inclusion).obj hy₀)
         (congrArg (Over.post B.inclusion).obj hz₀) φ =
-      (BigFppfOver.toScheme B S hS).map ν) :
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν) :
     p.map φ ≫ eqToHom hz₀ = eqToHom hy₀ ≫ ν := by
   subst hy₀ hz₀
   simp only [eqToHom_refl, Category.comp_id, Category.id_comp]
   refine Over.OverMorphism.ext (B.inclusion.map_injective ?_)
   calc B.inclusion.map (p.map φ).left
       = 𝟙 _ ≫ B.inclusion.map (p.map φ).left ≫ 𝟙 _ := by simp
-    _ = (BigFppfOver.toScheme B S hS).map ν := h
+    _ = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν := h
 
 /-- The morphism of schemes underlying an arrow that lies over an arrow `ν` of the site is the one
 underlying `ν`. -/
-private theorem schemeMap_eq_map_of_isHomLift {Y₀ Z₀ : BigFppfOver B S hS} (ν : Y₀ ⟶ Z₀)
+private theorem schemeMap_eq_map_of_isHomLift {Y₀ Z₀ : AlgebraicGeometry.BigFppfOver B S hS} (ν : Y₀ ⟶ Z₀)
     {y z : X} (φ : y ⟶ z) [p.IsHomLift ν φ] (hy₀ : p.obj y = Y₀) (hz₀ : p.obj z = Z₀) :
     schemeMap (p ⋙ Over.post B.inclusion) (congrArg (Over.post B.inclusion).obj hy₀)
         (congrArg (Over.post B.inclusion).obj hz₀) φ =
-      (BigFppfOver.toScheme B S hS).map ν :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν :=
   (schemeMap_eq_of_isHomLift B S hS p ν φ _ _ rfl rfl).trans
     ((Category.id_comp _).trans (Category.comp_id _))
 
@@ -144,9 +145,9 @@ section Extends
 open NaiveVersalityDualNumbersExtends
 
 variable (A k : Type u) [CommRing A] [Field k] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) {x : X}
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) {x : X}
 variable (R : Type u) [CommRing R] [Algebra R k] (iR : Spec (.of R) ⟶ S)
   (hiR : Spec.map (CommRingCat.ofHom (algebraMap R k)) ≫ iR =
     Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS)
@@ -189,7 +190,7 @@ public theorem extendsDeformation_of_exists_extends
     ∃ b : z ⟶ x, i ≫ b = r₀ := by
   have hright : p.obj z =
       squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) M :=
-    BigFppfOver.obj_injective_post_inclusion B S hS
+    AlgebraicGeometry.BigFppfOver.obj_injective_post_inclusion B S hS
       (hz.trans (squareZeroOver_post_eq A k B S hS toS R iR hiR M).symm)
   have hfac : p.map i ≫ eqToHom hright = eqToHom hx₀ ≫
       squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk M :=
@@ -197,7 +198,7 @@ public theorem extendsDeformation_of_exists_extends
   exact hextends ⟨Under.mk i, StructuredArrow.obj_ext _ _ hright hfac⟩
 
 variable (hA : B.Contains (Spec (.of A)))
-  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : p.IsFiberedInGroupoids)
+  (hx : p.obj x = algebraOver A B S hS toS hA) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- **Condition (a) of Stacks 06IU at a square-zero base, from the lift-shaped statement.**
@@ -233,13 +234,13 @@ public theorem extendsAtArtinianBase_of_exists_extends
     congrArg (Over.post B.inclusion).obj hx
   have hysite : p.obj y =
       algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk :=
-    BigFppfOver.obj_injective_post_inclusion B S hS
+    AlgebraicGeometry.BigFppfOver.obj_injective_post_inclusion B S hS
       (hy.trans (algebraOver_post_eq A k B S hS toS hAk R iR hiR).symm)
   -- The arrow of the site that `r₀` lies over.
   set ν := eqToHom hx₀.symm ≫ p.map r₀ ≫ eqToHom hx with hν
   have hr₀ : p.IsHomLift ν r₀ := IsHomLift.of_fac' p _ r₀ hx₀ hx (by simp [hν])
   have hr : schemeMap (p ⋙ Over.post B.inclusion) hx₀S hxS r₀ =
-      (BigFppfOver.toScheme B S hS).map ν := schemeMap_eq_map_of_isHomLift B S hS p ν r₀ hx₀ hx
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν := schemeMap_eq_map_of_isHomLift B S hS p ν r₀ hx₀ hx
   -- The arrow `a` lies over it too, its underlying morphism of schemes being the same.
   have hid : Spec.map (CommRingCat.ofHom (residueMap (fieldArtinianObj R k))) =
       𝟙 ((Over.mk (Spec.map (CommRingCat.ofHom
@@ -249,7 +250,7 @@ public theorem extendsAtArtinianBase_of_exists_extends
   have hone := congrArg
     (fun t => t ≫ schemeMap (p ⋙ Over.post B.inclusion) hy hxS a) hid.symm
   have ha' : schemeMap (p ⋙ Over.post B.inclusion) hy hxS a =
-      (BigFppfOver.toScheme B S hS).map ν :=
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map ν :=
     (((Category.id_comp
       (schemeMap (p ⋙ Over.post B.inclusion) hy hxS a)).symm).trans hone).trans (ha.trans hr)
   have hamap : p.map a ≫ eqToHom hx = eqToHom hysite ≫ ν :=
@@ -268,7 +269,7 @@ public theorem extendsAtArtinianBase_of_exists_extends
     (𝟙 (algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk)) g
   have hgm : schemeMap (p ⋙ Over.post B.inclusion) hx₀S hy g = 𝟙 _ :=
     (schemeMap_eq_map_of_isHomLift B S hS p _ g hx₀ hysite).trans
-      ((BigFppfOver.toScheme B S hS).map_id _)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map_id _)
   have hi' : schemeMap (p ⋙ Over.post B.inclusion) hx₀S hz (g ≫ i) =
       Spec.map (CommRingCat.ofHom
         (residuePointMorphism (squareZeroArtinianObj R k M.obj)).hom.toRingHom) := by
@@ -286,11 +287,11 @@ end Extends
 section MachineCheck
 
 variable (Λ A k : Type u) [CommRing Λ] [CommRing A] [Field k] [Algebra Λ A] [Algebra A k]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A))) (hAk : B.Contains (Spec (.of k)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
   (hk : B.Contains (Spec (squareZeroRing A (ModuleCat.of A k))))
   (hkk : B.Contains (Spec (squareZeroRing k (ModuleCat.of k k))))
@@ -314,22 +315,22 @@ private theorem extendsAtArtinianBase_of_surjective_canonicalTangentMap
     letI : p.IsFibered := hp.isFibered
     ExtendsAtArtinianBase (k := k) iR (p ⋙ Over.post B.inclusion)
       ((congrArg (Over.post B.inclusion).obj
-          (((Functor.chosenPullbacks p).pullbackFunctor
+          (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
             ⟨x, hx⟩).property).trans (algebraOver_post_eq A k B S hS toS hAk R iR hiR))
       (Over.mk toS) (congrArg (Over.post B.inclusion).obj hx)
-      ((Functor.chosenPullbacks p).map
+      ((CategoryTheory.Functor.chosenPullbacks p).map
         (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
           (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)
       (squareZeroArtinianObj R k (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B).obj) :=
   have : p.IsFibered := hp.isFibered
   extendsAtArtinianBase_of_exists_extends A k B S hS toS hAk p R iR hiR
     (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)
-    (((Functor.chosenPullbacks p).pullbackFunctor
+    (((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
-    ((Functor.chosenPullbacks p).map
+    ((CategoryTheory.Functor.chosenPullbacks p).map
       (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩)
     hA hx hp
@@ -341,3 +342,4 @@ end MachineCheck
 end Deformation.Artin
 
 end
+end Stacks

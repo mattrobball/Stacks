@@ -25,13 +25,14 @@ Nothing here is registered.
 * [Stacks Project, Tag 0DLL](https://stacks.math.columbia.edu/tag/0DLL)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation.Artin Deformation.ComplexLift
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation.Artin Deformation.ComplexLift
   Stacks.TensorByBaseModule
 
 universe d u
@@ -42,33 +43,34 @@ composition comparison, `ι : L_b ≅ 𝟭` a unit law and `ρ : L_{ab} ≅ L_a`
 `ε = n⁻¹ ≫ ι_{E'}`, the composite `L_a ε ≫ ρ⁻¹_{E'} ≫ (τ, m, n)` is `m`: the comparison
 `AlgebraicGeometry.Space.ComplexesSituation.fibreDataDerivedLift_isomorphic_of_id` needs, stated
 for abstract functors so that it is checked once. -/
-theorem _root_.CategoryTheory.Functor.fibreComp_unit_cancel {C₀ C₁ : Type*} [Category* C₀]
+theorem _root_.Stacks.CategoryTheory.Functor.fibreComp_unit_cancel {C₀ C₁ : Type*} [Category* C₀]
     [Category* C₁] {La : C₁ ⥤ C₀} {Lb : C₁ ⥤ C₁} {Lab : C₁ ⥤ C₀} (τ : Lab ≅ Lb ⋙ La)
     (ι : Lb ≅ 𝟭 C₁) (ρ : Lab ≅ La)
     (hfac : τ ≪≫ Functor.isoWhiskerRight ι La ≪≫ La.leftUnitor = ρ) {M : C₀} {E E' : C₁}
     (mf : La.obj E ⟶ M) (nf : Lb.obj E' ⟶ E) [IsIso nf] (ε : E ≅ E')
     (hε : ε.hom = inv nf ≫ ι.hom.app E') :
-    La.map ε.hom ≫ ρ.inv.app E' ≫ Functor.fibreComp τ mf nf = mf := by
+    La.map ε.hom ≫ ρ.inv.app E' ≫ CategoryTheory.Functor.fibreComp τ mf nf = mf := by
   subst hfac
-  simp [Functor.fibreComp, hε]
+  simp [CategoryTheory.Functor.fibreComp, hε]
 
 /-- An identification `eqToIso h` of functors, after a transport, is cancelled. -/
-theorem _root_.CategoryTheory.Functor.eqToHom_comp_eqToIso_inv_app {C D : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Functor.eqToHom_comp_eqToIso_inv_app {C D : Type*} [Category* C]
     [Category* D] {F G : C ⥤ D} (h : F = G) (X : C) (p : F.obj X = G.obj X) {W : D}
     (f : F.obj X ⟶ W) : eqToHom p ≫ (eqToIso h).inv.app X ≫ f = f := by
   subst h
   simp
 
 /-- A morphism equal to an `eqToHom`, conjugated by `eqToHom`s, is an `eqToHom`. -/
-theorem _root_.CategoryTheory.eqToHom_comp_comp_eqToHom_of_eq {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.eqToHom_comp_comp_eqToHom_of_eq {C : Type*} [Category* C]
     {X Y Z W : C} (p : X = Y) (a : Y = Z) (q : Z = W) (r : X = W) (f : Y ⟶ Z)
     (hf : f = eqToHom a) : eqToHom p ≫ f ≫ eqToHom q = eqToHom r := by
   subst hf p a q
   simp
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -78,11 +80,11 @@ variable {D : ComplexesSituation B S hS}
 
 attribute [local instance] complexesCategory
 
-variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : ComplexesObject D}
   {hx₀ : (complexesFunctor D ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
-  {hk : B.Contains (Spec (.of k))} {V : FGModuleCat.{u} k}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+  {hk : B.Contains (AlgebraicGeometry.Spec (.of k))} {V : FGModuleCat.{u} k}
 
 /-! ### The lift of `E₀` attached to a morphism `x₀ ⟶ A` with a retraction -/
 
@@ -90,10 +92,10 @@ section Data
 
 variable (T : SchemesOver D.Y) (b : x₀.T ⟶ T) (t : T ⟶ x₀.T)
   (hbt : b ≫ t = 𝟙 x₀.T) (hb : IsSquareZeroClosedImmersion B S hS b.left)
-  (hT : T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+  (hT : T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
     ((fgSiteModule B hk).obj V))
   (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ b.left ≫ eqToHom hT =
-    squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+    squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
       ((fgSiteModule B hk).obj V))
 
 /-- The module equivalence of
@@ -168,11 +170,11 @@ variable [hDer : HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModul
     (coefficientRing (fieldPointCoefficientMap D iΛ x₀ hx₀ hk) V)))]
   (A : ComplexesObject D) (m : x₀ ⟶ A) (t : A.T ⟶ x₀.T)
   (hbt : m.base ≫ t = 𝟙 x₀.T) (hb : IsSquareZeroClosedImmersion B S hS m.base.left)
-  (hT : A.T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+  (hT : A.T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
     ((fgSiteModule B hk).obj V))
   (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m.base.left ≫
       eqToHom hT =
-    squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+    squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
       ((fgSiteModule B hk).obj V))
 
 /-- The identification of
@@ -227,16 +229,16 @@ theorem fibreLiftDerivedLift_eq (y : FibreLift D iΛ x₀ hx₀ hk ((fgSiteModul
 theorem fibreDataDerivedLift_congr {A : ComplexesObject D} {m m' : x₀ ⟶ A} (h : m = m')
     {t : A.T ⟶ x₀.T} (hbt : m.base ≫ t = 𝟙 x₀.T)
     (hb : IsSquareZeroClosedImmersion B S hS m.base.left)
-    (hT : A.T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    (hT : A.T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
       ((fgSiteModule B hk).obj V))
     (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m.base.left ≫
         eqToHom hT =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (hbt' : m'.base ≫ t = 𝟙 x₀.T) (hb' : IsSquareZeroClosedImmersion B S hS m'.base.left)
     (hβ' : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m'.base.left ≫
         eqToHom hT =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (hK : DerivedCategory.TStructure.t.minus x₀.E) :
     DerivedLift.Isomorphic (fibreDataDerivedLift (hDer := hDer) A m t hbt hb hT hβ hK)
@@ -254,11 +256,11 @@ theorem fibreDataDerivedLift_isomorphic_of_iso {T : SchemesOver D.Y}
     (φ' : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).obj E' ⟶ x₀.E)
     [IsIso φ'] {t : T ⟶ x₀.T} (hbt : m.base ≫ t = 𝟙 x₀.T)
     (hb : IsSquareZeroClosedImmersion B S hS m.base.left)
-    (hT : T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    (hT : T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
       ((fgSiteModule B hk).obj V))
     (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m.base.left ≫
         eqToHom hT =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (ε : E ≅ E')
     (hε : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).map ε.hom ≫ φ' =
@@ -288,8 +290,8 @@ theorem fibreComp_idComparison_cancel {T₀ T : SchemesOver D.Y} (b : T₀ ⟶ T
     [IsIso nf] (ε : E ≅ E') (hε : ε.hom = inv nf ≫ (D.idComparison T).hom.app E') :
     ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap b)).map ε.hom ≫
       (D.relativeMapComparison (Category.comp_id b)).inv.app E' ≫
-        Functor.fibreComp (D.compComparison b (𝟙 T)) mf nf = mf :=
-  Functor.fibreComp_unit_cancel _ _ _ (D.comp_idComparison_fac b) mf nf ε hε
+        CategoryTheory.Functor.fibreComp (D.compComparison b (𝟙 T)) mf nf = mf :=
+  CategoryTheory.Functor.fibreComp_unit_cancel _ _ _ (D.comp_idComparison_fac b) mf nf ε hε
 
 /-- A comparison equal to the composite of the comparison of `m` with one over `𝟙 T`, read back
 along `m.base ≫ 𝟙 = m.base` and the isomorphism `E ≅ E'` of the second one and the unit law, is
@@ -300,7 +302,7 @@ theorem fibreComp_id_fibre_cancel {T₀ T : SchemesOver D.Y} (b : T₀ ⟶ T)
     (nf : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (𝟙 T))).obj E' ⟶ E)
     (hnf : IsIso nf)
     (φ : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap (b ≫ 𝟙 T))).obj E' ⟶ Z)
-    (hφ : φ = Functor.fibreComp (D.compComparison b (𝟙 T)) mf nf) :
+    (hφ : φ = CategoryTheory.Functor.fibreComp (D.compComparison b (𝟙 T)) mf nf) :
     ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap b)).map
         ((@asIso _ _ _ _ nf hnf).symm ≪≫ (D.idComparison T).app E').hom ≫
       (D.relativeMapComparison (Category.comp_id b)).inv.app E' ≫ φ = mf := by
@@ -317,17 +319,17 @@ theorem fibreDataDerivedLift_isomorphic_of_id {T : SchemesOver D.Y}
     (n : ComplexesHom ⟨T, E, rp, nn⟩ ⟨T, E', rp', nn'⟩) (hn : n.base = 𝟙 T) {t : T ⟶ x₀.T}
     (hbt : m.base ≫ t = 𝟙 x₀.T)
     (hb : IsSquareZeroClosedImmersion B S hS m.base.left)
-    (hT : T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    (hT : T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
       ((fgSiteModule B hk).obj V))
     (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m.base.left ≫
         eqToHom hT =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (hbt' : (m.comp n).base ≫ t = 𝟙 x₀.T)
     (hb' : IsSquareZeroClosedImmersion B S hS (m.comp n).base.left)
     (hβ' : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫
         (m.comp n).base.left ≫ eqToHom hT =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (hK : DerivedCategory.TStructure.t.minus x₀.E) :
     DerivedLift.Isomorphic (fibreDataDerivedLift (hDer := hDer) ⟨T, E, rp, nn⟩ m t hbt hb hT hβ hK)
@@ -344,7 +346,7 @@ theorem fibreDataDerivedLift_isomorphic_of_id {T : SchemesOver D.Y}
   have hχ : (⟨m.base, χ, hχi⟩ : ComplexesHom x₀ ⟨T, E', rp', nn'⟩) =
       m.comp (A'' := ⟨T, E', rp', nn'⟩) ⟨𝟙 T, nf, hnf⟩ :=
     ComplexesHom.ext (Category.comp_id m.base).symm
-      (Functor.eqToHom_comp_eqToIso_inv_app _ E' _ _)
+      (CategoryTheory.Functor.eqToHom_comp_eqToIso_inv_app _ E' _ _)
   let ε : E ≅ E' := (@asIso _ _ _ _ nf hnf).symm ≪≫ (D.idComparison T).app E'
   have hε' : ((smallEtaleDerivedPullbackData B S hS).pull (D.relativeMap m.base)).map ε.hom ≫ χ =
       m.fibre :=
@@ -360,19 +362,19 @@ theorem fibreDataDerivedLift_isomorphic {A A' : ComplexesObject D} (m : x₀ ⟶
     (m' : x₀ ⟶ A') (hm : m ≫ n = m') {t : A.T ⟶ x₀.T} {t' : A'.T ⟶ x₀.T}
     (htn : t = n.base ≫ t') (h : A.T.left = A'.T.left) (hn : n.base.left = eqToHom h)
     (hbt : m.base ≫ t = 𝟙 x₀.T) (hb : IsSquareZeroClosedImmersion B S hS m.base.left)
-    (hT : A.T.left = squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+    (hT : A.T.left = squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
       ((fgSiteModule B hk).obj V))
     (hβ : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m.base.left ≫
         eqToHom hT =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (hbt' : m'.base ≫ t' = 𝟙 x₀.T) (hb' : IsSquareZeroClosedImmersion B S hS m'.base.left)
     (hT' : A'.T.left =
-      squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+      squareZeroOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         ((fgSiteModule B hk).obj V))
     (hβ' : eqToHom (fieldPoint_left_eq_algebraOver D iΛ x₀ hx₀ hk).symm ≫ m'.base.left ≫
         eqToHom hT' =
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk
         ((fgSiteModule B hk).obj V))
     (hK : DerivedCategory.TStructure.t.minus x₀.E) :
     DerivedLift.Isomorphic (fibreDataDerivedLift (hDer := hDer) A m t hbt hb hT hβ hK)
@@ -420,16 +422,16 @@ theorem fibreLift_hom_base_left {M : SiteModule k B} {y y' : FibreLift D iΛ x�
       (fibreLiftScheme_left_eq y').symm) := by
   have h2 := φ.property
   have e1 := congrArg CommaMorphism.right (IsHomLift.fac' (Under.post
-    (TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
+    (CategoryTheory.TwoFibreProductOver.structureFunctor (complexesFunctor D) (Over.map x₀.T.left.hom)
       (baseProj D.Y) (complexesToBaseObjects D) (schemePointToBase D.Y x₀.T.left x₀.T.hom)))
     (𝟙 (Under.mk (eqToHom (fibreBasePoint_eq_algebraOver D iΛ x₀ hx₀ hk) ≫
-      squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M))) φ.val)
-  simp only [Under.post_map, TwoFibreProductOver.structureFunctor_map, Category.id_comp,
+      squareZeroArrow k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk M))) φ.val)
+  simp only [Under.post_map, CategoryTheory.TwoFibreProductOver.structureFunctor_map, Category.id_comp,
     eqToHom_trans, Under.eqToHom_right (y'.property.trans y.property.symm)] at e1
   have h3 := φ.val.right.ha
   have e4 := IsHomLift.fac' (complexesFunctor D) φ.val.right.hbase φ.val.right.a
   change (complexesFunctor D).map φ.val.right.a = _
-  exact e4.trans (eqToHom_comp_comp_eqToHom_of_eq _ _ _ _ _ e1)
+  exact e4.trans (CategoryTheory.eqToHom_comp_comp_eqToHom_of_eq _ _ _ _ _ e1)
 
 /-- **Stacks 0DLL, `c3 (a)`: naturality of the lift of `E₀` along morphisms of lifts of `w₀`.**
 A morphism `y ⟶ y'` of lifts of `w₀` in the fibre over `k[V]` gives isomorphic lifts
@@ -442,8 +444,8 @@ theorem fibreLiftDerivedLift_isomorphic
   rw [fibreLiftDerivedLift_eq, fibreLiftDerivedLift_eq]
   exact fibreDataDerivedLift_isomorphic (x₀ := x₀) (hx₀ := hx₀) (hDer := hDer)
     y.val.hom.a φ.val.right.a y'.val.hom.a
-    ((TwoFibreProductOver.comp_a _ _).symm.trans
-      (congrArg TwoFibreProductOver.Hom.a (Under.w φ.val)))
+    ((CategoryTheory.TwoFibreProductOver.comp_a _ _).symm.trans
+      (congrArg CategoryTheory.TwoFibreProductOver.Hom.a (Under.w φ.val)))
     (fibreLiftRetraction_eq_comp φ.val) _ (fibreLift_hom_base_left φ) _ _ _ _ _ _ _ _ hK
 
 /-- **The class of lifts of `E₀⟦m⟧` of a class of lifts of `w₀` is computed on any
@@ -470,3 +472,4 @@ end ComplexesSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

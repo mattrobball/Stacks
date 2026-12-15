@@ -104,7 +104,7 @@ theorem torsionCohomologyProperty_smallEtaleDerivedPullbackAb {X Y : Scheme.{u}}
     torsionCohomologyProperty.{u + 1} (smallEtaleTopology Y)
       ((smallEtaleDerivedPullbackAb g).obj K) := fun i =>
   torsionSheafProperty_of_iso _
-    (((smallEtalePullbackAb g).mapDerivedCategoryHomologyIso i).app K ≪≫
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (smallEtalePullbackAb g) i)).app K ≪≫
       (smallEtalePullbackAbIsoInverseImage g).app _).symm
     (torsionSheafProperty_etaleAbelianInverseImage.{u, 0} g _ (hK i))
 

@@ -52,19 +52,21 @@ unchanged; the restriction to the two full subcategories needs nothing further.
 * [Stacks Project, Tag 08B4](https://stacks.math.columbia.edu/tag/08B4)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.instIsCoherentCoherentModulesObj
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (g : X ⟶ Y) (hg : IsLocallyOfFiniteType B S hS g)
@@ -84,8 +86,8 @@ has all of its terms supported inside the support of the module, which is
 @[stacks 08B8 "the arrow, restricting the completion functor of Stacks 08B4 to the two full \
 subcategories of objects with support proper over the base"]
 def completionFunctorProperOver
-    [Fact (HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite) :
+    [Fact (HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules)) :
     CoherentModulesProperOver B S hS hX hY g hg ⥤
       CoherentAdicSystemsProperOver B S hS hX hY g hg 𝓘 :=
   ObjectProperty.lift (isCoherentAdicSystemProperOver B S hS hX hY g hg 𝓘)
@@ -94,8 +96,8 @@ def completionFunctorProperOver
     fun G => hasProperSupport_idealPowerQuotient B S hS hX hY g hg 𝓘 1 G.obj.obj
       G.obj.property G.property
 
-variable [Fact (HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+variable [Fact (HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
 
 /-- The arrow of equation 76.42.5.1 sends a coherent module with support proper over `Y` to its
 completion along `𝓘`. -/
@@ -243,3 +245,4 @@ theorem essImage_completionFunctorProperOver_of_kernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -31,7 +31,7 @@ namespace Stacks.Sites.FreeAlgebra
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] (A : Sheaf J CommRingCat.{w})
-  {E₁ E₂ : Functor Cᵒᵖ (Type w)}
+  {E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)}
 
 section ImageSieve
 

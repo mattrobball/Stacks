@@ -48,9 +48,10 @@ topologies. The statements about the morphism of ringed topoi assume
 * [Stacks Project, Tag 06TW](https://stacks.math.columbia.edu/tag/06TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 namespace AlgebraicGeometry.FibredSite
@@ -66,8 +67,8 @@ theorem inverseImageStructureSheaf_eq
     {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
     (p : X ⥤ BigFppfOver B S hS)
     (q : Y ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : SiteKind) :
     letI := hp.isFibered
     letI := hq.isFibered
@@ -89,7 +90,7 @@ structure sheaf `AlgebraicGeometry.FibredSite.structureSheaf`. -/
 noncomputable def associatedRingedTopos
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : Type v} [Category.{w} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (τ : SiteKind) : RingedSite.{v, w, u} where
   C := X
   J := BigFppfOver.associatedTopology B S hS p τ
@@ -103,8 +104,8 @@ noncomputable def directImageAdjunction
     {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
     (p : X ⥤ BigFppfOver B S hS)
     (q : Y ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : SiteKind)
     [∀ (G : Xᵒᵖ ⥤ Type u), F.op.HasPointwiseRightKanExtension G] :
     letI := hp.isFibered
@@ -137,8 +138,8 @@ noncomputable def ringedToposMorphism
     {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
     (p : X ⥤ BigFppfOver B S hS)
     (q : Y ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : SiteKind)
     [∀ (G : Xᵒᵖ ⥤ Type u), F.op.HasPointwiseRightKanExtension G] :
     RingedToposHom
@@ -175,8 +176,8 @@ theorem ringedToposMorphism_inverseImage
     {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
     (p : X ⥤ BigFppfOver B S hS)
     (q : Y ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : SiteKind)
     [∀ (G : Xᵒᵖ ⥤ Type u), F.op.HasPointwiseRightKanExtension G] :
     letI := hp.isFibered
@@ -198,8 +199,8 @@ theorem ringedToposMorphism_fSharpInverseImage
     {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
     (p : X ⥤ BigFppfOver B S hS)
     (q : Y ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : SiteKind)
     [∀ (G : Xᵒᵖ ⥤ Type u), F.op.HasPointwiseRightKanExtension G] :
     letI := hp.isFibered
@@ -235,8 +236,8 @@ theorem ringedToposMorphism_isIso_fSharpInverseImage
     {X : Type v} [Category.{w} X] {Y : Type v'} [Category.{w'} Y]
     (p : X ⥤ BigFppfOver B S hS)
     (q : Y ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-    (F : X ⥤ Y) (hF : p.IsFibredOneMorphism q F)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+    (F : X ⥤ Y) (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q F))
     (τ : SiteKind)
     [∀ (G : Xᵒᵖ ⥤ Type u), F.op.HasPointwiseRightKanExtension G] :
     IsIso (ringedToposMorphism B S hS p q hp hq F hF τ).fSharpInverseImage := by
@@ -251,3 +252,4 @@ theorem ringedToposMorphism_isIso_fSharpInverseImage
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

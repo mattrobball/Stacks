@@ -64,9 +64,10 @@ whole calculus unchanged.
 * [Stacks Project, Tag 01M0](https://stacks.math.columbia.edu/tag/01M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
@@ -169,3 +170,4 @@ public theorem irreducibleSpace_transitionSource [IsAlgClosed k] (hXirr : IsIrre
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

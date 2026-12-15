@@ -47,7 +47,7 @@ definitional one, so the local isomorphism is transported across it with
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes
 
 universe u v w
@@ -57,7 +57,7 @@ namespace StrictlyPerfect
 /-- **A module free of finite rank is a direct summand of a finite free module.** A finite index
 set is equivalent to `Fin n`, and `StrictlyPerfect.finiteFreeIsoFree` identifies the free module
 on `ULift (Fin n)` with `O_X ^ n`; the resulting isomorphism is in particular a retract. -/
-theorem isDirectSummandOfFiniteFree_of_iso_free {X : RingedSpace.{u, u}}
+theorem _root_.Stacks.StrictlyPerfect.isDirectSummandOfFiniteFree_of_iso_free {X : RingedSpace.{u, u}}
     (M : OXMod.{u} X) (I : Type u) [Finite I] (e : M ≅ SheafOfModules.free I) :
     IsDirectSummandOfFiniteFree M := by
   obtain ⟨n, ⟨eqv⟩⟩ := Finite.exists_equiv_fin I
@@ -106,10 +106,10 @@ theorem perfect_of_boundedFiniteLocallyFree (X : Scheme.{u})
   have := hb
   refine ⟨K, ?_, ⟨((DerivedCategory.quotientCompQhIso _).app K).symm ≪≫
     eqToIso (congrArg DerivedCategory.Qh.obj hKE)⟩⟩
-  have hflf' : ∀ j : ℤ, Scheme.Modules.IsFiniteLocallyFree (K.X j) := by
+  have hflf' : ∀ j : ℤ, AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (K.X j) := by
     intro j
     have := hflf j
-    exact Scheme.Modules.isFiniteLocallyFree_of_isFiniteLocallyFree _
+    exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_of_isFiniteLocallyFree _
   have key : ∀ x : X.carrier, ∃ U : X.Opens, x ∈ U ∧
       IsStrictlyPerfect (AlgebraicGeometry.RingedSpace.PseudoCoherence.restrictComplex (X :=
         X.toRingedSpace) K U) := by
@@ -138,7 +138,7 @@ theorem perfect_of_boundedFiniteLocallyFree (X : Scheme.{u})
         have hobj := congrArg (fun F : X.Modules ⥤ _ => F.obj (K.X i))
           (restrictModules_eq_restrictFunctor X U)
         exact isDirectSummandOfFiniteFree_of_iso_free _ (I i)
-          (eqToIso hobj ≪≫ Scheme.Modules.restrictFreeOfLE hle (K.X i) (I i) (eI i).some)
+          (eqToIso hobj ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFreeOfLE hle (K.X i) (I i) (eI i).some)
       · exact isDirectSummandOfFiniteFree_of_isZero (hzero i hi)
   choose U hxU hSP using key
   refine ⟨X.carrier, U, ?_, fun x => ⟨_, hSP x, 𝟙 _, inferInstance⟩⟩

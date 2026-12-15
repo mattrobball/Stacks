@@ -59,7 +59,7 @@ variable {X S : Scheme.{u}}
 scheme-theoretic fibre `X_s`, as a closed subscheme of `X_s`: the base change of `i` along
 `X_s ⟶ X`. -/
 def fiberClosedImmersion (f : X ⟶ S) {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (s : S) :
-    pullback i (f.fiberι s) ⟶ f.fiber s :=
+    Limits.pullback i (f.fiberι s) ⟶ f.fiber s :=
   pullback.snd i (f.fiberι s)
 
 /-- The inverse image of a closed subscheme in a fibre is a closed subscheme of that fibre. -/
@@ -71,7 +71,7 @@ instance fiberClosedImmersion_isClosedImmersion (f : X ⟶ S) {Z : Scheme.{u}} (
 theorem topologicalKrullDim_range_fiberClosedImmersion (f : X ⟶ S) {Z : Scheme.{u}} (i : Z ⟶ X)
     [IsClosedImmersion i] (s : S) :
     topologicalKrullDim ↥(Set.range (fiberClosedImmersion f i s)) =
-      topologicalKrullDim ↥(pullback i (f.fiberι s)) :=
+      topologicalKrullDim ↥(Limits.pullback i (f.fiberι s)) :=
   (IsHomeomorph.topologicalKrullDim_eq _
     (fiberClosedImmersion f i s).isClosedEmbedding.isEmbedding.toHomeomorph.isHomeomorph).symm
 
@@ -79,8 +79,8 @@ theorem topologicalKrullDim_range_fiberClosedImmersion (f : X ⟶ S) {Z : Scheme
 dimension at most `r`. -/
 theorem relativeDimension_fiberClosedImmersion_le (f : X ⟶ S) [LocallyOfFiniteType f]
     {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] {r : ℕ} (s : S)
-    (hdim : topologicalKrullDim ↥(pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞))
-    (w : ↥(pullback i (f.fiberι s))) :
+    (hdim : topologicalKrullDim ↥(Limits.pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞))
+    (w : ↥(Limits.pullback i (f.fiberι s))) :
     relativeDimension (fieldChowSituation (S.residueField s)).dimensionFunction
       (f.fiberToSpecResidueField s) (fiberClosedImmersion f i s w) ≤ (r : ℤ) := by
   have : JacobsonSpace (fieldChowSituation (S.residueField s)).S :=
@@ -95,7 +95,7 @@ theorem relativeDimension_fiberClosedImmersion_le (f : X ⟶ S) [LocallyOfFinite
 over `Spec κ(s)`. -/
 theorem fiberClosedSubscheme_schemeDeltaDimension_le (f : X ⟶ S) [LocallyOfFiniteType f]
     {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ)
-    (hdim : ∀ s : S, topologicalKrullDim ↥(pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞))
+    (hdim : ∀ s : S, topologicalKrullDim ↥(Limits.pullback i (f.fiberι s)) ≤ (r : WithBot ℕ∞))
     (s : S) :
     schemeDeltaDimension (fieldChowSituation (S.residueField s))
       (fiberClosedImmersion f i s ≫ f.fiberToSpecResidueField s) ≤ ((r : ℤ) : EInt) :=
@@ -129,7 +129,7 @@ theorem familyAssociatedToClosedSubscheme_apply (f : X ⟶ S) [LocallyOfFiniteTy
 irreducible component of `Z_s` of relative dimension `r` is that component's multiplicity. -/
 theorem familyAssociatedToClosedSubscheme_apply_coeff (f : X ⟶ S) [LocallyOfFiniteType f]
     {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ) (s : S)
-    (ξ : genericPoints ↥(pullback i (f.fiberι s)))
+    (ξ : genericPoints ↥(Limits.pullback i (f.fiberι s)))
     (hξ : relativeDimension (fieldChowSituation (S.residueField s)).dimensionFunction
       (f.fiberToSpecResidueField s) (fiberClosedImmersion f i s ξ.val) = (r : ℤ)) :
     (familyAssociatedToClosedSubscheme f i r s).val (fiberClosedImmersion f i s ξ.val) =
@@ -142,7 +142,7 @@ theorem familyAssociatedToClosedSubscheme_apply_coeff (f : X ⟶ S) [LocallyOfFi
 theorem familyAssociatedToClosedSubscheme_apply_coeff_eq_zero (f : X ⟶ S)
     [LocallyOfFiniteType f] {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ) (s : S)
     (x : f.fiber s)
-    (hx : ¬ ∃ ξ : genericPoints ↥(pullback i (f.fiberι s)),
+    (hx : ¬ ∃ ξ : genericPoints ↥(Limits.pullback i (f.fiberι s)),
       fiberClosedImmersion f i s ξ.val = x ∧
         relativeDimension (fieldChowSituation (S.residueField s)).dimensionFunction
           (f.fiberToSpecResidueField s) x = (r : ℤ)) :

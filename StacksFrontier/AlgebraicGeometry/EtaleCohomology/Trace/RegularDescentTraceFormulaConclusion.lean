@@ -26,7 +26,7 @@ set of rational points of `Z ×_k k'` is finite.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open Stacks.Frobenius CategoryTheory.FilteredDerived
+open Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -90,13 +90,13 @@ theorem natCast_card_monoidAlgebra_zmod_ne_zero {k : Type*} [Field k] (ℓ M : �
 
 /-- **The base change of a contained scheme to a finite field extension is contained** in the
 big étale site: `Spec k'` is countable, and the cutoff is closed under fibre products. -/
-theorem contains_pullback_specAlgebraMap (B : BigEtaleSite.{u}) {k : Type u} [Field k]
+theorem contains_pullback_specAlgebraMap (B : AlgebraicGeometry.BigEtaleSite.{u}) {k : Type u} [Field k]
     {Z : Scheme.{u}} (hZ : B.Contains Z) (fZ : Z ⟶ Spec (.of k)) (k' : Type u) [Field k']
-    [Finite k'] [Algebra k k'] : B.Contains (pullback fZ (specAlgebraMap k k')) := by
-  have hk' : (Spec (.of k')).size < B.cutoff := by
-    rw [Scheme.size_Spec]
+    [Finite k'] [Algebra k k'] : B.Contains (Limits.pullback fZ (specAlgebraMap k k')) := by
+  have hk' : (AlgebraicGeometry.Scheme.size (Spec (.of k'))) < B.cutoff := by
+    rw [AlgebraicGeometry.Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff ((Cardinal.lt_aleph0_of_finite _).trans B.aleph0_lt_cutoff)
-  exact Scheme.size_pullback_lt _ _ hZ hk'
+  exact AlgebraicGeometry.Scheme.size_pullback_lt _ _ hZ hk'
 
 end Finite
 
@@ -106,14 +106,14 @@ stalks of the inverse image to `Z ×_k k'` of the regular descent sheaf of `C` w
 `ℤ/ℓ^M[H]` are perfect, `RΓ_c` of it is perfect, and the trace of Frobenius is the finite sum of
 the local terms at the rational points. -/
 def RegularDescentTraceFormulaConclusion {k : Type u} [Field k] [Fintype k]
-    {Z : Scheme.{u}} (fZ : Z ⟶ Spec (.of k)) (J : CompactificationOf (Over.mk fZ)) (kbar : Type u)
+    {Z : Scheme.{u}} (fZ : Z ⟶ Spec (.of k)) (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (kbar : Type u)
     [Field kbar] [IsAlgClosed kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP kbar p]
-    {H : Type} [Group H] [Fintype H] (C : EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime] :
+    {H : Type} [Group H] [Fintype H] (C : AlgebraicGeometry.EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime] :
     Prop :=
   ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Algebra k' kbar]
   [IsScalarTower k k' kbar] [CharP k' p] (m : ℕ) (hcard' : Fintype.card k' = p ^ (q * m))
   [Fintype (rationalPoints (pullback.snd fZ (specAlgebraMap k k')))],
-  ∃ (hKs : ∀ s : GeometricPoint (pullback fZ (specAlgebraMap k k')),
+  ∃ (hKs : ∀ s : AlgebraicGeometry.GeometricPoint (Limits.pullback fZ (specAlgebraMap k k')),
       StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
     (((Scheme.pointSmallEtale s.hom).sheafFiber
       (A := ModuleCat.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) H))).mapHomologicalComplex
@@ -152,9 +152,9 @@ the conclusion of [Stacks, Tag 03V3] for the inverse image to `Z ×_k k'` of the
 sheaf, over every finite extension `k'` of `k` inside `k̄`. -/
 theorem regularDescentTraceFormula_of_traceFormula {k : Type u} [Field k] [Fintype k]
     {Z : Scheme.{u}} (fZ : Z ⟶ Spec (.of k)) [LocallyOfFiniteType fZ] [QuasiCompact fZ]
-    (J : CompactificationOf (Over.mk fZ)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP kbar p] {H : Type} [Group H] [Fintype H]
-    (C : EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime]
+    (C : AlgebraicGeometry.EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime]
     (h : RegularDescentTraceFormulaConclusion fZ J kbar p q C ℓ M) :
     RegularDescentTraceFormula fZ J kbar p q C ℓ M := by
   intro k' _ _ _ _ _ _ m hcard'
@@ -167,17 +167,17 @@ theorem regularDescentTraceFormula_of_traceFormula {k : Type u} [Field k] [Finty
 every finite field `k' ⊆ k̄` in which the order of `ℤ/ℓ^M[H]` is invertible, for a bounded below
 complex in `D_ctf` on a separated scheme of finite type contained in `B`, the stalks and `RΓ_c` are
 perfect and the trace of Frobenius is the sum of the local terms at the rational points. -/
-def GroupRingCtfTraceFormula (B : BigEtaleSite.{u}) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+def GroupRingCtfTraceFormula (B : AlgebraicGeometry.BigEtaleSite.{u}) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     (p : ℕ) [Fact p.Prime] [CharP kbar p] (ℓ M : ℕ) (H : Type) [Group H] [Fintype H] : Prop :=
   ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k' kbar] [Algebra.IsAlgebraic k' kbar]
     [CharP k' p] (q' : ℕ) (hcard : Fintype.card k' = p ^ q'),
   ((Nat.card (MonoidAlgebra (ZMod (ℓ ^ M)) H) : ℕ) : k') ≠ 0 →
   ∀ {X : Scheme.{u}} (f : X ⟶ Spec (.of k')) [LocallyOfFiniteType f] [IsSeparated f]
-    [QuasiCompact f] [Fintype (rationalPoints f)] (J : CompactificationOf (Over.mk f))
+    [QuasiCompact f] [Fintype (rationalPoints f)] (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) H) X))
     (hX : B.Contains X),
     IsCtf B (B.obj X hX) (MonoidAlgebra (ZMod (ℓ ^ M)) H) (DerivedCategory.Q.obj K.obj) →
-    ∃ (hKs : ∀ s : GeometricPoint X,
+    ∃ (hKs : ∀ s : AlgebraicGeometry.GeometricPoint X,
         StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
           (((Scheme.pointSmallEtale s.hom).sheafFiber
             (A := ModuleCat.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) H))).mapHomologicalComplex
@@ -201,13 +201,13 @@ separated scheme of finite type contained in the big étale site `B`. The invers
 regular descent sheaf to `Z ×_k k'` is such a complex
 (`Stacks.EtaleCohomology.isCtf_single_inverseImage_descentSheaf`), `Z ×_k k'` is contained in `B`,
 and the order of `ℤ/ℓ^M[H]` is invertible in `k'` when `ℓ` is invertible in `k`. -/
-theorem regularDescentTraceFormulaConclusion_of_isCtf (B : BigEtaleSite.{u}) {k : Type u}
+theorem regularDescentTraceFormulaConclusion_of_isCtf (B : AlgebraicGeometry.BigEtaleSite.{u}) {k : Type u}
     [Field k] [Fintype k] {Z : Scheme.{u}} (hZ : B.Contains Z) (fZ : Z ⟶ Spec (.of k))
     [LocallyOfFiniteType fZ] [QuasiCompact fZ] [IsSeparated fZ]
-    (J : CompactificationOf (Over.mk fZ)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk fZ)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
     [Algebra k kbar] [Algebra.IsAlgebraic k kbar] (p q : ℕ) [Fact p.Prime] [CharP kbar p]
     {H : Type} [Group H] [Fintype H]
-    (C : EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime] (hℓ : ((ℓ : ℕ) : k) ≠ 0)
+    (C : AlgebraicGeometry.EtaleGaloisCovering Z H) (ℓ M : ℕ) [Fact ℓ.Prime] (hℓ : ((ℓ : ℕ) : k) ≠ 0)
     (hTF : GroupRingCtfTraceFormula B kbar p ℓ M H) :
     RegularDescentTraceFormulaConclusion fZ J kbar p q C ℓ M := by
   intro k' _ _ _ _ _ _ m hcard' _

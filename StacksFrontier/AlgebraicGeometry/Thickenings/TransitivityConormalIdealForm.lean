@@ -42,7 +42,7 @@ scheme isomorphic to it over `F`.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction Stacks.ClosedImmersion Stacks.Immersion
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.ClosedImmersion Stacks.Immersion
 
 universe u
 
@@ -83,7 +83,7 @@ complete intersection morphism `i`, the pullback along the inclusion of `Z` into
 `Y ×_{Y'} Z'` of the sequence `pr^*h^*𝓘_Y ⟶ pr^*𝓘_Z ⟶ 𝓘_{Z/Y ×_{Y'} Z'}` of ideal sheaves is
 short exact, `h : Z' ⟶ Y'` being the morphism of thickenings and `pr` the projection to `Z'`. -/
 @[sga "6 VIII 2.6" "partial"]
-theorem shortExact_transitivityIdealForm_canonical (hi : IsLocalCompleteIntersectionMorphism i) :
+theorem shortExact_transitivityIdealForm_canonical (hi : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) :
     ∃ h : (modulePullback (relativeInclusion i p tZ tY).toLRSHom.toShHom).map
           ((modulePullback
               (pullback.snd tY.inclusion (transitivityMap i p tZ tY)).toLRSHom.toShHom).map
@@ -162,7 +162,7 @@ theorem shortExact_transitivityIdealForm
     (hZ : IsUniversalFirstOrderThickening (i ≫ p) jZ pA)
     (hY : IsUniversalFirstOrderThickening p jY pB) (hq : jZ ≫ q = i ≫ jY) (hqb : q ≫ pB = pA)
     (hF : IsPullback ρ jF jY q) [IsIso u] (hk : k ≫ jF = u ≫ jZ) (hkρ : k ≫ ρ = u ≫ i)
-    (hi : IsLocalCompleteIntersectionMorphism i) :
+    (hi : AlgebraicGeometry.IsLocalCompleteIntersectionMorphism i) :
     ∃ h : (modulePullback k.toLRSHom.toShHom).map
           ((modulePullback jF.toLRSHom.toShHom).map (idealSheafMap (toShHom_square hq))) ≫
         (modulePullback k.toLRSHom.toShHom).map (idealSheafMap (toShHom_square hk)) = 0,

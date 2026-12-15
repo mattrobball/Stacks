@@ -67,15 +67,17 @@ factor being the unit section, which lies in the zeroth power.
 * [Stacks Project, Tag 01AH](https://stacks.math.columbia.edu/tag/01AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 open scoped TensorProduct
 
 universe v u w
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 open Stacks.SheafOfModules.TensorSheafification (structureRingPresheaf structureSheaf)
 
@@ -89,7 +91,7 @@ theorem mul_comm_of_ringedSite (X : Cᵒᵖ)
     (a b : ToType ((structureSheaf O hO).obj.obj X)) : a * b = b * a :=
   mul_comm (G := ToType ((O ⋙ forget₂ CommRingCat.{w} RingCat.{w}).obj X)) a b
 
-variable (I : (unit (structureSheaf O hO)).Submodule)
+variable (I : (SheafOfModules.unit (structureSheaf O hO)).Submodule)
 
 /-- **The Rees graded algebra `⨁_{n ≥ 0} 𝓘ⁿ` of a sheaf of ideals on a ringed site.** -/
 noncomputable def reesGradedAlgebraOfRingedSite : GradedAlgebra.{w, w} (structureSheaf O hO) :=
@@ -256,3 +258,4 @@ end Propagation
 end SheafOfModules
 
 end
+end Stacks

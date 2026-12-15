@@ -46,19 +46,21 @@ sheaf, and `yoneda.obj U` is one because the topology of a big fppf site is subc
 * [Stacks Project, Tag 07WE](https://stacks.math.columbia.edu/tag/07WE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w x
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Fppf coverings of the big site over a base -/
 
 /-- Every covering sieve of the big fppf site over `S` is refined by the family of a covering. -/
 theorem exists_overCovering_refining_sieve
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U : BigFppfOver B S hS} {R : Sieve U} (hR : R ∈ BigFppfOver.topology B S hS U) :
     ∃ E : PreZeroHypercover.{u + 1} U,
       BigFppfOver.IsCovering B S hS ⟨U, E⟩ ∧ E.presieve₀ ≤ R := by
@@ -74,21 +76,21 @@ theorem exists_overCovering_refining_sieve
 /-- A one-element family in the big fppf site over `S` whose underlying morphism of schemes is
 flat, surjective and locally of finite presentation generates a covering sieve. -/
 private theorem singleton_mem_topology_over_of_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V U : BigFppfOver B S hS} (f : V ⟶ U)
-    (hflat : Flat (B.inclusion.map f.left)) (hsurj : Surjective (B.inclusion.map f.left))
-    (hlfp : LocallyOfFinitePresentation (B.inclusion.map f.left)) :
+    (hflat : AlgebraicGeometry.Flat (B.inclusion.map f.left)) (hsurj : AlgebraicGeometry.Surjective (B.inclusion.map f.left))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f.left)) :
     Sieve.generate (Presieve.singleton f) ∈ BigFppfOver.topology B S hS U := by
   have hbase : Sieve.generate (Presieve.singleton f.left) ∈ B.topology U.left := by
     have hfp : IsFppfCovering
         (⟨U.left, PreZeroHypercover.singleton f.left⟩ : Covering B.Schemes) := by
       change (PreZeroHypercover.singleton f.left).presieve₀ ∈
-        Scheme.fppfPrecoverage.comap B.inclusion U.left
+        AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion U.left
       rw [Precoverage.mem_comap_iff, PreZeroHypercover.presieve₀_singleton,
         Presieve.map_singleton]
-      have : Flat (B.inclusion.map f.left) := hflat
-      have : Surjective (B.inclusion.map f.left) := hsurj
-      have : LocallyOfFinitePresentation (B.inclusion.map f.left) := hlfp
+      have : AlgebraicGeometry.Flat (B.inclusion.map f.left) := hflat
+      have : AlgebraicGeometry.Surjective (B.inclusion.map f.left) := hsurj
+      have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f.left) := hlfp
       exact (B.inclusion.map f.left).singleton_mem_fppfPrecoverage
     simpa [PreZeroHypercover.presieve₀_singleton] using
       B.generate_mem_topology_of_isFppfCovering (PreZeroHypercover.singleton f.left) hfp
@@ -102,81 +104,81 @@ private theorem singleton_mem_topology_over_of_fppf
 over `S`: an open subscheme is no larger than its ambient scheme, so it still satisfies the
 site's size cutoff. -/
 private noncomputable def openSubscheme
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens) : B.Schemes :=
   ⟨V.toScheme, (Scheme.size_coe_opens_le _ V).trans_lt U.left.property⟩
 
 /-- The object of the big fppf site over `S` given by an open subscheme of an object `U`, with
 the structure morphism obtained by composing with that of `U`. -/
 private noncomputable def openSubobject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens) : BigFppfOver B S hS :=
-  Over.mk ((ObjectProperty.homMk (Scheme.Opens.ι V) :
+  Over.mk ((ObjectProperty.homMk (AlgebraicGeometry.Scheme.Opens.ι V) :
     openSubscheme B S hS U V ⟶ U.left) ≫ U.hom)
 
 /-- The inclusion of an open subobject into `U`, in the big fppf site over `S`. -/
 private noncomputable def openSubobjectInclusion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens) : openSubobject B S hS U V ⟶ U :=
-  Over.homMk (ObjectProperty.homMk (Scheme.Opens.ι V)) (by simp [openSubobject])
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Scheme.Opens.ι V)) (by simp [openSubobject])
 
 /-- A morphism of schemes whose range lands in an open subscheme satisfies, after factoring
 through that open subscheme, every property stable under base change: the factorization is a
 base change of the original morphism along the open immersion. -/
-private theorem prop_lift_of_range_subset (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
-    (hRange : Set.range f ⊆ Set.range (Scheme.Opens.ι W)) (hf : P f) :
-    P (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange) :=
+private theorem prop_lift_of_range_subset (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    [P.IsStableUnderBaseChange] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
+    (hRange : Set.range f ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι W)) (hf : P f) :
+    P (AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι W) f hRange) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (IsOpenImmersion.isPullback_lift_id f (Scheme.Opens.ι W) hRange).flip hf
+    (AlgebraicGeometry.IsOpenImmersion.isPullback_lift_id f (AlgebraicGeometry.Scheme.Opens.ι W) hRange).flip hf
 
 /-- A morphism of schemes whose range is *exactly* an open subscheme becomes surjective after
 factoring through that open subscheme. -/
 private theorem surjective_lift_of_range_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
-    (hRange : Set.range f = Set.range (Scheme.Opens.ι W)) :
-    Surjective (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le) := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens)
+    (hRange : Set.range f = Set.range (AlgebraicGeometry.Scheme.Opens.ι W)) :
+    AlgebraicGeometry.Surjective (AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι W) f hRange.le) := by
   refine ⟨fun y ↦ ?_⟩
   have hy : y.val ∈ Set.range f := by
     rw [hRange]
     simpa using y.property
   obtain ⟨z, hz⟩ := Set.mem_range.mp hy
   refine ⟨z, Subtype.ext ?_⟩
-  calc (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le z).val =
-      (Scheme.Opens.ι W) (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le z) := rfl
-    _ = f z := by rw [← Scheme.Hom.comp_apply, IsOpenImmersion.lift_fac]
+  calc (AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι W) f hRange.le z).val =
+      (AlgebraicGeometry.Scheme.Opens.ι W) (AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι W) f hRange.le z) := rfl
+    _ = f z := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.IsOpenImmersion.lift_fac]
     _ = y.val := hz
 
 /-- The factorization of a morphism of the big fppf site over `S` through an open subobject of
 its target containing its image. -/
 private noncomputable def factorThroughOpenSubobject
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A U : BigFppfOver B S hS) (f : A ⟶ U)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (hf : Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆ V) :
     A ⟶ openSubobject B S hS U V := by
   have hRange : Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆
-      Set.range (Scheme.Opens.ι V) := by simpa using hf
-  have : IsOpenImmersion (Scheme.Opens.ι V) := Scheme.Opens.instIsOpenImmersionι V
-  have hRange' : Set.range (B.inclusion.map f.left) ⊆ Set.range (Scheme.Opens.ι V) := by
+      Set.range (AlgebraicGeometry.Scheme.Opens.ι V) := by simpa using hf
+  have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι V) := AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι V
+  have hRange' : Set.range (B.inclusion.map f.left) ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι V) := by
     simpa [BigFppfOver.toScheme] using hRange
   let l' : B.inclusion.obj A.left ⟶ V.toScheme :=
-    IsOpenImmersion.lift (Scheme.Opens.ι V) (B.inclusion.map f.left) hRange'
+    AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι V) (B.inclusion.map f.left) hRange'
   let l : B.inclusion.obj A.left ⟶ B.inclusion.obj (openSubscheme B S hS U V) := l'
   let fl : A.left ⟶ openSubscheme B S hS U V :=
     B.inclusion.preimage (X := A.left) (Y := openSubscheme B S hS U V) l
   refine Over.homMk fl ?_
   apply B.inclusion.map_injective
-  have hl0 : l' ≫ Scheme.Opens.ι V = B.inclusion.map f.left :=
-    IsOpenImmersion.lift_fac (f := Scheme.Opens.ι V) (g := B.inclusion.map f.left) hRange'
-  have hl : l ≫ Scheme.Opens.ι V = (BigFppfOver.toScheme B S hS).map f := by
-    change l' ≫ Scheme.Opens.ι V = B.inclusion.map f.left
+  have hl0 : l' ≫ AlgebraicGeometry.Scheme.Opens.ι V = B.inclusion.map f.left :=
+    AlgebraicGeometry.IsOpenImmersion.lift_fac (f := AlgebraicGeometry.Scheme.Opens.ι V) (g := B.inclusion.map f.left) hRange'
+  have hl : l ≫ AlgebraicGeometry.Scheme.Opens.ι V = (BigFppfOver.toScheme B S hS).map f := by
+    change l' ≫ AlgebraicGeometry.Scheme.Opens.ι V = B.inclusion.map f.left
     simpa [BigFppfOver.toScheme] using hl0
   dsimp only [openSubobject]
-  change B.inclusion.map fl ≫ Scheme.Opens.ι V ≫ B.inclusion.map U.hom = B.inclusion.map A.hom
+  change B.inclusion.map fl ≫ AlgebraicGeometry.Scheme.Opens.ι V ≫ B.inclusion.map U.hom = B.inclusion.map A.hom
   rw [B.inclusion.map_preimage]
-  calc l ≫ Scheme.Opens.ι V ≫ B.inclusion.map U.hom =
-      (l ≫ Scheme.Opens.ι V) ≫ B.inclusion.map U.hom := rfl
+  calc l ≫ AlgebraicGeometry.Scheme.Opens.ι V ≫ B.inclusion.map U.hom =
+      (l ≫ AlgebraicGeometry.Scheme.Opens.ι V) ≫ B.inclusion.map U.hom := rfl
     _ = (BigFppfOver.toScheme B S hS).map f ≫ B.inclusion.map U.hom := by rw [hl]
     _ = B.inclusion.map A.hom := by
         change B.inclusion.map (f.left ≫ U.hom) = _
@@ -185,30 +187,30 @@ private noncomputable def factorThroughOpenSubobject
 /-- On underlying schemes, the factorization through an open subobject is the lift of the morphism
 through the open immersion. -/
 private theorem map_factorThroughOpenSubobject_left
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A U : BigFppfOver B S hS) (f : A ⟶ U)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (hf : Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆ V)
-    (hRange : Set.range (B.inclusion.map f.left) ⊆ Set.range (Scheme.Opens.ι V)) :
+    (hRange : Set.range (B.inclusion.map f.left) ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι V)) :
     B.inclusion.map (factorThroughOpenSubobject B S hS A U f V hf).left =
-      IsOpenImmersion.lift (Scheme.Opens.ι V) (B.inclusion.map f.left) hRange := by
+      AlgebraicGeometry.IsOpenImmersion.lift (AlgebraicGeometry.Scheme.Opens.ι V) (B.inclusion.map f.left) hRange := by
   change B.inclusion.map (B.inclusion.preimage
     (X := A.left) (Y := openSubscheme B S hS U V)
-    (IsOpenImmersion.lift (H := Scheme.Opens.instIsOpenImmersionι _)
-      (Scheme.Opens.ι V) (B.inclusion.map f.left) _)) = _
+    (AlgebraicGeometry.IsOpenImmersion.lift (H := AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι _)
+      (AlgebraicGeometry.Scheme.Opens.ι V) (B.inclusion.map f.left) _)) = _
   exact B.inclusion.map_preimage _
 
 /-- The factorization through an open subobject does compose back to the original morphism. -/
 private theorem factorThroughOpenSubobject_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (A U : BigFppfOver B S hS) (f : A ⟶ U)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (hf : Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆ V) :
     factorThroughOpenSubobject B S hS A U f V hf ≫ openSubobjectInclusion B S hS U V = f := by
-  have : IsOpenImmersion (Scheme.Opens.ι V) := Scheme.Opens.instIsOpenImmersionι V
-  have hRange' : Set.range (B.inclusion.map f.left) ⊆ Set.range (Scheme.Opens.ι V) := by
+  have : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι V) := AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι V
+  have hRange' : Set.range (B.inclusion.map f.left) ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι V) := by
     simpa [BigFppfOver.toScheme] using (show
-      Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆ Set.range (Scheme.Opens.ι V) from
+      Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆ Set.range (AlgebraicGeometry.Scheme.Opens.ι V) from
         by simpa using hf)
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
@@ -229,7 +231,7 @@ private noncomputable def boundedOpenCover
 /-- An open cover of the underlying scheme of an object `U` of the big fppf site over `S`
 generates a covering sieve for the Zariski topology over `S`. -/
 private theorem openCover_sieve_mem_zariskiTopology_over
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (O : (B.inclusion.obj U.left).OpenCover.{u + 1}) :
     Sieve.generate (Presieve.ofArrows
       (fun i : O.I₀ ↦ Over.mk ((boundedOpenCover B U.left O).f i ≫ U.hom))
@@ -237,15 +239,15 @@ private theorem openCover_sieve_mem_zariskiTopology_over
       B.zariskiTopology.over (B.obj hS) U := by
   let E := boundedOpenCover B U.left O
   have hZ : IsZariskiCovering (⟨U.left, E⟩ : Covering B.Schemes) := by
-    change (E.map B.inclusion).presieve₀ ∈ Scheme.zariskiPrecoverage _
+    change (E.map B.inclusion).presieve₀ ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage _
     simpa [E, boundedOpenCover, PreZeroHypercover.map] using O.mem₀
   obtain ⟨⟨T', E'⟩, hE', hCE⟩ := B.zariskiCovering_has_representative ⟨U.left, E⟩ hZ
   obtain ⟨hbase, hfamily⟩ := hCE
   change U.left = T' at hbase
   cases hbase
   have hgen : Sieve.generate E.presieve₀ ∈ B.zariskiTopology U.left := by
-    rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
-      (show PreZeroHypercover.CombinatoriallyEquivalent E E' by simpa using hfamily)]
+    rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+      (show CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent E E' by simpa using hfamily)]
     exact Precoverage.generate_mem_toGrothendieck ⟨E', rfl, hE'⟩
   let Eover : PreZeroHypercover.{u + 1} U :=
     ⟨E.I₀, fun i ↦ Over.mk (E.f i ≫ U.hom), fun i ↦ Over.homMk (E.f i) (by simp)⟩
@@ -258,7 +260,7 @@ private theorem openCover_sieve_mem_zariskiTopology_over
 /-- Open subobjects of `U` whose union is all of `U` generate a covering sieve for the Zariski
 topology over `S`. -/
 private theorem openSubobject_sieve_mem_zariskiTopology_over
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     {A : Type (u + 1)} (W : A → ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (hW : ∀ z, ∃ a, z ∈ W a) :
     Sieve.generate (Presieve.ofArrows (fun a ↦ openSubobject B S hS U (W a))
@@ -267,10 +269,10 @@ private theorem openSubobject_sieve_mem_zariskiTopology_over
   let O : ((BigFppfOver.toScheme B S hS).obj U).OpenCover.{u + 1} :=
     { I₀ := A
       X a := (W a).toScheme
-      f a := Scheme.Opens.ι (W a)
+      f a := AlgebraicGeometry.Scheme.Opens.ι (W a)
       mem₀ := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
-        refine ⟨fun z ↦ ?_, fun a ↦ Scheme.Opens.instIsOpenImmersionι (W a)⟩
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
+        refine ⟨fun z ↦ ?_, fun a ↦ AlgebraicGeometry.Scheme.Opens.instIsOpenImmersionι (W a)⟩
         obtain ⟨a, ha⟩ := hW z
         exact ⟨a, ⟨z, ha⟩, rfl⟩ }
   convert openCover_sieve_mem_zariskiTopology_over B S hS U O using 1
@@ -279,37 +281,37 @@ private theorem openSubobject_sieve_mem_zariskiTopology_over
 /-- The members of a covering of the big fppf site over `S` are jointly surjective, flat and
 locally of finite presentation. -/
 private theorem isCovering_surjective_flat_locallyOfFinitePresentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U : BigFppfOver B S hS}
     {E : PreZeroHypercover.{u + 1} U} (hE : BigFppfOver.IsCovering B S hS ⟨U, E⟩) :
     (∀ z : B.inclusion.obj U.left, ∃ a, z ∈ Set.range (B.inclusion.map (E.f a).left)) ∧
-      ∀ a, Flat (B.inclusion.map (E.f a).left) ∧
-        LocallyOfFinitePresentation (B.inclusion.map (E.f a).left) := by
+      ∀ a, AlgebraicGeometry.Flat (B.inclusion.map (E.f a).left) ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (E.f a).left) := by
   let ESch := (E.map (BigFppfOver.forget B S hS)).map B.inclusion
-  have hEfp : ESch.presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
+  have hEfp : ESch.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj U.left) := by
     have hbase := B.isFppfCovering_of_isCovering hE
     change (E.map (BigFppfOver.forget B S hS)).presieve₀ ∈
-      Scheme.fppfPrecoverage.comap B.inclusion U.left at hbase
+      AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion U.left at hbase
     rw [Precoverage.mem_comap_iff] at hbase
     simpa [ESch, PreZeroHypercover.map] using hbase
-  rw [Scheme.fppfPrecoverage_eq_inf] at hEfp
-  have hdata := (Scheme.presieve₀_mem_precoverage_iff ESch).1 hEfp.1
-  have hdataLfp := (Scheme.presieve₀_mem_precoverage_iff
-    (P := @LocallyOfFinitePresentation) ESch).1 hEfp.2
+  rw [AlgebraicGeometry.Scheme.fppfPrecoverage_eq_inf] at hEfp
+  have hdata := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff ESch).1 hEfp.1
+  have hdataLfp := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff
+    (P := @AlgebraicGeometry.LocallyOfFinitePresentation) ESch).1 hEfp.2
   exact ⟨hdata.1, fun a ↦ ⟨hdata.2 a, hdataLfp.2 a⟩⟩
 
 /-- A flat morphism locally of finite presentation of the big fppf site over `S` covers its open
 image by itself. -/
 private theorem singleton_factorThroughOpenSubobject_mem_topology
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {V U : BigFppfOver B S hS}
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {V U : BigFppfOver B S hS}
     (f : V ⟶ U) (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (hW : Set.range (B.inclusion.map f.left) = (W : Set ((BigFppfOver.toScheme B S hS).obj U)))
-    (hflat : Flat (B.inclusion.map f.left))
-    (hlfp : LocallyOfFinitePresentation (B.inclusion.map f.left))
+    (hflat : AlgebraicGeometry.Flat (B.inclusion.map f.left))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map f.left))
     (hf : Set.range ((BigFppfOver.toScheme B S hS).map f) ⊆ W) :
     Sieve.generate (Presieve.singleton (factorThroughOpenSubobject B S hS V U f W hf)) ∈
       BigFppfOver.topology B S hS (openSubobject B S hS U W) := by
-  have hRange : Set.range (B.inclusion.map f.left) = Set.range (Scheme.Opens.ι W) :=
-    hW.trans (Scheme.Opens.range_ι W).symm
+  have hRange : Set.range (B.inclusion.map f.left) = Set.range (AlgebraicGeometry.Scheme.Opens.ι W) :=
+    hW.trans (AlgebraicGeometry.Scheme.Opens.range_ι W).symm
   have himageMap := map_factorThroughOpenSubobject_left B S hS V U f W hf hRange.le
   refine singleton_mem_topology_over_of_fppf B S hS (factorThroughOpenSubobject B S hS V U f W hf)
     ?_ ?_ ?_ <;> rw [himageMap]
@@ -409,7 +411,7 @@ free: the fibre product is an algebraic space because the inclusion of the subfu
 representable by algebraic spaces, and the representable presheaf is a sheaf because the
 topology is subcanonical. -/
 private theorem section_mem_subfunctor_of_representable_local_lifts
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (G : Subfunctor F)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS G.ι)
     (U : BigFppfOver B S hS) (R : Sieve U) (hR : R ∈ BigFppfOver.topology B S hS U)
@@ -429,7 +431,7 @@ private theorem section_mem_subfunctor_of_representable_local_lifts
 inclusion is representable by algebraic spaces, are equal as soon as they agree on a covering
 sieve. -/
 private theorem section_eq_of_locally_eq_to_representable_subfunctor
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (G : Subfunctor F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G.toFunctor)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS G.ι)
@@ -474,7 +476,7 @@ private theorem exists_local_iSup_section
 /-- A covering of `U` refining a sieve can be refined further so that, over every member, the
 given compatible family is a section of one of the subfunctors. -/
 private theorem exists_labelled_refinement
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (I : Type v) (G : I → Subfunctor F)
     (hcover : Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) (iSup G).ι)
     {U : BigFppfOver B S hS} {R : Sieve U}
@@ -515,7 +517,7 @@ private theorem exists_labelled_refinement
 /-- A section of `G` over a member of a covering which maps to the corresponding member of a
 compatible family takes the same value on two morphisms equalised by that member. -/
 private theorem map_eq_map_of_comp_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (G : Subfunctor F) {U V : BigFppfOver B S hS}
     {R : Sieve U} {x : R.arrows.FamilyOfElements F} (hx : x.Compatible) {f : V ⟶ U} (hf : R f)
     (t : G.toFunctor.obj (op V)) (ht : G.ι.app (op V) t = x f hf)
@@ -534,7 +536,7 @@ private theorem map_eq_map_of_comp_eq
 compatible family restricts, along a morphism to `U` factoring through `W a`, to the member of
 the family at that morphism. -/
 private theorem map_descended_eq_of_comp_eq
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (G : Subfunctor F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G.toFunctor)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS G.ι)
@@ -570,7 +572,7 @@ private theorem map_descended_eq_of_comp_eq
 /-- An amalgamation of a compatible family restricts over `W a` to the section descended from
 the `a`-th member of the family. -/
 private theorem descended_eq_map_of_isAmalgamation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (G : Subfunctor F)
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G.toFunctor)
     (hrep : IsRepresentableByAlgebraicSpaces B S hS G.ι)
@@ -601,7 +603,7 @@ family of morphisms each of which factors through an open subobject of `U` over 
 descends to a representable subfunctor, the open subobjects covering `U` for the Zariski
 topology and each factorization being a one-element fppf covering. -/
 private theorem existsUnique_amalgamation_of_image_sections
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (B.zariskiTopology.over (B.obj hS)) F)
     (I : Type v) (G : I → Subfunctor F)
@@ -672,7 +674,7 @@ the fppf topology, by fppf subsheaves whose inclusions are representable by alge
 an fppf sheaf. -/
 @[stacks 07WE]
 theorem isSheaf_of_locallySurjective_representable_subfunctors
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : Presheaf.IsSheaf (B.zariskiTopology.over (B.obj hS)) F)
     (I : Type v) (G : I → Subfunctor F)
@@ -692,8 +694,8 @@ theorem isSheaf_of_locallySurjective_representable_subfunctors
   -- the open subscheme of `U` cut out by the image of the `a`-th member
   let W (a : E'.I₀) : ((BigFppfOver.toScheme B S hS).obj U).Opens :=
     ⟨Set.range (B.inclusion.map (E'.f a).left), by
-      have : Flat (B.inclusion.map (E'.f a).left) := (hfp a).1
-      have : LocallyOfFinitePresentation (B.inclusion.map (E'.f a).left) := (hfp a).2
+      have : AlgebraicGeometry.Flat (B.inclusion.map (E'.f a).left) := (hfp a).1
+      have : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map (E'.f a).left) := (hfp a).2
       exact (B.inclusion.map (E'.f a).left).isOpenMap.isOpen_range⟩
   have hOmem := openSubobject_sieve_mem_zariskiTopology_over B S hS U W hsurj
   let imageOpen (a : E'.I₀) := factorThroughOpenSubobject B S hS (E'.X a) U (E'.f a) (W a)
@@ -725,3 +727,4 @@ theorem isSheaf_of_locallySurjective_representable_subfunctors
 end AlgebraicGeometry.Space
 
 end
+end Stacks

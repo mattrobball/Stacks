@@ -95,9 +95,10 @@ the clause over the completions is
 * [Stacks Project, Tag 07LD](https://stacks.math.columbia.edu/tag/07LD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open DividedPowers
+open _root_.DividedPowers
 open scoped TensorProduct
 
 universe u v w
@@ -110,16 +111,16 @@ variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B]
 
 /-- The divided power polynomial ring `B⟨z⟩` on one variable over a divided power ring. -/
 public noncomputable abbrev oneVariableDividedPowerPolynomial : Type u :=
-  setIndexedDividedPowerPolynomialAlgebra B Unit
+  DividedPowers.setIndexedDividedPowerPolynomialAlgebra B Unit
 
 /-- The divided powers of `B⟨z⟩` on its divided power ideal `IB⟨z⟩ + B⟨z⟩₊`. -/
 public noncomputable abbrev oneVariableDividedPowers :
-    DividedPowers (dividedPowerPolynomialIdeal B.ideal Unit) :=
-  setIndexedDividedPowerPolynomialDividedPowers B Unit
+    DividedPowers (DividedPowers.dividedPowerPolynomialIdeal B.ideal Unit) :=
+  DividedPowers.setIndexedDividedPowerPolynomialDividedPowers B Unit
 
 /-- The divided power variable `z` of `B⟨z⟩`. -/
 public noncomputable abbrev oneVariableVariable : oneVariableDividedPowerPolynomial B :=
-  dividedPowerPolynomialVariable (B : Type u) ()
+  DividedPowers.dividedPowerPolynomialVariable (B : Type u) ()
 
 /-- The decomposition of `Ω¹_{B⟨z⟩/A,δ'}` supplied by the divided power polynomial formula,
 with the free summand written as `B⟨z⟩` rather than as `Unit →₀ B⟨z⟩`. -/
@@ -265,11 +266,11 @@ public noncomputable def dividedPowerPolynomialDzDecomposition :
 public theorem oneVariableCoefficient_universallyInjective :
     Stacks.UniversalInjectivity.LocalizationCriteria.UniversallyInjective.{v}
       (Algebra.linearMap (B : Type u) (oneVariableDividedPowerPolynomial B)) := by
-  have hr : (dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap ∘ₗ
+  have hr : (DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap ∘ₗ
       Algebra.linearMap (B : Type u) (oneVariableDividedPowerPolynomial B) =
       LinearMap.id := by
     refine LinearMap.ext fun b => ?_
-    change dividedPowerPolynomialAugmentation (B : Type u) Unit
+    change DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit
       (algebraMap (B : Type u) (oneVariableDividedPowerPolynomial B) b) = b
     rw [AlgHom.commutes]
     rfl
@@ -278,13 +279,13 @@ public theorem oneVariableCoefficient_universallyInjective :
     (fun f : (B : Type u) →ₗ[B] (B : Type u) => LinearMap.rTensor Q f) hr
   rw [LinearMap.rTensor_comp, LinearMap.rTensor_id] at h
   have hid : ∀ t,
-      LinearMap.rTensor Q (dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap
+      LinearMap.rTensor Q (DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap
         (LinearMap.rTensor Q
           (Algebra.linearMap (B : Type u) (oneVariableDividedPowerPolynomial B)) t) = t :=
     fun t => LinearMap.congr_fun h t
   intro x y hxy
   have h1 := congrArg
-    (LinearMap.rTensor Q (dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap) hxy
+    (LinearMap.rTensor Q (DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap) hxy
   rwa [hid, hid] at h1
 
 /-- The de Rham complex of a commutative ring over a base, as the data required for divided
@@ -307,23 +308,23 @@ public noncomputable def oneVariableExponentEquiv : (Unit →₀ ℕ) ≃ ℕ wh
 /-- The divided powers `z^[n]` of the variable form a basis of `B⟨z⟩` over `B`. -/
 public noncomputable def oneVariableMonomialBasis :
     Module.Basis ℕ (B : Type u) (oneVariableDividedPowerPolynomial B) :=
-  (dividedPowerPolynomialMonomialBasis (B : Type u) Unit).reindex oneVariableExponentEquiv
+  (DividedPowers.dividedPowerPolynomialMonomialBasis (B : Type u) Unit).reindex oneVariableExponentEquiv
 
 /-- The `n`-th vector of the monomial basis is the `n`-th divided power of the variable. -/
 public theorem oneVariableMonomialBasis_apply (n : ℕ) :
     oneVariableMonomialBasis B n =
       (oneVariableDividedPowers B).dpow n (oneVariableVariable B) := by
-  have hmon : dividedPowerPolynomialMonomial (B : Type u) (Finsupp.single () n) =
-      dividedPowerPolynomialVariableMonomial (B : Type u) () n :=
+  have hmon : DividedPowers.dividedPowerPolynomialMonomial (B : Type u) (Finsupp.single () n) =
+      DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type u) () n :=
     Finsupp.prod_single_index DividedPowerAlgebra.dp_zero
-  rw [setIndexedDividedPowerPolynomialDividedPowers_dpow_variable, oneVariableMonomialBasis,
-    Module.Basis.reindex_apply, dividedPowerPolynomialMonomialBasis_apply]
+  rw [DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable, oneVariableMonomialBasis,
+    Module.Basis.reindex_apply, DividedPowers.dividedPowerPolynomialMonomialBasis_apply]
   exact hmon
 
 /-- The zeroth divided power of the variable is `1`. -/
 public theorem oneVariableDpow_zero :
     (oneVariableDividedPowers B).dpow 0 (oneVariableVariable B) = 1 :=
-  (oneVariableDividedPowers B).dpow_zero (variable_mem_polynomialIdeal B ())
+  (oneVariableDividedPowers B).dpow_zero (DividedPowers.variable_mem_polynomialIdeal B ())
 
 /-- The universal divided power differential is additive. -/
 private theorem oneVariableDifferential_add (f g : oneVariableDividedPowerPolynomial B) :
@@ -370,7 +371,7 @@ public theorem oneVariableDifferentialsEquiv_dpow_succ (n : ℕ) :
         dividedPowerDifferential (A := A) (oneVariableDividedPowers B)
           (oneVariableVariable B) :=
     dividedPowerDifferential_dpow (A := A) (oneVariableDividedPowers B)
-      ⟨oneVariableVariable B, variable_mem_polynomialIdeal B ()⟩ n
+      ⟨oneVariableVariable B, DividedPowers.variable_mem_polynomialIdeal B ()⟩ n
   rw [h, map_smul, oneVariableDifferentialsEquiv_variable]
   exact Prod.ext (smul_zero _) (smul_eq_mul _ _ |>.trans (mul_one _))
 
@@ -545,7 +546,7 @@ end RelativePoincare
 
 section ModuleCategory
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- An `S`-module `X`, read as an object of the category of `R`-modules along an algebra map
 `R → S`.  The module structure is pinned to `RestrictScalars.module`, so that an `R`-linear map
@@ -576,7 +577,7 @@ end ModuleCategory
 
 section Homotopies
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 /-- A homotopy between two maps of `ℕ`-indexed cochain complexes, assembled from a degreewise
 family of maps lowering the degree by one together with the two homotopy identities. -/
@@ -609,7 +610,7 @@ end Homotopies
 
 section CochainComplexes
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.DeRham.DifferentialDescent
 
 variable {A B Omega : Type u} {M : Type w}
@@ -689,7 +690,7 @@ end CochainComplexes
 
 section Poincare
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.DeRham.DifferentialDescent
 
 variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B]
@@ -1036,19 +1037,19 @@ public theorem oneVariableTheta_apply (f : oneVariableDividedPowerPolynomial B) 
 
 /-- The augmentation of `B⟨z⟩` sends `z^[0] = 1` to `1`. -/
 private theorem oneVariableAugmentation_dpow_zero :
-    dividedPowerPolynomialAugmentation (B : Type u) Unit
+    DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit
         ((oneVariableDividedPowers B).dpow 0 (oneVariableVariable B)) = 1 := by
   rw [oneVariableDpow_zero, map_one]
 
 /-- The augmentation of `B⟨z⟩` kills every positive divided power of the variable. -/
 private theorem oneVariableAugmentation_dpow_succ (n : ℕ) :
-    dividedPowerPolynomialAugmentation (B : Type u) Unit
+    DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit
         ((oneVariableDividedPowers B).dpow (n + 1) (oneVariableVariable B)) = 0 := by
-  have hmon : dividedPowerPolynomialMonomial (B : Type u) (Finsupp.single () (n + 1)) =
-      dividedPowerPolynomialVariableMonomial (B : Type u) () (n + 1) :=
+  have hmon : DividedPowers.dividedPowerPolynomialMonomial (B : Type u) (Finsupp.single () (n + 1)) =
+      DividedPowers.dividedPowerPolynomialVariableMonomial (B : Type u) () (n + 1) :=
     Finsupp.prod_single_index DividedPowerAlgebra.dp_zero
-  rw [setIndexedDividedPowerPolynomialDividedPowers_dpow_variable, ← hmon,
-    augmentation_monomial]
+  rw [DividedPowers.setIndexedDividedPowerPolynomialDividedPowers_dpow_variable, ← hmon,
+    DividedPowers.augmentation_monomial]
   simp [Finsupp.single_eq_zero]
 
 /-- **Assumption (6) of Section 60.25 at `a = 1`, in sharp form.**  The difference
@@ -1058,11 +1059,11 @@ augmentation of `f`. -/
 public theorem oneVariable_sub_theta_partialZ (f : oneVariableDividedPowerPolynomial B) :
     f - oneVariableTheta B (oneVariablePartialZ A B f) =
       algebraMap (B : Type u) (oneVariableDividedPowerPolynomial B)
-        (dividedPowerPolynomialAugmentation (B : Type u) Unit f) := by
+        (DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit f) := by
   have key : LinearMap.id (R := (B : Type u)) (M := oneVariableDividedPowerPolynomial B) -
         (oneVariableTheta B).comp (oneVariablePartialZ A B) =
       (Algebra.linearMap (B : Type u) (oneVariableDividedPowerPolynomial B)).comp
-        (dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap := by
+        (DividedPowers.dividedPowerPolynomialAugmentation (B : Type u) Unit).toLinearMap := by
     refine (oneVariableMonomialBasis B).ext fun n => ?_
     simp only [LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply,
       oneVariableMonomialBasis_apply, Algebra.linearMap_apply, AlgHom.toLinearMap_apply]
@@ -1117,7 +1118,7 @@ end DividedPowerPolynomialExample
 
 section DividedPowerPolynomialHomotopyEquivalence
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.DeRham.DifferentialDescent
 
 variable (A : Type u) [CommRing A] (B : DividedPowerRing.{u}) [Algebra A B]
@@ -1157,3 +1158,4 @@ end DividedPowerPolynomialHomotopyEquivalence
 end Crystalline
 
 end
+end Stacks

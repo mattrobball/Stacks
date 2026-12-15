@@ -34,42 +34,45 @@ in affine schemes, so nothing is lost by working in schemes.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The canonical pullback map from global sections of a module to global sections of
 its pullback. -/
-noncomputable def pullbackGlobalSections {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (F : Y.Modules) : Γ(F, ⊤) ⟶ Γ((Scheme.Modules.pullback f).obj F, ⊤) :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app ⊤ ≫
-    ((Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom (by simp)).op
+noncomputable def pullbackGlobalSections {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (F : Y.Modules) : Γ(F, ⊤) ⟶ Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).app ⊤ ≫
+    ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).presheaf.map (eqToHom (by simp)).op
 
 /-- A member of a family of affine schemes, regarded as a scheme over the target. -/
-noncomputable def affineOver {I : Type w} (X : AffineScheme.{u})
-    (U : I → AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i : I) : Over X.obj :=
-  Over.mk (AffineScheme.forgetToScheme.map (f i))
+noncomputable def affineOver {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u})
+    (U : I → AlgebraicGeometry.AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i : I) : Over X.obj :=
+  Over.mk (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
 
 /-- The scheme-theoretic pairwise fibre product, regarded as a scheme over the target. -/
-noncomputable def pairwiseOver {I : Type w} (X : AffineScheme.{u})
-    (U : I → AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i j : I) : Over X.obj :=
-  Over.mk (pullback.fst (AffineScheme.forgetToScheme.map (f i))
-    (AffineScheme.forgetToScheme.map (f j)) ≫ AffineScheme.forgetToScheme.map (f i))
+noncomputable def pairwiseOver {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u})
+    (U : I → AlgebraicGeometry.AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i j : I) : Over X.obj :=
+  Over.mk (pullback.fst (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+    (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j)) ≫ AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
 
 /-- The first projection from a pairwise fibre product, as a morphism over the target. -/
-noncomputable def pairwiseFst {I : Type w} (X : AffineScheme.{u})
-    (U : I → AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i j : I) :
+noncomputable def pairwiseFst {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u})
+    (U : I → AlgebraicGeometry.AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i j : I) :
     pairwiseOver X U f i j ⟶ affineOver X U f i :=
-  Over.homMk (pullback.fst (AffineScheme.forgetToScheme.map (f i))
-    (AffineScheme.forgetToScheme.map (f j))) rfl
+  Over.homMk (pullback.fst (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+    (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j))) rfl
 
 /-- The second projection from a pairwise fibre product, as a morphism over the target. -/
-noncomputable def pairwiseSnd {I : Type w} (X : AffineScheme.{u})
-    (U : I → AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i j : I) :
+noncomputable def pairwiseSnd {I : Type w} (X : AlgebraicGeometry.AffineScheme.{u})
+    (U : I → AlgebraicGeometry.AffineScheme.{u}) (f : ∀ i, U i ⟶ X) (i j : I) :
     pairwiseOver X U f i j ⟶ affineOver X U f j :=
-  Over.homMk (pullback.snd (AffineScheme.forgetToScheme.map (f i))
-    (AffineScheme.forgetToScheme.map (f j))) pullback.condition.symm
+  Over.homMk (pullback.snd (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f i))
+    (AlgebraicGeometry.AffineScheme.forgetToScheme.map (f j))) pullback.condition.symm
 
 end AlgebraicGeometry
+end Stacks

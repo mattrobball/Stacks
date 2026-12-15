@@ -34,7 +34,7 @@ universe u
 /-- **Nakayama's lemma, globally.** If `N` is a submodule of a finite `R`-module `M` with
 `N + 𝔪 M = M` for every maximal ideal `𝔪`, then `N = M`. -/
 @[ega "III 7.6.11" "partial"]
-theorem Submodule.eq_top_of_forall_isMaximal_sup_smul_eq_top {R M : Type*} [CommRing R]
+theorem _root_.Stacks.Submodule.eq_top_of_forall_isMaximal_sup_smul_eq_top {R M : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [Module.Finite R M] (N : Submodule R M)
     (h : ∀ m : Ideal R, m.IsMaximal → N ⊔ m • (⊤ : Submodule R M) = ⊤) : N = ⊤ := by
   by_contra hN

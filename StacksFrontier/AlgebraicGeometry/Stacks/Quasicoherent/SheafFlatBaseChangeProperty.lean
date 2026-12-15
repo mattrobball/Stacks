@@ -102,9 +102,10 @@ base predicate implies it
 * [Stacks Project, Tag 076Z](https://stacks.math.columbia.edu/tag/076Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w m t
 
@@ -116,7 +117,7 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 section Predicate
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **Stacks 0762.** A presheaf of modules over the structure sheaf of a category fibred in
 groupoids *has the flat base change property* when, for every arrow `φ : x ⟶ y` of `𝒳` lying
@@ -167,7 +168,7 @@ theorem hasSheafFlatBaseChangeProperty_iff_isIso_presheafToSheaf [UnivLE.{u, m}]
       ∀ {x y : 𝒳} (φ : x ⟶ y), Flat (B.inclusion.map (p.map φ).left) →
         haveI : EssentiallySmall.{m}
             (SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) :=
-          essentiallySmall_trans_univLE inferInstance
+          CategoryTheory.essentiallySmall_trans_univLE inferInstance
         haveI := hasSheafifyEssentiallySmallSite.{_, _, _, _, m}
           (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
           AddCommGrpCat.{m}
@@ -179,7 +180,7 @@ theorem hasSheafFlatBaseChangeProperty_iff_isIso_presheafToSheaf [UnivLE.{u, m}]
     imp_congr_right fun _ => ?_
   have : EssentiallySmall.{m}
       (SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) :=
-    essentiallySmall_trans_univLE inferInstance
+    CategoryTheory.essentiallySmall_trans_univLE inferInstance
   have := hasSheafifyEssentiallySmallSite.{_, _, _, _, m}
     (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x)) AddCommGrpCat.{m}
   have : (SmallEtale.topology E (p.obj x).left.obj
@@ -234,7 +235,7 @@ end Predicate
 section Membership
 
 variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **Membership in `LQCoh^fbc(𝒪_𝒳)`** (Stacks, Section 0GQG): a presheaf of modules over the
 structure sheaf of a category fibred in groupoids, on its étale site, which is locally
@@ -318,3 +319,4 @@ end Rules
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

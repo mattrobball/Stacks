@@ -38,9 +38,10 @@ site — be read for another.
 * [Stacks Project, Tag 06UP](https://stacks.math.columbia.edu/tag/06UP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w₁ w₂ w₃ w₄
 
@@ -58,7 +59,7 @@ of `F(K)` are the images under `F` of those of `K`. -/
 theorem derivedCategoryB_mapDerivedCategory_obj (hF : ∀ M, P M → Q (F.obj M))
     {K : DerivedCategory A} (hK : derivedCategoryB P K) :
     derivedCategoryB Q (F.mapDerivedCategory.obj K) := fun n ↦
-  Q.prop_of_iso ((F.mapDerivedCategoryHomologyIso n).app K).symm (hF _ (hK n))
+  Q.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K).symm (hF _ (hK n))
 
 /-- The functor `D_P(A) ⥤ D_Q(B)` induced by an exact functor carrying `P` into `Q`. -/
 abbrev mapDerivedCategoryLift (hF : ∀ M, P M → Q (F.obj M)) :
@@ -70,7 +71,7 @@ abbrev mapDerivedCategoryLift (hF : ∀ M, P M → Q (F.obj M)) :
 theorem derivedCategoryB_mapDerivedCategory_obj_iff (hPQ : ∀ M, P M ↔ Q (F.obj M))
     (K : DerivedCategory A) :
     derivedCategoryB Q (F.mapDerivedCategory.obj K) ↔ derivedCategoryB P K :=
-  ⟨fun h n ↦ (hPQ _).2 (Q.prop_of_iso ((F.mapDerivedCategoryHomologyIso n).app K) (h n)),
+  ⟨fun h n ↦ (hPQ _).2 (Q.prop_of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F n)).app K) (h n)),
     derivedCategoryB_mapDerivedCategory_obj F P Q fun M ↦ (hPQ M).1⟩
 
 end Lift
@@ -172,3 +173,4 @@ end Transport
 end DerivedCategoryB
 
 end
+end Stacks

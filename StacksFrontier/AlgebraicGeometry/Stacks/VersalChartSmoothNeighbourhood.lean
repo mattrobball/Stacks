@@ -51,11 +51,13 @@ The equivalence of (1) and (4), with the converse implication, is
 * [Stacks Project, Tag 0DQZ](https://stacks.math.columbia.edu/tag/0DQZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 namespace CategoryTheory.Functor.TwoYoneda
+open scoped _root_.CategoryTheory.Functor
 
 universe v₁ v₂ u₁ u₂
 
@@ -64,7 +66,7 @@ variable {C : Type u₁} [Category.{v₁} C] {𝒮 : Type u₂} [Category.{v₂}
 /-- The choice of pullbacks underlying the 2-Yoneda 1-morphisms
 `CategoryTheory.Functor.TwoYoneda.liftBased` of a category fibred in groupoids: the pullback of
 `x` along `f : V ⟶ U` is the chosen lift of `x` at the object `f` of `Over U`. -/
-def choiceOfPullbacks (p : 𝒮 ⥤ C) (hp : p.IsFiberedInGroupoids) : p.ChoiceOfPullbacks where
+def choiceOfPullbacks (p : 𝒮 ⥤ C) (hp : (IsFiberedInGroupoids p)) : (ChoiceOfPullbacks p) where
   obj {_ U} f x :=
     haveI : p.IsHomLift f (chosenLift p hp U x (Over.mk f)).φ :=
       (chosenLift p hp U x (Over.mk f)).isStronglyCartesian.toIsHomLift
@@ -75,7 +77,7 @@ def choiceOfPullbacks (p : 𝒮 ⥤ C) (hp : p.IsFiberedInGroupoids) : p.ChoiceO
 
 /-- The 1-morphism attached to an object of a fibre by `choiceOfPullbacks` is, on the nose, the
 functor underlying the 2-Yoneda 1-morphism `CategoryTheory.Functor.TwoYoneda.liftBased`. -/
-theorem sliceFunctor_choiceOfPullbacks (p : 𝒮 ⥤ C) (hp : p.IsFiberedInGroupoids) {U : C}
+theorem sliceFunctor_choiceOfPullbacks (p : 𝒮 ⥤ C) (hp : (IsFiberedInGroupoids p)) {U : C}
     (x : p.Fiber U) :
     (choiceOfPullbacks p hp).sliceFunctor x = liftFunctor p hp U x :=
   rfl
@@ -118,7 +120,7 @@ versality at `u₀` by `Deformation.Artin.isVersalAt_iff_isSmooth_mapPredeformat
 2-Yoneda morphism of `x` being the slice functor of the choice of pullbacks
 `CategoryTheory.Functor.TwoYoneda.choiceOfPullbacks`. -/
 theorem isVersalAt_of_isRelativelySmooth_objectMorphism [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
     (hsm : IsRelativelySmooth B S hS
       (objectMorphism B S hS 𝒳 (Functor.Fiber.mk (a := x) rfl)))
     (u₀ : ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).left)
@@ -143,7 +145,7 @@ theorem isVersalAt_of_isRelativelySmooth_objectMorphism [IsLocallyNoetherian S]
   let : Algebra Λ (U.left.residueField u₀) := Deformation.Artin.chartResidueAlgebra iΛ U u₀ H
   have hcompat := Deformation.Artin.algebraMap_chartResidueAlgebra iΛ U u₀ H
   obtain ⟨t, ht⟩ := hcov
-  let c := Functor.TwoYoneda.choiceOfPullbacks 𝒳.val.p 𝒳.isFiberedInGroupoids
+  let c := CategoryTheory.Functor.TwoYoneda.choiceOfPullbacks 𝒳.val.p 𝒳.isFiberedInGroupoids
   have hκ := Deformation.Artin.residueFieldPoint_site_contains B S hS 𝒳.val.p x u₀
   rw [Deformation.Artin.isVersalAt_iff_isSmooth_mapPredeformationCategory B S hS 𝒳.val.p x iΛ
     𝒳.isFiberedInGroupoids c u₀ t ht hcompat
@@ -165,7 +167,7 @@ The point `u₀ = j u₀'` is a point of `U'` at which `x'` is versal by
 `AlgebraicGeometry.Stack.isVersalAt_of_isRelativelySmooth_objectMorphism`, and versality is
 unchanged by restriction to an open subscheme (`Deformation.Artin.isVersalAt_iff_restrict`). -/
 theorem isVersalAt_of_isRelativelySmooth_of_isOpenImmersion [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
     {U' : BigFppfOver B S hS} (x' : 𝒳.val.p.Fiber U') (ρ : x'.val ⟶ x)
     (hj : _root_.AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (𝒳.val.p.map ρ).left))
     (hsm : IsRelativelySmooth B S hS (objectMorphism B S hS 𝒳 x'))
@@ -220,7 +222,7 @@ the site by `AlgebraicGeometry.BigFppfOver.openSubObj`. If some restriction `x|_
 `x|_{U'} : (Sch/U')_{fppf} ⟶ 𝒳` is smooth, and `Spec κ(u₀) ⟶ S` is locally of finite type, then
 `x` is versal at `u₀`. -/
 theorem isVersalAt_of_isRelativelySmooth_openSubObj [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
     (V : (𝒳.val.p.obj x).left.obj.Opens)
     (x' : 𝒳.val.p.Fiber (BigFppfOver.openSubObj B S hS (𝒳.val.p.obj x) V)) (ρ : x'.val ⟶ x)
     (hρ : 𝒳.val.p.IsHomLift (BigFppfOver.openSubHom B S hS (𝒳.val.p.obj x) V) ρ)
@@ -250,7 +252,7 @@ of a category fibred in groupoids over the big fppf site of `S`, lying over `g :
 `x' : (Sch/U')_{fppf} ⟶ 𝒳` 2-isomorphic to the composite `U' → U → 𝒳` of `g` with `x`. This is
 `AlgebraicGeometry.Stack.objectMorphismFactorIso` with `x'` read in the fibre over a given `U'`. -/
 theorem nonempty_objectMorphism_iso_of_isHomLift
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     {U U' : BigFppfOver B S hS} (x : 𝒳.val.p.Fiber U) (x' : 𝒳.val.p.Fiber U')
     (g : U' ⟶ U) (ρ : x'.val ⟶ x.val) (hρ : 𝒳.val.p.IsHomLift g ρ) :
     Nonempty (objectMorphism B S hS 𝒳 x' ≅
@@ -265,7 +267,7 @@ big fppf site of a locally Noetherian scheme `S`, lying over `U`, and let `u₀ 
 with `Spec κ(u₀) ⟶ S` locally of finite type. If there is an open neighbourhood `U' ⊆ U` of
 `u₀` such that `x|_{U'} : U' → U → 𝒳` is smooth, then `x` is versal at `u₀`. -/
 theorem isVersalAt_of_exists_isRelativelySmooth_restrict [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)) (x : 𝒳.val.obj)
     (u₀ : ((𝒳.val.p ⋙ Over.post B.inclusion).obj x).left)
     (hft : LocallyOfFiniteType
       (((𝒳.val.p ⋙ Over.post B.inclusion).obj x).left.fromSpecResidueField u₀ ≫
@@ -278,7 +280,7 @@ theorem isVersalAt_of_exists_isRelativelySmooth_restrict [IsLocallyNoetherian S]
       (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x rfl := by
   obtain ⟨V, hu₀, hsm⟩ := h
   let g := BigFppfOver.openSubHom B S hS (𝒳.val.p.obj x) V
-  let c := Functor.TwoYoneda.choiceOfPullbacks 𝒳.val.p 𝒳.isFiberedInGroupoids
+  let c := CategoryTheory.Functor.TwoYoneda.choiceOfPullbacks 𝒳.val.p 𝒳.isFiberedInGroupoids
   let xf : 𝒳.val.p.Fiber (𝒳.val.p.obj x) := Functor.Fiber.mk (a := x) rfl
   have hρ : 𝒳.val.p.IsHomLift g (c.map g xf) := (c.isStronglyCartesian g xf).toIsHomLift
   obtain ⟨e⟩ := nonempty_objectMorphism_iso_of_isHomLift B S hS 𝒳 xf (c.obj g xf) g
@@ -289,3 +291,4 @@ theorem isVersalAt_of_exists_isRelativelySmooth_restrict [IsLocallyNoetherian S]
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

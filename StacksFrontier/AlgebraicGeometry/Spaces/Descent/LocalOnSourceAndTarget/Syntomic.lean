@@ -43,15 +43,17 @@ instances.
 * [Stacks Project, Tag 06FC](https://stacks.math.columbia.edu/tag/06FC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 06FC**, the syntomic case. Syntomicity of morphisms of algebraic spaces over `S`
 is smooth local on the source-and-target.
@@ -84,3 +86,4 @@ theorem isSyntomic_isSmoothLocalOnSourceAndTarget :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

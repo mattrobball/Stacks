@@ -56,7 +56,7 @@ instance `HasDerivedCategory.standard`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 open scoped ZeroObject
 
 namespace Stacks.Cohomology.PseudoCoherentTensor

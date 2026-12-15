@@ -83,7 +83,7 @@ public theorem isQuasicoherent_pushforwardAlgebra {X S : Scheme.{u}} (f : X ⟶ 
 quasi-coherent sheaves of commutative `𝒪_S`-algebras. This is the functor underlying the
 anti-equivalence of Stacks Tag 01SA. -/
 public noncomputable def affineQuasicoherentPushforwardFunctor (S : Scheme.{u}) :
-    (AffineOver S)ᵒᵖ ⥤ QuasicoherentAlgebra S :=
+    (AlgebraicGeometry.AffineOver S)ᵒᵖ ⥤ QuasicoherentAlgebra S :=
   ObjectProperty.lift _ (affinePushforwardAlgebraFunctor S) fun X ↦
     letI := X.unop.property
     isQuasicoherent_pushforwardAlgebra X.unop.obj.hom

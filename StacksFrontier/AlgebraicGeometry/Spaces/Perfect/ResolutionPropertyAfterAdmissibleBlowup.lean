@@ -22,4 +22,4 @@ This file registers it as Stacks 0GV5, with `add_to_stacks` since the declaratio
 -/
 
 add_to_stacks 0GV5
-  AlgebraicGeometry.Space.exists_isQuasiCompact_dense_isAdmissibleBlowup_hasResolutionProperty
+  Stacks.AlgebraicGeometry.Space.exists_isQuasiCompact_dense_isAdmissibleBlowup_hasResolutionProperty

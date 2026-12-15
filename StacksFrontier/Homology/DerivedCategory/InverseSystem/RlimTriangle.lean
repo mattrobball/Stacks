@@ -56,9 +56,10 @@ countable products (Stacks 07KC).
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory
 
 namespace Rlim
 
@@ -112,7 +113,7 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory Opposite
+open _root_.CategoryTheory Limits _root_.DerivedCategory Opposite
 
 set_option backward.isDefEq.respectTransparency false
 namespace Rlim
@@ -314,7 +315,7 @@ private lemma isDerivedLimit_of_isLimit_fan
     (hT : Triangle.mk p d δ ∈ distTriang D)
     (hd : ∀ n, d ≫ π n = π n - π (n + 1) ≫ F.map (homOfLE (Nat.le_succ n)).op)
     (e : Y ≅ X) :
-    ∃ _ : HasProduct (fun n : ℕ ↦ F.obj (op n)), IsDerivedLimit F Y := by
+    ∃ _ : HasProduct (fun n : ℕ ↦ F.obj (op n)), CategoryTheory.Pretriangulated.IsDerivedLimit F Y := by
   let : HasProduct (fun n : ℕ ↦ F.obj (op n)) := ⟨⟨_, hπ⟩⟩
   refine ⟨inferInstance, ?_⟩
   let eP : P ≅ ∏ᶜ (fun n : ℕ ↦ F.obj (op n)) :=
@@ -349,7 +350,7 @@ public theorem lim_hasRightDerivedFunctor_and_isDerivedLimit :
         (HomotopyCategory.quasiIso Rlim.InvSystemAb.{u} (ComplexShape.up ℤ)) ∧
       ∀ K : DerivedCategory Rlim.InvSystemAb.{u},
         ∃ _ : HasProduct fun n : ℕ => (derivedEvaluationSystem K).obj (Opposite.op n),
-          Pretriangulated.IsDerivedLimit (derivedEvaluationSystem K) (RF.obj K) := by
+          CategoryTheory.Pretriangulated.IsDerivedLimit (derivedEvaluationSystem K) (RF.obj K) := by
   obtain ⟨RF, α, hRF, _, _, _, hreplace, hcompute, _, _, hshort, _⟩ :=
     Rlim.lim_hasRightDerivedFunctor_and_computations.{u}
   refine ⟨RF, α, hRF, ?_⟩
@@ -372,13 +373,13 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory Limits DerivedCategory
+open _root_.CategoryTheory Limits _root_.DerivedCategory
 
 namespace Rlim
 
 universe v v' u u'
 
-noncomputable local instance : (lim : Functor Rlim.InvSystemAb Ab.{0}).Additive :=
+noncomputable local instance : (lim : CategoryTheory.Functor Rlim.InvSystemAb Ab.{0}).Additive :=
   Functor.additive_of_preserves_binary_products _
 
 noncomputable local instance : HasProductsOfShape ℕ (DerivedCategory Ab.{0}) :=
@@ -386,9 +387,9 @@ noncomputable local instance : HasProductsOfShape ℕ (DerivedCategory Ab.{0}) :
 
 private lemma derivedLimit_iso {D : Type u} [Category.{v} D] [HasZeroObject D] [HasShift D ℤ]
     [Preadditive D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    (F : Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj (Opposite.op n)]
-    (K L : D) (hK : Pretriangulated.IsDerivedLimit F K)
-    (hL : Pretriangulated.IsDerivedLimit F L) : Nonempty (K ≅ L) := by
+    (F : CategoryTheory.Functor ℕᵒᵖ D) [HasProduct fun n : ℕ => F.obj (Opposite.op n)]
+    (K L : D) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit F K)
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit F L) : Nonempty (K ≅ L) := by
   obtain ⟨aK, bK, hTK⟩ := hK
   obtain ⟨aL, bL, hTL⟩ := hL
   let P := ∏ᶜ fun n : ℕ => F.obj (Opposite.op n)
@@ -412,7 +413,7 @@ private lemma derivedLimit_iso {D : Type u} [Category.{v} D] [HasZeroObject D] [
   exact ⟨asIso f⟩
 
 private lemma map_pi_lift_comp_piComparison {A : Type u'} {D : Type u}
-    [Category.{v'} A] [Category.{v} D] (H : Functor D A) (X : ℕ → D)
+    [Category.{v'} A] [Category.{v} D] (H : CategoryTheory.Functor D A) (X : ℕ → D)
     [HasProduct X] [HasProduct fun n => H.obj (X n)] {Y : D} (w : ∀ n, Y ⟶ X n) :
     H.map (Pi.lift w) ≫ piComparison H X = Pi.lift fun n => H.map (w n) := by
   apply Pi.hom_ext
@@ -421,7 +422,7 @@ private lemma map_pi_lift_comp_piComparison {A : Type u'} {D : Type u}
 
 private lemma map_pi_lift_sub_comp_piComparison {A : Type u'} {D : Type u}
     [Category.{v'} A] [Preadditive A] [Category.{v} D] [Preadditive D]
-    (H : Functor D A) [H.Additive] (X : ℕ → D)
+    (H : CategoryTheory.Functor D A) [H.Additive] (X : ℕ → D)
     [HasProduct X] [HasProduct fun n => H.obj (X n)] (τ : ∀ n, X (n + 1) ⟶ X n) :
     H.map (Pi.lift fun n => Pi.π X n - Pi.π X (n + 1) ≫ τ n) ≫ piComparison H X =
       piComparison H X ≫ Pi.lift fun n => Pi.π (fun n => H.obj (X n)) n -
@@ -436,11 +437,11 @@ private lemma map_pi_lift_sub_comp_piComparison {A : Type u'} {D : Type u}
 private lemma isDerivedLimit_of_iso {D : Type u} [Category.{v} D]
     [HasZeroObject D] [HasShift D ℤ] [Preadditive D]
     [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
-    (E E' : Functor ℕᵒᵖ D)
+    (E E' : CategoryTheory.Functor ℕᵒᵖ D)
     [HasProduct fun n : ℕ => E.obj (Opposite.op n)]
     [HasProduct fun n : ℕ => E'.obj (Opposite.op n)] (e : E' ≅ E)
-    (K : D) (hK : Pretriangulated.IsDerivedLimit E' K) :
-    Pretriangulated.IsDerivedLimit E K := by
+    (K : D) (hK : CategoryTheory.Pretriangulated.IsDerivedLimit E' K) :
+    CategoryTheory.Pretriangulated.IsDerivedLimit E K := by
   obtain ⟨a, b, hT⟩ := hK
   let P' := ∏ᶜ fun n : ℕ => E'.obj (Opposite.op n)
   let P := ∏ᶜ fun n : ℕ => E.obj (Opposite.op n)
@@ -489,20 +490,20 @@ For every `p`, the defining product triangle of `K` induces the canonical short 
 specified by the connecting morphism and the map from `K` to the product, respectively. -/
 @[stacks 08U5]
 public theorem derivedLimit_iso_rightDerivedLimit_and_homology_shortExact
-(E : Functor ℕᵒᵖ (DerivedCategory Ab.{0})) :
-    let F : Functor Rlim.InvSystemAb Ab.{0} := lim
-    ∃ (RF : Functor (DerivedCategory Rlim.InvSystemAb) (DerivedCategory Ab.{0}))
+(E : CategoryTheory.Functor ℕᵒᵖ (DerivedCategory Ab.{0})) :
+    let F : CategoryTheory.Functor Rlim.InvSystemAb Ab.{0} := lim
+    ∃ (RF : CategoryTheory.Functor (DerivedCategory Rlim.InvSystemAb) (DerivedCategory Ab.{0}))
       (α : F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
         DerivedCategory.Qh ⋙ RF),
       RF.IsRightDerivedFunctor α
           (HomotopyCategory.quasiIso Rlim.InvSystemAb (ComplexShape.up ℤ)) ∧
-        (∃ K : DerivedCategory Ab.{0}, Pretriangulated.IsDerivedLimit E K) ∧
+        (∃ K : DerivedCategory Ab.{0}, CategoryTheory.Pretriangulated.IsDerivedLimit E K) ∧
         (∃ (M : DerivedCategory Stacks.InverseSystem.AbelianGroupDerivedLift.AbN)
           (ψ : ∀ n, (Stacks.InverseSystem.AbelianGroupDerivedLift.evD n).obj M ≅ E.obj n),
           ∀ ⦃a b : ℕᵒᵖ⦄ (f : a ⟶ b),
             (Stacks.InverseSystem.AbelianGroupDerivedLift.evTrans f).app M ≫ (ψ b).hom = (ψ a).hom ≫
               E.map f) ∧
-        ∀ (K : DerivedCategory Ab.{0}), Pretriangulated.IsDerivedLimit E K →
+        ∀ (K : DerivedCategory Ab.{0}), CategoryTheory.Pretriangulated.IsDerivedLimit E K →
         (∀ (M : DerivedCategory Stacks.InverseSystem.AbelianGroupDerivedLift.AbN)
             (ψ : ∀ n, (Stacks.InverseSystem.AbelianGroupDerivedLift.evD n).obj M ≅ E.obj n),
             (∀ ⦃a b : ℕᵒᵖ⦄ (f : a ⟶ b),
@@ -559,7 +560,7 @@ public theorem derivedLimit_iso_rightDerivedLimit_and_homology_shortExact
                     hKernel ≫ eLim.inv
                 ∃ w : i ≫ q = 0, (ShortComplex.mk i q w).ShortExact := by
   obtain ⟨RF, α, hRF, hRF_lim⟩ := Rlim.lim_hasRightDerivedFunctor_and_isDerivedLimit
-  refine ⟨RF, α, hRF, Pretriangulated.exists_isDerivedLimit E,
+  refine ⟨RF, α, hRF, CategoryTheory.Pretriangulated.exists_isDerivedLimit E,
     Stacks.InverseSystem.AbelianGroupDerivedLift.exists_lift_of_inverseSystem E, ?_⟩
   intro K hK
   constructor
@@ -652,3 +653,4 @@ public theorem derivedLimit_iso_rightDerivedLimit_and_homology_shortExact
 end Rlim
 
 end
+end Stacks

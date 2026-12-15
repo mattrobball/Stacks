@@ -78,15 +78,17 @@ a morphism equal to a composite.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The universe lift of an algebraic space -/
 
@@ -326,7 +328,7 @@ induces a morphism of sites
   reductions, which Stacks 0AIN supplies"]
 theorem spacesBaseChange_isMorphismOfSites (RX : Reduction B S hS X)
     (RY : Reduction B S hS Y) (f : X ⟶ Y) :
-    (RX.spacesBaseChange RY f).functor.IsMorphismOfSites RY.spacesEtaleTopology
+    (CategoryTheory.Functor.IsMorphismOfSites (RX.spacesBaseChange RY f).functor RY.spacesEtaleTopology)
       RX.spacesEtaleTopology :=
   Space.spacesBaseChange_isMorphismOfSites B S hS (RX.map RY f)
 
@@ -438,17 +440,18 @@ noncomputable def yonedaSpaceCompLiftSheafFunctorIsoUliftYoneda :
 of `S` is the sheafified Yoneda embedding `U ↦ h_U^#`, naturally in `U`. -/
 noncomputable def yonedaSpaceCompLiftSheafFunctorIsoSheafifiedYoneda :
     schemeSpaceFunctor B S hS ⋙ liftSheafFunctor B S hS ≅
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS) :=
   yonedaSpaceCompLiftSheafFunctorIsoUliftYoneda B S hS ≪≫
-    (Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
+    (CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' (BigFppfOver.topology B S hS)).symm
 
 /-- The universe lift of the algebraic space represented by `U` is the sheafified representable
 `h_U^#`. -/
 noncomputable def liftSheafYonedaSpaceIsoSheafifiedYoneda (U : BigFppfOver B S hS) :
     liftSheaf B S hS ((schemeSpaceFunctor B S hS).obj U) ≅
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U :=
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj U :=
   (yonedaSpaceCompLiftSheafFunctorIsoSheafifiedYoneda B S hS).app U
 
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

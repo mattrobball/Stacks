@@ -100,14 +100,16 @@ against `Φ_K`.
 * [Stacks Project, Tag 0CYN](https://stacks.math.columbia.edu/tag/0CYN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProperSupportCoherent
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -116,21 +118,21 @@ attribute [local instance 100000] HasDerivedCategory.standard
 /-- **Every closed subset of the source of a proper morphism is proper over the target.** The
 reduced induced closed subscheme on such a subset maps to the source by a closed immersion,
 which is proper, and a composition of proper morphisms is proper. -/
-theorem isProperOver_of_isProper {Z W : Scheme.{u}} (p : Z ⟶ W) [IsProper p] (T : Closeds Z) :
+theorem isProperOver_of_isProper {Z W : AlgebraicGeometry.Scheme.{u}} (p : Z ⟶ W) [AlgebraicGeometry.IsProper p] (T : Closeds Z) :
     IsProperOver p T := by
-  change IsProper ((Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ p)
+  change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal T).subschemeι ≫ p)
   infer_instance
 
 /-! ### The Fourier-Mukai setting -/
 
-variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
+variable {S X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
 
 /-- **[Stacks, Tag 0FYU], the final assertion.** If `X ⟶ S` is proper then so is the second
 projection `pr₂ : X ×_S Y ⟶ Y`, being its base change, and therefore every closed subset of
 `X ×_S Y` is proper over `Y`. In particular the support condition on the cohomology sheaves of
 the kernel, which each of the four conditions of the tag makes, holds automatically. -/
-theorem isProperOver_pullbackSnd_of_isProper [IsProper f]
-    (T : Closeds (Limits.pullback f g : Scheme.{u})) :
+theorem isProperOver_pullbackSnd_of_isProper [AlgebraicGeometry.IsProper f]
+    (T : Closeds (Limits.pullback f g : AlgebraicGeometry.Scheme.{u})) :
     IsProperOver (Limits.pullback.snd f g) T :=
   isProperOver_of_isProper _ T
 
@@ -173,8 +175,8 @@ theorem isLE_fourierMukaiTensor (K : DerivedCategory (Limits.pullback f g).Modul
 
 section FiniteType
 
-variable [IsNoetherian S] [LocallyOfFiniteType f] [QuasiCompact f]
-  [LocallyOfFiniteType g] [QuasiCompact g]
+variable [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+  [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
 
 /-! ### Coherence of the cohomology of the kernel tensor
 
@@ -195,24 +197,24 @@ cohomology sheaves along the way is [Stacks, Tag 08DW] part (1) for the pullback
 theorem isCoherent_homology_fourierMukaiTensor
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBMinus
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (M : DerivedCategory X.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => F.IsCoherent) M)
+    (hM : DerivedCategoryB.derivedCategoryBMinus (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M)
     (i : ℤ) :
-    ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj
-        ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M))).IsCoherent := by
-  have hXN : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  have hYN : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
-  have hPN : IsNoetherian (Limits.pullback f g) :=
+    (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules i).obj
+        ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)))) := by
+  have hXN : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have hYN : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have hPN : AlgebraicGeometry.IsNoetherian (Limits.pullback f g) :=
     isNoetherian_of_locallyOfFiniteType (Limits.pullback.snd f g)
   -- Pseudo-coherence and quasi-coherence of the cohomology of the two factors, by Tag 08E8.
-  have hfactor : ∀ (Z : Scheme.{u}) [IsNoetherian Z] (N : DerivedCategory Z.Modules),
-      DerivedCategoryB.derivedCategoryBMinus (fun F : Z.Modules => F.IsCoherent) N →
+  have hfactor : ∀ (Z : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian Z] (N : DerivedCategory Z.Modules),
+      DerivedCategoryB.derivedCategoryBMinus (fun F : Z.Modules => (Root.SheafOfModules.IsCoherent F)) N →
         RingedSpace.IsPseudoCoherent (X := Z.toRingedSpace) N ∧
           ∀ j : ℤ, ((DerivedCategory.homologyFunctor Z.Modules j).obj N).IsQuasicoherent :=
     fun Z _ N ⟨hNb, hNc⟩ =>
       ⟨TorFormula.isPseudoCoherent_of_isBoundedAbove_of_isCoherent_homology Z N hNb hNc,
-        fun j => have := hNc j; _root_.isQuasicoherent_of_isCoherent _⟩
+        fun j => have := hNc j; isQuasicoherent_of_isCoherent _⟩
   obtain ⟨hMpc, hMq⟩ := hfactor X M hM
   obtain ⟨hKpc, hKq⟩ := hfactor _ K hK
   -- Pseudo-coherence of the derived pullback, by Tag 09U7.
@@ -266,44 +268,44 @@ the hypothesis `hGE`. The hypothesis `haff` is this library's named form of
 theorem derivedCategoryBBounded_fourierMukai_of_isProperOver_supp
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (M : DerivedCategory X.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) M)
+    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M)
     (d : ℤ) (hGE : ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)).IsGE d)
     (hsupp : ∀ (j : ℤ) (hcl : IsClosed (SheafOfModules.supp
       ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
         ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M))))),
       IsProperOver (Limits.pullback.snd f g) ⟨_, hcl⟩)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => (Root.SheafOfModules.IsCoherent N))
       ((fourierMukai f g K).obj M) := by
-  have hYN : IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
+  have hYN : AlgebraicGeometry.IsNoetherian Y := isNoetherian_of_locallyOfFiniteType g
   obtain ⟨⟨hKlo, b, hKhi⟩, hKc⟩ := hK
   obtain ⟨⟨hMlo, c, hMhi⟩, hMc⟩ := hM
   have hKLE : K.IsLE b := (DerivedCategory.isLE_iff K b).2 fun j hj => hKhi j hj
   have hMLE : M.IsLE c := (DerivedCategory.isLE_iff M c).2 fun j hj => hMhi j hj
-  have hcoh : ∀ j : ℤ, ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
-      ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M))).IsCoherent := fun j =>
+  have hcoh : ∀ j : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor (Limits.pullback f g).Modules j).obj
+      ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)))) := fun j =>
     isCoherent_homology_fourierMukaiTensor f g K ⟨⟨b, hKhi⟩, hKc⟩ M ⟨⟨c, hMhi⟩, hMc⟩ j
   have hLE := isLE_fourierMukaiTensor f g K M c b
     (isLE_fourierMukaiPullback f g M c hMLE) hKLE
   exact derivedCategoryBBounded_derivedPushforward_of_isProperOver_supp (Limits.pullback.snd f g)
     _ hcoh (fun j => hsupp j _) haff d (c + b) hGE hLE
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- **[Stacks, Tag 0FYU] for a proper `X ⟶ S`, the part of the proof common to its four
 conditions.** When `X ⟶ S` is proper the support hypothesis of the tag is automatic, by
 `isProperOver_pullbackSnd_of_isProper`, so the only thing the four conditions are still needed
 for is the bound below on `L pr_1^* M ⊗^𝐋_{𝒪_{X ×_S Y}} K`. -/
-theorem derivedCategoryBBounded_fourierMukai_of_isProper [IsProper f]
+theorem derivedCategoryBBounded_fourierMukai_of_isProper [AlgebraicGeometry.IsProper f]
     (K : DerivedCategory (Limits.pullback f g).Modules)
     (hK : DerivedCategoryB.derivedCategoryBBounded
-      (fun F : (Limits.pullback f g).Modules => F.IsCoherent) K)
+      (fun F : (Limits.pullback f g).Modules => (Root.SheafOfModules.IsCoherent F)) K)
     (M : DerivedCategory X.Modules)
-    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => F.IsCoherent) M)
+    (hM : DerivedCategoryB.derivedCategoryBBounded (fun F : X.Modules => (Root.SheafOfModules.IsCoherent F)) M)
     (d : ℤ) (hGE : ((fourierMukaiTensor f g K).obj ((fourierMukaiPullback f g).obj M)).IsGE d)
     (haff : AlgebraicGeometry.ProperCoherentImage.HigherDirectImageIsCoherentOverAffineBase.{u}) :
-    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => N.IsCoherent)
+    DerivedCategoryB.derivedCategoryBBounded (fun N : Y.Modules => (Root.SheafOfModules.IsCoherent N))
       ((fourierMukai f g K).obj M) :=
   derivedCategoryBBounded_fourierMukai_of_isProperOver_supp f g K hK M hM d hGE
     (fun _ hcl => isProperOver_pullbackSnd_of_isProper f g ⟨_, hcl⟩) haff
@@ -313,3 +315,4 @@ end FiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

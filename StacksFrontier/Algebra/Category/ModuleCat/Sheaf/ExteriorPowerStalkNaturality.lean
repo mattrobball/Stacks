@@ -57,13 +57,15 @@ heartbeat budget is needed.
 * [Stacks Project, Tag 01CG](https://stacks.math.columbia.edu/tag/01CG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {X : TopCat.{u}} {R : X.Presheaf CommRingCat.{u}}
   {F F' : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})} (x : X)
@@ -144,9 +146,9 @@ power of `ψ : F ⟶ F'`, then on stalks `g` is `⋀ⁿ` of the stalk map of `ψ
 theorem extPowStalkEquivOfStalkIso_naturality (n : ℕ) (ψ : F ⟶ F')
     {Q Q' : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u})}
     (φ : extPow n F ⟶ Q)
-    (hφ : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((toPresheaf _).map φ)))
+    (hφ : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((_root_.PresheafOfModules.toPresheaf _).map φ)))
     (φ' : extPow n F' ⟶ Q')
-    (hφ' : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((toPresheaf _).map φ')))
+    (hφ' : IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map ((_root_.PresheafOfModules.toPresheaf _).map φ')))
     (g : Q ⟶ Q') (hg : extPowMap n ψ ≫ φ' = φ ≫ g)
     (q : ↑(TopCat.Presheaf.stalk Q.presheaf x)) :
     extPowStalkEquivOfStalkIso F' x n φ' hφ' (stalkMapL x g q) =
@@ -170,12 +172,13 @@ end PresheafOfModules
 /-! ### The sheaf-level naturality square -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
-open CategoryTheory.Sheaf SheafOfModules.SymPresentation
+open _root_.CategoryTheory.Sheaf SheafOfModules.SymPresentation
 
 variable {Y : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥Y) CommRingCat.{u}}
-  {M M' : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)}
-  {A B : GradedAlgebra.{u, u} (toRingCat (Opens.grothendieckTopology ↥Y) Osharp)}
+  {M M' : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)}
+  {A B : GradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥Y) Osharp)}
   {gen : M ⟶ A.piece 1} {gen' : M' ⟶ B.piece 1}
   (hA : GradedAlgebra.IsExteriorAlgebra A gen) (hB : GradedAlgebra.IsExteriorAlgebra B gen')
   (f : M ⟶ M')
@@ -200,3 +203,4 @@ theorem exteriorPowerStalkEquiv_naturality (n : ℕ) (y : ↥Y)
 end SheafOfModules
 
 end
+end Stacks

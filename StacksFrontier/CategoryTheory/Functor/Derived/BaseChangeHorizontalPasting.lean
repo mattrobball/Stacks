@@ -211,7 +211,7 @@ lemma homotopySquareIso_horizontal_paste {cA : a₁ ⋙ a₂ ≅ a} {cB : b₁ �
       (homotopySquareIso c e₂) (homotopySquareIso c e) := by
   intro X
   obtain ⟨X, rfl⟩ := HomotopyCategory.quotient_obj_surjective X
-  simp only [homotopySquareIso_hom_app, mapHomotopyCategoryCompIso_hom_app,
+  simp only [homotopySquareIso_hom_app, CategoryTheory.mapHomotopyCategoryCompIso_hom_app,
     HomotopyCategory.quotient_obj_as]
   change (HomotopyCategory.quotient C₆ c).map
         ((NatTrans.mapHomologicalComplex cB.hom c).app ((v₁.mapHomologicalComplex c).obj X)) ≫

@@ -33,17 +33,19 @@ discharges them and records the tag.
 * [Stacks Project, Tag 0E1E](https://stacks.math.columbia.edu/tag/0E1E)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.ProperFlatStein
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0E0S, read on global functions over an affine base.**  For `g : P ⟶ h_U` proper, flat,
 finitely presented, with geometrically reduced and connected geometric fibres, pulling back along
@@ -51,7 +53,7 @@ finitely presented, with geometrically reduced and connected geometric fibres, p
 theorem bijective_pullbackToGlobalFunctions_of_properFlatStructureSharp
     (hpush : StructureSharpOfGeometricFibresInput B S hS)
     {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hP : IsAlgebraicSpace B S hS P)
-    (U : BigFppfOver B S hS) (_hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (U : BigFppfOver B S hS) (_hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (g : P ⟶ yoneda.obj U) (hgp : IsProper B S hS g) (hgfl : IsFlat B S hS g)
     (hgfp : IsFinitePresentation B S hS g)
     (hgred : ∀ z, IsGeometricallyReducedFibreAt B S hS g hP (isAlgebraicSpace_yoneda B S hS U) z)
@@ -62,17 +64,17 @@ theorem bijective_pullbackToGlobalFunctions_of_properFlatStructureSharp
   have hU := isAlgebraicSpace_yoneda B S hS U
   let G : (⟨P, hP⟩ : AlgebraicSpaces B S hS) ⟶ schemeSpace U := ObjectProperty.homMk g
   have hred' : ∀ y : GeometricPoint B S hS (yoneda.obj U),
-      HasEtaleLocalProperty B (Spec (.of y.val.carrier)) y.val.contained
+      HasEtaleLocalProperty B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (fibreOverFieldValuedPoint B S hS g y.val)
-        (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := fun y =>
+        (fun T : AlgebraicGeometry.Scheme.{u} => _root_.AlgebraicGeometry.IsReduced T) := fun y =>
     (isGeometricallyReducedFibreAt_iff_forall_isReduced B S hS g hP hU y.image).1 (hgred _) y.val
       rfl
   have hconn' : ∀ y : GeometricPoint B S hS (yoneda.obj U),
-      ConnectedPoints B (Spec (.of y.val.carrier)) y.val.contained
+      ConnectedPoints B (AlgebraicGeometry.Spec (.of y.val.carrier)) y.val.contained
         (fibreOverFieldValuedPoint B S hS g y.val) := fun y =>
     (connectedPoints_fibreOverFieldValuedPoint_iff B S hS hP hU g y.val).2 (hgconn y)
   have hid : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj U)) := by
     have := isMultiplicative_presheaf_etale B S hS
     exact MorphismProperty.id_mem _ _
@@ -117,3 +119,4 @@ theorem isFinite_and_isEtale_normalizationInQcqsHom_of_inputs
 end AlgebraicGeometry.Space.ProperFlatStein
 
 end
+end Stacks

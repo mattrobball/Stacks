@@ -55,13 +55,15 @@ genus-zero clause of a rational tail as a vanishing theorem, and it is not the s
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The first cohomology of the structure sheaf of a scheme of genus zero, proper over its
 ground field, vanishes**, in the `AlgebraicGeometry.cohomologyOverField` presentation.
@@ -71,9 +73,9 @@ The genus is the `Module.finrank` of this very module, transported along
 field base makes it finite-dimensional, and a finite-dimensional space whose `finrank` is zero
 is a subsingleton. -/
 public theorem isZero_cohomologyOverField_unit_one_of_genus_eq_zero (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hgenus : genus f = 0) :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hgenus : genus f = 0) :
     Limits.IsZero (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) := by
-  have hcoh : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
+  have hcoh : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf)) :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   have hfin : FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
@@ -93,8 +95,8 @@ ground field, vanishes**, as the first right derived functor of evaluation on `X
 `AlgebraicGeometry.cohomologyOverField` is a restriction of scalars of this module, and a
 restriction of scalars does not change the underlying type. -/
 public theorem isZero_rightDerived_evaluation_unit_one_of_genus_eq_zero (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (hgenus : genus f = 0) :
-    Limits.IsZero (((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hgenus : genus f = 0) :
+    Limits.IsZero (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived
       1).obj (SheafOfModules.unit X.ringCatSheaf)) := by
   have hs : Subsingleton (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) 1) :=
     ModuleCat.subsingleton_of_isZero
@@ -106,8 +108,8 @@ public theorem isZero_rightDerived_evaluation_unit_one_of_genus_eq_zero (k : Typ
 
 This is the form in which the genus-zero clause of a rational tail ([Stacks, Tag 0E3H]) is
 consumed by the higher-direct-image vanishing results. -/
-public theorem isZero_Hgroup_unit_one_of_genus_eq_zero (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hgenus : genus f = 0) :
+public theorem isZero_Hgroup_unit_one_of_genus_eq_zero (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hgenus : genus f = 0) :
     Limits.IsZero (Hgroup X.ringCatSheaf ⊤ 1 (SheafOfModules.unit X.ringCatSheaf)) :=
   (Stacks.Cohomology.CechAcyclic.isZero_rightDerived_evaluation_iff_isZero_Hgroup
       X.ringCatSheaf ⊤ 1 (SheafOfModules.unit X.ringCatSheaf)).1
@@ -116,3 +118,4 @@ public theorem isZero_Hgroup_unit_one_of_genus_eq_zero (k : Type u) [Field k] {X
 end AlgebraicGeometry
 
 end
+end Stacks

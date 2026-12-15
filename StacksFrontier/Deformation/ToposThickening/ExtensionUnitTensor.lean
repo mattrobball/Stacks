@@ -78,9 +78,10 @@ calculation is written with them; the same device is used in
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 open scoped TensorProduct
 
@@ -166,3 +167,4 @@ theorem unit_comp_restrictExtensionIsoTensorRight
 end Deformation.ComplexLift
 
 end
+end Stacks

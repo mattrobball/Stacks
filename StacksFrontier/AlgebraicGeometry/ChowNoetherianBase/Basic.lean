@@ -281,13 +281,13 @@ theorem exists_chart_of_image {X S P : Scheme.{u}} (f : X ⟶ S) (q : P ⟶ S) [
 A separated finite-type morphism to a Noetherian scheme has a proper surjective modification
 immersed in a projective space over the base, and the modification is an isomorphism over a
 dense open subscheme. -/
-theorem nonempty_chowDiagram {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
+theorem nonempty_chowDiagram {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [IsSeparated f]
     [LocallyOfFiniteType f] [QuasiCompact f] (hinput : HasAffineProjectiveImmersion S) :
     Nonempty (ChowDiagram f) := by
   classical
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace X := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsNoetherian X := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   obtain ⟨F, U, hAffine, hcover, hSubset, hdense⟩ :=
     exists_finite_dense_affine_open_cover (X := X)
   have : NoetherianSpace U.toScheme := U.ι.isOpenEmbedding.isInducing.noetherianSpace
@@ -361,7 +361,7 @@ Noetherian base it follows from the affine input alone.
 
 Composing with `AlgebraicGeometry.HasChowModification.of_isClosedImmersion` is the opening
 reduction of Tag 0202. -/
-theorem hasChowModification {X S : Scheme.{u}} (f : X ⟶ S) [IsNoetherian S] [IsSeparated f]
+theorem hasChowModification {X S : Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsNoetherian S] [IsSeparated f]
     [LocallyOfFiniteType f] [QuasiCompact f] (hinput : HasAffineProjectiveImmersion S) :
     HasChowModification f := by
   obtain ⟨m⟩ := nonempty_chowDiagram f hinput

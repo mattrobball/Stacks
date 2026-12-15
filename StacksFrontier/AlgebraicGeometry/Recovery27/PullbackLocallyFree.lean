@@ -32,6 +32,7 @@ image uses that the inverse-image functor on opens preserves finite limits.
 * [Stacks Project, Tag 089S](https://stacks.math.columbia.edu/tag/089S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite
@@ -41,6 +42,7 @@ attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardCont
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 open Limits TopologicalSpace
 
@@ -179,3 +181,4 @@ public theorem exists_localGeneratorsData_pullback {X Y : TopCat.{u}} (f : X ⟶
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

@@ -39,7 +39,7 @@ the axiom (A8) of Weil Cohomology Theories, Section 0FID, in the form used in Se
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 open Stacks.WeilCohomology Stacks.WeilCohomology.SmoothProjectiveScheme
-open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange AlgebraicGeometry.ProperSmoothDeRham
+open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange _root_.Stacks.AlgebraicGeometry.ProperSmoothDeRham
 open Stacks.Cohomology.GlobalKunneth (baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (sectionsComplex globalClass)
 open scoped Stacks.StandardDerivedModel
@@ -56,12 +56,12 @@ variable {X S : Scheme.{u}} (p : X ⟶ S)
 multiple of the unit. -/
 theorem bijective_smul_one_formsZero (U : (X.Opens)ᵒᵖ) :
     Function.Bijective (fun r : X.sheaf.obj.obj U =>
-      r • (Scheme.Hom.deRhamAlgebras p).exterior.one.eval U) := by
+      r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p).exterior.one.eval U) := by
   refine ⟨fun r s hrs => ?_, fun x =>
-    (Scheme.Hom.deRhamAlgebras p).exists_exterior_eq_smul_one U x⟩
-  have h := congrArg ((Scheme.Hom.deRhamAlgebras p).exteriorPieceZeroIsoUnit.hom.val.app U) hrs
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p).exists_exterior_eq_smul_one U x⟩
+  have h := congrArg ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p).exteriorPieceZeroIsoUnit.hom.val.app U) hrs
   rw [map_smul, map_smul] at h
-  simp only [(Scheme.Hom.deRhamAlgebras p).exteriorPieceZeroIsoUnit_one U] at h
+  simp only [(AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p).exteriorPieceZeroIsoUnit_one U] at h
   have h' : r * 1 = s * 1 := h
   simpa using h'
 
@@ -83,15 +83,15 @@ variable {X X' S S' : Scheme.{u}} (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S)
 /-- The canonical map of de Rham complexes in degree `0` on global sections sends `r · 1` to
 `g'^♯(r) · 1`. -/
 theorem deRhamFormsPushforwardHom_zero_top_smul_one (r : X.sheaf.obj.obj (op ⊤)) :
-    ((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)
-        (r • (Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤)) =
+    ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)
+        (r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤)) =
       (show X'.sheaf.obj.obj (op ⊤) from (g'.app ⊤).hom r) •
-        (Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤) := by
-  refine (Scheme.Hom.deRhamFormsPushforwardHom_smul g' f f' g w 0 (op ⊤) r _).trans ?_
-  have h1 : ((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)
-      ((Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤)) =
-        (Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤) :=
-    (Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).map_one (op ⊤)
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤) := by
+  refine (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom_smul g' f f' g w 0 (op ⊤) r _).trans ?_
+  have h1 : ((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)
+      ((AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤)) =
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤) :=
+    (AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).map_one (op ⊤)
   rw [h1]
   rfl
 
@@ -99,12 +99,12 @@ theorem deRhamFormsPushforwardHom_zero_top_smul_one (r : X.sheaf.obj.obj (op ⊤
 `g'^♯ : Γ(X, 𝒪_X) ⟶ Γ(X', 𝒪_{X'})` is bijective. -/
 theorem bijective_deRhamFormsPushforwardHom_zero_top (h : Function.Bijective (g'.app ⊤).hom) :
     Function.Bijective
-      (((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)) := by
-  have e : (((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)) ∘
+      (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)) := by
+  have e : (((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)) ∘
       (fun r : X.sheaf.obj.obj (op ⊤) =>
-        r • (Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤)) =
+        r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f).exterior.one.eval (op ⊤)) =
       (fun r : X'.sheaf.obj.obj (op ⊤) =>
-        r • (Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤)) ∘ (g'.app ⊤).hom :=
+        r • (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras f').exterior.one.eval (op ⊤)) ∘ (g'.app ⊤).hom :=
     funext fun r => deRhamFormsPushforwardHom_zero_top_smul_one (g' := g') (f' := f') (f := f)
       (g := g) (w := w) r
   exact bijective_of_comp_eq_comp e (bijective_smul_one_formsZero f (op ⊤))
@@ -129,7 +129,7 @@ theorem bijective_deRhamPushforwardInt_zero_top (h : Function.Bijective (g'.app 
     rw [deRhamPushforwardInt_f g' f' f g w 0]
     rfl
   have hmid : ⇑((formsPushforward g' f' f g w 0).val.app (op ⊤)) =
-      ⇑(((Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)) :=
+      ⇑(((AlgebraicGeometry.Scheme.Hom.deRhamFormsPushforwardHom g' f f' g w).app 0).val.app (op ⊤)) :=
     funext (formsPushforward_val_app g' f' f g w 0 (op ⊤))
   rw [key, hmid]
   exact (bijective_iso_hom_val_app
@@ -165,7 +165,7 @@ theorem sectionsComplex_deRhamComplexInt_d_zero_one :
         (((deRhamComplexNat p).extendXIso ComplexShape.embeddingUpNat (i := 0) rfl).hom.val.app
           (op ⊤) x)) = 0
   have h0 : ((deRhamComplexNat p).d 0 1).val.app (op ⊤) = 0 :=
-    AlgebraicGeometry.deRhamComplex_d_zero_app_top_eq_zero k p (Scheme.Hom.deRhamAlgebras p)
+    AlgebraicGeometry.deRhamComplex_d_zero_app_top_eq_zero k p (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential _)
   rw [h0]
   change ((deRhamComplexNat p).extendXIso ComplexShape.embeddingUpNat (i := 1) rfl).inv.val.app
@@ -219,8 +219,8 @@ of smooth projective `k`-schemes which is bijective on global functions (for ins
 theorem bijective_pullbackPiece_zero (g : X ⟶ T)
     (h : Function.Bijective ((toScheme k).map g).appTop.hom) :
     Function.Bijective (pullbackPiece g 0) := by
-  have := (isProjective X).isProper
-  have := (isProjective T).isProper
+  have := (SmoothProjectiveScheme.isProjective X).isProper
+  have := (SmoothProjectiveScheme.isProjective T).isProper
   exact bijective_deRhamPullbackSquare_zero X.obj.hom T.obj.hom _ (square_w g) h
 
 end Stacks.DeRhamWeil

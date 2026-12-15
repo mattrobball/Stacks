@@ -82,15 +82,17 @@ would belong to untouched.
 * [Stacks Project, Tag 03CF](https://stacks.math.columbia.edu/tag/03CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ v₅ u₅ v₆ u₆ u
 
 /-! ### Conjugation by equivalences -/
 
 namespace CategoryTheory.Equivalence
+open scoped _root_.CategoryTheory.Equivalence
 
 variable {A : Type u₁} [Category.{v₁} A] {A' : Type u₂} [Category.{v₂} A']
   {D : Type u₃} [Category.{v₃} D] {D' : Type u₄} [Category.{v₄} D']
@@ -113,8 +115,9 @@ end CategoryTheory.Equivalence
 /-! ### Base change on the spaces-étale sites -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y Y' : AlgebraicSpaces B S hS} (i : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y)
 
 /-- Spaces-étale base change along `f'` followed by postcomposition with `i` is isomorphic to
@@ -136,7 +139,7 @@ noncomputable def spacesEtaleBaseChangeSquare (sq : IsPullback i f' f g)
         SpacesEtale.inclusion B S hS X ≅
       (spacesEtalePostcomp B S hS g hg ⋙ (spacesBaseChange B S hS f).functor) ⋙
         SpacesEtale.inclusion B S hS X :=
-    Functor.isoWhiskerLeft (SpacesEtale.inclusion B S hS Y') (Over.beckChevalleyIso sq)
+    Functor.isoWhiskerLeft (SpacesEtale.inclusion B S hS Y') (CategoryTheory.Over.beckChevalleyIso sq)
   Functor.fullyFaithfulCancelRight (SpacesEtale.inclusion B S hS X) w
 
 /-- **Stacks 03LR, part (1), on the spaces-étale topoi.** Restriction along postcomposition
@@ -239,7 +242,7 @@ noncomputable def smallEtalePushforwardBaseChangeIso (sq : IsPullback i f' f g)
       (smallToposMorphism B S hS f').pushforward
   let a₂ : (Ix.inverse ⋙ Pi ⋙ Ix'.functor) ⋙ (Ix'.inverse ⋙ Rf' ⋙ Iy'.functor) ≅
       Ix.inverse ⋙ (Pi ⋙ Rf') ⋙ Iy'.functor :=
-    Equivalence.conjugateCompIso Ix Ix' Iy' Pi Rf'
+    CategoryTheory.Equivalence.conjugateCompIso Ix Ix' Iy' Pi Rf'
   let a₃ : Ix.inverse ⋙ (Pi ⋙ Rf') ⋙ Iy'.functor ≅
       Ix.inverse ⋙ (Rf ⋙ Pg) ⋙ Iy'.functor :=
     Functor.isoWhiskerLeft Ix.inverse
@@ -247,7 +250,7 @@ noncomputable def smallEtalePushforwardBaseChangeIso (sq : IsPullback i f' f g)
         Iy'.functor)
   let a₄ : Ix.inverse ⋙ (Rf ⋙ Pg) ⋙ Iy'.functor ≅
       (Ix.inverse ⋙ Rf ⋙ Iy.functor) ⋙ (Iy.inverse ⋙ Pg ⋙ Iy'.functor) :=
-    (Equivalence.conjugateCompIso Ix Iy Iy' Rf Pg).symm
+    (CategoryTheory.Equivalence.conjugateCompIso Ix Iy Iy' Rf Pg).symm
   let a₅ : (smallToposMorphism B S hS f).pushforward ⋙ (Iy.inverse ⋙ Pg ⋙ Iy'.functor) ≅
       (smallToposMorphism B S hS f).pushforward ⋙ (smallToposMorphism B S hS g).inverseImage :=
     Functor.isoWhiskerLeft (smallToposMorphism B S hS f).pushforward
@@ -277,3 +280,4 @@ noncomputable def smallEtaleInverseImageSquareIso (sq : IsPullback i f' f g) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

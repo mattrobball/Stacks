@@ -41,14 +41,16 @@ for `X` of dimension at most one follows from the same inequality for `X_{k̄}` 
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Picard (ofScheme schemePullbackClass schemePullbackClassHom zsmulTorsion)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
@@ -58,11 +60,11 @@ attribute [local instance] AddSubgroup.torsionBy.zmodModule
 `k'/k` and every proper scheme `X` over `k`, the pullback map `Pic(X) → Pic(X_{k'})` is
 injective. -/
 theorem injective_schemePullbackClass_of_isProper {k k' : Type u} [Field k] [Field k']
-    (φ : k →+* k') {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g] :
+    (φ : k →+* k') {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g] :
     Function.Injective
-      (schemePullbackClass (pullback.fst g (Spec.map (CommRingCat.ofHom φ)))) := by
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace g
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated g
+      (schemePullbackClass (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))) := by
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace g
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated g
   exact Stacks.AlgebraicGeometry.PicardBaseChange.injective_picardPullback_of_finiteDimensional
     X φ g
     (Stacks.AlgebraicGeometry.ProperSectionsGeom.moduleFinite_globalSections_of_isProper k g)
@@ -72,27 +74,27 @@ theorem injective_schemePullbackClass_of_isProper {k k' : Type u} [Field k] [Fie
 /-- **`dim_{F_ℓ} Pic(X)[ℓ] ≤ dim_{F_ℓ} Pic(X_{k'})[ℓ]`** for a proper scheme `X` over a field
 `k`, an extension `k'/k` and a prime `ℓ`, the `ℓ`-torsion upstairs being finite-dimensional. -/
 theorem finrank_picardTorsion_le_baseChange_field {k k' : Type u} [Field k] [Field k']
-    (φ : k →+* k') {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    (φ : k →+* k') {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (ℓ : ℕ) [Fact ℓ.Prime]
     (hfin : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy
-      (ofScheme (pullback g (Spec.map (CommRingCat.ofHom φ)))) (ℓ : ℤ))) :
+      (ofScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))) (ℓ : ℤ))) :
     Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy
-        (ofScheme (pullback g (Spec.map (CommRingCat.ofHom φ)))) (ℓ : ℤ)) :=
+        (ofScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))) (ℓ : ℤ)) :=
   Stacks.Picard.finrank_zmodTorsion_le_of_injOn ℓ
-    (schemePullbackClassHom (pullback.fst g (Spec.map (CommRingCat.ofHom φ))))
+    (schemePullbackClassHom (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))))
     (injective_schemePullbackClass_of_isProper φ g).injOn hfin
 
 /-- **Finite-dimensionality of the `ℓ`-torsion of the Picard group descends along extension of
 the ground field** of a proper scheme. -/
 theorem finiteDimensional_picardTorsion_of_baseChange_field {k k' : Type u} [Field k] [Field k']
-    (φ : k →+* k') {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    (φ : k →+* k') {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (ℓ : ℕ) [Fact ℓ.Prime]
     (hfin : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy
-      (ofScheme (pullback g (Spec.map (CommRingCat.ofHom φ)))) (ℓ : ℤ))) :
+      (ofScheme (Limits.pullback g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))) (ℓ : ℤ))) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) :=
   Stacks.Picard.finiteDimensional_zmodTorsion_of_injOn ℓ
-    (schemePullbackClassHom (pullback.fst g (Spec.map (CommRingCat.ofHom φ))))
+    (schemePullbackClassHom (pullback.fst g (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))))
     (injective_schemePullbackClass_of_isProper φ g).injOn hfin
 
 /-! ### The first reduction step of Tag 0CE6 -/
@@ -103,20 +105,20 @@ a prime. If the `ℓ`-torsion of `Pic(X_{k̄})` is finite-dimensional over `F_�
 genus of `X_{k̄}` plus its geometric genus over `k̄`, then the `ℓ`-torsion of `Pic(X)` is
 finite-dimensional over `F_ℓ` and bounded by the genus of `X` plus its geometric genus over `k`. -/
 theorem picardTorsion_bound_of_baseChange_algebraicClosure (k : Type u) [Field k]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of k)) [IsProper g]
+    {X : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper g]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) (ℓ : ℕ) [Fact ℓ.Prime]
-    (hfin : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (pullback g
-      (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) (ℓ : ℤ)))
-    (hbound : Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (pullback g
-          (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) (ℓ : ℤ)) ≤
+    (hfin : FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (Limits.pullback g
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) (ℓ : ℤ)))
+    (hbound : Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme (Limits.pullback g
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) (ℓ : ℤ)) ≤
         genus (pullback.snd g
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) +
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k))))) +
           geometricGenus (AlgebraicClosure k) (pullback.snd g
-            (Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))))) :
     FiniteDimensional (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ∧
       Module.finrank (ZMod ℓ) (AddSubgroup.torsionBy (ofScheme X) (ℓ : ℤ)) ≤
         genus g + geometricGenus k g := by
-  set a := Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
+  set a := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k (AlgebraicClosure k)))
   have hgenus : genus (pullback.snd g a) = genus g :=
     genus_baseChange k (AlgebraicClosure k) (pullback.fst g a) (pullback.snd g a) g
       (IsPullback.of_hasPullback g a)
@@ -132,3 +134,4 @@ theorem picardTorsion_bound_of_baseChange_algebraicClosure (k : Type u) [Field k
 end AlgebraicGeometry
 
 end
+end Stacks

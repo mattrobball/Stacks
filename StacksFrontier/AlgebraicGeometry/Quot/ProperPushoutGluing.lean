@@ -63,13 +63,15 @@ is an equivalence of fibre categories.
 * [Stacks Project, Tag 07W3](https://stacks.math.columbia.edu/tag/07W3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v₁ u₁ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two outer rectangles of a pushout square -/
 
@@ -144,7 +146,7 @@ end Square
 
 section Fibres
 
-variable {B : BigFppfSite.{u}} {S₀ : Scheme.{u}} {hS₀ : B.Contains S₀}
+variable {B : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}} {hS₀ : B.Contains S₀}
 
 /-- A family of properties of the slices of algebraic spaces over `S₀`, one for each base scheme
 of the big fppf site, is *stable* when each of its members is preserved by base change. -/
@@ -246,7 +248,7 @@ end Fibres
 
 section Transfer
 
-variable {B : BigFppfSite.{u}} {S₀ : Scheme.{u}} {hS₀ : B.Contains S₀}
+variable {B : BigFppfSite.{u}} {S₀ : AlgebraicGeometry.Scheme.{u}} {hS₀ : B.Contains S₀}
 variable (R R' : ∀ U : BigFppfOver B S₀ hS₀, ObjectProperty (Over (schemeSpace U)))
   (hR : FibreStable R) (hR' : FibreStable R')
 variable {T T' S S' : BigFppfOver B S₀ hS₀} (i : T ⟶ T') (f : T ⟶ S) (g : T' ⟶ S') (h : S ⟶ S')
@@ -352,7 +354,7 @@ end Transfer
 
 section Properness
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Properness is invariant under pullback along a thickening subspace of the target, for a map
 locally of finite type on both sides. -/
@@ -372,7 +374,7 @@ theorem isProper_iff_of_preimage_isThickening
       morphism := thickeningBaseChangeHom B S hS Y q
       locallyOfFiniteType_left := hleft
       locallyOfFiniteType_right := hright
-      cartesian := Subfunctor.isPullback_preimage q.hom Y }
+      cartesian := CategoryTheory.Subfunctor.isPullback_preimage q.hom Y }
 
 variable {B S hS}
 
@@ -401,7 +403,7 @@ private theorem isProper_pullbackSnd_iso_comp_iff {X Y Y₀ Z : AlgebraicSpaces 
     (q : X ⟶ Z) (r : Y₀ ⟶ Z) (a : Y ≅ Y₀) :
     IsProper B S hS (pullback.snd q (a.hom ≫ r)).hom ↔
       IsProper B S hS (pullback.snd q r).hom := by
-  let k : pullback q (a.hom ≫ r) ⟶ pullback q r :=
+  let k : Limits.pullback q (a.hom ≫ r) ⟶ Limits.pullback q r :=
     pullback.lift (pullback.fst q (a.hom ≫ r)) (pullback.snd q (a.hom ≫ r) ≫ a.hom) (by
       simpa only [Category.assoc] using (pullback.condition (f := q) (g := a.hom ≫ r)))
   have houter : IsPullback (k ≫ pullback.fst q r) (pullback.snd q (a.hom ≫ r)) q
@@ -448,7 +450,7 @@ theorem isProper_iff_of_basechange_isThickeningHom {Y Y' X' : AlgebraicSpaces B 
     IsPullback.of_map_of_faithful
       (ObjectProperty.ι
         (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
-      (Subfunctor.isPullback_preimage q.hom V).flip
+      (CategoryTheory.Subfunctor.isPullback_preimage q.hom V).flip
   have hchosen : IsProper B S hS (pullback.snd q (e.hom ≫ j)).hom := by
     refine (isProper_pullbackSnd_iff_of_isPullback q (e.hom ≫ j) (pullback.fst q a)
       (pullback.snd q a) ?_).mp hleft
@@ -476,7 +478,7 @@ end Properness
 
 section Main
 
-variable (B : BigFppfSite.{u}) (S₀ : Scheme.{u}) (hS₀ : B.Contains S₀)
+variable (B : BigFppfSite.{u}) (S₀ : AlgebraicGeometry.Scheme.{u}) (hS₀ : B.Contains S₀)
 
 /-- The family of properties cutting `AlgebraicGeometry.Space.FpFlatProperOver` out of the
 slices of algebraic spaces: being finitely presented, flat and proper over the base. -/
@@ -658,3 +660,4 @@ end Main
 end AlgebraicGeometry.Space
 
 end
+end Stacks

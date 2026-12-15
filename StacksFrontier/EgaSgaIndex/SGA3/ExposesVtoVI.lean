@@ -233,7 +233,7 @@ add_to_sga "3 V 4.1" "special case" MulSemiringAction.smul_charpoly
 add_to_sga "3 V 4.1" "special case" MulSemiringAction.smul_coeff_charpoly
 add_to_sga "3 V 4.1" "partial" NonUnitalRingHom.eqLocus
 add_to_sga "3 V 4.1" RingHom.eqLocus
-add_to_sga "3 V 4.1" "partial" norm_eq_neg_one_pow_finrank_mul_constantCoeff_charpoly
+add_to_sga "3 V 4.1" "partial" Stacks.norm_eq_neg_one_pow_finrank_mul_constantCoeff_charpoly
 add_to_sga "3 V 4.1.1" "special case" Algebra.norm
 add_to_sga "3 V 4.1.1" "partial" AlgebraicGeometry.LocallyRingedSpace.coequalizerCoforkIsColimit
 add_to_sga "3 V 4.1.1" AlgebraicGeometry.Scheme.instCoeFunHomForallCarrierCarrierCommRingCat
@@ -266,7 +266,7 @@ add_to_sga "3 V 4.1.3" "more general" Submodule.eq_bot_of_localization₀_maxima
 add_to_sga "3 V 4.1.3" "more general" Submodule.eq_of_localization₀_maximal
 add_to_sga "3 V 4.1.3" "partial" Submodule.eq_top_of_localization_maximal
 add_to_sga "3 V 4.1.3" "partial" Submodule.eq_top_of_localization₀_maximal
-add_to_sga "3 V 4.1.3" "more general" Submodule.exists_mem_addIdeal_and_span_image_eq_top
+add_to_sga "3 V 4.1.3" "more general" Stacks.Submodule.exists_mem_addIdeal_and_span_image_eq_top
 add_to_sga "3 V 4.1.3" "more general" Submodule.mem_of_localization_maximal
 add_to_sga "3 V 4.1.3" "partial" surjective_of_isLocalization_isMaximal
 add_to_sga "3 V 4.1.3" "more general" surjective_of_isLocalized_maximal
@@ -715,7 +715,7 @@ add_to_sga "3 VIB 11.7" "affine base" Module.Flat.lTensor_preserves_injective_li
 add_to_sga "3 VIB 11.7" "special case" Module.Flat.tensorProduct_mapIncl_injective_of_left
 add_to_sga "3 VIB 11.7" "special case" Module.Flat.tensorProduct_mapIncl_injective_of_right
 add_to_sga "3 VIB 11.7" "special case" TensorProduct.map_injective_of_flat_flat
-add_to_sga "3 VIB 11.8" "special case" TensorProduct.submodule_tensor_inf_tensor_submodule
+add_to_sga "3 VIB 11.8" "special case" Stacks.TensorProduct.submodule_tensor_inf_tensor_submodule
 add_to_sga "3 VIB 11.8.0" "special case" CoalgCat
 add_to_sga "3 VIB 11.8.0" "special case" Coalgebra
 add_to_sga "3 VIB 11.8.0" "CO 2, right counit law" Coalgebra.lTensor_counit_comp_comul

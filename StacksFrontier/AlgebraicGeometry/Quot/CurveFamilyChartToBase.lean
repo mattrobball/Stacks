@@ -25,13 +25,15 @@ being at-worst-nodal of relative dimension one) is a property of this morphism o
   `AlgebraicGeometry.CurveFamily.isAtWorstNodal_chartToBase`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CurveFamily
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase} (X : CurveFamily B hZ)
 
@@ -53,27 +55,27 @@ theorem yoneda_map_chartToBase (U : Space.SmallEtale B integerBase hZ X.total.ob
 
 /-- A property of scheme morphisms which the structure morphism of the family has on every
 étale chart holds for the morphism `U ⟶ S` of every étale chart `U` of the total space. -/
-theorem holds_chartToBase {P : MorphismProperty Scheme.{u}}
+theorem holds_chartToBase {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : Space.HoldsOnEveryEtaleChart B integerBase hZ P X.toBase.hom)
     (U : Space.SmallEtale B integerBase hZ X.total.obj) :
     P ((BigFppfOver.toScheme B integerBase hZ).map (X.chartToBase U)) :=
   hP _ _ U.obj.hom (𝟙 _) (X.chartToBase U) U.property
     (presheaf_id_of_iso B integerBase hZ _
       (fun _ _ g _ => by
-        change Etale ((BigFppfOver.toScheme B integerBase hZ).map g)
+        change AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map g)
         infer_instance) _)
     (by rw [yoneda_map_chartToBase]; exact Category.comp_id (U.obj.hom ≫ X.toBaseHom))
 
 /-- For every étale chart `U` of the total space, the morphism `U ⟶ S` is flat. -/
 theorem flat_chartToBase (U : Space.SmallEtale B integerBase hZ X.total.obj) :
-    Flat ((BigFppfOver.toScheme B integerBase hZ).map (X.chartToBase U)) :=
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map (X.chartToBase U)) :=
   X.holds_chartToBase X.flat U
 
 /-- For every étale chart `U` of the total space, the morphism `U ⟶ S` is locally of finite
 presentation. -/
 theorem locallyOfFinitePresentation_chartToBase
     (U : Space.SmallEtale B integerBase hZ X.total.obj) :
-    LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map (X.chartToBase U)) :=
+    AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B integerBase hZ).map (X.chartToBase U)) :=
   X.holds_chartToBase X.finitePresentation.1 U
 
 /-- For a prestable family of curves and every étale chart `U` of the total space, the morphism
@@ -87,3 +89,4 @@ theorem isAtWorstNodal_chartToBase (hX : IsPrestableCurveFamily B hZ X)
 end AlgebraicGeometry.CurveFamily
 
 end
+end Stacks

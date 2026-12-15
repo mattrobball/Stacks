@@ -104,17 +104,19 @@ recorded in the implementation notes of
 * [Stacks Project, Tag 070R](https://stacks.math.columbia.edu/tag/070R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {T'' T' T : BigFppfOver B S hS}
 
 /-! ### Continuity of the composite functors of sites -/
@@ -213,14 +215,14 @@ the scheme underlying an object of the big fppf category are not equal at the tr
 instance resolution uses. -/
 theorem isContinuous_representedEquiv_comp_schemeBaseChangeComp (h : T'' ⟶ T') (g : T' ⟶ T) :
     ((representedSmallEtaleEquivalence B S hS T).functor ⋙
-        (_root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) g.left ⋙
-          _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B)
+        (smallEtaleBaseChange (associatedBigEtaleSite B) g.left ⋙
+          smallEtaleBaseChange (associatedBigEtaleSite B)
             h.left)).IsContinuous
       (SmallEtale.topology B S hS (yoneda.obj T))
       (representedSchemeSmallEtaleTopology B S hS T'') :=
   isContinuous_comp_of
     (isContinuous_representedSmallEtaleEquivalence_functor B S hS T)
-    (_root_.AlgebraicGeometry.SmallEtale.isContinuous_smallEtaleBaseChange_comp
+    (SmallEtale.isContinuous_smallEtaleBaseChange_comp
       (associatedBigEtaleSite B) h.left g.left)
 
 /-- The identification of the two sites of `T` followed by base change of schemes along `g` and
@@ -242,8 +244,8 @@ is the spelling in which the sites level composition law presents it. -/
 theorem isContinuous_representedEquivSchemeBaseChangeComp_comp_smallEtaleBaseChange
     (h : T'' ⟶ T') (g : T' ⟶ T) :
     (((representedSmallEtaleEquivalence B S hS T).functor ⋙
-          _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B) g.left) ⋙
-        _root_.AlgebraicGeometry.smallEtaleBaseChange (associatedBigEtaleSite B)
+          smallEtaleBaseChange (associatedBigEtaleSite B) g.left) ⋙
+        smallEtaleBaseChange (associatedBigEtaleSite B)
           h.left).IsContinuous
       (SmallEtale.topology B S hS (yoneda.obj T))
       (representedSchemeSmallEtaleTopology B S hS T'') :=
@@ -278,7 +280,7 @@ noncomputable abbrev representedSchemeBaseChange_factoredCompIso (h : T'' ⟶ T'
     (hgc : T'' ⟶ T) (w : h ≫ g = hgc) :
     representedSchemeBaseChange B S hS g ⋙ representedSchemeBaseChange B S hS h ≅
       representedSchemeBaseChange B S hS hgc :=
-  _root_.AlgebraicGeometry.smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B)
+  smallEtaleBaseChange_factoredCompIso (associatedBigEtaleSite B)
     T''.left T'.left T.left h.left g.left hgc.left (congrArg (fun m : T'' ⟶ T => m.left) w)
 
 /-! ### The composition compatibility of the square -/
@@ -307,7 +309,7 @@ theorem representedStructureMapRing_square_schemeComp :
         (SheafOfModules.comparisonComp (representedSchemeStructureMapRing B S hS g)
           (representedSchemeStructureMapRing B S hS h)) :=
   Stacks.SheafOfModules.comparisonComp_natTrans_whiskerLeft _ _
-    (_root_.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
+    (SmallEtale.smallEtaleStructureMapRing_factoredComparisonComp
       (associatedBigEtaleSite B) h.left g.left hgc.left
       (congrArg (fun m : T'' ⟶ T => m.left) w))
 
@@ -457,3 +459,4 @@ end Comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

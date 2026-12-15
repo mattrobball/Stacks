@@ -43,11 +43,13 @@ No Stacks tag is attached: Step C is not itself a tag of the source.
   proof
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped nonZeroDivisors
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
@@ -57,16 +59,16 @@ variable {A K : Type*} [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFrac
 polynomial over `K` becomes one over `A` after multiplication by a nonzero constant from `A`. -/
 theorem exists_map_eq_C_mul (ι : Type*) (p : MvPolynomial ι K) :
     ∃ (P : MvPolynomial ι A) (a : A), a ≠ 0 ∧
-      P.map (algebraMap A K) = C (algebraMap A K a) * p := by
+      P.map (algebraMap A K) = _root_.MvPolynomial.C (algebraMap A K a) * p := by
   obtain ⟨b, hb⟩ := IsLocalization.exists_integer_multiple
-    (A⁰.map (C (σ := ι))) (S := MvPolynomial ι K) p
+    (A⁰.map (_root_.MvPolynomial.C (σ := ι))) (S := MvPolynomial ι K) p
   obtain ⟨a, ha, hab⟩ := b.property
   obtain ⟨P, hP⟩ := hb
   refine ⟨P, a, mem_nonZeroDivisors_iff_ne_zero.mp ha, ?_⟩
-  calc (map (algebraMap A K)) P
+  calc (_root_.MvPolynomial.map (algebraMap A K)) P
       = algebraMap (MvPolynomial ι A) (MvPolynomial ι K) P := rfl
     _ = (b : MvPolynomial ι A) • p := hP
-    _ = C (algebraMap A K a) * p := by
+    _ = _root_.MvPolynomial.C (algebraMap A K a) * p := by
       rw [Algebra.smul_def, ← hab]
       simp
 
@@ -76,20 +78,21 @@ irreducible has a model over `A` whose image in `K̄[xᵢ]` is irreducible. -/
 theorem exists_irreducible_map_of_irreducible_map {Kbar : Type*} [Field Kbar] [Algebra K Kbar]
     (ι : Type*) (p : MvPolynomial ι K) (hp : Irreducible (p.map (algebraMap K Kbar))) :
     ∃ (P : MvPolynomial ι A) (a : A), a ≠ 0 ∧
-      P.map (algebraMap A K) = C (algebraMap A K a) * p ∧
+      P.map (algebraMap A K) = _root_.MvPolynomial.C (algebraMap A K a) * p ∧
       Irreducible (P.map ((algebraMap K Kbar).comp (algebraMap A K))) := by
   obtain ⟨P, a, ha, hPa⟩ := exists_map_eq_C_mul (A := A) (K := K) ι p
   refine ⟨P, a, ha, hPa, ?_⟩
   have hmap : P.map ((algebraMap K Kbar).comp (algebraMap A K)) =
-      C ((algebraMap K Kbar) (algebraMap A K a)) * p.map (algebraMap K Kbar) := by
+      _root_.MvPolynomial.C ((algebraMap K Kbar) (algebraMap A K a)) * p.map (algebraMap K Kbar) := by
     rw [← MvPolynomial.map_map, hPa, _root_.map_mul, MvPolynomial.map_C]
   have hne : (algebraMap K Kbar) (algebraMap A K a) ≠ 0 :=
     (map_ne_zero _).mpr (by simpa [IsFractionRing.to_map_eq_zero_iff] using ha)
-  have hunit : IsUnit (C ((algebraMap K Kbar) (algebraMap A K a)) : MvPolynomial ι Kbar) :=
-    (isUnit_iff_ne_zero.mpr hne).map (C : Kbar →+* MvPolynomial ι Kbar)
+  have hunit : IsUnit (_root_.MvPolynomial.C ((algebraMap K Kbar) (algebraMap A K a)) : MvPolynomial ι Kbar) :=
+    (isUnit_iff_ne_zero.mpr hne).map (_root_.MvPolynomial.C : Kbar →+* MvPolynomial ι Kbar)
   rw [hmap]
   exact (associated_unit_mul_left _ _ hunit).symm.irreducible hp
 
 end MvPolynomial
 
 end
+end Stacks

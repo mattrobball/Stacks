@@ -107,15 +107,17 @@ where that assertion is proved.
 * [Stacks Project, Tag 050V](https://stacks.math.columbia.edu/tag/050V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The absolute diagonal of a quasi-separated algebraic stack is quasi-compact**, in the sense
 of Properties of Stacks, Section 04XB.
@@ -127,7 +129,7 @@ same properties as the relative diagonal of the structure morphism, the targets 
 differing by the equivalence between the final object of the 2-category and the algebraic stack
 represented by `S`. -/
 theorem isQuasiCompact_diagonal_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (h𝒳 : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳) :
     IsQuasiCompact B S hS (diagonal.{u, u, u + 1} B S hS 𝒳.val) :=
   (relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism.{u, w} B S hS 𝒳
@@ -149,21 +151,21 @@ theorem isQuasiCompact_inertiaProjection (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hΔ : IsQuasiCompact B S hS (diagonal.{u, u, u + 1} B S hS 𝒳.val)) :
     IsQuasiCompact B S hS (inertiaProjectionAlgebraicStacks.{u, w} B S hS 𝒳).hom := by
   have hG : 𝒳.val.val.p ⋙ 𝟭 (BigFppfOver B S hS) = 𝒳.val.val.p := Functor.comp_id _
-  set P := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  set P := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (diagonal.{u, u, u + 1} B S hS 𝒳.val) (diagonal.{u, u, u + 1} B S hS 𝒳.val)
   have h1 : IsQuasiCompact B S hS P.fst :=
     relativeProperty_baseChange.{u, u, u + 1} B S hS (Space.quasiCompactProperty B S hS)
-      𝒳.val (CatFiberedInGroupoids.product 𝒳.val 𝒳.val) 𝒳.val
+      𝒳.val (CategoryTheory.CatFiberedInGroupoids.product 𝒳.val 𝒳.val) 𝒳.val
       (diagonal.{u, u, u + 1} B S hS 𝒳.val) (diagonal.{u, u, u + 1} B S hS 𝒳.val) P
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) hΔ
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) hΔ
   let aFun : (inertia B S hS 𝒳.val).val ⥤ᵇ P.pt.val :=
-    ⟨TwoFibreProductOver.ofRelativeInertia hG,
-      TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor hG⟩
+    ⟨CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG,
+      CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_structureFunctor hG⟩
   have hequiv : Functor.IsEquivalence aFun.toFunctor :=
-    (CategoryTheory.Equivalence.mk (TwoFibreProductOver.ofRelativeInertia hG)
-      (TwoFibreProductOver.toRelativeInertia hG)
-      (eqToIso (TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia hG).symm)
-      (TwoFibreProductOver.unitIso hG).symm).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk (CategoryTheory.TwoFibreProductOver.ofRelativeInertia hG)
+      (CategoryTheory.TwoFibreProductOver.toRelativeInertia hG)
+      (eqToIso (CategoryTheory.TwoFibreProductOver.ofRelativeInertia_comp_toRelativeInertia hG).symm)
+      (CategoryTheory.TwoFibreProductOver.unitIso hG).symm).isEquivalence_functor
   have : Functor.IsEquivalence (BasedFunctor.id 𝒳.val.val).toFunctor :=
     inferInstanceAs (Functor.IsEquivalence (𝟭 𝒳.val.val.obj))
   exact relativeProperty_of_equivalences B S hS (Space.quasiCompactProperty B S hS)
@@ -196,7 +198,7 @@ because that 1-morphism is the base change of the absolute diagonal `Δ : 𝒳 �
 itself, and `Δ` is quasi-compact since `𝒳` is quasi-separated. -/
 @[stacks 0GWD]
 theorem isIntegral_of_isReducedStack_of_isAbsolutelyQuasiSeparated
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hred : IsReducedStack.{u, w} B S hS 𝒳)
     (hqs : AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ 𝒳)
     (hirr : @IrreducibleSpace (points B S hS 𝒳.val.val 𝒳.val.property)
@@ -217,11 +219,11 @@ inertia projection was already derived from quasi-compactness of `Δ_𝒳` alone
 read as in Stacks 050D, on the relative diagonal of the structure morphism of `𝒳` viewed over the
 terminal scheme. -/
 theorem isIntegral_of_isReducedStack_of_isQuasiCompact_diagonal
-    (hZ : B.Contains (⊤_ Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (hred : IsReducedStack.{u, w} B S hS 𝒳)
-    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ Scheme.{u}) hZ
-      (relativeDiagonalAlgebraicStacks B (⊤_ Scheme.{u}) hZ
-        (structureMorphism B (⊤_ Scheme.{u}) hZ
+    (hΔ : IsQuasiCompactMorphism.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+      (relativeDiagonalAlgebraicStacks B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+        (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
           (AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳))))
     (hirr : @IrreducibleSpace (points B S hS 𝒳.val.val 𝒳.val.property)
       (pointTopology B S hS 𝒳.val)) :
@@ -231,11 +233,12 @@ theorem isIntegral_of_isReducedStack_of_isQuasiCompact_diagonal
       ((relativeProperty_diagonal_iff_relativeDiagonal_structureMorphism.{u, w} B S hS 𝒳
           (Space.quasiCompactProperty B S hS)).2
         (isQuasiCompact_relativeDiagonal_structureMorphism_of_absolute B S hS hZ 𝒳
-          ((isQuasiCompactMorphism_relativeDiagonal_iff B (⊤_ Scheme.{u}) hZ
-            (structureMorphism B (⊤_ Scheme.{u}) hZ
+          ((isQuasiCompactMorphism_relativeDiagonal_iff B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
+            (structureMorphism B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
               (AlgebraicStacks.viewOverIntegers B S hS hZ 𝒳))).1 hΔ))),
     hirr⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

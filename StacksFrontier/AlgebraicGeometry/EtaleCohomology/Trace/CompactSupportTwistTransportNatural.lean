@@ -39,7 +39,7 @@ attribute [local instance] HasDerivedCategory.standard Sheaf.monoidalCategory
   etaleModuleDirectImage_preservesFiniteColimits_of_universalHomeomorphism
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of k)) (j : CompactificationOf (Over.mk f))
+  (f : X ⟶ Spec (.of k)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -91,10 +91,10 @@ theorem exists_addEquiv_compactSupportSheafCohomology_of_twist_natural
   let π := geometricFrobeniusBaseChange (Over.mk j.toBase) kbar p q hcard
   let τ := frobeniusBaseChangeTwist.{u, 0} Λ (Over.mk j.toBase) kbar p q hcard
   let Ψ : ∀ L : EtaleModules.{u, 0} Λ X, (compactSupportSheafCohomology Λ f j kbar i).obj L ≃+
-      Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
+      Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) (I.obj (E.obj L)) i :=
     fun L => (compactSupportFrobeniusSingleIsoExt Λ f j kbar L i).addCommGroupIsoToAddEquiv
-  let G := SmallEtale.extPostcompIsoAddEquiv.{u + 1}
+  let G := AlgebraicGeometry.SmallEtale.extPostcompIsoAddEquiv.{u + 1}
     (X := Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ
       (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) γ i
   have hπ : ∀ (L : EtaleModules.{u, 0} Λ X) y,

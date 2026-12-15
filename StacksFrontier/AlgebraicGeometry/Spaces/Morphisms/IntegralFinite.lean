@@ -51,22 +51,24 @@ spaces is finite as soon as its restriction to every summand is.
 * [Stacks Project, Tag 0CZ2](https://stacks.math.columbia.edu/tag/0CZ2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Composition -/
 
 /-- If `Q` is stable under composition and `f` and `g` satisfy `Q` on affine base changes, then
 so does `f ≫ g`. -/
-theorem HoldsOnAffineBaseChange.comp {Q : MorphismProperty Scheme.{u}}
+theorem HoldsOnAffineBaseChange.comp {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     [Q.IsStableUnderComposition] {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : HoldsOnAffineBaseChange B S hS Q f) (hg : HoldsOnAffineBaseChange B S hS Q g) :
     HoldsOnAffineBaseChange B S hS Q (f ≫ g) := by
@@ -141,20 +143,20 @@ theorem isQuasiFinite_of_isFinite (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X)
     IsQuasiFinite B S hS f := by
   have hrel := ((isFinite_iff_representable B S hS f hX hY).1 hf).2
   have hqf : MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
       MorphismProperty.inverseImage
-        ((@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-          (@LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+        ((@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+          (@AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
         (BigFppfOver.toScheme B S hS) := by
     intro _ _ p hp
     have : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p) := hp
     exact ⟨inferInstance, inferInstance⟩
   have hqc : MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS) ≤
       MorphismProperty.inverseImage
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS) := by
     intro _ _ p hp
     have : _root_.AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map p) := hp
@@ -202,7 +204,7 @@ theorem isFinite_coproduct {I : Type v} [Finite I]
   have : ∀ i, _root_.AlgebraicGeometry.IsFinite (T.map (p i)) := hp
   have hdfin : _root_.AlgebraicGeometry.IsFinite (T.map d) := by
     rw [hd]; exact isFinite_sigmaDesc
-  have hWaff : IsAffine (T.obj W) := isAffine_of_isFinite (T.map d) hdfin hU
+  have hWaff : AlgebraicGeometry.IsAffine (T.obj W) := isAffine_of_isFinite (T.map d) hdfin hU
   have hcolim := BigFppfOver.isColimit_yoneda_sigmaCofan B S hS V
   let as : ∀ i, J.yoneda.obj (V i) ⟶ Fs i := fun i ↦ ⟨a i⟩
   let fs : ∀ i, Fs i ⟶ Ys := fun i ↦ ⟨fᵢ i⟩
@@ -223,3 +225,4 @@ theorem isFinite_coproduct {I : Type v} [Finite I]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

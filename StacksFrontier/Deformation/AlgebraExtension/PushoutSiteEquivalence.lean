@@ -26,9 +26,10 @@ lie in `Type (u + 1)`: that site is equivalent to a small model.
 * [Stacks Project, Tag 0D3P](https://stacks.math.columbia.edu/tag/0D3P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v₁ w₁
 
@@ -151,3 +152,4 @@ def isPushoutFunctor_sitePushoutFunctor : IsPushoutFunctor φ (sitePushoutFuncto
 end Deformation.AlgebraExtension
 
 end
+end Stacks

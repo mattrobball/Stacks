@@ -33,15 +33,17 @@ library provides:
 * [Stacks Project, Tag 03I5](https://stacks.math.columbia.edu/tag/03I5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {W S : Scheme.{u}} (hW : B.Contains W) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {W S : AlgebraicGeometry.Scheme.{u}} (hW : B.Contains W) (hS : B.Contains S)
 
 /-- **An algebraic space over `W` has a point exactly when its lower-shriek extension to `S` does.**
 The comparison `AlgebraicGeometry.Space.pointsRelocalize` of the two point sets is a bijection
@@ -69,3 +71,4 @@ theorem nonempty_points_of_hom {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

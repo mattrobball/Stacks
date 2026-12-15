@@ -39,7 +39,7 @@ transversally, and their product maps isomorphically to `Γ_{g ∘ f}` under `q�
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open Stacks.Chow AlgebraicGeometry.TorFormula
+open Stacks.Chow _root_.Stacks.AlgebraicGeometry.TorFormula
 
 universe u
 
@@ -53,14 +53,14 @@ variable {K : Type u} [Field K] {X Y Z : Scheme.{u}} (sX : X ⟶ Spec (.of K))
   (sY : Y ⟶ Spec (.of K)) (sZ : Z ⟶ Spec (.of K))
 
 /-- The projection `q₂₃ : (X × Y) × Z ⟶ Y × Z`. -/
-def tripleProj₂₃ : pullback (pullback.fst sX sY ≫ sX) sZ ⟶ pullback sY sZ :=
+def tripleProj₂₃ : Limits.pullback (pullback.fst sX sY ≫ sX) sZ ⟶ Limits.pullback sY sZ :=
   pullback.lift (pullback.fst _ _ ≫ pullback.snd sX sY) (pullback.snd _ _) (by
     have h1 : pullback.snd sX sY ≫ sY = pullback.fst sX sY ≫ sX := pullback.condition.symm
     rw [Category.assoc, h1]
     exact pullback.condition)
 
 /-- The projection `q₁₃ : (X × Y) × Z ⟶ X × Z`. -/
-def tripleProj₁₃ : pullback (pullback.fst sX sY ≫ sX) sZ ⟶ pullback sX sZ :=
+def tripleProj₁₃ : Limits.pullback (pullback.fst sX sY ≫ sX) sZ ⟶ Limits.pullback sX sZ :=
   pullback.lift (pullback.fst _ _ ≫ pullback.fst sX sY) (pullback.snd _ _) (by
     rw [Category.assoc]
     exact pullback.condition)
@@ -198,22 +198,22 @@ theorem mk_cycleAssociatedToClosedSubscheme_heq (C : ChowSituation.{u}) {T S : S
 `dim Y`. -/
 private theorem topologicalKrullDim_triple_pullback_eq (K : Type u) [Field K] [IsAlgClosed K]
     {X Y Z : Scheme.{u}} (sX : X ⟶ Spec (.of K)) (sY : Y ⟶ Spec (.of K))
-    (sZ : Z ⟶ Spec (.of K)) [IsProjectiveVariety K sX] [IsProjectiveVariety K sY]
-    [IsProjectiveVariety K sZ] {dX dY : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
+    (sZ : Z ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sX] [AlgebraicGeometry.IsProjectiveVariety K sY]
+    [AlgebraicGeometry.IsProjectiveVariety K sZ] {dX dY : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞)) :
-    topologicalKrullDim (pullback (pullback.fst sX sY ≫ sX) sZ : Scheme.{u}) =
-        topologicalKrullDim (pullback sY sZ : Scheme.{u}) + (dX : WithBot ℕ∞) ∧
-      topologicalKrullDim (pullback (pullback.fst sX sY ≫ sX) sZ : Scheme.{u}) =
-        topologicalKrullDim (pullback sX sZ : Scheme.{u}) + (dY : WithBot ℕ∞) := by
-  simp only [topologicalKrullDim_pullback_of_isVariety, hdX, hdY]
+    topologicalKrullDim (Limits.pullback (pullback.fst sX sY ≫ sX) sZ : Scheme.{u}) =
+        topologicalKrullDim (Limits.pullback sY sZ : Scheme.{u}) + (dX : WithBot ℕ∞) ∧
+      topologicalKrullDim (Limits.pullback (pullback.fst sX sY ≫ sX) sZ : Scheme.{u}) =
+        topologicalKrullDim (Limits.pullback sX sZ : Scheme.{u}) + (dY : WithBot ℕ∞) := by
+  simp only [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdX, hdY]
   exact ⟨by ac_rfl, by ac_rfl⟩
 
 section FlatComposite
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X Y Z : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) (sZ : Z ⟶ Spec (.of K)) [IsProjectiveVariety K sX]
-  [IsProjectiveVariety K sY] [IsProjectiveVariety K sZ] (hX : IsRegular X) (hY : IsRegular Y)
-  (hZ : IsRegular Z) {dX dY dZ : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
+  (sY : Y ⟶ Spec (.of K)) (sZ : Z ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sX]
+  [AlgebraicGeometry.IsProjectiveVariety K sY] [AlgebraicGeometry.IsProjectiveVariety K sZ] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
+  (hZ : AlgebraicGeometry.IsRegular Z) {dX dY dZ : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
   (hdZ : topologicalKrullDim Z = (dZ : WithBot ℕ∞)) (g : Y ⟶ Z) (hg : g ≫ sZ = sY)
 
@@ -226,15 +226,15 @@ multiplicative (Tag 0B0Z), `q₂₃^*[Γ_g]` is the graph of `g ∘ pr_Y`, and `
 theorem prYPullback_chowPullback {k l : ℤ} (hkl : k + dY = dZ + l)
     (c : chowGroup (fieldChowSituation K) sZ k) :
     prYPullback K sX sY hdX l (chowPullback K sY sZ hY hZ hdY hdZ g hg hkl c) =
-      chowPullback K (pullback.fst sX sY ≫ sX) sZ (isRegular_pullback_of_isRegular sX sY hX hY)
+      chowPullback K (pullback.fst sX sY ≫ sX) sZ (AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY)
         hZ (topologicalKrullDim_pullback_eq K sX sY hdX hdY) hdZ (pullback.snd sX sY ≫ g)
         (snd_comp_comp_structure g hg) (show k + ((dX + dY : ℕ) : ℤ) = dZ + (l + dX) by
           push_cast; omega) c := by
-  have hYZ := isRegular_pullback_of_isRegular sY sZ hY hZ
+  have hYZ := AlgebraicGeometry.isRegular_pullback_of_isRegular sY sZ hY hZ
   have hdYZ := topologicalKrullDim_pullback_eq K sY sZ hdY hdZ
-  have hXY := isRegular_pullback_of_isRegular sX sY hX hY
+  have hXY := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdXY := topologicalKrullDim_pullback_eq K sX sY hdX hdY
-  have hW := isRegular_pullback_of_isRegular (pullback.fst sX sY ≫ sX) sZ hXY hZ
+  have hW := AlgebraicGeometry.isRegular_pullback_of_isRegular (pullback.fst sX sY ≫ sX) sZ hXY hZ
   have heW := (topologicalKrullDim_triple_pullback_eq K sX sY sZ hdX hdY).1
   have hbc := Stacks.Chow.flatPullbackChow_comp_properChowPushforward_of_isPullback
     (fieldChowSituation K) (pullback.fst sY sZ ≫ sY) sY
@@ -259,7 +259,7 @@ theorem prYPullback_chowPullback {k l : ℤ} (hkl : k + dY = dZ + l)
           (fieldChowSituation K) (fun _ _ => rfl) _ (graph g hg).isClosedEmbedding.isClosed_range
           ?_ (Set.mem_range_self y)
       rw [← Set.image_univ,
-        topologicalKrullDim_image_eq_of_isEmbedding (graph g hg).isClosedEmbedding.isEmbedding,
+        AlgebraicGeometry.topologicalKrullDim_image_eq_of_isEmbedding (graph g hg).isClosedEmbedding.isEmbedding,
         ← hdY]
       exact (IsHomeomorph.topologicalKrullDim_eq _ (Homeomorph.Set.univ Y).isHomeomorph).le
     rw [graphClass, flatPullbackChowOfRelativeDimension_mk,
@@ -311,9 +311,9 @@ theorem mk_heq_of_apply_eq (C : ChowSituation.{u}) {T : Scheme.{u}} (p : T ⟶ C
 section Composition
 
 variable (K : Type u) [Field K] [IsAlgClosed K] {X Y Z : Scheme.{u}} (sX : X ⟶ Spec (.of K))
-  (sY : Y ⟶ Spec (.of K)) (sZ : Z ⟶ Spec (.of K)) [IsProjectiveVariety K sX]
-  [IsProjectiveVariety K sY] [IsProjectiveVariety K sZ] (hX : IsRegular X) (hY : IsRegular Y)
-  (hZ : IsRegular Z) {dX dY dZ : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
+  (sY : Y ⟶ Spec (.of K)) (sZ : Z ⟶ Spec (.of K)) [AlgebraicGeometry.IsProjectiveVariety K sX]
+  [AlgebraicGeometry.IsProjectiveVariety K sY] [AlgebraicGeometry.IsProjectiveVariety K sZ] (hX : AlgebraicGeometry.IsRegular X) (hY : AlgebraicGeometry.IsRegular Y)
+  (hZ : AlgebraicGeometry.IsRegular Z) {dX dY dZ : ℕ} (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
   (hdY : topologicalKrullDim Y = (dY : WithBot ℕ∞))
   (hdZ : topologicalKrullDim Z = (dZ : WithBot ℕ∞)) (f : X ⟶ Y) (hf : f ≫ sY = sX)
   (g : Y ⟶ Z) (hg : g ≫ sZ = sY)
@@ -348,11 +348,11 @@ theorem flatPullback_snd_heq_tripleProj₁₃ {k : ℤ} (c : chowGroup (fieldCho
       flatPullbackChowOfRelativeDimension (fieldChowSituation K)
         (pullback.fst (pullback.fst sX sY ≫ sX) sZ ≫ (pullback.fst sX sY ≫ sX))
         (pullback.fst sX sZ ≫ sX) (tripleProj₁₃ sX sY sZ) (tripleProj₁₃_comp_structure sX sY sZ)
-        dY (relativeDimension_of_flat_of_isVariety K _ _ (tripleProj₁₃ sX sY sZ)
+        dY (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K _ _ (tripleProj₁₃ sX sY sZ)
           (tripleProj₁₃_comp_structure sX sY sZ) dY (by
-            rw [topologicalKrullDim_pullback_of_isVariety,
-              topologicalKrullDim_pullback_of_isVariety,
-              topologicalKrullDim_pullback_of_isVariety, hdY]
+            rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety,
+              AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety,
+              AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety, hdY]
             ac_rfl)) (k + dX)
         (flatPullbackChowOfRelativeDimension (fieldChowSituation K) (pullback.fst sX sZ ≫ sX) sZ
           (pullback.snd sX sZ) pullback.condition.symm dX
@@ -399,15 +399,15 @@ theorem chowPullback_comp {k l m : ℤ} (hkl : k + dY = dZ + l) (hlm : l + dX = 
     chowPullback K sX sZ hX hZ hdX hdZ (f ≫ g) (by rw [Category.assoc, hg, hf]) hkm c =
       chowPullback K sX sY hX hY hdX hdY f hf hlm
         (chowPullback K sY sZ hY hZ hdY hdZ g hg hkl c) := by
-  have hXY := isRegular_pullback_of_isRegular sX sY hX hY
+  have hXY := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sY hX hY
   have hdXY := topologicalKrullDim_pullback_eq K sX sY hdX hdY
-  have hXZ := isRegular_pullback_of_isRegular sX sZ hX hZ
+  have hXZ := AlgebraicGeometry.isRegular_pullback_of_isRegular sX sZ hX hZ
   have hdXZ := topologicalKrullDim_pullback_eq K sX sZ hdX hdZ
-  have hW := isRegular_pullback_of_isRegular (pullback.fst sX sY ≫ sX) sZ hXY hZ
+  have hW := AlgebraicGeometry.isRegular_pullback_of_isRegular (pullback.fst sX sY ≫ sX) sZ hXY hZ
   have hdW := topologicalKrullDim_pullback_eq K (pullback.fst sX sY ≫ sX) sZ hdXY hdZ
-  have he12 : topologicalKrullDim (pullback (pullback.fst sX sY ≫ sX) sZ : Scheme.{u}) =
-      topologicalKrullDim (pullback sX sY : Scheme.{u}) + (dZ : WithBot ℕ∞) := by
-    rw [topologicalKrullDim_pullback_of_isVariety K (pullback.fst sX sY ≫ sX) sZ, hdZ]
+  have he12 : topologicalKrullDim (Limits.pullback (pullback.fst sX sY ≫ sX) sZ : Scheme.{u}) =
+      topologicalKrullDim (Limits.pullback sX sY : Scheme.{u}) + (dZ : WithBot ℕ∞) := by
+    rw [AlgebraicGeometry.topologicalKrullDim_pullback_of_isVariety K (pullback.fst sX sY ≫ sX) sZ, hdZ]
   have he13 := (topologicalKrullDim_triple_pullback_eq K sX sY sZ hdX hdY).2
   rw [show chowPullback K sX sY hX hY hdX hdY f hf hlm
       (chowPullback K sY sZ hY hZ hdY hdZ g hg hkl c)
@@ -426,7 +426,7 @@ theorem chowPullback_comp {k l m : ℤ} (hkl : k + dY = dZ + l) (hlm : l + dX = 
   set F := flatPullbackChowOfRelativeDimension (fieldChowSituation K)
     (pullback.fst (pullback.fst sX sY ≫ sX) sZ ≫ (pullback.fst sX sY ≫ sX))
     (pullback.fst sX sY ≫ sX) (pullback.fst (pullback.fst sX sY ≫ sX) sZ) rfl dZ
-    (relativeDimension_of_flat_of_isVariety K
+    (AlgebraicGeometry.relativeDimension_of_flat_of_isVariety K
       (pullback.fst (pullback.fst sX sY ≫ sX) sZ ≫ (pullback.fst sX sY ≫ sX))
       (pullback.fst sX sY ≫ sX) (pullback.fst (pullback.fst sX sY ≫ sX) sZ) rfl dZ he12)
     (dX : ℤ) Γf

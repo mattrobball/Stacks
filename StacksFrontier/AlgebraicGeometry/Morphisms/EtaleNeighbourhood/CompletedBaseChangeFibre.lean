@@ -73,7 +73,7 @@ Injectivity holds because both sides are fields. For surjectivity, the residue f
 `𝒪_{S, s} → 𝒪^∧_{S, s}` is bijective, and it factors through `κ(t)` because `σ` is a map of
 `𝒪_{S, s}`-algebras. -/
 theorem residueField_map_bijective_of_algebraMap
-    (f : T ⟶ S) [IsNoetherian S] (s : S) (t : T) (ht : f t = s)
+    (f : T ⟶ S) [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T) (ht : f t = s)
     (σ : T.presheaf.stalk t →+* completedStalk S s) [IsLocalHom σ]
     (hbase : σ.comp ((f.stalkMap t).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) ht).symm).hom) =
@@ -109,7 +109,7 @@ above. It covers neither the existence of the pointed finite type extension nor 
 isomorphism of conormal algebras; the full statement of the tag is
 `exists_finiteType_pointed_extension_conormalAlgebra_iso_of_isLocalHom`. -/
 theorem hasFibreImmersion_of_isLocalHom
-    (f : T ⟶ S) (p : Y ⟶ T) [IsNoetherian S] (s : S) (t : T) (ht : f t = s)
+    (f : T ⟶ S) (p : Y ⟶ T) [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T) (ht : f t = s)
     (σ : T.presheaf.stalk t →+* completedStalk S s) (hσ : IsLocalHom σ)
     (hbase : σ.comp ((f.stalkMap t).hom.comp
         (eqToHom (congrArg (fun z ↦ S.presheaf.stalk z) ht).symm).hom) =
@@ -243,7 +243,7 @@ point.** For `b = Spec σ ≫ T.fromSpecStalk t` the morphism of
 closed point of `Spec(𝒪^∧_{S,s})`. Neither the closed immersion `j`, nor the locality of `σ`, nor
 its being a map of `𝒪_{S,s}`-algebras is used; `S` Noetherian enters only to make `𝒪^∧_{S,s}` a
 local ring. -/
-theorem base_eq_closedPoint_completedStalk [IsNoetherian S] (s : S) (t : T)
+theorem base_eq_closedPoint_completedStalk [AlgebraicGeometry.IsNoetherian S] (s : S) (t : T)
     (σ : T.presheaf.stalk t →+* completedStalk S s)
     (r : Spec (CommRingCat.of (T.residueField t)) ⟶
       Spec (CommRingCat.of (completedStalk S s)))

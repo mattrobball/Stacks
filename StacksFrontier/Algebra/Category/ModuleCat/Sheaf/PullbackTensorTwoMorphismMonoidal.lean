@@ -45,9 +45,10 @@ two direct images is the identity there
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.CategoryTheory.Sheaf
 open AlgebraicGeometry.SheafOfModules
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
@@ -118,10 +119,10 @@ This is the hypothesis the law of `StacksDraft.…​.PullbackTensorMateMonoidal
 reason the two-field and four-field pictures agree at the level the law's proof works at. -/
 lemma moduleSheafFunctor_map_modulesPushforwardMap_app
     (N : SheafOfModules.{w} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         ((f.toModulesPushforwardIso.hom ≫ t.pushforwardModulesMap ≫
           g.toModulesPushforwardIso.inv).app N) =
-      t.t.app (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) N) :=
+      t.t.app (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) N) :=
   rfl
 
 /-- **The comparison of Stacks 03EL is compatible with a 2-morphism of morphisms of ringed
@@ -165,3 +166,4 @@ theorem pullbackTensorIso_hom_app_comp_pullbackModulesMap
 end AlgebraicGeometry.RingedToposHom.TwoMorphism
 
 end
+end Stacks

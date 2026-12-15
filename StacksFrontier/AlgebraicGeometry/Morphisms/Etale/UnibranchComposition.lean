@@ -33,11 +33,13 @@ stated as `closure (f '' C) = Set.univ`.
 * [Stacks Project, Tag 0GSB](https://stacks.math.columbia.edu/tag/0GSB)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -49,19 +51,19 @@ geometrically unibranch at `f x`, and `x` is a specialization of a point whose i
 the generic point, then `f` is étale at `x`. -/
 @[stacks 0GSA "first factor"]
 theorem etaleAt_left_of_comp_etaleAt_of_specializes_genericPoint
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIntegral Y] {x x' : X}
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.IsIntegral Y] {x x' : X}
     (hy : IsGeometricallyUnibranchAt Y (f x)) (hcomp : EtaleAt (f ≫ g) x)
     (hxx' : x' ⤳ x) (hx' : f x' = genericPoint Y) :
     EtaleAt f x := by
   obtain ⟨U, hU, hxU, hUcomp⟩ :=
     exists_isAffineOpen_etale_comp_ι_of_etaleAt (f ≫ g) x hcomp
   let fU : U.toScheme ⟶ Y := U.ι ≫ f
-  have : Etale (fU ≫ g) := by simpa [fU, Category.assoc] using hUcomp
+  have : AlgebraicGeometry.Etale (fU ≫ g) := by simpa [fU, Category.assoc] using hUcomp
   have : Unramified (fU ≫ g) := ⟨fun z =>
     ((etaleAt_iff_smoothAt_and_unramifiedAt (fU ≫ g) z).mp
-      ((etale_iff_forall_etaleAt (fU ≫ g)).mp ‹Etale (fU ≫ g)› z)).2⟩
+      ((etale_iff_forall_etaleAt (fU ≫ g)).mp ‹AlgebraicGeometry.Etale (fU ≫ g)› z)).2⟩
   have : Unramified fU := unramified_of_comp fU g
-  have : LocallyOfFiniteType fU :=
+  have : AlgebraicGeometry.LocallyOfFiniteType fU :=
     ((unramified_iff_locallyOfFiniteType_and_formallyUnramified fU).mp ‹Unramified fU›).1
   have hx'U : x' ∈ U := (specializes_iff_forall_open.mp hxx') U U.is_open' hxU
   let xu : U.toScheme := ⟨x, hxU⟩
@@ -77,7 +79,7 @@ theorem etaleAt_left_of_comp_etaleAt_of_specializes_genericPoint
 is étale at the image of `x`. -/
 @[stacks 0GSA "second factor"]
 theorem etaleAt_right_of_comp_etaleAt_of_specializes_genericPoint
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIntegral Y] {x x' : X}
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.IsIntegral Y] {x x' : X}
     (hy : IsGeometricallyUnibranchAt Y (f x)) (hcomp : EtaleAt (f ≫ g) x)
     (hxx' : x' ⤳ x) (hx' : f x' = genericPoint Y) :
     EtaleAt g (f x) := by
@@ -85,37 +87,37 @@ theorem etaleAt_right_of_comp_etaleAt_of_specializes_genericPoint
     (etaleAt_left_of_comp_etaleAt_of_specializes_genericPoint f g hy hcomp hxx' hx')
   obtain ⟨V, hV, hxV, hVcomp⟩ :=
     exists_isAffineOpen_etale_comp_ι_of_etaleAt (f ≫ g) x hcomp
-  obtain ⟨W, hW, hxW, hWUV⟩ := exists_isAffineOpen_mem_and_subset (show x ∈ U ⊓ V from ⟨hxU, hxV⟩)
-  have hUFi : Etale (U.ι ≫ f) := hUF
-  have hVci : Etale (V.ι ≫ (f ≫ g)) := hVcomp
-  have hWf : Etale (W.ι ≫ f) := by
-    rw [← Scheme.homOfLE_ι X (show W ≤ U from hWUV.trans inf_le_left), Category.assoc]
+  obtain ⟨W, hW, hxW, hWUV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show x ∈ U ⊓ V from ⟨hxU, hxV⟩)
+  have hUFi : AlgebraicGeometry.Etale (U.ι ≫ f) := hUF
+  have hVci : AlgebraicGeometry.Etale (V.ι ≫ (f ≫ g)) := hVcomp
+  have hWf : AlgebraicGeometry.Etale (W.ι ≫ f) := by
+    rw [← AlgebraicGeometry.Scheme.homOfLE_ι X (show W ≤ U from hWUV.trans inf_le_left), Category.assoc]
     infer_instance
-  have hWcomp : Etale (W.ι ≫ (f ≫ g)) := by
-    rw [← Scheme.homOfLE_ι X (show W ≤ V from hWUV.trans inf_le_right), Category.assoc]
+  have hWcomp : AlgebraicGeometry.Etale (W.ι ≫ (f ≫ g)) := by
+    rw [← AlgebraicGeometry.Scheme.homOfLE_ι X (show W ≤ V from hWUV.trans inf_le_right), Category.assoc]
     infer_instance
   let F : W.toScheme ⟶ Y := W.ι ≫ f
   let O : Y.Opens := ⟨Set.range F, (show IsOpenMap F from by
-    have : Etale F := hWf
-    exact Scheme.Hom.isOpenMap F).isOpen_range⟩
+    have : AlgebraicGeometry.Etale F := hWf
+    exact AlgebraicGeometry.Scheme.Hom.isOpenMap F).isOpen_range⟩
   have hxO : f x ∈ O := ⟨⟨x, hxW⟩, rfl⟩
   let D : W.toScheme.Opens := F ⁻¹ᵁ O
   let e : D.toScheme ⟶ O.toScheme := F.resLE O D le_rfl
   let q : O.toScheme ⟶ Z := O.ι ≫ g
-  have : Surjective e :=
+  have : AlgebraicGeometry.Surjective e :=
     ⟨fun ⟨_, w, hw⟩ => hw ▸ ⟨⟨w, ⟨w, rfl⟩⟩, Subtype.ext (by simp [e])⟩⟩
-  have : Etale (e ≫ q) := by
+  have : AlgebraicGeometry.Etale (e ≫ q) := by
     rw [show e ≫ q = D.ι ≫ (W.ι ≫ (f ≫ g)) by simp [e, q, F, Category.assoc]]
     infer_instance
-  have : Etale q := Stacks.Etale.etale_of_comp_surjective_etale e q
+  have : AlgebraicGeometry.Etale q := Stacks.Etale.etale_of_comp_surjective_etale e q
   exact etaleAt_of_comp_isOpenImmersion O.ι g ⟨f x, hxO⟩
-    ((etale_iff_forall_etaleAt q).mp ‹Etale q› ⟨f x, hxO⟩)
+    ((etale_iff_forall_etaleAt q).mp ‹AlgebraicGeometry.Etale q› ⟨f x, hxO⟩)
 
 /-- The generic point of an irreducible component whose image is dense maps to the generic point
 of an integral target, and generalizes any point of that component. -/
 @[ega "0 2.1.8" "special case"]
 private theorem exists_specializes_genericPoint_of_dominant_component
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIntegral Y]
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsIntegral Y]
     (hdom : ∀ C : irreducibleComponents X, closure (f '' (C : Set X)) = Set.univ) (x : X) :
     ∃ x' : X, x' ⤳ x ∧ f x' = genericPoint Y := by
   let C : irreducibleComponents X :=
@@ -131,10 +133,10 @@ private theorem exists_specializes_genericPoint_of_dominant_component
 unibranch, and every irreducible component of the source dominates it, then `f` is étale. -/
 @[stacks 0GSB "first factor"]
 theorem etale_left_of_comp_etale_of_dominant_components
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIntegral Y]
-    (hY : IsGeometricallyUnibranch Y) (hcomp : Etale (f ≫ g))
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.IsIntegral Y]
+    (hY : IsGeometricallyUnibranch Y) (hcomp : AlgebraicGeometry.Etale (f ≫ g))
     (hdom : ∀ C : irreducibleComponents X, closure (f '' (C : Set X)) = Set.univ) :
-    Etale f := by
+    AlgebraicGeometry.Etale f := by
   rw [etale_iff_forall_etaleAt]
   intro x
   obtain ⟨x', hxx', hx'⟩ := exists_specializes_genericPoint_of_dominant_component f hdom x
@@ -146,8 +148,8 @@ theorem etale_left_of_comp_etale_of_dominant_components
 at every point in the image of the first. -/
 @[stacks 0GSB "second factor"]
 theorem etaleAt_right_of_comp_etale_of_dominant_components
-    {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsIntegral Y]
-    (hY : IsGeometricallyUnibranch Y) (hcomp : Etale (f ≫ g))
+    {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [AlgebraicGeometry.IsIntegral Y]
+    (hY : IsGeometricallyUnibranch Y) (hcomp : AlgebraicGeometry.Etale (f ≫ g))
     (hdom : ∀ C : irreducibleComponents X, closure (f '' (C : Set X)) = Set.univ) :
     ∀ y ∈ Set.range f, EtaleAt g y := by
   rintro y ⟨x, rfl⟩
@@ -158,3 +160,4 @@ theorem etaleAt_right_of_comp_etale_of_dominant_components
 end AlgebraicGeometry
 
 end
+end Stacks

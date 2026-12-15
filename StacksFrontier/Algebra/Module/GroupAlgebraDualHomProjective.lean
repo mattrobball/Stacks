@@ -26,7 +26,7 @@ the proof of [Stacks, Tag 03UG].
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidAlgebra CategoryTheory.FilteredDerived
+open CategoryTheory MonoidAlgebra _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 

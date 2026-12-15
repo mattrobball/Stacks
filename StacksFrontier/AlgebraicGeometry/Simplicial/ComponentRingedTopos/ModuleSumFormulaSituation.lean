@@ -74,9 +74,10 @@ on the nose.
 * [Stacks Project, Tag 0D75](https://stacks.math.columbia.edu/tag/0D75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
 universe u
@@ -139,7 +140,7 @@ theorem exactFunctor_componentModuleLowerShriek'
   let e := S.moduleSumFormula P n m ≪≫
     (biproduct.isoCoproduct fun φ : n ⟶ m => S.transitionPullbackModules' P φ).symm ≪≫
     biproduct.isoProduct fun φ : n ⟶ m => S.transitionPullbackModules' P φ
-  refine preservesLimitsOfShape_of_isLimitFan (fun φ => e.hom ≫ Pi.π _ φ) ?_
+  refine Limits.preservesLimitsOfShape_of_isLimitFan (fun φ => e.hom ≫ Pi.π _ φ) ?_
   refine IsLimit.ofIsoLimit (productIsProduct _) (Cone.ext e.symm ?_)
   rintro ⟨φ⟩
   simp
@@ -186,3 +187,4 @@ theorem injective_componentModuleRestriction'
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

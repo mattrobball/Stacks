@@ -91,10 +91,10 @@ theorem isGorensteinLocalRing_of_algEquiv_multicross (K : Type u) [Field K] (A :
     [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [Algebra K A]
     (e : A ≃ₐ[K] ↥(multicross K 2)) : Dualizing.IsGorensteinLocalRing A := by
   let R := MvPowerSeries (Fin 2) K
-  let f : R := X 0 * X 1
+  let f : R := MvPowerSeries.X 0 * MvPowerSeries.X 1
   let _ : IsRegularLocalRing R := MvPowerSeries.isRegularLocalRing K 2
   let _ : IsDomain R := IsRegularLocalRing.isDomain _
-  have hX : ∀ i : Fin 2, (X i : R) ≠ 0 := by
+  have hX : ∀ i : Fin 2, (MvPowerSeries.X i : R) ≠ 0 := by
     intro i h
     have h' := congrArg (MvPowerSeries.coeff (R := K) (Finsupp.single i 1)) h
     simp [MvPowerSeries.coeff_X] at h'
@@ -180,7 +180,7 @@ theorem isGorensteinLocalRing_stalk_of_isNode (k : Type u) [Field k] (X : Scheme
   let f : X ⟶ AlgebraicGeometry.Spec (.of k) := X ↘ AlgebraicGeometry.Spec (.of k)
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback f g : Scheme.{u})
+  let Y := (Limits.pullback f g : Scheme.{u})
   let _ : Y.Over (AlgebraicGeometry.Spec (.of K)) := ⟨pullback.snd f g⟩
   have _ : LocallyOfFiniteType (Y ↘ AlgebraicGeometry.Spec (.of K)) := by
     change LocallyOfFiniteType (pullback.snd f g)
@@ -226,7 +226,7 @@ morphism of spectra is integral, hence so is its base change, and integral morph
 closed. -/
 private theorem isClosed_image_baseChange (k K : Type u) [Field k] [Field K] [Algebra k K]
     [Algebra.IsIntegral k K] {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}))
     (hy : IsClosed ({y} : Set _)) :
     IsClosed ({(pullback.fst f
@@ -237,7 +237,7 @@ private theorem isClosed_image_baseChange (k K : Type u) [Field k] [Field K] [Al
     IsIntegralHom.SpecMap_iff.mpr
       (show (CommRingCat.ofHom (algebraMap k K)).hom.IsIntegral from
         algebraMap_isIntegral_iff.mpr inferInstance)
-  let p : (pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
+  let p : (Limits.pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
   have : IsIntegralHom p := inferInstance
   simpa only [Set.image_singleton] using p.isClosedMap {y} hy
 
@@ -245,7 +245,7 @@ private theorem isClosed_image_baseChange (k K : Type u) [Field k] [Field K] [Al
 at any point above it. -/
 private theorem smoothAt_baseChange (k K : Type u) [Field k] [Field K] [Algebra k K]
     {X : Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
-    (y : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (y : (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
       Scheme.{u}))
     (hy : InfinitesimalLifting.SmoothAt f
       ((pullback.fst f
@@ -254,10 +254,10 @@ private theorem smoothAt_baseChange (k K : Type u) [Field k] [Field K] [Algebra 
       (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) y := by
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let p : (pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
-  let q : (pullback f g : Scheme.{u}) ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
+  let p : (Limits.pullback f g : Scheme.{u}) ⟶ X := pullback.fst f g
+  let q : (Limits.pullback f g : Scheme.{u}) ⟶ AlgebraicGeometry.Spec (.of K) := pullback.snd f g
   obtain ⟨U, hxU, hs⟩ := hy
-  let V : (pullback f g : Scheme.{u}).Opens := p ⁻¹ᵁ U
+  let V : (Limits.pullback f g : Scheme.{u}).Opens := p ⁻¹ᵁ U
   have hyV : y ∈ V := hxU
   have hpb : IsPullback (p ∣_ U) V.ι U.ι p := isPullback_morphismRestrict p U
   have hbig : IsPullback (p ∣_ U) (V.ι ≫ q) (U.ι ≫ f) g := by
@@ -276,11 +276,11 @@ private theorem hasAtWorstNodalSingularities_baseChange_of_isIntegral
     [Algebra.IsIntegral k K] (X : Scheme.{u}) [X.Over (AlgebraicGeometry.Spec (.of k))]
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X) :
-    letI : (pullback (X ↘ AlgebraicGeometry.Spec (.of k))
+    letI : (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k))
         (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
         (AlgebraicGeometry.Spec (.of K)) :=
       ⟨pullback.snd _ _⟩
-    HasAtWorstNodalSingularities K (pullback (X ↘ AlgebraicGeometry.Spec (.of k))
+    HasAtWorstNodalSingularities K (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k))
       (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
   intro y hy
   rcases hnodal _ (isClosed_image_baseChange k K (X ↘ AlgebraicGeometry.Spec (.of k)) y hy) with
@@ -318,11 +318,11 @@ theorem geometricallyReduced_of_hasAtWorstNodalSingularities (k : Type u) [Field
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
     (_hequidim : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
-    GeometricallyReduced (X ↘ AlgebraicGeometry.Spec (.of k)) := by
+    AlgebraicGeometry.GeometricallyReduced (X ↘ AlgebraicGeometry.Spec (.of k)) := by
   let K := AlgebraicClosure k
   let g : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
     AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))
-  let Y := (pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g : Scheme.{u})
+  let Y := (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k)) g : Scheme.{u})
   let _ : Y.Over (AlgebraicGeometry.Spec (.of K)) :=
     ⟨pullback.snd (X ↘ AlgebraicGeometry.Spec (.of k)) g⟩
   have _ : LocallyOfFiniteType (Y ↘ AlgebraicGeometry.Spec (.of K)) := by
@@ -374,11 +374,11 @@ theorem hasAtWorstNodalSingularities_baseChange (k K : Type u) [Field k] [Field 
     [LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
     (hequidim : TopologicalSpace.Equidimensional X) (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X) :
-    letI : (pullback (X ↘ AlgebraicGeometry.Spec (.of k))
+    letI : (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k))
         (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).Over
         (AlgebraicGeometry.Spec (.of K)) :=
       ⟨pullback.snd _ _⟩
-    HasAtWorstNodalSingularities K (pullback (X ↘ AlgebraicGeometry.Spec (.of k))
+    HasAtWorstNodalSingularities K (Limits.pullback (X ↘ AlgebraicGeometry.Spec (.of k))
       (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}) := by
   intro y _
   set x := (pullback.fst (X ↘ AlgebraicGeometry.Spec (.of k))

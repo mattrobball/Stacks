@@ -54,18 +54,20 @@ remark (2)) enters through the multiplicativity `AlgebraicGeometry.Scheme.ord_mu
 * [Stacks Project, Tag 0BE3](https://stacks.math.columbia.edu/tag/0BE3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Stacks 02AR part (2), the local ring as a subring.** On an integral scheme the local ring
 `𝒪_{X, Z}` at the generic point of a prime divisor `Z` embeds into the function field `K(X)`. -/
 @[stacks 02AR "prime_divisor"]
-theorem PrimeDivisor.algebraMap_stalk_functionField_injective [IsIntegral X]
+theorem PrimeDivisor.algebraMap_stalk_functionField_injective [AlgebraicGeometry.IsIntegral X]
     (Z : PrimeDivisor X) :
     Function.Injective
       (algebraMap (X.presheaf.stalk Z.genericPoint) X.functionField) :=
@@ -76,14 +78,14 @@ variable (X) in
 on a Noetherian integral scheme: the coefficient at a prime divisor `Z` is the order of vanishing
 of `f` at the generic point of `Z`. -/
 @[stacks 02AR "rational_function_weil_divisor"]
-def rationalFunctionWeilDivisor [IsNoetherian X] [IsIntegral X] (f : X.functionFieldˣ) :
+def rationalFunctionWeilDivisor [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X] (f : X.functionFieldˣ) :
     WeilDivisor X :=
   ⟨fun Z => X.ord (f : X.functionField) Z.genericPoint, ord_mem_weilDivisor X _⟩
 
 /-- **Stacks 02AR part (3).** The coefficient of the Weil divisor of a rational function at a
 prime divisor `Z` is the order `v_Z(f)`. -/
 @[stacks 02AR "rational_function_weil_divisor"]
-theorem rationalFunctionWeilDivisor_apply [IsNoetherian X] [IsIntegral X]
+theorem rationalFunctionWeilDivisor_apply [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) :
     (rationalFunctionWeilDivisor X f).val Z = X.ord (f : X.functionField) Z.genericPoint :=
   rfl
@@ -91,7 +93,7 @@ theorem rationalFunctionWeilDivisor_apply [IsNoetherian X] [IsIntegral X]
 /-- **Stacks 02AR part (3), clause (b).** If the rational function `f` lies in the local ring
 `𝒪_{X, Z}`, its coefficient at `Z` is the length of `𝒪_{X, Z} / (f)`. -/
 @[stacks 02AR "rational_function_weil_divisor"]
-theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap [IsNoetherian X] [IsIntegral X]
+theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) (a : X.presheaf.stalk Z.genericPoint)
     (hf : (f : X.functionField) = algebraMap _ X.functionField a) :
     (rationalFunctionWeilDivisor X f).val Z =
@@ -106,7 +108,7 @@ theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap [IsNoetherian X] [IsI
 /-- **Stacks 02AR part (3), clause (a).** If the rational function `f` is a unit of the local
 ring `𝒪_{X, Z}`, its coefficient at `Z` is zero. -/
 @[stacks 02AR "rational_function_weil_divisor"]
-theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap_unit [IsNoetherian X] [IsIntegral X]
+theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap_unit [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) (u : (X.presheaf.stalk Z.genericPoint)ˣ)
     (hf : (f : X.functionField) =
       algebraMap _ X.functionField (u : X.presheaf.stalk Z.genericPoint)) :
@@ -121,7 +123,7 @@ theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap_unit [IsNoetherian X]
 two elements of the local ring `𝒪_{X, Z}`, its coefficient at `Z` is the difference of the
 lengths of `𝒪_{X, Z} / (a)` and `𝒪_{X, Z} / (b)`. -/
 @[stacks 02AR "rational_function_weil_divisor"]
-theorem rationalFunctionWeilDivisor_apply_of_eq_div [IsNoetherian X] [IsIntegral X]
+theorem rationalFunctionWeilDivisor_apply_of_eq_div [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) (a b : X.presheaf.stalk Z.genericPoint)
     (hf : (f : X.functionField) =
       algebraMap _ X.functionField a / algebraMap _ X.functionField b) :
@@ -143,7 +145,7 @@ theorem rationalFunctionWeilDivisor_apply_of_eq_div [IsNoetherian X] [IsIntegral
       algebraMap _ X.functionField a := by
     rw [hf, div_mul_cancel₀ _ hb]
   have hord := congrArg (fun g => X.ord g Z.genericPoint) hmul
-  rw [Scheme.ord_mul f.ne_zero hb,
+  rw [AlgebraicGeometry.Scheme.ord_mul f.ne_zero hb,
     ord_algebraMap_stalk Z.genericPoint Z.coheight_genericPoint_eq_one a ha,
     ord_algebraMap_stalk Z.genericPoint Z.coheight_genericPoint_eq_one b hb'] at hord
   rw [rationalFunctionWeilDivisor_apply]
@@ -152,7 +154,7 @@ theorem rationalFunctionWeilDivisor_apply_of_eq_div [IsNoetherian X] [IsIntegral
 /-- The Weil divisor of a rational function is the principal Weil divisor of Tag 0BE3, once the
 invertible rational maps to the affine line are identified with the units of the function
 field. -/
-theorem principalDivisor_eq_rationalFunctionWeilDivisor [IsNoetherian X] [IsIntegral X]
+theorem principalDivisor_eq_rationalFunctionWeilDivisor [AlgebraicGeometry.IsNoetherian X] [AlgebraicGeometry.IsIntegral X]
     (f : (Stacks.Chow.rationalFunctions X)ˣ) :
     principalDivisor X f = rationalFunctionWeilDivisor X
       (Units.map (Stacks.Chow.rationalFunctionsEquivFunctionField X).val.toMonoidHom f) :=
@@ -161,3 +163,4 @@ theorem principalDivisor_eq_rationalFunctionWeilDivisor [IsNoetherian X] [IsInte
 end AlgebraicGeometry
 
 end
+end Stacks

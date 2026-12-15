@@ -86,9 +86,10 @@ check of the component equation — one delta step away — exceeds its budget, 
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -110,8 +111,9 @@ theorem unit_conjugate_ofNatIsoLeft {C D C' D' : Type*} [Category C] [Category D
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The direct image of sheaves of sets on the small étale sites, read on the spaces-étale sites
 through the comparison equivalences of Stacks 03G1, is restriction along spaces-étale base
@@ -187,7 +189,7 @@ theorem smallEtaleSetRestrictionAdjunction_unit_spacesIso {U V : AlgebraicSpaces
         (smallEtaleDirectImageSpacesIso B S hS h).hom.app
           ((smallEtaleSetRestriction B S hS h hh).obj P) := by
   rw [smallEtaleSetRestrictionSpacesIso_hom_app, smallEtaleDirectImageSpacesIso_hom_app]
-  exact unit_conjugate_ofNatIsoLeft
+  exact CategoryTheory.unit_conjugate_ofNatIsoLeft
     (smallEtaleComparisonRestriction B S hS U).asEquivalence
     (smallEtaleComparisonRestriction B S hS V).asEquivalence
     (spacesEtalePostcompSheafAdjunction B S hS (Type u) h hh)
@@ -304,7 +306,7 @@ theorem mateEquiv_smallEtaleSetRestrictionSpacesIso {U V : AlgebraicSpaces B S h
         (spacesEtalePostcompSheafAdjunction B S hS (Type u) h hh)
         (TwoSquare.mk _ _ _ _ (smallEtaleSetRestrictionSpacesIso B S hS h hh).hom) =
       TwoSquare.mk _ _ _ _ (smallEtaleDirectImageSpacesIso B S hS h).hom :=
-  mateEquiv_eq_of_unit _ _ _ _ (smallEtaleSetRestrictionAdjunction_unit_spacesIso B S hS h hh)
+  CategoryTheory.mateEquiv_eq_of_unit _ _ _ _ (smallEtaleSetRestrictionAdjunction_unit_spacesIso B S hS h hh)
 
 section Cube
 
@@ -366,3 +368,4 @@ end Cube
 end AlgebraicGeometry.Space
 
 end
+end Stacks

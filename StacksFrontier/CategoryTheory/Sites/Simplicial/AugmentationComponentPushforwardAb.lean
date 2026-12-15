@@ -61,9 +61,10 @@ spelling.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Topos.AbelianPushforward
 
 universe u
@@ -165,3 +166,4 @@ def rightDerivedAbelianComponentPushforwardIso (q : ℕ) :
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

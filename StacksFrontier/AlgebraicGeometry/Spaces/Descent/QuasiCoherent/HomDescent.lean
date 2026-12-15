@@ -58,15 +58,17 @@ The module universe is the universe of the structure rings, because
 * [Stacks Project, Tag 041G](https://stacks.math.columbia.edu/tag/041G)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Two morphisms of modules whose inverse images along an étale morphism agree have equal
 étale restrictions: the two descriptions of the inverse image are naturally isomorphic by
@@ -178,3 +180,4 @@ theorem faithful_canonicalDescentFunctor_of_isZariskiCovering
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

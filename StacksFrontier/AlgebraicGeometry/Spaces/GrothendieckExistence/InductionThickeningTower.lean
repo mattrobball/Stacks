@@ -28,25 +28,27 @@ Nothing is registered: the result is conditional on Stacks 08BE and 08B9 (as the
 `StacksFrontier/AlgebraicGeometry/Spaces/GrothendieckExistence/Statements.lean`).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (V : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
   (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) {X : AlgebraicSpaces B S hS}
   (f : X ⟶ schemeSpace V)
 
 /-- The transition between fibres commutes with their inclusions into `X`, on underlying maps. -/
 private theorem fibreTransition_hom_comp_fibreInclusion_hom {V₁ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₁)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₁)]
     (I₁ : Ideal Γ((BigFppfOver.toScheme B S hS).obj V₁, ⊤)) {X₁ : AlgebraicSpaces B S hS}
     (f₁ : X₁ ⟶ schemeSpace V₁) {m n : ℕ} (h : m ≤ n) :
     (fibreTransition V₁ I₁ f₁ h).hom ≫ (fibreInclusion V₁ I₁ f₁ n).hom =
@@ -55,7 +57,7 @@ private theorem fibreTransition_hom_comp_fibreInclusion_hom {V₁ : BigFppfOver 
 
 /-- The inclusions of the fibres into `X` are compatible with the transitions on points. -/
 private theorem pointsMap_fibreThickening_ι_pointsMap_fibreTransition {V₁ : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V₁)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₁)]
     (I₁ : Ideal Γ((BigFppfOver.toScheme B S hS).obj V₁, ⊤)) {X₁ : AlgebraicSpaces B S hS}
     (f₁ : X₁ ⟶ schemeSpace V₁) {m n : ℕ} (h : m ≤ n) (x) :
     pointsMap B S hS _ (fibreThickening V₁ I₁ f₁ n).val.ι
@@ -88,11 +90,11 @@ theorem range_pointsMap_fibreThickening_ι_subset_of_pos {m : ℕ} (hm : 0 < m) 
     rw [range_pointsMap_ι_range, range_pointsMap_ι_range, range_pointsMap_yoneda_eq_preimage,
       range_pointsMap_yoneda_eq_preimage]
     refine Set.preimage_mono ?_
-    rw [range_eq_zeroLocus_ker_appTop _ (isAffineOpen_top _),
-      range_eq_zeroLocus_ker_appTop _ (isAffineOpen_top _),
+    rw [range_eq_zeroLocus_ker_appTop _ (AlgebraicGeometry.isAffineOpen_top _),
+      range_eq_zeroLocus_ker_appTop _ (AlgebraicGeometry.isAffineOpen_top _),
       ker_appTop_adicCompletionQuotientObjHom, ker_appTop_adicCompletionQuotientObjHom,
-      ← Scheme.zeroLocus_radical _ (I ^ n), Ideal.radical_pow I hn.ne',
-      ← Scheme.zeroLocus_radical _ (I ^ m), Ideal.radical_pow I hm.ne']
+      ← AlgebraicGeometry.Scheme.zeroLocus_radical _ (I ^ n), Ideal.radical_pow I hn.ne',
+      ← AlgebraicGeometry.Scheme.zeroLocus_radical _ (I ^ m), Ideal.radical_pow I hm.ne']
 
 omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)] in
 /-- **The transitions between positive-order fibres are surjective on points.** -/
@@ -115,7 +117,7 @@ theorem isClosedImmersion_fibreTransition {m n : ℕ} (h : m ≤ n) :
 theorem isFinitePresentation_fibreInclusion (n : ℕ) :
     IsFinitePresentation B S hS (fibreInclusion V I f n).hom := by
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, ⊤) :=
-    IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top _⟩
+    AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩
   refine isFinitePresentation_subspaceInclusion_of_forall_fg_definingIdealAt B S hS X
     (fibreThickening V I f n) fun U hU => ?_
   rw [definingIdealAt_fibreThickening V I f n U]
@@ -190,3 +192,4 @@ theorem exists_closedSubspace_of_isClosedImmersion_one (h08B9 : CompletionBiject
 end AlgebraicGeometry.Space
 
 end
+end Stacks

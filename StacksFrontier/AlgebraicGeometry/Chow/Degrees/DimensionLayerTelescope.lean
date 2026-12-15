@@ -112,7 +112,7 @@ theorem hom_ext {A : ℕ → X.Modules} {W : X.Modules} {g h : natCoproduct A �
 
 /-- The morphism out of `⨁_{p ≥ 0} A p` determined by a morphism out of each summand. -/
 def desc {A : ℕ → X.Modules} {W : X.Modules} (g : ∀ p, A p ⟶ W) : natCoproduct A ⟶ W :=
-  Sigma.desc fun p ↦ g p.down
+  Limits.Sigma.desc fun p ↦ g p.down
 
 /-- The morphism `desc g` restricts to `g p` on the `p`-th summand. -/
 @[reassoc (attr := simp)]
@@ -252,9 +252,9 @@ end natCoproduct
 /-! ### Coherence and support of a locally finite direct sum -/
 
 /-- **A direct sum of coherent `𝒪_X`-modules with locally finite supports is coherent.** -/
-theorem isCoherent_natCoproduct (A : ℕ → X.Modules) (hc : ∀ p, (A p).IsCoherent)
+theorem isCoherent_natCoproduct (A : ℕ → X.Modules) (hc : ∀ p, (Root.SheafOfModules.IsCoherent (A p)))
     (hLF : LocallyFinite fun p : ULift.{u} ℕ ↦ SheafOfModules.supp (A p.down)) :
-    (natCoproduct A).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (natCoproduct A)) :=
   isCoherent_coproduct_of_locallyFinite _ (fun p ↦ hc p.down) hLF
 
 /-- The support of `⨁_{p ≥ 0} A p` is contained in the union of the supports of the summands. -/
@@ -278,14 +278,14 @@ summands of positive index — have the same first two terms, so their third ter
 and `A 0`, have the same class. No Noetherian hypothesis is needed: local finiteness of the family
 of supports is what makes the direct sums coherent. -/
 theorem of_eq_natCoproduct_cokernel_of_filtration (A : ℕ → X.Modules) (u : ∀ p, A (p + 1) ⟶ A p)
-    (hu : ∀ p, Mono (u p)) (hc : ∀ p, (A p).IsCoherent)
+    (hu : ∀ p, Mono (u p)) (hc : ∀ p, (Root.SheafOfModules.IsCoherent (A p)))
     (hLF : LocallyFinite fun p : ULift.{u} ℕ ↦ SheafOfModules.supp (A p.down))
     (hdim : ∀ p, ∀ x ∈ SheafOfModules.supp (A p),
       relativeDimension C.dimensionFunction f x ≤ k)
     (F G : CoherentModulesDimLE C f k) (hF : F.obj.obj = A 0)
     (hG : G.obj.obj = natCoproduct fun p ↦ cokernel (u p)) :
-    GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) =
-      GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj G) := by
+    CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj F) =
+      CategoryTheory.GrothendieckGroup.of ((lowerDimensionClass C f (k - 1) k).isoModSerre.Q.obj G) := by
   have hLFS : LocallyFinite fun p : ULift.{u} ℕ ↦ SheafOfModules.supp (A (p.down + 1)) :=
     hLF.comp_injOn (g := fun p : ULift.{u} ℕ ↦ (⟨p.down + 1⟩ : ULift.{u} ℕ))
       (fun a _ b _ hab ↦ ULift.ext (by
@@ -298,13 +298,13 @@ theorem of_eq_natCoproduct_cokernel_of_filtration (A : ℕ → X.Modules) (u : �
   have hLFC : LocallyFinite fun p : ULift.{u} ℕ ↦
       SheafOfModules.supp (cokernel (u p.down)) :=
     hLF.subset fun p ↦ hsuppC p.down
-  have hcP : (natCoproduct A).IsCoherent := isCoherent_natCoproduct A hc hLF
-  have hcQ : (natCoproduct fun p ↦ A (p + 1)).IsCoherent :=
+  have hcP : (Root.SheafOfModules.IsCoherent (natCoproduct A)) := isCoherent_natCoproduct A hc hLF
+  have hcQ : (Root.SheafOfModules.IsCoherent (natCoproduct fun p ↦ A (p + 1))) :=
     isCoherent_natCoproduct _ (fun p ↦ hc (p + 1)) hLFS
-  have hcC : ∀ p, (cokernel (u p)).IsCoherent := fun p ↦
+  have hcC : ∀ p, (Root.SheafOfModules.IsCoherent (cokernel (u p))) := fun p ↦
     have := hc (p + 1); have := hc p
     AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel (u p)
-  have hcB : (natCoproduct fun p ↦ cokernel (u p)).IsCoherent :=
+  have hcB : (Root.SheafOfModules.IsCoherent (natCoproduct fun p ↦ cokernel (u p))) :=
     isCoherent_natCoproduct _ hcC hLFC
   have hd : ∀ B : ℕ → X.Modules, (∀ p, ∀ x ∈ SheafOfModules.supp (B p),
       relativeDimension C.dimensionFunction f x ≤ k) →

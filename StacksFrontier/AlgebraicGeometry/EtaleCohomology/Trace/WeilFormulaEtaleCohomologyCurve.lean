@@ -81,7 +81,7 @@ algebraically closed field is free of finite rank, and the alternating sum of th
 is the intersection number V(φ) = Δ_C · Γ_φ modulo ℓ^n"]
 theorem sum_trace_etaleConstantCohomologyPullback_eq_fixedPointIntersection
     {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}} (f : C ⟶ Spec (.of k))
-    [IsCurve k f] [Smooth f] [IsProper f] (φ : C ⟶ C) (w : φ ≫ f = f)
+    [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] (φ : C ⟶ C) (w : φ ≫ f = f)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) (n : ℕ) :
     (∀ i : ℕ, Module.Free (ZMod (ℓ ^ n))
         (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} C (ZMod (ℓ ^ n))) i) ∧
@@ -89,10 +89,10 @@ theorem sum_trace_etaleConstantCohomologyPullback_eq_fixedPointIntersection
         (Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} C (ZMod (ℓ ^ n))) i)) ∧
     ∑ i ∈ Finset.range 3, (-1 : ZMod (ℓ ^ n)) ^ i * LinearMap.trace (ZMod (ℓ ^ n)) _
         ((etaleConstantCohomologyPullback φ (ZMod (ℓ ^ n)) i).toZModLinearMap (ℓ ^ n)) =
-      (CurveGraph.fixedPointIntersection f (IsCurve.topologicalKrullDim_eq_one (f := f)).le φ w :
+      (AlgebraicGeometry.CurveGraph.fixedPointIntersection f (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le φ w :
         ZMod (ℓ ^ n)) := by
   refine ⟨module_free_finite_sheafH_etaleConstantSheaf f ℓ n hℓ, ?_⟩
   rw [sum_trace_etaleConstantCohomologyPullback_eq_toZModPow f φ w ℓ n hℓ,
-    ← CurveGraph.fixedPointIntersection_eq f _ φ w ℓ hℓ, map_intCast]
+    ← AlgebraicGeometry.CurveGraph.fixedPointIntersection_eq f _ φ w ℓ hℓ, map_intCast]
 
 end Stacks.EtaleCohomology

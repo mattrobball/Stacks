@@ -70,9 +70,10 @@ nothing below depends on the universes being equal.
   [Tag 09LM](https://stacks.math.columbia.edu/tag/09LM).
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -108,7 +109,7 @@ derived functor is defined at every object of `K(A, d)`, meaning that the pro-ob
 `Qis(A)/X ⥤ D(B, d)` is essentially constant (Tag 05SV). -/
 @[stacks 09LS "existence in the pro-object sense"]
 theorem tensorFunctorToDerivedCategory_isLeftDerivable (N : Bimodule A B) :
-    (tensorFunctorToDerivedCategory N).IsLeftDerivable (quasiIsomorphisms' A) :=
+    (CategoryTheory.Functor.IsLeftDerivable (tensorFunctorToDerivedCategory N) (quasiIsomorphisms' A)) :=
   tensorFunctorToDerivedCategory_isLeftDerivable_of_resolutions N
     (exists_quasiIso_leftOrthogonal_acyclic A)
 
@@ -160,3 +161,4 @@ instance derivedTensorFunctor_isLeftDerivedFunctor (N : Bimodule A B) :
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

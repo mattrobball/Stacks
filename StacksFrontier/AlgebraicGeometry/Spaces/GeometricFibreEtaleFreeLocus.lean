@@ -123,15 +123,17 @@ proofs below are the finite-free transcription of the pair for plain freeness.
 * [Stacks Project, Tag 05WY](https://stacks.math.columbia.edu/tag/05WY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse image of a finite free module -/
 
@@ -277,7 +279,7 @@ etale neighbourhood of xbar inside X_ybar read as in the locus of 0CZT, and clau
 source's Zariski-chart reading"]
 theorem mem_etaleFiniteFreeLocus_geometricFibre_of_isFiniteFreeNearGeometricPoint
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (M : Modules.{u, u} B S hS X.obj X.property)
-    (hM : M.IsQuasicoherentOnSite) (xbar : GeometricPoint B S hS X.obj)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (xbar : GeometricPoint B S hS X.obj)
     (h : IsFiniteFreeNearGeometricPoint B S hS xbar M) :
     (geometricFibrePoint B S hS f xbar).image ∈
       etaleFiniteFreeLocus B S hS ((modulePullback B S hS
@@ -303,7 +305,7 @@ M_xbar / m_ybar M_xbar over O_{X, xbar} / m_ybar O_{X, xbar}, whose identificati
 local ring of that fibre is condition (2) of Stacks 05WY and is not available"]
 theorem mem_etaleFiniteFreeLocus_geometricFibre_of_flat_geometricFibreModuleStalk
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (M : Modules.{u, u} B S hS X.obj X.property)
-    [M.IsQuasicoherentOnSite] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
+    [(SheafOfModules.IsQuasicoherentOnSite M)] (hf : IsLocallyOfFinitePresentation B S hS f.hom)
     (hfp : IsFinitePresentationOnCharts B S hS X.property M)
     (xbar : GeometricPoint B S hS X.obj)
     (hflat : IsFlatOverAtGeometricPoint B S hS f M xbar)
@@ -320,3 +322,4 @@ theorem mem_etaleFiniteFreeLocus_geometricFibre_of_flat_geometricFibreModuleStal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -49,13 +49,15 @@ that identification.
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u₁} [Category.{v₁} D] {X : D} {Z : Type u₂} [Category.{v₂} Z]
 
@@ -83,14 +85,14 @@ terminal object of `𝒟/U.left` with the object it was built from: the chosen c
 there. -/
 noncomputable def slicePointUnit :
     (slicePointOfObject p U y hy).obj (Over.mk (𝟙 U.left)) ⟶ y :=
-  IsPreFibered.pullbackMap hy (structHom U (Over.mk (𝟙 U.left)))
+  Functor.IsPreFibered.pullbackMap hy (structHom U (Over.mk (𝟙 U.left)))
 
 /-- The comparison morphism of `CategoryTheory.Functor.slicePointUnit` is vertical over `U`. -/
 theorem isHomLift_slicePointUnit : p.IsHomLift (𝟙 U) (slicePointUnit p U y hy) := by
   have h : p.IsHomLift (structHom U (Over.mk (𝟙 U.left))) (slicePointUnit p U y hy) :=
     inferInstanceAs
       (p.IsHomLift (structHom U (Over.mk (𝟙 U.left)))
-        (IsPreFibered.pullbackMap hy (structHom U (Over.mk (𝟙 U.left)))))
+        (Functor.IsPreFibered.pullbackMap hy (structHom U (Over.mk (𝟙 U.left)))))
   rw [structHom_mkId U] at h
   have h' : p.IsHomLift (eqToHom (overMap_obj_mkId U) ≫ 𝟙 U) (slicePointUnit p U y hy) := by
     rwa [Category.comp_id]
@@ -111,3 +113,4 @@ theorem exists_slicePoint :
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -117,13 +117,15 @@ hypothesis.
 * [Stacks Project, Tag 023T](https://stacks.math.columbia.edu/tag/023T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w'' w' w v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasicoherentDescentData
 
@@ -131,7 +133,7 @@ namespace QuasicoherentDescentData
 
 section Comp
 
-variable {U V W : Scheme.{u}} {𝒳 : PreZeroHypercover.{w} U} {𝒴 : PreZeroHypercover.{w'} V}
+variable {U V W : AlgebraicGeometry.Scheme.{u}} {𝒳 : PreZeroHypercover.{w} U} {𝒴 : PreZeroHypercover.{w'} V}
   {𝒵 : PreZeroHypercover.{w''} W} {g : U ⟶ V} {h : V ⟶ W} {k : U ⟶ W}
 
 /-- **Restriction along a composite of morphisms of families is the composite of the
@@ -146,7 +148,7 @@ is the transfer across the inclusion of the quasi-coherent descent data, exactly
 `…pullFunctorIsoOfEq` transfers `…pullFunctorIso`.  The index map and the component morphisms of
 `HomOver.comp` are *on the nose* the `α ∘ β` and `r'` of Mathlib's statement, which is why no
 transport appears. -/
-public noncomputable def pullFunctorCompIso (Φ : 𝒳.HomOver 𝒴 g) (Ψ : 𝒴.HomOver 𝒵 h)
+public noncomputable def pullFunctorCompIso (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒳 𝒴 g)) (Ψ : (CategoryTheory.PreZeroHypercover.HomOver 𝒴 𝒵 h))
     (hk : g ≫ h = k) :
     pullFunctor Ψ ⋙ pullFunctor Φ ≅ pullFunctor (Φ.comp Ψ hk) := by
   let e := Pseudofunctor.DescentData.pullFunctorCompIso modulePullbackPseudofunctor
@@ -180,26 +182,26 @@ condition on the *family*: the family refines the one-element family of its copr
 `AlgebraicGeometry.QuasiCompactCover.of_hom` carries that condition across.  The coproduct
 morphism is flat because flatness is Zariski-local at the source, and surjective because the
 family is jointly surjective. -/
-public theorem presieve₀_sigmaFamily_mem_fpqcPrecoverage_of_mem {T : Scheme.{u}}
+public theorem presieve₀_sigmaFamily_mem_fpqcPrecoverage_of_mem {T : AlgebraicGeometry.Scheme.{u}}
     (𝒱 : PreZeroHypercover.{w} T) [Small.{u} 𝒱.I₀]
-    (h𝒱 : 𝒱.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T) :
-    (sigmaFamily 𝒱).presieve₀ ∈ Scheme.fpqcPrecoverage.{u} T := by
-  obtain ⟨hqc, hflat⟩ : 𝒱.presieve₀ ∈ Scheme.qcPrecoverage T ∧
-      𝒱.presieve₀ ∈ Scheme.precoverage (@Flat.{u}) T := h𝒱
-  replace hflat := (Scheme.presieve₀_mem_precoverage_iff _).mp hflat
-  have hQC : QuasiCompactCover 𝒱 := Scheme.presieve₀_mem_qcPrecoverage_iff.mp hqc
-  have hQCs : QuasiCompactCover (sigmaFamily 𝒱) :=
-    QuasiCompactCover.of_hom (PreZeroHypercover.homOverIdEquivHom 𝒱 _ (toSigmaFamily 𝒱))
-  change _ ∈ Scheme.qcPrecoverage T ∧ _ ∈ Scheme.precoverage (@Flat.{u}) T
-  have hFlat : ∀ i, Flat (𝒱.f i) := fun i ↦ hflat.2 i
-  have hdesc : Flat (Sigma.desc 𝒱.f) := inferInstance
-  have hs : ∀ x : T, x ∈ Set.range (Sigma.desc 𝒱.f) := by
+    (h𝒱 : 𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T) :
+    (sigmaFamily 𝒱).presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} T := by
+  obtain ⟨hqc, hflat⟩ : 𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
+      𝒱.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) T := h𝒱
+  replace hflat := (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mp hflat
+  have hQC : AlgebraicGeometry.QuasiCompactCover 𝒱 := AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hqc
+  have hQCs : AlgebraicGeometry.QuasiCompactCover (sigmaFamily 𝒱) :=
+    AlgebraicGeometry.QuasiCompactCover.of_hom (CategoryTheory.PreZeroHypercover.homOverIdEquivHom 𝒱 _ (toSigmaFamily 𝒱))
+  change _ ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧ _ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) T
+  have hFlat : ∀ i, AlgebraicGeometry.Flat (𝒱.f i) := fun i ↦ hflat.2 i
+  have hdesc : AlgebraicGeometry.Flat (Limits.Sigma.desc 𝒱.f) := inferInstance
+  have hs : ∀ x : T, x ∈ Set.range (Limits.Sigma.desc 𝒱.f) := by
     intro x
     obtain ⟨i, y, hy⟩ := hflat.1 x
     refine ⟨Sigma.ι 𝒱.X i y, ?_⟩
-    rwa [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
-  exact ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hQCs,
-    (Scheme.presieve₀_mem_precoverage_iff _).mpr
+    rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
+  exact ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hQCs,
+    (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).mpr
       ⟨fun x ↦ ⟨PUnit.unit, hs x⟩, fun _ ↦ hdesc⟩⟩
 
 /-- **Descent along the single morphism out of the coproduct of a Zariski open covering is
@@ -210,11 +212,11 @@ The open covering refines that one-element family and is an fpqc covering, so
 `…isEffective_of_forall_isEffective_of_mem_fpqcPrecoverage` carries effectivity from it to the
 coproduct; over the open covering itself effectivity is the Zariski half of Stacks 023E,
 `Stacks.Descent.isEffective_openCover`. -/
-public theorem isEffective_sigmaFamily_openCover {S : Scheme.{u}} (𝒜 : Scheme.OpenCover.{w} S)
+public theorem isEffective_sigmaFamily_openCover {S : AlgebraicGeometry.Scheme.{u}} (𝒜 : AlgebraicGeometry.Scheme.OpenCover.{w} S)
     [Small.{u} 𝒜.I₀]
     (D : QuasicoherentDescentData (sigmaFamily 𝒜.toPreZeroHypercover).f) : D.IsEffective :=
   isEffective_of_forall_isEffective_of_mem_fpqcPrecoverage (toSigmaFamily _)
-    (Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ 𝒜.mem₀)
+    (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ 𝒜.mem₀)
     (Stacks.Descent.isEffective_openCover 𝒜) D
 
 /-- **The canonical descent functor for the single morphism out of the coproduct of a Zariski
@@ -225,13 +227,13 @@ Full faithfulness is the full faithfulness half of Stacks 023T, available becaus
 one-element family is an fpqc covering by `presieve₀_sigmaFamily_mem_fpqcPrecoverage_of_mem`;
 essential surjectivity is `isEffective_sigmaFamily_openCover`.  This is descent along a single
 faithfully flat morphism over a base which is **not** assumed affine. -/
-public theorem isEquivalence_canonicalDescentFunctor_sigmaFamily_openCover {S : Scheme.{u}}
-    (𝒜 : Scheme.OpenCover.{w} S) [Small.{u} 𝒜.I₀] :
+public theorem isEquivalence_canonicalDescentFunctor_sigmaFamily_openCover {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒜 : AlgebraicGeometry.Scheme.OpenCover.{w} S) [Small.{u} 𝒜.I₀] :
     (canonicalDescentFunctor (sigmaFamily 𝒜.toPreZeroHypercover).f).IsEquivalence := by
   obtain ⟨hff⟩ := nonempty_fullyFaithful_canonicalDescentFunctor_of_mem_fpqcPrecoverage
     (sigmaFamily 𝒜.toPreZeroHypercover)
     (presieve₀_sigmaFamily_mem_fpqcPrecoverage_of_mem 𝒜.toPreZeroHypercover
-      (Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ 𝒜.mem₀))
+      (AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fpqcPrecoverage _ 𝒜.mem₀))
   have := hff.full
   have := hff.faithful
   have : (canonicalDescentFunctor (sigmaFamily 𝒜.toPreZeroHypercover).f).EssSurj :=
@@ -240,8 +242,8 @@ public theorem isEquivalence_canonicalDescentFunctor_sigmaFamily_openCover {S : 
 
 /-! ### The affine-open refinement -/
 
-variable {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
-  (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+  (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
 
 /-- **The affine-open refinement of an fpqc covering family**: the family
 `{X i ×_S U a ⟶ S}` indexed by pairs of a member `U a` of the affine open covering of `S` and a
@@ -251,14 +253,14 @@ It is the bind of `AlgebraicGeometry.affineZeroHypercover` with the base changes
 members, so its fpqc covering condition is supplied by
 `CategoryTheory.Precoverage.ZeroHypercover.bind`. -/
 public noncomputable def affineOpenRefinement :
-    Scheme.fpqcPrecoverage.ZeroHypercover.{max u v} S :=
+    AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover.{max u v} S :=
   (affineZeroHypercover S).bind
-    fun a ↦ (⟨𝒰, h𝒰⟩ : Scheme.fpqcPrecoverage.ZeroHypercover.{v} S).pullback₁ (S.affineCover.f a)
+    fun a ↦ (⟨𝒰, h𝒰⟩ : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover.{v} S).pullback₁ (S.affineCover.f a)
 
 /-- **The affine-open refinement refines the given family**, by the second projection of the
 pullback. -/
 public noncomputable def affineOpenRefinementToFamily :
-    (affineOpenRefinement 𝒰 h𝒰).toPreZeroHypercover.HomOver 𝒰 (𝟙 S) where
+    (CategoryTheory.PreZeroHypercover.HomOver (affineOpenRefinement 𝒰 h𝒰).toPreZeroHypercover 𝒰 (𝟙 S)) where
   s₀ p := p.2
   h₀ p := pullback.snd (S.affineCover.f p.1) (𝒰.f p.2)
   w₀ p := by
@@ -268,8 +270,8 @@ public noncomputable def affineOpenRefinementToFamily :
 /-- **The affine-open refinement refines the affine open covering of the base**, by the first
 projection of the pullback. -/
 public noncomputable def affineOpenRefinementToAffineCover :
-    (affineOpenRefinement 𝒰 h𝒰).toPreZeroHypercover.HomOver
-      (affineZeroHypercover S).toPreZeroHypercover (𝟙 S) where
+    (CategoryTheory.PreZeroHypercover.HomOver (affineOpenRefinement 𝒰 h𝒰).toPreZeroHypercover
+      (affineZeroHypercover S).toPreZeroHypercover (𝟙 S)) where
   s₀ p := p.1
   h₀ p := pullback.fst (S.affineCover.f p.1) (𝒰.f p.2)
   w₀ _ := (Category.comp_id _).symm
@@ -281,8 +283,8 @@ base change of `𝒰` to the affine open `U a`, mapped into the affine-open refi
 The members agree on the nose — both are `pullback (U a ⟶ S) (X i ⟶ S)` — only their structure
 morphisms differ, one going to `U a` and the other to `S`. -/
 public noncomputable def affineOpenRefinementSummand (a : S.affineCover.I₀) :
-    (𝒰.pullback₁ (S.affineCover.f a)).HomOver
-      (affineOpenRefinement 𝒰 h𝒰).toPreZeroHypercover (S.affineCover.f a) where
+    (CategoryTheory.PreZeroHypercover.HomOver (𝒰.pullback₁ (S.affineCover.f a))
+      (affineOpenRefinement 𝒰 h𝒰).toPreZeroHypercover (S.affineCover.f a)) where
   s₀ i := ⟨a, i⟩
   h₀ _ := 𝟙 _
   w₀ _ := Category.id_comp _
@@ -393,8 +395,8 @@ Its components are supplied by `exists_iso_canonicalDescentFunctor_affineOpen`, 
 `zariskiDescentDatumOverAffineCover_iff` shows it is equivalent to the effectivity half of Stacks
 023T, so nothing is being smuggled in. -/
 public abbrev ZariskiDescentDatumOverAffineCover : Prop :=
-  ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f),
+  ∀ {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S) (D : QuasicoherentDescentData 𝒰.f),
       ∃ E : QuasicoherentDescentData (affineZeroHypercover S).f,
         Nonempty ((pullFunctor (affineOpenRefinementToAffineCover 𝒰 h𝒰)).obj E ≅
           (pullFunctor (affineOpenRefinementToFamily 𝒰 h𝒰)).obj D)
@@ -402,8 +404,8 @@ public abbrev ZariskiDescentDatumOverAffineCover : Prop :=
 /-- **The effectivity half of [Stacks, Tag 023T] over the Zariski descent datum alone**, for an
 arbitrary fpqc covering family of an arbitrary scheme at an arbitrary index universe. -/
 public theorem isEffective_fpqcPrecoverage_of_zariskiDatum
-    (h : ZariskiDescentDatumOverAffineCover.{v, u}) {S : Scheme.{u}}
-    (𝒰 : PreZeroHypercover.{v} S) (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S)
+    (h : ZariskiDescentDatumOverAffineCover.{v, u}) {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒰 : PreZeroHypercover.{v} S) (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S)
     (D : QuasicoherentDescentData 𝒰.f) : D.IsEffective :=
   (isEffective_iff_exists_iso_pullFunctor_affineOpenRefinement 𝒰 h𝒰 D).2 (h 𝒰 h𝒰 D)
 
@@ -426,8 +428,8 @@ The forward implication is `isEffective_fpqcPrecoverage_of_zariskiDatum`; the ba
 `exists_iso_pullFunctor_affineOpenRefinement_of_isEffective`, which needs no hypothesis. -/
 public theorem zariskiDescentDatumOverAffineCover_iff :
     ZariskiDescentDatumOverAffineCover.{v, u} ↔
-      ∀ {S : Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S),
-        𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage.{u} S →
+      ∀ {S : AlgebraicGeometry.Scheme.{u}} (𝒰 : PreZeroHypercover.{v} S),
+        𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage.{u} S →
           ∀ D : QuasicoherentDescentData 𝒰.f, D.IsEffective := by
   constructor
   · intro h S 𝒱 h𝒱 D
@@ -440,3 +442,4 @@ end QuasicoherentDescentData
 end AlgebraicGeometry
 
 end
+end Stacks

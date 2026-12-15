@@ -11,14 +11,15 @@ up to chain homotopy. This file also constructs the homology cross product of tw
 complexes induced by tensoring cycles.
 -/
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CochainComplex.DerivedTensor
 open scoped TensorProduct
 
 universe uR uA v w x
 
 noncomputable section
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 private theorem chain_exists_lift_of_quasiIso
     {C : Type*} [Category* C] [Abelian C]
@@ -483,3 +484,4 @@ end CycleProduct
 end TorCrossProduct
 
 end
+end Stacks

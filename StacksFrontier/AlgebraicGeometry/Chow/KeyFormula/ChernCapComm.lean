@@ -44,7 +44,7 @@ open Stacks.Divisors
 
 namespace KeyFormulaSituation
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] {L N : X.Modules}
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
   (ℱ : KeyFormulaSituation L N)
@@ -81,7 +81,7 @@ end KeyFormulaSituation
 
 section ComponentCycle
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] (C : ChowSituation.{u})
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] (C : ChowSituation.{u})
   (p : X ⟶ C.S) [LocallyOfFiniteType p] {k : ℤ} (L N : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]

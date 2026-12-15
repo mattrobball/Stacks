@@ -71,7 +71,7 @@ variable [HasSheafify J AddCommGrpCat.{t}] [HasSheafify K AddCommGrpCat.{t}]
 morphism of sheaves of types on `D` is surjective on sections over each `G.obj U`, then direct
 image of abelian sheaves preserves surjections. -/
 theorem preservesEpimorphisms_sheafPushforwardContinuous
-    (P : ObjectProperty C) (hP : J.HasEnoughObjects P)
+    (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     (hG : ∀ {U : C}, P U → ∀ (F F' : Sheaf K (Type t)) (φ : F ⟶ F'),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op (G.obj U)))) :
     (G.sheafPushforwardContinuous AddCommGrpCat.{t} J K).PreservesEpimorphisms := by
@@ -90,14 +90,14 @@ theorem preservesEpimorphisms_sheafPushforwardContinuous
     fun _ hU => hG hU (forgetAb.obj F) (forgetAb.obj F') (forgetAb.map φ) hset
   let ψ := (G.sheafPushforwardContinuous AddCommGrpCat.{t} J K).map φ
   exact (Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat.{t} ψ).mp
-    (Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective (φ := ψ.hom) J
+    (CategoryTheory.Presheaf.isLocallySurjective_of_hasEnoughObjects_surjective (φ := ψ.hom) J
       hP hsurj)
 
 /-- **Exactness of direct image on a site covered by weakly contractible objects.** If a
 continuous functor carries a covering family of objects to weakly contractible objects, its
 direct image of abelian sheaves is exact. -/
 theorem exact_sheafPushforwardContinuous
-    (P : ObjectProperty C) (hP : J.HasEnoughObjects P)
+    (P : ObjectProperty C) (hP : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J P))
     (hG : ∀ {U : C}, P U → ∀ (F F' : Sheaf K (Type t)) (φ : F ⟶ F'),
       Sheaf.IsLocallySurjective φ → Function.Surjective (φ.hom.app (op (G.obj U)))) :
     exactFunctor (Sheaf K AddCommGrpCat.{t}) (Sheaf J AddCommGrpCat.{t})

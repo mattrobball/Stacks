@@ -61,7 +61,7 @@ namespace Stacks.Adequate
 
 section AssociatedSheafFunctor
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- **The sheaf condition of [Stacks, Tag 03DU] (3) on a chosen big site, with no hypothesis.**
 The presheaf of sections of the pullbacks of a quasi-coherent `𝒪_S`-module to the schemes of a
@@ -99,7 +99,7 @@ end AssociatedSheafFunctor
 
 section AssociatedTilde
 
-variable {τ : CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
+variable {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}} (B : BigSite τ (Spec A))
 
 /-- The quasi-coherent `𝒪_{Spec A}`-module `M^~` of an `A`-module `M`, as a functor into the
 quasi-coherent modules. -/

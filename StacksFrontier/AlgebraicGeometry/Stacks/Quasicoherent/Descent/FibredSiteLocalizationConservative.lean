@@ -60,17 +60,19 @@ universe to *be* the universe of the sections of its sheaf of rings.  The two un
 * [Stacks Project, Tag 06WI](https://stacks.math.columbia.edu/tag/06WI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳]
-  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- **A morphism of modules quasi-coherent on the slice `𝒳_τ/x` is invertible as soon as its
 components at the slice objects corresponding to the opens of `U = p(x)` are invertible**, with
@@ -85,7 +87,7 @@ Zariski site of `U` reflects isomorphisms between modules quasi-coherent on the 
 isomorphisms. -/
 public theorem isIso_of_isIso_val_app_localizationOpens (τ : SiteKind) (x : 𝒳)
     {M N : SheafOfModules.{u} ((ringStructureSheafCore B S hS p hp τ).over x)}
-    (hM : M.IsQuasicoherentOnSite) (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (h : ∀ V : (baseScheme' B S hS p x).Opens,
       IsIso (φ.val.app (op ((localizationEquivalence' B S hS p hp x).inverse.obj
         ((BigFppfOver.opensToBig B (baseScheme' B S hS p x)
@@ -109,3 +111,4 @@ public theorem isIso_of_isIso_val_app_localizationOpens (τ : SiteKind) (x : �
 end AlgebraicGeometry.FibredSite
 
 end
+end Stacks

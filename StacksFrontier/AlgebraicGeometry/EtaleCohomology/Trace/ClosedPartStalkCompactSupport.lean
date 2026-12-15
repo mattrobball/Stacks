@@ -163,7 +163,7 @@ def frobeniusExtensionCohomologyNatIso (Y : Over (Spec (.of k))) (k' : Type u) [
 /-- `Stacks.EtaleCohomology.compactSupportFrobeniusCohomologyIsoOfIsProper` as a natural
 isomorphism. -/
 def compactSupportFrobeniusFunctorIsoOfIsProper {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
+    [IsProper f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]
     [Algebra k kbar] :
     compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar ≅
       fieldBaseChangeRestrictionFunctor.{u, 0} Λ (Over.mk f) kbar ⋙
@@ -181,12 +181,12 @@ section Core
 
 variable (Λ : Type) [CommRing Λ] {k : Type u} [Field k] [Fintype k] {X Z : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (iZ : Z ⟶ X) [IsClosedImmersion iZ] [IsFinite (iZ ≫ f)] [Etale (iZ ≫ f)]
   (y : X) (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Algebra k' kbar]
   [IsScalarTower k k' kbar]
   (xZ : Spec (.of k') ⟶ Z) (hxZ : xZ ≫ iZ ≫ f = specAlgebraMap k k')
-  (θ : GeometricPoint.Hom (geometricPointAt X y) (rationalGeometricPoint kbar (xZ ≫ iZ)))
+  (θ : AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt X y) (rationalGeometricPoint kbar (xZ ≫ iZ)))
 
 /-- The base change `Z ×_k k' ⟶ Spec k'` of the étale morphism `Z ⟶ Spec k` is étale. -/
 instance etale_extensionOver_closedPart_hom :
@@ -295,8 +295,8 @@ def closedPartStalkEmbedding :
     (Scheme.pointSmallEtale (geometricPointAt X y).hom).sheafFiber
         (A := ModuleCat.{u + 1} Λ) ⟶
       etaleModuleClosedPart Λ iZ ⋙ compactSupportSheafCohomology Λ f j kbar 0 :=
-  (GrothendieckTopology.Point.sheafFiberIsoOfIso
-    (@asIso _ _ _ _ (smallEtalePointHom X θ) (smallEtalePointHom_isIso _ _))).inv ≫
+  (CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso
+    (@asIso _ _ _ _ (AlgebraicGeometry.smallEtalePointHom X θ) (AlgebraicGeometry.smallEtalePointHom_isIso _ _))).inv ≫
   (rationalPointStalkPullbackIso Λ iZ kbar xZ (xZ ≫ iZ) rfl).inv ≫
   (Functor.whiskerLeft (etaleModuleInverseImage.{u, 0} Λ iZ)
     (closedPartStalkEmbeddingZ Λ f j kbar iZ k' xZ hxZ) :
@@ -354,8 +354,8 @@ theorem closedPartStalkEmbedding_frobenius (G : EtaleModules.{u, 0} Λ X) :
   set N := (etaleModuleInverseImage.{u, 0} Λ (extensionProj Y k')).obj M
   set F := DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) 0
   have h₁ := comp_inv_eq_inv_comp_of_hom_comm_self
-    ((GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} Λ)
-      (@asIso _ _ _ _ (smallEtalePointHom X θ) (smallEtalePointHom_isIso _ _))).app G)
+    ((CategoryTheory.GrothendieckTopology.Point.sheafFiberIsoOfIso (A := ModuleCat.{u + 1} Λ)
+      (@asIso _ _ _ _ (AlgebraicGeometry.smallEtalePointHom X θ) (AlgebraicGeometry.smallEtalePointHom_isIso _ _))).app G)
     (frobeniusStalk_comm (ModuleCat.{u + 1} Λ) X y kbar p (n * (m + 1)) hcard' (xZ ≫ iZ) θ
       hres G).symm
   have h₂ := comp_inv_eq_inv_comp_of_hom_comm_self
@@ -429,7 +429,7 @@ theorem closedPartStalkCompactSupportInput : ClosedPartStalkCompactSupportInput.
   have hcardk' : Fintype.card k' = (p ^ n) ^ (m + 1) := by
     rw [Module.card_eq_pow_finrank (K := k) (V := k'), hcard, hm]
   have hcard' : Fintype.card k' = p ^ (n * (m + 1)) := by rw [hcardk', pow_mul]
-  have : IsIso (iZ.residueFieldMap z) := isIso_residueFieldMap_of_isClosedImmersion iZ z
+  have : IsIso (iZ.residueFieldMap z) := AlgebraicGeometry.isIso_residueFieldMap_of_isClosedImmersion iZ z
   set xZ : Spec (.of k') ⟶ Z := Spec.map (CategoryTheory.inv (iZ.residueFieldMap z)) ≫
     Z.fromSpecResidueField z
   have hxZi : xZ ≫ iZ = X.fromSpecResidueField (iZ.base z) := by
@@ -440,7 +440,7 @@ theorem closedPartStalkCompactSupportInput : ClosedPartStalkCompactSupportInput.
     rw [← Category.assoc, hxZi, hspec]
   have : Algebra.IsAlgebraic k' kbar := Algebra.IsAlgebraic.tower_top (K := k) k'
   set ψ := IsAlgClosed.lift (R := k') (S := kbar) (M := AlgebraicClosure k')
-  let θ : GeometricPoint.Hom (geometricPointAt X (iZ.base z))
+  let θ : AlgebraicGeometry.GeometricPoint.Hom (geometricPointAt X (iZ.base z))
       (rationalGeometricPoint kbar (xZ ≫ iZ)) :=
     ⟨Spec.map (CommRingCat.ofHom ψ.toRingHom), by
       change Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫

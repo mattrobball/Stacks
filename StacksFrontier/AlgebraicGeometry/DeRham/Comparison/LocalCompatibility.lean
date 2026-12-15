@@ -26,15 +26,17 @@ of Lemma 0H9G.
 * [Stacks Project, Tag 0H9H](https://stacks.math.columbia.edu/tag/0H9H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X X' Y Y' : Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
+variable {X X' Y Y' : AlgebraicGeometry.Scheme.{u}} {f : Y ⟶ X} {a : X' ⟶ X} {f' : Y' ⟶ X'} {b : Y' ⟶ Y}
   {U : X.Opens} {U' : X'.Opens} {V : Y.Opens} {V' : Y'.Opens}
 
 /-- The restriction to opens `V' ⊆ b⁻¹V ∩ f'⁻¹U'`, `V ⊆ f⁻¹U` and `U' ⊆ a⁻¹U` of a commutative
@@ -43,23 +45,23 @@ theorem resLE_comp_resLE_eq (w : b ≫ f = f' ≫ a) (e : V ≤ f ⁻¹ᵁ U) (e
     (hU : U' ≤ a ⁻¹ᵁ U) (hV : V' ≤ b ⁻¹ᵁ V) :
     b.resLE V V' hV ≫ f.resLE U V e = f'.resLE U' V' e' ≫ a.resLE U U' hU := by
   rw [← cancel_mono U.ι]
-  simp only [Category.assoc, resLE_comp_ι, resLE_comp_ι_assoc, w]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, w]
 
 /-- If a commutative square `b ≫ f = f' ≫ a` induces an open immersion `Y' ⟶ X' ×_X Y`, then so
 does its restriction to opens `V' ⊆ b⁻¹V ∩ f'⁻¹U'`, `V ⊆ f⁻¹U` and `U' ⊆ a⁻¹U`. -/
 theorem isOpenImmersion_lift_resLE_resLE (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (e : V ≤ f ⁻¹ᵁ U) (e' : V' ≤ f' ⁻¹ᵁ U')
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (e : V ≤ f ⁻¹ᵁ U) (e' : V' ≤ f' ⁻¹ᵁ U')
     (hU : U' ≤ a ⁻¹ᵁ U) (hV : V' ≤ b ⁻¹ᵁ V) :
-    IsOpenImmersion (pullback.lift (b.resLE V V' hV) (f'.resLE U' V' e')
+    AlgebraicGeometry.IsOpenImmersion (pullback.lift (b.resLE V V' hV) (f'.resLE U' V' e')
       (resLE_comp_resLE_eq w e e' hU hV)) := by
-  let m := pullback.map _ _ f a V.ι U'.ι U.ι (resLE_comp_ι f e) (resLE_comp_ι a hU)
+  let m := pullback.map _ _ f a V.ι U'.ι U.ι (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι f e) (AlgebraicGeometry.Scheme.Hom.resLE_comp_ι a hU)
   have h : pullback.lift (b.resLE V V' hV) (f'.resLE U' V' e')
       (resLE_comp_resLE_eq w e e' hU hV) ≫ m = V'.ι ≫ pullback.lift b f' w := by
     ext <;> simp only [m, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc,
-      pullback.lift_snd, pullback.lift_snd_assoc, resLE_comp_ι]
-  have : IsOpenImmersion (V'.ι ≫ pullback.lift b f' w) := inferInstance
+      pullback.lift_snd, pullback.lift_snd_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
+  have : AlgebraicGeometry.IsOpenImmersion (V'.ι ≫ pullback.lift b f' w) := inferInstance
   rw [← h] at this
-  exact IsOpenImmersion.of_comp _ m
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp _ m
 
 /-- **Stacks Project, Lemma 0H9H.** Let `b ≫ f = f' ≫ a` be a commutative square of schemes
 which induces an isomorphism of `Y'` with an open subscheme of `X' ×_X Y`, with `f` locally
@@ -71,28 +73,28 @@ restricted square in the sense of Lemma 0H9G, through the identification
 @[stacks 0H9H "for every y' there are opens V' ∋ y', V, U', U of the square and maps c^p_{V/U}, \
 c^p_{V'/U'} satisfying 0H9C and 0H9D compatible in the sense of 0H9G"]
 theorem exists_garelMaps_isCompatible_resLE (w : b ≫ f = f' ≫ a)
-    [IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f) [LocallyQuasiFinite f] (y' : Y') :
+    [AlgebraicGeometry.IsOpenImmersion (pullback.lift b f' w)] (hf : Syntomic f) [AlgebraicGeometry.LocallyQuasiFinite f] (y' : Y') :
     ∃ (V' : Y'.Opens) (V : Y.Opens) (U' : X'.Opens) (U : X.Opens) (e' : V' ≤ f' ⁻¹ᵁ U')
       (hV : V' ≤ b ⁻¹ᵁ V) (hU : U' ≤ a ⁻¹ᵁ U) (e : V ≤ f ⁻¹ᵁ U), y' ∈ V' ∧
       haveI := isOpenImmersion_lift_resLE_resLE w e e' hU hV
       haveI := locallyQuasiFinite_of_isOpenImmersion_lift (resLE_comp_resLE_eq w e e' hU hV)
-      ∃ (c : (f.resLE U V e).GarelMaps
-          ((f.resLE U V e).detNL (IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)))
-        (c' : (f'.resLE U' V' e').GarelMaps ((f'.resLE U' V' e').detNL
+      ∃ (c : (GarelMaps (f.resLE U V e)
+          ((detNL (f.resLE U V e) (AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)))))
+        (c' : (GarelMaps (f'.resLE U' V' e') ((detNL (f'.resLE U' V' e')
           (syntomic_of_isOpenImmersion_lift (resLE_comp_resLE_eq w e e' hU hV)
-            (IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)))),
+            (AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)))))),
         c.IsNormalized
-            ((f.resLE U V e).deltaNL (IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)) ∧
+            ((deltaNL (f.resLE U V e) (AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf))) ∧
           c.IsMultiplicative ∧
-          c'.IsNormalized ((f'.resLE U' V' e').deltaNL
+          c'.IsNormalized ((deltaNL (f'.resLE U' V' e')
             (syntomic_of_isOpenImmersion_lift (resLE_comp_resLE_eq w e e' hU hV)
-              (IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf))) ∧
+              (AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)))) ∧
           c'.IsMultiplicative ∧
           GarelMaps.IsCompatible (resLE_comp_resLE_eq w e e' hU hV)
             (detNLPullbackIso (resLE_comp_resLE_eq w e e' hU hV)
-              (IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)
+              (AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf)
               (syntomic_of_isOpenImmersion_lift (resLE_comp_resLE_eq w e e' hU hV)
-                (IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf))).hom c c' := by
+                (AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf))).hom c c' := by
   have e : (⊤ : Y.Opens) ≤ f ⁻¹ᵁ ⊤ := fun _ _ => trivial
   have e' : (⊤ : Y'.Opens) ≤ f' ⁻¹ᵁ ⊤ := fun _ _ => trivial
   have hU : (⊤ : X'.Opens) ≤ a ⁻¹ᵁ ⊤ := fun _ _ => trivial
@@ -100,13 +102,14 @@ theorem exists_garelMaps_isCompatible_resLE (w : b ≫ f = f' ≫ a)
   have wr := resLE_comp_resLE_eq w e e' hU hV
   have := isOpenImmersion_lift_resLE_resLE w e e' hU hV
   have := locallyQuasiFinite_of_isOpenImmersion_lift wr
-  have hr := IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf
+  have hr := AlgebraicGeometry.IsZariskiLocalAtSource.resLE (P := @Syntomic) e hf
   have hr' := syntomic_of_isOpenImmersion_lift wr hr
-  exact ⟨⊤, ⊤, ⊤, ⊤, e', hV, hU, e, trivial, (f.resLE ⊤ ⊤ e).chartGarelMaps hr,
-    (f'.resLE ⊤ ⊤ e').chartGarelMaps hr', chartGarelMaps_isNormalized _ hr,
+  exact ⟨⊤, ⊤, ⊤, ⊤, e', hV, hU, e, trivial, (chartGarelMaps (f.resLE ⊤ ⊤ e) hr),
+    (chartGarelMaps (f'.resLE ⊤ ⊤ e') hr'), chartGarelMaps_isNormalized _ hr,
     chartGarelMaps_isMultiplicative _ hr, chartGarelMaps_isNormalized _ hr',
     chartGarelMaps_isMultiplicative _ hr', chartGarelMaps_isCompatible _ hr wr hr'⟩
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

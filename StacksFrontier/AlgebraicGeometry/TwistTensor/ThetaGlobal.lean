@@ -95,7 +95,7 @@ variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClas
   (𝒮 : ℕ → σ) [GradedRing 𝒮] (hcover : DegreeOneCover 𝒮) (d : ℕ)
 
 /-- The twist `𝒪_X(c)` of `X = Proj S`, at the type ascription the tensor-power calculus uses. -/
-abbrev twist (c : ℤ) : (AlgebraicGeometry.Proj 𝒮).Modules := twistingSheaf 𝒮 c
+abbrev twist (c : ℤ) : (AlgebraicGeometry.Proj 𝒮).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 c
 
 /-! ### The canonical multiplication isomorphism between the `d`-divisible twists -/
 

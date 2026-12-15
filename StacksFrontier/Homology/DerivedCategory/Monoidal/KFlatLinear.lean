@@ -37,11 +37,13 @@ and transported along an isomorphism, by
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 open CochainComplex.KFlatBifunctor
 
@@ -81,7 +83,7 @@ theorem smul_id_eq_leftUnitor_homotopy
     (hA : ∀ (a : R) (X Y : A), (a • 𝟙 X) ▷ Y = a • 𝟙 (X ⊗ Y))
     (a : R) (X : HomotopyCategory A (ComplexShape.up ℤ)) :
     a • 𝟙 X = (λ_ X).inv ≫ ((a • 𝟙 (𝟙_ _)) ▷ X) ≫ (λ_ X).hom :=
-  MonoidalCategory.smul_id_eq_leftUnitor_map (HomotopyCategory.quotient A (ComplexShape.up ℤ)) a
+  CategoryTheory.MonoidalCategory.smul_id_eq_leftUnitor_map (HomotopyCategory.quotient A (ComplexShape.up ℤ)) a
     X.as (by rw [smul_id_whiskerRight_cochainComplex A R hA]; simp)
 
 omit [SymmetricCategory (CochainComplex A ℤ)] in
@@ -114,9 +116,9 @@ theorem smul_id_eq_leftUnitor_derived
   let := kFlatQMonoidal A hres
   have : (kFlatQ (curriedTensor A)).EssSurj :=
     Localization.essSurj _ (kFlatQuasiIso (curriedTensor A))
-  exact MonoidalCategory.smul_id_eq_leftUnitor_of_iso
+  exact CategoryTheory.MonoidalCategory.smul_id_eq_leftUnitor_of_iso
     ((kFlatQ (curriedTensor A)).objObjPreimageIso X) a
-    (MonoidalCategory.smul_id_eq_leftUnitor_map _ a _ (smul_id_eq_leftUnitor_kFlat A R hA a _))
+    (CategoryTheory.MonoidalCategory.smul_id_eq_leftUnitor_map _ a _ (smul_id_eq_leftUnitor_kFlat A R hA a _))
 
 /-- **The derived tensor product is linear in its left variable.** -/
 theorem derived_smul_id_whiskerRight
@@ -125,7 +127,7 @@ theorem derived_smul_id_whiskerRight
     letI := derivedMonoidal A hres
     (a • 𝟙 X) ▷ Y = a • 𝟙 (X ⊗ Y) :=
   let := derivedMonoidal A hres
-  MonoidalCategory.smul_id_whiskerRight_of_forall R (smul_id_eq_leftUnitor_derived A R hres hA)
+  CategoryTheory.MonoidalCategory.smul_id_whiskerRight_of_forall R (smul_id_eq_leftUnitor_derived A R hres hA)
     a X Y
 
 /-- **The derived tensor product is linear in its right variable.** -/
@@ -137,7 +139,8 @@ theorem derived_whiskerLeft_smul_id
     X ◁ (a • 𝟙 Y) = a • 𝟙 (X ⊗ Y) :=
   let := derivedMonoidal A hres
   let := derivedSymmetric A hres
-  MonoidalCategory.whiskerLeft_smul_id_of_forall (smul_id_eq_leftUnitor_derived A R hres hA)
+  CategoryTheory.MonoidalCategory.whiskerLeft_smul_id_of_forall (smul_id_eq_leftUnitor_derived A R hres hA)
     a X Y
 
 end CochainComplex.KFlatMonoidal
+end Stacks

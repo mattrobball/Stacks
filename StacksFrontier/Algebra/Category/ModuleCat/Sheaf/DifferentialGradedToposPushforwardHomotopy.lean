@@ -58,13 +58,15 @@ the base change transports such homomorphisms together with their commutators
 * [Stacks Project, Tag 0FTU](https://stacks.math.columbia.edu/tag/0FTU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁ v₂ u₂ t a m v u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section RestrictScalars
 
@@ -164,10 +166,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (ψ : A ⟶ toposPushforwardAlgebra G B) (hψ : ψ.IsUnital)
 
 /-- **The direct image is an additive functor**: it is `G` applied degreewise. -/
@@ -368,3 +370,4 @@ end ToposPushforward
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

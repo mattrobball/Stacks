@@ -118,14 +118,16 @@ injectivity of `B → C`, which is also what removes the hypothesis `hP` that
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor Opposite Simplicial
-open AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor Opposite Simplicial
+open _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable {A : Type u} [CommRing A] {B C : CommAlgCat.{u} A}
 
@@ -263,7 +265,7 @@ theorem standardResolutionSquareMap_idSquare (f : B ⟶ C) (n : SimplexCategory�
     standardResolutionSquareMap.{u, u, u} (idSquare f) n =
       (((standardResolutionFunctor.{u, u} A).map f).left.app n).hom.toRingHom := by
   have key : ∀ m : ℕ, standardTowerMap.{u, u, u} (idSquare f) m =
-      (((polynomialComonad.{u, u} A).toFunctor.iterate m).map f).hom.toRingHom := by
+      (((CategoryTheory.Functor.iterate (polynomialComonad.{u, u} A).toFunctor m)).map f).hom.toRingHom := by
     intro m
     induction m with
     | zero => rfl
@@ -811,3 +813,4 @@ theorem eq_baseChangedCotangentComplexIso (f : B ⟶ C) (hf : Function.Injective
 end CommAlgCat
 
 end
+end Stacks

@@ -59,7 +59,7 @@ consumed compactly supported cohomology and Frobenius objects are defined there.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 universe u
 
@@ -103,17 +103,17 @@ theorem isSeparated_fiberToSpecResidueField [IsSeparated f] :
 
 /-- The fibre of a quasi-compact morphism locally of finite type is noetherian. -/
 theorem isNoetherian_fiber [LocallyOfFiniteType f] [QuasiCompact f] :
-    IsNoetherian (f.fiber y) := by
+    AlgebraicGeometry.IsNoetherian (f.fiber y) := by
   have : IsLocallyNoetherian (f.fiber y) :=
     @LocallyOfFiniteType.isLocallyNoetherian _ _ (f.fiberToSpecResidueField y)
-      (Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f y) inferInstance
+      (AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField f y) inferInstance
   exact ⟨⟩
 
 /-- The fibre at a closed point of a morphism of a big étale site lies in the site. -/
-theorem contains_fiber {B : BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) (y : Y.obj)
+theorem contains_fiber {B : AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (f : X ⟶ Y) (y : Y.obj)
     (hy : IsClosed ({y} : Set Y.obj)) : B.Contains ((B.inclusion.map f).fiber y) := by
   have := Stacks.AlgebraicGeometry.Fibres.isClosedImmersion_fiberι (B.inclusion.map f) hy
-  exact Scheme.size_lt_of_isClosedImmersion ((B.inclusion.map f).fiberι y) X.property
+  exact AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion ((B.inclusion.map f).fiberι y) X.property
 
 end Fibre
 
@@ -139,16 +139,16 @@ theorem finite_residueField_and_exists_natCard_eq_pow {X' X : Scheme.{u}} (g : X
 
 section Traces
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **Realness of the Frobenius traces of a realizable pair at a point mapping to the base.**
@@ -158,7 +158,7 @@ Then for morphisms `a : U' ⟶ U`, `b : X ⟶ U'` and a point `y` of `X` with fi
 the same holds for `b⁻¹ a⁻¹ G` and `b⁻¹ a⁻¹ G'` at `y`: the traces at `y` are traces at the image
 of `y` in `U`, which is a closed point. -/
 theorem LAdicSheaf.mem_range_ofReal_trace_inverseImage_inverseImage {U U' X : B.Scheme}
-    [IsNoetherian U.obj] [IsNoetherian U'.obj] [IsNoetherian X.obj] {k : Type u} [Field
+    [AlgebraicGeometry.IsNoetherian U.obj] [AlgebraicGeometry.IsNoetherian U'.obj] [AlgebraicGeometry.IsNoetherian X.obj] {k : Type u} [Field
         k] [Finite k]
     (fU : U.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fU] {ι : ℚ_[ℓ] →+* ℂ}
     (G G' : LAdicSheaf.{u, u + 1} B U ℓ)
@@ -189,7 +189,7 @@ theorem LAdicSheaf.mem_range_ofReal_trace_inverseImage_inverseImage {U U' X : B.
   have := hu
   have : Finite (U.obj.residueField ((B.inclusion.map a).base ((B.inclusion.map b).base y))) := hu
   have hcl : IsClosed ({(B.inclusion.map a).base ((B.inclusion.map b).base y)} : Set U.obj) :=
-    isClosed_singleton_of_module_finite_residueField fU _ (by
+    AlgebraicGeometry.isClosed_singleton_of_module_finite_residueField fU _ (by
       let := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fU.appTop ≫
         U.obj.Γevaluation ((B.inclusion.map a).base ((B.inclusion.map b).base y))).hom.toAlgebra
       exact Module.Finite.of_finite)
@@ -219,16 +219,16 @@ end Traces
 
 section Stalks
 
-variable {B : BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The Frobenius traces on the stalks of the `Rʳ g_!` at a closed point**, for a family
@@ -242,7 +242,7 @@ over the closed points of the fibre of traces at the image points in `U`, which 
 theorem LAdicSheaf.higherDirectImage_traces (R : LAdicSheaf.HigherDirectImageFamily B ℓ)
     (hS : LAdicSheaf.HigherDirectImageStalkInput R) (hT : LisseCurveTraceFormulaInput.{u})
     {k : Type u} [Field k] [Finite k] {p : ℕ} [Fact p.Prime] [CharP k p] (hℓ : ℓ ≠ p)
-    (ι : ℚ_[ℓ] →+* ℂ) {U : B.Scheme} [IsNoetherian U.obj] (fU : U.obj ⟶ Spec (.of k))
+    (ι : ℚ_[ℓ] →+* ℂ) {U : B.Scheme} [AlgebraicGeometry.IsNoetherian U.obj] (fU : U.obj ⟶ Spec (.of k))
     [LocallyOfFiniteType fU] (G G' : LAdicSheaf.{u, u + 1} B U ℓ) (hG : G.IsLisse)
     (hG' : G'.IsLisse)
     (hreal : ∀ (u : closedPoints U.obj) (m : ℕ), 1 ≤ m →
@@ -253,11 +253,11 @@ theorem LAdicSheaf.higherDirectImage_traces (R : LAdicSheaf.HigherDirectImageFam
           (LAdicSheaf.rationalStalkFrobenius B U ℓ G' u.val
               (finite_residueField fU u.val u.property) ^ m)) ∈
         Set.range ((↑) : ℝ → ℂ))
-    {V' U' : B.Scheme} [IsNoetherian V'.obj] [IsNoetherian U'.obj] (a : U' ⟶ U)
+    {V' U' : B.Scheme} [AlgebraicGeometry.IsNoetherian V'.obj] [AlgebraicGeometry.IsNoetherian U'.obj] (a : U' ⟶ U)
     [LocallyOfFiniteType (B.inclusion.map a)] (g' : U' ⟶ V')
     [LocallyOfFiniteType (B.inclusion.map g')] [QuasiCompact (B.inclusion.map g')]
     [IsSeparated (B.inclusion.map g')] [SmoothOfRelativeDimension 1 (B.inclusion.map g')]
-    [IsAffineHom (B.inclusion.map g')] (jg' : CompactificationOf (Over.mk (B.inclusion.map g')))
+    [IsAffineHom (B.inclusion.map g')] (jg' : AlgebraicGeometry.CompactificationOf (Over.mk (B.inclusion.map g')))
     (fV' : V'.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fV'] (w : closedPoints V'.obj)
     (hne : Nonempty ((B.inclusion.map g').fiber w.val)) (N : ℕ) (hN : 0 < N) :
     (ι (LinearMap.trace ℚ_[ℓ] _ (LAdicSheaf.rationalStalkFrobenius B V' ℓ
@@ -296,15 +296,15 @@ theorem LAdicSheaf.higherDirectImage_traces (R : LAdicSheaf.HigherDirectImageFam
   -- the fibre over `w`, as an object of the site, smooth affine over `κ(w)`
   have hB : B.Contains ((B.inclusion.map g').fiber w) := contains_fiber g' w hw
   let XB : B.Scheme := B.obj ((B.inclusion.map g').fiber w) hB
-  have : IsNoetherian ((B.inclusion.map g').fiber w) := isNoetherian_fiber _ _
-  have : IsNoetherian XB.obj := ‹IsNoetherian ((B.inclusion.map g').fiber w)›
+  have : AlgebraicGeometry.IsNoetherian ((B.inclusion.map g').fiber w) := isNoetherian_fiber _ _
+  have : AlgebraicGeometry.IsNoetherian XB.obj := ‹AlgebraicGeometry.IsNoetherian ((B.inclusion.map g').fiber w)›
   have := quasiCompact_fiberToSpecResidueField (B.inclusion.map g') w
   have := isSeparated_fiberToSpecResidueField (B.inclusion.map g') w
   have :=
     AlgebraicGeometry.smoothOfRelativeDimension_fiberToSpecResidueField (B.inclusion.map g') 1 w
   have : @LocallyOfFiniteType _ (Spec (.of (V'.obj.residueField w)))
       ((B.inclusion.map g').fiberToSpecResidueField w) :=
-    Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField (B.inclusion.map g') w
+    AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField (B.inclusion.map g') w
   have : @QuasiCompact _ (Spec (.of (V'.obj.residueField w)))
       ((B.inclusion.map g').fiberToSpecResidueField w) :=
     quasiCompact_fiberToSpecResidueField (B.inclusion.map g') w
@@ -314,7 +314,7 @@ theorem LAdicSheaf.higherDirectImage_traces (R : LAdicSheaf.HigherDirectImageFam
   have : @SmoothOfRelativeDimension 1 _ (Spec (.of (V'.obj.residueField w)))
       ((B.inclusion.map g').fiberToSpecResidueField w) :=
     AlgebraicGeometry.smoothOfRelativeDimension_fiberToSpecResidueField (B.inclusion.map g') 1 w
-  have : IsAffine XB.obj := inferInstanceAs (IsAffine ((B.inclusion.map g').fiber w))
+  have : AlgebraicGeometry.IsAffine XB.obj := inferInstanceAs (AlgebraicGeometry.IsAffine ((B.inclusion.map g').fiber w))
   have : Nonempty XB.obj := hne
   -- the residue field `κ(w)` and an algebraic closure, in both spellings of `κ(w)`
   have : Finite (V'.obj.residueField w) := finite_residueField fV' w hw
@@ -323,7 +323,7 @@ theorem LAdicSheaf.higherDirectImage_traces (R : LAdicSheaf.HigherDirectImageFam
   let : Fintype (V'.obj.residueField w) := Fintype.ofFinite _
   let : Fintype (IsLocalRing.ResidueField ((B.inclusion.obj V').presheaf.stalk w)) :=
     ‹Fintype (V'.obj.residueField w)›
-  let : Algebra k ((B.inclusion.obj V').residueField w) := (fieldToResidue fV' w).hom.toAlgebra
+  let : Algebra k ((B.inclusion.obj V').residueField w) := (AlgebraicGeometry.fieldToResidue fV' w).hom.toAlgebra
   have : CharP ((B.inclusion.obj V').residueField w) p :=
     charP_of_injective_algebraMap (algebraMap k ((B.inclusion.obj V').residueField w)).injective p
   have : CharP (V'.obj.residueField w) p := ‹CharP ((B.inclusion.obj V').residueField w) p›
@@ -331,9 +331,9 @@ theorem LAdicSheaf.higherDirectImage_traces (R : LAdicSheaf.HigherDirectImageFam
   have hm' : Fintype.card (V'.obj.residueField w) = p ^ (m : ℕ) := hm
   let kbar := AlgebraicClosure ((B.inclusion.obj V').residueField w)
   have hdim : topologicalKrullDim XB.obj ≤ 1 :=
-    (@topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field _ _ _ _ 1
+    (@AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field _ _ _ _ 1
       ((B.inclusion.map g').fiberToSpecResidueField w)
-      (smoothOfRelativeDimension_fiberToSpecResidueField (B.inclusion.map g') 1 w)).le
+      (AlgebraicGeometry.smoothOfRelativeDimension_fiberToSpecResidueField (B.inclusion.map g') 1 w)).le
   have hfin := LAdicSheaf.hasFiniteCompactSupportCohomology_of_topologicalKrullDim_le_one
     (k := (B.inclusion.obj V').residueField w) B ℓ kbar p m
     hm XB ((B.inclusion.map g').fiberToSpecResidueField w) hdim

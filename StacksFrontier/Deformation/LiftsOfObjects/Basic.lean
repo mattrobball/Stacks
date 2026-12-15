@@ -48,12 +48,13 @@ data of `f`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The kernel of a small extension as a vector space over the residue field -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w
 
 /-- The kernel of a morphism of Artinian local algebras annihilated by the maximal ideal of
@@ -87,7 +88,7 @@ end
 /-! ### Morphisms into the residue-field object -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u v w
 
 /-- Any two morphisms of `𝒞_Λ` with target the residue-field object agree: the residue map of
@@ -114,7 +115,7 @@ end
 /-! ### Lifts in a category cofibered in groupoids -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v uF vF
 
 /-- Two lifts of `x` along `f` that both receive a factorization of one lift of `x` along
@@ -159,7 +160,7 @@ end
 /-! ### Functoriality of lifts along a morphism over the base -/
 
 section
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 universe u w uF vF uG vG
 
 /-- A based functor takes a lifting arrow to its image lifting arrow. -/
@@ -202,3 +203,4 @@ public def mapLiftClasses
 end
 
 end Deformation
+end Stacks

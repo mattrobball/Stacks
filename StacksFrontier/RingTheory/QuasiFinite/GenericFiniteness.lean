@@ -390,7 +390,7 @@ map `R_g → S_g` on localizations away from `g` and from its image is finite. -
 @[stacks 02ML "The hypothesis is `(𝔭.primesOver S).Finite`; the localizations are arbitrary models
 (`IsLocalization.Away`), and `R_g → S_g` is the canonical `IsLocalization.Away.map`, whose
 finiteness is `RingHom.Finite`. See the module docstring."]
-public theorem Algebra.exists_localization_away_map_finite_of_mem_minimalPrimes_of_finite_primesOver
+public theorem _root_.Stacks.Algebra.exists_localization_away_map_finite_of_mem_minimalPrimes_of_finite_primesOver
     {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Algebra.FiniteType R S] {𝔭 : Ideal R}
     (h𝔭 : 𝔭 ∈ minimalPrimes R) (hfin : (𝔭.primesOver S).Finite) :
     ∃ g ∉ 𝔭, ∀ (Rg Sg : Type*) [CommRing Rg] [CommRing Sg] [Algebra R Rg] [Algebra S Sg]

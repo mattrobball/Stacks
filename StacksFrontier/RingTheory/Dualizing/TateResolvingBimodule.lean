@@ -62,10 +62,11 @@ supported in homological degrees `< k` is supported in homological degrees `< k 
   `Dualizing.ComputesDerivedHom` is the statement.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
-open scoped DirectSum
+open _root_.CategoryTheory DifferentialGradedModule
+open scoped _root_.DirectSum
 
 universe u
 
@@ -162,6 +163,7 @@ end Dualizing
 /-! ### Coordinates on a nonnegatively graded module with free homogeneous pieces -/
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 section Coords
 
@@ -368,3 +370,4 @@ end Resolution
 end DividedPowers.TateResolution
 
 end
+end Stacks

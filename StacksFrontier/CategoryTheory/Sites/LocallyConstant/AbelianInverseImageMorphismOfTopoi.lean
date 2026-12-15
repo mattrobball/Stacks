@@ -61,9 +61,10 @@ induced by such a functor.
 * [Stacks Project, Tag 093Q](https://stacks.math.columbia.edu/tag/093Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf
 
 universe w
 
@@ -97,3 +98,4 @@ public lemma isFiniteLocallyConstant_abelianInverseImage_of_smallSites
 end MorphismOfTopoi
 
 end
+end Stacks

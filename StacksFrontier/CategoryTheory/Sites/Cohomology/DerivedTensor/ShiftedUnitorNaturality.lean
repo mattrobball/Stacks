@@ -87,7 +87,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 namespace Stacks.DerivedTensor.RingedSite
 
-variable (X : RingedSite.{u, u, u})
+variable (X : AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
@@ -96,11 +96,11 @@ variable (X : RingedSite.{u, u, u})
     HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategorySheafTensor
-  _root_.SheafOfModules.symmetricCategorySheafTensor
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor
-  _root_.SheafOfModules.monoidalClosedSheafTensor
-  _root_.SheafOfModules.preservesColimit_tensorRight_sheafTensor
+attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+  SheafOfModules.symmetricCategorySheafTensor
+  SheafOfModules.monoidalPreadditiveSheafTensor
+  SheafOfModules.monoidalClosedSheafTensor
+  SheafOfModules.preservesColimit_tensorRight_sheafTensor
 
 /-- The structure sheaf of a ringed site in degree zero, translated by `n`: the complex `𝒪[-n]`,
 written as the `n`-fold translate of the unit complex. -/

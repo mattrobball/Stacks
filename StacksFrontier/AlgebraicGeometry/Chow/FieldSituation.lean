@@ -34,7 +34,7 @@ namespace Stacks.Chow
 `Stacks.Chow.fieldChowSituation k` of the field `k`, the proper pushforward to the base of the
 principal divisor of an invertible rational function on `X` vanishes. -/
 theorem properPushforward_principalDivisorCycle_eq_zero_fieldChowSituation (k : Type u) [Field k]
-    {X : Scheme.{u}} (c : X ⟶ (fieldChowSituation k).S) [IsProper c] [IsIntegral X]
+    {X : Scheme.{u}} (c : X ⟶ (fieldChowSituation k).S) [IsProper c] [AlgebraicGeometry.IsIntegral X]
     (hdim : schemeDeltaDimension (fieldChowSituation k) c = (1 : EInt))
     (f : (rationalFunctions X)ˣ) :
     properPushforward (fieldChowSituation k) c (𝟙 (fieldChowSituation k).S) c (by simp) 0

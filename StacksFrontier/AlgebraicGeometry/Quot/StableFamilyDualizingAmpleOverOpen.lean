@@ -39,13 +39,15 @@ fields of `S`, so no comparison of residue fields of `U` and `S` is needed.
 * [Stacks Project, Tag 0D3D](https://stacks.math.columbia.edu/tag/0D3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -117,7 +119,7 @@ theorem exists_opens_isRelativelyAmple_iff_of_isPullback_openSub
     exact ⟨fun h => by rwa [← e], fun h => by rwa [← e] at h⟩
   have hr : ∀ (s : (BigFppfOver.toScheme B integerBase hZ).obj X.base) y,
       ((BigFppfOver.toScheme B integerBase hZ).map (X.residuePointMap B hZ s)) y = s :=
-    fun _ _ => Scheme.fromSpecResidueField_apply _ _
+    fun _ _ => AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
   -- The residue point of `s ∈ U` lifts to `U`.
   have hex : ∀ s ∈ U, ∃ rU : X.residuePoint B hZ s ⟶ Space.openSub X.base U,
       rU ≫ Space.openSubHom X.base U = X.residuePointMap B hZ s := fun s hs =>
@@ -138,7 +140,7 @@ theorem exists_opens_isRelativelyAmple_iff_of_isPullback_openSub
         s ∈ U.ι ''ᵁ W') := fun y => by
       rw [← hι rU y, hrU, hr s y]
     obtain ⟨y₀⟩ : Nonempty ((BigFppfOver.toScheme B integerBase hZ).obj
-        (X.residuePoint B hZ s)) := inferInstanceAs (Nonempty (Spec _))
+        (X.residuePoint B hZ s)) := inferInstanceAs (Nonempty (AlgebraicGeometry.Spec _))
     have hall : (∀ y, (BigFppfOver.toScheme B integerBase hZ).map rU y ∈ W') ↔
         s ∈ U.ι ''ᵁ W' :=
       ⟨fun h => (hpt y₀).1 (h y₀), fun h y => (hpt y).2 h⟩
@@ -164,19 +166,19 @@ theorem exists_opens_isRelativelyAmple_iff_of_isPullback_openSub
     have := h.isProper
     obtain ⟨e⟩ := hω s hs V v q h q₁ hq₁
     let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over
-        (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+        (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
       ⟨X.fibreMap B hZ s v⟩
-    have : IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-        Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+    have : AlgebraicGeometry.IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
+        AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
       h.isProper
     obtain ⟨hnod, hdim, hbij⟩ := prestableFibreReading B hZ X hX s V v q h
     have : IsIso (X.fibreMap B hZ s v).appTop :=
       (ConcreteCategory.isIso_iff_bijective _).2 hbij
-    have : IsIso ((Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+    have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
         X.base).residueField s))).inv ≫ (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-          Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+          AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj
             X.base).residueField s))).appTop) :=
-      inferInstanceAs (IsIso ((Scheme.ΓSpecIso _).inv ≫ (X.fibreMap B hZ s v).appTop))
+      inferInstanceAs (IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (X.fibreMap B hZ s v).appTop))
     have hgV : 2 ≤ genus (X.fibreMap B hZ s v) := hgen s V v q h ▸ hg
     refine Iff.trans ?_ ((hiff (schemeSpaceMap rU) _ _ hsq).symm.trans ((hmem rU).trans hall))
     refine Iff.trans ?_ (isRelativelyAmple_fibre_iff_of_iso hωinv q₁ e).symm
@@ -211,3 +213,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -36,17 +36,19 @@ made a local instance here.
 * [Stacks Project, Tag 04NN](https://stacks.math.columbia.edu/tag/04NN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The quasi-compact open neighbourhoods of a point of a scheme are a fundamental system of
 neighbourhoods. -/
-theorem Scheme.hasBasis_nhds_isOpen_isCompact {X : Scheme.{u}} (x : X) :
+theorem Scheme.hasBasis_nhds_isOpen_isCompact {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
     (nhds x).HasBasis (fun U : Set X ↦ IsOpen U ∧ IsCompact U ∧ x ∈ U) id :=
   (nhds_basis_opens x).to_hasBasis (fun O ⟨hxO, hO⟩ ↦ by
       obtain ⟨_, ⟨A, hA, rfl⟩, hxA, hAO⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hxO hO
@@ -57,7 +59,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The quasi-compact open neighbourhoods of a point of the point space of a represented
 presheaf are a fundamental system, that space being homeomorphic to the representing scheme
@@ -66,10 +68,10 @@ theorem hasBasis_nhds_isOpen_isCompact_points_yoneda (U : BigFppfOver B S hS)
     (x : points B S hS (yoneda.obj U)) :
     (nhds x).HasBasis
       (fun W : Set (points B S hS (yoneda.obj U)) ↦ IsOpen W ∧ IsCompact W ∧ x ∈ W) id :=
-  (schemePointsHomeomorph B S hS U).symm.isOpenMap.hasBasis_nhds_isOpen_isCompact
+  (IsOpenMap.hasBasis_nhds_isOpen_isCompact (schemePointsHomeomorph B S hS U).symm.isOpenMap
     (schemePointsHomeomorph B S hS U).symm.continuous
     (schemePointsHomeomorph B S hS U).symm.surjective
-    (fun z ↦ Scheme.hasBasis_nhds_isOpen_isCompact z) x
+    (fun z ↦ Scheme.hasBasis_nhds_isOpen_isCompact z) x)
 
 /-- The quasi-compact open neighbourhoods of a point of an algebraic space over `S` are a
 fundamental system of neighbourhoods of that point. -/
@@ -79,10 +81,10 @@ theorem hasBasis_nhds_isOpen_isCompact (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     (nhds x).HasBasis
       (fun W : Set (points B S hS F) ↦ IsOpen W ∧ IsCompact W ∧ x ∈ W) id := by
   obtain ⟨U, f, hsurj, hetale⟩ := hF.exists_atlas
-  exact (isOpenMap_pointsMap_of_etale B S hS hF U f hetale).hasBasis_nhds_isOpen_isCompact
+  exact (IsOpenMap.hasBasis_nhds_isOpen_isCompact (isOpenMap_pointsMap_of_etale B S hS hF U f hetale)
     (continuous_pointsMap B S hS f)
     ((surjective_iff_surjective_pointsMap B S hS F hF U f).mp hsurj)
-    (hasBasis_nhds_isOpen_isCompact_points_yoneda B S hS U) x
+    (hasBasis_nhds_isOpen_isCompact_points_yoneda B S hS U) x)
 
 /-- The space of points of an algebraic space over `S` is locally quasi-compact. -/
 @[stacks 04NN "local quasi-compactness"]
@@ -96,3 +98,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -97,6 +97,7 @@ flatness, no finiteness, and no hypothesis relating the two
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -330,3 +331,4 @@ end Transition
 end Crystalline
 
 end
+end Stacks

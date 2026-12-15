@@ -70,13 +70,13 @@ theorem classOf_hom_app {T : Over S} (a : T ⟶ P.X) :
 /-- **The degree function on `P`**: the degree of the universal class on the fibre of
 `X_P ⟶ P` over a point. -/
 def degreeFunction : P.X.left → ℤ :=
-  relativeInvertibleDegreeHom (bcProj f P.X) (topologicalKrullDim_fiber_bcProj_le f hdim P.X)
+  AlgebraicGeometry.relativeInvertibleDegreeHom (bcProj f P.X) (topologicalKrullDim_fiber_bcProj_le f hdim P.X)
     (universalClass f σ hσ P e)
 
 /-- The degree function on `P` is locally constant. -/
 theorem isLocallyConstant_degreeFunction :
     IsLocallyConstant (degreeFunction f hdim σ hσ P e) :=
-  isLocallyConstant_relativeInvertibleDegreeHom (bcProj f P.X) (finitePresentation_bcProj f P.X)
+  AlgebraicGeometry.isLocallyConstant_relativeInvertibleDegreeHom (bcProj f P.X) (finitePresentation_bcProj f P.X)
     _ _
 
 /-- **`P^d`**, the open subscheme of `P` where the universal class has degree `d`. -/
@@ -109,14 +109,14 @@ theorem iSup_degreeLocus : ⨆ d, degreeLocus f hdim σ hσ P e d = ⊤ := by
 on every fibre of `X_T ⟶ T`.** -/
 theorem range_subset_degreeLocus_iff {T : Over S} (a : T ⟶ P.X) (d : ℤ) :
     Set.range a.left ⊆ (degreeLocus f hdim σ hσ P e d : Set P.X.left) ↔
-      ∀ t : T.left, relativeInvertibleDegreeHomAt (bcProj f T)
+      ∀ t : T.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
         (topologicalKrullDim_fiber_bcProj_le f hdim T) t
           (classOfElt f σ hσ ((e.hom.app (op T)).hom a)) = d := by
   rw [classOf_hom_app]
-  have h := fun t => congrFun (relativeInvertibleDegreeHom_schemePullbackClass_of_isPullback
+  have h := fun t => congrFun (AlgebraicGeometry.relativeInvertibleDegreeHom_schemePullbackClass_of_isPullback
     (bcMap_isPullback_proj f a) (topologicalKrullDim_fiber_bcProj_le f hdim P.X)
     (topologicalKrullDim_fiber_bcProj_le f hdim T) (universalClass f σ hσ P e)) t
-  simp only [relativeInvertibleDegreeHom_apply, Function.comp_apply] at h
+  simp only [AlgebraicGeometry.relativeInvertibleDegreeHom_apply, Function.comp_apply] at h
   simp only [h]
   exact ⟨fun hs t => hs ⟨t, rfl⟩, fun hs _ ⟨t, ht⟩ => ht ▸ hs t⟩
 
@@ -265,7 +265,7 @@ def degreeLocusZeroRepresentableBy :
 
 /-- A morphism to `P` whose class has degree `d` on every fibre factors through `P^d`. -/
 theorem exists_lift_degreeLocus {T : Over S} (a : T ⟶ P.X) (d : ℤ)
-    (ha : ∀ t : T.left, relativeInvertibleDegreeHomAt (bcProj f T)
+    (ha : ∀ t : T.left, AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T)
       (topologicalKrullDim_fiber_bcProj_le f hdim T) t
         (classOfElt f σ hσ ((e.hom.app (op T)).hom a)) = d) :
     ∃ a' : T ⟶ degreeLocusOver f hdim σ hσ P e d, a' ≫ degreeLocusι f hdim σ hσ P e d = a := by
@@ -309,18 +309,18 @@ theorem homElt_inv {T : Over S} (a : T ⟶ P.X) :
 
 /-- **[Stacks, Tag 0BA0] (3): `P⁰` is an open (and closed) subgroup scheme of `P`.** -/
 theorem exists_openSubgroupScheme_degreeLocus_zero :
-    ∃ K : OpenSubgroupScheme P, ∃ i : degreeLocusOver f hdim σ hσ P e 0 ≅ K.carrier.X,
+    ∃ K : AlgebraicGeometry.OpenSubgroupScheme P, ∃ i : degreeLocusOver f hdim σ hσ P e 0 ≅ K.carrier.X,
       degreeLocusι f hdim σ hσ P e 0 = i.hom ≫ K.ι.hom.hom := by
   have : IsOpenImmersion (degreeLocusι f hdim σ hσ P e 0).left :=
     inferInstanceAs (IsOpenImmersion (degreeLocus f hdim σ hσ P e 0).ι)
-  rw [isOpenSubgroupScheme_iff_factor]
+  rw [AlgebraicGeometry.isOpenSubgroupScheme_iff_factor]
   have hdeg0 : ∀ {T : Over S} (a : T ⟶ degreeLocusOver f hdim σ hσ P e 0) (t : T.left),
-      relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
+      AlgebraicGeometry.relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
         (classOfElt f σ hσ (homElt f σ hσ P e (a ≫ degreeLocusι f hdim σ hσ P e 0))) = 0 :=
     fun a t => (mem_groupZero_iff f hdim σ hσ _ _).1 (homElt_degreeLocusι_mem f hdim σ hσ P e a) t
   refine ⟨?_, ?_, ?_⟩
   · refine exists_lift_degreeLocus f hdim σ hσ P e _ 0 fun t => ?_
-    change relativeInvertibleDegreeHomAt _ _ t (classOfElt f σ hσ (homElt f σ hσ P e η[P.X])) = 0
+    change AlgebraicGeometry.relativeInvertibleDegreeHomAt _ _ t (classOfElt f σ hσ (homElt f σ hσ P e η[P.X])) = 0
     rw [show (η[P.X] : 𝟙_ (Over S) ⟶ P.X) = 1 by rw [Hom.one_def, toUnit_unique (toUnit _) (𝟙 _),
       Category.id_comp], homElt_one, classOfElt_one, map_zero]
   · refine exists_lift_degreeLocus f hdim σ hσ P e _ 0 fun t => ?_
@@ -328,13 +328,13 @@ theorem exists_openSubgroupScheme_degreeLocus_zero :
         (fst _ _ ≫ degreeLocusι f hdim σ hσ P e 0) *
           (snd _ _ ≫ degreeLocusι f hdim σ hσ P e 0) := by
       simp [Hom.mul_def]
-    change relativeInvertibleDegreeHomAt _ _ t (classOfElt f σ hσ (homElt f σ hσ P e
+    change AlgebraicGeometry.relativeInvertibleDegreeHomAt _ _ t (classOfElt f σ hσ (homElt f σ hσ P e
       ((degreeLocusι f hdim σ hσ P e 0 ⊗ₘ degreeLocusι f hdim σ hσ P e 0) ≫ μ[P.X]))) = 0
     rw [hmul, homElt_mul, classOfElt_mul, map_add, hdeg0, hdeg0, add_zero]
   · refine exists_lift_degreeLocus f hdim σ hσ P e _ 0 fun t => ?_
     have hinv : degreeLocusι f hdim σ hσ P e 0 ≫ ι[P.X] = (degreeLocusι f hdim σ hσ P e 0)⁻¹ :=
       (Hom.inv_def _).symm
-    change relativeInvertibleDegreeHomAt _ _ t (classOfElt f σ hσ (homElt f σ hσ P e
+    change AlgebraicGeometry.relativeInvertibleDegreeHomAt _ _ t (classOfElt f σ hσ (homElt f σ hσ P e
       (degreeLocusι f hdim σ hσ P e 0 ≫ ι[P.X]))) = 0
     rw [hinv, homElt_inv, classOfElt_inv, map_neg]
     have := hdeg0 (𝟙 _) t

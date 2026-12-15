@@ -29,11 +29,13 @@ invertible in `A`, in each of the following two cases:
 
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Abhyankar
+open scoped _root_.AlgebraicGeometry
 
 /-- **Tameness passes to quotients of the cover.** If `q : B → B₁` is a surjection of
 `A_φ`-algebras and `Spec B ⟶ D(φ)` is tamely ramified over `Spec A` in codimension one, then so is
@@ -43,20 +45,20 @@ theorem isTamelyRamifiedInCodimensionOne_of_surjective {R : CommRingCat.{u}} (φ
     [Algebra (Localization.Away φ) B₁] (q : B →ₐ[Localization.Away φ] B₁)
     (hq : Function.Surjective q)
     (htame : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen φ))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen φ))
       (AffineFieldFactors.coverMap φ B)) :
     Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (X := Spec R) (PrimeSpectrum.basicOpen φ))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec R) (PrimeSpectrum.basicOpen φ))
       (AffineFieldFactors.coverMap φ B₁) := by
   intro Z hZ hD hV K L _ _ _ _ _ _ _ _ _ hFF
-  let : Algebra R ((Spec R).presheaf.stalk Z.genericPoint) :=
-    StructureSheaf.stalkAlgebra R Z.genericPoint
-  have : IsLocalization.AtPrime ((Spec R).presheaf.stalk Z.genericPoint)
+  let : Algebra R ((AlgebraicGeometry.Spec R).presheaf.stalk Z.genericPoint) :=
+    AlgebraicGeometry.StructureSheaf.stalkAlgebra R Z.genericPoint
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec R).presheaf.stalk Z.genericPoint)
       Z.genericPoint.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk R Z.genericPoint
-  have hρ : Spec.map (CommRingCat.ofHom (algebraMap R ((Spec R).presheaf.stalk Z.genericPoint))) =
-      (Spec R).fromSpecStalk Z.genericPoint := by
-    rw [Spec.fromSpecStalk_eq']
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R Z.genericPoint
+  have hρ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ((AlgebraicGeometry.Spec R).presheaf.stalk Z.genericPoint))) =
+      (AlgebraicGeometry.Spec R).fromSpecStalk Z.genericPoint := by
+    rw [AlgebraicGeometry.Spec.fromSpecStalk_eq']
     rfl
   obtain ⟨ψ, hψ, hgen⟩ := AffineFieldFactors.exists_ringHom_of_isFieldFactorAt Z.genericPoint hρ hFF
   refine htame Z hZ hD hV K L (AffineFieldFactors.isFieldFactorAt_of_ringHom Z.genericPoint hρ ?_
@@ -94,7 +96,7 @@ theorem exists_ringEquiv_pi_of_isRegularLocalRing
     (B : Type u) [CommRing B] [Algebra (Localization.Away φ) B]
     [Module.Finite (Localization.Away φ) B] [Algebra.Etale (Localization.Away φ) B]
     (htame : Stacks.FundamentalGroup.IsTamelyRamifiedInCodimensionOne
-      (Scheme.Opens.ι (X := Spec (.of A)) (PrimeSpectrum.basicOpen φ))
+      (AlgebraicGeometry.Scheme.Opens.ι (X := AlgebraicGeometry.Spec (.of A)) (PrimeSpectrum.basicOpen φ))
       (AffineFieldFactors.coverMap (R := .of A) φ B)) :
     ∃ (n : ℕ) (e : Fin n → ℕ), (∀ i, 0 < e i ∧ IsUnit (e i : A)) ∧
       ∃ σ : (∀ i, Localization.Away
@@ -194,3 +196,4 @@ theorem exists_ringEquiv_pi_of_isUnit (A : Type u) [CommRing A] [StrictlyHenseli
   exact eB.symm.commutes a
 
 end AlgebraicGeometry.Abhyankar
+end Stacks

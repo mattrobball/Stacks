@@ -70,13 +70,13 @@ discharge `StandardAffineRefinement` and `AffineSectionRestriction`, and
 documentation. -/
 @[stacks 06VI]
 public theorem isAdequate_affineSectionFunctor
-    {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+    {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A)) :
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A)) :
     AdequateFunctor.IsAdequate
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) := by
   obtain ⟨I, A₀, f₀, hcov, hsurj, hmem⟩ := hF
   obtain ⟨n, A', g, hstd, hsize, hfac⟩ :=
@@ -87,7 +87,7 @@ public theorem isAdequate_affineSectionFunctor
 
 /-- [Stacks, Tag 06VI] applied to every adequate sheaf of modules at once:
 `Stacks.Adequate.AffineLocalAdequacy` holds for every chosen big site. -/
-public theorem affineLocalAdequacy {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) :
+public theorem affineLocalAdequacy {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S) :
     AffineLocalAdequacy.{u, m} B :=
   fun F hF A f hA =>
     isAdequate_affineSectionFunctor.{u, m} B F hF A f hA
@@ -97,33 +97,33 @@ public theorem affineLocalAdequacy {τ : CoveringTopology} {S : Scheme.{u}} (B :
 /-- The affine-section functor of an adequate sheaf of modules commutes with flat base change
 along any morphism of `A`-algebras of the site: this is [Stacks, Tag 06VI] followed by
 [Stacks, Tag 06UW]. -/
-public theorem bijective_affineSectionBaseChangeMap {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem bijective_affineSectionBaseChangeMap {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A))
-    {C D : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)} (g : C ⟶ D)
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    {C D : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)} (g : C ⟶ D)
     (hg : RingHom.Flat ((AdequateFunctor.siteAlgebraInclusion A
-      (schemeSizeBelow B.cutoff)).map g).hom.toRingHom) :
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map g).hom.toRingHom) :
     Function.Bijective (AdequateFunctor.moduleValuedFunctorBaseChangeMap
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) g) :=
   AdequateFunctor.moduleValuedFunctorBaseChangeMap_bijective _ _
     (isAdequate_affineSectionFunctor.{u, m} B F hF A f hA) g hg
 
 /-- For an adequate sheaf of modules `F` and an `A`-algebra `C` of the site which is flat over
 `A`, the canonical map `C ⊗_A F(Spec A) → F(Spec C)` is bijective. -/
-public theorem bijective_affineSectionBaseChangeMap_base {τ : CoveringTopology} {S : Scheme.{u}}
+public theorem bijective_affineSectionBaseChangeMap_base {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
     (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (hF : IsAdequate B F)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (hA : schemeSizeBelow B.cutoff (Spec A))
-    (C : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
+    (hA : AlgebraicGeometry.schemeSizeBelow B.cutoff (Spec A))
+    (C : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
     (hC : Module.Flat A C.obj) :
     Function.Bijective (AdequateFunctor.moduleValuedFunctorBaseChangeMap
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) (baseAlgebraInSiteHom B A hA C)) :=
   bijective_affineSectionBaseChangeMap.{u, m} B F hF A f hA
     (baseAlgebraInSiteHom B A hA C)

@@ -35,6 +35,7 @@ domain whose maximal ideal is the radical of every extended ideal of definition.
 * [Stacks Project, Tag 0GG9](https://stacks.math.columbia.edu/tag/0GG9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -101,3 +102,4 @@ end
 end Rig
 
 end
+end Stacks

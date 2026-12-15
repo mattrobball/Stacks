@@ -44,7 +44,7 @@ injective resolution `I` is the class of `G` applied to the augmentation, follow
 theorem unitSingle_comp_map_resolutionDerivedIso {X : A'} (I : InjectiveResolution X) :
     (rightDerivedPlusUnitSingle G).app X ≫
         G.rightDerivedFunctorPlus.map (resolutionDerivedIso I).hom =
-      (Functor.mapSingleFunctorCompQhIso G).inv.app X ≫
+      (CategoryTheory.Functor.mapSingleFunctorCompQhIso G).inv.app X ≫
         DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
           ((singlePlusToCochainQuotientIso (A := A')).hom.app X ≫
             (HomotopyCategory.Plus.quotient A').map (resolutionSinglePlusHom I))) ≫
@@ -92,7 +92,7 @@ theorem ι_map_unitSingle_comp_resolutionDerivedComparison {X : A'}
   have h1 := unitSingle_comp_map_resolutionDerivedIso G I
   have h2 : DerivedCategory.Plus.ι.map ((rightDerivedPlusUnitSingle G).app X) ≫
       DerivedCategory.Plus.ι.map (derivedPlusResolutionIso G I).hom =
-      DerivedCategory.Plus.ι.map ((Functor.mapSingleFunctorCompQhIso G).inv.app X ≫
+      DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapSingleFunctorCompQhIso G).inv.app X ≫
         DerivedCategory.Plus.Qh.map (G.mapHomotopyCategoryPlus.map
           ((singlePlusToCochainQuotientIso (A := A')).hom.app X ≫
             (HomotopyCategory.Plus.quotient A').map (resolutionSinglePlusHom I)))) := by
@@ -123,9 +123,9 @@ theorem ι_map_unitSingle_comp_resolutionDerivedComparison {X : A'}
   rw [Functor.map_comp, ι_map_mapSingleFunctorCompQhIso_inv_app, hsing, hd]
   exact quotientCompQhIso_conj_comp _ _
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.natTransCommShiftRightDerivedFunctorPlusUnit
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] commShiftRightDerivedFunctorPlus
+  natTransCommShiftRightDerivedFunctorPlusUnit
+  isTriangulated_rightDerivedFunctorPlus
 
 /-- The morphism of short exact sequences of cochain complexes from `S` placed in degree zero to
 `G` applied to the extension of a resolution of `S'`, induced by `μ : S ⟶ G(S')`. -/
@@ -154,11 +154,11 @@ theorem singleδPlus_comp_unitSingle {S : ShortComplex A} (hS : S.ShortExact)
       (G.mapHomologicalComplex (ComplexShape.up ℕ))).ShortExact := J.shortExact_mapSequence G
   have hc3 := comm₃_resolutionDerivedComparison G hS' J.J₁ J.J₂ J.J₃ J.f J.g J.w J.comm₁
     J.comm₂ J.shortExact hFR
-  have hδ' : Functor.mapδ DerivedCategory.Plus.ι ((derivedDeltaFunctorStructure G).δ hS') =
-      Functor.mapδ (G.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
+  have hδ' : CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι ((derivedDeltaFunctorStructure G).δ hS') =
+      CategoryTheory.Functor.mapδ (G.rightDerivedFunctorPlus ⋙ DerivedCategory.Plus.ι)
         (Stacks.Cohomology.CechDelta.singlePlusδ hS') :=
     (mapδ_rightDerivedFunctorPlus_comp_ι_singlePlusδ G hS').symm
-  have hs : Functor.mapδ DerivedCategory.Plus.ι (singleδPlus hS) =
+  have hs : CategoryTheory.Functor.mapδ DerivedCategory.Plus.ι (singleδPlus hS) =
       DerivedCategory.triangleOfSESδ
         (hS.map_of_exact (HomologicalComplex.single A (ComplexShape.up ℤ) 0)) :=
     ι_map_singleδPlus hS
@@ -177,7 +177,7 @@ theorem singleδPlus_comp_unitSingle {S : ShortComplex A} (hS : S.ShortExact)
       DerivedCategory.Q.map (resolutionShortComplexHom G μ J).τ₃ := by
     rw [Functor.map_comp, assoc, hu₃]
     exact (DerivedCategory.Q.map_comp _ _).symm
-  refine Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
+  refine CategoryTheory.Functor.mapδ_cancel DerivedCategory.Plus.ι _ _ _ _ ?_
   refine (cancel_mono (((resolutionDerivedComparison G J.J₁).hom)⟦(1 : ℤ)⟧')).1 ?_
   rw [hδ', assoc, ← Functor.map_comp, hv₁, assoc, ← hc3, ← assoc, hv₃]
   exact (congrArg (· ≫ _) hs).trans hnat

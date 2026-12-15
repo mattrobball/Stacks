@@ -28,8 +28,8 @@ and is finitely presentable, so its identity factors through one of them; `n!` t
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -47,40 +47,40 @@ attribute [local instance]
 
 /-- Pushforward of sheaves of `ℤ`-modules along small étale base change is a right adjoint, at
 the coefficient universe `u + 1`. -/
-local instance isRightAdjoint_pushforward_int (B : BigEtaleSite.{u}) (S T : B.Scheme)
+local instance isRightAdjoint_pushforward_int (B : AlgebraicGeometry.BigEtaleSite.{u}) (S T : B.Scheme)
     (f : T ⟶ S) :
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
-      (ModuleCat.{u + 1} ℤ) (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-  SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1} B ℤ f
+      (ModuleCat.{u + 1} ℤ) (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+  AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, u + 1} B ℤ f
 
 /-- Weak sheafification of presheaves of `ℤ`-modules on a localization of the small étale site,
 at the coefficient universe `u + 1`. -/
-local instance hasWeakSheafify_over_int (B : BigEtaleSite.{u}) (T : B.Scheme)
-    (V : SmallEtale B T.obj T.property) :
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} ℤ) :=
-  SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1} B ℤ T V
+local instance hasWeakSheafify_over_int (B : AlgebraicGeometry.BigEtaleSite.{u}) (T : B.Scheme)
+    (V : AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} ℤ) :=
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, u + 1} B ℤ T V
 
 /-- **A constructible abelian sheaf on Mathlib's small étale site of a quasi-compact
 quasi-separated scheme is finitely presentable.** This is the library's Stacks Tag 09Z4 on the
 site of Tag 021B, with Stacks Tag 095N at `ℤ` discharged, transported along
 `AlgebraicGeometry.SmallEtale.sheafEquiv`. -/
 theorem isFinitelyPresentable_of_isConstructibleEtaleSheafIn [CompactSpace X]
-    [QuasiSeparatedSpace X] {B : BigEtaleSite.{u}} {hX : B.Contains X}
+    [QuasiSeparatedSpace X] {B : AlgebraicGeometry.BigEtaleSite.{u}} {hX : B.Contains X}
     {F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (hF : IsConstructibleEtaleSheafIn B hX F) : IsFinitelyPresentable.{u + 1} F := by
   have : CompactSpace (B.obj X hX).obj := ‹CompactSpace X›
   have : QuasiSeparatedSpace (B.obj X hX).obj := ‹QuasiSeparatedSpace X›
   have : IsFinitelyPresentable.{u + 1} ((toBoundedSiteAb B hX).obj F) :=
-    isFinitelyPresentable_of_isConstructibleAbelianSheaf B (B.obj X hX)
-      (hasFiniteShriekPresentation_of_isConstructibleModuleSheaf_int B (B.obj X hX)) _ hF
-  have : IsCardinalPresentable (((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse ⋙
-      (SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).functor).obj F)
+    AlgebraicGeometry.isFinitelyPresentable_of_isConstructibleAbelianSheaf B (B.obj X hX)
+      (AlgebraicGeometry.hasFiniteShriekPresentation_of_isConstructibleModuleSheaf_int B (B.obj X hX)) _ hF
+  have : IsCardinalPresentable (((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).inverse ⋙
+      (AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).functor).obj F)
       Cardinal.aleph0.{u + 1} :=
     isCardinalPresentable_of_equivalence ((toBoundedSiteAb B hX).obj F)
-      Cardinal.aleph0.{u + 1} (SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1})
+      Cardinal.aleph0.{u + 1} (AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1})
   exact isCardinalPresentable_of_iso
-    ((SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).counitIso.app F) _
+    ((AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}).counitIso.app F) _
 
 /-- **A constructible torsion abelian sheaf on a quasi-compact quasi-separated scheme is killed
 by a positive integer.** -/

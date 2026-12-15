@@ -38,18 +38,20 @@ an isomorphism of functors `Lt'^* ⋙ u'_! ≅ u_! ⋙ Lt^*`.
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The base change isomorphism for derived extension by zero**: for a cartesian square
 
@@ -91,3 +93,4 @@ theorem extensionByZeroBaseChangeIso_hom {T T' U W : AlgebraicSpaces B S hS} (u'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

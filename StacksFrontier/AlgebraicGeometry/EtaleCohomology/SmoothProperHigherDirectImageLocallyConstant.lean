@@ -67,18 +67,18 @@ the abelian sheaf underlying a sheaf `F` of `Λ`-modules on `X_étale` is killed
 `N • 𝟙 F = 0`. -/
 theorem nsmul_id_eq_zero_of_forall_smallEtaleStalkAb {X : Scheme.{u}}
     (F : EtaleModules.{u, 0} Λ X) (N : ℕ)
-    (h : ∀ (t : GeometricPoint X) (a : (smallEtaleStalkAb t.hom).obj
+    (h : ∀ (t : AlgebraicGeometry.GeometricPoint X) (a : (smallEtaleStalkAb t.hom).obj
       ((etaleModuleForget Λ X).obj F)), N • a = 0) :
     N • 𝟙 F = 0 := by
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   let K := (etaleModuleForget Λ X).obj F
-  let E := SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B X hX AddCommGrpCat.{u + 1}
   have : E.inverse.Additive := Functor.additive_of_preserves_binary_products _
   have hK' : N • 𝟙 (E.inverse.obj K) = 0 := by
-    refine nsmul_id_eq_zero_of_forall_etaleStalk B ⟨X, hX⟩ (E.inverse.obj K) N fun t g => ?_
+    refine AlgebraicGeometry.nsmul_id_eq_zero_of_forall_etaleStalk B ⟨X, hX⟩ (E.inverse.obj K) N fun t g => ?_
     exact nsmul_eq_zero_of_iso ((smallEtaleStalkAb t.hom).mapIso (E.counitIso.app K).symm ≪≫
-      smallEtaleStalkAb_sheafEquiv_obj_iso B ⟨X, hX⟩ t (E.inverse.obj K)) (h t) g
+      AlgebraicGeometry.smallEtaleStalkAb_sheafEquiv_obj_iso B ⟨X, hX⟩ t (E.inverse.obj K)) (h t) g
   apply (etaleModuleForget Λ X).map_injective
   rw [Functor.map_nsmul, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero]
   apply E.inverse.map_injective
@@ -90,40 +90,40 @@ end Kill
 
 section Local
 
-attribute [local instance 2000] SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
-  SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse smallEtaleHasSheafifyModuleMax
+attribute [local instance 2000] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse AlgebraicGeometry.smallEtaleHasSheafifyModuleMax
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ]
 
 /-- **Local constancy of finite type can be checked on an étale covering.** If every point of `Z`
 lies in the image of an étale `w : W ⟶ Z` along which the inverse image of `G` is a finite type,
 locally constant sheaf of `Λ`-modules, then so is `G`. -/
 theorem isFiniteTypeLocallyConstant_of_forall_mem_range (Z : B.Scheme)
-    (G : Sheaf (SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
+    (G : Sheaf (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) (ModuleCat.{u + 1} Λ))
     (h : ∀ z : Z.obj, ∃ (W : B.Scheme) (w : W ⟶ Z), Etale (B.inclusion.map w) ∧
       z ∈ Set.range (B.inclusion.map w).base ∧
-      IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B W.obj W.property)
-        ((smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) w).obj G)) :
-    IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B Z.obj Z.property) G := by
+      IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B W.obj W.property)
+        ((AlgebraicGeometry.smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) w).obj G)) :
+    IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) G := by
   classical
   choose W w hwe hz hW using h
-  choose I V g hcov hV using fun z => hW z (SmallEtale.final B (W z).obj (W z).property)
-  let Xp : (Σ z, I z) → SmallEtale B Z.obj Z.property := fun p =>
+  choose I V g hcov hV using fun z => hW z (AlgebraicGeometry.SmallEtale.final B (W z).obj (W z).property)
+  let Xp : (Σ z, I z) → AlgebraicGeometry.SmallEtale B Z.obj Z.property := fun p =>
     ⟨Over.mk (Y := (V p.1 p.2).obj.left) ((V p.1 p.2).obj.hom ≫ w p.1), by
       have := hwe p.1
       have : Etale (B.inclusion.map (V p.1 p.2).obj.hom) := (V p.1 p.2).property
       change Etale (B.inclusion.map ((V p.1 p.2).obj.hom ≫ w p.1))
       rw [Functor.map_comp]
       infer_instance⟩
-  let T := SmallEtale.final B Z.obj Z.property
-  have hT : IsTerminal T := SmallEtale.finalIsTerminal B Z.obj Z.property
-  refine isFiniteTypeLocallyConstant_of_cover (SmallEtale.topology B Z.obj Z.property) Λ hT G
+  let T := AlgebraicGeometry.SmallEtale.final B Z.obj Z.property
+  have hT : IsTerminal T := AlgebraicGeometry.SmallEtale.finalIsTerminal B Z.obj Z.property
+  refine isFiniteTypeLocallyConstant_of_cover (AlgebraicGeometry.SmallEtale.topology B Z.obj Z.property) Λ hT G
     (f := fun p => hT.from (Xp p)) ?_ (fun p => ?_)
-  · refine SmallEtale.generate_ofArrows_mem_topology_of_jointlySurjective B Z.obj Z.property
+  · refine AlgebraicGeometry.SmallEtale.generate_ofArrows_mem_topology_of_jointlySurjective B Z.obj Z.property
       Xp (fun p => hT.from (Xp p)) fun x => ?_
     let x' : Z.obj := x
     obtain ⟨y, hy⟩ := hz x'
-    obtain ⟨W', g', hg', hy'⟩ := SmallEtale.exists_mem_arrows_mem_range B (W x').obj
+    obtain ⟨W', g', hg', hy'⟩ := AlgebraicGeometry.SmallEtale.exists_mem_arrows_mem_range B (W x').obj
       (W x').property (hcov x') y
     obtain ⟨-, k, gi, ⟨i⟩, rfl⟩ := hg'
     obtain ⟨v, hv⟩ := hy'
@@ -131,21 +131,21 @@ theorem isFiniteTypeLocallyConstant_of_forall_mem_range (Z : B.Scheme)
       (Category.comp_id ((g x' i).hom.left)).symm.trans (Over.w (g x' i).hom)
     have hfrom : (hT.from (Xp ⟨x', i⟩)).hom.left = (V x' i).obj.hom ≫ w x' :=
       (Category.comp_id _).symm.trans (Over.w (hT.from (Xp ⟨x', i⟩)).hom)
-    refine ⟨⟨x', i⟩, (SmallEtale.toScheme B _ _).map k v, ?_⟩
+    refine ⟨⟨x', i⟩, (AlgebraicGeometry.SmallEtale.toScheme B _ _).map k v, ?_⟩
     rw [hfrom]
     change (B.inclusion.map ((V x' i).obj.hom ≫ w x')) _ = x'
-    have hv' : (B.inclusion.map (V x' i).obj.hom) ((SmallEtale.toScheme B _ _).map k v) = y := by
+    have hv' : (B.inclusion.map (V x' i).obj.hom) ((AlgebraicGeometry.SmallEtale.toScheme B _ _).map k v) = y := by
       rw [← hgi, ← hv, Functor.map_comp]
       rfl
     rw [Functor.map_comp, Scheme.Hom.comp_apply, hv']
     exact hy
   · obtain ⟨E, hE, he⟩ := hV p.1 p.2
     refine ⟨E, hE, ?_⟩
-    rw [nonempty_constantSheafIso_over_iff B (W p.1).obj (W p.1).property (V p.1 p.2)
+    rw [AlgebraicGeometry.nonempty_constantSheafIso_over_iff B (W p.1).obj (W p.1).property (V p.1 p.2)
       (ModuleCat.{u + 1} Λ) _ E] at he
-    rw [nonempty_constantSheafIso_over_iff B Z.obj Z.property (Xp p) (ModuleCat.{u + 1} Λ) G E]
+    rw [AlgebraicGeometry.nonempty_constantSheafIso_over_iff B Z.obj Z.property (Xp p) (ModuleCat.{u + 1} Λ) G E]
     obtain ⟨c⟩ := he
-    exact ⟨c ≪≫ (smallEtaleSheafPullbackCompIso B (V p.1 p.2).obj.left (W p.1) Z
+    exact ⟨c ≪≫ (AlgebraicGeometry.smallEtaleSheafPullbackCompIso B (V p.1 p.2).obj.left (W p.1) Z
       (V p.1 p.2).obj.hom (w p.1) (ModuleCat.{u + 1} Λ)).app G⟩
 
 end Local
@@ -162,18 +162,18 @@ theorem nonempty_smallEtaleStalkAb_iso_of_constant {X : Scheme.{u}} (F : EtaleMo
     (V : X.Etale) (E : ModuleCat.{u + 1} Λ)
     (c : (constantSheaf (X.smallEtaleTopology.over V) (ModuleCat.{u + 1} Λ)).obj E ≅
       (X.smallEtaleTopology.overPullback (ModuleCat.{u + 1} Λ) V).obj F)
-    (t : GeometricPoint X) (v : (Scheme.pointSmallEtale t.hom).fiber.obj V) :
+    (t : AlgebraicGeometry.GeometricPoint X) (v : (Scheme.pointSmallEtale t.hom).fiber.obj V) :
     Nonempty ((smallEtaleStalkAb t.hom).obj ((etaleModuleForget Λ X).obj F) ≅
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).obj E) := by
   let Φ := Scheme.pointSmallEtale t.hom
   let J' := X.smallEtaleTopology.over V
   have := ModuleSheaf.hasSheafCompose_forget₂.{u + 1} Λ J'
   have := ModuleSheaf.preservesSheafification_forget₂.{u + 1} Λ J'
-  exact ⟨((Φ.sheafFiberOverIso v AddCommGrpCat.{u + 1}).app _).symm ≪≫
+  exact ⟨(((CategoryTheory.GrothendieckTopology.Point.sheafFiberOverIso Φ v AddCommGrpCat.{u + 1})).app _).symm ≪≫
     (Φ.over v).sheafFiber.mapIso
       ((sheafCompose J' (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).mapIso c.symm ≪≫
         (constantCommuteCompose J' (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).app E) ≪≫
-    (Sites.constantSheafFiberNatIso (Φ.over v)).app _⟩
+    (CategoryTheory.Sites.constantSheafFiberNatIso (Φ.over v)).app _⟩
 
 /-- An integer prime to the characteristic of a field is nonzero in it. -/
 theorem natCast_ne_zero_of_ringChar {K : Type*} [Field K] {n : ℕ} (hn : 0 < n)
@@ -192,14 +192,14 @@ nonzero in the residue field of `y`, killing the abelian stalk of `F` at every g
 of `X` lying over a point of `O`. -/
 theorem exists_opens_nsmul_smallEtaleStalkAb_eq_zero {X : Scheme.{u}} (F : EtaleModules.{u, 0} Λ X)
     (hF : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0} X.smallEtaleTopology Λ F)
-    (htors : ∀ x : GeometricPoint X, ∃ n : ℕ, 0 < n ∧
+    (htors : ∀ x : AlgebraicGeometry.GeometricPoint X, ∃ n : ℕ, 0 < n ∧
       (ringChar x.residueField = 0 ∨ n.Coprime (ringChar x.residueField)) ∧
       ∀ a : (smallEtaleStalkAb x.hom).obj ((etaleModuleForget Λ X).obj F), n • a = 0)
     (y : X) :
     ∃ (O : X.Opens) (n : ℕ), y ∈ O ∧ 0 < n ∧ ((n : ℕ) : X.residueField y) ≠ 0 ∧
-      ∀ (t : GeometricPoint X), t.hom default ∈ O →
+      ∀ (t : AlgebraicGeometry.GeometricPoint X), t.hom default ∈ O →
         ∀ a : (smallEtaleStalkAb t.hom).obj ((etaleModuleForget Λ X).obj F), n • a = 0 := by
-  let yb := X.algClosedPoint y
+  let yb := (AlgebraicGeometry.Scheme.algClosedPoint X y)
   obtain ⟨I, V, g, hcov, hV⟩ := hF (Scheme.Etale.mk (𝟙 X))
   let Φ := Scheme.pointSmallEtale yb.hom
   let x0 : Φ.fiber.obj (Scheme.Etale.mk (𝟙 X)) := Over.homMk yb.hom (by simp)
@@ -217,7 +217,7 @@ theorem exists_opens_nsmul_smallEtaleStalkAb_eq_zero {X : Scheme.{u}} (F : Etale
     refine ⟨l0 (default : Spec (.of yb.residueField)), ?_⟩
     change (l0 ≫ (V i).hom) (default : Spec (.of yb.residueField)) = y
     rw [hv]
-    exact X.algClosedPointHom_apply y _
+    exact (AlgebraicGeometry.Scheme.algClosedPointHom_apply X y _)
   · refine fun h0 => natCast_ne_zero_of_ringChar hn hchar ?_
     have := congrArg (algebraMap (X.residueField y) (AlgebraicClosure (X.residueField y))) h0
     rwa [map_natCast, map_zero] at this
@@ -234,12 +234,12 @@ and `s : S` there are an affine open neighbourhood `U` of `s` and an integer `N 
 theorem exists_isAffineOpen_nsmul_smallEtaleStalkAb_eq_zero {X S : Scheme.{u}} (f : X ⟶ S)
     [IsProper f] (F : EtaleModules.{u, 0} Λ X)
     (hF : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0} X.smallEtaleTopology Λ F)
-    (htors : ∀ x : GeometricPoint X, ∃ n : ℕ, 0 < n ∧
+    (htors : ∀ x : AlgebraicGeometry.GeometricPoint X, ∃ n : ℕ, 0 < n ∧
       (ringChar x.residueField = 0 ∨ n.Coprime (ringChar x.residueField)) ∧
       ∀ a : (smallEtaleStalkAb x.hom).obj ((etaleModuleForget Λ X).obj F), n • a = 0)
     (s : S) :
     ∃ (U : S.Opens) (N : ℕ), s ∈ U ∧ IsAffineOpen U ∧ 0 < N ∧ IsUnit ((N : ℕ) : Γ(S, U)) ∧
-      ∀ (t : GeometricPoint X), f (t.hom default) ∈ U →
+      ∀ (t : AlgebraicGeometry.GeometricPoint X), f (t.hom default) ∈ U →
         ∀ a : (smallEtaleStalkAb t.hom).obj ((etaleModuleForget Λ X).obj F), N • a = 0 := by
   classical
   choose O n hyO hn hn0 hkill using exists_opens_nsmul_smallEtaleStalkAb_eq_zero Λ F hF htors
@@ -289,7 +289,7 @@ theorem exists_isAffineOpen_nsmul_smallEtaleStalkAb_eq_zero {X S : Scheme.{u}} (
 /-- An integer killing the abelian stalk of `F` at the geometric point `t ≫ g` kills the abelian
 stalk of the inverse image of `F` along `g` at `t`. -/
 theorem nsmul_smallEtaleStalkAb_inverseImage_eq_zero {X X' : Scheme.{u}} (g : X' ⟶ X)
-    (F : EtaleModules.{u, 0} Λ X) (t : GeometricPoint X') (N : ℕ)
+    (F : EtaleModules.{u, 0} Λ X) (t : AlgebraicGeometry.GeometricPoint X') (N : ℕ)
     (h : ∀ a : (smallEtaleStalkAb (t.hom ≫ g)).obj ((etaleModuleForget Λ X).obj F), N • a = 0)
     (a : (smallEtaleStalkAb t.hom).obj
       ((etaleModuleForget Λ X').obj ((etaleModuleInverseImage.{u, 0} Λ g).obj F))) :
@@ -311,8 +311,8 @@ end Stalks
 
 section Main
 
-attribute [local instance 2000] SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
-  SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse smallEtaleHasSheafifyModuleMax
+attribute [local instance 2000] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse AlgebraicGeometry.smallEtaleHasSheafifyModuleMax
 
 /-- Let `f : X ⟶ S` be a smooth proper morphism of schemes, let `Λ` be a Noetherian ring and let
 `F` be a finite type, locally constant sheaf of `Λ`-modules on
@@ -333,31 +333,31 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_smooth_of_isPrope
     {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] [IsProper f] (Λ : Type) [CommRing Λ]
     [IsNoetherianRing Λ] (F : EtaleModules.{u, 0} Λ X)
     (hF : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0} X.smallEtaleTopology Λ F)
-    (htors : ∀ x : GeometricPoint X, ∃ n : ℕ, 0 < n ∧
+    (htors : ∀ x : AlgebraicGeometry.GeometricPoint X, ∃ n : ℕ, 0 < n ∧
       (ringChar x.residueField = 0 ∨ n.Coprime (ringChar x.residueField)) ∧
       ∀ a : (smallEtaleStalkAb x.hom).obj ((etaleModuleForget Λ X).obj F), n • a = 0)
     (i : ℕ) :
     IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0} S.smallEtaleTopology Λ
       (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived i).obj F) := by
-  let B := BigEtaleSite.containing S
-  have hS : B.Contains S := BigEtaleSite.contains_containing S
-  have hX : B.Contains X := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
+  let B := AlgebraicGeometry.BigEtaleSite.containing S
+  have hS : B.Contains S := AlgebraicGeometry.BigEtaleSite.contains_containing S
+  have hX : B.Contains X := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact f hS
   let SB : B.Scheme := B.obj S hS
   let G := ((etaleModuleDirectImage.{u, 0} Λ f).rightDerived i).obj F
   have hFt : IsTorsionEtaleModule Λ X F :=
-    torsionSheafProperty_of_forall_smallEtaleStalkAb _ fun t g =>
+    AlgebraicGeometry.torsionSheafProperty_of_forall_smallEtaleStalkAb _ fun t g =>
       let ⟨n, hn, _, h⟩ := htors t
       ⟨n, hn, h g⟩
-  refine (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B SB Λ G).1 ?_
+  refine (AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B SB Λ G).1 ?_
   refine isFiniteTypeLocallyConstant_of_forall_mem_range B Λ SB _ fun s => ?_
   obtain ⟨U, N, hsU, hU, hN, hNU, hkill⟩ :=
     exists_isAffineOpen_nsmul_smallEtaleStalkAb_eq_zero Λ f F hF htors s
-  have hUB : B.Contains U.toScheme := Scheme.size_lt_of_isOpenImmersion U.ι hS
+  have hUB : B.Contains U.toScheme := AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion U.ι hS
   let UB : B.Scheme := B.obj U.toScheme hUB
   let w : UB ⟶ SB := ObjectProperty.homMk U.ι
-  have hXU : B.Contains (pullback f U.ι) :=
-    Scheme.size_lt_of_isOpenImmersion (pullback.fst f U.ι) hX
-  let XUB : B.Scheme := B.obj (pullback f U.ι) hXU
+  have hXU : B.Contains (Limits.pullback f U.ι) :=
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (pullback.fst f U.ι) hX
+  let XUB : B.Scheme := B.obj (Limits.pullback f U.ι) hXU
   let fU : XUB.obj ⟶ UB.obj := pullback.snd f U.ι
   have sq : IsPullback (pullback.fst f U.ι) fU f U.ι := IsPullback.of_hasPullback f U.ι
   have : IsAffine UB.obj := hU
@@ -367,7 +367,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_smooth_of_isPrope
   have hNFU : N • 𝟙 FU = 0 :=
     nsmul_id_eq_zero_of_forall_smallEtaleStalkAb Λ FU N fun t a =>
       nsmul_smallEtaleStalkAb_inverseImage_eq_zero Λ (pullback.fst f U.ι) F t N
-        (hkill (GeometricPoint.mk _ (t.hom ≫ pullback.fst f U.ι)) (by
+        (hkill (AlgebraicGeometry.GeometricPoint.mk _ (t.hom ≫ pullback.fst f U.ι)) (by
           change (t.hom ≫ pullback.fst f U.ι ≫ f) default ∈ U
           rw [sq.w]
           change U.ι ((t.hom ≫ fU) default) ∈ U
@@ -383,7 +383,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_smooth_of_isPrope
         (X := XUB) (S := UB) fU hunit FU hFU hNFU i
   refine ⟨UB, w, inferInstanceAs (Etale U.ι), ⟨⟨s, hsU⟩, rfl⟩, ?_⟩
   exact IsFiniteTypeLocallyConstant.of_iso Λ _ (etaleModulesToSmallEtalePullbackIso B Λ w G)
-    ((SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B UB Λ _).2 hGU)
+    ((AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B UB Λ _).2 hGU)
 
 end Main
 

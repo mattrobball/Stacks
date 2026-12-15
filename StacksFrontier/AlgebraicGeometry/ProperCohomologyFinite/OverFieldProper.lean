@@ -23,34 +23,36 @@ finite-dimensional `k`-vector space. This is [Stacks, Tag 02O6] over the base `S
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.AffineBase
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Let `k` be a field, let `f : X ⟶ Spec k` be proper and let `F` be a coherent `𝒪_X`-module.
 Then `Hⁿ(X, F)`, as a `k`-module through `AlgebraicGeometry.cohomologyOverField`, is a
 finite-dimensional `k`-vector space, for every `n`. -/
 theorem finiteDimensional_cohomologyOverField_of_isProper (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (F : X.Modules) [F.IsCoherent]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (n : ℕ) : FiniteDimensional k (cohomologyOverField k f F n) := by
   rw [cohomologyOverField_eq_restrictScalars_appTop k f F n]
   have hA := ProperCoherenceWitness.moduleFinite_cohomology f F n
   exact Stacks.AlgebraicGeometry.ProperCohomologyFinite.moduleFinite_compHom_of_surjective
-    (Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of k)).inv).2
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv.hom
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv).2
     ((ModuleCat.restrictScalars f.appTop.hom).obj
       (((moduleGlobalSections X).rightDerived n).obj F))
 
 /-- Let `k` be a field and let `f : X ⟶ Spec k` be proper. Then for every coherent `𝒪_X`-module
 `G` and every `n`, `Hⁿ(X, G)` is a finite-dimensional `k`-vector space. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_isProper (k : Type u) [Field k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] :
-    ∀ G : X.Modules, _root_.SheafOfModules.IsCoherent G →
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] :
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) := fun G hG n =>
   have := hG
   finiteDimensional_cohomologyOverField_of_isProper k f G n
@@ -58,3 +60,4 @@ theorem forall_finiteDimensional_cohomologyOverField_of_isProper (k : Type u) [F
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -75,9 +75,10 @@ abstract category and applied by `exact`.
 * [Stacks Project, Tag 0D9E](https://stacks.math.columbia.edu/tag/0D9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Tensor
 open Stacks.Sheaves.RingedToposModules
 
@@ -185,3 +186,4 @@ theorem transitionUnitorCoherence : S.TransitionUnitorCoherence O := fun {n m} Ï
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

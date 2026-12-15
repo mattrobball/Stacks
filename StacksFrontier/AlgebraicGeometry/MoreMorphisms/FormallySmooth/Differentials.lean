@@ -54,18 +54,20 @@ Tag 01R2.
 * [Stacks Project, Tag 061I](https://stacks.math.columbia.edu/tag/061I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The sheaf of relative differentials of a morphism of schemes is quasi-coherent: it is
 isomorphic to the conormal sheaf of the diagonal, which is the conormal sheaf of an
 immersion. -/
-instance Scheme.Hom.relativeDifferentials_isQuasicoherent {X S : Scheme.{u}} (f : X ⟶ S) :
+instance Scheme.Hom.relativeDifferentials_isQuasicoherent {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     (Scheme.Hom.relativeDifferentials f).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f).symm
@@ -75,7 +77,7 @@ instance Scheme.Hom.relativeDifferentials_isQuasicoherent {X S : Scheme.{u}} (f 
 schemes is locally projective on its source. This is **Stacks 061I** for a morphism of
 algebraic spaces that is a morphism of schemes. -/
 @[stacks 06B5, stacks 061I "for morphisms of schemes", ega "IV 17.2.3" "(i) locally projective"]
-theorem isLocallyProjective_relativeDifferentials {X S : Scheme.{u}} {f : X ⟶ S}
+theorem isLocallyProjective_relativeDifferentials {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S}
     (hf : FormallySmooth f) :
     Scheme.Modules.IsLocallyProjective (Scheme.Hom.relativeDifferentials f) := by
   rw [AlgebraicGeometry.isLocallyProjective_iff_exists_affineOpen_cover]
@@ -84,18 +86,18 @@ theorem isLocallyProjective_relativeDifferentials {X S : Scheme.{u}} {f : X ⟶ 
   · rw [iSup_sigma]
     exact (iSup_congr fun V : S.affineOpens =>
       Stacks.Smooth.iSup_affineOpens_le_eq X (f ⁻¹ᵁ (V : S.Opens))).trans
-        (f.iSup_preimage_eq_top (iSup_affineOpens_eq_top S))
+        (f.iSup_preimage_eq_top (AlgebraicGeometry.iSup_affineOpens_eq_top S))
   · rintro ⟨V, U, hUV⟩
     change Module.Projective Γ(X, (U : X.Opens))
       Γ(Scheme.Hom.relativeDifferentials f, (U : X.Opens))
-    let _ : IsAffine (U : X.Opens) := U.property
-    let _ : IsAffine (V : S.Opens) := V.property
+    let _ : AlgebraicGeometry.IsAffine (U : X.Opens) := U.property
+    let _ : AlgebraicGeometry.IsAffine (V : S.Opens) := V.property
     let _ : Algebra Γ(S, (V : S.Opens)) Γ(X, (U : X.Opens)) :=
       (f.appLE (V : S.Opens) (U : X.Opens) hUV).hom.toAlgebra
     have : Algebra.FormallySmooth Γ(S, (V : S.Opens)) Γ(X, (U : X.Opens)) := by
       rw [← RingHom.formallySmooth_algebraMap]
       exact (RingHom.FormallySmooth.respectsIso.arrow_mk_iso_iff
-          (arrowResLEAppIso f (V : S.Opens) (U : X.Opens) hUV)).mp
+          (AlgebraicGeometry.arrowResLEAppIso f (V : S.Opens) (U : X.Opens) hUV)).mp
         ((formallySmooth_iff_appTop_formallySmooth _).mp
           (hf.resLE (U : X.Opens) (V : S.Opens) hUV))
     obtain ⟨e, -⟩ :=
@@ -108,3 +110,4 @@ theorem isLocallyProjective_relativeDifferentials {X S : Scheme.{u}} {f : X ⟶ 
 end AlgebraicGeometry
 
 end
+end Stacks

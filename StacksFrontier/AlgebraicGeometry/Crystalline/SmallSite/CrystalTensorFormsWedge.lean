@@ -26,6 +26,7 @@ crystalline site.  The comparison `Ω²_{X/S}(A|_W) ⟶ Γ(W, Ω²_{T/S,δ})` of
 * [Stacks Project, Tag 07J4](https://stacks.math.columbia.edu/tag/07J4)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -37,9 +38,9 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory Opposite
-open TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry MonoidalCategory Opposite
+open _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -50,7 +51,7 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 variable {S : GlobalCrystallineSituation.{u}}
 
 /-- Two base changes of an exterior algebra on a product of two generators. -/
-theorem _root_.ExteriorAlgebra.mapₛₗ_mapₛₗ_ι_mul_ι {R₁ R₂ R₃ : Type*} {_ : CommRing R₁}
+theorem _root_.Stacks.ExteriorAlgebra.mapₛₗ_mapₛₗ_ι_mul_ι {R₁ R₂ R₃ : Type*} {_ : CommRing R₁}
     {_ : CommRing R₂} {_ : CommRing R₃} {M₁ M₂ M₃ : Type*} {_ : AddCommGroup M₁}
     {_ : AddCommGroup M₂} {_ : AddCommGroup M₃} {_ : Module R₁ M₁} {_ : Module R₂ M₂}
     {_ : Module R₃ M₃} (φ : R₁ →+* R₂) (ψ : R₂ →+* R₃)
@@ -221,3 +222,5 @@ theorem formsComparisonTwo_formsDeRham (V : A.obj.thickening.target.scheme.Opens
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

@@ -49,6 +49,7 @@ Everything below lives in the namespace `Crystalline.GlobalCrystallineSituation.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -58,7 +59,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe w w' w'' u
 
@@ -116,7 +117,7 @@ def derivedGlobalSections :
 functor of global sections. -/
 theorem derivedGlobalSections_comp_homologyFunctor (j : ℤ) :
     derivedGlobalSections S ⋙ DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} j =
-      (globalSections S).rightDerivedPlus j :=
+      (CategoryTheory.Functor.rightDerivedPlus (globalSections S) j) :=
   rfl
 
 /-- **The derived and the graded crystalline theories agree**:
@@ -157,7 +158,7 @@ theorem isZero_homology_derivedGlobalSections_of_injective
     (F : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) [Injective F] (j : ℤ) (hj : j ≠ 0) :
     IsZero ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} j).obj
       ((derivedGlobalSections S).obj F)) :=
-  Functor.isZero_rightDerivedPlus_obj_injective (globalSections S) j hj F
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (globalSections S) j hj F
 
 end RGamma
 
@@ -188,7 +189,7 @@ def derivedGlobalSectionsCompIso
     (g : Sheaf (smallTopology S) AddCommGrpCat.{u + 1} ⥤
       Sheaf (smallTopology S') AddCommGrpCat.{u + 1}) [g.Additive]
     (hg : ∀ I : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}, Injective I →
-      (globalSections S').rightAcyclic (g.obj I)) :
+      (CategoryTheory.Functor.rightAcyclic (globalSections S') (g.obj I))) :
     (g ⋙ globalSections S').rightDerivedFunctorPlus ≅
       g.rightDerivedFunctorPlus ⋙ derivedGlobalSectionsFunctor S' :=
   Stacks.Cohomology.DerivedPushforwardSections.compIso g (globalSections S') hg
@@ -215,7 +216,7 @@ def derivedGlobalSectionsFunctorIsoPushforward
     (e : g ⋙ globalSections S' ≅ globalSections S) :
     derivedGlobalSectionsFunctor S ≅
       g.rightDerivedFunctorPlus ⋙ derivedGlobalSectionsFunctor S' :=
-  (Functor.rightDerivedFunctorPlusNatIso e).symm ≪≫
+  (CategoryTheory.Functor.rightDerivedFunctorPlusNatIso e).symm ≪≫
     derivedGlobalSectionsPushforwardIso S S' g
 
 /-- `RΓ(Cris(X/S), F) ≅ RΓ(Cris(Y/S'), Rg_* F)` for a single abelian sheaf `F`, the sheaf-level
@@ -237,3 +238,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

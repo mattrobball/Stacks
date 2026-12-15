@@ -92,7 +92,7 @@ variable {r : ℕ} (f : Fin r → R)
 /-- The equivalence of degree-`p` Čech terms induced by a linear equivalence of coefficient
 modules. The two modules may live in different universes. -/
 def cechTermLinearEquiv {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
-    (e : N ≃ₗ[R] P) (p : ℕ) : Cech.cechTerm f N p ≃ₗ[R] Cech.cechTerm f P p :=
+    (e : N ≃ₗ[R] P) (p : ℕ) : Root.Cech.cechTerm f N p ≃ₗ[R] Root.Cech.cechTerm f P p :=
   LinearEquiv.ofLinearMap (cechTermLinearMap f e.toLinearMap p)
     (cechTermLinearMap f e.symm.toLinearMap p)
     (by
@@ -107,7 +107,7 @@ def cechTermLinearEquiv {N P : Type*} [AddCommGroup N] [Module R N] [AddCommGrou
 /-- The equivalence `cechTermLinearEquiv f e p` acts on a Čech term as the linear map
 `cechTermLinearMap f e.toLinearMap p` induced by `e`. -/
 @[simp] theorem cechTermLinearEquiv_apply {N P : Type*} [AddCommGroup N] [Module R N]
-    [AddCommGroup P] [Module R P] (e : N ≃ₗ[R] P) (p : ℕ) (x : Cech.cechTerm f N p) :
+    [AddCommGroup P] [Module R P] (e : N ≃ₗ[R] P) (p : ℕ) (x : Root.Cech.cechTerm f N p) :
     cechTermLinearEquiv f e p x = cechTermLinearMap f e.toLinearMap p x :=
   rfl
 
@@ -123,7 +123,7 @@ variable {R : Type u} [CommRing R] {r : ℕ} (f : Fin r → R)
 /-- Exactness of the Čech complex in a degree depends on the coefficient module only up to linear
 equivalence, which may be across universes. -/
 theorem exactAt_cechComplex_of_linearEquiv (e : N ≃ₗ[R] P) (n : ℕ)
-    (h : (Cech.cechComplex f N).ExactAt n) : (Cech.cechComplex f P).ExactAt n :=
+    (h : (Root.Cech.cechComplex f N).ExactAt n) : (Root.Cech.cechComplex f P).ExactAt n :=
   LongExactSequence.exactAt_of_degreewise_linearEquiv _ _
     (fun p => LongExactSequence.cechTermLinearEquiv f e p)
     (fun i j x => LongExactSequence.cechTermLinearMap_cechComplex_d f e.toLinearMap i j x) n h
@@ -132,8 +132,8 @@ theorem exactAt_cechComplex_of_linearEquiv (e : N ≃ₗ[R] P) (n : ℕ)
 which may live in two different universes and hence give complexes in two different categories,
 vanish in the same degrees. -/
 theorem isZero_homology_cechComplex_iff_of_linearEquiv (e : N ≃ₗ[R] P) (n : ℕ) :
-    IsZero ((Cech.cechComplex f N).homology n) ↔
-      IsZero ((Cech.cechComplex f P).homology n) := by
+    IsZero ((Root.Cech.cechComplex f N).homology n) ↔
+      IsZero ((Root.Cech.cechComplex f P).homology n) := by
   rw [← HomologicalComplex.exactAt_iff_isZero_homology,
     ← HomologicalComplex.exactAt_iff_isZero_homology]
   exact ⟨exactAt_cechComplex_of_linearEquiv f e n,
@@ -141,8 +141,8 @@ theorem isZero_homology_cechComplex_iff_of_linearEquiv (e : N ≃ₗ[R] P) (n : 
 
 /-- **Čech cohomology is insensitive to a universe lift of the coefficient module.** -/
 theorem isZero_homology_cechComplex_uliftModule_iff (n : ℕ) :
-    IsZero ((Cech.cechComplex f N).homology n) ↔
-      IsZero ((Cech.cechComplex f (ULift.{v} N)).homology n) :=
+    IsZero ((Root.Cech.cechComplex f N).homology n) ↔
+      IsZero ((Root.Cech.cechComplex f (ULift.{v} N)).homology n) :=
   isZero_homology_cechComplex_iff_of_linearEquiv f
     (ULift.moduleEquiv : ULift.{v} N ≃ₗ[R] N).symm n
 

@@ -60,7 +60,7 @@ def pushforwardPushforwardAdj :
       have h : (adj.counit.app (F.obj X.unop)).op ≫ (F.map (adj.unit.app X.unop)).op = 𝟙 _ := by
         rw [← op_comp]; exact congrArg Quiver.Hom.op (adj.left_triangle_components X.unop)
       exact (M.congr_map_apply h y).trans
-        (_root_.PresheafOfModules.map_id_apply M _ y)
+        (map_id_apply M _ y)
     exact key x
   right_triangle_components N := by
     refine _root_.PresheafOfModules.hom_ext fun X => ?_
@@ -73,7 +73,7 @@ def pushforwardPushforwardAdj :
       have h : (G.map (adj.counit.app X.unop)).op ≫ (adj.unit.app (G.obj X.unop)).op = 𝟙 _ := by
         rw [← op_comp]; exact congrArg Quiver.Hom.op (adj.right_triangle_components X.unop)
       exact (N.congr_map_apply h y).trans
-        (_root_.PresheafOfModules.map_id_apply N _ y)
+        (map_id_apply N _ y)
     exact key x
 
 /-- The unit of `pushforwardPushforwardAdj` is restriction along the counit of `F ⊣ G`. -/

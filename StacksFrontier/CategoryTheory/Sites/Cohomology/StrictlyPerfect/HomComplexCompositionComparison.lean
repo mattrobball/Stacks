@@ -76,13 +76,15 @@ matching functoriality of derived composition.
 * [Stacks Project, Tag 08JH](https://stacks.math.columbia.edu/tag/08JH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u})
 
@@ -307,3 +309,4 @@ theorem strictlyPerfectHomComparison_composition
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

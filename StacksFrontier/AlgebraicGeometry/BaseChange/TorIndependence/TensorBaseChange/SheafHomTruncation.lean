@@ -61,7 +61,7 @@ the degrees that matter.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open RingTheory.TorIndependence
+open _root_.Stacks.RingTheory.TorIndependence
 
 universe u
 
@@ -116,7 +116,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing
+attribute [local implicit_reducible] Stacks.structureSheafRing
 
 /-! ### The derived stalk functor is triangulated -/
 
@@ -124,45 +124,45 @@ section Stalk
 
 variable {Y : Scheme.{u}} (y : Y)
 
-instance derivedStalkFunctor_commShift [HasDerivedCategory Y.Modules]
+instance _root_.Stacks.AlgebraicGeometry.derivedStalkFunctor_commShift [HasDerivedCategory Y.Modules]
     [HasDerivedCategory (ModuleCat.{u} (Y.presheaf.stalk y))] :
-    (derivedStalkFunctor y).CommShift ℤ :=
+    (Stacks.AlgebraicGeometry.derivedStalkFunctor y).CommShift ℤ :=
   inferInstanceAs
     ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y y).mapDerivedCategory.CommShift ℤ)
 
-instance derivedStalkFunctor_isTriangulated [HasDerivedCategory Y.Modules]
+instance _root_.Stacks.AlgebraicGeometry.derivedStalkFunctor_isTriangulated [HasDerivedCategory Y.Modules]
     [HasDerivedCategory (ModuleCat.{u} (Y.presheaf.stalk y))] :
-    (derivedStalkFunctor y).IsTriangulated :=
+    (Stacks.AlgebraicGeometry.derivedStalkFunctor y).IsTriangulated :=
   inferInstanceAs
     ((Stacks.ModuleSkyscraper.modulesStalkFunctor Y y).mapDerivedCategory.IsTriangulated)
 
 /-- The derived stalk functor preserves lower bounds on cohomology. -/
-theorem isGE_derivedStalkFunctor_obj [HasDerivedCategory Y.Modules]
+theorem _root_.Stacks.AlgebraicGeometry.isGE_derivedStalkFunctor_obj [HasDerivedCategory Y.Modules]
     [HasDerivedCategory (ModuleCat.{u} (Y.presheaf.stalk y))] (N : DerivedCategory Y.Modules)
     (c : ℤ) (hN : N.IsGE c) :
-    ((derivedStalkFunctor y).obj N).IsGE c :=
+    ((Stacks.AlgebraicGeometry.derivedStalkFunctor y).obj N).IsGE c :=
   isGE_mapDerivedCategory_obj (Stacks.ModuleSkyscraper.modulesStalkFunctor Y y) N c hN
 
 /-- **The derived base change of a stalk of the second morphism of a distinguished triangle.**
 Let `T` be a distinguished triangle of `D(𝒪_Y)` and `R ⟶ 𝒪_{Y, y}`, `R ⟶ R'` ring maps. If the
 cohomology of `(T.obj₁)_y ⊗^L_R R'` vanishes in degrees `n` and `n + 1`, the map induced by
 `T.mor₂` on the cohomology of the derived base change in degree `n` is invertible. -/
-theorem isIso_baseChangeCohomologyOverBaseMap_derivedStalkFunctor_map_mor₂
+theorem _root_.Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyOverBaseMap_derivedStalkFunctor_map_mor₂
     [HasDerivedCategory Y.Modules] [HasDerivedCategory (ModuleCat.{u} (Y.presheaf.stalk y))]
     {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R (Y.presheaf.stalk y)] [Algebra R R']
     [HasDerivedCategory (ModuleCat.{u} R)] [HasDerivedCategory (ModuleCat.{u} R')]
     (T : Triangle (DerivedCategory Y.Modules)) (hT : T ∈ distTriang _) (n : ℤ)
     (h₀ : IsZero (baseChangeCohomologyOverBase (R := R) (R' := R')
-      ((derivedStalkFunctor y).obj T.obj₁) n))
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor y).obj T.obj₁) n))
     (h₁ : IsZero (baseChangeCohomologyOverBase (R := R) (R' := R')
-      ((derivedStalkFunctor y).obj T.obj₁) (n + 1))) :
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor y).obj T.obj₁) (n + 1))) :
     IsIso (baseChangeCohomologyOverBaseMap (R := R) (R' := R') _ _
-      ((derivedStalkFunctor y).map T.mor₂) n) := by
-  let Tg := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+      ((Stacks.AlgebraicGeometry.derivedStalkFunctor y).map T.mor₂) n) := by
+  let Tg := Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
     (algebraMap R R')
   let _ := Tg.commShift
   let _ := Tg.isTriangulated
-  let F := derivedStalkFunctor y ⋙
+  let F := Stacks.AlgebraicGeometry.derivedStalkFunctor y ⋙
     (ModuleCat.restrictScalars.{u} (algebraMap R (Y.presheaf.stalk y))).mapDerivedCategory ⋙
       Tg.functor
   have hF := F.map_distinguished T hT
@@ -177,15 +177,15 @@ theorem isIso_baseChangeCohomologyOverBaseMap_derivedStalkFunctor_map_mor₂
 `A ⟶ L ⟶ C ⟶ A[1]` be a distinguished triangle of `D(𝒪_Y)` with `C` bounded above by `m`, and
 `M` bounded below by `b`. Then the stalk at `y` of `R𝓗om(L, M) ⟶ R𝓗om(A, M)` is invertible on
 cohomology in every degree `j` with `j + 1 < b - m`. -/
-theorem isIso_homologyMap_derivedStalkFunctor_map_derivedSheafHom_map_mor₁
+theorem _root_.Stacks.AlgebraicGeometry.isIso_homologyMap_derivedStalkFunctor_map_derivedSheafHom_map_mor₁
     (T : Triangle (DerivedCategory Y.Modules)) (hT : T ∈ distTriang _) (m : ℤ)
     (hC : T.obj₃.IsLE m) (M : DerivedCategory Y.Modules) (b : ℤ) (hM : M.IsGE b) (j : ℤ)
     (hj : j + 1 < b - m) :
-    IsIso ((DerivedCategory.homologyFunctor _ j).map ((derivedStalkFunctor y).map
+    IsIso ((DerivedCategory.homologyFunctor _ j).map ((Stacks.AlgebraicGeometry.derivedStalkFunctor y).map
       (((Stacks.SheafOfModules.derivedSheafHom Y.sheaf).map T.mor₁.op).app M))) := by
   obtain ⟨δ, hδ⟩ := Stacks.SheafOfModules.exists_distinguished_derivedSheafHom_first Y.sheaf M T hT
-  exact isIso_homologyMap_map_mor₂_of_isGE₁ (derivedStalkFunctor y) _ hδ j (b - m)
-    (isGE_derivedStalkFunctor_obj y _ (b - m)
+  exact isIso_homologyMap_map_mor₂_of_isGE₁ (Stacks.AlgebraicGeometry.derivedStalkFunctor y) _ hδ j (b - m)
+    (Stacks.AlgebraicGeometry.isGE_derivedStalkFunctor_obj y _ (b - m)
       (Stacks.SheafOfModules.isGE_derivedSheafHom Y.sheaf T.obj₃ M m b hC hM)) hj
 
 end Stalk
@@ -197,14 +197,14 @@ section Square
 variable {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
   (w : g' ≫ f = f' ≫ g)
 
-attribute [local instance] hasDerivedCategory_ringedSpaceModules in
+attribute [local instance] Stacks.AlgebraicGeometry.hasDerivedCategory_ringedSpaceModules in
 /-- **A morphism of data for the map of Stacks 0DJ7.** Let `(M₁, M₁', ψ₁)` and `(M₂, M₂', ψ₂)` be
 two data and `u : M₁ ⟶ M₂`, `u' : M₁' ⟶ M₂'` with `ψ₁ ≫ u' = L(g')^*u ≫ ψ₂`. If `u'` is
 invertible on the stalkwise cohomology at `x'` in degree `n`, and `u` is invertible on the
 cohomology of the derived base change of the stalk at `g' x'` in degree `n`, then the map of
 Stacks 0DJ7 at the first datum is invertible in degree `n` exactly when the one at the second
 is. -/
-theorem isIso_baseChangeCohomologyMap_iff_of_comm
+theorem _root_.Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_comm
     [HasDerivedCategory X.Modules] [HasDerivedCategory X'.Modules]
     {M₁ M₂ : DerivedCategory X.Modules} {M₁' M₂' : DerivedCategory X'.Modules}
     (ψ₁ : (derivedPullback g'.toLRSHom.toShHom).obj M₁ ⟶ M₁')
@@ -215,37 +215,37 @@ theorem isIso_baseChangeCohomologyMap_iff_of_comm
     [HasDerivedCategory (ModuleCat.{u} (X.presheaf.stalk (g' x')))]
     [HasDerivedCategory (ModuleCat.{u} (S'.presheaf.stalk (f' x')))]
     [HasDerivedCategory (ModuleCat.{u} (X'.presheaf.stalk x'))] (n : ℤ)
-    (hu' : IsIso ((DerivedCategory.homologyFunctor _ n).map ((derivedStalkFunctor x').map u')))
+    (hu' : IsIso ((DerivedCategory.homologyFunctor _ n).map ((Stacks.AlgebraicGeometry.derivedStalkFunctor x').map u')))
     (hu : letI : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
         ((f.stalkMap (g' x')).hom).toAlgebra
       letI : Algebra (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x')) :=
-        (baseStalkMap f g f' g' w x').toAlgebra
+        (Stacks.AlgebraicGeometry.baseStalkMap f g f' g' w x').toAlgebra
       IsIso (baseChangeCohomologyOverBaseMap (R := S.presheaf.stalk (f (g' x')))
-        (R' := S'.presheaf.stalk (f' x')) _ _ ((derivedStalkFunctor (g' x')).map u) n)) :
-    IsIso (baseChangeCohomologyMap f g f' g' w M₁ M₁' ψ₁ x' n) ↔
-      IsIso (baseChangeCohomologyMap f g f' g' w M₂ M₂' ψ₂ x' n) := by
+        (R' := S'.presheaf.stalk (f' x')) _ _ ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).map u) n)) :
+    IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w M₁ M₁' ψ₁ x' n) ↔
+      IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w M₂ M₂' ψ₂ x' n) := by
   have h1 :=
-    (congrArg (fun φ => baseChangeCohomologyMap f g f' g' w M₁ M₂' φ x' n) hcomm).symm.trans
-      (baseChangeCohomologyMap_comp f g f' g' w M₁ M₁' M₂' ψ₁ u' x' n)
-  have h2 := baseChangeCohomologyMap_comp_source f g f' g' w M₁ M₂ M₂' u ψ₂ x' n
+    (congrArg (fun φ => Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w M₁ M₂' φ x' n) hcomm).symm.trans
+      (Stacks.AlgebraicGeometry.baseChangeCohomologyMap_comp f g f' g' w M₁ M₁' M₂' ψ₁ u' x' n)
+  have h2 := Stacks.AlgebraicGeometry.baseChangeCohomologyMap_comp_source f g f' g' w M₁ M₂ M₂' u ψ₂ x' n
   let : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
     ((f.stalkMap (g' x')).hom).toAlgebra
   let : Algebra (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x')) :=
-    (baseStalkMap f g f' g' w x').toAlgebra
+    (Stacks.AlgebraicGeometry.baseStalkMap f g f' g' w x').toAlgebra
   have hinj := (ModuleCat.mono_iff_injective (baseChangeCohomologyOverBaseMap
     (R := S.presheaf.stalk (f (g' x'))) (R' := S'.presheaf.stalk (f' x')) _ _
-    ((derivedStalkFunctor (g' x')).map u) n)).1 inferInstance
+    ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).map u) n)).1 inferInstance
   have hsurj := (ModuleCat.epi_iff_surjective (baseChangeCohomologyOverBaseMap
     (R := S.presheaf.stalk (f (g' x'))) (R' := S'.presheaf.stalk (f' x')) _ _
-    ((derivedStalkFunctor (g' x')).map u) n)).1 inferInstance
+    ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).map u) n)).1 inferInstance
   have : Mono (baseChangeCohomologyMapHom (R := S.presheaf.stalk (f (g' x')))
-      (R' := S'.presheaf.stalk (f' x')) _ _ ((derivedStalkFunctor (g' x')).map u) n) :=
+      (R' := S'.presheaf.stalk (f' x')) _ _ ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).map u) n) :=
     (ModuleCat.mono_iff_injective _).2 hinj
   have : Epi (baseChangeCohomologyMapHom (R := S.presheaf.stalk (f (g' x')))
-      (R' := S'.presheaf.stalk (f' x')) _ _ ((derivedStalkFunctor (g' x')).map u) n) :=
+      (R' := S'.presheaf.stalk (f' x')) _ _ ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).map u) n) :=
     (ModuleCat.epi_iff_surjective _).2 hsurj
   have : IsIso (baseChangeCohomologyMapHom (R := S.presheaf.stalk (f (g' x')))
-      (R' := S'.presheaf.stalk (f' x')) _ _ ((derivedStalkFunctor (g' x')).map u) n) :=
+      (R' := S'.presheaf.stalk (f' x')) _ _ ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).map u) n) :=
     isIso_of_mono_of_epi _
   exact (isIso_comp_right_iff _ _).symm.trans
     ((congrArg IsIso (h1.symm.trans h2)).to_iff.trans (isIso_comp_left_iff _ _))
@@ -258,7 +258,7 @@ objects bounded below by `c` to objects with cohomology vanishing below `c + a�
 degree `n` with `n + 1 < a - m + a₀` and `n + 1 < b - m`, the map of Stacks 0DJ7 at the
 comparison `L(g')^*R𝓗om(E, K) ⟶ R𝓗om(L(g')^*E, K')` is invertible exactly when the one at
 `L(g')^*R𝓗om(P, K) ⟶ R𝓗om(L(g')^*P, K')` is. -/
-theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_iff_of_distTriang
+theorem _root_.Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_iff_of_distTriang
     (T : Triangle (DerivedCategory X.Modules)) (hT : T ∈ distTriang _) (m : ℤ)
     (hC : T.obj₃.IsLE m) (K : DerivedCategory X.Modules) (a : ℤ) (hK : K.IsGE a)
     (K' : DerivedCategory X'.Modules) (b : ℤ) (hK' : K'.IsGE b)
@@ -266,18 +266,18 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_iff_of_distTr
     (hvan : letI : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
         ((f.stalkMap (g' x')).hom).toAlgebra
       letI : Algebra (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x')) :=
-        (baseStalkMap f g f' g' w x').toAlgebra
+        (Stacks.AlgebraicGeometry.baseStalkMap f g f' g' w x').toAlgebra
       ∀ (N : DerivedCategory X.Modules) (c j : ℤ), N.IsGE c → j < c + a₀ →
         IsZero (baseChangeCohomologyOverBase (R := S.presheaf.stalk (f (g' x')))
-          (R' := S'.presheaf.stalk (f' x')) ((derivedStalkFunctor (g' x')).obj N) j))
+          (R' := S'.presheaf.stalk (f' x')) ((Stacks.AlgebraicGeometry.derivedStalkFunctor (g' x')).obj N) j))
     (n : ℤ) (hna : n + 1 < a - m + a₀) (hnb : n + 1 < b - m) :
-    IsIso (baseChangeCohomologyMap f g f' g' w
+    IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w
         (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op T.obj₂)).obj K)
         (((Stacks.SheafOfModules.derivedSheafHom X'.sheaf).obj
           (op ((derivedPullback g'.toLRSHom.toShHom).obj T.obj₂))).obj K')
         (Stacks.Cohomology.DerivedBaseChangeComparison.baseChangeSheafHomComparison
           g'.toLRSHom.toShHom T.obj₂ K K' φ) x' n) ↔
-      IsIso (baseChangeCohomologyMap f g f' g' w
+      IsIso (Stacks.AlgebraicGeometry.baseChangeCohomologyMap f g f' g' w
         (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op T.obj₁)).obj K)
         (((Stacks.SheafOfModules.derivedSheafHom X'.sheaf).obj
           (op ((derivedPullback g'.toLRSHom.toShHom).obj T.obj₁))).obj K')
@@ -286,24 +286,24 @@ theorem isIso_baseChangeCohomologyMap_baseChangeSheafHomComparison_iff_of_distTr
   let : Algebra (S.presheaf.stalk (f (g' x'))) (X.presheaf.stalk (g' x')) :=
     ((f.stalkMap (g' x')).hom).toAlgebra
   let : Algebra (S.presheaf.stalk (f (g' x'))) (S'.presheaf.stalk (f' x')) :=
-    (baseStalkMap f g f' g' w x').toAlgebra
+    (Stacks.AlgebraicGeometry.baseStalkMap f g f' g' w x').toAlgebra
   obtain ⟨δ, hδ⟩ := Stacks.SheafOfModules.exists_distinguished_derivedSheafHom_first X.sheaf K T hT
   have hGE := Stacks.SheafOfModules.isGE_derivedSheafHom X.sheaf T.obj₃ K m a hC hK
-  refine isIso_baseChangeCohomologyMap_iff_of_comm f g f' g' w _ _
+  refine Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyMap_iff_of_comm f g f' g' w _ _
     (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).map T.mor₁.op).app K)
     (((Stacks.SheafOfModules.derivedSheafHom X'.sheaf).map
       ((derivedPullback g'.toLRSHom.toShHom).map T.mor₁).op).app K')
     (Stacks.Cohomology.DerivedBaseChangeComparison.baseChangeSheafHomComparison_naturality_source
       _ T.mor₁ K K' φ).symm x' n ?_ ?_
   · let T₀ : Triangle (DerivedCategory
-        (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace))) := T
+        (SheafOfModules.{u} (Stacks.structureSheafRing X.toSheafedSpace))) := T
     have hT₀ : T₀ ∈ distTriang _ := hT
-    exact isIso_homologyMap_derivedStalkFunctor_map_derivedSheafHom_map_mor₁ x'
+    exact Stacks.AlgebraicGeometry.isIso_homologyMap_derivedStalkFunctor_map_derivedSheafHom_map_mor₁ x'
       ((derivedPullback g'.toLRSHom.toShHom).mapTriangle.obj T₀)
       ((derivedPullback g'.toLRSHom.toShHom).map_distinguished T₀ hT₀) m
       (Stacks.AlgebraicGeometry.TopDegreeBaseChange.isLE_derivedPullback_obj _ T.obj₃ m hC)
       K' b hK' n hnb
-  · exact isIso_baseChangeCohomologyOverBaseMap_derivedStalkFunctor_map_mor₂ (g' x') _ hδ n
+  · exact Stacks.AlgebraicGeometry.isIso_baseChangeCohomologyOverBaseMap_derivedStalkFunctor_map_mor₂ (g' x') _ hδ n
       (hvan _ (a - m) n hGE (by omega)) (hvan _ (a - m) (n + 1) hGE (by omega))
 
 end Square

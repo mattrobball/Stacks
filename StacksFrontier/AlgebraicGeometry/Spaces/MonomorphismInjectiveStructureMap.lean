@@ -78,10 +78,11 @@ are not found across it.
 * [Stacks Project, Tag 041Y](https://stacks.math.columbia.edu/tag/041Y)
 * [Stacks Project, Tag 0GRM](https://stacks.math.columbia.edu/tag/0GRM)
 -/
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -111,7 +112,7 @@ private theorem ringMapUniversallyInjective_of_finitePresentation
       simpa only [LinearMap.rTensor_tmul] using congrArg (fun a : A => a ⊗ₜ[R] (1 : R)) he
     simpa using congrArg (TensorProduct.rid R R) (h R hh)
   have he := LinearMap.exact_map_mkQ_range f
-  apply (he.universallyExact_tfae hi (Submodule.mkQ_surjective _)).out 2 1 |>.mp
+  apply ((Function.Exact.universallyExact_tfae he hi (Submodule.mkQ_surjective _))).out 2 1 |>.mp
   intro Q _ _ _
   exact ⟨h Q, rTensor_exact Q he (Submodule.mkQ_surjective _),
     LinearMap.rTensor_surjective _ (Submodule.mkQ_surjective _)⟩
@@ -372,7 +373,7 @@ private theorem universallyInjective_appTop_of_mono_globalSections_baseChange
   have := hV
   apply universallyInjective_of_mono_globalSections_baseChange R A
   intro C _ _ _
-  have hR : (Spec (CommRingCat.of R)).size < B.cutoff :=
+  have hR : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of R))) < B.cutoff :=
     (Scheme.size_congr (G.obj V).isoSpec) ▸ V.left.property
   have hC : B.Contains (Spec (CommRingCat.of C)) :=
     Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit R C hR
@@ -765,3 +766,4 @@ public theorem isIso_of_mono_of_forall_baseChange_mono_fSharp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

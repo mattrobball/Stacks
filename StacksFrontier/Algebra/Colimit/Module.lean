@@ -40,7 +40,9 @@ direct limit, colimit, system of modules, homomorphism of systems
 
 @[expose] public section
 
+namespace Stacks
 namespace Module.DirectLimit
+open scoped _root_.Module _root_.Module.DirectLimit
 
 variable {R : Type*} [Semiring R] {ι : Type*} [Preorder ι] [DecidableEq ι]
   {M : ι → Type*} [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
@@ -60,19 +62,20 @@ preordered set `ι`. A homomorphism of systems `φ i : M i →ₗ[R] N i` (so
   not assumed, neither part depending on them."]
 theorem existsUnique_comp_of_eq_of_comp (φ : (i : ι) → M i →ₗ[R] N i)
     (hφ : ∀ i j h, φ j ∘ₗ μ i j h = ν i j h ∘ₗ φ i) :
-    ∃! ψ : DirectLimit M μ →ₗ[R] DirectLimit N ν,
-      ∀ i, ψ ∘ₗ of R ι M μ i = of R ι N ν i ∘ₗ φ i :=
-  ⟨map φ hφ, fun _ ↦ LinearMap.ext fun x ↦ map_apply_of φ hφ x,
-    fun _ hψ ↦ hom_ext fun i ↦ (hψ i).trans
-      (LinearMap.ext fun x ↦ (map_apply_of φ hφ x).symm)⟩
+    ∃! ψ : Module.DirectLimit M μ →ₗ[R] Module.DirectLimit N ν,
+      ∀ i, ψ ∘ₗ Module.DirectLimit.of R ι M μ i = Module.DirectLimit.of R ι N ν i ∘ₗ φ i :=
+  ⟨Module.DirectLimit.map φ hφ, fun _ ↦ LinearMap.ext fun x ↦ Module.DirectLimit.map_apply_of φ hφ x,
+    fun _ hψ ↦ Module.DirectLimit.hom_ext fun i ↦ (hψ i).trans
+      (LinearMap.ext fun x ↦ (Module.DirectLimit.map_apply_of φ hφ x).symm)⟩
 
 /-- The linear map induced on direct limits by a homomorphism of systems is the only one compatible
 with the coprojections: any `ψ` with `ψ ∘ₗ of i = of i ∘ₗ φ i` for all `i` is
 `Module.DirectLimit.map φ hφ` (the uniqueness half of Lemma 00DA). -/
 theorem eq_map_of_comp_of_eq {φ : (i : ι) → M i →ₗ[R] N i}
-    (hφ : ∀ i j h, φ j ∘ₗ μ i j h = ν i j h ∘ₗ φ i) {ψ : DirectLimit M μ →ₗ[R] DirectLimit N ν}
-    (hψ : ∀ i, ψ ∘ₗ of R ι M μ i = of R ι N ν i ∘ₗ φ i) : ψ = map φ hφ :=
+    (hφ : ∀ i j h, φ j ∘ₗ μ i j h = ν i j h ∘ₗ φ i) {ψ : Module.DirectLimit M μ →ₗ[R] Module.DirectLimit N ν}
+    (hψ : ∀ i, ψ ∘ₗ Module.DirectLimit.of R ι M μ i = Module.DirectLimit.of R ι N ν i ∘ₗ φ i) : ψ = Module.DirectLimit.map φ hφ :=
   (existsUnique_comp_of_eq_of_comp φ hφ).unique hψ
-    fun _ ↦ LinearMap.ext fun x ↦ map_apply_of φ hφ x
+    fun _ ↦ LinearMap.ext fun x ↦ Module.DirectLimit.map_apply_of φ hφ x
 
 end Module.DirectLimit
+end Stacks

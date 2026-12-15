@@ -58,13 +58,15 @@ space in place of a bound on the index category.
 * [Stacks Project, Tag 03FO](https://stacks.math.columbia.edu/tag/03FO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RationalFunctionFieldSystem
 
@@ -133,11 +135,11 @@ theorem constants_comp_map {s t : Finset X} (h : s ⟶ t) :
   simp
 
 /-- The schemes `Spec k(x_j : j ∈ s)` as an inverse system over the finite subsets of `X`. -/
-noncomputable abbrev scheme : (Finset X)ᵒᵖ ⥤ Scheme.{u} := (field k X).op ⋙ Scheme.Spec
+noncomputable abbrev scheme : (Finset X)ᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (field k X).op ⋙ AlgebraicGeometry.Scheme.Spec
 
 variable {k X} in
 /-- Every stage `Spec k(x_j : j ∈ s)` lies in a big fppf site containing `Spec k`. -/
-theorem contains_scheme_obj (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+theorem contains_scheme_obj (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
     (s : (Finset X)ᵒᵖ) : B.Contains ((scheme k X).obj s) := by
   refine Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hk ?_
   refine (Cardinal.mk_le_of_isLocalization (nonZeroDivisors (MvPolynomial ↥(unop s) k))
@@ -147,37 +149,37 @@ theorem contains_scheme_obj (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)
     (le_max_left _ _))
   exact (Cardinal.lt_aleph0_of_finite _).le.trans (le_max_left _ _)
 
-variable (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- The inverse system of the schemes `Spec k(x_j : j ∈ s)`, `s ⊆ X` finite, in the big fppf
 site of `Spec k`. -/
-noncomputable def site : (Finset X)ᵒᵖ ⥤ BigFppfOver B (Spec (.of k)) hk :=
+noncomputable def site : (Finset X)ᵒᵖ ⥤ BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
   ((schemeSizeBelow B.cutoff).lift (scheme k X) (contains_scheme_obj B hk)).toOver (B.obj hk)
-    (fun s ↦ ObjectProperty.homMk (Spec.map (constants k X (unop s))))
+    (fun s ↦ ObjectProperty.homMk (AlgebraicGeometry.Spec.map (constants k X (unop s))))
     (fun {s t} h ↦ by
       ext : 1
-      change Spec.map ((field k X).map h.unop) ≫ Spec.map (constants k X _) =
-        Spec.map (constants k X _)
-      rw [← Spec.map_comp, constants_comp_map])
+      change AlgebraicGeometry.Spec.map ((field k X).map h.unop) ≫ AlgebraicGeometry.Spec.map (constants k X _) =
+        AlgebraicGeometry.Spec.map (constants k X _)
+      rw [← AlgebraicGeometry.Spec.map_comp, constants_comp_map])
 
 /-- Every stage `Spec k(x_j : j ∈ s)` is affine. -/
 instance isAffine_toScheme_site_obj (s : (Finset X)ᵒᵖ) :
-    IsAffine ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj ((site k X B hk).obj s)) :=
-  inferInstanceAs (IsAffine (Spec _))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj ((site k X B hk).obj s)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
 
 /-- Every stage `Spec k(x_j : j ∈ s)` is nonempty. -/
 instance nonempty_toScheme_site_obj (s : (Finset X)ᵒᵖ) :
-    Nonempty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj ((site k X B hk).obj s)) :=
-  inferInstanceAs (Nonempty (Spec (.of (FractionRing (MvPolynomial ↥(unop s) k)))))
+    Nonempty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj ((site k X B hk).obj s)) :=
+  inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (.of (FractionRing (MvPolynomial ↥(unop s) k)))))
 
 /-- Every stage of the system of representable presheaves is an algebraic space. -/
 theorem isAlgebraicSpace_site_comp_yoneda_obj (s : (Finset X)ᵒᵖ) :
-    IsAlgebraicSpace B (Spec (.of k)) hk ((site k X B hk ⋙ yoneda).obj s) :=
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk ((site k X B hk ⋙ yoneda).obj s) :=
   isAlgebraicSpace_yoneda B _ hk _
 
 /-- Every transition morphism of the system of representable presheaves is affine. -/
 theorem isAffineHom_site_comp_yoneda_map {s t : (Finset X)ᵒᵖ} (h : s ⟶ t) :
-    IsAffineHom B (Spec (.of k)) hk ((site k X B hk ⋙ yoneda).map h) :=
+    IsAffineHom B (AlgebraicGeometry.Spec (.of k)) hk ((site k X B hk ⋙ yoneda).map h) :=
   isAffineHom_yoneda_map B _ hk _
 
 /-- **The limit of the system is empty on every nonempty object of the site**, once `#X` is at
@@ -185,28 +187,28 @@ least the cutoff. A section over `T` is a compatible family of morphisms `T → 
 that is of field embeddings `k(x_j : j ∈ s) → Γ(T, 𝒪_T)`; these send the variables `x_j`,
 `j ∈ X`, to pairwise distinct global sections, but `T` has fewer than the cutoff global
 sections. -/
-theorem isEmpty_of_limit_obj (hX : B.cutoff ≤ #X) (T : BigFppfOver B (Spec (.of k)) hk)
+theorem isEmpty_of_limit_obj (hX : B.cutoff ≤ #X) (T : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
     (z : (limit (site k X B hk ⋙ yoneda)).obj (op T)) :
-    IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T) := by
+    IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T) := by
   classical
-  let Tt := BigFppfOver.toScheme B (Spec (.of k)) hk
+  let Tt := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   let D := site k X B hk ⋙ yoneda
   let m : ∀ s, T ⟶ (site k X B hk).obj s := fun s ↦ (limit.π D s).app (op T) z
   have hm : ∀ {s t : (Finset X)ᵒᵖ} (h : s ⟶ t), m s ≫ (site k X B hk).map h = m t :=
     fun {s t} h ↦ by
       simpa [D, m] using ConcreteCategory.congr_hom (NatTrans.congr_app (limit.w D h) (op T)) z
-  let m' : ∀ s : Finset X, Tt.obj T ⟶ Spec ((field k X).obj s) := fun s ↦ Tt.map (m (op s))
-  have hm' : ∀ {s t : Finset X} (h : s ⟶ t), m' t ≫ Spec.map ((field k X).map h) = m' s :=
+  let m' : ∀ s : Finset X, Tt.obj T ⟶ AlgebraicGeometry.Spec ((field k X).obj s) := fun s ↦ Tt.map (m (op s))
+  have hm' : ∀ {s t : Finset X} (h : s ⟶ t), m' t ≫ AlgebraicGeometry.Spec.map ((field k X).map h) = m' s :=
     fun {s t} h ↦ by
       have e := congrArg Tt.map (hm h.op)
       rw [Functor.map_comp] at e
       exact e
   let φ : ∀ s : Finset X, (field k X).obj s ⟶ Γ(Tt.obj T, ⊤) := fun s ↦
-    (Scheme.ΓSpecIso _).inv ≫ (m' s).appTop
+    (AlgebraicGeometry.Scheme.ΓSpecIso _).inv ≫ (m' s).appTop
   have hφ : ∀ {s t : Finset X} (h : s ⟶ t), (field k X).map h ≫ φ t = φ s := by
     intro s t h
-    simp only [φ, ← hm' h, Scheme.Hom.comp_appTop]
-    rw [← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc]
+    simp only [φ, ← hm' h, AlgebraicGeometry.Scheme.Hom.comp_appTop]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality, Category.assoc]
   refine ⟨fun x ↦ ?_⟩
   have : Nontrivial Γ(Tt.obj T, ⊤) :=
     ((Tt.obj T).presheaf.germ ⊤ x trivial).hom.domain_nontrivial
@@ -222,41 +224,41 @@ theorem isEmpty_of_limit_obj (hX : B.cutoff ≤ #X) (T : BigFppfOver B (Spec (.o
     exact gen_injective k X hj hl
       ((show FractionRing (MvPolynomial ({j, l} : Finset X) k) →+* Γ(Tt.obj T, ⊤) from
         (φ {j, l}).hom).injective ((key j _ hj).symm.trans (hjl.trans (key l _ hl))))
-  have h₃ : 2 ^ (Tt.obj T).size < B.cutoff := B.cutoff_isStrongPrelimit T.left.property
+  have h₃ : 2 ^ (AlgebraicGeometry.Scheme.size (Tt.obj T)) < B.cutoff := B.cutoff_isStrongPrelimit T.left.property
   exact lt_irrefl _ ((hX.trans ((Cardinal.mk_le_of_injective hψ).trans
-    ((Tt.obj T).mk_sections_le_two_pow_size ⊤))).trans_lt h₃)
+    ((AlgebraicGeometry.Scheme.mk_sections_le_two_pow_size (Tt.obj T)) ⊤))).trans_lt h₃)
 
 /-! ### The limit is the empty algebraic space -/
 
 variable {k X B hk}
 
 /-- The morphism of the site out of an object with empty underlying scheme. -/
-noncomputable def homOfIsEmptyToScheme {V : BigFppfOver B (Spec (.of k)) hk}
-    (hV : IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj V))
-    (W : BigFppfOver B (Spec (.of k)) hk) : V ⟶ W :=
+noncomputable def homOfIsEmptyToScheme {V : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (hV : IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj V))
+    (W : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk) : V ⟶ W :=
   Over.homMk (ObjectProperty.homMk
-      ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B (Spec (.of k)) hk).obj V)).to _))
+      ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj V)).to _))
     (by
       ext : 1
-      exact (isInitialOfIsEmpty (X := (BigFppfOver.toScheme B (Spec (.of k)) hk).obj V)).hom_ext
+      exact (AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj V)).hom_ext
         _ _)
 
 /-- Any two morphisms of the site out of an object with empty underlying scheme are equal. -/
-theorem hom_ext_of_isEmpty_toScheme {V W : BigFppfOver B (Spec (.of k)) hk}
-    (hV : IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj V)) (a b : V ⟶ W) : a = b :=
-  (BigFppfOver.toScheme B (Spec (.of k)) hk).map_injective
-    ((isInitialOfIsEmpty (X := (BigFppfOver.toScheme B (Spec (.of k)) hk).obj V)).hom_ext _ _)
+theorem hom_ext_of_isEmpty_toScheme {V W : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk}
+    (hV : IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj V)) (a b : V ⟶ W) : a = b :=
+  (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map_injective
+    ((AlgebraicGeometry.isInitialOfIsEmpty (X := (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj V)).hom_ext _ _)
 
 variable (k B hk) in
 /-- The empty scheme, as an object of the big fppf site of `Spec k`. -/
-noncomputable abbrev emptyObj : BigFppfOver B (Spec (.of k)) hk :=
-  siteObject B (Spec (.of k)) hk (B.contains_of_mono (Scheme.emptyTo _) hk)
-    (Scheme.emptyTo (Spec (.of k)))
+noncomputable abbrev emptyObj : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk :=
+  siteObject B (AlgebraicGeometry.Spec (.of k)) hk (B.contains_of_mono (AlgebraicGeometry.Scheme.emptyTo _) hk)
+    (AlgebraicGeometry.Scheme.emptyTo (AlgebraicGeometry.Spec (.of k)))
 
 /-- The underlying scheme of the empty object is empty. -/
 instance isEmpty_toScheme_emptyObj :
-    IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj (emptyObj k B hk)) :=
-  inferInstanceAs (IsEmpty (∅ : Scheme.{u}))
+    IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj (emptyObj k B hk)) :=
+  inferInstanceAs (IsEmpty (∅ : AlgebraicGeometry.Scheme.{u}))
 
 variable (hX : B.cutoff ≤ #X)
 
@@ -294,14 +296,14 @@ noncomputable def limitIsoEmpty :
     exact hom_ext_of_isEmpty_toScheme (isEmpty_of_limit_obj k X B hk hX T.unop z) _ _
   inv_hom_id := by
     ext T z
-    have : IsEmpty ((BigFppfOver.toScheme B (Spec (.of k)) hk).obj T.unop) :=
-      ⟨fun x ↦ isEmptyElim ((BigFppfOver.toScheme B (Spec (.of k)) hk).map z x)⟩
+    have : IsEmpty ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).obj T.unop) :=
+      ⟨fun x ↦ isEmptyElim ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map z x)⟩
     exact hom_ext_of_isEmpty_toScheme this _ _
 
 include hX in
 /-- Once `#X` is at least the cutoff, the limit of the system is an algebraic space. -/
 theorem isAlgebraicSpace_limit_site_comp_yoneda :
-    IsAlgebraicSpace B (Spec (.of k)) hk (limit (site k X B hk ⋙ yoneda)) :=
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk (limit (site k X B hk ⋙ yoneda)) :=
   (isAlgebraicSpace_yoneda B _ hk _).of_iso (limitIsoEmpty hX).symm
 
 /-! ### No stage sees the morphism to the empty object -/
@@ -318,12 +320,12 @@ theorem isEmpty_hom_pullback_emptyOver {s t : (Finset X)ᵒᵖ} (e : t ⟶ s) :
       (Over.pullback ((site k X B hk ⋙ yoneda).map e)).obj (emptyOver s)) := by
   refine ⟨fun g ↦ ?_⟩
   let D := site k X B hk ⋙ yoneda
-  let a : D.obj t ⟶ pullback (𝟙 (D.obj s)) (D.map e) :=
+  let a : D.obj t ⟶ Limits.pullback (𝟙 (D.obj s)) (D.map e) :=
     pullback.lift (D.map e) (𝟙 _) (by simp)
   let b : yoneda.obj ((site k X B hk).obj t) ⟶ yoneda.obj (emptyObj k B hk) :=
     a ≫ g.left ≫ pullback.fst _ _
   obtain ⟨x⟩ := (nonempty_toScheme_site_obj k X B hk t)
-  exact isEmptyElim ((BigFppfOver.toScheme B (Spec (.of k)) hk).map (yoneda.preimage b) x)
+  exact isEmptyElim ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk).map (yoneda.preimage b) x)
 
 include hX in
 /-- **Over the limit the stage and the empty object become isomorphic**: the limit is empty, so
@@ -353,7 +355,7 @@ cardinality the cutoff (`AlgebraicGeometry.Space.RationalFunctionFieldSystem.sit
 in the site is empty although no stage is; `Y_i = X_i` and `Z_i = ∅`. -/
 theorem not_forall_exists_hom_after_baseChange_of_isAlgebraicSpace_limit
     (B : BigFppfSite.{u}) :
-    ¬ ∀ (S : Scheme.{u}) (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u})) (I : Type u)
+    ¬ ∀ (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (I : Type u)
       [Category.{u} I] [IsCofiltered I] (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u),
       (∀ i, IsAlgebraicSpace B S hS (D.obj i)) →
       (∀ {i j : I} (f : i ⟶ j), IsAffineHom B S hS (D.map f)) →
@@ -368,24 +370,24 @@ theorem not_forall_exists_hom_after_baseChange_of_isAlgebraicSpace_limit
             Nonempty ((Over.pullback (D.map e)).obj Yᵢ ⟶ (Over.pullback (D.map e)).obj Zᵢ) := by
   intro h
   let k := ULift.{u} ℚ
-  have hk : B.Contains (Spec (.of k)) := by
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
     rw [BigFppfSite.Contains, Scheme.size_Spec]
     exact max_lt B.aleph0_lt_cutoff (by simpa [k, Cardinal.mk_uLift] using B.aleph0_lt_cutoff)
   let X := B.cutoff.out
   have hX : B.cutoff ≤ #X := (Cardinal.mk_out _).ge
-  let T := BigFppfOver.toScheme B (Spec (.of k)) hk
+  let T := BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of k)) hk
   let D := RationalFunctionFieldSystem.site k X B hk ⋙ yoneda
   let i : (Finset X)ᵒᵖ := op ∅
-  have hfp : ∀ {V W : BigFppfOver B (Spec (.of k)) hk} (p : V ⟶ W) {q : T.obj V ⟶ T.obj W},
-      T.map p = q → [LocallyOfFinitePresentation q] → [QuasiCompact q] → [QuasiSeparated q] →
+  have hfp : ∀ {V W : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk} (p : V ⟶ W) {q : T.obj V ⟶ T.obj W},
+      T.map p = q → [AlgebraicGeometry.LocallyOfFinitePresentation q] → [AlgebraicGeometry.QuasiCompact q] → [AlgebraicGeometry.QuasiSeparated q] →
       IsFinitePresentation B _ hk (yoneda.map p) :=
     fun p q hq _ _ _ ↦ by
       subst hq
       exact isFinitePresentation_yoneda_map B _ hk p ⟨‹_›, ‹_›, ‹_›⟩
-  have hempty : ∀ (W : BigFppfOver B (Spec (.of k)) hk)
+  have hempty : ∀ (W : BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)
       (p : RationalFunctionFieldSystem.emptyObj k B hk ⟶ W),
-      T.map p = Scheme.emptyTo _ := fun W p ↦
-    (isInitialOfIsEmpty (X := T.obj (RationalFunctionFieldSystem.emptyObj k B hk))).hom_ext _ _
+      T.map p = AlgebraicGeometry.Scheme.emptyTo _ := fun W p ↦
+    (AlgebraicGeometry.isInitialOfIsEmpty (X := T.obj (RationalFunctionFieldSystem.emptyObj k B hk))).hom_ext _ _
   obtain ⟨j, e, ⟨g⟩⟩ := h _ hk B.contains_terminal _ D
     (RationalFunctionFieldSystem.isAlgebraicSpace_site_comp_yoneda_obj k X B hk)
     (RationalFunctionFieldSystem.isAffineHom_site_comp_yoneda_map k X B hk)
@@ -405,3 +407,4 @@ theorem not_forall_exists_hom_after_baseChange_of_isAlgebraicSpace_limit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,6 +52,7 @@ the morphism `T ⟶ S` lands in `V`, so a function on `V` pulls back to a global
 * [Stacks Project, Tag 01D3](https://stacks.math.columbia.edu/tag/01D3)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,8 +65,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf AlgebraicGeometry
-  TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry
+  _root_.TopologicalSpace Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
@@ -152,13 +153,13 @@ sheaf on `Cris(X/S)`. -/
 abbrev structureSections (V : S.S.scheme.Opens) :
     Sheaf (smallTopology S) (Type (u + 1)) ⥤ Type (u + 1) :=
   (structureToposMorphism S).pushforward ⋙
-    sectionsFunctor (Opens.grothendieckTopology S.S.scheme.carrier) (op V)
+    CategoryTheory.Sheaf.sectionsFunctor (Opens.grothendieckTopology S.S.scheme.carrier) (op V)
 
 /-- The projection of the sections of `τ_{X/S, *}F` over an open `V` of `S` to the sections of
 `F` over an object `(U, T, δ)` of `Cris(X/S)` above `V`, natural in `F`: restriction along
 `U ⊆ X_V` followed by the counit of the right Kan extension along `Cris(X/S) ⥤ X_Zar`. -/
 def structureProjection (V : S.S.scheme.Opens) (j : StructureIndex S V) :
-    structureSections S V ⟶ sectionsFunctor (smallTopology S) j.right where
+    structureSections S V ⟶ CategoryTheory.Sheaf.sectionsFunctor (smallTopology S) j.right where
   app F := TypeCat.ofHom fun x ↦
     ((Functor.RightExtension.mk _ ((forgetToOpens S).op.ranCounit.app F.obj)).coneAt
       (op (sourceToBase S ⁻¹ᵁ V))).π.app j x
@@ -216,21 +217,21 @@ theorem structureProjection_map {V₁ V₂ : S.S.scheme.Opens} (i : op V₁ ⟶ 
 /-- The pullback `(T ⟶ S)^*` from the sections of `𝒪_S` over `V` to the sections of `𝒪_{X/S}`
 over an object `(U, T, δ)` above `V`, both raised to the universe `u + 1`, on underlying sets. -/
 def structureIndexPullbackSet (V : S.S.scheme.Opens) (j : StructureIndex S V) :
-    (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S)) ⟶
-      (sectionsFunctor _ j.right).obj (Sheaf.ringSheaf (crisRingSheaf S)) :=
+    (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S)) ⟶
+      (CategoryTheory.Sheaf.sectionsFunctor _ j.right).obj (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S)) :=
   (CategoryTheory.forget CommRingCat.{u + 1}).map
-    (SheafOfModules.commRingCatULift.{u, u + 1}.map (structureIndexPullback S V j))
+    (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (structureIndexPullback S V j))
 
 /-- The pullback on a section: `(T ⟶ S)^*` under the universe lift. -/
 theorem structureIndexPullbackSet_apply (V : S.S.scheme.Opens) (j : StructureIndex S V)
-    (a : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
     structureIndexPullbackSet S V j a =
       ULift.up.{u + 1, u} ((structureIndexPullback S V j).hom (ULift.down.{u + 1, u} a)) :=
   rfl
 
 /-- The pullback is additive. -/
 theorem structureIndexPullbackSet_add (V : S.S.scheme.Opens) (j : StructureIndex S V)
-    (x y : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
     structureIndexPullbackSet S V j (x + y) =
       structureIndexPullbackSet S V j x + structureIndexPullbackSet S V j y :=
   congrArg ULift.up.{u + 1, u}
@@ -238,7 +239,7 @@ theorem structureIndexPullbackSet_add (V : S.S.scheme.Opens) (j : StructureIndex
 
 /-- The pullback is multiplicative. -/
 theorem structureIndexPullbackSet_mul (V : S.S.scheme.Opens) (j : StructureIndex S V)
-    (x y : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
     structureIndexPullbackSet S V j (x * y) =
       structureIndexPullbackSet S V j x * structureIndexPullbackSet S V j y :=
   congrArg ULift.up.{u + 1, u}
@@ -257,96 +258,96 @@ theorem structureIndexPullbackSet_one (V : S.S.scheme.Opens) (j : StructureIndex
 /-- The cone of pullbacks of a function on `V` to the objects of `Cris(X/S)` above `V`. -/
 def structureIndexPullbackCone (V : S.S.scheme.Opens) :
     Cone (StructuredArrow.proj (op (sourceToBase S ⁻¹ᵁ V)) (forgetToOpens S).op ⋙
-      (Sheaf.ringSheaf (crisRingSheaf S)).obj) where
-  pt := (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))
+      (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S)).obj) where
+  pt := (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))
   π :=
     { app := fun j ↦ structureIndexPullbackSet S V j
       naturality := fun j₁ j₂ m ↦ by
         refine (Category.id_comp _).trans ?_
         change (CategoryTheory.forget CommRingCat.{u + 1}).map
-            (SheafOfModules.commRingCatULift.{u, u + 1}.map (structureIndexPullback S V j₂)) =
+            (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (structureIndexPullback S V j₂)) =
           (CategoryTheory.forget CommRingCat.{u + 1}).map
-              (SheafOfModules.commRingCatULift.{u, u + 1}.map (structureIndexPullback S V j₁)) ≫
+              (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map (structureIndexPullback S V j₁)) ≫
             (CategoryTheory.forget CommRingCat.{u + 1}).map
-              (SheafOfModules.commRingCatULift.{u, u + 1}.map
+              (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map
                 m.right.unop.hom.targetHom.hom.appTop)
         rw [structureIndexPullback_comp S V m, Functor.map_comp, Functor.map_comp] }
 
 /-- **The structure map `τ^♯` on sections over an open `V` of `S`**: a function on `V` is sent to
 the family of its pullbacks to the objects `(U, T, δ)` of `Cris(X/S)` above `V`. -/
 def structureSharpApp (V : S.S.scheme.Opens) :
-    (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S)) ⟶
-      (structureSections S V).obj (Sheaf.ringSheaf (crisRingSheaf S)) :=
+    (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S)) ⟶
+      (structureSections S V).obj (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S)) :=
   ((forgetToOpens S).op.isPointwiseRightKanExtensionRanCounit
-    (Sheaf.ringSheaf (crisRingSheaf S)).obj (op (sourceToBase S ⁻¹ᵁ V))).lift
+    (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S)).obj (op (sourceToBase S ⁻¹ᵁ V))).lift
     (structureIndexPullbackCone S V)
 
 /-- **The projections of `τ^♯ a` are the pullbacks `(T ⟶ S)^* a`.** -/
 theorem structureProjection_structureSharpApp (V : S.S.scheme.Opens) (j : StructureIndex S V)
-    (a : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
+    (a : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
     (structureProjection S V j).app _ (structureSharpApp S V a) =
       structureIndexPullbackSet S V j a :=
   congrArg (fun φ ↦ φ a)
     (((forgetToOpens S).op.isPointwiseRightKanExtensionRanCounit
-      (Sheaf.ringSheaf (crisRingSheaf S)).obj (op (sourceToBase S ⁻¹ᵁ V))).fac
+      (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S)).obj (op (sourceToBase S ⁻¹ᵁ V))).fac
       (structureIndexPullbackCone S V) j)
 
 /-- A section of `τ_{X/S, *}𝒪_{X/S}` is `τ^♯ a` once its projections are the pullbacks of `a`. -/
 private theorem structureSharpApp_eq_of_pullbackSet_eq (V : S.S.scheme.Opens)
-    (a : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S)))
-    (b : (structureSections S V).obj (Sheaf.ringSheaf (crisRingSheaf S)))
+    (a : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S)))
+    (b : (structureSections S V).obj (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S)))
     (h : ∀ j, structureIndexPullbackSet S V j a = (structureProjection S V j).app _ b) :
     structureSharpApp S V a = b :=
   structureProjection_ext S V _ fun j ↦ (structureProjection_structureSharpApp S V j a).trans (h j)
 
 /-- The structure map on sections is additive for the transported addition. -/
 theorem structureSharpApp_add (V : S.S.scheme.Opens)
-    (x y : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
     structureSharpApp S V (x + y) =
-      ringAddObj (crisRingSheaf S) (structureSections S V)
+      CategoryTheory.Sheaf.ringAddObj (crisRingSheaf S) (structureSections S V)
         (structureSharpApp S V x) (structureSharpApp S V y) := by
   refine structureSharpApp_eq_of_pullbackSet_eq S V _ _ (fun j ↦ ?_)
   refine (structureIndexPullbackSet_add S V j x y).trans ?_
   refine (congrArg₂ (· + ·) (structureProjection_structureSharpApp S V j x).symm
     (structureProjection_structureSharpApp S V j y).symm).trans ?_
-  exact (sectionsFunctor_map_ringAddHom (crisRingSheaf S) j.right _ _).symm.trans
-    (ringAddObj_naturality (crisRingSheaf S) (structureProjection S V j) _ _).symm
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringAddHom (crisRingSheaf S) j.right _ _).symm.trans
+    (CategoryTheory.Sheaf.ringAddObj_naturality (crisRingSheaf S) (structureProjection S V j) _ _).symm
 
 /-- The structure map on sections is multiplicative for the transported multiplication. -/
 theorem structureSharpApp_mul (V : S.S.scheme.Opens)
-    (x y : (sectionsFunctor _ (op V)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
+    (x y : (CategoryTheory.Sheaf.sectionsFunctor _ (op V)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
     structureSharpApp S V (x * y) =
-      ringMulObj (crisRingSheaf S) (structureSections S V)
+      CategoryTheory.Sheaf.ringMulObj (crisRingSheaf S) (structureSections S V)
         (structureSharpApp S V x) (structureSharpApp S V y) := by
   refine structureSharpApp_eq_of_pullbackSet_eq S V _ _ (fun j ↦ ?_)
   refine (structureIndexPullbackSet_mul S V j x y).trans ?_
   refine (congrArg₂ (· * ·) (structureProjection_structureSharpApp S V j x).symm
     (structureProjection_structureSharpApp S V j y).symm).trans ?_
-  exact (sectionsFunctor_map_ringMulHom (crisRingSheaf S) j.right _ _).symm.trans
-    (ringMulObj_naturality (crisRingSheaf S) (structureProjection S V j) _ _).symm
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringMulHom (crisRingSheaf S) j.right _ _).symm.trans
+    (CategoryTheory.Sheaf.ringMulObj_naturality (crisRingSheaf S) (structureProjection S V j) _ _).symm
 
 /-- The structure map on sections preserves the zero section. -/
 theorem structureSharpApp_zero (V : S.S.scheme.Opens) :
-    structureSharpApp S V 0 = ringZeroObj (crisRingSheaf S) (structureSections S V) := by
+    structureSharpApp S V 0 = CategoryTheory.Sheaf.ringZeroObj (crisRingSheaf S) (structureSections S V) := by
   refine structureSharpApp_eq_of_pullbackSet_eq S V _ _ (fun j ↦ ?_)
   refine (structureIndexPullbackSet_zero S V j).trans ?_
-  exact (sectionsFunctor_map_ringZeroHom (crisRingSheaf S) j.right _).symm.trans
-    (ringZeroObj_naturality (crisRingSheaf S) (structureProjection S V j)).symm
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringZeroHom (crisRingSheaf S) j.right _).symm.trans
+    (CategoryTheory.Sheaf.ringZeroObj_naturality (crisRingSheaf S) (structureProjection S V j)).symm
 
 /-- The structure map on sections preserves the unit section. -/
 theorem structureSharpApp_one (V : S.S.scheme.Opens) :
-    structureSharpApp S V 1 = ringOneObj (crisRingSheaf S) (structureSections S V) := by
+    structureSharpApp S V 1 = CategoryTheory.Sheaf.ringOneObj (crisRingSheaf S) (structureSections S V) := by
   refine structureSharpApp_eq_of_pullbackSet_eq S V _ _ (fun j ↦ ?_)
   refine (structureIndexPullbackSet_one S V j).trans ?_
-  exact (sectionsFunctor_map_ringOneHom (crisRingSheaf S) j.right _).symm.trans
-    (ringOneObj_naturality (crisRingSheaf S) (structureProjection S V j)).symm
+  exact (CategoryTheory.Sheaf.sectionsFunctor_map_ringOneHom (crisRingSheaf S) j.right _).symm.trans
+    (CategoryTheory.Sheaf.ringOneObj_naturality (crisRingSheaf S) (structureProjection S V j)).symm
 
 /-- The structure map on sections is natural in the open of `S`. -/
 theorem structureSharpApp_naturality {V₁ V₂ : S.S.scheme.Opens} (i : op V₁ ⟶ op V₂)
-    (x : (sectionsFunctor _ (op V₁)).obj (Sheaf.ringSheaf (baseRingSheaf S))) :
-    structureSharpApp S V₂ ((Sheaf.ringSheaf (baseRingSheaf S)).obj.map i x) =
+    (x : (CategoryTheory.Sheaf.sectionsFunctor _ (op V₁)).obj (CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S))) :
+    structureSharpApp S V₂ ((CategoryTheory.Sheaf.ringSheaf (baseRingSheaf S)).obj.map i x) =
       (((structureToposMorphism S).pushforward.obj
-        (Sheaf.ringSheaf (crisRingSheaf S))).obj.map i (structureSharpApp S V₁ x)) := by
+        (CategoryTheory.Sheaf.ringSheaf (crisRingSheaf S))).obj.map i (structureSharpApp S V₁ x)) := by
   refine structureSharpApp_eq_of_pullbackSet_eq S V₂ _ _ (fun j ↦ ?_)
   rw [structureProjection_map, structureProjection_structureSharpApp]
   exact (congrArg (fun φ ↦ ULift.up.{u + 1, u} (φ.hom (ULift.down.{u + 1, u} x)))
@@ -363,7 +364,7 @@ def structureSharpRing :
         (structureToposMorphism S).pushforward (crisRingSheaf S) where
   hom :=
     { app := fun V ↦
-        letI := ringObjRing (crisRingSheaf S) (structureSections S V.unop)
+        letI := CategoryTheory.Sheaf.ringObjRing (crisRingSheaf S) (structureSections S V.unop)
         RingCat.ofHom
         { toFun := structureSharpApp S V.unop
           map_add' := structureSharpApp_add S V.unop
@@ -379,7 +380,7 @@ def structureSharpRing :
 `structureToposMorphism S`, with structure map `τ^♯ : 𝒪_S ⟶ τ_{X/S, *}𝒪_{X/S}` sending a function
 on an open `V` of `S` to the family of its pullbacks along the morphisms `T ⟶ S` of the objects
 `(U, T, δ)` of `Cris(X/S)` above `V` (`structureRingedHom_forgetFSharp_proj`). -/
-def structureRingedHom : RingedToposHom (crisRingedTopos S) (zariskiRingedTopos S.S.scheme) where
+def structureRingedHom : AlgebraicGeometry.RingedToposHom (crisRingedTopos S) (zariskiRingedTopos S.S.scheme) where
   toToposHom := structureToposMorphism S
   fSharp := (fullyFaithfulForgetCommRingSheaf.{u + 1, u, u}
     (Opens.grothendieckTopology S.S.scheme.carrier)).preimage (structureSharpRing S)
@@ -404,7 +405,7 @@ theorem forgetCommRingSheaf_map_structureRingedHom_fSharp :
 `S`, is `structureSharpApp S V`. -/
 theorem structureRingedHom_forgetFSharp_app (V : S.S.scheme.Opens)
     (a : ToType ((zariskiRingedTopos S.S.scheme).O.obj.obj (op V))) :
-    (RingedToposHom.forgetFSharp (structureRingedHom S)).hom.app (op V) a =
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (structureRingedHom S)).hom.app (op V) a =
       structureSharpApp S V a :=
   congrArg (fun φ : baseRingSheaf S ⟶ _ ↦ φ.hom.app (op V) a)
     (forgetCommRingSheaf_map_structureRingedHom_fSharp S)
@@ -418,7 +419,7 @@ theorem structureRingedHom_forgetFSharp_proj (V : S.S.scheme.Opens)
     ((Functor.RightExtension.mk _ ((forgetToOpens S).op.ranCounit.app
         ((crisRingedTopos S).forgetRing.obj (crisRingedTopos S).O).obj)).coneAt
         (op (sourceToBase S ⁻¹ᵁ V))).π.app j
-        ((RingedToposHom.forgetFSharp (structureRingedHom S)).hom.app (op V) a) =
+        ((AlgebraicGeometry.RingedToposHom.forgetFSharp (structureRingedHom S)).hom.app (op V) a) =
       ULift.up ((structureIndexPullback S V j).hom (ULift.down a)) := by
   rw [structureRingedHom_forgetFSharp_app]
   exact structureProjection_structureSharpApp S V j a
@@ -430,13 +431,13 @@ theorem structureRingedHom_forgetFSharp_proj (V : S.S.scheme.Opens)
 structure morphism of `A`, under the universe lift. -/
 theorem structureRingedHom_forgetFSharp_chain (V : S.S.scheme.Opens) (A : CrystallineThickening S)
     (hA : (forgetToOpens S).obj A ≤ (Opens.map (sourceToBase S).base).obj V) :
-    (RingedToposHom.forgetFSharp (structureRingedHom S)).hom.app (op V) ≫
+    (AlgebraicGeometry.RingedToposHom.forgetFSharp (structureRingedHom S)).hom.app (op V) ≫
         ((forgetToOpens S).op.ran.obj
           ((crisRingedTopos S).forgetRing.obj (crisRingedTopos S).O).obj).map (homOfLE hA).op ≫
         ((forgetToOpens S).op.ranCounit.app
           ((crisRingedTopos S).forgetRing.obj (crisRingedTopos S).O).obj).app (op A) =
       (CategoryTheory.forget CommRingCat.{u + 1}).map
-        (SheafOfModules.commRingCatULift.{u, u + 1}.map
+        (AlgebraicGeometry.SheafOfModules.commRingCatULift.{u, u + 1}.map
           (A.obj.toBase.hom.appLE V ⊤ (top_le_toBase_preimage hA))) := by
   ext a
   exact structureRingedHom_forgetFSharp_proj S V a (StructuredArrow.mk (homOfLE hA).op)
@@ -446,3 +447,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

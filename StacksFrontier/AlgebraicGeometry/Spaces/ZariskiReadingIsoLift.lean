@@ -20,19 +20,21 @@ as that isomorphism, and a morphism of quasi-coherent modules is determined by i
   out of a quasi-coherent module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (T : BigFppfOver B S hS)
 
 /-- For an adjunction `F ⊣ G` whose counit is invertible at `N` and `N'`, the morphism
 `ε_N⁻¹ ≫ F(e) ≫ ε_{N'}` lifting `e : G N ⟶ G N'` is read back by `G` as `e`. -/
-theorem _root_.CategoryTheory.Adjunction.map_inv_counit_comp_map_comp_counit {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.map_inv_counit_comp_map_comp_counit {C D : Type*}
     [Category C] [Category D] {F : D ⥤ C} {G : C ⥤ D} (adj : F ⊣ G) {N N' : C}
     [IsIso (adj.counit.app N)] (e : G.obj N ⟶ G.obj N') :
     G.map (inv (adj.counit.app N) ≫ F.map e ≫ adj.counit.app N') = e := by
@@ -47,20 +49,21 @@ theorem _root_.CategoryTheory.Adjunction.map_inv_counit_comp_map_comp_counit {C 
 /-- **The reading of the lift of an isomorphism of Zariski readings is that isomorphism.** -/
 theorem zariskiReading_map_isoOfZariskiReadingIso_hom
     {N N' : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) (hN' : N'.IsQuasicoherentOnSite)
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hN' : (SheafOfModules.IsQuasicoherentOnSite N'))
     (e : (zariskiReadingFunctor T).obj N ≅ (zariskiReadingFunctor T).obj N') :
     (zariskiReadingFunctor T).map (isoOfZariskiReadingIso T hN hN' e).hom = e.hom := by
   have := isIso_zariskiReadingAdjunction_counit_app T N hN
-  exact (zariskiReadingAdj T).map_inv_counit_comp_map_comp_counit e.hom
+  exact (CategoryTheory.Adjunction.map_inv_counit_comp_map_comp_counit (zariskiReadingAdj T) e.hom)
 
 /-- **The Zariski reading is faithful on morphisms out of a quasi-coherent module.** -/
 theorem zariskiReading_map_injective
     {N N' : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T)}
-    (hN : N.IsQuasicoherentOnSite) {a b : N ⟶ N'}
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) {a b : N ⟶ N'}
     (h : (zariskiReadingFunctor T).map a = (zariskiReadingFunctor T).map b) : a = b := by
   have := isIso_zariskiReadingAdjunction_counit_app T N hN
-  exact (zariskiReadingAdj T).map_injective_of_isIso_counit h
+  exact (CategoryTheory.Adjunction.map_injective_of_isIso_counit (zariskiReadingAdj T) h)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

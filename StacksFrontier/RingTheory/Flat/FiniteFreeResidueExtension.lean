@@ -121,7 +121,7 @@ open IsLocalRing
 /-- The residue field `κ(p)` of `R` at the prime `p`: Mathlib's `Ideal.ResidueField p`, the
 residue field of the local ring `Localization.AtPrime p`. -/
 @[ega "0 21.9.8", ega "I 1.1.1", sga "1 I 7.5" "more general"]
-abbrev ResidueFieldAtPrime (R : Type*) [CommRing R] (p : Ideal R) [p.IsPrime] : Type _ :=
+abbrev _root_.Stacks.ResidueFieldAtPrime (R : Type*) [CommRing R] (p : Ideal R) [p.IsPrime] : Type _ :=
   p.ResidueField
 
 /-- The residue field extension `κ(p) → κ(q)` induced by `φ` at a prime `q` of `S` lying over
@@ -131,52 +131,52 @@ the reducible Mathlib abbrev makes the composition statement time out at `whnf`.
 elaborate at all — `(deterministic) timeout at whnf`, still at a million heartbeats — while over
 the opaque `def` it elaborates instantly. -/
 @[ega "0 1.0.7", ega "I 1.2.1"]
-noncomputable def inducedResidueMap {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
+noncomputable def _root_.Stacks.inducedResidueMap {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
     (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] (h : p = q.comap φ) :
-    ResidueFieldAtPrime R p →+* ResidueFieldAtPrime S q :=
+    Stacks.ResidueFieldAtPrime R p →+* Stacks.ResidueFieldAtPrime S q :=
   ResidueField.map (Localization.localRingHom p q φ h)
 
 /-- The residue field extension induced by the identity ring map is the identity. -/
-theorem inducedResidueMap_id {R : Type*} [CommRing R] (p : Ideal R) [p.IsPrime]
+theorem _root_.Stacks.inducedResidueMap_id {R : Type*} [CommRing R] (p : Ideal R) [p.IsPrime]
     (h : p = p.comap (RingHom.id R)) :
-    inducedResidueMap (RingHom.id R) p p h = RingHom.id (ResidueFieldAtPrime R p) := by
-  simp [inducedResidueMap, Localization.localRingHom_id]
+    Stacks.inducedResidueMap (RingHom.id R) p p h = RingHom.id (Stacks.ResidueFieldAtPrime R p) := by
+  simp [Stacks.inducedResidueMap, Localization.localRingHom_id]
 
 /-- **Functoriality.** The residue field extension induced by a composite `ψ ∘ φ` is the
 composite of the induced extensions, at a chain of primes `p = q.comap φ`, `q = r.comap ψ`. -/
-theorem inducedResidueMap_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
+theorem _root_.Stacks.inducedResidueMap_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     (φ : R →+* S) (ψ : S →+* T) (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime]
     (r : Ideal T) [r.IsPrime] (hpq : p = q.comap φ) (hqr : q = r.comap ψ)
     (hpr : p = r.comap (ψ.comp φ)) :
-    inducedResidueMap (ψ.comp φ) p r hpr
-      = (inducedResidueMap ψ q r hqr).comp (inducedResidueMap φ p q hpq) := by
-  unfold inducedResidueMap
+    Stacks.inducedResidueMap (ψ.comp φ) p r hpr
+      = (Stacks.inducedResidueMap ψ q r hqr).comp (Stacks.inducedResidueMap φ p q hpq) := by
+  unfold Stacks.inducedResidueMap
   rw [← ResidueField.map_comp]
   congr 1
   exact Localization.localRingHom_comp p q r φ hpq ψ hqr
 
 /-- The residue field extension induced by `φ` sends the residue class of `c : R` to the residue
 class of `φ c`. -/
-theorem inducedResidueMap_algebraMap {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
+theorem _root_.Stacks.inducedResidueMap_algebraMap {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
     (p : Ideal R) [p.IsPrime] (q : Ideal S) [q.IsPrime] (hpq : p = q.comap φ) (c : R) :
-    inducedResidueMap φ p q hpq (algebraMap R (ResidueFieldAtPrime R p) c)
-      = algebraMap (S ⧸ q) (ResidueFieldAtPrime S q) (Ideal.Quotient.mk q (φ c)) :=
+    Stacks.inducedResidueMap φ p q hpq (algebraMap R (Stacks.ResidueFieldAtPrime R p) c)
+      = algebraMap (S ⧸ q) (Stacks.ResidueFieldAtPrime S q) (Ideal.Quotient.mk q (φ c)) :=
   Ideal.ResidueField.map_algebraMap p q φ hpq c
 
 /-- A ring map `φ : R →+* S` is finite free if `S`, regarded as an `R`-module via `φ`, is
 free of finite rank. -/
-def IsFiniteFree {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) : Prop :=
+def _root_.Stacks.IsFiniteFree {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) : Prop :=
   letI := φ.toAlgebra
   Module.Free R S ∧ Module.Finite R S
 
 /-- The identity ring map is finite free. -/
-theorem isFiniteFree_id (R : Type*) [CommRing R] : IsFiniteFree (RingHom.id R) :=
+theorem _root_.Stacks.isFiniteFree_id (R : Type*) [CommRing R] : Stacks.IsFiniteFree (RingHom.id R) :=
   ⟨Module.Free.self R, Module.Finite.self R⟩
 
 /-- Finite free ring maps are closed under composition. -/
-theorem isFiniteFree_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
-    (φ : R →+* S) (ψ : S →+* T) (hφ : IsFiniteFree φ) (hψ : IsFiniteFree ψ) :
-    IsFiniteFree (ψ.comp φ) := by
+theorem _root_.Stacks.isFiniteFree_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
+    (φ : R →+* S) (ψ : S →+* T) (hφ : Stacks.IsFiniteFree φ) (hψ : Stacks.IsFiniteFree ψ) :
+    Stacks.IsFiniteFree (ψ.comp φ) := by
   let := φ.toAlgebra; let := ψ.toAlgebra; let := (ψ.comp φ).toAlgebra
   have : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq fun _ => rfl
   obtain ⟨_, _⟩ := hφ
@@ -185,12 +185,12 @@ theorem isFiniteFree_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
 
 /-- For a monic polynomial `f` over `R`, the structure map `R → AdjoinRoot f` is finite free. -/
 @[ega "0 10.3.1.2" "more general", ega "0 22.4.1" "(i), special case"]
-theorem isFiniteFree_adjoinRoot_of (R : Type*) [CommRing R] (f : Polynomial R)
-    (hf : f.Monic) : IsFiniteFree (AdjoinRoot.of f) := by
+theorem _root_.Stacks.isFiniteFree_adjoinRoot_of (R : Type*) [CommRing R] (f : Polynomial R)
+    (hf : f.Monic) : Stacks.IsFiniteFree (AdjoinRoot.of f) := by
   have halg : (AdjoinRoot.of f).toAlgebra = (inferInstance : Algebra R (AdjoinRoot f)) :=
     Algebra.algebra_ext _ _ fun r => by
       rw [RingHom.algebraMap_toAlgebra, AdjoinRoot.algebraMap_eq]
-  rw [IsFiniteFree, halg]
+  rw [Stacks.IsFiniteFree, halg]
   exact ⟨.of_basis (AdjoinRoot.powerBasis' hf).basis, (AdjoinRoot.powerBasis' hf).finite⟩
 
 /-! ### The conclusion as a predicate, and the two reduction steps -/
@@ -199,47 +199,47 @@ theorem isFiniteFree_adjoinRoot_of (R : Type*) [CommRing R] (f : Polynomial R)
 with `q := pS` prime, lying over `p`, and a `κ(p)`-algebra isomorphism `κ(q) ≃ L`. Packaging the
 conclusion as a `Prop` lets the recursion on the degree `[L : κ(p)]` quantify over the ambient
 ring, prime and base field, all three of which change at the intermediate-field step. -/
-public def Stacks07NEConcl.{u, v} (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
-    (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L] : Prop :=
+public def _root_.Stacks.Stacks07NEConcl.{u, v} (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
+    (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L] : Prop :=
   ∃ (S : Type u) (_ : CommRing S) (φ : R →+* S),
-    IsFiniteFree φ ∧
+    Stacks.IsFiniteFree φ ∧
     ∃ (_ : (Ideal.map φ p).IsPrime) (hpq : p = (Ideal.map φ p).comap φ),
-      ∃ (Φ : ResidueFieldAtPrime S (Ideal.map φ p) ≃+* L),
-        (Φ.toRingHom.comp (inducedResidueMap φ p (Ideal.map φ p) hpq) :
-          ResidueFieldAtPrime R p →+* L) = algebraMap (ResidueFieldAtPrime R p) L
+      ∃ (Φ : Stacks.ResidueFieldAtPrime S (Ideal.map φ p) ≃+* L),
+        (Φ.toRingHom.comp (Stacks.inducedResidueMap φ p (Ideal.map φ p) hpq) :
+          Stacks.ResidueFieldAtPrime R p →+* L) = algebraMap (Stacks.ResidueFieldAtPrime R p) L
 
 /-- If `algebraMap κ(p) L` is bijective and the prime `q` equals `p`, then `κ(q) ≃+* L`
 compatibly with the map `κ(p) → κ(q)` induced by the identity of `R`.
 
 Taking `q` and `[q.IsPrime]` as parameters is what lets `Ideal.map (RingHom.id R) p` be
 substituted for `p` in a goal that also carries its primality instance. -/
-public theorem exists_residueFieldEquiv_of_eq (R : Type*) [CommRing R] (p : Ideal R) [p.IsPrime]
-    (L : Type*) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-    (hbij : Function.Bijective (algebraMap (ResidueFieldAtPrime R p) L))
+public theorem _root_.Stacks.exists_residueFieldEquiv_of_eq (R : Type*) [CommRing R] (p : Ideal R) [p.IsPrime]
+    (L : Type*) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+    (hbij : Function.Bijective (algebraMap (Stacks.ResidueFieldAtPrime R p) L))
     (q : Ideal R) [q.IsPrime] (hq : q = p) (hpq : p = q.comap (RingHom.id R)) :
-    ∃ Φ : ResidueFieldAtPrime R q ≃+* L,
-      (Φ.toRingHom.comp (inducedResidueMap (RingHom.id R) p q hpq) :
-        ResidueFieldAtPrime R p →+* L) = algebraMap (ResidueFieldAtPrime R p) L := by
+    ∃ Φ : Stacks.ResidueFieldAtPrime R q ≃+* L,
+      (Φ.toRingHom.comp (Stacks.inducedResidueMap (RingHom.id R) p q hpq) :
+        Stacks.ResidueFieldAtPrime R p →+* L) = algebraMap (Stacks.ResidueFieldAtPrime R p) L := by
   subst hq
-  exact ⟨RingEquiv.ofBijective _ hbij, by rw [inducedResidueMap_id, RingHom.comp_id]; rfl⟩
+  exact ⟨RingEquiv.ofBijective _ hbij, by rw [Stacks.inducedResidueMap_id, RingHom.comp_id]; rfl⟩
 
 /-- **Base case.** If `[L : κ(p)] ≤ 1` then `algebraMap κ(p) L` is an isomorphism, and
 `S = R`, `φ = RingHom.id R` witness the conclusion. -/
-public theorem exists_isFiniteFree_residueFieldEquiv_of_finrank_le_one.{u, v}
+public theorem _root_.Stacks.exists_isFiniteFree_residueFieldEquiv_of_finrank_le_one.{u, v}
     (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
-    (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-    [Module.Finite (ResidueFieldAtPrime R p) L]
-    (hd : Module.finrank (ResidueFieldAtPrime R p) L ≤ 1) :
-    Stacks07NEConcl R p L := by
-  have hbij : Function.Bijective (algebraMap (ResidueFieldAtPrime R p) L) := by
+    (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+    [Module.Finite (Stacks.ResidueFieldAtPrime R p) L]
+    (hd : Module.finrank (Stacks.ResidueFieldAtPrime R p) L ≤ 1) :
+    Stacks.Stacks07NEConcl R p L := by
+  have hbij : Function.Bijective (algebraMap (Stacks.ResidueFieldAtPrime R p) L) := by
     rw [Algebra.bijective_algebraMap_iff]
     exact (Subalgebra.bot_eq_top_of_finrank_eq_one (le_antisymm hd Module.finrank_pos)).symm
   have hmap : Ideal.map (RingHom.id R) p = p := Ideal.map_id p
   have hqp : (Ideal.map (RingHom.id R) p).IsPrime := by rw [hmap]; infer_instance
   have hpq : p = (Ideal.map (RingHom.id R) p).comap (RingHom.id R) := by
     rw [hmap, Ideal.comap_id]
-  exact ⟨R, inferInstance, RingHom.id R, isFiniteFree_id R, hqp, hpq,
-    exists_residueFieldEquiv_of_eq R p L hbij _ hmap hpq⟩
+  exact ⟨R, inferInstance, RingHom.id R, Stacks.isFiniteFree_id R, hqp, hpq,
+    Stacks.exists_residueFieldEquiv_of_eq R p L hbij _ hmap hpq⟩
 
 /-! ### The monogenic step
 
@@ -255,18 +255,18 @@ Write the coefficients of `minpoly K α` as fractions over `R ⧸ p` with a comm
 `s`, and put `β = s • α`. Then `minpoly K β` is `minpoly K α` with its roots scaled by `s`, which
 clears the denominators: its coefficients all lie in the range of `algebraMap R K`, so it lifts
 to a monic `f ∈ R[X]`. -/
-theorem exists_monic_lift_minpoly.{u, v} (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
-    (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-    [Module.Finite (ResidueFieldAtPrime R p) L]
+theorem _root_.Stacks.exists_monic_lift_minpoly.{u, v} (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
+    (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+    [Module.Finite (Stacks.ResidueFieldAtPrime R p) L]
     (α : L) :
     ∃ (β : L) (f : Polynomial R),
       f.Monic ∧
-      IntermediateField.adjoin (ResidueFieldAtPrime R p) {β} =
-        IntermediateField.adjoin (ResidueFieldAtPrime R p) {α} ∧
-      f.map (algebraMap R (ResidueFieldAtPrime R p))
-        = minpoly (ResidueFieldAtPrime R p) β := by
+      IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {β} =
+        IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {α} ∧
+      f.map (algebraMap R (Stacks.ResidueFieldAtPrime R p))
+        = minpoly (Stacks.ResidueFieldAtPrime R p) β := by
   classical
-  set K := ResidueFieldAtPrime R p
+  set K := Stacks.ResidueFieldAtPrime R p
   set D := R ⧸ p
   have hα : IsIntegral K α := Algebra.IsIntegral.isIntegral α
   set m := minpoly K α
@@ -325,7 +325,7 @@ theorem exists_monic_lift_minpoly.{u, v} (R : Type u) [CommRing R] (p : Ideal R)
 tautological divisibility: the `D`-algebra map
 `AdjoinRoot g →+* AdjoinRoot (g.map (algebraMap D K))` sending `root g` to `root`. It is used
 below with `K` the fraction field of a domain `D`, where it is injective for monic `g`. -/
-noncomputable def adjoinRootFracHom {D : Type*} [CommRing D] (K : Type*) [Field K]
+noncomputable def _root_.Stacks.adjoinRootFracHom {D : Type*} [CommRing D] (K : Type*) [Field K]
     [Algebra D K] (g : Polynomial D) :
     AdjoinRoot g →+* AdjoinRoot (Polynomial.map (algebraMap D K) g) :=
   AdjoinRoot.map (algebraMap D K) g _ dvd_rfl
@@ -333,63 +333,63 @@ noncomputable def adjoinRootFracHom {D : Type*} [CommRing D] (K : Type*) [Field 
 open Polynomial in
 /-- `adjoinRootFracHom` sends the class of `q` to the class of the coefficientwise image
 of `q`. -/
-theorem adjoinRootFracHom_mk {D : Type*} [CommRing D] (K : Type*) [Field K]
+theorem _root_.Stacks.adjoinRootFracHom_mk {D : Type*} [CommRing D] (K : Type*) [Field K]
     [Algebra D K] (g : Polynomial D) (q : Polynomial D) :
-    adjoinRootFracHom K g (AdjoinRoot.mk g q)
+    Stacks.adjoinRootFracHom K g (AdjoinRoot.mk g q)
       = AdjoinRoot.mk (Polynomial.map (algebraMap D K) g) (Polynomial.map (algebraMap D K) q) := by
-  unfold adjoinRootFracHom AdjoinRoot.map
+  unfold Stacks.adjoinRootFracHom AdjoinRoot.map
   rw [AdjoinRoot.lift_mk, ← Polynomial.eval₂_map, ← AdjoinRoot.algebraMap_eq, ← aeval_def,
     AdjoinRoot.aeval_eq]
 
 /-- `adjoinRootFracHom` agrees with the two structure maps out of `D` on constants. -/
-theorem adjoinRootFracHom_of {D : Type*} [CommRing D] (K : Type*) [Field K]
+theorem _root_.Stacks.adjoinRootFracHom_of {D : Type*} [CommRing D] (K : Type*) [Field K]
     [Algebra D K] (g : Polynomial D) (b : D) :
-    adjoinRootFracHom K g (AdjoinRoot.of g b)
+    Stacks.adjoinRootFracHom K g (AdjoinRoot.of g b)
       = algebraMap K (AdjoinRoot (Polynomial.map (algebraMap D K) g)) (algebraMap D K b) := by
   have h1 : AdjoinRoot.of g b = AdjoinRoot.mk g (Polynomial.C b) := by rw [AdjoinRoot.mk_C]
-  rw [h1, adjoinRootFracHom_mk, Polynomial.map_C, AdjoinRoot.mk_C]; rfl
+  rw [h1, Stacks.adjoinRootFracHom_mk, Polynomial.map_C, AdjoinRoot.mk_C]; rfl
 
 open Polynomial in
 /-- For `g` monic and `K` a fraction field of `D`, the map `adjoinRootFracHom K g` is
 injective. -/
-theorem adjoinRootFracHom_injective {D : Type*} [CommRing D] (K : Type*) [Field K]
+theorem _root_.Stacks.adjoinRootFracHom_injective {D : Type*} [CommRing D] (K : Type*) [Field K]
     [Algebra D K] [IsFractionRing D K] (g : Polynomial D) (hg : g.Monic) :
-    Function.Injective (adjoinRootFracHom K g) := by
+    Function.Injective (Stacks.adjoinRootFracHom K g) := by
   have hinj : Function.Injective (algebraMap D K) := IsFractionRing.injective D K
   rw [injective_iff_map_eq_zero]
   intro x hx
   obtain ⟨q, rfl⟩ := AdjoinRoot.mk_surjective x
-  rw [adjoinRootFracHom_mk, AdjoinRoot.mk_eq_zero] at hx
+  rw [Stacks.adjoinRootFracHom_mk, AdjoinRoot.mk_eq_zero] at hx
   rw [AdjoinRoot.mk_eq_zero]
   rwa [Polynomial.map_dvd_map (algebraMap D K) hinj hg] at hx
 
 open Polynomial in
 /-- For `g` monic over a domain `D` whose image over `K = Frac D` is irreducible,
 `AdjoinRoot g` is a domain (it embeds into the field `AdjoinRoot (g.map (algebraMap D K))`). -/
-theorem isDomain_adjoinRoot_of_monic {D : Type*} [CommRing D] (K : Type*) [Field K]
+theorem _root_.Stacks.isDomain_adjoinRoot_of_monic {D : Type*} [CommRing D] (K : Type*) [Field K]
     [Algebra D K] [IsFractionRing D K] (g : Polynomial D) (hg : g.Monic)
     (hirr : Irreducible (Polynomial.map (algebraMap D K) g)) : IsDomain (AdjoinRoot g) := by
   have : Fact (Irreducible (Polynomial.map (algebraMap D K) g)) := ⟨hirr⟩
-  exact Function.Injective.isDomain (adjoinRootFracHom K g) (adjoinRootFracHom_injective K g hg)
+  exact Function.Injective.isDomain (Stacks.adjoinRootFracHom K g) (Stacks.adjoinRootFracHom_injective K g hg)
 
 open Polynomial in
 /-- `AdjoinRoot (g.map (algebraMap D K))` is the fraction field of `AdjoinRoot g`. -/
-theorem isFractionRing_adjoinRootFrac {D : Type*} [CommRing D] [IsDomain D] (K : Type*) [Field K]
+theorem _root_.Stacks.isFractionRing_adjoinRootFrac {D : Type*} [CommRing D] [IsDomain D] (K : Type*) [Field K]
     [Algebra D K] [IsFractionRing D K] (g : Polynomial D) (hg : g.Monic)
     (hirr : Irreducible (Polynomial.map (algebraMap D K) g)) :
-    letI := (adjoinRootFracHom K g).toAlgebra
+    letI := (Stacks.adjoinRootFracHom K g).toAlgebra
     IsFractionRing (AdjoinRoot g) (AdjoinRoot (Polynomial.map (algebraMap D K) g)) := by
   have : Fact (Irreducible (Polynomial.map (algebraMap D K) g)) := ⟨hirr⟩
-  have := isDomain_adjoinRoot_of_monic K g hg hirr
-  let := (adjoinRootFracHom K g).toAlgebra
+  have := Stacks.isDomain_adjoinRoot_of_monic K g hg hirr
+  let := (Stacks.adjoinRootFracHom K g).toAlgebra
   have halg : ∀ z, algebraMap (AdjoinRoot g) (AdjoinRoot (Polynomial.map (algebraMap D K) g)) z
-      = adjoinRootFracHom K g z := fun _ => rfl
+      = Stacks.adjoinRootFracHom K g z := fun _ => rfl
   have hinjD : Function.Injective (algebraMap D K) := IsFractionRing.injective D K
   refine ⟨⟨?_, ?_, ?_⟩⟩
   · rintro ⟨y, hy⟩
-    rw [halg, isUnit_iff_ne_zero, ne_eq, ← (adjoinRootFracHom K g).map_zero]
+    rw [halg, isUnit_iff_ne_zero, ne_eq, ← (Stacks.adjoinRootFracHom K g).map_zero]
     intro hc
-    exact nonZeroDivisors.ne_zero hy (adjoinRootFracHom_injective K g hg (by rw [hc]))
+    exact nonZeroDivisors.ne_zero hy (Stacks.adjoinRootFracHom_injective K g hg (by rw [hc]))
   · intro z
     obtain ⟨P, rfl⟩ := AdjoinRoot.mk_surjective z
     obtain ⟨b, hbM, hb⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors D) P
@@ -397,23 +397,23 @@ theorem isFractionRing_adjoinRootFrac {D : Type*} [CommRing D] [IsDomain D] (K :
     have hyne : (AdjoinRoot.of g) b ∈ nonZeroDivisors (AdjoinRoot g) := by
       rw [mem_nonZeroDivisors_iff_ne_zero]
       intro hc
-      have h0 : adjoinRootFracHom K g (AdjoinRoot.of g b) = 0 := by rw [hc, map_zero]
-      rw [adjoinRootFracHom_of] at h0
+      have h0 : Stacks.adjoinRootFracHom K g (AdjoinRoot.of g b) = 0 := by rw [hc, map_zero]
+      rw [Stacks.adjoinRootFracHom_of] at h0
       have hbK : algebraMap D K b = 0 :=
         (algebraMap K (AdjoinRoot (Polynomial.map (algebraMap D K) g))).injective
           (by rw [h0, map_zero])
       exact nonZeroDivisors.ne_zero hbM (hinjD (by rw [hbK, map_zero]))
     refine ⟨⟨AdjoinRoot.mk g Q, ⟨AdjoinRoot.of g b, hyne⟩⟩, ?_⟩
-    rw [halg, halg, adjoinRootFracHom_mk, adjoinRootFracHom_of, hb, Algebra.smul_def,
+    rw [halg, halg, Stacks.adjoinRootFracHom_mk, Stacks.adjoinRootFracHom_of, hb, Algebra.smul_def,
       IsScalarTower.algebraMap_apply D K (Polynomial K), Polynomial.algebraMap_eq, map_mul,
       AdjoinRoot.mk_C, AdjoinRoot.algebraMap_eq, mul_comm]
   · intro x y h
-    exact ⟨1, by rw [halg, halg] at h; rw [adjoinRootFracHom_injective K g hg h]⟩
+    exact ⟨1, by rw [halg, halg] at h; rw [Stacks.adjoinRootFracHom_injective K g hg h]⟩
 
 open Polynomial in
 /-- Transport of the `K`-algebra compatibility of `adjoinRootEquivAdjoin` along
 `m = minpoly K β`. -/
-theorem adjoinRootEquivAdjoin_transport_commutes {K : Type*} [Field K] {L : Type*} [Field L]
+theorem _root_.Stacks.adjoinRootEquivAdjoin_transport_commutes {K : Type*} [Field K] {L : Type*} [Field L]
     [Algebra K L] (β : L) (hβ : IsIntegral K β) (m : Polynomial K) (hm : m = minpoly K β) (d : K) :
     (hm ▸ (IntermediateField.adjoinRootEquivAdjoin K hβ).toRingEquiv :
         AdjoinRoot m ≃+* IntermediateField.adjoin K {β}) (algebraMap K (AdjoinRoot m) d)
@@ -429,25 +429,25 @@ open Polynomial in
 
 The reduction of `f` is irreducible over `K`, so `S₁ ⧸ q₁ ≅ (R ⧸ p)[X] ⧸ (f̄)` is a domain
 whose fraction field is `K[X] ⧸ (minpoly K β) ≅ K⟮β⟯`. -/
-public theorem exists_residueFieldEquiv_adjoin_of_monic_lift.{u, v}
+public theorem _root_.Stacks.exists_residueFieldEquiv_adjoin_of_monic_lift.{u, v}
     (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
-    (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-    [Module.Finite (ResidueFieldAtPrime R p) L]
+    (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+    [Module.Finite (Stacks.ResidueFieldAtPrime R p) L]
     (β : L) (f : Polynomial R) (hf : f.Monic)
-    (hfm : f.map (algebraMap R (ResidueFieldAtPrime R p))
-      = minpoly (ResidueFieldAtPrime R p) β) :
+    (hfm : f.map (algebraMap R (Stacks.ResidueFieldAtPrime R p))
+      = minpoly (Stacks.ResidueFieldAtPrime R p) β) :
     ∃ (_ : (Ideal.map (AdjoinRoot.of f) p).IsPrime)
       (hpq : p = (Ideal.map (AdjoinRoot.of f) p).comap (AdjoinRoot.of f)),
-      ∃ (Φ : ResidueFieldAtPrime (AdjoinRoot f) (Ideal.map (AdjoinRoot.of f) p) ≃+*
-          IntermediateField.adjoin (ResidueFieldAtPrime R p) {β}),
-        (Φ.toRingHom.comp (inducedResidueMap (AdjoinRoot.of f) p
+      ∃ (Φ : Stacks.ResidueFieldAtPrime (AdjoinRoot f) (Ideal.map (AdjoinRoot.of f) p) ≃+*
+          IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {β}),
+        (Φ.toRingHom.comp (Stacks.inducedResidueMap (AdjoinRoot.of f) p
             (Ideal.map (AdjoinRoot.of f) p) hpq) :
-          ResidueFieldAtPrime R p →+*
-            IntermediateField.adjoin (ResidueFieldAtPrime R p) {β}) =
-          algebraMap (ResidueFieldAtPrime R p)
-            (IntermediateField.adjoin (ResidueFieldAtPrime R p) {β}) := by
+          Stacks.ResidueFieldAtPrime R p →+*
+            IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {β}) =
+          algebraMap (Stacks.ResidueFieldAtPrime R p)
+            (IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {β}) := by
   classical
-  set K := ResidueFieldAtPrime R p
+  set K := Stacks.ResidueFieldAtPrime R p
   set q₁ := Ideal.map (AdjoinRoot.of f) p
   set g := Polynomial.map (Ideal.Quotient.mk p) f with hg_def
   have hgmonic : g.Monic := hf.map _
@@ -459,7 +459,7 @@ public theorem exists_residueFieldEquiv_adjoin_of_monic_lift.{u, v}
   have hirr : Irreducible (Polynomial.map (algebraMap (R ⧸ p) K) g) := by
     rw [hm]
     exact minpoly.irreducible hβ
-  have hdg : IsDomain (AdjoinRoot g) := isDomain_adjoinRoot_of_monic K g hgmonic hirr
+  have hdg : IsDomain (AdjoinRoot g) := Stacks.isDomain_adjoinRoot_of_monic K g hgmonic hirr
   have : IsDomain ((R ⧸ p)[X] ⧸ Ideal.span {g}) := hdg
   have eAlg := AdjoinRoot.quotEquivQuotMap f p
   have hdAR : IsDomain (AdjoinRoot f ⧸ q₁) :=
@@ -478,11 +478,11 @@ public theorem exists_residueFieldEquiv_adjoin_of_monic_lift.{u, v}
       exact map_zero _
     exact Ideal.Quotient.eq_zero_iff_mem.mp (hinj (h2.trans (map_zero _).symm))
   refine ⟨hq, hpq, ?_⟩
-  let := (adjoinRootFracHom K g).toAlgebra
+  let := (Stacks.adjoinRootFracHom K g).toAlgebra
   have : IsFractionRing (AdjoinRoot g) (AdjoinRoot (Polynomial.map (algebraMap (R ⧸ p) K) g)) :=
-    isFractionRing_adjoinRootFrac K g hgmonic hirr
+    Stacks.isFractionRing_adjoinRootFrac K g hgmonic hirr
   let e : (AdjoinRoot f ⧸ q₁) ≃+* AdjoinRoot g := eAlg.toRingEquiv
-  let Φ₁ : ResidueFieldAtPrime (AdjoinRoot f) q₁
+  let Φ₁ : Stacks.ResidueFieldAtPrime (AdjoinRoot f) q₁
       ≃+* AdjoinRoot (Polynomial.map (algebraMap (R ⧸ p) K) g) :=
     IsFractionRing.ringEquivOfRingEquiv e
   let Φ₂ : AdjoinRoot (Polynomial.map (algebraMap (R ⧸ p) K) g)
@@ -491,9 +491,9 @@ public theorem exists_residueFieldEquiv_adjoin_of_monic_lift.{u, v}
   refine ⟨Φ₁.trans Φ₂, ?_⟩
   have hΦ₂ : ∀ d : K, Φ₂ (algebraMap K (AdjoinRoot (Polynomial.map (algebraMap (R ⧸ p) K) g)) d)
       = algebraMap K (IntermediateField.adjoin K {β}) d :=
-    adjoinRootEquivAdjoin_transport_commutes β hβ _ hm
+    Stacks.adjoinRootEquivAdjoin_transport_commutes β hβ _ hm
   have hΦ₁ : ∀ a : AdjoinRoot f ⧸ q₁,
-      Φ₁ (algebraMap (AdjoinRoot f ⧸ q₁) (ResidueFieldAtPrime (AdjoinRoot f) q₁) a)
+      Φ₁ (algebraMap (AdjoinRoot f ⧸ q₁) (Stacks.ResidueFieldAtPrime (AdjoinRoot f) q₁) a)
         = algebraMap (AdjoinRoot g) (AdjoinRoot (Polynomial.map (algebraMap (R ⧸ p) K) g)) (e a) :=
     fun a => IsFractionRing.ringEquivOfRingEquiv_algebraMap e a
   apply IsLocalization.ringHom_ext (nonZeroDivisors (R ⧸ p))
@@ -502,36 +502,36 @@ public theorem exists_residueFieldEquiv_adjoin_of_monic_lift.{u, v}
   have hres : algebraMap (R ⧸ p) K (Ideal.Quotient.mk p c) = algebraMap R K c := rfl
   simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     RingEquiv.coe_trans, Function.comp_apply]
-  rw [hres, inducedResidueMap_algebraMap, hΦ₁ (Ideal.Quotient.mk q₁ (AdjoinRoot.of f c)),
+  rw [hres, Stacks.inducedResidueMap_algebraMap, hΦ₁ (Ideal.Quotient.mk q₁ (AdjoinRoot.of f c)),
     show e (Ideal.Quotient.mk q₁ (AdjoinRoot.of f c)) = AdjoinRoot.of g (Ideal.Quotient.mk p c)
       from hcomm c,
     show algebraMap (AdjoinRoot g) (AdjoinRoot (Polynomial.map (algebraMap (R ⧸ p) K) g))
         (AdjoinRoot.of g (Ideal.Quotient.mk p c))
-      = adjoinRootFracHom K g (AdjoinRoot.of g (Ideal.Quotient.mk p c)) from rfl,
-    adjoinRootFracHom_of]
+      = Stacks.adjoinRootFracHom K g (AdjoinRoot.of g (Ideal.Quotient.mk p c)) from rfl,
+    Stacks.adjoinRootFracHom_of]
   exact hΦ₂ _
 
 /-- **Monogenic step.** For any `α : L` there is a finite free `φ₁ : R →+* S₁` such that
 `pS₁` is prime and lies over `p`, and the induced residue field extension `κ(pS₁) / κ(p)` is
 `κ(p)`-isomorphic to the simple subextension `κ(p)⟮α⟯` of `L`. -/
-public theorem exists_isFiniteFree_residueField_equiv_adjoin.{u, v}
+public theorem _root_.Stacks.exists_isFiniteFree_residueField_equiv_adjoin.{u, v}
     (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
-    (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-    [Module.Finite (ResidueFieldAtPrime R p) L]
+    (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+    [Module.Finite (Stacks.ResidueFieldAtPrime R p) L]
     (α : L) :
     ∃ (S₁ : Type u) (_ : CommRing S₁) (φ₁ : R →+* S₁),
-      IsFiniteFree φ₁ ∧
+      Stacks.IsFiniteFree φ₁ ∧
       ∃ (_ : (Ideal.map φ₁ p).IsPrime) (hpq : p = (Ideal.map φ₁ p).comap φ₁),
-        ∃ (Φ : ResidueFieldAtPrime S₁ (Ideal.map φ₁ p) ≃+*
-            IntermediateField.adjoin (ResidueFieldAtPrime R p) {α}),
-          (Φ.toRingHom.comp (inducedResidueMap φ₁ p (Ideal.map φ₁ p) hpq) :
-            ResidueFieldAtPrime R p →+*
-              IntermediateField.adjoin (ResidueFieldAtPrime R p) {α}) =
-            algebraMap (ResidueFieldAtPrime R p)
-              (IntermediateField.adjoin (ResidueFieldAtPrime R p) {α}) := by
-  obtain ⟨β, f, hf, hadj, hfm⟩ := exists_monic_lift_minpoly R p L α
-  obtain ⟨hq, hpq, Φ, hΦ⟩ := exists_residueFieldEquiv_adjoin_of_monic_lift R p L β f hf hfm
-  refine ⟨AdjoinRoot f, inferInstance, AdjoinRoot.of f, isFiniteFree_adjoinRoot_of R f hf,
+        ∃ (Φ : Stacks.ResidueFieldAtPrime S₁ (Ideal.map φ₁ p) ≃+*
+            IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {α}),
+          (Φ.toRingHom.comp (Stacks.inducedResidueMap φ₁ p (Ideal.map φ₁ p) hpq) :
+            Stacks.ResidueFieldAtPrime R p →+*
+              IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {α}) =
+            algebraMap (Stacks.ResidueFieldAtPrime R p)
+              (IntermediateField.adjoin (Stacks.ResidueFieldAtPrime R p) {α}) := by
+  obtain ⟨β, f, hf, hadj, hfm⟩ := Stacks.exists_monic_lift_minpoly R p L α
+  obtain ⟨hq, hpq, Φ, hΦ⟩ := Stacks.exists_residueFieldEquiv_adjoin_of_monic_lift R p L β f hf hfm
+  refine ⟨AdjoinRoot f, inferInstance, AdjoinRoot.of f, Stacks.isFiniteFree_adjoinRoot_of R f hf,
     hq, hpq, ?_⟩
   rw [← hadj]
   exact ⟨Φ, hΦ⟩
@@ -565,76 +565,76 @@ whose simple subextension `L' = κ(p)⟮α⟯` has degree at least `2` over `κ(
 transport the `L'`-algebra structure of `L` to a `κ(pS₁)`-algebra structure along that
 isomorphism, and apply the induction hypothesis at `[L : L'] = [L : κ(p)] / [L' : κ(p)] < d`.
 Composing the two finite free maps gives the witness for `(R, p, L)`. -/
-public theorem exists_finiteFree_residueFieldEquiv_of_finrank_eq.{u, v} (d : ℕ) :
+public theorem _root_.Stacks.exists_finiteFree_residueFieldEquiv_of_finrank_eq.{u, v} (d : ℕ) :
     ∀ (R : Type u) [CommRing R] (p : Ideal R) [p.IsPrime]
-      (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-      [Module.Finite (ResidueFieldAtPrime R p) L],
-      Module.finrank (ResidueFieldAtPrime R p) L = d → Stacks07NEConcl R p L := by
+      (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+      [Module.Finite (Stacks.ResidueFieldAtPrime R p) L],
+      Module.finrank (Stacks.ResidueFieldAtPrime R p) L = d → Stacks.Stacks07NEConcl R p L := by
   induction d using Nat.strong_induction_on with
   | _ d IH =>
     intro R _ p _ L _ _ _ hdim
     by_cases hle : d ≤ 1
-    · exact exists_isFiniteFree_residueFieldEquiv_of_finrank_le_one R p L (by rwa [hdim])
+    · exact Stacks.exists_isFiniteFree_residueFieldEquiv_of_finrank_le_one R p L (by rwa [hdim])
     · push Not at hle
-      set K := ResidueFieldAtPrime R p
+      set K := Stacks.ResidueFieldAtPrime R p
       obtain ⟨α, hL'rank2⟩ :=
         Stacks.Flatness.FiniteFreeResidueExtension.exists_two_le_finrank_adjoin K L
           (by rw [hdim]; omega)
-      obtain ⟨S₁, _, φ₁, hff₁, hq₁, hpq₁, Φ₁, hΦ₁⟩ := exists_isFiniteFree_residueField_equiv_adjoin
+      obtain ⟨S₁, _, φ₁, hff₁, hq₁, hpq₁, Φ₁, hΦ₁⟩ := Stacks.exists_isFiniteFree_residueField_equiv_adjoin
         R p L α
       set q₁ := Ideal.map φ₁ p
       set L' := IntermediateField.adjoin K {α}
-      obtain ⟨Φc, hΦc⟩ : ∃ Φ : ResidueFieldAtPrime S₁ q₁ ≃+* L',
-          Φ.toRingHom.comp (inducedResidueMap φ₁ p q₁ hpq₁) = algebraMap K L' :=
+      obtain ⟨Φc, hΦc⟩ : ∃ Φ : Stacks.ResidueFieldAtPrime S₁ q₁ ≃+* L',
+          Φ.toRingHom.comp (Stacks.inducedResidueMap φ₁ p q₁ hpq₁) = algebraMap K L' :=
         ⟨_, hΦ₁⟩
       clear hΦ₁
-      let algκq₁L' : Algebra (ResidueFieldAtPrime S₁ q₁) L' := Φc.toRingHom.toAlgebra
-      let algκq₁ : Algebra (ResidueFieldAtPrime S₁ q₁) L :=
+      let algκq₁L' : Algebra (Stacks.ResidueFieldAtPrime S₁ q₁) L' := Φc.toRingHom.toAlgebra
+      let algκq₁ : Algebra (Stacks.ResidueFieldAtPrime S₁ q₁) L :=
         ((algebraMap L' L).comp Φc.toRingHom).toAlgebra
-      have halgmap : (algebraMap (ResidueFieldAtPrime S₁ q₁) L)
+      have halgmap : (algebraMap (Stacks.ResidueFieldAtPrime S₁ q₁) L)
           = (algebraMap L' L).comp Φc.toRingHom := rfl
-      have : IsScalarTower (ResidueFieldAtPrime S₁ q₁) L' L :=
+      have : IsScalarTower (Stacks.ResidueFieldAtPrime S₁ q₁) L' L :=
         IsScalarTower.of_algebraMap_eq fun _ => rfl
       have : Module.Finite L' L := Module.Finite.right K L' L
-      have hbijΦ₁ : Function.Bijective (algebraMap (ResidueFieldAtPrime S₁ q₁) L') :=
+      have hbijΦ₁ : Function.Bijective (algebraMap (Stacks.ResidueFieldAtPrime S₁ q₁) L') :=
         Φc.bijective
-      have : Module.Finite (ResidueFieldAtPrime S₁ q₁) L' :=
+      have : Module.Finite (Stacks.ResidueFieldAtPrime S₁ q₁) L' :=
         Module.Finite.of_surjective
-          (Algebra.linearMap (ResidueFieldAtPrime S₁ q₁) L') hbijΦ₁.surjective
-      have : Module.Finite (ResidueFieldAtPrime S₁ q₁) L :=
+          (Algebra.linearMap (Stacks.ResidueFieldAtPrime S₁ q₁) L') hbijΦ₁.surjective
+      have : Module.Finite (Stacks.ResidueFieldAtPrime S₁ q₁) L :=
         Module.Finite.trans L' L
-      have hrankL'1 : Module.finrank (ResidueFieldAtPrime S₁ q₁) L' = 1 := by
+      have hrankL'1 : Module.finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L' = 1 := by
         rw [← (AlgEquiv.ofBijective (Algebra.ofId _ L') hbijΦ₁).toLinearEquiv.finrank_eq,
           Module.finrank_self]
-      have : Module.Free (ResidueFieldAtPrime S₁ q₁) L' := Module.Free.of_divisionRing _ _
+      have : Module.Free (Stacks.ResidueFieldAtPrime S₁ q₁) L' := Module.Free.of_divisionRing _ _
       have : Module.Free L' L := Module.Free.of_divisionRing _ _
       have : Module.Free K L' := Module.Free.of_divisionRing _ _
-      have hmul_new : Module.finrank (ResidueFieldAtPrime S₁ q₁) L' *
-          Module.finrank L' L = Module.finrank (ResidueFieldAtPrime S₁ q₁) L :=
-        Module.finrank_mul_finrank (ResidueFieldAtPrime S₁ q₁) L' L
+      have hmul_new : Module.finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L' *
+          Module.finrank L' L = Module.finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L :=
+        Module.finrank_mul_finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L' L
       have hmul_old : Module.finrank K L' * Module.finrank L' L = Module.finrank K L :=
         Module.finrank_mul_finrank K L' L
-      have hnewrank : Module.finrank (ResidueFieldAtPrime S₁ q₁) L = Module.finrank L' L := by
+      have hnewrank : Module.finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L = Module.finrank L' L := by
         rw [← hmul_new, hrankL'1, one_mul]
-      have hdrop : Module.finrank (ResidueFieldAtPrime S₁ q₁) L < d := by
+      have hdrop : Module.finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L < d := by
         have hbound : 2 * Module.finrank L' L ≤ d := by
           rw [← hdim, ← hmul_old]
           exact Nat.mul_le_mul_right _ hL'rank2
         have hpos : 0 < Module.finrank L' L := Module.finrank_pos
         rw [hnewrank]; omega
       obtain ⟨S, _, φ₂, hff₂, hq₂, hpq₂, Φ₂, hΦ₂⟩ :=
-        IH (Module.finrank (ResidueFieldAtPrime S₁ q₁) L) hdrop S₁ q₁ L rfl
-      refine ⟨S, inferInstance, φ₂.comp φ₁, isFiniteFree_comp φ₁ φ₂ hff₁ hff₂, ?_⟩
+        IH (Module.finrank (Stacks.ResidueFieldAtPrime S₁ q₁) L) hdrop S₁ q₁ L rfl
+      refine ⟨S, inferInstance, φ₂.comp φ₁, Stacks.isFiniteFree_comp φ₁ φ₂ hff₁ hff₂, ?_⟩
       -- The ideal must be rewritten in a `have`, not in the goal: the goal's
       -- `ResidueFieldAtPrime S (Ideal.map (φ₂.comp φ₁) p)` carries a proof argument depending on
       -- the bound primality witness, so `rw [← Ideal.map_map]` has no type-correct motive.
       have key : ∃ (_ : (Ideal.map φ₂ q₁).IsPrime)
           (hpq : p = Ideal.comap (φ₂.comp φ₁) (Ideal.map φ₂ q₁)),
-          ∃ Φ : ResidueFieldAtPrime S (Ideal.map φ₂ q₁) ≃+* L,
-            Φ.toRingHom.comp (inducedResidueMap (φ₂.comp φ₁) p (Ideal.map φ₂ q₁) hpq)
-              = algebraMap (ResidueFieldAtPrime R p) L := by
+          ∃ Φ : Stacks.ResidueFieldAtPrime S (Ideal.map φ₂ q₁) ≃+* L,
+            Φ.toRingHom.comp (Stacks.inducedResidueMap (φ₂.comp φ₁) p (Ideal.map φ₂ q₁) hpq)
+              = algebraMap (Stacks.ResidueFieldAtPrime R p) L := by
         refine ⟨hq₂, by rw [← Ideal.comap_comap, ← hpq₂, ← hpq₁], Φ₂, ?_⟩
-        rw [inducedResidueMap_comp φ₁ φ₂ p q₁ _ hpq₁ hpq₂, ← RingHom.comp_assoc, hΦ₂, halgmap,
+        rw [Stacks.inducedResidueMap_comp φ₁ φ₂ p q₁ _ hpq₁ hpq₂, ← RingHom.comp_assoc, hΦ₂, halgmap,
           RingHom.comp_assoc, hΦc]
         exact (IsScalarTower.algebraMap_eq K L' L).symm
       rwa [show Ideal.map φ₂ q₁ = Ideal.map (φ₂.comp φ₁) p from Ideal.map_map φ₁ φ₂] at key
@@ -648,18 +648,18 @@ field extension `L / κ(p)`, there exist a commutative ring `S` and a finite fre
   there is a ring isomorphism `Φ : κ(q) ≃+* L` whose composite with the induced map
   `κ(p) → κ(q)` equals the structure map `κ(p) → L`. -/
 @[stacks 07NE, sga "3 V 4.1.2" "finite K/k case"]
-theorem exists_isFiniteFree_residueField_equiv.{u, v}
+theorem _root_.Stacks.exists_isFiniteFree_residueField_equiv.{u, v}
     (R : Type u) [CommRing R] (p : Ideal R) [hp : p.IsPrime]
-    (L : Type v) [Field L] [Algebra (ResidueFieldAtPrime R p) L]
-    [Module.Finite (ResidueFieldAtPrime R p) L] :
+    (L : Type v) [Field L] [Algebra (Stacks.ResidueFieldAtPrime R p) L]
+    [Module.Finite (Stacks.ResidueFieldAtPrime R p) L] :
     ∃ (S : Type u) (_ : CommRing S) (φ : R →+* S),
-      IsFiniteFree φ ∧
+      Stacks.IsFiniteFree φ ∧
       ∃ (_ : (Ideal.map φ p).IsPrime) (hpq : p = (Ideal.map φ p).comap φ),
-        ∃ (Φ : ResidueFieldAtPrime S (Ideal.map φ p) ≃+* L),
-          (Φ.toRingHom.comp (inducedResidueMap φ p (Ideal.map φ p) hpq) :
-            ResidueFieldAtPrime R p →+* L) = algebraMap (ResidueFieldAtPrime R p) L :=
-  exists_finiteFree_residueFieldEquiv_of_finrank_eq
-    (Module.finrank (ResidueFieldAtPrime R p) L) R p L rfl
+        ∃ (Φ : Stacks.ResidueFieldAtPrime S (Ideal.map φ p) ≃+* L),
+          (Φ.toRingHom.comp (Stacks.inducedResidueMap φ p (Ideal.map φ p) hpq) :
+            Stacks.ResidueFieldAtPrime R p →+* L) = algebraMap (Stacks.ResidueFieldAtPrime R p) L :=
+  Stacks.exists_finiteFree_residueFieldEquiv_of_finrank_eq
+    (Module.finrank (Stacks.ResidueFieldAtPrime R p) L) R p L rfl
 
 /-! ### Realizing an arbitrary residue field extension by a flat local ring map
 
@@ -684,7 +684,7 @@ variable {A : Type w} [CommRing A] [IsLocalRing A] {F : Type w} [Field F]
 commutes with the structure maps and is compatible with the embeddings into `F`. Flatness is not
 required of a morphism: flatness of every stage over `A` is part of `GoodLift`, and the colimit
 engine needs only locality of the transition maps. -/
-private structure Hom (g h : GoodLift A F) : Type w where
+private structure _root_.Stacks.GoodLift.Hom (g h : Stacks.GoodLift A F) : Type w where
   /-- the underlying ring map of carriers -/
   ψ : g.carrier →+* h.carrier
   /-- the ring map is local -/
@@ -698,13 +698,13 @@ private structure Hom (g h : GoodLift A F) : Type w where
 
 /-- Two morphisms of good lifts with the same underlying ring map are equal: all other fields
 are propositions. -/
-private theorem Hom.ext' {g h : GoodLift A F} {f₁ f₂ : Hom g h} (H : f₁.ψ = f₂.ψ) :
+private theorem _root_.Stacks.GoodLift.Hom.ext' {g h : Stacks.GoodLift A F} {f₁ f₂ : Stacks.GoodLift.Hom g h} (H : f₁.ψ = f₂.ψ) :
     f₁ = f₂ := by
   cases f₁; cases f₂; subst H; rfl
 
 /-- Good lifts of `A` towards `F` form a category, with `GoodLift.Hom` for its morphisms. -/
-@[instance_reducible] private def category : Category.{w} (GoodLift A F) where
-  Hom g h := Hom g h
+@[instance_reducible] private def _root_.Stacks.GoodLift.category : Category.{w} (Stacks.GoodLift A F) where
+  Hom g h := Stacks.GoodLift.Hom g h
   id g :=
     { ψ := RingHom.id g.carrier
       isLocal := ⟨fun _ ha => ha⟩
@@ -721,11 +721,11 @@ private theorem Hom.ext' {g h : GoodLift A F} {f₁ f₂ : Hom g h} (H : f₁.ψ
         have := f₁.isLocal; have := f₂.isLocal
         rw [IsLocalRing.ResidueField.map_comp f₁.ψ f₂.ψ, ← RingHom.comp_assoc, f₂.ιcomp,
           f₁.ιcomp] }
-  id_comp _ := Hom.ext' (RingHom.comp_id _)
-  comp_id _ := Hom.ext' (RingHom.id_comp _)
-  assoc _ _ _ := Hom.ext' (RingHom.comp_assoc _ _ _).symm
+  id_comp _ := Stacks.GoodLift.Hom.ext' (RingHom.comp_id _)
+  comp_id _ := Stacks.GoodLift.Hom.ext' (RingHom.id_comp _)
+  assoc _ _ _ := Stacks.GoodLift.Hom.ext' (RingHom.comp_assoc _ _ _).symm
 
-attribute [local instance] category
+attribute [local instance] Stacks.GoodLift.category
 
 /-- **Recognizing a morphism of good lifts on an exhausting family.** Let `ψ` be a ring map
 `g.carrier →+* h.carrier` whose composite with a family of morphisms `p i : l i ⟶ g` is the
@@ -736,10 +736,10 @@ This is what makes the colimit descent one lemma: the maximal-ideal and structur
 hold already at a single index, by `Ideal.map_map` and associativity, while locality and the
 compatibility with the residue embeddings are clauses about elements, so for an element coming
 from the index `i` they are the corresponding clauses for `p i` and `q i`. -/
-private def Hom.ofExhaustive {I : Type*} {l : I → GoodLift A F} {g h : GoodLift A F}
-    (p : ∀ i, Hom (l i) g) (q : ∀ i, Hom (l i) h) (ψ : g.carrier →+* h.carrier)
+private def _root_.Stacks.GoodLift.Hom.ofExhaustive {I : Type*} {l : I → Stacks.GoodLift A F} {g h : Stacks.GoodLift A F}
+    (p : ∀ i, Stacks.GoodLift.Hom (l i) g) (q : ∀ i, Stacks.GoodLift.Hom (l i) h) (ψ : g.carrier →+* h.carrier)
     (hfac : ∀ i, ψ.comp (p i).ψ = (q i).ψ) (hexh : ∀ z : g.carrier, ∃ i x, (p i).ψ x = z)
-    (i₀ : I) : Hom g h where
+    (i₀ : I) : Stacks.GoodLift.Hom g h where
   ψ := ψ
   isLocal := by
     refine ⟨fun z hz => ?_⟩
@@ -767,27 +767,27 @@ private def Hom.ofExhaustive {I : Type*} {l : I → GoodLift A F} {g h : GoodLif
     rw [show ψ ((p i).ψ y) = (q i).ψ y from DFunLike.congr_fun (hfac i) y, hq, hp]
 
 /-- A morphism of good lifts enlarges the subfield of `F` cut out by the residue embedding. -/
-private theorem range_ι_subset {g h : GoodLift A F} (f : Hom g h) :
+private theorem _root_.Stacks.GoodLift.range_ι_subset {g h : Stacks.GoodLift A F} (f : Stacks.GoodLift.Hom g h) :
     Set.range g.ι ⊆ Set.range h.ι := by
   rintro x ⟨y, rfl⟩
   refine ⟨@ResidueField.map _ _ _ _ _ _ f.ψ f.isLocal y, ?_⟩
   simpa using DFunLike.congr_fun f.ιcomp y
 
 /-- Isomorphic good lifts cut out the same subfield of `F`. -/
-private theorem range_ι_eq_of_iso {g h : GoodLift A F} (e : g ≅ h) :
+private theorem _root_.Stacks.GoodLift.range_ι_eq_of_iso {g h : Stacks.GoodLift A F} (e : g ≅ h) :
     Set.range g.ι = Set.range h.ι :=
-  Set.Subset.antisymm (range_ι_subset e.hom) (range_ι_subset e.inv)
+  Set.Subset.antisymm (Stacks.GoodLift.range_ι_subset e.hom) (Stacks.GoodLift.range_ι_subset e.inv)
 
 /-- **Colimits of directed systems of good lifts.** A functor from a directed nonempty preorder
 to good lifts has a colimit: its carrier is the colimit ring of the carriers, by the engine
 `goodLift_colimit_chosen_noflat`, and a family of morphisms out of the stages descends to it by
 `GoodLift.Hom.ofExhaustive`. -/
-private theorem hasColimit_of_directed {I : Type w} [Preorder I] [IsDirected I (· ≤ ·)]
-    [Nonempty I] (D : I ⥤ GoodLift A F) : HasColimit D := by
+private theorem _root_.Stacks.GoodLift.hasColimit_of_directed {I : Type w} [Preorder I] [IsDirected I (· ≤ ·)]
+    [Nonempty I] (D : I ⥤ Stacks.GoodLift A F) : HasColimit D := by
   classical
   obtain ⟨i₀⟩ := ‹Nonempty I›
   obtain ⟨ub, s, hsl, hcoc, hmax, hphi, hiota, hexh, huniv⟩ :=
-    goodLift_colimit_chosen_noflat (fun i => D.obj i)
+    Stacks.goodLift_colimit_chosen_noflat (fun i => D.obj i)
       (fun i j hij => (D.map (homOfLE hij)).ψ)
       (fun i => by rw [show homOfLE (le_refl i) = 𝟙 i from rfl, D.map_id]; rfl)
       (fun i j k hij hjk => by
@@ -796,61 +796,61 @@ private theorem hasColimit_of_directed {I : Type w} [Preorder I] [IsDirected I (
       (fun i j hij => (D.map (homOfLE hij)).isLocal)
       (fun i j hij => (D.map (homOfLE hij)).φcomp)
       (fun i j hij => (D.map (homOfLE hij)).ιcomp)
-  let leg (i : I) : Hom (D.obj i) ub :=
+  let leg (i : I) : Stacks.GoodLift.Hom (D.obj i) ub :=
     { ψ := s i, isLocal := hsl i, maxeq := hmax i, φcomp := hphi i, ιcomp := hiota i }
   let cc : Cocone D :=
     { pt := ub
       ι :=
         { app := leg
-          naturality := fun i j f => Hom.ext' (by
+          naturality := fun i j f => Stacks.GoodLift.Hom.ext' (by
             change (s j).comp ((D.map f).ψ) = (RingHom.id ub.carrier).comp (s i)
             rw [RingHom.id_comp]
             exact hcoc i j (leOfHom f)) } }
-  have key : ∀ sc : Cocone D, ∃ m : Hom ub sc.pt, ∀ i, m.ψ.comp (s i) = (sc.ι.app i).ψ := by
+  have key : ∀ sc : Cocone D, ∃ m : Stacks.GoodLift.Hom ub sc.pt, ∀ i, m.ψ.comp (s i) = (sc.ι.app i).ψ := by
     intro sc
     obtain ⟨ψ, hψ⟩ := huniv sc.pt.carrier (fun i => (sc.ι.app i).ψ)
-      (fun i j hij => congrArg Hom.ψ (sc.w (homOfLE hij)))
-    exact ⟨Hom.ofExhaustive leg (fun i => sc.ι.app i) ψ hψ hexh i₀, hψ⟩
+      (fun i j hij => congrArg Stacks.GoodLift.Hom.ψ (sc.w (homOfLE hij)))
+    exact ⟨Stacks.GoodLift.Hom.ofExhaustive leg (fun i => sc.ι.app i) ψ hψ hexh i₀, hψ⟩
   exact ⟨⟨cc,
     { desc := fun sc => (key sc).choose
-      fac := fun sc i => Hom.ext' ((key sc).choose_spec i)
-      uniq := fun sc m hm => Hom.ext' (RingHom.ext fun z => by
+      fac := fun sc i => Stacks.GoodLift.Hom.ext' ((key sc).choose_spec i)
+      uniq := fun sc m hm => Stacks.GoodLift.Hom.ext' (RingHom.ext fun z => by
         obtain ⟨i, x, rfl⟩ := hexh z
         exact DFunLike.congr_fun
-          ((congrArg Hom.ψ (hm i)).trans ((key sc).choose_spec i).symm) x) }⟩⟩
+          ((congrArg Stacks.GoodLift.Hom.ψ (hm i)).trans ((key sc).choose_spec i).symm) x) }⟩⟩
 
 /-- Good lifts admit the colimits needed to iterate a successor structure over a well-ordered
 type: colimits of the shapes `Set.Iio j` for a successor limit `j`, and of the shape `J`. -/
-private theorem hasIterationOfShape (J : Type w) [LinearOrder J] [OrderBot J] :
-    HasIterationOfShape J (GoodLift A F) := by
+private theorem _root_.Stacks.GoodLift.hasIterationOfShape (J : Type w) [LinearOrder J] [OrderBot J] :
+    HasIterationOfShape J (Stacks.GoodLift A F) := by
   have : Nonempty J := ⟨⊥⟩
   constructor
   · intro j hj
     have : Nonempty (Set.Iio j) := ⟨⟨_, (not_isMin_iff.mp hj.not_isMin).choose_spec⟩⟩
-    exact ⟨fun D => hasColimit_of_directed D⟩
-  · exact ⟨fun D => hasColimit_of_directed D⟩
+    exact ⟨fun D => Stacks.GoodLift.hasColimit_of_directed D⟩
+  · exact ⟨fun D => Stacks.GoodLift.hasColimit_of_directed D⟩
 
 /-- **One monogenic step, as a successor.** Every good lift admits a morphism to a good lift
 which, unless its residue embedding was already onto `F`, cuts out a strictly larger subfield of
 `F`: adjoin an element of `F` outside the range (`goodLift_monogenic_step`). -/
-private theorem exists_step (g : GoodLift A F) :
-    ∃ (h : GoodLift A F) (_ : Hom g h),
+private theorem _root_.Stacks.GoodLift.exists_step (g : Stacks.GoodLift A F) :
+    ∃ (h : Stacks.GoodLift A F) (_ : Stacks.GoodLift.Hom g h),
       ¬ Function.Surjective g.ι → Set.range g.ι ⊂ Set.range h.ι := by
   classical
   by_cases hs : Function.Surjective g.ι
   · exact ⟨g, 𝟙 g, fun h => absurd hs h⟩
   · obtain ⟨α, hα⟩ : ∃ α : F, α ∉ Set.range g.ι :=
       (Set.ne_univ_iff_exists_notMem _).1 fun he => hs (Set.range_eq_univ.1 he)
-    obtain ⟨h, m, hm, -, mmax, mφ, mι, hcov⟩ := goodLift_monogenic_step g α
-    let f : Hom g h := { ψ := m, isLocal := hm, maxeq := mmax, φcomp := mφ, ιcomp := mι }
-    exact ⟨h, f, fun _ => (Set.ssubset_iff_of_subset (range_ι_subset f)).2 ⟨α, hcov, hα⟩⟩
+    obtain ⟨h, m, hm, -, mmax, mφ, mι, hcov⟩ := Stacks.goodLift_monogenic_step g α
+    let f : Stacks.GoodLift.Hom g h := { ψ := m, isLocal := hm, maxeq := mmax, φcomp := mφ, ιcomp := mι }
+    exact ⟨h, f, fun _ => (Set.ssubset_iff_of_subset (Stacks.GoodLift.range_ι_subset f)).2 ⟨α, hcov, hα⟩⟩
 
 /-- The successor structure on good lifts: adjoin one missing element of `F` at each step,
 starting from `A` itself. -/
-private noncomputable def succStruct : SuccStruct (GoodLift A F) where
-  X₀ := goodLift_trivial A F
-  succ g := (exists_step g).choose
-  toSucc g := (exists_step g).choose_spec.choose
+private noncomputable def _root_.Stacks.GoodLift.succStruct : SuccStruct (Stacks.GoodLift A F) where
+  X₀ := Stacks.goodLift_trivial A F
+  succ g := (Stacks.GoodLift.exists_step g).choose
+  toSucc g := (Stacks.GoodLift.exists_step g).choose_spec.choose
 
 /-- **The transfinite assembly.** For a local ring `A` and a field extension `F` of its residue
 field there is a good lift of `A` towards `F` whose residue embedding is onto `F`, i.e. a flat
@@ -861,8 +861,8 @@ of `F` one at a time by `exists_step` (i.e. `goodLift_monogenic_step`), taking t
 `hasColimit_of_directed` at limit stages; the tower is the iteration of `succStruct` over an
 index type longer than `Set F`, so some stage's residue embedding is already onto. -/
 @[ega "0 10.3.1.4" "terminal ring B=A_γ", sga "3 V 4.1.2"]
-private theorem exists_surjective_ι :
-    ∃ g : GoodLift A F, Function.Surjective g.ι := by
+private theorem _root_.Stacks.GoodLift.exists_surjective_ι :
+    ∃ g : Stacks.GoodLift A F, Function.Surjective g.ι := by
   classical
   by_contra hcon
   simp only [not_exists] at hcon
@@ -871,15 +871,15 @@ private theorem exists_surjective_ι :
     rw [Ordinal.nonempty_toType_iff]
     simpa [Cardinal.ord_eq_zero] using (lt_of_le_of_lt zero_le (Order.lt_succ _)).ne'
   let : OrderBot κ.ord.ToType := WellFoundedLT.toOrderBot κ.ord.ToType
-  have := hasIterationOfShape (A := A) (F := F) κ.ord.ToType
-  set Φ := succStruct (A := A) (F := F)
+  have := Stacks.GoodLift.hasIterationOfShape (A := A) (F := F) κ.ord.ToType
+  set Φ := Stacks.GoodLift.succStruct (A := A) (F := F)
   have hmono : StrictMono fun j => Set.range ((Φ.iterationFunctor κ.ord.ToType).obj j).ι := by
     intro j j' hjj'
     have hlt : Set.range ((Φ.iterationFunctor κ.ord.ToType).obj j).ι
         ⊂ Set.range ((Φ.iterationFunctor κ.ord.ToType).obj (Order.succ j)).ι := by
-      rw [range_ι_eq_of_iso (Φ.iterationFunctorObjSuccIso j (not_isMax_iff.mpr ⟨j', hjj'⟩))]
-      exact (exists_step _).choose_spec.choose_spec (hcon _)
-    exact lt_of_lt_of_le hlt (range_ι_subset
+      rw [Stacks.GoodLift.range_ι_eq_of_iso (Φ.iterationFunctorObjSuccIso j (not_isMax_iff.mpr ⟨j', hjj'⟩))]
+      exact (Stacks.GoodLift.exists_step _).choose_spec.choose_spec (hcon _)
+    exact lt_of_lt_of_le hlt (Stacks.GoodLift.range_ι_subset
       ((Φ.iterationFunctor κ.ord.ToType).map (homOfLE (Order.succ_le_of_lt hjj'))))
   have h1 : Cardinal.mk κ.ord.ToType ≤ Cardinal.mk (Set F) :=
     Cardinal.mk_le_of_injective hmono.injective
@@ -895,20 +895,20 @@ ring-map form: for a local ring `A` and a ring map `kmap : ResidueField A →+* 
 there is a flat local `A`-algebra `A'` with `𝔪_{A'} = 𝔪_A A'` whose residue field is
 `F`-isomorphic over `kmap`. -/
 @[ega "0 10.3.1" "partial", ega "III 4.3.4" "partial"]
-private theorem exists_flat_of_residueFieldHom (A : Type w) [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.exists_flat_of_residueFieldHom (A : Type w) [CommRing A] [IsLocalRing A]
     (F : Type w) [Field F] (kmap : ResidueField A →+* F) :
     ∃ (A' : Type w) (_ : CommRing A') (_ : IsLocalRing A') (φ : A →+* A') (hφ : IsLocalHom φ),
       φ.Flat ∧ maximalIdeal A' = Ideal.map φ (maximalIdeal A) ∧
       ∃ σ : ResidueField A' ≃+* F,
         (σ : ResidueField A' →+* F).comp (@ResidueField.map A A' _ _ _ _ φ hφ) = kmap := by
   let : Algebra (ResidueField A) F := kmap.toAlgebra
-  obtain ⟨g, hsurj⟩ := GoodLift.exists_surjective_ι (A := A) (F := F)
+  obtain ⟨g, hsurj⟩ := Stacks.GoodLift.exists_surjective_ι (A := A) (F := F)
   exact ⟨g.carrier, g.commRing, g.isLocalRing, g.φ, g.hφ, g.flat, g.maxeq,
     RingEquiv.ofBijective g.ι ⟨g.ι.injective, hsurj⟩,
     g.hι.trans (RingHom.algebraMap_toAlgebra kmap)⟩
 
 /-- The residue field map of a ring isomorphism of local rings cancels that of its inverse. -/
-private theorem residueField_map_comp_map_symm {A B : Type*} [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.residueField_map_comp_map_symm {A B : Type*} [CommRing A] [IsLocalRing A]
     [CommRing B] [IsLocalRing B] (e : A ≃+* B) :
     (ResidueField.map (e : A →+* B)).comp (ResidueField.map (e.symm : B →+* A))
       = RingHom.id (ResidueField B) := by
@@ -923,7 +923,7 @@ construction over `ULift.{v} A` and `ULift.{u} F` and transport the conclusion b
 `IsLocalRing.map_ringEquiv_maximalIdeal` and the residue embedding by the cancellation
 `residueField_map_comp_map_symm`. -/
 @[ega "0 10.3.1" "partial", sga "3 V 4.1.2"]
-private theorem exists_flat_of_residueFieldHom' (A : Type u) [CommRing A] [IsLocalRing A]
+private theorem _root_.Stacks.exists_flat_of_residueFieldHom' (A : Type u) [CommRing A] [IsLocalRing A]
     (F : Type v) [Field F] (kmap : ResidueField A →+* F) :
     ∃ (A' : Type max u v) (_ : CommRing A') (_ : IsLocalRing A') (φ : A →+* A')
       (hφ : IsLocalHom φ),
@@ -934,7 +934,7 @@ private theorem exists_flat_of_residueFieldHom' (A : Type u) [CommRing A] [IsLoc
   let f : ULift.{u} F ≃+* F := ULift.ringEquiv
   have : IsLocalRing (ULift.{v} A) := e.symm.isLocalRing
   obtain ⟨A', cA', lA', φ, hφ, hflat, hmax, σ, hσ⟩ :=
-    exists_flat_of_residueFieldHom (ULift.{v} A) (ULift.{u} F)
+    Stacks.exists_flat_of_residueFieldHom (ULift.{v} A) (ULift.{u} F)
       ((f.symm : F →+* ULift.{u} F).comp
         (kmap.comp (ResidueField.map (e : ULift.{v} A →+* A))))
   have := hφ
@@ -945,7 +945,7 @@ private theorem exists_flat_of_residueFieldHom' (A : Type u) [CommRing A] [IsLoc
     exact hmax
   · refine RingHom.ext fun x => ?_
     have h := DFunLike.congr_fun hσ (ResidueField.map (e.symm : A →+* ULift.{v} A) x)
-    have hc := DFunLike.congr_fun (residueField_map_comp_map_symm e) x
+    have hc := DFunLike.congr_fun (Stacks.residueField_map_comp_map_symm e) x
     simp only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply,
       RingEquiv.coe_toRingHom] at h hc
     simp only [RingEquiv.coe_trans, RingHom.coe_comp, Function.comp_apply, RingEquiv.coe_toRingHom,
@@ -962,7 +962,7 @@ flatness, `𝔪' = 𝔪 R'` as `Ideal.map`, and `k' ≅ K` as an extension of `k
 `v = u`. See the module docstring.",
   sga "3 V 4.1.2" "first assertion",
   ega "0 10.3.1" "flat local ext, k'≅K", ega "III 4.3.4" "partial"]
-theorem IsLocalRing.exists_flat_residueField_algEquiv (R : Type u) [CommRing R]
+theorem _root_.Stacks.IsLocalRing.exists_flat_residueField_algEquiv (R : Type u) [CommRing R]
     [IsLocalRing R] (K : Type v) [Field K] [Algebra (ResidueField R) K] :
     ∃ (R' : Type (max u v)) (_ : CommRing R') (_ : Algebra R R') (_ : IsLocalRing R')
       (_ : IsLocalHom (algebraMap R R')),
@@ -970,7 +970,7 @@ theorem IsLocalRing.exists_flat_residueField_algEquiv (R : Type u) [CommRing R]
       (maximalIdeal R).map (algebraMap R R') = maximalIdeal R' ∧
       Nonempty (ResidueField R' ≃ₐ[ResidueField R] K) := by
   obtain ⟨R', cR', lR', φ, hφ, hflat, hmax, σ, hσ⟩ :=
-    exists_flat_of_residueFieldHom' R K (algebraMap (ResidueField R) K)
+    Stacks.exists_flat_of_residueFieldHom' R K (algebraMap (ResidueField R) K)
   have := hφ
   let : Algebra R R' := φ.toAlgebra
   have hAM : algebraMap R R' = φ := RingHom.algebraMap_toAlgebra φ

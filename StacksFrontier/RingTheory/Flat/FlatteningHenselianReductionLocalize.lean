@@ -28,11 +28,13 @@ contraction.
 * [Stacks Project, Tag 05PG](https://stacks.math.columbia.edu/tag/05PG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 /-- Let `f' : X' → Y'` be the localization of a ring map `f : X → Y`. For a prime `P` of `Y`
 missing the inverted submonoid, the contraction along `f'` of the extension of `P` is the
@@ -70,8 +72,9 @@ theorem disjoint_algebraMapSubmonoid_primeCompl {R B : Type*} [CommRing R] [Comm
 end IsLocalization
 
 namespace Module.CompleteDevissage.Points
+open scoped _root_.Module
 
-open IsLocalization
+open IsLocalization _root_.IsLocalization
 
 section Localize
 
@@ -194,3 +197,4 @@ end Transport
 end Module.CompleteDevissage.Points
 
 end
+end Stacks

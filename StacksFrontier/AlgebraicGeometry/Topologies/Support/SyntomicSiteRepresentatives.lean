@@ -38,7 +38,8 @@ the corresponding statement for a big fppf site, whose hypotheses are different.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u w
 
@@ -46,8 +47,8 @@ universe u w
 private theorem CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent.map
     {C : Type*} [Category C] {D : Type*} [Category D] {U : C}
     {E : PreZeroHypercover.{w} U} {F : PreZeroHypercover.{w} U}
-    (h : E.CombinatoriallyEquivalent F) (G : C ⥤ D) :
-    (E.map G).CombinatoriallyEquivalent (F.map G) := by
+    (h : (CombinatoriallyEquivalent E F)) (G : C ⥤ D) :
+    (CombinatoriallyEquivalent (E.map G) (F.map G)) := by
   obtain ⟨⟨α, hα, eα⟩, ⟨β, hβ, eβ⟩⟩ := h
   refine ⟨⟨α, fun i => congrArg G.obj (hα i), fun i => ?_⟩,
     ⟨β, fun i => congrArg G.obj (hβ i), fun i => ?_⟩⟩
@@ -55,10 +56,11 @@ private theorem CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent.map
   · simp [PreZeroHypercover.map, eβ i, eqToHom_map]
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Precomposing the members of a syntomic covering with isomorphisms gives a syntomic
 covering. -/
-theorem IsSyntomicCovering.iso_comp {T : Scheme.{u}} {I : Type*} {X Y : I → Scheme.{u}}
+theorem IsSyntomicCovering.iso_comp {T : AlgebraicGeometry.Scheme.{u}} {I : Type*} {X Y : I → AlgebraicGeometry.Scheme.{u}}
     {f : ∀ i, X i ⟶ T} (hf : IsSyntomicCovering X f) (e : ∀ i, Y i ≅ X i) :
     IsSyntomicCovering Y (fun i => (e i).hom ≫ f i) := by
   refine ⟨fun i => MorphismProperty.comp_mem (@Syntomic) _ _
@@ -71,7 +73,7 @@ theorem IsSyntomicCovering.iso_comp {T : Scheme.{u}} {I : Type*} {X Y : I → Sc
 
 /-- Shrinking a syntomic covering family to its presieve of arrows leaves a syntomic
 covering family. -/
-private lemma isSyntomicCovering_shrink {T : Scheme.{u}}
+private lemma isSyntomicCovering_shrink {T : AlgebraicGeometry.Scheme.{u}}
     (U : PreZeroHypercover.{w} T)
     (hU : IsSyntomicCovering U.X U.f) :
     IsSyntomicCovering U.shrink.X U.shrink.f := by
@@ -87,7 +89,7 @@ private lemma isSyntomicCovering_shrink {T : Scheme.{u}}
 
 /-- If every source of a family is isomorphic to a site object, the same holds after
 shrinking. -/
-private lemma shrink_source_iso {B : BigSyntomicSite.{u}} {T : Scheme.{u}}
+private lemma shrink_source_iso {B : BigSyntomicSite.{u}} {T : AlgebraicGeometry.Scheme.{u}}
     {U : PreZeroHypercover.{w} T}
     (hrep : ∀ i, ∃ V : B.category, Nonempty (U.X i ≅ B.inclusion.obj V))
     (i : U.shrink.I₀) :
@@ -98,9 +100,9 @@ private lemma shrink_source_iso {B : BigSyntomicSite.{u}} {T : Scheme.{u}}
   exact ⟨V, ⟨(eqToIso hX.symm) ≪≫ e⟩⟩
 
 /-- A covering family is tautologically equivalent to its shrinking. -/
-private lemma tautologicallyEquivalent_shrink {S : Scheme.{u}}
+private lemma tautologicallyEquivalent_shrink {S : AlgebraicGeometry.Scheme.{u}}
     (E : PreZeroHypercover.{w} S) :
-    PreZeroHypercover.TautologicallyEquivalent E E.shrink := by
+    CategoryTheory.PreZeroHypercover.TautologicallyEquivalent E E.shrink := by
   constructor
   · refine ⟨E.toShrink.s₀, fun i => ⟨Iso.refl _, ?_⟩⟩
     simpa [PreZeroHypercover.toShrink] using E.toShrink.w₀ i
@@ -118,7 +120,7 @@ public theorem BigSyntomicSite.exists_isCovering_tautologicallyEquivalent_of_sou
     (hrep : ∀ i, ∃ V : B.category, Nonempty (U.X i ≅ B.inclusion.obj V)) :
     ∃ V : PreZeroHypercover.{u + 1} T,
       B.IsCovering ⟨T, V⟩ ∧
-        PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
+        CategoryTheory.PreZeroHypercover.TautologicallyEquivalent U (V.map B.inclusion) := by
   classical
   let S := U.shrink
   choose X hX using shrink_source_iso hrep
@@ -127,16 +129,17 @@ public theorem BigSyntomicSite.exists_isCovering_tautologicallyEquivalent_of_sou
     { I₀ := S.I₀
       X := X
       f := fun i => ⟨(e i).inv ≫ S.f i⟩ }
-  have hSW : PreZeroHypercover.TautologicallyEquivalent S (W.map B.inclusion) :=
+  have hSW : CategoryTheory.PreZeroHypercover.TautologicallyEquivalent S (W.map B.inclusion) :=
     ⟨⟨id, fun i => ⟨e i, (e i).hom_inv_id_assoc _⟩⟩, ⟨id, fun i => ⟨(e i).symm, rfl⟩⟩⟩
   obtain ⟨W', hW'cover, ht, hcomb⟩ := B.has_coveringRepresentative ⟨T, W⟩
     ((isSyntomicCovering_shrink U hU).iso_comp fun i => (e i).symm)
   cases ht
-  change PreZeroHypercover.CombinatoriallyEquivalent W W'.2 at hcomb
-  exact ⟨W'.2, hW'cover, PreZeroHypercover.tautologicallyEquivalent_trans _ _ _
-    (PreZeroHypercover.tautologicallyEquivalent_trans _ _ _
+  change CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent W W'.2 at hcomb
+  exact ⟨W'.2, hW'cover, CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans _ _ _
+    (CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_trans _ _ _
       (tautologicallyEquivalent_shrink U) hSW)
-    (PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent _ _
+    (CategoryTheory.PreZeroHypercover.tautologicallyEquivalent_of_combinatoriallyEquivalent _ _
       (hcomb.map B.inclusion))⟩
 
 end AlgebraicGeometry
+end Stacks

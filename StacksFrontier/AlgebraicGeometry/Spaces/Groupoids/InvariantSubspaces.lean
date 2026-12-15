@@ -54,15 +54,17 @@ the source base change, following the order in which the source states them.
 * [Stacks Project, Tag 044F](https://stacks.math.columbia.edu/tag/044F)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
+variable {site : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
 /-- **Stacks 044F, part (1).** An open subspace of the object space of a groupoid in algebraic
@@ -97,3 +99,4 @@ noncomputable abbrev IsInvariantMonomorphism (G : GroupoidInAlgebraicSpaces site
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 end
+end Stacks

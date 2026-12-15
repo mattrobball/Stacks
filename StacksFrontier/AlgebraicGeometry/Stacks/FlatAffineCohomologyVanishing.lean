@@ -52,18 +52,20 @@ site by Stacks 03F3.
 * [Stacks Project, Tag 0H14](https://stacks.math.columbia.edu/tag/0H14)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Derived global sections on the flat-fppf site are additive.** Global sections are
@@ -86,7 +88,7 @@ flat-fppf site. -/
 theorem isZero_derivedGlobalSectionsOnFlatSite_restriction
     (K : DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) AddCommGrpCat.{u + 1}))
     (hK : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       IsZero ((derivedSectionsFppf B S hS 𝒳 x).obj K)) :
     IsZero ((derivedGlobalSectionsOnFlatSite B S hS 𝒳).obj
       ((Stacks.Cohomology.DerivedLowerShriek.derivedAbelianRestriction.{u + 1}
@@ -112,7 +114,7 @@ over it (Tag 0DD8 convention, equal to cohomology of the slice site by Tag 03F3)
 theorem isZero_cohomology_of_isZero_derivedSectionsFppf_flatAffine
     (K : DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) AddCommGrpCat.{u + 1}))
     (hK : ∀ x : 𝒳.val.val.obj, flatObject B S hS 𝒳.val x →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj x)) →
       IsZero ((derivedSectionsFppf B S hS 𝒳 x).obj K))
     (i : ℤ) :
     IsZero ((DerivedCategory.homologyFunctor AddCommGrpCat.{u + 1} i).obj
@@ -124,3 +126,4 @@ theorem isZero_cohomology_of_isZero_derivedSectionsFppf_flatAffine
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

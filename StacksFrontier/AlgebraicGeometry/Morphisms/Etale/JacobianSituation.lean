@@ -47,11 +47,13 @@ because the equations lie in it.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A polynomial quotient with a specified prime at which the Jacobian of its equations has rank
 equal to the number of variables. -/
@@ -81,14 +83,14 @@ public def equationIdeal (S : FullRankJacobianSituation R n m) :
   Ideal.span (Set.range S.equations)
 
 /-- The closed subscheme of affine space cut out by the equations. -/
-public abbrev zeroScheme (S : FullRankJacobianSituation R n m) : Scheme.{u} :=
-  Spec (.of (MvPolynomial (Fin n) R ⧸ S.equationIdeal))
+public abbrev zeroScheme (S : FullRankJacobianSituation R n m) : AlgebraicGeometry.Scheme.{u} :=
+  AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) R ⧸ S.equationIdeal))
 
 /-- The canonical immersion into affine `n`-space, represented here by the polynomial spectrum
 identified with affine space over `Spec R`. -/
 public def inclusion (S : FullRankJacobianSituation R n m) :
-    S.zeroScheme ⟶ Spec (.of (MvPolynomial (Fin n) R)) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk S.equationIdeal))
+    S.zeroScheme ⟶ AlgebraicGeometry.Spec (.of (MvPolynomial (Fin n) R)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk S.equationIdeal))
 
 /-- The point of the quotient scheme corresponding to the selected prime. -/
 public def point (S : FullRankJacobianSituation R n m) : S.zeroScheme := by
@@ -100,11 +102,12 @@ public def point (S : FullRankJacobianSituation R n m) : S.zeroScheme := by
 
 /-- The canonical morphism from the polynomial quotient to the base. -/
 public def over (S : FullRankJacobianSituation R n m) :
-    S.zeroScheme ⟶ Spec (.of R) :=
-  Spec.map (CommRingCat.ofHom (algebraMap R (MvPolynomial (Fin n) R ⧸ S.equationIdeal)))
+    S.zeroScheme ⟶ AlgebraicGeometry.Spec (.of R) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R (MvPolynomial (Fin n) R ⧸ S.equationIdeal)))
 
 end FullRankJacobianSituation
 
 end AlgebraicGeometry
 
 end
+end Stacks

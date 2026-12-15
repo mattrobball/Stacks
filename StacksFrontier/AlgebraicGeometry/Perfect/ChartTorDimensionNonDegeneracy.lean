@@ -42,11 +42,13 @@ vacuous.
 * [The Stacks Project, Example 36.35.2 (0DI1)](https://stacks.math.columbia.edu/tag/0DI1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -64,13 +66,13 @@ Tor-dimension half of
 `AlgebraicGeometry.isPerfectRelativeTo_dualNumberResidueComplex_and_not_isPerfect`. -/
 public theorem not_isZero_and_chartHasFiniteTorDimension_dualNumberResidueComplex
     (k : Type u) [Field k]
-    (U : Opens (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace
+    (U : Opens (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of k)).toRingedSpace
       (dualNumberStructureMap k).base).carrier)
-    (hU : IsAffineOpen (X := Spec (CommRingCat.of (DualNumber k))) U) :
+    (hU : AlgebraicGeometry.IsAffineOpen (X := AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))) U) :
     ¬ IsZero (dualNumberResidueComplex k) ∧
       Scheme.Hom.ChartHasFiniteTorDimension (dualNumberStructureMap k)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of k)).toRingedSpace
             (dualNumberStructureMap k).base))
         (dualNumberResidueComplex k) U :=
   ⟨not_isZero_dualNumberResidueComplex k,
@@ -84,12 +86,13 @@ public theorem not_isZero_and_chartHasFiniteTorDimension_top_dualNumberResidueCo
     ¬ IsZero (dualNumberResidueComplex k) ∧
       Scheme.Hom.ChartHasFiniteTorDimension (dualNumberStructureMap k)
         (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-          (RingedSpace.inverseImage (Spec (CommRingCat.of k)).toRingedSpace
+          (RingedSpace.inverseImage (AlgebraicGeometry.Spec (CommRingCat.of k)).toRingedSpace
             (dualNumberStructureMap k).base))
         (dualNumberResidueComplex k) ⊤ :=
   not_isZero_and_chartHasFiniteTorDimension_dualNumberResidueComplex k ⊤
-    (isAffineOpen_top (Spec (CommRingCat.of (DualNumber k))))
+    (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))))
 
 end AlgebraicGeometry
 
 end
+end Stacks

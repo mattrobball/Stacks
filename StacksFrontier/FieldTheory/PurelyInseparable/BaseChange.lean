@@ -63,30 +63,30 @@ The identification `K' = (k' ⊗[k] K)_red` is stated for the canonical map
 
 /-- There is a commutative square of field extensions `k → k' → K'`, `k → K → K'` with `k'/k`
 and `K'/K` finite purely inseparable and `K'/k'` separably generated. -/
-def Stacks04KMConclusion (k K : Type) [Field k] [Field K] [Algebra k K] : Prop :=
+def _root_.Stacks.Stacks04KMConclusion (k K : Type) [Field k] [Field K] [Algebra k K] : Prop :=
   ∃ (k' K' : Type) (_ : Field k') (_ : Field K')
     (_ : Algebra k k') (_ : Algebra k' K') (_ : Algebra K K'),
     (algebraMap k' K').comp (algebraMap k k') = (algebraMap K K').comp (algebraMap k K) ∧
     (IsPurelyInseparable k k' ∧ Module.Finite k k') ∧
     (IsPurelyInseparable K K' ∧ Module.Finite K K') ∧
-    SeparablyGenerated k' K'
+    Stacks.SeparablyGenerated k' K'
 
 /-- If `K/k` is separably generated, then `Stacks04KMConclusion k K` holds, with `k' = k` and
 `K' = K`. -/
-theorem separablyGeneratedSquare_of_separablyGenerated
+theorem _root_.Stacks.separablyGeneratedSquare_of_separablyGenerated
     (k K : Type) [Field k] [Field K] [Algebra k K]
-    (h : SeparablyGenerated k K) : Stacks04KMConclusion k K := by
+    (h : Stacks.SeparablyGenerated k K) : Stacks.Stacks04KMConclusion k K := by
   refine ⟨k, K, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, ?_, ⟨inferInstance, inferInstance⟩, ⟨inferInstance, inferInstance⟩, h⟩
   ext x; simp
 
 /-- If the base field `k` is perfect and `K/k` is finitely generated, then
 `Stacks04KMConclusion k K` holds, with `k' = k` and `K' = K`. -/
-theorem exists_purelyInseparable_separablyGenerated_of_perfectField
+theorem _root_.Stacks.exists_purelyInseparable_separablyGenerated_of_perfectField
     (k K : Type) [Field k] [Field K] [Algebra k K] [PerfectField k]
-    (hfg : (⊤ : IntermediateField k K).FG) : Stacks04KMConclusion k K := by
+    (hfg : (⊤ : IntermediateField k K).FG) : Stacks.Stacks04KMConclusion k K := by
   have hess : Algebra.EssFiniteType k K := IntermediateField.fg_top_iff.mp hfg
-  apply separablyGeneratedSquare_of_separablyGenerated
+  apply Stacks.separablyGeneratedSquare_of_separablyGenerated
   obtain ⟨s, hbasis, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k K
   refine ⟨s, ((↑) : s → K), hbasis, ?_⟩
   rwa [show Set.range ((↑) : s → K) = (s : Set K) from Subtype.range_coe]
@@ -94,7 +94,7 @@ theorem exists_purelyInseparable_separablyGenerated_of_perfectField
 /-- Let `K/k` be finitely generated, and let `k → kp → Kp`, `k → K → Kp` be a commutative square
 of fields in which `Kp` is generated over `K` by the image of `kp`. Then `Kp/kp` is essentially
 of finite type. -/
-theorem finite_descent_essFiniteType
+theorem _root_.Stacks.finite_descent_essFiniteType
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (hfg : (⊤ : IntermediateField k K).FG)
     (kp Kp : Type) [Field kp] [Field Kp]
@@ -142,7 +142,7 @@ theorem finite_descent_essFiniteType
 
 /-- If `Kp/K` is purely inseparable, then for every finite `T ⊆ Kp` the extension `K⟮T⟯/K` is
 finite and purely inseparable. -/
-theorem finite_descent_adjoin_finite_pi
+theorem _root_.Stacks.finite_descent_adjoin_finite_pi
     {K Kp : Type} [Field K] [Field Kp] [Algebra K Kp]
     (p : ℕ) [ExpChar K p]
     (hKi : IsPurelyInseparable K Kp) (T : Finset Kp) :
@@ -159,7 +159,7 @@ theorem finite_descent_adjoin_finite_pi
 
 /-- Finitely many elements of `adjoin K (range (algebraMap kp Kp))` all lie in
 `adjoin K ↑T` for a single finite `T ⊆ range (algebraMap kp Kp)`. -/
-theorem finite_descent_exists_finset_range
+theorem _root_.Stacks.finite_descent_exists_finset_range
     {K Kp : Type} [Field K] [Field Kp] [Algebra K Kp]
     {kp : Type} [Field kp] [Algebra kp Kp]
     (Δ : Finset Kp)
@@ -189,7 +189,7 @@ theorem finite_descent_exists_finset_range
 /-- The structure map `algebraMap kp Kp` restricts to a ring homomorphism between
 the descended intermediate fields `adjoin k C → adjoin K T`, provided it maps
 `adjoin k C` into `adjoin K T`. -/
-def finite_descent_inclusionHom
+def _root_.Stacks.finite_descent_inclusionHom
     {k K kp Kp : Type} [Field k] [Field K] [Field kp] [Field Kp]
     [Algebra k kp] [Algebra kp Kp] [Algebra K Kp]
     (C : Set kp) (T : Set Kp)
@@ -203,7 +203,7 @@ def finite_descent_inclusionHom
 
 /-- In a commutative square `k → kp → Kp`, `k → K → Kp`, if `algebraMap kp Kp` sends every
 element of a finite set `C ⊆ kp` into `K⟮T⟯`, then it sends all of `k⟮C⟯` into `K⟮T⟯`. -/
-theorem finite_descent_core_adjoin_subset
+theorem _root_.Stacks.finite_descent_core_adjoin_subset
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (kp Kp : Type) [Field kp] [Field Kp]
     [Algebra k kp] [Algebra kp Kp] [Algebra K Kp]
@@ -229,7 +229,7 @@ theorem finite_descent_core_adjoin_subset
 `T ⊆ Kp` be finite sets such that `algebraMap kp Kp` maps `k₁ := k⟮C⟯` into `K₁ := K⟮T⟯`. If
 `k₁/k` and `K₁/K` are finite purely inseparable and `K₁/k₁` is separably generated for the
 induced algebra structure, then `Stacks04KMConclusion k K` holds. -/
-theorem finite_descent_core_conclusion
+theorem _root_.Stacks.finite_descent_core_conclusion
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (p : ℕ) [ExpChar k p] [ExpChar K p]
     (kp Kp : Type) [Field kp] [Field Kp]
@@ -243,20 +243,20 @@ theorem finite_descent_core_conclusion
     (hk1pi : IsPurelyInseparable k (IntermediateField.adjoin k (↑C : Set kp)))
     (hK1fin : Module.Finite K (IntermediateField.adjoin K (↑T : Set Kp)))
     (hK1pi : IsPurelyInseparable K (IntermediateField.adjoin K (↑T : Set Kp)))
-    (hsgK1 : @SeparablyGenerated (IntermediateField.adjoin k (↑C : Set kp))
+    (hsgK1 : @Stacks.SeparablyGenerated (IntermediateField.adjoin k (↑C : Set kp))
         (IntermediateField.adjoin K (↑T : Set Kp)) _ _
-        (finite_descent_inclusionHom (↑C : Set kp) (↑T : Set Kp) hCT).toAlgebra) :
-    Stacks04KMConclusion k K := by
+        (Stacks.finite_descent_inclusionHom (↑C : Set kp) (↑T : Set Kp) hCT).toAlgebra) :
+    Stacks.Stacks04KMConclusion k K := by
   let : Algebra (IntermediateField.adjoin k (↑C : Set kp))
       (IntermediateField.adjoin K (↑T : Set Kp)) :=
-    (finite_descent_inclusionHom (↑C : Set kp) (↑T : Set Kp) hCT).toAlgebra
+    (Stacks.finite_descent_inclusionHom (↑C : Set kp) (↑T : Set Kp) hCT).toAlgebra
   refine ⟨_, _, inferInstance, inferInstance, inferInstance, _, inferInstance, ?_,
     ⟨hk1pi, hk1fin⟩, ⟨hK1pi, hK1fin⟩, hsgK1⟩
   exact RingHom.ext fun x => Subtype.ext (RingHom.congr_fun hcomm x)
 
 /-- If `Kp/K` is purely inseparable, then for every finite `T ⊆ Kp` the extension `K⟮T⟯/K` is
 essentially of finite type. -/
-theorem finite_descent_relative_essFiniteType
+theorem _root_.Stacks.finite_descent_relative_essFiniteType
     {K Kp : Type} [Field K] [Field Kp] [Algebra K Kp]
     (hKi : IsPurelyInseparable K Kp) (T : Finset Kp) :
     Algebra.EssFiniteType K (IntermediateField.adjoin K (↑T : Set Kp)) := by
@@ -273,7 +273,7 @@ theorem finite_descent_relative_essFiniteType
 
 /-- If `γ : M` is separable over `F` and `L` is an intermediate field of `M/F` contained in
 `F⟮γ⟯`, then `L/F` is separable. -/
-theorem isSeparable_subfield_of_le_adjoin_separable
+theorem _root_.Stacks.isSeparable_subfield_of_le_adjoin_separable
     (F M : Type) [Field F] [Field M] [Algebra F M]
     (γ : M) (hγ : IsSeparable F γ)
     (L : IntermediateField F M) (hL : L ≤ IntermediateField.adjoin F {γ}) :
@@ -300,7 +300,7 @@ theorem isSeparable_subfield_of_le_adjoin_separable
 image of `kp`. Then there are finite sets `C ⊆ kp` and `T ⊆ Kp` such that `algebraMap kp Kp`
 maps `k₁ := k⟮C⟯` into `K₁ := K⟮T⟯`, the extensions `k₁/k` and `K₁/K` are finite purely
 inseparable, and `K₁/k₁` is separably generated. -/
-theorem finite_descent_separablyGenerated
+theorem _root_.Stacks.finite_descent_separablyGenerated
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (p : ℕ) [ExpChar k p] [ExpChar K p]
     (hfg : (⊤ : IntermediateField k K).FG)
@@ -319,9 +319,9 @@ theorem finite_descent_separablyGenerated
       IsPurelyInseparable k (IntermediateField.adjoin k (↑C : Set kp)) ∧
       Module.Finite K (IntermediateField.adjoin K (↑T : Set Kp)) ∧
       IsPurelyInseparable K (IntermediateField.adjoin K (↑T : Set Kp)) ∧
-      @SeparablyGenerated (IntermediateField.adjoin k (↑C : Set kp))
+      @Stacks.SeparablyGenerated (IntermediateField.adjoin k (↑C : Set kp))
           (IntermediateField.adjoin K (↑T : Set Kp)) _ _
-          (finite_descent_inclusionHom (↑C : Set kp) (↑T : Set Kp) hCT).toAlgebra := by
+          (Stacks.finite_descent_inclusionHom (↑C : Set kp) (↑T : Set Kp) hCT).toAlgebra := by
   classical
   have base_mono : ∀ (G : Set Kp) (L L' : IntermediateField k kp), L ≤ L' →
       (IntermediateField.adjoin (↥L) G : Set Kp) ⊆ (IntermediateField.adjoin (↥L') G : Set Kp) := by
@@ -425,7 +425,7 @@ theorem finite_descent_separablyGenerated
   have hΔsγrange : ∀ x ∈ Δsγ,
       x ∈ IntermediateField.adjoin K (Set.range (algebraMap kp Kp)) := by
     intro x _; rw [hgen]; trivial
-  obtain ⟨T₀, hT₀range, hT₀mem⟩ := finite_descent_exists_finset_range Δsγ hΔsγrange
+  obtain ⟨T₀, hT₀range, hT₀mem⟩ := Stacks.finite_descent_exists_finset_range Δsγ hΔsγrange
   have hpre : ∀ w ∈ T₀, ∃ c : kp, algebraMap kp Kp c = w := fun w hw => hT₀range hw
   choose pre hpre' using hpre
   set Cpre : Finset kp := T₀.attach.image (fun w => pre w.val w.property) with hCpredef
@@ -467,18 +467,18 @@ theorem finite_descent_separablyGenerated
         Finset.subset_union_left) (hCwits y hy)
   have hCT : ∀ a ∈ IntermediateField.adjoin k (↑C' : Set kp),
       algebraMap kp Kp a ∈ IntermediateField.adjoin K (↑T : Set Kp) :=
-    finite_descent_core_adjoin_subset k K kp Kp hcomm C' T hfCT
-  obtain ⟨hk1fin, hk1pi⟩ := finite_descent_adjoin_finite_pi (K := k) (Kp := kp) p hki C'
-  obtain ⟨hK1fin, hK1pi⟩ := finite_descent_adjoin_finite_pi (K := K) (Kp := Kp) p hKi T
+    Stacks.finite_descent_core_adjoin_subset k K kp Kp hcomm C' T hfCT
+  obtain ⟨hk1fin, hk1pi⟩ := Stacks.finite_descent_adjoin_finite_pi (K := k) (Kp := kp) p hki C'
+  obtain ⟨hK1fin, hK1pi⟩ := Stacks.finite_descent_adjoin_finite_pi (K := K) (Kp := Kp) p hKi T
   refine ⟨C', T, hCT, hk1fin, hk1pi, hK1fin, hK1pi, ?_⟩
   let : Algebra (↥(IntermediateField.adjoin k (↑C' : Set kp)))
       (↥(IntermediateField.adjoin K (↑T : Set Kp))) :=
-    (finite_descent_inclusionHom (↑C' : Set kp) (↑T : Set Kp) hCT).toAlgebra
+    (Stacks.finite_descent_inclusionHom (↑C' : Set kp) (↑T : Set Kp) hCT).toAlgebra
   set k₁ : IntermediateField k kp := IntermediateField.adjoin k (↑C' : Set kp) with hk1def
   set K₁ : IntermediateField K Kp := IntermediateField.adjoin K (↑T : Set Kp) with hK1def
   set x : (↥s) → (↥K₁) := fun j => ⟨(j : Kp), hsT j.val j.property⟩ with hxdef
   let inst : Algebra (↥k₁) (↥K₁) :=
-    (finite_descent_inclusionHom (↑C' : Set kp) (↑T : Set Kp) hCT).toAlgebra
+    (Stacks.finite_descent_inclusionHom (↑C' : Set kp) (↑T : Set Kp) hCT).toAlgebra
   have hSep : Algebra.IsSeparable (IntermediateField.adjoin (↑k₁) (Set.range x)) ↑K₁ := by
     have halg : ∀ a : ↥k₁,
         ((algebraMap (↥k₁) (↥K₁) a : ↥K₁) : Kp) = algebraMap kp Kp (a : kp) := fun a => rfl
@@ -622,7 +622,7 @@ theorem finite_descent_separablyGenerated
     have hdvd : minpoly (↥F₁) γ' ∣ gpoly := minpoly.dvd (↥F₁) γ' hroot
     have hsepγ' : IsSeparable (↥F₁) γ' := hgpolysep.of_dvd hdvd
     have hSepTop : Algebra.IsSeparable (↥F₁) (⊤ : IntermediateField (↥F₁) (↥K₁)) :=
-      isSeparable_subfield_of_le_adjoin_separable (↥F₁) (↥K₁) γ' hsepγ' ⊤ hLtop
+      Stacks.isSeparable_subfield_of_le_adjoin_separable (↥F₁) (↥K₁) γ' hsepγ' ⊤ hLtop
     exact Algebra.IsSeparable.of_algHom (↥F₁) _
       (IntermediateField.topEquiv (F := ↥F₁) (E := ↥K₁)).symm.toAlgHom
   refine ⟨↥s, x, ?_, ?_⟩
@@ -643,7 +643,7 @@ theorem finite_descent_separablyGenerated
 `k → kp → Kp`, `k → K → Kp` be a commutative square of fields with `kp` perfect, `kp/k` and
 `Kp/K` purely inseparable, `Kp/kp` essentially of finite type and `Kp` generated over `K` by the
 image of `kp`. Then `Stacks04KMConclusion k K` holds. -/
-theorem finite_descent_core
+theorem _root_.Stacks.finite_descent_core
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (p : ℕ) [ExpChar k p]
     (hfg : (⊤ : IntermediateField k K).FG)
@@ -655,18 +655,18 @@ theorem finite_descent_core
     (hki : IsPurelyInseparable k kp)
     (hKi : IsPurelyInseparable K Kp)
     (hgen : IntermediateField.adjoin K (Set.range (algebraMap kp Kp)) = ⊤) :
-    Stacks04KMConclusion k K := by
+    Stacks.Stacks04KMConclusion k K := by
   have hExpK : ExpChar K p := expChar_of_injective_algebraMap (algebraMap k K).injective p
   obtain ⟨C, T, hCT, hk1fin, hk1pi, hK1fin, hK1pi, hsgK1⟩ :=
-    finite_descent_separablyGenerated k K p hfg kp Kp hcomm hki hKi hgen
-  exact finite_descent_core_conclusion k K p kp Kp hcomm C T hCT
+    Stacks.finite_descent_separablyGenerated k K p hfg kp Kp hcomm hki hKi hgen
+  exact Stacks.finite_descent_core_conclusion k K p kp Kp hcomm C T hCT
     hk1fin hk1pi hK1fin hK1pi hsgK1
 
 /-- Let `K/k` be finitely generated of exponential characteristic `p`, and let
 `k → kp → Kp`, `k → K → Kp` be a commutative square of fields with `kp` perfect, `kp/k` and
 `Kp/K` purely inseparable and `Kp` generated over `K` by the image of `kp`. Then
 `Stacks04KMConclusion k K` holds. -/
-theorem exists_finite_purelyInseparable_separablyGenerated_of_perfectField
+theorem _root_.Stacks.exists_finite_purelyInseparable_separablyGenerated_of_perfectField
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (p : ℕ) [ExpChar k p]
     (hfg : (⊤ : IntermediateField k K).FG)
@@ -678,17 +678,17 @@ theorem exists_finite_purelyInseparable_separablyGenerated_of_perfectField
     (hki : IsPurelyInseparable k kp)
     (hKi : IsPurelyInseparable K Kp)
     (hgen : IntermediateField.adjoin K (Set.range (algebraMap kp Kp)) = ⊤) :
-    Stacks04KMConclusion k K := by
+    Stacks.Stacks04KMConclusion k K := by
   have hess : Algebra.EssFiniteType kp Kp :=
-    finite_descent_essFiniteType k K hfg kp Kp hcomm hgen
-  exact finite_descent_core k K p hfg kp Kp hcomm hki hKi hgen
+    Stacks.finite_descent_essFiniteType k K hfg kp Kp hcomm hgen
+  exact Stacks.finite_descent_core k K p hfg kp Kp hcomm hki hKi hgen
 
 /-- If `k` has exponential characteristic `p` and `K/k` is finitely generated, then
 `Stacks04KMConclusion k K` holds. -/
-theorem exists_purelyInseparable_separablyGenerated_of_expChar
+theorem _root_.Stacks.exists_purelyInseparable_separablyGenerated_of_expChar
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (p : ℕ) [ExpChar k p]
-    (hfg : (⊤ : IntermediateField k K).FG) : Stacks04KMConclusion k K := by
+    (hfg : (⊤ : IntermediateField k K).FG) : Stacks.Stacks04KMConclusion k K := by
   have hExpK : ExpChar K p := expChar_of_injective_algebraMap (algebraMap k K).injective p
   let Ω := AlgebraicClosure K
   let kpIF : IntermediateField k Ω := perfectClosure k Ω
@@ -766,7 +766,7 @@ theorem exists_purelyInseparable_separablyGenerated_of_expChar
     rintro ⟨z, hz⟩ -
     obtain ⟨a, ha, haz⟩ := hKpC hz
     rwa [← (Subtype.ext haz : a = ⟨z, hz⟩)]
-  exact exists_finite_purelyInseparable_separablyGenerated_of_perfectField k K p hfg (↥kpIF) (↥KpIF)
+  exact Stacks.exists_finite_purelyInseparable_separablyGenerated_of_perfectField k K p hfg (↥kpIF) (↥KpIF)
     hcomm hki hKi hgen
 
 /-- Let `K/k` be a finitely generated field extension. Then there are fields `k'` and `K'` with
@@ -774,7 +774,7 @@ field homomorphisms `k → k'`, `k' → K'` and `K → K'` such that the square 
 commutes, `k'/k` and `K'/K` are finite purely inseparable, and `K'/k'` is separably generated.
 The commutativity of the square is the equality of the composites `k → k' → K'` and
 `k → K → K'` of `algebraMap`s. -/
-theorem exists_purelyInseparable_separablyGenerated_of_fg
+theorem _root_.Stacks.exists_purelyInseparable_separablyGenerated_of_fg
     (k K : Type) [Field k] [Field K] [Algebra k K]
     (hfg : (⊤ : IntermediateField k K).FG) :
     ∃ (k' K' : Type) (_ : Field k') (_ : Field K')
@@ -786,14 +786,14 @@ theorem exists_purelyInseparable_separablyGenerated_of_fg
       -- (2) `K'/K` finite purely inseparable
       (IsPurelyInseparable K K' ∧ Module.Finite K K') ∧
       -- (3) `K'/k'` separably generated
-      SeparablyGenerated k' K' := by
-  change Stacks04KMConclusion k K
+      Stacks.SeparablyGenerated k' K' := by
+  change Stacks.Stacks04KMConclusion k K
   obtain ⟨q, hq⟩ := ExpChar.exists k
   rcases hq with hq1 | hqp
   · have : CharZero k := charZero_of_expChar_one' k
-    exact exists_purelyInseparable_separablyGenerated_of_perfectField k K hfg
+    exact Stacks.exists_purelyInseparable_separablyGenerated_of_perfectField k K hfg
   · have : ExpChar k q := ExpChar.prime hqp
-    exact exists_purelyInseparable_separablyGenerated_of_expChar k K q hfg
+    exact Stacks.exists_purelyInseparable_separablyGenerated_of_expChar k K q hfg
 
 /-! ### Separability after a purely inseparable base change inside a perfect field -/
 
@@ -978,7 +978,7 @@ with `k'/k` and `K'/K` finite purely inseparable and `K'/k'` separable in the se
 [stacks, 030O](2), in which moreover `K'` is the compositum `k'K` and the canonical map
 `k' ⊗[k] K → K'` is surjective with kernel the nilradical, i.e. `K' = (k' ⊗[k] K)_red`. -/
 @[stacks 030R, ega "0 19.6.6"]
-public theorem exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType
+public theorem _root_.Stacks.exists_isPurelyInseparable_and_isTranscendentalSeparable_of_essFiniteType
     (k K Ω : Type*) [Field k] [Field K] [Field Ω] [Algebra k K] [Algebra k Ω] [Algebra K Ω]
     [IsScalarTower k K Ω] [PerfectField Ω] [Algebra.EssFiniteType k K] :
     ∃ (K' : IntermediateField K Ω) (k' : IntermediateField k ↥K'),

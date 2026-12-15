@@ -36,21 +36,24 @@ with `AlgebraicGeometry.IsNormal`, the normality of a *scheme*.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A morphism of schemes is normal at `x` if it is flat at `x` and its fibre over the image
 of `x` is geometrically normal at the point induced by `x`. -/
 @[stacks 0390 "part (1)", ega "IV 6.8.1"]
-public abbrev IsNormalAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
+public abbrev IsNormalAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) : Prop :=
   IsFlatAt f.toLRSHom.toShHom x ∧
     IsGeometricallyNormalAt (f.fiberToSpecResidueField (f x)) (f.asFiber x)
 
 /-- A morphism of schemes is normal if it is normal at every point of its source. -/
 @[stacks 0390 "part (2)", ega "IV 6.8.1"]
-public abbrev IsNormal {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop := ∀ x : X, IsNormalAt f x
+public abbrev IsNormal {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) : Prop := ∀ x : X, IsNormalAt f x
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

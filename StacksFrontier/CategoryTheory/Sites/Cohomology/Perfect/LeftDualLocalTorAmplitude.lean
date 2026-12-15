@@ -78,14 +78,16 @@ representative on the slice, by the direction of Stacks 08G1 which needs no inpu
 ## Provenance
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
-open ComplexShape (embeddingUpIntGE)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
+open _root_.ComplexShape (embeddingUpIntGE)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.DerivedMonoidal
 open Stacks.SheafOfModules.DerivedTensorProduct
@@ -240,3 +242,4 @@ theorem locallyHasFiniteTorDimension_of_exactPairing_of_isLE
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

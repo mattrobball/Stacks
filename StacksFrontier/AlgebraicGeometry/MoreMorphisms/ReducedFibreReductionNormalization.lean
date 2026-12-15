@@ -39,34 +39,36 @@ normalization of `W` itself.
 * [Stacks Project, Tag 035Q](https://stacks.math.columbia.edu/tag/035Q)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A closed immersion whose kernel ideal sheaf is the nilradical is the reduction.** The
 universal property of closed immersions lifts it to the reduction, and that lift is an
 isomorphism because the two closed immersions have the same kernel. No reducedness of the
 source is assumed; it follows. -/
-theorem exists_iso_nilradical_subscheme_of_ker_eq_nilradical {Z W : Scheme.{u}} (ρ : Z ⟶ W)
-    [IsClosedImmersion ρ] (hρ : ρ.ker = W.nilradical) :
+theorem exists_iso_nilradical_subscheme_of_ker_eq_nilradical {Z W : AlgebraicGeometry.Scheme.{u}} (ρ : Z ⟶ W)
+    [AlgebraicGeometry.IsClosedImmersion ρ] (hρ : ρ.ker = W.nilradical) :
     ∃ e : Z ≅ W.nilradical.subscheme, e.hom ≫ W.nilradical.subschemeι = ρ := by
   have hker : W.nilradical.subschemeι.ker = ρ.ker := by
-    rw [Scheme.IdealSheafData.ker_subschemeι, hρ]
-  have _ := IsClosedImmersion.isIso_lift W.nilradical.subschemeι ρ hker
-  exact ⟨asIso (IsClosedImmersion.lift W.nilradical.subschemeι ρ hker.le),
-    IsClosedImmersion.lift_fac _ _ hker.le⟩
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, hρ]
+  have _ := AlgebraicGeometry.IsClosedImmersion.isIso_lift W.nilradical.subschemeι ρ hker
+  exact ⟨asIso (AlgebraicGeometry.IsClosedImmersion.lift W.nilradical.subschemeι ρ hker.le),
+    AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ hker.le⟩
 
 /-- A dense open smooth over the base transports along an isomorphism of the source. -/
-private theorem exists_dense_open_smooth_of_iso {Z Z' T : Scheme.{u}} (e : Z ≅ Z') (r : Z' ⟶ T)
-    {U : Z.Opens} (hU : Dense (U : Set Z)) (hsm : Smooth (U.ι ≫ e.hom ≫ r)) :
-    ∃ V : Z'.Opens, Dense (V : Set Z') ∧ Smooth (V.ι ≫ r) := by
-  refine ⟨e.inv ⁻¹ᵁ U, hU.preimage (Scheme.homeoOfIso e.symm).isOpenMap, ?_⟩
+private theorem exists_dense_open_smooth_of_iso {Z Z' T : AlgebraicGeometry.Scheme.{u}} (e : Z ≅ Z') (r : Z' ⟶ T)
+    {U : Z.Opens} (hU : Dense (U : Set Z)) (hsm : AlgebraicGeometry.Smooth (U.ι ≫ e.hom ≫ r)) :
+    ∃ V : Z'.Opens, Dense (V : Set Z') ∧ AlgebraicGeometry.Smooth (V.ι ≫ r) := by
+  refine ⟨e.inv ⁻¹ᵁ U, hU.preimage (AlgebraicGeometry.Scheme.homeoOfIso e.symm).isOpenMap, ?_⟩
   have h : (e.inv ∣_ U) ≫ U.ι ≫ e.hom ≫ r = (e.inv ⁻¹ᵁ U).ι ≫ r := by
-    rw [← Category.assoc, morphismRestrict_ι, Category.assoc, Iso.inv_hom_id_assoc]
+    rw [← Category.assoc, AlgebraicGeometry.morphismRestrict_ι, Category.assoc, Iso.inv_hom_id_assoc]
   rw [← h]
   exact MorphismProperty.comp_mem _ _ _ inferInstance hsm
 
@@ -81,23 +83,23 @@ The reduction is identified with `W.nilradical.subscheme` by
 which `AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction` compares the
 normalization of `W` with the normalization of its reduction. -/
 theorem exists_dense_open_smooth_normalization_of_ker_eq_nilradical {k : Type u} [Field k]
-    {W : Scheme.{u}} (q : W ⟶ Spec (.of k)) [LocallyOfFiniteType q]
+    {W : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType q]
     (hW : ∀ U : W.Opens, IsCompact (U : Set W) → (irreducibleComponents U).Finite)
-    {Z : Scheme.{u}} (ρ : Z ⟶ W) [IsClosedImmersion ρ] (hρ : ρ.ker = W.nilradical)
-    (U : Z.Opens) (hU : Dense (U : Set Z)) (hsm : Smooth (U.ι ≫ ρ ≫ q)) :
-    ∃ V : (W.normalizationScheme hW).Opens, Dense (V : Set (W.normalizationScheme hW)) ∧
-      Smooth (V.ι ≫ W.normalization hW ≫ q) := by
+    {Z : AlgebraicGeometry.Scheme.{u}} (ρ : Z ⟶ W) [AlgebraicGeometry.IsClosedImmersion ρ] (hρ : ρ.ker = W.nilradical)
+    (U : Z.Opens) (hU : Dense (U : Set Z)) (hsm : AlgebraicGeometry.Smooth (U.ι ≫ ρ ≫ q)) :
+    ∃ V : ((AlgebraicGeometry.Scheme.normalizationScheme W hW)).Opens, Dense (V : Set ((AlgebraicGeometry.Scheme.normalizationScheme W hW))) ∧
+      AlgebraicGeometry.Smooth (V.ι ≫ (AlgebraicGeometry.Scheme.normalization W hW) ≫ q) := by
   obtain ⟨e, he⟩ := exists_iso_nilradical_subscheme_of_ker_eq_nilradical ρ hρ
-  have _ : IsReduced W.nilradical.subscheme := isReduced_nilradical_subscheme W
-  have _ : LocallyOfFiniteType (W.nilradical.subschemeι ≫ q) := inferInstance
+  have _ : AlgebraicGeometry.IsReduced W.nilradical.subscheme := isReduced_nilradical_subscheme W
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (W.nilradical.subschemeι ≫ q) := inferInstance
   obtain ⟨U₁, hU₁, hsm₁⟩ := exists_dense_open_smooth_of_iso e (W.nilradical.subschemeι ≫ q) hU
     (by rw [← Category.assoc e.hom, he]; exact hsm)
   obtain ⟨V₁, hV₁, hsmV₁⟩ := exists_dense_open_smooth_normalization
-    (W.nilradical.subschemeι ≫ q) (W.finite_irreducibleComponents_reduction hW) U₁ hU₁ hsm₁
-  obtain ⟨e', he'⟩ := W.exists_normalizationScheme_iso_reduction hW
-  refine exists_dense_open_smooth_of_iso e'.symm (W.normalization hW ≫ q) hV₁ ?_
-  rw [show (e'.symm.hom ≫ W.normalization hW ≫ q) =
-      W.nilradical.subscheme.normalization (W.finite_irreducibleComponents_reduction hW) ≫
+    (W.nilradical.subschemeι ≫ q) ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction W hW)) U₁ hU₁ hsm₁
+  obtain ⟨e', he'⟩ := (AlgebraicGeometry.Scheme.exists_normalizationScheme_iso_reduction W hW)
+  refine exists_dense_open_smooth_of_iso e'.symm ((AlgebraicGeometry.Scheme.normalization W hW) ≫ q) hV₁ ?_
+  rw [show (e'.symm.hom ≫ (AlgebraicGeometry.Scheme.normalization W hW) ≫ q) =
+      (AlgebraicGeometry.Scheme.normalization W.nilradical.subscheme ((AlgebraicGeometry.Scheme.finite_irreducibleComponents_reduction W hW))) ≫
         W.nilradical.subschemeι ≫ q by
     rw [← he', Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc, Category.assoc]]
   exact hsmV₁
@@ -105,3 +107,4 @@ theorem exists_dense_open_smooth_normalization_of_ker_eq_nilradical {k : Type u}
 end AlgebraicGeometry
 
 end
+end Stacks

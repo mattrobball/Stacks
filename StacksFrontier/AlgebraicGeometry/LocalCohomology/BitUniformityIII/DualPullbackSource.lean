@@ -254,10 +254,10 @@ adjoint `φ ↦ φ~` is bijective for every `M`, and for `M` of finite presentat
 quasi-coherent, so the counit of `~ ⊣ Γ` is invertible at it. -/
 theorem isIso_dualTildeSpec (M : ModuleCat.{u} R) [Module.FinitePresentation R M] :
     IsIso (dualTildeSpec M) := by
-  have : (tilde M).IsFinitePresentation := (tilde_isFinitePresentation_iff M).2 inferInstance
+  have : (tilde M).IsFinitePresentation := (AlgebraicGeometry.tilde_isFinitePresentation_iff M).2 inferInstance
   have : (specUnit R).IsQuasicoherent :=
     inferInstanceAs (tilde (ModuleCat.of R R)).IsQuasicoherent
-  have : (tildeDual M).IsQuasicoherent := sheafHom_isQuasicoherent (tilde M) (specUnit R)
+  have : (tildeDual M).IsQuasicoherent := AlgebraicGeometry.sheafHom_isQuasicoherent (tilde M) (specUnit R)
   have : IsIso (tilde.adjunction.counit.app (tildeDual M)) :=
     (inferInstance : IsIso (Scheme.Modules.fromTildeΓ (tildeDual M)))
   have : IsIso (dualToSectionsTopHom M) :=
@@ -304,7 +304,7 @@ noncomputable def dualTildeIso (M : ModuleCat.{u} R) [Module.FinitePresentation 
 
 /-! ### The canonical map `can : p^*(M^∨) ⟶ (p^*M)^∨` -/
 
-variable {X : RingedSite.{u, u, u}} (f : RingedSite.Hom X (specRingedSite R))
+variable {X : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X (specRingedSite R))
 
 /-- **Tag 0GAB, the canonical map `can : p^*(M^∨) ⟶ (p^*M)^∨`.**  For a morphism of ringed sites
 `f : X ⟶ Spec R` and an `R`-module `M`, with `p^*N = f^*(N~)`: the pullback of the comparison
@@ -525,8 +525,8 @@ variable {A : Type u} [CommRing A] {I : Ideal A} {n c : ℕ}
 through a finite free `A/Iⁿ`-module (`IsANCModule.exists_finFree_factorization`), at which
 `can` is an isomorphism. -/
 @[stacks 0GAB "for an (A,n,c)-module M, every a ∈ I^c annihilates the kernel of can"]
-theorem IsANCModule.kernel_map_pullbackModuleDualMap_eq_zero {X : RingedSite.{u, u, u}}
-    (f : RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
+theorem IsANCModule.kernel_map_pullbackModuleDualMap_eq_zero {X : AlgebraicGeometry.RingedSite.{u, u, u}}
+    (f : AlgebraicGeometry.RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
     {M : ModuleCat.{u} (A ⧸ I ^ n)} (hM : IsANCModule I n c M) {a : A ⧸ I ^ n}
     (ha : a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c)) :
     letI := specLinear (CommRingCat.of (A ⧸ I ^ n))
@@ -542,8 +542,8 @@ theorem IsANCModule.kernel_map_pullbackModuleDualMap_eq_zero {X : RingedSite.{u,
 morphism of ringed sites `f : X ⟶ Spec(A/Iⁿ)`, `a` annihilates the cokernel of
 `can : p^*(M^∨) ⟶ (p^*M)^∨`. -/
 @[stacks 0GAB "for an (A,n,c)-module M, every a ∈ I^c annihilates the cokernel of can"]
-theorem IsANCModule.cokernel_map_pullbackModuleDualMap_eq_zero {X : RingedSite.{u, u, u}}
-    (f : RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
+theorem IsANCModule.cokernel_map_pullbackModuleDualMap_eq_zero {X : AlgebraicGeometry.RingedSite.{u, u, u}}
+    (f : AlgebraicGeometry.RingedSite.Hom X (specRingedSite (CommRingCat.of (A ⧸ I ^ n))))
     {M : ModuleCat.{u} (A ⧸ I ^ n)} (hM : IsANCModule I n c M) {a : A ⧸ I ^ n}
     (ha : a ∈ Ideal.map (Ideal.Quotient.mk (I ^ n)) (I ^ c)) :
     letI := specLinear (CommRingCat.of (A ⧸ I ^ n))

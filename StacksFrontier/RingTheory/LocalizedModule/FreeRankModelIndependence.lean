@@ -36,6 +36,7 @@ target ring a localization of the source ring, and `IsLocalizedModule.of_ringEqu
 localization map of the target module a localization of the source module.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u u' v v' w w'
@@ -110,3 +111,4 @@ public theorem Module.nonempty_linearEquiv_pi_localizedModule_away_of_bijective
     (Submonoid.powers g) (LocalizedModule.mkLinearMap (Submonoid.powers g) X) f₂ r h
 
 end
+end Stacks

@@ -24,11 +24,13 @@ For `F(V) = (𝒪_X ⊗_k V)[1]` in a derived category and `X = NL_{X/k}` this i
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {k : Type u} [Field k] {C : Type*} [Category.{w} C] [Preadditive C]
   (F : FGModuleCat.{u} k ⥤ C) [F.Additive] (X : C)
@@ -55,17 +57,17 @@ def homModuleOfAdditive (V : FGModuleCat.{u} k) : Module k (X ⟶ F.obj V) where
 
 /-- In `Hom(X, F(V))`, `c • e` is the composition `e ≫ F(c • 𝟙_V)`. -/
 theorem homModuleOfAdditive_smul (V : FGModuleCat.{u} k) (c : k) (e : X ⟶ F.obj V) :
-    letI := F.homModuleOfAdditive X V
+    letI := (Functor.homModuleOfAdditive F X V)
     c • e = e ≫ F.map (c • 𝟙 V) :=
   rfl
 
 /-- Postcomposition with `F(g)` is `k`-linear. -/
 def homMapOfAdditive {V W : FGModuleCat.{u} k} (g : V ⟶ W) :
-    letI := F.homModuleOfAdditive X V
-    letI := F.homModuleOfAdditive X W
+    letI := (Functor.homModuleOfAdditive F X V)
+    letI := (Functor.homModuleOfAdditive F X W)
     (X ⟶ F.obj V) →ₗ[k] (X ⟶ F.obj W) :=
-  letI := F.homModuleOfAdditive X V
-  letI := F.homModuleOfAdditive X W
+  letI := (Functor.homModuleOfAdditive F X V)
+  letI := (Functor.homModuleOfAdditive F X W)
   { toFun := fun e => e ≫ F.map g
     map_add' := fun e e' => Preadditive.add_comp _ _ _ _ _ _
     map_smul' := fun c e => by
@@ -75,33 +77,33 @@ def homMapOfAdditive {V W : FGModuleCat.{u} k} (g : V ⟶ W) :
 
 /-- **`V ↦ Hom(X, F(V))`**, as a functor to `k`-vector spaces. -/
 def homFunctorOfAdditive : FGModuleCat.{u} k ⥤ ModuleCat.{w} k where
-  obj V := letI := F.homModuleOfAdditive X V; ModuleCat.of k (X ⟶ F.obj V)
+  obj V := letI := (Functor.homModuleOfAdditive F X V); ModuleCat.of k (X ⟶ F.obj V)
   map {V W} g :=
-    letI := F.homModuleOfAdditive X V
-    letI := F.homModuleOfAdditive X W
-    ModuleCat.ofHom (F.homMapOfAdditive X g)
+    letI := (Functor.homModuleOfAdditive F X V)
+    letI := (Functor.homModuleOfAdditive F X W)
+    ModuleCat.ofHom ((Functor.homMapOfAdditive F X g))
   map_id V := by
-    let := F.homModuleOfAdditive X V
+    let := (Functor.homModuleOfAdditive F X V)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : X ⟶ F.obj V) ≫ F.map (𝟙 V) = e
     rw [F.map_id, Category.comp_id]
   map_comp {V W Z} g h := by
-    let := F.homModuleOfAdditive X V
-    let := F.homModuleOfAdditive X Z
+    let := (Functor.homModuleOfAdditive F X V)
+    let := (Functor.homModuleOfAdditive F X Z)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : X ⟶ F.obj V) ≫ F.map (g ≫ h) = ((e : X ⟶ F.obj V) ≫ F.map g) ≫ F.map h
     rw [F.map_comp, Category.assoc]
 
 /-- The functor `V ↦ Hom(X, F(V))` sends `g : V ⟶ W` to postcomposition with `F(g)`. -/
 theorem homFunctorOfAdditive_map_apply {V W : FGModuleCat.{u} k} (g : V ⟶ W) (e : X ⟶ F.obj V) :
-    (F.homFunctorOfAdditive X).map g e = e ≫ F.map g :=
+    ((Functor.homFunctorOfAdditive F X)).map g e = e ≫ F.map g :=
   rfl
 
 /-- The functor `V ↦ Hom(X, F(V))` is additive. -/
-instance : (F.homFunctorOfAdditive X).Additive where
+instance : ((Functor.homFunctorOfAdditive F X)).Additive where
   map_add {V W g h} := by
-    let := F.homModuleOfAdditive X V
-    let := F.homModuleOfAdditive X W
+    let := (Functor.homModuleOfAdditive F X V)
+    let := (Functor.homModuleOfAdditive F X W)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     change (e : X ⟶ F.obj V) ≫ F.map (g + h) =
       (e : X ⟶ F.obj V) ≫ F.map g + (e : X ⟶ F.obj V) ≫ F.map h
@@ -109,13 +111,14 @@ instance : (F.homFunctorOfAdditive X).Additive where
     exact Preadditive.comp_add _ _ _ _ _ _
 
 /-- The functor `V ↦ Hom(X, F(V))` is `k`-linear. -/
-instance : (F.homFunctorOfAdditive X).Linear k where
+instance : ((Functor.homFunctorOfAdditive F X)).Linear k where
   map_smul {V W} g c := by
-    let := F.homModuleOfAdditive X V
-    let := F.homModuleOfAdditive X W
+    let := (Functor.homModuleOfAdditive F X V)
+    let := (Functor.homModuleOfAdditive F X W)
     refine ModuleCat.hom_ext (LinearMap.ext fun e => ?_)
     have key : ∀ e' : X ⟶ F.obj V, e' ≫ F.map (c • g) = (e' ≫ F.map g) ≫ F.map (c • 𝟙 W) :=
       fun e' => by rw [Category.assoc, ← F.map_comp, Linear.comp_smul, Category.comp_id]
     exact key e
 
 end CategoryTheory.Functor
+end Stacks

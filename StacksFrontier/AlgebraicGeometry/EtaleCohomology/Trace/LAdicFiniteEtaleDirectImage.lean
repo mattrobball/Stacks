@@ -50,7 +50,7 @@ of the affine line in which a lisse sheaf on a finite étale cover is pushed dow
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
@@ -58,76 +58,76 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
   [Etale (B.inclusion.map π)] (Λ : Type) [Ring Λ]
-  [∀ V : SmallEtale B X.obj X.property,
-    HasWeakSheafify ((SmallEtale.topology B X.obj X.property).over V) (ModuleCat.{u + 1} Λ)]
-  [∀ V : SmallEtale B Y.obj Y.property,
-    HasWeakSheafify ((SmallEtale.topology B Y.obj Y.property).over V) (ModuleCat.{u + 1} Λ)]
+  [∀ V : AlgebraicGeometry.SmallEtale B X.obj X.property,
+    HasWeakSheafify ((topology B X.obj X.property).over V) (ModuleCat.{u + 1} Λ)]
+  [∀ V : AlgebraicGeometry.SmallEtale B Y.obj Y.property,
+    HasWeakSheafify ((topology B Y.obj Y.property).over V) (ModuleCat.{u + 1} Λ)]
 
 /-- **Tag 095B on the small étale sites of a big étale site**: the direct image along a finite
 étale morphism of a sheaf of `Λ`-modules which is locally constant of finite type is locally
 constant of finite type. -/
 public theorem isFiniteTypeLocallyConstant_smallPushforward_of_isFinite_of_etale
-    (G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (G : Sheaf (topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-        (SmallEtale.topology B X.obj X.property)
+        (topology B X.obj X.property)
       G) :
-    Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B Y.obj Y.property)
+    Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (topology B Y.obj Y.property)
       ((B.smallPushforward π (ModuleCat.{u + 1} Λ)).obj G) := by
   rw [← isFiniteTypeLocallyConstant_sheafEquiv_functor_iff.{u, 0} B Y Λ]
   have h1 := (isFiniteTypeLocallyConstant_sheafEquiv_functor_iff.{u, 0} B X Λ G).2 hG
   have h2 :=
     @Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_finiteEtalePushforward_modules.{u, 0, 0}
       X.obj Y.obj (B.inclusion.map π) _ _ Λ _
-      (fun W => hasWeakSheafify_etaleSiteOver_moduleCat B X Λ W)
-      (fun W => hasWeakSheafify_etaleSiteOver_moduleCat B Y Λ W) _ h1
+      (fun W => AlgebraicGeometry.hasWeakSheafify_etaleSiteOver_moduleCat B X Λ W)
+      (fun W => AlgebraicGeometry.hasWeakSheafify_etaleSiteOver_moduleCat B Y Λ W) _ h1
   exact @Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant.of_iso Λ _ _ _ _
-    (fun W => hasWeakSheafify_etaleSiteOver_moduleCat B Y Λ W) _ _
-    ((SmallEtale.sheafEquivFunctorPushforwardBaseChangeIso B π (ModuleCat.{u + 1} Λ)).app G).symm h2
+    (fun W => AlgebraicGeometry.hasWeakSheafify_etaleSiteOver_moduleCat B Y Λ W) _ _
+    ((sheafEquivFunctorPushforwardBaseChangeIso B π (ModuleCat.{u + 1} Λ)).app G).symm h2
 
 end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry.SmallEtale.LAdicSheaf
 
-variable {B : BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
+variable {B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}} {X Y : B.Scheme} (π : X ⟶ Y) [IsFinite (B.inclusion.map π)]
   [hπ : Etale (B.inclusion.map π)] {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
-    ((smallEtaleBaseChange B f).sheafPushforwardContinuous
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- `π : X ⟶ Y`, finite étale, as an object of the small étale site of `Y`. -/
-abbrev finiteEtaleObj : SmallEtale B Y.obj Y.property := ⟨Over.mk π, hπ⟩
+abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.finiteEtaleObj : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property := ⟨Over.mk π, hπ⟩
 
 /-- The structure morphism of `finiteEtaleObj π` is finite, since it is `π` itself. -/
-instance : IsFinite (B.inclusion.map (finiteEtaleObj π).obj.hom) :=
+instance _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.instIsFiniteMapSchemeSchemeInclusionHomObjBigEtaleOverSchemeSizeBelowCutoffIsEtaleOverFiniteEtaleObj : IsFinite (B.inclusion.map (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.finiteEtaleObj π).obj.hom) :=
   inferInstanceAs (IsFinite (B.inclusion.map π))
 
 /-- The restriction `π⁻¹` at level `n`, along the postcomposition functor `X_ét ⟶ Y_ét`. -/
-public abbrev levelRestriction (n : ℕ) :
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestriction (n : ℕ) :
     FiniteLevelSheaf.{u, u + 1} B Y ℓ n ⥤ FiniteLevelSheaf.{u, u + 1} B X ℓ n :=
-  moduleRestriction.{u, 0} B Y.obj Y.property (finiteEtaleObj π) (ZMod (ℓ ^ (n + 1)))
+  Stacks.AlgebraicGeometry.moduleRestriction.{u, 0} B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.finiteEtaleObj π) (ZMod (ℓ ^ (n + 1)))
 
 /-- **`π_* ⊣ π⁻¹` at level `n`** for finite étale `π`: the extension-by-zero adjunction read
 through `π_! ≅ π_*` (Tag 03S7, `AlgebraicGeometry.moduleExtensionByZeroIsoPushforward`). -/
-public def levelDirectImageAdjunction (n : ℕ) :
-    levelPushforward π n ⊣ levelRestriction (ℓ := ℓ) π n :=
-  (moduleExtensionByZeroAdjunction.{u, 0} B Y.obj Y.property (finiteEtaleObj π)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelDirectImageAdjunction (n : ℕ) :
+    Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π n ⊣ Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestriction (ℓ := ℓ) π n :=
+  (Stacks.AlgebraicGeometry.moduleExtensionByZeroAdjunction.{u, 0} B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.finiteEtaleObj π)
     (ZMod (ℓ ^ (n + 1)))).ofNatIsoLeft
-    (moduleExtensionByZeroIsoPushforward.{u, 0} B Y.obj Y.property (finiteEtaleObj π)
+    (Stacks.AlgebraicGeometry.moduleExtensionByZeroIsoPushforward.{u, 0} B Y.obj Y.property (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.finiteEtaleObj π)
       (ZMod (ℓ ^ (n + 1))))
 
 /-- The restriction commutes with restriction of scalars (on the nose). -/
-public def levelRestrictionRestrictIso (n : ℕ) :
-    levelRestrict Y n ⋙ levelRestriction π (n + 1) ≅
-      levelRestriction (ℓ := ℓ) π n ⋙ levelRestrict X n :=
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestrictionRestrictIso (n : ℕ) :
+    Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestrict Y n ⋙ Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestriction π (n + 1) ≅
+      Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestriction (ℓ := ℓ) π n ⋙ Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestrict X n :=
   NatIso.ofComponents (fun _ => Iso.refl _) fun _ => rfl
 
 attribute [local instance] Stacks.EtaleCohomology.underlyingLevelFunctor_additive
@@ -137,58 +137,58 @@ variable [IsNoetherian X.obj] [IsNoetherian Y.obj]
 
 /-- The transition maps of `π_* F`: the direct images of those of `F` (pushforward commutes with
 restriction of scalars on the nose). -/
-public abbrev directImageTransition (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) :
-    (levelPushforward π (n + 1)).obj (F.level (n + 1)) ⟶
-      (levelRestrict Y n).obj ((levelPushforward π n).obj (F.level n)) :=
-  (levelPushforward π (n + 1)).map (F.transition n)
+public abbrev _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImageTransition (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π (n + 1)).obj (F.level (n + 1)) ⟶
+      (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelRestrict Y n).obj ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π n).obj (F.level n)) :=
+  (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π (n + 1)).map (F.transition n)
 
 omit [IsNoetherian Y.obj] in
 /-- **The reduction maps of `π_* F` are isomorphisms** for finite étale `π`: the underlying map of
 the transition of `F` exhibits `Fₙ` as `Fₙ₊₁/ℓⁿ⁺¹`, and `π_*`, a left adjoint
 (`AlgebraicGeometry.SmallEtale.LAdicSheaf.levelDirectImageAdjunction`), followed by forgetting the
 module structure, preserves that cokernel. -/
-public theorem isIso_directImage_scalarReductionMap (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) :
-    IsIso (FiniteLevelSheaf.scalarReductionMap B Y ℓ n _ _ (directImageTransition π F n)) := by
-  have : (levelPushforward (ℓ := ℓ) π (n + 1)).IsLeftAdjoint :=
-    (levelDirectImageAdjunction π (n + 1)).isLeftAdjoint
-  have : (levelPushforward (ℓ := ℓ) π (n + 1)).Additive := { map_add := by intros; rfl }
-  have : (levelPushforward (ℓ := ℓ) π (n + 1) ⋙
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.isIso_directImage_scalarReductionMap (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ) :
+    IsIso (FiniteLevelSheaf.scalarReductionMap B Y ℓ n _ _ (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImageTransition π F n)) := by
+  have : (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward (ℓ := ℓ) π (n + 1)).IsLeftAdjoint :=
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelDirectImageAdjunction π (n + 1)).isLeftAdjoint
+  have : (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward (ℓ := ℓ) π (n + 1)).Additive := { map_add := by intros; rfl }
+  have : (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward (ℓ := ℓ) π (n + 1) ⋙
       Stacks.EtaleCohomology.underlyingLevelFunctor B Y ℓ (n + 1)).IsLeftAdjoint := inferInstance
-  have h := CategoryTheory.mapNsmulCokernel
-    (levelPushforward π (n + 1) ⋙ Stacks.EtaleCohomology.underlyingLevelFunctor B Y ℓ (n + 1))
+  have h := Stacks.CategoryTheory.mapNsmulCokernel
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π (n + 1) ⋙ Stacks.EtaleCohomology.underlyingLevelFunctor B Y ℓ (n + 1))
     (ℓ ^ (n + 1)) (F.transition n) (Stacks.EtaleCohomology.LAdicSheaf.transition_condition F n)
     (Stacks.EtaleCohomology.LAdicSheaf.transition_isCokernel F n)
   exact Stacks.EtaleCohomology.LAdicSheaf.reduction_isIso_of_underlying_cokernel B Y ℓ n _ _ _ _ h
 
 /-- **The direct image `π_* F` of an ℓ-adic sheaf along a finite étale `π`**, for `F` whose levels
 are locally constant of finite type (for instance a lisse sheaf `ℱ_ρ`): level `n` is `π_* Fₙ`. -/
-public def directImage (F : LAdicSheaf.{u, u + 1} B X ℓ)
+public def _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage (F : LAdicSheaf.{u, u + 1} B X ℓ)
     (hF : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property) (F.level n)) : LAdicSheaf.{u, u + 1} B Y ℓ where
-  level n := (levelPushforward π n).obj (F.level n)
-  constructible n := isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B Y _ _
+      (topology B X.obj X.property) (F.level n)) : LAdicSheaf.{u, u + 1} B Y ℓ where
+  level n := (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π n).obj (F.level n)
+  constructible n := Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_of_isFiniteTypeLocallyConstant B Y _ _
     (Stacks.EtaleCohomology.isFiniteTypeLocallyConstant_smallPushforward_of_isFinite_of_etale B π
       (ZMod (ℓ ^ (n + 1))) _ (hF n))
-  transition := directImageTransition π F
-  reduction_isIso := isIso_directImage_scalarReductionMap π F
+  transition := Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImageTransition π F
+  reduction_isIso := Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.isIso_directImage_scalarReductionMap π F
 
 /-- Level `n` of `π_* F` is the direct image `π_* Fₙ` of level `n` of `F` (by definition). -/
-public theorem directImage_level (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF) (n : ℕ) :
-    (directImage π F hF).level n = (levelPushforward π n).obj (F.level n) :=
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage_level (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF) (n : ℕ) :
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F hF).level n = (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.levelPushforward π n).obj (F.level n) :=
   rfl
 
 /-- The levels of `π_* F` are locally constant of finite type. -/
-public theorem isFiniteTypeLocallyConstant_directImage_level (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF)
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.isFiniteTypeLocallyConstant_directImage_level (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF)
     (n : ℕ) : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B Y.obj Y.property) ((directImage π F hF).level n) :=
+      (topology B Y.obj Y.property) ((Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F hF).level n) :=
   Stacks.EtaleCohomology.isFiniteTypeLocallyConstant_smallPushforward_of_isFinite_of_etale B π
     (ZMod (ℓ ^ (n + 1))) _ (hF n)
 
 /-- **`π_* F` is lisse**: its levels are locally constant (of finite type). -/
-public theorem directImage_isLisse (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF) :
-    (directImage π F hF).IsLisse := fun n => by
+public theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage_isLisse (F : LAdicSheaf.{u, u + 1} B X ℓ) (hF) :
+    (Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F hF).IsLisse := fun n => by
   refine ⟨fun U => ?_⟩
-  obtain ⟨I, V, f, hf, hdata⟩ := isFiniteTypeLocallyConstant_directImage_level π F hF n U
+  obtain ⟨I, V, f, hf, hdata⟩ := Stacks.AlgebraicGeometry.SmallEtale.LAdicSheaf.isFiniteTypeLocallyConstant_directImage_level π F hF n U
   refine ⟨I, V, f, hf, fun i => ?_⟩
   obtain ⟨E, -, hiso⟩ := hdata i
   exact ⟨E, hiso⟩
@@ -202,18 +202,18 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] moduleCat_hasLimitsOfSize
 
-variable {B : BigEtaleSite.{u}} (ℓ : ℕ) [Fact ℓ.Prime]
+variable {B : AlgebraicGeometry.BigEtaleSite.{u}} (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {X Y : B.Scheme} [IsNoetherian X.obj] [IsNoetherian Y.obj] (π : X ⟶ Y)
+  {X Y : B.Scheme} [AlgebraicGeometry.IsNoetherian X.obj] [AlgebraicGeometry.IsNoetherian Y.obj] (π : X ⟶ Y)
   [IsFinite (B.inclusion.map π)] [Etale (B.inclusion.map π)]
 
 /-- **The tower of levels of `π_* F` is the direct image of the tower of levels of `F`**, for a
@@ -221,7 +221,7 @@ finite étale `π`: the input of the comparison
 `Stacks.EtaleCohomology.LAdicSheaf.rationalGeometricCompactlySupportedCohomologyIntegralIso`. -/
 public def LAdicSheaf.padicTowerFiniteEtaleDirectImageIso (F : LAdicSheaf.{u, u + 1} B X ℓ)
     (hF : ∀ n, Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (ℓ ^ (n + 1)))
-      (SmallEtale.topology B X.obj X.property) (F.level n)) :
+      (topology B X.obj X.property) (F.level n)) :
     LAdicSheaf.padicTower B Y ℓ (AlgebraicGeometry.SmallEtale.LAdicSheaf.directImage π F hF) ≅
       LAdicSheaf.padicTower B X ℓ F ⋙ etaleModuleDirectImage.{u, 0} ℤ_[ℓ] (B.inclusion.map π) :=
   LAdicSheaf.padicTowerDirectImageIso B ℓ π F _ (fun _ => Iso.refl _) (fun n => by

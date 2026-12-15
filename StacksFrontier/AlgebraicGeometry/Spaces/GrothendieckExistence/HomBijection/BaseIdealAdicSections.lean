@@ -22,54 +22,56 @@ the map from `Γ(X, M)` to the inverse limit of the global sections of the compl
   `Γ(X, M) ⟶ lim_n Γ(X, M / (I 𝒪_X)^(n+1) M)` is bijective.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.SiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.Cohomology.SiteModules
 
 universe u
 
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA) (I : Ideal A)
-  (M : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property)
+variable {B : BigFppfSite.{u}} {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA) (I : Ideal A)
+  (M : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property)
 
 /-- A global section of `M`, read as a compatible family of global sections of the completion
 of `M` along `I 𝒪_X`. -/
 def adicSectionsOfSection (s : M.sections) :
-    adicSections B (Spec (.of A)) hA X.obj X.property
+    adicSections B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
       (fun n =>
-          smallEtaleAdicQuotient B (Spec (.of A)) hA X.obj X.property
+          smallEtaleAdicQuotient B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
           (baseIdealSubmodule X.obj X.property I)
         (n + 1) M)
-      (fun n => smallEtaleAdicQuotientTransition B (Spec (.of A)) hA X.obj X.property
+      (fun n => smallEtaleAdicQuotientTransition B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
         (baseIdealSubmodule X.obj X.property I) (n + 1) M) :=
   ⟨fun n => SheafOfModules.sectionsMap
-      (smallEtaleAdicQuotientProjection B (Spec (.of A)) hA X.obj X.property
+      (smallEtaleAdicQuotientProjection B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
           (baseIdealSubmodule X.obj X.property I)
         (n + 1) M) s, fun n => by
     rw [← SheafOfModules.sectionsMap_comp, smallEtaleAdicQuotientProjection_comp_transition]⟩
 
 /-- The identification `M / (I 𝒪_X)^k M ≅ M / I^k M` is compatible with the transition maps. -/
 theorem baseIdealQuotientIso_transition (n : ℕ) :
-    smallEtaleAdicQuotientTransition B (Spec (.of A)) hA X.obj X.property (baseIdealSubmodule X.obj
+    smallEtaleAdicQuotientTransition B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property (baseIdealSubmodule X.obj
         X.property I)
           n M ≫
         (baseIdealQuotientIso M I n).hom =
       (baseIdealQuotientIso M I (n + 1)).hom ≫
         idealQuotientMap (baseRingHom A B hA X.obj X.property) M
           (Ideal.pow_le_pow_right (Nat.le_succ n)) := by
-  refine (cancel_epi (smallEtaleAdicQuotientProjection B (Spec (.of A)) hA X.obj X.property
+  refine (cancel_epi (smallEtaleAdicQuotientProjection B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property
     (baseIdealSubmodule X.obj X.property I) (n + 1) M)).1 ?_
   rw [← Category.assoc, smallEtaleAdicQuotientProjection_comp_transition,
     smallEtaleAdicQuotientProjection_baseIdealQuotientIso_hom, ← Category.assoc,
     smallEtaleAdicQuotientProjection_baseIdealQuotientIso_hom, idealQuotientπ_idealQuotientMap]
 
 /-- The map on global sections induced by an isomorphism of sheaves of modules is injective. -/
-theorem injective_sectionsMap_of_iso {P Q : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property}
+theorem injective_sectionsMap_of_iso {P Q : Modules.{u, u} B (AlgebraicGeometry.Spec (.of A)) hA X.obj X.property}
     (e : P ≅ Q) :
     Function.Injective (SheafOfModules.sectionsMap e.hom) := fun a b hab => by
   have := congrArg (SheafOfModules.sectionsMap e.inv) hab
@@ -139,3 +141,4 @@ theorem bijective_adicSectionsOfSection (h : SectionsFormal X M I) :
 end AlgebraicGeometry.Space.C1573
 
 end
+end Stacks

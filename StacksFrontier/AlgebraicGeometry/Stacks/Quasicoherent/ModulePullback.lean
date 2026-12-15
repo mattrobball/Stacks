@@ -65,13 +65,15 @@ of rings are equal by `CategoryTheory.ObjectProperty.FullSubcategory.ext`.
 * [Stacks Project, Tag 06W0](https://stacks.math.columbia.edu/tag/06W0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w m
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The triangle identity of an adjunction `F ⊣ G`, read on the restrictions of a presheaf `P`
 on the target: the unit of the induced adjunction on presheaves, restricted along `F.op` and
@@ -93,6 +95,7 @@ theorem whiskerLeft_op_triangle {C : Type v} [Category.{w} C] {D : Type v} [Cate
 end CategoryTheory.Adjunction
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C D : Type v} [Category.{w} C] [Category.{w} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D}
@@ -119,14 +122,14 @@ theorem isLeftAdjoint_restrictAlongContinuous [F.IsCocontinuous J K] [F.IsLeftAd
     simp only [ψ, shAdj, Adjunction.sheafPushforwardContinuous, Adjunction.whiskerLeft]
     ext U : 2
     simp
-  · exact Adjunction.whiskerLeft_op_triangle adj R.obj
+  · exact CategoryTheory.Adjunction.whiskerLeft_op_triangle adj R.obj
 
 /-- Restriction along a continuous functor with a left adjoint preserves global presentations:
 being a left adjoint it preserves the coproducts and the cokernel that make up the
 presentation. -/
 theorem hasGlobalPresentation_restrictAlongContinuous [F.IsCocontinuous J K]
-    [F.IsLeftAdjoint] (M : SheafOfModules.{max u v w m} R) (hM : M.HasGlobalPresentation) :
-    ((restrictAlongContinuous (J := J) F R).obj M).HasGlobalPresentation := by
+    [F.IsLeftAdjoint] (M : SheafOfModules.{max u v w m} R) (hM : (HasGlobalPresentation M)) :
+    (HasGlobalPresentation ((restrictAlongContinuous (J := J) F R).obj M)) := by
   let L : SheafOfModules.{max u v w m} R ⥤ _ := restrictAlongContinuous (J := J) F R
   have : L.IsLeftAdjoint := isLeftAdjoint_restrictAlongContinuous F R
   obtain ⟨I, H, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := hM
@@ -145,8 +148,8 @@ over `U` whose image is the member, and restriction along the slice functor at `
 restriction along a continuous functor with a left adjoint, so it preserves the presentation. -/
 theorem isQuasicoherentOnSite_restrictAlongContinuous [F.IsCocontinuous J K]
     (hF : ∀ U : C, (Over.post (X := U) F).IsEquivalence)
-    (M : SheafOfModules.{max u v w m} R) [M.IsQuasicoherentOnSite] :
-    ((restrictAlongContinuous (J := J) F R).obj M).IsQuasicoherentOnSite := by
+    (M : SheafOfModules.{max u v w m} R) [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((restrictAlongContinuous (J := J) F R).obj M)) := by
   constructor
   intro U
   obtain ⟨I, V, f, hf, hV⟩ :=
@@ -191,8 +194,8 @@ theorem isQuasicoherentOnSite_of_restrictionIso
     (M : SheafOfModules.{m} R) (N : SheafOfModules.{m} T)
     (e : N.val ≅ (PresheafOfModules.pushforward₀ F R.obj ⋙
       PresheafOfModules.restrictScalars (eqToHom hT)).obj M.val)
-    [((restrictAlongContinuous (J := J) F R).obj M).IsQuasicoherentOnSite] :
-    N.IsQuasicoherentOnSite := by
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite ((restrictAlongContinuous (J := J) F R).obj M))] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite N) := by
   have hs : T = (F.sheafPushforwardContinuous RingCat.{u} J K).obj R :=
     ObjectProperty.FullSubcategory.ext hT
   subst T
@@ -216,14 +219,14 @@ instance isQuasicoherentOnSite_modulePullback
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 : Type v} [Category.{w} 𝒳] [Category.{w} 𝒴]
     (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p)
     (M : SheafOfModules.{max u v w m}
       (ringStructureSheafCore B S hS q hq B.topology le_rfl))
-    [M.IsQuasicoherentOnSite] :
-    ((modulePullback.{u, v, w, max u v w m} B S hS p q hp hq f hf
-      B.topology le_rfl).obj M).IsQuasicoherentOnSite := by
-  have hF : p.IsFibredOneMorphism q f := hq.isFibredOneMorphism hf
+    [(Stacks.SheafOfModules.IsQuasicoherentOnSite M)] :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((modulePullback.{u, v, w, max u v w m} B S hS p q hp hq f hf
+      B.topology le_rfl).obj M)) := by
+  have hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f) := hq.isFibredOneMorphism hf
   have : p.IsFibered := hp.isFibered
   have : q.IsFibered := hq.isFibered
   let J := associatedTopology B S hS p B.topology
@@ -245,7 +248,7 @@ instance isQuasicoherentOnSite_modulePullback
       infer_instance
     exact Functor.isEquivalence_of_comp_right (Over.post f) (Over.post r)
   let R := ringStructureSheafCore B S hS q hq B.topology le_rfl
-  have : ((SheafOfModules.restrictAlongContinuous (J := J) f R).obj M).IsQuasicoherentOnSite :=
+  have : (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.restrictAlongContinuous (J := J) f R).obj M)) :=
     SheafOfModules.isQuasicoherentOnSite_restrictAlongContinuous.{u, v, w, m} f R hslice M
   let W := moduleSheafFunctoriality.{u, v, w, m, v, w} B S hS p q hp hq f hf
     B.topology le_rfl
@@ -256,3 +259,4 @@ instance isQuasicoherentOnSite_modulePullback
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

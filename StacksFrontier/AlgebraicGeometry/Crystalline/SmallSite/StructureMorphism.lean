@@ -228,6 +228,7 @@ retraction `π_{S₀}` of [Stacks, Tag 07IJ] to be a morphism of topoi, is not a
 * [Stacks Project, Tag 07GR](https://stacks.math.columbia.edu/tag/07GR)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -237,7 +238,7 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.Thickenings
 
 universe u
@@ -491,7 +492,7 @@ Zariski topoi at the bottom in which the structure morphisms `τ` of [Stacks, Ta
 def changeBaseSmallStructureSquareOfComparison (S S' : GlobalCrystallineSituation.{u})
     (f : S.S ⟶ S'.S) (g : S.X ⟶ S'.X)
     (h : S.toClosedFiber ≫ DividedPowerScheme.closedFiberMap f = g ≫ S'.toClosedFiber) :
-    ((zariskiOverMorphism f.hom).comp
+    ((AlgebraicGeometry.zariskiOverMorphism f.hom).comp
         ((structureMorphism S).comp (smallToBigMorphism S))).pushforward ≅
       ((structureMorphism S').comp
         ((changeBaseMorphism S S' f g h).comp (smallToBigMorphism S))).pushforward :=
@@ -679,3 +680,4 @@ def isTerminal_closedFiberCrystallineThickening
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

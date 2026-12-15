@@ -59,15 +59,17 @@ tag of its own.
 * [Stacks Project, Tag 06N3](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing Opposite
+open _root_.CategoryTheory _root_.IsLocalRing Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The slicing sequence of Stacks 06N3 as global sections on a represented affine chart.**
 Let `ξ : F ⟶ U` be a morphism of algebraic spaces whose target is represented by an object `T`
@@ -91,11 +93,11 @@ read as global sections of the structure sheaf by
 `AlgebraicGeometry.Space.representedUnitSection`. -/
 theorem exists_representedUnitSection_isRegular_etaleLocalRing_of_isAffine
     {T : BigFppfOver B S hS} (hT : IsAlgebraicSpace B S hS (yoneda.obj T))
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     {Fs : AlgebraicSpaces B S hS} (ξ : Fs ⟶ (⟨yoneda.obj T, hT⟩ : AlgebraicSpaces B S hS))
     {z : GeometricPoint B S hS Fs.obj} (N : SmallEtaleNeighborhood z)
     (p : N.chart.obj.left ⟶ T) (hsq : N.chart.obj.hom ≫ ξ.hom = yoneda.map p)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p)]
     (hunr : UnramifiedAt ((BigFppfOver.toScheme B S hS).map p)
       (chartPoint B S hS Fs.obj N))
     (hregular : IsRegularLocalRing (chartLocalRing B S hS Fs.obj N)) :
@@ -105,11 +107,11 @@ theorem exists_representedUnitSection_isRegular_etaleLocalRing_of_isAffine
       RingTheory.Sequence.IsRegular (chartLocalRing B S hS Fs.obj N)
           (List.ofFn fun i => (chartScheme N.chart).presheaf.germ ⊤
             (chartPoint B S hS Fs.obj N) trivial
-            ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom
+            ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom
               ((fs i).eval (op (idChart B S hS T))))) ∧
         Ideal.ofList (List.ofFn fun i => (chartScheme N.chart).presheaf.germ ⊤
             (chartPoint B S hS Fs.obj N) trivial
-            ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom
+            ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom
               ((fs i).eval (op (idChart B S hS T))))) =
           maximalIdeal (chartLocalRing B S hS Fs.obj N) ∧
         ∀ M : SmallEtaleNeighborhood (geometricPointMap ξ.hom z),
@@ -129,7 +131,7 @@ theorem exists_representedUnitSection_isRegular_etaleLocalRing_of_isAffine
   -- the germ of the pullback is the image of the germ under the stalk map
   have hgerm : ∀ i, (chartScheme N.chart).presheaf.germ ⊤
         (chartPoint B S hS Fs.obj N) trivial
-        ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom
+        ((AlgebraicGeometry.Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map p).op).hom
           ((representedUnitSection B S hS T hT (g i)).eval (op (idChart B S hS T)))) =
       (((BigFppfOver.toScheme B S hS).map p).stalkMap (chartPoint B S hS Fs.obj N)).hom
         (((BigFppfOver.toScheme B S hS).obj T).presheaf.germ ⊤
@@ -137,7 +139,7 @@ theorem exists_representedUnitSection_isRegular_etaleLocalRing_of_isAffine
           (g i)) := by
     intro i
     rw [heval i,
-      Scheme.Hom.germ_stalkMap_apply ((BigFppfOver.toScheme B S hS).map p) ⊤
+      AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply ((BigFppfOver.toScheme B S hS).map p) ⊤
         (chartPoint B S hS Fs.obj N) trivial (g i)]
     rfl
   have hlist := congrArg List.ofFn (funext hgerm)
@@ -151,3 +153,4 @@ theorem exists_representedUnitSection_isRegular_etaleLocalRing_of_isAffine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

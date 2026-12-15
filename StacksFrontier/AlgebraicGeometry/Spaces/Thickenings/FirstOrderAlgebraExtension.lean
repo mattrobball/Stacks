@@ -57,9 +57,10 @@ of `(i ≫ g)^{-1}𝒪_Y`-algebras of `𝒪_Z` by the conormal module `𝒞_{Z/X
 * [Stacks Project, Tag 04CQ](https://stacks.math.columbia.edu/tag/04CQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -129,10 +130,10 @@ def transportKernel (P : AlgebraExtension a M) (e : M ≅ N) : AlgebraExtension 
     obtain ⟨m, hm, hmu⟩ := P.kernelUniversal U x hx
     refine ⟨e.hom.val.app U m, ?_, fun n hn => ?_⟩
     · change P.incl (e.inv.val.app U (e.hom.val.app U m)) = x
-      rw [← SheafOfModules.comp_val_app_apply, e.hom_inv_id]
+      rw [← Root.SheafOfModules.comp_val_app_apply, e.hom_inv_id]
       exact hm
     · have h := hmu (e.inv.val.app U n) hn
-      rw [← h, ← SheafOfModules.comp_val_app_apply, e.inv_hom_id]
+      rw [← h, ← Root.SheafOfModules.comp_val_app_apply, e.inv_hom_id]
       rfl
 
 /-- The identity of the middle term is a morphism of extensions along `e` from `P` to its
@@ -144,14 +145,15 @@ def transportKernelMapAlong (P : AlgebraExtension a M) (e : M ≅ N) :
   algebraMap_comm := Category.comp_id _
   kernel_comm U m := by
     change P.incl m = P.incl (e.inv.val.app U (e.hom.val.app U m))
-    rw [← SheafOfModules.comp_val_app_apply, e.hom_inv_id]
+    rw [← Root.SheafOfModules.comp_val_app_apply, e.hom_inv_id]
     rfl
 
 end Deformation.AlgebraExtension
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-- The reduction `i^♯ : i^{-1}𝒪_X ⟶ 𝒪_Z`, forgetting commutativity, is the ring-level
@@ -279,3 +281,4 @@ end Flat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

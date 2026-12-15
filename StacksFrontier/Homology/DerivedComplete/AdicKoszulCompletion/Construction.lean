@@ -52,9 +52,10 @@ enlargement; no essential-surjectivity assertion for the larger module universe 
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
   CategoryTheory.MonoidalCategory
 
 universe u v
@@ -146,7 +147,7 @@ public theorem coefficientCompletionUnit_projection {r : ℕ} (f : Fin r → A)
 
 open scoped ExteriorAlgebra
 /-- Ordinary tensor with a K-flat right factor preserves quasi-isomorphisms. -/
-private theorem tensor_quasiIso (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat)
+private theorem tensor_quasiIso (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E))
     {K L : CochainComplex (ModuleCat.{u} A) ℤ} (g : K ⟶ L) [QuasiIso g] :
     QuasiIso (g ⊗ₘ 𝟙 E) := by
   have h := CochainComplex.KFlat.kFlat_tright_preserves_quasiIso E hE
@@ -159,13 +160,13 @@ private theorem tensor_quasiIso (E : CochainComplex (ModuleCat.{u} A) ℤ) (hE :
 /-- Compare ordinary tensor with a K-flat right factor to any derived tensor product,
 using a K-flat resolution of the left factor and its specified quasi-isomorphism. -/
 public def tensorComparisonIso (T : CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (K E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : E.KFlat) :
+    (K E : CochainComplex (ModuleCat.{u} A) ℤ) (hE : (Stacks.CochainComplex.KFlat E)) :
     DerivedCategory.Q.obj (K ⊗ E) ≅
       (T.tensor.obj (DerivedCategory.Q.obj K)).obj (DerivedCategory.Q.obj E) := by
   let h := CochainComplex.KFlat.exists_kFlat_resolution K
   let P := h.choose
   let q : P ⟶ K := h.choose_spec.choose
-  have hP : P.KFlat := h.choose_spec.choose_spec.1
+  have hP : (Stacks.CochainComplex.KFlat P) := h.choose_spec.choose_spec.1
   letI : QuasiIso q := h.choose_spec.choose_spec.2.2.1
   letI : QuasiIso (q ⊗ₘ 𝟙 E) := by exact tensor_quasiIso E hE q
   exact (asIso (DerivedCategory.Q.map (q ⊗ₘ 𝟙 E))).symm ≪≫
@@ -175,12 +176,12 @@ public def tensorComparisonIso (T : CochainComplex.DerivedTensor.DerivedTensorPr
 /-- On two K-flat complexes the resolution comparison is the specified comparison of `T`. -/
 public theorem tensorComparisonIso_of_kFlat (T : CochainComplex.DerivedTensor.DerivedTensorProduct
   A)
-    (K E : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat) (hE : E.KFlat) :
+    (K E : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K)) (hE : (Stacks.CochainComplex.KFlat E)) :
     tensorComparisonIso T K E hE = (T.comparison K E hK hE).symm := by
   let h := CochainComplex.KFlat.exists_kFlat_resolution K
   let P := h.choose
   let q : P ⟶ K := h.choose_spec.choose
-  have hP : P.KFlat := h.choose_spec.choose_spec.1
+  have hP : (Stacks.CochainComplex.KFlat P) := h.choose_spec.choose_spec.1
   let : QuasiIso q := h.choose_spec.choose_spec.2.2.1
   let : QuasiIso (q ⊗ₘ 𝟙 E) := tensor_quasiIso E hE q
   have hn := T.comparison_naturality q (𝟙 E) hP hK hE hE
@@ -202,8 +203,8 @@ public theorem tensorComparisonIso_of_kFlat (T : CochainComplex.DerivedTensor.De
 /-- The resolution comparison recovers the specified right unit on K-flat representatives. -/
 public theorem tensorComparisonIso_rightUnitor (T :
   CochainComplex.DerivedTensor.DerivedTensorProduct A)
-    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : K.KFlat)
-    (hUnit : (𝟙_ (CochainComplex (ModuleCat.{u} A) ℤ)).KFlat) :
+    (K : CochainComplex (ModuleCat.{u} A) ℤ) (hK : (Stacks.CochainComplex.KFlat K))
+    (hUnit : (Stacks.CochainComplex.KFlat (𝟙_ (CochainComplex (ModuleCat.{u} A) ℤ)))) :
     (tensorComparisonIso T K (𝟙_ _) hUnit).inv ≫ DerivedCategory.Q.map (ρ_ K).hom =
       T.rightUnitor.hom.app (DerivedCategory.Q.obj K) := by
   rw [tensorComparisonIso_of_kFlat T K _ hK hUnit]
@@ -220,7 +221,7 @@ public def coefficientStageComparisonIso {r : ℕ} (f : Fin r → A)
       (AdicKoszul.tensorKoszulPowerSystem f T (DerivedCategory.Q.obj K)).obj ⟨n⟩ := by
   let E := KoszulCoefficientTower.standardKoszulStage
     (fun i ↦ (ULift.up (f i) : ULift.{v} A)) none n
-  have hE : E.KFlat := by
+  have hE : (Stacks.CochainComplex.KFlat E) := by
     let C := Koszul.seqComplex (fun i ↦ (ULift.up (f i) : ULift.{v} A) ^ (n + 1))
     let (j : ℕ) : Projective (C.X j) := by
       change Projective (ModuleCat.of (ULift.{v} A) (⋀[ULift.{v} A]^j (Fin r → ULift.{v} A)))
@@ -357,11 +358,12 @@ its image. These assertions concern only towers
 whose terms come from the original module universe. -/
 public structure UniverseLiftComparisonLaws (A : Type u) [CommRing A] : Prop where
   scalar_zero (a : A) (K : DerivedCategory (ModuleCat.{v} A)) :
-    (∃ L, IsDerivedLimit
+    (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence (X := fun _ : ℕ ↦ (AdicKoszul.derivedUniverseLift A).obj K)
           (fun _ ↦ (ULift.up a : ULift.{v} A) • 𝟙 _)) L ∧ IsZero L) ↔
-      (∃ L, IsDerivedLimit
+      (∃ L, CategoryTheory.Pretriangulated.IsDerivedLimit
         (Functor.ofOpSequence (X := fun _ : ℕ ↦ K) (fun _ ↦ a • 𝟙 K)) L ∧ IsZero L)
 
 end KoszulCompletion
 end
+end Stacks

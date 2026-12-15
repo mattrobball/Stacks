@@ -27,9 +27,10 @@ class in `Ext¹_{𝒪_X}(NL_{X/k}, 𝒪_X ⊗_k V)`: the difference class of
 * [Stacks Project, Tag 08UC](https://stacks.math.columbia.edu/tag/08UC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedSpaceThickening
 
 universe u
@@ -228,3 +229,4 @@ theorem bijective_tangentExtClassAt (V : FGModuleCat.{u} k) :
 end Deformation.Examples
 
 end
+end Stacks

@@ -69,13 +69,14 @@ isomorphisms — so nothing about the internal counit of that proof is needed.
 * [Stacks Project, Tag 0AF0](https://stacks.math.columbia.edu/tag/0AF0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory Cech TensorProduct
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
@@ -617,3 +618,4 @@ end Elementary
 end FormalGlueing
 
 end
+end Stacks

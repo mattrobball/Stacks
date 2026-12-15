@@ -65,10 +65,10 @@ end Stacks.ConstantSheaf
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [Ring Λ]
 
 /-- **The constant sheaf on a finite projective module is constructible flat** on Mathlib's small
 étale site: its transport to the small étale site of Stacks 021B is the constant sheaf there,
@@ -77,17 +77,17 @@ public theorem isConstructibleFlatEtaleModule_constantSheaf (X : B.Scheme)
     (M : ModuleCat.{max (u + 1) r} Λ) [Module.Finite Λ M] [Module.Projective Λ M] :
     IsConstructibleFlatEtaleModule B X Λ
       ((constantSheaf X.obj.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).obj M) := by
-  let := SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
-  have : IsIso ((SmallEtale.toEtaleSite B X.obj X.property).obj
-      (SmallEtale.final B X.obj X.property)).hom :=
+  let := AlgebraicGeometry.SmallEtale.hasSheafify_moduleCat.{u, r, r} B X Λ
+  have : IsIso ((AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property).obj
+      (AlgebraicGeometry.SmallEtale.final B X.obj X.property)).hom :=
     inferInstanceAs (IsIso (B.inclusion.map (𝟙 _)))
-  have e := (equivCommuteConstant' (SmallEtale.topology B X.obj X.property)
+  have e := (equivCommuteConstant' (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{max (u + 1) r} Λ) X.obj.smallEtaleTopology
-    (SmallEtale.toEtaleSite B X.obj X.property)
-    (SmallEtale.finalIsTerminal B X.obj X.property) (isTerminalOfIsIsoHom _)).app M
-  exact isConstructibleFlatModuleSheaf_congr B X Λ e
-    (fun U => ⟨ConstructibleStratification.singleReduced B X U.val, fun _ =>
-      isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ _
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.finalIsTerminal B X.obj X.property) (isTerminalOfIsIsoHom _)).app M
+  exact AlgebraicGeometry.isConstructibleFlatModuleSheaf_congr B X Λ e
+    (fun U => ⟨AlgebraicGeometry.ConstructibleStratification.singleReduced B X U.val, fun _ =>
+      AlgebraicGeometry.isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ _
         (Stacks.ConstantSheaf.isFiniteProjectiveLocallyConstant_constantSheaf Λ _ M)⟩)
 
 /-- **The constant sheaf `Λ` in degree zero lies in `D_ctf(X_étale, Λ)`**: it is represented by

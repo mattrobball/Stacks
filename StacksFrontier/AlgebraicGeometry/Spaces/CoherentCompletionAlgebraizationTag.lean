@@ -33,20 +33,22 @@ functor of Stacks 08B4, implied by the Noetherian hypothesis.
 * [Stacks Project, Tag 08BB](https://stacks.math.columbia.edu/tag/08BB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (𝓘 : (SheafOfModules.unit
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O))).Submodule)
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
-    (hI : 𝓘.toSheafOfModules.IsQuasicoherentOnSite)
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
+    (hI : (SheafOfModules.IsQuasicoherentOnSite 𝓘.toSheafOfModules))
 
 /-- **Stacks 08BB.**  Let `F` be a Noetherian algebraic space over `S` and `𝓘 ⊆ 𝒪_F` a
 quasi-coherent sheaf of ideals.  Let `G` be a coherent `𝒪_F`-module, `E` an object of
@@ -64,7 +66,7 @@ and it is unique up to unique isomorphism: for any two such triples `(M, a, β)`
 `e^∧ ∘ β = β'`. -/
 @[stacks 08BB]
 theorem exists_algebraization_and_existsUnique_iso
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hN : IsNoetherian B S hS hZ F)
     {G : CoherentModules.{u, u} B S hS F hF} {E : CoherentAdicSystems B S hS F hF 𝓘}
     (α : E ⟶ (completionFunctor B S hS F hF 𝓘 hI).obj G)
     (hα : IsSystemKernelCokernelAnnihilatedByPower B S hS F hF 𝓘 α.hom) :
@@ -89,3 +91,4 @@ theorem exists_algebraization_and_existsUnique_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

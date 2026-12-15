@@ -64,8 +64,8 @@ private theorem eq_of_comp_eq_of_isIso_appTop {A B : Scheme.{u}} {R : CommRingCa
 rational bridge with `c ≫ g = c ≫ g'` are equal. -/
 theorem structureMorphism_eq_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) {g g' : Y ⟶ Spec (.of k)} (h : c ≫ g = c ≫ g') :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) {g g' : Y ⟶ Spec (.of k)} (h : c ≫ g = c ≫ g') :
     g = g' := by
   have := isIso_appTop_of_isContractionOfRationalBridge hdim hnodal hc
   exact eq_of_comp_eq_of_isIso_appTop h
@@ -77,29 +77,29 @@ to `Y` which carries the canonical map from the closure `X'` of the complement t
 of `c` to `X'`, and the structure morphism `pushoutToBase` to `g`. -/
 theorem exists_iso_pushoutScheme_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) {g : Y ⟶ Spec (.of k)}
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) {g : Y ⟶ Spec (.of k)}
     (hcg : c ≫ g = X ↘ Spec (.of k)) :
-    ∃ e : pushoutScheme (bridgePushoutSituation hdim hnodal hC) ≅ Y,
-      pushoutInl (bridgePushoutSituation hdim hnodal hC) ≫ e.hom = complementaryCurveι C ≫ c ∧
-      e.hom ≫ g = pushoutToBase (bridgePushoutSituation hdim hnodal hC) := by
+    ∃ e : AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC) ≅ Y,
+      AlgebraicGeometry.pushoutInl (bridgePushoutSituation hdim hnodal hC) ≫ e.hom = AlgebraicGeometry.complementaryCurveι C ≫ c ∧
+      e.hom ≫ g = AlgebraicGeometry.pushoutToBase (bridgePushoutSituation hdim hnodal hC) := by
   let s := bridgePushoutSituation hdim hnodal hC
   obtain ⟨-, a, b, hpo, hac, hbc⟩ := id hc
   have hpos : IsPushout s.i s.j a b := hpo
-  let e : pushoutScheme s ≅ Y :=
-    (pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout s.X s.Y hpos
-  have hia : pushoutInl s ≫ e.hom = a :=
-    IsPushout.inl_isoIsPushout_hom s.X s.Y (pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
-  have hib : pushoutInr s ≫ e.hom = b :=
-    IsPushout.inr_isoIsPushout_hom s.X s.Y (pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
+  let e : AlgebraicGeometry.pushoutScheme s ≅ Y :=
+    (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout s.X s.Y hpos
+  have hia : AlgebraicGeometry.pushoutInl s ≫ e.hom = a :=
+    IsPushout.inl_isoIsPushout_hom s.X s.Y (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
+  have hib : AlgebraicGeometry.pushoutInr s ≫ e.hom = b :=
+    IsPushout.inr_isoIsPushout_hom s.X s.Y (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout hpos
   refine ⟨e, hia.trans hac.symm, ?_⟩
-  refine (pushoutAlongClosedImmersionAndIntegral s).isPushout.hom_ext ?_ ?_
-  · change pushoutInl s ≫ e.hom ≫ g = pushoutInl s ≫ pushoutToBase s
+  refine (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.hom_ext ?_ ?_
+  · change AlgebraicGeometry.pushoutInl s ≫ e.hom ≫ g = AlgebraicGeometry.pushoutInl s ≫ AlgebraicGeometry.pushoutToBase s
     rw [reassoc_of% hia, ← hac]
     exact (Category.assoc _ _ _).trans ((congrArg _ hcg).trans
       (pushoutInl_comp_pushoutToBase_bridge hdim hnodal hC).symm)
-  · change pushoutInr s ≫ e.hom ≫ g = pushoutInr s ≫ pushoutToBase s
-    rw [reassoc_of% hib, show pushoutInr s ≫ pushoutToBase s = s.pY by simp [pushoutToBase]]
+  · change AlgebraicGeometry.pushoutInr s ≫ e.hom ≫ g = AlgebraicGeometry.pushoutInr s ≫ AlgebraicGeometry.pushoutToBase s
+    rw [reassoc_of% hib, show AlgebraicGeometry.pushoutInr s ≫ AlgebraicGeometry.pushoutToBase s = s.pY by simp [AlgebraicGeometry.pushoutToBase]]
     have hC' : C.subscheme.toSpecΓ ≫ b ≫ g = C.subscheme.toSpecΓ ≫ s.pY := by
       rw [← Category.assoc, ← hbc, Category.assoc, hcg]
       exact (toSpecΓ_comp_bridgeSectionsStructureMap C).symm
@@ -111,18 +111,18 @@ singularities over `k`, for any structure morphism `g : Y ⟶ Spec k` with `c �
 morphism of `X`. -/
 theorem hasAtWorstNodalSingularities_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) {g : Y ⟶ Spec (.of k)}
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) {g : Y ⟶ Spec (.of k)}
     (hcg : c ≫ g = X ↘ Spec (.of k)) :
     letI : Y.Over (Spec (.of k)) := ⟨g⟩
     HasAtWorstNodalSingularities k Y := by
   let : Y.Over (Spec (.of k)) := ⟨g⟩
   obtain ⟨e, -, heg⟩ := exists_iso_pushoutScheme_of_isContractionOfRationalBridge hdim hnodal hc hcg
-  let p : pushoutScheme (bridgePushoutSituation hdim hnodal hC) ⟶ Spec (.of k) :=
-    pushoutToBase (bridgePushoutSituation hdim hnodal hC)
-  have hP : let : (pushoutScheme (bridgePushoutSituation hdim hnodal hC)).Over (Spec (.of k)) :=
+  let p : AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC) ⟶ Spec (.of k) :=
+    AlgebraicGeometry.pushoutToBase (bridgePushoutSituation hdim hnodal hC)
+  have hP : let : (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)).Over (Spec (.of k)) :=
       ⟨p⟩
-      HasAtWorstNodalSingularities k (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) :=
+      HasAtWorstNodalSingularities k (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) :=
     hasAtWorstNodalSingularities_pushoutScheme_bridge hdim hnodal hC
   have : LocallyOfFiniteType p := locallyOfFiniteType_pushoutToBase_bridge hdim hnodal hC
   have heg' : e.hom ≫ g = p := heg
@@ -134,7 +134,7 @@ theorem hasAtWorstNodalSingularities_of_isContractionOfRationalBridge
     exact (IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph).symm
   intro y hy
   have hyc : IsClosed ({e.inv.base y} :
-      Set (pushoutScheme (bridgePushoutSituation hdim hnodal hC))) := by
+      Set (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC))) := by
     have h := e.inv.homeomorph.isClosedMap _ hy
     rwa [Set.image_singleton] at h
   have h := smoothAt_or_isNode_of_etale_of_comm k p g hPdim hYdim (𝟙 _) e.hom
@@ -148,42 +148,42 @@ theorem hasAtWorstNodalSingularities_of_isContractionOfRationalBridge
 than `X`. -/
 theorem ncard_irreducibleComponents_lt_of_isContractionOfRationalBridge
     (hdim : topologicalKrullDim X = 1) (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} {hC : IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
-    (hc : IsContractionOfRationalBridge hC c) :
+    {C : X.IdealSheafData} {hC : AlgebraicGeometry.IsRationalBridge k X C} {Y : Scheme.{u}} {c : X ⟶ Y}
+    (hc : AlgebraicGeometry.IsContractionOfRationalBridge hC c) :
     (irreducibleComponents Y).ncard < (irreducibleComponents X).ncard := by
   let s := bridgePushoutSituation hdim hnodal hC
   obtain ⟨g, hcg, -⟩ := exists_isProper_structureMorphism_contraction_bridge hdim hnodal hc
   obtain ⟨e, hea, -⟩ := exists_iso_pushoutScheme_of_isContractionOfRationalBridge hdim hnodal hc hcg
-  have : IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
+  have : AlgebraicGeometry.IsReduced X := isReduced_of_hasAtWorstNodalSingularities k X hnodal
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
-  have : IsNoetherian X := ⟨⟩
-  have : IsLocallyNoetherian (complementaryCurve C) :=
-    LocallyOfFiniteType.isLocallyNoetherian (complementaryCurveι C)
-  have : CompactSpace (complementaryCurve C) :=
-    QuasiCompact.compactSpace_of_compactSpace (complementaryCurveι C)
-  have : IsNoetherian (complementaryCurve C) := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian X := ⟨⟩
+  have : IsLocallyNoetherian (AlgebraicGeometry.complementaryCurve C) :=
+    LocallyOfFiniteType.isLocallyNoetherian (AlgebraicGeometry.complementaryCurveι C)
+  have : CompactSpace (AlgebraicGeometry.complementaryCurve C) :=
+    QuasiCompact.compactSpace_of_compactSpace (AlgebraicGeometry.complementaryCurveι C)
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.complementaryCurve C) := ⟨⟩
   have hdom : IsSchemeTheoreticallyDominant
       (Scheme.IdealSheafData.inclusion (I := C)
-        (J := intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
+        (J := AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) le_sup_left ≫
         C.subscheme.toSpecΓ) := by
     have := hC.isIntegral
     let : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-    have : Nonempty (intersectionWithComplementaryCurve C) := nonempty_intersection_bridge hC
+    have : Nonempty (AlgebraicGeometry.intersectionWithComplementaryCurve C) := nonempty_intersection_bridge hC
     have : Subsingleton (Spec Γ(C.subscheme, ⊤) : Type u) :=
       inferInstanceAs (Subsingleton (PrimeSpectrum (Γ(C.subscheme, ⊤) : Type u)))
     exact IsSchemeTheoreticallyDominant.of_isDominant _
   have hsj : IsSchemeTheoreticallyDominant s.j := hdom
-  have : Surjective (pushoutInl s) := pushoutInl_surjective s
-  have : Surjective (pushoutInl s ≫ e.hom) := inferInstance
+  have : Surjective (AlgebraicGeometry.pushoutInl s) := AlgebraicGeometry.pushoutInl_surjective s
+  have : Surjective (AlgebraicGeometry.pushoutInl s ≫ e.hom) := inferInstance
   calc (irreducibleComponents Y).ncard
-      ≤ (irreducibleComponents (complementaryCurve C)).ncard :=
-        (ncard_irreducibleComponents_le_of_surjective _ (pushoutInl s ≫ e.hom).continuous
+      ≤ (irreducibleComponents (AlgebraicGeometry.complementaryCurve C)).ncard :=
+        (ncard_irreducibleComponents_le_of_surjective _ (AlgebraicGeometry.pushoutInl s ≫ e.hom).continuous
           Surjective.surj
-          (NoetherianSpace.finite_irreducibleComponents (α := complementaryCurve C))).2
+          (NoetherianSpace.finite_irreducibleComponents (α := AlgebraicGeometry.complementaryCurve C))).2
     _ < (irreducibleComponents X).ncard :=
-        ncard_irreducibleComponents_complementaryCurve_lt C hC.support_mem_irreducibleComponents
+        AlgebraicGeometry.ncard_irreducibleComponents_complementaryCurve_lt C hC.support_mem_irreducibleComponents
 
 end Stacks.Curves
 
@@ -195,8 +195,8 @@ variable {k : Type u} [Field k]
 proper over `k`, of dimension one, with `H⁰(X, 𝒪_X) = k` and at-worst-nodal singularities, the
 target `Y` has the same four properties and the same genus, and `c` satisfies `𝒪_Y = c_*𝒪_X` and
 `Rⁱ c_*𝒪_X = 0` for `i > 0`. -/
-theorem standing_target {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
-    {c : X ⟶ Y} (hseq : IsIteratedContractionOfRationalBridges k fX fY c)
+theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.standing_target {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶ Spec (.of k)}
+    {c : X ⟶ Y} (hseq : Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY c)
     (hproper : IsProper fX) (hdim : topologicalKrullDim X = 1)
     (hglobal : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop))
     (hnodal : letI : X.Over (Spec (.of k)) := ⟨fX⟩
@@ -204,14 +204,14 @@ theorem standing_target {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶
     IsProper fY ∧ topologicalKrullDim Y = 1 ∧
       IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fY.appTop) ∧
       @Stacks.Curves.HasAtWorstNodalSingularities k _ Y ⟨fY⟩ ∧
-      genus fY = genus fX ∧
+      Stacks.AlgebraicGeometry.genus fY = Stacks.AlgebraicGeometry.genus fX ∧
       IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom) ∧
       ∀ i : ℕ, 0 < i → Limits.IsZero (((Scheme.Modules.pushforward c).rightDerived i).obj
         (SheafOfModules.unit X.ringCatSheaf)) := by
   induction hseq with
   | identity X fX =>
     refine ⟨hproper, hdim, hglobal, hnodal, rfl, ?_, fun i hi => ?_⟩
-    · exact isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W =>
+    · exact Stacks.AlgebraicGeometry.isIso_unitToPushforwardObjUnit_of_forall_isIso_app _ fun W =>
         Functor.map_isIso (forget₂ CommRingCat RingCat) ((𝟙 X : X ⟶ X).app W.unop)
     · have : (Scheme.Modules.pushforward (𝟙 X)).IsEquivalence :=
         Functor.IsEquivalence.mk' (Scheme.Modules.pushforward (𝟙 X))
@@ -221,7 +221,7 @@ theorem standing_target {X Y : Scheme.{u}} {fX : X ⟶ Spec (.of k)} {fY : Y ⟶
           (Scheme.Modules.pushforwardComp (𝟙 X) (𝟙 X) ≪≫
             Scheme.Modules.pushforwardCongr (Category.id_comp _) ≪≫
             Scheme.Modules.pushforwardId X)
-      exact Functor.isZero_rightDerived_of_exact _ _ i hi
+      exact Stacks.CategoryTheory.Functor.isZero_rightDerived_of_exact _ _ i hi
   | @step X Y Z fX fY fZ c d C hC hbase hd ih =>
     let : X.Over (Spec (.of k)) := ⟨fX⟩
     have : IsProper (X ↘ Spec (.of k)) := hproper
@@ -261,21 +261,21 @@ include hdim hnodal
 /-- A proper one-dimensional curve over `k` with `H⁰(X, 𝒪_X) = k` and at-worst-nodal
 singularities admits a chain of contractions of rational bridges whose target is proper over `k`
 and has no rational bridge. -/
-theorem exists_forall_not_isRationalBridge :
+theorem _root_.Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges.exists_forall_not_isRationalBridge :
     ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of k)) (c : X ⟶ Y),
-      IsIteratedContractionOfRationalBridges k fX fY c ∧ IsProper fY ∧
+      Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY c ∧ IsProper fY ∧
         ∀ C : Y.IdealSheafData,
           letI : Y.Over (Spec (.of k)) := ⟨fY⟩
-          ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ IsRationalBridge k Y C := by
+          ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge k Y C := by
   suffices h : ∀ (n : ℕ) (X : Scheme.{u}) (fX : X ⟶ Spec (.of k)),
       (irreducibleComponents X).ncard = n → IsProper fX → topologicalKrullDim X = 1 →
       IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ fX.appTop) →
       @Stacks.Curves.HasAtWorstNodalSingularities k _ X ⟨fX⟩ →
       ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of k)) (c : X ⟶ Y),
-        IsIteratedContractionOfRationalBridges k fX fY c ∧ IsProper fY ∧
+        Stacks.AlgebraicGeometry.IsIteratedContractionOfRationalBridges k fX fY c ∧ IsProper fY ∧
           ∀ C : Y.IdealSheafData,
             let : Y.Over (Spec (.of k)) := ⟨fY⟩
-            ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ IsRationalBridge k Y C from
+            ∀ _ : IsProper (Y ↘ Spec (.of k)), ¬ Stacks.AlgebraicGeometry.IsRationalBridge k Y C from
     h _ X fX rfl inferInstance hdim inferInstance hnodal
   intro n
   induction n using Nat.strong_induction_on with
@@ -284,7 +284,7 @@ theorem exists_forall_not_isRationalBridge :
   let : X.Over (Spec (.of k)) := ⟨fX⟩
   have : IsProper (X ↘ Spec (.of k)) := hproper
   have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ (X ↘ Spec (.of k)).appTop) := hglobal
-  by_cases hbridge : ∃ C : X.IdealSheafData, IsRationalBridge k X C
+  by_cases hbridge : ∃ C : X.IdealSheafData, Stacks.AlgebraicGeometry.IsRationalBridge k X C
   · obtain ⟨C, hC⟩ := hbridge
     obtain ⟨Y, c, hc⟩ := Stacks.Curves.exists_pushout_contraction_bridge hdim hnodal hC
     obtain ⟨g, hcg, hgp, hgdim, hgglob, -⟩ :=

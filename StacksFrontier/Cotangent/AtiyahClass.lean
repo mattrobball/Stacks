@@ -94,7 +94,7 @@ arguments. Both identifications are proved downstream, at the site `C_{B/A}` its
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
   (moduleSheaves PrincipalPartsSequence principalPartsSequenceOfSite)
 
 universe u
@@ -209,49 +209,49 @@ variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
 
 /-- A small model of the site `C_{B/A}`, whose objects live in `Type (u + 1)` and whose morphisms
 live in `Type u`. -/
-abbrev atiyahSite := AsSmall.{u} (polynomialSite A B)
+abbrev _root_.Stacks.CommAlgCat.atiyahSite := AsSmall.{u} (Stacks.CommAlgCat.polynomialSite A B)
 
 /-- The comparison functor from presheaves on `C_{B/A}` to presheaves on its small model. -/
-abbrev atiyahSiteFunctor : (atiyahSite A B)ᵒᵖ ⥤ (polynomialSite A B)ᵒᵖ :=
-  (AsSmall.equiv (C := polynomialSite A B)).inverse.op
+abbrev _root_.Stacks.CommAlgCat.atiyahSiteFunctor : (Stacks.CommAlgCat.atiyahSite A B)ᵒᵖ ⥤ (Stacks.CommAlgCat.polynomialSite A B)ᵒᵖ :=
+  (AsSmall.equiv (C := Stacks.CommAlgCat.polynomialSite A B)).inverse.op
 
 /-- The structure sheaf `𝒪` of `C_{B/A}`, read on the small model. The topology is chaotic, so
 every presheaf is a sheaf. -/
-def atiyahStructureSheaf :
-    Sheaf (⊥ : GrothendieckTopology (atiyahSite A B)) CommRingCat.{u + 1} :=
-  ⟨atiyahSiteFunctor A B ⋙ polynomialStructurePresheaf A B, Presheaf.isSheaf_bot _⟩
+def _root_.Stacks.CommAlgCat.atiyahStructureSheaf :
+    Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.atiyahSite A B)) CommRingCat.{u + 1} :=
+  ⟨Stacks.CommAlgCat.atiyahSiteFunctor A B ⋙ Stacks.CommAlgCat.polynomialStructurePresheaf A B, Presheaf.isSheaf_bot _⟩
 
 /-- The constant sheaf of rings `A` on `C_{B/A}`, over which the relative differentials and the
 principal parts of `𝒪` are taken. -/
-def atiyahBaseSheaf :
-    Sheaf (⊥ : GrothendieckTopology (atiyahSite A B)) CommRingCat.{u + 1} :=
-  ⟨(Functor.const (atiyahSite A B)ᵒᵖ).obj (CommRingCat.of (ULift.{u + 1} A)),
+def _root_.Stacks.CommAlgCat.atiyahBaseSheaf :
+    Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.atiyahSite A B)) CommRingCat.{u + 1} :=
+  ⟨(Functor.const (Stacks.CommAlgCat.atiyahSite A B)ᵒᵖ).obj (CommRingCat.of (ULift.{u + 1} A)),
     Presheaf.isSheaf_bot _⟩
 
 /-- The map of sheaves of rings `A ⟶ 𝒪` given by the `A`-algebra structure of each object of
 `C_{B/A}`. -/
-def atiyahBaseHom : atiyahBaseSheaf A B ⟶ atiyahStructureSheaf A B :=
+def _root_.Stacks.CommAlgCat.atiyahBaseHom : Stacks.CommAlgCat.atiyahBaseSheaf A B ⟶ Stacks.CommAlgCat.atiyahStructureSheaf A B :=
   ⟨{ app X := CommRingCat.ofHom
-        ((ULift.ringEquiv (R := (((atiyahSiteFunctor A B).obj X).unop.unop.obj.left :
+        ((ULift.ringEquiv (R := (((Stacks.CommAlgCat.atiyahSiteFunctor A B).obj X).unop.unop.obj.left :
             Type u))).symm.toRingHom.comp
           ((algebraMap A _).comp (ULift.ringEquiv (R := A)).toRingHom))
      naturality X Y f := by
        apply CommRingCat.hom_ext
        ext a
        exact congrArg ULift.up
-         ((((atiyahSiteFunctor A B).map f).unop.unop.hom.left.hom.commutes a.down).symm) }⟩
+         ((((Stacks.CommAlgCat.atiyahSiteFunctor A B).map f).unop.unop.hom.left.hom.commutes a.down).symm) }⟩
 
 /-- The sheaf of rings underlying `𝒪`. -/
-abbrev atiyahRingSheaf : Sheaf (⊥ : GrothendieckTopology (atiyahSite A B)) RingCat.{u + 1} :=
-  Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (atiyahStructureSheaf A B)
+abbrev _root_.Stacks.CommAlgCat.atiyahRingSheaf : Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.atiyahSite A B)) RingCat.{u + 1} :=
+  Stacks.SheafOfModules.Tensor.ringSheaf.{u + 1, u + 1, u + 1} (Stacks.CommAlgCat.atiyahStructureSheaf A B)
 
 /-- The map `𝒪 ⟶ B̲` given by the augmentations, as the coefficient map of derived lower
 shriek. -/
-def atiyahCoefficientHom :
-    (atiyahRingSheaf A B).obj ⟶
-      (Functor.const (atiyahSite A B)ᵒᵖ).obj (RingCat.of (ULift.{u + 1} (B : Type u))) :=
+def _root_.Stacks.CommAlgCat.atiyahCoefficientHom :
+    (Stacks.CommAlgCat.atiyahRingSheaf A B).obj ⟶
+      (Functor.const (Stacks.CommAlgCat.atiyahSite A B)ᵒᵖ).obj (RingCat.of (ULift.{u + 1} (B : Type u))) :=
   Functor.whiskerRight
-    (Functor.whiskerLeft (atiyahSiteFunctor A B) (polynomialAugmentationPresheaf A B))
+    (Functor.whiskerLeft (Stacks.CommAlgCat.atiyahSiteFunctor A B) (Stacks.CommAlgCat.polynomialAugmentationPresheaf A B))
     (forget₂ CommRingCat.{u + 1} RingCat.{u + 1})
 
 /-! ### The Atiyah triangle of a module -/
@@ -260,59 +260,59 @@ variable (M : ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
 
 /-- A `B`-module read as a sheaf of `𝒪`-modules on `C_{B/A}`: the constant sheaf with value `M`,
 with `P` acting through the augmentation `α : P → B`. -/
-def atiyahModuleSheaf : moduleSheaves.{u + 1, u + 1, u + 1, u + 1} (atiyahStructureSheaf A B) :=
+def _root_.Stacks.CommAlgCat.atiyahModuleSheaf : moduleSheaves.{u + 1, u + 1, u + 1, u + 1} (Stacks.CommAlgCat.atiyahStructureSheaf A B) :=
   (Stacks.ModulesOnACategory.chaoticSheafPresheafEquivalence.{u + 1}
-      (atiyahRingSheaf A B)).inverse.obj
+      (Stacks.CommAlgCat.atiyahRingSheaf A B)).inverse.obj
     ((Stacks.ChaoticSite.coefficientRestriction (ULift.{u + 1} (B : Type u))
-      (atiyahRingSheaf A B).obj (atiyahCoefficientHom A B)).obj ((Functor.const _).obj M))
+      (Stacks.CommAlgCat.atiyahRingSheaf A B).obj (Stacks.CommAlgCat.atiyahCoefficientHom A B)).obj ((Functor.const _).obj M))
 
 /-- The sequence of first principal parts of the sheaves of `𝒪`-modules on `C_{B/A}`, relative to
 the constant sheaf of rings `A`. -/
-def atiyahPrincipalPartsSequence :
-    PrincipalPartsSequence.{u + 1, u + 1, u + 1, u + 1} (atiyahBaseSheaf A B)
-      (atiyahStructureSheaf A B) (atiyahBaseHom A B) :=
-  principalPartsSequenceOfSite.{u + 1, u + 1, u + 1, u + 1} _ _ (atiyahBaseHom A B)
+def _root_.Stacks.CommAlgCat.atiyahPrincipalPartsSequence :
+    PrincipalPartsSequence.{u + 1, u + 1, u + 1, u + 1} (Stacks.CommAlgCat.atiyahBaseSheaf A B)
+      (Stacks.CommAlgCat.atiyahStructureSheaf A B) (Stacks.CommAlgCat.atiyahBaseHom A B) :=
+  principalPartsSequenceOfSite.{u + 1, u + 1, u + 1, u + 1} _ _ (Stacks.CommAlgCat.atiyahBaseHom A B)
 
 /-- **Stacks 09DD.** The Atiyah triangle of a `B`-module `M`: the image under
 `Lπ_! : D(𝒪) ⟶ D(B)` of the sequence of first principal parts of `M` on `C_{B/A}`. -/
 @[stacks 09DD "the triangle"]
-def polynomialAtiyahTriangle :
+def _root_.Stacks.CommAlgCat.polynomialAtiyahTriangle :
     Triangle (DerivedCategory (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))) :=
-  Stacks.Atiyah.triangle (atiyahPrincipalPartsSequence A B) (atiyahModuleSheaf A B M)
-    (ULift.{u + 1} (B : Type u)) (atiyahCoefficientHom A B)
+  Stacks.Atiyah.triangle (Stacks.CommAlgCat.atiyahPrincipalPartsSequence A B) (Stacks.CommAlgCat.atiyahModuleSheaf A B M)
+    (ULift.{u + 1} (B : Type u)) (Stacks.CommAlgCat.atiyahCoefficientHom A B)
 
 /-- **Stacks 09DD.** The Atiyah triangle is distinguished. -/
 @[stacks 09DD "the triangle is distinguished"]
-theorem polynomialAtiyahTriangle_distinguished :
-    polynomialAtiyahTriangle A B M ∈ distinguishedTriangles :=
+theorem _root_.Stacks.CommAlgCat.polynomialAtiyahTriangle_distinguished :
+    Stacks.CommAlgCat.polynomialAtiyahTriangle A B M ∈ distinguishedTriangles :=
   Stacks.Atiyah.triangle_distinguished _ _ _ _
 
 /-- The second term of the Atiyah triangle is `Lπ_!` of the sheaf of first principal parts of
 `M` on `C_{B/A}`. -/
-theorem polynomialAtiyahTriangle_obj₂ : (polynomialAtiyahTriangle A B M).obj₂ =
-    (Stacks.Atiyah.lowerShriek (ULift.{u + 1} (B : Type u)) (atiyahCoefficientHom A B)).obj
+theorem _root_.Stacks.CommAlgCat.polynomialAtiyahTriangle_obj₂ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₂ =
+    (Stacks.Atiyah.lowerShriek (ULift.{u + 1} (B : Type u)) (Stacks.CommAlgCat.atiyahCoefficientHom A B)).obj
       ((DerivedCategory.singleFunctor _ 0).obj (Stacks.Atiyah.chaoticModel.obj
-        ((atiyahPrincipalPartsSequence A B).principalParts.obj (atiyahModuleSheaf A B M)))) :=
+        ((Stacks.CommAlgCat.atiyahPrincipalPartsSequence A B).principalParts.obj (Stacks.CommAlgCat.atiyahModuleSheaf A B M)))) :=
   rfl
 
 /-- **Stacks 09DD.** The Atiyah class of `M`: the last arrow of the Atiyah triangle. -/
 @[stacks 09DD "the Atiyah class, the last arrow of the triangle"]
-def polynomialAtiyahClass :
-    (polynomialAtiyahTriangle A B M).obj₃ ⟶ (polynomialAtiyahTriangle A B M).obj₁⟦(1 : ℤ)⟧ :=
-  (polynomialAtiyahTriangle A B M).mor₃
+def _root_.Stacks.CommAlgCat.polynomialAtiyahClass :
+    (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₃ ⟶ (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₁⟦(1 : ℤ)⟧ :=
+  (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).mor₃
 
 /-- **Stacks 09DD.** The Atiyah triangle written with its first and third terms replaced by
 objects identified with them: for `L` identified with `Lπ_!(Ω_{𝒪/A} ⊗_𝒪 M)` and `N` identified
 with `Lπ_!(M)`, the sequence `L ⟶ Lπ_!(P¹_{𝒪/A}(M)) ⟶ N ⟶ L[1]` is a distinguished triangle,
 whose last arrow is the Atiyah class of `M`. -/
 @[stacks 09DD "the displayed triangle"]
-theorem polynomialAtiyahTriangle_distinguished_of_iso
+theorem _root_.Stacks.CommAlgCat.polynomialAtiyahTriangle_distinguished_of_iso
     (L N : DerivedCategory (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
-    (e₁ : (polynomialAtiyahTriangle A B M).obj₁ ≅ L)
-    (e₃ : (polynomialAtiyahTriangle A B M).obj₃ ≅ N) :
-    Triangle.mk (e₁.inv ≫ (polynomialAtiyahTriangle A B M).mor₁)
-        ((polynomialAtiyahTriangle A B M).mor₂ ≫ e₃.hom)
-        (e₃.inv ≫ (polynomialAtiyahTriangle A B M).mor₃ ≫
+    (e₁ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₁ ≅ L)
+    (e₃ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₃ ≅ N) :
+    Triangle.mk (e₁.inv ≫ (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).mor₁)
+        ((Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).mor₂ ≫ e₃.hom)
+        (e₃.inv ≫ (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).mor₃ ≫
           (shiftFunctor (DerivedCategory (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
             (1 : ℤ)).map e₁.hom) ∈
       distinguishedTriangles :=
@@ -325,24 +325,24 @@ theorem polynomialAtiyahTriangle_distinguished_of_iso
 which is `CommAlgCat.atiyahClass` (`StacksFrontier/Cotangent/AtiyahClassBigSiteCanonical.lean`).
 That it is the last arrow of the displayed triangle is
 `CommAlgCat.polynomialAtiyahClassOfIso_mem_distinguished`. -/
-def polynomialAtiyahClassOfIso
+def _root_.Stacks.CommAlgCat.polynomialAtiyahClassOfIso
     (L N : DerivedCategory (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
-    (e₁ : (polynomialAtiyahTriangle A B M).obj₁ ≅ L)
-    (e₃ : (polynomialAtiyahTriangle A B M).obj₃ ≅ N) : N ⟶ L⟦(1 : ℤ)⟧ :=
-  e₃.inv ≫ polynomialAtiyahClass A B M ≫
+    (e₁ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₁ ≅ L)
+    (e₃ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₃ ≅ N) : N ⟶ L⟦(1 : ℤ)⟧ :=
+  e₃.inv ≫ Stacks.CommAlgCat.polynomialAtiyahClass A B M ≫
     (shiftFunctor (DerivedCategory (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
       (1 : ℤ)).map e₁.hom
 
 /-- The Atiyah class of `M` is the last arrow of the displayed distinguished triangle of
 Tag 09DD. -/
-theorem polynomialAtiyahClassOfIso_mem_distinguished
+theorem _root_.Stacks.CommAlgCat.polynomialAtiyahClassOfIso_mem_distinguished
     (L N : DerivedCategory (ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u))))
-    (e₁ : (polynomialAtiyahTriangle A B M).obj₁ ≅ L)
-    (e₃ : (polynomialAtiyahTriangle A B M).obj₃ ≅ N) :
-    Triangle.mk (e₁.inv ≫ (polynomialAtiyahTriangle A B M).mor₁)
-        ((polynomialAtiyahTriangle A B M).mor₂ ≫ e₃.hom)
-        (polynomialAtiyahClassOfIso A B M L N e₁ e₃) ∈ distinguishedTriangles :=
-  polynomialAtiyahTriangle_distinguished_of_iso A B M L N e₁ e₃
+    (e₁ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₁ ≅ L)
+    (e₃ : (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).obj₃ ≅ N) :
+    Triangle.mk (e₁.inv ≫ (Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).mor₁)
+        ((Stacks.CommAlgCat.polynomialAtiyahTriangle A B M).mor₂ ≫ e₃.hom)
+        (Stacks.CommAlgCat.polynomialAtiyahClassOfIso A B M L N e₁ e₃) ∈ distinguishedTriangles :=
+  Stacks.CommAlgCat.polynomialAtiyahTriangle_distinguished_of_iso A B M L N e₁ e₃
 
 end CommAlgCat
 

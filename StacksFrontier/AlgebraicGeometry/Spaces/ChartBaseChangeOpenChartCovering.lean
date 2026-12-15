@@ -72,15 +72,17 @@ containment obligation this library's big-site convention adds.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (V : SmallEtale B S hS X.obj)
     {W : SmallEtale B S hS Y.obj}
     (g : (comparisonFunctor B S hS Y).obj W ⟶ chartBaseChange B S hS f V)
@@ -151,7 +153,7 @@ theorem isPullback_openSubHomOfRestrict {A A' : BigFppfOver B S hS} (σ : A' ⟶
     reflectsLimitsOfShape_of_reflectsIsomorphisms
   refine IsPullback.of_map_of_faithful (BigFppfOver.toScheme B S hS) ?_
   rw [toScheme_map_openSubHom, toScheme_map_openSubHom]
-  exact (isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map σ) O).flip
+  exact (AlgebraicGeometry.isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map σ) O).flip
 
 /-- **The base change of a Zariski open of a chart, covered by an open subscheme of the covering
 chart.**  The morphism from the open chart of `W` cut out by the preimage of `O` to the base
@@ -340,3 +342,4 @@ theorem exists_openChart_isCovering_chartBaseChange_openChart :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

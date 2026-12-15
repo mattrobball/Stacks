@@ -43,7 +43,8 @@ cohomological degrees by the standard embedding `ComplexShape.embeddingDownNat`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -135,7 +136,7 @@ private lemma isIso_of_isIso_reduction
     ((ModuleCat.extendScalars (Ideal.Quotient.mk I)).map f)).mp inferInstance).comp
       eM.symm.bijective)
 
-open HomologicalComplex
+open _root_.HomologicalComplex
 
 /-- Extension of scalars sends the Koszul complex of a sequence to the Koszul complex of its
 image. -/
@@ -153,8 +154,8 @@ private theorem koszul_seqComplex_extendScalars_iso
     (fun n => by
       let e₀ : (F.obj (ModuleCat.of A (⋀[A]^n (Fin r → A))) : Type u) ≃ₗ[L]
           (TensorProduct A L (⋀[A]^n (Fin r → A))) :=
-        { toFun := id
-          invFun := id
+        { toFun := _root_.id
+          invFun := _root_.id
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl
           map_add' := fun _ _ => rfl
@@ -445,7 +446,7 @@ public lemma derivedIso_koszulOfLift
   let : CommRing S.A := S.commRingA
   rcases hdata with ⟨e₀, e₁, hf, hfbar⟩
   have hreg : RingTheory.Sequence.IsRegular S.A (List.ofFn f) := by
-    have hfp : (algebraMap S.R S.A).EssentiallyOfFinitePresentation := by
+    have hfp : (RingHom.EssentiallyOfFinitePresentation (algebraMap S.R S.A)) := by
       rcases S.essentiallyOfFinitePresentation with
         ⟨T, hT, hRT, hfin, M, hTS, hTower, hLoc⟩
       let : CommRing T := hT
@@ -601,3 +602,4 @@ public lemma derivedIso_koszulOfLift
   exact ⟨hPK.some.symm ≪≫ asIso (DerivedCategory.Q.map φ)⟩
 
 end AlgebraicGeometry
+end Stacks

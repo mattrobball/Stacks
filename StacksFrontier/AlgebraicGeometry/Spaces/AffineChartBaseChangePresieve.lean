@@ -37,15 +37,17 @@ carries a covering presieve whose members `W` are affine charts and whose base c
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Every étale chart is covered by its affine charts -/
 
@@ -53,7 +55,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 chart has affine underlying scheme. -/
 def SmallEtale.affineChartPresieve (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (V : SmallEtale B S hS F) : Presieve V :=
-  fun {W} _ ↦ IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)
+  fun {W} _ ↦ AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)
 
 /-- Every étale chart of an algebraic space is covered by its affine charts: the presieve of
 arrows with affine source generates a covering sieve. -/
@@ -78,8 +80,8 @@ theorem exists_presieve_isAffine_smallBaseChange {X Y : AlgebraicSpaces B S hS} 
     (V : SmallEtale B S hS Y.obj) :
     ∃ R : Presieve V, Sieve.generate R ∈ SmallEtale.topology B S hS Y.obj V ∧
       ∀ ⦃W : SmallEtale B S hS Y.obj⦄ (g : W ⟶ V), R g →
-        IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
-          IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
+        AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj W) ∧
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj
             ((smallBaseChange B S hS f hf).obj W)) :=
   ⟨SmallEtale.affineChartPresieve B S hS Y.obj V,
     SmallEtale.generate_affineChartPresieve_mem B S hS Y.obj V,
@@ -115,9 +117,9 @@ theorem exists_presieve_isAffine_smallBaseChange_chartMap {X Y : AlgebraicSpaces
     ∃ R : Presieve V',
       Sieve.generate R ∈ SmallEtale.topology B S hS (chartSpace B S hS Y V).obj V' ∧
         ∀ ⦃W : SmallEtale B S hS (chartSpace B S hS Y V).obj⦄ (g : W ⟶ V'), R g →
-          IsAffine ((SmallEtale.toOver B S hS (chartSpace B S hS Y V).obj ⋙
+          AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS (chartSpace B S hS Y V).obj ⋙
               BigFppfOver.toScheme B S hS).obj W) ∧
-            IsAffine ((SmallEtale.toOver B S hS
+            AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS
                 (chartSpace B S hS X ((smallBaseChange B S hS f hf).obj V)).obj ⋙
                 BigFppfOver.toScheme B S hS).obj
               ((smallBaseChange B S hS (smallBaseChangeChartMap B S hS f hf V)
@@ -129,3 +131,4 @@ theorem exists_presieve_isAffine_smallBaseChange_chartMap {X Y : AlgebraicSpaces
 end AlgebraicGeometry.Space
 
 end
+end Stacks

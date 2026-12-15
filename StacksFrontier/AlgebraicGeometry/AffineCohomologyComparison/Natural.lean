@@ -66,16 +66,16 @@ variable {A B C : Type*} [Category* A] [Category* B] [Category* C]
 public def singleRightDerivedUnit :
     F ⋙ DerivedCategory.Plus.singleFunctor B 0 ⟶
       DerivedCategory.Plus.singleFunctor A 0 ⋙ F.rightDerivedFunctorPlus :=
-  (Functor.mapSingleFunctorCompQhIso F).inv ≫
+  (CategoryTheory.Functor.mapSingleFunctorCompQhIso F).inv ≫
     Functor.whiskerLeft (HomotopyCategory.Plus.singleFunctor A 0)
       F.rightDerivedFunctorPlusUnith ≫
-    Functor.whiskerRight (Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv
+    Functor.whiskerRight (CategoryTheory.Functor.singleFunctorPlusIsoCompQh (A := A) 0).inv
       F.rightDerivedFunctorPlus
 
 omit [EnoughInjectives B] in
 /-- Its component at an `F`-acyclic object is the inverse of
 `rightDerivedFunctorPlusObjSingleIso`. -/
-public theorem singleRightDerivedUnit_app (X : A) (hX : F.rightAcyclic X) :
+public theorem singleRightDerivedUnit_app (X : A) (hX : (CategoryTheory.Functor.rightAcyclic F X)) :
     (singleRightDerivedUnit F).app X = (rightDerivedFunctorPlusObjSingleIso F X hX).inv := by
   have : IsIso (F.rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.singleFunctor A 0).obj X)) := by
@@ -100,7 +100,7 @@ public theorem singleRightDerivedUnit_app (X : A) (hX : F.rightAcyclic X) :
 omit [EnoughInjectives B] in
 /-- **Naturality of `rightDerivedFunctorPlusObjSingleIso`** between two `F`-acyclic objects. -/
 public theorem rightDerivedFunctorPlusObjSingleIso_naturality {X Y : A} (φ : X ⟶ Y)
-    (hX : F.rightAcyclic X) (hY : F.rightAcyclic Y) :
+    (hX : (CategoryTheory.Functor.rightAcyclic F X)) (hY : (CategoryTheory.Functor.rightAcyclic F Y)) :
     F.rightDerivedFunctorPlus.map ((DerivedCategory.Plus.singleFunctor A 0).map φ) ≫
         (rightDerivedFunctorPlusObjSingleIso F Y hY).hom =
       (rightDerivedFunctorPlusObjSingleIso F X hX).hom ≫
@@ -122,12 +122,12 @@ public theorem rightDerivedFunctorPlusObjSingleIso_naturality {X Y : A} (φ : X 
 /-- **Naturality of the collapse `R^n(G ∘ F) ≅ R^n G (F -)`**, in the `ℤ`-indexed form, between
 two `F`-acyclic objects. -/
 public theorem rightDerivedPlusCollapseIso_naturality
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
-    {X Y : A} (φ : X ⟶ Y) (hX : F.rightAcyclic X) (hY : F.rightAcyclic Y) (n : ℤ) :
-    ((F ⋙ G).rightDerivedPlus n).map φ ≫ (rightDerivedPlusCollapseIso F G hFG Y hY n).hom =
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    {X Y : A} (φ : X ⟶ Y) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (hY : (CategoryTheory.Functor.rightAcyclic F Y)) (n : ℤ) :
+    ((CategoryTheory.Functor.rightDerivedPlus (F ⋙ G) n)).map φ ≫ (rightDerivedPlusCollapseIso F G hFG Y hY n).hom =
       (rightDerivedPlusCollapseIso F G hFG X hX n).hom ≫
-        (G.rightDerivedPlus n).map (F.map φ) := by
-  dsimp only [rightDerivedPlusCollapseIso, Functor.rightDerivedPlus, Functor.comp_map,
+        ((CategoryTheory.Functor.rightDerivedPlus G n)).map (F.map φ) := by
+  dsimp only [rightDerivedPlusCollapseIso, CategoryTheory.Functor.rightDerivedPlus, Functor.comp_map,
     Functor.mapIso_hom, Iso.trans_hom, Functor.map_comp]
   rw [← Functor.map_comp, ← Functor.map_comp]
   refine congrArg (DerivedCategory.Plus.homologyFunctor C n).map ?_
@@ -141,8 +141,8 @@ public theorem rightDerivedPlusCollapseIso_naturality
 /-- **Naturality of the collapse `R^n(G ∘ F) ≅ R^n G (F -)`** for Mathlib's `ℕ`-indexed right
 derived functors, between two `F`-acyclic objects. -/
 public theorem rightDerivedCollapseIso_naturality
-    (hFG : ∀ I : A, Injective I → G.rightAcyclic (F.obj I))
-    {X Y : A} (φ : X ⟶ Y) (hX : F.rightAcyclic X) (hY : F.rightAcyclic Y) (n : ℕ) :
+    (hFG : ∀ I : A, Injective I → (CategoryTheory.Functor.rightAcyclic G (F.obj I)))
+    {X Y : A} (φ : X ⟶ Y) (hX : (CategoryTheory.Functor.rightAcyclic F X)) (hY : (CategoryTheory.Functor.rightAcyclic F Y)) (n : ℕ) :
     ((F ⋙ G).rightDerived n).map φ ≫ (rightDerivedCollapseIso F G hFG Y hY n).hom =
       (rightDerivedCollapseIso F G hFG X hX n).hom ≫ (G.rightDerived n).map (F.map φ) := by
   dsimp only [rightDerivedCollapseIso, Iso.trans_hom, Iso.symm_hom, Iso.app_hom, Iso.app_inv]

@@ -34,11 +34,11 @@ namespace Stacks.EtaleCohomology
 /-- **Elementary fibration neighbourhoods from good sections and the incidence construction**
 (SGA 4, Exposé XI, Proposition 3.3). -/
 theorem existsElementaryFibrationNeighbourhood_of_goodSections (k : Type u) [Field k]
-    (hgs : GoodNeighbourhood.ExistsGoodSections k)
-    (hinc : GoodNeighbourhood.IncidenceFromGoodSections k) :
+    (hgs : AlgebraicGeometry.GoodNeighbourhood.ExistsGoodSections k)
+    (hinc : AlgebraicGeometry.GoodNeighbourhood.IncidenceFromGoodSections k) :
     ExistsElementaryFibrationNeighbourhood k :=
   fun X p d _ _ hd x hx =>
-    GoodNeighbourhood.exists_elementaryFibrationNeighbourhood_of_goodSections k hgs hinc X p d hd
+    AlgebraicGeometry.GoodNeighbourhood.exists_elementaryFibrationNeighbourhood_of_goodSections k hgs hinc X p d hd
       x hx
 
 end Stacks.EtaleCohomology

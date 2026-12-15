@@ -93,17 +93,19 @@ is untagged, and isolates which step of the source's proof uses which input.
 * [Stacks Project, Tag 01CA](https://stacks.math.columbia.edu/tag/01CA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory modulesBraidedCategory modulesMonoidalClosed
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The forward map of an isomorphism is an epimorphism. -/
@@ -123,8 +125,8 @@ theorem epi_dualTwistComp (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAl
     (T : D ⊗ C ⟶ 𝟙_ (Modules.{u, u} B S hS F hF)) (hT : Epi T)
     (ψ : M ⟶ C ⊗ G) (hψ : Epi ψ) :
     Epi ((D ◁ ψ) ≫ (α_ D C G).inv ≫ (T ▷ G) ≫ (λ_ G).hom) := by
-  have e1 : Epi (D ◁ ψ) := have := hψ; Mon.epi_whiskerLeft D ψ
-  have e3 : Epi (T ▷ G) := have := hT; Mon.epi_whiskerRight G T
+  have e1 : Epi (D ◁ ψ) := have := hψ; CategoryTheory.Mon.epi_whiskerLeft D ψ
+  have e3 : Epi (T ▷ G) := have := hT; CategoryTheory.Mon.epi_whiskerRight G T
   exact @epi_comp _ _ _ _ _ _ e1 _ (@epi_comp _ _ _ _ _ _ (epi_hom_of_iso (α_ D C G).symm) _
     (@epi_comp _ _ _ _ _ _ e3 _ (epi_hom_of_iso (λ_ G))))
 
@@ -193,3 +195,4 @@ theorem hasResolutionProperty_of_isSurjective_isFiniteLocallyFree_unconditional 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

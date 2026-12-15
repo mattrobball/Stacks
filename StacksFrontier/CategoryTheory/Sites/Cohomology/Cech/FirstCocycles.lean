@@ -73,7 +73,7 @@ universe a w v u
 
 namespace Stacks.CechSite
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 /-- Evaluating a finite sum of morphisms of abelian groups is the sum of the evaluations. -/
 public lemma hom_sum_apply {M N : AddCommGrpCat.{a}} {ι : Type*} (s : Finset ι)

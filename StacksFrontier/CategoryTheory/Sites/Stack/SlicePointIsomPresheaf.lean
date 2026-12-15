@@ -46,13 +46,15 @@ The terminal object of `𝒟/U.left` is `Over.mk (𝟙 U.left)`, and the unique 
 * [Stacks Project, Tag 045G](https://stacks.math.columbia.edu/tag/045G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v₁ u₁ v₂ u₂ v₃ u₃
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u₁} [Category.{v₁} D] {X : D} {Z : Type u₂} [Category.{v₂} Z]
 
@@ -107,7 +109,7 @@ lemma isHomLift_map_toMkId (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
   simp only [Category.assoc, eqToHom_trans]
 
 /-- The image under `W` of `toMkId U a` is strongly cartesian. -/
-private lemma isStronglyCartesian_map_toMkId (hp : p.IsFiberedInGroupoids)
+private lemma isStronglyCartesian_map_toMkId (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     p.IsStronglyCartesian (structHom U a) (W.map (toMkId U a)) := by
   have := isHomLift_map_toMkId p U W hW a
@@ -117,16 +119,16 @@ variable [p.IsFibered]
 
 /-- The chosen pullback of the value at the terminal object along `structHom U a` is strongly
 cartesian. -/
-private lemma isStronglyCartesian_pullbackMap_structHom (hp : p.IsFiberedInGroupoids)
+private lemma isStronglyCartesian_pullbackMap_structHom (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     p.IsStronglyCartesian (structHom U a)
-      (IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a)) :=
+      (Functor.IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a)) :=
   hp.isStronglyCartesian_homLift _ _
 
 /-- The comparison isomorphism between the chosen pullback of the value at the terminal object
 and the value at an arbitrary object: both are cartesian lifts of the same morphism with the
 same target. -/
-noncomputable def sliceValueIso (hp : p.IsFiberedInGroupoids)
+noncomputable def sliceValueIso (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     (Over.iteratedSliceBackward U ⋙ pullbackSliceFunctor p (sliceValue p U W hW)).obj a ≅
       W.obj a := by
@@ -134,35 +136,35 @@ noncomputable def sliceValueIso (hp : p.IsFiberedInGroupoids)
   have h1 : p.IsStronglyCartesian (structHom U a) (W.map (toMkId U a)) :=
     hp.isStronglyCartesian_homLift _ _
   have h2 : p.IsStronglyCartesian (structHom U a)
-      (IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a)) :=
+      (Functor.IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a)) :=
     hp.isStronglyCartesian_homLift _ _
-  have E := IsStronglyCartesian.domainIsoOfBaseIso p
+  have E := Functor.IsStronglyCartesian.domainIsoOfBaseIso p
     (g := Iso.refl ((Over.map U.hom).obj a))
     (Category.id_comp (structHom U a)).symm (W.map (toMkId U a))
-    (IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a))
+    (Functor.IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a))
   exact E
 
 /-- The comparison isomorphism `sliceValueIso` followed by the image under `W` of `toMkId U a` is
 the chosen cartesian lift of `structHom U a`. -/
-lemma sliceValueIso_fac (hp : p.IsFiberedInGroupoids)
+lemma sliceValueIso_fac (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     (sliceValueIso p U W hp hW a).hom ≫ W.map (toMkId U a) =
-      IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a) := by
+      Functor.IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a) := by
   have h1 := isStronglyCartesian_map_toMkId p U W hp hW a
   have h2 := isStronglyCartesian_pullbackMap_structHom p U W hp hW a
-  exact IsStronglyCartesian.fac p (structHom U a) (W.map (toMkId U a))
+  exact Functor.IsStronglyCartesian.fac p (structHom U a) (W.map (toMkId U a))
     (Category.id_comp (structHom U a)).symm
-    (IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a))
+    (Functor.IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a))
 
 /-- The comparison isomorphism `sliceValueIso` is vertical: it lies over the identity. -/
-lemma isHomLift_sliceValueIso (hp : p.IsFiberedInGroupoids)
+lemma isHomLift_sliceValueIso (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     p.IsHomLift (𝟙 ((Over.map U.hom).obj a)) (sliceValueIso p U W hp hW a).hom := by
   have h1 := isStronglyCartesian_map_toMkId p U W hp hW a
   have h2 := isStronglyCartesian_pullbackMap_structHom p U W hp hW a
-  exact IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p
+  exact Functor.IsStronglyCartesian.domainUniqueUpToIso_inv_isHomLift p
     (g := Iso.refl ((Over.map U.hom).obj a)) (Category.id_comp (structHom U a)).symm
-    (W.map (toMkId U a)) (IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a))
+    (W.map (toMkId U a)) (Functor.IsPreFibered.pullbackMap (sliceValue p U W hW).property (structHom U a))
 
 /-- Any morphism `a' ⟶ a` followed by the morphism `toMkId U a` to the terminal object is
 `toMkId U a'`. -/
@@ -173,7 +175,7 @@ lemma comp_toMkId (U : Over X) {a' a : Over U.left} (h : a' ⟶ a) :
 
 /-- The comparison isomorphisms assemble into a natural isomorphism: a 1-morphism from the slice
 over `U.left` into `𝒳` is the chosen-pullback 1-morphism of its value at the terminal object. -/
-noncomputable def sliceValueNatIso (hp : p.IsFiberedInGroupoids)
+noncomputable def sliceValueNatIso (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) :
     Over.iteratedSliceBackward U ⋙ pullbackSliceFunctor p (sliceValue p U W hW) ≅ W :=
   NatIso.ofComponents (sliceValueIso p U W hp hW) (by
@@ -202,14 +204,14 @@ noncomputable def sliceValueNatIso (hp : p.IsFiberedInGroupoids)
       have hc : p.IsHomLift (𝟙 ((Over.map U.hom).obj a') ≫ (Over.map U.hom).map h)
           ((sliceValueIso p U W hp hW a').hom ≫ W.map h) := inferInstance
       rwa [Category.id_comp] at hc
-    refine IsStronglyCartesian.ext p (structHom U a) (W.map (toMkId U a))
+    refine Functor.IsStronglyCartesian.ext p (structHom U a) (W.map (toMkId U a))
       ((Over.map U.hom).map h) ?_
     rw [Category.assoc, sliceValueIso_fac p U W hp hW a, Category.assoc, ← W.map_comp,
       comp_toMkId, sliceValueIso_fac p U W hp hW a']
     exact pullbackFiberMap_fac p (sliceValue p U W hW) ((Over.iteratedSliceBackward U).map h))
 
 /-- The inverse of the comparison isomorphism `sliceValueIso` lies over the identity. -/
-lemma isHomLift_sliceValueIso_inv (hp : p.IsFiberedInGroupoids)
+lemma isHomLift_sliceValueIso_inv (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     p.IsHomLift (𝟙 ((Over.map U.hom).obj a)) (sliceValueIso p U W hp hW a).inv := by
   have := isHomLift_sliceValueIso p U W hp hW a
@@ -228,7 +230,7 @@ variable {p : Z ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {Z₁ Z₁' Z₂ Z₂' : 𝒯 
 
 /-- The presheaf of vertical morphisms is invariant under vertical natural isomorphisms of the
 two 1-morphisms it is taken between. -/
-noncomputable def presheafIsoOfIso (hp : p.IsFiberedInGroupoids)
+noncomputable def presheafIsoOfIso (hp : (Functor.IsFiberedInGroupoids p))
     (h₁ : Z₁ ⋙ p = p𝒯) (h₁' : Z₁' ⋙ p = p𝒯) (h₂ : Z₂ ⋙ p = p𝒯) (h₂' : Z₂' ⋙ p = p𝒯)
     (θ₁ : Z₁' ≅ Z₁) (hθ₁ : ∀ a, p.IsHomLift (𝟙 (p𝒯.obj a)) (θ₁.hom.app a))
     (hθ₁' : ∀ a, p.IsHomLift (𝟙 (p𝒯.obj a)) (θ₁.inv.app a))
@@ -275,6 +277,7 @@ noncomputable def presheafIsoOfIso (hp : p.IsFiberedInGroupoids)
 end CategoryTheory.TwoFibreProductOver.DiagonalFibre.VertHom
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 open CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
@@ -284,10 +287,10 @@ variable {D : Type u₁} [Category.{v₁} D] {X : D} {Z : Type u₂} [Category.{
 `Over.map U.hom`, the presheaf of vertical morphisms `W₁ ⟶ W₂` is `Isom(x, y)` for `x`, `y` the
 values of `W₁` and `W₂` at the terminal object. -/
 noncomputable def vertHomPresheafIsoIsomPresheafOfFunctors (p : Z ⥤ Over X) [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (U : Over X) (W₁ W₂ : Over U.left ⥤ Z)
+    (hp : (IsFiberedInGroupoids p)) (U : Over X) (W₁ W₂ : Over U.left ⥤ Z)
     (h₁ : W₁ ⋙ p = Over.map U.hom) (h₂ : W₂ ⋙ p = Over.map U.hom) :
     VertHom.presheaf hp h₁ h₂ ≅ (Over.iteratedSliceBackward U).op ⋙
-      p.isomPresheaf (sliceValue p U W₁ h₁) (sliceValue p U W₂ h₂) :=
+      (isomPresheaf p (sliceValue p U W₁ h₁) (sliceValue p U W₂ h₂)) :=
   (VertHom.presheafIsoOfIso hp h₁
       (backward_pullbackSliceFunctor_comp p U (sliceValue p U W₁ h₁))
       h₂
@@ -304,12 +307,13 @@ noncomputable def vertHomPresheafIsoIsomPresheafOfFunctors (p : Z ⥤ Over X) [p
 presheaf of vertical morphisms between the two components of `Y` is
 `Isom(x, y)` for `x`, `y` the values of those components at the terminal object. -/
 noncomputable def vertHomPresheafIsoIsomPresheafOfPoint (p : Z ⥤ Over X) [p.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (U : Over X) (Y : Over U.left ⥤ Prod' p)
+    (hp : (IsFiberedInGroupoids p)) (U : Over X) (Y : Over U.left ⥤ Prod' p)
     (hY : Y ⋙ ProdP p = Over.map U.hom) :
     vertHomPresheaf hp hY ≅ (Over.iteratedSliceBackward U).op ⋙
-      p.isomPresheaf (sliceValue p U (Y₁' Y) (h1' hY)) (sliceValue p U (Y₂' Y) (h2' hY)) :=
+      (isomPresheaf p (sliceValue p U (Y₁' Y) (h1' hY)) (sliceValue p U (Y₂' Y) (h2' hY))) :=
   vertHomPresheafIsoIsomPresheafOfFunctors p hp U (Y₁' Y) (Y₂' Y) (h1' hY) (h2' hY)
 
 end CategoryTheory.Functor
 
 end
+end Stacks

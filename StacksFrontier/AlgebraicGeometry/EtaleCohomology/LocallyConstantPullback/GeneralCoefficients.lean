@@ -124,55 +124,55 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {S T : B.Scheme} (f : T ⟶ S)
   (A : Type w) [Category.{t} A]
 
 /-- Base change along `f : T ⟶ S` carries the final object `S / S` of the small étale site of `S`
 to the final object `T / T` of that of `T`: it preserves the final object, and final objects are
 unique up to isomorphism. -/
 @[no_expose]
-public def smallEtaleFinalBaseChangeIso :
-    (smallEtaleBaseChange B f).obj (SmallEtale.final B S.obj S.property) ≅
-      SmallEtale.final B T.obj T.property :=
-  ((SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj
-      (smallEtaleBaseChange B f)).uniqueUpToIso
-    (SmallEtale.finalIsTerminal B T.obj T.property)
+public def _root_.Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso :
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).obj (Stacks.AlgebraicGeometry.SmallEtale.final B S.obj S.property) ≅
+      Stacks.AlgebraicGeometry.SmallEtale.final B T.obj T.property :=
+  ((Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property).isTerminalObj
+      (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f)).uniqueUpToIso
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B T.obj T.property)
 
 variable
-  [((smallEtaleBaseChange B f).sheafPushforwardContinuous A
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [HasWeakSheafify (SmallEtale.topology B S.obj S.property) A]
-  [HasWeakSheafify (SmallEtale.topology B T.obj T.property) A]
+  [((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous A
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A]
+  [HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A]
 
 /-- **The inverse image along a morphism of schemes of the constant sheaf on `E` is the constant
 sheaf on `E`**, on small étale sites and for an arbitrary coefficient category. -/
-public def smallEtaleSheafPullbackConstantSheafIso :
-    constantSheaf (SmallEtale.topology B S.obj S.property) A ⋙
-        (smallEtaleBaseChange B f).sheafPullback A
-          (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property) ≅
-      constantSheaf (SmallEtale.topology B T.obj T.property) A :=
-  Stacks.ConstantSheaf.sheafPullbackConstantSheafIso (smallEtaleBaseChange B f) A
-    (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
-    (SmallEtale.finalIsTerminal B S.obj S.property)
-    (SmallEtale.finalIsTerminal B T.obj T.property)
-    (smallEtaleFinalBaseChangeIso B f)
+public def _root_.Stacks.AlgebraicGeometry.smallEtaleSheafPullbackConstantSheafIso :
+    constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A ⋙
+        (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback A
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) ≅
+      constantSheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) A :=
+  Stacks.ConstantSheaf.sheafPullbackConstantSheafIso (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f) A
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B T.obj T.property)
+    (Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso B f)
 
 /-- **The inverse image of a constant sheaf is constant**, on small étale sites and for an
 arbitrary coefficient category. -/
-public lemma isConstant_smallEtaleSheafPullback
-    (G : Sheaf (SmallEtale.topology B S.obj S.property) A)
-    [Sheaf.IsConstant (SmallEtale.topology B S.obj S.property) G] :
-    Sheaf.IsConstant (SmallEtale.topology B T.obj T.property)
-      (((smallEtaleBaseChange B f).sheafPullback A
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).obj G) :=
-  Stacks.ConstantSheaf.isConstant_sheafPullback_obj (smallEtaleBaseChange B f) A
-    (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
-    (SmallEtale.finalIsTerminal B S.obj S.property)
-    (SmallEtale.finalIsTerminal B T.obj T.property)
-    (smallEtaleFinalBaseChangeIso B f) G
+public lemma _root_.Stacks.AlgebraicGeometry.isConstant_smallEtaleSheafPullback
+    (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) A)
+    [Sheaf.IsConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) G] :
+    Sheaf.IsConstant (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
+      (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback A
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj G) :=
+  Stacks.ConstantSheaf.isConstant_sheafPullback_obj (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f) A
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B S.obj S.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal B T.obj T.property)
+    (Stacks.AlgebraicGeometry.smallEtaleFinalBaseChangeIso B f) G
 
 end AlgebraicGeometry
 

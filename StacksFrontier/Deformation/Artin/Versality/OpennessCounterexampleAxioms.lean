@@ -57,15 +57,16 @@ finite dimensional.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation.Artin
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.MvPolynomial
 
 noncomputable section
 
 universe u w
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u})
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of (MvPolynomial (Fin 2) k))))
 
 /-! ### Admissibility of a local algebra -/
@@ -186,7 +187,7 @@ public theorem isAdmissible_sections_of_stalk (R : CommRingCat.{u})
 
 /-- An object satisfies `IsArtinAxiomsObject` exactly when its stalks are admissible. -/
 public theorem isArtinAxiomsObject_iff_forall_stalk
-    (T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) :
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) :
     IsArtinAxiomsObject k B hS T ↔
       ∀ x, @IsAdmissible k _ _ _
         (OpennessCounterexample.stalkAlgebra (B.inclusion.map T.hom) x) := by
@@ -199,29 +200,29 @@ public theorem isArtinAxiomsObject_iff_forall_stalk
         (fun r => rfl) (h𝒰 (𝒰.idx x))
     have h₂ := isAdmissible_stalk_of_isOpenImmersion _ _ w h₁
     rwa [hw] at h₂
-  · exact fun h => ⟨((BigFppfOver.toScheme B _ hS).obj T).affineOpenCover, fun _ =>
+  · exact fun h => ⟨((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T).affineOpenCover, fun _ =>
       isAdmissible_sections_of_stalk _ _ fun w => isAdmissible_stalk_of_hom _ _ w (h _)⟩
 
 /-- A morphism of objects over `Spec k[s,t]` is compatible with their structure morphisms. -/
 private theorem toScheme_map_comp_inclusion_map_hom
-    {T T' : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : T' ⟶ T) :
-    (BigFppfOver.toScheme B _ hS).map g ≫ B.inclusion.map T.hom = B.inclusion.map T'.hom :=
+    {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : T' ⟶ T) :
+    (AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g ≫ B.inclusion.map T.hom = B.inclusion.map T'.hom :=
   (B.inclusion.map_comp _ _).symm.trans (congrArg B.inclusion.map (Over.w g))
 
 /-- The condition `IsArtinAxiomsObject` is inherited along morphisms over `Spec k[s,t]`. -/
 public theorem IsArtinAxiomsObject.of_hom
-    {T T' : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : T' ⟶ T)
+    {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : T' ⟶ T)
     (hT : IsArtinAxiomsObject k B hS T) : IsArtinAxiomsObject k B hS T' := by
   rw [isArtinAxiomsObject_iff_forall_stalk] at hT ⊢
   intro x
-  have h := isAdmissible_stalk_of_hom ((BigFppfOver.toScheme B _ hS).map g)
+  have h := isAdmissible_stalk_of_hom ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g)
     (B.inclusion.map T.hom) x (hT _)
   rwa [toScheme_map_comp_inclusion_map_hom] at h
 
 /-- The inclusion of the full subcategory `IsArtinAxiomsObject` is fibred in groupoids over the
 big fppf site of `Spec k[s,t]`. -/
 public theorem isFiberedInGroupoids_artinAxiomsCategory :
-    (ObjectProperty.ι (IsArtinAxiomsObject k B hS)).IsFiberedInGroupoids where
+    (CategoryTheory.Functor.IsFiberedInGroupoids (ObjectProperty.ι (IsArtinAxiomsObject k B hS))) where
   exists_lift f x hx := by
     cases hx
     refine ⟨⟨_, x.property.of_hom B hS f⟩, ObjectProperty.homMk f, ?_⟩
@@ -257,7 +258,7 @@ faithful and injective on objects, the comparison from the fibre over `Z` to the
 product of the fibres over the other corners of a commutative square is an equivalence as
 soon as the fibre over `Z` is inhabited whenever the fibres over `V` and `W` are. -/
 public theorem isEquivalence_fiberSquareComparison_of_injective [p.Faithful]
-    (hobj : Function.Injective p.obj) (c : p.ChoiceOfPullbacks)
+    (hobj : Function.Injective p.obj) (c : (CategoryTheory.Functor.ChoiceOfPullbacks p))
     {U V W Z : C} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
     (hZ : p.Fiber V → p.Fiber W → p.Fiber Z) :
     (fiberSquareComparison p c f g i j h).IsEquivalence := by
@@ -381,20 +382,20 @@ end FibredInSets
 over `Spec k[s,t]`, read off its structure morphism. -/
 @[instance_reducible]
 public def OpennessCounterexample.sectionsAlgebra
-    (T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) :
-    Algebra (MvPolynomial (Fin 2) k) Γ((BigFppfOver.toScheme B _ hS).obj T, ⊤) :=
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) :
+    Algebra (MvPolynomial (Fin 2) k) Γ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T, ⊤) :=
   (AlgebraicGeometry.toSpecΓ (.of (MvPolynomial (Fin 2) k)) ≫
     (B.inclusion.map T.hom).appTop).hom.toAlgebra
 
 /-- Restriction of global sections along a morphism over `Spec k[s,t]` is a map of
 `k[s,t]`-algebras. -/
 public theorem OpennessCounterexample.appTop_algebraMap_sectionsAlgebra
-    {T T' : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : T' ⟶ T)
+    {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : T' ⟶ T)
     (r : MvPolynomial (Fin 2) k) :
-    ((BigFppfOver.toScheme B _ hS).map g).appTop
+    ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop
         (@algebraMap _ _ _ _ (OpennessCounterexample.sectionsAlgebra B hS T) r) =
       @algebraMap _ _ _ _ (OpennessCounterexample.sectionsAlgebra B hS T') r := by
-  have h : (B.inclusion.map T.hom).appTop ≫ ((BigFppfOver.toScheme B _ hS).map g).appTop =
+  have h : (B.inclusion.map T.hom).appTop ≫ ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop =
       (B.inclusion.map T'.hom).appTop := by
     rw [← Scheme.Hom.comp_appTop, ← Over.w g]
     rfl
@@ -431,11 +432,11 @@ public theorem isAdmissible_stalk_of_flat {T T' : Scheme.{u}} (g : T' ⟶ T)
 /-- The condition `IsArtinAxiomsObject` is local for the fppf topology: an object covered by a
 covering sieve of the big fppf site whose members all satisfy it satisfies it. -/
 public theorem isArtinAxiomsObject_of_mem_topology
-    {U : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} {R : Sieve U}
-    (hR : R ∈ BigFppfOver.topology B _ hS U)
+    {U : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} {R : Sieve U}
+    (hR : R ∈ AlgebraicGeometry.BigFppfOver.topology B _ hS U)
     (h : ∀ ⦃V⦄ (f : V ⟶ U), R f → IsArtinAxiomsObject k B hS V) :
     IsArtinAxiomsObject k B hS U := by
-  obtain ⟨E, hE, hle⟩ := BigFppfOver.exists_isCovering_sieve₀_le B _ hS hR
+  obtain ⟨E, hE, hle⟩ := AlgebraicGeometry.BigFppfOver.exists_isCovering_sieve₀_le B _ hS hR
   obtain ⟨hsurj, hflat⟩ := B.jointlySurjective_and_flat_and_lfp_of_isCovering hE
   rw [isArtinAxiomsObject_iff_forall_stalk]
   intro x
@@ -443,12 +444,12 @@ public theorem isArtinAxiomsObject_of_mem_topology
   have hV := (isArtinAxiomsObject_iff_forall_stalk B hS (E.X i)).mp
     (h (E.f i) (hle _ (E.sieve₀_f i))) y
   rw [← toScheme_map_comp_inclusion_map_hom B hS (E.f i)] at hV
-  exact isAdmissible_stalk_of_flat ((BigFppfOver.toScheme B _ hS).map (E.f i)) _ y
+  exact isAdmissible_stalk_of_flat ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map (E.f i)) _ y
     (@Flat.stalkMap _ _ _ (hflat i).1 y) hV
 
 /-- The inclusion of the full subcategory `IsArtinAxiomsObject` is fibred in sets. -/
 public instance isFiberedInSets_artinAxiomsCategory :
-    (ObjectProperty.ι (IsArtinAxiomsObject k B hS)).IsFiberedInSets where
+    (CategoryTheory.Functor.IsFiberedInSets (ObjectProperty.ι (IsArtinAxiomsObject k B hS))) where
   existsUnique_lift {U V} f x hx := by
     subst hx
     refine ⟨⟨⟨V, x.property.of_hom B hS f⟩, ObjectProperty.homMk f⟩, ⟨rfl, by simp⟩, ?_⟩
@@ -463,10 +464,10 @@ public instance isFiberedInSets_artinAxiomsCategory :
 /-- The inclusion of the full subcategory `IsArtinAxiomsObject` is a stack for the fppf
 topology. -/
 public theorem isStack_artinAxiomsCategory :
-    (ObjectProperty.ι (IsArtinAxiomsObject k B hS)).IsStack (BigFppfOver.topology B _ hS) := by
+    (CategoryTheory.Functor.IsStack (ObjectProperty.ι (IsArtinAxiomsObject k B hS)) (AlgebraicGeometry.BigFppfOver.topology B _ hS)) := by
   have hsub := subsingleton_fiber_of_injective (ObjectProperty.ι (IsArtinAxiomsObject k B hS))
     (fun a b hab => ObjectProperty.FullSubcategory.ext hab)
-  refine ((Functor.isStackInSets_iff_isSheaf_objPresheaf _ _).mpr ?_).isStack
+  refine ((CategoryTheory.Functor.isStackInSets_iff_isSheaf_objPresheaf _ _).mpr ?_).isStack
   rw [isSheaf_iff_isSheaf_of_type]
   intro U R hR x _
   have hU : IsArtinAxiomsObject k B hS U := isArtinAxiomsObject_of_mem_topology B hS hR
@@ -479,8 +480,8 @@ public theorem isStack_artinAxiomsCategory :
 fppf topology of the big fppf site over `Spec k[s,t]`. -/
 @[stacks 07XR "axiom [0]: the category is a stack in groupoids, for the fppf topology"]
 public theorem isStackInGroupoids_artinAxiomsCategory :
-    (ObjectProperty.ι (IsArtinAxiomsObject k B hS)).IsStackInGroupoids.{w}
-      (BigFppfOver.topology B _ hS) :=
+    (CategoryTheory.Functor.IsStackInGroupoids.{w} (ObjectProperty.ι (IsArtinAxiomsObject k B hS))
+      (AlgebraicGeometry.BigFppfOver.topology B _ hS)) :=
   (isStack_artinAxiomsCategory B hS).isStackInGroupoids
     (isFiberedInGroupoids_artinAxiomsCategory B hS)
 
@@ -503,21 +504,21 @@ public theorem ringHom_ext_of_isPushout {X X' Y Y' : Scheme.{u}} {i : X ⟶ X'} 
 
 /-- An object whose ring of global sections is admissible satisfies `IsArtinAxiomsObject`. -/
 public theorem isArtinAxiomsObject_of_isAdmissible_sections
-    (T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
     (h : @IsAdmissible k _ _ _ (OpennessCounterexample.sectionsAlgebra B hS T)) :
     IsArtinAxiomsObject k B hS T :=
   (isArtinAxiomsObject_iff_forall_stalk B hS T).mpr fun x =>
-    isAdmissible_of_ringHom _ _ (((BigFppfOver.toScheme B _ hS).obj T).presheaf.Γgerm x).hom
+    isAdmissible_of_ringHom _ _ (((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T).presheaf.Γgerm x).hom
       (fun _ => rfl) h
 
 /-- The ring of global sections of an affine object satisfying `IsArtinAxiomsObject` is
 admissible. -/
 public theorem isAdmissible_sections_of_isArtinAxiomsObject
-    (T : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
-    [IsAffine ((BigFppfOver.toScheme B _ hS).obj T)]
+    (T : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS)
+    [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T)]
     (hT : IsArtinAxiomsObject k B hS T) :
     @IsAdmissible k _ _ _ (OpennessCounterexample.sectionsAlgebra B hS T) := by
-  let Y := (BigFppfOver.toScheme B _ hS).obj T
+  let Y := (AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T
   let τ := B.inclusion.map T.hom
   have h := isAdmissible_sections_of_stalk Γ(Y, ⊤) (Y.isoSpec.inv ≫ τ) fun x =>
     isAdmissible_stalk_of_hom Y.isoSpec.inv τ x
@@ -559,17 +560,17 @@ public theorem satisfiesRS_artinAxiomsCategory :
   refine ⟨⟨T₁', isArtinAxiomsObject_of_isAdmissible_sections B hS T₁' ?_⟩, rfl⟩
   rw [@isAdmissible_iff_of_isLocalRing k _ _ _ _ (OpennessCounterexample.sectionsAlgebra B hS T₁')]
   intro hs ht
-  have hvan : ∀ {D : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : D ⟶ T₁'),
+  have hvan : ∀ {D : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : D ⟶ T₁'),
       IsArtinianLocal B _ hS D → IsArtinAxiomsObject k B hS D →
-      ((BigFppfOver.toScheme B _ hS).map g).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop
         (@algebraMap _ _ _ _ (OpennessCounterexample.sectionsAlgebra B hS T₁')
           (MvPolynomial.X 0)) = 0 := by
     intro D g hD hDob
     obtain ⟨_, _, _⟩ := hD
     rw [OpennessCounterexample.appTop_algebraMap_sectionsAlgebra]
-    have hmem : ∀ c, c ∈ IsLocalRing.maximalIdeal Γ((BigFppfOver.toScheme B _ hS).obj T₁', ⊤) →
-        ((BigFppfOver.toScheme B _ hS).map g).appTop c ∈
-          IsLocalRing.maximalIdeal Γ((BigFppfOver.toScheme B _ hS).obj D, ⊤) := fun c hc =>
+    have hmem : ∀ c, c ∈ IsLocalRing.maximalIdeal Γ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T₁', ⊤) →
+        ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop c ∈
+          IsLocalRing.maximalIdeal Γ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj D, ⊤) := fun c hc =>
       (IsLocalRing.mem_maximalIdeal _).mpr
         ((isNilpotent_of_mem_maximalIdeal hc).map _).not_isUnit
     refine @eq_zero_of_isAdmissible k _ _ _ _ (OpennessCounterexample.sectionsAlgebra B hS D) ?_ ?_
@@ -577,12 +578,12 @@ public theorem satisfiesRS_artinAxiomsCategory :
       rw [← OpennessCounterexample.appTop_algebraMap_sectionsAlgebra B hS g]
     exacts [hmem _ hs, hmem _ ht]
   let ψ : CommRingCat.of (MvPolynomial (Fin 2) k) ⟶
-      Γ((BigFppfOver.toScheme B _ hS).obj T₁', ⊤) :=
+      Γ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj T₁', ⊤) :=
     AlgebraicGeometry.toSpecΓ (.of (MvPolynomial (Fin 2) k)) ≫ (B.inclusion.map T₁'.hom).appTop
-  have hext : ∀ {D : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : D ⟶ T₁'),
-      ((BigFppfOver.toScheme B _ hS).map g).appTop (ψ (MvPolynomial.X 0)) = 0 →
-      ψ ≫ ((BigFppfOver.toScheme B _ hS).map g).appTop =
-        (CommRingCat.ofHom killS ≫ ψ) ≫ ((BigFppfOver.toScheme B _ hS).map g).appTop := by
+  have hext : ∀ {D : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS} (g : D ⟶ T₁'),
+      ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop (ψ (MvPolynomial.X 0)) = 0 →
+      ψ ≫ ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop =
+        (CommRingCat.ofHom killS ≫ ψ) ≫ ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).map g).appTop := by
     intro D g hg
     ext1
     apply MvPolynomial.ringHom_ext
@@ -666,9 +667,9 @@ public theorem exists_isAdmissible_of_isColimit {J : Type u} [SmallCategory J] [
 /-- The full subcategory `artinAxiomsCategory`, as a category fibred in groupoids over the big
 fppf site of `Spec k[s,t]`. -/
 public abbrev artinAxiomsCFG :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1}
-      (BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) :=
-  CatFiberedInGroupoids.mk
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1}
+      (AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk
     { obj := artinAxiomsCategory k B hS, p := ObjectProperty.ι (IsArtinAxiomsObject k B hS) }
     (isFiberedInGroupoids_artinAxiomsCategory B hS)
 
@@ -681,36 +682,36 @@ public theorem isLimitPreserving_artinAxiomsCategory :
     IsLimitPreserving.{u, u, u, u + 1, u} B _ hS (artinAxiomsCFG B hS) := by
   intro I _ _ D c hc
   let p := ObjectProperty.ι (IsArtinAxiomsObject k B hS)
-  have hp : p.IsFiberedInGroupoids := isFiberedInGroupoids_artinAxiomsCategory B hS
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids p) := isFiberedInGroupoids_artinAxiomsCategory B hS
   have : p.IsFibered := hp.isFibered
   have hinj : Function.Injective p.obj := fun a b h => ObjectProperty.FullSubcategory.ext h
   refine ⟨faithful_of_descentEq p hp _ _ (descentEq_of_faithful_functor p _ _),
     full_of_descentHom p hp _ _ (descentHom_of_injective p hinj _ _),
     essSurj_of_descentObj p hp _ _ ?_⟩
   rintro ⟨⟨T, hT⟩, hTeq⟩
-  change T = (BigAffineFppf.inclusion B _ hS).obj c.pt at hTeq
+  change T = (AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).obj c.pt at hTeq
   subst hTeq
-  have : ∀ j : Iᵒᵖ, IsAffine ((D ⋙ BigAffineFppf.toScheme B _ hS).op.obj j).unop :=
+  have : ∀ j : Iᵒᵖ, IsAffine ((D ⋙ AlgebraicGeometry.BigAffineFppf.toScheme B _ hS).op.obj j).unop :=
     fun j => (D.obj j.unop).property
   have hΓ := isColimitOfPreserves Scheme.Γ hc.op
-  let τ := fun X : BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS =>
+  let τ := fun X : AlgebraicGeometry.BigFppfOver B (Spec (.of (MvPolynomial (Fin 2) k))) hS =>
     (AlgebraicGeometry.toSpecΓ (.of (MvPolynomial (Fin 2) k)) ≫
       (B.inclusion.map X.hom).appTop).hom
-  have : IsAffine ((BigFppfOver.toScheme B _ hS).obj
-      ((BigAffineFppf.inclusion B _ hS).obj c.pt)) := c.pt.property
+  have : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B _ hS).obj
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).obj c.pt)) := c.pt.property
   obtain ⟨j, hj⟩ := exists_isAdmissible_of_isColimit (k := k) hΓ
-    (fun j => τ ((BigAffineFppf.inclusion B _ hS).obj (D.obj j.unop)))
+    (fun j => τ ((AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).obj (D.obj j.unop)))
     (fun f r => OpennessCounterexample.appTop_algebraMap_sectionsAlgebra B hS
-      ((BigAffineFppf.inclusion B _ hS).map (D.map f.unop)) r)
-    (τ ((BigAffineFppf.inclusion B _ hS).obj c.pt))
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).map (D.map f.unop)) r)
+    (τ ((AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).obj c.pt))
     (fun j r => OpennessCounterexample.appTop_algebraMap_sectionsAlgebra B hS
-      ((BigAffineFppf.inclusion B _ hS).map (c.π.app j.unop)) r)
+      ((AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).map (c.π.app j.unop)) r)
     (isAdmissible_sections_of_isArtinAxiomsObject B hS _ hT)
   let xj : artinAxiomsCategory k B hS :=
-    ⟨(BigAffineFppf.inclusion B _ hS).obj (D.obj j.unop),
+    ⟨(AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).obj (D.obj j.unop),
       isArtinAxiomsObject_of_isAdmissible_sections B hS _ hj⟩
   let δ : (⟨_, hT⟩ : artinAxiomsCategory k B hS) ⟶ xj :=
-    ObjectProperty.homMk ((BigAffineFppf.inclusion B _ hS).map (c.π.app j.unop))
+    ObjectProperty.homMk ((AlgebraicGeometry.BigAffineFppf.inclusion B _ hS).map (c.π.app j.unop))
   exact ⟨j.unop, ⟨xj, rfl⟩, δ, Functor.IsHomLift.map (p := p) δ⟩
 
 /-! ### Axiom [3] -/
@@ -784,3 +785,4 @@ public theorem finiteDimensional_tangentSpace_infinitesimalAutomorphisms_artinAx
 end
 
 end Deformation.Artin
+end Stacks

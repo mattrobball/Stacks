@@ -34,18 +34,20 @@ groupoid of the chart over `C`, naturally in `C`
   target.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -56,15 +58,15 @@ local instance : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
 
 /-- The isomorphism presheaf of `x₀` and `x₁` on the slice over `Spec (P ⊗ P)`. -/
 noncomputable abbrev pairIsom : (Over (specOver (pairAlg P)))ᵒᵖ ⥤ Type u :=
-  𝒳.val.p.isomPresheaf (pairObj₀ a ι) (pairObj₁ a ι)
+  (CategoryTheory.Functor.isomPresheaf 𝒳.val.p (pairObj₀ a ι) (pairObj₁ a ι))
 
 /-- **The space of arrows**: the coproduct presheaf of the isomorphism presheaf. -/
 noncomputable abbrev arrSpace : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  OverShriek.presheaf (pairIsom a ι)
+  CategoryTheory.OverShriek.presheaf (pairIsom a ι)
 
 /-- The space of arrows lies over `T'`. -/
 noncomputable abbrev arrSpaceToBase : arrSpace a ι ⟶ yoneda.obj T' :=
-  OverShriek.presheafToYoneda (pairIsom a ι) ≫ yoneda.map (specOverToBase (pairAlg P))
+  CategoryTheory.OverShriek.presheafToYoneda (pairIsom a ι) ≫ yoneda.map (specOverToBase (pairAlg P))
 
 /-- The comparison of the point `Spec h` with a point `φ` it is equal to. -/
 noncomputable abbrev pairOverTo {C : SmallAlg (ringOf B S hS T') B.cutoff}
@@ -171,7 +173,7 @@ theorem relToArr_map {C D : SmallAlg (ringOf B S hS T') B.cutoff} (f : C ⟶ D)
   change morToArr a ι (h ≫ f).hom.hom ((pairIsom a ι).map (pairOverTo (h ≫ f)
     (specOverMap_comp h f)).op ((pairIsom a ι).map (Over.homMk (specOverMap f) rfl :
       Over.mk (specOverMap f ≫ specOverMap h) ⟶ Over.mk (specOverMap h)).op s)).val = _
-  rw [OverShriek.map_op_comp, e]
+  rw [CategoryTheory.OverShriek.map_op_comp, e]
   rfl
 
 /-- **The points of the space of arrows over `T'` are the arrows**, as a natural transformation. -/
@@ -225,3 +227,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

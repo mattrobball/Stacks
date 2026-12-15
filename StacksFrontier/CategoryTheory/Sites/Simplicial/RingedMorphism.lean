@@ -58,9 +58,10 @@ universe parameters are not determined by their arguments alone.
 * [Stacks Project, Tag 09WE](https://stacks.math.columbia.edu/tag/09WE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Stacks.Sheaves.ToposPushforward
+open _root_.CategoryTheory Stacks.Sheaves.ToposPushforward
 
 universe u
 
@@ -188,3 +189,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

@@ -73,16 +73,18 @@ is one particular such morphism, so this covers neither clause.
 * [Stacks Project, Tag 04K0](https://stacks.math.columbia.edu/tag/04K0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open _root_.AlgebraicGeometry.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
     (𝒜 : Sheaf (SmallEtale.topology B S hS X) CommRingCat.{u})
 
@@ -108,3 +110,4 @@ noncomputable def geometricModuleStalkTensorIso (x : GeometricPoint B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

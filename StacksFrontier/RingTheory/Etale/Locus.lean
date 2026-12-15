@@ -34,6 +34,7 @@ commuting-localizations isomorphism, which is `etale_away_algebraMap`.
 * [Stacks Project, Tag 07M0](https://stacks.math.columbia.edu/tag/07M0)
 -/
 
+namespace Stacks
 universe u v
 
 @[expose] public section
@@ -109,3 +110,5 @@ theorem exists_isUnit_quotient_mk_and_etale_away
     rw [← map_one (Ideal.Quotient.mk J), ← hjg, map_add, Ideal.Quotient.eq_zero_iff_mem.mpr hj,
       zero_add]
   exact hgm ▸ isUnit_one
+end
+end Stacks

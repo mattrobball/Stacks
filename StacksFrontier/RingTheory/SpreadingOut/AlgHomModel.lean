@@ -38,9 +38,10 @@ change.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
@@ -74,6 +75,7 @@ theorem Algebra.exists_isPushout_finiteType_of_subring_le {A S : Type u} [CommRi
     inferInstance, (Algebra.IsPushout.comp_iff R₀ R₂ S₀ (R₂ ⊗[R₀] S₀)).mp inferInstance⟩
 
 namespace Algebra.FiniteTypeSystem
+open scoped _root_.Algebra
 
 variable {A : Type u} [CommRing A] (R₁ : Subring A)
 
@@ -132,7 +134,7 @@ theorem Algebra.exists_flat_finiteType_model_algHom_family {A C D : Type u} [Com
   obtain ⟨iC, hiC⟩ := exists_flat_stage_self R₁ S₁ (B := C)
   obtain ⟨iD, hiD⟩ := exists_flat_stage_self R₁ T₁ (B := D)
   -- the maps descend to stages
-  have hdesc (m : ι) : ∃ (j : Index R₁) (ψ : S₁ →ₐ[R₁] Ring R₁ T₁ j),
+  have hdesc (m : ι) : ∃ (j : Index R₁) (ψ : S₁ →ₐ[R₁] FiniteTypeSystem.Ring R₁ T₁ j),
       (ringToRing R₁ T₁ (S := D) j).comp ψ =
         ((p m).restrictScalars R₁).comp (IsScalarTower.toAlgHom R₁ S₁ C) :=
     AlgHom.exists_comp_eq_of_finitePresentation (fun _ _ h => ringMap R₁ T₁ h)
@@ -151,16 +153,16 @@ theorem Algebra.exists_flat_finiteType_model_algHom_family {A C D : Type u} [Com
     (Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ m))))
   have := flat_ring_of_le R₁ S₁ hCk
   have := flat_ring_of_le R₁ T₁ hDk
-  let ψk (m : ι) : S₁ →ₐ[R₁] Ring R₁ T₁ k := (ringMap R₁ T₁ (hjk m)).comp (ψ m)
+  let ψk (m : ι) : S₁ →ₐ[R₁] FiniteTypeSystem.Ring R₁ T₁ k := (ringMap R₁ T₁ (hjk m)).comp (ψ m)
   have hψk (m : ι) : (ringToRing R₁ T₁ (S := D) k).comp (ψk m) =
       ((p m).restrictScalars R₁).comp (IsScalarTower.toAlgHom R₁ S₁ C) := by
     rw [← hψ m]
     ext x
     exact ring_cocone R₁ T₁ (hjk m) (ψ m x)
-  let q (m : ι) : Ring R₁ S₁ k →ₐ[Base R₁ k] Ring R₁ T₁ k :=
-    Algebra.TensorProduct.lift (Algebra.ofId (Base R₁ k) (Ring R₁ T₁ k)) (ψk m)
+  let q (m : ι) : FiniteTypeSystem.Ring R₁ S₁ k →ₐ[Base R₁ k] FiniteTypeSystem.Ring R₁ T₁ k :=
+    Algebra.TensorProduct.lift (Algebra.ofId (Base R₁ k) (FiniteTypeSystem.Ring R₁ T₁ k)) (ψk m)
       (fun _ _ => Commute.all _ _)
-  refine ⟨Base R₁ k, Ring R₁ S₁ k, Ring R₁ T₁ k, inferInstance, inferInstance, inferInstance,
+  refine ⟨Base R₁ k, FiniteTypeSystem.Ring R₁ S₁ k, FiniteTypeSystem.Ring R₁ T₁ k, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, ringToRing_isPushout R₁ S₁ k,
@@ -170,7 +172,7 @@ theorem Algebra.exists_flat_finiteType_model_algHom_family {A C D : Type u} [Com
   have hb := AlgHom.congr_fun (hψk m) b
   simp only [AlgHom.comp_apply, AlgHom.restrictScalars_apply, IsScalarTower.coe_toAlgHom',
     q, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, map_mul] at hb ⊢
-  change algebraMap (Ring R₁ T₁ k) D (algebraMap (Base R₁ k) (Ring R₁ T₁ k) a) *
+  change algebraMap (FiniteTypeSystem.Ring R₁ T₁ k) D (algebraMap (Base R₁ k) (FiniteTypeSystem.Ring R₁ T₁ k) a) *
       ringToRing R₁ T₁ k (ψk m b) =
     p m (algebraMap (Base R₁ k) C a * algebraMap S₁ C b)
   rw [← IsScalarTower.algebraMap_apply, hb, map_mul, IsScalarTower.algebraMap_apply (Base R₁ k) A C,
@@ -201,3 +203,4 @@ theorem Algebra.exists_flat_finiteType_model_algHom_pair {A C D : Type u} [CommR
       ![p₁, p₂]
   exact ⟨A₀, C₀, D₀, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hA₀, hC₀, hD₀, hfC, hfD, hpC, hpD,
     q 0, q 1, hq 0, hq 1⟩
+end Stacks

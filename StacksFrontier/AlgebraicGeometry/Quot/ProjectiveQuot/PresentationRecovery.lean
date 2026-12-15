@@ -32,16 +32,18 @@ of the flat locus is that point.
 * [Stacks Project, Tag 089Q](https://stacks.math.columbia.edu/tag/089Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Grassmannian
+open scoped _root_.AlgebraicGeometry
 
 /-- **The class of `s : T ⟶ G(k, N)` is the class of `s^* q_G`.** -/
-theorem objEquiv_homEquiv_eq_mk {k N : ℕ} {T : Scheme.{u}} (s : T ⟶ scheme.{u} k N) :
+theorem objEquiv_homEquiv_eq_mk {k N : ℕ} {T : AlgebraicGeometry.Scheme.{u}} (s : T ⟶ scheme.{u} k N) :
     (functorData.{u} k N).objEquiv T ((schemeRepresentableBy.{u} k N).homEquiv s) =
       ⟦pullbackPresentation s (universalPresentation k N)⟧ :=
   (Quotient.out_eq _).symm.trans (Quotient.sound (Relation.EqvGen.rel _ _
@@ -50,6 +52,7 @@ theorem objEquiv_homEquiv_eq_mk {k N : ℕ} {T : Scheme.{u}} (s : T ⟶ scheme.{
 end AlgebraicGeometry.Grassmannian
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- **Factoring through an epimorphism by adjunction**: if the adjoint of `ker f ⟶ X ⟶ R W`
 vanishes, `y : X ⟶ R W` factors through the epimorphism `f`. -/
@@ -74,7 +77,7 @@ variable {n r : ℕ} {P : Polynomial ℚ}
 /-- **A presentation whose twisted family is `𝒬(m)` is the presentation of `K`.** -/
 theorem isomorphic_grassmannianPresentation_of_iso
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
     (q : Grassmannian.QuotientPresentation T
       (freeRank.{u} n r (regularityIndex.{u} n r P) - quotRank.{u} n r P)
       (freeRank.{u} n r (regularityIndex.{u} n r P)))
@@ -84,11 +87,11 @@ theorem isomorphic_grassmannianPresentation_of_iso
       twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K)) :
     q.Isomorphic (grassmannianPresentation hp hK) := by
   let π := projectiveSpaceOver n T ↘ T
-  let adj := Scheme.Modules.pullbackPushforwardAdjunction π
+  let adj := AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction π
   let y := (grassmannianPresentation hp hK).map
   have hy : y = (pushforwardTwistFreeModuleIso (n := n) (r := r) T
         (regularityIndex.{u} n r P)).inv ≫
-      (Scheme.Modules.pushforward π).map
+      (AlgebraicGeometry.Scheme.Modules.pushforward π).map
         (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K)) := rfl
   have h1 : (adj.homEquiv _ _).symm (kernel.ι q.map ≫ y) =
       presentationTwistMap _ q ≫ twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K) := by
@@ -115,7 +118,7 @@ theorem isomorphic_grassmannianPresentation_of_iso
 /-- **A morphism `s : T ⟶ G` whose twisted family is `𝒬(m)` classifies `K`.** -/
 theorem eq_toGrassmannian_of_iso
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T)
     (s : T ⟶ quotGrassmannian.{u} n r P)
     (e : presentationCokernel (regularityIndex.{u} n r P)
         (Grassmannian.pullbackPresentation s (Grassmannian.universalPresentation _ _)) ≅
@@ -134,11 +137,11 @@ theorem eq_toGrassmannian_of_iso
 of `K`**, under `𝒪^{⊕ r}(m)`. -/
 theorem exists_pullback_universalFamily_iso
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
-    {T : Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
-    ∃ e : (Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).obj
+    {T : AlgebraicGeometry.Scheme.{u}} {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
+    ∃ e : (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).obj
         (universalFamily.{u} n r P) ≅
         presentationCokernel (regularityIndex.{u} n r P) (grassmannianPresentation hp hK),
-      (Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).map
+      (AlgebraicGeometry.Scheme.Modules.pullback (projectiveSpaceOverMap n (toGrassmannian hp hK))).map
           (presentationCokernelπ _ _) ≫ e.hom =
         (freeTwistPullbackIso n r (toGrassmannian hp hK) _).hom ≫
           presentationCokernelπ _ (grassmannianPresentation hp hK) := by
@@ -152,3 +155,4 @@ theorem exists_pullback_universalFamily_iso
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

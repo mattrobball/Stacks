@@ -99,6 +99,7 @@ of `T.X₃` by
 * [Stacks Project, Tag 02MP](https://stacks.math.columbia.edu/tag/02MP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_ι_coherentModules
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.instIsCoherentCoherentModulesObj
@@ -114,16 +115,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open scoped ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The empty support -/
@@ -287,7 +289,7 @@ theorem isSerreClass_isCoherentProperOver (hX : IsAlgebraicSpace B S hS X)
     Functor.preservesFiniteLimits_of_preservesKernels _
   have _ : PreservesFiniteColimits (isCoherent.{u, u} B S hS X hX).ι :=
     Functor.preservesFiniteColimits_of_preservesCokernels _
-  refine (ObjectProperty.isSerreClass_iff_prop_X₂_of_exact P).2 ⟨⟨0, ?_⟩, ?_⟩
+  refine (CategoryTheory.ObjectProperty.isSerreClass_iff_prop_X₂_of_exact P).2 ⟨⟨0, ?_⟩, ?_⟩
   · exact hasProperSupport_of_isZero B S hS hX hY f hf
       (Functor.map_isZero (isCoherent.{u, u} B S hS X hX).ι (isZero_zero _))
   · intro T hT h₁ h₃
@@ -311,3 +313,4 @@ theorem isSerreClass_isCoherentProperOver (hX : IsAlgebraicSpace B S hS X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

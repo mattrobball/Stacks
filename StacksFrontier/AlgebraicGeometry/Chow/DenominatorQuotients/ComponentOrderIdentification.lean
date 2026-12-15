@@ -102,11 +102,11 @@ is the image of the germ under the stalk map. -/
 theorem subschemeι_app_ne_zero_of_germ_notMem_stalkIdeal (Z : X.IdealSheafData)
     (z : Z.subscheme) {V : X.Opens} (hzV : Z.subschemeι z ∈ V) {t : Γ(X, V)}
     (ht : (X.presheaf.germ V (Z.subschemeι z) hzV).hom t ∉
-      Z.stalkIdeal (Z.subschemeι z)) :
+      (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z (Z.subschemeι z))) :
     (Z.subschemeι.app V).hom t ≠ 0 := by
   intro h0
   refine ht ?_
-  rw [← Z.ker_stalkMap_subschemeι z, RingHom.mem_ker, Scheme.Hom.germ_stalkMap_apply, h0,
+  rw [← (AlgebraicGeometry.Scheme.IdealSheafData.ker_stalkMap_subschemeι Z z), RingHom.mem_ker, Scheme.Hom.germ_stalkMap_apply, h0,
     map_zero]
 
 /-! ### The coheight on the component -/
@@ -121,14 +121,14 @@ theorem coheight_eq_one_of_stalkIdeal_eq_minimalPrime (C : ChowSituation.{u}) (f
     (hT' : IsNowhereDense T) (Z : X.IdealSheafData) (z : Z.subscheme) {ξ : X}
     (hz : Z.subschemeι z = ξ) (hξT : ξ ∈ T)
     (hδ : relativeDimension C.dimensionFunction f ξ = k)
-    {I : Ideal (X.presheaf.stalk ξ)} (hI : Z.stalkIdeal ξ = I)
+    {I : _root_.Ideal (X.presheaf.stalk ξ)} (hI : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z ξ) = I)
     (hq : I ∈ minimalPrimes (X.presheaf.stalk ξ)) :
     coheight z = 1 := by
   subst hz
   subst hI
   refine StalkLocalSituation.coheight_eq_one_of_mem_minimalPrimes_idealStalk C f hdim hT hT' Z z
     hξT hδ ?_
-  rw [← Scheme.IdealSheafData.stalkIdeal_eq_stalk]
+  rw [← AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal_eq_stalk]
   exact hq
 
 /-! ### The identification of the two orders of vanishing -/
@@ -149,11 +149,11 @@ denominator of a local ratio. -/
 theorem ord_quotient_minimalPrime_eq_ord_subscheme (C : ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian X] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt)) {T : Set X} (hT : IsClosed T)
-    (hT' : IsNowhereDense T) (Z : X.IdealSheafData) [IsIntegral Z.subscheme]
+    (hT' : IsNowhereDense T) (Z : X.IdealSheafData) [AlgebraicGeometry.IsIntegral Z.subscheme]
     [IsLocallyNoetherian Z.subscheme] (z : Z.subscheme) {ξ : X} (hz : Z.subschemeι z = ξ)
     (hξT : ξ ∈ T) (hδ : relativeDimension C.dimensionFunction f ξ = k)
-    {q : Ideal (X.presheaf.stalk ξ)} (hq : q ∈ minimalPrimes (X.presheaf.stalk ξ))
-    (hI : Z.stalkIdeal ξ = q) {V : X.Opens} [Nonempty (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens)]
+    {q : _root_.Ideal (X.presheaf.stalk ξ)} (hq : q ∈ minimalPrimes (X.presheaf.stalk ξ))
+    (hI : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z ξ) = q) {V : X.Opens} [Nonempty (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens)]
     (hξV : ξ ∈ V) {t : Γ(X, V)}
     (ht : (X.presheaf.germ V ξ hξV).hom t ∈ nonZeroDivisors (X.presheaf.stalk ξ)) :
     ((Ring.ord (X.presheaf.stalk ξ ⧸ q)
@@ -166,7 +166,7 @@ theorem ord_quotient_minimalPrime_eq_ord_subscheme (C : ChowSituation.{u}) (f : 
   subst hI
   have hzV : z ∈ (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens) := hξV
   have hnotMem : (X.presheaf.germ V (Z.subschemeι z) hξV).hom t ∉
-      Z.stalkIdeal (Z.subschemeι z) := fun hmem =>
+      (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z (Z.subschemeι z)) := fun hmem =>
     notMem_nonZeroDivisors_of_mem_mem_minimalPrimes hmem hq ht
   have ht0 : (Z.subschemeι.app V).hom t ≠ 0 :=
     subschemeι_app_ne_zero_of_germ_notMem_stalkIdeal Z z hξV hnotMem
@@ -182,8 +182,8 @@ theorem ord_quotient_minimalPrime_eq_ord_subscheme (C : ChowSituation.{u}) (f : 
   have hgerm : (Z.subschemeι.stalkMap z).hom ((X.presheaf.germ V (Z.subschemeι z) hξV).hom t) =
       (Z.subscheme.presheaf.germ (Z.subschemeι ⁻¹ᵁ V) z hzV).hom ((Z.subschemeι.app V).hom t) :=
     Scheme.Hom.germ_stalkMap_apply Z.subschemeι V z hξV t
-  have hord : Ring.ord (X.presheaf.stalk (Z.subschemeι z) ⧸ Z.stalkIdeal (Z.subschemeι z))
-        (Ideal.Quotient.mk (Z.stalkIdeal (Z.subschemeι z))
+  have hord : Ring.ord (X.presheaf.stalk (Z.subschemeι z) ⧸ (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z (Z.subschemeι z)))
+        (Ideal.Quotient.mk ((AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z (Z.subschemeι z)))
           ((X.presheaf.germ V (Z.subschemeι z) hξV).hom t)) =
       Ring.ord (Z.subscheme.presheaf.stalk z)
         ((Z.subscheme.presheaf.germ (Z.subschemeι ⁻¹ᵁ V) z hzV).hom
@@ -202,11 +202,11 @@ the right-hand side of
 theorem ord_quotient_minimalPrime_sub_eq_ord_subscheme_sub (C : ChowSituation.{u}) (f : X ⟶ C.S)
     [LocallyOfFiniteType f] [IsLocallyNoetherian X] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt)) {T : Set X} (hT : IsClosed T)
-    (hT' : IsNowhereDense T) (Z : X.IdealSheafData) [IsIntegral Z.subscheme]
+    (hT' : IsNowhereDense T) (Z : X.IdealSheafData) [AlgebraicGeometry.IsIntegral Z.subscheme]
     [IsLocallyNoetherian Z.subscheme] (z : Z.subscheme) {ξ : X} (hz : Z.subschemeι z = ξ)
     (hξT : ξ ∈ T) (hδ : relativeDimension C.dimensionFunction f ξ = k)
-    {q : Ideal (X.presheaf.stalk ξ)} (hq : q ∈ minimalPrimes (X.presheaf.stalk ξ))
-    (hI : Z.stalkIdeal ξ = q) {V : X.Opens} [Nonempty (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens)]
+    {q : _root_.Ideal (X.presheaf.stalk ξ)} (hq : q ∈ minimalPrimes (X.presheaf.stalk ξ))
+    (hI : (AlgebraicGeometry.Scheme.IdealSheafData.stalkIdeal Z ξ) = q) {V : X.Opens} [Nonempty (Z.subschemeι ⁻¹ᵁ V : Z.subscheme.Opens)]
     (hξV : ξ ∈ V) {a b : Γ(X, V)}
     (ha : (X.presheaf.germ V ξ hξV).hom a ∈ nonZeroDivisors (X.presheaf.stalk ξ))
     (hb : (X.presheaf.germ V ξ hξV).hom b ∈ nonZeroDivisors (X.presheaf.stalk ξ)) :

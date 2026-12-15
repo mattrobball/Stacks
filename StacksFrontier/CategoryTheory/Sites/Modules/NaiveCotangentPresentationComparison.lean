@@ -73,7 +73,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.WEqualsLocallyBijective CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B)
-  (E₁ E₂ : Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
+  (E₁ E₂ : CategoryTheory.Functor Cᵒᵖ (Type w)) (h : E₁ ⟶ E₂)
   (α₁ : E₁ ⟶ underlyingPresheaf J B) (α₂ : E₂ ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E₁ α₁).hom]
   [Presheaf.IsLocallySurjective J (presentation J A B a E₂ α₂).hom]
@@ -108,7 +108,7 @@ theorem quasiIso_presentationNaiveCotangentComplexMap :
   refine CochainComplex.quasiIso_of_isZero_X_of_isIso_kernel_cokernel _
     (presentationNaiveCotangentComplex_isZero_X.{v, u, w, z} J A B a E₁ α₁)
     (presentationNaiveCotangentComplex_isZero_X.{v, u, w, z} J A B a E₂ α₂) ?_ ?_
-  · exact isIso_kernel_map_of_eqToHom
+  · exact CategoryTheory.Limits.isIso_kernel_map_of_eqToHom
       (presentationNaiveCotangentComplex_X_negOne.{v, u, w, z} J A B a E₁ α₁)
       (presentationNaiveCotangentComplex_X_zero.{v, u, w, z} J A B a E₁ α₁)
       (presentationNaiveCotangentComplex_X_negOne.{v, u, w, z} J A B a E₂ α₂)
@@ -118,7 +118,7 @@ theorem quasiIso_presentationNaiveCotangentComplexMap :
       (presentationNaiveCotangentComplexMap_f_negOne.{v, u, w, z} J A E₁ E₂ h B a α₁ α₂ hα)
       (presentationNaiveCotangentComplexMap_f_zero.{v, u, w, z} J A E₁ E₂ h B a α₁ α₂ hα)
       _ _ hk
-  · exact isIso_cokernel_map_of_eqToHom
+  · exact CategoryTheory.Limits.isIso_cokernel_map_of_eqToHom
       (presentationNaiveCotangentComplex_X_negOne.{v, u, w, z} J A B a E₁ α₁)
       (presentationNaiveCotangentComplex_X_zero.{v, u, w, z} J A B a E₁ α₁)
       (presentationNaiveCotangentComplex_X_negOne.{v, u, w, z} J A B a E₂ α₂)
@@ -148,7 +148,7 @@ open Stacks.Sites.FreeAlgebra
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   [HasWeakSheafify J CommRingCat.{w}] [J.WEqualsLocallyBijective CommRingCat.{w}]
   [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
-  (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : Functor Cᵒᵖ (Type w))
+  (A B : Sheaf J CommRingCat.{w}) (a : A ⟶ B) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
   (α : E ⟶ underlyingPresheaf J B)
   [Presheaf.IsLocallySurjective J (presentation J A B a E α).hom]
   [HasSheafify J AddCommGrpCat.{max w u v z}]

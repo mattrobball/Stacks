@@ -318,7 +318,7 @@ def equivalence :
 
 /-- `forgetSR` preserves limits of every connected shape: it is the equivalence
 `SR(C/G) ≌ SR(C)/G` followed by the projection, which preserves connected limits. -/
-instance preservesLimitsOfShape_forgetSR (J : Type*) [Category J] [IsConnected J] :
+instance preservesLimitsOfShape_forgetSR (J : Type*) [Category J] [CategoryTheory.IsConnected J] :
     PreservesLimitsOfShape J (forgetSR.{w} G) := by
   change PreservesLimitsOfShape J (toOver G ⋙ CostructuredArrow.proj _ _)
   infer_instance

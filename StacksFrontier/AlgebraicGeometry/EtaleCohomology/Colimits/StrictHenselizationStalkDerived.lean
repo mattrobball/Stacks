@@ -33,21 +33,21 @@ namespace Stacks.EtaleCohomology.LimitExt
 
 /-- **The inverse image of an injective sheaf to the strict henselization is acyclic for global
 sections**, for `f` quasi-compact and quasi-separated. -/
-theorem rightAcyclic_strictHenselizationPullback_of_injective (B : BigEtaleSite.{u})
+theorem rightAcyclic_strictHenselizationPullback_of_injective (B : AlgebraicGeometry.BigEtaleSite.{u})
     {X Y : Scheme.{u}} (hY : B.Contains Y) (f : X ⟶ Y) [QuasiCompact f] [QuasiSeparated f]
-    (s : GeometricPoint Y) (I : Sheaf (smallEtaleTopology X) Ab.{u + 1}) [Injective I] :
-    (Sheaf.Γ (smallEtaleTopology (strictHenselizationBaseChange B hY f s)) Ab.{u + 1}).rightAcyclic
-      ((smallEtalePullbackAb (strictHenselizationBaseChangeToSource B hY f s)).obj I) := by
-  let Z := strictHenselizationBaseChange B hY f s
+    (s : AlgebraicGeometry.GeometricPoint Y) (I : Sheaf (smallEtaleTopology X) Ab.{u + 1}) [Injective I] :
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ (smallEtaleTopology (AlgebraicGeometry.strictHenselizationBaseChange B hY f s)) Ab.{u + 1})
+      ((smallEtalePullbackAb (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)).obj I)) := by
+  let Z := AlgebraicGeometry.strictHenselizationBaseChange B hY f s
   have : EnoughInjectives (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     smallEtaleAbSheaf_enoughInjectives Z
   have : IsGrothendieckAbelian.{u + 1} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     isGrothendieckAbelian_sheaf_smallEtale_objectUniverse Z
-  rw [rightAcyclic_iff_isZero_rightDerived]
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   intro q hq
   rw [← Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0, u, u + 1}]
   exact (subsingleton_H_iff_of_iso ((Functor.sheafPullbackConstruction.sheafPullbackIso
-    (smallEtaleBaseChange (strictHenselizationBaseChangeToSource B hY f s)) AddCommGrpCat.{u + 1}
+    (smallEtaleBaseChange (AlgebraicGeometry.strictHenselizationBaseChangeToSource B hY f s)) AddCommGrpCat.{u + 1}
       (smallEtaleTopology X) (smallEtaleTopology Z)).app I) q).2
     (subsingleton_H_strictHenselization_of_injective B hY f s I q hq)
 

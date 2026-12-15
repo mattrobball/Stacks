@@ -27,6 +27,7 @@ affine transition morphisms. This file proves that `X ×_S Spec 𝒪_{S, s}` is 
 * [Stacks Project, Tag 01YX](https://stacks.math.columbia.edu/tag/01YX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -34,8 +35,9 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (s : S)
 
 /-- The underlying open of an affine open neighbourhood of `s`. -/
 abbrev AffineOpenNhds.opens {s : S} (W : AffineOpenNhds S s) : S.Opens :=
@@ -56,10 +58,10 @@ lemma AffineOpenNhds.opens_le {s : S} {W W' : AffineOpenNhds S s} (g : W ⟶ W')
 
 /-- The preimages `f⁻¹(W)` of the affine open neighbourhoods `W` of `s`, as a diagram of open
 subschemes of `X`. -/
-noncomputable def preimageAffineOpenNhdsDiagram : AffineOpenNhds S s ⥤ Scheme.{u} where
+noncomputable def preimageAffineOpenNhdsDiagram : AffineOpenNhds S s ⥤ AlgebraicGeometry.Scheme.{u} where
   obj W := (f ⁻¹ᵁ W.opens).toScheme
   map {W W'} g := X.homOfLE (U := f ⁻¹ᵁ W.opens) (V := f ⁻¹ᵁ W'.opens)
-    (Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
+    (AlgebraicGeometry.Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
   map_id W := by simp
   map_comp g g' := by simp
 
@@ -72,7 +74,7 @@ lemma preimageAffineOpenNhdsDiagram_obj (W : AffineOpenNhds S s) :
 /-- The transition morphism of `W ↦ f⁻¹(W)` along `W ⟶ W'` is the inclusion `f⁻¹(W) ⟶ f⁻¹(W')`. -/
 lemma preimageAffineOpenNhdsDiagram_map {W W' : AffineOpenNhds S s} (g : W ⟶ W') :
     (preimageAffineOpenNhdsDiagram f s).map g =
-      X.homOfLE (Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g)) :=
+      X.homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g)) :=
   rfl
 
 /-- The transition morphisms of `W ↦ f⁻¹(W)` commute with the inclusions of the opens `f⁻¹(W)` into
@@ -80,7 +82,7 @@ lemma preimageAffineOpenNhdsDiagram_map {W W' : AffineOpenNhds S s} (g : W ⟶ W
 @[reassoc (attr := simp)]
 lemma preimageAffineOpenNhdsDiagram_map_ι {W W' : AffineOpenNhds S s} (g : W ⟶ W') :
     (preimageAffineOpenNhdsDiagram f s).map g ≫ (f ⁻¹ᵁ W'.opens).ι = (f ⁻¹ᵁ W.opens).ι :=
-  X.homOfLE_ι (Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
+  X.homOfLE_ι (AlgebraicGeometry.Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
 
 /-- The transition morphism of the diagram of affine open neighbourhoods of `s` along `W ⟶ W'` is
 the inclusion `W ⟶ W'`. -/
@@ -94,10 +96,10 @@ noncomputable def preimageAffineOpenNhdsDiagramToBase :
     preimageAffineOpenNhdsDiagram f s ⟶ affineOpenNhdsDiagram S s where
   app W := f ∣_ W.opens
   naturality {W W'} g := by
-    change X.homOfLE (Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g)) ≫ f ∣_ W'.opens =
+    change X.homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g)) ≫ f ∣_ W'.opens =
       f ∣_ W.opens ≫ S.homOfLE (AffineOpenNhds.opens_le g)
-    rw [← cancel_mono W'.opens.ι, Category.assoc, Category.assoc, morphismRestrict_ι,
-      Scheme.homOfLE_ι, Scheme.homOfLE_ι_assoc, morphismRestrict_ι]
+    rw [← cancel_mono W'.opens.ι, Category.assoc, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+      AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.homOfLE_ι_assoc, AlgebraicGeometry.morphismRestrict_ι]
 
 /-- The component at `W` of the restrictions `f⁻¹(W) ⟶ W` is `f ∣_ W`. -/
 @[simp]
@@ -110,18 +112,18 @@ neighbourhood `W` of `s`. -/
 lemma range_pullback_fst_fromSpecStalk_subset (W : AffineOpenNhds S s) :
     Set.range (pullback.fst f (S.fromSpecStalk s)) ⊆ Set.range (f ⁻¹ᵁ W.opens).ι := by
   rintro _ ⟨x, rfl⟩
-  rw [Scheme.Opens.range_ι]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι]
   change f (pullback.fst f (S.fromSpecStalk s) x) ∈ W.opens
-  rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullback.condition, AlgebraicGeometry.Scheme.Hom.comp_apply]
   have hx : S.fromSpecStalk s (pullback.snd f (S.fromSpecStalk s) x) ∈ Set.range
       (S.fromSpecStalk s) := ⟨_, rfl⟩
-  rw [Scheme.range_fromSpecStalk] at hx
+  rw [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hx
   exact hx.mem_open W.opens.isOpen W.mem_opens
 
 /-- The leg `X ×_S Spec 𝒪_{S, s} ⟶ f⁻¹(W)`: the first projection, which lands in `f⁻¹(W)`. -/
 noncomputable def preimageSpecStalkLeg (W : AffineOpenNhds S s) :
     pullback f (S.fromSpecStalk s) ⟶ (f ⁻¹ᵁ W.opens).toScheme :=
-  IsOpenImmersion.lift (f ⁻¹ᵁ W.opens).ι (pullback.fst f (S.fromSpecStalk s))
+  AlgebraicGeometry.IsOpenImmersion.lift (f ⁻¹ᵁ W.opens).ι (pullback.fst f (S.fromSpecStalk s))
     (range_pullback_fst_fromSpecStalk_subset f s W)
 
 /-- The leg `X ×_S Spec 𝒪_{S, s} ⟶ f⁻¹(W)` followed by the inclusion of `f⁻¹(W)` into `X` is the
@@ -129,7 +131,7 @@ first projection. -/
 @[reassoc (attr := simp)]
 lemma preimageSpecStalkLeg_ι (W : AffineOpenNhds S s) :
     preimageSpecStalkLeg f s W ≫ (f ⁻¹ᵁ W.opens).ι = pullback.fst f (S.fromSpecStalk s) :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The leg `X ×_S Spec 𝒪_{S, s} ⟶ f⁻¹(W)` followed by `f ∣_ W` is the second projection followed
 by `Spec 𝒪_{S, s} ⟶ W`. -/
@@ -137,8 +139,8 @@ by `Spec 𝒪_{S, s} ⟶ W`. -/
 lemma preimageSpecStalkLeg_morphismRestrict (W : AffineOpenNhds S s) :
     preimageSpecStalkLeg f s W ≫ f ∣_ W.opens =
       pullback.snd f (S.fromSpecStalk s) ≫ W.opens.fromSpecStalkOfMem s W.mem_opens := by
-  rw [← cancel_mono W.opens.ι, Category.assoc, morphismRestrict_ι,
-    preimageSpecStalkLeg_ι_assoc, Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι,
+  rw [← cancel_mono W.opens.ι, Category.assoc, AlgebraicGeometry.morphismRestrict_ι,
+    preimageSpecStalkLeg_ι_assoc, Category.assoc, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι,
     pullback.condition]
 
 /-- The cone on `W ↦ f⁻¹(W)` with apex `X ×_S Spec 𝒪_{S, s}`. -/
@@ -149,9 +151,9 @@ noncomputable def preimageSpecStalkCone : Cone (preimageAffineOpenNhdsDiagram f 
     naturality {W W'} g := by
       change 𝟙 _ ≫ preimageSpecStalkLeg f s W' =
         preimageSpecStalkLeg f s W ≫
-          X.homOfLE (Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
+          X.homOfLE (AlgebraicGeometry.Scheme.Hom.preimage_mono f (AffineOpenNhds.opens_le g))
       rw [← cancel_mono (f ⁻¹ᵁ W'.opens).ι]
-      simp only [Category.assoc, Category.id_comp, Scheme.homOfLE_ι, preimageSpecStalkLeg_ι] }
+      simp only [Category.assoc, Category.id_comp, AlgebraicGeometry.Scheme.homOfLE_ι, preimageSpecStalkLeg_ι] }
 
 /-- The apex of the cone on `W ↦ f⁻¹(W)` is `X ×_S Spec 𝒪_{S, s}`. -/
 @[simp]
@@ -171,8 +173,8 @@ lemma isPullback_preimageSpecStalkLeg (W : AffineOpenNhds S s) :
     IsPullback (preimageSpecStalkLeg f s W) (pullback.snd f (S.fromSpecStalk s))
       (f ∣_ W.opens) (W.opens.fromSpecStalkOfMem s W.mem_opens) := by
   refine IsPullback.of_right ?_ (preimageSpecStalkLeg_morphismRestrict f s W)
-    (isPullback_morphismRestrict f W.opens).flip
-  rw [preimageSpecStalkLeg_ι, Scheme.Opens.fromSpecStalkOfMem_ι]
+    (AlgebraicGeometry.isPullback_morphismRestrict f W.opens).flip
+  rw [preimageSpecStalkLeg_ι, AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι]
   exact IsPullback.of_hasPullback f (S.fromSpecStalk s)
 
 attribute [local instance] IsCofiltered.isConnected in
@@ -191,35 +193,36 @@ lemma isPullback_preimageAffineOpenNhdsDiagram_map {W W' : AffineOpenNhds S s} (
     IsPullback ((preimageAffineOpenNhdsDiagram f s).map g) (f ∣_ W.opens) (f ∣_ W'.opens)
       ((affineOpenNhdsDiagram S s).map g) := by
   refine IsPullback.of_right ?_ ((preimageAffineOpenNhdsDiagramToBase f s).naturality g)
-    (isPullback_morphismRestrict f W'.opens).flip
-  rw [preimageAffineOpenNhdsDiagram_map_ι, affineOpenNhdsDiagram_map_eq, Scheme.homOfLE_ι]
-  exact (isPullback_morphismRestrict f W.opens).flip
+    (AlgebraicGeometry.isPullback_morphismRestrict f W'.opens).flip
+  rw [preimageAffineOpenNhdsDiagram_map_ι, affineOpenNhdsDiagram_map_eq, AlgebraicGeometry.Scheme.homOfLE_ι]
+  exact (AlgebraicGeometry.isPullback_morphismRestrict f W.opens).flip
 
 /-- The transition morphisms of `W ↦ f⁻¹(W)` are affine. -/
 instance isAffineHom_preimageAffineOpenNhdsDiagram_map {W W' : AffineOpenNhds S s}
-    (g : W ⟶ W') : IsAffineHom ((preimageAffineOpenNhdsDiagram f s).map g) :=
-  MorphismProperty.of_isPullback (P := @IsAffineHom)
+    (g : W ⟶ W') : AlgebraicGeometry.IsAffineHom ((preimageAffineOpenNhdsDiagram f s).map g) :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsAffineHom)
     (isPullback_preimageAffineOpenNhdsDiagram_map f s g).flip
     (isAffineHom_affineOpenNhdsDiagram_map S s g)
 
 /-- For `f` quasi-compact, the preimage `f⁻¹(W)` of an affine open neighbourhood `W` of `s` is
 quasi-compact. -/
-instance compactSpace_preimageAffineOpenNhdsDiagram_obj [QuasiCompact f]
+instance compactSpace_preimageAffineOpenNhdsDiagram_obj [AlgebraicGeometry.QuasiCompact f]
     (W : AffineOpenNhds S s) : CompactSpace ((preimageAffineOpenNhdsDiagram f s).obj W) :=
-  @QuasiCompact.compactSpace_of_compactSpace _ _ (f ∣_ W.opens)
-    (MorphismProperty.of_isPullback (P := @QuasiCompact)
-      (isPullback_morphismRestrict f W.opens).flip ‹_›)
+  @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ (f ∣_ W.opens)
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiCompact)
+      (AlgebraicGeometry.isPullback_morphismRestrict f W.opens).flip ‹_›)
     (compactSpace_affineOpenNhdsDiagram_obj S s W)
 
 /-- For `f` quasi-separated, the preimage `f⁻¹(W)` of an affine open neighbourhood `W` of `s` is
 quasi-separated. -/
-instance quasiSeparatedSpace_preimageAffineOpenNhdsDiagram_obj [QuasiSeparated f]
+instance quasiSeparatedSpace_preimageAffineOpenNhdsDiagram_obj [AlgebraicGeometry.QuasiSeparated f]
     (W : AffineOpenNhds S s) : QuasiSeparatedSpace ((preimageAffineOpenNhdsDiagram f s).obj W) :=
-  @quasiSeparatedSpace_of_quasiSeparated _ _ (f ∣_ W.opens)
+  @AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated _ _ (f ∣_ W.opens)
     (quasiSeparatedSpace_affineOpenNhdsDiagram_obj S s W)
-    (MorphismProperty.of_isPullback (P := @QuasiSeparated)
-      (isPullback_morphismRestrict f W.opens).flip ‹_›)
+    (MorphismProperty.of_isPullback (P := @AlgebraicGeometry.QuasiSeparated)
+      (AlgebraicGeometry.isPullback_morphismRestrict f W.opens).flip ‹_›)
 
 end AlgebraicGeometry
 
 end
+end Stacks

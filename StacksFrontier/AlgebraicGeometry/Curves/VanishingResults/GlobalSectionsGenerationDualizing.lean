@@ -26,13 +26,15 @@ Both properties hold for the dualizing sheaf, with nothing carried (names in the
 * [Stacks Project, Tag 0B5F](https://stacks.math.columbia.edu/tag/0B5F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CohenMacaulayCurveSituation
 
@@ -67,3 +69,4 @@ end CohenMacaulayCurveSituation
 end AlgebraicGeometry
 
 end
+end Stacks

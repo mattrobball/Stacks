@@ -44,23 +44,25 @@ the base change `D ×_X U ⟶ U` by `AlgebraicGeometry.Space.ker_rep_snd_eq_idea
 * [Stacks Project, Tag 04CO](https://stacks.math.columbia.edu/tag/04CO)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The étale chart of `X` given by an étale morphism from a scheme of the site. -/
 abbrev etaleChartOfHom {X : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     (c : yoneda.obj U ⟶ X.obj)
     (hc : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) c) : SmallEtale B S hS X.obj :=
   ⟨CostructuredArrow.mk c, hc⟩
 
@@ -69,7 +71,7 @@ of the induced sheaf of ideals on that chart. -/
 def baseChangeModuleIdealSheafIso {X : AlgebraicSpaces B S hS} (D : ClosedSubspaces B S hS X.obj)
     {U : BigFppfOver B S hS} (c : yoneda.obj U ⟶ X.obj)
     (hc : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) c) :
     baseChangeModule B S hS (idealSheafOfModules B S hS X D) U c ≅
       Stacks.Divisors.negativeTwist' (idealSheafDataOfChart B S hS X (definingIdealSheaf B S hS X D)
@@ -95,19 +97,19 @@ theorem nonempty_tensor_baseChangeModule_negativeTwist_iso_unit {X : AlgebraicSp
     (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D)
     {U : BigFppfOver B S hS} (c : yoneda.obj U ⟶ X.obj)
     (hc : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) c) :
     Nonempty (((Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨((BigFppfOver.toScheme B S hS).obj U).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((BigFppfOver.toScheme B S hS).obj U).presheaf
-          (forget₂ CommRingCat RingCat) ((BigFppfOver.toScheme B S hS).obj U).ringCatIsSheaf⟩).obj
+          (forget₂ CommRingCat RingCat) (AlgebraicGeometry.Scheme.ringCatIsSheaf ((BigFppfOver.toScheme B S hS).obj U))⟩).obj
         (baseChangeModule B S hS (associatedInvertibleSheaf B S hS X D hD) U c)).obj
         (Stacks.Divisors.negativeTwist' (idealSheafDataOfChart B S hS X
           (definingIdealSheaf B S hS X D) (definingIdealSheaf_isCartesianOnAffineCharts B S hS X D)
           (etaleChartOfHom c hc))) ≅
       _root_.SheafOfModules.unit (Stacks.SheafOfModules.TensorSheafification.structureSheaf
         ((BigFppfOver.toScheme B S hS).obj U).presheaf
-        ((BigFppfOver.toScheme B S hS).obj U).ringCatIsSheaf)) := by
+        (AlgebraicGeometry.Scheme.ringCatIsSheaf ((BigFppfOver.toScheme B S hS).obj U)))) := by
   set L := associatedInvertibleSheaf B S hS X D hD
   set J := idealSheafOfModules B S hS X D
   let p : (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ X :=
@@ -133,3 +135,4 @@ theorem nonempty_tensor_baseChangeModule_negativeTwist_iso_unit {X : AlgebraicSp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

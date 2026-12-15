@@ -47,11 +47,13 @@ ring `Λ̲(U)` of locally constant functions differs from `Λ` on disconnected `
 * [Stacks Project, Tag 08T9](https://stacks.math.columbia.edu/tag/08T9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -893,3 +895,4 @@ end PresheafBaseComplex
 end CategoryTheory.Sheaf
 
 end
+end Stacks

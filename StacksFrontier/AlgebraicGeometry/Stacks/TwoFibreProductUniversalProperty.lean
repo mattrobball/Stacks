@@ -69,15 +69,17 @@ object structure.
 * [Stacks Project, Tag 04TF](https://stacks.math.columbia.edu/tag/04TF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 add_to_stacks 04T2 "the 2-fibre product is an algebraic stack"
   AlgebraicGeometry.Stack.isAlgebraicStack_twoFibreProduct
@@ -104,10 +106,10 @@ in groupoids, and `AlgebraicGeometry.Stack.AlgebraicStacks.toCatFiberedInGroupoi
 inclusion on 2-commutative squares; the transfer is
 `CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying`. -/
 noncomputable def isTwoFibreProduct_of_toCatFiberedInGroupoids {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f)
-    (hP : Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P)) :
-    Bicategory.IsTwoFibreProduct P :=
-  Bicategory.isTwoFibreProduct_of_underlying hP
+    (P : CategoryTheory.Bicategory.TwoCommSq g f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P)) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct P :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_of_underlying hP
 
 /-- **Stacks 04T2, the 2-categorical universal property, 1-truncated.** The canonical 2-fibre
 product square `AlgebraicGeometry.Stack.AlgebraicStacks.twoFibreProductSquare` of a cospan of
@@ -119,9 +121,9 @@ categories fibred in groupoids. The form with the 2-fibre product of Stacks 003Q
 That its apex is an algebraic stack is Stacks 04TF; see
 `AlgebraicGeometry.Stack.isAlgebraicStack_twoFibreProduct`. -/
 noncomputable def isTwoFibreProduct_twoFibreProductSquare (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.IsTwoFibreProduct (twoFibreProductSquare B S hS g f) :=
+    CategoryTheory.Bicategory.IsTwoFibreProduct (twoFibreProductSquare B S hS g f) :=
   isTwoFibreProduct_of_toCatFiberedInGroupoids B S hS _
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom f.hom)
 
 /-- **A 2-fibre product of algebraic stacks is also a 2-fibre product of categories fibred in
@@ -133,11 +135,11 @@ is false for a general full sub-2-category; what makes it true here is that the 
 the 2-category of algebraic stacks, and the isomorphism is carried down by
 `CategoryTheory.Bicategory.TwoCommSq.underlyingFunctor`. -/
 noncomputable def isTwoFibreProduct_toCatFiberedInGroupoids {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P) :
-    Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P) :=
-  Bicategory.isTwoFibreProduct_underlying
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    CategoryTheory.Bicategory.IsTwoFibreProduct (toCatFiberedInGroupoids B S hS P) :=
+  CategoryTheory.Bicategory.isTwoFibreProduct_underlying
     (twoFibreProductSquare B S hS g f) hP
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom f.hom)
 
 /-- **In the 2-category of algebraic stacks the two notions of 2-fibre product agree.** A terminal
@@ -146,11 +148,11 @@ object of the quotient category of 2-commutative squares over a cospan of algebr
 is a 2-fibre product there, whose legs detect 2-cells, and the 2-cells of the full sub-2-category
 of algebraic stacks are those of categories fibred in groupoids. -/
 noncomputable def isFinalTwoCommSq_of_isTwoFibreProduct {g : 𝒵 ⟶ 𝒴} {f : 𝒳 ⟶ 𝒴}
-    (P : Bicategory.TwoCommSq g f) (hP : Bicategory.IsTwoFibreProduct P) :
-    Bicategory.IsFinalTwoCommSq P :=
-  Bicategory.isFinalTwoCommSq_of_legsDetect hP
-    (Bicategory.legsDetectTwoCells_of_underlying
-      (CatFiberedInGroupoids.legsDetectTwoCells_of_isTwoFibreProduct.{u, u, u + 1, u + 1}
+    (P : CategoryTheory.Bicategory.TwoCommSq g f) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
+    CategoryTheory.Bicategory.IsFinalTwoCommSq P :=
+  CategoryTheory.Bicategory.isFinalTwoCommSq_of_legsDetect hP
+    (CategoryTheory.Bicategory.legsDetectTwoCells_of_underlying
+      (CategoryTheory.CatFiberedInGroupoids.legsDetectTwoCells_of_isTwoFibreProduct.{u, u, u + 1, u + 1}
         (isTwoFibreProduct_toCatFiberedInGroupoids B S hS P hP)))
 
 /-- **Stacks 04T2, the 2-categorical universal property.** The canonical 2-fibre product square
@@ -164,9 +166,9 @@ That its apex is an algebraic stack is Stacks 04TF; see
 `AlgebraicGeometry.Stack.isAlgebraicStack_twoFibreProduct`. -/
 @[stacks 04T2 "the 2-categorical universal property"]
 noncomputable def isFinalTwoCommSq_twoFibreProductSquare (g : 𝒵 ⟶ 𝒴) (f : 𝒳 ⟶ 𝒴) :
-    Bicategory.IsFinalTwoCommSq (twoFibreProductSquare B S hS g f) :=
-  Bicategory.isFinalTwoCommSq_of_underlying
-    (CatFiberedInGroupoids.isFinalTwoCommSq_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.IsFinalTwoCommSq (twoFibreProductSquare B S hS g f) :=
+  CategoryTheory.Bicategory.isFinalTwoCommSq_of_underlying
+    (CategoryTheory.CatFiberedInGroupoids.isFinalTwoCommSq_twoFibreProductSquare.{u, u, u + 1, u + 1}
       g.hom f.hom)
 
 end AlgebraicStacks
@@ -174,3 +176,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

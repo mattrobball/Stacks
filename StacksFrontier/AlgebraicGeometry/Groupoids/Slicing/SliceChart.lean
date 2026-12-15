@@ -57,13 +57,15 @@ two `let` bindings in the statements below name exactly their arguments.
 * [Stacks Project, Tag 0461](https://stacks.math.columbia.edu/tag/0461)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- At a finite type point `u` of the object scheme of a groupoid scheme there is an affine open
 `A` containing `u` as a closed point, together with an affine open `B` of the arrow scheme
@@ -71,15 +73,15 @@ containing the identity arrow at `u` and carried into `A` by both the source and
 
 The last two conditions say that `(t, s)` maps `B` into the open `A × A` of the fibre square of
 the object scheme over the base. -/
-public theorem exists_affineOpens_of_isFiniteTypePoint {S : Scheme.{u}} (G : GroupoidScheme S)
+public theorem exists_affineOpens_of_isFiniteTypePoint {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     {u : G.objects.left} (hu : IsFiniteTypePoint u) :
     ∃ (A : G.objects.left.affineOpens) (B : G.arrows.left.affineOpens) (huA : u ∈ A.val),
       IsClosed ({⟨u, huA⟩} : Set (A.val : Set G.objects.left)) ∧
         G.identity.left u ∈ B.val ∧
         B.val ≤ G.source.left ⁻¹ᵁ A.val ∧ B.val ≤ G.target.left ⁻¹ᵁ A.val := by
   classical
-  have hmem : u ∈ G.objects.left.finiteTypePoints := hu
-  rw [G.objects.left.finiteTypePoints_eq_iUnion_affineOpens] at hmem
+  have hmem : u ∈ (AlgebraicGeometry.Scheme.finiteTypePoints G.objects.left) := hu
+  rw [(AlgebraicGeometry.Scheme.finiteTypePoints_eq_iUnion_affineOpens G.objects.left)] at hmem
   obtain ⟨A, hA⟩ := Set.mem_iUnion.mp hmem
   obtain ⟨x, hxc, hxu⟩ := hA
   have huA : u ∈ A.val := hxu ▸ x.property
@@ -90,7 +92,7 @@ public theorem exists_affineOpens_of_isFiniteTypePoint {S : Scheme.{u}} (G : Gro
   have htgt : G.target.left (G.identity.left u) = u := by
     simpa using congrArg (fun f : G.objects.left ⟶ G.objects.left => f u)
       (identity_left_comp_target_left G)
-  obtain ⟨W, hW, heW, hWV⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W, hW, heW, hWV⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (x := G.identity.left u)
     (U := G.source.left ⁻¹ᵁ A.val ⊓ G.target.left ⁻¹ᵁ A.val)
     ⟨by simpa [hsrc] using huA, by simpa [htgt] using huA⟩
@@ -102,18 +104,18 @@ public theorem exists_affineOpens_of_isFiniteTypePoint {S : Scheme.{u}} (G : Gro
 
 /-- The object scheme of the restriction of a groupoid scheme to the residue field at a finite
 type point is that spectrum, and the restricted source and target are locally of finite type. -/
-private theorem exists_iso_spec_residueField_restrict {S : Scheme.{u}} (G : GroupoidScheme S)
-    [LocallyOfFiniteType G.source.left] [LocallyOfFiniteType G.target.left]
+private theorem exists_iso_spec_residueField_restrict {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
+    [AlgebraicGeometry.LocallyOfFiniteType G.source.left] [AlgebraicGeometry.LocallyOfFiniteType G.target.left]
     {u : G.objects.left} (hu : IsFiniteTypePoint u) :
-    let g : Spec (G.objects.left.residueField u) ⟶ G.objects.left :=
+    let g : AlgebraicGeometry.Spec (G.objects.left.residueField u) ⟶ G.objects.left :=
       G.objects.left.fromSpecResidueField u
     let g' : Over.mk (g ≫ G.objects.hom) ⟶ G.objects := Over.homMk g
     ∃ _ : (GroupoidScheme.restrict G g').groupoid.objects.left ≅
-        Spec (.of (G.objects.left.residueField u)),
-      LocallyOfFiniteType (GroupoidScheme.restrict G g').groupoid.source.left ∧
-        LocallyOfFiniteType (GroupoidScheme.restrict G g').groupoid.target.left := by
+        AlgebraicGeometry.Spec (.of (G.objects.left.residueField u)),
+      AlgebraicGeometry.LocallyOfFiniteType (GroupoidScheme.restrict G g').groupoid.source.left ∧
+        AlgebraicGeometry.LocallyOfFiniteType (GroupoidScheme.restrict G g').groupoid.target.left := by
   intro g g'
-  have : LocallyOfFiniteType g := hu.1
+  have : AlgebraicGeometry.LocallyOfFiniteType g := hu.1
   exact ⟨eqToIso (congrArg Over.left (GroupoidScheme.restrict G g').objects_eq),
     restrictionSource_locallyOfFiniteType G g, restrictionTarget_locallyOfFiniteType G g⟩
 
@@ -123,10 +125,10 @@ type point has the dimension of the stabilizer fibre at that point.
 The restricted groupoid lives over the spectrum of a field, so its arrow scheme and its
 stabilizer have the same dimension; and the stabilizer of a restriction is the base change of
 the original stabilizer, which over the residue field at `u` is the fibre `G_u`. -/
-public theorem topologicalKrullDim_restrictedArrows_eq_stabilizerFiber {S : Scheme.{u}}
-    (G : GroupoidScheme S) [LocallyOfFiniteType G.source.left]
-    [LocallyOfFiniteType G.target.left] {u : G.objects.left} (hu : IsFiniteTypePoint u) :
-    let g : Spec (G.objects.left.residueField u) ⟶ G.objects.left :=
+public theorem topologicalKrullDim_restrictedArrows_eq_stabilizerFiber {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.LocallyOfFiniteType G.source.left]
+    [AlgebraicGeometry.LocallyOfFiniteType G.target.left] {u : G.objects.left} (hu : IsFiniteTypePoint u) :
+    let g : AlgebraicGeometry.Spec (G.objects.left.residueField u) ⟶ G.objects.left :=
       G.objects.left.fromSpecResidueField u
     let g' : Over.mk (g ≫ G.objects.hom) ⟶ G.objects := Over.homMk g
     topologicalKrullDim (GroupoidScheme.restrict G g').groupoid.arrows.left =
@@ -147,10 +149,10 @@ The object scheme of the restriction has one point, so the identity section is a
 immersion and the identity arrow is a closed point of the restricted arrow scheme; over the
 spectrum of a field the dimension of the arrow scheme is the dimension of the local ring at any
 closed point. -/
-public theorem ringKrullDim_stalk_restrictedArrows_eq_stabilizerFiber {S : Scheme.{u}}
-    (G : GroupoidScheme S) [LocallyOfFiniteType G.source.left]
-    [LocallyOfFiniteType G.target.left] {u : G.objects.left} (hu : IsFiniteTypePoint u) :
-    let g : Spec (G.objects.left.residueField u) ⟶ G.objects.left :=
+public theorem ringKrullDim_stalk_restrictedArrows_eq_stabilizerFiber {S : AlgebraicGeometry.Scheme.{u}}
+    (G : GroupoidScheme S) [AlgebraicGeometry.LocallyOfFiniteType G.source.left]
+    [AlgebraicGeometry.LocallyOfFiniteType G.target.left] {u : G.objects.left} (hu : IsFiniteTypePoint u) :
+    let g : AlgebraicGeometry.Spec (G.objects.left.residueField u) ⟶ G.objects.left :=
       G.objects.left.fromSpecResidueField u
     let g' : Over.mk (g ≫ G.objects.hom) ⟶ G.objects := Over.homMk g
     ∀ w : (GroupoidScheme.restrict G g').groupoid.objects.left,
@@ -161,9 +163,9 @@ public theorem ringKrullDim_stalk_restrictedArrows_eq_stabilizerFiber {S : Schem
   obtain ⟨e, _, _⟩ := exists_iso_spec_residueField_restrict G hu
   have hsub : Subsingleton (GroupoidScheme.restrict G g').groupoid.objects.left :=
     ⟨fun a b => e.hom.homeomorph.injective (Subsingleton.elim _ _)⟩
-  have hid : IsClosedImmersion
+  have hid : AlgebraicGeometry.IsClosedImmersion
       (GroupoidScheme.restrict G g').groupoid.identity.left :=
-    isClosedImmersion_of_comp_eq_id _ _
+    AlgebraicGeometry.isClosedImmersion_of_comp_eq_id _ _
       (identity_left_comp_source_left (GroupoidScheme.restrict G g').groupoid)
   have hrange : Set.range (GroupoidScheme.restrict G g').groupoid.identity.left =
       ({(GroupoidScheme.restrict G g').groupoid.identity.left w} : Set _) := by
@@ -185,32 +187,32 @@ presentation, and `u` is in its image.
 
 These are the first three conclusions of the slicing lemma, for an arbitrary choice of `f`; the
 slicing lemma itself chooses `f` so that the fibre dimension drops by one. -/
-public theorem exists_slice_of_mem_primeIdealOf {S : Scheme.{u}} (G : GroupoidScheme S)
+public theorem exists_slice_of_mem_primeIdealOf {S : AlgebraicGeometry.Scheme.{u}} (G : GroupoidScheme S)
     (A : G.objects.left.affineOpens) {u : G.objects.left} (huA : u ∈ A.val)
     (f : Γ(G.objects.left, A.val))
     (hf : f ∈ (A.property.primeIdealOf ⟨u, huA⟩ : PrimeSpectrum Γ(G.objects.left, A.val)).asIdeal) :
     ∃ (U' : Over S) (g : U' ⟶ G.objects) (u' : U'.left),
-      IsAffine U'.left ∧ IsImmersion g.left ∧ LocallyOfFinitePresentation g.left ∧
+      AlgebraicGeometry.IsAffine U'.left ∧ AlgebraicGeometry.IsImmersion g.left ∧ AlgebraicGeometry.LocallyOfFinitePresentation g.left ∧
         g.left u' = u := by
   classical
-  have hA : IsAffineOpen A.val := A.property
+  have hA : AlgebraicGeometry.IsAffineOpen A.val := A.property
   let I : Ideal Γ(G.objects.left, A.val) := Ideal.span {f}
   let q : Γ(G.objects.left, A.val) ⟶ CommRingCat.of (Γ(G.objects.left, A.val) ⧸ I) :=
     CommRingCat.ofHom (Ideal.Quotient.mk I)
-  let gL : Spec (CommRingCat.of (Γ(G.objects.left, A.val) ⧸ I)) ⟶ G.objects.left :=
-    Spec.map q ≫ hA.fromSpec
-  have : IsClosedImmersion (Spec.map q) := IsClosedImmersion.spec_of_quotient_mk I
-  have himm : IsImmersion gL :=
-    inferInstanceAs (IsImmersion (Spec.map q ≫ hA.fromSpec))
+  let gL : AlgebraicGeometry.Spec (CommRingCat.of (Γ(G.objects.left, A.val) ⧸ I)) ⟶ G.objects.left :=
+    AlgebraicGeometry.Spec.map q ≫ hA.fromSpec
+  have : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map q) := AlgebraicGeometry.IsClosedImmersion.spec_of_quotient_mk I
+  have himm : AlgebraicGeometry.IsImmersion gL :=
+    inferInstanceAs (AlgebraicGeometry.IsImmersion (AlgebraicGeometry.Spec.map q ≫ hA.fromSpec))
   have hfp : (q.hom).FinitePresentation := by
     have hfg : Ideal.FG I := Submodule.fg_span_singleton f
     have : Algebra.FinitePresentation Γ(G.objects.left, A.val)
         (Γ(G.objects.left, A.val) ⧸ I) := Algebra.FinitePresentation.quotient hfg
     exact RingHom.finitePresentation_algebraMap.mpr this
-  have : LocallyOfFinitePresentation (Spec.map q) :=
-    (LocallyOfFinitePresentation.SpecMap_iff q).mpr hfp
-  have hlfp : LocallyOfFinitePresentation gL :=
-    inferInstanceAs (LocallyOfFinitePresentation (Spec.map q ≫ hA.fromSpec))
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map q) :=
+    (AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff q).mpr hfp
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation gL :=
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (AlgebraicGeometry.Spec.map q ≫ hA.fromSpec))
   have hmem : hA.primeIdealOf ⟨u, huA⟩ ∈
       Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk I)) := by
     rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective]
@@ -219,14 +221,15 @@ public theorem exists_slice_of_mem_primeIdealOf {S : Scheme.{u}} (G : GroupoidSc
       (by simpa [I, Ideal.mk_ker] using hz)
   obtain ⟨u', hu'⟩ := hmem
   refine ⟨Over.mk (gL ≫ G.objects.hom), Over.homMk gL, u',
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of (Γ(G.objects.left, A.val) ⧸ I)))),
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (Γ(G.objects.left, A.val) ⧸ I)))),
     himm, hlfp, ?_⟩
   have hcomp : (Over.homMk gL : Over.mk (gL ≫ G.objects.hom) ⟶ G.objects).left u' =
-      hA.fromSpec (Spec.map q u') := Scheme.Hom.comp_apply _ _ _
-  rw [hcomp, show (Spec.map q u' : Spec Γ(G.objects.left, A.val)) =
+      hA.fromSpec (AlgebraicGeometry.Spec.map q u') := AlgebraicGeometry.Scheme.Hom.comp_apply _ _ _
+  rw [hcomp, show (AlgebraicGeometry.Spec.map q u' : AlgebraicGeometry.Spec Γ(G.objects.left, A.val)) =
     hA.primeIdealOf ⟨u, huA⟩ from hu']
   exact hA.fromSpec_primeIdealOf ⟨u, huA⟩
 
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

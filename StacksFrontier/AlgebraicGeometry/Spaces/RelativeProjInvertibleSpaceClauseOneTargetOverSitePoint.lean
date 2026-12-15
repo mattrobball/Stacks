@@ -23,11 +23,12 @@ spelling of the slot lemmas
 * [Stacks Project, Tag 0D2Z](https://stacks.math.columbia.edu/tag/0D2Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
@@ -40,6 +41,7 @@ attribute [local instance 5000] AlgebraicGeometry.Space.SmallEtale.instHasSheafi
 
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
+open scoped _root_.AlgebraicGeometry
 
 variable {s : RelativeProjSituation.{u, m}}
   {X : AlgebraicSpaces s.shrink.site s.shrink.base s.shrink.containsBase} {f : X ⟶ s.shrink.space}
@@ -131,7 +133,7 @@ theorem clauseOneTarget_square_overSite_point :
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -232,7 +234,7 @@ theorem clauseOneTarget_square_overSite_point :
             (toScheme_map_chartSection_comp_fibreToBase s f L ψ (locusPoint w)
               (locusOpen_locusPoint w))
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj ≫
-          (Scheme.Modules.pullbackId _).hom.app
+          (AlgebraicGeometry.Scheme.Modules.pullbackId _).hom.app
             (s.pointPieceQcoh W (locusPoint w ≫ f.hom) (d : ℤ)).obj) :
         quasicoherentPullbackObj s.site s.base s.containsBase
             ((ofUnitalHom s f L ψ).chartSection (locusPoint w) (locusOpen_locusPoint w))
@@ -272,3 +274,4 @@ theorem clauseOneTarget_square_overSite_point :
 end AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 end
+end Stacks

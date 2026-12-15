@@ -75,7 +75,7 @@ Everything is stated over an arbitrary model `[HasDerivedCategory C]` of the der
 @[expose] public noncomputable section
 
 open CategoryTheory Category Limits Preadditive Pretriangulated
-open CochainComplex HomComplex DerivedCategory ZeroObject
+open CochainComplex HomComplex DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory ZeroObject
 
 universe w v u
 
@@ -88,12 +88,12 @@ variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
 /-- The zero class gives the zero morphism of the derived category. -/
 @[simp]
-lemma toShiftedHom_zero : (0 : CohomologyClass K L n).toShiftedHom = 0 := by
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_zero : (0 : CohomologyClass K L n).toShiftedHom = 0 := by
   rw [← mk_zero K L n, toShiftedHom_mk, map_zero, ShiftedHom.map_zero]
 
 /-- The morphism of the derived category given by a sum of classes is the sum of the morphisms. -/
 @[simp]
-lemma toShiftedHom_add (x y : CohomologyClass K L n) :
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_add (x y : CohomologyClass K L n) :
     (x + y).toShiftedHom = x.toShiftedHom + y.toShiftedHom := by
   obtain ⟨x, rfl⟩ := x.mk_surjective
   obtain ⟨y, rfl⟩ := y.mk_surjective
@@ -102,19 +102,19 @@ lemma toShiftedHom_add (x y : CohomologyClass K L n) :
 /-- The morphism of the derived category given by the negative of a class is the negative of
 the morphism. -/
 @[simp]
-lemma toShiftedHom_neg (x : CohomologyClass K L n) : (-x).toShiftedHom = -x.toShiftedHom := by
-  rw [← add_eq_zero_iff_eq_neg, ← toShiftedHom_add, neg_add_cancel, toShiftedHom_zero]
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_neg (x : CohomologyClass K L n) : (-x).toShiftedHom = -x.toShiftedHom := by
+  rw [← add_eq_zero_iff_eq_neg, ← Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_add, neg_add_cancel, Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_zero]
 
 /-- The morphism of the derived category given by a difference of classes is the difference of
 the morphisms. -/
 @[simp]
-lemma toShiftedHom_sub (x y : CohomologyClass K L n) :
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_sub (x y : CohomologyClass K L n) :
     (x - y).toShiftedHom = x.toShiftedHom - y.toShiftedHom := by
-  rw [sub_eq_add_neg, toShiftedHom_add, toShiftedHom_neg, ← sub_eq_add_neg]
+  rw [sub_eq_add_neg, Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_add, Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_neg, ← sub_eq_add_neg]
 
 /-- The class of a cocycle postcomposed with a morphism of complexes `g : L ⟶ L'` gives the
 morphism of the cocycle followed by the shift of `Q.map g`. -/
-lemma toShiftedHom_mk_postcomp (z : Cocycle K L n) {L' : CochainComplex C ℤ} (g : L ⟶ L') :
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_mk_postcomp (z : Cocycle K L n) {L' : CochainComplex C ℤ} (g : L ⟶ L') :
     (mk (z.postcomp g)).toShiftedHom = (mk z).toShiftedHom ≫ (Q.map g)⟦n⟧' := by
   simp only [toShiftedHom_mk, ShiftedHom.map, Cocycle.equivHomShift_symm_postcomp,
     Functor.map_comp, assoc]
@@ -122,7 +122,7 @@ lemma toShiftedHom_mk_postcomp (z : Cocycle K L n) {L' : CochainComplex C ℤ} (
 
 /-- The class of a cocycle precomposed with a morphism of complexes `g : K' ⟶ K` gives `Q.map g`
 followed by the morphism of the cocycle. -/
-lemma toShiftedHom_mk_precomp (z : Cocycle K L n) {K' : CochainComplex C ℤ} (g : K' ⟶ K) :
+lemma _root_.Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_mk_precomp (z : Cocycle K L n) {K' : CochainComplex C ℤ} (g : K' ⟶ K) :
     (mk (z.precomp g)).toShiftedHom = Q.map g ≫ (mk z).toShiftedHom := by
   simp only [toShiftedHom_mk, ShiftedHom.map, Cocycle.equivHomShift_symm_precomp,
     Functor.map_comp, assoc]
@@ -187,7 +187,7 @@ lemma toShiftedHom_injective_of_isKProjective [K.IsKProjective] :
   obtain ⟨x, rfl⟩ := x.mk_surjective
   obtain ⟨y, rfl⟩ := y.mk_surjective
   rwa [CohomologyClass.mk_eq_mk_iff, ← toShiftedHom_mk_eq_zero_iff_of_isKProjective,
-    CohomologyClass.mk_sub, CohomologyClass.toShiftedHom_sub, sub_eq_zero]
+    CohomologyClass.mk_sub, Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_sub, sub_eq_zero]
 
 /-! ### The connecting morphism of a short exact sequence on cocycle classes -/
 
@@ -233,14 +233,14 @@ theorem toShiftedHom_mk_comp_singleδ {n m : ℤ} (hnm : 1 + n = m)
   have h4 : ((CohomologyClass.mk x₃).toShiftedHom : ShiftedHom (Q.obj K) (Q.obj T.X₃) n) =
       (ShiftedHom.map (Cocycle.equivHomShift.symm y : ShiftedHom K (mappingCone T.f) n) Q).comp
         (ShiftedHom.mk₀ 0 rfl (Q.map (mappingCone.descShortComplex T))) (zero_add n) := by
-    rw [h1, CohomologyClass.toShiftedHom_mk_postcomp, CohomologyClass.toShiftedHom_mk,
+    rw [h1, Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_mk_postcomp, CohomologyClass.toShiftedHom_mk,
       ShiftedHom.comp_mk₀]
   rw [h4, ShiftedHom.comp_assoc _ _ _ (zero_add n) (add_zero 1) (by omega), ShiftedHom.mk₀_comp,
     hS.descShortComplex_singleδ]
   change (ShiftedHom.map (Cocycle.equivHomShift.symm y : ShiftedHom K (mappingCone T.f) n) Q).comp
     (ShiftedHom.map ψ Q) hnm = _
   rw [← ShiftedHom.map_comp, h3, ← CohomologyClass.toShiftedHom_mk, CohomologyClass.mk_neg,
-    CohomologyClass.toShiftedHom_neg]
+    Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_neg]
 
 omit [HasDerivedCategory.{w} C] in
 /-- The cochain to a single complex given by `k • f` is `k` times the cochain given by `f`. -/
@@ -281,7 +281,7 @@ theorem toShiftedHom_mk_toSingleMk_comp_singleδ {p p' p'' n m : ℤ} (hpn : p +
         ← Cochain.toSingleMk_postcomp, Units.smul_def, ← Cochain.toSingleMk_zsmul',
         ← Cochain.toSingleMk_add, neg_comp, Preadditive.zsmul_comp, hh, add_neg_cancel]
       simp)
-  rw [key, ← CohomologyClass.toShiftedHom_neg, ← CohomologyClass.mk_neg, Cocycle.toSingleMk_neg,
+  rw [key, ← Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_neg, ← CohomologyClass.mk_neg, Cocycle.toSingleMk_neg,
     neg_neg]
 
 /-! ### The tautological classes of a complex -/
@@ -358,7 +358,7 @@ lemma can_comp_map {F : C} (p n : ℤ) (h : p + n = 0) (f : coker P p ⟶ F) :
     can P p n h ≫ ((DerivedCategory.singleFunctor C 0).map f)⟦n⟧' =
       (CohomologyClass.mk (Cocycle.toSingleMk (cokerπ P p ≫ f) h (p - 1) (by omega)
         (by rw [← assoc, d_cokerπ P (by omega), zero_comp]))).toShiftedHom := by
-  rw [Cocycle.toSingleMk_postcomp, CohomologyClass.toShiftedHom_mk_postcomp]
+  rw [Cocycle.toSingleMk_postcomp, Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_mk_postcomp]
   rfl
 
 /-- If `P` is K-projective, every morphism `P ⟶ F[n]` with `p + n = 0` is the tautological class
@@ -484,7 +484,7 @@ theorem exists_hom_eq_comp_of_isKProjective {P P' : CochainComplex C ℤ} [P.IsK
   have hg : ∀ (p n : ℤ) (h : p + n = 0), Q.map g ≫ can P p n h =
       can P' p n h ≫ ((DerivedCategory.singleFunctor C 0).map (a p))⟦n⟧' := by
     intro p n h
-    rw [can, ← CohomologyClass.toShiftedHom_mk_precomp, ← Cocycle.toSingleMk_precomp, can_comp_map]
+    rw [can, ← Stacks.CochainComplex.HomComplex.CohomologyClass.toShiftedHom_mk_precomp, ← Cocycle.toSingleMk_precomp, can_comp_map]
     congr 3
     exact hb₁ p
   refine ⟨g, fun n F x ↦ ?_⟩
@@ -551,7 +551,7 @@ theorem isIso_of_bijective_comp_singleFunctor_injective [EnoughInjectives C]
     · have := Nat.find_min hex (m := (max a b - i).toNat) (by omega)
       rw [show max a b - ((max a b - i).toNat : ℤ) = i by omega] at this
       simpa using this
-  obtain ⟨x, hx⟩ := (bijective_homologyFunctor_shiftMap_of_isLE_of_isGE Z
+  obtain ⟨x, hx⟩ := (Stacks.DerivedCategory.bijective_homologyFunctor_shiftMap_of_isLE_of_isGE Z
     ((DerivedCategory.singleFunctor C 0).obj (Injective.under ((homologyFunctor C m).obj Z)))
     m 0 (-m) 0 (by omega) le_rfl).surjective
     (Injective.ι ((homologyFunctor C m).obj Z) ≫

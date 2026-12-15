@@ -46,26 +46,28 @@ adjoint, the associated-module functor preserves all colimits.
 * [Stacks Project, Tag 03DC](https://stacks.math.columbia.edu/tag/03DC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Restricting a section of the structure sheaf of `S` over `U` to the global functions of the
 open subscheme `U` is natural in `U`. -/
-public theorem Scheme.Opens.topIso_inv_appTop {X : Scheme.{u}} {U V : X.Opens} (h : V ≤ U) :
+public theorem Scheme.Opens.topIso_inv_appTop {X : AlgebraicGeometry.Scheme.{u}} {U V : X.Opens} (h : V ≤ U) :
     (U.topIso).inv ≫ (X.homOfLE h).appTop
       = X.presheaf.map (homOfLE h).op ≫ (V.topIso).inv := by
-  simp only [Scheme.Opens.topIso_inv, Scheme.homOfLE_appTop]
+  simp only [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.homOfLE_appTop]
   exact ((X.presheaf.map_comp _ _).symm.trans
     (congrArg X.presheaf.map (Subsingleton.elim _ _))).trans (X.presheaf.map_comp _ _)
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison of structure sheaves along the inclusion of the small Zariski site of `S`
 into the big fppf category over `S`: over an open `U` it is the identification of the sections
@@ -77,7 +79,7 @@ public noncomputable def structureMap :
       (Opens.grothendieckTopology ↥S) (topology B S hS)).obj (structureSheaf B S hS) where
   hom :=
     { app := fun U ↦ (CategoryTheory.forget₂ CommRingCat RingCat.{u}).map
-        (Scheme.Opens.topIso U.unop).inv
+        (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv
       naturality := fun U V h ↦ by
         dsimp
         exact (((CategoryTheory.forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
@@ -89,7 +91,7 @@ public noncomputable def structureMap :
 public theorem structureMap_hom_app (U : (S.Opens)ᵒᵖ) :
     (structureMap B S hS).hom.app U
       = (CategoryTheory.forget₂ CommRingCat RingCat.{u}).map
-          (Scheme.Opens.topIso U.unop).inv := rfl
+          (AlgebraicGeometry.Scheme.Opens.topIso U.unop).inv := rfl
 
 /-- Abelian presheaves on the big fppf category over `S` have a sheafification. -/
 public instance hasWeakSheafify_topology :
@@ -171,3 +173,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

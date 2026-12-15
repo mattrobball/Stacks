@@ -68,10 +68,10 @@ monomorphism `b^*Ω^a_{X/S} ⟶ Ω^a_{X'/S}`
 (`Stacks.DeRham.mono_blowupFormsPullbackMap_blowUpToBase`) along the pole bound
 `ℐ_𝒟 · Ω^a_{X'/S} ⊆ b^*Ω^a_{X/S}` (`Stacks.DeRham.blowupTwistDivisor_poleBound`). -/
 def blowupFormsTwistRetraction (a : ℕ) :
-    Scheme.Hom.relativeDifferentialForms (blowUpToBase i.ker ≫ f) a ⟶
-      Scheme.Modules.tensorObj
-        ((Scheme.Modules.pullback (blowUpToBase i.ker)).obj
-          (Scheme.Hom.relativeDifferentialForms f a))
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (AlgebraicGeometry.blowUpToBase i.ker ≫ f) a ⟶
+      AlgebraicGeometry.Scheme.Modules.tensorObj
+        ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker)).obj
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a))
         (Stacks.Divisors.invertibleSheaf' (blowupTwistDivisor f i)) :=
   haveI := mono_blowupFormsPullbackMap_blowUpToBase (f := f) (i := i) a
   Stacks.Divisors.twistedRetraction (blowupTwistDivisor f i) _ (blowupTwistDivisor_poleBound a)
@@ -79,11 +79,11 @@ def blowupFormsTwistRetraction (a : ℕ) :
 /-- **The composite of the two canonical maps** `b^*Ω^a_{X/S} ⟶ Ω^a_{X'/S} ⟶
 b^*Ω^a_{X/S} ⊗ 𝒪_{X'}(𝒟)` is multiplication by the canonical section of `𝒪_{X'}(𝒟)`. -/
 theorem blowupFormsPullbackMap_comp_twistRetraction (a : ℕ) :
-    Scheme.Hom.relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f)
+    AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f)
         (𝟙 S) (by simp) a ≫ blowupFormsTwistRetraction f i a =
       Stacks.Divisors.tensorCanonicalSection (blowupTwistDivisor f i)
-        ((Scheme.Modules.pullback (blowUpToBase i.ker)).obj
-          (Scheme.Hom.relativeDifferentialForms f a)) :=
+        ((Scheme.Modules.pullback (AlgebraicGeometry.blowUpToBase i.ker)).obj
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) :=
   have := mono_blowupFormsPullbackMap_blowUpToBase (f := f) (i := i) a
   Stacks.Divisors.comp_twistedRetraction (blowupTwistDivisor f i) _ (blowupTwistDivisor_poleBound a)
 
@@ -92,15 +92,15 @@ theorem blowupFormsPullbackMap_comp_twistRetraction (a : ℕ) :
 `b^* ⊣ b_*` followed by `Rb_*` of multiplication by the canonical section. -/
 theorem blowUpFormsDerivedDirectImage_comp_twistRetraction (a : ℕ) :
     blowUpFormsDerivedDirectImage f i.ker (a : ℤ) ≫
-        (schemeDerivedPushforward (blowUpToBase i.ker)).map
+        (AlgebraicGeometry.schemeDerivedPushforward (AlgebraicGeometry.blowUpToBase i.ker)).map
           ((DerivedCategory.singleFunctor _ 0).map (blowupFormsTwistRetraction f i a)) =
-      TwistDerived.twistDerivedMap (blowUpToBase i.ker) (blowupTwistDivisor f i)
-        (Scheme.Hom.relativeDifferentialForms f a) := by
+      TwistDerived.twistDerivedMap (AlgebraicGeometry.blowUpToBase i.ker) (blowupTwistDivisor f i)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a) := by
   rw [blowUpFormsDerivedDirectImage, formsDerivedDirectImage_eq, TwistDerived.twistDerivedMap,
-    TwistDerived.derivedPullbackUnit, Scheme.Hom.formsDirectImageComparison, Functor.map_comp,
+    TwistDerived.derivedPullbackUnit, AlgebraicGeometry.Scheme.Hom.formsDirectImageComparison, Functor.map_comp,
     Category.assoc, Category.assoc,
-    reassoc_of% (TwistDerived.pushforwardSingleToDerived_naturality (blowUpToBase i.ker)
-      (Scheme.Hom.relativeDifferentialFormsMap (blowUpToBase i.ker) f (blowUpToBase i.ker ≫ f)
+    reassoc_of% (TwistDerived.pushforwardSingleToDerived_naturality (AlgebraicGeometry.blowUpToBase i.ker)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsMap (AlgebraicGeometry.blowUpToBase i.ker) f (AlgebraicGeometry.blowUpToBase i.ker ≫ f)
         (𝟙 S) (by simp) a)),
     ← Functor.map_comp, ← Functor.map_comp, blowupFormsPullbackMap_comp_twistRetraction,
     Category.assoc]
@@ -112,8 +112,8 @@ when `Z` has empty interior in `X`.  This is [Stacks, Tag 0G5H] étale locally
 empty, and on a chart it is the pullback of `(n - 1)E`. -/
 theorem isIso_twistDerivedMap_blowupTwistDivisor (hint : interior (Set.range i.base) = ∅)
     (a : ℕ) :
-    IsIso (TwistDerived.twistDerivedMap (blowUpToBase i.ker) (blowupTwistDivisor f i)
-      (Scheme.Hom.relativeDifferentialForms f a)) := by
+    IsIso (TwistDerived.twistDerivedMap (AlgebraicGeometry.blowUpToBase i.ker) (blowupTwistDivisor f i)
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)) := by
   refine TwistDerived.isIso_twistDerivedMap_forms_of_etaleLocal f i hint _ a
     (comap_blowupTwistDivisor_of_disjoint f i _ ?_) fun z => ?_
   · refine eq_bot_iff.2 fun w hw => ?_
@@ -150,8 +150,8 @@ Existence is `v ≫ (u ≫ v)⁻¹` for `v` the image under `Rb_*` of the second
 uniqueness is `Stacks.DeRham.subsingleton_hom_cone_blowUpForms_of_homology`. -/
 theorem existsUnique_blowUpFormsRetraction_of_isIso_twistDerivedMap
     (hint : interior (Set.range i.base) = ∅) (a : ℕ)
-    (hiso : IsIso (TwistDerived.twistDerivedMap (blowUpToBase i.ker) (blowupTwistDivisor f i)
-        (Scheme.Hom.relativeDifferentialForms f a)))
+    (hiso : IsIso (TwistDerived.twistDerivedMap (AlgebraicGeometry.blowUpToBase i.ker) (blowupTwistDivisor f i)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f a)))
     (h3 : ∀ q : ℤ, 1 ≤ q → ∃ G : Z.Modules,
       Nonempty ((DerivedCategory.homologyFunctor X.Modules q).obj
         (blowUpFormsObj f i.ker (a : ℤ)) ≅ (Scheme.Modules.pushforward i).obj G)) :
@@ -161,7 +161,7 @@ theorem existsUnique_blowUpFormsRetraction_of_isIso_twistDerivedMap
     distinguished_cocone_triangle (blowUpFormsDerivedDirectImage f i.ker (a : ℤ))
   have hsub := subsingleton_hom_cone_blowUpForms_of_homology f i hint a h3 hT
   refine Retraction.existsUnique_comp_eq_id hT (fun g => Subsingleton.elim g 0)
-    ((schemeDerivedPushforward (blowUpToBase i.ker)).map
+    ((AlgebraicGeometry.schemeDerivedPushforward (AlgebraicGeometry.blowUpToBase i.ker)).map
       ((DerivedCategory.singleFunctor _ 0).map (blowupFormsTwistRetraction f i a))) ?_
   rw [blowUpFormsDerivedDirectImage_comp_twistRetraction]
   exact hiso

@@ -127,7 +127,7 @@ theorem module_finite_cohomology_extensionByZero_constantSheaf
   -- the reduced closed complement of `U`
   let Zc : TopologicalSpace.Closeds X :=
     ⟨(Set.range j.base)ᶜ, isClosed_compl_iff.2 j.isOpenEmbedding.isOpen_range⟩
-  let S := Scheme.reducedInduced Zc
+  let S := AlgebraicGeometry.Scheme.reducedInduced Zc
   let Z := S.toScheme
   let i : Z ⟶ X := S.ι
   have hij : Set.range j.base = (Set.range i.base)ᶜ := by
@@ -182,7 +182,7 @@ Writing `n = ℓ^a m` with `ℓ` the smallest prime factor of `n` and `ℓ ∤ m
 sequence `0 → ℱ[ℓ^a] → ℱ → ℱ/ℱ[ℓ^a] → 0` has its outer terms in `C`, annihilated by `ℓ^a` and
 by `m < n` respectively, and Lemma 0GJG concludes by induction on `n`. -/
 theorem module_finite_cohomology_of_nsmul_id_eq_zero {X : Scheme.{u}}
-    (C : ObjectProperty (EtaleModules.{u, r} Λ X)) [C.IsWeakSerreClass] (p : ℕ)
+    (C : ObjectProperty (EtaleModules.{u, r} Λ X)) [(CategoryTheory.ObjectProperty.IsWeakSerreClass C)] (p : ℕ)
     (hprime : ∀ G : EtaleModules.{u, r} Λ X, C G → ∀ ℓ a : ℕ, ℓ.Prime → ℓ.Coprime p →
       ℓ ^ a • 𝟙 G = 0 → ∀ q : ℕ,
         Module.Finite Λ (((etaleModuleGlobalSections.{u, r} Λ X).rightDerived q).obj G))

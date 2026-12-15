@@ -44,9 +44,10 @@ diagonal condition asserts is the category of elements of that isomorphism presh
   `vertHomPresheaf`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Pseudofunctor
+open _root_.CategoryTheory Opposite Pseudofunctor
 
 universe v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ t
 
@@ -58,9 +59,9 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v�
   {𝒯 : Type u₂} [Category.{v₂} 𝒯] {𝒴 : Type u₄} [Category.{v₄} 𝒴]
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {F : X ⥤ 𝒴} {hF : F ⋙ q = p}
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  CategoryTheory.TwoFibreProductOver.diagonal
 
 variable {Y : 𝒯 ⥤ TwoFibreProductOver p p q F F}
 
@@ -157,10 +158,10 @@ lemma isHomLift_comp (h₁ : Y₁ ⋙ p = p𝒯) {a' a : 𝒯} (h : a' ⟶ a) (�
   have : p.IsHomLift (p𝒯.map h ≫ 𝟙 (p𝒯.obj a)) (Y₁.map h ≫ φ.val) := inferInstance
   rwa [Category.comp_id] at this
 
-variable (hp : p.IsFiberedInGroupoids) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
+variable (hp : (Functor.IsFiberedInGroupoids p)) (h₁ : Y₁ ⋙ p = p𝒯) (h₂ : Y₂ ⋙ p = p𝒯)
 
 /-- If `p` is fibred in groupoids and `Y₂ ⋙ p = p𝒯`, then `Y₂ h` is strongly cartesian. -/
-private lemma isStronglyCartesian_map (hp : p.IsFiberedInGroupoids) (h₂ : Y₂ ⋙ p = p𝒯)
+private lemma isStronglyCartesian_map (hp : (Functor.IsFiberedInGroupoids p)) (h₂ : Y₂ ⋙ p = p𝒯)
     {a' a : 𝒯} (h : a' ⟶ a) :
     p.IsStronglyCartesian (p𝒯.map h) (Y₂.map h) :=
   have := isHomLift_map h₂ h
@@ -202,7 +203,7 @@ lemma restrict_uniq {a' a : 𝒯} (h : a' ⟶ a) (φ : VertHom p p𝒯 Y₁ Y₂
 lemma restrict_id {a : 𝒯} (φ : VertHom p p𝒯 Y₁ Y₂ a) :
     restrict hp h₁ h₂ (𝟙 a) φ = φ :=
   (restrict_uniq hp h₁ h₂ (𝟙 a) φ φ (by
-    rw [Functor.map_id, Functor.map_id]
+    rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
     exact (Category.comp_id _).trans (Category.id_comp _).symm)).symm
 
 /-- Restriction along a composite is the composite of the restrictions. -/
@@ -236,9 +237,9 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {X : Type u₃} [Category.{v�
   {𝒯 : Type u₂} [Category.{v₂} 𝒯]
 variable {p : X ⥤ 𝒞} {p𝒯 : 𝒯 ⥤ 𝒞}
 
-attribute [local implicit_reducible] _root_.CategoryTheory.TwoFibreProductOver.fst
-  _root_.CategoryTheory.TwoFibreProductOver.snd
-  _root_.CategoryTheory.TwoFibreProductOver.diagonal
+attribute [local implicit_reducible] fst
+  snd
+  CategoryTheory.TwoFibreProductOver.diagonal
 
 /-- The product `𝒳 ×_𝒞 𝒳` of `p` with itself over `𝒞`. -/
 abbrev Prod' (p : X ⥤ 𝒞) := TwoFibreProductOver p p (𝟭 𝒞) p p
@@ -310,14 +311,14 @@ lemma map_sect_eq :
 
 
 /-- A vertical morphism is an isomorphism when `p` is fibred in groupoids. -/
-lemma isIso_vertHom (hp : p.IsFiberedInGroupoids) : IsIso m.val := by
+lemma isIso_vertHom (hp : (Functor.IsFiberedInGroupoids p)) : IsIso m.val := by
   have hm := m.property
   have := hp.isStronglyCartesian_homLift (𝟙 (p𝒯.obj a)) m.val
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 (p𝒯.obj a)) m.val
 
 /-- The image under `p` of the inverse of a vertical morphism `m : Y₁ a ⟶ Y₂ a` is a composite of
 `eqToHom`s. -/
-lemma map_inv_sect_eq (hp : p.IsFiberedInGroupoids) :
+lemma map_inv_sect_eq (hp : (Functor.IsFiberedInGroupoids p)) :
     letI := isIso_vertHom a m hp
     p.map (CategoryTheory.inv m.val) = eqToHom (Functor.congr_obj (h2' hY) a) ≫
       eqToHom (Functor.congr_obj (h1' hY) a).symm := by
@@ -326,7 +327,7 @@ lemma map_inv_sect_eq (hp : p.IsFiberedInGroupoids) :
   simp
 
 /-- The object of the 2-fibre product attached to a vertical morphism `Y₁ a ⟶ Y₂ a`. -/
-noncomputable def objOf (hp : p.IsFiberedInGroupoids) :
+noncomputable def objOf (hp : (Functor.IsFiberedInGroupoids p)) :
     TwoFibreProductOver p𝒯 p (ProdP p) Y (Diag p) where
   base := p𝒯.obj a
   x := a
@@ -449,7 +450,7 @@ end HomLiftHelper
 section ObjOfSimp
 
 variable (hY : Y ⋙ ProdP p = p𝒯) (a : 𝒯) (m : VertHom p p𝒯 (Y₁' Y) (Y₂' Y) a)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (Functor.IsFiberedInGroupoids p))
 
 /-- The base of `objOf`. -/
 @[simp] lemma objOf_base : (objOf hY a m hp).base = p𝒯.obj a := rfl
@@ -475,16 +476,16 @@ end ObjOfSimp
 
 section Equivalence
 
-variable (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯)
+variable (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯)
 
 /-- The presheaf on `𝒯` of vertical morphisms from the first to the second component of `Y`. -/
-noncomputable abbrev vertHomPresheaf (hp : p.IsFiberedInGroupoids)
+noncomputable abbrev vertHomPresheaf (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ ProdP p = p𝒯) : 𝒯ᵒᵖ ⥤ Type v₃ :=
   VertHom.presheaf hp (h1' hY) (h2' hY)
 
 /-- The comparison functor from the 2-fibre product `𝒯 ×_{𝒳 × 𝒳} 𝒳` to the category of
 elements of the presheaf of vertical morphisms. -/
-noncomputable def toElements (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯) :
+noncomputable def toElements (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯) :
     TwoFibreProductOver p𝒯 p (ProdP p) Y (Diag p) ⥤
       (presheafOfCategories (vertHomPresheaf hp hY ⋙ typeToCat)).obj where
   obj A := ⟨A.x, Discrete.mk ⟨sectOf A, isHomLift_sectOf hY A⟩⟩
@@ -496,7 +497,7 @@ noncomputable def toElements (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p =
 
 /-- The comparison functor from the category of elements of the presheaf of vertical morphisms
 back to the 2-fibre product. -/
-noncomputable def ofElements (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯) :
+noncomputable def ofElements (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯) :
     (presheafOfCategories (vertHomPresheaf hp hY ⋙ typeToCat)).obj ⥤
       TwoFibreProductOver p𝒯 p (ProdP p) Y (Diag p) where
   obj P := objOf hY P.base P.fiber.as hp
@@ -519,14 +520,14 @@ noncomputable def ofElements (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p =
           exact (Category.comp_id _).trans (Category.id_comp _).symm }
   map_id P := Hom.ext' rfl (by
     change (Y₂' Y).map (𝟙 P.base) = _
-    exact Functor.map_id _ _)
+    exact CategoryTheory.Functor.map_id _ _)
   map_comp u v := Hom.ext' rfl (by
     change (Y₂' Y).map (u.base ≫ v.base) = _
     exact Functor.map_comp _ _ _)
 
 /-- The unit of the equivalence: an object of the 2-fibre product is isomorphic, vertically,
 to the standard object attached to its section. -/
-noncomputable def unitIso (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯) :
+noncomputable def unitIso (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯) :
     𝟭 (TwoFibreProductOver p𝒯 p (ProdP p) Y (Diag p)) ≅
       toElements hp hY ⋙ ofElements hp hY :=
   NatIso.ofComponents
@@ -542,9 +543,9 @@ noncomputable def unitIso (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p�
             w := by
               refine Hom.ext' ?_ ?_
               · change (Y.map (𝟙 A.x)).a ≫ sectOf A = A.iso.hom.a ≫ A.iso.inv.b
-                rw [Functor.map_id, id_a, Category.id_comp, sectOf_def]
+                rw [CategoryTheory.Functor.map_id, id_a, Category.id_comp, sectOf_def]
               · change (Y.map (𝟙 A.x)).b ≫ 𝟙 ((Y₂' Y).obj A.x) = A.iso.hom.b ≫ A.iso.inv.b
-                rw [Functor.map_id, id_b, Category.id_comp, iso_hom_b_comp_inv_b A] }
+                rw [CategoryTheory.Functor.map_id, id_b, Category.id_comp, iso_hom_b_comp_inv_b A] }
         inv :=
           { hbase := eqToHom A.hx
             a := 𝟙 A.x
@@ -556,12 +557,12 @@ noncomputable def unitIso (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p�
             w := by
               refine Hom.ext' ?_ ?_
               · change (Y.map (𝟙 A.x)).a ≫ A.iso.hom.a = sectOf A ≫ A.iso.hom.b
-                rw [Functor.map_id, id_a, Category.id_comp, sectOf_def, Category.assoc,
+                rw [CategoryTheory.Functor.map_id, id_a, Category.id_comp, sectOf_def, Category.assoc,
                   iso_inv_b_comp_hom_b A]
                 exact (Category.comp_id _).symm
               · change (Y.map (𝟙 A.x)).b ≫ A.iso.hom.b
                   = 𝟙 ((Y₂' Y).obj A.x) ≫ A.iso.hom.b
-                rw [Functor.map_id, id_b]
+                rw [CategoryTheory.Functor.map_id, id_b]
                 rfl }
         hom_inv_id := Hom.ext' (Category.id_comp _) (iso_inv_b_comp_hom_b A)
         inv_hom_id := Hom.ext' (Category.id_comp _) (iso_hom_b_comp_inv_b A) })
@@ -575,7 +576,7 @@ noncomputable def unitIso (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p�
 
 /-- The counit of the equivalence: the section of the standard object attached to a vertical
 morphism is that morphism. -/
-noncomputable def counitIso (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯) :
+noncomputable def counitIso (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯) :
     ofElements hp hY ⋙ toElements hp hY ≅
       𝟭 (presheafOfCategories (vertHomPresheaf hp hY ⋙ typeToCat)).obj :=
   NatIso.ofComponents
@@ -604,7 +605,7 @@ noncomputable def counitIso (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = 
 scheme-valued point `Y` of `𝒳 × 𝒳` with the diagonal of `𝒳` is equivalent, over the base, to
 the category of elements of the presheaf of vertical morphisms from the first to the second
 component of `Y`. -/
-noncomputable def equivalenceOver (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ ProdP p = p𝒯) :
+noncomputable def equivalenceOver (hp : (Functor.IsFiberedInGroupoids p)) (hY : Y ⋙ ProdP p = p𝒯) :
     StacksRepresentableCFG.EquivalenceOver
       (fst p𝒯 p (ProdP p) Y (Diag p))
       (presheafOfCategories (vertHomPresheaf hp hY ⋙ typeToCat)).p where
@@ -632,7 +633,7 @@ noncomputable def equivalenceOver (hp : p.IsFiberedInGroupoids) (hY : Y ⋙ Prod
 `𝒯 ×_{Y, 𝒳 ×_𝒞 𝒳, Δ} 𝒳` is equivalent over `𝒯` to the category of elements of a presheaf of sets
 `F` exactly when `F` and the presheaf of vertical morphisms between the two components of `Y`
 become isomorphic after both are lifted to a common value universe. -/
-theorem nonempty_equivalenceOver_fst_iff (hp : p.IsFiberedInGroupoids)
+theorem nonempty_equivalenceOver_fst_iff (hp : (Functor.IsFiberedInGroupoids p))
     (hY : Y ⋙ ProdP p = p𝒯) (F : 𝒯ᵒᵖ ⥤ Type t) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
         (fst p𝒯 p (ProdP p) Y (Diag p))
@@ -649,3 +650,4 @@ end Equivalence
 end CategoryTheory.TwoFibreProductOver.DiagonalFibre
 
 end
+end Stacks

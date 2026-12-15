@@ -32,6 +32,7 @@ to statements about sections:
   hypotheses of the quasi-isomorphism criterion, from the adjuncts on kernels and cokernels.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
@@ -42,13 +43,14 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {U V : BigFppfOver B S hS}
   (φ : U ⟶ V)
 
 /-- **`α` is degreewise the adjunct of `β`** under `ε^* ⊣ ε_*`. -/
@@ -62,7 +64,7 @@ theorem representedEpsilonNaiveCotangentMap_f (i : ℤ) :
 /-- The site functor of `ε` is continuous. -/
 local instance isContinuous_representedToZariskiRingedToposSiteHom_u (U : BigFppfOver B S hS) :
     (representedToZariskiRingedToposSiteHom B S hS U).u.IsContinuous
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).J
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).J :=
   (representedToZariskiRingedToposSiteHom B S hS U).isContinuous
 
@@ -72,7 +74,7 @@ map of presheaves `V ↦ (𝒪_X(V) ⊗_{𝒪_{X₀}(f(V))} M(f(V)) ⟶ N(V))`,
 `s ⊗ m ↦ s • N(V ⟶ f(V))(κ m)`, is locally injective and locally surjective. -/
 theorem isIso_representedEpsilonModuleAdjunction_homEquiv_symm (U : BigFppfOver B S hS)
     {M : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)}
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)}
     {N : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
       (smallEtaleRingedTopos B S hS (representedAlgebraicSpace B S hS U)).O)}
     (κ : M ⟶ (representedEpsilonModulePushforward B S hS U).obj N)
@@ -115,7 +117,7 @@ local instance abelianRepresentedSmallEtaleModules' (U : BigFppfOver B S hS) :
 /-- The category of sheaves of `𝒪_{X₀}`-modules with sections in `Type (u + 1)` is abelian. -/
 local instance abelianRepresentedZariskiModules (U : BigFppfOver B S hS) :
     Abelian (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)) :=
+      (AlgebraicGeometry.Scheme.zariskiRingedTopos ((BigFppfOver.toScheme B S hS).obj U)).O)) :=
   SheafOfModules.instAbelian.{u + 1} _
 
 /-- **The kernel hypothesis of the quasi-isomorphism criterion from an adjunct.**  The map
@@ -132,9 +134,9 @@ theorem isIso_kernel_map_representedEpsilonNaiveCotangentMap
       ((representedEpsilonNaiveCotangentMap B S hS φ).f 0)
       ((representedEpsilonNaiveCotangentMap B S hS φ).comm (-1) 0).symm) := by
   have := preservesFiniteLimits_representedEpsilonModulePullback B S hS U
-  refine (representedEpsilonModuleAdjunction B S hS U).isIso_kernel_map_of_isIso_homEquiv_symm
+  refine (CategoryTheory.Adjunction.isIso_kernel_map_of_isIso_homEquiv_symm (representedEpsilonModuleAdjunction B S hS U)
     ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)
-    ((representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0) _ _ _ κ ?_ h
+    ((representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0) _ _ _ κ) ?_ h
   rw [representedEpsilonNaiveCotangentMap_f, Equiv.apply_symm_apply]
   exact hκ
 
@@ -151,9 +153,9 @@ theorem isIso_cokernel_map_representedEpsilonNaiveCotangentMap
     IsIso (cokernel.map _ _ ((representedEpsilonNaiveCotangentMap B S hS φ).f (-1))
       ((representedEpsilonNaiveCotangentMap B S hS φ).f 0)
       ((representedEpsilonNaiveCotangentMap B S hS φ).comm (-1) 0)) := by
-  refine (representedEpsilonModuleAdjunction B S hS U).isIso_cokernel_map_of_isIso_homEquiv_symm
+  refine (CategoryTheory.Adjunction.isIso_cokernel_map_of_isIso_homEquiv_symm (representedEpsilonModuleAdjunction B S hS U)
     ((representedZariskiToposNaiveCotangentComplex B S hS φ).d (-1) 0)
-    ((representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0) _ _ _ κ ?_ h
+    ((representedSpaceNaiveCotangentComplex B S hS φ).d (-1) 0) _ _ _ κ) ?_ h
   rw [representedEpsilonNaiveCotangentMap_f, Equiv.apply_symm_apply]
   exact hκ
 
@@ -230,3 +232,4 @@ theorem quasiIso_representedEpsilonNaiveCotangentMap_of_isIso_homEquiv_symm
 end AlgebraicGeometry.Space
 
 end
+end Stacks

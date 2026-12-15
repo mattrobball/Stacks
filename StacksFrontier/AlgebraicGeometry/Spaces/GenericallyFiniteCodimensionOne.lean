@@ -84,20 +84,22 @@ point selected by a pointed pair of étale charts —
 * [Stacks Project, Tag 0BAQ](https://stacks.math.columbia.edu/tag/0BAQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The transcendence degree of the germ of a morphism of schemes -/
 
 /-- A morphism of schemes whose germ at a point of its source has residue-field transcendence
 degree zero has an algebraic residue field extension there. -/
 theorem isAlgebraic_residueField_of_hasResidueFieldTranscendenceDegree_zero
-    {V W : Scheme.{u}} (g : V ⟶ W) (v : V)
+    {V W : AlgebraicGeometry.Scheme.{u}} (g : V ⟶ W) (v : V)
     (h : MorphismOfGerms.HasResidueFieldTranscendenceDegree 0
       (MorphismOfGerms.ofSchemeHom g v)) :
     letI := (g.residueFieldMap v).hom.toAlgebra
@@ -112,7 +114,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The points selected by a pointed pair of étale charts
@@ -187,7 +189,7 @@ chart of the target. -/
 theorem isQuasiFiniteAt_of_localRingDimension_le_one
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hf : IsLocallyOfFiniteType B S hS f)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (y : points B S hS Y) (hy : localRingDimension B S hS y ≤ 1)
     (hgeneric :
       (∀ x : points B S hS X, localRingDimension B S hS x = 0 →
@@ -206,15 +208,15 @@ theorem isQuasiFiniteAt_of_localRingDimension_le_one
   set ξ := c.sourcePoint B S hS
   -- The target chart is locally Noetherian, and its local ring at the image point of `y` has
   -- the dimension of the local ring of `Y` at `y`.
-  have hVnoeth : IsLocallyNoetherian (T.obj c.V) :=
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (T.obj c.V) :=
     (exists_atlas_iff_forall_etale B S hS Y
-      (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) hY).mp hNoeth c.V c.b c.b_etale
+      (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T) hY).mp hNoeth c.V c.b c.b_etale
   have hchartY : ChartPoint B S hS c.V c.b (g ξ) y :=
     hxy ▸ chartPoint_map_sourcePoint B S hS c
   have hdim : ringKrullDim ((T.obj c.V).presheaf.stalk (g ξ)) ≤ 1 := by
     rw [← localRingDimension_eq_of_chartPoint B S hS hY c.V c.b c.b_etale (g ξ) y hchartY]
     exact_mod_cast hy
-  have hft : LocallyOfFiniteType g :=
+  have hft : AlgebraicGeometry.LocallyOfFiniteType g :=
     hf c.U c.V c.a c.b c.h c.a_etale c.b_etale c.comm
   have hstalk : IsNoetherianRing ((T.obj c.V).presheaf.stalk (g ξ)) := by
     let _ := hVnoeth
@@ -286,3 +288,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

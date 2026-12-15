@@ -93,9 +93,10 @@ indexed in one fixed universe `s`.
 * [Stacks Project, Tag 02MO](https://stacks.math.columbia.edu/tag/02MO)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w t s
 
@@ -105,7 +106,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Sheafification
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- Abelian presheaves on the site associated with a category fibred in groupoids and one of the
@@ -116,7 +117,7 @@ itself is assumed, so this applies to every algebraic stack. -/
 theorem hasSheafify_associatedTopology_siteKind (τ : SiteKind) :
     HasSheafify (BigFppfOver.associatedTopology B S hS p τ) AddCommGrpCat.{u} :=
   have : ∀ x : 𝒳, EssentiallySmall.{u} (Over x) := FibredSite.essentiallySmall_over B S hS p hp
-  GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall_over _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall_over _
 
 end Sheafification
 
@@ -152,7 +153,7 @@ noncomputable abbrev stackModuleInverseImage (τ : SiteKind) {𝒵 𝒳 : Algebr
     (g : 𝒵 ⟶ 𝒳) : StackModules B S hS τ 𝒳 ⥤ StackModules B S hS τ 𝒵 :=
   Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, u} B S hS 𝒵.val.val.p
     𝒳.val.val.p 𝒵.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor g.hom) (CatFiberedInGroupoids.homFunctor_comp_p g.hom) τ
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom) τ
 
 /-- The inverse image is additive. -/
 instance additive_stackModuleInverseImage (τ : SiteKind) {𝒵 𝒳 : AlgebraicStacks.{u, t} B S hS}
@@ -197,7 +198,7 @@ variable {B S hS}
 weak Serre subcategory (**Stacks 02MO**, in the closure form of **Stacks 0754**) of
 `Mod(𝒳_τ, 𝒪_𝒳)`. -/
 abbrev IsWeakSerre (τ : SiteKind) (M : StackModuleRule.{u, t} B S hS τ) : Prop :=
-  ∀ 𝒳 : AlgebraicStacks.{u, t} B S hS, (M 𝒳).IsWeakSerreClass
+  ∀ 𝒳 : AlgebraicStacks.{u, t} B S hS, (CategoryTheory.ObjectProperty.IsWeakSerreClass (M 𝒳))
 
 /-- **Clause (2) of Stacks 076Z and Stacks 0770.** The inverse image of a member of the rule along
 a smooth 1-morphism of algebraic stacks is a member. -/
@@ -273,7 +274,7 @@ theorem isWeakSerre_locallyQuasicoherentModuleRule :
   intro 𝒳
   let P : ObjectProperty (StackModules B S hS .etale 𝒳) :=
     locallyQuasicoherentModuleRule B S hS E h 𝒳
-  change P.IsWeakSerreClass
+  change (CategoryTheory.ObjectProperty.IsWeakSerreClass P)
   have : P.IsClosedUnderKernels :=
     isClosedUnderKernels_isLocallyQuasicoherent B E h S hS _ _
   have : P.IsClosedUnderCokernels :=
@@ -283,7 +284,7 @@ theorem isWeakSerre_locallyQuasicoherentModuleRule :
     isClosedUnderIsomorphisms_isLocallyQuasicoherent B E h S hS _ _
   have : P.IsClosedUnderExtensions :=
     ⟨fun hT h₁ h₃ => (isLocallyQuasicoherent_twoOutOfThree B E h S hS _ _ _ hT).2.2 h₁ h₃⟩
-  exact ObjectProperty.IsWeakSerreClass.mk
+  exact CategoryTheory.ObjectProperty.IsWeakSerreClass.mk
 
 /-- Local quasi-coherence of the inverse image of a sheaf of modules along a 1-morphism of
 categories fibred in groupoids, presented over an arbitrary functor `p` equal to `F ⋙ q`, is local
@@ -291,8 +292,8 @@ quasi-coherence of the inverse image of presheaves of modules of **Stacks 06WL**
 presentation `F ⋙ q`. -/
 theorem isLocallyQuasicoherent_moduleInverseImage_iff {𝒵 𝒳 : Type (u + 1)} [Category.{u} 𝒵]
     [Category.{u} 𝒳] (p : 𝒵 ⥤ BigFppfOver B S hS) (q : 𝒳 ⥤ BigFppfOver B S hS)
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p)
-    (hFq : (F ⋙ q).IsFiberedInGroupoids)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) (F : 𝒵 ⥤ 𝒳) (hF : F ⋙ q = p)
+    (hFq : (CategoryTheory.Functor.IsFiberedInGroupoids (F ⋙ q)))
     (G : SheafOfModules.{u} (Stacks.RelativeCech.moduleRingSheaf B S hS q hq .etale)) :
     IsLocallyQuasicoherent B E h S hS p hp
         ((Stacks.RelativeCech.moduleInverseImage.{u, u + 1, u + 1, u, u, u} B S hS p q hp hq F hF
@@ -347,3 +348,4 @@ theorem isSmoothLocal_locallyQuasicoherentModuleRule :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

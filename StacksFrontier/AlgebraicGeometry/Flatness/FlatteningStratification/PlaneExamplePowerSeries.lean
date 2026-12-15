@@ -62,7 +62,8 @@ associated sheaf over its own base is read off its module of sections through
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -77,17 +78,18 @@ public theorem Module.not_flat_of_forall_smul_eq_zero {A N : Type*} [CommRing A]
     (show r • z = r • (0 : N) by rw [hrN z, hrN 0]))
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 /-- A power of one variable is not divisible by another variable. -/
 public theorem X_not_dvd_X_pow {σ : Type*} {R : Type*} [CommSemiring R] [Nontrivial R]
     {i j : σ} (hij : i ≠ j) (n : ℕ) :
-    ¬ (X j : MvPowerSeries σ R) ∣ (X i : MvPowerSeries σ R) ^ n := by
+    ¬ (_root_.MvPowerSeries.X j : MvPowerSeries σ R) ∣ (_root_.MvPowerSeries.X i : MvPowerSeries σ R) ^ n := by
   classical
   intro h
-  rw [← pow_one (X j : MvPowerSeries σ R), X_pow_dvd_iff] at h
+  rw [← pow_one (_root_.MvPowerSeries.X j : MvPowerSeries σ R), _root_.MvPowerSeries.X_pow_dvd_iff] at h
   have hz := h (Finsupp.single i n)
     (by rw [Finsupp.single_eq_of_ne hij.symm]; exact Nat.zero_lt_one)
-  rw [coeff_X_pow, ite_eq_left rfl] at hz
+  rw [_root_.MvPowerSeries.coeff_X_pow, ite_eq_left rfl] at hz
   exact one_ne_zero hz
 
 end MvPowerSeries
@@ -142,16 +144,17 @@ public theorem LocalizedModule.not_flat_quotient_span_singleton {A : Type*} [Com
     (LocalizedModule.smul_quotient_span_singleton_self a b)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness of an associated sheaf over its own base.** The sheaf associated to a module on
 the spectrum of a ring is flat over that spectrum exactly when the module is flat. -/
 public theorem isFlatOver_id_tilde_iff {A : CommRingCat.{u}} (N : ModuleCat.{u} A) :
-    IsFlatOver (𝟙 (Spec A) : Spec A ⟶ Spec A).toLRSHom.toShHom (tilde N) ↔ Module.Flat A N := by
-  rw [← Spec.map_id]
-  refine (isFlatOver_specMap_iff (𝟙 A) (tilde N)).trans ?_
+    IsFlatOver (𝟙 (AlgebraicGeometry.Spec A) : AlgebraicGeometry.Spec A ⟶ AlgebraicGeometry.Spec A).toLRSHom.toShHom (AlgebraicGeometry.tilde N) ↔ Module.Flat A N := by
+  rw [← AlgebraicGeometry.Spec.map_id]
+  refine (isFlatOver_specMap_iff (𝟙 A) (AlgebraicGeometry.tilde N)).trans ?_
   exact Module.Flat.equiv_iff (ModuleCat.restrictScalarsId'App ((𝟙 A : A ⟶ A).hom)
-    CommRingCat.hom_id (moduleSpecΓFunctor.obj ((tilde.functor A).obj N)) ≪≫
-      (tilde.toTildeΓNatIso.app N).symm).toLinearEquiv
+    CommRingCat.hom_id (AlgebraicGeometry.moduleSpecΓFunctor.obj ((AlgebraicGeometry.tilde.functor A).obj N)) ≪≫
+      (AlgebraicGeometry.tilde.toTildeΓNatIso.app N).symm).toLinearEquiv
 
 namespace PlaneFlatteningExample
 
@@ -161,12 +164,12 @@ example module to `Spec A` is flat over `Spec A` exactly when `(A/yA)[1/x]` is a
 public theorem isFlatAfterBaseChange_iff (E : PlaneFlatteningExample.{u}) (A : Type u)
     [CommRing A] [Algebra E.R A] :
     E.flatnessSituation.IsFlatAfterBaseChange
-        (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap E.R A)))) ↔
+        (Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R A)))) ↔
       Module.Flat A (LocalizedModule (Submonoid.powers (algebraMap E.R A E.x))
         (A ⧸ Ideal.span {algebraMap E.R A E.y})) := by
-  let t : Spec (CommRingCat.of A) ⟶ E.X :=
-    Spec.map (CommRingCat.ofHom (algebraMap E.R A))
-  have hpb : IsPullback t (𝟙 (Spec (CommRingCat.of A))) (𝟙 E.X) t := IsPullback.of_id_snd
+  let t : AlgebraicGeometry.Spec (CommRingCat.of A) ⟶ E.X :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E.R A))
+  have hpb : IsPullback t (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of A))) (𝟙 E.X) t := IsPullback.of_id_snd
   have h1 := isFlatOver_pullback_iff_of_iso (pullback.snd (𝟙 E.X) t)
     (pullback.fst (𝟙 E.X) t) hpb.isoPullback E.F
   rw [hpb.isoPullback_hom_snd, hpb.isoPullback_hom_fst] at h1
@@ -203,3 +206,4 @@ public theorem flatValue_formalPlane_isEmpty (E : PlaneFlatteningExample.{u}) :
 end PlaneFlatteningExample
 
 end AlgebraicGeometry
+end Stacks

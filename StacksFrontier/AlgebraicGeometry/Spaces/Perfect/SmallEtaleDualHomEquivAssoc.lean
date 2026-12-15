@@ -17,6 +17,7 @@ The associativity of `⊗^L` followed by
   functors, `AlgebraicGeometry.Space.smallEtaleUnitTensorDualAssocNatIso`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -25,16 +26,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **The associativity of `⊗^L` on `D(𝒪_X)` in its third variable**, as an isomorphism of
 functors `(P ⊗^L Q) ⊗^L - ≅ P ⊗^L (Q ⊗^L -)` at the spelling
@@ -104,3 +106,4 @@ def smallEtaleUnitTensorDualAssocNatIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

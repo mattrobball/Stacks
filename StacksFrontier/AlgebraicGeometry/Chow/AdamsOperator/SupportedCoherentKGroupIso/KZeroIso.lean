@@ -36,19 +36,21 @@ and of the graded module of a filtration (independent of the filtration), the in
 `AlgebraicGeometry.coherentToSupportedCoherentKZeroHom`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.SupportedCoherentDevissage
+open scoped _root_.AlgebraicGeometry
 
-open Scheme.Modules TopologicalSpace Opposite
+open _root_.AlgebraicGeometry.Scheme.Modules _root_.TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.IdealPower (idealPowerMultiple idealPowerMultiple_le_iff)
 open Stacks.AlgebraicGeometry.CoherenceCriteria (coherent_tfae)
 open Stacks.AlgebraicGeometry.Tag087TCoherentImage (CoherentAnnihilatedModules AnnihilatedByKer)
-open scoped AlgebraicGeometry
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 section
 
@@ -57,25 +59,25 @@ section
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
   AlgebraicGeometry.Scheme.Modules.Hom
 
-local instance {X : Scheme.{u}} (M : X.Modules) [M.IsCoherent] : M.IsQuasicoherent :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] : M.IsQuasicoherent :=
   isQuasicoherent_of_isCoherent M
 
-local instance {X : Scheme.{u}} (M : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
-    M.obj.IsCoherent :=
+local instance {X : AlgebraicGeometry.Scheme.{u}} (M : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf) :
+    (Root.SheafOfModules.IsCoherent M.obj) :=
   CoherentAbelian.isCoherent_of_stacksIsCoherent M.property
 
-private structure CoherentGrid {X : Scheme.{u}} (I : X.IdealSheafData) where
+private structure CoherentGrid {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) where
   obj : ℕ → ℕ → X.Modules
   h : ∀ n m, obj (n + 1) m ⟶ obj n m
   v : ∀ n m, obj n (m + 1) ⟶ obj n m
   square : ∀ n m, IsPullback (h n (m + 1)) (v (n + 1) m) (v n m) (h n m)
-  coherent : ∀ n m, (obj n m).IsCoherent
+  coherent : ∀ n m, (Root.SheafOfModules.IsCoherent (obj n m))
   locallyZero : LocallyFiniteArray obj
   annH : ∀ n m, IsAnnihilated I (cokernel (h n m))
   annV : ∀ n m, IsAnnihilated I (cokernel (v n m))
 
-private noncomputable def intersectionGrid {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {I : X.IdealSheafData} {M : X.Modules} [M.IsCoherent]
+private noncomputable def intersectionGrid {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    {I : X.IdealSheafData} {M : X.Modules} [(Root.SheafOfModules.IsCoherent M)]
     (P Q : CoherentFiltration I M) : CoherentGrid I where
   obj n m := (P.obj n ⊓ Q.obj m).toSheafOfModules
   h n m := submoduleInclusion (inf_le_inf_right (Q.obj m) (P.anti (Nat.le_succ n)))
@@ -114,58 +116,58 @@ private noncomputable def intersectionGrid {X : Scheme.{u}} [IsLocallyNoetherian
       s.property.1,
       Q.smul m U a ha s.val s.property.2⟩, Subtype.ext rfl⟩
 
-private noncomputable def gridRow {X : Scheme.{u}} {I : X.IdealSheafData}
+private noncomputable def gridRow {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (G : CoherentGrid I) (m n : ℕ) : X.Modules := cokernel (G.h n m)
 
-private noncomputable def gridColumn {X : Scheme.{u}} {I : X.IdealSheafData}
+private noncomputable def gridColumn {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (G : CoherentGrid I) (n m : ℕ) : X.Modules := cokernel (G.v n m)
 
-private noncomputable def gridRowStep {X : Scheme.{u}} {I : X.IdealSheafData}
+private noncomputable def gridRowStep {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (G : CoherentGrid I) (m n : ℕ) : gridRow G (m + 1) n ⟶ gridRow G m n :=
   cokernel.map _ _ _ _ (G.square n m).w.symm
 
-private noncomputable def gridColumnStep {X : Scheme.{u}} {I : X.IdealSheafData}
+private noncomputable def gridColumnStep {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (G : CoherentGrid I) (n m : ℕ) : gridColumn G (n + 1) m ⟶ gridColumn G n m :=
   cokernel.map _ _ _ _ (G.square n m).w
 
 /-- The cokernel of a map between coherent modules is coherent. -/
-private lemma isCoherent_cokernel_of_isCoherent {X : Scheme.{u}} [IsLocallyNoetherian X]
-    {A B : X.Modules} (f : A ⟶ B) (hA : A.IsCoherent) (hB : B.IsCoherent) :
-    (cokernel f).IsCoherent :=
+private lemma isCoherent_cokernel_of_isCoherent {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    {A B : X.Modules} (f : A ⟶ B) (hA : (Root.SheafOfModules.IsCoherent A)) (hB : (Root.SheafOfModules.IsCoherent B)) :
+    (Root.SheafOfModules.IsCoherent (cokernel f)) :=
   SheafOfModules.cokernel_isCoherent f
 
 /-- Cokernels of a family of maps into a locally finite array form a locally finite array. -/
-private lemma locallyFiniteArray_cokernel {X : Scheme.{u}} {A B : ℕ → ℕ → X.Modules}
+private lemma locallyFiniteArray_cokernel {X : AlgebraicGeometry.Scheme.{u}} {A B : ℕ → ℕ → X.Modules}
     (f : ∀ n m, A n m ⟶ B n m) (hz : LocallyFiniteArray B) :
     LocallyFiniteArray (fun n m => cokernel (f n m)) := by
   intro U
   obtain ⟨N, hN⟩ := hz U
   exact ⟨N, fun n m h => isZero_restrict_cokernel (f n m) U.val (hN n m h)⟩
 
-private lemma gridRow_coherent {X : Scheme.{u}} [IsLocallyNoetherian X]
+private lemma gridRow_coherent {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {I : X.IdealSheafData} (G : CoherentGrid I) (m n : ℕ) :
-    (gridRow G m n).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (gridRow G m n)) := by
   exact isCoherent_cokernel_of_isCoherent _ (G.coherent _ _) (G.coherent _ _)
 
-private lemma gridColumn_coherent {X : Scheme.{u}} [IsLocallyNoetherian X]
+private lemma gridColumn_coherent {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {I : X.IdealSheafData} (G : CoherentGrid I) (n m : ℕ) :
-    (gridColumn G n m).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent (gridColumn G n m)) := by
   exact isCoherent_cokernel_of_isCoherent _ (G.coherent _ _) (G.coherent _ _)
 
-private lemma gridRow_locallyZero {X : Scheme.{u}} {I : X.IdealSheafData}
+private lemma gridRow_locallyZero {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (G : CoherentGrid I) : LocallyFiniteArray (gridRow G) := by
   intro U
   obtain ⟨N, hN⟩ := G.locallyZero U
   exact ⟨N, fun m n h => isZero_restrict_cokernel (G.h n m) U.val (hN n m h.symm)⟩
 
-private lemma gridColumn_locallyZero {X : Scheme.{u}} {I : X.IdealSheafData}
+private lemma gridColumn_locallyZero {X : AlgebraicGeometry.Scheme.{u}} {I : X.IdealSheafData}
     (G : CoherentGrid I) : LocallyFiniteArray (gridColumn G) := by
   exact locallyFiniteArray_cokernel (A := fun n m => G.obj n (m + 1)) G.v G.locallyZero
 
 section AnnihilatedClasses
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
-  [IsLocallyNoetherian X] [IsLocallyNoetherian Z]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i]
+  [AlgebraicGeometry.IsLocallyNoetherian X] [AlgebraicGeometry.IsLocallyNoetherian Z]
 
 /-- Coherent `𝒪_Z`-modules, in the coherence class of `Coh(Z)`, are equivalent to the coherent
 `𝒪_X`-modules annihilated by the ideal sheaf of `Z`: the two coherence classes cut out the same
@@ -183,20 +185,20 @@ local instance : HasFiniteLimits (CoherentAnnihilatedModules i) :=
 local instance : Abelian (CoherentAnnihilatedModules i) :=
   abelianOfEquivalence (annihilatedEquiv i).inverse
 
-private noncomputable def annihilatedClass (M : X.Modules) [M.IsCoherent]
+private noncomputable def annihilatedClass (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)]
     (hM : IsAnnihilated i.ker M) : KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :=
   KZero.mk _ ((annihilatedEquiv i).inverse.obj
     ⟨M, inferInstance, hM⟩)
 
 private lemma annihilatedClass_eq_of_iso {M N : X.Modules}
-    [M.IsCoherent] [N.IsCoherent] (hM : IsAnnihilated i.ker M)
+    [(Root.SheafOfModules.IsCoherent M)] [(Root.SheafOfModules.IsCoherent N)] (hM : IsAnnihilated i.ker M)
     (hN : IsAnnihilated i.ker N) (e : M ≅ N) :
     annihilatedClass i M hM = annihilatedClass i N hN :=
   KZero.mk_eq_of_iso ((annihilatedEquiv i).inverse.mapIso
     (ObjectProperty.isoMk _ e))
 
 private lemma annihilatedClass_of_shortExact (S : ShortComplex X.Modules)
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₁ : IsAnnihilated i.ker S.X₁) (h₂ : IsAnnihilated i.ker S.X₂)
     (h₃ : IsAnnihilated i.ker S.X₃) :
     annihilatedClass i S.X₂ h₂ =
@@ -207,7 +209,7 @@ private lemma annihilatedClass_of_shortExact (S : ShortComplex X.Modules)
   let f : A ⟶ B := ObjectProperty.homMk S.f
   let g : B ⟶ C := ObjectProperty.homMk S.g
   let E := ObjectProperty.ι (fun M : X.Modules =>
-    M.IsCoherent ∧ AnnihilatedByKer i M)
+    (Root.SheafOfModules.IsCoherent M) ∧ AnnihilatedByKer i M)
   have w : f ≫ g = 0 := by
     apply E.map_injective
     exact S.zero
@@ -219,41 +221,41 @@ private lemma annihilatedClass_of_shortExact (S : ShortComplex X.Modules)
 
 private lemma annihilatedClass_telescope (A : ℕ → X.Modules)
     (f : ∀ n, A (n + 1) ⟶ A n) [∀ n, Mono (f n)]
-    [SheafOfModules.IsCoherent (A 0)] [(∐ A).IsCoherent]
-    [(∐ fun n => A (n + 1)).IsCoherent]
-    [(∐ fun n => cokernel (f n)).IsCoherent]
+    [Root.SheafOfModules.IsCoherent (A 0)] [(Root.SheafOfModules.IsCoherent (∐ A))]
+    [(Root.SheafOfModules.IsCoherent (∐ fun n => A (n + 1)))]
+    [hCokernels : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (f n))]
     (hA : ∀ n, IsAnnihilated i.ker (A n)) :
     annihilatedClass i (A 0) (hA 0) =
-      annihilatedClass i (∐ fun n => cokernel (f n))
+      @annihilatedClass X Z i _ _ _ _ hCokernels
         (annihilated_natCoproduct _ _ (fun n => annihilated_cokernel _ _ (hA n))) := by
   have h₀ := annihilated_natCoproduct i.ker A hA
   have h₁ := annihilated_natCoproduct i.ker (fun n => A (n + 1)) (fun n => hA (n + 1))
   have h₂ := annihilated_natCoproduct i.ker (fun n => cokernel (f n))
     (fun n => annihilated_cokernel _ _ (hA n))
-  have : (coproductHeadTailComplex A).X₁.IsCoherent := inferInstanceAs ((A 0).IsCoherent)
-  have : (coproductHeadTailComplex A).X₂.IsCoherent := inferInstanceAs ((∐ A).IsCoherent)
-  have : (coproductHeadTailComplex A).X₃.IsCoherent :=
-    inferInstanceAs ((∐ fun n => A (n + 1)).IsCoherent)
+  have : (Root.SheafOfModules.IsCoherent (coproductHeadTailComplex A).X₁) := inferInstanceAs ((Root.SheafOfModules.IsCoherent (A 0)))
+  have : (Root.SheafOfModules.IsCoherent (coproductHeadTailComplex A).X₂) := inferInstanceAs ((Root.SheafOfModules.IsCoherent (∐ A)))
+  have : (Root.SheafOfModules.IsCoherent (coproductHeadTailComplex A).X₃) :=
+    inferInstanceAs ((Root.SheafOfModules.IsCoherent (∐ fun n => A (n + 1))))
   have hsplit := annihilatedClass_of_shortExact i (coproductHeadTailComplex A)
     (coproductHeadTailComplex_shortExact A) (hA 0) h₀ h₁
-  have hseq := annihilatedClass_of_shortExact i _ (sigmaMap_cokernel_shortExact f)
-    h₁ h₀ h₂
+  have hseq := @annihilatedClass_of_shortExact X Z i _ _ _ _
+    (sigmaMap_cokernel_shortExact f) inferInstance inferInstance hCokernels h₁ h₀ h₂
   change annihilatedClass i (∐ A) h₀ =
     annihilatedClass i (A 0) (hA 0) +
       annihilatedClass i (∐ fun n => A (n + 1)) h₁ at hsplit
   change annihilatedClass i (∐ A) h₀ =
     annihilatedClass i (∐ fun n => A (n + 1)) h₁ +
-      annihilatedClass i (∐ fun n => cokernel (f n)) h₂ at hseq
+      @annihilatedClass X Z i _ _ _ _ hCokernels h₂ at hseq
   rw [hsplit, add_comm] at hseq
   exact add_left_cancel hseq
 
 private lemma annihilatedClass_array_telescope (A : ℕ → ℕ → X.Modules)
-    (hc : ∀ n m, (A n m).IsCoherent) (hz : LocallyFiniteArray A)
+    (hc : ∀ n m, (Root.SheafOfModules.IsCoherent (A n m))) (hz : LocallyFiniteArray A)
     (ha : ∀ n m, IsAnnihilated i.ker (A n m))
     (f : ∀ n m, A (n + 1) m ⟶ A n m) [∀ n m, Mono (f n m)] :
     letI := coherent_array_row A hc hz 0
     let D := fun n m => cokernel (f n m)
-    letI : (∐ fun n => ∐ D n).IsCoherent :=
+    letI : (Root.SheafOfModules.IsCoherent (∐ fun n => ∐ D n)) :=
       coherent_array_coproduct D
         (fun _ _ => isCoherent_cokernel_of_isCoherent _ (hc _ _) (hc _ _))
         (locallyFiniteArray_cokernel f hz)
@@ -264,20 +266,20 @@ private lemma annihilatedClass_array_telescope (A : ℕ → ℕ → X.Modules)
   let B := fun n => ∐ A n
   let g := fun n => Limits.Sigma.map (f n)
   let D := fun n m => cokernel (f n m)
-  have : (∐ fun n => ∐ D n).IsCoherent := coherent_array_coproduct D
+  have : (Root.SheafOfModules.IsCoherent (∐ fun n => ∐ D n)) := coherent_array_coproduct D
     (fun n m => isCoherent_cokernel_of_isCoherent _ (hc _ _) (hc _ _))
     (locallyFiniteArray_cokernel f hz)
-  have : ∀ n, (B n).IsCoherent := coherent_array_row A hc hz
-  have : (∐ B).IsCoherent := coherent_array_coproduct A hc hz
+  have : ∀ n, (Root.SheafOfModules.IsCoherent (B n)) := coherent_array_row A hc hz
+  have : (Root.SheafOfModules.IsCoherent (∐ B)) := coherent_array_coproduct A hc hz
   have hzB := array_row_locallyZero A hz
-  have : (∐ fun n => B (n + 1)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (∐ fun n => B (n + 1))) :=
     coherent_natCoproduct_of_eventually_isZero_restrict _ (fun n => inferInstance) (by
       intro U
       obtain ⟨N, hN⟩ := hzB U
       exact ⟨N, fun n hn => hN (n + 1) (hn.trans (Nat.le_succ n))⟩)
-  have : ∀ n, (cokernel (g n)).IsCoherent := fun n =>
+  have : ∀ n, (Root.SheafOfModules.IsCoherent (cokernel (g n))) := fun n =>
     isCoherent_cokernel_of_isCoherent _ inferInstance inferInstance
-  have : (∐ fun n => cokernel (g n)).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (g n))) :=
     coherent_natCoproduct_of_eventually_isZero_restrict _ (fun n => inferInstance) (by
       intro U
       obtain ⟨N, hN⟩ := hzB U
@@ -304,16 +306,16 @@ private lemma annihilatedClass_grid (G : CoherentGrid i.ker) :
     (gridRow_locallyZero G) (fun m n => G.annH n m) (gridRowStep G)
   have hc := annihilatedClass_array_telescope i (gridColumn G) (gridColumn_coherent G)
     (gridColumn_locallyZero G) G.annV (gridColumnStep G)
-  have := coherent_array_coproduct _
+  have hColumn := coherent_array_coproduct _
     (fun n m => isCoherent_cokernel_of_isCoherent (gridColumnStep G n m)
       (gridColumn_coherent G _ _) (gridColumn_coherent G _ _))
     (locallyFiniteArray_cokernel (gridColumnStep G) (gridColumn_locallyZero G))
-  have := coherent_array_coproduct _
+  have hRow := coherent_array_coproduct _
     (fun m n => isCoherent_cokernel_of_isCoherent (gridRowStep G m n)
       (gridRow_coherent G _ _) (gridRow_coherent G _ _))
     (locallyFiniteArray_cokernel (gridRowStep G) (gridRow_locallyZero G))
   refine hr.trans (Eq.trans ?_ hc.symm)
-  apply annihilatedClass_eq_of_iso
+  refine @annihilatedClass_eq_of_iso X Z i _ _ _ _ _ hRow hColumn _ _ ?_
   exact Sigma.mapIso (fun m => Sigma.mapIso (fun n =>
     doubleCokernelIso (G.h n (m + 1)) (G.v (n + 1) m) (G.v n m) (G.h n m)
       (G.square n m).w)) ≪≫
@@ -321,11 +323,10 @@ private lemma annihilatedClass_grid (G : CoherentGrid i.ker) :
 
 private noncomputable def filtrationClass {M : X.Modules} (P : CoherentFiltration i.ker M) :
     KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) := by
-  letI := filtrationStep_coproduct_coherent P
-  exact annihilatedClass i (∐ fun n => cokernel (filtrationStep P n))
+  exact @annihilatedClass X Z i _ _ _ _ (filtrationStep_coproduct_coherent P)
     (annihilated_natCoproduct _ _ (filtrationStep_annihilated P))
 
-private lemma filtrationClass_independent {M : X.Modules} [M.IsCoherent]
+private lemma filtrationClass_independent {M : X.Modules} [(Root.SheafOfModules.IsCoherent M)]
     (P Q : CoherentFiltration i.ker M) : filtrationClass i P = filtrationClass i Q := by
   have h := annihilatedClass_grid i (intersectionGrid P Q)
   let er (n : ℕ) : gridRow (intersectionGrid P Q) 0 n ≅
@@ -340,27 +341,27 @@ private lemma filtrationClass_independent {M : X.Modules} [M.IsCoherent]
       (submoduleIsoOfEq (show P.obj 0 ⊓ Q.obj (n + 1) = Q.obj (n + 1) by rw [P.zero, top_inf_eq]))
       (submoduleIsoOfEq (show P.obj 0 ⊓ Q.obj n = Q.obj n by rw [P.zero, top_inf_eq]))
       (by ext U s; rfl)
-  have := filtrationStep_coproduct_coherent P
-  have := filtrationStep_coproduct_coherent Q
-  have := coherent_array_row (gridRow (intersectionGrid P Q))
+  have hP := filtrationStep_coproduct_coherent P
+  have hQ := filtrationStep_coproduct_coherent Q
+  have hRow := coherent_array_row (gridRow (intersectionGrid P Q))
     (gridRow_coherent _) (gridRow_locallyZero _) 0
-  have := coherent_array_row (gridColumn (intersectionGrid P Q))
+  have hColumn := coherent_array_row (gridColumn (intersectionGrid P Q))
     (gridColumn_coherent _) (gridColumn_locallyZero _) 0
-  exact (annihilatedClass_eq_of_iso i _ _ (Sigma.mapIso er).symm).trans
-    (h.trans (annihilatedClass_eq_of_iso i _ _ (Sigma.mapIso ec)))
+  exact (@annihilatedClass_eq_of_iso X Z i _ _ _ _ _ hP hRow _ _ (Sigma.mapIso er).symm).trans
+    (h.trans (@annihilatedClass_eq_of_iso X Z i _ _ _ _ _ hColumn hQ _ _ (Sigma.mapIso ec)))
 
 private lemma annihilatedClass_graded_shortExact
     (T : ℕ → ShortComplex X.Modules) (hT : ∀ n, (T n).ShortExact)
     (v : ∀ n, T (n + 1) ⟶ T n) [∀ n, Mono (v n).τ₃]
-    [(∐ fun n => cokernel (v n).τ₁).IsCoherent]
-    [(∐ fun n => cokernel (v n).τ₂).IsCoherent]
-    [(∐ fun n => cokernel (v n).τ₃).IsCoherent]
+    [hCoherent₁ : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (v n).τ₁)]
+    [hCoherent₂ : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (v n).τ₂)]
+    [hCoherent₃ : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (v n).τ₃)]
     (h₁ : IsAnnihilated i.ker (∐ fun n => cokernel (v n).τ₁))
     (h₂ : IsAnnihilated i.ker (∐ fun n => cokernel (v n).τ₂))
     (h₃ : IsAnnihilated i.ker (∐ fun n => cokernel (v n).τ₃)) :
-    annihilatedClass i (∐ fun n => cokernel (v n).τ₂) h₂ =
-      annihilatedClass i (∐ fun n => cokernel (v n).τ₁) h₁ +
-        annihilatedClass i (∐ fun n => cokernel (v n).τ₃) h₃ := by
+    @annihilatedClass X Z i _ _ _ _ hCoherent₂ h₂ =
+      @annihilatedClass X Z i _ _ _ _ hCoherent₁ h₁ +
+        @annihilatedClass X Z i _ _ _ _ hCoherent₃ h₃ := by
   let f := fun n => cokernel.map (v n).τ₁ (v n).τ₂
     (T (n + 1)).f (T n).f (v n).comm₁₂.symm
   have : ∀ n, Mono (f n) := fun n =>
@@ -368,33 +369,33 @@ private lemma annihilatedClass_graded_shortExact
       (shortExact_square_isPullback (hT (n + 1)) (hT n) (v n)).flip
   let F := Limits.Sigma.map f
   have : Mono F := mono_sigmaMap f
-  have : (cokernel F).IsCoherent :=
-    SheafOfModules.cokernel_isCoherent F
+  have hCokernel := isCoherent_cokernel_of_isCoherent F hCoherent₁ hCoherent₂
   have hQ := annihilated_cokernel i.ker F h₂
   have hs : (ShortComplex.mk F (cokernel.π F) (cokernel.condition F)).ShortExact :=
     { exact := ShortComplex.exact_cokernel F }
-  have heq := annihilatedClass_of_shortExact i _ hs h₁ h₂ hQ
-  refine heq.trans (congrArg (fun z => annihilatedClass i _ h₁ + z) ?_)
-  exact annihilatedClass_eq_of_iso i _ h₃
+  have heq := @annihilatedClass_of_shortExact X Z i _ _ _ _ hs
+    hCoherent₁ hCoherent₂ hCokernel h₁ h₂ hQ
+  refine heq.trans (congrArg (fun z => @annihilatedClass X Z i _ _ _ _ hCoherent₁ h₁ + z) ?_)
+  exact @annihilatedClass_eq_of_iso X Z i _ _ _ _ _ hCokernel hCoherent₃ hQ h₃
     (sigmaCokernelIso f ≪≫ Sigma.mapIso (fun n => gradedCokernelIso (hT (n + 1)) (hT n) (v n)))
 
 end AnnihilatedClasses
 
 /-- The support of a module in `Coh_Z(X)` lies in the support of the ideal sheaf of `Z`. -/
-private lemma supp_subset_ker_support_of_supported {X Z : Scheme.{u}} (i : Z ⟶ X)
-    [IsClosedImmersion i] (F : SupportedCoherentModules i) :
+private lemma supp_subset_ker_support_of_supported {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] (F : SupportedCoherentModules i) :
     SheafOfModules.supp F.obj.obj ⊆ (i.ker.support : Set X) := by
   have hF : SheafOfModules.supp F.obj.obj ⊆ Set.range i.base := by
     rw [← SheafOfModules.supp_eq_moduleSheaf_supp]
     exact F.property
-  simpa only [Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq] using hF
+  simpa only [AlgebraicGeometry.Scheme.Hom.support_ker, i.isClosedEmbedding.isClosed_range.closure_eq] using hF
 
 section SupportedClasses
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 private lemma supportedClass_of_shortExact (S : ShortComplex X.Modules)
-    (hS : S.ShortExact) [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent]
+    (hS : S.ShortExact) [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)]
     (h₁ : SheafOfModules.supp S.X₁ ⊆ Set.range i.base)
     (h₂ : SheafOfModules.supp S.X₂ ⊆ Set.range i.base)
     (h₃ : SheafOfModules.supp S.X₃ ⊆ Set.range i.base) :
@@ -425,14 +426,14 @@ private lemma exists_annihilated_representative
     rw [← SheafOfModules.supp_eq_moduleSheaf_supp]
     exact F.property
   have hI := supp_subset_ker_support_of_supported i F
-  have hA (n : ℕ) : (A n).IsCoherent := idealPowerMultiple_isCoherent _ _ _
-  have : (∐ A).IsCoherent := coherent_idealPowerMultiple_coproduct _ _ hI
-  have : (∐ fun n => A (n + 1)).IsCoherent :=
+  have hA (n : ℕ) : (Root.SheafOfModules.IsCoherent (A n)) := idealPowerMultiple_isCoherent _ _ _
+  have : (Root.SheafOfModules.IsCoherent (∐ A)) := coherent_idealPowerMultiple_coproduct _ _ hI
+  have : (Root.SheafOfModules.IsCoherent (∐ fun n => A (n + 1))) :=
     coherent_natCoproduct_of_eventually_isZero_restrict _ (fun n => hA (n + 1)) (by
       intro U
       obtain ⟨N, hN⟩ := idealPowerMultiple_eventually_isZero_restrict i.ker F.obj.obj hI U
       exact ⟨N, fun n hn => hN (n + 1) (hn.trans (Nat.le_succ n))⟩)
-  have : Q.IsCoherent := coherent_idealPowerStep_cokernel_coproduct _ _ hI
+  have : (Root.SheafOfModules.IsCoherent Q) := coherent_idealPowerStep_cokernel_coproduct _ _ hI
   have hAQ := annihilated_natCoproduct i.ker (fun n => cokernel (q n))
     (annihilated_idealPowerStep_cokernel i.ker F.obj.obj)
   have hsA (n : ℕ) : SheafOfModules.supp (A n) ⊆ Set.range i.base := by
@@ -450,12 +451,12 @@ private lemma exists_annihilated_representative
   have : ∀ n, Mono (q n) := mono_idealPowerStep _ _
   have hseq := sigmaMap_cokernel_shortExact (C := X.Modules) q
   have heq := supportedClass_of_shortExact i _ hseq hsTail hsSum hsQ
-  have : (A 0).IsCoherent := hA 0
-  have : (coproductHeadTailComplex A).X₁.IsCoherent := hA 0
-  have : (coproductHeadTailComplex A).X₂.IsCoherent :=
-    inferInstanceAs ((∐ A).IsCoherent)
-  have : (coproductHeadTailComplex A).X₃.IsCoherent :=
-    inferInstanceAs ((∐ fun n => A (n + 1)).IsCoherent)
+  have : (Root.SheafOfModules.IsCoherent (A 0)) := hA 0
+  have : (Root.SheafOfModules.IsCoherent (coproductHeadTailComplex A).X₁) := hA 0
+  have : (Root.SheafOfModules.IsCoherent (coproductHeadTailComplex A).X₂) :=
+    inferInstanceAs ((Root.SheafOfModules.IsCoherent (∐ A)))
+  have : (Root.SheafOfModules.IsCoherent (coproductHeadTailComplex A).X₃) :=
+    inferInstanceAs ((Root.SheafOfModules.IsCoherent (∐ fun n => A (n + 1))))
   have hsplit := supportedClass_of_shortExact i (coproductHeadTailComplex A)
     (coproductHeadTailComplex_shortExact A) (hsA 0) hsSum hsTail
   change KZero.mk _ (supportedSheaf i (∐ A) hsSum) =
@@ -473,13 +474,13 @@ private lemma exists_annihilated_representative
 
 /-- The functor `Coh(𝒪_Z) ⥤ Coh_Z(X)` agrees on objects with direct image followed by the
 inclusion of the annihilated modules. -/
-private noncomputable def coherentToSupportedCoherentIso [IsLocallyNoetherian Z]
+private noncomputable def coherentToSupportedCoherentIso [AlgebraicGeometry.IsLocallyNoetherian Z]
     (G : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     (coherentToSupportedCoherent i).obj G ≅
       (annihilatedToSupported i).obj ((annihilatedEquiv i).functor.obj G) :=
   ObjectProperty.isoMk _ (ObjectProperty.isoMk _ (Iso.refl _))
 
-private lemma supportedPushforwardKZero_surjective [IsLocallyNoetherian Z] :
+private lemma supportedPushforwardKZero_surjective [AlgebraicGeometry.IsLocallyNoetherian Z] :
     Function.Surjective (coherentToSupportedCoherentKZeroHom i) := by
   apply surjective_of_range_contains_kZero_classes
   intro F
@@ -498,13 +499,13 @@ private noncomputable def associatedGradedAnnihilated
   exact ⟨Q, coherent_idealPowerStep_cokernel_coproduct _ _ hI,
     annihilated_natCoproduct i.ker _ (annihilated_idealPowerStep_cokernel i.ker F.obj.obj)⟩
 
-private noncomputable def inverseSupportedClass [IsLocallyNoetherian Z]
+private noncomputable def inverseSupportedClass [AlgebraicGeometry.IsLocallyNoetherian Z]
     (F : SupportedCoherentModules i) :
     KZero (Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) := by
   exact KZero.mk _ ((annihilatedEquiv i).inverse.obj
     (associatedGradedAnnihilated i F))
 
-private lemma inverseSupportedClass_supportedPushforward [IsLocallyNoetherian Z]
+private lemma inverseSupportedClass_supportedPushforward [AlgebraicGeometry.IsLocallyNoetherian Z]
     (F : Stacks.SheafOfModules.CoherentModules Z.ringCatSheaf) :
     inverseSupportedClass i ((coherentToSupportedCoherent i).obj F) = KZero.mk _ F := by
   let e := (annihilatedEquiv i)
@@ -514,26 +515,26 @@ private lemma inverseSupportedClass_supportedPushforward [IsLocallyNoetherian Z]
     (idealAssociatedGradedIsoOfAnnihilated i.ker M.obj M.property.2)
   exact KZero.mk_eq_of_iso (e.inverse.mapIso qiso ≪≫ (e.unitIso.app F).symm)
 
-private lemma inverseSupportedClass_additive [IsLocallyNoetherian Z]
+private lemma inverseSupportedClass_additive [AlgebraicGeometry.IsLocallyNoetherian Z]
     (S : ShortComplex (SupportedCoherentModules i))
     (hS : S.ShortExact) :
     inverseSupportedClass i S.X₂ = inverseSupportedClass i S.X₁ + inverseSupportedClass i S.X₃ := by
   let E := (supportedCoherentProperty i).ι ⋙
     ObjectProperty.ι (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)
   let C := Stacks.SheafOfModules.coherentModules X.ringCatSheaf
-  have : C.IsWeakSerreClass := inferInstance
-  have : PreservesFiniteLimits C.ι := C.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have : PreservesFiniteColimits C.ι := C.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass C) := inferInstance
+  have : PreservesFiniteLimits C.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass C)
+  have : PreservesFiniteColimits C.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass C)
   let P := supportedCoherentProperty i
-  have : PreservesFiniteLimits P.ι := P.preservesFiniteLimits_ι_of_isWeakSerreClass
-  have : PreservesFiniteColimits P.ι := P.preservesFiniteColimits_ι_of_isWeakSerreClass
+  have : PreservesFiniteLimits P.ι := (CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P)
+  have : PreservesFiniteColimits P.ι := (CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P)
   have : PreservesFiniteLimits E := comp_preservesFiniteLimits P.ι C.ι
   have : PreservesFiniteColimits E := comp_preservesFiniteColimits P.ι C.ι
   let T := S.map E
   have hT : T.ShortExact := hS.map_of_exact E
-  have : T.X₁.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₁.obj.property
-  have : T.X₂.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₂.obj.property
-  have : T.X₃.IsCoherent := CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₃.obj.property
+  have : (Root.SheafOfModules.IsCoherent T.X₁) := CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₁.obj.property
+  have : (Root.SheafOfModules.IsCoherent T.X₂) := CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₂.obj.property
+  have : (Root.SheafOfModules.IsCoherent T.X₃) := CoherentAbelian.isCoherent_of_stacksIsCoherent S.X₃.obj.property
   have : Mono T.f := hT.mono_f
   have hs := supp_subset_ker_support_of_supported i
   let P₁ := idealFiltration i.ker T.X₁ (hs S.X₁)
@@ -543,17 +544,20 @@ private lemma inverseSupportedClass_additive [IsLocallyNoetherian Z]
   let R := filteredRow i.ker T hT
   let v := filteredRowStep i.ker T hT
   have : ∀ n, Mono (v n).τ₃ := mono_idealPowerStep i.ker T.X₃
-  have : (∐ fun n => cokernel (v n).τ₁).IsCoherent := filtrationStep_coproduct_coherent P₁'
-  have : (∐ fun n => cokernel (v n).τ₂).IsCoherent := filtrationStep_coproduct_coherent P₂
-  have : (∐ fun n => cokernel (v n).τ₃).IsCoherent := filtrationStep_coproduct_coherent P₃
+  have hCoherent₁ : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (v n).τ₁) :=
+    filtrationStep_coproduct_coherent P₁'
+  have hCoherent₂ : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (v n).τ₂) :=
+    filtrationStep_coproduct_coherent P₂
+  have hCoherent₃ : Root.SheafOfModules.IsCoherent (∐ fun n => cokernel (v n).τ₃) :=
+    filtrationStep_coproduct_coherent P₃
   have ha₁ : IsAnnihilated i.ker (∐ fun n => cokernel (v n).τ₁) :=
     annihilated_natCoproduct _ _ (filtrationStep_annihilated P₁')
   have ha₂ : IsAnnihilated i.ker (∐ fun n => cokernel (v n).τ₂) :=
     annihilated_natCoproduct _ _ (filtrationStep_annihilated P₂)
   have ha₃ : IsAnnihilated i.ker (∐ fun n => cokernel (v n).τ₃) :=
     annihilated_natCoproduct _ _ (filtrationStep_annihilated P₃)
-  have hadd := annihilatedClass_graded_shortExact i R (filteredRow_shortExact i.ker T hT)
-    v ha₁ ha₂ ha₃
+  have hadd := @annihilatedClass_graded_shortExact X Z i _ _ _ R
+    (filteredRow_shortExact i.ker T hT) v inferInstance hCoherent₁ hCoherent₂ hCoherent₃ ha₁ ha₂ ha₃
   change filtrationClass i P₂ = filtrationClass i P₁' + filtrationClass i P₃ at hadd
   rw [filtrationClass_independent i P₁' P₁] at hadd
   exact hadd
@@ -564,10 +568,11 @@ end
 end AlgebraicGeometry.SupportedCoherentDevissage
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open SupportedCoherentDevissage
 
-variable {X Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] [IsLocallyNoetherian X]
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- **[Stacks, Tag 0FDT].** Let `X` be a locally Noetherian scheme and `Z ⊂ X` a closed
 subscheme. The homomorphism `K'_0(Z) = K_0(Coh(𝒪_Z)) → K_0(Coh_Z(X))` induced by the exact
@@ -576,7 +581,7 @@ inclusion functor `Coh(𝒪_Z) ⥤ Coh_Z(X)` is an isomorphism. -/
 inclusion functor is an isomorphism"]
 theorem coherentToSupportedCoherentKZeroHom_bijective :
     Function.Bijective (coherentToSupportedCoherentKZeroHom i) := by
-  have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
+  have : AlgebraicGeometry.IsLocallyNoetherian Z := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian i
   let r := KZero.lift (inverseSupportedClass i) fun S hS => inverseSupportedClass_additive i S hS
   have hr : r.comp (coherentToSupportedCoherentKZeroHom i) = AddMonoidHom.id _ := by
     refine KZero.hom_ext fun F => ?_
@@ -601,3 +606,4 @@ theorem coherentToSupportedCoherentKZeroEquiv_apply
 end AlgebraicGeometry
 
 end
+end Stacks

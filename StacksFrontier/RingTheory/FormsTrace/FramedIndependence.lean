@@ -44,7 +44,7 @@ framed traces with the descent of `Θ_T` (`Stacks.FormsTrace.ChartFrame.framedTr
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra
 open scoped TensorProduct nonZeroDivisors
 
 universe u
@@ -59,20 +59,20 @@ variable {R T : Type u} [CommRing R] [CommRing T]
 
 /-- **The base change of an isomorphism of algebras of tables** along a ring map `φ : R → T`:
 the isomorphism of the algebras of the base changed tables with the base changed matrix. -/
-def carrierEquivMap (φ : R →+* T) {m n : FiniteFreeAlgebra R d} (Φ : Carrier m ≃ₐ[R] Carrier n) :
-    Carrier (FiniteFreeAlgebra.map φ m) ≃ₐ[T] Carrier (FiniteFreeAlgebra.map φ n) :=
+def carrierEquivMap (φ : R →+* T) {m n : AlgebraicGeometry.FiniteFreeAlgebra R d} (Φ : Carrier m ≃ₐ[R] Carrier n) :
+    Carrier (map φ m) ≃ₐ[T] Carrier (map φ n) :=
   (StructureIso.map φ (structureIsoOfAlgEquiv Φ)).toAlgEquiv
 
 /-- `Stacks.FormsTrace.carrierEquivMap` in coordinates. -/
-theorem carrierEquivMap_apply (φ : R →+* T) {m n : FiniteFreeAlgebra R d}
-    (Φ : Carrier m ≃ₐ[R] Carrier n) (x : Carrier (FiniteFreeAlgebra.map φ m)) (k : Fin d) :
+theorem carrierEquivMap_apply (φ : R →+* T) {m n : AlgebraicGeometry.FiniteFreeAlgebra R d}
+    (Φ : Carrier m ≃ₐ[R] Carrier n) (x : Carrier (map φ m)) (k : Fin d) :
     carrierEquivMap φ Φ x k = ∑ i, φ (Φ (Carrier.basisVector m i) k) * x i :=
   structureIso_toAlgEquiv_apply _ x k
 
 /-- A ring map out of the algebra of a table, semilinear along `ψ` and carrying the standard basis
 to a family `b`, is `x ↦ ∑ₖ ψ(x k) • b k`. -/
 theorem ringHom_carrier_apply {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
-    (ψ : R →+* A) {m : FiniteFreeAlgebra R d} (χ : Carrier m →+* B)
+    (ψ : R →+* A) {m : AlgebraicGeometry.FiniteFreeAlgebra R d} (χ : Carrier m →+* B)
     (hχ : ∀ r, χ (algebraMap R (Carrier m) r) = algebraMap A B (ψ r)) (b : Fin d → B)
     (hb : ∀ i, χ (Carrier.basisVector m i) = b i) (x : Carrier m) :
     χ x = ∑ k, ψ (x k) • b k := by
@@ -88,12 +88,12 @@ variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 of `B` over `A` whose tables are the base changes of `m`, `n` along `ψ ∘ φ`. If after evaluation
 `Φ` carries the standard basis vector `i` to `b₁ i`, expressed in `b₂`, then the evaluations of
 the base changes along `φ` of the two algebras satisfy `χ₂ ∘ (Φ ⊗ T) = χ₁`. -/
-theorem carrierLift_carrierEquivMap (φ : R →+* T) (ψ : T →+* A) {m n : FiniteFreeAlgebra R d}
+theorem carrierLift_carrierEquivMap (φ : R →+* T) (ψ : T →+* A) {m n : AlgebraicGeometry.FiniteFreeAlgebra R d}
     (Φ : Carrier m ≃ₐ[R] Carrier n) (b₁ b₂ : Module.Basis (Fin d) A B) (hb₁ : b₁ 0 = 1)
-    (hb₂ : b₂ 0 = 1) (h₁ : FiniteFreeAlgebra.map ψ (FiniteFreeAlgebra.map φ m) = ofBasis b₁ hb₁)
-    (h₂ : FiniteFreeAlgebra.map ψ (FiniteFreeAlgebra.map φ n) = ofBasis b₂ hb₂)
+    (hb₂ : b₂ 0 = 1) (h₁ : map ψ (map φ m) = ofBasis b₁ hb₁)
+    (h₂ : map ψ (map φ n) = ofBasis b₂ hb₂)
     (hΦ : ∀ i, ∑ k, ψ (φ (Φ (Carrier.basisVector m i) k)) • b₂ k = b₁ i)
-    (x : Carrier (FiniteFreeAlgebra.map φ m)) :
+    (x : Carrier (map φ m)) :
     carrierLift ψ _ b₂ hb₂ h₂ (carrierEquivMap φ Φ x) = carrierLift ψ _ b₁ hb₁ h₁ x := by
   rw [carrierLift_apply, carrierLift_apply]
   simp only [carrierEquivMap_apply, map_sum, map_mul]
@@ -169,7 +169,7 @@ theorem comparisonEval_toRefinement₂ (x : f₂.Chart) :
 
 /-- The table of the first chart, base changed to the refinement. -/
 theorem map_table_toRefinement₁ :
-    FiniteFreeAlgebra.map (f₁.toRefinement₁ f₂) (tableOfHom (universalChartClassify A f₁.g)) =
+    map (f₁.toRefinement₁ f₂) (tableOfHom (universalChartClassify A f₁.g)) =
       tableOfHom (comparisonChartClassify f₁.g f₂.g A) := by
   rw [map_tableOfHom]
   congr 1
@@ -182,7 +182,7 @@ abbrev actClassify : universalRing d →+* f₁.Refinement f₂ :=
 
 /-- The table of the second chart, base changed to the refinement. -/
 theorem map_table_toRefinement₂ :
-    FiniteFreeAlgebra.map (f₁.toRefinement₂ f₂) (tableOfHom (universalChartClassify A f₂.g)) =
+    map (f₁.toRefinement₂ f₂) (tableOfHom (universalChartClassify A f₂.g)) =
       tableOfHom (f₁.actClassify f₂) := by
   rw [map_tableOfHom]
   congr 1
@@ -190,7 +190,7 @@ theorem map_table_toRefinement₂ :
 
 /-- The table of the refinement along `pr` is the base change of the table of `pr`. -/
 theorem table_refinement_eq :
-    tableOfHom (comparisonChartClassify f₁.g f₂.g A) = FiniteFreeAlgebra.map
+    tableOfHom (comparisonChartClassify f₁.g f₂.g A) = map
       (algebraMap (f₁.ComparisonBaseRing f₂) (f₁.Refinement f₂))
       (tableOfHom ((comparisonPr.{u} f₁.g f₂.g).comp (universalChartBaseClassify.{u} f₁.g))) := by
   rw [map_tableOfHom]
@@ -198,7 +198,7 @@ theorem table_refinement_eq :
 
 /-- The table of the refinement along `act` is the base change of the table of `act`. -/
 theorem table_act_eq :
-    FiniteFreeAlgebra.map (algebraMap (f₁.ComparisonBaseRing f₂) (f₁.Refinement f₂))
+    map (algebraMap (f₁.ComparisonBaseRing f₂) (f₁.Refinement f₂))
       (tableOfHom ((comparisonAct.{u} f₁.g f₂.g).comp (universalChartBaseClassify.{u} f₂.g))) =
       tableOfHom (f₁.actClassify f₂) :=
   map_tableOfHom _ _
@@ -213,7 +213,7 @@ def refinementEquiv : f₁.RefinementAlgebra f₂ ≃ₐ[f₁.Refinement f₂]
 
 /-- The evaluation of the table along `pr` is the table of the first basis. -/
 theorem map_table_refinement :
-    FiniteFreeAlgebra.map (f₁.comparisonEval f₂)
+    map (f₁.comparisonEval f₂)
         (tableOfHom (comparisonChartClassify f₁.g f₂.g A)) =
       ofBasis f₁.basis f₁.basis_zero := by
   rw [map_tableOfHom]
@@ -228,7 +228,7 @@ theorem map_table_refinement :
 
 /-- The evaluation of the table along `act` is the table of the second basis. -/
 theorem map_table_act :
-    FiniteFreeAlgebra.map (f₁.comparisonEval f₂) (tableOfHom (f₁.actClassify f₂)) =
+    map (f₁.comparisonEval f₂) (tableOfHom (f₁.actClassify f₂)) =
       ofBasis f₂.basis f₂.basis_zero := by
   rw [← f₁.map_table_toRefinement₂ f₂, map_tableOfHom, map_tableOfHom]
   have h : (f₁.comparisonEval f₂).comp ((f₁.toRefinement₂ f₂).comp
@@ -327,7 +327,7 @@ theorem framedTrace_eq
   have : IsScalarTower T U B := IsScalarTower.of_algebraMap_eq fun r =>
     (carrierLift_algebraMap _ _ _ _ _ r).symm
   have : Algebra.IsPushout T U A B :=
-    isPushout_of_bases_one (Carrier.basis _) f₁.basis fun x => carrierLift_apply _ _ _ _ _ x
+    AlgebraicGeometry.isPushout_of_bases_one (Carrier.basis _) f₁.basis fun x => carrierLift_apply _ _ _ _ _ x
   -- the refinement of the first presentation
   let σ₁ : f₁.ChartAlgebra →+* U := (carrierCongr (f₁.map_table_toRefinement₁ f₂)).toRingHom.comp
     (Carrier.mapRingHom (f₁.toRefinement₁ f₂) _)
@@ -342,7 +342,7 @@ theorem framedTrace_eq
     rw [hσ₁, Carrier.algebraMap_coord, Carrier.algebraMap_coord]
     split_ifs <;> simp
   have : Algebra.IsPushout f₁.Chart f₁.ChartAlgebra T U := by
-    refine isPushout_of_bases_one (Carrier.basis _) (Carrier.basis _) fun x => ?_
+    refine AlgebraicGeometry.isPushout_of_bases_one (Carrier.basis _) (Carrier.basis _) fun x => ?_
     refine Carrier.ext fun k => ?_
     change σ₁ x k = _
     rw [hσ₁, Carrier.sum_apply]
@@ -394,7 +394,7 @@ theorem framedTrace_eq
     change algebraMap T U (f₁.toRefinement₂ f₂ r) = σ₂ (algebraMap f₂.Chart _ r)
     rw [hσ₂, hτ₂alg, AlgEquiv.commutes]
   have : Algebra.IsPushout f₂.Chart f₂.ChartAlgebra T U := by
-    refine isPushout_of_bases_one (Carrier.basis _)
+    refine AlgebraicGeometry.isPushout_of_bases_one (Carrier.basis _)
       ((Carrier.basis (tableOfHom (f₁.actClassify f₂))).map
         (f₁.refinementEquiv f₂).symm.toLinearEquiv) fun x => ?_
     change σ₂ x = _

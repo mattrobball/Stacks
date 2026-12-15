@@ -29,8 +29,8 @@ right (`CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj`, Stacks 05TC).
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -46,9 +46,9 @@ namespace Stacks.EtaleCohomology
 `D(X_étale)` whose cohomology sheaves vanish in degrees `< a`, the cohomology sheaves of
 `Rf_* K` vanish in degrees `< a` as well, [Stacks, Tag 05TC]. -/
 public theorem isGE_etaleAbelianDerivedDirectImage_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       DerivedCategory (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})) (a : ℤ)
-    (hK : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X; K.IsGE a) :
+    (hK : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X; K.IsGE a) :
     ((etaleAbelianDerivedDirectImage.{u, v} f).obj K).IsGE a := by
   let K' : DerivedCategory.Plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
     ⟨K, ⟨a, hK⟩⟩
@@ -60,7 +60,7 @@ public theorem isGE_etaleAbelianDerivedDirectImage_obj {X Y : Scheme.{u}} (f : X
       Stacks.DerivedFunctor.exists_quasiIso_isKInjective) K' a hK
   have hR : DerivedCategory.TStructure.t.IsGE
       ((etaleAbelianDirectImage.{u, v} f).rightDerivedFunctorPlus.obj K').obj a :=
-    (DerivedCategory.Plus.isGE_ι_obj_iff _ a).mpr (Functor.isGE_rightDerivedFunctorPlus_obj _ K' a)
+    (DerivedCategory.Plus.isGE_ι_obj_iff _ a).mpr (CategoryTheory.Functor.isGE_rightDerivedFunctorPlus_obj _ K' a)
   exact DerivedCategory.TStructure.t.isGE_of_iso e.symm a
 
 end Stacks.EtaleCohomology

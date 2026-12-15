@@ -64,13 +64,15 @@ is their composition.
   Lemma 037C.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A localization of a geometrically normal algebra over a field is geometrically normal: if `A`
 is geometrically normal over the field `k` and `A'` is the localization of `A` at a submonoid
@@ -100,3 +102,4 @@ public theorem IsGeometricallyNormal.of_isLocalization {k : Type u} {A : Type v}
 end Algebra
 
 end
+end Stacks

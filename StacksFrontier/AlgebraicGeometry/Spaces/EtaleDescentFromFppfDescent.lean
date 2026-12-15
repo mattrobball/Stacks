@@ -67,11 +67,13 @@ the source's.
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The scheme-level descent step -/
 
@@ -85,20 +87,20 @@ descent of morphisms with a property `Pr` which `p` has makes it effective: ther
 `W` over `T` with `Pr`, a Cartesian square exhibiting `V` as `C ×_T W`, and the invariance of the
 projection `V ⟶ W` for the action: two generalized points of `V` lying over the same point of
 `T` and related by the action have the same image in `W`. -/
-theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : Scheme.{u}}
+theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : AlgebraicGeometry.Scheme.{u}}
     {g : C ⟶ T} {p : V ⟶ C} {pi1 : W₁ ⟶ V} {pi2 : W₁ ⟶ C} {ρ1 : W₂ ⟶ C} {ρ2 : W₂ ⟶ V}
-    [Surjective g] [Flat g] [LocallyOfFinitePresentation g]
+    [AlgebraicGeometry.Surjective g] [AlgebraicGeometry.Flat g] [AlgebraicGeometry.LocallyOfFinitePresentation g]
     (φ : W₁ ≅ W₂) (sq1 : IsPullback pi1 pi2 (p ≫ g) g) (sq2 : IsPullback ρ1 ρ2 g (p ≫ g))
     (hφ1 : φ.hom ≫ ρ1 = pi1 ≫ p) (hφ2 : (φ.hom ≫ ρ2) ≫ p = pi2)
-    (hassoc : ∀ ⦃Z : Scheme.{u}⦄ (ξ : Z ⟶ W₁) (y : Z ⟶ C)
+    (hassoc : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (ξ : Z ⟶ W₁) (y : Z ⟶ C)
       (h₁ : (ξ ≫ φ.hom ≫ ρ2) ≫ p ≫ g = y ≫ g) (h₂ : (ξ ≫ pi1) ≫ p ≫ g = y ≫ g),
       sq1.lift (ξ ≫ φ.hom ≫ ρ2) y h₁ ≫ φ.hom ≫ ρ2 =
         sq1.lift (ξ ≫ pi1) y h₂ ≫ φ.hom ≫ ρ2)
-    {Pr : MorphismProperty Scheme.{u}} [Pr.IsLocalAtTarget Scheme.fppfPrecoverage] (hPp : Pr p)
-    (hdesc : SatisfiesDescent.{u, 0} Pr Scheme.fppfPrecoverage) :
-    ∃ (W : Scheme.{u}) (i : W ⟶ T) (k : V ⟶ W),
+    {Pr : MorphismProperty AlgebraicGeometry.Scheme.{u}} [Pr.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage] (hPp : Pr p)
+    (hdesc : SatisfiesDescent.{u, 0} Pr AlgebraicGeometry.Scheme.fppfPrecoverage) :
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (i : W ⟶ T) (k : V ⟶ W),
       IsPullback p k g i ∧ Pr i ∧
-      ∀ ⦃Z : Scheme.{u}⦄ (z₁ z₂ : Z ⟶ V) (hz : z₁ ≫ p ≫ g = (z₂ ≫ p) ≫ g),
+      ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (z₁ z₂ : Z ⟶ V) (hz : z₁ ≫ p ≫ g = (z₂ ≫ p) ≫ g),
         sq1.lift z₁ (z₂ ≫ p) hz ≫ φ.hom ≫ ρ2 = z₂ → z₁ ≫ k = z₂ ≫ k := by
   have hi1 : sq1.isoPullback.inv ≫ pi1 = pullback.fst (p ≫ g) g := by
     rw [Iso.inv_comp_eq, sq1.isoPullback_hom_fst]
@@ -115,7 +117,7 @@ theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : Scheme.{u}}
   have hΘ2 : Θ.hom ≫ pullback.snd g (p ≫ g) ≫ p = pullback.snd (p ≫ g) g := by
     rw [← Category.assoc Θ.hom (pullback.snd g (p ≫ g)) p, hΘψ, Category.assoc, hφ2, hi2]
   obtain ⟨Φ, h1, h2, hactl⟩ := exists_gluingIso_of_pullbackIso g p Θ hΘ1 hΘ2
-  have hex : ∀ {Z : Scheme.{u}} (a : Z ⟶ V) (b : Z ⟶ C) (h : a ≫ p ≫ g = b ≫ g),
+  have hex : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (a : Z ⟶ V) (b : Z ⟶ C) (h : a ≫ p ≫ g = b ≫ g),
       ∃ L : Z ⟶ pullback (p ≫ g) g, L ≫ pullback.fst (p ≫ g) g = a ∧
         L ≫ pullback.snd (p ≫ g) g = b ∧ L ≫ sq1.isoPullback.inv = sq1.lift a b h := fun a b h ↦
     ⟨pullback.lift a b h, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _,
@@ -133,8 +135,8 @@ theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : Scheme.{u}}
         l ≫ sq1.isoPullback.inv ≫ φ.hom ≫ ρ2 := by
     intro Z v' x l hl1 hl2
     rw [hactl v' x l hl1 hl2, hΘψ]
-  have hcocycle : prod.map Φ.hom.left (𝟙 (Over.mk g)) ≫ prodMapLastTwo Φ.hom.left =
-      prodMapFirstThird Φ.hom.left := by
+  have hcocycle : prod.map Φ.hom.left (𝟙 (Over.mk g)) ≫ CategoryTheory.Limits.prodMapLastTwo Φ.hom.left =
+      CategoryTheory.Limits.prodMapFirstThird Φ.hom.left := by
     refine (cocycle_iff_gluingAction_act_act (Over.mk p) Φ.hom.left h1 h2).mpr ?_
     intro Z v' x y
     refine Over.OverMorphism.ext ?_
@@ -163,7 +165,7 @@ theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : Scheme.{u}}
       ← Category.assoc L₂ sq1.isoPullback.inv (φ.hom ≫ ρ2),
       ← Category.assoc L₃ sq1.isoPullback.inv (φ.hom ≫ ρ2), hL₂eq, hL₃eq]
     exact hassoc (L₁ ≫ sq1.isoPullback.inv) y.left hcond₁ hcond₂
-  have hcov : Presieve.ofArrows (fun _ : Unit ↦ C) (fun _ ↦ g) ∈ Scheme.fppfPrecoverage T := by
+  have hcov : Presieve.ofArrows (fun _ : Unit ↦ C) (fun _ ↦ g) ∈ AlgebraicGeometry.Scheme.fppfPrecoverage T := by
     rw [Presieve.ofArrows_pUnit]
     exact g.singleton_mem_fppfPrecoverage
   obtain ⟨Q⟩ := DescentDatum.nonempty_descended_of_isEffective
@@ -177,7 +179,7 @@ theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : Scheme.{u}}
         l ≫ sq1.isoPullback.inv ≫ φ.hom ≫ ρ2 := hact
   refine ⟨Q.base.left, Q.base.hom, Q.proj, hQpb, ?_, ?_⟩
   · refine MorphismProperty.IsLocalAtTarget.of_forall_pullbackSnd
-      (K := Scheme.fppfPrecoverage) (R := Presieve.singleton g)
+      (K := AlgebraicGeometry.Scheme.fppfPrecoverage) (R := Presieve.singleton g)
       g.singleton_mem_fppfPrecoverage ?_
     intro U g' _ hg'
     cases hg'
@@ -208,7 +210,7 @@ theorem exists_descended_of_actionAssoc {T C V W₁ W₂ : Scheme.{u}}
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of schemes between the underlying schemes of two objects of the big fppf category
 over `S` which is compatible with the structure morphisms is a morphism of that category.
@@ -241,9 +243,9 @@ effectively along the surjective étale morphisms of the big fppf site of `S`.
 This is the geometric content of the proof of Stacks 03I2, and the three hypotheses are exactly
 hypothesis (1) of that tag. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_satisfiesDescent
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.fppfPrecoverage]
-    (hP : SatisfiesDescent.{u, 0} P Scheme.fppfPrecoverage) :
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
+    (hP : SatisfiesDescent.{u, 0} P AlgebraicGeometry.Scheme.fppfPrecoverage) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS P := by
   refine isEffectiveDescentAlongSurjectiveEtale_of_exists_isPullback_of_invariant ?_
   intro X Y f _hX _hY a c h q hqs hqe A m r sq hr
@@ -265,8 +267,8 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_satisfiesDescent
     rw [← hπ₁]
     simp only [Functor.map_comp, Category.assoc]
     rw [← hsX]
-  have : Surjective ((BigFppfOver.toScheme B S hS).map q) := hqs
-  have : Etale ((BigFppfOver.toScheme B S hS).map q) := hqe
+  have : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := hqs
+  have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) := hqe
   have sq₁S : IsPullback ((BigFppfOver.toScheme B S hS).map π₁)
       ((BigFppfOver.toScheme B S hS).map π₂)
       ((BigFppfOver.toScheme B S hS).map w ≫ (BigFppfOver.toScheme B S hS).map q)
@@ -290,7 +292,7 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_satisfiesDescent
       (BigFppfOver.toScheme B S hS).map ρ₂) ≫ (BigFppfOver.toScheme B S hS).map w =
         (BigFppfOver.toScheme B S hS).map π₂ := by
     rw [hψS, ← Functor.map_comp, hψw]
-  have hassoc : ∀ ⦃Z : Scheme.{u}⦄ (ξ : Z ⟶ (BigFppfOver.toScheme B S hS).obj P₁)
+  have hassoc : ∀ ⦃Z : AlgebraicGeometry.Scheme.{u}⦄ (ξ : Z ⟶ (BigFppfOver.toScheme B S hS).obj P₁)
       (y : Z ⟶ (BigFppfOver.toScheme B S hS).obj c)
       (h₁ : (ξ ≫ ((BigFppfOver.toScheme B S hS).mapIso φ).hom ≫
           (BigFppfOver.toScheme B S hS).map ρ₂) ≫
@@ -352,8 +354,8 @@ theorem isEffectiveDescentAlongSurjectiveEtale_of_satisfiesDescent
       hll']
   obtain ⟨W₀, i₀, k₀, hpb, hPi₀, hinv₀⟩ := exists_descended_of_actionAssoc
     ((BigFppfOver.toScheme B S hS).mapIso φ) sq₁S sq₂S hφ1S hφ2S hassoc hwP hP
-  have : Surjective k₀ := MorphismProperty.of_isPullback hpb inferInstance
-  have : Flat k₀ := MorphismProperty.of_isPullback hpb inferInstance
+  have : AlgebraicGeometry.Surjective k₀ := MorphismProperty.of_isPullback hpb inferInstance
+  have : AlgebraicGeometry.Flat k₀ := MorphismProperty.of_isPullback hpb inferInstance
   have hQc : B.Contains W₀ := B.contains_of_flat_surjective k₀ v.left.property
   have hkover : k₀ ≫ i₀ ≫ B.inclusion.map a.hom = B.inclusion.map v.hom := by
     rw [← Category.assoc k₀ i₀ (B.inclusion.map a.hom), ← hpb.w]
@@ -409,18 +411,18 @@ The three conclusions of the source are the two conjuncts: the second,
 represented base change of it. -/
 @[stacks 03I2]
 theorem isAlgebraicSpace_and_presheaf_of_surjectiveEtaleChart
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
-    [P.IsLocalAtTarget Scheme.fppfPrecoverage]
-    (hP : SatisfiesDescent.{u, 0} P Scheme.fppfPrecoverage)
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
+    [P.IsLocalAtTarget AlgebraicGeometry.Scheme.fppfPrecoverage]
+    (hP : SatisfiesDescent.{u, 0} P AlgebraicGeometry.Scheme.fppfPrecoverage)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : Presheaf.IsSheaf (BigFppfOver.topology B S hS) X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ Y}
     (hs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hV : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     IsAlgebraicSpace B S hS X ∧
@@ -431,3 +433,4 @@ theorem isAlgebraicSpace_and_presheaf_of_surjectiveEtaleChart
 end Space
 
 end AlgebraicGeometry
+end Stacks

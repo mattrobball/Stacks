@@ -40,15 +40,17 @@ kernels and cokernels of stalk maps, which is why this file imports
 * [Stacks Project, Tag 0AEQ](https://stacks.math.columbia.edu/tag/0AEQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y : AlgebraicSpaces B S hS}
 
@@ -254,7 +256,7 @@ theorem isIso_kernelMap_and_mono_cokernelMap_directImageStalkMap (f : Y ⟶ X)
         (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) hint hinj
     (IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f.hom Z.val))
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f.hom Z.val))
     (openComplementPreimageι B S hS f Z)
     (relativelyRepresentable_openComplementPreimageι B S hS f Z)
     (range_pointsMap_openComplementPreimageι B S hS f Z).symm.subset
@@ -263,3 +265,4 @@ theorem isIso_kernelMap_and_mono_cokernelMap_directImageStalkMap (f : Y ⟶ X)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

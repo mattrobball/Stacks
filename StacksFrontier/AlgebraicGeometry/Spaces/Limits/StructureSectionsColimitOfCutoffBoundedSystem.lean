@@ -27,16 +27,18 @@ condition on the cofinality.
 * [Stacks Project, Tag 0CP4](https://stacks.math.columbia.edu/tag/0CP4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 07SI for the structure sheaf, for a system bounded by the cutoff.** Let `D` be an
 inverse system, over a nonempty directed set `I`, of quasi-compact and quasi-separated algebraic
@@ -103,7 +105,7 @@ theorem isStagesColimit_globalFunctions_of_isLimit_of_isCutoffBoundedSystem
 
 namespace DescentSituation
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
 
 /-- **Stacks 07SI for the structure sheaf, in a descent situation bounded by the cutoff.** The
@@ -121,3 +123,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

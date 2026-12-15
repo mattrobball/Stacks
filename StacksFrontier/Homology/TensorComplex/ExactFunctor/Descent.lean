@@ -18,6 +18,7 @@ preserve the chain-homotopy relation, their descent `Tleft G` / `Tright G` to
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 open CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits
   CategoryTheory.Pretriangulated
@@ -410,3 +411,4 @@ and `descendF` is literally `Quotient.lift (homotopic ..) (TleftCochain G ⋙ qu
   unfold Tright descendF
   haveI : (TrightCochain G).CommShift ℤ := by unfold TrightCochain; infer_instance
   exact Quotient.liftCommShift _ _ _ _
+end Stacks

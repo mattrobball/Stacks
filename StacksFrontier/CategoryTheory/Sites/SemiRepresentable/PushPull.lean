@@ -40,11 +40,13 @@ in the sheaf.
 * [Stacks Project, Tag 0BWQ](https://stacks.math.columbia.edu/tag/0BWQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.SemiRepresentable
+open scoped _root_.CategoryTheory
 
-open CategoryTheory CategoryTheory.Limits
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Limits
 open CategoryTheory.OverShriek
 
 universe u v w
@@ -302,3 +304,4 @@ noncomputable def localizationPushforwardPullbackNatIsoSheafHom
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

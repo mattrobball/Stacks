@@ -107,23 +107,25 @@ natural isomorphism's; nothing here rewrites through the functor.
 * [Stacks Project, Tag 0EBF](https://stacks.math.columbia.edu/tag/0EBF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.Algebraization (HasProperSupport hasProperSupport_of_isProper)
 
-variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable (A : Type u) [CommRing A] (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-! ### The projections of the adic thickenings -/
 
 /-- The structure morphism `Xₙ ⟶ Sₙ` is proper whenever `f` is, being its base change. -/
-public lemma isProper_pullback_snd_adicThickeningι [IsProper f] (n : ℕ) :
-    IsProper (pullback.snd f (adicThickeningι A I n)) :=
+public lemma isProper_pullback_snd_adicThickeningι [AlgebraicGeometry.IsProper f] (n : ℕ) :
+    AlgebraicGeometry.IsProper (pullback.snd f (adicThickeningι A I n)) :=
   MorphismProperty.of_isPullback (IsPullback.of_hasPullback f (adicThickeningι A I n))
     inferInstance
 
@@ -138,20 +140,20 @@ for an isomorphism as *data*, as in the source, not merely for the existence of 
 transition maps of the system are part of it. -/
 @[stacks 088F "the systems (F n, phi n) of clauses (1), (2) and (3)"]
 public structure AdicCoherentModuleSystem (A : Type u) [CommRing A] (I : Ideal A)
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] where
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] where
   /-- The sheaf of modules on the `n`-th adic thickening `Xₙ`. -/
   obj (n : ℕ) : (adicBaseChange A I f n).Modules
   /-- Clause (1): every term is coherent. -/
-  isCoherent (n : ℕ) : _root_.SheafOfModules.IsCoherent.{u} (obj n)
+  isCoherent (n : ℕ) : Root.SheafOfModules.IsCoherent.{u} (obj n)
   /-- Clause (2): the transition isomorphism `φₙ : iₙ^* ℱₙ₊₁ ≅ ℱₙ`. -/
   transitionIso (n : ℕ) :
-    (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).obj (obj (n + 1)) ≅ obj n
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).obj (obj (n + 1)) ≅ obj n
   /-- Clause (3): the support of the first term is proper over `S₁`. -/
   properSupport : HasProperSupport (pullback.snd f (adicThickeningι A I 0)) (obj 0)
 
 namespace AdicCoherentModuleSystem
 
-variable [LocallyOfFiniteType f]
+variable [AlgebraicGeometry.LocallyOfFiniteType f]
 
 /-- A morphism of systems: a map of sheaves of modules on every thickening, compatible with the
 transition isomorphisms. -/
@@ -161,7 +163,7 @@ public structure Hom (F G : AdicCoherentModuleSystem A I f) where
   app (n : ℕ) : F.obj n ⟶ G.obj n
   /-- Compatibility with the transition isomorphisms. -/
   comm (n : ℕ) :
-    (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (app (n + 1)) ≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).map (app (n + 1)) ≫
         (G.transitionIso n).hom =
       (F.transitionIso n).hom ≫ app n
 
@@ -186,22 +188,22 @@ end AdicCoherentModuleSystem
 /-- **Restriction of a sheaf of modules to the `n`-th adic thickening.** This is `ℱ|_{Xₙ}`, the
 pullback of `ℱ` along the projection `Xₙ ⟶ X`. -/
 public def adicThickeningCompletion (G : X.Modules) (n : ℕ) : (adicBaseChange A I f n).Modules :=
-  (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj G
+  (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).obj G
 
 /-- **The transition isomorphism of a completion, as a natural isomorphism of functors.** Since
 `iₙ : Xₙ ⟶ Xₙ₊₁` is a morphism over `X`, pulling back along `Xₙ₊₁ ⟶ X` and then along `iₙ` is
 pulling back along `Xₙ ⟶ X`. -/
 public def adicThickeningCompletionNatIso (n : ℕ) :
-    Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I (n + 1))) ⋙
-        Scheme.Modules.pullback (adicBaseChangeSucc A I f n) ≅
-      Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n)) :=
-  Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
+    AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I (n + 1))) ⋙
+        AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n) ≅
+      AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n)) :=
+  AlgebraicGeometry.Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
       (pullback.fst f (adicThickeningι A I (n + 1))) ≪≫
-    Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n)
+    AlgebraicGeometry.Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n)
 
 /-- **The transition isomorphism of a completion**, `iₙ^*(ℱ|_{Xₙ₊₁}) ≅ ℱ|_{Xₙ}`. -/
 public def adicThickeningCompletionTransition (G : X.Modules) (n : ℕ) :
-    (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).obj
+    (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).obj
         (adicThickeningCompletion A I f G (n + 1)) ≅
       adicThickeningCompletion A I f G n :=
   (adicThickeningCompletionNatIso A I f n).app G
@@ -209,9 +211,9 @@ public def adicThickeningCompletionTransition (G : X.Modules) (n : ℕ) :
 /-- **Clause (1) for a completion.** The restriction of a coherent module to a thickening is
 coherent: the thickening is locally Noetherian, being of finite type over `A / Iⁿ`, so Stacks
 0EBF applies. -/
-public lemma isCoherent_adicThickeningCompletion [IsNoetherianRing A] [LocallyOfFiniteType f]
-    (G : X.Modules) (hG : _root_.SheafOfModules.IsCoherent.{u} G) (n : ℕ) :
-    _root_.SheafOfModules.IsCoherent.{u} (adicThickeningCompletion A I f G n) :=
+public lemma isCoherent_adicThickeningCompletion [IsNoetherianRing A] [AlgebraicGeometry.LocallyOfFiniteType f]
+    (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent.{u} G) (n : ℕ) :
+    Root.SheafOfModules.IsCoherent.{u} (adicThickeningCompletion A I f G n) :=
   have := hG
   isCoherent_pullback (pullback.fst f (adicThickeningι A I n)) G
 
@@ -222,7 +224,7 @@ finite type `𝒪_X`-module `ℱ` is proper over `A`, then the support of `ℱ|_
 The support of a pullback is the inverse image of the support (Stacks 056J), and a closed subset
 proper over the base stays proper after base change (Stacks 0CYP), applied to the cartesian
 square defining `X₁`. -/
-public lemma hasProperSupport_adicThickeningCompletion_zero [LocallyOfFiniteType f]
+public lemma hasProperSupport_adicThickeningCompletion_zero [AlgebraicGeometry.LocallyOfFiniteType f]
     (G : X.Modules) [G.IsFiniteType] (hG : HasProperSupport f G) :
     HasProperSupport (pullback.snd f (adicThickeningι A I 0))
       (adicThickeningCompletion A I f G 0) := by
@@ -245,7 +247,7 @@ This is the arrow displayed in the remark. That it is an **equivalence**, for `A
 and `I`-adically complete and `f` separated of finite type, is
 `AlgebraicGeometry.isEquivalence_adicThickeningCompletionFunctor`. -/
 public def adicThickeningCompletionFunctor (A : Type u) [CommRing A] [IsNoetherianRing A]
-    (I : Ideal A) {X : Scheme.{u}} (f : X ⟶ Spec (.of A)) [LocallyOfFiniteType f] :
+    (I : Ideal A) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.LocallyOfFiniteType f] :
     Stacks.Algebraization.CoherentModulesProperOver f ⥤ AdicCoherentModuleSystem A I f where
   obj F :=
     { obj := adicThickeningCompletion A I f F.obj.obj
@@ -256,7 +258,7 @@ public def adicThickeningCompletionFunctor (A : Type u) [CommRing A] [IsNoetheri
         hasProperSupport_adicThickeningCompletion_zero A I f F.obj.obj F.property }
   map φ :=
     { app := fun n =>
-        (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map φ.hom.hom
+        (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map φ.hom.hom
       comm := fun n => (adicThickeningCompletionNatIso A I f n).hom.naturality φ.hom.hom }
   map_id _ :=
     AdicCoherentModuleSystem.Hom.ext (funext fun _ => CategoryTheory.Functor.map_id _ _)
@@ -274,10 +276,10 @@ the remark with the support conditions omitted.
 
 The companion statement on the other side of the arrow — that the support of any coherent
 `𝒪_X`-module is then proper over `A` — is `Stacks.Algebraization.hasProperSupport_of_isProper`. -/
-public lemma hasProperSupport_of_isProper_adicBaseChange [IsProper f] (n : ℕ)
-    (F : (adicBaseChange A I f n).Modules) (hF : _root_.SheafOfModules.IsCoherent.{u} F) :
+public lemma hasProperSupport_of_isProper_adicBaseChange [AlgebraicGeometry.IsProper f] (n : ℕ)
+    (F : (adicBaseChange A I f n).Modules) (hF : Root.SheafOfModules.IsCoherent.{u} F) :
     HasProperSupport (pullback.snd f (adicThickeningι A I n)) F :=
-  have : IsProper (pullback.snd f (adicThickeningι A I n)) :=
+  have : AlgebraicGeometry.IsProper (pullback.snd f (adicThickeningι A I n)) :=
     isProper_pullback_snd_adicThickeningι A I f n
   have : F.IsFiniteType := hF.isFiniteType
   hasProperSupport_of_isProper (pullback.snd f (adicThickeningι A I n)) F
@@ -285,11 +287,11 @@ public lemma hasProperSupport_of_isProper_adicBaseChange [IsProper f] (n : ℕ)
 /-- **The systems of Stacks 088F over a proper base.** For a proper `f`, coherence and the
 transition isomorphisms alone — clauses (1) and (2) — produce a system: clause (3) holds
 automatically by `hasProperSupport_of_isProper_adicBaseChange`. -/
-public def AdicCoherentModuleSystem.ofIsProper [IsProper f]
+public def AdicCoherentModuleSystem.ofIsProper [AlgebraicGeometry.IsProper f]
     (obj : ∀ n : ℕ, (adicBaseChange A I f n).Modules)
-    (isCoherent : ∀ n : ℕ, _root_.SheafOfModules.IsCoherent.{u} (obj n))
+    (isCoherent : ∀ n : ℕ, Root.SheafOfModules.IsCoherent.{u} (obj n))
     (transitionIso : ∀ n : ℕ,
-      (Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).obj (obj (n + 1)) ≅ obj n) :
+      (AlgebraicGeometry.Scheme.Modules.pullback (adicBaseChangeSucc A I f n)).obj (obj (n + 1)) ≅ obj n) :
     AdicCoherentModuleSystem A I f where
   obj := obj
   isCoherent := isCoherent
@@ -299,3 +301,4 @@ public def AdicCoherentModuleSystem.ofIsProper [IsProper f]
 end AlgebraicGeometry
 
 end
+end Stacks

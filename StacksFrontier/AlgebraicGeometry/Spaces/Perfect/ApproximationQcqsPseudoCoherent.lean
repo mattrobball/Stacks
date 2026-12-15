@@ -22,6 +22,7 @@ approximated above `m` by a bounded complex, and finitely many such charts cover
   on a quasi-compact algebraic space.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
 attribute [local instance] AlgebraicGeometry.Space.sliceToChartModules_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,9 +33,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u'
 
@@ -42,10 +44,10 @@ universe u'
 a retract of a finite free module on the chart space, in the spelling of
 `AlgebraicGeometry.Space.HasStrictlyPerfectModel`. -/
 private theorem isRetractOfFiniteFree_sliceToChartModules_aux {B : BigFppfSite.{u'}}
-    {S : Scheme.{u'}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+    {S : AlgebraicGeometry.Scheme.{u'}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (V : SmallEtale B S hS X.obj) (M : SheafOfModules.{u'} ((structureRingSheaf B S hS X).over V))
     (hM : IsDirectSummandOfFiniteFree ((structureRingSheaf B S hS X).over V) M) :
-    IsRetractOfFiniteFree (SheafOfModules.unit
+    CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit
       (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V)))
       ((sliceToChartModules V).obj M) := by
   let Fr := chartModuleSliceReindex B S hS X V
@@ -59,9 +61,9 @@ private theorem isRetractOfFiniteFree_sliceToChartModules_aux {B : BigFppfSite.{
       (ULift.{u'} (Fin n)) ≅ ⨁ fun _ : Fin n => O₁ :=
     (Sigma.reindex Equiv.ulift.symm (fun _ : ULift.{u'} (Fin n) => O₁)).symm ≪≫
       (biproduct.isoCoproduct _).symm
-  have hret : IsRetractOfFiniteFree O₁ M :=
+  have hret : CategoryTheory.IsRetractOfFiniteFree O₁ M :=
     ⟨n, i ≫ eb.hom, eb.inv ≫ r, by simp [hir]⟩
-  exact IsRetractOfFiniteFree.map (F := Fr)
+  exact CategoryTheory.IsRetractOfFiniteFree.map (F := Fr)
     ((chartModuleRestrictionSliceIso B S hS X V).symm.app
         (SheafOfModules.unit (structureRingSheaf B S hS X)) ≪≫
       modulePullbackUnitIso B S hS (chartToSpace B S hS X V)) hret
@@ -72,7 +74,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 every chart**, read on the chart spaces: the converse of
 `AlgebraicGeometry.Space.isPseudoCoherentFrom_of_chart_approximation`. -/
 private theorem exists_chart_approximation_of_isPseudoCoherentFrom_aux {B : BigFppfSite.{u'}}
-    {S : Scheme.{u'}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+    {S : AlgebraicGeometry.Scheme.{u'}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
     (E : DerivedCategory (SheafOfModules.{u'} (ringedToposStructureRingSheaf B S hS X))) (m : ℤ)
     (hE : RingedSite.IsPseudoCoherentFrom (smallEtaleRingedSite B S hS X.obj X.property) E m)
     (U : SmallEtale B S hS X.obj) :
@@ -80,7 +82,7 @@ private theorem exists_chart_approximation_of_isPseudoCoherentFrom_aux {B : BigF
       ∀ ⦃V : SmallEtale B S hS X.obj⦄ (g : V ⟶ U), R g →
         ∃ P : CochainComplex (SheafOfModules.{u'}
             (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ,
-          (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit
+          (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit
             (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) (P.X j)) ∧
           (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
           ∃ φ : (DerivedCategory.Q).obj P ⟶
@@ -136,8 +138,8 @@ private theorem exists_chart_approximation_of_isPseudoCoherentFrom_aux {B : BigF
     (Fr'.mapDerivedCategoryFactors.app P₀).inv ≫ Fr'.mapDerivedCategory.map β ≫ eT.hom
   have hA : DerivedCategory.ApproximatesFrom (Fr'.mapDerivedCategory.map β) m :=
     ⟨fun j hj ↦ have := hβi j hj
-      (Fr'.isIso_homologyFunctor_map_mapDerivedCategory_map_iff β j).2 (Functor.map_isIso Fr' _),
-      (RingedSite.epi_map_iff_of_natIso (Fr'.mapDerivedCategoryHomologyIso m) β).2
+      ((CategoryTheory.Functor.isIso_homologyFunctor_map_mapDerivedCategory_map_iff Fr' β j)).2 (Functor.map_isIso Fr' _),
+      (RingedSite.epi_map_iff_of_natIso ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso Fr' m)) β).2
         (Fr'.map_epi _)⟩
   have hφ : DerivedCategory.ApproximatesFrom φ m :=
     (DerivedCategory.approximatesFrom_iso_comp_iff
@@ -159,18 +161,19 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A sheaf of modules restricting to zero on the slice at a chart `V` has empty support over the
 image of `V`. -/
@@ -182,7 +185,7 @@ theorem supportOfSheaf_inter_range_eq_empty_of_isZero_over (X : AlgebraicSpaces 
   have h0 : IsZero ((etaleModulePullback B S hS (chartToSpace B S hS X V)
       (isEtale_chartToSpace B S hS X V)).obj M) := by
     refine (isZero_etaleModulePullback_chartToSpace_iff B S hS X V M).2 fun W g => ?_
-    have hz := (SheafOfModules.evaluation _ (op (Over.mk g))).map_isZero hM
+    have hz := (_root_.SheafOfModules.evaluation _ (op (Over.mk g))).map_isZero hM
     exact ModuleCat.subsingleton_of_isZero hz
   have hempty := (supportOfSheaf_eq_empty_iff_isZero B S hS (chartSpace B S hS X V) _).2 h0
   rw [supportOfSheaf_chartToSpace] at hempty
@@ -270,7 +273,7 @@ theorem exists_chart_approximation_of_isPseudoCoherentFrom {X : AlgebraicSpaces 
       ∀ ⦃V : SmallEtale B S hS X.obj⦄ (g : V ⟶ U), R g →
         ∃ P : CochainComplex (SheafOfModules.{u}
             (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ,
-          (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit
+          (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit
             (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) (P.X j)) ∧
           (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
           ∃ φ : (DerivedCategory.Q).obj P ⟶
@@ -281,7 +284,7 @@ theorem exists_chart_approximation_of_isPseudoCoherentFrom {X : AlgebraicSpaces 
 
 /-- Composing an approximation from `m` with an isomorphism of the target is an approximation
 from `m`. -/
-theorem _root_.DerivedCategory.ApproximatesFrom.comp_iso {C : Type*} [Category* C] [Abelian C]
+theorem _root_.Stacks.DerivedCategory.ApproximatesFrom.comp_iso {C : Type*} [Category* C] [Abelian C]
     [HasDerivedCategory C] {P K K' : DerivedCategory C} (φ : P ⟶ K) (e : K ≅ K') (m : ℤ)
     (h : DerivedCategory.ApproximatesFrom φ m) :
     DerivedCategory.ApproximatesFrom (φ ≫ e.hom) m := by
@@ -304,7 +307,7 @@ theorem isPseudoCoherentFrom_etaleRestrict {X Y : AlgebraicSpaces B S hS} (f : X
   obtain ⟨R', hR', happ⟩ := exists_chart_approximation_of_isPseudoCoherentFrom B S hS E m hE U'
   refine ⟨fun V _ => ∃ P : CochainComplex (SheafOfModules.{u}
       (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ,
-    (∀ j, IsRetractOfFiniteFree (SheafOfModules.unit
+    (∀ j, CategoryTheory.IsRetractOfFiniteFree (SheafOfModules.unit
       (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) (P.X j)) ∧
     (∃ a b : ℤ, P.IsStrictlyGE a ∧ P.IsStrictlyLE b) ∧
     ∃ φ : (DerivedCategory.Q).obj P ⟶ (smallEtaleDerivedModulePullback B S hS
@@ -337,9 +340,10 @@ theorem isPseudoCoherentFrom_etaleRestrict {X Y : AlgebraicSpaces B S hS} (f : X
     obtain ⟨h1, h2⟩ := DerivedCategory.ApproximatesFrom.comp_iso φ e m ⟨hiso, hepi⟩
     exact ⟨P, hP, hb, φ ≫ e.hom, h1, h2⟩
   · refine ⟨(BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y.obj).map m') w', ?_⟩
-    rw [← hw', Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [← hw', Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

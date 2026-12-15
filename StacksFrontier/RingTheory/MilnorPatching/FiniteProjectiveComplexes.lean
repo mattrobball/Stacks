@@ -46,7 +46,8 @@ This is the complex-level step in the proof of Stacks Tag 0DL7, where it is appl
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits ModuleGlueing
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits ModuleGlueing
 
 universe u
 
@@ -300,3 +301,4 @@ theorem patchedComplexExtendScalarsIso_compatible (n : ℤ) :
 end Complex
 
 end MilnorPatching
+end Stacks

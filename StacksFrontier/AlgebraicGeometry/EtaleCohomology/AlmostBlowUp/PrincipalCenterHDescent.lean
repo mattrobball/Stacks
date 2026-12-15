@@ -97,37 +97,39 @@ step as in the proof of Stacks 0EV8.
 * [Stacks Project, Tag 0F16](https://stacks.math.columbia.edu/tag/0F16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- Precomposing the modification of an almost blowup square with an isomorphism gives again an
 almost blowup square with the same centre. -/
-theorem isAlmostBlowUpSquare_isIso_comp {X X' X'' : Scheme.{u}} (I : X.IdealSheafData)
+theorem isAlmostBlowUpSquare_isIso_comp {X X' X'' : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     {b : X' ⟶ X} (h : IsAlmostBlowUpSquare I b) (g : X'' ⟶ X') [IsIso g] :
     IsAlmostBlowUpSquare I (g ≫ b) := by
   refine ⟨h.center_finitePresentation, ?_, ?_, ?_, ?_⟩
-  · rw [Scheme.IdealSheafData.comap_comp]
+  · rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     exact Stacks.Divisors.isLocallyPrincipal_comap g (I.comap b) h.exceptional_locallyPrincipal
-  · have : IsProper b := h.proper
+  · have : AlgebraicGeometry.IsProper b := h.proper
     infer_instance
   · refine FinitePresentation.mk ?_ ?_ ?_
-    · have : LocallyOfFinitePresentation b := h.finitePresentation.locallyOfFinitePresentation
+    · have : AlgebraicGeometry.LocallyOfFinitePresentation b := h.finitePresentation.locallyOfFinitePresentation
       infer_instance
-    · have : QuasiCompact b := h.finitePresentation.quasiCompact
+    · have : AlgebraicGeometry.QuasiCompact b := h.finitePresentation.quasiCompact
       infer_instance
-    · have : QuasiSeparated b := h.finitePresentation.quasiSeparated
+    · have : AlgebraicGeometry.QuasiSeparated b := h.finitePresentation.quasiSeparated
       infer_instance
   · let E : Set X' := ((I.comap b).support : Set X')
     have hEclosed : IsClosed E := (I.comap b).support.isClosed
     have hsupp : ((I.comap (g ≫ b)).support : Set X'') = g.base ⁻¹' E := by
-      rw [Scheme.IdealSheafData.comap_comp, Scheme.IdealSheafData.support_comap]
+      rw [AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
       rfl
     have hmap : (supportedSectionsIdeal ((I.comap (g ≫ b)).support : Set X'')).map g =
         supportedSectionsIdeal E := by
@@ -157,29 +159,29 @@ two are not interchangeable as they stand: this one asks for isomorphisms in the
 `Spec(A)`, that one factors the condition through `IsOneGeneratorAlmostBlowUpModel`'s
 `IsModelPairOverBase`, which asks for three isomorphisms of schemes and two commuting squares,
 and neither module reaches the other. Identifying them would need a bridge lemma. -/
-def IsPrincipalCenterModelPair {X X' Z : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) : Prop :=
+def IsPrincipalCenterModelPair {X X' Z : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) : Prop :=
   ∃ (A : Type u) (hA : CommRing A),
     letI := hA
     ∃ (f : A) (J : Ideal A), J.FG ∧ (∃ n : ℕ, ∀ x ∈ J, f ^ n * x = 0) ∧
-      ∃ iX : X ≅ Spec (.of A),
+      ∃ iX : X ≅ AlgebraicGeometry.Spec (.of A),
         Nonempty (Over.mk (b ≫ iX.hom) ≅
-            Over.mk (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))) ∧
+            Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))) ∧
           Nonempty (Over.mk (z ≫ iX.hom) ≅
-            Over.mk (Scheme.IdealSheafData.ofIdealTop
-              (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι)
+            Over.mk (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+              (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι)
 
 /-- The model pair of More on Flatness, Example 0EVG has the shape of that example. -/
 theorem isPrincipalCenterModelPair_model (A : Type u) [CommRing A] (f : A) (J : Ideal A)
     (hJ : J.FG) (hann : ∃ n : ℕ, ∀ x ∈ J, f ^ n * x = 0) :
-    IsPrincipalCenterModelPair (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
-      (Scheme.IdealSheafData.ofIdealTop
-        (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι := by
+    IsPrincipalCenterModelPair (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J)))
+      (AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+        (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))).subschemeι := by
   refine ⟨A, inferInstance, f, J, hJ, hann, Iso.refl _, ⟨?_⟩, ⟨?_⟩⟩
   · exact Over.isoMk (Iso.refl _) (by simp)
   · exact Over.isoMk (Iso.refl _) (by simp)
 
 /-- An isomorphism `b ≫ i ≅ m` in the slice over the target of `i` gives a pullback square. -/
-private theorem isPullback_of_overIso {X Y P Q : Scheme.{u}} (i : X ⟶ Y) [IsIso i] {b : P ⟶ X}
+private theorem isPullback_of_overIso {X Y P Q : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y) [IsIso i] {b : P ⟶ X}
     {m : Q ⟶ Y} (e : Over.mk (b ≫ i) ≅ Over.mk m) : IsPullback b e.hom.left i m :=
   have : IsIso e.hom.left := (Over.forget Y).map_isIso e.hom
   IsPullback.of_vert_isIso ⟨(Over.w e.hom).symm⟩
@@ -190,15 +192,15 @@ the centre of an almost blowup square.
 By Stacks 0EVG the model pair is one; an almost blowup square stays one after the base change
 along the isomorphism of bases (Stacks 0EV7), and then after precomposing the modification with
 an isomorphism over the base. -/
-theorem exists_isAlmostBlowUpSquare_of_isPrincipalCenterModelPair {X X' Z : Scheme.{u}}
+theorem exists_isAlmostBlowUpSquare_of_isPrincipalCenterModelPair {X X' Z : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (h : IsPrincipalCenterModelPair b z) :
     ∃ I : X.IdealSheafData,
       IsAlmostBlowUpSquare I b ∧ Nonempty (Over.mk z ≅ Over.mk I.subschemeι) := by
   obtain ⟨A, hA, f, J, hJfg, hann, iX, ⟨eb⟩, ⟨ez⟩⟩ := h
   let := hA
-  set Im : (Spec (.of A)).IdealSheafData := Scheme.IdealSheafData.ofIdealTop
-    (Ideal.map (Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))
-  set bm := Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
+  set Im : (AlgebraicGeometry.Spec (.of A)).IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop
+    (Ideal.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom (Ideal.span {f}))
+  set bm := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J))
   have hmodel : IsAlmostBlowUpSquare Im bm :=
     isAlmostBlowUpSquare_quotient_of_pow_mul_eq_zero A f J hJfg hann
   have hpb := isPullback_of_overIso iX.hom eb
@@ -215,7 +217,7 @@ theorem exists_isAlmostBlowUpSquare_of_isPrincipalCenterModelPair {X X' Z : Sche
     let ec : Over.mk (Im.comap iX.hom).subschemeι ≅
         Over.mk (pullback.fst iX.hom Im.subschemeι) :=
       Over.isoMk (Im.comapIso iX.hom)
-        (by simp [Scheme.IdealSheafData.comapIso_hom_fst Im iX.hom])
+        (by simp [AlgebraicGeometry.Scheme.IdealSheafData.comapIso_hom_fst Im iX.hom])
     exact ⟨ez' ≪≫ ec.symm⟩
 
 /-- **Stacks 0EWR, the "only if" direction for the almost blow up squares of More on Flatness,
@@ -231,7 +233,7 @@ The squares named by the source are almost blow up squares, by Stacks 0EVG trans
 isomorphism recognizing the shape, so this is Stacks 0EWN. -/
 @[stacks 0EWR "only if, for the almost blow up squares of More on Flatness, Example 0EVG"]
 theorem isCSquareIso_of_essImage_principalCenterModelPair_bigH
-    (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (O : Sheaf (BigHOver.topology B S hS) CommRingCat.{r})
     {J' : GrothendieckTopology (BigHOver B S hS)} (hJ : J' ≤ BigHOver.topology B S hS)
     [HasSheafify (BigHOver.topology B S hS) AddCommGrpCat.{v}]
@@ -266,3 +268,4 @@ theorem isCSquareIso_of_essImage_principalCenterModelPair_bigH
 end AlgebraicGeometry
 
 end
+end Stacks

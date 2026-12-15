@@ -52,7 +52,8 @@ definitionally these ones.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 
 universe u v w
 
@@ -62,7 +63,7 @@ namespace Deformation.Artin
 
 section SiteBaseMap
 
-variable {A C : Type u} [CommRing A] [CommRing C] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable {A C : Type u} [CommRing A] [CommRing C] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (toSC : Spec (.of C) ⟶ S)
 
 /-- The ring map `A[M] ⟶ C[N]` of trivial square-zero extensions determined by a ring map
@@ -74,7 +75,7 @@ public def IsSiteSquareZeroBaseMap (f : A →+* C)
     (g : squareZeroOver C B S hS toSC N ⟶ squareZeroOver A B S hS toS M) : Prop :=
   ∃ e : TrivSqZeroExt A M.obj →+* TrivSqZeroExt C N.obj,
     (∀ z : TrivSqZeroExt A M.obj, e z = (f z.fst, ψ z.snd)) ∧
-      (BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom e)
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom e)
 
 /-- The morphism `Spec C[N] ⟶ Spec A[M]` of a transition of Stacks 07YA is determined by the
 ring map and the semilinear map of coefficients it is built from. -/
@@ -87,7 +88,7 @@ public theorem eq_of_isSiteSquareZeroBaseMap {f : A →+* C}
   obtain ⟨e, he, hge⟩ := hg
   obtain ⟨e', he', hge'⟩ := hg'
   have hee : e = e' := RingHom.ext fun z => (he z).trans (he' z).symm
-  have hgg : (BigFppfOver.toScheme B S hS).map g = (BigFppfOver.toScheme B S hS).map g' := by
+  have hgg : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g = (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g' := by
     rw [hge, hge', hee]
   exact Over.OverMorphism.ext (ObjectProperty.hom_ext _ hgg)
 
@@ -97,9 +98,9 @@ end SiteBaseMap
 
 section LiftsOver
 
-variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable (A : Type u) [CommRing A] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-- Lifts of `x` to `Spec A[M]`, together with their identification with `x` after
@@ -113,16 +114,16 @@ end LiftsOver
 
 section SiteLiftBaseChange
 
-open CategoryTheory.Functor
+open _root_.CategoryTheory.Functor
 
 attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
   CategoryTheory.Functor.Fiber.fiberInclusion
   CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor
 
-variable {A C : Type u} [CommRing A] [CommRing C] (B : BigFppfSite.{u}) (S : Scheme.{u})
+variable {A C : Type u} [CommRing A] [CommRing C] (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u})
   (hS : B.Contains S) (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
   (toSC : Spec (.of C) ⟶ S) (hC : B.Contains (Spec (.of C)))
-  {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x y : X)
+  {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x y : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
   (hy : p.obj y = algebraOver C B S hS toSC hC)
   (φ₀ : y ⟶ x) (f : A →+* C)
@@ -172,7 +173,7 @@ public def IsSiteSquareZeroLiftBaseChange
           ∃ φ : b'.val.right ⟶ a'.val.right,
             p.IsStronglyCartesian g φ ∧ b'.val.hom ≫ φ = φ₀ ≫ a'.val.hom
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (specMap : algebraOver C B S hS toSC hC ⟶ algebraOver A B S hS toS hA)
   (hφ₀ : p.IsHomLift specMap φ₀)
   (g : squareZeroOver C B S hS toSC N ⟶ squareZeroOver A B S hS toS M)
@@ -197,16 +198,16 @@ public def siteSquareZeroLiftBaseChange (a : squareZeroLiftOver A B S hS toS hA 
   have hfac : squareZeroArrow C B S hS toSC hC N ≫ g =
       squareZeroArrow C B S hS toSC hC N ≫ g := rfl
   let xa : p.Fiber (squareZeroOver A B S hS toS M) := ⟨a.val.right, congrArg Under.right a.property⟩
-  let ρ := (Functor.chosenPullbacks p).map g xa
-  have hρ : p.IsStronglyCartesian g ρ := (Functor.chosenPullbacks p).isStronglyCartesian g xa
+  let ρ := (CategoryTheory.Functor.chosenPullbacks p).map g xa
+  have hρ : p.IsStronglyCartesian g ρ := (CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian g xa
   have hhomlift : p.IsHomLift (squareZeroArrow C B S hS toSC hC N)
       (Functor.IsStronglyCartesian.map p g ρ hfac (φ₀ ≫ a.val.hom)) :=
     Functor.IsStronglyCartesian.map_isHomLift p g ρ hfac _
   refine ⟨⟨Under.mk (Functor.IsStronglyCartesian.map p g ρ hfac (φ₀ ≫ a.val.hom)),
-    StructuredArrow.obj_ext _ _ ((Functor.chosenPullbacks p).obj g xa).property ?_⟩,
+    StructuredArrow.obj_ext _ _ ((CategoryTheory.Functor.chosenPullbacks p).obj g xa).property ?_⟩,
     ρ, hρ, Functor.IsStronglyCartesian.fac p g ρ hfac _⟩
   change p.map (Functor.IsStronglyCartesian.map p g ρ hfac (φ₀ ≫ a.val.hom)) ≫
-      eqToHom ((Functor.chosenPullbacks p).obj g xa).property =
+      eqToHom ((CategoryTheory.Functor.chosenPullbacks p).obj g xa).property =
     eqToHom hy ≫ squareZeroArrow C B S hS toSC hC N
   rw [IsHomLift.fac' p (squareZeroArrow C B S hS toSC hC N) _,
     Category.assoc, Category.assoc, eqToHom_trans, eqToHom_refl, Category.comp_id]
@@ -277,7 +278,7 @@ public theorem eq_of_isSiteSquareZeroLiftBaseChange
     refine Functor.IsStronglyCartesian.ext p g₁ φ₂
       (squareZeroArrow C B S hS toSC hC N) ?_
     rw [Category.assoc, hιfac, ← Category.assoc, hc₁, Category.assoc, hwh, hc₂]
-  refine Quotient.sound ⟨Functor.Fiber.isoMk
+  refine Quotient.sound ⟨CategoryTheory.Functor.Fiber.isoMk
     (Under.isoMk ⟨ι, ι', hιι', hι'ι⟩ hunder) ?_⟩
   refine IsHomLift.of_fac' (Under.post p) (𝟙 _) _ b₁.property b₂.property ?_
   apply Under.UnderMorphism.ext
@@ -338,3 +339,4 @@ public def IsSiteInfinitesimalAutomorphismBaseChange
 end SiteLiftBaseChange
 
 end Deformation.Artin
+end Stacks

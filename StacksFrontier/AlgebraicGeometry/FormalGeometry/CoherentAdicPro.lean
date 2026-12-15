@@ -59,7 +59,7 @@ namespace AlgebraicGeometry.Scheme
 
 /-- The category `QCoh(X)` of quasi-coherent modules on a scheme, as the full subcategory of
 `X.Modules` on the quasi-coherent objects. -/
-public abbrev QuasicoherentModules (X : Scheme.{u}) :=
+public abbrev _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentModules (X : Scheme.{u}) :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory
 
 end AlgebraicGeometry.Scheme
@@ -179,7 +179,7 @@ lemma idealPowerMultiple_le_comap {X : Scheme.{u}} (I : X.IdealSheafData) (n : �
     {M N : X.Modules} (f : M ⟶ N) (Q : N.Submodule)
     (hq : Stacks.Algebraization.idealPowerMultiple I n N ≤ Q) :
     Stacks.Algebraization.idealPowerMultiple I n M ≤
-      _root_.AlgebraicGeometry.sheafSubmoduleComap f Q := by
+      AlgebraicGeometry.sheafSubmoduleComap f Q := by
   apply (Stacks.Algebraization.idealPowerMultiple_le_iff I n M _).2
   intro U
   let J := I.ideal U ^ n
@@ -202,9 +202,9 @@ lemma idealPowerMultiple_le_comap {X : Scheme.{u}} (I : X.IdealSheafData) (n : �
 /-- A coherent adic system, regarded termwise as a diagram of quasi-coherent modules. -/
 public noncomputable def quasicoherentDiagram {X : Scheme.{u}} {I : X.IdealSheafData}
     (F : CoherentAdicSystems I) :
-    ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X :=
+    ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X :=
   ObjectProperty.lift _ F.obj (fun n => by
-    let : (F.obj.obj n).IsCoherent := F.property.1 n.unop
+    let : (Root.SheafOfModules.IsCoherent (F.obj.obj n)) := F.property.1 n.unop
     exact isQuasicoherent_of_isCoherent (F.obj.obj n))
 
 /-- The forgetful functor on coherent adic systems, valued in inverse diagrams
@@ -212,7 +212,7 @@ of quasi-coherent modules. -/
 public noncomputable def quasicoherentDiagramFunctor
     (X : Scheme.{u}) (I : X.IdealSheafData) :
     CoherentAdicSystems I ⥤
-      (ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X) where
+      (ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X) where
   obj F := quasicoherentDiagram F
   map f :=
     { app := fun n => ObjectProperty.homMk (f.hom.app n)
@@ -242,22 +242,22 @@ public noncomputable def adicIndexEquivalence :
 private noncomputable def adicDiagramBeforeShrink
     {X : Scheme.{u}} {I : X.IdealSheafData}
     (F : CoherentAdicSystems I) :
-    ℕᵒᵖᵒᵖ ⥤ (Scheme.QuasicoherentModules X)ᵒᵖ :=
-  (Functor.opUnopEquiv (ℕᵒᵖ) (Scheme.QuasicoherentModules X)).functor.obj
+    ℕᵒᵖᵒᵖ ⥤ (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ :=
+  (Functor.opUnopEquiv (ℕᵒᵖ) (AlgebraicGeometry.Scheme.QuasicoherentModules X)).functor.obj
     ((quasicoherentDiagramFunctor X I).op.obj (op F))
 
 private noncomputable def adicDiagramMap
     {X : Scheme.{u}} {I : X.IdealSheafData}
     {F G : CoherentAdicSystems I} (f : F ⟶ G) :
     adicDiagramBeforeShrink G ⟶ adicDiagramBeforeShrink F :=
-  (Functor.opUnopEquiv (ℕᵒᵖ) (Scheme.QuasicoherentModules X)).functor.map
+  (Functor.opUnopEquiv (ℕᵒᵖ) (AlgebraicGeometry.Scheme.QuasicoherentModules X)).functor.map
     ((quasicoherentDiagramFunctor X I).map f).op
 
 private noncomputable def adicProDiagram
     {X : Scheme.{u}} {I : X.IdealSheafData}
     (F : CoherentAdicSystems I) :
     ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)) ⥤
-      (Scheme.QuasicoherentModules X)ᵒᵖ :=
+      (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ :=
   adicIndexEquivalence.{u}.inverse ⋙ adicDiagramBeforeShrink F
 
 private noncomputable def adicProDiagramMap
@@ -367,7 +367,7 @@ private theorem factor_through_adic_transition_of_annihilated
   let incl : Pobj ⟶ F.obj.obj (op (k + 1)) := ⟨P.ι.val⟩
   have hQ : Stacks.Algebraization.idealPowerMultiple I (k + 1) (G.obj.obj (op n)) ≤ Q := by
     rw [hN]
-  have hP : P ≤ _root_.AlgebraicGeometry.sheafSubmoduleComap f Q :=
+  have hP : P ≤ AlgebraicGeometry.sheafSubmoduleComap f Q :=
     idealPowerMultiple_le_comap I (k + 1) f Q hQ
   have hz : incl ≫ f = 0 := by
     apply SheafOfModules.hom_ext
@@ -494,7 +494,7 @@ private noncomputable def stageMapFromProRepresentative
 public noncomputable def coherentAdicToPro
     (X : Scheme.{u}) (I : X.IdealSheafData) :
     CoherentAdicSystems I ⥤
-      (Ind (Scheme.QuasicoherentModules X)ᵒᵖ)ᵒᵖ := by
+      (Ind (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ)ᵒᵖ := by
   let e : ℕᵒᵖᵒᵖ ≌ ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)) :=
     (Shrink.equivalence.{u} (ℕᵒᵖᵒᵖ)).trans
       (ShrinkHoms.equivalence.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))
@@ -1121,9 +1121,9 @@ private theorem coherentAdicToPro_map_injective
     [IsFiltered.{u, u} (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))]
     {F G : CoherentAdicSystems I} {f g : F ⟶ G}
     (h : (coherentAdicToPro X I).map f = (coherentAdicToPro X I).map g) : f = g := by
-  have hu : (Ind.lim (C := (Scheme.QuasicoherentModules X)ᵒᵖ)
+  have hu : (Ind.lim (C := (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ)
       (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))).map (adicProDiagramMap f) =
-      (Ind.lim (C := (Scheme.QuasicoherentModules X)ᵒᵖ)
+      (Ind.lim (C := (AlgebraicGeometry.Scheme.QuasicoherentModules X)ᵒᵖ)
       (ShrinkHoms.{u} (Shrink.{u} (ℕᵒᵖᵒᵖ)))).map (adicProDiagramMap g) :=
     congrArg Quiver.Hom.unop h
   have hd := indLim_map_injective_of_mono

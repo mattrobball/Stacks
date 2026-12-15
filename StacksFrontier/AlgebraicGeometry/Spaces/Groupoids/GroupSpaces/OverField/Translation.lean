@@ -28,14 +28,16 @@ the base change `h_A × G`, which are isomorphisms of presheaves.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space.GroupOverField
+open scoped _root_.AlgebraicGeometry
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
 
 /-- The terminal presheaf on the big fppf site of `S`, represented by the terminal object. -/
 noncomputable def isTerminalTop : IsTerminal (yoneda.obj (⊤_ (BigFppfOver C S hS))) :=
@@ -157,3 +159,4 @@ theorem comp_leftTrans_hom {A : BigFppfOver C S hS} (t : yoneda.obj A ⟶ G.obj.
   apply prod.hom_ext <;> simp [leftTrans, comp_mul']
 
 end AlgebraicGeometry.Space.GroupOverField
+end Stacks

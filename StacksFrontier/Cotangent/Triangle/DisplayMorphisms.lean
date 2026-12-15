@@ -92,14 +92,16 @@ between them always lie in a common universe. The scalar structures are those of
   cotangent complex.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -185,3 +187,4 @@ theorem cotangentComplexBaseRingMap_differential (n : ℕ)
 end CommAlgCat
 
 end
+end Stacks

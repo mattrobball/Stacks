@@ -107,6 +107,7 @@ model of `A_h`.
 * [Stacks Project, Tag 0573](https://stacks.math.columbia.edu/tag/0573)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -201,6 +202,7 @@ theorem injective_bigPhi_of_ringEquiv {R S : Type u} [CommRing R] [CommRing S] (
     (by simpa using hf)
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- The cokernel of multiplication by a finite family `g` in `B`, as a `B`-module. Its
 scheme-theoretic meaning is the structure sheaf of the scheme-theoretic closure of
@@ -438,3 +440,4 @@ end BaseChange
 end Algebra
 
 end
+end Stacks

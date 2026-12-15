@@ -82,17 +82,19 @@ lacks.
 * [Stacks Project, Tag 0ACK](https://stacks.math.columbia.edu/tag/0ACK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Transport of the point set along an isomorphism -/
 
@@ -160,14 +162,14 @@ theorem discreteTopology_points_fieldFibre_of_finite_of_isDecent
     DiscreteTopology (points B S hS (fieldFibre B S hS f p)) := by
   have hZ : IsAlgebraicSpace B S hS (yoneda.obj p.siteObject) :=
     isAlgebraicSpace_yoneda B S hS p.siteObject
-  have hflip : IsAlgebraicSpace B S hS (pullback (fieldMorphism B S hS Y p) f) :=
+  have hflip : IsAlgebraicSpace B S hS (Limits.pullback (fieldMorphism B S hS Y p) f) :=
     isAlgebraicSpace_pullback B S hS (fieldMorphism B S hS Y p) f hZ hX hY
   have hk : Subsingleton ((BigFppfOver.toScheme B S hS).obj p.siteObject) :=
     subsingleton_toScheme_siteObject B S hS Y p
   have hgft : IsLocallyOfFiniteType B S hS (pullback.fst (fieldMorphism B S hS Y p) f) :=
     IsLocallyOfFiniteType.of_isPullback B S hS
       (IsPullback.of_hasPullback (fieldMorphism B S hS Y p) f) hX hY hft
-  have hfin : Finite (points B S hS (pullback (fieldMorphism B S hS Y p) f)) := by
+  have hfin : Finite (points B S hS (Limits.pullback (fieldMorphism B S hS Y p) f)) := by
     have : Finite (points B S hS (fieldFibre B S hS f p)) := Set.finite_univ_iff.mp hfinite
     exact Finite.of_injective _
       (bijective_pointsMap_of_isIso B S hS
@@ -205,3 +207,4 @@ theorem dimension_fieldFibre_eq_zero_iff_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -88,7 +88,7 @@ curve over `k`, every `k`-derivation of `Γ(X, U)_P` extends to the integral clo
 in its total ring of fractions, for any `k`-algebra structure on `Γ(X, U)` agreeing with the
 structure morphism. -/
 public theorem exists_extend_integralClosure_localization_of_hasAtWorstNodalSingularities
-    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
@@ -117,7 +117,7 @@ public theorem exists_extend_integralClosure_localization_of_hasAtWorstNodalSing
     hreg | hnode
   · exact Or.inl (IsRegularLocalRing.of_ringEquiv e)
   · let : Algebra k (X.presheaf.stalk x) :=
-      (fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
+      (AlgebraicGeometry.fieldToStalk (X ↘ Spec (.of k)) x).hom.toAlgebra
     exact Or.inr (isNodalAlgebra_of_ringEquiv k k e
       (((isNode_tfae_of_isClosed k X hdim x hnode.1).out 1 2).mp hnode))
 
@@ -127,7 +127,7 @@ in its total ring of fractions, where `Γ(X, U)` is a `k`-algebra through the st
 morphism. -/
 public theorem
     exists_extend_integralClosure_localization_structMapLE_of_hasAtWorstNodalSingularities
-    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [IsReduced X]
+    (k : Type u) [Field k] [IsAlgClosed k] (X : Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)

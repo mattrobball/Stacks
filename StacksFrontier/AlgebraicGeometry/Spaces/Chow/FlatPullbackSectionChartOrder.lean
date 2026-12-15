@@ -29,22 +29,24 @@ to nonzerodivisors. No flatness of `f` is assumed.
 * [Stacks Project, Tag 0EPR](https://stacks.math.columbia.edu/tag/0EPR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite IsLocalRing
+open _root_.CategoryTheory Opposite _root_.IsLocalRing
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicFunctionAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
     (hXdec : IsDecentSpace B S hS X.obj) (hXint : IsIntegralSpace B S hS X.obj)
-    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : Scheme.{u} ↦ IsLocallyNoetherian W))
+    (hXN : HasEtaleLocalProperty B S hS X.obj (fun W : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian W))
 
 include hXdec hXint hXN in
 /-- **The order of vanishing of a pulled-back meromorphic section on a chart diagram.** Let
@@ -68,7 +70,7 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_ordTotalFracInt_ma
     (s : MeromorphicSection.{u, u} B S hS Y.obj Y.property L)
     (hs : IsRegularMeromorphicSection.{u, u} B S hS Y.obj Y.property L s)
     (d : ChartDiagram B S hS X.obj Y.obj f.hom)
-    (hU : IsAffine (chartScheme d.U)) (hV : IsAffine (chartScheme d.V))
+    (hU : AlgebraicGeometry.IsAffine (chartScheme d.U)) (hV : AlgebraicGeometry.IsAffine (chartScheme d.V))
     (e : (W : SmallEtale B S hS Y.obj) → (W ⟶ d.V) → L.val.obj (op W))
     (hecompat : ∀ (W W' : SmallEtale B S hS Y.obj) (k : W ⟶ d.V) (g : W' ⟶ W),
       (L.val.map g.op).hom (e W k) = e W' (g ≫ k))
@@ -163,3 +165,4 @@ theorem orderOfVanishingSection_pullbackMeromorphicSection_eq_ordTotalFracInt_ma
 end AlgebraicGeometry.Space
 
 end
+end Stacks

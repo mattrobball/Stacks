@@ -48,14 +48,16 @@ which is unramifiedness at `x` by
 * [Stacks Project, Tag 0B2G](https://stacks.math.columbia.edu/tag/0B2G)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory _root_.IsLocalRing
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section DoubleDualNumber
 
@@ -71,12 +73,12 @@ def secondDualNumberEmbedding : DualNumber κ →ₐ[κ] DoubleDualNumber κ :=
 
 /-- The structure morphism `Spec κ[ε₁, ε₂] ⟶ Spec κ`. -/
 noncomputable def doubleDualNumberToBase :
-    Spec (.of (DoubleDualNumber κ)) ⟶ Spec (.of κ) :=
-  Spec.map (CommRingCat.ofHom (algebraMap κ (DoubleDualNumber κ)))
+    AlgebraicGeometry.Spec (.of (DoubleDualNumber κ)) ⟶ AlgebraicGeometry.Spec (.of κ) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ (DoubleDualNumber κ)))
 
 /-- The closed point `Spec κ ⟶ Spec κ[ε]`. -/
-noncomputable def dualNumberClosedPointOf : Spec (.of κ) ⟶ Spec (.of (DualNumber κ)) :=
-  Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ))
+noncomputable def dualNumberClosedPointOf : AlgebraicGeometry.Spec (.of κ) ⟶ AlgebraicGeometry.Spec (.of (DualNumber κ)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (TrivSqZeroExt.fstHom κ κ κ))
 
 /-- The ring `κ[ε₁, ε₂]` is a local ring. -/
 instance : IsLocalRing (DoubleDualNumber κ) :=
@@ -88,20 +90,20 @@ instance : IsLocalRing (DoubleDualNumber κ) :=
 
 variable {κ}
 
-private lemma specToEquiv_comp {X : Scheme.{u}} {R R' : CommRingCat.{u}} [IsLocalRing R]
-    [IsLocalRing R'] (g : Spec R ⟶ X) (φ : R ⟶ R') [IsLocalHom φ.hom] :
-    SpecToEquivOfLocalRing X R' (Spec.map φ ≫ g) =
-      ⟨g (closedPoint R), Scheme.stalkClosedPointTo g ≫ φ, inferInstance⟩ := by
-  conv_lhs => rw [← Scheme.Spec_stalkClosedPointTo_fromSpecStalk g]
-  rw [← Category.assoc, ← Spec.map_comp]
-  exact (SpecToEquivOfLocalRing X R').apply_symm_apply ⟨_, _, inferInstance⟩
+private lemma specToEquiv_comp {X : AlgebraicGeometry.Scheme.{u}} {R R' : CommRingCat.{u}} [IsLocalRing R]
+    [IsLocalRing R'] (g : AlgebraicGeometry.Spec R ⟶ X) (φ : R ⟶ R') [IsLocalHom φ.hom] :
+    AlgebraicGeometry.SpecToEquivOfLocalRing X R' (AlgebraicGeometry.Spec.map φ ≫ g) =
+      ⟨g (closedPoint R), AlgebraicGeometry.Scheme.stalkClosedPointTo g ≫ φ, inferInstance⟩ := by
+  conv_lhs => rw [← AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk g]
+  rw [← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
+  exact (AlgebraicGeometry.SpecToEquivOfLocalRing X R').apply_symm_apply ⟨_, _, inferInstance⟩
 
 /-- **A morphism out of `Spec κ[ε₁, ε₂]` is determined by its restrictions along the two
 inclusions of `Spec κ[ε]`.** The ring `κ[ε₁, ε₂]` is local and embeds into `κ[ε] × κ[ε]` by the two
 projections, and a morphism out of the spectrum of a local ring is a point together with a local
 homomorphism out of its stalk. -/
-theorem spec_doubleDualNumber_hom_ext {X : Scheme.{u}}
-    {g₁ g₂ : Spec (.of (DoubleDualNumber κ)) ⟶ X}
+theorem spec_doubleDualNumber_hom_ext {X : AlgebraicGeometry.Scheme.{u}}
+    {g₁ g₂ : AlgebraicGeometry.Spec (.of (DoubleDualNumber κ)) ⟶ X}
     (h₁ : firstDualNumberInclusion κ ≫ g₁ = firstDualNumberInclusion κ ≫ g₂)
     (h₂ : secondDualNumberInclusion κ ≫ g₁ = secondDualNumberInclusion κ ≫ g₂) : g₁ = g₂ := by
   have hfs : Function.Surjective (CommRingCat.ofHom
@@ -124,36 +126,36 @@ theorem spec_doubleDualNumber_hom_ext {X : Scheme.{u}}
   have : IsLocalHom (CommRingCat.ofHom
       (secondDualNumberProjection κ : DoubleDualNumber κ →+* DualNumber κ)).hom :=
     IsLocalHom.of_surjective _ hss
-  have e₁ := congrArg (SpecToEquivOfLocalRing X (.of (DualNumber κ))) h₁
-  have e₂ := congrArg (SpecToEquivOfLocalRing X (.of (DualNumber κ))) h₂
+  have e₁ := congrArg (AlgebraicGeometry.SpecToEquivOfLocalRing X (.of (DualNumber κ))) h₁
+  have e₂ := congrArg (AlgebraicGeometry.SpecToEquivOfLocalRing X (.of (DualNumber κ))) h₂
   simp only [firstDualNumberInclusion, secondDualNumberInclusion] at e₁ e₂
   rw [specToEquiv_comp, specToEquiv_comp] at e₁ e₂
-  obtain ⟨hx, hψ₁⟩ := SpecToEquivOfLocalRing_eq_iff.mp e₁
-  obtain ⟨_hx', hψ₂⟩ := SpecToEquivOfLocalRing_eq_iff.mp e₂
-  apply (SpecToEquivOfLocalRing X (.of (DoubleDualNumber κ))).injective
-  refine SpecToEquivOfLocalRing_eq_iff.mpr ⟨hx, ?_⟩
+  obtain ⟨hx, hψ₁⟩ := AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff.mp e₁
+  obtain ⟨_hx', hψ₂⟩ := AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff.mp e₂
+  apply (AlgebraicGeometry.SpecToEquivOfLocalRing X (.of (DoubleDualNumber κ))).injective
+  refine AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff.mpr ⟨hx, ?_⟩
   apply CommRingCat.hom_ext
   apply RingHom.ext
   intro a
   refine TrivSqZeroExt.ext ?_ (Prod.ext ?_ ?_)
   · have k := congrArg (fun φ => TrivSqZeroExt.fst (φ.hom a)) hψ₁
-    change TrivSqZeroExt.fst (firstDualNumberProjection κ ((Scheme.stalkClosedPointTo g₁).hom a)) =
+    change TrivSqZeroExt.fst (firstDualNumberProjection κ ((AlgebraicGeometry.Scheme.stalkClosedPointTo g₁).hom a)) =
       TrivSqZeroExt.fst (firstDualNumberProjection κ
-        (((X.presheaf.stalkCongr _).hom ≫ Scheme.stalkClosedPointTo g₂).hom a)) at k
+        (((X.presheaf.stalkCongr _).hom ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo g₂).hom a)) at k
     unfold firstDualNumberProjection at k
     rw [TrivSqZeroExt.fst_map, TrivSqZeroExt.fst_map] at k
     exact k
   · have k := congrArg (fun φ => TrivSqZeroExt.snd (φ.hom a)) hψ₁
-    change TrivSqZeroExt.snd (firstDualNumberProjection κ ((Scheme.stalkClosedPointTo g₁).hom a)) =
+    change TrivSqZeroExt.snd (firstDualNumberProjection κ ((AlgebraicGeometry.Scheme.stalkClosedPointTo g₁).hom a)) =
       TrivSqZeroExt.snd (firstDualNumberProjection κ
-        (((X.presheaf.stalkCongr _).hom ≫ Scheme.stalkClosedPointTo g₂).hom a)) at k
+        (((X.presheaf.stalkCongr _).hom ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo g₂).hom a)) at k
     unfold firstDualNumberProjection at k
     rw [TrivSqZeroExt.snd_map, TrivSqZeroExt.snd_map] at k
     exact k
   · have k := congrArg (fun φ => TrivSqZeroExt.snd (φ.hom a)) hψ₂
-    change TrivSqZeroExt.snd (secondDualNumberProjection κ ((Scheme.stalkClosedPointTo g₁).hom a)) =
+    change TrivSqZeroExt.snd (secondDualNumberProjection κ ((AlgebraicGeometry.Scheme.stalkClosedPointTo g₁).hom a)) =
       TrivSqZeroExt.snd (secondDualNumberProjection κ
-        (((X.presheaf.stalkCongr _).hom ≫ Scheme.stalkClosedPointTo g₂).hom a)) at k
+        (((X.presheaf.stalkCongr _).hom ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo g₂).hom a)) at k
     unfold secondDualNumberProjection at k
     rw [TrivSqZeroExt.snd_map, TrivSqZeroExt.snd_map] at k
     exact k
@@ -168,13 +170,13 @@ variable (κ : Type u) [Field κ]
 
 private lemma specMap_ofHom_comp {R R' R'' : Type u} [CommRing R] [CommRing R'] [CommRing R'']
     (f : R' →+* R'') (g : R →+* R') :
-    Spec.map (CommRingCat.ofHom f) ≫ Spec.map (CommRingCat.ofHom g) =
-      Spec.map (CommRingCat.ofHom (f.comp g)) := by
-  rw [← Spec.map_comp]; rfl
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom f) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom g) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (f.comp g)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]; rfl
 
 private lemma specMap_ofHom_id {R : Type u} [CommRing R] :
-    𝟙 (Spec (.of R)) = Spec.map (CommRingCat.ofHom (RingHom.id R)) := by
-  rw [← Spec.map_id]; rfl
+    𝟙 (AlgebraicGeometry.Spec (.of R)) = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id R)) := by
+  rw [← AlgebraicGeometry.Spec.map_id]; rfl
 
 /-- The first inclusion `Spec κ[ε] ⟶ Spec κ[ε₁, ε₂]` commutes with the structure morphisms to
 `Spec κ`. -/
@@ -203,7 +205,7 @@ lemma sumDualNumberMap_toBase :
 /-- The first projection `Spec κ[ε₁, ε₂] ⟶ Spec κ[ε]`, `ε ↦ ε₁`, commutes with the structure
 morphisms to `Spec κ`. -/
 lemma firstEmbedding_toBase :
-    Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) ≫ dualNumberToBase κ =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) ≫ dualNumberToBase κ =
       doubleDualNumberToBase κ := by
   dsimp only [doubleDualNumberToBase, dualNumberToBase]
   rw [specMap_ofHom_comp]; congr 1; ext z <;> simp [firstDualNumberEmbedding,
@@ -212,7 +214,7 @@ lemma firstEmbedding_toBase :
 /-- The second projection `Spec κ[ε₁, ε₂] ⟶ Spec κ[ε]`, `ε ↦ ε₂`, commutes with the structure
 morphisms to `Spec κ`. -/
 lemma secondEmbedding_toBase :
-    Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) ≫ dualNumberToBase κ =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) ≫ dualNumberToBase κ =
       doubleDualNumberToBase κ := by
   dsimp only [doubleDualNumberToBase, dualNumberToBase]
   rw [specMap_ofHom_comp]; congr 1; ext z <;> simp [secondDualNumberEmbedding,
@@ -227,7 +229,7 @@ lemma closedPointOf_toBase : dualNumberClosedPointOf κ ≫ dualNumberToBase κ 
 identity. -/
 lemma firstInclusion_firstEmbedding :
     firstDualNumberInclusion κ ≫
-      Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
   dsimp only [firstDualNumberInclusion]
   rw [specMap_ofHom_comp, specMap_ofHom_id]; congr 1; ext z <;> simp [firstDualNumberProjection,
     firstDualNumberEmbedding, TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_map,
@@ -237,7 +239,7 @@ lemma firstInclusion_firstEmbedding :
 identity. -/
 lemma secondInclusion_secondEmbedding :
     secondDualNumberInclusion κ ≫
-      Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
   dsimp only [secondDualNumberInclusion]
   rw [specMap_ofHom_comp, specMap_ofHom_id]; congr 1; ext z <;> simp [secondDualNumberProjection,
     secondDualNumberEmbedding, TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_map,
@@ -247,7 +249,7 @@ lemma secondInclusion_secondEmbedding :
 identity. -/
 lemma sum_firstEmbedding :
     sumDualNumberMap κ ≫
-      Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
   dsimp only [sumDualNumberMap]
   rw [specMap_ofHom_comp, specMap_ofHom_id]; congr 1; ext z <;> simp [sumDualNumberProjection,
     firstDualNumberEmbedding, TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_map,
@@ -257,7 +259,7 @@ lemma sum_firstEmbedding :
 identity. -/
 lemma sum_secondEmbedding :
     sumDualNumberMap κ ≫
-      Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) = 𝟙 _ := by
   dsimp only [sumDualNumberMap]
   rw [specMap_ofHom_comp, specMap_ofHom_id]; congr 1; ext z <;> simp [sumDualNumberProjection,
     secondDualNumberEmbedding, TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_map,
@@ -267,7 +269,7 @@ lemma sum_secondEmbedding :
 through the closed point `Spec κ ⟶ Spec κ[ε]`. -/
 lemma firstInclusion_secondEmbedding :
     firstDualNumberInclusion κ ≫
-      Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _)) =
       dualNumberToBase κ ≫ dualNumberClosedPointOf κ := by
   dsimp only [firstDualNumberInclusion, dualNumberToBase, dualNumberClosedPointOf]
   rw [specMap_ofHom_comp, specMap_ofHom_comp]; congr 1; ext z <;> simp [firstDualNumberProjection,
@@ -278,7 +280,7 @@ lemma firstInclusion_secondEmbedding :
 through the closed point `Spec κ ⟶ Spec κ[ε]`. -/
 lemma secondInclusion_firstEmbedding :
     secondDualNumberInclusion κ ≫
-      Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _)) =
       dualNumberToBase κ ≫ dualNumberClosedPointOf κ := by
   dsimp only [secondDualNumberInclusion, dualNumberToBase, dualNumberClosedPointOf]
   rw [specMap_ofHom_comp, specMap_ofHom_comp]; congr 1; ext z <;> simp [secondDualNumberProjection,
@@ -289,7 +291,7 @@ end SpecIdentities
 
 namespace dualNumberOver
 
-variable {S : Scheme.{u}} {κ : Type u} [Field κ] (b : Spec (.of κ) ⟶ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} {κ : Type u} [Field κ] (b : AlgebraicGeometry.Spec (.of κ) ⟶ S)
 
 /-- `Spec κ` over `S`. -/
 noncomputable abbrev P : Over S := Over.mk b
@@ -323,13 +325,13 @@ noncomputable def sum : T b ⟶ D b :=
 
 /-- The first projection `Spec κ[ε₁, ε₂] ⟶ Spec κ[ε]`, `ε ↦ ε₁`, over `S`. -/
 noncomputable def pr₁ : D b ⟶ T b :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _))) (by
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (firstDualNumberEmbedding κ : _ →+* _))) (by
     change _ ≫ dualNumberToBase κ ≫ b = doubleDualNumberToBase κ ≫ b
     rw [← Category.assoc, firstEmbedding_toBase])
 
 /-- The second projection `Spec κ[ε₁, ε₂] ⟶ Spec κ[ε]`, `ε ↦ ε₂`, over `S`. -/
 noncomputable def pr₂ : D b ⟶ T b :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _))) (by
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (secondDualNumberEmbedding κ : _ →+* _))) (by
     change _ ≫ dualNumberToBase κ ≫ b = doubleDualNumberToBase κ ≫ b
     rw [← Category.assoc, secondEmbedding_toBase])
 
@@ -409,16 +411,16 @@ end dualNumberOver
 
 namespace TangentGroupObj
 
-variable {S : Scheme.{u}} (G : Over S) [GrpObj G] (x : G.left)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G] (x : G.left)
 
 /-- The point `Spec κ(x) ⟶ S` under the point `x` of `G`. -/
-noncomputable abbrev base : Spec (.of (G.left.residueField x)) ⟶ S :=
-  Spec.map (G.hom.residueFieldMap x) ≫ S.fromSpecResidueField (G.hom.base x)
+noncomputable abbrev base : AlgebraicGeometry.Spec (.of (G.left.residueField x)) ⟶ S :=
+  AlgebraicGeometry.Spec.map (G.hom.residueFieldMap x) ≫ S.fromSpecResidueField (G.hom.base x)
 
 /-- The point `x` of `G`, as a morphism `Spec κ(x) ⟶ G` over `S`. -/
 noncomputable def pt : dualNumberOver.P (base G x) ⟶ G :=
   Over.homMk (G.left.fromSpecResidueField x)
-    (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField G.hom x).symm
+    (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField G.hom x).symm
 
 /-- A tangent vector of `G/S` at `x`, as a `κ(x)[ε]`-point of `G` over `S`. -/
 noncomputable def toHom (θ : DottedTangentArrow G.hom x) : dualNumberOver.T (base G x) ⟶ G :=
@@ -496,14 +498,14 @@ being the constant point at `x`; so `(θ * w⁻¹) ^ n = 1` in the commutative g
 `κ(x)[ε]`-points, and as `θ ↦ θ * w⁻¹` is an injective homomorphism from the tangent space of
 `G/S`, `n • θ = 0` there, whence `θ = 0` because `n` is invertible in `κ(x)`. So the tangent
 space of `G` over `[n]` at `x` is trivial, which is unramifiedness at `x`. -/
-theorem unramifiedAt_zpow_id_left_of_isUnit {S : Scheme.{u}} (G : Over S) [GrpObj G]
-    [IsCommMonObj G] [LocallyOfFiniteType G.hom] (n : ℕ) (x : G.left)
+theorem unramifiedAt_zpow_id_left_of_isUnit {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G]
+    [IsCommMonObj G] [AlgebraicGeometry.LocallyOfFiniteType G.hom] (n : ℕ) (x : G.left)
     (hn : IsUnit ((n : ℕ) : G.left.residueField x)) :
     UnramifiedAt ((𝟙 G : G ⟶ G) ^ (n : ℤ)).left x := by
   set F := ((𝟙 G : G ⟶ G) ^ (n : ℤ)).left with hFdef
   have hF : F ≫ G.hom = G.hom := Over.w ((𝟙 G : G ⟶ G) ^ (n : ℤ))
-  have : LocallyOfFiniteType F := by
-    have h : LocallyOfFiniteType (F ≫ G.hom) := by rw [hF]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType F := by
+    have h : AlgebraicGeometry.LocallyOfFiniteType (F ≫ G.hom) := by rw [hF]; infer_instance
     exact LocallyOfFiniteType.of_comp (f := F) (g := G.hom) h
   rw [← subsingleton_dottedTangentArrow_iff_unramifiedAt]
   refine ⟨fun θ χ => ?_⟩
@@ -524,7 +526,7 @@ theorem unramifiedAt_zpow_id_left_of_isUnit {S : Scheme.{u}} (G : Over S) [GrpOb
     change ζ.val ≫ F = (dualNumberOver.rt _).left ≫ (TangentGroupObj.pt G x).left ≫ F
     rw [ζ.property.2]
     change _ = dualNumberToBase (G.left.residueField x) ≫ G.left.fromSpecResidueField x ≫ F
-    rw [← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField F x]
+    rw [← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField F x]
     rfl
   have hone : TangentGroupObj.toGroupHom G x (Multiplicative.ofAdd (n • ζ')) = 1 := by
     rw [ofAdd_nsmul, map_pow]
@@ -544,3 +546,4 @@ theorem unramifiedAt_zpow_id_left_of_isUnit {S : Scheme.{u}} (G : Over S) [GrpOb
 end AlgebraicGeometry
 
 end
+end Stacks

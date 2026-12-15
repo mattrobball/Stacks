@@ -60,67 +60,67 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Inverse images along a composite -/
 
 /-- **An inverse image along a composite `a ≫ b` is surjective as soon as the inverse image along
 `b` is.** -/
-theorem epi_modulePullback_comp_map {W U X : AlgebraicSpaces B S hS} (a : W ⟶ U) (b : U ⟶ X)
-    {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
-    (h : Epi ((modulePullback B S hS b).map φ)) :
-    Epi ((modulePullback B S hS (a ≫ b)).map φ) := by
-  have h₁ : Epi ((modulePullback B S hS b ⋙ modulePullback B S hS a).map φ) :=
-    @Functor.map_epi _ _ _ _ _ (preservesEpimorphisms_modulePullback B S hS a) _ _ _ h
-  rw [← NatIso.naturality_1 (modulePullbackCompIso B S hS a b) φ]
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_modulePullback_comp_map {W U X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : W ⟶ U) (b : U ⟶ X)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
+    (h : Epi ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS b).map φ)) :
+    Epi ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ b)).map φ) := by
+  have h₁ : Epi ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS b ⋙ Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).map φ) :=
+    @Functor.map_epi _ _ _ _ _ (Stacks.AlgebraicGeometry.Space.preservesEpimorphisms_modulePullback B S hS a) _ _ _ h
+  rw [← NatIso.naturality_1 (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS a b) φ]
   exact @epi_comp _ _ _ _ _ _
-    (@IsIso.epi_of_iso _ _ _ _ _ (((modulePullbackCompIso B S hS a b).app M).isIso_inv)) _
+    (@IsIso.epi_of_iso _ _ _ _ _ (((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS a b).app M).isIso_inv)) _
     (@epi_comp _ _ _ _ _ _ h₁ _
-      (@IsIso.epi_of_iso _ _ _ _ _ (((modulePullbackCompIso B S hS a b).app N).isIso_hom)))
+      (@IsIso.epi_of_iso _ _ _ _ _ (((Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS a b).app N).isIso_hom)))
 
 /-- **An inverse image along a composite `a ≫ b` is invertible as soon as the inverse image along
 `b` is.** -/
-theorem isIso_modulePullback_comp_map {W U X : AlgebraicSpaces B S hS} (a : W ⟶ U) (b : U ⟶ X)
-    {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
-    (h : IsIso ((modulePullback B S hS b).map φ)) :
-    IsIso ((modulePullback B S hS (a ≫ b)).map φ) := by
-  have h₁ : IsIso ((modulePullback B S hS b ⋙ modulePullback B S hS a).map φ) :=
-    show IsIso ((modulePullback B S hS a).map ((modulePullback B S hS b).map φ)) from
+theorem _root_.Stacks.AlgebraicGeometry.Space.isIso_modulePullback_comp_map {W U X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (a : W ⟶ U) (b : U ⟶ X)
+    {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
+    (h : IsIso ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS b).map φ)) :
+    IsIso ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS (a ≫ b)).map φ) := by
+  have h₁ : IsIso ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS b ⋙ Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).map φ) :=
+    show IsIso ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS a).map ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS b).map φ)) from
       Functor.map_isIso _ _
-  rw [← NatIso.naturality_1 (modulePullbackCompIso B S hS a b) φ]
+  rw [← NatIso.naturality_1 (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS a b) φ]
   infer_instance
 
 /-! ### Surjectivity of an étale inverse image -/
 
 /-- **The inverse image along an étale morphism `j` of a morphism of modules which is locally
 surjective at the charts `j ∘ W` is an epimorphism.** -/
-theorem epi_modulePullback_map_of_isLocallySurjectiveAt {U X : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.epi_modulePullback_map_of_isLocallySurjectiveAt {U X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (j : U ⟶
-        X) (hj : IsEtale B S hS j.hom) {M N : Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
-    (h : ∀ W : SmallEtale B S hS U.obj, Stacks.SheafOfModules.IsLocallySurjectiveAt
-      (SmallEtale.topology B S hS X.obj) φ.val ((smallEtalePostcomp B S hS j hj).obj W)) :
-    Epi ((modulePullback B S hS j).map φ) := by
-  have he : Epi ((etaleModulePullback.{u, u} B S hS j hj).map φ) := by
+        X) (hj : Stacks.AlgebraicGeometry.Space.IsEtale B S hS j.hom) {M N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property} (φ : M ⟶ N)
+    (h : ∀ W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS U.obj, Stacks.SheafOfModules.IsLocallySurjectiveAt
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS X.obj) φ.val ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS j hj).obj W)) :
+    Epi ((Stacks.AlgebraicGeometry.Space.modulePullback B S hS j).map φ) := by
+  have he : Epi ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS j hj).map φ) := by
     refine Stacks.SheafOfModules.EpiMono.epi_of_isLocallySurjective _ ⟨fun {W} s => ?_⟩
-    refine (SmallEtale.topology B S hS U.obj).superset_covering ?_
-      (SmallEtale.smallEtalePostcomp_cover_lift B S hS j hj W _ (h W s))
+    refine (Stacks.AlgebraicGeometry.Space.SmallEtale.topology B S hS U.obj).superset_covering ?_
+      (Stacks.AlgebraicGeometry.Space.SmallEtale.smallEtalePostcomp_cover_lift B S hS j hj W _ (h W s))
     intro W' a ha
     obtain ⟨m, hm⟩ := ha
     exact ⟨m, hm⟩
-  rw [← NatIso.naturality_2 (modulePullbackIsoEtaleModulePullback B S hS j hj) φ]
+  rw [← NatIso.naturality_2 (Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS j hj) φ]
   exact @epi_comp _ _ _ _ _ _
     (@IsIso.epi_of_iso _ _ _ _ _
-      (((modulePullbackIsoEtaleModulePullback B S hS j hj).app M).isIso_hom)) _
+      (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS j hj).app M).isIso_hom)) _
     (@epi_comp _ _ _ _ _ _ he _
       (@IsIso.epi_of_iso _ _ _ _ _
-        (((modulePullbackIsoEtaleModulePullback B S hS j hj).app N).isIso_inv)))
+        (((Stacks.AlgebraicGeometry.Space.modulePullbackIsoEtaleModulePullback B S hS j hj).app N).isIso_inv)))
 
 /-! ### Charts landing in an open subspace -/
 
 /-- Being étale is invariant under isomorphisms of schemes, read through the big fppf site. -/
-theorem respectsIso_inverseImage_etale :
+theorem _root_.Stacks.AlgebraicGeometry.Space.respectsIso_inverseImage_etale :
     (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).RespectsIso :=
   have : MorphismProperty.RespectsIso
       (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
@@ -130,40 +130,40 @@ theorem respectsIso_inverseImage_etale :
 /-- **An étale chart of `X` landing in a subfunctor `U`, read as an étale chart of `U`.**  Its
 structure morphism is the factorisation through `U`, which is étale because its composite with
 the monomorphism `U ⟶ X` is. -/
-noncomputable def liftChartOfRangeLE {X : AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
-    (hU : IsAlgebraicSpace B S hS U.toFunctor) (V : SmallEtale B S hS X.obj)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.liftChartOfRangeLE {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
+    (hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS U.toFunctor) (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj)
     (hV : Subfunctor.range V.obj.hom ≤ U) :
-    SmallEtale B S hS (⟨U.toFunctor, hU⟩ : AlgebraicSpaces B S hS).obj :=
+    Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (⟨U.toFunctor, hU⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj :=
   ⟨CostructuredArrow.mk (Subfunctor.lift V.obj.hom hV),
-    @MorphismProperty.presheaf_of_comp_mono _ _ _ (respectsIso_inverseImage_etale B S hS) _ _ _
+    @Stacks.CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ _ _ (Stacks.AlgebraicGeometry.Space.respectsIso_inverseImage_etale B S hS) _ _ _
       _ U.ι _
       (show (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-        Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf (Subfunctor.lift V.obj.hom hV ≫ U.ι)
+        Scheme.{u}) (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (Subfunctor.lift V.obj.hom hV ≫ U.ι)
         by rw [Subfunctor.lift_ι]; exact V.property)⟩
 
 /-- Postcomposing the lifted chart with the inclusion of the subfunctor gives the chart back. -/
-theorem smallEtalePostcomp_liftChart {X : AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
-    (hU : IsAlgebraicSpace B S hS U.toFunctor)
-    (hE : IsEtale B S hS
-      (ObjectProperty.homMk U.ι : (⟨U.toFunctor, hU⟩ : AlgebraicSpaces B S hS) ⟶ X).hom)
-    (V : SmallEtale B S hS X.obj) (hV : Subfunctor.range V.obj.hom ≤ U) :
-    (smallEtalePostcomp B S hS (ObjectProperty.homMk U.ι) hE).obj
-      (liftChartOfRangeLE B S hS U hU V hV) = V :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtalePostcomp_liftChart {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
+    (hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS U.toFunctor)
+    (hE : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (ObjectProperty.homMk U.ι : (⟨U.toFunctor, hU⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X).hom)
+    (V : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj) (hV : Subfunctor.range V.obj.hom ≤ U) :
+    (Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (ObjectProperty.homMk U.ι) hE).obj
+      (Stacks.AlgebraicGeometry.Space.liftChartOfRangeLE B S hS U hU V hV) = V :=
   rfl
 
 /-- A chart postcomposed with the inclusion of a subfunctor lands in that subfunctor. -/
-theorem range_smallEtalePostcomp_le {X : AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
-    (hU : IsAlgebraicSpace B S hS U.toFunctor)
-    (hE : IsEtale B S hS
-      (ObjectProperty.homMk U.ι : (⟨U.toFunctor, hU⟩ : AlgebraicSpaces B S hS) ⟶ X).hom)
-    (W : SmallEtale B S hS (⟨U.toFunctor, hU⟩ : AlgebraicSpaces B S hS).obj) :
-    Subfunctor.range ((smallEtalePostcomp B S hS (ObjectProperty.homMk U.ι) hE).obj W).obj.hom ≤
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_smallEtalePostcomp_le {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
+    (hU : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS U.toFunctor)
+    (hE : Stacks.AlgebraicGeometry.Space.IsEtale B S hS
+      (ObjectProperty.homMk U.ι : (⟨U.toFunctor, hU⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) ⟶ X).hom)
+    (W : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS (⟨U.toFunctor, hU⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj) :
+    Subfunctor.range ((Stacks.AlgebraicGeometry.Space.smallEtalePostcomp B S hS (ObjectProperty.homMk U.ι) hE).obj W).obj.hom ≤
       U :=
   (Subfunctor.range_comp_le _ _).trans (Subfunctor.range_ι U).le
 
 /-- Landing in a subfunctor passes to charts over a chart. -/
-theorem range_le_of_hom {X : AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
-    {V V' : SmallEtale B S hS X.obj} (a : V' ⟶ V) (hV : Subfunctor.range V.obj.hom ≤ U) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.range_le_of_hom {X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (U : Subfunctor X.obj)
+    {V V' : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS X.obj} (a : V' ⟶ V) (hV : Subfunctor.range V.obj.hom ≤ U) :
     Subfunctor.range V'.obj.hom ≤ U := by
   have h : V'.obj.hom = yoneda.map a.hom.left ≫ V.obj.hom := by
     have := CostructuredArrow.w a.hom

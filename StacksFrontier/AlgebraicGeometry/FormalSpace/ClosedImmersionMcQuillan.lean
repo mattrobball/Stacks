@@ -73,28 +73,30 @@ topological ring has closed kernel; weak admissibility of the target supplies se
 * [Stacks Project, Tag 0ANQ](https://stacks.math.columbia.edu/tag/0ANQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 section Source
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A closed immersion of fppf sheaves is affine. -/
 private theorem isAffineHom_of_isClosedImmersionInto {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : IsClosedImmersionInto B S hS f) :
-    (MorphismProperty.inverseImage (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
+        (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) f := by
   exact MorphismProperty.relative_monotone
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS)
-      fun _ _ _ hg ↦ (isClosedImmersion_iff_isAffineHom.mp hg).1) f hf
+      fun _ _ _ hg ↦ (AlgebraicGeometry.isClosedImmersion_iff_isAffineHom.mp hg).1) f hf
 
 /-- Surjectivity of the section-ring projections passes from a diagram of affine schemes to
 one lying over it whose stagewise comparison maps have surjective section maps. -/
@@ -103,7 +105,7 @@ private theorem hasSurjectiveSectionProjections_of_surjective_stages
     (hD : HasSurjectiveSectionProjections B S hS D)
     (hp : ∀ i : I, Function.Surjective
       (fun x : (sectionDiagram B S hS D ⋙ forget CommRingCat.{u}).obj (Opposite.op i) ↦
-        Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (p.app i)).op x)) :
+        AlgebraicGeometry.Scheme.Γ.map ((BigAffineFppf.toScheme B S hS).map (p.app i)).op x)) :
     HasSurjectiveSectionProjections B S hS E := by
   classical
   intro i e
@@ -111,7 +113,7 @@ private theorem hasSurjectiveSectionProjections_of_surjective_stages
   let FE := sectionDiagram B S hS E ⋙ forget CommRingCat.{u}
   let η : FD ⟶ FE :=
     Functor.whiskerRight (NatTrans.op p)
-      ((BigAffineFppf.toScheme B S hS).op ⋙ Scheme.Γ ⋙ forget CommRingCat.{u})
+      ((BigAffineFppf.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat.{u})
   obtain ⟨d, hd⟩ := hp i e
   obtain ⟨s, hs⟩ := hD i d
   refine ⟨⟨fun j ↦ η.app j (s.val j), ?_⟩, ?_⟩
@@ -148,9 +150,9 @@ theorem hasSomeSurjectivePresentation_of_isClosedImmersion {X Y : FppfSheaf B S 
   have hclosed : AlgebraicGeometry.IsClosedImmersion
       ((BigAffineFppf.toScheme B S hS).map (p.app i)) :=
     hfInto.2 (colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hXcol.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hXcol.inv)
       (colimit.ι (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hYcol.inv)
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hYcol.inv)
       ((BigAffineFppf.inclusion B S hS).map (p.app i)) (hcart i)
   let : AlgebraicGeometry.IsClosedImmersion
     ((BigAffineFppf.toScheme B S hS).map (p.app i)) := hclosed
@@ -168,7 +170,7 @@ end Source
 
 section Sheaves
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A composite of closed immersions of fppf sheaves is a closed immersion. -/
 private theorem isClosedImmersionInto_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -176,11 +178,11 @@ private theorem isClosedImmersionInto_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶
     IsClosedImmersionInto B S hS (f ≫ g) := by
   let J := BigFppfOver.topology B S hS
   have : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  have : (Sheaf.sheafifiedYoneda J).Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  have : (Sheaf.sheafifiedYoneda J).Faithful :=
-    (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  have : (CategoryTheory.Sheaf.sheafifiedYoneda J).Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  have : (CategoryTheory.Sheaf.sheafifiedYoneda J).Faithful :=
+    (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   have : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition := by
     constructor
     intro U V W u v hu hv
@@ -190,9 +192,9 @@ private theorem isClosedImmersionInto_comp {X Y Z : FppfSheaf B S hS} (f : X ⟶
     rw [Functor.map_comp]
     exact AlgebraicGeometry.IsClosedImmersion.comp _ _
   exact MorphismProperty.comp_mem
-    (MorphismProperty.relative (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (MorphismProperty.relative (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f g hf hg
 
 /-- A composite of closed immersions of fppf sheaves is a closed immersion. -/
@@ -203,11 +205,11 @@ private theorem mono_of_isClosedImmersionInto {X Y : FppfSheaf B S hS} (f : X �
     (hf : IsClosedImmersionInto B S hS f) : Mono f := by
   classical
   let J := BigFppfOver.topology B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda J
   let T := BigFppfOver.toScheme B S hS
   let : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let : F.Full := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let : F.Faithful := (CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   have hcancel : ∀ (U : BigFppfOver B S hS) (left right : F.obj U ⟶ X),
       left ≫ f = right ≫ f → left = right := by
     intro U left right heq
@@ -233,7 +235,7 @@ private theorem mono_of_isClosedImmersionInto {X Y : FppfSheaf B S hS} (f : X �
   intro Z left right heq
   apply GrothendieckTopology.hom_ext_uliftYoneda.{u + 1} J
   intro U point
-  let e := Sheaf.sheafifiedYonedaIsoUliftYoneda' J
+  let e := CategoryTheory.Sheaf.sheafifiedYonedaIsoUliftYoneda' J
   have h := hcancel U ((e.app U).hom ≫ point ≫ left) ((e.app U).hom ≫ point ≫ right)
     (by simp only [Category.assoc, heq])
   simpa only [Category.assoc, Iso.inv_hom_id_assoc] using
@@ -250,9 +252,9 @@ private theorem isClosedImmersionInto_of_comp_mono {X Y Z : FppfSheaf B S hS} (f
   have := hg
   have hsquare : IsPullback (𝟙 X) f (f ≫ g) g := IsPullback.of_horiz_isIso_mono ⟨by simp⟩
   exact (MorphismProperty.relative_isStableUnderBaseChange
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hsquare hfg
 
 /-- A morphism of fppf sheaves whose composite with a monomorphism is a closed immersion is
@@ -303,13 +305,13 @@ private theorem denseRange_of_surjective_weakQuotients {A C : Type u} [CommRing 
 
 /-- A ring map whose spectrum is a closed immersion of affine schemes is surjective. -/
 private theorem surjective_of_isClosedImmersion_specMap {R T : Type u} [CommRing R] [CommRing T]
-    (φ : R →+* T) (hφ : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom φ))) :
+    (φ : R →+* T) (hφ : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))) :
     Function.Surjective φ := by
-  let : AlgebraicGeometry.IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) := hφ
+  let : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := hφ
   exact (RingHom.surjective_respectsIso.arrow_mk_iso_iff
-    (arrowIsoΓSpecOfIsAffine (CommRingCat.ofHom φ))).mpr
+    (AlgebraicGeometry.arrowIsoΓSpecOfIsAffine (CommRingCat.ofHom φ))).mpr
       (AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
-        (Spec.map (CommRingCat.ofHom φ))).2
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))).2
 
 end Rings
 
@@ -319,7 +321,7 @@ section Spectrum
 morphism of formal spectra of weakly admissible topological rings over `S` has closed kernel,
 its target being separated. -/
 @[stacks 0ANQ "closed kernel"]
-theorem isClosed_ker_toRingHom {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+theorem isClosed_ker_toRingHom {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {A C : Type u} [CommRing A] [TopologicalSpace A] [CommRing C] [TopologicalSpace C]
     [IsTopologicalRing C] [IsLinearTopology C C]
     (hC : TopologicalRing.IsWeaklyAdmissible C) {D : QuotientSystem B S hS A}
@@ -336,7 +338,7 @@ closed-immersion hypothesis appears."
 
 /-- A stage inclusion of a formal spectrum is a closed immersion of fppf sheaves. -/
 private theorem isClosedImmersionInto_formalSpectrumInclusion
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (D : QuotientSystem B S hS A)
     (J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
@@ -344,7 +346,7 @@ private theorem isClosedImmersionInto_formalSpectrumInclusion
   have hthick := isThickening_quotient B S hS A (formalSpectrum D)
     D.weakIdealColimitPresentation hA (OrderDual.toDual J)
   have hclosed := MorphismProperty.relative_monotone
-    (F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (MorphismProperty.monotone_inverseImage (BigFppfOver.toScheme B S hS)
       fun _ _ _ h ↦ h.1) _ hthick
   change IsClosedImmersionInto B S hS
@@ -355,7 +357,7 @@ private theorem isClosedImmersionInto_formalSpectrumInclusion
 immersion of formal spectra of weakly admissible topological rings over `S` has dense image. -/
 @[stacks 0ANQ "dense image"]
 theorem denseRange_of_isClosedImmersion_formalSpectrumMap
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {A C : Type u} [CommRing A]
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {A C : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A] [CommRing C]
     [TopologicalSpace C] [IsTopologicalRing C] [IsLinearTopology C C]
     (hA : TopologicalRing.IsWeaklyAdmissible A) (hC : TopologicalRing.IsWeaklyAdmissible C)
@@ -365,7 +367,7 @@ theorem denseRange_of_isClosedImmersion_formalSpectrumMap
   apply denseRange_of_surjective_weakQuotients hC
   intro K
   obtain ⟨J, hJK⟩ := exists_weakIdeal_le_comap hA g.toRingHom g.continuous K
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)
   let stageMap := (BigAffineFppf.inclusion B S hS).map (g.stageMap J K hJK)
   have hcomposition := isClosedImmersionInto_comp
     (formalSpectrumInclusion E (OrderDual.toDual K)) (formalSpectrumMap hA g)
@@ -378,11 +380,11 @@ theorem denseRange_of_isClosedImmersion_formalSpectrumMap
     hcomposition
   have hclosed := MorphismProperty.of_relative_map
     (P := MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
     (F := F) (f := stageMap) hstage
   change AlgebraicGeometry.IsClosedImmersion
-    (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hJK))) at hclosed
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hJK))) at hclosed
   intro value
   obtain ⟨quotient, hquotient⟩ := surjective_of_isClosedImmersion_specMap _ hclosed value
   obtain ⟨element, rfl⟩ := Ideal.Quotient.mk_surjective quotient
@@ -399,3 +401,4 @@ end Spectrum
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -41,9 +41,10 @@ Invertibility transfers because restriction of scalars along a ring homomorphism
 the underlying map of a morphism of modules, so it reflects isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -74,3 +75,4 @@ public theorem isIso_localizedModuleFunctor_map_iff {M N : ModuleCat.{u} R} (ψ 
 end StacksDraft
 
 end
+end Stacks

@@ -86,9 +86,10 @@ it.
 * [Stacks Project, Tag 0BZV](https://stacks.math.columbia.edu/tag/0BZV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -222,3 +223,4 @@ theorem propertySkModule_homology_zero_relativeDualizingComplex_of_isCohenMacaul
 end Dualizing
 
 end
+end Stacks

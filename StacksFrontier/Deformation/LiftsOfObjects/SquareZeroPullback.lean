@@ -52,12 +52,13 @@ of a pair represented by its fibre product.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### The difference isomorphism of the two fibre products -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w uF vF
 
@@ -795,3 +796,4 @@ add_to_stacks 06TB liftClassesProdEquivPullback
 end
 
 end Deformation
+end Stacks

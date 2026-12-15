@@ -12,6 +12,7 @@ closed in `K`, and its consequence for the separable closure of `k` in `K` with 
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 --
@@ -810,3 +811,4 @@ theorem part1 (k K : Type*) [Field k] [Field K] [Algebra k K] :
     separableClosure.separableClosure_eq_bot k K
   -- Apply the geometric-irreducibility kernel (P1b) with `F := k'`.
   exact geomIrred_of_sepClosed (separableClosure k K) K hsc L
+end Stacks

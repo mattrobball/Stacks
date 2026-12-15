@@ -57,14 +57,16 @@ does not match as a rewrite; applied as a term it elaborates, the unifier doing 
 definitional work, and `congrArg` then moves it under the composition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 open CategoryTheory.Localization CochainComplex.KFlatBifunctor
 
 universe w v u
 
 namespace CochainComplex.KFlatMonoidal
+open scoped _root_.CochainComplex
 
 variable (A : Type u) [Category.{v} A] [Abelian A] [MonoidalCategory A]
   [(curriedTensor A).Additive] [∀ X : A, ((curriedTensor A).obj X).Additive]
@@ -361,3 +363,4 @@ end Derived
 end CochainComplex.KFlatMonoidal
 
 end
+end Stacks

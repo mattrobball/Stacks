@@ -62,7 +62,7 @@ bound positive. Quasi-compactness of `S` is `CompactSpace S`, and finite type is
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample
 open Stacks.AmpleProjectiveImmersion
 

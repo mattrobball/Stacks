@@ -51,33 +51,35 @@ in `u`, with no relation imposed.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse of `AlgebraicGeometry.IsOpenImmersion.isPullback`: in a cartesian square whose
 two vertical legs are open immersions, the upper open is the inverse image of the lower one. -/
-lemma preimage_opensRange_of_isPullback {A B A' B' : Scheme.{u}} {iA : A' ⟶ A} {iB : B' ⟶ B}
-    [IsOpenImmersion iA] [IsOpenImmersion iB] {m : A ⟶ B} {m' : A' ⟶ B'}
+lemma preimage_opensRange_of_isPullback {A B A' B' : AlgebraicGeometry.Scheme.{u}} {iA : A' ⟶ A} {iB : B' ⟶ B}
+    [AlgebraicGeometry.IsOpenImmersion iA] [AlgebraicGeometry.IsOpenImmersion iB] {m : A ⟶ B} {m' : A' ⟶ B'}
     (h : IsPullback iA m' m iB) : m ⁻¹ᵁ iB.opensRange = iA.opensRange := by
   have : HasPullback m iB := h.hasPullback
   calc m ⁻¹ᵁ iB.opensRange
-      = (pullback.fst m iB).opensRange := (Scheme.Hom.opensRange_pullbackFst iB m).symm
+      = (pullback.fst m iB).opensRange := (AlgebraicGeometry.Scheme.Hom.opensRange_pullbackFst iB m).symm
     _ = (h.isoPullback.hom ≫ pullback.fst m iB).opensRange :=
-        (Scheme.Hom.opensRange_comp_of_isIso _ _).symm
+        (AlgebraicGeometry.Scheme.Hom.opensRange_comp_of_isIso _ _).symm
     _ = iA.opensRange := by simp only [h.isoPullback_hom_fst]
 
 section Functor
 
-variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
-  [∀ j, IsOpenImmersion (α.app j)] [∀ j, IsOpenImmersion (β.app j)]
+variable {J : Type w} [Category.{v} J] {Dw Dx Dy : J ⥤ AlgebraicGeometry.Scheme.{u}} (α : Dw ⟶ Dx) (β : Dw ⟶ Dy)
+  [∀ j, AlgebraicGeometry.IsOpenImmersion (α.app j)] [∀ j, AlgebraicGeometry.IsOpenImmersion (β.app j)]
 
 /-- **The functor of glued stages.** Two natural transformations out of one diagram of schemes
 with open-immersion components glue, stage by stage, into a diagram of schemes. -/
 @[simps obj]
-noncomputable def gluePairFunctor : J ⥤ Scheme.{u} where
+noncomputable def gluePairFunctor : J ⥤ AlgebraicGeometry.Scheme.{u} where
   obj j := Scheme.gluePair (α.app j) (β.app j)
   map {_ _} u := Scheme.gluePairMap (Dw.map u) (Dx.map u) (Dy.map u)
     (α.naturality u).symm (β.naturality u).symm
@@ -120,13 +122,13 @@ lemma gluePairFunctorInr_app (j : J) :
 
 /-- Each component of `AlgebraicGeometry.gluePairFunctorInl` is an open immersion. -/
 instance isOpenImmersion_gluePairFunctorInl_app (j : J) :
-    IsOpenImmersion ((gluePairFunctorInl α β).app j) :=
-  inferInstanceAs (IsOpenImmersion (Scheme.gluePairInl (α.app j) (β.app j)))
+    AlgebraicGeometry.IsOpenImmersion ((gluePairFunctorInl α β).app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Scheme.gluePairInl (α.app j) (β.app j)))
 
 /-- Each component of `AlgebraicGeometry.gluePairFunctorInr` is an open immersion. -/
 instance isOpenImmersion_gluePairFunctorInr_app (j : J) :
-    IsOpenImmersion ((gluePairFunctorInr α β).app j) :=
-  inferInstanceAs (IsOpenImmersion (Scheme.gluePairInr (α.app j) (β.app j)))
+    AlgebraicGeometry.IsOpenImmersion ((gluePairFunctorInr α β).app j) :=
+  inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (Scheme.gluePairInr (α.app j) (β.app j)))
 
 variable (hα : ∀ ⦃j k : J⦄ (u : j ⟶ k), Dx.map u ⁻¹ᵁ (α.app k).opensRange = (α.app j).opensRange)
   (hβ : ∀ ⦃j k : J⦄ (u : j ⟶ k), Dy.map u ⁻¹ᵁ (β.app k).opensRange = (β.app j).opensRange)
@@ -151,9 +153,9 @@ include hα hβ in
 /-- **The transition morphisms of the glued stages are affine** as soon as those of the two
 diagrams being glued are. -/
 lemma isAffineHom_gluePairFunctor_map
-    [∀ {j k : J} (u : j ⟶ k), IsAffineHom (Dx.map u)]
-    [∀ {j k : J} (u : j ⟶ k), IsAffineHom (Dy.map u)] {j k : J} (u : j ⟶ k) :
-    IsAffineHom ((gluePairFunctor α β).map u) :=
+    [∀ {j k : J} (u : j ⟶ k), AlgebraicGeometry.IsAffineHom (Dx.map u)]
+    [∀ {j k : J} (u : j ⟶ k), AlgebraicGeometry.IsAffineHom (Dy.map u)] {j k : J} (u : j ⟶ k) :
+    AlgebraicGeometry.IsAffineHom ((gluePairFunctor α β).map u) :=
   Scheme.isAffineHom_gluePairMap (Dw.map u) (Dx.map u) (Dy.map u)
     (α.naturality u).symm (β.naturality u).symm (hα u) (hβ u)
 
@@ -164,17 +166,18 @@ lemma compactSpace_gluePairFunctor_obj [∀ j, CompactSpace (Dx.obj j)]
 
 /-- Each glued stage is locally of finite type over the terminal scheme. -/
 lemma locallyOfFiniteType_terminal_from_gluePairFunctor_obj
-    [∀ j, LocallyOfFiniteType (terminal.from (Dx.obj j))]
-    [∀ j, LocallyOfFiniteType (terminal.from (Dy.obj j))] (j : J) :
-    LocallyOfFiniteType (terminal.from ((gluePairFunctor α β).obj j)) :=
+    [∀ j, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Dx.obj j))]
+    [∀ j, AlgebraicGeometry.LocallyOfFiniteType (terminal.from (Dy.obj j))] (j : J) :
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((gluePairFunctor α β).obj j)) :=
   Scheme.locallyOfFiniteType_terminal_from_gluePair _ _
 
 /-- Each glued stage is quasi-compact over the terminal scheme. -/
 lemma quasiCompact_terminal_from_gluePairFunctor_obj [∀ j, CompactSpace (Dx.obj j)]
     [∀ j, CompactSpace (Dy.obj j)] (j : J) :
-    QuasiCompact (terminal.from ((gluePairFunctor α β).obj j)) :=
+    AlgebraicGeometry.QuasiCompact (terminal.from ((gluePairFunctor α β).obj j)) :=
   Scheme.quasiCompact_terminal_from_gluePair _ _
 
 end Functor
 
 end AlgebraicGeometry
+end Stacks

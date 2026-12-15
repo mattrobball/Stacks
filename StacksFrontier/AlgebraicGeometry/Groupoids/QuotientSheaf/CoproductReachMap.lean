@@ -81,9 +81,10 @@ needs.
 * [Stacks Project, Tag 0489](https://stacks.math.columbia.edu/tag/0489)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u v
@@ -314,3 +315,4 @@ end Coproduct
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

@@ -41,7 +41,7 @@ file assembles those statements, over `Γ(X, U)`, in the shape the sheaf-level a
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open InverseSequence
+open _root_.Stacks.InverseSequence
 
 universe u
 
@@ -59,11 +59,11 @@ theorem epi_hom_app_of_epi {X : Scheme.{u}} {I : X.IdealSheafData}
   exact (Preadditive.epi_iff_isZero_cokernel _).2
     ((Stacks.Coherent.cokernelObjIso φ.hom n).isZero_iff.mp ((Functor.isZero_iff _).mp h n))
 
-variable {X : Scheme.{u}} [IsNoetherian X] {I : X.IdealSheafData}
-  (hdual : HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {I : X.IdealSheafData}
+  (hdual : AlgebraicGeometry.HasDualizingComplexOnAffineCover X) (F : Stacks.Coherent.CoherentAdicSystems I)
   {T T' : Set X} (hT : StableUnderSpecialization T) (hT' : StableUnderSpecialization T')
   (hTY : T ⊆ I.support) (hTT' : T' ⊆ T)
-  (himm : ∀ x x' : X, x ∈ I.support → IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
+  (himm : ∀ x x' : X, x ∈ I.support → TopologicalSpace.IsImmediateSpecialization x x' → x' ∈ T' → x ∈ T)
   {U : X.Opens} (hU : IsAffineOpen U) (Mo : DepthOneAdicModel F hT)
 
 /-! ### The levels of the formal sections of the model -/

@@ -49,9 +49,9 @@ variable {C : Type*} [Category.{v} C] [Abelian C] [MonoidalCategory C] [HasExt.{
 from the right derived functors and the corepresentation `α`, as in
 `Stacks.EtaleCohomology.etaleModuleRightDerivedPlusIsoExt`. -/
 abbrev rightDerivedPlusIsoExt (M : C) (i : ℕ) :
-    U.obj ((Γ.rightDerivedPlus (i : ℤ)).obj M) ≅ (extFunctorObj (𝟙_ C) i).obj M :=
+    U.obj (((CategoryTheory.Functor.rightDerivedPlus Γ (i : ℤ))).obj M) ≅ (extFunctorObj (𝟙_ C) i).obj M :=
   U.mapIso ((Stacks.DerivedIndexing.rightDerivedIso Γ i).app M).symm ≪≫
-    ((extFunctorObjIsoRightDerived (Γ ⋙ U) (𝟙_ C) α i ≪≫ Γ.rightDerivedCompIso U i).app M).symm
+    ((extFunctorObjIsoRightDerived (Γ ⋙ U) (𝟙_ C) α i ≪≫ (CategoryTheory.Functor.rightDerivedCompIso Γ U i)).app M).symm
 
 /-- **A twisted endomorphism of `RⁱΓ`, read on `Ext` out of the unit**, generic form of
 `Stacks.EtaleCohomology.etaleModuleRightDerivedPlusIsoExt_conj_edge`. -/
@@ -59,17 +59,17 @@ theorem rightDerivedPlusIsoExt_conj_edge (σ : Ψ ⋙ Γ ⟶ Γ)
     (hσ : Functor.whiskerRight σ U ≫ α.hom =
       (compCorepresentation Ψ (Γ ⋙ U) (𝟙_ C) α (Φ.obj (𝟙_ C)) (adjCorepresentation Φ Ψ adj)).hom ≫
         preadditiveCoyoneda.map (Functor.LaxMonoidal.ε Φ).op)
-    (N : C) (τ : N ⟶ Ψ.obj N) (i : ℕ) (b : Ext.{v} (𝟙_ C) N i) :
+    (N : C) (τ : N ⟶ Ψ.obj N) (i : ℕ) (b : Abelian.Ext.{v} (𝟙_ C) N i) :
     ((rightDerivedPlusIsoExt Γ U α N i).hom).hom
-        ((U.map ((Γ.rightDerivedPlus (i : ℤ)).map τ ≫
+        ((U.map (((CategoryTheory.Functor.rightDerivedPlus Γ (i : ℤ))).map τ ≫
             (Stacks.DerivedIndexing.rightDerivedPlusEdge Ψ Γ (i : ℤ)).app N ≫
             (Stacks.DerivedIndexing.rightDerivedPlusNatTrans σ (i : ℤ)).app N)).hom
           (((rightDerivedPlusIsoExt Γ U α N i).inv).hom b)) =
       adjunctionExtMap Φ Ψ adj N (b.comp (Ext.mk₀ τ) (add_zero i)) := by
   let e := extFunctorObjIsoRightDerived (Γ ⋙ U) (𝟙_ C) α i
-  let c := Γ.rightDerivedCompIso U i
+  let c := (CategoryTheory.Functor.rightDerivedCompIso Γ U i)
   let r := Stacks.DerivedIndexing.rightDerivedIso Γ i
-  have hιinv : ∀ (M : C) (x : Ext.{v} (𝟙_ C) M i),
+  have hιinv : ∀ (M : C) (x : Abelian.Ext.{v} (𝟙_ C) M i),
       ((rightDerivedPlusIsoExt Γ U α M i).inv).hom x =
         (U.map (r.hom.app M)).hom ((c.hom.app M).hom ((e.hom.app M).hom x)) := fun _ _ => rfl
   have hιhom : ∀ (M : C) y,
@@ -77,7 +77,7 @@ theorem rightDerivedPlusIsoExt_conj_edge (σ : Ψ ⋙ Γ ⟶ Γ)
         (e.inv.app M).hom ((c.inv.app M).hom ((U.map (r.inv.app M)).hom y)) := fun _ _ => rfl
   have happ : ∀ {A B C' : AddCommGrpCat.{v}} (f : A ⟶ B) (g : B ⟶ C') (x : A),
       (f ≫ g).hom x = g.hom (f.hom x) := fun _ _ _ => rfl
-  have hn : (U.map ((Γ.rightDerivedPlus (i : ℤ)).map τ)).hom
+  have hn : (U.map (((CategoryTheory.Functor.rightDerivedPlus Γ (i : ℤ))).map τ)).hom
       ((U.map (r.hom.app N)).hom ((c.hom.app N).hom ((e.hom.app N).hom b))) =
       (U.map (r.hom.app (Ψ.obj N))).hom ((c.hom.app (Ψ.obj N)).hom
         ((e.hom.app (Ψ.obj N)).hom (b.comp (Ext.mk₀ τ) (add_zero i)))) := by
@@ -96,7 +96,7 @@ theorem rightDerivedPlusIsoExt_conj_edge (σ : Ψ ⋙ Γ ⟶ Γ)
   simp only [happ] at hA
   have hL2 := extFunctorObjIsoRightDerived_inv_edge_rightDerived Φ Ψ adj (Γ ⋙ U) α
     (Functor.whiskerRight σ U) hσ i N (b.comp (Ext.mk₀ τ) (add_zero i))
-  have step : (U.map ((Γ.rightDerivedPlus (i : ℤ)).map τ ≫
+  have step : (U.map (((CategoryTheory.Functor.rightDerivedPlus Γ (i : ℤ))).map τ ≫
         (Stacks.DerivedIndexing.rightDerivedPlusEdge Ψ Γ (i : ℤ)).app N ≫
         (Stacks.DerivedIndexing.rightDerivedPlusNatTrans σ (i : ℤ)).app N)).hom
         (((rightDerivedPlusIsoExt Γ U α N i).inv).hom b) =
@@ -146,11 +146,11 @@ theorem etaleModuleRightDerivedPlusIsoExt_conj_edge
           (Φ.obj (𝟙_ _)) (Stacks.ExtCup.adjCorepresentation Φ Ψ adj)).hom ≫
         preadditiveCoyoneda.map (Functor.LaxMonoidal.ε Φ).op)
     (N : EtaleModules.{u, 0} Λ Y) (τ : N ⟶ Ψ.obj N) (i : ℕ)
-    (b : Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
+    (b : Abelian.Ext.{u + 1} (Stacks.Cohomology.GlobalSections.constantModuleSheaf Λ Y.smallEtaleTopology)
       N i) :
     ((etaleModuleRightDerivedPlusIsoExt Λ Y N i).hom).hom
         (((forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}).map
-          (((etaleModuleGlobalSections.{u, 0} Λ Y).rightDerivedPlus (i : ℤ)).map τ ≫
+          (((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ))).map τ ≫
             (Stacks.DerivedIndexing.rightDerivedPlusEdge Ψ
               (etaleModuleGlobalSections.{u, 0} Λ Y) (i : ℤ)).app N ≫
             (Stacks.DerivedIndexing.rightDerivedPlusNatTrans σ (i : ℤ)).app N)).hom

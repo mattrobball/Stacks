@@ -96,13 +96,15 @@ Over the empty scheme every term of the system vanishes.
 * [Stacks Project, Tag 0CQF](https://stacks.math.columbia.edu/tag/0CQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
@@ -110,19 +112,19 @@ attribute [local instance] HasDerivedCategory.standard
 
 section ConstantValues
 
-variable {X : Scheme.{u}} [Nonempty X] {R : Type (max (u + 1) w)} [CommRing R]
+variable {X : AlgebraicGeometry.Scheme.{u}} [Nonempty X] {R : Type (max (u + 1) w)} [CommRing R]
 
 /-- On a nonempty scheme `X`, a module whose constant sheaf on `X_proét` is zero is zero: an
 isomorphism `\underline{0} ≅ \underline{M}` yields a surjection `0 → M`. -/
 theorem isZero_of_isZero_constantSheaf (M : ModuleCat.{max (u + 1) w} R)
-    (h : IsZero ((constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)).obj M)) :
+    (h : IsZero ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)).obj M)) :
     IsZero M := by
   obtain ⟨x⟩ := ‹Nonempty X›
-  let c := constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
+  let c := constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
   obtain ⟨ψ, hψ⟩ := Stacks.ConstantSheaf.exists_surjective_of_constantSheaf_iso
-    (Scheme.ProEt.topology X)
-    ⟨Scheme.ProEt.mk (𝟙 X),
-      Scheme.ProEt.bot_notMem_topology_of_nonempty (V := Scheme.ProEt.mk (𝟙 X)) x⟩
+    (AlgebraicGeometry.Scheme.ProEt.topology X)
+    ⟨AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X),
+      Scheme.ProEt.bot_notMem_topology_of_nonempty (V := AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)) x⟩
     (ModuleCat.of R PUnit) M ((c.map_isZero (ModuleCat.isZero_of_subsingleton _)).iso h)
   rw [ModuleCat.isZero_iff_subsingleton]
   refine ⟨fun a b => ?_⟩
@@ -137,15 +139,15 @@ of `D(R)` such that `\underline{E}` is bounded above and has constructible cohom
 so `Hⁱ(E)` is finite, and it vanishes with `Hⁱ(\underline{E})`; Stacks 066E concludes. -/
 theorem isPseudoCoherent_of_hasConstructibleCohomology_constantSheaf [IsNoetherianRing R]
     (E : DerivedCategory (ModuleCat.{max (u + 1) w} R)) (b : ℤ)
-    (hb : ((constantSheaf (Scheme.ProEt.topology X)
+    (hb : ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} R)).mapDerivedCategory.obj E).IsLE b)
-    (hE : HasConstructibleModuleSheafCohomology.{u, w} X R ((constantSheaf (Scheme.ProEt.topology X)
+    (hE : HasConstructibleModuleSheafCohomology.{u, w} X R ((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
       (ModuleCat.{max (u + 1) w} R)).mapDerivedCategory.obj E)) :
     StacksDraft.PseudoCoherence.IsPseudoCoherent E := by
-  let c := constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
+  let c := constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
   let e : ∀ i, (DerivedCategory.homologyFunctor _ i).obj (c.mapDerivedCategory.obj E) ≅
       c.obj ((DerivedCategory.homologyFunctor _ i).obj E) := fun i =>
-    (c.mapDerivedCategoryHomologyIso i).app E
+    ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso c i)).app E
   refine ((StacksDraft.PseudoCoherence.pseudoCoherent_iff_boundedAbove_finite_homology E 0
     R).2.1).2 ⟨⟨b, fun i hi => ?_⟩, fun i => ?_⟩
   · exact isZero_of_isZero_constantSheaf _
@@ -157,7 +159,7 @@ end ConstantValues
 
 section Reduction
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
   [IsNoetherianRing Λ]
 
 attribute [local instance] Sheaf.monoidalCategory Sheaf.symmetricCategory
@@ -174,32 +176,32 @@ Indeed `E_n` is the reduction `Λ/Iⁿ ⊗_Λ N` of the fibre `N` of `P` at a po
 `E_1` is pseudo-coherent, its constant complex having constructible bounded above cohomology;
 and Stacks 0CQF, applied to the tower of the reductions of `N`, produces `F`. The isomorphisms
 need not be compatible as `n` varies. -/
-theorem exists_isBoundedAboveFiniteFree_reduction_iso [IsAffine X] [Nonempty X]
+theorem exists_isBoundedAboveFiniteFree_reduction_iso [AlgebraicGeometry.IsAffine X] [Nonempty X]
     (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
     (hconstant : ∀ n : ℕ, ∃ E : DerivedCategory (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n)),
       Nonempty ((derivedReduction.{u, w} X Λ (I ^ n)).obj K ≅
-        (constantSheaf (Scheme.ProEt.topology X)
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
           (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n))).mapDerivedCategory.obj E))
-    {P : CochainComplex (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
+    {P : CochainComplex (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ)) ℤ}
     (eP : DerivedCategory.Q.obj P ≅ (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)
     (hP : CochainComplex.KFlatBifunctor.KFlat (MonoidalCategory.curriedTensor
-      (Sheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P) :
+      (Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} Λ))) P) :
     ∃ F : CochainComplex (ModuleCat.{max (u + 1) w} (AdicCompletion I Λ)) ℤ,
       StacksDraft.PseudoCoherence.IsBoundedAboveFiniteFree F ∧ ∀ n : ℕ,
         Nonempty (DerivedCategory.Q.obj
-          (((Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X)
+          (((Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
             (Ideal.Quotient.mk (I ^ (n + 1)))).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≅
           DerivedCategory.Q.obj
-            (((Stacks.ModuleSheaf.extendScalars (Scheme.ProEt.topology X)
+            (((Stacks.ModuleSheaf.extendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
               (AdicCompletion.evalₐ I (n + 1)).toRingHom).mapHomologicalComplex
                 (ComplexShape.up ℤ)).obj
-              (((constantSheaf (Scheme.ProEt.topology X)
+              (((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
                 (ModuleCat.{max (u + 1) w} (AdicCompletion I Λ))).mapHomologicalComplex
                   (ComplexShape.up ℤ)).obj F))) := by
   obtain ⟨x⟩ := ‹Nonempty X›
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let Φ := Scheme.ProEt.clopenPoint hX x
   let N := ((Stacks.ModuleSheaf.moduleSheafFiber Λ Φ).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj P
@@ -271,12 +273,12 @@ a complex of constant sheaves is read, as in the source's proof, as K ⊗_Λ^L �
 \\underline{E_n} for an object E_n of D(Λ/I^n)"]
 theorem
     isMittagLefflerCategorical_derivedReductionSectionsSystem_of_isConstructibleViaDerivedReduction
-    [IsAffine X] (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
+    [AlgebraicGeometry.IsAffine X] (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
     (hconstant : ∀ n : ℕ, ∃ E : DerivedCategory (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n)),
       Nonempty ((derivedReduction.{u, w} X Λ (I ^ n)).obj K ≅
-        (constantSheaf (Scheme.ProEt.topology X)
+        (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
           (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ n))).mapDerivedCategory.obj E)) :
     IsMittagLefflerCategorical (derivedReductionSectionsSystem X Λ I
       ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)) := by
@@ -287,7 +289,7 @@ theorem
             ((derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K)).obj (op i)) :=
           subsingleton_sheafSections_terminal_of_isEmpty _
         exact Subsingleton.elim _ _⟩
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let K' := (derivedModuleEquiv.{u, max (u + 1) w, w} X Λ).inverse.obj K
   obtain ⟨P, p, hP, hp⟩ :=
     Stacks.ModuleSheaf.exists_kFlat_quasiIso (DerivedCategory.Q.objPreimage K')
@@ -324,3 +326,4 @@ end Reduction
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

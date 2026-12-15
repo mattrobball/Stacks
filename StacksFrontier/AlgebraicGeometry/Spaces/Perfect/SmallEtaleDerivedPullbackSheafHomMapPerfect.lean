@@ -47,6 +47,7 @@ Since `v ≫ f = g ≫ w`, `Lv^*(c^f)` is invertible on every such chart, and so
 * [Stacks Project, Tag 0DKY](https://stacks.math.columbia.edu/tag/0DKY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -55,9 +56,10 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -65,7 +67,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] hasMapBifunctor_sheafTensor_smallEtaleModel
 attribute [local instance 3000] Abelian.toPreadditive
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
 
 /-- **The map of Stacks 08I3 only depends on the morphism through its value**: for `f = f'`,
 the map for `f` at `(K, L)` is invertible exactly when the map for `f'` is. -/
@@ -104,7 +106,7 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect (f : X ⟶ Y)
       exists_chart_pullback B S hS f V₁ q₁ hq₁ (m' ≫ m'') z₁ w hw.symm
     refine ⟨T', π ≫ π₁, Sieve.le_generate R _ _ (show R (π ≫ π₁) from ⟨W', p', hp',
       (hR₀mod m'' hm'').chartRestriction m'⟩), w', ?_⟩
-    rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hw'₁, hz₁]
+    rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hw'₁, hz₁]
   · -- the chart `v : V ⟶ X`, the chart `w : W ⟶ Y` and `chartSpaceHom q : V ⟶ W` over `f`
     have hv := isEtale_chartToSpace B S hS X V
     have hw := isEtale_chartToSpace B S hS Y W
@@ -132,3 +134,4 @@ theorem isIso_smallEtaleDerivedPullbackSheafHomMap_of_isPerfect (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,11 +69,11 @@ variable {X : Type u} [TopologicalSpace X]
 /-- A coherent sheaf of modules in the sense of
 `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/Coherent.lean` is coherent in the sense of
 Stacks Tag 01BW.  The two classes have the same two fields. -/
-public theorem IsCoherent.sheafOfModules (h : IsCoherent M) : _root_.SheafOfModules.IsCoherent M :=
+public theorem IsCoherent.sheafOfModules (h : IsCoherent M) : Root.SheafOfModules.IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- The converse direction of `IsCoherent.sheafOfModules`. -/
-public theorem isCoherent_of_sheafOfModules (h : _root_.SheafOfModules.IsCoherent M) :
+public theorem isCoherent_of_sheafOfModules (h : Root.SheafOfModules.IsCoherent M) :
     IsCoherent M :=
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
@@ -81,7 +81,7 @@ public theorem isCoherent_of_sheafOfModules (h : _root_.SheafOfModules.IsCoheren
 finite type and that the kernel of the associated map of every finite family of sections over
 every open is of finite type. -/
 public theorem isCoherent_iff_sheafOfModules_isCoherent :
-    IsCoherent M ↔ _root_.SheafOfModules.IsCoherent M :=
+    IsCoherent M ↔ Root.SheafOfModules.IsCoherent M :=
   ⟨IsCoherent.sheafOfModules M, isCoherent_of_sheafOfModules M⟩
 
 variable {M} (R)
@@ -89,13 +89,13 @@ variable {M} (R)
 /-- From `Coh(𝒪_X)` as cut out by `Stacks.SheafOfModules.IsCoherent` to `Coh(𝒪_X)` as cut out by
 `SheafOfModules.IsCoherent`. -/
 public noncomputable def coherentModulesToAlgebraicGeometry :
-    CoherentModules R ⥤ _root_.AlgebraicGeometry.SheafOfModules.CoherentModules R where
+    CoherentModules R ⥤ AlgebraicGeometry.SheafOfModules.CoherentModules R where
   obj N := ⟨N.obj, IsCoherent.sheafOfModules _ N.property⟩
   map f := ⟨f.hom⟩
 
 /-- The inverse of `coherentModulesToAlgebraicGeometry`. -/
 public noncomputable def coherentModulesOfAlgebraicGeometry :
-    _root_.AlgebraicGeometry.SheafOfModules.CoherentModules R ⥤ CoherentModules R where
+    AlgebraicGeometry.SheafOfModules.CoherentModules R ⥤ CoherentModules R where
   obj N := ⟨N.obj, isCoherent_of_sheafOfModules _ N.property⟩
   map f := ⟨f.hom⟩
 
@@ -104,7 +104,7 @@ is cut out by the `@[stacks 01BV]`-tagged class and is what the reflexive-hull a
 stated over; `AlgebraicGeometry.SheafOfModules.CoherentModules` is cut out by the class that
 `add_to_stacks 01BV` points at.  They are isomorphic on the nose. -/
 public noncomputable def coherentModulesEquiv :
-    CoherentModules R ≌ _root_.AlgebraicGeometry.SheafOfModules.CoherentModules R where
+    CoherentModules R ≌ AlgebraicGeometry.SheafOfModules.CoherentModules R where
   functor := coherentModulesToAlgebraicGeometry R
   inverse := coherentModulesOfAlgebraicGeometry R
   unitIso := Iso.refl _
@@ -119,7 +119,7 @@ the category `𝒞` of Tags 0EBH and 0EBJ, presented as a single full subcategor
 rather than as a subcategory of the coherent ones. -/
 public abbrev ReflexiveCoherentModules (X : Scheme.{u}) :=
   ObjectProperty.FullSubcategory
-    (fun F : X.Modules => _root_.SheafOfModules.IsCoherent F ∧ IsReflexive F)
+    (fun F : X.Modules => Root.SheafOfModules.IsCoherent F ∧ IsReflexive F)
 
 /-- From the nested presentation of `𝒞` to the flattened one. -/
 public noncomputable def toReflexiveCoherentModules (X : Scheme.{u}) :

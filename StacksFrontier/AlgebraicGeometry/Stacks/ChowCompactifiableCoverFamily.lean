@@ -38,15 +38,17 @@ taken once, at the end of the proof of [Stacks, Tag 0CQ8].
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A proper compactifiable cover** of a 1-morphism `f : 𝒳 ⟶ Y` from an algebraic stack to an
 algebraic space: algebraic spaces `Z ⊆ Z̄` (an open immersion `j`), a proper morphism
@@ -221,7 +223,7 @@ theorem of_baseChange {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY' : IsAlge
   let Q := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY g) f
   exact of_proper g hg Q.snd
     (isProper_baseChange B S hS (algebraicSpaceStackMap.{u, w} B S hS hY' hY g) f Q.swap
-      (Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f))
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap (isTwoFibreProduct_twoFibreProductSquare B S hS _ f))
       ((isProper_algebraicSpaceStackMap_iff.{u, w} B S hS hY' hY g).2 hg))
     Q.iso.symm h hP
 
@@ -237,3 +239,4 @@ end HasCompactifiableCovers
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

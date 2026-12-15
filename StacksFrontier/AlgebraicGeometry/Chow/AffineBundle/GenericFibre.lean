@@ -102,7 +102,7 @@ theorem exists_genericFibreι_eq {X Y : Scheme.{u}} [IrreducibleSpace Y] (f : X 
 /-- **The generic fibre of the affine line over an integral base is the affine line over the
 function field.** Affine space is stable under base change, so the generic fibre of
 `𝔸¹_Y ⟶ Y` is `𝔸¹_{Spec R(Y)}`, which is `Spec R(Y)[T]`. -/
-def genericFibreAffineLineIso (Y : Scheme.{u}) [IsIntegral Y] :
+def genericFibreAffineLineIso (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] :
     Spec (CommRingCat.of (Polynomial ↑Y.functionField)) ≅
       genericFibre (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) :=
   (affineLineSpecIsoSpecPolynomial Y.functionField).symm ≪≫
@@ -111,13 +111,13 @@ def genericFibreAffineLineIso (Y : Scheme.{u}) [IsIntegral Y] :
 /-- **The affine line over the function field, as the generic fibre of the affine line over
 `Y`.** This is the morphism `𝔸¹_{R(Y)} ⟶ 𝔸¹_Y` whose image is the fibre over the generic point
 of `Y`. -/
-def affineLineGenericFibreι (Y : Scheme.{u}) [IsIntegral Y] :
+def affineLineGenericFibreι (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] :
     Spec (CommRingCat.of (Polynomial ↑Y.functionField)) ⟶ 𝔸(ULift.{u} (Fin 1); Y) :=
   (genericFibreAffineLineIso Y).hom ≫ genericFibreι (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)
 
 /-- `Stacks.Chow.affineLineGenericFibreι` is the base change of `Spec R(Y) ⟶ Y` to affine
 lines. -/
-theorem affineLineGenericFibreι_eq (Y : Scheme.{u}) [IsIntegral Y] :
+theorem affineLineGenericFibreι_eq (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] :
     affineLineGenericFibreι Y = (affineLineSpecIsoSpecPolynomial Y.functionField).inv ≫
       AffineSpace.map (ULift.{u} (Fin 1)) (fromSpecFunctionField Y) := by
   rw [affineLineGenericFibreι, genericFibreAffineLineIso, Iso.trans_hom, Iso.symm_hom,
@@ -127,7 +127,7 @@ theorem affineLineGenericFibreι_eq (Y : Scheme.{u}) [IsIntegral Y] :
 /-- The generic fibre of the affine line sits over `Spec R(Y) ⟶ Y`: the inclusion
 `𝔸¹_{R(Y)} ⟶ 𝔸¹_Y` carries the structure morphism of `𝔸¹_Y` to the structure morphism of
 `Spec R(Y)[T]` followed by `Spec R(Y) ⟶ Y`. -/
-theorem affineLineGenericFibreι_over (Y : Scheme.{u}) [IsIntegral Y] :
+theorem affineLineGenericFibreι_over (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y] :
     affineLineGenericFibreι Y ≫ (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) =
       Spec.map (CommRingCat.ofHom
           (Polynomial.C : ↑Y.functionField →+* Polynomial ↑Y.functionField)) ≫
@@ -137,7 +137,7 @@ theorem affineLineGenericFibreι_over (Y : Scheme.{u}) [IsIntegral Y] :
 
 /-- Applying `Stacks.Chow.affineLineGenericFibreι` to a point of `Spec R(Y)[T]` read through
 `Stacks.Chow.genericFibreAffineLineIso` is the inclusion of the generic fibre. -/
-theorem affineLineGenericFibreι_genericFibreAffineLineIso_inv (Y : Scheme.{u}) [IsIntegral Y]
+theorem affineLineGenericFibreι_genericFibreAffineLineIso_inv (Y : Scheme.{u}) [AlgebraicGeometry.IsIntegral Y]
     (z : ↥(genericFibre (𝔸(ULift.{u} (Fin 1); Y) ↘ Y))) :
     affineLineGenericFibreι Y ((genericFibreAffineLineIso Y).inv z) =
       genericFibreι (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) z := by

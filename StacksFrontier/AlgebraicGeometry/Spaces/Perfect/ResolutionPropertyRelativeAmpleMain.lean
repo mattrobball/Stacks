@@ -87,17 +87,19 @@ freeness of `f^*ℰ`.
 * [Stacks Project, Tag 03BS](https://stacks.math.columbia.edu/tag/03BS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 0GUT, for one module.**  Let `f : X ⟶ Y` be a morphism of algebraic spaces over a
 scheme with `Y` quasi-compact, quasi-separated and carrying the resolution property, and let `L`
@@ -115,12 +117,12 @@ chart Stacks 01Q3 (7) generates the twist `𝓕 ⊗ L^{⊗ n}` for `n` large, in
 into an epimorphism `f^*ℰ ⟶ 𝓕 ⊗ L^{⊗ n}` with `ℰ` finite locally free on `Y`; and
 `AlgebraicGeometry.Space.epi_sheafTensorIntTensorPowUntwistMap` untwists it to an epimorphism
 `f^*ℰ ⊗ L^{⊗ -n} ⟶ 𝓕`. -/
-theorem exists_finiteLocallyFree_epi_of_isRelativelyAmple (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_finiteLocallyFree_epi_of_isRelativelyAmple (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (L : Modules.{u, u} B S hS X.obj X.property)
     (hLinv : IsInvertibleModule X L) (hL : IsRelativelyAmple B S hS f L)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
     (hYres : HasResolutionProperty.{u, u} B S hS Y.obj Y.property)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hFqc : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFft : SheafOfModules.IsFiniteTypeOnSite F) :
     ∃ (E : Modules.{u, u} B S hS X.obj X.property) (_ : SheafOfModules.IsFiniteLocallyFreeOnSite E)
       (ψ : E ⟶ F), Epi ψ := by
@@ -160,7 +162,7 @@ to state `IsAbsolutelyQuasiSeparated`, this tree's spelling of quasi-separatedne
 Quasi-compactness and quasi-separatedness of `f` are *derived* from `hL` by Stacks 0D34 and 03KK,
 not assumed. -/
 @[stacks 0GUT]
-theorem hasResolutionProperty_source_of_isRelativelyAmple (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem hasResolutionProperty_source_of_isRelativelyAmple (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (L : Modules.{u, u} B S hS X.obj X.property)
     (hLinv : IsInvertibleModule X L) (hL : IsRelativelyAmple B S hS f L)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj) (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj)
@@ -174,3 +176,4 @@ theorem hasResolutionProperty_source_of_isRelativelyAmple (hZ : B.Contains (⊤_
 end AlgebraicGeometry.Space
 
 end
+end Stacks

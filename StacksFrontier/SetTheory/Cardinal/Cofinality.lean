@@ -39,9 +39,11 @@ representative forward to that supremum gives the required factorization
 (`DirectLimit.mk_apply`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Ordinal
+open scoped _root_.Ordinal
 
 universe u v
 
@@ -73,3 +75,4 @@ theorem exists_factorization_of_mk_lt_cof {β : Ordinal.{u}}
 end Ordinal
 
 end
+end Stacks

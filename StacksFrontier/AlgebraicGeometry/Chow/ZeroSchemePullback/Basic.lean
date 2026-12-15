@@ -84,7 +84,7 @@ zero scheme factors through itself by the identity. -/
 private theorem pullbackGlobalSections_subschemeι_eq_zero (X : Scheme.{u}) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) :
-    pullbackGlobalSections (zeroScheme X L s).subschemeι L s = 0 :=
+    AlgebraicGeometry.pullbackGlobalSections (zeroScheme X L s).subschemeι L s = 0 :=
   (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X L s
     (zeroScheme X L s).subschemeι).2 ⟨𝟙 _, by simp⟩
 
@@ -92,11 +92,11 @@ private theorem pullbackGlobalSections_subschemeι_eq_zero (X : Scheme.{u}) (L :
 section. -/
 private theorem pullbackGlobalSections_comp_eq_zero_iff {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) (L : Z.Modules) (s : Γ(L, ⊤)) :
-    pullbackGlobalSections (f ≫ g) L s = 0 ↔
-      pullbackGlobalSections f ((Scheme.Modules.pullback g).obj L)
-        (pullbackGlobalSections g L s) = 0 := by
+    AlgebraicGeometry.pullbackGlobalSections (f ≫ g) L s = 0 ↔
+      AlgebraicGeometry.pullbackGlobalSections f ((Scheme.Modules.pullback g).obj L)
+        (AlgebraicGeometry.pullbackGlobalSections g L s) = 0 := by
   rw [← AlgebraicGeometry.SectionsEqualizer.pullbackGlobalSections_comp]
-  refine ⟨fun h => pullbackGlobalSections_injective_pullbackComp f g L ?_, fun h => ?_⟩
+  refine ⟨fun h => AlgebraicGeometry.pullbackGlobalSections_injective_pullbackComp f g L ?_, fun h => ?_⟩
   · simpa using h
   · simp [h]
 
@@ -109,32 +109,32 @@ identities this is the cartesian square `Z(f^* s) ≅ X' ×_X Z(s)` of the tag. 
 theorem zeroScheme_pullback {X X' : Scheme.{u}} (f : X' ⟶ X) (L : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
     (s : Γ(L, ⊤)) :
-    zeroScheme X' ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s) =
+    zeroScheme X' ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s) =
       (zeroScheme X L s).comap f := by
-  let D' := zeroScheme X' ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s)
+  let D' := zeroScheme X' ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s)
   let D := zeroScheme X L s
   let i' := D'.subschemeι
   let i := D.subschemeι
-  have hi' : pullbackGlobalSections i' ((Scheme.Modules.pullback f).obj L)
-      (pullbackGlobalSections f L s) = 0 :=
+  have hi' : AlgebraicGeometry.pullbackGlobalSections i' ((Scheme.Modules.pullback f).obj L)
+      (AlgebraicGeometry.pullbackGlobalSections f L s) = 0 :=
     pullbackGlobalSections_subschemeι_eq_zero X' ((Scheme.Modules.pullback f).obj L)
-      (pullbackGlobalSections f L s)
-  have hcompzero : pullbackGlobalSections (i' ≫ f) L s = 0 :=
+      (AlgebraicGeometry.pullbackGlobalSections f L s)
+  have hcompzero : AlgebraicGeometry.pullbackGlobalSections (i' ≫ f) L s = 0 :=
     (pullbackGlobalSections_comp_eq_zero_iff i' f L s).2 hi'
   obtain ⟨g, hg⟩ :=
     (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X L s (i' ≫ f)).mp hcompzero
   have hpb : IsPullback i' g f i := by
     refine IsPullback.of_isLimit (c := PullbackCone.mk i' g hg.symm) ?_
     have hsection (c : PullbackCone f i) :
-        pullbackGlobalSections c.fst ((Scheme.Modules.pullback f).obj L)
-          (pullbackGlobalSections f L s) = 0 := by
+        AlgebraicGeometry.pullbackGlobalSections c.fst ((Scheme.Modules.pullback f).obj L)
+          (AlgebraicGeometry.pullbackGlobalSections f L s) = 0 := by
       refine (pullbackGlobalSections_comp_eq_zero_iff c.fst f L s).1 ?_
       rw [c.condition, pullbackGlobalSections_comp_eq_zero_iff,
         pullbackGlobalSections_subschemeι_eq_zero X L s]
       simp
     choose lift lift_fst using fun c : PullbackCone f i =>
       (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme X'
-        ((Scheme.Modules.pullback f).obj L) (pullbackGlobalSections f L s) c.fst).mp (hsection c)
+        ((Scheme.Modules.pullback f).obj L) (AlgebraicGeometry.pullbackGlobalSections f L s) c.fst).mp (hsection c)
     have lift_snd (c : PullbackCone f i) : lift c ≫ g = c.snd :=
       (cancel_mono i).1 <| by rw [Category.assoc, hg, ← Category.assoc, lift_fst, c.condition]
     exact PullbackCone.IsLimit.mk hg.symm lift lift_fst lift_snd

@@ -36,15 +36,17 @@ is true or false. The question is stated here as a proposition,
 * [Stacks Project, Tag 06RG](https://stacks.math.columbia.edu/tag/06RG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The closed sets of the canonical stratification.** The transfinite sequence
 `T_α = |𝒳| \ ⋃_{β < α} f T_β` of sets of points of `𝒳`, where `f T` is the largest gerbe in `T`
@@ -176,7 +178,7 @@ as a proposition, and neither it nor its negation is proved. By
 @[stacks 06RG "the open question of the remark, stated as a proposition; neither it nor its \
 negation is proved"]
 def CanonicalGerbeStratificationIndexCountable : Prop :=
-  ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (𝒳 : AlgebraicStacks.{u, w} B S hS),
     IsQuasiCompactMorphism.{u, w} B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳) →
       (canonicalGerbeStratificationIndex B S hS 𝒳).Countable
@@ -186,7 +188,7 @@ index sets are all countable if and only if every well-ordered family of nonempt
 `Wᵢ` covering `|𝒳|`, each the largest gerbe in `|𝒳| \ ⋃_{j < i} Wⱼ`, has a countable index set. -/
 theorem canonicalGerbeStratificationIndexCountable_iff :
     CanonicalGerbeStratificationIndexCountable.{u, w} ↔
-      ∀ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+      ∀ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
         (𝒳 : AlgebraicStacks.{u, w} B S hS),
         IsQuasiCompactMorphism.{u, w} B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳) →
         ∀ (I : Type (u + 2)) [LinearOrder I] [WellFoundedLT I]
@@ -206,3 +208,4 @@ theorem canonicalGerbeStratificationIndexCountable_iff :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

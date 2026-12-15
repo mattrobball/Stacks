@@ -43,17 +43,19 @@ is the reduced closed subscheme of the scheme of `W` on the preimage of `|Z|`.
 * [Stacks Project, Tag 03H4](https://stacks.math.columbia.edu/tag/03H4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (Z : PrimeDivisor B S hS X)
 
@@ -134,9 +136,10 @@ theorem PrimeDivisor.range_baseChangeChartProj (W : SmallEtale B S hS X) :
 
 /-- **The scheme of `W ×_X Z` is reduced**, `Z` being an integral algebraic space. -/
 theorem PrimeDivisor.isReduced_chartScheme_baseChangeChart (W : SmallEtale B S hS X) :
-    IsReduced (chartScheme (Z.baseChangeChart B S hS hX W)) :=
+    AlgebraicGeometry.IsReduced (chartScheme (Z.baseChangeChart B S hS hX W)) :=
   isReduced_chartScheme_of_isIntegralSpace Z.closed.1 Z.integral _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

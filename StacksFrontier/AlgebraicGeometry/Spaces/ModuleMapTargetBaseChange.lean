@@ -53,27 +53,29 @@ system.
 * [Stacks Project, Tag 0CWC](https://stacks.math.columbia.edu/tag/0CWC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_moduleMapTargetBaseChange
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_moduleMapTargetBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   (hasPullbacks_presheaf_moduleMapTargetBaseChange B S hS).has_limit _
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Pullback along a composite and along an isomorphism, condition by condition -/
 
@@ -296,14 +298,14 @@ theorem isPullback_baseChangeTargetSpace :
 /-- The inverse image of the source module along the projection `X ×_Y Y' ⟶ X` is
 quasi-coherent (Stacks 03GA). -/
 theorem isQuasicoherentOnSite_baseChangeTargetF :
-    ((modulePullback B S hS (D.baseChangeTargetProjection b)).obj D.F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.baseChangeTargetProjection b)).obj D.F)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (D.baseChangeTargetProjection b) D.F D.quasicoherent_F
 
 /-- The inverse image of the target module along the projection `X ×_Y Y' ⟶ X` is
 quasi-coherent (Stacks 03GA). -/
 theorem isQuasicoherentOnSite_baseChangeTargetG :
-    ((modulePullback B S hS (D.baseChangeTargetProjection b)).obj D.G).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS (D.baseChangeTargetProjection b)).obj D.G)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
     (D.baseChangeTargetProjection b) D.G D.quasicoherent_G
 
@@ -620,3 +622,4 @@ end ModuleMapSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

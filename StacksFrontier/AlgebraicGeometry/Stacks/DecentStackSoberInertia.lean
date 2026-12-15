@@ -53,15 +53,17 @@ is decent, so `U` is decent (**Stacks 0GW5**) and `|U|` is sober (**Stacks 03K6*
 * [Stacks Project, Tag 03K6](https://stacks.math.columbia.edu/tag/03K6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The space of points of a decent gerbe over an algebraic space is quasi-sober.** If `𝒢` is
 decent and a gerbe over an algebraic stack `𝒴` represented by an algebraic space `F`, then `𝒴`
@@ -127,10 +129,10 @@ a 1-morphism `f : 𝒬 ⟶ 𝒳` of algebraic stacks with fully faithful underly
 projection of `𝒬` is a base change of that of `𝒳` (**Stacks 06R5**), and quasi-compactness is
 stable under base change (**Stacks 050V**). -/
 theorem isQuasiCompactMorphism_inertia_of_fullyFaithful {𝒬 𝒳 : AlgebraicStacks.{u, w} B S hS}
-    (f : 𝒬 ⟶ 𝒳) (hf : (CatFiberedInGroupoids.homFunctor f.hom).FullyFaithful)
+    (f : 𝒬 ⟶ 𝒳) (hf : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).FullyFaithful)
     (hqc : IsQuasiCompactMorphism.{u, w} B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒳)) :
     IsQuasiCompactMorphism.{u, w} B S hS (inertiaProjectionAlgebraicStacks B S hS 𝒬) :=
-  isQuasiCompactMorphism_baseChange B S hS _ f _ (Bicategory.isTwoFibreProduct_swap
+  isQuasiCompactMorphism_baseChange B S hS _ f _ (CategoryTheory.Bicategory.isTwoFibreProduct_swap
     (isTwoFibreProduct_inertiaFullyFaithfulSquareAlgebraicStacks B S hS f hf)) hqc
 
 /-- **Stacks 0GW9.** Let `𝒳` be a decent algebraic stack over `S` such that the inertia projection
@@ -189,3 +191,4 @@ theorem t0Space_and_quasiSober_points_of_isDecent (𝒳 : AlgebraicStacks.{u, w}
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

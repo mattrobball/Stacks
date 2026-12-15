@@ -83,13 +83,15 @@ its sections with the module structure forgotten; the sheaf condition in that fo
 * [Stacks Project, Tag 0FSF](https://stacks.math.columbia.edu/tag/0FSF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section BoundaryPairs
 
@@ -257,7 +259,7 @@ noncomputable def boundaryPairFamily (τ : P ⟶ M) :
     GradedGeneratorFamily (boundaryPairs τ.toHomologicalComplex)
       (GradedModule.ofDifferentialGraded P) where
   app n V s _ :=
-    homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n) V (s.pair n)
+    Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n) V (s.pair n)
   naturality := by
     intro n V W f s _ _
     exact homSections_naturality
@@ -269,7 +271,7 @@ the boundary pair `s.pair n` under the cocycle component followed by the inclusi
     (s : (boundaryPairs τ.toHomologicalComplex).sheaf.obj.obj V)
     (hs : (boundaryPairs τ.toHomologicalComplex).HasDegree V s n) :
     (boundaryPairFamily τ).app n V s hs =
-      homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n) V
+      Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n) V
         (s.pair n) :=
   rfl
 
@@ -279,11 +281,11 @@ lift of the family into a homomorphism of *differential* graded modules. -/
 theorem boundaryPairFamily_closed (τ : P ⟶ M) (n : ℤ) (V : Cᵒᵖ)
     (s : (boundaryPairs τ.toHomologicalComplex).sheaf.obj.obj V)
     (hs : (boundaryPairs τ.toHomologicalComplex).HasDegree V s n) :
-    homSections (P.complex.d n (n + 1)) V ((boundaryPairFamily τ).app n V s hs) = 0 := by
-  calc homSections (P.complex.d n (n + 1)) V ((boundaryPairFamily τ).app n V s hs)
-      = homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n
+    Root.SheafOfModules.homSections (P.complex.d n (n + 1)) V ((boundaryPairFamily τ).app n V s hs) = 0 := by
+  calc Root.SheafOfModules.homSections (P.complex.d n (n + 1)) V ((boundaryPairFamily τ).app n V s hs)
+      = Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n
           ≫ P.complex.d n (n + 1)) V (s.pair n) := rfl
-    _ = homSections (0 : boundaryPairObj τ.toHomologicalComplex n ⟶ P.complex.X (n + 1)) V
+    _ = Root.SheafOfModules.homSections (0 : boundaryPairObj τ.toHomologicalComplex n ⟶ P.complex.X (n + 1)) V
           (s.pair n) :=
         homSections_congr (by rw [P.complex.iCycles_d, comp_zero]) V (s.pair n)
     _ = 0 := homSections_zero V (s.pair n)
@@ -295,9 +297,9 @@ theorem boundaryPairFamily_eq_iCycles (τ : P ⟶ M) (n : ℤ) (V : Cᵒᵖ)
     (y : (boundaryPairObj τ.toHomologicalComplex n).val.obj V) :
     (boundaryPairFamily τ).app n V (boundaryPairSection τ.toHomologicalComplex n V y)
         (boundaryPairSection_hasDegree τ.toHomologicalComplex n V y) =
-      homSections (P.complex.iCycles n) V
-        (homSections (boundaryPairCycle τ.toHomologicalComplex n) V y) := by
-  change homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n) V
+      Root.SheafOfModules.homSections (P.complex.iCycles n) V
+        (Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n) V y) := by
+  change Root.SheafOfModules.homSections (boundaryPairCycle τ.toHomologicalComplex n ≫ P.complex.iCycles n) V
     ((boundaryPairSection τ.toHomologicalComplex n V y).pair n) = _
   rw [boundaryPairSection_pair_self]
   exact homSections_comp (boundaryPairCycle τ.toHomologicalComplex n) (P.complex.iCycles n) V y
@@ -308,20 +310,21 @@ omit [HasWeakSheafify J (Type m)] in
 composed with the inclusion of the cocycles of `L` of degree `n`. -/
 theorem boundaryPairPrimitive_d (φ : K ⟶ L) (n : ℤ) (V : Cᵒᵖ)
     (y : (boundaryPairObj φ n).val.obj V) :
-    homSections (L.d (n - 1) n) V (homSections (boundaryPairPrimitive φ n) V y) =
-      homSections (φ.f n) V
-        (homSections (K.iCycles n) V (homSections (boundaryPairCycle φ n) V y)) := by
-  calc homSections (L.d (n - 1) n) V (homSections (boundaryPairPrimitive φ n) V y)
-      = homSections (boundaryPairPrimitive φ n ≫ L.d (n - 1) n) V y := rfl
-    _ = homSections (boundaryPairCycle φ n ≫ K.iCycles n ≫ φ.f n) V y :=
+    Root.SheafOfModules.homSections (L.d (n - 1) n) V (Root.SheafOfModules.homSections (boundaryPairPrimitive φ n) V y) =
+      Root.SheafOfModules.homSections (φ.f n) V
+        (Root.SheafOfModules.homSections (K.iCycles n) V (Root.SheafOfModules.homSections (boundaryPairCycle φ n) V y)) := by
+  calc Root.SheafOfModules.homSections (L.d (n - 1) n) V (Root.SheafOfModules.homSections (boundaryPairPrimitive φ n) V y)
+      = Root.SheafOfModules.homSections (boundaryPairPrimitive φ n ≫ L.d (n - 1) n) V y := rfl
+    _ = Root.SheafOfModules.homSections (boundaryPairCycle φ n ≫ K.iCycles n ≫ φ.f n) V y :=
         homSections_congr (by
           rw [← HomologicalComplex.cyclesMap_i φ n, ← Category.assoc,
             boundaryPairCycle_cyclesMap φ n, Category.assoc, HomologicalComplex.toCycles_i]) V y
-    _ = homSections (φ.f n) V
-          (homSections (K.iCycles n) V (homSections (boundaryPairCycle φ n) V y)) := rfl
+    _ = Root.SheafOfModules.homSections (φ.f n) V
+          (Root.SheafOfModules.homSections (K.iCycles n) V (Root.SheafOfModules.homSections (boundaryPairCycle φ n) V y)) := rfl
 
 end BoundaryPairs
 
 end SheafOfModules
 
 end
+end Stacks

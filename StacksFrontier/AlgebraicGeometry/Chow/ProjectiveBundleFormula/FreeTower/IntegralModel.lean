@@ -74,7 +74,7 @@ attribute [local implicit_reducible] AlgebraicGeometry.projectiveSpaceAtUniverse
 variable (n : ℕ)
 
 /-- `ℙⁿ_ℤ` is integral. -/
-instance isIntegral_projectiveSpaceAtUniverse : IsIntegral (projectiveSpaceAtUniverse.{u} n) :=
+instance isIntegral_projectiveSpaceAtUniverse : AlgebraicGeometry.IsIntegral (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :=
   Stacks.AlgebraicGeometry.ProjPolyChart.isIntegral_proj (ULift.{u} ℤ) n
 
 /-- The coordinate sections of `𝒪(1)` on `ℙⁿ_ℤ` are nonzero. -/
@@ -84,45 +84,45 @@ theorem coordGlobalSection_ne_zero (i : Fin (n + 1)) : coordGlobalSection.{u} n 
 
 /-- `ℙⁿ` over the terminal scheme is the integral model. -/
 def projectiveSpaceOverTerminalIso :
-    projectiveSpaceOver n (⊤_ Scheme.{u}) ≅ projectiveSpaceAtUniverse.{u} n :=
+    AlgebraicGeometry.projectiveSpaceOver n (⊤_ Scheme.{u}) ≅ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   have : IsIso (terminal.from (⊤_ Scheme.{u})) :=
     isIso_of_isTerminal terminalIsTerminal terminalIsTerminal _
   asIso (pullback.snd (terminal.from (⊤_ Scheme.{u}))
-    (terminal.from (projectiveSpaceAtUniverse.{u} n)))
+    (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
 
 /-- `ℙⁿ_ℤ ⟶ Spec ℤ` is locally of finite type. -/
 instance locallyOfFiniteType_terminal_from :
-    LocallyOfFiniteType (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
-  locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse n
+    LocallyOfFiniteType (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
+  AlgebraicGeometry.locallyOfFiniteType_terminal_from_projectiveSpaceAtUniverse n
 
 /-- `ℙⁿ_ℤ ⟶ Spec ℤ` is flat. -/
-instance flat_terminal_from : Flat (terminal.from (projectiveSpaceAtUniverse.{u} n)) :=
-  flat_terminal_from_projectiveSpaceAtUniverse n
+instance flat_terminal_from : Flat (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) :=
+  AlgebraicGeometry.flat_terminal_from_projectiveSpaceAtUniverse n
 
 /-- `ℙⁿ_ℤ ⟶ Spec ℤ` is proper. -/
-instance isProper_terminal_from : IsProper (terminal.from (projectiveSpaceAtUniverse.{u} n)) := by
+instance isProper_terminal_from : IsProper (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) := by
   have : IsProper (pullback.fst (terminal.from (⊤_ Scheme.{u}))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))) :=
-    isProper_projectiveSpaceOver n _
-  rw [show terminal.from (projectiveSpaceAtUniverse.{u} n) =
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) :=
+    AlgebraicGeometry.isProper_projectiveSpaceOver n _
+  rw [show terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) =
     (projectiveSpaceOverTerminalIso n).inv ≫ pullback.fst (terminal.from (⊤_ Scheme.{u}))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) from terminal.hom_ext _ _]
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) from terminal.hom_ext _ _]
   infer_instance
 
 /-- `ℙⁿ_ℤ ⟶ Spec ℤ` has relative dimension `n`. -/
 theorem relativeDimension_terminal_from :
-    RelativeDimension (terminal.from (projectiveSpaceAtUniverse.{u} n)) n :=
+    AlgebraicGeometry.RelativeDimension (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) n :=
   have : LocallyOfFiniteType (pullback.fst (terminal.from (⊤_ Scheme.{u}))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))) :=
-    locallyOfFiniteType_projectiveSpaceOver n _
-  relativeDimension_of_iso_over (projectiveSpaceOverTerminalIso n).symm
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) :=
+    AlgebraicGeometry.locallyOfFiniteType_projectiveSpaceOver n _
+  AlgebraicGeometry.relativeDimension_of_iso_over (projectiveSpaceOverTerminalIso n).symm
     (pullback.fst (terminal.from (⊤_ Scheme.{u}))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))) _ (terminal.hom_ext _ _)
-    (relativeDimension_projectiveSpaceOver n _)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) _ (terminal.hom_ext _ _)
+    (AlgebraicGeometry.relativeDimension_projectiveSpaceOver n _)
 
 /-- The nonvanishing locus of `Tᵢ` is the standard chart `D₊(Tᵢ)`. -/
 theorem mem_nonvanishingLocus_coordGlobalSection_iff (i : Fin (n + 1))
-    (x : projectiveSpaceAtUniverse.{u} n) :
+    (x : AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     x ∈ Stacks.Ample.nonvanishingLocus (twistingSheafAtUniverse.{u} n)
         (coordGlobalSection.{u} n i) ↔
       x ∈ Proj.basicOpen (coordGrading.{u} n) (MvPolynomial.X i) :=
@@ -133,8 +133,8 @@ theorem mem_nonvanishingLocus_coordGlobalSection_iff (i : Fin (n + 1))
 /-- `𝒪(1)` on `ℙ⁰_ℤ` is trivial. -/
 theorem nonempty_twistingSheafAtUniverse_zero_iso :
     Nonempty (twistingSheafAtUniverse.{u} 0 ≅
-      SheafOfModules.unit (projectiveSpaceAtUniverse.{u} 0).ringCatSheaf) := by
-  set X := projectiveSpaceAtUniverse.{u} 0
+      SheafOfModules.unit (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 0).ringCatSheaf) := by
+  set X := AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 0
   set L := twistingSheafAtUniverse.{u} 0
   let s : L.sections := (Stacks.NonvanishingSpelling.sectionsEquiv X L).symm
     (coordGlobalSection.{u} 0 0)
@@ -148,41 +148,41 @@ theorem nonempty_twistingSheafAtUniverse_zero_iso :
     rw [iSup_unique] at hint
     rw [show (0 : Fin 1) = default from rfl, hint]
     trivial
-  have := isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L s hs
+  have := AlgebraicGeometry.isIso_unitHomEquiv_symm_of_nonvanishingLocus_eq_univ L s hs
   exact ⟨(asIso (L.unitHomEquiv.symm s)).symm⟩
 
 /-- The hyperplane `V(T₀)` of `ℙ^{n+1}_ℤ` is an effective Cartier divisor. -/
 theorem isEffectiveCartierDivisor_hyperplaneIdeal :
     Stacks.Divisors.IsEffectiveCartierDivisor (hyperplaneIdeal.{u} n) := by
-  set X := projectiveSpaceAtUniverse.{u} (n + 1)
+  set X := AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)
   set L := twistingSheafAtUniverse.{u} (n + 1)
   let s : L.sections := (Stacks.NonvanishingSpelling.sectionsEquiv X L).symm
     (coordGlobalSection.{u} (n + 1) 0)
   have hs : s.eval (Opposite.op ⊤) = coordGlobalSection.{u} (n + 1) 0 :=
     (Stacks.NonvanishingSpelling.sectionsEquiv X L).apply_symm_apply _
-  have h := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L s).2
+  have h := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection X L s).2
     (AlgebraicGeometry.isRegularSection_of_eval_top_ne_zero L s
       (hs ▸ coordGlobalSection_ne_zero (n + 1) 0))
   rwa [hs] at h
 
 /-- The standard chart `D₊(T₀)` of `ℙ^{n+1}_ℤ`. -/
-abbrev chartZero : (projectiveSpaceAtUniverse.{u} (n + 1)).Opens :=
+abbrev chartZero : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)).Opens :=
   Proj.basicOpen (coordGrading.{u} (n + 1)) (MvPolynomial.X 0)
 
 /-- The complement of `V(T₀)` in `ℙ^{n+1}_ℤ` is the standard chart `D₊(T₀)`. -/
 theorem coe_chartZero_eq_compl_support :
-    (chartZero.{u} n : Set (projectiveSpaceAtUniverse.{u} (n + 1))) =
-      ((hyperplaneIdeal.{u} n).support : Set (projectiveSpaceAtUniverse.{u} (n + 1)))ᶜ := by
-  set X := projectiveSpaceAtUniverse.{u} (n + 1)
+    (chartZero.{u} n : Set (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))) =
+      ((hyperplaneIdeal.{u} n).support : Set (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)))ᶜ := by
+  set X := AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)
   set L := twistingSheafAtUniverse.{u} (n + 1)
   let s : L.sections := (Stacks.NonvanishingSpelling.sectionsEquiv X L).symm
     (coordGlobalSection.{u} (n + 1) 0)
   have hs : s.eval (Opposite.op ⊤) = coordGlobalSection.{u} (n + 1) 0 :=
     (Stacks.NonvanishingSpelling.sectionsEquiv X L).apply_symm_apply _
-  have h := nonvanishingLocus_eq_compl_supportSet_zeroScheme L s
+  have h := AlgebraicGeometry.nonvanishingLocus_eq_compl_supportSet_zeroScheme L s
     (hs ▸ coordGlobalSection_ne_zero (n + 1) 0)
   rw [Stacks.NonvanishingSpelling.stalkNonvanishingLocus_symm_eq, hs] at h
-  change _ = (zeroScheme (projectiveSpaceAtUniverse (n + 1)) L
+  change _ = (AlgebraicGeometry.zeroScheme (AlgebraicGeometry.projectiveSpaceAtUniverse (n + 1)) L
     (coordGlobalSection (n + 1) 0)).supportSetᶜ
   rw [← h]
   ext x
@@ -193,7 +193,7 @@ def chartZeroIsoAffineSpace : (chartZero.{u} n).toScheme ≅
       𝔸(ULift.{u} (Fin (n + 1)); ⊤_ Scheme.{u}) :=
   have : IsIso (terminal.from (⊤_ Scheme.{u})) :=
     isIso_of_isTerminal terminalIsTerminal terminalIsTerminal _
-  (projectiveSpaceOver.chartIsoBasicOpen (n + 1) 0
+  (AlgebraicGeometry.projectiveSpaceOver.chartIsoBasicOpen (n + 1) 0
       (Equiv.ulift.trans (finSuccAboveEquiv 0))).symm ≪≫
     (asIso (pullback.snd (terminal.from (⊤_ Scheme.{u}))
       (terminal.from (Spec (CommRingCat.of (MvPolynomial (ULift.{u} (Fin (n + 1)))
@@ -202,7 +202,7 @@ def chartZeroIsoAffineSpace : (chartZero.{u} n).toScheme ≅
 /-- **Projective space over the integers is a projective tower**: `ℙⁿ_ℤ ⟶ Spec ℤ` with `𝒪(1)`
 is a projective tower of fibre dimension `n`. -/
 theorem isProjectiveTower_projectiveSpaceAtUniverse : ∀ n : ℕ,
-    IsProjectiveTower n (terminal.from (projectiveSpaceAtUniverse.{u} n))
+    IsProjectiveTower n (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
       (twistingSheafAtUniverse.{u} n)
   | 0 => by
     have := Stacks.DeRham.isIso_terminalFrom_projectiveSpaceAtUniverse_of_zero.{u}
@@ -210,17 +210,17 @@ theorem isProjectiveTower_projectiveSpaceAtUniverse : ∀ n : ℕ,
   | n + 1 => by
     have ih := isProjectiveTower_projectiveSpaceAtUniverse n
     set e := hyperplaneZeroSchemeIso.{u} n
-    have he : e.hom ≫ terminal.from (projectiveSpaceAtUniverse.{u} n) =
+    have he : e.hom ≫ terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) =
         (hyperplaneIdeal.{u} n).subschemeι ≫
-          terminal.from (projectiveSpaceAtUniverse.{u} (n + 1)) := terminal.hom_ext _ _
+          terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1)) := terminal.hom_ext _ _
     have : LocallyOfFiniteType ((hyperplaneIdeal.{u} n).subschemeι ≫
-        terminal.from (projectiveSpaceAtUniverse.{u} (n + 1))) := he ▸ inferInstance
+        terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))) := he ▸ inferInstance
     have hflat : Flat ((hyperplaneIdeal.{u} n).subschemeι ≫
-        terminal.from (projectiveSpaceAtUniverse.{u} (n + 1))) := he ▸ inferInstance
+        terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))) := he ▸ inferInstance
     refine IsProjectiveTower.succ_of_eq n _ _ (relativeDimension_terminal_from (n + 1))
       (coordGlobalSection.{u} (n + 1) 0) (hyperplaneIdeal.{u} n) rfl
       ⟨isEffectiveCartierDivisor_hyperplaneIdeal n, hflat⟩
-      (relativeDimension_of_iso_over e _ _ he (relativeDimension_terminal_from n))
+      (AlgebraicGeometry.relativeDimension_of_iso_over e _ _ he (relativeDimension_terminal_from n))
       (IsProjectiveTower.of_iso_left e he (exists_pullback_subschemeι_iso n).choose ih)
       _ (coe_chartZero_eq_compl_support n)
       (isAffineSpaceBundle_of_iso (chartZeroIsoAffineSpace n) (terminal.hom_ext _ _))
@@ -229,12 +229,12 @@ theorem isProjectiveTower_projectiveSpaceAtUniverse : ∀ n : ℕ,
 `𝒪(1)` from the integral model is a projective tower of fibre dimension `n`. -/
 theorem isProjectiveTower_projectiveSpaceOver (S : Scheme.{u}) :
     IsProjectiveTower n (pullback.fst (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-      ((Scheme.Modules.pullback (projectiveSpaceOver.toIntegralAtUniverse n S)).obj
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S)).obj
         (twistingSheafAtUniverse.{u} n)) :=
   (isProjectiveTower_projectiveSpaceAtUniverse n).of_isPullback
     (IsPullback.of_hasPullback (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))).flip (Iso.refl _)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))).flip (Iso.refl _)
 
 end Stacks.Chow.FreeTower
 

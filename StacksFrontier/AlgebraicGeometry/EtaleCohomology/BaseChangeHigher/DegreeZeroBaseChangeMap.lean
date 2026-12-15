@@ -78,7 +78,7 @@ left exact, read in the injective-resolution indexing of the right derived funct
 def smallEtaleRightDerivedZeroIso {T S : Scheme.{u}} (g : T ⟶ S) :
     smallEtalePushforwardAb g ≅ (smallEtalePushforwardAb g).rightDerived 0 :=
   haveI : (smallEtalePushforwardAb g).IsRightAdjoint := ⟨_, ⟨smallEtaleAdjunctionAb g⟩⟩
-  (smallEtalePushforwardAb g).isoRightDerivedPlusSingle 0 ≪≫
+  (CategoryTheory.Functor.isoRightDerivedPlusSingle (smallEtalePushforwardAb g) 0) ≪≫
     (Stacks.DerivedIndexing.rightDerivedIso (smallEtalePushforwardAb g) 0).symm
 
 /-- Solving `t = r ≫ x` for `x ≫ t⁻¹`, for two isomorphisms `t` and `r`. -/
@@ -137,7 +137,7 @@ theorem higherBaseChangeMapAb_zero {X' Y S T : Scheme.{u}} (f' : X' ⟶ S) (g : 
   let τ := (smallEtaleBaseChangeAb f' g h e w).app M
   let dBC := (smallEtaleDerivedBaseChangeAb f' g h e w).app (sgT.obj M)
   let xE := Stacks.DerivedFunctor.exactRightDerivedPlusHomologyIso (smallEtalePullbackAb f') 0
-  let iRg := ((smallEtalePushforwardAb g).isoRightDerivedPlusSingle 0).hom.app M
+  let iRg := ((CategoryTheory.Functor.isoRightDerivedPlusSingle (smallEtalePushforwardAb g) 0)).hom.app M
   have F1 : (higherBaseChangeMapAb f' g h e w 0).app M =
       (baseChangeSourceIso f' g 0).hom.app M ≫ HX.map dBC ≫
         (baseChangeTargetIso h e 0).inv.app M := rfl

@@ -22,7 +22,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opp
 open Stacks.AlgebraicGeometry.ModuleLimits (homOfSections homOfSections_app)
 open Stacks.Perfect.ExtendedAlternatingCech
 open scoped AlgebraicGeometry
-open ComplexShape (embeddingUpNat_f)
+open _root_.ComplexShape (embeddingUpNat_f)
 
 universe u
 

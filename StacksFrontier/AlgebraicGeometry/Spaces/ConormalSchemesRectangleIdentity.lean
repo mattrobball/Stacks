@@ -151,7 +151,7 @@ theorem conormalSheafMap_congr {Z Z' W W' : RingedSpace.{u, u}} {i : Z ⟶ Z'} {
   subst hf
   subst hk
   exact (conormalSheafMap_congr_right rfl comm₁ comm₂).trans
-    (eqToHom_comp_of_refl e (conormalSheafMap comm₂)).symm
+    (CategoryTheory.eqToHom_comp_of_refl e (conormalSheafMap comm₂)).symm
 
 /-- Two commutative squares stacked vertically give a commutative outer rectangle. -/
 private theorem comm_comp_of_comm {A₀ A₁ A₂ B₀ B₁ B₂ : RingedSpace.{u, u}}
@@ -244,13 +244,13 @@ end Stacks.ClosedImmersion
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section LeadingIdentity
 
-attribute [local irreducible] modulePullback modulePullbackCompIso modulePullbackIdIso
-  representedModuleObjPullbackIso representedAssociatedModulePullbackIso
-  representedSmallEtaleModuleEquivalence
+attribute [local irreducible] Stacks.AlgebraicGeometry.Space.modulePullback Stacks.AlgebraicGeometry.Space.modulePullbackCompIso Stacks.AlgebraicGeometry.Space.modulePullbackIdIso
+  Stacks.AlgebraicGeometry.Space.representedModuleObjPullbackIso Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso
+  Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence
 
 /-- **The comparison of [Stacks Project, Tag 03LU] at two equal OUTER morphisms**, with the two
 transports of objects made explicit.
@@ -285,31 +285,31 @@ along — and specialising it is the wall above.  The transport's composition la
 morphisms of the site, while the stack's edge is `representedSpaceMap (𝟙 T₁) ≫ 𝟙`, which is
 `representedSpaceMap` of nothing, so the junction cannot be kept at a variable and discharged by
 substitution the way the other junctions of this neighbourhood are. -/
-theorem modulePullbackCompIso_hom_app_eq_of_eq_left {W X Y : AlgebraicSpaces B S hS}
-    {f f' : W ⟶ X} (hff : f = f') (g : X ⟶ Y) (M : Modules.{u, u} B S hS Y.obj Y.property)
-    (e : (modulePullback B S hS g ⋙ modulePullback B S hS f).obj M =
-      (modulePullback B S hS g ⋙ modulePullback B S hS f').obj M)
-    (e' : (modulePullback B S hS (f' ≫ g)).obj M = (modulePullback B S hS (f ≫ g)).obj M) :
-    (modulePullbackCompIso B S hS f g).hom.app M =
-      eqToHom e ≫ (modulePullbackCompIso B S hS f' g).hom.app M ≫ eqToHom e' := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePullbackCompIso_hom_app_eq_of_eq_left {W X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+    {f f' : W ⟶ X} (hff : f = f') (g : X ⟶ Y) (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property)
+    (e : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g ⋙ Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).obj M =
+      (Stacks.AlgebraicGeometry.Space.modulePullback B S hS g ⋙ Stacks.AlgebraicGeometry.Space.modulePullback B S hS f').obj M)
+    (e' : (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f' ≫ g)).obj M = (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (f ≫ g)).obj M) :
+    (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f g).hom.app M =
+      eqToHom e ≫ (Stacks.AlgebraicGeometry.Space.modulePullbackCompIso B S hS f' g).hom.app M ≫ eqToHom e' := by
   subst hff
-  exact ((eqToHom_comp_of_refl e _).trans (comp_eqToHom_of_refl e' _)).symm
+  exact ((Stacks.CategoryTheory.eqToHom_comp_of_refl e _).trans (Stacks.CategoryTheory.comp_eqToHom_of_refl e' _)).symm
 
 end LeadingIdentity
 
 section Coborder
 
-variable {R V : BigFppfOver B S hS} (j : R ⟶ V)
-    [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)]
+variable {R V : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j : R ⟶ V)
+    [hj : AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
 
 /-- **The change of ambient of [Stacks Project, Tag 04CE] as a commutative square of the site.**
 `AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom` with the identity in front, which
 is the shape a commutative square takes.  The companion of
 `AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id` one level down. -/
-theorem immersionCoborderLift_comp_openSubHom_id :
-    immersionCoborderLift B S hS j ≫
-        openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange = 𝟙 R ≫ j :=
-  (immersionCoborderLift_comp_openSubHom B S hS j).trans (Category.id_comp _).symm
+theorem _root_.Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id :
+    Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j ≫
+        Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange = 𝟙 R ≫ j :=
+  (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom B S hS j).trans (Category.id_comp _).symm
 
 /-- **The canonical map of the change-of-ambient square is the change of ambient of
 [Stacks Project, Tag 01R2].**
@@ -329,44 +329,44 @@ square's right-hand vertical does not appear in it.
 
 This is what puts the canonical map of the change-of-ambient square into the spelling
 `AlgebraicGeometry.Space.conormalChangeOfAmbientAgreement_transport` states its own map at. -/
-theorem conormalSheafMap_immersionCoborder_eq :
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSheafMap_immersionCoborder_eq :
     Stacks.ClosedImmersion.conormalSheafMap
-        (toShHom_square_of_comp_eq B S hS (immersionCoborderLift B S hS j) j (𝟙 R)
-          (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-          (immersionCoborderLift_comp_openSubHom_id B S hS j)) =
-      (Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj R)).hom.app
+        (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) j (𝟙 R)
+          (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+          (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id B S hS j)) =
+      (Scheme.Modules.pullbackId ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)).hom.app
           (Stacks.ClosedImmersion.conormalSheaf
-            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
-        (Stacks.Immersion.conormalSheafSelfIso ((BigFppfOver.toScheme B S hS).map j)).hom := by
-  have hk : ((BigFppfOver.toScheme B S hS).map
-          (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)).toLRSHom.toShHom =
-      ((BigFppfOver.toScheme B S hS).map j).coborderRange.ι.toLRSHom.toShHom :=
-    congrArg (fun m : ((BigFppfOver.toScheme B S hS).obj
-        (openSub V ((BigFppfOver.toScheme B S hS).map j).coborderRange)) ⟶
-        ((BigFppfOver.toScheme B S hS).obj V) => m.toLRSHom.toShHom)
-      (toScheme_map_openSubHom B S hS V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-  have comm₂ : ((BigFppfOver.toScheme B S hS).map j).liftCoborder.toLRSHom.toShHom ≫
-      ((BigFppfOver.toScheme B S hS).map j).coborderRange.ι.toLRSHom.toShHom =
-        𝟙 ((BigFppfOver.toScheme B S hS).obj R).toLocallyRingedSpace.toRingedSpace ≫
-          ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom := by
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
+        (Stacks.Immersion.conormalSheafSelfIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)).hom := by
+  have hk : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+          (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)).toLRSHom.toShHom =
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange.ι.toLRSHom.toShHom :=
+    congrArg (fun m : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj
+        (Stacks.AlgebraicGeometry.Space.openSub V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)) ⟶
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj V) => m.toLRSHom.toShHom)
+      (Stacks.AlgebraicGeometry.Space.toScheme_map_openSubHom B S hS V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+  have comm₂ : ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).liftCoborder.toLRSHom.toShHom ≫
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange.ι.toLRSHom.toShHom =
+        𝟙 ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R).toLocallyRingedSpace.toRingedSpace ≫
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom := by
     rw [← hk]
-    exact toShHom_square_of_comp_eq B S hS (immersionCoborderLift B S hS j) j (𝟙 R)
-      (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-      (immersionCoborderLift_comp_openSubHom_id B S hS j)
+    exact Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) j (𝟙 R)
+      (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id B S hS j)
   exact (Stacks.ClosedImmersion.conormalSheafMap_congr_right hk _ comm₂).trans
     (Stacks.Immersion.conormalSheafMap_coborder_eq_conormalSheafSelfIso
-      ((BigFppfOver.toScheme B S hS).map j) comm₂)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j) comm₂)
 
 end Coborder
 
 section Square
 
-attribute [local irreducible] RingedSpaceModuleAdjunction.modulePullback
-  RingedSpaceModuleAdjunction.modulePullbackComp Stacks.ClosedImmersion.conormalSheafMap
+attribute [local irreducible] Stacks.RingedSpaceModuleAdjunction.modulePullback
+  Stacks.RingedSpaceModuleAdjunction.modulePullbackComp Stacks.ClosedImmersion.conormalSheafMap
 
-variable {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
-    [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)]
-    [hj' : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j')]
+variable {R V R' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
+    [hj : AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
+    [hj' : AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')]
 
 /-- **The bottom edge of the outer rectangle, read the second way.**  The morphism of ambients of
 the lifted square followed by the inclusion of the coborder ambient of `j'` is the morphism to the
@@ -375,14 +375,14 @@ coborder ambient of `j`, its inclusion, and then `a`.
 This is `AlgebraicGeometry.Space.squareAmbientMap_comp_openSubHom` at the lifted square, with the
 right-hand side rebracketed so that the two readings of the rectangle have their right-hand
 verticals composed in the same order. -/
-theorem coborderSquareMap_comp_openSubHom (hsq : j ≫ a = b ≫ j') :
-    coborderSquareMap B S hS j j' b a hsq ≫
-        openSubHom V' ((BigFppfOver.toScheme B S hS).map j').coborderRange =
-      (coborderSquareHom B S hS j j' b a hsq ≫
-          openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange) ≫ a := by
-  rw [coborderSquareMap, coborderSquareHom, Category.assoc]
-  exact squareAmbientMap_comp_openSubHom B S hS (immersionCoborderLift B S hS j) j' b
-    (coborderAmbientMap B S hS j a) (coborderSquare_comm B S hS j j' b a hsq)
+theorem _root_.Stacks.AlgebraicGeometry.Space.coborderSquareMap_comp_openSubHom (hsq : j ≫ a = b ≫ j') :
+    Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq ≫
+        Stacks.AlgebraicGeometry.Space.openSubHom V' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').coborderRange =
+      (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq ≫
+          Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange) ≫ a := by
+  rw [Stacks.AlgebraicGeometry.Space.coborderSquareMap, Stacks.AlgebraicGeometry.Space.coborderSquareHom, Category.assoc]
+  exact Stacks.AlgebraicGeometry.Space.squareAmbientMap_comp_openSubHom B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) j' b
+    (Stacks.AlgebraicGeometry.Space.coborderAmbientMap B S hS j a) (Stacks.AlgebraicGeometry.Space.coborderSquare_comm B S hS j j' b a hsq)
 
 /-- **The coborder rectangle of the lifted square, as a commutative square of the site.**  The
 closed factorisation of `j` through the ambient of the lifted square, followed by the morphism to
@@ -394,15 +394,15 @@ single morphism `𝟙 R`, which is where
 right-hand side; `AlgebraicGeometry.Space.coborderSquare_comp_comm` is the same rectangle at the
 represented spaces with the left-hand vertical spelled `𝟙 ≫ 𝟙`, which is where the cancellation
 `AlgebraicGeometry.Space.isIso_kernelIdealZPowSquareMap_coborderSquare_comp` is stated. -/
-theorem coborderSquareLift_comp_coborderRectangle_id (hsq : j ≫ a = b ≫ j') :
-    coborderSquareLift B S hS j j' b a hsq ≫
-        (coborderSquareHom B S hS j j' b a hsq ≫
-          openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange) = 𝟙 R ≫ j :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderRectangle_id (hsq : j ≫ a = b ≫ j') :
+    Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq ≫
+        (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq ≫
+          Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange) = 𝟙 R ≫ j :=
   (Category.assoc _ _ _).symm.trans
     (((congrArg
-          (fun t => t ≫ openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-          (coborderSquareLift_comp_coborderSquareHom B S hS j j' b a hsq)).trans
-        (immersionCoborderLift_comp_openSubHom B S hS j)).trans (Category.id_comp _).symm)
+          (fun t => t ≫ Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+          (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom B S hS j j' b a hsq)).trans
+        (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom B S hS j)).trans (Category.id_comp _).symm)
 
 /-- **The schemes-side rectangle identity of part (2) of [Stacks Project, Tag 04G2].**
 
@@ -419,86 +419,86 @@ assumed beyond the two immersions and the commutativity of the square; it is one
 bottom edge moved by `AlgebraicGeometry.Space.coborderSquareMap_comp_openSubHom`, the left-hand
 edge by the unit laws of the site, and the two object transports supplied as `rfl` and absorbed by
 `CategoryTheory.eqToHom_comp_of_refl`. -/
-theorem conormalSheafMap_coborderRectangle_eq (hsq : j ≫ a = b ≫ j') :
-    (RingedSpaceModuleAdjunction.modulePullbackComp
-            ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom
-            ((BigFppfOver.toScheme B S hS).map (𝟙 R')).toLRSHom.toShHom).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSheafMap_coborderRectangle_eq (hsq : j ≫ a = b ≫ j') :
+    (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 R')).toLRSHom.toShHom).hom.app
           (Stacks.ClosedImmersion.conormalSheaf
-            ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
-        (RingedSpaceModuleAdjunction.modulePullback
-              ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom).map
+            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
+        (Stacks.RingedSpaceModuleAdjunction.modulePullback
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom).map
             (Stacks.ClosedImmersion.conormalSheafMap
-              (toShHom_square_of_comp_eq B S hS (immersionCoborderLift B S hS j') j' (𝟙 R')
-                (openSubHom V' ((BigFppfOver.toScheme B S hS).map j').coborderRange)
-                (immersionCoborderLift_comp_openSubHom_id B S hS j'))) ≫
+              (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') j' (𝟙 R')
+                (Stacks.AlgebraicGeometry.Space.openSubHom V' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').coborderRange)
+                (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id B S hS j'))) ≫
           Stacks.ClosedImmersion.conormalSheafMap
-            (toShHom_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-              (immersionCoborderLift B S hS j') b (coborderSquareMap B S hS j j' b a hsq)
-              (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq)) =
-      (RingedSpaceModuleAdjunction.modulePullbackComp
-              ((BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom
-              ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom).hom.app
+            (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+              (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+              (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq)) =
+      (Stacks.RingedSpaceModuleAdjunction.modulePullbackComp
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom).hom.app
             (Stacks.ClosedImmersion.conormalSheaf
-              ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
-          (RingedSpaceModuleAdjunction.modulePullback
-                ((BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom).map
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
+          (Stacks.RingedSpaceModuleAdjunction.modulePullback
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom).map
               (Stacks.ClosedImmersion.conormalSheafMap
-                (toShHom_square_of_comp_eq B S hS j j' b a hsq)) ≫
-            ((RingedSpaceModuleAdjunction.modulePullbackComp
-                    ((BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom
-                    ((BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom).hom.app
+                (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq)) ≫
+            ((Stacks.RingedSpaceModuleAdjunction.modulePullbackComp
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom).hom.app
                   (Stacks.ClosedImmersion.conormalSheaf
-                    ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
-                (RingedSpaceModuleAdjunction.modulePullback
-                      ((BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom).map
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
+                (Stacks.RingedSpaceModuleAdjunction.modulePullback
+                      ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (𝟙 R)).toLRSHom.toShHom).map
                     (Stacks.ClosedImmersion.conormalSheafMap
-                      (toShHom_square_of_comp_eq B S hS (immersionCoborderLift B S hS j) j (𝟙 R)
-                        (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-                        (immersionCoborderLift_comp_openSubHom_id B S hS j))) ≫
+                      (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) j (𝟙 R)
+                        (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+                        (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id B S hS j))) ≫
                   Stacks.ClosedImmersion.conormalSheafMap
-                    (toShHom_square_of_comp_eq B S hS
-                      (coborderSquareLift B S hS j j' b a hsq) (immersionCoborderLift B S hS j)
-                      (𝟙 R) (coborderSquareHom B S hS j j' b a hsq)
-                      (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))) := by
+                    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq) (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j)
+                      (𝟙 R) (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))) := by
   refine (Stacks.ClosedImmersion.conormalSheafMap_comp_eq_comp₅
-    (toShHom_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-      (immersionCoborderLift B S hS j') b (coborderSquareMap B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq))
-    (toShHom_square_of_comp_eq B S hS (immersionCoborderLift B S hS j') j' (𝟙 R')
-      (openSubHom V' ((BigFppfOver.toScheme B S hS).map j').coborderRange)
-      (immersionCoborderLift_comp_openSubHom_id B S hS j'))
-    (toShHom_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq) j (𝟙 R)
-      (coborderSquareHom B S hS j j' b a hsq ≫
-        openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-      (coborderSquareLift_comp_coborderRectangle_id B S hS j j' b a hsq))
-    (toShHom_square_of_comp_eq B S hS j j' b a hsq)
-    (toShHom_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-      (immersionCoborderLift B S hS j) (𝟙 R) (coborderSquareHom B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))
-    (toShHom_square_of_comp_eq B S hS (immersionCoborderLift B S hS j) j (𝟙 R)
-      (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-      (immersionCoborderLift_comp_openSubHom_id B S hS j))
-    (congrArg (fun m : R ⟶ R' => ((BigFppfOver.toScheme B S hS).map m).toLRSHom.toShHom)
+    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') j' (𝟙 R')
+      (Stacks.AlgebraicGeometry.Space.openSubHom V' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').coborderRange)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id B S hS j'))
+    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq) j (𝟙 R)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq ≫
+        Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderRectangle_id B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) (𝟙 R) (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) j (𝟙 R)
+      (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom_id B S hS j))
+    (congrArg (fun m : R ⟶ R' => ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).toLRSHom.toShHom)
       (show b ≫ 𝟙 R' = 𝟙 R ≫ b by rw [Category.comp_id, Category.id_comp]))
     (congrArg
-      (fun m : coborderSquareObj B S hS j j' b a hsq ⟶ V' =>
-        ((BigFppfOver.toScheme B S hS).map m).toLRSHom.toShHom)
-      (coborderSquareMap_comp_openSubHom B S hS j j' b a hsq))
-    (congrArg (fun m : R ⟶ R => ((BigFppfOver.toScheme B S hS).map m).toLRSHom.toShHom)
+      (fun m : Stacks.AlgebraicGeometry.Space.coborderSquareObj B S hS j j' b a hsq ⟶ V' =>
+        ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).toLRSHom.toShHom)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareMap_comp_openSubHom B S hS j j' b a hsq))
+    (congrArg (fun m : R ⟶ R => ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map m).toLRSHom.toShHom)
       (Category.id_comp (𝟙 R)))
     rfl rfl rfl).trans ?_
-  refine (eqToHom_comp_of_refl _ _).trans (congrArg (fun t => _ ≫ _ ≫ t) ?_)
-  exact eqToHom_comp_of_refl _ _
+  refine (Stacks.CategoryTheory.eqToHom_comp_of_refl _ _).trans (congrArg (fun t => _ ≫ _ ≫ t) ?_)
+  exact Stacks.CategoryTheory.eqToHom_comp_of_refl _ _
 
 end Square
 
 section FoldedNaturality
 
-attribute [local irreducible] modulePullback modulePullbackCompIso
-  representedModuleObjPullbackIso representedAssociatedModulePullbackIso squarePullbackCompIso
-  representedSmallEtaleModuleEquivalence
+attribute [local irreducible] Stacks.AlgebraicGeometry.Space.modulePullback Stacks.AlgebraicGeometry.Space.modulePullbackCompIso
+  Stacks.AlgebraicGeometry.Space.representedModuleObjPullbackIso Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso Stacks.AlgebraicGeometry.Space.squarePullbackCompIso
+  Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence
 
-variable {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
+variable {R V R' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R') (a : V ⟶ V')
 
 /-- **The unconditional closed naturality of part (1) of [Stacks Project, Tag 04G2], with its
 left-hand side folded into the canonical map of [Stacks Project, Tag 04CP].**
@@ -517,48 +517,48 @@ timeout**: the definition being unfolded is built from
 ignores the `attribute [local irreducible]` that lets the elaborator past it.  Done here, where
 `j`, `j'`, `b` and `a` are variables, the fold costs nothing and the instantiation below meets its
 hypothesis syntactically. -/
-theorem conormalSheafMap_representedConormalKernelIdealZPowIso_zPow
-    [hj : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j)]
-    [hj' : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map j')]
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalSheafMap_representedConormalKernelIdealZPowIso_zPow
+    [hj : AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
+    [hj' : AlgebraicGeometry.IsClosedImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')]
     (hsq : j ≫ a = b ≫ j') :
-    (modulePullback B S hS (representedSpaceMap B S hS b)).map
-          (representedConormalKernelIdealZPowIso B S hS j').hom ≫
-        kernelIdealZPowSquareMap B S hS (representedSpaceMap B S hS j)
-          (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-          (representedSpaceMap B S hS a)
-          (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1 =
-      (representedAssociatedModulePullbackIso B S hS b
-            (relativelyRepresentable_yoneda_map B S hS b)
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)).map
+          (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS j').hom ≫
+        Stacks.AlgebraicGeometry.Space.kernelIdealZPowSquareMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1 =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS b
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b)
             (Stacks.ClosedImmersion.conormalSheaf
-              ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
-        (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+            ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               (Stacks.ClosedImmersion.conormalSheafMap
-                (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
-                (j := ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
-                (f := ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
-                (k := ((BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
-                (toShHom_square_of_comp_eq B S hS j j' b a hsq))) ≫
-          (representedConormalKernelIdealZPowIso B S hS j).hom := by
-  rw [kernelIdealZPowSquareMap_eq B S hS (representedSpaceMap B S hS j)
-    (representedSpaceMap B S hS j') (representedSpaceMap B S hS b)
-    (representedSpaceMap B S hS a)
-    (representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1]
-  exact conormalSheafMap_representedConormalKernelIdealZPowIso_of_comp_eq B S hS j j' b a hsq
+                (i := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
+                (j := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)
+                (f := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
+                (k := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map a).toLRSHom.toShHom)
+                (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS j j' b a hsq))) ≫
+          (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS j).hom := by
+  rw [Stacks.AlgebraicGeometry.Space.kernelIdealZPowSquareMap_eq B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j') (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS a)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS j j' b a hsq) 1]
+  exact Stacks.AlgebraicGeometry.Space.conormalSheafMap_representedConormalKernelIdealZPowIso_of_comp_eq B S hS j j' b a hsq
 
 end FoldedNaturality
 
 section Stack
 
-attribute [local irreducible] modulePullback modulePullbackCompIso modulePullbackIdIso
-  representedModuleObjPullbackIso representedAssociatedModulePullbackIso
-  squarePullbackCompIso representedSmallEtaleModuleEquivalence
+attribute [local irreducible] Stacks.AlgebraicGeometry.Space.modulePullback Stacks.AlgebraicGeometry.Space.modulePullbackCompIso Stacks.AlgebraicGeometry.Space.modulePullbackIdIso
+  Stacks.AlgebraicGeometry.Space.representedModuleObjPullbackIso Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso
+  Stacks.AlgebraicGeometry.Space.squarePullbackCompIso Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence
 
-variable {R V R' V' : BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R')
+variable {R V R' V' : Stacks.AlgebraicGeometry.BigFppfOver B S hS} (j : R ⟶ V) (j' : R' ⟶ V') (b : R ⟶ R')
     (a : V ⟶ V')
-    [hj : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j)]
-    [hj' : AlgebraicGeometry.IsImmersion ((BigFppfOver.toScheme B S hS).map j')]
+    [hj : AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)]
+    [hj' : AlgebraicGeometry.IsImmersion ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')]
 
 /-- **The outer rectangle of `S₁` over `S₃` at the represented spaces, with its left-hand
 vertical spelled as `AlgebraicGeometry.Space.representedSpaceMap` of the site's identity.**
@@ -574,16 +574,16 @@ The two are definitionally equal, by `AlgebraicGeometry.Space.representedSpaceMa
 the instantiation below it is made instead underneath every sheafification-built comparison that
 instantiation mentions, once per occurrence, and the result is a kernel deterministic timeout,
 not removed by any `attribute [local irreducible]`, which the kernel ignores. -/
-theorem coborderSquare_comp_comm_representedSpaceMap_id (hsq : j ≫ a = b ≫ j') :
-    representedSpaceMap B S hS (coborderSquareLift B S hS j j' b a hsq) ≫
-        representedSpaceMap B S hS (coborderSquareHom B S hS j j' b a hsq) ≫
-          representedSpaceMap B S hS
-            (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange) =
-      (representedSpaceMap B S hS (𝟙 R) ≫
-          𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ : AlgebraicSpaces B S hS)) ≫
-        representedSpaceMap B S hS j := by
-  rw [representedSpaceMap_id]
-  exact coborderSquare_comp_comm B S hS j j' b a hsq
+theorem _root_.Stacks.AlgebraicGeometry.Space.coborderSquare_comp_comm_representedSpaceMap_id (hsq : j ≫ a = b ≫ j') :
+    Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq) ≫
+        Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq) ≫
+          Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS
+            (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange) =
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 R) ≫
+          𝟙 (⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) ≫
+        Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j := by
+  rw [Stacks.AlgebraicGeometry.Space.representedSpaceMap_id]
+  exact Stacks.AlgebraicGeometry.Space.coborderSquare_comp_comm B S hS j j' b a hsq
 
 /-- **The transported naturality square of the rectangle `S₁` over `S₃`.**
 
@@ -596,93 +596,93 @@ This is the upper square of the backward step of the reduction of part (2) of
 `AlgebraicGeometry.Space.conormalStack_ambient_comp`, whose `h₁` is the unconditional closed
 naturality at `S₁` and whose `h₂` is
 `AlgebraicGeometry.Space.conormalChangeOfAmbientAgreement_transport` at `j`. -/
-theorem conormalCoborderRectangle_square (hsq : j ≫ a = b ≫ j') :
-    (modulePullback B S hS (representedSpaceMap B S hS (𝟙 R) ≫
-            𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ : AlgebraicSpaces B S hS))).map
-          (representedConormalOfImmersionKernelIdealZPowIso B S hS j).hom ≫
-        kernelIdealZPowSquareMap B S hS
-          (representedSpaceMap B S hS (coborderSquareLift B S hS j j' b a hsq))
-          (representedSpaceMap B S hS j)
-          (representedSpaceMap B S hS (𝟙 R) ≫
-            𝟙 (⟨yoneda.obj R, isAlgebraicSpace_yoneda B S hS R⟩ : AlgebraicSpaces B S hS))
-          (representedSpaceMap B S hS (coborderSquareHom B S hS j j' b a hsq) ≫
-            representedSpaceMap B S hS
-              (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange))
-          (coborderSquare_comp_comm_representedSpaceMap_id B S hS j j' b a hsq) 1 =
-      (representedAssociatedModulePullbackIso B S hS (𝟙 R)
-            (relativelyRepresentable_yoneda_map B S hS (𝟙 R))
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalCoborderRectangle_square (hsq : j ≫ a = b ≫ j') :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 R) ≫
+            𝟙 (⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))).map
+          (Stacks.AlgebraicGeometry.Space.representedConormalOfImmersionKernelIdealZPowIso B S hS j).hom ≫
+        Stacks.AlgebraicGeometry.Space.kernelIdealZPowSquareMap B S hS
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq))
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j)
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (𝟙 R) ≫
+            𝟙 (⟨yoneda.obj R, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq) ≫
+            Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS
+              (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange))
+          (Stacks.AlgebraicGeometry.Space.coborderSquare_comp_comm_representedSpaceMap_id B S hS j j' b a hsq) 1 =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS (𝟙 R)
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS (𝟙 R))
             (Stacks.ClosedImmersion.conormalSheaf
-              ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).hom ≫
-        (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+            ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               ((Scheme.Modules.pullbackComp (B.inclusion.map (Over.Hom.left (𝟙 R)))
                     (B.inclusion.map (Over.Hom.left (𝟙 R)))).inv.app
                   (Stacks.ClosedImmersion.conormalSheaf
-                    ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
                 (Scheme.Modules.pullback (B.inclusion.map (Over.Hom.left (𝟙 R)))).map
-                    (((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj R)).hom.app
+                    (((Scheme.Modules.pullbackId ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)).hom.app
                           (Stacks.ClosedImmersion.conormalSheaf
-                            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
+                            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
                         (Stacks.Immersion.conormalSheafSelfIso
-                          ((BigFppfOver.toScheme B S hS).map j)).hom :
+                          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)).hom :
                       (Scheme.Modules.pullback
                             (B.inclusion.map (Over.Hom.left (𝟙 R)))).obj
                           (Stacks.ClosedImmersion.conormalSheaf
-                            ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ⟶
+                            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ⟶
                         Stacks.ClosedImmersion.conormalSheaf
-                          ((BigFppfOver.toScheme B S hS).map
-                            (immersionCoborderLift B S hS j)).toLRSHom.toShHom)) ≫
+                          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+                            (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j)).toLRSHom.toShHom)) ≫
                   Stacks.ClosedImmersion.conormalSheafMap
-                    (toShHom_square_of_comp_eq B S hS
-                      (coborderSquareLift B S hS j j' b a hsq)
-                      (immersionCoborderLift B S hS j) (𝟙 R)
-                      (coborderSquareHom B S hS j j' b a hsq)
-                      (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq)))) ≫
-          (representedConormalKernelIdealZPowIso B S hS
-            (coborderSquareLift B S hS j j' b a hsq)).hom :=
-  conormalStack_ambient_comp B S hS (coborderSquareLift B S hS j j' b a hsq)
-    (immersionCoborderLift B S hS j) j (𝟙 R) (coborderSquareHom B S hS j j' b a hsq)
-    (openSubHom V ((BigFppfOver.toScheme B S hS).map j).coborderRange)
-    (representedConormalKernelIdealZPowIso B S hS (coborderSquareLift B S hS j j' b a hsq))
-    (representedConormalKernelIdealZPowIso B S hS (immersionCoborderLift B S hS j))
-    (representedConormalOfImmersionKernelIdealZPowIso B S hS j)
+                    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+                      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) (𝟙 R)
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq)))) ≫
+          (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS
+            (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)).hom :=
+  Stacks.AlgebraicGeometry.Space.conormalStack_ambient_comp B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) j (𝟙 R) (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.openSubHom V ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).coborderRange)
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j))
+    (Stacks.AlgebraicGeometry.Space.representedConormalOfImmersionKernelIdealZPowIso B S hS j)
     (Stacks.ClosedImmersion.conormalSheafMap
-      (toShHom_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-        (immersionCoborderLift B S hS j) (𝟙 R) (coborderSquareHom B S hS j j' b a hsq)
-        (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq)))
-    ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj R)).hom.app
+      (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+        (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) (𝟙 R) (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+        (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq)))
+    ((Scheme.Modules.pullbackId ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R)).hom.app
         (Stacks.ClosedImmersion.conormalSheaf
-          ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
-      (Stacks.Immersion.conormalSheafSelfIso ((BigFppfOver.toScheme B S hS).map j)).hom)
-    (representedSpaceMap_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-      (immersionCoborderLift B S hS j) (𝟙 R) (coborderSquareHom B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))
-    (isPullback_representedSpaceMap_immersionCoborderLift B S hS j).w.symm
-    (coborderSquare_comp_comm_representedSpaceMap_id B S hS j j' b a hsq)
-    (conormalSheafMap_representedConormalKernelIdealZPowIso_zPow B S hS
-      (coborderSquareLift B S hS j j' b a hsq) (immersionCoborderLift B S hS j) (𝟙 R)
-      (coborderSquareHom B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))
-    (conormalChangeOfAmbientAgreement_transport B S hS j)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
+      (Stacks.Immersion.conormalSheafSelfIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j)).hom)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) (𝟙 R) (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.isPullback_representedSpaceMap_immersionCoborderLift B S hS j).w.symm
+    (Stacks.AlgebraicGeometry.Space.coborderSquare_comp_comm_representedSpaceMap_id B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.conormalSheafMap_representedConormalKernelIdealZPowIso_zPow B S hS
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq) (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j) (𝟙 R)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareHom B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareHom_id B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.conormalChangeOfAmbientAgreement_transport B S hS j)
 
 /-- **The outer rectangle of `S₂` over `S₄` at the represented spaces**, with its left-hand
 vertical in the shape `AlgebraicGeometry.Space.conormalStack_ambient_comp` reads it, `b ≫ 𝟙`.
 The companion of `AlgebraicGeometry.Space.coborderSquare_comp_comm_representedSpaceMap_id` for
 the other of the two stacks, and made at a small statement for the same reason. -/
-theorem coborderSquareMap_comp_comm_representedSpaceMap_id (hsq : j ≫ a = b ≫ j') :
-    representedSpaceMap B S hS (coborderSquareLift B S hS j j' b a hsq) ≫
-        representedSpaceMap B S hS (coborderSquareMap B S hS j j' b a hsq) ≫
-          representedSpaceMap B S hS
-            (openSubHom V' ((BigFppfOver.toScheme B S hS).map j').coborderRange) =
-      (representedSpaceMap B S hS b ≫
-          𝟙 (⟨yoneda.obj R', isAlgebraicSpace_yoneda B S hS R'⟩ : AlgebraicSpaces B S hS)) ≫
-        representedSpaceMap B S hS j' := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.coborderSquareMap_comp_comm_representedSpaceMap_id (hsq : j ≫ a = b ≫ j') :
+    Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq) ≫
+        Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq) ≫
+          Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS
+            (Stacks.AlgebraicGeometry.Space.openSubHom V' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').coborderRange) =
+      (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b ≫
+          𝟙 (⟨yoneda.obj R', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS)) ≫
+        Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j' := by
   rw [Category.comp_id, ← Category.assoc,
-    representedSpaceMap_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-      (immersionCoborderLift B S hS j') b (coborderSquareMap B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq),
-    Category.assoc, representedSpaceMap_comp, immersionCoborderLift_comp_openSubHom]
+    Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq),
+    Category.assoc, Stacks.AlgebraicGeometry.Space.representedSpaceMap_comp, Stacks.AlgebraicGeometry.Space.immersionCoborderLift_comp_openSubHom]
 
 /-- **The transported naturality square of the rectangle `S₂` over `S₄`: the outer rectangle of
 the reduction.**
@@ -694,89 +694,89 @@ its hypothesis `hD`; the rectangle `S₁` over `S₃` of
 `AlgebraicGeometry.Space.conormalCoborderRectangle_square` is the same rectangle read the other
 way, which is what `AlgebraicGeometry.Space.conormalSheafMap_coborderRectangle_eq` says on the
 Zariski side. -/
-theorem conormalCoborderOuterRectangle_square (hsq : j ≫ a = b ≫ j') :
-    (modulePullback B S hS (representedSpaceMap B S hS b ≫
-            𝟙 (⟨yoneda.obj R', isAlgebraicSpace_yoneda B S hS R'⟩ : AlgebraicSpaces B S hS))).map
-          (representedConormalOfImmersionKernelIdealZPowIso B S hS j').hom ≫
-        kernelIdealZPowSquareMap B S hS
-          (representedSpaceMap B S hS (coborderSquareLift B S hS j j' b a hsq))
-          (representedSpaceMap B S hS j')
-          (representedSpaceMap B S hS b ≫
-            𝟙 (⟨yoneda.obj R', isAlgebraicSpace_yoneda B S hS R'⟩ : AlgebraicSpaces B S hS))
-          (representedSpaceMap B S hS (coborderSquareMap B S hS j j' b a hsq) ≫
-            representedSpaceMap B S hS
-              (openSubHom V' ((BigFppfOver.toScheme B S hS).map j').coborderRange))
-          (coborderSquareMap_comp_comm_representedSpaceMap_id B S hS j j' b a hsq) 1 =
-      (representedAssociatedModulePullbackIso B S hS b
-            (relativelyRepresentable_yoneda_map B S hS b)
+theorem _root_.Stacks.AlgebraicGeometry.Space.conormalCoborderOuterRectangle_square (hsq : j ≫ a = b ≫ j') :
+    (Stacks.AlgebraicGeometry.Space.modulePullback B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b ≫
+            𝟙 (⟨yoneda.obj R', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))).map
+          (Stacks.AlgebraicGeometry.Space.representedConormalOfImmersionKernelIdealZPowIso B S hS j').hom ≫
+        Stacks.AlgebraicGeometry.Space.kernelIdealZPowSquareMap B S hS
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq))
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS j')
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS b ≫
+            𝟙 (⟨yoneda.obj R', Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS R'⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS))
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq) ≫
+            Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS
+              (Stacks.AlgebraicGeometry.Space.openSubHom V' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').coborderRange))
+          (Stacks.AlgebraicGeometry.Space.coborderSquareMap_comp_comm_representedSpaceMap_id B S hS j j' b a hsq) 1 =
+      (Stacks.AlgebraicGeometry.Space.representedAssociatedModulePullbackIso B S hS b
+            (Stacks.AlgebraicGeometry.Space.relativelyRepresentable_yoneda_map B S hS b)
             (Stacks.ClosedImmersion.conormalSheaf
-              ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
-        (representedSmallEtaleModuleEquivalence B S hS R).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
-                ((BigFppfOver.toScheme B S hS).obj R) R.left.property).map
+              ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
+        (Stacks.AlgebraicGeometry.Space.representedSmallEtaleModuleEquivalence B S hS R).functor.map
+            ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule (Stacks.AlgebraicGeometry.associatedBigEtaleSite B)
+                ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R) R.left.property).map
               ((Scheme.Modules.pullbackComp (B.inclusion.map b.left)
                     (B.inclusion.map (Over.Hom.left (𝟙 R')))).inv.app
                   (Stacks.ClosedImmersion.conormalSheaf
-                    ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
+                    ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
                 (Scheme.Modules.pullback (B.inclusion.map b.left)).map
-                    (((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj R')).hom.app
+                    (((Scheme.Modules.pullbackId ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R')).hom.app
                           (Stacks.ClosedImmersion.conormalSheaf
-                            ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
+                            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
                         (Stacks.Immersion.conormalSheafSelfIso
-                          ((BigFppfOver.toScheme B S hS).map j')).hom :
+                          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')).hom :
                       (Scheme.Modules.pullback
                             (B.inclusion.map (Over.Hom.left (𝟙 R')))).obj
                           (Stacks.ClosedImmersion.conormalSheaf
-                            ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ⟶
+                            ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ⟶
                         Stacks.ClosedImmersion.conormalSheaf
-                          ((BigFppfOver.toScheme B S hS).map
-                            (immersionCoborderLift B S hS j')).toLRSHom.toShHom)) ≫
+                          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+                            (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j')).toLRSHom.toShHom)) ≫
                   Stacks.ClosedImmersion.conormalSheafMap
-                    (i := ((BigFppfOver.toScheme B S hS).map
-                      (coborderSquareLift B S hS j j' b a hsq)).toLRSHom.toShHom)
-                    (j := ((BigFppfOver.toScheme B S hS).map
-                      (immersionCoborderLift B S hS j')).toLRSHom.toShHom)
-                    (f := ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
-                    (k := ((BigFppfOver.toScheme B S hS).map
-                      (coborderSquareMap B S hS j j' b a hsq)).toLRSHom.toShHom)
-                    (toShHom_square_of_comp_eq B S hS
-                      (coborderSquareLift B S hS j j' b a hsq)
-                      (immersionCoborderLift B S hS j') b
-                      (coborderSquareMap B S hS j j' b a hsq)
-                      (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq)))) ≫
-          (representedConormalKernelIdealZPowIso B S hS
-            (coborderSquareLift B S hS j j' b a hsq)).hom :=
-  conormalStack_ambient_comp B S hS (coborderSquareLift B S hS j j' b a hsq)
-    (immersionCoborderLift B S hS j') j' b (coborderSquareMap B S hS j j' b a hsq)
-    (openSubHom V' ((BigFppfOver.toScheme B S hS).map j').coborderRange)
-    (representedConormalKernelIdealZPowIso B S hS (coborderSquareLift B S hS j j' b a hsq))
-    (representedConormalKernelIdealZPowIso B S hS (immersionCoborderLift B S hS j'))
-    (representedConormalOfImmersionKernelIdealZPowIso B S hS j')
+                    (i := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)).toLRSHom.toShHom)
+                    (j := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+                      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j')).toLRSHom.toShHom)
+                    (f := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
+                    (k := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)).toLRSHom.toShHom)
+                    (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+                      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+                      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq)))) ≫
+          (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS
+            (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)).hom :=
+  Stacks.AlgebraicGeometry.Space.conormalStack_ambient_comp B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') j' b (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.openSubHom V' ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').coborderRange)
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.representedConormalKernelIdealZPowIso B S hS (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j'))
+    (Stacks.AlgebraicGeometry.Space.representedConormalOfImmersionKernelIdealZPowIso B S hS j')
     (Stacks.ClosedImmersion.conormalSheafMap
-      (i := ((BigFppfOver.toScheme B S hS).map
-        (coborderSquareLift B S hS j j' b a hsq)).toLRSHom.toShHom)
-      (j := ((BigFppfOver.toScheme B S hS).map
-        (immersionCoborderLift B S hS j')).toLRSHom.toShHom)
-      (f := ((BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
-      (k := ((BigFppfOver.toScheme B S hS).map
-        (coborderSquareMap B S hS j j' b a hsq)).toLRSHom.toShHom)
-      (toShHom_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-        (immersionCoborderLift B S hS j') b (coborderSquareMap B S hS j j' b a hsq)
-        (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq)))
-    ((Scheme.Modules.pullbackId ((BigFppfOver.toScheme B S hS).obj R')).hom.app
+      (i := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)).toLRSHom.toShHom)
+      (j := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j')).toLRSHom.toShHom)
+      (f := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map b).toLRSHom.toShHom)
+      (k := ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
+        (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)).toLRSHom.toShHom)
+      (Stacks.AlgebraicGeometry.Space.toShHom_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+        (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+        (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq)))
+    ((Scheme.Modules.pullbackId ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj R')).hom.app
         (Stacks.ClosedImmersion.conormalSheaf
-          ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
-      (Stacks.Immersion.conormalSheafSelfIso ((BigFppfOver.toScheme B S hS).map j')).hom)
-    (representedSpaceMap_square_of_comp_eq B S hS (coborderSquareLift B S hS j j' b a hsq)
-      (immersionCoborderLift B S hS j') b (coborderSquareMap B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq))
-    (isPullback_representedSpaceMap_immersionCoborderLift B S hS j').w.symm
-    (coborderSquareMap_comp_comm_representedSpaceMap_id B S hS j j' b a hsq)
-    (conormalSheafMap_representedConormalKernelIdealZPowIso_zPow B S hS
-      (coborderSquareLift B S hS j j' b a hsq) (immersionCoborderLift B S hS j') b
-      (coborderSquareMap B S hS j j' b a hsq)
-      (coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq))
-    (conormalChangeOfAmbientAgreement_transport B S hS j')
+          ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom) ≫
+      (Stacks.Immersion.conormalSheafSelfIso ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j')).hom)
+    (Stacks.AlgebraicGeometry.Space.representedSpaceMap_square_of_comp_eq B S hS (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.isPullback_representedSpaceMap_immersionCoborderLift B S hS j').w.symm
+    (Stacks.AlgebraicGeometry.Space.coborderSquareMap_comp_comm_representedSpaceMap_id B S hS j j' b a hsq)
+    (Stacks.AlgebraicGeometry.Space.conormalSheafMap_representedConormalKernelIdealZPowIso_zPow B S hS
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift B S hS j j' b a hsq) (Stacks.AlgebraicGeometry.Space.immersionCoborderLift B S hS j') b
+      (Stacks.AlgebraicGeometry.Space.coborderSquareMap B S hS j j' b a hsq)
+      (Stacks.AlgebraicGeometry.Space.coborderSquareLift_comp_coborderSquareMap B S hS j j' b a hsq))
+    (Stacks.AlgebraicGeometry.Space.conormalChangeOfAmbientAgreement_transport B S hS j')
 
 end Stack
 

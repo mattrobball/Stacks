@@ -29,17 +29,19 @@ is `AlgebraicGeometry.Space.exists_denseOpen_hasChowBlowupDiagram`.
 * [Stacks Project, Tag 085T](https://stacks.math.columbia.edu/tag/085T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Stacks 088S for a separated base, from Stacks 088U.**  Let `f : X ⟶ Y` be a separated
 morphism of finite type of algebraic spaces over `S` with `Y` separated and Noetherian.  Then
@@ -47,7 +49,7 @@ there are a dense open subspace `U ⊆ X`, an integer `n` and an immersion `i : 
 `Y` for which the diagram of Stacks 088S exists
 (`AlgebraicGeometry.Space.HasChowBlowupDiagram`). -/
 theorem exists_denseOpen_hasChowBlowupDiagram_of_isAbsolutelySeparated
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (f : X ⟶ Y) (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
@@ -152,3 +154,4 @@ theorem exists_denseOpen_hasChowBlowupDiagram_of_isAbsolutelySeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

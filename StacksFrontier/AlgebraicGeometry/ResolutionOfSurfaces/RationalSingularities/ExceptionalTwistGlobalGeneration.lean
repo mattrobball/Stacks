@@ -131,14 +131,16 @@ already in `StacksFrontier/AlgebraicGeometry/Curves/DualizingInvertibleDimension
 * [Stacks Project, Tag 0BS4](https://stacks.math.columbia.edu/tag/0BS4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 open Stacks.Cohomology.FormalFunctions (cohomologyDeltaFunctor cohomologyDeltaFunctor_functor)
 
 universe u
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 variable (S : RationalSingularitySituation.{u})
 
@@ -174,10 +176,10 @@ def generatingSectionsCurveTwistSheaf (n : ℕ) :
     (curveTwistSheaf S.A (n : ℤ)).GeneratingSections := by
   let F : SheafOfModules.{u} (blowUpScheme S.A).ringCatSheaf ⥤
       SheafOfModules.{u} (exceptionalCurve S.A).ringCatSheaf :=
-    Scheme.Modules.pullback (exceptionalImmersion S.A)
+    AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)
   have hF : PreservesColimitsOfSize.{u, u, u, u, u + 1, u + 1} F :=
     inferInstanceAs (PreservesColimitsOfSize.{u, u, u, u, u + 1, u + 1}
-      (Scheme.Modules.pullback (exceptionalImmersion S.A)))
+      (AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)))
   exact SheafOfModules.GeneratingSections.equivOfIso (pullbackExceptionalIdealPowIso S.A n)
     (@SheafOfModules.GeneratingSections.map _ _ _ _ _ _ _ _ _ _ _ _ _
       (generatingSectionsExceptionalIdealPow S n) F hF
@@ -291,13 +293,13 @@ through the normalization of [Stacks, Remark 0B4R] and assumes nothing.
 `…/RationalSingularities/BlowUpDualizingSequence.lean` carries no attribute either. -/
 theorem isZero_firstCohomology_dualizingTwist_of_dualityVanishing
     (ωX : (blowUpScheme S.A).Modules) (ωE : (exceptionalCurve S.A).Modules)
-    (hωX : letI : IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
+    (hωX : letI : AlgebraicGeometry.IsLocallyNoetherian (blowUpScheme S.A) := isLocallyNoetherian_blowUpScheme S.A
       Stacks.Duality.IsDualizingModule ωX)
-    (hωE : letI : IsLocallyNoetherian (exceptionalCurve S.A) :=
+    (hωE : letI : AlgebraicGeometry.IsLocallyNoetherian (exceptionalCurve S.A) :=
         isLocallyNoetherian_exceptionalCurve S.A
       Stacks.Duality.IsDualizingModule ωE)
     (e : ωE ≅ curveTwist S.A
-      ((Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-1))
+      ((AlgebraicGeometry.Scheme.Modules.pullback (exceptionalImmersion S.A)).obj ωX) (-1))
     (hdual : (cohenMacaulayCurveSituationExceptionalDivisor S).DualityVanishing ωE) (n : ℕ) :
     IsZero (((cohomologyDeltaFunctor (blowUpScheme S.A)).functor 1).obj
       (schemeTwist S.A ωX n)) :=
@@ -307,3 +309,4 @@ theorem isZero_firstCohomology_dualizingTwist_of_dualityVanishing
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

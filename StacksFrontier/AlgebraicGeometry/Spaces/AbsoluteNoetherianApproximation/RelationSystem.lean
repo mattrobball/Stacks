@@ -82,11 +82,13 @@ site by the faithful functor `BigFppfOver.toScheme`, which reflects fibre produc
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Groupoids
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Equivalence relations in a slice category and in the base -/
 
@@ -163,7 +165,7 @@ end OverTransport
 
 /-! ### The input data -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The input of the construction of the relations `R_i ⇉ V_i` in the proof of Stacks 07SU: a
 diagram `D` of algebraic spaces (the stages `U_i`), diagrams `V` and `W` of objects of the big
@@ -196,12 +198,12 @@ variable {B S hS} {J : Type*} [Category* J] (G : GluedRelationSystemData B S hS 
 
 /-- The map `W_j ⟶ U_j` is étale in the relatively representable sense. -/
 theorem presheaf_etale_g (j : J) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (G.g.app j) := by
-  have hid : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (𝟙 (G.W.obj j))) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (𝟙 (G.W.obj j))).2
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (𝟙 (G.W.obj j))).2
       (by rw [CategoryTheory.Functor.map_id]; infer_instance)
   have h := G.isEtale_g j (G.W.obj j) (yoneda.map (𝟙 (G.W.obj j))) hid
   rwa [CategoryTheory.Functor.map_id, Category.id_comp] at h
@@ -278,11 +280,11 @@ theorem isPullback_p (j : J) :
     (Iso.refl _) (by simp [yoneda_map_p₁_app]) (by simp [yoneda_map_p₂_app]) (by simp) (by simp)
 
 /-- The first projection `P_j ⟶ W_j` is étale. -/
-instance etale_p₁ (j : J) : Etale ((BigFppfOver.toScheme B S hS).map (G.p₁.app j)) :=
+instance etale_p₁ (j : J) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (G.p₁.app j)) :=
   (G.presheaf_etale_g j).property (G.g.app j) _ _ (G.isPullback_p j).flip
 
 /-- The second projection `P_j ⟶ W_j` is étale. -/
-instance etale_p₂ (j : J) : Etale ((BigFppfOver.toScheme B S hS).map (G.p₂.app j)) :=
+instance etale_p₂ (j : J) : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (G.p₂.app j)) :=
   (G.presheaf_etale_g j).property (G.g.app j) _ _ (G.isPullback_p j)
 
 /-- A retraction of the diagonal is a retraction of it on underlying schemes. -/
@@ -370,10 +372,10 @@ theorem contains_pushout (j : J) : B.Contains (pushout (G.ιs j) (G.δs j)) := b
   · refine (ciSup_le' fun i =>
       ?_).trans_lt (max_lt (G.V.obj j).left.property (G.P.obj j).left.property)
     rcases i with ⟨_ | _⟩
-    · change Scheme.size ((pushout.inr f d).opensRange : Scheme.{u}) ≤ _
+    · change Scheme.size ((pushout.inr f d).opensRange : AlgebraicGeometry.Scheme.{u}) ≤ _
       rw [← Scheme.size_congr (pushout.inr f d).isoOpensRange]
       exact le_max_right _ _
-    · change Scheme.size ((pushout.inl f d).opensRange : Scheme.{u}) ≤ _
+    · change Scheme.size ((pushout.inl f d).opensRange : AlgebraicGeometry.Scheme.{u}) ≤ _
       rw [← Scheme.size_congr (pushout.inl f d).isoOpensRange]
       exact le_max_left _ _
 
@@ -419,14 +421,14 @@ lemma inr_RMapScheme {j j' : J} (e : j ⟶ j') :
   pushout.inr_desc _ _ _
 
 /-- The transition morphism of `R` on the chart `V`, followed by a morphism. -/
-lemma inl_RMapScheme_assoc {j j' : J} (e : j ⟶ j') {Z : Scheme.{u}}
+lemma inl_RMapScheme_assoc {j j' : J} (e : j ⟶ j') {Z : AlgebraicGeometry.Scheme.{u}}
     (h : pushout (G.ιs j') (G.δs j') ⟶ Z) :
     pushout.inl (G.ιs j) (G.δs j) ≫ G.RMapScheme e ≫ h =
       (BigFppfOver.toScheme B S hS).map (G.V.map e) ≫ pushout.inl (G.ιs j') (G.δs j') ≫ h := by
   rw [← Category.assoc, inl_RMapScheme, Category.assoc]
 
 /-- The transition morphism of `R` on the chart `P`, followed by a morphism. -/
-lemma inr_RMapScheme_assoc {j j' : J} (e : j ⟶ j') {Z : Scheme.{u}}
+lemma inr_RMapScheme_assoc {j j' : J} (e : j ⟶ j') {Z : AlgebraicGeometry.Scheme.{u}}
     (h : pushout (G.ιs j') (G.δs j') ⟶ Z) :
     pushout.inr (G.ιs j) (G.δs j) ≫ G.RMapScheme e ≫ h =
       (BigFppfOver.toScheme B S hS).map (G.P.map e) ≫ pushout.inr (G.ιs j') (G.δs j') ≫ h := by
@@ -612,8 +614,8 @@ lemma b_t : G.b ≫ G.t = G.p₂ ≫ G.ι := G.b_proj _ _
 target maps `s_j, t_j : R_j ⟶ V_j` are étale, and `(t_j, s_j)` is an equivalence relation on
 `V_j` in the category of schemes. -/
 theorem etale_and_isEquivalenceRelation (j : J) :
-    Etale ((BigFppfOver.toScheme B S hS).map (G.s.app j)) ∧
-      Etale ((BigFppfOver.toScheme B S hS).map (G.t.app j)) ∧
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (G.s.app j)) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (G.t.app j)) ∧
       IsEquivalenceRelation ((BigFppfOver.toScheme B S hS).map (G.t.app j))
         ((BigFppfOver.toScheme B S hS).map (G.s.app j)) :=
   etale_and_isEquivalenceRelation_of_isPushout (G.toScheme_map_δ_p₁ j) (G.toScheme_map_δ_p₂ j)
@@ -703,7 +705,7 @@ theorem isPullback_a
 
 /-- **`P_j` is quasi-compact**: it is a fibre product of two quasi-compact schemes over the
 quasi-separated algebraic space `U_j`. -/
-theorem compactSpace_P (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem compactSpace_P (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B S hS hZ (G.D.obj j))
     (hWc : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (G.W.obj j))) (j : J) :
     CompactSpace ((BigFppfOver.toScheme B S hS).obj (G.P.obj j)) :=
@@ -711,7 +713,7 @@ theorem compactSpace_P (hZ : B.Contains (⊤_ Scheme.{u}))
     (hWc j)
 
 /-- **`R_j` is quasi-compact**, being covered by the quasi-compact opens `V_j` and `P_j`. -/
-theorem compactSpace_R (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem compactSpace_R (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B S hS hZ (G.D.obj j))
     (hVc : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (G.V.obj j)))
     (hWc : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (G.W.obj j))) (j : J) :
@@ -723,9 +725,9 @@ theorem compactSpace_R (hZ : B.Contains (⊤_ Scheme.{u}))
 /-- `W_j` is locally of finite type over `Spec ℤ`, being open in `V_j`. -/
 theorem locallyOfFiniteType_W
     (hVft : ∀ j,
-      LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
     (j : J) :
-    LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.W.obj j))) := by
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.W.obj j))) := by
   have := hVft j
   rw [← terminal.comp_from (G.ιs j)]
   infer_instance
@@ -733,9 +735,9 @@ theorem locallyOfFiniteType_W
 /-- `P_j` is locally of finite type over `Spec ℤ`, being étale over `W_j`. -/
 theorem locallyOfFiniteType_P
     (hVft : ∀ j,
-      LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
     (j : J) :
-    LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.P.obj j))) := by
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.P.obj j))) := by
   have := G.locallyOfFiniteType_W hVft j
   rw [← terminal.comp_from ((BigFppfOver.toScheme B S hS).map (G.p₁.app j))]
   infer_instance
@@ -743,11 +745,11 @@ theorem locallyOfFiniteType_P
 /-- `R_j` is locally of finite type over `Spec ℤ`, being covered by `V_j` and `P_j`. -/
 theorem locallyOfFiniteType_R
     (hVft : ∀ j,
-      LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
     (j : J) :
-    LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.R.obj j))) := by
-  have : IsZariskiLocalAtSource @LocallyOfFiniteType :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFiniteType)
+    AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.R.obj j))) := by
+  have : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFiniteType :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.LocallyOfFiniteType)
       (Q := RingHom.FiniteType)
   have := hVft j
   have := G.locallyOfFiniteType_P hVft j
@@ -756,14 +758,14 @@ theorem locallyOfFiniteType_R
 
 /-- The source map `s_j : R_j ⟶ V_j` is quasi-compact: `R_j` is quasi-compact and `V_j`, being
 locally of finite type over `Spec ℤ`, is quasi-separated. -/
-theorem quasiCompact_s (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem quasiCompact_s (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hDqs : ∀ j, IsAbsolutelyQuasiSeparated B S hS hZ (G.D.obj j))
     (hVc : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (G.V.obj j)))
     (hWc : ∀ j, CompactSpace ((BigFppfOver.toScheme B S hS).obj (G.W.obj j)))
     (hVft : ∀ j,
-      LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
+      AlgebraicGeometry.LocallyOfFiniteType (terminal.from ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))))
     (j : J) :
-    QuasiCompact ((BigFppfOver.toScheme B S hS).map (G.s.app j)) :=
+    AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (G.s.app j)) :=
   have := hVft j
   have := quasiSeparatedSpace_of_locallyOfFiniteType_terminal
     ((BigFppfOver.toScheme B S hS).obj (G.V.obj j))
@@ -773,3 +775,4 @@ theorem quasiCompact_s (hZ : B.Contains (⊤_ Scheme.{u}))
 end GluedRelationSystemData
 
 end AlgebraicGeometry.Space
+end Stacks

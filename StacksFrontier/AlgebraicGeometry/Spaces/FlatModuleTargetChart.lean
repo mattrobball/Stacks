@@ -100,15 +100,17 @@ chart; this is the convention of `AlgebraicGeometry.Space.IsFlatOver`.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The chart of the target is immaterial.** Let `F` be a module on an algebraic space `X`,
@@ -126,9 +128,9 @@ theorem flatLocus_restrictToChart_eq (hX : IsAlgebraicSpace B S hS X) {f : X ⟶
     (h' : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V')
     (hcomm : U.obj.hom ≫ f = yoneda.map h ≫ V.obj.hom)
     (hcomm' : U.obj.hom ≫ f = yoneda.map h' ≫ V'.obj.hom) :
-    _root_.AlgebraicGeometry.flatLocus ((BigFppfOver.toScheme B S hS).map h)
+    flatLocus ((BigFppfOver.toScheme B S hS).map h)
         (restrictToChart B S hS hX F U) =
-      _root_.AlgebraicGeometry.flatLocus ((BigFppfOver.toScheme B S hS).map h')
+      flatLocus ((BigFppfOver.toScheme B S hS).map h')
         (restrictToChart B S hS hX F U) := by
   have := hqc
   -- The common refinement `V ×_Y V'` of the two charts of `Y`, with its two projections.
@@ -144,15 +146,15 @@ theorem flatLocus_restrictToChart_eq (hX : IsAlgebraicSpace B S hS X) {f : X ⟶
   have key : ∀ (V₀ : SmallEtale B S hS Y) (p₀ : W ⟶ V₀)
       (g : (SmallEtale.toOver B S hS X).obj U ⟶ (SmallEtale.toOver B S hS Y).obj V₀),
       l ≫ (SmallEtale.toOver B S hS Y).map p₀ = g →
-      _root_.AlgebraicGeometry.flatLocus ((BigFppfOver.toScheme B S hS).map g)
+      flatLocus ((BigFppfOver.toScheme B S hS).map g)
           (restrictToChart B S hS hX F U) =
-        _root_.AlgebraicGeometry.flatLocus ((BigFppfOver.toScheme B S hS).map l)
+        flatLocus ((BigFppfOver.toScheme B S hS).map l)
           (restrictToChart B S hS hX F U) := by
     intro V₀ p₀ g hg
-    have : Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y).map p₀)) :=
+    have : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS Y).map p₀)) :=
       etale_of_comp_etale_chart B S hS W.property V₀.property (CostructuredArrow.w p₀.hom)
     rw [← hg, Functor.map_comp]
-    exact Set.ext fun u => _root_.AlgebraicGeometry.isFlatOverAt_comp_iff_of_etale _ _ _ u
+    exact Set.ext fun u => isFlatOverAt_comp_iff_of_etale _ _ _ u
   rw [key V p h (V.property.rep.lift'_fst h h' hboth),
     key V' q h' (V.property.rep.lift'_snd h h' hboth)]
 
@@ -173,3 +175,4 @@ theorem isFlatOverOnChartDiagram_iff_of_source_eq (hX : IsAlgebraicSpace B S hS 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

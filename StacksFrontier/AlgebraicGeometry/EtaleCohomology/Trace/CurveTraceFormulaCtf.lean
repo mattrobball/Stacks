@@ -43,7 +43,7 @@ are defined there, as is `Stacks.EtaleCohomology.IsCtf`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Topology
-open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius CategoryTheory.FilteredDerived
+open AlgebraicGeometry AlgebraicGeometry.Scheme Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived
 
 universe u
 
@@ -51,17 +51,17 @@ namespace CochainComplex
 
 /-- **An isomorphism in the derived category between bounded below complexes is a zigzag of
 quasi-isomorphisms** `C ⟶ I ⟵ K` into a bounded below complex of injectives. -/
-theorem exists_quasiIso_zigzag_of_Q_iso {A : Type*} [Category* A] [Abelian A]
+theorem _root_.Stacks.CochainComplex.exists_quasiIso_zigzag_of_Q_iso {A : Type*} [Category* A] [Abelian A]
     [EnoughInjectives A] [HasDerivedCategory A] (C K : CochainComplex.Plus A)
     (e : DerivedCategory.Q.obj C.obj ≅ DerivedCategory.Q.obj K.obj) :
     ∃ (I : CochainComplex.Plus A) (s : C ⟶ I) (t : K ⟶ I), QuasiIso s.hom ∧ QuasiIso t.hom := by
   obtain ⟨a, ha⟩ := K.property
   have : K.obj.IsGE a := inferInstance
-  obtain ⟨R, -, hR⟩ := exists_injectiveResolution_isStrictlyGE a K.obj
+  obtain ⟨R, -, hR⟩ := Stacks.CochainComplex.exists_injectiveResolution_isStrictlyGE a K.obj
   have : R.cocomplex.IsKInjective := CochainComplex.isKInjective_of_injective _ a
   have : QuasiIso R.ι := inferInstance
   let e' := e ≪≫ asIso (DerivedCategory.Q.map R.ι)
-  obtain ⟨g, hg⟩ := DerivedCategory.Q_map_surjective_of_isKInjective C.obj R.cocomplex e'.hom
+  obtain ⟨g, hg⟩ := Stacks.DerivedCategory.Q_map_surjective_of_isKInjective C.obj R.cocomplex e'.hom
   have hgq : QuasiIso g := by
     rw [← DerivedCategory.isIso_Q_map_iff_quasiIso, hg]
     infer_instance
@@ -99,7 +99,7 @@ omit [Finite Λ] in
 constructible flat sheaves**: for a bounded below `K` whose class lies in `D_ctf(X, Λ)`, there are
 a complex `C` concentrated in degrees `[a, a + N]` with constructible flat terms and
 quasi-isomorphisms `C ⟶ I ⟵ K`. -/
-theorem exists_constructibleFlat_zigzag_of_isCtf (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+theorem exists_constructibleFlat_zigzag_of_isCtf (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}}
     [CompactSpace X] [QuasiSeparatedSpace X] (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hX : B.Contains X) (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) :
     ∃ (C : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (a : ℤ) (N : ℕ)
@@ -108,7 +108,7 @@ theorem exists_constructibleFlat_zigzag_of_isCtf (B : BigEtaleSite.{u}) {X : Sch
         (∀ n, a + N < n → IsZero (C.obj.X n)) ∧
         ∀ n, IsConstructibleFlatEtaleModule B (B.obj X hX) Λ (C.obj.X n) := by
   have h := hK (B.obj X hX) (𝟙 _) inferInstance inferInstance
-  rw [inclusion_map_id_of_contains] at h
+  rw [AlgebraicGeometry.inclusion_map_id_of_contains] at h
   obtain ⟨C, a, b, hGE, hLE, hflat, ⟨eC⟩⟩ := h
   have := etaleModuleInverseImage_preservesFiniteLimits.{u, 0} Λ (𝟙 X)
   have := etaleModuleInverseImage_preservesFiniteColimits.{u, 0} Λ (𝟙 X)
@@ -131,7 +131,7 @@ theorem exists_constructibleFlat_zigzag_of_isCtf (B : BigEtaleSite.{u}) {X : Sch
 /-- A scheme of finite type over a Noetherian ring is locally Noetherian and Noetherian. -/
 private theorem isLocallyNoetherian_and_isNoetherian_of_finiteType
     {X : Scheme.{u}} {R : CommRingCat.{u}} [IsNoetherianRing R] (f : X ⟶ Spec R)
-    [LocallyOfFiniteType f] [QuasiCompact f] : IsLocallyNoetherian X ∧ IsNoetherian X :=
+    [LocallyOfFiniteType f] [QuasiCompact f] : IsLocallyNoetherian X ∧ AlgebraicGeometry.IsNoetherian X :=
   have := LocallyOfFiniteType.isLocallyNoetherian f
   have := QuasiCompact.compactSpace_of_compactSpace f
   ⟨‹_›, { }⟩
@@ -143,9 +143,9 @@ need not be dense in `X̄`, and may be empty or of dimension zero), lying in the
 whose class lies in `D_ctf(X, Λ)`. -/
 theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_isCtf
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
-    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f]
-    (hdim : topologicalKrullDim X ≤ 1) (J : CompactificationOf (Over.mk f))
+    (hdim : topologicalKrullDim X ≤ 1) (J : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) (hX : B.Contains X)
     (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) (hKs : HasPerfectStalks Λ K) :
     CohomologicalTraceFormula Λ kbar p q hcard (Over.mk J.toBase)
@@ -176,10 +176,10 @@ lies in `D_ctf(X, Λ)`. Then `RΓ_c(X_k̄, K)` is perfect and
 by `Stacks.EtaleCohomology.hasPerfectStalks_of_isCtf`. -/
 theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_isCtf
     [Algebra.IsAlgebraic k kbar] {hΛ : (Nat.card Λ : k) ≠ 0}
-    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : BigEtaleSite.{u}) {X : Scheme.{u}}
+    (hcore : CurveTraceCore Λ k hΛ kbar p q hcard) (B : AlgebraicGeometry.BigEtaleSite.{u}) {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f]
     [Fintype (rationalPoints f)] (hdim : topologicalKrullDim X ≤ 1)
-    (J : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
+    (J : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X))
     (hX : B.Contains X) (hK : IsCtf B (B.obj X hX) Λ (DerivedCategory.Q.obj K.obj)) :
     ∃ (hKs : HasPerfectStalks Λ K) (hperf : StacksDraft.Perfect.IsPerfect
         (DerivedCategory.Plus.ι.obj (compactSupportFrobeniusCohomology.{u, 0} Λ f J kbar K))),

@@ -93,15 +93,17 @@ other side on the nose.
 * [Stacks Project, Tag 0DUH](https://stacks.math.columbia.edu/tag/0DUH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- **The two routes from the presentation of `[U/R]` to a presheaf through `[U'/R']` agree on
@@ -114,24 +116,24 @@ theorem obj_eq_of_quotientStackMap_commutes
     {G' G : GroupoidInAlgebraicSpaces C S hS B} (h : GroupoidInAlgebraicSpaces.Hom G' G)
     {Y : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (L : quotientStack G ⥤ᵇ (fibredCategory C S hS Y).val)
-    (z : (presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj) :
+    (z : (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj) :
     L.obj ((pointwiseToQuotientStack G).obj ((quotientPointwiseMap h).obj z)) =
       L.obj ((quotientStackMap h).obj ((pointwiseToQuotientStack G').obj z)) := by
-  have : (fibredCategory C S hS Y).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection Y).IsFiberedInSets
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS Y).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection Y))
   have h₁ : (fibredCategory C S hS Y).val.p.IsHomLift
-      (𝟙 ((presheafOfGroupoids
+      (𝟙 ((CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p.obj z))
       (L.toFunctor.map ((quotientStackMap_commutes h).hom.toNatTrans.app z)) :=
-    Functor.isHomLift_map_of_comp_eq L.w _ _
+    CategoryTheory.Functor.isHomLift_map_of_comp_eq L.w _ _
   have h₂ : (fibredCategory C S hS Y).val.p.IsHomLift
-      (𝟙 ((presheafOfGroupoids
+      (𝟙 ((CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).p.obj z))
       (𝟙 (L.obj ((quotientStackMap h).obj ((pointwiseToQuotientStack G').obj z)))) :=
     IsHomLift.id (BasedFunctor.w_obj
       (BasedFunctor.comp (BasedFunctor.comp (pointwiseToQuotientStackBased G')
         (quotientStackMap h)) L) z)
-  exact (@Functor.IsFiberedInSets.eq_of_isHomLift _ _ _ _ _ _ _ _ _ _ _ _ _ _ h₁ h₂).choose
+  exact (@CategoryTheory.Functor.IsFiberedInSets.eq_of_isHomLift _ _ _ _ _ _ _ _ _ _ _ _ _ _ h₁ h₂).choose
 
 /-- **The projection of Stacks 044R is compatible with the induced 1-morphism of Stacks 046Q.**
 Let `h : (U', R') ⟶ (U, R)` be a morphism of groupoids in algebraic spaces over `B` and let
@@ -152,17 +154,17 @@ theorem quotientStackProjection_comp_quotientStackMap
         (BasedFunctor.comp (quotientStackMap h) L) =
       BasedFunctor.comp (associatedMap C S hS h.toGroupoidHom.mapObjects).val.hom
         (BasedFunctor.comp (quotientStackProjection G) L) := by
-  have : (fibredCategory C S hS Y).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection Y).IsFiberedInSets
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory C S hS Y).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection Y))
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq
     (fibredCategory C S hS G'.objects.obj).val.p (fibredCategory C S hS Y).val.p _ _
     (BasedFunctor.w _) (BasedFunctor.w _) (fun x => ?_)
   refine (congrArg (fun w => L.obj ((quotientStackMap h).obj w))
     (quotientStackProjection_obj G' x)).trans ?_
   refine ((obj_eq_of_quotientStackMap_commutes h L
     (⟨x.base, Discrete.as x.fiber⟩ :
-      (presheafOfGroupoids
+      (CategoryTheory.presheafOfGroupoids
         (evaluationGroupoidFunctor G'.toGroupoidInFunctors)).obj)).symm).trans ?_
   refine (congrArg L.obj (quotientStackProjection_obj G
     (⟨x.base, Discrete.mk (h.toGroupoidHom.mapObjects.app (op x.base)
@@ -256,14 +258,14 @@ the tag here. -/
 @[stacks 0DTG "the displayed square and its 2-commutativity"]
 noncomputable def baseChangeQuotientStackSquare :
     let J := BigFppfOver.topology C S hS
-    let Q : StackInGroupoids (BigFppfOver C S hS) J :=
+    let Q : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨quotientStack (invariantTargetGroupoid G XtoB φ hφB hφ),
         isStackInGroupoids_quotientStack _⟩
-    let SX : StackInGroupoids (BigFppfOver C S hS) J :=
+    let SX : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory X, isStackInGroupoids_liftedFibredCategory X⟩
-    let SX' : StackInGroupoids (BigFppfOver C S hS) J :=
+    let SX' : CategoryTheory.StackInGroupoids (BigFppfOver C S hS) J :=
       ⟨liftedFibredCategory X', isStackInGroupoids_liftedFibredCategory X'⟩
-    Bicategory.TwoCommSq
+    CategoryTheory.Bicategory.TwoCommSq
       (Bicategory.InducedBicategory.mkHom
         (liftedQuotientStackToBase (invariantTargetGroupoid G XtoB φ hφB hφ)) : Q ⟶ SX)
       (Bicategory.InducedBicategory.mkHom (liftedAssociatedMap g) : SX' ⟶ SX) :=
@@ -282,3 +284,4 @@ end BaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

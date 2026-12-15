@@ -33,6 +33,7 @@ because `𝒦₀` is coherent and `F_k/𝒦₀` is coherent with support proper 
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+namespace Stacks
 attribute [local instance 10000]
   AlgebraicGeometry.Space.hasKernel_modules_CoherentCompletionExistence
 attribute [local instance]
@@ -41,7 +42,7 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Deformation Deformation.Artin
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
@@ -51,8 +52,9 @@ attribute [-instance] CategoryTheory.IsGrothendieckAbelian.hasExt
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace QuotSituation
 
@@ -91,7 +93,7 @@ theorem kerOf_map {A A' : BigFppfOver B S hS} (g : A' ⟶ A) (z : M.presheaf.obj
   have h2 := D.baseChange_ofQuot ι g (D.kerOf ι M z)
   exact congrArg Subtype.val (D.ofQuot_injective ι A' (h1.trans h2))
 
-variable {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
+variable {k : Type u} [Field k] (toS : AlgebraicGeometry.Spec (.of k) ⟶ S) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
   (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
   (z₀ : M.presheaf.obj (op (algebraOver k B S hS toS hk)))
 
@@ -237,7 +239,7 @@ theorem kerAt_le_of_sqClass_eq (V : FGModuleCat.{u} k)
   let R := retractionPushforward B S hS (D.relativeMap (D.sqπ ι toS hk V)) (D.sqRep ι toS hk V)
   let qz := D.qProj (D.sqT ι toS hk V) (D.kerAt ι M toS hk V z)
   let qw := D.qProj (D.sqT ι toS hk V) (D.kerAt ι M toS hk V w)
-  have hqc : (kernel qz).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite (kernel qz)) :=
     ObjectProperty.prop_kernel (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _) qz
       (D.isQuasicoherentOnSite_baseChangeModule _) (D.kerAt_mem ι M toS hk V z).1.1.1
   have hφ : R.map (kernel.ι qz) ≫ (D.elemLift ι M toS hk hF z₀ V z hz).g = 0 := by
@@ -276,7 +278,7 @@ theorem sqClass_congr (V : FGModuleCat.{u} k) {z w : M.presheaf.obj (op (sqObj h
 
 /-! ### Finite-dimensionality -/
 
-variable (hFfp : D.F.IsFinitePresentationOnSite)
+variable (hFfp : (SheafOfModules.IsFinitePresentationOnSite D.F))
 
 include hFfp in
 /-- For `F` of finite presentation, `𝒦₀` and `F_k/𝒦₀` are coherent. -/
@@ -286,7 +288,7 @@ theorem isCoherent_kerMod₀_and_quotMod₀ :
       IsCoherent B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property
         (D.quotMod₀ ι M toS hk z₀) := by
   have : Fact (HasEtaleLocalProperty B S hS (D.space (D.sq₀ ι toS hk)).obj
-      (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨hasEtaleLocalProperty_isLocallyNoetherian_of_toScheme_eq (D.space (D.sq₀ ι toS hk))
       (D.projection (D.sq₀ ι toS hk)) (D.isLocallyOfFiniteType_projection _)
       (D.toScheme_sq₀ ι toS hk)⟩
@@ -301,7 +303,7 @@ theorem isCoherent_kerMod₀_and_quotMod₀ :
   have hK := isCoherent_kernel B S hS _ _ hF₀ hQ₀
     (D.quotientProjection (D.sq₀ ι toS hk) (D.ker₀ ι M toS hk z₀))
   exact isCoherent_of_iso B S hS _ ((kernelSubobjectIso _).symm ≪≫
-    Subobject.isoOfEq _ _ (kernelSubobject_cokernel_π (D.ker₀ ι M toS hk z₀))) hK
+    Subobject.isoOfEq _ _ (CategoryTheory.Limits.kernelSubobject_cokernel_π (D.ker₀ ι M toS hk z₀))) hK
 
 include hFfp in
 /-- **`Hom(𝒦₀, F_k/𝒦₀)` is finite-dimensional.** -/
@@ -345,7 +347,7 @@ def sqAugRing (V : FGModuleCat.{u} k) : AugmentedSiteRing k B S hS toS hk where
   ring := squareZeroRing k ((fgSiteModule B hk).obj V).obj
   contains := ((fgSiteModule B hk).obj V).property
   structureMap := (squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V)).hom
-  aug := (squareZeroProjection k ((fgSiteModule B hk).obj V).obj).hom
+  aug := (Artin.squareZeroProjection k ((fgSiteModule B hk).obj V).obj).hom
   arrow := squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)
   arrow_eq := rfl
 
@@ -436,7 +438,7 @@ include ι hY in
 /-- **Axiom [3] for a model of the Quot presheaf over a base with a unique point over every
 scheme of the site**, for `F` of finite presentation and flat over the base, granted (RS*). -/
 theorem hasFiniteDimensionalTangentSpaces_of_model
-    (hF : IsFlatOver B S hS D.X.property D.f.hom D.F) (hFfp : D.F.IsFinitePresentationOnSite)
+    (hF : IsFlatOver B S hS D.X.property D.f.hom D.F) (hFfp : (SheafOfModules.IsFinitePresentationOnSite D.F))
     (hRS : SatisfiesRSStar B S hS (Stack.fibredCategory B S hS M.presheaf).val.p
       (Stack.fibredCategory B S hS M.presheaf).isFiberedInGroupoids) :
     Stack.HasFiniteDimensionalTangentSpaces B S hS (Stack.fibredCategory B S hS M.presheaf) := by
@@ -444,14 +446,14 @@ theorem hasFiniteDimensionalTangentSpaces_of_model
   dsimp only
   intro hD
   have hx : ((Stack.fibredCategory B S hS M.presheaf).val.p ⋙ Over.post B.inclusion).obj x₀ =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) :=
     hx₀.trans (congrArg Over.mk hbase.symm)
-  have hk : B.Contains (Spec (.of k)) := by
+  have hk : B.Contains (AlgebraicGeometry.Spec (.of k)) := by
     have hb : B.inclusion.obj ((Stack.fibredCategory B S hS M.presheaf).val.p.obj x₀).left =
-        Spec (.of k) := congrArg Comma.left hx₀
+        AlgebraicGeometry.Spec (.of k) := congrArg Comma.left hx₀
     exact hb ▸ ((Stack.fibredCategory B S hS M.presheaf).val.p.obj x₀).left.property
   have hx' : (Stack.fibredCategory B S hS M.presheaf).val.p.obj x₀ =
-      algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk :=
+      algebraOver k B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ) hk :=
     BigFppfOver.obj_injective_post_inclusion B S hS hx
   have := D.finiteDimensional_tangentBound ι M _ hk
     (Stack.presheafFiberElement B S hS M.presheaf ⟨x₀, hx'⟩) hFfp
@@ -470,7 +472,7 @@ section OverBase
 
 variable (X : AlgebraicSpaces B S hS) (f : X ⟶ schemeSpace (BigFppfOver.terminalObj B S hS))
   (hf : IsFinitePresentation B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-  (hF : F.IsQuasicoherentOnSite)
+  (hF : (SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- **Stacks 0CZW, axiom [3].** In the situation of the remark, with `F` of finite presentation
 and flat over `S`, the tangent spaces of `Quot_{F/X/S}` at the points over fields of finite type
@@ -483,7 +485,7 @@ determining the lift, so the tangent space embeds `k`-linearly into `Hom(𝒦₀
 `𝒦₀` is coherent and `F_k/𝒦₀` is coherent with support proper over `k` (Stacks 0D0T). -/
 @[stacks 0CZW "axiom [3]: the tangent spaces of Quot_{F/X/S} at finite type points are finite \
 dimensional"]
-theorem hasFiniteDimensionalTangentSpaces_quotOverBase (hFfp : F.IsFinitePresentationOnSite)
+theorem hasFiniteDimensionalTangentSpaces_quotOverBase (hFfp : (SheafOfModules.IsFinitePresentationOnSite F))
     (hflat : IsFlatOver B S hS X.property f.hom F) :
     Stack.HasFiniteDimensionalTangentSpaces B S hS
       (Stack.fibredCategory B S hS (quotOverBasePresheaf X f hf F hF)) :=
@@ -497,3 +499,4 @@ end OverBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

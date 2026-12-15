@@ -40,11 +40,13 @@ Unregistered helpers. Everything here is unconditional.
 * [Stacks Project, Tag 0D2P](https://stacks.math.columbia.edu/tag/0D2P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -72,16 +74,16 @@ theorem exists_hom_residueFieldValuedPoint {Y : BigFppfOver B integerBase hZ}
       (m : Q.siteObject ⟶ (residueFieldValuedPoint Y s).siteObject),
       yoneda.map m ≫ yonedaEquiv.symm (residueFieldValuedPoint Y s).value =
           yonedaEquiv.symm Q.value ∧
-        (BigFppfOver.toScheme B integerBase hZ).map m = Spec.map φ := by
+        (BigFppfOver.toScheme B integerBase hZ).map m = AlgebraicGeometry.Spec.map φ := by
   let T := BigFppfOver.toScheme B integerBase hZ
   obtain ⟨φ, hf⟩ : ∃ φ : (T.obj Y).residueField s ⟶ .of Q.carrier,
-      Spec.map φ ≫ (T.obj Y).fromSpecResidueField s = T.map Q.value := by
+      AlgebraicGeometry.Spec.map φ ≫ (T.obj Y).fromSpecResidueField s = T.map Q.value := by
     obtain rfl : T.map Q.value (IsLocalRing.closedPoint Q.carrier) = s := hQ _
-    exact ⟨_, Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField Q.carrier (T.obj Y)
+    exact ⟨_, AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField Q.carrier (T.obj Y)
       (T.map Q.value)⟩
-  refine ⟨φ, Over.homMk ⟨Spec.map φ⟩ ?_, ?_, rfl⟩
+  refine ⟨φ, Over.homMk ⟨AlgebraicGeometry.Spec.map φ⟩ ?_, ?_, rfl⟩
   · ext1
-    change Spec.map φ ≫ (T.obj Y).fromSpecResidueField s ≫ Y.hom.hom = Q.toBase
+    change AlgebraicGeometry.Spec.map φ ≫ (T.obj Y).fromSpecResidueField s ≫ Y.hom.hom = Q.toBase
     rw [← Category.assoc, hf]
     exact congrArg (fun k => k.hom) (Over.w (show Q.siteObject ⟶ Y from Q.value))
   · rw [yonedaEquiv_symm_value, yonedaEquiv_symm_value]
@@ -121,7 +123,7 @@ theorem isStableCurveOver_iff_residueFieldValuedPoint {G : CurveFamily B hZ}
     rwa [hm] at h
   -- it is isomorphic to `W` over the field of `Q`
   let e := hr.isoIsPullback _ _ hr₁
-  let e₀ : W ≅ pullback w₀ m := Yoneda.fullyFaithful.preimageIso e
+  let e₀ : W ≅ Limits.pullback w₀ m := Yoneda.fullyFaithful.preimageIso e
   have he₀ : e₀.hom ≫ pullback.snd w₀ m = w := Yoneda.fullyFaithful.map_injective (by
     rw [Functor.map_comp, show yoneda.map e₀.hom = e.hom from Yoneda.fullyFaithful.map_preimage _]
     exact hr.isoIsPullback_hom_snd _ _ hr₁)
@@ -135,11 +137,11 @@ theorem isStableCurveOver_iff_residueFieldValuedPoint {G : CurveFamily B hZ}
   rw [hiso]
   -- the field extension `κ(s) ⟶ K`
   let : Algebra P.carrier Q.carrier := φ.hom.toAlgebra
-  have hφ : Spec.map (CommRingCat.ofHom (algebraMap P.carrier Q.carrier)) = T.map m := by
+  have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.carrier Q.carrier)) = T.map m := by
     rw [hTm]
     rfl
   have hsqT : IsPullback (T.map (pullback.fst w₀ m)) (T.map (pullback.snd w₀ m)) (T.map w₀)
-      (Spec.map (CommRingCat.ofHom (algebraMap P.carrier Q.carrier))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap P.carrier Q.carrier))) := by
     rw [hφ]
     exact hsq.map T
   obtain ⟨hp₀, hdim₀, hH0₀, hnodal₀⟩ := fibre_properties_of_isPrestableCurveFamily hG P w₀ r₀ hr₀
@@ -168,3 +170,4 @@ theorem hasStableFibresAt_of_isStableCurveOver {G : CurveFamily B hZ}
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

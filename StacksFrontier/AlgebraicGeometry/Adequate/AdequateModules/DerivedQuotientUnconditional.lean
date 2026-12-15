@@ -118,7 +118,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 /-! ### The two subcategories on the ringed sites of `f` -/
 
@@ -137,7 +137,7 @@ public instance isTriangulated_derivedQuasicoherent_zariskiRingedSite :
     (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf :
       ObjectProperty (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          S.zariskiRingedSite.toRingedTopos.O)))).IsTriangulated :=
+          (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))).IsTriangulated :=
   DerivedCategoryB.derivedCategoryB_isTriangulated _
     (Stacks.AlgebraicGeometry.QuasicoherentWeakSerre.isQuasicoherent_isWeakSerre S)
 
@@ -150,7 +150,7 @@ public theorem BigSite.isIso_derivedQuasicoherentAdequateAdjunction_unit_app
     (K : (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf :
       ObjectProperty (SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf
-          S.zariskiRingedSite.toRingedTopos.O)))).FullSubcategory) :
+          (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))).FullSubcategory) :
     IsIso (B.derivedQuasicoherentAdequateAdjunction.unit.app K) :=
   DerivedCategoryB.isIso_restrictAdjunction_unit_app _ _ _ _ B.derivedZariskiAdjunction
     (fun K hK ↦ B.isIso_derivedZariskiAdjunction_unit_app K hK) K
@@ -283,7 +283,7 @@ public def BigSite.derivedAdequateParasiticQuotientEquivalence :
       (DerivedCategoryB.derivedCategoryB (SheafOfModules.isQuasicoherent S.ringCatSheaf :
         ObjectProperty (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf
-            S.zariskiRingedSite.toRingedTopos.O)))).FullSubcategory :=
+            (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)))).FullSubcategory :=
   haveI := B.isLocalization_trW_derivedParasitic_derivedAdequateDirectImage
   Localization.equivalenceFromModel B.derivedAdequateDirectImage _
 

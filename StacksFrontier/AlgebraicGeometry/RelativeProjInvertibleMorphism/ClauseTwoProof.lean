@@ -45,7 +45,7 @@ generates everywhere. `…RelativeProjInvertibleMorphism.clauseTwo_of_parts` glu
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open Stacks.RingedSpace RingedSpaceModuleAdjunction
+open Stacks.RingedSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -191,9 +191,9 @@ theorem veroneseSections_chartTwisting_restrict (n : ℕ)
     (homOfLE (top_le_preimage_image_top V gV)).op).trans ?_
   refine congrArg (fun z => (powCompare
       ((pullbackFunctor (ringedSpaceHom (g ⁻¹ᵁ V).ι)).obj M) n).inv.app ⊤ z) ?_
-  have hle : (opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
+  have hle : (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom (gV ≫ V.ι))).obj
         (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier)) ≤
-      (opensMap (ringedSpaceHom ((g ⁻¹ᵁ V).ι ≫ g))).obj
+      (RingedSpaceModuleAdjunction.opensMap (ringedSpaceHom ((g ⁻¹ᵁ V).ι ≫ g))).obj
         (V.ι ''ᵁ (⊤ : Opens V.toScheme.toRingedSpace.carrier)) := by
     rw [hgV]
   have h1 := Twisting.sectionHom_heq hgV

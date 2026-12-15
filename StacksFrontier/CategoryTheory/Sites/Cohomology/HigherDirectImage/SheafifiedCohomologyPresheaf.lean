@@ -129,7 +129,7 @@ This carries the natural `O_C(u V)`-module structure. -/
   sga "4 V 2.4.1",
   sga "4½ Arcata 1.6.5" "more general",
   sga "4½ Cycle 1.1.3" "special case"]
-noncomputable def cohomologyOverObject (i : ℕ) (V : Dsite) (F : SheafOfModules O𝒞)
+noncomputable def _root_.Stacks.cohomologyOverObject (i : ℕ) (V : Dsite) (F : SheafOfModules O𝒞)
     [(SheafOfModules.evaluation O𝒞 (Opposite.op (u.obj V))).Additive] :
     ModuleCat (O𝒞.obj.obj (Opposite.op (u.obj V))) :=
   ((SheafOfModules.evaluation O𝒞 (Opposite.op (u.obj V))).rightDerived i).obj F
@@ -141,11 +141,11 @@ presheaf of modules forward along `phi`.  On objects it sends `G` to the preshea
 scalars along `phi : O_D(V) -> O_C(u(V))`.  By `pushforward_forget_eq` this functor equals
 `f_* <gg> forget`. -/
 @[sga "7 VI 3.1(b)"]
-noncomputable def cohFunctor : SheafOfModules.{uMod} O𝒞 ⥤ PresheafOfModules.{uMod} O𝒟.obj :=
+noncomputable def _root_.Stacks.cohFunctor : SheafOfModules.{uMod} O𝒞 ⥤ PresheafOfModules.{uMod} O𝒟.obj :=
   SheafOfModules.forget O𝒞 ⋙ PresheafOfModules.pushforward φ.hom
 
 -- additivity of `cohFunctor` (so its right derived functors exist)
-variable [(cohFunctor u O𝒞 O𝒟 φ).Additive]
+variable [(Stacks.cohFunctor u O𝒞 O𝒟 φ).Additive]
 
 /-- **Definition 4 (cohomology presheaf as a presheaf of `O_D`-modules).**
 The `i`-th right derived functor of `cohFunctor`, evaluated at `F`.  On an object `V` of
@@ -156,13 +156,13 @@ The `i`-th right derived functor of `cohFunctor`, evaluated at `F`.  On an objec
   ega "0 12.4.6" "special case",
   sga "4 V 2.4.2" "more general",
   sga "7 VI 3.1(b)"]
-noncomputable def cohPresheafModule (i : ℕ) (F : SheafOfModules O𝒞) :
+noncomputable def _root_.Stacks.cohPresheafModule (i : ℕ) (F : SheafOfModules O𝒞) :
     PresheafOfModules O𝒟.obj :=
-  ((cohFunctor u O𝒞 O𝒟 φ).rightDerived i).obj F
+  ((Stacks.cohFunctor u O𝒞 O𝒟 φ).rightDerived i).obj F
 
 /-- Sheafification of presheaves of `O_D`-modules (the functor `a` of Definition 4),
 landing in sheaves of `O_D`-modules. -/
-noncomputable def moduleSheafification : PresheafOfModules O𝒟.obj ⥤ SheafOfModules O𝒟 :=
+noncomputable def _root_.Stacks.Root.moduleSheafification : PresheafOfModules O𝒟.obj ⥤ SheafOfModules O𝒟 :=
   PresheafOfModules.sheafification (𝟙 O𝒟.obj)
 
 -- Supporting sub-lemmas (decomposition of Tag `072W`)
@@ -187,7 +187,7 @@ Mathlib anchors: `InjectiveResolution.isoRightDerivedObj`, `Functor.PreservesHom
 `Functor.mapHomologicalComplex`, `HomologicalComplex.homology`, `ShortComplex.mapHomologyIso'`.
 This is the single recurring technical tool used in both Tag `072W` theorems. -/
 @[sga "4 V 2.5.2" "partial"]
-theorem rightDerived_comp_iso_of_preservesHomology
+theorem _root_.Stacks.rightDerived_comp_iso_of_preservesHomology
     {A B E : Type*} [Category A] [Category B] [Category E]
     [Abelian A] [Abelian B] [Abelian E] [HasInjectiveResolutions A]
     (F : A ⥤ B) [F.Additive] (G : B ⥤ E) [G.Additive] [G.PreservesHomology]
@@ -223,8 +223,8 @@ honest sheaf is already a sheaf, so its sheafification is canonically itself).  
 
 Mathlib anchors: `PresheafOfModules.sheafificationAdjunction`, `Adjunction.counit`,
 `PresheafOfModules.restrictScalars (𝟙 _) ≅ 𝟭`, reflective subcategory counit-iso facts. -/
-theorem moduleSheafification_forget_iso (G : SheafOfModules O𝒟) :
-    Nonempty ((moduleSheafification O𝒟).obj ((SheafOfModules.forget O𝒟).obj G) ≅ G) :=
+theorem _root_.Stacks.moduleSheafification_forget_iso (G : SheafOfModules O𝒟) :
+    Nonempty ((Stacks.Root.moduleSheafification O𝒟).obj ((SheafOfModules.forget O𝒟).obj G) ≅ G) :=
   -- SKETCH: counit isomorphism of the sheafification ⊣ forget reflective adjunction
   -- (`PresheafOfModules.sheafificationAdjunction (𝟙 O𝒟.obj)`), specialized to the
   -- underlying presheaf of an honest sheaf.  The right adjoint
@@ -251,10 +251,10 @@ through `Functor.rightDerived`; the only subtlety is the dependent `Additive` in
 is why this is isolated as its own lemma rather than a `rw`.)
 
 Mathlib anchors: `pushforward_forget_eq`, `eqToIso`, `Functor.rightDerived` congruence. -/
-theorem pushforward_forget_rightDerived_iso (i : ℕ) (F : SheafOfModules O𝒞) :
+theorem _root_.Stacks.pushforward_forget_rightDerived_iso (i : ℕ) (F : SheafOfModules O𝒞) :
     Nonempty
       (((SheafOfModules.pushforward φ ⋙ SheafOfModules.forget O𝒟).rightDerived i).obj F ≅
-        cohPresheafModule u O𝒞 O𝒟 φ i F) :=
+        Stacks.cohPresheafModule u O𝒞 O𝒟 φ i F) :=
   -- SKETCH: transport `rightDerived i` along `pushforward_forget_eq`
   -- (`SheafOfModules.pushforward φ ⋙ SheafOfModules.forget O𝒟 = cohFunctor …`), then
   -- unfold `cohPresheafModule`.  Pure bookkeeping along a functor equality.
@@ -278,7 +278,7 @@ proof-complete in the `stacks` toolchain (the bundled `forget₂` finite-colimit
 unproved there).  The module universe `uMod` is independent of the ring-carrier
 universe `uRing`. -/
 @[ega "III 7.1.3" "Exactness of ρ_*", sga "5 X 3.3" "more general"]
-theorem restrictScalars_preservesHomology {R S : Type uRing}
+theorem _root_.Stacks.restrictScalars_preservesHomology {R S : Type uRing}
     [Ring R] [Ring S] (f : R →+* S) :
     (ModuleCat.restrictScalars.{uMod} f).PreservesHomology := by
   have heq : forget₂ (ModuleCat.{uMod} S) AddCommGrpCat
@@ -298,7 +298,7 @@ theorem restrictScalars_preservesHomology {R S : Type uRing}
   exact Functor.preservesHomologyOfExact (ModuleCat.restrictScalars.{uMod} f)
 
 omit [HasSheafify J𝒟 AddCommGrpCat] [J𝒟.WEqualsLocallyBijective AddCommGrpCat]
-    [(SheafOfModules.pushforward φ).Additive] [(cohFunctor u O𝒞 O𝒟 φ).Additive] in
+    [(SheafOfModules.pushforward φ).Additive] [(Stacks.cohFunctor u O𝒞 O𝒟 φ).Additive] in
 set_option backward.isDefEq.respectTransparency false in
 /-- **Sub-lemma 4 (restriction of scalars commutes with right derived functors).**
 The functor `R := ModuleCat.restrictScalars (φ.hom.app (op V))` is exact, so it commutes with
@@ -322,14 +322,14 @@ Given that instance, the iso is `rightDerived_comp_iso_of_preservesHomology` fol
 Mathlib anchors: `ModuleCat.restrictScalars`, `forget₂ (ModuleCat _) AddCommGrp` faithful +
 exact, `ModuleCat.restrictScalars`'s adjoints (extension/coextension of scalars),
 `rightDerived_comp_iso_of_preservesHomology`. -/
-theorem restrictScalars_rightDerived_iso
+theorem _root_.Stacks.restrictScalars_rightDerived_iso
     [∀ V : Dsite, (SheafOfModules.evaluation O𝒞 (Opposite.op (u.obj V))).Additive]
     (i : ℕ) (F : SheafOfModules O𝒞) (V : Dsite) :
     Nonempty
       (((SheafOfModules.evaluation O𝒞 (Opposite.op (u.obj V)) ⋙
           ModuleCat.restrictScalars (φ.hom.app (Opposite.op V)).hom).rightDerived i).obj F ≅
         (ModuleCat.restrictScalars (φ.hom.app (Opposite.op V)).hom).obj
-          (cohomologyOverObject u O𝒞 i V F)) :=
+          (Stacks.cohomologyOverObject u O𝒞 i V F)) :=
   -- Establish `(ModuleCat.restrictScalars _).PreservesHomology` via the helper_072w
   -- `restrictScalars_preservesHomology`, then apply
   -- `rightDerived_comp_iso_of_preservesHomology` with `F := SheafOfModules.evaluation O𝒞
@@ -338,15 +338,15 @@ theorem restrictScalars_rightDerived_iso
   -- SANITY CHECK PASSED
   by
   have : (ModuleCat.restrictScalars (φ.hom.app (Opposite.op V)).hom).PreservesHomology :=
-    restrictScalars_preservesHomology (φ.hom.app (Opposite.op V)).hom
-  obtain ⟨e⟩ := rightDerived_comp_iso_of_preservesHomology
+    Stacks.restrictScalars_preservesHomology (φ.hom.app (Opposite.op V)).hom
+  obtain ⟨e⟩ := Stacks.rightDerived_comp_iso_of_preservesHomology
     (SheafOfModules.evaluation O𝒞 (Opposite.op (u.obj V)))
     (ModuleCat.restrictScalars (φ.hom.app (Opposite.op V)).hom) i F
   exact ⟨e.symm⟩
 
 
 /-- Sheafification of presheaves of modules, being a left adjoint, preserves finite colimits. -/
-private theorem sheafification_preservesFiniteColimits :
+private theorem _root_.Stacks.sheafification_preservesFiniteColimits :
     PreservesFiniteColimits (PresheafOfModules.sheafification (𝟙 O𝒟.obj)) :=
   have hbig :=
     (PresheafOfModules.sheafificationAdjunction (𝟙 O𝒟.obj)).leftAdjoint_preservesColimits
@@ -361,7 +361,7 @@ unproved colimit instance), hence by `Functor.preservesHomologyOfExact` preserve
 This is the *sound* exactness fact replacing the (false, unproved) claim that
 `SheafOfModules.forget` preserves homology. -/
 @[sga "4 IV 13.6" "special case", sga "7 VI 3.1(a)" "more general"]
-theorem sheafification_preservesHomology :
+theorem _root_.Stacks.sheafification_preservesHomology :
     (PresheafOfModules.sheafification (𝟙 O𝒟.obj)).PreservesHomology := by
   have hlim : PreservesFiniteLimits (PresheafOfModules.sheafification (𝟙 O𝒟.obj)) :=
     inferInstance
@@ -376,7 +376,7 @@ left adjoint — clean, from `leftAdjoint_preservesColimits`). Needed to dischar
 `((π ⋙ forget) ⋙ a).Additive` instance argument of
 `rightDerived_comp_iso_of_preservesHomology` in the main theorem without grabbing the
 unproved ambient `(a).Additive`. -/
-theorem sheafification_additive :
+theorem _root_.Stacks.sheafification_additive :
     (PresheafOfModules.sheafification (𝟙 O𝒟.obj)).Additive := by
   have hzero : (PresheafOfModules.sheafification (𝟙 O𝒟.obj)).PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
@@ -393,7 +393,7 @@ isomorphism `(forget ⋙ restrictScalars 𝟙) ⋙ a ≅ 𝟭` of `sheafificatio
 associativity is definitional).  Transporting `rightDerived i` along this iso is what lets the
 main theorem use the *sound* exactness of `a` (sheafification) in place of the false exactness
 of `forget`. -/
-noncomputable def pushforward_iso_pushforwardForget_comp_sheafification :
+noncomputable def _root_.Stacks.pushforward_iso_pushforwardForget_comp_sheafification :
     SheafOfModules.pushforward φ ≅
       (SheafOfModules.pushforward φ ⋙ SheafOfModules.forget O𝒟) ⋙
         PresheafOfModules.sheafification (𝟙 O𝒟.obj) := by
@@ -425,11 +425,11 @@ inverse image is not. -/
   sga "4 V 5.1" "1)",
   ega "0 12.2.1" "partial",
   sga "4 VIII 5.1" "more general"]
-theorem higherDirectImage_iso_sheafify_cohomologyPresheaf
+theorem _root_.Stacks.higherDirectImage_iso_sheafify_cohomologyPresheaf
     (i : ℕ) (F : SheafOfModules O𝒞) :
     Nonempty
       (((SheafOfModules.pushforward φ).rightDerived i).obj F ≅
-        (moduleSheafification O𝒟).obj (cohPresheafModule u O𝒞 O𝒟 φ i F)) := by
+        (Stacks.Root.moduleSheafification O𝒟).obj (Stacks.cohPresheafModule u O𝒞 O𝒟 φ i F)) := by
   -- Proof of Tag `072W`, assembled soundly.  Write `π := SheafOfModules.pushforward φ`,
   -- `frgt := SheafOfModules.forget O𝒟`, `a := moduleSheafification O𝒟 = sheafification (𝟙)`.
   --
@@ -453,21 +453,21 @@ theorem higherDirectImage_iso_sheafify_cohomologyPresheaf
   -- Composing:
   --   `R^i π F ≅ R^i ((π⋙frgt)⋙a) F ≅ a (R^i (π⋙frgt) F) ≅ a (cohPresheafModule i F)`.
   have : (PresheafOfModules.sheafification (𝟙 O𝒟.obj)).PreservesHomology :=
-    sheafification_preservesHomology O𝒟
+    Stacks.sheafification_preservesHomology O𝒟
   have : (PresheafOfModules.sheafification (𝟙 O𝒟.obj)).Additive :=
-    sheafification_additive O𝒟
+    Stacks.sheafification_additive O𝒟
   -- Step 0: `R^i π F ≅ R^i ((π ⋙ frgt) ⋙ a) F`.
   have e0 :=
     (Stacks.Cohomology.CompositeRightDerived.rightDerivedNatIso
-      (pushforward_iso_pushforwardForget_comp_sheafification u O𝒞 O𝒟 φ) i).app F
+      (Stacks.pushforward_iso_pushforwardForget_comp_sheafification u O𝒞 O𝒟 φ) i).app F
   -- Step 1: `a (R^i (π ⋙ frgt) F) ≅ R^i ((π ⋙ frgt) ⋙ a) F`.
-  obtain ⟨e1⟩ := rightDerived_comp_iso_of_preservesHomology
+  obtain ⟨e1⟩ := Stacks.rightDerived_comp_iso_of_preservesHomology
     (SheafOfModules.pushforward φ ⋙ SheafOfModules.forget O𝒟)
     (PresheafOfModules.sheafification (𝟙 O𝒟.obj)) i F
   -- Step 2: `R^i (π ⋙ frgt) F ≅ cohPresheafModule i F`.
-  obtain ⟨e3⟩ := pushforward_forget_rightDerived_iso u O𝒞 O𝒟 φ i F
+  obtain ⟨e3⟩ := Stacks.pushforward_forget_rightDerived_iso u O𝒞 O𝒟 φ i F
   refine ⟨e0 ≪≫ e1.symm ≪≫ ?_⟩
-  exact (moduleSheafification O𝒟).mapIso e3
+  exact (Stacks.Root.moduleSheafification O𝒟).mapIso e3
 
 omit [HasSheafify J𝒟 AddCommGrpCat] [J𝒟.WEqualsLocallyBijective AddCommGrpCat]
   [(SheafOfModules.pushforward φ).Additive] in
@@ -481,14 +481,14 @@ identification is a genuine isomorphism of `O_D(V)`-modules, not merely of under
 abelian groups).  It is the supporting objectwise statement; the canonical content of
 Tag `072W` is in `higherDirectImage_iso_sheafify_cohomologyPresheaf`. -/
 @[sga "4 V 2.4.2" "more general"]
-theorem cohPresheafModule_evaluation_iso
+theorem _root_.Stacks.cohPresheafModule_evaluation_iso
     [∀ V : Dsite, (SheafOfModules.evaluation O𝒞 (Opposite.op (u.obj V))).Additive]
     (i : ℕ) (F : SheafOfModules O𝒞) (V : Dsite) :
     Nonempty
       ((PresheafOfModules.evaluation O𝒟.obj (Opposite.op V)).obj
-          (cohPresheafModule u O𝒞 O𝒟 φ i F) ≅
+          (Stacks.cohPresheafModule u O𝒞 O𝒟 φ i F) ≅
         (ModuleCat.restrictScalars (φ.hom.app (Opposite.op V)).hom).obj
-          (cohomologyOverObject u O𝒞 i V F)) := by
+          (Stacks.cohomologyOverObject u O𝒞 i V F)) := by
   -- Objectwise identification of Definition 4 with Definition 2.  Write
   -- `E_V := PresheafOfModules.evaluation O𝒟.obj (op V)`,
   -- `R := ModuleCat.restrictScalars (φ.hom.app (op V))`,
@@ -503,8 +503,8 @@ theorem cohPresheafModule_evaluation_iso
   -- Step 3 (Sub-lemma 4).  `R` is exact, so `R^i (Γ_{uV} ⋙ R) F ≅ R (R^i Γ_{uV} F)
   --   = R (cohomologyOverObject i V F) = R (H^i(u V, F))`.
   -- Composing Steps 1–3 gives `E_V (cohPresheafModule i F) ≅ R (H^i(u V, F))`.
-  obtain ⟨e1⟩ := rightDerived_comp_iso_of_preservesHomology
-    (cohFunctor u O𝒞 O𝒟 φ) (PresheafOfModules.evaluation O𝒟.obj (Opposite.op V)) i F
-  obtain ⟨e2⟩ := restrictScalars_rightDerived_iso u O𝒞 O𝒟 φ i F V
+  obtain ⟨e1⟩ := Stacks.rightDerived_comp_iso_of_preservesHomology
+    (Stacks.cohFunctor u O𝒞 O𝒟 φ) (PresheafOfModules.evaluation O𝒟.obj (Opposite.op V)) i F
+  obtain ⟨e2⟩ := Stacks.restrictScalars_rightDerived_iso u O𝒞 O𝒟 φ i F V
   exact ⟨e1 ≪≫ e2⟩
 

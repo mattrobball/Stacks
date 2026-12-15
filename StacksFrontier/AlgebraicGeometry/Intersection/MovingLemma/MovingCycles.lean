@@ -35,9 +35,10 @@ projective variety is quasi-projective.
 * [Stacks Project, Tag 04L1](https://stacks.math.columbia.edu/tag/04L1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open Stacks.Chow
 
 universe u
@@ -126,3 +127,4 @@ public theorem exists_rationallyEquivalent_intersectProperly (k : Type u) [Field
 end AlgebraicGeometry
 
 end
+end Stacks

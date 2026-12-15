@@ -36,10 +36,11 @@ that `φ : ℳ ⟶ 𝒩` induces bijections `Ext^i(NL_{𝒪/𝒜}, ℳ) ⟶ Ext^
 * [Stacks Project, Tag 08TY](https://stacks.math.columbia.edu/tag/08TY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening (NaiveCotangentTwoTerm)
 open Stacks.Sheaves.Differentials (underlyingRingSheaf)
 open Stacks.Sites.FreeAlgebra
 open Stacks.SheafOfModules (presentation presentationConormalSequence
@@ -192,7 +193,7 @@ variable {C : Type u} [SmallCategory C] {J : GrothendieckTopology C}
   [J.WEqualsLocallyBijective CommRingCat.{u}]
   [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   {A O : Sheaf J CommRingCat.{u}} (a : A ⟶ O)
-  {M N : SheafOfModules.{u} (underlyingRingSheaf O)} (φ : M ⟶ N)
+  {M N : SheafOfModules.{u} (Sheaves.Differentials.underlyingRingSheaf O)} (φ : M ⟶ N)
   (E : Cᵒᵖ ⥤ Type u) (α : E ⟶ underlyingPresheaf J O)
   [Presheaf.IsLocallySurjective J (presentation J A O a E α).hom]
   [HasDerivedCategory.{t} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O))]
@@ -266,3 +267,4 @@ end Presentation
 end Deformation.AlgebraExtension
 
 end
+end Stacks

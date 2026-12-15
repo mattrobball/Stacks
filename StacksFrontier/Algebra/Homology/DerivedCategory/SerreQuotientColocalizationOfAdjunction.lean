@@ -29,18 +29,19 @@ This is the proof of **Stacks 07BA** — `E' = Lg_! g^* E` with `g` the flat-fpp
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 namespace DerivedCategoryB
 
 variable {A : Type*} [Category A] [Abelian A] [HasDerivedCategory A] (𝒮 𝒜 : ObjectProperty A)
-  [𝒮.IsWeakSerreClass] [𝒜.IsWeakSerreClass]
+  [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)] [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒜)]
   {D' : Type*} [Category D'] [HasZeroObject D'] [HasShift D' ℤ] [Preadditive D']
   [∀ n : ℤ, (shiftFunctor D' n).Additive] [Pretriangulated D']
   {G : DerivedCategory A ⥤ D'} [G.CommShift ℤ] [G.IsTriangulated]
   {Lsh : D' ⥤ DerivedCategory A} (adj : Lsh ⊣ G)
 
-omit [𝒮.IsWeakSerreClass] in
+omit [(CategoryTheory.ObjectProperty.IsWeakSerreClass 𝒮)] in
 /-- **The colocalization of Stacks 07BA**: if `G` kills exactly the complexes with cohomology in
 `𝒮`, has a left adjoint with invertible unit, and `Lsh ∘ G` preserves `D_𝒜(A)`, then every object
 of `D_𝒜(A)` is the target of a morphism with cone in `D_{𝒮 ∩ 𝒜}(A)` out of an object left
@@ -61,3 +62,4 @@ theorem hasColocalizations_of_adjunction
     (DerivedCategory.KernelColocalization.leftOrthogonal_obj_counit 𝒮 𝒜 adj hG K.obj g.hom hY)
 
 end DerivedCategoryB
+end Stacks

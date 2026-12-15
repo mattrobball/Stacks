@@ -7,6 +7,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 09FP Module.projective_lifting_property
 
 universe u v v'
@@ -26,3 +27,4 @@ theorem Module.projective_iff_lift_map_range_le
     exact ⟨γ, by simpa [LinearMap.ext_iff, Subtype.ext_iff, eq_comm] using hγ⟩
   obtain ⟨γ, hγ⟩ := H g f (by grw [f.range_eq_top_of_surjective hf, ← le_top])
   exact ⟨γ, hγ.symm⟩
+end Stacks

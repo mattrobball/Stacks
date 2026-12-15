@@ -89,62 +89,62 @@ end Stacks.ConstantSheaf
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) {R Λ : Type} [Ring R] [Ring Λ] (ρ : R →+* Λ)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {R Λ : Type} [Ring R] [Ring Λ] (ρ : R →+* Λ)
 
 /-- Weak sheafification on the localizations of a small étale site at the coefficient universe
 `u + 1`, for a ring in `Type`. -/
-theorem hasWeakSheafify_over_moduleCat_type (A : Type) [Ring A] (T : B.Scheme)
-    (V : SmallEtale B T.obj T.property) :
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} A) :=
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring.{u, 0} B A T V
+theorem _root_.Stacks.AlgebraicGeometry.hasWeakSheafify_over_moduleCat_type (A : Type) [Ring A] (T : B.Scheme)
+    (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property) :
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{u + 1} A) :=
+  Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring.{u, 0} B A T V
 
 /-- Direct image between small étale sites is a right adjoint at the coefficient universe
 `u + 1`, for a ring in `Type`. -/
-theorem isRightAdjoint_smallEtalePushforward_moduleCat_type (A : Type) [Ring A] (S T : B.Scheme)
+theorem _root_.Stacks.AlgebraicGeometry.isRightAdjoint_smallEtalePushforward_moduleCat_type (A : Type) [Ring A] (S T : B.Scheme)
     (g : T ⟶ S) :
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} A)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring.{u, 0} B A S T g
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{u + 1} A)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint :=
+  Stacks.AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring.{u, 0} B A S T g
 
-attribute [local instance high] hasWeakSheafify_over_moduleCat_type
-  isRightAdjoint_smallEtalePushforward_moduleCat_type
+attribute [local instance high] Stacks.AlgebraicGeometry.hasWeakSheafify_over_moduleCat_type
+  Stacks.AlgebraicGeometry.isRightAdjoint_smallEtalePushforward_moduleCat_type
 
 /-- **Inverse image along base change on the sites of Tag 021B commutes with restriction of
 scalars.** -/
-public def restrictScalarsSheafPullbackIso {S T : B.Scheme} (f : T ⟶ S)
-    (F : Sheaf (SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)) :
-    ((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} R)
-        (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)).obj
+public def _root_.Stacks.AlgebraicGeometry.restrictScalarsSheafPullbackIso {S T : B.Scheme} (f : T ⟶ S)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (ModuleCat.{u + 1} Λ)) :
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} R)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
         ((sheafCompose _ (ModuleCat.restrictScalars.{u + 1} ρ)).obj F) ≅
       (sheafCompose _ (ModuleCat.restrictScalars.{u + 1} ρ)).obj
-        (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} Λ)
-          (SmallEtale.topology B S.obj S.property)
-          (SmallEtale.topology B T.obj T.property)).obj F) :=
+        (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{u + 1} Λ)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj F) :=
   haveI := Stacks.ModuleSheaf.hasSheafCompose_restrictScalars_of_ring.{u + 1}
-    (SmallEtale.topology B S.obj S.property) ρ
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) ρ
   haveI := Stacks.ModuleSheaf.hasSheafCompose_restrictScalars_of_ring.{u + 1}
-    (SmallEtale.topology B T.obj T.property) ρ
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) ρ
   haveI := Stacks.ModuleSheaf.preservesSheafification_restrictScalars.{u + 1}
-    (SmallEtale.topology B T.obj T.property) ρ
-  asIso ((Stacks.EtaleCohomology.coefficientSheafPullbackTwoSquare (smallEtaleBaseChange B f)
-    (SmallEtale.topology B S.obj S.property) (SmallEtale.topology B T.obj T.property)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) ρ
+  asIso ((Stacks.EtaleCohomology.coefficientSheafPullbackTwoSquare (Stacks.AlgebraicGeometry.smallEtaleBaseChange B f)
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property) (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)
     (ModuleCat.restrictScalars.{u + 1} ρ)).app F)
 
 /-- **Restriction of scalars from a finite ring preserves constructibility.** For a ring
 homomorphism `ρ : R →+* Λ` with `Λ` finite and a constructible sheaf `F` of `Λ`-modules on the
 small étale site of `X`, the sheaf of `R`-modules obtained by restricting scalars along `ρ` is
 constructible. -/
-public theorem isConstructibleModuleSheaf_restrictScalars [Finite Λ] (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
-    (hF : IsConstructibleModuleSheaf B X Λ F) :
-    IsConstructibleModuleSheaf B X R
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_restrictScalars [Finite Λ] (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F) :
+    Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X R
       ((sheafCompose _ (ModuleCat.restrictScalars.{u + 1} ρ)).obj F) := by
   intro U
   obtain ⟨s, hs⟩ := hF U
   refine ⟨s, fun i ↦ ?_⟩
   have h := Stacks.ConstantSheaf.isLocallyConstantWith_restrictScalars
-    (SmallEtale.topology B (s.piece i).obj (s.piece i).property) ρ
+    (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property) ρ
     (fun E : ModuleCat.{u + 1} Λ => ModuleCat.isFG Λ E) _ (hs i)
   have hmono : ∀ E' : ModuleCat.{u + 1} R,
       (∃ E : ModuleCat.{u + 1} Λ, ModuleCat.isFG Λ E ∧
@@ -156,15 +156,15 @@ public theorem isConstructibleModuleSheaf_restrictScalars [Finite Λ] (X : B.Sch
     have : Finite E' := Finite.of_equiv _ e.toLinearEquiv.toEquiv
     exact Module.Finite.of_finite
   have h' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant R
-      (SmallEtale.topology B (s.piece i).obj (s.piece i).property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)
       ((sheafCompose _ (ModuleCat.restrictScalars.{u + 1} ρ)).obj
-        (((smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{u + 1} Λ)
-          (SmallEtale.topology B X.obj X.property)
-          (SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) := by
+        (((Stacks.AlgebraicGeometry.smallEtaleBaseChange B (s.inclusion i)).sheafPullback (ModuleCat.{u + 1} Λ)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+          (Stacks.AlgebraicGeometry.SmallEtale.topology B (s.piece i).obj (s.piece i).property)).obj F)) := by
     intro V
     obtain ⟨I, W, f, hcov, hloc⟩ := h V
     exact ⟨I, W, f, hcov, fun j => let ⟨E', hE', he⟩ := hloc j; ⟨E', hmono E' hE', he⟩⟩
   exact Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr _ R
-    (restrictScalarsSheafPullbackIso B ρ (s.inclusion i) F).symm h'
+    (Stacks.AlgebraicGeometry.restrictScalarsSheafPullbackIso B ρ (s.inclusion i) F).symm h'
 
 end AlgebraicGeometry

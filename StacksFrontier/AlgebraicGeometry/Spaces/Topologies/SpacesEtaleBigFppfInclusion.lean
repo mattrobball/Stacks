@@ -25,15 +25,17 @@ underlying sites.
   `V ↦ V/Z` is a morphism of sites `(Spaces/Z)_{fppf} → Z_{spaces,étale}`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BigFppfSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (T : BigFppfSpaceSite S) (Z : T.Spaces)
+variable {S : AlgebraicGeometry.Scheme.{u}} (T : BigFppfSpaceSite S) (Z : T.Spaces)
 
 /-- The image under the inclusion into algebraic spaces of a jointly point-surjective étale
 family of the spaces-étale site of `Z` generates a covering sieve of the big fppf site of
@@ -67,10 +69,10 @@ theorem spacesEtale_generator_sieve_covering
   cases hTarget
   have hE'cover : Sieve.generate E'fam.presieve₀ ∈ T.topology (G.obj A) :=
     Precoverage.generate_mem_toGrothendieck (by rw [T.mem_precoverage_iff]; exact ⟨E'fam, rfl, hE'⟩)
-  have hLift : PreZeroHypercover.CombinatoriallyEquivalent (F.map G) E.2 :=
+  have hLift : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (F.map G) E.2 :=
     ⟨⟨fun i ↦ ULift.up i, fun _ ↦ rfl, fun _ ↦ rfl⟩, ⟨fun i ↦ i.down, fun _ ↦ rfl, fun _ ↦ rfl⟩⟩
-  rw [PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
-    (PreZeroHypercover.combinatoriallyEquivalent_trans _ _ _ hLift hComb)]
+  rw [CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent
+    (CategoryTheory.PreZeroHypercover.combinatoriallyEquivalent_trans _ _ _ hLift hComb)]
   simpa [E, G, Space.SpacesEtale.toSpaces, Space.SpacesEtale.inclusion] using hE'cover
 
 /-- **The inclusion `V ↦ V/Z` of the spaces-étale site of `Z` into its big fppf site is
@@ -105,13 +107,14 @@ instance spacesEtaleInclusion_isContinuous :
 /-- **The inclusion of the spaces-étale site of `Z` into its big fppf site is a morphism of
 sites** `(Spaces/Z)_{fppf} → Z_{spaces,étale}`. -/
 theorem spacesEtaleInclusion_isMorphismOfSites :
-    (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem Z).IsMorphismOfSites
+    (CategoryTheory.Functor.IsMorphismOfSites (Space.SpacesEtale.inclusion T.schemeSite S T.scheme_mem Z)
       (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem Z)
-      (BigFppfSpaceOver.topology T Z) :=
-  Functor.isMorphismOfSites_of_isTerminal _
+      (BigFppfSpaceOver.topology T Z)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _
     (Space.SpacesEtale.topology T.schemeSite S T.scheme_mem Z) (BigFppfSpaceOver.topology T Z)
     (Space.SpacesEtale.final_isTerminal T.schemeSite S T.scheme_mem Z) Over.mkIdTerminal
 
 end AlgebraicGeometry.BigFppfSpaceSite
 
 end
+end Stacks

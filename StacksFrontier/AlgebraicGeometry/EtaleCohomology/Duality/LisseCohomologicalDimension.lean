@@ -91,8 +91,8 @@ theorem exists_comp_eq_id_directImage_inverseImage {Y T : Scheme.{u}} (π : T �
       (r : (etaleModuleDirectImage.{u, 0} (ZMod p) π).obj
         ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj G) ⟶ G), i ≫ r = 𝟙 G := by
   let A := ModuleCat.{u + 1} (ZMod p)
-  let B := BigEtaleSite.containing Y
-  have hY : B.Contains Y := BigEtaleSite.contains_containing Y
+  let B := AlgebraicGeometry.BigEtaleSite.containing Y
+  have hY : B.Contains Y := AlgebraicGeometry.BigEtaleSite.contains_containing Y
   have hT : B.Contains T := B.contains_of_finiteEtale π ⟨inferInstance, inferInstance⟩ hY
   let YB : B.Scheme := ⟨Y, hY⟩
   let TB : B.Scheme := ⟨T, hT⟩
@@ -101,13 +101,13 @@ theorem exists_comp_eq_id_directImage_inverseImage {Y T : Scheme.{u}} (π : T �
   have : IsFinite (B.inclusion.map fB) := inferInstanceAs (IsFinite π)
   have : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (B.inclusion.map fB) δ :=
     inferInstanceAs (Stacks.Morphisms.IsFiniteLocallyFreeOfRank π δ)
-  let EY := SmallEtale.sheafEquiv B Y hY A
-  let ET := SmallEtale.sheafEquiv B T hT A
-  let adjB := smallEtalePostcomposePushforwardAdjunction B fB A
+  let EY := AlgebraicGeometry.SmallEtale.sheafEquiv B Y hY A
+  let ET := AlgebraicGeometry.SmallEtale.sheafEquiv B T hT A
+  let adjB := AlgebraicGeometry.smallEtalePostcomposePushforwardAdjunction B fB A
   let G' := EY.inverse.obj G
-  let isoR : (ET.inverse ⋙ BigEtaleSite.smallPushforward B fB A) ⋙ EY.functor ≅
+  let isoR : (ET.inverse ⋙ AlgebraicGeometry.BigEtaleSite.smallPushforward B fB A) ⋙ EY.functor ≅
       etaleModuleDirectImage.{u, 0} (ZMod p) π :=
-    Functor.isoWhiskerRight (SmallEtale.toEtaleSitePushforwardBaseChangeIso B fB A).symm
+    Functor.isoWhiskerRight (AlgebraicGeometry.SmallEtale.toEtaleSitePushforwardBaseChangeIso B fB A).symm
         EY.functor ≪≫
       Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ EY.counitIso ≪≫
       Functor.rightUnitor _
@@ -118,19 +118,19 @@ theorem exists_comp_eq_id_directImage_inverseImage {Y T : Scheme.{u}} (π : T �
     rw [Nat.cast_mul, ZMod.natCast_zmod_val, inv_mul_cancel₀ hδ', Nat.cast_one]
   refine exists_comp_eq_id_of_equivalence EY ET adjB
     (etaleModuleInverseImageAdj.{u, 0} (ZMod p) π) isoR G
-    (c • (moduleTrace B YB.obj YB.property (SmallEtale.ofEtaleHom B fB) (ZMod p)).app G') ?_
-  rw [Preadditive.comp_nsmul, unit_comp_moduleTrace_eq_nsmul B fB (ZMod p) δ G', smul_smul,
+    (c • (AlgebraicGeometry.moduleTrace B YB.obj YB.property (AlgebraicGeometry.SmallEtale.ofEtaleHom B fB) (ZMod p)).app G') ?_
+  rw [Preadditive.comp_nsmul, AlgebraicGeometry.unit_comp_moduleTrace_eq_nsmul B fB (ZMod p) δ G', smul_smul,
     nsmul_id_sheaf_zmod_eq G' hc, one_smul]
   rfl
 
 /-- `Ext^q(G, D)` is a retract of `Ext^q(H, D)` when `G` is a retract of `H`. -/
 theorem subsingleton_ext_of_comp_eq_id {C : Type*} [Category C] [Abelian C] [HasExt.{w} C]
     {G H : C} (i : G ⟶ H) (r : H ⟶ G) (hir : i ≫ r = 𝟙 G) (D : C) {q : ℕ}
-    (h : Subsingleton (Ext.{w} H D q)) : Subsingleton (Ext.{w} G D q) := by
+    (h : Subsingleton (CategoryTheory.Abelian.Ext.{w} H D q)) : Subsingleton (CategoryTheory.Abelian.Ext.{w} G D q) := by
   refine ⟨fun a b => ?_⟩
   have hab : (Ext.mk₀ r).comp a (zero_add q) = (Ext.mk₀ r).comp b (zero_add q) :=
     Subsingleton.elim _ _
-  have key : ∀ x : Ext.{w} G D q,
+  have key : ∀ x : CategoryTheory.Abelian.Ext.{w} G D q,
       x = (Ext.mk₀ i).comp ((Ext.mk₀ r).comp x (zero_add q)) (zero_add q) := fun x => by
     rw [← Ext.comp_assoc_of_second_deg_zero, Ext.mk₀_comp_mk₀, hir, Ext.mk₀_id_comp]
   rw [key a, key b, hab]
@@ -155,24 +155,24 @@ separably closed field: `G` is a direct summand of `π_* π^{-1} G` for a connec
 theorem subsingleton_ext_unitSheaf_right_of_isFiniteTypeLocallyConstant [ConnectedSpace Y]
     (hdim : topologicalKrullDim Y ≤ d) (G : EtaleModules.{u, 0} (ZMod p) Y)
     (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod p) Y.smallEtaleTopology G)
-    (q : ℕ) (hq : 2 * d < q) : Subsingleton (Ext G (unitSheaf (X := Y) p) q) := by
+    (q : ℕ) (hq : 2 * d < q) : Subsingleton (CategoryTheory.Abelian.Ext G (unitSheaf (X := Y) p) q) := by
   obtain ⟨T, π, δ, _, _, -, _, hδ, Xs, hhead, hlast⟩ :=
     exists_connected_primeToEll_finiteEtale_relSeries_constantRankOneStep Fact.out G hG
   obtain ⟨i, r, hir⟩ := exists_comp_eq_id_directImage_inverseImage π δ hδ G
   refine subsingleton_ext_of_comp_eq_id i r hir _ ?_
   -- `Ext^q(π_* M, ℤ/ℓ_Y) = Ext^q_T(M, ℤ/ℓ_T)`
-  suffices hT : Subsingleton (Ext ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj G)
+  suffices hT : Subsingleton (CategoryTheory.Abelian.Ext ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj G)
       ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj (unitSheaf (X := Y) p)) q) from
     (extDirectImageLeftAddEquiv (ZMod p) π _ _ q).symm.toEquiv.subsingleton
-  suffices hT' : Subsingleton (Ext ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj G)
+  suffices hT' : Subsingleton (CategoryTheory.Abelian.Ext ((etaleModuleInverseImage.{u, 0} (ZMod p) π).obj G)
       (unitSheaf (X := T) p) q) from
     (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
       (unitSheafInverseImageIso π).hom q).1.subsingleton
   -- the filtration by copies of `ℤ/ℓ_T`
-  have hΛ : Subsingleton (Ext (unitSheaf (X := T) p) (unitSheaf (X := T) p) q) :=
+  have hΛ : Subsingleton (CategoryTheory.Abelian.Ext (unitSheaf (X := T) p) (unitSheaf (X := T) p) q) :=
     subsingleton_ext_unitSheaf_of_finiteEtale_proper f d hdim π _ q hq
   have key : ∀ j : Fin (Xs.length + 1),
-      Subsingleton (Ext (Subobject.underlying.obj (Xs j)) (unitSheaf (X := T) p) q) := by
+      Subsingleton (CategoryTheory.Abelian.Ext (Subobject.underlying.obj (Xs j)) (unitSheaf (X := T) p) q) := by
     intro j
     induction j using Fin.induction with
     | zero =>
@@ -180,7 +180,7 @@ theorem subsingleton_ext_unitSheaf_right_of_isFiniteTypeLocallyConstant [Connect
         (hhead.eq_of_src _ _) _ hΛ
     | succ j ih =>
       obtain ⟨hle, ⟨e⟩⟩ := Xs.step j
-      exact Ext.subsingleton_ext_left_X₂_of_shortExact
+      exact CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₂_of_shortExact
         (shortExact_cokernelSequence (Subobject.ofLE _ _ hle)) _ ih
         (AdequateFunctor.subsingleton_ext_of_iso_left e.symm q inferInstance)
   exact AdequateFunctor.subsingleton_ext_of_iso_left (asIso Xs.last.arrow) q (key (Fin.last _))
@@ -197,13 +197,13 @@ theorem subsingleton_ext_unitSheaf_pow_right_of_isFiniteTypeLocallyConstant [Con
     (hdim : topologicalKrullDim Y ≤ d) {m : ℕ} [NeZero m]
     (F : EtaleModules.{u, 0} (ZMod (p ^ m)) Y)
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (p ^ m)) Y.smallEtaleTopology F)
-    (q : ℕ) (hq : 2 * d < q) : Subsingleton (Ext F (unitSheaf (X := Y) (p ^ m)) q) := by
+    (q : ℕ) (hq : 2 * d < q) : Subsingleton (CategoryTheory.Abelian.Ext F (unitSheaf (X := Y) (p ^ m)) q) := by
   have hm : 1 ≤ m := Nat.one_le_iff_ne_zero.2 (NeZero.ne m)
   have hdv := LevelChange.dvd_pow_self_of_neZero (p := p) (m := m)
-  have hD : PowExact p m (unitSheaf (X := Y) (p ^ m)) := powExact_constantSheaf_zmod p m Y
+  have hD : CategoryTheory.Abelian.PowExact p m (unitSheaf (X := Y) (p ^ m)) := powExact_constantSheaf_zmod p m Y
   suffices key : ∀ k : ℕ, ∀ F : EtaleModules.{u, 0} (ZMod (p ^ m)) Y,
       Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant (ZMod (p ^ m)) Y.smallEtaleTopology F →
-      (p ^ k) • 𝟙 F = 0 → Subsingleton (Ext F (unitSheaf (X := Y) (p ^ m)) q) from
+      (p ^ k) • 𝟙 F = 0 → Subsingleton (CategoryTheory.Abelian.Ext F (unitSheaf (X := Y) (p ^ m)) q) from
     key m F hF (etaleModules_pow_nsmul_id F)
   intro k
   induction k with
@@ -211,7 +211,7 @@ theorem subsingleton_ext_unitSheaf_pow_right_of_isFiniteTypeLocallyConstant [Con
     intro F _ hk
     rw [pow_zero, one_nsmul] at hk
     refine ⟨fun a b => ?_⟩
-    have h0 : ∀ x : Ext F (unitSheaf (X := Y) (p ^ m)) q, x = 0 := fun x => by
+    have h0 : ∀ x : CategoryTheory.Abelian.Ext F (unitSheaf (X := Y) (p ^ m)) q, x = 0 := fun x => by
       rw [← Ext.mk₀_id_comp x, hk, Ext.mk₀_zero, Ext.zero_comp]
     rw [h0 a, h0 b]
   | succ k ih =>
@@ -219,18 +219,18 @@ theorem subsingleton_ext_unitSheaf_pow_right_of_isFiniteTypeLocallyConstant [Con
     have hS := shortExact_cokernelSequence (LevelChange.torsionCounit Y F)
     have h₃ := ih _ (LevelChange.isFiniteTypeLocallyConstant_cokernel_torsionCounit Y F hF)
         (LevelChange.pow_nsmul_id_cokernel_counit Y F hk)
-    have h₁ : Subsingleton (Ext (ShortComplex.cokernelSequence
+    have h₁ : Subsingleton (CategoryTheory.Abelian.Ext (ShortComplex.cokernelSequence
         (LevelChange.torsionCounit Y F)).X₁ (unitSheaf (X := Y) (p ^ m)) q) := by
-      have : Subsingleton (Ext ((LevelChange.coextend Y hdv).obj F) (unitSheaf (X := Y) p) q) :=
+      have : Subsingleton (CategoryTheory.Abelian.Ext ((LevelChange.coextend Y hdv).obj F) (unitSheaf (X := Y) p) q) :=
         subsingleton_ext_unitSheaf_right_of_isFiniteTypeLocallyConstant f d hdim _
           (LevelChange.isFiniteTypeLocallyConstant_coextend Y F hF) q hq
-      have : Subsingleton (Ext ((LevelChange.coextend Y hdv).obj F)
+      have : Subsingleton (CategoryTheory.Abelian.Ext ((LevelChange.coextend Y hdv).obj F)
           ((LevelChange.coextend Y hdv).obj (unitSheaf (X := Y) (p ^ m))) q) :=
         (Stacks.ExtAdjunction.postcomp_mk₀_bijective_of_isIso
           (LevelChange.unitSheafCoextendIso Y p m).hom q).2.subsingleton
       exact (LevelChange.extMap_coextendScalars_bijective Y hdv hm (pow_one p).symm _ _ hD
         q).surjective.subsingleton
-    exact Ext.subsingleton_ext_left_X₂_of_shortExact hS _ h₁ h₃
+    exact CategoryTheory.Abelian.Ext.subsingleton_ext_left_X₂_of_shortExact hS _ h₁ h₃
 
 end Vanishing
 

@@ -65,6 +65,7 @@ filtration, an `(R/J)[X]`-module in which `X_i` acts by multiplication by the cl
 * `quasiRegularCanonicalMap_surjective`: the canonical map is surjective.
 -/
 
+namespace Stacks
 open scoped Finset
 
 @[expose] public section
@@ -1025,3 +1026,5 @@ theorem bijective_quasiRegularCanonicalMap_congr {c c' : ℕ} (h : c' = c) (f : 
       Function.Bijective (quasiRegularCanonicalMap (M := M) f) := by
   subst h
   rw [show f' = f from funext hf]
+end
+end Stacks

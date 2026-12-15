@@ -42,6 +42,7 @@ The terminal arrows of both triangles factor through `resuspension`, the canonic
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -641,3 +642,4 @@ theorem rotatedAssociatedTriangle_iso_connectingConeTriangle
         exact hres.symm.trans hassoc
 
 end DGCategory
+end Stacks

@@ -133,11 +133,11 @@ square.** The universe of the sections is arbitrary: the pushout hypothesis is c
 `Type max u w v` by `CategoryTheory.Sheaf.isPullback_op_map_of_isPushout`, and brought back
 down because `CategoryTheory.uliftFunctor` and `forget AddCommGrpCat` reflect pullbacks. -/
 lemma isPullback_op_map (sq : Square S.C)
-    (hpushout : (sq.map (Sheaf.sheafifiedYoneda S.J)).IsPushout)
+    (hpushout : (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda S.J)).IsPushout)
     (G : Sheaf S.J AddCommGrpCat.{v}) :
     (sq.op.map G.obj).IsPullback := by
   have h0 : (sq.op.map (uliftSheaf.{u, v, w, r} (S := S) G).obj).IsPullback :=
-    Sheaf.isPullback_op_map_of_isPushout.{u, w, v} S.J sq hpushout _
+    CategoryTheory.Sheaf.isPullback_op_map_of_isPushout.{u, w, v} S.J sq hpushout _
   have h1 : ((sq.op.map (G.obj ⋙ forget AddCommGrpCat.{v})).map
       uliftFunctor.{max u w, v}).IsPullback := h0
   have h2 : (sq.op.map (G.obj ⋙ forget AddCommGrpCat.{v})).IsPullback :=
@@ -153,12 +153,12 @@ omit [UnivLE.{u, v}] in
 /-- **Restriction of sections of an injective sheaf of modules is an epimorphism** along a
 morphism of the site whose sheafified representables map by a monomorphism. -/
 lemma epi_sectionsRestriction_of_injective {U V : S.C} (g : U ⟶ V)
-    (hmono : Mono ((Sheaf.sheafifiedYoneda S.J).map g))
+    (hmono : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda S.J).map g))
     (M : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) (hM : Injective M) :
     Epi (((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf S.O)).obj M).obj.map
       g.op) := by
   have := hM
-  have hloc := Sheaf.isLocallyInjective_yoneda_map_of_mono S.J g hmono
+  have hloc := CategoryTheory.Sheaf.isLocallyInjective_yoneda_map_of_mono S.J g hmono
   refine (AddCommGrpCat.epi_iff_surjective _).2 (fun m ↦ ?_)
   obtain ⟨n, hn⟩ := Stacks.SheafOfModules.Small.exists_val_map_eq_of_injective.{u, v, w, r}
     (Stacks.SheafOfModules.Tensor.ringSheaf S.O) g hloc M m
@@ -169,8 +169,8 @@ omit [UnivLE.{u, v}] in
 square form a pushout square and `h_E^# ⟶ h_Y^#` is a monomorphism, then for every injective
 sheaf of modules `M` the sections short complex `M(X) ⟶ M(Z) ⊞ M(Y) ⟶ M(E)` is short exact. -/
 theorem shortExact_sectionsShortComplex (sq : Square S.C)
-    (hpushout : (sq.map (Sheaf.sheafifiedYoneda S.J)).IsPushout)
-    (hmono : Mono ((Sheaf.sheafifiedYoneda S.J).map sq.f₁₂))
+    (hpushout : (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda S.J)).IsPushout)
+    (hmono : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda S.J).map sq.f₁₂))
     (M : SheafOfModules.{v} (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) (hM : Injective M) :
     (sectionsShortComplex.{u, v, w, r} sq M).ShortExact := by
   have := epi_sectionsRestriction_of_injective.{u, v, w, r} sq.f₁₂ hmono M hM
@@ -194,8 +194,8 @@ an isomorphism, so that the Mayer-Vietoris triangle is distinguished and functor
 object of the derived category of module sheaves. -/
 @[stacks 0EVY]
 theorem isIso_derivedCSquare_of_isPushout (sq : Square S.C)
-    (hpushout : (sq.map (Sheaf.sheafifiedYoneda S.J)).IsPushout)
-    (hmono : Mono ((Sheaf.sheafifiedYoneda S.J).map sq.f₁₂)) :
+    (hpushout : (sq.map (CategoryTheory.Sheaf.sheafifiedYoneda S.J)).IsPushout)
+    (hmono : Mono ((CategoryTheory.Sheaf.sheafifiedYoneda S.J).map sq.f₁₂)) :
     IsIso (CanonicalMapOfComplexes.derivedCSquareData.{u, v}
       (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.O)) sq).derivedCSquare :=
   isIso_derivedCSquare_of_sectionsShortExact.{u, v, w, r} sq

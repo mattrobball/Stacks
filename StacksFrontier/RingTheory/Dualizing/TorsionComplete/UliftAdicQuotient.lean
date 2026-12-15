@@ -37,9 +37,10 @@ No transfer of `IsNoetherianRing` to `ULift` appears here: instance search alrea
 `IsNoetherianRing (ULift A)` from `IsNoetherianRing A`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -280,3 +281,4 @@ theorem map_mkQ_comp_uliftAdicQuotientModuleSystemIso (A : Type u) [CommRing A] 
 end Dualizing
 
 end
+end Stacks

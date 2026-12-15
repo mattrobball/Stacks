@@ -30,11 +30,13 @@ composition of shifted morphisms.
   identification `shiftTargetAddEquiv`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Category
 
 namespace CategoryTheory.ShiftedHom
+open scoped _root_.CategoryTheory.ShiftedHom
 
 variable {M : Type*} [AddMonoid M] {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [HasShift C M] [HasShift D M] [HasShift E M]
@@ -50,7 +52,7 @@ noncomputable def mapAlong (F : C ⥤ D) [F.CommShift M] {X Y : C} {X' Y' : D} (
 lemma mapAlong_def (F : C ⥤ D) [F.CommShift M] {X Y : C} {X' Y' : D} (z : X' ⟶ F.obj X)
     (κ : F.obj Y ⟶ Y') {a : M} (x : ShiftedHom X Y a) :
     mapAlong F z κ x = z ≫ F.map x ≫ (F.commShiftIso a).hom.app Y ≫ κ⟦a⟧' := by
-  simp [mapAlong, map]
+  simp [mapAlong, CategoryTheory.ShiftedHom.map]
 
 /-- Transporting is natural in the target. -/
 lemma mapAlong_comp_shift_map (F : C ⥤ D) [F.CommShift M] {X Y : C} {X' Y' Y'' : D}
@@ -93,11 +95,11 @@ lemma mapAlong_comp (F : C ⥤ D) [F.CommShift M] {X Y Z : C} {X' Y' Z' : D} (z 
     mapAlong F z κZ (x.comp g h) = (mapAlong F z κY x).comp g' h := by
   have hκ : ((x.map F).comp (g.map F) h) ≫ κZ⟦c⟧' =
       (x.map F).comp (g.map F ≫ κZ⟦b⟧') h := by
-    simp only [comp, assoc, Functor.map_comp]
+    simp only [CategoryTheory.ShiftedHom.comp, assoc, Functor.map_comp]
     congr 2
     exact ((shiftFunctorAdd' D b a c h).inv.naturality κZ).symm
-  simp only [mapAlong, map_comp, hκ, hg]
-  simp only [comp, assoc, Functor.map_comp]
+  simp only [mapAlong, CategoryTheory.ShiftedHom.map_comp, hκ, hg]
+  simp only [CategoryTheory.ShiftedHom.comp, assoc, Functor.map_comp]
 
 section Preadditive
 
@@ -143,9 +145,9 @@ noncomputable def shiftTargetAddEquiv (X Y : C) (a b c : M) (h : b + a = c) :
     ShiftedHom X (Y⟦b⟧) a ≃+ ShiftedHom X Y c where
   toFun x := x.comp (𝟙 (Y⟦b⟧) : ShiftedHom (Y⟦b⟧) Y b) h
   invFun y := y ≫ (shiftFunctorAdd' C b a c h).hom.app Y
-  left_inv x := by simp [comp]
-  right_inv y := by simp [comp]
-  map_add' x y := by simp [comp]
+  left_inv x := by simp [CategoryTheory.ShiftedHom.comp]
+  right_inv y := by simp [CategoryTheory.ShiftedHom.comp]
+  map_add' x y := by simp [CategoryTheory.ShiftedHom.comp]
 
 /-- `shiftTargetAddEquiv X Y a b c h x` is the composite of `x` with the unit shifted morphism
 `𝟙 (Y⟦b⟧)` of degree `b`. -/
@@ -165,10 +167,11 @@ lemma mapAlong_shiftTargetAddEquiv (F : C ⥤ D) [F.CommShift M] [Preadditive D]
         (mapAlong F z ((F.commShiftIso b).hom.app Y ≫ κ⟦b⟧') x) := by
   rw [shiftTargetAddEquiv_apply, shiftTargetAddEquiv_apply]
   refine mapAlong_comp F z _ κ x _ _ ?_ h
-  simp [map]
+  simp [CategoryTheory.ShiftedHom.map]
 
 end ShiftTarget
 
 end CategoryTheory.ShiftedHom
 
 end
+end Stacks

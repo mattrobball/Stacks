@@ -48,7 +48,7 @@ which are invertible by Tor independence ([Stacks, Tag 08IB]).
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -105,7 +105,7 @@ variable {X' X Y' Y : Scheme.{u}} [CompactSpace X'] [QuasiSeparatedSpace X'] [Co
 square of quasi-compact and quasi-separated schemes, in the shape of
 `Stacks.CategoryTheory.BaseChange.twoSquare`, is invertible ([Stacks, Tag 08IB]). -/
 theorem isIso_twoSquare_of_torIndependent (sq : IsPullback g' f' f g)
-    (hTor : TorIndependent f g) :
+    (hTor : AlgebraicGeometry.TorIndependent f g) :
     IsIso (Stacks.CategoryTheory.BaseChange.twoSquare
       (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
@@ -133,7 +133,7 @@ variable {X'' X' X Y'' Y' Y : Scheme.{u}} [CompactSpace X''] [QuasiSeparatedSpac
 /-- The derived base change map of the outer rectangle of two cartesian squares placed side by
 side, each Tor independent, is invertible: it is the pasting of those of the two squares. -/
 theorem isIso_twoSquare_of_paste_horiz (sqR : IsPullback g f' f h)
-    (sqL : IsPullback g' f'' f' h') (hR : TorIndependent f h) (hL : TorIndependent f' h') :
+    (sqL : IsPullback g' f'' f' h') (hR : AlgebraicGeometry.TorIndependent f h) (hL : AlgebraicGeometry.TorIndependent f' h') :
     IsIso (Stacks.CategoryTheory.BaseChange.twoSquare
       (quasiCoherentDerivedAdjunction f (isQuasicoherent_homology_derivedPullback' f)
         (isQuasicoherent_homology_derivedPushforward_of_qcqs f))
@@ -154,8 +154,8 @@ theorem isIso_twoSquare_of_paste_horiz (sqR : IsPullback g f' f h)
 squares of quasi-compact and quasi-separated schemes placed side by side with `f`, `h` Tor
 independent and `f'`, `h'` Tor independent; here `k = g' ≫ g` and `m = h' ≫ h`. -/
 theorem isIso_twistedInverseImagePushforwardBaseChange_of_paste_horiz
-    (sqR : IsPullback g f' f h) (sqL : IsPullback g' f'' f' h') (hR : TorIndependent f h)
-    (hL : TorIndependent f' h') :
+    (sqR : IsPullback g f' f h) (sqL : IsPullback g' f'' f' h') (hR : AlgebraicGeometry.TorIndependent f h)
+    (hL : AlgebraicGeometry.TorIndependent f' h') :
     IsIso (twistedInverseImagePushforwardBaseChange (g' ≫ g) f'' f (h' ≫ h)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (g' ≫ g))
       (isQuasicoherent_homology_derivedPushforward_of_qcqs f)
@@ -189,7 +189,7 @@ of the rectangle is defined because its `ξ` is invertible,
 `Stacks.Duality.isIso_twistedInverseImagePushforwardBaseChange_of_paste_horiz`. -/
 @[stacks 0ATR]
 theorem twistedInverseImageBaseChangeMap_paste_horiz_app (sqR : IsPullback g f' f h)
-    (sqL : IsPullback g' f'' f' h') (hR : TorIndependent f h) (hL : TorIndependent f' h')
+    (sqL : IsPullback g' f'' f' h') (hR : AlgebraicGeometry.TorIndependent f h) (hL : AlgebraicGeometry.TorIndependent f' h')
     (K : quasiCoherentDerivedCategory Y) :
     haveI := isIso_twistedInverseImagePushforwardBaseChange_of_paste_horiz sqR sqL hR hL
     (twistedInverseImageBaseChangeMap (g' ≫ g) f'' f (h' ≫ h)

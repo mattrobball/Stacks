@@ -29,9 +29,10 @@ differential — that is, it is a hull of that functor.
 * [Stacks Project, Tag 06IZ](https://stacks.math.columbia.edu/tag/06IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Deformation
 
@@ -80,3 +81,4 @@ public theorem exists_hull_isomorphismClasses
 end Deformation
 
 end
+end Stacks

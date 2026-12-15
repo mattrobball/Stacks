@@ -38,11 +38,13 @@ two rewrites with `CategoryTheory.Bicategory.whisker_exchange_assoc` before `bic
 * [Stacks Project, Tag 003O](https://stacks.math.columbia.edu/tag/003O)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w v u
 
@@ -86,8 +88,8 @@ def TwoCommSq.postcompose (Z : TwoCommSq F G) (f : 𝒳 ⟶ 𝒴) {p : 𝒜 ⟶ 
   pt := Z.pt
   fst := Z.fst ≫ σ
   snd := Z.snd ≫ τ
-  iso := α_ Z.fst σ p ≪≫ whiskerLeftIso Z.fst ε ≪≫ (α_ Z.fst F f).symm ≪≫
-    whiskerRightIso Z.iso f ≪≫ α_ Z.snd G f ≪≫ whiskerLeftIso Z.snd δ.symm ≪≫
+  iso := α_ Z.fst σ p ≪≫ Bicategory.whiskerLeftIso Z.fst ε ≪≫ (α_ Z.fst F f).symm ≪≫
+    Bicategory.whiskerRightIso Z.iso f ≪≫ α_ Z.snd G f ≪≫ Bicategory.whiskerLeftIso Z.snd δ.symm ≪≫
     (α_ Z.snd τ q).symm
 
 /-- **A pre-morphism of 2-commutative squares read over a postcomposed cospan.** The same
@@ -98,22 +100,22 @@ def TwoCommSq.PreHom.postcompose {Z₁ Z₂ : TwoCommSq F G} (u : TwoCommSq.PreH
     (σ : 𝒰 ⟶ 𝒜) (τ : 𝒱 ⟶ 𝒞) (ε : σ ≫ p ≅ F ≫ f) (δ : τ ≫ q ≅ G ≫ f) :
     TwoCommSq.PreHom (Z₁.postcompose f σ τ ε δ) (Z₂.postcompose f σ τ ε δ) where
   hom := u.hom
-  isoFst := whiskerRightIso u.isoFst σ ≪≫ α_ u.hom Z₂.fst σ
-  isoSnd := whiskerRightIso u.isoSnd τ ≪≫ α_ u.hom Z₂.snd τ
+  isoFst := Bicategory.whiskerRightIso u.isoFst σ ≪≫ α_ u.hom Z₂.fst σ
+  isoSnd := Bicategory.whiskerRightIso u.isoSnd τ ≪≫ α_ u.hom Z₂.snd τ
   compat := by
     dsimp [TwoCommSq.postcompose]
-    simp only [Iso.symm_hom, whiskerLeftIso_hom, whiskerRightIso_hom, Category.assoc,
-      comp_whiskerRight, whiskerLeft_comp]
+    simp only [Iso.symm_hom, Bicategory.whiskerLeftIso_hom, Bicategory.whiskerRightIso_hom, Category.assoc,
+      Bicategory.comp_whiskerRight, Bicategory.whiskerLeft_comp]
     rw [associator_inv_whiskerRight_whiskerRight u.hom Z₁.snd Z₂.snd τ q u.isoSnd.hom,
-      whisker_exchange_assoc u.isoSnd.hom δ.inv,
+      Bicategory.whisker_exchange_assoc u.isoSnd.hom δ.inv,
       reassoc_of% (associator_whiskerRight_comp u.hom Z₁.snd Z₂.snd G f u.isoSnd.hom),
-      ← reassoc_of% (comp_whiskerRight Z₁.iso.hom (u.isoSnd.hom ▷ G) f),
+      ← reassoc_of% (Bicategory.comp_whiskerRight Z₁.iso.hom (u.isoSnd.hom ▷ G) f),
       show Z₁.iso.hom ≫ u.isoSnd.hom ▷ G
           = (u.isoFst.hom ▷ F ≫ (α_ u.hom Z₂.fst F).hom ≫ u.hom ◁ Z₂.iso.hom)
             ≫ (α_ u.hom Z₂.snd G).inv from by rw [← u.compat]; simp]
-    simp only [comp_whiskerRight, Category.assoc]
+    simp only [Bicategory.comp_whiskerRight, Category.assoc]
     rw [reassoc_of% (associator_inv_whiskerRight_comp u.hom Z₁.fst Z₂.fst F f u.isoFst.hom),
-      whisker_exchange_assoc u.isoFst.hom ε.hom]
+      Bicategory.whisker_exchange_assoc u.isoFst.hom ε.hom]
     bicategory
 
 /-- **Reading a square over a postcomposed cospan commutes with exchanging its two legs.** -/
@@ -128,3 +130,4 @@ theorem TwoCommSq.swap_postcompose (Z : TwoCommSq F G) (f : 𝒳 ⟶ 𝒴) {p : 
 end CategoryTheory.Bicategory
 
 end
+end Stacks

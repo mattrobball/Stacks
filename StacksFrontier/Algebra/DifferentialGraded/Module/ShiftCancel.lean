@@ -41,6 +41,7 @@ directions is recorded.
 * [Stacks Project, Tag 09JL](https://stacks.math.columbia.edu/tag/09JL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -124,3 +125,4 @@ noncomputable def shiftShiftNegIso (M : DifferentialGradedModule A) (k : ℤ) :
 end DifferentialGradedModule
 
 end
+end Stacks

@@ -42,7 +42,9 @@ statements rather than as instance hypotheses.
 
 @[expose] public section
 
+namespace Stacks
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 universe u v w x
 
@@ -469,3 +471,4 @@ theorem isTamelyRamified_of_isTamelyRamified_tower
       exact Or.inr (Nat.coprime_mul_iff_right.mp hcop).1
 
 end IsDiscreteValuationRing
+end Stacks

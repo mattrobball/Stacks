@@ -42,15 +42,17 @@ none of the held statements, is
 * [Stacks Project, Tag 0828](https://stacks.math.columbia.edu/tag/0828)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A quasi-affine morphism of algebraic spaces is quasi-compact and quasi-separated. -/
 theorem isQuasiCompact_and_isQuasiSeparated_of_isQuasiAffineHom
@@ -96,11 +98,11 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom_of_noe
     (hft : IsLocallyOfFiniteType B S hS f) (hqa : IsQuasiAffineHom B S hS f)
     (hYqc : IsQuasiCompactSpace B S hS Y)
     (hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z →
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z) :
     ∃ (X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (f' : X' ⟶ Y) (i : X ⟶ X'),
       IsAlgebraicSpace B S hS X' ∧ IsFinitePresentation B S hS f' ∧
         IsClosedImmersion B S hS i ∧ i ≫ f' = f := by
@@ -156,3 +158,4 @@ theorem exists_isFinitePresentation_isClosedImmersion_of_isQuasiAffineHom_of_noe
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -96,13 +96,15 @@ above is [Stacks, Tag 0DAU](https://stacks.math.columbia.edu/tag/0DAU). The Stac
 no result of the present shape, so no declaration here carries a Stacks tag.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Simplicial
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 variable {A : Type u} [Category.{v} A] {M : ℕ}
 
@@ -271,7 +273,7 @@ variable [∀ F : (SimplexCategory.Truncated M)ᵒᵖ ⥤ A,
 /-- The matching object of an `M`-truncated simplicial object in degree `M + 1`: the value in
 degree `M + 1` of its `M`-th coskeleton. -/
 noncomputable abbrev matchingObj (Y : SimplicialObject.Truncated A M) : A :=
-  ((Truncated.cosk M).obj Y).obj (op ⦋M + 1⦌)
+  ((SimplicialObject.Truncated.cosk M).obj Y).obj (op ⦋M + 1⦌)
 
 variable (Y : SimplicialObject.Truncated A M) {P : A} (u : P ⟶ matchingObj Y)
 
@@ -280,7 +282,7 @@ transport along `m` inside the coskeleton, then the counit of the truncation-cos
 adjunction. -/
 noncomputable def coskFace (x : SimplexCategory.Truncated M) (m : x.obj ⟶ ⦋M + 1⦌) :
     P ⟶ Y.obj (op x) :=
-  u ≫ ((Truncated.cosk M).obj Y).map m.op
+  u ≫ ((SimplicialObject.Truncated.cosk M).obj Y).map m.op
     ≫ ((SimplexCategory.Truncated.inclusion M).op.ranCounit.app Y).app (op x)
 
 /-- The face family coming from a morphism into the matching object is a cone over the matching
@@ -288,7 +290,7 @@ diagram, so it is the `face` field of an `EpiExtensionData`. -/
 theorem coskFace_comp (x y : SimplexCategory.Truncated M) (g : x.obj ⟶ y.obj)
     (m : y.obj ⟶ ⦋M + 1⦌) :
     coskFace Y u x (g ≫ m) = coskFace Y u y m ≫ Y.map (ObjectProperty.homMk g).op := by
-  have hnat : ((Truncated.cosk M).obj Y).map g.op
+  have hnat : ((SimplicialObject.Truncated.cosk M).obj Y).map g.op
         ≫ ((SimplexCategory.Truncated.inclusion M).op.ranCounit.app Y).app (op x)
       = ((SimplexCategory.Truncated.inclusion M).op.ranCounit.app Y).app (op y)
         ≫ Y.map (ObjectProperty.homMk (X := x) (Y := y) g).op :=
@@ -301,3 +303,4 @@ end Matching
 end CategoryTheory.SimplicialObject.Truncated
 
 end
+end Stacks

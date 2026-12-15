@@ -116,7 +116,7 @@ theorem surjective_schemePullbackClassHom {k : Type u} [Field k] [IsAlgClosed k]
     ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _
       (structureIsSheaf X'.toSheafedSpace) _).mp
       (Stacks.Picard.picardRepresentative X'.toSheafedSpace x).property)
-  let M₀ : SheafOfModules.{u} (structureSheaf X.toSheafedSpace.presheaf
+  let M₀ : SheafOfModules.{u} (SheafOfModules.TensorSheafification.structureSheaf X.toSheafedSpace.presheaf
     (structureIsSheaf X.toSheafedSpace)) := M
   have hM' : Stacks.SheafOfModules.IsInvertible X.toSheafedSpace.presheaf
       (structureIsSheaf X.toSheafedSpace) M₀ :=
@@ -143,8 +143,8 @@ private theorem exists_globalUnit_aux {k : Type u} [Field k] {X' : Scheme.{u}}
   have hnoeth : IsLocallyNoetherian X' :=
     LocallyOfFiniteType.isLocallyNoetherian (X' ↘ Spec (.of k))
   let U : X'.Opens :=
-    X'.connectedComponentOpens (ConnectedComponents.mk (a.base (IsLocalRing.closedPoint k)))
-  let V : X'.Opens := ⟨(U : Set X')ᶜ, (X'.isClosed_connectedComponentOpens _).isOpen_compl⟩
+    (AlgebraicGeometry.Scheme.connectedComponentOpens X' (ConnectedComponents.mk (a.base (IsLocalRing.closedPoint k))))
+  let V : X'.Opens := ⟨(U : Set X')ᶜ, ((AlgebraicGeometry.Scheme.isClosed_connectedComponentOpens X' _)).isOpen_compl⟩
   have haU : a.base (IsLocalRing.closedPoint k) ∈ U := rfl
   have hbV : b.base (IsLocalRing.closedPoint k) ∈ V := hab.symm
   have hUV : U ⊓ V = ⊥ := by
@@ -187,32 +187,32 @@ private theorem exists_globalUnit_aux {k : Type u} [Field k] {X' : Scheme.{u}}
   have hring : ((c : k) - 1) * (((c⁻¹ : kˣ) : k) - 1) +
       (((c : k) - 1) + (((c⁻¹ : kˣ) : k) - 1)) = 0 := by
     linear_combination c.mul_inv
-  have hcoef : constHom X' ⊤ hle ((c : k) - 1) * constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) +
-      (constHom X' ⊤ hle ((c : k) - 1) + constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1)) = 0 := by
+  have hcoef : AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) * AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) +
+      (AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) + AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1)) = 0 := by
     rw [← map_mul, ← map_add, ← map_add, hring, map_zero]
-  have hmulone : (constHom X' ⊤ hle ((c : k) - 1) * e + 1) *
-      (constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * e + 1) = 1 := by
-    have hexp : (constHom X' ⊤ hle ((c : k) - 1) * e + 1) *
-        (constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * e + 1) =
-        constHom X' ⊤ hle ((c : k) - 1) *
-            constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * (e * e) +
-          (constHom X' ⊤ hle ((c : k) - 1) +
-            constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1)) * e + 1 := by
+  have hmulone : (AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) * e + 1) *
+      (AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * e + 1) = 1 := by
+    have hexp : (AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) * e + 1) *
+        (AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * e + 1) =
+        AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) *
+            AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * (e * e) +
+          (AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) +
+            AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1)) * e + 1 := by
       ring
     rw [hexp, hesq, ← add_mul, hcoef, zero_mul, zero_add]
   have hone : AlgebraicGeometry.sectionAt a U haU (1 : Γ(X', U)) = 1 :=
-    map_one (sectionAtHom a U haU)
+    map_one (AlgebraicGeometry.sectionAtHom a U haU)
   have hzero : AlgebraicGeometry.sectionAt b V hbV (0 : Γ(X', V)) = 0 :=
-    map_zero (sectionAtHom b V hbV)
-  refine ⟨⟨constHom X' ⊤ hle ((c : k) - 1) * e + 1,
-    constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * e + 1, hmulone, by
+    map_zero (AlgebraicGeometry.sectionAtHom b V hbV)
+  refine ⟨⟨AlgebraicGeometry.constHom X' ⊤ hle ((c : k) - 1) * e + 1,
+    AlgebraicGeometry.constHom X' ⊤ hle (((c⁻¹ : kˣ) : k) - 1) * e + 1, hmulone, by
       rw [mul_comm]; exact hmulone⟩, ?_, ?_⟩
-  · rw [← sectionAtHom_apply, map_add, map_mul, map_one, sectionAtHom_apply,
-      sectionAtHom_apply, sectionAt_constHom a ha ⊤ (Opens.mem_top _) hle,
-      ← sectionAt_map a (homOfLE (le_top : U ≤ ⊤)) haU e, heU, hone]
+  · rw [← AlgebraicGeometry.sectionAtHom_apply, map_add, map_mul, map_one, AlgebraicGeometry.sectionAtHom_apply,
+      AlgebraicGeometry.sectionAtHom_apply, AlgebraicGeometry.sectionAt_constHom a ha ⊤ (Opens.mem_top _) hle,
+      ← AlgebraicGeometry.sectionAt_map a (homOfLE (le_top : U ≤ ⊤)) haU e, heU, hone]
     ring
-  · rw [← sectionAtHom_apply, map_add, map_mul, map_one, sectionAtHom_apply,
-      sectionAtHom_apply, ← sectionAt_map b (homOfLE (le_top : V ≤ ⊤)) hbV e, heV, hzero,
+  · rw [← AlgebraicGeometry.sectionAtHom_apply, map_add, map_mul, map_one, AlgebraicGeometry.sectionAtHom_apply,
+      AlgebraicGeometry.sectionAtHom_apply, ← AlgebraicGeometry.sectionAt_map b (homOfLE (le_top : V ≤ ⊤)) hbV e, heV, hzero,
       mul_zero, zero_add]
 
 /-- **The first map of the sequence of Stacks Tag 0C1M is zero when the two glued points lie

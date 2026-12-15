@@ -51,15 +51,17 @@ quasi-isomorphism, so `E = 0` and
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated MonoidalCategory Opposite
-open AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated MonoidalCategory Opposite
+open _root_.AlgebraicTopology
 open scoped TensorProduct
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (R : Type u) [CommRing R] (A B : Type u) [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B]
@@ -446,7 +448,7 @@ theorem quasiIso_tensorCotangentMooreMap
       (B' := CommAlgCat.of R (A ⊗[R] B)) (tensorIncludeLeft R A B))
     (cotangentBaseChangeComparisonIso (B := CommAlgCat.of R B)
       (B' := CommAlgCat.of R (A ⊗[R] B)) (tensorIncludeRight R A B)) _ _ h₃
-  rw [hfac, ← biprod.desc_comp]
+  rw [hfac, ← CategoryTheory.Limits.biprod.desc_comp]
   exact quasiIso_comp _ _ (hφ := quasiIso_of_isIso _) (hφ' := hψ)
 
 /-! ### The cotangent complex of `A ⊗_R B` -/
@@ -594,3 +596,4 @@ end Derived
 end CommAlgCat
 
 end
+end Stacks

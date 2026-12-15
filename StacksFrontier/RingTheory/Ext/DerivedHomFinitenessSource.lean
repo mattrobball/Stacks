@@ -27,9 +27,10 @@ which part (B) of Stacks 08JR delivers the deformation groups of a coherent modu
   pseudo-coherent form.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.DerivedCategory
 
 namespace StacksDraft.DerivedHomFiniteness
 
@@ -184,3 +185,4 @@ end Standard
 end StacksDraft.DerivedHomFiniteness
 
 end
+end Stacks

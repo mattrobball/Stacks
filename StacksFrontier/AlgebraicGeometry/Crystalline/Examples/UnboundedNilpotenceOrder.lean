@@ -66,6 +66,7 @@ arithmetic of `ℤ_(p)` alone.
 * [Stacks Project, Tag 07GN](https://stacks.math.columbia.edu/tag/07GN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -75,7 +76,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -319,3 +320,4 @@ end IntegersAtPrime
 end Crystalline
 
 end
+end Stacks

@@ -111,15 +111,17 @@ further extension.
 * [Stacks Project, Tag 049Y](https://stacks.math.columbia.edu/tag/049Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### Passing to an algebraic closure -/
@@ -568,7 +570,7 @@ private theorem setTheoreticRel_iff_relAfterExtension (j : PreRelation R U)
 
 private theorem equivalence_relAfterExtension (j : PreRelation R U)
     (hj : IsSetTheoreticPreEquivalenceRelation j) (g : GeometricPoint B S hS Z) :
-    Equivalence (RelAfterExtension j g.val) := by
+    _root_.Equivalence (RelAfterExtension j g.val) := by
   have := g.property
   have h := hj g.val.carrier g.val.contained g.val.toBase g.val.value
   refine ⟨?_, ?_, ?_⟩
@@ -583,8 +585,8 @@ private theorem equivalence_relAfterExtension (j : PreRelation R U)
         ((setTheoreticRel_iff_relAfterExtension j g.val x y).mpr hxy))
 
 private theorem equivalence_setTheoreticRel (j : PreRelation R U)
-    (b : FieldValuedPoint B S hS Z) (h : Equivalence (RelAfterExtension j b)) :
-    Equivalence (j.SetTheoreticRel b.carrier b.contained b.toBase b.value) := by
+    (b : FieldValuedPoint B S hS Z) (h : _root_.Equivalence (RelAfterExtension j b)) :
+    _root_.Equivalence (j.SetTheoreticRel b.carrier b.contained b.toBase b.value) := by
   refine ⟨?_, ?_, ?_⟩
   · intro v
     have hv := (setTheoreticRel_iff_relAfterExtension j b (testPointOfFibre v)
@@ -866,3 +868,4 @@ theorem separatesOrbits_iff_isSurjective_toSelfFibreProduct
 end AlgebraicGeometry.Space
 
 end
+end Stacks

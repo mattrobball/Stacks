@@ -81,9 +81,10 @@ covers a tag.
 * [Stacks Project, Tag 0E2A](https://stacks.math.columbia.edu/tag/0E2A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor StacksDraft.DerivedHom
+open _root_.CategoryTheory _root_.CategoryTheory.Functor StacksDraft.DerivedHom
 open CochainComplex.DerivedExtensionScalars
 open CochainComplex.DerivedTensor
 
@@ -102,7 +103,7 @@ quasi-isomorphism, hence invertible after localization. -/
 theorem exists_kFlat_iso {R : Type uR} [CommRing R]
     (X : DerivedCategory (ModuleCat.{max uR uM} R)) :
     ∃ K : CochainComplex (ModuleCat.{max uR uM} R) ℤ,
-      K.KFlat ∧ Nonempty (X ≅ DerivedCategory.Q.obj K) := by
+      (CochainComplex.KFlat K) ∧ Nonempty (X ≅ DerivedCategory.Q.obj K) := by
   obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage
     (F := DerivedCategory.Q (C := ModuleCat.{max uR uM} R)) X
   obtain ⟨K, q, hK, -, hq, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{uR, uM} M
@@ -290,7 +291,7 @@ together with `Dualizing.derivedHomAdjunctionTensorNatIsoGeneral_hom_app_kFlat`,
 `CochainComplex.DerivedExtensionScalars.derivedExtensionScalarsAdjunction_unit_app_eq_of_kFlat`,
 both of which ask for a K-flat complex. -/
 theorem tensorBaseChangeMor_eq_of_kFlat
-    (h : ∀ K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ, K.KFlat → L.KFlat →
+    (h : ∀ K L : CochainComplex (ModuleCat.{max uR uA uM} R) ℤ, (CochainComplex.KFlat K) → (CochainComplex.KFlat L) →
       tensorBaseChangeMor.{uR, uA, uM} f F comparison D (DerivedCategory.Q.obj K)
           (DerivedCategory.Q.obj L) =
         derivedTensorBaseChange.{uR, uA, uM} f F comparison (DerivedCategory.Q.obj K)
@@ -305,3 +306,4 @@ theorem tensorBaseChangeMor_eq_of_kFlat
 end Dualizing
 
 end
+end Stacks

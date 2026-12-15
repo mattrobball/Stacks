@@ -85,11 +85,13 @@ image sieve is the maximal sieve.
 * [Stacks Project, Tag 04K8](https://stacks.math.columbia.edu/tag/04K8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe v u
 
@@ -138,10 +140,11 @@ theorem exists_epi_coproduct_sheafifiedYoneda (F : Sheaf J (Type max u v)) :
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space.SheafGivesSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (Y : AlgebraicSpaces B S hS)
 
 /-- **The set-theoretic condition of Stacks 0GF6**, as the source's proof states it. By
@@ -161,9 +164,9 @@ def SatisfiesSetTheoreticCondition
       (Sheaf (SmallEtale.topology B S hS Y.obj) (Type (u + 1))) :=
     CategoryTheory.Sheaf.instHasColimitsOfSize
   ∃ (I : Type (u + 1)) (V : I → SmallEtale B S hS Y.obj)
-    (f : (∐ fun i ↦ (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj (V i)) ⟶ F),
+    (f : (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj (V i)) ⟶ F),
     Epi f ∧ ∃ (W : SmallEtale B S hS Y.obj) (ι : ∀ i, V i ⟶ W),
-      IsIso (Sigma.desc fun i ↦ (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map
+      IsIso (Sigma.desc fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map
         (ι i))
 
 /-- **The set-theoretic condition of Stacks 0GF6 is a surjection from a single chart.** The
@@ -174,26 +177,26 @@ theorem satisfiesSetTheoreticCondition_iff
     (F : Sheaf (SmallEtale.topology B S hS Y.obj) (Type (u + 1))) :
     SatisfiesSetTheoreticCondition B S hS Y F ↔
       ∃ (V : SmallEtale B S hS Y.obj)
-        (e : (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj V ⟶ F), Epi e := by
+        (e : (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj V ⟶ F), Epi e := by
   let : HasColimitsOfSize.{u + 1, u + 1}
       (Sheaf (SmallEtale.topology B S hS Y.obj) (Type (u + 1))) :=
     CategoryTheory.Sheaf.instHasColimitsOfSize
   constructor
   · rintro ⟨I, V, f, hf, W, ι, hι⟩
     exact ⟨W, inv (Sigma.desc fun i ↦
-      (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map (ι i)) ≫ f, epi_comp _ _⟩
+      (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map (ι i)) ≫ f, epi_comp _ _⟩
   · rintro ⟨V, e, he⟩
     let D : PUnit.{u + 2} → Sheaf (SmallEtale.topology B S hS Y.obj) (Type (u + 1)) :=
-      fun _ ↦ (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj V
+      fun _ ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj V
     refine ⟨PUnit, fun _ ↦ V, Sigma.desc fun _ ↦ e, ?_, V, fun _ ↦ 𝟙 V, ?_⟩
     · have hfac : Sigma.ι D PUnit.unit ≫ Sigma.desc (fun _ ↦ e) = e := Sigma.ι_comp_desc _ _
       exact epi_of_epi_fac hfac
     · have hsig : (Sigma.desc fun _ : PUnit.{u + 2} ↦
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map (𝟙 V)) =
+          (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map (𝟙 V)) =
             Sigma.desc fun _ ↦ 𝟙 _ := by
         congr 1
         funext
-        exact (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map_id V
+        exact (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).map_id V
       rw [hsig]
       refine ⟨Sigma.ι D PUnit.unit, ?_, Sigma.ι_comp_desc _ _⟩
       apply Sigma.hom_ext
@@ -213,7 +216,7 @@ theorem exists_epi_coproduct_charts
         (Sheaf (SmallEtale.topology B S hS Y.obj) (Type (u + 1))) :=
       CategoryTheory.Sheaf.instHasColimitsOfSize
     ∃ (I : Type (u + 1)) (V : I → SmallEtale B S hS Y.obj)
-      (f : (∐ fun i ↦ (Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj (V i)) ⟶ F),
+      (f : (∐ fun i ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj (V i)) ⟶ F),
         Epi f :=
   CategoryTheory.Sheaf.exists_epi_coproduct_sheafifiedYoneda _ F
 
@@ -222,7 +225,7 @@ required surjection. This is the case in which the source's construction returns
 started from. -/
 theorem satisfiesSetTheoreticCondition_sheafifiedYoneda (V : SmallEtale B S hS Y.obj) :
     SatisfiesSetTheoreticCondition B S hS Y
-      ((Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj V) :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (SmallEtale.topology B S hS Y.obj)).obj V) :=
   (satisfiesSetTheoreticCondition_iff B S hS Y _).2 ⟨V, 𝟙 _, inferInstance⟩
 
 /-- The set-theoretic condition passes along an epimorphism of sheaves: a chart surjecting onto
@@ -258,3 +261,4 @@ theorem exists_satisfiesSetTheoreticCondition :
 end AlgebraicGeometry.Space.SheafGivesSpace
 
 end
+end Stacks

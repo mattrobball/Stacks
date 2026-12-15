@@ -121,13 +121,15 @@ morphism `Spec(𝒪^h_{X,ξ}) ⟶ X` is not constructed, so there is not even an
 * [Stacks Project, Tag 0EQS](https://stacks.math.columbia.edu/tag/0EQS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -135,7 +137,7 @@ attribute [local instance] pointTopology
 
 section Norm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- The norm `Nm_{R(X)/R(Y)} : R(X) → R(Y)` of a rational function along a morphism
@@ -302,9 +304,9 @@ Stacks 0EPZ, and has a nonzero degree, which forces its image closure `Z'` to ha
 theorem properPushforwardCoeff_principalDivisorCycleCoefficients_eq_zero
     (hintX : IsIntegralSpace D.site D.base D.base_mem X)
     (hintY : IsIntegralSpace D.site D.base D.base_mem Y)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x)
-    (dY : DimensionFunction (points D.site D.base D.base_mem Y))
+    (dY : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Y))
     (hdY : ∀ y, dY y = D.deltaValue sY y) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt)) (p : X ⟶ Y)
@@ -367,9 +369,9 @@ variable (embX : ∀ W : PrimeDivisor D.site D.base D.base_mem X,
 
 variable (hintX : IsIntegralSpace D.site D.base D.base_mem X)
     (hintY : IsIntegralSpace D.site D.base D.base_mem Y)
-    (dX : DimensionFunction (points D.site D.base D.base_mem X))
+    (dX : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hdX : ∀ x, dX x = D.deltaValue sX x)
-    (dY : DimensionFunction (points D.site D.base D.base_mem Y))
+    (dY : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem Y))
     (hdY : ∀ y, dY y = D.deltaValue sY y) {n : ℤ}
     (hnX : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt))
     (hnY : deltaDimensionClosed D sY hY Set.univ isClosed_univ = (n : EInt))
@@ -439,3 +441,4 @@ end Identity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

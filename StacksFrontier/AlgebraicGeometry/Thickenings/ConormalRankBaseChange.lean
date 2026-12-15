@@ -64,15 +64,17 @@ of the nonempty open `α ⁻¹ᵁ V`.
 * [Stacks Project, Tag 01C6](https://stacks.math.columbia.edu/tag/01C6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings (universalConormalSheaf universalFirstOrderThickening
   universalImmersionConormalSheafMap)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Restriction of a pullback is a pullback of a restriction.** For a morphism of schemes
 `g : X ⟶ Y`, an open `V` of `Y` and a sheaf of modules `M` on `Y`, the restriction to the
@@ -82,16 +84,16 @@ morphism `g ∣_ V`.
 Both sides are pullbacks of `M` along the two equal composites of
 `AlgebraicGeometry.morphismRestrict_ι`, read through
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback`. -/
-def Scheme.Modules.restrictPullbackIso {X Y : Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens)
+def Scheme.Modules.restrictPullbackIso {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) (V : Y.Opens)
     (M : Y.Modules) :
-    ((Scheme.Modules.pullback g).obj M).restrict (g ⁻¹ᵁ V).ι ≅
-      (Scheme.Modules.pullback (g ∣_ V)).obj (M.restrict V.ι) :=
-  (Scheme.Modules.restrictFunctorIsoPullback (g ⁻¹ᵁ V).ι).app _ ≪≫
-    (Scheme.Modules.pullbackComp (g ⁻¹ᵁ V).ι g).app M ≪≫
-    (Scheme.Modules.pullbackCongr (morphismRestrict_ι g V).symm).app M ≪≫
-    ((Scheme.Modules.pullbackComp (g ∣_ V) V.ι).app M).symm ≪≫
-    (Scheme.Modules.pullback (g ∣_ V)).mapIso
-      ((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm
+    ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M).restrict (g ⁻¹ᵁ V).ι ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (g ∣_ V)).obj (M.restrict V.ι) :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (g ⁻¹ᵁ V).ι).app _ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp (g ⁻¹ᵁ V).ι g).app M ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackCongr (AlgebraicGeometry.morphismRestrict_ι g V).symm).app M ≪≫
+    ((AlgebraicGeometry.Scheme.Modules.pullbackComp (g ∣_ V) V.ι).app M).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.pullback (g ∣_ V)).mapIso
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm
 
 /-- **The pullback of a finite locally free sheaf of rank `r` is finite locally free of rank
 `r`.** No hypothesis on the morphism is needed: a pullback functor is additive and sends the
@@ -100,12 +102,12 @@ rank `r`.
 
 This is `Stacks.AlgebraicGeometry.ComponentDegrees.rankPullbackData` for the structure-sheaf
 morphism of a morphism of schemes. -/
-theorem Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj {X Y : Scheme.{u}} (g : X ⟶ Y)
+theorem Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y)
     (M : Y.Modules) (r : ℕ)
     (h : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((Scheme.Modules.pullback g).obj M) r :=
+    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} ((AlgebraicGeometry.Scheme.Modules.pullback g).obj M) r :=
   have : (_root_.SheafOfModules.pushforward.{u} g.toRingCatSheafHom).IsRightAdjoint :=
-    (Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction g).isRightAdjoint
   Stacks.AlgebraicGeometry.ComponentDegrees.rankPullbackData g.base g.toRingCatSheafHom M r h
 
 /-- **[Stacks Project, Tag 04F9] as an isomorphism of conormal sheaves.** For a cartesian square
@@ -124,10 +126,10 @@ The underlying morphism is `Stacks.Thickenings.universalImmersionConormalSheafMa
 `Stacks.Thickenings.universalConormalSheaf` is built; it is invertible by
 `Stacks.Thickenings.isIso_immersionConormalSheafMap_of_isPullback_of_flat`. -/
 @[sga "3 I 6.8.5" "more general"]
-def universalConormalSheafFlatBaseChangeIso {Z S Z' S' : Scheme.{u}} {h : Z ⟶ S} {h' : Z' ⟶ S'}
-    {α : Z' ⟶ Z} {β : S' ⟶ S} [FormallyUnramified h] [FormallyUnramified h'] [Flat β]
+def universalConormalSheafFlatBaseChangeIso {Z S Z' S' : AlgebraicGeometry.Scheme.{u}} {h : Z ⟶ S} {h' : Z' ⟶ S'}
+    {α : Z' ⟶ Z} {β : S' ⟶ S} [AlgebraicGeometry.FormallyUnramified h] [AlgebraicGeometry.FormallyUnramified h'] [AlgebraicGeometry.Flat β]
     (sq : IsPullback h' α β h) :
-    (Scheme.Modules.pullback α).obj (universalConormalSheaf h) ≅ universalConormalSheaf h' :=
+    (AlgebraicGeometry.Scheme.Modules.pullback α).obj (universalConormalSheaf h) ≅ universalConormalSheaf h' :=
   haveI hm : IsIso (C := Z'.Modules) (universalImmersionConormalSheafMap
       (universalFirstOrderThickening h') (universalFirstOrderThickening h) α β sq.w) :=
     Stacks.Thickenings.isIso_immersionConormalSheafMap_of_isPullback_of_flat
@@ -149,34 +151,34 @@ along `α ∣_ V` — and finite locally free of rank `n`. That open contains th
 over `z`, so `s = n`, and the Zariski-cover criterion
 `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_iSup_eq_top` finishes. -/
 theorem isFiniteLocallyFreeOfRank_universalConormalSheaf_of_forall_isPullback
-    {Z S : Scheme.{u}} (h : Z ⟶ S) [FormallyUnramified h] (n : ℕ)
+    {Z S : AlgebraicGeometry.Scheme.{u}} (h : Z ⟶ S) [AlgebraicGeometry.FormallyUnramified h] (n : ℕ)
     (hfl : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (universalConormalSheaf h))
-    (H : ∀ z : Z, ∃ (Z' S' : Scheme.{u}) (h' : Z' ⟶ S') (α : Z' ⟶ Z) (β : S' ⟶ S)
-            (sq : IsPullback h' α β h) (z' : Z'), Flat β ∧ α.base z' = z ∧
-              (letI : FormallyUnramified h' :=
+    (H : ∀ z : Z, ∃ (Z' S' : AlgebraicGeometry.Scheme.{u}) (h' : Z' ⟶ S') (α : Z' ⟶ Z) (β : S' ⟶ S)
+            (sq : IsPullback h' α β h) (z' : Z'), AlgebraicGeometry.Flat β ∧ α.base z' = z ∧
+              (letI : AlgebraicGeometry.FormallyUnramified h' :=
                  Stacks.Thickenings.formallyUnramified_of_isPullback sq
                SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (universalConormalSheaf h') n)) :
     SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (universalConormalSheaf h) n := by
   refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff (universalConormalSheaf h) n).mp ?_
   have key : ∀ z : Z, ∃ V : Z.Opens, z ∈ V ∧ Scheme.Modules.IsFiniteLocallyFreeOfRank
-      ((Scheme.Modules.restrictFunctor V.ι).obj (universalConormalSheaf h)) n := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj (universalConormalSheaf h)) n := by
     intro z
     obtain ⟨V, hzV, s, hs⟩ :=
       Stacks.ProjectiveBundleSplitting.exists_isFiniteLocallyFreeOfRank_restrict
         (universalConormalSheaf h) hfl z
     obtain ⟨Z', S', h', α, β, sq, z', hβ, hz', hn⟩ := H z
     have := hβ
-    let : FormallyUnramified h' := Stacks.Thickenings.formallyUnramified_of_isPullback sq
+    let : AlgebraicGeometry.FormallyUnramified h' := Stacks.Thickenings.formallyUnramified_of_isPullback sq
     have hmem : z' ∈ α ⁻¹ᵁ V := by
       change α.base z' ∈ V
       rwa [hz']
     have hA : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        (((Scheme.Modules.pullback α).obj (universalConormalSheaf h)).restrict (α ⁻¹ᵁ V).ι) s :=
+        (((AlgebraicGeometry.Scheme.Modules.pullback α).obj (universalConormalSheaf h)).restrict (α ⁻¹ᵁ V).ι) s :=
       SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
         (Scheme.Modules.restrictPullbackIso α V (universalConormalSheaf h)).symm
         (Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_obj (α ∣_ V) _ s hs)
     have hB : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-        (((Scheme.Modules.pullback α).obj (universalConormalSheaf h)).restrict (α ⁻¹ᵁ V).ι) n := by
+        (((AlgebraicGeometry.Scheme.Modules.pullback α).obj (universalConormalSheaf h)).restrict (α ⁻¹ᵁ V).ι) n := by
       refine (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ n).mp
         (Scheme.Modules.IsFiniteLocallyFreeOfRank.restrict (α ⁻¹ᵁ V).ι ?_)
       exact (Scheme.Modules.isFiniteLocallyFreeOfRank_iff _ n).mpr
@@ -191,3 +193,4 @@ theorem isFiniteLocallyFreeOfRank_universalConormalSheaf_of_forall_isPullback
 end AlgebraicGeometry
 
 end
+end Stacks

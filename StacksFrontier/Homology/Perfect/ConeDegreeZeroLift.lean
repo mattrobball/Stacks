@@ -48,9 +48,10 @@ something vanishing modulo `ker ρ`, and `c` is the lift.
 * `StacksDraft.ConeLift.exists_cocycle_lift`: the lifting statement above.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CochainComplex _root_.HomologicalComplex
 open scoped ChangeOfRings TensorProduct
 
 universe u
@@ -347,3 +348,4 @@ theorem exists_cocycle_lift {C D : CochainComplex (ModuleCat.{u} R) ℤ} (Φ : C
 end StacksDraft.ConeLift
 
 end
+end Stacks

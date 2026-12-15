@@ -18,16 +18,18 @@ Results about the objects of
 beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open StrictlyPerfect
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable (X : RingedSpace.{u, u})
+variable (X : AlgebraicGeometry.RingedSpace.{u, u})
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology X.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -167,3 +169,4 @@ theorem isPerfect_ringedSite_of_isPerfect [HasDerivedCategory.{d} (OXMod.{u, u} 
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

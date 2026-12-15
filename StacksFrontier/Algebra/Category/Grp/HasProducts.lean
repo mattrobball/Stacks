@@ -34,11 +34,13 @@ mathlib4#46107 added the analogous instances for schemes and locally ringed spac
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits
 
 universe v u
 
 namespace AddCommGrpCat
+open scoped _root_.AddCommGrpCat
 
 /-- Abelian groups in a universe `u` have the products indexed by every type in a universe
 `v ≤ u`. This fills a gap left by mathlib4#46107, which made `HasProducts` a class, and is an
@@ -46,3 +48,4 @@ upstream candidate for `Mathlib.Algebra.Category.Grp.Limits`. -/
 instance hasProducts [UnivLE.{v, u}] : HasProducts.{v} AddCommGrpCat.{u} where
 
 end AddCommGrpCat
+end Stacks

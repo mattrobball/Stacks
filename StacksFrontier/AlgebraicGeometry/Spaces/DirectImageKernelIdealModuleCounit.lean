@@ -121,9 +121,10 @@ one `CategoryTheory.Limits.isKernelCompMono` constructs, and stating it separate
   invertibility of the counit of a closed immersion.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
@@ -132,6 +133,7 @@ universe u v w
 /-! ## A homomorphism of sheaves of rings with a retraction is a monomorphism of modules -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   {R A D : Sheaf J RingCat.{w}}
@@ -152,7 +154,7 @@ theorem mono_unitRestrictScalarsMapOfComp_of_retraction {αA : R ⟶ A} {αB : R
   have h' : αB ≫ δ = αA := by rw [← h, Category.assoc, hβδ, Category.comp_id]
   have hcomp : αA ≫ β ≫ δ = αA := by rw [hβδ, Category.comp_id]
   have e : unitRestrictScalarsMapOfComp (β ≫ δ) hcomp =
-      𝟙 ((restrictScalars.{w} αA).obj (unit A)) :=
+      𝟙 ((SheafOfModules.restrictScalars.{w} αA).obj (SheafOfModules.unit A)) :=
     (unitRestrictScalarsMap_congr hcomp (Category.comp_id αA) hβδ).trans
       (unitRestrictScalarsMap_id (Category.comp_id αA))
   exact IsSplitMono.mono (unitRestrictScalarsMapOfComp β h)
@@ -163,6 +165,7 @@ end SheafOfModules
 /-! ## The counit map with its source spelled as the comparison's target -/
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section PullbackPullback
 
@@ -193,11 +196,11 @@ noncomputable def pullbackPullbackUnitRestrictScalarsMap (O : Sheaf J₂ RingCat
     (β : Stacks.Sheaves.ToposPullback.pullbackRingSheaf J₂ Ψ
       (Stacks.Sheaves.ToposPullback.pullbackRingSheaf J₁ Φ O) ⟶ E)
     (h : (a ≫ b) ≫ β = αB) :
-    (restrictScalars.{ww'} a).obj ((restrictScalars.{ww'} b).obj
+    (SheafOfModules.restrictScalars.{ww'} a).obj ((SheafOfModules.restrictScalars.{ww'} b).obj
         (Stacks.Sheaves.ToposPullback.pullbackModuleObj J₂ Ψ
           (Stacks.Sheaves.ToposPullback.pullbackRingSheaf J₁ Φ O)
-          (Stacks.Sheaves.ToposPullback.pullbackModuleObj J₁ Φ O (unit O)))) ⟶
-      (restrictScalars.{ww'} αB).obj (unit E) :=
+          (Stacks.Sheaves.ToposPullback.pullbackModuleObj J₁ Φ O (SheafOfModules.unit O)))) ⟶
+      (SheafOfModules.restrictScalars.{ww'} αB).obj (SheafOfModules.unit E) :=
   (unitRestrictScalarsMapOfComp β h :)
 
 /-- `SheafOfModules.mono_unitRestrictScalarsMapOfComp_of_retraction` for
@@ -223,8 +226,9 @@ end SheafOfModules
 /-! ## The direct image of the counit as a morphism of sheaves of modules -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- **`f_*f⁻¹f_*𝒪_X` is the unit module of a sheaf of rings.**  The third term of the direct
@@ -416,9 +420,10 @@ theorem mem_range_directImageKernelIdealProjection_val_app (f : X ⟶ Y)
     {x : (directImageKernelIdealComplex B S hS f).X₂.val.obj U}
     (hx : (directImageKernelIdealProjection B S hS f).val.app U x = 0) :
     x ∈ LinearMap.range ((directImageKernelIdealComplex B S hS f).f.val.app U).hom :=
-  _root_.SheafOfModules.mem_range_val_app_of_isLimit_kernelFork
+  SheafOfModules.mem_range_val_app_of_isLimit_kernelFork
     (isLimitKernelFork_directImageKernelIdealProjection B S hS f hf) U hx
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

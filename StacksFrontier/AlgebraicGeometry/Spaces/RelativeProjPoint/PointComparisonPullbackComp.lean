@@ -28,15 +28,17 @@ with the compatibility of the comparisons of direct images supplied by
 * [Stacks Project, Tag 084A](https://stacks.math.columbia.edu/tag/084A)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T T' : BigFppfOver B S hS}
   (τ : T' ⟶ T)
 
 /-- **Bridge K: the scheme restriction maps of Stacks 084A are the Zariski readings of the
@@ -49,7 +51,7 @@ composition comparison `φ^*(f^*𝒜_n) ≅ (φ ≫ f)^*𝒜_n` of Stacks 03LU f
 theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_pointComparison
     {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
+    (hA : ∀ n, (SheafOfModules.IsQuasicoherentOnSite (A.piece n)))
     (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     (modulePullback B S hS (representedSpaceMap B S hS τ)).map
         (zariskiReadingQuasicoherentIso T ((etalePointAlgebra A T f).piece n)
@@ -74,3 +76,4 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_pointComparis
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,18 +57,20 @@ priority has to be `10000`.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {A : Type u} [CommRing A] (f : S ⟶ Spec (.of A))
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {A : Type u} [CommRing A] (f : S ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **Derived sections over `ε(⊤)` on the small étale site, read over the base ring, are the
 base-ring derived global sections of `Rε_*`.**  For a scheme `S` over a ring `A`,
@@ -86,11 +88,11 @@ This is the clause of Stacks 0D6H on sections over an object at `ε` and at the 
 the final object of the small Zariski site of `S` over the base ring with `RΓ(S, -)`. -/
 def derivedModuleSectionsGlobalSectionsOverIso :
     Stacks.DerivedFunctor.totalRightDerived
-        (SheafOfModules.evaluation.{u} (structureSheaf B S hS)
+        (_root_.SheafOfModules.evaluation.{u} (structureSheaf B S hS)
               (op ((opensToSmallEtale B S hS).obj (⊤ : S.Opens))) ⋙
             ModuleCat.restrictScalars.{u}
               ((structureMap B S hS).hom.app (op (⊤ : S.Opens))).hom) ⋙
-        (ModuleCat.restrictScalars.{u} (((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
+        (ModuleCat.restrictScalars.{u} (((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop).hom) :
           ModuleCat.{u} ↑(S.ringCatSheaf.obj.obj (op (⊤ : S.Opens))) ⥤
             ModuleCat.{u} A).mapDerivedCategory ≅
       derivedRestrictModule B S hS ⋙ derivedGlobalSectionsOver f :=
@@ -101,3 +103,4 @@ def derivedModuleSectionsGlobalSectionsOverIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

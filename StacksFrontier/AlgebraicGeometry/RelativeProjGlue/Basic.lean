@@ -183,7 +183,7 @@ end General
 
 section Relative
 
-variable {S : Scheme.{u}} (𝒜 : GradedAlgebra S)
+variable {S : Scheme.{u}} (𝒜 : RelativeProj.GradedAlgebra S)
 
 /-- The transition morphism of a quasi-coherent graded algebra along a basic open inclusion of
 affine opens is an open immersion. -/

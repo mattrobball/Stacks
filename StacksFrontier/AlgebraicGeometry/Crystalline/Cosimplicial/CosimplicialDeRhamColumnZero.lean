@@ -105,6 +105,7 @@ is `...SmallSite.crystalCosimplicialPair` of `SmallSite/CrystalCosimplicialPair.
 * [Stacks Project, Tag 019I](https://stacks.math.columbia.edu/tag/019I)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -114,9 +115,9 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicTopology
-open DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.AlgebraicTopology
+open _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u v w uD uD' uM uM' uO uO'
 
@@ -174,20 +175,20 @@ semilinear map so that `Crystalline.adicCompletionMapₛₗ_comp_apply` applies 
 private theorem completedTensorUnitEquiv_eq_mapₛₗ (x : CompletedTensor p D Om M) :
     completedTensorUnitEquiv p D Om M e x =
       adicCompletionMapₛₗ (unitMap D M Om e)
-        (le_of_eq (Ideal.map_id (pAdicIdeal (A := D) p))) x := by
+        (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := D) p))) x := by
   rw [completedTensorUnitEquiv, AdicCompletion.congr_apply]
   exact adicCompletionMap_eq_mapₛₗ _ _ x
 
 /-- The image in the completion of the value of the identification of exterior degree zero is the
 identification before the completion is undone. -/
 private theorem of_completedTensorUnitAddEquivOfComplete
-    [IsAdicComplete (pAdicIdeal (A := D) p) M] (x : CompletedTensor p D Om M) :
-    AdicCompletion.of (pAdicIdeal (A := D) p) M
+    [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] (x : CompletedTensor p D Om M) :
+    AdicCompletion.of (DividedPowers.pAdicIdeal (A := D) p) M
         (completedTensorUnitAddEquivOfComplete p D Om M e x) =
       completedTensorUnitEquiv p D Om M e x :=
   (adicCompletionOfAddEquiv p D M).apply_symm_apply _
 
-variable [IsAdicComplete (pAdicIdeal (A := D) p) M] [IsAdicComplete (pAdicIdeal (A := D') p) M']
+variable [IsAdicComplete (DividedPowers.pAdicIdeal (A := D) p) M] [IsAdicComplete (DividedPowers.pAdicIdeal (A := D') p) M']
 
 /-- **In exterior degree zero a semilinear comparison of completed tensor products is the
 comparison of the modules.**
@@ -219,9 +220,9 @@ theorem comparisonValues_unitEquiv
       rw [unitMap_tmul, TensorProduct.map_tmul, unitMap_tmul, mu.map_smulₛₗ, hpsi]
     | add y z hy hz => simp only [map_add, hy, hz]
   refine (adicCompletionOfAddEquiv p D' M').injective ?_
-  change AdicCompletion.of (pAdicIdeal (A := D') p) M'
+  change AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) M'
       (completedTensorUnitAddEquivOfComplete p D' Om' M' e' (cmp x)) =
-    AdicCompletion.of (pAdicIdeal (A := D') p) M'
+    AdicCompletion.of (DividedPowers.pAdicIdeal (A := D') p) M'
       (mu (completedTensorUnitAddEquivOfComplete p D Om M e x))
   rw [of_completedTensorUnitAddEquivOfComplete,
     ← adicCompletionMapₛₗ_of mu (map_pAdicIdeal_le p σ),
@@ -249,7 +250,7 @@ private theorem formsZeroEquiv_eq_mapₛₗ (b : ℕ) (x : E.forms p 0 b) :
       adicCompletionMapₛₗ
         (exteriorPower.zeroEquiv (E.carrier b)
           (dividedPowerDifferentials (A := A) (E.dividedPowers b))).toLinearMap
-        (le_of_eq (Ideal.map_id (pAdicIdeal (A := E.carrier b) p))) x :=
+        (le_of_eq (Ideal.map_id (DividedPowers.pAdicIdeal (A := E.carrier b) p))) x :=
   adicCompletionMap_eq_mapₛₗ _ _ x
 
 /-- **In exterior degree zero the transition maps of the forms are the transition maps of the
@@ -297,7 +298,7 @@ of cosimplicial objects of that larger category. -/
 def carrierCosimplicial : CosimplicialObject AddCommGrpCat.{max v w} :=
   W.carrierCosimplicialSmall ⋙ AddCommGrpCat.uliftFunctor
 
-variable [∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
+variable [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
 
 /-- **The degree-`(0, b)` term of the double complex is `M(b)`**:
 `M(b) ⊗̂_{D(b)} Ω^0_{D(b)} ≅ M(b)`.
@@ -366,7 +367,7 @@ namespace CosimplicialCompletedPair
 
 variable {A : Type u} [CommRing A] {E : CosimplicialDPAlgebra.{u, v} A} {p : ℕ}
   (W : CosimplicialCompletedPair.{u, v, w} E p)
-  [∀ b, IsAdicComplete (pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
+  [∀ b, IsAdicComplete (DividedPowers.pAdicIdeal (A := E.completedRing p b) p) (W.carrier b)]
 
 /-- **The exterior degree zero of the double complex `K` is the cosimplicial module `M(•)`.** -/
 def doubleComplexXZeroIso :
@@ -388,3 +389,4 @@ end CosimplicialCompletedPair
 end Crystalline
 
 end
+end Stacks

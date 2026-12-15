@@ -44,13 +44,15 @@ Corollary 1.2 then gives Lemma 2.1 by induction on the dimension
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 open ZariskiRiemann in
 /-- **The vanishing above `d_V` of Stacks 0DC6 from Gabber's Zariski–Riemann argument.** For
@@ -95,3 +97,4 @@ theorem gabberVanishing_of_centeredGermDeath {S : Scheme.{u}}
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

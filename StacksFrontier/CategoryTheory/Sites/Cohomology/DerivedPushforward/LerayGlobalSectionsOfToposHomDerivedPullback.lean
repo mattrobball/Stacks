@@ -41,7 +41,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X Y : RingedSite.{c, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{c, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -52,7 +52,7 @@ variable {X Y : RingedSite.{c, u, u}}
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
   [IsGrothendieckAbelian.{u}
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 /-- The comparison `f_* ⟶ Rf_*` of the unbounded derived direct image along a morphism of
 ringed topoi. -/
@@ -145,12 +145,12 @@ theorem bijective_postcomp_quotient_shift_of_isKInjective
     (hI : I.IsKInjective)
     {J : CochainComplex
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) ℤ}
-    (s : ((RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶
+    (s : ((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶
       J)
     (hJ : J.IsKInjective) (hs : QuasiIso s) (n : ℤ) :
     Function.Bijective
       (fun a : P ⟶ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-          ((((RingedToposHom.pushforwardModules f).mapHomologicalComplex
+          ((((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj I)⟦n⟧) =>
         a ≫ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (s⟦n⟧')) := by
   have := hJ
@@ -158,17 +158,17 @@ theorem bijective_postcomp_quotient_shift_of_isKInjective
   have := hI
   have hleft : Function.Bijective (DerivedCategory.Qh.map :
       (P ⟶ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-        ((((RingedToposHom.pushforwardModules f).mapHomologicalComplex
+        ((((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj I)⟦n⟧)) → _) :=
     Stacks.Cohomology.DerivedPullbackOnRingedTopoi.bijective_qh_map_of_iso_general
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).mapIso
-        ((((RingedToposHom.pushforwardModules f).mapHomologicalComplex
+        ((((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex
           (ComplexShape.up ℤ)).commShiftIso n).app I)).symm
       (bijective_qh_map_pushforward_of_isKInjective f P (I⟦n⟧) inferInstance)
   have hright := CochainComplex.IsKInjective.Qh_map_bijective P (J⟦n⟧)
   have hcomp : (DerivedCategory.Qh.map : (P ⟶ _) → _) ∘
         (fun a : P ⟶ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
-            ((((RingedToposHom.pushforwardModules f).mapHomologicalComplex
+            ((((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj I)⟦n⟧) =>
           a ≫ (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map (s⟦n⟧')) =
       (fun b => b ≫ DerivedCategory.Qh.map
@@ -210,7 +210,7 @@ open Stacks.Cohomology.DerivedPushforward Stacks.Cohomology.DerivedPullbackOfTop
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{c, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{c, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -223,7 +223,7 @@ variable {X Y : RingedSite.{c, u, u}}
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)))]
   [IsGrothendieckAbelian.{u}
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 omit [IsGrothendieckAbelian.{u}
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))] in
@@ -239,7 +239,7 @@ theorem quasiIso_globalSections_map_of_toposHom
     (hI : I.IsKInjective)
     {J : CochainComplex
       (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) ℤ}
-    (s : ((RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶
+    (s : ((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I ⟶
       J)
     (hJ : J.IsKInjective) (hs : QuasiIso s) :
     QuasiIso (((globalSectionsFunctor.{c, u, u, u}
@@ -266,7 +266,7 @@ theorem quasiIso_globalSections_map_of_toposHom
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))
       (ComplexShape.up ℤ))
     (HomologicalComplex.homologyFunctor AddCommGrpCat.{max c u} (ComplexShape.up ℤ) n)) s).1 ?_
-  exact isIso_homologyMap_coyonedaComplexMap _ s n
+  exact CochainComplex.HomComplex.isIso_homologyMap_coyonedaComplexMap _ s n
 
 variable [HasDerivedCategory.{max c (u + 1)}
   (ModuleCat.{max c u}
@@ -278,12 +278,12 @@ of `D(Γ(O_D))`: on a K-injective resolution `s : f_* I ⟶ J` global sections g
 quasi-isomorphism (`quasiIso_globalSections_map_of_toposHom`), and the comparison of `RΓ(D, -)`
 is invertible at the K-injective `J`. -/
 theorem computesSecond_pushforwardModules_globalSections :
-    ComputesSecond (RingedToposHom.pushforwardModules f)
+    ComputesSecond (AlgebraicGeometry.RingedToposHom.pushforwardModules f)
       (globalSectionsFunctor.{c, u, u, u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) := by
   intro I hI
   obtain ⟨J, s, hJ, hs⟩ := Stacks.Cohomology.Localization.enoughKInjectives
-    (((RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
+    (((AlgebraicGeometry.RingedToposHom.pushforwardModules f).mapHomologicalComplex (ComplexShape.up ℤ)).obj I)
   have hq := quasiIso_globalSections_map_of_toposHom f I hI s hJ hs
   refine isIso_of_comp_sq ((totalDerivedUnit
     (globalSectionsFunctor.{c, u, u, u}
@@ -313,13 +313,13 @@ noncomputable def derivedGlobalSectionsPushforwardIsoOfToposHom :
         (globalSectionsFunctor.{c, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) ⋙
           ModuleCat.restrictScalars (globalSectionsRingHom f.toRingedToposModulesHom)) :=
-  derivedCompIsoOfComputes (RingedToposHom.pushforwardModules f)
+  derivedCompIsoOfComputes (AlgebraicGeometry.RingedToposHom.pushforwardModules f)
     (globalSectionsFunctor.{c, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)))
     (globalSectionsFunctor.{c, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O)) ⋙
       ModuleCat.restrictScalars (globalSectionsRingHom f.toRingedToposModulesHom))
-    (Functor.isoWhiskerRight (RingedToposHom.pushforwardModulesIso f).symm
+    (Functor.isoWhiskerRight (AlgebraicGeometry.RingedToposHom.pushforwardModulesIso f).symm
         (globalSectionsFunctor.{c, u, u, u}
           ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) ≪≫
       globalSectionsPushforwardIso f.toRingedToposModulesHom)

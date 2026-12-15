@@ -69,11 +69,11 @@ by `Module.ext'` but not definitionally, hence `IsLocalizedModule.congr_module`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public noncomputable section
 
@@ -135,7 +135,7 @@ end Stacks.AlgebraicGeometry.AffineChartLocalization
 between two maps with the same underlying function.  Two module structures with the same scalar
 action are equal by `Module.ext'`, but they need not be definitionally equal, and then neither
 statement is accepted for the other. -/
-theorem IsLocalizedModule.congr_module {R : Type uR} [CommRing R] {M N : Type uM}
+theorem _root_.Stacks.IsLocalizedModule.congr_module {R : Type uR} [CommRing R] {M N : Type uM}
     [AddCommGroup M] [Module R M] [AddCommGroup N] (T : Submonoid R)
     (i₁ i₂ : Module R N) (hi : i₁ = i₂)
     (f₁ : @LinearMap R R _ _ (RingHom.id R) M N _ _ _ i₁)
@@ -161,7 +161,7 @@ the structure presheaf.  The `R`-module structure the exterior power carries by 
 instead the submodule structure of `ExteriorAlgebra Rₛ M'` as an `R`-algebra; the two have the
 same scalar action by `algebraMap_smul`, so `IsLocalizedModule.congr_module` crosses between
 them. -/
-theorem IsLocalization.isLocalizedModule_of_exteriorPower_compHom (T : Submonoid R)
+theorem _root_.Stacks.IsLocalization.isLocalizedModule_of_exteriorPower_compHom (T : Submonoid R)
     [IsLocalization T Rₛ] [IsLocalizedModule T f]
     (Φ : @LinearMap R R _ _ (RingHom.id R) ↥(⋀[R]^n M) ↥(⋀[Rₛ]^n M') _ _ _
       (Module.compHom ↥(⋀[Rₛ]^n M') (algebraMap R Rₛ)))
@@ -175,9 +175,9 @@ theorem IsLocalization.isLocalizedModule_of_exteriorPower_compHom (T : Submonoid
     { toFun := Φ
       map_add' := map_add Φ
       map_smul' := fun r x ↦ (Φ.map_smul r x).trans (hsmul r (Φ x)).symm }
-  exact IsLocalizedModule.congr_module T inferInstance _
+  exact Stacks.IsLocalizedModule.congr_module T inferInstance _
     (Module.ext' _ _ fun r x ↦ hsmul r x) Ψ Φ (fun _ ↦ rfl)
-    (IsLocalization.isLocalizedModule_of_exteriorPower Rₛ f n T Ψ hΦ)
+    (Stacks.IsLocalization.isLocalizedModule_of_exteriorPower Rₛ f n T Ψ hΦ)
 
 end ExteriorPowerCompHom
 
@@ -193,23 +193,23 @@ variable {C : Type u₁} [Category.{v₁} C] {O : Cᵒᵖ ⥤ CommRingCat.{w}}
 /-- **The sections of a presheaf of modules over an object, as a module over the sections of the
 structure presheaf on another**, by restriction of scalars along a restriction map of `O`. -/
 @[instance_reducible]
-noncomputable def sectionsModuleAlong : Module ((O.obj X : Type w)) ↥(F.obj Y) :=
+noncomputable def _root_.Stacks.PresheafOfModules.sectionsModuleAlong : Module ((O.obj X : Type w)) ↥(F.obj Y) :=
   letI : Module ((O.obj Y : Type w)) ↥(F.obj Y) := (F.obj Y).isModule
   Module.compHom _ (O.map f).hom
 
 /-- **The algebra structure on the sections of `O` carried by one of its restriction maps.** -/
 @[instance_reducible]
-noncomputable def algebraAlong : Algebra ((O.obj X : Type w)) ((O.obj Y : Type w)) :=
+noncomputable def _root_.Stacks.PresheafOfModules.algebraAlong : Algebra ((O.obj X : Type w)) ((O.obj Y : Type w)) :=
   (O.map f).hom.toAlgebra
 
 /-- **A restriction map of a presheaf of modules, as a linear map over the sections of `O` on the
 source object.** -/
-noncomputable def restrictAlongₗ :
+noncomputable def _root_.Stacks.PresheafOfModules.restrictAlongₗ :
     letI : Module ((O.obj X : Type w)) ↥(F.obj X) := (F.obj X).isModule
-    letI := sectionsModuleAlong F f
+    letI := Stacks.PresheafOfModules.sectionsModuleAlong F f
     ↥(F.obj X) →ₗ[(O.obj X : Type w)] ↥(F.obj Y) :=
   letI : Module ((O.obj X : Type w)) ↥(F.obj X) := (F.obj X).isModule
-  letI := sectionsModuleAlong F f
+  letI := Stacks.PresheafOfModules.sectionsModuleAlong F f
   { toFun := F.map f
     map_add' := map_add _
     map_smul' := fun r x ↦ F.map_smul f r x }
@@ -223,29 +223,29 @@ This is `IsLocalization.isLocalizedModule_of_exteriorPower_compHom` at the restr
 the sectionwise exterior power are the semilinear exterior powers of those of `F`
 (`PresheafOfModules.extPowSections_map`), and those carry a wedge of sections to the wedge of
 their restrictions (`ExteriorAlgebra.mapₛₗ_ιMulti`). -/
-theorem isLocalizedModule_restrictAlongₗ_extPow (n : ℕ)
+theorem _root_.Stacks.PresheafOfModules.isLocalizedModule_restrictAlongₗ_extPow (n : ℕ)
     (T : Submonoid ((O.obj X : Type w)))
-    (hT : letI := algebraAlong (O := O) f
+    (hT : letI := Stacks.PresheafOfModules.algebraAlong (O := O) f
       IsLocalization T ((O.obj Y : Type w)))
     (hF : letI : Module ((O.obj X : Type w)) ↥(F.obj X) := (F.obj X).isModule
-      letI := sectionsModuleAlong F f
-      IsLocalizedModule T (restrictAlongₗ F f)) :
-    letI : Module ((O.obj X : Type w)) ↥((extPow n F).obj X) := ((extPow n F).obj X).isModule
-    letI := sectionsModuleAlong (extPow n F) f
-    IsLocalizedModule T (restrictAlongₗ (extPow n F) f) := by
-  let := algebraAlong (O := O) f
+      letI := Stacks.PresheafOfModules.sectionsModuleAlong F f
+      IsLocalizedModule T (Stacks.PresheafOfModules.restrictAlongₗ F f)) :
+    letI : Module ((O.obj X : Type w)) ↥((Stacks.PresheafOfModules.extPow n F).obj X) := ((Stacks.PresheafOfModules.extPow n F).obj X).isModule
+    letI := Stacks.PresheafOfModules.sectionsModuleAlong (Stacks.PresheafOfModules.extPow n F) f
+    IsLocalizedModule T (Stacks.PresheafOfModules.restrictAlongₗ (Stacks.PresheafOfModules.extPow n F) f) := by
+  let := Stacks.PresheafOfModules.algebraAlong (O := O) f
   let : Module ((O.obj X : Type w)) ↥(F.obj X) := (F.obj X).isModule
   let : Module ((O.obj Y : Type w)) ↥(F.obj Y) := (F.obj Y).isModule
-  let := sectionsModuleAlong F f
-  let : Module ((O.obj X : Type w)) ↥((extPow n F).obj X) := ((extPow n F).obj X).isModule
-  let := sectionsModuleAlong (extPow n F) f
+  let := Stacks.PresheafOfModules.sectionsModuleAlong F f
+  let : Module ((O.obj X : Type w)) ↥((Stacks.PresheafOfModules.extPow n F).obj X) := ((Stacks.PresheafOfModules.extPow n F).obj X).isModule
+  let := Stacks.PresheafOfModules.sectionsModuleAlong (Stacks.PresheafOfModules.extPow n F) f
   have := hT
   have := hF
   let : IsScalarTower ((O.obj X : Type w)) ((O.obj Y : Type w)) ↥(F.obj Y) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-  exact IsLocalization.isLocalizedModule_of_exteriorPower_compHom ((O.obj Y : Type w))
-    (restrictAlongₗ F f) n T (restrictAlongₗ (extPow n F) f) fun v ↦ Subtype.ext
-      ((extPowSections_map n F f _).trans (ExteriorAlgebra.mapₛₗ_ιMulti _ _ n v))
+  exact Stacks.IsLocalization.isLocalizedModule_of_exteriorPower_compHom ((O.obj Y : Type w))
+    (Stacks.PresheafOfModules.restrictAlongₗ F f) n T (Stacks.PresheafOfModules.restrictAlongₗ (Stacks.PresheafOfModules.extPow n F) f) fun v ↦ Subtype.ext
+      ((Stacks.PresheafOfModules.extPowSections_map n F f _).trans (Stacks.ExteriorAlgebra.mapₛₗ_ιMulti _ _ n v))
 
 end PresheafOfModules
 
@@ -255,18 +255,18 @@ namespace Crystalline.GlobalCrystallineSituation.SmallSite
 
 open Stacks.AlgebraicGeometry.AffineChartLocalization
 
-variable {S : GlobalCrystallineSituation.{u}} (A : CrystallineThickening S)
-  (F : SheafOfModules.{u} (structureSheaf S)) (i : ℕ)
+variable {S : Stacks.Crystalline.GlobalCrystallineSituation.{u}} (A : Stacks.Crystalline.GlobalCrystallineSituation.CrystallineThickening S)
+  (F : SheafOfModules.{u} (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.structureSheaf S)) (i : ℕ)
 
-attribute [local instance] restrictedAlgebra
+attribute [local instance] Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedAlgebra
 
 /-- **The restriction of `Ω^i_{X/S}` to the opens of the ambient scheme is the `i`-th sectionwise
 exterior power of the restriction of `Ω_{X/S}`.**  Restricting along the functor of restrictions
 of the object changes neither the sections nor the transition maps, so it commutes with the
 sectionwise exterior power on the nose. -/
-theorem restrictedModule_crysDifferentialForms_eq_extPow :
-    restrictedModule A (crysDifferentialForms S i) =
-      PresheafOfModules.extPow i (restrictedModule A (crysDifferentials S)) := rfl
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule_crysDifferentialForms_eq_extPow :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentialForms S i) =
+      Stacks.PresheafOfModules.extPow i (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentials S)) := rfl
 
 variable {A} in
 /-- **The restriction of `Ω_{X/S}` to an affine ambient scheme localizes on the basic opens**, for
@@ -279,18 +279,18 @@ presheaf with the restriction of `Ω_{X/S}`, and
 `...AffineChartLocalization.isLocalizedModule_presheafRestrictₗ_of_iso` transports along the
 identification.  `isLocalizedModule_ambientRestrictₗ_iff` then reads the conclusion over the
 restriction of `𝒪_{X/S}` instead of over `𝒪_T`. -/
-theorem restrictedLocalizes_crysDifferentials
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedLocalizes_crysDifferentials
     [IsAffine A.obj.thickening.target.scheme] {V : S.S.scheme.Opens}
     (h : (⊤ : A.obj.thickening.target.scheme.Opens) ≤ A.obj.toBase.hom ⁻¹ᵁ V)
     (hV : IsAffineOpen V) :
-    RestrictedLocalizes A (restrictedModule A (crysDifferentials S)) := by
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.RestrictedLocalizes A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentials S)) := by
   intro g U hU hUV
-  refine (isLocalizedModule_ambientRestrictₗ_iff
-    (restrictedModule A (crysDifferentials S)) hUV g).2 ?_
+  refine (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isLocalizedModule_ambientRestrictₗ_iff
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentials S)) hUV g).2 ?_
   subst hU
   exact isLocalizedModule_presheafRestrictₗ_of_iso
-    (_root_.Crystalline.GlobalCrystallineSituation.comparisonIso A.obj) hUV g
-    (_root_.Crystalline.isLocalizedModule_presheafRestrictₗ A.obj.thickening.target
+    (Stacks.Crystalline.GlobalCrystallineSituation.comparisonIso A.obj) hUV g
+    (Stacks.Crystalline.isLocalizedModule_presheafRestrictₗ A.obj.thickening.target
       S.S.scheme A.obj.toBase.hom (isAffineOpen_top A.obj.thickening.target.scheme) h hV g)
 
 variable {A i} in
@@ -298,28 +298,28 @@ variable {A i} in
 opens of an affine ambient scheme.**  This is
 `PresheafOfModules.isLocalizedModule_restrictAlongₗ_extPow` fed with
 `isLocalization_restrictedCommRing` and `restrictedLocalizes_crysDifferentials`. -/
-theorem restrictedLocalizes_extPow_crysDifferentials
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedLocalizes_extPow_crysDifferentials
     [IsAffine A.obj.thickening.target.scheme] {V : S.S.scheme.Opens}
     (h : (⊤ : A.obj.thickening.target.scheme.Opens) ≤ A.obj.toBase.hom ⁻¹ᵁ V)
     (hV : IsAffineOpen V) :
-    RestrictedLocalizes A
-      (PresheafOfModules.extPow i (restrictedModule A (crysDifferentials S))) := by
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.RestrictedLocalizes A
+      (Stacks.PresheafOfModules.extPow i (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentials S))) := by
   intro g U hU hUV
-  exact PresheafOfModules.isLocalizedModule_restrictAlongₗ_extPow
-    (F := restrictedModule A (crysDifferentials S)) (f := (homOfLE hUV).op) i
-    (Submonoid.powers (openTopResEquiv A (⊤ : A.obj.thickening.target.scheme.Opens) g))
-    (isLocalization_restrictedCommRing g hU hUV)
-    (restrictedLocalizes_crysDifferentials h hV g hU hUV)
+  exact Stacks.PresheafOfModules.isLocalizedModule_restrictAlongₗ_extPow
+    (F := Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentials S)) (f := (homOfLE hUV).op) i
+    (Submonoid.powers (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.openTopResEquiv A (⊤ : A.obj.thickening.target.scheme.Opens) g))
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.isLocalization_restrictedCommRing g hU hUV)
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedLocalizes_crysDifferentials h hV g hU hUV)
 
 variable {A i} in
 /-- **The restriction of `Ω^i_{X/S}` to an affine ambient scheme localizes on the basic opens**:
 over `T.basicOpen g` its sections are the localization away from `g` of its sections over `T`. -/
-theorem restrictedLocalizes_crysDifferentialForms
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedLocalizes_crysDifferentialForms
     [IsAffine A.obj.thickening.target.scheme] {V : S.S.scheme.Opens}
     (h : (⊤ : A.obj.thickening.target.scheme.Opens) ≤ A.obj.toBase.hom ⁻¹ᵁ V)
     (hV : IsAffineOpen V) :
-    RestrictedLocalizes A (restrictedModule A (crysDifferentialForms S i)) :=
-  restrictedLocalizes_extPow_crysDifferentials h hV
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.RestrictedLocalizes A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedModule A (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.crysDifferentialForms S i)) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedLocalizes_extPow_crysDifferentials h hV
 
 variable {A F i} in
 /-- **The restriction of `F ⊗_{𝒪_{X/S}} Ω^i_{X/S}` to an affine ambient scheme localizes on the
@@ -329,12 +329,12 @@ divided power base.
 This discharges the hypothesis of `tensorRestrictionLocalizes_of_forms`: the `F` factor localizes
 by hypothesis (1) of [Stacks, Tag 07JN] and the `Ω^i_{X/S}` factor by
 `restrictedLocalizes_crysDifferentialForms`. -/
-theorem tensorRestrictionLocalizes [IsAffine A.obj.thickening.target.scheme]
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.tensorRestrictionLocalizes [IsAffine A.obj.thickening.target.scheme]
     {V : S.S.scheme.Opens}
     (h : (⊤ : A.obj.thickening.target.scheme.Opens) ≤ A.obj.toBase.hom ⁻¹ᵁ V)
-    (hV : IsAffineOpen V) (hF : IsLocallyQuasiCoherent F) :
-    TensorRestrictionLocalizes A F i :=
-  tensorRestrictionLocalizes_of_forms hF (restrictedLocalizes_crysDifferentialForms h hV)
+    (hV : IsAffineOpen V) (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F) :
+    Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.TensorRestrictionLocalizes A F i :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.tensorRestrictionLocalizes_of_forms hF (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.restrictedLocalizes_crysDifferentialForms h hV)
 
 variable {A F i} in
 /-- **The first equality of the proof of [Stacks, Tag 07LF].** For an object `A = (U, T, δ)` of
@@ -342,15 +342,15 @@ variable {A F i} in
 quasi-coherent sheaf of `𝒪_{X/S}`-modules `F`, the sections over `A` of the crystalline
 sheafification of `F ⊗_{𝒪_{X/S}} Ω^i_{X/S}` are the tensor product of the sections of the two
 factors there. -/
-theorem bijective_toSheafify_app_tensorDifferentialFormsPresheaf_of_isAffine
+theorem _root_.Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bijective_toSheafify_app_tensorDifferentialFormsPresheaf_of_isAffine
     [IsAffine A.obj.thickening.target.scheme] {V : S.S.scheme.Opens}
     (h : (⊤ : A.obj.thickening.target.scheme.Opens) ≤ A.obj.toBase.hom ⁻¹ᵁ V)
-    (hV : IsAffineOpen V) (hF : IsLocallyQuasiCoherent F) :
+    (hV : IsAffineOpen V) (hF : Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.IsLocallyQuasiCoherent F) :
     Function.Bijective (ConcreteCategory.hom
-      ((CategoryTheory.toSheafify (smallTopology S)
-        (tensorDifferentialFormsPresheaf F i)).app (op A))) :=
-  bijective_toSheafify_app_tensorDifferentialFormsPresheaf_of_localizes
-    (tensorRestrictionLocalizes h hV hF)
+      ((CategoryTheory.toSheafify (Stacks.Crystalline.GlobalCrystallineSituation.smallTopology S)
+        (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.tensorDifferentialFormsPresheaf F i)).app (op A))) :=
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.bijective_toSheafify_app_tensorDifferentialFormsPresheaf_of_localizes
+    (Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.tensorRestrictionLocalizes h hV hF)
 
 end Crystalline.GlobalCrystallineSituation.SmallSite
 

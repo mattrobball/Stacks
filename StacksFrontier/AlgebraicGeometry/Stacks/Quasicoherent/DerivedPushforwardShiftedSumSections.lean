@@ -81,7 +81,7 @@ namespace PresheafOfModules
 
 /-- Countable products of presheaves of modules are exact: they are computed objectwise in
 abelian groups, where they are exact. -/
-instance hasExactLimitsOfShape_discrete_nat {C : Type u} [Category.{v} C]
+instance _root_.Stacks.PresheafOfModules.hasExactLimitsOfShape_discrete_nat {C : Type u} [Category.{v} C]
     (R : Cᵒᵖ ⥤ RingCat.{w}) :
     HasExactLimitsOfShape (Discrete ℕ) (PresheafOfModules.{w} R) := by
   have : ReflectsFiniteColimits (toPresheaf.{w} R) :=
@@ -115,8 +115,8 @@ theorem isIso_homologyComparison_forget_app_of_isIso_app
   let e : F₁ ⋙ F₂ ≅ underlyingPresheaf O := Iso.refl _
   have hc := homologyComparison_comp_of_iso_leftExactHomologyComparison F₁ F₂
     (underlyingPresheaf O) e K q
-  have hr := F₂.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison
-    ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q
+  have hr := (CategoryTheory.Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison F₂
+    ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q)
   have hl := homologyComparison_comp_homologyComparison_leftExactHomologyComparison F₂
     ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q
   have h₂ : IsIso (homologyComparison F₂ ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K)
@@ -126,7 +126,7 @@ theorem isIso_homologyComparison_forget_app_of_isIso_app
   have hU := congr_app hc (op U)
   simp only [NatTrans.comp_app] at hU
   have h₃ : IsIso (((HomologicalComplex.homologyMap
-      (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂
+      (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂
         (underlyingPresheaf O) e K).hom q).app (op U)) ≫
       (homologyComparison F₂ ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q).app
         (op U) ≫
@@ -137,7 +137,7 @@ theorem isIso_homologyComparison_forget_app_of_isIso_app
         (ComplexShape.up ℤ)).obj K) q).app (op U) ≫
           (F₂.map (homologyComparison F₁ K q)).app (op U)) :=
       IsIso.of_isIso_comp_left ((HomologicalComplex.homologyMap
-        (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂
+        (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison F₁ F₂
           (underlyingPresheaf O) e K).hom q).app (op U)) _
     exact IsIso.of_isIso_comp_left
       ((homologyComparison F₂ ((F₁.mapHomologicalComplex (ComplexShape.up ℤ)).obj K) q).app
@@ -154,7 +154,7 @@ members the cohomology sheaves of the K-injective complex `I` have no higher coh
 comparison `H^q(I(U)) ⟶ H^q(I)(U)` of `O(U)`-modules is an isomorphism. -/
 theorem isIso_homologyComparison_forget_app_of_acyclic_cover
     (I : CochainComplex (SheafOfModules.{w} O) ℤ) (hI : I.IsKInjective)
-    (B : ObjectProperty C) (hB : J.HasEnoughObjects B)
+    (B : ObjectProperty C) (hB : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J B))
     (hvan : ∀ V : C, B V → ∀ p : ℕ, 0 < p → ∀ m : ℤ,
       IsZero (((SheafOfModules.evaluation O (.op V)).rightDerived p).obj (I.homology m)))
     {U : C} (hU : B U) (q : ℤ) :
@@ -171,21 +171,21 @@ namespace PresheafOfModules
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{w}}
 
 /-- The inverse of an isomorphism of modules undoes it elementwise. -/
-lemma inv_apply_apply {S : RingCat.{w}} {X Y : ModuleCat.{w} S} (f : X ⟶ Y) [IsIso f] (x : X) :
+lemma _root_.Stacks.PresheafOfModules.inv_apply_apply {S : RingCat.{w}} {X Y : ModuleCat.{w} S} (f : X ⟶ Y) [IsIso f] (x : X) :
     inv f (f x) = x := by
   change (f ≫ inv f) x = x
   simp
 
 /-- The sections of a countable product of presheaves of modules are the product of the
 sections. -/
-def evaluationPiIso (N : ℕ → PresheafOfModules.{w} R) (U : Cᵒᵖ) :
+def _root_.Stacks.PresheafOfModules.evaluationPiIso (N : ℕ → PresheafOfModules.{w} R) (U : Cᵒᵖ) :
     (∏ᶜ N).obj U ≅ ModuleCat.of (R.obj U) ((m : ℕ) → (N m).obj U) :=
   PreservesProduct.iso (evaluation R U) N ≪≫ ModuleCat.piIsoPi _
 
 /-- The `m`-th component of a section of `∏_m N_m` is its image under the `m`-th projection. -/
-lemma evaluationPiIso_hom_apply (N : ℕ → PresheafOfModules.{w} R) (U : Cᵒᵖ)
+lemma _root_.Stacks.PresheafOfModules.evaluationPiIso_hom_apply (N : ℕ → PresheafOfModules.{w} R) (U : Cᵒᵖ)
     (z : (∏ᶜ N).obj U) (m : ℕ) :
-    ((evaluationPiIso N U).hom z : (m : ℕ) → (N m).obj U) m = (Pi.π N m).app U z := by
+    ((Stacks.PresheafOfModules.evaluationPiIso N U).hom z : (m : ℕ) → (N m).obj U) m = (Pi.π N m).app U z := by
   change ((ModuleCat.piIsoPi _).hom ((PreservesProduct.iso (evaluation R U) N).hom z) :
     (m : ℕ) → (N m).obj U) m = _
   refine (ModuleCat.piIsoPi_hom_ker_subtype_apply (fun m => (N m).obj U) m _).trans ?_
@@ -195,7 +195,7 @@ lemma evaluationPiIso_hom_apply (N : ℕ → PresheafOfModules.{w} R) (U : Cᵒ�
 
 /-- A product of morphisms of presheaves of modules is invertible over an object as soon as each
 factor is. -/
-lemma isIso_app_piMap {N N' : ℕ → PresheafOfModules.{w} R} (f : ∀ m, N m ⟶ N' m) (U : Cᵒᵖ)
+lemma _root_.Stacks.PresheafOfModules.isIso_app_piMap {N N' : ℕ → PresheafOfModules.{w} R} (f : ∀ m, N m ⟶ N' m) (U : Cᵒᵖ)
     (hf : ∀ m, IsIso ((f m).app U)) : IsIso ((Limits.Pi.map f).app U) := by
   have : ∀ m, IsIso ((evaluation R U).map (f m)) := fun m => by
     rw [evaluation_map]; exact hf m
@@ -212,7 +212,7 @@ lemma isIso_app_piMap {N N' : ℕ → PresheafOfModules.{w} R} (f : ∀ m, N m �
 
 /-- A morphism of presheaves of modules which is an isomorphism is invertible over every
 object. -/
-lemma isIso_app_of_isIso {M N : PresheafOfModules.{w} R} (f : M ⟶ N) [IsIso f] (U : Cᵒᵖ) :
+lemma _root_.Stacks.PresheafOfModules.isIso_app_of_isIso {M N : PresheafOfModules.{w} R} (f : M ⟶ N) [IsIso f] (U : Cᵒᵖ) :
     IsIso (f.app U) := by
   have : IsIso ((evaluation R U).map f) := inferInstance
   rwa [evaluation_map] at this
@@ -221,7 +221,7 @@ lemma isIso_app_of_isIso {M N : PresheafOfModules.{w} R} (f : M ⟶ N) [IsIso f]
 `b : W ⟶ ∏_m N_m` be morphisms of presheaves of modules which are invertible over every member
 of a class `𝔅` of objects.  Then over every `U ∈ 𝔅` there is an `R(U)`-linear isomorphism
 `M(U) ≃ ∏_m N_m(U)`, natural in `U ∈ 𝔅`. -/
-theorem exists_linearEquiv_of_isIso_app {W M : PresheafOfModules.{w} R}
+theorem _root_.Stacks.PresheafOfModules.exists_linearEquiv_of_isIso_app {W M : PresheafOfModules.{w} R}
     {N : ℕ → PresheafOfModules.{w} R} (a : W ⟶ M) (b : W ⟶ ∏ᶜ N) (𝔅 : ObjectProperty C)
     (ha : ∀ U : C, 𝔅 U → IsIso (a.app (op U))) (hb : ∀ U : C, 𝔅 U → IsIso (b.app (op U))) :
     ∃ α : ∀ U : C, 𝔅 U → (M.obj (op U) ≃ₗ[R.obj (op U)] ((m : ℕ) → (N m).obj (op U))),
@@ -231,7 +231,7 @@ theorem exists_linearEquiv_of_isIso_app {W M : PresheafOfModules.{w} R}
       ((m : ℕ) → (N m).obj (op U))) := fun U hU =>
     haveI := ha U hU
     haveI := hb U hU
-    (asIso (a.app (op U))).symm ≪≫ asIso (b.app (op U)) ≪≫ evaluationPiIso N (op U)
+    (asIso (a.app (op U))).symm ≪≫ asIso (b.app (op U)) ≪≫ Stacks.PresheafOfModules.evaluationPiIso N (op U)
   refine ⟨fun U hU => (e U hU).toLinearEquiv, ?_⟩
   intro U U' hU hU' ι x m
   have := ha U hU
@@ -242,13 +242,13 @@ theorem exists_linearEquiv_of_isIso_app {W M : PresheafOfModules.{w} R}
     ⟨inv (a.app (op U')) x, by simp⟩
   have hw : inv (a.app (op U)) (M.map ι.op (a.app (op U') w)) = W.map ι.op w := by
     rw [← naturality_apply]
-    exact inv_apply_apply _ _
-  change ((evaluationPiIso N (op U)).hom (b.app (op U) (inv (a.app (op U))
+    exact Stacks.PresheafOfModules.inv_apply_apply _ _
+  change ((Stacks.PresheafOfModules.evaluationPiIso N (op U)).hom (b.app (op U) (inv (a.app (op U))
       (M.map ι.op (a.app (op U') w)))) : (m : ℕ) → (N m).obj (op U)) m =
-    (N m).map ι.op ((((evaluationPiIso N (op U')).hom
+    (N m).map ι.op ((((Stacks.PresheafOfModules.evaluationPiIso N (op U')).hom
       (b.app (op U') (inv (a.app (op U')) (a.app (op U') w)))) : (m : ℕ) → (N m).obj (op U')) m)
-  rw [hw, evaluationPiIso_hom_apply, evaluationPiIso_hom_apply, naturality_apply,
-    naturality_apply, inv_apply_apply]
+  rw [hw, Stacks.PresheafOfModules.evaluationPiIso_hom_apply, Stacks.PresheafOfModules.evaluationPiIso_hom_apply, naturality_apply,
+    naturality_apply, Stacks.PresheafOfModules.inv_apply_apply]
 
 end PresheafOfModules
 
@@ -484,7 +484,7 @@ as `O(U)`-modules, naturally in `U ∈ 𝔅`. -/
 theorem exists_linearEquiv_sections_homology_zero_totalRightDerived_sigma (X : A)
     (hX : IsIso (Pi.lift (Sigma.π fun m : ℕ =>
       (DerivedCategory.singleFunctor A (-(m : ℤ))).obj X)))
-    (𝔅 : ObjectProperty C) (h𝔅 : J.HasEnoughObjects 𝔅)
+    (𝔅 : ObjectProperty C) (h𝔅 : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J 𝔅))
     (hvanE : ∀ V : C, 𝔅 V → ∀ p : ℕ, 0 < p → ∀ n : ℤ,
       IsZero (((SheafOfModules.evaluation O (op V)).rightDerived p).obj
         ((DerivedCategory.homologyFunctor _ n).obj ((totalRightDerived P).obj
@@ -544,7 +544,7 @@ theorem exists_linearEquiv_sections_homology_zero_totalRightDerived_sigma (X : A
   -- `H⁰(∏_m P(I)[m]) ≅ ∏_m H^m(P(I))` on presheaves.
   let γ : Jp.homology 0 ≅ ∏ᶜ fun m : ℕ => Kp.homology (m : ℤ) :=
     (HomologicalComplex.homologyFunctor _ _ 0).mapIso eJ ≪≫
-      (haveI := preservesProducts_homologyFunctor
+      (haveI := CategoryTheory.preservesProducts_homologyFunctor
         (A := PresheafOfModules.{w} O.obj) (ComplexShape.up ℤ) 0;
         PreservesProduct.iso (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) 0)
           (fun m : ℕ => Kp⟦(m : ℤ)⟧)) ≪≫
@@ -583,7 +583,7 @@ module `Γ(U, R^m P(X))` is the `m`-th right derived functor of `Γ(U, P(-))` at
 `O(U)`-module: both are `H^m(Γ(U, P(I)))` for an injective resolution `X ⟶ I`, the first by
 Stacks 0BKZ. -/
 def sectionsRightDerivedIsoRightDerivedSections (X : A) (𝔅 : ObjectProperty C)
-    (h𝔅 : J.HasEnoughObjects 𝔅)
+    (h𝔅 : (CategoryTheory.GrothendieckTopology.HasEnoughObjects J 𝔅))
     (hvanF : ∀ V : C, 𝔅 V → ∀ p : ℕ, 0 < p → ∀ m : ℕ,
       IsZero (((SheafOfModules.evaluation O (op V)).rightDerived p).obj
         ((P.rightDerived m).obj X)))

@@ -65,6 +65,7 @@ vacuous and is the form in which it is usually verified.
   so it is not the citation for the predicate below and is listed to keep the two apart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace
@@ -72,6 +73,7 @@ open CategoryTheory TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- `b : X ⟶ Z` is a contraction of the exceptional curve of the first kind cut out by the ideal
 sheaf `D`, in the sense of the Stacks Project: `Z` is Noetherian, the curve maps to a closed
@@ -79,57 +81,58 @@ point `z ∈ Z` whose local ring is regular of dimension two, and `X` is the blo
 `z`, with `D` the exceptional ideal. The regularity of dimension two and the identification of
 `X` with that blowup are clauses of the source's definition of *there exists a contraction*, not
 results about contractions assumed as hypotheses. -/
-public def IsContractionOfExceptionalCurve {X Z : Scheme.{u}}
+public def IsContractionOfExceptionalCurve {X Z : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (b : X ⟶ Z) : Prop :=
-  ∃ (_hZ : IsNoetherian Z) (z : Z) (hz : IsClosed ({z} : Set Z)),
+  ∃ (_hZ : AlgebraicGeometry.IsNoetherian Z) (z : Z) (hz : IsClosed ({z} : Set Z)),
     IsRegularLocalRing (Z.presheaf.stalk z) ∧
       ringKrullDim (Z.presheaf.stalk z) = 2 ∧
-      let I := Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)
+      let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)
       D = I.comap b ∧
         ∃ e : X ≅ blowUp I, e.hom ≫ blowUpToBase I = b
 
 /-- The definition of `AlgebraicGeometry.IsContractionOfExceptionalCurve`, unfolded. -/
-public theorem isContractionOfExceptionalCurve_iff {X Z : Scheme.{u}}
+public theorem isContractionOfExceptionalCurve_iff {X Z : AlgebraicGeometry.Scheme.{u}}
     (D : X.IdealSheafData) (b : X ⟶ Z) :
     IsContractionOfExceptionalCurve D b ↔
-      ∃ (_hZ : IsNoetherian Z) (z : Z) (hz : IsClosed ({z} : Set Z)),
+      ∃ (_hZ : AlgebraicGeometry.IsNoetherian Z) (z : Z) (hz : IsClosed ({z} : Set Z)),
         IsRegularLocalRing (Z.presheaf.stalk z) ∧
           ringKrullDim (Z.presheaf.stalk z) = 2 ∧
-          let I := Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)
+          let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)
           D = I.comap b ∧
             ∃ e : X ≅ blowUp I, e.hom ≫ blowUpToBase I = b :=
   Iff.rfl
 
 /-- The target of a contraction is Noetherian. -/
-public theorem IsContractionOfExceptionalCurve.isNoetherian {X Z : Scheme.{u}}
+public theorem IsContractionOfExceptionalCurve.isNoetherian {X Z : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ Z} (hb : IsContractionOfExceptionalCurve D b) :
-    IsNoetherian Z :=
+    AlgebraicGeometry.IsNoetherian Z :=
   hb.choose
 
 /-- A contraction exhibits its source as the blowup of a regular closed point of dimension two,
 compatibly with the structure morphism, and identifies the contracted ideal with the
 exceptional ideal of that blowup. -/
-public theorem IsContractionOfExceptionalCurve.exists_blowUp_iso {X Z : Scheme.{u}}
+public theorem IsContractionOfExceptionalCurve.exists_blowUp_iso {X Z : AlgebraicGeometry.Scheme.{u}}
     {D : X.IdealSheafData} {b : X ⟶ Z} (hb : IsContractionOfExceptionalCurve D b) :
     ∃ (z : Z) (hz : IsClosed ({z} : Set Z)),
       IsRegularLocalRing (Z.presheaf.stalk z) ∧
         ringKrullDim (Z.presheaf.stalk z) = 2 ∧
-        let I := Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)
+        let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)
         D = I.comap b ∧
           ∃ e : X ≅ blowUp I, e.hom ≫ blowUpToBase I = b :=
   hb.choose_spec
 
 /-- The blowup of a Noetherian scheme in a regular closed point of dimension two contracts its
 own exceptional ideal. -/
-public theorem isContractionOfExceptionalCurve_blowUpToBase {Z : Scheme.{u}} [IsNoetherian Z]
+public theorem isContractionOfExceptionalCurve_blowUpToBase {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian Z]
     (z : Z) (hz : IsClosed ({z} : Set Z))
     (hreg : IsRegularLocalRing (Z.presheaf.stalk z))
     (hdim : ringKrullDim (Z.presheaf.stalk z) = 2) :
     IsContractionOfExceptionalCurve
-      (exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)))
-      (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))) :=
+      (exceptionalIdeal (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z)))
+      (blowUpToBase (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{z}, hz⟩ : Closeds Z))) :=
   ⟨inferInstance, z, hz, hreg, hdim, rfl, Iso.refl _, Category.id_comp _⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

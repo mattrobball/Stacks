@@ -81,16 +81,18 @@ algebraic space exactly when `𝒳'` is.
 * [Stacks Project, Tag 0CJC](https://stacks.math.columbia.edu/tag/0CJC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section PointTest
 
@@ -105,7 +107,7 @@ whose horizontal morphisms `p` and `p'` are locally of finite type. If `sq.fst` 
 does `f'`. -/
 theorem hasRelativeProperty_outer_of_inner_of_pointTest
     {k : 𝒴 ⟶ 𝒴'} {f' : 𝒳' ⟶ 𝒴'}
-    (sq : Bicategory.TwoCommSq k f') (hsq : Bicategory.IsTwoFibreProduct sq)
+    (sq : CategoryTheory.Bicategory.TwoCommSq k f') (hsq : CategoryTheory.Bicategory.IsTwoFibreProduct sq)
     (hk : IsThickening k)
     (hrepInner : IsRepresentableByAlgebraicSpaces B S hS sq.fst.hom.hom)
     (hrepOuter : IsRepresentableByAlgebraicSpaces B S hS f'.hom.hom)
@@ -143,7 +145,7 @@ theorem hasRelativeProperty_outer_of_inner_of_pointTest
       (Space.locallyOfFiniteTypeProperty B S hS) sq.fst.hom hrepInner := hftInner
   have hft' : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.locallyOfFiniteTypeProperty B S hS) f'.hom hrepOuter := hftOuter
-  have hD : Bicategory.IsTwoFibreProduct
+  have hD : CategoryTheory.Bicategory.IsTwoFibreProduct
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS sq) :=
     AlgebraicStacks.isTwoFibreProduct_toCatFiberedInGroupoids B S hS _ hsq
   have hK : IsRelativeThickening B S hS k.hom :=
@@ -155,10 +157,10 @@ theorem hasRelativeProperty_outer_of_inner_of_pointTest
   rw [hasRelativeProperty_iff_forall_space_baseChange B S hS
     (Space.locallyOfFiniteTypeProperty B S hS) f'.hom hrepOuter] at hft'
   intro 𝒵 h𝒵 g Q hQ F G hF hG eF eG
-  set R := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g
+  set R := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g
     k.hom with hRdef
-  have hR : Bicategory.IsTwoFibreProduct R :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hR : CategoryTheory.Bicategory.IsTwoFibreProduct R :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hRthick : IsRelativeThickening B S hS R.fst :=
     isRelativeThickening_baseChange B S hS _ g hK R hR
   have hRrep : IsRepresentableByAlgebraicSpace B S hS R.pt :=
@@ -171,20 +173,20 @@ theorem hasRelativeProperty_outer_of_inner_of_pointTest
     (isClosedImmersion_iff_hasRelativeProperty.{u, u} B S hS R.fst hRthick.1).1 hRthick.2.1
   have hgvCI := prop_representingMap_of_hasRelativeProperty B S hS
     (Space.closedImmersionProperty B S hS) R.fst hRthick.1 hciRel 𝒵 (𝟙 𝒵)
-    (Bicategory.TwoCommSq.idCospan R.fst) (Bicategory.isTwoFibreProduct_idCospan R.fst)
+    (CategoryTheory.Bicategory.TwoCommSq.idCospan R.fst) (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan R.fst)
     Gv G hGv hG eGv eG
   have hgvSurj := prop_representingMap_of_hasRelativeProperty B S hS
     (Space.surjectiveMorphismProperty B S hS) R.fst hRthick.1 (hRthick.2.2 hRthick.1) 𝒵 (𝟙 𝒵)
-    (Bicategory.TwoCommSq.idCospan R.fst) (Bicategory.isTwoFibreProduct_idCospan R.fst)
+    (CategoryTheory.Bicategory.TwoCommSq.idCospan R.fst) (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan R.fst)
     Gv G hGv hG eGv eG
   have hgvThick : Space.IsThickeningHom B S hS
       (ObjectProperty.homMk (representingMap B S hS R.pt 𝒵 Gv G eGv eG R.fst) :
         (⟨Gv, hGv⟩ : AlgebraicSpaces B S hS) ⟶ (⟨G, hG⟩ : AlgebraicSpaces B S hS)) :=
     (Space.isThickeningHom_iff_isClosedImmersion_and_isSurjective B S hS _).2 ⟨hgvCI, hgvSurj⟩
-  set V := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} R.snd
+  set V := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} R.snd
     sq.fst.hom with hVdef
-  have hV : Bicategory.IsTwoFibreProduct V :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hV : CategoryTheory.Bicategory.IsTwoFibreProduct V :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hVrep : IsRepresentableByAlgebraicSpace B S hS V.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS _ _ _
       sq.fst.hom R.snd V hV hrepInner hRrep
@@ -193,10 +195,10 @@ theorem hasRelativeProperty_outer_of_inner_of_pointTest
   have hQfst : IsRepresentableByAlgebraicSpaces B S hS Q.fst.hom :=
     isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _
       f'.hom g Q hQ hrepOuter
-  set W := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} R.fst Q.fst
+  set W := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} R.fst Q.fst
     with hWdef
-  have hW : Bicategory.IsTwoFibreProduct W :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hW : CategoryTheory.Bicategory.IsTwoFibreProduct W :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   have hWrep : IsRepresentableByAlgebraicSpace B S hS W.pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u} B S hS _ _ _
       Q.fst R.fst W hW hQfst hRrep
@@ -210,35 +212,35 @@ theorem hasRelativeProperty_outer_of_inner_of_pointTest
       eGv eF eG eFw eFw
   have hWthick : IsRelativeThickening B S hS W.snd :=
     isRelativeThickening_baseChange B S hS R.fst Q.fst hRthick W.swap
-      (Bicategory.isTwoFibreProduct_swap hW)
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hW)
   have hiwCI := prop_representingMap_of_hasRelativeProperty B S hS
     (Space.closedImmersionProperty B S hS) W.snd hWthick.1
     ((isClosedImmersion_iff_hasRelativeProperty.{u, u} B S hS W.snd hWthick.1).1 hWthick.2.1)
-    Q.pt (𝟙 Q.pt) (Bicategory.TwoCommSq.idCospan W.snd)
-    (Bicategory.isTwoFibreProduct_idCospan W.snd) Fw F hFw hF eFw eF
+    Q.pt (𝟙 Q.pt) (CategoryTheory.Bicategory.TwoCommSq.idCospan W.snd)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan W.snd) Fw F hFw hF eFw eF
   have hiwSurj := prop_representingMap_of_hasRelativeProperty B S hS
     (Space.surjectiveMorphismProperty B S hS) W.snd hWthick.1 (hWthick.2.2 hWthick.1)
-    Q.pt (𝟙 Q.pt) (Bicategory.TwoCommSq.idCospan W.snd)
-    (Bicategory.isTwoFibreProduct_idCospan W.snd) Fw F hFw hF eFw eF
+    Q.pt (𝟙 Q.pt) (CategoryTheory.Bicategory.TwoCommSq.idCospan W.snd)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan W.snd) Fw F hFw hF eFw eF
   have hiwThick : Space.IsThickeningHom B S hS
       (ObjectProperty.homMk (representingMap B S hS W.pt Q.pt Fw F eFw eF W.snd) :
         (⟨Fw, hFw⟩ : AlgebraicSpaces B S hS) ⟶ (⟨F, hF⟩ : AlgebraicSpaces B S hS)) :=
     (Space.isThickeningHom_iff_isClosedImmersion_and_isSurjective B S hS _).2 ⟨hiwCI, hiwSurj⟩
-  have hRbig : Bicategory.IsTwoFibreProduct
+  have hRbig : CategoryTheory.Bicategory.IsTwoFibreProduct
       (((AlgebraicStacks.toCatFiberedInGroupoids B S hS
         sq).pasteFst V).reindexFst R.iso.symm) :=
-    Bicategory.isTwoFibreProduct_reindexFst R.iso.symm
-      (Bicategory.isTwoFibreProduct_pasteFst _ hD V hV)
-  have hWbig : Bicategory.IsTwoFibreProduct (Q.pasteFst W) :=
-    Bicategory.isTwoFibreProduct_pasteFst Q hQ W hW
-  set A := Bicategory.twoFibreProductPreHom hWbig
+    CategoryTheory.Bicategory.isTwoFibreProduct_reindexFst R.iso.symm
+      (CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst _ hD V hV)
+  have hWbig : CategoryTheory.Bicategory.IsTwoFibreProduct (Q.pasteFst W) :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_pasteFst Q hQ W hW
+  set A := CategoryTheory.Bicategory.twoFibreProductPreHom hWbig
     (((AlgebraicStacks.toCatFiberedInGroupoids B S hS
       sq).pasteFst V).reindexFst R.iso.symm) with hAdef
-  set A' := Bicategory.twoFibreProductPreHom hRbig (Q.pasteFst W) with hA'def
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hRbig (A.comp A')
-    (Bicategory.TwoCommSq.PreHom.id _)
-  obtain ⟨θ', -, -⟩ := Bicategory.twoFibreProductPreHom_rel hWbig (A'.comp A)
-    (Bicategory.TwoCommSq.PreHom.id _)
+  set A' := CategoryTheory.Bicategory.twoFibreProductPreHom hRbig (Q.pasteFst W) with hA'def
+  obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hRbig (A.comp A')
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
+  obtain ⟨θ', -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hWbig (A'.comp A)
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
   have hinv1 : representingMap B S hS V.pt W.pt Fv Fw eFv eFw A.hom ≫
       representingMap B S hS W.pt V.pt Fw Fv eFw eFv A'.hom = 𝟙 Fv :=
     (representingMap_comp B S hS Fv Fw Fv eFv eFw eFv A.hom A'.hom).symm.trans
@@ -476,8 +478,8 @@ theorem isRepresentableByAlgebraicSpace_iff_isThickening (i : 𝒳 ⟶ 𝒳')
     𝒳'.val (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
     (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
     (structureMorphism B S hS 𝒳').hom (𝟙 _)
-    (Bicategory.TwoCommSq.idCospan (structureMorphism B S hS 𝒳').hom)
-    (Bicategory.isTwoFibreProduct_idCospan _) houter
+    (CategoryTheory.Bicategory.TwoCommSq.idCospan (structureMorphism B S hS 𝒳').hom)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan _) houter
     (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS _)
 
 end Thickening
@@ -485,3 +487,4 @@ end Thickening
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

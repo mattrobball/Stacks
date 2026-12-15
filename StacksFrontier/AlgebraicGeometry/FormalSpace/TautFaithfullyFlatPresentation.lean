@@ -76,11 +76,13 @@ change of the one at the smaller ideal.
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -92,7 +94,7 @@ attribute [local instance] sheaf_hasColimits
 target: a base change of `eF.hom ≫ a ≫ eG.hom` along a scheme-valued point `ξ` is a base change
 of `a` along `ξ ≫ eG.inv`. -/
 private theorem isRepresentableByAlgebraicSpacesULift_comp_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {F F' G G' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)} (a : F ⟶ G)
     (ha : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS a)
     (eF : F' ≅ F) (eG : G ≅ G') :
@@ -107,7 +109,7 @@ private theorem isRepresentableByAlgebraicSpacesULift_comp_iso
 /-- Representability by algebraic spaces transports along isomorphisms of the source and the
 target of a morphism of fppf sheaves. -/
 private theorem isRepresentableByAlgebraicSpacesULift_sheaf_comp_iso
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X X' Y Y' : FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS f.hom)
     (eX : X' ≅ X) (eY : Y ≅ Y') :
@@ -120,9 +122,9 @@ private theorem isRepresentableByAlgebraicSpacesULift_sheaf_comp_iso
 coordinate rings of its spectrum, the two being conjugate by the unit of the
 global-sections–spectrum adjunction. -/
 private theorem faithfullyFlat_of_faithfullyFlat_appTop_specMap {R T : CommRingCat.{u}}
-    (ψ : R ⟶ T) (h : (((Spec.map ψ).appTop).hom).FaithfullyFlat) : (ψ.hom).FaithfullyFlat := by
-  have he : ψ.hom = ((Scheme.ΓSpecIso T).hom.hom).comp
-      ((((Spec.map ψ).appTop).hom).comp ((Scheme.ΓSpecIso R).inv.hom)) := by
+    (ψ : R ⟶ T) (h : (((AlgebraicGeometry.Spec.map ψ).appTop).hom).FaithfullyFlat) : (ψ.hom).FaithfullyFlat := by
+  have he : ψ.hom = ((AlgebraicGeometry.Scheme.ΓSpecIso T).hom.hom).comp
+      ((((AlgebraicGeometry.Spec.map ψ).appTop).hom).comp ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv.hom)) := by
     rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp]
     congr 1
     simp
@@ -130,9 +132,9 @@ private theorem faithfullyFlat_of_faithfullyFlat_appTop_specMap {R T : CommRingC
   exact RingHom.FaithfullyFlat.stableUnderComposition _ _
     (RingHom.FaithfullyFlat.stableUnderComposition _ _
       (RingHom.FaithfullyFlat.of_bijective
-        (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).inv)) h)
+        (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).inv)) h)
     (RingHom.FaithfullyFlat.of_bijective
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso T).hom))
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso T).hom))
 
 /-! ### The passage from geometry to algebra -/
 
@@ -153,7 +155,7 @@ definition of `A` and then at every open ideal.
 NO TAG IS ATTACHED: every ingredient is registered where it is proved, and the Stacks project
 states no lemma with this content. -/
 theorem exists_isTaut_faithfullyFlat_presentingRing_of_surjective_flat
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsAffineFormalAlgebraicSpace B S hS X)
     (hY : IsAffineFormalAlgebraicSpace B S hS Y)
@@ -161,7 +163,7 @@ theorem exists_isTaut_faithfullyFlat_presentingRing_of_surjective_flat
     (hsurj : IsSurjective B S hS f)
     (hflat : Space.HasPropertyULift.{u + 1} B S hS
       (fun _ _ a ↦ Space.HoldsOnEveryEtaleChartULift.{u + 1} B S hS
-        (@AlgebraicGeometry.Flat.{u} : MorphismProperty Scheme.{u}) a.hom) f.hom hrep)
+        (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) a.hom) f.hom hrep)
     (hXc : IsCountablyIndexed B S hS X)
     (C : Type u) (_ : CommRing C) (_ : TopologicalSpace C) (_ : IsTopologicalRing C)
     (_ : IsLinearTopology C C) (hC : IsPresentingRing B S hS C X) :
@@ -202,7 +204,7 @@ theorem exists_isTaut_faithfullyFlat_presentingRing_of_surjective_flat
     subst hKeq
     have sq' : IsPullback
         (formalSpectrumInclusion PX.quotientSystem ⟨_, hKwid⟩ ≫ PX.formalSpectrumIso.inv)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
           ((BigAffineFppf.inclusion B S hS).map (g.stageMap ⟨I, hI⟩ ⟨_, hKwid⟩ hIK)))
         f (formalSpectrumInclusion PY.quotientSystem ⟨I, hI⟩ ≫ PY.formalSpectrumIso.inv) := by
       refine sq.of_iso (Iso.refl _) PX.formalSpectrumIso.symm (Iso.refl _)
@@ -226,3 +228,4 @@ theorem exists_isTaut_faithfullyFlat_presentingRing_of_surjective_flat
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

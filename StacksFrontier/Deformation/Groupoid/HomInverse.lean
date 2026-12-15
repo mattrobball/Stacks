@@ -38,10 +38,11 @@ evaluated functor.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w
 
 /-- The inverse of an arrow `a`, read through an identification of the source and the target of
@@ -84,3 +85,4 @@ end GroupoidInFunctors
 end
 
 end Deformation
+end Stacks

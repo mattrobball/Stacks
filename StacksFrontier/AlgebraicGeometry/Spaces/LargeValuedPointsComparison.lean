@@ -61,15 +61,17 @@ site.
 * [Stacks Project, Tag 03HI](https://stacks.math.columbia.edu/tag/03HI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Field-valued points of a universe lift -/
 
@@ -279,12 +281,12 @@ theorem universallyClosedULift_whiskerRight_of_universallyClosed
     (isAlgebraicSpaceULift_comp_uliftFunctor_iff B S hS Z').mp
       (isAlgebraicSpaceULift_of_iso B S hS e.symm hZalg)
   have hclosed : IsClosedMap (pointsMapULift B S hS
-      (pullback g' q ⋙ uliftFunctor.{w})
+      (Limits.pullback g' q ⋙ uliftFunctor.{w})
       (Functor.whiskerRight (pullback.fst g' q) uliftFunctor.{w})) :=
     (isClosedMorphismULift_whiskerRight_iff.{w} B S hS (pullback.fst g' q)).mpr
       (hq Z' hZ'alg g')
   have hcomp : IsClosedMap (pointsMapULift B S hS
-      (pullback g' q ⋙ uliftFunctor.{w})
+      (Limits.pullback g' q ⋙ uliftFunctor.{w})
       (Functor.whiskerRight (pullback.fst g' q) uliftFunctor.{w} ≫ e.hom)) := by
     rw [pointsMapULift_comp]
     exact (isClosedMap_pointsMapULift_of_isIso B S hS e.hom).comp hclosed
@@ -308,3 +310,4 @@ end Topology
 end AlgebraicGeometry.Space
 
 end
+end Stacks

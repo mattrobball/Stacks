@@ -66,6 +66,7 @@ points is needed.
 * [Stacks Project, Tag 01TJ](https://stacks.math.columbia.edu/tag/01TJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Topology
@@ -73,6 +74,7 @@ open CategoryTheory Topology
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The ring map `A_a ⟶ B_{φ a}` between localizations is an isomorphism if it is bijective. -/
 private theorem isIso_ofHom_awayMap {A B : Type u} [CommRing A] [CommRing B] {φ : A →+* B}
@@ -92,8 +94,8 @@ public theorem isOpenImmersion_SpecMap_of_forall_exists_awayMap_bijective
     (hinj : Function.Injective (PrimeSpectrum.comap φ.hom))
     (h : ∀ q : PrimeSpectrum B, ∃ a : A, φ.hom a ∉ q.asIdeal ∧
       Function.Bijective (Localization.awayMap φ.hom a)) :
-    IsOpenImmersion (Spec.map φ) := by
-  refine IsOpenImmersion.of_forall_source_exists _ (fun x y hxy => hinj hxy) fun q => ?_
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map φ) := by
+  refine AlgebraicGeometry.IsOpenImmersion.of_forall_source_exists _ (fun x y hxy => hinj hxy) fun q => ?_
   obtain ⟨a, haq, hbij⟩ := h q
   have hring : (Localization.awayMap φ.hom a).comp (algebraMap A (Localization.Away a))
       = (algebraMap B (Localization.Away (φ.hom a))).comp φ.hom := by
@@ -103,16 +105,16 @@ public theorem isOpenImmersion_SpecMap_of_forall_exists_awayMap_bijective
       = CommRingCat.ofHom (algebraMap A (Localization.Away a)) ≫
         CommRingCat.ofHom (Localization.awayMap φ.hom a) :=
     CommRingCat.hom_ext (by simpa using hring.symm)
-  refine ⟨Spec (.of (Localization.Away (φ.hom a))),
-    Spec.map (CommRingCat.ofHom (algebraMap B (Localization.Away (φ.hom a)))), inferInstance,
+  refine ⟨AlgebraicGeometry.Spec (.of (Localization.Away (φ.hom a))),
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B (Localization.Away (φ.hom a)))), inferInstance,
     ?_, ?_⟩
-  · change q ∈ (Spec.map (CommRingCat.ofHom
+  · change q ∈ (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap B (Localization.Away (φ.hom a))))).opensRange
-    rw [Scheme.Hom.opensRange_localizationAway]
+    rw [AlgebraicGeometry.Scheme.Hom.opensRange_localizationAway]
     exact haq
   · have : IsIso (CommRingCat.ofHom (Localization.awayMap φ.hom a)) :=
       (RingEquiv.ofBijective _ hbij).toCommRingCatIso.isIso_hom
-    rw [← Spec.map_comp, hcat, Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, hcat, AlgebraicGeometry.Spec.map_comp]
     infer_instance
 
 /-- A morphism of affine schemes `Spec B ⟶ Spec A` is an open immersion provided the induced map
@@ -127,7 +129,7 @@ public theorem isOpenImmersion_SpecMap_of_isOpenEmbedding_comap
     (h : ∀ a : A, (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum A))
         ⊆ Set.range (PrimeSpectrum.comap φ.hom) →
       Function.Bijective (Localization.awayMap φ.hom a)) :
-    IsOpenImmersion (Spec.map φ) := by
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map φ) := by
   refine isOpenImmersion_SpecMap_of_forall_exists_awayMap_bijective φ hemb.injective fun q => ?_
   obtain ⟨-, ⟨a, rfl⟩, hmem, hsub⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open
@@ -148,9 +150,9 @@ public theorem isOpenImmersion_specMap_of_isOpen_range_comap
     (hopen : IsOpen (Set.range (PrimeSpectrum.comap φ)))
     (hbij : ∀ g : A, (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum A)) ⊆
         Set.range (PrimeSpectrum.comap φ) → Function.Bijective (Localization.awayMap φ g)) :
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom φ)) := by
-  apply IsZariskiLocalAtTarget.of_range_subset_iSup
-    (P := @IsOpenImmersion) (f := Spec.map (CommRingCat.ofHom φ))
+    AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)) := by
+  apply AlgebraicGeometry.IsZariskiLocalAtTarget.of_range_subset_iSup
+    (P := @AlgebraicGeometry.IsOpenImmersion) (f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
     (ι := {g : A // (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum A)) ⊆
         Set.range (PrimeSpectrum.comap φ)})
     (fun g => PrimeSpectrum.basicOpen g.val) ?_ ?_
@@ -160,10 +162,10 @@ public theorem isOpenImmersion_specMap_of_isOpen_range_comap
         (show PrimeSpectrum.comap φ p ∈ (⟨_, hopen⟩ : TopologicalSpace.Opens _) from ⟨p, rfl⟩)
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨g, hVsub⟩, hxV⟩
   · intro g
-    refine (MorphismProperty.arrow_mk_iso_iff @IsOpenImmersion
-      (SpecMapRestrictBasicOpenIso (CommRingCat.ofHom φ) g.val)).mpr ?_
+    refine (MorphismProperty.arrow_mk_iso_iff @AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.SpecMapRestrictBasicOpenIso (CommRingCat.ofHom φ) g.val)).mpr ?_
     have := isIso_ofHom_awayMap (hbij g.val g.property)
-    exact IsOpenImmersion.of_isIso _
+    exact AlgebraicGeometry.IsOpenImmersion.of_isIso _
 
 /-- **Stacks Project, Tag 03GU.** A quasi-finite morphism `f : Y ⟶ X` of affine schemes factors
 as `j ≫ π` with `Z` affine, `j : Y ⟶ Z` an open immersion and `π : Z ⟶ X` finite.
@@ -173,31 +175,32 @@ Quasi-compactness of `f` is not assumed: it is automatic for an affine source. -
   ega "IV 18.12.13" "affine case",
   ega "IV 8.12.6" "affine case",
   ega "III 4.4.3" "special case", sga "3 VIB 5.6.0" "(ii), special case"]
-public theorem exists_isOpenImmersion_isFinite_factorization {X Y : Scheme.{u}} (f : Y ⟶ X)
-    [IsAffine X] [IsAffine Y] [LocallyOfFiniteType f] [LocallyQuasiFinite f] :
-    ∃ (Z : Scheme.{u}) (_ : IsAffine Z) (j : Y ⟶ Z) (π : Z ⟶ X),
-      IsOpenImmersion j ∧ IsFinite π ∧ j ≫ π = f := by
+public theorem exists_isOpenImmersion_isFinite_factorization {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.LocallyQuasiFinite f] :
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (_ : AlgebraicGeometry.IsAffine Z) (j : Y ⟶ Z) (π : Z ⟶ X),
+      AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsFinite π ∧ j ≫ π = f := by
   let _ : Algebra ↑Γ(X, ⊤) ↑Γ(Y, ⊤) := f.appTop.hom.toAlgebra
   have _ : Algebra.FiniteType ↑Γ(X, ⊤) ↑Γ(Y, ⊤) :=
     RingHom.finiteType_algebraMap.mp
-      (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType).mp ‹_›)
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyOfFiniteType).mp ‹_›)
   have _ : Algebra.QuasiFinite ↑Γ(X, ⊤) ↑Γ(Y, ⊤) :=
     RingHom.quasiFinite_algebraMap.mp
-      (HasRingHomProperty.iff_of_isAffine (P := @LocallyQuasiFinite).mp ‹_›)
+      (AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @AlgebraicGeometry.LocallyQuasiFinite).mp ‹_›)
   obtain ⟨T, -, hfin, hemb, hbij⟩ :=
     quasiFinite_exists_finite_subalgebra (R := ↑Γ(X, ⊤)) (S := ↑Γ(Y, ⊤))
   let ι : CommRingCat.of T ⟶ Γ(Y, ⊤) := CommRingCat.ofHom T.val.toRingHom
   let σ : Γ(X, ⊤) ⟶ CommRingCat.of T := CommRingCat.ofHom (algebraMap ↑Γ(X, ⊤) T)
   have hστ : σ ≫ ι = f.appTop := by ext x; rfl
-  have _ : IsOpenImmersion (Spec.map ι) :=
+  have _ : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map ι) :=
     isOpenImmersion_SpecMap_of_isOpenEmbedding_comap ι hemb hbij
-  have _ : IsFinite (Spec.map σ) :=
-    (IsFinite.SpecMap_iff σ).mpr (RingHom.finite_algebraMap.mpr hfin)
-  refine ⟨Spec (CommRingCat.of T), inferInstance, Y.isoSpec.hom ≫ Spec.map ι,
-    Spec.map σ ≫ X.isoSpec.inv, inferInstance, inferInstance, ?_⟩
-  rw [Category.assoc, ← Category.assoc (Spec.map ι), ← Spec.map_comp, hστ,
-    Scheme.isoSpec_inv_naturality, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
+  have _ : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Spec.map σ) :=
+    (AlgebraicGeometry.IsFinite.SpecMap_iff σ).mpr (RingHom.finite_algebraMap.mpr hfin)
+  refine ⟨AlgebraicGeometry.Spec (CommRingCat.of T), inferInstance, Y.isoSpec.hom ≫ AlgebraicGeometry.Spec.map ι,
+    AlgebraicGeometry.Spec.map σ ≫ X.isoSpec.inv, inferInstance, inferInstance, ?_⟩
+  rw [Category.assoc, ← Category.assoc (AlgebraicGeometry.Spec.map ι), ← AlgebraicGeometry.Spec.map_comp, hστ,
+    AlgebraicGeometry.Scheme.isoSpec_inv_naturality, ← Category.assoc, Iso.hom_inv_id, Category.id_comp]
 
 end AlgebraicGeometry
 
 end
+end Stacks

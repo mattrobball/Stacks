@@ -42,11 +42,13 @@ equivalence of `R`-linear triangulated categories, the form in which Remark 0H1E
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks.ChaoticSite
 
@@ -159,7 +161,7 @@ instance constQCDerivedRestriction_linear : (constQCDerivedRestriction φ hφ hq
 /-- The equivalence `QC(B, d) ≌ QC(A, d)` given by derived restriction of scalars, the inverse of
 the equivalence of Tag 0GZF, as an equivalence of `R`-linear triangulated categories. -/
 def qcDerivedRestrictionLinearTriangulatedEquivalence :
-    LinearTriangulatedEquivalence R (QC B).FullSubcategory (QC A).FullSubcategory where
+    CategoryTheory.LinearTriangulatedEquivalence R (QC B).FullSubcategory (QC A).FullSubcategory where
   equivalence :=
     (qcDerivedExtensionEquivalence (O := Stacks.PresheafOfModules.constCommRingSheaf (C := C) R)
       φ hφ hqis).symm
@@ -179,7 +181,7 @@ theorem qcDerivedRestrictionLinearTriangulatedEquivalence_functor :
 triangulated categories**: derived extension of scalars, with derived restriction of scalars as
 quasi-inverse, the latter commuting with the translations, triangulated and `R`-linear. -/
 def qcDerivedExtensionLinearTriangulatedEquivalence :
-    LinearTriangulatedEquivalence R (QC A).FullSubcategory (QC B).FullSubcategory :=
+    CategoryTheory.LinearTriangulatedEquivalence R (QC A).FullSubcategory (QC B).FullSubcategory :=
   (qcDerivedRestrictionLinearTriangulatedEquivalence φ hφ hqis).symm
 
 /-- The underlying equivalence of `qcDerivedExtensionLinearTriangulatedEquivalence` is the
@@ -193,3 +195,4 @@ theorem qcDerivedExtensionLinearTriangulatedEquivalence_equivalence :
 end Chaotic
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

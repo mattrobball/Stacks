@@ -29,17 +29,19 @@ fundamental group is all of `π₁(X)`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace FiniteField
+open scoped _root_.FiniteField
 
 /-- **An open subgroup of the Galois group of an algebraic extension of a finite field containing
 the Frobenius is everything.** -/
 theorem eq_top_of_frobenius_mem (K L : Type*) [Field K] [Fintype K] [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (U : Subgroup Gal(L/K)) (hU : IsOpen (U : Set Gal(L/K)))
-    (hF : frobeniusAlgEquivOfAlgebraic K L ∈ U) : U = ⊤ := by
+    (hF : FiniteField.frobeniusAlgEquivOfAlgebraic K L ∈ U) : U = ⊤ := by
   classical
   refine eq_top_iff.mpr fun τ _ => ?_
   obtain ⟨E, hE, hEU⟩ := (krullTopology_mem_nhds_one_iff K L (U : Set Gal(L/K))).mp
@@ -47,14 +49,14 @@ theorem eq_top_of_frobenius_mem (K L : Type*) [Field K] [Fintype K] [Field L] [A
   have : Finite E := Module.finite_of_finite K
   have hrestr : ∀ σ : Gal(L/K), ∀ x : E, ((AlgEquiv.restrictNormalHom E σ) x : L) = σ x :=
     fun σ x => AlgEquiv.restrictNormal_commutes σ E x
-  have hfrob : AlgEquiv.restrictNormalHom E (frobeniusAlgEquivOfAlgebraic K L) =
-      frobeniusAlgEquivOfAlgebraic K E := by
+  have hfrob : AlgEquiv.restrictNormalHom E (FiniteField.frobeniusAlgEquivOfAlgebraic K L) =
+      FiniteField.frobeniusAlgEquivOfAlgebraic K E := by
     ext x
     rw [hrestr]
     simp
-  obtain ⟨m, hm⟩ := (bijective_frobeniusAlgEquivOfAlgebraic_pow K E).2
+  obtain ⟨m, hm⟩ := (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow K E).2
     (AlgEquiv.restrictNormalHom E τ)
-  set ρ := (frobeniusAlgEquivOfAlgebraic K L) ^ (m : ℕ)
+  set ρ := (FiniteField.frobeniusAlgEquivOfAlgebraic K L) ^ (m : ℕ)
   have hρ : AlgEquiv.restrictNormalHom E ρ = AlgEquiv.restrictNormalHom E τ := by
     rwa [map_pow, hfrob]
   have hfix : ρ⁻¹ * τ ∈ E.fixingSubgroup := by
@@ -70,18 +72,19 @@ theorem eq_top_of_frobenius_mem (K L : Type*) [Field K] [Fintype K] [Field L] [A
 end FiniteField
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`π₁(Spec k)` of a finite field has an element lying in no proper open subgroup**, at every
 geometric point. -/
 theorem exists_forall_openSubgroup_eq_top_spec_finite (k : Type u) [Field k] [Finite k]
-    (z : GeometricPoint (Spec (.of k))) :
-    ∃ γ : EtaleFundamentalGroup (Spec (.of k)) z,
-      ∀ U : OpenSubgroup (EtaleFundamentalGroup (Spec (.of k)) z), γ ∈ U → U = ⊤ := by
+    (z : GeometricPoint (AlgebraicGeometry.Spec (.of k))) :
+    ∃ γ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z,
+      ∀ U : OpenSubgroup (EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of k)) z), γ ∈ U → U = ⊤ := by
   classical
   have := Fintype.ofFinite k
   set Ω := AlgebraicClosure k
   let g := galoisEquivEtaleFundamentalGroup k Ω Ω
-  obtain ⟨e⟩ := nonempty_etaleFundamentalGroupContinuousMulEquiv (Spec (.of k))
+  obtain ⟨e⟩ := nonempty_etaleFundamentalGroupContinuousMulEquiv (AlgebraicGeometry.Spec (.of k))
     (algebraicClosureGeometricPoint k Ω) z
   refine ⟨e (g (FiniteField.frobeniusAlgEquivOfAlgebraic k Ω)), fun U hU => ?_⟩
   let V : Subgroup Gal(Ω/k) := (U.toSubgroup.comap e.toMonoidHom).comap g.toMonoidHom
@@ -101,26 +104,26 @@ quasi-compact quasi-separated scheme `f : X ⟶ Spec k` over a finite field whos
 an algebraic closure `k̄` is connected, there is `σ ∈ π₁(X)` such that every open subgroup of
 `π₁(X)` containing `σ` and the image of `π₁(X_k̄)` is all of `π₁(X)`. -/
 theorem exists_forall_openSubgroup_eq_top_of_finite (k kbar : Type u) [Field k] [Finite k]
-    [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+    [Field kbar] [Algebra k kbar] [IsAlgClosure k kbar] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
     [CompactSpace X] [QuasiSeparatedSpace X]
-    [ConnectedSpace ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
-    (x : GeometricPoint (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
+    [ConnectedSpace ↥(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))]
+    (x : GeometricPoint (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))) :
     letI : ConnectedSpace ↥X :=
       connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k kbar f
     ∃ σ : EtaleFundamentalGroup X (x.map (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))),
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))),
       ∀ H : OpenSubgroup (EtaleFundamentalGroup X (x.map (pullback.fst f
-          (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))),
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))),
         (etaleFundamentalGroupMap (pullback.fst f
-          (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x).toMonoidHom.range ≤ H →
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))) x).toMonoidHom.range ≤ H →
           σ ∈ H → H = ⊤ := by
   let : ConnectedSpace ↥X := connectedSpace_of_connectedSpace_pullback_specMap_algebraMap k kbar f
   obtain ⟨-, -, hrange, hsurj, hquot⟩ :=
     topologicalShortExact_etaleFundamentalGroupMap_isAlgClosure k kbar f x
   set φ := etaleFundamentalGroupMap f (x.map (pullback.fst f
-    (Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar)))))
   obtain ⟨γ, hγ⟩ := exists_forall_openSubgroup_eq_top_spec_finite k
-    ((x.map (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f)
+    ((x.map (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f)
   obtain ⟨σ, hσ⟩ := hsurj γ
   refine ⟨σ, fun H hNH hσH => ?_⟩
   rw [hrange] at hNH
@@ -133,10 +136,10 @@ theorem exists_forall_openSubgroup_eq_top_of_finite (k kbar : Type u) [Field k] 
       rw [MonoidHom.mem_ker, map_mul, map_inv, hgh, inv_mul_cancel]
     simpa using H.mul_mem hh (hNH hk)
   have hopen : IsOpen ((H.toSubgroup.map φ.toMonoidHom : Subgroup (EtaleFundamentalGroup
-      (Spec (.of k)) ((x.map (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f))) : Set (EtaleFundamentalGroup
-      (Spec (.of k)) ((x.map (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f))) := by
+      (AlgebraicGeometry.Spec (.of k)) ((x.map (pullback.fst f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f))) : Set (EtaleFundamentalGroup
+      (AlgebraicGeometry.Spec (.of k)) ((x.map (pullback.fst f
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k kbar))))).map f))) := by
     rw [← hquot.isOpen_preimage]
     change IsOpen (φ.toMonoidHom ⁻¹' _)
     rw [hpre]
@@ -151,3 +154,4 @@ theorem exists_forall_openSubgroup_eq_top_of_finite (k kbar : Type u) [Field k] 
   rwa [hpre] at h2
 
 end AlgebraicGeometry
+end Stacks

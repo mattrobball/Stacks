@@ -247,15 +247,15 @@ theorem isThickening_specialFiberToTruncation (n : ℕ) :
     (S.isThickening_specialFiberToTruncationBase n)
 
 /-- The **reduced special fibre** `(X_k)_red` of the model. -/
-abbrev specialFiberRed : Scheme.{u} := S.specialFiber.reduction
+abbrev specialFiberRed : Scheme.{u} := (AlgebraicGeometry.Scheme.reduction S.specialFiber)
 
 /-- The canonical morphism `(X_k)_red ⟶ X` from the reduced special fibre to the model. -/
 def specialFiberRedι : S.specialFiberRed ⟶ S.X :=
-  S.specialFiber.reductionι ≫ pullback.fst _ _
+  (AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ pullback.fst _ _
 
 /-- The factorisation `(X_k)_red ⟶ X_n` of `specialFiberRedι` through the `n`th truncation. -/
 def specialFiberRedToTruncation (n : ℕ) : S.specialFiberRed ⟶ S.truncation n :=
-  S.specialFiber.reductionι ≫ S.specialFiberToTruncation n
+  (AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ S.specialFiberToTruncation n
 
 /-- The composite `(X_k)_red ⟶ X_n ⟶ X` is `specialFiberRedι`. -/
 theorem specialFiberRedToTruncation_comp_truncationι (n : ℕ) :
@@ -267,14 +267,14 @@ theorem specialFiberRedToTruncation_comp_truncationι (n : ℕ) :
 thickening of the special fibre, which is a thickening of the truncation. -/
 theorem isThickening_specialFiberRedToTruncation (n : ℕ) :
     Thickenings.IsThickening (S.specialFiberRedToTruncation n) :=
-  ⟨@IsClosedImmersion.comp _ _ _ _ _ S.specialFiber.isThickening_reductionι.1
+  ⟨@IsClosedImmersion.comp _ _ _ _ _ (AlgebraicGeometry.Scheme.isThickening_reductionι S.specialFiber).1
       (S.isThickening_specialFiberToTruncation n).1,
     (S.isThickening_specialFiberToTruncation n).2.comp
-      S.specialFiber.isThickening_reductionι.2⟩
+      (AlgebraicGeometry.Scheme.isThickening_reductionι S.specialFiber).2⟩
 
 /-- The structure morphism `(X_k)_red ⟶ Spec(k)` of the reduced special fibre. -/
 def specialFiberRedToBase : S.specialFiberRed ⟶ Spec (.of S.k) :=
-  S.specialFiber.reductionι ≫ pullback.snd _ _
+  (AlgebraicGeometry.Scheme.reductionι S.specialFiber) ≫ pullback.snd _ _
 
 /-- An integer invertible in the residue field is invertible in the global functions of the
 reduced special fibre, which is a scheme over that field. -/

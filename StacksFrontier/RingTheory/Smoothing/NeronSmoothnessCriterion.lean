@@ -58,8 +58,8 @@ argument below does not need it: freeness of the cokernel already pins the rank 
 
 namespace Stacks.Smoothing
 
-open scoped TensorProduct
-open TensorProduct
+open scoped _root_.TensorProduct
+open _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 

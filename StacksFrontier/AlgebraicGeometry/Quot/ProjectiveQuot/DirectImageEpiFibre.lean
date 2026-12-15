@@ -32,16 +32,18 @@ This is the surjection `W ⊗ 𝒪_T ⟶ π_*(𝒬(m))` of the proof of Stacks 0
 * [Stacks Project, Tag 0DPA](https://stacks.math.columbia.edu/tag/0DPA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.ProjectiveQuot
+open scoped _root_.AlgebraicGeometry
 
 /-- Sections over the empty open of a sheaf of modules on a scheme form a subsingleton. -/
-theorem subsingleton_sections_bot {X : Scheme.{u}} (M : X.Modules) :
+theorem subsingleton_sections_bot {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) :
     Subsingleton (M.val.obj (op ⊥)) := by
   let F : TopCat.Sheaf AddCommGrpCat.{u} X := ⟨M.val.presheaf, M.isSheaf⟩
   exact AddCommGrpCat.isZero_iff_subsingleton.mp
@@ -50,10 +52,10 @@ theorem subsingleton_sections_bot {X : Scheme.{u}} (M : X.Modules) :
 
 /-- **On the spectrum of a field a direct image is onto as soon as it is on global sections**:
 the only opens of `Spec k` are `∅`, where there is nothing to hit, and `Spec k` itself. -/
-theorem epi_pushforward_of_surjective_app_top (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) {M N : X.Modules} (φ : M ⟶ N)
-    (hφ : Function.Surjective (φ.app ⊤)) : Epi ((Scheme.Modules.pushforward f).map φ) := by
-  have : Subsingleton (Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
+theorem epi_pushforward_of_surjective_app_top (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) {M N : X.Modules} (φ : M ⟶ N)
+    (hφ : Function.Surjective (φ.app ⊤)) : Epi ((AlgebraicGeometry.Scheme.Modules.pushforward f).map φ) := by
+  have : Subsingleton (AlgebraicGeometry.Spec (.of k)) := inferInstanceAs (Subsingleton (PrimeSpectrum k))
   refine Scheme.epi_of_surjective_of_isAffineOpen _ fun U _ => ?_
   by_cases hU : U = ⊤
   · subst hU
@@ -67,11 +69,11 @@ theorem epi_pushforward_of_surjective_app_top (k : Type u) [Field k] {X : Scheme
       simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
       rwa [Subsingleton.elim y x]
     subst hbot
-    have := subsingleton_sections_bot ((Scheme.Modules.pushforward f).obj N)
+    have := subsingleton_sections_bot ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj N)
     exact fun y => ⟨0, Subsingleton.elim _ _⟩
 
 /-- Surjectivity on sections over an open passes to a composite. -/
-theorem surjective_app_comp {X : Scheme.{u}} {A B C : X.Modules} (a : A ⟶ B) (b : B ⟶ C)
+theorem surjective_app_comp {X : AlgebraicGeometry.Scheme.{u}} {A B C : X.Modules} (a : A ⟶ B) (b : B ⟶ C)
     (U : X.Opens) (ha : Function.Surjective (a.app U)) (hb : Function.Surjective (b.app U)) :
     Function.Surjective ((a ≫ b).app U) := by
   intro z
@@ -80,7 +82,7 @@ theorem surjective_app_comp {X : Scheme.{u}} {A B C : X.Modules} (a : A ⟶ B) (
   exact ⟨x, rfl⟩
 
 /-- Surjectivity on sections over an open passes to the second factor of a composite. -/
-theorem surjective_app_of_comp {X : Scheme.{u}} {A B C : X.Modules} (a : A ⟶ B) (b : B ⟶ C)
+theorem surjective_app_of_comp {X : AlgebraicGeometry.Scheme.{u}} {A B C : X.Modules} (a : A ⟶ B) (b : B ⟶ C)
     (U : X.Opens) (h : Function.Surjective ((a ≫ b).app U)) :
     Function.Surjective (b.app U) := by
   intro z
@@ -88,14 +90,14 @@ theorem surjective_app_of_comp {X : Scheme.{u}} {A B C : X.Modules} (a : A ⟶ B
   exact ⟨a.app U x, rfl⟩
 
 /-- An isomorphism of modules is bijective on sections. -/
-theorem surjective_app_of_isIso {X : Scheme.{u}} {A B : X.Modules} (a : A ⟶ B) [IsIso a]
+theorem surjective_app_of_isIso {X : AlgebraicGeometry.Scheme.{u}} {A B : X.Modules} (a : A ⟶ B) [IsIso a]
     (U : X.Opens) : Function.Surjective (a.app U) :=
   (ConcreteCategory.bijective_of_isIso (a.app U)).2
 
 variable {n r : ℕ}
 
 /-- The twist of a morphism is the twist functor applied to it. -/
-theorem twistMap_eq_twistFunctor_map {T : Scheme.{u}} (d : ℤ)
+theorem twistMap_eq_twistFunctor_map {T : AlgebraicGeometry.Scheme.{u}} (d : ℤ)
     {F G : (projectiveSpaceOver n T).Modules} (φ : F ⟶ G) :
     twistMap d φ = (twistFunctor n T d).map φ :=
   (congrArg (fun x => ((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -111,11 +113,11 @@ variable {P : Polynomial ℚ}
 /-- **The fibre map on sections is onto.** For `K ∈ Quot^P(T)`, `m = regularityIndex n r P`
 and `t ∈ T`, the map `Γ(ℙⁿ_{κ(t)}, 𝒪^{⊕ r}(m)) ⟶ Γ(ℙⁿ_{κ(t)}, 𝒬_t(m))`, read on the pullbacks
 of the twists along `ℙⁿ_{κ(t)} ⟶ ℙⁿ_T`, is onto; so is its direct image to `Spec κ(t)`. -/
-theorem epi_pushforward_pullback_fibreMap_twistMap_quotientπ {T : Scheme.{u}}
+theorem epi_pushforward_pullback_fibreMap_twistMap_quotientπ {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) (t : T) :
-    Epi ((Scheme.Modules.pushforward
-      (projectiveSpaceOver n (Spec (T.residueField t)) ↘ Spec (T.residueField t))).map
-        ((Scheme.Modules.pullback (fibreMap n t)).map
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward
+      (projectiveSpaceOver n (AlgebraicGeometry.Spec (T.residueField t)) ↘ AlgebraicGeometry.Spec (T.residueField t))).map
+        ((AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).map
           (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K)))) := by
   obtain ⟨hcoh, hval⟩ := hK.2 t
   let q : freeModules (T.residueField t) n r ⟶ fibre t (quotient K) :=
@@ -123,15 +125,15 @@ theorem epi_pushforward_pullback_fibreMap_twistMap_quotientπ {T : Scheme.{u}}
   have : Epi q := inferInstanceAs (Epi (baseChangeQuotientMap (T.fromSpecResidueField t) K))
   obtain ⟨-, -, -, hsurj, -⟩ := regularityIndex_spec n r P (T.residueField t)
     (fibre t (quotient K)) q hval
-  let f := projectiveSpaceOverRing n (.of (T.residueField t)) ↘ Spec (.of (T.residueField t))
+  let f := projectiveSpaceOverRing n (.of (T.residueField t)) ↘ AlgebraicGeometry.Spec (.of (T.residueField t))
   -- the pulled-back quotient map is the free-module identification followed by `q`
-  have hpb : (Scheme.Modules.pullback (fibreMap n t)).map (quotientπ K) =
+  have hpb : (AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).map (quotientπ K) =
       (freeModulePullbackIso n r (T.fromSpecResidueField t)).hom ≫ q := by
     change _ = _ ≫ (freeModulePullbackIso n r (T.fromSpecResidueField t)).inv ≫ _
     rw [Iso.hom_inv_id_assoc]
   have h₁ : Function.Surjective
       ((twistMap (regularityIndex.{u} n r P : ℤ)
-        ((Scheme.Modules.pullback (fibreMap n t)).map (quotientπ K))).app ⊤) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback (fibreMap n t)).map (quotientπ K))).app ⊤) := by
     rw [hpb, twistMap_eq_twistFunctor_map, Functor.map_comp]
     -- surjectivity of `Γ(q(m))`
     refine surjective_app_comp _ _ _ (surjective_app_of_isIso _ _) fun z => ?_
@@ -153,9 +155,9 @@ theorem epi_pushforward_pullback_fibreMap_twistMap_quotientπ {T : Scheme.{u}}
 
 /-- **`π_*(q(m)) : π_*(𝒪^{⊕ r}(m)) ⟶ π_*(𝒬(m))` is surjective** for `K ∈ Quot^P(T)` and
 `m = regularityIndex n r P`. -/
-theorem epi_pushforward_twistMap_quotientπ {T : Scheme.{u}}
+theorem epi_pushforward_twistMap_quotientπ {T : AlgebraicGeometry.Scheme.{u}}
     {K : Subobject (freeModule n r T)} (hK : K ∈ hilbertFamilies n r P T) :
-    Epi ((Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
+    Epi ((AlgebraicGeometry.Scheme.Modules.pushforward (projectiveSpaceOver n T ↘ T)).map
       (twistMap (regularityIndex.{u} n r P : ℤ) (quotientπ K))) :=
   epi_pushforward_twistMap_quotientπ_of_fibres hK
     (fun t => isIso_baseChangeNatTrans_twist_freeModule n r (T.fromSpecResidueField t) _)
@@ -164,3 +166,4 @@ theorem epi_pushforward_twistMap_quotientπ {T : Scheme.{u}}
 end AlgebraicGeometry.ProjectiveQuot
 
 end
+end Stacks

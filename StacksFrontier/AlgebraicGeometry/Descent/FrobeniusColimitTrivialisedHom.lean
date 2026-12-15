@@ -32,20 +32,22 @@ the category of finite locally free modules, over the members of some open cover
 * [Stacks Project, Tag 0EVH](https://stacks.math.columbia.edu/tag/0EVH)
 * [Stacks Project, Tag 0EXE](https://stacks.math.columbia.edu/tag/0EXE)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open Stacks.Frobenius Stacks.AlmostBlowUp TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open Stacks.Frobenius Stacks.AlmostBlowUp _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 /-- A free `colim_F 𝒪_X`-module on a finite index type is finite locally free, in the sense of
 `AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree`. -/
-theorem isFiniteLocallyFreeFrobeniusColimitFree {X : Scheme.{u}}
+theorem isFiniteLocallyFreeFrobeniusColimitFree {X : AlgebraicGeometry.Scheme.{u}}
     (hX : IsInCharacteristic X p) (I : Type u) [Finite I] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (_root_.SheafOfModules.free (R := frobeniusColimitRingSheaf X p hX) I) := by
@@ -56,7 +58,7 @@ theorem isFiniteLocallyFreeFrobeniusColimitFree {X : Scheme.{u}}
 /-- A finite locally free module over `colim_F 𝒪_X` is carried to a free object of
 `AlgebraicGeometry.frobeniusColimitVectorBundles` by the transition functor of each member of some
 open cover of `X`. -/
-theorem exists_cover_free_frobeniusColimitVectorBundlesPullback (X : Scheme.{u})
+theorem exists_cover_free_frobeniusColimitVectorBundlesPullback (X : AlgebraicGeometry.Scheme.{u})
     (hX : IsInCharacteristic X p) (M : frobeniusColimitVectorBundles X p hX) :
     ∃ (J : Type u) (W : J → X.Opens) (K : J → Type u) (hKfin : ∀ i, Finite (K i)),
       (⨆ i, W i = ⊤) ∧ ∀ i, Nonempty
@@ -71,7 +73,7 @@ theorem exists_cover_free_frobeniusColimitVectorBundlesPullback (X : Scheme.{u})
 
 /-- For every finite index type `I` there is a finite locally free module over `colim_F 𝒪_X`
 isomorphic to the free module on `I`. -/
-theorem exists_iso_free_frobeniusColimitVectorBundles {X : Scheme.{u}}
+theorem exists_iso_free_frobeniusColimitVectorBundles {X : AlgebraicGeometry.Scheme.{u}}
     (hX : IsInCharacteristic X p) (I : Type u) [Finite I] :
     ∃ M : frobeniusColimitVectorBundles X p hX, Nonempty
       (M ≅ ⟨_root_.SheafOfModules.free I, isFiniteLocallyFreeFrobeniusColimitFree p hX I⟩) :=
@@ -79,7 +81,7 @@ theorem exists_iso_free_frobeniusColimitVectorBundles {X : Scheme.{u}}
 
 section Square
 
-variable {X X' Z E : Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
+variable {X X' Z E : AlgebraicGeometry.Scheme.{u}} (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
   (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
   (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p)
   (I L : Type u) [Finite L]
@@ -126,7 +128,7 @@ attached to a ring `A`, two elements of it, and a prime `p` which vanishes in `A
 theorem isPullback_squareComparison_homSquare_trivialised_twoGenerator (hp : p.Prime)
     (A : Type u) [CommRing A] (f₁ f₂ : A) (hpA : (p : A) = 0)
     (I L : Type u) [Finite I] [Finite L]
-    (M N : frobeniusColimitVectorBundles (Spec (.of A)) p (isInCharacteristic_spec A p hpA))
+    (M N : frobeniusColimitVectorBundles (AlgebraicGeometry.Spec (.of A)) p (isInCharacteristic_spec A p hpA))
     (eM : M ≅ ⟨_root_.SheafOfModules.free I,
       isFiniteLocallyFreeFrobeniusColimitFree p (isInCharacteristic_spec A p hpA) I⟩)
     (eN : N ≅ ⟨_root_.SheafOfModules.free L,
@@ -185,3 +187,4 @@ theorem isPullback_squareComparison_homSquare_trivialised_twoGenerator (hp : p.P
 end AlgebraicGeometry
 
 end
+end Stacks

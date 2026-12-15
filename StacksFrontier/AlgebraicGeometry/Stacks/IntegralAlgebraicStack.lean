@@ -38,15 +38,17 @@ includes nonemptiness.
 * [Stacks Project, Tag 04YG](https://stacks.math.columbia.edu/tag/04YG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inertia `I_𝒳` of an algebraic stack `𝒳` over `S`, as an object of the 2-category of
 algebraic stacks over `S`: the inertia of the underlying category fibred in groupoids. -/
@@ -61,7 +63,7 @@ def inertiaProjectionAlgebraicStacks (𝒳 : AlgebraicStacks.{u, w} B S hS) :
     inertiaAlgebraicStack B S hS 𝒳 ⟶ 𝒳 :=
   Bicategory.InducedBicategory.mkHom
     (Bicategory.InducedBicategory.mkHom
-      (RelativeInertia.basedProjection
+      (CategoryTheory.RelativeInertia.basedProjection
         (𝒴 := BasedCategory.ofFunctor (𝟭 (BigFppfOver B S hS)))
         ⟨𝒳.val.val.p, Functor.comp_id 𝒳.val.val.p⟩))
 
@@ -78,3 +80,4 @@ abbrev IsIntegral (𝒳 : AlgebraicStacks.{u, w} B S hS) : Prop :=
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

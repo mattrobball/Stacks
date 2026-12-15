@@ -88,7 +88,7 @@ forward clause is the source's own statement.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Ample Stacks.AmpleTheory
 
 universe u
@@ -123,7 +123,7 @@ exactly the difference between the two tags on this side of the biconditional. -
 theorem isAmple_modulePullback [IsClosedImmersion i] (_hi : IsHomeomorph i.base)
     (hL : IsAmple X L) :
     IsAmple Z ((modulePullback i.toLRSHom.toShHom).obj L) := by
-  have : IsQuasiAffineHom i := by
+  have : AlgebraicGeometry.IsQuasiAffineHom i := by
     refine ⟨fun U hU => ?_⟩
     have : IsAffine (i ⁻¹ᵁ U).toScheme := hU.preimage i
     infer_instance

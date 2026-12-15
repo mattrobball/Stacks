@@ -35,11 +35,13 @@ whence `P` is K-projective by `CochainComplex.isKProjective_of_projective`, and 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe w v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {A : Type u} [Category.{v} A] [Abelian A]
 
@@ -58,3 +60,4 @@ theorem Qh_map_bijective_of_projective_of_minus [HasDerivedCategory.{w} A]
   exact CochainComplex.IsKProjective.Qh_map_bijective P K
 
 end CochainComplex
+end Stacks

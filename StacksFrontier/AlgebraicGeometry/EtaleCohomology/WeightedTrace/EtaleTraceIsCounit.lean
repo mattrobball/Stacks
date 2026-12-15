@@ -69,15 +69,17 @@ comparisons `AlgebraicGeometry.SmallEtale.abelianExtensionByZeroIsoFShriek` (Sta
 * [Stacks Project, Tag 0F3D](https://stacks.math.columbia.edu/tag/0F3D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-- **The adjunction `j_! ⊣ j^{-1}` for an étale `j`,** with `j_!` the direct image with compact
 support of Stacks 0F6R and `j^{-1}` the sheaf pullback along base change. It is the
@@ -303,3 +305,4 @@ end Identification
 end AlgebraicGeometry
 
 end
+end Stacks

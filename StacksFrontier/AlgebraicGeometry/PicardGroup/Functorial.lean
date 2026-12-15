@@ -45,7 +45,7 @@ homomorphism is `Units.map` of it.
 universe v₁ u₁ v₂ u₂ w
 
 open CategoryTheory MonoidalCategory Stacks.SheafOfModules.TensorSheafification
-open AlgebraicGeometry.SheafOfModules
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 namespace Stacks.SheafPicardGroup
 

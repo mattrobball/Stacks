@@ -23,6 +23,7 @@ that ring's universe, and the way to state it in an arbitrary universe is to tak
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-- **The lift of a Noetherian semiring to a larger universe is Noetherian.** Transport of
@@ -30,3 +31,4 @@ universe u v
 instance ULift.isNoetherianRing {R : Type u} [Semiring R] [IsNoetherianRing R] :
     IsNoetherianRing (ULift.{v, u} R) :=
   isNoetherianRing_of_ringEquiv R ULift.ringEquiv.symm
+end Stacks

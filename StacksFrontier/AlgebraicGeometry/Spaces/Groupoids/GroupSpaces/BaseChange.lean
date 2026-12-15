@@ -75,9 +75,10 @@ site, which is
 * [Stacks Project, Tag 043I](https://stacks.math.columbia.edu/tag/043I)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped CategoryTheory.MonObj
 
 universe w v u
@@ -206,7 +207,7 @@ variable (𝒞 : BigFppfSite.{u}) (S : Scheme.{u}) (hS : 𝒞.Contains S)
 /-- The spectrum of the integers belongs to every big fppf site: its cardinality is countable
 and the size cutoff of a big fppf site is uncountable. -/
 theorem contains_specULiftZ : 𝒞.Contains (Spec (.of (ULift.{u} ℤ))) := by
-  change (Spec (.of (ULift.{u} ℤ))).size < 𝒞.cutoff
+  change (AlgebraicGeometry.Scheme.size (Spec (.of (ULift.{u} ℤ)))) < 𝒞.cutoff
   rw [Scheme.size_Spec]
   simpa using 𝒞.aleph0_lt_cutoff
 
@@ -286,8 +287,8 @@ noncomputable def GroupAlgebraicSpace.pointsMulEquiv
     (b : yoneda.obj T ⟶ B) :
     ((Over.mk b : Over B) ⟶ Over.mk (prod.fst : B ⨯ (F ⋙ forget GrpCat) ⟶ B)) ≃*
       F.obj (Opposite.op T) :=
-  (overProdFstHomMulEquiv B (F ⋙ forget GrpCat) (Over.mk b)).trans
-    (yonedaHomMulEquiv F T)
+  (CategoryTheory.overProdFstHomMulEquiv B (F ⋙ forget GrpCat) (Over.mk b)).trans
+    (CategoryTheory.yonedaHomMulEquiv F T)
 
 /-- `AlgebraicGeometry.Space.GroupAlgebraicSpace.pointsMulEquiv` reads a point as the section
 obtained from the second projection of the fibre product.  This pins the isomorphism down, so
@@ -428,3 +429,4 @@ end GroupSchemeInSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

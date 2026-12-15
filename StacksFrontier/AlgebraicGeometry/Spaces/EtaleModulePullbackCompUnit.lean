@@ -115,59 +115,59 @@ theorem Stacks.eq_atType {α : Sort u} {a b : α} (e : a = b) : a = b := e
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {A C D : AlgebraicSpaces B S hS}
-variable (h : D ⟶ A) (g : A ⟶ C) (hh : IsEtale B S hS h.hom) (hg : IsEtale B S hS g.hom)
-    (hhg : IsEtale B S hS (h ≫ g).hom)
-variable (M : Modules.{u, u} B S hS C.obj C.property)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {A C D : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+variable (h : D ⟶ A) (g : A ⟶ C) (hh : Stacks.AlgebraicGeometry.Space.IsEtale B S hS h.hom) (hg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS g.hom)
+    (hhg : Stacks.AlgebraicGeometry.Space.IsEtale B S hS (h ≫ g).hom)
+variable (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS C.obj C.property)
 
 /-! ### Components of the comparison of direct images of sheaves of sets -/
 
 /-- The component of `smallToposMorphismTypeU_comp h g` at the sheaf of sets underlying the
 iterated étale restriction of `M` along `g` and then `h`, spelled with `Sheaf.moduleSheafFunctor`,
 is its component at the same sheaf spelled with `moduleSetSheaf`. -/
-theorem smallToposMorphismTypeU_comp_hom_app_moduleSetSheaf :
-    (smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D)).obj
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) =
-      (smallToposMorphismTypeU_comp B S hS h g).hom.app
-        (moduleSetSheaf B S hS D
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_moduleSetSheaf :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D)).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS D
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) := rfl
 
 /-- The component of `smallToposMorphismTypeU_comp h g` at the sheaf of sets underlying the
 iterated étale restriction of `M` along `g` and then `h` is its component at the étale restriction
 along `h` of the sheaf of sets underlying the restriction of `M` along `g`. -/
-theorem smallToposMorphismTypeU_comp_hom_app_setRestriction :
-    (smallToposMorphismTypeU_comp B S hS h g).hom.app
-        (moduleSetSheaf B S hS D
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) =
-      (smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((smallEtaleSetRestriction B S hS h hh).obj
-          (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M))) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_setRestriction :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS D
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) := rfl
 
 /-- The component of `smallToposMorphismTypeU_comp h g` at the étale restriction along `h` of the
 sheaf of sets underlying the restriction of `M` along `g` is its component at the iterated étale
 restriction, along `g` and then `h`, of the sheaf of sets underlying `M`. -/
-theorem smallToposMorphismTypeU_comp_hom_app_setRestriction_comp :
-    (smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((smallEtaleSetRestriction B S hS h hh).obj
-          (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M))) =
-      (smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((smallEtaleSetRestriction B S hS h hh).obj
-          ((smallEtaleSetRestriction B S hS g hg).obj (moduleSetSheaf B S hS C M))) := rfl
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_setRestriction_comp :
+    (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) =
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))) := rfl
 
 /-! ### Units of étale restriction of modules along a composite -/
 
 /-- The component at `M` of `etaleModulePullbackComp`, comparing iterated étale restriction along
 `g` and then `h` with étale restriction along `h ≫ g`, is the identity. -/
-theorem etaleModulePullbackComp_hom_app_eq_id :
-    (etaleModulePullbackComp B S hS h g hh hg hhg).hom.app M =
-      (show (etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M) ⟶
-          (etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M from 𝟙 _) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp_hom_app_eq_id :
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp B S hS h g hh hg hhg).hom.app M =
+      (show (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M) ⟶
+          (Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M from 𝟙 _) :=
   rfl
 
 set_option maxHeartbeats 400000 in
@@ -175,427 +175,427 @@ set_option maxHeartbeats 400000 in
 -- once in the statement and once as the proof, which exceeds the default limit.
 /-- The direct image along `h ≫ g` of the component at `M` of `etaleModulePullbackComp` is the
 identity. -/
-theorem modulePushforward_map_etaleModulePullbackComp_hom_app :
-    type_of% ((congrArg (modulePushforward B S hS (h ≫ g)).map
-        (etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M)).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforward_map_etaleModulePullbackComp_hom_app :
+    type_of% ((congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).map
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M)).trans
       (CategoryTheory.Functor.map_id _ _)) :=
-  ((congrArg (modulePushforward B S hS (h ≫ g)).map
-       (etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M)).trans
+  ((congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).map
+       (Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M)).trans
      (CategoryTheory.Functor.map_id _ _) :)
 
 /-- The morphism of sheaves of sets underlying the direct image along `g` of the unit of étale
 restriction of modules along `h`, at the restriction of `M` along `g`, is the direct image along
 `g` of the corresponding morphism of sheaves of sets given by
 `moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app`. -/
-theorem moduleSheafFunctor_map_modulePushforward_unit_app :
-    type_of% ((moduleSheafFunctor_map_modulePushforward_map B S hS g
-        ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M))).trans
-      (congrArg (smallEtaleDirectImage B S hS g).map
-        (moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app B S hS h hh
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) :=
-  ((moduleSheafFunctor_map_modulePushforward_map B S hS g
-       ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-         ((etaleModulePullback.{u, u} B S hS g hg).obj M))).trans
-     (congrArg (smallEtaleDirectImage B S hS g).map
-       (moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app B S hS h hh
-         ((etaleModulePullback.{u, u} B S hS g hg).obj M))) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_unit_app :
+    type_of% ((Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_map B S hS g
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).trans
+      (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+        (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app B S hS h hh
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) :=
+  ((Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_map B S hS g
+       ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).trans
+     (congrArg (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+       (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_etaleModulePullbackAdjunction_unit_app B S hS h hh
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) :)
 
 /-- The unit at `M` of the composite of the étale restriction adjunctions along `g` and `h`,
 transported along `modulePushforwardCompIso h g`, is the unit along `g`, followed by the direct
 image along `g` of the unit along `h`, followed by the component of
 `modulePushforwardCompIso h g`. -/
-theorem etaleModulePullbackCompInner_unit_app :
-    (((etaleModulePullbackAdjunction B S hS g hg).comp
-          (etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
-            (modulePushforwardCompIso B S hS h g)).unit.app M =
-      (etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
-        (modulePushforward B S hS g).map
-          ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
-        (modulePushforwardCompIso B S hS h g).hom.app
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M)) :=
-  Adjunction.comp_ofNatIsoRight_unit_app (etaleModulePullbackAdjunction B S hS g hg)
-    (etaleModulePullbackAdjunction B S hS h hh) (modulePushforwardCompIso B S hS h g) M
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompInner_unit_app :
+    (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).comp
+          (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
+            (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g)).unit.app M =
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)) :=
+  Stacks.CategoryTheory.Adjunction.comp_ofNatIsoRight_unit_app (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg)
+    (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh) (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g) M
 
 /-- At the sheaf of sets underlying `M`, the unit of étale restriction of sheaves of sets along
 `g`, followed by the direct image along `g` of the unit along `h`, followed by the component of
 `smallToposMorphismTypeU_comp h g`, is the unit of étale restriction along `h ≫ g`. -/
-theorem smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf :
-    (smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-          (moduleSetSheaf B S hS C M) ≫
-        (smallEtaleDirectImage B S hS g).map
-          ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-            (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
-        (smallToposMorphismTypeU_comp B S hS h g).hom.app
-          ((smallEtaleSetRestriction B S hS h hh).obj
-            ((smallEtaleSetRestriction B S hS g hg).obj (moduleSetSheaf B S hS C M))) =
-      (smallEtaleSetRestrictionAdjunction B S hS (h ≫ g) hhg).unit.app
-        (moduleSetSheaf B S hS C M) :=
-  smallEtaleSetRestrictionAdjunction_unit_comp_app B S hS h g hh hg hhg
-    (moduleSetSheaf B S hS C M)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf :
+    (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M) ≫
+        (Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+            (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))) =
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS (h ≫ g) hhg).unit.app
+        (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M) :=
+  Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app B S hS h g hh hg hhg
+    (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)
 
 /-! ### Values on sections -/
 
-variable (W : (SmallEtale B S hS C.obj)ᵒᵖ)
+variable (W : (Stacks.AlgebraicGeometry.Space.SmallEtale B S hS C.obj)ᵒᵖ)
 
 /-- On a section `z` over `W`, the direct image along `g` of the unit of étale restriction of
 modules along `h` takes the value of the morphism of sheaves of sets of
 `moduleSheafFunctor_map_modulePushforward_unit_app`. -/
-theorem moduleSheafFunctor_map_modulePushforward_unit_val_app (z : ((modulePushforward B S hS g).obj
-    ((etaleModulePullback.{u, u} B S hS g hg).obj M)).val.obj W) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_unit_val_app (z : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).obj
+    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)).val.obj W) :
     type_of% ((moduleSheafFunctor_map_hom_app
-        ((modulePushforward B S hS g).map
-          ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W z).symm.trans
-      (Sheaf.hom_app_congr
-        (moduleSheafFunctor_map_modulePushforward_unit_app B S hS h g hh hg M) W z)) :=
+        ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W z).symm.trans
+      (Stacks.CategoryTheory.Sheaf.hom_app_congr
+        (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_unit_app B S hS h g hh hg M) W z)) :=
   ((moduleSheafFunctor_map_hom_app
-       ((modulePushforward B S hS g).map
-         ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-           ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W z).symm.trans
-     (Sheaf.hom_app_congr
-       (moduleSheafFunctor_map_modulePushforward_unit_app B S hS h g hh hg M) W z) :)
+       ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+           ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W z).symm.trans
+     (Stacks.CategoryTheory.Sheaf.hom_app_congr
+       (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_unit_app B S hS h g hh hg M) W z) :)
 
 /-- On a section `v` over `W`, the component of `modulePushforwardCompIso h g` at the iterated
 étale restriction of `M` takes the value of the morphism of sheaves of sets underlying the
 corresponding component of `Functor.compIsoCongr` applied to `pushforwardModulesCompAt h g`. -/
-theorem modulePushforwardCompIso_hom_app_val_app_compIsoCongr
-    (v : ((modulePushforward B S hS h ⋙ modulePushforward B S hS g).obj
-      ((etaleModulePullback.{u, u} B S hS h hh).obj
-        ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.obj W) :
-    ((modulePushforwardCompIso B S hS h g).hom.app
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app W v =
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS C)).map
-        ((CategoryTheory.Functor.compIsoCongr
-          (pushforwardModules_eq_modulePushforward B S hS h)
-          (pushforwardModules_eq_modulePushforward B S hS g)
-          (pushforwardModules_eq_modulePushforward B S hS (h ≫ g))
-          (pushforwardModulesCompAt B S hS h g)).hom.app
-            ((etaleModulePullback.{u, u} B S hS h hh).obj
-              ((etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W v :=
-  (modulesHom_val_app_congr (modulePushforwardCompIso_hom_app_eq B S hS h g
-        ((etaleModulePullback.{u, u} B S hS h hh).obj
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W v).trans
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app_compIsoCongr
+    (v : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h ⋙ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).obj
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.obj W) :
+    ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.app W v =
+      ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS C)).map
+        ((Stacks.CategoryTheory.Functor.compIsoCongr
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS h)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS g)
+          (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (h ≫ g))
+          (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS h g)).hom.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W v :=
+  (Stacks.AlgebraicGeometry.Space.modulesHom_val_app_congr (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_eq B S hS h g
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W v).trans
     (moduleSheafFunctor_map_hom_app _ W v).symm
 
 /-- On a section `v` over `W`, the morphism of sheaves of sets underlying the component of
 `Functor.compIsoCongr` applied to `pushforwardModulesCompAt h g`, at the iterated étale restriction
 of `M`, agrees with the component of `smallToposMorphismTypeU_comp h g` at its underlying sheaf of
 sets. -/
-theorem moduleSheafFunctor_map_compIsoCongr_hom_app_apply
-    (v : ((modulePushforward B S hS h ⋙ modulePushforward B S hS g).obj
-      ((etaleModulePullback.{u, u} B S hS h hh).obj
-        ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.obj W) :
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS C)).map
-          ((CategoryTheory.Functor.compIsoCongr
-            (pushforwardModules_eq_modulePushforward B S hS h)
-            (pushforwardModules_eq_modulePushforward B S hS g)
-            (pushforwardModules_eq_modulePushforward B S hS (h ≫ g))
-            (pushforwardModulesCompAt B S hS h g)).hom.app
-              ((etaleModulePullback.{u, u} B S hS h hh).obj
-                ((etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W v =
-      ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS D)).obj
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W v :=
-  Sheaf.hom_app_congr (moduleSheafFunctor_map_compIsoCongr_hom_app B S hS h g
-    ((etaleModulePullback.{u, u} B S hS h hh).obj
-      ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W v
+theorem _root_.Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app_apply
+    (v : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h ⋙ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).obj
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.obj W) :
+    ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS C)).map
+          ((Stacks.CategoryTheory.Functor.compIsoCongr
+            (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS h)
+            (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS g)
+            (Stacks.AlgebraicGeometry.Space.pushforwardModules_eq_modulePushforward B S hS (h ≫ g))
+            (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompAt B S hS h g)).hom.app
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+                ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W v =
+      ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.CategoryTheory.Sheaf.moduleSheafFunctor (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS D)).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W v :=
+  Stacks.CategoryTheory.Sheaf.hom_app_congr (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app B S hS h g
+    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W v
 
 /-- On a section `s` of `M` over `W`, the composite of
 `smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf` takes the value of the unit of
 étale restriction of modules along `h ≫ g`. -/
-theorem smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app (s : M.val.obj W) :
-    type_of% ((Sheaf.hom_app_congr
-        (smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf B S hS h g hh hg hhg M)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app (s : M.val.obj W) :
+    type_of% ((Stacks.CategoryTheory.Sheaf.hom_app_congr
+        (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf B S hS h g hh hg hhg M)
         W s).trans
-      (Stacks.eq_atType (α := ((smallToposMorphismTypeU B S hS (h ≫ g)).pushforward.obj
-            ((smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
-              (moduleSetSheaf B S hS C M))).obj.obj W)
-        (Stacks.eq_atType (α := ((smallEtaleDirectImage B S hS (h ≫ g)).obj
-              ((smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
-                (moduleSetSheaf B S hS C M))).obj.obj W)
-          (Stacks.eq_atType (α := ((smallEtaleDirectImage B S hS (h ≫ g)).obj
-                (moduleSetSheaf B S hS D
-                  ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M))).obj.obj W)
-            (etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction
+      (Stacks.eq_atType (α := ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (h ≫ g)).pushforward.obj
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
+              (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))).obj.obj W)
+        (Stacks.eq_atType (α := ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS (h ≫ g)).obj
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
+                (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))).obj.obj W)
+          (Stacks.eq_atType (α := ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS (h ≫ g)).obj
+                (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS D
+                  ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M))).obj.obj W)
+            (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction
               B S hS (h ≫ g) hhg M W s).symm)))) :=
-  ((Sheaf.hom_app_congr
-       (smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf B S hS h g hh hg hhg M)
+  ((Stacks.CategoryTheory.Sheaf.hom_app_congr
+       (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf B S hS h g hh hg hhg M)
        W s).trans
-     (Stacks.eq_atType (α := ((smallToposMorphismTypeU B S hS (h ≫ g)).pushforward.obj
-           ((smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
-             (moduleSetSheaf B S hS C M))).obj.obj W)
-       (Stacks.eq_atType (α := ((smallEtaleDirectImage B S hS (h ≫ g)).obj
-             ((smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
-               (moduleSetSheaf B S hS C M))).obj.obj W)
-         (Stacks.eq_atType (α := ((smallEtaleDirectImage B S hS (h ≫ g)).obj
-               (moduleSetSheaf B S hS D
-                 ((etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M))).obj.obj W)
-           (etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction
+     (Stacks.eq_atType (α := ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU B S hS (h ≫ g)).pushforward.obj
+           ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
+             (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))).obj.obj W)
+       (Stacks.eq_atType (α := ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS (h ≫ g)).obj
+             ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS (h ≫ g) hhg).obj
+               (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))).obj.obj W)
+         (Stacks.eq_atType (α := ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS (h ≫ g)).obj
+               (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS D
+                 ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS (h ≫ g) hhg).obj M))).obj.obj W)
+           (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction
              B S hS (h ≫ g) hhg M W s).symm))) :)
 
 /-- On a section `s` of `M` over `W`, the three factors of
 `smallEtaleSetRestrictionAdjunction_unit_comp_app_moduleSetSheaf`, applied one after another, take
 `s` to the value of the unit of étale restriction of modules along `h ≫ g`. -/
-theorem smallEtaleSetRestrictionAdjunction_unit_comp_val_app (s : M.val.obj W) :
-    type_of% (((Sheaf.comp_hom_app_apply
-          ((smallEtaleDirectImage B S hS g).map
-            ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-              (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M))))
-          ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-            ((smallEtaleSetRestriction B S hS h hh).obj
-              ((smallEtaleSetRestriction B S hS g hg).obj (moduleSetSheaf B S hS C M)))) W
-          (((smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-            (moduleSetSheaf B S hS C M)).hom.app W s)).symm.trans
-        (Sheaf.comp_hom_app_apply
-            ((smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-              (moduleSetSheaf B S hS C M))
-            ((smallEtaleDirectImage B S hS g).map
-                ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-                  (moduleSetSheaf B S hS A
-                    ((etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
-              (smallToposMorphismTypeU_comp B S hS h g).hom.app
-                ((smallEtaleSetRestriction B S hS h hh).obj
-                  ((smallEtaleSetRestriction B S hS g hg).obj
-                    (moduleSetSheaf B S hS C M)))) W s).symm).trans
-      (smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app B S hS h g hh hg hhg M W s)) :=
-  (((Sheaf.comp_hom_app_apply
-         ((smallEtaleDirectImage B S hS g).map
-           ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-             (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M))))
-         ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-           ((smallEtaleSetRestriction B S hS h hh).obj
-             ((smallEtaleSetRestriction B S hS g hg).obj (moduleSetSheaf B S hS C M)))) W
-         (((smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-           (moduleSetSheaf B S hS C M)).hom.app W s)).symm.trans
-       (Sheaf.comp_hom_app_apply
-           ((smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-             (moduleSetSheaf B S hS C M))
-           ((smallEtaleDirectImage B S hS g).map
-               ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-                 (moduleSetSheaf B S hS A
-                   ((etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
-             (smallToposMorphismTypeU_comp B S hS h g).hom.app
-               ((smallEtaleSetRestriction B S hS h hh).obj
-                 ((smallEtaleSetRestriction B S hS g hg).obj
-                   (moduleSetSheaf B S hS C M)))) W s).symm).trans
-     (smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app B S hS h g hh hg hhg M W s) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_val_app (s : M.val.obj W) :
+    type_of% (((Stacks.CategoryTheory.Sheaf.comp_hom_app_apply
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+              (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))))
+          ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+              ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)))) W
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+            (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)).hom.app W s)).symm.trans
+        (Stacks.CategoryTheory.Sheaf.comp_hom_app_apply
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+              (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))
+            ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+                ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+                  (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A
+                    ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
+              (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+                ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+                  ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS g hg).obj
+                    (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)))) W s).symm).trans
+      (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app B S hS h g hh hg hhg M W s)) :=
+  (((Stacks.CategoryTheory.Sheaf.comp_hom_app_apply
+         ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+           ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+             (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))))
+         ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+           ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+             ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS g hg).obj (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)))) W
+         (((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+           (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)).hom.app W s)).symm.trans
+       (Stacks.CategoryTheory.Sheaf.comp_hom_app_apply
+           ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+             (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M))
+           ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+               ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+                 (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A
+                   ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) ≫
+             (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+               ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+                 ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS g hg).obj
+                   (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)))) W s).symm).trans
+     (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_app_val_app B S hS h g hh hg hhg M W s) :)
 
 /-- On a section `v` over `W`, the component of `modulePushforwardCompIso h g` at the iterated
 étale restriction of `M` takes the value of the component of `smallToposMorphismTypeU_comp h g` at
 the étale restriction along `h` of the sheaf of sets underlying the restriction of `M` along
 `g`. -/
-theorem modulePushforwardCompIso_hom_app_val_app_setRestriction
-    (v : ((modulePushforward B S hS h ⋙ modulePushforward B S hS g).obj
-      ((etaleModulePullback.{u, u} B S hS h hh).obj
-        ((etaleModulePullback.{u, u} B S hS g hg).obj M))).val.obj W) :
-    type_of% ((((modulePushforwardCompIso_hom_app_val_app_compIsoCongr B S hS h g hh hg M W v).trans
-          (moduleSheafFunctor_map_compIsoCongr_hom_app_apply B S hS h g hh hg M W v)).trans
-        (Sheaf.hom_app_congr
-          (smallToposMorphismTypeU_comp_hom_app_moduleSetSheaf B S hS h g hh hg M) W v)).trans
-      (Sheaf.hom_app_congr
-        (smallToposMorphismTypeU_comp_hom_app_setRestriction B S hS h g hh hg M) W v)) :=
-  ((((modulePushforwardCompIso_hom_app_val_app_compIsoCongr B S hS h g hh hg M W v).trans
-         (moduleSheafFunctor_map_compIsoCongr_hom_app_apply B S hS h g hh hg M W v)).trans
-       (Sheaf.hom_app_congr
-         (smallToposMorphismTypeU_comp_hom_app_moduleSetSheaf B S hS h g hh hg M) W v)).trans
-     (Sheaf.hom_app_congr
-       (smallToposMorphismTypeU_comp_hom_app_setRestriction B S hS h g hh hg M) W v) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app_setRestriction
+    (v : ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS h ⋙ Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).obj
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))).val.obj W) :
+    type_of% ((((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app_compIsoCongr B S hS h g hh hg M W v).trans
+          (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app_apply B S hS h g hh hg M W v)).trans
+        (Stacks.CategoryTheory.Sheaf.hom_app_congr
+          (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_moduleSetSheaf B S hS h g hh hg M) W v)).trans
+      (Stacks.CategoryTheory.Sheaf.hom_app_congr
+        (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_setRestriction B S hS h g hh hg M) W v)) :=
+  ((((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app_compIsoCongr B S hS h g hh hg M W v).trans
+         (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_compIsoCongr_hom_app_apply B S hS h g hh hg M W v)).trans
+       (Stacks.CategoryTheory.Sheaf.hom_app_congr
+         (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_moduleSetSheaf B S hS h g hh hg M) W v)).trans
+     (Stacks.CategoryTheory.Sheaf.hom_app_congr
+       (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_setRestriction B S hS h g hh hg M) W v) :)
 
 set_option maxHeartbeats 400000 in
 -- The statement is the type of the proof term (`type_of%`), so the term is elaborated twice,
 -- once in the statement and once as the proof, which exceeds the default limit.
 /-- `etaleModulePullbackCompAdjunction_unit_app`, with both sides read as morphisms from `M` to the
 direct image along `h ≫ g` of the iterated étale restriction of `M` along `g` and then `h`. -/
-theorem etaleModulePullbackCompAdjunction_unit_app_nested :
-    type_of% (Stacks.eq_atType (α := (M ⟶ (modulePushforward B S hS (h ≫ g)).obj
-        ((etaleModulePullback.{u, u} B S hS h hh).obj
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M))))
-      (etaleModulePullbackCompAdjunction_unit_app B S hS h g hh hg hhg M)) :=
-  (Stacks.eq_atType (α := (M ⟶ (modulePushforward B S hS (h ≫ g)).obj
-       ((etaleModulePullback.{u, u} B S hS h hh).obj
-         ((etaleModulePullback.{u, u} B S hS g hg).obj M))))
-     (etaleModulePullbackCompAdjunction_unit_app B S hS h g hh hg hhg M) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction_unit_app_nested :
+    type_of% (Stacks.eq_atType (α := (M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).obj
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))))
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction_unit_app B S hS h g hh hg hhg M)) :=
+  (Stacks.eq_atType (α := (M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).obj
+       ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))))
+     (Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompAdjunction_unit_app B S hS h g hh hg hhg M) :)
 
 /-- The direct image along `h ≫ g` of the component at `M` of `etaleModulePullbackComp` is the
 direct image of the identity of the iterated étale restriction of `M`. -/
-theorem modulePushforward_map_etaleModulePullbackComp_hom_app_id :
-    type_of% (congrArg (modulePushforward B S hS (h ≫ g)).map
-      (etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M)) :=
-  (congrArg (modulePushforward B S hS (h ≫ g)).map
-     (etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.modulePushforward_map_etaleModulePullbackComp_hom_app_id :
+    type_of% (congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).map
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M)) :=
+  (congrArg (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).map
+     (Stacks.AlgebraicGeometry.Space.etaleModulePullbackComp_hom_app_eq_id B S hS h g hh hg hhg M) :)
 
 /-- The unit at `M` of the composite adjunction, followed by the direct image along `h ≫ g` of the
 component of `etaleModulePullbackComp`, is that unit followed by the direct image of an
 identity. -/
-theorem innerUnit_comp_modulePushforward_map_id :
-    type_of% (Stacks.comp_congr_right ((((etaleModulePullbackAdjunction B S hS g hg).comp
-          (etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
-            (modulePushforwardCompIso B S hS h g)).unit.app M)
-      (modulePushforward_map_etaleModulePullbackComp_hom_app_id B S hS h g hh hg hhg M)) :=
-  (Stacks.comp_congr_right ((((etaleModulePullbackAdjunction B S hS g hg).comp
-         (etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
-           (modulePushforwardCompIso B S hS h g)).unit.app M)
-     (modulePushforward_map_etaleModulePullbackComp_hom_app_id B S hS h g hh hg hhg M) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnit_comp_modulePushforward_map_id :
+    type_of% (Stacks.comp_congr_right ((((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).comp
+          (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
+            (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g)).unit.app M)
+      (Stacks.AlgebraicGeometry.Space.modulePushforward_map_etaleModulePullbackComp_hom_app_id B S hS h g hh hg hhg M)) :=
+  (Stacks.comp_congr_right ((((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).comp
+         (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
+           (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g)).unit.app M)
+     (Stacks.AlgebraicGeometry.Space.modulePushforward_map_etaleModulePullbackComp_hom_app_id B S hS h g hh hg hhg M) :)
 
 set_option maxHeartbeats 400000 in
 -- The statement is the type of the proof term (`type_of%`), so the term is elaborated twice,
 -- once in the statement and once as the proof, which exceeds the default limit.
 /-- `innerUnit_comp_modulePushforward_map_id`, with both sides read as morphisms from `M` to the
 direct image along `h ≫ g` of the iterated étale restriction of `M` along `g` and then `h`. -/
-theorem innerUnit_comp_modulePushforward_map_id_nested :
-    type_of% (Stacks.eq_atType (α := (M ⟶ (modulePushforward B S hS (h ≫ g)).obj
-        ((etaleModulePullback.{u, u} B S hS h hh).obj
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M))))
-      (innerUnit_comp_modulePushforward_map_id B S hS h g hh hg hhg M)) :=
-  (Stacks.eq_atType (α := (M ⟶ (modulePushforward B S hS (h ≫ g)).obj
-       ((etaleModulePullback.{u, u} B S hS h hh).obj
-         ((etaleModulePullback.{u, u} B S hS g hg).obj M))))
-     (innerUnit_comp_modulePushforward_map_id B S hS h g hh hg hhg M) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnit_comp_modulePushforward_map_id_nested :
+    type_of% (Stacks.eq_atType (α := (M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).obj
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))))
+      (Stacks.AlgebraicGeometry.Space.innerUnit_comp_modulePushforward_map_id B S hS h g hh hg hhg M)) :=
+  (Stacks.eq_atType (α := (M ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)).obj
+       ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))))
+     (Stacks.AlgebraicGeometry.Space.innerUnit_comp_modulePushforward_map_id B S hS h g hh hg hhg M) :)
 
 /-- The unit at `M` of the composite adjunction, followed by the direct image along `h ≫ g` of the
 identity of the iterated étale restriction of `M`, is that unit. -/
-theorem innerUnit_comp_map_id :
-    type_of% (Stacks.comp_map_id (X := ((etaleModulePullback.{u, u} B S hS h hh).obj
-        ((etaleModulePullback.{u, u} B S hS g hg).obj M)))
-      (modulePushforward B S hS (h ≫ g)) ((((etaleModulePullbackAdjunction B S hS g hg).comp
-          (etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
-            (modulePushforwardCompIso B S hS h g)).unit.app M)) :=
-  (Stacks.comp_map_id (X := ((etaleModulePullback.{u, u} B S hS h hh).obj
-       ((etaleModulePullback.{u, u} B S hS g hg).obj M)))
-     (modulePushforward B S hS (h ≫ g)) ((((etaleModulePullbackAdjunction B S hS g hg).comp
-         (etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
-           (modulePushforwardCompIso B S hS h g)).unit.app M) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnit_comp_map_id :
+    type_of% (Stacks.comp_map_id (X := ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))
+      (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)) ((((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).comp
+          (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
+            (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g)).unit.app M)) :=
+  (Stacks.comp_map_id (X := ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+       ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))
+     (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS (h ≫ g)) ((((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).comp
+         (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh)).ofNatIsoRight
+           (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g)).unit.app M) :)
 
 /-- On a section `s` of `M` over `W`, the unit of the composite adjunction takes the value of the
 three-factor composite of `etaleModulePullbackCompInner_unit_app`. -/
-theorem innerUnitStep₁ (s : M.val.obj W) :
-    type_of% (modulesHom_val_app_congr
-      (etaleModulePullbackCompInner_unit_app B S hS h g hh hg M) W s) :=
-  (modulesHom_val_app_congr (etaleModulePullbackCompInner_unit_app B S hS h g hh hg M) W s :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitStep₁ (s : M.val.obj W) :
+    type_of% (Stacks.AlgebraicGeometry.Space.modulesHom_val_app_congr
+      (Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompInner_unit_app B S hS h g hh hg M) W s) :=
+  (Stacks.AlgebraicGeometry.Space.modulesHom_val_app_congr (Stacks.AlgebraicGeometry.Space.etaleModulePullbackCompInner_unit_app B S hS h g hh hg M) W s :)
 
 /-- On a section `s` of `M` over `W`, the three-factor composite of
 `etaleModulePullbackCompInner_unit_app` takes the value of its last two factors at the value of the
 unit along `g` at `s`. -/
-theorem innerUnitStep₂ (s : M.val.obj W) :
-    type_of% (modulesHom_comp_val_app_apply
-      ((etaleModulePullbackAdjunction B S hS g hg).unit.app M)
-      ((modulePushforward B S hS g).map
-          ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
-        (modulePushforwardCompIso B S hS h g).hom.app
-          ((etaleModulePullback.{u, u} B S hS h hh).obj
-            ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W s) :=
-  (modulesHom_comp_val_app_apply
-     ((etaleModulePullbackAdjunction B S hS g hg).unit.app M)
-     ((modulePushforward B S hS g).map
-         ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-           ((etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
-       (modulePushforwardCompIso B S hS h g).hom.app
-         ((etaleModulePullback.{u, u} B S hS h hh).obj
-           ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W s :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitStep₂ (s : M.val.obj W) :
+    type_of% (Stacks.AlgebraicGeometry.Space.modulesHom_comp_val_app_apply
+      ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M)
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+            ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W s) :=
+  (Stacks.AlgebraicGeometry.Space.modulesHom_comp_val_app_apply
+     ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M)
+     ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+           ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)) ≫
+       (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+           ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W s :)
 
 /-- At the value of the unit along `g` at a section `s` of `M`, the direct image along `g` of the
 unit along `h` followed by the component of `modulePushforwardCompIso h g` takes the value of that
 component at the value of the direct image of the unit. -/
-theorem innerUnitStep₃ (s : M.val.obj W) :
-    type_of% (modulesHom_comp_val_app_apply
-      ((modulePushforward B S hS g).map
-        ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M)))
-      ((modulePushforwardCompIso B S hS h g).hom.app
-        ((etaleModulePullback.{u, u} B S hS h hh).obj
-          ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W
-      (((etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s)) :=
-  (modulesHom_comp_val_app_apply
-     ((modulePushforward B S hS g).map
-       ((etaleModulePullbackAdjunction B S hS h hh).unit.app
-         ((etaleModulePullback.{u, u} B S hS g hg).obj M)))
-     ((modulePushforwardCompIso B S hS h g).hom.app
-       ((etaleModulePullback.{u, u} B S hS h hh).obj
-         ((etaleModulePullback.{u, u} B S hS g hg).obj M))) W
-     (((etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitStep₃ (s : M.val.obj W) :
+    type_of% (Stacks.AlgebraicGeometry.Space.modulesHom_comp_val_app_apply
+      ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))
+      ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+        ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+          ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W
+      (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s)) :=
+  (Stacks.AlgebraicGeometry.Space.modulesHom_comp_val_app_apply
+     ((Stacks.AlgebraicGeometry.Space.modulePushforward B S hS g).map
+       ((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS h hh).unit.app
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))
+     ((Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso B S hS h g).hom.app
+       ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS h hh).obj
+         ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M))) W
+     (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s) :)
 
 /-- The component of `smallToposMorphismTypeU_comp h g` applied to both sides of
 `moduleSheafFunctor_map_modulePushforward_unit_val_app`, at the value of the unit along `g` at a
 section `s` of `M`. -/
-theorem innerUnitStep₄ (s : M.val.obj W) :
-    type_of% (Sheaf.hom_app_apply_congr ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((smallEtaleSetRestriction B S hS h hh).obj
-          (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
-      (moduleSheafFunctor_map_modulePushforward_unit_val_app B S hS h g hh hg M W
-        (((etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s))) :=
-  (Sheaf.hom_app_apply_congr ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-       ((smallEtaleSetRestriction B S hS h hh).obj
-         (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
-     (moduleSheafFunctor_map_modulePushforward_unit_val_app B S hS h g hh hg M W
-       (((etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s)) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitStep₄ (s : M.val.obj W) :
+    type_of% (Stacks.CategoryTheory.Sheaf.hom_app_apply_congr ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
+      (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_unit_val_app B S hS h g hh hg M W
+        (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s))) :=
+  (Stacks.CategoryTheory.Sheaf.hom_app_apply_congr ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+       ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+         (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
+     (Stacks.AlgebraicGeometry.Space.moduleSheafFunctor_map_modulePushforward_unit_val_app B S hS h g hh hg M W
+       (((Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction B S hS g hg).unit.app M).val.app W s)) :)
 
 /-- The direct image along `g` of the unit of étale restriction of sheaves of sets along `h`, and
 then the component of `smallToposMorphismTypeU_comp h g`, applied to the identification of the
 value at a section `s` of `M` of the unit of étale restriction of modules along `g` with that of
 sheaves of sets. -/
-theorem innerUnitStep₅ (s : M.val.obj W) :
-    type_of% (Sheaf.hom_app_apply_congr ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-        ((smallEtaleSetRestriction B S hS h hh).obj
-          (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
-      (Sheaf.hom_app_apply_congr
-        ((smallEtaleDirectImage B S hS g).map
-          ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-            (moduleSetSheaf B S hS A
-              ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
-        (etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction B S hS g hg M W s))) :=
-  (Sheaf.hom_app_apply_congr ((smallToposMorphismTypeU_comp B S hS h g).hom.app
-       ((smallEtaleSetRestriction B S hS h hh).obj
-         (moduleSetSheaf B S hS A ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
-     (Sheaf.hom_app_apply_congr
-       ((smallEtaleDirectImage B S hS g).map
-         ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-           (moduleSetSheaf B S hS A
-             ((etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
-       (etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction B S hS g hg M W s)) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitStep₅ (s : M.val.obj W) :
+    type_of% (Stacks.CategoryTheory.Sheaf.hom_app_apply_congr ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
+      (Stacks.CategoryTheory.Sheaf.hom_app_apply_congr
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+            (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
+        (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction B S hS g hg M W s))) :=
+  (Stacks.CategoryTheory.Sheaf.hom_app_apply_congr ((Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp B S hS h g).hom.app
+       ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestriction B S hS h hh).obj
+         (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
+     (Stacks.CategoryTheory.Sheaf.hom_app_apply_congr
+       ((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+         ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+           (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A
+             ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))) W
+       (Stacks.AlgebraicGeometry.Space.etaleModulePullbackAdjunction_unit_val_app_eq_setRestriction B S hS g hg M W s)) :)
 
 /-- At the image of a section `s` of `M` under the units of étale restriction of sheaves of sets
 along `g` and then `h`, the component of `smallToposMorphismTypeU_comp h g` read at the iterated
 étale restriction of the sheaf of sets underlying `M`. -/
-theorem innerUnitStep₆ (s : M.val.obj W) :
-    type_of% (Sheaf.hom_app_congr
-      (smallToposMorphismTypeU_comp_hom_app_setRestriction_comp B S hS h g hh hg M) W
-      (((smallEtaleDirectImage B S hS g).map
-          ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-            (moduleSetSheaf B S hS A
-              ((etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W
-        (((smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-          (moduleSetSheaf B S hS C M)).hom.app W s))) :=
-  (Sheaf.hom_app_congr
-     (smallToposMorphismTypeU_comp_hom_app_setRestriction_comp B S hS h g hh hg M) W
-     (((smallEtaleDirectImage B S hS g).map
-         ((smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
-           (moduleSetSheaf B S hS A
-             ((etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W
-       (((smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
-         (moduleSetSheaf B S hS C M)).hom.app W s)) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitStep₆ (s : M.val.obj W) :
+    type_of% (Stacks.CategoryTheory.Sheaf.hom_app_congr
+      (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_setRestriction_comp B S hS h g hh hg M) W
+      (((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+          ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+            (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A
+              ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+          (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)).hom.app W s))) :=
+  (Stacks.CategoryTheory.Sheaf.hom_app_congr
+     (Stacks.AlgebraicGeometry.Space.smallToposMorphismTypeU_comp_hom_app_setRestriction_comp B S hS h g hh hg M) W
+     (((Stacks.AlgebraicGeometry.Space.smallEtaleDirectImage B S hS g).map
+         ((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS h hh).unit.app
+           (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS A
+             ((Stacks.AlgebraicGeometry.Space.etaleModulePullback.{u, u} B S hS g hg).obj M)))).hom.app W
+       (((Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction B S hS g hg).unit.app
+         (Stacks.AlgebraicGeometry.Space.moduleSetSheaf B S hS C M)).hom.app W s)) :)
 
 /-- On a section `s` of `M` over `W`, the unit of the composite adjunction takes the value of the
 direct image along `g` of the unit along `h`, followed by the component of
 `modulePushforwardCompIso h g`, at the value of the unit along `g` at `s`. -/
-theorem innerUnitVal₁₂ (s : M.val.obj W) :
-    type_of% ((innerUnitStep₁ B S hS h g hh hg M W s).trans
-      (innerUnitStep₂ B S hS h g hh hg M W s)) :=
-  ((innerUnitStep₁ B S hS h g hh hg M W s).trans (innerUnitStep₂ B S hS h g hh hg M W s) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitVal₁₂ (s : M.val.obj W) :
+    type_of% ((Stacks.AlgebraicGeometry.Space.innerUnitStep₁ B S hS h g hh hg M W s).trans
+      (Stacks.AlgebraicGeometry.Space.innerUnitStep₂ B S hS h g hh hg M W s)) :=
+  ((Stacks.AlgebraicGeometry.Space.innerUnitStep₁ B S hS h g hh hg M W s).trans (Stacks.AlgebraicGeometry.Space.innerUnitStep₂ B S hS h g hh hg M W s) :)
 
 /-- At the value of the unit along `g` at a section `s` of `M`, the direct image along `g` of the
 unit along `h` followed by the component of `modulePushforwardCompIso h g` takes the value of the
 component of `smallToposMorphismTypeU_comp h g` at the value of the direct image of the unit. -/
-theorem innerUnitVal₃₄ (s : M.val.obj W) :
-    type_of% ((innerUnitStep₃ B S hS h g hh hg M W s).trans
-      (modulePushforwardCompIso_hom_app_val_app_setRestriction B S hS h g hh hg M W _)) :=
-  ((innerUnitStep₃ B S hS h g hh hg M W s).trans
-     (modulePushforwardCompIso_hom_app_val_app_setRestriction B S hS h g hh hg M W _) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitVal₃₄ (s : M.val.obj W) :
+    type_of% ((Stacks.AlgebraicGeometry.Space.innerUnitStep₃ B S hS h g hh hg M W s).trans
+      (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app_setRestriction B S hS h g hh hg M W _)) :=
+  ((Stacks.AlgebraicGeometry.Space.innerUnitStep₃ B S hS h g hh hg M W s).trans
+     (Stacks.AlgebraicGeometry.Space.modulePushforwardCompIso_hom_app_val_app_setRestriction B S hS h g hh hg M W _) :)
 
 set_option maxHeartbeats 400000 in
 -- The statement is the type of the proof term (`type_of%`), so the term is elaborated twice,
@@ -603,15 +603,15 @@ set_option maxHeartbeats 400000 in
 /-- At the value of the unit along `g` at a section `s` of `M`, the component of
 `smallToposMorphismTypeU_comp h g` applied to the direct image along `g` of the unit along `h`
 takes the value at `s` of the unit of étale restriction of modules along `h ≫ g`. -/
-theorem innerUnitVal₅₆ (s : M.val.obj W) :
-    type_of% ((innerUnitStep₄ B S hS h g hh hg M W s).trans
-      ((innerUnitStep₅ B S hS h g hh hg M W s).trans
-        ((innerUnitStep₆ B S hS h g hh hg M W s).trans
-          (smallEtaleSetRestrictionAdjunction_unit_comp_val_app B S hS h g hh hg hhg M W s)))) :=
-  ((innerUnitStep₄ B S hS h g hh hg M W s).trans
-     ((innerUnitStep₅ B S hS h g hh hg M W s).trans
-       ((innerUnitStep₆ B S hS h g hh hg M W s).trans
-         (smallEtaleSetRestrictionAdjunction_unit_comp_val_app B S hS h g hh hg hhg M W s))) :)
+theorem _root_.Stacks.AlgebraicGeometry.Space.innerUnitVal₅₆ (s : M.val.obj W) :
+    type_of% ((Stacks.AlgebraicGeometry.Space.innerUnitStep₄ B S hS h g hh hg M W s).trans
+      ((Stacks.AlgebraicGeometry.Space.innerUnitStep₅ B S hS h g hh hg M W s).trans
+        ((Stacks.AlgebraicGeometry.Space.innerUnitStep₆ B S hS h g hh hg M W s).trans
+          (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_val_app B S hS h g hh hg hhg M W s)))) :=
+  ((Stacks.AlgebraicGeometry.Space.innerUnitStep₄ B S hS h g hh hg M W s).trans
+     ((Stacks.AlgebraicGeometry.Space.innerUnitStep₅ B S hS h g hh hg M W s).trans
+       ((Stacks.AlgebraicGeometry.Space.innerUnitStep₆ B S hS h g hh hg M W s).trans
+         (Stacks.AlgebraicGeometry.Space.smallEtaleSetRestrictionAdjunction_unit_comp_val_app B S hS h g hh hg hhg M W s))) :)
 
 end AlgebraicGeometry.Space
 

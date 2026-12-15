@@ -82,14 +82,14 @@ theorem pullbackComp_inv_val_app_pullbackSection {W Z X : Scheme.{u}} (q : W ⟶
     (F : X.Modules) (U : X.Opens) (W₀ : Z.Opens) (V : W.Opens) (hg : W₀ ≤ g ⁻¹ᵁ U)
     (hf : V ≤ q ⁻¹ᵁ W₀) (h : V ≤ (q ≫ g) ⁻¹ᵁ U) (a : F.val.obj (op U)) :
     ((Scheme.Modules.pullbackComp q g).inv.app F).val.app (op V)
-        (pullbackSection (q ≫ g) F U V h a)
-      = pullbackSection q ((Scheme.Modules.pullback g).obj F) W₀ V hf
-          (pullbackSection g F U W₀ hg a) := by
-  rw [← pullbackSection_comp q g F U W₀ V hg hf h a]
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection (q ≫ g) F U V h a)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection q ((Scheme.Modules.pullback g).obj F) W₀ V hf
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U W₀ hg a) := by
+  rw [← AlgebraicGeometry.Scheme.Modules.pullbackSection_comp q g F U W₀ V hg hf h a]
   exact congrArg (fun k : (Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback g).obj F) ⟶
       (Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback g).obj F) =>
-      k.val.app (op V) (pullbackSection q ((Scheme.Modules.pullback g).obj F) W₀ V hf
-        (pullbackSection g F U W₀ hg a)))
+      k.val.app (op V) (AlgebraicGeometry.Scheme.Modules.pullbackSection q ((Scheme.Modules.pullback g).obj F) W₀ V hf
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U W₀ hg a)))
     ((Scheme.Modules.pullbackComp q g).app F).hom_inv_id
 
 /-- The comparison `Stacks.Modules.restrictPullbackObjIso` of a restricted pullback with the
@@ -102,8 +102,8 @@ theorem restrictPullbackObjIso_hom_pullbackSection {Y X : Scheme.{u}} (f : Y ⟶
     (hf4 : V' ≤ Scheme.Hom.resLE f U V e ⁻¹ᵁ (U.ι ⁻¹ᵁ U'))
     (a : F.val.obj (op U')) :
     (Stacks.Modules.restrictPullbackObjIso f e F).hom.val.app (op V')
-        (pullbackSection f F U' (V.ι ''ᵁ V') h a)
-      = pullbackSection (Scheme.Hom.resLE f U V e) (Scheme.Modules.restrict F U.ι)
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection f F U' (V.ι ''ᵁ V') h a)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection (Scheme.Hom.resLE f U V e) (Scheme.Modules.restrict F U.ι)
           (U.ι ⁻¹ᵁ U') V' hf4 (F.val.map (homOfLE (U.ι.image_preimage_le U')).op a) := by
   have h₁ : V' ≤ V.ι ⁻¹ᵁ (V.ι ''ᵁ V') := (V.ι.preimage_image_eq V').ge
   have h₂ : V' ≤ (V.ι ≫ f) ⁻¹ᵁ U' := h₁.trans (Scheme.Hom.preimage_mono _ h)
@@ -116,16 +116,16 @@ theorem restrictPullbackObjIso_hom_pullbackSection {Y X : Scheme.{u}} (f : Y ⟶
         (((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op V')
           (((Scheme.Modules.restrictFunctorIsoPullback V.ι).hom.app
             ((Scheme.Modules.pullback f).obj F)).val.app (op V')
-              (pullbackSection f F U' (V.ι ''ᵁ V') h a))))) = _
+              (AlgebraicGeometry.Scheme.Modules.pullbackSection f F U' (V.ι ''ᵁ V') h a))))) = _
   rw [restrictFunctorIsoPullback_hom_val_app V.ι ((Scheme.Modules.pullback f).obj F) V' h₁
-      (pullbackSection f F U' (V.ι ''ᵁ V') h a),
-    pullbackSection_comp V.ι f F U' (V.ι ''ᵁ V') V' h h₁ h₂ a,
-    pullbackSection_congr (Scheme.Hom.resLE_comp_ι f e).symm F U' V' h₂ h₃ a,
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection f F U' (V.ι ''ᵁ V') h a),
+    AlgebraicGeometry.Scheme.Modules.pullbackSection_comp V.ι f F U' (V.ι ''ᵁ V') V' h h₁ h₂ a,
+    AlgebraicGeometry.Scheme.Modules.pullbackSection_congr (Scheme.Hom.resLE_comp_ι f e).symm F U' V' h₂ h₃ a,
     pullbackComp_inv_val_app_pullbackSection (Scheme.Hom.resLE f U V e) U.ι F U'
       (U.ι ⁻¹ᵁ U') V' le_rfl hf4 h₃ a,
-    pullbackSection_naturality (Scheme.Hom.resLE f U V e)
+    AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (Scheme.Hom.resLE f U V e)
       ((Scheme.Modules.restrictFunctorIsoPullback U.ι).inv.app F) (U.ι ⁻¹ᵁ U') V' hf4
-      (pullbackSection U.ι F U' (U.ι ⁻¹ᵁ U') le_rfl a),
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection U.ι F U' (U.ι ⁻¹ᵁ U') le_rfl a),
     Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection U.ι F U' (U.ι ⁻¹ᵁ U')
       le_rfl (U.ι.image_preimage_le U') a]
 
@@ -172,9 +172,9 @@ theorem restrictFunctor_map_canHom {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶
   have h0 : ((Scheme.Modules.restrictFunctorIsoPullback W₀.ι).inv.app
         ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback g).obj F))).val.app
         (op (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) (triplePullbackSection W₀.ι q g F U' a)
-      = pullbackSection q ((Scheme.Modules.pullback g).obj F) (g ⁻¹ᵁ U')
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection q ((Scheme.Modules.pullback g).obj F) (g ⁻¹ᵁ U')
           (W₀.ι ''ᵁ (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) him
-          (pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a) := by
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a) := by
     rw [triplePullbackSection,
       Scheme.Modules.restrictFunctorIsoPullback_inv_pullbackSection W₀.ι
         ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback g).obj F))
@@ -183,22 +183,22 @@ theorem restrictFunctor_map_canHom {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶
       doublePullbackSection,
       pullbackSection_shrink q ((Scheme.Modules.pullback g).obj F) (g ⁻¹ᵁ U')
         (q ⁻¹ᵁ (g ⁻¹ᵁ U')) (W₀.ι ''ᵁ (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) le_rfl him him
-        (pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a)]
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a)]
   have hL : ((Scheme.Modules.restrictFunctorIsoPullback W₀.ι).inv.app
         ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback g).obj F)) ≫
         ((Scheme.Modules.restrictFunctor W₀.ι).map (canHom q g pi hpi F) ≫
           (Stacks.Modules.restrictPullbackObjIso pi hW' F).hom)).val.app
         (op (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) (triplePullbackSection W₀.ι q g F U' a)
-      = pullbackSection (Scheme.Hom.resLE pi U W₀ hW') (Scheme.Modules.restrict F U.ι)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection (Scheme.Hom.resLE pi U W₀ hW') (Scheme.Modules.restrict F U.ι)
           (U.ι ⁻¹ᵁ U') (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U'))) hf4
           (F.val.map (homOfLE (U.ι.image_preimage_le U')).op a) := by
     rw [comp_val_app, comp_val_app, h0]
     have e1 : ((Scheme.Modules.restrictFunctor W₀.ι).map (canHom q g pi hpi F)).val.app
           (op (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U'))))
-          (pullbackSection q ((Scheme.Modules.pullback g).obj F) (g ⁻¹ᵁ U')
+          (AlgebraicGeometry.Scheme.Modules.pullbackSection q ((Scheme.Modules.pullback g).obj F) (g ⁻¹ᵁ U')
             (W₀.ι ''ᵁ (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) him
-            (pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a))
-        = pullbackSection pi F U' (W₀.ι ''ᵁ (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) hpiLe a :=
+            (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a))
+        = AlgebraicGeometry.Scheme.Modules.pullbackSection pi F U' (W₀.ι ''ᵁ (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) hpiLe a :=
       canHom_val_app_pullbackSection q g pi hpi F U' (g ⁻¹ᵁ U')
         (W₀.ι ''ᵁ (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) le_rfl him hpiLe a
     rw [e1, restrictPullbackObjIso_hom_pullbackSection pi hW' F U'
@@ -213,19 +213,19 @@ theorem restrictFunctor_map_canHom {W Z X : Scheme.{u}} (q : W ⟶ Z) (g : Z ⟶
               (Scheme.Hom.resLE pi U W₀ hW') hres
               (Scheme.Modules.restrict F U.ι))).val.app
         (op (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U')))) (triplePullbackSection W₀.ι q g F U' a)
-      = pullbackSection (Scheme.Hom.resLE pi U W₀ hW') (Scheme.Modules.restrict F U.ι)
+      = AlgebraicGeometry.Scheme.Modules.pullbackSection (Scheme.Hom.resLE pi U W₀ hW') (Scheme.Modules.restrict F U.ι)
           (U.ι ⁻¹ᵁ U') (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U'))) hf4
           (F.val.map (homOfLE (U.ι.image_preimage_le U')).op a) := by
     rw [comp_val_app, comp_val_app, comp_val_app, h0,
       restrictPullbackObjIso_hom_pullbackSection q hW ((Scheme.Modules.pullback g).obj F)
         (g ⁻¹ᵁ U') (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U'))) him hf4q hf4q
-        (pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a),
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U' (g ⁻¹ᵁ U') le_rfl a),
       pullbackSection_shrink g F U' (g ⁻¹ᵁ U') (Z₀.ι ''ᵁ (Z₀.ι ⁻¹ᵁ (g ⁻¹ᵁ U')))
         le_rfl hz0 hz0 a,
-      pullbackSection_naturality (Scheme.Hom.resLE q Z₀ W₀ hW)
+      AlgebraicGeometry.Scheme.Modules.pullbackSection_naturality (Scheme.Hom.resLE q Z₀ W₀ hW)
         (Stacks.Modules.restrictPullbackObjIso g hZ F).hom (Z₀.ι ⁻¹ᵁ (g ⁻¹ᵁ U'))
         (W₀.ι ⁻¹ᵁ (q ⁻¹ᵁ (g ⁻¹ᵁ U'))) hf4q
-        (pullbackSection g F U' (Z₀.ι ''ᵁ (Z₀.ι ⁻¹ᵁ (g ⁻¹ᵁ U'))) hz0 a),
+        (AlgebraicGeometry.Scheme.Modules.pullbackSection g F U' (Z₀.ι ''ᵁ (Z₀.ι ⁻¹ᵁ (g ⁻¹ᵁ U'))) hz0 a),
       restrictPullbackObjIso_hom_pullbackSection g hZ F U' (Z₀.ι ⁻¹ᵁ (g ⁻¹ᵁ U')) hz0
         hf4g hf4g a,
       canHom_val_app_pullbackSection (Scheme.Hom.resLE q Z₀ W₀ hW)

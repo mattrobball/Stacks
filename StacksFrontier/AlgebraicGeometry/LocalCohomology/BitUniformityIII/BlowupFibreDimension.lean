@@ -66,7 +66,7 @@ the fibres of `p : X ⟶ Spec(A)`**: [Stacks, Tag 02V7] over the affine base `Sp
 where the source's "`Hⁱ(X, ℱ) = 0` for `i > d`" comes from. -/
 theorem subsingleton_blowupHmod_of_fiber_le {d : ℕ}
     (hfib : ∀ s, topologicalKrullDim ((Stacks.Blowup.toSpec I).fiber s) ≤ (d : WithBot ℕ∞))
-    (F : (blowupScheme I).Modules) [F.IsCoherent] {i : ℕ} (hi : d < i) :
+    (F : (blowupScheme I).Modules) [(Root.SheafOfModules.IsCoherent F)] {i : ℕ} (hi : d < i) :
     Subsingleton (blowupHmod I i F) :=
   subsingleton_blowupHmod I i F <| AddCommGrpCat.subsingleton_of_isZero <|
     (Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
@@ -92,14 +92,14 @@ instance : IsLocallyNoetherian (blowupScheme I) :=
 
 /-- **`p^*Ñ` is coherent for a finite `A`-module `N`.** -/
 theorem isCoherent_pullback_tilde (N : ModuleCat.{u} A) [Module.Finite A N] :
-    ((Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).obj
-      (AlgebraicGeometry.tilde N)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).obj
+      (AlgebraicGeometry.tilde N))) :=
   Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType _
 
 /-- **A coherent module tensored with `𝒪_X(q)` is coherent**: `𝒪_X(q)` is invertible. -/
 private theorem isCoherent_tensor_blowUpTwist {B : Type u} [CommRing B] (J : Ideal B)
-    (F : (blowupScheme J).Modules) [F.IsCoherent] (q : ℤ) :
-    (F ⊗ Stacks.Blowup.blowUpTwist J q).IsCoherent := by
+    (F : (blowupScheme J).Modules) [(Root.SheafOfModules.IsCoherent F)] (q : ℤ) :
+    (Root.SheafOfModules.IsCoherent (F ⊗ Stacks.Blowup.blowUpTwist J q)) := by
   have := Stacks.AlgebraicGeometry.ProjTwistDegreeOneCover.isInvertible_twistingSheaf
     (Stacks.Blowup.reesGrading J) (degreeOneCover_reesGrading J) q
   exact AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible (blowupScheme J) F
@@ -107,23 +107,23 @@ private theorem isCoherent_tensor_blowUpTwist {B : Type u} [CommRing B] (J : Ide
 
 /-- **`𝒪_X(q) ⊗ p^*Ñ` is coherent for a finite `A`-module `N`**: `𝒪_X(q)` is invertible. -/
 theorem isCoherent_twistedGeometricFactor_obj (q : ℤ) (N : ModuleCat.{u} A) [Module.Finite A N] :
-    ((Stacks.Blowup.twistedGeometricFactor I q).obj N).IsCoherent := by
+    (Root.SheafOfModules.IsCoherent ((Stacks.Blowup.twistedGeometricFactor I q).obj N)) := by
   have := isCoherent_pullback_tilde I N
   exact @Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso _ _ _ _ _
-    (RingedSpaceThickening.tensorSheafCommIso (blowupScheme I).toRingedSpace
+    (AlgebraicGeometry.RingedSpaceThickening.tensorSheafCommIso (blowupScheme I).toRingedSpace
       (Stacks.Blowup.blowUpTwist I q)
       ((Scheme.Modules.pullback (Stacks.Blowup.toSpec I)).obj (AlgebraicGeometry.tilde N)))
     (isCoherent_tensor_blowUpTwist I _ q)
 
 /-- **`𝒪_X(q)` is coherent.** -/
-theorem isCoherent_blowupTwist (q : ℕ) : (blowupTwist I q).IsCoherent := by
+theorem isCoherent_blowupTwist (q : ℕ) : (Root.SheafOfModules.IsCoherent (blowupTwist I q)) := by
   have := Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_unit (X := blowupScheme I)
   exact @Stacks.AlgebraicGeometry.CoherentDevissage.isCoherent_of_iso _ _ _ _ _
     (λ_ (blowupTwist I q)).symm
     (isCoherent_tensor_blowUpTwist I (SheafOfModules.unit (blowupScheme I).ringCatSheaf) q)
 
 /-- **`𝒪_{Yₙ}(q)` is coherent**: it is the twisted pullback of `A ⧸ Iⁿ`. -/
-theorem isCoherent_thickeningTwist (n q : ℕ) : (thickeningTwist I n q).IsCoherent := by
+theorem isCoherent_thickeningTwist (n q : ℕ) : (Root.SheafOfModules.IsCoherent (thickeningTwist I n q)) := by
   have : Module.Finite A (ModuleCat.of A (A ⧸ I ^ n)) :=
     inferInstanceAs (Module.Finite A (A ⧸ I ^ n))
   have hc := isCoherent_twistedGeometricFactor_obj I (q : ℤ) (ModuleCat.of A (A ⧸ I ^ n))
@@ -137,7 +137,7 @@ variable {S : ShortComplex (ModuleCat.{u} A)} (q : ℤ)
 /-- **`𝒢` is coherent** when the middle term of the presentation is finite: it is a
 quasi-coherent subsheaf of the coherent `(𝒪_{Yₙ})^{⊕r}(q)`. -/
 theorem isCoherent_twistedPullbackImage [Module.Finite A S.X₂] :
-    (twistedPullbackImage I q (S := S)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (twistedPullbackImage I q (S := S))) :=
   @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent _ _ _ _ _
     (isCoherent_twistedGeometricFactor_obj I q S.X₂) (S.map (twistedPullbackFunctor I q)).iCycles
     (inferInstanceAs (Mono (S.map (twistedPullbackFunctor I q)).iCycles))
@@ -145,7 +145,7 @@ theorem isCoherent_twistedPullbackImage [Module.Finite A S.X₂] :
 /-- **`ℱ` is coherent** when the first term of the presentation is finite: it is a
 quasi-coherent subsheaf of the coherent `p^*K(q)`. -/
 theorem isCoherent_twistedPullbackSupported [Module.Finite A S.X₁] :
-    (twistedPullbackSupported I q (S := S)).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (twistedPullbackSupported I q (S := S))) :=
   @Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_mono_of_isQuasicoherent _ _ _ _ _
     (isCoherent_twistedGeometricFactor_obj I q S.X₁)
     (kernel.ι (S.map (twistedPullbackFunctor I q)).toCycles)
@@ -158,7 +158,7 @@ end PresentationSheaves
 section BoundWitnesses
 
 variable {d : ℕ}
-  (hvan : ∀ (F : (blowupScheme I).Modules) [F.IsCoherent] {i : ℕ}, d < i →
+  (hvan : ∀ (F : (blowupScheme I).Modules) [(Root.SheafOfModules.IsCoherent F)] {i : ℕ}, d < i →
     Subsingleton (blowupHmod I i F))
 
 include hvan

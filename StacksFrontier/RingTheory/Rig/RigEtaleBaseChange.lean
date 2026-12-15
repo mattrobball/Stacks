@@ -37,9 +37,10 @@ its completed base change. If `B₁` is rig-étale over `(A₁, I₁)` then `B�
 * [Stacks Project, Tag 0AL5](https://stacks.math.columbia.edu/tag/0AL5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Rig
 
@@ -237,3 +238,4 @@ end Functor
 end Rig
 
 end
+end Stacks

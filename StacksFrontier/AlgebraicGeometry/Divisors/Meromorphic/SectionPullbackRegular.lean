@@ -94,7 +94,7 @@ universe u
 
 /-- A pure tensor `1 ⊗ m` on a basis `m` of a free rank one module is nonzero after base change
 to a nontrivial ring: `B ⊗_A M` is `B ⊗_A A`, which is `B`, and `1 ⊗ m` goes to `1`. -/
-private theorem one_tmul_ne_zero_of_bijective_smul {R A M : Type u} [CommRing R] [CommRing A]
+private theorem _root_.Stacks.one_tmul_ne_zero_of_bijective_smul {R A M : Type u} [CommRing R] [CommRing A]
     [Algebra R A] [Nontrivial A] [AddCommGroup M] [Module R M] {m : M}
     (hm : Function.Bijective fun c : R => c • m) : (1 : A) ⊗ₜ[R] m ≠ 0 := by
   let e : R ≃ₗ[R] M := LinearEquiv.ofBijective (LinearMap.toSpanSingleton R M m) hm
@@ -117,29 +117,29 @@ to the meromorphic image over `f^{-1} V` of the pullback of `t`.
 This is `AlgebraicGeometry.unit_comp_meromorphicSectionSheafPullback` read at an open set and a
 section; by the adjunction that property determines
 `AlgebraicGeometry.meromorphicSectionSheafPullback` completely. -/
-theorem meromorphicSectionSheafPullback_app_toMeromorphicSectionSheafAsModule
-    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : PullbacksMeromorphicSections f.toLRSHom)
+theorem _root_.Stacks.AlgebraicGeometry.meromorphicSectionSheafPullback_app_toMeromorphicSectionSheafAsModule
+    {X Y : Scheme.{u}} (f : X ⟶ Y) (hf : Stacks.AlgebraicGeometry.PullbacksMeromorphicSections f.toLRSHom)
     (F : Y.Modules) (V : Y.Opens) (t : F.val.obj (op V)) :
-    ((meromorphicSectionSheafPullback f.toLRSHom hf F).val.app (op V)).hom
-        (((toMeromorphicSectionSheafAsModule Y F).val.app (op V)).hom t) =
-      ((toMeromorphicSectionSheafAsModule X
-        ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj F)).val.app
+    ((Stacks.AlgebraicGeometry.meromorphicSectionSheafPullback f.toLRSHom hf F).val.app (op V)).hom
+        (((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule Y F).val.app (op V)).hom t) =
+      ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj F)).val.app
           (op ((Opens.map f.base).obj V))).hom
-        ((((RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
+        ((((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
           f.toLRSHom.toShHom).unit.app F).val.app (op V)).hom t) :=
   congrArg (fun φ => ((SheafOfModules.Hom.val φ).app (op V)).hom t)
-    (unit_comp_meromorphicSectionSheafPullback f.toLRSHom hf F)
+    (Stacks.AlgebraicGeometry.unit_comp_meromorphicSectionSheafPullback f.toLRSHom hf F)
 
 /-- **The pullback of a meromorphic section, read over the preimage of an open set.** Its value
 there is the value of the pullback morphism at that open set; this is the compatibility of the
 family of values that `AlgebraicGeometry.pullbackMeromorphicSection` is assembled from. -/
-theorem pullbackMeromorphicSection_val_map_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : PullbacksMeromorphicSections f.toLRSHom) (F : Y.Modules)
-    (s : MeromorphicSection Y.sheaf F) (V : Y.Opens) :
-    (pullbackMeromorphicSection f.toLRSHom hf F s).val (op ((Opens.map f.base).obj V)) =
-      ((meromorphicSectionSheafPullback f.toLRSHom hf F).val.app (op V)).hom (s.val (op V)) :=
+theorem _root_.Stacks.AlgebraicGeometry.pullbackMeromorphicSection_val_map_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (hf : Stacks.AlgebraicGeometry.PullbacksMeromorphicSections f.toLRSHom) (F : Y.Modules)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection Y.sheaf F) (V : Y.Opens) :
+    (Stacks.AlgebraicGeometry.pullbackMeromorphicSection f.toLRSHom hf F s).val (op ((Opens.map f.base).obj V)) =
+      ((Stacks.AlgebraicGeometry.meromorphicSectionSheafPullback f.toLRSHom hf F).val.app (op V)).hom (s.val (op V)) :=
   PresheafOfModules.sections_property
-    (SheafOfModules.sectionsMap (meromorphicSectionSheafPullback f.toLRSHom hf F) s)
+    (SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.meromorphicSectionSheafPullback f.toLRSHom hf F) s)
     (homOfLE (le_top (a := V))).op
 
 /-! ### Germs of a meromorphic section -/
@@ -147,18 +147,18 @@ theorem pullbackMeromorphicSection_val_map_obj {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- **A meromorphic section with a nonzero germ over some open set has a nonzero germ over the
 whole space.** Its value over the whole space restricts to its value over the open set, and
 restricting a section does not change its germ. -/
-private theorem germ_top_ne_zero_of_germ_ne_zero {X : Scheme.{u}} (N : X.Modules)
-    (σ : MeromorphicSection X.sheaf N) {U : X.Opens} {x : X} (hxU : x ∈ U)
-    (h : Stacks.ModuleStalk.germ (meromorphicSectionSheaf X.sheaf N).val U x hxU
+private theorem _root_.Stacks.AlgebraicGeometry.germ_top_ne_zero_of_germ_ne_zero {X : Scheme.{u}} (N : X.Modules)
+    (σ : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf N) {U : X.Opens} {x : X} (hxU : x ∈ U)
+    (h : Stacks.ModuleStalk.germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf N).val U x hxU
       (σ.val (op U)) ≠ 0) :
-    Stacks.ModuleStalk.germ (meromorphicSectionSheaf X.sheaf N).val ⊤ x trivial
+    Stacks.ModuleStalk.germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf N).val ⊤ x trivial
       (σ.val (op ⊤)) ≠ 0 := by
   intro h0
   refine h ?_
-  have hres : Stacks.ModuleStalk.res (meromorphicSectionSheaf X.sheaf N).val
+  have hres : Stacks.ModuleStalk.res (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf N).val
       (le_top (a := U)) (σ.val (op ⊤)) = σ.val (op U) :=
     PresheafOfModules.sections_property σ (homOfLE (le_top (a := U))).op
-  have hgerm := Stacks.ModuleStalk.germ_res (meromorphicSectionSheaf X.sheaf N).val
+  have hgerm := Stacks.ModuleStalk.germ_res (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf N).val
     (le_top (a := U)) hxU (σ.val (op ⊤))
   rw [hres] at hgerm
   exact hgerm.trans h0
@@ -166,12 +166,12 @@ private theorem germ_top_ne_zero_of_germ_ne_zero {X : Scheme.{u}} (N : X.Modules
 /-- **The meromorphic image of a section of an invertible module has a nonzero germ whenever the
 section does.** The stalk of an invertible module embeds in the stalk of its sheaf of meromorphic
 sections, `Stacks.ChernCap42.injective_toMeromorphicSectionStalk`. -/
-private theorem germ_toMeromorphicSectionSheafAsModule_ne_zero {X : Scheme.{u}} (N : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
+private theorem _root_.Stacks.AlgebraicGeometry.germ_toMeromorphicSectionSheafAsModule_ne_zero {X : Scheme.{u}} (N : X.Modules)
+    [Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property N]
     {U : X.Opens} {x : X} (hxU : x ∈ U) (n : N.val.obj (op U))
     (hn : Stacks.ModuleStalk.germ N.val U x hxU n ≠ 0) :
-    Stacks.ModuleStalk.germ (meromorphicSectionSheaf X.sheaf N).val U x hxU
-      (((toMeromorphicSectionSheafAsModule X N).val.app (op U)).hom n) ≠ 0 := by
+    Stacks.ModuleStalk.germ (Stacks.AlgebraicGeometry.meromorphicSectionSheaf X.sheaf N).val U x hxU
+      (((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X N).val.app (op U)).hom n) ≠ 0 := by
   intro h0
   refine hn (Stacks.ChernCap42.injective_toMeromorphicSectionStalk N x ?_)
   rw [map_zero]
@@ -198,54 +198,54 @@ pullback morphism carries that meromorphic image to the meromorphic image of the
 the germ of that pullback at `ξ` is the pure tensor `1 ⊗ germ t` of Tag 0098, nonzero on a basis;
 and the stalk of `f^* L` embeds in the stalk of its sheaf of meromorphic sections because
 `f^* L` is invertible. -/
-theorem isRegularMeromorphicSection_pullbackMeromorphicSection {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] (hf : PullbacksMeromorphicSections f.toLRSHom)
+theorem _root_.Stacks.AlgebraicGeometry.isRegularMeromorphicSection_pullbackMeromorphicSection {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [IsIntegral X] (hf : Stacks.AlgebraicGeometry.PullbacksMeromorphicSections f.toLRSHom)
     (hfη : f.base (genericPoint X) ∈ genericPoints Y) (L : Y.Modules)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L)
-    (s : MeromorphicSection Y.sheaf L) (hs : IsRegularMeromorphicSection Y.sheaf L s) :
-    IsRegularMeromorphicSection X.sheaf
-      ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L)
-      (pullbackMeromorphicSection f.toLRSHom hf L s) := by
-  have hLinst : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property L)
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection Y.sheaf L) (hs : Stacks.AlgebraicGeometry.IsRegularMeromorphicSection Y.sheaf L s) :
+    Stacks.AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf
+      ((Stacks.RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L)
+      (Stacks.AlgebraicGeometry.pullbackMeromorphicSection f.toLRSHom hf L s) := by
+  have hLinst : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf
       Y.ringCatSheaf.property L := hL
-  have hNinv : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
-      ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L) :=
-    RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme f L
+  have hNinv : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
+      ((Stacks.RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L) :=
+    Stacks.RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme f L
   refine Stacks.ChernCap42.isRegularMeromorphicSection_of_germ_ne_zero X
-    ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L)
-    (pullbackMeromorphicSection f.toLRSHom hf L s) fun x =>
+    ((Stacks.RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L)
+    (Stacks.AlgebraicGeometry.pullbackMeromorphicSection f.toLRSHom hf L s) fun x =>
     Stacks.ChernCap42.germ_ne_zero_of_germ_genericPoint_ne_zero _ _ x ?_
   -- a local description of `s` near the image of the generic point of `X`
   obtain ⟨V, hyV, t, hts, hbasis⟩ :=
-    exists_isStalkBasis_toMeromorphicSectionSheafAsModule_eq Y L hL s hs hfη
+    Stacks.AlgebraicGeometry.exists_isStalkBasis_toMeromorphicSectionSheafAsModule_eq Y L hL s hs hfη
   -- the value of `f^* s` over `f⁻¹ V` is the meromorphic image of the pullback of `t`
-  have hσU : (pullbackMeromorphicSection f.toLRSHom hf L s).val
+  have hσU : (Stacks.AlgebraicGeometry.pullbackMeromorphicSection f.toLRSHom hf L s).val
         (op ((Opens.map f.base).obj V)) =
-      ((toMeromorphicSectionSheafAsModule X
-        ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L)).val.app
+      ((Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X
+        ((Stacks.RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L)).val.app
           (op ((Opens.map f.base).obj V))).hom
-        ((((RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
+        ((((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
           f.toLRSHom.toShHom).unit.app L).val.app (op V)).hom t) := by
-    rw [pullbackMeromorphicSection_val_map_obj f hf L s V, ← hts,
-      meromorphicSectionSheafPullback_app_toMeromorphicSectionSheafAsModule f hf L V t]
+    rw [Stacks.AlgebraicGeometry.pullbackMeromorphicSection_val_map_obj f hf L s V, ← hts,
+      Stacks.AlgebraicGeometry.meromorphicSectionSheafPullback_app_toMeromorphicSectionSheafAsModule f hf L V t]
   -- the germ of the pullback of `t` at the generic point is nonzero
   have hgermn : Stacks.ModuleStalk.germ (O := X.sheaf.presheaf)
-      ((RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L).val
+      ((Stacks.RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom).obj L).val
         ((Opens.map f.base).obj V) (genericPoint X) hyV
-          ((((RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
+          ((((Stacks.RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
             f.toLRSHom.toShHom).unit.app L).val.app (op V)).hom t) ≠ 0 := by
     let _ : Algebra (Y.presheaf.stalk (f.base (genericPoint X)))
         (X.presheaf.stalk (genericPoint X)) :=
       (f.toLRSHom.toShHom.hom.stalkMap (genericPoint X)).hom.toAlgebra
-    obtain ⟨e, he⟩ := RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
+    obtain ⟨e, he⟩ := Stacks.RingedSpaceModuleAdjunction.exists_modulePullbackStalkLinearEquiv
       f.toLRSHom.toShHom L (genericPoint X)
-    exact fun h0 => one_tmul_ne_zero_of_bijective_smul (A := X.presheaf.stalk (genericPoint X))
+    exact fun h0 => Stacks.one_tmul_ne_zero_of_bijective_smul (A := X.presheaf.stalk (genericPoint X))
       hbasis (((he V hyV t).symm.trans (congrArg e h0)).trans (map_zero e))
   -- hence so is the germ of its meromorphic image, and so is the germ of `f^* s`
-  refine germ_top_ne_zero_of_germ_ne_zero _ (pullbackMeromorphicSection f.toLRSHom hf L s)
+  refine Stacks.AlgebraicGeometry.germ_top_ne_zero_of_germ_ne_zero _ (Stacks.AlgebraicGeometry.pullbackMeromorphicSection f.toLRSHom hf L s)
     (U := (Opens.map f.base).obj V) (x := genericPoint X) hyV ?_
   rw [hσU]
-  exact germ_toMeromorphicSectionSheafAsModule_ne_zero _
+  exact Stacks.AlgebraicGeometry.germ_toMeromorphicSectionSheafAsModule_ne_zero _
     (U := (Opens.map f.base).obj V) (x := genericPoint X) hyV _ hgermn
 
 end AlgebraicGeometry
@@ -267,15 +267,15 @@ instance at a closed immersion of
 `AlgebraicGeometry.isRegularMeromorphicSection_pullbackMeromorphicSection`, which is itself a
 special case of part (2) of Tag 02OY. -/
 theorem isRegularMeromorphicSection_pullbackMeromorphicSection_subschemeι {X : Scheme.{u}}
-    (W : X.IdealSheafData) [IsIntegral W.subscheme]
+    (W : X.IdealSheafData) [AlgebraicGeometry.IsIntegral W.subscheme]
     (hW : (W.support : Set X) ∈ irreducibleComponents X) (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (s : MeromorphicSection X.sheaf L) (hs : IsRegularMeromorphicSection X.sheaf L s) :
-    IsRegularMeromorphicSection W.subscheme.sheaf
+    (s : AlgebraicGeometry.MeromorphicSection X.sheaf L) (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s) :
+    AlgebraicGeometry.IsRegularMeromorphicSection W.subscheme.sheaf
       ((RingedSpaceModuleAdjunction.modulePullback W.subschemeι.toLRSHom.toShHom).obj L)
-      (pullbackMeromorphicSection W.subschemeι.toLRSHom
+      (AlgebraicGeometry.pullbackMeromorphicSection W.subschemeι.toLRSHom
         (pullbacksMeromorphicSections_subschemeι W hW) L s) :=
-  isRegularMeromorphicSection_pullbackMeromorphicSection W.subschemeι
+  AlgebraicGeometry.isRegularMeromorphicSection_pullbackMeromorphicSection W.subschemeι
     (pullbacksMeromorphicSections_subschemeι W hW)
     (subschemeι_genericPoint_mem_genericPoints W hW) L hL s hs
 

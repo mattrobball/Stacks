@@ -53,6 +53,7 @@ of `Hom(K_i[j], K'_i)` to `Hom(X_i[j], K')` for `X_i = g_{i!}O_i ⊗^L_O K`, and
 * [Stacks Project, Tag 0D9P](https://stacks.math.columbia.edu/tag/0D9P)
 -/
 
+namespace Stacks
 attribute [local instance]
   CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
 attribute [local instance]
@@ -66,7 +67,7 @@ attribute [local instance]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor _root_.AlgebraicGeometry
 open Stacks.Cohomology.DerivedPushforward
 open Stacks.Sheaves.RingedToposModules Stacks.SheafOfModules.Tensor
 open scoped Simplicial
@@ -376,7 +377,7 @@ theorem isIso_homEquiv_moduleProjectionLeftDerived_comp_of_homEquiv_eq_id (n : S
       ((congrArg ((S.componentModuleLowerShriekAdjunction (S.totalRingSheaf O) n).homEquiv
         _ _).symm ha).trans
       (((S.componentModuleLowerShriekAdjunction (S.totalRingSheaf O) n).homEquiv_counit _ _ _).trans
-        ((congrArg (fun k => k ≫ _) (Functor.map_id _ _)).trans (Category.id_comp _))))
+        ((congrArg (fun k => k ≫ _) (map_id _ _)).trans (Category.id_comp _))))
   convert S.isIso_componentModuleProjectionAdjunctDerived_comp_augmentation O n K using 1
   exact ((S.componentModuleLowerShriekLeftDerivedAdjunction O n).homEquiv_naturality_right _
     _).trans (congrArg (fun k => k ≫ _) (Equiv.apply_symm_apply _ _))
@@ -384,3 +385,4 @@ theorem isIso_homEquiv_moduleProjectionLeftDerived_comp_of_homEquiv_eq_id (n : S
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

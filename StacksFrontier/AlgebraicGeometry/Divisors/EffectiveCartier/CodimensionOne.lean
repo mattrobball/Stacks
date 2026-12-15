@@ -26,16 +26,18 @@ Cartier divisor.
 * [Stacks Project, Tag 0AGA](https://stacks.math.columbia.edu/tag/0AGA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Divisors TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Divisors _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem affine_prime_height_one_gives_stalk_regular
-    {X : Scheme.{u}} (I : X.IdealSheafData) (x : X)
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) (x : X)
     (U : X.affineOpens) (hxU : x ∈ U.val)
     (p : Ideal Γ(X, U)) (hp : p.IsPrime)
     (hpU : p ≤ (U.property.primeIdealOf ⟨x, hxU⟩).asIdeal)
@@ -63,20 +65,20 @@ private theorem affine_prime_height_one_gives_stalk_regular
     exact hprincipal.span_singleton_generator.symm
 
 /-- The image of the generic point of `I.subscheme` is a generic point of `I.support`. -/
-private lemma isGenericPoint_subschemeι_genericPoint {X : Scheme.{u}} (I : X.IdealSheafData)
-    [IsIntegral I.subscheme] :
+private lemma isGenericPoint_subschemeι_genericPoint {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsIntegral I.subscheme] :
     IsGenericPoint (I.subschemeι (_root_.genericPoint I.subscheme)) (I.support : Set X) := by
   have h := (genericPoint_spec I.subscheme).image I.subschemeι.continuous
   simpa [I.range_subschemeι, I.support.isClosed.closure_eq] using h
 
 /-- The generic point of `I.subscheme` lies in every open set meeting `I.support`. -/
-private lemma genericPoint_mem_of_mem_support {X : Scheme.{u}} (I : X.IdealSheafData)
-    [IsIntegral I.subscheme] {x : X} (hx : x ∈ I.support) {U : X.Opens} (hxU : x ∈ U) :
+private lemma genericPoint_mem_of_mem_support {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
+    [AlgebraicGeometry.IsIntegral I.subscheme] {x : X} (hx : x ∈ I.support) {U : X.Opens} (hxU : x ∈ U) :
     I.subschemeι (_root_.genericPoint I.subscheme) ∈ U :=
   ((isGenericPoint_subschemeι_genericPoint I).mem_open_set_iff U.isOpen).2 ⟨x, hx, hxU⟩
 
 /-- A point of an affine open lies in the support iff its prime contains the ideal of `I`. -/
-private lemma primeIdealOf_mem_zeroLocus_iff {X : Scheme.{u}} (I : X.IdealSheafData)
+private lemma primeIdealOf_mem_zeroLocus_iff {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData)
     (U : X.affineOpens) {w : X} (hw : w ∈ U.val) :
     U.property.primeIdealOf ⟨w, hw⟩ ∈ PrimeSpectrum.zeroLocus (I.ideal U : Set Γ(X, U)) ↔
       w ∈ I.support := by
@@ -87,9 +89,9 @@ private lemma primeIdealOf_mem_zeroLocus_iff {X : Scheme.{u}} (I : X.IdealSheafD
   exact (I.mem_support_iff_of_mem hw).symm
 
 private theorem affineIdeal_eq_genericPrime_of_integral
-    {X : Scheme.{u}} (I : X.IdealSheafData) [IsIntegral I.subscheme]
+    {X : AlgebraicGeometry.Scheme.{u}} (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
     (x : X) (hx : x ∈ I.support) (U : X.affineOpens) (hxU : x ∈ U.val)
-    (hcodim : codimension (IrreducibleCloseds.closureSingleton
+    (hcodim : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
       (I.subschemeι (_root_.genericPoint I.subscheme))) = 1) :
     I.ideal U = (U.property.primeIdealOf
       ⟨I.subschemeι (_root_.genericPoint I.subscheme),
@@ -97,7 +99,7 @@ private theorem affineIdeal_eq_genericPrime_of_integral
       (I.ideal U).IsPrime ∧ (I.ideal U).height = 1 := by
   let η := _root_.genericPoint I.subscheme
   let y := I.subschemeι η
-  have hU : IsAffineOpen U.val := U.property
+  have hU : AlgebraicGeometry.IsAffineOpen U.val := U.property
   have hyGen : IsGenericPoint y (I.support : Set X) := isGenericPoint_subschemeι_genericPoint I
   have hyU : y ∈ U.val := genericPoint_mem_of_mem_support I hx hxU
   let q := hU.primeIdealOf ⟨y, hyU⟩
@@ -118,7 +120,7 @@ private theorem affineIdeal_eq_genericPrime_of_integral
   let f : U.val → PrimeSpectrum Γ(X, U) := fun z => hU.primeIdealOf z
   have hf : Continuous f := by
     change Continuous (fun z : U.val => hU.isoSpec.hom z)
-    exact Scheme.Hom.continuous hU.isoSpec.hom
+    exact AlgebraicGeometry.Scheme.Hom.continuous hU.isoSpec.hom
   have himage : f '' (Subtype.val ⁻¹' (I.support : Set X)) =
       PrimeSpectrum.zeroLocus (I.ideal U) := by
     ext z
@@ -126,7 +128,7 @@ private theorem affineIdeal_eq_genericPrime_of_integral
     · rintro ⟨⟨w, hwU⟩, hwS, rfl⟩
       exact (primeIdealOf_mem_zeroLocus_iff I U hwU).mpr hwS
     · intro hz
-      let zS : Spec Γ(X, U) := z
+      let zS : AlgebraicGeometry.Spec Γ(X, U) := z
       let w := hU.fromSpec zS
       have hwU : w ∈ U.val := by
         have hwR : w ∈ Set.range hU.fromSpec := ⟨zS, rfl⟩
@@ -151,22 +153,22 @@ private theorem affineIdeal_eq_genericPrime_of_integral
   have hq : q = q0 := hgenQ.eq hgenQ0
   have hIdeal : I.ideal U = q.asIdeal := by
     simpa [q0] using congrArg PrimeSpectrum.asIdeal hq.symm
-  have hcodim' : Order.coheight (IrreducibleCloseds.closureSingleton y) = 1 := by
+  have hcodim' : Order.coheight (TopologicalSpace.IrreducibleCloseds.closureSingleton y) = 1 := by
     simpa [codimension_eq_coheight, y] using hcodim
   have hycodim : Order.coheight y = 1 := by
     have hEq : (irreducibleSetEquivPoints (α := X)).symm y =
-        IrreducibleCloseds.closureSingleton y := IrreducibleCloseds.ext rfl
+        TopologicalSpace.IrreducibleCloseds.closureSingleton y := IrreducibleCloseds.ext rfl
     rw [← hEq, Order.coheight_orderIso (irreducibleSetEquivPoints (α := X)).symm] at hcodim'
     exact hcodim'
   let uPoint : U.val.toScheme := ⟨y, hyU⟩
   have hheightQ : q.asIdeal.height = 1 := by
-    rw [idealHeight_eq_coheight (CommRingCat.of (Γ(X, U))) q]
+    rw [AlgebraicGeometry.idealHeight_eq_coheight (CommRingCat.of (Γ(X, U))) q]
     change Order.coheight (hU.isoSpec.hom uPoint) = 1
     calc
       Order.coheight (hU.isoSpec.hom uPoint) = Order.coheight uPoint :=
-        coheight_eq_of_isOpenImmersion hU.isoSpec.hom
-      _ = Order.coheight (Scheme.Opens.ι U.val uPoint) :=
-        (coheight_eq_of_isOpenImmersion (Scheme.Opens.ι U.val) (x := uPoint)).symm
+        AlgebraicGeometry.coheight_eq_of_isOpenImmersion hU.isoSpec.hom
+      _ = Order.coheight (AlgebraicGeometry.Scheme.Opens.ι U.val uPoint) :=
+        (AlgebraicGeometry.coheight_eq_of_isOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι U.val) (x := uPoint)).symm
       _ = 1 := by simpa [uPoint, y] using hycodim
   exact ⟨hIdeal, hIprime, by simpa [hIdeal] using hheightQ⟩
 
@@ -174,16 +176,16 @@ private theorem affineIdeal_eq_genericPrime_of_integral
 divisor when the ambient local rings along it are UFDs. -/
 @[stacks 0AGA, ega "IV 21.7.4" "c) => a'')", ega "IV 21.6.9" "(ii) c) ⇒ b)"]
 theorem isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoid
-    {X : Scheme.{u}} [IsLocallyNoetherian X]
-    (I : X.IdealSheafData) [IsIntegral I.subscheme]
-    (hcodim : codimension (IrreducibleCloseds.closureSingleton
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
+    (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
+    (hcodim : codimension (TopologicalSpace.IrreducibleCloseds.closureSingleton
       (I.subschemeι (_root_.genericPoint I.subscheme))) = 1)
     (hUFD : ∀ x : X, x ∈ I.support →
       UniqueFactorizationMonoid (X.presheaf.stalk x)) :
     IsEffectiveCartierDivisor I := by
   refine isEffectiveCartierDivisor_of_stalk_regular_principal I fun x hx ↦ ?_
   obtain ⟨W, hW, hxW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by simp)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by simp)
   let U : X.affineOpens := ⟨W, hW⟩
   have hxU : x ∈ U.val := hxW
   obtain ⟨-, hprime, hheight⟩ := affineIdeal_eq_genericPrime_of_integral I x hx U hxU hcodim
@@ -194,3 +196,4 @@ theorem isEffectiveCartierDivisor_of_codimension_one_of_uniqueFactorizationMonoi
 end AlgebraicGeometry
 
 end
+end Stacks

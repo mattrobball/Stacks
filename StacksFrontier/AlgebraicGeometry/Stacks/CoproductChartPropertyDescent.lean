@@ -85,11 +85,13 @@ presentation (**Stacks 06Q2**, part (1)) and relative étaleness.
 * [Stacks Project, Tag 0DFQ](https://stacks.math.columbia.edu/tag/0DFQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
@@ -97,7 +99,7 @@ universe u v w
 
 namespace Space.Topology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The étale precoverage of algebraic spaces over `S` is contained in the fppf one. -/
 @[stacks 0DFC "étale coverings, at the precoverages"]
@@ -117,7 +119,7 @@ end Space.Topology
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The relative property read on an arbitrary smooth surjective chart -/
 
@@ -135,15 +137,15 @@ theorem hasRelativeProperty_iff_prop_representingMap_chartBaseChange
     (h𝒯 : IsRepresentableByAlgebraicSpace B S hS 𝒯.val)
     (V₀ : BigFppfOver B S hS) (a : schemeStack.{u, w} B S hS V₀ ⟶ 𝒳)
     (haSm : AlgebraicStacks.IsSmooth B S hS a) (haSurj : IsSurjective B S hS a)
-    {Sq : Bicategory.TwoCommSq a c} (hSq : Bicategory.IsTwoFibreProduct Sq)
+    {Sq : CategoryTheory.Bicategory.TwoCommSq a c} (hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (eF : StacksRepresentableCFG.EquivalenceOver Sq.pt.val.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     HasRelativeProperty B S hS P c.hom
         (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property h𝒯 c.hom) ↔
       P (ObjectProperty.homMk (representingMap B S hS Sq.pt.val
           (schemeStack.{u, w} B S hS V₀).val F (yoneda.obj V₀) eF
-          (PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) :
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀) Sq.fst.hom) :
         (⟨F, hF⟩ : AlgebraicSpaces B S hS) ⟶
           schemeSpace V₀) := by
   have hcrep := isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property h𝒯 c.hom
@@ -152,19 +154,19 @@ theorem hasRelativeProperty_iff_prop_representingMap_chartBaseChange
     (AlgebraicStacks.isLocallyOfFinitePresentation_of_isSmooth B S hS a haSm) Sq hSq) ?_
   have key := fun hc ↦ hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS P Sq.fst.hom hc
     F (yoneda.obj V₀) hF (isAlgebraicSpace_yoneda B S hS V₀) eF
-    (PresheafOfCategories.sliceElementsEquivalenceOver V₀)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V₀)
   exact ⟨fun h ↦ (key h.1).mp h.2,
     fun h ↦ ⟨isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ c.hom a.hom _
-    (Bicategory.isTwoFibreProduct_underlying (P := Sq)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_underlying (P := Sq)
       (twoFibreProductSquareAlgebraicStacks B S hS a c) hSq
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         a.hom c.hom)) hcrep, (key _).mpr h⟩⟩
 
 /-! ### Transport of a relative property along a 2-isomorphism -/
 
 /-- **Two 2-isomorphic 1-morphisms have a relative property together.** -/
 theorem relativeProperty_congr_twoIso (P : MorphismProperty (AlgebraicSpaces B S hS))
-    {𝒜 𝒞 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒜 𝒞 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {p q : 𝒜 ⟶ 𝒞} (e : p ≅ q) (h : RelativeProperty B S hS P p) :
     RelativeProperty B S hS P q := by
   have ha : Functor.IsEquivalence (BasedFunctor.id 𝒜.val).toFunctor :=
@@ -202,7 +204,7 @@ theorem relativeProperty_of_isColimit_of_forall_relativeProperty
     (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS 𝒳.property
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS W) g.hom)
     (fun i ↦ relativeProperty_congr_twoIso B S hS P
-      (Bicategory.InducedBicategory.isoHom (hfg i).some.symm) (hf i))
+      (CategoryTheory.Bicategory.InducedBicategory.isoHom (hfg i).some.symm) (hf i))
 
 /-- **Local quasi-finiteness descends from the summands to a 1-morphism out of a coproduct of
 objects of the site.** If `schemeStackMap (jj i) ≫ g` is 2-isomorphic to `f i` and every `f i` is
@@ -310,3 +312,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

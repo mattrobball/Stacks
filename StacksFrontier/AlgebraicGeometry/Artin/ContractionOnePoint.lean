@@ -42,17 +42,19 @@ the form in which the three proofs use it.
 * [Stacks Project, Tag 0GI7](https://stacks.math.columbia.edu/tag/0GI7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A sheaf on the big fppf site of `S` has at most one section over an object whose underlying
 scheme is empty: the empty family covers it. -/
@@ -67,7 +69,7 @@ theorem subsingleton_obj_of_isEmpty {P : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w}
   have hmem : Sieve.generate (Presieve.ofArrows Z f) ∈ BigFppfOver.topology B S hS U := by
     refine sieve_generate_ofArrows_mem_topology Z f ?_
     rw [hbot]
-    exact Scheme.bot_mem_precoverage _ _
+    exact AlgebraicGeometry.Scheme.bot_mem_precoverage _ _
   refine ⟨fun x y => (((isSheaf_iff_isSheaf_of_type _ _).mp hP) _ hmem).isSeparatedFor.ext
     fun V g hg => ?_⟩
   obtain ⟨_, _, _, ⟨j⟩, _⟩ := hg
@@ -77,7 +79,7 @@ end BigFppfOver
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An object of the big fppf site over `S` whose represented presheaf has no points has an empty
 underlying scheme. -/
@@ -99,7 +101,7 @@ end Space
 
 namespace Artin.ContractionSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {c : ContractionSituation B S hS} {V : BigFppfOver B S hS}
 
 /-- On an object of the site with a single point, the closed subset of a triple is empty or
@@ -308,3 +310,4 @@ end Artin.ContractionSituation
 end AlgebraicGeometry
 
 end
+end Stacks

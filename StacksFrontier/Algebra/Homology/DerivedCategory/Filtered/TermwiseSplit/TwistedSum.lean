@@ -11,23 +11,25 @@ producing a twist (`exists_twist`), its assembly into a filtered complex (`twist
 (`CochainComplex.exists_termwiseSplit_shortExact_of_filteredQuasiIso_of_injective_gr`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w v u
 
-open CategoryTheory Limits Opposite HomologicalComplex
+open _root_.CategoryTheory Limits Opposite _root_.HomologicalComplex
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜]
 
 
 section FilteredTermwiseSplit
 
-open CategoryTheory Limits Opposite CategoryTheory.FilteredObject
+open _root_.CategoryTheory Limits Opposite _root_.CategoryTheory.FilteredObject
 
 namespace CochainComplex.FilteredInjective.TermwiseSplit
+open scoped _root_.CochainComplex
 
 open CochainComplex.FilteredInjective.Degreewise
-open CochainComplex.FilteredInjective.Resolution (filtrationOfSteps homFromDegreeZero
+open _root_.Stacks.CochainComplex.FilteredInjective.Resolution (filtrationOfSteps homFromDegreeZero
   homFromDegreeZero_f_zero homFromDegreeZero_f_of_ne)
 
 attribute [local simp] evalFil_ι_app homFromDegreeZero_f_zero homFromDegreeZero_f_of_ne
@@ -212,8 +214,8 @@ private theorem exists_twistStep {C I J : FilteredObject (CochainComplex 𝒜 �
       IsZero ((C.filtration.obj (op q)).X n))
     (hJfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((J.filtration.ι.app (op p)).f n) ∧
       IsZero ((J.filtration.obj (op q)).X n))
-    (hIfin : ∀ n : ℤ, (evalFil I n).filtration.IsFinite)
-    (hIinj : ∀ p n : ℤ, Injective ((gr p).obj (evalFil I n)))
+    (hIfin : ∀ n : ℤ, (CategoryTheory.Filtration.IsFinite (evalFil I n).filtration))
+    (hIinj : ∀ p n : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj (evalFil I n)))
     (k : ℕ) (d : evalFil J (k : ℤ) ⟶ evalFil I ((k : ℤ) + 1)) (hd : TwistCond c k d) :
     ∃ d' : evalFil J ((k : ℤ) + 1) ⟶ evalFil I ((k : ℤ) + 1 + 1),
       evalD J (k : ℤ) ≫ d' = d ≫ evalD I ((k : ℤ) + 1) ∧ TwistCond c (k + 1) d' := by
@@ -293,8 +295,8 @@ private theorem exists_twist {A B C I J : FilteredObject (CochainComplex 𝒜 �
     [A.X.IsStrictlyGE 0] [A.X.IsStrictlyLE 0] [C.X.IsStrictlyGE 0] [C.X.IsStrictlyLE 0]
     [I.X.IsStrictlyGE 0] [J.X.IsStrictlyGE 0]
     (α : A ⟶ B) (β : B ⟶ C) (a : A ⟶ I) (c : C ⟶ J) (hcomp : α.hom ≫ β.hom = 0)
-    (hgr : ∀ (p : ℤ) (h : (gr p).map α ≫
-        (gr p).map β = 0),
+    (hgr : ∀ (p : ℤ) (h : (CategoryTheory.FilteredObject.gr p).map α ≫
+        (CategoryTheory.FilteredObject.gr p).map β = 0),
       (ShortComplex.mk _ _ h).ShortExact)
     (_ha : CochainComplex.filteredQuasiIso 𝒜 a) (hc : CochainComplex.filteredQuasiIso 𝒜 c)
     (hA : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((A.filtration.ι.app (op p)).f n) ∧
@@ -307,17 +309,17 @@ private theorem exists_twist {A B C I J : FilteredObject (CochainComplex 𝒜 �
       IsZero ((I.filtration.obj (op q)).X n))
     (hJfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((J.filtration.ι.app (op p)).f n) ∧
       IsZero ((J.filtration.obj (op q)).X n))
-    (hI : ∀ p n : ℤ, Injective (((gr p).obj I).X n)) :
+    (hI : ∀ p n : ℤ, Injective (((CategoryTheory.FilteredObject.gr p).obj I).X n)) :
     ∃ (t : Twist I J) (b : evalFil B 0 ⟶ evalFil I 0),
       (evalFunctor 0).map α ≫ b = (evalFunctor 0).map a ∧
       b ≫ evalD I 0 = (evalFunctor 0).map β ≫ (evalFunctor 0).map c ≫ t.δ 0 := by
-  have hIfin' : ∀ n : ℤ, (evalFil I n).filtration.IsFinite := isFinite_eval hIfin
-  have hIinj : ∀ p n : ℤ, Injective ((gr p).obj (evalFil I n)) := fun p n =>
+  have hIfin' : ∀ n : ℤ, (CategoryTheory.Filtration.IsFinite (evalFil I n).filtration) := isFinite_eval hIfin
+  have hIinj : ∀ p n : ℤ, Injective ((CategoryTheory.FilteredObject.gr p).obj (evalFil I n)) := fun p n =>
     Injective.of_iso (PreservesCokernel.iso (HomologicalComplex.eval 𝒜 (ComplexShape.up ℤ) n)
       (I.filtration.diagram.map (homOfLE (Int.le_add_one le_rfl) : (p : ℤ) ⟶ p + 1).op)) (hI p n)
   have := isStrictHom_evalFunctor_map_of_shortExact_gradedPiece α β hgr hcomp hA hB 0
   -- the extension `b : B ⟶ I^0` of `a` along the strict monomorphism `α`
-  obtain ⟨b, hb⟩ := factors_of_isFilteredInjective ((evalFunctor 0).map a)
+  obtain ⟨b, hb⟩ := CategoryTheory.FilteredObject.factors_of_isFilteredInjective ((evalFunctor 0).map a)
     ((evalFunctor 0).map α) ⟨hIfin' 0, fun p => hIinj p 0⟩
   have hA1 : IsZero (A.X.X (0 + 1)) := A.X.isZero_of_isStrictlyLE 0 (0 + 1) (by norm_num)
   have hab : ((evalFunctor 0).map α ≫ b ≫ evalD I 0).hom = 0 := by
@@ -341,11 +343,11 @@ private theorem exists_twist {A B C I J : FilteredObject (CochainComplex 𝒜 �
     have h2 := huniq 0 (FilteredObject.hom_ext (by
       change β.hom.f 0 ≫ (0 : evalFil C 0 ⟶ evalFil I ((0 : ℤ) + 1 + 1)).hom =
         ((evalFunctor 0).map β ≫ bbar ≫ evalD I ((0 : ℤ) + 1)).hom
-      rw [zero_hom, comp_zero, hkey]))
-    rw [h1, ← h2, zero_hom]
+      rw [CategoryTheory.FilteredObject.zero_hom, comp_zero, hkey]))
+    rw [h1, ← h2, CategoryTheory.FilteredObject.zero_hom]
   -- the extension `δ^0 : J^0 ⟶ I^1` of `b̄` along the strict monomorphism `c`
   have := isStrictHom_evalFunctor_map_of_filteredQuasiIso c hc hC hJfin
-  obtain ⟨d₀, hd₀⟩ := factors_of_isFilteredInjective bbar ((evalFunctor 0).map c)
+  obtain ⟨d₀, hd₀⟩ := CategoryTheory.FilteredObject.factors_of_isFilteredInjective bbar ((evalFunctor 0).map c)
     ⟨hIfin' ((0 : ℤ) + 1), fun p => hIinj p ((0 : ℤ) + 1)⟩
   have hcond : TwistCond c 0 d₀ := by
     change ((evalFunctor 0).map c ≫ d₀ ≫ evalD I ((0 : ℤ) + 1)).hom = 0
@@ -372,7 +374,7 @@ private lemma diagram_map_f_comp_ι_app_f (K : FilteredObject (CochainComplex �
     {i j : ℤᵒᵖ} (f : i ⟶ j) (n : ℤ) :
     (K.filtration.diagram.map f).f n ≫ (K.filtration.ι.app j).f n = (K.filtration.ι.app i).f n :=
   congrArg (fun g : K.filtration.obj i ⟶ K.X => g.f n)
-    (Filtration.diagram_map_comp_ι_app K.filtration f)
+    (CategoryTheory.Filtration.diagram_map_comp_ι_app K.filtration f)
 
 namespace Twist
 
@@ -693,6 +695,7 @@ private theorem exists_of_twist {A B C I J : FilteredObject (CochainComplex 𝒜
 end CochainComplex.FilteredInjective.TermwiseSplit
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 open FilteredInjective.TermwiseSplit in
 /-- **Stacks 05TV.** Let `𝒜` be an abelian category and let `0 → A → B → C → 0` be a short exact
@@ -716,13 +719,13 @@ public theorem exists_termwiseSplit_shortExact_of_filteredQuasiIso_of_injective_
     [I.X.IsStrictlyGE 0] [J.X.IsStrictlyGE 0]
     (α : A ⟶ B) (β : B ⟶ C) (a : A ⟶ I) (c : C ⟶ J)
     (hcomp : α.hom ≫ β.hom = 0)
-    (hgr : ∀ p : ℤ, (ShortComplex.mk ((gr p).map α)
-      ((gr p).map β) (by
+    (hgr : ∀ p : ℤ, (ShortComplex.mk ((CategoryTheory.FilteredObject.gr p).map α)
+      ((CategoryTheory.FilteredObject.gr p).map β) (by
         have hz : ∀ q : ℤᵒᵖ, (α ≫ β).natTrans.app q = 0 := fun q =>
           zero_of_comp_mono (C.filtration.ι.app q) (by simp [hcomp])
         rw [← Functor.map_comp]
         apply coequalizer.hom_ext
-        simp only [grMap_map, cokernel.π_desc, hz, zero_comp]
+        simp only [CategoryTheory.FilteredObject.grMap_map, cokernel.π_desc, hz, zero_comp]
         exact comp_zero.symm)).ShortExact)
     (ha : filteredQuasiIso 𝒜 a) (hc : filteredQuasiIso 𝒜 c)
     (hA : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((A.filtration.ι.app (op p)).f n) ∧
@@ -733,7 +736,7 @@ public theorem exists_termwiseSplit_shortExact_of_filteredQuasiIso_of_injective_
       IsZero ((C.filtration.obj (op q)).X n))
     (hJfin : ∀ n : ℤ, ∃ p q : ℤ, IsIso ((J.filtration.ι.app (op p)).f n) ∧
       IsZero ((J.filtration.obj (op q)).X n))
-    (hI : ∀ n : ℤ, (evalFil I n).IsFilteredInjective) :
+    (hI : ∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (evalFil I n))) :
     ∃ (M : FilteredObject (CochainComplex 𝒜 ℤ) ℤᵒᵖ) (u : I ⟶ M) (v : M ⟶ J) (b : B ⟶ M)
       (huv : u.hom ≫ v.hom = 0), (ShortComplex.mk u.hom v.hom huv).ShortExact ∧
       α ≫ b = a ≫ u ∧ b ≫ v = β ≫ c ∧
@@ -755,3 +758,4 @@ end CochainComplex
 end FilteredTermwiseSplit
 
 end
+end Stacks

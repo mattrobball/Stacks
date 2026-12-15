@@ -72,19 +72,19 @@ Noetherian scheme and `ℱ` a sheaf of `Λ`-modules on `S_étale`. If for every 
 constructible, then `ℱ` is constructible: the closed complement of `U` carries its reduced
 subscheme structure, and `S` is covered by the closed immersion of `S_red`. -/
 theorem isConstructibleEtaleModule_of_forall_exists_opens_of_isReduced {S : Scheme.{u}}
-    [IsNoetherian S] (F : EtaleModules.{u, r} Λ S)
-    (h : ∀ (T : Scheme.{u}) (i : T ⟶ S) [IsClosedImmersion i] [IsReduced T], Nonempty T →
+    [AlgebraicGeometry.IsNoetherian S] (F : EtaleModules.{u, r} Λ S)
+    (h : ∀ (T : Scheme.{u}) (i : T ⟶ S) [IsClosedImmersion i] [AlgebraicGeometry.IsReduced T], Nonempty T →
       ∃ U : T.Opens, (U : Set T).Nonempty ∧
         IsConstructibleEtaleModule Λ ((etaleModuleInverseImage.{u, r} Λ (U.ι ≫ i)).obj F)) :
     IsConstructibleEtaleModule Λ F := by
   suffices H : ∀ C : TopologicalSpace.Closeds S, ∀ (T : Scheme.{u}) (i : T ⟶ S)
-      [IsClosedImmersion i] [IsReduced T], Set.range i.base = (C : Set S) →
+      [IsClosedImmersion i] [AlgebraicGeometry.IsReduced T], Set.range i.base = (C : Set S) →
       IsConstructibleEtaleModule Λ ((etaleModuleInverseImage.{u, r} Λ i).obj F) by
     have : IsLocallyNoetherian S := IsNoetherian.toIsLocallyNoetherian
     have : QuasiSeparatedSpace S := IsLocallyNoetherian.quasiSeparatedSpace
     let Sr := (Scheme.IdealSheafData.vanishingIdeal (⊤ : TopologicalSpace.Closeds S)).subscheme
     let ι := (Scheme.IdealSheafData.vanishingIdeal (⊤ : TopologicalSpace.Closeds S)).subschemeι
-    have : IsReduced Sr := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+    have : AlgebraicGeometry.IsReduced Sr := AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     have hι : Set.range ι.base = Set.univ := by
       rw [Scheme.IdealSheafData.range_subschemeι,
         Scheme.IdealSheafData.coe_support_vanishingIdeal]
@@ -98,7 +98,7 @@ theorem isConstructibleEtaleModule_of_forall_exists_opens_of_isReduced {S : Sche
   induction C using WellFoundedLT.induction with
   | ind C ih =>
   intro T i _ _ hC
-  have : IsNoetherian T := isNoetherian_of_isClosedImmersion i
+  have : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_of_isClosedImmersion i
   have : IsLocallyNoetherian T := IsNoetherian.toIsLocallyNoetherian
   have : QuasiSeparatedSpace T := IsLocallyNoetherian.quasiSeparatedSpace
   rcases isEmpty_or_nonempty T with hT | hT
@@ -109,7 +109,7 @@ theorem isConstructibleEtaleModule_of_forall_exists_opens_of_isReduced {S : Sche
   let Zc : TopologicalSpace.Closeds T := ⟨(U : Set T)ᶜ, U.isOpen.isClosed_compl⟩
   let Z := (Scheme.IdealSheafData.vanishingIdeal Zc).subscheme
   let ι : Z ⟶ T := (Scheme.IdealSheafData.vanishingIdeal Zc).subschemeι
-  have : IsReduced Z := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsReduced Z := AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have hι : Set.range ι.base = (U : Set T)ᶜ :=
     (Scheme.IdealSheafData.range_subschemeι _).trans
       (Scheme.IdealSheafData.coe_support_vanishingIdeal _)
@@ -137,17 +137,17 @@ is constructible**, on a Noetherian scheme (a case of [Stacks, Tag 095I]): by No
 on a reduced closed subscheme `T` the constructible sheaf `A|_T` is locally constant of finite type
 on an open neighbourhood `U` of a generic point, and so is `(A ⊗ N)|_U = A|_U ⊗ N|_U`. -/
 theorem isConstructibleEtaleModule_tensor_of_isLocallyFreeEtaleModule {S : Scheme.{u}}
-    [IsNoetherian S] {A N : EtaleModules.{u, 0} Λ S} (hA : IsConstructibleEtaleModule Λ A)
+    [AlgebraicGeometry.IsNoetherian S] {A N : EtaleModules.{u, 0} Λ S} (hA : IsConstructibleEtaleModule Λ A)
     (hN : IsLocallyFreeEtaleModule Λ N) : IsConstructibleEtaleModule Λ (A ⊗ N) := by
   refine isConstructibleEtaleModule_of_forall_exists_opens_of_isReduced Λ _ fun T i _ _ hT => ?_
-  have : IsNoetherian T := isNoetherian_of_isClosedImmersion i
-  let B := BigEtaleSite.containing T
-  have hTB : B.Contains T := BigEtaleSite.contains_containing T
+  have : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_of_isClosedImmersion i
+  let B := AlgebraicGeometry.BigEtaleSite.containing T
+  have hTB : B.Contains T := AlgebraicGeometry.BigEtaleSite.contains_containing T
   have hc : IsBigSiteConstructibleEtaleModule B (B.obj T hTB) Λ
       ((etaleModuleInverseImage.{u, 0} Λ i).obj A) :=
     (isConstructibleEtaleModule_iff_isConstructibleModuleSheaf Λ B hTB _).1
       (isConstructibleEtaleModule_etaleModuleInverseImage Λ i A hA)
-  have : IsReduced (B.obj T hTB).obj := ‹IsReduced T›
+  have : AlgebraicGeometry.IsReduced (B.obj T hTB).obj := ‹AlgebraicGeometry.IsReduced T›
   obtain ⟨η, hη⟩ : (genericPoints T).Nonempty := by
     rw [← Set.ne_empty_iff_nonempty]
     intro he

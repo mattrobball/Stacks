@@ -53,9 +53,10 @@ criterion, the fifth clause of Stacks 09XI.
 * [The Stacks Project, Tag 0G3H](https://stacks.math.columbia.edu/tag/0G3H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -141,7 +142,7 @@ private theorem henselianRing_of_surjective_of_ker_le_nilradical
     ring
 
 /-- Alias of `henselianPair_of_henselianRing`. -/
-private alias henselianPair_of_henselianRing := _root_.henselianPair_of_henselianRing
+private alias henselianPair_of_henselianRing := Stacks.henselianPair_of_henselianRing
 
 /-- **Stacks 0G3H.** A commutative ring derived complete with respect to an ideal forms a
 henselian pair with that ideal. -/
@@ -199,3 +200,4 @@ end PrincipalHenselianPair
 end
 
 end
+end Stacks

@@ -30,20 +30,22 @@ closed immersion of formal algebraic spaces (Stacks 0ANP) can be checked after t
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 /-- **A relative property descends along the change of base.** If every represented base change
 of the attached morphism `k_S` on the big fppf site of `S` has a property `Q` of morphisms of
 schemes, then so does every represented base change of `k` on the big fppf site of `V`. This
 is the converse of `AlgebraicGeometry.FormalSpace.relative_smallerBaseULiftMap`. -/
-theorem relative_of_relative_smallerBaseULiftMap (Q : MorphismProperty Scheme.{u})
+theorem relative_of_relative_smallerBaseULiftMap (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.RespectsIso Q] {G G' : (BigFppfOver B V hV)ᵒᵖ ⥤ Type (u + 1)}
     (k : G ⟶ G')
     (hk : (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).relative
@@ -98,7 +100,7 @@ theorem isClosedImmersion_of_smallerBaseSheafFunctor_map {G G' : FppfSheaf B V h
   refine ⟨(isRepresentableByAlgebraicSpacesULift_smallerBaseULiftMap_iff B V S hV hS g f.hom).mp
     hrep, fun U₀ ξ₀ => ?_⟩
   let Q := MorphismProperty.inverseImage
-    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   have hQ : Q.relative uliftYoneda.{u + 1}
       (pullback.fst (smallerBaseChart B V S hV hS g ξ₀)
@@ -116,3 +118,4 @@ theorem isClosedImmersion_of_smallerBaseSheafFunctor_map {G G' : FppfSheaf B V h
   exact relative_of_relative_smallerBaseULiftMap B V S hV hS g _ _ hQ'
 
 end AlgebraicGeometry.FormalSpace
+end Stacks

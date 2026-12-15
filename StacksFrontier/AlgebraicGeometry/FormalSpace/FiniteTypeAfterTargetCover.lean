@@ -36,15 +36,17 @@ clause (5) consumes.
 * [Stacks Project, Tag 0ANL](https://stacks.math.columbia.edu/tag/0ANL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ANL, condition (1) implies condition (3), for a square whose chart of the target
 is an affine formal algebraic space.** If `f` is locally of finite type and the square
@@ -107,3 +109,4 @@ theorem isLocallyOfFiniteTypeAfterTargetCover_of_isLocallyOfFiniteType {X Y : Fp
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

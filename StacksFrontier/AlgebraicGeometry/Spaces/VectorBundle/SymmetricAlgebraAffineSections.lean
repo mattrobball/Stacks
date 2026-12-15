@@ -72,15 +72,17 @@ carries out the same computation for a quasi-coherent module over an affine open
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
   (F : SheafOfModules.{u} (structureRingSheaf B S hS W)) (V : SmallEtale B S hS W.obj)
 
 /-- The sectionwise symmetric power of `ℰ`, restricted to the slice over a chart `V` on which
@@ -160,8 +162,8 @@ instance vectorBundleChartSectionsModule :
 
 namespace SymAlgSections
 
-open PresheafOfModules
-open scoped DirectSum
+open _root_.PresheafOfModules
+open scoped _root_.DirectSum
 
 /-- The homogeneous pieces of `Sym(ℰ)`, as a `ℤ`-indexed family of presheaves of modules. -/
 abbrev symPiece (n : ℤ) : PresheafOfModules.{u} (structureRingSheaf B S hS W).obj :=
@@ -176,15 +178,15 @@ chart. -/
 def pieceUnitHom (n : ℕ) :
     SymPow.symmetricPower n (vectorBundleChartRing B S hS W V) (F.val.obj (op V)) →+
       ((symPiece B S hS W F (n : ℤ)).obj (op V)) :=
-  ((sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-    (symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)).app (op V)).hom.toAddMonoidHom
+  ((PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+    (PresheafOfModules.symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)).app (op V)).hom.toAddMonoidHom
 
 /-- `pieceUnitHom` evaluates as the component at `V` of the degree-`n` sheafification unit. -/
 theorem pieceUnitHom_apply (n : ℕ)
     (x : SymPow.symmetricPower n (vectorBundleChartRing B S hS W V) (F.val.obj (op V))) :
     pieceUnitHom B S hS W F V n x =
-      Hom.app (sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-        (symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)) (op V) x := rfl
+      Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+        (PresheafOfModules.symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)) (op V) x := rfl
 
 /-- The degreewise sheafification unit followed by the inclusion of the degree-`n` summand of the
 direct sum of the sections. -/
@@ -207,11 +209,11 @@ theorem symPowerIncl_one
     (hx : (x : SymmetricAlgebra (vectorBundleChartRing B S hS W V) (F.val.obj (op V))) = 1) :
     symPowerIncl B S hS W F V 0 x = 1 :=
   (congrArg (DirectSum.of (fun m : ℤ => ((symPiece B S hS W F m).obj (op V) : Type u)) 0)
-      ((congrArg (Hom.app (sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-            (symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)) (op V))
+      ((congrArg (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+            (PresheafOfModules.symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)) (op V))
           (Subtype.ext hx :
-            x = (symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).one.eval (op V))).trans
-        ((symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).sheafify_one_eval
+            x = (PresheafOfModules.symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).one.eval (op V))).trans
+        ((PresheafOfModules.symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).sheafify_one_eval
           (𝟙 (structureRingSheaf B S hS W).obj) (op V)).symm)).trans
     ((symPresheafAlgebra B S hS W F).one_eq_incl (op V)).symm
 
@@ -228,10 +230,10 @@ theorem symPowerIncl_mul (i j : ℕ)
   Eq.symm
     (((symPresheafAlgebra B S hS W F).incl_mul_incl (i : ℤ) (j : ℤ) _ _).trans
       (congrArg (DirectSum.of (fun m : ℤ => ((symPiece B S hS W F m).obj (op V) : Type u)) _)
-        (((symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).sheafify_mul_unit
+        (((PresheafOfModules.symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).sheafify_mul_unit
             (𝟙 (structureRingSheaf B S hS W).obj) (i : ℤ) (j : ℤ) (op V) a b).trans
-          (congrArg (Hom.app (sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-              (symPowInt.{u, u + 1, u, u} ((i : ℤ) + (j : ℤ)) F.val)) (op V))
+          (congrArg (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+              (PresheafOfModules.symPowInt.{u, u + 1, u, u} ((i : ℤ) + (j : ℤ)) F.val)) (op V))
             (Subtype.ext hc.symm)))))
 
 /-- The degreewise sheafification unit as a ring homomorphism. -/
@@ -324,8 +326,8 @@ def pieceUnit (n : ℕ) :
 theorem pieceUnit_apply (n : ℕ)
     (x : SymPow.symmetricPower n (vectorBundleChartRing B S hS W V) (F.val.obj (op V))) :
     pieceUnit B S hS W F V e n x =
-      Hom.app (sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-        (symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)) (op V) x := rfl
+      Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+        (PresheafOfModules.symPowInt.{u, u + 1, u, u} (n : ℤ) F.val)) (op V) x := rfl
 
 /-- The degreewise sheafification unit, assembled over the nonnegative degrees. -/
 def natSumUnit :
@@ -425,7 +427,7 @@ def symPowersRingEquiv :
       (symPresheafAlgebra B S hS W F).Total (op V) :=
   RingEquiv.ofBijective (ofSymPowers B S hS W F V) (bijective_ofSymPowers B S hS W F V e)
 
-variable (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+variable (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
 
 /-- **The sections of `Sym(ℰ)` over an affine chart on which `ℰ` is free of finite rank are the
 symmetric algebra of the sections of `ℰ`.** -/
@@ -466,17 +468,17 @@ private theorem structureMap_eq (r : (structureRingSheaf B S hS W).obj.obj (op V
       ofSymPowers B S hS W F V (DirectSum.of (fun m : ℕ =>
           (SymPow.symmetricPower m (vectorBundleChartRing B S hS W V) (F.val.obj (op V)) : Type u))
           0 (symOne B S hS W F V r)) := by
-  have hone := (symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).sheafify_one_eval
+  have hone := (PresheafOfModules.symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).sheafify_one_eval
     (𝟙 (structureRingSheaf B S hS W).obj) (op V)
-  have hlin := ((sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-    (symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)).app (op V)).hom.map_smul r
-      ((symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).one.eval (op V))
+  have hlin := ((PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+    (PresheafOfModules.symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)).app (op V)).hom.map_smul r
+      ((PresheafOfModules.symPowIntGradedAlgebra.{u, u + 1, u, u} F.val).one.eval (op V))
   have h3 : r • (symmetricAlgebra B S hS W F).one.eval (op V) =
-      Hom.app (sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-        (symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)) (op V) (symOne B S hS W F V r) :=
+      Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+        (PresheafOfModules.symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)) (op V) (symOne B S hS W F V r) :=
     ((congrArg (fun y => r • y) hone).trans hlin.symm).trans
-      (congrArg (Hom.app (sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
-          (symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)) (op V))
+      (congrArg (Hom.app (PresheafOfModules.sheafifyUnit (𝟙 (structureRingSheaf B S hS W).obj)
+          (PresheafOfModules.symPowInt.{u, u + 1, u, u} (0 : ℤ) F.val)) (op V))
         (Subtype.ext
           (Algebra.algebraMap_eq_smul_one (R := vectorBundleChartRing B S hS W V)
             (A := SymmetricAlgebra (vectorBundleChartRing B S hS W V) (F.val.obj (op V))) r).symm))
@@ -561,3 +563,4 @@ end SymAlgSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

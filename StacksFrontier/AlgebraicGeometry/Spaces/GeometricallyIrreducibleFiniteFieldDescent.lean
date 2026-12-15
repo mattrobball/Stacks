@@ -50,17 +50,19 @@ replaces `X` by a model of finite presentation over `k` (Stacks 09NS), and concl
 * [Stacks Project, Tag 0B85](https://stacks.math.columbia.edu/tag/0B85)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Module
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Module
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Quasi-compact Zariski covers.** Every algebraic space has a Zariski covering by
 quasi-compact open subspaces: the members of the covering of
@@ -89,13 +91,13 @@ theorem isAbsolutelyQuasiSeparated_of_isQuasiSeparatedOver [QuasiSeparatedSpace 
 /-- **Base change of an open subspace.** If the base change of `F` along `T ⟶ S` is a scheme,
 so is that of every open subspace of `F`: base change preserves open immersions, and an open
 immersion into a scheme has scheme source. -/
-theorem isRepresentable_relocalizeRestrict_of_isOpenSubspace {T : Scheme.{u}}
+theorem isRepresentable_relocalizeRestrict_of_isOpenSubspace {T : AlgebraicGeometry.Scheme.{u}}
     (hT : B.Contains T) (g : B.obj hT ⟶ B.obj hS) {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (V : Subfunctor F) (hV : IsOpenSubspace B S hS V)
-    (hFT : ((OverShriek.relocalizeRestrict g).obj F).IsRepresentable) :
-    ((OverShriek.relocalizeRestrict g).obj V.toFunctor).IsRepresentable :=
+    (hFT : ((CategoryTheory.OverShriek.relocalizeRestrict g).obj F).IsRepresentable) :
+    ((CategoryTheory.OverShriek.relocalizeRestrict g).obj V.toFunctor).IsRepresentable :=
   have := hFT
-  Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
+  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable _
     (presheaf_inverseImage_relocalizeRestrict_map B T S hT hS g
       (@AlgebraicGeometry.IsOpenImmersion.{u}) inferInstance hV.2).1
 
@@ -103,7 +105,7 @@ end General
 
 section OverField
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- **Descent of schemes along a field extension of a finite field, from points of coprime
 degrees.** Let `k` be finite and `K/k` a field extension such that every finitely generated
@@ -112,14 +114,14 @@ degrees.** Let `k` be finite and `K/k` a field extension such that every finitel
 scheme. -/
 theorem isRepresentable_of_isRepresentable_baseChange_of_forall_coprime [Finite k] (K : Type u)
     [Field K] [Algebra k K]
-    (hK : B.Contains (Spec (.of K))) {F : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (.of k)) hk F)
-    (hqs : IsQuasiSeparatedOver B (Spec (.of k)) hk F)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) {F : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk F)
+    (hqs : IsQuasiSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk F)
     (hpts : ∀ A : Subalgebra k K, A.FG → ∀ d : ℕ, 0 < d →
       ∃ (L : Type u) (_ : Field L) (_ : Finite L) (_ : Algebra k L),
         Nat.Coprime (finrank k L) d ∧ Nonempty (A →ₐ[k] L))
-    (hbase : ((OverShriek.relocalizeRestrict
-      (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
+      (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         B.obj hK ⟶ B.obj hk)).obj F).IsRepresentable) :
     F.IsRepresentable := by
   obtain ⟨I, V, hcover, hqc⟩ := exists_isZariskiCover_isQuasiCompactSpace B _ hk hF
@@ -142,11 +144,11 @@ field extension. A quasi-separated algebraic space `X` over `k` such that `X_K` 
 scheme. -/
 theorem isRepresentable_of_isRepresentable_baseChange_of_isGeometricallyIrreducible [Finite k]
     (K : Type u) [Field K] [Algebra k K] (hK : Algebra.IsGeometricallyIrreducible k K)
-    (hK' : B.Contains (Spec (.of K))) {F : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (.of k)) hk F)
-    (hqs : IsQuasiSeparatedOver B (Spec (.of k)) hk F)
-    (hbase : ((OverShriek.relocalizeRestrict
-      (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
+    (hK' : B.Contains (AlgebraicGeometry.Spec (.of K))) {F : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk F)
+    (hqs : IsQuasiSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk F)
+    (hbase : ((CategoryTheory.OverShriek.relocalizeRestrict
+      (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) :
         B.obj hK' ⟶ B.obj hk)).obj F).IsRepresentable) :
     F.IsRepresentable :=
   isRepresentable_of_isRepresentable_baseChange_of_forall_coprime k B hk K hK' hF hqs
@@ -157,8 +159,9 @@ end OverField
 end AlgebraicGeometry.Space
 
 namespace Algebra.IsGeometricallyIrreducible
+open scoped _root_.Algebra
 
-open AlgebraicGeometry AlgebraicGeometry.Space
+open AlgebraicGeometry _root_.AlgebraicGeometry AlgebraicGeometry.Space
 
 /-- **Stacks 0BA7.** Let `k` be a finite field and `K/k` a geometrically irreducible field
 extension.
@@ -180,7 +183,7 @@ theorem finiteField_remark (k K : Type u) [Field k] [Finite k] [Field K] [Algebr
       (F : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u),
       IsAlgebraicSpace B (Spec (.of k)) hk F →
       IsQuasiSeparatedOver B (Spec (.of k)) hk F →
-      ((OverShriek.relocalizeRestrict
+      ((CategoryTheory.OverShriek.relocalizeRestrict
         (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap k K))) :
           B.obj hK' ⟶ B.obj hk)).obj F).IsRepresentable →
       F.IsRepresentable) :=
@@ -194,3 +197,4 @@ theorem finiteField_remark (k K : Type u) [Field k] [Finite k] [Field K] [Algebr
 end Algebra.IsGeometricallyIrreducible
 
 end
+end Stacks

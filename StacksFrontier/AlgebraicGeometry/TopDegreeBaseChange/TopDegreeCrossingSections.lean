@@ -48,7 +48,7 @@ morphism carries along the rest of the tail.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open DerivedCategory
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedSectionsLeray
@@ -212,7 +212,7 @@ theorem prefix_comp_map_inv_comp_eq_derivedPreimageSectionsHomologyComparison
             ((singleFunctor (SheafOfModules.{u} (structureSheafRing X.toSheafedSpace)) 0).obj
               (E.obj Z)))) ⟶
       (sectionsOverOpen Y.toSheafedSpace V).obj
-        (((Scheme.Modules.pushforward f).rightDerivedPlus (n : ℤ)).obj (E.obj Z))}
+        (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) (n : ℤ))).obj (E.obj Z))}
     (hPre : (derivedHomologyComparison (sectionsOverOpen Y.toSheafedSpace V)
               (derivedSectionsOverOpen Y.toSheafedSpace V)
               (derivedSectionsOverOpenUnit Y.toSheafedSpace V)

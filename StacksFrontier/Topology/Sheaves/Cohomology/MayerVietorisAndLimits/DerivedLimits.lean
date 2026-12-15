@@ -72,7 +72,7 @@ The common universe for the space, the rings and the modules follows the existin
 
 open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedLimits
 
@@ -235,7 +235,7 @@ private theorem derivedSections_mappedTriangle
         ext Y
         simp [γ, e, Lq, Category.assoc])).2 hβ'
   have hα : RGamma.IsLeftKanExtension α := by
-    apply (isLeftKanExtension_iff_precomp_of_fullyFaithful q RGamma α).2
+    apply (CategoryTheory.Functor.isLeftKanExtension_iff_precomp_of_fullyFaithful q RGamma α).2
     rw [hαpre]
     simpa [γ, eL] using hγ
   let _ : RGamma.IsRightDerivedFunctor α
@@ -261,9 +261,9 @@ theorem isDerivedLimit_map_derivedSections
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ RGamma.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory AddCommGrpCat.{u}) _ _ _ _ _ _
         (K ⋙ RGamma) h (RGamma.obj L) := by
   obtain ⟨p, hL⟩ := hL
@@ -492,9 +492,9 @@ theorem isDerivedLimit_map_derivedSections_moduleCat
     (K : ℕᵒᵖ ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    (hL : IsDerivedLimit K L) :
+    (hL : CategoryTheory.Pretriangulated.IsDerivedLimit K L) :
     ∃ h : HasProduct (fun n : ℕ ↦ RGamma.obj (K.obj ⟨n⟩)),
-      @IsDerivedLimit
+      @CategoryTheory.Pretriangulated.IsDerivedLimit
         (DerivedCategory (ModuleCat.{u} ((structureSheafRing X).obj.obj (op U)))) _ _ _ _ _ _
         (K ⋙ RGamma) h (RGamma.obj L) := by
   obtain ⟨p, hL⟩ := hL

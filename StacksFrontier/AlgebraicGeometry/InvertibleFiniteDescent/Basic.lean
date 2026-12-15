@@ -113,7 +113,7 @@ because the step it feeds is the gluing that is missing.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

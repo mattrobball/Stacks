@@ -40,15 +40,17 @@ of the derived category of `𝒪_X`-modules is perfect if some perfect complex r
 * [Stacks Project, Tag 08CM](https://stacks.math.columbia.edu/tag/08CM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A complex of `𝒪_X`-modules is *perfect* if there is an open covering of `X` such that on
 each member of the covering the restricted complex receives a quasi-isomorphism from a
@@ -95,13 +97,14 @@ end
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- A strictly perfect complex of `𝒪_X`-modules is perfect. -/
 public theorem isPerfectComplex_of_isStrictlyPerfect
@@ -181,3 +184,4 @@ public theorem IsPerfect.isPseudoCoherent
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

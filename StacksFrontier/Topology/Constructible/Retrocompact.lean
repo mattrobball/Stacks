@@ -55,6 +55,7 @@ Every constructible subset is retrocompact.
 @[expose] public section
 
 
+namespace Stacks
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A subset `E ⊆ X` is *constructible* if it can be written as a finite union
@@ -90,3 +91,4 @@ theorem isRetrocompact_of_isConstructible {E : Set X} (h : IsConstructibleViaCom
   rw [Set.inter_right_comm]
   exact ((hU i).2 hWcomp hWopen).inter_right (hV i).1.isClosed_compl
 
+end Stacks

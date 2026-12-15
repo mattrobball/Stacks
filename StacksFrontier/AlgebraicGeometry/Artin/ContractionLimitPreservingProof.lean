@@ -27,19 +27,21 @@ limit preserving: for a cofiltered limit `V = lim V_λ` of affine locally Noethe
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary FormalRing ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -48,15 +50,15 @@ variable {c : ContractionSituation B S hS} {I : Type u} [Category.{u} I] [IsCofi
   {D : I ⥤ LocallyNoetherianOver B S hS} {κ : Cone D} {ξ : Triple c κ.pt.obj}
   {w : CompatibilityWitness c κ.pt.obj ξ.Z ξ.u ξ.xhat} {k₀ : I}
   (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-  [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
-  [hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+  [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+  [hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
   (W : StageWitness c κ ξ w k₀)
   {I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)}
   (hZI₀ : ∀ x, x ∈ W.Z ↔ Space.pointsToScheme B S hS (D.obj k₀).obj x ∈
     ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj).zeroLocus
       (I₀ : Set Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)))
-  (O : S.Opens) [IsAffine (O : Scheme.{u})] (hOC : B.Contains (O : Scheme.{u}))
-  (f₀ : (BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj ⟶ (O : Scheme.{u}))
+  (O : S.Opens) [AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u})] (hOC : B.Contains (O : AlgebraicGeometry.Scheme.{u}))
+  (f₀ : (BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj ⟶ (O : AlgebraicGeometry.Scheme.{u}))
   (hf₀ : f₀ ≫ O.ι = (D.obj k₀).obj.hom.hom)
 
 omit [IsCofiltered I] in
@@ -88,10 +90,10 @@ variable {W₀ : FormalSpace.FppfSheaf B S hS}
   {Bt : Type u} [CommRing Bt] [TopologicalSpace Bt] [IsTopologicalRing Bt]
   [IsLinearTopology Bt Bt] (hB : TopologicalRing.IsWeaklyAdmissible Bt)
   {DB : FormalSpace.QuotientSystem B S hS Bt} (e : W₀ ≅ FormalSpace.formalSpectrum DB)
-  (ρ : Γ((O : Scheme.{u}), ⊤) →+* Bt)
+  (ρ : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤) →+* Bt)
   (hρ : ∀ J : { J : Ideal Bt // TopologicalRing.IsWeakIdealOfDefinition J },
-    DB.overS J = Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
-      (O : Scheme.{u}).isoSpec.inv ≫ O.ι)
+    DB.overS J = AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J.val).comp ρ)) ≫
+      (O : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ O.ι)
   {x₀ : Space.completionSheaf B S hS (yoneda.obj κ.pt.obj) ξ.Z ⟶ W₀}
   (hℓ : Space.completionSheafRestrict B S hS W.a _ _ W.toStageModel.subset_preimage_preimage ≫ ℓ =
       Space.completionSheafRestrict B S hS w.p _ ξ.Z (fun _ h => h) ≫ x₀)
@@ -107,7 +109,7 @@ theorem cres_lift_ρ {k₂ k k' : Over k₀} (f₂ : k₂ ⟶ topStage k₀) (g 
       ((alphaSystem W hZI₀).app (op k₂)).hom x =
         ((towerSystem W I₀).map f₂.op).hom (stagePsiSys W hZI₀ ℓ hB e b) →
       ((completionSystem (D := D) I₀).map g.op).hom x = φk b)
-    (r : Γ((O : Scheme.{u}), ⊤)) :
+    (r : Γ((O : AlgebraicGeometry.Scheme.{u}), ⊤)) :
     cres I₀ f (φk (ρ r)).down =
       algebraMap _ (AdicCompletion (stageIdeal I₀ k')
         Γ((BigFppfOver.toScheme B S hS).obj (D.obj k'.left).obj, ⊤))
@@ -197,12 +199,13 @@ end Lift
 end AlgebraicGeometry.Artin.LimitStages
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 open LimitStages Space FormalSpace FormalDictionary FormalRing
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -213,18 +216,18 @@ the image of an element of some `F(V_j)`. -/
 theorem exists_stage_of_factorsThroughAffineChart (c : ContractionSituation B S hS)
     {J : Type u} [Category.{u} J] [IsCofiltered J] {D : J ⥤ LocallyNoetherianOver B S hS}
     {κ : Cone D} (hκ : IsLimit ((LocallyNoetherianOver.toScheme B S hS).mapCone κ))
-    (hD : ∀ j, IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj j)))
-    (hpt : IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
+    (hD : ∀ j, AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj (D.obj j)))
+    (hpt : AlgebraicGeometry.IsAffine ((LocallyNoetherianOver.toScheme B S hS).obj κ.pt))
     (ξ : Triple c κ.pt.obj) (hP : FactorsThroughAffineChart c κ.pt ξ) :
     ∃ (j : J) (y : Triple c (D.obj j).obj), mapTriple c (κ.π.app j).hom y = ξ := by
   obtain ⟨O, hOaff, hOC, hrange, W₀, ω, hW₀a, hW₀n, hω, ⟨π⟩, x₀, hx₀⟩ := hP
-  have : IsAffine (O : Scheme.{u}) := hOaff
+  have : AlgebraicGeometry.IsAffine (O : AlgebraicGeometry.Scheme.{u}) := hOaff
   obtain ⟨Bt, _, _, _, _, DB, hB, hBnoeth, hBadic, ⟨e⟩⟩ :=
-    exists_iso_formalSpectrum_of_isNoetherian hW₀n
+    FormalDictionary.exists_iso_formalSpectrum_of_isNoetherian hW₀n
   obtain ⟨ρ, hρ, s, hdense⟩ :=
     exists_ringHom_overS_dense_subring_closure c O hOC ω hω π hB hBadic e
-  have hD' : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD
-  have hpt' : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := hpt
+  have hD' : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj) := hD
+  have hpt' : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj) := hpt
   obtain ⟨j, ⟨W⟩⟩ := exists_stageWitness c ξ ξ.compatible.some hκ hD hpt
   obtain ⟨j', hj', hrange'⟩ := exists_stage_range_subset_of_isLimit hκ hD O hrange j
   obtain ⟨k₀, g₀, ℓ, hℓω, hℓ⟩ := StageWitness.exists_stage_lift c
@@ -236,7 +239,7 @@ theorem exists_stage_of_factorsThroughAffineChart (c : ContractionSituation B S 
     exact congrArg B.inclusion.map (Over.w (D.map g₀).hom)
   have hrange₀ : Set.range (B.inclusion.map (D.obj k₀).obj.hom).base ⊆ (O : Set S) := by
     rintro _ ⟨x, rfl⟩
-    rw [← hw, Scheme.Hom.comp_apply]
+    rw [← hw, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact hrange' ⟨_, rfl⟩
   obtain ⟨f₀, hf₀⟩ := exists_comp_ι_eq_of_range_subset _ O hrange₀
   obtain ⟨I₀, hZI₀⟩ := Space.exists_ideal_mem_iff_mem_zeroLocus B S hS (D.obj k₀).obj
@@ -287,3 +290,4 @@ theorem limitPreserving_contractionFunctor (c : ContractionSituation B S hS) :
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

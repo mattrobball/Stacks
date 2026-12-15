@@ -33,11 +33,13 @@ the slice equivalences of `Stacks.SheafOfModules.InternalHom.siteEquivModulesOve
 categories of modules have morphisms in different universes.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe c u v w
 
@@ -544,3 +546,4 @@ end Derived
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

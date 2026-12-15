@@ -27,9 +27,10 @@ The criterion `CategoryTheory.isMonHom_of_points` and the instance
   `P ⟶ Q` is a homomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -102,9 +103,9 @@ public noncomputable def GroupAlgebraicSpace.ofGroupSchemeInSiteMap
     (hf : letI := hG; letI := hH; IsMonHom f) :
     GroupAlgebraicSpace.ofGroupSchemeInSite 𝒞 S hS B hB G hG ⟶
       GroupAlgebraicSpace.ofGroupSchemeInSite 𝒞 S hS B hB H hH :=
-  ObjectProperty.homMk (@Grp.homMk _ _ _ _ _ (overProdMap B
+  ObjectProperty.homMk (@Grp.homMk _ _ _ _ _ (CategoryTheory.overProdMap B
     (Functor.whiskerRight (pointsOnSiteMap 𝒞 S hS hG hH f hf) (forget GrpCat)))
-    (isMonHom_overProdMap B
+    (CategoryTheory.isMonHom_overProdMap B
       (Functor.whiskerRight (pointsOnSiteMap 𝒞 S hS hG hH f hf) (forget GrpCat))))
 
 /-- The underlying morphism over `B` of
@@ -116,10 +117,11 @@ public lemma GroupAlgebraicSpace.ofGroupSchemeInSiteMap_hom
     (f : (toSchemeOver 𝒞 S hS).obj G ⟶ (toSchemeOver 𝒞 S hS).obj H)
     (hf : letI := hG; letI := hH; IsMonHom f) :
     (GroupAlgebraicSpace.ofGroupSchemeInSiteMap 𝒞 S hS B hB hG hH f hf).hom.hom.hom =
-      overProdMap B
+      CategoryTheory.overProdMap B
         (Functor.whiskerRight (pointsOnSiteMap 𝒞 S hS hG hH f hf) (forget GrpCat)) :=
   rfl
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

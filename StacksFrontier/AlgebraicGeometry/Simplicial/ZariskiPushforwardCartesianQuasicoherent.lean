@@ -38,22 +38,24 @@ quasi-coherence agree.
 * [Stacks Project, Tag 0D7M](https://stacks.math.columbia.edu/tag/0D7M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.Topology.Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.SimplicialScheme
+open scoped _root_.AlgebraicGeometry
 
 /-- **The components of a quasi-coherent module on the total Zariski site are quasi-coherent in
 Mathlib's sense too.** The site of a simplicial degree has its objects, its morphisms and its
 sections all in the universe of the schemes, so the two readings of quasi-coherence agree there
 by `SheafOfModules.isQuasicoherent_iff_isQuasicoherentOnSite`, whose size hypothesis is
 `UnivLE.{u, u}`. -/
-public theorem isQuasicoherent_componentModule (X : SimplicialObject Scheme.{u})
-    (n : SimplexCategoryᵒᵖ) (F : Modules X) (hF : F.IsQuasicoherentOnSite) :
+public theorem isQuasicoherent_componentModule (X : SimplicialObject AlgebraicGeometry.Scheme.{u})
+    (n : SimplexCategoryᵒᵖ) (F : Modules X) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     ((componentModule X n).obj F).IsQuasicoherent :=
   (isQuasicoherentOnSite_componentModule X n F hF).isQuasicoherent
 
@@ -62,11 +64,11 @@ with the quasi-coherence of the components of `G` replaced by quasi-coherence of
 the total Zariski site, which is the hypothesis Stacks 07TJ states; the components are then
 quasi-coherent by `AlgebraicGeometry.SimplicialScheme.isQuasicoherent_componentModule`. -/
 public theorem isCartesianModule_modulePushforward_of_isQuasicoherentOnSite
-    {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) (hf : NatTrans.Equifibered f)
-    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), Flat (U.δ j))
-    (hqc : ∀ k : SimplexCategoryᵒᵖ, QuasiCompact (f.app k))
-    (hqs : ∀ k : SimplexCategoryᵒᵖ, QuasiSeparated (f.app k))
-    (G : Modules V) (hG : IsCartesianModule V G) (hGqc : G.IsQuasicoherentOnSite) :
+    {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U) (hf : NatTrans.Equifibered f)
+    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), AlgebraicGeometry.Flat (U.δ j))
+    (hqc : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiCompact (f.app k))
+    (hqs : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiSeparated (f.app k))
+    (G : Modules V) (hG : IsCartesianModule V G) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsCartesianModule U ((modulePushforward f).obj G) :=
   isCartesianModule_modulePushforward f hf hflat hqc hqs G hG
     (fun k ↦ isQuasicoherent_componentModule V k G hGqc)
@@ -77,10 +79,10 @@ site of their degree**, in the sense of Stacks 03DL (6). This is
 through `SheafOfModules.isQuasicoherentOnSite_of_isQuasicoherent`, so that it can be paired with
 the cartesian half into the right-hand side of Stacks 0D7M. -/
 public theorem isQuasicoherentOnSite_componentModule_modulePushforward
-    {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) (k : SimplexCategoryᵒᵖ)
-    (hqc : QuasiCompact (f.app k)) (hqs : QuasiSeparated (f.app k))
-    (G : Modules V) (hGqc : G.IsQuasicoherentOnSite) :
-    ((componentModule U k).obj ((modulePushforward f).obj G)).IsQuasicoherentOnSite := by
+    {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U) (k : SimplexCategoryᵒᵖ)
+    (hqc : AlgebraicGeometry.QuasiCompact (f.app k)) (hqs : AlgebraicGeometry.QuasiSeparated (f.app k))
+    (G : Modules V) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((componentModule U k).obj ((modulePushforward f).obj G))) := by
   have := hqc
   have := hqs
   have := isQuasicoherent_componentModule V k G hGqc
@@ -102,17 +104,18 @@ left-to-right direction supplies from quasi-coherence of `G`; both are
 `isQuasicoherentOnSite_modulePushforward`. The statement is therefore left untagged: it is an
 intermediate step of 07TJ, not a result the source delimits. -/
 public theorem isCartesianWithQuasicoherentComponents_modulePushforward
-    {V U : SimplicialObject Scheme.{u}} (f : V ⟶ U) (hf : NatTrans.Equifibered f)
-    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), Flat (U.δ j))
-    (hqc : ∀ k : SimplexCategoryᵒᵖ, QuasiCompact (f.app k))
-    (hqs : ∀ k : SimplexCategoryᵒᵖ, QuasiSeparated (f.app k))
-    (G : Modules V) (hG : IsCartesianModule V G) (hGqc : G.IsQuasicoherentOnSite) :
+    {V U : SimplicialObject AlgebraicGeometry.Scheme.{u}} (f : V ⟶ U) (hf : NatTrans.Equifibered f)
+    (hflat : ∀ (k : ℕ) (j : Fin (k + 2)), AlgebraicGeometry.Flat (U.δ j))
+    (hqc : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiCompact (f.app k))
+    (hqs : ∀ k : SimplexCategoryᵒᵖ, AlgebraicGeometry.QuasiSeparated (f.app k))
+    (G : Modules V) (hG : IsCartesianModule V G) (hGqc : (SheafOfModules.IsQuasicoherentOnSite G)) :
     IsCartesianModule U ((modulePushforward f).obj G) ∧
       ∀ k : SimplexCategoryᵒᵖ,
-        ((componentModule U k).obj ((modulePushforward f).obj G)).IsQuasicoherentOnSite :=
+        (SheafOfModules.IsQuasicoherentOnSite ((componentModule U k).obj ((modulePushforward f).obj G))) :=
   ⟨isCartesianModule_modulePushforward_of_isQuasicoherentOnSite f hf hflat hqc hqs G hG hGqc,
     fun k ↦ isQuasicoherentOnSite_componentModule_modulePushforward f k (hqc k) (hqs k) G hGqc⟩
 
 end AlgebraicGeometry.SimplicialScheme
 
 end
+end Stacks

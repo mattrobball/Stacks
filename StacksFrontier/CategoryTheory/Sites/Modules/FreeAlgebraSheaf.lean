@@ -84,7 +84,7 @@ variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
 
 /-- The presheaf of polynomial rings `U ↦ A(U)[E(U)]`. -/
 noncomputable def polynomialPresheaf (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) : Functor Cᵒᵖ CommRingCat.{w} where
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) : CategoryTheory.Functor Cᵒᵖ CommRingCat.{w} where
   obj U := CommRingCat.of (MvPolynomial (E.obj U) (A.obj.obj U))
   map {U V} f := CommRingCat.ofHom
     (MvPolynomial.eval₂Hom (MvPolynomial.C.comp (A.obj.map f).hom)
@@ -96,7 +96,7 @@ noncomputable def polynomialPresheaf (A : Sheaf J CommRingCat.{w})
 
 /-- The coefficient inclusions `A(U) → A(U)[E(U)]`, as a morphism of presheaves. -/
 noncomputable def polynomialCoefficientMap (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) : A.obj ⟶ polynomialPresheaf J A E where
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) : A.obj ⟶ polynomialPresheaf J A E where
   app U := CommRingCat.ofHom MvPolynomial.C
   naturality := by
     intro U V f
@@ -107,11 +107,11 @@ variable [HasWeakSheafify J CommRingCat.{w}]
 
 /-- The sheaf `A[E]`, obtained by sheafifying `U ↦ A(U)[E(U)]`. -/
 noncomputable def freeAlgebraSheaf (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) : Sheaf J CommRingCat.{w} :=
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) : Sheaf J CommRingCat.{w} :=
   (presheafToSheaf J CommRingCat.{w}).obj (polynomialPresheaf J A E)
 
 /-- The underlying presheaf of sets of a sheaf of commutative rings. -/
-abbrev underlyingPresheaf (B : Sheaf J CommRingCat.{w}) : Functor Cᵒᵖ (Type w) :=
+abbrev underlyingPresheaf (B : Sheaf J CommRingCat.{w}) : CategoryTheory.Functor Cᵒᵖ (Type w) :=
   B.obj ⋙ forget CommRingCat.{w}
 
 /-- Evaluation `A(U)[B(U)] → B(U)`, sending a coefficient through `a` and a variable `[b]`
@@ -135,7 +135,7 @@ noncomputable def canonicalEvaluation (A B : Sheaf J CommRingCat.{w}) (a : A ⟶
 
 /-- The structural morphism `A → A[E]`. -/
 noncomputable def freeAlgebraSheafCoefficientMap (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) : A ⟶ freeAlgebraSheaf J A E :=
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) : A ⟶ freeAlgebraSheaf J A E :=
   (fullyFaithfulSheafToPresheaf J CommRingCat.{w}).homEquiv.symm
     (polynomialCoefficientMap J A E ≫
       (toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A E))
@@ -143,7 +143,7 @@ noncomputable def freeAlgebraSheafCoefficientMap (A : Sheaf J CommRingCat.{w})
 /-- The structural morphism `A ⟶ A[E]` sends a section `r` of `A` to the class of the constant
 polynomial `r`. -/
 theorem freeAlgebraSheafCoefficientMap_app (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (U : Cᵒᵖ) (r : A.obj.obj U) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (U : Cᵒᵖ) (r : A.obj.obj U) :
     ((freeAlgebraSheafCoefficientMap J A E).hom.app U).hom r =
       (((toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A E)).app U).hom
         (MvPolynomial.C r) :=
@@ -158,7 +158,7 @@ noncomputable def canonicalPresentation (A B : Sheaf J CommRingCat.{w}) (a : A �
 
 /-- The unit followed by the adjoint transpose of `φ` is `φ`. -/
 private theorem toSheafification_comp_map_homEquiv_symm
-    {P : Functor Cᵒᵖ CommRingCat.{w}} {B : Sheaf J CommRingCat.{w}} (φ : P ⟶ B.obj) :
+    {P : CategoryTheory.Functor Cᵒᵖ CommRingCat.{w}} {B : Sheaf J CommRingCat.{w}} (φ : P ⟶ B.obj) :
     (toSheafification J CommRingCat.{w}).app P ≫ (sheafToPresheaf J CommRingCat.{w}).map
       (((sheafificationAdjunction J CommRingCat.{w}).homEquiv _ _).symm φ) = φ := by
   simpa only [toSheafification, Equiv.apply_symm_apply] using
@@ -167,7 +167,7 @@ private theorem toSheafification_comp_map_homEquiv_symm
 
 /-- Under full faithfulness, composing with the structural map unfolds through the unit. -/
 private theorem homEquiv_coefficientMap_comp (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (g : freeAlgebraSheaf J A E ⟶ B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (g : freeAlgebraSheaf J A E ⟶ B) :
     (fullyFaithfulSheafToPresheaf J CommRingCat.{w}).homEquiv
         (freeAlgebraSheafCoefficientMap J A E ≫ g) =
       polynomialCoefficientMap J A E ≫
@@ -177,7 +177,7 @@ private theorem homEquiv_coefficientMap_comp (A B : Sheaf J CommRingCat.{w})
 /-- A morphism `A[E] ⟶ B` whose composite with the unit is evaluation of coefficients along `a`
 respects the structural maps from `A`. -/
 private theorem coefficientMap_comp_of_fac (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (g : freeAlgebraSheaf J A E ⟶ B)
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (g : freeAlgebraSheaf J A E ⟶ B)
     (φ : polynomialPresheaf J A E ⟶ B.obj)
     (hg : (toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A E) ≫
       (sheafToPresheaf J CommRingCat.{w}).map g = φ)
@@ -226,7 +226,7 @@ theorem canonicalPresentation_isLocallySurjective
 /-- Evaluation `A(U)[E(U)] → B(U)` along a morphism `a : A ⟶ B` of sheaves of commutative rings
 and a morphism `e : E ⟶ B` of presheaves of sets, sending the variable `[x]` to `e(x)`. -/
 noncomputable def polynomialEvaluation (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
     polynomialPresheaf J A E ⟶ B.obj where
   app U := CommRingCat.ofHom (MvPolynomial.eval₂Hom (a.hom.app U).hom (e.app U))
   naturality := by
@@ -246,7 +246,7 @@ noncomputable def polynomialEvaluation (A B : Sheaf J CommRingCat.{w})
 
 omit [HasWeakSheafify J CommRingCat.{w}] in
 /-- Objectwise evaluation sends a constant to the image of its coefficient. -/
-theorem polynomialEvaluation_C (A B : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w))
+theorem polynomialEvaluation_C (A B : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
     (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) (U : Cᵒᵖ) (r : A.obj.obj U) :
     ((polynomialEvaluation J A B E a e).app U).hom (MvPolynomial.C r) =
       (a.hom.app U).hom r :=
@@ -254,14 +254,14 @@ theorem polynomialEvaluation_C (A B : Sheaf J CommRingCat.{w}) (E : Functor Cᵒ
 
 omit [HasWeakSheafify J CommRingCat.{w}] in
 /-- Objectwise evaluation sends the variable `[x]` to `e(x)`. -/
-theorem polynomialEvaluation_X (A B : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w))
+theorem polynomialEvaluation_X (A B : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
     (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) (U : Cᵒᵖ) (x : E.obj U) :
     ((polynomialEvaluation J A B E a e).app U).hom (MvPolynomial.X x) = e.app U x :=
   MvPolynomial.eval₂Hom_X' _ _ _
 
 /-- The variables `E(U) → A(U)[E(U)]`, as a morphism of presheaves of sets. -/
 noncomputable def polynomialVariable (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) :
     E ⟶ polynomialPresheaf J A E ⋙ forget CommRingCat.{w} where
   app U := TypeCat.ofHom fun x ↦ (MvPolynomial.X x : MvPolynomial (E.obj U) (A.obj.obj U))
   naturality := by
@@ -272,14 +272,14 @@ noncomputable def polynomialVariable (A : Sheaf J CommRingCat.{w})
 
 /-- The variables `E → A[E]`, as a morphism of presheaves of sets. -/
 noncomputable def freeAlgebraSheafVariable (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) : E ⟶ underlyingPresheaf J (freeAlgebraSheaf J A E) :=
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) : E ⟶ underlyingPresheaf J (freeAlgebraSheaf J A E) :=
   polynomialVariable J A E ≫ Functor.whiskerRight
     ((toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A E))
     (forget CommRingCat.{w})
 
 /-- The variable `[x]` of `A[E]` is the class of the polynomial `X x`. -/
 theorem freeAlgebraSheafVariable_app (A : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (U : Cᵒᵖ) (x : E.obj U) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (U : Cᵒᵖ) (x : E.obj U) :
     (freeAlgebraSheafVariable J A E).app U x =
       (((toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A E)).app U).hom
         (MvPolynomial.X x) :=
@@ -288,7 +288,7 @@ theorem freeAlgebraSheafVariable_app (A : Sheaf J CommRingCat.{w})
 /-- The morphism of sheaves of commutative rings `A[E] → B` extending `a : A ⟶ B` by sending
 the variable `[x]` to `e(x)`. -/
 noncomputable def freeAlgebraSheafDesc (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
     freeAlgebraSheaf J A E ⟶ B :=
   (sheafificationAdjunction J CommRingCat.{w}).homEquiv _ _ |>.symm
     (polynomialEvaluation J A B E a e)
@@ -296,7 +296,7 @@ noncomputable def freeAlgebraSheafDesc (A B : Sheaf J CommRingCat.{w})
 /-- Before sheafification, the morphism classifying `(a, e)` is evaluation of coefficients along
 `a` together with `[x] ↦ e(x)`. -/
 theorem freeAlgebraSheafDesc_spec (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
     (toSheafification J CommRingCat.{w}).app (polynomialPresheaf J A E) ≫
       (sheafToPresheaf J CommRingCat.{w}).map (freeAlgebraSheafDesc J A B E a e) =
         polynomialEvaluation J A B E a e := by
@@ -304,14 +304,14 @@ theorem freeAlgebraSheafDesc_spec (A B : Sheaf J CommRingCat.{w})
 
 /-- The morphism `A[E] → B` classifying `(a, e)` respects the structural maps from `A`. -/
 theorem freeAlgebraSheafCoefficientMap_comp_desc (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
     freeAlgebraSheafCoefficientMap J A E ≫ freeAlgebraSheafDesc J A B E a e = a := by
   exact coefficientMap_comp_of_fac J A B E a _ _ (freeAlgebraSheafDesc_spec J A B E a e)
     fun _ _ ↦ MvPolynomial.eval₂Hom_C _ _ _
 
 /-- The morphism `A[E] → B` classifying `(a, e)` sends the variable `[x]` to `e(x)`. -/
 theorem freeAlgebraSheafVariable_comp_desc (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B) :
     freeAlgebraSheafVariable J A E ≫ Functor.whiskerRight
         ((sheafToPresheaf J CommRingCat.{w}).map (freeAlgebraSheafDesc J A B E a e))
         (forget CommRingCat.{w}) = e := by
@@ -339,7 +339,7 @@ For `e` the identity of the underlying presheaf of `B` this is
 `canonicalPresentation_isLocallySurjective`; the point of the general form is that a family of
 generators assembled from a fibre product is surjective without being an identity. -/
 instance freeAlgebraSheafDesc_isLocallySurjective (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B)
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) (e : E ⟶ underlyingPresheaf J B)
     [Presheaf.IsLocallySurjective J e] :
     Presheaf.IsLocallySurjective J (freeAlgebraSheafDesc J A B E a e).hom :=
   (Presheaf.isLocallySurjective_iff_whisker_forget J _).mpr
@@ -348,7 +348,7 @@ instance freeAlgebraSheafDesc_isLocallySurjective (A B : Sheaf J CommRingCat.{w}
 
 /-- Two morphisms out of `A[E]` which agree on the coefficients and on the variables are
 equal. -/
-theorem freeAlgebraSheaf_hom_ext (A B : Sheaf J CommRingCat.{w}) (E : Functor Cᵒᵖ (Type w))
+theorem freeAlgebraSheaf_hom_ext (A B : Sheaf J CommRingCat.{w}) (E : CategoryTheory.Functor Cᵒᵖ (Type w))
     {g₁ g₂ : freeAlgebraSheaf J A E ⟶ B}
     (hc : freeAlgebraSheafCoefficientMap J A E ≫ g₁ =
       freeAlgebraSheafCoefficientMap J A E ≫ g₂)
@@ -372,7 +372,7 @@ theorem freeAlgebraSheaf_hom_ext (A B : Sheaf J CommRingCat.{w}) (E : Functor C�
 of commutative rings `A[E] ⟶ B` compatible with the structural morphisms from `A` correspond to
 morphisms of presheaves of sets `E ⟶ B`. -/
 noncomputable def freeAlgebraSheafHomEquiv (A B : Sheaf J CommRingCat.{w})
-    (E : Functor Cᵒᵖ (Type w)) (a : A ⟶ B) :
+    (E : CategoryTheory.Functor Cᵒᵖ (Type w)) (a : A ⟶ B) :
     { g : freeAlgebraSheaf J A E ⟶ B // freeAlgebraSheafCoefficientMap J A E ≫ g = a } ≃
       (E ⟶ underlyingPresheaf J B) where
   toFun g := freeAlgebraSheafVariable J A E ≫ Functor.whiskerRight

@@ -144,7 +144,7 @@ variable {k : Type u} [Field k] {X Y : Scheme.{u}} (sX : X ⟶ (fieldChowSituati
 /-- A scheme over `S` which is equidimensional of dimension `e` has `δ`-dimension at most `e`. -/
 private theorem schemeDeltaDimension_le_of_relativeDimension {k : Type u} [Field k]
     {Y : Scheme.{u}} (f : Y ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType f] (e : ℕ)
-    (hY : RelativeDimension f e) :
+    (hY : AlgebraicGeometry.RelativeDimension f e) :
     schemeDeltaDimension (fieldChowSituation k) f ≤ ((e : ℤ) : EInt) :=
   WeilCohomology.schemeDeltaDimension_le_of_forall_irreducibleComponent _
     (WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension k f e hY)
@@ -169,7 +169,7 @@ def regularImmersionPartGysinClass (e d : ℕ) :
   bivariantRestriction _ _ (i ≫ sX) sX i rfl (dimPart sX d).ι ((d : ℤ) - e)
     (gysinSystemOfInvertible_isNaturalUnderBaseChangeIso _)
     (lciGysinMapComponent _ (i ≫ sX) sX rfl
-      (isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg)
+      (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg)
       (GysinMapExists.of_isImmersion i) ((d : ℤ) - e))
 
 /-- **Stacks 0FF6 for the Gysin map of `i` on a part.** The restriction of `i^!` to `X_d` commutes
@@ -194,16 +194,16 @@ on `Y_w` is `d - e`, and
 `Stacks.Chow.chowGroupRestrict_cap_fundamentalChowClass_of_capFundamentalFormula` applies, every
 local ring of `X_d` being Cohen–Macaulay. -/
 theorem cap_lciGysinMapComponent_dimPart_fundamentalChowClass (e : ℕ)
-    (hY : RelativeDimension (i ≫ sX) e) (d : ℕ) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (d : ℕ) :
     (lciGysinMapComponent (fieldChowSituation k) (i ≫ sX) sX rfl
-        (isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg)
+        (AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg)
         (GysinMapExists.of_isImmersion i) ((d : ℤ) - e)).cap (dimPart sX d).ι d
         (fundamentalChowClass (fieldChowSituation k) (partBase sX d) d) =
       fundamentalChowClass (fieldChowSituation k) (pullback.fst i (dimPart sX d).ι ≫ i ≫ sX)
         ((d : ℤ) - ((d : ℤ) - e)) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian (i ≫ sX)
-  have hlci := isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg
+  have hlci := AlgebraicGeometry.isLocalCompleteIntersectionMorphism_of_isRegularImmersion i hreg
   have hex := GysinMapExists.of_isImmersion i
   set π := pullback.fst i (dimPart sX d).ι
   have hXd := relativeDimension_partBase sX d
@@ -212,7 +212,7 @@ theorem cap_lciGysinMapComponent_dimPart_fundamentalChowClass (e : ℕ)
   have hYδ := WeilCohomology.deltaDimension_irreducibleComponent_of_relativeDimension k
     (i ≫ sX) e hY
   have hdimY := schemeDeltaDimension_le_of_relativeDimension (i ≫ sX) e hY
-  have hdimπ : ∀ ξ : (pullback i (dimPart sX d).ι : Scheme.{u}),
+  have hdimπ : ∀ ξ : (Limits.pullback i (dimPart sX d).ι : Scheme.{u}),
       relativeDimension (fieldChowSituation k).dimensionFunction (π ≫ i ≫ sX) ξ ≤
         (d : ℤ) - ((d : ℤ) - e) := fun ξ ↦ by
     rw [relativeDimension_comp_isOpenImmersion, show (d : ℤ) - ((d : ℤ) - e) = e by ring]
@@ -228,9 +228,9 @@ theorem cap_lciGysinMapComponent_dimPart_fundamentalChowClass (e : ℕ)
   refine chowGroup_eq_of_chowGroupRestrict_preimage_connectedComponent_eq
     (C := fieldChowSituation k) _ π _ fun w ↦ ?_
   rw [chowGroupRestrict_fundamentalChowClass (fieldChowSituation k) _ _ _ rfl _ hdimV]
-  rcases isEmpty_or_nonempty (π ⁻¹ᵁ Y.connectedComponentOpens w).toScheme with hw | ⟨⟨x, hx⟩⟩
+  rcases isEmpty_or_nonempty (π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Y) w).toScheme with hw | ⟨⟨x, hx⟩⟩
   · have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
-      ((π ⁻¹ᵁ Y.connectedComponentOpens w).ι ≫ π ≫ i ≫ sX) ((d : ℤ) - ((d : ℤ) - e))
+      ((π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Y) w).ι ≫ π ≫ i ≫ sX) ((d : ℤ) - ((d : ℤ) - e))
     exact Subsingleton.elim _ _
   -- the connected component `Y_w` lies over `X_d`
   have hXdc : IsClopen ((dimPart sX d : X.Opens) : Set X) :=
@@ -239,7 +239,7 @@ theorem cap_lciGysinMapComponent_dimPart_fundamentalChowClass (e : ℕ)
   have hxd : π x ∈ i ⁻¹ᵁ dimPart sX d := by
     have h : π x ∈ (pullback.fst i (dimPart sX d).ι).opensRange := ⟨x, rfl⟩
     rwa [Scheme.Hom.opensRange_pullbackFst, Scheme.Opens.opensRange_ι] at h
-  have hsub : ∀ y ∈ Y.connectedComponentOpens w, y ∈ i ⁻¹ᵁ dimPart sX d := by
+  have hsub : ∀ y ∈ (AlgebraicGeometry.Scheme.connectedComponentOpens Y w), y ∈ i ⁻¹ᵁ dimPart sX d := by
     intro y hy
     refine hUc.connectedComponent_subset hxd ?_
     rw [← ConnectedComponents.coe_eq_coe']
@@ -248,8 +248,8 @@ theorem cap_lciGysinMapComponent_dimPart_fundamentalChowClass (e : ℕ)
   have hdw : dd w = (d : ℤ) - e := by
     obtain ⟨ξ, hξ, hξw⟩ := exists_mem_genericPoints_mk_eq w
     have hξd : i ξ ∈ dimPart sX d := hsub ξ hξw
-    have hV : X.connectedComponentOpens (i.continuous.connectedComponentsMap
-        (ConnectedComponents.mk ξ)) ≤ dimPart sX d := by
+    have hV : (AlgebraicGeometry.Scheme.connectedComponentOpens X (i.continuous.connectedComponentsMap
+        (ConnectedComponents.mk ξ))) ≤ dimPart sX d := by
       intro y hy
       refine hXdc.connectedComponent_subset hξd ?_
       rw [← ConnectedComponents.coe_eq_coe']
@@ -273,14 +273,14 @@ theorem cap_lciGysinMapComponent_dimPart_fundamentalChowClass (e : ℕ)
       sX i rfl (lciGysinMap (fieldChowSituation k) (i ≫ sX) sX rfl hlci hex) ((d : ℤ) - e)) w
     (hres ▸ hca) (dimPart sX d).ι hT (fun ξ _ ↦ hdimπ ξ)
     (fun ξ _ _ ↦ WeilCohomology.isCohenMacaulayLocalRing_stalk_of_smooth k (partBase sX d) _)
-    _ _ _ (π.resLE (Y.connectedComponentOpens w) (π ⁻¹ᵁ Y.connectedComponentOpens w) le_rfl)
+    _ _ _ (π.resLE ((AlgebraicGeometry.Scheme.connectedComponentOpens Y w)) (π ⁻¹ᵁ (AlgebraicGeometry.Scheme.connectedComponentOpens Y) w) le_rfl)
     (Scheme.Hom.resLE_comp_ι _ _)
 
 /-- **Stacks 0FF7 for the Gysin map of `i` on a part.** If `Y` is equidimensional of dimension
 `e`, the restriction of `i^!` to `X_d` carries `[X_d]_d` to `[Y ×_X X_d]_e`, written
 `[Y ×_X X_d]_{d-(d-e)}`. -/
 theorem regularImmersionPartGysinClass_capTargetHom_fundamentalChowClass (e : ℕ)
-    (hY : RelativeDimension (i ≫ sX) e) (d : ℕ) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (d : ℕ) :
     (regularImmersionPartGysinClass sX i hreg e d).capTargetHom _ _ _ _ _ _ ((d : ℤ) - e) d
         (fundamentalChowClass (fieldChowSituation k) (partBase sX d) d) =
       fundamentalChowClass (fieldChowSituation k) (pullback.fst i (dimPart sX d).ι ≫ i ≫ sX)
@@ -376,7 +376,7 @@ X_d of X of constant dimension, both sides in CH_{e-j}(X); i^! is the Gysin map 
 acting part by part, and the product is formed part by part on the X_d"]
 theorem intersectionProduct_fundamentalChowClass_eq_pushforward_regularImmersionGysin
     (hreg : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion i) (e : ℕ)
-    (hY : RelativeDimension (i ≫ sX) e) (j : ℤ) (α : codimensionChowGroup k sX j) :
+    (hY : AlgebraicGeometry.RelativeDimension (i ≫ sX) e) (j : ℤ) (α : codimensionChowGroup k sX j) :
     codimensionDimensionIntersectionProduct k sX j e α
         (properChowPushforward (fieldChowSituation k) (i ≫ sX) sX i rfl e
           (properPushforwardDescends _ _ _ _ _ _)

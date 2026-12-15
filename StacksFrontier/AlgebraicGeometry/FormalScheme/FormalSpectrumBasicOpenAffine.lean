@@ -41,12 +41,14 @@ sections of `Spf A_{\{f\}}` through `AlgebraicGeometry.spfGammaIso`.
 * [Stacks Project, Section 87.2 (Tag 0AHY)](https://stacks.math.columbia.edu/tag/0AHY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
+open _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopologicalRing
 open TopologicalRing.CompletionOver AlgebraicGeometry.SpfwBasicOpen
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -77,12 +79,12 @@ noncomputable def spfLocalizedCompletionMap (hA : IsAdmissible A) (f : A) :
 
 /-- `Spf A_{\{f\}} → Spf A` is an open immersion. -/
 theorem isOpenImmersion_spfLocalizedCompletionMap (hA : IsAdmissible A) (f : A) :
-    PresheafedSpace.IsOpenImmersion (spfLocalizedCompletionMap A hA f) := by
-  have := PresheafedSpace.IsOpenImmersion.ofIso
+    AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (spfLocalizedCompletionMap A hA f) := by
+  have := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofIso
     (spfIsoSpfw _ (isAdmissible_localizedCompletion A hA f).1)
   have := localizationSpectrumMap_isOpenImmersion A (isWeaklyAdmissible_of_isAdmissible A hA) f
-  have := PresheafedSpace.IsOpenImmersion.ofIso (spfIsoSpfw A hA.1).symm
-  exact inferInstanceAs (PresheafedSpace.IsOpenImmersion (_ ≫ _ ≫ _))
+  have := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofIso (spfIsoSpfw A hA.1).symm
+  exact inferInstanceAs (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion (_ ≫ _ ≫ _))
 
 /-- The image of `Spf A_{\{f\}} → Spf A` is `D(f) ∩ Spf A`. -/
 theorem range_spfLocalizedCompletionMap_base (hA : IsAdmissible A) (f : A) :
@@ -97,10 +99,10 @@ theorem range_spfLocalizedCompletionMap_base (hA : IsAdmissible A) (f : A) :
 noncomputable def spfBasicOpenRestrictIso (hA : IsAdmissible A) (f : A) :
     (Spf A).restrict (f := (spfBasicOpen A f).inclusion')
       (spfBasicOpen A f).isOpenEmbedding' ≅ Spf (localizedCompletion A f) :=
-  haveI := PresheafedSpace.IsOpenImmersion.ofRestrict (Spf A)
+  haveI := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.ofRestrict (Spf A)
     (f := (spfBasicOpen A f).inclusion') (spfBasicOpen A f).isOpenEmbedding'
   haveI := isOpenImmersion_spfLocalizedCompletionMap A hA f
-  PresheafedSpace.IsOpenImmersion.isoOfRangeEq
+  AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.isoOfRangeEq
     ((Spf A).ofRestrict (f := (spfBasicOpen A f).inclusion') (spfBasicOpen A f).isOpenEmbedding')
     (spfLocalizedCompletionMap A hA f)
     (Subtype.range_coe_subtype.trans (range_spfLocalizedCompletionMap_base A hA f).symm)
@@ -115,7 +117,7 @@ theorem isAffineFormalOpen_spfBasicOpen (hA : IsAdmissible A) (f : A) :
 `D(f) ∩ Spf A`. -/
 theorem spfLocalizedCompletionMap_opensFunctor_top (hA : IsAdmissible A) (f : A) :
     letI := isOpenImmersion_spfLocalizedCompletionMap A hA f
-    (PresheafedSpace.IsOpenImmersion.opensFunctor (spfLocalizedCompletionMap A hA f)).obj ⊤ =
+    (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.opensFunctor (spfLocalizedCompletionMap A hA f)).obj ⊤ =
       spfBasicOpen A f := by
   ext1
   change _ '' Set.univ = _
@@ -131,7 +133,7 @@ noncomputable def spfBasicOpenGammaIso (hA : IsAdmissible A) (f : A) :
   letI := isOpenImmersion_spfLocalizedCompletionMap A hA f
   (spfPresheaf A).mapIso (eqToIso (congrArg op
       (spfLocalizedCompletionMap_opensFunctor_top A hA f))).symm ≪≫
-    (asIso (PresheafedSpace.IsOpenImmersion.invApp (spfLocalizedCompletionMap A hA f) ⊤)).symm ≪≫
+    (asIso (AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.invApp (spfLocalizedCompletionMap A hA f) ⊤)).symm ≪≫
     (spfGammaIso (localizedCompletion A f) (isAdmissible_localizedCompletion A hA f)).symm
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] in
@@ -140,8 +142,8 @@ omit [IsTopologicalRing A] [IsLinearTopology A A] in
 the kernel `I/J` of `A/J → A/I` is nilpotent, so every prime of `A/J` contains that kernel. -/
 theorem isThickening_specMap_factor_of_isIdealOfDefinition {I J : Ideal A}
     (hI : IsIdealOfDefinition I) (hJ : IsIdealOfDefinition J) (hJI : J ≤ I) :
-    Stacks.Thickenings.IsThickening (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI))) := by
-  refine ⟨IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective hJI), ?_⟩
+    Stacks.Thickenings.IsThickening (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI))) := by
+  refine ⟨AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective hJI), ?_⟩
   change Function.Surjective (PrimeSpectrum.comap (Ideal.Quotient.factor hJI))
   obtain ⟨n, hn⟩ := hI.exists_pow_le hJ.1
   intro q
@@ -191,7 +193,7 @@ theorem spf_isThickening_isIso_isSheaf_isLocalRing_basicOpen (hA : IsAdmissible 
     (IsFundamentalIdealSystem A IsIdealOfDefinition) ∧
     (∀ (I J : IdealsOfDefinition A) (hJI : J.val ≤ I.val),
       Stacks.Thickenings.IsThickening
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI)))) ∧
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJI)))) ∧
     (∀ I : IdealsOfDefinition A, IsIso (spfOfQuotient A I)) ∧
     (spfPresheaf A).IsSheaf ∧
     (∀ x : spfSpace A, IsLocalRing ((spfPresheaf A).stalk x).α) ∧
@@ -218,3 +220,4 @@ theorem spf_isThickening_isIso_isSheaf_isLocalRing_basicOpen (hA : IsAdmissible 
 end AlgebraicGeometry
 
 end
+end Stacks

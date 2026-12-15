@@ -40,13 +40,15 @@ source is the implication `(1) → (2)` of
 * [Stacks Project, Tag 098I](https://stacks.math.columbia.edu/tag/098I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory ProetaleWContractible
+open _root_.CategoryTheory ProetaleWContractible
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigProetaleSite.{u}) (T : B.Scheme)
 
@@ -58,8 +60,8 @@ private def affineMember (i : T.obj.affineCover.I₀) : B.Scheme :=
     Scheme.size_lt_of_isOpenImmersion (T.obj.affineCover.f i) T.property⟩
 
 private instance isAffine_affineMember (i : T.obj.affineCover.I₀) :
-    IsAffine (affineMember B T i).obj :=
-  inferInstanceAs (IsAffine (T.obj.affineCover.X i))
+    AlgebraicGeometry.IsAffine (affineMember B T i).obj :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (T.obj.affineCover.X i))
 
 /-- The open immersion of a member of the chosen affine open cover of the underlying scheme of
 `T` into `T`, as a morphism of the chosen big pro-étale site. -/
@@ -82,14 +84,14 @@ theorem exists_covering_affine_wContractible :
     ∃ E : PreZeroHypercover.{u + 1} T,
       B.covering ⟨T, E⟩ ∧
         ∀ i : E.I₀,
-          IsAffine (E.X i).obj ∧
+          AlgebraicGeometry.IsAffine (E.X i).obj ∧
             IsWContractible.{u, u} Γ((E.X i).obj, ⊤) ∧
-            B.topology.IsWeaklyContractible (E.X i) := by
+            (CategoryTheory.GrothendieckTopology.IsWeaklyContractible B.topology (E.X i)) := by
   classical
   have hdata : ∀ i : T.obj.affineCover.I₀,
       ∃ (W : B.Scheme) (p : W ⟶ affineMember B T i),
         B.covering ⟨affineMember B T i, PreZeroHypercover.singleton p⟩ ∧
-          IsAffine W.obj ∧ IsWContractible.{u, u} Γ(W.obj, ⊤) := by
+          AlgebraicGeometry.IsAffine W.obj ∧ IsWContractible.{u, u} Γ(W.obj, ⊤) := by
     intro i
     obtain ⟨W, p, hcov, haff, hw, -, -⟩ :=
       exists_affine_indEtale_wContractible_cover B (affineMember B T i)
@@ -102,14 +104,14 @@ theorem exists_covering_affine_wContractible :
       f p := q p.1 ≫ affineMemberHom B T p.1 }
   have hQpro : B.IsProetaleCovering ⟨T, Q⟩ := by
     have hzar : Presieve.ofArrows T.obj.affineCover.X T.obj.affineCover.f ∈
-        Scheme.proetalePrecoverage.coverings T.obj :=
+        AlgebraicGeometry.Scheme.proetalePrecoverage.coverings T.obj :=
       zariskiPrecoverage_le_proetalePrecoverage _ T.obj.affineCover.mem₀
     have hsing : ∀ i : T.obj.affineCover.I₀,
         Presieve.ofArrows (fun _ : PUnit.{u + 2} => (V i).obj)
             (fun _ => B.inclusion.map (q i)) ∈
-          Scheme.proetalePrecoverage.coverings (T.obj.affineCover.X i) := fun i =>
+          AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (T.obj.affineCover.X i) := fun i =>
       (hqcov i).1
-    have hcomp := Precoverage.comp_mem_coverings (J := Scheme.proetalePrecoverage.{u})
+    have hcomp := Precoverage.comp_mem_coverings (J := AlgebraicGeometry.Scheme.proetalePrecoverage.{u})
       (f := T.obj.affineCover.f) hzar
       (g := fun i (_ : PUnit.{u + 2}) => B.inclusion.map (q i)) hsing
     exact hcomp
@@ -117,15 +119,16 @@ theorem exists_covering_affine_wContractible :
   obtain ⟨Rt, Rfam⟩ := R
   have htarget : T = Rt := hcomb.1
   cases htarget
-  have hcomb' : PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
+  have hcomb' : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
   obtain ⟨-, β, hβ, -⟩ := hcomb'
   refine ⟨Rfam, hR, fun j => ?_⟩
   have hXj : Rfam.X j = V (β j).1 := hβ j
   rw [hXj]
-  have haff : IsAffine (V (β j).1).obj := hVaff (β j).1
+  have haff : AlgebraicGeometry.IsAffine (V (β j).1).obj := hVaff (β j).1
   exact ⟨haff, hVw (β j).1,
     ((isWContractible_globalSections_tfae B (V (β j).1)).out 1 2).mp (hVw (β j).1)⟩
 
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -88,11 +88,11 @@ structure ChernSetup (C : Type w) [Category.{v₁} C] (S : C ⥤ Scheme.{u}) whe
   pull_grade : ∀ {X Y : C} (f : X ⟶ Y) (i : ℕ) {a : A Y}, a ∈ grade Y i →
     pull f a ∈ grade X i
   /-- The first Chern class `c₁^A : Pic(X) ⟶ A¹(X)`, an additive map. -/
-  c₁ : ∀ X : C, (S.obj X).picardGroup →+ A X
+  c₁ : ∀ X : C, (AlgebraicGeometry.Scheme.picardGroup (S.obj X)) →+ A X
   /-- Its values lie in degree one. -/
-  c₁_mem : ∀ (X : C) (L : (S.obj X).picardGroup), c₁ X L ∈ grade X 1
+  c₁_mem : ∀ (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))), c₁ X L ∈ grade X 1
   /-- **Axiom (1).** The first Chern class of an invertible module is central in `A(X)`. -/
-  c₁_central : ∀ (X : C) (L : (S.obj X).picardGroup) (a : A X), c₁ X L * a = a * c₁ X L
+  c₁_central : ∀ (X : C) (L : (AlgebraicGeometry.Scheme.picardGroup (S.obj X))) (a : A X), c₁ X L * a = a * c₁ X L
   /-- **Clause (3)(a).** The projective bundle of a finite locally free module of rank `r + 1` is
   an object of `𝒞`, and its projection is a morphism of `𝒞`.
 

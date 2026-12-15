@@ -96,9 +96,10 @@ constraint and the two rules it imposes.
 * [Stacks Project, Tag 0G9N](https://stacks.math.columbia.edu/tag/0G9N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Category AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Category _root_.AlgebraicGeometry
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -290,3 +291,4 @@ end Identification
 end AlgebraicGeometry
 
 end
+end Stacks

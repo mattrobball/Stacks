@@ -49,12 +49,14 @@ because `R₀ ⊗_R N` is K-flat over `R₀`, followed by a degreewise localizat
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open scoped TensorProduct ChangeOfRings
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory
+open scoped _root_.TensorProduct ChangeOfRings
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard Algebra.TensorProduct.rightAlgebra
 
@@ -268,7 +270,7 @@ section Model
 
 variable {F : CochainComplex (ModuleCat.{u} R₀) ℤ}
   (ε : F ⟶ (CochainComplex.singleFunctor (ModuleCat.{u} R₀) 0).obj (ModuleCat.of R₀ R'))
-  [Module.Flat R R₀] (hF : F.KFlat) [QuasiIso ε]
+  [Module.Flat R R₀] (hF : (Stacks.CochainComplex.KFlat F)) [QuasiIso ε]
 
 omit [Algebra R R'] [IsScalarTower R R₀ R'] [Module.Flat R R₀] [QuasiIso ε] in
 /-- The whiskering of the model complex by `ε`, written as the map induced on the total complex of
@@ -306,7 +308,7 @@ theorem modelUnitWhisker_restrict (N : CochainComplex (ModuleCat.{u} A) ℤ) :
           (ModuleCat.restrictScalars (algebraMap R A) ⋙ baseChangeFunctor R R₀)
           (ComplexShape.up ℤ)).obj N) ◁
           (((𝟭 (ModuleCat.{u} R₀)).mapHomologicalComplex (ComplexShape.up ℤ)).map ε)) := by
-  have nat := Functor.mapBifunctorTotalIso_hom_naturality
+  have nat := CategoryTheory.Functor.mapBifunctorTotalIso_hom_naturality
     (modelBifunctor (R := R) (A := A) (R₀ := R₀)) (curriedTensor (ModuleCat.{u} R₀))
     (ModuleCat.restrictScalars (algebraMap R A) ⋙ baseChangeFunctor R R₀) (𝟭 _)
     (ModuleCat.restrictScalars (algebraMap R₀ B₀)) modelBifunctorIso
@@ -471,12 +473,13 @@ end Unconditional
 end RingTheory.TorIndependence
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open RingTheory.TorIndependence Stacks.Cohomology.DerivedPullbackTensor
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- **The stalk check of Stacks 0DJ8 for a complex flat over the base, at one point.**  For a
 cartesian square of schemes and a bounded-above complex `𝒢^•` of `𝒪_X`-modules whose terms are
@@ -521,7 +524,7 @@ theorem isIso_baseChangeCohomologyMap_derivedPullbackNatTrans_of_isFlatOver
   have : ∀ i : ℤ, Module.Flat (S.presheaf.stalk (f (g' x'))) (P.X i) := fun i =>
     hflat i (g' x')
   have hN : CochainComplex.KFlat P := CochainComplex.KFlat.kFlat_of_flat.{u, u} P d
-  let 𝒵 := ((Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj G
+  let 𝒵 := ((AlgebraicGeometry.Scheme.Modules.pullback g').mapHomologicalComplex (ComplexShape.up ℤ)).obj G
   have : IsIso ((NatIso.mapHomologicalComplex (Stacks.ModuleSkyscraper.pullbackStalkIso g' x')
       (ComplexShape.up ℤ)).hom.app G ≫
       ((Stacks.ModuleSkyscraper.modulesStalkFunctor X' x').mapHomologicalComplex
@@ -544,3 +547,4 @@ theorem isIso_baseChangeCohomologyMap_derivedPullbackNatTrans_of_isFlatOver
     ((Category.comp_id _).symm.trans (congrArg _ (DerivedCategory.Q.map_id _).symm)) x' n h
 
 end AlgebraicGeometry
+end Stacks

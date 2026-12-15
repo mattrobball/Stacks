@@ -34,12 +34,13 @@ automorphism commuting with its projection.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 /-! ### Schlessinger's condition (S2) for the associated functor -/
 
 section
-open CategoryTheory
+open _root_.CategoryTheory
 universe u v w u₁ v₁ u₂ v₂
 
 variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -106,7 +107,7 @@ private theorem exists_preimage_with_base
 automorphism of their common codomain. -/
 private theorem cofibered_verticalAut_adjust
     {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
-    {p : F ⥤ C} (hp : p.op.IsFiberedInGroupoids)
+    {p : F ⥤ C} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     {x y : F} (f g : x ⟶ y)
     (hbase : p.map f = p.map g) :
     ∃ a : y ≅ y, p.map a.hom = 𝟙 (p.obj y) ∧ f ≫ a.hom = g := by
@@ -186,7 +187,7 @@ private noncomputable def algEquivToResidueFieldIso
 transport along an isomorphism of base objects. -/
 private theorem aut_eq_id_of_iso_base_fiberSetoid
     {F : Type u₁} [Category.{v₁} F] {C : Type u₂} [Category.{v₂} C]
-    {p : F ⥤ C} (hp : p.op.IsFiberedInGroupoids)
+    {p : F ⥤ C} (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p.op))
     {x : F} {K : C} (u : p.obj x ≅ K)
     (hK : IsSetoidCategory (Functor.Fiber p K))
     (a : x ≅ x) (ha : p.map a.hom = 𝟙 (p.obj x)) : a.hom = 𝟙 x := by
@@ -474,3 +475,4 @@ public theorem schlessingerConditionS2_of_isIsomorphismClasses
 end
 
 end Deformation
+end Stacks

@@ -133,13 +133,15 @@ own hypothesis on `f`.
 * [Stacks Project, Tag 06LR](https://stacks.math.columbia.edu/tag/06LR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u₁ u₂ u₃ u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -652,3 +654,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

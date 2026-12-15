@@ -42,7 +42,7 @@ theorem ker_comap_of_comp_eq {Z Y : Scheme.{u}} (i : Z ⟶ Y) [IsClosedImmersion
   rw [← Scheme.Hom.ker_comp_of_isIso (pullback.lift i (𝟙 Z) w) (pullback.fst e i),
     pullback.lift_fst]
 
-variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [IsVariety k C.hom]
+variable {k : Type u} [Field k] [IsAlgClosed k] (C : Over (Spec (.of k))) [AlgebraicGeometry.IsVariety k C.hom]
   [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom]
 
 /-- The swap of the two factors of `C^2`. -/
@@ -53,7 +53,7 @@ abbrev swapTwo : power C 2 ⟶ power C 2 :=
 instance isIso_swapTwo_left : IsIso (swapTwo C).left :=
   isIso_reindex_perm_left C 2 (Equiv.swap (0 : Fin 2) 1)
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- The diagonal map `C^1 ⟶ C^2`, `x ↦ (x, x)`, is invariant under the swap of the factors. -/
 theorem doubleFirst_comp_swapTwo : doubleFirst C 0 ≫ swapTwo C = doubleFirst C 0 := by
   refine hom_ext 2 fun i => ?_
@@ -67,7 +67,7 @@ theorem doubleFirst_comp_swapTwo : doubleFirst C 0 ≫ swapTwo C = doubleFirst C
     rfl
 
 private theorem isClosedImmersion_pointGraph_one {k' : Type u} [Field k']
-    (C' : Over (Spec (.of k'))) [IsVariety k' C'.hom] :
+    (C' : Over (Spec (.of k'))) [AlgebraicGeometry.IsVariety k' C'.hom] :
     IsClosedImmersion (Stacks.Hilbert.pointGraph C' (power C' 1) (coord C' 1 0)) :=
   Stacks.Hilbert.isClosedImmersion_pointGraph_of_isSeparated C' (power C' 1) _
 
@@ -88,7 +88,7 @@ variable (c : power C 0 ⟶ C)
 abbrev pointOne : power C 0 ⟶ power C 1 :=
   lift 1 fun _ => c
 
-omit [IsAlgClosed k] [IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
+omit [IsAlgClosed k] [AlgebraicGeometry.IsVariety k C.hom] [IsProper C.hom] [SmoothOfRelativeDimension 1 C.hom] in
 /-- **After the swap, the section through `c` is the base change of the point `c` of `C^1`.** -/
 theorem insertPoint_comp_swapTwo :
     insertPoint C c 1 0 ≫ swapTwo C =

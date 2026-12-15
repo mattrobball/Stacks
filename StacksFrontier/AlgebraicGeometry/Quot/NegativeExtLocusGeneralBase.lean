@@ -72,6 +72,7 @@ works on the equi-universe model; everything else is elaborated at the instances
 * [Stacks Project, Tag 08JB](https://stacks.math.columbia.edu/tag/08JB)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleModelModulesEquivalence_functor_additive
@@ -83,7 +84,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -107,6 +108,7 @@ attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWea
   AlgebraicGeometry.Space.instModulesHasDerivedCategory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The dual of a connective object -/
 
@@ -118,7 +120,7 @@ stated at the standard model of the derived category.  At plain priority another
 first, and `AlgebraicGeometry.RingedSite.isGE_derivedSheafHom` no longer applies. -/
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The dual of an object with no cohomology in positive degrees has none in negative
 degrees**: if `L` in `D(𝒪_Y)` is `≤ 0`, then `R𝓗om(L, 𝒪_Y)` is `≥ 0`.  On the equi-universe
@@ -144,7 +146,7 @@ theorem isGE_smallEtaleDerivedDual (Y : AlgebraicSpaces B S hS)
 
 end Dual
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The fibres of a base change -/
 
@@ -329,3 +331,4 @@ theorem relativeDerivedHomRepresentableOfFibres_of_dualExists_of_steps
 end AlgebraicGeometry.Space
 
 end
+end Stacks

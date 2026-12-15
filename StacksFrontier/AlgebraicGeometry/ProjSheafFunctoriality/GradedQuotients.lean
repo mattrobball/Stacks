@@ -113,7 +113,7 @@ public theorem isHomogeneous_pow_smul_top (N : GradedModuleCat.{u, v, w} 𝒮) {
     (hJ : J.IsHomogeneous 𝒮) (n : ℕ) :
     (J ^ (n + 1) • (⊤ : Submodule S N.carrier)).IsHomogeneous N.grade :=
   Submodule.isHomogeneous_smul_top 𝒮 N.grade (fun _ _ _ _ ha hx => smul_mem_grade 𝒮 N ha hx)
-    (hJ.pow 𝒮 _)
+    ((Stacks.Ideal.IsHomogeneous.pow (hJ := hJ) 𝒮 _))
 
 /-- The powers of an ideal times a module decrease. -/
 public theorem pow_succ_smul_top_le (N : GradedModuleCat.{u, v, w} 𝒮) (J : Ideal S) {n m : ℕ}

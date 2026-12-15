@@ -71,13 +71,15 @@ inertia group, étale fundamental group, absolute Galois group, strict henseliza
 closed normal subgroup
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transport of a closed normal subgroup -/
 
@@ -103,8 +105,8 @@ private theorem comap_normalClosure_topologicalClosure
 /-- Transporting a natural automorphism of the fibre functor along an equality of the base point
 does not change its value on a point of a fibre. -/
 private theorem etaleFundamentalGroup_cast_app_val
-    {X : Scheme.{u}} [ConnectedSpace X] (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
-    {a b : Spec (.of Ω) ⟶ X} (h : a = b)
+    {X : AlgebraicGeometry.Scheme.{u}} [ConnectedSpace X] (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
+    {a b : AlgebraicGeometry.Spec (.of Ω) ⟶ X} (h : a = b)
     (σ : EtaleFundamentalGroup X (.mk Ω a))
     (Y : FiniteEtaleOver X)
     (p : finiteEtaleFiber (.mk Ω a) Y) :
@@ -119,10 +121,10 @@ private theorem finiteEtaleFiber_exists_lift
     (K L Ω : Type u) [Field K] [Field L] [Field Ω]
     [Algebra K L] [IsSepClosure K L] [Algebra L Ω] [Algebra K Ω]
     [IsScalarTower K L Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-    (Y : FiniteEtaleOver (Spec (.of K)))
+    (Y : FiniteEtaleOver (AlgebraicGeometry.Spec (.of K)))
     (p : finiteEtaleFiber (algebraicClosureGeometricPoint K Ω) Y) :
-    ∃ r : Spec (.of L) ⟶ Y.left,
-      p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
+    ∃ r : AlgebraicGeometry.Spec (.of L) ⟶ Y.left,
+      p.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
   let e := finiteEtaleFiberIso K L Ω
   obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (e.hom.app Y)).2 p
   refine ⟨(separableFiberEquiv K L Ω Y y).val, ?_⟩
@@ -141,10 +143,10 @@ theorem galoisEquivEtaleFundamentalGroup_naturality
     [IsScalarTower E L Ω] [IsScalarTower K L Ω]
     [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [Algebra.IsAlgebraic E Ω] :
     ∃ hx : (algebraicClosureGeometricPoint E Ω).map
-        (Spec.map (CommRingCat.ofHom (algebraMap K E))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E))) =
         algebraicClosureGeometricPoint K Ω,
       ∀ σ : Gal(L/E),
-        hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K E)))
+        hx ▸ etaleFundamentalGroupMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E)))
           (algebraicClosureGeometricPoint E Ω)
           (galoisEquivEtaleFundamentalGroup E L Ω σ) =
         galoisEquivEtaleFundamentalGroup K L Ω (σ.restrictScalars K) := by
@@ -152,11 +154,11 @@ theorem galoisEquivEtaleFundamentalGroup_naturality
     ext a
     simp only [RingHom.comp_apply, IsScalarTower.algebraMap_apply E L Ω,
       ← IsScalarTower.algebraMap_apply K E L, ← IsScalarTower.algebraMap_apply K L Ω]
-  have hhom : Spec.map (CommRingCat.ofHom (algebraMap E Ω)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap K E)) =
-      Spec.map (CommRingCat.ofHom (algebraMap K Ω)) := by
-    rw [← Spec.map_comp]
-    exact congrArg (fun f => Spec.map (CommRingCat.ofHom f)) ht
+  have hhom : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap E Ω)) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K Ω)) := by
+    rw [← AlgebraicGeometry.Spec.map_comp]
+    exact congrArg (fun f => AlgebraicGeometry.Spec.map (CommRingCat.ofHom f)) ht
   refine ⟨congrArg (GeometricPoint.mk Ω) hhom, fun σ => ?_⟩
   apply Aut.ext
   apply Iso.ext
@@ -165,14 +167,14 @@ theorem galoisEquivEtaleFundamentalGroup_naturality
   apply ConcreteCategory.hom_ext
   intro p
   apply Subtype.ext
-  set f := Spec.map (CommRingCat.ofHom (algebraMap K E))
+  set f := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E))
   set x := algebraicClosureGeometricPoint E Ω
   let p' : finiteEtaleFiber (x.map f) Y := ⟨p.val, p.property.trans hhom.symm⟩
   refine Eq.trans (etaleFundamentalGroup_cast_app_val Ω hhom
     (etaleFundamentalGroupMap f x (galoisEquivEtaleFundamentalGroup E L Ω σ)) Y p') ?_
   obtain ⟨pE, hpE⟩ := (finiteEtaleFiberProjectionEquiv f x Y).surjective p'
   obtain ⟨r, hr⟩ := finiteEtaleFiber_exists_lift E L Ω _ pE
-  have hK : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+  have hK : p.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
       (r ≫ pullback.fst Y.hom f) := by
     have hp : finiteEtaleFiberProjection f x Y pE = p' := hpE
     have hp' : pE.val ≫ pullback.fst Y.hom f = p.val := congrArg Subtype.val hp
@@ -193,7 +195,7 @@ theorem galoisEquivEtaleFundamentalGroup_naturality
   refine Eq.trans (congrArg (· ≫ pullback.fst Y.hom f)
     (galoisEquivEtaleFundamentalGroup_apply E L Ω _ σ pE r hr)) ?_
   exact (Category.assoc _ _ _).trans
-    (congrArg (Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ ·)
+    (congrArg (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ ·)
       (Category.assoc _ _ _))
 
 /-- The image of `Gal(L/E)` in `Gal(L/K)` is the subgroup fixing `E`. -/
@@ -222,12 +224,12 @@ theorem galoisEquiv_preimage_range_etaleFundamentalGroupMap
     [IsScalarTower E L Ω] [IsScalarTower K L Ω]
     [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [Algebra.IsAlgebraic E Ω] :
     ∃ hx : (algebraicClosureGeometricPoint E Ω).map
-        (Spec.map (CommRingCat.ofHom (algebraMap K E))) =
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E))) =
         algebraicClosureGeometricPoint K Ω,
       (galoisEquivEtaleFundamentalGroup K L Ω) ⁻¹'
-        Set.range (fun τ : EtaleFundamentalGroup (Spec (.of E))
+        Set.range (fun τ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of E))
             (algebraicClosureGeometricPoint E Ω) =>
-          hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K E)))
+          hx ▸ etaleFundamentalGroupMap (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E)))
             (algebraicClosureGeometricPoint E Ω) τ) =
         ((IsScalarTower.toAlgHom K E L).fieldRange.fixingSubgroup : Set Gal(L/K)) := by
   obtain ⟨hx, hn⟩ := galoisEquivEtaleFundamentalGroup_naturality K E L Ω
@@ -248,27 +250,27 @@ theorem galoisEquiv_preimage_range_etaleFundamentalGroupMap
 for `K ⊆ E ⊆ K^sep`, then its preimage in `Gal(K^sep/K)` under the identification of Stacks Tag
 0BNE is the closed normal subgroup generated by the subgroup fixing `E`. -/
 theorem comap_ker_etaleFundamentalGroupMap_eq_normalClosure_fixingSubgroup
-    (A K E L Ω : Type u) [CommRing A] [ConnectedSpace (Spec (.of A))]
+    (A K E L Ω : Type u) [CommRing A] [ConnectedSpace (AlgebraicGeometry.Spec (.of A))]
     [Field K] [Field E] [Field L] [Field Ω] [Algebra A K]
     [Algebra K E] [Algebra E L] [Algebra K L] [IsScalarTower K E L]
     [IsSepClosure K L] [IsSepClosure E L]
     [Algebra L Ω] [Algebra E Ω] [Algebra K Ω]
     [IsScalarTower E L Ω] [IsScalarTower K L Ω]
     [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [Algebra.IsAlgebraic E Ω]
-    (hexact : ∀ (z : GeometricPoint (Spec (.of K)))
+    (hexact : ∀ (z : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
         (hz : (algebraicClosureGeometricPoint E Ω).map
-            (Spec.map (CommRingCat.ofHom (algebraMap K E))) = z),
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E))) = z),
         MonoidHom.ker (etaleFundamentalGroupMap
-            (Spec.map (CommRingCat.ofHom (algebraMap A K))) z).toMonoidHom =
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))) z).toMonoidHom =
           (Subgroup.normalClosure (Set.range
-            (fun τ : EtaleFundamentalGroup (Spec (.of E))
+            (fun τ : EtaleFundamentalGroup (AlgebraicGeometry.Spec (.of E))
                 (algebraicClosureGeometricPoint E Ω) =>
               hz ▸ etaleFundamentalGroupMap
-                (Spec.map (CommRingCat.ofHom (algebraMap K E)))
+                (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap K E)))
                 (algebraicClosureGeometricPoint E Ω) τ))).topologicalClosure) :
     Subgroup.comap (galoisEquivEtaleFundamentalGroup K L Ω).toMonoidHom
         (MonoidHom.ker (etaleFundamentalGroupMap
-          (Spec.map (CommRingCat.ofHom (algebraMap A K)))
+          (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))
           (algebraicClosureGeometricPoint K Ω)).toMonoidHom) =
       (Subgroup.normalClosure
           ((IsScalarTower.toAlgHom K E L).fieldRange.fixingSubgroup :
@@ -279,3 +281,4 @@ theorem comap_ker_etaleFundamentalGroupMap_eq_normalClosure_fixingSubgroup
 end AlgebraicGeometry
 
 end
+end Stacks

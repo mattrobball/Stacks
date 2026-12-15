@@ -40,7 +40,7 @@ universe u v w
 
 namespace Stacks.Discriminant
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 private theorem range_fin_one {R : Type*} (h : Fin 1 → R) :
     Set.range h = {h 0} := by

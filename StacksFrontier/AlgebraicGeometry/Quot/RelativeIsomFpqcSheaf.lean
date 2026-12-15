@@ -53,17 +53,19 @@ pseudofunctoriality of direct images of Stacks 03LU,
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace QuasiCoherentDescent.DescentDatum
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {I : Type v}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {I : Type v}
   {X : AlgebraicSpaces B S hS} {Y : I → AlgebraicSpaces B S hS} {f : ∀ i, Y i ⟶ X}
 
 /-- **A morphism of descent data with invertible components is an isomorphism.**  The
@@ -79,7 +81,7 @@ theorem isIso_of_isIso_app {D E : DescentDatum B S hS Y f} (a : D ⟶ E)
 
 end QuasiCoherentDescent.DescentDatum
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open QuasiCoherentDescent in
 /-- **Invertibility of a homomorphism of quasi-coherent modules descends along an fpqc
@@ -155,3 +157,4 @@ end HomSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

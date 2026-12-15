@@ -58,11 +58,13 @@ needs the hypothesis.
 * [Stacks Project, Tag 0BC5](https://stacks.math.columbia.edu/tag/0BC5)
 -/
 
+namespace Stacks
 universe u v w x
 
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 /-- Two modules are *stably isomorphic* if adding finite free summands to each gives isomorphic
 modules. -/
@@ -76,11 +78,11 @@ identifies Mathlib's `Module.IsStablyFree` with the source definition. -/
 @[stacks 0BC3 "(2)"]
 theorem isStablyFree_iff_exists_isStablyIso (R : Type u) [Ring R]
     (M : Type v) [AddCommGroup M] [Module R M] :
-    IsStablyFree R M ↔ ∃ F : ModuleCat.{max u v} R, Module.Free R F ∧ IsStablyIso R M F := by
+    _root_.Module.IsStablyFree R M ↔ ∃ F : ModuleCat.{max u v} R, Module.Free R F ∧ IsStablyIso R M F := by
   constructor
   · intro hM
-    let : IsStablyFree R M := hM
-    obtain ⟨N, hNadd, hNmodule, hNfinite, hNfree, hprod⟩ := IsStablyFree.exist_free_prod R M
+    let : _root_.Module.IsStablyFree R M := hM
+    obtain ⟨N, hNadd, hNmodule, hNfinite, hNfree, hprod⟩ := _root_.Module.IsStablyFree.exist_free_prod R M
     let : AddCommGroup N := hNadd
     let : Module R N := hNmodule
     let : Module.Finite R N := hNfinite
@@ -103,25 +105,25 @@ theorem isStablyFree_iff_exists_isStablyIso (R : Type u) [Ring R]
     let : Module.Free R F := hF
     have : Module.Free R (F × (Fin n → R)) := inferInstance
     have : Module.Free R (M × (Fin m → R)) := Module.Free.of_equiv e.symm
-    exact IsStablyFree.of_free_prod R M (Fin m → R)
+    exact _root_.Module.IsStablyFree.of_free_prod R M (Fin m → R)
 
 /-- A module is stably free if its product with a finite free module is isomorphic to a free
 module. -/
 private theorem isStablyFree_of_prod_equiv {R : Type u} [Ring R] {M : Type v} [AddCommGroup M]
     [Module R M] {A : Type w} [AddCommGroup A] [Module R A] [Module.Finite R A] [Module.Free R A]
     {F : Type x} [AddCommGroup F] [Module R F] [Module.Free R F] (e : (M × A) ≃ₗ[R] F) :
-    IsStablyFree R M :=
+    _root_.Module.IsStablyFree R M :=
   have : Module.Free R (M × A) := Module.Free.of_equiv e.symm
-  IsStablyFree.of_free_prod R M A
+  _root_.Module.IsStablyFree.of_free_prod R M A
 
 /-- A product of two stably free modules is stably free. -/
 theorem IsStablyFree.prod {R : Type u} [Ring R]
     {M : Type v} [AddCommGroup M] [Module R M] {N : Type w} [AddCommGroup N] [Module R N]
-    (hM : IsStablyFree R M) (hN : IsStablyFree R N) : IsStablyFree R (M × N) := by
+    (hM : _root_.Module.IsStablyFree R M) (hN : _root_.Module.IsStablyFree R N) : _root_.Module.IsStablyFree R (M × N) := by
   let := hM
   let := hN
-  obtain ⟨A, _, _, _, _, _⟩ := IsStablyFree.exist_free_prod R M
-  obtain ⟨B, _, _, _, _, _⟩ := IsStablyFree.exist_free_prod R N
+  obtain ⟨A, _, _, _, _, _⟩ := _root_.Module.IsStablyFree.exist_free_prod R M
+  obtain ⟨B, _, _, _, _, _⟩ := _root_.Module.IsStablyFree.exist_free_prod R N
   let e : ((M × N) × (A × B)) ≃ₗ[R] ((M × A) × (N × B)) :=
     (LinearEquiv.prodAssoc R (M × N) A B).symm.trans <|
       ((LinearEquiv.prodAssoc R M N A).prodCongr (LinearEquiv.refl R B)).trans <|
@@ -135,11 +137,11 @@ theorem IsStablyFree.prod {R : Type u} [Ring R]
 theorem IsStablyFree.of_prod_left {R : Type u} [Ring R]
     {M : Type v} [AddCommGroup M] [Module R M] [Module.Finite R M]
     {N : Type w} [AddCommGroup N] [Module R N]
-    (hM : IsStablyFree R M) (hMN : IsStablyFree R (M × N)) : IsStablyFree R N := by
+    (hM : _root_.Module.IsStablyFree R M) (hMN : _root_.Module.IsStablyFree R (M × N)) : _root_.Module.IsStablyFree R N := by
   let := hM
   let := hMN
-  obtain ⟨A, _, _, _, _, _⟩ := IsStablyFree.exist_free_prod R M
-  obtain ⟨B, _, _, _, _, _⟩ := IsStablyFree.exist_free_prod R (M × N)
+  obtain ⟨A, _, _, _, _, _⟩ := _root_.Module.IsStablyFree.exist_free_prod R M
+  obtain ⟨B, _, _, _, _, _⟩ := _root_.Module.IsStablyFree.exist_free_prod R (M × N)
   let e : (N × ((M × A) × B)) ≃ₗ[R] (((M × N) × B) × A) :=
     (LinearEquiv.prodAssoc R N (M × A) B).symm.trans <|
       ((LinearEquiv.prodComm R N (M × A)).prodCongr (LinearEquiv.refl R B)).trans <|
@@ -162,18 +164,18 @@ theorem isStablyFree_two_out_of_three {R : Type u} [Ring R]
     {P'' : Type x} [AddCommGroup P''] [Module R P''] [Module.Finite R P''] [Module.Projective R P'']
     (f : P' →ₗ[R] P) (g : P →ₗ[R] P'')
     (hf : Function.Injective f) (hfg : Function.Exact f g) (hg : Function.Surjective g) :
-    ((IsStablyFree R P' ∧ IsStablyFree R P) → IsStablyFree R P'') ∧
-      ((IsStablyFree R P' ∧ IsStablyFree R P'') → IsStablyFree R P) ∧
-      ((IsStablyFree R P ∧ IsStablyFree R P'') → IsStablyFree R P') := by
+    ((_root_.Module.IsStablyFree R P' ∧ _root_.Module.IsStablyFree R P) → _root_.Module.IsStablyFree R P'') ∧
+      ((_root_.Module.IsStablyFree R P' ∧ _root_.Module.IsStablyFree R P'') → _root_.Module.IsStablyFree R P) ∧
+      ((_root_.Module.IsStablyFree R P ∧ _root_.Module.IsStablyFree R P'') → _root_.Module.IsStablyFree R P') := by
   obtain ⟨l, hl⟩ := Module.projective_lifting_property g LinearMap.id hg
   obtain ⟨e, -, -⟩ := ((Function.Exact.split_tfae' hfg).out 1 3 rfl rfl).mp ⟨hf, l, hl⟩
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨hP', hP⟩
-    exact hP'.of_prod_left (hP.equiv e)
+    exact (Stacks.Module.IsStablyFree.of_prod_left hP' (hP.equiv e))
   · rintro ⟨hP', hP''⟩
-    exact (hP'.prod hP'').equiv e.symm
+    exact ((Stacks.Module.IsStablyFree.prod hP' hP'')).equiv e.symm
   · rintro ⟨hP, hP''⟩
-    exact hP''.of_prod_left ((hP.equiv e).equiv (LinearEquiv.prodComm R P' P''))
+    exact (Stacks.Module.IsStablyFree.of_prod_left hP'' ((hP.equiv e).equiv (LinearEquiv.prodComm R P' P'')))
 
 section Lift
 
@@ -255,12 +257,12 @@ reduction modulo `I` of a finite stably free `R`-module. -/
 @[stacks 0BC5]
 theorem exists_isStablyFree_lift (I : Ideal R) (hI : ∀ x ∈ I, IsUnit (1 + x))
     {E : Type v} [AddCommGroup E] [Module (R ⧸ I) E] [Module.Finite (R ⧸ I) E]
-    [IsStablyFree (R ⧸ I) E] :
-    ∃ M : ModuleCat.{max u v} R, Module.Finite R M ∧ IsStablyFree R M ∧
+    [_root_.Module.IsStablyFree (R ⧸ I) E] :
+    ∃ M : ModuleCat.{max u v} R, Module.Finite R M ∧ _root_.Module.IsStablyFree R M ∧
       Nonempty ((M ⧸ (I • (⊤ : Submodule R M))) ≃ₗ[R ⧸ I] E) := by
   classical
   let q := R ⧸ I
-  obtain ⟨N, hNadd, hNmod, hNfin, hNfree, hFfree⟩ := IsStablyFree.exist_free_prod q E
+  obtain ⟨N, hNadd, hNmod, hNfin, hNfree, hFfree⟩ := _root_.Module.IsStablyFree.exist_free_prod q E
   let : AddCommGroup N := hNadd
   let : Module q N := hNmod
   let : Module.Finite q N := hNfin
@@ -360,7 +362,7 @@ theorem exists_isStablyFree_lift (I : Ideal R) (hI : ∀ x ∈ I, IsUnit (1 + x)
   have hfinP : Module.Finite R P :=
     Module.Finite.of_surjective ((LinearMap.fst R P (κ → R)).comp g) fun p => ⟨p.val, hidLiftKer p⟩
   let : Module.Free R (P × (κ → R)) := Module.Free.of_equiv eSplit.symm
-  have hstableP : IsStablyFree R P := IsStablyFree.of_free_prod R P (κ → R)
+  have hstableP : _root_.Module.IsStablyFree R P := _root_.Module.IsStablyFree.of_free_prod R P (κ → R)
   let fP : P →ₛₗ[Ideal.Quotient.mk I] E :=
     { toFun := fun x => (bF.equivFun.symm (qMapF x.val)).1
       map_add' := fun x y => by
@@ -456,3 +458,5 @@ theorem exists_isStablyFree_lift (I : Ideal R) (hI : ∀ x ∈ I, IsUnit (1 + x)
 end Lift
 
 end Module
+end
+end Stacks

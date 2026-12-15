@@ -29,6 +29,7 @@ Tor amplitude of `Rf_*E` in [Stacks, Tag 0DKJ] and [Stacks, Tag 0A1M], and the
 * [Stacks Project, Tag 0A1M](https://stacks.math.columbia.edu/tag/0A1M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -39,19 +40,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedPullbackPushforwardAdjunction
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 attribute [local instance] HasDerivedCategory.standard
 attribute [-instance] SheafOfModules.hasCoproducts_derivedCategory
 attribute [local instance] hasCoproducts_derivedCategory_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) {X : AlgebraicSpaces B S hS}
   {T : BigFppfOver B S hS}
 
 /-- **The projection formula for a flat `X ⟶ Spec(R)` against `M[0]`.** Let `T` be affine,
@@ -63,10 +65,10 @@ morphism `(X_{spaces,étale}, 𝒪_X) ⟶ (pt, R)`. For `E` on the spaces-étale
 (`AlgebraicGeometry.Space.isIso_projectionFormulaMap_spacesEtaleModelToBaseRing`), followed by
 `Lf^*(M[0]) ≅ (𝒪_X ⊗_R M)[0]` for flat `f`
 (`AlgebraicGeometry.Space.derivedPullbackToBaseRingSingleIso`). -/
-def flatProjectionFormulaSingleIso (hZ : B.Contains (⊤_ Scheme.{u}))
+def flatProjectionFormulaSingleIso (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (f : X ⟶ schemeSpace T) (hflat : IsFlat B S hS f.hom)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (E : DerivedCategory (spacesEtaleModelRingedTopos B S hS X).Modules)
     (hE : qcohDerivedProp B S hS X
       ((spacesEtaleModelModulesEquiv B S hS X).functor.mapDerivedCategory.obj E))
@@ -100,3 +102,4 @@ def flatProjectionFormulaSingleIso (hZ : B.Contains (⊤_ Scheme.{u}))
 end AlgebraicGeometry.Space
 
 end
+end Stacks

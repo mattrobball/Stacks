@@ -52,23 +52,25 @@ make the data a presentation in the sense of `AlgebraicGeometry.Space.Presentati
 * [Stacks Project, Tag 06NF](https://stacks.math.columbia.edu/tag/06NF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 add_to_stacks 06NF "kernel pair" CategoryTheory.Limits.PullbackCone.isLimitOfFactors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable (hX : IsAlgebraicSpace B S hS X)
 variable (U : BigFppfOver B S hS)
 variable (f : yoneda.obj U ⟶ X)
 variable (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-  (@Etale.{u} : MorphismProperty Scheme.{u})
+  (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
   (BigFppfOver.toScheme B S hS))) f)
 variable (X' : Subfunctor X) (hX' : IsOpenSubspace B S hS X')
 variable (hX'image : Set.range (pointsMap B S hS X'.toFunctor X'.ι) =
@@ -107,7 +109,7 @@ theorem factorThroughEtaleImage_comp :
 theorem surjective_factor_through_etaleImage
     (f' : yoneda.obj U ⟶ X'.toFunctor) (hfactor : f' ≫ X'.ι = f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f' := by
   apply (surjective_iff_surjective_pointsMap B S hS X'.toFunctor hX'.1 U f').2
   intro p'
@@ -132,17 +134,17 @@ include hX' hf
 theorem etale_factor_through_etaleImage
     (f' : yoneda.obj U ⟶ X'.toFunctor) (hfactor : f' ≫ X'.ι = f) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f' := by
   -- `hX'` is not needed for étaleness, but it is part of this statement's signature and the
   -- statements above this one pass it by name, so it is kept and discharged here.
   have _ := hX'
-  let P := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  let P := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
-  have : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : P.RespectsIso := MorphismProperty.RespectsIso.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)
   apply MorphismProperty.relative.of_exists (F := yoneda) (P := P)
   intro T g
@@ -209,3 +211,4 @@ theorem isCoequalizer_factor_through_etaleImage
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,7 +69,7 @@ lemma subset_closure_inf {Ω : X.Opens} (hΩ : Dense (Ω : Set X)) (W : X.Opens)
   obtain ⟨y, hy⟩ := hΩ.inter_open_nonempty (N ∩ (W : Set X)) (hN.inter W.isOpen) ⟨x, hxN, hx⟩
   exact ⟨y, hy.1.1, hy.1.2, hy.2⟩
 
-variable [IsReduced X] {Ω : X.Opens}
+variable [AlgebraicGeometry.IsReduced X] {Ω : X.Opens}
 
 /-- On a reduced scheme with `Ω` dense, a section over `W` is determined by its restriction to
 `W ⊓ Ω`. -/
@@ -94,7 +94,7 @@ def denomPairs (W : X.Opens) : Submodule Γ(X, W) (Γ(X, W) × Γ(X, W)) where
     simp only [Set.mem_ofPred_eq, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, map_mul] at hp ⊢
     rw [hp]; ring
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- A pair `(f, s)` of sections over `W` is a denominator pair if and only if `s = u * f` on
 `W ⊓ Ω`. -/
 lemma mem_denomPairs_iff {W : X.Opens} (p : Γ(X, W) × Γ(X, W)) :
@@ -110,11 +110,11 @@ def denomFst (W : X.Opens) : denomPairs u W →ₗ[Γ(X, W)] Γ(X, W) :=
 def denomSnd (W : X.Opens) : denomPairs u W →ₗ[Γ(X, W)] Γ(X, W) :=
   (LinearMap.snd Γ(X, W) Γ(X, W) Γ(X, W)).comp (denomPairs u W).subtype
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- `denomFst` sends a denominator pair to its first component. -/
 @[simp] lemma denomFst_apply {W : X.Opens} (p : denomPairs u W) : denomFst u W p = p.val.1 := rfl
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- `denomSnd` sends a denominator pair to its second component. -/
 @[simp] lemma denomSnd_apply {W : X.Opens} (p : denomPairs u W) : denomSnd u W p = p.val.2 := rfl
 
@@ -165,7 +165,7 @@ def denomPairsRes {W W' : X.Opens} (h : W' ≤ W) : denomPairs u W →+ denomPai
   map_zero' := by apply Subtype.ext; simp
   map_add' p q := by apply Subtype.ext; simp
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- The restriction of a denominator pair is the pair of restrictions of its components. -/
 @[simp] lemma denomPairsRes_coe {W W' : X.Opens} (h : W' ≤ W) (p : denomPairs u W) :
     (denomPairsRes u h p).val = (resHom h p.val.1, resHom h p.val.2) := rfl
@@ -239,7 +239,7 @@ spectrum is glued. -/
 
 section Localization
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- Restricting a section over `W` to `W ⊓ Ω` and then to `V ⊓ Ω` agrees with restricting it to
 `V` and then to `V ⊓ Ω`. -/
 lemma resHom_inf_left_comm {V W : X.Opens} (h : V ≤ W) (s : Γ(X, W)) :
@@ -247,7 +247,7 @@ lemma resHom_inf_left_comm {V W : X.Opens} (h : V ≤ W) (s : Γ(X, W)) :
       = resHom (inf_le_left : V ⊓ Ω ≤ V) (resHom h s) := by
   rw [resHom_resHom, resHom_resHom]
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- Restricting a section over `Ω` to `W ⊓ Ω` and then to `V ⊓ Ω` is restricting it to
 `V ⊓ Ω`. -/
 lemma resHom_inf_right_comm {V W : X.Opens} (h : V ≤ W) (s : Γ(X, Ω)) :
@@ -257,14 +257,14 @@ lemma resHom_inf_right_comm {V W : X.Opens} (h : V ≤ W) (s : Γ(X, Ω)) :
 
 variable (hΩ : Dense (Ω : Set X)) {U : X.Opens} (hU : IsAffineOpen U) (r : Γ(X, U))
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- The algebra map from sections over `U` to sections over the basic open set of `r` is
 restriction. -/
 lemma algebraMap_basicOpen_eq :
     (algebraMap Γ(X, U) Γ(X, X.basicOpen r)) = resHom (X.basicOpen_le r) :=
   RingHom.algebraMap_toAlgebra _
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- The image of a section over `U` under the algebra map to sections over the basic open set of
 `r` is its restriction. -/
 lemma algebraMap_basicOpen_apply (a : Γ(X, U)) :
@@ -517,7 +517,7 @@ lemma isSquare_of_isSquare_map {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ]
   rw [← hinv]
   exact h.map (CategoryTheory.inv φ).hom
 
-omit [IsReduced X] in
+omit [AlgebraicGeometry.IsReduced X] in
 /-- **The sections over an open containing an affine open of the base, of the spectrum of a
 ring over that affine open.** They are restriction to the affine open, followed by the ring map
 and the canonical identifications. -/

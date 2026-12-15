@@ -39,17 +39,19 @@ commuting with the shift, again commutes with the shifts in both variables.
   the standard setup; postcomposition itself is `CategoryTheory.Functor.CommShift₂.postcompInt`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Functor
+open _root_.CategoryTheory Category Functor
 
 namespace CategoryTheory.Localization.Lifting₂
+open scoped _root_.CategoryTheory.Localization _root_.CategoryTheory.Localization.Lifting₂
 
 variable {C₁ C₂ D₁ D₂ E : Type*} [Category C₁] [Category C₂] [Category D₁] [Category D₂]
   [Category E]
   (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂] [W₁.ContainsIdentities] [W₂.ContainsIdentities]
-  (F : C₁ ⥤ C₂ ⥤ E) (F' : D₁ ⥤ D₂ ⥤ E) [Lifting₂ L₁ L₂ W₁ W₂ F F']
+  (F : C₁ ⥤ C₂ ⥤ E) (F' : D₁ ⥤ D₂ ⥤ E) [Localization.Lifting₂ L₁ L₂ W₁ W₂ F F']
   {M : Type*} [AddMonoid M] [HasShift C₂ M] [HasShift D₂ M] [HasShift E M] [L₂.CommShift M]
 
 section
@@ -69,21 +71,21 @@ omit [∀ X₁, (F.obj X₁).CommShift M] in
 `F` precomposed in its second variable with the shift by `m`. -/
 @[instance_reducible]
 def liftingShiftSnd (m : M) :
-    Lifting₂ L₁ L₂ W₁ W₂ (F ⋙ (whiskeringLeft C₂ C₂ E).obj (shiftFunctor C₂ m))
+    Localization.Lifting₂ L₁ L₂ W₁ W₂ (F ⋙ (whiskeringLeft C₂ C₂ E).obj (shiftFunctor C₂ m))
       (F' ⋙ (whiskeringLeft D₂ D₂ E).obj (shiftFunctor D₂ m)) where
   iso := NatIso.ofComponents (fun X₁ ↦ NatIso.ofComponents (fun X₂ ↦
       (F'.obj (L₁.obj X₁)).mapIso ((L₂.commShiftIso m).symm.app X₂) ≪≫
-        ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').app X₁).app (X₂⟦m⟧)) (fun g ↦ by
+        ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').app X₁).app (X₂⟦m⟧)) (fun g ↦ by
       dsimp
       simp only [← Functor.map_comp_assoc, commShiftIso_inv_naturality]
       simp only [Functor.map_comp, assoc]
       congr 1
-      exact ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).naturality _)) (fun f ↦ by
+      exact ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).naturality _)) (fun f ↦ by
       ext X₂
       dsimp
       refine (NatTrans.naturality_assoc (F'.map (L₁.map f))
         ((L₂.commShiftIso m).inv.app X₂) _).symm.trans ?_
-      have h := NatTrans.congr_app ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.naturality f) (X₂⟦m⟧)
+      have h := NatTrans.congr_app ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.naturality f) (X₂⟦m⟧)
       dsimp at h
       dsimp
       rw [h, assoc])
@@ -96,16 +98,16 @@ def shiftIsoSndLift (m : M) :
     F' ⋙ (whiskeringLeft D₂ D₂ E).obj (shiftFunctor D₂ m) ≅
       F' ⋙ (whiskeringRight D₂ E E).obj (shiftFunctor E m) :=
   letI := liftingShiftSnd L₁ L₂ W₁ W₂ F F' m
-  lift₂NatIso L₁ L₂ W₁ W₂ _ _ _ _ (shiftIsoSnd F m)
+  Localization.lift₂NatIso L₁ L₂ W₁ W₂ _ _ _ _ (shiftIsoSnd F m)
 
 /-- The component of `shiftIsoSndLift` at `(L₁.obj X₁, L₂.obj X₂)`, in terms of the lifting
 isomorphism of `F'` and the commutation of `F.obj X₁` with the shift. -/
 lemma shiftIsoSndLift_hom_app_app (m : M) (X₁ : C₁) (X₂ : C₂) :
     (((shiftIsoSndLift L₁ L₂ W₁ W₂ F F' m).hom.app (L₁.obj X₁)).app (L₂.obj X₂)) =
       (F'.obj (L₁.obj X₁)).map ((L₂.commShiftIso m).inv.app X₂) ≫
-        ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app (X₂⟦m⟧) ≫
+        ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app (X₂⟦m⟧) ≫
           ((F.obj X₁).commShiftIso m).hom.app X₂ ≫
-            (((Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂)⟦m⟧' := by
+            (((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂)⟦m⟧' := by
   let := liftingShiftSnd L₁ L₂ W₁ W₂ F F' m
   simp [shiftIsoSndLift, liftingShiftSnd, shiftIsoSnd]
   rfl
@@ -120,12 +122,12 @@ lemma shiftIsoSndLift_hom_naturality_app (m : M) {Y₁ Y₁' : D₁} (g : Y₁ �
 /-- At `L₁.obj X₁`, `shiftIsoSndLift` is the commutation of `F'.obj (L₁.obj X₁)` with the shift
 descended from that of `F.obj X₁`. -/
 lemma shiftIsoSndLift_app_eq (m : M) (X₁ : C₁) :
-    letI := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
+    letI := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
     (shiftIsoSndLift L₁ L₂ W₁ W₂ F F' m).app (L₁.obj X₁) =
       Functor.commShiftOfLocalization.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁)) m := by
-  let := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
+  let := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
   ext1
-  refine natTrans_ext L₂ W₂ (fun X₂ ↦ ?_)
+  refine Localization.natTrans_ext L₂ W₂ (fun X₂ ↦ ?_)
   rw [Iso.app_hom, shiftIsoSndLift_hom_app_app, Functor.commShiftOfLocalization.iso_hom_app]
   rfl
 
@@ -146,8 +148,8 @@ def commShiftSnd (Y₁ : D₁) : (F'.obj Y₁).CommShift M where
           rw [← NatTrans.naturality_assoc]
           exact congrArg _ ((shiftFunctorZero E M).inv.naturality ((F'.map g).app Y₂)) }
     have h : (shiftIsoSndLift L₁ L₂ W₁ W₂ F F' 0).hom = Z := by
-      refine natTrans_ext L₁ W₁ (fun X₁ ↦ ?_)
-      let := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
+      refine Localization.natTrans_ext L₁ W₁ (fun X₁ ↦ ?_)
+      let := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
       let := Functor.commShiftOfLocalization L₂ W₂ M (F.obj X₁) (F'.obj (L₁.obj X₁))
       rw [← Iso.app_hom, shiftIsoSndLift_app_eq]
       exact congrArg Iso.hom ((F'.obj (L₁.obj X₁)).commShiftIso_zero M)
@@ -169,8 +171,8 @@ def commShiftSnd (Y₁ : D₁) : (F'.obj Y₁).CommShift M where
           rw [← reassoc_of% h1, reassoc_of% h2, ← Functor.map_comp_assoc, h3,
             Functor.map_comp_assoc, h4] }
     have h : (shiftIsoSndLift L₁ L₂ W₁ W₂ F F' (a + b)).hom = Z := by
-      refine natTrans_ext L₁ W₁ (fun X₁ ↦ ?_)
-      let := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
+      refine Localization.natTrans_ext L₁ W₁ (fun X₁ ↦ ?_)
+      let := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
       let := Functor.commShiftOfLocalization L₂ W₂ M (F.obj X₁) (F'.obj (L₁.obj X₁))
       change ((shiftIsoSndLift L₁ L₂ W₁ W₂ F F' (a + b)).app (L₁.obj X₁)).hom =
         (CommShift.isoAdd ((shiftIsoSndLift L₁ L₂ W₁ W₂ F F' a).app (L₁.obj X₁))
@@ -203,16 +205,16 @@ lemma commShiftSnd_map {Y₁ Y₁' : D₁} (g : Y₁ ⟶ Y₁') :
 for the commutation of `F'.obj (L₁.obj X₁)` with the shift descended from `F`. -/
 lemma commShift_fst_iso_hom (X₁ : C₁) :
     letI : (F'.obj (L₁.obj X₁)).CommShift M := commShiftSnd L₁ L₂ W₁ W₂ F F' (L₁.obj X₁)
-    letI := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
-    NatTrans.CommShift (Lifting.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁))).hom M := by
+    letI := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
+    NatTrans.CommShift (Localization.Lifting.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁))).hom M := by
   let : (F'.obj (L₁.obj X₁)).CommShift M := commShiftSnd L₁ L₂ W₁ W₂ F F' (L₁.obj X₁)
-  let := Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
+  let := Localization.Lifting₂.fst L₁ L₂ W₁ W₂ F F' X₁
   refine ⟨fun a ↦ ?_⟩
   ext X₂
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
     Functor.commShiftIso_comp_hom_app, commShiftSnd_iso_hom_app, shiftIsoSndLift_hom_app_app]
-  have e : ∀ Y₂, (Lifting.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁))).hom.app Y₂ =
-      ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app Y₂ := fun _ ↦ rfl
+  have e : ∀ Y₂, (Localization.Lifting.iso L₂ W₂ (F.obj X₁) (F'.obj (L₁.obj X₁))).hom.app Y₂ =
+      ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app Y₂ := fun _ ↦ rfl
   rw [e, e]
   simp
 
@@ -221,6 +223,7 @@ end
 end CategoryTheory.Localization.Lifting₂
 
 namespace CategoryTheory.Functor.CommShift₂
+open scoped _root_.CategoryTheory.Functor.CommShift₂
 
 variable {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
   {M : Type*} [AddCommMonoid M] [HasShift C₁ M] [HasShift C₂ M] [HasShift D M]
@@ -342,12 +345,13 @@ lemma comm_of_essSurj {C₁' C₂' : Type*} [Category C₁'] [Category C₂'] (L
 end CategoryTheory.Functor.CommShift₂
 
 namespace CategoryTheory.Localization.Lifting₂
+open scoped _root_.CategoryTheory.Localization _root_.CategoryTheory.Localization.Lifting₂
 
 variable {C₁ C₂ D₁ D₂ E : Type*} [Category C₁] [Category C₂] [Category D₁] [Category D₂]
   [Category E]
   (L₁ : C₁ ⥤ D₁) (L₂ : C₂ ⥤ D₂) (W₁ : MorphismProperty C₁) (W₂ : MorphismProperty C₂)
   [L₁.IsLocalization W₁] [L₂.IsLocalization W₂] [W₁.ContainsIdentities] [W₂.ContainsIdentities]
-  (F : C₁ ⥤ C₂ ⥤ E) (F' : D₁ ⥤ D₂ ⥤ E) [Lifting₂ L₁ L₂ W₁ W₂ F F']
+  (F : C₁ ⥤ C₂ ⥤ E) (F' : D₁ ⥤ D₂ ⥤ E) [Localization.Lifting₂ L₁ L₂ W₁ W₂ F F']
   {M : Type*} [AddCommMonoid M] [HasShift C₁ M] [HasShift C₂ M] [HasShift D₁ M] [HasShift D₂ M]
   [HasShift E M] [L₁.CommShift M] [L₂.CommShift M] (h : CommShift₂Setup E M) [F.CommShift₂ h]
 
@@ -356,8 +360,8 @@ omit [L₁.IsLocalization W₁] [L₂.IsLocalization W₂] [W₁.ContainsIdentit
   [HasShift D₂ M] [HasShift E M] [L₁.CommShift M] [L₂.CommShift M] [F.CommShift₂ h] in
 /-- The lifting isomorphism of `F'.flip` has the same components as that of `F'`. -/
 lemma flip_iso_hom_app_app (X₁ : C₁) (X₂ : C₂) :
-    ((Lifting₂.iso L₂ L₁ W₂ W₁ F.flip F'.flip).hom.app X₂).app X₁ =
-      ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app X₂ := rfl
+    ((Localization.Lifting₂.iso L₂ L₁ W₂ W₁ F.flip F'.flip).hom.app X₂).app X₁ =
+      ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').hom.app X₁).app X₂ := rfl
 
 omit [L₁.IsLocalization W₁] [L₂.IsLocalization W₂] [W₁.ContainsIdentities]
   [W₂.ContainsIdentities] [AddCommMonoid M] [HasShift C₁ M] [HasShift C₂ M] [HasShift D₁ M]
@@ -365,8 +369,8 @@ omit [L₁.IsLocalization W₁] [L₂.IsLocalization W₂] [W₁.ContainsIdentit
 /-- The inverse of the lifting isomorphism of `F'.flip` has the same components as that of
 `F'`. -/
 lemma flip_iso_inv_app_app (X₁ : C₁) (X₂ : C₂) :
-    ((Lifting₂.iso L₂ L₁ W₂ W₁ F.flip F'.flip).inv.app X₂).app X₁ =
-      ((Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂ := rfl
+    ((Localization.Lifting₂.iso L₂ L₁ W₂ W₁ F.flip F'.flip).inv.app X₂).app X₁ =
+      ((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂ := rfl
 
 include h in
 /-- The compatibility equation of `Functor.CommShift₂` for `F'`, with the commutations
@@ -405,10 +409,10 @@ lemma commShift₂_comm_obj (X₁ : C₁) (X₂ : C₂) (m n : M) :
     flip_iso_inv_app_app]
   simp only [comp_obj, flip_obj_obj, Iso.app_hom, whiskeringLeft₂_obj_obj_obj_obj_obj, flip_obj_map,
     map_comp, cancelIso, assoc, Iso.app_inv, v, u]
-  have h₃ : ((((Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂)⟦n⟧')⟦m⟧' ≫
+  have h₃ : ((((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂)⟦n⟧')⟦m⟧' ≫
       (shiftFunctorComm E m n).inv.app ((F'.obj (L₁.obj X₁)).obj (L₂.obj X₂)) =
       (shiftFunctorComm E m n).inv.app ((F.obj X₁).obj X₂) ≫
-        ((((Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂)⟦m⟧')⟦n⟧' :=
+        ((((Localization.Lifting₂.iso L₁ L₂ W₁ W₂ F F').inv.app X₁).app X₂)⟦m⟧')⟦n⟧' :=
     (shiftFunctorComm E m n).inv.naturality _
   rw [reassoc_of% h₃, CatCenter.naturality, reassoc_of% (F.commShift₂_comm h X₁ X₂ m n)]
   rfl
@@ -437,6 +441,7 @@ def commShift₂ : F'.CommShift₂ h where
 end CategoryTheory.Localization.Lifting₂
 
 namespace CategoryTheory.Functor.CommShift₂
+open scoped _root_.CategoryTheory.Functor.CommShift₂
 
 variable {C₁ C₂ D D' : Type*} [Category C₁] [Category C₂] [Category D] [Category D']
   [HasShift C₁ ℤ] [HasShift C₂ ℤ] [HasShift D ℤ] [HasShift D' ℤ] [Preadditive D] [Preadditive D']
@@ -452,3 +457,4 @@ lemma map_int_ε_app (H : D ⥤ D') [H.Additive] (p q : ℤ) (X : D) :
 end CategoryTheory.Functor.CommShift₂
 
 end
+end Stacks

@@ -50,15 +50,17 @@ definition — as a Noetherian adic ring has — is adic (Stacks 0GBS).
 * [Stacks Project, Tag 0AQ2](https://stacks.math.columbia.edu/tag/0AQ2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The chart maps of a morphism locally of finite type, over `WAdm^{Noeth}`.** A morphism of
 locally Noetherian formal algebraic spaces over `S` which is locally of finite type has every
@@ -98,3 +100,4 @@ theorem isRigFlat_pullback_snd {X Y Z : FppfSheaf B S hS} (f : X ⟶ Y) (g : Z �
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

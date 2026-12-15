@@ -31,15 +31,17 @@ All declarations live in the namespace `AlgebraicGeometry.Space.SquareZeroExtens
 * [Stacks Project, Tag 05ZT](https://stacks.math.columbia.edu/tag/05ZT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.SquareZeroExtension
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
 
 /-- **A realization of a square-zero extension** `E` of `𝒪_X` relative to `f : X ⟶ Y`: a
@@ -111,3 +113,4 @@ theorem nonempty_realization_of_contains_chartRealizedScheme
 end AlgebraicGeometry.Space.SquareZeroExtension
 
 end
+end Stacks

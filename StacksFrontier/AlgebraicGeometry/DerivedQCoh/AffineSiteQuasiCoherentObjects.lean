@@ -127,7 +127,7 @@ namespace CategoryTheory.ObjectProperty
 /-- Two equal object properties cut out the same full subcategory: both functors are the
 inclusion of object properties, which is the identity on the underlying objects and
 morphisms. -/
-def equivOfEq {C : Type u} [Category.{v} C] {P Q : ObjectProperty C} (h : P = Q) :
+def _root_.Stacks.CategoryTheory.ObjectProperty.equivOfEq {C : Type u} [Category.{v} C] {P Q : ObjectProperty C} (h : P = Q) :
     P.FullSubcategory ≌ Q.FullSubcategory where
   functor := ιOfLE (le_of_eq h)
   inverse := ιOfLE (le_of_eq h.symm)
@@ -136,8 +136,8 @@ def equivOfEq {C : Type u} [Category.{v} C] {P Q : ObjectProperty C} (h : P = Q)
 
 /-- The forward functor of `ObjectProperty.equivOfEq` commutes with the two inclusions into the
 ambient category. -/
-def equivOfEqFunctorCompιIso {C : Type u} [Category.{v} C] {P Q : ObjectProperty C}
-    (h : P = Q) : (equivOfEq h).functor ⋙ Q.ι ≅ P.ι :=
+def _root_.Stacks.CategoryTheory.ObjectProperty.equivOfEqFunctorCompιIso {C : Type u} [Category.{v} C] {P Q : ObjectProperty C}
+    (h : P = Q) : (Stacks.CategoryTheory.ObjectProperty.equivOfEq h).functor ⋙ Q.ι ≅ P.ι :=
   ιOfLECompιIso (le_of_eq h)
 
 end CategoryTheory.ObjectProperty
@@ -173,7 +173,7 @@ def derivedQuasiCoherentEquivQC (X : RingedSite.{u, v, r}) (hX : X.J = ⊥)
     (hflat : ∀ {U V : X.Cᵒᵖ} (a : V ⟶ U), RingHom.Flat (X.O.obj.map a).hom)
     (bc : BaseChangeData.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :
     (qcohCohomologyProperty.{w} X).FullSubcategory ≌ QC.{w} bc :=
-  ObjectProperty.equivOfEq (isQC_eq_hasQuasicoherentCohomology.{w} X hX hflat bc).symm
+  CategoryTheory.ObjectProperty.equivOfEq (isQC_eq_hasQuasicoherentCohomology.{w} X hX hflat bc).symm
 
 /-- The comparison `D_QCoh(𝒪) ≌ QC(𝒪)` commutes with the inclusions of both sides into
 `D(𝒪)`. -/
@@ -182,43 +182,43 @@ def derivedQuasiCoherentEquivQCFunctorCompι (X : RingedSite.{u, v, r}) (hX : X.
     (bc : BaseChangeData.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :
     (derivedQuasiCoherentEquivQC.{w} X hX hflat bc).functor ⋙ QCι.{w} bc ≅
       (qcohCohomologyProperty.{w} X).ι :=
-  ObjectProperty.equivOfEqFunctorCompιIso
+  CategoryTheory.ObjectProperty.equivOfEqFunctorCompιIso
     (isQC_eq_hasQuasicoherentCohomology.{w} X hX hflat bc).symm
 
 end Stacks.ModulesOnACategory.QuasiCoherentCohomology
 
 namespace AlgebraicGeometry
 
-variable (B : BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigZariskiSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Every morphism of the small Zariski site of a scheme is an open immersion of schemes: it is
 a morphism over `S` between two objects whose structure morphisms to `S` are open immersions. -/
-theorem isOpenImmersion_smallZariski_toScheme_map {U V : SmallZariski B S hS} (f : U ⟶ V) :
-    IsOpenImmersion ((SmallZariski.toScheme B S hS).map f) := by
+theorem _root_.Stacks.AlgebraicGeometry.isOpenImmersion_smallZariski_toScheme_map {U V : Stacks.AlgebraicGeometry.SmallZariski B S hS} (f : U ⟶ V) :
+    IsOpenImmersion ((Stacks.AlgebraicGeometry.SmallZariski.toScheme B S hS).map f) := by
   have hV : IsOpenImmersion (B.inclusion.map V.obj.hom) := V.property
   have hU : IsOpenImmersion (B.inclusion.map U.obj.hom) := U.property
-  have hw := congrArg B.inclusion.map (Over.w ((SmallZariski.inclusion B S hS).map f))
+  have hw := congrArg B.inclusion.map (Over.w ((Stacks.AlgebraicGeometry.SmallZariski.inclusion B S hS).map f))
   rw [Functor.map_comp] at hw
-  have hU' : IsOpenImmersion ((SmallZariski.toScheme B S hS).map f ≫
+  have hU' : IsOpenImmersion ((Stacks.AlgebraicGeometry.SmallZariski.toScheme B S hS).map f ≫
       B.inclusion.map V.obj.hom) := hw ▸ hU
   exact MorphismProperty.of_postcomp @IsOpenImmersion _ _ hV hU'
 
 /-- The restriction homomorphisms of the structure sheaf of the small affine Zariski site of a
 scheme are flat: they are the maps on global functions of open immersions of affine schemes. -/
-theorem flat_smallAffineZariskiRingedSite_O_map
-    {U V : (SmallAffineZariski B S hS)ᵒᵖ} (a : V ⟶ U) :
-    RingHom.Flat ((smallAffineZariskiRingedSite B S hS).O.obj.map a).hom := by
-  have himm : IsOpenImmersion ((SmallAffineZariski.toScheme B S hS).map a.unop) :=
-    isOpenImmersion_smallZariski_toScheme_map B S hS
-      ((SmallAffineZariski.inclusion B S hS).map a.unop)
-  have : Flat ((SmallAffineZariski.toScheme B S hS).map a.unop) := inferInstance
-  exact Scheme.Hom.flat_appTop ((SmallAffineZariski.toScheme B S hS).map a.unop)
+theorem _root_.Stacks.AlgebraicGeometry.flat_smallAffineZariskiRingedSite_O_map
+    {U V : (Stacks.AlgebraicGeometry.SmallAffineZariski B S hS)ᵒᵖ} (a : V ⟶ U) :
+    RingHom.Flat ((Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite B S hS).O.obj.map a).hom := by
+  have himm : IsOpenImmersion ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B S hS).map a.unop) :=
+    Stacks.AlgebraicGeometry.isOpenImmersion_smallZariski_toScheme_map B S hS
+      ((Stacks.AlgebraicGeometry.SmallAffineZariski.inclusion B S hS).map a.unop)
+  have : Flat ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B S hS).map a.unop) := inferInstance
+  exact Scheme.Hom.flat_appTop ((Stacks.AlgebraicGeometry.SmallAffineZariski.toScheme B S hS).map a.unop)
 
 /-- The ringed site `(S_affine, 𝒪)` of Stacks 0GZZ: the affine opens of `S` with the chaotic
 topology, for which sheaves agree with presheaves, carrying the sheaf of global functions
 `T ↦ Γ(T, 𝒪_T)` as structure sheaf. -/
-abbrev smallAffineChaoticRingedSite : RingedSite.{u + 1, u, u} :=
-  (smallAffineZariskiRingedSite B S hS).chaotic
+abbrev _root_.Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite : Stacks.AlgebraicGeometry.RingedSite.{u + 1, u, u} :=
+  (Stacks.AlgebraicGeometry.smallAffineZariskiRingedSite B S hS).chaotic
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- **Stacks 0GZZ, the equivalence of (4) and (5).** For a scheme `S`, the derived category of
@@ -235,44 +235,44 @@ For a scheme in `Scheme.{0}` both sides are triangulated subcategories of `D(S_a
 equivalence of triangulated categories. None of the other four comparisons of Stacks 0GZZ is
 proved; see the coverage note of this file. -/
 @[stacks 0GZZ "the equivalence (4) ≃ (5)"]
-def smallAffineChaoticDerivedQuasiCoherentEquivQC
+def _root_.Stacks.AlgebraicGeometry.smallAffineChaoticDerivedQuasiCoherentEquivQC
     (bc : BaseChangeData.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineChaoticRingedSite B S hS).O).obj) :
-    (qcohCohomologyProperty.{w} (smallAffineChaoticRingedSite B S hS)).FullSubcategory ≌
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS).O).obj) :
+    (qcohCohomologyProperty.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS)).FullSubcategory ≌
       QC.{w} bc :=
-  derivedQuasiCoherentEquivQC.{w} (smallAffineChaoticRingedSite B S hS) rfl
-    (fun a ↦ flat_smallAffineZariskiRingedSite_O_map B S hS a) bc
+  derivedQuasiCoherentEquivQC.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS) rfl
+    (fun a ↦ Stacks.AlgebraicGeometry.flat_smallAffineZariskiRingedSite_O_map B S hS a) bc
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- The two subcategories compared by `smallAffineChaoticDerivedQuasiCoherentEquivQC` are equal
 as object properties of `D(S_affine, 𝒪)`. -/
-theorem smallAffineChaotic_isQC_eq_hasQuasicoherentCohomology
+theorem _root_.Stacks.AlgebraicGeometry.smallAffineChaotic_isQC_eq_hasQuasicoherentCohomology
     (bc : BaseChangeData.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineChaoticRingedSite B S hS).O).obj) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS).O).obj) :
     isQCProperty.{w} bc =
-      qcohCohomologyProperty.{w} (smallAffineChaoticRingedSite B S hS) :=
-  isQC_eq_hasQuasicoherentCohomology.{w} (smallAffineChaoticRingedSite B S hS) rfl
-    (fun a ↦ flat_smallAffineZariskiRingedSite_O_map B S hS a) bc
+      qcohCohomologyProperty.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS) :=
+  isQC_eq_hasQuasicoherentCohomology.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS) rfl
+    (fun a ↦ Stacks.AlgebraicGeometry.flat_smallAffineZariskiRingedSite_O_map B S hS a) bc
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology in
 /-- **Stacks 0GZZ, the equivalence of (4) and (5), as a commuting triangle.** The comparison
 `D_QCoh(S_affine, 𝒪) ≌ QC(S_affine, 𝒪)` is the canonical one: it commutes with the inclusions
 of both sides into `D(S_affine, 𝒪)`. -/
 @[stacks 0GZZ "the equivalence (4) ≃ (5) is the canonical one"]
-def smallAffineChaoticDerivedQuasiCoherentEquivQC_functor_comp_ι
+def _root_.Stacks.AlgebraicGeometry.smallAffineChaoticDerivedQuasiCoherentEquivQC_functor_comp_ι
     (bc : BaseChangeData.{w}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineChaoticRingedSite B S hS).O).obj) :
-    (smallAffineChaoticDerivedQuasiCoherentEquivQC.{w} B S hS bc).functor ⋙ QCι.{w} bc ≅
-      (qcohCohomologyProperty.{w} (smallAffineChaoticRingedSite B S hS)).ι :=
-  derivedQuasiCoherentEquivQCFunctorCompι.{w} (smallAffineChaoticRingedSite B S hS) rfl
-    (fun a ↦ flat_smallAffineZariskiRingedSite_O_map B S hS a) bc
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS).O).obj) :
+    (Stacks.AlgebraicGeometry.smallAffineChaoticDerivedQuasiCoherentEquivQC.{w} B S hS bc).functor ⋙ QCι.{w} bc ≅
+      (qcohCohomologyProperty.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS)).ι :=
+  derivedQuasiCoherentEquivQCFunctorCompι.{w} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B S hS) rfl
+    (fun a ↦ Stacks.AlgebraicGeometry.flat_smallAffineZariskiRingedSite_O_map B S hS a) bc
 
 section Universe0
 
 open Stacks.ModulesOnACategory.QuasiCoherentCohomology
 open Stacks.ModulesOnACategory.CartesianObjects
 
-variable (B₀ : BigZariskiSite.{0}) (S₀ : Scheme.{0}) (hS₀ : B₀.Contains S₀)
+variable (B₀ : Stacks.AlgebraicGeometry.BigZariskiSite.{0}) (S₀ : Scheme.{0}) (hS₀ : B₀.Contains S₀)
 
 /-- A base-change datum on the small affine site `S_affine` of a scheme in `Scheme.{0}`: the
 derived extension-of-scalars functors along the restriction homomorphisms of the structure
@@ -285,23 +285,23 @@ with values in `RingCat.{0}` and for the module universe `0`
 (`Stacks.ModulesOnACategory.CartesianObjects.canonicalBaseChangeData`), which for the small
 affine site of a scheme forces that scheme into `Scheme.{0}`; the comparison itself is proved
 for an arbitrary universe above. -/
-def smallAffineChaoticBaseChangeData :
+def _root_.Stacks.AlgebraicGeometry.smallAffineChaoticBaseChangeData :
     BaseChangeData.{0}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj :=
+      (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj :=
   canonicalBaseChangeData
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj
     (fun U x y ↦ by
       let _ : CommRing ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj.obj U) :=
-        ((smallAffineChaoticRingedSite B₀ S₀ hS₀).O.obj.obj U).commRing
+          (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj.obj U) :=
+        ((Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B₀ S₀ hS₀).O.obj.obj U).commRing
       exact mul_comm x y)
 
 /-- `QC(S_affine, 𝒪)` is a triangulated subcategory of `D(S_affine, 𝒪)`, by Stacks 0GYW. -/
-theorem smallAffineChaotic_isQCProperty_isTriangulated :
+theorem _root_.Stacks.AlgebraicGeometry.smallAffineChaotic_isQCProperty_isTriangulated :
     ObjectProperty.IsTriangulated
-      (isQCProperty.{0} (smallAffineChaoticBaseChangeData B₀ S₀ hS₀)) :=
+      (isQCProperty.{0} (Stacks.AlgebraicGeometry.smallAffineChaoticBaseChangeData B₀ S₀ hS₀)) :=
   Stacks.ModulesOnACategory.CartesianSubcategory.isCartesian_isTriangulated
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj _
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B₀ S₀ hS₀).O).obj _
 
 /-- **Stacks 0GZZ, triangulatedness of (4) and (5).** For a scheme in `Scheme.{0}`,
 `D_QCoh(S_affine, 𝒪)` is a triangulated subcategory of `D(S_affine, 𝒪)`: it is the same
@@ -316,12 +316,12 @@ The restriction to `Scheme.{0}` comes from the input: the library constructs der
 change only over a structure sheaf with values in `RingCat.{0}`; see
 `smallAffineChaoticBaseChangeData`. -/
 @[stacks 0GZZ "(4) and (5) are triangulated, for a scheme in `Scheme.{0}`"]
-theorem smallAffineChaotic_qcohCohomologyProperty_isTriangulated :
+theorem _root_.Stacks.AlgebraicGeometry.smallAffineChaotic_qcohCohomologyProperty_isTriangulated :
     ObjectProperty.IsTriangulated
-      (qcohCohomologyProperty.{0} (smallAffineChaoticRingedSite B₀ S₀ hS₀)) := by
-  rw [← smallAffineChaotic_isQC_eq_hasQuasicoherentCohomology.{0} B₀ S₀ hS₀
-    (smallAffineChaoticBaseChangeData B₀ S₀ hS₀)]
-  exact smallAffineChaotic_isQCProperty_isTriangulated B₀ S₀ hS₀
+      (qcohCohomologyProperty.{0} (Stacks.AlgebraicGeometry.smallAffineChaoticRingedSite B₀ S₀ hS₀)) := by
+  rw [← Stacks.AlgebraicGeometry.smallAffineChaotic_isQC_eq_hasQuasicoherentCohomology.{0} B₀ S₀ hS₀
+    (Stacks.AlgebraicGeometry.smallAffineChaoticBaseChangeData B₀ S₀ hS₀)]
+  exact Stacks.AlgebraicGeometry.smallAffineChaotic_isQCProperty_isTriangulated B₀ S₀ hS₀
 
 end Universe0
 

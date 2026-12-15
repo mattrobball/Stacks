@@ -63,7 +63,7 @@ theorem exists_pow_smul_cechHomology_eq_zero (k : Type u) [Field k] (A : Type u)
       q ∈ PrimeSpectrum.zeroLocus (Set.range g) → p.asIdeal ≤ q.asIdeal →
       depthAddRelativeDim A M p q > (((σ + 1 : ℕ) : ℤ) : EInt)) :
     ∃ c : ℕ, ∀ j : ℕ, j ≤ σ + 1 →
-      ∀ x : (_root_.Cech.cechComplex g M).homology j, f ^ c • x = 0 := by
+      ∀ x : (Root.Cech.cechComplex g M).homology j, f ^ c • x = 0 := by
   set I : Ideal A := Ideal.span (Set.range g) with hIdef
   have hI : I.FG := by
     classical
@@ -96,12 +96,12 @@ theorem exists_pow_smul_cechHomology_eq_zero (k : Type u) [Field k] (A : Type u)
     fun y => Module.mem_annihilator.mp (hJ j (by exact_mod_cast hj) hc) y
   let e : Stacks.LocalCohomology.localCohomologyWithSupportIn.{u, u} A T
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A M)) j ≅
-      (_root_.Cech.cechComplex g M).homology j :=
+      (Root.Cech.cechComplex g M).homology j :=
     Stacks.LocalCohomology.localCohomologyWithSupportInIsoLocalCohomologyModule A I hI
         (ModuleCat.of A M) j ≪≫
       Stacks.LocalCohomology.localCohomologyIsoExtendedCechHomology.{u, u} g (ModuleCat.of A M)
         I hI rfl j ≪≫
-      HomologicalComplex.extendHomologyIso (_root_.Cech.cechComplex g (ModuleCat.of A M))
+      HomologicalComplex.extendHomologyIso (Root.Cech.cechComplex g (ModuleCat.of A M))
         ComplexShape.embeddingUpNat (by simp)
   exact smul_eq_zero_of_iso e _ hann x
 

@@ -76,15 +76,17 @@ in and nothing else is used.
   sheaf of differentials.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X Y Z U V : AlgebraicSpaces B S hS}
 
 /-! ### The étale-base comparison and the universal derivations -/
@@ -99,10 +101,10 @@ theorem universalDerivationHom_comp_sharpIsoHom (p : U ⟶ V) (q : U ⟶ Z)
     (he : e.hom ≫ structureSharpInverseImage B S hS p =
       structureSharpInverseImage B S hS q) :
     universalDerivationHom B S hS p ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
           (sharpIsoHom B S hS p q e he) =
       universalDerivationHom B S hS q :=
-  Sheaf.hom_ext_sections fun _ t ↦
+  CategoryTheory.Sheaf.hom_ext_sections fun _ t ↦
     universalDerivation_sheafOfDifferentialsIsoOfSharpIso B S hS p q e he t
 
 /-- The composite `a_*d_{U/V} ∘ a♯` of Stacks 04CX followed by the direct image of the
@@ -114,16 +116,16 @@ theorem pushforwardUniversalDerivationHom_comp_sharpIsoHom (a : U ⟶ X) (p : U 
       structureSharpInverseImage B S hS q) :
     pushforwardUniversalDerivationHom B S hS a p ≫
         (smallEtaleDirectImage B S hS a).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
             (sharpIsoHom B S hS p q e he)) =
       pushforwardUniversalDerivationHom B S hS a q := by
   have h1 : structureSharpSet B S hS a ≫ (smallEtaleDirectImage B S hS a).map
         (universalDerivationHom B S hS p ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
             (sharpIsoHom B S hS p q e he)) =
       pushforwardUniversalDerivationHom B S hS a p ≫
         (smallEtaleDirectImage B S hS a).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
             (sharpIsoHom B S hS p q e he)) := by
     rw [Functor.map_comp]
     rfl
@@ -151,7 +153,7 @@ theorem isSheafOfDifferentialsMap_comp_sharpIsoHom (a : U ⟶ X) (f : X ⟶ Y) (
   intro W t
   rw [Adjunction.homEquiv_naturality_right]
   change ((smallEtaleDirectImage B S hS a).map
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS U)).map
         (sharpIsoHom B S hS p q e he))).hom.app W
       ((((modulePullbackAdjunction B S hS a).homEquiv (sheafOfDifferentials B S hS f)
         (sheafOfDifferentials B S hS p) c).val.app W).hom
@@ -230,3 +232,4 @@ theorem isIso_of_isSheafOfDifferentialsMap_of_isPullback_of_isEtale {X' Y' : Alg
 end AlgebraicGeometry.Space
 
 end
+end Stacks

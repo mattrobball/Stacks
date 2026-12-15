@@ -43,13 +43,15 @@ of the small model of `Curves` cut out by the stable families only if `X` satisf
 * [Stacks Project, Tag 0E32](https://stacks.math.columbia.edu/tag/0E32)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -57,23 +59,23 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- A proper scheme over a field `k` contained in the site is itself contained in the site. -/
 private theorem contains_left_of_isProper {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom] :
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] :
     B.Contains X.left :=
   Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk
 
 /-- The field-valued point of the base of the family of curves of `X` given by `Spec k`. -/
-private abbrev fieldPointOfFamily {k : Type u} [Field k] (hk : B.Contains (Spec (.of k)))
-    (X : Over (Spec (.of k))) [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
+private abbrev fieldPointOfFamily {k : Type u} [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+    (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) :
     Space.FieldValuedPoint B integerBase hZ
       (schemeSpace (curveFamilyOfScheme X B hZ hk hdim).base).obj :=
-  ⟨k, hk, specULiftZIsTerminal.from _, 𝟙 _⟩
+  ⟨k, hk, AlgebraicGeometry.specULiftZIsTerminal.from _, 𝟙 _⟩
 
 /-- `k = H⁰(X, 𝒪_X)` when the family of curves of `X` has `f_*𝒪_X = 𝒪_S` universally. -/
 private theorem isIso_globalSections_of_hasUniversallyBijectiveGlobalFunctions {k : Type u}
-    [Field k] (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1)
     (hF : HasUniversallyBijectiveGlobalFunctions B hZ (curveFamilyOfScheme X B hZ hk hdim)) :
-    IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
+    IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
   have hX := contains_left_of_isProper hk X
   let p₀ := fieldPointOfFamily (hZ := hZ) hk X hdim
   have h1 : schemeSpaceMap (𝟙 (integerSiteObject B hZ hk)) = 𝟙 _ :=
@@ -91,12 +93,12 @@ private theorem isIso_globalSections_of_hasUniversallyBijectiveGlobalFunctions {
 /-- If the family of curves of `X` over `k` is prestable, then `X` is at-worst-nodal, of dimension
 one, with `k = H⁰(X, 𝒪_X)`. -/
 private theorem prestableConditions_of_isPrestableCurveFamily_curveFamilyOfScheme {k : Type u}
-    [Field k] (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1)
     (hpre : IsPrestableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim)) :
-    (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+    (letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
       Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
-      topologicalKrullDim X.left = 1 ∧ IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
+      topologicalKrullDim X.left = 1 ∧ IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) := by
   have hX := contains_left_of_isProper hk X
   have hnod : Space.IsAtWorstNodalOfRelativeDimensionOne B integerBase hZ
       (curveFamilyOfScheme X B hZ hk hdim).toBase.hom ↔
@@ -104,7 +106,7 @@ private theorem prestableConditions_of_isPrestableCurveFamily_curveFamilyOfSchem
     Space.holdsOnEveryEtaleChart_yoneda_map_iff B integerBase hZ
       isAtWorstNodalOfRelativeDimensionOne_isEtaleLocalOnSourceAndTarget
       (integerSiteMap B hZ hX hk X.hom)
-  have : LocallyOfFinitePresentation X.hom := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation X.hom := inferInstance
   obtain ⟨hn, hF⟩ := hpre
   have hH0 := isIso_globalSections_of_hasUniversallyBijectiveGlobalFunctions hk X hdim hF
   have : Nonempty X.left := by
@@ -112,7 +114,7 @@ private theorem prestableConditions_of_isPrestableCurveFamily_curveFamilyOfSchem
     rw [not_nonempty_iff] at hempty
     have : Subsingleton Γ(X.left, ⊤) := inferInstance
     have hinj := (ConcreteCategory.bijective_of_isIso
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)).1
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)).1
     exact zero_ne_one (hinj (Subsingleton.elim _ _) : (0 : k) = 1)
   obtain ⟨-, hdim1, hnodal⟩ :=
     (isAtWorstNodalOfRelativeDimensionOne_iff_of_field k X.hom).1 (hnod.1 hn)
@@ -123,17 +125,17 @@ most one over a field `k` whose family of curves `X → Spec k` is stable (Stack
 has at-worst-nodal singularities, `dim(X) = 1`, `k = H⁰(X, 𝒪_X)`, genus at least two, and no
 rational tails or bridges: the implication (a) ⇒ (b) of part (2) of Stacks 0E76. -/
 theorem stableConditions_of_isStableCurveFamily_curveFamilyOfScheme {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1)
     (hst : IsStableCurveFamily B hZ (curveFamilyOfScheme X B hZ hk hdim)) :
-    (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+    (letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
       Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
       topologicalKrullDim X.left = 1 ∧
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
       HasGenusTwoNoRationalTailNoRationalBridge k X.hom := by
   have hX := contains_left_of_isProper hk X
-  have hid : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (Spec (.of k)) := by
-    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
+  have hid : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 (AlgebraicGeometry.Spec (.of k)) := by
+    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id]
   obtain ⟨hpre, hst⟩ := hst
   obtain ⟨hnodal, hdim1, hH0⟩ :=
     prestableConditions_of_isPrestableCurveFamily_curveFamilyOfScheme hk X hdim hpre
@@ -142,7 +144,7 @@ theorem stableConditions_of_isStableCurveFamily_curveFamilyOfScheme {k : Type u}
     equidimensional_of_isIso_globalSections_of_dimension_one k X.hom hdim1
   let p₀ := fieldPointOfFamily (hZ := hZ) hk X hdim
   have hp₀ : (BigFppfOver.toScheme B integerBase hZ).map p₀.value =
-      Spec.map (CommRingCat.ofHom (algebraMap k k)) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k)) := by
     rw [hid]
     exact (BigFppfOver.toScheme B integerBase hZ).map_id _
   obtain ⟨V', v', q', hq', hV'⟩ := hst p₀
@@ -150,24 +152,24 @@ theorem stableConditions_of_isStableCurveFamily_curveFamilyOfScheme {k : Type u}
     yonedaEquiv.symm_apply_eq.2 (yonedaEquiv_yoneda_map _).symm
   rw [hval] at hq'
   obtain ⟨a', ha'⟩ : ∃ a' : (BigFppfOver.toScheme B integerBase hZ).obj V' ⟶ X.left,
-      @IsPullback Scheme.{u} _ _ _ (Spec (.of p₀.carrier)) (Spec (.of k)) a'
+      @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of p₀.carrier)) (AlgebraicGeometry.Spec (.of k)) a'
         ((BigFppfOver.toScheme B integerBase hZ).map v') X.hom
         ((BigFppfOver.toScheme B integerBase hZ).map p₀.value) :=
     ⟨_, isPullback_toScheme_of_isPullback_yoneda (c := integerSiteMap B hZ hX hk X.hom) hq'⟩
   rw [hp₀] at ha'
-  have ha'' : @IsPullback Scheme.{u} _ _ _ (Spec (.of k)) (Spec (.of k)) a'
-      ((BigFppfOver.toScheme B integerBase hZ).map v') X.hom (𝟙 (Spec (.of k))) := by
+  have ha'' : @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of k)) (AlgebraicGeometry.Spec (.of k)) a'
+      ((BigFppfOver.toScheme B integerBase hZ).map v') X.hom (𝟙 (AlgebraicGeometry.Spec (.of k))) := by
     rwa [hid] at ha'
   have : IsIso a' := ha''.isIso_fst_of_isIso
-  have hinv : @IsPullback Scheme.{u} _ _ _ (Spec (.of k)) (Spec (.of k)) (inv a') X.hom
+  have hinv : @IsPullback AlgebraicGeometry.Scheme.{u} _ _ _ (AlgebraicGeometry.Spec (.of k)) (AlgebraicGeometry.Spec (.of k)) (inv a') X.hom
       ((BigFppfOver.toScheme B integerBase hZ).map v')
-      (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
     rw [hid]
     refine IsPullback.of_horiz_isIso ⟨?_⟩
     rw [Category.comp_id, IsIso.inv_comp_eq, ha''.w, Category.comp_id]
-  have : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v') :=
+  have : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v') :=
     isProper_of_isPullback_specMapAlgebraMap k k a' _ X.hom ha'
-  have : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
       ((BigFppfOver.toScheme B integerBase hZ).map v').appTop) :=
     isIso_globalSections_baseChange k k a' _ X.hom ha'
   have hXst := HasGenusTwoNoRationalTailNoRationalBridge.of_isPullback k k hinv
@@ -178,6 +180,7 @@ theorem stableConditions_of_isStableCurveFamily_curveFamilyOfScheme {k : Type u}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
@@ -189,13 +192,13 @@ of part (2) of Stacks 0E76. -/
 theorem stableConditions_of_curvesSmallOpenSubstack_curveFieldPoint.{w}
     (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)
     (hst : IsOpenCurvesLocus B hZ (IsStableCurveFamily B hZ))
-    {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-    (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+    {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
     (hX : (curvesSmallOpenSubstack B hZ h hst).property (curveFieldPoint X hk hdim h).obj) :
-    (letI : X.left.Over (Spec (.of k)) := ⟨X.hom⟩;
+    (letI : X.left.Over (AlgebraicGeometry.Spec (.of k)) := ⟨X.hom⟩;
       Stacks.Curves.HasAtWorstNodalSingularities k X.left) ∧
       topologicalKrullDim X.left = 1 ∧
-      IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧
       HasGenusTwoNoRationalTailNoRationalBridge k X.hom :=
   stableConditions_of_isStableCurveFamily_curveFamilyOfScheme hk X hdim
     ((curvesSmallOpenSubstack_property_iff B hZ h hst (curveFamilyOfScheme X B hZ hk hdim)).1 hX)
@@ -203,3 +206,4 @@ theorem stableConditions_of_curvesSmallOpenSubstack_curveFieldPoint.{w}
 end AlgebraicGeometry.curvesSmall
 
 end
+end Stacks

@@ -16,6 +16,7 @@ monotone in the cardinal `κ`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 
 open scoped Topology
@@ -23,10 +24,12 @@ open scoped Topology
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 end TopCommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open TopologicalRing
 
@@ -47,3 +50,4 @@ theorem IsSizeBoundedFormalScheme.mono {κ κ' : Cardinal.{u}} {X : LTRS.{u}}
   exact ⟨U, hxU, A, hlin, hadm, fun I => (hsize I).trans_le hκ, he⟩
 
 end AlgebraicGeometry
+end Stacks

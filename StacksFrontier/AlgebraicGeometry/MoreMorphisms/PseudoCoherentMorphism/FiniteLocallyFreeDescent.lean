@@ -58,13 +58,15 @@ does not imply that the sections are free.
 * [The Stacks Project, Definition 15.83.1 (067H)](https://stacks.math.columbia.edu/tag/067H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Stacks.Morphisms
+open _root_.CategoryTheory Stacks.Morphisms
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Descent of pseudo-coherence along a surjective finite locally free morphism of affine
 schemes with free sections.** Let `h : T ⟶ W` be a surjective finite locally free morphism of
@@ -75,24 +77,24 @@ On global sections `h` is a finite free faithfully flat ring map: finiteness com
 finiteness of `h`, freeness is the hypothesis, and faithful flatness is flatness of `h` together
 with its surjectivity. So this is `Algebra.PseudoCoherent.of_finite_free_faithfullyFlat`. -/
 theorem pseudoCoherent_of_comp_surjective_finiteLocallyFree_of_isAffine
-    {T W Y : Scheme.{u}} [IsAffine T] [IsAffine W] [IsAffine Y]
-    (h : T ⟶ W) (f : W ⟶ Y) (hsurj : Surjective h) (hh : IsFiniteLocallyFree h)
+    {T W Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine W] [AlgebraicGeometry.IsAffine Y]
+    (h : T ⟶ W) (f : W ⟶ Y) (hsurj : AlgebraicGeometry.Surjective h) (hh : IsFiniteLocallyFree h)
     (hfree : letI := h.appTop.hom.toAlgebra; Module.Free Γ(W, ⊤) Γ(T, ⊤))
     (hcomp : PseudoCoherent (h ≫ f)) : PseudoCoherent f := by
   have : IsFiniteLocallyFree h := hh
-  rw [HasRingHomProperty.iff_of_isAffine (P := @PseudoCoherent)]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_of_isAffine (P := @PseudoCoherent)]
   algebraize [f.appTop.hom, h.appTop.hom, h.appTop.hom.comp f.appTop.hom]
   have : Module.Free Γ(W, ⊤) Γ(T, ⊤) := hfree
   have : Module.FaithfullyFlat Γ(W, ⊤) Γ(T, ⊤) :=
     RingHom.faithfullyFlat_algebraMap_iff.mp
-      ((Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine h).mp
+      ((AlgebraicGeometry.Flat.flat_and_surjective_iff_faithfullyFlat_of_isAffine h).mp
         ⟨IsFiniteLocallyFree.flat h, hsurj⟩)
   have : Module.Finite Γ(W, ⊤) Γ(T, ⊤) := by
     have := IsFiniteLocallyFree.isFinite h
     exact RingHom.finite_algebraMap.mp h.finite_appTop
   have hcomp' : RingHom.PseudoCoherent (h.appTop.hom.comp f.appTop.hom) := by
-    simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
-      HasRingHomProperty.appTop (P := @PseudoCoherent) (h ≫ f) hcomp
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+      AlgebraicGeometry.HasRingHomProperty.appTop (P := @PseudoCoherent) (h ≫ f) hcomp
   exact hcomp'.of_finite_free_faithfullyFlat
 
 /-- **Descent of pseudo-coherence along a surjective finite locally free morphism.** Let
@@ -108,54 +110,55 @@ sheaf of `T`, makes the sections of `T` over `h ⁻¹ᵁ V` finite free over tho
 and the restriction of `h` over `V` is still surjective and finite locally free. The affine case
 then applies, with `h ≫ f` restricted over `U` and `h ⁻¹ᵁ V` supplying the hypothesis. -/
 theorem pseudoCoherent_of_comp_surjective_finiteLocallyFree
-    {T W Y : Scheme.{u}} (h : T ⟶ W) (f : W ⟶ Y) (hsurj : Surjective h)
+    {T W Y : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ W) (f : W ⟶ Y) (hsurj : AlgebraicGeometry.Surjective h)
     (hh : IsFiniteLocallyFree h) (hcomp : PseudoCoherent (h ≫ f)) : PseudoCoherent f := by
   have hflf : IsFiniteLocallyFree h := hh
-  have hsu : Surjective h := hsurj
-  have hls : IsZariskiLocalAtSource (@PseudoCoherent.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
+  have hsu : AlgebraicGeometry.Surjective h := hsurj
+  have hls : AlgebraicGeometry.IsZariskiLocalAtSource (@PseudoCoherent.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.PseudoCoherent)
   have hroi : MorphismProperty.Respects
-      (@PseudoCoherent.{u} : MorphismProperty Scheme.{u}) @IsOpenImmersion :=
-    HasRingHomProperty.respects_isOpenImmersion (P := @PseudoCoherent.{u})
+      (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion :=
+    AlgebraicGeometry.HasRingHomProperty.respects_isOpenImmersion (P := @PseudoCoherent.{u})
       (Q := @RingHom.PseudoCoherent)
       RingHom.pseudoCoherent_stableUnderCompositionWithLocalizationAway.1
   have : MorphismProperty.RespectsRight
-      (@PseudoCoherent.{u} : MorphismProperty Scheme.{u}) @IsOpenImmersion :=
+      (@PseudoCoherent.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion :=
     hroi.toRespectsRight
-  rw [IsZariskiLocalAtSource.iff_exists_resLE (P := @PseudoCoherent.{u})]
+  rw [AlgebraicGeometry.IsZariskiLocalAtSource.iff_exists_resLE (P := @PseudoCoherent.{u})]
   intro w
   -- An affine open of the target around the image of `w`.
-  obtain ⟨U, hU, hfw, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hfw, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show f.base w ∈ (⊤ : Y.Opens) from trivial)
   -- An open around `w` trivialising the direct image of the structure sheaf of `T`.
   obtain ⟨O, hwO, I, -, ⟨e⟩⟩ := ((isFiniteLocallyFree_iff_pointwise h).mp hflf).2 w
   -- An affine open inside both.
-  obtain ⟨V, hV, hwV, hVle⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨V, hV, hwV, hVle⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show w ∈ O ⊓ (f ⁻¹ᵁ U) from ⟨hwO, hfw⟩)
   have hle : V ≤ f ⁻¹ᵁ U := fun x hx => (hVle hx).2
   refine ⟨U, V, hwV, hle, ?_⟩
   -- The trivialisation restricts to `V`, so the sections of `T` over `h ⁻¹ᵁ V` are free.
   have hr : Set.range V.ι.base ⊆ Set.range O.ι.base := by
-    simpa [Scheme.Opens.range_ι] using hVle.trans inf_le_left
+    simpa [AlgebraicGeometry.Scheme.Opens.range_ι] using hVle.trans inf_le_left
   obtain ⟨e₁⟩ := Stacks.Modules.nonempty_restrictIsoFree_of_range_subset O.ι V.ι
     (pushforwardStructureSheaf h) I hr e
   have e₂ : pushforwardStructureSheaf (h ∣_ V) ≅ SheafOfModules.free.{u} I :=
     (pushforwardStructureSheafRestrictIso h V).symm ≪≫ e₁
-  have : IsAffine V.toScheme := hV
-  have : IsAffine U.toScheme := hU
-  have : IsAffine (h ⁻¹ᵁ V).toScheme := hV.preimage h
-  have : IsFinite h := IsFiniteLocallyFree.isFinite h
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine U.toScheme := hU
+  have : AlgebraicGeometry.IsAffine (h ⁻¹ᵁ V).toScheme := hV.preimage h
+  have : AlgebraicGeometry.IsFinite h := IsFiniteLocallyFree.isFinite h
   obtain ⟨-, hfree⟩ :=
     module_finite_and_free_of_pushforwardStructureSheaf_iso_free (h ∣_ V) I e₂
-  have hflt : IsZariskiLocalAtTarget (@IsFiniteLocallyFree : MorphismProperty Scheme.{u}) :=
+  have hflt : AlgebraicGeometry.IsZariskiLocalAtTarget (@IsFiniteLocallyFree : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     isFiniteLocallyFree_isZariskiLocalAtTarget
   have hcompV : PseudoCoherent ((h ∣_ V) ≫ f.resLE U V hle) := by
-    rw [← Scheme.Hom.resLE_eq_morphismRestrict, Scheme.Hom.resLE_comp_resLE]
-    exact IsZariskiLocalAtSource.resLE _ hcomp
+    rw [← AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict, AlgebraicGeometry.Scheme.Hom.resLE_comp_resLE]
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.resLE _ hcomp
   exact pseudoCoherent_of_comp_surjective_finiteLocallyFree_of_isAffine (h ∣_ V)
-    (f.resLE U V hle) (IsZariskiLocalAtTarget.restrict hsu V)
-    (IsZariskiLocalAtTarget.restrict hflf V) hfree hcompV
+    (f.resLE U V hle) (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hsu V)
+    (AlgebraicGeometry.IsZariskiLocalAtTarget.restrict hflf V) hfree hcompV
 
 end AlgebraicGeometry
 
 end
+end Stacks

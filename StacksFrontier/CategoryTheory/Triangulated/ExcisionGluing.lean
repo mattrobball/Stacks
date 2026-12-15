@@ -39,6 +39,7 @@ its third is `S_V(b_V B)`, and the connecting maps agree by construction, so `a_
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory Category Limits Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
@@ -196,7 +197,7 @@ theorem isZero_of_orthogonal_glue {aU : C ⥤ CU} {aV : C ⥤ CV} {bU : CU ⥤ C
     refine hG _ fun n x => ?_
     let x' : (G ⊞ G⟦(1 : ℤ)⟧)⟦n⟧ ⟶ aU.obj M := (biprod.fst : G ⊞ G⟦(1 : ℤ)⟧ ⟶ G)⟦n⟧' ≫ x
     have hx : x = (biprod.inl : G ⟶ G ⊞ G⟦(1 : ℤ)⟧)⟦n⟧' ≫ x' := by
-      simp only [x', ← Category.assoc, ← Functor.map_comp, biprod.inl_fst, Functor.map_id,
+      simp only [x', ← Category.assoc, ← Functor.map_comp, biprod.inl_fst, CategoryTheory.Functor.map_id,
         Category.id_comp]
     let y : aU.obj (E⟦n⟧) ⟶ aU.obj M :=
       (aU.commShiftIso n).hom.app E ≫ (eE.hom)⟦n⟧' ≫ x'
@@ -234,7 +235,7 @@ theorem isIso_unit_of_rightOrthogonal {L : C ⥤ CU} {G : CU ⥤ C} [L.CommShift
 faithful on the morphisms out of `N`**: `R.map : (N ⟶ M) → (R N ⟶ R M)` is bijective for every
 `M`, since it is the adjunction bijection precomposed with the counit at `N`. -/
 @[sga "4 IV 9.1.1" "more general"]
-theorem _root_.CategoryTheory.Adjunction.isIso_counit_app_iff_bijective_map {C D : Type*}
+theorem _root_.Stacks.CategoryTheory.Adjunction.isIso_counit_app_iff_bijective_map {C D : Type*}
     [Category* C] [Category* D] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R) (N : D) :
     IsIso (adj.counit.app N) ↔ ∀ M : D, Function.Bijective (fun g : N ⟶ M => R.map g) := by
   have key : ∀ (M : D) (g : N ⟶ M), R.map g = adj.homEquiv _ _ (adj.counit.app N ≫ g) := by
@@ -296,3 +297,4 @@ theorem isIso_counit_of_isIso_unit {C D : Type*} [Category* C] [Category* D] {s 
   exact ⟨σ, (key _ (hP N hN)).1 h, hσ⟩
 
 end CategoryTheory.Pretriangulated
+end Stacks

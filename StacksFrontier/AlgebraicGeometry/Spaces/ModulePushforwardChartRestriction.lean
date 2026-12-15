@@ -139,9 +139,10 @@ the right-hand side is `f'_*` read on that slice, and not
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback
 
 universe v w u
@@ -155,8 +156,9 @@ theorem SheafOfModules.restrictScalars_comp {C : Type*} [Category* C]
   rfl
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-! ### Continuity of the two localized functors -/
@@ -174,7 +176,7 @@ instance isContinuous_overPost_comparisonFunctor (Z : AlgebraicSpaces B S hS)
       ((SmallEtale.topology B S hS Z.obj).over V)
       ((SpacesEtale.topology B S hS Z).over ((comparisonFunctor B S hS Z).obj V)) :=
   haveI := preservesPullbacks_comparisonFunctor B S hS Z
-  Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
+  CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ V
 
 /-- **Stacks 03CF, the continuity of `u'`, for spaces-étale base change.** The localization
 `Y_{spaces,étale}/W ⥤ X_{spaces,étale}/(W ×_Y X)` of spaces-étale base change along an arbitrary
@@ -188,7 +190,7 @@ instance isContinuous_overPost_spacesBaseChange (f : X ⟶ Y) (W : SpacesEtale B
     (Over.post (X := W) (spacesBaseChange B S hS f).functor).IsContinuous
       ((SpacesEtale.topology B S hS Y).over W)
       ((SpacesEtale.topology B S hS X).over ((spacesBaseChange B S hS f).functor.obj W)) :=
-  Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ W
+  CategoryTheory.Functor.isContinuous_overPost_of_preservesPullbacks _ _ _ W
 
 /-! ### Sheaves of sets -/
 
@@ -495,3 +497,4 @@ noncomputable def modulePushforward_comp_overFunctorIso (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

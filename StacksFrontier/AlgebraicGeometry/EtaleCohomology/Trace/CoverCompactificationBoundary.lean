@@ -24,17 +24,19 @@ Step 9 of the proof of [Stacks, Tag 03UG].
 * [Stacks Project, Tag 03UG](https://stacks.math.columbia.edu/tag/03UG), Step 9.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.CoverCompactification
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] [PerfectField k] {U Ub V : Scheme.{u}} {pU : U ⟶ Spec (.of k)}
-  [IsCurve k pU] [Smooth pU] {pUb : Ub ⟶ Spec (.of k)} [IsProper pUb] {jU : U ⟶ Ub}
-  [IsOpenImmersion jU] (hjU : jU ≫ pUb = pU) {f : V ⟶ U} [IsFinite f] [Etale f]
+variable {k : Type u} [Field k] [PerfectField k] {U Ub V : AlgebraicGeometry.Scheme.{u}} {pU : U ⟶ AlgebraicGeometry.Spec (.of k)}
+  [IsCurve k pU] [AlgebraicGeometry.Smooth pU] {pUb : Ub ⟶ AlgebraicGeometry.Spec (.of k)} [AlgebraicGeometry.IsProper pUb] {jU : U ⟶ Ub}
+  [AlgebraicGeometry.IsOpenImmersion jU] (hjU : jU ≫ pUb = pU) {f : V ⟶ U} [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
   [ConnectedSpace V] (C : CoverCompactification k pUb jU f)
 
 /-- The complement of `V` in `V̄`, as a closed subset. -/
@@ -42,19 +44,19 @@ def boundaryCloseds : Closeds C.Vb :=
   ⟨(Set.range C.j.base)ᶜ, C.j.isOpenEmbedding.isOpen_range.isClosed_compl⟩
 
 /-- **The boundary `W = V̄ ∖ V`**, with its reduced induced closed subscheme structure. -/
-abbrev boundary : Scheme.{u} := (Scheme.IdealSheafData.vanishingIdeal C.boundaryCloseds).subscheme
+abbrev boundary : AlgebraicGeometry.Scheme.{u} := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C.boundaryCloseds).subscheme
 
 /-- The closed immersion `W ⟶ V̄`. -/
 abbrev boundaryι : C.boundary ⟶ C.Vb :=
-  (Scheme.IdealSheafData.vanishingIdeal C.boundaryCloseds).subschemeι
+  (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal C.boundaryCloseds).subschemeι
 
-omit [PerfectField k] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f] [Etale f]
+omit [PerfectField k] [AlgebraicGeometry.IsProper pUb] [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
   [ConnectedSpace V] in
 /-- The image of `W ⟶ V̄` is the complement of the image of `j : V ⟶ V̄`. -/
 lemma range_boundaryι : Set.range C.boundaryι.base = (Set.range C.j.base)ᶜ :=
   Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
 
-omit [PerfectField k] [IsProper pUb] [IsOpenImmersion jU] [IsFinite f] [Etale f]
+omit [PerfectField k] [AlgebraicGeometry.IsProper pUb] [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
   [ConnectedSpace V] in
 /-- `V` and `W` are complementary. -/
 lemma range_j_eq_compl : Set.range C.j.base = (Set.range C.boundaryι.base)ᶜ := by
@@ -68,16 +70,16 @@ instance : Finite C.boundary := by
   exact Finite.of_injective_finite_range C.boundaryι.isClosedEmbedding.injective
 
 /-- The boundary is finite over `k`. -/
-instance : IsFinite (C.boundaryι ≫ C.q) := by
-  have : LocallyQuasiFinite (C.boundaryι ≫ C.q) :=
-    (locallyQuasiFinite_iff_finite_preimage_singleton).2 fun _ => Set.toFinite _
-  exact IsFinite.of_isProper_of_locallyQuasiFinite _
+instance : AlgebraicGeometry.IsFinite (C.boundaryι ≫ C.q) := by
+  have : AlgebraicGeometry.LocallyQuasiFinite (C.boundaryι ≫ C.q) :=
+    (AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton).2 fun _ => Set.toFinite _
+  exact AlgebraicGeometry.IsFinite.of_isProper_of_locallyQuasiFinite _
 
 /-- The boundary is finite étale over `k`. -/
-instance : Etale (C.boundaryι ≫ C.q) :=
+instance : AlgebraicGeometry.Etale (C.boundaryι ≫ C.q) :=
   Stacks.AlgebraicGeometry.ProperSectionsGeom.etale_of_isFinite_of_isReduced (C.boundaryι ≫ C.q)
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
+omit [PerfectField k] [IsCurve k pU] [AlgebraicGeometry.Smooth pU] [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] in
 include hjU in
 /-- **`σ_a` maps the boundary to the boundary.** -/
 lemma extend_mem_boundary (a : V ≅ V) (ha : a.hom ≫ f = f) (w : C.Vb)
@@ -86,17 +88,17 @@ lemma extend_mem_boundary (a : V ≅ V) (ha : a.hom ≫ f = f) (w : C.Vb)
   have hinv : C.extend pU hjU a.hom ha ≫ C.extend pU hjU a.inv ha' = 𝟙 _ :=
     (C.extendIso pU hjU a ha).hom_inv_id
   refine fun ⟨v, hv⟩ => hw ⟨a.inv.base v, ?_⟩
-  rw [← Scheme.Hom.comp_apply, ← C.j_comp_extend pU hjU a.inv ha', Scheme.Hom.comp_apply, hv,
-    ← Scheme.Hom.comp_apply, hinv]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← C.j_comp_extend pU hjU a.inv ha', AlgebraicGeometry.Scheme.Hom.comp_apply, hv,
+    ← AlgebraicGeometry.Scheme.Hom.comp_apply, hinv]
   rfl
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
+omit [PerfectField k] [IsCurve k pU] [AlgebraicGeometry.Smooth pU] [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] in
 include hjU in
 /-- The kernel of `W ⟶ V̄` is contained in the kernel of its composite with `σ_a : V̄ ⟶ V̄`. -/
 lemma ker_boundaryι_le_ker (a : V ≅ V) (ha : a.hom ≫ f = f) :
     C.boundaryι.ker ≤ (C.boundaryι ≫ C.extend pU hjU a.hom ha).ker := by
-  rw [Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
-  refine Scheme.IdealSheafData.vanishingIdeal_antimono ?_
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι, Scheme.Hom.ker_eq_vanishingIdeal_closure_range]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_antimono ?_
   change closure (Set.range (C.boundaryι ≫ C.extend pU hjU a.hom ha).base) ⊆ _
   refine closure_minimal ?_ C.boundaryCloseds.isClosed
   rintro _ ⟨w, rfl⟩
@@ -105,16 +107,17 @@ lemma ker_boundaryι_le_ker (a : V ≅ V) (ha : a.hom ≫ f = f) :
 
 /-- **The restriction `σ_a|_W : W ⟶ W`** of the extension of an automorphism `a` of `V`. -/
 def boundaryExtend (a : V ≅ V) (ha : a.hom ≫ f = f) : C.boundary ⟶ C.boundary :=
-  IsClosedImmersion.lift C.boundaryι (C.boundaryι ≫ C.extend pU hjU a.hom ha)
+  AlgebraicGeometry.IsClosedImmersion.lift C.boundaryι (C.boundaryι ≫ C.extend pU hjU a.hom ha)
     (C.ker_boundaryι_le_ker hjU a ha)
 
-omit [PerfectField k] [IsCurve k pU] [Smooth pU] [IsOpenImmersion jU] [IsFinite f] [Etale f] in
+omit [PerfectField k] [IsCurve k pU] [AlgebraicGeometry.Smooth pU] [AlgebraicGeometry.IsOpenImmersion jU] [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f] in
 /-- `σ_a|_W` is compatible with `σ_a` along the closed immersion `W ⟶ V̄`. -/
 @[reassoc (attr := simp)]
 lemma boundaryExtend_comp_ι (a : V ≅ V) (ha : a.hom ≫ f = f) :
     C.boundaryExtend hjU a ha ≫ C.boundaryι = C.boundaryι ≫ C.extend pU hjU a.hom ha :=
-  IsClosedImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsClosedImmersion.lift_fac _ _ _
 
 end AlgebraicGeometry.CoverCompactification
 
 end
+end Stacks

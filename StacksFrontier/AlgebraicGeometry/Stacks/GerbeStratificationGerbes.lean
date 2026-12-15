@@ -64,17 +64,19 @@ for the stack are `CategoryTheory.Functor.IsStack.exists_hom_of_locally` and its
 * [Stacks Project, Section 06RB](https://stacks.math.columbia.edu/tag/06RB)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped MonObj
 
 universe u w
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
 /-- The base `Spec ℤ` of the site. -/
-local macro "𝒵" : term => `(Spec (CommRingCat.of (ULift ℤ)))
+local macro "𝒵" : term => `(_root_.AlgebraicGeometry.Spec (CommRingCat.of (ULift ℤ)))
 
 /-! ### The groups of the strata -/
 
@@ -91,7 +93,7 @@ noncomputable def stratumGroup : WithTop ℕ → Over 𝒵
 /-- The group-scheme structures of the groups of the strata. -/
 noncomputable instance stratumGroupGrpObj [NeZero p] :
     ∀ a : WithTop ℕ, GrpObj (stratumGroup.{u} p a)
-  | ⊤ => instGrpObjSpecAsOverSpec (R := .of (ULift.{u} ℤ))
+  | ⊤ => AlgebraicGeometry.instGrpObjSpecAsOverSpec (R := .of (ULift.{u} ℤ))
       (A := .of (LaurentPolynomial (ULift.{u} ℤ)))
   | (i : ℕ) =>
       haveI : Fact (0 < p ^ i) := ⟨pow_pos (Nat.pos_of_ne_zero (NeZero.ne p)) i⟩
@@ -145,13 +147,13 @@ theorem rootsHomMulEquiv_val (p : ℕ) [NeZero p] (i : ℕ) (T : Over 𝒵)
 theorem rootsHomMulEquiv_comp (p : ℕ) [NeZero p] (i : ℕ) {T T' : Over 𝒵} (v : T ⟶ T')
     (f : T' ⟶ stratumGroup.{u} p (i : WithTop ℕ)) :
     (rootsHomMulEquiv p i T (v ≫ f)).val =
-      Units.map (Scheme.Γ.map v.left.op).hom.toMonoidHom (rootsHomMulEquiv p i T' f).val :=
+      Units.map (AlgebraicGeometry.Scheme.Γ.map v.left.op).hom.toMonoidHom (rootsHomMulEquiv p i T' f).val :=
   congrArg Subtype.val ((rootsOfUnityRepresentableBy (p ^ i) (pow_pos_of_neZero p i)).homEquiv_comp
     v f)
 
 /-- The coordinate `T` of `𝐆_m`, as a global function. -/
 noncomputable def gmCoord : Γ(GmEquivariant.gm.{u}.left, ⊤) :=
-  (Scheme.ΓSpecIso (.of (LaurentPolynomial (ULift.{u} ℤ)))).inv (LaurentPolynomial.T 1)
+  (AlgebraicGeometry.Scheme.ΓSpecIso (.of (LaurentPolynomial (ULift.{u} ℤ)))).inv (LaurentPolynomial.T 1)
 
 /-- The unit of a morphism to `𝐆_m` over `Spec ℤ`: the pullback of the coordinate `T`. -/
 noncomputable def gmHomEquiv (T : Over 𝒵) : (T ⟶ GmEquivariant.gm.{u}) ≃ Γ(T.left, ⊤)ˣ :=
@@ -191,7 +193,7 @@ theorem gmHomMulEquiv_apply (T : Over 𝒵) (f : T ⟶ GmEquivariant.gm.{u}) :
 /-- Restriction of sections of `𝐆_m` is restriction of units. -/
 theorem gmHomEquiv_comp {T T' : Over 𝒵} (v : T ⟶ T') (f : T' ⟶ GmEquivariant.gm.{u}) :
     gmHomEquiv T (v ≫ f) =
-      Units.map (Scheme.Γ.map v.left.op).hom.toMonoidHom (gmHomEquiv T' f) := by
+      Units.map (AlgebraicGeometry.Scheme.Γ.map v.left.op).hom.toMonoidHom (gmHomEquiv T' f) := by
   apply Units.ext
   rw [gmHomEquiv_val, GmEquivariant.appTop_comp_left]
   rfl
@@ -208,7 +210,7 @@ noncomputable def stratumHomMulEquiv [NeZero p] :
 theorem stratumHomMulEquiv_comp [NeZero p] (a : WithTop ℕ) {T T' : Over 𝒵} (v : T ⟶ T')
     (f : T' ⟶ stratumGroup.{u} p a) :
     (stratumHomMulEquiv p a T (v ≫ f)).val =
-      Units.map (Scheme.Γ.map v.left.op).hom.toMonoidHom (stratumHomMulEquiv p a T' f).val := by
+      Units.map (AlgebraicGeometry.Scheme.Γ.map v.left.op).hom.toMonoidHom (stratumHomMulEquiv p a T' f).val := by
   induction a using WithTop.recTopCoe with
   | top => exact gmHomEquiv_comp v f
   | coe i => exact rootsHomMulEquiv_comp p i v f
@@ -220,12 +222,12 @@ end Groups
 section Charts
 
 variable {𝒞 : BigFppfSite.{u}} {k : Type u} [CommRing k] {p : ℕ}
-  {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+  {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- The weighted quotient stack is a stack. -/
 theorem isStack_weightedQuotientStack :
-    (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsStack
-      (BigFppfOver.topology 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)) :=
+    (CategoryTheory.Functor.IsStack (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p
+      (BigFppfOver.topology 𝒞 𝒵 (Space.contains_specULiftZ 𝒞))) :=
   (weightedQuotientStack.{u, w} 𝒞 k p hU).property.elim fun _ h => h.1.1
 
 /-- The strata are stable under restriction. -/
@@ -280,7 +282,7 @@ end Charts
 section Coarse
 
 variable {𝒞 : BigFppfSite.{u}} {k : Type u} [CommRing k] {p : ℕ}
-  {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))} (a : WithTop ℕ)
+  {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))} (a : WithTop ℕ)
   {P : ObjectProperty (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.obj}
   (hPmor : ∀ ⦃x y : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.obj⦄, (x ⟶ y) → P y → P x)
   (hPchart : ∀ ⦃W : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)⦄
@@ -346,7 +348,7 @@ theorem existsUnique_coarse {ξ : (weightedQuotientStack.{u, w} 𝒞 k p hU).val
         (z : V ⟶ coarseSiteObject hU a), CoarseRel.{u, w} a ξ g z → z = g ≫ y := by
   obtain ⟨R, hR, hch⟩ := exists_covering_chart_mem.{u, w} a
     (mem_stratumSubfunctor_of_chart.{u, w} a hPmor hPchart hξ)
-  refine Presheaf.existsUnique_of_locally (F := yoneda.obj (coarseSiteObject hU a))
+  refine CategoryTheory.Presheaf.existsUnique_of_locally (F := yoneda.obj (coarseSiteObject hU a))
     (BigFppfOver.isSheaf_yoneda_obj _ _ _ _) hR (CoarseRel.{u, w} a ξ) ?_ ?_ ?_
   · intro V g hg z z' hz hz'
     obtain ⟨h, hh, φ, hφ⟩ := hch hg
@@ -490,7 +492,7 @@ theorem locally_iso_of_coarseOf_eq [NeZero p] {U : BigFppfOver 𝒞 𝒵 (Space.
           (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift (𝟙 V) α := by
   obtain ⟨R₁, hR₁, h₁⟩ := exists_chart_isHomLift.{u, w} 𝒞 k p hU U ⟨x.obj, hx⟩
   obtain ⟨R₂, hR₂, h₂⟩ := exists_chart_isHomLift.{u, w} 𝒞 k p hU U ⟨x'.obj, hx'⟩
-  refine GrothendieckTopology.exists_covering_of_refine _
+  refine CategoryTheory.GrothendieckTopology.exists_covering_of_refine _
     (GrothendieckTopology.intersection_covering _ hR₁ hR₂) ?_
   intro V f hf
   obtain ⟨k₁, φ₁, hφ₁⟩ := h₁ hf.1
@@ -584,10 +586,10 @@ theorem isGerbeOver_coarse [NeZero p]
     have key : ∀ {z₁ z₂ : P.FullSubcategory} {V₁ V₂ : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)}
         {g : V₁ ⟶ V₂} (φ : z₁ ⟶ z₂),
         (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.IsHomLift g φ.hom →
-        (CatFiberedInGroupoids.homFunctor (coarse.{u, w} a hPmor hPchart hP).hom ⋙
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (coarse.{u, w} a hPmor hPchart hP).hom ⋙
           (Stack.schemeStack.{u, w} 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)
             (coarseSiteObject hU a)).val.val.p).IsHomLift g φ :=
-      fun φ h => (Functor.isHomLift_comp_iff P.ι
+      fun φ h => (CategoryTheory.Functor.isHomLift_comp_iff P.ι
         (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p _ φ).2 h
     refine ⟨⟨z, hz⟩, ⟨z', hz'⟩, ObjectProperty.homMk ξ, ObjectProperty.homMk ξ',
       ObjectProperty.homMk α, key _ hξ, key _ hξ', key _ hα, Over.OverMorphism.ext ?_⟩
@@ -660,7 +662,7 @@ theorem units_existsUnique_of_locally {T : BigFppfOver 𝒞 𝒵 (Space.contains
     ∃ t : (Γ((BigFppfOver.toScheme 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)).obj T, ⊤))ˣ,
       ∀ ⦃V : BigFppfOver 𝒞 𝒵 (Space.contains_specULiftZ 𝒞)⦄ (g : V ⟶ T) (s), Q g s →
         s = restrictUnits g t := by
-  obtain ⟨y, hy, -⟩ := Presheaf.existsUnique_of_locally isSheaf_gmPoints hR
+  obtain ⟨y, hy, -⟩ := CategoryTheory.Presheaf.existsUnique_of_locally isSheaf_gmPoints hR
     (fun V g m => Q g (gmUnitsEquiv V m))
     (fun V g hg m m' hm hm' => (gmUnitsEquiv V).injective (hfun g hg _ _ hm hm'))
     (fun V W g c m hm => by
@@ -681,7 +683,7 @@ end Units
 section ChartAction
 
 variable {𝒞 : BigFppfSite.{u}} {k : Type u} [CommRing k] {p : ℕ}
-  {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+  {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- A unit of the stratum group fixes the points of the stratum. -/
 theorem actMap_eq_self_of_mem_stratumUnits (a : WithTop ℕ)
@@ -836,7 +838,7 @@ end ChartAction
 section Band
 
 variable {𝒞 : BigFppfSite.{u}} {k : Type u} [CommRing k] {p : ℕ}
-  {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+  {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 omit [CommRing k] in
 /-- If `φ` lies over `g` and `χ ≫ φ` lies over `b`, then `χ` lies over some `c` with
@@ -1090,9 +1092,9 @@ noncomputable def bandAut (x : P.FullSubcategory) (t : baseUnits.{u, w} a x.obj)
 /-- **The band of the stratum, from units to automorphisms.** -/
 noncomputable def bandMonoidHom (x : P.FullSubcategory) :
     baseUnits.{u, w} a x.obj →*
-      (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut x where
+      (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p)) x where
   toFun t := ⟨bandAut.{u, w} a hPmor hPchart x t, by
-    rw [Functor.mem_verticalAut_iff]
+    rw [CategoryTheory.Functor.mem_verticalAut_iff]
     change (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.map
       (bandHom.{u, w} a hPmor hPchart x.property t) = _
     rw [IsHomLift.fac' _ (𝟙 ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.obj x.obj))
@@ -1275,7 +1277,7 @@ theorem bandMonoidHom_apply_hom (x : P.FullSubcategory) (t : baseUnits.{u, w} a 
 /-- A vertical automorphism whose underlying morphism is the automorphism attached to `t` is
 `bandMonoidHom x t`. -/
 theorem bandMonoidHom_eq_of (x : P.FullSubcategory) (t : baseUnits.{u, w} a x.obj)
-    (α : (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut x)
+    (α : (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) x))
     (h : bandHom.{u, w} a hPmor hPchart x.property t = (α.val : Aut x).asIso.hom.hom) :
     bandMonoidHom.{u, w} a hPmor hPchart x t = α :=
   Subtype.ext (Aut.ext (Iso.ext (ObjectProperty.hom_ext _ h)))
@@ -1283,12 +1285,12 @@ theorem bandMonoidHom_eq_of (x : P.FullSubcategory) (t : baseUnits.{u, w} a x.ob
 /-- Every vertical automorphism of an object of the stratum is the automorphism attached to some
 unit of the stratum group. -/
 theorem exists_bandHom_eq_of_vertical (x : P.FullSubcategory)
-    (α : (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut x) :
+    (α : (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) x)) :
     ∃ t : baseUnits.{u, w} a x.obj,
       bandHom.{u, w} a hPmor hPchart x.property t = (α.val : Aut x).asIso.hom.hom := by
   have hc : (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.map (α.val : Aut x).asIso.hom.hom =
       𝟙 ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.obj x.obj) :=
-    Functor.verticalAut.cond α
+    CategoryTheory.Functor.verticalAut.cond α
   have hα := IsHomLift.map (p := (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p)
     (α.val : Aut x).asIso.hom.hom
   rw [hc] at hα
@@ -1309,7 +1311,7 @@ include hPmor hPchart in
 /-- **The band of the stratum**: the vertical automorphisms of an object `x` of `𝒳_a` over `T`
 are the sections over `T` of the group of the stratum. -/
 noncomputable def band [NeZero p] (x : P.FullSubcategory) :
-    (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut x ≃*
+    (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) x) ≃*
       ((Over.mk ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.obj x.obj).hom.hom : Over 𝒵) ⟶
         stratumGroup.{u} p a) :=
   (MulEquiv.ofBijective _ (bijective_bandMonoidHom.{u, w} a hPmor hPchart x)).symm.trans
@@ -1320,7 +1322,7 @@ noncomputable def band [NeZero p] (x : P.FullSubcategory) :
 /-- The automorphism attached to the unit that the inverse of `bandMonoidHom x` assigns to a
 vertical automorphism `α` is the underlying morphism of `α`. -/
 theorem bandHom_band_symm [NeZero p] (x : P.FullSubcategory)
-    (α : (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut x) :
+    (α : (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) x)) :
     bandHom.{u, w} a hPmor hPchart x.property
         ((MulEquiv.ofBijective _ (bijective_bandMonoidHom.{u, w} a hPmor hPchart x)).symm α) =
       (α.val : Aut x).asIso.hom.hom :=
@@ -1331,8 +1333,8 @@ theorem bandHom_band_symm [NeZero p] (x : P.FullSubcategory)
 include hPmor hPchart in
 /-- **The band of the stratum is natural** along every morphism of the stratum. -/
 theorem band_naturality [NeZero p] (x y : P.FullSubcategory) (f : x ⟶ y)
-    (α : (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut x)
-    (β : (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).verticalAut y)
+    (α : (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) x))
+    (β : (CategoryTheory.Functor.verticalAut (P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p) y))
     (h : (α : Aut x).asIso.hom ≫ f = f ≫ (β : Aut y).asIso.hom) :
     Over.Hom.left (band.{u, w} a hPmor hPchart x α) =
       ((P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).map f).left.hom ≫
@@ -1351,8 +1353,8 @@ theorem band_naturality [NeZero p] (x y : P.FullSubcategory) (f : x ⟶ y)
   let Ty : Over 𝒵 := Over.mk ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.obj y.obj).hom.hom
   let v : Tx ⟶ Ty :=
     Over.homMk ((P.ι ⋙ (weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p).map f).left.hom
-      (specULiftZIsTerminal.hom_ext _ _)
-  have hres : ∀ t : (Γ(Ty.left, ⊤))ˣ, Units.map (Scheme.Γ.map v.left.op).hom.toMonoidHom t =
+      (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _)
+  have hres : ∀ t : (Γ(Ty.left, ⊤))ˣ, Units.map (AlgebraicGeometry.Scheme.Γ.map v.left.op).hom.toMonoidHom t =
       restrictUnits ((weightedQuotientStack.{u, w} 𝒞 k p hU).val.val.p.map f.hom) t := fun _ => rfl
   have key : band.{u, w} a hPmor hPchart x α = v ≫ band.{u, w} a hPmor hPchart y β := by
     apply (stratumHomMulEquiv p a Tx).injective
@@ -1387,7 +1389,7 @@ end Band
 section Strata
 
 variable {𝒞 : BigFppfSite.{u}} {k : Type u} [CommRing k] {p : ℕ}
-  {hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k)))}
+  {hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k)))}
 
 /-- **Stacks 06RE: each stratum is a gerbe over a scheme with group `μ_{p^i}` for `𝒳_i` and
 `𝐆_m` for `𝒳_∞`.** The stratum `𝒳_a` of `𝒳 = [U/𝐆_m]`, given as an algebraic stack, is a gerbe
@@ -1409,3 +1411,4 @@ end Strata
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

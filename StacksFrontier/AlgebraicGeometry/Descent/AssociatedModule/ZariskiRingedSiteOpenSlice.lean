@@ -121,13 +121,15 @@ equalities above.
 * [Stacks Project, Tag 00X1](https://stacks.math.columbia.edu/tag/00X1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- **A continuous functor whose direct image on sheaves of sets is an equivalence is a morphism
 of sites** in the sense of Stacks 00X1.  The induced functor `u_s` on sheaves of sets is the left
@@ -137,7 +139,7 @@ theorem isMorphismOfSites_of_isEquivalence_sheafPushforwardContinuous {C : Type 
     [SmallCategory C] {D : Type u} [SmallCategory D] (u : C ⥤ D) (J : GrothendieckTopology C)
     (K : GrothendieckTopology D) [u.IsContinuous J K]
     [(u.sheafPushforwardContinuous (Type u) J K).IsEquivalence] :
-    u.IsMorphismOfSites J K := by
+    (IsMorphismOfSites u J K) := by
   have e : u.sheafPullback (Type u) J K ≅ (u.sheafPushforwardContinuous (Type u) J K).inv :=
     (u.sheafAdjunctionContinuous (Type u) J K).leftAdjointUniq
       (u.sheafPushforwardContinuous (Type u) J K).asEquivalence.symm.toAdjunction
@@ -153,8 +155,9 @@ theorem isMorphismOfSites_of_isEquivalence_sheafPushforwardContinuous {C : Type 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u}) (V : X.Opens)
+variable (X : AlgebraicGeometry.Scheme.{u}) (V : X.Opens)
 
 /-! ### The underlying sites
 
@@ -165,8 +168,8 @@ in `X`, which lies over `V`.  It is an equivalence of the underlying category of
 
 /-- The forward site functor is continuous, stated at the topologies of the two ringed sites. -/
 theorem zariskiOver_isContinuous_functor :
-    (Opens.overEquivalence V).functor.IsContinuous (X.zariskiRingedSite.over V).J
-      V.toScheme.zariskiRingedSite.J :=
+    (Opens.overEquivalence V).functor.IsContinuous ((zariskiRingedSite X).over V).J
+      (zariskiRingedSite V.toScheme).J :=
   inferInstanceAs ((Opens.overEquivalence V).functor.IsContinuous
     ((Opens.grothendieckTopology ↥X).over V) (Opens.grothendieckTopology ↥V))
 
@@ -174,8 +177,8 @@ attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_fun
 
 /-- The inverse site functor is continuous, stated at the topologies of the two ringed sites. -/
 theorem zariskiOver_isContinuous_inverse :
-    (Opens.overEquivalence V).inverse.IsContinuous V.toScheme.zariskiRingedSite.J
-      (X.zariskiRingedSite.over V).J :=
+    (Opens.overEquivalence V).inverse.IsContinuous (zariskiRingedSite V.toScheme).J
+      ((zariskiRingedSite X).over V).J :=
   inferInstanceAs ((Opens.overEquivalence V).inverse.IsContinuous
     (Opens.grothendieckTopology ↥V) ((Opens.grothendieckTopology ↥X).over V))
 
@@ -195,8 +198,8 @@ declaration, rather than left to instance search at the use site, because at
 synthesis of this class inside those transports produces a stuck universe constraint and fails,
 so the instance has to be *passed*. -/
 theorem zariskiOver_isContinuous_symm_functor :
-    (Opens.overEquivalence V).symm.functor.IsContinuous V.toScheme.zariskiRingedSite.J
-      (X.zariskiRingedSite.over V).J :=
+    (Opens.overEquivalence V).symm.functor.IsContinuous (zariskiRingedSite V.toScheme).J
+      ((zariskiRingedSite X).over V).J :=
   inferInstanceAs ((Opens.overEquivalence V).inverse.IsContinuous
     (Opens.grothendieckTopology ↥V) ((Opens.grothendieckTopology ↥X).over V))
 
@@ -205,8 +208,8 @@ attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_sym
 /-- Continuity of the backward functor in the orientation of
 `AlgebraicGeometry.Scheme.zariskiOver_isContinuous_symm_functor`. -/
 theorem zariskiOver_isContinuous_symm_inverse :
-    (Opens.overEquivalence V).symm.inverse.IsContinuous (X.zariskiRingedSite.over V).J
-      V.toScheme.zariskiRingedSite.J :=
+    (Opens.overEquivalence V).symm.inverse.IsContinuous ((zariskiRingedSite X).over V).J
+      (zariskiRingedSite V.toScheme).J :=
   inferInstanceAs ((Opens.overEquivalence V).functor.IsContinuous
     ((Opens.grothendieckTopology ↥X).over V) (Opens.grothendieckTopology ↥V))
 
@@ -216,7 +219,7 @@ attribute [local instance] AlgebraicGeometry.Scheme.zariskiOver_isContinuous_sym
 at the topologies of the two ringed sites. -/
 theorem zariskiOver_isEquivalence_sheafPushforwardContinuous :
     ((Opens.overEquivalence V).inverse.sheafPushforwardContinuous (Type u)
-      V.toScheme.zariskiRingedSite.J (X.zariskiRingedSite.over V).J).IsEquivalence :=
+      (zariskiRingedSite V.toScheme).J ((zariskiRingedSite X).over V).J).IsEquivalence :=
   inferInstanceAs (((Opens.overEquivalence V).inverse.sheafPushforwardContinuous (Type u)
     (Opens.grothendieckTopology ↥V) ((Opens.grothendieckTopology ↥X).over V)).IsEquivalence)
 
@@ -227,9 +230,9 @@ attribute [local instance]
 continuous, and its direct image on sheaves of sets is an equivalence, being one half of an
 equivalence of sites which is a dense subsite in both directions. -/
 theorem zariskiOver_isMorphismOfSites :
-    (Opens.overEquivalence V).inverse.IsMorphismOfSites V.toScheme.zariskiRingedSite.J
-      (X.zariskiRingedSite.over V).J :=
-  Functor.isMorphismOfSites_of_isEquivalence_sheafPushforwardContinuous _ _ _
+    (CategoryTheory.Functor.IsMorphismOfSites (Opens.overEquivalence V).inverse (zariskiRingedSite V.toScheme).J
+      ((zariskiRingedSite X).over V).J) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_isEquivalence_sheafPushforwardContinuous _ _ _
 
 /-- **The opens of the subspace `V`, read as opens of `X` lying over `V`, cover the final object
 of the localized site.**  Every object of the slice is isomorphic to one of them, so the sieve of
@@ -240,10 +243,10 @@ general transport of a covering family along an equivalence of sites,
 `Stacks.SheafOfModules.SiteTransport.coversTop_functor_obj`, is not needed: it would have to be
 fed the fact that every object of the source site covers itself, which is the argument below. -/
 theorem zariskiOver_coversTop :
-    (X.zariskiRingedSite.over V).J.CoversTop (Opens.overEquivalence V).inverse.obj := by
+    ((zariskiRingedSite X).over V).J.CoversTop (Opens.overEquivalence V).inverse.obj := by
   intro U
-  refine (X.zariskiRingedSite.over V).J.superset_covering ?_
-    ((X.zariskiRingedSite.over V).J.top_mem U)
+  refine ((zariskiRingedSite X).over V).J.superset_covering ?_
+    (((zariskiRingedSite X).over V).J.top_mem U)
   intro T g _
   exact ⟨(Opens.overEquivalence V).functor.obj T, ⟨(Opens.overEquivalence V).unitIso.hom.app T⟩⟩
 
@@ -255,29 +258,29 @@ of the open subscheme: over an open `W` of the subspace `V`, both are `𝒪_X` e
 image of `W` in `X`. -/
 theorem zariskiOver_pushforward_O :
     ((Opens.overEquivalence V).inverse.sheafPushforwardContinuous CommRingCat.{u}
-        V.toScheme.zariskiRingedSite.J (X.zariskiRingedSite.over V).J).obj
-      (X.zariskiRingedSite.over V).O = V.toScheme.zariskiRingedSite.O := rfl
+        (zariskiRingedSite V.toScheme).J ((zariskiRingedSite X).over V).J).obj
+      ((zariskiRingedSite X).over V).O = (zariskiRingedSite V.toScheme).O := rfl
 
 /-- **The sheaves of rings in which sheaves of modules are indexed agree.**  This is
 `AlgebraicGeometry.Scheme.zariskiOver_pushforward_O` with commutativity forgotten. -/
 theorem zariskiOver_pushforward_ringSheaf :
     ((Opens.overEquivalence V).inverse.sheafPushforwardContinuous RingCat.{u}
-        V.toScheme.zariskiRingedSite.J (X.zariskiRingedSite.over V).J).obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O) =
-        (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O) := rfl
+        (zariskiRingedSite V.toScheme).J ((zariskiRingedSite X).over V).J).obj
+      (Stacks.SheafOfModules.Tensor.ringSheaf ((zariskiRingedSite X).over V).O) =
+        (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite V.toScheme).O) := rfl
 
 /-- The sheaf of rings of the localized ringed site is the restriction of `X.ringCatSheaf` to the
 slice over `V`, in the spelling `CategoryTheory.Sheaf.over` that Mathlib's transport of sheaves
 of modules uses. -/
 theorem zariskiRingedSite_over_ringSheaf :
-    (Stacks.SheafOfModules.Tensor.ringSheaf (X.zariskiRingedSite.over V).O) =
+    (Stacks.SheafOfModules.Tensor.ringSheaf ((zariskiRingedSite X).over V).O) =
       X.ringCatSheaf.over V := rfl
 
 /-- The sheaf of rings of the open subscheme `V` is the restriction of `X.ringCatSheaf` to `V`,
 in the spelling `TopologicalSpace.Opens.sheafRestrict` that Mathlib's transport of sheaves of
 modules uses. -/
 theorem zariskiRingedSite_toScheme_ringSheaf :
-    (Stacks.SheafOfModules.Tensor.ringSheaf V.toScheme.zariskiRingedSite.O) =
+    (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite V.toScheme).O) =
       V.sheafRestrict.obj X.ringCatSheaf := rfl
 
 /-! ### The identification, as a morphism of ringed sites -/
@@ -288,7 +291,7 @@ equivalence of sites `(TopologicalSpace.Opens.overEquivalence V).inverse`, and t
 is the identity, the two structure sheaves being equal by
 `AlgebraicGeometry.Scheme.zariskiOver_pushforward_O`. -/
 noncomputable def zariskiOverRingedSiteHom :
-    RingedSite.Hom (X.zariskiRingedSite.over V) V.toScheme.zariskiRingedSite where
+    RingedSite.Hom ((zariskiRingedSite X).over V) (zariskiRingedSite V.toScheme) where
   u := (Opens.overEquivalence V).inverse
   isMorphismOfSites := zariskiOver_isMorphismOfSites X V
   fsharp := 𝟙 _
@@ -314,3 +317,4 @@ theorem zariskiOverRingedSiteHom_u_isEquivalence :
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

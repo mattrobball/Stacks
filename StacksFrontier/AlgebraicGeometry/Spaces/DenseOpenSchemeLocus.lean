@@ -63,34 +63,36 @@ open subspace, taken as a hypothesis: either for every nonempty decent algebraic
 * [Stacks Project, Tag 01Z2](https://stacks.math.columbia.edu/tag/01Z2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The chain of affine opens of Rydh's argument -/
 
 /-- Let `W : ℕ → Y.Opens` be any family of opens of a scheme `Y`, let `W 0` contain a nonempty
 affine open, and assume that every nonempty affine open contained in `W n` meets `W (n + 1)`.
 Then there is an antitone family of nonempty affine opens `V n ≤ W n`. -/
-theorem Scheme.exists_antitone_affineOpens_le {Y : Scheme.{u}} (W : ℕ → Y.Opens)
-    (hbase : ∃ V : Y.Opens, IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W 0)
-    (hstep : ∀ (n : ℕ) (V : Y.Opens), IsAffineOpen V → (V : Set Y).Nonempty → V ≤ W n →
+theorem Scheme.exists_antitone_affineOpens_le {Y : AlgebraicGeometry.Scheme.{u}} (W : ℕ → Y.Opens)
+    (hbase : ∃ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W 0)
+    (hstep : ∀ (n : ℕ) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen V → (V : Set Y).Nonempty → V ≤ W n →
       ((V : Set Y) ∩ (W (n + 1) : Set Y)).Nonempty) :
     ∃ V : ℕ → Y.Opens, Antitone V ∧
-      ∀ n, IsAffineOpen (V n) ∧ (V n : Set Y).Nonempty ∧ V n ≤ W n := by
+      ∀ n, AlgebraicGeometry.IsAffineOpen (V n) ∧ (V n : Set Y).Nonempty ∧ V n ≤ W n := by
   set Q : ℕ → Y.Opens → Prop :=
-    fun n V => IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W n
+    fun n V => AlgebraicGeometry.IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W n
   have key : ∀ (n : ℕ) (v : {V : Y.Opens // Q n V}),
       ∃ v' : {V : Y.Opens // Q (n + 1) V}, v'.val ≤ v.val := by
     intro n v
     obtain ⟨hVaff, hVne, hVle⟩ := v.property
     obtain ⟨y, hyV, hyW⟩ := hstep n v.val hVaff hVne hVle
     obtain ⟨T, hTaff, hyT, hTle⟩ :=
-      exists_isAffineOpen_mem_and_subset (U := v.val ⊓ W (n + 1)) (x := y) ⟨hyV, hyW⟩
+      AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := v.val ⊓ W (n + 1)) (x := y) ⟨hyV, hyW⟩
     exact ⟨⟨T, hTaff, ⟨y, hyT⟩, le_trans hTle inf_le_right⟩, le_trans hTle inf_le_left⟩
   obtain ⟨V0, hV0⟩ := hbase
   let g : (n : ℕ) → {V : Y.Opens // Q n V} := fun n =>
@@ -103,11 +105,11 @@ theorem Scheme.exists_antitone_affineOpens_le {Y : Scheme.{u}} (W : ℕ → Y.Op
 assuming `h01Z2`, that a descending chain of nonempty affine opens of a scheme has nonempty
 intersection, the intersection of all the `W n` is nonempty. -/
 theorem Scheme.nonempty_iInter_of_forall_inter_nonempty
-    (h01Z2 : ∀ (Z : Scheme.{u}) (V : ℕ → Z.Opens), (∀ n, IsAffineOpen (V n)) →
+    (h01Z2 : ∀ (Z : AlgebraicGeometry.Scheme.{u}) (V : ℕ → Z.Opens), (∀ n, AlgebraicGeometry.IsAffineOpen (V n)) →
       (∀ n, (V n : Set Z).Nonempty) → Antitone V → (⋂ n, (V n : Set Z)).Nonempty)
-    {Y : Scheme.{u}} (W : ℕ → Y.Opens)
-    (hbase : ∃ V : Y.Opens, IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W 0)
-    (hstep : ∀ (n : ℕ) (V : Y.Opens), IsAffineOpen V → (V : Set Y).Nonempty → V ≤ W n →
+    {Y : AlgebraicGeometry.Scheme.{u}} (W : ℕ → Y.Opens)
+    (hbase : ∃ V : Y.Opens, AlgebraicGeometry.IsAffineOpen V ∧ (V : Set Y).Nonempty ∧ V ≤ W 0)
+    (hstep : ∀ (n : ℕ) (V : Y.Opens), AlgebraicGeometry.IsAffineOpen V → (V : Set Y).Nonempty → V ≤ W n →
       ((V : Set Y) ∩ (W (n + 1) : Set Y)).Nonempty) :
     (⋂ n, (W n : Set Y)).Nonempty := by
   obtain ⟨V, hVanti, hV⟩ := Scheme.exists_antitone_affineOpens_le W hbase hstep
@@ -117,8 +119,9 @@ theorem Scheme.nonempty_iInter_of_forall_inter_nonempty
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 
@@ -232,8 +235,8 @@ decent algebraic space over `S` has a nonempty representable open subspace. -/
 theorem exists_isRepresentable_isOpenSubspace_of_decentChartCore
     (hchart : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
       (b : yoneda.obj V ⟶ Y), IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       Function.Surjective (pointsMap B S hS (yoneda.obj V) b) →
       Nonempty (points B S hS Y) →
@@ -246,10 +249,10 @@ theorem exists_isRepresentable_isOpenSubspace_of_decentChartCore
   obtain ⟨x⟩ := hne
   obtain ⟨V, b, hVaffine, hbetale, v, hv⟩ :=
     exists_affine_etale_chart_at_point B S hS X hX x
-  have _hE : MorphismProperty.RespectsIso (@Etale.{u} : MorphismProperty Scheme.{u}) :=
+  have _hE : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-      (P := (@Etale.{u} : MorphismProperty Scheme.{u}))
-  have _hQ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      (P := (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
+  have _hQ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hbEtale : IsEtale B S hS b := isEtale_of_presheaf_etale B S hS hbetale
@@ -264,9 +267,9 @@ theorem exists_isRepresentable_isOpenSubspace_of_decentChartCore
     range_pointsMap_ι_openSubspaceOfPoints B S hS _
   set b' := Subfunctor.lift b (range_le_openSubspaceOfPoints_range_pointsMap b) with hb'def
   have hb'ι : b' ≫ G.ι = b := Subfunctor.lift_ι _ _
-  have hb'etale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hb'etale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b' :=
-    MorphismProperty.presheaf_of_comp_mono _ (m := G.ι) (by rw [hb'ι]; exact hbetale)
+    CategoryTheory.MorphismProperty.presheaf_of_comp_mono _ (m := G.ι) (by rw [hb'ι]; exact hbetale)
   have hιinj : Function.Injective (pointsMap B S hS G.toFunctor G.ι) :=
     pointsMap_injective_of_mono B S hS G.ι
   have hb'surj : Function.Surjective (pointsMap B S hS (yoneda.obj V) b') := by
@@ -327,8 +330,8 @@ surjective on points has a nonempty representable open subspace. -/
 theorem exists_denseRange_isRepresentable_isOpenSubspace_of_decentChartCore
     (hchart : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (V : BigFppfOver B S hS)
       (b : yoneda.obj V ⟶ Y), IsAlgebraicSpace B S hS Y → IsDecentSpace B S hS Y →
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) →
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf b →
       Function.Surjective (pointsMap B S hS (yoneda.obj V) b) →
       Nonempty (points B S hS Y) →
@@ -346,3 +349,4 @@ theorem exists_denseRange_isRepresentable_isOpenSubspace_of_decentChartCore
 end AlgebraicGeometry.Space
 
 end
+end Stacks

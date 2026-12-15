@@ -26,18 +26,20 @@ of coherent modules is surjective as soon as its restrictions to all the `Z n` a
 * [Stacks Project, Tag 08B5](https://stacks.math.columbia.edu/tag/08B5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS} {Z : ℕ → AlgebraicSpaces B S hS} (ι : ∀ n, Z n ⟶ X)
   (t : ∀ n, Z n ⟶ Z (n + 1)) (hι : ∀ n, t n ≫ ι (n + 1) = ι n)
-  (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : Scheme.{u} => IsLocallyNoetherian V))
+  (hZ : ∀ n, HasEtaleLocalProperty B S hS (Z n).obj (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
 
 /-- **A coherent module whose restrictions to the tower vanish is zero**, as soon as the
 restriction to the tower is injective on its endomorphisms. -/
@@ -47,7 +49,7 @@ theorem isZero_of_injective_thickeningRestriction_map (C : CoherentModules.{u, u
       (fun a : C ⟶ C => (thickeningRestriction B S hS ι t hι hZ).map a))
     (hzero : ∀ n, IsZero ((modulePullback B S hS (ι n)).obj C.obj)) :
     IsZero C.obj := by
-  have h : (𝟙 C : C ⟶ C) = 0 := hinj (TowerSystem.hom_ext fun n => (hzero n).eq_of_src _ _)
+  have h : (𝟙 C : C ⟶ C) = 0 := hinj (CategoryTheory.TowerSystem.hom_ext fun n => (hzero n).eq_of_src _ _)
   refine (IsZero.iff_id_eq_zero _).2 ?_
   exact congrArg (fun a : C ⟶ C => a.hom) h
 
@@ -70,3 +72,4 @@ theorem epi_of_epi_modulePullback_map {M N C : CoherentModules.{u, u} B S hS X.o
 end AlgebraicGeometry.Space
 
 end
+end Stacks

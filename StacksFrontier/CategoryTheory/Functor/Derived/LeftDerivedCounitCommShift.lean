@@ -53,11 +53,13 @@ isomorphism it produces, which is why `BaseChange` is additionally imported with
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.Functor.IsLeftDerivedFunctor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.IsLeftDerivedFunctor
 
-open CategoryTheory CategoryTheory.Functor
+open CategoryTheory _root_.CategoryTheory CategoryTheory.Functor _root_.CategoryTheory.Functor
 
 variable {C D H : Type*} [Category* C] [Category* D] [Category* H]
   (LF : H ⥤ D) {F : C ⥤ D} {L : C ⥤ H}
@@ -105,3 +107,4 @@ public lemma natTrans_commShift :
 end CategoryTheory.Functor.IsLeftDerivedFunctor
 
 end
+end Stacks

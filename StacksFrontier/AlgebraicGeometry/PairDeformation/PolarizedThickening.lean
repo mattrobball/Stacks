@@ -38,16 +38,18 @@ square of total spaces is cartesian.
 * [Stacks Project, Tag 0D1M](https://stacks.math.columbia.edu/tag/0D1M)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
 open Deformation.Artin
 
 universe u
 
 namespace AlgebraicGeometry.PairDeformation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The thickening `Spec A ⊂ Spec A'` -/
 
@@ -62,13 +64,13 @@ public abbrev specThickening :
 
 /-- The morphism `Spec A ⟶ Spec A'` is the spectrum of the ring map `A' → A`. -/
 public theorem specThickening_eq :
-    specThickening t = Spec.map (CommRingCat.ofHom t.hom.ringMap) :=
+    specThickening t = AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.hom.ringMap) :=
   t.hom.specMap_spec
 
 /-- The morphism `Spec A ⟶ Spec A'` is a closed immersion, `A' → A` being surjective. -/
-public instance isClosedImmersion_specThickening : IsClosedImmersion (specThickening t) := by
+public instance isClosedImmersion_specThickening : AlgebraicGeometry.IsClosedImmersion (specThickening t) := by
   rw [specThickening_eq]
-  exact IsClosedImmersion.spec_of_surjective _ t.surjective
+  exact AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ t.surjective
 
 /-- The ideal sheaf of `Spec A ⊂ Spec A'` has square zero. -/
 public theorem specThickening_ker_sq : (specThickening t).ker ^ 2 = ⊥ := by
@@ -76,11 +78,11 @@ public theorem specThickening_ker_sq : (specThickening t).ker ^ 2 = ⊥ := by
     (CommRingCat.ofHom t.hom.ringMap) t.sq_eq_bot
   rw [specThickening_eq]
   ext U : 2
-  have : IsAffine (B.inclusion.obj t.top.over.left) :=
-    inferInstanceAs (IsAffine (Spec (CommRingCat.of t.top.carrier)))
-  rw [Scheme.IdealSheafData.ideal_pow, Scheme.ker_of_isAffine]
-  simp only [Pi.pow_apply, Scheme.IdealSheafData.ofIdealTop_ideal,
-    Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
+  have : AlgebraicGeometry.IsAffine (B.inclusion.obj t.top.over.left) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of t.top.carrier)))
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, AlgebraicGeometry.Scheme.ker_of_isAffine]
+  simp only [Pi.pow_apply, AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot, Pi.bot_apply]
   rw [← Ideal.map_pow, hker, Ideal.map_bot]
 
 end Thickening
@@ -101,7 +103,7 @@ public abbrev fiberStructure {V : BigFppfOver B S hS}
   x.val.toBase ≫ eqToHom (congrArg B.inclusion.obj (base_eq_of_fiber hT x))
 
 /-- Transport of a cartesian square of structure morphisms along equalities of the bases. -/
-private theorem isPullback_transport {X X' : Scheme.{u}} {Y Y' Z Z' : B.Schemes}
+private theorem isPullback_transport {X X' : AlgebraicGeometry.Scheme.{u}} {Y Y' Z Z' : B.Schemes}
     (i : X ⟶ X') (f : X ⟶ B.inclusion.obj Y) (f' : X' ⟶ B.inclusion.obj Y') (b : Y ⟶ Y')
     (h : IsPullback i f f' (B.inclusion.map b)) (hY : Y = Z) (hY' : Y' = Z') (g : Z ⟶ Z')
     (hb : b = eqToHom hY ≫ g ≫ eqToHom hY'.symm) :
@@ -119,7 +121,7 @@ public theorem isPullback_fiberStructure {V W : BigFppfOver B S hS} (g : V ⟶ W
     IsPullback φ.totalMap (fiberStructure hT x) (fiberStructure hT x')
       (B.inclusion.map g.left) := by
   have h₁ : (polarizedProjection B).IsHomLift g.left φ :=
-    isHomLift_left_of_sliceAtTerminal (polarizedProjection B) hT g φ hφ
+    CategoryTheory.Functor.isHomLift_left_of_sliceAtTerminal (polarizedProjection B) hT g φ hφ
   have hfac := IsHomLift.fac' (polarizedProjection B) g.left φ
   exact isPullback_transport φ.totalMap x.val.toBase x'.val.toBase φ.baseMap φ.cartesian
     (base_eq_of_fiber hT x) (base_eq_of_fiber hT x') g.left hfac
@@ -143,3 +145,4 @@ public def flatDeformationOfIsHomLift (P : AffineObject B S hS (polarizedSlicePr
 end AlgebraicGeometry.PairDeformation
 
 end
+end Stacks

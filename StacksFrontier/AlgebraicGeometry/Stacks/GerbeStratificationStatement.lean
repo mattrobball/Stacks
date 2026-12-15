@@ -56,18 +56,20 @@ indexed by `(WithTop ℕ)ᵒᵈ`.
 * [Stacks Project, Tag 06RE](https://stacks.math.columbia.edu/tag/06RE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.PPowerWeighted
+open scoped _root_.AlgebraicGeometry
 
-local macro "𝒵" : term => `(Spec (CommRingCat.of (ULift ℤ)))
+local macro "𝒵" : term => `(_root_.AlgebraicGeometry.Spec (CommRingCat.of (ULift ℤ)))
 
 variable (𝒞 : BigFppfSite.{u}) (k : Type u) [Field k] (p : ℕ) [hp : Fact p.Prime]
-  (hU : 𝒞.Contains (Spec (.of (MvPolynomial ℕ k))))
+  (hU : 𝒞.Contains (AlgebraicGeometry.Spec (.of (MvPolynomial ℕ k))))
 
 omit hp in
 /-- **Stacks 06RE**, assertion (1): `𝒳 = [U/𝐆_m]` is an algebraic stack. The algebraic stack
@@ -187,3 +189,4 @@ theorem stratification_minimal :
 end AlgebraicGeometry.PPowerWeighted
 
 end
+end Stacks

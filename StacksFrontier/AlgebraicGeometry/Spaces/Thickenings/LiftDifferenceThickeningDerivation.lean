@@ -70,16 +70,18 @@ those functions being read from `T` along `pW` and then restricted to `W₀`
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A function read from the base along a composite is read from the base along the second
 factor and then restricted.**  For `j : Y₀ ⟶ Y` and `p : Y ⟶ T`, the inverse-image form of the
@@ -167,3 +169,4 @@ theorem exists_derivation_restrictedSharpThroughThickening_sub
 end AlgebraicGeometry.Space
 
 end
+end Stacks

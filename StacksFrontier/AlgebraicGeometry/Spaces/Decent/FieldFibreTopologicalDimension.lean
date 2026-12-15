@@ -64,17 +64,19 @@ decency passes from the target of a representable morphism to its source by Stac
 * [Stacks Project, Tag 0ABX](https://stacks.math.columbia.edu/tag/0ABX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /- Instance search for pullbacks of presheaves on `BigFppfOver B S hS` times out under Lean
@@ -164,3 +166,4 @@ theorem topologicalKrullDimAt_points_fieldFibre_eq_zero_iff_isIsolatedPoint
 end AlgebraicGeometry.Space
 
 end
+end Stacks

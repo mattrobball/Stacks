@@ -44,13 +44,15 @@ graded homomorphism `Φ : P ⟶ P'` is the unique graded homomorphism `Φ'` with
 `η_P ≫ f_*Φ' = Φ ≫ η_{P'}` in every degree, `η` being the unit of the base change.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 
 universe w v₁ u₁ v₂ u₂
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 section ToposPullback
 
@@ -65,10 +67,10 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
-variable (G : SheafOfModules.{w} (toRingCat J Osharp) ⥤ SheafOfModules.{w} (toRingCat K Psharp))
+variable (G : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ⥤ SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat K Psharp))
   [G.LaxMonoidal] [G.Additive]
-  {B : DifferentialGradedAlgebra.{w, w} (toRingCat J Osharp)}
-  {A : DifferentialGradedAlgebra.{w, w} (toRingCat K Psharp)}
+  {B : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+  {A : DifferentialGradedAlgebra.{w, w} (CategoryTheory.Sheaf.toRingCat K Psharp)}
   (ψ : A ⟶ toposPushforwardAlgebra G B) (hψ : ψ.IsUnital)
   {P P' P'' : DifferentialGradedModule.{w, w, w} A}
   {T T' T'' : DifferentialGradedModule.{w, w, w} B}
@@ -212,3 +214,4 @@ end ToposPullback
 end SheafOfModules.DifferentialGradedModule
 
 end
+end Stacks

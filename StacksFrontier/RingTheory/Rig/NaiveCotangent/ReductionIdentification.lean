@@ -94,9 +94,10 @@ canonical instance on a definitionally equal type, so no diamond is created.
 * [Stacks Project, Tag 0AJR](https://stacks.math.columbia.edu/tag/0AJR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Algebra MvPolynomial
+open _root_.Algebra MvPolynomial
 
 namespace NaiveCotangent
 
@@ -459,3 +460,4 @@ public theorem isCohomologyAnnihilated_iff_isReductionCohomologyAnnihilated
 end Rig
 
 end
+end Stacks

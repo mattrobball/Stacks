@@ -33,7 +33,7 @@ universe u
 
 namespace Stacks.BombieriStepanov
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X]
 
 /-- A section over an open `U` has no pole at the points of `U`. -/
 theorem zero_le_ord_germToFunctionField {U : X.Opens} [Nonempty U] {x : X} (hxU : x ∈ U)
@@ -47,7 +47,7 @@ theorem zero_le_ord_germToFunctionField {U : X.Opens} [Nonempty U] {x : X} (hxU 
   rfl
 
 variable (hdvr : ∀ x : X, coheight x = 1 → IsDiscreteValuationRing (X.presheaf.stalk x))
-  (k : Type u) [Field k] (p : X ⟶ Spec (.of k)) [IsProper p] [IsCurve k p]
+  (k : Type u) [Field k] (p : X ⟶ Spec (.of k)) [IsProper p] [AlgebraicGeometry.IsCurve k p]
 
 /-- **Two functions of consecutive pole orders.** At a closed point `P₀` of degree one of a proper
 curve, some `a` and `b` have no pole outside `P₀` and poles of orders `e` and `e + 1` at `P₀`. -/
@@ -60,7 +60,7 @@ theorem exists_consecutive_poleOrders (P₀ : CurvePlace X) (hP₀ : curveDeg k 
   classical
   have := hdvr P₀.val P₀.property
   set U : X.Opens := ⟨({P₀.val} : Set X)ᶜ, hcl.isOpen_compl⟩ with hUdef
-  have hU : IsAffineOpen U := isAffineOpen_compl_singleton_of_isCurve k p inferInstance
+  have hU : IsAffineOpen U := AlgebraicGeometry.isAffineOpen_compl_singleton_of_isCurve k p inferInstance
     inferInstance hcl
   have hηU : genericPoint X ∈ U := by
     change genericPoint X ∉ ({P₀.val} : Set X)

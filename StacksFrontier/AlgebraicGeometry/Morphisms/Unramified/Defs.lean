@@ -42,9 +42,11 @@ morphisms. Their fields directly expose the corresponding pointwise predicates.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory
 
@@ -52,9 +54,9 @@ open CategoryTheory
 neighbourhoods `U` of `x` and `V` of its image, with `U ≤ f ⁻¹ᵁ V`, such that the induced map on
 rings of sections is unramified. -/
 @[stacks 02G4 "part (1)", sga "3 XI 1.3", sga "3 XI 1.5"]
-public def UnramifiedAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
-  ∃ (U : X.Opens), IsAffineOpen U ∧ x ∈ U ∧
-    ∃ (V : S.Opens) (_ : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
+public def UnramifiedAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
+  ∃ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧
+    ∃ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.Unramified Γ(S, V) Γ(X, U)
 
@@ -62,22 +64,23 @@ public def UnramifiedAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
 neighbourhoods `U` of `x` and `V` of its image, with `U ≤ f ⁻¹ᵁ V`, such that the induced map on
 rings of sections is G-unramified. -/
 @[stacks 02G4 "part (2)", ega "IV 17.3.7" "unramified case"]
-public def GUnramifiedAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
-  ∃ (U : X.Opens), IsAffineOpen U ∧ x ∈ U ∧
-    ∃ (V : S.Opens) (_ : IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
+public def GUnramifiedAt {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
+  ∃ (U : X.Opens), AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧
+    ∃ (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V) (e : U ≤ f ⁻¹ᵁ V),
       letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
       Algebra.GUnramified Γ(S, V) Γ(X, U)
 
 /-- A morphism of schemes is unramified if it is unramified at every point of its source. -/
 @[mk_iff, stacks 02G4 "part (3)"]
-public class Unramified {X S : Scheme.{u}} (f : X ⟶ S) : Prop where
+public class Unramified {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop where
   /-- The morphism is unramified at every point `x` of its source. -/
   unramifiedAt (x : X) : UnramifiedAt f x
 
 /-- A morphism of schemes is G-unramified if it is G-unramified at every point of its source. -/
 @[mk_iff, stacks 02G4 "part (4)"]
-public class GUnramified {X S : Scheme.{u}} (f : X ⟶ S) : Prop where
+public class GUnramified {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop where
   /-- The morphism is G-unramified at every point `x` of its source. -/
   gUnramifiedAt (x : X) : GUnramifiedAt f x
 
 end AlgebraicGeometry
+end Stacks

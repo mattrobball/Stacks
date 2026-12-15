@@ -32,7 +32,7 @@ All names are in the namespace `Stacks.Cohomology.DerivedSectionsLeray`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.Cohomology.HypercohomologyEdge (sectionsRestrict homotopySectionsRestrict)
 

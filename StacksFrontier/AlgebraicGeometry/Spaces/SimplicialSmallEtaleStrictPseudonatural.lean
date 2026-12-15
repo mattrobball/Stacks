@@ -30,9 +30,10 @@ Nothing here is registered.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 * [Stacks Project, Tag 04IC](https://stacks.math.columbia.edu/tag/04IC)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,7 +63,7 @@ theorem strictSituation_pushforwardCompSymm_eq {l m n : SimplexCategory} (ψ : l
   apply Iso.ext
   ext P c x
   refine (congrArg (fun f ↦ f x)
-    (SimplicialSiteSituation.pushforwardCompSymm_inl_hom_app_hom_app (strictSimplicialSite X)
+    (CategoryTheory.SimplicialSiteSituation.pushforwardCompSymm_inl_hom_app_hom_app (strictSimplicialSite X)
       ψ φ P c)).trans ?_
   simp only [eqToIso.inv, eqToHom_app]
   rfl
@@ -271,3 +272,4 @@ theorem strictComponentTransitionTwoIso_pasting {l m n : SimplexCategory} (ψ : 
 end AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
 
 end
+end Stacks

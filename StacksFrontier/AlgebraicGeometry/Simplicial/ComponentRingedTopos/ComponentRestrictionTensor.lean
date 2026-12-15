@@ -145,10 +145,10 @@ end Stacks.SheafOfModules
 
 namespace CategoryTheory.SimplicialSiteSituation
 
-attribute [local instance] hasWeakSheafifyComponent hasSheafifyTotal
-  GrothendieckTopology.hasSheafify_addCommGrpCat
+attribute [local instance] Stacks.CategoryTheory.SimplicialSiteSituation.hasWeakSheafifyComponent Stacks.CategoryTheory.SimplicialSiteSituation.hasSheafifyTotal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
 
-variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
+variable (S : Stacks.CategoryTheory.SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCat.{u})
   (n : SimplexCategory)
 
 /-- **Stacks 03EL at the component morphism of ringed topoi**, with both endpoints written at the
@@ -161,14 +161,14 @@ identity on terms. It exists because the four-field and two-field spellings writ
 through two spellings of the sheaf of rings, and a junction of `componentRestrictionTensorIso`
 whose two sides disagree about which cannot be taken apart again. The module docstring records the
 measurements. -/
-def componentPullbackTensorIso :
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackTensorIso :
     (Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O)) ⋙
-      (componentRingedToposHom S O n).toModulesHom.pullbackModules ≅
-    ((componentRingedToposHom S O n).toModulesHom.pullbackModules).prod
-        ((componentRingedToposHom S O n).toModulesHom.pullbackModules) ⋙
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules ≅
+    ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules).prod
+        ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules) ⋙
       (Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor (S.componentRingedTopos O n).O)) :=
-  Stacks.SheafOfModules.pullbackTensorIso (componentRingedToposHom S O n).toModulesHom
+  Stacks.SheafOfModules.pullbackTensorIso (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom
 
 /-- **Stacks 03EL at the inclusion of a simplicial component, on sheaves of modules.**
 Restriction to the degree-`n` component commutes with the tensor product:
@@ -188,18 +188,18 @@ Its third factor is `CategoryTheory.SimplicialSiteSituation.componentPullbackTen
 than `Stacks.SheafOfModules.pullbackTensorIso` itself; that is the same term, retyped so that
 every junction of the chain is spelled the same way on both sides, which is what lets the chain be
 taken apart again at a pair of sheaves of modules. -/
-def componentRestrictionTensorIso :
+def _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso :
     Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O) ⋙
         S.componentModulesRestriction O n ≅
       (S.componentModulesRestriction O n).prod (S.componentModulesRestriction O n) ⋙
         Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor (S.componentRingedTopos O n).O) :=
-  Functor.isoWhiskerLeft _ (componentPullbackModulesRestrictionIso S O n).symm ≪≫
+  Functor.isoWhiskerLeft _ (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).symm ≪≫
     Functor.isoWhiskerRight
       (Stacks.SheafOfModules.sheafTensorUncurryIso (S.totalRingedTopos O).O) _ ≪≫
-    componentPullbackTensorIso S O n ≪≫
-    Functor.isoWhiskerRight (NatIso.prod (componentPullbackModulesRestrictionIso S O n)
-      (componentPullbackModulesRestrictionIso S O n)) _ ≪≫
+    Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackTensorIso S O n ≪≫
+    Functor.isoWhiskerRight (NatIso.prod (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n)
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n)) _ ≪≫
     Functor.isoWhiskerLeft _
       (Stacks.SheafOfModules.sheafTensorUncurryIso (S.componentRingedTopos O n).O).symm
 
@@ -208,22 +208,22 @@ definition**, read at a pair of sheaves of `O`-modules: the identification of St
 `A ⊗_O B`, the comparison of the two tensor bifunctors carried along `g_n^*`, Stacks 03EL at
 `g_n`, the identification of Stacks 0D72 in each tensor factor, and the comparison of the two
 tensor bifunctors on the component. -/
-theorem componentRestrictionTensorIso_hom_app_factors
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso_hom_app_factors
     (A B : (S.totalRingedTopos O).Modules) :
-    (componentRestrictionTensorIso S O n).hom.app (A, B) =
-      (componentPullbackModulesRestrictionIso S O n).inv.app
+    (Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso S O n).hom.app (A, B) =
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).inv.app
           ((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O)).obj (A, B)) ≫
-        (componentRingedToposHom S O n).toModulesHom.pullbackModules.map
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.map
             ((Stacks.SheafOfModules.sheafTensorUncurryIso
               (S.totalRingedTopos O).O).hom.app (A, B)) ≫
-          (componentPullbackTensorIso S O n).hom.app (A, B) ≫
+          (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackTensorIso S O n).hom.app (A, B) ≫
             ((Functor.uncurry.obj
                   (Stacks.SheafOfModules.Tensor.sheafTensor (S.componentRingedTopos O n).O))).map
-                (((componentPullbackModulesRestrictionIso S O n).hom.app A,
-                  (componentPullbackModulesRestrictionIso S O n).hom.app B) :
-                    (((componentRingedToposHom S O n).toModulesHom.pullbackModules.obj A,
-                        (componentRingedToposHom S O n).toModulesHom.pullbackModules.obj B) :
+                (((Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).hom.app A,
+                  (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).hom.app B) :
+                    (((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.obj A,
+                        (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.obj B) :
                           _ × _) ⟶
                       ((S.componentModulesRestriction O n).obj A,
                         (S.componentModulesRestriction O n).obj B)) ≫
@@ -231,7 +231,7 @@ theorem componentRestrictionTensorIso_hom_app_factors
                   (S.componentRingedTopos O n).O).inv.app
                 ((S.componentModulesRestriction O n).obj A,
                   (S.componentModulesRestriction O n).obj B) := by
-  simp only [componentRestrictionTensorIso, Iso.trans_hom, NatTrans.comp_app,
+  simp only [Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso, Iso.trans_hom, NatTrans.comp_app,
     Functor.isoWhiskerLeft_hom, Functor.isoWhiskerRight_hom, Functor.whiskerLeft_app,
     Functor.whiskerRight_app, Iso.symm_hom, NatIso.prod_hom, NatTrans.prod, Prod.mkHom,
     Functor.prod_obj]
@@ -243,33 +243,33 @@ theorem componentRestrictionTensorIso_hom_app_factors
 This is `…componentRestrictionTensorIso_hom_app_factors` with the two factors comparing the
 uncurried tensor bifunctor of Tag 06YM with the one of Tag 03EL removed: both have identity
 components, since the two bifunctors agree on objects. -/
-theorem componentRestrictionTensorIso_hom_app (A B : (S.totalRingedTopos O).Modules) :
-    (componentRestrictionTensorIso S O n).hom.app (A, B) =
-      (componentPullbackModulesRestrictionIso S O n).inv.app
+theorem _root_.Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso_hom_app (A B : (S.totalRingedTopos O).Modules) :
+    (Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso S O n).hom.app (A, B) =
+      (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).inv.app
           ((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O)).obj (A, B)) ≫
-        (componentPullbackTensorIso S O n).hom.app (A, B) ≫
+        (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackTensorIso S O n).hom.app (A, B) ≫
           ((Functor.uncurry.obj
                 (Stacks.SheafOfModules.Tensor.sheafTensor (S.componentRingedTopos O n).O))).map
-            (((componentPullbackModulesRestrictionIso S O n).hom.app A,
-              (componentPullbackModulesRestrictionIso S O n).hom.app B) :
-                (((componentRingedToposHom S O n).toModulesHom.pullbackModules.obj A,
-                    (componentRingedToposHom S O n).toModulesHom.pullbackModules.obj B) : _ × _) ⟶
+            (((Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).hom.app A,
+              (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).hom.app B) :
+                (((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.obj A,
+                    (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.obj B) : _ × _) ⟶
                   ((S.componentModulesRestriction O n).obj A,
                     (S.componentModulesRestriction O n).obj B)) :=
-  have htotal : (componentRingedToposHom S O n).toModulesHom.pullbackModules.map
+  have htotal : (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.map
         ((Stacks.SheafOfModules.sheafTensorUncurryIso
           (S.totalRingedTopos O).O).hom.app (A, B)) =
-      𝟙 ((componentRingedToposHom S O n).toModulesHom.pullbackModules.obj
+      𝟙 ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.obj
         (((Functor.uncurry.obj
             (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O))).obj (A, B))) :=
-    (congrArg (componentRingedToposHom S O n).toModulesHom.pullbackModules.map
+    (congrArg (Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.map
         (show (Stacks.SheafOfModules.sheafTensorUncurryIso
               (S.totalRingedTopos O).O).hom.app (A, B) =
           𝟙 (((Functor.uncurry.obj
               (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O))).obj
             (A, B)) from rfl)).trans
-      ((componentRingedToposHom S O n).toModulesHom.pullbackModules.map_id _)
+      ((Stacks.CategoryTheory.SimplicialSiteSituation.componentRingedToposHom S O n).toModulesHom.pullbackModules.map_id _)
   have hcomponent : (Stacks.SheafOfModules.sheafTensorUncurryIso
           (S.componentRingedTopos O n).O).inv.app
         ((S.componentModulesRestriction O n).obj A,
@@ -278,13 +278,13 @@ theorem componentRestrictionTensorIso_hom_app (A B : (S.totalRingedTopos O).Modu
             (Stacks.SheafOfModules.Tensor.sheafTensor (S.componentRingedTopos O n).O))).obj
           ((S.componentModulesRestriction O n).obj A,
             (S.componentModulesRestriction O n).obj B)) := rfl
-  (componentRestrictionTensorIso_hom_app_factors S O n A B).trans
-    (congrArg (fun k => (componentPullbackModulesRestrictionIso S O n).inv.app
+  (Stacks.CategoryTheory.SimplicialSiteSituation.componentRestrictionTensorIso_hom_app_factors S O n A B).trans
+    (congrArg (fun k => (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackModulesRestrictionIso S O n).inv.app
         ((Functor.uncurry.obj
           (Stacks.SheafOfModules.Tensor.sheafTensor (S.totalRingedTopos O).O)).obj (A, B)) ≫ k)
       ((congrArg (fun k => k ≫ _) htotal).trans
         ((Category.id_comp _).trans
-          (congrArg (fun k => (componentPullbackTensorIso S O n).hom.app (A, B) ≫ k)
+          (congrArg (fun k => (Stacks.CategoryTheory.SimplicialSiteSituation.componentPullbackTensorIso S O n).hom.app (A, B) ≫ k)
             ((congrArg (fun k => _ ≫ k) hcomponent).trans (Category.comp_id _))))))
 
 end CategoryTheory.SimplicialSiteSituation

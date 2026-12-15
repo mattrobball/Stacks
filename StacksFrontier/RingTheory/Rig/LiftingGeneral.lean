@@ -85,6 +85,7 @@ does.
 * [Stacks Project, Tag 0ALN](https://stacks.math.columbia.edu/tag/0ALN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open RestrictedPowerSeries
@@ -485,3 +486,4 @@ end Claim
 end Rig
 
 end
+end Stacks

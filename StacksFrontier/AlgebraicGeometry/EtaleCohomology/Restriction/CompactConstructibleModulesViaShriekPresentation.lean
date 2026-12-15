@@ -50,13 +50,15 @@ where `AlgebraicGeometry.IsConstructibleModuleSheaf` carries it.
 * [Stacks Project, Tag 0738](https://stacks.math.columbia.edu/tag/0738)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The sheaves-of-`Λ`-modules case of Stacks 09Z4.** Let `X` be a quasi-compact and
 quasi-separated scheme, let `Λ` be a Noetherian ring and let `F` be a constructible sheaf of
@@ -87,3 +89,4 @@ public theorem IsConstructibleModuleSheaf.isFinitelyPresentable
 end AlgebraicGeometry
 
 end
+end Stacks

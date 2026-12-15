@@ -62,15 +62,17 @@ whenever representability is already known; it is used that way in
 * [Stacks Project, Tag 0BGR](https://stacks.math.columbia.edu/tag/0BGR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Properness of morphisms of formal algebraic spaces is local on the target.** A morphism
 `f : X ⟶ Y` of fppf sheaves on the big fppf site of `S` is proper in the sense of
@@ -85,10 +87,10 @@ along the projection of the base change of `f` along `ξ`. -/
 theorem isProper_of_forall_surjective_etale_cover {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (h : ∀ (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj),
       ∃ (U' : BigFppfOver B S hS) (q : U' ⟶ U),
-        Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
-        Etale ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) ∧
+        AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) ∧
         Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-          (pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) ∧
+          (Limits.pullback ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom) ∧
         Space.IsProperULift.{u + 1} B S hS
           (pullback.fst ((uliftYoneda.{u + 1}).map q ≫ ξ) f.hom)) :
     IsProper B S hS f := by
@@ -97,7 +99,7 @@ theorem isProper_of_forall_surjective_etale_cover {X Y : FppfSheaf B S hS} (f : 
   have _ := MorphismProperty.relative_isStableUnderBaseChange
     (F := uliftYoneda.{u + 1} (C := BigFppfOver B S hS)) (Space.etaleOnSite B S hS)
   have key : ∀ (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj),
-      Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ f.hom) ∧
+      Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ f.hom) ∧
         Space.IsProperULift.{u + 1} B S hS (pullback.fst ξ f.hom) := by
     intro U ξ
     obtain ⟨U', q, hqs, hqe, halg', hproper'⟩ := h U ξ
@@ -105,15 +107,15 @@ theorem isProper_of_forall_surjective_etale_cover {X Y : FppfSheaf B S hS} (f : 
       Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS U
     have hU'L : Space.IsAlgebraicSpaceULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj U') :=
       Space.isAlgebraicSpaceULift_uliftYoneda.{u + 1} B S hS U'
-    have hsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ f.hom) :=
-      Presheaf.isSheaf_pullback _ ξ f.hom hUL.isSheaf X.property Y.property
+    have hsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (Limits.pullback ξ f.hom) :=
+      CategoryTheory.Presheaf.isSheaf_pullback _ ξ f.hom hUL.isSheaf X.property Y.property
     -- the base change along `q` of the base change along `ξ`
     have halg2 : Space.IsAlgebraicSpaceULift.{u + 1} B S hS
-        (pullback ((uliftYoneda.{u + 1}).map q) (pullback.fst ξ f.hom)) :=
+        (Limits.pullback ((uliftYoneda.{u + 1}).map q) (pullback.fst ξ f.hom)) :=
       Space.isAlgebraicSpaceULift_of_iso B S hS
         (pullbackRightPullbackFstIso ξ f.hom ((uliftYoneda.{u + 1}).map q)).symm halg'
     -- being an algebraic space descends: Stacks 0BGR
-    have halgU : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback ξ f.hom) :=
+    have halgU : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (Limits.pullback ξ f.hom) :=
       Space.isAlgebraicSpaceULift_of_relative_surjective_etale B S hS hsheaf halg2
         (pullback.snd ((uliftYoneda.{u + 1}).map q) (pullback.fst ξ f.hom))
         (MorphismProperty.of_isPullback (IsPullback.of_hasPullback _ _)
@@ -176,3 +178,4 @@ theorem isProper_of_isRepresentable_of_forall_fppfFamily {X Y : FppfSheaf B S hS
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -101,10 +101,10 @@ variable {M : Type u} [Category.{v} M] [Preadditive M] {D : Type u'} [Category.{
 
 /-- The class in `Ext¹(NL(α), 𝒢)` of a homomorphism out of the conormal module is additive in
 that homomorphism, in subtracted form. -/
-theorem conormalExtClass_sub (P : NaiveCotangentTwoTerm single) (G : M)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalExtClass_sub (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm single) (G : M)
     (f g : P.conormal ⟶ G) :
     P.conormalExtClass G (f - g) = P.conormalExtClass G f - P.conormalExtClass G g := by
-  simp only [NaiveCotangentTwoTerm.conormalExtClass, single.map_sub,
+  simp only [Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.conormalExtClass, single.map_sub,
     (shiftFunctor D (1 : ℤ)).map_sub, Preadditive.comp_sub]
 
 end ExtSub
@@ -116,35 +116,35 @@ namespace PresentedSquareZeroExtension
 variable {f : X ⟶ S}
   {G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  {E : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α : E ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
-  (P : PresentedSquareZeroExtension f G E α)
+  (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α)
 
 section Conormal
 
 variable [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-  (generatorsPresentation f E α).hom]
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α).hom]
 
 /-- The difference homomorphism `𝒥/𝒥² ⟶ 𝒢` of two square-zero extensions over the one
 presentation: the descent of the difference of their restriction data. -/
-def obstruction (P₁ P₂ : PresentedSquareZeroExtension f G E α) :
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction (P₁ P₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
     conormalSheaf.{u, u, u, u} (Opens.grothendieckTopology X.carrier)
-      (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E)
-      X.sheaf (generatorsPresentation f E α) ⟶ G :=
-  conormalDifference.{u, u, u, u} (generatorsPresentation f E α) G
+      (freeAlgebraSheaf (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E)
+      X.sheaf (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α) ⟶ G :=
+  conormalDifference.{u, u, u, u} (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α) G
     P₁.idealRestriction P₂.idealRestriction
 
 /-- The difference homomorphism is the difference of the two homomorphisms. -/
-theorem obstruction_eq_sub (P₁ P₂ : PresentedSquareZeroExtension f G E α) :
-    obstruction P₁ P₂ = P₁.conormalToIdeal - P₂.conormalToIdeal :=
-  Stacks.Sites.Conormal.conormalDesc_sub_eq.{u, u, u, u} (generatorsPresentation f E α) G
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction_eq_sub (P₁ P₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂ = P₁.conormalToIdeal - P₂.conormalToIdeal :=
+  Stacks.Sites.Conormal.conormalDesc_sub_eq.{u, u, u, u} (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α) G
     P₁.idealRestriction P₂.idealRestriction
 
 /-- The cocycle identity for the difference homomorphisms of three square-zero extensions over
 the one presentation. -/
-theorem obstruction_add_obstruction (P₁ P₂ P₃ : PresentedSquareZeroExtension f G E α) :
-    obstruction P₁ P₂ + obstruction P₂ P₃ = obstruction P₁ P₃ :=
-  conormalDifference_add_conormalDifference.{u, u, u, u} (generatorsPresentation f E α) G
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction_add_obstruction (P₁ P₂ P₃ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂ + Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₂ P₃ = Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₃ :=
+  conormalDifference_add_conormalDifference.{u, u, u, u} (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α) G
     P₁.idealRestriction P₂.idealRestriction P₃.idealRestriction
 
 end Conormal
@@ -156,22 +156,22 @@ section Derived
 attribute [local instance] HasDerivedCategory.standard
 
 variable (f) (E) (α) [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-  (generatorsPresentation f E α).hom]
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E α).hom]
 
 /-- `𝖭𝖫(α) = (𝒥/𝒥² ⟶ Ω)`, the two-term naive cotangent complex of the prescribed presentation,
 with the distinguished triangle of its two-term structure. The underlying object is the image
 in `D(𝒪_X)` of the complex `presentationComplex f E α` itself. -/
-abbrev twoTerm :
-    NaiveCotangentTwoTerm (DerivedCategory.singleFunctor
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm (DerivedCategory.singleFunctor
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (J := Opens.grothendieckTopology X.carrier) X.sheaf)) 0) :=
-  NaiveCotangentTwoTerm.ofDoubleNegOne
+  Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.ofDoubleNegOne
     (Stacks.SheafOfModules.presentationConormalSequence.{u, u, u, u}
-      (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) X.sheaf
-      (structureRingMap f) E α).f
+      (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) X.sheaf
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) E α).f
 
 /-- `𝒢⟦1⟧`, the target of a degree one Ext class with values in `𝒢`. -/
-abbrev shiftedSingleObj (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
+abbrev _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.shiftedSingleObj (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
     (J := Opens.grothendieckTopology X.carrier) X.sheaf)) :=
   ((DerivedCategory.singleFunctor
     (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -181,68 +181,68 @@ variable {f} {E} {α}
 
 /-- The class in `Ext¹_{𝒪_X}(𝖭𝖫(α), 𝒢)` that `α'` determines: the class of the homomorphism
 `𝒥/𝒥² ⟶ 𝒢`. -/
-def presentedExtClass (P : PresentedSquareZeroExtension f G E α) :
-    (twoTerm f E α).obj ⟶ shiftedSingleObj G :=
-  (twoTerm f E α).conormalExtClass G P.conormalToIdeal
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).obj ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.shiftedSingleObj G :=
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G P.conormalToIdeal
 
 /-- The difference of the classes of two square-zero extensions over one presentation is the
 class of their difference homomorphism. -/
-theorem presentedExtClass_sub_presentedExtClass
-    (P₁ P₂ : PresentedSquareZeroExtension f G E α) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_sub_presentedExtClass
+    (P₁ P₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
     P₁.presentedExtClass - P₂.presentedExtClass =
-      (twoTerm f E α).conormalExtClass G (obstruction P₁ P₂) :=
-  ((congrArg ((twoTerm f E α).conormalExtClass G) (obstruction_eq_sub P₁ P₂)).trans
-    (conormalExtClass_sub (twoTerm f E α) G P₁.conormalToIdeal P₂.conormalToIdeal)).symm
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂) :=
+  ((congrArg ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G) (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction_eq_sub P₁ P₂)).trans
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.conormalExtClass_sub (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α) G P₁.conormalToIdeal P₂.conormalToIdeal)).symm
 
 /-- The cocycle identity at the level of `Ext¹` classes for three square-zero extensions over
 one presentation. -/
-theorem conormalExtClass_obstruction_add (P₁ P₂ P₃ : PresentedSquareZeroExtension f G E α) :
-    (twoTerm f E α).conormalExtClass G (obstruction P₁ P₂) +
-        (twoTerm f E α).conormalExtClass G (obstruction P₂ P₃) =
-      (twoTerm f E α).conormalExtClass G (obstruction P₁ P₃) :=
-  (congrArg₂ (· + ·) (presentedExtClass_sub_presentedExtClass P₁ P₂).symm
-      (presentedExtClass_sub_presentedExtClass P₂ P₃).symm).trans
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.conormalExtClass_obstruction_add (P₁ P₂ P₃ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂) +
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₂ P₃) =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₃) :=
+  (congrArg₂ (· + ·) (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_sub_presentedExtClass P₁ P₂).symm
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_sub_presentedExtClass P₂ P₃).symm).trans
     ((sub_add_sub_cancel P₁.presentedExtClass P₂.presentedExtClass
-      P₃.presentedExtClass).trans (presentedExtClass_sub_presentedExtClass P₁ P₃))
+      P₃.presentedExtClass).trans (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_sub_presentedExtClass P₁ P₃))
 
 /-- The class of a square-zero extension in `Ext¹_{𝒪_X}(𝖭𝖫_{X/S}, 𝒢)`: the class of the
 homomorphism `𝒥/𝒥² ⟶ 𝒢` determined by `α'`, read in the group of the naive cotangent complex
 of `𝒪_X` over `f⁻¹𝒪_S` through the quasi-isomorphism of Stacks 08TL. -/
-def extClass (P : PresentedSquareZeroExtension f G E α) :
-    relativeObj f ⟶ shiftedSingleObj G :=
-  (naiveCotangentIso f E α).inv ≫ P.presentedExtClass
+def _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
+    Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.relativeObj f ⟶ Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.shiftedSingleObj G :=
+  (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫ P.presentedExtClass
 
 /-- The difference of the classes in `Ext¹(𝖭𝖫_{X/S}, 𝒢)` of two square-zero extensions over
 one presentation is the class of their difference homomorphism. -/
-theorem extClass_sub_extClass (P₁ P₂ : PresentedSquareZeroExtension f G E α) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_sub_extClass (P₁ P₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
     P₁.extClass - P₂.extClass =
-      (naiveCotangentIso f E α).inv ≫
-        (twoTerm f E α).conormalExtClass G (obstruction P₁ P₂) :=
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂) :=
   (Preadditive.comp_sub _ _ _).symm.trans
-    ((naiveCotangentIso f E α).inv ≫= presentedExtClass_sub_presentedExtClass P₁ P₂)
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫= Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_sub_presentedExtClass P₁ P₂)
 
 /-- The cocycle identity in `Ext¹(𝖭𝖫_{X/S}, 𝒢)`: the transported classes of the difference
 homomorphisms of three square-zero extensions over one presentation telescope. -/
-theorem extClass_obstruction_add (P₁ P₂ P₃ : PresentedSquareZeroExtension f G E α) :
-    ((naiveCotangentIso f E α).inv ≫
-          (twoTerm f E α).conormalExtClass G (obstruction P₁ P₂)) +
-        ((naiveCotangentIso f E α).inv ≫
-          (twoTerm f E α).conormalExtClass G (obstruction P₂ P₃)) =
-      (naiveCotangentIso f E α).inv ≫
-        (twoTerm f E α).conormalExtClass G (obstruction P₁ P₃) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_obstruction_add (P₁ P₂ P₃ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂)) +
+        ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₂ P₃)) =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₃) :=
   (Preadditive.comp_add _ _ _ _ _ _).symm.trans
-    ((naiveCotangentIso f E α).inv ≫= conormalExtClass_obstruction_add P₁ P₂ P₃)
+    ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫= Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.conormalExtClass_obstruction_add P₁ P₂ P₃)
 
 /-- Two square-zero extensions over one presentation have the same class in
 `Ext¹(𝖭𝖫_{X/S}, 𝒢)` exactly when the obstruction class of their difference homomorphism
 vanishes. -/
-theorem extClass_eq_extClass_iff (P₁ P₂ : PresentedSquareZeroExtension f G E α) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_eq_extClass_iff (P₁ P₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E α) :
     P₁.extClass = P₂.extClass ↔
-      (twoTerm f E α).conormalExtClass G (obstruction P₁ P₂) = 0 :=
-  ⟨fun h ↦ (cancel_epi (naiveCotangentIso f E α).inv).1
-      ((extClass_sub_extClass P₁ P₂).symm.trans ((sub_eq_zero.2 h).trans comp_zero.symm)),
-    fun h ↦ sub_eq_zero.1 ((extClass_sub_extClass P₁ P₂).trans
-      (((naiveCotangentIso f E α).inv ≫= h).trans comp_zero))⟩
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E α).conormalExtClass G (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.obstruction P₁ P₂) = 0 :=
+  ⟨fun h ↦ (cancel_epi (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv).1
+      ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_sub_extClass P₁ P₂).symm.trans ((sub_eq_zero.2 h).trans comp_zero.symm)),
+    fun h ↦ sub_eq_zero.1 ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_sub_extClass P₁ P₂).trans
+      (((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E α).inv ≫= h).trans comp_zero))⟩
 
 end Derived
 

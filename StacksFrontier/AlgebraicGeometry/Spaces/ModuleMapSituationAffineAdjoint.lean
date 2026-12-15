@@ -60,15 +60,17 @@ against the statement of `AdjointAfterBaseChange` exhausts the unifier.
 * [Stacks Project, Tag 04CJ](https://stacks.math.columbia.edu/tag/04CJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -115,7 +117,7 @@ Stacks 07U8, is the adjoint of `(g')^*v`, read through the comparison
 `(f')^*g^*F ≅ (g')^*f^*F` of the two composite inverse images. -/
 theorem exists_iso_comp_eq_homEquiv_of_isAffineHom (sq : IsPullback g' f' f g)
     (hf : IsAffineHom B S hS f.hom) {F : Modules.{u, u} B S hS Y.obj Y.property}
-    {H : Modules.{u, u} B S hS X.obj X.property} (hH : H.IsQuasicoherentOnSite)
+    {H : Modules.{u, u} B S hS X.obj X.property} (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (v : (modulePullback B S hS f).obj F ⟶ H) :
     ∃ (a : (modulePullback B S hS f').obj ((modulePullback B S hS g).obj F) ≅
         (modulePullback B S hS g').obj ((modulePullback B S hS f).obj F))
@@ -166,8 +168,8 @@ end ModuleMapSituation
 namespace AffineAdjointData
 
 variable (A : AffineAdjointData.{u} B S hS)
-  (hqcF : ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite)
-  (hqcH : ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite)
+  (hqcF : (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F)))
+  (hqcH : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H)))
   (T : (A.sourceSituation hqcH).SchemesOver)
 
 /-- The base change `i_T : Z ×_Y T ⟶ X ×_Y T` of `i`. -/
@@ -218,13 +220,13 @@ variable (A : AffineAdjointData.{u} B S hS)
 
 /-- The pullback `i^*F` is quasi-coherent (Stacks 03GA). -/
 theorem quasicoherent_modulePullback :
-    ((modulePullback B S hS A.i).obj A.F).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePullback B S hS A.i).obj A.F)) :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS A.i A.F A.quasicoherent_F
 
 /-- For an affine `i`, the direct image `i_*H` is quasi-coherent (Stacks 03M9, an affine morphism
 being quasi-compact and quasi-separated). -/
 theorem quasicoherent_modulePushforward (hi : IsAffineHom B S hS A.i.hom) :
-    ((modulePushforward B S hS A.i).obj A.H).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS A.i).obj A.H)) :=
   isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS A.i
     (isQuasiCompact_of_isAffineHom' B S hS A.i.hom A.Z.property A.X.property hi)
     (isQuasiSeparated_of_isAffineHom B S hS A.i.hom A.Z.property A.X.property
@@ -259,3 +261,4 @@ end AffineAdjointData
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -334,7 +334,7 @@ cocone `c W n` on it (the restriction maps to the cohomology over `W` of the lim
 pair of opens `U`, `V` a `Stacks.Cohomology.ColimitLongExact.Ladder` (the Mayer–Vietoris sequences
 of the levels and of the limit, and the comparisons) whose comparisons at the three kinds of term
 are related to the cocones as stated. -/
-structure MayerVietorisColimitSystem (X : Scheme.{u₁}) (I : Type u₁) [Category.{v₁} I]
+structure _root_.Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem (X : Scheme.{u₁}) (I : Type u₁) [Category.{v₁} I]
     [HasColimitsOfShape I AddCommGrpCat.{w}] where
   /-- The diagrams of cohomology groups of the levels over an open. -/
   H : X.Opens → ℕ → I ⥤ AddCommGrpCat.{w}
@@ -353,33 +353,33 @@ structure MayerVietorisColimitSystem (X : Scheme.{u₁}) (I : Type u₁) [Catego
 namespace MayerVietorisColimitSystem
 
 variable {X : Scheme.{u₁}} {I : Type u₁} [Category.{v₁} I] [HasColimitsOfShape I AddCommGrpCat.{w}]
-  [HasExactColimitsOfShape I AddCommGrpCat.{w}] (S : MayerVietorisColimitSystem.{w} X I)
+  [HasExactColimitsOfShape I AddCommGrpCat.{w}] (S : Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem.{w} X I)
 
 /-- The colimit property of the system over an open, in every degree. -/
-def Holds (W : X.Opens) : Prop := ∀ n, Nonempty (IsColimit (S.c W n))
+def _root_.Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem.Holds (W : X.Opens) : Prop := ∀ n, Nonempty (IsColimit (S.c W n))
 
 /-- **The Mayer–Vietoris step.** The colimit property passes from `U`, `V`, `U ⊓ V` to `U ⊔ V`. -/
-theorem holds_sup {U V : X.Opens} (hU : S.Holds U) (hV : S.Holds V) (hUV : S.Holds (U ⊓ V)) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem.holds_sup {U V : X.Opens} (hU : S.Holds U) (hV : S.Holds V) (hUV : S.Holds (U ⊓ V)) :
     S.Holds (U ⊔ V) := fun n =>
   S.union U V n ((S.ladder U V).isIso_comparison₄ (fun m => S.middle U V m (hU m) (hV m))
     (fun m => S.inter U V m (hUV m)) n)
 
 /-- **The Mayer–Vietoris induction, over an affine open.** If the colimit property holds over
 every affine open, it holds over every quasi-compact open contained in an affine open. -/
-theorem holds_of_le_affine (haff : ∀ W : X.Opens, IsAffineOpen W → S.Holds W) {V W : X.Opens}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem.holds_of_le_affine (haff : ∀ W : X.Opens, IsAffineOpen W → S.Holds W) {V W : X.Opens}
     (hV : IsAffineOpen V) (hWV : W ≤ V) (hW : IsCompact (W : Set X)) : S.Holds W :=
-  mayerVietoris_induction_of_le_affine S.Holds haff (fun _ _ => S.holds_sup) hV hWV hW
+  Stacks.AlgebraicGeometry.Scheme.Opens.mayerVietoris_induction_of_le_affine S.Holds haff (fun _ _ => S.holds_sup) hV hWV hW
 
 /-- **The Mayer–Vietoris induction.** On a quasi-separated scheme, if the colimit property holds
 over every affine open, it holds over every quasi-compact open; in particular over `⊤` when the
 scheme is moreover quasi-compact. -/
-theorem holds_of_affine [QuasiSeparatedSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem.holds_of_affine [QuasiSeparatedSpace X]
     (haff : ∀ W : X.Opens, IsAffineOpen W → S.Holds W) {W : X.Opens}
     (hW : IsCompact (W : Set X)) : S.Holds W :=
-  mayerVietoris_induction S.Holds haff (fun _ _ => S.holds_sup) hW
+  Stacks.AlgebraicGeometry.Scheme.Opens.mayerVietoris_induction S.Holds haff (fun _ _ => S.holds_sup) hW
 
 /-- The quasi-compact quasi-separated case at the whole scheme. -/
-theorem holds_top_of_affine [QuasiSeparatedSpace X] [CompactSpace X]
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Opens.MayerVietorisColimitSystem.holds_top_of_affine [QuasiSeparatedSpace X] [CompactSpace X]
     (haff : ∀ W : X.Opens, IsAffineOpen W → S.Holds W) : S.Holds ⊤ :=
   S.holds_of_affine haff (by simpa using isCompact_univ)
 

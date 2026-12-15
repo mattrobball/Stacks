@@ -151,9 +151,9 @@ theorem pbMul_twistMultiplicationMap_twistMap (φ : 𝒜 →+*ᵍ ℬ) (m n : �
           (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap ℬ m n) :=
   TwistMulLeg.mul_of_comparison_split_gen
     ((Stacks.PullbackTensorIso.pullbackTensorIso (mapHom 𝒜 ℬ φ).toLRSHom.toShHom).app
-        (twistingSheaf 𝒜 m, twistingSheaf 𝒜 n))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
     ((Stacks.PullbackTensorIso.pullbackTensorIso
-      (mapDomain 𝒜 ℬ φ).ι.toLRSHom.toShHom).app (twistingSheaf ℬ m, twistingSheaf ℬ n))
+      (mapDomain 𝒜 ℬ φ).ι.toLRSHom.toShHom).app (ProjectiveSpectrum.Proj.twistingSheaf ℬ m, ProjectiveSpectrum.Proj.twistingSheaf ℬ n))
     (TwistMulLeg.pbMul_eq (mapHom 𝒜 ℬ φ)
       (Stacks.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap 𝒜 m n))
     (TwistMulLeg.pbMul_eq (mapDomain 𝒜 ℬ φ).ι
@@ -161,7 +161,7 @@ theorem pbMul_twistMultiplicationMap_twistMap (φ : 𝒜 →+*ᵍ ℬ) (m n : �
     (TwistMultTransport.transport_middle _ _ _ _ _ _ _
       (Iso.hom_inv_id_app
         (Stacks.PullbackTensorIso.pullbackTensorIso (mapHom 𝒜 ℬ φ).toLRSHom.toShHom)
-        (twistingSheaf 𝒜 m, twistingSheaf 𝒜 n))
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m, ProjectiveSpectrum.Proj.twistingSheaf 𝒜 n))
       (ProjMapCard.twistMap_comp_pullbackTwistMultiplication 𝒜 ℬ φ m n))
 
 end MidGeneric

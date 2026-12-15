@@ -96,7 +96,7 @@ this spelling, which is why `TopDegreePullbackIdentity.lean` keeps that composit
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.Stacks.RingedSpaceModuleAdjunction HomologicalComplex
 open DerivedCategory
 
 namespace Stacks.AlgebraicGeometry.TopDegreeBaseChange
@@ -138,16 +138,16 @@ def topDirectImageBaseChangeMap
     (sq : h'.toLRSHom.toShHom ≫ S.f'.toLRSHom.toShHom
       = f''.toLRSHom.toShHom ≫ h.toLRSHom.toShHom) :
     (Scheme.Modules.pullback h).obj
-      ((homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
+      ((DerivedCategory.homologyFunctor S.Y'.Modules (S.d : ℤ)).obj
         ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
             S.f'.toLRSHom.toShHom).obj
           ((singleFunctor S.X'.Modules 0).obj F'))) ⟶
-    (homologyFunctor Y''.Modules (S.d : ℤ)).obj
+    (DerivedCategory.homologyFunctor Y''.Modules (S.d : ℤ)).obj
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
           f''.toLRSHom.toShHom).obj
         ((singleFunctor X''.Modules 0).obj ((Scheme.Modules.pullback h').obj F'))) :=
   (topDirectImagePullbackIso S F' h).hom ≫
-    (homologyFunctor Y''.Modules (S.d : ℤ)).map
+    (DerivedCategory.homologyFunctor Y''.Modules (S.d : ℤ)).map
       (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap h'.toLRSHom.toShHom
           f''.toLRSHom.toShHom S.f'.toLRSHom.toShHom h.toLRSHom.toShHom sq
           ((singleFunctor S.X'.Modules 0).obj F') ≫
@@ -167,16 +167,16 @@ theorem topDirectImageBaseChangeMap_eq
       = f''.toLRSHom.toShHom ≫ h.toLRSHom.toShHom) :
     topDirectImageBaseChangeMap S F' h' f'' h sq =
       (topDirectImagePullbackIso S F' h).hom ≫
-        (homologyFunctor Y''.Modules (S.d : ℤ)).map
+        (DerivedCategory.homologyFunctor Y''.Modules (S.d : ℤ)).map
           (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap h'.toLRSHom.toShHom
             f''.toLRSHom.toShHom S.f'.toLRSHom.toShHom h.toLRSHom.toShHom sq
             ((singleFunctor S.X'.Modules 0).obj F')) ≫
-        (homologyFunctor Y''.Modules (S.d : ℤ)).map
+        (DerivedCategory.homologyFunctor Y''.Modules (S.d : ℤ)).map
           ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward
               f''.toLRSHom.toShHom).map
             (derivedToOrdinaryPullbackSingle h'.toLRSHom.toShHom F' 0)) :=
   congrArg (fun k => (topDirectImagePullbackIso S F' h).hom ≫ k)
-    ((homologyFunctor Y''.Modules (S.d : ℤ)).map_comp _ _)
+    ((DerivedCategory.homologyFunctor Y''.Modules (S.d : ℤ)).map_comp _ _)
 
 /-- **Conclusion (c) of [Stacks, Tag 0EX3] is equivalent to the invertibility of the degree-`d`
 cohomology of the two-step composition the source displays.** The first of the three factors of
@@ -190,7 +190,7 @@ theorem isIso_topDirectImageBaseChangeMap_iff
     (sq : h'.toLRSHom.toShHom ≫ S.f'.toLRSHom.toShHom
       = f''.toLRSHom.toShHom ≫ h.toLRSHom.toShHom) :
     IsIso (topDirectImageBaseChangeMap S F' h' f'' h sq) ↔
-      IsIso ((homologyFunctor Y''.Modules (S.d : ℤ)).map
+      IsIso ((DerivedCategory.homologyFunctor Y''.Modules (S.d : ℤ)).map
         (Stacks.Cohomology.DerivedBaseChange.derivedBaseChangeMap h'.toLRSHom.toShHom
             f''.toLRSHom.toShHom S.f'.toLRSHom.toShHom h.toLRSHom.toShHom sq
             ((singleFunctor S.X'.Modules 0).obj F') ≫
@@ -215,7 +215,7 @@ theorem derivedToOrdinaryPullbackSingle_zero_eq
             h'.toLRSHom.toShHom).app
           ((HomotopyCategory.singleFunctor X'.Modules 0).obj F') ≫
         DerivedCategory.Qh.map
-          ((Functor.mapHomotopyCategorySingleFunctor (modulePullback h'.toLRSHom.toShHom) 0).hom.app
+          ((CategoryTheory.Functor.mapHomotopyCategorySingleFunctor (modulePullback h'.toLRSHom.toShHom) 0).hom.app
             F') ≫
         (singleFunctorIsoCompQh X''.Modules 0).inv.app ((Scheme.Modules.pullback h').obj F') :=
   rfl

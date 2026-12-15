@@ -46,9 +46,10 @@ of the total site carries the `eqToHom` of
 * [Stacks Project, Tag 09VU](https://stacks.math.columbia.edu/tag/09VU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -64,6 +65,7 @@ theorem Functor.map_eqToHom_comp {D : Type*} [Category D] {E : Type*} [Category 
   simp
 
 namespace Sigma
+open scoped _root_.CategoryTheory.Sigma
 
 variable {I : Type u} {D : I → Type u} [∀ i, SmallCategory (D i)]
 
@@ -191,8 +193,8 @@ localization functor of that degree does. -/
 theorem totalForget_map_ι_map {c : SimplexCategoryᵒᵖ} {X Y : (slices K).obj c} (f : X ⟶ Y) :
     (totalForget K).map ((Grothendieck.ι (slices K) c).map f) = (sliceForget K c).map f := by
   refine (totalForget_map K ((Grothendieck.ι (slices K) c).map f)).trans ?_
-  exact ((sliceForget K c).map_eqToHom_comp
-      (show ((slices K).map (𝟙 c)).toFunctor.obj X = X by simp) f rfl).trans
+  exact ((Functor.map_eqToHom_comp (sliceForget K c)
+      (show ((slices K).map (𝟙 c)).toFunctor.obj X = X by simp) f rfl)).trans
     (Category.id_comp ((sliceForget K c).map f))
 
 /-- The vertical morphism of the fibrewise restriction along `g` lies over `g`. -/
@@ -222,7 +224,7 @@ theorem totalVert_comp (T : Grothendieck (slices K)) {A A' : C}
       (C := fun j : (K.obj T.base).I => Over ((K.obj T.base).obj j)) T.fiber.1 ⋙
     Grothendieck.ι (slices K) T.base
   exact (F.map_comp _ _).symm.trans <| (congrArg F.map hover).trans <|
-    F.map_eqToHom_comp hX _ (totalRestrict_totalRestrict K T g k)
+    (Functor.map_eqToHom_comp F hX _ (totalRestrict_totalRestrict K T g k))
 
 /-! ### Every morphism of the total site is a Cartesian lift followed by a vertical morphism -/
 
@@ -264,7 +266,7 @@ theorem totalForget_map_ιNatTrans_app {c c' : SimplexCategoryᵒᵖ} (b : c ⟶
     (totalForget K).map ((Grothendieck.ιNatTrans (F := slices K) b).app d) =
       𝟙 ((sliceForget K c).obj d) :=
   (totalForget_map K ((Grothendieck.ιNatTrans (F := slices K) b).app d)).trans
-    (Functor.map_id (sliceForget K c') (((slices K).map b).toFunctor.obj d))
+    (CategoryTheory.Functor.map_id (sliceForget K c') (((slices K).map b).toFunctor.obj d))
 
 /-- **A morphism of the total site is a Cartesian lift followed by a vertical morphism.** The
 Cartesian factor is the lift of the simplicial degree of the morphism, so its image in `C` is the
@@ -305,3 +307,4 @@ end SimplicialSemiRepresentable
 end CategoryTheory
 
 end
+end Stacks

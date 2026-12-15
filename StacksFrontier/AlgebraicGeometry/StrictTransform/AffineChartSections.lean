@@ -76,7 +76,7 @@ a morphism inducing `ρ : Γ(X, ⊤) ⟶ B`. Then `g^* F` is the module attached
 
 This is [Stacks, Tag 01I9], `AlgebraicGeometry.pullbackTildeIso`, composed with the presentation
 of `F` and the identification of `g` with `Spec ρ`. -/
-public def pullbackTildeIsoOfAffineIso {X : Scheme.{u}} [IsAffine X] (F : X.Modules)
+public def _root_.Stacks.AlgebraicGeometry.pullbackTildeIsoOfAffineIso {X : Scheme.{u}} [IsAffine X] (F : X.Modules)
     (M : ModuleCat.{u} Γ(X, ⊤)) (e : F ≅ (Scheme.Modules.pullback X.isoSpec.hom).obj (tilde M))
     (B : CommRingCat.{u}) (g : Spec B ⟶ X) (ρ : Γ(X, ⊤) ⟶ B)
     (hg : g ≫ X.isoSpec.hom = Spec.map ρ) :
@@ -84,7 +84,7 @@ public def pullbackTildeIsoOfAffineIso {X : Scheme.{u}} [IsAffine X] (F : X.Modu
   (Scheme.Modules.pullback g).mapIso e ≪≫
     (Scheme.Modules.pullbackComp g X.isoSpec.hom).app (tilde M) ≪≫
     (Scheme.Modules.pullbackCongr hg).app (tilde M) ≪≫
-    (pullbackTildeIso Γ(X, ⊤) B ρ).app M
+    (Stacks.AlgebraicGeometry.pullbackTildeIso Γ(X, ⊤) B ρ).app M
 
 end AlgebraicGeometry
 
@@ -112,7 +112,7 @@ public def affineChartSheafIso [IsAffine X] (f : X ⟶ S) (b : S' ⟶ S) (E : S'
     (B : CommRingCat.{u}) (j : Spec B ⟶ baseChange f b) [IsOpenImmersion j]
     (ρ : Γ(X, ⊤) ⟶ B) (β : B)
     (hfst : (j ≫ pullback.fst f b) ≫ X.isoSpec.hom = Spec.map ρ)
-    (hZ : j.base ⁻¹' exceptionalPreimage f b E = principalZeroLocus B β) :
+    (hZ : j.base ⁻¹' exceptionalPreimage f b E = AlgebraicGeometry.principalZeroLocus B β) :
     (Scheme.Modules.pullback j).obj (sheaf f b E F) ≅
       tilde (ModuleCat.of B (((ModuleCat.extendScalars ρ.hom).obj M) ⧸
         Submodule.torsion' B ((ModuleCat.extendScalars ρ.hom).obj M)
@@ -120,8 +120,8 @@ public def affineChartSheafIso [IsAffine X] (f : X ⟶ S) (b : S' ⟶ S) (E : S'
   refine pullbackSheafIso f b E F j ≪≫ ?_
   rw [hZ]
   exact Stacks.SupportedQuotient.supportedSectionsCokernelIso _
-      (pullbackTildeIsoOfAffineIso F M e B (j ≫ pullback.fst f b) ρ hfst) ≪≫
-    tildeSupportedQuotientZeroLocusIso ((ModuleCat.extendScalars ρ.hom).obj M) β
+      (AlgebraicGeometry.pullbackTildeIsoOfAffineIso F M e B (j ≫ pullback.fst f b) ρ hfst) ≪≫
+    AlgebraicGeometry.tildeSupportedQuotientZeroLocusIso ((ModuleCat.extendScalars ρ.hom).obj M) β
 
 /-- **The strict transform along a blowup, on an affine chart.** The instance of
 `Stacks.StrictTransform.affineChartSheafIso` at `b` the blowup of `S` in `I` and `E` its
@@ -129,18 +129,18 @@ exceptional ideal, where the affineness hypothesis is automatic. -/
 public def affineChartSheafBlowUpIso [IsAffine X] (f : X ⟶ S) (I : S.IdealSheafData)
     (F : X.Modules) [F.IsQuasicoherent] (M : ModuleCat.{u} Γ(X, ⊤))
     (e : F ≅ (Scheme.Modules.pullback X.isoSpec.hom).obj (tilde M)) (B : CommRingCat.{u})
-    (j : Spec B ⟶ baseChange f (blowUpToBase I)) [IsOpenImmersion j] (ρ : Γ(X, ⊤) ⟶ B) (β : B)
-    (hfst : (j ≫ pullback.fst f (blowUpToBase I)) ≫ X.isoSpec.hom = Spec.map ρ)
-    (hZ : j.base ⁻¹' exceptionalPreimage f (blowUpToBase I) (exceptionalIdeal I) =
-      principalZeroLocus B β) :
-    (Scheme.Modules.pullback j).obj (sheaf f (blowUpToBase I) (exceptionalIdeal I) F) ≅
+    (j : Spec B ⟶ baseChange f (AlgebraicGeometry.blowUpToBase I)) [IsOpenImmersion j] (ρ : Γ(X, ⊤) ⟶ B) (β : B)
+    (hfst : (j ≫ pullback.fst f (AlgebraicGeometry.blowUpToBase I)) ≫ X.isoSpec.hom = Spec.map ρ)
+    (hZ : j.base ⁻¹' exceptionalPreimage f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) =
+      AlgebraicGeometry.principalZeroLocus B β) :
+    (Scheme.Modules.pullback j).obj (sheaf f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) F) ≅
       tilde (ModuleCat.of B (((ModuleCat.extendScalars ρ.hom).obj M) ⧸
         Submodule.torsion' B ((ModuleCat.extendScalars ρ.hom).obj M)
           (Submonoid.powers β))) :=
-  have : IsAffineHom (Scheme.Opens.ι (exceptionalIdeal I).support.compl) :=
+  have : IsAffineHom (Scheme.Opens.ι (AlgebraicGeometry.exceptionalIdeal I).support.compl) :=
     Stacks.Divisors.isAffineHom_compl_of_isEffectiveCartierDivisor _
       (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal I)
-  affineChartSheafIso f (blowUpToBase I) (exceptionalIdeal I) F M e B j ρ β hfst hZ
+  affineChartSheafIso f (AlgebraicGeometry.blowUpToBase I) (AlgebraicGeometry.exceptionalIdeal I) F M e B j ρ β hfst hZ
 
 /-- **The conclusion of [Stacks, Tag 0810], geometrized.** In the situation of
 `Stacks.StrictTransform.affineChartSheafIso`, if the chart-level strict transform becomes free of
@@ -159,7 +159,7 @@ public theorem nonempty_restrict_basicOpen_free_of_basis [IsAffine X] (f : X ⟶
     (e : F ≅ (Scheme.Modules.pullback X.isoSpec.hom).obj (tilde M)) (B : CommRingCat.{u})
     (j : Spec B ⟶ baseChange f b) [IsOpenImmersion j] (ρ : Γ(X, ⊤) ⟶ B) (β : B)
     (hfst : (j ≫ pullback.fst f b) ≫ X.isoSpec.hom = Spec.map ρ)
-    (hZ : j.base ⁻¹' exceptionalPreimage f b E = principalZeroLocus B β) (g : B) (r : ℕ)
+    (hZ : j.base ⁻¹' exceptionalPreimage f b E = AlgebraicGeometry.principalZeroLocus B β) (g : B) (r : ℕ)
     (hbasis : Nonempty (Module.Basis (Fin r) (Localization.Away g)
       (LocalizedModule (Submonoid.powers g)
         (((ModuleCat.extendScalars ρ.hom).obj M) ⧸
@@ -236,7 +236,7 @@ public def ChartFreeOfRank [IsAffine X] (f : X ⟶ S) (F : X.Modules) [F.IsQuasi
     [IsAffineHom (Scheme.Opens.ι E.support.compl)] (j : Spec B ⟶ baseChange f b)
     [IsOpenImmersion j],
     (j ≫ pullback.fst f b) ≫ X.isoSpec.hom = Spec.map ρ →
-    j.base ⁻¹' exceptionalPreimage f b E = principalZeroLocus B β →
+    j.base ⁻¹' exceptionalPreimage f b E = AlgebraicGeometry.principalZeroLocus B β →
     ∃ g : B, g ∉ J ∧
       Nonempty (((Scheme.Modules.pullback j).obj (sheaf f b E F)).restrict
         (specBasicOpen B g).ι ≅ SheafOfModules.free.{u} (ULift.{u} (Fin r)))

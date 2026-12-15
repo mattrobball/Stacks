@@ -73,31 +73,33 @@ covering produced is indexed by a type in the universe of the schemes.
 * [Stacks Project, Tag 05WN](https://stacks.math.columbia.edu/tag/05WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The conversion of the Zariski covering the construction produces — a jointly surjective
 family of open immersions into `S'` — into a family of opens of `S'` with supremum `⊤`, which is
 the shape in which the source states the conclusion of [Stacks, Tag 0CNZ]. Each member is
 replaced by its image, and the factorization is transported along
 `AlgebraicGeometry.Scheme.Hom.isoOpensRange`. -/
-theorem exists_openCover_factorization_of_exists_refinement {I : Type v} {S : Scheme.{u}}
-    {X : I → Scheme.{u}} {f : ∀ i, X i ⟶ S}
-    (H : ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
-      ∃ (J : Type u) (U : J → Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
-        Presieve.ofArrows U ι ∈ Scheme.zariskiPrecoverage S' ∧
+theorem exists_openCover_factorization_of_exists_refinement {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    {X : I → AlgebraicGeometry.Scheme.{u}} {f : ∀ i, X i ⟶ S}
+    (H : ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
+      ∃ (J : Type u) (U : J → AlgebraicGeometry.Scheme.{u}) (ι : ∀ c, U c ⟶ S'),
+        Presieve.ofArrows U ι ∈ AlgebraicGeometry.Scheme.zariskiPrecoverage S' ∧
           ∀ c, ∃ i, ∃ t : U c ⟶ X i, ι c ≫ g = t ≫ f i) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ X i, (U c).ι ≫ g = t ≫ f i := by
   obtain ⟨S', g, hgint, hgsurj, J, V, j, hjcover, hjfac⟩ := H
   obtain ⟨hjsurj, hjopen⟩ :=
-    (Scheme.ofArrows_mem_precoverage_iff (P := @IsOpenImmersion)).mp hjcover
+    (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := @AlgebraicGeometry.IsOpenImmersion)).mp hjcover
   refine ⟨S', g, hgint, hgsurj, J, fun c => (j c).opensRange, ?_, ?_⟩
   · apply Opens.ext
     rw [Opens.coe_iSup]
@@ -106,10 +108,10 @@ theorem exists_openCover_factorization_of_exists_refinement {I : Type v} {S : Sc
     obtain ⟨c, hc⟩ := hjsurj z
     exact Set.mem_iUnion.mpr ⟨c, hc⟩
   · intro c
-    have : IsOpenImmersion (j c) := hjopen c
+    have : AlgebraicGeometry.IsOpenImmersion (j c) := hjopen c
     obtain ⟨i, t, ht⟩ := hjfac c
     have hinv : (j c).isoOpensRange.inv ≫ j c = (j c).opensRange.ι :=
-      (Iso.inv_comp_eq _).mpr (Scheme.Hom.isoOpensRange_hom_ι (j c)).symm
+      (Iso.inv_comp_eq _).mpr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι (j c)).symm
     refine ⟨i, (j c).isoOpensRange.inv ≫ t, ?_⟩
     calc (j c).opensRange.ι ≫ g
         = ((j c).isoOpensRange.inv ≫ j c) ≫ g := by rw [hinv]
@@ -123,10 +125,10 @@ member `U c` of the covering maps to `S` through some member `X i` of the given 
 No hypothesis is imposed on `S`, as none is imposed in the source. -/
 @[stacks 0CNZ]
 theorem exists_integral_surjective_openCover_factorization_of_mem_fppfPrecoverage
-    {I : Type v} {S : Scheme.{u}}
-    (X : I → Scheme.{u}) (f : ∀ i, X i ⟶ S)
-    (hf : Presieve.ofArrows X f ∈ Scheme.fppfPrecoverage S) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+    {I : Type v} {S : AlgebraicGeometry.Scheme.{u}}
+    (X : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, X i ⟶ S)
+    (hf : Presieve.ofArrows X f ∈ AlgebraicGeometry.Scheme.fppfPrecoverage S) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ X i, (U c).ι ≫ g = t ≫ f i :=
   exists_openCover_factorization_of_exists_refinement
@@ -141,9 +143,9 @@ source carries an open covering each member of which maps to `S` through some me
 The tag sits on
 `AlgebraicGeometry.exists_integral_surjective_openCover_factorization_of_mem_fppfPrecoverage`,
 of which this is a restatement. -/
-theorem Scheme.Cover.exists_integral_surjective_openCover_factorization {S : Scheme.{u}}
-    (𝒮 : S.Cover.{v} Scheme.fppfPrecoverage) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S), IsIntegralHom g ∧ Surjective g ∧
+theorem Scheme.Cover.exists_integral_surjective_openCover_factorization {S : AlgebraicGeometry.Scheme.{u}}
+    (𝒮 : S.Cover.{v} AlgebraicGeometry.Scheme.fppfPrecoverage) :
+    ∃ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S), AlgebraicGeometry.IsIntegralHom g ∧ AlgebraicGeometry.Surjective g ∧
       ∃ (J : Type u) (U : J → S'.Opens), (⨆ c, U c) = ⊤ ∧
         ∀ c, ∃ i, ∃ t : (U c).toScheme ⟶ 𝒮.X i, (U c).ι ≫ g = t ≫ 𝒮.f i :=
   exists_integral_surjective_openCover_factorization_of_mem_fppfPrecoverage 𝒮.X 𝒮.f 𝒮.mem₀
@@ -151,3 +153,4 @@ theorem Scheme.Cover.exists_integral_surjective_openCover_factorization {S : Sch
 end AlgebraicGeometry
 
 end
+end Stacks

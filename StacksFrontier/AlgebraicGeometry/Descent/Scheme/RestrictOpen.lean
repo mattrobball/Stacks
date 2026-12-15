@@ -47,17 +47,19 @@ relative to `X/S`.
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (W : D.over.left.Opens)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (W : D.over.left.Opens)
 
 /-! ### The open subscheme as a scheme over `X` -/
 
@@ -119,7 +121,7 @@ lemma mem_of_isTransitionInvariant' (hW : D.IsTransitionInvariant W)
   rw [← D.isTransitionInvariant_def W hW] at h
   obtain ⟨y, hy, rfl⟩ := h
   have e : D.transitionPullbackIso.inv (D.transitionPullbackIso.hom y) = y :=
-    (Scheme.homeoOfIso D.transitionPullbackIso).symm_apply_apply y
+    (AlgebraicGeometry.Scheme.homeoOfIso D.transitionPullbackIso).symm_apply_apply y
   have h' : pullback.fst (D.over.hom ≫ f) f
       (D.transitionPullbackIso.inv (D.transitionPullbackIso.hom y)) ∈ W := by
     rwa [e]
@@ -208,11 +210,11 @@ lemma restrictOpenFstAux_left :
 
 /-- If `u ≫ v` factors through the open immersion `U ⟶ V`, then `v` carries the image of `u`
 into `U`. -/
-private lemma apply_mem_of_comp_eq_ι {V Y Z : Scheme.{u}} (U : V.Opens) (u : Y ⟶ Z) (v : Z ⟶ V)
+private lemma apply_mem_of_comp_eq_ι {V Y Z : AlgebraicGeometry.Scheme.{u}} (U : V.Opens) (u : Y ⟶ Z) (v : Z ⟶ V)
     (p : Y ⟶ U.toScheme) (h : u ≫ v = p ≫ U.ι) (y : Y) : v (u y) ∈ U := by
   have h1 : U.ι (p y) ∈ Set.range U.ι := Set.mem_range_self _
-  rw [Scheme.Opens.range_ι, ← Scheme.Hom.comp_apply, ← h] at h1
-  simpa only [Scheme.Hom.comp_apply, SetLike.mem_coe] using h1
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← h] at h1
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, SetLike.mem_coe] using h1
 
 /-- A point of `W ×_S X`, viewed in `V ×_S X`, has its `V`-coordinate in `W`. -/
 lemma pullbackFst_prodLeftIso_mem
@@ -234,21 +236,21 @@ lemma pullbackSnd_prodLeftIso_mem
 inside `W`. -/
 lemma range_restrictOpenSndAux_le (hW : D.IsTransitionInvariant W) :
     Set.range (D.restrictOpenSndAux W).left ⊆ Set.range W.ι := by
-  rw [Set.range_subset_iff, Scheme.Opens.range_ι]
+  rw [Set.range_subset_iff, AlgebraicGeometry.Scheme.Opens.range_ι]
   intro x
   have hsnd := D.mem_of_isTransitionInvariant W hW _ (D.pullbackFst_prodLeftIso_mem W x)
   rw [D.restrictOpenSndAux_left W]
-  simpa only [Scheme.Hom.comp_apply, SetLike.mem_coe] using hsnd
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, SetLike.mem_coe] using hsnd
 
 /-- For an invariant open `W`, the `V`-component of `φ⁻¹` restricted to `X ×_S W` has image
 inside `W`. -/
 lemma range_restrictOpenFstAux_le (hW : D.IsTransitionInvariant W) :
     Set.range (D.restrictOpenFstAux W).left ⊆ Set.range W.ι := by
-  rw [Set.range_subset_iff, Scheme.Opens.range_ι]
+  rw [Set.range_subset_iff, AlgebraicGeometry.Scheme.Opens.range_ι]
   intro x
   have hfst := D.mem_of_isTransitionInvariant' W hW _ (D.pullbackSnd_prodLeftIso_mem W x)
   rw [D.restrictOpenFstAux_left W]
-  simpa only [Scheme.Hom.comp_apply, SetLike.mem_coe] using hfst
+  simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, SetLike.mem_coe] using hfst
 
 /-! ### The restricted gluing map -/
 
@@ -256,27 +258,27 @@ lemma range_restrictOpenFstAux_le (hW : D.IsTransitionInvariant W) :
 immersion `W ⟶ V`, on underlying schemes. -/
 def restrictOpenSndLeft (hW : D.IsTransitionInvariant W) :
     ((Over.map f).obj (D.restrictOpenObj W) ⨯ Over.mk f).left ⟶ W.toScheme :=
-  IsOpenImmersion.lift W.ι (D.restrictOpenSndAux W).left (D.range_restrictOpenSndAux_le W hW)
+  AlgebraicGeometry.IsOpenImmersion.lift W.ι (D.restrictOpenSndAux W).left (D.range_restrictOpenSndAux_le W hW)
 
 /-- `AlgebraicGeometry.DescentDatum.restrictOpenSndLeft` does factor
 `AlgebraicGeometry.DescentDatum.restrictOpenSndAux`. -/
 @[reassoc (attr := simp)]
 lemma restrictOpenSndLeft_comp_ι (hW : D.IsTransitionInvariant W) :
     D.restrictOpenSndLeft W hW ≫ W.ι = (D.restrictOpenSndAux W).left :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The factorization of `AlgebraicGeometry.DescentDatum.restrictOpenFstAux` through the open
 immersion `W ⟶ V`, on underlying schemes. -/
 def restrictOpenFstLeft (hW : D.IsTransitionInvariant W) :
     (Over.mk f ⨯ (Over.map f).obj (D.restrictOpenObj W)).left ⟶ W.toScheme :=
-  IsOpenImmersion.lift W.ι (D.restrictOpenFstAux W).left (D.range_restrictOpenFstAux_le W hW)
+  AlgebraicGeometry.IsOpenImmersion.lift W.ι (D.restrictOpenFstAux W).left (D.range_restrictOpenFstAux_le W hW)
 
 /-- `AlgebraicGeometry.DescentDatum.restrictOpenFstLeft` does factor
 `AlgebraicGeometry.DescentDatum.restrictOpenFstAux`. -/
 @[reassoc (attr := simp)]
 lemma restrictOpenFstLeft_comp_ι (hW : D.IsTransitionInvariant W) :
     D.restrictOpenFstLeft W hW ≫ W.ι = (D.restrictOpenFstAux W).left :=
-  IsOpenImmersion.lift_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
 /-- The `W`-component of the restricted gluing map: the map `W ×_S X ⟶ W` given by `φ`. -/
 def restrictOpenSnd (hW : D.IsTransitionInvariant W) :
@@ -412,15 +414,15 @@ def restrictOpenTransition (hW : D.IsTransitionInvariant W) :
 /-- The cocycle condition for the restricted gluing map. -/
 lemma restrictOpen_cocycle (hW : D.IsTransitionInvariant W) :
     prod.map (D.restrictOpenGluing W hW) (𝟙 (Over.mk f)) ≫
-        prodMapLastTwo (D.restrictOpenGluing W hW) =
-      prodMapFirstThird (D.restrictOpenGluing W hW) := by
+        CategoryTheory.Limits.prodMapLastTwo (D.restrictOpenGluing W hW) =
+      CategoryTheory.Limits.prodMapFirstThird (D.restrictOpenGluing W hW) := by
   have hE : prod.map (D.restrictOpenιMap W) (𝟙 (Over.mk f)) ≫ D.transition.hom.left =
       D.restrictOpenGluing W hW ≫ prod.map (𝟙 (Over.mk f)) (D.restrictOpenιMap W) :=
     (D.restrictOpenGluing_comp W hW).symm
-  have hnat1 := prodMapLastTwo_naturality (𝟙 (Over.mk f)) (D.restrictOpenιMap W)
+  have hnat1 := CategoryTheory.Limits.prodMapLastTwo_naturality (𝟙 (Over.mk f)) (D.restrictOpenιMap W)
     (𝟙 (Over.mk f)) (𝟙 (Over.mk f)) (D.restrictOpenιMap W)
     (D.restrictOpenGluing W hW) D.transition.hom.left hE
-  have hnat2 := prodMapFirstThird_naturality (D.restrictOpenιMap W) (𝟙 (Over.mk f))
+  have hnat2 := CategoryTheory.Limits.prodMapFirstThird_naturality (D.restrictOpenιMap W) (𝟙 (Over.mk f))
     (𝟙 (Over.mk f)) (𝟙 (Over.mk f)) (D.restrictOpenιMap W)
     (D.restrictOpenGluing W hW) D.transition.hom.left hE
   rw [← cancel_mono (prod.map (prod.map (𝟙 (Over.mk f)) (𝟙 (Over.mk f)))
@@ -473,3 +475,4 @@ end DescentDatum
 end AlgebraicGeometry
 
 end
+end Stacks

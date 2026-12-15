@@ -73,6 +73,7 @@ tensor product, is constructed.
 * [Stacks Project, Tag 0CQF](https://stacks.math.columbia.edu/tag/0CQF)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
@@ -83,11 +84,12 @@ attribute [local instance] AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_a
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
@@ -95,7 +97,7 @@ attribute [local instance] HasDerivedCategory.standard
 
 section Bounded
 
-variable {X : Scheme.{u}} (R : Type (max (u + 1) w)) [CommRing R]
+variable {X : AlgebraicGeometry.Scheme.{u}} (R : Type (max (u + 1) w)) [CommRing R]
 
 attribute [local instance] Stacks.ConstantSheaf.wEqualsLocallyBijective_moduleCat
 
@@ -108,15 +110,15 @@ private def homologyConstantIso (L : DerivedSheaves.{u, max (u + 1) w, w} X R)
       (constantDerivedFunctor X R).obj E) (i : ℤ) :
     (toCoefficientModuleSheaf.{u, max (u + 1) w, w} X R).obj
         ((DerivedCategory.homologyFunctor _ i).obj L) ≅
-      (constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)).obj
+      (constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)).obj
         ((DerivedCategory.homologyFunctor _ i).obj E) :=
-  let c' := constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
+  let c' := constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
   have : PreservesFiniteColimits c' := Stacks.ModuleSheaf.preservesFiniteColimits_constantSheaf _ R
   have : PreservesFiniteLimits c' := Stacks.ModuleSheaf.preservesFiniteLimits_constantSheaf _ R
   have : c'.Additive := Functor.additive_of_preserves_binary_products _
-  ((toCoefficientModuleSheaf.{u, max (u + 1) w, w} X R).mapDerivedCategoryHomologyIso i).app L
+  ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (toCoefficientModuleSheaf.{u, max (u + 1) w, w} X R) i)).app L
       |>.symm ≪≫
-    (DerivedCategory.homologyFunctor _ i).mapIso e ≪≫ (c'.mapDerivedCategoryHomologyIso i).app E
+    (DerivedCategory.homologyFunctor _ i).mapIso e ≪≫ ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso c' i)).app E
 
 /-- **A locally finite Tor dimensional constant complex is bounded above.** On a nonempty scheme
 `X`, if an object `L` of `D(X_proét, R)` locally has finite Tor dimension and is, read as an
@@ -137,10 +139,10 @@ theorem exists_isZero_homology_of_locallyHasFiniteTorDimension [Nonempty X]
     ∃ b : ℤ, ∀ i : ℤ, b < i →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{max (u + 1) w} R) i).obj E) := by
   obtain ⟨x⟩ := ‹Nonempty X›
-  let J := Scheme.ProEt.topology X
-  obtain ⟨S, hS, hSV⟩ := hL (Scheme.ProEt.mk (𝟙 X))
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
+  obtain ⟨S, hS, hSV⟩ := hL (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
   obtain ⟨V, g, hg, ⟨y, -⟩⟩ := Scheme.ProEt.exists_mem_range_of_mem_topology hS
-    (show (Scheme.ProEt.mk (𝟙 X)).left from x)
+    (show (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)).left from x)
   obtain ⟨W, h, f, hf, -⟩ := hg
   obtain ⟨a, b, hab⟩ := hSV f hf
   have hW : (⊥ : Sieve W) ∉ J W := Scheme.ProEt.bot_notMem_topology_of_nonempty (h.left y)
@@ -157,7 +159,7 @@ theorem exists_isZero_homology_of_locallyHasFiniteTorDimension [Nonempty X]
     Stacks.SheafOfModules.DerivedTensorProduct.isLE_of_hasTorAmplitude (D W) _ hab
   have h1 := DerivedCategory.isZero_of_isLE (F.mapDerivedCategory.obj L) b i hi
   let M := (DerivedCategory.homologyFunctor _ i).obj L
-  have h2 : IsZero (F.obj M) := h1.of_iso ((F.mapDerivedCategoryHomologyIso i).app L).symm
+  have h2 : IsZero (F.obj M) := h1.of_iso (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso F i)).app L).symm
   have h3 : Subsingleton ((SheafOfModules.evaluation _ (op (Over.mk (𝟙 W)))).obj (F.obj M)) :=
     ModuleCat.isZero_iff_subsingleton.1
       ((SheafOfModules.evaluation _ (op (Over.mk (𝟙 W)))).map_isZero h2)
@@ -179,7 +181,7 @@ end Bounded
 
 section Constant
 
-variable (X : Scheme.{u}) (R : Type (max (u + 1) w)) [CommRing R]
+variable (X : AlgebraicGeometry.Scheme.{u}) (R : Type (max (u + 1) w)) [CommRing R]
 
 /-- The constant sheaf of a coefficient module, read over the constant coefficient ring sheaf, is
 additive in the module. -/
@@ -195,13 +197,13 @@ read as a complex of sheaves of `R`-modules in the derived category, is the cons
 def derivedCoefficientModuleSheafEquivalenceConstantIso
     (E : CochainComplex (ModuleCat.{max (u + 1) w} R) ℤ) :
     (derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X R).functor.obj
-        (DerivedCategory.Q.obj (((constantSheaf (Scheme.ProEt.topology X)
+        (DerivedCategory.Q.obj (((constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X)
           (ModuleCat.{max (u + 1) w} R) ⋙
             moduleSheafOverConstantCoefficientsFunctor.{u, max (u + 1) w, w}
               X R).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj E)) ≅
       (constantDerivedFunctor X R).obj (DerivedCategory.Q.obj E) :=
-  let c := constantSheaf (Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
+  let c := constantSheaf (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)
   have : PreservesFiniteColimits c := Stacks.ModuleSheaf.preservesFiniteColimits_constantSheaf _ R
   have : PreservesFiniteLimits c := Stacks.ModuleSheaf.preservesFiniteLimits_constantSheaf _ R
   have : c.Additive := Functor.additive_of_preserves_binary_products _
@@ -219,7 +221,7 @@ attribute [local instance] AlgebraicGeometry.ProEtale.constantSheafOverCoefficie
 
 section Statement
 
-variable {X : Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
+variable {X : AlgebraicGeometry.Scheme.{u}} {Λ : Type (max (u + 1) w)} [CommRing Λ] [IsNoetherianRing Λ]
   (I : Ideal Λ)
 
 /-- **The reduction modulo `I` of a constructible complex with constant reduction is
@@ -237,7 +239,7 @@ theorem isPseudoCoherent_of_isConstructibleDerivedSheaf [Nonempty X]
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
     (hK : IsConstructibleDerivedSheaf.{u, max (u + 1) w, w} X Λ I T D K)
     (E : DerivedCategory (ModuleCat.{max (u + 1) w} (Λ ⧸ I)))
-    (e : (Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+    (e : (Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
         (Ideal.Quotient.mk I)).obj
           ((derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X Λ).functor.obj K) ≅
       (constantDerivedFunctor X (Λ ⧸ I)).obj E) :
@@ -262,7 +264,7 @@ object of the derived category of sheaves of `Λ`-modules, is the constant compl
 of `D(Λ/Iⁿ⁺¹)`. Then the inverse system `n ↦ H⁰(X, K ⊗_Λ^L \underline{Λ/Iⁿ})` is
 Mittag-Leffler. -/
 theorem isMittagLefflerCategorical_derivedReductionSectionsSystem_of_derivedExtendScalars
-    [IsAffine X]
+    [AlgebraicGeometry.IsAffine X]
     (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (T : DerivedReduction.{u, max (u + 1) w, w} X Λ I)
     (D : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) w, w} X (Λ ⧸ I)).C,
@@ -273,13 +275,13 @@ theorem isMittagLefflerCategorical_derivedReductionSectionsSystem_of_derivedExte
     (hK : IsConstructibleDerivedSheaf.{u, max (u + 1) w, w} X Λ I T D K)
     (hconstant : ∀ n : ℕ,
       ∃ E : DerivedCategory (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1))),
-        Nonempty ((Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+        Nonempty ((Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
           (Ideal.Quotient.mk (I ^ (n + 1)))).obj
             ((derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X Λ).functor.obj K) ≅
           (constantDerivedFunctor X (Λ ⧸ I ^ (n + 1))).obj E)) :
     IsMittagLefflerCategorical (derivedReductionSectionsSystem X Λ I
       ((derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X Λ).functor.obj K)) := by
-  let J := Scheme.ProEt.topology X
+  let J := AlgebraicGeometry.Scheme.ProEt.topology X
   let K' := (derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X Λ).functor.obj K
   obtain ⟨P, p, hP, hp⟩ :=
     Stacks.ModuleSheaf.exists_kFlat_quasiIso (DerivedCategory.Q.objPreimage K')
@@ -323,7 +325,7 @@ theorem exists_derivedExtendScalars_iso_constantDerivedFunctor
             X (Λ ⧸ I ^ n)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj E))) (n : ℕ) :
     ∃ E : DerivedCategory (ModuleCat.{max (u + 1) w} (Λ ⧸ I ^ (n + 1))),
-      Nonempty ((Stacks.ModuleSheaf.derivedExtendScalars (Scheme.ProEt.topology X)
+      Nonempty ((Stacks.ModuleSheaf.derivedExtendScalars (AlgebraicGeometry.Scheme.ProEt.topology X)
         (Ideal.Quotient.mk (I ^ (n + 1)))).obj
           ((derivedCoefficientModuleSheafEquivalence.{u, max (u + 1) w, w} X Λ).functor.obj K) ≅
         (constantDerivedFunctor X (Λ ⧸ I ^ (n + 1))).obj E) := by
@@ -358,7 +360,7 @@ constant complex of a complex of `Λ/Iⁿ`-modules; with constant terms and arbi
 with its canonical transition maps induced by Λ/I^(n+1) → Λ/I^n; a complex of constant sheaves \
 is read, as in the first sentence of the source's proof, as the constant complex of a complex \
 of Λ/I^n-modules"]
-theorem isMittagLefflerCategorical_derivedReductionSectionsSystem [IsAffine X]
+theorem isMittagLefflerCategorical_derivedReductionSectionsSystem [AlgebraicGeometry.IsAffine X]
     (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (T : DerivedReduction.{u, max (u + 1) w, w} X Λ I)
     (D : ∀ U : (constantCoefficientRingedSite.{u, max (u + 1) w, w} X (Λ ⧸ I)).C,
@@ -384,3 +386,4 @@ end Statement
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

@@ -55,7 +55,7 @@ subtraction `n = r + s - dim X`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open AlgebraicGeometry.TorFormula
+open _root_.Stacks.AlgebraicGeometry.TorFormula
 open Stacks.Chow
 
 namespace Stacks.Intersection.ReductionToDiagonal
@@ -88,7 +88,7 @@ This is the case the dévissage of Tag 0B0W reduces to, in both of the source's 
 `dim V = r` and `dim W = s` both sides are the alternating sum of Tag 0AZR, and otherwise both
 sides vanish. -/
 theorem torFormula_structureSheafAt (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsVariety k f] [IsLocallyNoetherian X] (hX : IsRegular X)
+    (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k f] [IsLocallyNoetherian X] (hX : AlgebraicGeometry.IsRegular X)
     (r s n : ℤ) (dX : ℕ) (hdX : topologicalKrullDim X = (dX : WithBot ℕ∞))
     (hrs : r + s = (dX : ℤ) + n) (x y : X)
     (hx : ∀ w ∈ SheafOfModules.supp (structureSheafAt x),

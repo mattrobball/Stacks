@@ -37,6 +37,7 @@ of the fibre.
 * [Stacks Project, Tag 055J](https://stacks.math.columbia.edu/tag/055J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
@@ -44,6 +45,7 @@ open CategoryTheory CategoryTheory.Limits Topology TopologicalSpace
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Reducedness modulo a nonzerodivisor lets us remove every denominator from an
 idempotent in the localization. -/
@@ -112,16 +114,16 @@ open scoped TensorProduct
 private lemma reduced_quotient_of_reduced_fiber
     {R A : Type u} [CommRing R] [IsLocalRing R] [CommRing A] [Algebra R A]
     (π : R) (hπ : IsLocalRing.maximalIdeal R = Ideal.span {π})
-    [IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R A))).fiber
+    [AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))).fiber
       (IsLocalRing.closedPoint R))] :
     _root_.IsReduced (A ⧸ Ideal.span {algebraMap R A π}) := by
   let m := IsLocalRing.maximalIdeal R
-  let e : (Spec.map (CommRingCat.ofHom (algebraMap R A))).fiber
-      (IsLocalRing.closedPoint R) ≅ Spec (.of (m.Fiber A)) :=
-    Arrow.leftFunc.mapIso (Spec.fiberToSpecResidueFieldIso R A (IsLocalRing.closedPoint R))
-  have : IsReduced (Spec (.of (m.Fiber A))) :=
-    @isReduced_of_isOpenImmersion _ _ e.inv (IsOpenImmersion.of_isIso _) inferInstance
-  have : _root_.IsReduced (m.Fiber A) := (affine_isReduced_iff (.of (m.Fiber A))).mp inferInstance
+  let e : (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))).fiber
+      (IsLocalRing.closedPoint R) ≅ AlgebraicGeometry.Spec (.of (m.Fiber A)) :=
+    Arrow.leftFunc.mapIso (AlgebraicGeometry.Spec.fiberToSpecResidueFieldIso R A (IsLocalRing.closedPoint R))
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (.of (m.Fiber A))) :=
+    @AlgebraicGeometry.isReduced_of_isOpenImmersion _ _ e.inv (AlgebraicGeometry.IsOpenImmersion.of_isIso _) inferInstance
+  have : _root_.IsReduced (m.Fiber A) := (AlgebraicGeometry.affine_isReduced_iff (.of (m.Fiber A))).mp inferInstance
   let k : (R ⧸ m) ≃ₐ[R] m.ResidueField := AlgEquiv.ofBijective
     (IsScalarTower.toAlgHom R (R ⧸ m) m.ResidueField)
     (Ideal.bijective_algebraMap_quotient_residueField m)
@@ -165,46 +167,46 @@ fire against a goal phrased on the scheme. -/
 private lemma coe_basicOpen_uniformizer {R : Type u} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {π : R} (hπ : Irreducible π) :
     ((PrimeSpectrum.basicOpen π : Set (PrimeSpectrum R)) :
-        Set ↥(Spec (CommRingCat.of R))) = {⟨⊥, inferInstance⟩} :=
+        Set ↥(AlgebraicGeometry.Spec (CommRingCat.of R))) = {⟨⊥, inferInstance⟩} :=
   basicOpen_uniformizer hπ
 
 /-- On each affine chart the generic fibre is dense, and the closure of each
 clopen subset of the generic fibre is clopen. -/
 private lemma affine_generic_closure
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {A : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [Flat f]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))]
-    (j : Spec A ⟶ X) [IsOpenImmersion j] :
-    let U := f ⁻¹' ({⟨⊥, inferInstance⟩} : Set ↥(Spec (CommRingCat.of R)))
+    {A : CommRingCat.{u}} {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))]
+    (j : AlgebraicGeometry.Spec A ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
+    let U := f ⁻¹' ({⟨⊥, inferInstance⟩} : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of R)))
     Dense (j ⁻¹' U) ∧ ∀ s : Set U, IsClopen s →
       IsClopen (j ⁻¹' closure (Subtype.val '' s)) := by
   dsimp only
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  obtain ⟨φ, hφ⟩ := Spec.map_surjective (j ≫ f)
+  obtain ⟨φ, hφ⟩ := AlgebraicGeometry.Spec.map_surjective (j ≫ f)
   let : Algebra R ↥A := φ.hom.toAlgebra
   have : Module.Flat R ↥A := (RingHom.flat_algebraMap_iff).mp
-    (Flat.SpecMap_iff.mp (by rw [hφ]; infer_instance))
+    (AlgebraicGeometry.Flat.SpecMap_iff.mp (by rw [hφ]; infer_instance))
   have hr : algebraMap R ↥A π ∈ nonZeroDivisors ↥A := by
     rw [mem_nonZeroDivisors_iff_left]; intro a ha
     apply Module.Flat.isSMulRegular_of_nonZeroDivisors
       (mem_nonZeroDivisors_iff_ne_zero.mpr hπ.ne_zero)
     simpa [Algebra.smul_def] using ha
-  have : IsReduced ((Spec.map (CommRingCat.ofHom (algebraMap R ↥A))).fiber
+  have : AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R ↥A))).fiber
       (IsLocalRing.closedPoint R)) := by
-    change IsReduced ((Spec.map φ).fiber _); rw [hφ]
+    change AlgebraicGeometry.IsReduced ((AlgebraicGeometry.Spec.map φ).fiber _); rw [hφ]
     exact isReduced_fiber_comp j f _
   have : _root_.IsReduced (↥A ⧸ Ideal.span {algebraMap R ↥A π}) :=
     reduced_quotient_of_reduced_fiber π hπ.maximalIdeal_eq
   let B : CommRingCat.{u} := CommRingCat.of <| Localization.Away (algebraMap R ↥A π)
   let g : PrimeSpectrum ↥B → PrimeSpectrum ↥A := PrimeSpectrum.comap (algebraMap ↥A ↥B)
-  let U : Set X := f ⁻¹' ({⟨⊥, inferInstance⟩} : Set ↥(Spec (CommRingCat.of R)))
+  let U : Set X := f ⁻¹' ({⟨⊥, inferInstance⟩} : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of R)))
   have hgj : Set.range g = j ⁻¹' U := by
     rw [PrimeSpectrum.localization_away_comap_range ↥B (algebraMap R ↥A π)]
     dsimp only [U]; rw [← Set.preimage_comp]
     change _ = (j ≫ f) ⁻¹' _
     rw [← hφ]
     refine Eq.trans ?_
-      (congrArg (Set.preimage ⇑(Spec.map φ)) (coe_basicOpen_uniformizer hπ))
+      (congrArg (Set.preimage ⇑(AlgebraicGeometry.Spec.map φ)) (coe_basicOpen_uniformizer hπ))
     rfl
   refine ⟨hgj ▸ denseRange_comap_away hr, ?_⟩
   intro s hs
@@ -233,10 +235,10 @@ fibre is connected. -/
 @[stacks 055J, ega "IV 15.5.6" "more general", ega "IV 18.9.7" "special case"]
 theorem connectedSpace_fiber_bot_of_isReduced_fiber_closedPoint
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [Flat f] [ConnectedSpace X]
-    [IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.Flat f] [ConnectedSpace X]
+    [AlgebraicGeometry.IsReduced (f.fiber (IsLocalRing.closedPoint R))] :
     ConnectedSpace (f.fiber (⟨⊥, inferInstance⟩ : PrimeSpectrum R)) := by
-  let U : Set X := f ⁻¹' ({⟨⊥, inferInstance⟩} : Set ↥(Spec (CommRingCat.of R)))
+  let U : Set X := f ⁻¹' ({⟨⊥, inferInstance⟩} : Set ↥(AlgebraicGeometry.Spec (CommRingCat.of R)))
   have H (i : X.affineOpenCover.I₀) := affine_generic_closure f (X.affineOpenCover.f i)
   have hd : Dense U := by
     intro x
@@ -248,7 +250,7 @@ theorem connectedSpace_fiber_bot_of_isReduced_fiber_closedPoint
       refine ⟨isClosed_closure, ?_⟩
       rw [X.affineCover.isOpenCover_opensRange.isOpen_iff_inter]
       intro i
-      rw [Scheme.Hom.coe_opensRange, ← Set.image_preimage_eq_inter_range]
+      rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, ← Set.image_preimage_eq_inter_range]
       exact (X.affineCover.f i).isOpenEmbedding.isOpenMap _ ((H i).2 s hs).isOpen
     have heq : Subtype.val ⁻¹' closure (Subtype.val '' s) = s := by
       rw [← IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, hs.isClosed.closure_eq]
@@ -264,3 +266,4 @@ theorem connectedSpace_fiber_bot_of_isReduced_fiber_closedPoint
 end AlgebraicGeometry
 
 end
+end Stacks

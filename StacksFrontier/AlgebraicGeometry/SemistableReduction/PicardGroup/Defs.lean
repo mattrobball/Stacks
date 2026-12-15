@@ -34,6 +34,7 @@ it into the cokernel of the intersection matrix itself.
 
 @[expose] public section
 
+namespace Stacks
 namespace AlgebraicGeometry.NumericalType
 
 /-! ### The Picard group -/
@@ -124,3 +125,4 @@ public theorem picardGroup_embeds_intersectionCokernel (T : NumericalType) :
     ⟨z, weightMap_injective T (by rw [map_sub, weightMap_picardRelationMap, hz])⟩
 
 end AlgebraicGeometry.NumericalType
+end Stacks

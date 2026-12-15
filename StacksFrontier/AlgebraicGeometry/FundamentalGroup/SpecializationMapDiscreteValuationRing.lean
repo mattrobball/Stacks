@@ -68,13 +68,15 @@ supplied, is
 * [Stacks Project, Tag 0AP1](https://stacks.math.columbia.edu/tag/0AP1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.FundamentalGroup
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Discrete valuation rings with algebraically closed residue field
 
@@ -320,7 +322,7 @@ private theorem exists_isAdicComplete_isAlgClosed_residueField_ker_eq
 /-! ### Connectedness, and base change along isomorphisms and composites -/
 
 /-- Base change of finite étale covers along an isomorphism is an equivalence. -/
-private theorem isEquivalence_finiteEtaleBaseChange_of_iso {X Y : Scheme.{u}} (e : X ≅ Y) :
+private theorem isEquivalence_finiteEtaleBaseChange_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) :
     (finiteEtaleBaseChange e.hom).IsEquivalence :=
   (CategoryTheory.Equivalence.mk (finiteEtaleBaseChange e.hom) (finiteEtaleBaseChange e.inv)
     (finiteEtaleBaseChangeId.symm ≪≫
@@ -330,7 +332,7 @@ private theorem isEquivalence_finiteEtaleBaseChange_of_iso {X Y : Scheme.{u}} (e
 
 /-- Base change along a composite of two morphisms along which base change is an equivalence is an
 equivalence. -/
-private theorem isEquivalence_finiteEtaleBaseChange_comp {X Y Z : Scheme.{u}}
+private theorem isEquivalence_finiteEtaleBaseChange_comp {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : (finiteEtaleBaseChange f).IsEquivalence)
     (hg : (finiteEtaleBaseChange g).IsEquivalence) :
@@ -341,7 +343,7 @@ private theorem isEquivalence_finiteEtaleBaseChange_comp {X Y Z : Scheme.{u}}
 
 /-- Base change cancels on the right: if it is an equivalence along `f` and along `f ≫ g`, then it
 is an equivalence along `g`. -/
-private theorem isEquivalence_finiteEtaleBaseChange_cancel_right {X Y Z : Scheme.{u}}
+private theorem isEquivalence_finiteEtaleBaseChange_cancel_right {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z)
     (hf : (finiteEtaleBaseChange f).IsEquivalence)
     (hfg : (finiteEtaleBaseChange (f ≫ g)).IsEquivalence) :
@@ -357,9 +359,9 @@ private theorem isEquivalence_finiteEtaleBaseChange_cancel_right {X Y Z : Scheme
 /-- The geometric point of `Spec R` at the closed point of a local ring `R` whose residue field is
 algebraically closed. -/
 private def closedGeometricPoint (R : Type u) [CommRing R] [IsLocalRing R]
-    [IsAlgClosed (ResidueField R)] : GeometricPoint (Spec (.of R)) where
+    [IsAlgClosed (ResidueField R)] : GeometricPoint (AlgebraicGeometry.Spec (.of R)) where
   residueField := ResidueField R
-  hom := Spec.map (CommRingCat.ofHom (residue R))
+  hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residue R))
 
 /-- The closed geometric point lies over the closed point. -/
 private theorem closedGeometricPoint_liesOver (R : Type u) [CommRing R] [IsLocalRing R]
@@ -372,8 +374,8 @@ private theorem closedGeometricPoint_liesOver (R : Type u) [CommRing R] [IsLocal
 prime cut out by its kernel. -/
 private theorem specMap_genericPoint_eq_of_ker {A C : Type u} [CommRing A] [CommRing C]
     [IsDomain C] (φ : A →+* C) (P : Ideal A) [P.IsPrime] (hker : ∀ a, φ a = 0 ↔ a ∈ P) :
-    Spec.map (CommRingCat.ofHom φ) (genericPoint (Spec (.of C))) = ⟨P, inferInstance⟩ := by
-  rw [genericPoint_eq_bot_of_affine (CommRingCat.of C)]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) (genericPoint (AlgebraicGeometry.Spec (.of C))) = ⟨P, inferInstance⟩ := by
+  rw [AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of C)]
   apply PrimeSpectrum.ext
   ext a
   change a ∈ (PrimeSpectrum.comap φ (⊥ : PrimeSpectrum C)).asIdeal ↔ a ∈ P
@@ -384,7 +386,7 @@ private theorem specMap_genericPoint_eq_of_ker {A C : Type u} [CommRing A] [Comm
 
 /-- The map from a geometric fibre into a base change through which the geometric point factors
 exhibits the geometric fibre as a pullback of the base change. -/
-private theorem isPullback_fiberOverGeometricPointMap {X S T : Scheme.{u}}
+private theorem isPullback_fiberOverGeometricPointMap {X S T : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (s : GeometricPoint S) (g : T ⟶ S) (p : s.source ⟶ T) (hp : p ≫ g = s.hom) :
     IsPullback (fiberOverGeometricPointMap f s g p hp)
       (pullback.snd f s.hom) (pullback.snd f g) p := by
@@ -401,7 +403,7 @@ private theorem isPullback_fiberOverGeometricPointMap {X S T : Scheme.{u}}
 equivalence on finite étale covers. This is base change along an extension of algebraically closed
 fields, after identifying `X_t` with the fibre product of `X_{s̄}` and `t.source`. -/
 private theorem isEquivalence_finiteEtaleBaseChange_fiberOverGeometricPointMap
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
     (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u})
     (s t : GeometricPoint S) (q : t.source ⟶ s.source) (hq : q ≫ s.hom = t.hom) :
     (finiteEtaleBaseChange (fiberOverGeometricPointMap f t s.hom q hq)).IsEquivalence := by
@@ -411,24 +413,24 @@ private theorem isEquivalence_finiteEtaleBaseChange_fiberOverGeometricPointMap
   refine isEquivalence_finiteEtaleBaseChange_comp _ _
     (isEquivalence_finiteEtaleBaseChange_of_iso hpb.isoPullback) ?_
   obtain ⟨φ, rfl⟩ : ∃ φ : CommRingCat.of s.residueField ⟶ .of t.residueField,
-      Spec.map φ = q := ⟨Spec.preimage q, Spec.map_preimage q⟩
+      AlgebraicGeometry.Spec.map φ = q := ⟨AlgebraicGeometry.Spec.preimage q, AlgebraicGeometry.Spec.map_preimage q⟩
   let : Algebra s.residueField t.residueField := φ.hom.toAlgebra
   exact isEquivalence_finiteEtaleBaseChange_specMap_algebraMap_of_properHenselian_of_isAlgClosed
     (pullback.snd f s.hom) h0A48
 
 /-- Two geometric fibres with the same image in `S` receive a common geometric fibre, along which
 base change is an equivalence on either side. -/
-private theorem exists_common_geometricFibre {X S U V : Scheme.{u}} (f : X ⟶ S) [IsProper f]
-    [GeometricallyConnected f] (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u})
+private theorem exists_common_geometricFibre {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f]
+    [AlgebraicGeometry.GeometricallyConnected f] (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u})
     (s t : GeometricPoint S) (hst : s.hom default = t.hom default)
     (i : U ⟶ X) (p : U ⟶ s.source) (hi : IsPullback i p f s.hom)
     (j : V ⟶ X) (q : V ⟶ t.source) (hj : IsPullback j q f t.hom) :
-    ∃ (W : Scheme.{u}) (_ : ConnectedSpace W) (a : W ⟶ U) (b : W ⟶ V),
+    ∃ (W : AlgebraicGeometry.Scheme.{u}) (_ : ConnectedSpace W) (a : W ⟶ U) (b : W ⟶ V),
       (finiteEtaleBaseChange a).IsEquivalence ∧
         (finiteEtaleBaseChange b).IsEquivalence ∧ a ≫ i = b ≫ j := by
-  let w := (Scheme.Pullback.exists_preimage_pullback
+  let w := (AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback
     (f := s.hom) (g := t.hom) default default hst).choose
-  let v₀ := GeometricPoint.ofPoint (pullback s.hom t.hom : Scheme.{u}) w
+  let v₀ := GeometricPoint.ofPoint (pullback s.hom t.hom : AlgebraicGeometry.Scheme.{u}) w
   let q₁ := v₀.hom ≫ pullback.fst s.hom t.hom
   let q₂ := v₀.hom ≫ pullback.snd s.hom t.hom
   let v : GeometricPoint S := { residueField := v₀.residueField, hom := q₁ ≫ s.hom }
@@ -454,7 +456,7 @@ private theorem exists_common_geometricFibre {X S U V : Scheme.{u}} (f : X ⟶ S
 fibres of a proper morphism with geometrically connected fibres whose geometric points have the
 same image. -/
 private theorem isEquivalence_finiteEtaleBaseChange_of_isPullback_liesOver_eq
-    {X S U V : Scheme.{u}} (f : X ⟶ S) [IsProper f] [GeometricallyConnected f]
+    {X S U V : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f]
     (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u})
     (s t : GeometricPoint S) (hst : s.hom default = t.hom default)
     (i : U ⟶ X) (p : U ⟶ s.source) (hi : IsPullback i p f s.hom)
@@ -564,34 +566,34 @@ private theorem exists_isStrictHenselization_stalk_closedGeometricPoint
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsAlgClosed (ResidueField R)] :
     let o := closedGeometricPoint R
     let z := o.hom (closedPoint o.residueField)
-    let R₀ := (Spec (.of R)).presheaf.stalk z
+    let R₀ := (AlgebraicGeometry.Spec (.of R)).presheaf.stalk z
     ∃ hAlg : Algebra R₀ R,
       let : Algebra R₀ R := hAlg
       Nonempty (Stacks.StrictHenselization.IsStrictHenselization R₀
         (SeparableClosure (maximalIdeal R₀).ResidueField) R) ∧
-      Spec.map (CommRingCat.ofHom (algebraMap R₀ R)) ≫
-        (Spec (.of R)).fromSpecStalk z = 𝟙 _ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R₀ R)) ≫
+        (AlgebraicGeometry.Spec (.of R)).fromSpecStalk z = 𝟙 _ := by
   dsimp only
   generalize hz : (closedGeometricPoint R).hom
     (closedPoint (closedGeometricPoint R).residueField) = z
   have hz' : z = closedPoint R := hz.symm.trans (closedGeometricPoint_liesOver R)
   subst hz'
-  let : IsLocalRing ((Spec (.of R)).presheaf.stalk (closedPoint R : Spec (.of R))) :=
-    (Spec (.of R)).toLocallyRingedSpace.isLocalRing _
-  let e := stalkClosedPointIso (CommRingCat.of R)
+  let : IsLocalRing ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk (closedPoint R : AlgebraicGeometry.Spec (.of R))) :=
+    (AlgebraicGeometry.Spec (.of R)).toLocallyRingedSpace.isLocalRing _
+  let e := AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of R)
   let er := e.commRingCatIsoToRingEquiv
-  let : Algebra ((Spec (.of R)).presheaf.stalk (closedPoint R)) R := er.toRingHom.toAlgebra
+  let : Algebra ((AlgebraicGeometry.Spec (.of R)).presheaf.stalk (closedPoint R)) R := er.toRingHom.toAlgebra
   refine ⟨inferInstance, ⟨isStrictHenselization_of_ringEquiv _ _ er⟩, ?_⟩
-  rw [← Spec_stalkClosedPointIso]
-  change Spec.map e.hom ≫ Spec.map e.inv = _
-  rw [← Spec.map_comp, e.inv_hom_id, Spec.map_id]
+  rw [← AlgebraicGeometry.Spec_stalkClosedPointIso]
+  change AlgebraicGeometry.Spec.map e.hom ≫ AlgebraicGeometry.Spec.map e.inv = _
+  rw [← AlgebraicGeometry.Spec.map_comp, e.inv_hom_id, AlgebraicGeometry.Spec.map_id]
 
 /-! ### Transporting a factorization of a specialization map -/
 
 /-- A factorization `f ≫ g` of a morphism, with base change along `f` an equivalence on finite
 étale covers, lets the map induced by `g` be compared with the map induced by `f ≫ g`: there are
 isomorphisms of fundamental groups on the source and on the target intertwining the two. -/
-private theorem exists_etaleFundamentalGroupEquiv_map_factor {X Y Z : Scheme.{u}}
+private theorem exists_etaleFundamentalGroupEquiv_map_factor {X Y Z : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] [ConnectedSpace Y] [ConnectedSpace Z]
     (fXY : X ⟶ Y) (gYZ : Y ⟶ Z) (hf : (finiteEtaleBaseChange fXY).IsEquivalence)
     (x : GeometricPoint X) (y : GeometricPoint Y) :
@@ -617,7 +619,7 @@ private theorem exists_etaleFundamentalGroupEquiv_map_factor {X Y Z : Scheme.{u}
     etaleFundamentalGroupMulEquiv_trans, etaleFundamentalGroupMulEquiv_mapCompIso]
 
 /-- The previous lemma for a morphism which is merely *equal* to a composite. -/
-private theorem exists_etaleFundamentalGroupEquiv_map_factor_of_eq {X Y Z : Scheme.{u}}
+private theorem exists_etaleFundamentalGroupEquiv_map_factor_of_eq {X Y Z : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] [ConnectedSpace Y] [ConnectedSpace Z]
     (fXY : X ⟶ Y) (gYZ : Y ⟶ Z) (hXZ : X ⟶ Z) (w : fXY ≫ gYZ = hXZ)
     (hf : (finiteEtaleBaseChange fXY).IsEquivalence)
@@ -631,7 +633,7 @@ private theorem exists_etaleFundamentalGroupEquiv_map_factor_of_eq {X Y Z : Sche
 
 /-- The isomorphism of fundamental groups along a base change equivalence moves between `σ ↦ τ`
 under the induced map and `τ ↦ σ` under its inverse. -/
-private theorem etaleFundamentalGroupMap_eq_iff_eq_symm {X Y : Scheme.{u}}
+private theorem etaleFundamentalGroupMap_eq_iff_eq_symm {X Y : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace X] [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X)
     [(finiteEtaleBaseChange f).IsEquivalence]
     (σ : EtaleFundamentalGroup X x) (τ : EtaleFundamentalGroup Y (x.map f)) :
@@ -643,7 +645,7 @@ private theorem etaleFundamentalGroupMap_eq_iff_eq_symm {X Y : Scheme.{u}}
 map are isomorphic, provided the two factorizations are compared by a third one through which base
 change is an equivalence on either side. -/
 private theorem exists_intertwining_of_factorizations
-    {U V A U' V' B W : Scheme.{u}}
+    {U V A U' V' B W : AlgebraicGeometry.Scheme.{u}}
     [ConnectedSpace U] [ConnectedSpace V] [ConnectedSpace A]
     [ConnectedSpace U'] [ConnectedSpace V'] [ConnectedSpace B] [ConnectedSpace W]
     (i : U ⟶ A) (i' : U' ⟶ B) (k : B ⟶ A)
@@ -697,9 +699,9 @@ factorization of the two geometric points through `Spec R` already witnesses tha
 homomorphism is a specialization map. -/
 private theorem isSpecializationMap_of_identity_factorization
     (R : Type u) [CommRing R] [HenselianLocalRing R] [IsAlgClosed (ResidueField R)]
-    {Y : Scheme.{u}} (fY : Y ⟶ Spec (.of R)) [IsProper fY] [GeometricallyConnected fY]
-    [ConnectedSpace (pullback fY (𝟙 (Spec (.of R))) : Scheme.{u})]
-    (η : GeometricPoint (Spec (.of R)))
+    {Y : AlgebraicGeometry.Scheme.{u}} (fY : Y ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.IsProper fY] [AlgebraicGeometry.GeometricallyConnected fY]
+    [ConnectedSpace (pullback fY (𝟙 (AlgebraicGeometry.Spec (.of R))) : AlgebraicGeometry.Scheme.{u})]
+    (η : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
     (yη : GeometricPoint (fiberOverGeometricPoint fY η))
     (yo : GeometricPoint (fiberOverGeometricPoint fY (closedGeometricPoint R)))
     (sp : EtaleFundamentalGroup (fiberOverGeometricPoint fY η) yη →ₜ*
@@ -718,15 +720,15 @@ private theorem isSpecializationMap_of_identity_factorization
     IsSpecializationMap fY η (closedGeometricPoint R) yη yo sp := by
   obtain ⟨hAlg, hsh, hg⟩ := exists_isStrictHenselization_stalk_closedGeometricPoint R
   let := hAlg
-  let Q (w : Spec (.of R) ⟶ Spec (.of R)) : Prop :=
-    ∃ (p₁ : η.source ⟶ Spec (.of R)) (hp₁ : p₁ ≫ w = η.hom)
-      (p₂ : (closedGeometricPoint R).source ⟶ Spec (.of R))
+  let Q (w : AlgebraicGeometry.Spec (.of R) ⟶ AlgebraicGeometry.Spec (.of R)) : Prop :=
+    ∃ (p₁ : η.source ⟶ AlgebraicGeometry.Spec (.of R)) (hp₁ : p₁ ≫ w = η.hom)
+      (p₂ : (closedGeometricPoint R).source ⟶ AlgebraicGeometry.Spec (.of R))
       (hp₂ : p₂ ≫ w = (closedGeometricPoint R).hom),
       p₂ (closedPoint (closedGeometricPoint R).residueField) = closedPoint R ∧
-      ∃ (hYw : ConnectedSpace (pullback fY w : Scheme.{u}))
+      ∃ (hYw : ConnectedSpace (pullback fY w : AlgebraicGeometry.Scheme.{u}))
         (_ : (finiteEtaleBaseChange (fiberOverGeometricPointMap fY
           (closedGeometricPoint R) w p₂ hp₂)).IsEquivalence),
-        let : ConnectedSpace (pullback fY w : Scheme.{u}) := hYw
+        let : ConnectedSpace (pullback fY w : AlgebraicGeometry.Scheme.{u}) := hYw
         ∃ tw : finiteEtaleFiberFunctor (yη.map (fiberOverGeometricPointMap fY η w p₁ hp₁)) ≅
             finiteEtaleFiberFunctor (yo.map (fiberOverGeometricPointMap fY
               (closedGeometricPoint R) w p₂ hp₂)),
@@ -734,7 +736,7 @@ private theorem isSpecializationMap_of_identity_factorization
               (closedGeometricPoint R) w p₂ hp₂) yo (sp γ)
             = etaleFundamentalGroupMulEquiv tw (etaleFundamentalGroupMap
                 (fiberOverGeometricPointMap fY η w p₁ hp₁) yη γ)
-  have hQ : Q (𝟙 (Spec (.of R))) :=
+  have hQ : Q (𝟙 (AlgebraicGeometry.Spec (.of R))) :=
     ⟨η.hom, Category.comp_id _, (closedGeometricPoint R).hom, Category.comp_id _,
       closedGeometricPoint_liesOver R, inferInstance, hi, t, hform⟩
   exact ⟨R, inferInstance, inferInstance, hAlg, hsh, (congrArg Q hg).mpr hQ⟩
@@ -757,7 +759,7 @@ the closed geometric fibre of `X_R ⟶ Spec R`. It is proved in this library as
 `properHenselianFiniteEtaleEquivalence`; Tag 0C0N, with it supplied, is
 `exists_isSpecializationMap_isomorphic_over_strictlyHenselianDVR`. -/
 theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
-    {X S : Scheme.{u}} (f : X ⟶ S) [IsProper f] [GeometricallyConnected f] [IsNoetherian S]
+    {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.GeometricallyConnected f] [AlgebraicGeometry.IsNoetherian S]
     (s' s : GeometricPoint S)
     (x' : GeometricPoint (fiberOverGeometricPoint f s'))
     (x : GeometricPoint (fiberOverGeometricPoint f s))
@@ -767,12 +769,12 @@ theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
     (h0A48 : ProperHenselianFiniteEtaleEquivalence.{u}) :
     ∃ (R : Type u) (_ : CommRing R) (_ : IsDomain R) (_ : IsDiscreteValuationRing R)
       (_ : HenselianLocalRing R) (_ : IsAlgClosed (ResidueField R))
-      (r : Spec (.of R) ⟶ S) (η o : GeometricPoint (Spec (.of R)))
+      (r : AlgebraicGeometry.Spec (.of R) ⟶ S) (η o : GeometricPoint (AlgebraicGeometry.Spec (.of R)))
       (yη : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) η))
       (yo : GeometricPoint (fiberOverGeometricPoint (pullback.snd f r) o))
       (spR : EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) η) yη →ₜ*
         EtaleFundamentalGroup (fiberOverGeometricPoint (pullback.snd f r) o) yo),
-      η.hom default = genericPoint (Spec (.of R)) ∧
+      η.hom default = genericPoint (AlgebraicGeometry.Spec (.of R)) ∧
       o.hom default = closedPoint R ∧
       r (η.hom default) = s'.hom default ∧
       r (o.hom default) = s.hom default ∧
@@ -792,8 +794,8 @@ theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
   let : IsNoetherianRing A :=
     isNoetherianRing_of_isStrictHenselization (S.presheaf.stalk z) A
       (SeparableClosure (maximalIdeal (S.presheaf.stalk z)).ResidueField) hstrict
-  let gA : Spec (.of A) ⟶ S :=
-    Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
+  let gA : AlgebraicGeometry.Spec (.of A) ⟶ S :=
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (S.presheaf.stalk z) A)) ≫ S.fromSpecStalk z
   let P : Ideal A := (p' default).asIdeal
   have : P.IsPrime := (p' default).isPrime
   obtain ⟨C, hCring, hCdom, hCdvr, hCcomplete, hCres, φ, hφloc, hφker⟩ :=
@@ -806,21 +808,21 @@ theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
   let : HenselianLocalRing C := henselianLocalRing_of_isAdicComplete_maximalIdeal C
   let : IsLocalHom φ := hφloc
   refine ⟨C, hCring, hCdom, hCdvr, inferInstance, hCres, ?_⟩
-  let q : Spec (.of C) ⟶ Spec (.of A) := Spec.map (CommRingCat.ofHom φ)
-  let r : Spec (.of C) ⟶ S := q ≫ gA
+  let q : AlgebraicGeometry.Spec (.of C) ⟶ AlgebraicGeometry.Spec (.of A) := AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)
+  let r : AlgebraicGeometry.Spec (.of C) ⟶ S := q ≫ gA
   let K := AlgebraicClosure (FractionRing C)
-  let η : GeometricPoint (Spec (.of C)) :=
-    { residueField := K, hom := Spec.map (CommRingCat.ofHom (algebraMap C K)) }
-  let o : GeometricPoint (Spec (.of C)) := closedGeometricPoint C
+  let η : GeometricPoint (AlgebraicGeometry.Spec (.of C)) :=
+    { residueField := K, hom := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C K)) }
+  let o : GeometricPoint (AlgebraicGeometry.Spec (.of C)) := closedGeometricPoint C
   have hCK : Function.Injective (algebraMap C K) := by
     intro a b hab
     refine IsFractionRing.injective C (FractionRing C) ((algebraMap (FractionRing C) K).injective
       (show (algebraMap (FractionRing C) K) (algebraMap C (FractionRing C) a)
         = (algebraMap (FractionRing C) K) (algebraMap C (FractionRing C) b) from hab))
-  have hηgeneric : η.hom default = genericPoint (Spec (.of C)) := by
-    have hdef : (default : Spec (.of K)) = genericPoint (Spec (.of K)) := Subsingleton.elim _ _
-    change Spec.map (CommRingCat.ofHom (algebraMap C K)) (default : Spec (.of K)) = _
-    rw [hdef, genericPoint_eq_bot_of_affine (CommRingCat.of C)]
+  have hηgeneric : η.hom default = genericPoint (AlgebraicGeometry.Spec (.of C)) := by
+    have hdef : (default : AlgebraicGeometry.Spec (.of K)) = genericPoint (AlgebraicGeometry.Spec (.of K)) := Subsingleton.elim _ _
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap C K)) (default : AlgebraicGeometry.Spec (.of K)) = _
+    rw [hdef, AlgebraicGeometry.genericPoint_eq_bot_of_affine (CommRingCat.of C)]
     refine specMap_genericPoint_eq_of_ker (algebraMap C K) (⊥ : Ideal C) fun a ↦ ?_
     constructor
     · intro ha
@@ -831,23 +833,23 @@ theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
   have hoclosed : o.hom default = closedPoint C :=
     (congrArg o.hom (Subsingleton.elim _ _)).trans (closedGeometricPoint_liesOver C)
   have hPpoint : p' default = ⟨P, inferInstance⟩ := PrimeSpectrum.ext rfl
-  have hηA : q (genericPoint (Spec (.of C))) = p' default :=
+  have hηA : q (genericPoint (AlgebraicGeometry.Spec (.of C))) = p' default :=
     (specMap_genericPoint_eq_of_ker φ P hφker).trans hPpoint.symm
-  have : ConnectedSpace (pullback f r : Scheme.{u}) :=
+  have : ConnectedSpace (pullback f r : AlgebraicGeometry.Scheme.{u}) :=
     connectedSpace_pullback_spec_of_isProper f C r
   let fC := pullback.snd f r
-  have : IsProper fC := inferInstanceAs (IsProper (pullback.snd f r))
-  have : GeometricallyConnected fC :=
-    inferInstanceAs (GeometricallyConnected (pullback.snd f r))
+  have : AlgebraicGeometry.IsProper fC := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd f r))
+  have : AlgebraicGeometry.GeometricallyConnected fC :=
+    inferInstanceAs (AlgebraicGeometry.GeometricallyConnected (pullback.snd f r))
   have : ConnectedSpace (fiberOverGeometricPoint fC η) :=
     connectedSpace_fiberOverGeometricPoint fC η
   have : ConnectedSpace (fiberOverGeometricPoint fC o) :=
     connectedSpace_fiberOverGeometricPoint fC o
   let yη := GeometricPoint.ofPoint (fiberOverGeometricPoint fC η) (Classical.arbitrary _)
   let yo := GeometricPoint.ofPoint (fiberOverGeometricPoint fC o) (Classical.arbitrary _)
-  let BC : Scheme.{u} := pullback fC (𝟙 (Spec (.of C)))
+  let BC : AlgebraicGeometry.Scheme.{u} := pullback fC (𝟙 (AlgebraicGeometry.Spec (.of C)))
   have : ConnectedSpace BC :=
-    connectedSpace_pullback_spec_of_isProper fC C (𝟙 (Spec (.of C)))
+    connectedSpace_pullback_spec_of_isProper fC C (𝟙 (AlgebraicGeometry.Spec (.of C)))
   let eC : BC ≅ pullback f r := asIso (pullback.fst fC (𝟙 _))
   let iCη := fiberOverGeometricPointMap fC η (𝟙 _) η.hom (Category.comp_id _)
   let iCo := fiberOverGeometricPointMap fC o (𝟙 _) o.hom (Category.comp_id _)
@@ -877,31 +879,31 @@ theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
   · change gA (q (η.hom default)) = s'.hom default
     rw [hηgeneric, hηA]
     have h := congrArg (fun w => w default) hp'
-    simpa [gA, Scheme.Hom.comp_base] using h
+    simpa [gA, AlgebraicGeometry.Scheme.Hom.comp_base] using h
   · change gA (q (o.hom default)) = s.hom default
     rw [hoclosed, hqc, ← hclosed]
     have h := congrArg (fun w => w (closedPoint s.residueField)) hp
     exact h.trans (congrArg s.hom (Subsingleton.elim _ _))
-  · let : ConnectedSpace (pullback f gA : Scheme.{u}) := hXA
+  · let : ConnectedSpace (pullback f gA : AlgebraicGeometry.Scheme.{u}) := hXA
     let fA := pullback.snd f gA
-    let j : (pullback f r : Scheme.{u}) ⟶ (pullback f gA : Scheme.{u}) :=
+    let j : (pullback f r : AlgebraicGeometry.Scheme.{u}) ⟶ (pullback f gA : AlgebraicGeometry.Scheme.{u}) :=
       pullback.lift (pullback.fst f r) (pullback.snd f r ≫ q) (by
         simpa [r, Category.assoc] using pullback.condition (f := f) (g := r))
     have hj : IsPullback j (pullback.snd f r) fA q := by
       refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f gA)
       rw [show j ≫ pullback.fst f gA = pullback.fst f r from pullback.lift_fst _ _ _]
       exact IsPullback.of_hasPullback f r
-    let k : BC ⟶ (pullback f gA : Scheme.{u}) := eC.hom ≫ j
-    let sA' : GeometricPoint (Spec (.of A)) :=
+    let k : BC ⟶ (pullback f gA : AlgebraicGeometry.Scheme.{u}) := eC.hom ≫ j
+    let sA' : GeometricPoint (AlgebraicGeometry.Spec (.of A)) :=
       { residueField := s'.residueField, hom := p' }
-    let sA : GeometricPoint (Spec (.of A)) := { residueField := s.residueField, hom := p }
+    let sA : GeometricPoint (AlgebraicGeometry.Spec (.of A)) := { residueField := s.residueField, hom := p }
     let iA' := fiberOverGeometricPointMap f s' gA p' hp'
     let iA := fiberOverGeometricPointMap f s gA p hp
     have hiA' : IsPullback iA' (pullback.snd f s'.hom) fA sA'.hom :=
       isPullback_fiberOverGeometricPointMap f s' gA p' hp'
     have hiA : IsPullback iA (pullback.snd f s.hom) fA sA.hom :=
       isPullback_fiberOverGeometricPointMap f s gA p hp
-    have hiCζ (ζ : GeometricPoint (Spec (.of C))) :
+    have hiCζ (ζ : GeometricPoint (AlgebraicGeometry.Spec (.of C))) :
         IsPullback (fiberOverGeometricPointMap fC ζ (𝟙 _) ζ.hom (Category.comp_id _) ≫ k)
           (pullback.snd fC ζ.hom) fA (ζ.map q).hom := by
       rw [show k = eC.hom ≫ j from rfl, ← Category.assoc,
@@ -938,3 +940,4 @@ theorem exists_isSpecializationMap_isomorphic_over_isDiscreteValuationRing
 end AlgebraicGeometry
 
 end
+end Stacks

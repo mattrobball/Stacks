@@ -64,7 +64,7 @@ universe u v
 
 namespace Stacks.LocalCohomology
 
-open Dualizing.Coreflection (derivedUnit derivedUnit_obj_isIso derivedUnit_map_isIso)
+open _root_.Stacks.Dualizing.Coreflection (derivedUnit derivedUnit_obj_isIso derivedUnit_map_isIso)
 
 /-! ### Universe-preserving localization of modules
 

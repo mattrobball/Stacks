@@ -65,15 +65,17 @@ is proved in this file, because both live in modules that import this one.
 * [Stacks Project, Tag 04KA](https://stacks.math.columbia.edu/tag/04KA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Stacks 07TY for a quasi-coherent module -/
 
@@ -90,7 +92,7 @@ quasi-coherent. -/
 @[stacks 07TY "the support of a quasi-coherent module pulled back along an étale chart"]
 theorem supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent
     (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
-    (F : Modules.{u, u} B S hS X.obj X.property) [F.IsQuasicoherentOnSite] :
+    (F : Modules.{u, u} B S hS X.obj X.property) [(SheafOfModules.IsQuasicoherentOnSite F)] :
     SheafOfModules.supp (restrictToChart B S hS X.property F U) =
       (fun u => pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U))
           U.obj.hom
@@ -110,7 +112,7 @@ along the comparison isomorphism of Stacks 05VP. -/
 theorem nontrivial_geometricModuleStalk_iff_mem_supp_restrictToChart
     (X : AlgebraicSpaces B S hS) {x : GeometricPoint B S hS X.obj}
     (V : SmallEtaleNeighborhood x) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] :
+    [(SheafOfModules.IsQuasicoherentOnSite F)] :
     Nontrivial (geometricModuleStalk B S hS X x F) ↔
       chartPoint B S hS X.obj V ∈
         SheafOfModules.supp (restrictToChart B S hS X.property F V.chart) := by
@@ -135,7 +137,7 @@ support of `F` by Stacks 07TY; the chart point maps to the image of `x̄`, which
 @[stacks 07TZ "part (2), first equivalence: the support against the stalk at a geometric point"]
 theorem mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver
     (X : AlgebraicSpaces B S hS) (F : Modules.{u, u} B S hS X.obj X.property)
-    [F.IsQuasicoherentOnSite] (x : GeometricPoint B S hS X.obj)
+    [(SheafOfModules.IsQuasicoherentOnSite F)] (x : GeometricPoint B S hS X.obj)
     (pt : points B S hS X.obj) (hx : x.LiesOver pt) :
     pt ∈ supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) ↔
       Nontrivial (geometricModuleStalk B S hS X x F) := by
@@ -159,3 +161,4 @@ theorem mem_supportOfSheaf_iff_nontrivial_geometricModuleStalk_of_liesOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -63,6 +63,7 @@ rewriting, whose motive would not typecheck at reducible transparency.
 * [Stacks Project, Tag 03FZ](https://stacks.math.columbia.edu/tag/03FZ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -72,11 +73,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules (DerivedTensorProduct)
 
@@ -86,7 +88,7 @@ attribute [local instance] RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLo
   RingedSite.sliceRestrictionPreservesFiniteLimits
   RingedSite.sliceRestrictionPreservesFiniteColimits
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : AlgebraicSpaces B S hS}
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
     (smallEtaleRingedSite B S hS X.obj X.property).O).Additive]
@@ -136,15 +138,15 @@ every quasi-coherent module `𝒢` on the slice `X_étale/W`, for any derived te
 for the chart `j : W → X`, quasi-compact and separated because `X` is quasi-separated and `W`
 affine). -/
 theorem isZero_homology_sliceTensor_of_hasTorAmplitudeOnQuasicoherent
-    (hZ : B.Contains (⊤_ Scheme.{u})) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (T : DerivedTensorProduct.{u + 1, u, u, d} (smallEtaleRingedSite B S hS X.obj X.property))
     (E : RingedSite.DerivedModules.{u + 1, u, u, d} (smallEtaleRingedSite B S hS X.obj X.property))
     (a b : ℤ) (h : HasTorAmplitudeOnQuasicoherent B S hS X.property T E a b)
-    (W : (smallEtaleRingedSite B S hS X.obj X.property).C) (hW : IsAffine (chartScheme W))
+    (W : (smallEtaleRingedSite B S hS X.obj X.property).C) (hW : AlgebraicGeometry.IsAffine (chartScheme W))
     (TW : DerivedTensorProduct.{u + 1, u, u, d}
         ((smallEtaleRingedSite B S hS X.obj X.property).over W))
     (G : RingedSite.Modules.{u + 1, u, u} ((smallEtaleRingedSite B S hS X.obj X.property).over W))
-    (hG : G.IsQuasicoherentOnSite) (i : ℤ) (hi : i ∉ Set.Icc a b) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (i : ℤ) (hi : i ∉ Set.Icc a b) :
     IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((TW.tensor.obj ((RingedSite.derivedRestriction.{u + 1, u, u, d} _ W).obj E)).obj
         ((DerivedCategory.singleFunctor _ 0).obj G))) := by
@@ -154,7 +156,7 @@ theorem isZero_homology_sliceTensor_of_hasTorAmplitudeOnQuasicoherent
   have hjsep : IsSeparated B S hS j.hom :=
     isSeparated_of_isEtale_of_scheme_isSeparated B S hS X.obj X.property
       ((SmallEtale.toOver B S hS X.obj).obj W) (by
-        let : IsAffine ((BigFppfOver.toScheme B S hS).obj
+        let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
           ((SmallEtale.toOver B S hS X.obj).obj W)) := hW
         infer_instance) j.hom hjet
   have hjqc : IsQuasiCompact B S hS j.hom :=
@@ -163,7 +165,7 @@ theorem isZero_homology_sliceTensor_of_hasTorAmplitudeOnQuasicoherent
   let R := chartModuleSliceReindex B S hS X W
   let G' := R.obj G
   let M := (modulePushforward B S hS j).obj G'
-  have hM : M.IsQuasicoherentOnSite :=
+  have hM : (SheafOfModules.IsQuasicoherentOnSite M) :=
     isQuasicoherentOnSite_modulePushforward_of_qcqs B S hS j hjqc
       (isQuasiSeparated_of_isSeparated B S hS hjsep) G'
       ((isQuasicoherentOnSite_chartModuleSliceReindex_obj_iff B S hS X W G).2 hG)
@@ -193,3 +195,4 @@ theorem isZero_homology_sliceTensor_of_hasTorAmplitudeOnQuasicoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

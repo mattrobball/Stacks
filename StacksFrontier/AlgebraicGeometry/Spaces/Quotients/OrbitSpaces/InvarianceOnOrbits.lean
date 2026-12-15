@@ -51,15 +51,17 @@ algebraically closed.
 * [Stacks Project, Tag 048W](https://stacks.math.columbia.edu/tag/048W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
@@ -68,7 +70,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- The spectrum of an algebraic closure of the field of a field-valued point is again an
 object of the site: an algebraic extension does not increase cardinality past the cutoff. -/
 theorem contains_spec_algClosure (q : FieldValuedPoint B S hS Z) :
-    B.Contains (Spec (.of (AlgebraicClosure q.carrier))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (AlgebraicClosure q.carrier))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit q.contained
     (by
       calc Cardinal.mk (AlgebraicClosure q.carrier)
@@ -78,8 +80,8 @@ theorem contains_spec_algClosure (q : FieldValuedPoint B S hS Z) :
 
 /-- The field extension from the field of a field-valued point to its algebraic closure. -/
 noncomputable abbrev algClosureSpecMap (q : FieldValuedPoint B S hS Z) :
-    Spec (.of (AlgebraicClosure q.carrier)) ⟶ Spec (.of q.carrier) :=
-  Spec.map (CommRingCat.ofHom (algebraMap q.carrier (AlgebraicClosure q.carrier)))
+    AlgebraicGeometry.Spec (.of (AlgebraicClosure q.carrier)) ⟶ AlgebraicGeometry.Spec (.of q.carrier) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap q.carrier (AlgebraicClosure q.carrier)))
 
 /-- The object of the site given by the algebraic closure of the field of a field-valued
 point, over the base through the point's own structure morphism. -/
@@ -162,7 +164,7 @@ theorem singleton_mem_fpqc_of_fieldValuedPointHom
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p q : FieldValuedPoint B S hS G)
     (α : p.siteObject B S hS G ⟶ q.siteObject B S hS G) :
     Presieve.singleton α ∈
-      Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) (q.siteObject B S hS G) := by
+      AlgebraicGeometry.Scheme.fpqcPrecoverage.comap (BigFppfOver.toScheme B S hS) (q.siteObject B S hS G) := by
   rw [Precoverage.mem_comap_iff, Presieve.map_singleton]
   exact fpqc_singleton_of_fieldSpecHom (K := q.carrier) (L := p.carrier)
     ((BigFppfOver.toScheme B S hS).map α)
@@ -220,3 +222,4 @@ theorem isSetTheoreticallyInvariant_iff_eq_of_mem_orbit (hX : IsAlgebraicSpace B
 end AlgebraicGeometry.Space
 
 end
+end Stacks

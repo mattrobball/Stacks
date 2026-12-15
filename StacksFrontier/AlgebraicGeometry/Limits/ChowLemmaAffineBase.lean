@@ -52,9 +52,11 @@ coherence of the higher direct images of a proper morphism to an affine base.
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -62,7 +64,7 @@ universe u
 space over that base.** This discharges the one input of Chow's lemma over a Noetherian base,
 `AlgebraicGeometry.AffineImmersionIntoProjectiveSpace`, whenever the base is affine; the
 Noetherian hypothesis plays no part. -/
-theorem affineImmersionIntoProjectiveSpace_of_isAffine (S : Scheme.{u}) [IsAffine S] :
+theorem affineImmersionIntoProjectiveSpace_of_isAffine (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S] :
     AffineImmersionIntoProjectiveSpace S := by
   intro Y g hY hg
   have := hY
@@ -76,15 +78,15 @@ immersion `Y ⟶ ℙⁿ_S` over `S`, with `π` an isomorphism above a dense open
 This is `AlgebraicGeometry.hasChowModificationIsoOnDenseOpen_of_affineImmersion` with its
 hypothesis discharged by `affineImmersionIntoProjectiveSpace_of_isAffine`. -/
 @[ega "II 5.6.1" "(i), special case, (ii)"]
-theorem hasChowModificationIsoOnDenseOpen_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+theorem hasChowModificationIsoOnDenseOpen_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasChowModificationIsoOnDenseOpen f :=
   hasChowModificationIsoOnDenseOpen_of_affineImmersion f
     (affineImmersionIntoProjectiveSpace_of_isAffine S)
 
 /-- **Chow's lemma over an affine Noetherian base**, in the form without the dense open. -/
-theorem hasChowModification_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine S]
-    [IsNoetherian S] [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
+theorem hasChowModification_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] :
     HasChowModification f :=
   (hasChowModificationIsoOnDenseOpen_of_isAffine f).hasChowModification
 
@@ -97,10 +99,11 @@ hypothesis `hchow` of
 `AlgebraicGeometry.exists_standardPHCovering_refinement_bind_of_chowLemma` and of
 `AlgebraicGeometry.isPHCovering_bind_of_chowLemma` — except that those quantify over an
 arbitrary affine target, where [Stacks, Tag 0202] holds with no Noetherian hypothesis. -/
-theorem hasChowModification_of_isAffine_of_isProper {X S : Scheme.{u}} (f : X ⟶ S) [IsAffine S]
-    [IsNoetherian S] [IsProper f] : HasChowModification f :=
+theorem hasChowModification_of_isAffine_of_isProper {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsProper f] : HasChowModification f :=
   hasChowModification_of_isAffine f
 
 end AlgebraicGeometry
 
 end
+end Stacks

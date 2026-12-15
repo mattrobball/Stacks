@@ -63,6 +63,7 @@ universe `QuasiCompactCover.exists_hom` hands back, and an identification of the
 * [Stacks Project, Tag 022F](https://stacks.math.columbia.edu/tag/022F)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,10 +71,11 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport the index type of an affine cover along an equivalence. -/
-public noncomputable def Scheme.AffineCover.reindex {S : Scheme.{u}}
-    {P : MorphismProperty Scheme.{u}} (𝒱 : S.AffineCover.{v} P) {ι : Type w} (e : ι ≃ 𝒱.I₀) :
+public noncomputable def Scheme.AffineCover.reindex {S : AlgebraicGeometry.Scheme.{u}}
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (𝒱 : S.AffineCover.{v} P) {ι : Type w} (e : ι ≃ 𝒱.I₀) :
     S.AffineCover.{w} P where
   I₀ := ι
   X i := 𝒱.X (e i)
@@ -86,69 +88,69 @@ public noncomputable def Scheme.AffineCover.reindex {S : Scheme.{u}}
 
 /-- The index type of `𝒱.reindex e` is the domain of `e`. -/
 @[simp]
-public lemma Scheme.AffineCover.reindex_I₀ {S : Scheme.{u}} {P : MorphismProperty Scheme.{u}}
-    (𝒱 : S.AffineCover.{v} P) {ι : Type w} (e : ι ≃ 𝒱.I₀) : (𝒱.reindex e).I₀ = ι :=
+public lemma Scheme.AffineCover.reindex_I₀ {S : AlgebraicGeometry.Scheme.{u}} {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (𝒱 : S.AffineCover.{v} P) {ι : Type w} (e : ι ≃ 𝒱.I₀) : ((reindex 𝒱 e)).I₀ = ι :=
   rfl
 
 /-- The morphism of `𝒱.reindex e` at `i` is the morphism of `𝒱` at `e i`. -/
 @[simp]
-public lemma Scheme.AffineCover.reindex_f {S : Scheme.{u}} {P : MorphismProperty Scheme.{u}}
+public lemma Scheme.AffineCover.reindex_f {S : AlgebraicGeometry.Scheme.{u}} {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (𝒱 : S.AffineCover.{v} P) {ι : Type w} (e : ι ≃ 𝒱.I₀) (i : ι) :
-    (𝒱.reindex e).f i = 𝒱.f (e i) :=
+    ((reindex 𝒱 e)).f i = 𝒱.f (e i) :=
   rfl
 
 /-- A standard fpqc covering, Stacks 022F, is an fpqc covering: a finite jointly surjective
 family of flat morphisms from affine schemes to an affine scheme is quasi-compact, hence belongs
 to the fpqc precoverage. -/
 @[sga "3 IV 6.3.1" "(v), special case"]
-public lemma presieve₀_mem_fpqcPrecoverage_of_finite_affineCover {T : Scheme.{u}} [IsAffine T]
-    (𝒱 : T.AffineCover.{v} (@Flat.{u})) [Finite 𝒱.I₀] :
-    𝒱.cover.presieve₀ ∈ Scheme.fpqcPrecoverage T := by
-  have hjs : Scheme.JointlySurjective (Scheme.precoverage (@Flat.{u})) :=
-    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@Flat.{u})
+public lemma presieve₀_mem_fpqcPrecoverage_of_finite_affineCover {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (𝒱 : T.AffineCover.{v} (@AlgebraicGeometry.Flat.{u})) [Finite 𝒱.I₀] :
+    𝒱.cover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T := by
+  have hjs : AlgebraicGeometry.Scheme.JointlySurjective (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u})) :=
+    @AlgebraicGeometry.Scheme.instJointlySurjectivePrecoverage.{u} (@AlgebraicGeometry.Flat.{u})
   have hfin : Finite 𝒱.cover.I₀ := ‹Finite 𝒱.I₀›
   have hqcmap (i : 𝒱.cover.I₀) : AlgebraicGeometry.QuasiCompact (𝒱.cover.f i) :=
     inferInstanceAs (AlgebraicGeometry.QuasiCompact (𝒱.f i))
-  have hqc : QuasiCompactCover 𝒱.cover.toPreZeroHypercover := QuasiCompactCover.of_finite
-  change 𝒱.cover.presieve₀ ∈ Scheme.qcPrecoverage T ∧
-    𝒱.cover.presieve₀ ∈ Scheme.precoverage (@Flat.{u}) T
-  exact ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hqc, 𝒱.cover.mem₀⟩
+  have hqc : AlgebraicGeometry.QuasiCompactCover 𝒱.cover.toPreZeroHypercover := AlgebraicGeometry.QuasiCompactCover.of_finite
+  change 𝒱.cover.presieve₀ ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
+    𝒱.cover.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) T
+  exact ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr hqc, 𝒱.cover.mem₀⟩
 
 /-- Refinement of an fpqc covering of an affine scheme by a finite flat affine cover. -/
 private theorem exists_finite_affineCover_flat_hom
-    {T : Scheme.{u}} [IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage T) :
-    ∃ (𝒱 : T.AffineCover.{v} (@Flat : MorphismProperty Scheme.{u}))
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
+    ∃ (𝒱 : T.AffineCover.{v} (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (φ : 𝒱.cover.toPreZeroHypercover.Hom 𝒰),
       Finite 𝒱.I₀ ∧
-        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ Scheme.fpqcPrecoverage T ∧
-        ∀ j, IsOpenImmersion (φ.h₀ j) := by
-  have hmem : 𝒰.presieve₀ ∈ Scheme.qcPrecoverage T ∧
-      𝒰.presieve₀ ∈ Scheme.precoverage (@Flat.{u} : MorphismProperty Scheme.{u}) T := h𝒰
-  let 𝒰' : T.Cover (Scheme.precoverage (@Flat : MorphismProperty Scheme.{u})) :=
+        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ∧
+        ∀ j, AlgebraicGeometry.IsOpenImmersion (φ.h₀ j) := by
+  have hmem : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
+      𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T := h𝒰
+  let 𝒰' : T.Cover (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})) :=
     { toPreZeroHypercover := 𝒰, mem₀ := hmem.2 }
-  have hqc : QuasiCompactCover 𝒰'.toPreZeroHypercover :=
-    Scheme.presieve₀_mem_qcPrecoverage_iff.mp hmem.1
+  have hqc : AlgebraicGeometry.QuasiCompactCover 𝒰'.toPreZeroHypercover :=
+    AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hmem.1
   have hrl : MorphismProperty.RespectsLeft
-      (@Flat : MorphismProperty Scheme.{u}) @IsOpenImmersion :=
-    (inferInstance : MorphismProperty.Respects (@Flat.{u}) @IsOpenImmersion).toRespectsLeft
-  obtain ⟨𝒱, φ, hfin, hopen⟩ := QuasiCompactCover.exists_hom 𝒰'
+      (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) @AlgebraicGeometry.IsOpenImmersion :=
+    (inferInstance : MorphismProperty.Respects (@AlgebraicGeometry.Flat.{u}) @AlgebraicGeometry.IsOpenImmersion).toRespectsLeft
+  obtain ⟨𝒱, φ, hfin, hopen⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom 𝒰'
   exact ⟨𝒱, φ, hfin, presieve₀_mem_fpqcPrecoverage_of_finite_affineCover 𝒱, hopen⟩
 
 /-- The refinement of an fpqc covering of an affine scheme, indexed by `Fin n`. -/
 private theorem exists_fin_affineCover_flat_hom
-    {T : Scheme.{u}} [IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage T) :
-    ∃ (n : ℕ) (𝒱 : T.AffineCover.{0} (@Flat : MorphismProperty Scheme.{u}))
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
+    ∃ (n : ℕ) (𝒱 : T.AffineCover.{0} (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (φ : 𝒱.cover.toPreZeroHypercover.Hom 𝒰),
       𝒱.I₀ = Fin n ∧
-        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ Scheme.fpqcPrecoverage T ∧
-        ∀ j, IsOpenImmersion (φ.h₀ j) := by
+        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ∧
+        ∀ j, AlgebraicGeometry.IsOpenImmersion (φ.h₀ j) := by
   classical
   obtain ⟨𝒱, φ, hfin, -, hopen⟩ :=
     exists_finite_affineCover_flat_hom 𝒰 h𝒰
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin 𝒱.I₀
-  let 𝒲 : T.AffineCover.{0} (@Flat : MorphismProperty Scheme.{u}) := 𝒱.reindex e.symm
+  let 𝒲 : T.AffineCover.{0} (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) := (AlgebraicGeometry.Scheme.AffineCover.reindex 𝒱 e.symm)
   have h𝒲 : Finite 𝒲.I₀ := inferInstanceAs (Finite (Fin n))
   refine ⟨n, 𝒲,
     { s₀ j := φ.s₀ (e.symm j)
@@ -160,11 +162,11 @@ private theorem exists_fin_affineCover_flat_hom
 covering: a finite jointly surjective family of flat morphisms from affine schemes, again an
 fpqc covering, whose members are affine open subschemes of members of the given covering. -/
 @[stacks 022E]
-public theorem exists_finite_affineCover_flat_refinement {T : Scheme.{u}} [IsAffine T]
-    (U : PreZeroHypercover.{v} T) (hU : U.presieve₀ ∈ Scheme.fpqcPrecoverage T) :
-    ∃ (V : T.AffineCover.{0} (@Flat.{u})) (refinement : V.cover.toPreZeroHypercover.Hom U),
-      Finite V.I₀ ∧ V.cover.presieve₀ ∈ Scheme.fpqcPrecoverage T ∧
-        ∀ j, IsOpenImmersion (refinement.h₀ j) := by
+public theorem exists_finite_affineCover_flat_refinement {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T]
+    (U : PreZeroHypercover.{v} T) (hU : U.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
+    ∃ (V : T.AffineCover.{0} (@AlgebraicGeometry.Flat.{u})) (refinement : V.cover.toPreZeroHypercover.Hom U),
+      Finite V.I₀ ∧ V.cover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ∧
+        ∀ j, AlgebraicGeometry.IsOpenImmersion (refinement.h₀ j) := by
   obtain ⟨n, V, φ, hV, hmem, hopen⟩ := exists_fin_affineCover_flat_hom U hU
   exact ⟨V, φ, hV ▸ inferInstanceAs (Finite (Fin n)), hmem, hopen⟩
 
@@ -177,13 +179,13 @@ This is the form of Stacks 022E with the refining family indexed by an arbitrary
 `AlgebraicGeometry.exists_fin_affineCover_flat_hom_of_mem_fpqcPrecoverage` the form indexed by
 `Fin n`. -/
 public theorem exists_finite_affineCover_flat_hom_of_mem_fpqcPrecoverage
-    {T : Scheme.{u}} [IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage T) :
-    ∃ (𝒱 : T.AffineCover.{v} (@Flat : MorphismProperty Scheme.{u}))
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
+    ∃ (𝒱 : T.AffineCover.{v} (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (φ : 𝒱.cover.toPreZeroHypercover.Hom 𝒰),
       Finite 𝒱.I₀ ∧
-        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ Scheme.fpqcPrecoverage T ∧
-        ∀ j, IsOpenImmersion (φ.h₀ j) :=
+        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ∧
+        ∀ j, AlgebraicGeometry.IsOpenImmersion (φ.h₀ j) :=
   exists_finite_affineCover_flat_hom 𝒰 h𝒰
 
 /-- An fpqc covering `𝒰` of an affine scheme `T` is refined by a standard fpqc covering
@@ -195,51 +197,52 @@ This is the form of Stacks 022E with the refining family indexed by `Fin n`, as 
 `AlgebraicGeometry.exists_finite_affineCover_flat_refinement` is the form carrying the
 attribute. -/
 public theorem exists_fin_affineCover_flat_hom_of_mem_fpqcPrecoverage
-    {T : Scheme.{u}} [IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
-    (h𝒰 : 𝒰.presieve₀ ∈ Scheme.fpqcPrecoverage T) :
-    ∃ (n : ℕ) (𝒱 : T.AffineCover.{0} (@Flat : MorphismProperty Scheme.{u}))
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (𝒰 : PreZeroHypercover.{v} T)
+    (h𝒰 : 𝒰.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T) :
+    ∃ (n : ℕ) (𝒱 : T.AffineCover.{0} (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       (φ : 𝒱.cover.toPreZeroHypercover.Hom 𝒰),
       𝒱.I₀ = Fin n ∧
-        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ Scheme.fpqcPrecoverage T ∧
-        ∀ j, IsOpenImmersion (φ.h₀ j) :=
+        𝒱.cover.toPreZeroHypercover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ∧
+        ∀ j, AlgebraicGeometry.IsOpenImmersion (φ.h₀ j) :=
   exists_fin_affineCover_flat_hom 𝒰 h𝒰
 
 /-- **Stacks 022E over an affine open.** Above any affine open of the target, an fpqc covering of
 an arbitrary scheme restricts to a covering which admits a standard fpqc refinement. -/
-public theorem exists_finite_affineCover_flat_refinement_over_affineOpen {S : Scheme.{u}}
-    (U : PreZeroHypercover.{v} S) (hU : U.presieve₀ ∈ Scheme.fpqcPrecoverage S)
+public theorem exists_finite_affineCover_flat_refinement_over_affineOpen {S : AlgebraicGeometry.Scheme.{u}}
+    (U : PreZeroHypercover.{v} S) (hU : U.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S)
     (V : S.affineOpens) :
-    ∃ (W : (V.val.toScheme).AffineCover.{0} (@Flat.{u}))
+    ∃ (W : (V.val.toScheme).AffineCover.{0} (@AlgebraicGeometry.Flat.{u}))
       (refinement : W.cover.toPreZeroHypercover.Hom (U.pullback₁ V.val.ι)),
-      Finite W.I₀ ∧ W.cover.presieve₀ ∈ Scheme.fpqcPrecoverage V.val.toScheme ∧
-        ∀ j, IsOpenImmersion (refinement.h₀ j) := by
-  have : IsAffine (V.val.toScheme) := V.property
+      Finite W.I₀ ∧ W.cover.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage V.val.toScheme ∧
+        ∀ j, AlgebraicGeometry.IsOpenImmersion (refinement.h₀ j) := by
+  have : AlgebraicGeometry.IsAffine (V.val.toScheme) := V.property
   exact exists_finite_affineCover_flat_refinement (U.pullback₁ V.val.ι)
-    ((⟨U, hU⟩ : Scheme.fpqcPrecoverage.ZeroHypercover S).pullback₁ V.val.ι).mem₀
+    ((⟨U, hU⟩ : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover S).pullback₁ V.val.ι).mem₀
 
 /-- **Stacks 022E, as a characterization.** A family of morphisms of schemes is an fpqc covering
 if and only if its members are flat and, after base change to any affine scheme, it admits a
 refinement by a standard fpqc covering.  The forward implication is Stacks 022E applied to the
 base-changed family, the converse is
 `AlgebraicGeometry.presieve₀_mem_fpqcPrecoverage_of_affine_refinements`. -/
-public theorem presieve₀_mem_fpqcPrecoverage_iff_affine_refinements {T : Scheme.{u}}
+public theorem presieve₀_mem_fpqcPrecoverage_iff_affine_refinements {T : AlgebraicGeometry.Scheme.{u}}
     (U : PreZeroHypercover.{v} T) :
-    U.presieve₀ ∈ Scheme.fpqcPrecoverage T ↔
-      ((∀ i, Flat (U.f i)) ∧
-        ∀ {Z : Scheme.{u}} [IsAffine Z] (h : Z ⟶ T),
-          ∃ V : Z.AffineCover.{0} (@Flat.{u}), Finite V.I₀ ∧
+    U.presieve₀ ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage T ↔
+      ((∀ i, AlgebraicGeometry.Flat (U.f i)) ∧
+        ∀ {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z] (h : Z ⟶ T),
+          ∃ V : Z.AffineCover.{0} (@AlgebraicGeometry.Flat.{u}), Finite V.I₀ ∧
             Nonempty (V.cover.toPreZeroHypercover.Hom (U.pullback₂ h))) := by
   refine ⟨fun hU ↦ ?_, fun ⟨hflat, hrefine⟩ ↦
     presieve₀_mem_fpqcPrecoverage_of_affine_refinements U hflat hrefine⟩
-  have hU' : U.presieve₀ ∈ Scheme.qcPrecoverage T ∧
-      U.presieve₀ ∈ Scheme.precoverage (@Flat.{u}) T := hU
-  refine ⟨fun i ↦ (Scheme.presieve₀_mem_precoverage_iff U).mp hU'.2 |>.2 i,
+  have hU' : U.presieve₀ ∈ AlgebraicGeometry.Scheme.qcPrecoverage T ∧
+      U.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat.{u}) T := hU
+  refine ⟨fun i ↦ (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff U).mp hU'.2 |>.2 i,
     fun {Z} _ h ↦ ?_⟩
   obtain ⟨V, refinement, hfin, -, -⟩ :=
     exists_finite_affineCover_flat_refinement (U.pullback₂ h)
-      ((⟨U, hU⟩ : Scheme.fpqcPrecoverage.ZeroHypercover T).pullback₂ h).mem₀
+      ((⟨U, hU⟩ : AlgebraicGeometry.Scheme.fpqcPrecoverage.ZeroHypercover T).pullback₂ h).mem₀
   exact ⟨V, hfin, ⟨refinement⟩⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

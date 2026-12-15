@@ -49,15 +49,17 @@ flat descent, and each half carries its own tag already.
 * [Stacks Project, Tag 08AH](https://stacks.math.columbia.edu/tag/08AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 
 /-- **Freeness of rank one descends from the geometric stalk to the Zariski stalk of the
@@ -72,7 +74,7 @@ faithfully flat and `𝒪_{X, x̄}` is a local ring, so this is faithfully flat 
 freeness of rank one. -/
 theorem nonempty_linearEquiv_chartZariskiModuleStalk_of_geometricModuleStalk
     {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
-    (F : Modules.{u, u} B S hS X hX) [F.IsQuasicoherentOnSite]
+    (F : Modules.{u, u} B S hS X hX) [(SheafOfModules.IsQuasicoherentOnSite F)]
     (e : ↥(geometricModuleStalk B S hS ⟨X, hX⟩ x F) ≃ₗ[↥(etaleLocalRing B S hS X x)]
       ↥(etaleLocalRing B S hS X x)) :
     Nonempty (↥(chartZariskiModuleStalk B S hS X hX V F) ≃ₗ[↥(chartLocalRing B S hS X V)]
@@ -90,3 +92,4 @@ theorem nonempty_linearEquiv_chartZariskiModuleStalk_of_geometricModuleStalk
 end AlgebraicGeometry.Space
 
 end
+end Stacks

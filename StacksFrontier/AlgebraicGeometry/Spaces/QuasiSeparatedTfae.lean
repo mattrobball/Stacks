@@ -54,42 +54,45 @@ six conditions characterising quasi-separated morphisms of algebraic spaces.
 * [Stacks Project, Tag 03KM](https://stacks.math.columbia.edu/tag/03KM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Quasi-compactness of a morphism of schemes is Zariski local on the base. -/
 private theorem isZariskiLocalAtTarget_quasiCompact :
-    IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u}) :=
-  MorphismProperty.IsLocalAtTarget.of_le Scheme.zariskiPrecoverage_le_fppfPrecoverage
+    AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.QuasiCompact.{u}) :=
+  MorphismProperty.IsLocalAtTarget.of_le AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage
 
 /-- Quasi-compactness of a morphism of schemes is Zariski local on the base. -/
 alias isZariskiLocalAtTarget_quasiCompact' := isZariskiLocalAtTarget_quasiCompact
 
 /-- A morphism from a quasi-compact scheme to an affine scheme is quasi-compact. -/
-theorem quasiCompact_of_compactSpace_of_isAffine {W T : Scheme.{u}} (q : W ⟶ T)
-    (hT : IsAffine T) (hW : CompactSpace W) : QuasiCompact q := by
-  rw [quasiCompact_iff_forall_isAffineOpen]
+theorem quasiCompact_of_compactSpace_of_isAffine {W T : AlgebraicGeometry.Scheme.{u}} (q : W ⟶ T)
+    (hT : AlgebraicGeometry.IsAffine T) (hW : CompactSpace W) : AlgebraicGeometry.QuasiCompact q := by
+  rw [AlgebraicGeometry.quasiCompact_iff_forall_isAffineOpen]
   intro U hU
-  obtain ⟨s, hs, hUs⟩ := (isCompact_and_isOpen_iff_finite_and_eq_biUnion_basicOpen
+  obtain ⟨s, hs, hUs⟩ := (AlgebraicGeometry.isCompact_and_isOpen_iff_finite_and_eq_biUnion_basicOpen
     (X := T) (U := (U : Set T))).1 ⟨hU.isCompact, U.is_open'⟩
   have hpre : (q ⁻¹ᵁ U : Set W) = ⋃ i ∈ s, (W.basicOpen (q.appTop i) : Set W) := by
-    simp only [Scheme.Hom.coe_preimage, hUs, Set.preimage_iUnion₂,
-      ← Scheme.preimage_basicOpen_top]
+    simp only [AlgebraicGeometry.Scheme.Hom.coe_preimage, hUs, Set.preimage_iUnion₂,
+      ← AlgebraicGeometry.Scheme.preimage_basicOpen_top]
   rw [hpre]
-  exact hs.isCompact_biUnion fun i _ ↦ isCompact_basicOpen _ isCompact_univ _
+  exact hs.isCompact_biUnion fun i _ ↦ AlgebraicGeometry.isCompact_basicOpen _ isCompact_univ _
 
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SeparationLocal
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-! ### The bridge between the two readings of quasi-compactness of the relative diagonal -/
@@ -100,10 +103,10 @@ theorem compactSpace_of_isQuasiCompactSpace_yoneda_obj {U : BigFppfOver B S hS}
     CompactSpace ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨V, a, hV, hsurj, -⟩ := h
   obtain ⟨m, rfl⟩ := (yoneda (C := BigFppfOver B S hS)).map_surjective a
-  have hs : Surjective ((BigFppfOver.toScheme B S hS).map m) :=
+  have hs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map m) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ m).1 hsurj
   exact Function.Surjective.compactSpace
-    (Scheme.Hom.continuous ((BigFppfOver.toScheme B S hS).map m)) hs.surj
+    (AlgebraicGeometry.Scheme.Hom.continuous ((BigFppfOver.toScheme B S hS).map m)) hs.surj
 
 /-- The relative diagonal of a base change of a morphism with algebraic source is
 representable. -/
@@ -136,13 +139,13 @@ theorem compactSpace_pullback_diagonal_of_isQuasiSeparated_pullbackSnd {f : X �
 quasi-separated, then the relative diagonal of `f` is quasi-compact after every represented base
 change. -/
 theorem diagonalProp_quasiCompact_of_affine (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
-    (H : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (H : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (g : yoneda.obj T ⟶ Y), IsQuasiSeparated B S hS (pullback.snd f g)) :
     DiagonalProp B S hS (@AlgebraicGeometry.QuasiCompact.{u}) f := by
   have := isZariskiLocalAtTarget_quasiCompact.{u}
   have hu := relativelyRepresentable_diagonal B S hS hX f
   refine presheaf_of_affine B S hS hu fun a ha k ↦ ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj a) := ha
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) := ha
   exact quasiCompact_of_compactSpace_of_isAffine _ ha
     (compactSpace_pullback_diagonal_of_isQuasiSeparated_pullbackSnd B S hS hu
       (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) k (H a ha _))
@@ -155,7 +158,7 @@ theorem diagonalProp_quasiCompact_of_isQuasiSeparated {f : X ⟶ Y}
     DiagonalProp B S hS (@AlgebraicGeometry.QuasiCompact.{u}) f := by
   have := isZariskiLocalAtTarget_quasiCompact.{u}
   refine presheaf_of_affine B S hS hu fun a ha k ↦ ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj a) := ha
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a) := ha
   exact quasiCompact_of_compactSpace_of_isAffine _ ha
     (compactSpace_pullback_diagonal_of_isQuasiSeparated_pullbackSnd B S hS hu
       (isQuasiCompactSpace_yoneda_obj B S hS inferInstance) k
@@ -201,7 +204,7 @@ theorem isQuasiSeparated_iff_diagonalProp_quasiCompact {f : X ⟶ Y}
 /-- A morphism of presheaves with algebraic source is quasi-separated if its base change along
 every object of the site with affine underlying scheme is. -/
 theorem isQuasiSeparated_of_affine (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
-    (H : ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (H : ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ (g : yoneda.obj T ⟶ Y), IsQuasiSeparated B S hS (pullback.snd f g)) :
     IsQuasiSeparated B S hS f :=
   isQuasiSeparated_of_diagonalProp_quasiCompact B S hS
@@ -211,7 +214,7 @@ theorem isQuasiSeparated_of_affine (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y
 change along every object of the site with affine underlying scheme is. -/
 theorem isQuasiSeparated_iff_affine (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) :
     IsQuasiSeparated B S hS f ↔
-      ∀ (T : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+      ∀ (T : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
         ∀ (g : yoneda.obj T ⟶ Y), IsQuasiSeparated B S hS (pullback.snd f g) :=
   ⟨fun h _ _ g ↦ isQuasiSeparated_pullbackSnd B S hS g h,
     isQuasiSeparated_of_affine B S hS hX⟩
@@ -221,10 +224,10 @@ surjective étale scheme chart of the target is. -/
 theorem isQuasiSeparated_of_etaleChart (hX : IsAlgebraicSpace B S hS X) {f : X ⟶ Y}
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) g)
     (h : IsQuasiSeparated B S hS (pullback.snd f g)) :
     IsQuasiSeparated B S hS f :=
@@ -240,10 +243,10 @@ theorem isQuasiSeparated_iff_exists_etaleChart (hX : IsAlgebraicSpace B S hS X)
     IsQuasiSeparated B S hS f ↔
       ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsQuasiSeparated B S hS (pullback.snd f g) :=
   ⟨isQuasiSeparated_exists_etaleChart B S hS hY,
@@ -281,20 +284,20 @@ product over the terminal scheme `Spec ℤ`, through the relocalization functor
 of `S`. -/
 private abbrev quasiCompactProp : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS))
 
 /-- Quasi-compact morphisms of schemes are stable under composition. -/
 @[ega "IV 1.1.2"]
 private instance isStableUnderComposition_quasiCompact :
     MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toIsStableUnderComposition
 
 /-- Isomorphisms of schemes are quasi-compact. -/
 private instance containsIdentities_quasiCompact :
     MorphismProperty.ContainsIdentities
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   MorphismProperty.IsMultiplicative.toContainsIdentities
 
 /-- Quasi-compactness of a morphism of schemes respects isomorphisms. -/
@@ -306,28 +309,28 @@ private instance respectsIso_quasiCompact :
 @[ega "I 6.6.4" "(iii)"]
 private instance isStableUnderBaseChange_inverseImage_quasiCompact :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderBaseChange :=
   BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
 
 /-- Quasi-compactness of a morphism of the site contains the identities. -/
 private instance containsIdentities_inverseImage_quasiCompact :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).ContainsIdentities :=
   MorphismProperty.ContainsIdentities.inverseImage _
 
 /-- Quasi-compactness of a morphism of the site is stable under composition. -/
 private instance isStableUnderComposition_inverseImage_quasiCompact :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.inverseImage _
 
 /-- Quasi-compactness of a morphism of the site is multiplicative. -/
 private instance isMultiplicative_inverseImage_quasiCompact :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).IsMultiplicative := ⟨⟩
 
 /-- The representable quasi-compactness property is stable under base change. -/
@@ -384,11 +387,11 @@ theorem diagonalProp_quasiCompact_yoneda_map_iff {a b : BigFppfOver B S hS} (m :
       _root_.AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map m) := by
   have hyoneda : DiagonalProp B S hS (@AlgebraicGeometry.QuasiCompact.{u}) (yoneda.map m) ↔
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map (pullback.diagonal m)) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf _
       (PreservesPullback.iso (yoneda (C := BigFppfOver B S hS)) m m).hom,
       map_pullback_diagonal]
@@ -396,11 +399,11 @@ theorem diagonalProp_quasiCompact_yoneda_map_iff {a b : BigFppfOver B S hS} (m :
         ((BigFppfOver.toScheme B S hS).map (pullback.diagonal m)) ↔
       _root_.AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map m) := by
     rw [← MorphismProperty.cancel_right_of_respectsIso
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u}) _
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) _
       (PreservesPullback.iso (BigFppfOver.toScheme B S hS) m m).hom,
       map_pullback_diagonal, _root_.AlgebraicGeometry.quasiSeparated_iff]
   exact hyoneda.trans ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+    (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (pullback.diagonal m)).trans hscheme)
 
 /-- A represented morphism is quasi-separated exactly when the underlying morphism of schemes
@@ -415,7 +418,7 @@ theorem isQuasiSeparated_yoneda_map_iff {a b : BigFppfOver B S hS} (m : a ⟶ b)
 /-- A morphism of the site out of an object with affine underlying scheme has quasi-compact
 relative diagonal after every represented base change. -/
 theorem diagonalProp_quasiCompact_yoneda_map_of_isAffine {a b : BigFppfOver B S hS} (m : a ⟶ b)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a)) :
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a)) :
     DiagonalProp B S hS (@AlgebraicGeometry.QuasiCompact.{u}) (yoneda.map m) :=
   (diagonalProp_quasiCompact_yoneda_map_iff B S hS m).2 <|
     have := ha
@@ -423,43 +426,43 @@ theorem diagonalProp_quasiCompact_yoneda_map_of_isAffine {a b : BigFppfOver B S 
 
 section Relocalize
 
-variable {S' : Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
+variable {S' : AlgebraicGeometry.Scheme.{u}} (hS' : B.Contains S') (k : B.obj hS ⟶ B.obj hS')
 
 /-- A quasi-compact morphism of the site stays quasi-compact after relocalization to a larger
 base. -/
 theorem presheafQuasiCompact_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf
-        ((OverShriek.relocalizePresheafFunctor k).map p) :=
-  OverShriek.presheaf_map_relocalize _ (fun _ hk ↦ hk) h
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) :=
+  CategoryTheory.OverShriek.presheaf_map_relocalize _ (fun _ hk ↦ hk) h
 
 /-- A representable morphism which becomes quasi-compact after relocalization is
 quasi-compact. -/
 theorem presheafQuasiCompact_of_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (hrep : yoneda.relativelyRepresentable p)
     (h : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S' hS')).presheaf
-        ((OverShriek.relocalizePresheafFunctor k).map p)) :
+        ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) :
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.QuasiCompact.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf p :=
-  OverShriek.presheaf_of_presheaf_map_relocalize _ (fun _ hk ↦ hk) hrep h
+  CategoryTheory.OverShriek.presheaf_of_presheaf_map_relocalize _ (fun _ hk ↦ hk) hrep h
 
 /-- A morphism with quasi-compact relative diagonal keeps it after relocalization to a larger
 base. -/
 theorem diagonalProp_quasiCompact_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {p : F ⟶ G}
     (h : DiagonalProp B S hS (@AlgebraicGeometry.QuasiCompact.{u}) p) :
     DiagonalProp B S' hS' (@AlgebraicGeometry.QuasiCompact.{u})
-      ((OverShriek.relocalizePresheafFunctor k).map p) := by
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p) := by
   have h1 := presheafQuasiCompact_relocalize B S hS hS' k (p := pullback.diagonal p) h
   change quasiCompactProp B S' hS'
-    (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map p))
-  rw [← OverShriek.relocalize_map_diagonal]
+    (pullback.diagonal ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p))
+  rw [← CategoryTheory.OverShriek.relocalize_map_diagonal]
   exact MorphismProperty.RespectsIso.postcomp (quasiCompactProp B S' hS') _ _ h1
 
 /-- A morphism with representable relative diagonal whose relocalization has quasi-compact
@@ -467,11 +470,11 @@ relative diagonal has one itself. -/
 theorem diagonalProp_quasiCompact_of_relocalize {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {p : F ⟶ G} (hrep : yoneda.relativelyRepresentable (pullback.diagonal p))
     (h : DiagonalProp B S' hS' (@AlgebraicGeometry.QuasiCompact.{u})
-      ((OverShriek.relocalizePresheafFunctor k).map p)) :
+      ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) :
     DiagonalProp B S hS (@AlgebraicGeometry.QuasiCompact.{u}) p := by
   have h1 : quasiCompactProp B S' hS'
-      (pullback.diagonal ((OverShriek.relocalizePresheafFunctor k).map p)) := h
-  rw [← OverShriek.relocalize_map_diagonal] at h1
+      (pullback.diagonal ((CategoryTheory.OverShriek.relocalizePresheafFunctor k).map p)) := h
+  rw [← CategoryTheory.OverShriek.relocalize_map_diagonal] at h1
   exact presheafQuasiCompact_of_relocalize B S hS hS' k hrep
     ((MorphismProperty.cancel_right_of_respectsIso
       (quasiCompactProp B S' hS') _ _).1 h1)
@@ -480,7 +483,7 @@ end Relocalize
 
 section Absolute
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- For an affine test object `T` of the big fppf site of `S` and `g : h_T ⟶ Y`, the base change
 `X ×_Y h_T ⟶ h_T` of `f` is quasi-separated over `S` exactly when the algebraic space
@@ -488,33 +491,33 @@ variable (hZ : B.Contains (⊤_ Scheme.{u}))
 @[sga "4 VIII 5.1" "partial"]
 theorem isQuasiSeparated_pullbackSnd_iff_isAbsolutelyQuasiSeparated
     (hX : IsAlgebraicSpace B S hS X) (f : X ⟶ Y) (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : yoneda.obj T ⟶ Y) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) (g : yoneda.obj T ⟶ Y) :
     IsQuasiSeparated B S hS (pullback.snd f g) ↔
       IsAbsolutelyQuasiSeparated B S hS hZ (pullback f g) := by
   have hterm : IsTerminal (Over.mk (𝟙 (B.obj hZ))) := Over.mkIdTerminal
-  have haffT : IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) hZ).obj
+  have haffT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ).obj
       ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T)) := hT
-  have hm : DiagonalProp B (⊤_ Scheme.{u}) hZ (@AlgebraicGeometry.QuasiCompact.{u})
+  have hm : DiagonalProp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (@AlgebraicGeometry.QuasiCompact.{u})
       (yoneda.map (hterm.from
         ((Over.map (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).obj T))) :=
-    diagonalProp_quasiCompact_yoneda_map_of_isAffine B (⊤_ Scheme.{u}) hZ _ haffT
-  have hiso := (OverShriek.relocalizeYonedaIso
+    diagonalProp_quasiCompact_yoneda_map_of_isAffine B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ haffT
+  have hiso := (CategoryTheory.OverShriek.relocalizeYonedaIso
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ)).app T
   have hterm' :=
-    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B (⊤_ Scheme.{u}) hZ)) _ hterm
+    IsTerminal.isTerminalObj (yoneda (C := BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)) _ hterm
   have hrep : yoneda.relativelyRepresentable (pullback.diagonal (pullback.snd f g)) :=
     relativelyRepresentable_diagonal_pullbackSnd B S hS hX f g
   rw [isQuasiSeparated_iff_diagonalProp_quasiCompact B S hS hrep]
   refine ⟨fun h ↦ ?_, fun h ↦ diagonalProp_quasiCompact_of_relocalize B S hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) hrep
-    (diagonalProp_quasiCompact_of_isQuasiSeparatedOver B (⊤_ Scheme.{u}) hZ h _)⟩
+    (diagonalProp_quasiCompact_of_isQuasiSeparatedOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ h _)⟩
   have h1 := diagonalProp_quasiCompact_relocalize B S hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) h
   exact (isQuasiSeparatedOver_iff_diagonalProp_quasiCompact_of_isTerminal
-    B (⊤_ Scheme.{u}) hZ hterm' _).2
-    (diagonalProp_quasiCompact_comp B (⊤_ Scheme.{u}) hZ _ _
-      (diagonalProp_quasiCompact_comp B (⊤_ Scheme.{u}) hZ _ _ h1
-        (diagonalProp_quasiCompact_of_isIso B (⊤_ Scheme.{u}) hZ hiso.hom)) hm)
+    B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hterm' _).2
+    (diagonalProp_quasiCompact_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _
+      (diagonalProp_quasiCompact_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ _ _ h1
+        (diagonalProp_quasiCompact_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hiso.hom)) hm)
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces over a
 scheme `S` the following six conditions are equivalent: `f` is quasi-separated; the base change of
@@ -532,17 +535,17 @@ theorem isQuasiSeparated_tfae (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraic
       (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
         IsQuasiSeparated B S hS (pullback.snd f g)),
       (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
           IsQuasiSeparated B S hS (pullback.snd f g)),
       (∀ (T : BigFppfOver B S hS) (g : yoneda.obj T ⟶ Y),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
           IsAbsolutelyQuasiSeparated B S hS hZ (pullback f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsQuasiSeparated B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor Y),
@@ -571,3 +574,4 @@ end Absolute
 end AlgebraicGeometry.Space
 
 end
+end Stacks

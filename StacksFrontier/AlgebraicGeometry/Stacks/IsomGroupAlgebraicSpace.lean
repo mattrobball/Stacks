@@ -29,9 +29,10 @@ structure `AlgebraicGeometry.Stack.isomSpaceOverGrpObj`. It asserts that
 * [Stacks Project, Tag 04YP](https://stacks.math.columbia.edu/tag/04YP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CartesianMonoidalCategory MonoidalCategory MonObj
 
 universe u w
@@ -48,7 +49,7 @@ over `T`, and its multiplication is composition of local automorphisms
 @[stacks 04YP "part (1): Isom(y, y) is a group algebraic space over T"]
 theorem isomSpaceOver_isGroupAlgebraicSpace (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (U : BigFppfOver B S hS) (y : 𝒳.val.p.Fiber U) :
     letI : GrpObj (isomSpaceOver B S hS 𝒳 U y y) := isomSpaceOverGrpObj B S hS 𝒳 U y
@@ -71,3 +72,4 @@ theorem isomSpaceOver_isGroupAlgebraicSpace (B : BigFppfSite.{u})
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

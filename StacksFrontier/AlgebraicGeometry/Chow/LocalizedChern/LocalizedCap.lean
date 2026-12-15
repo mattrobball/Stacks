@@ -151,8 +151,8 @@ theorem BivariantClass.capVanishesOver_of_disjoint (c : BivariantClass C G sW sX
   intro T T₀ g _ e _ m hm sT₀ _ he k γ
   have hs : (e ≫ g) ≫ sX = sT₀ := by rw [Category.assoc, he]
   subst hs
-  have : IsEmpty ↥(pullback f (e ≫ g)) := by
-    refine ⟨fun (w : ↥(pullback f (e ≫ g))) ↦
+  have : IsEmpty ↥(Limits.pullback f (e ≫ g)) := by
+    refine ⟨fun (w : ↥(Limits.pullback f (e ≫ g))) ↦
       Set.disjoint_left.1 hz ⟨m (pullback.snd f (e ≫ g) w), ?_⟩ ⟨pullback.fst f (e ≫ g) w, rfl⟩⟩
     rw [← Scheme.Hom.comp_apply, hm, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
       pullback.condition]

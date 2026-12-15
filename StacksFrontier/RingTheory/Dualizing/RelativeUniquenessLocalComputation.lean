@@ -50,9 +50,10 @@ pseudo-coherent `P` whose derived fibre at every maximal ideal is `κ(m)` in deg
 * [Stacks Project, Tag 068V](https://stacks.math.columbia.edu/tag/068V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedTensor CochainComplex.DerivedExtensionScalars
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -330,3 +331,4 @@ end FixedObject
 end Dualizing
 
 end
+end Stacks

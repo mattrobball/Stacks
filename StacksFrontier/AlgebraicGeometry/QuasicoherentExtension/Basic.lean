@@ -78,8 +78,8 @@ acyclic for a left exact functor. -/
 private lemma rightAcyclic_of_isZero_rightDerived {C D : Type*} [Category* C] [Category* D]
     [Abelian C] [Abelian D] [HasDerivedCategory C] [HasDerivedCategory D]
     [EnoughInjectives C] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] (A : C)
-    (h : ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj A)) : F.rightAcyclic A := by
-  refine ((F.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus A).2 inferInstance).2 ?_
+    (h : ∀ n : ℕ, 0 < n → IsZero ((F.rightDerived n).obj A)) : (CategoryTheory.Functor.rightAcyclic F A) := by
+  refine (((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F A)).2 inferInstance).2 ?_
   intro i hi
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hi.le
   exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff F
@@ -88,7 +88,7 @@ private lemma rightAcyclic_of_isZero_rightDerived {C D : Type*} [Category* C] [C
 /-- A quasi-coherent module on an affine scheme is right acyclic for the global sections
 functor. -/
 private lemma rightAcyclic_moduleGlobalSections (X : Scheme.{u}) [IsAffine X] (F : X.Modules)
-    [F.IsQuasicoherent] : (AlgebraicGeometry.moduleGlobalSections X).rightAcyclic F := by
+    [F.IsQuasicoherent] : (CategoryTheory.Functor.rightAcyclic (AlgebraicGeometry.moduleGlobalSections X) F) := by
   have : EnoughInjectives (X.Modules) := IsGrothendieckAbelian.enoughInjectives
   refine rightAcyclic_of_isZero_rightDerived (AlgebraicGeometry.moduleGlobalSections X) F
     fun n hn ↦ ?_
@@ -106,7 +106,7 @@ private lemma shortExact_map_moduleGlobalSections (X : Scheme.{u}) [IsAffine X]
     [S.X₁.IsQuasicoherent] [S.X₃.IsQuasicoherent] :
     (S.map (AlgebraicGeometry.moduleGlobalSections X)).ShortExact := by
   have : EnoughInjectives (X.Modules) := IsGrothendieckAbelian.enoughInjectives
-  exact ((Functor.rightAcyclic_and_shortExact_map_of_shortExact
+  exact ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact
       (AlgebraicGeometry.moduleGlobalSections X) S hS).1
     (rightAcyclic_moduleGlobalSections X S.X₁) (rightAcyclic_moduleGlobalSections X S.X₃)).2
 

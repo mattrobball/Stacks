@@ -28,6 +28,7 @@ argument on the complexes `U ↦ Hom^•(K|_U, L|_U)` consumes them:
 * [Stacks Project, Tag 0D66](https://stacks.math.columbia.edu/tag/0D66)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe v u
@@ -35,8 +36,9 @@ universe v u
 open CategoryTheory DerivedCategory
 
 namespace CochainComplex.IsKInjective
+open scoped _root_.CochainComplex _root_.CochainComplex.IsKInjective
 
-open HomComplex
+open _root_.CochainComplex.HomComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory C]
 
@@ -46,7 +48,7 @@ theorem Qh_map_quotient_map_surjective {K L : CochainComplex C ℤ} [L.IsKInject
     (φ : Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K) ⟶
       Qh.obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L)) :
     ∃ f : K ⟶ L, Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map f) = φ := by
-  obtain ⟨g, rfl⟩ := (Qh_map_bijective _ L).surjective φ
+  obtain ⟨g, rfl⟩ := (CochainComplex.IsKInjective.Qh_map_bijective _ L).surjective φ
   obtain ⟨f, rfl⟩ := (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map_surjective g
   exact ⟨f, rfl⟩
 
@@ -57,7 +59,7 @@ theorem Qh_map_quotient_map_homOf_eq_iff {K L : CochainComplex C ℤ} [L.IsKInje
     Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map (Cocycle.homOf z)) =
         Qh.map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map (Cocycle.homOf z')) ↔
       ∃ c : Cochain K L (-1), δ (-1) 0 c = (z : Cochain K L 0) - z' := by
-  rw [(Qh_map_bijective _ L).injective.eq_iff]
+  rw [(CochainComplex.IsKInjective.Qh_map_bijective _ L).injective.eq_iff]
   constructor
   · intro h
     obtain ⟨c, hc⟩ := Cochain.equivHomotopy _ _ (HomotopyCategory.homotopyOfEq _ _ h)
@@ -79,7 +81,7 @@ theorem exists_δ_eq_of_subsingleton {K L : CochainComplex C ℤ} [L.IsKInjectiv
   let e' : Qh.obj (q.obj (L⟦(-1 : ℤ)⟧)) ≅ (Qh.obj (q.obj L))⟦(-1 : ℤ)⟧ :=
     Qh.mapIso ((q.commShiftIso (-1 : ℤ)).app L) ≪≫ (Qh.commShiftIso (-1 : ℤ)).app (q.obj L)
   have hsub : Subsingleton (q.obj K ⟶ q.obj (L⟦(-1 : ℤ)⟧)) :=
-    ⟨fun a b => (Qh_map_bijective _ (L⟦(-1 : ℤ)⟧)).injective
+    ⟨fun a b => (CochainComplex.IsKInjective.Qh_map_bijective _ (L⟦(-1 : ℤ)⟧)).injective
       ((cancel_mono e'.hom).1 (h.elim _ _))⟩
   let z' : Cocycle K L (-1) := Cocycle.mk z 0 (by simp) hz
   have h0 : CohomologyClass.toHom (CohomologyClass.mk z') = 0 := hsub.elim _ _
@@ -88,3 +90,4 @@ theorem exists_δ_eq_of_subsingleton {K L : CochainComplex C ℤ} [L.IsKInjectiv
 end CochainComplex.IsKInjective
 
 end
+end Stacks

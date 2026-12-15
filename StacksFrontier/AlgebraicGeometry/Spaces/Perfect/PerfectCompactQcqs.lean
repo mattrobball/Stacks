@@ -48,6 +48,7 @@ the internal Hom.
 * [Stacks Project, Tag 09IY](https://stacks.math.columbia.edu/tag/09IY)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
@@ -61,32 +62,33 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **Perfect objects of a represented affine algebraic space are compact in `D_QCoh`.** Their
 derived sections are perfect, hence compact, objects of `D(R)` (Stacks 07LT), and `D(R)` is
 equivalent to `D_QCoh(𝒪_U)` through the adjunction `Φ ⊣ RΓ`. -/
 theorem isCompactObject_of_isPerfect_yoneda (U : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (E : QuasicoherentDerivedCategory.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U))
     (hE : (smallEtaleRingedSite B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).IsPerfect
       E.obj) :
-    IsCompactObject.{u} E := by
+    CategoryTheory.IsCompactObject.{u} E := by
   let e := representedAffineDerivedEquivalence B S hS U
   have : e.inverse.Additive := Functor.additive_of_preserves_binary_products _
-  have hM : IsCompactObject.{u} ((representedAffineDerivedSectionsQcoh B S hS U).obj E) :=
+  have hM : CategoryTheory.IsCompactObject.{u} ((representedAffineDerivedSectionsQcoh B S hS U).obj E) :=
     (StacksDraft.Perfect.isPerfect_iff_isCompactObject _).1
       (isPerfect_representedAffineDerivedSections_obj B S hS U E.obj hE)
-  exact (isCompactObject_iff_isCompactObject_obj e.inverse E).2
+  exact (CategoryTheory.isCompactObject_iff_isCompactObject_obj e.inverse E).2
     (StacksDraft.Perfect.isCompactObject_of_iso_of_preadditive
       ((e.toAdjunction.rightAdjointUniq (representedAffineDerivedQcohAdjunction B S hS U)).app
         E).symm)
@@ -115,7 +117,7 @@ theorem perfectIsQcohCompact_of_isAffineSpace (W : AlgebraicSpaces B S hS)
   let e : W ≅ Y := ObjectProperty.isoMk _ i
   let E' : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property :=
     ⟨E, qcohDerived_of_isPerfect_derivedCategoryB W E hE⟩
-  have hgE : IsCompactObject.{u} ((quasicoherentDerivedModulePullback e.inv).obj E') :=
+  have hgE : CategoryTheory.IsCompactObject.{u} ((quasicoherentDerivedModulePullback e.inv).obj E') :=
     isCompactObject_of_isPerfect_yoneda T₀ _
       (isPerfect_smallEtaleDerivedModulePullback e.inv E hE)
   have hfqc : IsQuasiCompact B S hS e.hom.hom :=
@@ -154,7 +156,7 @@ theorem isCompactObject_of_isPerfect (X : AlgebraicSpaces B S hS)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
     (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
     (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj) :
-    IsCompactObject.{u} E :=
+    CategoryTheory.IsCompactObject.{u} E :=
   isCompactObject_of_isQcohCompact B S hS X E (isQcohCompact_of_isPerfect X hqc hqs E.obj hE)
 
 /-- **Stacks 09M8.** Let `X` be a quasi-compact and quasi-separated algebraic space over `S`. An
@@ -164,7 +166,7 @@ theorem isCompactObject_iff_isPerfect (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
     (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) :
-    IsCompactObject.{u} E ↔ (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj :=
+    CategoryTheory.IsCompactObject.{u} E ↔ (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E.obj :=
   ⟨isPerfect_of_isCompactObject X hqs E, isCompactObject_of_isPerfect X hqc hqs E⟩
 
 /-- **Stacks 09IY.** Let `X` be a quasi-compact and quasi-separated algebraic space over `S`.
@@ -188,7 +190,7 @@ theorem exists_isPerfect_generator (X : AlgebraicSpaces B S hS)
     ⟨fun a b => hE.eq_of_tgt a b⟩, fun hE => ?_⟩⟩
   by_contra hne
   have hne' : ¬ IsZero E := fun h => hne ((ObjectProperty.ι _).map_isZero h)
-  obtain ⟨G', hG', n, f, hf⟩ := (ObjectProperty.isWeakTriangulatedGenerator_iff _).1 hG E hne'
+  obtain ⟨G', hG', n, f, hf⟩ := (CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff _).1 hG E hne'
   rw [ObjectProperty.singleton_iff] at hG'
   subst hG'
   let ι := ObjectProperty.ι (QcohDerived B S hS X)
@@ -210,3 +212,4 @@ theorem exists_isPerfect_generator (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -178,7 +178,7 @@ instance quasiSeparated_openLevelsInclusion_app [QuasiSeparated ιU] (i : Iᵒ�
 
 /-- The cone from a cartesian square over the limit cone `p` to the base change of the system
 `E` along `g` is a limit cone. -/
-private def isLimitBaseChangeProjection {J : Type u} [Category J] [IsConnected J]
+private def isLimitBaseChangeProjection {J : Type u} [Category J] [CategoryTheory.IsConnected J]
     {S T W W' : Scheme.{u}} (E : J ⥤ Scheme.{u}) (st : E ⟶ (Functor.const J).obj S) (g : T ⟶ S)
     {p : (Functor.const J).obj W ⟶ E} (g' : W' ⟶ W) (f' : W' ⟶ T) {f : W ⟶ S}
     (hsq : IsPullback g' f' f g) (hp : ∀ i, p.app i ≫ st.app i = f) (hW : IsLimit (Cone.mk W p)) :
@@ -223,7 +223,7 @@ theorem isIso_higherBaseChangeMapAb_limit_of_levels [QuasiCompact ιU] [QuasiSep
         ((etaleAbelianInverseImage.{u, u + 1} ((openLevelsToOpen D π ιU).app i)).obj 𝓕))) :
     IsIso ((higherBaseChangeMapAb f' jU h' e' hh' n).app
       ((etaleAbelianInverseImage.{u, u + 1} u').obj 𝓕)) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected _
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom ((openLevels D π ιU).map a) :=
     fun a => isAffineHom_baseChangeDiagram_map D π ιU a
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom ((productLevels D π k y).map a) :=
@@ -330,7 +330,7 @@ theorem isIso_higherBaseChangeMapAb_of_isLimit_of_fixedBase
       IsIso ((higherBaseChangeMapAb (f.app i) (((Functor.const Iᵒᵖ).map j).app i) (h.app i)
         (e.app i) (hsq i).w n).app 𝓕)) :
     IsIso ((higherBaseChangeMapAb fL j hL eL w n).app 𝓕) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected _
   have : ∀ {i i' : Iᵒᵖ} (a : i ⟶ i'), IsAffineHom (((Functor.const Iᵒᵖ).obj S).map a) :=
     fun _ => inferInstanceAs (IsAffineHom (𝟙 S))
   have : ∀ {i i' : Iᵒᵖ} (a : i ⟶ i'), IsAffineHom (((Functor.const Iᵒᵖ).obj T).map a) :=
@@ -458,7 +458,7 @@ theorem isIso_higherBaseChangeMapAb_limit_of_factorLevels [QuasiCompact ιU]
       ((factorOpenProductLevelsProjection D π ιU k).app i) (isPullback_factorLevel D π ιU k i).w
         n).app 𝓕)) :
     IsIso ((higherBaseChangeMapAb rP ιU hL rQ hhLr n).app 𝓕) := by
-  have : IsConnected Iᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Iᵒᵖ := IsCofiltered.isConnected _
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom ((factorProductLevels D π k).map a) :=
     fun a => isAffineHom_baseChangeDiagram_map D π k a
   have : ∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom ((factorOpenProductLevels D π ιU k).map a) :=

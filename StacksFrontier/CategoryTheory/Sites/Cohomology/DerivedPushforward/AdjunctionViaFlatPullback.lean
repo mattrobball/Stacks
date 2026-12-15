@@ -44,21 +44,21 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  (f : RingedToposSiteHom X Y)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y)
 
 /-- For a morphism of ringed topoi, degreewise pullback carries a quasi-isomorphism between
 K-flat complexes with flat terms to an isomorphism of `D(𝒪)`, provided pullback along every
 morphism of ringed topoi preserves flatness of a module and `f.u` is a morphism of sites. -/
 theorem pullbackInvertsQuasiIso_isKFlat_of_flatPullback
     (hpf : Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u}) :
-    f.u.IsMorphismOfSites Y.J X.J →
+    (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J) →
       PullbackInvertsQuasiIso f (IsKFlat (Y := Y)) :=
   pullbackInvertsQuasiIso_isKFlat_of_pullbackPreservesShortExact f
     (Stacks.Sheaves.InverseImageExactness.pullbackPreservesShortExact f hpf)
@@ -67,7 +67,7 @@ theorem pullbackInvertsQuasiIso_isKFlat_of_flatPullback
 unbounded derived category, i.e. `Lf^*` exists, provided pullback along every morphism of ringed
 topoi preserves flatness of a module. -/
 theorem pullbackOnHomotopy_hasLeftDerivedFunctor_of_flatPullback
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u}) :
     (pullbackOnHomotopy f).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
@@ -85,7 +85,7 @@ variable [(pullbackOnHomotopy f).HasLeftDerivedFunctor
 unbounded derived pushforward `Rf_*`, provided pullback along every morphism of ringed topoi
 preserves flatness of a module. -/
 def derivedPullbackPushforwardAdjunctionOfFlatPullback
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u}) :
     derivedPullback f ⊣ derivedPushforward f :=
   derivedPullbackPushforwardAdjunctionOfKFlat f hmos
@@ -95,7 +95,7 @@ def derivedPullbackPushforwardAdjunctionOfFlatPullback
 pullback--pushforward unit of Stacks 03D7 after applying the canonical comparison maps of
 `Lf^*` and `Rf_*`. -/
 theorem derivedPullbackPushforwardAdjunctionOfFlatPullback_unit_fac
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u})
     (M : HomotopyCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (.up ℤ)) :
@@ -112,7 +112,7 @@ theorem derivedPullbackPushforwardAdjunctionOfFlatPullback_unit_fac
 pullback--pushforward counit of Stacks 03D7 after applying the canonical comparison maps of
 `Rf_*` and `Lf^*`. -/
 theorem derivedPullbackPushforwardAdjunctionOfFlatPullback_counit_fac
-    (hmos : f.u.IsMorphismOfSites Y.J X.J)
+    (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
     (hpf : Stacks.Sheaves.InverseImageExactness.PullbackPreservesIsFlatUniv.{u})
     (K : HomotopyCategory
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (.up ℤ)) :

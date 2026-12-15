@@ -74,13 +74,13 @@ section ULiftUnit
 variable {C : Type*} [Category* C] {R₀ : Cᵒᵖ ⥤ RingCat.{u}}
 
 /-- The generator `ULift.up 1` of the universe lift of the unit presheaf of modules over `X`. -/
-abbrev uliftUnitGen (R₀ : Cᵒᵖ ⥤ RingCat.{u}) (X : Cᵒᵖ) : ((unit R₀).uliftSections.{t}).obj X :=
+abbrev _root_.Stacks.PresheafOfModules.uliftUnitGen (R₀ : Cᵒᵖ ⥤ RingCat.{u}) (X : Cᵒᵖ) : ((Stacks.PresheafOfModules.uliftSections.{t} (unit R₀))).obj X :=
   ULift.up (show (unit R₀).obj X from (1 : R₀.obj X))
 
 /-- Morphisms out of the universe lift of the unit presheaf of modules are global sections. -/
-def uliftUnitHomEquiv (M : PresheafOfModules.{max u t} R₀) :
-    ((unit R₀).uliftSections.{t} ⟶ M) ≃ M.sections where
-  toFun f := sectionsMk (fun X => f.app X (uliftUnitGen R₀ X))
+def _root_.Stacks.PresheafOfModules.uliftUnitHomEquiv (M : PresheafOfModules.{max u t} R₀) :
+    ((Stacks.PresheafOfModules.uliftSections.{t} (unit R₀)) ⟶ M) ≃ M.sections where
+  toFun f := sectionsMk (fun X => f.app X (Stacks.PresheafOfModules.uliftUnitGen R₀ X))
     (fun X Y g => by
       rw [← naturality_apply]
       exact congrArg (fun z => f.app Y z) (ULift.ext (unit_map_one _ g)))
@@ -97,8 +97,8 @@ def uliftUnitHomEquiv (M : PresheafOfModules.{max u t} R₀) :
         rfl }
   left_inv f := by
     ext X y
-    change (ULift.down y : R₀.obj X) • f.app X (uliftUnitGen R₀ X) = f.app X y
-    have hy : (ULift.down y : R₀.obj X) • uliftUnitGen.{u, t} R₀ X = y :=
+    change (ULift.down y : R₀.obj X) • f.app X (Stacks.PresheafOfModules.uliftUnitGen R₀ X) = f.app X y
+    have hy : (ULift.down y : R₀.obj X) • Stacks.PresheafOfModules.uliftUnitGen.{u, t} R₀ X = y :=
       ULift.ext (mul_one (ULift.down y : R₀.obj X))
     exact ((f.app X).hom.map_smul _ _).symm.trans (congrArg (fun z => f.app X z) hy)
   right_inv s := by
@@ -107,7 +107,7 @@ def uliftUnitHomEquiv (M : PresheafOfModules.{max u t} R₀) :
     exact one_smul _ _
 
 /-- A presheaf of modules whose modules of sections are all trivial is a zero object. -/
-theorem isZero_of_subsingleton {P : PresheafOfModules.{v} R₀}
+theorem _root_.Stacks.PresheafOfModules.isZero_of_subsingleton {P : PresheafOfModules.{v} R₀}
     (hP : ∀ X, Subsingleton (P.obj X)) : IsZero P :=
   (IsZero.iff_id_eq_zero P).2 (hom_ext fun X =>
     ModuleCat.hom_ext (LinearMap.ext fun _ => (hP X).elim _ _))
@@ -125,48 +125,48 @@ variable [(pushforward.{max u t} φ).IsRightAdjoint]
 terminal object to a terminal object: the mate of any map from the lifted unit to the
 pushforward of the lifted unit which sends the generator `ULift.up 1` to the generator is an
 isomorphism. -/
-theorem isIso_homEquiv_symm_uliftUnit {T : C} (hT : IsTerminal T) (hFT : IsTerminal (F.obj T))
-    (ρ : (unit S).uliftSections.{t} ⟶ (pushforward.{max u t} φ).obj ((unit R).uliftSections.{t}))
-    (hρ : ∀ X, ρ.app X (uliftUnitGen S X) = uliftUnitGen R (op (F.obj X.unop))) :
+theorem _root_.Stacks.PresheafOfModules.isIso_homEquiv_symm_uliftUnit {T : C} (hT : IsTerminal T) (hFT : IsTerminal (F.obj T))
+    (ρ : (Stacks.PresheafOfModules.uliftSections.{t} (unit S)) ⟶ (pushforward.{max u t} φ).obj ((Stacks.PresheafOfModules.uliftSections.{t} (unit R))))
+    (hρ : ∀ X, ρ.app X (Stacks.PresheafOfModules.uliftUnitGen S X) = Stacks.PresheafOfModules.uliftUnitGen R (op (F.obj X.unop))) :
     IsIso (((pullbackPushforwardAdjunction.{max u t} φ).homEquiv _ _).symm ρ) := by
   let adj := pullbackPushforwardAdjunction.{max u t} φ
   refine isIso_of_coyoneda_map_bijective _ fun M => ?_
   refine (Function.Bijective.of_comp_iff'
     (Equiv.bijective ((adj.homEquiv _ M).trans
-      (uliftUnitHomEquiv.{u, t} ((pushforward.{max u t} φ).obj M)))) _).1 ?_
+      (Stacks.PresheafOfModules.uliftUnitHomEquiv.{u, t} ((pushforward.{max u t} φ).obj M)))) _).1 ?_
   refine (congrArg Function.Bijective ?_).mpr
-    ((bijective_sectionsRestriction φ hT hFT M).comp
-      (uliftUnitHomEquiv.{u, t} M).bijective)
+    ((Stacks.PresheafOfModules.bijective_sectionsRestriction φ hT hFT M).comp
+      (Stacks.PresheafOfModules.uliftUnitHomEquiv.{u, t} M).bijective)
   funext x
   refine sections_ext _ _ fun X => ?_
   simp only [Function.comp_apply, Equiv.trans_apply]
   rw [adj.homEquiv_naturality_right, Equiv.apply_symm_apply]
-  change ((pushforward.{max u t} φ).map x).app X (ρ.app X (uliftUnitGen S X)) =
-    x.app (op (F.obj X.unop)) (uliftUnitGen R (op (F.obj X.unop)))
+  change ((pushforward.{max u t} φ).map x).app X (ρ.app X (Stacks.PresheafOfModules.uliftUnitGen S X)) =
+    x.app (op (F.obj X.unop)) (Stacks.PresheafOfModules.uliftUnitGen R (op (F.obj X.unop)))
   rw [hρ X]
   rfl
 
 /-- The mate of a map `ρ : M ⟶ (pushforward φ).obj N` is an isomorphism when `M` and `N` are
 identified with the lifted unit modules, `F` sends a terminal object to a terminal object, and
 `ρ` sends the generator to the generator under these identifications. -/
-theorem isIso_homEquiv_symm_of_iso_uliftUnit {T : C} (hT : IsTerminal T)
+theorem _root_.Stacks.PresheafOfModules.isIso_homEquiv_symm_of_iso_uliftUnit {T : C} (hT : IsTerminal T)
     (hFT : IsTerminal (F.obj T))
     {M : PresheafOfModules.{max u t} S} {N : PresheafOfModules.{max u t} R}
-    (α : (unit S).uliftSections.{t} ≅ M) (β : (unit R).uliftSections.{t} ≅ N)
+    (α : (Stacks.PresheafOfModules.uliftSections.{t} (unit S)) ≅ M) (β : (Stacks.PresheafOfModules.uliftSections.{t} (unit R)) ≅ N)
     (ρ : M ⟶ (pushforward.{max u t} φ).obj N)
-    (hρ : ∀ X, ρ.app X (α.hom.app X (uliftUnitGen S X)) =
-      β.hom.app (op (F.obj X.unop)) (uliftUnitGen R (op (F.obj X.unop)))) :
+    (hρ : ∀ X, ρ.app X (α.hom.app X (Stacks.PresheafOfModules.uliftUnitGen S X)) =
+      β.hom.app (op (F.obj X.unop)) (Stacks.PresheafOfModules.uliftUnitGen R (op (F.obj X.unop)))) :
     IsIso (((pullbackPushforwardAdjunction.{max u t} φ).homEquiv _ _).symm ρ) := by
   let ρ' := α.hom ≫ ρ ≫ (pushforward.{max u t} φ).map β.inv
   have hα : ∀ W (n : M.obj W), α.hom.app W (α.inv.app W n) = n := fun W n =>
     congrArg (fun f => (f.app W).hom n) α.inv_hom_id
-  have hβ : ∀ W (n : ((unit R).uliftSections.{t}).obj W), β.inv.app W (β.hom.app W n) = n :=
+  have hβ : ∀ W (n : ((Stacks.PresheafOfModules.uliftSections.{t} (unit R))).obj W), β.inv.app W (β.hom.app W n) = n :=
     fun W n => congrArg (fun f => (f.app W).hom n) β.hom_inv_id
-  refine (isIso_homEquiv_symm_iff_of_sections rfl α.symm β.symm ρ ρ' fun W n => ?_).2
-    (isIso_homEquiv_symm_uliftUnit φ hT hFT ρ' fun X => ?_)
+  refine (Stacks.PresheafOfModules.isIso_homEquiv_symm_iff_of_sections rfl α.symm β.symm ρ ρ' fun W n => ?_).2
+    (Stacks.PresheafOfModules.isIso_homEquiv_symm_uliftUnit φ hT hFT ρ' fun X => ?_)
   · change β.inv.app _ (ρ.app W (α.hom.app W (α.inv.app W n))) = β.inv.app _ (ρ.app W n)
     rw [hα]
-  · change β.inv.app _ (ρ.app X (α.hom.app X (uliftUnitGen S X))) = _
+  · change β.inv.app _ (ρ.app X (α.hom.app X (Stacks.PresheafOfModules.uliftUnitGen S X))) = _
     rw [hρ X]
     exact hβ _ _
 
@@ -179,13 +179,13 @@ namespace SheafOfModules
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
 /-- A sheaf of modules whose modules of sections are all trivial is a zero object. -/
-theorem isZero_of_subsingleton_val_obj {M : SheafOfModules.{v} R}
+theorem _root_.Stacks.SheafOfModules.isZero_of_subsingleton_val_obj {M : SheafOfModules.{v} R}
     (hM : ∀ X, Subsingleton (M.val.obj X)) : IsZero M :=
   (IsZero.iff_id_eq_zero M).2 (hom_ext (PresheafOfModules.hom_ext fun X =>
     ModuleCat.hom_ext (LinearMap.ext fun _ => (hM X).elim _ _)))
 
 /-- The modules of sections of a zero sheaf of modules are trivial. -/
-theorem subsingleton_obj_of_isZero {M : SheafOfModules.{v} R} (hM : IsZero M) (X : Cᵒᵖ) :
+theorem _root_.Stacks.Root.SheafOfModules.subsingleton_obj_of_isZero {M : SheafOfModules.{v} R} (hM : IsZero M) (X : Cᵒᵖ) :
     Subsingleton (M.val.obj X) :=
   ModuleCat.isZero_iff_subsingleton.1
     ((forget R ⋙ PresheafOfModules.evaluation R.obj X).map_isZero hM)
@@ -194,187 +194,187 @@ end SheafOfModules
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (E : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 
 section Presheaf
 
-variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
+variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ Stacks.AlgebraicGeometry.BigFppfOver B S hS)
+  (hp : (Stacks.CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- The structure sheaf of `𝒳`, as a presheaf of modules over itself, with its sections raised
 from the universe `u` of the schemes to `max u t`. -/
-abbrev uliftUnitPresheaf :
-    PresheafOfModules.{max u t} (ringStructureSheafCore B S hS p hp τ hτ).obj :=
+abbrev _root_.Stacks.AlgebraicGeometry.Stack.uliftUnitPresheaf :
+    PresheafOfModules.{max u t} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj :=
   (Stacks.SheafOfModules.presheafULift.{t} _).obj (PresheafOfModules.unit _)
 
 /-- The restriction of the lifted structure sheaf of `𝒳` to the small étale site of the scheme
 below `x` is the lifted structure sheaf of that small étale site. -/
-def restrictModuleToSmallEtaleULiftUnitIso (x : 𝒳) :
-    (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
-        (contains_base B E h S hS p x)).obj).uliftSections.{t} ≅
-      restrictModuleToSmallEtale B E h S hS p hp x τ hτ
-        (uliftUnitPresheaf.{u, t} B S hS p hp τ hτ) :=
-  (PresheafOfModules.ulift.{t}).mapIso
-    (restrictModuleToSmallEtaleUnitIso B E h S hS p hp τ hτ x).symm ≪≫ Iso.refl _
+def _root_.Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleULiftUnitIso (x : 𝒳) :
+    (Stacks.PresheafOfModules.uliftSections.{t} (PresheafOfModules.unit (Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj x).left.obj
+        (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)).obj)) ≅
+      Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x τ hτ
+        (Stacks.AlgebraicGeometry.Stack.uliftUnitPresheaf.{u, t} B S hS p hp τ hτ) :=
+  (Stacks.PresheafOfModules.ulift.{t}).mapIso
+    (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleUnitIso B E h S hS p hp τ hτ x).symm ≪≫ Iso.refl _
 
 
 /-- **The comparison map `c_φ` of Stacks 06WC of the lifted structure sheaf is an isomorphism**,
 for every arrow `φ` of `𝒳`: the restrictions of the lifted structure sheaf are the lifted
 structure sheaves of the small étale sites, and the base change of small étale sites sends the
 final object to a final object. -/
-theorem isIso_restrictModulePullbackComparisonUnivLE_uliftUnitPresheaf {x y : 𝒳} (φ : x ⟶ y) :
-    IsIso (restrictModulePullbackComparisonUnivLE B E h S hS p hp φ τ hτ
-      (uliftUnitPresheaf.{u, t} B S hS p hp τ hτ)) := by
-  refine PresheafOfModules.isIso_homEquiv_symm_of_iso_uliftUnit
-    (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
-    (SmallEtale.finalIsTerminal E (p.obj y).left.obj (contains_base B E h S hS p y))
-    (smallEtaleBaseChange_finalIsTerminal E (smallEtaleBaseMorphism B E h S hS p φ))
-    (restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp τ hτ y)
-    (restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp τ hτ x)
-    (restrictModulePushforwardComparison B E h S hS p hp φ τ hτ _) fun W => ?_
-  obtain ⟨φ', hfac, hbase⟩ := exists_restrictionComparisonLift B E h S hS p hp φ W.unop
-  have hmod : (restrictionPushforwardComparison B E h S hS p hp φ
-      (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj).presheaf).app W =
-        (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj).presheaf.map
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isIso_restrictModulePullbackComparisonUnivLE_uliftUnitPresheaf {x y : 𝒳} (φ : x ⟶ y) :
+    IsIso (Stacks.AlgebraicGeometry.Stack.restrictModulePullbackComparisonUnivLE B E h S hS p hp φ τ hτ
+      (Stacks.AlgebraicGeometry.Stack.uliftUnitPresheaf.{u, t} B S hS p hp τ hτ)) := by
+  refine Stacks.PresheafOfModules.isIso_homEquiv_symm_of_iso_uliftUnit
+    (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
+    (Stacks.AlgebraicGeometry.SmallEtale.finalIsTerminal E (p.obj y).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p y))
+    (Stacks.AlgebraicGeometry.smallEtaleBaseChange_finalIsTerminal E (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ))
+    (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp τ hτ y)
+    (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp τ hτ x)
+    (Stacks.AlgebraicGeometry.Stack.restrictModulePushforwardComparison B E h S hS p hp φ τ hτ _) fun W => ?_
+  obtain ⟨φ', hfac, hbase⟩ := Stacks.AlgebraicGeometry.Stack.exists_restrictionComparisonLift B E h S hS p hp φ W.unop
+  have hmod : (Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ
+      (PresheafOfModules.unit (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj).presheaf).app W =
+        (PresheafOfModules.unit (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj).presheaf.map
           φ'.op :=
-    restrictionPushforwardComparison_app B E h S hS p hp φ _ W.unop φ' hfac hbase
-  let ey := localStructurePresheafIso B E h S hS p hp y τ hτ
-  let ex := localStructurePresheafIso B E h S hS p hp x τ hτ
-  have key : (ringStructureSheafCore B S hS p hp τ hτ).obj.map φ'.op (ey.hom.app W 1) =
-      ex.hom.app (op ((smallEtaleBaseChange E
-        (smallEtaleBaseMorphism B E h S hS p φ)).obj W.unop)) 1 := by
+    Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison_app B E h S hS p hp φ _ W.unop φ' hfac hbase
+  let ey := Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B E h S hS p hp y τ hτ
+  let ex := Stacks.AlgebraicGeometry.Stack.localStructurePresheafIso B E h S hS p hp x τ hτ
+  have key : (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj.map φ'.op (ey.hom.app W 1) =
+      ex.hom.app (op ((Stacks.AlgebraicGeometry.smallEtaleBaseChange E
+        (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ)).obj W.unop)) 1 := by
     rw [map_one, map_one, map_one]
-  change ULift.up ((restrictionPushforwardComparison B E h S hS p hp φ
-      (PresheafOfModules.unit (ringStructureSheafCore B S hS p hp τ hτ).obj).presheaf).app W
+  change ULift.up ((Stacks.AlgebraicGeometry.Stack.restrictionPushforwardComparison B E h S hS p hp φ
+      (PresheafOfModules.unit (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj).presheaf).app W
         (ey.hom.app W 1)) = ULift.up (ex.hom.app _ 1)
   rw [hmod]
   exact congrArg ULift.up key
 
 /-- **The lifted structure sheaf has the flat base change property** of Stacks 0762, read at the
 module universe `max u t`: its comparison maps are isomorphisms along every arrow, flat or not. -/
-theorem hasFlatBaseChangePropertyUnivLE_uliftUnitPresheaf :
-    HasFlatBaseChangePropertyUnivLE B E h S hS p hp τ hτ
-      (uliftUnitPresheaf.{u, t} B S hS p hp τ hτ) := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertyUnivLE_uliftUnitPresheaf :
+    Stacks.AlgebraicGeometry.Stack.HasFlatBaseChangePropertyUnivLE B E h S hS p hp τ hτ
+      (Stacks.AlgebraicGeometry.Stack.uliftUnitPresheaf.{u, t} B S hS p hp τ hτ) := by
   intro x y φ _
-  exact isIso_restrictModulePullbackComparisonUnivLE_uliftUnitPresheaf B E h S hS p hp τ hτ φ
+  exact Stacks.AlgebraicGeometry.Stack.isIso_restrictModulePullbackComparisonUnivLE_uliftUnitPresheaf B E h S hS p hp τ hτ φ
 
 /-- **The lifted structure sheaf is locally quasi-coherent** (Stacks 06WJ): it is an étale sheaf,
 and its restriction to the small étale site of the scheme below an object is the lifted
 structure sheaf of that site, which is quasi-coherent. -/
-theorem isLocallyQuasicoherent_uliftUnitPresheaf :
-    IsLocallyQuasicoherent B E h S hS p hp
-      (uliftUnitPresheaf.{u, t} B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)) := by
-  have h0 : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B))
-      (uliftUnitPresheaf.{u, t} B S hS p hp (etaleTopology B)
-        (etaleTopology_le_topology B)).presheaf :=
-    ((Stacks.SheafOfModules.moduleULift.{t} (ringStructureSheafCore B S hS p hp
-      (etaleTopology B) (etaleTopology_le_topology B))).obj (SheafOfModules.unit _)).isSheaf
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_uliftUnitPresheaf :
+    Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp
+      (Stacks.AlgebraicGeometry.Stack.uliftUnitPresheaf.{u, t} B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)) := by
+  have h0 : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B))
+      (Stacks.AlgebraicGeometry.Stack.uliftUnitPresheaf.{u, t} B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+        (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).presheaf :=
+    ((Stacks.SheafOfModules.moduleULift.{t} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp
+      (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B))).obj (SheafOfModules.unit _)).isSheaf
   refine ⟨h0, fun x => ?_⟩
-  have hM := restrictModuleToSmallEtale_isSheaf B E h S hS p hp x _ h0
+  have hM := Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale_isSheaf B E h S hS p hp x _ h0
   refine ⟨hM, ?_⟩
-  let Rs := SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x)
-  let e : SheafOfModules.uliftForPresentation.{_, _, _, _, t} (SheafOfModules.unit Rs) ≅
+  let Rs := Stacks.AlgebraicGeometry.SmallEtale.structureSheaf E (p.obj x).left.obj (Stacks.AlgebraicGeometry.Stack.contains_base B E h S hS p x)
+  let e : Stacks.SheafOfModules.uliftForPresentation.{_, _, _, _, t} (SheafOfModules.unit Rs) ≅
       ⟨_, hM⟩ :=
     (SheafOfModules.fullyFaithfulForget Rs).preimageIso
-      (restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp _ _ x)
-  exact SheafOfModules.IsQuasicoherentOnSite.of_iso e
-    (SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'
-      (SheafOfModules.isQuasicoherentOnSite_unit Rs))
+      (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp _ _ x)
+  exact Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso e
+    (Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation'
+      (Stacks.Root.SheafOfModules.isQuasicoherentOnSite_unit Rs))
 
 /-- A presheaf of modules with trivial sections is locally quasi-coherent. -/
-theorem isLocallyQuasicoherent_of_subsingleton
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_of_subsingleton
     (F : PresheafOfModules.{m}
-      (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
+      (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)).obj)
     (hF : ∀ X, Subsingleton (F.obj X)) :
-    IsLocallyQuasicoherent B E h S hS p hp F := by
+    Stacks.AlgebraicGeometry.Stack.IsLocallyQuasicoherent B E h S hS p hp F := by
   have hP : IsZero F.presheaf :=
-    (PresheafOfModules.toPresheaf _).map_isZero (PresheafOfModules.isZero_of_subsingleton hF)
-  have h0 : Presheaf.IsSheaf (associatedTopology B S hS p (etaleTopology B)) F.presheaf :=
+    (PresheafOfModules.toPresheaf _).map_isZero (Stacks.PresheafOfModules.isZero_of_subsingleton hF)
+  have h0 : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.Stack.associatedTopology B S hS p (Stacks.AlgebraicGeometry.etaleTopology B)) F.presheaf :=
     (Presheaf.isSheaf_of_iso_iff (hP.iso (Functor.isZero _ fun _ => isZero_zero _))).2
       (Presheaf.isSheaf_of_isTerminal _ (isZero_zero _).isTerminal)
-  refine ⟨h0, fun x => ⟨restrictModuleToSmallEtale_isSheaf B E h S hS p hp x F h0, ?_⟩⟩
-  have hR : IsZero (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
-      (etaleTopology_le_topology B) F) :=
-    (restrictModuleToSmallEtaleFunctor.{u, v, w, m} B E h S hS p hp (etaleTopology B)
-      (etaleTopology_le_topology B) x).map_isZero (PresheafOfModules.isZero_of_subsingleton hF)
-  exact SheafOfModules.IsQuasicoherentOnSite.of_isZero
-    (SheafOfModules.isZero_of_subsingleton_val_obj fun W =>
+  refine ⟨h0, fun x => ⟨Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale_isSheaf B E h S hS p hp x F h0, ?_⟩⟩
+  have hR : IsZero (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) F) :=
+    (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFunctor.{u, v, w, m} B E h S hS p hp (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) x).map_isZero (Stacks.PresheafOfModules.isZero_of_subsingleton hF)
+  exact Stacks.SheafOfModules.IsQuasicoherentOnSite.of_isZero
+    (Stacks.SheafOfModules.isZero_of_subsingleton_val_obj fun W =>
       ModuleCat.isZero_iff_subsingleton.1 ((PresheafOfModules.evaluation _ W).map_isZero hR))
 
 /-- A presheaf of modules with trivial sections has the flat base change property: its
 comparison maps are maps between zero objects. -/
-theorem hasFlatBaseChangePropertyUnivLE_of_subsingleton [UnivLE.{u, m}]
-    (F : PresheafOfModules.{m} (ringStructureSheafCore B S hS p hp τ hτ).obj)
+theorem _root_.Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertyUnivLE_of_subsingleton [UnivLE.{u, m}]
+    (F : PresheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS p hp τ hτ).obj)
     (hF : ∀ X, Subsingleton (F.obj X)) :
-    HasFlatBaseChangePropertyUnivLE B E h S hS p hp τ hτ F := by
+    Stacks.AlgebraicGeometry.Stack.HasFlatBaseChangePropertyUnivLE B E h S hS p hp τ hτ F := by
   intro x y φ _
   have := (PresheafOfModules.pullbackPushforwardAdjunction.{m}
-    (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)).isLeftAdjoint
-  have hF0 := PresheafOfModules.isZero_of_subsingleton hF
+    (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison B E h S hS p hp φ τ hτ)).isLeftAdjoint
+  have hF0 := Stacks.PresheafOfModules.isZero_of_subsingleton hF
   have h₁ : IsZero ((PresheafOfModules.pullback.{m}
-      (F := smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ))
-      (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)).obj
-        (restrictModuleToSmallEtale B E h S hS p hp y τ hτ F)) :=
+      (F := Stacks.AlgebraicGeometry.smallEtaleBaseChange E (Stacks.AlgebraicGeometry.Stack.smallEtaleBaseMorphism B E h S hS p φ))
+      (Stacks.AlgebraicGeometry.Stack.smallEtaleStructureComparison B E h S hS p hp φ τ hτ)).obj
+        (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp y τ hτ F)) :=
     Functor.map_isZero _
-      ((restrictModuleToSmallEtaleFunctor.{u, v, w, m} B E h S hS p hp τ hτ y).map_isZero hF0)
-  have h₂ : IsZero (restrictModuleToSmallEtale B E h S hS p hp x τ hτ F) :=
-    (restrictModuleToSmallEtaleFunctor.{u, v, w, m} B E h S hS p hp τ hτ x).map_isZero hF0
+      ((Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFunctor.{u, v, w, m} B E h S hS p hp τ hτ y).map_isZero hF0)
+  have h₂ : IsZero (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtale B E h S hS p hp x τ hτ F) :=
+    (Stacks.AlgebraicGeometry.Stack.restrictModuleToSmallEtaleFunctor.{u, v, w, m} B E h S hS p hp τ hτ x).map_isZero hF0
   exact ⟨h₂.to_ _, h₁.eq_of_src _ _, h₂.eq_of_src _ _⟩
 
 end Presheaf
 
 section AlgebraicStack
 
-variable (𝒳 : AlgebraicStacks.{u, w} B S hS)
+variable (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **`LQCoh^fbc(𝒪_𝒳)` at a module universe above that of the schemes is closed under
 isomorphisms**: both conditions transport along an isomorphism of the underlying presheaves of
 modules. -/
-theorem locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_iso [UnivLE.{u, m}]
-    {M N : fppfModulesUnivLE.{u, w, m} B S hS 𝒳} (e : M ≅ N)
-    (hM : locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS 𝒳 M) :
-    locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS 𝒳 N := by
+theorem _root_.Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_iso [UnivLE.{u, m}]
+    {M N : Stacks.AlgebraicGeometry.Stack.fppfModulesUnivLE.{u, w, m} B S hS 𝒳} (e : M ≅ N)
+    (hM : Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS 𝒳 M) :
+    Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS 𝒳 N := by
   let e' : M.val ≅ N.val := (SheafOfModules.forget _).mapIso e
-  exact ⟨isLocallyQuasicoherent_of_iso B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids e' hM.1,
-    hasFlatBaseChangePropertyUnivLE_of_iso B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
-      (etaleTopology B) (etaleTopology_le_topology B) e' hM.2⟩
+  exact ⟨Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_of_iso B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids e' hM.1,
+    Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertyUnivLE_of_iso B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
+      (Stacks.AlgebraicGeometry.etaleTopology B) (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) e' hM.2⟩
 
 /-- `LQCoh^fbc(𝒪_𝒳)` at a module universe above that of the schemes is closed under
 isomorphisms. -/
-instance isClosedUnderIsomorphisms_locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE
+instance _root_.Stacks.AlgebraicGeometry.Stack.isClosedUnderIsomorphisms_locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE
     [UnivLE.{u, m}] :
-    (locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS
+    (Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS
       𝒳).IsClosedUnderIsomorphisms where
-  of_iso e hM := locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_iso B E h S hS 𝒳 e hM
+  of_iso e hM := Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_iso B E h S hS 𝒳 e hM
 
 /-- **A zero module lies in `LQCoh^fbc(𝒪_𝒳)`**, at every module universe above that of the
 schemes. -/
-theorem locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_isZero [UnivLE.{u, m}]
-    {M : fppfModulesUnivLE.{u, w, m} B S hS 𝒳} (hM : IsZero M) :
-    locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS 𝒳 M :=
-  ⟨isLocallyQuasicoherent_of_subsingleton B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids M.val
-      (SheafOfModules.subsingleton_obj_of_isZero hM),
-    hasFlatBaseChangePropertyUnivLE_of_subsingleton B E h S hS 𝒳.val.val.p
-      𝒳.val.isFiberedInGroupoids (etaleTopology B)
-      (etaleTopology_le_topology B) M.val
-      (SheafOfModules.subsingleton_obj_of_isZero hM)⟩
+theorem _root_.Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_of_isZero [UnivLE.{u, m}]
+    {M : Stacks.AlgebraicGeometry.Stack.fppfModulesUnivLE.{u, w, m} B S hS 𝒳} (hM : IsZero M) :
+    Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, m} B E h S hS 𝒳 M :=
+  ⟨Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_of_subsingleton B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids M.val
+      (Stacks.Root.SheafOfModules.subsingleton_obj_of_isZero hM),
+    Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertyUnivLE_of_subsingleton B E h S hS 𝒳.val.val.p
+      𝒳.val.isFiberedInGroupoids (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B) M.val
+      (Stacks.Root.SheafOfModules.subsingleton_obj_of_isZero hM)⟩
 
 /-- **The structure sheaf of `𝒳`, with its sections lifted to the universe `max u t`, lies in
 `LQCoh^fbc(𝒪_𝒳)`** at that module universe. -/
-theorem locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit :
-    locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, max u t} B E h S hS 𝒳
+theorem _root_.Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit :
+    Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, max u t} B E h S hS 𝒳
       (Stacks.SheafOfModules.uliftUnit.{t} _) :=
-  ⟨isLocallyQuasicoherent_uliftUnitPresheaf.{u, t} B E h S hS _ _,
-    hasFlatBaseChangePropertyUnivLE_uliftUnitPresheaf.{u, t} B E h S hS _ _ (etaleTopology B)
-      (etaleTopology_le_topology B)⟩
+  ⟨Stacks.AlgebraicGeometry.Stack.isLocallyQuasicoherent_uliftUnitPresheaf.{u, t} B E h S hS _ _,
+    Stacks.AlgebraicGeometry.Stack.hasFlatBaseChangePropertyUnivLE_uliftUnitPresheaf.{u, t} B E h S hS _ _ (Stacks.AlgebraicGeometry.etaleTopology B)
+      (Stacks.AlgebraicGeometry.Stack.etaleTopology_le_topology B)⟩
 
 /-- **The structure sheaf `𝒪_𝒳` at module universe `u + 1` lies in `LQCoh^fbc(𝒪_𝒳)`**: the
 universe lift of the unit module, which is the structure sheaf at that universe. -/
-theorem locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit_succ :
-    locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h S hS 𝒳
+theorem _root_.Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit_succ :
+    Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE.{u, w, u + 1} B E h S hS 𝒳
       (Stacks.SheafOfModules.uliftUnit.{u + 1} _) :=
-  locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit.{u, u + 1} B E h S hS 𝒳
+  Stacks.AlgebraicGeometry.Stack.locallyQuasicoherentFlatBaseChangeFppfModulesUnivLE_uliftUnit.{u, u + 1} B E h S hS 𝒳
 
 end AlgebraicStack
 

@@ -139,9 +139,9 @@ ambient index is.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -171,71 +171,71 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Derived pullback of modules along a morphism of algebraic spaces, as data -/
 
 /-- Degreewise inverse image of `𝒪`-modules along a morphism of algebraic spaces, followed by
 localization to the derived category.  A total left derived functor of this functor is the
 derived pullback `Lf^*`. -/
-abbrev modulePullbackOnHomotopy {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    [(modulePullback B S hS f).Additive] :
-    HomotopyCategory (Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ) ⥤
-      DerivedCategory (Modules.{u, u} B S hS X.obj X.property) :=
-  (modulePullback B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
+abbrev _root_.Stacks.AlgebraicGeometry.Space.modulePullbackOnHomotopy {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    [(Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).Additive] :
+    HomotopyCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ) ⥤
+      DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :=
+  (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh
 
 /-- **A derived pullback of `𝒪`-modules along a morphism of algebraic spaces.**  A functor
 `D(𝒪_Y) ⥤ D(𝒪_X)` together with a counit exhibiting it as a total left derived functor, along
 the quasi-isomorphisms, of the inverse image of Stacks 03LU.  The universal property pins it up
 to a unique compatible isomorphism, so this is `Lf^*` and not an arbitrary functor. -/
-structure DerivedModulePullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    [(modulePullback B S hS f).Additive] where
+structure _root_.Stacks.AlgebraicGeometry.Space.DerivedModulePullback {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y)
+    [(Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).Additive] where
   /-- The functor `Lf^* : D(𝒪_Y) ⥤ D(𝒪_X)`. -/
-  functor : DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property) ⥤
-    DerivedCategory (Modules.{u, u} B S hS X.obj X.property)
+  functor : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) ⥤
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
   /-- The canonical comparison of the functor with the degreewise inverse image. -/
-  counit : DerivedCategory.Qh ⋙ functor ⟶ modulePullbackOnHomotopy B S hS f
+  counit : DerivedCategory.Qh ⋙ functor ⟶ Stacks.AlgebraicGeometry.Space.modulePullbackOnHomotopy B S hS f
   /-- The functor is a total left derived functor of the degreewise inverse image. -/
   isLeftDerived : functor.IsLeftDerivedFunctor counit
-    (HomotopyCategory.quasiIso (Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ))
+    (HomotopyCategory.quasiIso (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (ComplexShape.up ℤ))
 
 /-! ### Situation 09RH in the category of algebraic spaces -/
 
 namespace DescentSituation
 
 variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I]
-  [IsDirected I (· ≤ ·)] (D : DescentSituation B S hS hZ I)
+  [IsDirected I (· ≤ ·)] (D : Stacks.AlgebraicGeometry.Space.DescentSituation B S hS hZ I)
 
 /-- The stages of Situation 09RH at or beyond its chosen index — the source's `i ≥ 0` — as a
 preorder. -/
-abbrev Stages := {i : I // D.base ≤ i}
+abbrev _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.Stages := {i : I // D.base ≤ i}
 
 /-- The stages at or beyond the chosen index are directed, the ambient index being directed. -/
-instance isDirectedStages : IsDirected D.Stages (· ≤ ·) where
+instance _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.isDirectedStages : IsDirected D.Stages (· ≤ ·) where
   directed i j := by
     obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i.val j.val
     exact ⟨⟨k, i.property.trans hik⟩, hik, hjk⟩
 
 /-- The stage `X_i` of Situation 09RH, as an object of the category of algebraic spaces over the
 base. -/
-def stage (i : I) : AlgebraicSpaces B S hS := ⟨D.system.obj (op i), D.algebraicSpace i⟩
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.stage (i : I) : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨D.system.obj (op i), D.algebraicSpace i⟩
 
 /-- The limit `X` of Situation 09RH, as an object of the category of algebraic spaces over the
 base. -/
-def limitSpace : AlgebraicSpaces B S hS := ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.limitSpace : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨D.limitCone.pt, D.limitAlgebraicSpace⟩
 
 /-- The transition morphism `f_{ji} : X_j ⟶ X_i` of Situation 09RH, for `i ≤ j`. -/
-def transition {i j : I} (h : i ≤ j) : D.stage j ⟶ D.stage i :=
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.transition {i j : I} (h : i ≤ j) : D.stage j ⟶ D.stage i :=
   ObjectProperty.homMk (D.system.map (homOfLE h).op)
 
 /-- The projection `f_i : X ⟶ X_i` from the limit of Situation 09RH to one of its stages. -/
-def projection (i : I) : D.limitSpace ⟶ D.stage i :=
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.projection (i : I) : D.limitSpace ⟶ D.stage i :=
   ObjectProperty.homMk (D.limitCone.π.app (op i))
 
 /-- **The transition morphisms of Situation 09RH compose**: `f_{kj} ≫ f_{ji} = f_{ki}`.  The
 proof `hik` is an argument rather than `hij.trans hjk` so that the equation is available for
 whichever proof of `i ≤ k` is at hand. -/
-theorem transition_comp {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) (hik : i ≤ k) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.transition_comp {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) (hik : i ≤ k) :
     D.transition hjk ≫ D.transition hij = D.transition hik := by
   apply ObjectProperty.hom_ext
   change D.system.map (homOfLE hjk).op ≫ D.system.map (homOfLE hij).op
@@ -245,7 +245,7 @@ theorem transition_comp {i j k : I} (hij : i ≤ j) (hjk : j ≤ k) (hik : i ≤
 
 /-- **A projection of Situation 09RH followed by a transition morphism is a projection**:
 `f_j ≫ f_{ji} = f_i`.  This is the naturality of the chosen limiting cone. -/
-theorem projection_comp_transition {i j : I} (h : i ≤ j) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.projection_comp_transition {i j : I} (h : i ≤ j) :
     D.projection j ≫ D.transition h = D.projection i := by
   apply ObjectProperty.hom_ext
   change D.limitCone.π.app (op j) ≫ D.system.map (homOfLE h).op = D.limitCone.π.app (op i)
@@ -253,7 +253,7 @@ theorem projection_comp_transition {i j : I} (h : i ≤ j) :
 
 /-! ### The system of derived pullbacks -/
 
-variable [∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y), (modulePullback B S hS f).Additive]
+variable [∀ {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (f : X ⟶ Y), (Stacks.AlgebraicGeometry.Space.modulePullback B S hS f).Additive]
 
 /-- **The system of derived pullbacks that the statement of Stacks 09RI is about.**  Derived
 pullback along every map of Situation 09RH the tag mentions — `Lf_{i0}^*` from the chosen stage
@@ -266,16 +266,16 @@ derived functor of the inverse image of Stacks 03LU, so this is the system of ge
 pullbacks.  It is data rather than a construction for the reason given in the implementation
 notes of this file: both the existence of `Lf^*` on the small étale site and its
 pseudofunctoriality are open in this library. -/
-structure DerivedPullbackSystem where
+structure _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.DerivedPullbackSystem where
   /-- `Lf_{i0}^* : D(𝒪_{X₀}) ⥤ D(𝒪_{X_i})`. -/
-  stagePullback : ∀ i : D.Stages, DerivedModulePullback B S hS (D.transition i.property)
+  stagePullback : ∀ i : D.Stages, Stacks.AlgebraicGeometry.Space.DerivedModulePullback B S hS (D.transition i.property)
   /-- `Lf_{ji}^* : D(𝒪_{X_i}) ⥤ D(𝒪_{X_j})`. -/
   transPullback : ∀ (i j : D.Stages) (h : i ≤ j),
-    DerivedModulePullback B S hS (D.transition (show i.val ≤ j.val from h))
+    Stacks.AlgebraicGeometry.Space.DerivedModulePullback B S hS (D.transition (show i.val ≤ j.val from h))
   /-- `Lf_i^* : D(𝒪_{X_i}) ⥤ D(𝒪_X)`. -/
-  projPullback : ∀ i : D.Stages, DerivedModulePullback B S hS (D.projection i.val)
+  projPullback : ∀ i : D.Stages, Stacks.AlgebraicGeometry.Space.DerivedModulePullback B S hS (D.projection i.val)
   /-- `Lf_0^* : D(𝒪_{X₀}) ⥤ D(𝒪_X)`. -/
-  limitPullback : DerivedModulePullback B S hS (D.projection D.base)
+  limitPullback : Stacks.AlgebraicGeometry.Space.DerivedModulePullback B S hS (D.projection D.base)
   /-- The comparison `Lf_{i0}^* ⋙ Lf_{ji}^* ≅ Lf_{j0}^*` of the factorisation
   `f_{ji} ≫ f_{i0} = f_{j0}`. -/
   transComp : ∀ (i j : D.Stages) (h : i ≤ j),
@@ -285,36 +285,36 @@ structure DerivedPullbackSystem where
     (stagePullback i).functor ⋙ (projPullback i).functor ≅ limitPullback.functor
 
 variable {D} (sys : D.DerivedPullbackSystem)
-  (E₀ : DerivedCategory (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property))
+  (E₀ : DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property))
 
 /-- **The object `E_i = Lf_{i0}^*E₀` of Stacks 09RI.** -/
-def stageObj (i : D.Stages) :
-    DerivedCategory (Modules.{u, u} B S hS (D.stage i.val).obj (D.stage i.val).property) :=
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj (i : D.Stages) :
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (D.stage i.val).obj (D.stage i.val).property) :=
   (sys.stagePullback i).functor.obj E₀
 
 /-- **The object `E = Lf_0^*E₀` of Stacks 09RI.** -/
-def limitObj :
-    DerivedCategory (Modules.{u, u} B S hS D.limitSpace.obj D.limitSpace.property) :=
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.limitObj :
+    DerivedCategory (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS D.limitSpace.obj D.limitSpace.property) :=
   sys.limitPullback.functor.obj E₀
 
 variable (K₀ : DerivedCategory
-  (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property))
+  (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property))
 
 /-- **The transition map `Hom_{D(𝒪_{X_i})}(E_i, K_i) → Hom_{D(𝒪_{X_j})}(E_j, K_j)` of
 Stacks 09RI**: apply `Lf_{ji}^*` and read the result through the comparison
 `Lf_{ji}^*Lf_{i0}^* ≅ Lf_{j0}^*` at `E₀` and at `K₀`. -/
-def homTransition (i j : D.Stages) (h : i ≤ j) :
-    (stageObj sys E₀ i ⟶ stageObj sys K₀ i) →
-      (stageObj sys E₀ j ⟶ stageObj sys K₀ j) := fun g =>
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.homTransition (i j : D.Stages) (h : i ≤ j) :
+    (Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys E₀ i ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys K₀ i) →
+      (Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys E₀ j ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys K₀ j) := fun g =>
   ((sys.transComp i j h).app E₀).inv ≫ (sys.transPullback i j h).functor.map g ≫
     ((sys.transComp i j h).app K₀).hom
 
 /-- **The map `Hom_{D(𝒪_{X_i})}(E_i, K_i) → Hom_{D(𝒪_X)}(E, K)` of Stacks 09RI**: apply
 `Lf_i^*` and read the result through the comparison `Lf_i^*Lf_{i0}^* ≅ Lf_0^*` at `E₀` and at
 `K₀`. -/
-def homProjection (i : D.Stages) :
-    (stageObj sys E₀ i ⟶ stageObj sys K₀ i) →
-      (limitObj sys E₀ ⟶ limitObj sys K₀) := fun g =>
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.homProjection (i : D.Stages) :
+    (Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys E₀ i ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys K₀ i) →
+      (Stacks.AlgebraicGeometry.Space.DescentSituation.limitObj sys E₀ ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.limitObj sys K₀) := fun g =>
   ((sys.projComp i).app E₀).inv ≫ (sys.projPullback i).functor.map g ≫
     ((sys.projComp i).app K₀).hom
 
@@ -328,8 +328,8 @@ is an isomorphism, in the elementwise form `Stacks.IsStagesColimit` — the maps
 homomorphisms at one stage with the same image at the limit already agree at a later stage.  The
 index is directed, so these three clauses are precisely bijectivity of the comparison out of the
 colimit. -/
-def IsHomColimit : Prop :=
-  Stacks.IsStagesColimit (homTransition sys E₀ K₀) (homProjection sys E₀ K₀)
+def _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.IsHomColimit : Prop :=
+  Stacks.IsStagesColimit (Stacks.AlgebraicGeometry.Space.DescentSituation.homTransition sys E₀ K₀) (Stacks.AlgebraicGeometry.Space.DescentSituation.homProjection sys E₀ K₀)
 
 /-! ### The ring-level model of the system of homomorphism groups -/
 
@@ -343,7 +343,7 @@ with bijections identifying the system of homomorphism groups of Stacks 09RI wit
 The two colimit clauses are `hsurj` and `hzero`, and they are assertions about the *modules* in
 a single degree, not about homomorphisms in a derived category; see "The ring-level model" in
 this file's module documentation. -/
-structure RingModel (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)] where
+structure _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.RingModel (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)] where
   /-- The complex of `R`-modules corresponding to `E₀`. -/
   cx : CochainComplex (ModuleCat.{u} R) ℤ
   /-- The complex of `R`-modules corresponding to `K_i`. -/
@@ -376,20 +376,20 @@ structure RingModel (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u}
   /-- Every term of `cx` is projective. -/
   projective : ∀ n : ℤ, Projective (cx.X n)
   /-- The identification of the homomorphism group at a stage. -/
-  stageEquiv : ∀ i : D.Stages, (stageObj sys E₀ i ⟶ stageObj sys K₀ i) ≃
+  stageEquiv : ∀ i : D.Stages, (Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys E₀ i ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys K₀ i) ≃
     (Stacks.LimitDerivedHom.derivedObj.{w} R cx ⟶ Stacks.LimitDerivedHom.derivedObj.{w} R (N i))
   /-- The identification of the homomorphism group at the limit. -/
-  limitEquiv : (limitObj sys E₀ ⟶ limitObj sys K₀) ≃
+  limitEquiv : (Stacks.AlgebraicGeometry.Space.DescentSituation.limitObj sys E₀ ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.limitObj sys K₀) ≃
     (Stacks.LimitDerivedHom.derivedObj.{w} R cx ⟶ Stacks.LimitDerivedHom.derivedObj.{w} R P)
   /-- The identifications are compatible with the transition maps. -/
   stageEquiv_homTransition : ∀ (i j : D.Stages) (h : i ≤ j)
-    (g : stageObj sys E₀ i ⟶ stageObj sys K₀ i),
-    stageEquiv j (homTransition sys E₀ K₀ i j h g) =
+    (g : Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys E₀ i ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys K₀ i),
+    stageEquiv j (Stacks.AlgebraicGeometry.Space.DescentSituation.homTransition sys E₀ K₀ i j h g) =
       stageEquiv i g ≫ Stacks.LimitDerivedHom.derivedMap.{w} (t h)
   /-- The identifications are compatible with the maps to the limit. -/
   limitEquiv_homProjection : ∀ (i : D.Stages)
-    (g : stageObj sys E₀ i ⟶ stageObj sys K₀ i),
-    limitEquiv (homProjection sys E₀ K₀ i g) =
+    (g : Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys E₀ i ⟶ Stacks.AlgebraicGeometry.Space.DescentSituation.stageObj sys K₀ i),
+    limitEquiv (Stacks.AlgebraicGeometry.Space.DescentSituation.homProjection sys E₀ K₀ i g) =
       stageEquiv i g ≫ Stacks.LimitDerivedHom.derivedMap.{w} (ι i)
 
 /-! ### Stacks 09RI -/
@@ -409,49 +409,49 @@ library proves: surjectivity is
 `Stacks.FilteredColimitHom.exists_descends_derived`, eventual injectivity is
 `Stacks.FilteredColimitHom.exists_le_eq_of_eq_derived`, and the cocone identity is the
 compatibility of the dictionary with `RingModel.hcompat`. -/
-theorem isHomColimit_of_ringModel
-    [∀ U : (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).C,
-      HasSheafify ((smallEtaleRingedSite B S hS (D.stage D.base).obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.DescentSituation.isHomColimit_of_ringModel
+    [∀ U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).C,
+      HasSheafify ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj
         (D.stage D.base).property).J.over U) AddCommGrpCat.{u}]
-    [∀ U : (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).C,
-      ((smallEtaleRingedSite B S hS (D.stage D.base).obj
+    [∀ U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).C,
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj
         (D.stage D.base).property).J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
-    [∀ U : (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).C,
-      ((smallEtaleRingedSite B S hS (D.stage D.base).obj
+    [∀ U : (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).C,
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj
         (D.stage D.base).property).J.over U).HasSheafCompose
           (forget₂ RingCat.{u} AddCommGrpCat.{u})]
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).O).Additive]
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).O).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-      (smallEtaleRingedSite B S hS (D.stage D.base).obj
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj
         (D.stage D.base).property).O).obj M).Additive]
     [∀ (M N : CochainComplex
-        (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) ℤ),
+        (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property) ℤ),
       HomologicalComplex.HasMapBifunctor M N
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u + 1, u, u, u, u}
-          (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).O)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property).O)
         (ComplexShape.up ℤ)]
     (T : Stacks.SheafOfModules.DerivedTensorProduct
-      (smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj (D.stage D.base).property))
     (hcase :
-      ((smallEtaleRingedSite B S hS (D.stage D.base).obj
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPerfect E₀ ∧
-          ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-            (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∨
-        ((smallEtaleRingedSite B S hS (D.stage D.base).obj
+          ∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+            (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
+              n).obj K₀))) ∨
+        ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS (D.stage D.base).obj
             (D.stage D.base).property).IsPseudoCoherent E₀ ∧
-          (∀ n : ℤ, ((DerivedCategory.homologyFunctor
-            (Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
-              n).obj K₀).IsQuasicoherentOnSite) ∧
+          (∀ n : ℤ, (Stacks.SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+            (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS (D.stage D.base).obj (D.stage D.base).property)
+              n).obj K₀))) ∧
           Stacks.SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T K₀))
     (R : Type u) [Ring R] [HasDerivedCategory.{w} (ModuleCat.{u} R)]
-    (model : RingModel sys E₀ K₀ R) :
-    IsHomColimit sys E₀ K₀ := by
+    (model : Stacks.AlgebraicGeometry.Space.DescentSituation.RingModel sys E₀ K₀ R) :
+    Stacks.AlgebraicGeometry.Space.DescentSituation.IsHomColimit sys E₀ K₀ := by
   -- `hcase` is the hypothesis of the tag.  In the source's proof it is what produces the
   -- dictionary `model`, and the assembly below reaches it only through `model`; the case
   -- distinction it makes is immaterial here, so both of its cases are discharged alike.
-  have key : IsHomColimit sys E₀ K₀ := by
+  have key : Stacks.AlgebraicGeometry.Space.DescentSituation.IsHomColimit sys E₀ K₀ := by
    have : model.cx.IsStrictlyLE model.deg := model.isStrictlyLE
    have : ∀ n : ℤ, Projective (model.cx.X n) := model.projective
    refine ⟨?_, ?_, ?_⟩

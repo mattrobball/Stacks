@@ -27,9 +27,10 @@ so do the sheaves of relative differentials `Ω_{O₂/O₁'}` and `Ω_{O₂/O₁
 * [Stacks Project, Tag 04BL](https://stacks.math.columbia.edu/tag/04BL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u w m
 
@@ -100,3 +101,4 @@ noncomputable def moduleOfDifferentialsOfSiteIsoOfEqComp {ψ : O₁' ⟶ O₂} (
 end AlgebraicGeometry.SheafOfModules
 
 end
+end Stacks

@@ -75,13 +75,15 @@ that its image is a chosen covering family, already generates a covering sieve o
 * [Stacks Project, Tag 0787](https://stacks.math.columbia.edu/tag/0787)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w v v'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfSite
 
@@ -141,7 +143,7 @@ end BigFppfSite
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of the localization at `S` of any of the five base topologies contains a
 chosen covering family of that kind.** This is
@@ -168,7 +170,7 @@ end BigFppfOver
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of any of the five sites of a category fibred in groupoids contains a
 family whose image is a chosen covering family of that kind.** The
@@ -176,7 +178,7 @@ family whose image is a chosen covering family of that kind.** The
 `AlgebraicGeometry.Stack.exists_chosenCovering_le_of_mem_associatedTopology`, its base-level input
 being `AlgebraicGeometry.BigFppfOver.exists_baseCovering_le_of_mem_baseOverTopology`. -/
 theorem exists_baseCovering_le_of_mem_associatedTopology {X : Type v} [Category.{v'} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
     ⦃y : X⦄ (T : Sieve y) (hT : T ∈ BigFppfOver.associatedTopology B S hS p τ y) :
     ∃ E : PreZeroHypercover.{u + 1} y,
       B.baseCovering τ ⟨(BigFppfOver.forget B S hS).obj (p.obj y),
@@ -198,7 +200,7 @@ Every covering sieve of a flat object therefore contains a covering family of fl
 is what makes vanishing of sections at the flat objects — the parasitic condition of
 **Stacks 0773** — stable under sheafification. -/
 theorem isCoveringRefinable_flatObject (τ : SiteKind) :
-    Presheaf.IsCoveringRefinable
+    CategoryTheory.Presheaf.IsCoveringRefinable
       (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ) (flatObject B S hS 𝒳.val) := by
   intro y hy T hT
   obtain ⟨E, hE, hle⟩ := exists_baseCovering_le_of_mem_associatedTopology B S hS
@@ -207,7 +209,7 @@ theorem isCoveringRefinable_flatObject (τ : SiteKind) :
       B.precoverage ((BigFppfOver.forget B S hS).obj (𝒳.val.val.p.obj y)) :=
     ⟨_, rfl, B.isCovering_of_baseCovering hE⟩
   refine ⟨E.presieve₀, hle, ?_, ?_⟩
-  · rw [BigFppfOver.associatedTopology, Functor.inheritedTopology_eq]
+  · rw [BigFppfOver.associatedTopology, CategoryTheory.Functor.inheritedTopology_eq]
     apply Precoverage.generate_mem_toGrothendieck
     refine ⟨fun _ f _ => 𝒳.val.isFiberedInGroupoids.isStronglyCartesian f, ?_⟩
     rw [GrothendieckTopology.mem_toPrecoverage_iff, BigFppfOver.baseOverTopology,
@@ -226,3 +228,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

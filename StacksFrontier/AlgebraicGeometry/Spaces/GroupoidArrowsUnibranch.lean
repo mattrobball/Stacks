@@ -74,20 +74,22 @@ of the site.
 * [Stacks Project, Tag 06DY](https://stacks.math.columbia.edu/tag/06DY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The groupoid case -/
 
 namespace GroupoidInAlgebraicSpaces
 
-variable {S : Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S) {k : Type u} [Field k]
-  (hk : C.Contains (Spec (.of k))) (structureMap : Spec (.of k) ⟶ S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (C : BigFppfSite.{u}) (hS : C.Contains S) {k : Type u} [Field k]
+  (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) (structureMap : AlgebraicGeometry.Spec (.of k) ⟶ S)
   {B : AlgebraicSpaces C S hS} (G : GroupoidInAlgebraicSpaces C S hS B)
   (hU : G.objects = Space.fieldSpace C hS hk structureMap)
 
@@ -112,7 +114,7 @@ end GroupoidInAlgebraicSpaces
 
 namespace GroupoidOverField
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
 /-- The identification of the object space of the situation of [Stacks Project, Tag 06DY], read
@@ -139,7 +141,7 @@ namespace Space
 
 /-- A fibre product along an identity is the other factor, through the first projection. -/
 private noncomputable def pullbackAlongIdIso {D : Type*} [Category D] {A T : D} (f : A ⟶ T)
-    [HasPullback f (𝟙 T)] : pullback f (𝟙 T) ≅ A where
+    [HasPullback f (𝟙 T)] : Limits.pullback f (𝟙 T) ≅ A where
   hom := pullback.fst f (𝟙 T)
   inv := pullback.lift (𝟙 A) f (by rw [Category.id_comp, Category.comp_id])
   hom_inv_id := by
@@ -152,25 +154,25 @@ private noncomputable def pullbackAlongIdIso {D : Type*} [Category D] {A T : D} 
 /-- The spectrum of a field, as the base algebraic space over itself.  This is the base over
 which a group algebraic space in the situation of [Stacks Project, Tag 06DX] lives. -/
 noncomputable abbrev baseFieldSpace {k : Type u} [Field k] (C : BigFppfSite.{u})
-    (hk : C.Contains (Spec (.of k))) : AlgebraicSpaces C (Spec (.of k)) hk :=
-  fieldSpace C hk hk (𝟙 (Spec (.of k)))
+    (hk : C.Contains (AlgebraicGeometry.Spec (.of k))) : AlgebraicSpaces C (AlgebraicGeometry.Spec (.of k)) hk :=
+  fieldSpace C hk hk (𝟙 (AlgebraicGeometry.Spec (.of k)))
 
 attribute [local instance] ModObj.trivialAction
 
 /-- Pullbacks of presheaves on the big fppf site over a scheme (instance search times out
 without this shortcut). -/
-local instance hasPullbacks_presheaf_GroupoidArrowsUnibranch {T : Scheme.{u}}
+local instance hasPullbacks_presheaf_GroupoidArrowsUnibranch {T : AlgebraicGeometry.Scheme.{u}}
     (C : BigFppfSite.{u}) (hT : C.Contains T) :
     HasPullbacks ((BigFppfOver C T hT)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_GroupoidArrowsUnibranch
-    {T : Scheme.{u}} {C : BigFppfSite.{u}} {hT : C.Contains T}
+    {T : AlgebraicGeometry.Scheme.{u}} {C : BigFppfSite.{u}} {hT : C.Contains T}
     {X Y Z : (BigFppfOver C T hT)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
-  (G : GroupAlgebraicSpace C (Spec (.of k)) hk (baseFieldSpace C hk).obj
+variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
+  (G : GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk (baseFieldSpace C hk).obj
     (baseFieldSpace C hk).property)
 
 /-- The action groupoid of the trivial action of a group algebraic space over a field on the
@@ -185,7 +187,7 @@ noncomputable abbrev trivialActionGroupoid :
 /-- The object space of the action groupoid of the trivial action is the spectrum of the field:
 the unit of the monoidal structure on the slice over the base is the base itself. -/
 theorem trivialActionGroupoid_objects_eq :
-    (trivialActionGroupoid C hk G).groupoid.objects = fieldSpace C hk hk (𝟙 (Spec (.of k))) :=
+    (trivialActionGroupoid C hk G).groupoid.objects = fieldSpace C hk hk (𝟙 (AlgebraicGeometry.Spec (.of k))) :=
   (trivialActionGroupoid C hk G).objects_eq
 
 /-- **Stacks 06E4, the group case.**  A group algebraic space over a field is geometrically
@@ -196,25 +198,25 @@ is `Spec k`: the group acts trivially on the base, and the arrow space of the re
 groupoid is `G ×_{Spec k} Spec k`, which the first projection identifies with `G`. -/
 @[stacks 06E4 "group case, in the situation 06DX"]
 theorem isGeometricallyUnibranch_groupAlgebraicSpace :
-    IsGeometricallyUnibranch C (Spec (.of k)) hk G.obj.X.left := by
-  have harr : IsAlgebraicSpace C (Spec (.of k)) hk
-      (pullback G.obj.X.hom (𝟙 (baseFieldSpace C hk).obj)) :=
-    isAlgebraicSpace_pullback C (Spec (.of k)) hk G.obj.X.hom
+    IsGeometricallyUnibranch C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left := by
+  have harr : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk
+      (Limits.pullback G.obj.X.hom (𝟙 (baseFieldSpace C hk).obj)) :=
+    isAlgebraicSpace_pullback C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom
       (𝟙 (baseFieldSpace C hk).obj) G.property (baseFieldSpace C hk).property
       (baseFieldSpace C hk).property
-  have hgpd : IsGeometricallyUnibranch C (Spec (.of k)) hk
+  have hgpd : IsGeometricallyUnibranch C (AlgebraicGeometry.Spec (.of k)) hk
       (trivialActionGroupoid C hk G).groupoid.arrows.obj :=
     GroupoidInAlgebraicSpaces.isGeometricallyUnibranch_arrows_of_splitAtIds C hk hk
-      (𝟙 (Spec (.of k))) (trivialActionGroupoid C hk G).groupoid
+      (𝟙 (AlgebraicGeometry.Spec (.of k))) (trivialActionGroupoid C hk G).groupoid
       (trivialActionGroupoid_objects_eq C hk G)
-  have hars : pullback G.obj.X.hom (𝟙 (baseFieldSpace C hk).obj) =
+  have hars : Limits.pullback G.obj.X.hom (𝟙 (baseFieldSpace C hk).obj) =
       (trivialActionGroupoid C hk G).groupoid.arrows.obj :=
-    (congrArg (fun Z : AlgebraicSpaces C (Spec (.of k)) hk => Z.obj)
+    (congrArg (fun Z : AlgebraicSpaces C (AlgebraicGeometry.Spec (.of k)) hk => Z.obj)
       (trivialActionGroupoid C hk G).arrows_eq).symm
-  have hpb : IsGeometricallyUnibranch C (Spec (.of k)) hk
-      (pullback G.obj.X.hom (𝟙 (baseFieldSpace C hk).obj)) := by
+  have hpb : IsGeometricallyUnibranch C (AlgebraicGeometry.Spec (.of k)) hk
+      (Limits.pullback G.obj.X.hom (𝟙 (baseFieldSpace C hk).obj)) := by
     rw [hars]; exact hgpd
-  exact isGeometricallyUnibranch_of_isIso C (Spec (.of k)) hk harr G.property
+  exact isGeometricallyUnibranch_of_isIso C (AlgebraicGeometry.Spec (.of k)) hk harr G.property
     (pullbackAlongIdIso G.obj.X.hom).hom hpb
 
 end Space
@@ -222,3 +224,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

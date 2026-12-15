@@ -168,8 +168,8 @@ theorem transitionCyclePullback_id (i : I) (k : ℤ)
   intro y
   have hpt : (s.stageTransition (𝟙 i)).base y = y := by
     have h := congrArg
-      (fun m : (pullback s.X.hom (s.stageToBase i) : Scheme.{u}) ⟶
-        (pullback s.X.hom (s.stageToBase i) : Scheme.{u}) ↦ m.base y) (s.stageTransition_id i)
+      (fun m : (Limits.pullback s.X.hom (s.stageToBase i) : Scheme.{u}) ⟶
+        (Limits.pullback s.X.hom (s.stageToBase i) : Scheme.{u}) ↦ m.base y) (s.stageTransition_id i)
     simpa using h
   have happly := baseChangeCyclePullbackOfIsPullback_apply' (s.transitionBaseChange (𝟙 i)) rfl
     (pullback.snd s.X.hom (s.stageToBase i)) (s.isPullback_stageTransition (𝟙 i)) k z y
@@ -436,7 +436,7 @@ def algebraicExtensionSystem [Algebra.IsAlgebraic k K]
   stageLocallyNoetherian i := by
     dsimp [finiteSubextensionDiagram, finiteSubextensionRingDiagram]
     infer_instance
-  stageUniversallyCatenary i := Scheme.isUniversallyCatenary_spec_of_field i.unop.val
+  stageUniversallyCatenary i := AlgebraicGeometry.Scheme.isUniversallyCatenary_spec_of_field i.unop.val
   stageDimension i := fieldDimensionFunction i.unop.val
   stageDimension_eq := fun _ _ => rfl
   transitionFlat := by

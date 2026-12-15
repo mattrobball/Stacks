@@ -51,7 +51,7 @@ exists on an arbitrary ringed space.
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.Cohomology.DerivedGlobalCupProduct
 open Stacks.Cohomology.DerivedSectionsLeftAdjoint
@@ -267,7 +267,7 @@ def kunnethMapOfSheavesSchemeCanonical (F : X.Modules) (G : Y.Modules) :
           ((sectionsOverBase a.toLRSHom.toShHom).obj (singleD F))).obj
         ((sectionsOverBase b.toLRSHom.toShHom).obj (singleD G)) ⟶
       (sectionsOverBase (pullback.fst a b ≫ a).toLRSHom.toShHom).obj
-        (singleD (externalTensorProduct a b F G)) :=
+        (singleD (AlgebraicGeometry.externalTensorProduct a b F G)) :=
   kunnethMapOfSheavesScheme a b (globalCupProductCanonical S.toRingedSpace) F G
 
 /-- `kunnethMapOfSheavesSchemeCanonical` is

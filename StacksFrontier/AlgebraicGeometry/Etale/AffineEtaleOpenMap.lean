@@ -38,24 +38,27 @@ specialisation to the étale case adds no clause of a tag.
 * [Stacks Project, Tag 02GH](https://stacks.math.columbia.edu/tag/02GH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **An étale morphism of affine schemes is open on prime spectra.** For `f : E' ⟶ S` étale
 with `E'` and `S` affine, the map of prime spectra induced by the pullback of global functions
 along `f` is an open map. -/
-theorem isOpenMap_comap_appTop_of_etale {E' S : Scheme.{u}} [IsAffine E'] [IsAffine S]
-    (f : E' ⟶ S) [Etale f] :
+theorem isOpenMap_comap_appTop_of_etale {E' S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine E'] [AlgebraicGeometry.IsAffine S]
+    (f : E' ⟶ S) [AlgebraicGeometry.Etale f] :
     letI : Algebra Γ(S, ⊤) Γ(E', ⊤) := f.appTop.hom.toAlgebra
     IsOpenMap (PrimeSpectrum.comap (algebraMap Γ(S, ⊤) Γ(E', ⊤))) := by
   let : Algebra Γ(S, ⊤) Γ(E', ⊤) := f.appTop.hom.toAlgebra
   have : Algebra.Etale Γ(S, ⊤) Γ(E', ⊤) :=
-    RingHom.etale_algebraMap.mp (HasRingHomProperty.appTop (P := @Etale) f inferInstance)
+    RingHom.etale_algebraMap.mp (AlgebraicGeometry.HasRingHomProperty.appTop (P := @AlgebraicGeometry.Etale) f inferInstance)
   exact PrimeSpectrum.isOpenMap_comap_of_hasGoingDown_of_finitePresentation
 
 end AlgebraicGeometry
 
 end
+end Stacks

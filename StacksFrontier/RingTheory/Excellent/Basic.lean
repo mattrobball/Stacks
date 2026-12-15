@@ -162,6 +162,7 @@ used by `FormalFibersHaveAt`.
 
 /-! ### Stacks Tag 07QT -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -421,8 +422,8 @@ section
 
 section
 
-open IsLocalRing
-open scoped TensorProduct
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v
 
@@ -521,3 +522,4 @@ end
 end
 
 end
+end Stacks

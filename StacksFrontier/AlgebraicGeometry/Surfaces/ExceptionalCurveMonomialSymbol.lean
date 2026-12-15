@@ -114,14 +114,16 @@ properly contains `Iₙ₊₁`.
 * [Stacks Project, Tag 0C2K](https://stacks.math.columbia.edu/tag/0C2K)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry.SemistableReduction
+open _root_.CategoryTheory AlgebraicGeometry.SemistableReduction
 open Stacks.ProjectiveSpace.Cohomology Stacks.Divisors
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
 /-- **The degree-`d` binary forms are the sections of `𝒪(d)` on `𝐏¹_k`.**
 
@@ -134,7 +136,7 @@ public def gradedPieceFormEquiv (k : Type u) [Field k] (d : ℕ) :
     MvPolynomial.homogeneousSubmodule (Fin 2) k d ≃ₗ[k] gradedPieceTwistSections k d :=
   LinearEquiv.ofBijective (degreeSectionLinear k 1 d) (bijective_degreeSectionLinear 1 d)
 
-variable {X : Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
+variable {X : AlgebraicGeometry.Scheme.{u}} {D : X.IdealSheafData} {k : Type u} [Field k]
   {e : projectiveLineProj k ≅ D.subscheme}
 
 namespace IsExceptionalCurveOfFirstKind
@@ -412,3 +414,4 @@ end ExceptionalMonomialData
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 end
+end Stacks

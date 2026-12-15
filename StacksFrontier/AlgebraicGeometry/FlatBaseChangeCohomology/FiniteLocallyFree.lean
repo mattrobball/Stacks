@@ -83,17 +83,19 @@ of the source's proof. Tag 0CKW itself, for an arbitrary `X` and for the canonic
 * [Stacks Project, Tag 01XD](https://stacks.math.columbia.edu/tag/01XD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.CategoryTheory.CechComplex
 open Stacks.Cohomology.CechSheaf (cechComplex)
 open Stacks.AlgebraicGeometry.SectionsBaseChange (baseRestrictScalars baseExtendScalars
   comparisonDeg comparisonDeg_comm top_eq_iSup_preimage le_preimage_top)
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -106,18 +108,18 @@ affine base makes the diagonal over the terminal scheme affine, hence the inters
 
 This is `AlgebraicGeometry.exists_finite_affineOpen_cover_inter_of_isAffine` with the
 quasi-compactness of the morphism — and the finiteness of the index it buys — dropped. -/
-theorem exists_affineOpen_cover_inter_of_isSeparated {S X : Scheme.{u}} [IsAffine S]
-    (f : X ⟶ S) [IsSeparated f] :
+theorem exists_affineOpen_cover_inter_of_isSeparated {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine S]
+    (f : X ⟶ S) [AlgebraicGeometry.IsSeparated f] :
     ∃ (ι : Type u) (U : ι → X.Opens), (⊤ : X.Opens) = ⨆ i, U i ∧
-      ∀ (r : ℕ) (s : Fin (r + 1) → ι), IsAffineOpen (⨅ j, U (s j)) := by
-  have : IsSeparated (terminal.from X) := by
+      ∀ (r : ℕ) (s : Fin (r + 1) → ι), AlgebraicGeometry.IsAffineOpen (⨅ j, U (s j)) := by
+  have : AlgebraicGeometry.IsSeparated (terminal.from X) := by
     rw [show terminal.from X = f ≫ terminal.from S from terminal.hom_ext _ _]
     infer_instance
-  refine ⟨{V : X.Opens // IsAffineOpen V}, Subtype.val, ?_,
-    fun r s => IsAffineOpen.iInf fun j => (s j).property⟩
+  refine ⟨{V : X.Opens // AlgebraicGeometry.IsAffineOpen V}, Subtype.val, ?_,
+    fun r s => AlgebraicGeometry.IsAffineOpen.iInf fun j => (s j).property⟩
   refine le_antisymm ?_ le_top
   intro x _
-  obtain ⟨W, hW, hxW, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨W, hW, hxW, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (X := X) (x := x) (U := ⊤) (by simp)
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨W, hW⟩, hxW⟩
 
@@ -125,7 +127,7 @@ theorem exists_affineOpen_cover_inter_of_isSeparated {S X : Scheme.{u}} [IsAffin
 
 section
 
-variable {S T X Y : Scheme.{u}} {q : T ⟶ S} {iX : X ⟶ S} {p : Y ⟶ X} {k : Y ⟶ T}
+variable {S T X Y : AlgebraicGeometry.Scheme.{u}} {q : T ⟶ S} {iX : X ⟶ S} {p : Y ⟶ X} {k : Y ⟶ T}
   (H : IsPullback p k iX q)
 
 /-- **The Čech complex of the preimage covering is the base change of the Čech complex, for a
@@ -139,9 +141,9 @@ Here the same product-preservation hypothesis of
 `Stacks.CategoryTheory.CechComplex.cechComparisonIso` is discharged from
 `ModuleCat.preservesLimitsOfShape_discrete_extendScalars` instead, which is [Stacks, Tag 059K].
 No flatness is used; it enters only when homology is taken. -/
-def cechBaseChangeIsoOfFinitePresentation [IsAffine S] [IsAffine T] (F : X.Modules)
+def cechBaseChangeIsoOfFinitePresentation [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T] (F : X.Modules)
     [F.IsQuasicoherent] {ι : Type u} (U : ι → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
-    (hUaff : ∀ {m : ℕ} (x : Fin (m + 1) → ι), IsAffineOpen (⨅ a, U (x a)))
+    (hUaff : ∀ {m : ℕ} (x : Fin (m + 1) → ι), AlgebraicGeometry.IsAffineOpen (⨅ a, U (x a)))
     (hfp : letI := (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom.toAlgebra;
       Module.FinitePresentation ↑Γ(S, ⊤) ↑Γ(T, ⊤)) :
     ((baseRestrictScalars iX ⋙ baseExtendScalars q).mapHomologicalComplex
@@ -149,7 +151,7 @@ def cechBaseChangeIsoOfFinitePresentation [IsAffine S] [IsAffine T] (F : X.Modul
         (cechComplex.{u, u, u, u} (R := X.ringCatSheaf) (⊤ : X.Opens) U hU F) ≅
       ((baseRestrictScalars k).mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (cechComplex.{u, u, u, u} (R := Y.ringCatSheaf) (⊤ : Y.Opens) (fun i => p ⁻¹ᵁ U i)
-          (top_eq_iSup_preimage U hU p) ((Scheme.Modules.pullback p).obj F)) :=
+          (top_eq_iSup_preimage U hU p) ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F)) :=
   cechComparisonIso _ _ _ _ _ _
     (fun x => comparisonDeg H F U hU hUaff x)
     (fun n =>
@@ -169,22 +171,22 @@ covering of arbitrary cardinality with affine finite intersections.** For a cart
 
 This is `AlgebraicGeometry.cohomologyBaseChangeIsoOfCover` with the finiteness of the cover
 traded for finite presentation. -/
-def cohomologyBaseChangeIsoOfCoverOfFinitePresentation [IsAffine S] [IsAffine T]
+def cohomologyBaseChangeIsoOfCoverOfFinitePresentation [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
     (F : X.Modules) [F.IsQuasicoherent] {ι : Type u}
     (U : ι → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i)
-    (hUaff : ∀ (r : ℕ) (s : Fin (r + 1) → ι), IsAffineOpen (⨅ j, U (s j)))
+    (hUaff : ∀ (r : ℕ) (s : Fin (r + 1) → ι), AlgebraicGeometry.IsAffineOpen (⨅ j, U (s j)))
     (hq : RingHom.Flat (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom)
     (hfp : letI := (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom.toAlgebra;
       Module.FinitePresentation ↑Γ(S, ⊤) ↑Γ(T, ⊤)) (n : ℕ) :
     (baseRestrictScalars iX ⋙ baseExtendScalars q).obj
-        (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+        (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
           (op (⊤ : X.Opens))).rightDerived n).obj F) ≅
       (baseRestrictScalars k).obj
-        (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
-          (op (⊤ : Y.Opens))).rightDerived n).obj ((Scheme.Modules.pullback p).obj F)) :=
-  have hpaff : IsAffineHom p := MorphismProperty.of_isPullback H.flip inferInstance
+        (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
+          (op (⊤ : Y.Opens))).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F)) :=
+  have hpaff : AlgebraicGeometry.IsAffineHom p := MorphismProperty.of_isPullback H.flip inferInstance
   have hU' : (⊤ : Y.Opens) = ⨆ i, p ⁻¹ᵁ U i := top_eq_iSup_preimage U hU p
-  have hU'aff : ∀ (r : ℕ) (s : Fin (r + 1) → ι), IsAffineOpen (⨅ j, p ⁻¹ᵁ U (s j)) := by
+  have hU'aff : ∀ (r : ℕ) (s : Fin (r + 1) → ι), AlgebraicGeometry.IsAffineOpen (⨅ j, p ⁻¹ᵁ U (s j)) := by
     intro r s
     rw [← Stacks.ProjectiveCohomology.preimage_iInf p fun j => U (s j)]
     exact (hUaff r s).preimage p
@@ -195,10 +197,10 @@ def cohomologyBaseChangeIsoOfCoverOfFinitePresentation [IsAffine S] [IsAffine T]
       (cechBaseChangeIsoOfFinitePresentation H F U hU (fun {m} x => hUaff m x) hfp) ≪≫
     baseRestrictScalarsHomologyIso k
       (cechComplex.{u, u, u, u} (⊤ : Y.Opens) (fun i => p ⁻¹ᵁ U i) hU'
-        ((Scheme.Modules.pullback p).obj F)) n ≪≫
+        ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F)) n ≪≫
     (baseRestrictScalars k).mapIso
       (rightDerivedEvaluationCechHomologyIso Y ⊤ (fun i => p ⁻¹ᵁ U i) hU' hU'aff
-        ((Scheme.Modules.pullback p).obj F) n).symm
+        ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F) n).symm
 
 include H in
 /-- **Base change of cohomology over an affine base along a flat, finitely presented ring map,
@@ -209,18 +211,18 @@ degree.
 
 The covering used is the covering of `X` by all of its affine opens. The isomorphism is not
 identified with the canonical base change map. -/
-theorem nonempty_cohomologyBaseChangeIso_of_finitePresentation [IsAffine S] [IsAffine T]
-    [IsSeparated iX] (F : X.Modules) [F.IsQuasicoherent]
+theorem nonempty_cohomologyBaseChangeIso_of_finitePresentation [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
+    [AlgebraicGeometry.IsSeparated iX] (F : X.Modules) [F.IsQuasicoherent]
     (hq : RingHom.Flat (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom)
     (hfp : letI := (q.appLE ⊤ ⊤ (le_preimage_top q ⊤)).hom.toAlgebra;
       Module.FinitePresentation ↑Γ(S, ⊤) ↑Γ(T, ⊤)) (n : ℕ) :
     Nonempty
       ((baseRestrictScalars iX ⋙ baseExtendScalars q).obj
-          (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+          (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
             (op (⊤ : X.Opens))).rightDerived n).obj F) ≅
         (baseRestrictScalars k).obj
-          (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
-            (op (⊤ : Y.Opens))).rightDerived n).obj ((Scheme.Modules.pullback p).obj F))) := by
+          (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
+            (op (⊤ : Y.Opens))).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F))) := by
   obtain ⟨ι, U, hU, hUaff⟩ := exists_affineOpen_cover_inter_of_isSeparated iX
   exact ⟨cohomologyBaseChangeIsoOfCoverOfFinitePresentation H F U hU hUaff hq hfp n⟩
 
@@ -236,16 +238,16 @@ and finite presentation of `Γ(T, ⊤)` over `Γ(S, ⊤)` — are read off by
 
 For an arbitrary `X`, and for the canonical map, see
 `Stacks.Tag0CKW.isIso_cohomologyBaseChangeMap`. -/
-theorem nonempty_cohomologyBaseChangeIso_of_isFiniteLocallyFree [IsAffine S] [IsAffine T]
-    [Stacks.Morphisms.IsFiniteLocallyFree q] [IsSeparated iX]
+theorem nonempty_cohomologyBaseChangeIso_of_isFiniteLocallyFree [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsAffine T]
+    [Stacks.Morphisms.IsFiniteLocallyFree q] [AlgebraicGeometry.IsSeparated iX]
     (F : X.Modules) [F.IsQuasicoherent] (n : ℕ) :
     Nonempty
       ((baseRestrictScalars iX ⋙ baseExtendScalars q).obj
-          (((SheafOfModules.evaluation.{u} X.ringCatSheaf
+          (((_root_.SheafOfModules.evaluation.{u} X.ringCatSheaf
             (op (⊤ : X.Opens))).rightDerived n).obj F) ≅
         (baseRestrictScalars k).obj
-          (((SheafOfModules.evaluation.{u} Y.ringCatSheaf
-            (op (⊤ : Y.Opens))).rightDerived n).obj ((Scheme.Modules.pullback p).obj F))) := by
+          (((_root_.SheafOfModules.evaluation.{u} Y.ringCatSheaf
+            (op (⊤ : Y.Opens))).rightDerived n).obj ((AlgebraicGeometry.Scheme.Modules.pullback p).obj F))) := by
   obtain ⟨hflat, hfp⟩ := Stacks.Tag0CKW.flat_and_finitePresentation_of_isFiniteLocallyFree q
     (Stacks.Tag0CKW.appLE_top_eq_appTop q (le_preimage_top q ⊤))
   exact nonempty_cohomologyBaseChangeIso_of_finitePresentation H F hflat hfp n
@@ -255,3 +257,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -31,22 +31,24 @@ This is the chart step of the proof of Stacks 07B3 (2), before Stacks 07AQ (2).
 * [Stacks Project, Tag 07AV](https://stacks.math.columbia.edu/tag/07AV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.DerivedLowerShriek
 
 universe u v w v' w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 /-- **The class `LQCoh^fbc` of an inverse image does not depend on the topology nor on which of
@@ -55,7 +57,7 @@ Stacks 06WE of sheaves of modules for the topology `τ` lies in `LQCoh^fbc` exac
 inverse image of presheaves of modules of Stacks 06WD, the form in which Stacks 07AQ is stated,
 does. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_modulePullback_iff_of_topology
-    (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (hfq : (f ⋙ q).IsFiberedInGroupoids)
+    (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (hfq : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq τ hτ)) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, u} B E h S hS p hp
       ((modulePullback.{u, v, w, u, v', w'} B S hS p q hp hq f hf τ hτ).obj M).val ↔
@@ -72,7 +74,7 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 07B3 (2) on a flat affine chart.** For a module `H` on the flat-fppf site of `𝒳`, a
 flat object `y` over an affine scheme with an arrow to an object over which `H` has a global
@@ -80,14 +82,14 @@ presentation, and every `p`, the pullback of `H^p(Lg_! H)` along `y : (Sch/U) �
 `LQCoh^fbc`. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_pullback_homology_derivedModuleLowerShriek
     (H : flatFppfModules B S hS 𝒳) (p : ℤ) (y V : FlatFppf B S hS 𝒳) (g : y ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)))
-    (hV : (H.over V).HasGlobalPresentation) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)))
+    (hV : (Stacks.SheafOfModules.HasGlobalPresentation (H.over V))) :
     letI := (SheafOfModules.instAbelian _ : Abelian (fppfModules B S hS 𝒳))
     letI := abelianFlatFppfModulesSpelling B S hS 𝒳
     letI := HasDerivedCategory.standard (flatFppfModules B S hS 𝒳)
     letI := HasDerivedCategory.standard (fppfModules B S hS 𝒳)
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-      (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 y.obj).hom ⋙ 𝒳.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 y.obj).hom ⋙ 𝒳.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS (objectStackMap B S hS 𝒳 y.obj).hom)
       ((stackModulePresheafPullback.{u, w, u} B S hS (objectStackMap B S hS 𝒳 y.obj)).obj
         ((DerivedCategory.homologyFunctor _ p).obj
@@ -100,7 +102,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_pullback_homology_derivedM
   let f := objectStackMap B S hS 𝒳 y.obj
   let U := 𝒳.val.val.p.obj y.obj
   let 𝒵 := schemeStack.{u, w} B S hS U
-  have hpres : ((flatFppfModuleInverseImage f y.property).obj H).IsPresentedByGlobalSections := by
+  have hpres : (Stacks.SheafOfModules.IsPresentedByGlobalSections ((flatFppfModuleInverseImage f y.property).obj H)) := by
     have := isContinuous_subsiteFunctor_topology B S hS f y.property
     have := isCocontinuous_subsiteFunctor_topology B S hS f y.property
     have := hasSheafify_addCommGrpCat B S hS 𝒵
@@ -121,7 +123,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_pullback_homology_derivedM
   obtain ⟨e⟩ := nonempty_modulePullback_homology_derivedModuleLowerShriek_iso f y.property H p
   let := hasSheafify_associatedTopology_algebraicStack B S hS 𝒵 .fppf
   let := wEqualsLocallyBijective_associatedTopology_algebraicStack B S hS 𝒵 .fppf
-  have := ObjectProperty.isWeakSerreClass_of_abelian _
+  have := CategoryTheory.ObjectProperty.isWeakSerreClass_of_abelian _
     ((SheafOfModules.instAbelian _ : Abelian (fppfModules B S hS 𝒵))) _
     (isWeakSerreClass_locallyQuasicoherentSheafFlatBaseChangeFppfModules B E h S hS 𝒵)
   have hF := ObjectProperty.prop_of_iso
@@ -135,3 +137,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

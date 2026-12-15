@@ -29,6 +29,7 @@ the proper support).
 * [Stacks Project, Tag 0CXB](https://stacks.math.columbia.edu/tag/0CXB)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -37,12 +38,13 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatSheafExistenceSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -55,7 +57,7 @@ compatible with the maps `φₙ : Fₙ₊₁ ⊗ 𝒪_{Xₙ} ≅ Fₙ` through `
 @[stacks 0CXB]
 theorem exists_algebraization :
     ∃ F : Modules.{u, u} D.B D.S D.containsLimitBase D.X.left.obj D.X.left.property,
-      F.IsFinitePresentationOnSite ∧
+      (SheafOfModules.IsFinitePresentationOnSite F) ∧
         IsFlatOver D.B D.S D.containsLimitBase D.X.left.property D.X.hom.hom F ∧
         ∃ hcl : IsClosed (supportOfSheaf D.B D.S D.containsLimitBase D.X.left.obj
             ((SheafOfModules.toSheaf _).obj F)),
@@ -87,3 +89,4 @@ theorem exists_algebraization :
 end AlgebraicGeometry.Space.FlatSheafExistenceSituation
 
 end
+end Stacks

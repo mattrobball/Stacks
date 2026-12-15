@@ -62,11 +62,13 @@ than built in the statements, so that no statement relies on the definitional un
 * [Stacks Project, Tag 0CKG](https://stacks.math.columbia.edu/tag/0CKG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace CategoryTheory.Bicategory
+open scoped _root_.CategoryTheory.Bicategory
 
 universe w₀ v₀ u₀
 
@@ -81,8 +83,8 @@ def TwoCommSq.ofComparison (P : TwoCommSq f g) {t : 𝔅} (k : t ⟶ P.pt) {a : 
   pt := t
   fst := a
   snd := b
-  iso := whiskerRightIso ea f ≪≫ α_ k P.fst f ≪≫ whiskerLeftIso k P.iso ≪≫
-    (α_ k P.snd g).symm ≪≫ whiskerRightIso eb.symm g
+  iso := CategoryTheory.Bicategory.whiskerRightIso ea f ≪≫ α_ k P.fst f ≪≫ CategoryTheory.Bicategory.whiskerLeftIso k P.iso ≪≫
+    (α_ k P.snd g).symm ≪≫ CategoryTheory.Bicategory.whiskerRightIso eb.symm g
 
 /-- The pre-morphism of squares from `TwoCommSq.ofComparison` to the square it was transported
 from, on the 1-morphism `k`. -/
@@ -96,7 +98,7 @@ def TwoCommSq.PreHom.ofComparison (P : TwoCommSq f g) {t : 𝔅} (k : t ⟶ P.pt
     change (ea.hom ▷ f ≫ (α_ k P.fst f).hom ≫ k ◁ P.iso.hom ≫ (α_ k P.snd g).inv ≫
       eb.inv ▷ g) ≫ eb.hom ▷ g ≫ (α_ k P.snd g).hom =
         ea.hom ▷ f ≫ (α_ k P.fst f).hom ≫ k ◁ P.iso.hom
-    simp only [Category.assoc, inv_hom_whiskerRight_assoc, Iso.inv_hom_id, Category.comp_id]
+    simp only [Category.assoc, CategoryTheory.Bicategory.inv_hom_whiskerRight_assoc, Iso.inv_hom_id, Category.comp_id]
 
 section Strict
 
@@ -109,13 +111,13 @@ filler of `P` whiskered by `m.hom`, read along those equalities. -/
 theorem TwoCommSq.PreHom.iso_hom_eq_eqToHom {T P : TwoCommSq f g} (m : TwoCommSq.PreHom T P)
     (ha : T.fst = m.hom ≫ P.fst) (hb : T.snd = m.hom ≫ P.snd)
     (hfst : m.isoFst.hom = eqToHom ha) (hsnd : m.isoSnd.hom = eqToHom hb) :
-    T.iso.hom = eqToHom (by rw [ha, Strict.assoc]) ≫ (m.hom ◁ P.iso.hom) ≫
-      eqToHom (by rw [hb, Strict.assoc]) := by
+    T.iso.hom = eqToHom (by rw [ha, CategoryTheory.Bicategory.Strict.assoc]) ≫ (m.hom ◁ P.iso.hom) ≫
+      eqToHom (by rw [hb, CategoryTheory.Bicategory.Strict.assoc]) := by
   have e₁ : m.isoFst = eqToIso ha := Iso.ext hfst
   have e₂ : m.isoSnd = eqToIso hb := Iso.ext hsnd
   have h := m.iso_hom_eq
   rw [e₁, e₂] at h
-  simp only [eqToIso.inv, eqToHom_whiskerRight, Strict.associator_eqToIso, eqToIso.hom] at h
+  simp only [eqToIso.inv, CategoryTheory.Bicategory.eqToHom_whiskerRight, CategoryTheory.Bicategory.Strict.associator_eqToIso, eqToIso.hom] at h
   rw [eqToHom_comp_iff] at h
   rw [h]
   simp only [eqToHom_trans, eqToHom_trans_assoc]
@@ -126,8 +128,8 @@ filler of `P` whiskered by `k` equal to the one whiskered by `k'` along those eq
 underlies a pre-morphism from the square `P` transported along `k`, with eqToHom comparisons. -/
 def TwoCommSq.PreHom.ofEqToHom (P : TwoCommSq f g) {t : 𝔅} {k k' : t ⟶ P.pt}
     (hfst : k ≫ P.fst = k' ≫ P.fst) (hsnd : k ≫ P.snd = k' ≫ P.snd)
-    (h : k ◁ P.iso.hom = eqToHom (by rw [← Strict.assoc, hfst, Strict.assoc]) ≫
-      (k' ◁ P.iso.hom) ≫ eqToHom (by rw [← Strict.assoc, ← hsnd, Strict.assoc])) :
+    (h : k ◁ P.iso.hom = eqToHom (by rw [← CategoryTheory.Bicategory.Strict.assoc, hfst, CategoryTheory.Bicategory.Strict.assoc]) ≫
+      (k' ◁ P.iso.hom) ≫ eqToHom (by rw [← CategoryTheory.Bicategory.Strict.assoc, ← hsnd, CategoryTheory.Bicategory.Strict.assoc])) :
     TwoCommSq.PreHom (P.ofComparison k (Iso.refl _) (Iso.refl _)) P where
   hom := k'
   isoFst := eqToIso hfst
@@ -136,8 +138,8 @@ def TwoCommSq.PreHom.ofEqToHom (P : TwoCommSq f g) {t : 𝔅} {k k' : t ⟶ P.pt
     change ((Iso.refl (k ≫ P.fst)).hom ▷ f ≫ (α_ k P.fst f).hom ≫ k ◁ P.iso.hom ≫
       (α_ k P.snd g).inv ≫ (Iso.refl (k ≫ P.snd)).symm.hom ▷ g) ≫ (eqToIso hsnd).hom ▷ g ≫
         (α_ k' P.snd g).hom = (eqToIso hfst).hom ▷ f ≫ (α_ k' P.fst f).hom ≫ k' ◁ P.iso.hom
-    simp only [Iso.refl_hom, Iso.refl_symm, id_whiskerRight, Category.id_comp, eqToIso.hom,
-      eqToHom_whiskerRight, Strict.associator_eqToIso, eqToIso.inv, h, Category.assoc,
+    simp only [Iso.refl_hom, Iso.refl_symm, CategoryTheory.Bicategory.id_whiskerRight, Category.id_comp, eqToIso.hom,
+      CategoryTheory.Bicategory.eqToHom_whiskerRight, CategoryTheory.Bicategory.Strict.associator_eqToIso, eqToIso.inv, h, Category.assoc,
       eqToHom_trans, eqToHom_trans_assoc]
     simp
 
@@ -146,10 +148,11 @@ end Strict
 end CategoryTheory.Bicategory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The functor from algebraic spaces to algebraic stacks is faithful.** -/
 theorem algebraicSpaceStackFunctor_map_injective {X Y : AlgebraicSpaces B S hS} {f g : X ⟶ Y}
@@ -209,11 +212,11 @@ of `I` as a 2-fibre product of `x` and `y` in the 2-category of algebraic stacks
 theorem exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj
     {𝒰 𝒱 𝒳 : AlgebraicStacks.{u, w} B S hS} (x : 𝒰 ⟶ 𝒳) (y : 𝒱 ⟶ 𝒳)
     (h : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} x.hom y.hom).pt) :
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} x.hom y.hom).pt) :
     ∃ (I : AlgebraicSpaces B S hS) (a : (algebraicSpaceStackFunctor.{u, w} B S hS).obj I ⟶ 𝒰)
       (b : (algebraicSpaceStackFunctor.{u, w} B S hS).obj I ⟶ 𝒱) (γ : a ≫ x ≅ b ≫ y),
-      Nonempty (Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y)) := by
-  let P0 := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} x.hom y.hom
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y)) := by
+  let P0 := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} x.hom y.hom
   obtain ⟨F, hF, ⟨e⟩⟩ := h
   let I : AlgebraicSpaces B S hS := ⟨F, hF⟩
   let k : ((algebraicSpaceStackFunctor.{u, w} B S hS).obj I).val ⟶ P0.pt :=
@@ -224,12 +227,12 @@ theorem exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj
   let b : (algebraicSpaceStackFunctor.{u, w} B S hS).obj I ⟶ 𝒱 :=
     Bicategory.InducedBicategory.mkHom (k ≫ P0.snd)
   let γ : a ≫ x ≅ b ≫ y := Bicategory.InducedBicategory.isoMk Q0.iso
-  have hQ : Bicategory.IsTwoFibreProduct
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct
       (AlgebraicStacks.toCatFiberedInGroupoids B S hS ⟨_, _, _, γ⟩) :=
-    Bicategory.isTwoFibreProduct_of_isEquivalence_to
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_isEquivalence_to
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         x.hom y.hom)
-      (Bicategory.TwoCommSq.PreHom.ofComparison P0 k _ _)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofComparison P0 k _ _)
       (inferInstanceAs e.toEquivalence.inverse.IsEquivalence)
   exact ⟨I, a, b, γ, ⟨AlgebraicStacks.isTwoFibreProduct_of_toCatFiberedInGroupoids B S hS _ hQ⟩⟩
 
@@ -248,7 +251,7 @@ theorem exists_isTwoFibreProduct_algebraicSpaceStackFunctor
     ∃ (I : AlgebraicSpaces B S hS) (p : I ⟶ U) (q : I ⟶ V)
       (γ : (algebraicSpaceStackFunctor.{u, w} B S hS).map p ≫ x ≅
         (algebraicSpaceStackFunctor.{u, w} B S hS).map q ≫ y),
-      Nonempty (Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y)) := by
+      Nonempty (CategoryTheory.Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y)) := by
   obtain ⟨I, a, b, γ, hγ⟩ := exists_isTwoFibreProduct_algebraicSpaceStackFunctor_obj x y
     (hasAlgebraicSpaceProducts_of_hasRepresentableDiagonal.{u, u, u + 1, u, u, u, u} B S hS 𝒳.val
       (SelfIntersection.hasRepresentableDiagonal_of_isAlgebraicStack B S hS 𝒳.val 𝒳.property)
@@ -263,7 +266,7 @@ theorem exists_isTwoFibreProduct_algebraicSpaceStackFunctor
 
 section UniversalProperty
 
-open Bicategory
+open Bicategory _root_.Stacks.CategoryTheory.Bicategory
 
 variable {𝒳 : AlgebraicStacks.{u, w} B S hS} {U V I : AlgebraicSpaces B S hS}
   {x : (algebraicSpaceStackFunctor.{u, w} B S hS).obj U ⟶ 𝒳}
@@ -276,7 +279,7 @@ Let `I` with `p`, `q`, `γ` be a 2-fibre product of `x : U ⟶ 𝒳` and `y : V 
 `a : T ⟶ U`, `b : T ⟶ V` of algebraic spaces and a 2-isomorphism `η : x ∘ a ≅ y ∘ b` there is a
 morphism `h : T ⟶ I` with `p ∘ h = a`, `q ∘ h = b` and `η = h^*γ`, read along these equalities. -/
 theorem exists_lift_of_isTwoFibreProduct_algebraicSpaceStackFunctor
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y))
+    (hP : IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y))
     {T : AlgebraicSpaces B S hS} (a : T ⟶ U) (b : T ⟶ V)
     (η : (algebraicSpaceStackFunctor.{u, w} B S hS).map a ≫ x ≅
       (algebraicSpaceStackFunctor.{u, w} B S hS).map b ≫ y) :
@@ -290,11 +293,11 @@ theorem exists_lift_of_isTwoFibreProduct_algebraicSpaceStackFunctor
         η.hom = eqToHom e₁ ≫ ((algebraicSpaceStackFunctor.{u, w} B S hS).map h ◁ γ.hom) ≫
           eqToHom e₂ := by
   obtain ⟨hom, isoFst, isoSnd, compat⟩ :=
-    Bicategory.twoFibreProductPreHom hP ⟨_, _, _, η⟩
+    twoFibreProductPreHom hP ⟨_, _, _, η⟩
   obtain ⟨h, rfl⟩ := exists_map_eq hom
   have ha := eq_of_hom₂_algebraicSpaceStackFunctor_obj isoFst.hom
   have hb := eq_of_hom₂_algebraicSpaceStackFunctor_obj isoSnd.hom
-  have key := Bicategory.TwoCommSq.PreHom.iso_hom_eq_eqToHom ⟨_, isoFst, isoSnd, compat⟩ ha hb
+  have key := CategoryTheory.Bicategory.TwoCommSq.PreHom.iso_hom_eq_eqToHom ⟨_, isoFst, isoSnd, compat⟩ ha hb
     ((subsingleton_hom₂_algebraicSpaceStackFunctor_obj _ _).elim _ _)
     ((subsingleton_hom₂_algebraicSpaceStackFunctor_obj _ _).elim _ _)
   exact ⟨h, algebraicSpaceStackFunctor_map_injective
@@ -307,7 +310,7 @@ theorem exists_lift_of_isTwoFibreProduct_algebraicSpaceStackFunctor
 Two morphisms `h, h' : T ⟶ I` into a 2-fibre product of algebraic spaces with `p ∘ h = p ∘ h'`,
 `q ∘ h = q ∘ h'` and `h^*γ = h'^*γ` along these equalities are equal. -/
 theorem hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
-    (hP : Bicategory.IsTwoFibreProduct (⟨_, _, _, γ⟩ : Bicategory.TwoCommSq x y))
+    (hP : IsTwoFibreProduct (⟨_, _, _, γ⟩ : CategoryTheory.Bicategory.TwoCommSq x y))
     {T : AlgebraicSpaces B S hS} {h h' : T ⟶ I} (hp : h ≫ p = h' ≫ p) (hq : h ≫ q = h' ≫ q)
     (e₁ : (algebraicSpaceStackFunctor.{u, w} B S hS).map h ≫
         (algebraicSpaceStackFunctor.{u, w} B S hS).map p ≫ x =
@@ -320,16 +323,16 @@ theorem hom_ext_of_isTwoFibreProduct_algebraicSpaceStackFunctor
     (hγ : (algebraicSpaceStackFunctor.{u, w} B S hS).map h ◁ γ.hom =
       eqToHom e₁ ≫ ((algebraicSpaceStackFunctor.{u, w} B S hS).map h' ◁ γ.hom) ≫ eqToHom e₂) :
     h = h' := by
-  let P : Bicategory.TwoCommSq x y := ⟨_, _, _, γ⟩
+  let P : CategoryTheory.Bicategory.TwoCommSq x y := ⟨_, _, _, γ⟩
   have map_eq : ∀ {W : AlgebraicSpaces B S hS} (r : I ⟶ W), h ≫ r = h' ≫ r →
       (algebraicSpaceStackFunctor.{u, w} B S hS).map h ≫
         (algebraicSpaceStackFunctor.{u, w} B S hS).map r =
       (algebraicSpaceStackFunctor.{u, w} B S hS).map h' ≫
         (algebraicSpaceStackFunctor.{u, w} B S hS).map r :=
     fun r e => by rw [← Functor.map_comp, ← Functor.map_comp, e]
-  let m₂ := Bicategory.TwoCommSq.PreHom.ofEqToHom P (map_eq p hp) (map_eq q hq) hγ
-  obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hP
-    (Bicategory.TwoCommSq.PreHom.ofComparison P _ (Iso.refl _) (Iso.refl _)) m₂
+  let m₂ := CategoryTheory.Bicategory.TwoCommSq.PreHom.ofEqToHom P (map_eq p hp) (map_eq q hq) hγ
+  obtain ⟨θ, -, -⟩ := twoFibreProductPreHom_rel hP
+    (CategoryTheory.Bicategory.TwoCommSq.PreHom.ofComparison P _ (Iso.refl _) (Iso.refl _)) m₂
   exact algebraicSpaceStackFunctor_map_injective (eq_of_hom₂_algebraicSpaceStackFunctor_obj
     (θ.hom : (algebraicSpaceStackFunctor.{u, w} B S hS).map h ⟶
       (algebraicSpaceStackFunctor.{u, w} B S hS).map h'))
@@ -339,3 +342,4 @@ end UniversalProperty
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

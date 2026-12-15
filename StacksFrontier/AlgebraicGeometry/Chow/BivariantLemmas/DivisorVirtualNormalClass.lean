@@ -160,7 +160,7 @@ theorem BivariantClass.eq_of_cap_fundamentalChowClass_eq (C : ChowSituation.{u})
     (sY : Y ⟶ C.S) [LocallyOfFiniteType sY] (f : W ⟶ Y) [LocallyOfFiniteType f]
     (hf : f ≫ sY = sW) (p : ℤ)
     {c d : BivariantClass C G sW sY f hf p}
-    (h : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [IsIntegral T] (k : ℤ),
+    (h : ∀ {T : Scheme.{u}} (g : T ⟶ Y) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral T] (k : ℤ),
       c.cap g k (fundamentalChowClass C (g ≫ sY) k) =
         d.cap g k (fundamentalChowClass C (g ≫ sY) k)) :
     c = d := by
@@ -204,7 +204,7 @@ formula behind it is proved, as Stacks 02T8 and Stacks 02TB, but at a closed sub
 and against the cycle of a scheme-theoretic intersection; see the implementation notes. The
 statement is about the Gysin cap operation alone. -/
 def GysinCapFundamentalOffDivisor : Prop :=
-  ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [IsIntegral Y] (n : ℤ),
+  ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y] (n : ℤ),
     (¬ ∃ h : Y ⟶ (Stacks.Divisors.zeroScheme X L s).subscheme,
       h ≫ gysinTripleInclusion L s = g) →
     gysinBivariantCap C G sX L s g n (fundamentalChowClass C (g ≫ sX) n) =
@@ -220,7 +220,7 @@ This is Definition 02T8 in the contained case. The lemma
 component rule of Stacks 02SO, which is not connected to any cap product on Chow groups — that
 is Stacks 0B7G, which is not formalized — so the value is carried against the family `cTop`. -/
 def GysinCapFundamentalOnDivisor (cTop : DivisorTopChernCapFamily C sX L s) : Prop :=
-  ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [IsIntegral Y] (n : ℤ),
+  ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y] (n : ℤ),
     (∃ h : Y ⟶ (Stacks.Divisors.zeroScheme X L s).subscheme,
       h ≫ gysinTripleInclusion L s = g) →
     gysinBivariantCap C G sX L s g n (fundamentalChowClass C (g ≫ sX) n) =
@@ -244,7 +244,7 @@ same family `cTop` as the Gysin side. -/
 def VirtualNormalCapFundamentalOnDivisor (cTop : DivisorTopChernCapFamily C sX L s)
     (c : BivariantClass C G (gysinTripleInclusion L s ≫ sX) sX (gysinTripleInclusion L s) rfl
       ((1 : ℕ) : ℤ)) : Prop :=
-  ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [IsIntegral Y] (n : ℤ),
+  ∀ {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y] (n : ℤ),
     (∃ h : Y ⟶ (Stacks.Divisors.zeroScheme X L s).subscheme,
       h ≫ gysinTripleInclusion L s = g) →
     c.cap g n (fundamentalChowClass C (g ≫ sX) n) =
@@ -276,7 +276,7 @@ theorem gysinBivariantCap_eq_virtualNormalGysinCap_of_offDivisor
       (bundleFlatPullback C (gysinTripleInclusion L s ≫ sX) sNB (gysinTripleInclusion L s) q hq 1
         P.flat P.relativeDimension hdesc) P c)
     (hoff : GysinCapFundamentalOffDivisor C G sX L s)
-    {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [IsIntegral Y] (n : ℤ)
+    {Y : Scheme.{u}} (g : Y ⟶ X) [LocallyOfFiniteType g] [AlgebraicGeometry.IsIntegral Y] (n : ℤ)
     (hY : ¬ ∃ h : Y ⟶ (Stacks.Divisors.zeroScheme X L s).subscheme,
       h ≫ gysinTripleInclusion L s = g)
     (hdim : schemeDeltaDimension C

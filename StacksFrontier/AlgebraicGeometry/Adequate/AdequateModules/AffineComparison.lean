@@ -93,19 +93,19 @@ site.
 
 That the construction lands in adequate functors is [Stacks, Tag 06VI], which the source cites
 here and which the library proves outright. -/
-public noncomputable def adequateComparison {τ : CoveringTopology} {A : CommRingCat.{u}}
+public noncomputable def adequateComparison {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}}
     (B : BigSite τ (Spec A)) :
     (adequate.{u, max u m} B).FullSubcategory ⥤
-      (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).FullSubcategory :=
+      (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).FullSubcategory :=
   ObjectProperty.lift _
     ((adequate.{u, max u m} B).ι ⋙ affineSectionsFunctor B A (𝟙 (Spec A)))
     fun F ↦ isAdequate_affineSectionFunctor.{u, m} B F.obj F.property A (𝟙 (Spec A)) B.base_mem
 
 /-- The comparison functor of [Stacks, Tag 06ZJ] is the affine-section functor: composing it
 with the two subcategory inclusions returns `Stacks.Adequate.affineSectionsFunctor`. -/
-public theorem adequateComparison_ι {τ : CoveringTopology} {A : CommRingCat.{u}}
+public theorem adequateComparison_ι {τ : AlgebraicGeometry.CoveringTopology} {A : CommRingCat.{u}}
     (B : BigSite τ (Spec A)) :
-    adequateComparison.{u, m} B ⋙ (adequateOn.{u, max u m} A (schemeSizeBelow B.cutoff)).ι =
+    adequateComparison.{u, m} B ⋙ (adequateOn.{u, max u m} A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).ι =
       (adequate.{u, max u m} B).ι ⋙ affineSectionsFunctor B A (𝟙 (Spec A)) := rfl
 
 end Stacks.Adequate

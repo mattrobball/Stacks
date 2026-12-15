@@ -69,18 +69,20 @@ required (`CategoryTheory.IsGrothendieckAbelian.exists_family_isFiltered_isColim
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
@@ -164,14 +166,14 @@ def chartTransition (F : Modules.{u, u} B S hS U.obj U.property)
     (modulePullback B S hS tw).obj ((modulePullback B S hS φ).obj F) ⟶
       (modulePullback B S hS sw).obj ((modulePullback B S hS φ).obj F) :=
   modulePullbackUnflatten φ
-    (comp₃ (pullbackTransport F ha) (modulePullbackReindex ψ α) (pullbackTransport F hb))
+    (CategoryTheory.comp₃ (pullbackTransport F ha) (modulePullbackReindex ψ α) (pullbackTransport F hb))
 
 /-- Flattened, the transition morphism read on a chart is the reindexing of `α` along `ψ`, as a
 row composite. -/
 theorem modulePullbackFlatten_chartTransition₃ (F : Modules.{u, u} B S hS U.obj U.property)
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) :
     modulePullbackFlatten φ (chartTransition ha hb F α) =
-      comp₃ (pullbackTransport F ha) (modulePullbackReindex ψ α) (pullbackTransport F hb) :=
+      CategoryTheory.comp₃ (pullbackTransport F ha) (modulePullbackReindex ψ α) (pullbackTransport F hb) :=
   modulePullbackFlatten_unflatten φ _
 
 /-- Flattened, the transition morphism read on a chart is the reindexing of `α` along `ψ`. -/
@@ -179,7 +181,7 @@ theorem modulePullbackFlatten_chartTransition (F : Modules.{u, u} B S hS U.obj U
     (α : (modulePullback B S hS t).obj F ⟶ (modulePullback B S hS s).obj F) :
     modulePullbackFlatten φ (chartTransition ha hb F α) =
       pullbackTransport F ha ≫ modulePullbackReindex ψ α ≫ pullbackTransport F hb :=
-  (modulePullbackFlatten_chartTransition₃ ha hb F α).trans (comp₃_eq _ _ _)
+  (modulePullbackFlatten_chartTransition₃ ha hb F α).trans (CategoryTheory.comp₃_eq _ _ _)
 
 /-- `ψ^*α` read through the comparisons `ψ^* t^* ≅ (ψ ≫ t)^*` and `ψ^* s^* ≅ (ψ ≫ s)^*` of
 Stacks 03LU is the reindexing of `α` along `ψ`. -/
@@ -588,9 +590,9 @@ def ChartSeparates {EW : QuasicoherentSheaves.{u, u} B S hS (objectsGroupoid G).
   ∀ (N : QuasicoherentSheaves.{u, u} B S hS (objectsGroupoid G).objects.obj
       (objectsGroupoid G).objects.property) (a b : ((objectsFunctor G).obj M.F).F ⟶ N),
     ιW ≫ a.hom = ιW ≫ b.hom →
-      Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
+      AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
           ((chartEqv[G]).inverse.map a).hom O x =
-        Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
+        AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
           ((chartEqv[G]).inverse.map b).hom O x
 
 /-- **The closure step on the chart**: every local section of `φ^*ℱ` lies in a bounded
@@ -608,7 +610,7 @@ theorem exists_chart_closure (hs : IsFlat B S hS G.source.hom)
       (ιW : EW.obj ⟶ ((objectsFunctor G).obj M.F).F.obj)
       (βW : (modulePullback B S hS (chartTarget G)).obj EW.obj ⟶
         (modulePullback B S hS (chartSource G)).obj EW.obj),
-      CardinalGeneration.IsCardinalGenerated Z (chartCardinal G) ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z (chartCardinal G)) ∧
       Nonempty (EW.obj ≅ (objectsAssociatedModuleFunctor (T := (objectsPresentation G).U)
         (U := (objectsGroupoid G).objects) rfl).obj Z) ∧
       Mono ιW ∧ IsTransitionSquare (chartTarget G) (chartSource G) ιW βW
@@ -777,9 +779,9 @@ def ChartAgree {N : QuasicoherentModule B S hS G} (a b : M ⟶ N)
     (O : ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Opens)
     (x : Γ((((chartEqv[G]).inverse.obj ((objectsFunctor G).obj M.F).F).obj :
       ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Modules), O)) : Prop :=
-  Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
+  AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
       ((chartEqv[G]).inverse.map (chartHom a)).hom O x =
-    Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
+    AlgebraicGeometry.Scheme.Modules.Hom.app (X := (BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U)
       ((chartEqv[G]).inverse.map (chartHom b)).hom O x
 
 variable (G) in
@@ -839,7 +841,7 @@ theorem exists_bounded_submodule_of_chart_section (hs : IsFlat B S hS G.source.h
       (_ : M'.F = (objectsFunctor G).objPreimage Y')
       (Z : ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Modules)
       (_ : Z.IsQuasicoherent),
-      CardinalGeneration.IsCardinalGenerated Z (chartCardinal G) ∧
+      (Stacks.SheafOfModules.IsCardinalGenerated Z (chartCardinal G)) ∧
       Nonempty (Y'.F.obj ≅ (objectsAssociatedModuleFunctor (T := (objectsPresentation G).U)
         (U := (objectsGroupoid G).objects) rfl).obj Z) ∧
       GroupoidSeparates G j O x := by
@@ -870,7 +872,7 @@ containing, up to isomorphism, the bounded submodules of
 theorem app_eq_of_separating_bounded (hs : IsFlat B S hS G.source.hom)
     {Q : ObjectProperty ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Modules}
     (hPQ : ∀ Z : ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Modules,
-      Z.IsQuasicoherent → CardinalGeneration.IsCardinalGenerated Z (chartCardinal G) →
+      Z.IsQuasicoherent → (Stacks.SheafOfModules.IsCardinalGenerated Z (chartCardinal G)) →
         Q.isoClosure Z)
     {Ind₀ : Type u} {rep₀ : Ind₀ → QuasicoherentModule B S hS (objectsGroupoid G)}
     (hrep₀ : ∀ (Y : QuasicoherentModule B S hS (objectsGroupoid G)) (z : Subtype Q)
@@ -913,7 +915,7 @@ submodules of
 theorem eq_of_separating_bounded (hs : IsFlat B S hS G.source.hom)
     {Q : ObjectProperty ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Modules}
     (hPQ : ∀ Z : ((BigFppfOver.toScheme B S hS).obj (objectsPresentation G).U).Modules,
-      Z.IsQuasicoherent → CardinalGeneration.IsCardinalGenerated Z (chartCardinal G) →
+      Z.IsQuasicoherent → (Stacks.SheafOfModules.IsCardinalGenerated Z (chartCardinal G)) →
         Q.isoClosure Z)
     {Ind₀ : Type u} {rep₀ : Ind₀ → QuasicoherentModule B S hS (objectsGroupoid G)}
     (hrep₀ : ∀ (Y : QuasicoherentModule B S hS (objectsGroupoid G)) (z : Subtype Q)
@@ -945,10 +947,10 @@ theorem exists_isSeparating (hs : IsFlat B S hS G.source.hom) :
   classical
   let P := objectsPresentation G
   let Pz : ObjectProperty ((BigFppfOver.toScheme B S hS).obj P.U).Modules := fun M =>
-    M.IsQuasicoherent ∧ CardinalGeneration.IsCardinalGenerated M (chartCardinal G)
+    M.IsQuasicoherent ∧ (Stacks.SheafOfModules.IsCardinalGenerated M (chartCardinal G))
   have : ObjectProperty.EssentiallySmall.{u}
       (fun M : ((BigFppfOver.toScheme B S hS).obj P.U).Modules =>
-        CardinalGeneration.IsCardinalGenerated M (chartCardinal G)) :=
+        (Stacks.SheafOfModules.IsCardinalGenerated M (chartCardinal G))) :=
     AlgebraicGeometry.CardinalGenerated.essentiallySmall_isCardinalGenerated
       (X := ((BigFppfOver.toScheme B S hS).obj P.U).toRingedSpace) (chartCardinal G)
   have : ObjectProperty.EssentiallySmall.{u} Pz :=
@@ -997,7 +999,7 @@ theorem exists_small_generating_family (hs : IsFlat B S hS G.source.hom)
           Nonempty (IsColimit (isomorphicGeneratorSubobjectCocone T F M)) := by
   let := abelian_of_closure G hs ht
   have := isGrothendieckAbelian G hs ht
-  obtain ⟨T, F, hF⟩ := IsGrothendieckAbelian.exists_family_isFiltered_isColimit.{u}
+  obtain ⟨T, F, hF⟩ := CategoryTheory.IsGrothendieckAbelian.exists_family_isFiltered_isColimit.{u}
     (C := QuasicoherentModule B S hS G)
   exact ⟨T, F, hF⟩
 
@@ -1006,3 +1008,4 @@ end QuasicoherentModule
 end AlgebraicGeometry.Space
 
 end
+end Stacks

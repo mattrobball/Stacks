@@ -48,9 +48,10 @@ is what the tag string below discloses.
 * [Stacks Project, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe v u v' u'
 
@@ -90,3 +91,4 @@ theorem exists_shortExact_map_pullbackModules (hS : S.ShortExact)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

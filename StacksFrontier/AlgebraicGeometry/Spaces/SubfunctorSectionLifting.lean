@@ -38,15 +38,17 @@ used in practice.
 * [Stacks Project, Tag 0BGY](https://stacks.math.columbia.edu/tag/0BGY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism whose restriction from the preimage of a subfunctor onto that subfunctor is an
@@ -55,7 +57,7 @@ isomorphism has an invertible base change to the subfunctor. This is the convers
 theorem isIso_pullback_snd_of_isIso_fromPreimage (g : F ⟶ W) (W₀ : Subfunctor W)
     (h : IsIso (W₀.fromPreimage g)) : IsIso (pullback.snd g W₀.ι) := by
   have hp : IsPullback ((W₀.preimage g).ι) (W₀.fromPreimage g) g W₀.ι :=
-    (Subfunctor.isPullback_fromPreimage W₀ g).flip
+    (CategoryTheory.Subfunctor.isPullback_fromPreimage W₀ g).flip
   have he : hp.isoPullback.hom ≫ pullback.snd g W₀.ι = W₀.fromPreimage g :=
     hp.isoPullback_hom_snd
   have _ := h
@@ -89,3 +91,4 @@ theorem existsUnique_app_eq_of_mem (g : F ⟶ W) (W₀ : Subfunctor W)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

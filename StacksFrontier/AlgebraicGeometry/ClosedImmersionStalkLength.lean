@@ -27,13 +27,15 @@ ideal stalk.
 * [Stacks Project, Tag 02QU](https://stacks.math.columbia.edu/tag/02QU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The length of `T` over itself is the colength of the kernel, for a surjective ring
 homomorphism `f : R →+* T`.** -/
@@ -46,7 +48,7 @@ theorem Module.length_self_eq_length_quotient_ker {R T : Type*} [CommRing R] [Co
   have h2 := length_quotient_ker_eq_length f hf
   rw [← h1, ← h2]
 
-variable {X Z : Scheme.{u}} (j : Z ⟶ X) [IsClosedImmersion j] (v : Z)
+variable {X Z : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] (v : Z)
 
 /-- **The length of the stalk of a closed subscheme, over itself, is the colength of the kernel
 of the stalk map.** -/
@@ -58,7 +60,7 @@ theorem length_stalk_self_eq_length_quotient_ker_stalkMap :
 
 /-- **The length of the stalk of a closed subscheme, over itself, is the colength of the stalk of
 its ideal sheaf.** -/
-theorem length_stalk_self_eq_length_quotient_stalk_ker (U : X.Opens) (hU : IsAffineOpen U)
+theorem length_stalk_self_eq_length_quotient_stalk_ker (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U)
     (hv : j v ∈ U) :
     Module.length (Z.presheaf.stalk v) (Z.presheaf.stalk v) =
       Module.length (X.presheaf.stalk (j v))
@@ -69,3 +71,4 @@ theorem length_stalk_self_eq_length_quotient_stalk_ker (U : X.Opens) (hU : IsAff
 end AlgebraicGeometry
 
 end
+end Stacks

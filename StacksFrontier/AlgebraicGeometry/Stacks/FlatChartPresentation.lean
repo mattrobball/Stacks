@@ -35,15 +35,17 @@ well-nigh affine stack along an étale, separated, stabilizer-preserving 1-morph
 * [Stacks Project, Tag 04WY](https://stacks.math.columbia.edu/tag/04WY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace ChartBaseChange
 
@@ -83,7 +85,7 @@ canonical 1-morphism from its quotient stack to `𝒳` is an equivalence over th
 (Stacks 04WY). -/
 theorem exists_flatChartPresentation (f : schemeStack.{u, w} B S hS W ⟶ 𝒳)
     (eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS W).val.val.p
-      (presheafOfCategories
+      (CategoryTheory.presheafOfCategories
         ((⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩ : AlgebraicSpaces B S hS).obj ⋙
           typeToCat)).p)
     (hsurj : IsSurjective B S hS f) (hflat : AlgebraicStacks.IsFlat B S hS f)
@@ -93,7 +95,7 @@ theorem exists_flatChartPresentation (f : schemeStack.{u, w} B S hS W ⟶ 𝒳)
       (eR : StacksRepresentableCFG.EquivalenceOver
         (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS W).val 𝒳.val
           f.hom.hom).val.p
-        (presheafOfCategories
+        (CategoryTheory.presheafOfCategories
           ((⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS).obj ⋙
             typeToCat)).p)
       (s t : V ⟶ W)
@@ -105,7 +107,7 @@ theorem exists_flatChartPresentation (f : schemeStack.{u, w} B S hS W ⟶ 𝒳)
       yoneda.map t = SelfIntersection.relationTargetMap eU eR ∧
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map s) ∧
       Stacks.Morphisms.IsFiniteLocallyFree ((BigFppfOver.toScheme B S hS).map t) ∧
-      Nonempty (Functor.IsEquivalenceOver
+      Nonempty (CategoryTheory.Functor.IsEquivalenceOver
         (Stack.quotientStack (SelfIntersection.selfIntersectionPresentation eU eR
           𝒳.property).groupoid).p
         𝒳.val.val.p
@@ -114,7 +116,7 @@ theorem exists_flatChartPresentation (f : schemeStack.{u, w} B S hS W ⟶ 𝒳)
   classical
   obtain ⟨hrep, hfin⟩ := hfin
   obtain ⟨-, hfp⟩ := hfp
-  let 𝒰 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+  let 𝒰 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
     schemeFibredCategory B S hS W
   let F : 𝒰 ⟶ 𝒳.val := f.hom
   let Uₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩
@@ -125,7 +127,7 @@ theorem exists_flatChartPresentation (f : schemeStack.{u, w} B S hS W ⟶ 𝒳)
   let R₀ : AlgebraicSpaces B S hS := ⟨Robj, hRobj⟩
   let eR₀' : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (R₀.obj ⋙ typeToCat)).p := eR₀
   -- the relative properties of the presentation
   have hfinP : HasRelativeProperty.{u, u, u + 1, u} B S hS
       (Space.finiteMorphismProperty B S hS) F hrep := hfin
@@ -150,8 +152,8 @@ theorem exists_flatChartPresentation (f : schemeStack.{u, w} B S hS W ⟶ 𝒳)
   let Rₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS 𝒰 𝒳.val F.hom).val.p
-      (presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p :=
-    eR₀'.trans (PresheafOfCategories.equivalenceOverOfIso iV)
+      (CategoryTheory.presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p :=
+    eR₀'.trans (CategoryTheory.PresheafOfCategories.equivalenceOverOfIso iV)
   -- Stacks 04WY: the canonical 1-morphism out of `[W/R]` is an equivalence
   have E := SelfIntersection.nonempty_isEquivalenceOver_canonicalMap eU eR 𝒳.property
     (fun T y hy G hG he => ⟨hsurjP T y hy G hG he, hflatP T y hy G hG he,
@@ -190,3 +192,4 @@ end FlatChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

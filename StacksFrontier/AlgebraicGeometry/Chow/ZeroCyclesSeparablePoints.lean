@@ -131,9 +131,9 @@ theorem isAlgebraic_residueField_of_isClosed (k : Type u) [Field k] {X : Scheme.
     Algebra.IsAlgebraic k (X.residueField x) := by
   let : Algebra k (X.residueField x) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫ p.appTop ≫ X.Γevaluation x).hom.toAlgebra
-  let : FinTrdeg k (X.residueField x) := residueField_finTrdeg k p x
+  let : FinTrdeg k (X.residueField x) := AlgebraicGeometry.residueField_finTrdeg k p x
   have h : Cardinal.toNat (Algebra.trdeg k (X.residueField x)) = 0 :=
-    natTrdegResidueField_eq_zero_of_isClosed k X p x hx
+    AlgebraicGeometry.natTrdegResidueField_eq_zero_of_isClosed k X p x hx
   refine trdeg_eq_zero_iff.mp ?_
   rcases Cardinal.toNat_eq_zero.mp h with h0 | hinf
   · exact h0
@@ -160,7 +160,7 @@ theorem isClosed_singleton_of_relativeDimension_eq_zero (k : Type u) [Field k] {
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] {x : X}
     (hx : relativeDimension (fieldChowSituation k).dimensionFunction p x = 0) :
     IsClosed ({x} : Set X) := by
-  have hW : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have : Subsingleton (integralComponentAt x).subscheme :=
     subsingleton_subscheme_of_schemeDeltaDimension_eq_zero k p (integralComponentAt x) hW
       (schemeDeltaDimension_integralComponentAt_of_relativeDimension_eq (fieldChowSituation k) p
@@ -237,7 +237,7 @@ divisors of sections of a very ample sheaf, both étale over `k`. It is proved f
 `StacksFrontier.AlgebraicGeometry.Chow.ZeroCyclesSeparablePointsBertini`. -/
 def SeparablePointComplementaryCycles (k : Type u) [Field k] : Prop :=
   ∀ {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [Smooth p] [IsProper p],
-    IsProjectiveMorphism p → ∀ x : X, IsClosed ({x} : Set X) →
+    AlgebraicGeometry.IsProjectiveMorphism p → ∀ x : X, IsClosed ({x} : Set X) →
       ∃ Z Z' : CycleGroup (fieldChowSituation k) p 0,
         (∀ y : X, Z.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
         (∀ y : X, Z'.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
@@ -276,7 +276,7 @@ The per-point statement is proved for every field as
 both in `StacksFrontier.AlgebraicGeometry.Chow.ZeroCyclesSeparablePointsBertini`. -/
 theorem mem_closure_separablePointClasses (k : Type u) [Field k] {X : Scheme.{u}}
     (p : X ⟶ (fieldChowSituation k).S) [Smooth p] [IsProper p]
-    (hproj : IsProjectiveMorphism p) (h0FH5 : SeparablePointComplementaryCycles.{u} k)
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism p) (h0FH5 : SeparablePointComplementaryCycles.{u} k)
     (α : chowGroup (fieldChowSituation k) p 0) :
     α ∈ AddSubgroup.closure (separablePointClasses k p) := by
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace p
@@ -305,7 +305,7 @@ closed points, all of which have separable residue field. This is a special case
 `Stacks.Chow.mem_closure_separablePointClasses_of_isProjectiveMorphism`. -/
 theorem mem_closure_separablePointClasses_of_perfectField (k : Type u) [Field k] [PerfectField k]
     {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [Smooth p] [IsProper p]
-    (hproj : IsProjectiveMorphism p) (α : chowGroup (fieldChowSituation k) p 0) :
+    (hproj : AlgebraicGeometry.IsProjectiveMorphism p) (α : chowGroup (fieldChowSituation k) p 0) :
     α ∈ AddSubgroup.closure (separablePointClasses k p) :=
   mem_closure_separablePointClasses k p hproj
     (separablePointComplementaryCycles_of_perfectField k) α

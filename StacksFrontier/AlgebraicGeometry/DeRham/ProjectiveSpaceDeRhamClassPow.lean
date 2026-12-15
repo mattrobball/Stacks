@@ -119,19 +119,19 @@ derived global sections of modules. -/
 theorem deRhamFirstChernClass_eq_deRhamFirstChernClassPicard (L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L)
     (hL' : Stacks.SheafOfModules.IsInvertible X.toRingedSpace.sheaf.obj
-      (_root_.structureSheaf X.toRingedSpace.sheaf).property L) :
+      (structureSheaf X.toRingedSpace.sheaf).property L) :
     Stacks.DeRhamBaseChange.deRhamFirstChernClassPicard p
         (Stacks.WeilCohomology.picardClassOf X L hL) =
-      Scheme.Hom.deRhamFirstChernClass p L hL' := by
+      AlgebraicGeometry.Scheme.Hom.deRhamFirstChernClass p L hL' := by
   have e : Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
       (Stacks.WeilCohomology.picardClassOf X L hL) =
       Stacks.SheafOfModules.Picard.classOf X.toRingedSpace.sheaf.obj
-        (_root_.structureSheaf X.toRingedSpace.sheaf).property L hL' :=
+        (structureSheaf X.toRingedSpace.sheaf).property L hL' :=
     Stacks.GluePicard.picardModelAddEquiv_classOf X.toRingedSpace L _
-  refine (congrArg (fun c => (SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-    (Scheme.Hom.deRhamAlgebras p) (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))
-      2).hom.hom (SheafOfModules.deRhamFirstChernClassAbelian (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) c)) e).trans ?_
+  refine (congrArg (fun c => (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p) (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))
+      2).hom.hom (AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) c)) e).trans ?_
   rfl
 
 end ChernClass
@@ -145,24 +145,24 @@ variable {X S : Scheme.{u}} (p : X ⟶ S)
 /-- The transport `eqToHom` of the module realization of de Rham cohomology along an equality of
 degrees is `AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology`. -/
 theorem eqToHom_hom_eq_reindexDeRhamCohomology {m k : ℤ} (h : m = k)
-    (x : SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p)) m) :
-    (eqToHom (congrArg (SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras p)
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras p))) h)).hom x =
-      SheafOfModules.reindexDeRhamCohomology _ _ h x := by
+    (x : AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)) m) :
+    (eqToHom (congrArg (AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras p))) h)).hom x =
+      AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology _ _ h x := by
   subst h
   rfl
 
 /-- **The Čech cup product, read in a degree `k = i + j`, is the transported cup product of
 Section 0FM3**, for `X` of affine diagonal. -/
 theorem deRhamCup_eq_reindexDeRhamCohomology [IsAffineHom (pullback.diagonal (terminal.from X))]
-    (i j k : ℤ) (h : i + j = k) (x : Scheme.Hom.deRhamCohomologyBaseModule p i)
-    (y : Scheme.Hom.deRhamCohomologyBaseModule p j) :
-    Scheme.Hom.deRhamCup p i j k h x y =
-      SheafOfModules.reindexDeRhamCohomology _ _ h
-        (SheafOfModules.deRhamCohomologyCup _ _ i j x y) := by
+    (i j k : ℤ) (h : i + j = k) (x : AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p i)
+    (y : AlgebraicGeometry.Scheme.Hom.deRhamCohomologyBaseModule p j) :
+    AlgebraicGeometry.Scheme.Hom.deRhamCup p i j k h x y =
+      AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology _ _ h
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ i j x y) := by
   subst h
-  exact Scheme.Hom.deRhamCup_eq_deRhamCohomologyCup p i j x y
+  exact AlgebraicGeometry.Scheme.Hom.deRhamCup_eq_deRhamCohomologyCup p i j x y
 
 end Reindex
 
@@ -178,26 +178,26 @@ It is stated for arbitrary de Rham data `B` and `D`, so that its rewrites act on
 than on the concrete de Rham data of a scheme, where each of them is expensive. -/
 theorem deRhamCohomologyPow_two_eq_smul {X : RingedSpace.{u, u}}
     {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-    (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (B : SheafOfModules.TensorExteriorSymmetricAlgebras
       (Opens.grothendieckTopology X.carrier)
-      (SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
-    (D : SheafOfModules.DeRhamDifferential B)
-    (ξ : SheafOfModules.deRhamCohomology B D ((2 : ℕ) : ℤ))
-    (a : (SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤))
-    (c : ∀ t : ℕ, SheafOfModules.deRhamCohomology B D ((2 * t : ℕ) : ℤ))
-    (h0 : SheafOfModules.deRhamCohomologyPow B D 2 ξ 0 = a • c 0)
-    (hc : ∀ t : ℕ, c (t + 1) = SheafOfModules.reindexDeRhamCohomology B D
+      (AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+    (D : AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
+    (ξ : AlgebraicGeometry.SheafOfModules.deRhamCohomology B D ((2 : ℕ) : ℤ))
+    (a : (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A).obj.obj (op ⊤))
+    (c : ∀ t : ℕ, AlgebraicGeometry.SheafOfModules.deRhamCohomology B D ((2 * t : ℕ) : ℤ))
+    (h0 : AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow B D 2 ξ 0 = a • c 0)
+    (hc : ∀ t : ℕ, c (t + 1) = AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology B D
       (by push_cast; ring : ((2 * t : ℕ) : ℤ) + ((2 : ℕ) : ℤ) = ((2 * (t + 1) : ℕ) : ℤ))
-      (SheafOfModules.deRhamCohomologyCup B D ((2 * t : ℕ) : ℤ) ((2 : ℕ) : ℤ) (c t) ξ))
-    (t : ℕ) : SheafOfModules.deRhamCohomologyPow B D 2 ξ t = a • c t := by
+      (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup B D ((2 * t : ℕ) : ℤ) ((2 : ℕ) : ℤ) (c t) ξ))
+    (t : ℕ) : AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow B D 2 ξ t = a • c t := by
   induction t with
   | zero => exact h0
   | succ t ih =>
-    rw [SheafOfModules.deRhamCohomologyPow_succ, ih,
-      SheafOfModules.deRhamCohomologyCup_smul_right,
-      SheafOfModules.reindexDeRhamCohomology_smul, SheafOfModules.deRhamCohomologyCup_comm,
+    rw [AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow_succ, ih,
+      AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_smul_right,
+      AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology_smul, AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_comm,
       Int.negOnePow_even _ ⟨((2 * t : ℕ) : ℤ), by push_cast; ring⟩, Units.val_one, one_smul,
-      SheafOfModules.reindexDeRhamCohomology_reindexDeRhamCohomology, hc]
+      AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology_reindexDeRhamCohomology, hc]
 
 end CupPower
 
@@ -211,7 +211,7 @@ variable (A : Type u) [CommRing A] (n : ℕ)
 
 /-- `𝒪(1)` on `ℙⁿ_A`, as a module on the scheme. -/
 abbrev projectiveTwistOne : (AlgebraicGeometry.Proj (polyGrading A n)).Modules :=
-  ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) 1
+  AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (polyGrading A n) 1
 
 /-- `𝒪(1)` is invertible on `ℙⁿ_A`, in the form in which Picard classes are formed. -/
 theorem isInvertible_projectiveTwistOne :
@@ -223,8 +223,8 @@ theorem isInvertible_projectiveTwistOne :
 
 /-- **The de Rham first Chern class `c₁^{dR}(𝒪(1)) ∈ H^2_{dR}(ℙⁿ_A/A)`**, on the Picard group. -/
 abbrev projectiveChernClass :
-    SheafOfModules.deRhamCohomology (Scheme.Hom.deRhamAlgebras (projToSpecCoeff A n))
-      (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (projToSpecCoeff A n))) 2 :=
+    AlgebraicGeometry.SheafOfModules.deRhamCohomology (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projToSpecCoeff A n))
+      (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projToSpecCoeff A n))) 2 :=
   Stacks.DeRhamBaseChange.deRhamFirstChernClassPicard (projToSpecCoeff A n)
     (Stacks.WeilCohomology.picardClassOf _ (projectiveTwistOne A n)
       (isInvertible_projectiveTwistOne A n))
@@ -237,18 +237,18 @@ theorem exists_basis_projectiveDeRhamCohomology_classPow (K : Type u) [Field K] 
         (DirectSum ℤ fun m : ℤ => ↥(projectiveDeRhamCohomology K n m)),
       ∀ i : Fin (n + 1), b i = DirectSum.lof K ℤ (fun m : ℤ => ↥(projectiveDeRhamCohomology K n m))
         ((2 * (i : ℕ) : ℕ) : ℤ)
-        (SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass K n) i) := by
+        (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass K n) i) := by
   classical
   obtain ⟨hb, hz⟩ := exists_basis_and_isZero_projectiveDeRhamCohomology K n
   -- the Čech classes, read in the realization by derived global sections
-  let raw : ℤ → Type u := fun m => SheafOfModules.deRhamCohomology
-    (Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))
-    (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))) m
+  let raw : ℤ → Type u := fun m => AlgebraicGeometry.SheafOfModules.deRhamCohomology
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))
+    (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))) m
   let ch : ∀ t : ℕ, raw ((2 * t : ℕ) : ℤ) := fun t => projectiveDeRhamChernPow K n t
   -- the unit is a nonzero multiple of the Čech unit
   obtain ⟨b0, hb0⟩ := hb 0 (Nat.zero_le n)
   let one : ↥(projectiveDeRhamCohomology K n (2 * ((0 : ℕ) : ℤ))) :=
-    SheafOfModules.deRhamOneClass _ _
+    AlgebraicGeometry.SheafOfModules.deRhamOneClass _ _
   let lam : K := b0.repr one 0
   have hone : one = lam • projectiveDeRhamChernPow K n 0 := by
     rw [← hb0]
@@ -258,39 +258,39 @@ theorem exists_basis_projectiveDeRhamCohomology_classPow (K : Type u) [Field K] 
     rw [h0, zero_smul] at hone
     apply b0.ne_zero 0
     rw [hb0]
-    have h1 := SheafOfModules.deRhamCohomologyCup_one_left _ _ 0
+    have h1 := AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_one_left _ _ 0
       (show raw 0 from projectiveDeRhamChernPow K n 0)
-    have h2 : (SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))
-        (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))) :
+    have h2 : (AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (projToSpecCoeff K n))) :
           raw 0) = 0 := hone
-    rw [h2, SheafOfModules.deRhamCohomologyCup_zero_left,
-      SheafOfModules.reindexDeRhamCohomology_zero] at h1
+    rw [h2, AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup_zero_left,
+      AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology_zero] at h1
     exact h1.symm
   -- the scalar `λ`, acting through the global sections of the base ring sheaf
   let a : Stacks.DeRhamWeil.baseSectionRing (projToSpecCoeff K n) :=
     Stacks.DeRhamWeil.baseScalarHom (projToSpecCoeff K n)
       ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom lam)
   -- the Čech first Chern class is the Picard one
-  have hc : projectiveChernClass K n = Scheme.Hom.deRhamFirstChernClass (projToSpecCoeff K n)
+  have hc : projectiveChernClass K n = AlgebraicGeometry.Scheme.Hom.deRhamFirstChernClass (projToSpecCoeff K n)
       (projectiveTwistOne K n)
       (Stacks.AlgebraicGeometry.ProjectiveSpaceHodge.isInvertible_projectiveTwistingSheafOne K n) :=
     deRhamFirstChernClass_eq_deRhamFirstChernClassPicard _ _ _ _
   -- the recursion of the Čech powers
-  have hch : ∀ t : ℕ, ch (t + 1) = SheafOfModules.reindexDeRhamCohomology _ _
+  have hch : ∀ t : ℕ, ch (t + 1) = AlgebraicGeometry.SheafOfModules.reindexDeRhamCohomology _ _
       (by push_cast; ring : ((2 * t : ℕ) : ℤ) + ((2 : ℕ) : ℤ) = ((2 * (t + 1) : ℕ) : ℤ))
-      (SheafOfModules.deRhamCohomologyCup _ _ ((2 * t : ℕ) : ℤ) ((2 : ℕ) : ℤ) (ch t)
+      (AlgebraicGeometry.SheafOfModules.deRhamCohomologyCup _ _ ((2 * t : ℕ) : ℤ) ((2 : ℕ) : ℤ) (ch t)
         (projectiveChernClass K n)) := by
     intro t
-    have e1 := Scheme.Hom.deRhamChernPow_succ (projToSpecCoeff K n) (projectiveTwistOne K n)
+    have e1 := AlgebraicGeometry.Scheme.Hom.deRhamChernPow_succ (projToSpecCoeff K n) (projectiveTwistOne K n)
       (Stacks.AlgebraicGeometry.ProjectiveSpaceHodge.isInvertible_projectiveTwistingSheafOne K n) t
     rwa [deRhamCup_eq_reindexDeRhamCohomology, ← hc] at e1
   -- `ξ^t = λ c^t`
-  have key : ∀ t : ℕ, (SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass K n) t :
+  have key : ∀ t : ℕ, (AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass K n) t :
       raw ((2 * t : ℕ) : ℤ)) = a • ch t :=
     deRhamCohomologyPow_two_eq_smul _ _ (projectiveChernClass K n) a ch hone hch
   refine exists_basis_directSum_of_lines (M := fun m : ℤ => ↥(projectiveDeRhamCohomology K n m))
     (fun i : Fin (n + 1) => ((2 * (i : ℕ) : ℕ) : ℤ)) ?_
-    (fun i => SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass K n) i) ?_ ?_
+    (fun i => AlgebraicGeometry.SheafOfModules.deRhamCohomologyPow _ _ 2 (projectiveChernClass K n) i) ?_ ?_
   · intro i j h
     have h' : 2 * (i : ℕ) = 2 * (j : ℕ) := Nat.cast_injective h
     exact Fin.ext (by omega)

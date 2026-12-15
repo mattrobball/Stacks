@@ -54,15 +54,17 @@ three of its statements are open.
 * [Stacks Project, Tag 06MT](https://stacks.math.columbia.edu/tag/06MT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A represented algebraic stack has the points of its scheme.** If the scheme underlying an
 object `U` of the big fppf site of `S` has at most one point, then so does the algebraic stack it
@@ -84,7 +86,7 @@ theorem subsingleton_points_fieldSpectrumStack (F : FieldSpectrum B S hS) :
     Subsingleton (points B S hS (schemeStack.{u, w} B S hS F.base).val.val
       (Classical.choose (schemeStack.{u, w} B S hS F.base).property)) :=
   subsingleton_points_schemeStack.{u, w} B S hS F.base
-    (Scheme.homeoOfIso F.isSpec).injective.subsingleton
+    (AlgebraicGeometry.Scheme.homeoOfIso F.isSpec).injective.subsingleton
 
 /-- **Condition (3) of Stacks 06MT implies its condition (1).** A monomorphism `f : 𝒵 ⟶ 𝒳`
 admitting a surjective 1-morphism to `𝒵` from the algebraic stack of the spectrum of a field, one
@@ -107,3 +109,4 @@ theorem hasSingletonPointMonomorphism_of_flatFieldCover
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

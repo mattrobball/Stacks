@@ -53,9 +53,10 @@ the two factorizations mention differ by a proof argument.
 * [Stacks Project, Tag 0CMW](https://stacks.math.columbia.edu/tag/0CMW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.TwoFibreProductOver
 
@@ -69,7 +70,7 @@ variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.
   [(structureFunctor p𝒮 p𝒮 p𝒮' G G).IsFibered]
   {hG : G ⋙ p𝒮' = p𝒮}
   (hΔ : Functor.IsFibredOneMorphism p𝒮 (structureFunctor p𝒮 p𝒮 p𝒮' G G) (diagonal hG))
-  (h𝒮 : p𝒮.IsFiberedInGroupoids) {U V : 𝒞} (x : p𝒮.Fiber U) (h : V ⟶ U)
+  (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮)) {U V : 𝒞} (x : p𝒮.Fiber U) (h : V ⟶ U)
 
 omit [p𝒮.IsFibered] [p𝒮'.IsFibered] [(structureFunctor p𝒮 p𝒮 p𝒮' G G).IsFibered] in
 /-- **The two components of the fibre of the diagonal on a morphism are that morphism.** This is
@@ -134,7 +135,7 @@ lemma toFiberPullback_map_mapPullbackFiberIso_inv_fst :
         ((Functor.fiberFunctorOfCompEq hΔ.comp_eq U).obj x) h h𝒮).inv := by
   refine (Iso.inv_ext ?_).symm
   rw [← toFiberPullback_map_mapPullbackFiberIso_hom_fst p𝒮 p𝒮' G hΔ h𝒮 x h,
-    ← CategoricalPullback.comp_fst, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id,
+    ← CategoricalPullback.comp_fst, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id,
     CategoricalPullback.id_fst]
 
 omit [p𝒮'.IsFibered] in
@@ -163,9 +164,10 @@ lemma toFiberPullback_map_mapPullbackFiberIso_inv_snd :
         ((Functor.fiberFunctorOfCompEq hΔ.comp_eq U).obj x) h h𝒮).inv := by
   refine (Iso.inv_ext ?_).symm
   rw [← toFiberPullback_map_mapPullbackFiberIso_hom_snd p𝒮 p𝒮' G hΔ h𝒮 x h,
-    ← CategoricalPullback.comp_snd, ← Functor.map_comp, Iso.hom_inv_id, Functor.map_id,
+    ← CategoricalPullback.comp_snd, ← Functor.map_comp, Iso.hom_inv_id, CategoryTheory.Functor.map_id,
     CategoricalPullback.id_snd]
 
 end CategoryTheory.TwoFibreProductOver
 
 end
+end Stacks

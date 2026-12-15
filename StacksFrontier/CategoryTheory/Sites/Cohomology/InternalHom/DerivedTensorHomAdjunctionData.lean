@@ -55,9 +55,10 @@ Stacks 08J9, registered on `AlgebraicGeometry.RingedSite.derivedCurryNatIso`.
 * [Stacks Project, Tag 0B6D](https://stacks.math.columbia.edu/tag/0B6D)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ProjectionFormulaInternalHomOnRingedTopoi
 
 namespace AlgebraicGeometry.RingedSite
@@ -92,3 +93,4 @@ def derivedTensorHomAdjunctionDatum :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -39,9 +39,10 @@ so `CategoryTheory.Functor.IsStronglyCartesian.domainIsoOfBaseIso` identifies `A
 and descending is invariant under that identification.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
@@ -80,14 +81,14 @@ comparison isomorphism, gives a section of `relVertHomPresheaf`.** Here `a`, the
 are given; see
 `CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre.exists_nonempty_relVertHom_of_hom` for
 the form in which they are produced from the morphism alone. -/
-lemma nonempty_relVertHom_of_isHomLift (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = Over.map U.hom) (hF : F ⋙ q = p)
+lemma nonempty_relVertHom_of_isHomLift (hp : (Functor.IsFiberedInGroupoids p))
+    (hq : (Functor.IsFiberedInGroupoids q)) (hY : Y ⋙ RelProdP p q F = Over.map U.hom) (hF : F ⋙ q = p)
     (a : Over U.left) (A : RelProd p q F) (c : A ⟶ Y.obj (Over.mk (𝟙 U.left)))
     (g : A.base ≅ (Over.map U.hom).obj a) (f' : A.base ⟶ U)
     (hf' : (RelProdP p q F).IsHomLift f' c) (hg : f' = g.hom ≫ Functor.structHom U a)
     (hA : ∃ β : A.x ⟶ A.y, F.map β = A.iso.hom) :
     Nonempty (RelVertHom (Over.map U.hom) Y a) := by
-  have hRP : (RelProdP p q F).IsFiberedInGroupoids :=
+  have hRP : (Functor.IsFiberedInGroupoids (RelProdP p q F)) :=
     TwoFibreProductOver.isFiberedInGroupoids p p q F F hp hp hq hF hF
   have _ : (RelProdP p q F).IsHomLift (Functor.structHom U a)
       (Y.map (Functor.toMkId U a)) :=
@@ -105,8 +106,8 @@ lemma nonempty_relVertHom_of_isHomLift (hp : p.IsFiberedInGroupoids)
 comparison isomorphism, lies over an object of the slice over which `relVertHomPresheaf` has a
 section.** The object of the slice is the base morphism of the morphism, read as a morphism of
 `𝒟` into `U.left`; its underlying object of `𝒟` is that of the base of `A`. -/
-lemma exists_nonempty_relVertHom_of_hom (hp : p.IsFiberedInGroupoids)
-    (hq : q.IsFiberedInGroupoids) (hY : Y ⋙ RelProdP p q F = Over.map U.hom) (hF : F ⋙ q = p)
+lemma exists_nonempty_relVertHom_of_hom (hp : (Functor.IsFiberedInGroupoids p))
+    (hq : (Functor.IsFiberedInGroupoids q)) (hY : Y ⋙ RelProdP p q F = Over.map U.hom) (hF : F ⋙ q = p)
     (A : RelProd p q F) (c : A ⟶ Y.obj (Over.mk (𝟙 U.left)))
     (hA : ∃ β : A.x ⟶ A.y, F.map β = A.iso.hom) :
     ∃ a : Over U.left, a.left = A.base.left ∧
@@ -140,3 +141,4 @@ end Slice
 end CategoryTheory.TwoFibreProductOver.RelativeDiagonalFibre
 
 end
+end Stacks

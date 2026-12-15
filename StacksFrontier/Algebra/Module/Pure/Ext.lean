@@ -22,9 +22,11 @@ particular when it is of finite presentation.
 * [Stacks Project, Tag 0706](https://stacks.math.columbia.edu/tag/0706)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Module
+open scoped _root_.Module
 
 section
 
@@ -647,3 +649,4 @@ end
 end Module
 
 end
+end Stacks

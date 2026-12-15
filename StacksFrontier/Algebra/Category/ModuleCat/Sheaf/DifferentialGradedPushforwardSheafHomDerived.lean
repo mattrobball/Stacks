@@ -103,11 +103,13 @@ setting of the resolutions of [Stacks, Tag 0FT0] and [Stacks, Tag 0FSH].
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u v₁ v₂ u₁ u₂
 
 namespace CategoryTheory.Localization
+open scoped _root_.CategoryTheory.Localization
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [HasZeroObject C] [HasShift C ℤ] [Preadditive C] [∀ n : ℤ, (shiftFunctor C n).Additive]
@@ -125,7 +127,7 @@ theorem eq_zero_of_isLocalOn_of_distinguished (P : C → Prop)
     (hres : ∀ X : C, ∃ (Y : C) (s : Y ⟶ X), W s ∧ P Y)
     (hshift : ∀ X : C, P X → P ((shiftFunctor C (-1 : ℤ)).obj X))
     (T : Triangle C) (hT : T ∈ distTriang C) (hs : W T.mor₁)
-    (h₁ : W.IsLocalOn P T.obj₁) (h₂ : W.IsLocalOn P T.obj₂)
+    (h₁ : (MorphismProperty.IsLocalOn W P T.obj₁)) (h₂ : (MorphismProperty.IsLocalOn W P T.obj₂))
     {X : C} (hX : P X) (g : X ⟶ T.obj₃) : g = 0 := by
   have hb := fun {Z : C} (hZ : P Z) =>
     bijective_comp_map_of_isLocalOn L W P hres h₁ h₂ T.mor₁ hs hZ
@@ -151,6 +153,7 @@ theorem eq_zero_of_isLocalOn_of_distinguished (P : C → Prop)
 end CategoryTheory.Localization
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 section Sectionwise
 
@@ -168,7 +171,7 @@ theorem exact_of_forall_exists_preimage (S : ShortComplex (SheafOfModules.{u} R)
   have hF : (S.map F).Exact := PresheafOfModules.exact_of_sectionwise _ fun T x =>
     ⟨fun hx => h T x hx, by
       rintro ⟨y, rfl⟩
-      exact (S.map (evaluation R T)).moduleCat_zero_apply y⟩
+      exact (S.map (_root_.SheafOfModules.evaluation R T)).moduleCat_zero_apply y⟩
   have hlim : PreservesFiniteLimits a := inferInstance
   have hzero : a.PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_preserves_terminal_object
@@ -192,6 +195,7 @@ end Sectionwise
 end SheafOfModules
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
@@ -227,7 +231,7 @@ theorem exists_d_eq_of_forall_eq_zero (M : DifferentialGradedModule.{u, u, u} A)
       (HomotopyCategory.quotient A).map 0 := h0.trans (Functor.map_zero _ _ _).symm
   obtain ⟨H⟩ := (HomotopyCategory.quotient_map_eq_iff _ _).1 h0'
   refine ⟨(H.app n).val.app U z, ?_⟩
-  have hc := congrArg (fun φ => homSections φ U z) (H.comm n)
+  have hc := congrArg (fun φ => Root.SheafOfModules.homSections φ U z) (H.comm n)
   simp only [homSections_sub, homSections_add, homSections_comp] at hc
   rw [hz] at hc
   simp only [map_zero, add_zero, zero_f, homSections_zero, sub_zero] at hc
@@ -258,18 +262,18 @@ theorem isFlatObj_shift {Z : HomotopyCategory.{u, u, u} A} (hZ : IsFlatObj Z) (k
 morphism is a quasi-isomorphism between local objects is zero. -/
 private theorem eq_zero_of_isLocalOn_flat {T : Triangle (HomotopyCategory.{u, u, u} A)}
     (hT : T ∈ distTriang (HomotopyCategory.{u, u, u} A)) (hs : quasiIsomorphisms.{u, u, u} A T.mor₁)
-    (h₁ : (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj T.obj₁)
-    (h₂ : (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj T.obj₂)
+    (h₁ : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj T.obj₁))
+    (h₂ : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj T.obj₂))
     {P : HomotopyCategory.{u, u, u} A} (hP : IsFlatObj P) (g : P ⟶ T.obj₃) : g = 0 :=
-  Localization.eq_zero_of_isLocalOn_of_distinguished (toDerivedCategory.{u, u, u} A)
+  CategoryTheory.Localization.eq_zero_of_isLocalOn_of_distinguished (toDerivedCategory.{u, u, u} A)
     (quasiIsomorphisms.{u, u, u} A) IsFlatObj (exists_quasiIso_isFlatObj A)
     (fun _ hW => isFlatObj_shift hW (-1)) T hT hs h₁ h₂ hP g
 
 /-- **The cone of a quasi-isomorphism between objects local for the quasi-isomorphisms between
 flat objects receives only the zero morphism from a flat object.** -/
 theorem eq_zero_of_isLocalOn_cone {H J : DifferentialGradedModule.{u, u, u} A}
-    (hH : (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj ((HomotopyCategory.quotient A).obj H))
-    (hJ : (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj ((HomotopyCategory.quotient A).obj J))
+    (hH : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj ((HomotopyCategory.quotient A).obj H)))
+    (hJ : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj ((HomotopyCategory.quotient A).obj J)))
     (s : H ⟶ J) (hs : QuasiIso s.toHomologicalComplex) (P : DifferentialGradedModule.{u, u, u} A)
     (hP : IsFlatObj ((HomotopyCategory.quotient A).obj P))
     (g : (HomotopyCategory.quotient A).obj P ⟶ (HomotopyCategory.quotient A).obj (cone s)) :
@@ -311,8 +315,8 @@ is precomposition with `s ⊗ 𝒩`, a quasi-isomorphism, on morphisms into `ℐ
 all quasi-isomorphisms (Tag 0FSX). -/
 theorem isLocalOn_sheafHom (N : DifferentialGradedBimodule.{u, u, u} A A')
     {I : DifferentialGradedModule.{u, u, u} A'} (hI : IsDGInjective I) :
-    (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj
-      ((HomotopyCategory.quotient A).obj ((sheafHomFunctor N).obj I)) := by
+    (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj
+      ((HomotopyCategory.quotient A).obj ((sheafHomFunctor N).obj I))) := by
   intro Y Z t ht hY hZ
   let D := RelativeTensor.tensorFunctorDataDgTensorRight (Osharp := X.O) N
   let L : HomotopyCategory.{u, u, u} A ⥤ HomotopyCategory.{u, u, u} A' := homotopyTensorFunctor D
@@ -354,8 +358,8 @@ into `𝒞` vanishes, so every cocycle of `𝒞` over an object of the site is a
 The sections of `f_*𝒞` over `V` are those of `𝒞` over `f(V)`, so `f_*𝒞` is acyclic; and it is the
 third vertex of the image of the triangle under the triangulated functor `K(f_*)`. -/
 theorem quasiIsomorphisms_homotopyPushforwardFunctor_map {H J : HomotopyCategory.{u, u, u} A}
-    (hH : (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj H)
-    (hJ : (quasiIsomorphisms.{u, u, u} A).IsLocalOn IsFlatObj J) (s : H ⟶ J)
+    (hH : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj H))
+    (hJ : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) IsFlatObj J)) (s : H ⟶ J)
     (hs : quasiIsomorphisms.{u, u, u} A s) :
     quasiIsomorphisms.{u, u, u} B ((homotopyPushforwardFunctor φ).map s) := by
   obtain ⟨Z, g, h, hT⟩ := distinguished_cocone_triangle s
@@ -487,20 +491,20 @@ theorem exists_iso_rightDerived_pushforwardSheafHom
       βT.app K ≫ e.hom.app ((toDerivedCategory.{u, u, u} A').obj K) =
         βf.app ((homotopySheafHomFunctor (sheafHomHomotopyExtension N)).obj K) ≫
           Rf.map (βH.app K) := by
-  have : (RH ⋙ Rf).IsRightDerivedFunctor (Functor.rightDerivedCompUnit βH βf)
+  have : (RH ⋙ Rf).IsRightDerivedFunctor (CategoryTheory.Functor.rightDerivedCompUnit βH βf)
       (quasiIsomorphisms.{u, u, u} A') :=
-    Functor.isRightDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A') βH βf
+    CategoryTheory.Functor.isRightDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A') βH βf
       (fun Z => IsKInjective Z.as ∧ GradedInjective Z.as)
       (exists_quasiIso_isDGInjective.{u, u, u} A')
       (fun I hI Z => bijective_toDerivedCategory_map (hasKInjectiveResolutions_dg.{u, u, u} A')
         Z hI.1 hI.2)
       (fun I hI => isIso_app_of_isRightDerivedFunctor RH βH (I := I.as) ⟨hI.2, hI.1⟩)
       (fun I hI => isIso_app_sheafHom φ Rf βf N (I := I.as) ⟨hI.2, hI.1⟩)
-  refine ⟨Functor.rightDerivedNatIso RT (RH ⋙ Rf) βT (Functor.rightDerivedCompUnit βH βf)
+  refine ⟨Functor.rightDerivedNatIso RT (RH ⋙ Rf) βT (CategoryTheory.Functor.rightDerivedCompUnit βH βf)
     (quasiIsomorphisms.{u, u, u} A')
     (eqToIso (by rw [homotopyPushforwardSheafHom_eq_comp φ N])), fun K => ?_⟩
   rw [Functor.rightDerivedNatIso_hom, Functor.rightDerivedNatTrans_app,
-    Functor.rightDerivedCompUnit_app, eqToIso.hom, eqToHom_app]
+    CategoryTheory.Functor.rightDerivedCompUnit_app, eqToIso.hom, eqToHom_app]
   exact Category.id_comp _
 
 /-- **The right derived extension `RT : D(𝒜', d) ⥤ D(ℬ, d)` of the functor
@@ -575,3 +579,4 @@ theorem exists_iso_derivedPushforwardSheafHom
 end Main
 
 end SheafOfModules.DifferentialGradedModule
+end Stacks

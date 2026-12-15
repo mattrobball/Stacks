@@ -19,21 +19,24 @@ concrete category with the exactness properties the two statements need, so both
   small site inverts exactly the locally bijective maps.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 universe w
 
 /-- Sheafification of abelian presheaves exists on a small site. -/
-theorem smallSiteHasSheafify {D : Type w} [SmallCategory D] (K : GrothendieckTopology D) :
-    HasSheafify K AddCommGrpCat.{w} := inferInstance
+theorem smallSiteHasSheafify {D : Type w} [CategoryTheory.SmallCategory D] (K : CategoryTheory.GrothendieckTopology D) :
+    CategoryTheory.HasSheafify K AddCommGrpCat.{w} := inferInstance
 
 /-- On a small site, the maps of abelian presheaves inverted by sheafification are exactly the
 locally bijective ones. -/
-theorem smallSiteWEqualsLocallyBijective {D : Type w} [SmallCategory D]
-    (K : GrothendieckTopology D) : K.WEqualsLocallyBijective AddCommGrpCat.{w} := inferInstance
+theorem smallSiteWEqualsLocallyBijective {D : Type w} [CategoryTheory.SmallCategory D]
+    (K : CategoryTheory.GrothendieckTopology D) : K.WEqualsLocallyBijective AddCommGrpCat.{w} := inferInstance
 
 end CategoryTheory
 
 end
+end Stacks

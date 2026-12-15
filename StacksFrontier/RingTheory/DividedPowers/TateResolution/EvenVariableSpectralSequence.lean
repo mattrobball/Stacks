@@ -105,11 +105,13 @@ stated.
 * [Stacks Project, Tag 012K](https://stacks.math.columbia.edu/tag/012K)
 -/
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.Tor
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.Tor
 
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
 universe u v w
 
@@ -924,3 +926,4 @@ end Statement
 end DividedPowers.TateResolution
 
 end
+end Stacks

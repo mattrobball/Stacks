@@ -61,7 +61,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -98,7 +98,7 @@ public theorem idealPowerMultiple_comap_eq_bot_of_pushforward_eq_bot
 is a coherent adic system along `ℐ`. Then `(G_n)` is a coherent adic system along
 `ℐ_Z = ℐ 𝒪_Z`. -/
 public theorem isCoherentAdicSystem_comap_of_pushforward (I : X.IdealSheafData)
-    {G : ℕᵒᵖ ⥤ Z.Modules} (hcoh : ∀ n : ℕᵒᵖ, (G.obj n).IsCoherent)
+    {G : ℕᵒᵖ ⥤ Z.Modules} (hcoh : ∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent (G.obj n)))
     (hpush : IsCoherentAdicSystem I (G ⋙ Scheme.Modules.pushforward i)) :
     IsCoherentAdicSystem (I.comap i) G := by
   let hff := Stacks.ClosedImmersion.fullyFaithfulPushforward i
@@ -141,9 +141,9 @@ Noetherian scheme and `ℐ ⊆ 𝒪_X` a quasi-coherent sheaf of ideals. A coher
 the termwise direct image of a coherent adic system along `ℐ 𝒪_Z`. -/
 public theorem essImage_coherentAdicPushforwardClosed_of_annihilated (I : X.IdealSheafData)
     (F : CoherentAdicSystems I) (hF : IsSystemAnnihilatedBy i.ker F.obj) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     (coherentAdicPushforwardClosed i I).essImage F := by
-  let : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  let : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   let e : F.obj ≅ (F.obj ⋙ Scheme.Modules.pullback i) ⋙ Scheme.Modules.pushforward i :=
     NatIso.ofComponents
       (fun n ↦ @asIso _ _ _ _
@@ -151,9 +151,9 @@ public theorem essImage_coherentAdicPushforwardClosed_of_annihilated (I : X.Idea
         (isIso_unit_app_of_idealPowerMultiple_ker_eq_bot i (F.obj.obj n) (hF n.unop)))
       (fun {_ _} f ↦
         (Scheme.Modules.pullbackPushforwardAdjunction i).unit.naturality (F.obj.map f))
-  have hcohN : ∀ n : ℕᵒᵖ, ((F.obj ⋙ Scheme.Modules.pullback i).obj n).IsCoherent := fun n ↦
+  have hcohN : ∀ n : ℕᵒᵖ, (Root.SheafOfModules.IsCoherent ((F.obj ⋙ Scheme.Modules.pullback i).obj n)) := fun n ↦
     have := F.property.isCoherent n.unop
-    isCoherent_pullback i (F.obj.obj n)
+    AlgebraicGeometry.isCoherent_pullback i (F.obj.obj n)
   exact ⟨⟨F.obj ⋙ Scheme.Modules.pullback i,
       isCoherentAdicSystem_comap_of_pushforward i I hcohN
         (isCoherentAdicSystem_of_iso I e F.property)⟩,
@@ -170,25 +170,25 @@ public abbrev coherentAdicSystemAnnihilatedByKer (I : X.IdealSheafData) :
 /-- Termwise direct image as a functor
 `Coh(Z, ℐ 𝒪_Z) ⥤ { (ℱ_n) ∈ Coh(X, ℐ) : ker(i) ℱ_n = 0 }`. -/
 public def coherentAdicPushforwardKer (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     CoherentAdicSystems (I.comap i) ⥤
       (coherentAdicSystemAnnihilatedByKer i I).FullSubcategory :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   ObjectProperty.lift _ (coherentAdicPushforwardClosed i I)
     fun G n => idealPowerMultiple_ker_pushforward_eq_bot i (G.obj.obj (op n))
 
 /-- Forgetting the annihilation identifies `Stacks.Coherent.coherentAdicPushforwardKer` with
 termwise direct image. -/
 public theorem coherentAdicPushforwardKer_comp_ι (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     coherentAdicPushforwardKer i I ⋙ (coherentAdicSystemAnnihilatedByKer i I).ι =
       coherentAdicPushforwardClosed i I := rfl
 
 /-- `Stacks.Coherent.coherentAdicPushforwardKer` is fully faithful. -/
 public def fullyFaithfulCoherentAdicPushforwardKer (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     (coherentAdicPushforwardKer i I).FullyFaithful :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   Functor.FullyFaithful.ofCompFaithful
     (G := (coherentAdicSystemAnnihilatedByKer i I).ι)
     (show (coherentAdicPushforwardKer i I ⋙
@@ -197,23 +197,23 @@ public def fullyFaithfulCoherentAdicPushforwardKer (I : X.IdealSheafData) :
 
 /-- `Stacks.Coherent.coherentAdicPushforwardKer` is full. -/
 public instance coherentAdicPushforwardKer_full (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     (coherentAdicPushforwardKer i I).Full :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   (fullyFaithfulCoherentAdicPushforwardKer i I).full
 
 /-- `Stacks.Coherent.coherentAdicPushforwardKer` is faithful. -/
 public instance coherentAdicPushforwardKer_faithful (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     (coherentAdicPushforwardKer i I).Faithful :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   (fullyFaithfulCoherentAdicPushforwardKer i I).faithful
 
 /-- `Stacks.Coherent.coherentAdicPushforwardKer` is essentially surjective. -/
 public instance coherentAdicPushforwardKer_essSurj (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     (coherentAdicPushforwardKer i I).EssSurj :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   { mem_essImage F := by
       obtain ⟨G, ⟨e⟩⟩ :=
         essImage_coherentAdicPushforwardClosed_of_annihilated i I F.obj F.property
@@ -221,9 +221,9 @@ public instance coherentAdicPushforwardKer_essSurj (I : X.IdealSheafData) :
 
 /-- `Stacks.Coherent.coherentAdicPushforwardKer` is an equivalence. -/
 public instance coherentAdicPushforwardKer_isEquivalence (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     (coherentAdicPushforwardKer i I).IsEquivalence :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   { }
 
 /-- **The adic-system analogue of [Stacks, Tag 087T].** For a closed immersion `i : Z ⟶ X` into a
@@ -241,10 +241,10 @@ The stacks-087T attribute is not repeated here: that tag is the statement about 
 modules, which is `Stacks.ClosedImmersion.pushforwardCohEquivalence`. -/
 @[ega "III 5.3.5" "partial"]
 public def coherentAdicPushforwardKerEquivalence (I : X.IdealSheafData) :
-    letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+    letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
     CoherentAdicSystems (I.comap i) ≌
       (coherentAdicSystemAnnihilatedByKer i I).FullSubcategory :=
-  letI : IsLocallyNoetherian Z := isLocallyNoetherian_of_isClosedImmersion i
+  letI : IsLocallyNoetherian Z := AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion i
   (coherentAdicPushforwardKer i I).asEquivalence
 
 end
@@ -268,7 +268,7 @@ which the induction hypothesis on `V(𝒦)` algebraizes, and
 public theorem essImage_coherentAdicPushforwardClosed_subscheme
     (F : CoherentAdicSystems I) (hF : IsSystemAnnihilatedBy K F.obj) :
     letI : IsLocallyNoetherian K.subscheme :=
-      isLocallyNoetherian_of_isClosedImmersion K.subschemeι
+      AlgebraicGeometry.isLocallyNoetherian_of_isClosedImmersion K.subschemeι
     (coherentAdicPushforwardClosed K.subschemeι I).essImage F :=
   essImage_coherentAdicPushforwardClosed_of_annihilated K.subschemeι I F fun n ↦ by
     simpa only [Scheme.IdealSheafData.ker_subschemeι] using hF n

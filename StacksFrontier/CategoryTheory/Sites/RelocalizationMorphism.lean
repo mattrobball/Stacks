@@ -68,13 +68,15 @@ Tags covered: 04IN.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory _root_.CategoryTheory.CartesianMonoidalCategory
 
 universe v v' u u'
 
-variable {E : Type u} [Category.{v} E] {D : Type u'} [Category.{v'} D]
+variable {E : Type u} [CategoryTheory.Category.{v} E] {D : Type u'} [CategoryTheory.Category.{v'} D]
 
 /-- **Beck–Chevalley for slice categories.** If `F : E ⥤ D` preserves pullbacks then base change
 commutes with `Over.post F`:
@@ -87,21 +89,21 @@ This is the "formal" step in the proof of Stacks 04IN: it is where the left exac
 inverse image `f⁻¹` of a morphism of topoi is used. -/
 noncomputable def Over.postPullbackIso (F : E ⥤ D) [HasPullbacks E] [HasPullbacks D]
     [PreservesLimitsOfShape WalkingCospan F] {X Y : E} (g : X ⟶ Y) :
-    Over.pullback g ⋙ Over.post F ≅ Over.post F ⋙ Over.pullback (F.map g) :=
-  NatIso.ofComponents
-    (fun T => Over.isoMk (PreservesPullback.iso F T.hom g)
-      (by dsimp [Over.post]; simp [pullbackComparison_comp_snd]))
-    (fun {T T'} _ => Over.OverMorphism.ext (by
-      dsimp [Over.post]
+    CategoryTheory.Over.pullback g ⋙ CategoryTheory.Over.post F ≅ CategoryTheory.Over.post F ⋙ CategoryTheory.Over.pullback (F.map g) :=
+  CategoryTheory.NatIso.ofComponents
+    (fun T => CategoryTheory.Over.isoMk (PreservesPullback.iso F T.hom g)
+      (by dsimp [CategoryTheory.Over.post]; simp [pullbackComparison_comp_snd]))
+    (fun {T T'} _ => CategoryTheory.Over.OverMorphism.ext (by
+      dsimp [CategoryTheory.Over.post]
       apply pullback.hom_ext <;> simp [pullbackComparison_comp_snd]))
 
 /-- Base change along equal morphisms is the same functor.  Stated through uniqueness of right
 adjoints rather than `eqToIso`, since `Over.pullback` carries a `HasPullbacksAlong` instance that
 depends on the morphism, whereas `Over.map` does not. -/
 noncomputable def Over.pullbackCongr [HasPullbacks E] {X Y : E} {g g' : X ⟶ Y} (h : g = g') :
-    Over.pullback g ≅ Over.pullback g' :=
-  Adjunction.rightAdjointUniq (congrArg Over.map h ▸ Over.mapPullbackAdj g)
-    (Over.mapPullbackAdj g')
+    CategoryTheory.Over.pullback g ≅ CategoryTheory.Over.pullback g' :=
+  CategoryTheory.Adjunction.rightAdjointUniq (congrArg CategoryTheory.Over.map h ▸ CategoryTheory.Over.mapPullbackAdj g)
+    (CategoryTheory.Over.mapPullbackAdj g')
 
 /-- **Stacks 03EH**, on inverse images: relocalizing and then restricting is restricting, i.e.
 `j_{U/U'}⁻¹ ∘ j_{U'}⁻¹ = j_U⁻¹` where `j_{U/U'}⁻¹ = Over.pullback a` is base change along
@@ -110,18 +112,18 @@ noncomputable def Over.pullbackCongr [HasPullbacks E] {X Y : E} {g g' : X ⟶ Y}
 Both sides are right adjoints — of `Over.map a ⋙ Over.forget U'` and of `Over.forget U` — and
 those two left adjoints are equal on the nose by `CategoryTheory.Over.mapForget_eq`, so this is
 uniqueness of right adjoints. -/
-noncomputable def toOverCompPullbackIso [CartesianMonoidalCategory E] [HasPullbacks E]
+noncomputable def toOverCompPullbackIso [CategoryTheory.CartesianMonoidalCategory E] [HasPullbacks E]
     {U U' : E} (a : U ⟶ U') :
-    toOver U' ⋙ Over.pullback a ≅ toOver U :=
-  Adjunction.rightAdjointUniq
-    (Over.mapForget_eq a ▸ (Over.mapPullbackAdj a).comp (forgetAdjToOver U'))
-    (forgetAdjToOver U)
+    CategoryTheory.toOver U' ⋙ CategoryTheory.Over.pullback a ≅ CategoryTheory.toOver U :=
+  CategoryTheory.Adjunction.rightAdjointUniq
+    (CategoryTheory.Over.mapForget_eq a ▸ (CategoryTheory.Over.mapPullbackAdj a).comp (CategoryTheory.forgetAdjToOver U'))
+    (CategoryTheory.forgetAdjToOver U)
 
 end CategoryTheory
 
 namespace MorphismOfTopoi
 
-open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
+open CategoryTheory _root_.CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory
 
 universe v v' u u'
 
@@ -224,3 +226,4 @@ noncomputable def relocalizeCompPullbackIso {V V' : D} (b : V' ⟶ V) {U U' : E}
         Over.pullbackComp a c)
 
 end MorphismOfTopoi
+end Stacks

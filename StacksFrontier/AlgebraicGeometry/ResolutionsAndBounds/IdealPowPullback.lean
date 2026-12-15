@@ -71,7 +71,7 @@ universe u
 noncomputable section
 
 /-- **An element of `Ideal.map f J` is a finite sum `∑ rⱼ f(aⱼ)` with `aⱼ ∈ J`.** -/
-theorem Ideal.exists_sum_mul_of_mem_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
+theorem _root_.Stacks.Ideal.exists_sum_mul_of_mem_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     {J : Ideal R} {x : S} (hx : x ∈ J.map f) :
     ∃ (m : ℕ) (r : Fin m → S) (a : Fin m → R), (∀ j, a j ∈ J) ∧ x = ∑ j, r j * f (a j) := by
   obtain ⟨m, c, g, hsum⟩ := Submodule.mem_span_set'.1 hx

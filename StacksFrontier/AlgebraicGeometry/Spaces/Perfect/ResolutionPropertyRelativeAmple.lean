@@ -36,15 +36,17 @@ is quasi-compact, `T` may be taken to be a surjective étale chart of `Y`.
 * [Stacks Project, Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The base change of an `f`-ample module over an affine scheme is ample.**  For
 `f : X ⟶ Y` a morphism of algebraic spaces, `L` an `f`-ample module, `T` an affine scheme over
@@ -52,7 +54,7 @@ the base with a morphism to `Y`, and a cartesian square presenting the fibre pro
 scheme `U`, the pullback of `L` to `U` is invertible and ample. -/
 theorem isAmple_baseChangeModule_of_isRelativelyAmple {X Y : AlgebraicSpaces B S hS}
     {f : X ⟶ Y} {L : Modules.{u, u} B S hS X.obj X.property} (hL : IsRelativelyAmple B S hS f L)
-    (T U : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T U : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (g : yoneda.obj T ⟶ Y.obj) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ T)
     (hsq : IsPullback p (yoneda.map q) f.hom g) :
     ∃ hinv : Stacks.Ample.IsInvertibleModule ((BigFppfOver.toScheme B S hS).obj U)
@@ -68,13 +70,13 @@ theorem isAmple_baseChangeModule_of_isRelativelyAmple {X Y : AlgebraicSpaces B S
 resolution property.** -/
 theorem hasResolutionProperty_baseChange_of_isRelativelyAmple {X Y : AlgebraicSpaces B S hS}
     {f : X ⟶ Y} {L : Modules.{u, u} B S hS X.obj X.property} (hL : IsRelativelyAmple B S hS f L)
-    (T U : BigFppfOver B S hS) (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (T U : BigFppfOver B S hS) (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     (g : yoneda.obj T ⟶ Y.obj) (p : yoneda.obj U ⟶ X.obj) (q : U ⟶ T)
     (hsq : IsPullback p (yoneda.map q) f.hom g) :
-    _root_.AlgebraicGeometry.HasResolutionProperty
+    AlgebraicGeometry.HasResolutionProperty
       ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨hinv, hamp⟩ := isAmple_baseChangeModule_of_isRelativelyAmple hL T U hT g p q hsq
-  exact @_root_.AlgebraicGeometry.hasResolutionProperty_of_isAmple _
+  exact @hasResolutionProperty_of_isAmple _
     (baseChangeModule B S hS L U p) hinv hamp
 
 /-- Let `f : X ⟶ Y` be a morphism of algebraic spaces over a scheme with `Y` quasi-compact, and
@@ -88,9 +90,9 @@ theorem exists_affine_etale_cover_hasResolutionProperty_of_isRelativelyAmple
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} {L : Modules.{u, u} B S hS X.obj X.property}
     (hL : IsRelativelyAmple B S hS f L) (hY : IsQuasiCompactSpace B S hS Y.obj) :
     ∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y.obj),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧
         (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf g ∧
         IsEtale B S hS g ∧
         ∃ (U : BigFppfOver B S hS) (q : U ⟶ V) (p : yoneda.obj U ⟶ X.obj),
@@ -99,7 +101,7 @@ theorem exists_affine_etale_cover_hasResolutionProperty_of_isRelativelyAmple
                 (baseChangeModule B S hS L U p),
               @Stacks.Ample.IsAmple ((BigFppfOver.toScheme B S hS).obj U)
                 (baseChangeModule B S hS L U p) hinv) ∧
-            _root_.AlgebraicGeometry.HasResolutionProperty
+            AlgebraicGeometry.HasResolutionProperty
               ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨V, g, hVaff, hVsurj, hVet⟩ :=
     (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS Y.obj Y.property).mp hY
@@ -111,3 +113,4 @@ theorem exists_affine_etale_cover_hasResolutionProperty_of_isRelativelyAmple
 end AlgebraicGeometry.Space
 
 end
+end Stacks

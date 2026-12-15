@@ -56,19 +56,21 @@ this module bears on it.
 * [Stacks Project, Tag 0DII](https://stacks.math.columbia.edu/tag/0DII)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **`ε^*𝒪_S ≅ 𝒪`.**  The pullback of the unit `𝒪_S`-module along `ε` is the unit module of the
 small étale site.  This is `SheafOfModules.pullbackObjUnitToUnit` of
@@ -88,13 +90,13 @@ general statements are stated at.  The retyping is a definitional one; it is wri
 `SheafOfModules.pullbackObjUnitToUnit` does not see through them. -/
 public def associatedModuleRingSheafUnitIso :
     (associatedModuleOfSheaf B S hS).obj
-        (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ≅
+        (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) ≅
       SheafOfModules.unit
         (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS).O) :=
   pullbackUnitIso B S hS
 
 variable [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
 
 /-- **Clause (2) of Stacks 08HE propagates along a distinguished triangle.**  Let
@@ -107,14 +109,14 @@ triangle to a distinguished triangle of `D(𝒪)`; Stacks 08FV part (1) finishes
 `ε`. -/
 public theorem isPseudoCoherentFromSmallEtale_obj₃_of_distinguished (m : ℤ)
     (T : Triangle (DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))))
     (hT : T ∈ distTriang (DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))))
     (h₁ : IsPseudoCoherentFromSmallEtale B S hS T.obj₁ (m + 1))
     (h₂ : IsPseudoCoherentFromSmallEtale B S hS T.obj₂ m) :
     IsPseudoCoherentFromSmallEtale B S hS T.obj₃ m :=
   RingedSite.isPseudoCoherentFrom_mapDerivedCategory_obj₃_of_distinguished_of_hypotheses
-    (X := smallEtaleRingedSite B S hS) (Y := S.zariskiRingedSite)
+    (X := smallEtaleRingedSite B S hS) (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S))
     (associatedModuleOfSheaf B S hS)
     (additive_associatedModuleOfSheaf B S hS)
     (preservesFiniteLimits_associatedModuleOfSheaf B S hS)
@@ -136,32 +138,32 @@ step, except the quasi-coherence conjunct of `P` on the third vertex, which is n
 about `ε` and is not addressed here. -/
 public theorem exists_distTriang_free_of_lift_smallEtale (m n : ℤ)
     (E : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
     [DerivedCategory.IsLE E n] (ι : Type u) [Finite ι]
     (φ : SheafOfModules.free
-        (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι ⟶
+        (R := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) ι ⟶
       (DerivedCategory.homologyFunctor (SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) n).obj E)
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) n).obj E)
     (hφ : Epi φ)
     (f : (DerivedCategory.singleFunctor
-          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) 0).obj
+          (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) 0).obj
         (SheafOfModules.free
-          (R := (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) ι) ⟶ E⟦n⟧)
+          (R := (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) ι) ⟶ E⟦n⟧)
     (hf : f ≫ (DerivedCategory.TStructure.t.truncGEπ 0).app (E⟦n⟧) =
       DerivedCategory.singleMapTruncGEZeroShift E n φ)
     (hE : IsPseudoCoherentFromSmallEtale B S hS E m) :
     ∃ T : Triangle (DerivedCategory
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))),
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))),
       T ∈ distTriang (DerivedCategory
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))) ∧
-        Nonempty (T.obj₂ ≅ E) ∧ S.zariskiRingedSite.IsPseudoCoherentFrom T.obj₁ m ∧
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))) ∧
+        Nonempty (T.obj₂ ≅ E) ∧ (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherentFrom T.obj₁ m ∧
           IsPseudoCoherentFromSmallEtale B S hS T.obj₃ m ∧
             ∀ j : ℤ, n ≤ j →
               IsZero ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
-                (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)) j).obj
+                (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)) j).obj
                   T.obj₃) :=
   RingedSite.exists_distTriang_free_of_lift_mapDerivedCategory_of_hypotheses
-    (X := smallEtaleRingedSite B S hS) (Y := S.zariskiRingedSite)
+    (X := smallEtaleRingedSite B S hS) (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S))
     (associatedModuleOfSheaf B S hS)
     (additive_associatedModuleOfSheaf B S hS)
     (preservesFiniteLimits_associatedModuleOfSheaf B S hS)
@@ -171,3 +173,4 @@ public theorem exists_distTriang_free_of_lift_smallEtale (m n : ℤ)
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

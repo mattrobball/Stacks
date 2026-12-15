@@ -67,9 +67,9 @@ fibre, so this is the module statement
 `Stacks.Chow.supportDimension_le_of_baseChange_general`. -/
 theorem fibreDim_baseChangeClosedSubscheme_le (f : X ⟶ S) [LocallyOfFiniteType f] (g : S' ⟶ S)
     (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ)
-    (hZ : ∀ s : S, topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤
+    (hZ : ∀ s : S, topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤
       (r : WithBot ℕ∞)) (t : S') :
-    topologicalKrullDim (pullback (pullback.snd i (pullback.fst f g))
+    topologicalKrullDim (Limits.pullback (pullback.snd i (pullback.fst f g))
         ((pullback.snd f g).fiberι t) : Scheme.{u}) ≤ (r : WithBot ℕ∞) := by
   have hb := supportDimension_le_of_baseChange_general f g
     ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)) r
@@ -99,7 +99,7 @@ base change of `Z`. -/
 @[stacks 0H4T "base change"]
 theorem familyAssociatedToClosedSubscheme_baseChange (f : X ⟶ S) [LocallyOfFiniteType f]
     (g : S' ⟶ S) (i : Z ⟶ X) [IsClosedImmersion i] (r : ℕ)
-    (hZ : ∀ s : S, topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤
+    (hZ : ∀ s : S, topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤
       (r : WithBot ℕ∞)) :
     baseChangeFamily f g r (familyAssociatedToClosedSubscheme f i r) =
       familyAssociatedToClosedSubscheme (pullback.snd f g)

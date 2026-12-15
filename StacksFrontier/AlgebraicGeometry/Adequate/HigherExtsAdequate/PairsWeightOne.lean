@@ -25,11 +25,12 @@ coefficient module `N ⊗_A M`.
 * `AdequateFunctor.pairsWeightOneOut_comp_in`: their composite is `Π`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped TensorProduct
 
 namespace AdequateFunctor
@@ -555,3 +556,4 @@ end Comparison
 end AdequateFunctor
 
 end
+end Stacks

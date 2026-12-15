@@ -42,7 +42,8 @@ complex in each degree and extends both indices to `ℤ`.  Its column `a` is the
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicTopology Simplicial
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicTopology Simplicial
 
 universe v u
 
@@ -307,7 +308,7 @@ def constHom (rho : ∀ (a : ℕ) (m : SimplexCategory), (K.X a).obj m ⟶ R.X a
       (K.X a).map φ ≫ rho a n = rho a m)
     (hd : ∀ (a a' : ℕ) (m : SimplexCategory),
       rho a m ≫ R.d a a' = (K.d a a').app m ≫ rho a' m) :
-    K ⟶ constantCosimplicialCochainComplex.obj R where
+    K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R where
   f a :=
     { app := fun m => rho a m
       naturality := fun _ _ φ => (hcosimplicial a φ).trans (Category.comp_id _).symm }
@@ -315,55 +316,55 @@ def constHom (rho : ∀ (a : ℕ) (m : SimplexCategory), (K.X a).obj m ⟶ R.X a
 
 /-- The rows of `Const(R)` are `R`. -/
 theorem rowComplex_const (b : ℕ) :
-    rowComplex (constantCosimplicialCochainComplex.obj R) b = R := rfl
+    rowComplex (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) b = R := rfl
 
 /-- Each column of the double complex of `Const(R)` is exact off degree `0`. -/
 theorem exactAt_const_X (a : ℤ) {q : ℤ} (hq : q ≠ 0) :
-    (((functor C).obj (constantCosimplicialCochainComplex.obj R)).X a).ExactAt q := by
+    (((functor C).obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).X a).ExactAt q := by
   rw [HomologicalComplex.exactAt_iff_isZero_homology]
   refine isZero_homology_X _ a q fun n _ j hj => ?_
   subst hj
   rw [← HomologicalComplex.exactAt_iff_isZero_homology]
-  exact constantAlternatingCofaceMapComplex_exactAt_of_ne_zero (R.X n) j
+  exact AlgebraicTopology.constantAlternatingCofaceMapComplex_exactAt_of_ne_zero (R.X n) j
     (by exact_mod_cast hq)
 
 /-- The differential out of degree `0` of each column of the double complex of `Const(R)`
 vanishes. -/
 theorem const_X_d_zero_one (a : ℤ) :
-    (((functor C).obj (constantCosimplicialCochainComplex.obj R)).X a).d 0 1 = 0 := by
+    (((functor C).obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).X a).d 0 1 = 0 := by
   by_cases ha : ∃ n : ℕ, (n : ℤ) = a
   · obtain ⟨n, rfl⟩ := ha
     refine StacksDraft.TotalRowComparison.d_eq_zero_of_iso
-      (columnIso (constantCosimplicialCochainComplex.obj R) n) 0 1 ?_
+      (columnIso (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) n) 0 1 ?_
     have h0 : ((alternatingCofaceMapComplex C).obj
-        ((constantCosimplicialCochainComplex.obj R).X n)).d 0 1 = 0 :=
-      constantAlternatingCofaceMapComplex_d_zero_one (R.X n)
+        ((AlgebraicTopology.constantCosimplicialCochainComplex.obj R).X n)).d 0 1 = 0 :=
+      AlgebraicTopology.constantAlternatingCofaceMapComplex_d_zero_one (R.X n)
     rw [HomologicalComplex.extend_d_eq _ ComplexShape.embeddingUpNat
       (i := 0) (j := 1) (show ComplexShape.embeddingUpNat.f 0 = (0 : ℤ) from rfl)
       (show ComplexShape.embeddingUpNat.f 1 = (1 : ℤ) from rfl), h0, zero_comp, comp_zero]
-  · have hz : IsZero (((functor C).obj (constantCosimplicialCochainComplex.obj R)).X a) :=
+  · have hz : IsZero (((functor C).obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).X a) :=
       isZero_X_of_not_nat _ ha
     exact (Functor.map_isZero (HomologicalComplex.eval C (ComplexShape.up ℤ) 0) hz).eq_of_src _ _
 
 /-- The double complex of `Const(R)` has finite diagonals. -/
 theorem diagonalFinite_const :
     DiagonalFinite
-      ((functor C).obj (constantCosimplicialCochainComplex.obj R)) :=
+      ((functor C).obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)) :=
   StacksDraft.TotalRowComparison.diagonalFinite_of_bounded _ 0
     (fun a _ hb => isZero_X_X_of_neg _ a hb) (fun _ ha => isZero_X_of_neg _ ha)
 
 /-- The row `0` of the double complex of `Const(R)` has the cohomology of `R`. -/
 def constRowZeroHomologyIso (j : ℕ) :
-    (((functor C).obj (constantCosimplicialCochainComplex.obj R)).flip.X 0).homology (j : ℤ) ≅
+    (((functor C).obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).flip.X 0).homology (j : ℤ) ≅
       R.homology j :=
   ((HomologicalComplex.homologyFunctor C (ComplexShape.up ℤ) (j : ℤ)).mapIso
-      (rowIso (constantCosimplicialCochainComplex.obj R) 0)).trans
-    ((rowComplex (constantCosimplicialCochainComplex.obj R) 0).extendHomologyIso
+      (rowIso (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) 0)).trans
+    ((rowComplex (AlgebraicTopology.constantCosimplicialCochainComplex.obj R) 0).extendHomologyIso
       ComplexShape.embeddingUpNat (j := j) (j' := (j : ℤ)) rfl)
 
 /-- **The total complex of `Const(R)` has the cohomology of `R`.** -/
 def constTotalHomologyIso (j : ℕ) :
-    (((functor C).obj (constantCosimplicialCochainComplex.obj R)).total
+    (((functor C).obj (AlgebraicTopology.constantCosimplicialCochainComplex.obj R)).total
       (ComplexShape.up ℤ)).homology (j : ℤ) ≅ R.homology j :=
   (StacksDraft.TotalRowComparison.rowZeroHomologyIsoTotal _ (diagonalFinite_const R)
       (fun p _q hq => isZero_X_X_of_neg _ p hq) (fun a _ hq => exactAt_const_X R a hq)
@@ -377,10 +378,11 @@ of `K^0` is the cohomology of `R`. -/
 def columnZeroHomologyIsoOfRowComparison
     (hcol : ∀ n : ℕ, 0 < n → ∀ j : ℕ,
       IsZero (((alternatingCofaceMapComplex C).obj (K.X n)).homology j))
-    (rho : K ⟶ constantCosimplicialCochainComplex.obj R)
+    (rho : K ⟶ AlgebraicTopology.constantCosimplicialCochainComplex.obj R)
     (hrow : ∀ b : ℕ, QuasiIso (rowMap rho b)) (j : ℕ) :
     ((alternatingCofaceMapComplex C).obj (K.X 0)).homology j ≅ R.homology j :=
   (totalHomologyIsoColumnZero K hcol j).symm.trans
     ((totalHomologyIsoOfRows rho hrow (j : ℤ)).trans (constTotalHomologyIso R j))
 
 end Crystalline.CosimplicialDoubleComplex
+end Stacks

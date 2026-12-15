@@ -104,9 +104,10 @@ morphisms *into* it.
 * [Stacks Project, Tag 0BZW](https://stacks.math.columbia.edu/tag/0BZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace Dualizing
 
@@ -202,3 +203,4 @@ end
 end Dualizing
 
 end
+end Stacks

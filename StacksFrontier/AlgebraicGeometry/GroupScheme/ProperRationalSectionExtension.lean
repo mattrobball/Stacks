@@ -56,14 +56,16 @@ through the blowup.
 * [Stacks Project, Tag 0C5J](https://stacks.math.columbia.edu/tag/0C5J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.ResolutionOfSurfaces Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe u
 
 namespace AlgebraicGeometry.GroupScheme
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms out of the projective line with image in an affine open -/
 
@@ -71,30 +73,30 @@ namespace AlgebraicGeometry.GroupScheme
 theorem isIso_appTop_projToSpecCoeff (k : Type u) [Field k] :
     IsIso (projToSpecCoeff k 1).appTop := by
   have hbij := Stacks.ProjectiveSpace.Cohomology.bijective_coeffToGlobalSections k 1
-  have : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (projToSpecCoeff k 1).appTop) :=
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ (projToSpecCoeff k 1).appTop) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr hbij
-  exact IsIso.of_isIso_comp_left (Scheme.ΓSpecIso (CommRingCat.of k)).inv _
+  exact IsIso.of_isIso_comp_left (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of k)).inv _
 
 /-- **A morphism from `𝐏¹_k` with image in an affine open factors through `Spec k`.** The
 global functions on `𝐏¹_k` are `k`, so a morphism to an affine scheme factors through the
 structure morphism. -/
-theorem exists_eq_projToSpecCoeff_comp_of_range_subset (k : Type u) [Field k] {Y : Scheme.{u}}
-    (g : projectiveLineProj k ⟶ Y) {U : Y.Opens} (hU : IsAffineOpen U)
+theorem exists_eq_projToSpecCoeff_comp_of_range_subset (k : Type u) [Field k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : projectiveLineProj k ⟶ Y) {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (hg : Set.range g.base ⊆ U) :
-    ∃ t : Spec (CommRingCat.of k) ⟶ Y, g = projToSpecCoeff k 1 ≫ t := by
-  have : IsAffine U := hU
+    ∃ t : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ Y, g = projToSpecCoeff k 1 ≫ t := by
+  have : AlgebraicGeometry.IsAffine U := hU
   have := isIso_appTop_projToSpecCoeff k
-  let g' : projectiveLineProj k ⟶ U := IsOpenImmersion.lift U.ι g (by simpa using hg)
-  have hg' : g' ≫ U.ι = g := IsOpenImmersion.lift_fac _ _ _
-  refine ⟨(Spec (CommRingCat.of k)).isoSpec.hom ≫ Spec.map (inv (projToSpecCoeff k 1).appTop) ≫
-    Spec.map g'.appTop ≫ (U : Scheme.{u}).isoSpec.inv ≫ U.ι, ?_⟩
-  have h1 : projToSpecCoeff k 1 ≫ (Spec (CommRingCat.of k)).isoSpec.hom =
-      (projectiveLineProj k).toSpecΓ ≫ Spec.map (projToSpecCoeff k 1).appTop :=
-    Scheme.toSpecΓ_naturality _
-  have h2 : g' ≫ (U : Scheme.{u}).isoSpec.hom =
-      (projectiveLineProj k).toSpecΓ ≫ Spec.map g'.appTop :=
-    Scheme.toSpecΓ_naturality _
-  rw [reassoc_of% h1, ← Spec.map_comp_assoc, IsIso.inv_hom_id, Spec.map_id, Category.id_comp,
+  let g' : projectiveLineProj k ⟶ U := AlgebraicGeometry.IsOpenImmersion.lift U.ι g (by simpa using hg)
+  have hg' : g' ≫ U.ι = g := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  refine ⟨(AlgebraicGeometry.Spec (CommRingCat.of k)).isoSpec.hom ≫ AlgebraicGeometry.Spec.map (inv (projToSpecCoeff k 1).appTop) ≫
+    AlgebraicGeometry.Spec.map g'.appTop ≫ (U : AlgebraicGeometry.Scheme.{u}).isoSpec.inv ≫ U.ι, ?_⟩
+  have h1 : projToSpecCoeff k 1 ≫ (AlgebraicGeometry.Spec (CommRingCat.of k)).isoSpec.hom =
+      (projectiveLineProj k).toSpecΓ ≫ AlgebraicGeometry.Spec.map (projToSpecCoeff k 1).appTop :=
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality _
+  have h2 : g' ≫ (U : AlgebraicGeometry.Scheme.{u}).isoSpec.hom =
+      (projectiveLineProj k).toSpecΓ ≫ AlgebraicGeometry.Spec.map g'.appTop :=
+    AlgebraicGeometry.Scheme.toSpecΓ_naturality _
+  rw [reassoc_of% h1, ← AlgebraicGeometry.Spec.map_comp_assoc, IsIso.inv_hom_id, AlgebraicGeometry.Spec.map_id, Category.id_comp,
     ← reassoc_of% h2, Iso.hom_inv_id_assoc, hg']
 
 /-! ### Rigidity on the exceptional curve -/
@@ -103,26 +105,26 @@ theorem exists_eq_projToSpecCoeff_comp_of_range_subset (k : Type u) [Field k] {Y
 line over a field `k` to a separated group scheme locally of finite type over `k` factors through
 the structure morphism and a `k`-point. -/
 def ProjectiveLineRigidity : Prop :=
-  ∀ (k : Type u) [Field k] (H : Over (Spec (CommRingCat.of k))) [GrpObj H] [IsSeparated H.hom]
-    [LocallyOfFiniteType H.hom] (f : projectiveLineProj k ⟶ H.left),
+  ∀ (k : Type u) [Field k] (H : Over (AlgebraicGeometry.Spec (CommRingCat.of k))) [GrpObj H] [AlgebraicGeometry.IsSeparated H.hom]
+    [AlgebraicGeometry.LocallyOfFiniteType H.hom] (f : projectiveLineProj k ⟶ H.left),
     f ≫ H.hom = projToSpecCoeff k 1 →
-      ∃ c : Spec (CommRingCat.of k) ⟶ H.left, c ≫ H.hom = 𝟙 _ ∧ f = projToSpecCoeff k 1 ≫ c
+      ∃ c : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ H.left, c ≫ H.hom = 𝟙 _ ∧ f = projToSpecCoeff k 1 ≫ c
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The exceptional curve goes to a point.** Let `V` be an integral regular surface with a
 morphism `q : V ⟶ X`, let `w ∈ V` be a closed point with two-dimensional local ring, and let
 `h` be a morphism from the blowup of `V` at `w` to a proper group scheme `G` over `X`, over `X`.
 Granted rigidity, `h` is constant on the exceptional curve. -/
 theorem exists_const_on_exceptionalCurve_of_rigid (hrigid : ProjectiveLineRigidity.{u})
-    {V : Scheme.{u}} (hV : IsIntegralRegularSurface V) {w : V} (hw : IsClosed ({w} : Set V))
-    (hdim : ringKrullDim (V.presheaf.stalk w) = 2) (G : Over X) [GrpObj G] [IsProper G.hom]
+    {V : AlgebraicGeometry.Scheme.{u}} (hV : IsIntegralRegularSurface V) {w : V} (hw : IsClosed ({w} : Set V))
+    (hdim : ringKrullDim (V.presheaf.stalk w) = 2) (G : Over X) [GrpObj G] [AlgebraicGeometry.IsProper G.hom]
     (q : V ⟶ X) (h : pointBlowUp hw ⟶ G.left) (hh : h ≫ G.hom = pointBlowUpToBase hw ≫ q) :
     ∃ y : G.left, ∀ z : (exceptionalIdeal
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subscheme,
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subscheme,
       h ((exceptionalIdeal
-        (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subschemeι z) = y := by
-  set E := exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))
+        (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))).subschemeι z) = y := by
+  set E := exceptionalIdeal (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds V))
   set k := IsLocalRing.ResidueField (V.presheaf.stalk w)
   obtain ⟨e, -⟩ :=
     Stacks.Blowup.exists_isExceptionalCurveOfFirstKind_exceptionalIdeal_vanishingIdeal w hw
@@ -132,35 +134,35 @@ theorem exists_const_on_exceptionalCurve_of_rigid (hrigid : ProjectiveLineRigidi
   have hjw : ∀ a, (j ≫ pointBlowUpToBase hw) a = w := by
     intro a
     have hmem : E.subschemeι (e.hom a) ∈ (E.support : Set (pointBlowUp hw)) := by
-      rw [← Scheme.IdealSheafData.range_subschemeι]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
       exact ⟨_, rfl⟩
-    rw [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal] at hmem
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal] at hmem
     exact hmem
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (q w)) isOpen_univ
   have hrange : Set.range (j ≫ h ≫ G.hom).base ⊆ (U : Set X) := by
     rintro _ ⟨a, rfl⟩
-    rw [hh, ← Category.assoc, Scheme.Hom.comp_apply, hjw a]
+    rw [hh, ← Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_apply, hjw a]
     exact hxU
   obtain ⟨t, ht⟩ := exists_eq_projToSpecCoeff_comp_of_range_subset k _ hU hrange
   -- The base change of `G` to `Spec k` is a group scheme over `k`.
   let H := (Over.pullback t).obj G
-  have : IsSeparated H.hom := by
-    change IsSeparated (pullback.snd G.hom t)
+  have : AlgebraicGeometry.IsSeparated H.hom := by
+    change AlgebraicGeometry.IsSeparated (pullback.snd G.hom t)
     infer_instance
-  have : LocallyOfFiniteType H.hom := by
-    change LocallyOfFiniteType (pullback.snd G.hom t)
+  have : AlgebraicGeometry.LocallyOfFiniteType H.hom := by
+    change AlgebraicGeometry.LocallyOfFiniteType (pullback.snd G.hom t)
     infer_instance
   let f : projectiveLineProj k ⟶ H.left :=
     pullback.lift (j ≫ h) (projToSpecCoeff k 1) (by rw [Category.assoc, ht])
   obtain ⟨c, -, hc⟩ := hrigid k H f (pullback.lift_snd _ _ _)
   have hf : f ≫ pullback.fst G.hom t = j ≫ h := pullback.lift_fst _ _ _
-  refine ⟨(c ≫ pullback.fst G.hom t) (default : Spec (CommRingCat.of k)), fun z => ?_⟩
+  refine ⟨(c ≫ pullback.fst G.hom t) (default : AlgebraicGeometry.Spec (CommRingCat.of k)), fun z => ?_⟩
   have hz : E.subschemeι z = j (e.inv z) := by
     change _ = (e.inv ≫ e.hom ≫ E.subschemeι) z
     rw [Iso.inv_hom_id_assoc]
-  rw [hz, ← Scheme.Hom.comp_apply, ← hf, hc, Category.assoc, Scheme.Hom.comp_apply,
+  rw [hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply, ← hf, hc, Category.assoc, AlgebraicGeometry.Scheme.Hom.comp_apply,
     Subsingleton.elim (projToSpecCoeff k 1 (e.inv z)) default]
 
 /-! ### Contracting a chain of blowups -/
@@ -170,8 +172,8 @@ section.** Let `X` be an integral regular surface, `G` a proper group scheme ove
 `p : Z ⟶ X` a chain of blowups at closed points. Granted rigidity, every morphism
 `h : Z ⟶ G` over `X` is `p ≫ g` for a section `g` of `G ⟶ X`. -/
 theorem exists_comp_eq_of_pointBlowupChain_of_rigid (hrigid : ProjectiveLineRigidity.{u})
-    (hX : IsIntegralRegularSurface X) (G : Over X) [GrpObj G] [IsProper G.hom] {T : Set X}
-    {Z : Scheme.{u}} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p) :
+    (hX : IsIntegralRegularSurface X) (G : Over X) [GrpObj G] [AlgebraicGeometry.IsProper G.hom] {T : Set X}
+    {Z : AlgebraicGeometry.Scheme.{u}} {p : Z ⟶ X} (hp : PointBlowupChain X T Z p) :
     ∀ h : Z ⟶ G.left, h ≫ G.hom = p → ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ p ≫ g = h := by
   induction hp with
   | refl => exact fun h hh => ⟨h, hh, Category.id_comp h⟩
@@ -200,7 +202,7 @@ theorem exists_comp_eq_of_pointBlowupChain_of_rigid (hrigid : ProjectiveLineRigi
 
 /-- On an integral Noetherian scheme of dimension at most two which is not two, a point outside
 a dense open has coheight one. -/
-theorem coheight_eq_one_of_notMem_of_ne_two [IsNoetherian X] (hdim : topologicalKrullDim X ≤ 2)
+theorem coheight_eq_one_of_notMem_of_ne_two [AlgebraicGeometry.IsNoetherian X] (hdim : topologicalKrullDim X ≤ 2)
     (hne : topologicalKrullDim X ≠ 2) {U : X.Opens} (hU : Dense (U : Set X)) {x : X}
     (hx : x ∉ U) : Order.coheight x = 1 := by
   rcases coheight_eq_one_or_two_of_notMem_dense hdim hU hx with h1 | h2
@@ -211,14 +213,14 @@ theorem coheight_eq_one_of_notMem_of_ne_two [IsNoetherian X] (hdim : topological
     exact this
 
 /-- **The extension in dimension at most one.** -/
-theorem exists_extension_of_ne_two [IsIntegral X] [IsNoetherian X] (hreg : IsRegular X)
+theorem exists_extension_of_ne_two [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] (hreg : IsRegular X)
     (hdim : topologicalKrullDim X ≤ 2) (hne : topologicalKrullDim X ≠ 2) (G : Over X)
-    [IsProper G.hom] (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι) :
+    [AlgebraicGeometry.IsProper G.hom] (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι) :
     ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ f.domain.ι ≫ g = f.hom := by
   classical
   let : X.Over X := ⟨𝟙 X⟩
   let : G.left.Over X := ⟨G.hom⟩
-  have : IsProper (G.left ↘ X) := ‹IsProper G.hom›
+  have : AlgebraicGeometry.IsProper (G.left ↘ X) := ‹AlgebraicGeometry.IsProper G.hom›
   have hco : ∀ x : X, x ∉ f.domain → Order.coheight x = 1 :=
     fun x hx => coheight_eq_one_of_notMem_of_ne_two hdim hne f.dense_domain hx
   have hpt : ∀ x ∈ ((f.domain : Set X)ᶜ), IsClosed ({x} : Set X) := by
@@ -227,9 +229,9 @@ theorem exists_extension_of_ne_two [IsIntegral X] [IsNoetherian X] (hreg : IsReg
     have hxz : x ⤳ z := specializes_iff_mem_closure.mpr hz
     have hzU : z ∉ f.domain := fun hzU => hx (hxz.mem_open f.domain.is_open' hzU)
     by_contra hzx
-    have hlt : z < x := lt_of_le_not_ge (Scheme.le_iff_specializes.mpr hxz) fun hxz' =>
+    have hlt : z < x := lt_of_le_not_ge (AlgebraicGeometry.Scheme.le_iff_specializes.mpr hxz) fun hxz' =>
       hzx (inseparable_iff_specializes_and.mpr
-        ⟨Scheme.le_iff_specializes.mp hxz', hxz⟩).eq
+        ⟨AlgebraicGeometry.Scheme.le_iff_specializes.mp hxz', hxz⟩).eq
     have := Order.coheight_add_one_le hlt
     rw [hco z hzU, hco x hx] at this
     exact absurd this (by norm_num)
@@ -241,7 +243,7 @@ theorem exists_extension_of_ne_two [IsIntegral X] [IsNoetherian X] (hreg : IsReg
       (by change f.hom ≫ G.hom = f.domain.ι ≫ 𝟙 X; rw [Category.comp_id]; exact hf)
       (fun x => hreg.isRegularLocalRing_stalk x) hfin.toFinset
       (fun x hx => by
-        rw [ringKrullDim_stalk_eq_coheight, hco x (hfin.mem_toFinset.mp hx)]
+        rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, hco x (hfin.mem_toFinset.mp hx)]
         rfl)
   have htop : ⊤ ≤ f₁.domain := by
     intro x _
@@ -253,22 +255,22 @@ theorem exists_extension_of_ne_two [IsIntegral X] [IsNoetherian X] (hreg : IsReg
     change f₁.hom ≫ G.hom = f₁.domain.ι ≫ 𝟙 X at h
     rwa [Category.comp_id] at h
   refine ⟨X.topIso.inv ≫ X.homOfLE htop ≫ f₁.hom, ?_, ?_⟩
-  · rw [Category.assoc, Category.assoc, hf₁, Scheme.homOfLE_ι, Scheme.toIso_inv_ι]
+  · rw [Category.assoc, Category.assoc, hf₁, AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.toIso_inv_ι]
   · rw [← hres]
     simp only [← Category.assoc]
     congr 1
     rw [← cancel_mono f₁.domain.ι]
-    simp [Scheme.homOfLE_ι, Scheme.toIso_inv_ι]
+    simp [AlgebraicGeometry.Scheme.homOfLE_ι, AlgebraicGeometry.Scheme.toIso_inv_ι]
 
 /-- **The extension in dimension two.** -/
-theorem exists_extension_of_eq_two_of_rigid (hrigid : ProjectiveLineRigidity.{u}) [IsIntegral X]
-    [IsNoetherian X] (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2) (G : Over X)
-    [GrpObj G] [IsProper G.hom] (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι) :
+theorem exists_extension_of_eq_two_of_rigid (hrigid : ProjectiveLineRigidity.{u}) [AlgebraicGeometry.IsIntegral X]
+    [AlgebraicGeometry.IsNoetherian X] (hreg : IsRegular X) (hdim : topologicalKrullDim X = 2) (G : Over X)
+    [GrpObj G] [AlgebraicGeometry.IsProper G.hom] (f : X.PartialMap G.left) (hf : f.hom ≫ G.hom = f.domain.ι) :
     ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ f.domain.ι ≫ g = f.hom := by
   let : X.Over X := ⟨𝟙 X⟩
   let : G.left.Over X := ⟨G.hom⟩
-  have : IsProper (G.left ↘ X) := ‹IsProper G.hom›
-  have : f.IsOver (X ↘ X) (G.left ↘ X) := Scheme.PartialMap.isOver_iff.mpr
+  have : AlgebraicGeometry.IsProper (G.left ↘ X) := ‹AlgebraicGeometry.IsProper G.hom›
+  have : f.IsOver (X ↘ X) (G.left ↘ X) := AlgebraicGeometry.Scheme.PartialMap.isOver_iff.mpr
     (by change f.hom ≫ G.hom = f.domain.ι ≫ 𝟙 X; rw [Category.comp_id]; exact hf)
   obtain ⟨Z, p, h, hp, hhS, hagree⟩ := exists_pointBlowupChain_resolving_partialMap_of_dim_two
     (S := X) (fun x => hreg.isRegularLocalRing_stalk x) hdim f
@@ -278,8 +280,8 @@ theorem exists_extension_of_eq_two_of_rigid (hrigid : ProjectiveLineRigidity.{u}
     rwa [Category.comp_id] at hhS
   obtain ⟨g, hg1, hg2⟩ := exists_comp_eq_of_pointBlowupChain_of_rigid hrigid hXs G hp h hhS'
   refine ⟨g, hg1, ?_⟩
-  have : Surjective p := ⟨surjective_of_pointBlowupChain_of_isIntegralRegularSurface hp hXs⟩
-  refine ext_of_isDominant_of_isSeparated G.hom (by rw [Category.assoc, hg1, hf, Category.comp_id])
+  have : AlgebraicGeometry.Surjective p := ⟨surjective_of_pointBlowupChain_of_isIntegralRegularSurface hp hXs⟩
+  refine AlgebraicGeometry.ext_of_isDominant_of_isSeparated G.hom (by rw [Category.assoc, hg1, hf, Category.comp_id])
     (pullback.snd p f.domain.ι) ?_
   rw [← pullback.condition_assoc, hg2, hagree]
 
@@ -292,23 +294,23 @@ that field are constant ([Stacks, Tag 0AEN]), every section `σ` of `G` over the
 This is the core of the sketch of the proof of [Stacks, Tag 0AF9]: the closure of the generic
 section is resolved by blowups at closed points, and the exceptional curves are contracted. -/
 theorem exists_section_extending_of_isRegular_of_rigid (hrigid : ProjectiveLineRigidity.{u})
-    (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X] (hreg : IsRegular X)
-    (hdim : topologicalKrullDim X ≤ 2) (G : Over X) [GrpObj G] [IsProper G.hom]
-    (σ : Spec X.functionField ⟶ G.left) (hσ : σ ≫ G.hom = X.fromSpecStalk (genericPoint X)) :
-    ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ X.fromSpecStalk (genericPoint X) ≫ g = σ := by
-  have hσ' : σ ≫ G.hom = X.fromSpecStalk (genericPoint X) ≫ 𝟙 X := by rw [hσ, Category.comp_id]
-  let f := Scheme.PartialMap.ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X] (hreg : IsRegular X)
+    (hdim : topologicalKrullDim X ≤ 2) (G : Over X) [GrpObj G] [AlgebraicGeometry.IsProper G.hom]
+    (σ : AlgebraicGeometry.Spec X.functionField ⟶ G.left) (hσ : σ ≫ G.hom = X.fromSpecStalk (_root_.genericPoint X)) :
+    ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ X.fromSpecStalk (_root_.genericPoint X) ≫ g = σ := by
+  have hσ' : σ ≫ G.hom = X.fromSpecStalk (_root_.genericPoint X) ≫ 𝟙 X := by rw [hσ, Category.comp_id]
+  let f := AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk (𝟙 X) G.hom (x := _root_.genericPoint X) σ hσ'
   have hf : f.hom ≫ G.hom = f.domain.ι := by
-    simpa using Scheme.PartialMap.ofFromSpecStalk_comp (𝟙 X) G.hom (x := genericPoint X) σ hσ'
-  have hη := Scheme.PartialMap.mem_domain_ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+    simpa using AlgebraicGeometry.Scheme.PartialMap.ofFromSpecStalk_comp (𝟙 X) G.hom (x := _root_.genericPoint X) σ hσ'
+  have hη := AlgebraicGeometry.Scheme.PartialMap.mem_domain_ofFromSpecStalk (𝟙 X) G.hom (x := _root_.genericPoint X) σ hσ'
   have hσf : f.domain.fromSpecStalkOfMem _ hη ≫ f.hom = σ :=
-    Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk (𝟙 X) G.hom (x := genericPoint X) σ hσ'
+    AlgebraicGeometry.Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk (𝟙 X) G.hom (x := _root_.genericPoint X) σ hσ'
   obtain ⟨g, hg1, hg2⟩ : ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ f.domain.ι ≫ g = f.hom := by
     by_cases h2 : topologicalKrullDim X = 2
     · exact exists_extension_of_eq_two_of_rigid hrigid hreg h2 G f hf
     · exact exists_extension_of_ne_two hreg hdim h2 G f hf
   refine ⟨g, hg1, ?_⟩
-  rw [← Scheme.Opens.fromSpecStalkOfMem_ι f.domain _ hη, Category.assoc, hg2, hσf]
+  rw [← AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_ι f.domain _ hη, Category.assoc, hg2, hσf]
 
 /-- Rigidity holds: [Stacks, Tag 0AEN] for schemes,
 `AlgebraicGeometry.exists_section_eq_comp_of_projectiveLineProj`. -/
@@ -321,13 +323,14 @@ over `X`. Every section `σ` of `G` over the generic point of `X` is the restric
 of `G ⟶ X`.
 
 This is the core of the sketch of the proof of [Stacks, Tag 0AF9]. -/
-theorem exists_section_extending_of_isRegular (X : Scheme.{u}) [IsIntegral X] [IsNoetherian X]
+theorem exists_section_extending_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNoetherian X]
     (hreg : IsRegular X) (hdim : topologicalKrullDim X ≤ 2) (G : Over X) [GrpObj G]
-    [IsProper G.hom] (σ : Spec X.functionField ⟶ G.left)
-    (hσ : σ ≫ G.hom = X.fromSpecStalk (genericPoint X)) :
-    ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ X.fromSpecStalk (genericPoint X) ≫ g = σ :=
+    [AlgebraicGeometry.IsProper G.hom] (σ : AlgebraicGeometry.Spec X.functionField ⟶ G.left)
+    (hσ : σ ≫ G.hom = X.fromSpecStalk (_root_.genericPoint X)) :
+    ∃ g : X ⟶ G.left, g ≫ G.hom = 𝟙 X ∧ X.fromSpecStalk (_root_.genericPoint X) ≫ g = σ :=
   exists_section_extending_of_isRegular_of_rigid projectiveLineRigidity X hreg hdim G σ hσ
 
 end AlgebraicGeometry.GroupScheme
 
 end
+end Stacks

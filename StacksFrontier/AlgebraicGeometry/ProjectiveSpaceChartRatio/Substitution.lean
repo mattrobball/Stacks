@@ -154,7 +154,7 @@ theorem fromOfGlobalSections_eval₂Hom_unit_mul (κ : k →+* Γ(Y, ⊤))
   refine (AlgebraicGeometry.Proj.fromOfGlobalSections_congr_unit (polyGrading k n)
     (MvPolynomial.eval₂Hom κ r) (MvPolynomial.eval₂Hom κ r') u (fun d a ha => ?_) _ _).symm
   rw [show r' = fun m => (u : Γ(Y, ⊤)) * r m from funext hrr']
-  exact ((MvPolynomial.mem_homogeneousSubmodule d a).1 ha).eval₂Hom_const_mul κ r _
+  exact (MvPolynomial.IsHomogeneous.eval₂Hom_const_mul ((MvPolynomial.mem_homogeneousSubmodule d a).1 ha) κ r _)
 
 /-! ### The identity -/
 
@@ -278,8 +278,8 @@ def ratioUnit (t t' : Γ(L, ⊤)) {W : X.Opens} (ht : W ≤ nvOpen L t) (ht' : W
     Γ(X, W)ˣ where
   val := div t' ht' (resT W t)
   inv := div t ht (resT W t')
-  val_inv := eq_of_smul_eq_smul t ht (by rw [mul_smul, div_smul, div_smul, one_smul])
-  inv_val := eq_of_smul_eq_smul t' ht' (by rw [mul_smul, div_smul, div_smul, one_smul])
+  val_inv := ProjectiveFromSections.eq_of_smul_eq_smul t ht (by rw [mul_smul, div_smul, div_smul, one_smul])
+  inv_val := ProjectiveFromSections.eq_of_smul_eq_smul t' ht' (by rw [mul_smul, div_smul, div_smul, one_smul])
 
 /-- The value of `ratioUnit t t' ht ht'` is the ratio `t/t'` on `W`. -/
 @[simp] theorem ratioUnit_val (t t' : Γ(L, ⊤)) {W : X.Opens} (ht : W ≤ nvOpen L t)
@@ -322,7 +322,7 @@ theorem resO_ratio_eq_div_mul_sum {s' : Fin (n + 1) → Γ(L, ⊤)} {i j : Fin (
   have hE : (∑ l, resO (le_top : W ≤ ⊤) (baseRingHom f (a m l)) * resO hi (ratio s i l)) •
       resT W (s i) = resT W (s' m) := by
     rw [sum_mul_resO_ratio_smul s f hi (a m), hss' m]
-  refine eq_of_smul_eq_smul (s' j) hj ?_
+  refine ProjectiveFromSections.eq_of_smul_eq_smul (s' j) hj ?_
   rw [resO_ratio_smul s' hj m, mul_comm (div (s' j) hj (resT W (s i))), mul_smul, div_smul, hE]
 
 /-- Evaluating a linear form in the homogeneous coordinates at a family of sections. -/
@@ -412,7 +412,7 @@ theorem toPolynomialModel_comp_map_basisChangeGradedHom {V : Type u} [AddCommGro
 reading in the polynomial model**: the two differ by the comparison isomorphism of the two models
 of `ℙⁿ_k`. -/
 theorem isImmersion_toPolynomialModel_iff :
-    IsImmersion (toPolynomialModel s hs f) ↔ IsImmersion (toProjectiveSpaceOver s hs f) := by
+    IsImmersion (toPolynomialModel s hs f) ↔ IsImmersion (ProjectiveFromSections.toProjectiveSpaceOver s hs f) := by
   rw [toPolynomialModel]
   exact IsImmersion.comp_iff _ _
 

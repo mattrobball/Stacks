@@ -88,9 +88,10 @@ everything is surjective and closed, and a closed surjection does not lower the 
 * [Stacks Project, Tag 02JF](https://stacks.math.columbia.edu/tag/02JF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -218,9 +219,9 @@ public theorem isRegular_and_topologicalKrullDim_le_two_blowUp_maximalIdeal (A :
       ((IsLocalRing.isRegularRing_tfae (R := A)).out 1 3).1 (inferInstance : IsRegularLocalRing A)
     have hregspec : IsRegular (Spec (CommRingCat.of A)) :=
       (isRegular_spec_iff A).mpr hregring
-    have hnoethSpec : IsNoetherian (Spec (CommRingCat.of A)) :=
+    have hnoethSpec : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of A)) :=
       isNoetherian_Spec.mpr inferInstance
-    have hnoethBl : IsNoetherian (blowUp (Scheme.IdealSheafData.ofIdealTop
+    have hnoethBl : AlgebraicGeometry.IsNoetherian (blowUp (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
           (IsLocalRing.maximalIdeal A)))) :=
       Stacks.ResolutionOfSurfaces.isNoetherian_blowUp _
@@ -251,7 +252,7 @@ public theorem isRegular_and_topologicalKrullDim_le_two_blowUp_maximalIdeal (A :
   · -- The source's case.
     have hdimA : ringKrullDim A = 2 := by rw [← hsf, h2]; rfl
     have hne := Stacks.Blowup.center_ne_bot A hdimA
-    have hint : IsIntegral (blowUp (Scheme.IdealSheafData.ofIdealTop
+    have hint : AlgebraicGeometry.IsIntegral (blowUp (Scheme.IdealSheafData.ofIdealTop
         (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom
           (IsLocalRing.maximalIdeal A)))) := isIntegral_blowUp _ hne
     refine ⟨isRegular_blowUp_maximalIdeal A hdimA, ?_⟩
@@ -333,7 +334,7 @@ point of a scheme needs a case distinction on `ringKrullDim 𝒪_{Y,y}`, which m
   such a scheme may have dimension `0`, `1` or `2`, and all three cases are treated; see the
   module docstring", ega "IV 19.4.11" "(iii), special case"]
 public theorem isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton
-    (Y : Scheme.{u}) [IsNoetherian Y] (hreg : IsRegular Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (hreg : IsRegular Y)
     (hdim : topologicalKrullDim Y = 2) (y : Y) (hy : IsClosed ({y} : Set Y)) :
     IsRegular (blowUp (Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y))) ∧
       topologicalKrullDim (blowUp (Scheme.IdealSheafData.vanishingIdeal
@@ -341,7 +342,7 @@ public theorem isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton
   classical
   set I : Y.IdealSheafData :=
     Scheme.IdealSheafData.vanishingIdeal (⟨{y}, hy⟩ : Closeds Y) with hIdef
-  have hnoethW : IsNoetherian (blowUp I) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp I
+  have hnoethW : AlgebraicGeometry.IsNoetherian (blowUp I) := Stacks.ResolutionOfSurfaces.isNoetherian_blowUp I
   have hlocnoethW : IsLocallyNoetherian (blowUp I) := IsNoetherian.toIsLocallyNoetherian
   have hsupp : (I.support : Set Y) = {y} := by
     rw [hIdef, Scheme.IdealSheafData.coe_support_vanishingIdeal]
@@ -459,3 +460,4 @@ public theorem isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton
 end AlgebraicGeometry
 
 end
+end Stacks

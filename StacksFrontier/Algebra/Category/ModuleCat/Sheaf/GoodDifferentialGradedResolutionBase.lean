@@ -95,13 +95,15 @@ cancelling gives that `Hⁿ(D[Z(M)]) ⟶ Hⁿ(M)` is one.
 * [Stacks Project, Tag 0FSG](https://stacks.math.columbia.edu/tag/0FSG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t m v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -118,15 +120,15 @@ variable [J.WEqualsLocallyBijective AddCommGrpCat.{m}] [HasSheafify J AddCommGrp
 /-- The inclusion of the cocycle sheaf is injective on sections: it is a monomorphism, and
 taking sections over an object of the site is left exact. -/
 theorem injective_iCycles_sections (K : CochainComplex (SheafOfModules.{m} R) ℤ) (n : ℤ)
-    (U : Cᵒᵖ) : Function.Injective (homSections (K.iCycles n) U) :=
+    (U : Cᵒᵖ) : Function.Injective (Root.SheafOfModules.homSections (K.iCycles n) U) :=
   injective_of_mono_sections (K.iCycles n) inferInstance U
 
 /-- **A section killed by the differential is a section of the cocycle sheaf.** The cocycle
 sheaf is a kernel of the differential and the functor taking sections over an object of the site
 preserves finite limits, so it carries that kernel to the kernel of the map on sections. -/
 theorem exists_cycles_section (K : CochainComplex (SheafOfModules.{m} R) ℤ) (n : ℤ) (U : Cᵒᵖ)
-    (x : (K.X n).val.obj U) (hx : homSections (K.d n (n + 1)) U x = 0) :
-    ∃ ξ : (K.cycles n).val.obj U, homSections (K.iCycles n) U ξ = x := by
+    (x : (K.X n).val.obj U) (hx : Root.SheafOfModules.homSections (K.d n (n + 1)) U x = 0) :
+    ∃ ξ : (K.cycles n).val.obj U, Root.SheafOfModules.homSections (K.iCycles n) U ξ = x := by
   let E := SheafOfModules.forget.{m} R ⋙ PresheafOfModules.evaluation R.obj U
   have hpl : PreservesLimit (parallelPair (K.d n (n + 1)) 0) E :=
     PreservesFiniteLimits.preservesFiniteLimits _ |>.preservesLimit
@@ -141,7 +143,7 @@ theorem exists_cycles_section (K : CochainComplex (SheafOfModules.{m} R) ℤ) (n
 /-- A cocycle, included into the terms of the complex, is killed by the differential. -/
 private theorem homSections_d_iCycles (K : CochainComplex (SheafOfModules.{m} R) ℤ) (n : ℤ)
     (U : Cᵒᵖ) (ξ : (K.cycles n).val.obj U) :
-    homSections (K.d n (n + 1)) U (homSections (K.iCycles n) U ξ) = 0 :=
+    Root.SheafOfModules.homSections (K.d n (n + 1)) U (Root.SheafOfModules.homSections (K.iCycles n) U ξ) = 0 :=
   ((homSections_comp (K.iCycles n) (K.d n (n + 1)) U ξ).symm.trans
     (homSections_congr (K.iCycles_d n (n + 1)) U ξ)).trans (homSections_zero U ξ)
 
@@ -153,22 +155,22 @@ computed sectionwise, taking sections over an object of the site being left exac
 the sectionwise surjectivity of the hypothesis. -/
 theorem epi_cyclesMap_of_exists_closed_preimage
     {K L : CochainComplex (SheafOfModules.{m} R) ℤ} (φ : K ⟶ L) (n : ℤ)
-    (h : ∀ (U : Cᵒᵖ) (x : (L.X n).val.obj U), homSections (L.d n (n + 1)) U x = 0 →
-      ∃ y : (K.X n).val.obj U, homSections (K.d n (n + 1)) U y = 0 ∧
-        homSections (φ.f n) U y = x) :
+    (h : ∀ (U : Cᵒᵖ) (x : (L.X n).val.obj U), Root.SheafOfModules.homSections (L.d n (n + 1)) U x = 0 →
+      ∃ y : (K.X n).val.obj U, Root.SheafOfModules.homSections (K.d n (n + 1)) U y = 0 ∧
+        Root.SheafOfModules.homSections (φ.f n) U y = x) :
     Epi (HomologicalComplex.cyclesMap φ n) := by
   refine DifferentialGradedModule.epi_of_surjective_sections _ fun U ξ => ?_
   obtain ⟨y, hdy, hy⟩ := h U _ (homSections_d_iCycles L n U ξ)
   obtain ⟨η, hη⟩ := exists_cycles_section K n U y hdy
   refine ⟨η, injective_iCycles_sections L n U ?_⟩
-  calc homSections (L.iCycles n) U (homSections (HomologicalComplex.cyclesMap φ n) U η)
-      = homSections (HomologicalComplex.cyclesMap φ n ≫ L.iCycles n) U η :=
+  calc Root.SheafOfModules.homSections (L.iCycles n) U (Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap φ n) U η)
+      = Root.SheafOfModules.homSections (HomologicalComplex.cyclesMap φ n ≫ L.iCycles n) U η :=
         (homSections_comp _ _ U η).symm
-    _ = homSections (K.iCycles n ≫ φ.f n) U η :=
+    _ = Root.SheafOfModules.homSections (K.iCycles n ≫ φ.f n) U η :=
         homSections_congr (HomologicalComplex.cyclesMap_i φ n) U η
-    _ = homSections (φ.f n) U (homSections (K.iCycles n) U η) := homSections_comp _ _ U η
-    _ = homSections (φ.f n) U y := congrArg (fun z => homSections (φ.f n) U z) hη
-    _ = homSections (L.iCycles n) U ξ := hy
+    _ = Root.SheafOfModules.homSections (φ.f n) U (Root.SheafOfModules.homSections (K.iCycles n) U η) := homSections_comp _ _ U η
+    _ = Root.SheafOfModules.homSections (φ.f n) U y := congrArg (fun z => Root.SheafOfModules.homSections (φ.f n) U z) hη
+    _ = Root.SheafOfModules.homSections (L.iCycles n) U ξ := hy
 
 /-- A morphism of cochain complexes which is an epimorphism on the cocycle sheaves is an
 epimorphism on cohomology: cohomology is a quotient of the cocycles. -/
@@ -321,7 +323,7 @@ sections**: the generator attached to a local section of degree `n` is the cocyc
 that this local section carries, included into `M^n`. -/
 noncomputable def closedSectionsFamily (M : DifferentialGradedModule.{t, m, m} D) :
     GradedGeneratorFamily (closedSections M.complex) (GradedModule.ofDifferentialGraded M) where
-  app n V s _ := homSections (M.complex.iCycles n) V (s.cyc n)
+  app n V s _ := Root.SheafOfModules.homSections (M.complex.iCycles n) V (s.cyc n)
   naturality := by
     intro n V W f s _ _
     exact homSections_naturality (M.complex.iCycles n) f (s.cyc n)
@@ -331,7 +333,7 @@ the cocycle of degree `n` it carries, included into `M^n`. -/
 @[simp] theorem closedSectionsFamily_app (M : DifferentialGradedModule.{t, m, m} D) (n : ℤ)
     (V : Cᵒᵖ) (s : (closedSections M.complex).sheaf.obj.obj V)
     (hs : (closedSections M.complex).HasDegree V s n) :
-    (closedSectionsFamily M).app n V s hs = homSections (M.complex.iCycles n) V (s.cyc n) :=
+    (closedSectionsFamily M).app n V s hs = Root.SheafOfModules.homSections (M.complex.iCycles n) V (s.cyc n) :=
   rfl
 
 /-- **Every generator carried by the sheaf of graded sets of closed sections is closed.** This
@@ -340,7 +342,7 @@ the lift of the family into a homomorphism of *differential* graded modules. -/
 theorem closedSectionsFamily_closed (M : DifferentialGradedModule.{t, m, m} D) (n : ℤ)
     (V : Cᵒᵖ) (s : (closedSections M.complex).sheaf.obj.obj V)
     (hs : (closedSections M.complex).HasDegree V s n) :
-    homSections (M.complex.d n (n + 1)) V ((closedSectionsFamily M).app n V s hs) = 0 :=
+    Root.SheafOfModules.homSections (M.complex.d n (n + 1)) V ((closedSectionsFamily M).app n V s hs) = 0 :=
   homSections_d_iCycles M.complex n V (s.cyc n)
 
 /-- **The homomorphism of differential graded modules `D[Z(M)] ⟶ M`** out of the free
@@ -354,14 +356,14 @@ noncomputable def freeOnClosedSectionsHom (M : DifferentialGradedModule.{t, m, m
 /-- **`D[Z(M)] ⟶ M` sends the generator named by a cocycle to that cocycle.** -/
 theorem freeOnClosedSectionsHom_generator (M : DifferentialGradedModule.{t, m, m} D) (n : ℤ)
     (V : Cᵒᵖ) (ξ : (M.complex.cycles n).val.obj V) :
-    homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f n) V
+    Root.SheafOfModules.homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f n) V
         (freeGeneratorSection D.toGradedAlgebra (closedSections M.complex) n V
           (cycleSection M.complex n V ξ) (cycleSection_hasDegree M.complex n V ξ)) =
-      homSections (M.complex.iCycles n) V ξ :=
+      Root.SheafOfModules.homSections (M.complex.iCycles n) V ξ :=
   (dgLiftHom_generator (closedSections M.complex) D M (closedSectionsFamily M)
       (closedSectionsFamily_closed M) n V (cycleSection M.complex n V ξ)
       (cycleSection_hasDegree M.complex n V ξ)).trans
-    (congrArg (fun ζ => homSections (M.complex.iCycles n) V ζ)
+    (congrArg (fun ζ => Root.SheafOfModules.homSections (M.complex.iCycles n) V ζ)
       (cycleSection_cyc_self M.complex n V ξ))
 
 /-- **Every section of `M^n` killed by the differential is the image of a section of
@@ -369,10 +371,10 @@ theorem freeOnClosedSectionsHom_generator (M : DifferentialGradedModule.{t, m, m
 canonical generator of a free differential graded module is closed. -/
 theorem exists_closed_preimage_freeOnClosedSectionsHom
     (M : DifferentialGradedModule.{t, m, m} D) (n : ℤ) (V : Cᵒᵖ)
-    (x : (M.complex.X n).val.obj V) (hx : homSections (M.complex.d n (n + 1)) V x = 0) :
+    (x : (M.complex.X n).val.obj V) (hx : Root.SheafOfModules.homSections (M.complex.d n (n + 1)) V x = 0) :
     ∃ y : ((freeDGModule (closedSections M.complex) D).complex.X n).val.obj V,
-      homSections ((freeDGModule (closedSections M.complex) D).complex.d n (n + 1)) V y = 0 ∧
-        homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f n) V y = x := by
+      Root.SheafOfModules.homSections ((freeDGModule (closedSections M.complex) D).complex.d n (n + 1)) V y = 0 ∧
+        Root.SheafOfModules.homSections ((freeOnClosedSectionsHom M).toHomologicalComplex.f n) V y = x := by
   obtain ⟨ξ, hξ⟩ := exists_cycles_section M.complex n V x hx
   exact ⟨freeGeneratorSection D.toGradedAlgebra (closedSections M.complex) n V
       (cycleSection M.complex n V ξ) (cycleSection_hasDegree M.complex n V ξ),
@@ -399,3 +401,4 @@ end ClosedSections
 end SheafOfModules
 
 end
+end Stacks

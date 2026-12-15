@@ -19,6 +19,7 @@ used to define divided powers on homology.
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v w t
@@ -508,3 +509,4 @@ private theorem dpow_positiveEven_eq_mod_boundary {R : Type u} {A : Type v} {B :
   simpa [hsumx, hsumy] using hneg
 
 end DividedPowers.TateResolution
+end Stacks

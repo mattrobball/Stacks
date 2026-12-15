@@ -85,11 +85,12 @@ transported object with the original one.
 * [Stacks Project, Tag 09W7](https://stacks.math.columbia.edu/tag/09W7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w' w v u t
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.SemiRepresentable
 
@@ -624,9 +625,9 @@ asks for the pullback of every arrow of `C` along every arrow with the same targ
 `relocalizationFunctor_isContinuous_isCocontinuous_hasCoverPullbacks`. -/
 lemma relocalizationFunctor_hasCoverPullbacks (S : LocalizationSites.{w} C J)
     [J.toCoverage.HasPullbacks] :
-    S.relocalizationFunctor.HasCoverPullbacks
+    (Functor.HasCoverPullbacks S.relocalizationFunctor
       (fun 𝒰 ↦ 𝒰.2.presieve₀ ∈ S.sourceTopology.toCoverage 𝒰.1)
-      (fun 𝒱 ↦ 𝒱.2.presieve₀ ∈ S.targetTopology.toCoverage 𝒱.1) := by
+      (fun 𝒱 ↦ 𝒱.2.presieve₀ ∈ S.targetTopology.toCoverage 𝒱.1)) := by
   classical
   intro 𝒱 h𝒱 U g
   rcases U with ⟨i, X⟩
@@ -894,8 +895,8 @@ theorem localizationFunctor_hasCoverPullbacks_of_baseChangeCond (hCov : BaseChan
 only base change is used. -/
 theorem relocalizationFunctor_hasCoverPullbacks_of_baseChangeCond (hCov : BaseChangeCond IsCov)
     (S : LocalizationSites.{max u v} C J) :
-    S.relocalizationFunctor.HasCoverPullbacks (componentCoverings IsCov S.K)
-      (componentCoverings IsCov S.L) := by
+    (Functor.HasCoverPullbacks S.relocalizationFunctor (componentCoverings IsCov S.K)
+      (componentCoverings IsCov S.L)) := by
   classical
   intro 𝒱 h𝒱 U g
   rcases U with ⟨i, X⟩
@@ -1055,8 +1056,8 @@ theorem relocalizationFunctor_isContinuous_isCocontinuous_hasCoverPullbacks
         (topologyOfCoverings (componentCoverings IsCov S.L)) ∧
       S.relocalizationFunctor.IsCocontinuous (topologyOfCoverings (componentCoverings IsCov S.K))
         (topologyOfCoverings (componentCoverings IsCov S.L)) ∧
-      S.relocalizationFunctor.HasCoverPullbacks (componentCoverings IsCov S.K)
-        (componentCoverings IsCov S.L) := by
+      (Functor.HasCoverPullbacks S.relocalizationFunctor (componentCoverings IsCov S.K)
+        (componentCoverings IsCov S.L)) := by
   rw [topologyOfCoverings_componentCoverings hCov.2.2,
     topologyOfCoverings_componentCoverings hCov.2.2]
   exact ⟨relocalizationFunctor_isContinuous S, relocalizationFunctor_isCocontinuous S,
@@ -1068,3 +1069,4 @@ end LocalizationSites
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

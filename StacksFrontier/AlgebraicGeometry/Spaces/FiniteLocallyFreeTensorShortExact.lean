@@ -27,6 +27,7 @@ filtration with invertible successive quotients by a second module.
 * [Stacks Project, Tag 0ESE](https://stacks.math.columbia.edu/tag/0ESE)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
@@ -34,7 +35,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Limits AlgebraicGeometry
+open _root_.CategoryTheory MonoidalCategory Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -59,7 +60,7 @@ private theorem shortExact_map_of_adjunctions {C : Type*} [Category C] [Abelian 
 theorem shortExact_map_tensorRight {S' : ShortComplex (Modules.{u, u} B S hS F hF)}
     (hS' : S'.ShortExact) (M : Modules.{u, u} B S hS F hF)
     (hM : SheafOfModules.IsFiniteLocallyFreeOnSite M) :
-    (S'.map (tensorRight M)).ShortExact := by
+    (S'.map (MonoidalCategory.tensorRight M)).ShortExact := by
   let : SymmetricCategory (Modules.{u, u} B S hS F hF) :=
     RingedSite.modulesSymmetric (smallEtaleRingedSite B S hS F hF)
   let := hasRightDual_of_isFiniteLocallyFreeOnSite B S hS F hF M hM
@@ -87,3 +88,4 @@ theorem isFiniteLocallyFreeOfRank_tensorObj {M N : Modules.{u, u} B S hS F hF} {
 end AlgebraicGeometry.Space
 
 end
+end Stacks

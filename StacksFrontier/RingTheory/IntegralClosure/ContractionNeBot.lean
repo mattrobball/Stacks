@@ -35,6 +35,7 @@ hence is not dense.
 
 @[expose] public section
 
+namespace Stacks
 /-- **Algebraic core (Stacks 0H7L).** Let `A ⊆ B` be an inclusion of integral
 domains, modeled by an injective `algebraMap A B`. Let `K = Frac(A)` and
 `L = Frac(B)` be their fields of fractions, with the induced field embedding
@@ -77,3 +78,4 @@ theorem PrimeSpectrum.not_dense_image_comap_of_isAlgebraic {A B : Type*} [CommRi
     SetLike.coe_subset_coe, le_bot_iff]
   obtain ⟨b, hbJ, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hJ
   exact Ideal.under_ne_bot_of_algebraic_mem hb0 hbJ (Algebra.IsAlgebraic.isAlgebraic b)
+end Stacks

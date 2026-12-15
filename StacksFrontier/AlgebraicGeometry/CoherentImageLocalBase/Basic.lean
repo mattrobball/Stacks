@@ -62,10 +62,11 @@ the same precaution `AlgebraicGeometry.ProperCoherentImage` records.
 * [Stacks Project, Tag 01BW](https://stacks.math.columbia.edu/tag/01BW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
-open AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -81,12 +82,12 @@ This is the `ℕ`-indexed [Stacks, Tag 01E5] isomorphism
 `AlgebraicGeometry.ProjectiveCoherentImage.higherDirectImageRestrictIsoScheme` together with the
 closure of coherence under isomorphism. No hypothesis on `f`, on `ℱ` or on the base is used. -/
 theorem isCoherent_restrict_rightDerived (V : S.Opens)
-    (h : (((Scheme.Modules.pushforward (f ∣_ V)).rightDerived p).obj
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)).IsCoherent) :
-    ((Scheme.Modules.restrictFunctor V.ι).obj
-      (((Scheme.Modules.pushforward f).rightDerived p).obj F)).IsCoherent :=
+    (h : (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (f ∣_ V)).rightDerived p).obj
+      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent ((Scheme.Modules.restrictFunctor V.ι).obj
+      (((Scheme.Modules.pushforward f).rightDerived p).obj F))) :=
   ObjectProperty.prop_of_iso
-    (P := fun M : SheafOfModules.{u} V.toScheme.ringCatSheaf => M.IsCoherent)
+    (P := fun M : SheafOfModules.{u} V.toScheme.ringCatSheaf => (Root.SheafOfModules.IsCoherent M))
     ((ProjectiveCoherentImage.higherDirectImageRestrictIsoScheme f V p).app F) h
 
 /-- **Coherence of a higher direct image is local on the base, `ℕ`-indexed.** Let `V` be a family
@@ -96,12 +97,13 @@ corresponding restriction of `ℱ` is coherent, then `R^p f_* ℱ` is coherent.
 Nothing is owed: the locality of coherence is `AlgebraicGeometry.Modules.isCoherent_of_restrict`,
 and there is no hypothesis on `f`, on `ℱ` or on the base. -/
 theorem isCoherent_rightDerived_of_cover {I : Type u} (V : I → S.Opens) (hV : iSup V = ⊤)
-    (h : ∀ i, (((Scheme.Modules.pushforward (f ∣_ V i)).rightDerived p).obj
-      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V i).ι).obj F)).IsCoherent) :
-    (((Scheme.Modules.pushforward f).rightDerived p).obj F).IsCoherent :=
+    (h : ∀ i, (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward (f ∣_ V i)).rightDerived p).obj
+      ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V i).ι).obj F)))) :
+    (Root.SheafOfModules.IsCoherent (((Scheme.Modules.pushforward f).rightDerived p).obj F)) :=
   AlgebraicGeometry.Modules.isCoherent_of_restrict _ V hV
     fun i => isCoherent_restrict_rightDerived f F p (V i) (h i)
 
 end AlgebraicGeometry.CoherentImageLocalBase
 
 end
+end Stacks

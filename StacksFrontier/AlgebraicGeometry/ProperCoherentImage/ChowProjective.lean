@@ -88,11 +88,13 @@ below, have no declaration in this repository.
 * [Stacks Project, Tag 02O5](https://stacks.math.columbia.edu/tag/02O5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -104,8 +106,8 @@ This is the bridge between the hypotheses the dévissage of [Stacks, Tag 02O5] c
 base — `IsAffine` and `IsLocallyNoetherian`, which is what the locality reduction of
 `AlgebraicGeometry.ProperCoherentImage.higherDirectImageIsCoherent_iff_overAffineBase`
 delivers — and the hypothesis Chow's lemma asks for, which is `IsNoetherian`. -/
-theorem isNoetherian_of_isAffine_of_isLocallyNoetherian (S : Scheme.{u}) [IsAffine S]
-    [IsLocallyNoetherian S] : IsNoetherian S :=
+theorem isNoetherian_of_isAffine_of_isLocallyNoetherian (S : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine S]
+    [AlgebraicGeometry.IsLocallyNoetherian S] : AlgebraicGeometry.IsNoetherian S :=
   ⟨⟩
 
 /-- **A proper scheme immersed in a projective space over the base is H-projective**
@@ -117,12 +119,12 @@ This is the upgrade that the conclusion of Chow's lemma needs before the project
 [Stacks, Tag 02O4] can be applied to it: Chow's lemma produces an immersion, and
 [Stacks, Tag 02O4] is about H-projective morphisms. -/
 @[ega "II 5.5.3" "(ii), special case"]
-theorem isProjectiveMorphism_of_isImmersion_projectiveSpaceOver {Y S : Scheme.{u}} {n : ℕ}
-    (i : Y ⟶ projectiveSpaceOver n S) [IsImmersion i] {g : Y ⟶ S} [IsProper g]
+theorem isProjectiveMorphism_of_isImmersion_projectiveSpaceOver {Y S : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
+    (i : Y ⟶ projectiveSpaceOver n S) [AlgebraicGeometry.IsImmersion i] {g : Y ⟶ S} [AlgebraicGeometry.IsProper g]
     (hi : i ≫ (projectiveSpaceOver n S ↘ S) = g) : IsProjectiveMorphism g := by
-  have hproj : IsProper (projectiveSpaceOver n S ↘ S) := isProper_projectiveSpaceOver n S
-  have hcomp : IsProper (i ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hi]; infer_instance
-  have : IsProper i := IsProper.of_comp i (projectiveSpaceOver n S ↘ S)
+  have hproj : AlgebraicGeometry.IsProper (projectiveSpaceOver n S ↘ S) := isProper_projectiveSpaceOver n S
+  have hcomp : AlgebraicGeometry.IsProper (i ≫ (projectiveSpaceOver n S ↘ S)) := by rw [hi]; infer_instance
+  have : AlgebraicGeometry.IsProper i := AlgebraicGeometry.IsProper.of_comp i (projectiveSpaceOver n S ↘ S)
   exact ⟨n, i, isClosedImmersion_of_isImmersion_of_isProper i, hi⟩
 
 /-- **Chow's lemma for a proper morphism yields an H-projective modification.** Let `f : X ⟶ S`
@@ -135,23 +137,23 @@ For `π ≫ f` this is `isProjectiveMorphism_of_isImmersion_projectiveSpaceOver`
 `i : Y ⟶ ℙⁿ_S` that Chow's lemma supplies. For `π` it is the same statement over the base `X`,
 at the immersion `Y ⟶ ℙⁿ_X` obtained by lifting the pair `(i, π)` through
 `AlgebraicGeometry.projectiveSpaceOverBaseChangeIso`; see the implementation notes. -/
-theorem exists_isProjectiveMorphism_of_hasChowModificationIsoOnDenseOpen {X S : Scheme.{u}}
-    (f : X ⟶ S) [IsProper f] (h : HasChowModificationIsoOnDenseOpen f) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (U : X.Opens), IsProper π ∧ Surjective π ∧
+theorem exists_isProjectiveMorphism_of_hasChowModificationIsoOnDenseOpen {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) [AlgebraicGeometry.IsProper f] (h : HasChowModificationIsoOnDenseOpen f) :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X) (U : X.Opens), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
       IsProjectiveMorphism π ∧ IsProjectiveMorphism (π ≫ f) ∧ Dense (U : Set X) ∧
         IsIso (π ∣_ U) := by
   obtain ⟨n, Y, π, i, U, hπ, hπs, hi, hcomm, hdense, hiso⟩ := h
-  have : IsProper π := hπ
-  have : IsImmersion i := hi
-  have hcompProper : IsProper (π ≫ f) := inferInstance
+  have : AlgebraicGeometry.IsProper π := hπ
+  have : AlgebraicGeometry.IsImmersion i := hi
+  have hcompProper : AlgebraicGeometry.IsProper (π ≫ f) := inferInstance
   refine ⟨Y, π, U, hπ, hπs, ?_, ?_, hdense, hiso⟩
-  · have hlift : IsImmersion (pullback.lift i π hcomm.symm ≫
+  · have hlift : AlgebraicGeometry.IsImmersion (pullback.lift i π hcomm.symm ≫
         (projectiveSpaceOverBaseChangeIso n f).hom) := by
-      have hfst : IsImmersion (pullback.lift i π hcomm.symm ≫
+      have hfst : AlgebraicGeometry.IsImmersion (pullback.lift i π hcomm.symm ≫
           pullback.fst (projectiveSpaceOver n S ↘ S) f) := by
         rw [pullback.lift_fst]; exact hi
-      have hmid : IsImmersion (pullback.lift i π hcomm.symm) :=
-        IsImmersion.of_comp _ (pullback.fst (projectiveSpaceOver n S ↘ S) f)
+      have hmid : AlgebraicGeometry.IsImmersion (pullback.lift i π hcomm.symm) :=
+        AlgebraicGeometry.IsImmersion.of_comp _ (pullback.fst (projectiveSpaceOver n S ↘ S) f)
       infer_instance
     have hover : (pullback.lift i π hcomm.symm ≫ (projectiveSpaceOverBaseChangeIso n f).hom) ≫
         (projectiveSpaceOver n X ↘ X) = π := by
@@ -165,9 +167,9 @@ hypothesis beyond properness of `f` and the base being affine and Noetherian.
 This is `exists_isProjectiveMorphism_of_hasChowModificationIsoOnDenseOpen` with its hypothesis
 discharged by `AlgebraicGeometry.hasChowModificationIsoOnDenseOpen_of_isAffine`, which is
 unconditional. -/
-theorem exists_isProjectiveMorphism_chowModification_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [IsNoetherian S] [IsProper f] :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X) (U : X.Opens), IsProper π ∧ Surjective π ∧
+theorem exists_isProjectiveMorphism_chowModification_of_isAffine {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsProper f] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ X) (U : X.Opens), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
       IsProjectiveMorphism π ∧ IsProjectiveMorphism (π ≫ f) ∧ Dense (U : Set X) ∧
         IsIso (π ∣_ U) :=
   exists_isProjectiveMorphism_of_hasChowModificationIsoOnDenseOpen f
@@ -193,13 +195,13 @@ along `π` and along `π ≫ j ≫ f`, the projective case of [Stacks, Tag 02O4]
 `(π ≫ j ≫ f)_*` of that power, and the relative Leray spectral sequence [Stacks, Tag 01F6]
 transporting both down to `Z`. -/
 @[sga "4½ Arcata 3.4.3" "special case"]
-theorem exists_isProjectiveMorphism_chowModification_subscheme {X S Z : Scheme.{u}} (f : X ⟶ S)
-    [IsAffine S] [IsLocallyNoetherian S] [IsProper f] (j : Z ⟶ X) [IsClosedImmersion j] :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ Z) (U : Z.Opens), IsProper π ∧ Surjective π ∧
+theorem exists_isProjectiveMorphism_chowModification_subscheme {X S Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.IsAffine S] [AlgebraicGeometry.IsLocallyNoetherian S] [AlgebraicGeometry.IsProper f] (j : Z ⟶ X) [AlgebraicGeometry.IsClosedImmersion j] :
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (π : Y ⟶ Z) (U : Z.Opens), AlgebraicGeometry.IsProper π ∧ AlgebraicGeometry.Surjective π ∧
       IsProjectiveMorphism π ∧ IsProjectiveMorphism (π ≫ j ≫ f) ∧ Dense (U : Set Z) ∧
         IsIso (π ∣_ U) := by
-  have : IsNoetherian S := isNoetherian_of_isAffine_of_isLocallyNoetherian S
-  have : IsProper (j ≫ f) := inferInstance
+  have : AlgebraicGeometry.IsNoetherian S := isNoetherian_of_isAffine_of_isLocallyNoetherian S
+  have : AlgebraicGeometry.IsProper (j ≫ f) := inferInstance
   exact exists_isProjectiveMorphism_chowModification_of_isAffine (j ≫ f)
 
 end ProperCoherentImage
@@ -207,3 +209,4 @@ end ProperCoherentImage
 end AlgebraicGeometry
 
 end
+end Stacks

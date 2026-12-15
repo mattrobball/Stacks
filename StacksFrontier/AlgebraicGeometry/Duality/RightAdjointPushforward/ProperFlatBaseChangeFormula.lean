@@ -41,7 +41,7 @@ found by instance search from them.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -55,7 +55,7 @@ namespace Stacks.Duality
 variable {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
   [CompactSpace S] [QuasiSeparatedSpace S] [CompactSpace X] [QuasiSeparatedSpace X]
   [CompactSpace Y] [QuasiSeparatedSpace Y]
-  [CompactSpace (pullback f g : Scheme.{u})] [QuasiSeparatedSpace (pullback f g : Scheme.{u})]
+  [CompactSpace (Limits.pullback f g : Scheme.{u})] [QuasiSeparatedSpace (Limits.pullback f g : Scheme.{u})]
   [IsProper g] [Flat g] [LocallyOfFinitePresentation g]
 
 /-- **The base change of the relative dualizing complex.** For `g : Y ⟶ S` proper, flat and of
@@ -71,7 +71,7 @@ def twistedInverseImageUnitBaseChangeIso :
   have sq : IsPullback (pullback.snd f g) (pullback.fst f g) g f :=
     (IsPullback.of_hasPullback f g).flip
   haveI := isIso_twistedInverseImagePushforwardBaseChange_of_torIndependent sq
-    (torIndependent_of_flat_left g f)
+    (AlgebraicGeometry.torIndependent_of_flat_left g f)
   have hbc := isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat sq
     (derivedStructureSheaf S)
   exact (quasiCoherentDerivedPullback' (pullback.snd f g)).mapIso
@@ -103,11 +103,11 @@ def twistedInverseImageFstIso :
   let adj := quasiCoherentDerivedAdjunction p (isQuasicoherent_homology_derivedPullback' p) hp
   let adj₂ := twistedInverseImageAdjunction p hp
   haveI : ∀ K : quasiCoherentDerivedCategory X,
-      IsIso ((adj.comparisonNatTrans adj₂ (𝟙_ _)).app K) := fun K =>
+      IsIso (((CategoryTheory.Adjunction.comparisonNatTrans adj adj₂ (𝟙_ _))).app K) := fun K =>
     isIso_comparisonMap_of_flat p K (𝟙_ _)
-  haveI : IsIso (adj.comparisonNatTrans adj₂ (𝟙_ _)) := NatIso.isIso_of_isIso_app _
+  haveI : IsIso ((CategoryTheory.Adjunction.comparisonNatTrans adj adj₂ (𝟙_ _))) := NatIso.isIso_of_isIso_app _
   exact (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight (rightUnitorNatIso _).symm _ ≪≫
-    (asIso (adj.comparisonNatTrans adj₂ (𝟙_ _))).symm ≪≫
+    (asIso ((CategoryTheory.Adjunction.comparisonNatTrans adj adj₂ (𝟙_ _)))).symm ≪≫
     Functor.isoWhiskerLeft _ (NatIso.ofComponents
       (fun M => whiskerLeftIso M (twistedInverseImageUnitBaseChangeIso f g).symm)
       (fun _ => (whisker_exchange _ _).symm))

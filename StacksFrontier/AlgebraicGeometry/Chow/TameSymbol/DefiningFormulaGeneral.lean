@@ -191,7 +191,7 @@ theorem normPushforwardOfExtension_apply_eq_preparationSymbolValue
     (hB : ¬ IsAssociatedPrime (maximalIdeal A) B)
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     letI := Stacks.Length.finite_maximalSpectrum (A := A) (B := B)
     letI := Fintype.ofFinite (MaximalSpectrum B)
@@ -249,7 +249,7 @@ theorem tameSymbolOfExtension_apply_eq_preparationSymbolValue
     (hquot : ∃ n : ℕ, maximalIdeal A ^ n • (⊤ : Submodule A B) ≤
       LinearMap.range (Algebra.linearMap A B))
     (Q : Type*) [CommRing Q] [Algebra A Q] [IsFractionRing A Q]
-    {n : ℕ} {a : Fin n → A} (P : TameSymbolPreparation a B) (i j : Fin n)
+    {n : ℕ} {a : Fin n → A} (P : AlgebraicGeometry.TameSymbolPreparation a B) (i j : Fin n)
     (x y : nonZeroDivisors A) (hx : (x : A) = a i) (hy : (y : A) = a j) :
     letI := Stacks.Length.finite_maximalSpectrum (A := A) (B := B)
     letI := Fintype.ofFinite (MaximalSpectrum B)
@@ -276,7 +276,7 @@ of the product of Stacks 0EAQ computed over its own extension, and by Stacks 0EA
 of Stacks 0EAQ determines one element of `κ(𝔪)^*`, as the source asserts. -/
 theorem normPushforwardOfExtension_apply_eq_of_extensions
     {n : ℕ} {a : Fin n → A}
-    (P : TameSymbolPreparation a B) (P' : TameSymbolPreparation a B')
+    (P : AlgebraicGeometry.TameSymbolPreparation a B) (P' : AlgebraicGeometry.TameSymbolPreparation a B')
     (hB : ¬ IsAssociatedPrime (maximalIdeal A) B)
     (hB' : ¬ IsAssociatedPrime (maximalIdeal A) B')
     (hquot : ∃ m : ℕ, maximalIdeal A ^ m • (⊤ : Submodule A B) ≤

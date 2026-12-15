@@ -64,7 +64,7 @@ base change map `(S_L ⟶ S)⁻¹ Rg_* E ⟶ Rg_{L,*} E_L` is an isomorphism. -/
 @[stacks 0F1C "the base change map `(S_L ⟶ S)⁻¹ Rg_* E ⟶ Rg_{L,*} E_L` is an isomorphism"]
 theorem isIso_smallEtaleDerivedBaseChangeAb_of_stalks
     (E : DerivedCategory.Plus (Sheaf (smallEtaleTopology T) Ab.{u + 1}))
-    (hE : ∀ (q : ℤ) (t : GeometricPoint T)
+    (hE : ∀ (q : ℤ) (t : AlgebraicGeometry.GeometricPoint T)
       (a : ↑((smallEtaleStalkAb t.hom).obj ((DerivedCategory.Plus.homologyFunctor _ q).obj E))),
       ∃ n : ℕ, 0 < n ∧ IsUnit (n : K) ∧ n • a = 0) :
     IsIso ((smallEtaleDerivedBaseChangeAb (pullback.snd _ sS) g
@@ -72,7 +72,7 @@ theorem isIso_smallEtaleDerivedBaseChangeAb_of_stalks
       (pullback.snd _ sT) (baseChangeMap_snd _ sS sT g hg)).app E) :=
   isIso_smallEtaleDerivedBaseChangeAb_baseChange K L sS sT g hg smoothLimitBaseChange_holds E
     fun q ↦
-      (isPrimeToCharacteristicTorsion_ringExpChar_iff_forall_smallEtaleStalkAb _ K).2 (hE q)
+      (AlgebraicGeometry.isPrimeToCharacteristicTorsion_ringExpChar_iff_forall_smallEtaleStalkAb _ K).2 (hE q)
 
 end Stacks.EtaleCohomology.FieldExtensionBaseChange
 

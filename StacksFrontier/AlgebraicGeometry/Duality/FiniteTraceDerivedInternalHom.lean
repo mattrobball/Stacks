@@ -119,9 +119,10 @@ pin that model in their own definitions.
 * [Stacks Project, Tag 0A9E](https://stacks.math.columbia.edu/tag/0A9E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.AlgebraicGeometry.DerivedAffinePushforward (derivedPushforwardOverRing
   derivedPushforwardOverRingCompRestrictScalarsIso)
 open Stacks.Duality (affineHomQuasiCoherentDerivedPushforward derivedPushforward
@@ -134,8 +135,9 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
 
 /-- **The adjunction of [Stacks, Tag 0BV0]**: restriction of scalars along `𝒪_X ⟶ f₊ 𝒪_Y` is
 left adjoint to `R ℰom(f₊ 𝒪_Y, -)`.  This is the specific adjunction
@@ -270,8 +272,8 @@ theorem mapHomologicalComplexCompIso_inv_app_comp_counit
     (Functor.mapHomologicalComplexCompIso (Iso.refl
         (RingedSpaceModuleAdjunction.homSheaf f.toRingCatSheafHom ⋙
           SheafOfModules.restrictScalars f.toRingCatSheafHom)) (ComplexShape.up ℤ)).inv.app K ≫
-      ((RingedSpaceModuleAdjunction.restrictScalarsHomAdjunction
-          f.toRingCatSheafHom).mapHomologicalComplex (ComplexShape.up ℤ)).counit.app K =
+      ((CategoryTheory.Adjunction.mapHomologicalComplex (RingedSpaceModuleAdjunction.restrictScalarsHomAdjunction
+          f.toRingCatSheafHom) (ComplexShape.up ℤ))).counit.app K =
     (NatTrans.mapHomologicalComplex
           (RingedSpaceModuleAdjunction.restrictScalarsHomAdjunction f.toRingCatSheafHom).counit
           (ComplexShape.up ℤ)).app K ≫
@@ -345,7 +347,7 @@ theorem derivedInternalHomPushforwardEvaluation_eq_evaluationOne :
 
 section
 
-variable [IsAffineHom f]
+variable [AlgebraicGeometry.IsAffineHom f]
   {a : quasiCoherentDerivedCategory X ⥤ quasiCoherentDerivedCategory Y}
   (adj : affineHomQuasiCoherentDerivedPushforward f ⊣ a)
 
@@ -436,3 +438,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

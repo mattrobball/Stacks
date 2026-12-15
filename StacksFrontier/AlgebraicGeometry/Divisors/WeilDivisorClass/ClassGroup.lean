@@ -27,13 +27,15 @@ divisors, and the *Weil divisor class group* `Cl(X)` is the quotient.
 * [Stacks Project, Tag 0BE4](https://stacks.math.columbia.edu/tag/0BE4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The subgroup of principal Weil divisors: those of the form `div(f)` for an invertible
 rational function `f`. -/
@@ -73,3 +75,4 @@ theorem mk_eq_zero_iff (D : WeilDivisor X) :
 end AlgebraicGeometry
 
 end
+end Stacks

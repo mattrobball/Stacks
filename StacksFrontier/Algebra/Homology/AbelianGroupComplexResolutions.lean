@@ -58,11 +58,13 @@ The term `Tot_π^n` is the product of abelian groups `∏_{p + q = n} K^{p, q}` 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace HomologicalComplex₂
+open scoped _root_.HomologicalComplex₂
 
 /-! ### The product total complex -/
 
@@ -75,7 +77,7 @@ def productTotalX (n : ℤ) : AddCommGrpCat.{u} :=
   AddCommGrpCat.of (∀ i : {pq : ℕ × ℤ // (pq.1 : ℤ) + pq.2 = n}, (K.X i.val.1).X i.val.2)
 
 /-- The component in `K^{p, q}` of the differential of the product total complex. -/
-def productTotalDComp (n : ℤ) (x : K.productTotalX n) :
+def productTotalDComp (n : ℤ) (x : (HomologicalComplex₂.productTotalX K n)) :
     (p : ℕ) → (q : ℤ) → (p : ℤ) + q = n + 1 → (K.X p).X q
   | 0, q, h => (K.X 0).d (q - 1) q (x ⟨(0, q - 1), by push_cast at h ⊢; omega⟩)
   | p + 1, q, h => (K.d p (p + 1)).f q (x ⟨(p, q), by push_cast at h ⊢; omega⟩) +
@@ -83,10 +85,10 @@ def productTotalDComp (n : ℤ) (x : K.productTotalX n) :
         (x ⟨(p + 1, q - 1), by push_cast at h ⊢; omega⟩)
 
 /-- Each component of the differential of the product total complex is additive. -/
-lemma productTotalDComp_add (n : ℤ) (x y : K.productTotalX n) (p : ℕ) (q : ℤ)
+lemma productTotalDComp_add (n : ℤ) (x y : (HomologicalComplex₂.productTotalX K n)) (p : ℕ) (q : ℤ)
     (h : (p : ℤ) + q = n + 1) :
-    K.productTotalDComp n (x + y) p q h =
-      K.productTotalDComp n x p q h + K.productTotalDComp n y p q h := by
+    (HomologicalComplex₂.productTotalDComp K n (x + y) p q h) =
+      (HomologicalComplex₂.productTotalDComp K n x p q h) + (HomologicalComplex₂.productTotalDComp K n y p q h) := by
   cases p
   · exact map_add _ _ _
   · simp only [productTotalDComp]
@@ -96,43 +98,43 @@ lemma productTotalDComp_add (n : ℤ) (x y : K.productTotalX n) (p : ℕ) (q : �
 
 /-- Each component of the differential of the product total complex vanishes at `0`. -/
 lemma productTotalDComp_zero (n : ℤ) (p : ℕ) (q : ℤ) (h : (p : ℤ) + q = n + 1) :
-    K.productTotalDComp n 0 p q h = 0 := by
+    (HomologicalComplex₂.productTotalDComp K n 0 p q h) = 0 := by
   cases p
   · exact map_zero _
   · simp only [productTotalDComp]
-    rw [show (0 : K.productTotalX n) = fun i => 0 from rfl]
+    rw [show (0 : (HomologicalComplex₂.productTotalX K n)) = fun i => 0 from rfl]
     simp
 
 /-- The differential of the product total complex. -/
-def productTotalD (n : ℤ) : K.productTotalX n ⟶ K.productTotalX (n + 1) :=
+def productTotalD (n : ℤ) : (HomologicalComplex₂.productTotalX K n) ⟶ (HomologicalComplex₂.productTotalX K (n + 1)) :=
   AddCommGrpCat.ofHom
-    { toFun x i := K.productTotalDComp n x i.val.1 i.val.2 i.property
-      map_zero' := funext fun i => K.productTotalDComp_zero n _ _ i.property
-      map_add' x y := funext fun i => K.productTotalDComp_add n x y _ _ i.property }
+    { toFun x i := (HomologicalComplex₂.productTotalDComp K n x i.val.1 i.val.2 i.property)
+      map_zero' := funext fun i => (HomologicalComplex₂.productTotalDComp_zero K n _ _ i.property)
+      map_add' x y := funext fun i => (HomologicalComplex₂.productTotalDComp_add K n x y _ _ i.property) }
 
 /-- The component in `K^{p, q}` of the differential of the product total complex applied to `x` is
 `productTotalDComp`. -/
 @[simp]
-lemma productTotalD_apply (n : ℤ) (x : K.productTotalX n)
+lemma productTotalD_apply (n : ℤ) (x : (HomologicalComplex₂.productTotalX K n))
     (i : {pq : ℕ × ℤ // (pq.1 : ℤ) + pq.2 = n + 1}) :
-    K.productTotalD n x i = K.productTotalDComp n x i.val.1 i.val.2 i.property :=
+    (HomologicalComplex₂.productTotalD K n x i) = (HomologicalComplex₂.productTotalDComp K n x i.val.1 i.val.2 i.property) :=
   rfl
 
 /-- The component in `K^{0, q}` of the differential of the product total complex is
 `d_2^{0, q - 1}`. -/
 @[simp]
-lemma productTotalDComp_zero_left (n : ℤ) (x : K.productTotalX n) (q : ℤ)
+lemma productTotalDComp_zero_left (n : ℤ) (x : (HomologicalComplex₂.productTotalX K n)) (q : ℤ)
     (h : ((0 : ℕ) : ℤ) + q = n + 1) :
-    K.productTotalDComp n x 0 q h =
+    (HomologicalComplex₂.productTotalDComp K n x 0 q h) =
       (K.X 0).d (q - 1) q (x ⟨(0, q - 1), by push_cast at h ⊢; omega⟩) :=
   rfl
 
 /-- The component in `K^{p + 1, q}` of the differential of the product total complex is
 `d_1^{p, q} + (-1)^{p + 1} d_2^{p + 1, q - 1}`. -/
 @[simp]
-lemma productTotalDComp_succ (n : ℤ) (x : K.productTotalX n) (p : ℕ) (q : ℤ)
+lemma productTotalDComp_succ (n : ℤ) (x : (HomologicalComplex₂.productTotalX K n)) (p : ℕ) (q : ℤ)
     (h : ((p + 1 : ℕ) : ℤ) + q = n + 1) :
-    K.productTotalDComp n x (p + 1) q h =
+    (HomologicalComplex₂.productTotalDComp K n x (p + 1) q h) =
       (K.d p (p + 1)).f q (x ⟨(p, q), by push_cast at h ⊢; omega⟩) +
       (-1 : ℤ) ^ (p + 1) • (K.X (p + 1)).d (q - 1) q
         (x ⟨(p + 1, q - 1), by push_cast at h ⊢; omega⟩) :=
@@ -140,17 +142,17 @@ lemma productTotalDComp_succ (n : ℤ) (x : K.productTotalX n) (p : ℕ) (q : �
 
 /-- The component in `K^{0, q}` of the differential of the product total complex is
 `d_2^{0, q'}` for any `q'` with `q' + 1 = q`. -/
-lemma productTotalD_apply_zero_left (n : ℤ) (x : K.productTotalX n) (q q' : ℤ)
+lemma productTotalD_apply_zero_left (n : ℤ) (x : (HomologicalComplex₂.productTotalX K n)) (q q' : ℤ)
     (hq : q' + 1 = q) (h : ((0 : ℕ) : ℤ) + q = n + 1) (h' : ((0 : ℕ) : ℤ) + q' = n) :
-    K.productTotalD n x ⟨(0, q), h⟩ = (K.X 0).d q' q (x ⟨(0, q'), h'⟩) := by
+    (HomologicalComplex₂.productTotalD K n x ⟨(0, q), h⟩) = (K.X 0).d q' q (x ⟨(0, q'), h'⟩) := by
   obtain rfl : q' = q - 1 := by omega
   rfl
 
 /-- The component in `K^{p + 1, q}` of the differential of the product total complex is
 `d_1^{p, q} + (-1)^{p + 1} d_2^{p + 1, q'}` for any `q'` with `q' + 1 = q`. -/
-lemma productTotalD_apply_succ (n : ℤ) (x : K.productTotalX n) (p : ℕ) (q q' : ℤ)
+lemma productTotalD_apply_succ (n : ℤ) (x : (HomologicalComplex₂.productTotalX K n)) (p : ℕ) (q q' : ℤ)
     (hq : q' + 1 = q) (h : ((p + 1 : ℕ) : ℤ) + q = n + 1) (h' : ((p + 1 : ℕ) : ℤ) + q' = n) :
-    K.productTotalD n x ⟨(p + 1, q), h⟩ =
+    (HomologicalComplex₂.productTotalD K n x ⟨(p + 1, q), h⟩) =
       (K.d p (p + 1)).f q (x ⟨(p, q), by push_cast at h ⊢; omega⟩) +
         (-1 : ℤ) ^ (p + 1) • (K.X (p + 1)).d q' q (x ⟨(p + 1, q'), h'⟩) := by
   obtain rfl : q' = q - 1 := by omega
@@ -171,10 +173,10 @@ private lemma f_f_apply (i j k : ℕ) (b : ℤ) (x : (K.X i).X b) :
 
 /-- The differential of the product total complex squares to zero. -/
 lemma productTotalD_comp_productTotalD (n : ℤ) :
-    K.productTotalD n ≫ K.productTotalD (n + 1) = 0 := by
+    (HomologicalComplex₂.productTotalD K n) ≫ (HomologicalComplex₂.productTotalD K (n + 1)) = 0 := by
   ext x
   funext ⟨⟨p, q⟩, h⟩
-  change K.productTotalDComp (n + 1) (K.productTotalD n x) p q h = 0
+  change (HomologicalComplex₂.productTotalDComp K (n + 1) ((HomologicalComplex₂.productTotalD K n x)) p q h) = 0
   rcases p with _ | _ | p
   · simp [d_d_apply]
   · simp [d_d_apply, f_d_apply]
@@ -186,16 +188,16 @@ lemma productTotalD_comp_productTotalD (n : ℤ) :
 index runs over `ℕ`: its term of degree `n` is `∏_{p + q = n} K^{p, q}` and the component of its
 differential in `K^{p, q}` is `d_1^{p - 1, q} + (-1)^p d_2^{p, q - 1}`. -/
 def productTotal : CochainComplex AddCommGrpCat.{u} ℤ :=
-  CochainComplex.of K.productTotalX K.productTotalD K.productTotalD_comp_productTotalD
+  CochainComplex.of (HomologicalComplex₂.productTotalX K) (HomologicalComplex₂.productTotalD K) (HomologicalComplex₂.productTotalD_comp_productTotalD K)
 
 /-- The term of degree `n` of `Tot_π(K)` is `∏_{p + q = n} K^{p, q}`. -/
 @[simp]
-lemma productTotal_X (n : ℤ) : K.productTotal.X n = K.productTotalX n :=
+lemma productTotal_X (n : ℤ) : (HomologicalComplex₂.productTotal K).X n = (HomologicalComplex₂.productTotalX K n) :=
   rfl
 
 /-- The differential of `Tot_π(K)` from degree `n` to degree `n + 1` is `productTotalD`. -/
 @[simp]
-lemma productTotal_d (n : ℤ) : K.productTotal.d n (n + 1) = K.productTotalD n :=
+lemma productTotal_d (n : ℤ) : (HomologicalComplex₂.productTotal K).d n (n + 1) = (HomologicalComplex₂.productTotalD K n) :=
   CochainComplex.of_d _ _ n
 
 variable {K} {M : CochainComplex AddCommGrpCat.{u} ℤ} (ε : M ⟶ K.X 0)
@@ -218,7 +220,7 @@ lemma toProductTotalComp_succ (n : ℤ) (m : M.X n) (p : ℕ) (q : ℤ)
   rfl
 
 /-- The degree `n` component of the map `M^• → Tot_π(K)` induced by `ε : M^• → K^{0, •}`. -/
-def toProductTotalF (n : ℤ) : M.X n ⟶ K.productTotalX n :=
+def toProductTotalF (n : ℤ) : M.X n ⟶ (HomologicalComplex₂.productTotalX K n) :=
   AddCommGrpCat.ofHom
     { toFun m i := toProductTotalComp ε n m i.val.1 i.val.2 i.property
       map_zero' := funext fun ⟨⟨p, q⟩, h⟩ => by cases p <;> simp
@@ -236,10 +238,10 @@ variable (w : ε ≫ K.d 0 1 = 0)
 include w in
 /-- The degreewise maps `M^n → Tot_π^n(K)` commute with the differentials. -/
 lemma toProductTotalF_comm (n : ℤ) :
-    toProductTotalF ε n ≫ K.productTotalD n = M.d n (n + 1) ≫ toProductTotalF ε (n + 1) := by
+    toProductTotalF ε n ≫ (HomologicalComplex₂.productTotalD K n) = M.d n (n + 1) ≫ toProductTotalF ε (n + 1) := by
   ext m
   funext ⟨⟨p, q⟩, h⟩
-  change K.productTotalDComp n (toProductTotalF ε n m) p q h =
+  change (HomologicalComplex₂.productTotalDComp K n (toProductTotalF ε n m) p q h) =
     toProductTotalComp ε (n + 1) (M.d n (n + 1) m) p q h
   rcases p with _ | _ | p
   · simp only [productTotalDComp_zero_left, toProductTotalF_apply, toProductTotalComp_zero_left]
@@ -254,7 +256,7 @@ lemma toProductTotalF_comm (n : ℤ) :
   · simp
 
 /-- The map `M^• → Tot_π(K)` induced by a map `ε : M^• → K^{0, •}` with `d_1^{0, •} ∘ ε = 0`. -/
-def toProductTotal : M ⟶ K.productTotal where
+def toProductTotal : M ⟶ (HomologicalComplex₂.productTotal K) where
   f := toProductTotalF ε
   comm' i j hij := by
     obtain rfl : i + 1 = j := hij
@@ -446,12 +448,12 @@ private lemma neg_one_pow_smul_smul {G : Type*} [AddCommGroup G] (k : ℕ) (v : 
     (-1 : ℤ) ^ k • (-1 : ℤ) ^ k • v = v := by
   rw [smul_smul, ← mul_pow, neg_one_mul, neg_neg, one_pow, one_smul]
 
-private lemma apply_eq_zero {n : ℤ} {x : K.productTotalX n} (hx : x = 0)
+private lemma apply_eq_zero {n : ℤ} {x : (HomologicalComplex₂.productTotalX K n)} (hx : x = 0)
     (i : {pq : ℕ × ℤ // (pq.1 : ℤ) + pq.2 = n}) : x i = 0 := by
   rw [hx]; rfl
 
 /-- The property of `a ∈ K^{p, n - p}` that `x^{p + 1, n - p} - d_1(a)` is a vertical boundary. -/
-private def IsAdjusted (n : ℤ) (x : K.productTotalX (n + 1)) (p : ℕ) (a : (K.X p).X (n - p)) :
+private def IsAdjusted (n : ℤ) (x : (HomologicalComplex₂.productTotalX K (n + 1))) (p : ℕ) (a : (K.X p).X (n - p)) :
     Prop :=
   ∃ u : (K.X (p + 1)).X (n - (p + 1 : ℕ)), (K.X (p + 1)).d (n - (p + 1 : ℕ)) (n - p) u =
     x ⟨(p + 1, n - p), by push_cast; omega⟩ - (K.d p (p + 1)).f (n - p) a
@@ -494,7 +496,7 @@ private lemma homology_exact_succ (i : ℕ) (o q r : ℤ) (hoq : o + 1 = q) (hqr
 
 include hA hC in
 private lemma adjusted_step
-    (n : ℤ) (x : K.productTotalX (n + 1)) (hx : K.productTotalD (n + 1) x = 0) (p : ℕ)
+    (n : ℤ) (x : (HomologicalComplex₂.productTotalX K (n + 1))) (hx : (HomologicalComplex₂.productTotalD K (n + 1) x) = 0) (p : ℕ)
     (a : (K.X p).X (n - p)) (ha : IsAdjusted n x p a) :
     ∃ b : (K.X (p + 1)).X (n - (p + 1 : ℕ)),
       (-1 : ℤ) ^ (p + 1) • (K.X (p + 1)).d (n - (p + 1 : ℕ)) (n - p) b =
@@ -529,8 +531,8 @@ private lemma f_ε_apply (b : ℤ) (m : M.X b) : (K.d 0 1).f b (ε.f b m) = 0 :=
   rw [← ConcreteCategory.comp_apply, ← HomologicalComplex.comp_f, w]; rfl
 
 include hA hC in
-private lemma adjusted_base (n : ℤ) (x : K.productTotalX (n + 1))
-    (hx : K.productTotalD (n + 1) x = 0) :
+private lemma adjusted_base (n : ℤ) (x : (HomologicalComplex₂.productTotalX K (n + 1)))
+    (hx : (HomologicalComplex₂.productTotalD K (n + 1) x) = 0) :
     ∃ m : M.X (n + 1), M.d (n + 1) (n + 1 + 1) m = 0 ∧
       ∃ a : (K.X 0).X (n - (0 : ℕ)), (K.X 0).d (n - (0 : ℕ)) (n + 1) a =
         x ⟨(0, n + 1), by push_cast; omega⟩ - ε.f (n + 1) m ∧ IsAdjusted n x 0 a := by
@@ -564,21 +566,21 @@ private lemma adjusted_base (n : ℤ) (x : K.productTotalX (n + 1))
   · exact hv
 
 include hA hC in
-private lemma exists_preimage_up_to_boundary (n : ℤ) (x : K.productTotalX (n + 1))
-    (hx : K.productTotalD (n + 1) x = 0) :
+private lemma exists_preimage_up_to_boundary (n : ℤ) (x : (HomologicalComplex₂.productTotalX K (n + 1)))
+    (hx : (HomologicalComplex₂.productTotalD K (n + 1) x) = 0) :
     ∃ m : M.X (n + 1), M.d (n + 1) (n + 1 + 1) m = 0 ∧
-      ∃ y : K.productTotalX n, x = toProductTotalF ε (n + 1) m + K.productTotalD n y := by
+      ∃ y : (HomologicalComplex₂.productTotalX K n), x = toProductTotalF ε (n + 1) m + (HomologicalComplex₂.productTotalD K n y) := by
   obtain ⟨m, hm, a₀, ha₀, hI₀⟩ := adjusted_base ε w hA hC n x hx
   choose b hb₁ hb₂ using adjusted_step ε w hA hC n x hx
   let Y : ∀ p : ℕ, {a : (K.X p).X (n - p) // IsAdjusted n x p a} := fun p =>
     Nat.rec (motive := fun p => {a : (K.X p).X (n - p) // IsAdjusted n x p a}) ⟨a₀, hI₀⟩
       (fun p a => ⟨b p a.val a.property, hb₂ p a.val a.property⟩) p
-  let y : K.productTotalX n := fun i =>
+  let y : (HomologicalComplex₂.productTotalX K n) := fun i =>
     ((K.X i.val.1).XIsoOfEq (show n - (i.val.1 : ℤ) = i.val.2 by have := i.property; omega)).hom
         (Y i.val.1).val
   refine ⟨m, hm, y, ?_⟩
   funext ⟨⟨p, q⟩, h⟩
-  change _ = toProductTotalF ε (n + 1) m ⟨(p, q), h⟩ + K.productTotalD n y ⟨(p, q), h⟩
+  change _ = toProductTotalF ε (n + 1) m ⟨(p, q), h⟩ + (HomologicalComplex₂.productTotalD K n y ⟨(p, q), h⟩)
   rcases p with _ | p
   · obtain rfl : q = n + 1 := by push_cast at h; omega
     rw [productTotalD_apply_zero_left (q' := n - (0 : ℕ)) (hq := by push_cast; omega)
@@ -598,7 +600,7 @@ private lemma exists_preimage_up_to_boundary (n : ℤ) (x : K.productTotalX (n +
 
 include hA hC in
 private lemma eq_boundary_of_eq_boundary (n : ℤ) (m : M.X (n + 1))
-    (y : K.productTotalX n) (hy : toProductTotalF ε (n + 1) m = K.productTotalD n y) :
+    (y : (HomologicalComplex₂.productTotalX K n)) (hy : toProductTotalF ε (n + 1) m = (HomologicalComplex₂.productTotalD K n y)) :
     ∃ z : M.X n, M.d n (n + 1) z = m := by
   have e0 := congrFun hy ⟨(0, n + 1), by push_cast; omega⟩
   rw [productTotalD_apply_zero_left (q' := n) (hq := rfl) (h' := by push_cast; omega)] at e0
@@ -651,3 +653,4 @@ theorem quasiIso_toProductTotal (ε : M ⟶ K.X 0) (w : ε ≫ K.d 0 1 = 0)
 end
 
 end HomologicalComplex₂
+end Stacks

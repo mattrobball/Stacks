@@ -47,17 +47,19 @@ Noetherian rings.
 * [Stacks Project, Tag 08AH](https://stacks.math.columbia.edu/tag/08AH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- Transport of the value of a field-valued point along the equality of site objects induced
 by an equality of its images. -/
-private theorem fieldValuedPoint_map_value_eq {B : BigFppfSite.{u}} {S : Scheme.{u}}
+private theorem fieldValuedPoint_map_value_eq {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
     {hS : B.Contains S} {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : F ⟶ G)
     (p : FieldValuedPoint B S hS F) (q : FieldValuedPoint B S hS G)
     (hsite : Opposite.op p.siteObject = Opposite.op q.siteObject)
@@ -78,20 +80,20 @@ private theorem map_eqToHom_eq_cast {C : Type v} [Category.{w} C] {F : Cᵒᵖ �
 /-- A surjective étale scheme atlas of an algebraic space is the chart of a small étale
 neighbourhood of any prescribed geometric point: the geometric point lifts to the atlas
 without extending its field. -/
-theorem exists_pointed_smallEtaleNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem exists_pointed_smallEtaleNeighborhood (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : GeometricPoint B S hS F)
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (hSurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (hEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f) :
     Nonempty { V : SmallEtaleNeighborhood x // V.chart.obj.left = U } := by
   obtain ⟨p, hp⟩ := (surjective_iff_surjective_pointsMap B S hS F hF U f).mp hSurj x.image
   obtain ⟨xU, -, hxU⟩ := exists_geometricPoint_lift_of_isEtale B S hS
-    (_root_.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) hF f
+    (isAlgebraicSpace_yoneda B S hS U) hF f
     ((isEtale_iff_presheaf_of_yoneda B S hS f).mpr hEtale) x p hp
   have hsite : Opposite.op xU.val.siteObject = Opposite.op x.val.siteObject :=
     congrArg (fun z : FieldValuedPoint B S hS F ↦ Opposite.op z.siteObject) hxU
@@ -107,7 +109,7 @@ theorem exists_pointed_smallEtaleNeighborhood (B : BigFppfSite.{u}) (S : Scheme.
       (map_eqToHom_eq_cast hsite _).trans (fieldValuedPoint_map_value_eq f xU.val x.val hsite hxU)
 
 /-- The scheme underlying the chart of a small étale neighbourhood lies in the big étale site. -/
-private theorem contains_chartScheme {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+private theorem contains_chartScheme {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {x : GeometricPoint B S hS F}
     (V : SmallEtaleNeighborhood x) :
     (bigEtaleSiteOfFppfSite B).Contains (chartScheme V.chart) :=
@@ -116,14 +118,14 @@ private theorem contains_chartScheme {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS 
 /-- **Stacks 08AH.** The étale local ring of an algebraic space at a geometric point is a
 local ring. -/
 @[stacks 08AH "local ring"]
-theorem isLocalRing_etaleLocalRing (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isLocalRing_etaleLocalRing (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F) (x : GeometricPoint B S hS F) :
     IsLocalRing (etaleLocalRing B S hS F x) := by
   obtain ⟨U, f, hSurj, hEtale⟩ := hF.exists_atlas
   obtain ⟨⟨V, -⟩⟩ := exists_pointed_smallEtaleNeighborhood B S hS F hF x f hSurj hEtale
   exact (strictHenselizationEquivEtaleLocalRing hF V _ (contains_chartScheme V)
-    (henselizationTower _
+    (IsLocalRing.henselizationTower _
       (separableClosure (ResidueField ((neighborhoodChartScheme V).presheaf.stalk
         ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))))
         (chartGeometricPoint V).residueField))).isLocalRing
@@ -131,20 +133,20 @@ theorem isLocalRing_etaleLocalRing (B : BigFppfSite.{u}) (S : Scheme.{u})
 /-- **Stacks 08AH.** The étale local ring of a Noetherian algebraic space at a geometric point
 is a Noetherian ring. -/
 @[stacks 08AH "Noetherian ring"]
-theorem isNoetherianRing_etaleLocalRing (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherianRing_etaleLocalRing (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (hNoetherian : IsNoetherian B S hS hZ F) (x : GeometricPoint B S hS F) :
     IsNoetherianRing (etaleLocalRing B S hS F x) := by
   obtain ⟨U, f, hSurj, hEtale, hUloc⟩ := hNoetherian.2.2
   obtain ⟨⟨V, hVU⟩⟩ := exists_pointed_smallEtaleNeighborhood B S hS F hF x f hSurj hEtale
-  have hVnoeth : IsLocallyNoetherian (chartScheme V.chart) := by
-    change IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left)
+  have hVnoeth : AlgebraicGeometry.IsLocallyNoetherian (chartScheme V.chart) := by
+    change AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V.chart.obj.left)
     rw [hVU]
     exact hUloc
   let R := (chartScheme V.chart).presheaf.stalk
     ((chartGeometricPoint V).hom (closedPoint (chartGeometricPoint V).residueField))
-  let T := henselizationTower R
+  let T := IsLocalRing.henselizationTower R
     (separableClosure (ResidueField R) (chartGeometricPoint V).residueField)
   have hT : IsNoetherianRing T.strictHenselization :=
     (isNoetherianRing_iff_henselizations R T.henselization T.strictHenselization
@@ -155,3 +157,4 @@ theorem isNoetherianRing_etaleLocalRing (B : BigFppfSite.{u}) (S : Scheme.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

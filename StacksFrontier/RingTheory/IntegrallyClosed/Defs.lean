@@ -17,6 +17,7 @@ directed colimits of normal rings are normal.
 @[expose] public section
 
 -- A normal domain is an integrally closed domain.
+namespace Stacks
 add_to_stacks 0309 IsIntegrallyClosed
 add_to_ega "IV 14.5.5" IsIntegrallyClosed
 add_to_ega "IV 7.5.3" "(vi), partial" IsIntegrallyClosed
@@ -512,3 +513,5 @@ theorem directLimit_isNormalRing
   have := Ring.DirectLimit.isDomain _ ψ hdirH fun i => (hN i).1
   have := Ring.DirectLimit.isIntegrallyClosed _ ψ hdirH (fun i => (hN i).1) fun i => (hN i).2
   exact isDomain_and_isIntegrallyClosed_of_ringEquiv e.symm
+end
+end Stacks

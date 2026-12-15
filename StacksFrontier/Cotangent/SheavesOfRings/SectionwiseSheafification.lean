@@ -48,15 +48,17 @@ maps.
 * [Stacks Project, Tag 08SW](https://stacks.math.columbia.edu/tag/08SW)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w t
 
@@ -279,8 +281,8 @@ noncomputable def sectionwiseTowerVariable (n : ℕ) :
 `B`: over every `U` it is the iterated comonad comparison. -/
 noncomputable def sectionwiseTowerComparison (n : ℕ) :
     sectionwiseTowerPresheaf J f n ⟶
-      (((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-        Under A ⥤ Under A).iterate n).obj (Under.mk f) |>.right.obj where
+      ((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+        Under A ⥤ Under A) n)).obj (Under.mk f) |>.right.obj where
   app U := CommRingCat.ofHom
     ((Functor.iterateLaxHom (sectionsComonadLax J U) n).app (Under.mk f)).hom.toRingHom
   naturality {U V} g := by
@@ -290,8 +292,8 @@ noncomputable def sectionwiseTowerComparison (n : ℕ) :
 /-- The comparison of the sectionwise tower is compatible with the structure maps from `A`. -/
 theorem sectionwiseTowerBase_comp_comparison (n : ℕ) :
     sectionwiseTowerBase J f n ≫ sectionwiseTowerComparison J f (n + 1) =
-      ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-        Under A ⥤ Under A).iterate (n + 1)).obj (Under.mk f)).hom.hom := by
+      (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+        Under A ⥤ Under A) (n + 1))).obj (Under.mk f)).hom.hom := by
   ext U a
   exact ((Functor.iterateLaxHom (sectionsComonadLax J U) (n + 1)).app
     (Under.mk f)).hom.commutes a
@@ -305,15 +307,15 @@ theorem sectionwiseTowerVariable_comp_comparison (n : ℕ) :
       Functor.whiskerRight (sectionwiseTowerComparison J f n) (forget _) ≫
         ((freeAlgebraSheafAdjunction.{v, u, w} J A).unit.app
           ((forgetAlgebraSheaf.{v, u, w} J A).obj
-            ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-              Under A ⥤ Under A).iterate n).obj (Under.mk f)))).hom := by
+            (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+              Under A ⥤ Under A) n)).obj (Under.mk f)))).hom := by
   ext U q
   refine (iterateSectionsComonadLax_succ_apply J f U n
     (CommAlgCat.standardTowerX.{max u v w, max u v w} (A.obj.obj U)
       (sectionsAlgebra J f U) n q)).trans ?_
   refine (congrArg (fun z => ((sectionsComonadLax J U).app
-      ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-        Under A ⥤ Under A).iterate n).obj (Under.mk f))).hom z)
+      (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+        Under A ⥤ Under A) n)).obj (Under.mk f))).hom z)
     (CommAlgCat.polynomialComonad_map_X.{max u v w, max u v w} (A.obj.obj U)
       ((Functor.iterateLaxHom (sectionsComonadLax J U) n).app (Under.mk f)) q)).trans ?_
   exact sectionsComonadLax_variable J U _ _
@@ -426,8 +428,8 @@ noncomputable def sectionwiseResolutionTowerIso (n : ℕ) :
 /-- The degree-`n` term of the standard resolution of `A ⟶ B`, as a presheaf of rings, is the
 `(n + 1)`-st iterate of the free-algebra-sheaf comonad at `B`. -/
 noncomputable def resolutionTermIterateIso (n : ℕ) :
-    ((((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
-        Under A ⥤ Under A).iterate (n + 1)).obj (Under.mk f)).right.obj ≅
+    (((Functor.iterate ((standardResolutionComonad.{v, u, w} J A : Comonad (Under A)) :
+        Under A ⥤ Under A) (n + 1))).obj (Under.mk f)).right.obj ≅
       (resolutionTerm J f (op ⦋n⦌)).obj :=
   (Under.forget A ⋙ sheafToPresheaf J _).mapIso
     (eqToIso (standardResolution_obj.{v, u, w} J f n).symm)
@@ -1088,3 +1090,4 @@ end QuasiIso
 end CategoryTheory.Sheaf
 
 end
+end Stacks

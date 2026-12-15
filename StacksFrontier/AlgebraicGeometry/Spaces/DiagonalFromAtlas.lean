@@ -40,15 +40,17 @@ criteria of Stacks 0BGQ and 0BGR under that descent hypothesis.
 * [Stacks Project, Tag 02X4](https://stacks.math.columbia.edu/tag/02X4)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 namespace Space
@@ -59,7 +61,7 @@ namespace Space
 its single surjective étale morphisms**, for a property of morphisms of schemes stable under
 base change. -/
 theorem isEffectiveDescentAlongSurjectiveEtale_of_coveringSieve
-    {P : MorphismProperty Scheme.{u}} [P.IsStableUnderBaseChange]
+    {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} [P.IsStableUnderBaseChange]
     (hdesc : IsEffectiveDescentAlongCoveringSieve B S hS P) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS P := by
   have hbc := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
@@ -101,17 +103,17 @@ representable, surjective, étale atlas `f : h_U ⟶ F`, let `s, t : R ⟶ U` be
 descends effectively along the surjective étale morphisms of the site, and which holds for the
 morphism `R ⟶ U ×_S U` built from `s` and `t`. Then every represented base change of the
 absolute diagonal of `F` is representable and has `Q`. -/
-theorem presheaf_diag_of_kernelPair_of_etaleDescent (Q : MorphismProperty Scheme.{u})
+theorem presheaf_diag_of_kernelPair_of_etaleDescent (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [Q.IsStableUnderBaseChange]
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS Q)
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {U R : BigFppfOver B S hS} {f : yoneda.obj U ⟶ F} {s t : R ⟶ U}
     (hst : IsPullback (yoneda.map s) (yoneda.map t) f f)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hQ : Q ((BigFppfOver.toScheme B S hS).map (prod.lift s t))) :
     (MorphismProperty.presheaf (Q.inverseImage (BigFppfOver.toScheme B S hS))) (diag F) := by
@@ -124,22 +126,22 @@ theorem presheaf_diag_of_kernelPair_of_etaleDescent (Q : MorphismProperty Scheme
     inferInstanceAs (Mono (prodComparison yoneda U U))
   have hjSq : IsPullback (yoneda.map s ≫ f) (yoneda.map (prod.lift s t)) (diag F)
       (prod.lift (yoneda.map (prod.fst : U ⨯ U ⟶ U) ≫ f) (yoneda.map prod.snd ≫ f)) :=
-    isPullback_diag_of_isPullback f hst hmono
+    CategoryTheory.Limits.isPullback_diag_of_isPullback f hst hmono
       (by rw [← Functor.map_comp, prod.lift_fst]) (by rw [← Functor.map_comp, prod.lift_snd])
-  refine (MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 ?_
+  refine (CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ _).2 ?_
   intro a g
   obtain ⟨b₁, c₁, α₁, hsq₁⟩ := hq (g ≫ (prod.fst : F ⨯ F ⟶ F))
   obtain ⟨b₂, c₂, α₂, hsq₂⟩ := hq (yoneda.map c₁ ≫ g ≫ (prod.snd : F ⨯ F ⟶ F))
   rw [← yoneda.map_preimage α₁] at hsq₁
   rw [← yoneda.map_preimage α₂] at hsq₂
-  have hcs : Surjective ((BigFppfOver.toScheme B S hS).map (c₂ ≫ c₁)) := by
-    have h₁ : Surjective ((BigFppfOver.toScheme B S hS).map c₁) := hsurj.property _ _ c₁ hsq₁
-    have h₂ : Surjective ((BigFppfOver.toScheme B S hS).map c₂) := hsurj.property _ _ c₂ hsq₂
+  have hcs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (c₂ ≫ c₁)) := by
+    have h₁ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map c₁) := hsurj.property _ _ c₁ hsq₁
+    have h₂ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map c₂) := hsurj.property _ _ c₂ hsq₂
     rw [Functor.map_comp]
     infer_instance
-  have hce : Etale ((BigFppfOver.toScheme B S hS).map (c₂ ≫ c₁)) := by
-    have h₁ : Etale ((BigFppfOver.toScheme B S hS).map c₁) := hetale.property _ _ c₁ hsq₁
-    have h₂ : Etale ((BigFppfOver.toScheme B S hS).map c₂) := hetale.property _ _ c₂ hsq₂
+  have hce : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (c₂ ≫ c₁)) := by
+    have h₁ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c₁) := hetale.property _ _ c₁ hsq₁
+    have h₂ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map c₂) := hetale.property _ _ c₂ hsq₂
     rw [Functor.map_comp]
     infer_instance
   have key₁ : yoneda.map (c₂ ≫ yoneda.preimage α₁) ≫ f =
@@ -180,16 +182,16 @@ theorem relativelyRepresentable_diag_of_surjective_etale_atlas
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     {U : BigFppfOver B S hS} (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hdesc : Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     yoneda.relativelyRepresentable (diag F) :=
   have _hbc : MorphismProperty.IsStableUnderBaseChange
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType) := .inf
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType) := .inf
   have hj := Space.locallyOfFiniteType_and_mono_toScheme_kernelPairToProd B S hS f hetale
   (Space.presheaf_diag_of_kernelPair_of_etaleDescent B S hS _ hdesc hF
     (hetale.rep.isPullback' f) hsurj hetale ⟨hj.2, hj.1⟩).rep
@@ -202,13 +204,13 @@ theorem isAlgebraicSpace_of_surjective_etale_atlas_of_etaleDescent
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F)
     (hsurj : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hetale : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f)
     (hdesc : Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS F where
   isSheaf := hF
   diagonal_representable :=
@@ -225,13 +227,13 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_etaleDes
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (a : G ⟶ F)
     (hs : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (he : MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) a)
     (hdesc : Space.IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (MorphismProperty.monomorphisms Scheme.{u} ⊓ @LocallyOfFiniteType)) :
+      (MorphismProperty.monomorphisms AlgebraicGeometry.Scheme.{u} ⊓ @AlgebraicGeometry.LocallyOfFiniteType)) :
     IsAlgebraicSpace B S hS F := by
   obtain ⟨U, f, hfs, hfe⟩ := hG.exists_atlas
   exact isAlgebraicSpace_of_surjective_etale_atlas_of_etaleDescent B S hS hF U (f ≫ a)
@@ -240,3 +242,4 @@ theorem isAlgebraicSpace_of_relativelyRepresentable_surjective_etale_of_etaleDes
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -217,7 +217,7 @@ end Stacks.SheafOfModules.Strict
 
 namespace Stacks.SheafOfModules.RingedToposPullback
 
-open _root_.AlgebraicGeometry (RingedSite)
+open _root_.Stacks.AlgebraicGeometry (RingedSite)
 open _root_.Stacks.Sheaves.RingedToposModules (RingedToposHom)
 open _root_.Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -343,31 +343,31 @@ end Stacks.SheafOfModules.RingedToposPullback
 
 namespace AlgebraicGeometry.BigFppfOver
 
-open AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
+open _root_.Stacks.AlgebraicGeometry.SmallEtale (zariskiStructureIsSheaf)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The three coherences of Tag 03EL at the morphism. -/
-public theorem basePullbackCoherence (τ : SiteKind) :
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.basePullbackCoherence (τ : Stacks.AlgebraicGeometry.SiteKind) :
     Stacks.SheafOfModules.RingedToposPullback.PullbackCoherence.{u, u, u, u + 1, u, u}
-      (baseRingedToposModulesHom B S hS τ) :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedToposModulesHom B S hS τ) :=
   Stacks.SheafOfModules.RingedToposPullback.pullbackCoherence
-    (baseRingedToposModulesHom B S hS τ)
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedToposModulesHom B S hS τ)
 
 /-- Stacks 03EL at `((Sch/S)_τ, 𝒪) ⟶ (S_Zar, 𝒪_S)`, with source and target spelled by the
 tensor product sheaf of Tag 01CA. -/
-public def baseTensorComparison (τ : SiteKind) (M N : S.Modules) :
-    (basePullbackModules B S hS τ).obj
+public def _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseTensorComparison (τ : Stacks.AlgebraicGeometry.SiteKind) (M N : S.Modules) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.basePullbackModules B S hS τ).obj
         ((((Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨S.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ S.presheaf
             (forget₂ CommRingCat RingCat) (zariskiStructureIsSheaf S)⟩).obj M).obj N)) ⟶
       (((Stacks.SheafOfModules.Tensor.sheafTensor
-        ⟨(baseRingedSite B S hS τ).O.obj, Presheaf.isSheaf_of_isSheaf_comp _
-          (baseRingedSite B S hS τ).O.obj (forget₂ CommRingCat RingCat)
-          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property⟩).obj
-        ((basePullbackModules B S hS τ).obj M)).obj ((basePullbackModules B S hS τ).obj N)) :=
+        ⟨(Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj, Presheaf.isSheaf_of_isSheaf_comp _
+          (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj (forget₂ CommRingCat RingCat)
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property⟩).obj
+        ((Stacks.AlgebraicGeometry.BigFppfOver.basePullbackModules B S hS τ).obj M)).obj ((Stacks.AlgebraicGeometry.BigFppfOver.basePullbackModules B S hS τ).obj N)) :=
   (Stacks.SheafOfModules.pullbackTensorIso
-    (baseRingedToposModulesHom B S hS τ)).hom.app (M, N)
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedToposModulesHom B S hS τ)).hom.app (M, N)
 
 /-- **The comparison of `𝓕 ↦ 𝓕^a` read as the composite of its three constituents**, in the
 Tag 01CA spelling: the inverse of the identification of `𝓕 ↦ 𝓕^a` with the pullback of modules,
@@ -376,31 +376,31 @@ the last one written as a tensor product sheaf of two isomorphisms rather than a
 the bifunctor of Tag 0GMW.  This is
 `AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso_hom`; the crossing of the two
 spellings happens here, once, inside a defeq-tolerant `:=`. -/
-public theorem baseAssociatedModuleTensorIso'_hom (τ : SiteKind) (M N : S.Modules) :
-    (baseAssociatedModuleTensorIso' B S hS τ M N).hom =
-      (pullbackModulesIsoBaseAssociatedModule B S hS τ).inv.app
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso'_hom (τ : Stacks.AlgebraicGeometry.SiteKind) (M N : S.Modules) :
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso' B S hS τ M N).hom =
+      (Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).inv.app
           ((((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨S.presheaf, Presheaf.isSheaf_of_isSheaf_comp _ S.presheaf
               (forget₂ CommRingCat RingCat) (zariskiStructureIsSheaf S)⟩).obj M).obj N)) ≫
-        baseTensorComparison B S hS τ M N ≫
-        (tensorProductIso (baseRingedSite B S hS τ).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property
-          ((pullbackModulesIsoBaseAssociatedModule B S hS τ).app M)
-          ((pullbackModulesIsoBaseAssociatedModule B S hS τ).app N)).hom := by
-  have hb : (tensorSheafBifunctorBase B S hS τ).map
-        (X := ((basePullbackModules B S hS τ).obj M, (basePullbackModules B S hS τ).obj N))
-        (Y := ((baseAssociatedModule B S hS τ).obj M, (baseAssociatedModule B S hS τ).obj N))
-        ((pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app M,
-          (pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app N) =
-      (tensorProductIso (baseRingedSite B S hS τ).O.obj
-          (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property
-          ((pullbackModulesIsoBaseAssociatedModule B S hS τ).app M)
-          ((pullbackModulesIsoBaseAssociatedModule B S hS τ).app N)).hom :=
-    Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map (baseRingedSite B S hS τ).O
-      ((pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app M)
-      ((pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app N)
+        Stacks.AlgebraicGeometry.BigFppfOver.baseTensorComparison B S hS τ M N ≫
+        (tensorProductIso (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property
+          ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).app M)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).app N)).hom := by
+  have hb : (Stacks.AlgebraicGeometry.BigFppfOver.tensorSheafBifunctorBase B S hS τ).map
+        (X := ((Stacks.AlgebraicGeometry.BigFppfOver.basePullbackModules B S hS τ).obj M, (Stacks.AlgebraicGeometry.BigFppfOver.basePullbackModules B S hS τ).obj N))
+        (Y := ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj M, (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj N))
+        ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app M,
+          (Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app N) =
+      (tensorProductIso (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O.obj
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O).property
+          ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).app M)
+          ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).app N)).hom :=
+    Stacks.SheafOfModules.Tensor.sheafTensor_uncurry_map (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ).O
+      ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app M)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.pullbackModulesIsoBaseAssociatedModule B S hS τ).hom.app N)
   rw [← hb]
-  exact baseAssociatedModuleTensorIso_hom B S hS τ M N
+  exact Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleTensorIso_hom B S hS τ M N
 
 end AlgebraicGeometry.BigFppfOver
 

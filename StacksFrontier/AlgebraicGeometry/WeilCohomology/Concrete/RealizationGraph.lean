@@ -89,7 +89,7 @@ instance : IsClosedImmersion (graphPieceIncl g d e ≫ partι Q e).hom.left :=
 /-- A nonempty piece is nonempty and equidimensional of dimension `e`. -/
 theorem isNonemptyEquidimensional_graphPieceObj (h : Nonempty (graphPieceObj g d e).obj.left) :
     IsNonemptyEquidimensional (graphPieceObj g d e) e :=
-  ⟨h, RelativeDimension.comp_isOpenImmersion (graphPieceOpen g d e).ι _
+  ⟨h, AlgebraicGeometry.RelativeDimension.comp_isOpenImmersion (graphPieceOpen g d e).ι _
     (relativeDimension_partBase Q.obj.hom e)⟩
 
 /-- The restriction of `g` to the piece, followed by `P_d ⟶ P`, is the inclusion of the piece into
@@ -147,7 +147,7 @@ def graphClassCorr {X Y T : (SmoothProjectiveScheme k).FullSubcategory} (γ : T 
     [IsClosedImmersion (prodLift γ ι).hom.left] (e : ℕ) :
     Correspondence (fieldChowSituation k) X.obj.hom Y.obj.hom e 0 :=
   (1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
-    (prod X Y).obj.hom (prodLift γ ι).hom.left ((e : ℤ) - 0))
+    (WeilCohomology.SmoothProjectiveScheme.prod X Y).obj.hom (prodLift γ ι).hom.left ((e : ℤ) - 0))
 
 /-- The `(d, e)` block of `[Γ_g]`, read on the parts, is the class of the graph of the restriction
 of `g` to the piece. -/
@@ -165,8 +165,8 @@ theorem blockAct_corrClass_graph {X Y T : (SmoothProjectiveScheme k).FullSubcate
     [IsClosedImmersion ι.hom.left] [IsClosedImmersion (prodLift γ ι).hom.left] (n : ℤ) :
     W.blockAct hA.perfectPairing hX hY (W.corrClass X Y e 0 d (graphClassCorr γ ι e)) n =
       extendDeg hA hB hC ι n ∘ₗ W.pullDeg γ n := by
-  have hz : ∀ v : W.H (prod X Y),
-      W.traceProj (prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
+  have hz : ∀ v : W.H (WeilCohomology.SmoothProjectiveScheme.prod X Y),
+      W.traceProj (WeilCohomology.SmoothProjectiveScheme.prod X Y) (d + e) (isNonemptyEquidimensional_prod hX hY)
         (W.corrClass X Y e 0 d (graphClassCorr γ ι e) * v) =
         W.traceProj T e hT (W.pull (prodLift γ ι) v) :=
     traceProj_corrClass_closedSubscheme hA hB hC hX hY hT (prodLift γ ι)

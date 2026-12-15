@@ -128,7 +128,7 @@ theorem range_fiberClosedImmersion_pointClosure (s : S) (y : f.fiber s) :
     coe_support_pointClosure, ← Set.image_singleton,
     ← (f.fiberι s).isEmbedding.isInducing.closure_eq_preimage_closure_image]
 
-variable [IsIntegral S]
+variable [AlgebraicGeometry.IsIntegral S]
 
 /-- Over an integral base, the reduced closure of the image of a point of the generic fibre
 dominates the base. -/
@@ -147,7 +147,7 @@ theorem isDominant_pointClosure_comp (y : f.fiber (genericPoint S)) :
 /-- Over an integral base, the generic fibre of the reduced closure of the image of a point of
 the generic fibre is integral. -/
 instance isIntegral_pullback_pointClosure_fiberι_genericPoint (y : f.fiber (genericPoint S)) :
-    IsIntegral (pullback (AlgebraicGeometry.reducedPointIdeal X
+    AlgebraicGeometry.IsIntegral (Limits.pullback (AlgebraicGeometry.reducedPointIdeal X
       (f.fiberι (genericPoint S) y)).subschemeι (f.fiberι (genericPoint S)) : Scheme.{u}) := by
   have := isDominant_pointClosure_comp f y
   exact IsIntegral.of_isIso (compFiberIso (AlgebraicGeometry.reducedPointIdeal X
@@ -157,7 +157,7 @@ instance isIntegral_pullback_pointClosure_fiberι_genericPoint (y : f.fiber (gen
 theorem fiberClosedImmersion_genericPoint_pointClosure (y : f.fiber (genericPoint S)) :
     (fiberClosedImmersion f (AlgebraicGeometry.reducedPointIdeal X
         (f.fiberι (genericPoint S) y)).subschemeι (genericPoint S))
-      (genericPoint (pullback (AlgebraicGeometry.reducedPointIdeal X
+      (genericPoint (Limits.pullback (AlgebraicGeometry.reducedPointIdeal X
         (f.fiberι (genericPoint S) y)).subschemeι (f.fiberι (genericPoint S)) : Scheme.{u})) = y :=
   image_genericPoint_eq_of_range_eq_closure _ y
     (range_fiberClosedImmersion_pointClosure f (genericPoint S) y)
@@ -170,7 +170,7 @@ theorem topologicalKrullDim_pullback_pointClosure_genericPoint {r : ℕ}
     (y : f.fiber (genericPoint S))
     (hy : relativeDimension (fieldChowSituation (S.residueField (genericPoint S))).dimensionFunction
       (f.fiberToSpecResidueField (genericPoint S)) y = (r : ℤ)) :
-    topologicalKrullDim (pullback (AlgebraicGeometry.reducedPointIdeal X
+    topologicalKrullDim (Limits.pullback (AlgebraicGeometry.reducedPointIdeal X
         (f.fiberι (genericPoint S) y)).subschemeι (f.fiberι (genericPoint S)) : Scheme.{u}) =
       (r : WithBot ℕ∞) := by
   have : JacobsonSpace (fieldChowSituation (S.residueField (genericPoint S))).S :=
@@ -230,7 +230,7 @@ theorem isIso_of_isPullback_of_isIso_morphismRestrict {P A B C : Scheme.{u}} {t 
 morphism along the fibre inclusion of the second. -/
 private theorem topologicalKrullDim_pullback_fiberι {A B C : Scheme.{u}} (p : A ⟶ B) (g : B ⟶ C)
     (t : C) :
-    topologicalKrullDim (pullback p (g.fiberι t) : Scheme.{u}) =
+    topologicalKrullDim (Limits.pullback p (g.fiberι t) : Scheme.{u}) =
       topologicalKrullDim ((p ≫ g).fiber t) :=
   IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso (compFiberIso p g t)).isHomeomorph
 
@@ -245,19 +245,19 @@ theorem exists_closedImmersion_flat_of_flat_strictTransformMap {X S Z T : Scheme
     [hST : Flat (Stacks.Blowup.strictTransformMap (i ≫ f) ℐ)] (b : T ⟶ S)
     (g : T ⟶ Stacks.Blowup.blowUp ℐ) (hg : g ≫ Stacks.Blowup.blowUpToBase ℐ = b) (t : T)
     (ht : b t ∉ (ℐ.support : Set S)) :
-    ∃ (W : Scheme.{u}) (w : W ⟶ pullback f b) (_ : IsClosedImmersion w),
+    ∃ (W : Scheme.{u}) (w : W ⟶ Limits.pullback f b) (_ : IsClosedImmersion w),
       Flat (w ≫ pullback.snd f b) ∧
-      ∃ e : (pullback w ((pullback.snd f b).fiberι t) : Scheme.{u}) ≅
-          pullback (pullback.snd i (pullback.fst f b)) ((pullback.snd f b).fiberι t),
+      ∃ e : (Limits.pullback w ((pullback.snd f b).fiberι t) : Scheme.{u}) ≅
+          Limits.pullback (pullback.snd i (pullback.fst f b)) ((pullback.snd f b).fiberι t),
         e.hom ≫ pullback.snd _ _ = pullback.snd _ _ ∧
-        topologicalKrullDim (pullback (pullback.snd i (pullback.fst f b))
+        topologicalKrullDim (Limits.pullback (pullback.snd i (pullback.fst f b))
             ((pullback.snd f b).fiberι t) : Scheme.{u}) =
-          topologicalKrullDim (pullback i (f.fiberι (b t)) : Scheme.{u}) := by
+          topologicalKrullDim (Limits.pullback i (f.fiberι (b t)) : Scheme.{u}) := by
   set φ := i ≫ f with hφ
   set β := Stacks.Blowup.blowUpToBase ℐ with hβ
   set σ := Stacks.Blowup.strictTransformι φ ℐ with hσ
   set p := pullback.snd i (pullback.fst f b) with hp
-  let π : pullback i (pullback.fst f b) ⟶ pullback φ β :=
+  let π : Limits.pullback i (pullback.fst f b) ⟶ Limits.pullback φ β :=
     pullback.lift (pullback.fst i (pullback.fst f b)) (p ≫ pullback.snd f b ≫ g) (by
       rw [Category.assoc, Category.assoc, hg, ← pullback.condition, hφ,
         pullback.condition_assoc])
@@ -274,9 +274,9 @@ theorem exists_closedImmersion_flat_of_flat_strictTransformMap {X S Z T : Scheme
   have sq5 : IsPullback (pullback.fst σ π) q σ π := IsPullback.of_hasPullback σ π
   have hflat : Flat (q ≫ p ≫ pullback.snd f b) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @Flat) (sq5.paste_vert sq4) hST
-  refine ⟨pullback σ π, q ≫ p, inferInstance, by rwa [Category.assoc], ?_⟩
+  refine ⟨Limits.pullback σ π, q ≫ p, inferInstance, by rwa [Category.assoc], ?_⟩
   set ι := (pullback.snd f b).fiberι t with hι
-  let m : (pullback (q ≫ p) ι : Scheme.{u}) ⟶ pullback p ι :=
+  let m : (Limits.pullback (q ≫ p) ι : Scheme.{u}) ⟶ Limits.pullback p ι :=
     pullback.map (q ≫ p) ι p ι q (𝟙 _) (𝟙 _) (by rw [Category.comp_id]) (by simp)
   have hmfst : m ≫ pullback.fst p ι = pullback.fst (q ≫ p) ι ≫ q := pullback.lift_fst _ _ _
   have hmsnd : m ≫ pullback.snd p ι = pullback.snd (q ≫ p) ι := by
@@ -302,8 +302,8 @@ theorem exists_closedImmersion_flat_of_flat_strictTransformMap {X S Z T : Scheme
   have : IsIso m := isIso_of_isPullback_of_isIso_morphismRestrict (sqC.paste_horiz sq5)
     (Stacks.Blowup.exceptionalPullbackCompl φ ℐ) hk
   refine ⟨asIso m, hmsnd, ?_⟩
-  have h3 := congrFun (Scheme.Hom.fiberDimension_eq_of_isPullback sq12) t
-  simp only [Scheme.Hom.fiberDimension, Function.comp_apply] at h3
+  have h3 := congrFun (AlgebraicGeometry.Scheme.Hom.fiberDimension_eq_of_isPullback sq12) t
+  simp only [AlgebraicGeometry.Scheme.Hom.fiberDimension, Function.comp_apply] at h3
   rw [topologicalKrullDim_pullback_fiberι p (pullback.snd f b) t, h3,
     ← topologicalKrullDim_pullback_fiberι i f (b t)]
 
@@ -311,9 +311,9 @@ theorem exists_closedImmersion_flat_of_flat_strictTransformMap {X S Z T : Scheme
 
 /-- **An admissible blowup of an integral scheme is integral**, as soon as the open it is
 admissible for is nonempty. -/
-theorem isIntegral_of_isAdmissibleBlowup {X X' : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+theorem isIntegral_of_isAdmissibleBlowup {X X' : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : (U : Set X).Nonempty) {b : X' ⟶ X} (hb : Stacks.Blowup.IsAdmissibleBlowup U b) :
-    IsIntegral X' := by
+    AlgebraicGeometry.IsIntegral X' := by
   obtain ⟨K, -, hKdisj, e, -⟩ := (Stacks.Blowup.isAdmissibleBlowup_iff U b).mp hb
   have hK : K ≠ ⊥ := by
     rintro rfl
@@ -330,9 +330,9 @@ scheme, let `f : X ⟶ S` be of finite type and let `α` be a family of `r`-cycl
 isomorphism over a dense open of `S`, and a cycle class on `X ×_S T / T` whose member over the
 generic point of `T` is the member of `b^*α` there. -/
 theorem exists_isProper_cycleClassMap_genericPoint_eq_of_isIntegral {X S : Scheme.{u}}
-    [IsNoetherian S] [IsIntegral S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
     (α : FamilyOfCycles f r) :
-    ∃ (T : Scheme.{u}) (b : T ⟶ S) (_ : IsIntegral T) (_ : IsNoetherian T), IsProper b ∧
+    ∃ (T : Scheme.{u}) (b : T ⟶ S) (_ : AlgebraicGeometry.IsIntegral T) (_ : AlgebraicGeometry.IsNoetherian T), IsProper b ∧
       Surjective b ∧ (∃ U : S.Opens, Dense (U : Set S) ∧ IsIso (b ∣_ U)) ∧
       ∃ c : FreeAddCommGroup (HilbertCycleDatum (pullback.snd f b) r),
         (relativeCycleClassMap (pullback.snd f b) c : FamilyOfCycles (pullback.snd f b) r)
@@ -349,15 +349,15 @@ theorem exists_isProper_cycleClassMap_genericPoint_eq_of_isIntegral {X S : Schem
   have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   have hflat : ∀ y : A, ∃ U : S.Opens, Dense (U : Set S) ∧
       Flat (((Z y).subschemeι ≫ f).resLE U (((Z y).subschemeι ≫ f) ⁻¹ᵁ U) le_rfl) := fun y ↦ by
-    have : (Scheme.unitModule (Z y).subscheme).IsFiniteType :=
+    have : (AlgebraicGeometry.Scheme.unitModule (Z y).subscheme).IsFiniteType :=
       SheafOfModules.instIsFiniteTypeOfIsFinitePresentation.{u, u, u} _
-    exact (exists_dense_open_flat_finitePresentation_of_isIntegral ((Z y).subschemeι ≫ f)
-      (Scheme.unitModule (Z y).subscheme)).imp fun _ h ↦ ⟨h.1, h.2.1⟩
+    exact (AlgebraicGeometry.exists_dense_open_flat_finitePresentation_of_isIntegral ((Z y).subschemeι ≫ f)
+      (AlgebraicGeometry.Scheme.unitModule (Z y).subscheme)).imp fun _ h ↦ ⟨h.1, h.2.1⟩
   choose U₀ hU₀ hflU₀ using hflat
-  have hflatten : ∀ y : A, HasFlatteningBlowup ((Z y).subschemeι ≫ f) (U₀ y) := fun y ↦ by
+  have hflatten : ∀ y : A, AlgebraicGeometry.HasFlatteningBlowup ((Z y).subschemeι ≫ f) (U₀ y) := fun y ↦ by
     have : CompactSpace (Z y).subscheme :=
       QuasiCompact.compactSpace_of_compactSpace (Z y).subschemeι
-    exact finitePresentationHasFlatteningBlowup _ _ (NoetherianSpace.isCompact _) (hflU₀ y)
+    exact AlgebraicGeometry.finitePresentationHasFlatteningBlowup _ _ (NoetherianSpace.isCompact _) (hflU₀ y)
   choose ℐ hℐfp hℐdisj hℐflat using hflatten
   let U : S.Opens := ⟨⋂ y : A, (U₀ y : Set S), isOpen_iInter_of_finite fun y ↦ (U₀ y).isOpen⟩
   have hUle : ∀ y, (U : Set S) ⊆ U₀ y := fun y _ hx ↦ Set.mem_iInter.mp hx y
@@ -371,15 +371,15 @@ theorem exists_isProper_cycleClassMap_genericPoint_eq_of_isIntegral {X S : Schem
       ((hℐdisj y).mono_left (hUle y)))
   have : IsProper b := hb.isProper
   have : IsIso (b ∣_ U) := Stacks.BlowupAmpleFamily.isIso_morphismRestrict_of_isAdmissibleBlowup hb
-  have : IsIntegral T := isIntegral_of_isAdmissibleBlowup ⟨η, hηU⟩ hb
-  have : IsNoetherian T := isNoetherian_source_of_isProper b
+  have : AlgebraicGeometry.IsIntegral T := isIntegral_of_isAdmissibleBlowup ⟨η, hηU⟩ hb
+  have : AlgebraicGeometry.IsNoetherian T := AlgebraicGeometry.isNoetherian_source_of_isProper b
   refine ⟨T, b, inferInstance, inferInstance, inferInstance, hb.surjective hUdense,
     ⟨U, hUdense, inferInstance⟩, ?_⟩
   set ηT := genericPoint T with hηT
-  have hbη : b ηT = η := genericPoint_image_of_isIso_morphismRestrict b U hUdense
+  have hbη : b ηT = η := AlgebraicGeometry.genericPoint_image_of_isIso_morphismRestrict b U hUdense
   have hbηU : b ηT ∈ U := hbη ▸ hηU
   have : IsIso (b.residueFieldMap ηT) :=
-    isIso_residueFieldMap_of_mem_isIso_morphismRestrict b U ηT hbηU
+    AlgebraicGeometry.isIso_residueFieldMap_of_mem_isIso_morphismRestrict b U ηT hbηU
   have hW := fun y : A ↦
     have := hℐflat y
     exists_closedImmersion_flat_of_flat_strictTransformMap f (Z y).subschemeι (ℐ y) b
@@ -388,24 +388,24 @@ theorem exists_isProper_cycleClassMap_genericPoint_eq_of_isIntegral {X S : Schem
   have := hw
   have := hwflat
   have hdimη : ∀ y : A,
-      topologicalKrullDim (pullback (Z y).subschemeι (f.fiberι η) : Scheme.{u}) = r :=
+      topologicalKrullDim (Limits.pullback (Z y).subschemeι (f.fiberι η) : Scheme.{u}) = r :=
     fun y ↦ topologicalKrullDim_pullback_pointClosure_genericPoint f y.val (hAdim y.val y.property)
-  have hdimP' : ∀ y : A, topologicalKrullDim (pullback (pullback.snd (Z y).subschemeι
+  have hdimP' : ∀ y : A, topologicalKrullDim (Limits.pullback (pullback.snd (Z y).subschemeι
       (pullback.fst f b)) ((pullback.snd f b).fiberι ηT) : Scheme.{u}) = r := fun y ↦ by
     rw [hdimP y, hbη, hdimη y]
-  have hrel : ∀ y : A, RelativeDimensionLE (w y ≫ pullback.snd f b) r := fun y ↦ by
-    have hfp : FinitePresentation (w y ≫ pullback.snd f b) :=
+  have hrel : ∀ y : A, AlgebraicGeometry.RelativeDimensionLE (w y ≫ pullback.snd f b) r := fun y ↦ by
+    have hfp : AlgebraicGeometry.FinitePresentation (w y ≫ pullback.snd f b) :=
       ⟨inferInstance, inferInstance, inferInstance⟩
-    have hclosed := (lowerSemicontinuous_fiberDimension (w y ≫ pullback.snd f b)
+    have hclosed := (AlgebraicGeometry.lowerSemicontinuous_fiberDimension (w y ≫ pullback.snd f b)
       hfp).isClosed_preimage (r : WithBot ℕ∞)
-    have hgen : (w y ≫ pullback.snd f b).fiberDimension ηT ≤ (r : WithBot ℕ∞) := by
+    have hgen : (AlgebraicGeometry.Scheme.Hom.fiberDimension (w y ≫ pullback.snd f b) ηT) ≤ (r : WithBot ℕ∞) := by
       refine le_of_eq ?_
       change topologicalKrullDim ((w y ≫ pullback.snd f b).fiber ηT) = _
       rw [← topologicalKrullDim_pullback_fiberι,
         IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso (e y)).isHomeomorph, hdimP' y]
-    have hall : ∀ t : T, (w y ≫ pullback.snd f b).fiberDimension t ≤ (r : WithBot ℕ∞) :=
+    have hall : ∀ t : T, (AlgebraicGeometry.Scheme.Hom.fiberDimension (w y ≫ pullback.snd f b) t) ≤ (r : WithBot ℕ∞) :=
       fun t ↦ ((genericPoint_spec T).mem_closed_set_iff hclosed).mp hgen (Set.mem_univ t)
-    exact fun z ↦ (Scheme.Hom.fiberDimension_le_iff _ _ _).mp (hall _) z rfl
+    exact fun z ↦ (AlgebraicGeometry.Scheme.Hom.fiberDimension_le_iff _ _ _).mp (hall _) z rfl
   let H : A → HilbertCycleDatum (pullback.snd f b) r := fun y ↦
     HilbertCycleDatum.ofClosedImmersion (pullback.snd f b) r (w y) (hrel y)
   let n : A → ℤ := fun y ↦ (α η : AlgebraicCycle (f.fiber η) ℤ) y.val
@@ -441,7 +441,7 @@ Noetherian scheme, let `f : X ⟶ S` be of finite type and let `α` be a relativ
 `X/S`. There is a proper morphism `b : T ⟶ S`, an isomorphism over a dense open of `S`, such
 that `b^*α` is in the image of the cycle class map. -/
 theorem exists_isProper_pullbackInCycleClassImage_of_isIntegral {X S : Scheme.{u}}
-    [IsNoetherian S] [IsIntegral S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
+    [AlgebraicGeometry.IsNoetherian S] [AlgebraicGeometry.IsIntegral S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
     {α : FamilyOfCycles f r} (hα : IsRelativeCycle f r α) :
     ∃ (T : Scheme.{u}) (g : T ⟶ S), IsProper g ∧ PullbackInCycleClassImage f r α g ∧
       ∃ U : S.Opens, Dense (U : Set S) ∧ IsIso (g ∣_ U) := by
@@ -464,14 +464,14 @@ finite type morphism of schemes with `S` Noetherian, let `r ≥ 0` and let `α` 
 `r`-cycle on `X/S`. Then there is a proper, completely decomposed morphism `g : S' ⟶ S` such
 that `g^*α` is in the image of the cycle class map. -/
 theorem exists_isProper_isCompletelyDecomposed_pullbackInCycleClassImage_of_isRelativeCycle
-    {X S : Scheme.{u}} [IsNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
+    {X S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f]
     (r : ℕ) {α : FamilyOfCycles f r} (hα : IsRelativeCycle f r α) :
     ∃ (S' : Scheme.{u}) (g : S' ⟶ S),
-      IsProper g ∧ PullbackInCycleClassImage f r α g ∧ IsCompletelyDecomposed g := by
+      IsProper g ∧ PullbackInCycleClassImage f r α g ∧ AlgebraicGeometry.IsCompletelyDecomposed g := by
   refine exists_isProper_isCompletelyDecomposed_pullbackInCycleClassImage f r α
     (fun g₁ g₂ H₁ H₂ ↦ pullbackInCycleClassImage_coprod_desc f r α g₁ g₂ H₁ H₂) fun I hI ↦ ?_
   have := hI
-  have : IsNoetherian I.subscheme := isNoetherian_source_of_isProper I.subschemeι
+  have : AlgebraicGeometry.IsNoetherian I.subscheme := AlgebraicGeometry.isNoetherian_source_of_isProper I.subschemeι
   obtain ⟨T, g, hg, hP, U, hU, hiso⟩ := exists_isProper_pullbackInCycleClassImage_of_isIntegral
     (pullback.snd f I.subschemeι) r (isRelativeCycle_baseChangeFamily f I.subschemeι r hα)
   exact ⟨T, g, hg, pullbackInCycleClassImage_of_baseChange f I.subschemeι g r α hP, U, hU, hiso⟩
@@ -483,10 +483,10 @@ image of the cycle class map `FreeAddCommGroup (Hilb(X ×_S S' / S', r)) ⟶ z(X
 Equation 0H58. -/
 @[stacks 0H59]
 theorem exists_isProper_isCompletelyDecomposed_relativeCycleClassMap_eq {X S : Scheme.{u}}
-    [IsNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
+    [AlgebraicGeometry.IsNoetherian S] (f : X ⟶ S) [LocallyOfFiniteType f] [QuasiCompact f] (r : ℕ)
     (α : relativeCycles f r) :
-    ∃ (S' : Scheme.{u}) (g : S' ⟶ S) (_ : IsNoetherian S'), IsProper g ∧
-      IsCompletelyDecomposed g ∧
+    ∃ (S' : Scheme.{u}) (g : S' ⟶ S) (_ : AlgebraicGeometry.IsNoetherian S'), IsProper g ∧
+      AlgebraicGeometry.IsCompletelyDecomposed g ∧
       ∃ c : FreeAddCommGroup (HilbertCycleDatum (pullback.snd f g) r),
         (relativeCycleClassMap (pullback.snd f g) c : FamilyOfCycles (pullback.snd f g) r) =
           baseChangeFamily f g r α := by
@@ -494,7 +494,7 @@ theorem exists_isProper_isCompletelyDecomposed_relativeCycleClassMap_eq {X S : S
     exists_isProper_isCompletelyDecomposed_pullbackInCycleClassImage_of_isRelativeCycle f r
       α.property
   have := hg
-  have hN : IsNoetherian S' := isNoetherian_source_of_isProper g
+  have hN : AlgebraicGeometry.IsNoetherian S' := AlgebraicGeometry.isNoetherian_source_of_isProper g
   exact ⟨S', g, hN, hg, hcd, c, (relativeCycleClassMap_val _ c).trans hc⟩
 
 end Stacks.Chow

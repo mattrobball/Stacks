@@ -45,11 +45,13 @@ dimension assumptions of [Stacks Project, Tag 0C1R] and over an arbitrary open.
 
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace Topology.IsOpenEmbedding
+open scoped _root_.Topology _root_.Topology.IsOpenEmbedding
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -90,21 +92,23 @@ public theorem mem_genericPoints_of_image {i : X → Y} (hi : Topology.IsOpenEmb
 irreducible components. -/
 public theorem mem_genericPoints_iff {i : X → Y} (hi : Topology.IsOpenEmbedding i) {x : X} :
     i x ∈ genericPoints Y ↔ x ∈ genericPoints X :=
-  ⟨hi.mem_genericPoints_of_image, hi.mem_genericPoints⟩
+  ⟨(IsOpenEmbedding.mem_genericPoints_of_image hi), (IsOpenEmbedding.mem_genericPoints hi)⟩
 
 end Topology.IsOpenEmbedding
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Stacks Project, Tag 0C1R.** Over every open of a reduced scheme, the normalization
 morphism is birational. -/
 @[stacks 0C1R "finite_normalization"]
-public theorem isBirational_normalization_morphismRestrict (X : Scheme.{u}) [IsReduced X]
+public theorem isBirational_normalization_morphismRestrict (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsReduced X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    (V : X.Opens) : IsBirational (X.normalization hX ∣_ V) :=
-  (X.isBirational_normalization hX).morphismRestrict V
+    (V : X.Opens) : IsBirational ((normalization X hX) ∣_ V) :=
+  ((isBirational_normalization X hX)).morphismRestrict V
 
 end Scheme
 
@@ -112,3 +116,4 @@ end AlgebraicGeometry
 
 add_to_stacks 0C1R "finite_normalization" AlgebraicGeometry.Scheme.isFinite_normalization
 add_to_stacks 0C1R "finite_normalization" AlgebraicGeometry.Scheme.surjective_normalization
+end Stacks

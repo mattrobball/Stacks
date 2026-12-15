@@ -116,19 +116,19 @@ variable {X S : Scheme.{u}}
 Stacks 02NJ: each fibre is smooth of relative dimension `d` over its residue field, so it has
 local dimension `d` at every point, hence is equidimensional, and of dimension `d` when it is
 nonempty. -/
-theorem SmoothOfRelativeDimension.relativeDimension (d : ℕ) (f : X ⟶ S) [LocallyOfFiniteType f]
-    [SmoothOfRelativeDimension d f] : RelativeDimension f d := by
+theorem _root_.Stacks.AlgebraicGeometry.SmoothOfRelativeDimension.relativeDimension (d : ℕ) (f : X ⟶ S) [LocallyOfFiniteType f]
+    [SmoothOfRelativeDimension d f] : Stacks.AlgebraicGeometry.RelativeDimension f d := by
   intro s hs
   have hsm : SmoothOfRelativeDimension d (f.fiberToSpecResidueField s) := by
     let := smoothOfRelativeDimension_isStableUnderBaseChange d
     change SmoothOfRelativeDimension d (pullback.snd f (S.fromSpecResidueField s))
     exact MorphismProperty.of_isPullback
       (IsPullback.of_hasPullback f (S.fromSpecResidueField s)) inferInstance
-  exact ⟨equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
+  exact ⟨Stacks.AlgebraicGeometry.equidimensional_of_topologicalKrullDimAt_eq (S.residueField s) (f.fiber s)
       (f.fiberToSpecResidueField s)
-      (@topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field ↥(S.residueField s) _
+      (@Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_smoothOfRelativeDimension_over_field ↥(S.residueField s) _
         (f.fiber s) d (f.fiberToSpecResidueField s) hsm),
-    @topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field ↥(S.residueField s) _
+    @Stacks.AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field ↥(S.residueField s) _
       (f.fiber s) hs d (f.fiberToSpecResidueField s) hsm⟩
 
 /-- **The sheaf of relative differentials of a smooth morphism of relative dimension `d` is
@@ -136,22 +136,22 @@ finite locally free of rank `d`.** It is finite locally free by Stacks 02G1, its
 is the local dimension of the fibre through that point, and a fibre of relative dimension `d` is
 equidimensional of dimension `d`, so has local dimension `d` everywhere. -/
 @[ega "IV 17.10.2" "special case"]
-theorem Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension
-    (f : X ⟶ S) [Smooth f] {d : ℕ} (hf : RelativeDimension f d) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials f) d := by
-  have hflf : SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
-      (Scheme.Hom.relativeDifferentials f) :=
-    Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension
+    (f : X ⟶ S) [Smooth f] {d : ℕ} (hf : Stacks.AlgebraicGeometry.RelativeDimension f d) :
+    Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) d := by
+  have hflf : Stacks.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf)
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) :=
+    Stacks.AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f
   obtain ⟨hft, hfree, -⟩ :=
-    ((Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae
-      (Scheme.Hom.relativeDifferentials f)).out 4 5 rfl rfl).mp hflf
+    ((Stacks.AlgebraicGeometry.Scheme.Modules.flat_finitePresentation_locallyFree_fiberRank_tfae
+      (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f)).out 4 5 rfl rfl).mp hflf
   have _ := hft
-  refine Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_fiberRank_eq _ d fun x => ?_
-  rw [Scheme.Modules.fiberRank_eq_finrank_stalk (Scheme.Hom.relativeDifferentials f) x (hfree x)]
-  have hdim := finrank_stalk_relativeDifferentials_eq_fiberDimensionAt f x
+  refine Stacks.AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_of_forall_fiberRank_eq _ d fun x => ?_
+  rw [Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank_eq_finrank_stalk (Stacks.AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) x (hfree x)]
+  have hdim := Stacks.AlgebraicGeometry.finrank_stalk_relativeDifferentials_eq_fiberDimensionAt f x
   obtain ⟨heq, hd⟩ := hf (f x) ⟨f.asFiber x⟩
-  rw [topologicalKrullDimAt_eq_of_equidimensional (S.residueField (f x)) (f.fiber (f x))
+  rw [Stacks.AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional (S.residueField (f x)) (f.fiber (f x))
     (f.fiberToSpecResidueField (f x)) heq hd (f.asFiber x)] at hdim
   exact_mod_cast hdim
 
@@ -228,27 +228,27 @@ locally free.** It is the conormal sheaf of the diagonal, which is `Ω_{Y/Z}` by
 theorem isFiniteLocallyFree_immersionConormalSheaf_liftCoborder_diagonal [Smooth f] :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (immersionConormalSheaf (pullback.diagonal f).liftCoborder) :=
-  (Scheme.Modules.isFiniteLocallyFree_iff _).mp
-    (Scheme.Modules.IsFiniteLocallyFree.of_iso
+  (AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mp
+    (AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso
       (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f ≪≫
         Stacks.Immersion.conormalSheafSelfIso (pullback.diagonal f).liftCoborder)
-      ((Scheme.Modules.isFiniteLocallyFree_iff _).mpr
-        (Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f)))
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff _).mpr
+        (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials f)))
 
 /-- **The conormal sheaf of the diagonal of a smooth morphism of relative dimension `d` is finite
 locally free of rank `d`.** It is `Ω_{Y/Z}` by Stacks 08S2. -/
 theorem isFiniteLocallyFreeOfRank_immersionConormalSheaf_diagonal [Smooth f] {d : ℕ}
-    (hd : RelativeDimension f d) :
+    (hd : AlgebraicGeometry.RelativeDimension f d) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (immersionConormalSheaf (pullback.diagonal f)) d :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
     (Stacks.Tag08S2Assembly.relativeDifferentialsIsoDiagonalConormal f)
-    (Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension f hd)
+    (AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFreeOfRank_relativeDifferentials_of_relativeDimension f hd)
 
 /-- **The conormal sheaf of the closed factor of the diagonal of a smooth morphism of relative
 dimension `d` is finite locally free of rank `d`.** It is the conormal sheaf of the diagonal. -/
 theorem isFiniteLocallyFreeOfRank_immersionConormalSheaf_liftCoborder_diagonal [Smooth f]
-    {d : ℕ} (hd : RelativeDimension f d) :
+    {d : ℕ} (hd : AlgebraicGeometry.RelativeDimension f d) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (immersionConormalSheaf (pullback.diagonal f).liftCoborder) d :=
   AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
@@ -284,7 +284,7 @@ dimension `d`, the normal bundle of the diagonal is finite locally free of rank 
 the Gysin class `Δ^!` lies in `A^d(Y ⟶ Y ×_Z Y)`. -/
 @[stacks 0FBR "constant relative dimension d: the normal bundle of the diagonal has rank d"]
 theorem isFiniteLocallyFreeOfRank_diagonalVirtualNormalBundle [Smooth f] {d : ℕ}
-    (hd : RelativeDimension f d) :
+    (hd : AlgebraicGeometry.RelativeDimension f d) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (diagonalVirtualNormalBundle f).bundle d :=
   isFiniteLocallyFreeOfRank_dualSheaf _ d
@@ -297,7 +297,7 @@ instance isFiniteLocallyFreeOfRank_diagonalVirtualNormalBundle_of_smoothOfRelati
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (diagonalVirtualNormalBundle f).bundle d :=
   isFiniteLocallyFreeOfRank_diagonalVirtualNormalBundle f
-    (SmoothOfRelativeDimension.relativeDimension d f)
+    (AlgebraicGeometry.SmoothOfRelativeDimension.relativeDimension d f)
 
 end Stacks.Chow
 

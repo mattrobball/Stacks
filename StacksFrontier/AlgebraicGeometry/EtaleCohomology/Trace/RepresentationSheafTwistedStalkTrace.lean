@@ -28,7 +28,7 @@ For `ρ` the restriction of scalars of `σ : π₁ → GL_m(O)` along a basis of
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 
 open scoped Matrix
 
@@ -57,15 +57,15 @@ public theorem trace_coefficientMatrixRingHom (M : Matrix (Fin r) (Fin r) O) :
 
 end Algebra
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj]
-  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj]
+  {ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
 
 local notation "e₀" => canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x
 
@@ -73,21 +73,21 @@ local notation "e₀" => canonicalFiniteLocallyConstantAbelianSheafEquivalence B
 intertwiner `A` and an endomorphism `a` of the geometric point acting through the element `g`
 of `π₁(X, x̄)` transported along a path `t`. -/
 public theorem trace_rationalStalkMap_comp_rationalStalkEnd_pow_representationLAdicSheaf
-    {s : GeometricPoint X.obj} (t : finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor x)
-    (a : GeometricPoint.Hom s s) (g : EtaleFundamentalGroup X.obj s)
-    (hg : g.asIso.hom = finiteEtaleFiberMap a) (A : Matrix (Fin r) (Fin r) ℤ_[ℓ])
+    {s : AlgebraicGeometry.GeometricPoint X.obj} (t : AlgebraicGeometry.finiteEtaleFiberFunctor s ≅ AlgebraicGeometry.finiteEtaleFiberFunctor x)
+    (a : AlgebraicGeometry.GeometricPoint.Hom s s) (g : AlgebraicGeometry.EtaleFundamentalGroup X.obj s)
+    (hg : g.asIso.hom = AlgebraicGeometry.finiteEtaleFiberMap a) (A : Matrix (Fin r) (Fin r) ℤ_[ℓ])
     (hA : ∀ g, A * (ρ g).val = (ρ g).val * A) (n : ℕ) :
     LinearMap.trace ℚ_[ℓ] _
         (LAdicSheaf.rationalStalkMap (representationLAdicSheafMap B X x e₀ hρ hρ A hA) s ∘ₗ
           LAdicSheaf.rationalStalkEnd B X ℓ (representationLAdicSheaf B X x e₀ ρ hρ) a ^ n) =
-      algebraMap ℤ_[ℓ] ℚ_[ℓ] (A * (ρ (etaleFundamentalGroupMulEquiv t g)).val ^ n).trace := by
+      algebraMap ℤ_[ℓ] ℚ_[ℓ] (A * (ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t g)).val ^ n).trace := by
   let T := representationLevelTrivialization B X x ρ hρ t
   have : Module.Free ℤ_[ℓ] (LAdicSheaf.stalk B X ℓ (representationLAdicSheaf B X x e₀ ρ hρ) s) :=
     Module.Free.of_equiv T.stalkEquiv.symm
   have : Module.Finite ℤ_[ℓ]
       (LAdicSheaf.stalk B X ℓ (representationLAdicSheaf B X x e₀ ρ hρ) s) :=
     Module.Finite.equiv T.stalkEquiv.symm
-  set M := (ρ (etaleFundamentalGroupMulEquiv t g)).val
+  set M := (ρ (AlgebraicGeometry.etaleFundamentalGroupMulEquiv t g)).val
   have hbc : LAdicSheaf.rationalStalkMap (representationLAdicSheafMap B X x e₀ hρ hρ A hA) s ∘ₗ
       LAdicSheaf.rationalStalkEnd B X ℓ (representationLAdicSheaf B X x e₀ ρ hρ) a ^ n =
       (LAdicSheaf.stalkMap (representationLAdicSheafMap B X x e₀ hρ hρ A hA) s ∘ₗ
@@ -124,7 +124,7 @@ public theorem trace_rationalStalkMap_comp_rationalStalkEnd_pow_representationLA
     LinearEquiv.conj_comp, hM, hpow, ← Matrix.mulVecLin_mul, Matrix.trace_mulVecLin_eq]
 
 variable {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] {d : ℕ} (b : Module.Basis (Fin d) ℤ_[ℓ] O)
-  {m : ℕ} (σ : EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
+  {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin m) O)
   (hσ : Continuous ((Units.map (coefficientMatrixRingHom b m).toMonoidHom).comp σ))
   {k : Type u} [Field k] [Finite k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
 
@@ -143,15 +143,15 @@ public theorem trace_rationalStalkMap_coefficientScalar_comp_rationalStalkFroben
       algebraMap ℤ_[ℓ] ℚ_[ℓ] (Algebra.trace ℤ_[ℓ] O
         (c * ((σ (geometricFrobeniusFamily f x y)).val ^ n).trace)) := by
   have := finite_residueField f y.val y.property
-  let t := (nonempty_finiteEtaleFiberFunctorIso X.obj (geometricPointAt X.obj y.val) x).some
+  let t := (AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso X.obj (geometricPointAt X.obj y.val) x).some
   have h := trace_rationalStalkMap_comp_rationalStalkEnd_pow_representationLAdicSheaf B X x hσ t
     (frobeniusPointHom X.obj y.val) ((frobeniusDataOfPath x y t).localElement⁻¹)
     (inv_localElement_hom x y t) (coefficientScalarRingHom b m c)
     (fun g => coefficientScalarRingHom_commute b m c (σ g).val) n
   refine h.trans (congrArg (algebraMap ℤ_[ℓ] ℚ_[ℓ]) ?_)
-  have he : etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
+  have he : AlgebraicGeometry.etaleFundamentalGroupMulEquiv t (frobeniusDataOfPath x y t).localElement⁻¹ =
       geometricFrobeniusFamily f x y :=
-    MulEquiv.map_inv (etaleFundamentalGroupMulEquiv _) _
+    MulEquiv.map_inv (AlgebraicGeometry.etaleFundamentalGroupMulEquiv _) _
   rw [he]
   change (coefficientMatrixRingHom b m (Matrix.scalar (Fin m) c) *
       (coefficientMatrixRingHom b m (σ (geometricFrobeniusFamily f x y)).val) ^ n).trace = _

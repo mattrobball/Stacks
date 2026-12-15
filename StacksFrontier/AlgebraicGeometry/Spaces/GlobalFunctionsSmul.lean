@@ -28,13 +28,15 @@ Stacks 0CKG (2).
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Smul
 
@@ -187,3 +189,4 @@ theorem modulePullback_map_globalFunctionsSmul (f : Y ⟶ X) (hf : IsEtale B S h
 end Etale
 
 end AlgebraicGeometry.Space
+end Stacks

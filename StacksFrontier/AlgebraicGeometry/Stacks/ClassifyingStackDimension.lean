@@ -32,36 +32,38 @@ it is quasi-compact, and that its dimension of Stacks 0AFN is `-n` at its point 
 * [Stacks Project, Tag 0DRJ](https://stacks.math.columbia.edu/tag/0DRJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (Spec (.of k)))
+variable {k : Type u} [Field k] (C : BigFppfSite.{u}) (hk : C.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- The algebraic space `Spec k` has dimension `0` at its point, and so does any algebraic space
 equal to it. -/
-theorem dimensionAtPoint_of_eq_terminalSpace {F : (BigFppfOver C (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace C (Spec (.of k)) hk F)
-    (h : F = (Space.terminalSpace C (Spec (.of k)) hk).obj)
-    (x : Space.points C (Spec (.of k)) hk F) :
-    Space.dimensionAtPoint C (Spec (.of k)) hk F hF x = ((0 : ℕ) : WithBot ℕ∞) := by
+theorem dimensionAtPoint_of_eq_terminalSpace {F : (BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk F)
+    (h : F = (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)
+    (x : Space.points C (AlgebraicGeometry.Spec (.of k)) hk F) :
+    Space.dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk F hF x = ((0 : ℕ) : WithBot ℕ∞) := by
   subst h
-  have hdim' : Space.dimension C (Spec (.of k)) hk
-      (yoneda.obj (Space.baseTerminal C (Spec (.of k)) hk))
-      (isAlgebraicSpace_yoneda C (Spec (.of k)) hk (Space.baseTerminal C (Spec (.of k)) hk)) =
+  have hdim' : Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk
+      (yoneda.obj (Space.baseTerminal C (AlgebraicGeometry.Spec (.of k)) hk))
+      (isAlgebraicSpace_yoneda C (AlgebraicGeometry.Spec (.of k)) hk (Space.baseTerminal C (AlgebraicGeometry.Spec (.of k)) hk)) =
         0 := by
     rw [Space.dimension_yoneda_eq_topologicalKrullDim]
     change topologicalKrullDim (PrimeSpectrum k) = 0
     rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_field]
-  have hdim : Space.dimension C (Spec (.of k)) hk _ hF = 0 := hdim'
-  have hle : Space.dimensionAtPoint C (Spec (.of k)) hk _ hF x ≤ 0 :=
-    hdim ▸ le_iSup (fun y => Space.dimensionAtPoint C (Spec (.of k)) hk _ hF y) x
+  have hdim : Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk _ hF = 0 := hdim'
+  have hle : Space.dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk _ hF x ≤ 0 :=
+    hdim ▸ le_iSup (fun y => Space.dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk _ hF y) x
   obtain ⟨d, hd⟩ := WithBot.ne_bot_iff_exists.mp
-    (Space.dimensionAtPoint_ne_bot C (Spec (.of k)) hk _ hF x)
+    (Space.dimensionAtPoint_ne_bot C (AlgebraicGeometry.Spec (.of k)) hk _ hF x)
   rw [← hd] at hle ⊢
   have : d = 0 := le_antisymm (by exact_mod_cast hle) bot_le
   rw [this]
@@ -70,50 +72,50 @@ theorem dimensionAtPoint_of_eq_terminalSpace {F : (BigFppfOver C (Spec (.of k)) 
 /-- **A smooth surjective chart by an algebraic space equal to `Spec k` gives a scheme atlas**
 of an algebraic stack whose underlying scheme `Spec k` has a given property: the scheme `Spec k`
 maps to the algebraic space it represents by a smooth surjective 1-morphism. -/
-theorem hasPropertyOnSomeSchemeAtlas_of_eq_terminalSpace (P : Scheme.{u} → Prop)
-    {𝒳 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk}
-    {F : (BigFppfOver C (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace C (Spec (.of k)) hk F)
-    (h : F = (Space.terminalSpace C (Spec (.of k)) hk).obj)
-    (a : algebraicSpaceStack.{u, w} C (Spec (.of k)) hk F hF ⟶ 𝒳)
-    (hasm : AlgebraicStacks.IsSmooth C (Spec (.of k)) hk a)
-    (hasurj : IsSurjective C (Spec (.of k)) hk a) (hP : P (Spec (.of k))) :
-    HasPropertyOnSomeSchemeAtlas C (Spec (.of k)) hk P 𝒳 := by
+theorem hasPropertyOnSomeSchemeAtlas_of_eq_terminalSpace (P : AlgebraicGeometry.Scheme.{u} → Prop)
+    {𝒳 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk}
+    {F : (BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk F)
+    (h : F = (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj)
+    (a : algebraicSpaceStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk F hF ⟶ 𝒳)
+    (hasm : AlgebraicStacks.IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk a)
+    (hasurj : IsSurjective C (AlgebraicGeometry.Spec (.of k)) hk a) (hP : P (AlgebraicGeometry.Spec (.of k))) :
+    HasPropertyOnSomeSchemeAtlas C (AlgebraicGeometry.Spec (.of k)) hk P 𝒳 := by
   subst h
   have hS0 : MorphismProperty.ContainsIdentities
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsMultiplicative.toContainsIdentities
   have hSi : MorphismProperty.RespectsIso
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso (P := @AlgebraicGeometry.Surjective.{u})
   have hS' : MorphismProperty.ContainsIdentities
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme C (Spec (.of k)) hk)) :=
-    MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme C (Spec (.of k)) hk)
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme C (AlgebraicGeometry.Spec (.of k)) hk)) :=
+    MorphismProperty.ContainsIdentities.inverseImage (BigFppfOver.toScheme C (AlgebraicGeometry.Spec (.of k)) hk)
   have hSi' : MorphismProperty.RespectsIso
       (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme C (Spec (.of k)) hk)) :=
-    MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme C (Spec (.of k)) hk)
-  obtain ⟨c, hcsm, hcsurj⟩ := exists_schemeStack_hom_of_etaleChart.{u, w} C (Spec (.of k)) hk hF
-    (𝟙 (yoneda.obj (Space.baseTerminal C (Spec (.of k)) hk)))
-    (Space.presheaf_etale_id C (Spec (.of k)) hk _)
-  exact ⟨Space.baseTerminal C (Spec (.of k)) hk, c ≫ a,
-    isSurjective_comp C (Spec (.of k)) hk c a
-      (hcsurj (MorphismProperty.presheaf_of_isIso _
-        (𝟙 (yoneda.obj (Space.baseTerminal C (Spec (.of k)) hk))))) hasurj,
-    AlgebraicStacks.isSmooth_comp C (Spec (.of k)) hk c a hcsm hasm, hP⟩
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme C (AlgebraicGeometry.Spec (.of k)) hk)) :=
+    MorphismProperty.RespectsIso.inverseImage _ (BigFppfOver.toScheme C (AlgebraicGeometry.Spec (.of k)) hk)
+  obtain ⟨c, hcsm, hcsurj⟩ := exists_schemeStack_hom_of_etaleChart.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk hF
+    (𝟙 (yoneda.obj (Space.baseTerminal C (AlgebraicGeometry.Spec (.of k)) hk)))
+    (Space.presheaf_etale_id C (AlgebraicGeometry.Spec (.of k)) hk _)
+  exact ⟨Space.baseTerminal C (AlgebraicGeometry.Spec (.of k)) hk, c ≫ a,
+    isSurjective_comp C (AlgebraicGeometry.Spec (.of k)) hk c a
+      (hcsurj (CategoryTheory.MorphismProperty.presheaf_of_isIso _
+        (𝟙 (yoneda.obj (Space.baseTerminal C (AlgebraicGeometry.Spec (.of k)) hk))))) hasurj,
+    AlgebraicStacks.isSmooth_comp C (AlgebraicGeometry.Spec (.of k)) hk c a hcsm hasm, hP⟩
 
-variable (G : Space.GroupAlgebraicSpace C (Spec (.of k)) hk
-    (Space.terminalSpace C (Spec (.of k)) hk).obj
-    (Space.terminalSpace C (Spec (.of k)) hk).property)
-  (hG : Space.IsSmooth C (Spec (.of k)) hk G.obj.X.hom)
-  (𝒬 : AlgebraicStacks.{u, w} C (Spec (.of k)) hk)
+variable (G : Space.GroupAlgebraicSpace C (AlgebraicGeometry.Spec (.of k)) hk
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj
+    (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).property)
+  (hG : Space.IsSmooth C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.hom)
+  (𝒬 : AlgebraicStacks.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk)
   (e : StacksRepresentableCFG.EquivalenceOver (classifyingStack C hk G).val.p 𝒬.val.val.p)
 
 include hG e in
 /-- A model of the classifying stack has a scheme atlas by `Spec k`. -/
-theorem hasPropertyOnSomeSchemeAtlas_classifyingModel (P : Scheme.{u} → Prop)
-    (hP : P (Spec (.of k))) : HasPropertyOnSomeSchemeAtlas C (Spec (.of k)) hk P 𝒬 :=
+theorem hasPropertyOnSomeSchemeAtlas_classifyingModel (P : AlgebraicGeometry.Scheme.{u} → Prop)
+    (hP : P (AlgebraicGeometry.Spec (.of k))) : HasPropertyOnSomeSchemeAtlas C (AlgebraicGeometry.Spec (.of k)) hk P 𝒬 :=
   hasPropertyOnSomeSchemeAtlas_of_eq_terminalSpace C hk P _
     (classifyingGroupoid_objects_obj C hk G) (classifyingChart C hk G 𝒬 e)
     (isSmooth_classifyingChart C hk G 𝒬 e hG) (isSurjective_classifyingChart C hk G 𝒬 e hG) hP
@@ -121,47 +123,47 @@ theorem hasPropertyOnSomeSchemeAtlas_classifyingModel (P : Scheme.{u} → Prop)
 include hG e in
 /-- **The classifying stack is locally Noetherian.** -/
 theorem isLocallyNoetherianStack_classifyingModel :
-    IsLocallyNoetherianStack.{u, w} C (Spec (.of k)) hk 𝒬 :=
+    IsLocallyNoetherianStack.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 :=
   hasPropertyOnSomeSchemeAtlas_classifyingModel C hk G hG 𝒬 e _ inferInstance
 
 include hG e in
 /-- **The classifying stack is Jacobson.** -/
-theorem isJacobson_classifyingModel : AlgebraicStacks.IsJacobson C (Spec (.of k)) hk 𝒬 :=
+theorem isJacobson_classifyingModel : AlgebraicStacks.IsJacobson C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 :=
   hasPropertyOnSomeSchemeAtlas_classifyingModel C hk G hG 𝒬 e _ inferInstance
 
 include hG e in
 /-- **The classifying stack is pseudo-catenary.** -/
 theorem isPseudoCatenary_classifyingModel :
-    AlgebraicStacks.IsPseudoCatenary C (Spec (.of k)) hk 𝒬 :=
+    AlgebraicStacks.IsPseudoCatenary C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 :=
   hasPropertyOnSomeSchemeAtlas_classifyingModel C hk G hG 𝒬 e _
     ⟨inferInstance, Scheme.isUniversallyCatenary_spec_of_field k⟩
 
 /-- The points of the stack of an algebraic space equal to `Spec k` form a singleton. -/
-theorem unique_stackPoints_of_eq_terminalSpace {F : (BigFppfOver C (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (h : F = (Space.terminalSpace C (Spec (.of k)) hk).obj) :
-    Nonempty (points C (Spec (.of k)) hk (fibredCategory C (Spec (.of k)) hk F).val
-        (fibredCategory C (Spec (.of k)) hk F).property) ∧
-      Subsingleton (points C (Spec (.of k)) hk (fibredCategory C (Spec (.of k)) hk F).val
-        (fibredCategory C (Spec (.of k)) hk F).property) := by
+theorem unique_stackPoints_of_eq_terminalSpace {F : (BigFppfOver C (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (h : F = (Space.terminalSpace C (AlgebraicGeometry.Spec (.of k)) hk).obj) :
+    Nonempty (points C (AlgebraicGeometry.Spec (.of k)) hk (fibredCategory C (AlgebraicGeometry.Spec (.of k)) hk F).val
+        (fibredCategory C (AlgebraicGeometry.Spec (.of k)) hk F).property) ∧
+      Subsingleton (points C (AlgebraicGeometry.Spec (.of k)) hk (fibredCategory C (AlgebraicGeometry.Spec (.of k)) hk F).val
+        (fibredCategory C (AlgebraicGeometry.Spec (.of k)) hk F).property) := by
   have := subsingleton_points_of_eq_terminalSpace C hk h
   obtain ⟨x⟩ := nonempty_points_of_eq_terminalSpace C hk h
-  have hb := spacePointMap_id_bijective C (Spec (.of k)) hk F
-  exact ⟨⟨spacePointMap C (Spec (.of k)) hk F (fibredCategory C (Spec (.of k)) hk F)
-    (BasedFunctor.id (fibredCategory C (Spec (.of k)) hk F).val) x⟩, hb.2.subsingleton⟩
+  have hb := spacePointMap_id_bijective C (AlgebraicGeometry.Spec (.of k)) hk F
+  exact ⟨⟨spacePointMap C (AlgebraicGeometry.Spec (.of k)) hk F (fibredCategory C (AlgebraicGeometry.Spec (.of k)) hk F)
+    (BasedFunctor.id (fibredCategory C (AlgebraicGeometry.Spec (.of k)) hk F).val) x⟩, hb.2.subsingleton⟩
 
 include e in
 /-- **The classifying stack has exactly one point**: it is the image of the single point of
 `Spec k` under its surjective chart. -/
 theorem nonempty_points_classifyingModel :
-    Nonempty (points C (Spec (.of k)) hk 𝒬.val.val 𝒬.val.property) := by
+    Nonempty (points C (AlgebraicGeometry.Spec (.of k)) hk 𝒬.val.val 𝒬.val.property) := by
   obtain ⟨⟨x⟩, -⟩ := unique_stackPoints_of_eq_terminalSpace C hk
     (classifyingGroupoid_objects_obj C hk G)
-  exact ⟨AlgebraicStacks.pointsMap C (Spec (.of k)) hk (classifyingChart C hk G 𝒬 e) x⟩
+  exact ⟨AlgebraicStacks.pointsMap C (AlgebraicGeometry.Spec (.of k)) hk (classifyingChart C hk G 𝒬 e) x⟩
 
 include hG e in
 /-- **The classifying stack has at most one point.** -/
 theorem subsingleton_points_classifyingModel :
-    Subsingleton (points C (Spec (.of k)) hk 𝒬.val.val 𝒬.val.property) := by
+    Subsingleton (points C (AlgebraicGeometry.Spec (.of k)) hk 𝒬.val.val 𝒬.val.property) := by
   obtain ⟨-, hsub⟩ := unique_stackPoints_of_eq_terminalSpace C hk
     (classifyingGroupoid_objects_obj C hk G)
   exact (isSurjective_classifyingChart C hk G 𝒬 e hG).subsingleton
@@ -172,14 +174,14 @@ dimension `n` over a field is `-n`.** The tautological chart `Spec k ⟶ BG` is 
 dimension `n` (`AlgebraicGeometry.Stack.relativeDimensionAt_classifyingChart`), and
 `dim(Spec k) = 0`, so the dimension formula of Stacks 0DRJ gives `0 - n`. -/
 theorem dimensionAtPoint_classifyingModel (n : ℕ)
-    (hn : Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property = (n : WithBot ℕ∞))
-    (x : points C (Spec (.of k)) hk 𝒬.val.val 𝒬.val.property) :
-    dimensionAtPoint C (Spec (.of k)) hk 𝒬
+    (hn : Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property = (n : WithBot ℕ∞))
+    (x : points C (AlgebraicGeometry.Spec (.of k)) hk 𝒬.val.val 𝒬.val.property) :
+    dimensionAtPoint C (AlgebraicGeometry.Spec (.of k)) hk 𝒬
         (isLocallyNoetherianStack_classifyingModel C hk G hG 𝒬 e) x = ((-(n : ℤ) : ℤ) : EInt) := by
   have := subsingleton_points_of_eq_terminalSpace C hk (classifyingGroupoid_objects_obj C hk G)
   obtain ⟨s⟩ := nonempty_points_of_eq_terminalSpace C hk (classifyingGroupoid_objects_obj C hk G)
   have := subsingleton_points_classifyingModel C hk G hG 𝒬 e
-  rw [dimensionAtPoint_eq_dimensionSubNat_of_isSmooth.{u, w} C (Spec (.of k)) hk 𝒬
+  rw [dimensionAtPoint_eq_dimensionSubNat_of_isSmooth.{u, w} C (AlgebraicGeometry.Spec (.of k)) hk 𝒬
       (isLocallyNoetherianStack_classifyingModel C hk G hG 𝒬 e) x _
       (classifyingChart C hk G 𝒬 e) (isSmooth_classifyingChart C hk G 𝒬 e hG)
       (isLocallyOfFiniteType_classifyingChart C hk G 𝒬 e hG) s (Subsingleton.elim _ _) n
@@ -194,8 +196,8 @@ include hG e in
 /-- **Stacks 0AFR: the dimension of the classifying stack of a smooth group of dimension `n` over a
 field is `-n`.** -/
 theorem dimension_classifyingModel (n : ℕ)
-    (hn : Space.dimension C (Spec (.of k)) hk G.obj.X.left G.property = (n : WithBot ℕ∞)) :
-    dimension C (Spec (.of k)) hk 𝒬 (isLocallyNoetherianStack_classifyingModel C hk G hG 𝒬 e) =
+    (hn : Space.dimension C (AlgebraicGeometry.Spec (.of k)) hk G.obj.X.left G.property = (n : WithBot ℕ∞)) :
+    dimension C (AlgebraicGeometry.Spec (.of k)) hk 𝒬 (isLocallyNoetherianStack_classifyingModel C hk G hG 𝒬 e) =
       ((-(n : ℤ) : ℤ) : EInt) := by
   obtain ⟨x⟩ := nonempty_points_classifyingModel C hk G 𝒬 e
   have := subsingleton_points_classifyingModel C hk G hG 𝒬 e
@@ -205,3 +207,4 @@ theorem dimension_classifyingModel (n : ℕ)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

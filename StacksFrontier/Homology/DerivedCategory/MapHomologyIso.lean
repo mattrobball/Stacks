@@ -23,6 +23,7 @@ a commuting square whose vertical edges are the functor on derived categories
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace StacksDraft.DerivedCategoryHomology
@@ -140,3 +141,4 @@ theorem homologyFunctor_map_comp_eq_of_square
     homologyFunctor_map_mapDerivedCategory_map F i q]
 
 end StacksDraft.DerivedCategoryHomology
+end Stacks

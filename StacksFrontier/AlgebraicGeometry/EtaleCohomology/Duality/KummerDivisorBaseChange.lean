@@ -44,7 +44,7 @@ attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
 theorem transport_comp {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D]
     [HasExt C] [HasExt D] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F]
     [PreservesFiniteColimits F] {A X B : C} {A' X' B' : D} (a : A' ⟶ F.obj A)
-    (e : X' ≅ F.obj X) (b : F.obj B ⟶ B') {m n p : ℕ} (x : Ext A X m) (y : Ext X B n)
+    (e : X' ≅ F.obj X) (b : F.obj B ⟶ B') {m n p : ℕ} (x : CategoryTheory.Abelian.Ext A X m) (y : CategoryTheory.Abelian.Ext X B n)
     (h : m + n = p) :
     transport F a b p (x.comp y h) =
       (transport F a e.inv m x).comp (transport F e.hom b n y) h := by
@@ -60,7 +60,7 @@ theorem transport_iso {C D : Type*} [Category C] [Abelian C] [Category D] [Abeli
     [HasExt C] [HasExt D] [EnoughInjectives C] {F F' : C ⥤ D} [F.Additive]
     [PreservesFiniteLimits F] [PreservesFiniteColimits F] [F'.Additive]
     [PreservesFiniteLimits F'] [PreservesFiniteColimits F'] (θ : F ≅ F') {A B : C} {A' B' : D}
-    (a : A' ⟶ F'.obj A) (b : F'.obj B ⟶ B') (n : ℕ) (x : Ext A B n) :
+    (a : A' ⟶ F'.obj A) (b : F'.obj B ⟶ B') (n : ℕ) (x : CategoryTheory.Abelian.Ext A B n) :
     transport F' a b n x = transport F (a ≫ θ.inv.app A) (θ.hom.app B ≫ b) n x := by
   have hθ := Stacks.ExtFunctorial.mk₀_comp_mapExactFunctor θ.hom A n x
   have hx :
@@ -166,7 +166,7 @@ variable {V : Scheme.{u}} {U₀ : Scheme.{u}} (f₀ : U₀ ⟶ Spec (.of k)) (j 
 /-- The second factor of the Kummer divisor class: `j_!(κ(a))` followed by the counit
 `j_! j⁻¹ Λ ⟶ Λ`, i.e. the image of `κ(a)` under the adjunction `j_! ⊣ j⁻¹`. -/
 def kummerExtensionClass (a : (Γ(V, ⊤))ˣ) :
-    Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj
+    CategoryTheory.Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod N) j).obj
       ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj (unitSheaf (X := U₀) N)))
       (unitSheaf (X := U₀) N) 1 :=
   Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) j) _ _ 1
@@ -215,7 +215,7 @@ private theorem transport_unit_extMap_aux {C D : Type*} [Category C] [Abelian C]
     [Abelian D] [HasExt C] [HasExt D] [EnoughInjectives C] {L : C ⥤ D} {R : D ⥤ C} (adj : L ⊣ R)
     [L.Additive] [PreservesFiniteLimits L] [PreservesFiniteColimits L]
     [R.Additive] [PreservesFiniteLimits R] [PreservesFiniteColimits R]
-    (A : C) (B : D) {n : ℕ} (e : Ext A (R.obj B) n) :
+    (A : C) (B : D) {n : ℕ} (e : CategoryTheory.Abelian.Ext A (R.obj B) n) :
     transport R (adj.unit.app A) (𝟙 _) n (Stacks.ExtAdjunction.extMap adj A B n e) = e := by
   rw [transport_apply, sandwich_apply, Ext.comp_mk₀_id]
   exact unit_comp_mapExactFunctor_extMap adj A B n e
@@ -237,7 +237,7 @@ private theorem injective_transport_unit_aux {C D : Type*} [Category C] [Abelian
 /-- `y ↦ unit ∘ j⁻¹(y)` is a left inverse of the adjunction map of `j_! ⊣ j⁻¹`. -/
 theorem transport_unit_extMap {V₀ U₀ : Scheme.{u}} (j : V₀ ⟶ U₀) [IsOpenImmersion j]
     (A : EtaleModules.{u, 0} (ZMod N) V₀) (B : EtaleModules.{u, 0} (ZMod N) U₀) {n : ℕ}
-    (e : Ext A ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj B) n) :
+    (e : CategoryTheory.Abelian.Ext A ((etaleModuleRestriction.{u, 0} (ZMod N) j).obj B) n) :
     transport (etaleModuleRestriction.{u, 0} (ZMod N) j)
         ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) j).unit.app A) (𝟙 _) n
         (Stacks.ExtAdjunction.extMap (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod N) j) A B n e) =
@@ -280,7 +280,7 @@ counits, and a class `κ'` transported from `κ` and unchanged by conjugation by
 `P'`, the image of `κ` under `L ⊣ R` is transported to the image of `κ'` under `L' ⊣ R'`. -/
 theorem transport_extMap_of_conj [IsIso (adj.unit.app (R.obj O))]
     (hτ : τ₁.hom ≫ G.map (adj.counit.app O) = adj'.counit.app O' ≫ c.hom)
-    (κ : Ext P P 1) (κ' : Ext P' P' 1) (hK : transport GV cV.hom cV.inv 1 κ = κ')
+    (κ : CategoryTheory.Abelian.Ext P P 1) (κ' : CategoryTheory.Abelian.Ext P' P' 1) (hK : transport GV cV.hom cV.inv 1 κ = κ')
     (hconj : ∀ w w' : P' ⟶ P', w' ≫ w = 𝟙 _ → sandwich w' w 1 κ' = κ') :
     transport G τ₁.hom c.inv 1
         (Stacks.ExtAdjunction.extMap adj (R.obj O) O 1 (sandwich r.hom r.inv 1 κ)) =
@@ -304,7 +304,7 @@ theorem transport_extMap_of_conj [IsIso (adj.unit.app (R.obj O))]
   have hstep : ∀ (P₀ : R'.obj O' ⟶ (R ⋙ GV).obj (L.obj (R.obj O)))
       (Q₀ : (R ⋙ GV).obj O ⟶ R'.obj O') (a₂ : R'.obj O' ⟶ GV.obj (R.obj O))
       (b₂ : GV.obj (R.obj O) ⟶ R'.obj O') (_ : a₂ ≫ GV.map (adj.unit.app (R.obj O)) = P₀)
-      (_ : b₂ = Q₀) (y : Ext (L.obj (R.obj O)) O 1),
+      (_ : b₂ = Q₀) (y : CategoryTheory.Abelian.Ext (L.obj (R.obj O)) O 1),
       transport (R ⋙ GV) P₀ Q₀ 1 y =
         transport GV a₂ b₂ 1 (transport R (adj.unit.app (R.obj O)) (𝟙 _) 1 y) := by
     intro P₀ Q₀ a₂ b₂ h₁ h₂ y

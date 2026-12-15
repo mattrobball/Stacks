@@ -325,22 +325,22 @@ statement needs; in particular no flatness of `A ⟶ B` is used here.
 
 This is the degreewise input to the comparison of Čech complexes for the standard cover. -/
 public theorem bijective_sectionsBaseChangeMap_iInf_chart
-    (F : (projectiveSpaceOverRing n A).Modules) [F.IsQuasicoherent]
+    (F : (AlgebraicGeometry.projectiveSpaceOverRing n A).Modules) [F.IsQuasicoherent]
     {r : ℕ} (s : Fin (r + 1) → Fin (n + 1)) :
-    letI H := isPullback_projectiveSpaceOverMap n (Spec.map φ)
+    letI H := AlgebraicGeometry.isPullback_projectiveSpaceOverMap n (Spec.map φ)
     letI := baseAlgebra (Spec.map φ)
     letI := baseModule (pullback.fst (terminal.from (Spec A))
-      (terminal.from (projectiveSpaceAtUniverse.{u} n))) F (⨅ j, chart n A (s j))
-    letI := baseModule (projectiveSpaceOverRingMap n φ ≫ pullback.fst (terminal.from (Spec A))
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-      ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)
-      (projectiveSpaceOverRingMap n φ ⁻¹ᵁ ⨅ j, chart n A (s j))
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) F (⨅ j, chart n A (s j))
+    letI := baseModule (AlgebraicGeometry.projectiveSpaceOverRingMap n φ ≫ pullback.fst (terminal.from (Spec A))
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)
+      (AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ ⨅ j, chart n A (s j))
     letI := baseModule (pullback.fst (terminal.from (Spec B))
-        (terminal.from (projectiveSpaceAtUniverse.{u} n)))
-      ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)
-      (projectiveSpaceOverRingMap n φ ⁻¹ᵁ ⨅ j, chart n A (s j))
-    letI := baseTower H ((Scheme.Modules.pullback (projectiveSpaceOverRingMap n φ)).obj F)
-      (projectiveSpaceOverRingMap n φ ⁻¹ᵁ ⨅ j, chart n A (s j))
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)))
+      ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)
+      (AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ ⨅ j, chart n A (s j))
+    letI := baseTower H ((Scheme.Modules.pullback (AlgebraicGeometry.projectiveSpaceOverRingMap n φ)).obj F)
+      (AlgebraicGeometry.projectiveSpaceOverRingMap n φ ⁻¹ᵁ ⨅ j, chart n A (s j))
     Function.Bijective (sectionsBaseChangeMap H F (⨅ j, chart n A (s j))) :=
   bijective_sectionsBaseChangeMap_of_isAffineOpen _ F (isAffineOpen_iInf_chart n A s)
 

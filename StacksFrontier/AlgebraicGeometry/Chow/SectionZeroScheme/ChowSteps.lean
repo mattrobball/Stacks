@@ -79,7 +79,7 @@ theorem ker_comap_subschemeι_comp {Y : Scheme.{u}} (j : Y ⟶ P) [IsClosedImmer
     ((I.comap j).subschemeι ≫ j).ker = I := by
   apply le_antisymm
   · -- `I` factors through `j⁻¹(I) ⟶ Y ⟶ P`
-    obtain ⟨a, ha⟩ := (_root_.AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker
+    obtain ⟨a, ha⟩ := (AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker
       j.ker I.subschemeι).2 (by rwa [Scheme.IdealSheafData.ker_subschemeι])
     have h0 : (asIso j.toImage).inv ≫ j = j.ker.subschemeι := by
       rw [Iso.inv_comp_eq]
@@ -92,7 +92,7 @@ theorem ker_comap_subschemeι_comp {Y : Scheme.{u}} (j : Y ⟶ P) [IsClosedImmer
       rw [← Category.assoc, hpb.lift_fst, hb]
     have hle := Scheme.Hom.le_ker_comp c ((I.comap j).subschemeι ≫ j)
     rwa [hc, Scheme.IdealSheafData.ker_subschemeι] at hle
-  · exact (_root_.AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker I _).1
+  · exact (AlgebraicGeometry.factorsThrough_ideal_iff_ideal_le_ker I _).1
       ⟨comapSubschemeMap I j, comapSubschemeMap_comp_subschemeι I j⟩
 
 /-- **The kernel of an invertible quotient pulls back to the kernel of the pulled-back

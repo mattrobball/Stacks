@@ -87,7 +87,7 @@ theorem length_fiberStalk_mul_finInsepDegree_of_isPullback {X Y X' Y' : Scheme.{
     [LocallyOfFiniteType f] [LocallyQuasiFinite f] {p : X' ⟶ X} {f' : X' ⟶ Y'} {g : Y' ⟶ Y}
     (sq : IsPullback p f' f g) (x' : X')
     (N : f'.fiber (f' x') ⟶ f.fiber (g (f' x')))
-    (hN : N = restrictedFiberMap f f' p g sq.w (f' x')) :
+    (hN : N = AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x')) :
     letI : Algebra ↥(Y'.residueField (f' x')) ↥(X'.residueField x') :=
       (f'.residueFieldMap x').hom.toAlgebra
     letI : Algebra ↥(Y.residueField (f (p x'))) ↥(X.residueField (p x')) :=
@@ -105,39 +105,39 @@ theorem length_fiberStalk_mul_finInsepDegree_of_isPullback {X Y X' Y' : Scheme.{
     (g.residueFieldMap (f' x')).hom.toAlgebra
   let _ : Algebra ↥(Y.residueField (g (f' x')))
       ↥((f.fiber (g (f' x'))).residueField
-        (restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))) :=
+        (AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))) :=
     ((Scheme.ΓSpecIso (.of ↥(Y.residueField (g (f' x'))))).inv ≫
       (f.fiberToSpecResidueField (g (f' x'))).appTop ≫
       (f.fiber (g (f' x'))).Γevaluation
-        (restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))).hom.toAlgebra
+        (AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))).hom.toAlgebra
   let _ : Algebra ↥(Y'.residueField (f' x'))
       ↥((f'.fiber (f' x')).residueField (f'.asFiber x')) :=
     ((Scheme.ΓSpecIso (.of ↥(Y'.residueField (f' x')))).inv ≫
       (f'.fiberToSpecResidueField (f' x')).appTop ≫
       (f'.fiber (f' x')).Γevaluation (f'.asFiber x')).hom.toAlgebra
   have hx : f (p x') = g (f' x') := congrArg (fun m : X' ⟶ Y => m x') sq.w
-  have hy : restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x') =
+  have hy : AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x') =
       eqToHom (congrArg (fun u : Y => f.fiber u) hx) (f.asFiber (p x')) :=
     restrictedFiberMap_asFiber f f' p g sq.w x'
   have hfin : Module.Finite ↥(Y.residueField (g (f' x')))
       ↥((f.fiber (g (f' x'))).residueField
-        (restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))) :=
+        (AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))) :=
     module_finite_residueField_fiber_eqToHom f (p x') (g (f' x')) hx _ hy
-  have hsq : IsPullback (restrictedFiberMap f f' p g sq.w (f' x'))
+  have hsq : IsPullback (AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x'))
       (f'.fiberToSpecResidueField (f' x')) (f.fiberToSpecResidueField (g (f' x')))
       (Spec.map (g.residueFieldMap (f' x'))) :=
     isPullback_fiberToSpecResidueField_of_isPullback sq (f' x')
   have hM := length_fiberStalk_mul_finInsepDegree_eq
     ↥(Y.residueField (g (f' x'))) ↥(Y'.residueField (f' x'))
     (f.fiberToSpecResidueField (g (f' x'))) (f'.fiberToSpecResidueField (f' x'))
-    (restrictedFiberMap f f' p g sq.w (f' x')) hsq (f'.asFiber x') hfin
+    (AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x')) hsq (f'.asFiber x') hfin
   have hC1 : Field.finInsepDegree ↥(Y'.residueField (f' x'))
         ↥((f'.fiber (f' x')).residueField (f'.asFiber x')) =
       Field.finInsepDegree ↥(Y'.residueField (f' x')) ↥(X'.residueField x') :=
     finInsepDegree_residueField_fiber f' x'
   have hC2 : Field.finInsepDegree ↥(Y.residueField (g (f' x')))
         ↥((f.fiber (g (f' x'))).residueField
-          (restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))) =
+          (AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x') (f'.asFiber x'))) =
       Field.finInsepDegree ↥(Y.residueField (f (p x'))) ↥(X.residueField (p x')) :=
     finInsepDegree_residueField_fiber_eqToHom f (p x') (g (f' x')) hx _ hy
   rw [← hC1, ← hC2]
@@ -150,7 +150,7 @@ namespace AlgebraicGeometry
 /-- The length of `𝒪_{X,x}/𝔪_{f x}𝒪_{X,x}` is the length of the local ring of the fibre of `f`
 at a point `y` over a base point `s` propositionally equal to `f x`, with `y` the transport of
 `f.asFiber x`. -/
-private theorem length_quotient_map_maximalIdeal_eq_length_fiberStalk {X Y : Scheme.{u}} (f : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.length_quotient_map_maximalIdeal_eq_length_fiberStalk {X Y : Scheme.{u}} (f : X ⟶ Y)
     (x : X) {s : Y} (hp : f x = s) {y : f.fiber s}
     (hy : y = eqToHom (congrArg (fun u : Y => f.fiber u) hp) (f.asFiber x)) :
     Module.length (X.presheaf.stalk x)
@@ -161,12 +161,12 @@ private theorem length_quotient_map_maximalIdeal_eq_length_fiberStalk {X Y : Sch
   rw [Module.length_eq_of_surjective (R := (X.presheaf.stalk x) ⧸
     Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal (Y.presheaf.stalk (f x))))
     (S := X.presheaf.stalk x) Ideal.Quotient.mk_surjective]
-  exact Module.length_eq_of_ringEquiv (quotientStalkEquivFiberStalk f x)
+  exact Stacks.Module.length_eq_of_ringEquiv (Stacks.AlgebraicGeometry.quotientStalkEquivFiberStalk f x)
 
 /-- **Stacks Project, Tag 02M1, for a flat morphism of schemes.** The length of the local ring at
 `q` is the length of the local ring at the image of `q` times the length of the local ring of the
 fibre through `q`. -/
-private theorem length_stalk_eq_length_stalk_mul_length_fiberStalk {X Y : Scheme.{u}} (N : X ⟶ Y)
+private theorem _root_.Stacks.AlgebraicGeometry.length_stalk_eq_length_stalk_mul_length_fiberStalk {X Y : Scheme.{u}} (N : X ⟶ Y)
     [Flat N] (q : X) :
     Module.length (X.presheaf.stalk q) (X.presheaf.stalk q) =
       Module.length (Y.presheaf.stalk (N q)) (Y.presheaf.stalk (N q)) *
@@ -177,8 +177,8 @@ private theorem length_stalk_eq_length_stalk_mul_length_fiberStalk {X Y : Scheme
   let _ : Algebra R A := (N.stalkMap q).hom.toAlgebra
   have _ : IsLocalHom (algebraMap R A) := inferInstanceAs (IsLocalHom (N.stalkMap q).hom)
   have _ : Module.Flat R A := Flat.stalkMap N q
-  have h := length_baseChange_eq_length_mul_length_quotient R A R
-  have hquot := length_quotient_map_maximalIdeal_eq_length_fiberStalk N q rfl (y := N.asFiber q) rfl
+  have h := Stacks.length_baseChange_eq_length_mul_length_quotient R A R
+  have hquot := Stacks.AlgebraicGeometry.length_quotient_map_maximalIdeal_eq_length_fiberStalk N q rfl (y := N.asFiber q) rfl
   rw [(Algebra.TensorProduct.rid R A A).toLinearEquiv.length_eq] at h
   exact h.symm.trans (congrArg _ hquot)
 
@@ -200,10 +200,10 @@ the two inseparable degrees. -/
 `StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.WeightingBaseChange` -- and that the canonical \
 weighting `w` of the example restricts along the projection to the canonical weighting of `f'`",
   stacks 0F3D "base-change invariance of the function of the formula"]
-theorem flatQuasiFiniteWeight_of_isPullback {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.flatQuasiFiniteWeight_of_isPullback {X Y X' Y' : Scheme.{u}} (f : X ⟶ Y)
     {p : X' ⟶ X} {f' : X' ⟶ Y'} {g : Y' ⟶ Y} (sq : IsPullback p f' f g)
     [LocallyQuasiFinite f] [LocallyOfFinitePresentation f] [Flat f] :
-    flatQuasiFiniteWeight f' = flatQuasiFiniteWeight f ∘ p := by
+    Stacks.AlgebraicGeometry.flatQuasiFiniteWeight f' = Stacks.AlgebraicGeometry.flatQuasiFiniteWeight f ∘ p := by
   have _ : LocallyQuasiFinite f' := MorphismProperty.of_isPullback sq inferInstance
   funext x'
   let _ : Algebra ↥(Y'.residueField (f' x')) ↥(X'.residueField x') :=
@@ -211,7 +211,7 @@ theorem flatQuasiFiniteWeight_of_isPullback {X Y X' Y' : Scheme.{u}} (f : X ⟶ 
   let _ : Algebra ↥(Y.residueField (f (p x'))) ↥(X.residueField (p x')) :=
     (f.residueFieldMap (p x')).hom.toAlgebra
   -- the comparison morphism of fibres, and its flatness
-  set N := restrictedFiberMap f f' p g sq.w (f' x') with hNdef
+  set N := Stacks.AlgebraicGeometry.restrictedFiberMap f f' p g sq.w (f' x') with hNdef
   have _ : Flat N := MorphismProperty.of_isPullback
     (isPullback_fiberToSpecResidueField_of_isPullback sq (f' x')).flip
     (Flat.SpecMap_iff.mpr (RingHom.Flat.of_isField
@@ -221,14 +221,14 @@ theorem flatQuasiFiniteWeight_of_isPullback {X Y X' Y' : Scheme.{u}} (f : X ⟶ 
   -- Step 1: `02M1` for the flat morphism `N` of fibres at `q`, which is
   -- `length_stalk_eq_length_stalk_mul_length_fiberStalk N q`, used in Step 4
   -- Step 2: the weight of `f'` at `x'`, read on the fibre of `f'`
-  have hw' : flatQuasiFiniteWeight f' x' =
+  have hw' : Stacks.AlgebraicGeometry.flatQuasiFiniteWeight f' x' =
       ((Module.length ((f'.fiber (f' x')).presheaf.stalk q)
           ((f'.fiber (f' x')).presheaf.stalk q)).toNat : ℤ) *
         (Field.finInsepDegree ↥(Y'.residueField (f' x')) ↥(X'.residueField x') : ℤ) := by
-    simp only [flatQuasiFiniteWeight]
-    rw [length_quotient_map_maximalIdeal_eq_length_fiberStalk f' x' rfl (y := q) rfl]
+    simp only [Stacks.AlgebraicGeometry.flatQuasiFiniteWeight]
+    rw [Stacks.AlgebraicGeometry.length_quotient_map_maximalIdeal_eq_length_fiberStalk f' x' rfl (y := q) rfl]
   -- Step 3: the weight of `f` at `p x'`, read on the fibre of `f` at the transported point
-  have hw : flatQuasiFiniteWeight f (p x') =
+  have hw : Stacks.AlgebraicGeometry.flatQuasiFiniteWeight f (p x') =
       ((Module.length ((f.fiber (g (f' x'))).presheaf.stalk (N q))
           ((f.fiber (g (f' x'))).presheaf.stalk (N q))).toNat : ℤ) *
         (Field.finInsepDegree ↥(Y.residueField (f (p x'))) ↥(X.residueField (p x')) : ℤ) := by
@@ -236,11 +236,11 @@ theorem flatQuasiFiniteWeight_of_isPullback {X Y X' Y' : Scheme.{u}} (f : X ⟶ 
     have hy : N q = eqToHom (congrArg (fun u : Y => f.fiber u) hx) (f.asFiber (p x')) := by
       rw [hNdef, hqdef]
       exact Stacks.Chow.restrictedFiberMap_asFiber f f' p g sq.w x'
-    simp only [flatQuasiFiniteWeight]
-    rw [length_quotient_map_maximalIdeal_eq_length_fiberStalk f (p x') hx hy]
+    simp only [Stacks.AlgebraicGeometry.flatQuasiFiniteWeight]
+    rw [Stacks.AlgebraicGeometry.length_quotient_map_maximalIdeal_eq_length_fiberStalk f (p x') hx hy]
   -- Step 4: trade the length of the fibre of `N` against the two inseparable degrees
   have hins := Stacks.Chow.length_fiberStalk_mul_finInsepDegree_of_isPullback f sq x' N hNdef
-  rw [Function.comp_apply, hw', hw, length_stalk_eq_length_stalk_mul_length_fiberStalk N q,
+  rw [Function.comp_apply, hw', hw, Stacks.AlgebraicGeometry.length_stalk_eq_length_stalk_mul_length_fiberStalk N q,
     ENat.toNat_mul]
   push_cast
   rw [mul_assoc]

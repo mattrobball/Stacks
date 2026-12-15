@@ -58,18 +58,18 @@ variable {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i]
 Tag 062R: the relative spectrum of the canonical map `Sym*(𝒞_{Z/X}) ⟶ 𝒞_{Z/X,*}` of graded
 algebras of Tag 0632, whose pullback on functions realizes that map on every homogeneous piece. -/
 def normalConeToNormalBundleConeHom :
-    AbstractCone.Hom (normalConeCone i) (normalBundleVectorBundle i).toAbstractCone :=
+    AlgebraicGeometry.AbstractCone.Hom (normalConeCone i) (normalBundleVectorBundle i).toAbstractCone :=
   haveI : Stacks.RelativeSpec.AlgebraSheaf.IsQuasicoherent
       (Stacks.RelativeSpec.gradedAlgebraSheaf Z (conormalAlgebra i).algebra
         (conormalAlgebra i).mul_comm_int) :=
     isQuasicoherent_conormalAlgebraSheaf i
-  haveI := AbstractCone.isQuasicoherent_gradedAlgebraSheaf_symmetricAlgebra Z
+  haveI := AlgebraicGeometry.AbstractCone.isQuasicoherent_gradedAlgebraSheaf_symmetricAlgebra Z
     (conormalSheafDegreeOne i)
-  GradedAlgebraCone.coneHom Z (Scheme.Modules.symmetricAlgebra_mul_comm Z
+  AlgebraicGeometry.GradedAlgebraCone.coneHom Z (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm Z
       (conormalSheafDegreeOne i)) (conormalAlgebra i).mul_comm_int (conormalSymmetricHom i)
-    (Scheme.Modules.symmetricAlgebraPieceZeroIso Z (conormalSheafDegreeOne i))
-    (AbstractCone.symmetricAlgebraPieceZeroIso_hom_one Z (conormalSheafDegreeOne i))
-    (fun n hn => Scheme.Modules.isZero_symmetricAlgebra_piece Z (conormalSheafDegreeOne i) n hn)
+    (AlgebraicGeometry.Scheme.Modules.symmetricAlgebraPieceZeroIso Z (conormalSheafDegreeOne i))
+    (AlgebraicGeometry.AbstractCone.symmetricAlgebraPieceZeroIso_hom_one Z (conormalSheafDegreeOne i))
+    (fun n hn => AlgebraicGeometry.Scheme.Modules.isZero_symmetricAlgebra_piece Z (conormalSheafDegreeOne i) n hn)
     (conormalPieceZeroIso i) (conormalPieceZeroIso_hom_one i) (conormalAlgebra i).negative_isZero
 
 /-- The morphism of total spaces of the morphism of cones `C_ZX ⟶ N_ZX` is the canonical
@@ -95,7 +95,7 @@ the normal cone `Stacks.Conormal.normalConeCone` to the normal bundle
 @[stacks 0637 "the canonical closed immersion C_ZX → N_ZX of cones over Z"]
 theorem isClosedImmersion_normalConeToNormalBundle_and_coneHom :
     IsClosedImmersion (normalConeToNormalBundle i) ∧
-      ∃ φ : AbstractCone.Hom (normalConeCone i) (normalBundleVectorBundle i).toAbstractCone,
+      ∃ φ : AlgebraicGeometry.AbstractCone.Hom (normalConeCone i) (normalBundleVectorBundle i).toAbstractCone,
         φ.f = normalConeToNormalBundle i ∧ φ.graded = (conormalSymmetricHom i).toHom :=
   ⟨inferInstance, normalConeToNormalBundleConeHom i, normalConeToNormalBundleConeHom_f i,
     normalConeToNormalBundleConeHom_graded i⟩

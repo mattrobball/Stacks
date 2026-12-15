@@ -324,7 +324,7 @@ theorem Situation.laurentDifferential_map {V V' : D.laurentSpectrum.Opens} (g : 
     (D.laurentForms 1).val.map g.op (D.laurentDifferential V b) =
       D.laurentDifferential V' ((D.laurentSpectrum.sheaf.obj.map g.op).hom b) := by
   refine Eq.trans (PresheafOfModules.naturality_apply
-    (Scheme.Modules.exteriorGenerator
+    (AlgebraicGeometry.Scheme.Modules.exteriorGenerator
       (AlgebraicGeometry.Scheme.Hom.relativeDifferentials D.laurentToBase)).val
       g.op _).symm ?_
   exact congrArg _

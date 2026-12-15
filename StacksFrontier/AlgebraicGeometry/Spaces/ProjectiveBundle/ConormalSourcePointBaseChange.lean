@@ -34,21 +34,23 @@ comparison of Stacks 03LU, and by the kernel base-change comparison
 * [Stacks Project, Tag 0B4I](https://stacks.math.columbia.edu/tag/0B4I)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Kernel
 
 variable (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite) (Q : InvertibleQuotient X E)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E)) (Q : InvertibleQuotient X E)
 
 /-- **The kernel factor of the conormal source read at an arbitrary scheme point**:
 `(x^* Ker q)_Zar ⟶ Ker(q_x)`, the Zariski reading of the comparison of kernels followed by the
@@ -99,7 +101,7 @@ theorem kernelPointReadingHom_baseChange {T T' : BigFppfOver B S hS} (x : yoneda
             ((modulePullback B S hS (pointHom x)).obj (kernel Q.q)))
           (isIso_zariskiReadingPullbackHom_app h _ (isQuasicoherentOnSite_pointPullback X
             (kernel Q.q) (isQuasicoherentOnSite_kernel_q X E hE Q) T x))) ≫
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         (kernelPointReadingHom X E hE Q T x) ≫
       (Stacks.Divisors.quotientKernelBaseChange ((BigFppfOver.toScheme B S hS).map h)
         (pointZariskiModule X E T x) (pointZariskiModule X E T' (yoneda.map h ≫ x))
@@ -118,8 +120,8 @@ theorem kernelPointReadingHom_baseChange {T T' : BigFppfOver B S hS} (x : yoneda
         (sectionPointQuotientBaseChangeL X E hE Q x h)
         (sectionPointQuotient_baseChange_q X E hE Q x h)).property))).trans ?_
   refine (congrArg (_ ≫ ·) ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _)
-    (((Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map_comp _ _).symm.trans
-      (congrArg (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+    (((AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map_comp _ _).symm.trans
+      (congrArg (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
         (kernelPointReadingHom_comp_ι X E hE Q T x)))))).trans ?_
   refine (Category.assoc _ _ _).symm.trans ?_
   refine (congrArg (· ≫ (pointZariskiModuleBaseChangeIso X E hE x h).inv)
@@ -133,3 +135,4 @@ end Kernel
 end AlgebraicGeometry.Space
 
 end
+end Stacks

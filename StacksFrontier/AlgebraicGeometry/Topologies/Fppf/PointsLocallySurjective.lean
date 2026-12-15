@@ -51,15 +51,17 @@ need not belong to the site.
 * [Stacks Project, Tag 05VM](https://stacks.math.columbia.edu/tag/05VM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A surjective, flat, locally finitely presented morphism of `S`-schemes induces a locally
 surjective map of the restricted functors of points on a big fppf site of `S`.
@@ -68,9 +70,9 @@ The fibre product of the morphism with a test object of the site need not be an 
 site, so the singleton fppf covering it defines is refined to one of the site's chosen covering
 families. -/
 theorem isLocallySurjective_points_map_of_fppf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U M : Over S} (f : U ⟶ M)
-    [Flat f.left] [LocallyOfFinitePresentation f.left] [Surjective f.left] :
+    [AlgebraicGeometry.Flat f.left] [AlgebraicGeometry.LocallyOfFinitePresentation f.left] [AlgebraicGeometry.Surjective f.left] :
     Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS)
       ((Over.post B.inclusion).op.whiskerLeft (yoneda.map f)) := by
   classical
@@ -93,13 +95,13 @@ theorem isLocallySurjective_points_map_of_fppf
     Over.homMk (pullback.snd f.left s.left) rfl
   let E : PreZeroHypercover.{u + 1} (B.inclusion.obj X.left) :=
     PreZeroHypercover.singleton p₂.left
-  have hPflat : Flat (pullback.snd f.left s.left) := by infer_instance
-  have hPlfp : LocallyOfFinitePresentation (pullback.snd f.left s.left) := by infer_instance
-  have hPsurj : Surjective (pullback.snd f.left s.left) := by infer_instance
-  have hE : E.presieve₀ ∈ Scheme.fppfPrecoverage (B.inclusion.obj X.left) := by
-    change E.presieve₀ ∈ Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)
+  have hPflat : AlgebraicGeometry.Flat (pullback.snd f.left s.left) := by infer_instance
+  have hPlfp : AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd f.left s.left) := by infer_instance
+  have hPsurj : AlgebraicGeometry.Surjective (pullback.snd f.left s.left) := by infer_instance
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage (B.inclusion.obj X.left) := by
+    change E.presieve₀ ∈ AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)
       (B.inclusion.obj X.left)
-    rw [Scheme.presieve₀_mem_precoverage_iff]
+    rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
     refine ⟨?_, ?_⟩
     · intro y
       obtain ⟨x, hx⟩ := hPsurj.surj y
@@ -154,3 +156,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

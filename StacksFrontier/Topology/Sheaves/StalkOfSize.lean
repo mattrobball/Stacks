@@ -31,6 +31,7 @@ space.
   are equal.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
@@ -40,6 +41,7 @@ universe u t
 noncomputable section
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 variable {X : TopCat.{u}}
 
@@ -100,3 +102,4 @@ end TopCat.Presheaf
 end
 
 end
+end Stacks

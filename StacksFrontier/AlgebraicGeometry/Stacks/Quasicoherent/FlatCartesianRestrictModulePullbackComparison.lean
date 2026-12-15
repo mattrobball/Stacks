@@ -50,15 +50,17 @@ flat base change property of **Stacks 0762** read with the pullback of sheaves.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w m
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
-  (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
   {x y : 𝒳} (φ : x ⟶ y)
   (F : PresheafOfModules.{max u m} (ringStructureSheafCore B S hS p hp τ hτ).obj)
@@ -69,7 +71,7 @@ projection `U ×_V T ⟶ T`, a base change of the morphism below `φ`. This is
 `AlgebraicGeometry.Stack.exists_restrictionPushforwardComparison_app_eq` together with that
 flatness. -/
 theorem exists_restrictionPushforwardComparison_app_eq_of_flat
-    (hφ : Flat (B.inclusion.map (p.map φ).left))
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left))
     (T : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y)) :
     ∃ φ' : (etaleIndex B E h S hS p hp x).obj
         ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).obj T) ⟶
@@ -79,7 +81,7 @@ theorem exists_restrictionPushforwardComparison_app_eq_of_flat
         (restrictionPushforwardComparison B E h S hS p hp φ
           (ringStructureSheafCore B S hS p hp τ hτ).obj).app (op T) =
           (ringStructureSheafCore B S hS p hp τ hτ).obj.map φ'.op ∧
-        Flat (B.inclusion.map (p.map φ').left) := by
+        AlgebraicGeometry.Flat (B.inclusion.map (p.map φ').left) := by
   obtain ⟨φ', hfac, hproj⟩ := exists_restrictionComparisonLift B E h S hS p hp φ T
   refine ⟨φ', restrictionPushforwardComparison_app B E h S hS p hp φ F.presheaf T φ' hfac hproj,
     restrictionPushforwardComparison_app B E h S hS p hp φ _ T φ' hfac hproj, ?_⟩
@@ -87,8 +89,8 @@ theorem exists_restrictionPushforwardComparison_app_eq_of_flat
     isEquivalence_overPost B S hS p hp x
   let : (Over.post (X := y) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
     isEquivalence_overPost B S hS p hp y
-  have key : ∀ {X Y Z W : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ W) (c : X ⟶ Z) (d : Z ⟶ W)
-      [IsIso b] [IsIso c], a ≫ b = c ≫ d → Flat d → Flat a := by
+  have key : ∀ {X Y Z W : AlgebraicGeometry.Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ W) (c : X ⟶ Z) (d : Z ⟶ W)
+      [IsIso b] [IsIso c], a ≫ b = c ≫ d → AlgebraicGeometry.Flat d → AlgebraicGeometry.Flat a := by
     intro X Y Z W a b c d _ _ hsq hd
     have ha : a = c ≫ d ≫ inv b := by
       rw [← Category.assoc, ← hsq, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
@@ -96,9 +98,9 @@ theorem exists_restrictionPushforwardComparison_app_eq_of_flat
     infer_instance
   have hpb := (IsPullback.of_hasPullback T.obj.hom
     (smallEtaleBaseMorphism B E h S hS p φ)).map E.inclusion
-  have hfst : Flat (E.inclusion.map (pullback.fst T.obj.hom
+  have hfst : AlgebraicGeometry.Flat (E.inclusion.map (pullback.fst T.obj.hom
       (smallEtaleBaseMorphism B E h S hS p φ))) :=
-    MorphismProperty.of_isPullback (P := @Flat) hpb.flip hφ
+    MorphismProperty.of_isPullback (P := @AlgebraicGeometry.Flat) hpb.flip hφ
   have hiso : ∀ (z : 𝒳) [(Over.post (X := z) (p ⋙ Over.forget (B.obj hS))).IsEquivalence]
       (A : Over ((p ⋙ Over.forget (B.obj hS)).obj z)),
       IsIso (B.inclusion.map ((Over.post (X := z) (p ⋙ Over.forget (B.obj hS))
@@ -112,9 +114,9 @@ morphism of schemes. -/
 theorem flat_etaleIndex_map_comp
     {T T' : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)}
     (a : T ⟶ T') {z : 𝒳} (ψ : (etaleIndex B E h S hS p hp x).obj T' ⟶ z)
-    (hψ : Flat (B.inclusion.map (p.map ψ).left)) :
-    Flat (B.inclusion.map (p.map ((etaleIndex B E h S hS p hp x).map a ≫ ψ)).left) := by
-  have : Etale (B.inclusion.map (p.map ((etaleIndex B E h S hS p hp x).map a)).left) :=
+    (hψ : AlgebraicGeometry.Flat (B.inclusion.map (p.map ψ).left)) :
+    AlgebraicGeometry.Flat (B.inclusion.map (p.map ((etaleIndex B E h S hS p hp x).map a ≫ ψ)).left) := by
+  have : AlgebraicGeometry.Etale (B.inclusion.map (p.map ((etaleIndex B E h S hS p hp x).map a)).left) :=
     etale_etaleIndex_map B E h S hS p hp x a
   rw [Functor.map_comp, Over.comp_left, Functor.map_comp]
   infer_instance
@@ -125,7 +127,7 @@ private theorem bijective_restrictionBaseChange_etaleIndex_map_comp
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
             (R := (structureSheaf B S hS p hp τ hτ).obj)
             (commRestrictModule B S hS p hp τ hτ F) e.op))
@@ -139,7 +141,7 @@ private theorem bijective_restrictionBaseChange_etaleIndex_map_comp
     (φ' : (etaleIndex B E h S hS p hp x).obj
         ((smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ)).obj T) ⟶
         (etaleIndex B E h S hS p hp y).obj T)
-    (hφ' : Flat (B.inclusion.map (p.map φ').left)) :
+    (hφ' : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ').left)) :
     Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
       (R := (structureSheaf B S hS p hp τ hτ).obj)
       (commRestrictModule B S hS p hp τ hτ F)
@@ -157,11 +159,11 @@ theorem exists_restrictModulePullbackComparisonUnivLE_app_eq_of_flatCartesian
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
             (R := (structureSheaf B S hS p hp τ hτ).obj)
             (commRestrictModule B S hS p hp τ hτ F) e.op))
-    (hφ : Flat (B.inclusion.map (p.map φ).left))
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left))
     (T : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))
     (hT : _root_.AlgebraicGeometry.IsAffine
       ((SmallEtale.toScheme E (p.obj y).left.obj (contains_base B E h S hS p y)).obj T))
@@ -186,11 +188,11 @@ theorem eq_zero_of_mem_pullbackUnitSpan_of_flatCartesian
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
             (R := (structureSheaf B S hS p hp τ hτ).obj)
             (commRestrictModule B S hS p hp τ hτ F) e.op))
-    (hφ : Flat (B.inclusion.map (p.map φ).left))
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left))
     (T : SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y))
     (hT : _root_.AlgebraicGeometry.IsAffine
       ((SmallEtale.toScheme E (p.obj y).left.obj (contains_base B E h S hS p y)).obj T))
@@ -220,11 +222,11 @@ theorem isLocallyInjective_restrictModulePullbackComparisonUnivLE_of_flatCartesi
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
             (R := (structureSheaf B S hS p hp τ hτ).obj)
             (commRestrictModule B S hS p hp τ hτ F) e.op))
-    (hφ : Flat (B.inclusion.map (p.map φ).left)) :
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left)) :
     Presheaf.IsLocallyInjective
       (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
       ((PresheafOfModules.toPresheaf _).map
@@ -272,11 +274,11 @@ theorem isLocallySurjective_restrictModulePullbackComparisonUnivLE_of_flatCartes
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
             (R := (structureSheaf B S hS p hp τ hτ).obj)
             (commRestrictModule B S hS p hp τ hτ F) e.op))
-    (hφ : Flat (B.inclusion.map (p.map φ).left)) :
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left)) :
     Presheaf.IsLocallySurjective
       (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
       ((PresheafOfModules.toPresheaf _).map
@@ -312,11 +314,11 @@ theorem isLocallyBijectiveRestrictModulePullbackComparisonUnivLE_of_flatCartesia
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, m}
             (R := (structureSheaf B S hS p hp τ hτ).obj)
             (commRestrictModule B S hS p hp τ hτ F) e.op))
-    (hφ : Flat (B.inclusion.map (p.map φ).left)) :
+    (hφ : AlgebraicGeometry.Flat (B.inclusion.map (p.map φ).left)) :
     IsLocallyBijectiveRestrictModulePullbackComparisonUnivLE B E h S hS p hp τ hτ φ F :=
   ⟨isLocallyInjective_restrictModulePullbackComparisonUnivLE_of_flatCartesian
       B E h S hS p hp τ hτ φ F hcart hφ,
@@ -342,7 +344,7 @@ theorem isLocallyQuasicoherent_of_bijective_restrictionBaseChange_of_flat
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
             (R := (structureSheaf B S hS p hp (etaleTopology B)
               (etaleTopology_le_topology B)).obj)
@@ -355,7 +357,7 @@ theorem isLocallyQuasicoherent_of_bijective_restrictionBaseChange_of_flat
   have hEt : IsEtaleCartesian B S hS p
       ((PresheafOfModules.pushforward₀ (AffineCategory.inclusion B S hS p) _).obj G.val) := by
     intro y y' f hf
-    have hf' : Etale (B.inclusion.map (p.map f.hom).left) := hf
+    have hf' : AlgebraicGeometry.Etale (B.inclusion.map (p.map f.hom).left) := hf
     exact (ConcreteCategory.isIso_iff_bijective
       (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
         (R := (structureSheaf B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)).obj)
@@ -379,7 +381,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_bijective_restrictionBa
     (hcart : ∀ ⦃x₁ x₂ : 𝒳⦄ (e : x₁ ⟶ x₂),
       _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₁)) →
         _root_.AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj x₂)) →
-          Flat (B.inclusion.map (p.map e).left) →
+          AlgebraicGeometry.Flat (B.inclusion.map (p.map e).left) →
           Function.Bijective (Stacks.PresheafOfModules.restrictionBaseChange.{v, w, u, u}
             (R := (structureSheaf B S hS p hp (etaleTopology B)
               (etaleTopology_le_topology B)).obj)
@@ -394,3 +396,4 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_bijective_restrictionBa
 end Assembly
 
 end AlgebraicGeometry.Stack
+end Stacks

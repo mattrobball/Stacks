@@ -19,20 +19,22 @@ geometric point (Stacks 05VU (2)) and `ℱ` an `𝒪_Y`-module. Then
   complex `𝒢^•` of modules flat over `Y` vanishing below `a`, `𝒢^• ⊗^L Lf^*ℱ ∈ D^{≥ a}`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- **`𝒢 ⊗^L Lf^*ℱ ≅ (𝒢 ⊗ f^*ℱ)[0]` for `𝒢` flat over `Y`.** -/
@@ -83,3 +85,4 @@ theorem isGE_smallEtaleDerivedTensor_pullback_of_isFlatOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

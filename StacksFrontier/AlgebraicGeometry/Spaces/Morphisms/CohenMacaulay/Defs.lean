@@ -23,19 +23,21 @@ this holds at every point of its source.
 * [Stacks Project, Tag 0E0V](https://stacks.math.columbia.edu/tag/0E0V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of algebraic spaces over `S` is *Cohen–Macaulay at* a point `x` of its source
 when it is flat at `x` and the local ring of its fibre is Noetherian and Cohen–Macaulay in every
 pointed étale scheme chart at `x`. -/
 @[stacks 0E0V "part (1): at a point"]
-abbrev IsCohenMacaulayAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsCohenMacaulayAt (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (x : points B S hS X) : Prop :=
   IsFlatAt B S hS f x ∧
     HoldsOnEveryEtaleChartAtPoint B S hS (@HasCohenMacaulayFiberLocalRing.{u}) f x
@@ -43,10 +45,11 @@ abbrev IsCohenMacaulayAt (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains
 /-- A morphism of algebraic spaces over `S` is *Cohen–Macaulay* when it is Cohen–Macaulay at
 every point of its source. -/
 @[stacks 0E0V "part (2): morphism"]
-abbrev IsCohenMacaulay (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev IsCohenMacaulay (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ x : points B S hS X, IsCohenMacaulayAt B S hS f x
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -28,9 +28,10 @@ exactly when `φ` is an isomorphism on cohomology in degrees `≤ n` and injecti
 * `StacksDraft.Perfect.exists_away_isIso_homologyMap_of_fibre`: the spreading out.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u
 
@@ -680,3 +681,4 @@ end Elementwise
 end StacksDraft.Perfect
 
 end
+end Stacks

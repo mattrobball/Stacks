@@ -44,14 +44,16 @@ is recorded too.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.SliceTopos
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe u
 
-variable {C : Type u} [SmallCategory C] {D : Type u} [SmallCategory D]
-  (J : GrothendieckTopology C) (K : GrothendieckTopology D) (u : C ⥤ D) (V : C)
+variable {C : Type u} [CategoryTheory.SmallCategory C] {D : Type u} [CategoryTheory.SmallCategory D]
+  (J : CategoryTheory.GrothendieckTopology C) (K : CategoryTheory.GrothendieckTopology D) (u : C ⥤ D) (V : C)
 
 noncomputable section
 
@@ -61,15 +63,15 @@ noncomputable section
 clause (b) of Stacks 03CF transported along the identifications of Stacks 03CE of the inverse
 image of `Over.star` with restriction along `Over.forget`. -/
 def sheafPullbackStarCompOverPostIso [HasBinaryProducts C] [HasBinaryProducts D]
-    [u.IsContinuous J K] [(Over.post (X := V) u).IsContinuous (J.over V) (K.over (u.obj V))]
-    (hu : u.IsMorphismOfSites J K) :
-    (Over.star V).sheafPullback (Type u) J (J.over V) ⋙
-        (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
+    [u.IsContinuous J K] [(CategoryTheory.Over.post (X := V) u).IsContinuous (J.over V) (K.over (u.obj V))]
+    (hu : (Functor.IsMorphismOfSites u J K)) :
+    (CategoryTheory.Over.star V).sheafPullback (Type u) J (J.over V) ⋙
+        (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
       u.sheafPullback (Type u) J K ⋙
-        (Over.star (u.obj V)).sheafPullback (Type u) K (K.over (u.obj V)) :=
-  Functor.isoWhiskerRight (StacksLocalizationProducts.sheafPullbackStarIso J V) _ ≪≫
+        (CategoryTheory.Over.star (u.obj V)).sheafPullback (Type u) K (K.over (u.obj V)) :=
+  CategoryTheory.Functor.isoWhiskerRight (StacksLocalizationProducts.sheafPullbackStarIso J V) _ ≪≫
     overPullbackCompSheafPullbackOverPostIso J K u V hu ≪≫
-    Functor.isoWhiskerLeft _ (StacksLocalizationProducts.sheafPullbackStarIso K (u.obj V)).symm
+    CategoryTheory.Functor.isoWhiskerLeft _ (StacksLocalizationProducts.sheafPullbackStarIso K (u.obj V)).symm
 
 /-- **Stacks 03EF.** Let `u : C ⥤ D` be a continuous, left exact functor between small sites
 `(C, J)` and `(D, K)` with all finite limits, let `V : C` and `U = u.obj V`. Then:
@@ -95,33 +97,33 @@ def sheafPullbackStarCompOverPostIso [HasBinaryProducts C] [HasBinaryProducts D]
   `f'_* j_U⁻¹ = j_V⁻¹ f_*`."]
 theorem localizationDiagram [HasFiniteLimits C] [HasFiniteLimits D] [u.IsContinuous J K]
     [PreservesFiniteLimits u] :
-    u.IsMorphismOfSites J K ∧
-      (Over.post (X := V) u).IsMorphismOfSites (J.over V) (K.over (u.obj V)) ∧
-      (Over.star V).IsMorphismOfSites J (J.over V) ∧
-      (Over.star (u.obj V)).IsMorphismOfSites K (K.over (u.obj V)) ∧
-      Nonempty (Over.star V ⋙ Over.post (X := V) u ≅ u ⋙ Over.star (u.obj V)) ∧
-      Nonempty ((Over.star V).sheafPullback (Type u) J (J.over V) ≅
+    (Functor.IsMorphismOfSites u J K) ∧
+      (Functor.IsMorphismOfSites (CategoryTheory.Over.post (X := V) u) (J.over V) (K.over (u.obj V))) ∧
+      (Functor.IsMorphismOfSites (CategoryTheory.Over.star V) J (J.over V)) ∧
+      (Functor.IsMorphismOfSites (CategoryTheory.Over.star (u.obj V)) K (K.over (u.obj V))) ∧
+      Nonempty (CategoryTheory.Over.star V ⋙ CategoryTheory.Over.post (X := V) u ≅ u ⋙ CategoryTheory.Over.star (u.obj V)) ∧
+      Nonempty ((CategoryTheory.Over.star V).sheafPullback (Type u) J (J.over V) ≅
         J.overPullback (Type u) V) ∧
-      Nonempty ((Over.forget V).sheafPushforwardCocontinuous (Type u) (J.over V) J ≅
-        (Over.star V).sheafPushforwardContinuous (Type u) J (J.over V)) ∧
-      Nonempty ((Over.star (u.obj V)).sheafPullback (Type u) K (K.over (u.obj V)) ≅
+      Nonempty ((CategoryTheory.Over.forget V).sheafPushforwardCocontinuous (Type u) (J.over V) J ≅
+        (CategoryTheory.Over.star V).sheafPushforwardContinuous (Type u) J (J.over V)) ∧
+      Nonempty ((CategoryTheory.Over.star (u.obj V)).sheafPullback (Type u) K (K.over (u.obj V)) ≅
         K.overPullback (Type u) (u.obj V)) ∧
-      Nonempty ((Over.forget (u.obj V)).sheafPushforwardCocontinuous (Type u)
+      Nonempty ((CategoryTheory.Over.forget (u.obj V)).sheafPushforwardCocontinuous (Type u)
           (K.over (u.obj V)) K ≅
-        (Over.star (u.obj V)).sheafPushforwardContinuous (Type u) K (K.over (u.obj V))) ∧
+        (CategoryTheory.Over.star (u.obj V)).sheafPushforwardContinuous (Type u) K (K.over (u.obj V))) ∧
       Nonempty (J.overPullback (Type u) V ⋙
-          (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
+          (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
         u.sheafPullback (Type u) J K ⋙ K.overPullback (Type u) (u.obj V)) ∧
-      Nonempty ((Over.star V).sheafPullback (Type u) J (J.over V) ⋙
-          (Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
+      Nonempty ((CategoryTheory.Over.star V).sheafPullback (Type u) J (J.over V) ⋙
+          (CategoryTheory.Over.post (X := V) u).sheafPullback (Type u) (J.over V) (K.over (u.obj V)) ≅
         u.sheafPullback (Type u) J K ⋙
-          (Over.star (u.obj V)).sheafPullback (Type u) K (K.over (u.obj V))) ∧
-      (Over.forget (u.obj V)).sheafPushforwardContinuous (Type u) (K.over (u.obj V)) K ⋙
-          (Over.post (X := V) u).sheafPushforwardContinuous (Type u) (J.over V)
+          (CategoryTheory.Over.star (u.obj V)).sheafPullback (Type u) K (K.over (u.obj V))) ∧
+      (CategoryTheory.Over.forget (u.obj V)).sheafPushforwardContinuous (Type u) (K.over (u.obj V)) K ⋙
+          (CategoryTheory.Over.post (X := V) u).sheafPushforwardContinuous (Type u) (J.over V)
             (K.over (u.obj V)) =
         u.sheafPushforwardContinuous (Type u) J K ⋙
-          (Over.forget V).sheafPushforwardContinuous (Type u) (J.over V) J := by
-  have hu : u.IsMorphismOfSites J K := Functor.isMorphismOfSites_of_preservesFiniteLimits u J K
+          (CategoryTheory.Over.forget V).sheafPushforwardContinuous (Type u) (J.over V) J := by
+  have hu : (Functor.IsMorphismOfSites u J K) := Functor.isMorphismOfSites_of_preservesFiniteLimits u J K
   exact ⟨hu, Functor.isMorphismOfSites_overPost J K u V,
     StacksLocalizationProducts.isMorphismOfSites_star J V,
     StacksLocalizationProducts.isMorphismOfSites_star K (u.obj V),
@@ -137,3 +139,4 @@ theorem localizationDiagram [HasFiniteLimits C] [HasFiniteLimits D] [u.IsContinu
 end
 
 end CategoryTheory.SliceTopos
+end Stacks

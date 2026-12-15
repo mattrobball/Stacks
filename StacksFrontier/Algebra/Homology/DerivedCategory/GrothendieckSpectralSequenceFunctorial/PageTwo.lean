@@ -279,7 +279,7 @@ private noncomputable def shiftedRightDerivedIso
     (F : A ⥤ B) [F.Additive] (p q : ℤ) :
     DerivedCategory.Plus.singleFunctor A q ⋙ F.rightDerivedFunctorPlus ⋙
         DerivedCategory.Plus.homologyFunctor B (p + q) ≅
-      F.rightDerivedPlus p := by
+      (CategoryTheory.Functor.rightDerivedPlus F p) := by
   let RF := F.rightDerivedFunctorPlus
   let α := F.rightDerivedFunctorPlusUnith
   let W := HomotopyCategory.Plus.quasiIso A
@@ -309,7 +309,7 @@ private noncomputable def shiftedRightDerivedIso
       Functor.associator ι shD Hord ≪≫
       Functor.isoWhiskerLeft ι eHOrd
   change DerivedCategory.Plus.singleFunctor A q ⋙ RF ⋙ H ≅ _
-  dsimp [Functor.rightDerivedPlus, RF, H, S₀]
+  dsimp [CategoryTheory.Functor.rightDerivedPlus, RF, H, S₀]
   exact
     Functor.isoWhiskerRight eS (RF ⋙ H) ≪≫
       Functor.isoWhiskerRight (Functor.associator S₀ shA RF) H ≪≫
@@ -359,8 +359,8 @@ private noncomputable def pageTwoChainIso
     Functor.isoWhiskerLeft Sl (Functor.associator Hq Sg W) ≪≫
     (Functor.associator Sl Hq (Sg ⋙ W)).symm ≪≫
     Functor.isoWhiskerLeft (Sl ⋙ Hq) (shiftedRightDerivedIso G (p : ℤ) q) ≪≫
-    Functor.isoWhiskerRight (truncationSliceHomologyIso F q) (G.rightDerivedPlus (p : ℤ)) ≪≫
-    Functor.associator RF Hq (G.rightDerivedPlus (p : ℤ)) ≪≫
+    Functor.isoWhiskerRight (truncationSliceHomologyIso F q) ((CategoryTheory.Functor.rightDerivedPlus G (p : ℤ))) ≪≫
+    Functor.associator RF Hq ((CategoryTheory.Functor.rightDerivedPlus G (p : ℤ))) ≪≫
     Functor.isoWhiskerLeft (RF ⋙ Hq) (derivedPlusToStandard G p)
 
 /-- The second page of the Grothendieck spectral sequence for bounded below complexes. -/
@@ -390,7 +390,7 @@ private noncomputable def pageTwoChainIso
         SpectralSequence.pageFunctor _ _ 2 2 ⋙ HomologicalComplex.eval _ _ (p, q) ≅
       F.rightDerived q ⋙ G.rightDerived p := by
   have e₄a : DerivedCategory.Plus.singleFunctor A 0 ⋙ F.rightDerivedFunctorPlus ⋙
-      DerivedCategory.Plus.homologyFunctor B (q : ℤ) ≅ F.rightDerivedPlus (q : ℤ) := by
+      DerivedCategory.Plus.homologyFunctor B (q : ℤ) ≅ (CategoryTheory.Functor.rightDerivedPlus F (q : ℤ)) := by
     simpa only [add_zero] using shiftedRightDerivedIso F (q : ℤ) 0
   have e₀ : ((spectralObjectInFunctorCategory (DerivedCategory.Plus.singleFunctor A 0 ⋙
         derivedTruncationSpectralObjectFunctor F G)).H ((p : ℤ) + (q : ℤ))).obj

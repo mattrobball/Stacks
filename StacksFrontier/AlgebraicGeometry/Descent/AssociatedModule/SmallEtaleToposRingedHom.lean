@@ -36,16 +36,18 @@ the identity on sections.
 * [Stacks Project, Tag 08H7](https://stacks.math.columbia.edu/tag/08H7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The direct image of sheaves of commutative rings along the morphism of topoi of `ε` is
 restriction along the inclusion of the small Zariski site of `S`.**  The comparison is the
@@ -76,7 +78,7 @@ the structure map is `AlgebraicGeometry.SmallEtale.commRingStructureMap`, read t
 identification of the abstract direct image of sheaves of commutative rings with restriction
 along the inclusion of the small Zariski site of `S`. -/
 public noncomputable def toZariskiAbstractRingedToposHom :
-    AlgebraicGeometry.RingedToposHom (ringedTopos B S hS) S.zariskiRingedTopos where
+    AlgebraicGeometry.RingedToposHom (ringedTopos B S hS) (AlgebraicGeometry.Scheme.zariskiRingedTopos S) where
   toToposHom := toZariskiMorphismOfTopoi B S hS
   fSharp := commRingStructureMap B S hS ≫ (pushforwardStructureIso B S hS).inv
 
@@ -145,19 +147,20 @@ adjunction of the morphism of topoi, the other along Mathlib's sheaf-pullback ad
 `invCommRingIso` is exactly the comparison of the two left adjoints. -/
 public theorem toZariskiAbstractRingedToposHom_fSharpInverseImage :
     (toZariskiAbstractRingedToposHom B S hS).fSharpInverseImage =
-      (invCommRingIso B S hS).hom.app S.zariskiCommRingSheaf ≫
+      (invCommRingIso B S hS).hom.app (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) ≫
         inverseImageStructureMap B S hS := by
   have h := homEquiv_symm_comp_leftAdjointUniq
     ((commRingImageAdjunction.{u, u, u, u + 1, u, u} (toposHom B S hS)).ofNatIsoRight
       (pushCommRingIso B S hS))
-    (inverseImageCommRingAdjunction B S hS) S.zariskiCommRingSheaf
+    (inverseImageCommRingAdjunction B S hS) (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S)
     (commRingStructureSheaf B S hS) (commRingStructureMap B S hS)
   have h2 := homEquiv_symm_ofNatIsoRight
     (commRingImageAdjunction.{u, u, u, u + 1, u, u} (toposHom B S hS))
-    (pushCommRingIso B S hS) S.zariskiCommRingSheaf (commRingStructureSheaf B S hS)
+    (pushCommRingIso B S hS) (AlgebraicGeometry.Scheme.zariskiCommRingSheaf S) (commRingStructureSheaf B S hS)
     (commRingStructureMap B S hS)
   exact h2.symm.trans h
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -26,15 +26,17 @@ scheme is an effective Cartier divisor `D` ([Stacks, Tag 02OR] (4)) and `𝒪_X(
 * [Stacks Project, Tag 01X0](https://stacks.math.columbia.edu/tag/01X0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
 
 /-- **An invertible module with a global section not vanishing at some point is the sheaf of an
 effective Cartier divisor** on an integral scheme: the section is nonzero, hence a regular section,
@@ -64,3 +66,4 @@ theorem exists_isEffectiveCartierDivisor_iso_of_mem_nonvanishingLocus (L : X.Mod
 end AlgebraicGeometry
 
 end
+end Stacks

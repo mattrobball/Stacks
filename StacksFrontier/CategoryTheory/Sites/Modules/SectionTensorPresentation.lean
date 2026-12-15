@@ -251,7 +251,7 @@ and registered, as
 `AlgebraicGeometry.Space.CohomologyVanishingSituation.isIso_unit_tensorSheaf` and
 `AlgebraicGeometry.Space.CohomologyVanishingSituation.globalSectionsTensorLinearEquiv`. -/
 theorem isQuasicoherentOnSite_sectionTensor (M : ModuleCat.{max u r} (GlobalFunctionRing O)) :
-    ((sectionTensorSheafFunctor.{u, v, max u r, u} O).obj M).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite ((sectionTensorSheafFunctor.{u, v, max u r, u} O).obj M)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation (sectionTensorPresentation O M)
 
 end Presentation

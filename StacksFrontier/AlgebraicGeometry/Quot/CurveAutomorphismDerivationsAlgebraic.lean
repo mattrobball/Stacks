@@ -27,19 +27,21 @@ Unregistered: the hypothesis `h` is Stacks 0D5A, which is not proved here.
 * [Stacks Project, Tag 0DSQ](https://stacks.math.columbia.edu/tag/0DSQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.curvesSmall
+open scoped _root_.AlgebraicGeometry
 
 open Deformation Deformation.Examples
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
-variable {k : Type u} [Field k] (X : Over (Spec (.of k))) [IsProper X.hom]
-  (hk : B.Contains (Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
+variable {k : Type u} [Field k] (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
+  (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (hdim : topologicalKrullDim X.left ≤ 1)
 
 /-- **`Aut(X)` is separated over `k`.** For a proper scheme `X` of dimension at most one over a
 field `k`, the automorphism functor `Isom(X, X)` of the point of `Curves` classifying `X` is
@@ -47,7 +49,7 @@ separated over `Spec k`: the isomorphism spaces of the small model of `Curves` a
 (`AlgebraicGeometry.curvesSmall.isSeparated_relocalizeToYoneda_isomSpace`, Stacks 0DPN and
 0DPP). -/
 theorem isSeparatedOver_autIsomSpace :
-    Space.IsSeparatedOver B (Spec (.of k)) hk (autIsomSpace (hZ := hZ) X hk hdim) :=
+    Space.IsSeparatedOver B (AlgebraicGeometry.Spec (.of k)) hk (autIsomSpace (hZ := hZ) X hk hdim) :=
   isSeparatedOver_autIsomSpace_of X hk hdim
     (fun y₁ y₂ => isSeparated_relocalizeToYoneda_isomSpace y₁ y₂)
 
@@ -67,7 +69,7 @@ theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations_of_curvesAlgebraic
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ (curveFieldPoint X hk hdim h))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim h)) ∧
-          Space.dimension B (Spec (.of k)) hk
+          Space.dimension B (AlgebraicGeometry.Spec (.of k)) hk
             (Stack.automorphismGroupSpaceOverField B integerBase hZ _ (curveFieldPoint X hk hdim h))
             (Stack.isAlgebraicSpace_automorphismGroupSpaceOverField B integerBase hZ _
               (curveFieldPoint X hk hdim h)) = 0,
@@ -80,3 +82,4 @@ theorem tfae_dmLocus_curveFieldPoint_subsingleton_derivations_of_curvesAlgebraic
 end AlgebraicGeometry.curvesSmall
 
 end
+end Stacks

@@ -46,11 +46,13 @@ is one step inside its proof.
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v w
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] {A' : Type w} [CommRing A']
   {n : ℕ} (P : Fin n → MvPolynomial (Fin n) R) (φ : R →+* A) (g : A →+* A')
@@ -130,3 +132,4 @@ theorem homOverMapCoeffEquiv_apply_X
 end MvPolynomial
 
 end
+end Stacks

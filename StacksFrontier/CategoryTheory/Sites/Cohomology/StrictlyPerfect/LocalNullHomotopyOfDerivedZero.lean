@@ -28,9 +28,10 @@ acyclic; Stacks 08FP (1) then makes that factor locally null-homotopic.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 universe u d
 
@@ -123,3 +124,4 @@ theorem exists_coveringSieve_homotopy_zero_of_derived_zero
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -22,17 +22,17 @@ complexes.
   isomorphisms out of which the derived pullback-stalk comparison is built.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.additive_representedStalkFunctor
-attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] Stacks.AlgebraicGeometry.Space.additive_representedStalkFunctor
+attribute [local instance 10000] Stacks.AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
-  AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_representedStalkFunctor
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
-attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedStalkFunctor
-attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
-attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+  Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteColimits_representedStalkFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
+attribute [local instance] Stacks.AlgebraicGeometry.Space.preservesFiniteLimits_representedStalkFunctor
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pullbackModules_smallEtaleRingedToposHom_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -49,20 +49,20 @@ namespace CochainComplex.DerivedExtensionScalars
 variable {A B C A' : Type u} [CommRing A] [CommRing B] [CommRing C] [CommRing A']
 
 /-- **Two composites of derived extension of scalars around a square of rings, on complexes.** -/
-theorem totalDerivedExtensionScalarsComp_square_comparison (a : A →+* B) (c : B →+* C)
+theorem _root_.Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp_square_comparison (a : A →+* B) (c : B →+* C)
     (ρ : A →+* A') (d : A' →+* C) (h : c.comp a = d.comp ρ)
     (M : CochainComplex (ModuleCat.{u} A) ℤ) :
-    (totalDerivedExtensionScalarsComp.{u, u} a c).hom.app (DerivedCategory.Q.obj M) ≫
+    (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u} a c).hom.app (DerivedCategory.Q.obj M) ≫
       eqToHom (congrArg (fun φ : A →+* C =>
-        (totalDerivedExtensionScalars.{u, u, u} φ).functor.obj (DerivedCategory.Q.obj M)) h) ≫
-      (totalDerivedExtensionScalarsComp.{u, u} ρ d).inv.app (DerivedCategory.Q.obj M) ≫
-      (totalDerivedExtensionScalars.{u, u, u} d).functor.map
-        ((totalDerivedExtensionScalars.{u, u, u} ρ).comparison.app M) ≫
-      (totalDerivedExtensionScalars.{u, u, u} d).comparison.app
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} φ).functor.obj (DerivedCategory.Q.obj M)) h) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u} ρ d).inv.app (DerivedCategory.Q.obj M) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} d).functor.map
+        ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} ρ).comparison.app M) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} d).comparison.app
         (((ModuleCat.extendScalars.{u, u, u} ρ).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) =
-    (totalDerivedExtensionScalars.{u, u, u} c).functor.map
-        ((totalDerivedExtensionScalars.{u, u, u} a).comparison.app M) ≫
-      (totalDerivedExtensionScalars.{u, u, u} c).comparison.app
+    (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} c).functor.map
+        ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} a).comparison.app M) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} c).comparison.app
         (((ModuleCat.extendScalars.{u, u, u} a).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
       DerivedCategory.Q.map ((NatTrans.mapHomologicalComplex
           (ModuleCat.extendScalarsComp a c).inv (ComplexShape.up ℤ)).app M ≫
@@ -71,12 +71,12 @@ theorem totalDerivedExtensionScalarsComp_square_comparison (a : A →+* B) (c : 
             (ComplexShape.up ℤ)).obj M) h) ≫
         (NatTrans.mapHomologicalComplex
           (ModuleCat.extendScalarsComp ρ d).hom (ComplexShape.up ℤ)).app M) := by
-  have hP := totalDerivedExtensionScalarsComp_comparison ρ d M
-  have hU := totalDerivedExtensionScalarsComp_comparison a c M
-  have k1 := (Iso.inv_comp_eq ((totalDerivedExtensionScalarsComp.{u, u} ρ d).app
-    (DerivedCategory.Q.obj M))).2 (((Iso.comp_inv_eq ((extensionOfScalarsComplexComp ρ d).app M)).1
+  have hP := Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp_comparison ρ d M
+  have hU := Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp_comparison a c M
+  have k1 := (Iso.inv_comp_eq ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u} ρ d).app
+    (DerivedCategory.Q.obj M))).2 (((Iso.comp_inv_eq ((Stacks.CochainComplex.DerivedExtensionScalars.extensionOfScalarsComplexComp ρ d).app M)).1
       ((Category.assoc _ _ _).trans hP)).trans (Category.assoc _ _ _))
-  have k2 := totalDerivedExtensionScalars_eqToHom_comp_comparison h M
+  have k2 := Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars_eqToHom_comp_comparison h M
   refine (congrArg (fun t => _ ≫ _ ≫ t) k1).trans ?_
   refine (congrArg (fun t => _ ≫ t) (Category.assoc _ _ _).symm).trans ?_
   refine (congrArg (fun t => _ ≫ t ≫ _) k2).trans ?_
@@ -241,437 +241,437 @@ namespace AlgebraicGeometry.Space
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X' X : AlgebraicSpaces B S hS}
-  (g : X' ⟶ X) (x' : GeometricPoint B S hS X'.obj)
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X' X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
+  (g : X' ⟶ X) (x' : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X'.obj)
 
 /-- The value of `AlgebraicGeometry.Space.derivedExtensionGeometricStalkComplexIso` at a
 complex. -/
-theorem derivedExtensionGeometricStalkComplexIso_hom_app
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    (derivedExtensionGeometricStalkComplexIso g x').hom.app P =
-      (geometricStalkDerivedExtension g x').functor.map
-          ((geometricDerivedStalk B S hS (geometricPointMap g.hom x')).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedExtensionGeometricStalkComplexIso_hom_app
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.derivedExtensionGeometricStalkComplexIso g x').hom.app P =
+      (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension g x').functor.map
+          ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x')).map
             ((DerivedCategory.quotientCompQhIso
-              (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))).hom.app P)) ≫
-        (geometricStalkDerivedExtension g x').functor.map
+              (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X))).hom.app P)) ≫
+        (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension g x').functor.map
           ((Stacks.sheafModuleFiberOfCommRing
-            (etaleSitePoint B S hS X.obj (geometricPointMap g.hom x') X.property)
-            (smallEtaleRingedTopos B S hS X).O).mapDerivedCategoryFactors.hom.app P) :=
+            (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x') X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).mapDerivedCategoryFactors.hom.app P) :=
   Stacks.Generic.isoWhiskerRight_trans_isoWhiskerRight_hom_app _ _ _ _ P
 
-private theorem eGSCI_eq : extensionGeometricStalkComplexIso g x' =
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eGSCI_eq : Stacks.AlgebraicGeometry.Space.extensionGeometricStalkComplexIso g x' =
     eqToIso (congrArg (fun φ => (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS X.obj (geometricPointMap g.hom x') X.property)
-        (smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x') X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           (ModuleCat.extendScalars φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q)
-        (stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x')) ≪≫
-    (Functor.isoWhiskerRight (pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x')) ≪≫
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ))
-      (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X'.obj x' X'.property)
-        (smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
+      (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X'.obj x' X'.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)) (Functor.isoWhiskerRight (DerivedCategory.quotientCompQhIso _).symm
-        (geometricDerivedStalk B S hS x')) ≪≫
+        (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')) ≪≫
     Functor.isoWhiskerRight
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
-        (ComplexShape.up ℤ)).symm (DerivedCategory.Qh ⋙ geometricDerivedStalk B S hS x')) := rfl
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
+        (ComplexShape.up ℤ)).symm (DerivedCategory.Qh ⋙ Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')) := rfl
 
-private theorem eGSCI_trans_app (P : CochainComplex (SheafOfModules.{u}
-    (ringedToposStructureRingSheaf B S hS X)) ℤ) :
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eGSCI_trans_app (P : CochainComplex (SheafOfModules.{u}
+    (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
     (eqToIso (congrArg (fun φ => (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS X.obj (geometricPointMap g.hom x') X.property)
-        (smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x') X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           (ModuleCat.extendScalars φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q)
-        (stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x')) ≪≫
-          (Functor.isoWhiskerRight (pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x')) ≪≫
+          (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ))
-      (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X'.obj x' X'.property)
-        (smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
+      (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X'.obj x' X'.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)) (Functor.isoWhiskerRight (DerivedCategory.quotientCompQhIso _).symm
-        (geometricDerivedStalk B S hS x')) ≪≫
+        (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')) ≪≫
     Functor.isoWhiskerRight
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
         (ComplexShape.up ℤ)).symm (DerivedCategory.Qh ⋙
-          geometricDerivedStalk B S hS x'))).hom.app P =
+          Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x'))).hom.app P =
           (eqToIso (congrArg (fun φ => (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS X.obj (geometricPointMap g.hom x') X.property)
-        (smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x') X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           (ModuleCat.extendScalars φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q)
-        (stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x'))).hom.app P ≫
-          (Functor.isoWhiskerRight (pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x'))).hom.app P ≫
+          (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ))
-      (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X'.obj x' X'.property)
-        (smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
+      (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X'.obj x' X'.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)) (Functor.isoWhiskerRight (DerivedCategory.quotientCompQhIso _).symm
-        (geometricDerivedStalk B S hS x')) ≪≫
+        (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')) ≪≫
     Functor.isoWhiskerRight
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
         (ComplexShape.up ℤ)).symm (DerivedCategory.Qh ⋙
-          geometricDerivedStalk B S hS x')).hom.app P := rfl
+          Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')).hom.app P := rfl
 
-private theorem eGSCI_tail_app (P : CochainComplex (SheafOfModules.{u}
-    (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    (Functor.isoWhiskerRight (pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
+private theorem _root_.Stacks.AlgebraicGeometry.Space.eGSCI_tail_app (P : CochainComplex (SheafOfModules.{u}
+    (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    (Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso g x').symm DerivedCategory.Q ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ))
-      (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X'.obj x' X'.property)
-        (smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
+      (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X'.obj x' X'.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.symm ≪≫
     Functor.isoWhiskerLeft
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)) (Functor.isoWhiskerRight (DerivedCategory.quotientCompQhIso _).symm
-        (geometricDerivedStalk B S hS x')) ≪≫
+        (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')) ≪≫
     Functor.isoWhiskerRight
-      ((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
+      ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
         (ComplexShape.up ℤ)).symm (DerivedCategory.Qh ⋙
-          geometricDerivedStalk B S hS x')).hom.app P =
-      DerivedCategory.Q.map ((pullbackStalkComplexNatIso g x').inv.app P) ≫
-      (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X'.obj x' X'.property)
-        (smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.inv.app
-          (((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+          Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x')).hom.app P =
+      DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso g x').inv.app P) ≫
+      (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X'.obj x' X'.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.inv.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
-      (geometricDerivedStalk B S hS x').map ((DerivedCategory.quotientCompQhIso
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))).inv.app
-          (((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x').map ((DerivedCategory.quotientCompQhIso
+          (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))).inv.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P)) ≫
-      (geometricDerivedStalk B S hS x').map (DerivedCategory.Qh.map
-        (((smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x').map (DerivedCategory.Qh.map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
           (ComplexShape.up ℤ)).inv.app P)) := rfl
 
 /-- The value of `AlgebraicGeometry.Space.extensionGeometricStalkComplexIso` at a complex. -/
-theorem extensionGeometricStalkComplexIso_hom_app
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    (extensionGeometricStalkComplexIso g x').hom.app P =
+theorem _root_.Stacks.AlgebraicGeometry.Space.extensionGeometricStalkComplexIso_hom_app
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.extensionGeometricStalkComplexIso g x').hom.app P =
       (eqToIso (congrArg (fun φ => (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS X.obj (geometricPointMap g.hom x') X.property)
-        (smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x') X.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           (ModuleCat.extendScalars φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q)
-        (stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x'))).hom.app P ≫
-      DerivedCategory.Q.map ((pullbackStalkComplexNatIso g x').inv.app P) ≫
-      (Stacks.sheafModuleFiberOfCommRing (etaleSitePoint B S hS X'.obj x' X'.property)
-        (smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.inv.app
-          (((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived g x'))).hom.app P ≫
+      DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso g x').inv.app P) ≫
+      (Stacks.sheafModuleFiberOfCommRing (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X'.obj x' X'.property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X').O).mapDerivedCategoryFactors.inv.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) ≫
-      (geometricDerivedStalk B S hS x').map ((DerivedCategory.quotientCompQhIso
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X'))).inv.app
-          (((smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x').map ((DerivedCategory.quotientCompQhIso
+          (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X'))).inv.app
+          (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS g).toModulesHom.pullbackModules.mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P)) ≫
-      (geometricDerivedStalk B S hS x').map (DerivedCategory.Qh.map
-        (((smallEtaleRingedToposHom B S hS
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS x').map (DerivedCategory.Qh.map
+        (((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposHom B S hS
           g).toModulesHom.pullbackModules.mapHomotopyCategoryFactors
           (ComplexShape.up ℤ)).inv.app P)) :=
-  (congrArg (fun e => e.hom.app P) (eGSCI_eq g x')).trans
-    ((eGSCI_trans_app g x' P).trans (congrArg (_ ≫ ·) (eGSCI_tail_app g x' P)))
+  (congrArg (fun e => e.hom.app P) (Stacks.AlgebraicGeometry.Space.eGSCI_eq g x')).trans
+    ((Stacks.AlgebraicGeometry.Space.eGSCI_trans_app g x' P).trans (congrArg (_ ≫ ·) (Stacks.AlgebraicGeometry.Space.eGSCI_tail_app g x' P)))
 
 
 /-- The value of `AlgebraicGeometry.Space.derivedPullbackGeometricStalkComplexMap` at a complex. -/
-theorem derivedPullbackGeometricStalkComplexMap_app
-    (P : CochainComplex (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)) ℤ) :
-    (derivedPullbackGeometricStalkComplexMap g x').app P =
-      (derivedExtensionGeometricStalkComplexIso g x').hom.app P ≫
-        (geometricStalkDerivedExtension g x').comparison.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkComplexMap_app
+    (P : CochainComplex (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS X)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkComplexMap g x').app P =
+      (Stacks.AlgebraicGeometry.Space.derivedExtensionGeometricStalkComplexIso g x').hom.app P ≫
+        (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension g x').comparison.app
           (((Stacks.sheafModuleFiberOfCommRing
-            (etaleSitePoint B S hS X.obj (geometricPointMap g.hom x') X.property)
-            (smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
-        (extensionGeometricStalkComplexIso g x').hom.app P :=
+            (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj (Stacks.AlgebraicGeometry.Space.geometricPointMap g.hom x') X.property)
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O).mapHomologicalComplex (ComplexShape.up ℤ)).obj P) ≫
+        (Stacks.AlgebraicGeometry.Space.extensionGeometricStalkComplexIso g x').hom.app P :=
   rfl
 
 end General
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 section Chase
 
-variable {P U : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((BigFppfOver.toScheme B S hS).obj P)]
-  (g₀ : P ⟶ U) (x : GeometricPoint B S hS (yoneda.obj P))
+variable {P U : Stacks.AlgebraicGeometry.BigFppfOver B S hS}
+  [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P)]
+  (g₀ : P ⟶ U) (x : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS (yoneda.obj P))
 
 /-- The first step of the chase: the derived pullback-stalk comparison at `Φ(M)`, followed by the
 stalk of the affine base change morphism and the stalk isomorphism of `Φ_P`, through the
 comparisons of derived extension of scalars. -/
-theorem chaseL₁ (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
-    (derivedPullbackGeometricStalkMap (representedSpaceMap B S hS g₀) x).app
-        ((representedAffineDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M)) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedBaseChangeIso B S hS g₀).hom.app (DerivedCategory.Q.obj M) ≫
-          (representedAffineDerivedAssociated B S hS P).map
-            ((representedAffineDerivedExtension B S hS g₀).comparison.app M)) ≫
-      (representedAffineDerivedStalkIso B S hS P x).hom.app (DerivedCategory.Q.obj
+theorem _root_.Stacks.AlgebraicGeometry.Space.chaseL₁ (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).app
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS U).obj (DerivedCategory.Q.obj M)) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedBaseChangeIso B S hS g₀).hom.app (DerivedCategory.Q.obj M) ≫
+          (Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS P).map
+            ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).comparison.app M)) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS P x).hom.app (DerivedCategory.Q.obj
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M) =
-    (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-        ((geometricDerivedStalk B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).map
-            ((representedAffineDerivedAssociatedFactors B S hS U).hom.app M)) ≫
-      (derivedPullbackGeometricStalkComplexMap (representedSpaceMap B S hS g₀) x).app
-        (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        (DerivedCategory.Qh.map ((representedAffineHomotopyPullbackIso B S hS g₀).hom.app M)) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedAssociatedFactors B S hS P).inv.app
+    (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+        ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).map
+            ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociatedFactors B S hS U).hom.app M)) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkComplexMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        (DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.Space.representedAffineHomotopyPullbackIso B S hS g₀).hom.app M)) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociatedFactors B S hS P).inv.app
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj M)) ≫
-      (representedAffineDerivedStalkComparison B S hS P x).hom.app
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison B S hS P x).hom.app
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M) := by
-  have h₁ := derivedPullbackGeometricStalkMap_app_representedAffine B S hS g₀ x M
-  have h₂ := representedAffineDerivedStalkIso_hom_app_comp_comparison B S hS P x
+  have h₁ := Stacks.AlgebraicGeometry.Space.derivedPullbackGeometricStalkMap_app_representedAffine B S hS g₀ x M
+  have h₂ := Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso_hom_app_comp_comparison B S hS P x
     (((ModuleCat.extendScalars.{u, u, u}
-      (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M)
   refine ((Category.assoc _ _ _).symm.trans ?_).trans (Category.assoc _ _ _)
   refine (congrArg₂ (· ≫ ·) h₁ h₂).trans ?_
   exact Stacks.Generic.assoc_four_one _ _ _ _ _
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj P)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P)] in
 /-- The head of the chase: the stalk at `g(x̄')` of the factorization of `Φ_U` followed by the
 first component of the comparison on complexes. -/
-theorem chaseHead (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
-    (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-        ((geometricDerivedStalk B S hS (X := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩)
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).map
-            ((representedAffineDerivedAssociatedFactors B S hS U).hom.app M)) ≫
-      (derivedExtensionGeometricStalkComplexIso (representedSpaceMap B S hS g₀) x).hom.app
-        (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) =
-    (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-      ((representedStalkFunctor B S hS U (geometricPointMap
-        (representedSpaceMap B S hS g₀).hom x)).mapDerivedCategory.map
-          ((representedAffineAssociated B S hS U).mapDerivedCategoryFactors.hom.app M) ≫
-        (representedStalkFunctor B S hS U
-          (geometricPointMap
-            (representedSpaceMap B S hS g₀).hom x)).mapDerivedCategoryFactors.hom.app
-            (((representedAffineAssociated B S hS U).mapHomologicalComplex
+theorem _root_.Stacks.AlgebraicGeometry.Space.chaseHead (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+        ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩)
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).map
+            ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociatedFactors B S hS U).hom.app M)) ≫
+      (Stacks.AlgebraicGeometry.Space.derivedExtensionGeometricStalkComplexIso (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom.app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) =
+    (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+      ((Stacks.AlgebraicGeometry.Space.representedStalkFunctor B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).mapDerivedCategory.map
+          ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapDerivedCategoryFactors.hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.representedStalkFunctor B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).mapDerivedCategoryFactors.hom.app
+            (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj M)) := by
-  have h1 := derivedExtensionGeometricStalkComplexIso_hom_app (representedSpaceMap B S hS g₀) x
-    (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
-  have hh := geometricDerivedStalk_map_representedAffineDerivedAssociatedFactors B S hS
-    (geometricPointMap (representedSpaceMap B S hS g₀).hom x) M
+  have h1 := Stacks.AlgebraicGeometry.Space.derivedExtensionGeometricStalkComplexIso_hom_app (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x
+    (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
+  have hh := Stacks.AlgebraicGeometry.Space.geometricDerivedStalk_map_representedAffineDerivedAssociatedFactors B S hS
+    (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x) M
   exact Stacks.Generic.map_comp_of_eq _ h1 hh
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] in
+omit [IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U)] in
 /-- The stalk isomorphism of `Φ_P` against the factorization of `Φ_P`, in the spelling of the
 ringed topos. -/
-theorem representedAffineDerivedStalkComparison_factors
-    (N : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj P, ⊤)) ℤ) :
-    (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedAssociatedFactors B S hS P).inv.app N) ≫
-      (representedAffineDerivedStalkComparison B S hS P x).hom.app N =
-    (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison_factors
+    (N : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P, ⊤)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociatedFactors B S hS P).inv.app N) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison B S hS P x).hom.app N =
+    (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
         ((DerivedCategory.quotientCompQhIso
-          (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-            ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩))).hom.app
-            (((representedAffineAssociated B S hS P).mapHomologicalComplex
+          (SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+            ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩))).hom.app
+            (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS P).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj N)) ≫
       (Stacks.sheafModuleFiberOfCommRing
-          (etaleSitePoint B S hS (yoneda.obj P) x (isAlgebraicSpace_yoneda B S hS P))
-          (smallEtaleRingedTopos B S hS
-            ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩).O).mapDerivedCategoryFactors.hom.app
-        (((representedAffineAssociated B S hS P).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) ≫
-      DerivedCategory.Q.map ((representedAffineComplexStalkIso B S hS P x).hom.app N) :=
-  Stacks.Generic.cancel_of_eq (representedAffineDerivedStalkComparison_hom_app B S hS P x N)
-    (geometricDerivedStalk_map_representedAffineDerivedAssociatedFactors B S hS x N)
-    (((geometricDerivedStalk B S hS (X :=
-      ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map_comp _ _).symm.trans
-      ((congrArg (geometricDerivedStalk B S hS (X :=
-        ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedAssociatedFactors B S hS P).inv_hom_id_app N)).trans
-        ((geometricDerivedStalk B S hS (X :=
-          ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map_id _)))
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj P) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+            ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩).O).mapDerivedCategoryFactors.hom.app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS P).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) ≫
+      DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.Space.representedAffineComplexStalkIso B S hS P x).hom.app N) :=
+  Stacks.Generic.cancel_of_eq (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison_hom_app B S hS P x N)
+    (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk_map_representedAffineDerivedAssociatedFactors B S hS x N)
+    (((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X :=
+      ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map_comp _ _).symm.trans
+      ((congrArg (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X :=
+        ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociatedFactors B S hS P).inv_hom_id_app N)).trans
+        ((Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X :=
+          ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map_id _)))
 
 /-- The tail of the chase: after the comparison of derived with degreewise extension of scalars,
 everything is the localization of a morphism of complexes. -/
-theorem chaseTail (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
-    (extensionGeometricStalkComplexIso (representedSpaceMap B S hS g₀) x).hom.app
-        (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        (DerivedCategory.Qh.map ((representedAffineHomotopyPullbackIso B S hS g₀).hom.app M)) ≫
-      (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedAssociatedFactors B S hS P).inv.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.chaseTail (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.extensionGeometricStalkComplexIso (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom.app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        (DerivedCategory.Qh.map ((Stacks.AlgebraicGeometry.Space.representedAffineHomotopyPullbackIso B S hS g₀).hom.app M)) ≫
+      (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociatedFactors B S hS P).inv.app
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj M)) ≫
-      (representedAffineDerivedStalkComparison B S hS P x).hom.app
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison B S hS P x).hom.app
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M) =
     (eqToIso (congrArg (fun φ => (Stacks.sheafModuleFiberOfCommRing
-        (etaleSitePoint B S hS
-          (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS).obj
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x)
-          (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS).property)
-        (smallEtaleRingedTopos B S hS
-          ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩).O).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS
+          (⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).obj
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)
+          (⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS).property)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+          ⟨yoneda.obj U, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U⟩).O).mapHomologicalComplex
           (ComplexShape.up ℤ) ⋙
           (ModuleCat.extendScalars φ).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             DerivedCategory.Q)
-        (stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived
-          (representedSpaceMap B S hS g₀) x))).hom.app
-        (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
-      DerivedCategory.Q.map ((pullbackStalkComplexNatIso (representedSpaceMap B S hS g₀) x).inv.app
-        (((representedAffineAssociated B S hS U).mapHomologicalComplex
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap_hom_eq_smallEtaleStalkPullbackRingMap_derived
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x))).hom.app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
+      DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.Space.pullbackStalkComplexNatIso (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).inv.app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj M)) ≫
       DerivedCategory.Q.map (((Stacks.sheafModuleFiberOfCommRing
-          (etaleSitePoint B S hS (yoneda.obj P) x (isAlgebraicSpace_yoneda B S hS P))
-          (smallEtaleRingedTopos B S hS
-            ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩).O).mapHomologicalComplex
-            (ComplexShape.up ℤ)).map ((representedAffineComplexPullbackIso B S hS g₀).hom.app M)) ≫
-      DerivedCategory.Q.map ((representedAffineComplexStalkIso B S hS P x).hom.app
+          (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj P) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P))
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS
+            ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩).O).mapHomologicalComplex
+            (ComplexShape.up ℤ)).map ((Stacks.AlgebraicGeometry.Space.representedAffineComplexPullbackIso B S hS g₀).hom.app M)) ≫
+      DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.Space.representedAffineComplexStalkIso B S hS P x).hom.app
         (((ModuleCat.extendScalars.{u, u, u}
-          (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M)) := by
-  have hE := extensionGeometricStalkComplexIso_hom_app (representedSpaceMap B S hS g₀) x
-    (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
-  have hP := representedAffineDerivedStalkComparison_factors B S hS x
+  have hE := Stacks.AlgebraicGeometry.Space.extensionGeometricStalkComplexIso_hom_app (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x
+    (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
+  have hP := Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison_factors B S hS x
     (((ModuleCat.extendScalars.{u, u, u}
-      (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj M)
   have hq := Stacks.Generic.quotientCompQhIso_inv_comp_map_comp_hom
-    (C := SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
-      ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩))
-    ((representedAffineComplexPullbackIso B S hS g₀).hom.app M)
+    (C := SheafOfModules.{u} (Stacks.AlgebraicGeometry.Space.ringedToposStructureRingSheaf B S hS
+      ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩))
+    ((Stacks.AlgebraicGeometry.Space.representedAffineComplexPullbackIso B S hS g₀).hom.app M)
   have hn := Stacks.Generic.mapDerivedCategoryFactors_inv_comp_map_comp_hom
     (Stacks.sheafModuleFiberOfCommRing
-      (etaleSitePoint B S hS (yoneda.obj P) x (isAlgebraicSpace_yoneda B S hS P))
-      (smallEtaleRingedTopos B S hS ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩).O)
-    ((representedAffineComplexPullbackIso B S hS g₀).hom.app M)
+      (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS (yoneda.obj P) x (Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩).O)
+    ((Stacks.AlgebraicGeometry.Space.representedAffineComplexPullbackIso B S hS g₀).hom.app M)
   exact Stacks.Generic.tail_of_eq hE (Stacks.Generic.map_comp₄_of_eq _
     (Stacks.Generic.cancel_id_of_eq
       ((congrArg DerivedCategory.Qh.map (Quotient.lift.isLift_inv _ _ _ _)).trans
         (DerivedCategory.Qh.map_id _))
       (congrArg DerivedCategory.Qh.map
-        (representedAffineHomotopyPullbackIso_hom_app B S hS g₀ M)) hq)) hn hP
+        (Stacks.AlgebraicGeometry.Space.representedAffineHomotopyPullbackIso_hom_app B S hS g₀ M)) hq)) hn hP
 
 /-- Naturality of the stalk isomorphism of `Φ_P`, in the spelling of the derived pullback. -/
-theorem representedAffineDerivedStalkIso_naturality
-    {K K' : DerivedCategory (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj P, ⊤))}
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso_naturality
+    {K K' : DerivedCategory (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj P, ⊤))}
     (f : K ⟶ K') :
-    (geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, isAlgebraicSpace_yoneda B S hS P⟩) x).map
-        ((representedAffineDerivedAssociated B S hS P).map f) ≫
-      (representedAffineDerivedStalkIso B S hS P x).hom.app K' =
-    (representedAffineDerivedStalkIso B S hS P x).hom.app K ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).functor.map f :=
-  (representedAffineDerivedStalkIso B S hS P x).hom.naturality f
+    (Stacks.AlgebraicGeometry.Space.geometricDerivedStalk B S hS (X := ⟨yoneda.obj P, Stacks.AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS P⟩) x).map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedAssociated B S hS P).map f) ≫
+      (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS P x).hom.app K' =
+    (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS P x).hom.app K ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).functor.map f :=
+  (Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS P x).hom.naturality f
 
 /-- The ring side of the chase. -/
-theorem chaseR (M : CochainComplex (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
-    (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-        ((representedAffineDerivedStalkIso B S hS U
-          (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.chaseR (M : CochainComplex (ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) ℤ) :
+    (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+        ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).hom.app
             (DerivedCategory.Q.obj M)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
-        (representedAffineGlobalStalkRingHom B S hS U (geometricPointMap
-          (representedSpaceMap B S hS g₀).hom x))
-        (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom).hom.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap
+          (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))
+        (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).hom.app
           (DerivedCategory.Q.obj M) ≫
       eqToHom (congrArg (fun φ =>
-        (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           φ).functor.obj
-          (DerivedCategory.Q.obj M)) (representedAffineStalkRingHom_square B S hS g₀ x)) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
-        (representedAffineCommRingCatHom B S hS g₀).hom
-          (representedAffineGlobalStalkRingHom B S hS P x)).inv.app
+          (DerivedCategory.Q.obj M)) (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀ x)) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp.{u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).inv.app
           (DerivedCategory.Q.obj M) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).functor.map
-          ((representedAffineDerivedExtension B S hS g₀).comparison.app M) ≫
-      (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-        (representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).functor.map
+          ((Stacks.AlgebraicGeometry.Space.representedAffineDerivedExtension B S hS g₀).comparison.app M) ≫
+      (Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).comparison.app
           (((ModuleCat.extendScalars.{u, u, u}
-            (representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
+            (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj M) =
-    (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).functor.map
-      ((representedStalkFunctor B S hS U (geometricPointMap
-        (representedSpaceMap B S hS g₀).hom x)).mapDerivedCategory.map
-          ((representedAffineAssociated B S hS U).mapDerivedCategoryFactors.hom.app M) ≫
-        (representedStalkFunctor B S hS U
-          (geometricPointMap
-            (representedSpaceMap B S hS g₀).hom x)).mapDerivedCategoryFactors.hom.app
-            (((representedAffineAssociated B S hS U).mapHomologicalComplex
+    (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).functor.map
+      ((Stacks.AlgebraicGeometry.Space.representedStalkFunctor B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).mapDerivedCategory.map
+          ((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapDerivedCategoryFactors.hom.app M) ≫
+        (Stacks.AlgebraicGeometry.Space.representedStalkFunctor B S hS U
+          (Stacks.AlgebraicGeometry.Space.geometricPointMap
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).mapDerivedCategoryFactors.hom.app
+            (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj M)) ≫
-      (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).comparison.app
-        (((representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
-          (representedStalkFunctor B S hS U
-            (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).mapHomologicalComplex
+      (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).comparison.app
+        (((Stacks.AlgebraicGeometry.Space.representedAffineAssociated B S hS U).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
+          (Stacks.AlgebraicGeometry.Space.representedStalkFunctor B S hS U
+            (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj M) ≫
       DerivedCategory.Q.map (((ModuleCat.extendScalars.{u, u, u}
-          (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom).mapHomologicalComplex
-            (ComplexShape.up ℤ)).map ((representedAffineComplexStalkIso B S hS U
-              (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).hom.app M) ≫
+          (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).mapHomologicalComplex
+            (ComplexShape.up ℤ)).map ((Stacks.AlgebraicGeometry.Space.representedAffineComplexStalkIso B S hS U
+              (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).hom.app M) ≫
         (NatTrans.mapHomologicalComplex (ModuleCat.extendScalarsComp
-          (representedAffineGlobalStalkRingHom B S hS U (geometricPointMap
-            (representedSpaceMap B S hS g₀).hom x))
-          (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom).inv
+          (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))
+          (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).inv
             (ComplexShape.up ℤ)).app M ≫
         eqToHom (congrArg (fun φ =>
           ((ModuleCat.extendScalars.{u, u, u} φ).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
-          (representedAffineStalkRingHom_square B S hS g₀ x)) ≫
+          (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀ x)) ≫
         (NatTrans.mapHomologicalComplex (ModuleCat.extendScalarsComp
-          (representedAffineCommRingCatHom B S hS g₀).hom
-            (representedAffineGlobalStalkRingHom B S hS P x)).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+            (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).hom
             (ComplexShape.up ℤ)).app M) := by
   have hsq :=
-    CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp_square_comparison
-      (representedAffineGlobalStalkRingHom B S hS U
-        (geometricPointMap (representedSpaceMap B S hS g₀).hom x))
-      (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom
-      (representedAffineCommRingCatHom B S hS g₀).hom
-      (representedAffineGlobalStalkRingHom B S hS P x)
-      (representedAffineStalkRingHom_square B S hS g₀ x) M
-  have he := representedAffineDerivedStalkIso_hom_app_comp_comparison B S hS U
-    (geometricPointMap (representedSpaceMap B S hS g₀).hom x) M
-  have hSig := representedAffineDerivedStalkComparison_hom_app B S hS U
-    (geometricPointMap (representedSpaceMap B S hS g₀).hom x) M
+    Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalarsComp_square_comparison
+      (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+        (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))
+      (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+      (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)
+      (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀ x) M
+  have he := Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkIso_hom_app_comp_comparison B S hS U
+    (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x) M
+  have hSig := Stacks.AlgebraicGeometry.Space.representedAffineDerivedStalkComparison_hom_app B S hS U
+    (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x) M
   have hn :=
-    (geometricStalkDerivedExtension (representedSpaceMap B S hS g₀) x).comparison.naturality
-      ((representedAffineComplexStalkIso B S hS U
-        (geometricPointMap (representedSpaceMap B S hS g₀).hom x)).hom.app M)
+    (Stacks.AlgebraicGeometry.Space.geometricStalkDerivedExtension (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).comparison.naturality
+      ((Stacks.AlgebraicGeometry.Space.representedAffineComplexStalkIso B S hS U
+        (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).hom.app M)
   exact Stacks.Generic.assembleR _ DerivedCategory.Q DerivedCategory.Q
-    (Z₂ := ((ModuleCat.extendScalars.{u, u, u} (representedAffineGlobalStalkRingHom B S hS U
-      (geometricPointMap (representedSpaceMap B S hS g₀).hom x))).mapHomologicalComplex
+    (Z₂ := ((ModuleCat.extendScalars.{u, u, u} (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U
+      (Stacks.AlgebraicGeometry.Space.geometricPointMap (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj M) hsq he hSig hn rfl
 
 /-- The components of the identification through the stalk ring maps. -/
-theorem representedAffineStalkPathRight_hom_app
-    (N : ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤)) :
-    (representedAffineStalkPathRight B S hS g₀ x).hom.app N =
-      (ModuleCat.extendScalars.{u, u, u} (stalkStructureMap B S hS
-        (representedSpaceMap B S hS g₀) x).hom).map
-          ((representedAffineStalkIso B S hS U (geometricPointMap
-            (representedSpaceMap B S hS g₀).hom x)).inv.app N) ≫
+theorem _root_.Stacks.AlgebraicGeometry.Space.representedAffineStalkPathRight_hom_app
+    (N : ModuleCat.{u} Γ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj U, ⊤)) :
+    (Stacks.AlgebraicGeometry.Space.representedAffineStalkPathRight B S hS g₀ x).hom.app N =
+      (ModuleCat.extendScalars.{u, u, u} (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS
+        (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).map
+          ((Stacks.AlgebraicGeometry.Space.representedAffineStalkIso B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x)).inv.app N) ≫
         (ModuleCat.extendScalarsComp
-          (representedAffineGlobalStalkRingHom B S hS U (geometricPointMap
-            (representedSpaceMap B S hS g₀).hom x))
-          (stalkStructureMap B S hS (representedSpaceMap B S hS g₀) x).hom).inv.app N ≫
+          (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS U (Stacks.AlgebraicGeometry.Space.geometricPointMap
+            (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀).hom x))
+          (Stacks.AlgebraicGeometry.Space.stalkStructureMap B S hS (Stacks.AlgebraicGeometry.Space.representedSpaceMap B S hS g₀) x).hom).inv.app N ≫
         eqToHom (congrArg (fun φ => (ModuleCat.extendScalars.{u, u, u} φ).obj N)
-          (representedAffineStalkRingHom_square B S hS g₀ x)) ≫
-        (ModuleCat.extendScalarsComp (representedAffineCommRingCatHom B S hS g₀).hom
-          (representedAffineGlobalStalkRingHom B S hS P x)).hom.app N := by
-  simp only [representedAffineStalkPathRight, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
+          (Stacks.AlgebraicGeometry.Space.representedAffineStalkRingHom_square B S hS g₀ x)) ≫
+        (ModuleCat.extendScalarsComp (Stacks.AlgebraicGeometry.Space.representedAffineCommRingCatHom B S hS g₀).hom
+          (Stacks.AlgebraicGeometry.Space.representedAffineGlobalStalkRingHom B S hS P x)).hom.app N := by
+  simp only [Stacks.AlgebraicGeometry.Space.representedAffineStalkPathRight, Iso.trans_hom, Iso.symm_hom, NatTrans.comp_app,
     Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, eqToIso.hom, eqToHom_app]
 
 end Chase

@@ -60,19 +60,21 @@ action groupoid, and it is an equivalence of categories.  This is Stacks 0445.
 * [Stacks Project, Tag 043W](https://stacks.math.columbia.edu/tag/043W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
+variable {𝒞 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝒞.Contains S}
   {B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u} {hB : IsAlgebraicSpace 𝒞 S hS B}
 
 /-! ### The action groupoid of an action -/
@@ -372,3 +374,4 @@ noncomputable def actionGroupoidModulesEquivalence (G : GroupAlgebraicSpace 𝒞
 end AlgebraicGeometry.Space
 
 end
+end Stacks

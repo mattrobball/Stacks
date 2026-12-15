@@ -37,11 +37,13 @@ subsets, so it applies in particular to a closed subset of a scheme.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Functor TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -57,3 +59,4 @@ noncomputable abbrev CohomologySupportedOn {X : TopCat.{u}}
 end AlgebraicGeometry
 
 add_to_stacks 08DA AlgebraicGeometry.CohomologySupportedOn
+end Stacks

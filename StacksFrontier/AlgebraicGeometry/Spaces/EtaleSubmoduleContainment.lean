@@ -33,18 +33,20 @@ Stacks 0DM0 uses.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -62,12 +64,12 @@ local instance (priority := high) hasPullback_presheaf_EtaleSubmoduleContainment
 submodule of finite type of `ℱ|_T` is contained in the restriction to `T` of a quasi-coherent
 submodule of `ℱ` of finite type. -/
 def ContainmentProperty (Y : AlgebraicSpaces B S hS) : Prop :=
-  ∀ (F : Modules.{u, u} B S hS Y.obj Y.property), F.IsQuasicoherentOnSite →
+  ∀ (F : Modules.{u, u} B S hS Y.obj Y.property), (SheafOfModules.IsQuasicoherentOnSite F) →
     ∀ (T : AlgebraicSpaces B S hS) (g : T ⟶ Y) (hg : IsEtale B S hS g.hom),
       IsQuasiCompactSpace B S hS T.obj →
       ∀ G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule,
         G.toSheafOfModules.IsFiniteType →
-          ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+          ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
             K.toSheafOfModules.IsFiniteType ∧ G ≤ etaleSubmoduleRestrict B S hS g hg K
 
 /-- **The affine case of the containment property.** -/
@@ -98,11 +100,11 @@ theorem exists_fiberProduct_app_eq {Z : (BigFppfOver B S hS)ᵒᵖ} (a : T.obj.o
 
 /-- The fibre product of two quasi-compact algebraic spaces over a quasi-separated one is
 quasi-compact. -/
-theorem isQuasiCompactSpace_fiberProduct (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiCompactSpace_fiberProduct (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj) (hT : IsQuasiCompactSpace B S hS T.obj)
     (hY : IsQuasiCompactSpace B S hS Y.obj) :
     IsQuasiCompactSpace B S hS (AlgebraicSpaces.fiberProduct B S hS g h).obj := by
-  change IsQuasiCompactSpace B S hS (pullback g.hom h.hom)
+  change IsQuasiCompactSpace B S hS (Limits.pullback g.hom h.hom)
   exact isQuasiCompact_of_isQuasiCompactSpace B S hS hZ W.property hWqs hY h.hom T.obj T.property hT
     g.hom
 
@@ -117,11 +119,11 @@ theorem exists_etaleGermSet_subset_of_containmentProperty {W T Y : AlgebraicSpac
     (g : T ⟶ W) (hg : IsEtale B S hS g.hom) (h : Y ⟶ W) (hh : IsEtale B S hS h.hom)
     (hPqc : IsQuasiCompactSpace B S hS (AlgebraicSpaces.fiberProduct B S hS g h).obj)
     (hY : ContainmentProperty B S hS Y) (F : Modules.{u, u} B S hS W.obj W.property)
-    (hF : F.IsQuasicoherentOnSite)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule)
     (hGf : G.toSheafOfModules.IsFiniteType) :
     ∃ A : ((etaleModulePullback.{u, u} B S hS h hh).obj F).Submodule,
-      A.toSheafOfModules.IsQuasicoherentOnSite ∧ A.toSheafOfModules.IsFiniteType ∧
+      (SheafOfModules.IsQuasicoherentOnSite A.toSheafOfModules) ∧ A.toSheafOfModules.IsFiniteType ∧
       ∀ (x : GeometricPoint B S hS W.obj) (t : GeometricPointLift B S hS g.hom x)
         (y : GeometricPointLift B S hS h.hom x),
         etaleGermSet B S hS g hg G t ⊆ etaleGermSet B S hS h hh A y := by
@@ -168,7 +170,7 @@ theorem exists_etaleGermSet_subset_of_containmentProperty {W T Y : AlgebraicSpac
 /-- **The induction step for the containment property.**  Let `(Uo ⊆ W, f : V ⟶ W)` be an
 elementary distinguished square with `W` quasi-separated, `Uo` quasi-compact and `V` affine.  If
 `Uo` has the containment property, so does `W`. -/
-theorem containmentProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem containmentProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -199,7 +201,7 @@ theorem containmentProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains 
   obtain ⟨A₂, hA₂q, hA₂f, hA₂⟩ := exists_etaleGermSet_subset_of_containmentProperty B S hS f hf
     j hj (isQuasiCompactSpace_fiberProduct B S hS f j hZ hWqs hVqc hUoqc) hPU F hF B₁ hB₁f
   let A := A₁ ⊔ A₂
-  have hAq : A.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hAq : (SheafOfModules.IsQuasicoherentOnSite A.toSheafOfModules) :=
     isQuasicoherentOnSite_sup B S hS _ _ hjF A₁ A₂ hA₁q hA₂q
   have hAf : A.toSheafOfModules.IsFiniteType := isFiniteType_sup B S hS A₁ A₂ hA₁f hA₂f
   have hfqc : IsQuasiCompact B S hS fV :=
@@ -223,7 +225,7 @@ theorem containmentProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains 
   let CW := etaleSubmoduleCongr B S hS e₀ hσ₀j hι₀f
     (etaleSubmoduleAlong B S hS σ₀ hσ₀ j hj hσ₀j A)
   let C := etaleSubmoduleCompToIter B S hS ι₀ hι₀ f hf hι₀f CW
-  have hC : C.toSheafOfModules.IsQuasicoherentOnSite ∧ C.toSheafOfModules.IsFiniteType := by
+  have hC : (SheafOfModules.IsQuasicoherentOnSite C.toSheafOfModules) ∧ C.toSheafOfModules.IsFiniteType := by
     obtain ⟨h1, h2⟩ := etaleSubmoduleAlong_isQuasicoherentOnSite_isFiniteType B S hS σ₀ hσ₀ j
       hj hσ₀j A hAq hAf
     have h1' := (isQuasicoherentOnSite_etaleSubmoduleCongr_iff B S hS e₀ hσ₀j hι₀f _).2 h1
@@ -236,7 +238,7 @@ theorem containmentProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains 
   have hA'W : etaleSubmoduleAlong B S hS ι₀ hι₀ f hf hι₀f A' = CW :=
     congrArg (etaleSubmoduleIterToComp B S hS ι₀ hι₀ f hf hι₀f) hA'
   let BV := A' ⊔ B₁
-  have hBVq : BV.toSheafOfModules.IsQuasicoherentOnSite :=
+  have hBVq : (SheafOfModules.IsQuasicoherentOnSite BV.toSheafOfModules) :=
     isQuasicoherentOnSite_sup B S hS _ _ hfF A' B₁ hA'q hB₁q
   have hBVf : BV.toSheafOfModules.IsFiniteType := isFiniteType_sup B S hS A' B₁ hA'f hB₁f
   have hB₁le : etaleSubmoduleAlong B S hS ι₀ hι₀ f hf hι₀f B₁ ≤ CW := by
@@ -309,7 +311,7 @@ theorem containmentProperty_of_isElementaryDistinguishedSquare (hZ : B.Contains 
       _ = submoduleGermSet B S hS K x := etaleGermSet_etaleSubmoduleRestrict B S hS f hf K v
 
 /-- **Every quasi-compact and quasi-separated algebraic space has the containment property.** -/
-theorem containmentProperty_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem containmentProperty_of_isQuasiCompactSpace (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) :
     ContainmentProperty B S hS X :=
@@ -325,17 +327,18 @@ be a quasi-compact and quasi-separated algebraic space, `ℱ` a quasi-coherent `
 `g : T ⟶ X` an étale morphism from a quasi-compact algebraic space and `𝒢 ⊆ ℱ|_T` a submodule of
 finite type.  Then there is a quasi-coherent submodule `𝒦 ⊆ ℱ` of finite type with
 `𝒢 ⊆ 𝒦|_T`. -/
-theorem exists_le_etaleSubmoduleRestrict (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_le_etaleSubmoduleRestrict (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) {T : AlgebraicSpaces B S hS} (g : T ⟶ X)
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {T : AlgebraicSpaces B S hS} (g : T ⟶ X)
     (hg : IsEtale B S hS g.hom) (hTqc : IsQuasiCompactSpace B S hS T.obj)
     (G : ((etaleModulePullback.{u, u} B S hS g hg).obj F).Submodule)
     (hGf : G.toSheafOfModules.IsFiniteType) :
-    ∃ K : F.Submodule, K.toSheafOfModules.IsQuasicoherentOnSite ∧
+    ∃ K : F.Submodule, (SheafOfModules.IsQuasicoherentOnSite K.toSheafOfModules) ∧
       K.toSheafOfModules.IsFiniteType ∧ G ≤ etaleSubmoduleRestrict B S hS g hg K :=
   containmentProperty_of_isQuasiCompactSpace B S hS hZ X hXqc hXqs F hF T g hg hTqc G hGf
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -70,9 +70,10 @@ fibre condition of `Stacks.AlgebraicGeometry.ProperFlatFamilyUnit` (part (a) of
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor)
@@ -83,12 +84,13 @@ open Stacks.AlgebraicGeometry.CoherentBaseCohomology
 universe u
 
 namespace AlgebraicGeometry.ValuativeTriviality
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.AlgebraicGeometry.PushforwardRegularity
 open Stacks.AlgebraicGeometry.SectionsBaseChange (le_preimage_top)
 open Stacks.ValuationRingFibre (exists_smul_eq_of_mem_smul_top restrictScalars_map_smul_top)
 
-variable {A : Type u} [CommRing A] [IsDomain A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] [IsDomain A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- A ring isomorphic to a valuation ring is a valuation ring. -/
 theorem valuationRing_of_ringEquiv {R T : Type*} [CommRing R] [IsDomain R] [ValuationRing R]
@@ -98,13 +100,13 @@ theorem valuationRing_of_ringEquiv {R T : Type*} [CommRing R] [IsDomain R] [Valu
 
 /-- Torsion-freeness of the sections of a module flat over a domain base. -/
 theorem eq_zero_of_appLE_smul_eq_zero (L : X.Modules) (hflat : IsFlatOver f.toLRSHom.toShHom L)
-    {W : X.Opens} (r : Γ(Spec (.of A), ⊤)) (hr : r ≠ 0) (ξ : Γ(L, W))
+    {W : X.Opens} (r : Γ(AlgebraicGeometry.Spec (.of A), ⊤)) (hr : r ≠ 0) (ξ : Γ(L, W))
     (h : (f.appLE ⊤ W (le_preimage_top f W) r) • ξ = 0) : ξ = 0 := by
   refine section_ext_F L ξ 0 fun y hy => ?_
   have h1 := germ_smul_appLE f L (le_preimage_top f W) r ξ y hy
   rw [h, germF_zero] at h1
   obtain ⟨k, c, m, hc, hx⟩ := exists_stalk_smul_repr_of_smul_eq_zero f L hflat
-    (isAffineOpen_top _) y _ r _ h1.symm
+    (AlgebraicGeometry.isAffineOpen_top _) y _ r _ h1.symm
   have hc0 : ∀ j, c j = 0 := fun j => (mul_eq_zero.mp (hc j)).resolve_left hr
   rw [hx, germF_zero]
   refine Finset.sum_eq_zero fun j _ => ?_
@@ -112,35 +114,35 @@ theorem eq_zero_of_appLE_smul_eq_zero (L : X.Modules) (hflat : IsFlatOver f.toLR
   simp only [stalkPullback, map_zero, zero_smul]
 
 /-- A valuation ring `A` has valuation ring of global functions on `Spec A`. -/
-private theorem valuationRing_Γ_Spec [ValuationRing A] : ValuationRing Γ(Spec (.of A), ⊤) :=
-  valuationRing_of_ringEquiv (Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
+private theorem valuationRing_Γ_Spec [ValuationRing A] : ValuationRing Γ(AlgebraicGeometry.Spec (.of A), ⊤) :=
+  valuationRing_of_ringEquiv (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).symm.commRingCatIsoToRingEquiv
 
 /-- Divisibility near a point from divisibility of the germ. -/
 theorem exists_res_eq_smul_of_germ_mem [ValuationRing A] (L : X.Modules) (s : Γ(L, ⊤)) (x : X)
     (hs : (L.presheaf.Γgerm x).hom s ∈
       (Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)))) •
         (⊤ : Submodule (X.presheaf.stalk x) (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf x))) :
-    ∃ (W : X.Opens) (_ : x ∈ W) (r : Γ(Spec (.of A), ⊤)),
-      r ∈ ((isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨f x, trivial⟩).asIdeal ∧
+    ∃ (W : X.Opens) (_ : x ∈ W) (r : Γ(AlgebraicGeometry.Spec (.of A), ⊤)),
+      r ∈ ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).primeIdealOf ⟨f x, trivial⟩).asIdeal ∧
       ∃ t : Γ(L, W), resF L le_top s = (f.appLE ⊤ W (le_preimage_top f W) r) • t := by
   classical
   have := valuationRing_Γ_Spec (A := A)
-  set R := Γ(Spec (.of A), ⊤)
-  let xs : (⊤ : (Spec (.of A)).Opens) := ⟨f x, trivial⟩
-  set p := (isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨f x, trivial⟩ with hp
+  set R := Γ(AlgebraicGeometry.Spec (.of A), ⊤)
+  let xs : (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := ⟨f x, trivial⟩
+  set p := (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).primeIdealOf ⟨f x, trivial⟩ with hp
   let Ox := X.presheaf.stalk x
   let Lx := TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf x
-  let ψ : R →+* Ox := (f.stalkMap x).hom.comp ((Spec (.of A)).presheaf.germ ⊤ (f x) trivial).hom
+  let ψ : R →+* Ox := (f.stalkMap x).hom.comp ((AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f x) trivial).hom
   let : Algebra R Ox := ψ.toAlgebra
   let : Module R Lx := Module.compHom Lx ψ
   have : IsScalarTower R Ox Lx := ⟨fun a b n => mul_smul (ψ a) b n⟩
   have hI : Ideal.map (f.stalkMap x).hom
-      (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x))) =
+      (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x))) =
       p.asIdeal.map (algebraMap R Ox) := by
-    let : Algebra R ((Spec (.of A)).presheaf.stalk (f x)) :=
-      (Spec (.of A)).presheaf.algebra_section_stalk xs
-    have := (isAffineOpen_top (Spec (.of A))).isLocalization_stalk xs
+    let : Algebra R ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)) :=
+      (AlgebraicGeometry.Spec (.of A)).presheaf.algebra_section_stalk xs
+    have := (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).isLocalization_stalk xs
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal p.asIdeal, Ideal.map_map]
     rfl
   rw [hI] at hs
@@ -157,7 +159,7 @@ theorem exists_res_eq_smul_of_germ_mem [ValuationRing A] (L : X.Modules) (s : Γ
     change ψ r • n = _
     rw [← ht']
     congr 1
-    exact Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial r
+    exact AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ x trivial r
   obtain ⟨W, hxW, iU, iV, he⟩ :=
     TopCat.Presheaf.germ_eq L.val.presheaf (U := ⊤) x trivial hxW' _ _ hg
   exact ⟨W, hxW, r, hr, resF L iV.le t',
@@ -184,9 +186,9 @@ specializing to a point of `C`, and let `P` be an ideal of `Γ(Spec A, ⊤)`. If
 of `C` the section `s` is a multiple of a section of `𝒪_{Spec A}` lying in `P`, then `s` is
 globally a multiple of an element of `P`. -/
 theorem exists_eq_smul_of_forall_mem [ValuationRing A] (L : X.Modules)
-    (hflat : IsFlatOver f.toLRSHom.toShHom L) (s : Γ(L, ⊤)) (P : Ideal Γ(Spec (.of A), ⊤))
+    (hflat : IsFlatOver f.toLRSHom.toShHom L) (s : Γ(L, ⊤)) (P : Ideal Γ(AlgebraicGeometry.Spec (.of A), ⊤))
     (C : Set X) (hC : IsCompact C) (hspec : ∀ x : X, ∃ c ∈ C, x ⤳ c)
-    (H : ∀ x ∈ C, ∃ (W : X.Opens) (_ : x ∈ W) (r : Γ(Spec (.of A), ⊤)), r ∈ P ∧
+    (H : ∀ x ∈ C, ∃ (W : X.Opens) (_ : x ∈ W) (r : Γ(AlgebraicGeometry.Spec (.of A), ⊤)), r ∈ P ∧
       ∃ t : Γ(L, W), resF L le_top s = (f.appLE ⊤ W (le_preimage_top f W) r) • t) :
     ∃ r ∈ P, ∃ t : Γ(L, ⊤), s = (f.appLE ⊤ ⊤ (le_preimage_top f ⊤) r) • t := by
   classical
@@ -239,7 +241,7 @@ theorem exists_eq_smul_of_forall_mem [ValuationRing A] (L : X.Modules)
 `y` and a point `z'` of the fibre over `y` lying over `z`, the germ at `z` of a function `c`
 lies in the ideal generated by the maximal ideal of `𝒪_{S, y}` exactly when the restriction of
 `c` to the fibre has zero germ at `z'`. -/
-theorem germ_mem_map_maximalIdeal_iff {X S : Scheme.{u}} (f : X ⟶ S) (z : X) (y : S)
+theorem germ_mem_map_maximalIdeal_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (z : X) (y : S)
     (h : f z = y) (z' : f.fiber y) (hz : f.fiberι y z' = z) {U : X.Opens} (hzU : z ∈ U)
     (c : Γ(X, U)) :
     (X.presheaf.germ U z hzU c) ∈ Ideal.map (f.stalkMap z).hom
@@ -251,48 +253,48 @@ theorem germ_mem_map_maximalIdeal_iff {X S : Scheme.{u}} (f : X ⟶ S) (z : X) (
     (f.fiberι _).isEmbedding.injective (by rw [hz, f.fiberι_asFiber])
   rw [← Ideal.Quotient.eq_zero_iff_mem, ← (quotientStalkEquivFiberStalk f z).map_eq_zero_iff,
     quotientStalkEquivFiberStalk_mk]
-  rw [← Scheme.Hom.germ_stalkMap_apply]
+  rw [← AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply]
   exact Iff.of_eq (congrArg (· = 0) (congrArg ((f.fiberι (f z)).stalkMap (f.asFiber z)).hom
     (TopCat.Presheaf.germ_stalkSpecializes_apply X.presheaf hzU
       (Inseparable.of_eq (f.fiberι_asFiber z).symm).ge c)))
 
 /-- **On an integral fibre, membership of a germ in the extended maximal ideal does not depend on
 the point.** -/
-theorem germ_mem_map_maximalIdeal_iff_of_isIntegral {X S : Scheme.{u}} (f : X ⟶ S) (y : S)
-    [IsIntegral (f.fiber y)] {x ξ : X} (hx : f x = y) (hξ : f ξ = y) {U : X.Opens}
+theorem germ_mem_map_maximalIdeal_iff_of_isIntegral {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (y : S)
+    [AlgebraicGeometry.IsIntegral (f.fiber y)] {x ξ : X} (hx : f x = y) (hξ : f ξ = y) {U : X.Opens}
     (hxU : x ∈ U) (hξU : ξ ∈ U) (c : Γ(X, U)) :
     (X.presheaf.germ U x hxU c) ∈ Ideal.map (f.stalkMap x).hom
         (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x))) ↔
       (X.presheaf.germ U ξ hξU c) ∈ Ideal.map (f.stalkMap ξ).hom
         (IsLocalRing.maximalIdeal (S.presheaf.stalk (f ξ))) := by
-  obtain ⟨x', hx'⟩ : x ∈ Set.range (f.fiberι y) := by rwa [Scheme.Hom.range_fiberι]
-  obtain ⟨ξ', hξ'⟩ : ξ ∈ Set.range (f.fiberι y) := by rwa [Scheme.Hom.range_fiberι]
+  obtain ⟨x', hx'⟩ : x ∈ Set.range (f.fiberι y) := by rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι]
+  obtain ⟨ξ', hξ'⟩ : ξ ∈ Set.range (f.fiberι y) := by rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι]
   rw [germ_mem_map_maximalIdeal_iff f x y hx x' hx' hxU c,
     germ_mem_map_maximalIdeal_iff f ξ y hξ ξ' hξ' hξU c]
   have key : ∀ (z : f.fiber y) (hz : z ∈ f.fiberι y ⁻¹ᵁ U),
       (f.fiber y).presheaf.germ (f.fiberι y ⁻¹ᵁ U) z hz ((f.fiberι y).app U c) = 0 ↔
         (f.fiberι y).app U c = 0 := fun z hz =>
-    ⟨fun h => germ_injective_of_isIntegral (f.fiber y) z hz (h.trans (map_zero _).symm),
+    ⟨fun h => AlgebraicGeometry.germ_injective_of_isIntegral (f.fiber y) z hz (h.trans (map_zero _).symm),
       fun h => by rw [h, map_zero]⟩
   exact (key x' _).trans (key ξ' _).symm
 
 omit [IsDomain A] in
 /-- The pullback to a stalk of `X` of a function on `Spec A` vanishing at the image point lies in
 the ideal generated by the maximal ideal of the base. -/
-theorem stalkPullback_mem_map_maximalIdeal (z : X) (r : Γ(Spec (.of A), ⊤))
-    (hr : r ∈ ((isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨f z, trivial⟩).asIdeal) :
+theorem stalkPullback_mem_map_maximalIdeal (z : X) (r : Γ(AlgebraicGeometry.Spec (.of A), ⊤))
+    (hr : r ∈ ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).primeIdealOf ⟨f z, trivial⟩).asIdeal) :
     stalkPullback f ⊤ z trivial r ∈ Ideal.map (f.stalkMap z).hom
-      (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f z))) := by
-  let zs : (⊤ : (Spec (.of A)).Opens) := ⟨f z, trivial⟩
-  let : Algebra Γ(Spec (.of A), ⊤) ((Spec (.of A)).presheaf.stalk (f z)) :=
-    (Spec (.of A)).presheaf.algebra_section_stalk zs
-  have := (isAffineOpen_top (Spec (.of A))).isLocalization_stalk zs
+      (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f z))) := by
+  let zs : (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens) := ⟨f z, trivial⟩
+  let : Algebra Γ(AlgebraicGeometry.Spec (.of A), ⊤) ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f z)) :=
+    (AlgebraicGeometry.Spec (.of A)).presheaf.algebra_section_stalk zs
+  have := (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).isLocalization_stalk zs
   have h1 := Ideal.mem_map_of_mem (f.stalkMap z).hom
     ((IsLocalization.AtPrime.to_map_mem_maximal_iff _
-      ((isAffineOpen_top (Spec (.of A))).primeIdealOf zs).asIdeal r).2 hr)
-  change (f.stalkMap z).hom ((Spec (.of A)).presheaf.germ ⊤ (f z) trivial r) ∈ _ at h1
+      ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).primeIdealOf zs).asIdeal r).2 hr)
+  change (f.stalkMap z).hom ((AlgebraicGeometry.Spec (.of A)).presheaf.germ ⊤ (f z) trivial r) ∈ _ at h1
   convert h1 using 1
-  exact (Scheme.Hom.germ_stalkMap_apply f ⊤ z trivial r).symm
+  exact (AlgebraicGeometry.Scheme.Hom.germ_stalkMap_apply f ⊤ z trivial r).symm
 
 /-- **Membership of a germ in `𝔪_{S} · L_z`, read through a trivialization.** On an open `U`
 inside a trivializing open `V`, the germ of a global section `s` lies in the submodule generated by
@@ -302,11 +304,11 @@ theorem Γgerm_mem_smul_top_iff [ValuationRing A] (L : X.Modules) (s : Γ(L, ⊤
     (hz : z ∈ U) :
     (L.presheaf.Γgerm z).hom s ∈
       (Ideal.map (f.stalkMap z).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f z)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f z)))) •
         (⊤ : Submodule (X.presheaf.stalk z) (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf z)) ↔
     X.presheaf.germ U z hz (Stacks.NonvanishingOpen.triv t (homOfLE hUV) (resF L le_top s)) ∈
       Ideal.map (f.stalkMap z).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f z))) := by
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f z))) := by
   constructor
   · intro hs
     obtain ⟨W, hzW, r, hr, t', ht'⟩ := exists_res_eq_smul_of_germ_mem f L s z hs
@@ -341,7 +343,7 @@ theorem Γgerm_mem_smul_top_iff [ValuationRing A] (L : X.Modules) (s : Γ(L, ⊤
 trivializing open. -/
 private theorem exists_affineOpen_trivialization (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (x : X) :
-    ∃ (U V : X.Opens), IsAffineOpen U ∧ x ∈ U ∧ U ≤ V ∧
+    ∃ (U V : X.Opens), AlgebraicGeometry.IsAffineOpen U ∧ x ∈ U ∧ U ≤ V ∧
       Nonempty (Stacks.SheafDescent.Trivialization X.presheaf L.val V) := by
   obtain ⟨V, hV, htriv⟩ := Stacks.SheafRankOne.exists_cover_trivialization_of_isInvertible
     (X := X.toRingedSpace) X.ringCatSheaf.property L
@@ -352,24 +354,24 @@ private theorem exists_affineOpen_trivialization (L : X.Modules)
 
 /-- A function on an affine open vanishing at `x` lies in the vanishing ideal of the closure of
 `x`. -/
-private theorem mem_vanishingIdeal_closure_of_notMem_basicOpen {Y : Scheme.{u}} {U : Y.Opens}
-    (hU : IsAffineOpen U) {x : Y} {c : Γ(Y, U)} (hxb : x ∉ Y.basicOpen c) :
-    c ∈ (Scheme.IdealSheafData.vanishingIdeal
+private theorem mem_vanishingIdeal_closure_of_notMem_basicOpen {Y : AlgebraicGeometry.Scheme.{u}} {U : Y.Opens}
+    (hU : AlgebraicGeometry.IsAffineOpen U) {x : Y} {c : Γ(Y, U)} (hxb : x ∉ Y.basicOpen c) :
+    c ∈ (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨closure {x}, isClosed_closure⟩ : Closeds Y)).ideal ⟨U, hU⟩ := by
-  rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_ideal]
   refine (PrimeSpectrum.mem_vanishingIdeal _ _).2 fun p hp => ?_
   have hspec : x ⤳ hU.fromSpec p := specializes_iff_mem_closure.2 hp
   by_contra hcp
   have hpb : hU.fromSpec p ∈ Y.basicOpen c := by
-    rw [hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨_, hU.fromSpec_mem p⟩ c,
-      hU.primeIdealOf_fromSpec]
+    rw [hU.mem_basicOpen_iff_notMem_primeIdealOf ⟨_, (AlgebraicGeometry.IsAffineOpen.fromSpec_mem hU p)⟩ c,
+      (AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hU)]
     exact hcp
   exact hxb (hspec.mem_open (Y.basicOpen c).is_open' hpb)
 
 /-- **Going down along a flat quotient.** If `Γ(X, V') ⧸ (a)` is flat over `Γ(S, W)` and `a`
 vanishes at `x ∈ V'`, then `a` vanishes at a point of `V'` over every generization of `f x`. -/
-private theorem exists_mem_primeIdealOf_of_flat_quotient {X S : Scheme.{u}} (f : X ⟶ S)
-    {W : S.Opens} (hW : IsAffineOpen W) {V' : X.Opens} (hV' : IsAffineOpen V')
+private theorem exists_mem_primeIdealOf_of_flat_quotient {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    {W : S.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) {V' : X.Opens} (hV' : AlgebraicGeometry.IsAffineOpen V')
     (hV'W : V' ≤ f ⁻¹ᵁ W) {a : Γ(X, V')}
     (hflat : RingHom.Flat ((Ideal.Quotient.mk (Ideal.span {a})).comp (f.appLE W V' hV'W).hom))
     {x : X} (hxV' : x ∈ V') (haq : a ∈ (hV'.primeIdealOf ⟨x, hxV'⟩).asIdeal)
@@ -391,7 +393,7 @@ private theorem exists_mem_primeIdealOf_of_flat_quotient {X S : Scheme.{u}} (f :
     rw [← Ideal.comap_comap, Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective,
       sup_eq_left.2 hker]
     exact congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE W hW V' hV' hV'W hxV')
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE W hW V' hV' hV'W hxV')
   have hηW : η ∈ W := hηx.mem_open W.is_open' (hV'W hxV')
   have hle : (hW.primeIdealOf ⟨η, hηW⟩).asIdeal ≤ (hW.primeIdealOf ⟨f x, hV'W hxV'⟩).asIdeal := by
     refine (PrimeSpectrum.le_iff_specializes _ _).2 ?_
@@ -400,10 +402,10 @@ private theorem exists_mem_primeIdealOf_of_flat_quotient {X S : Scheme.{u}} (f :
   have : Q.LiesOver (hW.primeIdealOf ⟨f x, hV'W hxV'⟩).asIdeal := ⟨hQunder.symm⟩
   obtain ⟨P, -, hP, hPover⟩ := Ideal.exists_ideal_le_liesOver_of_le Q hle
   let P'' : PrimeSpectrum Γ(X, V') := ⟨P.comap (Ideal.Quotient.mk _), Ideal.comap_isPrime _ _⟩
-  have hyV' : hV'.fromSpec P'' ∈ V' := hV'.fromSpec_mem P''
-  have hyP : hV'.primeIdealOf ⟨_, hyV'⟩ = P'' := hV'.primeIdealOf_fromSpec P'' hyV'
+  have hyV' : hV'.fromSpec P'' ∈ V' := (AlgebraicGeometry.IsAffineOpen.fromSpec_mem hV' P'')
+  have hyP : hV'.primeIdealOf ⟨_, hyV'⟩ = P'' := (AlgebraicGeometry.IsAffineOpen.primeIdealOf_fromSpec hV' P'' hyV')
   refine ⟨hV'.fromSpec P'', hyV', ?_, ?_⟩
-  · have h1 := IsAffineOpen.comap_primeIdealOf_appLE W hW V' hV' hV'W hyV'
+  · have h1 := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE W hW V' hV' hV'W hyV'
     rw [hyP] at h1
     have h2 : hW.primeIdealOf ⟨f (hV'.fromSpec P''), hV'W hyV'⟩ = hW.primeIdealOf ⟨η, hηW⟩ := by
       rw [← h1]
@@ -423,15 +425,15 @@ generic point, does not vanish at that point.** This is the local flatness argum
 [Stacks, Tag 0EX8]: were `s` to vanish at `x`, the zero scheme of `s` would be flat over `A`
 near `x` (Stacks 062Y), and flatness would carry its point `x` of the closed fibre to a point of
 the generic fibre at which `s` vanishes. -/
-theorem mem_nonvanishingLocus_of_not_mem [ValuationRing A] [Flat f] [LocallyOfFinitePresentation f]
+theorem mem_nonvanishingLocus_of_not_mem [ValuationRing A] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (s : Γ(L, ⊤))
-    (hgen : ∀ y : X, f y = genericPoint (Spec (.of A)) → y ∈ Stacks.Ample.nonvanishingLocus L s)
+    (hgen : ∀ y : X, f y = genericPoint (AlgebraicGeometry.Spec (.of A)) → y ∈ Stacks.Ample.nonvanishingLocus L s)
     (x : X)
     (hdom : IsDomain (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)))))
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)))))
     (hx : (L.presheaf.Γgerm x).hom s ∉
       (Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)))) •
         (⊤ : Submodule (X.presheaf.stalk x) (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf x))) :
     x ∈ Stacks.Ample.nonvanishingLocus L s := by
   by_contra hxN
@@ -439,20 +441,20 @@ theorem mem_nonvanishingLocus_of_not_mem [ValuationRing A] [Flat f] [LocallyOfFi
   let t := t₀.comp (homOfLE hUV)
   set c : Γ(X, U) := Stacks.NonvanishingOpen.trivTop t s
   have hcI : X.presheaf.germ U x hxU c ∉ Ideal.map (f.stalkMap x).hom
-      (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x))) :=
+      (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x))) :=
     fun h => hx ((Γgerm_mem_smul_top_iff f L s t le_rfl hxU).2 h)
   have hreg : IsSMulRegular
       (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x))))
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x))))
       (Ideal.Quotient.mk (Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x))))
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x))))
         ((X.presheaf.germ U x hxU).hom c)) :=
     (IsRegular.of_ne_zero' (fun h => hcI (Ideal.Quotient.eq_zero_iff_mem.1 h))).left
   -- the closed subscheme cut out by the closure of `x`
-  let Z := Scheme.IdealSheafData.vanishingIdeal (⟨closure {x}, isClosed_closure⟩ : Closeds X)
+  let Z := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨closure {x}, isClosed_closure⟩ : Closeds X)
   have hxZ : x ∈ Z.support := by
     change x ∈ (Z.support : Set X)
-    rw [Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
     exact subset_closure rfl
   have hxb : x ∉ X.basicOpen c := fun h =>
     hxN ((Set.ext_iff.1 (Stacks.NonvanishingOpen.nonvanishingLocus_inter t s) x).2 h).1
@@ -461,18 +463,18 @@ theorem mem_nonvanishingLocus_of_not_mem [ValuationRing A] [Flat f] [LocallyOfFi
       (mem_vanishingIdeal_closure_of_notMem_basicOpen hU hxb) hreg
   -- the point `x`, as a prime of the quotient
   have hxa : x ∉ X.basicOpen a := by
-    rw [ha, Scheme.basicOpen_res]
+    rw [ha, AlgebraicGeometry.Scheme.basicOpen_res]
     exact fun h => hxb h.2
   have haq : a ∈ (hV'.primeIdealOf ⟨x, hxV'⟩).asIdeal := by
     by_contra h
     exact hxa ((hV'.mem_basicOpen_iff_notMem_primeIdealOf ⟨x, hxV'⟩ a).2 h)
-  have hηx : genericPoint (Spec (.of A)) ⤳ f x :=
-    (genericPoint_spec (Spec (.of A))).specializes (Set.mem_univ _)
+  have hηx : genericPoint (AlgebraicGeometry.Spec (.of A)) ⤳ f x :=
+    (genericPoint_spec (AlgebraicGeometry.Spec (.of A))).specializes (Set.mem_univ _)
   obtain ⟨y, hyV', hfy, hya⟩ :=
     exists_mem_primeIdealOf_of_flat_quotient f hW hV' hV'W hflat hxV' haq hηx
   -- `s` does not vanish at `y`, yet `a` lies in the prime of `y`
   refine (hV'.mem_basicOpen_iff_notMem_primeIdealOf ⟨y, hyV'⟩ a).1 ?_ hya
-  rw [ha, Scheme.basicOpen_res]
+  rw [ha, AlgebraicGeometry.Scheme.basicOpen_res]
   exact ⟨hyV', (Set.ext_iff.1 (Stacks.NonvanishingOpen.nonvanishingLocus_inter t s) y).1
     ⟨hgen y hfy, hV'U hyV'⟩⟩
 
@@ -491,17 +493,17 @@ theorem free_sections_of_isFlatOver [ValuationRing A] (L : X.Modules)
     rintro m ⟨⟨a, ha⟩, hm⟩
     have ha0 : a ≠ 0 := nonZeroDivisors.ne_zero ha
     change (Stacks.Cech.globalRingHom f).hom a • m = 0 at hm
-    refine eq_zero_of_appLE_smul_eq_zero f L hflat ((Scheme.ΓSpecIso (.of A)).inv a)
+    refine eq_zero_of_appLE_smul_eq_zero f L hflat ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a)
       (fun h => ha0 ?_) m ?_
-    · simpa using congrArg (Scheme.ΓSpecIso (.of A)).hom h
+    · simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom h
     · convert hm using 2
       change (f.appLE ⊤ (f ⁻¹ᵁ ⊤) le_rfl).hom _ = _
-      rw [Scheme.Hom.appLE_eq_app]
+      rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
       rfl
   exact Module.free_of_flat_of_isLocalRing
 
 /-- A unit global function, as a section of `𝒪_X`, vanishes nowhere. -/
-theorem mem_nonvanishingLocus_unitModule_of_isUnit {Y : Scheme.{u}}
+theorem mem_nonvanishingLocus_unitModule_of_isUnit {Y : AlgebraicGeometry.Scheme.{u}}
     (c : Γ(Stacks.Ample.unitModule Y, ⊤)) (hc : IsUnit (show Γ(Y, ⊤) from c)) (y : Y) :
     y ∈ Stacks.Ample.nonvanishingLocus (Stacks.Ample.unitModule Y) c := by
   intro h
@@ -510,37 +512,37 @@ theorem mem_nonvanishingLocus_unitModule_of_isUnit {Y : Scheme.{u}}
   exact (IsLocalRing.mem_maximalIdeal _).1 hm (hc.map _)
 
 /-- A nonzero global function on the spectrum of a field is a unit. -/
-private theorem isUnit_Γ_Spec_of_ne_zero (K : Type u) [Field K] {κ : Γ(Spec (.of K), ⊤)}
+private theorem isUnit_Γ_Spec_of_ne_zero (K : Type u) [Field K] {κ : Γ(AlgebraicGeometry.Spec (.of K), ⊤)}
     (hκ : κ ≠ 0) : IsUnit κ := by
-  have h1 : (Scheme.ΓSpecIso (.of K)).hom κ ≠ 0 := fun h => hκ (by
-    simpa using congrArg (Scheme.ΓSpecIso (.of K)).inv h)
-  simpa using (Ne.isUnit h1).map (Scheme.ΓSpecIso (.of K)).inv.hom
+  have h1 : (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom κ ≠ 0 := fun h => hκ (by
+    simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv h)
+  simpa using (Ne.isUnit h1).map (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).inv.hom
 
 /-- If `Γ(Spec K, 𝒪) → Γ(Y, 𝒪)` is bijective for a field `K`, then every nonzero global function
 on `Y` is a unit. -/
-private theorem isUnit_of_bijective_appTop (K : Type u) [Field K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) (hΓ : Function.Bijective g.appTop.hom) {c : Γ(Y, ⊤)} (hc : c ≠ 0) :
+private theorem isUnit_of_bijective_appTop (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (hΓ : Function.Bijective g.appTop.hom) {c : Γ(Y, ⊤)} (hc : c ≠ 0) :
     IsUnit c := by
   obtain ⟨κ, rfl⟩ := hΓ.2 c
   exact (isUnit_Γ_Spec_of_ne_zero K fun h => hc (by rw [h, map_zero])).map _
 
 /-- If `Γ(Spec K, 𝒪) → Γ(Y, 𝒪)` is bijective for a field `K`, then `Γ(Y, 𝒪)` is nontrivial. -/
-private theorem one_ne_zero_of_bijective_appTop (K : Type u) [Field K] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (.of K)) (hΓ : Function.Bijective g.appTop.hom) : (1 : Γ(Y, ⊤)) ≠ 0 := by
+private theorem one_ne_zero_of_bijective_appTop (K : Type u) [Field K] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (.of K)) (hΓ : Function.Bijective g.appTop.hom) : (1 : Γ(Y, ⊤)) ≠ 0 := by
   intro h
   have h' : g.appTop.hom 1 = g.appTop.hom 0 := by
     rwa [map_one, map_zero]
   have := hΓ.1 h'
-  exact one_ne_zero (α := Γ(Spec (.of K), ⊤)) (by
-    simpa using congrArg (Scheme.ΓSpecIso (.of K)).hom this)
+  exact one_ne_zero (α := Γ(AlgebraicGeometry.Spec (.of K), ⊤)) (by
+    simpa using congrArg (AlgebraicGeometry.Scheme.ΓSpecIso (.of K)).hom this)
 
 /-- Every point of `X` over the generic point of `Spec A` lies on the generic fibre. -/
 private theorem mem_range_fst_of_eq_genericPoint (K : Type u) [Field K] [Algebra A K]
-    [IsFractionRing A K] {y : X} (hy : f y = genericPoint (Spec (.of A))) :
-    y ∈ Set.range (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A K)))) := by
-  rw [Scheme.Pullback.range_fst]
+    [IsFractionRing A K] {y : X} (hy : f y = genericPoint (AlgebraicGeometry.Spec (.of A))) :
+    y ∈ Set.range (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))) := by
+  rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
   refine ⟨IsLocalRing.closedPoint K, ?_⟩
-  rw [hy, genericPoint_eq_bot_of_affine]
+  rw [hy, AlgebraicGeometry.genericPoint_eq_bot_of_affine]
   apply PrimeSpectrum.ext
   change Ideal.comap (algebraMap A K) (IsLocalRing.maximalIdeal K) = ⊥
   rw [IsLocalRing.maximalIdeal_eq_bot, ← RingHom.ker_eq_comap_bot]
@@ -551,18 +553,18 @@ omit [IsDomain A] in
 through a trivialization `ε`. -/
 private noncomputable abbrev genericFibreSection (K : Type u) [Field K] [Algebra A K]
     (L : X.Modules)
-    (ε : (Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A K))))).obj L ≅ Stacks.Ample.unitModule _) :
-    Γ(L, ⊤) →+ Γ(pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K))), ⊤) :=
+    Γ(L, ⊤) →+ Γ(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))), ⊤) :=
   (ε.hom.app ⊤).hom.comp (Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackUnitSections
-    (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap A K)))) L ⊤)
+    (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))) L ⊤)
 
 omit [IsDomain A] in
 /-- The pullback to the generic fibre of a global section of `L`, read through a trivialization
 `ε`, lies in the ideal spanned by the pullbacks of a basis of `Γ(X, L)`. -/
 private theorem pullback_mem_span_pullback_basis (K : Type u) [Field K] [Algebra A K]
     (L : X.Modules)
-    (ε : (Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A K))))).obj L ≅ Stacks.Ample.unitModule _)
     {ι : Type u} [Finite ι]
     (b : letI : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
@@ -572,8 +574,8 @@ private theorem pullback_mem_span_pullback_basis (K : Type u) [Field K] [Algebra
   classical
   let := Fintype.ofFinite ι
   let : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
-  let g := Spec.map (CommRingCat.ofHom (algebraMap A K))
-  have hψsmul : ∀ (r : A) (a : Γ(L, ⊤)), ∃ l : Γ(pullback f g, ⊤),
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
+  have hψsmul : ∀ (r : A) (a : Γ(L, ⊤)), ∃ l : Γ(Limits.pullback f g, ⊤),
       genericFibreSection f K L ε (r • a) = l * genericFibreSection f K L ε a := by
     intro r a
     refine ⟨(pullback.fst f g).app ⊤ ((Stacks.Cech.globalRingHom f).hom r), ?_⟩
@@ -581,7 +583,7 @@ private theorem pullback_mem_span_pullback_basis (K : Type u) [Field K] [Algebra
       (Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackUnitSections
       (pullback.fst f g) L ⊤ ((Stacks.Cech.globalRingHom f).hom r • a)) = _
     rw [Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackUnitSections_smul,
-      Scheme.Modules.Hom.app_smul]
+      AlgebraicGeometry.Scheme.Modules.Hom.app_smul]
     rfl
   rw [← b.sum_repr a, map_sum]
   refine Ideal.sum_mem _ fun i _ => ?_
@@ -594,34 +596,34 @@ omit [IsDomain A] in
 ([Stacks, Tag 02KH] in degree zero), the pullbacks of a basis of `Γ(X, L)`, read through a
 trivialization `ε`, generate `Γ(X_K, 𝒪)` as an ideal. -/
 private theorem one_mem_span_pullback_basis (K : Type u) [Field K] [Algebra A K]
-    [IsFractionRing A K] [IsProper f] (L : X.Modules) [L.IsQuasicoherent]
-    (ε : (Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom
+    [IsFractionRing A K] [AlgebraicGeometry.IsProper f] (L : X.Modules) [L.IsQuasicoherent]
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A K))))).obj L ≅ Stacks.Ample.unitModule _)
     {ι : Type u} [Finite ι]
     (b : letI : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
       Module.Basis ι A Γ(L, ⊤)) :
-    (1 : Γ(pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K))), ⊤)) ∈
+    (1 : Γ(Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))), ⊤)) ∈
       Ideal.span (Set.range fun i => genericFibreSection f K L ε (b i)) := by
-  let g := Spec.map (CommRingCat.ofHom (algebraMap A K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
   have H := IsPullback.of_hasPullback f g
-  have : Flat g := Flat.SpecMap_iff.2
+  have : AlgebraicGeometry.Flat g := AlgebraicGeometry.Flat.SpecMap_iff.2
     ((RingHom.flat_algebraMap_iff).2 (IsLocalization.flat K (nonZeroDivisors A)))
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   let := Stacks.AlgebraicGeometry.SectionsBaseChange.baseAlgebra g
   let := Stacks.AlgebraicGeometry.SectionsBaseChange.baseModule f L ⊤
   let := Stacks.AlgebraicGeometry.SectionsBaseChange.baseModule (pullback.fst f g ≫ f)
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj L) ⊤
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj L) ⊤
   let := Stacks.AlgebraicGeometry.SectionsBaseChange.baseModule (pullback.snd f g)
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj L) ⊤
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj L) ⊤
   have := Stacks.AlgebraicGeometry.SectionsBaseChange.baseTower H
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj L) ⊤
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj L) ⊤
   obtain ⟨e, he⟩ :=
     Stacks.AlgebraicGeometry.SectionsBaseChange.exists_linearEquiv_sections_baseChange H L
-  let χ : (TensorProduct Γ(Spec (.of A), ⊤) Γ(Spec (.of K), ⊤) Γ(L, ⊤)) →+
-      Γ(pullback f g, ⊤) :=
+  let χ : (TensorProduct Γ(AlgebraicGeometry.Spec (.of A), ⊤) Γ(AlgebraicGeometry.Spec (.of K), ⊤) Γ(L, ⊤)) →+
+      Γ(Limits.pullback f g, ⊤) :=
     (ε.hom.app ⊤).hom.comp e.toLinearMap.toAddMonoidHom
-  have hχ : ∀ (β : Γ(Spec (.of K), ⊤)) (a : Γ(L, ⊤)), ∃ l : Γ(pullback f g, ⊤),
+  have hχ : ∀ (β : Γ(AlgebraicGeometry.Spec (.of K), ⊤)) (a : Γ(L, ⊤)), ∃ l : Γ(Limits.pullback f g, ⊤),
       χ (β ⊗ₜ a) = l * genericFibreSection f K L ε a := by
     intro β a
     refine ⟨((pullback.snd f g).appLE ⊤ ⊤ (le_preimage_top _ ⊤)).hom β, ?_⟩
@@ -631,14 +633,14 @@ private theorem one_mem_span_pullback_basis (K : Type u) [Field K] [Algebra A K]
         (((pullback.snd f g).appLE ⊤ ⊤ _).hom β •
           Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackSectionsHom (pullback.fst f g) L ⊤ ⊤
             _ a) = _
-    rw [Scheme.Modules.Hom.app_smul,
+    rw [AlgebraicGeometry.Scheme.Modules.Hom.app_smul,
       Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackSectionsHom_top]
     rfl
-  let one' : Γ(Stacks.Ample.unitModule (pullback f g), ⊤) := (1 : Γ(pullback f g, ⊤))
+  let one' : Γ(Stacks.Ample.unitModule (Limits.pullback f g), ⊤) := (1 : Γ(Limits.pullback f g, ⊤))
   obtain ⟨z, hz⟩ : ∃ z, χ z = 1 := ⟨e.symm (ε.inv.app ⊤ one'), by
     change ε.hom.app ⊤ (e (e.symm _)) = _
     rw [LinearEquiv.apply_symm_apply, ← ConcreteCategory.comp_apply,
-      ← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id, Scheme.Modules.Hom.id_app]
+      ← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, Iso.inv_hom_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app]
     rfl⟩
   rw [← hz]
   clear hz
@@ -658,32 +660,32 @@ of any basis of `Γ(X, L)` over `A` vanishes at no point of `X` over the generic
 span `Γ(X_K, L_K) ≅ Γ(X_K, 𝒪) = K`, so one of them is a nonzero constant times a trivializing
 section. -/
 theorem exists_basis_mem_nonvanishingLocus [ValuationRing A] (K : Type u) [Field K]
-    [Algebra A K] [IsFractionRing A K] [IsProper f] (L : X.Modules) [L.IsQuasicoherent]
-    (ε : (Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom
+    [Algebra A K] [IsFractionRing A K] [AlgebraicGeometry.IsProper f] (L : X.Modules) [L.IsQuasicoherent]
+    (ε : (AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap A K))))).obj L ≅ Stacks.Ample.unitModule _)
     (hΓ : Function.Bijective
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).appTop.hom)
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))).appTop.hom)
     {ι : Type u} [Finite ι]
     (b : letI : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
       Module.Basis ι A Γ(L, ⊤)) :
-    ∃ i, ∀ y : X, f y = genericPoint (Spec (.of A)) →
+    ∃ i, ∀ y : X, f y = genericPoint (AlgebraicGeometry.Spec (.of A)) →
       y ∈ Stacks.Ample.nonvanishingLocus L (b i) := by
   obtain ⟨i, hi⟩ : ∃ i, genericFibreSection f K L ε (b i) ≠ 0 := by
     by_contra! hcon
     have h1J := one_mem_span_pullback_basis f K L ε b
     rw [Ideal.span_eq_bot.2 ((Set.forall_mem_range (p := (· = 0))).2 hcon), Ideal.mem_bot] at h1J
     exact one_ne_zero_of_bijective_appTop K _ hΓ h1J
-  let g := Spec.map (CommRingCat.ofHom (algebraMap A K))
+  let g := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K))
   refine ⟨i, fun y hy => ?_⟩
   -- the pulled-back basis section vanishes nowhere on the generic fibre
-  have hpN : Stacks.Ample.nonvanishingLocus ((Scheme.Modules.pullback (pullback.fst f g)).obj L)
+  have hpN : Stacks.Ample.nonvanishingLocus ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj L)
       (Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackUnitSections (pullback.fst f g) L ⊤
         (b i)) = Set.univ :=
     (Stacks.Ample.nonvanishingLocus_congr ε _).symm.trans (Set.eq_univ_of_forall fun y' =>
       mem_nonvanishingLocus_unitModule_of_isUnit _ (isUnit_of_bijective_appTop K _ hΓ hi) y')
   have hpre := Stacks.NonvanishingPullback.preimage_nonvanishingLocus (pullback.fst f g) L (b i)
   change (pullback.fst f g).base ⁻¹' _ = Stacks.Ample.nonvanishingLocus
-    ((Scheme.Modules.pullback (pullback.fst f g)).obj L)
+    ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst f g)).obj L)
       (Stacks.AlgebraicGeometry.SectionsBaseChange.pullbackUnitSections (pullback.fst f g) L ⊤
         (b i)) at hpre
   rw [hpN] at hpre
@@ -698,7 +700,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 omit [IsDomain A] in
 /-- An invertible module on a scheme is finite locally free of rank one, quasi-coherent, of
 finite presentation and, over a flat base, flat over the base. -/
-theorem isFlatOver_and_isFinitePresentation_of_isInvertible [Flat f] (L : X.Modules)
+theorem isFlatOver_and_isFinitePresentation_of_isInvertible [AlgebraicGeometry.Flat f] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     L.IsQuasicoherent ∧ L.IsFinitePresentation ∧ IsFlatOver f.toLRSHom.toShHom L := by
   have hL1 := Stacks.SheafOfModules.isFiniteLocallyFreeOfRank_one_of_isInvertible
@@ -715,7 +717,7 @@ theorem isFlatOver_and_isFinitePresentation_of_isInvertible [Flat f] (L : X.Modu
 over a valuation ring form a finite module**, by [Stacks, Tag 0A1H]: `RΓ(X, L)` is
 perfect ([Stacks, Tag 0B91]), so its cohomology is coherent ([Stacks, Tag 0EX6]). -/
 theorem finite_sections_of_isInvertible
-    [ValuationRing A] [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+    [ValuationRing A] [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     letI : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
     Module.Finite A Γ(L, ⊤) := by
@@ -747,7 +749,7 @@ theorem finite_sections_of_isInvertible
 
 /-- Over a valuation ring, every point of a proper scheme specializes to a point of the closed
 fibre. -/
-private theorem exists_specializes_closedPoint_of_isProper [ValuationRing A] [IsProper f] (y : X) :
+private theorem exists_specializes_closedPoint_of_isProper [ValuationRing A] [AlgebraicGeometry.IsProper f] (y : X) :
     ∃ c : X, y ⤳ c ∧ f c = IsLocalRing.closedPoint A := by
   have hcl : IsClosed (f.base '' closure {y}) := f.isClosedMap _ isClosed_closure
   obtain ⟨c, hc, hcm⟩ :=
@@ -759,13 +761,13 @@ point.** For points `x` and `ξ ⤳ x` of an integral fibre, the germ of `s` lie
 generated by the maximal ideal of the base at `x` exactly when it does at `ξ`. -/
 private theorem Γgerm_mem_smul_top_iff_of_isIntegral [ValuationRing A] (L : X.Modules)
     [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (s : Γ(L, ⊤))
-    (m : Spec (.of A)) [IsIntegral (f.fiber m)] {x ξ : X} (hx : f x = m) (hξm : f ξ = m)
+    (m : AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsIntegral (f.fiber m)] {x ξ : X} (hx : f x = m) (hξm : f ξ = m)
     (hξx : ξ ⤳ x) :
     (L.presheaf.Γgerm x).hom s ∈ (Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)))) •
         (⊤ : Submodule (X.presheaf.stalk x) (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf x)) ↔
       (L.presheaf.Γgerm ξ).hom s ∈ (Ideal.map (f.stalkMap ξ).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f ξ)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f ξ)))) •
         (⊤ : Submodule (X.presheaf.stalk ξ)
           (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf ξ)) := by
   obtain ⟨U, V, -, hxU, hUV, ⟨t⟩⟩ := exists_affineOpen_trivialization L x
@@ -776,37 +778,37 @@ private theorem Γgerm_mem_smul_top_iff_of_isIntegral [ValuationRing A] (L : X.M
 /-- **A basis element is not divisible on the closed fibre.** If at every point of the closed
 fibre the germ of a basis element of `Γ(X, L)` lay in `𝔪_A · L`, then the basis element would be
 globally divisible by a non-unit of `A`, which it is not. -/
-private theorem not_forall_Γgerm_mem_smul_top_of_basis [ValuationRing A] [IsProper f]
+private theorem not_forall_Γgerm_mem_smul_top_of_basis [ValuationRing A] [AlgebraicGeometry.IsProper f]
     (L : X.Modules)
     (hflat : IsFlatOver f.toLRSHom.toShHom L) {ι : Type*}
     (b : letI : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
       Module.Basis ι A Γ(L, ⊤)) (i : ι)
     (H : ∀ x : X, f x = IsLocalRing.closedPoint A →
       (L.presheaf.Γgerm x).hom (b i) ∈ (Ideal.map (f.stalkMap x).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)))) •
         (⊤ : Submodule (X.presheaf.stalk x)
           (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf x))) : False := by
   let : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
-  set m : Spec (.of A) := IsLocalRing.closedPoint A
-  set P := ((isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨m, trivial⟩).asIdeal
-  have H' : ∀ x ∈ f.base ⁻¹' {m}, ∃ (W : X.Opens) (_ : x ∈ W) (r : Γ(Spec (.of A), ⊤)),
+  set m : AlgebraicGeometry.Spec (.of A) := IsLocalRing.closedPoint A
+  set P := ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).primeIdealOf ⟨m, trivial⟩).asIdeal
+  have H' : ∀ x ∈ f.base ⁻¹' {m}, ∃ (W : X.Opens) (_ : x ∈ W) (r : Γ(AlgebraicGeometry.Spec (.of A), ⊤)),
       r ∈ P ∧ ∃ t : Γ(L, W), resF L le_top (b i) = (f.appLE ⊤ W (le_preimage_top f W) r) • t := by
     intro x hx
     obtain ⟨W, hxW, r, hr, t, ht⟩ := exists_res_eq_smul_of_germ_mem f L (b i) x (H x hx)
-    have hpt : (⟨f x, trivial⟩ : (⊤ : (Spec (.of A)).Opens)) = ⟨m, trivial⟩ := Subtype.ext hx
+    have hpt : (⟨f x, trivial⟩ : (⊤ : (AlgebraicGeometry.Spec (.of A)).Opens)) = ⟨m, trivial⟩ := Subtype.ext hx
     rw [hpt] at hr
     exact ⟨W, hxW, r, hr, t, ht⟩
   obtain ⟨r, hrP, t, hst⟩ := exists_eq_smul_of_forall_mem f L hflat (b i) P (f.base ⁻¹' {m})
     (f.isCompact_preimage_singleton m)
     (fun y => (exists_specializes_closedPoint_of_isProper f y).elim fun c hc => ⟨c, hc.2, hc.1⟩) H'
-  set a : A := (Scheme.ΓSpecIso (.of A)).hom r
+  set a : A := (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).hom r
   have hsa : b i = a • t := by
     rw [hst]
     change _ = (Stacks.Cech.globalRingHom f).hom a • t
     congr 1
     change (f.appLE ⊤ (f ⁻¹ᵁ ⊤) le_rfl).hom r = _
-    rw [Scheme.Hom.appLE_eq_app]
-    change _ = (f.appTop).hom ((Scheme.ΓSpecIso (.of A)).inv a)
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
+    change _ = (f.appTop).hom ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv a)
     simp only [a, ← ConcreteCategory.comp_apply, Iso.hom_inv_id, CategoryTheory.id_apply]
     rfl
   have h1 := congrArg (fun z => b.repr z i) hsa
@@ -814,8 +816,8 @@ private theorem not_forall_Γgerm_mem_smul_top_of_basis [ValuationRing A] [IsPro
     Finsupp.smul_apply, smul_eq_mul] at h1
   have hua : IsUnit a := IsUnit.of_mul_eq_one _ h1.symm
   have hur : IsUnit r := by
-    simpa [a] using hua.map (Scheme.ΓSpecIso (.of A)).inv.hom
-  exact ((isAffineOpen_top (Spec (.of A))).primeIdealOf ⟨m, trivial⟩).isPrime.ne_top
+    simpa [a] using hua.map (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv.hom
+  exact ((AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of A))).primeIdealOf ⟨m, trivial⟩).isPrime.ne_top
     (Ideal.eq_top_of_isUnit_mem _ hrP hur)
 
 /-- **[Stacks, Tag 0EX8].** Let `f : X ⟶ Spec A` be a proper flat
@@ -825,16 +827,16 @@ fibre is integral, and that `K = H⁰(X_K, 𝒪_{X_K})`. Then `L` is trivial. -/
 @[stacks 0EX8]
 theorem isTrivial_of_isTrivial_genericFiber
     [ValuationRing A] (K : Type u) [Field K] [Algebra A K] [IsFractionRing A K]
-    [IsProper f] [Flat f] [LocallyOfFinitePresentation f]
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hgen : SheafOfModules.IsTrivial
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).presheaf
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).ringCatSheaf.property
+      (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))).presheaf
+      (Limits.pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))).ringCatSheaf.property
       ((modulePullback (pullback.fst f
-        (Spec.map (CommRingCat.ofHom (algebraMap A K)))).toLRSHom.toShHom).obj L))
-    [IsIntegral (f.fiber (IsLocalRing.closedPoint A))]
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))).toLRSHom.toShHom).obj L))
+    [AlgebraicGeometry.IsIntegral (f.fiber (IsLocalRing.closedPoint A))]
     (hΓ : Function.Bijective
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A K)))).appTop.hom) :
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A K)))).appTop.hom) :
     SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property L := by
   obtain ⟨hqc, hfpL, hflat⟩ := isFlatOver_and_isFinitePresentation_of_isInvertible f L
   let : Module A Γ(L, ⊤) := Module.compHom _ (Stacks.Cech.globalRingHom f).hom
@@ -844,29 +846,29 @@ theorem isTrivial_of_isTrivial_genericFiber
   obtain ⟨ε⟩ := hgen
   obtain ⟨i, hgen'⟩ := exists_basis_mem_nonvanishingLocus f K L ε hΓ b
   have : Stacks.Ample.IsInvertibleModule X L := ‹_›
-  set m : Spec (.of A) := IsLocalRing.closedPoint A
+  set m : AlgebraicGeometry.Spec (.of A) := IsLocalRing.closedPoint A
   -- the generic point of the closed fibre
   set ξ : X := f.fiberι m (genericPoint (f.fiber m))
   have hξm : f ξ = m := by
     have : ξ ∈ Set.range (f.fiberι m) := ⟨_, rfl⟩
-    rwa [Scheme.Hom.range_fiberι] at this
+    rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at this
   have hξx : ∀ x : X, f x = m → ξ ⤳ x := by
     intro x hx
-    obtain ⟨x', rfl⟩ : x ∈ Set.range (f.fiberι m) := by rwa [Scheme.Hom.range_fiberι]
+    obtain ⟨x', rfl⟩ : x ∈ Set.range (f.fiberι m) := by rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι]
     exact ((genericPoint_spec (f.fiber m)).specializes (Set.mem_univ x')).map
       (f.fiberι m).continuous
   -- the closed fibre lies in the nonvanishing locus
   have hX0 : ∀ x : X, f x = m → x ∈ Stacks.Ample.nonvanishingLocus L (b i) := by
     by_cases hξs : (L.presheaf.Γgerm ξ).hom (b i) ∈ (Ideal.map (f.stalkMap ξ).hom
-        (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f ξ)))) •
+        (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f ξ)))) •
         (⊤ : Submodule (X.presheaf.stalk ξ) (TopCat.Presheaf.stalk (C := Ab.{u}) L.presheaf ξ))
     · -- `s` would be divisible by a non-unit of `A`
       exact (not_forall_Γgerm_mem_smul_top_of_basis f L hflat b i fun x hx =>
         (Γgerm_mem_smul_top_iff_of_isIntegral f L (b i) m hx hξm (hξx x hx)).2 hξs).elim
     · intro x hx
       have hdom : IsDomain (X.presheaf.stalk x ⧸ Ideal.map (f.stalkMap x).hom
-          (IsLocalRing.maximalIdeal ((Spec (.of A)).presheaf.stalk (f x)))) := by
-        have : IsIntegral (f.fiber (f x)) := by rw [hx]; infer_instance
+          (IsLocalRing.maximalIdeal ((AlgebraicGeometry.Spec (.of A)).presheaf.stalk (f x)))) := by
+        have : AlgebraicGeometry.IsIntegral (f.fiber (f x)) := by rw [hx]; infer_instance
         exact MulEquiv.isDomain _ (quotientStalkEquivFiberStalk f x).toMulEquiv
       exact mem_nonvanishingLocus_of_not_mem f L (b i) hgen' x hdom fun h =>
         hξs ((Γgerm_mem_smul_top_iff_of_isIntegral f L (b i) m hx hξm (hξx x hx)).1 h)
@@ -883,3 +885,4 @@ end Finiteness
 end AlgebraicGeometry.ValuativeTriviality
 
 end
+end Stacks

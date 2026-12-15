@@ -37,9 +37,10 @@ Descent along a Zariski covering is thus obtained from the stronger faithfully f
 * [Stacks Project, Tag 04HS](https://stacks.math.columbia.edu/tag/04HS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
@@ -81,3 +82,4 @@ end AlgebraicGeometry.BigZariskiOver
 add_to_stacks 04HS "big Zariski structure sheaf" AlgebraicGeometry.BigZariskiOver.structureSheaf
 
 end
+end Stacks

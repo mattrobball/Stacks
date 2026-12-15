@@ -22,9 +22,10 @@ least `min(2, dim A_𝔮)`.
   Cohen–Macaulay.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -206,3 +207,4 @@ theorem min_two_ringKrullDim_le_moduleDepth_localizedModule_homology_relativeDua
 end Dualizing
 
 end
+end Stacks

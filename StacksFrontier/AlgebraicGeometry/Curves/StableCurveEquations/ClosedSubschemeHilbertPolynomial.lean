@@ -37,38 +37,40 @@ The resulting Hilbert polynomial of a curve, `d · deg(φ^* 𝒪(1)) + χ(X, �
 * [Stacks Project, Tag 01MU](https://stacks.math.columbia.edu/tag/01MU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.ProjTwistTensorPow (twistOver twistOverMulIso twistZeroIsoUnit)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-variable {k : Type u} [Field k] {n : ℕ} {X : Scheme.{u}}
-  (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [IsClosedImmersion φ]
+variable {k : Type u} [Field k] {n : ℕ} {X : AlgebraicGeometry.Scheme.{u}}
+  (φ : X ⟶ projectiveSpaceOverRing n (.of k)) [AlgebraicGeometry.IsClosedImmersion φ]
 
 /-- **The Hilbert polynomial of `φ_* 𝒪_X` is the Euler characteristic of `φ^* 𝒪(d)` on `X`.**
 `(φ_* 𝒪_X)(d) = φ_* 𝒪_X ⊗ 𝒪(d) ≅ φ_*(𝒪_X ⊗ φ^* 𝒪(d)) ≅ φ_*(φ^* 𝒪(d))` by the projection formula
 at a closed immersion, and cohomology does not change under pushforward along a closed
 immersion. -/
 theorem hilbertPolynomial_pushforward_unit_eq_finsum
-    [((Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((AlgebraicGeometry.Scheme.Modules.pushforward φ).obj (SheafOfModules.unit X.ringCatSheaf)))]
     (d : ℤ) :
-    hilbertPolynomial k n ((Scheme.Modules.pushforward φ).obj
+    hilbertPolynomial k n ((AlgebraicGeometry.Scheme.Modules.pushforward φ).obj
         (SheafOfModules.unit X.ringCatSheaf)) d =
       ∑ᶠ i : ℕ, (-1 : ℤ) ^ i * (Module.finrank k (cohomologyOverField k
-        (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k)))
-        ((Scheme.Modules.pullback φ).obj (twistOver n (Spec (.of k)) d)) i) : ℤ) := by
+        (φ ≫ (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k)))
+        ((AlgebraicGeometry.Scheme.Modules.pullback φ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) d)) i) : ℤ) := by
   unfold hilbertPolynomial
   refine finsum_congr fun i => ?_
   congr 2
   refine (finrank_cohomologyOverField_eq_of_iso k _
     (Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso φ
-      (SheafOfModules.unit X.ringCatSheaf) (twistOver n (Spec (.of k)) d)) i).trans ?_
+      (SheafOfModules.unit X.ringCatSheaf) (twistOver n (AlgebraicGeometry.Spec (.of k)) d)) i).trans ?_
   refine (finrank_cohomologyOverField_pushforward_of_isClosedImmersion k φ _ _ i).symm.trans ?_
   exact finrank_cohomologyOverField_eq_of_iso k _
     (SheafOfModules.tensorSheafUnitLeftIso X.toRingedSpace _) i
@@ -78,35 +80,35 @@ at most one over `k` to `ℙⁿ_k`. The degree is additive in the tensor product
 modules ([Stacks, Tag 0AYX]), `𝒪(a) ⊗ 𝒪(b) ≅ 𝒪(a + b)` on `ℙⁿ_k` ([Stacks, Tag 01MU]), pullback
 commutes with tensor products ([Stacks, Tag 01CD]) and `𝒪(0) ≅ 𝒪`; so `d ↦ deg(φ^* 𝒪(d))` is
 additive. -/
-theorem invertibleCurveDegree_pullback_twistOver {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-    [IsProper f] (hdim : topologicalKrullDim Y ≤ 1) (ψ : Y ⟶ projectiveSpaceOverRing n (.of k))
+theorem invertibleCurveDegree_pullback_twistOver {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim Y ≤ 1) (ψ : Y ⟶ projectiveSpaceOverRing n (.of k))
     (d : ℤ) :
     invertibleCurveDegree k f hdim
-        ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) d)) =
+        ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) d)) =
       d * invertibleCurveDegree k f hdim
-        ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) 1)) := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) 1)) := by
   let D : ℤ → ℤ := fun a =>
-    invertibleCurveDegree k f hdim ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) a))
+    invertibleCurveDegree k f hdim ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) a))
   have hadd : ∀ a b : ℤ, D (a + b) = D a + D b := by
     intro a b
-    have e : (Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) (a + b)) ≅
+    have e : (AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) (a + b)) ≅
         Stacks.RelativeVeryAmple.tensorModules Y
-          ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) a))
-          ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) b)) :=
-      (Scheme.Modules.pullback ψ).mapIso (twistOverMulIso n (Spec (.of k)) a b).symm ≪≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) a))
+          ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) b)) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ψ).mapIso (twistOverMulIso n (AlgebraicGeometry.Spec (.of k)) a b).symm ≪≫
         Stacks.RelativeVeryAmple.pullbackTensorModulesIso ψ _ _
     have : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property
         (Stacks.RelativeVeryAmple.tensorModules Y
-          ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) a))
-          ((Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) b))) :=
+          ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) a))
+          ((AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) b))) :=
       Stacks.SheafOfModules.Invertible.isInvertible_of_iso _ _ e
     exact (invertibleCurveDegree_eq_of_iso k f hdim e).trans
       (invertibleCurveDegree_tensorSheaf_eq_add_of_topologicalKrullDim_le_one k f hdim _ _
         inferInstance inferInstance inferInstance)
   have h0 : D 0 = 0 := by
-    have e : (Scheme.Modules.pullback ψ).obj (twistOver n (Spec (.of k)) 0) ≅
+    have e : (AlgebraicGeometry.Scheme.Modules.pullback ψ).obj (twistOver n (AlgebraicGeometry.Spec (.of k)) 0) ≅
         SheafOfModules.unit Y.ringCatSheaf :=
-      (Scheme.Modules.pullback ψ).mapIso (twistZeroIsoUnit n (Spec (.of k))) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullback ψ).mapIso (twistZeroIsoUnit n (AlgebraicGeometry.Spec (.of k))) ≪≫
         Scheme.Modules.pullbackUnitIso ψ
     exact (invertibleCurveDegree_eq_of_iso k f hdim e).trans
       (invertibleCurveDegree_unit_eq_zero k f hdim)
@@ -122,3 +124,4 @@ theorem invertibleCurveDegree_pullback_twistOver {Y : Scheme.{u}} (f : Y ⟶ Spe
 end AlgebraicGeometry
 
 end
+end Stacks

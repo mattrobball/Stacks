@@ -29,13 +29,15 @@ presheaf of isomorphism classes `\overline{𝒮}` of `p` naturally with `F`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 open Opposite
 
 universe w v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒮 : Type u₂} [Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞)
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒮 : Type u₂} [CategoryTheory.Category.{v₂} 𝒮] (p : 𝒮 ⥤ 𝒞)
   (F : 𝒞ᵒᵖ ⥤ Type w)
 
 /-- **A classifier of a fibred category by a presheaf of sets**: a section of `F` attached to every
@@ -59,10 +61,10 @@ variable {p F} (c : IsoClassClassifier p F)
 /-- The classifier is constant on the isomorphism classes of a fibre. -/
 theorem cls_eq_of_iso {U : 𝒞} {x y : p.Fiber U} (e : x ≅ y) : c.cls U x = c.cls U y := by
   have h := c.cls_map (𝟙 U) x y e.hom.val e.hom.property
-  rwa [op_id, F.map_id, types_id_apply] at h
+  rwa [CategoryTheory.op_id, F.map_id, CategoryTheory.types_id_apply] at h
 
 /-- The map from isomorphism classes to sections induced by a classifier. -/
-def toFun (U : 𝒞) : _root_.Quotient (isIsomorphicSetoid (p.Fiber U)) → F.obj (op U) :=
+def toFun (U : 𝒞) : _root_.Quotient (CategoryTheory.isIsomorphicSetoid (p.Fiber U)) → F.obj (op U) :=
   _root_.Quotient.lift (c.cls U) fun _ _ h =>
     c.cls_eq_of_iso ((isIsomorphicSetoid_r_iff _ _).1 h).some
 
@@ -72,7 +74,7 @@ theorem toFun_isoClassMk {U : 𝒞} (x : p.Fiber U) : c.toFun U (isoClassMk p x)
   rfl
 
 /-- **The bijection between isomorphism classes and sections induced by a classifier.** -/
-noncomputable def equiv [p.IsFibered] (U : 𝒞ᵒᵖ) : p.isoClassPresheaf.obj U ≃ F.obj U :=
+noncomputable def equiv [p.IsFibered] (U : 𝒞ᵒᵖ) : (isoClassPresheaf p).obj U ≃ F.obj U :=
   Equiv.ofBijective (c.toFun U.unop)
     ⟨fun a b hab => by
       induction a using _root_.Quotient.ind with
@@ -91,43 +93,44 @@ theorem equiv_isoClassMk [p.IsFibered] {U : 𝒞} (x : p.Fiber U) :
 
 /-- **The bijections induced by a classifier are natural.** -/
 theorem equiv_naturality [p.IsFibered] {U V : 𝒞ᵒᵖ} (f : U ⟶ V)
-    (a : p.isoClassPresheaf.obj U) :
-    c.equiv V (p.isoClassPresheaf.map f a) = F.map f (c.equiv U a) := by
+    (a : (isoClassPresheaf p).obj U) :
+    c.equiv V ((isoClassPresheaf p).map f a) = F.map f (c.equiv U a) := by
   induction a using _root_.Quotient.ind with
   | _ x =>
     change c.cls V.unop (pullbackFiber p x f.unop) = F.map f.unop.op (c.cls U.unop x)
-    exact c.cls_map f.unop _ x (IsPreFibered.pullbackMap x.property f.unop) inferInstance
+    exact c.cls_map f.unop _ x (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f.unop) inferInstance
 
 end IsoClassClassifier
 
 end CategoryTheory.Functor
 
 namespace CategoryTheory.TwoFibreProductOver
+open scoped _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
-  {𝒴 : Type u₃} [Category.{v₃} 𝒴] {𝒮 : Type u₄} [Category.{v₄} 𝒮]
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
+  {𝒴 : Type u₃} [CategoryTheory.Category.{v₃} 𝒴] {𝒮 : Type u₄} [CategoryTheory.Category.{v₄} 𝒮]
 
 /-- **A 2-fibre product of two categories fibred in setoids is fibred in setoids**, over any
 category fibred in groupoids: a morphism of the 2-fibre product is determined by its two
 components, and each of those is the unique morphism over the common base morphism. -/
 theorem structureFunctor_isFiberedInSetoids (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : 𝒴 ⥤ 𝒞) (p𝒮 : 𝒮 ⥤ 𝒞)
-    (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮) (h𝒳 : p𝒳.IsFiberedInSetoids) (h𝒴 : p𝒴.IsFiberedInSetoids)
-    (h𝒮 : p𝒮.IsFiberedInGroupoids) (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) :
-    (structureFunctor p𝒳 p𝒴 p𝒮 F G).IsFiberedInSetoids where
+    (F : 𝒳 ⥤ 𝒮) (G : 𝒴 ⥤ 𝒮) (h𝒳 : (Functor.IsFiberedInSetoids p𝒳)) (h𝒴 : (Functor.IsFiberedInSetoids p𝒴))
+    (h𝒮 : (Functor.IsFiberedInGroupoids p𝒮)) (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p𝒮 = p𝒴) :
+    (Functor.IsFiberedInSetoids (structureFunctor p𝒳 p𝒴 p𝒮 F G)) where
   isFiberedInGroupoids := isFiberedInGroupoids p𝒳 p𝒴 p𝒮 F G h𝒳.isFiberedInGroupoids
     h𝒴.isFiberedInGroupoids h𝒮 hF hG
   fiber_isThin U := by
     have := h𝒳.isFiberedInGroupoids.isFibered
     have := h𝒴.isFiberedInGroupoids.isFibered
     intro P Q
-    refine ⟨fun m m' => Functor.Fiber.hom_ext ?_⟩
+    refine ⟨fun m m' => CategoryTheory.Functor.Fiber.hom_ext ?_⟩
     have hm := m.property
     have hm' := m'.property
     have hb : m.val.hbase = m'.val.hbase := by
-      have e := IsHomLift.fac' (structureFunctor p𝒳 p𝒴 p𝒮 F G) (𝟙 U) m.val
-      have e' := IsHomLift.fac' (structureFunctor p𝒳 p𝒴 p𝒮 F G) (𝟙 U) m'.val
+      have e := CategoryTheory.IsHomLift.fac' (structureFunctor p𝒳 p𝒴 p𝒮 F G) (𝟙 U) m.val
+      have e' := CategoryTheory.IsHomLift.fac' (structureFunctor p𝒳 p𝒴 p𝒮 F G) (𝟙 U) m'.val
       exact e.trans e'.symm
     have ha := m.val.ha
     have hb' := m.val.hb
@@ -138,3 +141,4 @@ theorem structureFunctor_isFiberedInSetoids (p𝒳 : 𝒳 ⥤ 𝒞) (p𝒴 : �
       (Functor.hom_unique_of_fiber_isThin p𝒴 m.val.hbase (h𝒴.fiber_isThin _) _ _ hb' hbb')
 
 end CategoryTheory.TwoFibreProductOver
+end Stacks

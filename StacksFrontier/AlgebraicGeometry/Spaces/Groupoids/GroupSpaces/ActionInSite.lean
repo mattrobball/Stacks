@@ -60,9 +60,10 @@ restriction of `B` to the representing object of the site, which is **Stacks 02W
 * [Stacks Project, Tag 044Q](https://stacks.math.columbia.edu/tag/044Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
@@ -109,7 +110,7 @@ the big fppf site over `S` is an action of `B ×_S G` on `B ×_S X` in presheave
 noncomputable instance objectOverStarModObj (F : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ GrpCat.{u})
     (P : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u) [ModObj (F ⋙ forget GrpCat) P] :
     ModObj (groupOverStar 𝒞 S hS B F) (objectOverStar 𝒞 S hS B P) :=
-  Functor.LaxMonoidal.modObj (overStar 𝒞 S hS B)
+  CategoryTheory.Functor.LaxMonoidal.modObj (overStar 𝒞 S hS B)
     (((overStar 𝒞 S hS B).mapGrp.obj (.mk (F ⋙ forget GrpCat))).grp).toMonObj rfl rfl
 
 /-- `B ×_S G` is an algebraic space over `S` as soon as the presheaf of groups is represented by
@@ -151,10 +152,11 @@ theorem isStackInGroupoids_quotientStackOfPointsAction (B : AlgebraicSpaces 𝒞
     (F : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ GrpCat.{u}) (P : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u)
     [ModObj (F ⋙ forget GrpCat) P] {a b : BigFppfOver 𝒞 S hS}
     (r : (F ⋙ forget GrpCat).RepresentableBy a) (s : P.RepresentableBy b) :
-    Functor.IsStackInGroupoids (quotientStackOfPointsAction 𝒞 S hS B F P r s).p
+    CategoryTheory.Functor.IsStackInGroupoids (quotientStackOfPointsAction 𝒞 S hS B F P r s).p
       (BigFppfOver.topology 𝒞 S hS) :=
   Stack.isStackInGroupoids_quotientStackOfAction _ _ _ _ _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

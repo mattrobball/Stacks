@@ -184,7 +184,7 @@ public theorem length_restrictScalars_ker_lt {R S T : Type*} [CommRing R] [CommR
     [CommRing T] [Nontrivial T] [Algebra R S] (ρ : S →+* T) (hfin : Module.length R S ≠ ⊤) :
     Module.length R ↥((RingHom.ker ρ).restrictScalars R) < Module.length R S := by
   have hfl := isFiniteLength_iff_isNoetherian_isArtinian.mp (Module.length_ne_top_iff.mp hfin)
-  let : IsNoetherian R S := hfl.1
+  let : _root_.IsNoetherian R S := hfl.1
   let : IsArtinian R S := hfl.2
   refine Submodule.length_lt ?_
   intro h
@@ -231,8 +231,8 @@ public theorem mem_range_app_sumKernelMap_iff {X : Scheme.{u}} (D C : X.IdealShe
   have hex := Stacks.SectionsExact.exact_app_of_shortExact X ⊤
     (shortExact_sumKernelMap_sheafOfModules D C hD hsub)
   have hbridge := Stacks.SectionsExact.modulesApp_apply
-    (Scheme.IdealSheafData.closedSubschemeRestriction hsub) ⊤ x
-  have e1 := Scheme.IdealSheafData.closedSubschemeRestriction_app_top hsub x
+    (AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction hsub) ⊤ x
+  have e1 := AlgebraicGeometry.Scheme.IdealSheafData.closedSubschemeRestriction_app_top hsub x
   exact (hex x).symm.trans (Iff.of_eq (congrArg (· = 0) (hbridge.symm.trans e1)))
 
 /-- **The strict first inequality of [Stacks, Tag 0AGT] clause (3), in general and on

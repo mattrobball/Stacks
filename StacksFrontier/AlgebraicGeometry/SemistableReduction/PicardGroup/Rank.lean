@@ -26,7 +26,8 @@ matrix being the line spanned by the multiplicity vector.
 
 @[expose] public section
 
-open Matrix
+namespace Stacks
+open _root_.Matrix
 
 namespace AlgebraicGeometry.NumericalType
 
@@ -104,7 +105,7 @@ private theorem intersectionMatrixReal_ker_eq_span (T : NumericalType) :
     have hz : (∑ j, A i j * m j) = 0 := by
       simpa [A, m, intersectionMatrixReal, multiplicityReal] using hsum i
     linarith
-  have hrec := ker_mulVecLin_eq_span_indicator A m hA hoff hm hdom
+  have hrec := Matrix.ker_mulVecLin_eq_span_indicator A m hA hoff hm hdom
   have hleft : LinearMap.ker A.mulVecLin ≤ Submodule.span ℝ {m} := by
     rw [hrec]
     refine Submodule.span_le.mpr ?_
@@ -198,3 +199,4 @@ public theorem rank_picardGroup (T : NumericalType) :
   exact (Cardinal.eq_of_add_eq_add_left hadd hfinite).trans (picardKernel_rank_eq_one T)
 
 end AlgebraicGeometry.NumericalType
+end Stacks

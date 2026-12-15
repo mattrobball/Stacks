@@ -20,9 +20,10 @@ the special-fibre map of `xε`.
 * [Stacks Project, Tag 0E3Z](https://stacks.math.columbia.edu/tag/0E3Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.Space
 
 universe u
@@ -30,10 +31,10 @@ universe u
 namespace Deformation.Examples
 
 variable {Λ : Type u} {k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
-variable (B : BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hΛ : B.Contains (Spec (.of Λ)))
 variable (hSpec : ∀ A : ArtinianLocalAlgCat.{u, u, u} Λ k, B.Contains (Spec (.of A)))
-variable (X : (BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
-  (hX : IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
+variable (X : (AlgebraicGeometry.BigFppfOver B (Spec (.of Λ)) hΛ)ᵒᵖ ⥤ Type u)
+  (hX : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of Λ)) hΛ X)
   (toK : X ⟶ yoneda.obj (spaceBaseOver B hΛ hSpec (residueFieldBase Λ k)))
 
 variable {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
@@ -43,7 +44,7 @@ variable {Aε : ArtinianLocalAlgCat.{u, u, u} Λ k}
   (i : x₀.val ⟶ xε.val)
 
 /-- The special fibre of the total space of `xε`, as an algebraic space. -/
-abbrev spacePointSpecialSpace : AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
+abbrev spacePointSpecialSpace : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of Λ)) hΛ :=
   ⟨(spacePointSpecial B hΛ hSpec X hX toK xε.val).val.toFunctor,
     (spacePointSpecial B hΛ hSpec X hX toK xε.val).property.1⟩
 
@@ -132,3 +133,4 @@ def spaceSpecialIso :
 end Deformation.Examples
 
 end
+end Stacks

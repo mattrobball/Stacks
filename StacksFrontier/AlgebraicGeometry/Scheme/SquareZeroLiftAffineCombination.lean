@@ -34,6 +34,7 @@ morphism `Z ⟶ W` and with automorphisms of `B` preserving `I`.
   its member.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory IsLocalRing
@@ -41,17 +42,18 @@ open CategoryTheory IsLocalRing
 universe u
 
 namespace AlgebraicGeometry.SquareZeroLift
+open scoped _root_.AlgebraicGeometry
 
-variable {B : CommRingCat.{u}} [IsLocalRing B] {Z W : Scheme.{u}}
+variable {B : CommRingCat.{u}} [IsLocalRing B] {Z W : AlgebraicGeometry.Scheme.{u}}
 
 /-- The local ring map `𝒪_{Z,z} → B` of a morphism `Spec B ⟶ Z` sending the closed point to
 `z`: the map `AlgebraicGeometry.Scheme.stalkClosedPointTo`, read at the prescribed point. -/
-noncomputable def stalkAt (ℓ : Spec (B) ⟶ Z) {z : Z}
+noncomputable def stalkAt (ℓ : AlgebraicGeometry.Spec (B) ⟶ Z) {z : Z}
     (h : ℓ (closedPoint (B)) = z) : Z.presheaf.stalk z ⟶ B :=
-  (Z.presheaf.stalkCongr (.of_eq h)).inv ≫ Scheme.stalkClosedPointTo ℓ
+  (Z.presheaf.stalkCongr (.of_eq h)).inv ≫ AlgebraicGeometry.Scheme.stalkClosedPointTo ℓ
 
 /-- The map `AlgebraicGeometry.SquareZeroLift.stalkAt ℓ h` is a local ring map. -/
-instance isLocalHom_stalkAt (ℓ : Spec (B) ⟶ Z) {z : Z}
+instance isLocalHom_stalkAt (ℓ : AlgebraicGeometry.Spec (B) ⟶ Z) {z : Z}
     (h : ℓ (closedPoint (B)) = z) : IsLocalHom (stalkAt ℓ h).hom := by
   subst h
   simp only [stalkAt, TopCat.Presheaf.stalkCongr_inv, TopCat.Presheaf.stalkSpecializes_refl,
@@ -60,45 +62,45 @@ instance isLocalHom_stalkAt (ℓ : Spec (B) ⟶ Z) {z : Z}
 
 /-- A morphism `ℓ : Spec B ⟶ Z` factors as `Spec` of its local ring map at `z` followed by
 `Z.fromSpecStalk z`. -/
-theorem spec_stalkAt (ℓ : Spec (B) ⟶ Z) {z : Z}
+theorem spec_stalkAt (ℓ : AlgebraicGeometry.Spec (B) ⟶ Z) {z : Z}
     (h : ℓ (closedPoint (B)) = z) :
-    Spec.map (stalkAt ℓ h) ≫ Z.fromSpecStalk z = ℓ := by
+    AlgebraicGeometry.Spec.map (stalkAt ℓ h) ≫ Z.fromSpecStalk z = ℓ := by
   subst h
   simp only [stalkAt, TopCat.Presheaf.stalkCongr_inv, TopCat.Presheaf.stalkSpecializes_refl,
     Category.id_comp]
-  exact Scheme.Spec_stalkClosedPointTo_fromSpecStalk ℓ
+  exact AlgebraicGeometry.Scheme.Spec_stalkClosedPointTo_fromSpecStalk ℓ
 
 /-- The local ring map of `Spec φ ≫ Z.fromSpecStalk z` at `z` is `φ`. -/
 theorem stalkAt_eq {z : Z} (φ : Z.presheaf.stalk z ⟶ B) [IsLocalHom φ.hom]
-    (h : (Spec.map φ ≫ Z.fromSpecStalk z) (closedPoint (B)) = z) :
-    stalkAt (Spec.map φ ≫ Z.fromSpecStalk z) h = φ := by
-  have key := (SpecToEquivOfLocalRing Z (B)).apply_symm_apply ⟨z, φ, inferInstance⟩
-  obtain ⟨h₁, h₂⟩ := SpecToEquivOfLocalRing_eq_iff.mp key
-  have h₂' : Scheme.stalkClosedPointTo (Spec.map φ ≫ Z.fromSpecStalk z) =
+    (h : (AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk z) (closedPoint (B)) = z) :
+    stalkAt (AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk z) h = φ := by
+  have key := (AlgebraicGeometry.SpecToEquivOfLocalRing Z (B)).apply_symm_apply ⟨z, φ, inferInstance⟩
+  obtain ⟨h₁, h₂⟩ := AlgebraicGeometry.SpecToEquivOfLocalRing_eq_iff.mp key
+  have h₂' : AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map φ ≫ Z.fromSpecStalk z) =
       (Z.presheaf.stalkCongr (.of_eq h)).hom ≫ φ := h₂
   rw [stalkAt, h₂', Iso.inv_hom_id_assoc]
 
 /-- `AlgebraicGeometry.SquareZeroLift.stalkAt` depends only on the morphism. -/
-theorem stalkAt_congr {ℓ ℓ' : Spec B ⟶ Z} (e : ℓ = ℓ') {z : Z}
+theorem stalkAt_congr {ℓ ℓ' : AlgebraicGeometry.Spec B ⟶ Z} (e : ℓ = ℓ') {z : Z}
     (h : ℓ (closedPoint B) = z) (h' : ℓ' (closedPoint B) = z) :
     stalkAt ℓ h = stalkAt ℓ' h' := by
   subst e
   rfl
 
 /-- Two morphisms with the same local ring map at the same point are equal. -/
-theorem eq_of_stalkAt_eq {ℓ ℓ' : Spec (B) ⟶ Z} {z : Z}
+theorem eq_of_stalkAt_eq {ℓ ℓ' : AlgebraicGeometry.Spec (B) ⟶ Z} {z : Z}
     (h : ℓ (closedPoint (B)) = z) (h' : ℓ' (closedPoint (B)) = z)
     (he : stalkAt ℓ h = stalkAt ℓ' h') : ℓ = ℓ' := by
   rw [← spec_stalkAt ℓ h, ← spec_stalkAt ℓ' h', he]
 
 /-- The local ring map of a composite is the stalk map followed by the local ring map. -/
-theorem stalkAt_comp (ℓ : Spec (B) ⟶ Z) {z : Z}
+theorem stalkAt_comp (ℓ : AlgebraicGeometry.Spec (B) ⟶ Z) {z : Z}
     (h : ℓ (closedPoint (B)) = z) (g : Z ⟶ W) :
     stalkAt (ℓ ≫ g) (show (ℓ ≫ g) (closedPoint B) = g z by
         rw [← h]; rfl) =
       g.stalkMap z ≫ stalkAt ℓ h := by
   subst h
-  simp only [stalkAt, TopCat.Presheaf.stalkCongr_inv, Scheme.stalkClosedPointTo_comp,
+  simp only [stalkAt, TopCat.Presheaf.stalkCongr_inv, AlgebraicGeometry.Scheme.stalkClosedPointTo_comp,
     TopCat.Presheaf.stalkSpecializes_refl, Category.id_comp]
   exact (congrArg (· ≫ _) (TopCat.Presheaf.stalkSpecializes_refl W.presheaf _)).trans
     (Category.id_comp _)
@@ -106,22 +108,22 @@ theorem stalkAt_comp (ℓ : Spec (B) ⟶ Z) {z : Z}
 /-- The local ring map of `Spec ρ ≫ ℓ` is the local ring map of `ℓ` followed by `ρ`. -/
 theorem stalkAt_specMap_comp {B' : CommRingCat.{u}} [IsLocalRing B']
     (ρ : B ⟶ B') [IsLocalHom ρ.hom]
-    (ℓ : Spec (B) ⟶ Z) {z : Z} (h : ℓ (closedPoint (B)) = z)
-    (h' : (Spec.map ρ ≫ ℓ) (closedPoint (B')) = z) :
-    stalkAt (Spec.map ρ ≫ ℓ) h' = stalkAt ℓ h ≫ ρ := by
+    (ℓ : AlgebraicGeometry.Spec (B) ⟶ Z) {z : Z} (h : ℓ (closedPoint (B)) = z)
+    (h' : (AlgebraicGeometry.Spec.map ρ ≫ ℓ) (closedPoint (B')) = z) :
+    stalkAt (AlgebraicGeometry.Spec.map ρ ≫ ℓ) h' = stalkAt ℓ h ≫ ρ := by
   have : IsLocalHom (stalkAt ℓ h ≫ ρ).hom := by
     rw [CommRingCat.hom_comp]; infer_instance
-  have hρ : Spec.map ρ ≫ ℓ = Spec.map (stalkAt ℓ h ≫ ρ) ≫ Z.fromSpecStalk z := by
-    rw [Spec.map_comp, Category.assoc, spec_stalkAt]
-  have h'' : (Spec.map (stalkAt ℓ h ≫ ρ) ≫ Z.fromSpecStalk z)
+  have hρ : AlgebraicGeometry.Spec.map ρ ≫ ℓ = AlgebraicGeometry.Spec.map (stalkAt ℓ h ≫ ρ) ≫ Z.fromSpecStalk z := by
+    rw [AlgebraicGeometry.Spec.map_comp, Category.assoc, spec_stalkAt]
+  have h'' : (AlgebraicGeometry.Spec.map (stalkAt ℓ h ≫ ρ) ≫ Z.fromSpecStalk z)
       (closedPoint (B')) = z := by rw [← hρ]; exact h'
   exact (stalkAt_congr hρ h' h'').trans (stalkAt_eq (stalkAt ℓ h ≫ ρ) h'')
 
 variable (I : Ideal B) (hI : I ^ 2 = ⊥)
 
 /-- The reduction `Spec (B ⧸ I) ⟶ Spec B`. -/
-noncomputable abbrev reduction : Spec (CommRingCat.of (B ⧸ I)) ⟶ Spec (B) :=
-  Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
+noncomputable abbrev reduction : AlgebraicGeometry.Spec (CommRingCat.of (B ⧸ I)) ⟶ AlgebraicGeometry.Spec (B) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))
 
 include hI in
 /-- An ideal of square zero in a local ring is proper. -/
@@ -148,7 +150,7 @@ theorem mem_nilradical_of_mem {x : B} (hx : x ∈ I) : IsNilpotent x :=
 include hI in
 /-- A morphism `Spec B ⟶ Z` sends the closed point where its restriction to `Spec (B ⧸ I)` sends
 the closed point. -/
-theorem apply_closedPoint_eq (ℓ : Spec (B) ⟶ Z) :
+theorem apply_closedPoint_eq (ℓ : AlgebraicGeometry.Spec (B) ⟶ Z) :
     letI := isLocalRing_quotient I hI
     (reduction I ≫ ℓ) (closedPoint (CommRingCat.of (B ⧸ I))) =
       ℓ (closedPoint (B)) := by
@@ -156,11 +158,11 @@ theorem apply_closedPoint_eq (ℓ : Spec (B) ⟶ Z) :
   have : IsLocalHom (Ideal.Quotient.mk I) :=
     IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective
   have : IsLocalHom (CommRingCat.ofHom (Ideal.Quotient.mk I)).hom := ‹_›
-  change ℓ ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (closedPoint _)) = _
-  rw [Spec_closedPoint]
+  change ℓ ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) (closedPoint _)) = _
+  rw [AlgebraicGeometry.Spec_closedPoint]
 
 /-- The local ring map of `reduction I ≫ ℓ` is that of `ℓ` followed by the quotient map. -/
-private theorem stalkAt_reduction_comp [IsLocalRing (B ⧸ I)] (ℓ : Spec B ⟶ Z) {z : Z}
+private theorem stalkAt_reduction_comp [IsLocalRing (B ⧸ I)] (ℓ : AlgebraicGeometry.Spec B ⟶ Z) {z : Z}
     (h : ℓ (closedPoint B) = z)
     (h' : (reduction I ≫ ℓ) (closedPoint (CommRingCat.of (B ⧸ I))) = z) :
     stalkAt (reduction I ≫ ℓ) h' = stalkAt ℓ h ≫ CommRingCat.ofHom (Ideal.Quotient.mk I) := by
@@ -171,7 +173,7 @@ private theorem stalkAt_reduction_comp [IsLocalRing (B ⧸ I)] (ℓ : Spec B ⟶
 include hI in
 /-- Two morphisms `Spec B ⟶ Z` agreeing on `Spec (B ⧸ I)` have local ring maps agreeing
 modulo `I`. -/
-theorem stalkAt_sub_mem {ℓ ℓ' : Spec (B) ⟶ Z} {z : Z}
+theorem stalkAt_sub_mem {ℓ ℓ' : AlgebraicGeometry.Spec (B) ⟶ Z} {z : Z}
     (h : ℓ (closedPoint (B)) = z) (h' : ℓ' (closedPoint (B)) = z)
     (he : reduction I ≫ ℓ = reduction I ≫ ℓ') (x : Z.presheaf.stalk z) :
     (stalkAt ℓ h).hom x - (stalkAt ℓ' h').hom x ∈ I := by
@@ -191,7 +193,7 @@ theorem stalkAt_sub_mem {ℓ ℓ' : Spec (B) ⟶ Z} {z : Z}
 variable {ι : Type*} [Fintype ι]
 
 /-- The ring map underlying an affine combination: `x ↦ ∑ cᵢ φᵢ x` at the stalk. -/
-noncomputable def affineCombStalk (ℓ : ι → (Spec (B) ⟶ Z)) (z : Z)
+noncomputable def affineCombStalk (ℓ : ι → (AlgebraicGeometry.Spec (B) ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint (B)) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) :
     Z.presheaf.stalk z ⟶ B :=
@@ -201,14 +203,14 @@ noncomputable def affineCombStalk (ℓ : ι → (Spec (B) ⟶ Z)) (z : Z)
 
 /-- The ring map `AlgebraicGeometry.SquareZeroLift.affineCombStalk` sends `x` to `∑ cᵢ φᵢ x`, the
 `φᵢ` being the local ring maps of the `ℓᵢ`. -/
-theorem affineCombStalk_apply (ℓ : ι → (Spec (B) ⟶ Z)) (z : Z)
+theorem affineCombStalk_apply (ℓ : ι → (AlgebraicGeometry.Spec (B) ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint (B)) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) (x : Z.presheaf.stalk z) :
     (affineCombStalk I hI ℓ z hz c hc i₀ he).hom x = ∑ i, c i * (stalkAt (ℓ i) (hz i)).hom x :=
   rfl
 
 /-- The ring map `AlgebraicGeometry.SquareZeroLift.affineCombStalk` is a local ring map. -/
-instance isLocalHom_affineCombStalk (ℓ : ι → (Spec (B) ⟶ Z)) (z : Z)
+instance isLocalHom_affineCombStalk (ℓ : ι → (AlgebraicGeometry.Spec (B) ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint (B)) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) :
     IsLocalHom (affineCombStalk I hI ℓ z hz c hc i₀ he).hom := by
@@ -232,24 +234,24 @@ instance isLocalHom_affineCombStalk (ℓ : ι → (Spec (B) ⟶ Z)) (z : Z)
 /-- **The affine combination `∑ cᵢ ℓᵢ` of morphisms `Spec B ⟶ Z` agreeing on `Spec (B ⧸ I)`**,
 for coefficients `cᵢ ∈ B` summing to `1`: the morphism whose local ring map at the common image
 `z` of the closed point is `∑ cᵢ φᵢ`, the `φᵢ` being the local ring maps of the `ℓᵢ`. -/
-noncomputable def affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+noncomputable def affineComb (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
-    (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) : Spec B ⟶ Z :=
-  Spec.map (affineCombStalk I hI ℓ z hz c hc i₀ he) ≫ Z.fromSpecStalk z
+    (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) : AlgebraicGeometry.Spec B ⟶ Z :=
+  AlgebraicGeometry.Spec.map (affineCombStalk I hI ℓ z hz c hc i₀ he) ≫ Z.fromSpecStalk z
 
 variable {I hI}
 
 /-- An affine combination sends the closed point of `Spec B` to the common point `z`. -/
-theorem affineComb_apply_closedPoint (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem affineComb_apply_closedPoint (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) :
     affineComb I hI ℓ z hz c hc i₀ he (closedPoint B) = z := by
-  change Z.fromSpecStalk z ((Spec.map (affineCombStalk I hI ℓ z hz c hc i₀ he)) _) = z
-  rw [Spec_closedPoint, Scheme.fromSpecStalk_closedPoint]
+  change Z.fromSpecStalk z ((AlgebraicGeometry.Spec.map (affineCombStalk I hI ℓ z hz c hc i₀ he)) _) = z
+  rw [AlgebraicGeometry.Spec_closedPoint, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
 
 /-- The local ring map of an affine combination is
 `AlgebraicGeometry.SquareZeroLift.affineCombStalk`. -/
-theorem stalkAt_affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem stalkAt_affineComb (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) :
     stalkAt (affineComb I hI ℓ z hz c hc i₀ he) (affineComb_apply_closedPoint ℓ z hz c hc i₀ he) =
@@ -259,10 +261,10 @@ theorem stalkAt_affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
 /-- Two affine combinations at the same point whose ring maps agree are equal; in particular an
 affine combination does not depend on the choice of base member. -/
 theorem affineComb_eq_of_apply {κ : Type*} [Fintype κ]
-    (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+    (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀)
-    (ℓ' : κ → (Spec B ⟶ Z))
+    (ℓ' : κ → (AlgebraicGeometry.Spec B ⟶ Z))
     (hz' : ∀ i, ℓ' i (closedPoint B) = z) (c' : κ → B) (hc' : ∑ i, c' i = 1)
     (i₀' : κ) (he' : ∀ i, reduction I ≫ ℓ' i = reduction I ≫ ℓ' i₀')
     (hval : ∀ x, ∑ i, c i * (stalkAt (ℓ i) (hz i)).hom x =
@@ -275,7 +277,7 @@ theorem affineComb_eq_of_apply {κ : Type*} [Fintype κ]
   exact hval x
 
 /-- An affine combination of a constant family is its member. -/
-theorem affineComb_const (ℓ₀ : Spec B ⟶ Z) (z : Z) (hz : ℓ₀ (closedPoint B) = z)
+theorem affineComb_const (ℓ₀ : AlgebraicGeometry.Spec B ⟶ Z) (z : Z) (hz : ℓ₀ (closedPoint B) = z)
     (c : ι → B) (hc : ∑ i, c i = 1) (i₀ : ι) :
     affineComb I hI (fun _ => ℓ₀) z (fun _ => hz) c hc i₀ (fun _ => rfl) = ℓ₀ := by
   refine eq_of_stalkAt_eq (affineComb_apply_closedPoint _ z _ c hc i₀ _) hz ?_
@@ -284,7 +286,7 @@ theorem affineComb_const (ℓ₀ : Spec B ⟶ Z) (z : Z) (hz : ℓ₀ (closedPoi
   rw [affineCombStalk_apply, ← Finset.sum_mul, hc, one_mul]
 
 /-- **An affine combination agrees with the family on `Spec (B ⧸ I)`.** -/
-theorem reduction_comp_affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem reduction_comp_affineComb (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) :
     reduction I ≫ affineComb I hI ℓ z hz c hc i₀ he = reduction I ≫ ℓ i₀ := by
@@ -305,7 +307,7 @@ theorem reduction_comp_affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
     (fun i _ x => stalkAt_sub_mem I hI (hz i) (hz i₀) (he i) x) x
 
 /-- **Affine combinations commute with postcomposition.** -/
-theorem affineComb_comp (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem affineComb_comp (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) (g : Z ⟶ W)
     (hz' : ∀ i, (ℓ i ≫ g) (closedPoint B) = g z)
@@ -326,17 +328,17 @@ theorem affineComb_comp (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
 
 /-- **Affine combinations commute with a ring automorphism of `B` preserving `I`**, which acts
 on the coefficients. -/
-theorem specMap_comp_affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem specMap_comp_affineComb (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) (ρ : B ⟶ B)
     [IsLocalHom ρ.hom]
-    (hz' : ∀ i, (Spec.map ρ ≫ ℓ i) (closedPoint B) = z) (hc' : ∑ i, ρ (c i) = 1)
-    (he' : ∀ i, reduction I ≫ Spec.map ρ ≫ ℓ i = reduction I ≫ Spec.map ρ ≫ ℓ i₀) :
-    Spec.map ρ ≫ affineComb I hI ℓ z hz c hc i₀ he =
-      affineComb I hI (fun i => Spec.map ρ ≫ ℓ i) z hz' (fun i => ρ (c i)) hc' i₀ he' := by
-  have h₁ : (Spec.map ρ ≫ affineComb I hI ℓ z hz c hc i₀ he) (closedPoint B) = z := by
-    change affineComb I hI ℓ z hz c hc i₀ he ((Spec.map ρ) (closedPoint B)) = z
-    rw [Spec_closedPoint, affineComb_apply_closedPoint]
+    (hz' : ∀ i, (AlgebraicGeometry.Spec.map ρ ≫ ℓ i) (closedPoint B) = z) (hc' : ∑ i, ρ (c i) = 1)
+    (he' : ∀ i, reduction I ≫ AlgebraicGeometry.Spec.map ρ ≫ ℓ i = reduction I ≫ AlgebraicGeometry.Spec.map ρ ≫ ℓ i₀) :
+    AlgebraicGeometry.Spec.map ρ ≫ affineComb I hI ℓ z hz c hc i₀ he =
+      affineComb I hI (fun i => AlgebraicGeometry.Spec.map ρ ≫ ℓ i) z hz' (fun i => ρ (c i)) hc' i₀ he' := by
+  have h₁ : (AlgebraicGeometry.Spec.map ρ ≫ affineComb I hI ℓ z hz c hc i₀ he) (closedPoint B) = z := by
+    change affineComb I hI ℓ z hz c hc i₀ he ((AlgebraicGeometry.Spec.map ρ) (closedPoint B)) = z
+    rw [AlgebraicGeometry.Spec_closedPoint, affineComb_apply_closedPoint]
   refine eq_of_stalkAt_eq h₁ (affineComb_apply_closedPoint _ _ hz' _ hc' i₀ he') ?_
   rw [stalkAt_specMap_comp ρ _ (affineComb_apply_closedPoint ℓ z hz c hc i₀ he) h₁,
     stalkAt_affineComb, stalkAt_affineComb]
@@ -347,10 +349,10 @@ theorem specMap_comp_affineComb (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
   rfl
 
 /-- **An affine combination of morphisms with a common composite has that composite.** -/
-theorem affineComb_comp_eq (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem affineComb_comp_eq (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) (g : Z ⟶ W)
-    (m : Spec B ⟶ W) (hm : ∀ i, ℓ i ≫ g = m) :
+    (m : AlgebraicGeometry.Spec B ⟶ W) (hm : ∀ i, ℓ i ≫ g = m) :
     affineComb I hI ℓ z hz c hc i₀ he ≫ g = m := by
   have hmz : m (closedPoint B) = g z := by
     rw [← hm i₀]; change g (ℓ i₀ (closedPoint B)) = g z; rw [hz]
@@ -371,7 +373,7 @@ theorem affineComb_comp_eq (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
   simp only [hk, ← Finset.sum_mul, hc, one_mul]
 
 /-- Affine combinations of pointwise equal families with equal coefficients are equal. -/
-theorem affineComb_congr {ℓ ℓ' : ι → (Spec B ⟶ Z)} (hℓ : ∀ k, ℓ k = ℓ' k) {z z' : Z}
+theorem affineComb_congr {ℓ ℓ' : ι → (AlgebraicGeometry.Spec B ⟶ Z)} (hℓ : ∀ k, ℓ k = ℓ' k) {z z' : Z}
     (hzz : z = z') (hz : ∀ i, ℓ i (closedPoint B) = z) (hz' : ∀ i, ℓ' i (closedPoint B) = z')
     {c c' : ι → B} (hcc : ∀ k, c k = c' k) (hc : ∑ i, c i = 1) (hc' : ∑ i, c' i = 1)
     {i₀ i₀' : ι} (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀)
@@ -383,7 +385,7 @@ theorem affineComb_congr {ℓ ℓ' : ι → (Spec B ⟶ Z)} (hℓ : ∀ k, ℓ k
   exact affineComb_eq_of_apply _ _ _ _ _ _ _ _ _ _ _ _ _ fun _ => rfl
 
 /-- **Reindexing an affine combination** along a permutation of the index type. -/
-theorem affineComb_reindex (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
+theorem affineComb_reindex (ℓ : ι → (AlgebraicGeometry.Spec B ⟶ Z)) (z : Z)
     (hz : ∀ i, ℓ i (closedPoint B) = z) (c : ι → B) (hc : ∑ i, c i = 1)
     (i₀ : ι) (he : ∀ i, reduction I ≫ ℓ i = reduction I ≫ ℓ i₀) (π : ι ≃ ι)
     (hc' : ∑ i, c (π i) = 1) (he' : ∀ i, reduction I ≫ ℓ (π i) = reduction I ≫ ℓ (π i₀)) :
@@ -396,3 +398,4 @@ theorem affineComb_reindex (ℓ : ι → (Spec B ⟶ Z)) (z : Z)
 end AlgebraicGeometry.SquareZeroLift
 
 end
+end Stacks

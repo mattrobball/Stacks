@@ -45,19 +45,21 @@ constructions are inverse on that side.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) {R : Type u} [CommRing R]
-  (hR : B.Contains (Spec (.of R))) (g : B.obj hR ⟶ B.obj hS)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) {R : Type u} [CommRing R]
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (g : B.obj hR ⟶ B.obj hS)
 
 /-- The presheaf over `Spec R` attached by Stacks 04SG to a presheaf over `V = (Spec R ⟶ S)`. -/
 abbrev overSpecInverse (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :
-    (BigFppfOver B (Spec (.of R)) hR)ᵒᵖ ⥤ Type u :=
-  (smallerBasePresheafEquivalence B (Spec (.of R)) S hR hS g).inverse.obj X
+    (BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)ᵒᵖ ⥤ Type u :=
+  (smallerBasePresheafEquivalence B (AlgebraicGeometry.Spec (.of R)) S hR hS g).inverse.obj X
 
 variable {hS hR g}
 
@@ -72,7 +74,7 @@ def overSpecSubfunctor {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)�
 section of `X` over `T` viewed over `S` lies in `Z`. -/
 theorem mem_overSpecSubfunctor_iff
     {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
-    (Z : Subfunctor X.left) {T : BigFppfOver B (Spec (.of R)) hR}
+    (Z : Subfunctor X.left) {T : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR}
     (y : (overSpecInverse B hS hR g X).obj (op T)) :
     y ∈ (overSpecSubfunctor B Z).obj (op T) ↔ y.val ∈ Z.obj (op ((Over.map g).obj T)) :=
   Iff.rfl
@@ -96,11 +98,11 @@ the factorization of the structure morphism of `T` read off from `x`. -/
 def overSpecSection {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     {T : BigFppfOver B S hS} (x : X.left.obj (op T)) :
     (overSpecInverse B hS hR g X).obj
-      (op (Over.mk (X.hom.app (op T) x).left : BigFppfOver B (Spec (.of R)) hR)) :=
-  ⟨X.left.map (smallerBaseFactorHomInv B (Spec (.of R)) S hR hS g
+      (op (Over.mk (X.hom.app (op T) x).left : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR)) :=
+  ⟨X.left.map (smallerBaseFactorHomInv B (AlgebraicGeometry.Spec (.of R)) S hR hS g
       (Over.w (X.hom.app (op T) x))).op x,
     (NatTrans.naturality_apply X.hom
-      (smallerBaseFactorHomInv B (Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x))).op
+      (smallerBaseFactorHomInv B (AlgebraicGeometry.Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x))).op
         x).trans (Over.OverMorphism.ext (Category.id_comp _))⟩
 
 /-- Restricting `overSpecSection B x` along the comparison morphism `smallerBaseFactorHom`
@@ -108,14 +110,14 @@ recovers the section `x` of `X`. -/
 theorem map_smallerBaseFactorHom_overSpecSection
     {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     {T : BigFppfOver B S hS} (x : X.left.obj (op T)) :
-    X.left.map (smallerBaseFactorHom B (Spec (.of R)) S hR hS g
+    X.left.map (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g
       (Over.w (X.hom.app (op T) x))).op (overSpecSection B x).val = x := by
   refine (X.left.map_comp_apply _ _ x).symm.trans ?_
-  have : smallerBaseFactorHom B (Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x)) ≫
-      smallerBaseFactorHomInv B (Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x)) = 𝟙 _ :=
+  have : smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x)) ≫
+      smallerBaseFactorHomInv B (AlgebraicGeometry.Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x)) = 𝟙 _ :=
     Over.OverMorphism.ext (by simp [smallerBaseFactorHom, smallerBaseFactorHomInv])
-  have hop : (smallerBaseFactorHomInv B (Spec (.of R)) S hR hS g
-      (Over.w (X.hom.app (op T) x))).op ≫ (smallerBaseFactorHom B (Spec (.of R)) S hR hS g
+  have hop : (smallerBaseFactorHomInv B (AlgebraicGeometry.Spec (.of R)) S hR hS g
+      (Over.w (X.hom.app (op T) x))).op ≫ (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g
         (Over.w (X.hom.app (op T) x))).op = 𝟙 _ := by
     rw [← op_comp, this, op_id]
   exact (congrArg (fun k => X.left.map k x) hop).trans (X.left.map_id_apply _ x)
@@ -127,9 +129,9 @@ theorem mem_iff_overSpecSection_mem
     (Z : Subfunctor X.left) {T : BigFppfOver B S hS} (x : X.left.obj (op T)) :
     x ∈ Z.obj (op T) ↔ overSpecSection B x ∈ (overSpecSubfunctor B Z).obj (op _) := by
   refine ⟨fun hx => Z.map _ hx, fun hy => ?_⟩
-  have h2 : X.left.map (smallerBaseFactorHom B (Spec (.of R)) S hR hS g
+  have h2 : X.left.map (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g
       (Over.w (X.hom.app (op T) x))).op (overSpecSection B x).val ∈ Z.obj (op T) :=
-    Z.map (smallerBaseFactorHom B (Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x))).op hy
+    Z.map (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g (Over.w (X.hom.app (op T) x))).op hy
   rwa [map_smallerBaseFactorHom_overSpecSection] at h2
 
 /-- **The subfunctor of `X_V` determines the subfunctor of `X`.** -/
@@ -152,7 +154,7 @@ theorem overSpecSubfunctor_eq_range
     {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     (Z : Subfunctor X.left) :
     overSpecSubfunctor B Z = Subfunctor.range
-      ((smallerBasePresheafEquivalence B (Spec (.of R)) S hR hS g).inverse.map
+      ((smallerBasePresheafEquivalence B (AlgebraicGeometry.Spec (.of R)) S hR hS g).inverse.map
         (Over.homMk Z.ι : Over.mk (Z.ι ≫ X.hom) ⟶ X)) := by
   ext T y
   refine ⟨fun hy => ⟨⟨⟨y.val, hy⟩, y.property⟩, rfl⟩, ?_⟩
@@ -163,23 +165,23 @@ theorem overSpecSubfunctor_eq_range
 theorem isClosedSubspace_overSpecSubfunctor
     {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     {Z : Subfunctor X.left} (hZ : IsClosedSubspace B S hS Z) :
-    IsClosedSubspace B (Spec (.of R)) hR (overSpecSubfunctor B Z) := by
+    IsClosedSubspace B (AlgebraicGeometry.Spec (.of R)) hR (overSpecSubfunctor B Z) := by
   rw [overSpecSubfunctor_eq_range]
-  exact isClosedSubspace_range_of_isClosedImmersion B (Spec (.of R)) hR _
-    (isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B (Spec (.of R)) S hR hS g _ hZ.1)
-    (isClosedImmersion_smallerBaseInverse_map B (Spec (.of R)) S hR hS g _ hZ.2)
+  exact isClosedSubspace_range_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of R)) hR _
+    (isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B (AlgebraicGeometry.Spec (.of R)) S hR hS g _ hZ.1)
+    (isClosedImmersion_smallerBaseInverse_map B (AlgebraicGeometry.Spec (.of R)) S hR hS g _ hZ.2)
 
 /-- The subfunctor of `X` attached to a subfunctor of `X_V`: the image of its lower-shriek
 extension. -/
 abbrev overSpecImage {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     (Z : Subfunctor (overSpecInverse B hS hR g X)) : Subfunctor X.left :=
-  Subfunctor.range ((OverShriek.relocalizePresheafFunctor g).map Z.ι ≫
-    (smallerBaseInverseRelocalizeIso B (Spec (.of R)) S hR hS g X).hom)
+  Subfunctor.range ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map Z.ι ≫
+    (smallerBaseInverseRelocalizeIso B (AlgebraicGeometry.Spec (.of R)) S hR hS g X).hom)
 
 /-- For an object `T` over `Spec R`, the comparison morphism `smallerBaseFactorHom` attached to
 its own structure morphism is the identity. -/
-theorem smallerBaseFactorHom_eq_id {T : BigFppfOver B (Spec (.of R)) hR} :
-    smallerBaseFactorHom B (Spec (.of R)) S hR hS g (T := (Over.map g).obj T) (ψ := T.hom) rfl =
+theorem smallerBaseFactorHom_eq_id {T : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR} :
+    smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g (T := (Over.map g).obj T) (ψ := T.hom) rfl =
       𝟙 _ :=
   Over.OverMorphism.ext rfl
 
@@ -192,11 +194,11 @@ theorem overSpecSubfunctor_overSpecImage
   change y.val ∈ (overSpecImage B Z).obj _ ↔ y ∈ Z.obj T
   constructor
   · rintro ⟨⟨⟨ψ, ⟨s, hs⟩⟩, h⟩, hz⟩
-    have hz' : X.left.map (smallerBaseFactorHom B (Spec (.of R)) S hR hS g h).op s.val = y.val := hz
+    have hz' : X.left.map (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g h).op s.val = y.val := hz
     have hψ : ψ = T.unop.hom := by
       have e1 : (X.hom.app _ y.val).left = T.unop.hom := congrArg Over.Hom.left y.property
       have e2 := NatTrans.naturality_apply X.hom
-        (smallerBaseFactorHom B (Spec (.of R)) S hR hS g h).op s.val
+        (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g h).op s.val
       rw [hz'] at e2
       have e3 : (X.hom.app _ s.val).left = ψ := congrArg Over.Hom.left s.property
       rw [← e1, e2]
@@ -206,16 +208,16 @@ theorem overSpecSubfunctor_overSpecImage
     subst hψ
     have hys : y = s := by
       refine Subtype.ext (hz'.symm.trans ?_)
-      have hid : smallerBaseFactorHom B (Spec (.of R)) S hR hS g h = 𝟙 _ :=
+      have hid : smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g h = 𝟙 _ :=
         smallerBaseFactorHom_eq_id B
       exact (congrArg (fun k => X.left.map (Quiver.Hom.op k) s.val) hid).trans
         (X.left.map_id_apply _ s.val)
     rw [hys]
     exact hs
   · intro hy
-    refine ⟨OverShriek.relocalizeMk g Z.toFunctor (W := op ((Over.map g).obj T.unop)) T.unop.hom
+    refine ⟨CategoryTheory.OverShriek.relocalizeMk g Z.toFunctor (W := op ((Over.map g).obj T.unop)) T.unop.hom
       ⟨y, hy⟩ rfl, ?_⟩
-    change X.left.map (smallerBaseFactorHom B (Spec (.of R)) S hR hS g
+    change X.left.map (smallerBaseFactorHom B (AlgebraicGeometry.Spec (.of R)) S hR hS g
       (T := (Over.map g).obj T.unop) (ψ := T.unop.hom) rfl).op y.val = y.val
     rw [smallerBaseFactorHom_eq_id, op_id]
     exact X.left.map_id_apply _ y.val
@@ -224,21 +226,21 @@ theorem overSpecSubfunctor_overSpecImage
 private theorem isClosedImmersion_relocalizeMap_comp_inverseIso
     {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     {Z : Subfunctor (overSpecInverse B hS hR g X)}
-    (hZ : IsClosedSubspace B (Spec (.of R)) hR Z) :
-    IsClosedImmersion B S hS ((OverShriek.relocalizePresheafFunctor g).map Z.ι ≫
-      (smallerBaseInverseRelocalizeIso B (Spec (.of R)) S hR hS g X).hom) :=
+    (hZ : IsClosedSubspace B (AlgebraicGeometry.Spec (.of R)) hR Z) :
+    IsClosedImmersion B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map Z.ι ≫
+      (smallerBaseInverseRelocalizeIso B (AlgebraicGeometry.Spec (.of R)) S hR hS g X).hom) :=
   isClosedImmersion_comp B S hS _ _
-    ((isClosedImmersion_relocalizeMap_iff B (Spec (.of R)) S hR hS g Z.ι).2 hZ.2)
+    ((isClosedImmersion_relocalizeMap_iff B (AlgebraicGeometry.Spec (.of R)) S hR hS g Z.ι).2 hZ.2)
     (isClosedImmersion_of_isIso B S hS _)
 
 /-- **Closed subspaces of `X_V` give closed subspaces of `X`.** -/
 theorem isClosedSubspace_overSpecImage
     {X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)}
     {Z : Subfunctor (overSpecInverse B hS hR g X)}
-    (hZ : IsClosedSubspace B (Spec (.of R)) hR Z) :
+    (hZ : IsClosedSubspace B (AlgebraicGeometry.Spec (.of R)) hR Z) :
     IsClosedSubspace B S hS (overSpecImage B Z) :=
   isClosedSubspace_range_of_isClosedImmersion B S hS _
-    (isAlgebraicSpace_viewOver B (Spec (.of R)) S hR hS g _ hZ.1)
+    (isAlgebraicSpace_viewOver B (AlgebraicGeometry.Spec (.of R)) S hR hS g _ hZ.1)
     (isClosedImmersion_relocalizeMap_comp_inverseIso B hZ)
 
 section Properties
@@ -249,46 +251,46 @@ variable (X : Over (yoneda.obj (Over.mk g) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 include hX in
 /-- If `X` is an algebraic space over `S`, then `X_V` is an algebraic space over `Spec R`. -/
 theorem isAlgebraicSpace_overSpecInverse :
-    IsAlgebraicSpace B (Spec (.of R)) hR (overSpecInverse B hS hR g X) :=
-  isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B (Spec (.of R)) S hR hS g X hX
+    IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X) :=
+  isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B (AlgebraicGeometry.Spec (.of R)) S hR hS g X hX
 
 include hX in
 /-- **Properness of the structure morphism over a smaller base.** -/
 theorem isProper_toYonedaId_overSpecInverse_iff :
-    IsProper B (Spec (.of R)) hR (toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X)) ↔
+    IsProper B (AlgebraicGeometry.Spec (.of R)) hR (toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X)) ↔
       IsProper B S hS X.hom := by
-  rw [← isProper_relocalizeToYoneda_iff B (Spec (.of R)) S hR hS g _
+  rw [← isProper_relocalizeToYoneda_iff B (AlgebraicGeometry.Spec (.of R)) S hR hS g _
     (isAlgebraicSpace_overSpecInverse B X hX), relocalizeToYoneda_smallerBaseInverse,
     isProper_isIso_comp_iff]
 
 include hX in
 /-- **Separatedness of the structure morphism over a smaller base.** -/
 theorem isSeparated_toYonedaId_overSpecInverse (h : IsSeparated B S hS X.hom) :
-    IsSeparated B (Spec (.of R)) hR
-      (toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X)) := by
-  have _ := isIso_relocalizeToYoneda_yonedaId B (Spec (.of R)) S hR hS g
+    IsSeparated B (AlgebraicGeometry.Spec (.of R)) hR
+      (toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X)) := by
+  have _ := isIso_relocalizeToYoneda_yonedaId B (AlgebraicGeometry.Spec (.of R)) S hR hS g
   have h1 : IsSeparated B S hS
-      (OverShriek.relocalizeToYoneda g (overSpecInverse B hS hR g X)) := by
+      (CategoryTheory.OverShriek.relocalizeToYoneda g (overSpecInverse B hS hR g X)) := by
     rw [relocalizeToYoneda_smallerBaseInverse]
     exact isSeparated_comp B S hS _ _ (isSeparated_of_isIso B S hS _) h
-  rw [← relocalizeToYoneda_eq_map_toYonedaId B (Spec (.of R)) S hR hS g] at h1
-  have h2 : IsSeparated B S hS ((OverShriek.relocalizePresheafFunctor g).map
-      (toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X))) :=
+  rw [← relocalizeToYoneda_eq_map_toYonedaId B (AlgebraicGeometry.Spec (.of R)) S hR hS g] at h1
+  have h2 : IsSeparated B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor g).map
+      (toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X))) :=
     isSeparated_of_arrowIso B S hS _ _ (𝟙 _)
-      (inv (OverShriek.relocalizeToYoneda g (yoneda.obj (Over.mk (𝟙 (B.obj hR)))))) (by simp) h1
-  exact isSeparated_of_relocalize B (Spec (.of R)) hR hS g
-    (relativelyRepresentable_pullbackDiagonal B (Spec (.of R)) hR _
+      (inv (CategoryTheory.OverShriek.relocalizeToYoneda g (yoneda.obj (Over.mk (𝟙 (B.obj hR)))))) (by simp) h1
+  exact isSeparated_of_relocalize B (AlgebraicGeometry.Spec (.of R)) hR hS g
+    (relativelyRepresentable_pullbackDiagonal B (AlgebraicGeometry.Spec (.of R)) hR _
       (isAlgebraicSpace_overSpecInverse B X hX)) h2
 
 /-- **Finite type of the structure morphism over a smaller base.** -/
 theorem isFiniteType_toYonedaId_overSpecInverse (h : IsFiniteType B S hS X.hom) :
-    IsFiniteType B (Spec (.of R)) hR
-      (toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X)) := by
+    IsFiniteType B (AlgebraicGeometry.Spec (.of R)) hR
+      (toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X)) := by
   refine ⟨?_, ?_⟩
-  · refine (holdsOnEveryEtaleChart_relocalizeToYoneda_iff B (Spec (.of R)) S hR hS g _ _).1 ?_
+  · refine (holdsOnEveryEtaleChart_relocalizeToYoneda_iff B (AlgebraicGeometry.Spec (.of R)) S hR hS g _ _).1 ?_
     rw [relocalizeToYoneda_smallerBaseInverse]
     exact (Space.holdsOnEveryEtaleChart_iso_comp_iff B S hS _ _ X.hom).2 h.1
-  · refine (isQuasiCompact_relocalizeToYoneda_iff B (Spec (.of R)) S hR hS g _).1 ?_
+  · refine (isQuasiCompact_relocalizeToYoneda_iff B (AlgebraicGeometry.Spec (.of R)) S hR hS g _).1 ?_
     rw [relocalizeToYoneda_smallerBaseInverse]
     exact (isQuasiCompact_isIso_comp_iff B S hS _ X.hom).2 h.2
 
@@ -311,12 +313,12 @@ def overSpecSubfunctorIso (Z : Subfunctor X.left) :
 /-- **A subfunctor proper over `V` gives a subfunctor proper over `Spec R`.** -/
 theorem isProper_overSpecSubfunctor_ι_comp {Z : Subfunctor X.left}
     (hZ : IsAlgebraicSpace B S hS Z.toFunctor) (h : IsProper B S hS (Z.ι ≫ X.hom)) :
-    IsProper B (Spec (.of R)) hR ((overSpecSubfunctor B Z).ι ≫
-      toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X)) := by
+    IsProper B (AlgebraicGeometry.Spec (.of R)) hR ((overSpecSubfunctor B Z).ι ≫
+      toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X)) := by
   have e : (overSpecSubfunctor B Z).ι ≫
-      toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X) =
+      toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X) =
         (overSpecSubfunctorIso B Z).inv ≫
-          toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g (Over.mk (Z.ι ≫ X.hom))) := by
+          toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g (Over.mk (Z.ι ≫ X.hom))) := by
     ext T y
     rfl
   rw [e, isProper_isIso_comp_iff]
@@ -324,26 +326,26 @@ theorem isProper_overSpecSubfunctor_ι_comp {Z : Subfunctor X.left}
 
 /-- **A subfunctor of `X_V` proper over `Spec R` gives a subfunctor of `X` proper over `V`.** -/
 theorem isProper_overSpecImage_ι_comp {Z : Subfunctor (overSpecInverse B hS hR g X)}
-    (hZ : IsClosedSubspace B (Spec (.of R)) hR Z)
-    (h : IsProper B (Spec (.of R)) hR
-      (Z.ι ≫ toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X))) :
+    (hZ : IsClosedSubspace B (AlgebraicGeometry.Spec (.of R)) hR Z)
+    (h : IsProper B (AlgebraicGeometry.Spec (.of R)) hR
+      (Z.ι ≫ toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X))) :
     IsProper B S hS ((overSpecImage B Z).ι ≫ X.hom) := by
-  set m := (OverShriek.relocalizePresheafFunctor g).map Z.ι ≫
-    (smallerBaseInverseRelocalizeIso B (Spec (.of R)) S hR hS g X).hom with hm
+  set m := (CategoryTheory.OverShriek.relocalizePresheafFunctor g).map Z.ι ≫
+    (smallerBaseInverseRelocalizeIso B (AlgebraicGeometry.Spec (.of R)) S hR hS g X).hom with hm
   have : Mono m :=
     mono_of_isClosedImmersion B S hS m (isClosedImmersion_relocalizeMap_comp_inverseIso B hZ)
   have : Mono (Subfunctor.toRange m) := mono_of_mono_fac (Subfunctor.toRange_ι m)
   have : IsIso (Subfunctor.toRange m) := isIso_of_mono_of_epi _
   have e₁ : (overSpecImage B Z).ι = inv (Subfunctor.toRange m) ≫ m :=
     (IsIso.eq_inv_comp _).2 (Subfunctor.toRange_ι m)
-  have e₂ : m ≫ X.hom = OverShriek.relocalizeToYoneda g Z.toFunctor := by
+  have e₂ : m ≫ X.hom = CategoryTheory.OverShriek.relocalizeToYoneda g Z.toFunctor := by
     rw [hm, Category.assoc, ← relocalizeToYoneda_smallerBaseInverse]
     ext T y
     rfl
   rw [e₁, Category.assoc, e₂, isProper_isIso_comp_iff,
-    isProper_relocalizeToYoneda_iff B (Spec (.of R)) S hR hS g _ hZ.1]
-  have e₃ : toYonedaId B (Spec (.of R)) hR Z.toFunctor =
-      Z.ι ≫ toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g X) := by
+    isProper_relocalizeToYoneda_iff B (AlgebraicGeometry.Spec (.of R)) S hR hS g _ hZ.1]
+  have e₃ : toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR Z.toFunctor =
+      Z.ι ≫ toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g X) := by
     ext T y
     rfl
   rw [e₃]
@@ -355,8 +357,8 @@ section Fibres
 
 /-- The scheme underlying the object `V = (Spec R ⟶ S)` is affine. -/
 theorem isAffine_toScheme_overMk (g : B.obj hR ⟶ B.obj hS) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk g)) :=
-  inferInstanceAs (IsAffine (Spec (.of R)))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk g)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of R)))
 
 attribute [local instance] isAffine_toScheme_overMk isAffine_toScheme_baseObject
 
@@ -365,25 +367,25 @@ variable (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj (Over.mk g), ⊤))
 /-- **The thickenings over `S` and over `Spec R` have the same sections.** A morphism to `V`
 factors through `Spec (Γ / Jⁿ) ⟶ V` over `S` exactly when, read over `Spec R`, it factors
 through `Spec (Γ / Jⁿ) ⟶ Spec R`. -/
-theorem exists_adicCompletionQuotientObj_iff (T : BigFppfOver B (Spec (.of R)) hR) (n : ℕ) :
+theorem exists_adicCompletionQuotientObj_iff (T : BigFppfOver B (AlgebraicGeometry.Spec (.of R)) hR) (n : ℕ) :
     (∃ v : (Over.map g).obj T ⟶ adicCompletionQuotientObj B S hS (Over.mk g) J n,
-      v ≫ adicCompletionQuotientObjHom B S hS (Over.mk g) J n = OverShriek.overMapTautHom g T) ↔
-    ∃ w : T ⟶ adicCompletionQuotientObj B (Spec (.of R)) hR (baseObject R B hR) J n,
-      w ≫ adicCompletionQuotientObjHom B (Spec (.of R)) hR (baseObject R B hR) J n =
+      v ≫ adicCompletionQuotientObjHom B S hS (Over.mk g) J n = CategoryTheory.OverShriek.overMapTautHom g T) ↔
+    ∃ w : T ⟶ adicCompletionQuotientObj B (AlgebraicGeometry.Spec (.of R)) hR (baseObject R B hR) J n,
+      w ≫ adicCompletionQuotientObjHom B (AlgebraicGeometry.Spec (.of R)) hR (baseObject R B hR) J n =
         Over.homMk T.hom (by simp) := by
   rw [exists_comp_adicCompletionQuotientObjHom_iff, exists_comp_adicCompletionQuotientObjHom_iff]
   rfl
 
 /-- The algebraic space over `Spec R` attached to an algebraic space over `V`. -/
 abbrev overSpecSpace {W : AlgebraicSpaces B S hS} (f : W ⟶ schemeSpace (Over.mk g)) :
-    AlgebraicSpaces B (Spec (.of R)) hR :=
+    AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR :=
   ⟨overSpecInverse B hS hR g (Over.mk f.hom),
-    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B (Spec (.of R)) S hR hS g _ W.property⟩
+    isAlgebraicSpace_smallerBasePresheafEquivalence_inverse B (AlgebraicGeometry.Spec (.of R)) S hR hS g _ W.property⟩
 
 /-- Its structure morphism to `Spec R`. -/
 abbrev overSpecStructure {W : AlgebraicSpaces B S hS} (f : W ⟶ schemeSpace (Over.mk g)) :
     overSpecSpace B f ⟶ schemeSpace (baseObject R B hR) :=
-  ObjectProperty.homMk (toYonedaId B (Spec (.of R)) hR (overSpecInverse B hS hR g (Over.mk f.hom)))
+  ObjectProperty.homMk (toYonedaId B (AlgebraicGeometry.Spec (.of R)) hR (overSpecInverse B hS hR g (Over.mk f.hom)))
 
 /-- **The infinitesimal fibres over `S` and over `Spec R` correspond.** -/
 theorem overSpecSubfunctor_fibreThickening {W : AlgebraicSpaces B S hS}
@@ -392,22 +394,22 @@ theorem overSpecSubfunctor_fibreThickening {W : AlgebraicSpaces B S hS}
       (fibreThickening (baseObject R B hR) J (overSpecStructure B f) n).val := by
   ext T y
   change (∃ v, v ≫ adicCompletionQuotientObjHom B S hS (Over.mk g) J n = f.hom.app _ y.val) ↔
-    ∃ w, w ≫ adicCompletionQuotientObjHom B (Spec (.of R)) hR (baseObject R B hR) J n =
+    ∃ w, w ≫ adicCompletionQuotientObjHom B (AlgebraicGeometry.Spec (.of R)) hR (baseObject R B hR) J n =
       Over.homMk T.unop.hom (by simp)
-  rw [show f.hom.app _ y.val = OverShriek.overMapTautHom g T.unop from y.property]
+  rw [show f.hom.app _ y.val = CategoryTheory.OverShriek.overMapTautHom g T.unop from y.property]
   exact exists_adicCompletionQuotientObj_iff B J T.unop n
 
 /-- For `R` Noetherian, the scheme underlying `V = (Spec R ⟶ S)` is locally Noetherian. -/
 theorem isLocallyNoetherian_toScheme_overMk [IsNoetherianRing R] (g : B.obj hR ⟶ B.obj hS) :
     _root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (Over.mk g)) :=
-  inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)))
+  inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)))
 
 /-- For `R` Noetherian, the scheme underlying the terminal object `baseObject R B hR` of the site
 of `Spec R` is locally Noetherian. -/
 theorem isLocallyNoetherian_toScheme_baseObject [IsNoetherianRing R] :
     _root_.AlgebraicGeometry.IsLocallyNoetherian
-      ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (baseObject R B hR)) :=
-  inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (Spec (.of R)))
+      ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (baseObject R B hR)) :=
+  inferInstanceAs (_root_.AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of R)))
 
 attribute [local instance] isLocallyNoetherian_toScheme_overMk
   isLocallyNoetherian_toScheme_baseObject
@@ -419,13 +421,13 @@ of closed subspaces of an algebraic space over `V` is carried by Stacks 04SG to 
 `Spec R` (`AlgebraicGeometry.Space.overSpecSubfunctor`), and the algebraization found there comes
 back as the image of its lower-shriek extension (`AlgebraicGeometry.Space.overSpecImage`). -/
 theorem closedSubspaceTowerAlgebraizes_overMk [IsNoetherianRing R]
-    (h : ∀ (W' : AlgebraicSpaces B (Spec (.of R)) hR)
+    (h : ∀ (W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR)
       (f' : W' ⟶ schemeSpace (baseObject R B hR)),
         ClosedSubspaceTowerAlgebraizes (baseObject R B hR) J f')
     {W : AlgebraicSpaces B S hS} (f : W ⟶ schemeSpace (Over.mk g)) :
     ClosedSubspaceTowerAlgebraizes (Over.mk g) J f := by
   intro hcomp hsep hft Z hZle hZcart hZ1
-  let Z' : ℕ → ClosedSubspaces B (Spec (.of R)) hR (overSpecSpace B f).obj := fun n =>
+  let Z' : ℕ → ClosedSubspaces B (AlgebraicGeometry.Spec (.of R)) hR (overSpecSpace B f).obj := fun n =>
     ⟨overSpecSubfunctor B (X := Over.mk f.hom) (Z n).val,
       isClosedSubspace_overSpecSubfunctor B (Z n).property⟩
   obtain ⟨Z'', hZ''p, hZ''⟩ := h (overSpecSpace B f) (overSpecStructure B f) hcomp
@@ -460,23 +462,23 @@ spectrum: for `R` Noetherian, `I ⊆ Γ(Spec R)` with `Γ(Spec R)` `I`-adically 
 proper and `gₙ : Y ×_V Spec (R / Iⁿ⁺¹) ⟶ X` compatible, there is `y : Y ⟶ X` restricting to every
 `gₙ`. -/
 def HasProperTowerAlgebraizationOverSpec (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
-  ∀ (R : Type u) [CommRing R] (hR : B.Contains (Spec (.of R))) (g : B.obj hR ⟶ B.obj hS)
+  ∀ (R : Type u) [CommRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (g : B.obj hR ⟶ B.obj hS)
     (I : Ideal Γ((BigFppfOver.toScheme B S hS).obj (Over.mk g), ⊤)),
     IsNoetherianRing R →
     IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj (Over.mk g), ⊤) →
     ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u), IsAlgebraicSpace B S hS Y →
     ∀ (p : Y ⟶ yoneda.obj (Over.mk g)), IsProper B S hS p →
     ∀ (gs : ∀ n : ℕ,
-        pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS (Over.mk g) I (n + 1))) ⟶ X),
+        Limits.pullback p (yoneda.map (adicCompletionQuotientObjHom B S hS (Over.mk g) I (n + 1))) ⟶ X),
       (∀ n, properThickeningTransition I p n ≫ gs (n + 1) = gs n) →
       ∃ y : Y ⟶ X, ∀ n, pullback.fst _ _ ≫ y = gs n
 
 /-- **`AlgebraicGeometry.Space.HasProperTowerAlgebraizationOverSpec`, given Stacks 08BG over the
 big fppf sites of Noetherian affine schemes.** -/
 theorem hasProperTowerAlgebraizationOverSpec_of_closedSubspaceTowerAlgebraizes
-    (h08BG : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (Spec (.of R)))
-      (J : Ideal Γ((BigFppfOver.toScheme B (Spec (.of R)) hR).obj (baseObject R B hR), ⊤))
-      (W' : AlgebraicSpaces B (Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (baseObject R B hR)),
+    (h08BG : ∀ (R : Type u) [CommRing R] [IsNoetherianRing R] (hR : B.Contains (AlgebraicGeometry.Spec (.of R)))
+      (J : Ideal Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of R)) hR).obj (baseObject R B hR), ⊤))
+      (W' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of R)) hR) (f' : W' ⟶ schemeSpace (baseObject R B hR)),
         ClosedSubspaceTowerAlgebraizes (baseObject R B hR) J f')
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hsep : IsSeparated B S hS (terminal.from X))
@@ -492,3 +494,4 @@ theorem hasProperTowerAlgebraizationOverSpec_of_closedSubspaceTowerAlgebraizes
 end Tower
 
 end AlgebraicGeometry.Space
+end Stacks

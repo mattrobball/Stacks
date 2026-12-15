@@ -41,6 +41,7 @@ for `S` itself.
   `S_e`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -50,8 +51,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -313,3 +314,5 @@ theorem levelLift_comp_levelProj {e : ℕ} (he : S.IsLevel e) {T : DividedPowerS
 end GlobalCrystallineSituation
 
 end Crystalline
+end
+end Stacks

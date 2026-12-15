@@ -23,7 +23,7 @@ amplitude in `[a, b]` over `𝒪_{Y, f x}`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u
 

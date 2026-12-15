@@ -41,8 +41,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- **Injectivity of the pullback map on cohomology depends only on the isomorphism class of the
 module.** -/
-theorem injective_moduleCohomologyPullbackMap_of_iso {Y Z : RingedSpace.{u, u}} (g : Y ⟶ Z)
-    (i : ℤ) {G G' : SheafOfModules.{u} (structureSheafRing Z)} (e : G' ≅ G)
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.injective_moduleCohomologyPullbackMap_of_iso {Y Z : RingedSpace.{u, u}} (g : Y ⟶ Z)
+    (i : ℤ) {G G' : SheafOfModules.{u} (Stacks.structureSheafRing Z)} (e : G' ≅ G)
     (h : Function.Injective (Stacks.Cohomology.moduleCohomologyPullbackMap g i G)) :
     Function.Injective (Stacks.Cohomology.moduleCohomologyPullbackMap g i G') := by
   have hnat := Stacks.Cohomology.moduleCohomologyPullbackMap_naturality g i e.hom
@@ -61,30 +61,30 @@ variable {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
   (F : X.Modules) [F.IsQuasicoherent] {I : Type u} [Fintype I] [LinearOrder I]
   (U : I → X.Opens) (hU : (⊤ : X.Opens) = ⨆ i, U i) (hUaff : ∀ i, IsAffineOpen (U i))
   {P : CochainComplex (ModuleCat.{u} A) ℤ} (u : P ⟶ baseAlternatingCechComplex f U hU F)
-  [QuasiIso u] [∀ n : ℤ, Module.Flat A (P.X n)] (hflat : IsFlatOver f.toLRSHom.toShHom F)
+  [QuasiIso u] [∀ n : ℤ, Module.Flat A (P.X n)] (hflat : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F)
   (b : ℤ) [P.IsStrictlyLE b]
 
 /-- **`H⁰` of the base change of a model is the module of global sections of the base change.** -/
-def homologyZeroModelEquiv :
+def _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroModelEquiv :
     letI := Stacks.Cech.sectionsModule fY ((Scheme.Modules.pullback g).obj F) ⊤
     (extendScalarsComplex φ P).homology 0 ≃ₗ[B] Γ((Scheme.Modules.pullback g).obj F, ⊤) :=
   letI := Stacks.Cech.sectionsModule fY ((Scheme.Modules.pullback g).obj F) ⊤
   have := quasiIso_baseChangeChainComparison φ hsq F U hU hUaff u hflat b
   (asIso (HomologicalComplex.homologyMap
       (baseChangeChainComparison φ hsq F U hU hUaff u) 0)).toLinearEquiv.trans
-    (homologyZeroBaseEquivSections fY (fun j => g ⁻¹ᵁ U j) (top_eq_iSup_preimage g U hU)
+    (Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroBaseEquivSections fY (fun j => g ⁻¹ᵁ U j) (top_eq_iSup_preimage g U hU)
       ((Scheme.Modules.pullback g).obj F))
 
 omit [Fintype I] [LinearOrder I] in
 include hsq hU hUaff u hflat b in
 /-- **The base change of a model has no `H⁻¹`.** -/
-theorem subsingleton_homology_neg_one [Finite I] :
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.subsingleton_homology_neg_one [Finite I] :
     Subsingleton ((extendScalarsComplex φ P).homology (-1)) := by
   have := Fintype.ofFinite I
   have := quasiIso_baseChangeChainComparison φ hsq F U hU hUaff u hflat b
   refine ModuleCat.subsingleton_of_isZero (IsZero.of_iso ?_
     (asIso (HomologicalComplex.homologyMap (baseChangeChainComparison φ hsq F U hU hUaff u) (-1))))
-  exact isZero_homology_baseAlternatingCechComplex_neg_one fY (fun j => g ⁻¹ᵁ U j)
+  exact Stacks.AlgebraicGeometry.DescentLocusComparison.isZero_homology_baseAlternatingCechComplex_neg_one fY (fun j => g ⁻¹ᵁ U j)
     (top_eq_iSup_preimage g U hU) ((Scheme.Modules.pullback g).obj F)
 
 omit [Fintype I] [LinearOrder I] in
@@ -94,7 +94,7 @@ dies on a fibre exactly where that section does.** If `σ` is a cocycle of `P �
 global section `s` of the base change of `F` such that for every further base change
 `Z ⟶ Y` along `B → K` on which `s` pulls back to zero, the image of `σ` in `P ⊗_A K` is a
 coboundary. -/
-theorem exists_section_of_cycle [Finite I] (σ : (extendScalarsComplex φ P).X 0)
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.exists_section_of_cycle [Finite I] (σ : (extendScalarsComplex φ P).X 0)
     (hσ : (extendScalarsComplex φ P).d 0 1 σ = 0) :
     ∃ s : Γ((Scheme.Modules.pullback g).obj F, ⊤),
       ∀ (K : Type u) [CommRing K] (χ : B →+* K) {Z : Scheme.{u}} {fZ : Z ⟶ Spec (.of K)}
@@ -103,7 +103,7 @@ theorem exists_section_of_cycle [Finite I] (σ : (extendScalarsComplex φ P).X 0
         ∃ τ : (extendScalarsComplex (χ.comp φ) P).X (-1),
           (extendScalarsComplex (χ.comp φ) P).d (-1) 0 τ =
             (ModuleCat.extendScalarsComp φ χ).inv.app (P.X 0)
-              (StacksDraft.Perfect.etm χ 1 σ) := by
+              (Stacks.StacksDraft.Perfect.etm χ 1 σ) := by
   have := Fintype.ofFinite I
   have : IsSeparated fY := isSeparated_of_isPullback φ hsq
   set FY := (Scheme.Modules.pullback g).obj F
@@ -133,10 +133,10 @@ theorem exists_section_of_cycle [Finite I] (σ : (extendScalarsComplex φ P).X 0
   set ΦK := baseChangeChainComparison (χ.comp φ)
     (Stacks.Cech.isPullback_comp_specMap φ χ f fY fZ g gZ hsq hsqZ) F U hU hUaff u
   have hq : QuasiIso ΦK := quasiIso_baseChangeChainComparison _ _ F U hU hUaff u hflat b
-  set yK := (ModuleCat.extendScalarsComp φ χ).inv.app (P.X 0) (StacksDraft.Perfect.etm χ 1 σ)
+  set yK := (ModuleCat.extendScalarsComp φ χ).inv.app (P.X 0) (Stacks.StacksDraft.Perfect.etm χ 1 σ)
   -- the image of `x` in the Čech model of the fibre vanishes
   have hbc : (baseAlternatingCechComplexBaseChangeIso χ hsqZ FY UY hUY
-      (isAffineOpen_preimage φ hsq U hUaff)).hom.f 0 (StacksDraft.Perfect.etm χ 1 x) = 0 := by
+      (isAffineOpen_preimage φ hsq U hUaff)).hom.f 0 (Stacks.StacksDraft.Perfect.etm χ 1 x) = 0 := by
     have h1 := fibreTransport_one_tmul χ hsqZ FY UY hUY (isAffineOpen_preimage φ hsq U hUaff) 0 x
     have h2 := Stacks.Cech.alternatingCochainBaseChangeₗ_sectionsToAlternatingₗ fY UY FY
       (W := ⊤) (fun _ => le_top) gZ (fun j => gZ ⁻¹ᵁ UY j) (Equiv.refl I)
@@ -146,35 +146,35 @@ theorem exists_section_of_cycle [Finite I] (σ : (extendScalarsComplex φ P).X 0
     have hinj : Function.Injective (baseAlternatingCechComplexXIso fZ (fun j => gZ ⁻¹ᵁ UY j)
         (top_eq_iSup_preimage gZ UY hUY) ((Scheme.Modules.pullback gZ).obj FY) 0).hom :=
       (ModuleCat.mono_iff_injective _).1 inferInstance
-    exact hinj (by rwa [map_zero, StacksDraft.Perfect.etm_eq_tmul])
+    exact hinj (by rwa [map_zero, Stacks.StacksDraft.Perfect.etm_eq_tmul])
   have hcomp := congr($(HomologicalComplex.congr_hom
     (baseChangeChainComparison_comp φ χ hsq hsqZ F U hU hUaff u) 0)
-      (StacksDraft.Perfect.etm χ 1 σ))
+      (Stacks.StacksDraft.Perfect.etm χ 1 σ))
   simp only [HomologicalComplex.comp_f, ConcreteCategory.comp_apply,
     Functor.mapHomologicalComplex_map_f] at hcomp
   have hΦK : ΦK.f 0 yK = 0 := by
     have e1 : ΦK.f 0 yK = ΦK.f 0 (((extendScalarsComplexCompIso φ χ).hom.app P).f 0
-        (StacksDraft.Perfect.etm χ 1 σ)) := rfl
+        (Stacks.StacksDraft.Perfect.etm χ 1 σ)) := rfl
     rw [e1, ← hcomp]
-    have h3 : (ModuleCat.extendScalars.{u, u, u} χ).map (Φ.f 0) (StacksDraft.Perfect.etm χ 1 σ) =
-        StacksDraft.Perfect.etm χ 1 x := StacksDraft.Perfect.map_etm _ _ _ _
+    have h3 : (ModuleCat.extendScalars.{u, u, u} χ).map (Φ.f 0) (Stacks.StacksDraft.Perfect.etm χ 1 σ) =
+        Stacks.StacksDraft.Perfect.etm χ 1 x := Stacks.StacksDraft.Perfect.map_etm _ _ _ _
     rw [h3]
     exact (congrArg (fun v => (baseAlternatingCechComplexMapIso fZ (fun j => (gZ ≫ g) ⁻¹ᵁ U j)
       (top_eq_iSup_preimage (gZ ≫ g) U hU)
       ((Scheme.Modules.pullbackComp gZ g).app F)).hom.f 0 v) hbc).trans (map_zero _)
   have hyK : (extendScalarsComplex (χ.comp φ) P).d 0 1 yK = 0 := by
     have h := congr($(((extendScalarsComplexCompIso φ χ).hom.app P).comm 0 1)
-      (StacksDraft.Perfect.etm χ 1 σ))
+      (Stacks.StacksDraft.Perfect.etm χ 1 σ))
     simp only [ConcreteCategory.comp_apply, Functor.comp_obj,
       Functor.mapHomologicalComplex_obj_d] at h
     refine h.trans ?_
-    rw [StacksDraft.Perfect.map_etm]
+    rw [Stacks.StacksDraft.Perfect.map_etm]
     have hσ' : (ModuleCat.extendScalars.{u, u, u} φ).map (P.d 0 1) σ = 0 := hσ
-    rw [hσ', show StacksDraft.Perfect.etm χ (1 : K)
+    rw [hσ', show Stacks.StacksDraft.Perfect.etm χ (1 : K)
       (0 : (extendScalarsComplex φ P).X 1) = 0 by simp,
       map_zero]
   have hmono : Mono (HomologicalComplex.homologyMap ΦK 0) := inferInstance
-  rw [HomologicalComplex.mono_homologyMap_iff_elementwise _ (-1) 0 1 (by simp) (by simp)] at hmono
+  rw [Stacks.HomologicalComplex.mono_homologyMap_iff_elementwise _ (-1) 0 1 (by simp) (by simp)] at hmono
   exact hmono yK hyK 0 (by rw [hΦK, map_zero])
 
 end Model
@@ -184,8 +184,8 @@ section Core
 variable {A : Type u} [CommRing A] {X X' : Scheme.{u}} (a : X' ⟶ X)
   (f : X ⟶ Spec (.of A)) (f' : X' ⟶ Spec (.of A)) (ha : a ≫ f = f')
   [IsProper f] [LocallyOfFinitePresentation f] [IsProper f'] [LocallyOfFinitePresentation f']
-  (L : X.Modules) [L.IsFinitePresentation] (hL : IsFlatOver f.toLRSHom.toShHom L)
-  (hL' : IsFlatOver f'.toLRSHom.toShHom ((Scheme.Modules.pullback a).obj L))
+  (L : X.Modules) [L.IsFinitePresentation] (hL : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom L)
+  (hL' : Stacks.AlgebraicGeometry.IsFlatOver f'.toLRSHom.toShHom ((Scheme.Modules.pullback a).obj L))
 
 include ha hL hL' in
 /-- **The affine core of [Stacks, Tag 0BF1].** Let `f`, `f'` be proper and of finite
@@ -204,7 +204,7 @@ invertible:
 The proof is the source's: the two Čech complexes are represented by finite complexes of finite
 projective modules, the pullback along `a` by a chain map between them, and
 `StacksDraft.Perfect.exists_vanishing_family_of_mono_homologyMap_one` does the linear algebra. -/
-theorem exists_vanishing_family {K₀ : Type u} [Field K₀] (χ₀ : A →+* K₀)
+theorem _root_.Stacks.AlgebraicGeometry.DescentLocusComparison.exists_vanishing_family {K₀ : Type u} [Field K₀] (χ₀ : A →+* K₀)
     {X₀ X'₀ : Scheme.{u}} {f₀ : X₀ ⟶ Spec (.of K₀)} {f'₀ : X'₀ ⟶ Spec (.of K₀)}
     {q₀ : X₀ ⟶ X} {q'₀ : X'₀ ⟶ X'}
     (hsq₀ : IsPullback q₀ f₀ f (Spec.map (CommRingCat.ofHom χ₀)))
@@ -232,10 +232,10 @@ theorem exists_vanishing_family {K₀ : Type u} [Field K₀] (χ₀ : A →+* K�
               Stacks.Cech.pullbackSections r ((Scheme.Modules.pullback p).obj L) ⊤ σ ≠ 0) := by
   classical
   have := RingHom.ker_isPrime χ₀
-  have : L.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation L
+  have : L.IsQuasicoherent := Stacks.isQuasicoherent_of_isFinitePresentation L
   -- covers of `X` and `X'`
   obtain ⟨I, _, _, U, hU, hUaff, haff⟩ := exists_finiteAffineCover_of_isProper f
-  obtain ⟨I', _, _, W, π, hWU, hW, hWaff, haff'⟩ := exists_affine_refinement a f' U hU
+  obtain ⟨I', _, _, W, π, hWU, hW, hWaff, haff'⟩ := Stacks.AlgebraicGeometry.DescentLocusComparison.exists_affine_refinement a f' U hU
   -- finite projective models of the two Čech complexes
   obtain ⟨P, lo, hi, hGE, hLE, hfin, hproj, u, hu⟩ :=
     exists_finiteProjectiveModel_quasiIso_of_finitePresentation f U hU L haff hL
@@ -257,36 +257,36 @@ theorem exists_vanishing_family {K₀ : Type u} [Field K₀] (χ₀ : A →+* K�
       ((Scheme.Modules.pullback a).obj L)).X n) :=
     flat_baseAlternatingCechComplex_X f' W hW _ hWaff hL'
   -- the chain map of models
-  set ψ := cechModelPullbackMap a f f' ha U hU W hW π hWU L
-  obtain ⟨ψP, ⟨H⟩⟩ := StacksDraft.Perfect.exists_homotopy_comp_quasiIso hi u' (u ≫ ψ)
+  set ψ := Stacks.AlgebraicGeometry.DescentLocusComparison.cechModelPullbackMap a f f' ha U hU W hW π hWU L
+  obtain ⟨ψP, ⟨H⟩⟩ := Stacks.StacksDraft.Perfect.exists_homotopy_comp_quasiIso hi u' (u ≫ ψ)
   -- the fibre over `χ₀`
   obtain ⟨e₀⟩ := hL₀
   let e'₀ : (Scheme.Modules.pullback q'₀).obj ((Scheme.Modules.pullback a).obj L) ≅
       SheafOfModules.unit X'₀.ringCatSheaf :=
     (Stacks.Cech.pullbackSquareIso a q₀ q'₀ a₀ hcomm L).symm ≪≫
-      (Scheme.Modules.pullback a₀).mapIso e₀ ≪≫ Scheme.Modules.pullbackUnitIso a₀
-  have hm : Module.finrank K₀ ((StacksDraft.Perfect.baseChangeComplex χ₀ P).homology (-1)) = 0 :=
-    have := subsingleton_homology_neg_one χ₀ hsq₀ L U hU hUaff u hL hi
+      (Scheme.Modules.pullback a₀).mapIso e₀ ≪≫ Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso a₀
+  have hm : Module.finrank K₀ ((Stacks.StacksDraft.Perfect.baseChangeComplex χ₀ P).homology (-1)) = 0 :=
+    have := Stacks.AlgebraicGeometry.DescentLocusComparison.subsingleton_homology_neg_one χ₀ hsq₀ L U hU hUaff u hL hi
     Module.finrank_zero_of_subsingleton
-  have hm' : Module.finrank K₀ ((StacksDraft.Perfect.baseChangeComplex χ₀ P').homology (-1)) =
+  have hm' : Module.finrank K₀ ((Stacks.StacksDraft.Perfect.baseChangeComplex χ₀ P').homology (-1)) =
       0 :=
-    have := subsingleton_homology_neg_one χ₀ hsq'₀ _ W hW hWaff u' hL' hi'
+    have := Stacks.AlgebraicGeometry.DescentLocusComparison.subsingleton_homology_neg_one χ₀ hsq'₀ _ W hW hWaff u' hL' hi'
     Module.finrank_zero_of_subsingleton
-  have h0 : Module.finrank K₀ ((StacksDraft.Perfect.baseChangeComplex χ₀ P).homology 0) = 1 :=
-    ((homologyZeroModelEquiv χ₀ hsq₀ L U hU hUaff u hL hi).trans
-      (sectionsEquivOfIsoUnit f₀ e₀ hΓ₀)).finrank_eq.trans (Module.finrank_self K₀)
-  have h0' : Module.finrank K₀ ((StacksDraft.Perfect.baseChangeComplex χ₀ P').homology 0) = 1 :=
-    ((homologyZeroModelEquiv χ₀ hsq'₀ _ W hW hWaff u' hL' hi').trans
-      (sectionsEquivOfIsoUnit f'₀ e'₀ hΓ'₀)).finrank_eq.trans (Module.finrank_self K₀)
+  have h0 : Module.finrank K₀ ((Stacks.StacksDraft.Perfect.baseChangeComplex χ₀ P).homology 0) = 1 :=
+    ((Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroModelEquiv χ₀ hsq₀ L U hU hUaff u hL hi).trans
+      (Stacks.AlgebraicGeometry.DescentLocusComparison.sectionsEquivOfIsoUnit f₀ e₀ hΓ₀)).finrank_eq.trans (Module.finrank_self K₀)
+  have h0' : Module.finrank K₀ ((Stacks.StacksDraft.Perfect.baseChangeComplex χ₀ P').homology 0) = 1 :=
+    ((Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroModelEquiv χ₀ hsq'₀ _ W hW hWaff u' hL' hi').trans
+      (Stacks.AlgebraicGeometry.DescentLocusComparison.sectionsEquivOfIsoUnit f'₀ e'₀ hΓ'₀)).finrank_eq.trans (Module.finrank_self K₀)
   have hinj := Stacks.Cech.injective_rightDerived_unitAb a₀ ((Scheme.Modules.pullback q₀).obj L)
-    (injective_moduleCohomologyPullbackMap_of_iso a₀.toLRSHom.toShHom 1 e₀ hH1)
-  have hψ := mono_homologyMap_one_cechModelPullbackMap χ₀ a ha hsq₀ hsq'₀ a₀ ha₀ hcomm U hU
+    (Stacks.AlgebraicGeometry.DescentLocusComparison.injective_moduleCohomologyPullbackMap_of_iso a₀.toLRSHom.toShHom 1 e₀ hH1)
+  have hψ := Stacks.AlgebraicGeometry.DescentLocusComparison.mono_homologyMap_one_cechModelPullbackMap χ₀ a ha hsq₀ hsq'₀ a₀ ha₀ hcomm U hU
     hUaff W hW hWaff π hWU L hinj
   let E := (ModuleCat.extendScalars.{u, u, u} χ₀).mapHomologicalComplex (ComplexShape.up ℤ)
   have hEu : QuasiIso (E.map u) :=
-    StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat χ₀ hi (Fintype.card I : ℤ) u
+    Stacks.StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat χ₀ hi (Fintype.card I : ℤ) u
   have hEu' : QuasiIso (E.map u') :=
-    StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat χ₀ hi' (Fintype.card I' : ℤ) u'
+    Stacks.StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat χ₀ hi' (Fintype.card I' : ℤ) u'
   have hsqH : HomologicalComplex.homologyMap (E.map ψP) 1 ≫
       HomologicalComplex.homologyMap (E.map u') 1 =
       HomologicalComplex.homologyMap (E.map u) 1 ≫ HomologicalComplex.homologyMap (E.map ψ) 1 := by
@@ -301,15 +301,15 @@ theorem exists_vanishing_family {K₀ : Type u} [Field K₀] (χ₀ : A →+* K�
     exact mono_of_mono _ (HomologicalComplex.homologyMap (E.map u') 1)
   -- the linear algebra
   obtain ⟨g, hg, n, c, hc, hI, hII⟩ :=
-    StacksDraft.Perfect.exists_vanishing_family_of_mono_homologyMap_one χ₀ P P' lo hi lo' hi'
+    Stacks.StacksDraft.Perfect.exists_vanishing_family_of_mono_homologyMap_one χ₀ P P' lo hi lo' hi'
       hfin hproj hfin' hproj' ψP hm hm' h0 h0' h1
   refine ⟨g, hg, n, c, hc, ?_, ?_⟩
   · intro B _ φ hφ Y' p' h' hsq' hbij ⟨e⟩
-    exact hI B φ hφ ⟨(homologyZeroModelEquiv φ hsq' _ W hW hWaff u' hL' hi').trans
-      (sectionsEquivOfIsoUnit h' e hbij)⟩
+    exact hI B φ hφ ⟨(Stacks.AlgebraicGeometry.DescentLocusComparison.homologyZeroModelEquiv φ hsq' _ W hW hWaff u' hL' hi').trans
+      (Stacks.AlgebraicGeometry.DescentLocusComparison.sectionsEquivOfIsoUnit h' e hbij)⟩
   · intro B _ φ hφ hc0 Y p h hsq
     obtain ⟨σ, hσ, hnb⟩ := hII B φ hφ hc0
-    obtain ⟨s, hs⟩ := exists_section_of_cycle φ hsq L U hU hUaff u hL hi σ hσ
+    obtain ⟨s, hs⟩ := Stacks.AlgebraicGeometry.DescentLocusComparison.exists_section_of_cycle φ hsq L U hU hUaff u hL hi σ hσ
     exact ⟨s, fun K _ χ Z e r hsqZ hzero => (hs K χ hsqZ hzero).elim (hnb K χ)⟩
 
 end Core

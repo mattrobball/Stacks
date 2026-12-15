@@ -54,18 +54,18 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-local notation "𝒯" => BigFppfOver.toScheme B S hS
+local notation "𝒯" => Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
-local instance hasPullbacks_presheaf_SeparatedFinitePresentationOfAffine :
-    HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
+local instance _root_.Stacks.AlgebraicGeometry.Space.hasPullbacks_presheaf_SeparatedFinitePresentationOfAffine :
+    HasPullbacks ((Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-- Shortcut for pullbacks of presheaves on the big fppf site over `S`. -/
-local instance (priority := high) hasPullback_presheaf_SeparatedFinitePresentationOfAffine
-    {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
+local instance (priority := high) _root_.Stacks.AlgebraicGeometry.Space.hasPullback_presheaf_SeparatedFinitePresentationOfAffine
+    {X Y Z : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
@@ -75,24 +75,24 @@ finite type and quasi-compactness. If every base change of `a : F ⟶ G` along a
 `h_W ⟶ G` from an object `W` with affine underlying scheme is represented by an object `Z` with
 `Q (Z ⟶ W)`, then so is every base change along a morphism `h_V ⟶ G` from an arbitrary object
 `V` of the site. -/
-theorem exists_isPullback_of_isAffine {Q : MorphismProperty Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.exists_isPullback_of_isAffine {Q : MorphismProperty Scheme.{u}}
     (hQ : IsZariskiLocalAtTarget Q)
     (hQft : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), Q f → LocallyOfFiniteType f ∧ QuasiCompact f)
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G) (a : F ⟶ G)
-    (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F)
+    (hG : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) G) (a : F ⟶ G)
+    (h : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
       IsAffine ((𝒯).obj W) →
-        ∃ (Z : BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
+        ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
           IsPullback s (yoneda.map q) a ξ ∧ Q ((𝒯).map q))
-    (V : BigFppfOver B S hS) (ξ : yoneda.obj V ⟶ G) :
-    ∃ (Y : BigFppfOver B S hS) (s : yoneda.obj Y ⟶ F) (P : Y ⟶ V),
+    (V : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj V ⟶ G) :
+    ∃ (Y : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Y ⟶ F) (P : Y ⟶ V),
       IsPullback s (yoneda.map P) a ξ ∧ Q ((𝒯).map P) := by
   classical
-  let Vi : ((𝒯).obj V).affineOpens → BigFppfOver B S hS :=
-    fun W => BigFppfOver.opensRestrictObj B S hS V W.val
+  let Vi : ((𝒯).obj V).affineOpens → Stacks.AlgebraicGeometry.BigFppfOver B S hS :=
+    fun W => Stacks.AlgebraicGeometry.BigFppfOver.opensRestrictObj B S hS V W.val
   let ui : ∀ W : ((𝒯).obj V).affineOpens, Vi W ⟶ V :=
-    fun W => BigFppfOver.opensRestrictHom B S hS V W.val
+    fun W => Stacks.AlgebraicGeometry.BigFppfOver.opensRestrictHom B S hS V W.val
   choose Z s q hpb hprop using
     fun W : ((𝒯).obj V).affineOpens => h (Vi W) (yoneda.map (ui W) ≫ ξ) W.property
   let t : ∀ W : ((𝒯).obj V).affineOpens, yoneda.obj (Z W) ⟶ pullback ξ a := fun W =>
@@ -108,22 +108,22 @@ theorem exists_isPullback_of_isAffine {Q : MorphismProperty Scheme.{u}}
       IsPullback (t W) (yoneda.map (q W)) (pullback.fst ξ a) (yoneda.map (ui W)) :=
     fun W => IsPullback.of_right (by rw [ht₂]; exact hpb W) (ht₁ W)
       (IsPullback.of_hasPullback ξ a).flip
-  have hFV : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback ξ a) :=
-    Presheaf.isSheaf_pullback _ ξ a (BigFppfOver.isSheaf_yoneda_obj B S hS V) hF hG
-  obtain ⟨Y, e, P, he, hP⟩ := exists_representing_over_of_openCover_of_size_le B S hS hQ hFV
+  have hFV : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) (pullback ξ a) :=
+    Stacks.CategoryTheory.Presheaf.isSheaf_pullback _ ξ a (Stacks.AlgebraicGeometry.BigFppfOver.isSheaf_yoneda_obj B S hS V) hF hG
+  obtain ⟨Y, e, P, he, hP⟩ := Stacks.AlgebraicGeometry.Space.exists_representing_over_of_openCover_of_size_le B S hS hQ hFV
     (pullback.fst ξ a) (V := Vi) (W := Z) (u := ui) (p := q) (q := t)
     (fun W => inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion W.val.ι))
     (fun y => by
       obtain ⟨W, hW, hyW, -⟩ :=
         exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by trivial)
       exact ⟨⟨W, hW⟩, ⟨y, hyW⟩, rfl⟩)
-    hpbW hprop (μ := ((𝒯).obj V).size) V.left.property
+    hpbW hprop (μ := (Stacks.AlgebraicGeometry.Scheme.size ((𝒯).obj V))) V.left.property
     (fun (W : ((𝒯).obj V).affineOpens) => by
       obtain ⟨h₁, h₂⟩ := hQft _ (hprop W)
       have hW : _root_.AlgebraicGeometry.IsOpenImmersion (W.val : ((𝒯).obj V).Opens).ι :=
         inferInstance
-      exact (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((𝒯).map (q W))).trans
-        (@Scheme.size_le_of_isOpenImmersion _ _ (W.val : ((𝒯).obj V).Opens).ι hW))
+      exact (Stacks.AlgebraicGeometry.Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((𝒯).map (q W))).trans
+        (@Stacks.AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion _ _ (W.val : ((𝒯).obj V).Opens).ι hW))
   refine ⟨Y, e.inv ≫ pullback.snd ξ a, P, ?_, hP⟩
   have hc : CommSq (yoneda.map P) (e.inv ≫ pullback.snd ξ a) ξ a :=
     ⟨by rw [← he, Category.assoc, Category.assoc, pullback.condition]⟩
@@ -137,17 +137,17 @@ Let `a : F ⟶ G` be a morphism from an fppf sheaf to an algebraic space such th
 of `a` along a morphism `h_W ⟶ G` from an object `W` with affine underlying scheme is represented
 by an object `Z` whose morphism `Z ⟶ W` is separated, locally of finite presentation and
 quasi-compact. Then `F` is an algebraic space and `a` is separated and of finite presentation. -/
-theorem isAlgebraicSpace_isSeparated_isFinitePresentation_of_isAffine
-    {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
-    (hG : IsAlgebraicSpace B S hS G) (a : F ⟶ G)
-    (h : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
+theorem _root_.Stacks.AlgebraicGeometry.Space.isAlgebraicSpace_isSeparated_isFinitePresentation_of_isAffine
+    {F G : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+    (hF : Presheaf.IsSheaf (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS) F)
+    (hG : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS G) (a : F ⟶ G)
+    (h : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
       IsAffine ((𝒯).obj W) →
-        ∃ (Z : BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
+        ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (s : yoneda.obj Z ⟶ F) (q : Z ⟶ W),
           IsPullback s (yoneda.map q) a ξ ∧
             (_root_.AlgebraicGeometry.IsSeparated ((𝒯).map q) ∧
               LocallyOfFinitePresentation ((𝒯).map q) ∧ QuasiCompact ((𝒯).map q))) :
-    IsAlgebraicSpace B S hS F ∧ IsSeparated B S hS a ∧ IsFinitePresentation B S hS a := by
+    Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F ∧ Stacks.AlgebraicGeometry.Space.IsSeparated B S hS a ∧ Stacks.AlgebraicGeometry.Space.IsFinitePresentation B S hS a := by
   let Q : MorphismProperty Scheme.{u} :=
     @_root_.AlgebraicGeometry.IsSeparated ⊓ (@LocallyOfFinitePresentation ⊓ @QuasiCompact)
   have hQ₀ : IsZariskiLocalAtTarget (@LocallyOfFinitePresentation.{u}) :=
@@ -163,39 +163,39 @@ theorem isAlgebraicSpace_isSeparated_isFinitePresentation_of_isAffine
   have hrep : yoneda.relativelyRepresentable a := by
     intro V ξ
     obtain ⟨Y, s, P, hpb, -⟩ :=
-      exists_isPullback_of_isAffine B S hS hQ hQft hF hG.isSheaf a h V ξ
+      Stacks.AlgebraicGeometry.Space.exists_isPullback_of_isAffine B S hS hQ hQft hF hG.isSheaf a h V ξ
     exact ⟨Y, P, s, hpb⟩
-  have hFa : IsAlgebraicSpace B S hS F :=
-    isAlgebraicSpace_of_relativelyRepresentable B S hS a hrep hG
+  have hFa : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F :=
+    Stacks.AlgebraicGeometry.isAlgebraicSpace_of_relativelyRepresentable B S hS a hrep hG
   -- the base change along an affine `h_W ⟶ G`, and its comparison with the representing object
-  have key : ∀ (W : BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
+  have key : ∀ (W : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (ξ : yoneda.obj W ⟶ G),
       IsAffine ((𝒯).obj W) →
-        ∃ (Z : BigFppfOver B S hS) (e : yoneda.obj Z ≅ pullback ξ a) (q : Z ⟶ W),
+        ∃ (Z : Stacks.AlgebraicGeometry.BigFppfOver B S hS) (e : yoneda.obj Z ≅ pullback ξ a) (q : Z ⟶ W),
           pullback.fst ξ a = e.inv ≫ yoneda.map q ∧ Q ((𝒯).map q) := by
     intro W ξ hW
     obtain ⟨Z, s, q, hpb, hq⟩ := h W ξ hW
     exact ⟨Z, hpb.flip.isoPullback, q, (Iso.eq_inv_comp _).2 hpb.flip.isoPullback_hom_fst, hq⟩
-  have hsep : IsSeparated B S hS a := by
-    refine (isSeparated_iff_affine B S hS hFa a).2 fun W hW ξ => ?_
-    refine isSeparated_pullback_snd_of_fst B S hS a ξ ?_
+  have hsep : Stacks.AlgebraicGeometry.Space.IsSeparated B S hS a := by
+    refine (Stacks.AlgebraicGeometry.Space.isSeparated_iff_affine B S hS hFa a).2 fun W hW ξ => ?_
+    refine Stacks.AlgebraicGeometry.Space.isSeparated_pullback_snd_of_fst B S hS a ξ ?_
     obtain ⟨Z, e, q, he, hq⟩ := key W ξ hW
     rw [he]
-    exact isSeparated_comp B S hS _ _ (isSeparated_of_isIso B S hS e.inv)
-      ((isSeparated_yoneda_map_iff B S hS q).2 hq.1)
+    exact Stacks.AlgebraicGeometry.Space.isSeparated_comp B S hS _ _ (Stacks.AlgebraicGeometry.Space.isSeparated_of_isIso B S hS e.inv)
+      ((Stacks.AlgebraicGeometry.Space.isSeparated_yoneda_map_iff B S hS q).2 hq.1)
   refine ⟨hFa, hsep, ?_⟩
-  refine ⟨((isLocallyOfFinitePresentation_tfae B S hS hFa hG a).out 1 4).2 fun W ξ hW => ?_,
-    isQuasiCompact_of_isQuasiCompactSpace_pullback_affine B S hS hFa hG a fun W hW ξ => ?_,
-    isQuasiSeparated_of_isSeparated B S hS hsep⟩
+  refine ⟨((Stacks.AlgebraicGeometry.Space.isLocallyOfFinitePresentation_tfae B S hS hFa hG a).out 1 4).2 fun W ξ hW => ?_,
+    Stacks.AlgebraicGeometry.Space.isQuasiCompact_of_isQuasiCompactSpace_pullback_affine B S hS hFa hG a fun W hW ξ => ?_,
+    Stacks.AlgebraicGeometry.Space.isQuasiSeparated_of_isSeparated B S hS hsep⟩
   · obtain ⟨Z, e, q, he, hq⟩ := key W ξ hW
     rw [he]
-    exact (holdsOnEveryEtaleChart_precomp_iso B S hS _ e.symm (yoneda.map q)).1
-      ((holdsOnEveryEtaleChart_yoneda_map_iff B S hS
-        LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget q).2 hq.2.1)
+    exact (Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_precomp_iso B S hS _ e.symm (yoneda.map q)).1
+      ((Stacks.AlgebraicGeometry.Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS
+        Stacks.AlgebraicGeometry.LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget q).2 hq.2.1)
   · obtain ⟨Z, e, q, he, hq⟩ := key W ξ hW
     have : IsAffine ((𝒯).obj W) := hW
     have : QuasiCompact ((𝒯).map q) := hq.2.2
-    exact isQuasiCompactSpace_of_iso B S hS e
-      (isQuasiCompactSpace_yoneda_obj B S hS
+    exact Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_of_iso B S hS e
+      (Stacks.AlgebraicGeometry.Space.isQuasiCompactSpace_yoneda_obj B S hS
         (QuasiCompact.compactSpace_of_compactSpace ((𝒯).map q)))
 
 end AlgebraicGeometry.Space

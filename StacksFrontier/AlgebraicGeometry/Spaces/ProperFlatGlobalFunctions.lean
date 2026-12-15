@@ -39,80 +39,82 @@ The base change to `Spec A'` is restriction along a morphism `g` of the big fppf
 in the hypothesis on the fibres asks nothing more than the fibre over the canonical morphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (Spec (.of A))}
-  {X : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+variable (B : BigFppfSite.{u}) {A : Type u} [CommRing A] {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
+  {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
 
 /-- A property of morphisms of schemes holding on every étale chart of the structure morphism of
 `X` holds for the structure morphism of the scheme of every étale chart of `X`. -/
-theorem holdsOnEveryEtaleChart_structure_chart (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_structure_chart (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA))))
-    (hf : HoldsOnEveryEtaleChart B (Spec (.of A)) hA P f) {U : BigFppfOver B (Spec (.of A)) hA}
+    (hf : HoldsOnEveryEtaleChart B (AlgebraicGeometry.Spec (.of A)) hA P f) {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
     (a : yoneda.obj U ⟶ X)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf a) :
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf a) :
     P (B.inclusion.map U.hom) :=
   hf U (Over.mk (𝟙 (B.obj hA))) a (𝟙 _) (Over.homMk U.hom (by simp)) ha
-    (presheaf_inverseImage_id_yoneda B (Spec (.of A)) hA _ (fun q _ => by
+    (presheaf_inverseImage_id_yoneda B (AlgebraicGeometry.Spec (.of A)) hA _ (fun q _ => by
       have : IsIso q := ‹_›
-      exact (inferInstance : Etale q)) _)
+      exact (inferInstance : AlgebraicGeometry.Etale q)) _)
     ((isTerminal_yoneda_obj_base B _ hA).hom_ext _ _)
 
 /-- The scheme of an affine object of the site over `Spec A` has affine image under the
 inclusion. -/
-private instance {U : BigFppfOver B (Spec (.of A)) hA}
-    [hU : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U)] :
-    IsAffine (B.inclusion.obj U.left) := hU
+private instance {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
+    [hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U)] :
+    AlgebraicGeometry.IsAffine (B.inclusion.obj U.left) := hU
 
-private instance : IsAffine (B.inclusion.obj (B.obj hA)) :=
-  inferInstanceAs (IsAffine (Spec (.of A)))
+private instance : AlgebraicGeometry.IsAffine (B.inclusion.obj (B.obj hA)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))
 
 /-- For an object `U` of the site over `Spec A` with affine scheme, flatness of its structure
 morphism makes `Γ(U)` a flat `A`-algebra. -/
-theorem flat_siteObjectAlgebra {U : BigFppfOver B (Spec (.of A)) hA}
-    (hU : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U))
-    (h : Flat (B.inclusion.map U.hom)) :
+theorem flat_siteObjectAlgebra {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U))
+    (h : AlgebraicGeometry.Flat (B.inclusion.map U.hom)) :
     letI := siteObjectAlgebra B A U
-    Module.Flat A Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U, ⊤) := by
+    Module.Flat A Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U, ⊤) := by
   let := siteObjectAlgebra B A U
   rw [← RingHom.flat_algebraMap_iff]
   exact RingHom.Flat.comp (RingHom.Flat.of_bijective
-    (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv))
-    (HasRingHomProperty.appTop @Flat _ h)
+    (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv))
+    (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.Flat _ h)
 
 /-- For an object `U` of the site over `Spec A` with affine scheme, local finite presentation of
 its structure morphism makes `Γ(U)` a finitely presented `A`-algebra. -/
-theorem finitePresentation_siteObjectAlgebra {U : BigFppfOver B (Spec (.of A)) hA}
-    (hU : IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U))
-    (h : LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
+theorem finitePresentation_siteObjectAlgebra {U : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA}
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U))
+    (h : AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map U.hom)) :
     letI := siteObjectAlgebra B A U
-    Algebra.FinitePresentation A Γ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U, ⊤) := by
+    Algebra.FinitePresentation A Γ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj U, ⊤) := by
   let := siteObjectAlgebra B A U
   rw [← RingHom.finitePresentation_algebraMap]
   exact RingHom.FinitePresentation.comp
-    (HasRingHomProperty.appTop @LocallyOfFinitePresentation _ h)
+    (AlgebraicGeometry.HasRingHomProperty.appTop @AlgebraicGeometry.LocallyOfFinitePresentation _ h)
     (RingHom.FinitePresentation.of_bijective
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (.of A)).inv))
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv))
 
 /-! ### Invariance under isomorphism -/
 
 /-- `H⁰(X, 𝒪) = A` is invariant under isomorphism of algebraic spaces over `Spec A`. -/
 theorem bijective_algebraMap_globalFunctions_congr
-    {F G : (BigFppfOver B (Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
-    (hF : IsAlgebraicSpace B (Spec (.of A)) hA F) (hG : IsAlgebraicSpace B (Spec (.of A)) hA G)
+    {F G : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA)ᵒᵖ ⥤ Type u}
+    (hF : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA F) (hG : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA G)
     (e : F ≅ G) :
-    Function.Bijective (algebraMap A (globalFunctions B (Spec (.of A)) hA F)) ↔
-      Function.Bijective (algebraMap A (globalFunctions B (Spec (.of A)) hA G)) := by
-  let F' : AlgebraicSpaces B (Spec (.of A)) hA := ⟨F, hF⟩
-  let G' : AlgebraicSpaces B (Spec (.of A)) hA := ⟨G, hG⟩
+    Function.Bijective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA F)) ↔
+      Function.Bijective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA G)) := by
+  let F' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA := ⟨F, hF⟩
+  let G' : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA := ⟨G, hG⟩
   let φ : F' ⟶ G' := ObjectProperty.homMk e.hom
   let ψ : G' ⟶ F' := ObjectProperty.homMk e.inv
   have h₁ : (globalFunctionsMap B _ hA φ).comp (globalFunctionsMap B _ hA ψ) = RingHom.id _ := by
@@ -126,13 +128,13 @@ theorem bijective_algebraMap_globalFunctions_congr
   have hbij : Function.Bijective (globalFunctionsMap B _ hA φ) :=
     Function.bijective_iff_has_inverse.mpr
       ⟨globalFunctionsMap B _ hA ψ, RingHom.congr_fun h₂, RingHom.congr_fun h₁⟩
-  have hcomp : ⇑(algebraMap A (globalFunctions B (Spec (.of A)) hA F)) =
-      globalFunctionsMap B _ hA φ ∘ algebraMap A (globalFunctions B (Spec (.of A)) hA G) :=
+  have hcomp : ⇑(algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA F)) =
+      globalFunctionsMap B _ hA φ ∘ algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA G) :=
     funext fun a => (globalFunctionsMap_algebraMap _ B _ φ a).symm
   rw [hcomp]
   exact hbij.of_comp_iff' _
 
-variable (hX : IsAlgebraicSpace B (Spec (.of A)) hA X)
+variable (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hA X)
 
 include hX in
 /-- **An affine atlas with affine kernel pair, flat and finitely presented over the base.** A
@@ -140,29 +142,29 @@ separated algebraic space over `Spec A` whose structure morphism is flat and of 
 presentation has a surjective étale atlas `p : W ⟶ X` with `W` affine whose kernel pair
 `R = W ×_X W` is affine, and both `Γ(W)` and `Γ(R)` are flat and finitely presented over `A`. -/
 theorem exists_affine_atlas_flat_finitePresentation
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hsep : IsSeparated B (Spec (.of A)) hA f)
-    (hflat : IsFlat B (Spec (.of A)) hA f) (hfp : IsFinitePresentation B (Spec (.of A)) hA f) :
-    ∃ (W R : BigFppfOver B (Spec (.of A)) hA) (p : yoneda.obj W ⟶ X) (r₁ r₂ : R ⟶ W),
-      (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p ∧
-      (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B (Spec (.of A)) hA)).presheaf p ∧
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f) (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f) :
+    ∃ (W R : BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hA) (p : yoneda.obj W ⟶ X) (r₁ r₂ : R ⟶ W),
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p ∧
+      (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
+        (BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA)).presheaf p ∧
       IsPullback (yoneda.map r₁) (yoneda.map r₂) p p ∧
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj W) ∧
-      IsAffine ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj R) ∧
-      Flat (B.inclusion.map W.hom) ∧ LocallyOfFinitePresentation (B.inclusion.map W.hom) ∧
-      Flat (B.inclusion.map R.hom) ∧ LocallyOfFinitePresentation (B.inclusion.map R.hom) := by
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj W) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B (AlgebraicGeometry.Spec (.of A)) hA).obj R) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map W.hom) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map W.hom) ∧
+      AlgebraicGeometry.Flat (B.inclusion.map R.hom) ∧ AlgebraicGeometry.LocallyOfFinitePresentation (B.inclusion.map R.hom) := by
   obtain ⟨W, c, hW, hcs, hce⟩ :=
-    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B (Spec (.of A)) hA hX f hfp.2.1
-  have hpe := presheaf_etale_of_isEtale B (Spec (.of A)) hA hce
+    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B (AlgebraicGeometry.Spec (.of A)) hA hX f hfp.2.1
+  have hpe := presheaf_etale_of_isEtale B (AlgebraicGeometry.Spec (.of A)) hA hce
   obtain ⟨R, β, r, hR⟩ := hpe.1 c
   obtain ⟨rHom, rfl⟩ : ∃ rHom, yoneda.map rHom = r := ⟨_, Yoneda.fullyFaithful.map_preimage r⟩
-  have hsepAbs := isAbsolutelySeparated_of_isSeparated_to_affine B (Spec (.of A)) hA
+  have hsepAbs := isAbsolutelySeparated_of_isSeparated_to_affine B (AlgebraicGeometry.Spec (.of A)) hA
     (BigFppfSite.contains_terminal B) (Over.mk (𝟙 (B.obj hA)))
-    (inferInstanceAs (IsAffine (Spec (.of A)))) f hsep
-  have hRaff := ((isAbsolutelySeparated_iff_hasAffineIntersections B (Spec (.of A)) hA
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of A)))) f hsep
+  have hRaff := ((isAbsolutelySeparated_iff_hasAffineIntersections B (AlgebraicGeometry.Spec (.of A)) hA
     (BigFppfSite.contains_terminal B) X hX).mp hsepAbs W W R c c rHom β hW hW hR).1
-  have hRe := etale_comp_of_scheme B (Spec (.of A)) hA β c (hpe.2 c _ β hR) hpe
+  have hRe := etale_comp_of_scheme B (AlgebraicGeometry.Spec (.of A)) hA β c (hpe.2 c _ β hR) hpe
   exact ⟨W, R, c, rHom, β, hcs, hpe, hR, hW, hRaff,
     holdsOnEveryEtaleChart_structure_chart B _ f hflat c hpe,
     holdsOnEveryEtaleChart_structure_chart B _ f hfp.1 c hpe,
@@ -175,18 +177,18 @@ include hX in
 presentation. If `κ(𝔭) = H⁰(X_{κ(𝔭)}, 𝒪)` for every prime `𝔭` of `A`, then
 `A' = H⁰(X_{A'}, 𝒪)` for every `A`-algebra `A'` whose spectrum lies in the site. -/
 theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_of_residueField
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hsep : IsSeparated B (Spec (.of A)) hA f)
-    (hflat : IsFlat B (Spec (.of A)) hA f) (hfp : IsFinitePresentation B (Spec (.of A)) hA f)
-    (hfib : ∀ (P : Ideal A) [P.IsPrime] (hP : B.Contains (Spec (.of P.ResidueField)))
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f) (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (hfib : ∀ (P : Ideal A) [P.IsPrime] (hP : B.Contains (AlgebraicGeometry.Spec (.of P.ResidueField)))
       (gP : B.obj hP ⟶ B.obj hA),
-      B.inclusion.map gP = Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField)) →
+      B.inclusion.map gP = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField)) →
       Function.Bijective (algebraMap P.ResidueField (globalFunctions B
-        (Spec (.of P.ResidueField)) hP ((OverShriek.relocalizeRestrict gP).obj X))))
-    (A' : Type u) [CommRing A'] [Algebra A A'] (hA' : B.Contains (Spec (.of A')))
+        (AlgebraicGeometry.Spec (.of P.ResidueField)) hP ((CategoryTheory.OverShriek.relocalizeRestrict gP).obj X))))
+    (A' : Type u) [CommRing A'] [Algebra A A'] (hA' : B.Contains (AlgebraicGeometry.Spec (.of A')))
     (g : B.obj hA' ⟶ B.obj hA)
-    (hg : B.inclusion.map g = Spec.map (CommRingCat.ofHom (algebraMap A A'))) :
+    (hg : B.inclusion.map g = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A'))) :
     Function.Bijective (algebraMap A'
-      (globalFunctions B (Spec (.of A')) hA' ((OverShriek.relocalizeRestrict g).obj X))) := by
+      (globalFunctions B (AlgebraicGeometry.Spec (.of A')) hA' ((CategoryTheory.OverShriek.relocalizeRestrict g).obj X))) := by
   obtain ⟨W, R, p, r₁, r₂, hps, hpe, hR, hW, hRa, hWf, hWp, hRf, hRp⟩ :=
     exists_affine_atlas_flat_finitePresentation B hX f hsep hflat hfp
   let := siteObjectAlgebra B A W
@@ -199,7 +201,7 @@ theorem bijective_algebraMap_globalFunctions_relocalizeRestrict_of_residueField
     hW hRa g hg).mpr ?_
   refine AlgHom.EqualizerTensorExact.of_residueField_of_algebra (fun P _ => ?_) A'
   exact (bijective_algebraMap_globalFunctions_relocalizeRestrict_iff B X hX p hps hpe r₁ r₂ hR
-    hW hRa (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField))))
+    hW hRa (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField))))
     rfl).mp (hfib P (BigFppfSite.contains_spec_residueField_atPrime B hA P) _ rfl)
 
 include hX in
@@ -207,14 +209,14 @@ include hX in
 `Spec A` whose structure morphism is flat and of finite presentation. If
 `κ(𝔭) = H⁰(X_{κ(𝔭)}, 𝒪)` for every prime `𝔭` of `A`, then `A = H⁰(X, 𝒪)`. -/
 theorem bijective_algebraMap_globalFunctions_of_residueField
-    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hsep : IsSeparated B (Spec (.of A)) hA f)
-    (hflat : IsFlat B (Spec (.of A)) hA f) (hfp : IsFinitePresentation B (Spec (.of A)) hA f)
-    (hfib : ∀ (P : Ideal A) [P.IsPrime] (hP : B.Contains (Spec (.of P.ResidueField)))
+    (f : X ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hA)))) (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (hflat : IsFlat B (AlgebraicGeometry.Spec (.of A)) hA f) (hfp : IsFinitePresentation B (AlgebraicGeometry.Spec (.of A)) hA f)
+    (hfib : ∀ (P : Ideal A) [P.IsPrime] (hP : B.Contains (AlgebraicGeometry.Spec (.of P.ResidueField)))
       (gP : B.obj hP ⟶ B.obj hA),
-      B.inclusion.map gP = Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField)) →
+      B.inclusion.map gP = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField)) →
       Function.Bijective (algebraMap P.ResidueField (globalFunctions B
-        (Spec (.of P.ResidueField)) hP ((OverShriek.relocalizeRestrict gP).obj X)))) :
-    Function.Bijective (algebraMap A (globalFunctions B (Spec (.of A)) hA X)) := by
+        (AlgebraicGeometry.Spec (.of P.ResidueField)) hP ((CategoryTheory.OverShriek.relocalizeRestrict gP).obj X)))) :
+    Function.Bijective (algebraMap A (globalFunctions B (AlgebraicGeometry.Spec (.of A)) hA X)) := by
   obtain ⟨W, R, p, r₁, r₂, hps, hpe, hR, hW, hRa, hWf, hWp, hRf, hRp⟩ :=
     exists_affine_atlas_flat_finitePresentation B hX f hsep hflat hfp
   let := siteObjectAlgebra B A W
@@ -226,9 +228,10 @@ theorem bijective_algebraMap_globalFunctions_of_residueField
   refine (bijective_algebraMap_globalFunctions_iff B X hX p hps hpe r₁ r₂ hR).mpr ?_
   refine AlgHom.EqualizerTensorExact.of_residueField fun P _ => ?_
   exact (bijective_algebraMap_globalFunctions_relocalizeRestrict_iff B X hX p hps hpe r₁ r₂ hR
-    hW hRa (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField))))
+    hW hRa (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A P.ResidueField))))
     rfl).mp (hfib P (BigFppfSite.contains_spec_residueField_atPrime B hA P) _ rfl)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -52,6 +52,7 @@ universe `u`.
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace Functor
 
 universe u
@@ -237,3 +238,4 @@ lemma coversTop_preimage {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) {I : Type u}
   exact ⟨ULift.up i, by simpa [Opens.map] using hi⟩
 
 end RingedSpaceModuleAdjunction
+end Stacks

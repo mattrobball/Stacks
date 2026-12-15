@@ -142,7 +142,7 @@ import closure, not with `StacksFrontier.AlgebraicGeometry.ProjBundleInverseBase
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
 open Stacks.SymGraded
@@ -167,7 +167,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (O : Cᵒᵖ ⥤ CommRingCat.{w})
   (hO : Presheaf.IsSheaf J (structureRingPresheaf O))
   [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-  (L : SheafOfModules.{w} (structureSheaf O hO))
+  (L : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO))
   [Stacks.SheafOfModules.IsInvertible O hO L]
 
 /-- **The snake identity of Tag 01CU's `(-1)`st tensor power.** The two ways of cancelling the
@@ -182,7 +182,7 @@ trivial self-braiding, is what rules that out, and the implication is
 `Stacks.ProjBundleInverseBaseChange.negOneMulIso_eq_braiding` has identified the right
 trivialisation as the braiding followed by the left one. -/
 theorem negOneTensorInverse_snake
-    (hb : Stacks.GradedSections.HasTrivialSelfBraiding (tensorPower O hO L (-1))) :
+    (hb : Stacks.GradedSections.HasTrivialSelfBraiding (TensorPower.tensorPower O hO L (-1))) :
     (α_ (negOneTensorInverse O hO L).inv L (negOneTensorInverse O hO L).inv).hom ≫
         (negOneTensorInverse O hO L).inv ◁ (negOneTensorInverse O hO L).mulIso.hom ≫
           (ρ_ (negOneTensorInverse O hO L).inv).hom =
@@ -205,11 +205,11 @@ right form reachable here and the left form not: the left pin
 `Stacks.TensorPowers.TensorInverse.tensorHom_comp_mulIso_ofIso` asks for the snake of the
 *source* `a`, and in every application of Tag 0B3V's inverse-line factor the source is
 `Stacks.ProjBundleInverseBaseChange.pullbackTensorInverse`, whose snake is not available. -/
-theorem pin_invIso_negOne {L₁ : SheafOfModules.{w} (structureSheaf O hO)}
+theorem pin_invIso_negOne {L₁ : SheafOfModules.{w} (TensorSheafification.structureSheaf O hO)}
     (a : TensorInverse L₁) (ε : L₁ ≅ L)
-    (hb : Stacks.GradedSections.HasTrivialSelfBraiding (tensorPower O hO L (-1))) :
+    (hb : Stacks.GradedSections.HasTrivialSelfBraiding (TensorPower.tensorPower O hO L (-1))) :
     (TensorInverse.invIso a (TensorInverse.ofIso ε (negOneTensorInverse O hO L))).hom ▷ L₁ ≫
-        tensorPower O hO L (-1) ◁ ε.hom ≫ (negOneMulIso O hO L).hom = a.mulIso'.hom :=
+        TensorPower.tensorPower O hO L (-1) ◁ ε.hom ≫ (negOneMulIso O hO L).hom = a.mulIso'.hom :=
   TensorInverse.pin_invIso_ofIso a (negOneTensorInverse O hO L) ε
     (negOneTensorInverse_snake O hO L hb)
 

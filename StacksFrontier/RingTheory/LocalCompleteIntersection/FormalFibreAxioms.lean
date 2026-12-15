@@ -101,11 +101,12 @@ private to their files.
 * [Stacks Project, Tag 0BJN](https://stacks.math.columbia.edu/tag/0BJN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing LocalCompleteIntersection
+open _root_.IsLocalRing LocalCompleteIntersection
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -326,3 +327,4 @@ public theorem localCompleteIntersectionProperty_satisfies_formalFiberAxioms
     localCompleteIntersectionProperty_groundFieldExtension P hP⟩
 
 end
+end Stacks

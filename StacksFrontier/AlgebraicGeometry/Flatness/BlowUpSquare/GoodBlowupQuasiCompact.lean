@@ -83,14 +83,16 @@ glued centre, and Stacks tag 080H part (1) to pass between the two centres; the 
 * [Stacks Project, Tag 0805](https://stacks.math.columbia.edu/tag/0805)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 universe u d
 namespace AlgebraicGeometry.ComplexAndDivisorSituation
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A finite cover of a quasi-compact open by chart domains -/
 
@@ -190,7 +192,7 @@ theorem famIdeal_compat
   obtain ⟨C, hC, hUC⟩ := hU
   rw [famIdeal_eq S W t s q hbound hC hUC,
     famIdeal_eq S W t s q hbound hC ((show (V : W.toScheme.Opens) ≤ (U : W.toScheme.Opens)
-      from h).trans hUC), Ideal.map_map, ← CommRingCat.hom_comp, Scheme.Hom.appLE_map]
+      from h).trans hUC), Ideal.map_map, ← CommRingCat.hom_comp, AlgebraicGeometry.Scheme.Hom.appLE_map]
 
 /-- The dominated affine opens cover `W`: every point of `W` lies in a chart domain contained in
 `W`, whose inverse image in `W` is affine. -/
@@ -254,7 +256,7 @@ theorem comap_gluedNormalizedCentre
     {C : {C : AffineChart S // (C.U : S.X.Opens) ≤ W}} (hC : C ∈ t) :
     (gluedNormalizedCentre S W t s q hbound ht).comap (S.X.homOfLE C.property)
       = C.val.normalizedCentreIdealSheaf s q := by
-  let : IsAffine (C.val.U : S.X.Opens).toScheme := C.val.U.property
+  let : AlgebraicGeometry.IsAffine (C.val.U : S.X.Opens).toScheme := C.val.U.property
   set UC : W.toScheme.affineOpens := ⟨W.ι ⁻¹ᵁ (C.val.U : S.X.Opens),
     C.val.U.property.preimage_of_isOpenImmersion W.ι (by simpa using C.property)⟩ with hUC
   have hle : (⊤ : (C.val.U : S.X.Opens).toScheme.Opens) ≤
@@ -263,9 +265,9 @@ theorem comap_gluedNormalizedCentre
     change W.ι.base ((S.X.homOfLE C.property).base z) ∈ (C.val.U : S.X.Opens)
     have h1 : W.ι.base ((S.X.homOfLE C.property).base z)
         = (C.val.U : S.X.Opens).ι.base z := by
-      have hcomp := Scheme.homOfLE_ι (X := S.X) (U := (C.val.U : S.X.Opens)) (V := W) C.property
+      have hcomp := AlgebraicGeometry.Scheme.homOfLE_ι (X := S.X) (U := (C.val.U : S.X.Opens)) (V := W) C.property
       have h2 := congrArg (fun m : (C.val.U : S.X.Opens).toScheme ⟶ S.X => m.base z) hcomp
-      simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using h2
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] using h2
     rw [h1]
     exact z.property
   have hring : W.ι.appLE (C.val.U : S.X.Opens) (UC : W.toScheme.Opens) le_rfl ≫
@@ -274,16 +276,16 @@ theorem comap_gluedNormalizedCentre
     calc W.ι.appLE (C.val.U : S.X.Opens) (UC : W.toScheme.Opens) le_rfl ≫
           (S.X.homOfLE C.property).appLE (UC : W.toScheme.Opens) ⊤ hle
         = (S.X.homOfLE C.property ≫ W.ι).appLE (C.val.U : S.X.Opens) ⊤ (by
-            simp [Scheme.homOfLE_ι]) :=
-          Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
+            simp [AlgebraicGeometry.Scheme.homOfLE_ι]) :=
+          AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE _ _ _ _ _ _ _
       _ = (C.val.U : S.X.Opens).ι.appLE (C.val.U : S.X.Opens) ⊤ (by simp) := by
-          simp only [Scheme.homOfLE_ι]
-  refine Scheme.IdealSheafData.ext_of_isAffine ?_
+          simp only [AlgebraicGeometry.Scheme.homOfLE_ι]
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine ?_
   rw [Stacks.IdealSheaf.ideal_comap_appLE _ (S.X.homOfLE C.property) UC
-      ⟨⊤, isAffineOpen_top (C.val.U : S.X.Opens).toScheme⟩ hle,
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top (C.val.U : S.X.Opens).toScheme⟩ hle,
     ideal_gluedNormalizedCentre S W t s q hbound ht hC le_rfl, Ideal.map_map,
     ← CommRingCat.hom_comp, hring, Scheme.Opens.ι_appLE_top, AffineChart.normalizedCentreIdealSheaf]
-  simp only [Scheme.IdealSheafData.ofIdealTop_ideal]
+  simp only [AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop_ideal]
   simp only [homOfLE_refl, CategoryTheory.op_id, CategoryTheory.Functor.map_id]
   rw [CommRingCat.hom_id, Ideal.map_id]
 
@@ -311,26 +313,26 @@ theorem disjoint_support_gluedNormalizedCentre
     exact Ideal.mul_mem_left _ _ (C.val.pow_mem_normalizedCentre s q)
   -- so no point of the support of the glued centre lies in the nonvanishing locus of `f`
   have hzbasic : z ∉ W.toScheme.basicOpen (φ (C.val.f)) := by
-    have h0 := (Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := U) hzU).mp
-      (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hz2)
-    rw [Scheme.mem_zeroLocus_iff] at h0
+    have h0 := (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := U) hzU).mp
+      (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hz2)
+    rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff] at h0
     have h1 := h0 _ hpow
-    rwa [Scheme.basicOpen_pow _ _ (by omega)] at h1
+    rwa [AlgebraicGeometry.Scheme.basicOpen_pow _ _ (by omega)] at h1
   -- but `z` lies off the divisor, whose ideal on `U` is generated by `f`
   have hzD : z ∈ (S.D.comap W.ι).supportSet := by
-    refine (Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := U) hzU).mpr ?_
-    rw [Scheme.mem_zeroLocus_iff, C.val.comap_ideal_eq_span W.ι U le_rfl]
+    refine (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_of_mem (U := U) hzU).mpr ?_
+    rw [AlgebraicGeometry.Scheme.mem_zeroLocus_iff, C.val.comap_ideal_eq_span W.ι U le_rfl]
     intro g hg
     obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.mp hg
-    rw [Scheme.basicOpen_mul]
+    rw [AlgebraicGeometry.Scheme.basicOpen_mul]
     exact fun hmem => hzbasic hmem.2
-  have hzD' := Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hzD
-  rw [Scheme.IdealSheafData.support_comap] at hzD'
+  have hzD' := AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mp hzD
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap] at hzD'
   exact hz1 hzD'
 
 /-- The second projection of a chosen pullback is isomorphic over the base to that of any
 pullback square. -/
-private theorem nonempty_overIso_pullback_snd {X Y Z P : Scheme} {f : X ⟶ Z} {g : Y ⟶ Z}
+private theorem nonempty_overIso_pullback_snd {X Y Z P : AlgebraicGeometry.Scheme} {f : X ⟶ Z} {g : Y ⟶ Z}
     {p₁ : P ⟶ X} {p₂ : P ⟶ Y} (h : IsPullback p₁ p₂ f g) :
     Nonempty (Over.mk (Limits.pullback.snd f g) ≅ Over.mk p₂) :=
   ⟨Over.isoMk (IsPullback.isoIsPullback _ _ (IsPullback.of_hasPullback f g) h)
@@ -354,20 +356,20 @@ theorem nonempty_overIso_pullback_snd_gluedNormalizedCentre
   have hpre : S.goodBlowupToBase ⁻¹ᵁ (C.val.U : S.X.Opens) ≤ S.goodBlowupToBase ⁻¹ᵁ W :=
     S.goodBlowupToBase.preimage_mono C.property
   have h1 : S.goodBlowup.homOfLE hpre ≫ (S.goodBlowupToBase ⁻¹ᵁ W).ι
-      = (S.goodBlowupToBase ⁻¹ᵁ (C.val.U : S.X.Opens)).ι := Scheme.homOfLE_ι _ _
-  have h2 : S.X.homOfLE C.property ≫ W.ι = (C.val.U : S.X.Opens).ι := Scheme.homOfLE_ι _ _
+      = (S.goodBlowupToBase ⁻¹ᵁ (C.val.U : S.X.Opens)).ι := AlgebraicGeometry.Scheme.homOfLE_ι _ _
+  have h2 : S.X.homOfLE C.property ≫ W.ι = (C.val.U : S.X.Opens).ι := AlgebraicGeometry.Scheme.homOfLE_ι _ _
   have hmid : (S.goodBlowupToBase ∣_ (C.val.U : S.X.Opens)) ≫ S.X.homOfLE C.property
       = S.goodBlowup.homOfLE hpre ≫ (S.goodBlowupToBase ∣_ W) := by
-    rw [← cancel_mono W.ι, Category.assoc, h2, morphismRestrict_ι, Category.assoc,
-      morphismRestrict_ι, ← Category.assoc, h1]
+    rw [← cancel_mono W.ι, Category.assoc, h2, AlgebraicGeometry.morphismRestrict_ι, Category.assoc,
+      AlgebraicGeometry.morphismRestrict_ι, ← Category.assoc, h1]
   have hbig : IsPullback (S.goodBlowupToBase ∣_ (C.val.U : S.X.Opens))
       (S.goodBlowup.homOfLE hpre ≫ (S.goodBlowupToBase ⁻¹ᵁ W).ι)
       (S.X.homOfLE C.property ≫ W.ι) S.goodBlowupToBase := by
     rw [h1, h2]
-    exact isPullback_morphismRestrict S.goodBlowupToBase (C.val.U : S.X.Opens)
+    exact AlgebraicGeometry.isPullback_morphismRestrict S.goodBlowupToBase (C.val.U : S.X.Opens)
   have hsq : IsPullback (S.goodBlowupToBase ∣_ (C.val.U : S.X.Opens))
       (S.goodBlowup.homOfLE hpre) (S.X.homOfLE C.property) (S.goodBlowupToBase ∣_ W) :=
-    IsPullback.of_bot hbig hmid (isPullback_morphismRestrict S.goodBlowupToBase W)
+    IsPullback.of_bot hbig hmid (AlgebraicGeometry.isPullback_morphismRestrict S.goodBlowupToBase W)
   -- the glued centre restricts to the normalized centre of the chart
   obtain ⟨hmap, hP⟩ := AlgebraicGeometry.exists_isPullback_blowUpToBase_comap (S.X.homOfLE
       C.property)
@@ -411,7 +413,7 @@ theorem isAdmissibleBlowup_morphismRestrict_goodBlowupToBase
       disjoint_support_gluedNormalizedCentre S W t s q hbound ht, ?_⟩
   obtain ⟨e⟩ := AlgebraicGeometry.nonempty_overIso_blowUpToBase_of_openCover
     (gluedNormalizedCentre S W t s q hbound ht) (S.goodBlowupToBase ∣_ W)
-    (Scheme.Cover.mkOfCovers {C : {C : AffineChart S // (C.U : S.X.Opens) ≤ W} // C ∈ t}
+    (AlgebraicGeometry.Scheme.Cover.mkOfCovers {C : {C : AffineChart S // (C.U : S.X.Opens) ≤ W} // C ∈ t}
       (fun C => (C.val.val.U : S.X.Opens).toScheme) (fun C => S.X.homOfLE C.val.property) (by
         intro x
         obtain ⟨C, hCt, hxC⟩ := ht (W.ι.base x) x.property
@@ -428,3 +430,4 @@ end Glue
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

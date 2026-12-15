@@ -109,7 +109,7 @@ with a `Type u` set of morphisms; the brick missing from that composition is the
 
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open Stacks.AmplePullbackPart1 (natTensorPowCongr)
 open Stacks.AlgebraicGeometry.MorphismsIntoProj (pullbackTwist)
 open Stacks.AlgebraicGeometry.MorphismToProjUniversal (IsCompatible psiSection)

@@ -122,17 +122,19 @@ shown to be an isomorphism.
 * [Stacks Project, Tag 0414](https://stacks.math.columbia.edu/tag/0414)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -166,10 +168,10 @@ affine scheme which is finite, hence integral by Stacks 0414,
 those of Situation 07UY alone and supply no cover. -/
 theorem isSeparated_to_affine_of_isAffine_isIntegralHom_isSurjective
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
-    (W : BigFppfOver B S hS) (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W))
+    (W : BigFppfOver B S hS) (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W))
     (g : yoneda.obj W ⟶ X) (hgsurj : IsSurjective B S hS g)
     (hgint : IsIntegralHom B S hS g)
-    (V : BigFppfOver B S hS) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
+    (V : BigFppfOver B S hS) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V))
     (p : X ⟶ yoneda.obj V) :
     IsSeparated B S hS p := by
   have hWsp : IsAlgebraicSpace B S hS (yoneda.obj W) := isAlgebraicSpace_yoneda B S hS W
@@ -189,7 +191,7 @@ spectrum of the field, which is a singleton. -/
 theorem subsingleton_points_pullback_of_universallyInjective
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : UniversallyInjective B S hS f) (p : FieldValuedPoint B S hS Y) :
-    Subsingleton (points B S hS (pullback (yonedaEquiv.symm p.value) f)) := by
+    Subsingleton (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) := by
   have hsub : Subsingleton (points B S hS (yoneda.obj p.siteObject)) :=
     subsingleton_points_yoneda_siteObject B S hS p
   exact ⟨fun a b => hf (yoneda.obj p.siteObject)
@@ -201,7 +203,7 @@ has discrete point space.**  This is the hypothesis condition (2) of Stacks 06RW
 theorem discreteTopology_points_pullback_of_universallyInjective
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (hf : UniversallyInjective B S hS f) (p : FieldValuedPoint B S hS Y) :
-    DiscreteTopology (points B S hS (pullback (yonedaEquiv.symm p.value) f)) :=
+    DiscreteTopology (points B S hS (Limits.pullback (yonedaEquiv.symm p.value) f)) :=
   have := subsingleton_points_pullback_of_universallyInjective B S hS f hf p
   Subsingleton.discreteTopology
 
@@ -217,7 +219,7 @@ theorem isRepresentable_of_isSeparated_of_universallyInjective
     (hft : IsLocallyOfFiniteType B S hS p)
     (hinj : UniversallyInjective B S hS p) :
     X.IsRepresentable :=
-  Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable p
+  CategoryTheory.Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable p
     (relativelyRepresentable_of_isLocallyQuasiFinite_isSeparated B S hS p hX
       (isAlgebraicSpace_yoneda B S hS V)
       (isLocallyQuasiFinite_of_universallyInjective B S hS hX
@@ -250,7 +252,7 @@ theorem isAffineSpace_of_isSeparated_of_universallyInjective
     IsQuasiCompactSpace.of_iso B S hS hXqc X.reprW.symm
   have hWcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj X.reprX) :=
     compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS hWqc
-  have hWaff : IsAffine ((BigFppfOver.toScheme B S hS).obj X.reprX) :=
+  have hWaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj X.reprX) :=
     Stacks.SerreCriterion.isAffine_of_forall_isZero_H1_ideal _
       (h07V0 X.reprX X.reprW.hom (isAffineHom_of_isIso X.reprW.hom))
   exact (isAffineSpace_yoneda B S hS X.reprX hWaff).of_iso X.reprW
@@ -259,9 +261,9 @@ namespace CohomologyVanishingSituation
 
 variable (T : CohomologyVanishingSituation.{u, m}) (hterminal : IsTerminal T.base)
     (V : BigFppfOver T.site T.base T.containsBase)
-    [IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V)]
     (e : Γ((BigFppfOver.toScheme T.site T.base T.containsBase).obj V, ⊤) ≃+*
-      _root_.AlgebraicGeometry.Space.globalFunctions T.site T.base T.containsBase T.space.obj)
+      Space.globalFunctions T.site T.base T.containsBase T.space.obj)
 
 /-- **The assertion of Stacks 07V6 for a situation as in Stacks 07UY whose base is terminal**,
 with the four inputs of the source's proof that this development does not have carried as named
@@ -278,12 +280,12 @@ theorem isAffineSpace_of_isSeparated_of_universallyInjective
       (toSpecGlobalFunctions T hterminal V e).hom)
     (hft : IsLocallyOfFiniteType T.site T.base T.containsBase
       (toSpecGlobalFunctions T hterminal V e).hom)
-    (hinj : _root_.AlgebraicGeometry.Space.UniversallyInjective T.site T.base T.containsBase
+    (hinj : Space.UniversallyInjective T.site T.base T.containsBase
       (toSpecGlobalFunctions T hterminal V e).hom)
     (h07V0 : SchemeAffineOverFirstZariskiCohomologyVanishing T.site T.base T.containsBase
       T.space.obj) :
     IsAffineSpace T.site T.base T.containsBase T.space.obj :=
-  _root_.AlgebraicGeometry.Space.isAffineSpace_of_isSeparated_of_universallyInjective
+  Space.isAffineSpace_of_isSeparated_of_universallyInjective
     T.site T.base T.containsBase T.space.property T.quasiCompact V _ hsep hft hinj h07V0
 
 end CohomologyVanishingSituation
@@ -291,3 +293,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

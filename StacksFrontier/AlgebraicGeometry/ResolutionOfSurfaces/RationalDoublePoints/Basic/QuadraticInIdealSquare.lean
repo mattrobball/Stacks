@@ -34,7 +34,8 @@ derivation of `κ` over `ZMod 2` to detect non-squares.
 
 @[expose] public section
 
-open MvPolynomial
+namespace Stacks
+open _root_.MvPolynomial
 
 namespace MvPolynomial
 
@@ -465,3 +466,4 @@ theorem eq_smul_sq_affineLinear_of_mem_ideal_sq
       · exact (hdf (not_ne_iff.mp hd) (not_ne_iff.mp hf0)).elim
 
 end MvPolynomial
+end Stacks

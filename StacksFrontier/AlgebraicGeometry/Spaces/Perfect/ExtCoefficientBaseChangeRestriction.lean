@@ -16,6 +16,7 @@ to the preimage `g'⁻¹V` and to a perfect approximation of `E|_V`.
 * `AlgebraicGeometry.Space.baseChangeRestrictApproximationExt`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -23,11 +24,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -39,7 +41,7 @@ attribute [local instance] smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective_over
   hasMapBifunctor_sheafTensor_smallEtaleRingedTopos
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X X' : AlgebraicSpaces B S hS}
 
 variable {Uo : Subfunctor X.obj} {V : Subfunctor X.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS X.property Uo V.ι) (g' : X' ⟶ X)
@@ -269,3 +271,4 @@ theorem baseChangeRestrictApproximationExt_naturality
 end AlgebraicGeometry.Space
 
 end
+end Stacks

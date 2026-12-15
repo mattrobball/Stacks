@@ -54,14 +54,16 @@ The proof is the one of the source: quasi-isomorphy is checked on stalks (Tag 08
 * [Stacks Project, Tag 01HV](https://stacks.math.columbia.edu/tag/01HV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.AlgebraicGeometry Opposite
 open scoped ChangeOfRings
 
 universe w u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 /-- **Additive maps out of a base change to a localization are determined on `1 ⊗ m`.** Let
 `φ : R → S` be a localization. Two additive maps out of `S ⊗_R M` into an `S`-module, both
@@ -70,25 +72,25 @@ commuting with the action of `R` through `φ`, agree as soon as they agree on th
 theorem extendScalars_addMonoidHom_ext_of_isLocalization {R S : Type u} [CommRing R]
     [CommRing S] (φ : R →+* S) (T : Submonoid R) (hφ : @IsLocalization R _ T S _ φ.toAlgebra)
     {M : ModuleCat.{u} R} {Q : Type u} [AddCommGroup Q] [Module S Q]
-    (θ₁ θ₂ : (extendScalars φ).obj M →+ Q)
-    (h₁ : ∀ (r : R) (w : (extendScalars φ).obj M), θ₁ (φ r • w) = φ r • θ₁ w)
-    (h₂ : ∀ (r : R) (w : (extendScalars φ).obj M), θ₂ (φ r • w) = φ r • θ₂ w)
+    (θ₁ θ₂ : (_root_.ModuleCat.extendScalars φ).obj M →+ Q)
+    (h₁ : ∀ (r : R) (w : (_root_.ModuleCat.extendScalars φ).obj M), θ₁ (φ r • w) = φ r • θ₁ w)
+    (h₂ : ∀ (r : R) (w : (_root_.ModuleCat.extendScalars φ).obj M), θ₂ (φ r • w) = φ r • θ₂ w)
     (h : ∀ m : M, θ₁ ((1 : S) ⊗ₜ[R, φ] m) = θ₂ ((1 : S) ⊗ₜ[R, φ] m)) : θ₁ = θ₂ := by
   let := φ.toAlgebra
-  have key : ∀ θ : (extendScalars φ).obj M →+ Q,
-      (∀ (r : R) (w : (extendScalars φ).obj M), θ (φ r • w) = φ r • θ w) →
+  have key : ∀ θ : (_root_.ModuleCat.extendScalars φ).obj M →+ Q,
+      (∀ (r : R) (w : (_root_.ModuleCat.extendScalars φ).obj M), θ (φ r • w) = φ r • θ w) →
       ∀ (c : R) (t : T) (m : M), φ t • θ (IsLocalization.mk' S c t ⊗ₜ[R, φ] m) =
         φ c • θ ((1 : S) ⊗ₜ[R, φ] m) := by
     intro θ hθ c t m
-    let tm : S → (extendScalars φ).obj M := fun s => s ⊗ₜ[R, φ] m
+    let tm : S → (_root_.ModuleCat.extendScalars φ).obj M := fun s => s ⊗ₜ[R, φ] m
     have e₁ : φ t * IsLocalization.mk' S c t = φ c * 1 :=
       (IsLocalization.mk'_spec' S c t).trans (mul_one (φ c)).symm
     have e₂ : φ t • tm (IsLocalization.mk' S c t) = φ c • tm 1 :=
-      (ExtendScalars.smul_tmul φ _ _ m).trans
-        ((congrArg tm e₁).trans (ExtendScalars.smul_tmul φ _ _ m).symm)
+      (_root_.ModuleCat.ExtendScalars.smul_tmul φ _ _ m).trans
+        ((congrArg tm e₁).trans (_root_.ModuleCat.ExtendScalars.smul_tmul φ _ _ m).symm)
     exact (hθ t _).symm.trans ((congrArg θ e₂).trans (hθ c _))
   refine AddMonoidHom.ext fun w => ?_
-  refine TensorProduct.inductionOn (R := R) (M := (restrictScalars φ).obj (of S S)) (N := M)
+  refine TensorProduct.inductionOn (R := R) (M := (_root_.ModuleCat.restrictScalars φ).obj (_root_.ModuleCat.of S S)) (N := M)
     (motive := fun w => θ₁ w = θ₂ w) w ?_ ?_
   · intro s m
     obtain ⟨⟨c, t⟩, hs⟩ := IsLocalization.mk'_surjective T (show S from s)
@@ -103,6 +105,7 @@ end ModuleCat
 
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Scheme.Modules.toPresheaf_additive
@@ -269,3 +272,4 @@ theorem affineCotangentComparison_spec [HasDerivedCategory.{w} (Spec Γ(X, U)).M
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

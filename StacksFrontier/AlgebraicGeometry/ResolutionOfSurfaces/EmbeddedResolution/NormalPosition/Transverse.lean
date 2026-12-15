@@ -49,19 +49,19 @@ variable {W : Scheme.{u}} (p : W) (hp : IsClosed ({p} : Set W))
 
 /-- The blowup at a closed point is injective off the fibre over that point. -/
 public theorem injOn_blowUpToBase_compl_fibre :
-    Set.InjOn (blowUpToBase (centerIdeal p hp)).base
-      ((blowUpToBase (centerIdeal p hp)).base ⁻¹' {p})ᶜ := by
-  have h := injOn_of_isIso_morphismRestrict (blowUpToBase (centerIdeal p hp))
-    ⟨(centerIdeal p hp).supportᶜ, (centerIdeal p hp).support.isClosed.isOpen_compl⟩
-    (isIso_blowUp_restrict_compl_support (centerIdeal p hp))
+    Set.InjOn (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base
+      ((AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base ⁻¹' {p})ᶜ := by
+  have h := AlgebraicGeometry.injOn_of_isIso_morphismRestrict (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp))
+    ⟨(AlgebraicGeometry.centerIdeal p hp).supportᶜ, (AlgebraicGeometry.centerIdeal p hp).support.isClosed.isOpen_compl⟩
+    (AlgebraicGeometry.isIso_blowUp_restrict_compl_support (AlgebraicGeometry.centerIdeal p hp))
   intro z hz w hw hzw
   refine h ?_ ?_ hzw
-  · change (blowUpToBase (centerIdeal p hp)).base z ∉ ((centerIdeal p hp).support : Set W)
-    rw [show ((centerIdeal p hp).support : Set W) = {p} from
+  · change (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base z ∉ ((AlgebraicGeometry.centerIdeal p hp).support : Set W)
+    rw [show ((AlgebraicGeometry.centerIdeal p hp).support : Set W) = {p} from
       Scheme.IdealSheafData.coe_support_vanishingIdeal _]
     exact hz
-  · change (blowUpToBase (centerIdeal p hp)).base w ∉ ((centerIdeal p hp).support : Set W)
-    rw [show ((centerIdeal p hp).support : Set W) = {p} from
+  · change (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base w ∉ ((AlgebraicGeometry.centerIdeal p hp).support : Set W)
+    rw [show ((AlgebraicGeometry.centerIdeal p hp).support : Set W) = {p} from
       Scheme.IdealSheafData.coe_support_vanishingIdeal _]
     exact hw
 
@@ -98,7 +98,7 @@ local notation3 "gen " Y:max => Scheme.IdealSheafData.subschemeι Y
   (_root_.genericPoint (Scheme.IdealSheafData.subscheme Y))
 
 /-- Two distinct configuration curves on a Noetherian surface meet in finitely many points. -/
-public theorem IsConfigCurve.finite_inter_support [IsNoetherian W]
+public theorem IsConfigCurve.finite_inter_support [AlgebraicGeometry.IsNoetherian W]
     (hdim : topologicalKrullDim W = 2) {Y Y' : W.IdealSheafData} (hY : IsConfigCurve Y)
     (hY' : IsConfigCurve Y') (hne : Y ≠ Y') :
     ((Y.support : Set W) ∩ Y'.support).Finite := by
@@ -110,9 +110,9 @@ public theorem IsConfigCurve.finite_inter_support [IsNoetherian W]
 /-- A point lying on a configuration curve over a closed point `p` of the blown-up surface lies
 on the exceptional divisor. -/
 private theorem mem_support_exceptionalIdeal_of_eq (p : W) (hp : IsClosed ({p} : Set W))
-    (q : blowUp (centerIdeal p hp)) (hq : (blowUpToBase (centerIdeal p hp)).base q = p) :
-    q ∈ (exceptionalIdeal (centerIdeal p hp)).support :=
-  (mem_exceptionalIdeal_support_iff p hp q).mpr hq
+    (q : AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) (hq : (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q = p) :
+    q ∈ (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)).support :=
+  (AlgebraicGeometry.mem_exceptionalIdeal_support_iff p hp q).mpr hq
 
 /-- A point on two members of a family of closed subschemes lies on their join. -/
 private theorem mem_support_sup_of_mem {Y Y' : W.IdealSheafData} {x : W}
@@ -120,7 +120,7 @@ private theorem mem_support_sup_of_mem {Y Y' : W.IdealSheafData} {x : W}
   rw [Scheme.IdealSheafData.support_sup]; exact ⟨h, h'⟩
 
 /-- A configuration curve through a point with two-dimensional local ring has dimension one. -/
-private theorem topologicalKrullDim_eq_one_of_mem_family [IsNoetherian W]
+private theorem topologicalKrullDim_eq_one_of_mem_family [AlgebraicGeometry.IsNoetherian W]
     (hdim : topologicalKrullDim W = 2) {F : Finset W.IdealSheafData}
     (hF : ∀ Y ∈ F, IsConfigCurve Y) {p : W} (hpdim : ringKrullDim (W.presheaf.stalk p) = 2) :
     ∀ Y ∈ F, p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1 :=
@@ -131,21 +131,21 @@ they meet with multiplicity at least two, and never grows.** Away from the centr
 changes; above it the two strict transforms meet in at most one point, the unique point of the
 first on the exceptional curve ([Stacks, Tag 0BI7] part (2)), with smaller multiplicity
 ([Stacks, Tag 0BI7] part (3)). -/
-public theorem pairExcess_transformIdeal_add_le [IsNoetherian W]
+public theorem pairExcess_transformIdeal_add_le [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     {Y Y' : W.IdealSheafData} (hY : IsConfigCurve Y) (hY' : IsConfigCurve Y')
     (hreg : AlgebraicGeometry.IsRegular Y.subscheme)
     (hreg' : AlgebraicGeometry.IsRegular Y'.subscheme) (hne : Y ≠ Y') (p : W)
     (hp : IsClosed ({p} : Set W)) (hpdim : ringKrullDim (W.presheaf.stalk p) = 2) :
-    pairExcess (transformIdeal Y p hp) (transformIdeal Y' p hp) +
+    pairExcess (AlgebraicGeometry.transformIdeal Y p hp) (AlgebraicGeometry.transformIdeal Y' p hp) +
         (if 2 ≤ localIntersectionColength Y Y' p then 1 else 0) ≤ pairExcess Y Y' := by
   classical
   have := hY.isIntegral
   have := hY'.isIntegral
-  set b := blowUpToBase (centerIdeal p hp) with hb
-  have : IsNoetherian (blowUp (centerIdeal p hp)) := isNoetherian_blowUp _
-  have hdim' : topologicalKrullDim (blowUp (centerIdeal p hp)) = 2 :=
-    (isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton W hW hdim p hp).2
+  set b := AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp) with hb
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) := isNoetherian_blowUp _
+  have hdim' : topologicalKrullDim (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) = 2 :=
+    (AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton W hW hdim p hp).2
   have hdimY : p ∈ (Y.support : Set W) → topologicalKrullDim Y.subscheme = 1 :=
     fun h => hY.topologicalKrullDim_eq_one_of_ringKrullDim_eq_two hdim hpdim h
   have hdimY' : p ∈ (Y'.support : Set W) → topologicalKrullDim Y'.subscheme = 1 :=
@@ -154,7 +154,7 @@ public theorem pairExcess_transformIdeal_add_le [IsNoetherian W]
     (genericPoint_ne_of_ringKrullDim_eq_two hY hpdim) hdimY
   have hT' := isConfigCurve_transformIdeal hW hdim hY' p hp
     (genericPoint_ne_of_ringKrullDim_eq_two hY' hpdim) hdimY'
-  have hTne : transformIdeal Y p hp ≠ transformIdeal Y' p hp := by
+  have hTne : AlgebraicGeometry.transformIdeal Y p hp ≠ AlgebraicGeometry.transformIdeal Y' p hp := by
     intro h
     refine hne (injOn_transformIdeal {Y, Y'} (by simp [hY, hY']) p hp
       (by simp only [Finset.mem_insert, Finset.mem_singleton]; rintro _ (rfl | rfl) <;> assumption)
@@ -162,8 +162,8 @@ public theorem pairExcess_transformIdeal_add_le [IsNoetherian W]
   set S := (hY.finite_inter_support hdim hY' hne).toFinset with hS
   set S' := (hT.finite_inter_support hdim' hT' hTne).toFinset with hS'
   set g : W → ℕ := fun x => localIntersectionColength Y Y' x - 1 with hg
-  set g' : blowUp (centerIdeal p hp) → ℕ := fun q =>
-    localIntersectionColength (transformIdeal Y p hp) (transformIdeal Y' p hp) q - 1 with hg'
+  set g' : AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp) → ℕ := fun q =>
+    localIntersectionColength (AlgebraicGeometry.transformIdeal Y p hp) (AlgebraicGeometry.transformIdeal Y' p hp) q - 1 with hg'
   have hgS : Function.support g ⊆ (S : Set W) := by
     rw [hS, Set.Finite.coe_toFinset]; exact support_colength_sub_one_subset Y Y'
   have hg'S' : Function.support g' ⊆ (S' : Set _) := by
@@ -187,8 +187,8 @@ public theorem pairExcess_transformIdeal_add_le [IsNoetherian W]
           obtain ⟨q, hq, rfl⟩ := Finset.mem_image.mp hx
           rw [Finset.mem_filter, hS', Set.Finite.mem_toFinset] at hq
           rw [Finset.mem_erase, hS, Set.Finite.mem_toFinset]
-          exact ⟨hq.2, transformIdeal_support_subset Y p hp hq.1.1,
-            transformIdeal_support_subset Y' p hp hq.1.2⟩
+          exact ⟨hq.2, AlgebraicGeometry.transformIdeal_support_subset Y p hp hq.1.1,
+            AlgebraicGeometry.transformIdeal_support_subset Y' p hp hq.1.2⟩
   -- above the centre
   have hon : ∑ q ∈ S'.filter (fun q => b.base q = p), g' q +
       (if 2 ≤ localIntersectionColength Y Y' p then 1 else 0) ≤ g p := by
@@ -198,17 +198,17 @@ public theorem pairExcess_transformIdeal_add_le [IsNoetherian W]
       have hd' := hdimY' hpY'
       obtain ⟨y₀, hy₀⟩ : p ∈ Set.range Y.subschemeι := by rwa [Y.range_subschemeι]
       have hy₀reg := AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hreg y₀
-      obtain ⟨q₀, -, hq₀⟩ := strictTransform_exceptional_unique Y hd p hp y₀ hy₀ hy₀reg
+      obtain ⟨q₀, -, hq₀⟩ := AlgebraicGeometry.strictTransform_exceptional_unique Y hd p hp y₀ hy₀ hy₀reg
       have hpsup := mem_support_sup_of_mem hpY hpY'
       have hlt : ∀ q ∈ S'.filter (fun q => b.base q = p),
-          localIntersectionColength (transformIdeal Y p hp) (transformIdeal Y' p hp) q <
+          localIntersectionColength (AlgebraicGeometry.transformIdeal Y p hp) (AlgebraicGeometry.transformIdeal Y' p hp) q <
             localIntersectionColength Y Y' p := by
         intro q hq
         rw [Finset.mem_filter, hS', Set.Finite.mem_toFinset] at hq
         have hqsup := mem_support_sup_of_mem hq.1.1 hq.1.2
         rw [localIntersectionColength_eq_intersectionLength _ _ q hqsup,
           localIntersectionColength_eq_intersectionLength _ _ p hpsup]
-        exact intersectionLength_transformIdeal_lt Y Y' hd hd' hreg hne p hpsup hp q
+        exact AlgebraicGeometry.intersectionLength_transformIdeal_lt Y Y' hd hd' hreg hne p hpsup hp q
           (mem_support_exceptionalIdeal_of_eq p hp q hq.2) hqsup
       have hsub : S'.filter (fun q => b.base q = p) ⊆ {q₀} := by
         intro q hq
@@ -245,21 +245,21 @@ public theorem pairExcess_transformIdeal_add_le [IsNoetherian W]
 
 /-- **The exceptional curve meets the strict transform of a regular configuration curve with
 multiplicity at most one everywhere** ([Stacks, Tag 0BI7] part (2)), so their excess vanishes. -/
-public theorem pairExcess_transformIdeal_exceptionalIdeal [IsNoetherian W]
+public theorem pairExcess_transformIdeal_exceptionalIdeal [AlgebraicGeometry.IsNoetherian W]
     (hdim : topologicalKrullDim W = 2) {Y : W.IdealSheafData} (hY : IsConfigCurve Y)
     (hreg : AlgebraicGeometry.IsRegular Y.subscheme) (p : W) (hp : IsClosed ({p} : Set W))
     (hpdim : ringKrullDim (W.presheaf.stalk p) = 2) :
-    pairExcess (transformIdeal Y p hp) (exceptionalIdeal (centerIdeal p hp)) = 0 := by
+    pairExcess (AlgebraicGeometry.transformIdeal Y p hp) (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)) = 0 := by
   have := hY.isIntegral
   refine finsum_eq_zero_of_forall_eq_zero fun q => ?_
-  by_cases hq : (blowUpToBase (centerIdeal p hp)).base q = p
-  · by_cases hqT : q ∈ (transformIdeal Y p hp).support
-    · have hpY : p ∈ (Y.support : Set W) := hq ▸ transformIdeal_support_subset Y p hp hqT
+  by_cases hq : (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q = p
+  · by_cases hqT : q ∈ (AlgebraicGeometry.transformIdeal Y p hp).support
+    · have hpY : p ∈ (Y.support : Set W) := hq ▸ AlgebraicGeometry.transformIdeal_support_subset Y p hp hqT
       have hd := hY.topologicalKrullDim_eq_one_of_ringKrullDim_eq_two hdim hpdim hpY
       obtain ⟨y₀, hy₀⟩ : p ∈ Set.range Y.subschemeι := by rwa [Y.range_subschemeι]
       have hqsup := mem_support_sup_of_mem hqT (mem_support_exceptionalIdeal_of_eq p hp q hq)
       rw [localIntersectionColength_eq_intersectionLength _ _ q hqsup,
-        strictTransform_exceptional_multiplicity_one Y hd p hp y₀ hy₀
+        AlgebraicGeometry.strictTransform_exceptional_multiplicity_one Y hd p hp y₀ hy₀
           (AlgebraicGeometry.IsRegular.isRegularLocalRing_stalk hreg y₀) q hqsup]
       rfl
     · rw [localIntersectionColength_eq_zero_of_notMem _ _ q (Or.inl hqT)]
@@ -293,7 +293,7 @@ excess of the blown-up family plus the number of ordered pairs of members meetin
 multiplicity at least two is at most the excess of the family: the exceptional curve contributes
 nothing, and each pair of strict transforms is controlled by
 `Stacks.ResolutionOfSurfaces.pairExcess_transformIdeal_add_le`. -/
-public theorem familyExcess_blowupFamily_add_le [IsNoetherian W]
+public theorem familyExcess_blowupFamily_add_le [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y)
     (hreg : ∀ Y ∈ F, AlgebraicGeometry.IsRegular Y.subscheme) (p : W)
@@ -303,9 +303,9 @@ public theorem familyExcess_blowupFamily_add_le [IsNoetherian W]
           (if 2 ≤ localIntersectionColength Y Y' p then 1 else 0) ≤ familyExcess F := by
   have hdimF := topologicalKrullDim_eq_one_of_mem_family hdim hF hpdim
   have hinj := injOn_transformIdeal F hF p hp hdimF
-  set T : W.IdealSheafData → (blowUp (centerIdeal p hp)).IdealSheafData :=
-    fun Y => transformIdeal Y p hp with hT
-  set E := exceptionalIdeal (centerIdeal p hp) with hE
+  set T : W.IdealSheafData → (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).IdealSheafData :=
+    fun Y => AlgebraicGeometry.transformIdeal Y p hp with hT
+  set E := AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp) with hE
   have hEnot : E ∉ F.image T := by
     simp only [Finset.mem_image, not_exists, not_and]
     exact fun Y hY => transformIdeal_ne_exceptionalIdeal (hF Y hY) p hp
@@ -350,7 +350,7 @@ private theorem exists_ne_of_mem_triplePoints {F : Finset W.IdealSheafData} {x :
 
 open scoped Classical in
 /-- A family of configuration curves on a Noetherian surface has finitely many triple points. -/
-public theorem finite_triplePoints [IsNoetherian W] (hdim : topologicalKrullDim W = 2)
+public theorem finite_triplePoints [AlgebraicGeometry.IsNoetherian W] (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y) :
     (triplePoints F).Finite := by
   refine (Set.Finite.biUnion (F.offDiag.finite_toSet) fun P hP =>
@@ -364,24 +364,24 @@ open scoped Classical in
 /-- **Blowing up a point where all multiplicities are one leaves no triple point above it.** If
 two strict transforms met above the centre, their multiplicity there would be smaller than at the
 centre ([Stacks, Tag 0BI7] part (3)), which is one; but it is positive. -/
-public theorem notMem_triplePoints_blowupFamily [IsNoetherian W]
+public theorem notMem_triplePoints_blowupFamily [AlgebraicGeometry.IsNoetherian W]
     (_hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y)
     (hreg : ∀ Y ∈ F, AlgebraicGeometry.IsRegular Y.subscheme) (p : W)
     (hp : IsClosed ({p} : Set W)) (hpdim : ringKrullDim (W.presheaf.stalk p) = 2)
     (hone : ∀ Y ∈ F, ∀ Y' ∈ F, Y ≠ Y' → localIntersectionColength Y Y' p ≤ 1)
-    (q : blowUp (centerIdeal p hp)) (hq : (blowUpToBase (centerIdeal p hp)).base q = p) :
+    (q : AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) (hq : (AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp)).base q = p) :
     q ∉ triplePoints (blowupFamily F p hp) := by
   intro hq3
   have hdimF := topologicalKrullDim_eq_one_of_mem_family hdim hF hpdim
   set S := (blowupFamily F p hp).filter fun A => q ∈ (A.support : Set _) with hS
-  have hcard : 1 < (S.erase (exceptionalIdeal (centerIdeal p hp))).card := by
+  have hcard : 1 < (S.erase (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp))).card := by
     have h3 : 3 ≤ S.card := hq3
-    have := Finset.pred_card_le_card_erase (s := S) (a := exceptionalIdeal (centerIdeal p hp))
+    have := Finset.pred_card_le_card_erase (s := S) (a := AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp))
     omega
   obtain ⟨A, hA, A', hA', hAA'⟩ := Finset.one_lt_card.mp hcard
-  have hmem : ∀ B ∈ S.erase (exceptionalIdeal (centerIdeal p hp)),
-      ∃ Y ∈ F, transformIdeal Y p hp = B ∧ q ∈ ((transformIdeal Y p hp).support : Set _) := by
+  have hmem : ∀ B ∈ S.erase (AlgebraicGeometry.exceptionalIdeal (AlgebraicGeometry.centerIdeal p hp)),
+      ∃ Y ∈ F, AlgebraicGeometry.transformIdeal Y p hp = B ∧ q ∈ ((AlgebraicGeometry.transformIdeal Y p hp).support : Set _) := by
     intro B hB
     obtain ⟨hBE, hB⟩ := Finset.mem_erase.mp hB
     rw [hS, Finset.mem_filter, blowupFamily, Finset.mem_insert, Finset.mem_image] at hB
@@ -391,21 +391,21 @@ public theorem notMem_triplePoints_blowupFamily [IsNoetherian W]
   obtain ⟨Y, hY, rfl, hqY⟩ := hmem A hA
   obtain ⟨Y', hY', rfl, hqY'⟩ := hmem A' hA'
   have hne : Y ≠ Y' := fun h => hAA' (h ▸ rfl)
-  have hpY : p ∈ (Y.support : Set W) := hq ▸ transformIdeal_support_subset Y p hp hqY
-  have hpY' : p ∈ (Y'.support : Set W) := hq ▸ transformIdeal_support_subset Y' p hp hqY'
+  have hpY : p ∈ (Y.support : Set W) := hq ▸ AlgebraicGeometry.transformIdeal_support_subset Y p hp hqY
+  have hpY' : p ∈ (Y'.support : Set W) := hq ▸ AlgebraicGeometry.transformIdeal_support_subset Y' p hp hqY'
   have hd := hdimF Y hY hpY
   have hd' := hdimF Y' hY' hpY'
   have := (hF Y hY).isIntegral
   have := (hF Y' hY').isIntegral
   have hpsup := mem_support_sup_of_mem hpY hpY'
   have hqsup := mem_support_sup_of_mem hqY hqY'
-  have hlt := intersectionLength_transformIdeal_lt Y Y' hd hd' (hreg Y hY) hne p hpsup hp q
+  have hlt := AlgebraicGeometry.intersectionLength_transformIdeal_lt Y Y' hd hd' (hreg Y hY) hne p hpsup hp q
     (mem_support_exceptionalIdeal_of_eq p hp q hq) hqsup
-  have : IsNoetherian (blowUp (centerIdeal p hp)) := isNoetherian_blowUp _
-  obtain ⟨hTint, hTd⟩ := transformIdeal_integral_curve Y hd p hp
-  obtain ⟨hTint', hTd'⟩ := transformIdeal_integral_curve Y' hd' p hp
-  have hTne : transformIdeal Y p hp ≠ transformIdeal Y' p hp := hAA'
-  have hpos := intersectionLength_pos _ _ hTd hTd' hTne q hqsup
+  have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)) := isNoetherian_blowUp _
+  obtain ⟨hTint, hTd⟩ := AlgebraicGeometry.transformIdeal_integral_curve Y hd p hp
+  obtain ⟨hTint', hTd'⟩ := AlgebraicGeometry.transformIdeal_integral_curve Y' hd' p hp
+  have hTne : AlgebraicGeometry.transformIdeal Y p hp ≠ AlgebraicGeometry.transformIdeal Y' p hp := hAA'
+  have hpos := AlgebraicGeometry.intersectionLength_pos _ _ hTd hTd' hTne q hqsup
   have hle := hone Y hY Y' hY' hne
   rw [localIntersectionColength_eq_intersectionLength _ _ p hpsup] at hle
   omega
@@ -414,7 +414,7 @@ open scoped Classical in
 /-- **The number of triple points drops when one is blown up while all multiplicities there are
 one**, and never grows under such a blowup: off the centre the blowup changes nothing, and above it
 there are no triple points. -/
-public theorem ncard_triplePoints_blowupFamily_add_le [IsNoetherian W]
+public theorem ncard_triplePoints_blowupFamily_add_le [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y)
     (hreg : ∀ Y ∈ F, AlgebraicGeometry.IsRegular Y.subscheme) (p : W)
@@ -422,7 +422,7 @@ public theorem ncard_triplePoints_blowupFamily_add_le [IsNoetherian W]
     (hone : ∀ Y ∈ F, ∀ Y' ∈ F, Y ≠ Y' → localIntersectionColength Y Y' p ≤ 1) :
     (triplePoints (blowupFamily F p hp)).ncard + (if p ∈ triplePoints F then 1 else 0) ≤
       (triplePoints F).ncard := by
-  set b := blowUpToBase (centerIdeal p hp) with hb
+  set b := AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal p hp) with hb
   have hfin := finite_triplePoints hdim F hF
   have hmaps : ∀ q ∈ triplePoints (blowupFamily F p hp), b.base q ∈ triplePoints F \ {p} := by
     intro q hq
@@ -431,13 +431,13 @@ public theorem ncard_triplePoints_blowupFamily_add_le [IsNoetherian W]
     refine ⟨?_, hqp⟩
     have hsub : ((blowupFamily F p hp).filter fun A => q ∈ (A.support : Set _)) ⊆
         (F.filter fun Y => b.base q ∈ (Y.support : Set W)).image
-          fun Y => transformIdeal Y p hp := by
+          fun Y => AlgebraicGeometry.transformIdeal Y p hp := by
       intro A hA
       rw [Finset.mem_filter, blowupFamily, Finset.mem_insert, Finset.mem_image] at hA
       obtain ⟨(rfl | ⟨Y, hY, rfl⟩), hqA⟩ := hA
-      · exact absurd ((mem_exceptionalIdeal_support_iff p hp q).mp hqA) hqp
+      · exact absurd ((AlgebraicGeometry.mem_exceptionalIdeal_support_iff p hp q).mp hqA) hqp
       · exact Finset.mem_image_of_mem _ (Finset.mem_filter.mpr
-          ⟨hY, transformIdeal_support_subset Y p hp hqA⟩)
+          ⟨hY, AlgebraicGeometry.transformIdeal_support_subset Y p hp hqA⟩)
     have h3 : 3 ≤ ((blowupFamily F p hp).filter fun A => q ∈ (A.support : Set _)).card := hq
     exact h3.trans ((Finset.card_le_card hsub).trans Finset.card_image_le)
   have hsub : triplePoints (blowupFamily F p hp) ⊆ (b.base ⁻¹' {p})ᶜ := fun q hq => (hmaps q hq).2
@@ -450,12 +450,12 @@ public theorem ncard_triplePoints_blowupFamily_add_le [IsNoetherian W]
     omega
 
 /-- Every member of the blown-up family of a family of regular configuration curves is regular. -/
-public theorem isRegular_of_mem_blowupFamily [IsNoetherian W]
+public theorem isRegular_of_mem_blowupFamily [AlgebraicGeometry.IsNoetherian W]
     (hW : AlgebraicGeometry.IsRegular W) (hdim : topologicalKrullDim W = 2)
     (F : Finset W.IdealSheafData) (hF : ∀ Y ∈ F, IsConfigCurve Y)
     (hreg : ∀ Y ∈ F, AlgebraicGeometry.IsRegular Y.subscheme) (p : W)
     (hp : IsClosed ({p} : Set W)) (hpdim : ringKrullDim (W.presheaf.stalk p) = 2)
-    (A : (blowUp (centerIdeal p hp)).IdealSheafData) (hA : A ∈ blowupFamily F p hp) :
+    (A : (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal p hp)).IdealSheafData) (hA : A ∈ blowupFamily F p hp) :
     AlgebraicGeometry.IsRegular A.subscheme := by
   by_contra hAreg
   obtain ⟨Y, hY, hYreg, -⟩ := mem_image_of_not_isRegular_of_mem_blowupFamily hW hdim F hF p hp
@@ -464,7 +464,7 @@ public theorem isRegular_of_mem_blowupFamily [IsNoetherian W]
 
 /-- A point on two distinct configuration curves of a Noetherian surface is closed with a
 two-dimensional local ring. -/
-public theorem IsConfigCurve.isClosed_and_ringKrullDim_of_mem_inter [IsNoetherian W]
+public theorem IsConfigCurve.isClosed_and_ringKrullDim_of_mem_inter [AlgebraicGeometry.IsNoetherian W]
     (hdim : topologicalKrullDim W = 2) {Y Y' : W.IdealSheafData} (hY : IsConfigCurve Y)
     (hY' : IsConfigCurve Y') (hne : Y ≠ Y') {x : W} (hx : x ∈ (Y.support : Set W))
     (hx' : x ∈ (Y'.support : Set W)) :
@@ -486,7 +486,7 @@ the lexicographic order: blowing up a point of multiplicity at least two lowers 
 blowing up a triple point once all multiplicities are one keeps the excess and lowers the number
 of triple points. -/
 public theorem exists_pointBlowupChain_transverse :
-    ∀ (m : ℕ ×ₗ ℕ) (W : Scheme.{u}) [IsNoetherian W], AlgebraicGeometry.IsRegular W →
+    ∀ (m : ℕ ×ₗ ℕ) (W : Scheme.{u}) [AlgebraicGeometry.IsNoetherian W], AlgebraicGeometry.IsRegular W →
       topologicalKrullDim W = 2 → ∀ (F : Finset W.IdealSheafData), (∀ Y ∈ F, IsConfigCurve Y) →
       (∀ Y ∈ F, AlgebraicGeometry.IsRegular Y.subscheme) →
       toLex (familyExcess F, (triplePoints F).ncard) = m →
@@ -512,15 +512,15 @@ public theorem exists_pointBlowupChain_transverse :
         (∀ A ∈ F', ∀ A' ∈ F', A ≠ A' → ∀ x, localIntersectionColength A A' x ≤ 1) ∧
         triplePoints F' = ∅ := by
     intro x hx hxdim hxF hlt
-    have : IsNoetherian (blowUp (centerIdeal x hx)) := isNoetherian_blowUp _
+    have : AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal x hx)) := isNoetherian_blowUp _
     obtain ⟨hW', hdim'⟩ :=
-      isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton W hW hdim x hx
-    obtain ⟨V, f, F', hc, hF', hreg', hU', hone', htr'⟩ := ih _ hlt (blowUp (centerIdeal x hx))
+      AlgebraicGeometry.isRegular_and_topologicalKrullDim_blowUp_vanishingIdeal_singleton W hW hdim x hx
+    obtain ⟨V, f, F', hc, hF', hreg', hU', hone', htr'⟩ := ih _ hlt (AlgebraicGeometry.blowUp (AlgebraicGeometry.centerIdeal x hx))
       hW' hdim' (blowupFamily F x hx)
       (isConfigCurve_of_mem_blowupFamily hW hdim F hF x hx hxdim
         (topologicalKrullDim_eq_one_of_mem_family hdim hF hxdim))
       (isRegular_of_mem_blowupFamily hW hdim F hF hreg x hx hxdim) rfl
-    refine ⟨V, f ≫ blowUpToBase (centerIdeal x hx), F', ?_, hF', hreg', ?_, hone', htr'⟩
+    refine ⟨V, f ≫ AlgebraicGeometry.blowUpToBase (AlgebraicGeometry.centerIdeal x hx), F', ?_, hF', hreg', ?_, hone', htr'⟩
     · exact ((PointBlowupChain.refl (X := W) (T := Set.univ)).step x hx (Set.mem_univ _)).comp
         hc fun _ _ => Set.mem_univ _
     · rw [hU', iUnion_support_blowupFamily F x hx hxF, Scheme.Hom.comp_base, TopCat.coe_comp,

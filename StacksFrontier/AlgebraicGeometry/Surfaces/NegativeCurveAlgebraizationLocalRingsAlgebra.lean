@@ -35,9 +35,10 @@ rings of the algebraization `Y ⟶ Spec A` of the formal neighbourhood of a curv
 * [Stacks Project, Tag 07NY](https://stacks.math.columbia.edu/tag/07NY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace IsLocalRing
 
@@ -243,3 +244,4 @@ end Tower
 end IsLocalRing
 
 end
+end Stacks

@@ -346,7 +346,7 @@ fibre product appearing in that definition is the one used here (Stacks 0D90). -
 lemma isClosedMap_pullbackFst (f : X ⟶ Y) (g : Z ⟶ Y)
     (hf : IsSeparatedMap (⇑f) ∧ IsProperMap (⇑f)) :
     IsClosedMap (⇑(pullbackFst f g)) :=
-  hf.2.isUniversallyClosedMap ↥Z (⇑g) g.hom.continuous
+  (Stacks.IsProperMap.isUniversallyClosedMap hf.2) ↥Z (⇑g) g.hom.continuous
 
 /-- A proper map is closed: base change along the identity recovers `f` (Stacks 005O). -/
 lemma isClosedMap_of_isProperMap (f : X ⟶ Y)
@@ -488,10 +488,10 @@ lemma surjective_stalkFunctor_map (f : X ⟶ Y) (g : Z ⟶ Y) (F : X.Sheaf (Type
       snd_mem_preimage_of_fst_eq hp
     calc σ₁.val ⟨p, hmem⟩
         = (restrictToSubset F.presheaf (preimage_singleton_subset_comap f.hom hzV) s).val
-            ⟨⟨Function.Pullback.snd p, hx⟩, trivial⟩ := rfl
+            ⟨⟨Function.Pullback.snd p, hx⟩, _root_.trivial⟩ := rfl
       _ = (restrictToFibre F.presheaf z (fun x ↦ fibreInclusion_mem_map hzW x) τ).val
-            ⟨⟨Function.Pullback.snd p, hx⟩, trivial⟩ :=
-          congrArg (fun ρ ↦ ρ.val ⟨⟨Function.Pullback.snd p, hx⟩, trivial⟩) hs
+            ⟨⟨Function.Pullback.snd p, hx⟩, _root_.trivial⟩ :=
+          congrArg (fun ρ ↦ ρ.val ⟨⟨Function.Pullback.snd p, hx⟩, _root_.trivial⟩) hs
       _ = τ.val ⟨fibreInclusion (⇑f) (⇑g) z ⟨Function.Pullback.snd p, hx⟩,
             fibreInclusion_mem_map hzW ⟨Function.Pullback.snd p, hx⟩⟩ := rfl
       _ = τ.val ⟨p, hmem.1⟩ :=

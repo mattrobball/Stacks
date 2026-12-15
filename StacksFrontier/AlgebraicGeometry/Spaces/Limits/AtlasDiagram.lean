@@ -45,19 +45,21 @@ of the kernel pairs, then `X` is the limit of the system `X i`.
 * [Stacks Project, Tag 07SF](https://stacks.math.columbia.edu/tag/07SF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A cone in the big fppf site of `S` over a connected diagram whose cone of schemes is a
 limit is a limit.** -/
-noncomputable def isLimitOfIsLimitToScheme {I : Type*} [Category* I] [IsConnected I]
+noncomputable def isLimitOfIsLimitToScheme {I : Type*} [Category* I] [CategoryTheory.IsConnected I]
     {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) : IsLimit c :=
   isLimitOfReflects (BigFppfOver.forget B S hS)
@@ -65,7 +67,7 @@ noncomputable def isLimitOfIsLimitToScheme {I : Type*} [Category* I] [IsConnecte
 
 /-- The Yoneda image of a cone in the big fppf site whose cone of schemes is a limit is a limit
 cone of presheaves. -/
-noncomputable def isLimitYonedaMapCone {I : Type*} [Category* I] [IsConnected I]
+noncomputable def isLimitYonedaMapCone {I : Type*} [Category* I] [CategoryTheory.IsConnected I]
     {D : I ⥤ BigFppfOver B S hS} {c : Cone D}
     (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) : IsLimit (yoneda.mapCone c) :=
   isLimitOfPreserves yoneda (isLimitOfIsLimitToScheme B S hS hc)
@@ -90,10 +92,10 @@ structure AtlasFamily (I : Type u) [Category.{u} I] where
   v (i : I) : yoneda.obj (V.obj i) ⟶ X i
   /-- The atlas morphisms are surjective. -/
   surjective (i : I) :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (v i)
   /-- The atlas morphisms are étale. -/
-  etale (i : I) : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  etale (i : I) : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf (v i)
   /-- The kernel pairs. -/
   isPullback (i : I) : IsPullback (yoneda.map (s.app i)) (yoneda.map (t.app i)) (v i) (v i)
@@ -202,9 +204,9 @@ variable (hcart : ∀ {i j : I} (e : i ⟶ j),
   (htL : ∀ i, tL ≫ cV.π.app i = cR.π.app i ≫ A.t.app i)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   (a : yoneda.obj cV.pt ⟶ X)
-  (ha_surj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+  (ha_surj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a)
-  (ha_et : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  (ha_et : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf a)
   (hker : IsPullback (yoneda.map sL) (yoneda.map tL) a a)
 
@@ -253,7 +255,7 @@ theorem isPullback_limit_atlas [IsCofiltered I] (hthin : ∀ i j : I, Subsinglet
     (i₀ : I) (h₀ : ∀ i, Nonempty (i ⟶ i₀)) (c : Cone A.diagram) (hc : IsLimit c)
     (g : yoneda.obj cV.pt ⟶ c.pt) (hg : ∀ i, g ≫ c.π.app i = yoneda.map (cV.π.app i) ≫ A.v i) :
     IsPullback (yoneda.map (cV.π.app i₀)) g (A.v i₀) (c.π.app i₀) := by
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   have hVlim := isLimitYonedaMapCone B S hS hcV
   have hP : ∀ i, IsPullback (yoneda.map (A.V.map (h₀ i).some)) (A.v i) (A.v i₀)
       (A.diagram.map (h₀ i).some) := fun i => A.isPullback_atlas hcart _
@@ -302,7 +304,7 @@ include hcV hcR hsL htL in
 theorem isPullback_limit_kernel [IsCofiltered I] (c : Cone A.diagram) (hc : IsLimit c)
     (g : yoneda.obj cV.pt ⟶ c.pt) (hg : ∀ i, g ≫ c.π.app i = yoneda.map (cV.π.app i) ≫ A.v i) :
     IsPullback (yoneda.map sL) (yoneda.map tL) g g := by
-  have : IsConnected I := IsCofiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsCofiltered.isConnected I
   have hVlim := isLimitYonedaMapCone B S hS hcV
   have hRlim := isLimitYonedaMapCone B S hS hcR
   have hcomp : ∀ {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (x y : T ⟶ yoneda.obj cV.pt)
@@ -401,3 +403,4 @@ end AtlasFamily
 end AlgebraicGeometry.Space
 
 end
+end Stacks

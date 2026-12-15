@@ -82,8 +82,8 @@ for abelian sheaves (`Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange`),
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -118,18 +118,18 @@ public theorem torsionSheafProperty_extensionByZero
   refine Stacks.Torsion.torsionSheafProperty_sheafify.{max (u + 1) r} X.smallEtaleTopology _ ?_
   intro V x
   let P := extensionByZeroPresheaf j F.obj
-  let fam : (V ⟶ Scheme.Etale.smallEtaleSource j) → AddCommGrpCat.{max (u + 1) r} :=
-    fun φ ↦ F.obj.obj (Opposite.op (Scheme.Etale.sourceDescend j φ))
+  let fam : (V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) → AddCommGrpCat.{max (u + 1) r} :=
+    fun φ ↦ F.obj.obj (Opposite.op (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ))
   let σ := extensionByZeroPresheafSectionIso j F.obj V
   have h2 : x = σ.hom (σ.inv x) := by
     rw [← ConcreteCategory.comp_apply, Iso.inv_hom_id]
     rfl
-  have hsub : Subsingleton (V ⟶ Scheme.Etale.smallEtaleSource j) := ⟨fun φ ψ ↦
+  have hsub : Subsingleton (V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) := ⟨fun φ ψ ↦
     MorphismProperty.Over.Hom.ext ((cancel_mono j).1
       ((MorphismProperty.Over.w φ).trans (MorphismProperty.Over.w ψ).symm))⟩
-  by_cases hφ : Nonempty (V ⟶ Scheme.Etale.smallEtaleSource j)
+  by_cases hφ : Nonempty (V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j)
   · obtain ⟨φ⟩ := hφ
-    let : Unique (V ⟶ Scheme.Etale.smallEtaleSource j) :=
+    let : Unique (V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) :=
       { default := φ, uniq := fun _ ↦ Subsingleton.elim _ _ }
     let y : fam φ := (coproductUniqueIso fam).hom (σ.inv x)
     have hx : x = extensionByZeroSummandInclusion j F.obj φ y := by
@@ -138,17 +138,17 @@ public theorem torsionSheafProperty_extensionByZero
         rw [← coproductUniqueIso_inv, ← ConcreteCategory.comp_apply, Iso.hom_inv_id]
         rfl
       rw [h2, h1, ← ConcreteCategory.comp_apply]
-      change (Sigma.ι fam φ ≫ Sigma.desc _) y = _
+      change (Sigma.ι fam φ ≫ Limits.Sigma.desc _) y = _
       rw [Sigma.ι_comp_desc]
-    obtain ⟨R, hR, hkill⟩ := hF (Scheme.Etale.sourceDescend j φ) y
-    let e := Scheme.Etale.sourceDescendIso j φ
-    refine ⟨(Sieve.functorPushforward (Scheme.Etale.smallEtaleCompose j) R).pullback e.inv,
+    obtain ⟨R, hR, hkill⟩ := hF (AlgebraicGeometry.Scheme.Etale.sourceDescend j φ) y
+    let e := AlgebraicGeometry.Scheme.Etale.sourceDescendIso j φ
+    refine ⟨(Sieve.functorPushforward (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j) R).pullback e.inv,
       X.smallEtaleTopology.pullback_stable e.inv
-        ((Scheme.Etale.smallEtaleCompose_coverPreserving j).cover_preserve hR), ?_⟩
+        ((AlgebraicGeometry.Scheme.Etale.smallEtaleCompose_coverPreserving j).cover_preserve hR), ?_⟩
     rintro W f ⟨Z, g, k, hg, hfk⟩
     obtain ⟨n, hn, hn0⟩ := hkill Z g hg
     refine ⟨n, hn, ?_⟩
-    let η := (Scheme.Etale.smallEtaleCompose j).op.lanUnit.app F.obj
+    let η := (AlgebraicGeometry.Scheme.Etale.smallEtaleCompose j).op.lanUnit.app F.obj
     have hres : P.map f.op x = P.map k.op (η.app (Opposite.op Z) (F.obj.map g.op y)) := by
       rw [hx, extensionByZeroSummandInclusion, ConcreteCategory.comp_apply,
         ← ConcreteCategory.comp_apply (P.map _), ← P.map_comp, ← op_comp, hfk, op_comp,
@@ -156,7 +156,7 @@ public theorem torsionSheafProperty_extensionByZero
       congr 1
       exact (NatTrans.naturality_apply η g.op y).symm
     rw [hres, ← _root_.map_nsmul, ← _root_.map_nsmul, hn0, map_zero, map_zero]
-  · have : IsEmpty (V ⟶ Scheme.Etale.smallEtaleSource j) := not_nonempty_iff.1 hφ
+  · have : IsEmpty (V ⟶ AlgebraicGeometry.Scheme.Etale.smallEtaleSource j) := not_nonempty_iff.1 hφ
     have hid : 𝟙 (∐ fam) = 0 := Sigma.hom_ext _ _ (fun b ↦ isEmptyElim b)
     have hx : x = 0 := by
       rw [h2, ← ConcreteCategory.id_apply (σ.inv x), hid]
@@ -173,7 +173,7 @@ public theorem torsionCohomologyProperty_extensionByZero_mapDerivedCategory
     Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) r} X.smallEtaleTopology
       ((extensionByZero.{u, r} j).mapDerivedCategory.obj K) := fun q ↦
   Stacks.Torsion.torsionSheafProperty_of_iso X.smallEtaleTopology
-    (((extensionByZero.{u, r} j).mapDerivedCategoryHomologyIso q).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (extensionByZero.{u, r} j) q)).app K).symm
     (torsionSheafProperty_extensionByZero.{u, r} j _ (hK q))
 
 /-- **`Rj_!` preserves torsion cohomology, on `D(-_étale, Λ)`.** For an open immersion `j` and an
@@ -420,7 +420,7 @@ public theorem isIso_extensionByZeroDerivedDirectImageMap_app_of_cohomologyCommu
       ((etaleModuleForgetDerived.{u, r} Λ X').obj K)) :
     IsIso ((extensionByZeroDerivedDirectImageMap.{u, r} Λ j h j' h' sq).app K) := by
   have hGE : ((etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j').obj K).IsGE n := by
-    have := Functor.isGE_obj_mapDerivedCategory (etaleModuleExtensionByZero.{u, r} Λ j') K n
+    have := CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModuleExtensionByZero.{u, r} Λ j') K n
       inferInstance
     exact DerivedCategory.TStructure.t.isGE_of_iso
       ((etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ j').app K).symm n
@@ -437,8 +437,8 @@ end Square
 section Compactification
 
 variable (Λ : Type r) [Ring Λ]
-  {X Y : Scheme.{u}} {f : X ⟶ Y} {j₁ j₂ : CompactificationOf (Over.mk f)} (φ : j₁ ⟶ j₂)
-  (hφ : IsPullback j₁.immersion (𝟙 X) (CompactificationOf.Hom.map φ) j₂.immersion)
+  {X Y : Scheme.{u}} {f : X ⟶ Y} {j₁ j₂ : AlgebraicGeometry.CompactificationOf (Over.mk f)} (φ : j₁ ⟶ j₂)
+  (hφ : IsPullback j₁.immersion (𝟙 X) (AlgebraicGeometry.CompactificationOf.Hom.map φ) j₂.immersion)
 
 /-- **The map of [Stacks, Tag 0F7G] for a morphism of compactifications.** For a morphism
 `h : X̄₁ ⟶ X̄₂` of compactifications `j₁ : X ⟶ X̄₁`, `j₂ : X ⟶ X̄₂` of `X` over `Y` along which `X`
@@ -447,16 +447,16 @@ with left edge the identity of `X`, preceded by `R(id_X)_* ≅ 𝟭`. -/
 public def compactificationHomExtensionByZeroMap :
     etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j₂.immersion ⟶
       etaleModuleDerivedExtensionByZeroUnbounded.{u, r} Λ j₁.immersion ⋙
-        etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (CompactificationOf.Hom.map φ) :=
+        etaleModuleDerivedDirectImageUnbounded.{u, r} Λ (AlgebraicGeometry.CompactificationOf.Hom.map φ) :=
   (Functor.leftUnitor _).inv ≫
     Functor.whiskerRight (etaleModuleDerivedDirectImageUnboundedIdIso.{u, r} Λ X).inv _ ≫
-    extensionByZeroDerivedDirectImageMap.{u, r} Λ j₂.immersion (CompactificationOf.Hom.map φ)
+    extensionByZeroDerivedDirectImageMap.{u, r} Λ j₂.immersion (AlgebraicGeometry.CompactificationOf.Hom.map φ)
       j₁.immersion (𝟙 X) hφ
 
 /-- The structure morphisms of two compactifications are related by a morphism between them:
 `f̄₁ = h ≫ f̄₂`. -/
 public theorem CompactificationOf.toBase_eq_map_comp :
-    j₁.toBase = CompactificationOf.Hom.map φ ≫ j₂.toBase :=
+    j₁.toBase = AlgebraicGeometry.CompactificationOf.Hom.map φ ≫ j₂.toBase :=
   (Over.w φ.hom.right).symm
 
 /-- **The comparison of [Stacks, Tag 0F7I] along a cartesian morphism of compactifications.** For
@@ -472,7 +472,7 @@ public def derivedLowerShriekCompactificationHom :
       (etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j₂.toBase) ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft _ (etaleModuleDerivedDirectImageUnboundedDerivedCompIso.{u, r} Λ
-      (CompactificationOf.Hom.map φ) j₂.toBase j₁.toBase
+      (AlgebraicGeometry.CompactificationOf.Hom.map φ) j₂.toBase j₁.toBase
       (CompactificationOf.toBase_eq_map_comp φ)).inv
 
 /-- **[Stacks, Tag 0F7I] along a cartesian morphism of compactifications, granted the proper base
@@ -493,14 +493,14 @@ public theorem
     (hK : Stacks.Torsion.torsionCohomologyProperty.{max (u + 1) r} X.smallEtaleTopology
       ((etaleModuleForgetDerived.{u, r} Λ X).obj K)) :
     IsIso ((derivedLowerShriekCompactificationHom.{u, r} Λ φ hφ).app K) := by
-  have : IsProper (CompactificationOf.Hom.map φ ≫ j₂.toBase) := by
+  have : IsProper (AlgebraicGeometry.CompactificationOf.Hom.map φ ≫ j₂.toBase) := by
     rw [← CompactificationOf.toBase_eq_map_comp φ]
     infer_instance
-  have : IsProper (CompactificationOf.Hom.map φ) := IsProper.of_comp _ j₂.toBase
+  have : IsProper (AlgebraicGeometry.CompactificationOf.Hom.map φ) := IsProper.of_comp _ j₂.toBase
   have hγ :=
     isIso_extensionByZeroDerivedDirectImageMap_app_of_cohomologyCommutesWithBaseChange.{u, r}
-      Λ j₂.immersion (CompactificationOf.Hom.map φ) j₁.immersion (𝟙 X) hφ
-      (h095T (CompactificationOf.Hom.map φ)) K n hK
+      Λ j₂.immersion (AlgebraicGeometry.CompactificationOf.Hom.map φ) j₁.immersion (𝟙 X) hφ
+      (h095T (AlgebraicGeometry.CompactificationOf.Hom.map φ)) K n hK
   dsimp only [derivedLowerShriekCompactificationHom,
     compactificationHomExtensionByZeroMap, NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.whiskerLeft_app]

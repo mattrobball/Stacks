@@ -28,11 +28,12 @@ theorem (Stacks Tag 09PV).
 * [Stacks Project, Tag 00M1](https://stacks.math.columbia.edu/tag/00M1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace StacksDraft.ProjectiveDimension
 
-open CategoryTheory Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory Limits CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -72,3 +73,4 @@ public theorem exists_isZero_Tor_of_finite_projectiveDimension
 end StacksDraft.ProjectiveDimension
 
 end
+end Stacks

@@ -130,8 +130,8 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 abelian direct image (the acyclicity behind [Stacks, Tag 03FD]). -/
 theorem rightAcyclic_siteAbelianDirectImage_toSheaf (I : SheafOfModules.{u + 1} (etaleRing Λ X))
     (_ : Injective I) :
-    (siteAbelianDirectImage f).rightAcyclic
-      ((SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X)).obj I) := by
+    (CategoryTheory.Functor.rightAcyclic (siteAbelianDirectImage f)
+      ((SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X)).obj I)) := by
   refine (Stacks.Cohomology.LerayDegreewise.rightAcyclic_iff_isZero_rightDerived _ _).2
     fun p hp => ?_
   obtain ⟨q, rfl⟩ : ∃ q, p = q + 1 := ⟨p - 1, by omega⟩
@@ -158,7 +158,7 @@ def rightDerivedSiteAbelianDirectImageIso (q : ℕ) :
     (siteAbelianDirectImage f).rightDerived q ⋙ (siteSheafEquiv Y).functor ≅
       (siteSheafEquiv X).functor ⋙ (etaleAbelianDirectImage.{u, 0} f).rightDerived q :=
   have hac : ∀ I : Sheaf (topology X) AddCommGrpCat.{u + 1}, Injective I →
-      (etaleAbelianDirectImage.{u, 0} f).rightAcyclic ((siteSheafEquiv X).functor.obj I) := by
+      (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, 0} f) ((siteSheafEquiv X).functor.obj I)) := by
     intro I hI
     have : Injective ((siteSheafEquiv X).functor.obj I) :=
       ((siteSheafEquiv X).map_injective_iff I).2 hI
@@ -217,7 +217,7 @@ theorem preservesColimitsOfShape_rightDerived_pushforwardTopos [QuasiCompact f]
 /-- **Finite cohomological dimension of `f` and torsion coefficients bound the higher direct
 images**: `R^q f_* M = 0` for every sheaf of `Λ̲`-modules `M` and every `q > cd(f)`. -/
 theorem exists_isZero_rightDerived_pushforwardTopos [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤) (hΛ : IsAddTorsion Λ) :
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) (hΛ : IsAddTorsion Λ) :
     ∃ d : ℕ, ∀ q : ℕ, d ≤ q → ∀ M : SheafOfModules.{u + 1} (etaleRing Λ X),
       IsZero (((ringedToposHom Λ f).pushforwardTopos.rightDerived q).obj M) := by
   obtain ⟨d, hd⟩ := ENat.ne_top_iff_exists.1 hcd.ne
@@ -227,9 +227,9 @@ theorem exists_isZero_rightDerived_pushforwardTopos [QuasiCompact f] [QuasiSepar
   refine IsZero.of_iso ?_ ((rightDerivedPushforwardToposIso Λ f q).app M)
   have hM := Stacks.EtaleCohomology.ProjectionFormulaConstant.siteSheafEquiv_functor_nsmul_id X
     (Stacks.EtaleCohomology.ProjectionFormulaConstant.nsmul_id_toSheaf_eq_zero Λ X hm M)
-  refine f.isZero_rightDerived_etaleAbelianDirectImage _
+  refine (AlgebraicGeometry.Scheme.Hom.isZero_rightDerived_etaleAbelianDirectImage f _
     (fun U x => ⟨⊤, X.smallEtaleTopology.top_mem U, fun V g _ => ⟨_, (hΛ 1).addOrderOf_pos,
-      Stacks.EtaleCohomology.ProjectionFormulaConstant.nsmul_eq_zero_of_nsmul_id hM _ _⟩⟩) q ?_
+      Stacks.EtaleCohomology.ProjectionFormulaConstant.nsmul_eq_zero_of_nsmul_id hM _ _⟩⟩) q) ?_
   rw [← hd]
   exact_mod_cast hq
 
@@ -237,7 +237,7 @@ theorem exists_isZero_rightDerived_pushforwardTopos [QuasiCompact f] [QuasiSepar
 quasi-separated morphism of schemes with `cd(f) < ∞` and let `Λ` be a torsion ring. Then
 `Rf_* : D(X_étale, Λ) ⟶ D(Y_étale, Λ)` commutes with direct sums. -/
 theorem preservesColimitsOfShape_pushforward [QuasiCompact f] [QuasiSeparated f]
-    (hcd : f.etaleCohomologicalDimension < ⊤) (hΛ : IsAddTorsion Λ) (I : Type (u + 1)) :
+    (hcd : (AlgebraicGeometry.Scheme.Hom.etaleCohomologicalDimension f) < ⊤) (hΛ : IsAddTorsion Λ) (I : Type (u + 1)) :
     PreservesColimitsOfShape (Discrete I) (pushforward Λ f) := by
   obtain ⟨d, hd⟩ := exists_isZero_rightDerived_pushforwardTopos Λ f hcd hΛ
   exact Stacks.DerivedFunctor.Coproducts.preservesCoproductsOfShape_of_finiteCohomologicalDimension

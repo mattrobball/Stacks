@@ -23,16 +23,18 @@ of the isomorphisms of the families of `G` with the base changes of `X`, this is
   `AlgebraicGeometry.PolarizedOverSpace.baseChangeRepresentedFunctor_isEquivalence`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pseudofunctor.CoGrothendieck
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pseudofunctor.CoGrothendieck
 
 universe u
 
 namespace AlgebraicGeometry.PolarizedOverSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local implicit_reducible] Stack.fibredCategory BasedCategory.ofFunctor schemeSpace
-  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete typeToGrpd Grpd.forgetToCat
+  Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete CategoryTheory.typeToGrpd Grpd.forgetToCat
   MorphismProperty
 
 attribute [local irreducible] Space.modulePullback Space.modulePullbackCompIso
@@ -76,9 +78,9 @@ theorem inverseImageSquare_of_heq
     (hq : HEq ((arrowSpace B).map m.base) q') (hf : HEq sQ f') (hk : HEq sP k')
     (hL : HEq Y.fiber L') (hMY : HEq Q.fiber MY') (hMZ : HEq P.fiber MZ') (hσY : HEq σQ σY')
     (hσZ : HEq σP σZ') (hκ : HEq m.fiber κ') :
-    LiftConstSquare (F := Space.modulesPseudofunctor B integerBase (hZ B)) (G := arrowSpace B) m Y
+    CategoryTheory.Pseudofunctor.CoGrothendieck.LiftConstSquare (F := Space.modulesPseudofunctor B integerBase (hZ B)) (G := arrowSpace B) m Y
       sP sQ hs σP σQ := by
-  unfold LiftConstSquare
+  unfold CategoryTheory.Pseudofunctor.CoGrothendieck.LiftConstSquare
   subst hX hY hZZ
   cases hq
   cases hf
@@ -105,10 +107,10 @@ glued polarization: its naturality is the naturality of `σ`
 (`AlgebraicGeometry.PolarizedOverSpace.glueSigma_comp`). -/
 def glueSigmaNatTrans :
     glueInclusion G ⟶ glueComma G ⋙ fibreInverseImage :=
-  liftConstNatTrans (glueInclusion G) ((familyPair B T).obj (gluePolarized G)) (chartMap G)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.liftConstNatTrans (glueInclusion G) ((familyPair B T).obj (gluePolarized G)) (chartMap G)
     (chartHom_comp_chartMap G) (glueSigmaHom G) (fun {a' a} u => by
       refine inverseImageSquare_of_heq
-        (Iso.hom_comp_map_hom_eq_of_trans_mapIso_trans_symm_eq _ _ _ _ _ (glueSigma_comp G a u))
+        (CategoryTheory.Iso.hom_comp_map_hom_eq_of_trans_mapIso_trans_symm_eq _ _ _ _ _ (glueSigma_comp G a u))
         ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
       · exact rfl
       · exact rfl
@@ -125,7 +127,7 @@ def glueSigmaNatTrans :
 
 /-- The components of `σ` are invertible. -/
 instance isIso_glueSigmaNatTrans_app (a : (Points T).obj) : IsIso ((glueSigmaNatTrans G).app a) :=
-  isIso_liftConstNatTrans_app _ _ _ _ _ _ a (isIso_glueSigmaHom G a)
+  CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_liftConstNatTrans_app _ _ _ _ _ _ a (isIso_glueSigmaHom G a)
 
 end Sigma
 
@@ -133,7 +135,7 @@ section Comparison
 
 /-- The morphisms of triples from the families of `G` to the base changes of the glued family. -/
 abbrev glueCommaHom : glueComma G ⟶ fibreComma (gluePolarized G) :=
-  Comma.liftConstHom (fun u => chartHom_comp_chartMap G u)
+  CategoryTheory.Comma.liftConstHom (fun u => chartHom_comp_chartMap G u)
     (fibreSpaceMap_naturality (gluePolarized G)) (glueArrowNatTrans G) (𝟙 _) (fun a =>
       ((ObjectProperty.hom_ext _ (glueFibreLift_fst G a)).trans (Category.comp_id _).symm).trans
         (congrArg (chartMap G a ≫ ·) (CategoryTheory.Functor.map_id _ _).symm))
@@ -145,8 +147,8 @@ instance isIso_inverseImage_glueCommaHom_app (a : (Points T).obj) :
   have hl : IsIso ((glueCommaHom G).app a).left :=
     @Arrow.isIso_of_isIso_left_of_isIso_right _ _ _ _ (glueArrowHom G a) (isIso_glueFibreLift G a)
       (inferInstance : IsIso (eqToHom (SpacesOverSpace.fam_right (glueFamilies G) a)))
-  exact isIso_of_isIso_base_of_isIso_fiber _ hl
-    (isIso_inverseImage_map_fiber (arrowSpace B) ((glueCommaHom G).app a)
+  exact CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_of_isIso_base_of_isIso_fiber _ hl
+    (CategoryTheory.Pseudofunctor.CoGrothendieck.isIso_inverseImage_map_fiber (arrowSpace B) ((glueCommaHom G).app a)
       (inferInstance : IsIso (𝟙 ((familyPair B T).obj (gluePolarized G)))))
 
 /-- **The comparison of `G` with `F^R(ξ)`**, in the Grothendieck construction: `σ` followed by the
@@ -166,12 +168,12 @@ instance isIso_glueComparison : IsIso (glueComparison G) := by
 /-- The comparison, with target the functor `F^R(ξ)` read in the Grothendieck construction. -/
 def glueComparisonTransport : glueInclusion G ⟶
     (baseChangeRepresented (gluePolarized G)).toFunctor ⋙ representedPolarizedInclusion (B := B) :=
-  NatTrans.transportOfEq rfl (baseChangeRepresented_comp_inclusion (gluePolarized G)).symm
+  CategoryTheory.NatTrans.transportOfEq rfl (baseChangeRepresented_comp_inclusion (gluePolarized G)).symm
     (glueComparison G)
 
 /-- The transported comparison of `G` with `F^R(ξ)` is an isomorphism. -/
 instance isIso_glueComparisonTransport : IsIso (glueComparisonTransport G) := by
-  unfold glueComparisonTransport NatTrans.transportOfEq
+  unfold glueComparisonTransport CategoryTheory.NatTrans.transportOfEq
   infer_instance
 
 /-- The inclusion of `RepresentedPolarized` into the Grothendieck construction is faithful. -/
@@ -184,7 +186,7 @@ instance representedPolarizedInclusion_faithful :
 `RepresentedPolarized`: its components lie in `RepresentedPolarized` because they are
 invertible. -/
 def glueBaseChangeHom : G.toFunctor ⟶ (baseChangeRepresented (gluePolarized G)).toFunctor :=
-  NatTrans.liftOfFaithful (A := G.toFunctor) (hI := representedPolarizedInclusion_faithful)
+  CategoryTheory.NatTrans.liftOfFaithful (A := G.toFunctor) (hI := representedPolarizedInclusion_faithful)
     (representedPolarizedInclusion (B := B))
     (glueComparisonTransport G)
     (fun a => ⟨ObjectProperty.homMk ((glueComparisonTransport G).app a),
@@ -219,14 +221,14 @@ theorem isHomLift_glueBaseChangeHom_app (a : (Points T).obj) :
       (glueComparisonTransport G).app a :=
     (Functor.comp_map (wideSubcategoryInclusion (cartesianIso B))
       (ObjectProperty.ι (IsRepresentedPolarized B)) ((glueBaseChangeHom G).app a)).symm.trans
-      (NatTrans.map_liftOfFaithful_app (hI := representedPolarizedInclusion_faithful)
+      (CategoryTheory.NatTrans.map_liftOfFaithful_app (hI := representedPolarizedInclusion_faithful)
         (representedPolarizedInclusion (B := B)) (glueComparisonTransport G) _ _ a)
   refine IsHomLift.of_fac' (p := representedPolarizedProjection B) _ _
     (SpacesOverSpace.fam_right (glueFamilies G) a) rfl ?_
   rw [Functor.comp_map, Functor.comp_map, e1, glueComparisonTransport,
-    NatTrans.map_transportOfEq_app,
+    CategoryTheory.NatTrans.map_transportOfEq_app,
     glueComparison_app_base_right, Category.id_comp, Category.id_comp]
-  exact eqToHom_comp_eqToHom_comp_eqToHom_eq_comp _ _ _ _ _
+  exact CategoryTheory.eqToHom_comp_eqToHom_comp_eqToHom_eq_comp _ _ _ _ _
 
 /-- **`G` is the base-change functor of the glued polarized family**, `G ≅ F^R(ξ)`. -/
 def glueBaseChangeIso : G ≅ baseChangeRepresented (gluePolarized G) :=
@@ -254,3 +256,4 @@ end EssSurj
 end AlgebraicGeometry.PolarizedOverSpace
 
 end
+end Stacks

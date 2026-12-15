@@ -105,9 +105,10 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 /-! ### The agreement of the two shapes, generically in the comparisons -/
 
@@ -135,7 +136,7 @@ The three inputs are naturality of `Q` at `η`, the cocycle law
 theorem compIso_comp_unitArrow_tail {p : A₀ ⥤ A₁} {q : A₁ ⥤ A₂} {r : A₂ ⥤ A₃} {pq : A₀ ⥤ A₂}
     {qr : A₁ ⥤ A₃} {pqr : A₀ ⥤ A₃} (P : p ⋙ q ≅ pq) (Q : q ⋙ r ≅ qr) (PQ : pq ⋙ r ≅ pqr)
     (QR : p ⋙ qr ≅ pqr)
-    (h : isoWhiskerLeft p Q ≪≫ QR = (associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ)
+    (h : isoWhiskerLeft p Q ≪≫ QR = (Functor.associator p q r).symm ≪≫ isoWhiskerRight P r ≪≫ PQ)
     {M : A₁} {N N' : A₀} (η : M ⟶ p.obj N) (L : N ⟶ N') :
     Q.hom.app M ≫ (qr.map η ≫ QR.hom.app N) ≫ pqr.map L =
       r.map (q.map η ≫ P.hom.app N ≫ pq.map L) ≫ PQ.hom.app N' := by
@@ -150,10 +151,11 @@ end CategoryTheory.Functor
 /-! ### The coherence it consumes, at the direct images of Stacks 03LU -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {Z U X Y : AlgebraicSpaces B S hS}
 
 /-- **Stacks 03LU, associativity of the composition comparison for direct images, at a single
@@ -170,7 +172,7 @@ theorem modulePushforwardCompIso_assoc_app (g : Z ⟶ U) (i : U ⟶ X) (f : X �
         (modulePushforwardCompIso B S hS (g ≫ i) f).hom.app N =
       (modulePushforwardCompIso B S hS i f).hom.app ((modulePushforward B S hS g).obj N) ≫
         (modulePushforwardCompIso B S hS g (i ≫ f)).hom.app N :=
-  Functor.cocycle_app_of_iso (modulePushforwardCompIso B S hS g i)
+  CategoryTheory.Functor.cocycle_app_of_iso (modulePushforwardCompIso B S hS g i)
     (modulePushforwardCompIso B S hS i f) (modulePushforwardCompIso B S hS (g ≫ i) f)
     (modulePushforwardCompIso B S hS g (i ≫ f))
     (modulePushforwardCompIso_assoc B S hS g i f) N
@@ -178,3 +180,4 @@ theorem modulePushforwardCompIso_assoc_app (g : Z ⟶ U) (i : U ⟶ X) (f : X �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

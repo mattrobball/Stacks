@@ -72,13 +72,15 @@ is exhibited here.
 * [Stacks Project, Tag 01XT](https://stacks.math.columbia.edu/tag/01XT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace CategoryTheory.Limits
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Paragraph 1 of [Stacks, Tag 0AYW] for a finite family, with [Stacks, Tag 02O6] replaced by a
 family of twists on `X`**: `deg(ℰ) = ∑_{j < N} deg(ℰ|_{Zⱼ})`.
@@ -90,24 +92,24 @@ replaced by the three hypotheses of
 The geometric hypothesis of paragraph 1 is untouched and is still a hypothesis: a finite set `Z`
 of closed points of `X` off which the comparison map `𝒪_X ⟶ g_*𝒪_{X'}` is bijective on stalks. -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective_of_coproduct
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    [IsProper f] {ι : Type v} (T : ι → X.Modules) {Zs : ℕ → Scheme.{u}}
-    (i : ∀ j, Zs j ⟶ X) [∀ j, IsClosedImmersion (i j)]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] {ι : Type v} (T : ι → X.Modules) {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ j, Zs j ⟶ X) [∀ j, AlgebraicGeometry.IsClosedImmersion (i j)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (N : ℕ)
     (Z : Set X) (hZfin : Z.Finite) (hZcl : ∀ x ∈ Z, IsClosed ({x} : Set X))
     (hbij : ∀ x ∉ Z, Function.Bijective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
         (Scheme.Modules.pushforwardUnitSeriesMap i N))))
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (m : ℕ), FiniteDimensional k (cohomologyOverField k f (T a) m))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range N, @curveDegree k _ (Zs j) (i j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i j) E n) :=
   curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective k f i hX E n N Z hZfin hZcl hbij
     (forall_finiteDimensional_cohomologyOverField_of_epi_coproduct k f T hTcoh hTfin hgen)
@@ -128,25 +130,25 @@ transports the finiteness along. `[IsProper f]` is a separate binder and is load
 `[IsProper fY]`, `[IsClosedImmersion j]` and the equation `hj`: without the binder there are
 three `failed to synthesize instance IsProper f` errors. -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective_of_embedding
-    (k : Type u) [Field k] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (fY : Y ⟶ Spec (.of k))
-    [IsProper f] [IsLocallyNoetherian Y] [IsProper fY] {ι : Type v} (T : ι → Y.Modules)
-    (j : X ⟶ Y) [IsClosedImmersion j] (hj : j ≫ fY = f) {Zs : ℕ → Scheme.{u}}
-    (i : ∀ l, Zs l ⟶ X) [∀ l, IsClosedImmersion (i l)]
+    (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (fY : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsProper fY] {ι : Type v} (T : ι → Y.Modules)
+    (j : X ⟶ Y) [AlgebraicGeometry.IsClosedImmersion j] (hj : j ≫ fY = f) {Zs : ℕ → AlgebraicGeometry.Scheme.{u}}
+    (i : ∀ l, Zs l ⟶ X) [∀ l, AlgebraicGeometry.IsClosedImmersion (i l)]
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n] (N : ℕ)
     (Z : Set X) (hZfin : Z.Finite) (hZcl : ∀ x ∈ Z, IsClosed ({x} : Set X))
     (hbij : ∀ x ∉ Z, Function.Bijective (ConcreteCategory.hom
       ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
         (Scheme.Modules.pushforwardUnitSeriesMap i N))))
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (m : ℕ), FiniteDimensional k (cohomologyOverField k fY (T a) m))
-    (hgen : ∀ G : Y.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : Y.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun l => T (d l)) ⟶ G, Epi φ) :
     curveDegree k f hX E n =
       ∑ l ∈ Finset.range N, @curveDegree k _ (Zs l) (i l ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           (i l)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback (i l)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback (i l)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback (i l) E n) :=
   curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective k f i hX E n N Z hZfin hZcl hbij
     (forall_finiteDimensional_cohomologyOverField_of_isClosedImmersion_of_coproduct k fY T j f hj
@@ -162,20 +164,20 @@ statement about an empty family of inputs. It is not a step of paragraph 1, whos
 closures of the complements of the other components. The family hypotheses are *not* discharged
 here and no unconditional witness for them exists in either tree; see the module documentation. -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_id_of_coproduct
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
     {ι : Type v} (T : ι → X.Modules)
     (hX : topologicalKrullDim X ≤ 1)
     (E : X.Modules) (n : ℕ) [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E n]
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (m : ℕ), FiniteDimensional k (cohomologyOverField k f (T a) m))
-    (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (hgen : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
     curveDegree k f hX E n =
       ∑ j ∈ Finset.range 1, @curveDegree k _ ((fun _ : ℕ => X) j)
         ((fun _ : ℕ => 𝟙 X) j ≫ f) _
-        (le_trans (IsClosedImmersion.isClosedEmbedding
+        (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
           ((fun _ : ℕ => 𝟙 X) j)).isInducing.topologicalKrullDim_le hX)
-        ((Scheme.Modules.pullback ((fun _ : ℕ => 𝟙 X) j)).obj E) n
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((fun _ : ℕ => 𝟙 X) j)).obj E) n
         (isFiniteLocallyFreeOfRank_pullback ((fun _ : ℕ => 𝟙 X) j) E n) :=
   curveDegree_eq_sum_pushforwardUnitSeriesMap_of_stalk_bijective_of_coproduct k f T
     (fun _ : ℕ => 𝟙 X) hX E n 1 ∅ Set.finite_empty (by simp)
@@ -195,17 +197,17 @@ and the finiteness of their cohomology is exactly the absent [Stacks, Tag 01XT].
 consistent and holds wherever the conclusion of [Stacks, Tag 02O6] does, and no more than that is
 claimed. -/
 theorem exists_coproduct_family_and_stalk_bijective_of_forall_finiteDimensional
-    (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (h : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    (h : ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ m : ℕ, FiniteDimensional k (cohomologyOverField k f G m)) :
     ∃ (J : Type (u + 1)) (S : J → X.Modules) (Z : Set X),
       Z.Finite ∧ (∀ x ∈ Z, IsClosed ({x} : Set X)) ∧
       (∀ x ∉ Z, Function.Bijective (ConcreteCategory.hom
         ((SheafOfModules.stalkAddCommGroupFunctor X.ringCatSheaf x).map
           (Scheme.Modules.pushforwardUnitSeriesMap (fun _ : ℕ => 𝟙 X) 1)))) ∧
-      (∀ a : J, SheafOfModules.IsCoherent (S a)) ∧
+      (∀ a : J, Root.SheafOfModules.IsCoherent (S a)) ∧
       (∀ (a : J) (m : ℕ), FiniteDimensional k (cohomologyOverField k f (S a) m)) ∧
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
         ∃ (r : ℕ) (d : Fin r → J), ∃ φ : (∐ fun j => S (d j)) ⟶ G, Epi φ := by
   obtain ⟨J, S, hScoh, hSfin, hSgen⟩ := exists_coproduct_family_of_forall_finiteDimensional k f h
   exact ⟨J, S, ∅, Set.finite_empty, by simp,
@@ -215,7 +217,7 @@ theorem exists_coproduct_family_and_stalk_bijective_of_forall_finiteDimensional
 `AlgebraicGeometry.curveDegree`. The topological Krull dimension of a prime spectrum is the ring's
 Krull dimension, which for a field is zero. -/
 theorem topologicalKrullDim_specBase_le_one (k : Type u) [Field k] :
-    topologicalKrullDim (Spec (CommRingCat.of k)) ≤ 1 := by
+    topologicalKrullDim (AlgebraicGeometry.Spec (CommRingCat.of k)) ≤ 1 := by
   change topologicalKrullDim (PrimeSpectrum k) ≤ 1
   rw [PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim, ringKrullDim_eq_zero_of_field]
   decide
@@ -239,29 +241,30 @@ until today the library had none: the only unconditional inhabitants of
 `AlgebraicGeometry.not_isProper_affineSpace` proves is not proper. `ℙ¹_k` closes that gap and is
 still irreducible, so it would not exercise the component content either. -/
 theorem curveDegree_eq_sum_pushforwardUnitSeriesMap_specBase_of_coproduct
-    (k : Type u) [Field k] {ι : Type v} (T : ι → (Spec (CommRingCat.of k)).Modules)
-    (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
+    (k : Type u) [Field k] {ι : Type v} (T : ι → (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules)
+    (hTcoh : ∀ a : ι, Root.SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (m : ℕ), FiniteDimensional k
-      (cohomologyOverField k (𝟙 (Spec (CommRingCat.of k))) (T a) m))
-    (hgen : ∀ G : (Spec (CommRingCat.of k)).Modules, SheafOfModules.IsCoherent G →
+      (cohomologyOverField k (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (T a) m))
+    (hgen : ∀ G : (AlgebraicGeometry.Spec (CommRingCat.of k)).Modules, Root.SheafOfModules.IsCoherent G →
       ∃ (r : ℕ) (d : Fin r → ι), ∃ φ : (∐ fun j => T (d j)) ⟶ G, Epi φ) :
-    curveDegree k (𝟙 (Spec (CommRingCat.of k))) (topologicalKrullDim_specBase_le_one k)
-        (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf) 1 =
+    curveDegree k (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) (topologicalKrullDim_specBase_le_one k)
+        (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf) 1 =
       ∑ j ∈ Finset.range 1,
-        @curveDegree k _ ((fun _ : ℕ => Spec (CommRingCat.of k)) j)
-          ((fun _ : ℕ => 𝟙 (Spec (CommRingCat.of k))) j ≫ 𝟙 (Spec (CommRingCat.of k))) _
-          (le_trans (IsClosedImmersion.isClosedEmbedding
-            ((fun _ : ℕ => 𝟙 (Spec (CommRingCat.of k))) j)).isInducing.topologicalKrullDim_le
+        @curveDegree k _ ((fun _ : ℕ => AlgebraicGeometry.Spec (CommRingCat.of k)) j)
+          ((fun _ : ℕ => 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) j ≫ 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) _
+          (le_trans (AlgebraicGeometry.IsClosedImmersion.isClosedEmbedding
+            ((fun _ : ℕ => 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) j)).isInducing.topologicalKrullDim_le
             (topologicalKrullDim_specBase_le_one k))
-          ((Scheme.Modules.pullback ((fun _ : ℕ => 𝟙 (Spec (CommRingCat.of k))) j)).obj
-            (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf)) 1
+          ((AlgebraicGeometry.Scheme.Modules.pullback ((fun _ : ℕ => 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) j)).obj
+            (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf)) 1
           (isFiniteLocallyFreeOfRank_pullback
-            ((fun _ : ℕ => 𝟙 (Spec (CommRingCat.of k))) j)
-            (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf) 1) :=
-  curveDegree_eq_sum_pushforwardUnitSeriesMap_id_of_coproduct k (𝟙 (Spec (CommRingCat.of k))) T
+            ((fun _ : ℕ => 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) j)
+            (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf) 1) :=
+  curveDegree_eq_sum_pushforwardUnitSeriesMap_id_of_coproduct k (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of k))) T
     (topologicalKrullDim_specBase_le_one k)
-    (SheafOfModules.unit (Spec (CommRingCat.of k)).ringCatSheaf) 1 hTcoh hTfin hgen
+    (SheafOfModules.unit (AlgebraicGeometry.Spec (CommRingCat.of k)).ringCatSheaf) 1 hTcoh hTfin hgen
 
 end AlgebraicGeometry
 
 end
+end Stacks

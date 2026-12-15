@@ -71,7 +71,7 @@ single piece and no degree transport.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite SheafOfModules
+open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 universe u
 
 namespace Stacks.SymmetricAlgebra
@@ -84,35 +84,35 @@ power of `F` is the degree-`n` symmetric power of `g^*F`, both taken in
 `SheafOfModules.sheafifiedSymmetricAlgebra`. -/
 noncomputable def pullbackSheafifiedPieceIso (n : ℤ) :
     (Scheme.Modules.pullback g).obj
-        ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F).piece n) ≅
-      (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
+        ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F).piece n) ≅
+      (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
         ((Scheme.Modules.pullback g).obj F)).piece n :=
   Stacks.RingedSpace.pullbackSymmetricPieceIso g.toLRSHom.toShHom
-    (isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)
-    (isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
+    (SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)
+    (SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
       ((Scheme.Modules.pullback g).obj F)) n
 
 /-- The isomorphism carries the pulled-back degree-one generator of `Sym(F)` to the degree-one
 generator of `Sym(g^*F)`. -/
 theorem pullbackSheafifiedPieceIso_generator :
     Stacks.RingedSpace.pullbackGen g.toLRSHom.toShHom
-        (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)
-        (sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥Y) F) ≫
+        (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)
+        (SheafOfModules.sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥Y) F) ≫
       (pullbackSheafifiedPieceIso g F 1).hom =
-      sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥X)
+      SheafOfModules.sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥X)
         ((Scheme.Modules.pullback g).obj F) :=
   Stacks.RingedSpace.pullbackSymmetricPieceIso_generator _ _ _
 
 /-- The isomorphism is multiplicative on homogeneous local sections. -/
 theorem pullbackSheafifiedPieceIso_mul (i j : ℤ) (U : (Opens ↥X)ᵒᵖ)
     (x : ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj
-      ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F).piece i)).val.obj U)
+      ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F).piece i)).val.obj U)
     (y : ((Stacks.RingedSpace.pullbackFunctor g.toLRSHom.toShHom).obj
-      ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F).piece j)).val.obj U) :
+      ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F).piece j)).val.obj U) :
     (pullbackSheafifiedPieceIso g F (i + j)).hom.val.app U
         (((Stacks.RingedSpace.pullbackGradedAlgebra g.toLRSHom.toShHom
-          (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)).mul i j).app U x y) =
-      ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
+          (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)).mul i j).app U x y) =
+      ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
           ((Scheme.Modules.pullback g).obj F)).mul i j).app U
         ((pullbackSheafifiedPieceIso g F i).hom.val.app U x)
         ((pullbackSheafifiedPieceIso g F j).hom.val.app U y) :=
@@ -122,8 +122,8 @@ theorem pullbackSheafifiedPieceIso_mul (i j : ℤ) (U : (Opens ↥X)ᵒᵖ)
 theorem pullbackSheafifiedPieceIso_one (U : (Opens ↥X)ᵒᵖ) :
     (pullbackSheafifiedPieceIso g F 0).hom.val.app U
         ((Stacks.RingedSpace.pullbackGradedAlgebra g.toLRSHom.toShHom
-          (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)).one.eval U) =
-      (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
+          (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) F)).one.eval U) =
+      (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X)
         ((Scheme.Modules.pullback g).obj F)).one.eval U :=
   Stacks.RingedSpace.pullbackSymmetricPieceIso_one _ _ _ U
 
@@ -136,22 +136,22 @@ powers. The universal property transports along `hE` by
 noncomputable def pullbackSheafifiedPieceIsoOfIso (E : Y.Modules) (E' : X.Modules)
     (hE : E' ≅ (Scheme.Modules.pullback g).obj E) (n : ℤ) :
     (Scheme.Modules.pullback g).obj
-        ((sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) E).piece n) ≅
-      (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) E').piece n :=
+        ((SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) E).piece n) ≅
+      (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) E').piece n :=
   Stacks.RingedSpace.pullbackSymmetricPieceIso g.toLRSHom.toShHom
-    (isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) E)
-    (GradedAlgebra.isSymmetricAlgebra_ofIso hE.symm
-      (isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) E')) n
+    (SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) E)
+    (SheafOfModules.GradedAlgebra.isSymmetricAlgebra_ofIso hE.symm
+      (SheafOfModules.isSymmetricAlgebra_sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥X) E')) n
 
 /-- The generator compatibility of `pullbackSheafifiedPieceIsoOfIso`: in degree one the
 comparison is the given isomorphism `hE` followed by the degree-one generator of `Sym(E')`. -/
 theorem pullbackSheafifiedPieceIsoOfIso_generator (E : Y.Modules) (E' : X.Modules)
     (hE : E' ≅ (Scheme.Modules.pullback g).obj E) :
     Stacks.RingedSpace.pullbackGen g.toLRSHom.toShHom
-        (sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) E)
-        (sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥Y) E) ≫
+        (SheafOfModules.sheafifiedSymmetricAlgebra (Opens.grothendieckTopology ↥Y) E)
+        (SheafOfModules.sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥Y) E) ≫
       (pullbackSheafifiedPieceIsoOfIso g E E' hE 1).hom =
-      hE.inv ≫ sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥X) E' :=
+      hE.inv ≫ SheafOfModules.sheafifiedSymmetricGenerator (Opens.grothendieckTopology ↥X) E' :=
   Stacks.RingedSpace.pullbackSymmetricPieceIso_generator _ _ _
 
 end Stacks.SymmetricAlgebra

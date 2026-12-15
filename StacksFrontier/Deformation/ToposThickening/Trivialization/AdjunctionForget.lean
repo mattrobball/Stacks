@@ -208,7 +208,7 @@ open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe v u w v' u' w'
 
-variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
+variable {X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w}} {Y : Stacks.AlgebraicGeometry.RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -218,7 +218,7 @@ variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
 documentation of `StacksFrontier/Algebra/Category/ModuleCat/Sheaf/RingedToposHom.lean`. On
 underlying sheaves of sets, the inverse-image form `f⁻¹O_D ⟶ O_C` of the structure map of a morphism
 of ringed topoi is the adjunct, under `f⁻¹ ⊣ f_*` for sheaves of sets, of the direct-image form. -/
-lemma fSharpInverseImage_forget (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     X.forgetRing.map f.fSharpInverseImage =
       f.toToposHom.inverseImage.map (Y.forgetRing.map f.fSharp) ≫
         f.toToposHom.adj.counit.app (X.forgetRing.obj X.O) := by
@@ -234,11 +234,11 @@ lemma fSharpInverseImage_forget (f : RingedToposHom X Y) :
 
 /-- The same statement with the adjunct written through the hom-set bijection of
 `f⁻¹ ⊣ f_*`. -/
-lemma fSharpInverseImage_forget_homEquiv (f : RingedToposHom X Y) :
+lemma _root_.Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget_homEquiv (f : Stacks.AlgebraicGeometry.RingedToposHom X Y) :
     X.forgetRing.map f.fSharpInverseImage =
       (f.toToposHom.adj.homEquiv (Y.forgetRing.obj Y.O) (X.forgetRing.obj X.O)).symm
         (Y.forgetRing.map f.fSharp) :=
-  (fSharpInverseImage_forget f).trans
+  (Stacks.AlgebraicGeometry.RingedToposHom.fSharpInverseImage_forget f).trans
     (f.toToposHom.adj.homEquiv_counit (Y.forgetRing.obj Y.O) (X.forgetRing.obj X.O)
       (Y.forgetRing.map f.fSharp)).symm
 

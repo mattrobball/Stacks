@@ -44,9 +44,10 @@ along the universal comparison of two localizations at the quasi-isomorphisms.
 * [Stacks Project, Tag 08EE](https://stacks.math.columbia.edu/tag/08EE)
 -/
 
+namespace Stacks
 public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -54,8 +55,8 @@ namespace AlgebraicGeometry
 
 universe u d v w z
 
-open StacksDraft.PseudoCoherence CategoryTheory.Pretriangulated
-open scoped ZeroObject TensorProduct
+open StacksDraft.PseudoCoherence _root_.CategoryTheory.Pretriangulated
+open scoped ZeroObject _root_.TensorProduct
 
 namespace PseudoCoherentOpenLift
 
@@ -545,12 +546,12 @@ private lemma exists_next_local_approximation
         ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) n).obj T.obj₁)) := by
     let G := localizationAwayFunctorAux (f k)
     have hpc : IsPseudoCoherentFrom (G.obj T.obj₁) n := by
-      have ht := _root_.PseudoCoherence.isPseudoCoherent_of_distinguished_three (n - 1)
+      have ht := PseudoCoherence.isPseudoCoherent_of_distinguished_three (n - 1)
         (G.mapTriangle.obj T) (G.map_distinguished T hT)
         (localizationAway_isPseudoCoherentFrom_of_boundedFiniteFree (f k) E hE (n - 1 + 1))
         (hlocal k (n - 1))
       rwa [sub_add_cancel] at ht
-    have := _root_.PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
+    have := PseudoCoherence.finite_homology_of_isPseudoCoherentFrom
       (G.obj T.obj₁) n hpc ((DerivedCategory.isLE_iff _ n).mp (hCn k))
     exact Module.Finite.equiv (localizationAwayHomologyIso (f k) T.obj₁ n).toLinearEquiv
   obtain ⟨P, hP, hPge, hPle, g, hgiso, hgepi⟩ :=
@@ -599,7 +600,7 @@ private lemma exists_next_local_approximation
   · intro k i hi
     rw [hQβ]
     let G := localizationAwayFunctorAux (f k)
-    apply _root_.PseudoCoherence.isIso_homology_of_triangleMorphism
+    apply PseudoCoherence.isIso_homology_of_triangleMorphism
       (G.map_distinguished S hS) (G.map_distinguished T hT) (G.mapTriangle.map φ) i
     · change Epi ((DerivedCategory.homologyFunctor _ i).map (G.map g))
       rcases (show n ≤ i by omega).eq_or_lt with rfl | h
@@ -614,7 +615,7 @@ private lemma exists_next_local_approximation
   · intro k
     rw [hQβ]
     let G := localizationAwayFunctorAux (f k)
-    apply _root_.PseudoCoherence.epi_homology_of_triangleMorphism
+    apply PseudoCoherence.epi_homology_of_triangleMorphism
       (G.map_distinguished S hS) (G.map_distinguished T hT) (G.mapTriangle.map φ) (n - 1)
     · change Epi ((DerivedCategory.homologyFunctor _ (n - 1)).map (G.map (𝟙 _)))
       infer_instance
@@ -1255,3 +1256,4 @@ theorem exists_boundedAbove_finiteFree_lift
 end AlgebraicGeometry
 
 end
+end Stacks

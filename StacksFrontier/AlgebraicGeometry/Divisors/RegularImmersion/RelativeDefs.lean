@@ -33,6 +33,7 @@ parts are therefore stated in different files.
 * [Stacks Project, Tag 063J](https://stacks.math.columbia.edu/tag/063J)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -41,15 +42,17 @@ open Stacks.AlgebraicGeometry.RegularIdealSheaf
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Part (2) of Stacks tag 063S.**  An immersion into a scheme over a base is a *relative
 `H₁`-regular immersion* when the immersed scheme is flat over the base and the immersion is
 `H₁`-regular. -/
 @[stacks 063S "part (2): relative H₁-regular immersion"]
-abbrev IsRelativeH1RegularImmersion {Z X S : Scheme.{u}}
-    (f : X ⟶ S) (i : Z ⟶ X) [IsImmersion i] : Prop :=
-  Flat (i ≫ f) ∧ IsH1RegularImmersion i
+abbrev IsRelativeH1RegularImmersion {Z X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (i : Z ⟶ X) [AlgebraicGeometry.IsImmersion i] : Prop :=
+  AlgebraicGeometry.Flat (i ≫ f) ∧ IsH1RegularImmersion i
 
 end AlgebraicGeometry
 
 end
+end Stacks

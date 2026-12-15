@@ -51,12 +51,13 @@ injectives.  That comparison is a separate piece of work and is not done here.
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 attribute [local instance] HasDerivedCategory.standard
@@ -66,8 +67,9 @@ attribute [local instance] Stacks.Cohomology.AcyclicCover.evaluation_additive
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Stacks 08F6 with its carried hypothesis moved to the abelian-sheaf level.**
@@ -86,12 +88,12 @@ still carried, as it is there. -/
 theorem isIso_of_isDerivedLimit_truncGETower_of_isZero_H'
     [HasExt.{u + 1} (Sheaf (smallEtaleRingedSite B S hS F hF).J AddCommGrpCat.{u})]
     (E : DerivedCategory (Modules.{u, u} B S hS F hF))
-    (hE : ∀ q : ℤ, ((DerivedCategory.homologyFunctor
-      (Modules.{u, u} B S hS F hF) q).obj E).IsQuasicoherentOnSite)
-    (hcover : (smallEtaleRingedSite B S hS F hF).J.HasEnoughObjects
-      (IsAffineChart B S hS F))
+    (hE : ∀ q : ℤ, (SheafOfModules.IsQuasicoherentOnSite ((DerivedCategory.homologyFunctor
+      (Modules.{u, u} B S hS F hF) q).obj E)))
+    (hcover : (CategoryTheory.GrothendieckTopology.HasEnoughObjects (smallEtaleRingedSite B S hS F hF).J
+      (IsAffineChart B S hS F)))
     (hab : ∀ U : SmallEtale B S hS F, IsAffineChart B S hS F U →
-      ∀ M : Modules.{u, u} B S hS F hF, M.IsQuasicoherentOnSite → ∀ p : ℕ, 0 < p →
+      ∀ M : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite M) → ∀ p : ℕ, 0 < p →
         IsZero (Sheaf.H'.{u + 1} ((SheafOfModules.toSheaf.{u}
           (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M) p U))
     [HasProduct fun n : ℕ ↦ (Stacks.DerivedLimit.truncGETower
@@ -122,3 +124,4 @@ theorem isIso_of_isDerivedLimit_truncGETower_of_isZero_H'
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

@@ -50,11 +50,12 @@ because `A → B_g` factors through `A_g`, which is Stacks 00SS (3).
 * [Stacks Project, Tag 02M9](https://stacks.math.columbia.edu/tag/02M9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 /-- **A finite syntomic algebra becomes a relative global complete intersection after inverting
 one element of the base.** For `B` finite syntomic over `A` and `p` a prime of `A` there is
@@ -75,7 +76,7 @@ theorem Algebra.exists_notMem_isRelativeGlobalCompleteIntersection_away_of_finit
     (NaiveCotangent.hasTorAmplitude_tfae_syntomic A B (Algebra.Syntomic A B) (by simp)
       (RingHom.IsLocalCompleteIntersection (algebraMap A B)) (by simp)).mp
       ‹Algebra.Syntomic A B›
-  obtain ⟨hfin, hproj⟩ := P.cotangent_finite_projective_of_isLocalCompleteIntersection hlci
+  obtain ⟨hfin, hproj⟩ := (Generators.cotangent_finite_projective_of_isLocalCompleteIntersection P hlci)
   have : Module.Finite B P.toExtension.Cotangent := hfin
   have : Module.Projective B P.toExtension.Cotangent := hproj
   obtain ⟨g, hgp, ⟨bM⟩⟩ :=
@@ -94,7 +95,7 @@ theorem Algebra.exists_notMem_isRelativeGlobalCompleteIntersection_away_of_finit
   obtain ⟨P', -, -, -⟩ := Algebra.Generators.exists_presentation_of_basis_cotangent
     ((Algebra.Generators.localizationAway (Localization.Away (algebraMap A B g))
       (algebraMap A B g)).comp P) b₀
-  have hP' : P'.IsRelativeGlobalCompleteIntersection := by
+  have hP' : (Presentation.IsRelativeGlobalCompleteIntersection P') := by
     refine ⟨fun q _ hnt => ?_⟩
     have := hnt
     rw [Algebra.QuasiFinite.ringKrullDim_fiber_eq_zero q]
@@ -125,3 +126,4 @@ theorem Algebra.exists_notMem_forall_isRelativeGlobalCompleteIntersection_of_fin
   exact Algebra.IsRelativeGlobalCompleteIntersection.localization_base (Submonoid.powers g)
 
 end
+end Stacks

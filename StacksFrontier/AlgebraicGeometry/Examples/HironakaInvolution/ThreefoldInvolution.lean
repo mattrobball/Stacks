@@ -44,7 +44,7 @@ morphism to the base agree as soon as the centre pulls back to an effective Cart
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open AlgebraicGeometry.TwoStepTower Stacks.Examples.HironakaConicIdealSheaf
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower Stacks.Examples.HironakaConicIdealSheaf
 open Stacks.Examples.HironakaThreefold
 
 universe u
@@ -60,22 +60,22 @@ section General
 `g ≫ p = h ≫ p` and `g` flat are equal: the centre `K` pulls back along `g` to a flat pullback of
 the exceptional divisor, hence to an effective Cartier divisor. -/
 theorem hom_ext_of_overIso_blowUp {X B Y Z : Scheme.{u}} (K : B.IdealSheafData) (j : B ⟶ Y)
-    [Mono j] {p : X ⟶ Y} (e : Over.mk p ≅ Over.mk (blowUpToBase K ≫ j)) {g h : Z ⟶ X}
+    [Mono j] {p : X ⟶ Y} (e : Over.mk p ≅ Over.mk (AlgebraicGeometry.blowUpToBase K ≫ j)) {g h : Z ⟶ X}
     [hg : Flat g] (hgh : g ≫ p = h ≫ p) : g = h := by
-  have hw : e.hom.left ≫ blowUpToBase K ≫ j = p := by simpa using Over.w e.hom
+  have hw : e.hom.left ≫ AlgebraicGeometry.blowUpToBase K ≫ j = p := by simpa using Over.w e.hom
   have hIso : IsIso e.hom.left := by
     change IsIso ((Over.forget _).map e.hom)
     infer_instance
-  have hb : h ≫ e.hom.left ≫ blowUpToBase K = g ≫ e.hom.left ≫ blowUpToBase K := by
+  have hb : h ≫ e.hom.left ≫ AlgebraicGeometry.blowUpToBase K = g ≫ e.hom.left ≫ AlgebraicGeometry.blowUpToBase K := by
     rw [← cancel_mono j]
     simp only [Category.assoc, hw, hgh]
   have hE : Stacks.Divisors.IsEffectiveCartierDivisor
-      (K.comap (g ≫ e.hom.left ≫ blowUpToBase K)) := by
+      (K.comap (g ≫ e.hom.left ≫ AlgebraicGeometry.blowUpToBase K)) := by
     have hP := Stacks.Divisors.isPullbackDefined_of_flat (g ≫ e.hom.left)
-      (K.comap (blowUpToBase K)) (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal K)
+      (K.comap (AlgebraicGeometry.blowUpToBase K)) (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal K)
     rw [← Category.assoc, Scheme.IdealSheafData.comap_comp]
     exact hP
-  have hgh' := blowUp_hom_ext K _ hE (g ≫ e.hom.left) (h ≫ e.hom.left)
+  have hgh' := AlgebraicGeometry.blowUp_hom_ext K _ hE (g ≫ e.hom.left) (h ≫ e.hom.left)
     (Category.assoc _ _ _) (by rw [Category.assoc, hb])
   exact (cancel_mono e.hom.left).mp hgh'
 
@@ -128,7 +128,7 @@ theorem overlapToChartP_towerAwayP :
 product of the restricted conic ideals. -/
 def overlapBlowUpIso :
     Over.mk ((overlapOpens k).ι ≫ towerAwayQ k ≫ (opensAwayQ k).ι) ≅
-      Over.mk (blowUpToBase ((idealSheafC k).comap (opensAwayPQ k).ι *
+      Over.mk (AlgebraicGeometry.blowUpToBase ((idealSheafC k).comap (opensAwayPQ k).ι *
         (idealSheafD k).comap (opensAwayPQ k).ι) ≫ (opensAwayPQ k).ι) :=
   restrictTowerIso (opensAwayQ k) _ (opensAwayPQ k) (overlapAwayQIso k) (overlapAwayQIso_hom_ι k)
       (idealSheafC k) (idealSheafD k) ≪≫
@@ -289,7 +289,7 @@ theorem overlap_chartIso_compat :
 identification `chartIso` with the chart over `Y - {P}`, and on the chart over `Y - {P}` its
 inverse. -/
 def threefoldInvolution : hironakaThreefold k ⟶ hironakaThreefold k :=
-  Scheme.gluePairDesc ((gluingDatum k).overlap₁).ι (gluingDatum k).overlapι₂
+  AlgebraicGeometry.Scheme.gluePairDesc ((gluingDatum k).overlap₁).ι (gluingDatum k).overlapι₂
     ((chartIso k σ hC hD hP).hom ≫ ιAwayP k) ((chartIso k σ hC hD hP).inv ≫ ιAwayQ k)
     (overlap_chartIso_compat k σ hσσ hC hD hQ hP)
 
@@ -297,19 +297,19 @@ def threefoldInvolution : hironakaThreefold k ⟶ hironakaThreefold k :=
 @[reassoc]
 theorem ιAwayQ_threefoldInvolution :
     ιAwayQ k ≫ threefoldInvolution k σ hσσ hC hD hQ hP = (chartIso k σ hC hD hP).hom ≫ ιAwayP k :=
-  Scheme.gluePairInl_desc ((gluingDatum k).overlap₁).ι (gluingDatum k).overlapι₂ _ _ _
+  AlgebraicGeometry.Scheme.gluePairInl_desc ((gluingDatum k).overlap₁).ι (gluingDatum k).overlapι₂ _ _ _
 
 /-- On the chart over `Y - {P}`, the lift of `σ` is the inverse of `chartIso`. -/
 @[reassoc]
 theorem ιAwayP_threefoldInvolution :
     ιAwayP k ≫ threefoldInvolution k σ hσσ hC hD hQ hP = (chartIso k σ hC hD hP).inv ≫ ιAwayQ k :=
-  Scheme.gluePairInr_desc ((gluingDatum k).overlap₁).ι (gluingDatum k).overlapι₂ _ _ _
+  AlgebraicGeometry.Scheme.gluePairInr_desc ((gluingDatum k).overlap₁).ι (gluingDatum k).overlapι₂ _ _ _
 
 /-- **The lift of `σ` lies over `σ`.** -/
 @[reassoc]
 theorem threefoldInvolution_hironakaMorphism :
     threefoldInvolution k σ hσσ hC hD hQ hP ≫ hironakaMorphism k = hironakaMorphism k ≫ σ := by
-  refine Scheme.gluePair_hom_ext _ _ ?_ ?_
+  refine AlgebraicGeometry.Scheme.gluePair_hom_ext _ _ ?_ ?_
   · change ιAwayQ k ≫ _ = ιAwayQ k ≫ _
     simp only [ιAwayQ_threefoldInvolution_assoc, ιAwayP_hironakaMorphism,
       ιAwayQ_hironakaMorphism_assoc]
@@ -325,7 +325,7 @@ theorem threefoldInvolution_hironakaMorphism :
 @[reassoc]
 theorem threefoldInvolution_comp_self :
     threefoldInvolution k σ hσσ hC hD hQ hP ≫ threefoldInvolution k σ hσσ hC hD hQ hP = 𝟙 _ := by
-  refine Scheme.gluePair_hom_ext _ _ ?_ ?_
+  refine AlgebraicGeometry.Scheme.gluePair_hom_ext _ _ ?_ ?_
   · change ιAwayQ k ≫ _ = ιAwayQ k ≫ _
     simp only [ιAwayQ_threefoldInvolution_assoc, ιAwayP_threefoldInvolution,
       Iso.hom_inv_id_assoc, Category.comp_id]

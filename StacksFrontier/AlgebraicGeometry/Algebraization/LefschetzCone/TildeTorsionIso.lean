@@ -70,9 +70,9 @@ public theorem isIso_restrict_tilde_map_of_isIPowerTorsion_ker {R : CommRingCat.
         IsLocalizedModule.map_mk' _ _ _ _ _ _⟩
     rw [ConcreteCategory.isIso_iff_bijective]
     refine ⟨fun a b hab => hinj ?_, fun z => ?_⟩
-    · exact (tilde.toStalk_map φ x a).symm.trans (hab.trans (tilde.toStalk_map φ x b))
+    · exact (AlgebraicGeometry.tilde.toStalk_map φ x a).symm.trans (hab.trans (AlgebraicGeometry.tilde.toStalk_map φ x b))
     · obtain ⟨m, hm⟩ := hsurj' z
-      exact ⟨m, (tilde.toStalk_map φ x m).trans hm⟩
+      exact ⟨m, (AlgebraicGeometry.tilde.toStalk_map φ x m).trans hm⟩
   exact (NatIso.isIso_map_iff (Scheme.Modules.restrictStalkNatIso U.ι y) (tilde.map φ)).mpr
     hdirect
 

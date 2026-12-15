@@ -75,6 +75,7 @@ triangle and the bound are therefore those of the model, transported along exact
 * [Stacks Project, Tag 0DJJ](https://stacks.math.columbia.edu/tag/0DJJ)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_additive
 attribute [local instance] AlgebraicGeometry.Space.geometricStalkFunctor_preservesFiniteColimits
@@ -97,14 +98,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The derived internal Hom on an algebraic space -/
 
@@ -151,10 +153,10 @@ theorem isGE_smallEtaleDerivedSheafHom_of_isLE_of_isGE
     (((smallEtaleDerivedSheafHom B S hS X).obj (op P)).obj Q).IsGE (n - m) := by
   let Φ := smallEtaleModelModulesEquivalence B S hS X
   rw [smallEtaleDerivedSheafHom_obj_obj]
-  exact Φ.inverse.isGE_mapDerivedCategory_obj _ (n - m)
+  exact (CategoryTheory.Functor.isGE_mapDerivedCategory_obj Φ.inverse _ (n - m)
     (RingedSite.isGE_derivedSheafHom (smallEtaleModelRingedSite B S hS X.obj X.property) _ _ m n
-      (Φ.functor.isLE_mapDerivedCategory_obj P m hP)
-      (Φ.functor.isGE_mapDerivedCategory_obj Q n hQ))
+      ((CategoryTheory.Functor.isLE_mapDerivedCategory_obj Φ.functor P m hP))
+      ((CategoryTheory.Functor.isGE_mapDerivedCategory_obj Φ.functor Q n hQ))))
 
 end SheafHom
 
@@ -413,7 +415,7 @@ theorem relativelyPerfectHomWindow : RelativelyPerfectHomWindow B S hS := by
   obtain ⟨a₀, ha₀⟩ := exists_isGE_pull_of_isPerfectRelativeToCanonical B S hS f
     (isQuasiCompactSpace_of_isFinitePresentation B S hS f.hom Y.property hYqc hfp) hflat hfp.1 E hE
   refine ⟨a₀ - 1, fun {X' Y'} g' f' g hpb {A A'} φ _ _ k hk i hi => ?_⟩
-  obtain ⟨C, ψ, χ, hT⟩ := distinguished_cocone_triangle φ
+  obtain ⟨C, ψ, χ, hT⟩ := Pretriangulated.distinguished_cocone_triangle φ
   have hC : C.IsLE (k - 1) :=
     DerivedCategory.isLE_three_of_homologyMap_mor₁ (Triangle.mk φ ψ χ) hT k
       (fun i hi => hk i hi.le) (@IsIso.epi_of_iso _ _ _ _ _ (hk k le_rfl))
@@ -435,3 +437,4 @@ end Window
 end AlgebraicGeometry.Space
 
 end
+end Stacks

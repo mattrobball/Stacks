@@ -12,6 +12,7 @@ For a localization `f : M →ₗ[R] M'` of `M` at `S`, and a module `N` on which
 
 @[expose] public section
 
+namespace Stacks
 /-- Let `S ⊆ R` be a multiplicative subset and `f : M → M'` a localization of `M` at `S`
 (e.g. `M' = S⁻¹M`). If every element of `S` acts invertibly on `N`, then the canonical
 map `Hom_R(M', N) → Hom_R(M, N)`, `l ↦ l ∘ₗ f`, is bijective; as it is `R`-linear, it is an
@@ -26,5 +27,6 @@ theorem IsLocalizedModule.bijective_comp {R : Type*} [CommSemiring R] (S : Submo
     [AddCommMonoid N] [Module R N] (f : M →ₗ[R] M') [IsLocalizedModule S f]
     (h : ∀ s : S, IsUnit (algebraMap R (Module.End R N) s)) :
     Function.Bijective fun l : M' →ₗ[R] N ↦ l ∘ₗ f := by
-  refine ⟨fun l₁ l₂ e ↦ ?_, fun g ↦ ⟨lift S f g h, lift_comp S f g h⟩⟩
-  rw [← lift_unique S f (l₂ ∘ₗ f) h l₁ e, lift_unique S f (l₂ ∘ₗ f) h l₂ rfl]
+  refine ⟨fun l₁ l₂ e ↦ ?_, fun g ↦ ⟨IsLocalizedModule.lift S f g h, IsLocalizedModule.lift_comp S f g h⟩⟩
+  rw [← IsLocalizedModule.lift_unique S f (l₂ ∘ₗ f) h l₁ e, IsLocalizedModule.lift_unique S f (l₂ ∘ₗ f) h l₂ rfl]
+end Stacks

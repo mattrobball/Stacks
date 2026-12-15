@@ -32,17 +32,19 @@ the slice of all schemes over the scheme of `E`, which preserves finite products
 inclusion of the site into schemes preserves pullbacks. No group law is written down by hand.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Over.cartesianMonoidalCategory
 
-variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
+variable (C : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : C.Contains S)
 
 /-- The forgetful functor from presheaves over the terminal presheaf preserves finite products:
 it is an equivalence. -/
@@ -70,18 +72,18 @@ theorem presheafGrp_X (G : Grp (Over (yoneda.obj (⊤_ (BigFppfOver C S hS))))) 
 
 /-- The restriction of a group object of presheaves on the site over `S` along a morphism
 `f : T ⟶ S` of the site. -/
-noncomputable def relocalizeRestrictGrp {T : Scheme.{u}} {hT : C.Contains T}
+noncomputable def relocalizeRestrictGrp {T : AlgebraicGeometry.Scheme.{u}} {hT : C.Contains T}
     (f : C.obj hT ⟶ C.obj hS) (P : Grp ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u)) :
     Grp ((BigFppfOver C T hT)ᵒᵖ ⥤ Type u) :=
-  letI := Functor.Monoidal.ofChosenFiniteProducts (OverShriek.relocalizeRestrict f)
-  (OverShriek.relocalizeRestrict f).mapGrp.obj P
+  letI := Functor.Monoidal.ofChosenFiniteProducts (CategoryTheory.OverShriek.relocalizeRestrict f)
+  (CategoryTheory.OverShriek.relocalizeRestrict f).mapGrp.obj P
 
 /-- The underlying presheaf of `relocalizeRestrictGrp C S hS f P` is the restriction along `f` of
 the underlying presheaf of `P`. -/
 @[simp]
-theorem relocalizeRestrictGrp_X {T : Scheme.{u}} {hT : C.Contains T}
+theorem relocalizeRestrictGrp_X {T : AlgebraicGeometry.Scheme.{u}} {hT : C.Contains T}
     (f : C.obj hT ⟶ C.obj hS) (P : Grp ((BigFppfOver C S hS)ᵒᵖ ⥤ Type u)) :
-    (relocalizeRestrictGrp C S hS f P).X = (OverShriek.relocalizeRestrict f).obj P.X :=
+    (relocalizeRestrictGrp C S hS f P).X = (CategoryTheory.OverShriek.relocalizeRestrict f).obj P.X :=
   rfl
 
 /-- The inclusion of the slice of the site over an object `E` into the slice of all schemes over
@@ -151,3 +153,4 @@ theorem grpOverOfIso_X (E : BigFppfOver C S hS) (𝒢 : Grp (Over (yoneda.obj E)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

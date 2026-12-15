@@ -176,7 +176,7 @@ forced by Tag 009U's restriction functor, which is stated for `SheafOfModules.{u
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace DirectSum
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (associatedModuleSheaf twistedGlobalSections)
 open Stacks.AlgebraicGeometry.ProjSheafFunctoriality (associatedModuleSheafMap
   associatedModuleSheafMap_id associatedModuleSheafMap_comp)
 open Stacks.AlgebraicGeometry.ProjStalkGlobalSections (degreeZeroToGlobalSections)

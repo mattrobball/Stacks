@@ -47,11 +47,13 @@ to the small étale site by the associated-module functor of Stacks 03DX.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -66,15 +68,15 @@ scheme `V`, the module obtained from its Zariski reading `M|_V` by the associate
 def associatedRestrictToChartSchemeIso (V : BigFppfOver B integerBase hZ)
     (M : Space.Modules.{u, u} B integerBase hZ (yoneda.obj V)
       (isAlgebraicSpace_yoneda B integerBase hZ V))
-    (hM : M.IsQuasicoherentOnSite) :
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     (Space.representedSmallEtaleModuleEquivalence B integerBase hZ V).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B integerBase hZ).obj V) V.left.property).obj
           (Space.restrictToChartScheme B integerBase hZ (yoneda.obj V)
             (isAlgebraicSpace_yoneda B integerBase hZ V) M
             (Space.idEtaleChart B integerBase hZ V))) ≅ M := by
   refine (Space.representedSmallEtaleModuleEquivalence B integerBase hZ V).functor.mapIso
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B integerBase hZ).obj V) V.left.property).mapIso
       (Space.restrictToChartSchemeIsoRestrictModule B integerBase hZ (schemeSpace V) M hM
           (Space.idEtaleChart B integerBase hZ V) ≪≫
@@ -103,8 +105,8 @@ theorem nonempty_modulePullback_iso_unit_of_zariski_iso_unit
     {X : AlgebraicSpaces B integerBase hZ} (ω : Space.Modules.{u, u} B integerBase hZ X.obj
         X.property)
     (V : BigFppfOver B integerBase hZ) (p : yoneda.obj V ⟶ X.obj)
-    (hω : ((Space.modulePullback B integerBase hZ
-      (ObjectProperty.homMk p : schemeSpace V ⟶ X)).obj ω).IsQuasicoherentOnSite)
+    (hω : (SheafOfModules.IsQuasicoherentOnSite ((Space.modulePullback B integerBase hZ
+      (ObjectProperty.homMk p : schemeSpace V ⟶ X)).obj ω)))
     (e : Space.baseChangeModule B integerBase hZ ω V p ≅
       SheafOfModules.unit ((BigFppfOver.toScheme B integerBase hZ).obj V).ringCatSheaf) :
     Nonempty ((Space.modulePullback B integerBase hZ
@@ -114,7 +116,7 @@ theorem nonempty_modulePullback_iso_unit_of_zariski_iso_unit
           (isAlgebraicSpace_yoneda B integerBase hZ V)).O))) :=
   ⟨(associatedRestrictToChartSchemeIso V _ hω).symm ≪≫
     (Space.representedSmallEtaleModuleEquivalence B integerBase hZ V).functor.mapIso
-      ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B integerBase hZ).obj V) V.left.property).mapIso e) ≪≫
     Space.representedAssociatedModuleUnitIso B integerBase hZ V⟩
 
@@ -138,11 +140,11 @@ theorem isIso_of_ne_zero_between_trivial {Z : AlgebraicSpaces B integerBase hZ}
 
 /-- **The global functions of a fibre presentation form a field**: `H⁰(V, 𝒪_V) = κ`. -/
 theorem isField_globalFunctions_yoneda_of_isIso_appTop {R : CommRingCat.{u}} (hR : IsField R)
-    {V : BigFppfOver B integerBase hZ} (φ : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ Spec R)
-    (h : IsIso ((Scheme.ΓSpecIso R).inv ≫ φ.appTop)) :
+    {V : BigFppfOver B integerBase hZ} (φ : (BigFppfOver.toScheme B integerBase hZ).obj V ⟶ AlgebraicGeometry.Spec R)
+    (h : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ φ.appTop)) :
     IsField (Space.globalFunctions B integerBase hZ (yoneda.obj V)) := by
   let e₁ : R ≃+* Γ((BigFppfOver.toScheme B integerBase hZ).obj V, ⊤) :=
-    (asIso ((Scheme.ΓSpecIso R).inv ≫ φ.appTop)).commRingCatIsoToRingEquiv
+    (asIso ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ φ.appTop)).commRingCatIsoToRingEquiv
   let e := (Space.globalFunctionsYonedaRingEquiv B integerBase hZ V).trans e₁.symm
   exact MulEquiv.isField hR e.toMulEquiv
 
@@ -162,8 +164,8 @@ private theorem nonempty_modulePullback_fibre_iso_unit_of_genus_eq_one {X : Curv
     (hq : CurveFamily.IsFibrePresentation B hZ X s v q)
     (hg : genus (CurveFamily.fibreMap B hZ X s v) = 1)
     (htail :
-      letI : Scheme.Over ((BigFppfOver.toScheme B integerBase hZ).obj V)
-          (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+      letI : AlgebraicGeometry.Scheme.Over ((BigFppfOver.toScheme B integerBase hZ).obj V)
+          (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
         ⟨CurveFamily.fibreMap B hZ X s v⟩
       ∀ C : ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData,
         ¬ IsRationalTail (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)
@@ -178,14 +180,14 @@ private theorem nonempty_modulePullback_fibre_iso_unit_of_genus_eq_one {X : Curv
   obtain ⟨hprop, hdim, hH0, hnodal⟩ :=
     C1590Private.fibre_properties_of_isPrestableCurveFamily hX (X.residueFieldPoint s) v q hqP
   let : ((BigFppfOver.toScheme B integerBase hZ).obj V).Over
-      (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+      (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
     ⟨CurveFamily.fibreMap B hZ X _ v⟩
-  have : IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-      Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) := hprop
-  have : IsIso ((Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
+  have : AlgebraicGeometry.IsProper (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
+      AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) := hprop
+  have : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of (((BigFppfOver.toScheme B integerBase hZ).obj
       X.base).residueField s))).inv ≫
         (((BigFppfOver.toScheme B integerBase hZ).obj V) ↘
-        Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField
+        AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField
           s))).appTop) := hH0
   -- `ω|_V ≅ ω_V ≅ 𝒪_V` (Stacks 0E3K)
   have hnodal' : Stacks.Curves.HasAtWorstNodalSingularities
@@ -195,8 +197,8 @@ private theorem nonempty_modulePullback_fibre_iso_unit_of_genus_eq_one {X : Curv
     (k := ((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)
     hdim hnodal' htail hg
   obtain ⟨e₁⟩ := hω _ V v q hq
-  have hqc : ((Space.modulePullback B integerBase hZ
-      (ObjectProperty.homMk q : schemeSpace V ⟶ X.total)).obj ω).IsQuasicoherentOnSite :=
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite ((Space.modulePullback B integerBase hZ
+      (ObjectProperty.homMk q : schemeSpace V ⟶ X.total)).obj ω)) :=
     Space.isQuasicoherentOnSite_modulePullback_of_isInvertible _ ω hωinv
   exact nonempty_modulePullback_iso_unit_of_zariski_iso_unit ω V q hqc (e₁ ≪≫ e₀)
 
@@ -263,8 +265,8 @@ theorem isIso_modulePullback_map_fibre_of_ne_zero {X : CurveFamily B hZ}
     (hq : CurveFamily.IsFibrePresentation B hZ X s v q)
     (hg : genus (CurveFamily.fibreMap B hZ X s v) = 1)
     (htail :
-      letI : Scheme.Over ((BigFppfOver.toScheme B integerBase hZ).obj V)
-          (Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
+      letI : AlgebraicGeometry.Scheme.Over ((BigFppfOver.toScheme B integerBase hZ).obj V)
+          (AlgebraicGeometry.Spec (.of (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s))) :=
         ⟨CurveFamily.fibreMap B hZ X s v⟩
       ∀ C : ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData,
         ¬ IsRationalTail (((BigFppfOver.toScheme B integerBase hZ).obj X.base).residueField s)
@@ -314,3 +316,4 @@ theorem isIso_modulePullback_map_fibre_of_ne_zero {X : CurveFamily B hZ}
 end C1764Prereq
 
 end AlgebraicGeometry
+end Stacks

@@ -38,15 +38,17 @@ it is checked objectwise by `CategoryTheory.isPullback_of_existsUnique_app`.
 * [Stacks Project, Tag 07VZ](https://stacks.math.columbia.edu/tag/07VZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B₀ : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B₀.Contains S)
+variable (B₀ : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B₀.Contains S)
   {A B C D E F : (BigFppfOver B₀ S hS)ᵒᵖ ⥤ Type u}
   {aC : A ⟶ C} {aB : A ⟶ B} {cD : C ⟶ D} {bD : B ⟶ D}
   {cE : C ⟶ E} {dF : D ⟶ F} {eF : E ⟶ F}
@@ -167,7 +169,7 @@ theorem isPullback_right_of_isPullback_of_surjective_etale
     isLocallySurjective_of_surjective_flat_locallyOfFinitePresentation B₀ S hS hB hD bD hsurj
       (isFlat_of_isEtale B₀ S hS hetale)
       (isLocallyOfFinitePresentation_of_isEtale B₀ S hS hetale)
-  refine isPullback_of_existsUnique_app hcomm fun V e d hed => ?_
+  refine CategoryTheory.isPullback_of_existsUnique_app hcomm fun V e d hed => ?_
   obtain ⟨T⟩ := V
   obtain ⟨c, hc₁, hc₂⟩ :=
     exists_section_of_isPullback_of_isLocallySurjective B₀ S hS hC hD hE hleft houter hloc T e d
@@ -179,3 +181,4 @@ theorem isPullback_right_of_isPullback_of_surjective_etale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

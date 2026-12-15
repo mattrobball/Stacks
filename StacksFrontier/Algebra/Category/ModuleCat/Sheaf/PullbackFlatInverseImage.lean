@@ -121,7 +121,7 @@ morphisms are equal by proof irrelevance and `exact` crosses between them.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Sheaf
-open AlgebraicGeometry
+open _root_.Stacks.AlgebraicGeometry
 
 universe v u w v' u' w'
 

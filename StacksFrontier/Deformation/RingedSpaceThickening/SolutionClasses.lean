@@ -53,9 +53,10 @@ the obstruction data `SolutionObstruction` of `SolutionTorsor.lean`.
 * [Stacks Project, Tag 0GPZ](https://stacks.math.columbia.edu/tag/0GPZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -118,7 +119,7 @@ variable (t ht f G c) in
 /-- **The set of isomorphism classes of solutions** of the deformation problem of
 **Stacks 08U7**. -/
 abbrev SolutionClasses : Type _ :=
-  Quotient (isomorphicSetoid (t := t) (ht := ht) (f := f) (G := G) (c := c))
+  _root_.Quotient (isomorphicSetoid (t := t) (ht := ht) (f := f) (G := G) (c := c))
 
 /-! ### The difference class and the action -/
 
@@ -238,3 +239,4 @@ theorem vadd_mk [Nonempty (DeformationSolution t ht f G c)]
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

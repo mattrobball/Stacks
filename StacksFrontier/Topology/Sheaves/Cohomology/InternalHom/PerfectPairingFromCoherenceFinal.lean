@@ -81,25 +81,25 @@ and `Stacks.SheafOfModules.derivedSheafHomCounit_unit_law_monoidal'`. -/
 def exactPairingDerivedDualOfCoherence
     (K : DerivedCategory (StructureSheafModules Rc)) (hK : (ringedSite Rc).IsPerfect K)
     (cur : ((derivedSheafHom Rc).obj (op (((derivedSheafHom Rc).obj (op K)).obj
-            (RingedSite.derivedStructureSheaf (ringedSite Rc))))).obj
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))))).obj
           (((derivedSheafHom Rc).obj (op K)).obj K) ≅
         ((derivedSheafHom Rc).obj
           (op (((derivedTensor Rc).obj (((derivedSheafHom Rc).obj (op K)).obj
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K))).obj K)
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K))).obj K)
     (hcmp : derivedSheafHomTensorEquiv Rc
           (((derivedSheafHom Rc).obj
-            (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
+            (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj K)
           (((derivedSheafHom Rc).obj (op K)).obj
-            (RingedSite.derivedStructureSheaf (ringedSite Rc)))
+            (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))
           (((derivedSheafHom Rc).obj (op K)).obj K)
           (((derivedSheafHom Rc).map
               (derivedSheafHomCounit Rc K
-                (RingedSite.derivedStructureSheaf (ringedSite Rc))).op).app K ≫ cur.inv) =
+                (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).op).app K ≫ cur.inv) =
         derivedSheafHomComposition Rc K
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) K)
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) K)
     (hcoh : derivedCurryCounitSourceCoherence Rc
       (((derivedSheafHom Rc).obj (op K)).obj
-        (RingedSite.derivedStructureSheaf (ringedSite Rc))) K K cur.hom) :
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) K K cur.hom) :
     letI := derivedMonoidalStructure Rc
     ExactPairing K (derivedDual Rc K) := by
   letI := derivedMonoidalStructure Rc

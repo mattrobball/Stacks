@@ -150,8 +150,8 @@ theorem isIso_tensorPowerTransition {Y : Scheme.{u}} (G : Y.Modules) (t : G.sect
 
 section Trivialization
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-  [F.IsCoherent] (s : F.sections)
+variable (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+  [(Root.SheafOfModules.IsCoherent F)] (s : F.sections)
 
 /-- **A global section trivializes a coherent module over the open locus of [Stacks, Tag 0EBN]
 where it trivializes the stalks.**  At a point `y` of `U` the stalk map is invertible by the very
@@ -252,8 +252,8 @@ end TensorCocone
 
 section Cocone
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
-  [F.IsCoherent] (s : F.sections)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsLocallyNoetherian X] [IsNormal X] (F : X.Modules)
+  [(Root.SheafOfModules.IsCoherent F)] (s : F.sections)
   [Nonempty (AlgebraicGeometry.sectionIsomorphismOpen X F s).toScheme]
 
 /-- **`ℱ^{[n]}|_U ≅ 𝒪_U`**: the comparison of the system of [Stacks, Tag 0EBN] with the

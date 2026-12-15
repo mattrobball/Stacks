@@ -124,26 +124,26 @@ is not discharged here; for a proper `f` it is discharged in
 with no hypothesis on the tower. -/
 public theorem exists_iso_cohomology_limit_adicQuotients_of_isMittagLeffler
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    {X : Scheme.{u}} [IsNoetherian X] (f : X ⟶ Spec (.of A))
-    (F : X.Modules) [F.IsCoherent]
+    {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (f : X ⟶ Spec (.of A))
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hfinite : ∀ p : ℤ, Module.Finite A
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-        ((derivedGlobalSectionsOver f).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj F))))
     (p : ℤ)
     (hML : IsMittagLefflerCategorical
       ((adicQuotientSystem (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-          DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f) ⋙
+          DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
         DerivedCategory.homologyFunctor (ModuleCat.{u} A) (p - 1))) :
     Nonempty
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).obj
-          ((derivedGlobalSectionsOver f).obj
+          ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
             ((DerivedCategory.singleFunctor X.Modules 0).obj
               (limit (adicQuotientSystem
                 (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F)))) ≅
         limit ((adicQuotientSystem
               (Stacks.Cohomology.FormalFunctions.baseIdealSheaf A I f) F ⋙
-            DerivedCategory.singleFunctor X.Modules 0 ⋙ derivedGlobalSectionsOver f) ⋙
+            DerivedCategory.singleFunctor X.Modules 0 ⋙ AlgebraicGeometry.derivedGlobalSectionsOver f) ⋙
           DerivedCategory.homologyFunctor (ModuleCat.{u} A) p)) := by
   obtain ⟨⟨i, q, w, hs⟩, -⟩ :=
     exists_shortExact_cohomology_limit_adicQuotients A I f F hfinite p

@@ -43,18 +43,20 @@ termwise, and hence as a complex, in the image of `ι`. The calculus of fraction
 * [Stacks Project, Tag 0GYY](https://stacks.math.columbia.edu/tag/0GYY)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- `ι`, read over the spaces-étale ringed topos, is full. -/
 theorem toSpacesEtaleRingedToposModules_full (X : AlgebraicSpaces B S hS) :
@@ -107,7 +109,7 @@ theorem hasResolutionsOfEssImageHomology_toSpacesEtaleRingedToposModules
     (X : AlgebraicSpaces B S hS) :
     haveI := preservesFiniteLimits_toSpacesEtaleModules B S hS X
     haveI := preservesFiniteColimits_toSpacesEtaleModules B S hS X
-    (toSpacesEtaleRingedToposModules B S hS X).HasResolutionsOfEssImageHomology := by
+    (CategoryTheory.Functor.HasResolutionsOfEssImageHomology (toSpacesEtaleRingedToposModules B S hS X)) := by
   intro M hM
   obtain ⟨M', i, hi, hM'⟩ := spacesEtaleSmallQuasiIsoSubcomplex B S hS X M
     (fun n ↦ ((toSpacesEtaleModules_full_faithful_essImage B S hS X).2.2 _).1 (hM n))
@@ -119,13 +121,13 @@ theorem hasResolutionsOfEssImageHomology_toSpacesEtaleRingedToposModules
 /-- **`Φ_X` is full** on the unbounded derived category. -/
 theorem smallEtaleSpacesEtaleDerivedFunctor_full (X : AlgebraicSpaces B S hS) :
     (smallEtaleSpacesEtaleDerivedFunctor B S hS X).Full := by
-  exact Functor.mapDerivedCategory_full_of_resolutions
+  exact CategoryTheory.Functor.mapDerivedCategory_full_of_resolutions
     (hasResolutionsOfEssImageHomology_toSpacesEtaleRingedToposModules B S hS X)
 
 /-- **`Φ_X` is faithful** on the unbounded derived category. -/
 theorem smallEtaleSpacesEtaleDerivedFunctor_faithful (X : AlgebraicSpaces B S hS) :
     (smallEtaleSpacesEtaleDerivedFunctor B S hS X).Faithful := by
-  exact Functor.mapDerivedCategory_faithful_of_resolutions
+  exact CategoryTheory.Functor.mapDerivedCategory_faithful_of_resolutions
     (hasResolutionsOfEssImageHomology_toSpacesEtaleRingedToposModules B S hS X)
 
 /-- **`Φ_X` is bijective on morphisms** between complexes with quasi-coherent cohomology: the
@@ -151,7 +153,7 @@ theorem exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso (X : AlgebraicSpaces 
         n).obj L).val.obj V)) :
     ∃ K : derivedModules B S hS X,
       Nonempty ((smallEtaleSpacesEtaleDerivedFunctor B S hS X).obj K ≅ L) := by
-  obtain ⟨N, ⟨e⟩⟩ := Functor.exists_mapDerivedCategory_obj_iso_of_resolutions
+  obtain ⟨N, ⟨e⟩⟩ := CategoryTheory.Functor.exists_mapDerivedCategory_obj_iso_of_resolutions
     (hasResolutionsOfEssImageHomology_toSpacesEtaleRingedToposModules B S hS X) L
     (fun n ↦ ((toSpacesEtaleModules_full_faithful_essImage B S hS X).2.2 _).2 (hL n))
   exact ⟨DerivedCategory.Q.obj N, ⟨e⟩⟩
@@ -171,10 +173,10 @@ theorem exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso_of_quasicoherent
   refine ⟨K, ?_, ⟨e⟩⟩
   intro n
   have h := hQ n
-  have e' := ((toSpacesEtaleRingedToposModules B S hS X).mapDerivedCategoryHomologyIso n).app K
-  have : ((toSpacesEtaleModules B S hS X).obj
+  have e' := ((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (toSpacesEtaleRingedToposModules B S hS X) n)).app K
+  have : (SheafOfModules.IsQuasicoherentOnSite ((toSpacesEtaleModules B S hS X).obj
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) n).obj
-        K)).IsQuasicoherentOnSite :=
+        K))) :=
     (SheafOfModules.isQuasicoherentOnSite _).prop_of_iso
       (((DerivedCategory.homologyFunctor _ n).mapIso e).symm ≪≫ e') h
   exact isQuasicoherentOnSite_of_toSpacesEtaleModules B S hS X _
@@ -182,3 +184,4 @@ theorem exists_smallEtaleSpacesEtaleDerivedFunctor_obj_iso_of_quasicoherent
 end AlgebraicGeometry.Space
 
 end
+end Stacks

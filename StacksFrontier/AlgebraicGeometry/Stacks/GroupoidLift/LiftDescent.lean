@@ -19,19 +19,21 @@ a chart point `ū` (`c : ξ ū ⟶ x̄`) at which the arrows have a formally ét
   corrected to an exact cocycle by the second-order step before it descends.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
-open CategoryTheory Opposite Limits
+open scoped _root_.TensorProduct
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} {a : schemeFibredCategory B S hS U₀ ⟶ 𝒳}
   {P : SmallAlg (ringOf B S hS T') B.cutoff} {ι : specOver P ⟶ U₀}
 
@@ -47,7 +49,7 @@ object `x'` over `Spec A'` with a morphism `φ : x̄ ⟶ x'` over `Spec (A' ⧸ 
 `x̄`) and a morphism `ζ : ξ u ⟶ x'` over `Spec C' ⟶ Spec A'` through which `c ≫ φ` factors: the
 pullback of the lift `x'` to `C'` is the lift `ξ u`. -/
 theorem exists_lift_of_chartLift
-    (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+    (h𝒳 : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     [Module.FaithfullyFlat (ringOf B S hS T') C'] [Algebra.FinitePresentation (ringOf B S hS T') C']
     [Module.FinitePresentation P.obj Ω[P.obj⁄ringOf B S hS T']]
     {Q : Type u} [CommRing Q] [Algebra (ringOf B S hS T') Q]
@@ -106,7 +108,7 @@ section Canonical
 variable {hA} {hC} (u : P.obj →ₐ[ringOf B S hS T'] (descNerve T' hC 0).obj) {x' : 𝒳.val.obj}
   (ζ : ξ a ι u ⟶ x') [hζ : 𝒳.val.p.IsHomLift (specOverMap (baseMap B.aleph0_lt_cutoff hC hA)) ζ]
 
-omit [IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
+omit [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')] in
 /-- Any two morphisms from the base algebra `A'` to an `A'`-algebra `N` are equal. -/
 theorem baseAlg_hom_ext {N : SmallAlg (ringOf B S hS T') B.cutoff}
     (k k' : baseAlg (κ := B.cutoff) hA ⟶ N) : k = k' :=
@@ -259,7 +261,7 @@ Over an fppf covering `Spec N' ⟶ Spec N` with double overlap `Spec N₂`, if `
 `Spec f` has its two pullbacks intertwined by an arrow `ρ`, two morphisms `xb ⟶ x'` over the
 same `k` that agree after `c` are equal. This is the uniqueness half of
 `AlgebraicGeometry.Stack.GroupoidLift.StackChart.exists_hom_of_chart`. -/
-theorem hom_ext_of_chart (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver.topology B S hS))
+theorem hom_ext_of_chart (h𝒳 : (CategoryTheory.Functor.IsStackInGroupoids.{w} 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hpb : IsPullback (specOverMap i₁) (specOverMap i₂) (specOverMap f) (specOverMap f))
     (hcov : Sieve.ofArrows (fun _ : PUnit.{w + 1} ↦ specOver N') (fun _ ↦ specOverMap f) ∈
       BigFppfOver.topology B S hS (specOver N))
@@ -273,7 +275,7 @@ theorem hom_ext_of_chart (h𝒳 : 𝒳.val.p.IsStackInGroupoids.{w} (BigFppfOver
     (hφ₁ : 𝒳.val.p.IsHomLift k φ₁) (hφ₂ : 𝒳.val.p.IsHomLift k φ₂) (h : c ≫ φ₁ = c ≫ φ₂) :
     φ₁ = φ₂ := by
   have hp := 𝒳.isFiberedInGroupoids
-  let y := Functor.Restriction.ofIsFiberedInGroupoids 𝒳.val.p hp k x' hx'
+  let y := CategoryTheory.Functor.Restriction.ofIsFiberedInGroupoids 𝒳.val.p hp k x' hx'
   have hy : 𝒳.val.p.IsHomLift k y.hom := Functor.isHomLift_of_restriction _ y
   have : 𝒳.val.p.IsStronglyCartesian k y.hom := hp.isStronglyCartesian_homLift _ _
   have := hρ
@@ -350,3 +352,4 @@ end StackChart
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

@@ -71,15 +71,17 @@ carried down to that universe and back, and the range factorization
 * [Stacks Project, Tag 0AIU](https://stacks.math.columbia.edu/tag/0AIU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A representable thickening of large-valued algebraic spaces is a thickening subfunctor,
 after descent to the value universe of the site.** Let `a : F ⟶ G` be a morphism of presheaves
@@ -124,7 +126,7 @@ theorem exists_isThickening_range_of_isRepresentableThickeningULift
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback hsq ha
   -- so the thickening condition descends to `a'` itself
   have hthick : (MorphismProperty.inverseImage
-      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Thickenings.IsThickening.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative yoneda a' :=
     (relative_comp_map_iff yoneda H _ a').mp ha'
   have hF' : IsAlgebraicSpace B S hS F' :=
@@ -146,3 +148,4 @@ theorem exists_isThickening_range_of_isRepresentableThickeningULift
 end AlgebraicGeometry.Space
 
 end
+end Stacks

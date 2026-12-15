@@ -87,13 +87,13 @@ theorem mono_colimitDesc_of_forall_mono {C : Type u₁} [Category.{v} C] {I : Ty
     (ι : K ⟶ (Functor.const I).obj G) [∀ i, Mono (ι.app i)] :
     Mono (colimit.desc K (Cocone.mk G ι)) := by
   have := NatTrans.mono_of_mono_app ι
-  have : IsConnected I := IsFiltered.isConnected I
+  have : CategoryTheory.IsConnected I := IsFiltered.isConnected I
   exact colim.map_mono' ι (colimit.isColimit K) (isColimitConstCocone I G) _
     (fun j ↦ (colimit.ι_desc (Cocone.mk G ι) j).trans (Category.comp_id _).symm)
 
 private instance forgetAddCommGrpCatPreservesFilteredColimitsOfSize :
-    PreservesFilteredColimitsOfSize.{u, u} (forget AddCommGrpCat.{u + 1}) :=
-  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (forget AddCommGrpCat.{u + 1})
+    PreservesFilteredColimitsOfSize.{u, u} (CategoryTheory.forget AddCommGrpCat.{u + 1}) :=
+  preservesFilteredColimitsOfSize_of_univLE.{u + 1, u + 1, u, u} (CategoryTheory.forget AddCommGrpCat.{u + 1})
 
 /-- **The stalk of a cokernel vanishes when every germ of the target lifts.** Let `d : K ⟶ G` be a
 morphism of abelian sheaves on `Y_étale` and `t` a geometric point. If every section `g` of `G`
@@ -145,7 +145,7 @@ namespace ProperModel
 /-- **The morphism `ℤ_V ⟶ G` of a section.** For an abelian sheaf `G` on `Y_étale`, an étale
 `V ⟶ Y` and `g ∈ G(V)`, the morphism from the free abelian sheaf on `V` sending the generator to
 `g`. -/
-abbrev germHom {Y : Scheme.{u}} {G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}}
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom {Y : Scheme.{u}} {G : Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}}
     (V : Y.Etale) (g : G.obj.obj (op V)) :
     freeRepULift.{u + 1} Y.smallEtaleTopology V ⟶ G :=
   (freeRepULiftEquiv.{u + 1} Y.smallEtaleTopology V G).symm g
@@ -169,26 +169,26 @@ with `trdeg κ(y) > e - q` has a vanishing stalk, and by quasi-compactness of th
 Zariski–Riemann fibre over `y` and properness of the models, finitely many étale neighbourhoods
 and one common refinement suffice. (The closed fibre has dimension `≤ e - 1`, so the condition
 `a + 1 ≤ e` holds at every point of `Y_Ω`; it records `δ ≤ e - 1`.) -/
-def GermKilling (n : ℕ) : Prop :=
-  ∀ (B : Type u) [CommRing B] [IsDomain B] [IsNoetherianRing B] [StrictlyHenselianLocalRing B]
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.GermKilling (n : ℕ) : Prop :=
+  ∀ (B : Type u) [CommRing B] [IsDomain B] [IsNoetherianRing B] [Stacks.StrictlyHenselianLocalRing B]
     (e : ℕ), ringKrullDim B = e → 0 < e → IsUnit (n : B) →
     ∀ (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}),
       (∀ (T : (Spec (.of (FractionRing B))).Etale) (s : F.obj.obj (op T)), n • s = 0) →
-      ∀ (M : ProperModel B) (q : ℕ),
+      ∀ (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (q : ℕ),
         ∃ (Ω : Type u) (_ : Field Ω) (_ : IsAlgClosed Ω) (x : Spec (.of Ω) ⟶ Spec (.of B)),
           x (default : Spec (.of Ω)) = IsLocalRing.closedPoint B ∧
           ∀ (V : M.Y.Etale)
             (g : (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj (op V)),
             ∃ (m : ℕ) (W : Fin m → M.Y.Etale) (h : ∀ k, W k ⟶ V),
-              (∀ k, ∃ (M' : ProperModel B) (φ : ProperModel.Refinement M' M),
-                φ.Kills F q (ProperModel.germHom (W k)
+              (∀ k, ∃ (M' : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M),
+                φ.Kills F q (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom (W k)
                   ((((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.map
                     (h k).op g))) ∧
-              ∀ z : ↥(pullback V.hom (pullback.fst M.f x)),
+              ∀ z : ↥(Limits.pullback V.hom (pullback.fst M.f x)),
                 (¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
                     pullback.snd V.hom (pullback.fst M.f x) z ∈
-                      Scheme.trdegLESet Ω (pullback.snd M.f x) a) →
-                ∃ (k : Fin m) (z' : ↥(pullback (W k).hom (pullback.fst M.f x))),
+                      Stacks.AlgebraicGeometry.Scheme.trdegLESet Ω (pullback.snd M.f x) a) →
+                ∃ (k : Fin m) (z' : ↥(Limits.pullback (W k).hom (pullback.fst M.f x))),
                   pullback.map (W k).hom (pullback.fst M.f x) V.hom (pullback.fst M.f x)
                     (h k).left (𝟙 _) (𝟙 _)
                     (by rw [Category.comp_id]; exact (MorphismProperty.Over.w (h k)).symm)
@@ -198,112 +198,112 @@ namespace ProperModel
 
 /-- Finite coproducts of abelian sheaves on a small étale site, as an instance of high priority:
 the generic search for `HasColimit (Discrete.functor _)` in these categories times out. -/
-instance (priority := high) hasColimit_discrete_smallEtale {Y : Scheme.{u}} {ι : Type (u + 1)}
+instance (priority := high) _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.hasColimit_discrete_smallEtale {Y : Scheme.{u}} {ι : Type (u + 1)}
     [Finite ι] (K : ι → Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) :
     HasColimit (Discrete.functor K) :=
   haveI := hasColimitsOfShape_discrete (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1}) ι
   HasColimitsOfShape.has_colimit _
 
-variable {B : Type u} [CommRing B] [IsDomain B] (M : ProperModel B)
+variable {B : Type u} [CommRing B] [IsDomain B] (M : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B)
   (F : Sheaf (Spec (.of (FractionRing B))).smallEtaleTopology AddCommGrpCat.{u + 1}) (q : ℕ)
 
 /-- A **killed germ**: an étale `V ⟶ Y` with a section `g` of `R^q j_* F` over `V` whose morphism
 `ℤ_V ⟶ R^q j_* F` is killed by some refinement of `M`. -/
-abbrev KilledGerm : Type (u + 1) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm : Type (u + 1) :=
   {p : Σ V : M.Y.Etale, (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F).obj.obj
       (op V) //
-    ∃ (M' : ProperModel B) (φ : Refinement M' M), φ.Kills F q (germHom p.1 p.2)}
+    ∃ (M' : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M), φ.Kills F q (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom p.1 p.2)}
 
 variable {M F q}
 
 /-- The morphism `∐_{t ∈ T} ℤ_{V_t} ⟶ R^q j_* F` of a finite set `T` of killed germs. -/
-def killedGermSigmaDesc (T : Finset (KilledGerm M F q)) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc (T : Finset (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q)) :
     (∐ fun t : T ↦ freeRepULift.{u + 1} M.Y.smallEtaleTopology t.val.val.1) ⟶
       ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F :=
-  Sigma.desc fun t ↦ germHom t.val.val.1 t.val.val.2
+  Limits.Sigma.desc fun t ↦ Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom t.val.val.1 t.val.val.2
 
 /-- The subsheaf `K_T ⊆ R^q j_* F` generated by a finite set `T` of killed germs: the image of
 `∐_{t ∈ T} ℤ_{V_t} ⟶ R^q j_* F`. -/
-def killedGermSubobject (T : Finset (KilledGerm M F q)) :
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSubobject (T : Finset (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q)) :
     Subobject (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F) :=
-  imageSubobject (killedGermSigmaDesc T)
+  imageSubobject (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc T)
 
 omit [IsDomain B] in
 /-- The subsheaf generated by killed germs grows with the set of germs. -/
-theorem killedGermSubobject_monotone :
-    Monotone (killedGermSubobject (M := M) (F := F) (q := q)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSubobject_monotone :
+    Monotone (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSubobject (M := M) (F := F) (q := q)) := by
   intro T T' hT
   let incl : (∐ fun t : T ↦ freeRepULift.{u + 1} M.Y.smallEtaleTopology t.val.val.1) ⟶
       (∐ fun t : T' ↦ freeRepULift.{u + 1} M.Y.smallEtaleTopology t.val.val.1) :=
-    Sigma.desc fun t ↦
+    Limits.Sigma.desc fun t ↦
       Sigma.ι (fun t : T' ↦ freeRepULift.{u + 1} M.Y.smallEtaleTopology t.val.val.1)
         ⟨t.val, hT t.property⟩
-  have heq : incl ≫ killedGermSigmaDesc T' = killedGermSigmaDesc T := by
+  have heq : incl ≫ Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc T' = Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc T := by
     refine Sigma.hom_ext _ _ fun t ↦ ?_
-    simp [incl, killedGermSigmaDesc]
-  have hle := imageSubobject_comp_le incl (killedGermSigmaDesc T')
+    simp [incl, Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc]
+  have hle := imageSubobject_comp_le incl (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc T')
   rw [heq] at hle
   exact hle
 
 variable (M F q)
 
 /-- **The system of killed subsheaves**: `T ↦ K_T` over the finite sets of killed germs. -/
-def killedGermDiagram :
-    Finset (KilledGerm M F q) ⥤ Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
-  killedGermSubobject_monotone.functor ⋙ Subobject.underlying
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram :
+    Finset (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q) ⥤ Sheaf M.Y.smallEtaleTopology AddCommGrpCat.{u + 1} :=
+  Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSubobject_monotone.functor ⋙ Subobject.underlying
 
 /-- The inclusions `K_T ⟶ R^q j_* F`. -/
-def killedGermι :
-    killedGermDiagram M F q ⟶
+def _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι :
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q ⟶
       (Functor.const _).obj (((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F) where
-  app T := (killedGermSubobject T).arrow
+  app T := (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSubobject T).arrow
   naturality T T' f := by
-    simp [killedGermDiagram]
+    simp [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram]
 
-instance (T : Finset (KilledGerm M F q)) : Mono ((killedGermι M F q).app T) := by
-  dsimp [killedGermι]
+instance _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.instMonoSheafEtaleYSmallEtaleTopologyAddCommGrpCatAppFinsetKilledGermKilledGermι (T : Finset (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q)) : Mono ((Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι M F q).app T) := by
+  dsimp [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι]
   exact Subobject.arrow_mono _
 
 /-- **Each `K_T` is killed by one refinement**, given that refinements are cofiltered (killing is
 stable under refinement by `AlgebraicGeometry.Scheme.ZariskiRiemann.killsStableUnderRefinement`). -/
-theorem exists_refinement_kills_killedGermι (hcof : RefinementsCofiltered B)
-    (T : Finset (KilledGerm M F q)) :
-    ∃ (M' : ProperModel B) (φ : Refinement M' M), φ.Kills F q ((killedGermι M F q).app T) := by
-  obtain ⟨M', φ, hφ⟩ := exists_refinement_kills_image_sigmaDesc F q killsStableUnderRefinement
-    hcof M (fun t : T ↦ germHom t.val.val.1 t.val.val.2) (fun t ↦ t.val.property)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.exists_refinement_kills_killedGermι (hcof : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.RefinementsCofiltered B)
+    (T : Finset (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q)) :
+    ∃ (M' : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel B) (φ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement M' M), φ.Kills F q ((Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι M F q).app T) := by
+  obtain ⟨M', φ, hφ⟩ := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.exists_refinement_kills_image_sigmaDesc F q Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.killsStableUnderRefinement
+    hcof M (fun t : T ↦ Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom t.val.val.1 t.val.val.2) (fun t ↦ t.val.property)
   refine ⟨M', φ, ?_⟩
-  have h := Refinement.Kills.comp_left (imageSubobjectIso (killedGermSigmaDesc T)).hom hφ
-  dsimp [killedGermι, killedGermSubobject]
+  have h := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.Refinement.Kills.comp_left (imageSubobjectIso (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc T)).hom hφ
+  dsimp [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι, Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSubobject]
   rw [← imageSubobject_arrow]
   exact h
 
 omit [IsDomain B] in
 /-- **The colimit of the killed subsheaves maps monomorphically to `R^q j_* F`**: abelian sheaves
 satisfy AB5. -/
-theorem mono_colimitDesc_killedGermDiagram :
-    Mono (colimit.desc (killedGermDiagram M F q) (Cocone.mk _ (killedGermι M F q))) := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.mono_colimitDesc_killedGermDiagram :
+    Mono (colimit.desc (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q) (Cocone.mk _ (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι M F q))) := by
   classical
   exact mono_colimitDesc_of_forall_mono _ _
 
 omit [IsDomain B] in
 /-- **A killed germ lies in the colimit.** For a killed germ `(W, g)`, the section `g` of
 `R^q j_* F` over `W` is the image of a section of `colim K_T`. -/
-theorem exists_colimitDesc_killedGermDiagram_eq (t : KilledGerm M F q) :
-    ∃ w : (colimit (killedGermDiagram M F q)).obj.obj (op t.val.1),
-      (colimit.desc (killedGermDiagram M F q) (Cocone.mk _ (killedGermι M F q))).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.exists_colimitDesc_killedGermDiagram_eq (t : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q) :
+    ∃ w : (colimit (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q)).obj.obj (op t.val.1),
+      (colimit.desc (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q) (Cocone.mk _ (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι M F q))).hom.app
         (op t.val.1) w = t.val.2 := by
   classical
   let ι₀ := Sigma.ι (fun s : ({t} : Finset _) ↦
       freeRepULift.{u + 1} M.Y.smallEtaleTopology s.val.val.1) ⟨t, Finset.mem_singleton_self t⟩ ≫
-    factorThruImageSubobject (killedGermSigmaDesc {t})
-  have hcomp : ι₀ ≫ (imageSubobject (killedGermSigmaDesc {t})).arrow = germHom t.val.1 t.val.2 := by
+    factorThruImageSubobject (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc {t})
+  have hcomp : ι₀ ≫ (imageSubobject (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc {t})).arrow = Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.germHom t.val.1 t.val.2 := by
     rw [Category.assoc, imageSubobject_arrow_comp]
-    simp [killedGermSigmaDesc]
-  let w₀ : ((killedGermDiagram M F q).obj {t}).obj.obj (op t.val.1) :=
+    simp [Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermSigmaDesc]
+  let w₀ : ((Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q).obj {t}).obj.obj (op t.val.1) :=
     ι₀.hom.app (op t.val.1) (freeRepULiftGen.{u + 1} M.Y.smallEtaleTopology t.val.1)
-  refine ⟨(colimit.ι (killedGermDiagram M F q) {t}).hom.app (op t.val.1) w₀, ?_⟩
+  refine ⟨(colimit.ι (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q) {t}).hom.app (op t.val.1) w₀, ?_⟩
   have h1 := congrArg (fun φ ↦ φ.hom.app (op t.val.1) w₀)
-    (colimit.ι_desc (Cocone.mk _ (killedGermι M F q)) {t})
+    (colimit.ι_desc (Cocone.mk _ (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι M F q)) {t})
   have h2 := congrArg
     (fun φ ↦ φ.hom.app (op t.val.1)
       (freeRepULiftGen.{u + 1} M.Y.smallEtaleTopology t.val.1)) hcomp
@@ -319,16 +319,16 @@ by `AlgebraicGeometry.Scheme.ZariskiRiemann.killsStableUnderRefinement`): the sy
 subsheaves of `R^q j_* F` generated by finite sets of killed germs is filtered, each is killed by
 one refinement, its colimit maps monomorphically to `R^q j_* F`, and the stalks of the cokernel on
 `Y_Ω` vanish over the points of large transcendence degree. -/
-theorem killedSubsheafSystemBound_of_germKilling {n : ℕ}
-    (hcof : ∀ (B : Type u) [CommRing B] [IsDomain B], RefinementsCofiltered B)
-    (hgerm : GermKilling.{u} n) : KilledSubsheafSystemBound.{u} n := by
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.killedSubsheafSystemBound_of_germKilling {n : ℕ}
+    (hcof : ∀ (B : Type u) [CommRing B] [IsDomain B], Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.RefinementsCofiltered B)
+    (hgerm : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.GermKilling.{u} n) : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.KilledSubsheafSystemBound.{u} n := by
   classical
   intro B _ _ _ _ e he he0 hn F hF M q
   obtain ⟨Ω, _, _, x, hx, hcov⟩ := hgerm B e he he0 hn F hF M q
-  refine ⟨Finset (ProperModel.KilledGerm M F q), inferInstance, inferInstance,
-    ProperModel.killedGermDiagram M F q, ProperModel.killedGermι M F q,
-    ProperModel.exists_refinement_kills_killedGermι M F q (hcof B),
-    ProperModel.mono_colimitDesc_killedGermDiagram M F q, Ω, inferInstance, inferInstance, x, hx,
+  refine ⟨Finset (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q), inferInstance, inferInstance,
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermDiagram M F q, Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.killedGermι M F q,
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.exists_refinement_kills_killedGermι M F q (hcof B),
+    Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.mono_colimitDesc_killedGermDiagram M F q, Ω, inferInstance, inferInstance, x, hx,
     ?_⟩
   set G := ((etaleAbelianDirectImage.{u, 0} M.j).rightDerived q).obj F
   intro y hy
@@ -340,7 +340,7 @@ theorem killedSubsheafSystemBound_of_germKilling {n : ℕ}
   intro V ℓ g
   obtain ⟨m, W, h, hkill, hcov'⟩ := hcov V g
   have hℓ : ℓ.left ≫ V.hom = s.hom ≫ pullback.fst M.f x := Over.w ℓ
-  let z₀ : Spec (.of s.residueField) ⟶ pullback V.hom (pullback.fst M.f x) :=
+  let z₀ : Spec (.of s.residueField) ⟶ Limits.pullback V.hom (pullback.fst M.f x) :=
     pullback.lift ℓ.left s.hom hℓ
   have hz₀snd : z₀ ≫ pullback.snd V.hom (pullback.fst M.f x) = s.hom := pullback.lift_snd _ _ _
   have hz₀fst : z₀ ≫ pullback.fst V.hom (pullback.fst M.f x) = ℓ.left := pullback.lift_fst _ _ _
@@ -357,7 +357,7 @@ theorem killedSubsheafSystemBound_of_germKilling {n : ℕ}
     (by simp)
   have hpm : Etale pm :=
     MorphismProperty.pullbackMap (P := @Etale) (inferInstance : Etale (h k).left)
-      (inferInstance : Etale (𝟙 (pullback M.f x))) (MorphismProperty.Over.w (h k)).symm
+      (inferInstance : Etale (𝟙 (Limits.pullback M.f x))) (MorphismProperty.Over.w (h k)).symm
       (Category.id_comp _).symm
   obtain ⟨l, hl, -⟩ := Scheme.exists_fac_of_etale_of_isSepClosed pm z₀ z' hz'
   have hlsnd : l ≫ pullback.snd (W k).hom (pullback.fst M.f x) = s.hom := by
@@ -366,8 +366,8 @@ theorem killedSubsheafSystemBound_of_germKilling {n : ℕ}
   have hlfst : l ≫ pullback.fst (W k).hom (pullback.fst M.f x) ≫ (h k).left = ℓ.left := by
     have := congrArg (· ≫ pullback.fst V.hom (pullback.fst M.f x)) hl
     simpa [pm, hz₀fst] using this
-  let t₀ : ProperModel.KilledGerm M F q := ⟨⟨W k, G.obj.map (h k).op g⟩, hkill k⟩
-  obtain ⟨w, hw⟩ := ProperModel.exists_colimitDesc_killedGermDiagram_eq M F q t₀
+  let t₀ : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.KilledGerm M F q := ⟨⟨W k, G.obj.map (h k).op g⟩, hkill k⟩
+  obtain ⟨w, hw⟩ := Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ProperModel.exists_colimitDesc_killedGermDiagram_eq M F q t₀
   refine ⟨W k, h k, Over.homMk (l ≫ pullback.fst _ _) ?_, w, ?_, hw⟩
   · simp [pullback.condition, reassoc_of% hlsnd]
   · change Over.homMk _ _ ≫ (Etale.forget _).map (h k) = ℓ
@@ -375,11 +375,11 @@ theorem killedSubsheafSystemBound_of_germKilling {n : ℕ}
 
 /-- **The geometric half of the Zariski–Riemann limit step from germ killing**: if refinements of
 proper models are cofiltered, `GermKilling n` gives `ZariskiRiemannKilling n`. -/
-theorem zariskiRiemannKilling_of_germKilling {n : ℕ}
-    (hcof : ∀ (B : Type u) [CommRing B] [IsDomain B], RefinementsCofiltered B)
-    (hgerm : GermKilling.{u} n) : ZariskiRiemannKilling.{u} n :=
-  zariskiRiemannKilling_of_killedSubsheafSystemBound
-    (killedSubsheafSystemBound_of_germKilling hcof hgerm)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.zariskiRiemannKilling_of_germKilling {n : ℕ}
+    (hcof : ∀ (B : Type u) [CommRing B] [IsDomain B], Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.RefinementsCofiltered B)
+    (hgerm : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.GermKilling.{u} n) : Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.ZariskiRiemannKilling.{u} n :=
+  Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.zariskiRiemannKilling_of_killedSubsheafSystemBound
+    (Stacks.AlgebraicGeometry.Scheme.ZariskiRiemann.killedSubsheafSystemBound_of_germKilling hcof hgerm)
 
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 

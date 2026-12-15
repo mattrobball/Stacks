@@ -17,19 +17,21 @@ equalizers, which have injective transition maps.
 * `AlgebraicGeometry.Space.isAffineAlgebraicSpaceOver_of_injective_of_forall_eq`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Intersection
 
-variable {T : BigFppfOver B S hS} (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+variable {T : BigFppfOver B S hS} (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
   {L R : (SchemesOver ((schemeSpaceFunctor B S hS).obj T))ᵒᵖ ⥤ Type (u + 1)}
   {ι : Type u} (Q : Finset ι → ((SchemesOver ((schemeSpaceFunctor B S hS).obj T))ᵒᵖ ⥤ Type (u + 1)))
   (α z : ∀ 𝒮, L ⟶ Q 𝒮)
@@ -70,7 +72,7 @@ include hT hmono in
 /-- **The intersection of the equalizers is an algebraic space affine over `T`.**  Let
 `φ : R ⟶ L` be injective at every test scheme with image the elements equalized by every pair
 `α_𝒮, z_𝒮`.  If `L` and every `Q_𝒮` are algebraic spaces affine over `T`, so is `R`. -/
-theorem isAffineAlgebraicSpaceOver_of_injective_of_forall_eq (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAffineAlgebraicSpaceOver_of_injective_of_forall_eq (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hL : IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T) L)
     (hQ : ∀ 𝒮, IsAffineAlgebraicSpaceOver ((schemeSpaceFunctor B S hS).obj T) (Q 𝒮))
     (φ : R ⟶ L) (hφ : ∀ X, Function.Injective (φ.app X))
@@ -135,3 +137,4 @@ end Intersection
 end AlgebraicGeometry.Space
 
 end
+end Stacks

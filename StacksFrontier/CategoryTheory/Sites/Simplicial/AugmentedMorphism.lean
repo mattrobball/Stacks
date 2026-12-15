@@ -38,9 +38,10 @@ cases without identifying choices of adjunction data inside the morphisms of top
 * [Stacks Project, Tag 0D98](https://stacks.math.columbia.edu/tag/0D98)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -77,7 +78,7 @@ def CompatibleWithAugmentations
   | ofMorphismOfSites h =>
     change SimplicialSite.ContinuousAugmentation _ D K at a
     change SimplicialSite.ContinuousAugmentation _ D' K' at a'
-    exact ∃ (v : D' ⥤ D) (hv : v.IsMorphismOfSites K' K),
+    exact ∃ (v : D' ⥤ D) (hv : (Functor.IsMorphismOfSites v K' K)),
       (g = hv.morphismOfTopoi) ∧
       (v ⋙ a.functor = a'.functor ⋙ (h.hom.app (SimplexCategory.mk 0)).toFunctor)
   | ofCocontinuous h =>
@@ -106,7 +107,7 @@ noncomputable def augmentationPushforwardIso
         g.pushforward := by
   cases h with
   | @ofMorphismOfSites C C' hm =>
-      change ∃ (v : D' ⥤ D) (hv : v.IsMorphismOfSites K' K),
+      change ∃ (v : D' ⥤ D) (hv : (Functor.IsMorphismOfSites v K' K)),
         (g = hv.morphismOfTopoi) ∧
           (v ⋙ a.functor = a'.functor ⋙
             (hm.hom.app (SimplexCategory.mk 0)).toFunctor) at hg
@@ -172,8 +173,8 @@ noncomputable def augmentationPushforwardIso
         gStar _ _ J₀ J₁ U₁ ⋙ gStar _ _ J₁ K₁ V₁ ≅
           gStar _ _ J₀ K₀ U₂ ⋙ gStar _ _ K₀ K₁ V₂
       have hcomp' : Fcomp = Gcomp := hcomp.symm
-      have e₁ := _root_.sheafPushforwardCocontinuousCompIso J₀ J₁ K₁ U₁ V₁
-      have e₂ := _root_.sheafPushforwardCocontinuousCompIso J₀ K₀ K₁ U₂ V₂
+      have e₁ := sheafPushforwardCocontinuousCompIso J₀ J₁ K₁ U₁ V₁
+      have e₂ := sheafPushforwardCocontinuousCompIso J₀ K₀ K₁ U₂ V₂
       let P := {F : _ ⥤ _ // F.IsCocontinuous J₀ K₁}
       let push : P → (Sheaf J₀ (Type u) ⥤ Sheaf K₁ (Type u)) :=
         fun F => by
@@ -189,3 +190,4 @@ end SimplicialSiteMorphism
 end CategoryTheory
 
 end
+end Stacks

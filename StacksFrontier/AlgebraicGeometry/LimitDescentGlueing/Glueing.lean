@@ -87,11 +87,13 @@ are glued, is quasi-compact.
 
 @[expose] public section
 
+namespace Stacks
 universe w v uI u
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.InitiallySmall TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.InitiallySmall _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Finite presentation and base change -/
 
@@ -104,7 +106,7 @@ components are stable under base change in Mathlib, by
 `MorphismProperty.IsStableUnderBaseChange` instances for `QuasiCompact` and `QuasiSeparated`,
 and that is all the proof below uses; no Stacks attribute is attached for that reason. -/
 @[ega "IV 1.4.3" "(iii), special case", ega "IV 1.6.2", sga "1 VIII 3.6"]
-public lemma FinitePresentation.of_isPullback {X S Y T : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ T}
+public lemma FinitePresentation.of_isPullback {X S Y T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ T}
     {a : X ⟶ Y} {b : S ⟶ T} (h : IsPullback a f g b) (hg : FinitePresentation g) :
     FinitePresentation f :=
   ⟨MorphismProperty.IsStableUnderBaseChange.of_isPullback h hg.1,
@@ -113,8 +115,8 @@ public lemma FinitePresentation.of_isPullback {X S Y T : Scheme.{u}} {f : X ⟶ 
 
 /-- A morphism with quasi-compact quasi-separated source into a quasi-separated target which is
 locally of finite presentation is of finite presentation. -/
-public lemma finitePresentation_of_compactSpace {X S : Scheme.{u}} (f : X ⟶ S) [CompactSpace X]
-    [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] (hf : LocallyOfFinitePresentation f) :
+public lemma finitePresentation_of_compactSpace {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [CompactSpace X]
+    [QuasiSeparatedSpace X] [QuasiSeparatedSpace S] (hf : AlgebraicGeometry.LocallyOfFinitePresentation f) :
     FinitePresentation f :=
   ⟨hf, inferInstance, inferInstance⟩
 
@@ -123,9 +125,9 @@ model along the transition morphism.
 
 The index universes are independent of the scheme universe: the proof is a universal property of
 pullbacks and uses nothing about the index beyond its being a category. -/
-public lemma exists_isPullback_transport {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u})
-    (c : Cone D) {i m : I} (a : m ⟶ i) {Y : Scheme.{u}} (p : Y ⟶ D.obj i)
-    {X : Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Y) (hpb : IsPullback g f p (c.π.app i)) :
+public lemma exists_isPullback_transport {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    (c : Cone D) {i m : I} (a : m ⟶ i) {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ D.obj i)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Y) (hpb : IsPullback g f p (c.π.app i)) :
     ∃ g' : X ⟶ pullback (D.map a) p,
       IsPullback g' f (pullback.fst (D.map a) p) (c.π.app m) ∧
         g' ≫ pullback.snd (D.map a) p = g := by
@@ -140,9 +142,9 @@ transports to any later stage.
 The index universes are independent of the scheme universe, as for
 `AlgebraicGeometry.exists_isPullback_transport`: beyond its being a category with affine
 transition morphisms, nothing about the index is used. -/
-public lemma exists_isPullback_transport_open {I : Type uI} [Category.{v} I] (D : I ⥤ Scheme.{u})
-    (c : Cone D) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] {i m : I} (a : m ⟶ i)
-    {Y : Scheme.{u}} (p : Y ⟶ D.obj i) {X : Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Y)
+public lemma exists_isPullback_transport_open {I : Type uI} [Category.{v} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u})
+    (c : Cone D) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] {i m : I} (a : m ⟶ i)
+    {Y : AlgebraicGeometry.Scheme.{u}} (p : Y ⟶ D.obj i) {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (g : X ⟶ Y)
     (hpb : IsPullback g f p (c.π.app i)) (V : Y.Opens) (hV : IsCompact V.carrier) (U : X.Opens)
     (hU : g ⁻¹ᵁ V = U) :
     ∃ (g' : X ⟶ pullback (D.map a) p) (V' : (pullback (D.map a) p).Opens)
@@ -152,16 +154,16 @@ public lemma exists_isPullback_transport_open {I : Type uI} [Category.{v} I] (D 
           V'.ι ≫ pullback.snd (D.map a) p = ρ ≫ V.ι ∧
           IsPullback ρ (V'.ι ≫ pullback.fst (D.map a) p) (V.ι ≫ p) (D.map a) := by
   obtain ⟨g', hg'pb, hg's⟩ := exists_isPullback_transport D c a p f g hpb
-  have hqc : QuasiCompact (pullback.snd (D.map a) p) :=
+  have hqc : AlgebraicGeometry.QuasiCompact (pullback.snd (D.map a) p) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (D.map a) p) inferInstance
   refine ⟨g', pullback.snd (D.map a) p ⁻¹ᵁ V, pullback.snd (D.map a) p ∣_ V, hg'pb,
-    hqc.isCompact_preimage _ V.isOpen hV, ?_, hg's, (isPullback_morphismRestrict _ V).w.symm, ?_⟩
-  · rw [← Scheme.Hom.comp_preimage, hg's, hU]
-  · exact (isPullback_morphismRestrict (pullback.snd (D.map a) p) V).paste_vert
+    hqc.isCompact_preimage _ V.isOpen hV, ?_, hg's, (AlgebraicGeometry.isPullback_morphismRestrict _ V).w.symm, ?_⟩
+  · rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hg's, hU]
+  · exact (AlgebraicGeometry.isPullback_morphismRestrict (pullback.snd (D.map a) p) V).paste_vert
       (IsPullback.of_hasPullback (D.map a) p).flip
 
-variable {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
+variable {I : Type u} [Category.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
 
 /-! ### Having a model over a stage -/
 
@@ -169,13 +171,13 @@ namespace LimitDescent
 
 /-- `f : X ⟶ S` **has a model over a stage** if it is the base change along one of the cone legs
 of a morphism of finite presentation over that stage. -/
-public def HasModel {X : Scheme.{u}} (f : X ⟶ c.pt) : Prop :=
-  ∃ (i : I) (Y : Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
+public def HasModel {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) : Prop :=
+  ∃ (i : I) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
     FinitePresentation p ∧ IsPullback g f p (c.π.app i)
 
 /-- Having a model over a stage only depends on the isomorphism class of `f` in the category of
 schemes over the limit. -/
-public lemma HasModel.of_iso {X X' : Scheme.{u}} {f : X ⟶ c.pt} {f' : X' ⟶ c.pt} (e : X' ≅ X)
+public lemma HasModel.of_iso {X X' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ c.pt} {f' : X' ⟶ c.pt} (e : X' ≅ X)
     (he : e.hom ≫ f = f') (hm : HasModel D c f) : HasModel D c f' := by
   obtain ⟨i, Y, p, g, hp, hpb⟩ := hm
   exact ⟨i, Y, p, e.hom ≫ g, hp,
@@ -187,41 +189,41 @@ end LimitDescent
 /-! ### Opens of open subschemes -/
 
 /-- An open `V` of an open subscheme `A` of `X` whose image in `X` is `W` presents `W`. -/
-public noncomputable def isoOfImageEq {X : Scheme.{u}} {A : X.Opens} (V : A.toScheme.Opens)
+public noncomputable def isoOfImageEq {X : AlgebraicGeometry.Scheme.{u}} {A : X.Opens} (V : A.toScheme.Opens)
     (W : X.Opens) (h : A.ι ''ᵁ V = W) : W.toScheme ≅ V.toScheme :=
-  IsOpenImmersion.isoOfRangeEq W.ι (V.ι ≫ A.ι) (by subst h; simp [Set.range_comp])
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq W.ι (V.ι ≫ A.ι) (by subst h; simp [Set.range_comp])
 
 /-- The isomorphism `isoOfImageEq V W h` commutes with the inclusions of `V` and `W` into `X`. -/
 @[reassoc (attr := simp)]
-public lemma isoOfImageEq_hom {X : Scheme.{u}} {A : X.Opens} (V : A.toScheme.Opens)
+public lemma isoOfImageEq_hom {X : AlgebraicGeometry.Scheme.{u}} {A : X.Opens} (V : A.toScheme.Opens)
     (W : X.Opens) (h : A.ι ''ᵁ V = W) :
     (isoOfImageEq V W h).hom ≫ V.ι ≫ A.ι = W.ι :=
-  IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
+  AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
 /-- The copy inside `U` of an open `W` contained in `U` is quasi-compact when `W` is. -/
-public lemma isCompact_preimage_ι {X : Scheme.{u}} {U W : X.Opens} (h : W ≤ U)
+public lemma isCompact_preimage_ι {X : AlgebraicGeometry.Scheme.{u}} {U W : X.Opens} (h : W ≤ U)
     (hW : IsCompact W.carrier) : IsCompact ((U.ι ⁻¹ᵁ W : U.toScheme.Opens) : Set U.toScheme) := by
-  rw [U.ι.isOpenEmbedding.isEmbedding.isCompact_iff, Scheme.Hom.coe_preimage,
-    Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι, Set.inter_eq_left.2 h]
+  rw [U.ι.isOpenEmbedding.isEmbedding.isCompact_iff, AlgebraicGeometry.Scheme.Hom.coe_preimage,
+    Set.image_preimage_eq_inter_range, AlgebraicGeometry.Scheme.Opens.range_ι, Set.inter_eq_left.2 h]
   exact hW
 
 /-- The image in `X` of an open of `U` contained in the copy of `W ≤ U` is `W`. -/
-public lemma image_preimage_ι {X : Scheme.{u}} {U W : X.Opens} (h : W ≤ U) :
+public lemma image_preimage_ι {X : AlgebraicGeometry.Scheme.{u}} {U W : X.Opens} (h : W ≤ U) :
     U.ι ''ᵁ (U.ι ⁻¹ᵁ W) = W := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
+  rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι,
     inf_eq_right.2 h]
 
 /-- A morphism of finite presentation restricted to a quasi-compact open of its source is again of
 finite presentation. -/
-public lemma finitePresentation_ι_comp {Z T : Scheme.{u}} {q : Z ⟶ T}
+public lemma finitePresentation_ι_comp {Z T : AlgebraicGeometry.Scheme.{u}} {q : Z ⟶ T}
     (hq : FinitePresentation q) [QuasiSeparatedSpace T] (V : Z.Opens) (hV : IsCompact V.carrier) :
     FinitePresentation (V.ι ≫ q) := by
-  have : QuasiSeparated q := hq.2.2
-  have : QuasiSeparatedSpace Z := quasiSeparatedSpace_of_quasiSeparated q
+  have : AlgebraicGeometry.QuasiSeparated q := hq.2.2
+  have : QuasiSeparatedSpace Z := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated q
   have : QuasiSeparatedSpace V.toScheme := QuasiSeparatedSpace.of_isOpenEmbedding
     V.ι.isOpenEmbedding
   have : CompactSpace V.toScheme := isCompact_iff_compactSpace.1 hV
-  have : LocallyOfFinitePresentation q := hq.1
+  have : AlgebraicGeometry.LocallyOfFinitePresentation q := hq.1
   exact finitePresentation_of_compactSpace _ (MorphismProperty.comp_mem _ _ _ inferInstance ‹_›)
 
 /-! ### Glue data at a single stage -/
@@ -230,22 +232,22 @@ namespace LimitDescent
 
 section Glue
 
-variable [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+variable [IsCofiltered I] [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
   [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
 
 /-- The preimages of `A ⊓ B` in `A` and in `B` are those of `B` and of `A`. -/
-private lemma preimage_ι_inf {X : Scheme.{u}} (A B : X.Opens) :
+private lemma preimage_ι_inf {X : AlgebraicGeometry.Scheme.{u}} (A B : X.Opens) :
     A.ι ⁻¹ᵁ (A ⊓ B : X.Opens) = A.ι ⁻¹ᵁ B ∧ B.ι ⁻¹ᵁ (A ⊓ B : X.Opens) = B.ι ⁻¹ᵁ A := by
-  simp only [Scheme.Hom.preimage_inf, Scheme.Opens.ι_preimage_self, top_inf_eq, inf_top_eq,
+  simp only [AlgebraicGeometry.Scheme.Hom.preimage_inf, AlgebraicGeometry.Scheme.Opens.ι_preimage_self, top_inf_eq, inf_top_eq,
     and_self]
 
 omit [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)] in
 /-- Two quasi-compact opens with models over stages have models over a *common* stage, each
 carrying a quasi-compact open which cuts out their intersection. -/
-private lemma exists_common_models (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma exists_common_models (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     (f : X ⟶ c.pt) {A B : X.Opens} (hA : IsCompact A.carrier) (hB : IsCompact B.carrier)
     (hAm : HasModel D c (A.ι ≫ f)) (hBm : HasModel D c (B.ι ≫ f)) :
-    ∃ (m : I) (ZA ZB : Scheme.{u}) (qA : ZA ⟶ D.obj m) (qB : ZB ⟶ D.obj m)
+    ∃ (m : I) (ZA ZB : AlgebraicGeometry.Scheme.{u}) (qA : ZA ⟶ D.obj m) (qB : ZB ⟶ D.obj m)
       (hA' : A.toScheme ⟶ ZA) (hB' : B.toScheme ⟶ ZB) (VA : ZA.Opens) (VB : ZB.Opens),
       FinitePresentation qA ∧ FinitePresentation qB ∧
         IsPullback hA' (A.ι ≫ f) qA (c.π.app m) ∧ IsPullback hB' (B.ι ≫ f) qB (c.π.app m) ∧
@@ -283,29 +285,29 @@ private lemma exists_common_models (hc : IsLimit c) {X : Scheme.{u}} [QuasiSepar
 
 /-- If the preimage of an open `V` under `h` is the copy of `W ≤ A`, then `W` maps to `V`
 compatibly, and this square is a pullback. -/
-private lemma exists_isPullback_homOfLE {X Z : Scheme.{u}} {A W : X.Opens} (hWA : W ≤ A)
+private lemma exists_isPullback_homOfLE {X Z : AlgebraicGeometry.Scheme.{u}} {A W : X.Opens} (hWA : W ≤ A)
     (h : A.toScheme ⟶ Z) (V : Z.Opens) (hV : h ⁻¹ᵁ V = A.ι ⁻¹ᵁ W) :
     ∃ w : W.toScheme ⟶ V.toScheme, IsPullback w (X.homOfLE hWA) V.ι h := by
   have hrng : Set.range (X.homOfLE hWA ≫ h).base ⊆ Set.range V.ι.base := by
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro x ⟨y, rfl⟩
     show _ ∈ (V : Set Z)
     have : (X.homOfLE hWA ≫ h) ⁻¹ᵁ V = ⊤ := by
-      rw [Scheme.Hom.comp_preimage, hV, ← Scheme.Hom.comp_preimage, Scheme.homOfLE_ι,
-        Scheme.Opens.ι_preimage_self]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_preimage, hV, ← AlgebraicGeometry.Scheme.Hom.comp_preimage, AlgebraicGeometry.Scheme.homOfLE_ι,
+        AlgebraicGeometry.Scheme.Opens.ι_preimage_self]
     exact this.ge (Set.mem_univ y)
-  refine ⟨IsOpenImmersion.lift V.ι _ hrng, IsOpenImmersion.isPullback _ _ _ _
-    (IsOpenImmersion.lift_fac _ _ hrng).symm ?_⟩
-  rw [Scheme.Opens.opensRange_ι, hV, Scheme.opensRange_homOfLE]
+  refine ⟨AlgebraicGeometry.IsOpenImmersion.lift V.ι _ hrng, AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _
+    (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrng).symm ?_⟩
+  rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, hV, AlgebraicGeometry.Scheme.opensRange_homOfLE]
 
 /-- **The glue datum for two quasi-compact opens with models.**  At one stage, the two opens have
 models carrying quasi-compact opens cutting out their intersection, together with an isomorphism
 between those two opens over the stage which is compatible with the two presentations of the
 intersection. -/
-private lemma exists_glue_data (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma exists_glue_data (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     (f : X ⟶ c.pt) {A B : X.Opens} (hA : IsCompact A.carrier) (hB : IsCompact B.carrier)
     (hAm : HasModel D c (A.ι ≫ f)) (hBm : HasModel D c (B.ι ≫ f)) :
-    ∃ (m : I) (ZA ZB : Scheme.{u}) (qA : ZA ⟶ D.obj m) (qB : ZB ⟶ D.obj m)
+    ∃ (m : I) (ZA ZB : AlgebraicGeometry.Scheme.{u}) (qA : ZA ⟶ D.obj m) (qB : ZB ⟶ D.obj m)
       (hA' : A.toScheme ⟶ ZA) (hB' : B.toScheme ⟶ ZB) (VA : ZA.Opens) (VB : ZB.Opens)
       (φ : VA.toScheme ≅ VB.toScheme) (wA : (A ⊓ B : X.Opens).toScheme ⟶ VA.toScheme),
       FinitePresentation qA ∧ FinitePresentation qB ∧
@@ -324,10 +326,10 @@ private lemma exists_glue_data (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparated
     exists_isPullback_homOfLE (inf_le_right : A ⊓ B ≤ B) hB' VB (hVBe.trans e2.symm)
   have hmodA : IsPullback wA0 ((A ⊓ B : X.Opens).ι ≫ f) (VA.ι ≫ qA) (c.π.app m) := by
     have h := hwA0.paste_vert hmA
-    rwa [← Category.assoc, Scheme.homOfLE_ι] at h
+    rwa [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι] at h
   have hmodB : IsPullback wB0 ((A ⊓ B : X.Opens).ι ≫ f) (VB.ι ≫ qB) (c.π.app m) := by
     have h := hwB0.paste_vert hmB
-    rwa [← Category.assoc, Scheme.homOfLE_ι] at h
+    rwa [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι] at h
   obtain ⟨m', e, YA'', YB'', pA'', pB'', rA, rB, gA'', gB'', φ', hrA, hrB, hgA'', hgB'',
     hφ'p, hφ'c, hgArA, hgBrB⟩ :=
     exists_iso_of_isPullback_of_isPullback D c hc m
@@ -353,7 +355,7 @@ private lemma exists_glue_data (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparated
           X.homOfLE (inf_le_left : A ⊓ B ≤ A) ≫ (A.ι ≫ f) ≫ c.π.app m' := by
         rw [Category.assoc, hmA3.w]
       rw [l, r, hgA''.w]
-      simp only [← Category.assoc, Scheme.homOfLE_ι]
+      simp only [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     · have l : ((gA'' ≫ θA.hom) ≫ VA3.ι) ≫ pullback.snd (D.map e) qA = wA0 ≫ VA.ι := by
         simp only [Category.assoc, hρAw]
         rw [← Category.assoc θA.hom ρA VA.ι, hθAf, ← Category.assoc gA'' rA VA.ι, hgArA]
@@ -370,7 +372,7 @@ private lemma exists_glue_data (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparated
           X.homOfLE (inf_le_right : A ⊓ B ≤ B) ≫ (B.ι ≫ f) ≫ c.π.app m' := by
         rw [Category.assoc, hmB3.w]
       rw [l, r, hgB''.w]
-      simp only [← Category.assoc, Scheme.homOfLE_ι]
+      simp only [← Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι]
     · have l : ((gB'' ≫ θB.hom) ≫ VB3.ι) ≫ pullback.snd (D.map e) qB = wB0 ≫ VB.ι := by
         simp only [Category.assoc, hρBw]
         rw [← Category.assoc θB.hom ρB VB.ι, hθBf, ← Category.assoc gB'' rB VB.ι, hgBrB]
@@ -394,19 +396,19 @@ private lemma exists_glue_data (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparated
 
 /-! ### The glueing step -/
 
-omit [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)] [∀ i : I, CompactSpace (D.obj i)] in
+omit [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)] [∀ i : I, CompactSpace (D.obj i)] in
 /-- A morphism out of an empty scheme has a model over a stage: the empty scheme over that
 stage. -/
-private lemma hasModel_of_isEmpty {X : Scheme.{u}} [IsEmpty X] (f : X ⟶ c.pt) :
+private lemma hasModel_of_isEmpty {X : AlgebraicGeometry.Scheme.{u}} [IsEmpty X] (f : X ⟶ c.pt) :
     HasModel D c f := by
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have hXi : IsInitial X := isInitialOfIsEmpty
+  have hXi : IsInitial X := AlgebraicGeometry.isInitialOfIsEmpty
   have hEe : IsEmpty (⊥ : (D.obj i₀).Opens).toScheme :=
     inferInstanceAs (IsEmpty (∅ : Set (D.obj i₀)))
   have hfp : FinitePresentation ((⊥ : (D.obj i₀).Opens).ι) :=
     finitePresentation_of_compactSpace _ inferInstance
   refine ⟨i₀, (⊥ : (D.obj i₀).Opens).toScheme, (⊥ : (D.obj i₀).Opens).ι, hXi.to _, hfp, ?_⟩
-  have hEi : IsInitial (⊥ : (D.obj i₀).Opens).toScheme := isInitialOfIsEmpty
+  have hEi : IsInitial (⊥ : (D.obj i₀).Opens).toScheme := AlgebraicGeometry.isInitialOfIsEmpty
   exact IsPullback.of_iso_pullback ⟨hXi.hom_ext _ _⟩
     (hXi.uniqueUpToIso (hEi.ofIso (asIso (pullback.fst _ _)).symm))
     (hXi.hom_ext _ _) (hXi.hom_ext _ _)
@@ -414,7 +416,7 @@ private lemma hasModel_of_isEmpty {X : Scheme.{u}} [IsEmpty X] (f : X ⟶ c.pt) 
 /-- **The glueing step of Stacks Tag 01ZM part (1).**  If `X` is covered by two quasi-compact
 opens each of which has a model over a stage, then `X` itself has a model over a stage: glue the
 two models along the isomorphism of Tag 081E between the two descents of the intersection. -/
-private lemma hasModel_of_sup (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma hasModel_of_sup (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     (f : X ⟶ c.pt) {A B : X.Opens} (hAB : A ⊔ B =
         ⊤) (hA : IsCompact A.carrier) (hB : IsCompact B.carrier)
     (hAm : HasModel D c (A.ι ≫ f)) (hBm : HasModel D c (B.ι ≫ f)) : HasModel D c f := by
@@ -433,17 +435,17 @@ private lemma hasModel_of_sup (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedS
   obtain ⟨g, hg, -, -⟩ := isPullback_of_glueData (c.π.app m) f hAB hmA hmB hVAe hVBe φ
     (pushout.desc qA qB hd) _ _ hjAq hjBq hpo hcov hint wA hwA hwB
   refine ⟨m, _, pushout.desc qA qB hd, g, ?_, hg⟩
-  have iqsA : QuasiSeparated qA := hqA.2.2
-  have iqcA : QuasiCompact qA := hqA.2.1
-  have iqsB : QuasiSeparated qB := hqB.2.2
-  have iqcB : QuasiCompact qB := hqB.2.1
-  have : QuasiSeparatedSpace ZA := quasiSeparatedSpace_of_quasiSeparated qA
-  have : CompactSpace ZA := QuasiCompact.compactSpace_of_compactSpace qA
-  have : QuasiSeparatedSpace ZB := quasiSeparatedSpace_of_quasiSeparated qB
-  have : CompactSpace ZB := QuasiCompact.compactSpace_of_compactSpace qB
+  have iqsA : AlgebraicGeometry.QuasiSeparated qA := hqA.2.2
+  have iqcA : AlgebraicGeometry.QuasiCompact qA := hqA.2.1
+  have iqsB : AlgebraicGeometry.QuasiSeparated qB := hqB.2.2
+  have iqcB : AlgebraicGeometry.QuasiCompact qB := hqB.2.1
+  have : QuasiSeparatedSpace ZA := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated qA
+  have : CompactSpace ZA := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace qA
+  have : QuasiSeparatedSpace ZB := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated qB
+  have : CompactSpace ZB := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace qB
   have : CompactSpace VA.toScheme := isCompact_iff_compactSpace.1 hVAc
-  have hzls : IsZariskiLocalAtSource @LocallyOfFinitePresentation :=
-    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
+  have hzls : AlgebraicGeometry.IsZariskiLocalAtSource @AlgebraicGeometry.LocallyOfFinitePresentation :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.FinitePresentation)
   have hCS : CompactSpace ↥(pushout VA.ι (φ.hom ≫ VB.ι)) := by
     rw [← isCompact_univ_iff, ← TopologicalSpace.Opens.coe_top, ← hcov,
       TopologicalSpace.Opens.coe_sup]
@@ -460,18 +462,18 @@ private lemma hasModel_of_sup (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedS
     · rw [hint]
       exact isCompact_range (VA.ι ≫ pushout.inl VA.ι (φ.hom ≫ VB.ι)).continuous
   refine ⟨?_, inferInstance, inferInstance⟩
-  refine IsZariskiLocalAtSource.of_iSup_eq_top
+  refine AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top
     (fun b : Bool => cond b (pushout.inl VA.ι (φ.hom ≫ VB.ι)).opensRange
       (pushout.inr VA.ι (φ.hom ≫ VB.ι)).opensRange) (by rw [iSup_bool_eq]; exact hcov) ?_
   rintro (_ | _)
   · dsimp only [Bool.cond_false]
-    rw [← IsOpenImmersion.isoOfRangeEq_inv_fac (pushout.inr VA.ι (φ.hom ≫ VB.ι))
-      (Scheme.Opens.ι _) (congrArg TopologicalSpace.Opens.carrier
+    rw [← AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac (pushout.inr VA.ι (φ.hom ≫ VB.ι))
+      (AlgebraicGeometry.Scheme.Opens.ι _) (congrArg TopologicalSpace.Opens.carrier
         (pushout.inr VA.ι (φ.hom ≫ VB.ι)).opensRange.opensRange_ι.symm), Category.assoc, hjBq]
     exact MorphismProperty.comp_mem _ _ _ inferInstance hqB.1
   · dsimp only [Bool.cond_true]
-    rw [← IsOpenImmersion.isoOfRangeEq_inv_fac (pushout.inl VA.ι (φ.hom ≫ VB.ι))
-      (Scheme.Opens.ι _) (congrArg TopologicalSpace.Opens.carrier
+    rw [← AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_inv_fac (pushout.inl VA.ι (φ.hom ≫ VB.ι))
+      (AlgebraicGeometry.Scheme.Opens.ι _) (congrArg TopologicalSpace.Opens.carrier
         (pushout.inl VA.ι (φ.hom ≫ VB.ι)).opensRange.opensRange_ι.symm), Category.assoc, hjAq]
     exact MorphismProperty.comp_mem _ _ _ inferInstance hqA.1
 
@@ -480,7 +482,7 @@ private lemma hasModel_of_sup (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedS
 /-- If `X` is covered by finitely many quasi-compact opens each of which has a model over a stage,
 then `X` has a model over a stage.  The induction glues two pieces at a time, which is why the
 quasi-compactness of the intersections is available at every step. -/
-private lemma hasModel_of_finite_cover (hc : IsLimit c) {X : Scheme.{u}} [QuasiSeparatedSpace X]
+private lemma hasModel_of_finite_cover (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}} [QuasiSeparatedSpace X]
     (f : X ⟶ c.pt) {J : Type u} [Finite J] (U : J → X.Opens) (hU : IsOpenCover U)
     (hUc : ∀ k, IsCompact (U k).carrier) (hUm : ∀ k, HasModel D c ((U k).ι ≫ f)) :
     HasModel D c f := by
@@ -507,7 +509,7 @@ private lemma hasModel_of_finite_cover (hc : IsLimit c) {X : Scheme.{u}} [QuasiS
       have : QuasiSeparatedSpace W'.toScheme :=
         QuasiSeparatedSpace.of_isOpenEmbedding W'.ι.isOpenEmbedding
       have hsup : (W'.ι ⁻¹ᵁ U k) ⊔ (W'.ι ⁻¹ᵁ (⨆ l ∈ T, U l : X.Opens)) = ⊤ := by
-        rw [← Scheme.Hom.preimage_sup, ← hW', Scheme.Opens.ι_preimage_self]
+        rw [← AlgebraicGeometry.Scheme.Hom.preimage_sup, ← hW', AlgebraicGeometry.Scheme.Opens.ι_preimage_self]
       have hsub : ∀ {V : X.Opens}, V ≤ W' → HasModel D c (V.ι ≫ f) →
           HasModel D c ((W'.ι ⁻¹ᵁ V).ι ≫ W'.ι ≫ f) := fun h hV => by
         refine HasModel.of_iso D c (isoOfImageEq _ _ (image_preimage_ι h)).symm ?_ hV
@@ -523,7 +525,7 @@ private lemma hasModel_of_finite_cover (hc : IsLimit c) {X : Scheme.{u}} [QuasiS
   have h := (key Finset.univ).2
   rw [htop] at h
   refine HasModel.of_iso D c (X.topIso).symm ?_ h
-  rw [Iso.symm_hom, ← Category.assoc, ← Scheme.topIso_hom, Iso.inv_hom_id, Category.id_comp]
+  rw [Iso.symm_hom, ← Category.assoc, ← AlgebraicGeometry.Scheme.topIso_hom, Iso.inv_hom_id, Category.id_comp]
 
 /-! ### Essential surjectivity -/
 
@@ -532,26 +534,26 @@ a scheme of finite presentation over a cofiltered limit of quasi-compact, quasi-
 with affine transition morphisms is the base change of a scheme of finite presentation over one of
 the stages. -/
 @[ega "IV 8.1.1" "more general", sga "3 VIB 10.0" "more general"]
-public theorem exists_isPullback_of_finitePresentation (hc : IsLimit c) {X : Scheme.{u}}
+public theorem exists_isPullback_of_finitePresentation (hc : IsLimit c) {X : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ c.pt) (hf : FinitePresentation f) :
-    ∃ (i : I) (Y : Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
+    ∃ (i : I) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
       FinitePresentation p ∧ IsPullback g f p (c.π.app i) := by
   obtain ⟨i₀⟩ := IsCofiltered.nonempty (C := I)
-  have : IsAffineHom (c.π.app i₀) := isAffineHom_π_app D c hc i₀
-  have : CompactSpace c.pt := QuasiCompact.compactSpace_of_compactSpace (c.π.app i₀)
-  have : QuasiSeparatedSpace c.pt := quasiSeparatedSpace_of_quasiSeparated (c.π.app i₀)
-  have h1 : LocallyOfFinitePresentation f := hf.1
-  have h2 : QuasiCompact f := hf.2.1
-  have h3 : QuasiSeparated f := hf.2.2
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : AlgebraicGeometry.IsAffineHom (c.π.app i₀) := AlgebraicGeometry.isAffineHom_π_app D c hc i₀
+  have : CompactSpace c.pt := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (c.π.app i₀)
+  have : QuasiSeparatedSpace c.pt := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app i₀)
+  have h1 : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.1
+  have h2 : AlgebraicGeometry.QuasiCompact f := hf.2.1
+  have h3 : AlgebraicGeometry.QuasiSeparated f := hf.2.2
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   obtain ⟨i, J, hJ, U, V, Vᵢ, Xᵢ, fᵢ, g, hcov, hall⟩ := exists_stage_isAffineModels D c hc f
   have : Finite J := hJ
   refine hasModel_of_finite_cover D c hc f U hcov (fun k => (hall k).1.isCompact) fun k => ?_
-  have haff : IsAffine (Xᵢ k) := (hall k).2.2.2.1
+  have haff : AlgebraicGeometry.IsAffine (Xᵢ k) := (hall k).2.2.2.1
   have : CompactSpace (Xᵢ k) := inferInstance
   have : QuasiSeparatedSpace (Xᵢ k) := inferInstance
-  have hlfp : LocallyOfFinitePresentation (fᵢ k) := (hall k).2.2.2.2.2.1
+  have hlfp : AlgebraicGeometry.LocallyOfFinitePresentation (fᵢ k) := (hall k).2.2.2.2.2.1
   exact ⟨i, Xᵢ k, fᵢ k ≫ (Vᵢ k).ι, g k,
     finitePresentation_of_compactSpace _ (MorphismProperty.comp_mem _ _ _ hlfp inferInstance),
     (hall k).2.2.2.2.2.2⟩
@@ -565,15 +567,15 @@ essential-surjectivity half of Stacks Tag 0EY1.  See
 same statement in the `CategoryTheory.Over.pullback` idiom, which is where the tag sits. -/
 @[ega "IV 8.8.3" "essential surjectivity"]
 public theorem exists_isPullback_of_finitePresentation_of_essentiallySmall {I : Type v}
-    [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) (hf : FinitePresentation f) :
-    ∃ (i : I) (Y : Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (hf : FinitePresentation f) :
+    ∃ (i : I) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
       FinitePresentation p ∧ IsPullback g f p (c.π.app i) := by
   let e := equivSmallModel.{u} I
   have : IsCofiltered (SmallModel.{u} I) := IsCofiltered.of_equivalence e
-  have h1 : ∀ {j k : SmallModel.{u} I} (a : j ⟶ k), IsAffineHom ((e.inverse ⋙ D).map a) := by
+  have h1 : ∀ {j k : SmallModel.{u} I} (a : j ⟶ k), AlgebraicGeometry.IsAffineHom ((e.inverse ⋙ D).map a) := by
     intros; dsimp; infer_instance
   have h2 : ∀ j : SmallModel.{u} I, CompactSpace ((e.inverse ⋙ D).obj j) := by
     intro j; dsimp; infer_instance
@@ -592,14 +594,14 @@ theory, and they are weaker than the `CategoryTheory.EssentiallySmall.{u}` of
 @[ega "IV 8.8.3" "essential surjectivity"]
 public theorem exists_isPullback_of_finitePresentation_of_initiallySmall {I : Type uI}
     [Category.{v} I] [IsCofiltered I] [LocallySmall.{u} I] [InitiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
-    {X : Scheme.{u}} (f : X ⟶ c.pt) (hf : FinitePresentation f) :
-    ∃ (i : I) (Y : Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ c.pt) (hf : FinitePresentation f) :
+    ∃ (i : I) (Y : AlgebraicGeometry.Scheme.{u}) (p : Y ⟶ D.obj i) (g : X ⟶ Y),
       FinitePresentation p ∧ IsPullback g f p (c.π.app i) := by
   have h₁ : ∀ {a b : CofilteredInitialModel.{u} I} (g : a ⟶ b),
-      IsAffineHom ((fromCofilteredInitialModel.{u} I ⋙ D).map g) := by
+      AlgebraicGeometry.IsAffineHom ((fromCofilteredInitialModel.{u} I ⋙ D).map g) := by
     intros; dsimp; infer_instance
   have h₂ : ∀ a, CompactSpace ((fromCofilteredInitialModel.{u} I ⋙ D).obj a) := by
     intro a; dsimp; infer_instance
@@ -625,8 +627,8 @@ stated with `CategoryTheory.Over.pullback`. The index hypothesis
   ega "IV 8.1.1" "more general",
   ega "IV 8.8.3" "essential surjectivity"]
 public theorem exists_model_of_finitePresentation_of_essentiallySmall {I : Type v}
-    [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ Scheme.{u}) (c : Cone D)
-    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D)
+    (hc : IsLimit c) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     [∀ i : I, CompactSpace (D.obj i)] [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (X : Over c.pt) (hX : FinitePresentation X.hom) :
     ∃ (i : I) (Xᵢ : Over (D.obj i)), FinitePresentation Xᵢ.hom ∧
@@ -655,30 +657,30 @@ index category at the scheme universe. -/
   ega "IV 8.8.2",
   ega "IV 8.8.3" "essential surjectivity", sga "3 VIB 10.0" "more general", sga "4 VII 5.2"]
 public theorem exists_model_of_finitePresentation {I : Type v} [Preorder I] [Nonempty I]
-    [IsDirected I (· ≤ ·)] [FinallySmall.{u} I] (D : Iᵒᵖ ⥤ Scheme.{u})
-    [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (D.map a)]
+    [IsDirected I (· ≤ ·)] [FinallySmall.{u} I] (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
+    [∀ {i j : Iᵒᵖ} (a : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map a)]
     [∀ i : Iᵒᵖ, CompactSpace (D.obj i)] [∀ i : Iᵒᵖ, QuasiSeparatedSpace (D.obj i)]
     (c : Cone D) (hc : IsLimit c) (X : Over c.pt)
     (hXqc : CompactSpace X.left) (hXqs : QuasiSeparatedSpace X.left)
-    (hX : LocallyOfFinitePresentation X.hom) :
+    (hX : AlgebraicGeometry.LocallyOfFinitePresentation X.hom) :
     ∃ (i : I) (Xᵢ : Over (D.obj (.op i))),
       CompactSpace Xᵢ.left ∧ QuasiSeparatedSpace Xᵢ.left ∧
-        LocallyOfFinitePresentation Xᵢ.hom ∧
+        AlgebraicGeometry.LocallyOfFinitePresentation Xᵢ.hom ∧
         Nonempty (X ≅ (Over.pullback (c.π.app (.op i))).obj Xᵢ) := by
   have := hXqc
   have := hXqs
-  have : IsAffineHom (c.π.app (.op (Classical.arbitrary I))) :=
+  have : AlgebraicGeometry.IsAffineHom (c.π.app (.op (Classical.arbitrary I))) :=
     isAffineHom_π_app_of_initiallySmall D c hc _
   have : CompactSpace c.pt :=
-    QuasiCompact.compactSpace_of_compactSpace (c.π.app (.op (Classical.arbitrary I)))
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (c.π.app (.op (Classical.arbitrary I)))
   have : QuasiSeparatedSpace c.pt :=
-    quasiSeparatedSpace_of_quasiSeparated (c.π.app (.op (Classical.arbitrary I)))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (c.π.app (.op (Classical.arbitrary I)))
   obtain ⟨i, Y, p, g, hp, hpb⟩ := exists_isPullback_of_finitePresentation_of_initiallySmall D c hc
     X.hom ⟨hX, inferInstance, inferInstance⟩
-  have h1 : QuasiCompact p := hp.2.1
-  have h2 : QuasiSeparated p := hp.2.2
-  exact ⟨i.unop, Over.mk p, QuasiCompact.compactSpace_of_compactSpace p,
-    quasiSeparatedSpace_of_quasiSeparated p, hp.1, ⟨Over.isoMk hpb.isoPullback (by simp)⟩⟩
+  have h1 : AlgebraicGeometry.QuasiCompact p := hp.2.1
+  have h2 : AlgebraicGeometry.QuasiSeparated p := hp.2.2
+  exact ⟨i.unop, Over.mk p, AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace p,
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated p, hp.1, ⟨Over.isoMk hpb.isoPullback (by simp)⟩⟩
 
 /-- **Stacks Tag 01ZM part (1) discharges
 `AlgebraicGeometry.LimitDescent.HasFinitePresentationModels`**, the hypothesis under which the
@@ -691,3 +693,4 @@ public theorem hasFinitePresentationModels : HasFinitePresentationModels.{u} := 
 end LimitDescent
 
 end AlgebraicGeometry
+end Stacks

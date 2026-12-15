@@ -85,14 +85,16 @@ so there is no square for it to be a statement about.
 * [Stacks Project, Tag 0DV6](https://stacks.math.columbia.edu/tag/0DV6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohomology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.ConstantSheaf Stacks.GroupCohomology
 open scoped FintypeCatDiscrete
 
 universe u r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X)
 
@@ -109,7 +111,7 @@ private theorem nonempty_iso_comp_inverse_of_iso
     Nonempty ((EX.inverse ⋙ G) ⋙ R ≅ Q ⋙ EY.inverse ⋙ H) :=
   ⟨Functor.associator EX.inverse G R ≪≫ Functor.isoWhiskerLeft EX.inverse α ≪≫
     (Functor.associator EX.inverse P H).symm ≪≫
-    Functor.isoWhiskerRight (Equivalence.conjugateSquare EX EY β) H ≪≫
+    Functor.isoWhiskerRight (CategoryTheory.Equivalence.conjugateSquare EX EY β) H ≪≫
     Functor.associator Q EY.inverse H⟩
 
 section Sets
@@ -444,3 +446,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

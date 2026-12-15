@@ -88,26 +88,26 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 /-- The comparison isomorphism `S.mapOpcyclesIso F : (S.map F).opcycles ≅ F.obj S.opcycles` is
 compatible with the projections onto the opcycles. -/
 @[reassoc]
-lemma pOpcycles_comp_mapOpcyclesIso_hom :
+lemma _root_.Stacks.CategoryTheory.ShortComplex.pOpcycles_comp_mapOpcyclesIso_hom :
     (S.map F).pOpcycles ≫ (S.mapOpcyclesIso F).hom = F.map S.pOpcycles :=
   (S.rightHomologyData.map F).pOpcycles_comp_opcyclesIso_hom
 
 /-- The inverse form of `ShortComplex.pOpcycles_comp_mapOpcyclesIso_hom`. -/
 @[reassoc]
-lemma map_pOpcycles_comp_mapOpcyclesIso_inv :
+lemma _root_.Stacks.CategoryTheory.ShortComplex.map_pOpcycles_comp_mapOpcyclesIso_inv :
     F.map S.pOpcycles ≫ (S.mapOpcyclesIso F).inv = (S.map F).pOpcycles := by
-  rw [← pOpcycles_comp_mapOpcyclesIso_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [← Stacks.CategoryTheory.ShortComplex.pOpcycles_comp_mapOpcyclesIso_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- The comparison isomorphisms of homology and of opcycles are compatible with the inclusions
 `homologyι` of homology into opcycles. -/
 @[reassoc]
-lemma mapHomologyIso_inv_comp_homologyι :
+lemma _root_.Stacks.CategoryTheory.ShortComplex.mapHomologyIso_inv_comp_homologyι :
     (S.mapHomologyIso F).inv ≫ (S.map F).homologyι =
       F.map S.homologyι ≫ (S.mapOpcyclesIso F).inv := by
   have := F.preservesFiniteColimits_of_preservesHomology
-  rw [← cancel_epi (F.map S.homologyπ), π_comp_mapHomologyIso_inv_assoc, homology_π_ι,
+  rw [← cancel_epi (F.map S.homologyπ), Stacks.CategoryTheory.ShortComplex.π_comp_mapHomologyIso_inv_assoc, homology_π_ι,
     ← F.map_comp_assoc, homology_π_ι, F.map_comp, Category.assoc,
-    map_pOpcycles_comp_mapOpcyclesIso_inv, mapCyclesIso_inv_comp_iCycles_assoc]
+    Stacks.CategoryTheory.ShortComplex.map_pOpcycles_comp_mapOpcyclesIso_inv, Stacks.CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_iCycles_assoc]
 
 end CategoryTheory.ShortComplex
 
@@ -118,13 +118,13 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
 /-- For a functor `F` preserving homology, the cycles of the complex `F(K)` are `F` applied to
 the cycles of `K`. -/
-def mapCyclesIso (K : HomologicalComplex C c) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
+def _root_.Stacks.HomologicalComplex.mapCyclesIso (K : HomologicalComplex C c) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
     (i : ι) : ((F.mapHomologicalComplex c).obj K).cycles i ≅ F.obj (K.cycles i) :=
   (K.sc i).mapCyclesIso F
 
 /-- For a functor `F` preserving homology, the opcycles of the complex `F(K)` are `F` applied to
 the opcycles of `K`. -/
-def mapOpcyclesIso (K : HomologicalComplex C c) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
+def _root_.Stacks.HomologicalComplex.mapOpcyclesIso (K : HomologicalComplex C c) (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
     (i : ι) : ((F.mapHomologicalComplex c).obj K).opcycles i ≅ F.obj (K.opcycles i) :=
   (K.sc i).mapOpcyclesIso F
 
@@ -132,61 +132,61 @@ variable (F : C ⥤ D) [F.Additive] [F.PreservesHomology]
 
 /-- The identification `mapCyclesIso` is compatible with the inclusions of the cycles. -/
 @[reassoc]
-lemma mapCyclesIso_inv_comp_iCycles (K : HomologicalComplex C c) (i : ι) :
-    (K.mapCyclesIso F i).inv ≫ ((F.mapHomologicalComplex c).obj K).iCycles i =
+lemma _root_.Stacks.HomologicalComplex.mapCyclesIso_inv_comp_iCycles (K : HomologicalComplex C c) (i : ι) :
+    ((Stacks.HomologicalComplex.mapCyclesIso K F i)).inv ≫ ((F.mapHomologicalComplex c).obj K).iCycles i =
       F.map (K.iCycles i) :=
-  (K.sc i).mapCyclesIso_inv_comp_iCycles F
+  (Stacks.CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_iCycles (K.sc i) F)
 
 /-- The identification `mapOpcyclesIso` is compatible with the projections onto the opcycles. -/
 @[reassoc]
-lemma map_pOpcycles_comp_mapOpcyclesIso_inv (K : HomologicalComplex C c) (i : ι) :
-    F.map (K.pOpcycles i) ≫ (K.mapOpcyclesIso F i).inv =
+lemma _root_.Stacks.HomologicalComplex.map_pOpcycles_comp_mapOpcyclesIso_inv (K : HomologicalComplex C c) (i : ι) :
+    F.map (K.pOpcycles i) ≫ ((Stacks.HomologicalComplex.mapOpcyclesIso K F i)).inv =
       ((F.mapHomologicalComplex c).obj K).pOpcycles i :=
-  (K.sc i).map_pOpcycles_comp_mapOpcyclesIso_inv F
+  (Stacks.CategoryTheory.ShortComplex.map_pOpcycles_comp_mapOpcyclesIso_inv (K.sc i) F)
 
 /-- The identifications `mapHomologyIso` and `mapOpcyclesIso` are compatible with the inclusions
 of homology into opcycles. -/
 @[reassoc]
-lemma map_homologyι_comp_mapOpcyclesIso_inv (K : HomologicalComplex C c) (i : ι) :
-    F.map (K.homologyι i) ≫ (K.mapOpcyclesIso F i).inv =
-      (K.mapHomologyIso F i).inv ≫ ((F.mapHomologicalComplex c).obj K).homologyι i :=
-  ((K.sc i).mapHomologyIso_inv_comp_homologyι F).symm
+lemma _root_.Stacks.HomologicalComplex.map_homologyι_comp_mapOpcyclesIso_inv (K : HomologicalComplex C c) (i : ι) :
+    F.map (K.homologyι i) ≫ ((Stacks.HomologicalComplex.mapOpcyclesIso K F i)).inv =
+      ((Stacks.HomologicalComplex.mapHomologyIso K F i)).inv ≫ ((F.mapHomologicalComplex c).obj K).homologyι i :=
+  ((Stacks.CategoryTheory.ShortComplex.mapHomologyIso_inv_comp_homologyι (K.sc i) F)).symm
 
 /-- The identifications `mapCyclesIso` and `mapHomologyIso` are compatible with the projections
 of cycles onto homology. -/
 @[reassoc]
-lemma mapCyclesIso_inv_comp_homologyπ_comp_mapHomologyIso_hom (K : HomologicalComplex C c)
+lemma _root_.Stacks.HomologicalComplex.mapCyclesIso_inv_comp_homologyπ_comp_mapHomologyIso_hom (K : HomologicalComplex C c)
     (i : ι) :
-    (K.mapCyclesIso F i).inv ≫ ((F.mapHomologicalComplex c).obj K).homologyπ i ≫
-      (K.mapHomologyIso F i).hom = F.map (K.homologyπ i) :=
-  (K.sc i).mapCyclesIso_inv_comp_homologyπ F
+    ((Stacks.HomologicalComplex.mapCyclesIso K F i)).inv ≫ ((F.mapHomologicalComplex c).obj K).homologyπ i ≫
+      ((Stacks.HomologicalComplex.mapHomologyIso K F i)).hom = F.map (K.homologyπ i) :=
+  (Stacks.CategoryTheory.ShortComplex.mapCyclesIso_inv_comp_homologyπ (K.sc i) F)
 
 /-- The identification `mapCyclesIso` is natural in the complex. -/
 @[reassoc]
-lemma map_cyclesMap_comp_mapCyclesIso_inv {K L : HomologicalComplex C c} (φ : K ⟶ L) (i : ι) :
-    F.map (cyclesMap φ i) ≫ (L.mapCyclesIso F i).inv =
-      (K.mapCyclesIso F i).inv ≫ cyclesMap ((F.mapHomologicalComplex c).map φ) i :=
+lemma _root_.Stacks.HomologicalComplex.map_cyclesMap_comp_mapCyclesIso_inv {K L : HomologicalComplex C c} (φ : K ⟶ L) (i : ι) :
+    F.map (cyclesMap φ i) ≫ ((Stacks.HomologicalComplex.mapCyclesIso L F i)).inv =
+      ((Stacks.HomologicalComplex.mapCyclesIso K F i)).inv ≫ cyclesMap ((F.mapHomologicalComplex c).map φ) i :=
   ShortComplex.mapCyclesIso_inv_naturality ((shortComplexFunctor C c i).map φ) F
 
 /-- The identification `mapOpcyclesIso` is natural in the complex. -/
 @[reassoc]
-lemma map_opcyclesMap_comp_mapOpcyclesIso_inv {K L : HomologicalComplex C c} (φ : K ⟶ L)
+lemma _root_.Stacks.HomologicalComplex.map_opcyclesMap_comp_mapOpcyclesIso_inv {K L : HomologicalComplex C c} (φ : K ⟶ L)
     (i : ι) :
-    F.map (opcyclesMap φ i) ≫ (L.mapOpcyclesIso F i).inv =
-      (K.mapOpcyclesIso F i).inv ≫ opcyclesMap ((F.mapHomologicalComplex c).map φ) i :=
+    F.map (opcyclesMap φ i) ≫ ((Stacks.HomologicalComplex.mapOpcyclesIso L F i)).inv =
+      ((Stacks.HomologicalComplex.mapOpcyclesIso K F i)).inv ≫ opcyclesMap ((F.mapHomologicalComplex c).map φ) i :=
   ShortComplex.mapOpcyclesIso_inv_naturality ((shortComplexFunctor C c i).map φ) F
 
 /-- The identifications `mapOpcyclesIso` and `mapCyclesIso` are compatible with the morphisms
 `opcyclesToCycles` from opcycles to cycles. -/
 @[reassoc]
-lemma map_opcyclesToCycles_comp_mapCyclesIso_inv (K : HomologicalComplex C c) (i j : ι) :
-    F.map (K.opcyclesToCycles i j) ≫ (K.mapCyclesIso F j).inv =
-      (K.mapOpcyclesIso F i).inv ≫ ((F.mapHomologicalComplex c).obj K).opcyclesToCycles i j := by
+lemma _root_.Stacks.HomologicalComplex.map_opcyclesToCycles_comp_mapCyclesIso_inv (K : HomologicalComplex C c) (i j : ι) :
+    F.map (K.opcyclesToCycles i j) ≫ ((Stacks.HomologicalComplex.mapCyclesIso K F j)).inv =
+      ((Stacks.HomologicalComplex.mapOpcyclesIso K F i)).inv ≫ ((F.mapHomologicalComplex c).obj K).opcyclesToCycles i j := by
   have := F.preservesFiniteColimits_of_preservesHomology
   rw [← cancel_epi (F.map (K.pOpcycles i)),
     ← cancel_mono (((F.mapHomologicalComplex c).obj K).iCycles j)]
-  simp only [Category.assoc, mapCyclesIso_inv_comp_iCycles,
-    map_pOpcycles_comp_mapOpcyclesIso_inv_assoc, pOpcycles_opcyclesToCycles_iCycles]
+  simp only [Category.assoc, Stacks.HomologicalComplex.mapCyclesIso_inv_comp_iCycles,
+    Stacks.HomologicalComplex.map_pOpcycles_comp_mapOpcyclesIso_inv_assoc, pOpcycles_opcyclesToCycles_iCycles]
   rw [← F.map_comp, ← F.map_comp, pOpcycles_opcyclesToCycles_iCycles]
   rfl
 
@@ -201,7 +201,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 include hS in
 /-- A functor preserving homology carries a short exact sequence of complexes to a short exact
 sequence of complexes. -/
-lemma map_mapHomologicalComplex : (S.map (F.mapHomologicalComplex c)).ShortExact := by
+lemma _root_.Stacks.CategoryTheory.ShortComplex.ShortExact.map_mapHomologicalComplex : (S.map (F.mapHomologicalComplex c)).ShortExact := by
   have := F.preservesFiniteLimits_of_preservesHomology
   have := F.preservesFiniteColimits_of_preservesHomology
   refine HomologicalComplex.shortExact_of_degreewise_shortExact _ fun i => ?_
@@ -211,10 +211,10 @@ lemma map_mapHomologicalComplex : (S.map (F.mapHomologicalComplex c)).ShortExact
 homology and a short exact sequence `S` of complexes, the connecting morphism of the homology
 sequence of `F(S)` is `F` applied to that of `S`, under the identifications
 `Hᵢ(F(K)) ≅ F(Hᵢ(K))`. -/
-theorem δ_comp_mapHomologyIso_hom (hS' : (S.map (F.mapHomologicalComplex c)).ShortExact)
+theorem _root_.Stacks.CategoryTheory.ShortComplex.ShortExact.δ_comp_mapHomologyIso_hom (hS' : (S.map (F.mapHomologicalComplex c)).ShortExact)
     (i j : ι) (hij : c.Rel i j) :
-    hS'.δ i j hij ≫ (S.X₁.mapHomologyIso F j).hom =
-      (S.X₃.mapHomologyIso F i).hom ≫ F.map (hS.δ i j hij) := by
+    hS'.δ i j hij ≫ ((Stacks.HomologicalComplex.mapHomologyIso S.X₁ F j)).hom =
+      ((Stacks.HomologicalComplex.mapHomologyIso S.X₃ F i)).hom ≫ F.map (hS.δ i j hij) := by
   have := F.preservesFiniteColimits_of_preservesHomology
   let E := HomologicalComplex.HomologySequence.snakeInput hS i j hij
   let p₁ : E.P ⟶ S.X₂.opcycles i := pullback.fst _ _
@@ -226,25 +226,25 @@ theorem δ_comp_mapHomologyIso_hom (hS' : (S.map (F.mapHomologicalComplex c)).Sh
     E.φ₁_L₂_f
   have hδ : p₂ ≫ hS.δ i j hij = q ≫ S.X₁.homologyπ j := E.snd_δ
   have : Epi p₂ := (inferInstance : Epi E.L₀'.g)
-  have key := hS'.δ_eq' i j hij (F.map p₂ ≫ (S.X₃.mapHomologyIso F i).inv)
-    (F.map p₁ ≫ (S.X₂.mapOpcyclesIso F i).inv) (F.map q ≫ (S.X₁.mapCyclesIso F j).inv)
+  have key := hS'.δ_eq' i j hij (F.map p₂ ≫ ((Stacks.HomologicalComplex.mapHomologyIso S.X₃ F i)).inv)
+    (F.map p₁ ≫ ((Stacks.HomologicalComplex.mapOpcyclesIso S.X₂ F i)).inv) (F.map q ≫ ((Stacks.HomologicalComplex.mapCyclesIso S.X₁ F j)).inv)
     (by
       change _ ≫ HomologicalComplex.opcyclesMap ((F.mapHomologicalComplex c).map S.g) i = _
-      rw [Category.assoc, ← HomologicalComplex.map_opcyclesMap_comp_mapOpcyclesIso_inv,
+      rw [Category.assoc, ← Stacks.HomologicalComplex.map_opcyclesMap_comp_mapOpcyclesIso_inv,
         ← F.map_comp_assoc, hp, F.map_comp_assoc,
-        HomologicalComplex.map_homologyι_comp_mapOpcyclesIso_inv, Category.assoc]
+        Stacks.HomologicalComplex.map_homologyι_comp_mapOpcyclesIso_inv, Category.assoc]
       rfl)
     (by
       change _ ≫ HomologicalComplex.cyclesMap ((F.mapHomologicalComplex c).map S.f) j = _
-      rw [Category.assoc, ← HomologicalComplex.map_cyclesMap_comp_mapCyclesIso_inv,
+      rw [Category.assoc, ← Stacks.HomologicalComplex.map_cyclesMap_comp_mapCyclesIso_inv,
         ← F.map_comp_assoc, hq, F.map_comp_assoc,
-        HomologicalComplex.map_opcyclesToCycles_comp_mapCyclesIso_inv, Category.assoc]
+        Stacks.HomologicalComplex.map_opcyclesToCycles_comp_mapCyclesIso_inv, Category.assoc]
       rfl)
   simp only [Category.assoc] at key
-  rw [← cancel_epi (S.X₃.mapHomologyIso F i).inv, Iso.inv_hom_id_assoc,
+  rw [← cancel_epi ((Stacks.HomologicalComplex.mapHomologyIso S.X₃ F i)).inv, Iso.inv_hom_id_assoc,
     ← cancel_epi (F.map p₂), ← F.map_comp, hδ, F.map_comp, reassoc_of% key]
   exact congrArg (F.map q ≫ ·)
-    (HomologicalComplex.mapCyclesIso_inv_comp_homologyπ_comp_mapHomologyIso_hom F S.X₁ j)
+    (Stacks.HomologicalComplex.mapCyclesIso_inv_comp_homologyπ_comp_mapHomologyIso_hom F S.X₁ j)
 
 end CategoryTheory.ShortComplex.ShortExact
 
@@ -290,7 +290,7 @@ abbrev simplicialShortComplex (P : SimplicialProjectiveResolution X) :
 projective resolution `P` form a short exact sequence, since the terms of `P` are projective. -/
 lemma shortExact_derivedComplex (P : SimplicialProjectiveResolution X) :
     ((h.simplicialShortComplex P).map (alternatingFaceMapComplex D)).ShortExact :=
-  ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
+  CategoryTheory.ShortComplex.ShortExact.map_alternatingFaceMapComplex_of_app fun n =>
     h.shortExact _ (P.projective n)
 
 /-- **The connecting morphism** `Lⱼ₊₁F₃(X) ⟶ LⱼF₁(X)` of the long exact sequence of simplicial
@@ -391,16 +391,16 @@ theorem derivedδ_comp_alternatingFaceMapHomologyMap {C' : Type*} [Category C'] 
     h.derivedδ P j ≫ alternatingFaceMapHomologyMap κ₁ j =
       alternatingFaceMapHomologyMap κ₃ (j + 1) ≫ H.map (h'.derivedδ Q j) := by
   have hT := h'.shortExact_derivedComplex Q
-  have hT' := hT.map_mapHomologicalComplex H
+  have hT' := (CategoryTheory.ShortComplex.ShortExact.map_mapHomologicalComplex (hS := hT) H)
   let ψ : (h.simplicialShortComplex P).map (alternatingFaceMapComplex D) ⟶
       ((h'.simplicialShortComplex Q).map (alternatingFaceMapComplex D')).map
         (H.mapHomologicalComplex _) :=
     { τ₁ := (alternatingFaceMapComplex D).map κ₁ ≫
-        (alternatingFaceMapComplexCompIso (Q.obj ⋙ G₁) H).hom
+        (AlgebraicTopology.alternatingFaceMapComplexCompIso (Q.obj ⋙ G₁) H).hom
       τ₂ := (alternatingFaceMapComplex D).map κ₂ ≫
-        (alternatingFaceMapComplexCompIso (Q.obj ⋙ G₂) H).hom
+        (AlgebraicTopology.alternatingFaceMapComplexCompIso (Q.obj ⋙ G₂) H).hom
       τ₃ := (alternatingFaceMapComplex D).map κ₃ ≫
-        (alternatingFaceMapComplexCompIso (Q.obj ⋙ G₃) H).hom
+        (AlgebraicTopology.alternatingFaceMapComplexCompIso (Q.obj ⋙ G₃) H).hom
       comm₁₂ := by
         ext n
         simpa using (NatTrans.congr_app h₁₂ (op ⦋n⦌)).symm
@@ -409,7 +409,7 @@ theorem derivedδ_comp_alternatingFaceMapHomologyMap {C' : Type*} [Category C'] 
         simpa using (NatTrans.congr_app h₂₃ (op ⦋n⦌)).symm }
   have e₁ := HomologicalComplex.HomologySequence.δ_naturality ψ
     (h.shortExact_derivedComplex P) hT' (j + 1) j (by simp)
-  have e₂ := hT.δ_comp_mapHomologyIso_hom H hT' (j + 1) j (by simp)
+  have e₂ := (CategoryTheory.ShortComplex.ShortExact.δ_comp_mapHomologyIso_hom (hS := hT) H hT' (j + 1) j (by simp))
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) e₁).trans
     ((Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) e₂).trans (Category.assoc _ _ _).symm)))
 

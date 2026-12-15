@@ -42,6 +42,7 @@ resolution in that file's generic sections.
 * [Stacks Project, Tag 09PB](https://stacks.math.columbia.edu/tag/09PB)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isClosedUnderIsomorphisms
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
@@ -58,23 +59,24 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- On an affine represented algebraic space, `K ⊗^L Φ(M)` has quasi-coherent cohomology for
 every `K` in `D_QCoh` and every `M` in `D(R)`, `Φ` the derived associated module. The property
 of `M` is closed under direct sums and triangles and holds on the shifts of `R`, where
 `K ⊗^L 𝒪[k] ≅ K[k]`; so it holds everywhere (Stacks 09PB). -/
 private theorem qcohDerived_smallEtaleDerivedTensor_representedAffineDerivedAssociated
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (K : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)))
     (hK : QcohDerived B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ K)
@@ -123,7 +125,7 @@ private theorem qcohDerived_smallEtaleDerivedTensor_representedAffineDerivedAsso
 /-- Stacks 08F5 on an affine represented algebraic space: every object of `D_QCoh` is the derived
 associated module of an object of `D(R)`. -/
 private theorem qcohDerived_smallEtaleDerivedTensor_represented
-    (U : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
+    (U : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
     (K L : DerivedCategory (Modules.{u, u} B S hS (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS U)))
     (hK : QcohDerived B S hS ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ K)
@@ -151,7 +153,7 @@ theorem qcohDerived_smallEtaleDerivedTensor (X : AlgebraicSpaces B S hS)
     (hK : QcohDerived B S hS X K) (hL : QcohDerived B S hS X L) :
     QcohDerived B S hS X (((smallEtaleDerivedTensor B S hS X).obj K).obj L) := by
   suffices h : ∀ A : SmallEtale B S hS X.obj,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       DerivedQuasicoherentPullback B S hS (chartToSpace B S hS X A)
         (isEtale_chartToSpace B S hS X A) (((smallEtaleDerivedTensor B S hS X).obj K).obj L) from
     fun n => isQuasicoherentOnSite_of_forall_affine_chart B S hS _ fun A hA =>
@@ -170,3 +172,4 @@ theorem qcohDerived_smallEtaleDerivedTensor (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

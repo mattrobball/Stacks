@@ -42,7 +42,8 @@ locally a linear combination of the chosen ones.
 
 noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite RingedSpaceModuleAdjunction
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite RingedSpaceModuleAdjunction
   TopologicalSpace Limits
 
 universe u v
@@ -803,3 +804,4 @@ public theorem isFiniteType_of_isFiniteType_modulePullback
   exact SheafOfModules.IsFiniteType.mk.{u, u, u} ⟨data, hdata⟩
 
 end AlgebraicGeometry
+end Stacks

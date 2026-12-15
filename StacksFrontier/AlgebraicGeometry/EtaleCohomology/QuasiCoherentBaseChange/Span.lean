@@ -26,20 +26,22 @@ is onto and commutes with the base change maps and with the multiplications.
 * `AlgebraicGeometry.QcohEtale.spans_of_forall`: the induction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open Stacks.EtaleCohomology
 
 universe w u
 
 namespace AlgebraicGeometry.QcohEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback
 
 section ScalarConnecting
 
-variable {Z : Scheme.{u}} [HasExt.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1})]
+variable {Z : AlgebraicGeometry.Scheme.{u}} [HasExt.{w} (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1})]
 
 /-- Multiplication by a global function, as an endomorphism of `etaleShortComplex S`. -/
 def scalarShortComplex (S : ShortComplex Z.Modules) [S.X₁.IsQuasicoherent]
@@ -61,22 +63,22 @@ theorem mk₀_scalar_comp_extClass (S : ShortComplex Z.Modules) [S.X₁.IsQuasic
 
 end ScalarConnecting
 
-variable {X Y : Scheme.{u}} (g : Y ⟶ X)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ X)
   [HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})]
   [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
   {K : Type*} (c : K → Γ(Y, ⊤))
 
 /-- The images of classes downstairs, multiplied by the functions `c a`. -/
 def scaledImage (F : X.Modules) [F.IsQuasicoherent] (q : ℕ) :
-    Set (Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj F)) q) :=
+    Set (Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) q) :=
   {z | ∃ (a : K) (x : Sheaf.H.{w} (etaleSheaf F) q),
     z = (restriction g F q x).comp
-      (Ext.mk₀ (etaleScalar ((Scheme.Modules.pullback g).obj F) (c a))) (add_zero q)}
+      (Ext.mk₀ (etaleScalar ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F) (c a))) (add_zero q)}
 
 /-- **The base change map spans in degree `q`**: every class of `H^q(Y_étale, (g^* ℱ)ᵉ)` is a
 finite sum of images of classes of `H^q(X_étale, ℱᵉ)` multiplied by functions `c a`. -/
 def Spans (F : X.Modules) [F.IsQuasicoherent] (q : ℕ) : Prop :=
-  ∀ y : Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj F)) q,
+  ∀ y : Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj F)) q,
     y ∈ AddSubgroup.closure (scaledImage g c F q)
 
 /-- **The dimension-shifting step.** -/
@@ -84,12 +86,12 @@ theorem spans_succ (S : ShortComplex X.Modules) [S.X₁.IsQuasicoherent] [S.X₂
     [S.X₃.IsQuasicoherent] (hS : (etaleShortComplex S).ShortExact)
     (hS' : (etaleShortComplex (pullbackShortComplex g S)).ShortExact) (q : ℕ)
     (hvan : Subsingleton
-      (Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj S.X₂)) (q + 1)))
+      (Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj S.X₂)) (q + 1)))
     (h : Spans.{w} g c S.X₃ q) : Spans.{w} g c S.X₁ (q + 1) := by
   intro y
   obtain ⟨z, rfl⟩ := Ext.covariant_sequence_exact₁ _ hS' y (@Subsingleton.elim _ hvan _ _) rfl
-  let δ : Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj S.X₃)) q →+
-      Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj S.X₁)) (q + 1) :=
+  let δ : Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj S.X₃)) q →+
+      Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj S.X₁)) (q + 1) :=
     hS'.extClass.postcomp _ (rfl : q + 1 = q + 1)
   change δ z ∈ _
   refine (AddSubgroup.closure_le
@@ -115,7 +117,7 @@ theorem spans_of_forall
       (etaleShortComplex (ShortComplex.mk i p w)).ShortExact ∧
       (etaleShortComplex (pullbackShortComplex g (ShortComplex.mk i p w))).ShortExact ∧
       ∀ q : ℕ, Subsingleton
-        (Sheaf.H.{w} (etaleSheaf ((Scheme.Modules.pullback g).obj G)) (q + 1)))
+        (Sheaf.H.{w} (etaleSheaf ((AlgebraicGeometry.Scheme.Modules.pullback g).obj G)) (q + 1)))
     (q : ℕ) : ∀ (F : X.Modules) [F.IsQuasicoherent], Spans.{w} g c F q := by
   induction q with
   | zero => exact hzero
@@ -127,3 +129,4 @@ theorem spans_of_forall
 end AlgebraicGeometry.QcohEtale
 
 end
+end Stacks

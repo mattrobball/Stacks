@@ -137,7 +137,7 @@ def FirstChernCapCommutesOnComponents : Prop :=
 subschemes of `X` instead of on points: the two are the same datum, by
 `Stacks.Chow.integralComponentAt_genericPointOf`. -/
 theorem firstChernCapCommutesOnComponents_of_components
-    (h : ∀ (W : X.IdealSheafData) (hW : IsIntegral W.subscheme)
+    (h : ∀ (W : X.IdealSheafData) (hW : AlgebraicGeometry.IsIntegral W.subscheme)
       (hDim : schemeDeltaDimension C (W.subschemeι ≫ p) = ((k + 1 + 1 : ℤ) : EInt)),
       (firstChernCapRule C p k chernL).extendCycleGroup
           (firstChernComponentCycle C p (k + 1) chernNUp W hW hDim) =
@@ -145,7 +145,7 @@ theorem firstChernCapCommutesOnComponents_of_components
           (firstChernComponentCycle C p (k + 1) chernLUp W hW hDim)) :
     FirstChernCapCommutesOnComponents C p k chernL chernN chernLUp chernNUp := by
   intro x hdim
-  have hW : IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
+  have hW : AlgebraicGeometry.IsIntegral (integralComponentAt x).subscheme := isIntegral_integralComponentAt x
   have hDim : schemeDeltaDimension C ((integralComponentAt x).subschemeι ≫ p) =
       ((k + 1 + 1 : ℤ) : EInt) := by
     rw [schemeDeltaDimension_integralComponentAt C p x, hdim]

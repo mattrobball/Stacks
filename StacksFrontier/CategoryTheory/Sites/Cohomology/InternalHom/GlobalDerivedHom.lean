@@ -88,9 +88,10 @@ kept (`Stacks.Cohomology.LerayOfToposHom.derivedGlobalSectionsPushforwardIso`).
 * [Stacks Project, Tag 0A97](https://stacks.math.columbia.edu/tag/0A97)
 * [Stacks Project, Tag 0D6I](https://stacks.math.columbia.edu/tag/0D6I)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.ModuleSections
 open Stacks.Cohomology.SiteModules
 
@@ -363,3 +364,4 @@ def globalDerivedHomModulesDegreeZeroEquiv
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

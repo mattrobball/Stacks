@@ -67,15 +67,17 @@ spelling. Everything else is written in one of those spellings throughout.
 * [Stacks Project, Tag 03S3](https://stacks.math.columbia.edu/tag/03S3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
 
 /-! ### Base change of the graph along a morphism of étale test objects -/
 
@@ -247,12 +249,12 @@ public theorem etaleGraphFiniteSupport_baseChange :
   refine Set.Subset.antisymm ?_ ?_
   · rintro p ⟨w, rfl⟩
     refine ⟨((SmallEtale.toScheme B U.obj.left.obj U.obj.left.property).map g).base w, ?_⟩
-    simpa only [Scheme.Hom.comp_apply] using congr(($hnat).base w).symm
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using congr(($hnat).base w).symm
   · intro x hx
     have H := graphHom_isPullback B X hX U g
-    let _ : IsOpenImmersion (graphHom B X hX U W) :=
+    let _ : AlgebraicGeometry.IsOpenImmersion (graphHom B X hX U W) :=
       isOpenImmersion_etaleGraphMap B X hX U W
-    obtain ⟨y, hy⟩ := (IsOpenImmersion.range_pullbackFst (graphHom B X hX U W)
+    obtain ⟨y, hy⟩ := (AlgebraicGeometry.IsOpenImmersion.range_pullbackFst (graphHom B X hX U W)
       (graphBaseChange B X hX U g)).ge hx
     refine ⟨H.isoPullback.inv.base y, ?_⟩
     exact congr(($H.isoPullback_inv_fst).base y).trans hy
@@ -485,7 +487,7 @@ abelian sheaf supported on it, bundled with the identities characterising them. 
 projection of the graph is the identity of `W` and the second is the structure morphism
 `W ⟶ U`; the support is the image of the graph, and restriction along the factorized graph
 recovers the section the supported section was built from. -/
-public structure GraphSupportedSectionData (B : BigEtaleSite.{u}) (X : Scheme.{u})
+public structure GraphSupportedSectionData (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u})
     (hX : B.Contains X) (U : SmallEtale B X hX)
     (W : SmallEtale B U.obj.left.obj U.obj.left.property) where
   /-- The support of `U ×_X W` carried by the graph of `W → U`. -/
@@ -550,3 +552,4 @@ public def graphSupportedSection (W : SmallEtale B U.obj.left.obj U.obj.left.pro
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

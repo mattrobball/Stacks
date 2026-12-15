@@ -70,7 +70,7 @@ namespace Stacks.Chow
 open Stacks.Divisors
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (p : X ⟶ C.S) [LocallyOfFiniteType p]
-  [IsIntegral X] (n : ℤ) (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
+  [AlgebraicGeometry.IsIntegral X] (n : ℤ) (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L]
 
 /-- **The Weil divisor class of an invertible module, Stacks 02SJ (2).** On an integral scheme `X`

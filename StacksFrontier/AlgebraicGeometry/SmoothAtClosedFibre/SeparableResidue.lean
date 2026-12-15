@@ -77,7 +77,7 @@ def residueFieldIsoFibreStalk
       IsLocalRing.maximalIdeal (X.presheaf.stalk x)) :
     X.residueField x ≅ (f.fiber (f x)).presheaf.stalk (f.asFiber x) :=
   RingEquiv.toCommRingCatIso
-    ((Ideal.quotEquivOfEq hm.symm).trans (quotientStalkEquivFiberStalk f x))
+    ((Ideal.quotEquivOfEq hm.symm).trans (AlgebraicGeometry.quotientStalkEquivFiberStalk f x))
 
 /-- **The `κ(f x)`-structure on the local ring of the fibre is the residue field extension.**
 At a weakly unramified point the action of `κ(f x)` on the fibre stalk is
@@ -97,7 +97,7 @@ theorem kappaToFibreStalk_eq_residueFieldMap_comp
   congr 1
   refine CommRingCat.hom_ext (RingHom.ext fun t => ?_)
   rw [CommRingCat.hom_comp, CommRingCat.hom_comp]
-  exact (quotientStalkEquivFiberStalk_mk f x _).symm
+  exact (AlgebraicGeometry.quotientStalkEquivFiberStalk_mk f x _).symm
 
 /-- The residue field extension and the `κ(f x)`-algebra structure of the local ring of the
 fibre are isomorphic arrows at a weakly unramified point. -/
@@ -154,7 +154,7 @@ extension alone.
 
 Both local rings are then fields, so flatness and weak unramifiedness are automatic. -/
 theorem smoothAt_of_mem_genericPoints_of_formallySmooth_residueFieldMap
-    [LocallyOfFinitePresentation f] [IsReduced X] [IsReduced S]
+    [LocallyOfFinitePresentation f] [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsReduced S]
     (hx : x ∈ genericPoints X) (hfx : f x ∈ genericPoints S)
     (hres : (f.residueFieldMap x).hom.FormallySmooth) :
     InfinitesimalLifting.SmoothAt f x := by

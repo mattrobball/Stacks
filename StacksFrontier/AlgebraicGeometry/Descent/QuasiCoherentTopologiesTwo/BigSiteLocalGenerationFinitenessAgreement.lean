@@ -256,9 +256,9 @@ one implication of a clause whose equivalence is
 `AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_baseAssociatedModule_iff`. -/
 public theorem isLocallyGeneratedByOnSite_of_comparisonPushforward
     (M : _root_.SheafOfModules.{w} R) (r : ℕ)
-    (hM : _root_.SheafOfModules.IsLocallyGeneratedByOnSite
+    (hM : IsLocallyGeneratedByOnSite
       ((comparisonPushforward.{u, v, w, w} h R).obj M) r) :
-    _root_.SheafOfModules.IsLocallyGeneratedByOnSite M r := by
+    IsLocallyGeneratedByOnSite M r := by
   intro U
   obtain ⟨T, hT⟩ := hM U
   refine ⟨⟨T.val, h _ T.property⟩, fun V f hf => ?_⟩
@@ -302,7 +302,7 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The pullback direction, at every `τ` -/
 
@@ -315,35 +315,35 @@ being a left adjoint, and carries the unit object to the unit object, so
 touching its index type; then
 `AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOverObjIso` — the step Stacks 03DV leaves
 implicit — moves the result to the restriction of `𝓗^a`. -/
-public noncomputable def generatingSectionsBaseAssociatedModuleOver (τ : SiteKind) (V : S.Opens)
+public noncomputable def _root_.Stacks.AlgebraicGeometry.BigFppfOver.generatingSectionsBaseAssociatedModuleOver (τ : Stacks.AlgebraicGeometry.SiteKind) (V : S.Opens)
     (𝓗 : S.Modules)
     (σ : (SheafOfModules.over.{u} (R := S.ringCatSheaf) 𝓗 V).GeneratingSections) :
-    (((baseAssociatedModule B S hS τ).obj 𝓗).over
-      ((opensToBig B S hS).obj V)).GeneratingSections :=
+    (((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗).over
+      ((Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj V)).GeneratingSections :=
   haveI : PreservesColimitsOfSize.{u, u}
-      (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V)) :=
+      (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V)) :=
     (SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (baseSliceStructureMap B S hS τ V)).leftAdjoint_preservesColimits
-  haveI : (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V)).IsLeftAdjoint :=
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V)).leftAdjoint_preservesColimits
+  haveI : (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V)).IsLeftAdjoint :=
     (SheafOfModules.pullbackPushforwardAdjunction.{u}
-      (baseSliceStructureMap B S hS τ V)).isLeftAdjoint
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V)).isLeftAdjoint
   haveI :
-      (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V)).PreservesEpimorphisms :=
+      (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V)).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_isLeftAdjoint _
-  haveI : Epi (baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom := IsIso.epi_of_iso _
+  haveI : Epi (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom := IsIso.epi_of_iso _
   (Stacks.Sheaves.QcohTypeComparison.generatingSectionsMap
-      (SheafOfModules.pullback.{u} (baseSliceStructureMap B S hS τ V))
+      (SheafOfModules.pullback.{u} (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))
       (asIso (SheafOfModules.pullbackObjUnitToUnit.{u}
-        (baseSliceStructureMap B S hS τ V))) σ).ofEpi
-    (baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom
+        (Stacks.AlgebraicGeometry.BigFppfOver.baseSliceStructureMap B S hS τ V))) σ).ofEpi
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModuleOverObjIso B S hS τ V 𝓗).hom
 
 /-- The index type of the transported family is the given one, so both the bound of Modules on
 Sites, Definition 03DL (4) and the finiteness of Definition 03DL (5) survive. -/
 @[simp]
-public theorem generatingSectionsBaseAssociatedModuleOver_I (τ : SiteKind) (V : S.Opens)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.generatingSectionsBaseAssociatedModuleOver_I (τ : Stacks.AlgebraicGeometry.SiteKind) (V : S.Opens)
     (𝓗 : S.Modules)
     (σ : (SheafOfModules.over.{u} (R := S.ringCatSheaf) 𝓗 V).GeneratingSections) :
-    (generatingSectionsBaseAssociatedModuleOver B S hS τ V 𝓗 σ).I = σ.I := rfl
+    (Stacks.AlgebraicGeometry.BigFppfOver.generatingSectionsBaseAssociatedModuleOver B S hS τ V 𝓗 σ).I = σ.I := rfl
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (4): the pullback direction, at
 the big site `(Sch/S)_τ` for every `τ ∈ {Zariski, étale, smooth, syntomic, fppf}`.**  If an
@@ -361,19 +361,19 @@ the conclusion.  No quasi-coherence enters this half.
 No `stacks` attribute: 05VG's clause for 03DL (4) asserts an equivalence, and this is one
 implication of it.  The equivalence is
 `AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_baseAssociatedModule_iff`. -/
-public theorem isLocallyGeneratedByOnSite_baseAssociatedModule_of_isLocallyGeneratedByOnSite
-    (τ : SiteKind) (𝓗 : S.Modules) (r : ℕ)
-    (h : SheafOfModules.IsLocallyGeneratedByOnSite (R := S.ringCatSheaf) 𝓗 r) :
-    SheafOfModules.IsLocallyGeneratedByOnSite ((baseAssociatedModule B S hS τ).obj 𝓗) r := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_baseAssociatedModule_of_isLocallyGeneratedByOnSite
+    (τ : Stacks.AlgebraicGeometry.SiteKind) (𝓗 : S.Modules) (r : ℕ)
+    (h : Stacks.SheafOfModules.IsLocallyGeneratedByOnSite (R := S.ringCatSheaf) 𝓗 r) :
+    Stacks.SheafOfModules.IsLocallyGeneratedByOnSite ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗) r := by
   obtain ⟨I, V, hV, hgen⟩ :=
     (Stacks.SheafOfModules.isLocallyGeneratedByOnSite_iff_exists_cover_generators
-      S.zariskiRingedSite 𝓗 r).1 h
+      (Stacks.AlgebraicGeometry.Scheme.zariskiRingedSite S) 𝓗 r).1 h
   refine (Stacks.SheafOfModules.isLocallyGeneratedByOnSite_iff_exists_cover_generators
-    (baseRingedSite B S hS τ) ((baseAssociatedModule B S hS τ).obj 𝓗) r).2
-      ⟨ULift.{u + 1} I, fun i => (opensToBig B S hS).obj (V i.down),
-        coversTop_baseOpensToBig_ulift B S hS τ V hV, fun i => ?_⟩
+    (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS τ) ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗) r).2
+      ⟨ULift.{u + 1} I, fun i => (Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj (V i.down),
+        Stacks.AlgebraicGeometry.BigFppfOver.coversTop_baseOpensToBig_ulift B S hS τ V hV, fun i => ?_⟩
   obtain ⟨σ, hσ⟩ := hgen i.down
-  exact ⟨generatingSectionsBaseAssociatedModuleOver B S hS τ (V i.down) 𝓗 σ, hσ⟩
+  exact ⟨Stacks.AlgebraicGeometry.BigFppfOver.generatingSectionsBaseAssociatedModuleOver B S hS τ (V i.down) 𝓗 σ, hσ⟩
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (5): the pullback direction, at
 the big site `(Sch/S)_τ` for every `τ ∈ {Zariski, étale, smooth, syntomic, fppf}`.**  If an
@@ -389,15 +389,15 @@ quasi-coherence enters this half.
 
 No `stacks` attribute: this is one implication, and the equivalence is
 `AlgebraicGeometry.BigFppfOver.isFiniteType_baseAssociatedModule_iff`. -/
-public theorem isFiniteType_baseAssociatedModule_of_isFiniteType (τ : SiteKind)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteType_baseAssociatedModule_of_isFiniteType (τ : Stacks.AlgebraicGeometry.SiteKind)
     (𝓗 : S.Modules) (h : SheafOfModules.IsFiniteType (R := S.ringCatSheaf) 𝓗) :
-    SheafOfModules.IsFiniteType ((baseAssociatedModule B S hS τ).obj 𝓗) := by
+    SheafOfModules.IsFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗) := by
   obtain ⟨σ, hσ⟩ := h.exists_localGeneratorsData
-  let σ' : ((baseAssociatedModule B S hS τ).obj 𝓗).LocalGeneratorsData :=
+  let σ' : ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗).LocalGeneratorsData :=
     { I := ULift.{u + 1} σ.I
-      X := fun i => (opensToBig B S hS).obj (σ.X i.down)
-      coversTop := coversTop_baseOpensToBig_ulift B S hS τ σ.X σ.coversTop
-      generators := fun i => generatingSectionsBaseAssociatedModuleOver B S hS τ
+      X := fun i => (Stacks.AlgebraicGeometry.BigFppfOver.opensToBig B S hS).obj (σ.X i.down)
+      coversTop := Stacks.AlgebraicGeometry.BigFppfOver.coversTop_baseOpensToBig_ulift B S hS τ σ.X σ.coversTop
+      generators := fun i => Stacks.AlgebraicGeometry.BigFppfOver.generatingSectionsBaseAssociatedModuleOver B S hS τ
         (σ.X i.down) 𝓗 (σ.generators i.down) }
   have hfin : ∀ i : σ'.I, (σ'.generators i).IsFiniteType := by
     intro i
@@ -419,28 +419,28 @@ object, `AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso`, rewri
 `(f^*𝓗)^a`; and `BigFppfOver.isGeneratedByGlobalSectionsOfCard_iff_baseAssociatedModule`, which
 is 05VG for Modules on Sites 03DE (4) at the big site and is an *iff*, reflects the verdict down
 to `f^*𝓗`.  The pullback is quasi-coherent by Stacks 01BG. -/
-public theorem isGeneratedByGlobalSectionsOfCard_pullback_of_over (T : BigFppfOver B S hS)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isGeneratedByGlobalSectionsOfCard_pullback_of_over (T : Stacks.AlgebraicGeometry.BigFppfOver B S hS)
     (𝓗 : S.Modules) [h𝓗 : 𝓗.IsQuasicoherent] (r : ℕ)
-    (h : SheafOfModules.IsGeneratedByGlobalSectionsOfCard
-      (((associatedModule B S hS).obj 𝓗).over T) r) :
-    SheafOfModules.IsGeneratedByGlobalSectionsOfCard
-      ((Scheme.Modules.pullback (objHom B S hS T)).obj 𝓗) r := by
-  have : PreservesColimitsOfSize.{u, u} (objRestrictFunctor B S hS T) :=
-    (objRestrictEquivalence B S hS T).toAdjunction.leftAdjoint_preservesColimits
-  have : (objRestrictFunctor B S hS T).IsLeftAdjoint :=
-    (objRestrictEquivalence B S hS T).toAdjunction.isLeftAdjoint
-  have : (objRestrictFunctor B S hS T).PreservesEpimorphisms :=
+    (h : Stacks.SheafOfModules.IsGeneratedByGlobalSectionsOfCard
+      (((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗).over T) r) :
+    Stacks.SheafOfModules.IsGeneratedByGlobalSectionsOfCard
+      ((Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj 𝓗) r := by
+  have : PreservesColimitsOfSize.{u, u} (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T) :=
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictEquivalence B S hS T).toAdjunction.leftAdjoint_preservesColimits
+  have : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T).IsLeftAdjoint :=
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictEquivalence B S hS T).toAdjunction.isLeftAdjoint
+  have : (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T).PreservesEpimorphisms :=
     Functor.preservesEpimorphisms_of_isLeftAdjoint _
-  have hstep : SheafOfModules.IsGeneratedByGlobalSectionsOfCard
-      ((objRestrict B S hS T).obj ((associatedModule B S hS).obj 𝓗)) r :=
-    ⟨Stacks.Sheaves.QcohTypeComparison.generatingSectionsMap (objRestrictFunctor B S hS T)
-      (objRestrictFunctorUnitIso B S hS T) h.choose, h.choose_spec⟩
-  exact (isGeneratedByGlobalSectionsOfCard_iff_baseAssociatedModule B (objScheme B S hS T)
-      (contains_objScheme B S hS T) .fppf
-      ⟨(Scheme.Modules.pullback (objHom B S hS T)).obj 𝓗,
+  have hstep : Stacks.SheafOfModules.IsGeneratedByGlobalSectionsOfCard
+      ((Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B S hS T).obj ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗)) r :=
+    ⟨Stacks.Sheaves.QcohTypeComparison.generatingSectionsMap (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctor B S hS T)
+      (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictFunctorUnitIso B S hS T) h.choose, h.choose_spec⟩
+  exact (Stacks.AlgebraicGeometry.BigFppfOver.isGeneratedByGlobalSectionsOfCard_iff_baseAssociatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+      (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) .fppf
+      ⟨(Scheme.Modules.pullback (Stacks.AlgebraicGeometry.BigFppfOver.objHom B S hS T)).obj 𝓗,
         Stacks.Modules.isQuasicoherent_pullback _ 𝓗 h𝓗⟩ r).2
     (Stacks.SheafOfModules.Intrinsic.isGeneratedByGlobalSectionsOfCard_of_iso
-      ((associatedModuleObjRestrictNatIso B S hS T).app 𝓗).symm r hstep)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B S hS T).app 𝓗).symm r hstep)
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (4): the descent direction, at
 the big fppf site.**  If the associated module `𝓗^a` of a quasi-coherent `𝒪_S`-module is locally
@@ -464,23 +464,23 @@ covering-family form of Stacks 03DL (4).
 
 No `stacks` attribute: this is one implication, and the equivalence is
 `AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_baseAssociatedModule_iff`. -/
-public theorem isLocallyGeneratedByOnSite_of_associatedModule (𝓗 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_of_associatedModule (𝓗 : S.Modules)
     [h𝓗 : 𝓗.IsQuasicoherent] (r : ℕ)
-    (h : SheafOfModules.IsLocallyGeneratedByOnSite ((associatedModule B S hS).obj 𝓗) r) :
-    SheafOfModules.IsLocallyGeneratedByOnSite (R := S.ringCatSheaf) 𝓗 r := by
+    (h : Stacks.SheafOfModules.IsLocallyGeneratedByOnSite ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) r) :
+    Stacks.SheafOfModules.IsLocallyGeneratedByOnSite (R := S.ringCatSheaf) 𝓗 r := by
   classical
   obtain ⟨I, X, hX, hgen⟩ :=
     (Stacks.SheafOfModules.isLocallyGeneratedByOnSite_iff_exists_cover_generators
-      (baseRingedSite B S hS .fppf) ((associatedModule B S hS).obj 𝓗) r).1 h
-  obtain ⟨I', Y, hY, hfpqc, hre⟩ := exists_coversTop_fpqc_refinement B S hS X hX
-  refine isLocallyGeneratedByOnSite_of_isCardinalGenerated 𝓗 r
-    (isCardinalGenerated_of_pullback_fpqc 𝓗 h𝓗 r (objHypercover B S hS Y).X
-      (objHypercover B S hS Y).f hfpqc fun j => ?_)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseRingedSite B S hS .fppf) ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) r).1 h
+  obtain ⟨I', Y, hY, hfpqc, hre⟩ := Stacks.AlgebraicGeometry.BigFppfOver.exists_coversTop_fpqc_refinement B S hS X hX
+  refine Stacks.AlgebraicGeometry.isLocallyGeneratedByOnSite_of_isCardinalGenerated 𝓗 r
+    (Stacks.AlgebraicGeometry.isCardinalGenerated_of_pullback_fpqc 𝓗 h𝓗 r (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS Y).X
+      (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS Y).f hfpqc fun j => ?_)
   obtain ⟨i, ⟨g⟩⟩ := hre j
   obtain ⟨σ, hσ⟩ := hgen i
-  obtain ⟨σ₀, ⟨e⟩⟩ := isGeneratedByGlobalSectionsOfCard_pullback_of_over B S hS (Y j) 𝓗 r
+  obtain ⟨σ₀, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.BigFppfOver.isGeneratedByGlobalSectionsOfCard_pullback_of_over B S hS (Y j) 𝓗 r
     ⟨Stacks.SheafOfModules.generatingSectionsOverMap
-      ((associatedModule B S hS).obj 𝓗) g σ, hσ⟩
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) g σ, hσ⟩
   refine Stacks.AlgebraicGeometry.CardinalGeneration.isCardinalGenerated_of_generatingSections
     σ₀ ?_
   rw [Cardinal.mk_congr (e.trans Equiv.ulift.symm)]
@@ -505,21 +505,21 @@ member by member from `Finite.exists_equiv_fin` rather than fixed in advance.
 
 No `stacks` attribute: this is one implication, and the equivalence is
 `AlgebraicGeometry.BigFppfOver.isFiniteType_baseAssociatedModule_iff`. -/
-public theorem isFiniteType_of_associatedModule (𝓗 : S.Modules) [h𝓗 : 𝓗.IsQuasicoherent]
-    (h : SheafOfModules.IsFiniteType ((associatedModule B S hS).obj 𝓗)) :
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteType_of_associatedModule (𝓗 : S.Modules) [h𝓗 : 𝓗.IsQuasicoherent]
+    (h : SheafOfModules.IsFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗)) :
     SheafOfModules.IsFiniteType (R := S.ringCatSheaf) 𝓗 := by
   classical
   obtain ⟨σ, hσ⟩ := h.exists_localGeneratorsData
   obtain ⟨I', Y, hY, hfpqc, hre⟩ :=
-    exists_coversTop_fpqc_refinement B S hS σ.X σ.coversTop
-  refine isFiniteType_of_pullback_fpqc 𝓗 h𝓗 (objHypercover B S hS Y).X
-    (objHypercover B S hS Y).f hfpqc fun j => ?_
+    Stacks.AlgebraicGeometry.BigFppfOver.exists_coversTop_fpqc_refinement B S hS σ.X σ.coversTop
+  refine Stacks.AlgebraicGeometry.isFiniteType_of_pullback_fpqc 𝓗 h𝓗 (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS Y).X
+    (Stacks.AlgebraicGeometry.BigFppfOver.objHypercover B S hS Y).f hfpqc fun j => ?_
   obtain ⟨i, ⟨g⟩⟩ := hre j
   have := hσ.isFiniteType i
   obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin (σ.generators i).I
-  obtain ⟨σ₀, ⟨e₀⟩⟩ := isGeneratedByGlobalSectionsOfCard_pullback_of_over B S hS (Y j) 𝓗 n
+  obtain ⟨σ₀, ⟨e₀⟩⟩ := Stacks.AlgebraicGeometry.BigFppfOver.isGeneratedByGlobalSectionsOfCard_pullback_of_over B S hS (Y j) 𝓗 n
     ⟨Stacks.SheafOfModules.generatingSectionsOverMap
-      ((associatedModule B S hS).obj 𝓗) g (σ.generators i), ⟨e⟩⟩
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) g (σ.generators i), ⟨e⟩⟩
   have : σ₀.IsFiniteType := ⟨Finite.of_equiv _ e₀.symm⟩
   exact Stacks.SheafOfModules.isFiniteType_of_generatingSections σ₀
 
@@ -546,18 +546,18 @@ The clause string records the scope: this is clause 03DL (4) of 05VG, at the **b
 `AlgebraicGeometry.SmallZariski.isLocallyGeneratedByOnSite_iff_associatedModule`. -/
 @[stacks 05VG "locally generated by r sections (03DL (4)), big site (Sch/S)_τ at every τ, at \
 the comparison functor of 03DX itself"]
-public theorem isLocallyGeneratedByOnSite_baseAssociatedModule_iff (τ : SiteKind)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_baseAssociatedModule_iff (τ : Stacks.AlgebraicGeometry.SiteKind)
     (𝓗 : S.Modules) [h𝓗 : 𝓗.IsQuasicoherent] (r : ℕ) :
-    SheafOfModules.IsLocallyGeneratedByOnSite (R := S.ringCatSheaf) 𝓗 r ↔
-      SheafOfModules.IsLocallyGeneratedByOnSite ((baseAssociatedModule B S hS τ).obj 𝓗) r := by
-  refine ⟨isLocallyGeneratedByOnSite_baseAssociatedModule_of_isLocallyGeneratedByOnSite
+    Stacks.SheafOfModules.IsLocallyGeneratedByOnSite (R := S.ringCatSheaf) 𝓗 r ↔
+      Stacks.SheafOfModules.IsLocallyGeneratedByOnSite ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗) r := by
+  refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_baseAssociatedModule_of_isLocallyGeneratedByOnSite
     B S hS τ 𝓗 r, fun hh => ?_⟩
-  refine isLocallyGeneratedByOnSite_of_associatedModule B S hS 𝓗 r
+  refine Stacks.AlgebraicGeometry.BigFppfOver.isLocallyGeneratedByOnSite_of_associatedModule B S hS 𝓗 r
     (Stacks.SheafOfModules.isLocallyGeneratedByOnSite_of_comparisonPushforward
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)
-      ((associatedModule B S hS).obj 𝓗) r ?_)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) r ?_)
   exact Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedByOnSite_of_iso
-    (restrictTopologyAssociatedModuleIso B S hS τ 𝓗).symm r hh
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso B S hS τ 𝓗).symm r hh
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (5), on the big site, as an
 equivalence.**  A quasi-coherent `𝒪_S`-module `𝓗` is of finite type if and only if `𝓗^a` is of
@@ -581,17 +581,17 @@ quasi-coherence; at the big site the descent is fpqc descent of finite type, Sta
 is stated for a quasi-coherent module. -/
 @[stacks 05VG "finite type (03DL (5)), big site (Sch/S)_τ at every τ, at the comparison \
 functor of 03DX itself"]
-public theorem isFiniteType_baseAssociatedModule_iff (τ : SiteKind) (𝓗 : S.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.isFiniteType_baseAssociatedModule_iff (τ : Stacks.AlgebraicGeometry.SiteKind) (𝓗 : S.Modules)
     [h𝓗 : 𝓗.IsQuasicoherent] :
     SheafOfModules.IsFiniteType (R := S.ringCatSheaf) 𝓗 ↔
-      SheafOfModules.IsFiniteType ((baseAssociatedModule B S hS τ).obj 𝓗) := by
-  refine ⟨isFiniteType_baseAssociatedModule_of_isFiniteType B S hS τ 𝓗, fun hh => ?_⟩
-  refine isFiniteType_of_associatedModule B S hS 𝓗
+      SheafOfModules.IsFiniteType ((Stacks.AlgebraicGeometry.BigFppfOver.baseAssociatedModule B S hS τ).obj 𝓗) := by
+  refine ⟨Stacks.AlgebraicGeometry.BigFppfOver.isFiniteType_baseAssociatedModule_of_isFiniteType B S hS τ 𝓗, fun hh => ?_⟩
+  refine Stacks.AlgebraicGeometry.BigFppfOver.isFiniteType_of_associatedModule B S hS 𝓗
     (Stacks.SheafOfModules.isFiniteType_of_comparisonPushforward
-      (baseOverTopology_le_fppf B S hS τ) (structureSheaf B S hS)
-      ((associatedModule B S hS).obj 𝓗) ?_)
+      (Stacks.AlgebraicGeometry.BigFppfOver.baseOverTopology_le_fppf B S hS τ) (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)
+      ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B S hS).obj 𝓗) ?_)
   exact Stacks.SheafOfModules.Intrinsic.isFiniteType_of_iso
-    (restrictTopologyAssociatedModuleIso B S hS τ 𝓗).symm hh
+    (Stacks.AlgebraicGeometry.BigFppfOver.restrictTopologyAssociatedModuleIso B S hS τ 𝓗).symm hh
 
 end AlgebraicGeometry.BigFppfOver
 

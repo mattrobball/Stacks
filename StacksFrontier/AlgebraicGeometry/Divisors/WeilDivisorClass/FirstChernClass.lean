@@ -53,15 +53,17 @@ isomorphism, which is what well-definedness is read from — and `picardClass_te
 * [Stacks Project, Tag 0BE6](https://stacks.math.columbia.edu/tag/0BE6)
 * [Stacks Project, Tag 01CX](https://stacks.math.columbia.edu/tag/01CX)
 -/
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (X : Scheme.{u}) [IsIntegral X] [IsLocallyNoetherian X]
+variable (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
 
 /-- The abelian group structure of the Picard group of a scheme, spelled at the structure
 sheaf of the scheme so that instance synthesis finds it throughout this file. -/
@@ -76,7 +78,7 @@ def picardRepresentative
   (fromSkeleton _).obj
     ((Stacks.SheafOfModules.picardClassEquiv X.sheaf.obj X.ringCatSheaf.property).symm x)
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- A representative of a Picard class has that class. -/
 theorem picardClass_picardRepresentative
     (x : Stacks.SheafOfModules.PicardGroup X.sheaf.obj X.ringCatSheaf.property) :
@@ -175,3 +177,4 @@ def picardToWeilDivisorClassGroup :
 end AlgebraicGeometry
 
 end
+end Stacks

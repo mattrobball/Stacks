@@ -20,25 +20,27 @@ they glue.  It also records the gluing of additive maps into a sheaf of abelian 
 * [Stacks Project, Tag 0630](https://stacks.math.columbia.edu/tag/0630)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
+open _root_.CategoryTheory Opposite TopologicalSpace TopologicalSpace.Opens
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem chartConormalMap_nested
-    {Z X Z' X' : Scheme.{u}}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (U V : X.affineOpens) (U' V' : X'.affineOpens)
     (hVU : V.val ≤ U.val) (hV'U' : V'.val ≤ U'.val)
     (hGU : U.val ≤ g ⁻¹ᵁ U'.val) (hGV : V.val ≤ g ⁻¹ᵁ V'.val)
-    (hZU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
-    (hZV : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl))
-    (hZ'U' : IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
-    (hZ'V' : IsClosedImmersion (i'.resLE V'.val (i' ⁻¹ᵁ V'.val) le_rfl))
+    (hZU : AlgebraicGeometry.IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
+    (hZV : AlgebraicGeometry.IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl))
+    (hZ'U' : AlgebraicGeometry.IsClosedImmersion (i'.resLE U'.val (i' ⁻¹ᵁ U'.val) le_rfl))
+    (hZ'V' : AlgebraicGeometry.IsClosedImmersion (i'.resLE V'.val (i' ⁻¹ᵁ V'.val) le_rfl))
     (n : ℕ)
     (x : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj
       (op (i' ⁻¹ᵁ U'.val))) :
@@ -132,9 +134,9 @@ private theorem restrictScalars_obj_coe
     (↑((ModuleCat.restrictScalars f).obj M) : Type _) = M := rfl
 
 noncomputable def conormalChartHom
-    {Z X Z' X' : Scheme.{u}}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (V : Z.Opens) (W : Z'.Opens) (_hVW : V ≤ f ⁻¹ᵁ W) (n : ℕ)
     (j : ConormalChartIndex i i' f g V W) :
     ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W) →+
@@ -151,9 +153,9 @@ noncomputable def conormalChartHom
     hZU hZ'U' hFU n).comp targetRestrict
 
 theorem conormalChartHom_apply
-    {Z X Z' X' : Scheme.{u}}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (V : Z.Opens) (W : Z'.Opens) (hVW : V ≤ f ⁻¹ᵁ W) (n : ℕ)
     (j : ConormalChartIndex i i' f g V W)
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W)) :
@@ -170,9 +172,9 @@ theorem conormalChartHom_apply
 
 -- Comparing restrictions on common affine refinements involves repeated module coercions.
 theorem conormalChartHom_compatible
-    {Z X Z' X' : Scheme.{u}}
+    {Z X Z' X' : AlgebraicGeometry.Scheme.{u}}
     (i : Z ⟶ X) (i' : Z' ⟶ X') (f : Z ⟶ Z') (g : X ⟶ X')
-    [IsImmersion i] [IsImmersion i'] (comm : f ≫ i' = i ≫ g)
+    [AlgebraicGeometry.IsImmersion i] [AlgebraicGeometry.IsImmersion i'] (comm : f ≫ i' = i ≫ g)
     (V : Z.Opens) (W : Z'.Opens) (hVW : V ≤ f ⁻¹ᵁ W) (n : ℕ)
     (a : ((Stacks.Conormal.conormalAlgebra i').algebra.piece (n : ℤ)).val.obj (op W)) :
     TopCat.Presheaf.IsCompatible
@@ -238,17 +240,17 @@ theorem conormalChartHom_compatible
     let hkZ' : i' ⁻¹ᵁ l.U'.val ≤ i' ⁻¹ᵁ k.U'.val := fun _ hz => hk' hz
     have hgj : l.U.val ≤ g ⁻¹ᵁ j.U'.val := fun _ hz => j.ambient_compatible (hj hz)
     have hgk : l.U.val ≤ g ⁻¹ᵁ k.U'.val := fun _ hz => k.ambient_compatible (hk hz)
-    have hZUj : IsClosedImmersion (i.resLE j.U.val (i ⁻¹ᵁ j.U.val) le_rfl) :=
+    have hZUj : AlgebraicGeometry.IsClosedImmersion (i.resLE j.U.val (i ⁻¹ᵁ j.U.val) le_rfl) :=
       isClosedImmersion_resLE_of_le_coborderRange i j.U.val j.source_coborder
-    have hZUk : IsClosedImmersion (i.resLE k.U.val (i ⁻¹ᵁ k.U.val) le_rfl) :=
+    have hZUk : AlgebraicGeometry.IsClosedImmersion (i.resLE k.U.val (i ⁻¹ᵁ k.U.val) le_rfl) :=
       isClosedImmersion_resLE_of_le_coborderRange i k.U.val k.source_coborder
-    have hZUl : IsClosedImmersion (i.resLE l.U (i ⁻¹ᵁ l.U.val) le_rfl) :=
+    have hZUl : AlgebraicGeometry.IsClosedImmersion (i.resLE l.U (i ⁻¹ᵁ l.U.val) le_rfl) :=
       isClosedImmersion_resLE_of_le_coborderRange i l.U.val l.source_coborder
-    have hZ'j : IsClosedImmersion (i'.resLE j.U'.val (i' ⁻¹ᵁ j.U'.val) le_rfl) :=
+    have hZ'j : AlgebraicGeometry.IsClosedImmersion (i'.resLE j.U'.val (i' ⁻¹ᵁ j.U'.val) le_rfl) :=
       isClosedImmersion_resLE_of_le_coborderRange i' j.U'.val j.target_coborder
-    have hZ'k : IsClosedImmersion (i'.resLE k.U'.val (i' ⁻¹ᵁ k.U'.val) le_rfl) :=
+    have hZ'k : AlgebraicGeometry.IsClosedImmersion (i'.resLE k.U'.val (i' ⁻¹ᵁ k.U'.val) le_rfl) :=
       isClosedImmersion_resLE_of_le_coborderRange i' k.U'.val k.target_coborder
-    have hZ'l : IsClosedImmersion (i'.resLE l.U'.val (i' ⁻¹ᵁ l.U'.val) le_rfl) :=
+    have hZ'l : AlgebraicGeometry.IsClosedImmersion (i'.resLE l.U'.val (i' ⁻¹ᵁ l.U'.val) le_rfl) :=
       isClosedImmersion_resLE_of_le_coborderRange i' l.U'.val l.target_coborder
     let hFlj := square_chart_preimage_le i i' f g comm j.U.val j.U'.val
       j.ambient_compatible
@@ -379,3 +381,4 @@ theorem conormalChartHom_compatible
 end AlgebraicGeometry
 
 end
+end Stacks

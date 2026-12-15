@@ -208,10 +208,10 @@ theorem specializationCycle_familyAssociatedToModule_of_isFlatOverInDimensionsGE
   -- and `G` is coherent, hence of finite presentation.
   have : LocallyOfFinitePresentation p := inferInstance
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian p
-  have : G.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent G) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType G
-  have : G.IsFinitePresentation := _root_.isFinitePresentation_of_isCoherent G
-  let U : Y.Opens := ⟨{y : Y | IsFlatOverAt p.toLRSHom.toShHom G y},
+  have : G.IsFinitePresentation := isFinitePresentation_of_isCoherent G
+  let U : Y.Opens := ⟨{y : Y | AlgebraicGeometry.IsFlatOverAt p.toLRSHom.toShHom G y},
     AlgebraicGeometry.isOpen_setOf_flatOverAt p G⟩
   let j : U.toScheme ⟶ Y := U.ι
   have : LocallyOfFiniteType (j ≫ p) := inferInstance
@@ -219,9 +219,9 @@ theorem specializationCycle_familyAssociatedToModule_of_isFlatOverInDimensionsGE
   have hcomp : ComplementFibreDimensionLT p (j ≫ p) j rfl r := by
     intro s x hx
     have hclosed : IsClosed
-        {y : p.fiber s | ¬ IsFlatOverAt p.toLRSHom.toShHom G (p.fiberι s y)} :=
+        {y : p.fiber s | ¬ AlgebraicGeometry.IsFlatOverAt p.toLRSHom.toShHom G (p.fiberι s y)} :=
       (AlgebraicGeometry.isOpen_isFlatOverAt_fiber_of_locallyOfFiniteType p G s).isClosed_compl
-    have hxT : x ∈ {y : p.fiber s | ¬ IsFlatOverAt p.toLRSHom.toShHom G (p.fiberι s y)} := by
+    have hxT : x ∈ {y : p.fiber s | ¬ AlgebraicGeometry.IsFlatOverAt p.toLRSHom.toShHom G (p.fiberι s y)} := by
       intro hflat
       rw [range_fiberRestrict p (j ≫ p) j rfl s] at hx
       exact hx ⟨⟨p.fiberι s x, hflat⟩, rfl⟩

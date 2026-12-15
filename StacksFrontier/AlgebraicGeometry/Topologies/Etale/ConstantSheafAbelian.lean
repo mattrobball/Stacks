@@ -87,19 +87,21 @@ direct image and of the étale cohomology of a constant sheaf.
 * [Stacks Project, Tag 040R](https://stacks.math.columbia.edu/tag/040R)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Locally constant maps as an abelian sheaf -/
 
@@ -117,9 +119,9 @@ public theorem locallyConstantMapsAb_isSheaf_smallEtale (A : Type (max (u + 1) v
     Presheaf.IsSheaf (SmallEtale.topology B S hS)
       (locallyConstantMapsAbSmallEtale.{u, v} B S hS A) :=
   (SmallEtale.toOver B S hS).op_comp_isSheaf_of_isSheaf (SmallEtale.topology B S hS)
-    (Scheme.fpqcTopology.{u}.over S) _
-    ((Over.forget S).op_comp_isSheaf_of_isSheaf (Scheme.fpqcTopology.{u}.over S)
-      Scheme.fpqcTopology.{u} _ (locallyConstantMapsAb_isSheaf_fpqc.{u, v} A))
+    (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S) _
+    ((Over.forget S).op_comp_isSheaf_of_isSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over S)
+      AlgebraicGeometry.Scheme.fpqcTopology.{u} _ (locallyConstantMapsAb_isSheaf_fpqc.{u, v} A))
 
 /-- The sheaf of abelian groups of locally constant `A`-valued maps on the small étale site of
 `S` inside `B`. -/
@@ -402,7 +404,7 @@ public def etaleStalkLocallyConstantMapsAbCocone :
         have hb : ((SmallEtale.toScheme B S hS).map m.unop.hom).base
             (U'.unop.val.val.base (default : ↥t.source)) =
             U.unop.val.val.base (default : ↥t.source) := by
-          simpa only [Scheme.Hom.comp_apply] using
+          simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply] using
             congrArg (fun k : t.source ⟶ (SmallEtale.toScheme B S hS).obj U.unop.obj =>
               k.base (default : ↥t.source)) hcomp
         change s₀ (((SmallEtale.toScheme B S hS).map m.unop.hom).base
@@ -512,3 +514,4 @@ end Stalk
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -52,7 +52,7 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : GeometricPoint S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (s : AlgebraicGeometry.GeometricPoint S)
 
 /-- **The stalk at a geometric point is the set of sections over the strict henselization.**
 The stalk at `s` is the stalk at the canonical lift `s̃` of the pullback along
@@ -61,15 +61,15 @@ above the closed point is the set of global sections. -/
 @[sga "4 VIII 4.8"]
 def stalkIsoStrictHenselizationGamma :
     (pointSmallEtale s.hom).sheafFiber (A := Type (u + 1)) ≅
-      smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B S hS s) ⋙
-        Sheaf.Γ (strictHenselization B S hS s).smallEtaleTopology (Type (u + 1)) :=
+      smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B S hS s) ⋙
+        Sheaf.Γ (AlgebraicGeometry.strictHenselization B S hS s).smallEtaleTopology (Type (u + 1)) :=
   eqToIso (congrArg (fun y : s.source ⟶ S ↦ (pointSmallEtale y).sheafFiber (A := Type (u + 1)))
-      (geometricPointToStrictHenselization_comp B S hS s).symm) ≪≫
-    (smallEtaleInverseImageStalkIso.{0, u} (strictHenselizationToBase B S hS s)
-      (geometricPointToStrictHenselization B S hS s)).symm ≪≫
-    Functor.isoWhiskerLeft (smallEtaleInverseImage.{u, 0} (strictHenselizationToBase B S hS s))
-      (sheafFiberClosedPointIsoGamma.{u, 0} (geometricPointToStrictHenselization B S hS s)
-        (geometricPointToStrictHenselization_base_default B S hS s))
+      (AlgebraicGeometry.geometricPointToStrictHenselization_comp B S hS s).symm) ≪≫
+    (smallEtaleInverseImageStalkIso.{0, u} (AlgebraicGeometry.strictHenselizationToBase B S hS s)
+      (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)).symm ≪≫
+    Functor.isoWhiskerLeft (smallEtaleInverseImage.{u, 0} (AlgebraicGeometry.strictHenselizationToBase B S hS s))
+      (sheafFiberClosedPointIsoGamma.{u, 0} (AlgebraicGeometry.geometricPointToStrictHenselization B S hS s)
+        (AlgebraicGeometry.geometricPointToStrictHenselization_base_default B S hS s))
 
 variable {A : Scheme.{u}} (φ : A ⟶ S) [QuasiCompact φ] [QuasiSeparated φ]
   (F : Sheaf A.smallEtaleTopology (Type (u + 1)))
@@ -82,13 +82,13 @@ theorem nonempty_directImageStalkIsoStrictHenselizationGamma :
     Nonempty ((pointSmallEtale s.hom).sheafFiber.obj
         (((smallEtaleBaseChange φ).sheafPushforwardContinuous (Type (u + 1))
           (smallEtaleTopology S) (smallEtaleTopology A)).obj F) ≅
-      (Sheaf.Γ (pullback φ (strictHenselizationToBase B S hS s)).smallEtaleTopology
+      (Sheaf.Γ (Limits.pullback φ (AlgebraicGeometry.strictHenselizationToBase B S hS s)).smallEtaleTopology
         (Type (u + 1))).obj
-        ((smallEtaleInverseImage.{u, 0} (pullback.fst φ (strictHenselizationToBase B S hS s))).obj
+        ((smallEtaleInverseImage.{u, 0} (pullback.fst φ (AlgebraicGeometry.strictHenselizationToBase B S hS s))).obj
           F)) :=
   ⟨(stalkIsoStrictHenselizationGamma B S hS s).app _ ≪≫
     @asIso _ _ _ _ _ (isIso_Γ_map_smallEtaleSetBaseChange_strictHenselization B S hS s φ F) ≪≫
-    (smallEtalePushforwardGammaIso.{u, 0} (pullback.snd φ (strictHenselizationToBase B S hS s))).app
+    (smallEtalePushforwardGammaIso.{u, 0} (pullback.snd φ (AlgebraicGeometry.strictHenselizationToBase B S hS s))).app
       _⟩
 
 end Stacks.EtaleCohomology

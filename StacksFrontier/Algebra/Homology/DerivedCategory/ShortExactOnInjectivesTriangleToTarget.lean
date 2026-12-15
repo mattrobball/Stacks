@@ -156,7 +156,7 @@ public lemma complexDerivedUnit_app_isIso_of_isKInjective
     (I : CochainComplex A ℤ) [I.IsKInjective] :
     IsIso ((complexDerivedUnit A B F RF α).app I) := by
   have hα : IsIso (α.app ((HomotopyCategory.quotient _ _).obj I)) :=
-    (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
       (Stacks.ShortExactOnInjectives.exists_quasiIso_kInjective A)).2
       DerivedCategory.Qh RF α I inferInstance

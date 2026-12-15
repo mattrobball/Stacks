@@ -66,13 +66,15 @@ changes `W ×_{X_i} X_j` are empty for all late `j` (Tag 05F3, applied to the me
 * [Stacks Project, Tag 05F3](https://stacks.math.columbia.edu/tag/05F3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe t v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Transport
 
@@ -288,7 +290,7 @@ public theorem exists_finite_affine_le_sieve (S : B.Scheme) [CompactSpace S.obj]
     ∃ (K : Type (u + 1)) (_ : Finite K) (W : K → SmallEtale B S.obj S.property),
       Sieve.ofArrows W (fun k => (SmallEtale.finalIsTerminal B S.obj S.property).from (W k)) ∈
         SmallEtale.topology B S.obj S.property (SmallEtale.final B S.obj S.property) ∧
-      (∀ k, IsAffine (W k).obj.left.obj) ∧
+      (∀ k, AlgebraicGeometry.IsAffine (W k).obj.left.obj) ∧
       ∀ k, R ((SmallEtale.finalIsTerminal B S.obj S.property).from (W k)) := by
   let Dg : PUnit.{u + 1}ᵒᵖ ⥤ B.Scheme := (Functor.const _).obj S
   let c : Cone (Dg ⋙ B.inclusion) :=
@@ -371,7 +373,7 @@ private abbrev smallEtaleMemberHom {S : B.Scheme} {K : Type*}
 /-- The structure morphism of a member is étale. -/
 private instance etale_smallEtaleMemberHom {S : B.Scheme} {K : Type*}
     (V : K → SmallEtale B S.obj S.property) (k : K) :
-    Etale (B.inclusion.map (smallEtaleMemberHom B V k)) :=
+    AlgebraicGeometry.Etale (B.inclusion.map (smallEtaleMemberHom B V k)) :=
   (V k).property
 
 omit [∀ (S : B.Scheme), HasWeakSheafify (SmallEtale.topology B S.obj S.property) A] in
@@ -518,7 +520,7 @@ quasi-separated object of the small étale site of `X_i`. If the constant sheaf 
 the base changes `W ×_{X_i} X_j` are empty for all late `j` (Tag 05F3 for the member system of
 `W`). -/
 public theorem exists_stage_eq_or_isEmpty (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hinj : SmallEtaleConstantFaithful B A) (i : I)
     (W : SmallEtale B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
     [CompactSpace W.obj.left.obj] [QuasiSeparatedSpace W.obj.left.obj] {E E' : A}
@@ -551,7 +553,7 @@ agree, or the base changes of the member to late stages are empty
 (`AlgebraicGeometry.exists_stage_eq_or_isEmpty`). At a stage beyond all members the transports
 agree on the base change of the covering, hence agree. -/
 public theorem exists_stage_transport_eq_of_transport_eq (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
@@ -622,7 +624,7 @@ This is `AlgebraicGeometry.exists_stage_eq_or_isEmpty` for the overlap `W₁ ×_
 quasi-compact and quasi-separated, and over whose base change to `X` both values are values of
 `a`; the overlap at a later stage maps to the base change of that overlap. -/
 public theorem exists_stage_eq_or_isEmpty_overlap (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hinj : SmallEtaleConstantFaithful B A) (j : I)
     [QuasiSeparatedSpace (Dg.obj (op j)).obj]
     (W₁ W₂ : SmallEtale B (Dg.obj (op j)).obj (Dg.obj (op j)).property)
@@ -647,11 +649,11 @@ public theorem exists_stage_eq_or_isEmpty_overlap (hc : IsLimit c)
     ∃ J, j ≤ J ∧ (x₁ = x₂ ∨ ∀ J' (h : j ≤ J'), J ≤ J' →
       IsEmpty (pullback ((smallEtaleBaseChange B (systemStageHom B Dg h)).obj W₁).obj.hom
         ((smallEtaleBaseChange B (systemStageHom B Dg h)).obj W₂).obj.hom).obj) := by
-  have : Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
+  have : AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback W₁.obj.hom W₂.obj.hom).map
       B.inclusion).flip W₂.property
-  have : Etale (B.inclusion.map W₁.obj.hom) := W₁.property
-  have : Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom)) := by
+  have : AlgebraicGeometry.Etale (B.inclusion.map W₁.obj.hom) := W₁.property
+  have : AlgebraicGeometry.Etale (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom)) := by
     rw [B.inclusion.map_comp]
     infer_instance
   let O := SmallEtale.ofEtaleHom B (pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom)
@@ -663,17 +665,17 @@ public theorem exists_stage_eq_or_isEmpty_overlap (hc : IsLimit c)
     ‹QuasiSeparatedSpace W₁.obj.left.obj›
   have : QuasiSeparatedSpace (B.inclusion.obj (Dg.obj (op j))) :=
     ‹QuasiSeparatedSpace (Dg.obj (op j)).obj›
-  have : QuasiCompact (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
+  have : AlgebraicGeometry.QuasiCompact (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback W₁.obj.hom W₂.obj.hom).map
-      B.inclusion).flip (inferInstance : QuasiCompact (B.inclusion.map W₂.obj.hom))
-  have : QuasiSeparated (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
+      B.inclusion).flip (inferInstance : AlgebraicGeometry.QuasiCompact (B.inclusion.map W₂.obj.hom))
+  have : AlgebraicGeometry.QuasiSeparated (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom)) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback W₁.obj.hom W₂.obj.hom).map
-      B.inclusion).flip (inferInstance : QuasiSeparated (B.inclusion.map W₂.obj.hom))
+      B.inclusion).flip (inferInstance : AlgebraicGeometry.QuasiSeparated (B.inclusion.map W₂.obj.hom))
   have : CompactSpace O.obj.left.obj :=
-    QuasiCompact.compactSpace_of_compactSpace
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace
       (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom))
   have : QuasiSeparatedSpace O.obj.left.obj :=
-    quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom))
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated (B.inclusion.map (pullback.fst W₁.obj.hom W₂.obj.hom))
   -- the two values agree over the base change of the overlap to the limit
   have hO : O.obj.hom = pullback.fst W₁.obj.hom W₂.obj.hom ≫ W₁.obj.hom := rfl
   have hZ := pullback.condition (f := O.obj.hom) (g := coneStageHom B Dg c hX j)
@@ -721,7 +723,7 @@ overlap to late stages are empty (`AlgebraicGeometry.exists_stage_eq_or_isEmpty_
 late stage the constant maps on the base changes of the `W_n` glue, and the glued morphism has the
 given transport, as both are constant with the same values on a covering of `X`. -/
 public theorem exists_stage_transport_eq (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
@@ -808,7 +810,7 @@ transport of an isomorphism at some stage beyond a given one: its two components
 (`AlgebraicGeometry.exists_stage_transport_eq`), and the two composites become identities at a
 later stage (`AlgebraicGeometry.exists_stage_transport_eq_of_transport_eq`). -/
 public theorem exists_stage_transport_iso (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (P : A → Prop) (hloc : SmallEtaleConstantMapsLocallyConstant B A P)
@@ -915,7 +917,7 @@ sheaf on `E'` on the small étale site of `X_i` whose transports to `X` agree ha
 to some later stage. -/
 public theorem exists_stage_transport_eq_of_transport_eq_type
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (i : I) {E E' : Type (u + 1)} [Finite E]
@@ -937,7 +939,7 @@ finite, every morphism from the constant sheaf on `E` to the constant sheaf on `
 small étale site of `X` is the transport of a morphism at some stage beyond a given one. -/
 public theorem exists_stage_transport_eq_type
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     {E E' : Type (u + 1)} [Finite E]
@@ -960,7 +962,7 @@ and `E'` finite, every isomorphism between the constant sheaves on `E` and on `E
 small étale site of `X` is the transport of an isomorphism at some stage beyond a given one. -/
 public theorem exists_stage_transport_iso_type
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     {E E' : Type (u + 1)} [Finite E] [Finite E']
@@ -985,7 +987,7 @@ on `E'` on the small étale site of `X_i` whose transports to `X` agree have equ
 some later stage. -/
 public theorem exists_stage_transport_eq_of_transport_eq_addCommGrpCat
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (i : I) {E E' : AddCommGrpCat.{u + 1}} [Finite E]
@@ -1007,7 +1009,7 @@ finite, every morphism from the constant sheaf on `E` to the constant sheaf on `
 small étale site of `X` is the transport of a morphism at some stage beyond a given one. -/
 public theorem exists_stage_transport_eq_addCommGrpCat
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     {E E' : AddCommGrpCat.{u + 1}} [Finite E]
@@ -1030,7 +1032,7 @@ and `E'` finite, every isomorphism between the constant sheaves on `E` and on `E
 small étale site of `X` is the transport of an isomorphism at some stage beyond a given one. -/
 public theorem exists_stage_transport_iso_addCommGrpCat
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     {E E' : AddCommGrpCat.{u + 1}} [Finite E] [Finite E']
@@ -1056,7 +1058,7 @@ transports to some later stage. -/
 public theorem exists_stage_transport_eq_of_transport_eq_moduleCat
     (Λ : Type (u + 1)) [CommRing Λ]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     (i : I) {E E' : ModuleCat.{u + 1} Λ} [Module.Finite Λ E]
@@ -1079,7 +1081,7 @@ the small étale site of `X` is the transport of a morphism at some stage beyond
 public theorem exists_stage_transport_eq_moduleCat
     (Λ : Type (u + 1)) [CommRing Λ]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     {E E' : ModuleCat.{u + 1} Λ} [Module.Finite Λ E]
@@ -1103,7 +1105,7 @@ the small étale site of `X` is the transport of an isomorphism at some stage be
 public theorem exists_stage_transport_iso_moduleCat
     (Λ : Type (u + 1)) [CommRing Λ]
     (hc : IsLimit c)
-    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
+    (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), AlgebraicGeometry.IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj)
     {E E' : ModuleCat.{u + 1} Λ} [Module.Finite Λ E] [Module.Finite Λ E']
@@ -1127,3 +1129,4 @@ end Concrete
 end AlgebraicGeometry
 
 end
+end Stacks

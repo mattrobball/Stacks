@@ -94,9 +94,10 @@ functions along the composite `g⁻¹O ↪ W → V`, read through
 * [Stacks Project, Tag 07SI](https://stacks.math.columbia.edu/tag/07SI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Sheaf Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf Opposite _root_.AlgebraicGeometry
 
 universe u
 
@@ -356,3 +357,4 @@ end ChartOpen
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -65,15 +65,17 @@ syntactically different (though equal) sites unfolds them instead of comparing t
 * [Stacks Project, Tag 084B](https://stacks.math.columbia.edu/tag/084B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 namespace RelativeProjSituation
 
@@ -86,7 +88,7 @@ variable (t : RelativeProjSituation.{u, u}) {X' : AlgebraicSpaces t.site t.base 
     (a : (A'.piece i).val.obj U) (b : (A'.piece j).val.obj U),
     HEq ((A'.mul i j).app U a b) ((A'.mul j i).app U b a))
   (hneg : ∀ n : ℤ, n < 0 → IsZero (A'.piece n))
-  (hqc : ∀ n : ℤ, (A'.piece n).IsQuasicoherentOnSite)
+  (hqc : ∀ n : ℤ, (SheafOfModules.IsQuasicoherentOnSite (A'.piece n)))
   (hcard : ∀ (n : ℤ) (U : (SmallEtale t.site t.base t.containsBase X'.obj)ᵒᵖ),
     HasCardinalLT ((A'.piece n).val.obj U) t.site.cutoff)
   (σ : A' ≅ (gradedPull (X := smallEtaleRingedTopos t.site t.base t.containsBase X')
@@ -118,7 +120,7 @@ end Generic
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasPullback_presheaf_RelativeProjPointBaseChange
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -194,3 +196,4 @@ end RelativeProjSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

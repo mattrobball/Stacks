@@ -59,6 +59,7 @@ Nothing here is registered.
 * [Stacks Project, Tag 08JL](https://stacks.math.columbia.edu/tag/08JL)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -67,12 +68,13 @@ attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -80,7 +82,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 6000] preadditive_smallEtaleModules_model
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DKQ, (1) ⇔ (2), at a represented chart.**  Let
 `f : h_T ⟶ Y` be a flat morphism, locally of finite presentation, from the algebraic space
@@ -101,8 +103,8 @@ def RelativelyPerfectRepresentedChart : Prop :=
   ∀ {T T' : BigFppfOver B S hS} {Y : AlgebraicSpaces B S hS} (g : T ⟶ T')
     (b : yoneda.obj T' ⟶ Y.obj) (f : yoneda.obj T ⟶ Y.obj), IsEtale B S hS b →
     yoneda.map g ≫ b = f → ∀ (hfl : IsFlat B S hS f) (hlfp : IsLocallyOfFinitePresentation B S hS f)
-      [Flat ((BigFppfOver.toScheme B S hS).map g)]
-      [LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
+      [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g)]
+      [AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g)]
       (E₀ : DerivedCategory (SheafOfModules.{u}
         (structureSheafRing ((BigFppfOver.toScheme B S hS).obj T).toRingedSpace))),
       ((∀ i : ℤ, ((DerivedCategory.homologyFunctor (SheafOfModules.{u}
@@ -112,10 +114,10 @@ def RelativelyPerfectRepresentedChart : Prop :=
           (ObjectProperty.homMk f :
             (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y)
           hfl hlfp ((zariskiEtaleDerived B S hS T).obj E₀) →
-        ((BigFppfOver.toScheme B S hS).map g).IsPerfectRelativeTo
-          (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E₀) ∧
-      (((BigFppfOver.toScheme B S hS).map g).IsPerfectRelativeTo
-          (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E₀ →
+        (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo ((BigFppfOver.toScheme B S hS).map g)
+          (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E₀)) ∧
+      ((AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo ((BigFppfOver.toScheme B S hS).map g)
+          (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E₀) →
         RelativeDescentSituation.IsPerfectAlong
           (ObjectProperty.homMk f :
             (⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ : AlgebraicSpaces B S hS) ⟶ Y)
@@ -125,7 +127,7 @@ namespace RelativeDescentSituation
 
 attribute [local instance] isDirected_laterIndex
 
-variable {B S hS} {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I]
+variable {B S hS} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I]
   [IsDirected I (· ≤ ·)] (D : RelativeDescentSituation B S hS hZ I)
 
 section ModelSourceData
@@ -137,14 +139,14 @@ variable {F : SourceData B S hS D.Y D.limitCone D.i₀} {Z' V' : BigAffineFppf B
   (hw' : IsEtale B S hS w')
   {t' : (BigAffineFppf.inclusion B S hS).obj Z' ⟶ (BigAffineFppf.inclusion B S hS).obj V'}
   (ht' : yoneda.map t' ≫ w' = e₀.hom ≫ F.p₀)
-  (hflat : Flat ((BigFppfOver.toScheme B S hS).map t'))
-  (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t'))
+  (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t'))
+  (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t'))
   (RV : (D.withSource F).AffineBaseChangeRepresentation V' w')
   (hRV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone RV.c))
 
 /-- A property holding on every étale chart holds on the scheme map `g : T ⟶ T'` of a morphism
 over an étale chart `w` of the target. -/
-private theorem toScheme_map_of_holdsOnEveryEtaleChart {P : MorphismProperty Scheme.{u}}
+private theorem toScheme_map_of_holdsOnEveryEtaleChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {T T' : BigFppfOver B S hS} {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : yoneda.obj T ⟶ G}
     (hf : HoldsOnEveryEtaleChart B S hS P f) {g : T ⟶ T'} {w : yoneda.obj T' ⟶ G}
     (hw : IsEtale B S hS w) (hgw : yoneda.map g ≫ w = f) :
@@ -171,25 +173,25 @@ theorem exists_chartStage_of_isLimitPerfect (hchart : RelativelyPerfectRepresent
             ((RV.chartSituation hRV t' hflat hlfp).projection j).toLRSHom.toShHom).obj Ej ≅
           (derivedPullback (RV.chartLimitIso hRV t' hflat hlfp ht' R).inv.toLRSHom.toShHom).obj
             E₀) := by
-  have : Flat (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
+  have : AlgebraicGeometry.Flat (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
     (RV.chartSituation hRV t' hflat hlfp).flat
-  have : LocallyOfFinitePresentation (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
     (RV.chartSituation hRV t' hflat hlfp).finitePresentation.locallyOfFinitePresentation
-  have hsl : Flat (pullback.snd (RV.chartSituation hRV t' hflat hlfp).X₀.hom
+  have hsl : AlgebraicGeometry.Flat (pullback.snd (RV.chartSituation hRV t' hflat hlfp).X₀.hom
       ((RV.chartSituation hRV t' hflat hlfp).descent.limitCone.π.app
         (op (RV.chartSituation hRV t' hflat hlfp).descent.base))) := inferInstance
-  have hsl' : LocallyOfFinitePresentation
+  have hsl' : AlgebraicGeometry.LocallyOfFinitePresentation
       (pullback.snd (RV.chartSituation hRV t' hflat hlfp).X₀.hom
         ((RV.chartSituation hRV t' hflat hlfp).descent.limitCone.π.app
           (op (RV.chartSituation hRV t' hflat hlfp).descent.base))) := inferInstance
   obtain ⟨E₀, hE₀q, ⟨α⟩⟩ := exists_zariskiEtaleDerived_iso B S hS R.c.pt E
     (derivedCategoryB_of_isPseudoCoherent_unconditional B S hS _ _ E hE.1)
   have hpc : IsEtale B S hS RV.pc := isEtale_of_isPullback_yoneda B S hS RV.isPullback_pt.flip hw'
-  have : Flat ((BigFppfOver.toScheme B S hS).map (RV.mapOfCompPt R t' ht')) :=
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (RV.mapOfCompPt R t' ht')) :=
     toScheme_map_of_holdsOnEveryEtaleChart
       (D.withSource (modelSourceData F e₀ R)).isFlat_limitStructure hpc
       (RV.mapOfCompPt_p R t' ht')
-  have : LocallyOfFinitePresentation
+  have : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (RV.mapOfCompPt R t' ht')) :=
     toScheme_map_of_holdsOnEveryEtaleChart
       (D.withSource (modelSourceData F e₀ R)).isLocallyOfFinitePresentation_limitStructure hpc
@@ -212,8 +214,8 @@ include hw' in
 /-- The morphism of schemes `W_j ⟶ W_{V',j}` of a stage of the model is flat and locally of
 finite presentation: it is an étale chart of `Xⱼ ⟶ Yⱼ` (Stacks 03ML, 03XP). -/
 theorem flat_toScheme_mapOfComp (j : D.LaterIndex) :
-    Flat ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j)) ∧
-      LocallyOfFinitePresentation
+    AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j)) ∧
+      AlgebraicGeometry.LocallyOfFinitePresentation
         ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j)) := by
   have hpj : IsEtale B S hS (RV.p j) :=
     isEtale_of_isPullback_yoneda B S hS (RV.isPullback j).flip hw'
@@ -227,23 +229,23 @@ theorem flat_toScheme_mapOfComp (j : D.LaterIndex) :
 /-- The transport to the model of a relatively perfect object at a stage of the chart situation
 is perfect relative to `W_j ⟶ W_{V',j}`. -/
 theorem isPerfectRelativeTo_chartStage (j : (RV.chartSituation hRV t' hflat hlfp).LaterIndex)
-    [hfj : Flat ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j.val))]
-    [hlj : LocallyOfFinitePresentation
+    [hfj : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j.val))]
+    [hlj : AlgebraicGeometry.LocallyOfFinitePresentation
       ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j.val))]
     (Ej : DerivedCategory (StrictlyPerfect.OXMod.{u, u}
       ((RV.chartSituation hRV t' hflat hlfp).schemeAt j).toRingedSpace))
     (hEj : (RV.chartSituation hRV t' hflat hlfp).IsPerfectAt j Ej) :
-    ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j.val)).IsPerfectRelativeTo
+    (AlgebraicGeometry.Scheme.Hom.IsPerfectRelativeTo ((BigFppfOver.toScheme B S hS).map (RV.mapOfComp R t' ht' j.val))
       (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _)
       ((derivedPullback (RV.chartStageIso hRV t' hflat hlfp ht' R j).hom.toLRSHom.toShHom).obj
-        Ej) := by
-  have : Flat (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
+        Ej)) := by
+  have : AlgebraicGeometry.Flat (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
     (RV.chartSituation hRV t' hflat hlfp).flat
-  have : LocallyOfFinitePresentation (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (RV.chartSituation hRV t' hflat hlfp).X₀.hom :=
     (RV.chartSituation hRV t' hflat hlfp).finitePresentation.locallyOfFinitePresentation
-  have hst : Flat (pullback.snd (RV.chartSituation hRV t' hflat hlfp).X₀.hom
+  have hst : AlgebraicGeometry.Flat (pullback.snd (RV.chartSituation hRV t' hflat hlfp).X₀.hom
       ((RV.chartSituation hRV t' hflat hlfp).baseMap j)) := inferInstance
-  have hst' : LocallyOfFinitePresentation
+  have hst' : AlgebraicGeometry.LocallyOfFinitePresentation
       (pullback.snd (RV.chartSituation hRV t' hflat hlfp).X₀.hom
         ((RV.chartSituation hRV t' hflat hlfp).baseMap j)) := inferInstance
   have := R.isAffine_W j.val
@@ -322,8 +324,8 @@ theorem relativelyPerfectEssentiallySurjective_modelSourceData
     (hw' : IsEtale B S hS w')
     (t' : (BigAffineFppf.inclusion B S hS).obj Z' ⟶ (BigAffineFppf.inclusion B S hS).obj V')
     (ht' : yoneda.map t' ≫ w' = e₀.hom ≫ F.p₀)
-    (hflat : Flat ((BigFppfOver.toScheme B S hS).map t'))
-    (hlfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t')) :
+    (hflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t'))
+    (hlfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t')) :
     (D.withSource (modelSourceData F e₀ R)).RelativelyPerfectEssentiallySurjective := by
   intro hM E₁ hE₁
   have hD' : (D.withSource F).IsSchemeLimit :=
@@ -390,3 +392,4 @@ end RelativeDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -38,7 +38,7 @@ multiplicativity of a homomorphism into `f_*T(L)` is stated with the multiplicat
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Sheaf AlgebraicGeometry Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.RingedSpace Stacks.PullbackMonoidalSheaf
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
 
 universe u

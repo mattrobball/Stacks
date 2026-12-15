@@ -35,7 +35,7 @@ the representable-and-smooth clause of Stacks 07XW, which the source proves as a
 namespace Deformation.Artin
 
 add_to_stacks 07WK "representably smooth"
-  Deformation.Artin.isSmoothOnPredeformationCategories_of_isRelativelySmooth'
+  Stacks.Deformation.Artin.isSmoothOnPredeformationCategories_of_isRelativelySmooth'
 
 end Deformation.Artin
 

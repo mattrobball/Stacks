@@ -90,17 +90,19 @@ spaces and `a, b : X ⟶ W` are morphisms of algebraic spaces.
 * [Stacks Project, Tag 0AMC](https://stacks.math.columbia.edu/tag/0AMC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Algebraic spaces as sheaves of large sets -/
 
@@ -277,7 +279,7 @@ def FactorizationGluingAcrossClosedSubset : Prop :=
       (hZ : IsAlgebraicSpace B S hS Z) (f : X ⟶ Y) (g : Z ⟶ Y)
       (T : Set (Space.points B S hS X)),
     IsClosed T →
-    Space.HasEtaleLocalProperty B S hS X (fun V : Scheme.{u} => IsLocallyNoetherian V) →
+    Space.HasEtaleLocalProperty B S hS X (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V) →
     Mono g →
     Space.IsLocallyOfFiniteType B S hS g →
     (∃ v : (Space.openSubspaceOfPoints B S hS X Tᶜ).toFunctor ⟶ Z,
@@ -324,7 +326,7 @@ def toFinalSheaf (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
 
 /-- The product `W ×_S W` of an algebraic space over `S` with itself. -/
 abbrev selfProduct (W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (toFinalSheaf B S hS W) (toFinalSheaf B S hS W)
+  Limits.pullback (toFinalSheaf B S hS W) (toFinalSheaf B S hS W)
 
 /-- The product of an algebraic space over `S` with itself is an algebraic space. -/
 theorem isAlgebraicSpace_selfProduct (hW : IsAlgebraicSpace B S hS W) :
@@ -357,7 +359,7 @@ theorem pairMap_snd (a b : X ⟶ W) :
 product of `(a, b) : X ⟶ W ×_S W` and the relative diagonal of `W`. A morphism into it over
 an algebraic space `X'` is a morphism `X' ⟶ X` equalizing `a` and `b`. -/
 abbrev equalizer (a b : X ⟶ W) : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
-  pullback (pairMap B S hS a b) (selfDiagonal B S hS W)
+  Limits.pullback (pairMap B S hS a b) (selfDiagonal B S hS W)
 
 /-- The projection `E ⟶ X` from the equalizer of two morphisms of algebraic spaces over `S`. -/
 abbrev equalizerProj (a b : X ⟶ W) : equalizer B S hS a b ⟶ X :=
@@ -504,7 +506,7 @@ section `v` of `g`. Since `g ≫ a = g ≫ b` by construction, `a = v ≫ g ≫ 
 theorem eq_of_eq_on_openComplement_of_eq_on_completion
     (hX : IsAlgebraicSpace B S hS X) (hW : IsAlgebraicSpace B S hS W)
     (hXnoeth : Space.HasEtaleLocalProperty B S hS X
-      (fun V : Scheme.{u} => IsLocallyNoetherian V))
+      (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))
     (T : Set (Space.points B S hS X)) (hT : IsClosed T) (a b : X ⟶ W)
     (hopen : (Space.openSubspaceOfPoints B S hS X Tᶜ).ι ≫ a =
       (Space.openSubspaceOfPoints B S hS X Tᶜ).ι ≫ b)
@@ -531,3 +533,4 @@ end Main
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

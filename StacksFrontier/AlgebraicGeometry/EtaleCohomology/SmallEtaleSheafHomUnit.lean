@@ -53,15 +53,17 @@ whereas the module universe here needs no lift on the source.
 * [Stacks Project, Tag 04TT](https://stacks.math.columbia.edu/tag/04TT)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (G : SheafOfModules.{u} (structureSheaf B S hS))
 
 /-- The sections of `𝓗om_𝒪(𝒪, 𝓖)` over an object `V` of the small étale site of `S` are the
@@ -131,3 +133,4 @@ def toSheafSheafHomUnitIso :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

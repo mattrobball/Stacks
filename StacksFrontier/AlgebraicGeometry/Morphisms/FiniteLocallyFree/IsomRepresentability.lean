@@ -131,11 +131,11 @@ variable {Z X Y : Over S}
 
 /-- A section of `Mor_S(Z, X)` over `T`, read as the morphism `Z ×_S T ⟶ X` over `S` that it
 definitionally is. -/
-def toMor {T : Over S} (a : (relativeHom Z X).obj (op T)) : Z ⨯ T ⟶ X := a
+def toMor {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) : Z ⨯ T ⟶ X := a
 
 /-- A morphism `Z ×_S T ⟶ X` over `S`, read as the section of `Mor_S(Z, X)` over `T` that it
 definitionally is. -/
-def ofMor {T : Over S} (a : Z ⨯ T ⟶ X) : (relativeHom Z X).obj (op T) := a
+def ofMor {T : Over S} (a : Z ⨯ T ⟶ X) : (AlgebraicGeometry.relativeHom Z X).obj (op T) := a
 
 /-- Reading a morphism as a section and back recovers the morphism. -/
 @[simp]
@@ -143,7 +143,7 @@ theorem toMor_ofMor {T : Over S} (a : Z ⨯ T ⟶ X) : toMor (ofMor a) = a := rf
 
 /-- Reading a section as a morphism and back recovers the section. -/
 @[simp]
-theorem ofMor_toMor {T : Over S} (a : (relativeHom Z X).obj (op T)) : ofMor (toMor a) = a := rfl
+theorem ofMor_toMor {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) : ofMor (toMor a) = a := rfl
 
 /-- A section of `Mor_S(Z, X)` is determined by the morphism `Z ×_S T ⟶ X` it is. -/
 theorem toMor_injective {T : Over S} :
@@ -152,12 +152,12 @@ theorem toMor_injective {T : Over S} :
 
 /-- The restriction maps of `Mor_S(Z, X)` are base change along the morphism of the base. -/
 @[simp]
-theorem toMor_map {T T' : Over S} (h : T' ⟶ T) (a : (relativeHom Z X).obj (op T)) :
-    toMor ((relativeHom Z X).map h.op a) = prod.map (𝟙 Z) h ≫ toMor a := rfl
+theorem toMor_map {T T' : Over S} (h : T' ⟶ T) (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) :
+    toMor ((AlgebraicGeometry.relativeHom Z X).map h.op a) = prod.map (𝟙 Z) h ≫ toMor a := rfl
 
 /-- **The identity relative morphism.** The section of `Mor_S(Z, Z)` over `T` given by the first
 projection of `Z ×_S T`. -/
-def relativeMorId (Z T : Over S) : (relativeHom Z Z).obj (op T) :=
+def relativeMorId (Z T : Over S) : (AlgebraicGeometry.relativeHom Z Z).obj (op T) :=
   ofMor (prod.fst : Z ⨯ T ⟶ Z)
 
 /-- The identity relative morphism is the first projection `Z ×_S T ⟶ Z`. -/
@@ -168,30 +168,30 @@ theorem toMor_relativeMorId (Z T : Over S) :
 /-- **Composition of relative morphisms.** A section of `Mor_S(Z, X)` over `T` and a section of
 `Mor_S(X, Y)` over `T` compose to a section of `Mor_S(Z, Y)` over `T`, by lifting the first
 through the projection to `T` and following with the second. -/
-def relativeMorComp {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Y).obj (op T)) : (relativeHom Z Y).obj (op T) :=
+def relativeMorComp {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Y).obj (op T)) : (AlgebraicGeometry.relativeHom Z Y).obj (op T) :=
   ofMor (prod.lift (toMor a) prod.snd ≫ toMor b)
 
 /-- The composite of two relative morphisms is the lift of the first through the projection to
 `T`, followed by the second. -/
 @[simp]
-theorem toMor_relativeMorComp {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Y).obj (op T)) :
+theorem toMor_relativeMorComp {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Y).obj (op T)) :
     toMor (relativeMorComp a b) = prod.lift (toMor a) prod.snd ≫ toMor b := rfl
 
 /-- The identity relative morphism is a left identity for composition. -/
-theorem relativeMorComp_id_left {T : Over S} (a : (relativeHom Z X).obj (op T)) :
+theorem relativeMorComp_id_left {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) :
     relativeMorComp (relativeMorId Z T) a = a :=
   toMor_injective (by simp)
 
 /-- The identity relative morphism is a right identity for composition. -/
-theorem relativeMorComp_id_right {T : Over S} (a : (relativeHom Z X).obj (op T)) :
+theorem relativeMorComp_id_right {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) :
     relativeMorComp a (relativeMorId X T) = a :=
   toMor_injective (by simp)
 
 /-- The identity relative morphisms are compatible with base change. -/
 theorem relativeMorId_map {T T' : Over S} (h : T' ⟶ T) :
-    (relativeHom Z Z).map h.op (relativeMorId Z T) = relativeMorId Z T' :=
+    (AlgebraicGeometry.relativeHom Z Z).map h.op (relativeMorId Z T) = relativeMorId Z T' :=
   toMor_injective (by
     rw [toMor_map, toMor_relativeMorId, toMor_relativeMorId]
     simp)
@@ -204,17 +204,17 @@ theorem prod_map_comp_lift {T T' : Over S} (h : T' ⟶ T) (a : Z ⨯ T ⟶ X) :
 
 /-- Composition of relative morphisms is compatible with base change. -/
 theorem relativeMorComp_map {T T' : Over S} (h : T' ⟶ T)
-    (a : (relativeHom Z X).obj (op T)) (b : (relativeHom X Y).obj (op T)) :
-    (relativeHom Z Y).map h.op (relativeMorComp a b) =
-      relativeMorComp ((relativeHom Z X).map h.op a) ((relativeHom X Y).map h.op b) :=
+    (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) (b : (AlgebraicGeometry.relativeHom X Y).obj (op T)) :
+    (AlgebraicGeometry.relativeHom Z Y).map h.op (relativeMorComp a b) =
+      relativeMorComp ((AlgebraicGeometry.relativeHom Z X).map h.op a) ((AlgebraicGeometry.relativeHom X Y).map h.op b) :=
   toMor_injective (by
     rw [toMor_map, toMor_relativeMorComp, toMor_relativeMorComp, toMor_map, toMor_map,
       ← Category.assoc, prod_map_comp_lift, Category.assoc])
 
 /-- Two relative morphisms in opposite directions are *mutually inverse* when both composites
 are the identity relative morphism. -/
-def IsRelativeMorInverse {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Z).obj (op T)) : Prop :=
+def IsRelativeMorInverse {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Z).obj (op T)) : Prop :=
   relativeMorComp a b = relativeMorId Z T ∧ relativeMorComp b a = relativeMorId X T
 
 end Comp
@@ -228,27 +228,27 @@ variable {Z X Y : Over S}
 /-- **A relative morphism, read as a morphism of the two base changes over the test object.**
 A section of `Mor_S(Z, X)` over `T` is a morphism `Z ×_S T ⟶ X` over `S`; lifting it through the
 projection to `T` makes it a morphism `Z ×_S T ⟶ X ×_S T` over `T`. -/
-def relativeMorOverBase {T : Over S} (a : (relativeHom Z X).obj (op T)) :
-    prodOverBase Z T ⟶ prodOverBase X T :=
+def relativeMorOverBase {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) :
+    AlgebraicGeometry.prodOverBase Z T ⟶ AlgebraicGeometry.prodOverBase X T :=
   Over.homMk (prod.lift (toMor a) prod.snd) (by simp)
 
 /-- The underlying morphism of `relativeMorOverBase a` is the lift of `a` through the projection
 to `T`. -/
 @[simp]
-theorem relativeMorOverBase_left {T : Over S} (a : (relativeHom Z X).obj (op T)) :
+theorem relativeMorOverBase_left {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) :
     (relativeMorOverBase a).left = prod.lift (toMor a) prod.snd := rfl
 
 /-- The identity relative morphism is the identity morphism of the base change. -/
 @[simp]
 theorem relativeMorOverBase_relativeMorId (Z T : Over S) :
-    relativeMorOverBase (relativeMorId Z T) = 𝟙 (prodOverBase Z T) := by
+    relativeMorOverBase (relativeMorId Z T) = 𝟙 (AlgebraicGeometry.prodOverBase Z T) := by
   refine Over.OverMorphism.ext ?_
   simp
 
 /-- Composition of relative morphisms is composition of the morphisms of base changes. -/
 @[simp]
-theorem relativeMorOverBase_relativeMorComp {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Y).obj (op T)) :
+theorem relativeMorOverBase_relativeMorComp {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Y).obj (op T)) :
     relativeMorOverBase (relativeMorComp a b) =
       relativeMorOverBase a ≫ relativeMorOverBase b := by
   refine Over.OverMorphism.ext ?_
@@ -268,14 +268,14 @@ theorem relativeMorOverBase_injective {T : Over S} :
 /-- **A morphism of the two base changes over the test object, read as a relative morphism.**
 Composing with the projection to `X` forgets the second component, which the morphism being over
 `T` determines. -/
-def relativeMorOfOverBase {T : Over S} (e : prodOverBase Z T ⟶ prodOverBase X T) :
-    (relativeHom Z X).obj (op T) :=
+def relativeMorOfOverBase {T : Over S} (e : AlgebraicGeometry.prodOverBase Z T ⟶ AlgebraicGeometry.prodOverBase X T) :
+    (AlgebraicGeometry.relativeHom Z X).obj (op T) :=
   ofMor (e.left ≫ prod.fst)
 
 /-- A morphism of base changes over `T` is recovered from the relative morphism it determines. -/
 @[simp]
 theorem relativeMorOverBase_relativeMorOfOverBase {T : Over S}
-    (e : prodOverBase Z T ⟶ prodOverBase X T) :
+    (e : AlgebraicGeometry.prodOverBase Z T ⟶ AlgebraicGeometry.prodOverBase X T) :
     relativeMorOverBase (relativeMorOfOverBase e) = e := by
   refine Over.OverMorphism.ext ?_
   rw [relativeMorOverBase_left, relativeMorOfOverBase, toMor_ofMor]
@@ -287,14 +287,14 @@ theorem relativeMorOverBase_relativeMorOfOverBase {T : Over S}
 /-- A relative morphism is recovered from the morphism of base changes it induces. -/
 @[simp]
 theorem relativeMorOfOverBase_relativeMorOverBase {T : Over S}
-    (a : (relativeHom Z X).obj (op T)) :
+    (a : (AlgebraicGeometry.relativeHom Z X).obj (op T)) :
     relativeMorOfOverBase (relativeMorOverBase a) = a := by
   rw [relativeMorOfOverBase, relativeMorOverBase_left, prod.lift_fst, ofMor_toMor]
 
 /-- **The relative morphisms are exactly the morphisms of the two base changes over the test
 object.** -/
 def relativeMorEquivOverBase (Z X T : Over S) :
-    (relativeHom Z X).obj (op T) ≃ (prodOverBase Z T ⟶ prodOverBase X T) where
+    (AlgebraicGeometry.relativeHom Z X).obj (op T) ≃ (AlgebraicGeometry.prodOverBase Z T ⟶ AlgebraicGeometry.prodOverBase X T) where
   toFun := relativeMorOverBase
   invFun := relativeMorOfOverBase
   left_inv := relativeMorOfOverBase_relativeMorOverBase
@@ -302,11 +302,11 @@ def relativeMorEquivOverBase (Z X T : Over S) :
 
 /-- **A mutually inverse pair of relative morphisms is a pair of mutually inverse morphisms of
 the base changes over the test object.** -/
-theorem isRelativeMorInverse_iff {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Z).obj (op T)) :
+theorem isRelativeMorInverse_iff {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Z).obj (op T)) :
     IsRelativeMorInverse a b ↔
-      (relativeMorOverBase a ≫ relativeMorOverBase b = 𝟙 (prodOverBase Z T) ∧
-        relativeMorOverBase b ≫ relativeMorOverBase a = 𝟙 (prodOverBase X T)) := by
+      (relativeMorOverBase a ≫ relativeMorOverBase b = 𝟙 (AlgebraicGeometry.prodOverBase Z T) ∧
+        relativeMorOverBase b ≫ relativeMorOverBase a = 𝟙 (AlgebraicGeometry.prodOverBase X T)) := by
   rw [IsRelativeMorInverse, ← relativeMorOverBase_relativeMorComp,
     ← relativeMorOverBase_relativeMorComp, ← relativeMorOverBase_relativeMorId,
     ← relativeMorOverBase_relativeMorId]
@@ -314,8 +314,8 @@ theorem isRelativeMorInverse_iff {T : Over S} (a : (relativeHom Z X).obj (op T))
     relativeMorOverBase_injective.eq_iff.symm
 
 /-- **The morphism of base changes attached to a mutually inverse pair is an isomorphism.** -/
-theorem isIso_relativeMorOverBase {T : Over S} {a : (relativeHom Z X).obj (op T)}
-    {b : (relativeHom X Z).obj (op T)} (hab : IsRelativeMorInverse a b) :
+theorem isIso_relativeMorOverBase {T : Over S} {a : (AlgebraicGeometry.relativeHom Z X).obj (op T)}
+    {b : (AlgebraicGeometry.relativeHom X Z).obj (op T)} (hab : IsRelativeMorInverse a b) :
     IsIso (relativeMorOverBase a) :=
   ⟨relativeMorOverBase b, ((isRelativeMorInverse_iff a b).1 hab).1,
     ((isRelativeMorInverse_iff a b).1 hab).2⟩
@@ -323,7 +323,7 @@ theorem isIso_relativeMorOverBase {T : Over S} {a : (relativeHom Z X).obj (op T)
 /-- **An isomorphism of the two base changes over the test object is a mutually inverse pair of
 relative morphisms.** -/
 theorem isRelativeMorInverse_relativeMorOfOverBase {T : Over S}
-    (e : prodOverBase Z T ⟶ prodOverBase X T) [IsIso e] :
+    (e : AlgebraicGeometry.prodOverBase Z T ⟶ AlgebraicGeometry.prodOverBase X T) [IsIso e] :
     IsRelativeMorInverse (relativeMorOfOverBase e) (relativeMorOfOverBase (inv e)) := by
   rw [isRelativeMorInverse_iff, relativeMorOverBase_relativeMorOfOverBase,
     relativeMorOverBase_relativeMorOfOverBase]
@@ -335,7 +335,7 @@ end OverBase
 
 section IdSection
 
-variable {Z V : Over S} (e : (relativeHom Z Z).RepresentableBy V)
+variable {Z V : Over S} (e : (AlgebraicGeometry.relativeHom Z Z).RepresentableBy V)
 
 /-- **The identity section of `Mor_S(Z, Z)`**, read on a representing object: the morphism
 `T ⟶ V` naming the identity relative morphism at `T`. -/
@@ -361,31 +361,31 @@ end IdSection
 section Isom
 
 variable {Z X W₁ W₂ V₁ V₂ : Over S}
-  (e₁ : (relativeHom Z X).RepresentableBy W₁)
-  (e₂ : (relativeHom X Z).RepresentableBy W₂)
-  (e₃ : (relativeHom Z Z).RepresentableBy V₁)
-  (e₄ : (relativeHom X X).RepresentableBy V₂)
+  (e₁ : (AlgebraicGeometry.relativeHom Z X).RepresentableBy W₁)
+  (e₂ : (AlgebraicGeometry.relativeHom X Z).RepresentableBy W₂)
+  (e₃ : (AlgebraicGeometry.relativeHom Z Z).RepresentableBy V₁)
+  (e₄ : (AlgebraicGeometry.relativeHom X X).RepresentableBy V₂)
 
 /-- The universal relative morphism `Z ⟶ X` over the pair object `Mor_S(Z, X) ×_S Mor_S(X, Z)`,
 the one named by the first projection. -/
-def relativeMorUnivFst : (relativeHom Z X).obj (op (W₁ ⨯ W₂)) :=
+def relativeMorUnivFst : (AlgebraicGeometry.relativeHom Z X).obj (op (W₁ ⨯ W₂)) :=
   e₁.homEquiv (prod.fst : (W₁ ⨯ W₂ : Over S) ⟶ W₁)
 
 /-- The universal relative morphism `X ⟶ Z` over the pair object `Mor_S(Z, X) ×_S Mor_S(X, Z)`,
 the one named by the second projection. -/
-def relativeMorUnivSnd : (relativeHom X Z).obj (op (W₁ ⨯ W₂)) :=
+def relativeMorUnivSnd : (AlgebraicGeometry.relativeHom X Z).obj (op (W₁ ⨯ W₂)) :=
   e₂.homEquiv (prod.snd : (W₁ ⨯ W₂ : Over S) ⟶ W₂)
 
 /-- The restriction of the universal relative morphism `Z ⟶ X` along a morphism into the pair
 object is the relative morphism that morphism's first component names. -/
 theorem map_relativeMorUnivFst {T : Over S} (t : T ⟶ W₁ ⨯ W₂) :
-    (relativeHom Z X).map t.op (relativeMorUnivFst e₁) = e₁.homEquiv (t ≫ prod.fst) :=
+    (AlgebraicGeometry.relativeHom Z X).map t.op (relativeMorUnivFst e₁) = e₁.homEquiv (t ≫ prod.fst) :=
   (e₁.homEquiv_comp t _).symm
 
 /-- The restriction of the universal relative morphism `X ⟶ Z` along a morphism into the pair
 object is the relative morphism that morphism's second component names. -/
 theorem map_relativeMorUnivSnd {T : Over S} (t : T ⟶ W₁ ⨯ W₂) :
-    (relativeHom X Z).map t.op (relativeMorUnivSnd e₂) = e₂.homEquiv (t ≫ prod.snd) :=
+    (AlgebraicGeometry.relativeHom X Z).map t.op (relativeMorUnivSnd e₂) = e₂.homEquiv (t ≫ prod.snd) :=
   (e₂.homEquiv_comp t _).symm
 
 /-- The first component of the comparison
@@ -433,13 +433,13 @@ def relativeIsomToPair {T : Over S} (t : T ⟶ relativeIsomObj e₁ e₂ e₃ e�
 /-- The first component of a morphism `T ⟶ Isom_S(Z, X)`: the relative morphism `Z ⟶ X` it
 names. -/
 def relativeIsomFst {T : Over S} (t : T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) :
-    (relativeHom Z X).obj (op T) :=
+    (AlgebraicGeometry.relativeHom Z X).obj (op T) :=
   e₁.homEquiv (relativeIsomToPair e₁ e₂ e₃ e₄ t ≫ prod.fst)
 
 /-- The second component of a morphism `T ⟶ Isom_S(Z, X)`: the relative morphism `X ⟶ Z` it
 names. -/
 def relativeIsomSnd {T : Over S} (t : T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) :
-    (relativeHom X Z).obj (op T) :=
+    (AlgebraicGeometry.relativeHom X Z).obj (op T) :=
   e₂.homEquiv (relativeIsomToPair e₁ e₂ e₃ e₄ t ≫ prod.snd)
 
 /-- A morphism into the pair object satisfies the fibre product condition exactly when the two
@@ -464,8 +464,8 @@ theorem isRelativeMorInverse_relativeIsom {T : Over S} (t : T ⟶ relativeIsomOb
     rw [relativeIsomToPair, Category.assoc, Category.assoc, pullback.condition])
 
 /-- The morphism `T ⟶ Isom_S(Z, X)` named by a mutually inverse pair of relative morphisms. -/
-def relativeIsomLift {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
+def relativeIsomLift {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
     T ⟶ relativeIsomObj e₁ e₂ e₃ e₄ :=
   pullback.lift (prod.lift (e₁.homEquiv.symm a) (e₂.homEquiv.symm b)) (terminal.from T) (by
     refine prod.hom_ext ?_ ?_
@@ -484,24 +484,24 @@ def relativeIsomLift {T : Over S} (a : (relativeHom Z X).obj (op T))
 
 /-- The morphism into the pair object underlying the lift of a mutually inverse pair is the pair
 of the two naming morphisms. -/
-theorem relativeIsomToPair_relativeIsomLift {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
+theorem relativeIsomToPair_relativeIsomLift {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
     relativeIsomToPair e₁ e₂ e₃ e₄ (relativeIsomLift e₁ e₂ e₃ e₄ a b hab) =
       prod.lift (e₁.homEquiv.symm a) (e₂.homEquiv.symm b) :=
   pullback.lift_fst _ _ _
 
 /-- The first component of the lift of a mutually inverse pair `(a, b)` is `a`. -/
 @[simp]
-theorem relativeIsomFst_relativeIsomLift {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
+theorem relativeIsomFst_relativeIsomLift {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
     relativeIsomFst e₁ e₂ e₃ e₄ (relativeIsomLift e₁ e₂ e₃ e₄ a b hab) = a := by
   rw [relativeIsomFst, relativeIsomToPair_relativeIsomLift, prod.lift_fst,
     Equiv.apply_symm_apply]
 
 /-- The second component of the lift of a mutually inverse pair `(a, b)` is `b`. -/
 @[simp]
-theorem relativeIsomSnd_relativeIsomLift {T : Over S} (a : (relativeHom Z X).obj (op T))
-    (b : (relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
+theorem relativeIsomSnd_relativeIsomLift {T : Over S} (a : (AlgebraicGeometry.relativeHom Z X).obj (op T))
+    (b : (AlgebraicGeometry.relativeHom X Z).obj (op T)) (hab : IsRelativeMorInverse a b) :
     relativeIsomSnd e₁ e₂ e₃ e₄ (relativeIsomLift e₁ e₂ e₃ e₄ a b hab) = b := by
   rw [relativeIsomSnd, relativeIsomToPair_relativeIsomLift, prod.lift_snd,
     Equiv.apply_symm_apply]
@@ -522,7 +522,7 @@ theorem relativeIsom_hom_ext {T : Over S} {t t' : T ⟶ relativeIsomObj e₁ e�
 `T`. -/
 def relativeIsomObjEquiv (T : Over S) :
     (T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) ≃
-      {p : (relativeHom Z X).obj (op T) × (relativeHom X Z).obj (op T) //
+      {p : (AlgebraicGeometry.relativeHom Z X).obj (op T) × (AlgebraicGeometry.relativeHom X Z).obj (op T) //
         IsRelativeMorInverse p.1 p.2} where
   toFun t := ⟨(relativeIsomFst e₁ e₂ e₃ e₄ t, relativeIsomSnd e₁ e₂ e₃ e₄ t),
     isRelativeMorInverse_relativeIsom e₁ e₂ e₃ e₄ t⟩
@@ -539,7 +539,7 @@ the fibre product with `h : T' ⟶ T` base changes the relative morphism it name
 theorem relativeIsomFst_comp {T T' : Over S} (h : T' ⟶ T)
     (t : T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) :
     relativeIsomFst e₁ e₂ e₃ e₄ (h ≫ t) =
-      (relativeHom Z X).map h.op (relativeIsomFst e₁ e₂ e₃ e₄ t) := by
+      (AlgebraicGeometry.relativeHom Z X).map h.op (relativeIsomFst e₁ e₂ e₃ e₄ t) := by
   simp only [relativeIsomFst, relativeIsomToPair, Category.assoc]
   exact e₁.homEquiv_comp h _
 
@@ -548,7 +548,7 @@ the fibre product with `h : T' ⟶ T` base changes the relative morphism it name
 theorem relativeIsomSnd_comp {T T' : Over S} (h : T' ⟶ T)
     (t : T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) :
     relativeIsomSnd e₁ e₂ e₃ e₄ (h ≫ t) =
-      (relativeHom X Z).map h.op (relativeIsomSnd e₁ e₂ e₃ e₄ t) := by
+      (AlgebraicGeometry.relativeHom X Z).map h.op (relativeIsomSnd e₁ e₂ e₃ e₄ t) := by
   simp only [relativeIsomSnd, relativeIsomToPair, Category.assoc]
   exact e₂.homEquiv_comp h _
 
@@ -558,7 +558,7 @@ theorem relativeIsomSnd_comp {T T' : Over S} (h : T' ⟶ T)
 This is the form criterion (2) of Stacks 045G asks for: the fibre of the category of covers over
 `T` has the isomorphisms of base changes as its morphisms. -/
 def relativeIsomObjEquivIso (T : Over S) :
-    (T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) ≃ (prodOverBase Z T ≅ prodOverBase X T) where
+    (T ⟶ relativeIsomObj e₁ e₂ e₃ e₄) ≃ (AlgebraicGeometry.prodOverBase Z T ≅ AlgebraicGeometry.prodOverBase X T) where
   toFun t :=
     { hom := relativeMorOverBase (relativeIsomFst e₁ e₂ e₃ e₄ t)
       inv := relativeMorOverBase (relativeIsomSnd e₁ e₂ e₃ e₄ t)
@@ -612,10 +612,10 @@ is affine, so each ordered pair of the two has a finite locally free source and 
 target. -/
 theorem exists_representableBy_four [IsFiniteLocallyFree f] [IsFiniteLocallyFree g] :
     ∃ W₁ W₂ V₁ V₂ : Over S,
-      Nonempty ((relativeHom (Over.mk f) (Over.mk g)).RepresentableBy W₁) ∧
-      Nonempty ((relativeHom (Over.mk g) (Over.mk f)).RepresentableBy W₂) ∧
-      Nonempty ((relativeHom (Over.mk f) (Over.mk f)).RepresentableBy V₁) ∧
-      Nonempty ((relativeHom (Over.mk g) (Over.mk g)).RepresentableBy V₂) := by
+      Nonempty ((AlgebraicGeometry.relativeHom (Over.mk f) (Over.mk g)).RepresentableBy W₁) ∧
+      Nonempty ((AlgebraicGeometry.relativeHom (Over.mk g) (Over.mk f)).RepresentableBy W₂) ∧
+      Nonempty ((AlgebraicGeometry.relativeHom (Over.mk f) (Over.mk f)).RepresentableBy V₁) ∧
+      Nonempty ((AlgebraicGeometry.relativeHom (Over.mk g) (Over.mk g)).RepresentableBy V₂) := by
   obtain ⟨W₁, -, h₁⟩ := relativeHom_representableBy_affineHom f g
   obtain ⟨W₂, -, h₂⟩ := relativeHom_representableBy_affineHom g f
   obtain ⟨V₁, -, h₃⟩ := relativeHom_representableBy_affineHom f f

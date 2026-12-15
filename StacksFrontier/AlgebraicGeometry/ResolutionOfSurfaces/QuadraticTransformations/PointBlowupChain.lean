@@ -104,8 +104,8 @@ public inductive PointBlowupChain (X : Scheme.{u}) (T : Set X) :
   | step {W : Scheme.{u}} {h : W ⟶ X} (hh : PointBlowupChain X T W h) (w : W)
       (hw : IsClosed ({w} : Set W)) (hwT : h.base w ∈ T) :
       PointBlowupChain X T
-        (blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
-        (blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
+        (AlgebraicGeometry.blowUp (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩))
+        (AlgebraicGeometry.blowUpToBase (Scheme.IdealSheafData.vanishingIdeal ⟨{w}, hw⟩) ≫ h)
 
 /-- The total colength of a sheaf of ideals along a finite set of points: the sum over those
 points of the length of the quotient of the local ring by the stalk of the ideal. -/
@@ -168,13 +168,13 @@ public theorem exists_pointBlowupChain_isEffectiveCartierDivisor
       (J.support : Set Y) ⊆ (S : Set Y) →
       ∀ y ∈ (J.support : Set Y), ∀ hy : IsClosed ({y} : Set Y),
       ∀ M : Y.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-        ∃ (d : ℕ) (S' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-          exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-          (∀ z ∈ S', IsClosed ({z} : Set (blowUp M))) ∧
-          (∀ z ∈ S', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-          (∀ z ∈ S', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-          (J'.support : Set (blowUp M)) ⊆ (S' : Set (blowUp M)) ∧
-          (∀ z ∈ S', (blowUpToBase M).base z ∈ S) ∧
+        ∃ (d : ℕ) (S' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+          AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+          (∀ z ∈ S', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+          (∀ z ∈ S', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+          (∀ z ∈ S', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+          (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (S' : Set (AlgebraicGeometry.blowUp M)) ∧
+          (∀ z ∈ S', (AlgebraicGeometry.blowUpToBase M).base z ∈ S) ∧
           totalColength J' S' < totalColength J S)
     {X : Scheme.{u}} (T : Finset X)
     (hclosed : ∀ x ∈ T, IsClosed ({x} : Set X))
@@ -212,10 +212,10 @@ public theorem exists_pointBlowupChain_isEffectiveCartierDivisor
     obtain ⟨d, S', J', hsplit, hS'closed, hS'reg, hS'dim, hJ'supp, hS'over, hlt⟩ :=
       descent X T I hclosed hregular hdim hI x hx hxclosed M hM
     obtain ⟨Y, g, hchain, hcartier⟩ :=
-      ih (totalColength J' S') (hm ▸ hlt) (blowUp M) S' hS'closed hS'reg hS'dim J' hJ'supp rfl
-    have hbase : PointBlowupChain X (T : Set X) (blowUp M) (blowUpToBase M) := by
+      ih (totalColength J' S') (hm ▸ hlt) (AlgebraicGeometry.blowUp M) S' hS'closed hS'reg hS'dim J' hJ'supp rfl
+    have hbase : PointBlowupChain X (T : Set X) (AlgebraicGeometry.blowUp M) (AlgebraicGeometry.blowUpToBase M) := by
       simpa using (PointBlowupChain.refl (X := X) (T := (T : Set X))).step x hxclosed hxT
-    refine ⟨Y, g ≫ blowUpToBase M, hbase.comp hchain (fun z hz => hS'over z hz), ?_⟩
+    refine ⟨Y, g ≫ AlgebraicGeometry.blowUpToBase M, hbase.comp hchain (fun z hz => hS'over z hz), ?_⟩
     rw [Scheme.IdealSheafData.comap_comp, ← hsplit, AlgebraicGeometry.comap_mul]
     exact AlgebraicGeometry.isEffectiveCartierDivisor_mul _ _
       (hchain.isEffectiveCartierDivisor_comap
@@ -241,13 +241,13 @@ public theorem exists_pointBlowupChain_factorization
       (J.support : Set Y) ⊆ (S : Set Y) →
       ∀ y ∈ (J.support : Set Y), ∀ hy : IsClosed ({y} : Set Y),
       ∀ M : Y.IdealSheafData, M = Scheme.IdealSheafData.vanishingIdeal ⟨{y}, hy⟩ →
-        ∃ (d : ℕ) (S' : Finset (blowUp M)) (J' : (blowUp M).IdealSheafData),
-          exceptionalIdeal M ^ d * J' = J.comap (blowUpToBase M) ∧
-          (∀ z ∈ S', IsClosed ({z} : Set (blowUp M))) ∧
-          (∀ z ∈ S', IsRegularLocalRing ((blowUp M).presheaf.stalk z)) ∧
-          (∀ z ∈ S', ringKrullDim ((blowUp M).presheaf.stalk z) = 2) ∧
-          (J'.support : Set (blowUp M)) ⊆ (S' : Set (blowUp M)) ∧
-          (∀ z ∈ S', (blowUpToBase M).base z ∈ S) ∧
+        ∃ (d : ℕ) (S' : Finset (AlgebraicGeometry.blowUp M)) (J' : (AlgebraicGeometry.blowUp M).IdealSheafData),
+          AlgebraicGeometry.exceptionalIdeal M ^ d * J' = J.comap (AlgebraicGeometry.blowUpToBase M) ∧
+          (∀ z ∈ S', IsClosed ({z} : Set (AlgebraicGeometry.blowUp M))) ∧
+          (∀ z ∈ S', IsRegularLocalRing ((AlgebraicGeometry.blowUp M).presheaf.stalk z)) ∧
+          (∀ z ∈ S', ringKrullDim ((AlgebraicGeometry.blowUp M).presheaf.stalk z) = 2) ∧
+          (J'.support : Set (AlgebraicGeometry.blowUp M)) ⊆ (S' : Set (AlgebraicGeometry.blowUp M)) ∧
+          (∀ z ∈ S', (AlgebraicGeometry.blowUpToBase M).base z ∈ S) ∧
           totalColength J' S' < totalColength J S)
     {X Y : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (T : Finset X) (U : X.Opens)
     (hU : (U : Set X) = (T : Set X)ᶜ)
@@ -269,7 +269,7 @@ public theorem exists_pointBlowupChain_factorization
   obtain ⟨Z, p, hchain, hcartier⟩ :=
     exists_pointBlowupChain_isEffectiveCartierDivisor descent T hclosed hregular hdim I hI
   obtain ⟨q, hq⟩ := Stacks.Blowup.exists_hom_blowUp_of_isEffectiveCartierDivisor I p hcartier
-  have hinv : e.inv ≫ b = blowUpToBase I := by
+  have hinv : e.inv ≫ b = AlgebraicGeometry.blowUpToBase I := by
     rw [← he, ← Category.assoc, e.inv_hom_id, Category.id_comp]
   refine ⟨Z, p, hchain, q ≫ e.inv ≫ h, ?_⟩
   simp only [Category.assoc]
@@ -277,21 +277,21 @@ public theorem exists_pointBlowupChain_factorization
   exact hq
 
 /-- A scheme proper over a Noetherian scheme is Noetherian. -/
-public theorem isNoetherian_of_isProper_over_noetherian {A B : Scheme.{u}} [IsNoetherian B]
-    (f : A ⟶ B) [IsProper f] : IsNoetherian A := by
+public theorem isNoetherian_of_isProper_over_noetherian {A B : Scheme.{u}} [AlgebraicGeometry.IsNoetherian B]
+    (f : A ⟶ B) [IsProper f] : AlgebraicGeometry.IsNoetherian A := by
   have : IsLocallyNoetherian A := LocallyOfFiniteType.isLocallyNoetherian f
   have : CompactSpace A := QuasiCompact.compactSpace_of_compactSpace f
   constructor
 
 /-- The blowup of a Noetherian scheme is Noetherian. -/
-public theorem isNoetherian_blowUp {X : Scheme.{u}} [IsNoetherian X] (I : X.IdealSheafData) :
-    IsNoetherian (blowUp I) :=
+public theorem isNoetherian_blowUp {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] (I : X.IdealSheafData) :
+    AlgebraicGeometry.IsNoetherian (AlgebraicGeometry.blowUp I) :=
   have : IsLocallyNoetherian X := IsNoetherian.toIsLocallyNoetherian
-  isNoetherian_of_isProper_over_noetherian (blowUpToBase I)
+  isNoetherian_of_isProper_over_noetherian (AlgebraicGeometry.blowUpToBase I)
 
 /-- A chain of blowups of a Noetherian scheme at closed points has Noetherian source. -/
-public theorem isNoetherian_of_pointBlowupChain {X W : Scheme.{u}} [IsNoetherian X] {T : Set X}
-    {f : W ⟶ X} (h : PointBlowupChain X T W f) : IsNoetherian W := by
+public theorem isNoetherian_of_pointBlowupChain {X W : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {T : Set X}
+    {f : W ⟶ X} (h : PointBlowupChain X T W f) : AlgebraicGeometry.IsNoetherian W := by
   induction h with
   | refl => infer_instance
   | step hh w hw hwT ih =>

@@ -79,9 +79,10 @@ elaborator defaults the site universes to `0`.
 * [Stacks Project, Tag 05VD](https://stacks.math.columbia.edu/tag/05VD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.DenseSubsiteModules
 
 universe u
@@ -158,3 +159,4 @@ public theorem isFlat_iff_smallModelModuleRestriction
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

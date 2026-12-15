@@ -137,8 +137,9 @@ The source has two typographical slips which are corrected here: clause (1) writ
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory
-open ComplexShape (upIntRelNegOneZero)
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory
+open _root_.Stacks.ComplexShape (upIntRelNegOneZero)
 
 universe u v w
 
@@ -303,9 +304,9 @@ variable {A C : Type u} [CommRing A] [CommRing C]
 /-- The pushforward of an `Ext` class along a map of coefficient modules. -/
 public def extPushforward (E : DerivedCategory (ModuleCat.{u} A)) {M N : ModuleCat.{u} A}
     (f : M ⟶ N) (i : ℤ)
-    (α : DerivedCategory.Ext E
+    (α : CategoryTheory.DerivedCategory.Ext E
       ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj M) i) :
-    DerivedCategory.Ext E ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N) i :=
+    CategoryTheory.DerivedCategory.Ext E ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj N) i :=
   α ≫ ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).map f)⟦i⟧'
 
 /-- The pullback of an `Ext` class over a change of rings: a morphism `E ⟶ Res_f F` of `D(A)`
@@ -314,9 +315,9 @@ public def extRestrictScalars (f : A →+* C)
     (E : DerivedCategory (ModuleCat.{u} A)) (F : DerivedCategory (ModuleCat.{u} C))
     (c : E ⟶ (ModuleCat.restrictScalars.{u} f).mapDerivedCategory.obj F)
     (N : ModuleCat.{u} C) (i : ℤ)
-    (β : DerivedCategory.Ext F
+    (β : CategoryTheory.DerivedCategory.Ext F
       ((DerivedCategory.singleFunctor (ModuleCat.{u} C) 0).obj N) i) :
-    DerivedCategory.Ext E ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
+    CategoryTheory.DerivedCategory.Ext E ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
       ((ModuleCat.restrictScalars.{u} f).obj N)) i :=
   c ≫ (ModuleCat.restrictScalars.{u} f).mapDerivedCategory.map β ≫
     (((ModuleCat.restrictScalars.{u} f).mapDerivedCategory.commShiftIso i).app
@@ -340,8 +341,8 @@ public structure AffineChart (S : Scheme.{u}) where
 
 attribute [instance] AffineChart.commRing AffineChart.isOpenImmersion
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS)
 
 /-- The index of clause (1) of the source: an object `x` of the fibred category over the
 spectrum of an `S`-algebra `A`, together with the factorization of `Spec A → S` through a
@@ -376,14 +377,14 @@ public abbrev naiveCotangent (P : ChartedObject B S hS p c) :
   derivedNaiveCotangentComplex c.ring P.ring
 
 /-- The tangent functor `T_x` of a charted object. -/
-public abbrev tangent (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupoids)
+public abbrev tangent (P : ChartedObject B S hS p c) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) :
     TangentFunctorData P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p P.point
       P.obj.obj.property :=
   tangentFunctor P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p P.point P.obj.obj.property hp hRS
 
 /-- The functor `Inf_x` of infinitesimal automorphisms of a charted object. -/
-public abbrev infAut (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupoids)
+public abbrev infAut (P : ChartedObject B S hS p c) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) :
     InfinitesimalAutomorphismFunctorData P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p
       P.point P.obj.obj.property hp :=
@@ -402,14 +403,14 @@ public abbrev liftOver (P : ChartedObject B S hS p c) (M : SiteModule P.ring B) 
     squareZeroArrow P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem M))
 
 /-- The trivial lift of `x` over `A[M]`, whose automorphisms are the values of `Inf_x`. -/
-public abbrev trivialLift (P : ChartedObject B S hS p c) (hp : p.IsFiberedInGroupoids)
+public abbrev trivialLift (P : ChartedObject B S hS p c) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (M : SiteModule P.ring B) : P.liftOver M :=
   trivialDeformation P.ring B S hS P.obj.alg.toScheme P.obj.alg.mem p P.point P.obj.obj.property
     hp M
 
 /-- `Spec A[M]`, as an object over `S` in the site. -/
 public abbrev squareZeroBase (P : ChartedObject B S hS p c) (M : SiteModule P.ring B) :
-    BigFppfOver B S hS :=
+    AlgebraicGeometry.BigFppfOver B S hS :=
   squareZeroOver P.ring B S hS P.obj.alg.toScheme M
 
 end ChartedObject
@@ -429,7 +430,7 @@ public def IsSquareZeroBaseMap {P Q : ChartedObject B S hS p c} (f : P.ring →+
     (g : Q.squareZeroBase N ⟶ P.squareZeroBase M) : Prop :=
   ∃ e : TrivSqZeroExt P.ring M.obj →+* TrivSqZeroExt Q.ring N.obj,
     (∀ z : TrivSqZeroExt P.ring M.obj, e z = (f z.fst, ψ z.snd)) ∧
-      (BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom e)
+      (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g = Spec.map (CommRingCat.ofHom e)
 
 /-- The transition of Stacks 07YA on lifts across a ring map: the class `b` of lifts of `y`
 over `C[N]` is the pullback of the class `a` of lifts of `x` over `A[M]` along the morphism
@@ -450,7 +451,7 @@ public def IsSquareZeroLiftBaseChange {P Q : ChartedObject B S hS p c}
 cartesian arrow exhibiting the trivial lift of `y` over `C[N]` as the pullback of the trivial
 lift of `x` over `A[M]` conjugates the automorphism `θ'` into `θ`. -/
 public def IsInfinitesimalAutomorphismBaseChange {P Q : ChartedObject B S hS p c}
-    (hp : p.IsFiberedInGroupoids) (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring)
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (h : AffineObject.Hom P.obj Q.obj) (f : P.ring →+* Q.ring)
     {M : SiteModule P.ring B} {N : SiteModule Q.ring B}
     (ψ : M.obj ⟶ (ModuleCat.restrictScalars f).obj N.obj)
     (θ : P.trivialLift hp M ⟶ P.trivialLift hp M)
@@ -473,7 +474,7 @@ complex `E_x ∈ D⁻(A)` with a map `ξ_x : E_x ⟶ NL_{A/Λ}` for every object
 `Ext^0_A(E_x, −)`, and a functoriality map `E_x ⟶ E_y` for every ring map `A ⟶ B`, subject to
 the five conditions of the source. -/
 @[stacks 07YP]
-public structure NaiveObstructionTheory (hp : p.IsFiberedInGroupoids)
+public structure NaiveObstructionTheory (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (hRS : SatisfiesRSStar B S hS p hp) (c : AffineChart S) where
   /-- Clause (1): the object `E_x` of `D⁻(A)` attached to an object `x` of the fibred category
   over the spectrum of an `S`-algebra `A` mapping into the chart. -/
@@ -484,7 +485,7 @@ public structure NaiveObstructionTheory (hp : p.IsFiberedInGroupoids)
   trivial square-zero extension occurs in the site. -/
   infMap : ∀ (P : ChartedObject B S hS p c) (M : SiteModule P.ring B),
     ((P.infAut hp hRS).functor.obj M : Type w) →
-      DerivedCategory.Ext (complex P).obj
+      CategoryTheory.DerivedCategory.Ext (complex P).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} P.ring) 0).obj M.obj) (-1)
   /-- Clause (2): the transformation on infinitesimal automorphisms is additive. -/
   infMap_add : ∀ (P : ChartedObject B S hS p c) (M : SiteModule P.ring B)
@@ -499,7 +500,7 @@ public structure NaiveObstructionTheory (hp : p.IsFiberedInGroupoids)
   /-- Clause (2): the transformation `T_x(M) ⟶ Ext^0_A(E_x, M)`. -/
   tangentMap : ∀ (P : ChartedObject B S hS p c) (M : SiteModule P.ring B),
     ((P.tangent hp hRS).functor.obj M : Type (max (u + 1) v w)) →
-      DerivedCategory.Ext (complex P).obj
+      CategoryTheory.DerivedCategory.Ext (complex P).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} P.ring) 0).obj M.obj) 0
   /-- Clause (2): the transformation on tangent modules is additive. -/
   tangentMap_add : ∀ (P : ChartedObject B S hS p c) (M : SiteModule P.ring B)
@@ -606,3 +607,4 @@ public structure NaiveObstructionTheory (hp : p.IsFiberedInGroupoids)
       xi P ≫ naiveCotangentBaseMap c.ring t.top.carrier P.ring = 0
 
 end Deformation.Artin
+end Stacks

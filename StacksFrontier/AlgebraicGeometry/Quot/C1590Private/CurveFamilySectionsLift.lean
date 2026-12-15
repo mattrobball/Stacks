@@ -40,15 +40,17 @@ The hypothesis that `P` is a closed immersion cannot be dropped: for `S = Spec �
 
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Cohomology.SiteModules (globalSectionsFunctor)
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.hasInjectiveResolutions_modules
 
@@ -58,7 +60,7 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
 /-- Restriction of global sections is onto: `Γ(Y, 𝓝) ⟶ Γ(Y', g^*𝓝)`, the inverse image of
 global sections along `g : Y' ⟶ Y`, is surjective. -/
-def SectionsPullbackSurjective {S : Scheme.{u}} {hS : B.Contains S}
+def SectionsPullbackSurjective {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶
         Y) (N : Space.Modules.{u, u} B S hS Y.obj Y.property) :
     Prop :=
@@ -66,7 +68,7 @@ def SectionsPullbackSurjective {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- `AlgebraicGeometry.C1590Private.SectionsPullbackSurjective` is surjectivity of the inverse
 image of global sections. -/
-theorem sectionsPullbackSurjective_iff {S : Scheme.{u}} {hS : B.Contains S}
+theorem sectionsPullbackSurjective_iff {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Y' : AlgebraicSpaces B S hS} (g : Y' ⟶
         Y) (N : Space.Modules.{u, u} B S hS Y.obj Y.property) :
     SectionsPullbackSurjective B g N ↔
@@ -83,8 +85,8 @@ morphism `φ : Y ⟶ X` of families whose base morphism factors through `U'`, to
 lift `q'` of the fibre presentation. -/
 def SectionsLiftOfFibreH1Zero : Prop :=
   ∀ (X : CurveFamily B hZ)
-    (_ : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
-    (_ : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (_ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (F : Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property)
     (_ : Stacks.SheafOfModules.IsInvertible (Space.structurePresheaf B integerBase hZ X.total.obj)
       (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -92,14 +94,14 @@ def SectionsLiftOfFibreH1Zero : Prop :=
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
-    (_ : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (_ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (_ : Limits.IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B integerBase hZ
         (schemeSpace V).obj (schemeSpace V).property).O)).rightDerived 1).obj
         ((Space.modulePullback B integerBase hZ
           (ObjectProperty.homMk q : schemeSpace V ⟶ X.total)).obj F))),
     ∃ (U' : BigFppfOver B integerBase hZ) (j : U' ⟶ X.base),
-      IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
+      AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B integerBase hZ).map j) ∧
       (∃ t : P.siteObject ⟶ U', yoneda.map (t ≫ j) = yonedaEquiv.symm P.value) ∧
       ∀ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (k : Y.base ⟶ U'), k ≫ j = φ.baseMap →
         ∀ q' : yoneda.obj V ⟶ Y.total.obj, q' ≫ φ.totalMap.hom = q →
@@ -108,7 +110,7 @@ def SectionsLiftOfFibreH1Zero : Prop :=
 
 section Composite
 
-variable {B' : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B'.Contains S}
+variable {B' : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B'.Contains S}
   {Y Y' Y'' : AlgebraicSpaces B' S hS}
 
 /-- Surjectivity of the inverse image of global sections descends along a factorization: if
@@ -169,7 +171,7 @@ end Composite
 
 /-- `AlgebraicGeometry.C1590Private.surjective_globalSectionsPullbackMap_of_comp`, in terms of
 `AlgebraicGeometry.C1590Private.SectionsPullbackSurjective`. -/
-theorem sectionsPullbackSurjective_of_comp {S : Scheme.{u}} {hS : B.Contains S}
+theorem sectionsPullbackSurjective_of_comp {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {Y Y' Y'' : AlgebraicSpaces B S hS} (h : Y'' ⟶ Y') (g : Y' ⟶ Y) (k : Y'' ⟶ Y)
     (hk : h ≫ g = k) (N : Space.Modules.{u, u} B S hS Y.obj Y.property)
     (hs : SectionsPullbackSurjective B k N) :
@@ -183,8 +185,8 @@ which is a closed immersion (a closed point with its residue field). If
 `H¹(X_P, F|_{X_P}) = 0`, every section of `F|_{X_P}` is the restriction of a global section of
 `F`. -/
 theorem surjective_globalSectionsPullbackMap_of_fibreH1Zero (X : CurveFamily B hZ)
-    (hA : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
-    (hN : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hA : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+    (hN : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (F : Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property)
     (hinv : Stacks.SheafOfModules.IsInvertible
         (Space.structurePresheaf B integerBase hZ X.total.obj)
@@ -193,7 +195,7 @@ theorem surjective_globalSectionsPullbackMap_of_fibreH1Zero (X : CurveFamily B h
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (hq : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
-    (hP : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (hP : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (h1 : Limits.IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (Space.smallEtaleRingedSite B integerBase hZ
         (schemeSpace V).obj (schemeSpace V).property).O)).rightDerived 1).obj
@@ -205,7 +207,7 @@ theorem surjective_globalSectionsPullbackMap_of_fibreH1Zero (X : CurveFamily B h
   have hpb : IsPullback q (yoneda.map v) X.toBase.hom (yoneda.map p) :=
     yonedaEquiv_symm_eq_yoneda_map p ▸ hq
   have : Fact (Space.HasEtaleLocalProperty B integerBase hZ X.total.obj
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V)) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V)) :=
     ⟨Space.hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B integerBase hZ
       X.total.property (isAlgebraicSpace_yoneda B integerBase hZ X.base) X.toBase.hom
       X.proper.2.1.1 (Space.hasEtaleLocalProperty_of_representable B integerBase hZ _ _ X.base
@@ -214,17 +216,17 @@ theorem surjective_globalSectionsPullbackMap_of_fibreH1Zero (X : CurveFamily B h
     Space.isCoherent_of_isInvertible F hinv
   have sq : IsPullback (fibrePresentationMap q) (schemeSpaceMap v) X.toBase (schemeSpaceMap p) :=
     IsPullback.of_map (ObjectProperty.ι _) (ObjectProperty.hom_ext _ hpb.w) hpb
-  have hprop : IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
+  have hprop : AlgebraicGeometry.IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) :=
     X.isProper_toScheme_map_of_isPullback_schemeSpaceMap sq
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj P.siteObject) :=
-    inferInstanceAs (IsLocallyNoetherian (Spec (.of P.carrier)))
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj V) :=
-    LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).map v)
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj P.siteObject) :=
+    inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of P.carrier)))
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj V) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian ((BigFppfOver.toScheme B integerBase hZ).map v)
   have : CompactSpace ((BigFppfOver.toScheme B integerBase hZ).obj P.siteObject) :=
-    inferInstanceAs (CompactSpace (Spec (.of P.carrier)))
+    inferInstanceAs (CompactSpace (AlgebraicGeometry.Spec (.of P.carrier)))
   have : CompactSpace ((BigFppfOver.toScheme B integerBase hZ).obj V) :=
-    QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B integerBase hZ).map v)
-  have : IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj V) := {}
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace ((BigFppfOver.toScheme B integerBase hZ).map v)
+  have : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj V) := {}
   have hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj V) ≤ 1 :=
     (curveFamilyOfIsPullback X p (fibrePresentationMap q) (schemeSpaceMap v)
       sq).topologicalKrullDim_le_one_of_iso (K := P.carrier) rfl V (Iso.refl _)
@@ -253,3 +255,4 @@ theorem sectionsLiftOfFibreH1Zero : SectionsLiftOfFibreH1Zero B hZ := by
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

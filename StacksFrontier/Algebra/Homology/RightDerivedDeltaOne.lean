@@ -341,14 +341,14 @@ def deltaOne : Q.obj S.X₃ ⟶ (Q.rightDerived 1).obj S.X₁ :=
   Q.map (connecting hS (injectiveResolution S.X₁)) ≫
     coaugClass Q (RightDerivedCoEdge.augOf (injectiveResolution S.X₁))
         (RightDerivedCoEdge.augOf_comp_d _) ≫
-      ((injectiveResolution S.X₁).isoRightDerivedObj' Q 1).inv
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' (injectiveResolution S.X₁) Q 1)).inv
 
 /-- The defining formula for `deltaOne`. -/
 theorem deltaOne_eq :
     deltaOne Q hS = Q.map (connecting hS (injectiveResolution S.X₁)) ≫
       coaugClass Q (RightDerivedCoEdge.augOf (injectiveResolution S.X₁))
           (RightDerivedCoEdge.augOf_comp_d _) ≫
-        ((injectiveResolution S.X₁).isoRightDerivedObj' Q 1).inv :=
+        ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' (injectiveResolution S.X₁) Q 1)).inv :=
   rfl
 
 end DeltaOne
@@ -502,12 +502,12 @@ theorem exact_map_g_deltaOne :
   rw [ShortComplex.exact_iff_exact_up_to_refinements]
   intro T x hx
   have hd : x ≫ Q.map (connecting hS J) ≫ coaugClass Q _ (RightDerivedCoEdge.augOf_comp_d J) ≫
-      (J.isoRightDerivedObj' Q 1).inv = 0 := hx
+      ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' J Q 1)).inv = 0 := hx
   rw [coaugClass_eq] at hd
   have hz : (x ≫ Q.map (connecting hS J) ≫ Q.map (cyclesOfCoaug (RightDerivedCoEdge.augOf J)
         (RightDerivedCoEdge.augOf_comp_d _)) ≫ RightDerivedCoEdge.mapCycles Q J.cocomplex 1) ≫
       ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj J.cocomplex).homologyπ 1 = 0 := by
-    rw [← cancel_mono (J.isoRightDerivedObj' Q 1).inv, zero_comp]
+    rw [← cancel_mono ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' J Q 1)).inv, zero_comp]
     simpa only [assoc] using hd
   obtain ⟨T', π₁, hπ₁, x₁, hx₁⟩ :=
     (((Q.mapHomologicalComplex (ComplexShape.up ℕ)).obj
@@ -621,7 +621,7 @@ theorem edge_app_eq' (n : ℕ) {X : A} (I : InjectiveResolution X)
     (J : InjectiveResolution (P.obj X))
     (φ : J.cocomplex ⟶ (P.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex)
     (hφ : RightDerivedCoEdge.augOf J ≫ φ.f 0 = RightDerivedCoEdge.mapAug P I) :
-    (RightDerivedEdge.edge P Q n).app X = (J.isoRightDerivedObj' Q n).hom ≫
+    (RightDerivedEdge.edge P Q n).app X = ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' J Q n)).hom ≫
       HomologicalComplex.homologyMap
           ((Q.mapHomologicalComplex (ComplexShape.up ℕ)).map φ) n ≫
         (isoRightDerivedObjComp' P Q I n).inv :=
@@ -648,7 +648,7 @@ theorem deltaOne_mapAug_eq :
     deltaOne Q (shortExact_mapAug P I) = Q.map (connectingMapAug P I) ≫
       coaugClass Q (RightDerivedCoEdge.augOf (injectiveResolution (P.obj X)))
           (RightDerivedCoEdge.augOf_comp_d _) ≫
-        ((injectiveResolution (P.obj X)).isoRightDerivedObj' Q 1).inv :=
+        ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' (injectiveResolution (P.obj X)) Q 1)).inv :=
   rfl
 
 omit [HasInjectiveResolutions A] [P.PreservesInjectiveObjects] in
@@ -728,7 +728,7 @@ theorem deltaOne_comp_edge_app_one :
   change (Q.map (connectingMapAug P I) ≫
       coaugClass Q (RightDerivedCoEdge.augOf (injectiveResolution (P.obj X)))
           (RightDerivedCoEdge.augOf_comp_d _) ≫
-        ((injectiveResolution (P.obj X)).isoRightDerivedObj' Q 1).inv) ≫
+        ((CategoryTheory.InjectiveResolution.isoRightDerivedObj' (injectiveResolution (P.obj X)) Q 1)).inv) ≫
       (RightDerivedEdge.edge P Q 1).app X = _
   rw [edge_app_eq' P Q 1 I (injectiveResolution (P.obj X)) φ hφ]
   simp only [assoc, Iso.inv_hom_id_assoc]

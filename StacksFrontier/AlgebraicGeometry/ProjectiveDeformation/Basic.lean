@@ -177,7 +177,7 @@ public structure PolarizedFamily where
   /-- The structure morphism is flat. -/
   flat : Flat f
   /-- The structure morphism is of finite presentation. -/
-  finitePresentation : _root_.AlgebraicGeometry.FinitePresentation f
+  finitePresentation : FinitePresentation f
   /-- The polarization is invertible. -/
   invertible : IsInvertibleModule X L
   /-- The polarization is ample relative to the structure morphism. -/
@@ -213,7 +213,7 @@ public structure AdmissibleDeformation (P : PolarizedFamily.{u}) where
   /-- The deformed structure morphism is flat. -/
   flat : Flat f'
   /-- The deformed structure morphism is of finite presentation. -/
-  finitePresentation : _root_.AlgebraicGeometry.FinitePresentation f'
+  finitePresentation : FinitePresentation f'
   /-- The lifted polarization. -/
   L' : X'.Modules
   /-- The lifted polarization is invertible. -/
@@ -255,12 +255,12 @@ public theorem isFinitePresentation_tensorPowModule (d : ℕ) :
 /-- The tensor powers of the lifted polarization are finite locally free: invertibility is finite
 local freeness of rank one, by [Stacks, Tag 0B8M]. -/
 public theorem isFiniteLocallyFree_tensorPowModule (d : ℕ) :
-    _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+    SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := D.X'.ringCatSheaf) (tensorPowModule D.X' D.L' (d : ℤ)) :=
   haveI := Stacks.ModuleDescent.isFiniteLocallyFreeOfRank_one_of_isInvertible D.X'
     (tensorPowModule D.X' D.L' (d : ℤ))
     (Stacks.Ample.isInvertibleModule_tensorPowModule D.X' D.L' (d : ℤ))
-  _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
+  SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree
     (R := D.X'.ringCatSheaf) (tensorPowModule D.X' D.L' (d : ℤ)) 1
 
 /-- The tensor powers of the lifted polarization are flat over the deformed base: they are finite
@@ -270,7 +270,7 @@ public theorem isFlatOver_tensorPowModule (d : ℕ) :
   haveI : (tensorPowModule D.X' D.L' (d : ℤ)).IsQuasicoherent :=
     Stacks.AmpleGlobalGeneration.isQuasicoherent_tensorPowModule D.L' (d : ℤ)
   haveI := D.isFiniteLocallyFree_tensorPowModule d
-  _root_.AlgebraicGeometry.VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree D.f'
+  VectorBundleCodimensionOne.isFlatOver_of_isFiniteLocallyFree D.f'
     (tensorPowModule D.X' D.L' (d : ℤ))
 
 /-- All of `X'` is proper over `S'`, so the support of every `𝒪_{X'}`-module is proper over `S'`.
@@ -278,7 +278,7 @@ This is the hypothesis [Stacks, Tag 0D4E] asks of the support. -/
 public theorem exists_isProperOver (F : D.X'.Modules) :
     letI : LocallyOfFinitePresentation D.f' := D.finitePresentation.locallyOfFinitePresentation
     ∃ Z : Closeds D.X', IsProperOver D.f' Z ∧
-      _root_.SheafOfModules.supp F ⊆ (Z : Set D.X') := by
+      SheafOfModules.supp F ⊆ (Z : Set D.X') := by
   let _ : LocallyOfFinitePresentation D.f' := D.finitePresentation.locallyOfFinitePresentation
   refine ⟨⊤, ?_, fun x _ => trivial⟩
   rw [isProperOver_iff_exists_isProper]
@@ -308,10 +308,10 @@ chosen uniformly over the deformations of a family, which is the content of
 [Stacks, Tag 0D4F]. -/
 public def UniformHighTwistVanishing : Prop :=
   ∀ (Y T : Scheme.{u}) (g : Y ⟶ T) (M : Y.Modules) [IsInvertibleModule Y M],
-    IsProper g → Flat g → _root_.AlgebraicGeometry.FinitePresentation g → CompactSpace T →
+    IsProper g → Flat g → FinitePresentation g → CompactSpace T →
     IsRelativelyAmple g M →
       ∃ d₀ : ℕ, 0 < d₀ ∧ ∀ d : ℕ, d₀ ≤ d → ∀ p : ℤ, 0 < p →
-        IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus p).obj
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) p)).obj
           (tensorPowModule Y M (d : ℤ)))
 
 /-- **Vanishing of the higher direct images of an invertible module descends along a thickening of
@@ -346,13 +346,13 @@ contained in it. -/
 public def VanishingDescendsAlongThickening : Prop :=
   ∀ (Y Y' T T' : Scheme.{u}) (g : Y ⟶ T) (g' : Y' ⟶ T') (j : T ⟶ T') (j' : Y ⟶ Y'),
     IsThickening j → IsPullback j' g g' j →
-    IsProper g' → Flat g' → _root_.AlgebraicGeometry.FinitePresentation g' →
+    IsProper g' → Flat g' → FinitePresentation g' →
     ∀ (M' : Y'.Modules) [IsInvertibleModule Y' M']
       (N : Y.Modules) [IsInvertibleModule Y N],
       Nonempty (N ≅ (Scheme.Modules.pullback j').obj M') → ∀ d : ℕ,
-      (∀ p : ℤ, 0 < p → IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus p).obj
+      (∀ p : ℤ, 0 < p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) p)).obj
           (tensorPowModule Y N (d : ℤ)))) →
-      ∀ p : ℤ, 0 < p → IsZero (((Scheme.Modules.pushforward g').rightDerivedPlus p).obj
+      ∀ p : ℤ, 0 < p → IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g') p)).obj
         (tensorPowModule Y' M' (d : ℤ)))
 
 /-- **[Stacks, Tag 0D2R]: relative ampleness lifts along a thickening of the base.**  In a
@@ -410,7 +410,7 @@ public def TruncatedSectionAlgebraFinitePresentation : Prop :=
   ∀ (P : PolarizedFamily.{u}) (D : P.AdmissibleDeformation) (d₀ : ℕ), 0 < d₀ →
     IsRelativelyAmple D.f' D.L' →
     (∀ d : ℕ, d₀ ≤ d →
-      _root_.AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
+      SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (R := D.S'.ringCatSheaf) (D.sectionPiece d)) →
     ∀ A : SheafGradedAlgebra D.S', D.IsTruncatedSectionAlgebra d₀ A →
       ∀ U : D.S'.Opens, IsAffineOpen U → RingHom.FinitePresentation (A.strHom U)

@@ -67,7 +67,8 @@ derived category, are in `RingTheory/PseudoCoherentMap/PerfectPresentation.lean`
 * [The Stacks Project, Lemma 15.82.7 (0675)](https://stacks.math.columbia.edu/tag/0675)
 -/
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -92,10 +93,11 @@ public class Algebra.PseudoCoherent (A : Type u) (B : Type v) [CommRing A] [Comm
       (MvPolynomial (Fin n) A ⧸ RingHom.ker α))
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring homomorphism `f : A →+* B` is *pseudo-coherent* if `B`, with the algebra structure
 induced by `f`, is a pseudo-coherent `A`-algebra in the sense of Stacks 067H (1). -/
-@[algebraize]
+@[algebraize Stacks.Algebra.PseudoCoherent]
 public def PseudoCoherent {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B) :
     Prop :=
   @Algebra.PseudoCoherent A B _ _ f.toAlgebra
@@ -165,10 +167,11 @@ public class Algebra.Perfect (A : Type u) (B : Type v) [CommRing A] [CommRing B]
       (ModuleCat.of (MvPolynomial (Fin n) A) (MvPolynomial (Fin n) A ⧸ RingHom.ker α)) d
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A ring homomorphism `f : A →+* B` is *perfect* if `B`, with the algebra structure induced by
 `f`, is a perfect `A`-algebra in the sense of Stacks 067H (2). -/
-@[algebraize]
+@[algebraize Stacks.Algebra.Perfect]
 public def Perfect {A : Type u} {B : Type v} [CommRing A] [CommRing B] (f : A →+* B) : Prop :=
   @Algebra.Perfect A B _ _ f.toAlgebra
 
@@ -214,6 +217,7 @@ public theorem finitePresentation (F : FiniteFreeModuleResolution R M) :
 end FiniteFreeModuleResolution
 
 namespace Algebra.PseudoCoherent
+open scoped _root_.Algebra
 
 section
 
@@ -227,7 +231,7 @@ many variables such that `P ⧸ ker α` has a resolution by finite free `P`-modu
 `1` of the resolution make `P ⧸ ker α` a finitely presented `P`-module
 (`FiniteFreeModuleResolution.finitePresentation`), so `ker α` is a finitely generated ideal. -/
 public instance (priority := 100) finitePresentation [h : PseudoCoherent A B] :
-    FinitePresentation A B := by
+    _root_.Algebra.FinitePresentation A B := by
   obtain ⟨n, α, hα, ⟨F⟩⟩ := h
   have := F.finitePresentation
   exact ⟨n, α, hα, Submodule.ker_mkQ (RingHom.ker α) ▸
@@ -297,6 +301,7 @@ public theorem nonempty_finiteFreeModuleResolution_quotient_iff_compHom {k : ℕ
 end Algebra.PseudoCoherent
 
 namespace RingHom
+open scoped _root_.RingHom
 
 /-- A pseudo-coherent ring homomorphism is of finite presentation; this is Stacks 0682 for ring
 maps, stated for `RingHom.PseudoCoherent`. -/
@@ -308,12 +313,13 @@ public theorem PseudoCoherent.finitePresentation {A : Type u} {B : Type v} [Comm
 end RingHom
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- Over a finite-type algebra, `A → B` is pseudo-coherent exactly when `B`, as a module over
 itself, is pseudo-coherent relative to `A` (Stacks 0675). The right-hand side is read in the model
 of the derived category that `PseudoCoherence.IsModuleRelativelyPseudoCoherent` fixes. -/
 public theorem pseudoCoherent_iff_isModuleRelativelyPseudoCoherent
-    {A : Type u} {B : Type u} [CommRing A] [CommRing B] [Algebra A B] [FiniteType A B] :
+    {A : Type u} {B : Type u} [CommRing A] [CommRing B] [Algebra A B] [_root_.Algebra.FiniteType A B] :
     PseudoCoherent A B ↔
       PseudoCoherence.IsModuleRelativelyPseudoCoherent (R := A) (A := B) B := by
   rw [(PseudoCoherence.moduleRelativelyPseudoCoherent_iff_finiteness_and_resolutions
@@ -321,7 +327,7 @@ public theorem pseudoCoherent_iff_isModuleRelativelyPseudoCoherent
   refine ⟨fun h n α hα => ?_, fun h => ?_⟩
   · exact (PseudoCoherent.nonempty_finiteFreeModuleResolution_quotient_iff_compHom hα).mp
       (h.nonempty_finiteFreeModuleResolution α hα)
-  · obtain ⟨n, α, hα⟩ := (FiniteType.iff_quotient_mvPolynomial'' (R := A) (S := B)).mp ‹_›
+  · obtain ⟨n, α, hα⟩ := (_root_.Algebra.FiniteType.iff_quotient_mvPolynomial'' (R := A) (S := B)).mp ‹_›
     exact ⟨n, α, hα,
       (PseudoCoherent.nonempty_finiteFreeModuleResolution_quotient_iff_compHom hα).mpr (h n α hα)⟩
 
@@ -332,7 +338,7 @@ side is read in the model of the derived category that
 public theorem pseudoCoherent_iff_exists_isModuleRelativelyPseudoCoherent
     {A : Type u} {B : Type u} [CommRing A] [CommRing B] [Algebra A B] :
     PseudoCoherent A B ↔
-      ∃ h : FiniteType A B,
+      ∃ h : _root_.Algebra.FiniteType A B,
         letI := h
         PseudoCoherence.IsModuleRelativelyPseudoCoherent (R := A) (A := B) B :=
   ⟨fun h => ⟨inferInstance, pseudoCoherent_iff_isModuleRelativelyPseudoCoherent.mp h⟩,
@@ -341,6 +347,7 @@ public theorem pseudoCoherent_iff_exists_isModuleRelativelyPseudoCoherent
 end Algebra
 
 namespace Algebra.Perfect
+open scoped _root_.Algebra
 
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 
@@ -361,6 +368,7 @@ public theorem equiv {B' : Type*} [CommRing B'] [Algebra A B'] (h : Perfect A B)
 end Algebra.Perfect
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Perfectness through a finite projective resolution of `B`, with pseudo-coherence.** When `A`
 and `B` live in one universe, `B` is perfect over `A` exactly when it is pseudo-coherent and, for
@@ -402,3 +410,4 @@ public theorem perfect_iff_pseudoCoherent_and_exists_finite_projective_resolutio
       hasProjectiveDimensionLT_of_iso e.toModuleIso.symm (d + 1)⟩
 
 end Algebra
+end Stacks

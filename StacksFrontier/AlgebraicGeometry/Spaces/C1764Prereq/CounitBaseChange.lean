@@ -33,16 +33,18 @@ This is a formal statement about mates, proved first for abstract adjunctions.
 * [Stacks Project, Tag 0E6Y](https://stacks.math.columbia.edu/tag/0E6Y)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.C1764Prereq
+open scoped _root_.AlgebraicGeometry
 
 section Abstract
 
@@ -100,7 +102,7 @@ section Spaces
 
 open Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y X' Y' : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y' ⟶ Y) (f' : X' ⟶ Y') (g' : X' ⟶ X)
   (comm : g' ≫ f = f' ≫ g)
 
@@ -139,3 +141,5 @@ theorem epi_modulePullback_map_counit (K : Space.Modules.{u, u} B S hS X.obj X.p
 end Spaces
 
 end AlgebraicGeometry.C1764Prereq
+end
+end Stacks

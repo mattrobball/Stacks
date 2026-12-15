@@ -45,25 +45,27 @@ everything over a surjective étale scheme chart.
 * [Stacks Project, Tag 0835](https://stacks.math.columbia.edu/tag/0835)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Stacks.Morphisms.DenseNotTopologicallyDense
+open _root_.CategoryTheory Opposite Stacks.Morphisms.DenseNotTopologicallyDense
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Scheme-theoretic density of an open subscheme implies topological density -/
 
 /-- A scheme-theoretically dominant morphism out of the empty scheme forces its target to be
 empty. -/
-theorem isEmpty_of_isSchemeTheoreticallyDominant {A Y : Scheme.{u}} (f : A ⟶ Y)
-    [IsSchemeTheoreticallyDominant f] (hA : IsEmpty A) : IsEmpty Y := by
-  rwa [← Scheme.Hom.ker_eq_top_iff_isEmpty (𝟙 Y), Scheme.Hom.ker_eq_bot_of_isIso,
-    ← Scheme.Hom.ker_eq_bot f, Scheme.Hom.ker_eq_top_iff_isEmpty]
+theorem isEmpty_of_isSchemeTheoreticallyDominant {A Y : AlgebraicGeometry.Scheme.{u}} (f : A ⟶ Y)
+    [AlgebraicGeometry.IsSchemeTheoreticallyDominant f] (hA : IsEmpty A) : IsEmpty Y := by
+  rwa [← AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty (𝟙 Y), AlgebraicGeometry.Scheme.Hom.ker_eq_bot_of_isIso,
+    ← AlgebraicGeometry.Scheme.Hom.ker_eq_bot f, AlgebraicGeometry.Scheme.Hom.ker_eq_top_iff_isEmpty]
 
 /-- A scheme-theoretically dense open subscheme is topologically dense. -/
-theorem Scheme.Opens.dense_of_isSchemeTheoreticallyDense {X : Scheme.{u}} (U : X.Opens)
+theorem Scheme.Opens.dense_of_isSchemeTheoreticallyDense {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (hU : Scheme.Opens.IsSchemeTheoreticallyDense U) : Dense (U : Set X) := by
   refine dense_iff_inter_open.2 fun V hVopen ⟨x, hx⟩ ↦ ?_
   by_contra hne
@@ -80,7 +82,7 @@ namespace Space
 under Lean v4.35.0). -/
 local instance (priority := high)
     hasLimitsOfShape_discrete_presheaf_SchemeTheoreticDensityCounterexample
-    {B : BigFppfSite.{u}} {U : Scheme.{u}} {hU : B.Contains U} (J : Type) :
+    {B : BigFppfSite.{u}} {U : AlgebraicGeometry.Scheme.{u}} {hU : B.Contains U} (J : Type) :
     Limits.HasLimitsOfShape (Discrete J) ((BigFppfOver B U hU)ᵒᵖ ⥤ Type u) :=
   Limits.functorCategoryHasLimitsOfShape
 
@@ -88,7 +90,7 @@ local instance (priority := high)
 
 section SiteOpens
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inclusion of `AlgebraicGeometry.Space.siteOpenObject` into the ambient object of the big
 fppf site. -/
@@ -130,8 +132,8 @@ subfunctor, one is scheme-theoretically dominant as soon as the other is. -/
 lemma isSchemeTheoreticallyDominant_of_range_yoneda_eq {P R V : BigFppfOver B S hS}
     (a : P ⟶ V) (b : R ⟶ V) (ha : Mono (yoneda.map a)) (hb : Mono (yoneda.map b))
     (hrange : Subfunctor.range (yoneda.map a) = Subfunctor.range (yoneda.map b))
-    (hdom : IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map b)) :
-    IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map a) := by
+    (hdom : AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map b)) :
+    AlgebraicGeometry.IsSchemeTheoreticallyDominant ((BigFppfOver.toScheme B S hS).map a) := by
   have hamono : Mono a := yoneda.mono_of_mono_map ha
   have hbmono : Mono b := yoneda.mono_of_mono_map hb
   obtain ⟨l, hl⟩ : ∃ l : P ⟶ R, l ≫ b = a := by
@@ -147,7 +149,7 @@ lemma isSchemeTheoreticallyDominant_of_range_yoneda_eq {P R V : BigFppfOver B S 
   have hml : m ≫ l = 𝟙 R := by
     rw [← cancel_mono b, Category.assoc, hl, hm, Category.id_comp]
   have : IsIso l := ⟨⟨m, hlm, hml⟩⟩
-  rw [isSchemeTheoreticallyDominant_iff, ← hl, Functor.map_comp, Scheme.Hom.ker_comp_of_isIso]
+  rw [AlgebraicGeometry.isSchemeTheoreticallyDominant_iff, ← hl, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
   exact hdom.ker_eq_bot
 
 end SiteOpens
@@ -285,7 +287,7 @@ theorem not_isSchemeTheoreticallyDense :
     rw [← siteOpenInclusion_map B (exampleScheme k) hS (baseObject k B hS) (openComplement k),
       ← siteOpenInclusion_map B (exampleScheme k) hS (baseObject k B hS) (xFibre k),
       ← Functor.map_comp, ← Functor.map_comp, hl]
-  have hmem_open : ∀ {W : (exampleScheme k).Opens} {Y : Scheme.{u}} (g : Y ⟶ W.toScheme) (p : Y),
+  have hmem_open : ∀ {W : (exampleScheme k).Opens} {Y : AlgebraicGeometry.Scheme.{u}} (g : Y ⟶ W.toScheme) (p : Y),
       (g ≫ W.ι).base p ∈ (W : Set (exampleScheme k)) := fun g p => (g.base p).property
   have hempty : IsEmpty ((BigFppfOver.toScheme B (exampleScheme k) hS).obj
       (hU.2.rep.pullback (yoneda.map jD))) := by
@@ -333,7 +335,7 @@ scheme over which the scheme-theoretic closure of `U ×_X V` is all of `V`, whil
 scheme-theoretically dense in `X` in the sense of Stacks 0834. -/
 theorem exists_schemeTheoreticClosure_eq_top_not_isSchemeTheoreticallyDense
     (k : Type u) [Field k] :
-    ∃ (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    ∃ (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
       (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (U : Subfunctor X),
       IsAlgebraicSpace B S hS X ∧ IsOpenSubspace B S hS U ∧
         (∃ (V : BigFppfOver B S hS) (φ : yoneda.obj V ⟶ X),
@@ -351,3 +353,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

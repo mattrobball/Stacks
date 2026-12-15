@@ -46,7 +46,8 @@ is the source's `K'₀(X)`.
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u d
 
@@ -76,7 +77,7 @@ equality. The source's middle group K₀(D^b(Coh(𝒪_X))) is \
   sga "6 IV 3.2.3" "more general"]
 theorem exists_addEquiv_coherentKZero_K0 (X : Scheme.{u})
     [HasDerivedCategory.{d} (SheafOfModules.{u} X.ringCatSheaf)] :
-    ∃ e : CoherentKZero X ≃+ Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
+    ∃ e : CoherentKZero X ≃+ CategoryTheory.Pretriangulated.K0 (DerivedCategoryB.derivedCategoryBBounded
         (Stacks.SheafOfModules.coherentModules X.ringCatSheaf)).FullSubcategory,
       (∀ F : Stacks.SheafOfModules.CoherentModules X.ringCatSheaf,
           ∃ K : (DerivedCategoryB.derivedCategoryBBounded
@@ -93,3 +94,4 @@ theorem exists_addEquiv_coherentKZero_K0 (X : Scheme.{u})
     (DerivedCategoryB.derivedCategoryBBounded_eq_bounded_inf _)
 
 end AlgebraicGeometry
+end Stacks

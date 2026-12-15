@@ -35,13 +35,15 @@ the points over `Z`, and shrinking `V` makes it finite étale.
 * [Stacks Project, Tag 0EK1](https://stacks.math.columbia.edu/tag/0EK1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Shrinking the base so that a finite morphism becomes étale.** Let `f : W ⟶ X` be finite and
 locally of finite presentation and let `Z ⊆ X` be a subset at every preimage of which `f` is
@@ -53,20 +55,20 @@ of `Z` lies in that image, because a preimage of a point of `Z` is a point of é
 point of `W` over `V` is a point of étaleness, which is étaleness of the restriction by part (2)
 of the étale-locus base-change criterion, applied to the pullback square defining `f ∣_ V` and the
 flatness of the open immersion `V ⟶ X`. -/
-public theorem exists_isOpen_etale_morphismRestrict_of_etaleAt {W X : Scheme.{u}} (f : W ⟶ X)
-    [IsFinite f] [LocallyOfFinitePresentation f] (Z : Set X)
+public theorem exists_isOpen_etale_morphismRestrict_of_etaleAt {W X : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ X)
+    [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.LocallyOfFinitePresentation f] (Z : Set X)
     (hZ : ∀ w : W, f.base w ∈ Z → EtaleAt f w) :
-    ∃ V : X.Opens, Z ⊆ (V : Set X) ∧ Etale (f ∣_ V) := by
+    ∃ V : X.Opens, Z ⊆ (V : Set X) ∧ AlgebraicGeometry.Etale (f ∣_ V) := by
   have hEopen : IsOpen {w : W | EtaleAt f w} := isOpen_setOf_etaleAt f
   have hclosed : IsClosed (f.base '' {w : W | EtaleAt f w}ᶜ) :=
-    Scheme.Hom.isClosedMap f _ hEopen.isClosed_compl
+    AlgebraicGeometry.Scheme.Hom.isClosedMap f _ hEopen.isClosed_compl
   refine ⟨⟨(f.base '' {w : W | EtaleAt f w}ᶜ)ᶜ, hclosed.isOpen_compl⟩, ?_, ?_⟩
   · rintro z hz ⟨w, hw, hfw⟩
     exact hw (hZ w (hfw ▸ hz))
   · rw [etale_iff_forall_etaleAt]
     intro w
     refine (etaleAt_iff_of_isPullback
-      (isPullback_morphismRestrict f ⟨(f.base '' {w : W | EtaleAt f w}ᶜ)ᶜ,
+      (AlgebraicGeometry.isPullback_morphismRestrict f ⟨(f.base '' {w : W | EtaleAt f w}ᶜ)ᶜ,
         hclosed.isOpen_compl⟩).flip (Or.inr inferInstance) w).mp ?_
     by_contra hcon
     exact w.property ⟨_, hcon, rfl⟩
@@ -78,9 +80,9 @@ makes `f` étale at every point over the closed subscheme, and
 restriction stays finite because finiteness is stable under base change, so the restriction is
 finite étale. -/
 public theorem exists_isOpen_finiteEtale_of_etale_infinitesimalNeighbourhoods
-    {W X Z : Scheme.{u}} [IsLocallyNoetherian X] (f : W ⟶ X) (i : Z ⟶ X) [IsFinite f]
-    [LocallyOfFinitePresentation f] [IsClosedImmersion i]
-    (hetale : ∀ n : ℕ, Etale (pullback.snd f (Stacks.Thickenings.nthOrderToBase i n))) :
+    {W X Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (f : W ⟶ X) (i : Z ⟶ X) [AlgebraicGeometry.IsFinite f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.IsClosedImmersion i]
+    (hetale : ∀ n : ℕ, AlgebraicGeometry.Etale (pullback.snd f (Stacks.Thickenings.nthOrderToBase i n))) :
     ∃ V : X.Opens, Set.range i.base ⊆ (V : Set X) ∧ finiteEtale (f ∣_ V) := by
   obtain ⟨V, hV, hetaleV⟩ :=
     exists_isOpen_etale_morphismRestrict_of_etaleAt f (Set.range i.base)
@@ -90,3 +92,4 @@ public theorem exists_isOpen_finiteEtale_of_etale_infinitesimalNeighbourhoods
 end AlgebraicGeometry
 
 end
+end Stacks

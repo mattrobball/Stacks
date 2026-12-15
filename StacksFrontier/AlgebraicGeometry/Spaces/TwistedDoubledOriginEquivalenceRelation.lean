@@ -42,13 +42,15 @@ the second projection twists by the Galois automorphism. All four readings are d
 * [Stacks Project, Tag 02WS](https://stacks.math.columbia.edu/tag/02WS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.TwistedDoubledOrigin
+open scoped _root_.AlgebraicGeometry
 
 variable (k K : Type u) [Field k] [Field K] [Algebra k K]
 
@@ -83,3 +85,4 @@ theorem twistedRelation_left_comp_prod_snd (σ : K ≃ₐ[k] K) :
 end AlgebraicGeometry.TwistedDoubledOrigin
 
 end
+end Stacks

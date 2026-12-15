@@ -99,8 +99,8 @@ affine scheme with vanishing global sections is a zero object. -/
 theorem isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
     {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀) [QuasiCompact g] [QuasiSeparated g] [IsAffine Y₀]
     (i : ℤ) (F : X₀.Modules) [F.IsQuasicoherent]
-    (hcoh : IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F)) :
-    IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F) := by
+    (hcoh : IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F)) :
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F) := by
   let R := ModuleCat.restrictScalars.{u} g.appTop.hom
   have _ : R.Additive := ⟨by intros; rfl⟩
   exact isZero_of_isZero_sections_of_isAffine _ ((R.map_isZero hcoh).of_iso
@@ -119,11 +119,11 @@ theorem isZero_rightDerivedPlus_pushforward_of_cohomology_vanishing (d : ℕ)
     (hcoh : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F)) :
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F)) :
     ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((Scheme.Modules.pushforward g).rightDerivedPlus i).obj F) :=
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward g) i)).obj F) :=
   fun g hg hY₀ hfib i hi F hF =>
     isZero_rightDerivedPlus_pushforward_of_isZero_cohomology g i F (hcoh g hg hY₀ hfib i hi F hF)
 
@@ -137,7 +137,7 @@ theorem exists_isAffineOpen_vanishing_of_cohomology_vanishing
     (hcoh : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F)) :
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F)) :
     ∃ V : Y.Opens,
       y ∈ V ∧ IsAffineOpen V ∧
       CompactSpace (f ⁻¹ᵁ V).toScheme ∧
@@ -145,7 +145,7 @@ theorem exists_isAffineOpen_vanishing_of_cohomology_vanishing
       CompactSpace V.toScheme ∧ QuasiSeparatedSpace V.toScheme ∧
       (∀ (i : ℤ), (d : ℤ) < i →
         ∀ (F : (f ⁻¹ᵁ V).toScheme.Modules), F.IsQuasicoherent →
-          IsZero (((Scheme.Modules.pushforward (f ∣_ V)).rightDerivedPlus i).obj F)) :=
+          IsZero (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward (f ∣_ V)) i)).obj F)) :=
   exists_isAffineOpen_vanishing_of_affine_base f y d hdim
     (isZero_rightDerivedPlus_pushforward_of_cohomology_vanishing d hcoh)
 
@@ -159,9 +159,9 @@ theorem isZero_stalk_rightDerivedPlus_of_cohomology_vanishing
     (hcoh : ∀ {X₀ Y₀ : Scheme.{u}} (g : X₀ ⟶ Y₀), IsProper g → IsAffine Y₀ →
       (∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞)) →
       ∀ i : ℤ, (d : ℤ) < i → ∀ F : X₀.Modules, F.IsQuasicoherent →
-        IsZero (((moduleGlobalSections X₀).rightDerivedPlus i).obj F))
+        IsZero (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X₀) i)).obj F))
     (F : X.Modules) [F.IsQuasicoherent] (i : ℤ) (hi : (d : ℤ) < i) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus i).obj F).presheaf.stalk y) :=
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) i)).obj F).presheaf.stalk y) :=
   isZero_stalk_rightDerivedPlus_of_affine_base f y d hdim
     (isZero_rightDerivedPlus_pushforward_of_cohomology_vanishing d hcoh) F i hi
 

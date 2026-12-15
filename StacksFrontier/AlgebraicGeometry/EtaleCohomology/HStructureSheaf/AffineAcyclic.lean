@@ -42,13 +42,15 @@ used in the proof of Stacks 0EWT.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.BigHOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fppf sheaf of rings `𝒪^{perf} = colim_F 𝒪`**, as a sheaf of rings for the fppf topology:
 the fppf sheaf underlying the h sheaf `X ↦ Γ(Xᵃʷⁿ, 𝒪)`, which is the colimit of the Frobenius
@@ -75,11 +77,11 @@ abelian sheaf. This is the Čech-vanishing criterion of Stacks 03F9 for the coll
 with affine underlying scheme and their standard fppf coverings, which are cofinal (Stacks 03XA),
 have affine iterated fibre products, and have vanishing positive degree Čech cohomology. -/
 theorem isZero_rightDerived_sheafSections_perfectionModule (U : BigHOver B S hS)
-    (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
+    (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
     IsZero ((((sheafSections (fppfTopology B S hS) AddCommGrpCat.{u + 1}).obj (op U)).rightDerived
       n).obj ((SheafOfModules.toSheaf _).obj (perfectionModule B S hS))) := by
   refine Stacks.CechSite.isZero_rightDerived_sheafSections_of_cechCohomology_isZero.{0, u, u, u + 1}
-    (fppfTopology B S hS) {V | IsAffine ((BigHOver.toScheme B S hS).obj V)}
+    (fppfTopology B S hS) {V | AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj V)}
     (fun V ↦ {E | IsStandardFppf B S hS E.val})
     (fun _ _ _ _ ↦ inferInstance) (fun E hE ↦ ?_) (fun V hV R hR ↦ ?_)
     ((SheafOfModules.toSheaf _).obj (perfectionModule B S hS)) (fun E hE q hq ↦ ?_) U hU n hn
@@ -96,7 +98,7 @@ include hSp in
 functor on sheaves of `𝒪^{perf}`-modules. The higher sections of a sheaf of modules are those of
 its underlying abelian sheaf (Stacks 03FD). -/
 theorem isZero_rightDerived_sections_perfectionModule (U : BigHOver B S hS)
-    (hU : IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
+    (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U)) (n : ℕ) (hn : 0 < n) :
     IsZero (((Stacks.MayerVietoris.CanonicalMapOfComplexes.sections.{u + 1, u + 1}
       (perfectionRing B S hS) U).rightDerived n).obj (perfectionModule B S hS)) :=
   (isZero_rightDerived_sheafSections_perfectionModule B S hS p hSp U hU n hn).of_iso
@@ -107,7 +109,7 @@ include hSp in
 /-- **Sections over an affine object carry an injective resolution of `𝒪^{perf}` to a
 quasi-isomorphism**, the higher cohomology of `𝒪^{perf}` over the object vanishing. -/
 theorem quasiIso_sections_map_ι'_perfectionModule (U : BigHOver B S hS)
-    (hU : IsAffine ((BigHOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigHOver.toScheme B S hS).obj U))
     (Rs : InjectiveResolution (perfectionModule B S hS)) :
     QuasiIso ((Stacks.MayerVietoris.CanonicalMapOfComplexes.sectionsComplex.{u + 1, u + 1}
       (perfectionRing B S hS) U).map Rs.ι') :=
@@ -116,3 +118,4 @@ theorem quasiIso_sections_map_ι'_perfectionModule (U : BigHOver B S hS)
 
 
 end AlgebraicGeometry.BigHOver
+end Stacks

@@ -33,12 +33,14 @@ second projection by an isomorphism. The second result is the specialization `T 
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Translating by `f` and then by its inverse on the second factor cancels. -/
 private lemma translate_then_inverse_cancel {C : Type*} [Category* C]
@@ -48,9 +50,9 @@ private lemma translate_then_inverse_cancel {C : Type*} [Category* C]
 
 /-- **Stacks Project, Tag 047H.** Left translation parametrized by a flat scheme is flat. -/
 @[stacks 047H "translation"]
-lemma flat_mul_after_map {S : Scheme.{u}} (G T : Over S) [GrpObj G]
-    (ψ : T ⟶ G) [Flat T.hom] :
-    Flat (lift (fst T G ≫ ψ) (snd T G) ≫ μ[G]).left := by
+lemma flat_mul_after_map {S : AlgebraicGeometry.Scheme.{u}} (G T : Over S) [GrpObj G]
+    (ψ : T ⟶ G) [AlgebraicGeometry.Flat T.hom] :
+    AlgebraicGeometry.Flat (lift (fst T G ≫ ψ) (snd T G) ≫ μ[G]).left := by
   have key (φ : T ⟶ G) :
       lift (fst T G) (lift (fst T G ≫ φ) (snd T G) ≫ μ[G]) ≫
         lift (fst T G) (lift (fst T G ≫ φ ≫ ι[G]) (snd T G) ≫ μ[G]) = 𝟙 _ := by
@@ -63,19 +65,20 @@ lemma flat_mul_after_map {S : Scheme.{u}} (G T : Over S) [GrpObj G]
   let β := lift (fst T G) (lift (fst T G ≫ ψ ≫ ι[G]) (snd T G) ≫ μ[G])
   have : IsIso α := ⟨⟨β, key ψ, by simpa [α, β] using key (ψ ≫ ι[G])⟩⟩
   have : IsIso α.left := inferInstanceAs (IsIso ((Over.forget S).map α))
-  have : Flat α.left := by infer_instance
-  have : Flat (snd T G).left := by
-    change Flat (Limits.pullback.snd T.hom G.hom); infer_instance
+  have : AlgebraicGeometry.Flat α.left := by infer_instance
+  have : AlgebraicGeometry.Flat (snd T G).left := by
+    change AlgebraicGeometry.Flat (Limits.pullback.snd T.hom G.hom); infer_instance
   have heq : α.left ≫ (snd T G).left = (lift (fst T G ≫ ψ) (snd T G) ≫ μ[G]).left := by
-    simpa [Scheme.Hom.comp_base] using congrArg Over.Hom.left
+    simpa [AlgebraicGeometry.Scheme.Hom.comp_base] using congrArg Over.Hom.left
       (show α ≫ snd T G = lift (fst T G ≫ ψ) (snd T G) ≫ μ[G] from by
         apply Over.OverMorphism.ext; simp [α])
   rw [← heq]; infer_instance
 
 /-- **Stacks Project, Tag 047H.** Multiplication on a flat group scheme is flat. -/
 @[stacks 047H "multiplication", sga "3 XVIII 2.2"]
-lemma flat_mul {S : Scheme.{u}} (G : Over S) [GrpObj G] [Flat G.hom] :
-    Flat μ[G].left := by
+lemma flat_mul {S : AlgebraicGeometry.Scheme.{u}} (G : Over S) [GrpObj G] [AlgebraicGeometry.Flat G.hom] :
+    AlgebraicGeometry.Flat μ[G].left := by
   simpa using (flat_mul_after_map (G := G) (T := G) (ψ := 𝟙 G))
 
 end AlgebraicGeometry
+end Stacks

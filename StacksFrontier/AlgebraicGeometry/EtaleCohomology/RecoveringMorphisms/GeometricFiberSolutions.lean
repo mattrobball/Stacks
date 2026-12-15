@@ -72,9 +72,10 @@ of the limit arguments of [Stacks Project, Tag 01ZM].
 * [Stacks Project, Tag 03PS](https://stacks.math.columbia.edu/tag/03PS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 
 universe u
@@ -274,18 +275,18 @@ theorem bijective_geometricFiberSolutionsDesc :
     rw [geometricFiberSolutionsDesc_toPresheafFiber B S hS s P Z z a₁,
       geometricFiberSolutionsDesc_toPresheafFiber B S hS s P Z z a₂] at hp
     obtain ⟨Z', k, z', hz', hk⟩ :=
-      (geometricPointSitePoint B S hS s).exists_map_eq_of_toPresheafFiber_eq
+      (CategoryTheory.GrothendieckTopology.Point.exists_map_eq_of_toPresheafFiber_eq (geometricPointSitePoint B S hS s)
         (SmallEtale.structureSheaf B S hS).obj n Z z
         (show Solutions B S hS P Z from a₁).val (show Solutions B S hS P Z from a₂).val
-        (fun i => congrFun (congrArg Subtype.val hp) i)
+        (fun i => congrFun (congrArg Subtype.val hp) i))
     rw [← hz', ← (geometricPointSitePoint B S hS s).toPresheafFiber_w_apply k z'
         (solutionPresheaf B S hS P) a₁,
       ← (geometricPointSitePoint B S hS s).toPresheafFiber_w_apply k z'
         (solutionPresheaf B S hS P) a₂]
     exact congrArg _ (Subtype.ext (funext fun i => hk i))
   · intro c
-    obtain ⟨Z, z, b₀, hb₀⟩ := (geometricPointSitePoint B S hS s).exists_toPresheafFiber_tuple
-      (SmallEtale.structureSheaf B S hS).obj n c.val
+    obtain ⟨Z, z, b₀, hb₀⟩ := (CategoryTheory.GrothendieckTopology.Point.exists_toPresheafFiber_tuple (geometricPointSitePoint B S hS s)
+      (SmallEtale.structureSheaf B S hS).obj n c.val)
     let b : Fin n → Γ((SmallEtale.toScheme B S hS).obj Z, ⊤) := b₀
     have hb : ∀ i, etaleLocalRingGerm B S hS s Z z (b i) = c.val i := hb₀
     have hzero : ∀ j : Fin n, etaleLocalRingGerm B S hS s Z z
@@ -300,11 +301,11 @@ theorem bijective_geometricFiberSolutionsDesc :
         from funext fun i => hb i]
       exact c.property j
     obtain ⟨Z', k, z', hz', hk⟩ :=
-      (geometricPointSitePoint B S hS s).exists_map_eq_of_toPresheafFiber_eq
+      (CategoryTheory.GrothendieckTopology.Point.exists_map_eq_of_toPresheafFiber_eq (geometricPointSitePoint B S hS s)
         (SmallEtale.structureSheaf B S hS).obj n Z z
         (fun j => MvPolynomial.eval b (MvPolynomial.map
           (SmallEtale.schemeStructureHom B S hS Z).appTop.hom (P j)))
-        (fun _ => 0) hzero
+        (fun _ => 0) hzero)
     have hk' : ∀ j : Fin n, ((SmallEtale.toScheme B S hS).map k).appTop.hom
         (MvPolynomial.eval b (MvPolynomial.map
           (SmallEtale.schemeStructureHom B S hS Z).appTop.hom (P j))) = 0 := fun j =>
@@ -347,7 +348,7 @@ end Solutions
 
 section Representable
 
-variable [IsAffine S] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(S, ⊤)}
+variable [AlgebraicGeometry.IsAffine S] {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(S, ⊤)}
 
 /-- **The lifts of a geometric point to an étale chart are the points of the chart with values in
 the étale local ring there.**  For an affine chart `V` of an affine scheme `S` with a standard
@@ -366,7 +367,7 @@ Since the étale local ring is strictly henselian
 (`AlgebraicGeometry.etaleLocalRing_strictHenselian`), this is the set to which
 [Stacks Project, Tag 04GX] — `MvPolynomial.bijective_homOverMap_of_etale` — applies. -/
 def geometricPointFiberEquivEtaleLocalSolutions (V : SmallEtale B S hS)
-    [IsAffine ((SmallEtale.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B S hS).obj V)]
     (pres : StandardPresentationOver ((SmallEtale.toScheme B S hS).obj V)
       (schemeStructureHom B S hS V) P) :
     (geometricPointFiber B S hS s).obj V ≃ EtaleLocalSolutions B S hS s P :=
@@ -380,3 +381,4 @@ end Representable
 end AlgebraicGeometry
 
 end
+end Stacks

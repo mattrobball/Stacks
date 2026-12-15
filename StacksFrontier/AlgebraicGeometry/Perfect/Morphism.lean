@@ -50,13 +50,15 @@ re-declared here.
 * [The Stacks Project, Definition 15.83.1 (067H)](https://stacks.math.columbia.edu/tag/067H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StacksDraft.TorAmplitude
+open _root_.CategoryTheory StacksDraft.TorAmplitude
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -67,11 +69,11 @@ certified derived tensor product on `Γ(S, V)`.
 
 This is condition (2) of Stacks 0686, which is the condition Stacks 0687 defines perfectness by. -/
 @[mk_iff, stacks 0687]
-public class Perfect {X S : Scheme.{u}} (f : X ⟶ S) : Prop extends LocallyOfFiniteType f where
+public class Perfect {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) : Prop extends AlgebraicGeometry.LocallyOfFiniteType f where
   /-- The map on sections induced by any compatible pair of affine opens is a perfect ring
   map. -/
   perfect_appLE (f) :
-    ∀ (U : X.Opens) (_ : IsAffineOpen U) (V : S.Opens) (_ : IsAffineOpen V)
+    ∀ (U : X.Opens) (_ : AlgebraicGeometry.IsAffineOpen U) (V : S.Opens) (_ : AlgebraicGeometry.IsAffineOpen V)
       (hUV : U ≤ f ⁻¹ᵁ V),
         letI : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U hUV).hom.toAlgebra
         ∀ D : CertifiedDerivedTensoring.{u, u} Γ(S, V),
@@ -80,3 +82,4 @@ public class Perfect {X S : Scheme.{u}} (f : X ⟶ S) : Prop extends LocallyOfFi
 end AlgebraicGeometry
 
 end
+end Stacks

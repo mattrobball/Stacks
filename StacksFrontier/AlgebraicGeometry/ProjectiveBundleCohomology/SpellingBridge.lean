@@ -20,7 +20,7 @@ two agree definitionally on morphisms of modules.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -89,54 +89,56 @@ The derived category is the standard one, `HasDerivedCategory.standard`.
 * [Stacks Project, Definition 17.23.1 (Tag 01CS)](https://stacks.math.columbia.edu/tag/01CS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory StrictlyPerfect
+open _root_.CategoryTheory StrictlyPerfect
 
 universe u
 
 namespace AlgebraicGeometry.DeterminantTwoTerm
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 /-- The property cutting out the source groupoid of the determinant of Stacks 0FJX: an object of
 `D(𝒪_X)` which is perfect (Stacks 08CM) and has Tor amplitude in `[-1, 0]` (Stacks 08CG, against
 the derived tensor product of Stacks 06YU). -/
-def IsPerfectTwoTermAmplitude (X : Scheme.{u}) : ObjectProperty (DerivedCategory X.Modules) :=
+def IsPerfectTwoTermAmplitude (X : AlgebraicGeometry.Scheme.{u}) : ObjectProperty (DerivedCategory X.Modules) :=
   fun K => Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) K ∧
     Stacks.Cohomology.TorAmplitude.HasTorAmplitude X.toRingedSpace K (-1) 0
 
 /-- The category of perfect objects of `D(𝒪_X)` of Tor amplitude in `[-1, 0]`. Its
 `CategoryTheory.Core` is the source groupoid of the determinant, in which the morphisms are the
 isomorphisms. -/
-abbrev PerfectTwoTermAmplitude (X : Scheme.{u}) := (IsPerfectTwoTermAmplitude X).FullSubcategory
+abbrev PerfectTwoTermAmplitude (X : AlgebraicGeometry.Scheme.{u}) := (IsPerfectTwoTermAmplitude X).FullSubcategory
 
 /-- The property cutting out the target groupoid of the determinant of Stacks 0FJX: an invertible
 `𝒪_X`-module, in the sense of Stacks 01CS. -/
-def IsInvertibleProperty (X : Scheme.{u}) : ObjectProperty X.Modules :=
+def IsInvertibleProperty (X : AlgebraicGeometry.Scheme.{u}) : ObjectProperty X.Modules :=
   fun L => Stacks.Ample.IsInvertibleModule X L
 
 /-- The category of invertible `𝒪_X`-modules. Its `CategoryTheory.Core` is the target groupoid of
 the determinant, in which the morphisms are the isomorphisms. -/
-abbrev InvertibleModuleCat (X : Scheme.{u}) := (IsInvertibleProperty X).FullSubcategory
+abbrev InvertibleModuleCat (X : AlgebraicGeometry.Scheme.{u}) := (IsInvertibleProperty X).FullSubcategory
 
 /-- The structure sheaf `𝒪_X`, as an object of the target groupoid of the determinant: it is an
 invertible `𝒪_X`-module by `Stacks.Ample.isInvertibleModule_unit`. -/
-def unitInvertible (X : Scheme.{u}) : InvertibleModuleCat X :=
+def unitInvertible (X : AlgebraicGeometry.Scheme.{u}) : InvertibleModuleCat X :=
   ⟨Stacks.Ample.unitModule X, Stacks.Ample.isInvertibleModule_unit X⟩
 
 /-- The constant functor at the structure sheaf, from the source groupoid of the determinant of
 Stacks 0FJX to its target groupoid. -/
-def constUnitFunctor (X : Scheme.{u}) :
+def constUnitFunctor (X : AlgebraicGeometry.Scheme.{u}) :
     Core (PerfectTwoTermAmplitude X) ⥤ Core (InvertibleModuleCat X) :=
   (Functor.const _).obj ⟨unitInvertible X⟩
 
 /-- The zero global section of an `𝒪_X`-module. -/
-def zeroSection {X : Scheme.{u}} (M : X.Modules) : Γ(M, ⊤) := 0
+def zeroSection {X : AlgebraicGeometry.Scheme.{u}} (M : X.Modules) : Γ(M, ⊤) := 0
 
 /-- Every map of `𝒪_X`-modules carries the zero global section to the zero global section. -/
-theorem zeroSection_natural {X : Scheme.{u}} {M N : X.Modules} (f : M ⟶ N) :
-    Scheme.Modules.Hom.app f ⊤ (zeroSection M) = zeroSection N :=
+theorem zeroSection_natural {X : AlgebraicGeometry.Scheme.{u}} {M N : X.Modules} (f : M ⟶ N) :
+    AlgebraicGeometry.Scheme.Modules.Hom.app f ⊤ (zeroSection M) = zeroSection N :=
   map_zero _
 
 /-- **The first two assertions of Stacks 0FJX are empty.** For every scheme `X` and every
@@ -144,13 +146,13 @@ property `rankZero` of objects of `D(𝒪_X)`, there is a functor `det` from the
 objects of `D(𝒪_X)` of Tor amplitude in `[-1, 0]` and isomorphisms to the groupoid of invertible
 `𝒪_X`-modules and isomorphisms, together with a global section `δ(L)` of `det(L)` for every
 `rankZero` object `L`, such that `det(a)(δ(L)) = δ(K)` for every isomorphism `a : L ⟶ K`. -/
-theorem exists_functor_and_natural_section (X : Scheme.{u})
+theorem exists_functor_and_natural_section (X : AlgebraicGeometry.Scheme.{u})
     (rankZero : ObjectProperty (DerivedCategory X.Modules)) :
     ∃ (det : Core (PerfectTwoTermAmplitude X) ⥤ Core (InvertibleModuleCat X))
       (δ : ∀ L : PerfectTwoTermAmplitude X, rankZero L.obj → Γ((det.obj ⟨L⟩).of.obj, ⊤)),
       ∀ (L K : PerfectTwoTermAmplitude X) (a : (⟨L⟩ : Core (PerfectTwoTermAmplitude X)) ⟶ ⟨K⟩)
         (hL : rankZero L.obj) (hK : rankZero K.obj),
-        Scheme.Modules.Hom.app ((IsInvertibleProperty X).ι.map (det.map a).iso.hom) ⊤ (δ L hL) =
+        AlgebraicGeometry.Scheme.Modules.Hom.app ((IsInvertibleProperty X).ι.map (det.map a).iso.hom) ⊤ (δ L hL) =
           δ K hK :=
   ⟨constUnitFunctor X, fun _ _ => zeroSection _, fun _ _ _ _ _ => zeroSection_natural _⟩
 
@@ -171,7 +173,7 @@ theorem delta_id_ne_zero :
 `f : X ⟶ Y`, the derived pullback `Lf^*K` of a perfect object `K` of `D(𝒪_Y)` of Tor amplitude in
 `[-1, 0]` is again perfect of Tor amplitude in `[-1, 0]`. -/
 @[stacks 0FJY "the derived pullback lands in the source category", sga "6 I 4.19.2" "special case"]
-theorem isPerfectTwoTermAmplitude_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem isPerfectTwoTermAmplitude_derivedPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (K : DerivedCategory Y.Modules) (hK : IsPerfectTwoTermAmplitude Y K) :
     IsPerfectTwoTermAmplitude X
       ((Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
@@ -181,7 +183,7 @@ theorem isPerfectTwoTermAmplitude_derivedPullback {X Y : Scheme.{u}} (f : X ⟶ 
 
 /-- The derived pullback along `f : X ⟶ Y` of an object of the source groupoid of the
 determinant over `Y`, as an object of the source groupoid of the determinant over `X`. -/
-def derivedPullbackObj {X Y : Scheme.{u}} (f : X ⟶ Y) (L : PerfectTwoTermAmplitude Y) :
+def derivedPullbackObj {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (L : PerfectTwoTermAmplitude Y) :
     PerfectTwoTermAmplitude X :=
   ⟨_, isPerfectTwoTermAmplitude_derivedPullback f L.obj L.property⟩
 
@@ -189,14 +191,15 @@ def derivedPullbackObj {X Y : Scheme.{u}} (f : X ⟶ Y) (L : PerfectTwoTermAmpli
 `V` such that `K|_V` is, along `V ≅ Spec Γ(X, V)`, the derived sheafification of an object of
 `D(Γ(X, V))` admitting a two-term presentation `L⁻¹ → L⁰` by finite projective modules with
 `L⁻¹_𝔭` and `L⁰_𝔭` of the same rank at every prime `𝔭`, as in More on Algebra, Section 0FJI. -/
-def IsRankZeroScheme {X : Scheme.{u}} (K : DerivedCategory (OXMod.{u} X.toRingedSpace)) : Prop :=
-  ∀ x : X, ∃ (V : X.Opens) (hV : IsAffineOpen V), x ∈ V ∧
+def IsRankZeroScheme {X : AlgebraicGeometry.Scheme.{u}} (K : DerivedCategory (OXMod.{u} X.toRingedSpace)) : Prop :=
+  ∀ x : X, ∃ (V : X.Opens) (hV : AlgebraicGeometry.IsAffineOpen V), x ∈ V ∧
     ∃ M : DerivedCategory (ModuleCat.{u} Γ(X, V)), TwoTermDeterminant.IsRankZero M ∧
       Nonempty ((RingedSpace.derivedRestrictModules X.toRingedSpace V).obj K ≅
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPullback
             (Stacks.Cohomology.TransportAlongIso.ringedSpaceIsoOfSchemeIso hV.isoSpec).hom).obj
-          ((tilde.functor Γ(X, V)).mapDerivedCategory.obj M))
+          ((AlgebraicGeometry.tilde.functor Γ(X, V)).mapDerivedCategory.obj M))
 
 end AlgebraicGeometry.DeterminantTwoTerm
 
 end
+end Stacks

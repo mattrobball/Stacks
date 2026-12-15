@@ -108,15 +108,17 @@ states Stacks 0ANK with all of them discharged.
 * [Stacks Project, Tag 0AQ0](https://stacks.math.columbia.edu/tag/0AQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Composing the coverings of condition (2) into a covering of the source -/
 
@@ -143,22 +145,22 @@ theorem hasPropertyAfterSourceCover_of_afterTargetCover {X Y : FppfSheaf B S hS}
       (isRepresentableEtale_pullback_snd B S hS (v p.1) f (hVetale p.1)), ?_⟩,
     fun p ↦ ⟨V p.1, v p.1, w p.1 p.2 ≫ pullback.fst (v p.1) f, hVaffine p.1, hVetale p.1,
       by rw [Category.assoc, Category.assoc, ← pullback.condition], hUproperty p.1 p.2⟩⟩
-  have hepi : ∀ j, Epi (Sigma.desc (w j)) := fun j ↦
+  have hepi : ∀ j, Epi (Limits.Sigma.desc (w j)) := fun j ↦
     (Sheaf.isLocallySurjective_iff_epi _).1 (hUcover j).2.2
-  have hepiSnd : Epi (Sigma.desc fun j ↦ pullback.snd (v j) f) :=
+  have hepiSnd : Epi (Limits.Sigma.desc fun j ↦ pullback.snd (v j) f) :=
     (Sheaf.isLocallySurjective_iff_epi _).1
-      (Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj)
-  have hrepi : Epi (Sigma.desc fun p : (j : J) × I j ↦
+      (CategoryTheory.Sheaf.isLocallySurjective_sigmaDesc_pullback_snd f v hVsurj)
+  have hrepi : Epi (Limits.Sigma.desc fun p : (j : J) × I j ↦
       w p.1 p.2 ≫ Sigma.ι (fun j ↦ pullback (v j) f) p.1) := by
     refine ⟨fun {Z} a b hab ↦ Sigma.hom_ext _ _ fun j ↦ ?_⟩
     have := hepi j
-    refine (cancel_epi (Sigma.desc (w j))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
+    refine (cancel_epi (Limits.Sigma.desc (w j))).1 (Sigma.hom_ext _ _ fun i ↦ ?_)
     simpa using congrArg
       (fun z ↦ Sigma.ι (fun p : (j : J) × I j ↦ U p.1 p.2) ⟨j, i⟩ ≫ z) hab
-  have hfac : (Sigma.desc fun p : (j : J) × I j ↦
+  have hfac : (Limits.Sigma.desc fun p : (j : J) × I j ↦
         w p.1 p.2 ≫ Sigma.ι (fun j ↦ pullback (v j) f) p.1) ≫
-      (Sigma.desc fun j ↦ pullback.snd (v j) f) =
-      Sigma.desc fun p : (j : J) × I j ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f :=
+      (Limits.Sigma.desc fun j ↦ pullback.snd (v j) f) =
+      Limits.Sigma.desc fun p : (j : J) × I j ↦ w p.1 p.2 ≫ pullback.snd (v p.1) f :=
     Sigma.hom_ext _ _ fun p ↦ by simp
   refine (Sheaf.isLocallySurjective_iff_epi _).2 ?_
   rw [← hfac]
@@ -272,3 +274,4 @@ theorem isTaut_tfae_isRepresentableByAlgebraicSpaces {X Y : FppfSheaf B S hS} (f
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

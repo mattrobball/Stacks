@@ -45,21 +45,23 @@ in contrast with `AlgebraicGeometry.Space.isReduced_of_isBlowupAlong`.
 * [Stacks Project, Tag 07ZU](https://stacks.math.columbia.edu/tag/07ZU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **A scheme is reduced as soon as the complement of an effective Cartier divisor on it is
 reduced.** Around every point the divisor is cut out on an affine open `Spec(A)` by a
 nonzerodivisor `f`; then `A` injects into the sections of the complement over `Spec(A)`, which
 form a reduced ring, so `A` and its localizations, the stalks, are reduced. -/
-theorem isReduced_of_isEffectiveCartierDivisor_of_isReduced_compl {T : Scheme.{u}}
+theorem isReduced_of_isEffectiveCartierDivisor_of_isReduced_compl {T : AlgebraicGeometry.Scheme.{u}}
     (I : T.IdealSheafData) (hI : Stacks.Divisors.IsEffectiveCartierDivisor I)
-    (hU : IsReduced (Scheme.Opens.toScheme (X := T) I.support.compl)) : IsReduced T := by
+    (hU : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Scheme.Opens.toScheme (X := T) I.support.compl)) : AlgebraicGeometry.IsReduced T := by
   set U : T.Opens := I.support.compl
   have key : ∀ t : T, ∃ A : T.affineOpens, t ∈ (A : Set T) ∧ _root_.IsReduced Γ(T, A.val) := by
     intro t
@@ -69,7 +71,7 @@ theorem isReduced_of_isEffectiveCartierDivisor_of_isReduced_compl {T : Scheme.{u
       Stacks.AlgebraicGeometry.CartierComplementDense.injective_res_of_affine_nonZeroDivisor
         I A f (isRegular_iff_mem_nonZeroDivisors.mp hf) hgen
     have he : U.ι ''ᵁ (U.ι ⁻¹ᵁ (A.val ⊓ U)) = A.val ⊓ U := by
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
+      rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι]
       exact inf_eq_right.2 inf_le_right
     have hinj' := Stacks.AlgebraicGeometry.CartierComplementDense.injective_res_of_le
       (he.le.trans inf_le_left) he.ge hinj
@@ -79,13 +81,13 @@ theorem isReduced_of_isEffectiveCartierDivisor_of_isReduced_compl {T : Scheme.{u
   have hstalk : ∀ t : T, _root_.IsReduced (T.presheaf.stalk t) := by
     intro t
     obtain ⟨A, htA, hA⟩ := key t
-    have : IsReduced A.val.toScheme := isReduced_of_isOpenImmersion A.property.isoSpec.hom
-    have := isReduced_stalk_of_isReduced A.val.toScheme ⟨t, htA⟩
+    have : AlgebraicGeometry.IsReduced A.val.toScheme := AlgebraicGeometry.isReduced_of_isOpenImmersion A.property.isoSpec.hom
+    have := AlgebraicGeometry.isReduced_stalk_of_isReduced A.val.toScheme ⟨t, htA⟩
     exact isReduced_of_injective _
       (A.val.stalkIso ⟨t, htA⟩).symm.commRingCatIsoToRingEquiv.injective
-  exact isReduced_of_isReduced_stalk T
+  exact AlgebraicGeometry.isReduced_of_isReduced_stalk T
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Reducedness passes from the target of an étale morphism of algebraic spaces to its
 source**: an étale scheme chart of the source composes to an étale scheme chart of the
@@ -93,10 +95,10 @@ target. -/
 theorem hasEtaleLocalProperty_isReduced_of_isEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     (hf : IsEtale B S hS f)
-    (hred : HasEtaleLocalProperty B S hS G (fun T : Scheme.{u} => IsReduced T)) :
-    HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsReduced T) :=
-  (exists_atlas_iff_forall_etale B S hS F (fun T : Scheme.{u} => IsReduced T) hF).mpr
-    fun V g hg => (exists_atlas_iff_forall_etale B S hS G (fun T : Scheme.{u} => IsReduced T)
+    (hred : HasEtaleLocalProperty B S hS G (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
+  (exists_atlas_iff_forall_etale B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hF).mpr
+    fun V g hg => (exists_atlas_iff_forall_etale B S hS G (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
       hG).mp hred V (g ≫ f) (presheaf_etale_of_isEtale B S hS
         (isEtale_comp B S hS (isEtale_of_presheaf_etale B S hS hg) hf))
 
@@ -108,10 +110,10 @@ reduced; so the chart is reduced by
 theorem hasEtaleLocalProperty_isReduced_of_isEffectiveCartierDivisor (X : AlgebraicSpaces B S hS)
     (D : ClosedSubspaces B S hS X.obj) (hD : IsEffectiveCartierDivisor B S hS X D)
     (hred : HasEtaleLocalProperty B S hS (openComplement B S hS D.val).toFunctor
-      (fun T : Scheme.{u} => IsReduced T)) :
-    HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsReduced T) := by
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   obtain ⟨hUalg, hU⟩ := isOpenSubspace_openComplement B S hS X.property D.val D.property
-  refine (exists_atlas_iff_forall_etale B S hS X.obj (fun T : Scheme.{u} => IsReduced T)
+  refine (exists_atlas_iff_forall_etale B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)
       X.property).mpr
     fun A q hq => ?_
   set T := BigFppfOver.toScheme B S hS
@@ -127,21 +129,21 @@ theorem hasEtaleLocalProperty_isReduced_of_isEffectiveCartierDivisor (X : Algebr
       Set.range (T.map (D.property.2.rep.snd q)) := by
     have hcl : IsClosed (Set.range (T.map (D.property.2.rep.snd q))) :=
       (_root_.AlgebraicGeometry.IsClosedImmersion.iff_isPreimmersion.mp hclosed).2
-    rw [Scheme.Hom.support_ker, hcl.closure_eq]
+    rw [AlgebraicGeometry.Scheme.Hom.support_ker, hcl.closure_eq]
   have hrange :
       (T.map (hU.rep.snd q)).opensRange = (T.map (D.property.2.rep.snd q)).ker.support.compl := by
     refine TopologicalSpace.Opens.ext ?_
-    rw [Scheme.Hom.coe_opensRange, range_snd_openComplement B S hS X D hU q,
+    rw [AlgebraicGeometry.Scheme.Hom.coe_opensRange, range_snd_openComplement B S hS X D hU q,
       TopologicalSpace.Closeds.coe_compl, hsupport]
   -- The chart of the complement is reduced, being an étale chart of the reduced complement.
   have hsq := (hU.rep.isPullback q).flip
   have hfst : IsEtale B S hS (hU.rep.fst q) :=
     isEtale_of_isPullback_yoneda B S hS hsq (isEtale_of_presheaf_etale B S hS hq)
-  have hPred : IsReduced (T.obj (hU.rep.pullback q)) :=
-    (exists_atlas_iff_forall_etale B S hS _ (fun T : Scheme.{u} => IsReduced T) hUalg).mp hred
+  have hPred : AlgebraicGeometry.IsReduced (T.obj (hU.rep.pullback q)) :=
+    (exists_atlas_iff_forall_etale B S hS _ (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) hUalg).mp hred
       _ (hU.rep.fst q) (presheaf_etale_of_isEtale B S hS hfst)
-  have hcompl : IsReduced ((T.map (hU.rep.snd q)).opensRange).toScheme :=
-    isReduced_of_isOpenImmersion (T.map (hU.rep.snd q)).isoOpensRange.inv
+  have hcompl : AlgebraicGeometry.IsReduced ((T.map (hU.rep.snd q)).opensRange).toScheme :=
+    AlgebraicGeometry.isReduced_of_isOpenImmersion (T.map (hU.rep.snd q)).isoOpensRange.inv
   rw [hrange] at hcompl
   exact isReduced_of_isEffectiveCartierDivisor_of_isReduced_compl _ hI hcompl
 
@@ -157,20 +159,20 @@ The exceptional divisor `b⁻¹(Z)` is an effective Cartier divisor on `X'` and 
 applies. -/
 theorem hasEtaleLocalProperty_isReduced_of_isBlowupAlong' {X X' : AlgebraicSpaces B S hS}
     {Z : ClosedSubspaces B S hS X.obj} {b : X' ⟶ X} (hb : IsBlowupAlong B S hS Z b)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsReduced T)) :
-    HasEtaleLocalProperty B S hS X'.obj (fun T : Scheme.{u} => IsReduced T) := by
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T)) :
+    HasEtaleLocalProperty B S hS X'.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) := by
   set W := openComplementOfClosedSubspace B S hS X Z with hW
   have hZW : subspacePointSet B S hS X.obj Z.val = (subspacePointSet B S hS X.obj W.val)ᶜ := by
     rw [hW, subspacePointSet_openComplement, compl_compl]
   have heq := preimage_eq_openComplement_preimage W Z b hZW
   have hPalg : IsAlgebraicSpace B S hS (W.val.preimage b.hom).toFunctor :=
     (isOpenSubspace_preimage B S hS b.hom W.val X.property X'.property W.property).1
-  have hWred : HasEtaleLocalProperty B S hS W.val.toFunctor (fun T : Scheme.{u} => IsReduced T) :=
+  have hWred : HasEtaleLocalProperty B S hS W.val.toFunctor (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_isReduced_of_isEtale B S hS W.property.1 X.property W.val.ι
       (isEtale_of_isOpenImmersion B S hS W.property.2) hX
   have hiso : IsIso (W.val.fromPreimage b.hom) := isIso_fromPreimage_openComplement hb
   have hPred : HasEtaleLocalProperty B S hS (W.val.preimage b.hom).toFunctor
-      (fun T : Scheme.{u} => IsReduced T) :=
+      (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced T) :=
     hasEtaleLocalProperty_isReduced_of_isEtale B S hS hPalg W.property.1 (W.val.fromPreimage b.hom)
       (isEtale_of_isIso B S hS _) hWred
   rw [heq] at hPred
@@ -182,3 +184,4 @@ theorem hasEtaleLocalProperty_isReduced_of_isBlowupAlong' {X X' : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

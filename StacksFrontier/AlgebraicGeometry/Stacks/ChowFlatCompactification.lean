@@ -33,15 +33,17 @@ sections over the members of an open covering of the inverse image of `W`.
 * [Stacks Project, Tag 0CQ7](https://stacks.math.columbia.edu/tag/0CQ7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Bicategory Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Bicategory Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The values of a 1-morphism into the stack of an algebraic space lie in the subspace cut out
 by any set of points containing its image.** Let `f : 𝒳 ⟶ Y` and let `E ⊆ |Y|` contain the image
@@ -77,9 +79,9 @@ theorem mem_openSubspaceOfPoints_of_pointsMap_mem {Y : (BigFppfOver B S hS)ᵒ�
     -- the image of `ξq` is the canonical object of the value of the section at `q`
     have hobj : f.hom.hom.obj ξq = ⟨q.siteObject, Discrete.mk
         ((yonedaEquiv.symm (algebraicSpaceStackSection f ξ)).app (op q.siteObject) q.value)⟩ := by
-      refine PresheafOfCategories.obj_eq_of_elementOf_eq (P := Y)
+      refine CategoryTheory.PresheafOfCategories.obj_eq_of_elementOf_eq (P := Y)
         (BasedFunctor.w_obj f.hom.hom ξq |>.trans z₀.over) rfl ?_
-      exact PresheafOfCategories.elementOf_eq_map (P := Y)
+      exact CategoryTheory.PresheafOfCategories.elementOf_eq_map (P := Y)
         (BasedFunctor.w_obj f.hom.hom ξq |>.trans z₀.over) (BasedFunctor.w_obj f.hom.hom ξ) q.value
         (f.hom.hom.map π) (BasedFunctor.preserves_isHomLift f.hom.hom q.value π)
     have key : spacePointMap B S hS Y (fibredCategory B S hS Y)
@@ -127,7 +129,7 @@ theorem exists_isOpenSubspace_range_eq_image_of_isFlat {Y : (BigFppfOver B S hS)
   obtain ⟨U, hUaff, c, φ, hcsm, hcsu, ⟨ec⟩, -, -, -⟩ :=
     Stack.exists_isAffine_smooth_surjective_chart B S hS hY hYqc hYqs f hft
   have hU := isAlgebraicSpace_yoneda B S hS U
-  let := Space.pointTopology B S hS (yoneda.obj U)
+  let := Space.pointTopology B S hS (CategoryTheory.yoneda.obj U)
   have hcf : IsFlat B S hS (c ≫ f) :=
     isFlat_comp B S hS c f (isFlat_of_isSmooth B S hS c hcsm) hflat
   have hcl : IsLocallyOfFinitePresentation B S hS (c ≫ f) :=
@@ -139,7 +141,7 @@ theorem exists_isOpenSubspace_range_eq_image_of_isFlat {Y : (BigFppfOver B S hS)
   have hφl : Space.IsLocallyOfFinitePresentation B S hS φ :=
     (isLocallyOfFinitePresentation_algebraicSpaceStackMap_iff.{u, w} B S hS hU hY φ).1
       ((isLocallyOfFinitePresentation_iff_of_twoIso B S hS _ _ (algStackHomIso B S hS ec)).1 hcl)
-  let E := Set.range (Space.pointsMap B S hS (yoneda.obj U) φ)
+  let E := Set.range (Space.pointsMap B S hS (CategoryTheory.yoneda.obj U) φ)
   have hEo : _root_.IsOpen E := by
     simpa [E, Set.image_univ] using
       Space.isOpenMap_pointsMap_of_isFlat_of_isLocallyOfFinitePresentation B S hS hU hY φ hφf hφl
@@ -152,12 +154,12 @@ theorem exists_isOpenSubspace_range_eq_image_of_isFlat {Y : (BigFppfOver B S hS)
     (Space.isOpenSubspace_openSubspaceOfPoints B S hS hY E hEo)
     (by rwa [Space.range_pointsMap_ι_openSubspaceOfPoints B S hS E (F := Y)]), fun y => ?_⟩
   -- the image of a point of `U` in `|Y|` is the image of its image in `|𝒳|`
-  have hpt : ∀ u : Space.points B S hS (yoneda.obj U),
+  have hpt : ∀ u : Space.points B S hS (CategoryTheory.yoneda.obj U),
       spacePointMap B S hS Y (fibredCategory B S hS Y)
           (BasedFunctor.id (fibredCategory B S hS Y).val) (Space.pointsMap B S hS _ φ u) =
         AlgebraicStacks.pointsMap B S hS f (AlgebraicStacks.pointsMap B S hS c
-          (spacePointMap B S hS (yoneda.obj U) (fibredCategory B S hS (yoneda.obj U))
-            (BasedFunctor.id (fibredCategory B S hS (yoneda.obj U)).val) u)) := by
+          (spacePointMap B S hS (CategoryTheory.yoneda.obj U) (fibredCategory B S hS (CategoryTheory.yoneda.obj U))
+            (BasedFunctor.id (fibredCategory B S hS (CategoryTheory.yoneda.obj U)).val) u)) := by
     intro u
     rw [spacePointMap_algebraicSpaceStackMap B S hS hU hY φ u]
     exact (pointsMap_pointsMap_eq_of_iso ec _).symm
@@ -166,7 +168,7 @@ theorem exists_isOpenSubspace_range_eq_image_of_isFlat {Y : (BigFppfOver B S hS)
     exact ⟨_, (hpt u).symm⟩
   · rintro ⟨z, hz⟩
     obtain ⟨z', rfl⟩ := hcsu z
-    obtain ⟨u, rfl⟩ := (spacePointMap_id_bijective B S hS (yoneda.obj U)).2 z'
+    obtain ⟨u, rfl⟩ := (spacePointMap_id_bijective B S hS (CategoryTheory.yoneda.obj U)).2 z'
     exact ⟨u, (spacePointMap_id_bijective B S hS Y).1 ((hpt u).trans hz)⟩
 
 /-- **[Stacks, Tag 0CQ7] for a flat morphism of finite presentation.** Let `f : 𝒳 ⟶ Y` be
@@ -224,7 +226,7 @@ theorem hasCompactifiableCovers_of_isFlat {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
   -- the base change `𝒳 ×_Y W ⟶ W` is surjective, flat and locally of finite presentation
   let Q := twoFibreProductSquareAlgebraicStacks B S hS
     (algebraicSpaceStackMap.{u, w} B S hS hW.1 hY W.ι) f
-  have hQ : IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ f
   have hQs : IsSurjective B S hS Q.fst := by
     intro w
     obtain ⟨w₀, rfl⟩ := (spacePointMap_id_bijective B S hS W.toFunctor).2 w
@@ -341,3 +343,4 @@ theorem hasCompactifiableCovers_of_isFlat {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Ty
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

@@ -45,7 +45,8 @@ All declarations are in the namespace `CategoryTheory.SimplicialSiteSituation.Ca
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -192,7 +193,7 @@ theorem isIso_of_forall_sliceRestrictionAt {n : SimplexCategory} {Q : S.componen
 private theorem nonempty_presentation_of_isTerminal {C : Type*} [Category C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} [HasSheafify J AddCommGrpCat.{u}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{u}] {T : C} (hT : IsTerminal T)
-    {M : SheafOfModules.{u} R} (h : M.HasGlobalPresentation) : Nonempty M.Presentation :=
+    {M : SheafOfModules.{u} R} (h : (Stacks.SheafOfModules.HasGlobalPresentation M)) : Nonempty M.Presentation :=
   have := fun N : SheafOfModules.{u} R => SheafOfModules.small_sections_of_isTerminal hT N
   SheafOfModules.HasGlobalPresentation.nonempty_presentation_of_small_sections h
 
@@ -201,12 +202,12 @@ the degree-`n` slice at `Q` has one, and localized transitions reaching every ob
 total slice are invertible at it. -/
 theorem hasGlobalPresentation_of_sliceTransition {n : SimplexCategory} {Q : S.component n}
     (G : SheafOfModules.{u} (O.over ((componentFunctor S n).obj Q)))
-    (hG : ((sliceRestriction S O Q).obj G).HasGlobalPresentation)
+    (hG : (Stacks.SheafOfModules.HasGlobalPresentation ((sliceRestriction S O Q).obj G)))
     (h : ∀ Z : Over ((componentFunctor S n).obj Q), ∃ (k : SimplexCategory) (P : S.component k)
       (c : (componentFunctor S k).obj P ⟶ (componentFunctor S n).obj Q) (W : Over P),
       (sliceInclusionAt S c).obj W = Z ∧
         ∃ T : SliceTransition (O := O) c, IsIso (T.τ.app G)) :
-    G.HasGlobalPresentation := by
+    (Stacks.SheafOfModules.HasGlobalPresentation G) := by
   obtain ⟨P⟩ := nonempty_presentation_of_isTerminal Over.mkIdTerminal hG
   have : IsIso ((sliceExtensionAdj S O Q).counit.app G) := by
     refine isIso_of_forall_sliceRestrictionAt S O _ fun Z => ?_
@@ -220,9 +221,9 @@ theorem hasGlobalPresentation_of_sliceTransition {n : SimplexCategory} {Q : S.co
 /-- In each degree, the objects over whose image a quasi-coherent module on the total site has a
 global presentation cover the final object. -/
 theorem coversTop_component_hasGlobalPresentation (F : SheafOfModules.{u} O)
-    (hF : F.IsQuasicoherentOnSite) (k : SimplexCategory) :
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (k : SimplexCategory) :
     (S.componentTopology k).CoversTop fun i : {Q : S.component k //
-      (F.over ((componentFunctor S k).obj Q)).HasGlobalPresentation} => i.val := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (F.over ((componentFunctor S k).obj Q)))} => i.val := by
   intro Y
   have h := (componentFunctor S k).cover_lift (S.componentTopology k) S.totalTopology
     (SheafOfModules.coversTop_hasGlobalPresentation F hF ((componentFunctor S k).obj Y))
@@ -233,7 +234,7 @@ theorem coversTop_component_hasGlobalPresentation (F : SheafOfModules.{u} O)
 /-- Restriction to the degree-`n` slice carries a global presentation to a global presentation. -/
 theorem hasGlobalPresentation_sliceRestriction {n : SimplexCategory} (Q : S.component n)
     {G : SheafOfModules.{u} (O.over ((componentFunctor S n).obj Q))}
-    (hG : G.HasGlobalPresentation) : ((sliceRestriction S O Q).obj G).HasGlobalPresentation := by
+    (hG : (Stacks.SheafOfModules.HasGlobalPresentation G)) : (Stacks.SheafOfModules.HasGlobalPresentation ((sliceRestriction S O Q).obj G)) := by
   obtain ⟨P⟩ := nonempty_presentation_of_isTerminal Over.mkIdTerminal hG
   have := (Stacks.SheafOfModules.RestrictRan.sheafAdjunction (sliceInclusion S Q)
     ((S.componentTopology n).over Q) (S.totalTopology.over _)
@@ -243,8 +244,8 @@ theorem hasGlobalPresentation_sliceRestriction {n : SimplexCategory} (Q : S.comp
 
 /-- **The components of a quasi-coherent module on the total site are quasi-coherent.** -/
 theorem isQuasicoherentOnSite_componentModuleRestriction (F : SheafOfModules.{u} O)
-    (hF : F.IsQuasicoherentOnSite) (n : SimplexCategory) :
-    ((S.componentModuleRestriction O n).obj F).IsQuasicoherentOnSite :=
+    (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F)) (n : SimplexCategory) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((S.componentModuleRestriction O n).obj F)) :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation _
     (coversTop_component_hasGlobalPresentation S O F hF n)
     fun i => hasGlobalPresentation_sliceRestriction S O i.val i.property
@@ -255,14 +256,14 @@ theorem isQuasicoherentOnSite_of_components (F : SheafOfModules.{u} O)
     (hobj : ∀ X : S.totalCategory, ∃ (k : SimplexCategory) (x : S.component k),
       (componentFunctor S k).obj x = X)
     (hcomp : ∀ n : SimplexCategory,
-      ((S.componentModuleRestriction O n).obj F).IsQuasicoherentOnSite)
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite ((S.componentModuleRestriction O n).obj F)))
     (hloc : ∀ (n : SimplexCategory) (Q : S.component n),
-      (((S.componentModuleRestriction O n).obj F).over Q).HasGlobalPresentation →
-        (F.over ((componentFunctor S n).obj Q)).HasGlobalPresentation) :
-    F.IsQuasicoherentOnSite := by
+      (Stacks.SheafOfModules.HasGlobalPresentation (((S.componentModuleRestriction O n).obj F).over Q)) →
+        (Stacks.SheafOfModules.HasGlobalPresentation (F.over ((componentFunctor S n).obj Q)))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite F) := by
   refine Stacks.SheafOfModules.isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation F
     (W := fun i : (Σ n : SimplexCategory, {Q : S.component n //
-      (((S.componentModuleRestriction O n).obj F).over Q).HasGlobalPresentation}) =>
+      (Stacks.SheafOfModules.HasGlobalPresentation (((S.componentModuleRestriction O n).obj F).over Q))}) =>
       (componentFunctor S i.1).obj i.2.val) ?_ fun i => hloc i.1 i.2.val i.2.property
   intro X
   obtain ⟨k, x, rfl⟩ := hobj X
@@ -274,3 +275,4 @@ theorem isQuasicoherentOnSite_of_components (F : SheafOfModules.{u} O)
   exact ⟨⟨k, Q, hQ⟩, ⟨b ≫ (componentFunctor S k).map c⟩⟩
 
 end CategoryTheory.SimplicialSiteSituation.CartesianSlice
+end Stacks

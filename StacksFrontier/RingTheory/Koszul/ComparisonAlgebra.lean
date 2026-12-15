@@ -54,11 +54,12 @@ them by the cohomological regrading `regradedDifferentialGradedAlgebra`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra
+open scoped _root_.ExteriorAlgebra
 
 open DividedPowers.TateResolution
 
@@ -277,3 +278,4 @@ theorem comparisonU_mem_grading (f : R) {N t : ℕ} (h : t ≤ N) :
   exact h2
 
 end Koszul
+end Stacks

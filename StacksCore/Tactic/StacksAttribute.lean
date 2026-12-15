@@ -17,6 +17,7 @@ This module provides the following:
 
 meta section
 
+namespace Stacks
 open Mathlib.CrossRef Lean Elab Parser Meta System Command
 
 /-- The syntax for a "stacks" database identifier in a `@[stacks_fixed]` attribute. -/
@@ -76,3 +77,4 @@ elab "#stacks_tags?" : command => do
     let term ← liftCoreM (mkConst' tag.declName).run
     debug := debug ++ m!"{db} {tag.tag}{cmt}: {term.1}\n"
   logInfo debug
+end Stacks

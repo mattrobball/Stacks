@@ -110,13 +110,15 @@ local rings of the dominating stage — Step 4's first half, which is Tag 0B4Q t
 * [Stacks Project, Tag 0BBT](https://stacks.math.columbia.edu/tag/0BBT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Properness of the stages of a descended sequence -/
 
@@ -126,12 +128,12 @@ the Jacobson radical, and the morphism is affine. -/
 @[ega "IV 8.11.4" "partial", sga "1 IV 3.2" "special case"]
 private theorem surjective_flat_quasiCompact_specMapAdicCompletion
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] :
-    (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme)
+    (@AlgebraicGeometry.Surjective ⊓ @AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme)
       (specMapAdicCompletion A) := by
   have hff : Module.FaithfullyFlat A (AdicCompletion (maximalIdeal A) A) :=
     AdicCompletion.faithfullyFlat_of_le_ringJacobson _
       (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson ⊥)
-  obtain ⟨hflat, hsurj⟩ := (flat_and_surjective_SpecMap_iff
+  obtain ⟨hflat, hsurj⟩ := (AlgebraicGeometry.flat_and_surjective_SpecMap_iff
       (CommRingCat.ofHom (algebraMap A (AdicCompletion (maximalIdeal A) A)))).mpr
     (by rw [CommRingCat.hom_ofHom, RingHom.faithfullyFlat_algebraMap_iff]; exact hff)
   exact ⟨⟨hsurj, hflat⟩, inferInstance⟩
@@ -139,25 +141,25 @@ private theorem surjective_flat_quasiCompact_specMapAdicCompletion
 /-- The normalized blowup at a closed point of a locally Noetherian scheme is separated and
 universally closed: the blowup morphism is proper, the ideal sheaf of a point of a locally
 Noetherian scheme being of finite type, and the normalization morphism is integral. -/
-private theorem isSeparated_and_universallyClosed_normalizedBlowUp {X : Scheme.{u}}
-    [IsLocallyNoetherian X]
+private theorem isSeparated_and_universallyClosed_normalizedBlowUp {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X]
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
     (x : X) (hx : IsClosed ({x} : Set X)) :
-    IsSeparated (Stacks.Blowup.normalizedBlowUp X hX x hx) ∧
-      UniversallyClosed (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
+    AlgebraicGeometry.IsSeparated (Stacks.Blowup.normalizedBlowUp X hX x hx) ∧
+      AlgebraicGeometry.UniversallyClosed (Stacks.Blowup.normalizedBlowUp X hX x hx) := by
   have hfg : ∀ U : X.affineOpens,
-      ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).ideal U).FG := by
+      ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).ideal U).FG := by
     intro U
-    have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(X, U.val) := AlgebraicGeometry.IsLocallyNoetherian.component_noetherian U
     exact IsNoetherian.noetherian _
-  let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
   let hfin := Stacks.Blowup.finite_irreducibleComponents_blowUp I hX
-  let : IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I hfg
-  let : IsSeparated (Scheme.normalization (blowUp I) hfin) := IsSeparated.of_isAffineHom _
+  let : AlgebraicGeometry.IsProper (blowUpToBase I) := isProper_blowUpToBase_of_fg I hfg
+  let : AlgebraicGeometry.IsSeparated (Scheme.normalization (blowUp I) hfin) := AlgebraicGeometry.IsSeparated.of_isAffineHom _
   refine ⟨?_, ?_⟩
-  · change IsSeparated (Scheme.normalization (blowUp I) hfin ≫ blowUpToBase I)
+  · change AlgebraicGeometry.IsSeparated (Scheme.normalization (blowUp I) hfin ≫ blowUpToBase I)
     infer_instance
-  · change UniversallyClosed (Scheme.normalization (blowUp I) hfin ≫ blowUpToBase I)
+  · change AlgebraicGeometry.UniversallyClosed (Scheme.normalization (blowUp I) hfin ≫ blowUpToBase I)
     infer_instance
 
 /-- Every stage of a sequence of normalized blowups over `Spec A` which descends from the
@@ -167,28 +169,28 @@ type is descended from the base change to `A^`, which is proper over `Spec A^` b
 is Nagata. -/
 private theorem isProper_of_normalizedBlowUpSeqDescent
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (hnagataB : IsNagataScheme (Spec (.of (AdicCompletion (maximalIdeal A) A))))
-    [IsLocallyNoetherian (Spec (.of (AdicCompletion (maximalIdeal A) A)))]
-    [IsNormal (Spec (.of (AdicCompletion (maximalIdeal A) A)))]
-    {X Y : Scheme.{u}} {f : X ⟶ Spec (.of A)}
-    {g : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))} {p : Y ⟶ X}
-    (hdesc : NormalizedBlowUpSeqDescent A X f Y g p) : IsProper f := by
+    (hnagataB : IsNagataScheme (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))))
+    [AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))]
+    [IsNormal (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))]
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
+    {g : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))} {p : Y ⟶ X}
+    (hdesc : NormalizedBlowUpSeqDescent A X f Y g p) : AlgebraicGeometry.IsProper f := by
   induction hdesc with
   | refl => infer_instance
   | @blowUp X f Y g p prev hXfin hYfin x hx y hy t hcart ih =>
-    let : IsProper f := ih
-    let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    let : AlgebraicGeometry.IsProper f := ih
+    let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     obtain ⟨hsep, huc⟩ := isSeparated_and_universallyClosed_normalizedBlowUp hXfin x hx
-    let : IsSeparated (Stacks.Blowup.normalizedBlowUp X hXfin x hx) := hsep
-    let : UniversallyClosed (Stacks.Blowup.normalizedBlowUp X hXfin x hx) := huc
+    let : AlgebraicGeometry.IsSeparated (Stacks.Blowup.normalizedBlowUp X hXfin x hx) := hsep
+    let : AlgebraicGeometry.UniversallyClosed (Stacks.Blowup.normalizedBlowUp X hXfin x hx) := huc
     let hdesc' := NormalizedBlowUpSeqDescent.blowUp prev hXfin hYfin x hx y hy t hcart
-    have hup : IsProper (Stacks.Blowup.normalizedBlowUp Y hYfin y hy ≫ g) :=
+    have hup : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp Y hYfin y hy ≫ g) :=
       (hdesc'.seqCompletion.properties hnagataB).2.2.2
-    have hlft : LocallyOfFiniteType (Stacks.Blowup.normalizedBlowUp X hXfin x hx ≫ f) :=
-      MorphismProperty.of_isPullback_of_descendsAlong (P := @LocallyOfFiniteType)
+    have hlft : AlgebraicGeometry.LocallyOfFiniteType (Stacks.Blowup.normalizedBlowUp X hXfin x hx ≫ f) :=
+      MorphismProperty.of_isPullback_of_descendsAlong (P := @AlgebraicGeometry.LocallyOfFiniteType)
         hdesc'.isPullback.flip (surjective_flat_quasiCompact_specMapAdicCompletion A)
         hup.toLocallyOfFiniteType
-    exact (isProper_iff _).mpr ⟨inferInstance, inferInstance, hlft⟩
+    exact (AlgebraicGeometry.isProper_iff _).mpr ⟨inferInstance, inferInstance, hlft⟩
 
 /-! ### Assembling the chain over `Spec A` -/
 
@@ -199,23 +201,23 @@ normalized blowup transports along an isomorphism of its base, and properness of
 available for a descended sequence. -/
 private theorem exists_normalizedBlowUpChain_of_normalizedBlowUpSeqDescent
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    [IsNormal (Spec (.of A))]
-    (hnagataB : IsNagataScheme (Spec (.of (AdicCompletion (maximalIdeal A) A))))
-    [IsLocallyNoetherian (Spec (.of (AdicCompletion (maximalIdeal A) A)))]
-    [IsNormal (Spec (.of (AdicCompletion (maximalIdeal A) A)))]
-    (hAfin : ∀ U : (Spec (.of A)).Opens, IsCompact (U : Set (Spec (.of A))) →
+    [IsNormal (AlgebraicGeometry.Spec (.of A))]
+    (hnagataB : IsNagataScheme (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))))
+    [AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))]
+    [IsNormal (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))]
+    (hAfin : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens, IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) →
       (irreducibleComponents U).Finite)
-    {X Y : Scheme.{u}} {f : X ⟶ Spec (.of A)}
-    {g : Y ⟶ Spec (.of (AdicCompletion (maximalIdeal A) A))} {p : Y ⟶ X}
+    {X Y : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ AlgebraicGeometry.Spec (.of A)}
+    {g : Y ⟶ AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))} {p : Y ⟶ X}
     (hdesc : NormalizedBlowUpSeqDescent A X f Y g p) :
-    ∃ (Z : Scheme.{u}) (q : Z ⟶ Spec (.of A)),
-      NormalizedBlowUpChain (Spec (.of A)) hAfin Z q ∧ ∃ e : X ≅ Z, e.hom ≫ q = f := by
+    ∃ (Z : AlgebraicGeometry.Scheme.{u}) (q : Z ⟶ AlgebraicGeometry.Spec (.of A)),
+      NormalizedBlowUpChain (AlgebraicGeometry.Spec (.of A)) hAfin Z q ∧ ∃ e : X ≅ Z, e.hom ≫ q = f := by
   induction hdesc with
   | refl =>
-    have : IsIso (Scheme.normalization (Spec (.of A)) hAfin) :=
+    have : IsIso (Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hAfin) :=
       (Scheme.isIso_normalization_iff_isNormal _ hAfin).2 inferInstance
     exact ⟨_, _, NormalizedBlowUpChain.normalization inferInstance,
-      (asIso (Scheme.normalization (Spec (.of A)) hAfin)).symm, by simp⟩
+      (asIso (Scheme.normalization (AlgebraicGeometry.Spec (.of A)) hAfin)).symm, by simp⟩
   | @blowUp X f Y g p prev hXfin hYfin x hx y hy t hcart ih =>
     obtain ⟨Z, q, hchain, e, he⟩ := ih
     have hZfin : ∀ U : Z.Opens, IsCompact (U : Set Z) → (irreducibleComponents U).Finite :=
@@ -233,16 +235,16 @@ private theorem exists_normalizedBlowUpChain_of_normalizedBlowUpSeqDescent
     obtain ⟨m, hm⟩ :=
       exists_isPullback_normalizedBlowUp_comap e.hom hZfin hXfin (e.hom x) hz x hx hideal
     have : IsIso m :=
-      (MorphismProperty.IsStableUnderBaseChange.isomorphisms Scheme).of_isPullback hm.flip
-        (show MorphismProperty.isomorphisms Scheme e.hom from inferInstance)
+      (MorphismProperty.IsStableUnderBaseChange.isomorphisms AlgebraicGeometry.Scheme).of_isPullback hm.flip
+        (show MorphismProperty.isomorphisms AlgebraicGeometry.Scheme e.hom from inferInstance)
     have hmw : m ≫ (Stacks.Blowup.normalizedBlowUp Z hZfin (e.hom x) hz ≫ q) =
         Stacks.Blowup.normalizedBlowUp X hXfin x hx ≫ f := by
       rw [← Category.assoc, hm.w, Category.assoc, he]
-    have hproper : IsProper (Stacks.Blowup.normalizedBlowUp X hXfin x hx ≫ f) :=
+    have hproper : AlgebraicGeometry.IsProper (Stacks.Blowup.normalizedBlowUp X hXfin x hx ≫ f) :=
       isProper_of_normalizedBlowUpSeqDescent A hnagataB
         (NormalizedBlowUpSeqDescent.blowUp prev hXfin hYfin x hx y hy t hcart)
     exact ⟨_, _, hchain.blowUp hZfin (e.hom x) hz
-      ((MorphismProperty.cancel_left_of_respectsIso (P := @IsProper) m _).mp (hmw ▸ hproper)),
+      ((MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.IsProper) m _).mp (hmw ▸ hproper)),
       asIso m, hmw⟩
 
 /-! ### Descending a resolution by normalized blowups -/
@@ -256,42 +258,43 @@ theorem hasResolutionByNormalizedBlowUps_of_adicCompletion
     (hnormal : IsNormalRing (AdicCompletion (maximalIdeal A) A))
     (hnagata : IsNagataRing (AdicCompletion (maximalIdeal A) A))
     (hres : HasResolutionByNormalizedBlowUps
-      (Spec (.of (AdicCompletion (maximalIdeal A) A)))) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) := by
-  let : IsNormal (Spec (.of A)) :=
+      (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A)))) :
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) := by
+  let : IsNormal (AlgebraicGeometry.Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
-  let : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance
-  let : IsNormal (Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of A)) := AlgebraicGeometry.isLocallyNoetherian_Spec.mpr inferInstance
+  let : IsNormal (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
     isNormal_spec_of_isNormalRing hnormal
-  have hNagataB : IsNagataScheme (Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
+  have hNagataB : IsNagataScheme (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
     isNagataScheme_spec_of_isNagataRing _ hnagata
-  let : IsLocallyNoetherian (Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
+  let : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) :=
     ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme _).mp hNagataB).1
   obtain ⟨hBfin, Z, g, hchain, hregZ⟩ := hres
   obtain ⟨W, gW, hpc, e, -⟩ := factorsAsNormalizedPointBlowups_of_normalizedBlowUpChain hchain
-  have hseqW : NormalizedBlowUpSeq (Spec (.of (AdicCompletion (maximalIdeal A) A))) W gW :=
+  have hseqW : NormalizedBlowUpSeq (AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal A) A))) W gW :=
     normalizedBlowUpSeq_of_normalizedPointBlowupChain hpc
   obtain ⟨-, hWnoetherian, -, -⟩ := hseqW.properties hNagataB
-  let : IsLocallyNoetherian W := hWnoetherian
+  let : AlgebraicGeometry.IsLocallyNoetherian W := hWnoetherian
   have hregW : IsRegular W := isRegular_of_iso e.symm hregZ
   obtain ⟨X, f, p, hdesc, hfproper⟩ :=
     exists_normalizedBlowUpSeqDescent_of_adicCompletion_unconditional A hnormal hseqW
-  let : IsProper f := hfproper
+  let : AlgebraicGeometry.IsProper f := hfproper
   have hregX : IsRegular X := by
     rw [isRegular_pullback_completion_iff A X f]
-    let : IsLocallyNoetherian (pullback f (specMapAdicCompletion A)) :=
-      LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (specMapAdicCompletion A))
+    let : AlgebraicGeometry.IsLocallyNoetherian (Limits.pullback f (specMapAdicCompletion A)) :=
+      AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (pullback.snd f (specMapAdicCompletion A))
     exact isRegular_of_iso hdesc.isPullback.isoPullback.symm hregW
-  let hAfin : ∀ U : (Spec (.of A)).Opens, IsCompact (U : Set (Spec (.of A))) →
+  let hAfin : ∀ U : (AlgebraicGeometry.Spec (.of A)).Opens, IsCompact (U : Set (AlgebraicGeometry.Spec (.of A))) →
       (irreducibleComponents U).Finite :=
-    SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian (Spec (.of A))
+    SemistableReduction.finite_irreducibleComponents_of_locallyNoetherian (AlgebraicGeometry.Spec (.of A))
   obtain ⟨V, q, hchainA, d, -⟩ :=
     exists_normalizedBlowUpChain_of_normalizedBlowUpSeqDescent A hNagataB hAfin hdesc
   refine ⟨hAfin, V, q, hchainA, ?_⟩
-  let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsLocallyNoetherian V := isLocallyNoetherian_of_isOpenImmersion d.inv
+  let : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
+  let : AlgebraicGeometry.IsLocallyNoetherian V := AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion d.inv
   exact isRegular_of_iso d.symm hregX
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -40,7 +40,8 @@ isomorphisms, and the identity `R β ≫ s = β'` is checked by transposing once
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace CategoryTheory.BidualityTransfer
 
@@ -449,3 +450,4 @@ theorem comp_biduality_eq
 end Yoneda
 
 end CategoryTheory.BidualityTransfer
+end Stacks

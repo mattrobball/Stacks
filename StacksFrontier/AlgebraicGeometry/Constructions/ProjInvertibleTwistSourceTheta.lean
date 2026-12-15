@@ -93,7 +93,7 @@ open Stacks.AlgebraicGeometry.ProjTwistGradedAlgebra (pullbackTwistAlgebra)
 open scoped TensorProduct
 
 /-- The inclusion of an open subscheme that equals `⊤` is an isomorphism. -/
-private theorem isIso_ι_of_eq_top {X : Scheme.{u}} (U : X.Opens) (h : U = ⊤) : IsIso U.ι := by
+private theorem _root_.Stacks.isIso_ι_of_eq_top {X : Scheme.{u}} (U : X.Opens) (h : U = ⊤) : IsIso U.ι := by
   subst h
   rw [← Scheme.topIso_hom]
   infer_instance

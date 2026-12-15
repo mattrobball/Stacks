@@ -33,7 +33,8 @@ stated here. The second alternative is phrased with `Disjoint`, which for sets i
 
 @[expose] public section
 
-open Set Topology
+namespace Stacks
+open Set _root_.Topology
 
 namespace Topology
 
@@ -50,7 +51,7 @@ lemma specializes_of_forall_isOpen_isCompact [PrespectralSpace X] {x z : X}
   exact hUs (h U hUo hUc hxU)
 
 /-- A spectral space is quasi-compact in its constructible topology. -/
-alias compactSpace_constructibleTopology := _root_.compactSpace_constructibleTopology
+alias compactSpace_constructibleTopology := Stacks.compactSpace_constructibleTopology
 
 /-- A downward-directed family of nonempty sets that are closed for the constructible topology
 of a spectral space has nonempty intersection: the constructible topology is quasi-compact, so
@@ -117,3 +118,4 @@ theorem exists_specializes_or_exists_disjoint_nhds [SpectralSpace X] (x y : X) :
       ⟨(univ, V), isOpen_univ, isCompact_univ, mem_univ x, hVo, hVc, hyV⟩).2
 
 end Topology
+end Stacks

@@ -59,7 +59,7 @@ namespace AlgebraicGeometry
 /-! ### Points of projective space with given homogeneous coordinates -/
 
 /-- A family in `R` spanning the unit ideal spans it again in `Γ(Spec R, ⊤)`. -/
-theorem span_range_ΓSpecIso_inv {R : CommRingCat.{u}} {n : ℕ} (c : Fin (n + 1) → R)
+theorem _root_.Stacks.AlgebraicGeometry.span_range_ΓSpecIso_inv {R : CommRingCat.{u}} {n : ℕ} (c : Fin (n + 1) → R)
     (hc : Ideal.span (Set.range c) = ⊤) :
     Ideal.span (Set.range fun i => (Scheme.ΓSpecIso R).inv (c i)) = ⊤ := by
   classical
@@ -77,14 +77,14 @@ theorem span_range_ΓSpecIso_inv {R : CommRingCat.{u}} {n : ℕ} (c : Fin (n + 1
 spanning the unit ideal: the morphism of [Stacks, Tag 01ND] for the free module of rank one on
 `Spec R` and the sections `c`. -/
 @[ega "II 7.3.9" "partial"]
-def projectiveSpacePoint {R : CommRingCat.{u}} {n : ℕ} (c : Fin (n + 1) → R)
-    (hc : Ideal.span (Set.range c) = ⊤) : Spec R ⟶ projectiveSpaceAtUniverse.{u} n :=
+def _root_.Stacks.AlgebraicGeometry.projectiveSpacePoint {R : CommRingCat.{u}} {n : ℕ} (c : Fin (n + 1) → R)
+    (hc : Ideal.span (Set.range c) = ⊤) : Spec R ⟶ Stacks.AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   Stacks.SectionsToProjectiveSpace.toProjectiveSpaceAtUniverse
-    (fun i => (Scheme.ΓSpecIso R).inv (c i)) (span_range_ΓSpecIso_inv c hc)
+    (fun i => (Scheme.ΓSpecIso R).inv (c i)) (Stacks.AlgebraicGeometry.span_range_ΓSpecIso_inv c hc)
 
 /-- Precomposing the morphism to projective space with `g` gives the one of any family whose
 members are the pullbacks along `g` of the original sections. -/
-private theorem comp_toProjectiveSpaceAtUniverse_eq {Y Z : Scheme.{u}} (g : Y ⟶ Z) {n : ℕ}
+private theorem _root_.Stacks.AlgebraicGeometry.comp_toProjectiveSpaceAtUniverse_eq {Y Z : Scheme.{u}} (g : Y ⟶ Z) {n : ℕ}
     (s : Fin (n + 1) → Γ(Z, ⊤)) (hs : Ideal.span (Set.range s) = ⊤)
     (t : Fin (n + 1) → Γ(Y, ⊤)) (ht : Ideal.span (Set.range t) = ⊤)
     (h : ∀ i, g.appTop (s i) = t i) :
@@ -95,15 +95,15 @@ private theorem comp_toProjectiveSpaceAtUniverse_eq {Y Z : Scheme.{u}} (g : Y �
 
 /-- **An `R`-point of `𝐏ⁿ` read over an `R`-algebra** is the point whose coordinates are the
 images of the original ones. -/
-theorem specMap_comp_projectiveSpacePoint {R S : CommRingCat.{u}} (φ : R ⟶ S) {n : ℕ}
+theorem _root_.Stacks.AlgebraicGeometry.specMap_comp_projectiveSpacePoint {R S : CommRingCat.{u}} (φ : R ⟶ S) {n : ℕ}
     (c : Fin (n + 1) → R) (hc : Ideal.span (Set.range c) = ⊤)
     (hφc : Ideal.span (Set.range fun i => φ (c i)) = ⊤) :
-    Spec.map φ ≫ projectiveSpacePoint c hc = projectiveSpacePoint (fun i => φ (c i)) hφc := by
+    Spec.map φ ≫ Stacks.AlgebraicGeometry.projectiveSpacePoint c hc = Stacks.AlgebraicGeometry.projectiveSpacePoint (fun i => φ (c i)) hφc := by
   have happ : ∀ x : R,
       (Spec.map φ).appTop ((Scheme.ΓSpecIso R).inv x) = (Scheme.ΓSpecIso S).inv (φ x) :=
     fun x => (ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality φ) x).symm
-  rw [projectiveSpacePoint, projectiveSpacePoint]
-  exact comp_toProjectiveSpaceAtUniverse_eq _ _ _ _ _ fun i => happ (c i)
+  rw [Stacks.AlgebraicGeometry.projectiveSpacePoint, Stacks.AlgebraicGeometry.projectiveSpacePoint]
+  exact Stacks.AlgebraicGeometry.comp_toProjectiveSpaceAtUniverse_eq _ _ _ _ _ fun i => happ (c i)
 
 /-! ### The pullback of a section along the map from the spectrum of a stalk -/
 
@@ -111,7 +111,7 @@ theorem specMap_comp_projectiveSpacePoint {R S : CommRingCat.{u}} (φ : R ⟶ S)
 `x`.** Both sides are the component at `⊤` of the canonical morphism to `Spec Γ(X, U)`, which
 `AlgebraicGeometry.Scheme.Opens.fromSpecStalkOfMem_toSpecΓ` identifies with `Spec` of the germ
 map. -/
-theorem appTop_fromSpecStalkOfMem_topIso_inv {X : Scheme.{u}} (U : X.Opens) (x : X) (hxU : x ∈ U)
+theorem _root_.Stacks.AlgebraicGeometry.appTop_fromSpecStalkOfMem_topIso_inv {X : Scheme.{u}} (U : X.Opens) (x : X) (hxU : x ∈ U)
     (a : Γ(X, U)) :
     (U.fromSpecStalkOfMem x hxU).appTop (U.topIso.inv a) =
       (Scheme.ΓSpecIso (X.presheaf.stalk x)).inv (X.presheaf.germ U x hxU a) := by
@@ -129,7 +129,7 @@ variable {X : Scheme.{u}} {L : X.Modules} [Stacks.Ample.IsInvertibleModule X L] 
 
 /-- The germs at `x` of the ratios `s_k / sᵢ` span the unit ideal of `𝒪_{X, x}`, because the
 `i`-th of them is `1`. -/
-theorem span_range_germ_ratio (s : Fin (n + 1) → Γ(L, ⊤)) {i : Fin (n + 1)} {x : X}
+theorem _root_.Stacks.AlgebraicGeometry.span_range_germ_ratio (s : Fin (n + 1) → Γ(L, ⊤)) {i : Fin (n + 1)} {x : X}
     (hx : x ∈ nvCover s i) :
     Ideal.span (Set.range fun k => X.presheaf.germ (nvCover s i) x hx (ratio s i k)) = ⊤ := by
   rw [Ideal.eq_top_iff_one]
@@ -147,15 +147,15 @@ The morphism restricted to the chart `X_{sᵢ}` is the chart morphism of the rat
 the stalk factors through that chart, and naturality of the construction in the source scheme
 turns the chart morphism into the point whose coordinates are the pulled-back ratios, which are
 their germs. -/
-theorem fromSpecStalk_comp_toProjectiveSpaceAtUniverse (s : Fin (n + 1) → Γ(L, ⊤))
+theorem _root_.Stacks.AlgebraicGeometry.fromSpecStalk_comp_toProjectiveSpaceAtUniverse (s : Fin (n + 1) → Γ(L, ⊤))
     (hs : GeneratesStalks s) {i : Fin (n + 1)} {x : X} (hx : x ∈ nvCover s i) :
     X.fromSpecStalk x ≫ toProjectiveSpaceAtUniverse s hs =
-      projectiveSpacePoint (fun k => X.presheaf.germ (nvCover s i) x hx (ratio s i k))
-        (span_range_germ_ratio s hx) := by
+      Stacks.AlgebraicGeometry.projectiveSpacePoint (fun k => X.presheaf.germ (nvCover s i) x hx (ratio s i k))
+        (Stacks.AlgebraicGeometry.span_range_germ_ratio s hx) := by
   rw [← Scheme.Opens.fromSpecStalkOfMem_ι (nvCover s i) x hx, Category.assoc,
-    ι_toProjectiveSpaceAtUniverse s hs i, chartHom, projectiveSpacePoint]
-  exact comp_toProjectiveSpaceAtUniverse_eq _ _ _ _ _ fun k => by
-    rw [chartRatio, appTop_fromSpecStalkOfMem_topIso_inv]
+    ι_toProjectiveSpaceAtUniverse s hs i, chartHom, Stacks.AlgebraicGeometry.projectiveSpacePoint]
+  exact Stacks.AlgebraicGeometry.comp_toProjectiveSpaceAtUniverse_eq _ _ _ _ _ fun k => by
+    rw [chartRatio, Stacks.AlgebraicGeometry.appTop_fromSpecStalkOfMem_topIso_inv]
 
 end AlgebraicGeometry
 

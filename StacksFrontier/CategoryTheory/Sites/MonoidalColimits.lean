@@ -31,13 +31,15 @@ cocone; this is `CategoryTheory.Limits.preservesColimit_of_preserves_colimit_coc
 structure on sheaves is used.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w w' v₁ v₂ u₁ u₂
 
-open CategoryTheory MonoidalCategory Limits
+open _root_.CategoryTheory MonoidalCategory Limits
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {A : Type u₂} [Category.{v₂} A] [MonoidalCategory A]
   (J : GrothendieckTopology C) [(J.W (A := A)).IsMonoidal] [HasWeakSheafify J A]
@@ -101,6 +103,7 @@ lemma preservesColimitsOfShape_tensorRight [∀ X : A, PreservesColimitsOfShape 
 end CategoryTheory.Sheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type u₁} [Category.{v₁} C] {A : Type u₂} [Category.{v₂} A] [MonoidalCategory A]
   (J : GrothendieckTopology C) [(J.W (A := A)).IsMonoidal] [HasWeakSheafify J A]
@@ -125,3 +128,4 @@ lemma preservesColimitsOfSize_tensorRight
 end CategoryTheory.Sheaf
 
 end
+end Stacks

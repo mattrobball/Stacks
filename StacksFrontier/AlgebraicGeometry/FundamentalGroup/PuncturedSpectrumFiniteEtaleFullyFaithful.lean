@@ -83,7 +83,7 @@ theorem powSmul_self_one_eq_span {A : Type u} [CommRing A] (f : A) :
 /-- **`A / f¹A` is `A / fA`.** The quotient of `A` by the submodule `f¹ A` is the quotient of `A`
 by the principal ideal `(f)`, as `A`-modules. -/
 def quotOneIsoQuotSpan {A : Type u} [CommRing A] (f : A) :
-    Quot f (ModuleCat.of A A) 1 ≅ ModuleCat.of A (A ⧸ Ideal.span {f}) :=
+    FormalSections.Quot f (ModuleCat.of A A) 1 ≅ ModuleCat.of A (A ⧸ Ideal.span {f}) :=
   (Submodule.quotEquivOfEq _ _ (powSmul_self_one_eq_span f)).toModuleIso
 
 /-- **Local cohomology carries isomorphisms of modules to isomorphisms.** An isomorphism `M ≅ N`
@@ -100,7 +100,7 @@ theorem finite_localCohomology_quotOne_of_finite_quotSpan {A : Type u} [CommRing
     (I : Ideal A) (hI : I.FG) (f : A)
     (h : Module.Finite A (localCohomologyModule A I hI
       (ModuleCat.of A (A ⧸ Ideal.span {f})) 1)) :
-    Module.Finite A (localCohomologyModule A I hI (Quot f (ModuleCat.of A A) 1) 1) :=
+    Module.Finite A (localCohomologyModule A I hI (FormalSections.Quot f (ModuleCat.of A A) 1) 1) :=
   Module.Finite.equiv
     (localCohomologyModuleMapIso I hI (quotOneIsoQuotSpan f) 1).symm.toLinearEquiv
 

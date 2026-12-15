@@ -50,6 +50,7 @@ homotopy equation because `(-1)^k (-1)^k = 1`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -211,3 +212,4 @@ instance homotopyRelCompatibleWithShift : (homotopyRel A).IsCompatibleWithShift 
     exact ⟨shiftHomotopy A h k⟩
 
 end DifferentialGradedModule
+end Stacks

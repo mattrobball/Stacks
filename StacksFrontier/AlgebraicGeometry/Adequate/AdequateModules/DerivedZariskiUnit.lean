@@ -56,7 +56,7 @@ universe u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}} (B : BigSite τ S)
 
 attribute [local instance] Stacks.Cohomology.FreeYonedaUnivLE.enoughInjectives_essentiallySmallSite
   Stacks.Cohomology.FreeYonedaUnivLE.hasExt_essentiallySmallSite
@@ -69,14 +69,14 @@ its right adjoint read as the direct image along the inclusion of the small Zari
 def BigSite.zariskiModulesAdjunction :
     B.zariskiRingedToposHom.toModulesHom.pullbackModules ⊣
       B.zariskiRingedSiteHom.toRingedToposSiteHom.pushforwardTopos :=
-  (RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).ofNatIsoRight
+  (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).ofNatIsoRight
     B.zariskiRingedSiteHom.pushforwardToposIsoGeneral
 
 /-- The associated-module adjunction of [Stacks, Tag 06VN], read on the categories of modules of
 the two ringed topoi. -/
 def BigSite.associatedModuleToposAdjunction :
     (B.associatedModuleOfSheaf : SheafOfModules.{u}
-        (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O) ⥤
+        (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O) ⥤
       SheafOfModules.{u}
         (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)) ⊣
       B.zariskiRingedSiteHom.toRingedToposSiteHom.pushforwardTopos :=
@@ -90,9 +90,9 @@ def BigSite.zariskiPullbackIsoAssociatedModule :
 
 /-- The unit of `f^* ⊣ f_*` is invertible at a quasi-coherent `𝒪_S`-module. -/
 theorem BigSite.isIso_zariskiUnit_app (F : SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O))
     (hF : SheafOfModules.isQuasicoherent S.ringCatSheaf F) :
-    IsIso ((RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).unit.app F) := by
+    IsIso ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).unit.app F) := by
   have : F.IsQuasicoherent := hF
   have h₁ := Adjunction.unit_leftAdjointUniq_hom_app B.zariskiModulesAdjunction
     B.associatedModuleToposAdjunction F
@@ -108,10 +108,10 @@ theorem BigSite.isIso_zariskiUnit_app (F : SheafOfModules.{u}
       B.zariskiRingedSiteHom.toRingedToposSiteHom.pushforwardTopos _ hl
     exact @IsIso.of_isIso_comp_right _ _ _ _ _ _ _ hG this
   have h₃ : B.zariskiModulesAdjunction.unit.app F =
-      (RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).unit.app F ≫
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).unit.app F ≫
         B.zariskiRingedSiteHom.pushforwardToposIsoGeneral.hom.app _ := by
     have h := Adjunction.homEquiv_ofNatIsoRight_apply
-      (RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom)
+      (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom)
       B.zariskiRingedSiteHom.pushforwardToposIsoGeneral
       (𝟙 (B.zariskiRingedToposHom.toModulesHom.pullbackModules.obj F))
     rwa [Adjunction.homEquiv_id, Adjunction.homEquiv_id] at h
@@ -123,7 +123,7 @@ theorem BigSite.isIso_zariskiUnit_app (F : SheafOfModules.{u}
 /-- The pullback of a quasi-coherent `𝒪_S`-module along the morphism of [Stacks, Tag 070U] is
 adequate. -/
 theorem BigSite.isAdequate_zariskiPullback_obj (F : SheafOfModules.{u}
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O))
     (hF : SheafOfModules.isQuasicoherent S.ringCatSheaf F) :
     IsAdequate B (B.zariskiRingedToposHom.toModulesHom.pullbackModules.obj F) := by
   have : F.IsQuasicoherent := hF
@@ -171,7 +171,7 @@ theorem BigSite.isIso_derivedZariskiPushforwardUnit_app_of_isAdequate
     (adequate.{u, u} B) (adequate_isWeakSerreClass B) 1 (fun E d hE hEd ↦ ?_) X hX fun n ↦ ?_
   · rw [Nat.cast_one, add_sub_cancel_right]
     exact B.isLE_derivedZariskiPushforward_obj E hE d hEd
-  · exact Functor.rightAcyclic_of_iso B.zariskiRingedSiteHom.pushforwardToposIsoGeneral.symm _
+  · exact CategoryTheory.Functor.rightAcyclic_of_iso B.zariskiRingedSiteHom.pushforwardToposIsoGeneral.symm _
       (B.rightAcyclic_restrictModuleOfSheaf_of_isAdequate _ (hX n))
 
 /-! ### The unit on a K-flat complex -/
@@ -188,19 +188,19 @@ attribute [local instance] Stacks.Adequate.BigSite.additive_zariskiPushforwardMo
 /-- The pullback `f^*` of modules along the morphism of 070U is additive. -/
 theorem BigSite.additive_zariskiPullbackModules :
     B.zariskiRingedToposHom.toModulesHom.pullbackModules.Additive :=
-  RingedToposHom.pullbackModules_additive B.zariskiRingedToposHom
+  AlgebraicGeometry.RingedToposHom.pullbackModules_additive B.zariskiRingedToposHom
 
 attribute [local instance] Stacks.Adequate.BigSite.additive_zariskiPullbackModules
 
 /-- The degreewise unit `P ⟶ f_*f^*P` of a complex of `𝒪_S`-modules. -/
 def BigSite.zariskiUnitComplex (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ) :
     P ⟶ (B.zariskiRingedToposHom.pushforwardModules.mapHomologicalComplex (ComplexShape.up ℤ)).obj
       ((B.zariskiRingedToposHom.toModulesHom.pullbackModules.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P) where
-  f n := (RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).unit.app (P.X n)
+  f n := (AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules B.zariskiRingedToposHom).unit.app (P.X n)
   comm' i j _ :=
-    ((RingedToposHom.pullbackAdjPushforwardModules
+    ((AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules
       B.zariskiRingedToposHom).unit.naturality (P.d i j)).symm
 
 
@@ -209,9 +209,9 @@ attribute [local instance 2000] HasDerivedCategory.standard in
 `Stacks.Adequate.BigSite.isIso_derivedZariskiAdjunction_unit_iff`. -/
 theorem BigSite.isIso_derivedZariskiAdjunction_unit_iff_qh
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ)
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := S.zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
     (I : CochainComplex (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)) ℤ) [I.IsKInjective]
     (s : (B.zariskiRingedToposHom.toModulesHom.pullbackModules.mapHomologicalComplex
@@ -269,9 +269,9 @@ K-injective complex. Then the unit `P ⟶ Rf_*Lf^*P` of the derived adjunction i
 when the composite of the degreewise unit `P ⟶ f_*f^*P` with `f_*s` is a quasi-isomorphism. -/
 theorem BigSite.isIso_derivedZariskiAdjunction_unit_iff
     (P : CochainComplex (SheafOfModules.{u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.toRingedTopos.O)) ℤ)
+      (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos.O)) ℤ)
     (hP : Stacks.Cohomology.DerivedPullbackPushforwardAdjunction.IsKFlat
-      (Y := S.zariskiRingedSite.toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
+      (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos) ((HomotopyCategory.quotient _ _).obj P))
     (I : CochainComplex (SheafOfModules.{u}
       (Stacks.SheafOfModules.Tensor.ringSheaf B.ringedSite.toRingedTopos.O)) ℤ) [I.IsKInjective]
     (s : (B.zariskiRingedToposHom.toModulesHom.pullbackModules.mapHomologicalComplex

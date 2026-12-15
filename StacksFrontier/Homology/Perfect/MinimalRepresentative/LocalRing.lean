@@ -15,7 +15,8 @@ general form `exists_unique_boundedAbove_free_complex_representing_of_datum`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 open scoped TensorProduct ChangeOfRings
 
@@ -574,3 +575,4 @@ theorem exists_unique_boundedAbove_free_complex_representing
     (totalDerivedExtensionScalars.{u, u, v} (IsLocalRing.residue R)) K hK
 
 end StacksDraft.Perfect
+end Stacks

@@ -113,7 +113,7 @@ include hfpqc
 is cover preserving into the fpqc topology on all schemes. -/
 public theorem coverPreserving_toScheme_of_mem_fpqcPrecoverage :
     CoverPreserving K.toGrothendieck Scheme.fpqcTopology.{u} (toOver ⋙ Over.forget S) := by
-  refine coverPreserving_of_generators _ K _ ?_
+  refine CategoryTheory.coverPreserving_of_generators _ K _ ?_
   intro X R hR
   rw [← Sieve.generate_map_eq_functorPushforward]
   exact Precoverage.generate_mem_toGrothendieck (hfpqc R hR)
@@ -149,11 +149,11 @@ public theorem isSheaf_associatedPresheaf_of_mem_fpqcPrecoverage (F : S.Modules)
     [F.IsQuasicoherent] :
     Presheaf.IsSheaf K.toGrothendieck (associatedPresheaf S F toOver) := by
   have htype : Presheaf.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
-    (Presheaf.isSheaf_of_iso_iff (quasiCoherentPresheafIsoPresheafHom F)).mpr
-      (isSheaf_presheafHom' (Scheme.unitModule S) F)
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+    (Presheaf.isSheaf_of_iso_iff (AlgebraicGeometry.quasiCoherentPresheafIsoPresheafHom F)).mpr
+      (AlgebraicGeometry.isSheaf_presheafHom' (AlgebraicGeometry.Scheme.unitModule S) F)
   exact isSheaf_addCommGrpCat_op_comp_of_precoverage K (compatiblePreserving_toOver toOver)
-    (quasiCoherentPresheafFunctor S F) ((isSheaf_iff_isSheaf_of_type _ _).1 htype)
+    (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) ((isSheaf_iff_isSheaf_of_type _ _).1 htype)
     (functorPushforward_toOver_mem_fpqcOver K toOver hfpqc)
 
 /-- **The presheaf of morphisms of pullbacks of two quasi-coherent modules is a sheaf on a site of
@@ -164,10 +164,10 @@ of sheaves of modules. -/
 public theorem isSheaf_presheafHom_toOver_of_mem_fpqcPrecoverage (F G : S.Modules)
     [F.IsQuasicoherent] [G.IsQuasicoherent] :
     Presieve.IsSheaf K.toGrothendieck
-      (toOver.op ⋙ modulePullbackPseudofunctor.presheafHom F G) :=
+      (toOver.op ⋙ AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom F G) :=
   isSheaf_type_op_comp_of_precoverage K (compatiblePreserving_toOver toOver)
-    (modulePullbackPseudofunctor.presheafHom F G)
-    ((isSheaf_iff_isSheaf_of_type _ _).1 (isSheaf_presheafHom' F G))
+    (AlgebraicGeometry.modulePullbackPseudofunctor.presheafHom F G)
+    ((isSheaf_iff_isSheaf_of_type _ _).1 (AlgebraicGeometry.isSheaf_presheafHom' F G))
     (functorPushforward_toOver_mem_fpqcOver K toOver hfpqc)
 
 /-- The structure sheaf of rings of a site of schemes over `S` whose coverings are fpqc

@@ -100,7 +100,7 @@ namespace AlgebraicGeometry
 records `SmoothOfRelativeDimension n` as stable under base change and under composition, but not
 as respecting isomorphisms, and the composition instance cannot be applied to `n` directly: the
 unit `0 + n` of the composite with an isomorphism is only propositionally `n`. -/
-theorem smoothOfRelativeDimension_of_iso {A B A' B' : Scheme.{u}} {n : ℕ} (f : A ⟶ B)
+theorem _root_.Stacks.AlgebraicGeometry.smoothOfRelativeDimension_of_iso {A B A' B' : Scheme.{u}} {n : ℕ} (f : A ⟶ B)
     (f' : A' ⟶ B') (α : A' ≅ A) (β : B' ≅ B) (h : α.hom ≫ f = f' ≫ β.hom)
     [SmoothOfRelativeDimension n f'] : SmoothOfRelativeDimension n f := by
   have hf : f = α.inv ≫ f' ≫ β.hom := by rw [← h]; simp
@@ -217,7 +217,7 @@ theorem smoothOfRelativeDimension_one_exceptionalToCentre_vanishingIdeal
       (exceptionalToCentre
         (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)).subschemeι) := by
   have := hreg
-  have : Flat (W.fromSpecStalk w) := flat_fromSpecStalk W w
+  have : Flat (W.fromSpecStalk w) := AlgebraicGeometry.flat_fromSpecStalk W w
   have := isIso_centrePoint w hw
   obtain ⟨hmap, hB⟩ :=
     exists_isPullback_blowUpToBase_of_comap_eq (W.fromSpecStalk w)
@@ -261,8 +261,8 @@ arbitrary scheme. -/
 theorem isFiniteLocallyFreeOfRank_one_relativeDifferentials_exceptionalToCentre_vanishingIdeal
     (hreg : IsRegularLocalRing (W.presheaf.stalk w))
     (hdim : ringKrullDim (W.presheaf.stalk w) = 2) :
-    SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      (Scheme.Hom.relativeDifferentials
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (exceptionalToCentre
           (Scheme.IdealSheafData.vanishingIdeal (⟨{w}, hw⟩ : Closeds W)).subschemeι)) 1 :=
   have := smoothOfRelativeDimension_one_exceptionalToCentre_vanishingIdeal w hw hreg hdim

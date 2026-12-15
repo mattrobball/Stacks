@@ -41,9 +41,11 @@ spectrum of a ring; the two remaining conditions are the two results above.
 * [Stacks Project, Tag 0975](https://stacks.math.columbia.edu/tag/0975)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -116,3 +118,4 @@ theorem existsUnique_specializes_stratificationLimitClosedScheme
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

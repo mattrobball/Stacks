@@ -41,7 +41,7 @@ sheaf that the bilinear map descends to **is** `twistMultiplicationMap 𝒮 i j`
 open CategoryTheory TopologicalSpace Opposite
 open AlgebraicGeometry
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus (twistMultiplicationMap)
 open Stacks.AlgebraicGeometry.TwistTensor (twist_section_ext mulSection_apply)
 

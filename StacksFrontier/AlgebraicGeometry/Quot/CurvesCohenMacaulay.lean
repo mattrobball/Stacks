@@ -142,11 +142,13 @@ source has to be assumed nonempty for the second form: the empty scheme has rela
 * [Stacks Project, Tag 0D4Z](https://stacks.math.columbia.edu/tag/0D4Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -231,16 +233,16 @@ induced morphism of algebraic spaces, so this identifies the two sides of clause
 field. -/
 theorem isCohenMacaulay_schemeSpaceMap_iff_of_target_eq_spec
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    [Flat ((BigFppfOver.toScheme B integerBase hZ).map g)]
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.Flat ((BigFppfOver.toScheme B integerBase hZ).map g)]
     (hfib : ∀ v : (BigFppfOver.toScheme B integerBase hZ).obj U,
-      IsLocallyNoetherian (((BigFppfOver.toScheme B integerBase hZ).map g).fiber v)) :
+      AlgebraicGeometry.IsLocallyNoetherian (((BigFppfOver.toScheme B integerBase hZ).map g).fiber v)) :
     Space.IsCohenMacaulay B integerBase hZ (schemeSpaceMap g).hom ↔
       IsCohenMacaulay ((BigFppfOver.toScheme B integerBase hZ).obj T) := by
   refine (Space.isCohenMacaulay_yoneda_map_iff B integerBase hZ T U g hfib).trans ?_
   refine isCohenMacaulay_iff_forall_fiber_of_isIso_fromSpecResidueField
     ((BigFppfOver.toScheme B integerBase hZ).map g) ?_ ?_
-  · exact hU ▸ (inferInstance : Nonempty (Spec (CommRingCat.of k)))
+  · exact hU ▸ (inferInstance : Nonempty (AlgebraicGeometry.Spec (CommRingCat.of k)))
   · exact hU ▸ isIso_fromSpecResidueField_of_field k
 
 /-- **The factorization criterion for `Curves^{CM}`.** Let `𝒳` be an algebraic stack over the
@@ -491,13 +493,13 @@ germ-level fibre-dimension condition of Tag 04NL at a point of the source is the
 of the source there. -/
 theorem hasRelativeDimension_schemeSpaceMap_iff_of_target_eq_spec (d : ℕ)
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k)) :
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k)) :
     Space.HasRelativeDimension d B integerBase hZ (schemeSpaceMap g).hom ↔
       ∀ t : (BigFppfOver.toScheme B integerBase hZ).obj T,
         topologicalKrullDimAt ((BigFppfOver.toScheme B integerBase hZ).obj T) t =
           (d : WithBot ℕ∞) := by
   set F := BigFppfOver.toScheme B integerBase hZ
-  have hgen : ∀ (Y : Scheme.{u}) (_ : Y = Spec (.of k)) (h : F.obj T ⟶ Y) (t : F.obj T),
+  have hgen : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : Y = AlgebraicGeometry.Spec (.of k)) (h : F.obj T ⟶ Y) (t : F.obj T),
       topologicalKrullDimAt (h.fiber (h t)) (h.asFiber t) =
         topologicalKrullDimAt (F.obj T) t := by
     intro Y hY h t
@@ -523,8 +525,8 @@ The source is assumed nonempty because an empty source has relative dimension `d
 while its dimension is `-∞`. -/
 theorem hasRelativeDimension_schemeSpaceMap_iff_equidimensional (d : ℕ)
     {T U : BigFppfOver B integerBase hZ} (g : T ⟶ U) (k : Type u) [Field k]
-    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = Spec (.of k))
-    (hft : LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g))
+    (hU : (BigFppfOver.toScheme B integerBase hZ).obj U = AlgebraicGeometry.Spec (.of k))
+    (hft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hne : Nonempty ((BigFppfOver.toScheme B integerBase hZ).obj T)) :
     Space.HasRelativeDimension d B integerBase hZ (schemeSpaceMap g).hom ↔
       TopologicalSpace.Equidimensional ((BigFppfOver.toScheme B integerBase hZ).obj T) ∧
@@ -532,14 +534,14 @@ theorem hasRelativeDimension_schemeSpaceMap_iff_equidimensional (d : ℕ)
           (d : WithBot ℕ∞) := by
   set F := BigFppfOver.toScheme B integerBase hZ
   rw [hasRelativeDimension_schemeSpaceMap_iff_of_target_eq_spec B hZ d g k hU]
-  have hgen : ∀ (Y : Scheme.{u}) (_ : Y = Spec (.of k)) (h : F.obj T ⟶ Y),
-      LocallyOfFiniteType h →
+  have hgen : ∀ (Y : AlgebraicGeometry.Scheme.{u}) (_ : Y = AlgebraicGeometry.Spec (.of k)) (h : F.obj T ⟶ Y),
+      AlgebraicGeometry.LocallyOfFiniteType h →
       ((∀ t : F.obj T, topologicalKrullDimAt (F.obj T) t = (d : WithBot ℕ∞)) ↔
         TopologicalSpace.Equidimensional (F.obj T) ∧
           topologicalKrullDim (F.obj T) = (d : WithBot ℕ∞)) := by
     intro Y hY h hh
     subst hY
-    have _ : LocallyOfFiniteType h := hh
+    have _ : AlgebraicGeometry.LocallyOfFiniteType h := hh
     refine ⟨fun hd => ⟨equidimensional_of_topologicalKrullDimAt_eq k (F.obj T) h hd, ?_⟩,
       fun hd t => topologicalKrullDimAt_eq_of_equidimensional k (F.obj T) h hd.1 hd.2 t⟩
     have hloc : ∀ t : F.obj T,
@@ -593,3 +595,4 @@ theorem factorsThroughCurvesCM1_iff_hom
 end AlgebraicGeometry
 
 end
+end Stacks

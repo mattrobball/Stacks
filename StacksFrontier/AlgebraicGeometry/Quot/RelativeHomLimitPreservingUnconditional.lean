@@ -46,22 +46,24 @@ universe of the schemes, as for the other limit-preservation results of this dev
 * [Stacks Project, Tag 05LI](https://stacks.math.columbia.edu/tag/05LI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.HomSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism whose image under `L` is the conjugate of `φ` by `T` has `φ` for its conjugate. -/
 theorem conjHom_eq_of_map_eq {C D₁ D₂ : Type*} [Category* C] [Category* D₁] [Category* D₂]
     {P₁ : C ⥤ D₁} {P₂ : C ⥤ D₂} {L : D₁ ⥤ D₂} (T : P₂ ≅ P₁ ⋙ L) {M N : C}
     (φ' : P₁.obj M ⟶ P₁.obj N) (φ : P₂.obj M ⟶ P₂.obj N)
-    (h : L.map φ' = T.inv.app M ≫ φ ≫ T.hom.app N) : Functor.conjHom T φ' = φ := by
-  unfold Functor.conjHom
+    (h : L.map φ' = T.inv.app M ≫ φ ≫ T.hom.app N) : CategoryTheory.Functor.conjHom T φ' = φ := by
+  unfold CategoryTheory.Functor.conjHom
   rw [h]
   simp
 
@@ -70,10 +72,10 @@ attribute [local irreducible] modulePullback modulePullbackTriangle
 section SpaceClauses
 
 variable (B S hS) {I : Type u} [Category.{u} I] [IsCofiltered I] (V : I ⥤ BigFppfOver B S hS)
-  (c : Cone V) (hV : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
+  (c : Cone V) (hV : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (V.obj j)))
   (hc : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c)) (k : I)
   (M N : (affineSpacePullbackSystem B S hS V c).C k)
-  (hM : M.IsFinitePresentationOnSite) (hN : N.IsQuasicoherentOnSite)
+  (hM : (SheafOfModules.IsFinitePresentationOnSite M)) (hN : (SheafOfModules.IsQuasicoherentOnSite N))
 
 include hV hc hM hN in
 /-- The fullness clause into a quasi-coherent module on the represented spaces, with the given
@@ -83,7 +85,7 @@ theorem affineSpace_exists_conjHom_eq
       ((affineSpacePullbackSystem B S hS V c).pbL k).obj N) :
     ∃ (j : I) (e : j ⟶ k) (φ' : ((affineSpacePullbackSystem B S hS V c).pb e).obj M ⟶
         ((affineSpacePullbackSystem B S hS V c).pb e).obj N),
-      Functor.conjHom ((affineSpacePullbackSystem B S hS V c).comp e) φ' = φ := by
+      CategoryTheory.Functor.conjHom ((affineSpacePullbackSystem B S hS V c).comp e) φ' = φ := by
   obtain ⟨j, e, φ', h⟩ := affineSpacePullbackSystem_fullnessInto B S hS V c hV hc k M N hM hN φ
   exact ⟨j, e, φ', conjHom_eq_of_map_eq _ φ' φ h⟩
 
@@ -117,10 +119,10 @@ theorem affineSpaceHomDescent : AffineSpaceHomDescent B S hS :=
 theorem limitPreserving_affineSituation {U T₀ : BigFppfOver B S hS} (f₀ : U ⟶ T₀)
     (F G : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
       ((schemeSpaceFunctor B S hS).obj U).property)
-    (hFq : F.IsQuasicoherentOnSite) (hGq : G.IsQuasicoherentOnSite)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
-    (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
-    (hF : F.IsFinitePresentationOnSite) :
+    (hFq : (SheafOfModules.IsQuasicoherentOnSite F)) (hGq : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hT₀ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
+    (hF : (SheafOfModules.IsFinitePresentationOnSite F)) :
     LimitPreserving.{u, u + 1, u, u} (affineSituation f₀ F G hFq hGq).testSchemeFunctor
       ((affineSituation f₀ F G hFq hGq).homFunctor (modulePushforwardCoherence B S hS)) :=
   limitPreserving_affineSituation_of_affineSpaceHomDescent f₀ F G hFq hGq
@@ -132,7 +134,7 @@ preserving: for every directed limit `T = lim T_i` of affine schemes over the ba
 `Hom(F, G)(T) = colim Hom(F, G)(T_i)`. -/
 @[stacks 08K4]
 theorem limitPreserving_homFunctor (s : HomSituation B S hS)
-    (hF : s.F.IsFinitePresentationOnSite) (hqc : IsQuasiCompact B S hS s.f.hom)
+    (hF : (SheafOfModules.IsFinitePresentationOnSite s.F)) (hqc : IsQuasiCompact B S hS s.f.hom)
     (hqs : IsQuasiSeparated B S hS s.f.hom) :
     LimitPreserving.{u, u + 1, u, u} s.testSchemeFunctor
       (s.homFunctor (modulePushforwardCoherence B S hS)) := by
@@ -146,3 +148,4 @@ theorem limitPreserving_homFunctor (s : HomSituation B S hS)
 end AlgebraicGeometry.Space.HomSituation
 
 end
+end Stacks

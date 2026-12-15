@@ -15,7 +15,7 @@ homotopy categories.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -123,12 +123,12 @@ theorem underivedBaseChangeSquare_app_quotient
   have hunit : ∀ (a : X' ⟶ S') (Y : HomotopyCategory _ (ComplexShape.up ℤ)),
       (homotopyPullbackPushforwardAdjunction a).unit.app Y =
         (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction a)
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction a)
             (ComplexShape.up ℤ)).unit.app Y.as) := fun _ _ => rfl
   have hcounit : ∀ (a : X ⟶ S) (Y : HomotopyCategory _ (ComplexShape.up ℤ)),
       (homotopyPullbackPushforwardAdjunction a).counit.app Y =
         (HomotopyCategory.quotient _ (ComplexShape.up ℤ)).map
-          ((Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction a)
+          ((CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (modulePullbackPushforwardAdjunction a)
             (ComplexShape.up ℤ)).counit.app Y.as) := fun _ _ => rfl
   have hcomp : ∀ {A B : RingedSpace.{u, u}} (a : X' ⟶ A) (b : A ⟶ B)
       (Y : HomotopyCategory _ (ComplexShape.up ℤ)),

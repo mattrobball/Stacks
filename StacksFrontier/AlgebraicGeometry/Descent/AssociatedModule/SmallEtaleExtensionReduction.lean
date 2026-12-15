@@ -42,15 +42,17 @@ the hypothesis on `ε_*`.
 * [Stacks Project, Tag 01LA](https://stacks.math.columbia.edu/tag/01LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section
 
@@ -77,7 +79,7 @@ public theorem shortExact_map_restrictModule (hC : C.ShortExact)
 such that `ε_*` carries `C.g` to an epimorphism. Then the restriction of the middle term `C.X₂` to
 the small Zariski site of `S` is a quasi-coherent `𝒪_S`-module. -/
 public theorem isQuasicoherent_restrictModule_X₂ (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hepi : Epi ((restrictModule B S hS).map C.g)) :
     SheafOfModules.IsQuasicoherent (R := S.ringCatSheaf)
       ((restrictModule B S hS).obj C.X₂) :=
@@ -92,7 +94,7 @@ public theorem isQuasicoherent_restrictModule_X₂ (hC : C.ShortExact)
 such that `ε_*` carries `C.g` to an epimorphism. Then the counit `ε^* ε_* C.X₂ ⟶ C.X₂` is an
 isomorphism. -/
 public theorem isIso_counit_X₂ (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hepi : Epi ((restrictModule B S hS).map C.g)) :
     IsIso ((associatedModuleAdjunction B S hS).counit.app C.X₂) := by
   have := preservesFiniteLimits_associatedModule B S hS
@@ -108,7 +110,7 @@ public theorem isIso_counit_X₂ (hC : C.ShortExact)
 is in the essential image of `QCoh(𝒪_S) ⥤ Mod(S_étale, 𝒪)`, `𝓕 ↦ 𝓕^a`: it is the image of
 `𝓔|_{S_Zar}`. -/
 public theorem essImage_X₂_of_shortExact_of_epi_restrictModule (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hepi : Epi ((restrictModule B S hS).map C.g)) :
     (associatedModuleQcoh B S hS).essImage C.X₂ :=
   have := isIso_counit_X₂ hC h₁ h₃ hepi
@@ -119,9 +121,9 @@ public theorem essImage_X₂_of_shortExact_of_epi_restrictModule (hC : C.ShortEx
 such that `ε_*` carries `C.g` to an epimorphism. Then the middle term `C.X₂` is quasi-coherent on
 the site. -/
 public theorem isQuasicoherentOnSite_X₂_of_shortExact_of_epi_restrictModule (hC : C.ShortExact)
-    (h₁ : C.X₁.IsQuasicoherentOnSite) (h₃ : C.X₃.IsQuasicoherentOnSite)
+    (h₁ : (SheafOfModules.IsQuasicoherentOnSite C.X₁)) (h₃ : (SheafOfModules.IsQuasicoherentOnSite C.X₃))
     (hepi : Epi ((restrictModule B S hS).map C.g)) :
-    C.X₂.IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite C.X₂) :=
   have := isIso_counit_X₂ hC h₁ h₃ hepi
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (asIso ((associatedModuleAdjunction B S hS).counit.app C.X₂))
@@ -135,7 +137,7 @@ carries the epimorphism of every short exact sequence with quasi-coherent outer 
 epimorphism. -/
 public theorem isClosedUnderExtensions_isQuasicoherentOnSite_of_epi_restrictModule
     (hepi : ∀ {C : ShortComplex (SheafOfModules.{u} (structureSheaf B S hS))}, C.ShortExact →
-      C.X₁.IsQuasicoherentOnSite → C.X₃.IsQuasicoherentOnSite →
+      (SheafOfModules.IsQuasicoherentOnSite C.X₁) → (SheafOfModules.IsQuasicoherentOnSite C.X₃) →
       Epi ((restrictModule B S hS).map C.g)) :
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (structureSheaf B S hS)).IsClosedUnderExtensions where
@@ -145,3 +147,4 @@ public theorem isClosedUnderExtensions_isQuasicoherentOnSite_of_epi_restrictModu
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

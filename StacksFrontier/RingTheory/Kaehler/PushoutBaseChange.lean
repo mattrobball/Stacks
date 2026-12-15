@@ -43,11 +43,13 @@ formula for differentials of a fibre product of schemes supplies at a point.
 * [Stacks Project, Tag 01V0](https://stacks.math.columbia.edu/tag/01V0)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (R A B T C : Type*) [CommRing R] [CommRing A] [CommRing B] [CommRing T] [CommRing C]
   [Algebra R A] [Algebra R B] [Algebra R T] [Algebra A T] [Algebra B T]
@@ -97,3 +99,4 @@ theorem tensorKaehlerEquivOfFormallyEtalePushout_tmul_D [Algebra.IsPushout R B A
 end KaehlerDifferential
 
 end
+end Stacks

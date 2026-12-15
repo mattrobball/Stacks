@@ -124,7 +124,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
+open _root_.Stacks.AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -175,7 +175,7 @@ private theorem commShift_of_eq_inv_comp_comp_hom {C D : Type*} [Category C] [Ca
   let := Functor.CommShift.ofIso e' ℤ
   let := Functor.CommShift.ofIso_compatibility e ℤ
   let := Functor.CommShift.ofIso_compatibility e' ℤ
-  exact NatTrans.commShift_of_eq (eq_inv_comp_comp_hom e e' h)
+  exact CategoryTheory.NatTrans.commShift_of_eq (eq_inv_comp_comp_hom e e' h)
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
@@ -200,7 +200,7 @@ def pullbackTensorComplexBifunctorIso :
         (Functor.whiskeringRight _ _ _).obj (pullbackComplex f) ≅
       pullbackComplex f ⋙ (tensorComplexBifunctorOn X ⋙
         (Functor.whiskeringLeft _ _ _).obj (pullbackComplex f)) :=
-  Functor.mapBifunctorTotalBifunctorIso
+  CategoryTheory.Functor.mapBifunctorTotalBifunctorIso
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)
     (StacksDraft.KFlat.modulePullback f) (StacksDraft.KFlat.modulePullback f)
@@ -219,7 +219,7 @@ theorem pullbackTensorComplexBifunctorIso_inv_app_app
     (K L : CochainComplex (Modules Y) ℤ) :
     ((pullbackTensorComplexBifunctorIso f).inv.app K).app L =
       (pullbackTensorComplexNatIso f).inv.app (K, L) :=
-  Functor.mapBifunctorTotalBifunctorIso_inv_app_app
+  CategoryTheory.Functor.mapBifunctorTotalBifunctorIso_inv_app_app
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf)
     (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf)
     (StacksDraft.KFlat.modulePullback f) (StacksDraft.KFlat.modulePullback f)
@@ -235,7 +235,7 @@ has to be named at the unfolded spelling, together with
 theorem pullbackTensorComplexBifunctorIso_inv_commShift₂ :
     NatTrans.CommShift₂Int (pullbackTensorComplexBifunctorIso f).inv := by
   unfold pullbackTensorComplexBifunctorIso
-  exact NatTrans.CommShift₂.of_iso_invInt _
+  exact CategoryTheory.NatTrans.CommShift₂.of_iso_invInt _
 
 /-! ### The chain for the second comparison in the second variable -/
 
@@ -302,7 +302,7 @@ theorem rightComparisonPinnedApp_commShift (h : DerivedToTensorCommShift₂ X) :
     (inferInstance : (tensorComplexBifunctor (Y := Y)).CommShift₂Int).commShiftObj K
   let := curriedComplexesDerivedTensor_commShift₂Int X
   let := curriedComplexesTotal_commShift₂Int X
-  exact NatTrans.commShift_assocChain₄ DerivedCategory.Q (derivedPullback f)
+  exact CategoryTheory.NatTrans.commShift_assocChain₄ DerivedCategory.Q (derivedPullback f)
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).obj
       ((derivedPullback f).obj (DerivedCategory.Q.obj K)))
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).obj
@@ -439,7 +439,7 @@ theorem rightComparisonPinnedFlipApp_commShift (h : DerivedToTensorCommShift₂ 
     (inferInstance : (tensorComplexBifunctor (Y := Y)).CommShift₂Int).commShiftFlipObj L
   let := curriedComplexesDerivedTensor_commShift₂Int X
   let := curriedComplexesTotal_commShift₂Int X
-  exact NatTrans.commShift_assocChain₄' DerivedCategory.Q (derivedPullback f)
+  exact CategoryTheory.NatTrans.commShift_assocChain₄' DerivedCategory.Q (derivedPullback f)
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
       ((derivedPullback f).obj (DerivedCategory.Q.obj L)))
     ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor X.sheaf).flip.obj
@@ -476,9 +476,9 @@ conjugated by the flips of the two pinning isomorphisms.**  The mirror of
 reason. -/
 theorem rightComparisonPinnedFlipApp_eq_curryFlipApp :
     rightComparisonPinnedFlipApp f L =
-      ((Functor.CommShift₂.flipIso (curryComplexesTensorOfPullbacksIso f)).app L).hom ≫
+      ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTensorOfPullbacksIso f)).app L).hom ≫
         (Functor.curry.map (rightComparison f)).flipApp L ≫
-          ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L).inv := by
+          ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L).inv := by
   ext K
   exact (rightComparisonPinnedFlipApp_app f L K).trans
     (id_id_wrap ((rightComparison f).app (K, L)))
@@ -495,8 +495,8 @@ theorem rightComparisonCurryFlipApp_commShift (h : DerivedToTensorCommShift₂ X
   let := curriedComplexesTotalPullback_commShift₂Int f
   let := rightComparisonPinnedFlipApp_commShift f L h
   exact commShift_of_eq_inv_comp_comp_hom
-    ((Functor.CommShift₂.flipIso (curryComplexesTensorOfPullbacksIso f)).app L)
-    ((Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L)
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTensorOfPullbacksIso f)).app L)
+    ((CategoryTheory.Functor.CommShift₂.flipIso (curryComplexesTotalPullbackIso f)).app L)
     (rightComparisonPinnedFlipApp_eq_curryFlipApp f L)
 
 end FirstVariable

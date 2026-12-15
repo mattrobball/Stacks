@@ -57,47 +57,49 @@ available only for `Scheme.{u}`.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 
 /-- Being a homeomorphism on underlying spaces contains the identities. -/
 instance topologicallyIsHomeomorph_containsIdentities :
-    (topologically @IsHomeomorph).ContainsIdentities where
+    (AlgebraicGeometry.topologically @IsHomeomorph).ContainsIdentities where
   id_mem X := by
     change IsHomeomorph (fun x : X => x)
     exact ⟨continuous_id, IsOpenMap.id, Function.bijective_id⟩
 
 /-- Being a homeomorphism on underlying spaces is stable under composition. -/
 instance topologicallyIsHomeomorph_isStableUnderComposition :
-    (topologically @IsHomeomorph).IsStableUnderComposition :=
+    (AlgebraicGeometry.topologically @IsHomeomorph).IsStableUnderComposition :=
   AlgebraicGeometry.topologically_isStableUnderComposition _ fun _ _ hf hg => hg.comp hf
 
 /-- Being a universal homeomorphism is stable under composition. -/
 instance universallyTopologicallyIsHomeomorph_isStableUnderComposition :
-    (topologically @IsHomeomorph).universally.IsStableUnderComposition :=
+    (AlgebraicGeometry.topologically @IsHomeomorph).universally.IsStableUnderComposition :=
   MorphismProperty.IsStableUnderComposition.universally _
 
 /-- Being a universal homeomorphism contains the identities. -/
 instance universallyTopologicallyIsHomeomorph_containsIdentities :
-    (topologically @IsHomeomorph).universally.ContainsIdentities where
+    (AlgebraicGeometry.topologically @IsHomeomorph).universally.ContainsIdentities where
   id_mem X := by
     intro X' Y' i₁ i₂ f' h
     have : IsIso f' := h.isIso_fst_of_isIso
-    exact MorphismProperty.of_isIso (topologically @IsHomeomorph) f'
+    exact MorphismProperty.of_isIso (AlgebraicGeometry.topologically @IsHomeomorph) f'
 
 private theorem universalHomeomorphism_isAffineHom
-    {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : UniversalHomeomorphism f) : IsAffineHom f := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : UniversalHomeomorphism f) : AlgebraicGeometry.IsAffineHom f := by
   have hhomeo : IsHomeomorph f :=
     hf.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
-  exact isAffineHom_of_isInducing f hhomeo.isEmbedding.isInducing (by
+  exact AlgebraicGeometry.isAffineHom_of_isInducing f hhomeo.isEmbedding.isInducing (by
     rw [Set.range_eq_univ.mpr hhomeo.bijective.2]
     exact isClosed_univ)
 
@@ -107,7 +109,7 @@ private theorem isIso_isInitial_to_iff
   ⟨fun _ => ⟨hI.ofIso (asIso (hI.to Y))⟩, fun ⟨hY⟩ => isIso_of_isInitial hI hY _⟩
 
 private theorem isIso_initialMap_iff_target_isInitial
-    {X Y : Scheme.{u}} [HasLocallyInitialUniversalHomeomorphismOver X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [HasLocallyInitialUniversalHomeomorphismOver X]
     (f : Y ⟶ X) (hf : UniversalHomeomorphism f) :
     IsIso ((initial.to (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver X)).hom.left) ↔
       Nonempty (IsInitial (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver X)) := by
@@ -121,7 +123,7 @@ private theorem isIso_initialMap_iff_target_isInitial
 /-- An algebra whose `Spec` is isomorphic over `Spec A` to a universal homeomorphism is an
 absolute weak normalization candidate. -/
 private theorem isAbsoluteWeakNormalizationCandidate_of_iso
-    {A : Type u} [CommRing A] (T : UniversalHomeomorphismOver (Spec (.of A))) {c : CommAlgCat A}
+    {A : Type u} [CommRing A] (T : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A))) {c : CommAlgCat A}
     (e : T.obj ≅ (AlgebraicGeometry.algSpec (.of A)).obj (Opposite.op c)) :
     IsAbsoluteWeakNormalizationCandidate A c := by
   change UniversalHomeomorphism ((AlgebraicGeometry.algSpec (.of A)).obj (Opposite.op c)).hom
@@ -132,16 +134,16 @@ private theorem isAbsoluteWeakNormalizationCandidate_of_iso
 /-- A universal homeomorphism over an affine `Spec A` is isomorphic over `Spec A` to the `Spec`
 of its algebra of global sections. -/
 private noncomputable def affineOver_iso_algSpec
-    (A : Type u) [CommRing A] (T : UniversalHomeomorphismOver (Spec (.of A))) :
+    (A : Type u) [CommRing A] (T : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A))) :
     T.obj ≅ (AlgebraicGeometry.algSpec (.of A)).obj
       (Opposite.op ((AlgebraicGeometry.algΓ (.of A)).obj T.obj).unop) :=
-  have : IsAffineHom T.obj.hom := universalHomeomorphism_isAffineHom T.obj.hom T.property
+  have : AlgebraicGeometry.IsAffineHom T.obj.hom := universalHomeomorphism_isAffineHom T.obj.hom T.property
   have hFF : (AlgebraicGeometry.algSpec (.of A)).FullyFaithful :=
     AlgebraicGeometry.algSpec.fullyFaithful
   have := hFF.full
   have := hFF.faithful
   have := (AlgebraicGeometry.algΓAlgSpecAdjunction (.of A)).isIso_unit_app_iff_mem_essImage.2
-    (AlgebraicGeometry.essImage_algSpec.2 (isAffine_of_isAffineHom T.obj.hom))
+    (AlgebraicGeometry.essImage_algSpec.2 (AlgebraicGeometry.isAffine_of_isAffineHom T.obj.hom))
   asIso ((AlgebraicGeometry.algΓAlgSpecAdjunction (.of A)).unit.app T.obj)
 
 private noncomputable def absoluteWeakNormalization_initial_over_affineSpec
@@ -150,7 +152,7 @@ private noncomputable def absoluteWeakNormalization_initial_over_affineSpec
       (Opposite.op (CommAlgCat.of A
         (Algebra.AbsoluteWeakNormalization A))),
       absoluteWeakNormalization_universalHomeomorphism A⟩ :
-        UniversalHomeomorphismOver (Spec (.of A))) := by
+        UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A))) := by
   let F := AlgebraicGeometry.algSpec (.of A)
   let G := AlgebraicGeometry.algΓ (.of A)
   let awnObj : CommAlgCat A := CommAlgCat.of A (Algebra.AbsoluteWeakNormalization A)
@@ -179,7 +181,7 @@ private noncomputable def absoluteWeakNormalization_initial_over_affineSpec
     rfl
 
 private theorem isAbsolutelyWeaklyNormal_iff_isAbsolutelyWeaklyNormalRing_of_affine
-    (Y : Scheme.{u}) [IsAffine Y] :
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] :
     IsAbsolutelyWeaklyNormal Y ↔
       IsAbsolutelyWeaklyNormalRing Γ(Y, ⊤) := by
   have H := isAbsolutelyWeaklyNormal_tfae Y
@@ -191,19 +193,19 @@ private theorem isAbsolutelyWeaklyNormal_iff_isAbsolutelyWeaklyNormalRing_of_aff
         (⨆ i, (U i).val) = ⊤ ∧
           ∀ i, IsAbsolutelyWeaklyNormalRing Γ(Y, (U i).val)) ↔
         IsAbsolutelyWeaklyNormal Y := H.out 3 1
-  exact ⟨fun hY => h12.mp hY ⟨⊤, isAffineOpen_top Y⟩,
-    fun hR => h31.mp ⟨PUnit, fun _ => ⟨⊤, isAffineOpen_top Y⟩, by simp, fun _ => hR⟩⟩
+  exact ⟨fun hY => h12.mp hY ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩,
+    fun hR => h31.mp ⟨PUnit, fun _ => ⟨⊤, AlgebraicGeometry.isAffineOpen_top Y⟩, by simp, fun _ => hR⟩⟩
 
 private theorem nonempty_isInitial_iff_isAbsolutelyWeaklyNormal_affineSpec
-    (A : Type u) [CommRing A] (Y : Scheme.{u}) [IsAffine Y]
-    (f : Y ⟶ Spec (.of A)) (hf : UniversalHomeomorphism f) :
-    Nonempty (IsInitial (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver (Spec (.of A)))) ↔
+    (A : Type u) [CommRing A] (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (hf : UniversalHomeomorphism f) :
+    Nonempty (IsInitial (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)))) ↔
       IsAbsolutelyWeaklyNormal Y := by
   let F := AlgebraicGeometry.algSpec (.of A)
   let awnObj : CommAlgCat A := CommAlgCat.of A (Algebra.AbsoluteWeakNormalization A)
-  let W : UniversalHomeomorphismOver (Spec (.of A)) :=
+  let W : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)) :=
     ⟨F.obj (Opposite.op awnObj), absoluteWeakNormalization_universalHomeomorphism A⟩
-  let T : UniversalHomeomorphismOver (Spec (.of A)) := ⟨Over.mk f, hf⟩
+  let T : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)) := ⟨Over.mk f, hf⟩
   let hW := absoluteWeakNormalization_initial_over_affineSpec A
   let c : CommAlgCat A := ((AlgebraicGeometry.algΓ (.of A)).obj T.obj).unop
   have hFF : F.FullyFaithful := AlgebraicGeometry.algSpec.fullyFaithful
@@ -219,10 +221,10 @@ private theorem nonempty_isInitial_iff_isAbsolutelyWeaklyNormal_affineSpec
       exact (isIso_isInitial_to_iff hW T).symm
     _ ↔ IsIso m.hom := (ObjectProperty.isIso_hom_iff m).symm
     _ ↔ IsIso m.hom.left :=
-      (isIso_iff_of_reflects_iso m.hom (Over.forget (Spec (.of A)))).symm
+      (isIso_iff_of_reflects_iso m.hom (Over.forget (AlgebraicGeometry.Spec (.of A)))).symm
     _ ↔ IsIso (F.map q ≫ eT.inv) := by
       rw [show m.hom.left = (F.map q ≫ eT.inv).left by simp [m, q]]
-      exact isIso_iff_of_reflects_iso (F.map q ≫ eT.inv) (Over.forget (Spec (.of A)))
+      exact isIso_iff_of_reflects_iso (F.map q ≫ eT.inv) (Over.forget (AlgebraicGeometry.Spec (.of A)))
     _ ↔ IsIso (F.map q) := by
       have : IsIso eT.inv.left := (Over.forget _).map_isIso eT.inv
       exact isIso_comp_right_iff _ _
@@ -237,34 +239,34 @@ private theorem nonempty_isInitial_iff_isAbsolutelyWeaklyNormal_affineSpec
       (isAbsolutelyWeaklyNormal_iff_isAbsolutelyWeaklyNormalRing_of_affine Y).symm
 
 private theorem isIso_isInitialMap_iff_isAbsolutelyWeaklyNormal_affineSpec
-    (A : Type u) [CommRing A] (I : UniversalHomeomorphismOver (Spec (.of A)))
-    (hI : IsInitial I) (Y : Scheme.{u}) [IsAffine Y]
-    (f : Y ⟶ Spec (.of A)) (hf : UniversalHomeomorphism f) :
-    IsIso ((hI.to (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver (Spec (.of A)))).hom.left) ↔
+    (A : Type u) [CommRing A] (I : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)))
+    (hI : IsInitial I) (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of A)) (hf : UniversalHomeomorphism f) :
+    IsIso ((hI.to (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)))).hom.left) ↔
       IsAbsolutelyWeaklyNormal Y := by
-  let T : UniversalHomeomorphismOver (Spec (.of A)) := ⟨Over.mk f, hf⟩
+  let T : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)) := ⟨Over.mk f, hf⟩
   calc
     IsIso ((hI.to T).hom.left) ↔ IsIso (hI.to T).hom :=
-      isIso_iff_of_reflects_iso (hI.to T).hom (Over.forget (Spec (.of A)))
+      isIso_iff_of_reflects_iso (hI.to T).hom (Over.forget (AlgebraicGeometry.Spec (.of A)))
     _ ↔ IsIso (hI.to T) := ObjectProperty.isIso_hom_iff (hI.to T)
     _ ↔ Nonempty (IsInitial T) := isIso_isInitial_to_iff hI T
     _ ↔ IsAbsolutelyWeaklyNormal Y :=
       nonempty_isInitial_iff_isAbsolutelyWeaklyNormal_affineSpec A Y f hf
 
 private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_affineBase
-    (B : Scheme.{u}) [IsAffine B]
+    (B : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine B]
     (I : UniversalHomeomorphismOver B) (hI : IsInitial I)
-    (Y : Scheme.{u}) [IsAffine Y] (f : Y ⟶ B)
+    (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y] (f : Y ⟶ B)
     (hf : UniversalHomeomorphism f) :
     IsIso ((hI.to (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver B)).hom.left) ↔
       IsAbsolutelyWeaklyNormal Y := by
   let e := B.isoSpec
   let A := Γ(B, ⊤)
-  let I' : UniversalHomeomorphismOver (Spec (.of A)) :=
+  let I' : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)) :=
     ⟨Over.mk (I.obj.hom ≫ e.hom),
       universalHomeomorphism_comp _ _ I.property (universalHomeomorphism_of_isIso _)⟩
   let T : UniversalHomeomorphismOver B := ⟨Over.mk f, hf⟩
-  let T' : UniversalHomeomorphismOver (Spec (.of A)) :=
+  let T' : UniversalHomeomorphismOver (AlgebraicGeometry.Spec (.of A)) :=
     ⟨Over.mk (f ≫ e.hom),
       universalHomeomorphism_comp _ _ hf (universalHomeomorphism_of_isIso _)⟩
   have hI' : IsInitial I' := by
@@ -321,7 +323,7 @@ private theorem isAbsolutelyWeaklyNormalRing_iff_of_ringEquiv
   exact ⟨aux e, aux e.symm⟩
 
 private theorem isAbsolutelyWeaklyNormal_iff_of_affineIso
-    {A B : Scheme.{u}} [IsAffine A] [IsAffine B] (e : A ≅ B) :
+    {A B : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] [AlgebraicGeometry.IsAffine B] (e : A ≅ B) :
     IsAbsolutelyWeaklyNormal A ↔
       IsAbsolutelyWeaklyNormal B := by
   rw [isAbsolutelyWeaklyNormal_iff_isAbsolutelyWeaklyNormalRing_of_affine A,
@@ -331,7 +333,7 @@ private theorem isAbsolutelyWeaklyNormal_iff_of_affineIso
     (asIso e.hom.appTop).commRingCatIsoToRingEquiv.symm
 
 private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
-    {X Y : Scheme.{u}} [HasLocallyInitialUniversalHomeomorphismOver X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [HasLocallyInitialUniversalHomeomorphismOver X]
     (f : Y ⟶ X) (hf : UniversalHomeomorphism f) :
     IsIso ((initial.to (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver X)).hom.left) ↔
       IsAbsolutelyWeaklyNormal Y := by
@@ -339,18 +341,18 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
   let P : UniversalHomeomorphismOver X := initial (UniversalHomeomorphismOver X)
   let g : P.obj.left ⟶ Y := (initial.to T).hom.left
   have hfac : g ≫ f = P.obj.hom := (initial.to T).hom.w
-  let : IsAffineHom f := universalHomeomorphism_isAffineHom f hf
+  let : AlgebraicGeometry.IsAffineHom f := universalHomeomorphism_isAffineHom f hf
   let 𝒰 := X.affineCover
   let 𝒱 := 𝒰.pullback₁ f
   have hGlobal : IsIso g ↔ ∀ i, IsIso (pullback.snd g (𝒱.f i)) :=
-    (MorphismProperty.isomorphisms Scheme).iff_of_zeroHypercover_target 𝒱
-  have hAff : ∀ i, IsAffine (𝒱.X i) := fun i => by
+    (MorphismProperty.isomorphisms AlgebraicGeometry.Scheme).iff_of_zeroHypercover_target 𝒱
+  have hAff : ∀ i, AlgebraicGeometry.IsAffine (𝒱.X i) := fun i => by
     let hPull := CategoryTheory.Precoverage.ZeroHypercover.pullback₁_toPreZeroHypercover f 𝒰
     let hIdx := congrArg CategoryTheory.PreZeroHypercover.I₀ hPull
     let j : 𝒰.I₀ := cast
       (CategoryTheory.PreZeroHypercover.pullback₁_I₀ f 𝒰.toPreZeroHypercover) (cast hIdx i)
-    have : IsAffine (𝒰.X j) := inferInstanceAs (IsAffine (Spec _))
-    change IsAffine (pullback f (𝒰.f j))
+    have : AlgebraicGeometry.IsAffine (𝒰.X j) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
+    change AlgebraicGeometry.IsAffine (pullback f (𝒰.f j))
     infer_instance
   have hAWNCover : IsAbsolutelyWeaklyNormal Y ↔
       ∀ i, IsAbsolutelyWeaklyNormal (𝒱.X i) := by
@@ -362,7 +364,7 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
     constructor
     · intro hY i
       have := hAff i
-      have : IsAffine ((𝒱.f i).opensRange.toScheme) := isAffineOpen_opensRange (𝒱.f i)
+      have : AlgebraicGeometry.IsAffine ((𝒱.f i).opensRange.toScheme) := AlgebraicGeometry.isAffineOpen_opensRange (𝒱.f i)
       exact (isAbsolutelyWeaklyNormal_iff_of_affineIso (𝒱.f i).isoOpensRange).2
         (isAbsolutelyWeaklyNormal_open hY (𝒱.f i).opensRange)
     · intro hCover
@@ -371,7 +373,7 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
       refine ⟨𝒱.I₀, fun i => (𝒱.f i).opensRange, 𝒱'.iSup_opensRange, ?_⟩
       intro i
       have := hAff i
-      have : IsAffine ((𝒱.f i).opensRange.toScheme) := isAffineOpen_opensRange (𝒱.f i)
+      have : AlgebraicGeometry.IsAffine ((𝒱.f i).opensRange.toScheme) := AlgebraicGeometry.isAffineOpen_opensRange (𝒱.f i)
       exact (isAbsolutelyWeaklyNormal_iff_of_affineIso (𝒱.f i).isoOpensRange).mp (hCover i)
   have hLocal : ∀ i, IsIso (pullback.snd g (𝒱.f i)) ↔
       IsAbsolutelyWeaklyNormal (𝒱.X i) := by
@@ -383,8 +385,8 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
     let j : 𝒰.I₀ := cast
       (CategoryTheory.PreZeroHypercover.pullback₁_I₀ f 𝒰.toPreZeroHypercover) i
     let U := 𝒰.f j
-    let : IsOpenImmersion U := 𝒰.map_prop j
-    let : IsAffine (𝒰.X j) := inferInstanceAs (IsAffine (Spec _))
+    let : AlgebraicGeometry.IsOpenImmersion U := 𝒰.map_prop j
+    let : AlgebraicGeometry.IsAffine (𝒰.X j) := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
     let : HasPullback U P.obj.hom := inferInstance
     let : HasPullback U T.obj.hom := inferInstance
     let I : UniversalHomeomorphismOver (𝒰.X j) :=
@@ -415,8 +417,8 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
     have hmEq : (hI.to T').hom.left = m := by
       have hh := hI.hom_ext (hI.to T') mArrow
       exact congrArg (fun q => q.hom.left) hh
-    have hAffine : IsAffine T'.obj.left := by
-      change IsAffine (pullback U f)
+    have hAffine : AlgebraicGeometry.IsAffine T'.obj.left := by
+      change AlgebraicGeometry.IsAffine (pullback U f)
       infer_instance
     have hChar : IsIso m ↔
         IsAbsolutelyWeaklyNormal T'.obj.left := by
@@ -425,7 +427,7 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
         (𝒰.X j) I hI T'.obj.left T'.obj.hom T'.property
     let eObj : 𝒱.X i ≅ pullback f U := eqToIso hObj
     let eCod : 𝒱.X i ≅ pullback U f := eObj ≪≫ (pullbackSymmetry U f).symm
-    let : IsAffine (𝒱.X i) := hAff i
+    let : AlgebraicGeometry.IsAffine (𝒱.X i) := hAff i
     have hV : 𝒱.f i = eCod.hom ≫ pullback.snd U f := by
       have hV₀ : 𝒱.f i = pullback.fst f U := by
         change pullback.fst f (𝒰.f i) = pullback.fst f U
@@ -519,7 +521,7 @@ private theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal_main
           rw [hePB]
         _ = (pullback.snd g (𝒱.f i) ≫ eCodT.hom) ≫ eT.hom := by
           simp [eCodT, Category.assoc]
-    exact (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms Scheme)
+    exact (MorphismProperty.arrow_mk_iso_iff (P := MorphismProperty.isomorphisms AlgebraicGeometry.Scheme)
       (Arrow.isoMk eDom eCodT he)).trans
         (hChar.trans (isAbsolutelyWeaklyNormal_iff_of_affineIso eCod).symm)
   exact hGlobal.trans ((forall_congr' hLocal).trans hAWNCover.symm)
@@ -529,7 +531,7 @@ normalization of `X` to a universal homeomorphism `Y ⟶ X` is an isomorphism
 if and only if `Y` is absolutely weakly normal. -/
 @[stacks 0EUS "absolute_weak_normalization_iso_iff"]
 public theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal
-    {X Y : Scheme.{u}} [HasLocallyInitialUniversalHomeomorphismOver X]
+    {X Y : AlgebraicGeometry.Scheme.{u}} [HasLocallyInitialUniversalHomeomorphismOver X]
     (f : Y ⟶ X) (hf : UniversalHomeomorphism f) :
     IsIso ((initial.to (⟨Over.mk f, hf⟩ : UniversalHomeomorphismOver X)).hom.left) ↔
       IsAbsolutelyWeaklyNormal Y :=
@@ -538,3 +540,4 @@ public theorem isIso_initialMap_iff_isAbsolutelyWeaklyNormal
 end AlgebraicGeometry
 
 end
+end Stacks

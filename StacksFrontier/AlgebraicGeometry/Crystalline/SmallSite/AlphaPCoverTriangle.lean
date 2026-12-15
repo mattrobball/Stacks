@@ -347,6 +347,7 @@ Where the tags are, and what this file contributes to them:
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -359,8 +360,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
-  TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.AlgebraicGeometry
+  _root_.TopologicalSpace Opposite
 
 universe w w' u
 
@@ -495,7 +496,7 @@ def higherZariskiPushforward (j : ℤ) :
       Sheaf (opensTopology S') AddCommGrpCat.{u + 1} :=
   haveI := instHasSheafifyOpensAddCommGrpCat S'
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  (zariskiPushforward S S' fX).rightDerivedPlus j
+  (CategoryTheory.Functor.rightDerivedPlus (zariskiPushforward S S' fX) j)
 
 /-- **`R^j f_{Zar, *} I = 0` for `j ≠ 0` and `I` an injective abelian sheaf**, so `Rf_{Zar, *}I` is
 concentrated in degree zero. -/
@@ -504,7 +505,7 @@ theorem isZero_higherZariskiPushforward_of_injective
     IsZero ((higherZariskiPushforward S S' fX j).obj G) :=
   haveI := instHasSheafifyOpensAddCommGrpCat S'
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  Functor.isZero_rightDerivedPlus_obj_injective (zariskiPushforward S S' fX) j hj G
+  CategoryTheory.Functor.isZero_rightDerivedPlus_obj_injective (zariskiPushforward S S' fX) j hj G
 
 /-- **`R^0 f_{Zar, *} ≅ f_{Zar, *}`.**  The Zariski direct image is left exact, being a right
 adjoint, so nothing is lost in degree zero. -/
@@ -544,7 +545,7 @@ def crisInverseImage :
       Sheaf (smallTopology S) AddCommGrpCat.{u + 1} :=
   (Functor.sheafPullbackConstruction.sheafPullback (CrystallineThickening.ι S')
       AddCommGrpCat.{u + 1} (smallTopology S') (topology S') ⋙
-    (changeBase S S' fS fX hf).sheafPullbackCocontinuous AddCommGrpCat.{u + 1}
+    (CategoryTheory.Functor.sheafPullbackCocontinuous (changeBase S S' fS fX hf) AddCommGrpCat.{u + 1})
       (topology S) (topology S')) ⋙
     smallRestriction S
 
@@ -693,10 +694,10 @@ def derivedZariskiSquare (sq : CrisZariskiSquare S S' fS fX hf) :
       derivedZariskiDirectImageFunctor S ⋙ derivedZariskiPushforwardFunctor S S' fX :=
   haveI := instHasSheafifyOpensAddCommGrpCat S'
   haveI := instHasSheafifyOpensAddCommGrpCat S
-  (Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S S' fS fX hf)
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (crisDirectImage S S' fS fX hf)
       (zariskiDirectImage S')).symm ≪≫
-    Functor.rightDerivedFunctorPlusNatIso sq ≪≫
-    Functor.rightDerivedFunctorPlusCompIso (zariskiDirectImage S) (zariskiPushforward S S' fX)
+    CategoryTheory.Functor.rightDerivedFunctorPlusNatIso sq ≪≫
+    CategoryTheory.Functor.rightDerivedFunctorPlusCompIso (zariskiDirectImage S) (zariskiPushforward S S' fX)
 
 /-- **The derived unit `ℱ[0] ⟶ Rf_{cris, *}ℱ'[0]`** in `D⁺(Ab(Cris(X/S)))`: the unit
 `ℱ ⟶ f_{cris, *}ℱ'` of `crisUnit`, placed in degree zero, followed by the canonical comparison
@@ -930,7 +931,7 @@ def Statement07Q9 [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat
     [haveI := instHasSheafifyOpensAddCommGrpCat S';
       HasDerivedCategory.{w'} (Sheaf (opensTopology S') AddCommGrpCat.{u + 1})]
     (q : ℕ) : Prop :=
-  IsIteratedAlphaPCover S'.p fX → HasConstantDegree fX q →
+  AlgebraicGeometry.IsIteratedAlphaPCover S'.p fX → AlgebraicGeometry.HasConstantDegree fX q →
     ∀ (sq : CrisZariskiSquare S S' fS fX hf)
       (F : Sheaf (smallTopology S') AddCommGrpCat.{u + 1}),
       Annihilation07Q9 S' q (derivedZariskiComparison S S' fS fX hf sq F)
@@ -1025,3 +1026,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

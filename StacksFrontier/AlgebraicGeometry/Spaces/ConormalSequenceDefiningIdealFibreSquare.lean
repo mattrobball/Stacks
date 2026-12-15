@@ -82,16 +82,18 @@ the middle term of [Stacks Project, Tag 05ZA], not a clause of either tag.
   whose middle-exactness clause this serves.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The inverse-image form of the structure map through the counit -/
 
@@ -126,7 +128,7 @@ theorem injective_app_ringCounit (f : X ⟶ Y) (hf : IsClosedImmersion B S hS f.
       (structureRingSheaf B S hS X)).hom.app W) :=
   fun _ _ h ↦ injective_sections_of_iso
     ((smallEtalePullbackPushforwardCounitIso B S hS f hf).app
-      (Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X))) W h
+      (CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X))) W h
 
 /-- **A section of `f^{-1}𝒪_Y` killed by the inverse-image form of the structure map is killed by
 the inverse image of the direct-image form**, for a closed immersion.
@@ -165,7 +167,7 @@ membership criterion `AlgebraicGeometry.Space.mem_definingIdealAt_iff`. -/
 theorem isPullback_definingIdealSheaf :
     IsPullback (submoduleInclSheafSets (definingIdealSheaf B S hS X Z)) (terminal.from _)
       (structureSharpSet B S hS (subspaceInclusion B S hS X Z))
-      (Sheaf.ringZeroHom
+      (CategoryTheory.Sheaf.ringZeroHom
         (structureRingSheafDirectImage B S hS (subspaceInclusion B S hS X Z))) :=
   isPullback_submoduleInclSheafSets (structureSharp B S hS (subspaceInclusion B S hS X Z))
     (definingIdealSheaf B S hS X Z) (mem_definingIdealAt_iff B S hS X Z)
@@ -187,13 +189,13 @@ theorem exists_inverseImage_definingIdealSheaf_eq
       (subspaceInclusion B S hS X Z)).obj.obj W)
     (ha : (structureSharpRingInverseImage B S hS
       (subspaceInclusion B S hS X Z)).hom.app W a = 0) :
-    ∃ m : (Sheaf.sectionsFunctor
+    ∃ m : (CategoryTheory.Sheaf.sectionsFunctor
         (SmallEtale.topology B S hS
             (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj) W).obj
         ((smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).inverseImage.obj
-          (Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
+          (CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X)
             (definingIdealSheaf B S hS X Z).toSheafOfModules)),
-      (Sheaf.sectionsFunctor
+      (CategoryTheory.Sheaf.sectionsFunctor
           (SmallEtale.topology B S hS
             (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS).obj) W).map
         ((smallToposMorphismTypeU B S hS (subspaceInclusion B S hS X Z)).inverseImage.map
@@ -211,3 +213,4 @@ end Ideal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

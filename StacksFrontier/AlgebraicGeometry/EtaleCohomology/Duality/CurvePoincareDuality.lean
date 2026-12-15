@@ -68,7 +68,7 @@ private theorem bijective_of_eq_zero_of_natCard_le {ℓ : ℕ} [Fact ℓ.Prime] 
 /-- On a connected scheme, every element of `Ext⁰(ℤ/ℓ_X, ℤ/ℓ_X)` is a scalar multiple of the
 identity. -/
 theorem exists_eq_smul_mk₀_id_unitSheaf {X : Scheme.{u}} {ℓ : ℕ} [Fact ℓ.Prime]
-    [ConnectedSpace X] (x : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) :
+    [ConnectedSpace X] (x : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) :
     ∃ c : ZMod ℓ, x = c • Ext.mk₀ (𝟙 (unitSheaf (X := X) ℓ)) := by
   have hp : ℓ.Prime := Fact.out
   have hcard := natCard_end_unitSheaf (X := X) ℓ
@@ -92,13 +92,13 @@ theorem exists_eq_smul_mk₀_id_unitSheaf {X : Scheme.{u}} {ℓ : ℕ} [Fact ℓ
   exact ⟨c, Ext.mk₀_smul c (𝟙 (unitSheaf (X := X) ℓ))⟩
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ} [Fact ℓ.Prime]
 
 include f in
 /-- For a smooth proper curve `X` over an algebraically closed field `k` and a prime `ℓ`
 invertible in `k`, `Ext²(ℤ/ℓ_X, ℤ/ℓ_X)` has exactly `ℓ` elements. -/
 theorem natCard_ext_two_unitSheaf (hℓ : IsUnit (ℓ : k)) :
-    Nat.card (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) = ℓ :=
+    Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) = ℓ :=
   Stacks.Kummer.natCard_ext_two_constantModuleSheaf_of_smoothProperCurve f hℓ
     (fun L hL => Stacks.Picard.exists_nsmul_eq_of_picardDegree_eq_zero f _ hℓ L hL)
 
@@ -106,8 +106,8 @@ include f in
 /-- For a smooth proper curve `X` over an algebraically closed field `k` and a prime `ℓ`
 invertible in `k`, `Ext¹(ℤ/ℓ_X, ℤ/ℓ_X)` is finite. -/
 theorem finite_ext_one_unitSheaf' (hℓ : IsUnit (ℓ : k)) :
-    Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1) := by
-  have key : ∀ N : ℕ, N = ℓ ^ 1 → Finite (Ext (unitSheaf (X := X) N) (unitSheaf N) 1) := by
+    Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1) := by
+  have key : ∀ N : ℕ, N = ℓ ^ 1 → Finite (Abelian.Ext (unitSheaf (X := X) N) (unitSheaf N) 1) := by
     rintro N rfl
     exact Stacks.Picard.finite_ext_one_unitSheaf f hℓ 1
   exact key ℓ (pow_one ℓ).symm
@@ -117,24 +117,24 @@ include f in
 `k` and an additive bijection `t : H²(X, ℤ/ℓ) → ℤ/ℓ`, the pairing `(x, y) ↦ t (x ∘ y)` on
 `Ext¹(ℤ/ℓ, ℤ/ℓ) × Ext¹(ℤ/ℓ, ℤ/ℓ)` is perfect. -/
 theorem bijective_dualityPairing_unitSheaf_one_one (hℓ : IsUnit (ℓ : k))
-    (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (htb : Function.Bijective t) :
-    Function.Bijective (Ext.dualityPairing (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (htb : Function.Bijective t) :
+    Function.Bijective (CategoryTheory.Abelian.Ext.dualityPairing (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t
       (unitSheaf ℓ) (show 1 + 1 = 2 from rfl)) := by
   have := finite_ext_one_unitSheaf' f hℓ
   refine bijective_of_eq_zero_of_natCard_le _ le_rfl fun x hx => ?_
   by_contra hne
-  obtain ⟨δ, hδ⟩ : ∃ δ : Module.Dual (ZMod ℓ) (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1),
+  obtain ⟨δ, hδ⟩ : ∃ δ : Module.Dual (ZMod ℓ) (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1),
       δ x ≠ 0 := by
     by_contra hall
     simp only [not_exists, not_not] at hall
     exact hne ((Module.forall_dual_apply_eq_zero_iff (ZMod ℓ) x).1 hall)
   let te := AddEquiv.ofBijective t htb
-  let χ : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1 →+
-      Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 := te.symm.toAddMonoidHom.comp δ.toAddMonoidHom
+  let χ : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 1 →+
+      Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 := te.symm.toAddMonoidHom.comp δ.toAddMonoidHom
   obtain ⟨a, ha⟩ := (bijective_bilinearComp_flip f hℓ).2 χ
   have h1 : x.comp a (by norm_num : 1 + 1 = 2) = χ x := DFunLike.congr_fun ha x
   have hxa := DFunLike.congr_fun hx a
-  rw [Ext.dualityPairing_apply, AddMonoidHom.zero_apply, h1] at hxa
+  rw [CategoryTheory.Abelian.Ext.dualityPairing_apply, AddMonoidHom.zero_apply, h1] at hxa
   exact hδ (by simpa [χ, te] using hxa)
 
 include f in
@@ -143,17 +143,17 @@ injection `t : H²(X, ℤ/ℓ) → ℤ/ℓ` (an isomorphism, by counting), the p
 `(x, y) ↦ t (x ∘ y)` on `Ext^i(ℤ/ℓ, ℤ/ℓ) × Ext^{2-i}(ℤ/ℓ, ℤ/ℓ)` is perfect. -/
 @[sga "4½ Arcata 6.1" "special case", sga "4½ Arcata 6.3.1" "special case"]
 theorem isDualityPerfect_unitSheaf (hℓ : IsUnit (ℓ : k))
-    (t : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t) :
-    Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t (unitSheaf ℓ) := by
+    (t : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht : Function.Injective t) :
+    CategoryTheory.Abelian.Ext.IsDualityPerfect (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t (unitSheaf ℓ) := by
   have hp : ℓ.Prime := Fact.out
   have : NeZero ℓ := ⟨hp.ne_zero⟩
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have h2 := natCard_ext_two_unitSheaf f hℓ
-  have : Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) := finite_of_natCard_eq_prime h2
-  have h0 : Nat.card (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) = ℓ :=
+  have : Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) := finite_of_natCard_eq_prime h2
+  have h0 : Nat.card (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) = ℓ :=
     (Nat.card_congr (Ext.homEquiv₀ (X := unitSheaf (X := X) ℓ) (Y := unitSheaf ℓ))).trans
       (natCard_end_unitSheaf (X := X) ℓ)
-  have : Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) := finite_of_natCard_eq_prime h0
+  have : Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) := finite_of_natCard_eq_prime h0
   have htb : Function.Bijective t := ht.bijective_of_nat_card_le (by rw [h2, Nat.card_zmod])
   intro i j h
   obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ :
@@ -164,7 +164,7 @@ theorem isDualityPerfect_unitSheaf (hℓ : IsUnit (ℓ : k))
     obtain ⟨c, rfl⟩ := exists_eq_smul_mk₀_id_unitSheaf x
     obtain ⟨y, hy⟩ := htb.2 1
     have := DFunLike.congr_fun hx y
-    rw [Ext.dualityPairing_apply, AddMonoidHom.zero_apply, Ext.smul_comp, Ext.mk₀_id_comp,
+    rw [CategoryTheory.Abelian.Ext.dualityPairing_apply, AddMonoidHom.zero_apply, Ext.smul_comp, Ext.mk₀_id_comp,
       ← ZMod.natCast_zmod_val c, Nat.cast_smul_eq_nsmul, map_nsmul, hy, nsmul_eq_mul, mul_one,
       ZMod.natCast_zmod_val] at this
     rw [this, zero_smul]
@@ -173,7 +173,7 @@ theorem isDualityPerfect_unitSheaf (hℓ : IsUnit (ℓ : k))
   · -- degree `(2, 0)`
     refine bijective_of_eq_zero_of_natCard_le _ (h0.trans_le h2.ge) fun x hx => ?_
     have := DFunLike.congr_fun hx (Ext.mk₀ (𝟙 (unitSheaf (X := X) ℓ)))
-    rw [Ext.dualityPairing_apply, AddMonoidHom.zero_apply, Ext.comp_mk₀_id] at this
+    rw [CategoryTheory.Abelian.Ext.dualityPairing_apply, AddMonoidHom.zero_apply, Ext.comp_mk₀_id] at this
     exact ht (this.trans (map_zero t).symm)
 
 end Stacks.EtaleCohomology.ExtensionTorsor

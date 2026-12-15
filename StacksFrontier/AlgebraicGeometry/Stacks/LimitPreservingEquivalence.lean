@@ -55,9 +55,10 @@ still lie over the morphisms of the base that the conditions require.
 * [Stacks Project, Tag 02XS](https://stacks.math.columbia.edu/tag/02XS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w uC vC uX vX uY vY vI wI
 
@@ -190,7 +191,7 @@ The transport is through the three descent conditions, which involve no colimit;
 implementation notes of this module. -/
 lemma isEquivalence_colimitComparison_of_equivalenceOver
     (e : StacksRepresentableCFG.EquivalenceOver p q) [p.IsFibered] [q.IsFibered]
-    (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids) [IsCofiltered I]
+    (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q)) [IsCofiltered I]
     (h : (colimitComparison q D c).IsEquivalence) :
     (colimitComparison p D c).IsEquivalence := by
   have := h.faithful
@@ -208,10 +209,11 @@ end Transport
 end Deformation.Artin
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 : CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS))
-  (𝒴 : CatFiberedInGroupoids.{u, vY, u + 1, uY} (BigFppfOver B S hS))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, vX, u + 1, uX} (BigFppfOver B S hS))
+  (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, vY, u + 1, uY} (BigFppfOver B S hS))
 
 /-- **Limit preservation transports along an equivalence over the site.** If `𝒳` and `𝒴` are
 categories fibred in groupoids over the big fppf site of `S` which are equivalent in the
@@ -227,8 +229,8 @@ theorem isLimitPreserving_of_equivalenceOver
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p 𝒴.val.p)
     (h𝒴 : Deformation.Artin.IsLimitPreserving.{u, v, w, uY, vY} B S hS 𝒴) :
     Deformation.Artin.IsLimitPreserving.{u, v, w, uX, vX} B S hS 𝒳 := by
-  have hp : 𝒳.val.p.IsFiberedInGroupoids := 𝒳.property
-  have hq : 𝒴.val.p.IsFiberedInGroupoids := 𝒴.property
+  have hp : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.val.p) := 𝒳.property
+  have hq : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒴.val.p) := 𝒴.property
   have : 𝒳.val.p.IsFibered := hp.isFibered
   have : 𝒴.val.p.IsFibered := hq.isFibered
   intro J _ _ D c hc
@@ -249,3 +251,4 @@ theorem isLimitPreserving_iff_of_equivalenceOver
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

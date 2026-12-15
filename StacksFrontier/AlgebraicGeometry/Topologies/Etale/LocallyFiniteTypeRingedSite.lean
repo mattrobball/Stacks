@@ -46,13 +46,15 @@ the sheaf's sections.
 * [Stacks Project, Tag 0DC1](https://stacks.math.columbia.edu/tag/0DC1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u})
 
@@ -202,3 +204,4 @@ lemma natCast_card_eq_zero (Λ : Type u) [CommRing Λ] [Finite Λ] (Z : Lifted S
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

@@ -91,9 +91,9 @@ trivialization uses. -/
 public noncomputable def powSection {d : ℕ} (hf : f ∈ 𝒮 d) (n : ℕ)
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (_hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) :
-    moduleSections 𝒮 (twistGrading (S := S) 𝒮 ((n : ℤ) * ((d : ℕ) : ℤ))) W :=
-  (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map (homOfLE (le_top : W ≤ ⊤)).op
-    (degreeSection 𝒮 (n * d) ⟨f ^ n, pow_mem_graded_mul 𝒮 hf n⟩)
+    ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n : ℤ) * ((d : ℕ) : ℤ))) W :=
+  (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)).val.map (homOfLE (le_top : W ≤ ⊤)).op
+    (ProjectiveSpectrum.Proj.degreeSection 𝒮 (n * d) ⟨f ^ n, pow_mem_graded_mul 𝒮 hf n⟩)
 
 /-- **The trivializing section of Tag 01MS is the global section of Tag 01MP attached to
 `f ^ n`.** For `f` homogeneous of degree `d` and any `n : ℕ`, the trivialization of `𝒪(nd)`
@@ -122,7 +122,7 @@ of `degreeSection 𝒮 (n * d) (f ^ n)`. -/
 public theorem existsUnique_smul_powSection {d : ℕ} (hf : f ∈ 𝒮 d) (n : ℕ)
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
-    (a : moduleSections 𝒮 (twistGrading (S := S) 𝒮 ((n : ℤ) * ((d : ℕ) : ℤ))) W) :
+    (a : ProjectiveSpectrum.Proj.moduleSections 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 ((n : ℤ) * ((d : ℕ) : ℤ))) W) :
     ∃! r : (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op W),
       r • powSection 𝒮 hf n hW = a :=
   (bijective_smul_powSection 𝒮 hf n hW).existsUnique a

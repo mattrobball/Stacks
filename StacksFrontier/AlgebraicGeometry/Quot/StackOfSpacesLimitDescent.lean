@@ -59,13 +59,15 @@ the second. A morphism between two base changes along `q` restricts along `q'`.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.StackOfSpacesLimit
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transitions between base changes -/
 
@@ -76,7 +78,7 @@ variable {C : Type*} [Category* C] [HasPullbacks C]
 /-- The transition `pullback f q'' ⟶ pullback f q` induced by `q' : Z' ⟶ Z` with
 `q' ≫ q = q''`. -/
 abbrev trans {X A Z Z' : C} (f : X ⟶ A) {q : Z ⟶ A} {q'' : Z' ⟶ A} (q' : Z' ⟶ Z)
-    (h : q' ≫ q = q'') : pullback f q'' ⟶ pullback f q :=
+    (h : q' ≫ q = q'') : Limits.pullback f q'' ⟶ Limits.pullback f q :=
   pullback.map f q'' f q (𝟙 X) q' (𝟙 A) (by simp) (by simp [h])
 
 /-- The transition commutes with the first projections. -/
@@ -114,15 +116,15 @@ theorem trans_congr {X A Z Z' : C} (f : X ⟶ A) {q : Z ⟶ A} {q'' : Z' ⟶ A} 
 
 /-- A morphism between two base changes along `q`, over `Z`, restricted along `q'`. -/
 def restr {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
-    (v : pullback f q ⟶ pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
-    (q' : Z' ⟶ Z) (h : q' ≫ q = q'') : pullback f q'' ⟶ pullback g q'' :=
+    (v : Limits.pullback f q ⟶ Limits.pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    (q' : Z' ⟶ Z) (h : q' ≫ q = q'') : Limits.pullback f q'' ⟶ Limits.pullback g q'' :=
   pullback.lift (trans f q' h ≫ v ≫ pullback.fst g q) (pullback.snd f q'') (by
     rw [Category.assoc, Category.assoc, pullback.condition, reassoc_of% hv, trans_snd_assoc, h])
 
 /-- The restriction is a morphism over `Z'`. -/
 @[reassoc (attr := simp)]
 theorem restr_snd {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
-    (v : pullback f q ⟶ pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    (v : Limits.pullback f q ⟶ Limits.pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
     (q' : Z' ⟶ Z) (h : q' ≫ q = q'') : restr v hv q' h ≫ pullback.snd g q'' = pullback.snd f q'' :=
   pullback.lift_snd _ _ _
 
@@ -130,7 +132,7 @@ theorem restr_snd {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'
 first projection. -/
 @[reassoc (attr := simp)]
 theorem restr_fst {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
-    (v : pullback f q ⟶ pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    (v : Limits.pullback f q ⟶ Limits.pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
     (q' : Z' ⟶ Z) (h : q' ≫ q = q'') :
     restr v hv q' h ≫ pullback.fst g q'' = trans f q' h ≫ v ≫ pullback.fst g q :=
   pullback.lift_fst _ _ _
@@ -138,7 +140,7 @@ theorem restr_fst {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'
 /-- The restriction commutes with the transitions. -/
 @[reassoc]
 theorem restr_trans {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
-    (v : pullback f q ⟶ pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    (v : Limits.pullback f q ⟶ Limits.pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
     (q' : Z' ⟶ Z) (h : q' ≫ q = q'') :
     restr v hv q' h ≫ trans g q' h = trans f q' h ≫ v := by
   apply pullback.hom_ext
@@ -148,8 +150,8 @@ theorem restr_trans {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {
 /-- A morphism of base changes along `q''` over `Z'` commuting with the transitions is the
 restriction. -/
 theorem eq_restr {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
-    (v : pullback f q ⟶ pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
-    (q' : Z' ⟶ Z) (h : q' ≫ q = q'') (w : pullback f q'' ⟶ pullback g q'')
+    (v : Limits.pullback f q ⟶ Limits.pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    (q' : Z' ⟶ Z) (h : q' ≫ q = q'') (w : Limits.pullback f q'' ⟶ Limits.pullback g q'')
     (hw : w ≫ pullback.snd g q'' = pullback.snd f q'')
     (hwt : w ≫ trans g q' h = trans f q' h ≫ v) : w = restr v hv q' h := by
   apply pullback.hom_ext
@@ -159,7 +161,7 @@ theorem eq_restr {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q''
 /-- Two morphisms of base changes along `q` that agree after the transition have the same
 restriction. -/
 theorem restr_congr {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
-    {v v' : pullback f q ⟶ pullback g q} (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    {v v' : Limits.pullback f q ⟶ Limits.pullback g q} (hv : v ≫ pullback.snd g q = pullback.snd f q)
     (hv' : v' ≫ pullback.snd g q = pullback.snd f q)
     (q' : Z' ⟶ Z) (h : q' ≫ q = q'') (H : trans f q' h ≫ v = trans f q' h ≫ v') :
     restr v hv q' h = restr v' hv' q' h := by
@@ -170,8 +172,8 @@ theorem restr_congr {X Y A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {q : Z ⟶ A} {
 /-- Restriction along `q'` is compatible with composition. -/
 theorem restr_comp {X Y W A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {k : W ⟶ A} {q : Z ⟶ A}
     {q'' : Z' ⟶ A}
-    (v : pullback f q ⟶ pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
-    (v' : pullback g q ⟶ pullback k q) (hv' : v' ≫ pullback.snd k q = pullback.snd g q)
+    (v : Limits.pullback f q ⟶ Limits.pullback g q) (hv : v ≫ pullback.snd g q = pullback.snd f q)
+    (v' : Limits.pullback g q ⟶ Limits.pullback k q) (hv' : v' ≫ pullback.snd k q = pullback.snd g q)
     (q' : Z' ⟶ Z) (h : q' ≫ q = q'') :
     restr v hv q' h ≫ restr v' hv' q' h =
       restr (v ≫ v') (by rw [Category.assoc, hv', hv]) q' h :=
@@ -180,7 +182,7 @@ theorem restr_comp {X Y W A Z Z' : C} {f : X ⟶ A} {g : Y ⟶ A} {k : W ⟶ A} 
 /-- The restriction of the identity is the identity. -/
 theorem restr_id {X A Z Z' : C} {f : X ⟶ A} {q : Z ⟶ A} {q'' : Z' ⟶ A}
     (q' : Z' ⟶ Z) (h : q' ≫ q = q'') :
-    restr (𝟙 (pullback f q)) (Category.id_comp _) q' h = 𝟙 _ :=
+    restr (𝟙 (Limits.pullback f q)) (Category.id_comp _) q' h = 𝟙 _ :=
   (eq_restr _ _ _ _ _ (Category.id_comp _) (by simp)).symm
 
 /-- A morphism `v` of base changes along `πi`, compatible with `g'` after the transition along `πj`,
@@ -188,8 +190,8 @@ is compatible with the restriction of `g'` along `a` after the transition along 
 private theorem comp_trans_eq_trans_restr {X Y A L Zj Zk : C} {f : X ⟶ A} {g : Y ⟶ A}
     {ε : Zj ⟶ A} {qs : Zk ⟶ A} {πi : L ⟶ A} {πj : L ⟶ Zj} {πk : L ⟶ Zk} (a : Zk ⟶ Zj)
     (hj : πj ≫ ε = πi) (hk : πk ≫ a = πj) (hs : a ≫ ε = qs) (hi : πk ≫ qs = πi)
-    (v : pullback f πi ⟶ pullback g πi) (hv : v ≫ pullback.snd g πi = pullback.snd f πi)
-    (g' : pullback f ε ⟶ pullback g ε) (hg' : g' ≫ pullback.snd g ε = pullback.snd f ε)
+    (v : Limits.pullback f πi ⟶ Limits.pullback g πi) (hv : v ≫ pullback.snd g πi = pullback.snd f πi)
+    (g' : Limits.pullback f ε ⟶ Limits.pullback g ε) (hg' : g' ≫ pullback.snd g ε = pullback.snd f ε)
     (hr : v ≫ trans g πj hj = trans f πj hj ≫ g') :
     v ≫ trans g πk hi = trans f πk hi ≫ restr g' hg' a hs := by
   have ht : trans f πk hi ≫ trans f a hs = trans f πj hj := by
@@ -227,11 +229,11 @@ end PullbackAlgebra
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_StackOfSpacesLimitDescent {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 local instance (priority := high) hasPullback_presheaf_StackOfSpacesLimitDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -239,14 +241,14 @@ local instance (priority := high) hasPullback_presheaf_StackOfSpacesLimitDescent
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_StackOfSpacesLimitDescent
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (K : Type) :
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (K : Type) :
     HasLimitsOfShape (Discrete K) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 /-! ### The system of represented presheaves of a system of affine schemes -/
 
 section Setting
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {J : Type u} [Category.{u} J] [IsCofiltered J]
   (D : J ⥤ BigAffineFppf B S hS) {c : Cone D}
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -258,7 +260,7 @@ abbrev sys : J ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u :=
 include hc in
 /-- The cone is a limit cone in the big fppf site. -/
 def isLimitInclusion : IsLimit ((BigAffineFppf.inclusion B S hS).mapCone c) := by
-  haveI : IsConnected J := IsCofiltered.isConnected J
+  haveI : CategoryTheory.IsConnected J := IsCofiltered.isConnected J
   exact isLimitOfReflects (Over.forget (B.obj hS))
     (isLimitOfReflects B.inclusion hc)
 
@@ -283,9 +285,9 @@ theorem isAlgebraicSpace_yoneda_affine (V : BigAffineFppf B S hS) :
 omit [IsCofiltered J] in
 /-- The transition morphisms of the system of represented presheaves are affine. -/
 theorem isAffineHom_sys {i j : J} (f : i ⟶ j) : Space.IsAffineHom B S hS ((sys D).map f) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) := (D.obj i).property
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj (D.obj j))) := (D.obj j).property
   exact Space.isAffineHom_yoneda_map B S hS _
 
@@ -298,11 +300,11 @@ theorem isQuasiCompactSpace_yoneda_affine (V : BigAffineFppf B S hS) :
 variable (B S hS) in
 /-- The presheaf represented by an affine object of the site is quasi-separated over
 `Spec ℤ`. -/
-theorem isAbsolutelyQuasiSeparated_yoneda_affine (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_yoneda_affine (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (V : BigAffineFppf B S hS) :
     Space.IsAbsolutelyQuasiSeparated B S hS hZ
       (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V)) := by
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj
     ((BigAffineFppf.inclusion B S hS).obj V)) := V.property
   exact Space.isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ hZ
     ⟨_, inferInstance, ⟨Functor.RepresentableBy.yoneda _⟩⟩
@@ -324,7 +326,7 @@ private theorem yoneda_map_π_comp_sys_map {J : Type u} [Category.{u} J]
 private theorem isAlgebraicSpace_pullback_sys {J : Type u} [Category.{u} J]
     (D : J ⥤ BigAffineFppf B S hS) {i k : J} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ (sys D).obj i) (q : (sys D).obj k ⟶ (sys D).obj i) (hX : IsAlgebraicSpace B S hS X) :
-    IsAlgebraicSpace B S hS (pullback f q) :=
+    IsAlgebraicSpace B S hS (Limits.pullback f q) :=
   isAlgebraicSpace_pullback B S hS _ _ hX (isAlgebraicSpace_yoneda_affine B S hS _)
     (isAlgebraicSpace_yoneda_affine B S hS _)
 
@@ -344,8 +346,8 @@ end Setting
 
 section Inputs
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {J : Type u} [Category.{u} J] [IsCofiltered J]
   (D : J ⥤ BigAffineFppf B S hS) {c : Cone D}
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -371,9 +373,9 @@ theorem exists_stage_hom (hF : Space.MorphismsDescendUnderConvention B S hS hZ) 
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (fX : X ⟶ (sys D).obj i) (fY : Y ⟶ (sys D).obj i)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hXfp : Space.IsFinitePresentation B S hS fX) (hYfp : Space.IsFinitePresentation B S hS fY)
-    (v : pullback fX (limit.π (sys D) i) ⟶ pullback fY (limit.π (sys D) i))
+    (v : Limits.pullback fX (limit.π (sys D) i) ⟶ Limits.pullback fY (limit.π (sys D) i))
     (hv : v ≫ pullback.snd fY _ = pullback.snd fX _) :
-    ∃ (j : J) (e : j ⟶ i) (w : pullback fX ((sys D).map e) ⟶ pullback fY ((sys D).map e)),
+    ∃ (j : J) (e : j ⟶ i) (w : Limits.pullback fX ((sys D).map e) ⟶ Limits.pullback fY ((sys D).map e)),
       w ≫ pullback.snd fY _ = pullback.snd fX _ ∧
         v ≫ trans fY (limit.π (sys D) j) (limit.w (sys D) e) =
           trans fX (limit.π (sys D) j) (limit.w (sys D) e) ≫ w := by
@@ -431,8 +433,8 @@ end Inputs
 
 section PropertyDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {J : Type u} [Category.{u} J] [IsCofiltered J]
   (D : J ⥤ BigAffineFppf B S hS) {c : Cone D}
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -488,7 +490,7 @@ theorem exists_stage_prop {P H : ∀ {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
   have halg : ∀ V : BigAffineFppf B S hS,
       IsAlgebraicSpace B S hS (yoneda.obj ((BigAffineFppf.inclusion B S hS).obj V)) :=
     isAlgebraicSpace_yoneda_affine B S hS
-  have hX₀ : IsAlgebraicSpace B S hS (pullback fX q) := isAlgebraicSpace_pullback_sys D _ _ hX
+  have hX₀ : IsAlgebraicSpace B S hS (Limits.pullback fX q) := isAlgebraicSpace_pullback_sys D _ _ hX
   have hf₀fp := isFinitePresentation_snd_sys D q hX hXfp
   have hLα := isAlgebraicSpace_limit_sys Dα hcα
   have hL := isAlgebraicSpace_limit_sys D hc
@@ -512,7 +514,7 @@ theorem exists_stage_prop {P H : ∀ {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
       (isAlgebraicSpace_pullback B S hS _ _ hLα hX₀ (halg _))
       (isAlgebraicSpace_pullback B S hS _ _ hX hLα (halg _)) hLα h₁
   obtain ⟨a, ha, hPa⟩ := hdesc α (sys Dα) (fun a => halg _) (fun f => isAffineHom_sys Dα f) hLα
-    (Space.siteContainsBaseChangeLimits_of_isLimit Dα hcα) a₀ (pullback fX q) (pullback.snd fX q)
+    (Space.siteContainsBaseChangeLimits_of_isLimit Dα hcα) a₀ (Limits.pullback fX q) (pullback.snd fX q)
     hX₀ (isQuasiCompactSpace_yoneda_affine B S hS _)
     (isAbsolutelyQuasiSeparated_yoneda_affine B S hS hZ _)
     (Space.isQuasiCompactSpace_of_isFinitePresentation B S hS _ (halg _)
@@ -536,7 +538,7 @@ end PropertyDescent
 
 section Stable
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Flatness is stable under base change between algebraic spaces. -/
 theorem baseChangeStable_isFlat :
@@ -572,8 +574,8 @@ end Stable
 
 section FamilyDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {J : Type u} [Category.{u} J] [IsCofiltered J]
   (D : J ⥤ BigAffineFppf B S hS) {c : Cone D}
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -620,7 +622,7 @@ theorem exists_stage_family (hM : Space.ModelsDescendUnderConvention B S hS hZ)
   have hYfp : Space.IsFinitePresentation B S hS (h ≫ eT.hom) :=
     Space.IsFinitePresentation.of_isPullback B S hS hX hX hL hT hsq₀ hfp
   obtain ⟨i, Yi, hYi, hYifp, ⟨eY⟩⟩ := exists_model hZ D hc hM (Over.mk (h ≫ eT.hom)) hX hYfp
-  let eYl : X ≅ pullback Yi.hom (limit.π E i) := (Over.forget _).mapIso eY
+  let eYl : X ≅ Limits.pullback Yi.hom (limit.π E i) := (Over.forget _).mapIso eY
   have heYl : eYl.hom ≫ pullback.snd Yi.hom (limit.π E i) = h ≫ eT.hom := Over.w eY.hom
   have hsqL : IsPullback eYl.inv (pullback.snd Yi.hom (limit.π E i)) h eT.inv :=
     IsPullback.of_horiz_isIso ⟨by
@@ -650,9 +652,9 @@ theorem exists_stage_family (hM : Space.ModelsDescendUnderConvention B S hS hZ)
   have hs₁ : E.map b₁ ≫ E.map e₁ = E.map s := (E.map_comp _ _).symm
   have hs₂ : E.map b₂ ≫ E.map e₂ = E.map s := by
     rw [← E.map_comp, ← hb]
-  have hYk : IsAlgebraicSpace B S hS (pullback Yi.hom (E.map s)) :=
+  have hYk : IsAlgebraicSpace B S hS (Limits.pullback Yi.hom (E.map s)) :=
     isAlgebraicSpace_pullback_sys D _ _ hYi
-  refine ⟨k, pullback Yi.hom (E.map s), pullback.snd Yi.hom (E.map s),
+  refine ⟨k, Limits.pullback Yi.hom (E.map s), pullback.snd Yi.hom (E.map s),
     pullback.lift (eYl.hom ≫ pullback.fst Yi.hom (limit.π E i))
       (h ≫ yoneda.map ((BigAffineFppf.inclusion B S hS).map (c.π.app k))) ?_,
     hYk, ?_, ?_, ?_, ?_⟩
@@ -671,8 +673,8 @@ end FamilyDescent
 
 section IsoDescent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {J : Type u} [Category.{u} J] [IsCofiltered J]
   (D : J ⥤ BigAffineFppf B S hS) {c : Cone D}
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -686,9 +688,9 @@ theorem exists_stage_iso (hF : Space.MorphismsDescendUnderConvention B S hS hZ)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (fX : X ⟶ (sys D).obj i) (fY : Y ⟶ (sys D).obj i)
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hXfp : Space.IsFinitePresentation B S hS fX) (hYfp : Space.IsFinitePresentation B S hS fY)
-    (u : pullback fX (limit.π (sys D) i) ≅ pullback fY (limit.π (sys D) i))
+    (u : Limits.pullback fX (limit.π (sys D) i) ≅ Limits.pullback fY (limit.π (sys D) i))
     (hu : u.hom ≫ pullback.snd fY _ = pullback.snd fX _) :
-    ∃ (k : J) (s : k ⟶ i) (G : pullback fX ((sys D).map s) ≅ pullback fY ((sys D).map s)),
+    ∃ (k : J) (s : k ⟶ i) (G : Limits.pullback fX ((sys D).map s) ≅ Limits.pullback fY ((sys D).map s)),
       G.hom ≫ pullback.snd fY _ = pullback.snd fX _ ∧
         u.hom ≫ trans fY (limit.π (sys D) k) (limit.w (sys D) s) =
           trans fX (limit.π (sys D) k) (limit.w (sys D) s) ≫ G.hom := by
@@ -754,7 +756,7 @@ theorem exists_stage_iso (hF : Space.MorphismsDescendUnderConvention B S hS hZ)
       rw [trans_snd, Category.assoc, ← (sys D).map_comp, ← hcc]
     rw [← pullback.lift_fst _ _ hν, Category.assoc, hb₂]
     exact (Category.assoc _ _ _).symm
-  let G : pullback fX ((sys D).map s') ≅ pullback fY ((sys D).map s') :=
+  let G : Limits.pullback fX ((sys D).map s') ≅ Limits.pullback fY ((sys D).map s') :=
     { hom := restr g₁' hg₁'s ((sys D).map b) hb
       inv := restr g₂' hg₂'s ((sys D).map b) hb
       hom_inv_id := by
@@ -772,8 +774,8 @@ section StageDescent
 
 open CartesianProperFlatSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
   {J : Type u} [Category.{u} J] [IsCofiltered J]
   (D : J ⥤ BigAffineFppf B S hS) {c : Cone D}
   (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
@@ -842,7 +844,7 @@ theorem descentEq (hE : Space.EqualitiesDescendUnderConvention B S hS hZ) :
     rw [← sq'.isoPullback_inv_fst, Category.assoc, Category.assoc, hδψl]
   obtain ⟨j, e, hj⟩ := exists_stage_eq hZ D hc hE i fi gi hXi hYi hfpi hfpY _ _ hψw hψ'w heq
   let xi₀ := mk' _ Xi hXi fi hfpi hfli hpri
-  refine ⟨j, e, ⟨baseChange xi₀ ((BigAffineFppf.inclusion B S hS).map (D.map e)),
+  refine ⟨j, e, ⟨CartesianProperFlatSpaces.baseChange xi₀ ((BigAffineFppf.inclusion B S hS).map (D.map e)),
     projection_obj_baseChange _ _⟩,
     baseChangeHom xi₀ ((BigAffineFppf.inclusion B S hS).map (D.map e)),
     isHomLift_baseChangeHom _ _, ?_⟩
@@ -888,7 +890,7 @@ theorem descentHom (hF : Space.MorphismsDescendUnderConvention B S hS hZ)
   have : IsIso φ.hom.hom.left.hom := sqφ.isIso_fst_of_isIso
   let sX := isPullback_limit D hc sqδ
   let sY := isPullback_limit D hc sqε
-  let u : pullback fi (limit.π (sys D) i) ≅ pullback gi (limit.π (sys D) i) :=
+  let u : Limits.pullback fi (limit.π (sys D) i) ≅ Limits.pullback gi (limit.π (sys D) i) :=
     sX.isoPullback.symm ≪≫ asIso φ.hom.hom.left.hom ≪≫ sY.isoPullback
   have hu : u.hom ≫ pullback.snd gi (limit.π (sys D) i) =
       pullback.snd fi (limit.π (sys D) i) := by
@@ -898,7 +900,7 @@ theorem descentHom (hF : Space.MorphismsDescendUnderConvention B S hS hZ)
   obtain ⟨k, s, G, hG, hrel⟩ := exists_stage_iso hZ D hc hF hE i fi gi hXi hYi hPi.1 hPYi.1 u hu
   let xi₀ : CartesianProperFlatSpaces B S hS := ⟨⟨⟨⟨Xi, hXi⟩, _, fi⟩, hPi⟩⟩
   let yi₀ : CartesianProperFlatSpaces B S hS := ⟨⟨⟨⟨Yi, hYi⟩, _, gi⟩, hPYi⟩⟩
-  let xk := baseChange xi₀ (ι.map (D.map s))
+  let xk := CartesianProperFlatSpaces.baseChange xi₀ (ι.map (D.map s))
   have hGinv : G.inv ≫ pullback.snd fi ((sys D).map s) = pullback.snd gi ((sys D).map s) := by
     rw [Iso.inv_comp_eq, hG]
   have sqχ : IsPullback (G.hom ≫ pullback.fst gi ((sys D).map s))
@@ -911,7 +913,7 @@ theorem descentHom (hF : Space.MorphismsDescendUnderConvention B S hS hZ)
   have hcs := yoneda_map_π_comp_sys_map D c s
   have hlift : δ.hom.hom.left.hom ≫ fi = (h ≫ yoneda.map (ι.map (c.π.app k))) ≫ (sys D).map s := by
     rw [sqδ.w, Category.assoc, hcs]
-  let δkl : X ⟶ pullback fi ((sys D).map s) :=
+  let δkl : X ⟶ Limits.pullback fi ((sys D).map s) :=
     pullback.lift δ.hom.hom.left.hom (h ≫ yoneda.map (ι.map (c.π.app k))) hlift
   have sqk : IsPullback δkl h (pullback.snd fi ((sys D).map s))
       (yoneda.map (ι.map (c.π.app k))) := by
@@ -959,3 +961,4 @@ end StageDescent
 end AlgebraicGeometry.StackOfSpacesLimit
 
 end
+end Stacks

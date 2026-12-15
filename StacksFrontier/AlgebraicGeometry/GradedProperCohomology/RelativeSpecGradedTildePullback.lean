@@ -67,7 +67,7 @@ projection `π : X' ⟶ X` is `𝓑 = f^* B̃`.** -/
 def pushforwardAlgebraBaseChangeIsoGradedTildePullback :
     pushforwardAlgebra (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f) ≅
       gradedTildePullbackAlgebraSheaf A 𝒜 f :=
-  (algebraPullback_pushforwardAlgebra_iso_of_isPullback
+  (AlgebraicGeometry.algebraPullback_pushforwardAlgebra_iso_of_isPullback
       (IsPullback.of_hasPullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)).symm ≪≫
     (algebraPullback f).mapIso
         (gradedTildeToPushforwardAlgebraIso (R := CommRingCat.of A) 𝒜).symm ≪≫
@@ -85,7 +85,7 @@ def baseChangeIsoRelativeSpecGradedTildePullback :
     ⟨fun sq H => isAffineHom_isStableUnderBaseChange.of_isPullback sq H⟩
   letI : IsAffineHom (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f) :=
     MorphismProperty.pullback_snd _ _ inferInstance
-  relativeSpecIsoOfAlgebraIso
+  AlgebraicGeometry.relativeSpecIsoOfAlgebraIso
     (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap A B))) f)
     (gradedTildePullbackAlgebraSheaf A 𝒜 f)
     (pushforwardAlgebraBaseChangeIsoGradedTildePullback A 𝒜 f)

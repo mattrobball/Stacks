@@ -46,9 +46,10 @@ bijection of Tag 09LN turns the resulting homomorphism
   [Tag 09LN](https://stacks.math.columbia.edu/tag/09LN) is the tensor–Hom bijection.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -662,3 +663,4 @@ theorem assocInverse_pure (N : Bimodule A B) (N' : Bimodule B C)
 end DifferentialGraded.Bimodule
 
 end
+end Stacks

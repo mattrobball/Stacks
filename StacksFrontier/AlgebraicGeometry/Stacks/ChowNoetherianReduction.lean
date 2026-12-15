@@ -33,13 +33,15 @@ the Noetherian case applies there.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
@@ -47,12 +49,12 @@ variable (B : BigFppfSite.{u})
 over the base** (Stacks 050D, part (4)): the structure morphism is represented by the morphism from
 the algebraic space to the terminal presheaf, which is quasi-separated by Stacks 04ZI (6), so its
 relative diagonal is quasi-compact. -/
-theorem isQuasiSeparatedOver_of_equivalenceOver_algebraicSpace {S₀ : Scheme.{u}}
+theorem isQuasiSeparatedOver_of_equivalenceOver_algebraicSpace {S₀ : AlgebraicGeometry.Scheme.{u}}
     (h₀ : B.Contains S₀) (𝒵 : AlgebraicStacks.{u, w} B S₀ h₀)
     {N : (BigFppfOver B S₀ h₀)ᵒᵖ ⥤ Type u} (hN : IsAlgebraicSpace B S₀ h₀ N)
     (hNqs : Space.IsQuasiSeparatedOver B S₀ h₀ N)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒵.val.val.p
-      (presheafOfCategories (N ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (N ⋙ typeToCat)).p) :
     IsQuasiSeparatedOver.{u, w} B S₀ h₀ 𝒵 := by
   have hrep := isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S₀ h₀
     (schemeStack.{u, w} B S₀ h₀ (Over.mk (𝟙 (B.obj h₀)))).property ⟨N, hN, ⟨e⟩⟩
@@ -64,7 +66,7 @@ theorem isQuasiSeparatedOver_of_equivalenceOver_algebraicSpace {S₀ : Scheme.{u
       (structureMorphism.{u, w} B S₀ h₀ 𝒵).hom hrep
       N (yoneda.obj (Over.mk (𝟙 (B.obj h₀)))) hN
       (isAlgebraicSpace_yoneda B S₀ h₀ (Over.mk (𝟙 (B.obj h₀))))
-      e (PresheafOfCategories.sliceElementsEquivalenceOver _)).2
+      e (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver _)).2
       (Space.isQuasiSeparated_of_isQuasiSeparatedOver B S₀ h₀ hNqs _)
   refine (AlgebraicStacks.isQuasiSeparated_iff_isQuasiCompact_relativeDiagonal B S₀ h₀
     (structureMorphism.{u, w} B S₀ h₀ 𝒵) hrep).2 ?_
@@ -73,24 +75,24 @@ theorem isQuasiSeparatedOver_of_equivalenceOver_algebraicSpace {S₀ : Scheme.{u
 
 namespace AlgebraicStacks
 
-variable (S : Scheme.{u}) (hS : B.Contains S)
+variable (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The algebraic stack of a quasi-separated algebraic space is quasi-separated** in the absolute
 sense of Stacks 050D, part (8). Its view over `Spec ℤ` is represented by the view of the space
 there, the lower-shriek extension
 (`CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver`), which is quasi-separated
 over `Spec ℤ` by definition of absolute quasi-separatedness (Stacks 03BS). -/
-theorem isAbsolutelyQuasiSeparated_algebraicSpaceStack (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isAbsolutelyQuasiSeparated_algebraicSpaceStack (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hYqs : Space.IsAbsolutelyQuasiSeparated B S hS hZ Y) :
     AlgebraicStacks.IsAbsolutelyQuasiSeparated.{u, w} B S hS hZ
       (algebraicSpaceStack.{u, w} B S hS Y hY) := by
   let g : B.obj hS ⟶ B.obj hZ := ⟨terminal.from S⟩
   exact isQuasiSeparatedOver_of_equivalenceOver_algebraicSpace.{u, w} B hZ
-    (changeBaseAlgebraicStacks.{u, w, w} B S (⊤_ Scheme.{u}) hS hZ g
+    (changeBaseAlgebraicStacks.{u, w, w} B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g
       (algebraicSpaceStack.{u, w} B S hS Y hY))
-    (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ g Y hY) hYqs
-    (PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
+    (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ g Y hY) hYqs
+    (CategoryTheory.PresheafOfCategories.relocalizeElementsEquivalenceOver g Y)
 
 /-- **The finite presentation step of the proof of Stacks 0CQ8, along a conventional Noetherian
 approximation.** Let `Y` be an algebraic space with a Noetherian approximation `Y = lim Y_i`
@@ -142,16 +144,16 @@ private theorem HasChowCover.of_conventionalNoetherianApproximation
   -- the 2-fibre product `Y ×_{Y_i} 𝒳ᵢ` and its separatedness
   let P := twoFibreProductSquareAlgebraicStacks B S hS fᵢ
     (algebraicSpaceStackMap.{u, w} B S hS hY (hD i) (limit.π D i))
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _
-  let T : Bicategory.TwoCommSq fᵢ
+  let T : CategoryTheory.Bicategory.TwoCommSq fᵢ
       (algebraicSpaceStackMap.{u, w} B S hS hY (hD i) (limit.π D i)) :=
     { pt := 𝒳
       fst := e.hom ≫ P.fst
       snd := e.hom ≫ P.snd
       iso := Bicategory.associator _ _ _ ≪≫ Bicategory.whiskerLeftIso e.hom P.iso ≪≫
         (Bicategory.associator _ _ _).symm }
-  let a : Bicategory.TwoCommSq.PreHom T P :=
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom T P :=
     { hom := e.hom
       isoFst := Iso.refl _
       isoSnd := Iso.refl _
@@ -159,9 +161,9 @@ private theorem HasChowCover.of_conventionalNoetherianApproximation
         simp only [T, Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerLeftIso_hom, Iso.refl_hom,
           Bicategory.id_whiskerRight, Category.id_comp, Category.comp_id,
           Category.assoc, Iso.inv_hom_id, Bicategory.associator] }
-  have hT : Bicategory.IsTwoFibreProduct T :=
-    Bicategory.isTwoFibreProduct_of_section hP (a.ofSection e.inv e.counit) e.hom e.unit.symm
-  let d : Bicategory.TwoCommSq.PreHom P T := _root_.Quotient.out (hT.from P)
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_section hP (a.ofSection e.inv e.counit) e.hom e.unit.symm
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom P T := _root_.Quotient.out (hT.from P)
   have hd : Functor.IsEquivalence d.hom.hom.hom.toFunctor :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hP hT d
   have hPsep : IsSeparated B S hS P.snd :=
@@ -183,13 +185,13 @@ private theorem HasChowCover.of_conventionalNoetherianApproximation
   let t : D.obj (op i₀) ⟶ D.obj i := D.map (homOfLE h₀).op
   let Sq := twoFibreProductSquareAlgebraicStacks B S hS fᵢ
     (algebraicSpaceStackMap.{u, w} B S hS hY₀ (hD i) t)
-  have hSq : Bicategory.IsTwoFibreProduct Sq :=
+  have hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _
   have hSqsep : IsSeparated B S hS Sq.snd := hsep₀ i₀ le_rfl
   have hSqft : IsFiniteType B S hS Sq.snd :=
     isFiniteType_of_isFinitePresentation B S hS _
       (isFinitePresentation_baseChange B S hS fᵢ _ Sq.swap
-        (Bicategory.isTwoFibreProduct_swap hSq) hfᵢ)
+        (CategoryTheory.Bicategory.isTwoFibreProduct_swap hSq) hfᵢ)
   have h₀cover : HasChowCover.{u, w} B S hS hY₀ Sq.snd :=
     hN _ hY₀ (hDN (op i₀)) Sq.pt Sq.snd hSqsep hSqft
   -- pasting: `Y ×_{Y_i} 𝒳ᵢ = Y ×_{Y_{i₀}} (Y_{i₀} ×_{Y_i} 𝒳ᵢ)`
@@ -200,9 +202,9 @@ private theorem HasChowCover.of_conventionalNoetherianApproximation
     (congrArg (algebraicSpaceStackMap.{u, w} B S hS hY (hD i)) hπ).trans
       (algebraicSpaceStackMap_comp B S hS hY hY₀ (hD i) _ t)
   let Z := P.reindexSnd (eqToIso hcomp)
-  have hZ : Bicategory.IsTwoFibreProduct Z := Bicategory.isTwoFibreProduct_reindexSnd _ hP
+  have hZ : CategoryTheory.Bicategory.IsTwoFibreProduct Z := CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd _ hP
   exact HasChowCover.of_equivalence_twoFibreProduct B S hS hY hY₀ (limit.π D (op i₀)) Sq.snd
-    (Bicategory.innerSq hSq Z) (isTwoFibreProduct_innerSq B S hS hSq hZ) f e he h₀cover
+    (CategoryTheory.Bicategory.innerSq hSq Z) (isTwoFibreProduct_innerSq B S hS hSq hZ) f e he h₀cover
 
 /-- **Stack maps of mutually inverse morphisms of algebraic spaces compose to the identity.** -/
 private theorem algebraicSpaceStackMap_comp_eq_id
@@ -217,15 +219,15 @@ underlying categories**, the stack map of the inverse being an inverse on the no
 private theorem isEquivalence_homFunctor_algebraicSpaceStackMap_of_isIso
     {Y Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hY' : IsAlgebraicSpace B S hS Y') (t : Y ⟶ Y') [IsIso t] :
-    (CatFiberedInGroupoids.homFunctor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (algebraicSpaceStackMap.{u, w} B S hS hY hY' t).hom).IsEquivalence := by
   have h₁ := algebraicSpaceStackMap_comp_eq_id.{u, w} B S hS hY' hY (inv t) t (IsIso.inv_hom_id t)
   have h₂ := algebraicSpaceStackMap_comp_eq_id.{u, w} B S hS hY hY' t (inv t) (IsIso.hom_inv_id t)
-  exact (CategoryTheory.Equivalence.mk (CatFiberedInGroupoids.homFunctor
+  exact (CategoryTheory.Equivalence.mk (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (algebraicSpaceStackMap.{u, w} B S hS hY hY' t).hom)
-    (CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hY' hY (inv t)).hom)
-    (eqToIso (congrArg (fun m => CatFiberedInGroupoids.homFunctor m.hom) h₂).symm)
-    (eqToIso (congrArg (fun m => CatFiberedInGroupoids.homFunctor m.hom) h₁))).isEquivalence_functor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hY' hY (inv t)).hom)
+    (eqToIso (congrArg (fun m => CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom) h₂).symm)
+    (eqToIso (congrArg (fun m => CategoryTheory.CatFiberedInGroupoids.homFunctor m.hom) h₁))).isEquivalence_functor
 
 /-- **A Chow cover passes along an isomorphism of the target.** If `t : Y ⟶ Y'` is an
 isomorphism of algebraic spaces and `f ≫ t` has a Chow cover, so does `f`: compose the proper
@@ -263,25 +265,25 @@ satisfying the chapter's convention of Section 70.2
 and Stacks 0CPZ, under the convention, reduce to the Noetherian case, which is
 `AlgebraicGeometry.Stack.AlgebraicStacks.hasChowCover_of_isNoetherian`. -/
 theorem hasChowCover_overIntegers_of_statements
-    (h0CQ2 : ClosedImmersionIntoFinitePresentationStatement.{u, w} B (⊤_ Scheme.{u})
+    (h0CQ2 : ClosedImmersionIntoFinitePresentationStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal)
-    (h0CN4 : FinitePresentationStackDescendsStatement.{u, w} B (⊤_ Scheme.{u})
+    (h0CN4 : FinitePresentationStackDescendsStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
       B.contains_terminal)
-    (h0CPZ : SeparatedAtFiniteStageStatement.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal)
-    {Y : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u}
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Y)
-    (hYqc : Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Y)
-    (hYqs : Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal
+    (h0CPZ : SeparatedAtFiniteStageStatement.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+    {Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u}
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Y)
+    (hYqc : Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Y)
+    (hYqs : Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
       B.contains_terminal Y)
-    {𝒳 : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal}
-    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal Y hY)
-    (hsep : IsSeparated B (⊤_ Scheme.{u}) B.contains_terminal f)
-    (hft : IsFiniteType B (⊤_ Scheme.{u}) B.contains_terminal f) :
-    HasChowCover.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal hY f :=
-  HasChowCover.of_forall_isFinitePresentation B (⊤_ Scheme.{u}) B.contains_terminal h0CQ2
+    {𝒳 : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal}
+    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Y hY)
+    (hsep : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal f)
+    (hft : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal f) :
+    HasChowCover.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal hY f :=
+  HasChowCover.of_forall_isFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal h0CQ2
     (fun Y hY hYqc hYqs _ f hsep hfp => by
       obtain ⟨U, a, -, has, hae⟩ :=
-        (Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ Scheme.{u})
+        (Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ AlgebraicGeometry.Scheme.{u})
           B.contains_terminal _ hY).mp hYqc
       obtain ⟨A, hconv⟩ :=
         Space.hasConventionalNoetherianApproximation_of_etaleAtlas hY hYqc hYqs U a has hae
@@ -290,27 +292,27 @@ theorem hasChowCover_overIntegers_of_statements
       let := A.isDirected
       -- the limit of the system, identified with `Y`
       let eY : Y ≅ limit A.diagram := A.isLimit.conePointUniqueUpToIso (limit.isLimit A.diagram)
-      have hL : IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal (limit A.diagram) :=
-        isAlgebraicSpace_of_iso B (⊤_ Scheme.{u}) B.contains_terminal eY.symm hY
-      let Φ := algebraicSpaceStackMap.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal hY hL eY.hom
-      have hΦsep : IsSeparated B (⊤_ Scheme.{u}) B.contains_terminal Φ :=
-        (isSeparated_algebraicSpaceStackMap_iff.{u, w} B (⊤_ Scheme.{u}) B.contains_terminal hY
-          hL eY.hom).2 (Space.isSeparated_of_isIso B (⊤_ Scheme.{u}) B.contains_terminal eY.hom)
-      have hΦfp : IsFinitePresentation B (⊤_ Scheme.{u}) B.contains_terminal Φ :=
-        isFinitePresentation_of_isEquivalence_homFunctor B (⊤_ Scheme.{u}) B.contains_terminal Φ
-          (isEquivalence_homFunctor_algebraicSpaceStackMap_of_isIso.{u, w} B (⊤_ Scheme.{u})
+      have hL : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal (limit A.diagram) :=
+        isAlgebraicSpace_of_iso B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal eY.symm hY
+      let Φ := algebraicSpaceStackMap.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal hY hL eY.hom
+      have hΦsep : IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Φ :=
+        (isSeparated_algebraicSpaceStackMap_iff.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal hY
+          hL eY.hom).2 (Space.isSeparated_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal eY.hom)
+      have hΦfp : IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Φ :=
+        isFinitePresentation_of_isEquivalence_homFunctor B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Φ
+          (isEquivalence_homFunctor_algebraicSpaceStackMap_of_isIso.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u})
             B.contains_terminal hY hL eY.hom)
-      refine HasChowCover.of_comp_algebraicSpaceStackMap_of_isIso B (⊤_ Scheme.{u})
+      refine HasChowCover.of_comp_algebraicSpaceStackMap_of_isIso B (⊤_ AlgebraicGeometry.Scheme.{u})
         B.contains_terminal hY hL eY.hom f ?_
-      exact HasChowCover.of_conventionalNoetherianApproximation B (⊤_ Scheme.{u})
+      exact HasChowCover.of_conventionalNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u})
         B.contains_terminal h0CN4 h0CPZ
         (fun _ hY hYN _ f hsep hft => hasChowCover_of_isNoetherian hY hYN f hsep hft)
-        (fun _ hY hYqs => isAbsolutelyQuasiSeparated_algebraicSpaceStack B (⊤_ Scheme.{u})
+        (fun _ hY hYqs => isAbsolutelyQuasiSeparated_algebraicSpaceStack B (⊤_ AlgebraicGeometry.Scheme.{u})
           B.contains_terminal B.contains_terminal hY hYqs)
         A.diagram A.isAlgebraicSpace (fun g => A.isAffineHom_map g) A.isQuasiCompactSpace
         A.isAbsolutelyQuasiSeparated A.isNoetherian hconv hL (f ≫ Φ)
-        (isSeparated_comp B (⊤_ Scheme.{u}) B.contains_terminal f Φ hsep hΦsep)
-        (isFinitePresentation_comp B (⊤_ Scheme.{u}) B.contains_terminal f Φ hfp hΦfp))
+        (isSeparated_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal f Φ hsep hΦsep)
+        (isFinitePresentation_comp B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal f Φ hfp hΦfp))
     hY hYqc hYqs f hsep hft
 
 end AlgebraicStacks
@@ -318,3 +320,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

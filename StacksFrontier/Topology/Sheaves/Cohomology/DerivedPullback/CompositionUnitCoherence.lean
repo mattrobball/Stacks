@@ -110,7 +110,7 @@ at the object once.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackCompIsoCanonical
   derivedPullbackCompComparisonCanonical pullbackOnHomotopyCompIso)
@@ -147,7 +147,7 @@ The equation for `η` at `r(p(Z))` is obtained by cancelling the invertible `β_
 right and the invertible `F(r_a)` on the left, where `r_a` is the component of the commutation
 of `r` with the shift; what is left is the equation for `γ` on one side and, by naturality of
 `η` at `r_a` followed by the equation for `β`, the equation for `γ` again on the other. -/
-theorem commShift_of_isIso_comp (p : V ⥤ C) (r : C ⥤ H) [r.CommShift M] [(p ⋙ r).EssSurj]
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.commShift_of_isIso_comp (p : V ⥤ C) (r : C ⥤ H) [r.CommShift M] [(p ⋙ r).EssSurj]
     {F G : H ⥤ E} [F.CommShift M] [G.CommShift M] (η : F ⟶ G) {P : C ⥤ E} [P.CommShift M]
     (β : r ⋙ G ⟶ P) (γ : r ⋙ F ⟶ P)
     (hβc : NatTrans.CommShift β M) (hγc : NatTrans.CommShift γ M)
@@ -159,7 +159,7 @@ theorem commShift_of_isIso_comp (p : V ⥤ C) (r : C ⥤ H) [r.CommShift M] [(p 
   apply NatTrans.CommShift.of_core
   intro a
   constructor
-  refine NatTrans.ext_of_essSurj (p ⋙ r) fun Z ↦ ?_
+  refine Stacks.CategoryTheory.NatTrans.ext_of_essSurj (p ⋙ r) fun Z ↦ ?_
   have hβZ : IsIso (β.app (p.obj Z)) := hβ Z
   have hγ := NatTrans.shift_app_comm γ a (p.obj Z)
   have hβ' := NatTrans.shift_app_comm β a (p.obj Z)
@@ -187,14 +187,14 @@ variable {X Y W : RingedSpace.{u, u}} (f : X ⟶ Y) (g : Y ⟶ W)
 /-- **The K-flat complexes, localized, reach every object of `D(𝒪_W)`.**  Every object of the
 derived category is isomorphic to the image of a complex, by essential surjectivity of `Qh`,
 and that complex receives a quasi-isomorphism from a K-flat one, which `Qh` inverts. -/
-theorem essSurj_kFlat_comp_Qh (W : RingedSpace.{u, u}) :
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.essSurj_kFlat_comp_Qh (W : RingedSpace.{u, u}) :
     ((IsKFlat W).ι ⋙ DerivedCategory.Qh).EssSurj where
   mem_essImage Z := by
     obtain ⟨N, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := DerivedCategory.Qh) Z
     obtain ⟨K, hK, s, hs⟩ := hasResolutions_isKFlat W N
     have : IsIso (DerivedCategory.Qh.map s) :=
       Localization.inverts DerivedCategory.Qh
-        (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing W))
+        (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing W))
           (ComplexShape.up ℤ)) s hs
     exact ⟨⟨K, hK⟩, ⟨asIso (DerivedCategory.Qh.map s) ≪≫ e⟩⟩
 
@@ -206,7 +206,7 @@ The associators are what `derivedPullbackCompCounit` leaves implicit: the two br
 triple composite are definitionally equal functors but carry *different* commutations with the
 shift, so an instance for one is not an instance for the other, and
 `CategoryTheory.NatTrans.CommShift.associator` is the transformation that identifies them. -/
-abbrev derivedPullbackCompCounitComposite :
+abbrev _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompCounitComposite :
     DerivedCategory.Qh ⋙ (derivedPullback g ⋙ derivedPullback f) ⟶
       pullbackOnHomotopy (f ≫ g) :=
   (Functor.associator DerivedCategory.Qh (derivedPullback g) (derivedPullback f)).inv ≫
@@ -223,11 +223,11 @@ abbrev derivedPullbackCompCounitComposite :
 as the composite transformation above.  This is
 `DerivedPushforwardComposition.derivedPullbackCompIsoCanonical_hom_app_comp_comparison`; the
 associators contribute identities at every object. -/
-theorem comparison_comp_eq_compCounitComposite
-    (K : HomotopyCategory (SheafOfModules.{u} (structureSheafRing W)) (ComplexShape.up ℤ)) :
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.comparison_comp_eq_compCounitComposite
+    (K : HomotopyCategory (SheafOfModules.{u} (Stacks.structureSheafRing W)) (ComplexShape.up ℤ)) :
     (derivedPullbackCompComparisonCanonical f g).app (DerivedCategory.Qh.obj K) ≫
         (derivedPullbackComparison (f ≫ g)).app K =
-      (derivedPullbackCompCounitComposite f g).app K :=
+      (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompCounitComposite f g).app K :=
   (open Stacks.Cohomology.DerivedPushforwardComposition in
     derivedPullbackCompIsoCanonical_hom_app_comp_comparison f g K).trans (by simp)
 
@@ -238,19 +238,19 @@ It is characterised by `comparison_comp_eq_compCounitComposite`, whose two other
 with the shift; the comparison for `L(f ≫ g)^*` appearing there need not be monic, but it *is*
 invertible at every K-flat complex, and the K-flat complexes reach every object of `D(𝒪_W)`
 after localization.  That is the input of `commShift_of_isIso_comp`. -/
-instance commShift_derivedPullbackCompComparisonCanonical :
+instance _root_.Stacks.StacksDraft.UnitPullbackComposition.commShift_derivedPullbackCompComparisonCanonical :
     NatTrans.CommShift (derivedPullbackCompComparisonCanonical f g) ℤ := by
-  have := essSurj_kFlat_comp_Qh W
-  exact commShift_of_isIso_comp (IsKFlat W).ι DerivedCategory.Qh
+  have := Stacks.StacksDraft.UnitPullbackComposition.essSurj_kFlat_comp_Qh W
+  exact Stacks.StacksDraft.UnitPullbackComposition.commShift_of_isIso_comp (IsKFlat W).ι DerivedCategory.Qh
     (derivedPullbackCompComparisonCanonical f g) (derivedPullbackComparison (f ≫ g))
-    (derivedPullbackCompCounitComposite f g) inferInstance inferInstance
-    (comparison_comp_eq_compCounitComposite f g)
+    (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompCounitComposite f g) inferInstance inferInstance
+    (Stacks.StacksDraft.UnitPullbackComposition.comparison_comp_eq_compCounitComposite f g)
     fun Z => isIso_derivedPullbackComparison_app_of_isKFlat (f ≫ g) Z.obj Z.property
 
 /-- The composition isomorphism of [Stacks, Tag 0D5S] commutes with the shift. -/
-instance commShift_derivedPullbackCompIsoCanonical_hom :
+instance _root_.Stacks.StacksDraft.UnitPullbackComposition.commShift_derivedPullbackCompIsoCanonical_hom :
     NatTrans.CommShift (derivedPullbackCompIsoCanonical f g).hom ℤ :=
-  commShift_derivedPullbackCompComparisonCanonical f g
+  Stacks.StacksDraft.UnitPullbackComposition.commShift_derivedPullbackCompComparisonCanonical f g
 
 end CommShift
 
@@ -271,7 +271,7 @@ as soon as the transformation `τ` relating the two sides commutes with the shif
 `sW`, `sY` and `sX` present three objects as shifts of three others, `ug`, `uf` and `ugf` are
 maps out of the images of the unshifted ones, and `h` is the composition law between them.  The
 conclusion is the composition law for the three conjugated maps. -/
-theorem shiftIso_comp_of_comp (Fg : C₀ ⥤ C₁) (Ff : C₁ ⥤ C₂) (Fgf : C₀ ⥤ C₂)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.shiftIso_comp_of_comp (Fg : C₀ ⥤ C₁) (Ff : C₁ ⥤ C₂) (Fgf : C₀ ⥤ C₂)
     [Fg.CommShift ℤ] [Ff.CommShift ℤ] [Fgf.CommShift ℤ]
     (τ : Fg ⋙ Ff ⟶ Fgf) [NatTrans.CommShift τ ℤ] (n : ℤ)
     {w₀ w : C₀} {y₀ y : C₁} {x₀ x : C₂}
@@ -296,24 +296,24 @@ theorem shiftIso_comp_of_comp (Fg : C₀ ⥤ C₁) (Ff : C₁ ⥤ C₂) (Fgf : C
   simp only [← Functor.map_comp_assoc, Iso.hom_inv_id, Category.comp_id]
 
 /-- Cancelling a retraction in front of a composite. -/
-theorem pre_cancel {D : Type*} [Category* D] {o₀ o₁ T : D} (a : o₀ ⟶ o₁) (a' : o₁ ⟶ o₀)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.pre_cancel {D : Type*} [Category* D] {o₀ o₁ T : D} (a : o₀ ⟶ o₁) (a' : o₁ ⟶ o₀)
     (ha : a ≫ a' = 𝟙 o₀) (L : o₁ ⟶ T) (ν : o₀ ⟶ T) (hL : L = a' ≫ ν) : a ≫ L = ν := by
   rw [hL, ← Category.assoc, ha, Category.id_comp]
 
 /-- Rewriting the first factor of a composite. -/
-theorem rewrite_head {D : Type*} [Category* D] {o₁ o₂ T : D} {x y : o₁ ⟶ o₂} (hxy : x = y)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.rewrite_head {D : Type*} [Category* D] {o₁ o₂ T : D} {x y : o₁ ⟶ o₂} (hxy : x = y)
     (q : o₂ ⟶ T) (rhs : o₁ ⟶ T) (h : y ≫ q = rhs) : x ≫ q = rhs := by
   rwa [hxy]
 
 /-- Rewriting the *second* factor of a composite, leaving the first factor and the tail alone.
 `rewrite_head` with a morphism in front, bracketed so that a hypothesis already of the shape
 `a ≫ (x₁ ≫ x₂) ≫ q = rhs` matches `h` syntactically, with no conversion. -/
-theorem rewrite_mid {D : Type*} [Category* D] {o₀ o₁ o₂ T : D} (a : o₀ ⟶ o₁) {x y : o₁ ⟶ o₂}
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.rewrite_mid {D : Type*} [Category* D] {o₀ o₁ o₂ T : D} (a : o₀ ⟶ o₁) {x y : o₁ ⟶ o₂}
     (hxy : x = y) (q : o₂ ⟶ T) (rhs : o₀ ⟶ T) (h : a ≫ y ≫ q = rhs) : a ≫ x ≫ q = rhs := by
   rwa [hxy]
 
 /-- Reading a triangle `c₂ ≫ ν = m ≫ w` backwards through the invertible `c₂`. -/
-theorem inv_app_comp {C D : Type*} [Category* C] [Category* D] {K H : C ⥤ D} (c₂ : K ≅ H)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.inv_app_comp {C D : Type*} [Category* C] [Category* D] {K H : C ⥤ D} (c₂ : K ≅ H)
     (A : C) {ob T : D} (m : K.obj A ⟶ ob) (ν : H.obj A ⟶ T) (w : ob ≅ T)
     (h : c₂.hom.app A ≫ ν = m ≫ w.hom) : c₂.inv.app A ≫ m = ν ≫ w.inv := by
   have hm : m = c₂.hom.app A ≫ ν ≫ w.inv := by
@@ -321,12 +321,12 @@ theorem inv_app_comp {C D : Type*} [Category* C] [Category* D] {K H : C ⥤ D} (
   rw [hm, ← Category.assoc, Iso.inv_hom_id_app, Category.id_comp]
 
 /-- A functor carries `e.inv ≫ e.hom` to an identity. -/
-theorem map_inv_hom_id {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) {a b : C}
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.map_inv_hom_id {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) {a b : C}
     (e : a ≅ b) : F.map e.inv ≫ F.map e.hom = 𝟙 (F.obj b) := by
   rw [← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
 
 /-- Grafting a triangle onto the tail of a composite. -/
-theorem glue_tail {D : Type*} [Category* D] {o₀ o₁ o₂ o₃ T ob : D} (a : o₀ ⟶ o₁) (L : o₁ ⟶ o₂)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.glue_tail {D : Type*} [Category* D] {o₀ o₁ o₂ o₃ T ob : D} (a : o₀ ⟶ o₁) (L : o₁ ⟶ o₂)
     (ci : o₂ ⟶ o₃) (m : o₃ ⟶ ob) (ν : o₂ ⟶ T) (w : T ⟶ ob) (r : o₀ ⟶ T)
     (h₁ : a ≫ L ≫ ν = r) (h₂ : ci ≫ m = ν ≫ w) : a ≫ L ≫ ci ≫ m = r ≫ w := by
   rw [h₂, reassoc_of% h₁]
@@ -353,17 +353,17 @@ The degree-`p` comparison is the degree-`0` one conjugated by the commutation of
 pullback with the shift, so this is
 `derivedPullbackCompIsoCanonical_hom_app_singleUnit` together with
 `commShift_derivedPullbackCompIsoCanonical_hom`, assembled by `shiftIso_comp_of_comp`. -/
-theorem derivedPullbackCompIsoCanonical_hom_app_shiftedUnit (p : ℤ) :
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoCanonical_hom_app_shiftedUnit (p : ℤ) :
     (derivedPullbackCompIsoCanonical f g).hom.app (shiftedUnitObject W p) ≫
         (derivedPullbackShiftedUnitIso (f ≫ g) p).hom =
       (derivedPullback f).map (derivedPullbackShiftedUnitIso g p).hom ≫
         (derivedPullbackShiftedUnitIso f p).hom :=
-  shiftIso_comp_of_comp (derivedPullback g) (derivedPullback f) (derivedPullback (f ≫ g))
+  Stacks.StacksDraft.UnitPullbackComposition.shiftIso_comp_of_comp (derivedPullback g) (derivedPullback f) (derivedPullback (f ≫ g))
     (derivedPullbackCompIsoCanonical f g).hom (-p)
     (shiftedUnitShiftIso W p) (shiftedUnitShiftIso Y p) (shiftedUnitShiftIso X p)
     (derivedPullbackSingleUnitIso g).hom (derivedPullbackSingleUnitIso f).hom
     (derivedPullbackSingleUnitIso (f ≫ g)).hom
-    (derivedPullbackCompIsoCanonical_hom_app_singleUnit f g)
+    (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoCanonical_hom_app_singleUnit f g)
 
 end Coherence
 
@@ -382,7 +382,7 @@ variable {X X' Z Z' : RingedSpace.{u, u}}
   [(Opens.grothendieckTopology Z'.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- Transporting the comparison `Lh^*(𝒪[-p]) ≅ 𝒪[-p]` along an equality of the morphism `h`. -/
-theorem eqToIso_derivedPullback_hom_app_shiftedUnit (h h' : Z' ⟶ X) (e : h = h') (p : ℤ) :
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.eqToIso_derivedPullback_hom_app_shiftedUnit (h h' : Z' ⟶ X) (e : h = h') (p : ℤ) :
     (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) e)).hom.app
           (shiftedUnitObject X p) ≫ (derivedPullbackShiftedUnitIso h' p).hom =
       (derivedPullbackShiftedUnitIso h p).hom := by
@@ -393,7 +393,7 @@ omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The composition isomorphism for the two legs `i'` and `f`, followed by the transport along
 the square's commutativity, against the comparisons `Lh^*(𝒪[-p]) ≅ 𝒪[-p]`. -/
-theorem comp_eqToIso_shiftedUnit (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.comp_eqToIso_shiftedUnit (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
     (sq : gr ≫ i = i' ≫ f) (p : ℤ) :
     (derivedPullbackCompIsoCanonical i' f).hom.app (shiftedUnitObject X p) ≫
         (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) sq.symm)).hom.app
@@ -401,21 +401,21 @@ theorem comp_eqToIso_shiftedUnit (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (
       (derivedPullback i').map (derivedPullbackShiftedUnitIso f p).hom ≫
         (derivedPullbackShiftedUnitIso i' p).hom :=
   (congrArg (fun t => (derivedPullbackCompIsoCanonical i' f).hom.app (shiftedUnitObject X p) ≫ t)
-      (eqToIso_derivedPullback_hom_app_shiftedUnit (i' ≫ f) (gr ≫ i) sq.symm p)).trans
-    (derivedPullbackCompIsoCanonical_hom_app_shiftedUnit i' f p)
+      (Stacks.StacksDraft.UnitPullbackComposition.eqToIso_derivedPullback_hom_app_shiftedUnit (i' ≫ f) (gr ≫ i) sq.symm p)).trans
+    (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoCanonical_hom_app_shiftedUnit i' f p)
 
 omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `comp_eqToIso_shiftedUnit` with the two comparisons bracketed together, which is the shape
 `derivedPullbackCompIsoLeft_hom_app` meets. -/
-theorem comp_eqToIso_shiftedUnit_assoc (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.comp_eqToIso_shiftedUnit_assoc (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
     (sq : gr ≫ i = i' ≫ f) (p : ℤ) :
     ((derivedPullbackCompIsoCanonical i' f).hom.app (shiftedUnitObject X p) ≫
           (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) sq.symm)).hom.app
             (shiftedUnitObject X p)) ≫ (derivedPullbackShiftedUnitIso (gr ≫ i) p).hom =
       (derivedPullback i').map (derivedPullbackShiftedUnitIso f p).hom ≫
         (derivedPullbackShiftedUnitIso i' p).hom :=
-  (Category.assoc _ _ _).trans (comp_eqToIso_shiftedUnit f i i' gr sq p)
+  (Category.assoc _ _ _).trans (Stacks.StacksDraft.UnitPullbackComposition.comp_eqToIso_shiftedUnit f i i' gr sq p)
 
 omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
@@ -423,7 +423,7 @@ omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
 composition isomorphism for the two legs followed by the transport along the square's
 commutativity.  One unfolding step, performed at the level of isomorphisms, where no object
 occurs. -/
-theorem derivedPullbackCompIsoLeft_eq (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_eq (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
     (gr : Z' ⟶ Z) (sq : gr ≫ i = i' ≫ f) :
     Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft gr i' i f sq =
       derivedPullbackCompIsoCanonical i' f ≪≫
@@ -434,23 +434,23 @@ omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `derivedPullbackCompIsoLeft_eq` on the underlying transformations.  Splitting the composite
 here, where no object occurs, is what makes the next lemma affordable. -/
-theorem derivedPullbackCompIsoLeft_hom (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
     (gr : Z' ⟶ Z) (sq : gr ≫ i = i' ≫ f) :
     (Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft gr i' i f sq).hom =
       (derivedPullbackCompIsoCanonical i' f).hom ≫
         (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) sq.symm)).hom :=
-  congrArg Iso.hom (derivedPullbackCompIsoLeft_eq f i i' gr sq)
+  congrArg Iso.hom (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_eq f i i' gr sq)
 
 omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `derivedPullbackCompIsoLeft_hom` at an object. -/
-theorem derivedPullbackCompIsoLeft_hom_app (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom_app (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
     (gr : Z' ⟶ Z) (sq : gr ≫ i = i' ≫ f)
-    (A : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))) :
+    (A : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X))) :
     (Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft gr i' i f sq).hom.app A =
       (derivedPullbackCompIsoCanonical i' f).hom.app A ≫
         (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) sq.symm)).hom.app A :=
-  (congrArg (fun t => t.app A) (derivedPullbackCompIsoLeft_hom f i i' gr sq)).trans
+  (congrArg (fun t => t.app A) (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom f i i' gr sq)).trans
     (NatTrans.comp_app _ _ A)
 
 /-- **The square coherence, at an arbitrary object and for arbitrary comparisons.**  Given the
@@ -463,11 +463,11 @@ The object `A` and the five comparisons are variables, and the one unfolding of
 and the canonical comparisons into this statement is over the kernel's budget, which is why the
 square is assembled there out of steps each written at the concrete object.  See the
 implementation notes. -/
-theorem square_of_facts (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
-    (sq : gr ≫ i = i' ≫ f) (A : DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
-    {bf : DerivedCategory (SheafOfModules.{u} (structureSheafRing X'))}
-    {bi : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z))}
-    {t : DerivedCategory (SheafOfModules.{u} (structureSheafRing Z'))}
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.square_of_facts (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
+    (sq : gr ≫ i = i' ≫ f) (A : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X)))
+    {bf : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing X'))}
+    {bi : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Z))}
+    {t : DerivedCategory (SheafOfModules.{u} (Stacks.structureSheafRing Z'))}
     (νf : (derivedPullback f).obj A ≅ bf) (νi' : (derivedPullback i').obj bf ⟶ t)
     (νi : (derivedPullback i).obj A ⟶ bi) (νgr : (derivedPullback gr).obj bi ≅ t)
     (νa : (derivedPullback (gr ≫ i)).obj A ⟶ t)
@@ -480,33 +480,33 @@ theorem square_of_facts (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' �
         (Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft gr i' i f sq).hom.app A ≫
         (derivedPullbackCompIsoCanonical gr i).inv.app A ≫ (derivedPullback gr).map νi =
       νi' ≫ νgr.inv :=
-  glue_tail _ _ _ _ _ _ _
-    (pre_cancel _ _ (map_inv_hom_id (derivedPullback i') νf) _ _
-      (rewrite_head (derivedPullbackCompIsoLeft_hom_app f i i' gr sq A) νa _ hL))
-    (inv_app_comp _ A _ _ νgr h₂)
+  Stacks.StacksDraft.UnitPullbackComposition.glue_tail _ _ _ _ _ _ _
+    (Stacks.StacksDraft.UnitPullbackComposition.pre_cancel _ _ (Stacks.StacksDraft.UnitPullbackComposition.map_inv_hom_id (derivedPullback i') νf) _ _
+      (Stacks.StacksDraft.UnitPullbackComposition.rewrite_head (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom_app f i i' gr sq A) νa _ hL))
+    (Stacks.StacksDraft.UnitPullbackComposition.inv_app_comp _ A _ _ νgr h₂)
 
 /-- The composition isomorphism along the top and down the right of the square, read backwards
 against the comparisons `Lh^*(𝒪[-p]) ≅ 𝒪[-p]`. -/
-theorem derivedPullbackCompIsoCanonical_inv_app_shiftedUnit (i : Z ⟶ X) (gr : Z' ⟶ Z) (p : ℤ) :
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoCanonical_inv_app_shiftedUnit (i : Z ⟶ X) (gr : Z' ⟶ Z) (p : ℤ) :
     (derivedPullbackCompIsoCanonical gr i).inv.app (shiftedUnitObject X p) ≫
         (derivedPullback gr).map (derivedPullbackShiftedUnitIso i p).hom =
       (derivedPullbackShiftedUnitIso (gr ≫ i) p).hom ≫
         (derivedPullbackShiftedUnitIso gr p).inv :=
-  inv_app_comp _ (shiftedUnitObject X p) _ _ (derivedPullbackShiftedUnitIso gr p)
-    (derivedPullbackCompIsoCanonical_hom_app_shiftedUnit gr i p)
+  Stacks.StacksDraft.UnitPullbackComposition.inv_app_comp _ (shiftedUnitObject X p) _ _ (derivedPullbackShiftedUnitIso gr p)
+    (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoCanonical_hom_app_shiftedUnit gr i p)
 
 omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Z.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `comp_eqToIso_shiftedUnit_assoc` with the comparison for `f` cancelled off in front. -/
-theorem comp_eqToIso_shiftedUnit_cancel (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.comp_eqToIso_shiftedUnit_cancel (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
     (sq : gr ≫ i = i' ≫ f) (p : ℤ) :
     (derivedPullback i').map (derivedPullbackShiftedUnitIso f p).inv ≫
         (((derivedPullbackCompIsoCanonical i' f).hom.app (shiftedUnitObject X p) ≫
             (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) sq.symm)).hom.app
               (shiftedUnitObject X p)) ≫ (derivedPullbackShiftedUnitIso (gr ≫ i) p).hom) =
       (derivedPullbackShiftedUnitIso i' p).hom :=
-  pre_cancel _ _ (map_inv_hom_id (derivedPullback i') (derivedPullbackShiftedUnitIso f p)) _ _
-    (comp_eqToIso_shiftedUnit_assoc f i i' gr sq p)
+  Stacks.StacksDraft.UnitPullbackComposition.pre_cancel _ _ (Stacks.StacksDraft.UnitPullbackComposition.map_inv_hom_id (derivedPullback i') (derivedPullbackShiftedUnitIso f p)) _ _
+    (Stacks.StacksDraft.UnitPullbackComposition.comp_eqToIso_shiftedUnit_assoc f i i' gr sq p)
 
 /-- **The four comparisons `Lh^*(𝒪[-p]) ≅ 𝒪[-p]` agree across a commutative square of ringed
 spaces.**  The two routes `L(i')^*Lf^*(𝒪_X[-p]) ⟶ L(gr)^*(𝒪_Z[-p])` — one through the comparison
@@ -517,7 +517,7 @@ The composition isomorphism down the left is written here as `derivedPullbackCom
 gives it, rather than as `Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft`
 itself; `shiftedUnitIso_square_left` is the same statement in the latter spelling, which is the
 one [Stacks, Tag 0G79] consumes. -/
-theorem shiftedUnitIso_square (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.shiftedUnitIso_square (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
     (sq : gr ≫ i = i' ≫ f) (p : ℤ) :
     (derivedPullback i').map (derivedPullbackShiftedUnitIso f p).inv ≫
         ((derivedPullbackCompIsoCanonical i' f).hom.app (shiftedUnitObject X p) ≫
@@ -527,8 +527,8 @@ theorem shiftedUnitIso_square (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr 
         (derivedPullback gr).map (derivedPullbackShiftedUnitIso i p).hom =
       (derivedPullbackShiftedUnitIso i' p).hom ≫
         (derivedPullbackShiftedUnitIso gr p).inv :=
-  glue_tail _ _ _ _ _ _ _ (comp_eqToIso_shiftedUnit_cancel f i i' gr sq p)
-    (derivedPullbackCompIsoCanonical_inv_app_shiftedUnit i gr p)
+  Stacks.StacksDraft.UnitPullbackComposition.glue_tail _ _ _ _ _ _ _ (Stacks.StacksDraft.UnitPullbackComposition.comp_eqToIso_shiftedUnit_cancel f i i' gr sq p)
+    (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoCanonical_inv_app_shiftedUnit i gr p)
 
 /-! #### The same square with the composition isomorphism down the left folded back in
 
@@ -547,14 +547,14 @@ omit [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]
 the transformation-level `derivedPullbackCompIsoLeft_hom` rather than obtained by substituting
 the object into the object-variable form.  The remaining identification, between a composite of
 transformations evaluated at an object and the composite of their evaluations, is free. -/
-theorem derivedPullbackCompIsoLeft_hom_app_shiftedUnit (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom_app_shiftedUnit (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
     (gr : Z' ⟶ Z) (sq : gr ≫ i = i' ≫ f) (p : ℤ) :
     (Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft gr i' i f sq).hom.app
           (shiftedUnitObject X p) =
       (derivedPullbackCompIsoCanonical i' f).hom.app (shiftedUnitObject X p) ≫
         (eqToIso (congrArg (fun k : Z' ⟶ X => derivedPullback k) sq.symm)).hom.app
           (shiftedUnitObject X p) :=
-  NatTrans.congr_app (derivedPullbackCompIsoLeft_hom f i i' gr sq) (shiftedUnitObject X p)
+  NatTrans.congr_app (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom f i i' gr sq) (shiftedUnitObject X p)
 
 /-- **The four comparisons `Lh^*(𝒪[-p]) ≅ 𝒪[-p]` agree across a commutative square**, with the
 composition isomorphism down the left read as
@@ -564,7 +564,7 @@ This is `shiftedUnitIso_square` with the fold applied to its middle factor, and 
 hypothesis `hcompat` of
 `Stacks.Cohomology.SupportedComplexes.forgetSupport_pullbackSupportedClass_preimage_shiftedUnit`,
 [Stacks, Tag 0G79], which is therefore no longer a hypothesis there. -/
-theorem shiftedUnitIso_square_left (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
+theorem _root_.Stacks.StacksDraft.UnitPullbackComposition.shiftedUnitIso_square_left (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X') (gr : Z' ⟶ Z)
     (sq : gr ≫ i = i' ≫ f) (p : ℤ) :
     (derivedPullback i').map (derivedPullbackShiftedUnitIso f p).inv ≫
         (Stacks.Cohomology.DerivedBaseChange.derivedPullbackCompIsoLeft gr i' i f sq).hom.app
@@ -572,8 +572,8 @@ theorem shiftedUnitIso_square_left (f : X' ⟶ X) (i : Z ⟶ X) (i' : Z' ⟶ X')
         (derivedPullbackCompIsoCanonical gr i).inv.app (shiftedUnitObject X p) ≫
         (derivedPullback gr).map (derivedPullbackShiftedUnitIso i p).hom =
       (derivedPullbackShiftedUnitIso i' p).hom ≫ (derivedPullbackShiftedUnitIso gr p).inv :=
-  rewrite_mid _ (derivedPullbackCompIsoLeft_hom_app_shiftedUnit f i i' gr sq p) _ _
-    (shiftedUnitIso_square f i i' gr sq p)
+  Stacks.StacksDraft.UnitPullbackComposition.rewrite_mid _ (Stacks.StacksDraft.UnitPullbackComposition.derivedPullbackCompIsoLeft_hom_app_shiftedUnit f i i' gr sq p) _ _
+    (Stacks.StacksDraft.UnitPullbackComposition.shiftedUnitIso_square f i i' gr sq p)
 
 end Square
 

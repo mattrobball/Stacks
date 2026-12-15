@@ -40,10 +40,11 @@ pullback of `0 ⟶ 𝒦' ⟶ ℱ' ⟶ ℱ'/𝒦' ⟶ 0` stays exact, `ℱ'/𝒦'
 * [Stacks Project, Tag 08MQ](https://stacks.math.columbia.edu/tag/08MQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 
@@ -391,3 +392,4 @@ end FinitePresentation
 end Deformation.ToposThickening
 
 end
+end Stacks

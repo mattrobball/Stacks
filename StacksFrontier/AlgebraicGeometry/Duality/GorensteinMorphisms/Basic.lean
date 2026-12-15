@@ -26,17 +26,19 @@ when this holds at every point.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- A scheme morphism with locally Noetherian fibres is Gorenstein at `x` if it
 is flat at `x` and the local ring of the fibre over `f x` is Gorenstein. -/
 @[stacks 0C04 "part (1)"]
-public abbrev IsGorensteinAt {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) (x : X) : Prop :=
+public abbrev IsGorensteinAt {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) (x : X) : Prop :=
   letI := hf (f x)
   IsFlatAt f.toLRSHom.toShHom x ∧
     Dualizing.IsGorensteinLocalRing
@@ -45,8 +47,9 @@ public abbrev IsGorensteinAt {X Y : Scheme.{u}} (f : X ⟶ Y)
 /-- A scheme morphism with locally Noetherian fibres is Gorenstein when it is
 Gorenstein at every point of the source. -/
 @[stacks 0C04 "part (2)"]
-public abbrev IsGorenstein {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (hf : ∀ y : Y, IsLocallyNoetherian (f.fiber y)) : Prop :=
+public abbrev IsGorenstein {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (hf : ∀ y : Y, AlgebraicGeometry.IsLocallyNoetherian (f.fiber y)) : Prop :=
   ∀ x : X, IsGorensteinAt f hf x
 
 end AlgebraicGeometry.Scheme.Hom
+end Stacks

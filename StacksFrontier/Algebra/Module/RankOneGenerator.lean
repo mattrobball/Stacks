@@ -27,6 +27,7 @@ Four small facts about a free module `N` of rank one over a commutative ring `R`
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 variable {R : Type u} [CommRing R] {M : Type v} {N : Type w}
@@ -57,15 +58,15 @@ theorem exists_smul_eq_of_bijective_of_semilinear [AddCommGroup N] [Module R N]
   obtain ⟨y, hy⟩ := hα.2 (b 0)
   refine ⟨b.repr (β y) 0, fun m => ?_⟩
   set r := b.repr (α m) 0
-  have hm : m = τ r y := hα.1 (by rw [hτα, hy]; exact b.eq_repr_smul (α m))
-  rw [hm, hτβ, hτα, hy, b.eq_repr_smul (β y), smul_smul, smul_smul, mul_comm,
-    ← b.eq_repr_smul (β y)]
+  have hm : m = τ r y := hα.1 (by rw [hτα, hy]; exact (Stacks.Module.Basis.eq_repr_smul b (α m)))
+  rw [hm, hτβ, hτα, hy, (Stacks.Module.Basis.eq_repr_smul b (β y)), smul_smul, smul_smul, mul_comm,
+    ← (Stacks.Module.Basis.eq_repr_smul b (β y))]
 
 /-- If `t • y` is the basis element of a free module of rank one, then `t` times the coordinate of
 `y` is `1`. -/
 private theorem mul_repr_eq_one_of_smul_eq [AddCommGroup N] [Module R N]
     (b : Module.Basis (Fin 1) R N) (t : R) (y : N) (h : t • y = b 0) : t * b.repr y 0 = 1 := by
-  have hst : (t * b.repr y 0) • b 0 = b 0 := by rw [mul_smul, ← b.eq_repr_smul y, h]
+  have hst : (t * b.repr y 0) • b 0 = b 0 := by rw [mul_smul, ← (Stacks.Module.Basis.eq_repr_smul b y), h]
   simpa using congrArg (fun n => b.repr n 0) hst
 
 /-- **If `t • y` is a basis element of a free module of rank one, then `t` is a unit**, and `y` is
@@ -74,7 +75,7 @@ theorem Module.Basis.exists_unit_of_smul_eq [AddCommGroup N] [Module R N]
     (b : Module.Basis (Fin 1) R N) (t : R) (y : N) (h : t • y = b 0) :
     ∃ ε : Rˣ, y = ε • b 0 := by
   have hone := mul_repr_eq_one_of_smul_eq b t y h
-  exact ⟨⟨_, t, by rw [mul_comm]; exact hone, hone⟩, b.eq_repr_smul y⟩
+  exact ⟨⟨_, t, by rw [mul_comm]; exact hone, hone⟩, (eq_repr_smul b y)⟩
 
 /-- **Two maps compatible with an action of `R`, one of them bijective, into a free module of rank
 one take unit multiples of each other's values at a point detected by a linear map**: let
@@ -96,3 +97,4 @@ theorem exists_unit_smul_eq_of_bijective_of_semilinear {N₁ : Type*} [AddCommGr
   rw [Units.smul_def, ht, smul_smul]
   change α m₀ = (s * t) • α m₀
   rw [mul_comm, hone, one_smul]
+end Stacks

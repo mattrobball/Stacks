@@ -62,34 +62,34 @@ end PrimeChain
 finite chains of primes from `p` to `q` are bounded above, and any two maximal chains of primes
 from `p` to `q` have the same length. -/
 @[ega "0 16.1.4"]
-def IsCatenaryRing (R : Type u) [CommRing R] : Prop :=
+def _root_.Stacks.IsCatenaryRing (R : Type u) [CommRing R] : Prop :=
   ∀ p q : PrimeSpectrum R, p ≤ q →
-    (∃ n : ℕ, ∀ c : PrimeChain R p q, c.length ≤ n) ∧
-    (∀ c d : PrimeChain R p q, c.IsMaximal → d.IsMaximal → c.length = d.length)
+    (∃ n : ℕ, ∀ c : Stacks.PrimeChain R p q, c.length ≤ n) ∧
+    (∀ c d : Stacks.PrimeChain R p q, c.IsMaximal → d.IsMaximal → c.length = d.length)
 
 /-- A Noetherian ring `R` is *universally catenary* if every `R`-algebra of finite type, in the
 universe of `R`, is catenary. -/
 @[ega "IV 5.6.2"]
-def IsUniversallyCatenaryRing (R : Type u) [CommRing R] [IsNoetherianRing R] : Prop :=
-  ∀ (A : Type u) [CommRing A] [Algebra R A], Algebra.FiniteType R A → IsCatenaryRing A
+def _root_.Stacks.IsUniversallyCatenaryRing (R : Type u) [CommRing R] [IsNoetherianRing R] : Prop :=
+  ∀ (A : Type u) [CommRing A] [Algebra R A], Algebra.FiniteType R A → Stacks.IsCatenaryRing A
 
 /-! ## Transfer of chains along quotient maps -/
 
 /-- The catenary condition between a fixed pair of primes `a ≤ b`: the lengths of the chains from
 `a` to `b` are bounded, and the maximal chains from `a` to `b` have equal length. -/
-def LocalCatenary {R : Type u} [CommRing R] (a b : PrimeSpectrum R) : Prop :=
-  (∃ n : ℕ, ∀ c : PrimeChain R a b, c.length ≤ n) ∧
-    (∀ c d : PrimeChain R a b, c.IsMaximal → d.IsMaximal → c.length = d.length)
+def _root_.Stacks.LocalCatenary {R : Type u} [CommRing R] (a b : PrimeSpectrum R) : Prop :=
+  (∃ n : ℕ, ∀ c : Stacks.PrimeChain R a b, c.length ≤ n) ∧
+    (∀ c d : Stacks.PrimeChain R a b, c.IsMaximal → d.IsMaximal → c.length = d.length)
 
 /-- `IsCatenaryRing R` says exactly that `LocalCatenary a b` holds for every pair of primes
 `a ≤ b`. -/
-theorem isCatenaryRing_iff_localCatenary (R : Type u) [CommRing R] :
-    IsCatenaryRing R ↔ ∀ a b : PrimeSpectrum R, a ≤ b → LocalCatenary a b := by
+theorem _root_.Stacks.isCatenaryRing_iff_localCatenary (R : Type u) [CommRing R] :
+    Stacks.IsCatenaryRing R ↔ ∀ a b : PrimeSpectrum R, a ≤ b → Stacks.LocalCatenary a b := by
   rfl
 
 /-- For two primes `x, y` in `zeroLocus I`, covering in the subtype is equivalent to covering in
 `PrimeSpectrum R`. -/
-theorem covBy_subtype_zeroLocus_iff {R : Type u} [CommRing R] (I : Ideal R)
+theorem _root_.Stacks.covBy_subtype_zeroLocus_iff {R : Type u} [CommRing R] (I : Ideal R)
     (x y : ↥(PrimeSpectrum.zeroLocus (I : Set R))) :
     (x ⋖ y) ↔ ((x : PrimeSpectrum R) ⋖ (y : PrimeSpectrum R)) := by
   constructor
@@ -111,7 +111,7 @@ theorem covBy_subtype_zeroLocus_iff {R : Type u} [CommRing R] (I : Ideal R)
 
 /-- Lift an `LTSeries` on `PrimeSpectrum R`, all of whose terms lie in `zeroLocus I`,
 to an `LTSeries` on the subtype `↥(zeroLocus I)`. -/
-noncomputable def liftSeries {R : Type u} [CommRing R] (I : Ideal R)
+noncomputable def _root_.Stacks.liftSeries {R : Type u} [CommRing R] (I : Ideal R)
     (s : LTSeries (PrimeSpectrum R))
     (hmem : ∀ i, s.toFun i ∈ PrimeSpectrum.zeroLocus (I : Set R)) :
     LTSeries ↥(PrimeSpectrum.zeroLocus (I : Set R)) where
@@ -121,10 +121,10 @@ noncomputable def liftSeries {R : Type u} [CommRing R] (I : Ideal R)
 
 /-- A prime chain from `a` to `b` in `R`, where `I ≤ a`, as a prime chain between the
 corresponding primes of `R ⧸ I`. -/
-noncomputable def forwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+noncomputable def _root_.Stacks.forwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b)
-    (c : PrimeChain R a b) :
-    PrimeChain (R ⧸ I)
+    (c : Stacks.PrimeChain R a b) :
+    Stacks.PrimeChain (R ⧸ I)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨a, hIa⟩)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨b, le_trans hIa hab⟩) := by
   set e := Ideal.primeSpectrumQuotientOrderIsoZeroLocus I with he
@@ -134,19 +134,19 @@ noncomputable def forwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrim
     have hh : c.series.head ≤ c.series.toFun i := c.series.head_le i
     rw [c.head_eq] at hh
     exact le_trans hIa hh
-  refine ⟨(liftSeries I c.series hmem).map e.symm e.symm.strictMono, ?_, ?_⟩
+  refine ⟨(Stacks.liftSeries I c.series hmem).map e.symm e.symm.strictMono, ?_, ?_⟩
   · rw [LTSeries.head_map]; congr 1; apply Subtype.ext; exact c.head_eq
   · rw [LTSeries.last_map]; congr 1; apply Subtype.ext; exact c.last_eq
 
 /-- `forwardChain` preserves the length of a chain. -/
-theorem forwardChain_length {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+theorem _root_.Stacks.forwardChain_length {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b)
-    (c : PrimeChain R a b) :
-    (forwardChain I a b hIa hab c).length = c.length := rfl
+    (c : Stacks.PrimeChain R a b) :
+    (Stacks.forwardChain I a b hIa hab c).length = c.length := rfl
 
 /-- Every prime in a chain starting at `a ≥ I` lies in `zeroLocus I`. -/
-private theorem chain_mem_zeroLocus {R : Type u} [CommRing R] (I : Ideal R)
-    (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (c : PrimeChain R a b) (i : Fin (c.length + 1)) :
+private theorem _root_.Stacks.chain_mem_zeroLocus {R : Type u} [CommRing R] (I : Ideal R)
+    (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (c : Stacks.PrimeChain R a b) (i : Fin (c.length + 1)) :
     c.series.toFun i ∈ PrimeSpectrum.zeroLocus (I : Set R) := by
   rw [PrimeSpectrum.mem_zeroLocus]
   have hh : c.series.head ≤ c.series.toFun i := c.series.head_le i
@@ -154,28 +154,28 @@ private theorem chain_mem_zeroLocus {R : Type u} [CommRing R] (I : Ideal R)
   exact le_trans hIa hh
 
 /-- `forwardChain` sends maximal chains to maximal chains. -/
-theorem forwardChain_isMaximal {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+theorem _root_.Stacks.forwardChain_isMaximal {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b)
-    (c : PrimeChain R a b) (hc : c.IsMaximal) :
-    (forwardChain I a b hIa hab c).IsMaximal := by
+    (c : Stacks.PrimeChain R a b) (hc : c.IsMaximal) :
+    (Stacks.forwardChain I a b hIa hab c).IsMaximal := by
   intro i
   have key := hc i
   set e := Ideal.primeSpectrumQuotientOrderIsoZeroLocus I with he
-  rw [show (forwardChain I a b hIa hab c).series.toFun i.castSucc =
-      e.symm ⟨c.series.toFun i.castSucc, chain_mem_zeroLocus I a b hIa c _⟩ from rfl,
-      show (forwardChain I a b hIa hab c).series.toFun i.succ =
-      e.symm ⟨c.series.toFun i.succ, chain_mem_zeroLocus I a b hIa c _⟩ from rfl]
-  rw [apply_covBy_apply_iff e.symm, covBy_subtype_zeroLocus_iff]
+  rw [show (Stacks.forwardChain I a b hIa hab c).series.toFun i.castSucc =
+      e.symm ⟨c.series.toFun i.castSucc, Stacks.chain_mem_zeroLocus I a b hIa c _⟩ from rfl,
+      show (Stacks.forwardChain I a b hIa hab c).series.toFun i.succ =
+      e.symm ⟨c.series.toFun i.succ, Stacks.chain_mem_zeroLocus I a b hIa c _⟩ from rfl]
+  rw [apply_covBy_apply_iff e.symm, Stacks.covBy_subtype_zeroLocus_iff]
   exact key
 
 /-- A prime chain between the primes of `R ⧸ I` corresponding to `a` and `b`, as a prime chain
 from `a` to `b` in `R`. -/
-noncomputable def backwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+noncomputable def _root_.Stacks.backwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b)
-    (d : PrimeChain (R ⧸ I)
+    (d : Stacks.PrimeChain (R ⧸ I)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨a, hIa⟩)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨b, le_trans hIa hab⟩)) :
-    PrimeChain R a b := by
+    Stacks.PrimeChain R a b := by
   set e := Ideal.primeSpectrumQuotientOrderIsoZeroLocus I with he
   refine ⟨d.series.map (fun p => (e p : PrimeSpectrum R))
     ((Subtype.val_strictMono _).comp e.strictMono), ?_, ?_⟩
@@ -183,32 +183,32 @@ noncomputable def backwardChain {R : Type u} [CommRing R] (I : Ideal R) [I.IsPri
   · rw [LTSeries.last_map, d.last_eq, OrderIso.apply_symm_apply]
 
 /-- `backwardChain` preserves the length of a chain. -/
-theorem backwardChain_length {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+theorem _root_.Stacks.backwardChain_length {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b)
-    (d : PrimeChain (R ⧸ I)
+    (d : Stacks.PrimeChain (R ⧸ I)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨a, hIa⟩)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨b, le_trans hIa hab⟩)) :
-    (backwardChain I a b hIa hab d).length = d.length := rfl
+    (Stacks.backwardChain I a b hIa hab d).length = d.length := rfl
 
 /-- `backwardChain` sends maximal chains to maximal chains. -/
-theorem backwardChain_isMaximal {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+theorem _root_.Stacks.backwardChain_isMaximal {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b)
-    (d : PrimeChain (R ⧸ I)
+    (d : Stacks.PrimeChain (R ⧸ I)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨a, hIa⟩)
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨b, le_trans hIa hab⟩))
     (hd : d.IsMaximal) :
-    (backwardChain I a b hIa hab d).IsMaximal := by
+    (Stacks.backwardChain I a b hIa hab d).IsMaximal := by
   intro i
   have key := hd i
-  refine (covBy_subtype_zeroLocus_iff I _ _).mp ?_
+  refine (Stacks.covBy_subtype_zeroLocus_iff I _ _).mp ?_
   exact (apply_covBy_apply_iff (Ideal.primeSpectrumQuotientOrderIsoZeroLocus I)).mpr key
 
 /-- A length-preserving, maximality-preserving map of chains transfers `LocalCatenary` back along
 the map. -/
-private theorem localCatenary_of_chain_map {R S : Type u} [CommRing R] [CommRing S]
-    {a b : PrimeSpectrum R} {a' b' : PrimeSpectrum S} (φ : PrimeChain S a' b' → PrimeChain R a b)
+private theorem _root_.Stacks.localCatenary_of_chain_map {R S : Type u} [CommRing R] [CommRing S]
+    {a b : PrimeSpectrum R} {a' b' : PrimeSpectrum S} (φ : Stacks.PrimeChain S a' b' → Stacks.PrimeChain R a b)
     (hlen : ∀ c, (φ c).length = c.length) (hmax : ∀ c, c.IsMaximal → (φ c).IsMaximal) :
-    LocalCatenary a b → LocalCatenary a' b' := by
+    Stacks.LocalCatenary a b → Stacks.LocalCatenary a' b' := by
   rintro ⟨⟨n, hn⟩, heq⟩
   refine ⟨⟨n, fun c => ?_⟩, fun c d hc hd => ?_⟩
   · rw [← hlen]; exact hn _
@@ -217,40 +217,40 @@ private theorem localCatenary_of_chain_map {R S : Type u} [CommRing R] [CommRing
 /-- Let `I` be a prime ideal of `R` and `a ≤ b` primes of `R` with `I ≤ a`. The catenary condition
 between `a` and `b` in `R` is equivalent to the catenary condition between the corresponding primes
 of `R ⧸ I`. -/
-theorem localCatenary_quotient_iff {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
+theorem _root_.Stacks.localCatenary_quotient_iff {R : Type u} [CommRing R] (I : Ideal R) [I.IsPrime]
     (a b : PrimeSpectrum R) (hIa : I ≤ a.asIdeal) (hab : a ≤ b) :
-    LocalCatenary a b ↔
-      LocalCatenary
+    Stacks.LocalCatenary a b ↔
+      Stacks.LocalCatenary
         ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨a, hIa⟩)
         ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus I).symm ⟨b, le_trans hIa hab⟩) := by
-  exact ⟨localCatenary_of_chain_map (backwardChain I a b hIa hab)
-      (backwardChain_length I a b hIa hab) (backwardChain_isMaximal I a b hIa hab),
-    localCatenary_of_chain_map (forwardChain I a b hIa hab) (forwardChain_length I a b hIa hab)
-      (forwardChain_isMaximal I a b hIa hab)⟩
+  exact ⟨Stacks.localCatenary_of_chain_map (Stacks.backwardChain I a b hIa hab)
+      (Stacks.backwardChain_length I a b hIa hab) (Stacks.backwardChain_isMaximal I a b hIa hab),
+    Stacks.localCatenary_of_chain_map (Stacks.forwardChain I a b hIa hab) (Stacks.forwardChain_length I a b hIa hab)
+      (Stacks.forwardChain_isMaximal I a b hIa hab)⟩
 
 /-! ## Quotients by minimal primes -/
 
 /-- A Noetherian ring `R` is catenary if and only if `R ⧸ p` is catenary for every minimal prime
 `p` of `R`. -/
 @[stacks 0AUP "(1)", ega "0 16.1.4" "special case"]
-theorem isCatenaryRing_iff_quotient_minimalPrimes
+theorem _root_.Stacks.isCatenaryRing_iff_quotient_minimalPrimes
     (R : Type u) [CommRing R] [IsNoetherianRing R] :
-    IsCatenaryRing R ↔
+    Stacks.IsCatenaryRing R ↔
       ∀ p : Ideal R, (hp : p ∈ minimalPrimes R) →
         haveI : p.IsPrime := hp.1.1
-        IsCatenaryRing (R ⧸ p) := by
-  rw [isCatenaryRing_iff_localCatenary]
+        Stacks.IsCatenaryRing (R ⧸ p) := by
+  rw [Stacks.isCatenaryRing_iff_localCatenary]
   constructor
   · intro hR p hp
     have : p.IsPrime := hp.left.left
-    rw [isCatenaryRing_iff_localCatenary]
+    rw [Stacks.isCatenaryRing_iff_localCatenary]
     intro qa qb hqab
     set e := Ideal.primeSpectrumQuotientOrderIsoZeroLocus p with he
     have ha : p ≤ ((e qa : PrimeSpectrum R)).asIdeal := (e qa).property
     have hb : p ≤ ((e qb : PrimeSpectrum R)).asIdeal := (e qb).property
     have hab : (e qa : PrimeSpectrum R) ≤ (e qb : PrimeSpectrum R) :=
       Subtype.coe_le_coe.mpr (e.monotone hqab)
-    have key := (localCatenary_quotient_iff p (e qa) (e qb) ha hab).mp (hR _ _ hab)
+    have key := (Stacks.localCatenary_quotient_iff p (e qa) (e qb) ha hab).mp (hR _ _ hab)
     have eqa : (⟨(e qa : PrimeSpectrum R), ha⟩ : ↥(PrimeSpectrum.zeroLocus (p : Set R))) = e qa :=
       Subtype.ext rfl
     have eqb : (⟨(e qb : PrimeSpectrum R), hb⟩ : ↥(PrimeSpectrum.zeroLocus (p : Set R))) = e qb :=
@@ -259,20 +259,20 @@ theorem isCatenaryRing_iff_quotient_minimalPrimes
   · intro hQ a b hab
     obtain ⟨p, hp, hpa⟩ := Ideal.exists_minimalPrimes_le (J := a.asIdeal) bot_le
     have : p.IsPrime := hp.left.left
-    rw [localCatenary_quotient_iff p a b hpa hab]
+    rw [Stacks.localCatenary_quotient_iff p a b hpa hab]
     exact hQ p hp _ _
       ((Ideal.primeSpectrumQuotientOrderIsoZeroLocus p).symm.monotone (Subtype.mk_le_mk.mpr hab))
 
 /-- A Noetherian ring `R` is universally catenary if and only if `R ⧸ p` is universally catenary
 for every minimal prime `p` of `R`. -/
 @[stacks 0AUP "(2)", ega "IV 5.6.3"]
-theorem isUniversallyCatenaryRing_iff_quotient_minimalPrimes
+theorem _root_.Stacks.isUniversallyCatenaryRing_iff_quotient_minimalPrimes
     (R : Type u) [CommRing R] [IsNoetherianRing R] :
-    IsUniversallyCatenaryRing R ↔
+    Stacks.IsUniversallyCatenaryRing R ↔
       ∀ p : Ideal R, (hp : p ∈ minimalPrimes R) →
         haveI : p.IsPrime := hp.1.1
         haveI : IsNoetherianRing (R ⧸ p) := inferInstance
-        IsUniversallyCatenaryRing (R ⧸ p) := by
+        Stacks.IsUniversallyCatenaryRing (R ⧸ p) := by
   constructor
   · intro hR p hp
     have : p.IsPrime := hp.left.left
@@ -288,7 +288,7 @@ theorem isUniversallyCatenaryRing_iff_quotient_minimalPrimes
   · intro hQ A _ _ hA
     have : Algebra.FiniteType R A := hA
     have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing R A
-    rw [isCatenaryRing_iff_quotient_minimalPrimes A]
+    rw [Stacks.isCatenaryRing_iff_quotient_minimalPrimes A]
     intro q hq
     have : q.IsPrime := hq.left.left
     obtain ⟨p₀, hp₀, hp₀q⟩ :=
@@ -310,14 +310,14 @@ theorem isUniversallyCatenaryRing_iff_quotient_minimalPrimes
 
 /-! ## Localization -/
 
-private theorem image_ssubset_of_injective {α β : Type*} {f : α → β}
+private theorem _root_.Stacks.image_ssubset_of_injective {α β : Type*} {f : α → β}
     (hf : Function.Injective f) {s t : Set α} (h : s ⊂ t) : f '' s ⊂ f '' t := by
   rw [Set.ssubset_iff_subset_ne] at h ⊢
   exact ⟨Set.image_mono h.left, fun he => h.right ((Set.image_eq_image hf).mp he)⟩
 
 /-- Membership-aware transport of a `List.IsChain` along a relation implication
 that is only known to hold between list members. -/
-private theorem isChain_imp_mem {α : Type*} {Rr Ss : α → α → Prop} :
+private theorem _root_.Stacks.isChain_imp_mem {α : Type*} {Rr Ss : α → α → Prop} :
     ∀ {l : List α}, List.IsChain Rr l →
       (∀ a ∈ l, ∀ b ∈ l, Rr a b → Ss a b) → List.IsChain Ss l := by
   intro l
@@ -335,11 +335,11 @@ private theorem isChain_imp_mem {α : Type*} {Rr Ss : α → α → Prop} :
       exact ih htail fun a ha b hb hab => H a (by simp [ha]) b (by simp [hb]) hab
 
 /-- Catenarity is a topological property: it transfers across a homeomorphism. -/
-theorem isCatenary_of_homeomorph
+theorem _root_.Stacks.isCatenary_of_homeomorph
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : X ≃ₜ Y) (hX : IrreducibleClosedsCodim.IsCatenarySpace X) :
-    IrreducibleClosedsCodim.IsCatenarySpace Y := by
-  rw [IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain] at hX ⊢
+    (e : X ≃ₜ Y) (hX : Stacks.IrreducibleClosedsCodim.IsCatenarySpace X) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace Y := by
+  rw [Stacks.IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain] at hX ⊢
   intro T T' hT hTc hT' hT'c hTT'
   have himg : ∀ S : Set Y, IsIrreducible S → IsClosed S →
       IsIrreducible (e.symm '' S) ∧ IsClosed (e.symm '' S) := fun S hS hSc =>
@@ -347,12 +347,12 @@ theorem isCatenary_of_homeomorph
   obtain ⟨n, hle, hmax⟩ := hX (e.symm '' T) (e.symm '' T') (himg T hT hTc).1 (himg T hT hTc).2
     (himg T' hT' hT'c).1 (himg T' hT' hT'c).2 (Set.image_mono hTT')
   set f : Set Y → Set X := fun S => e.symm '' S with hf
-  have chainX : ∀ c : List (Set Y), TopologicalSpace.IsIrreducibleChain T T' c →
-      TopologicalSpace.IsIrreducibleChain (e.symm '' T) (e.symm '' T') (c.map f) := by
+  have chainX : ∀ c : List (Set Y), Stacks.TopologicalSpace.IsIrreducibleChain T T' c →
+      Stacks.TopologicalSpace.IsIrreducibleChain (e.symm '' T) (e.symm '' T') (c.map f) := by
     rintro c ⟨hchain, hmem, hhead, hlast⟩
     refine ⟨?_, ?_, ?_, ?_⟩
     · rw [List.isChain_map]
-      exact hchain.imp fun a b hab => image_ssubset_of_injective e.symm.injective hab
+      exact hchain.imp fun a b hab => Stacks.image_ssubset_of_injective e.symm.injective hab
     · intro S hS
       rw [List.mem_map] at hS
       obtain ⟨W, hW, rfl⟩ := hS
@@ -361,16 +361,16 @@ theorem isCatenary_of_homeomorph
     · rw [List.getLast?_map, hlast]; rfl
   refine ⟨n, fun c hc => ?_, fun c hc hcmax => ?_⟩
   · have := hle _ (chainX c hc); rwa [List.length_map] at this
-  · have hmaxX : TopologicalSpace.IsIrreducibleChain.IsMaximal (c.map f) := by
+  · have hmaxX : Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal (c.map f) := by
       have hcmax' := hcmax
-      unfold TopologicalSpace.IsIrreducibleChain.IsMaximal at hcmax' ⊢
+      unfold Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal at hcmax' ⊢
       rw [List.isChain_map]
       refine hcmax'.imp fun A B hAB => ?_
       rintro ⟨S, hSi, hSc, hAS, hSB⟩
       refine hAB ⟨e '' S, hSi.image e e.continuous.continuousOn, (e.isClosed_image).mpr hSc, ?_, ?_⟩
-      · have h := image_ssubset_of_injective e.injective hAS
+      · have h := Stacks.image_ssubset_of_injective e.injective hAS
         simpa [hf, Set.image_image] using h
-      · have h := image_ssubset_of_injective e.injective hSB
+      · have h := Stacks.image_ssubset_of_injective e.injective hSB
         simpa [hf, Set.image_image] using h
     have := hmax _ (chainX c hc) hmaxX; rwa [List.length_map] at this
 
@@ -381,53 +381,53 @@ open Topology
 variable {X : Type*} [TopologicalSpace X] {Y : Set X}
 
 /-- The "up" transport of a subset of `Y` to `X`: closure of its image. -/
-def up (C : Set ↥Y) : Set X := closure ((Subtype.val : ↥Y → X) '' C)
+def _root_.Stacks.CatenaryTransport.up (C : Set ↥Y) : Set X := closure ((Subtype.val : ↥Y → X) '' C)
 
 /-- `up C` is a closed subset of `X`. -/
-lemma isClosed_up (C : Set ↥Y) : IsClosed (up C) := isClosed_closure
+lemma _root_.Stacks.CatenaryTransport.isClosed_up (C : Set ↥Y) : IsClosed (Stacks.CatenaryTransport.up C) := isClosed_closure
 
 /-- The `up` transport of an irreducible subset of `Y` is irreducible in `X`. -/
-lemma isIrreducible_up {C : Set ↥Y} (hC : IsIrreducible C) : IsIrreducible (up C) :=
+lemma _root_.Stacks.CatenaryTransport.isIrreducible_up {C : Set ↥Y} (hC : IsIrreducible C) : IsIrreducible (Stacks.CatenaryTransport.up C) :=
   (hC.image _ (by fun_prop)).closure
 
 /-- For a closed `C ⊆ Y`, `C = val⁻¹ (up C)`. -/
-lemma preimage_up_of_isClosed {C : Set ↥Y} (hC : IsClosed C) :
-    (Subtype.val : ↥Y → X) ⁻¹' up C = C := by
-  rw [up, ← IsInducing.subtypeVal.closure_eq_preimage_closure_image C, hC.closure_eq]
+lemma _root_.Stacks.CatenaryTransport.preimage_up_of_isClosed {C : Set ↥Y} (hC : IsClosed C) :
+    (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up C = C := by
+  rw [Stacks.CatenaryTransport.up, ← IsInducing.subtypeVal.closure_eq_preimage_closure_image C, hC.closure_eq]
 
 /-- `up` is monotone for inclusion. -/
-lemma up_mono {C D : Set ↥Y} (h : C ⊆ D) : up C ⊆ up D :=
+lemma _root_.Stacks.CatenaryTransport.up_mono {C D : Set ↥Y} (h : C ⊆ D) : Stacks.CatenaryTransport.up C ⊆ Stacks.CatenaryTransport.up D :=
   closure_mono (Set.image_mono h)
 
 /-- Strict monotonicity of `up` on closed sets. -/
-lemma up_strictMono {C D : Set ↥Y} (hCcl : IsClosed C) (hDcl : IsClosed D)
-    (h : C ⊂ D) : up C ⊂ up D := by
-  refine ⟨up_mono h.subset, ?_⟩
+lemma _root_.Stacks.CatenaryTransport.up_strictMono {C D : Set ↥Y} (hCcl : IsClosed C) (hDcl : IsClosed D)
+    (h : C ⊂ D) : Stacks.CatenaryTransport.up C ⊂ Stacks.CatenaryTransport.up D := by
+  refine ⟨Stacks.CatenaryTransport.up_mono h.subset, ?_⟩
   intro hcontra
   apply h.not_subset
-  have : (Subtype.val : ↥Y → X) ⁻¹' up D ⊆ (Subtype.val : ↥Y → X) ⁻¹' up C :=
+  have : (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up D ⊆ (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up C :=
     Set.preimage_mono hcontra
-  rw [preimage_up_of_isClosed hCcl, preimage_up_of_isClosed hDcl] at this
+  rw [Stacks.CatenaryTransport.preimage_up_of_isClosed hCcl, Stacks.CatenaryTransport.preimage_up_of_isClosed hDcl] at this
   exact this
 
 /-- The generic point of `up C` lies in `Y` when `Y` is stable under generalization. -/
-lemma exists_genericPoint_up_mem [QuasiSober X]
+lemma _root_.Stacks.CatenaryTransport.exists_genericPoint_up_mem [QuasiSober X]
     (hY : StableUnderGeneralization Y) {C : Set ↥Y} (hC : IsIrreducible C) :
-    ∃ ξ, ξ ∈ Y ∧ IsGenericPoint ξ (up C) := by
-  obtain ⟨ξ, hξ⟩ := QuasiSober.sober (isIrreducible_up hC) (isClosed_up C)
+    ∃ ξ, ξ ∈ Y ∧ IsGenericPoint ξ (Stacks.CatenaryTransport.up C) := by
+  obtain ⟨ξ, hξ⟩ := QuasiSober.sober (Stacks.CatenaryTransport.isIrreducible_up hC) (Stacks.CatenaryTransport.isClosed_up C)
   refine ⟨ξ, ?_, hξ⟩
   obtain ⟨c, hc⟩ := hC.nonempty
-  have hmem : (c : X) ∈ up C := subset_closure (Set.mem_image_of_mem _ hc)
+  have hmem : (c : X) ∈ Stacks.CatenaryTransport.up C := subset_closure (Set.mem_image_of_mem _ hc)
   rw [← hξ, ← specializes_iff_mem_closure] at hmem
   exact hY hmem c.property
 
 /-- Given an irreducible closed `S` in `X` whose generic point `ξ` lies in `Y`, the preimage
 `val⁻¹ S` is irreducible closed in `Y` with generic point `⟨ξ⟩` and `up (val⁻¹ S) = S`. -/
-lemma down_of_genericPoint_mem {S : Set X} (hScl : IsClosed S) {ξ : X} (hξY : ξ ∈ Y)
+lemma _root_.Stacks.CatenaryTransport.down_of_genericPoint_mem {S : Set X} (hScl : IsClosed S) {ξ : X} (hξY : ξ ∈ Y)
     (hgen : IsGenericPoint ξ S) :
     IsIrreducible ((Subtype.val : ↥Y → X) ⁻¹' S) ∧ IsClosed ((Subtype.val : ↥Y → X) ⁻¹' S)
       ∧ IsGenericPoint (⟨ξ, hξY⟩ : ↥Y) ((Subtype.val : ↥Y → X) ⁻¹' S)
-      ∧ up ((Subtype.val : ↥Y → X) ⁻¹' S) = S := by
+      ∧ Stacks.CatenaryTransport.up ((Subtype.val : ↥Y → X) ⁻¹' S) = S := by
   set p : ↥Y := ⟨ξ, hξY⟩ with hp
   have hgp : IsGenericPoint p ((Subtype.val : ↥Y → X) ⁻¹' S) := by
     unfold IsGenericPoint
@@ -437,133 +437,133 @@ lemma down_of_genericPoint_mem {S : Set X} (hScl : IsClosed S) {ξ : X} (hξY : 
   refine ⟨?_, hScl.preimage_val, hgp, ?_⟩
   · rw [← hgp]; exact isIrreducible_singleton.closure
   · apply subset_antisymm
-    · rw [up]; rw [hScl.closure_subset_iff]
+    · rw [Stacks.CatenaryTransport.up]; rw [hScl.closure_subset_iff]
       rintro x ⟨y, hy, rfl⟩; exact hy
-    · rw [up]; nth_rewrite 1 [← hgen]
+    · rw [Stacks.CatenaryTransport.up]; nth_rewrite 1 [← hgen]
       apply closure_minimal _ isClosed_closure
       rw [Set.singleton_subset_iff]
       exact subset_closure ⟨p, hgen.mem, rfl⟩
 
 /-- Transport of an irreducible chain `c` in `Y` to the mapped chain `c.map up` in `X`. -/
-lemma isChain_map_up {c : List (Set ↥Y)} (hcl : ∀ C ∈ c, IsClosed C)
+lemma _root_.Stacks.CatenaryTransport.isChain_map_up {c : List (Set ↥Y)} (hcl : ∀ C ∈ c, IsClosed C)
     (hch : List.IsChain (fun A B => A ⊂ B) c) :
-    List.IsChain (fun A B => A ⊂ B) (c.map up) := by
+    List.IsChain (fun A B => A ⊂ B) (c.map Stacks.CatenaryTransport.up) := by
   induction hch with
   | nil => exact List.IsChain.nil
   | singleton a => exact List.isChain_singleton _
   | @cons_cons a b l hab hbl ih =>
       simp only [List.map_cons]
       apply List.IsChain.cons_cons
-      · exact up_strictMono (hcl a (by simp)) (hcl b (by simp)) hab
+      · exact Stacks.CatenaryTransport.up_strictMono (hcl a (by simp)) (hcl b (by simp)) hab
       · exact ih (fun C hC => hcl C (by simp [hC]))
 
 /-- Reflection of "no refinement between consecutive sets" from `Y` to `X`. -/
-lemma no_refine_up [QuasiSober X] (hY : StableUnderGeneralization Y)
+lemma _root_.Stacks.CatenaryTransport.no_refine_up [QuasiSober X] (hY : StableUnderGeneralization Y)
     {A B : Set ↥Y} (hAirr : IsIrreducible A) (hAcl : IsClosed A) (hBcl : IsClosed B)
     (hmax : ¬∃ S : Set ↥Y, IsIrreducible S ∧ IsClosed S ∧ A ⊂ S ∧ S ⊂ B) :
-    ¬∃ S : Set X, IsIrreducible S ∧ IsClosed S ∧ up A ⊂ S ∧ S ⊂ up B := by
+    ¬∃ S : Set X, IsIrreducible S ∧ IsClosed S ∧ Stacks.CatenaryTransport.up A ⊂ S ∧ S ⊂ Stacks.CatenaryTransport.up B := by
   rintro ⟨S, hSirr, hScl, hAS, hSB⟩
   apply hmax
-  obtain ⟨η, hηY, hηgen⟩ := exists_genericPoint_up_mem hY hAirr
-  have hηupA : η ∈ up A := hηgen.mem
+  obtain ⟨η, hηY, hηgen⟩ := Stacks.CatenaryTransport.exists_genericPoint_up_mem hY hAirr
+  have hηupA : η ∈ Stacks.CatenaryTransport.up A := hηgen.mem
   have hηS : η ∈ S := hAS.subset hηupA
   obtain ⟨ξ, hξgen⟩ := QuasiSober.sober hSirr hScl
   have hspec : ξ ⤳ η := by rw [specializes_iff_mem_closure, hξgen]; exact hηS
   have hξY : ξ ∈ Y := hY hspec hηY
-  obtain ⟨hSYirr, hSYcl, hSYgen, hupSY⟩ := down_of_genericPoint_mem hScl hξY hξgen
-  have hpreA : (Subtype.val : ↥Y → X) ⁻¹' up A = A := preimage_up_of_isClosed hAcl
-  have hpreB : (Subtype.val : ↥Y → X) ⁻¹' up B = B := preimage_up_of_isClosed hBcl
+  obtain ⟨hSYirr, hSYcl, hSYgen, hupSY⟩ := Stacks.CatenaryTransport.down_of_genericPoint_mem hScl hξY hξgen
+  have hpreA : (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up A = A := Stacks.CatenaryTransport.preimage_up_of_isClosed hAcl
+  have hpreB : (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up B = B := Stacks.CatenaryTransport.preimage_up_of_isClosed hBcl
   refine ⟨(Subtype.val : ↥Y → X) ⁻¹' S, hSYirr, hSYcl, ?_, ?_⟩
   · rw [← hpreA]
     refine ⟨Set.preimage_mono hAS.subset, ?_⟩
     intro hc
-    have heq : (Subtype.val : ↥Y → X) ⁻¹' up A = (Subtype.val : ↥Y → X) ⁻¹' S :=
+    have heq : (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up A = (Subtype.val : ↥Y → X) ⁻¹' S :=
       Set.Subset.antisymm (Set.preimage_mono hAS.subset) hc
     apply hAS.ne
-    calc up A = up ((Subtype.val : ↥Y → X) ⁻¹' up A) := by rw [hpreA]
-      _ = up ((Subtype.val : ↥Y → X) ⁻¹' S) := by rw [heq]
+    calc Stacks.CatenaryTransport.up A = Stacks.CatenaryTransport.up ((Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up A) := by rw [hpreA]
+      _ = Stacks.CatenaryTransport.up ((Subtype.val : ↥Y → X) ⁻¹' S) := by rw [heq]
       _ = S := hupSY
   · rw [← hpreB]
     refine ⟨Set.preimage_mono hSB.subset, ?_⟩
     intro hc
-    have heq : (Subtype.val : ↥Y → X) ⁻¹' S = (Subtype.val : ↥Y → X) ⁻¹' up B :=
+    have heq : (Subtype.val : ↥Y → X) ⁻¹' S = (Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up B :=
       Set.Subset.antisymm (Set.preimage_mono hSB.subset) hc
     apply hSB.ne
-    calc S = up ((Subtype.val : ↥Y → X) ⁻¹' S) := hupSY.symm
-      _ = up ((Subtype.val : ↥Y → X) ⁻¹' up B) := by rw [heq]
-      _ = up B := by rw [hpreB]
+    calc S = Stacks.CatenaryTransport.up ((Subtype.val : ↥Y → X) ⁻¹' S) := hupSY.symm
+      _ = Stacks.CatenaryTransport.up ((Subtype.val : ↥Y → X) ⁻¹' Stacks.CatenaryTransport.up B) := by rw [heq]
+      _ = Stacks.CatenaryTransport.up B := by rw [hpreB]
 
 /-- Transport of maximality of a chain from `Y` to `X`. -/
-lemma maximal_map_up [QuasiSober X] (hY : StableUnderGeneralization Y)
+lemma _root_.Stacks.CatenaryTransport.maximal_map_up [QuasiSober X] (hY : StableUnderGeneralization Y)
     {c : List (Set ↥Y)} (hirrcl : ∀ C ∈ c, IsIrreducible C ∧ IsClosed C)
-    (hmax : TopologicalSpace.IsIrreducibleChain.IsMaximal c) :
-    TopologicalSpace.IsIrreducibleChain.IsMaximal (c.map up) := by
-  unfold TopologicalSpace.IsIrreducibleChain.IsMaximal at *
+    (hmax : Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal c) :
+    Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal (c.map Stacks.CatenaryTransport.up) := by
+  unfold Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal at *
   induction hmax with
   | nil => exact List.IsChain.nil
   | singleton a => exact List.isChain_singleton _
   | @cons_cons a b l hab hbl ih =>
       simp only [List.map_cons]
       apply List.IsChain.cons_cons
-      · exact no_refine_up hY (hirrcl a (by simp)).left (hirrcl a (by simp)).right
+      · exact Stacks.CatenaryTransport.no_refine_up hY (hirrcl a (by simp)).left (hirrcl a (by simp)).right
           (hirrcl b (by simp)).right hab
       · exact ih (fun C hC => hirrcl C (by simp [hC]))
 
 /-- A generization-stable subset of a quasi-sober catenary space is catenary. -/
-theorem isCatenary_of_stableUnderGeneralization
+theorem _root_.Stacks.CatenaryTransport.isCatenary_of_stableUnderGeneralization
     {X : Type*} [TopologicalSpace X] [QuasiSober X] (Y : Set X)
     (hY : StableUnderGeneralization Y)
-    (hX : IrreducibleClosedsCodim.IsCatenarySpace X) :
-    IrreducibleClosedsCodim.IsCatenarySpace (↥Y) := by
-  rw [IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain] at hX ⊢
+    (hX : Stacks.IrreducibleClosedsCodim.IsCatenarySpace X) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace (↥Y) := by
+  rw [Stacks.IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain] at hX ⊢
   intro T T' hTirr hTcl hT'irr hT'cl hTT'
   obtain ⟨n, hbound, hmaxlen⟩ :=
-    hX (up T) (up T') (isIrreducible_up hTirr) (isClosed_up T)
-      (isIrreducible_up hT'irr) (isClosed_up T') (up_mono hTT')
-  have hmap : ∀ c, TopologicalSpace.IsIrreducibleChain T T' c →
-      TopologicalSpace.IsIrreducibleChain (up T) (up T') (c.map up) := by
+    hX (Stacks.CatenaryTransport.up T) (Stacks.CatenaryTransport.up T') (Stacks.CatenaryTransport.isIrreducible_up hTirr) (Stacks.CatenaryTransport.isClosed_up T)
+      (Stacks.CatenaryTransport.isIrreducible_up hT'irr) (Stacks.CatenaryTransport.isClosed_up T') (Stacks.CatenaryTransport.up_mono hTT')
+  have hmap : ∀ c, Stacks.TopologicalSpace.IsIrreducibleChain T T' c →
+      Stacks.TopologicalSpace.IsIrreducibleChain (Stacks.CatenaryTransport.up T) (Stacks.CatenaryTransport.up T') (c.map Stacks.CatenaryTransport.up) := by
     rintro c ⟨hchain, hirrcl, hhead, hlast⟩
-    refine ⟨isChain_map_up (fun C hC => (hirrcl C hC).right) hchain, ?_, ?_, ?_⟩
+    refine ⟨Stacks.CatenaryTransport.isChain_map_up (fun C hC => (hirrcl C hC).right) hchain, ?_, ?_, ?_⟩
     · intro Sset hS
       rw [List.mem_map] at hS
       obtain ⟨A, hA, rfl⟩ := hS
-      exact ⟨isIrreducible_up (hirrcl A hA).left, isClosed_up A⟩
+      exact ⟨Stacks.CatenaryTransport.isIrreducible_up (hirrcl A hA).left, Stacks.CatenaryTransport.isClosed_up A⟩
     · rw [List.head?_map, hhead]; rfl
     · rw [List.getLast?_map, hlast]; rfl
   refine ⟨n, fun c hc => ?_, fun c hc hcmax => ?_⟩
   · simpa using hbound _ (hmap c hc)
-  · simpa using hmaxlen _ (hmap c hc) (maximal_map_up hY hc.2.1 hcmax)
+  · simpa using hmaxlen _ (hmap c hc) (Stacks.CatenaryTransport.maximal_map_up hY hc.2.1 hcmax)
 
 /-- Let `Y` be stable under generalization and let `S ⊇ T` be irreducible closed, where `T` meets
 `Y`. Then the preimage of `S` in `Y` is irreducible and closed, and `up` recovers `S` from it. -/
-lemma preimage_of_subset [QuasiSober X] (hY : StableUnderGeneralization Y) {T S : Set X}
+lemma _root_.Stacks.CatenaryTransport.preimage_of_subset [QuasiSober X] (hY : StableUnderGeneralization Y) {T S : Set X}
     {y : X} (hyY : y ∈ Y) (hyT : y ∈ T) (hSirr : IsIrreducible S) (hScl : IsClosed S)
     (hTS : T ⊆ S) :
     IsIrreducible ((Subtype.val : ↥Y → X) ⁻¹' S) ∧ IsClosed ((Subtype.val : ↥Y → X) ⁻¹' S)
-      ∧ up ((Subtype.val : ↥Y → X) ⁻¹' S) = S := by
+      ∧ Stacks.CatenaryTransport.up ((Subtype.val : ↥Y → X) ⁻¹' S) = S := by
   obtain ⟨ξ, hξ⟩ := QuasiSober.sober hSirr hScl
   have hξy : ξ ⤳ y := by rw [specializes_iff_mem_closure, hξ]; exact hTS hyT
-  obtain ⟨h1, h2, -, h4⟩ := down_of_genericPoint_mem hScl (hY hξy hyY) hξ
+  obtain ⟨h1, h2, -, h4⟩ := Stacks.CatenaryTransport.down_of_genericPoint_mem hScl (hY hξy hyY) hξ
   exact ⟨h1, h2, h4⟩
 
 /-- Let `Y` be a generization-stable catenary subset of a quasi-sober space `X`, and `T ⊆ T'`
 irreducible closed subsets of `X` with `T` meeting `Y`. Then the chains of irreducible closed
 subsets from `T` to `T'` have bounded length and the maximal ones have a common length. -/
-theorem exists_isIrreducibleChain_of_mem [QuasiSober X] (hY : StableUnderGeneralization Y)
-    (hYc : IrreducibleClosedsCodim.IsCatenarySpace ↥Y) {T T' : Set X} (hTirr : IsIrreducible T)
+theorem _root_.Stacks.CatenaryTransport.exists_isIrreducibleChain_of_mem [QuasiSober X] (hY : StableUnderGeneralization Y)
+    (hYc : Stacks.IrreducibleClosedsCodim.IsCatenarySpace ↥Y) {T T' : Set X} (hTirr : IsIrreducible T)
     (hTcl : IsClosed T) (hT'irr : IsIrreducible T') (hT'cl : IsClosed T') (hTT' : T ⊆ T')
     {y : X} (hyY : y ∈ Y) (hyT : y ∈ T) :
     ∃ n : ℕ,
-      (∀ c : List (Set X), TopologicalSpace.IsIrreducibleChain T T' c → c.length ≤ n + 1) ∧
-      (∀ c : List (Set X), TopologicalSpace.IsIrreducibleChain T T' c →
-        TopologicalSpace.IsIrreducibleChain.IsMaximal c → c.length = n + 1) := by
+      (∀ c : List (Set X), Stacks.TopologicalSpace.IsIrreducibleChain T T' c → c.length ≤ n + 1) ∧
+      (∀ c : List (Set X), Stacks.TopologicalSpace.IsIrreducibleChain T T' c →
+        Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal c → c.length = n + 1) := by
   set f : Set X → Set ↥Y := fun S => (Subtype.val : ↥Y → X) ⁻¹' S with hf
-  have key := fun {S : Set X} => preimage_of_subset hY hyY hyT (S := S)
+  have key := fun {S : Set X} => Stacks.CatenaryTransport.preimage_of_subset hY hyY hyT (S := S)
   obtain ⟨hTYi, hTYc, -⟩ := key hTirr hTcl subset_rfl
   obtain ⟨hT'Yi, hT'Yc, -⟩ := key hT'irr hT'cl hTT'
-  rw [IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain] at hYc
+  rw [Stacks.IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain] at hYc
   obtain ⟨n, hb, hm⟩ := hYc (f T) (f T') hTYi hTYc hT'Yi hT'Yc (Set.preimage_mono hTT')
-  have hmem : ∀ c : List (Set X), TopologicalSpace.IsIrreducibleChain T T' c →
+  have hmem : ∀ c : List (Set X), Stacks.TopologicalSpace.IsIrreducibleChain T T' c →
       ∀ S ∈ c, IsIrreducible S ∧ IsClosed S ∧ T ⊆ S := by
     rintro (_ | ⟨a, l⟩) ⟨hch, hirr, hhead, -⟩ S hS
     · simp at hS
@@ -572,12 +572,12 @@ theorem exists_isIrreducibleChain_of_mem [QuasiSober X] (hY : StableUnderGeneral
       rcases List.mem_cons.1 hS with rfl | hS
       · exact subset_rfl
       · exact (List.pairwise_cons.1 hch.pairwise).1 S hS |>.subset
-  have hchain : ∀ c : List (Set X), (hc : TopologicalSpace.IsIrreducibleChain T T' c) →
-      TopologicalSpace.IsIrreducibleChain (f T) (f T') (c.map f) := by
+  have hchain : ∀ c : List (Set X), (hc : Stacks.TopologicalSpace.IsIrreducibleChain T T' c) →
+      Stacks.TopologicalSpace.IsIrreducibleChain (f T) (f T') (c.map f) := by
     intro c hc
     refine ⟨?_, ?_, by rw [List.head?_map, hc.2.2.1]; rfl, by rw [List.getLast?_map, hc.2.2.2]; rfl⟩
     · rw [List.isChain_map]
-      refine isChain_imp_mem hc.1 fun A hA B hB hAB => ⟨Set.preimage_mono hAB.subset, fun hBA => ?_⟩
+      refine Stacks.isChain_imp_mem hc.1 fun A hA B hB hAB => ⟨Set.preimage_mono hAB.subset, fun hBA => ?_⟩
       obtain ⟨hAi, hAc, hTA⟩ := hmem c hc A hA
       obtain ⟨hBi, hBc, hTB⟩ := hmem c hc B hB
       refine hAB.ne ?_
@@ -589,63 +589,63 @@ theorem exists_isIrreducibleChain_of_mem [QuasiSober X] (hY : StableUnderGeneral
       exact ⟨(key hAi hAc hTA).1, (key hAi hAc hTA).2.1⟩
   refine ⟨n, fun c hc => ?_, fun c hc hcmax => ?_⟩
   · simpa using hb _ (hchain c hc)
-  · suffices hmax : TopologicalSpace.IsIrreducibleChain.IsMaximal (c.map f) by
+  · suffices hmax : Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal (c.map f) by
       simpa using hm _ (hchain c hc) hmax
-    unfold TopologicalSpace.IsIrreducibleChain.IsMaximal at hcmax ⊢
+    unfold Stacks.TopologicalSpace.IsIrreducibleChain.IsMaximal at hcmax ⊢
     rw [List.isChain_map]
-    refine isChain_imp_mem hcmax fun A hA B hB hAB => ?_
+    refine Stacks.isChain_imp_mem hcmax fun A hA B hB hAB => ?_
     rintro ⟨S, hSi, hSc, hAS, hSB⟩
     obtain ⟨hAi, hAc, hTA⟩ := hmem c hc A hA
     obtain ⟨hBi, hBc, hTB⟩ := hmem c hc B hB
-    refine hAB ⟨up S, isIrreducible_up hSi, isClosed_up S, ?_, ?_⟩
-    · simpa [hf, (key hAi hAc hTA).2.2] using up_strictMono (key hAi hAc hTA).2.1 hSc hAS
-    · simpa [hf, (key hBi hBc hTB).2.2] using up_strictMono hSc (key hBi hBc hTB).2.1 hSB
+    refine hAB ⟨Stacks.CatenaryTransport.up S, Stacks.CatenaryTransport.isIrreducible_up hSi, Stacks.CatenaryTransport.isClosed_up S, ?_, ?_⟩
+    · simpa [hf, (key hAi hAc hTA).2.2] using Stacks.CatenaryTransport.up_strictMono (key hAi hAc hTA).2.1 hSc hAS
+    · simpa [hf, (key hBi hBc hTB).2.2] using Stacks.CatenaryTransport.up_strictMono hSc (key hBi hBc hTB).2.1 hSB
 
 end CatenaryTransport
 
 /-- The primes disjoint from a submonoid `S` form a generization-stable subset of `Spec R`. -/
-theorem stableUnderGeneralization_primesDisjointFrom (R : Type u) [CommRing R] (S : Submonoid R) :
+theorem _root_.Stacks.stableUnderGeneralization_primesDisjointFrom (R : Type u) [CommRing R] (S : Submonoid R) :
     StableUnderGeneralization {p : PrimeSpectrum R | Disjoint (S : Set R) p.asIdeal} :=
   fun _ _ hxy hx => Set.disjoint_left.2 fun _ haS hay =>
     Set.disjoint_left.1 hx haS ((PrimeSpectrum.le_iff_specializes _ _).2 hxy hay)
 
 /-- If `Spec R` is catenary, so is the subspace of primes disjoint from `S`
 (a generization-stable subspace of `Spec R`). -/
-theorem isCatenary_primesDisjointFrom
+theorem _root_.Stacks.isCatenary_primesDisjointFrom
     (R : Type u) [CommRing R] (S : Submonoid R)
-    (h : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R)) :
-    IrreducibleClosedsCodim.IsCatenarySpace
+    (h : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R)) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace
       (↥{p : PrimeSpectrum R | Disjoint (S : Set R) p.asIdeal}) :=
-  CatenaryTransport.isCatenary_of_stableUnderGeneralization _
-    (stableUnderGeneralization_primesDisjointFrom R S) h
+  Stacks.CatenaryTransport.isCatenary_of_stableUnderGeneralization _
+    (Stacks.stableUnderGeneralization_primesDisjointFrom R S) h
 
 /-- A localization of a catenary ring is catenary. -/
 @[stacks 00NJ "first part, stated for catenarity of the spectrum", ega "0 16.1.4",
   ega "IV 5.1.5" "special case", ega "IV 5.6.3"]
-theorem localization_isCatenary
+theorem _root_.Stacks.localization_isCatenary
     (R : Type u) [CommRing R] (S : Submonoid R)
     (A : Type u) [CommRing A] [Algebra R A] [IsLocalization S A]
-    (h : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R)) :
-    IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum A) := by
+    (h : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R)) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum A) := by
   have e : PrimeSpectrum A ≃ₜ ↥{p : PrimeSpectrum R | Disjoint (S : Set R) p.asIdeal} :=
     (PrimeSpectrum.localization_comap_isEmbedding A S).toHomeomorph.trans
       (Homeomorph.setCongr (PrimeSpectrum.localization_comap_range A S))
-  exact isCatenary_of_homeomorph e.symm (isCatenary_primesDisjointFrom R S h)
+  exact Stacks.isCatenary_of_homeomorph e.symm (Stacks.isCatenary_primesDisjointFrom R S h)
 
 /-- For a localization `A = S⁻¹R`, catenarity of `Spec A` is catenarity of the subspace of
 primes of `R` disjoint from `S`. -/
-theorem isCatenary_primesDisjointFrom_of_isLocalization
+theorem _root_.Stacks.isCatenary_primesDisjointFrom_of_isLocalization
     (R : Type u) [CommRing R] (S : Submonoid R)
     (A : Type u) [CommRing A] [Algebra R A] [IsLocalization S A]
-    (h : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum A)) :
-    IrreducibleClosedsCodim.IsCatenarySpace
+    (h : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum A)) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace
       (↥{p : PrimeSpectrum R | Disjoint (S : Set R) p.asIdeal}) :=
-  isCatenary_of_homeomorph ((PrimeSpectrum.localization_comap_isEmbedding A S).toHomeomorph.trans
+  Stacks.isCatenary_of_homeomorph ((PrimeSpectrum.localization_comap_isEmbedding A S).toHomeomorph.trans
     (Homeomorph.setCongr (PrimeSpectrum.localization_comap_range A S))) h
 
 /-- A finite-type algebra over a localization is itself a localization of a
 finite-type algebra over the base ring. -/
-theorem exists_finiteType_localization_of_finiteType_over_localization
+theorem _root_.Stacks.exists_finiteType_localization_of_finiteType_over_localization
     (R : Type u) [CommRing R] (S : Submonoid R)
     (A : Type u) [CommRing A] [Algebra R A] [IsLocalization S A]
     (C : Type u) [CommRing C] [Algebra A C] [Algebra R C] [IsScalarTower R A C]
@@ -706,46 +706,46 @@ theorem exists_finiteType_localization_of_finiteType_over_localization
 /-- A localization of a Noetherian universally catenary ring is universally catenary. -/
 @[stacks 00NJ "second part", ega "IV 10.7.2" "more general", ega "IV 5.6.3",
   ega "IV 7.8.2" "partial"]
-theorem localization_isUniversallyCatenary
+theorem _root_.Stacks.localization_isUniversallyCatenary
     (R : Type u) [CommRing R] [IsNoetherianRing R] (S : Submonoid R)
     (A : Type u) [CommRing A] [Algebra R A] [IsLocalization S A]
-    (h : IsUniversallyCatenary R) :
-    IsUniversallyCatenary A := by
+    (h : Stacks.IsUniversallyCatenary R) :
+    Stacks.IsUniversallyCatenary A := by
   intro C _ _ hC
   let : Algebra R C := ((algebraMap A C).comp (algebraMap R A)).toAlgebra
   have : IsScalarTower R A C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   obtain ⟨B, T, hBft, hBloc⟩ :=
-    exists_finiteType_localization_of_finiteType_over_localization R S A C hC
-  have hBcat : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum (↥B)) := h (↥B) hBft
-  exact localization_isCatenary (↥B) T C hBcat
+    Stacks.exists_finiteType_localization_of_finiteType_over_localization R S A C hC
+  have hBcat : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum (↥B)) := h (↥B) hBft
+  exact Stacks.localization_isCatenary (↥B) T C hBcat
 
 /-- A finite-type algebra over a universally catenary ring, in an arbitrary universe, has catenary
 spectrum. -/
-theorem IsUniversallyCatenary.isCatenarySpace {R : Type u} [CommRing R]
-    (h : IsUniversallyCatenary R) (C : Type*) [CommRing C] [Algebra R C]
+theorem _root_.Stacks.IsUniversallyCatenary.isCatenarySpace {R : Type u} [CommRing R]
+    (h : Stacks.IsUniversallyCatenary R) (C : Type*) [CommRing C] [Algebra R C]
     (hC : Algebra.FiniteType R C) :
-    IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C) := by
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C) := by
   let : Small.{u} C := Algebra.FiniteType.small (R := R)
   have hcat := h (Shrink.{u} C)
     (Algebra.FiniteType.of_surjective (Shrink.algEquiv R C).symm.toAlgHom
       (Shrink.algEquiv R C).symm.surjective)
-  exact isCatenary_of_homeomorph
+  exact Stacks.isCatenary_of_homeomorph
     (PrimeSpectrum.homeomorphOfRingEquiv (Shrink.ringEquiv C)) hcat
 
 /-- For `R : Type u` and any universe `v`, `R` is universally catenary if and only if every
 finite-type `R`-algebra in `Type (max u v)` has catenary spectrum. -/
-theorem isUniversallyCatenary_iff_forall_max.{v} {R : Type u} [CommRing R] :
-    IsUniversallyCatenary R ↔
+theorem _root_.Stacks.isUniversallyCatenary_iff_forall_max.{v} {R : Type u} [CommRing R] :
+    Stacks.IsUniversallyCatenary R ↔
       ∀ (C : Type (max u v)) [CommRing C] [Algebra R C], Algebra.FiniteType R C →
-        IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C) := by
+        Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C) := by
   refine ⟨fun h C _ _ hC => h.isCatenarySpace C hC, fun h C _ _ hC => ?_⟩
   have hcat := h (ULift.{v} C) (hC.equiv (ULift.algEquiv (R := R)).symm)
-  exact isCatenary_of_homeomorph
+  exact Stacks.isCatenary_of_homeomorph
     (PrimeSpectrum.homeomorphOfRingEquiv (ULift.ringEquiv : ULift.{v} C ≃+* C)) hcat
 
 /-- A finite-type algebra over a universally catenary ring is universally catenary. -/
-theorem IsUniversallyCatenary.trans {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
-    [Algebra.FiniteType A B] (h : IsUniversallyCatenary A) : IsUniversallyCatenary B := by
+theorem _root_.Stacks.IsUniversallyCatenary.trans {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+    [Algebra.FiniteType A B] (h : Stacks.IsUniversallyCatenary A) : Stacks.IsUniversallyCatenary B := by
   intro C _ _ hC
   let : Algebra A C := ((algebraMap B C).comp (algebraMap A B)).toAlgebra
   have : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -760,38 +760,38 @@ open Order TopologicalSpace
 /-- A *saturated* chain of primes: a `RelSeries` for the covering relation `⋖` on
 `PrimeSpectrum A`. -/
 @[ega "0 14.3.1" "Prime spectra"]
-abbrev CovChain (A : Type*) [CommRing A] :=
+abbrev _root_.Stacks.CovChain (A : Type*) [CommRing A] :=
   RelSeries {(a, b) : PrimeSpectrum A × PrimeSpectrum A | a ⋖ b}
 
 /-- A ring `A` is *catenary* if for every pair of primes `p ≤ q` the lengths of the chains of
 primes (`LTSeries`) from `p` to `q` are bounded, and all saturated chains (`CovChain`) from `p` to
 `q` have the same length. -/
 @[ega "0 16.1.4"]
-def IsCatenaryRingSaturated (A : Type*) [CommRing A] : Prop :=
+def _root_.Stacks.IsCatenaryRingSaturated (A : Type*) [CommRing A] : Prop :=
   ∀ p q : PrimeSpectrum A, p ≤ q →
     (∃ N : ℕ, ∀ l : LTSeries (PrimeSpectrum A),
         l.head = p → l.last = q → l.length ≤ N) ∧
-    (∀ s t : CovChain A,
+    (∀ s t : Stacks.CovChain A,
         s.head = p → s.last = q → t.head = p → t.last = q → s.length = t.length)
 
 /-- A map `δ : X → ℤ` on a topological space `X` is a *dimension function* if `δ y < δ x` whenever
 `x ⤳ y` and `x ≠ y`, and `δ x = δ y + 1` for every immediate specialization `x ⤳ y`. -/
 @[sga "6 X 1.6"]
-def IsDimensionFunctionProp {X : Type*} [TopologicalSpace X] (δ : X → ℤ) : Prop :=
+def _root_.Stacks.IsDimensionFunctionProp {X : Type*} [TopologicalSpace X] (δ : X → ℤ) : Prop :=
   (∀ x y : X, x ⤳ y → x ≠ y → δ y < δ x) ∧
-  (∀ x y : X, TopologicalSpace.IsImmediateSpecialization x y → δ x = δ y + 1)
+  (∀ x y : X, Stacks.TopologicalSpace.IsImmediateSpecialization x y → δ x = δ y + 1)
 
 /-- The Krull dimension `dim(A ⧸ p)`, as the natural number `coheight p` in `PrimeSpectrum A`. -/
-noncomputable def dimQuotient {A : Type*} [CommRing A] (p : PrimeSpectrum A) : ℕ :=
+noncomputable def _root_.Stacks.dimQuotient {A : Type*} [CommRing A] (p : PrimeSpectrum A) : ℕ :=
   (Order.coheight p).toNat
 
 /-- The candidate dimension function `delta(p) = dim(A/p)`, valued in `Z`. -/
 @[sga "2 XIV 2.1" "special case"]
-noncomputable def deltaDim {A : Type*} [CommRing A] (p : PrimeSpectrum A) : ℤ :=
-  (dimQuotient p : ℤ)
+noncomputable def _root_.Stacks.deltaDim {A : Type*} [CommRing A] (p : PrimeSpectrum A) : ℤ :=
+  (Stacks.dimQuotient p : ℤ)
 
 /-- In a Noetherian local ring every prime has finite coheight. -/
-theorem coheight_lt_top_of_noetherianLocal {A : Type*} [CommRing A] [IsNoetherianRing A]
+theorem _root_.Stacks.coheight_lt_top_of_noetherianLocal {A : Type*} [CommRing A] [IsNoetherianRing A]
     [IsLocalRing A] (p : PrimeSpectrum A) : Order.coheight p < ⊤ := by
   have hle : (Order.coheight p : WithBot ℕ∞) ≤ ringKrullDim A := Order.coheight_le_krullDim p
   have hfin : ringKrullDim A < ⊤ := ringKrullDim_lt_top
@@ -801,25 +801,25 @@ theorem coheight_lt_top_of_noetherianLocal {A : Type*} [CommRing A] [IsNoetheria
 
 /-- In a Noetherian local ring, if `x ⤳ y` and `x ≠ y` then `deltaDim y < deltaDim x`. -/
 @[sga "6 X 1.4" "(i), special case"]
-theorem deltaDim_lt_of_specializes {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (x y : PrimeSpectrum A) (h : x ⤳ y) (hne : x ≠ y) : deltaDim y < deltaDim x := by
+theorem _root_.Stacks.deltaDim_lt_of_specializes {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
+    (x y : PrimeSpectrum A) (h : x ⤳ y) (hne : x ≠ y) : Stacks.deltaDim y < Stacks.deltaDim x := by
   rw [← PrimeSpectrum.le_iff_specializes] at h
   have hlt : x < y := lt_of_le_of_ne h hne
   have hco : Order.coheight y < Order.coheight x :=
-    Order.coheight_strictAnti hlt (coheight_lt_top_of_noetherianLocal y)
-  have hxt : Order.coheight x ≠ ⊤ := (coheight_lt_top_of_noetherianLocal x).ne
-  have hyt : Order.coheight y ≠ ⊤ := (coheight_lt_top_of_noetherianLocal y).ne
+    Order.coheight_strictAnti hlt (Stacks.coheight_lt_top_of_noetherianLocal y)
+  have hxt : Order.coheight x ≠ ⊤ := (Stacks.coheight_lt_top_of_noetherianLocal x).ne
+  have hyt : Order.coheight y ≠ ⊤ := (Stacks.coheight_lt_top_of_noetherianLocal y).ne
   have htn : (Order.coheight y).toNat < (Order.coheight x).toNat := by
     lift Order.coheight x to ℕ using hxt with a
     lift Order.coheight y to ℕ using hyt with b
     simpa using hco
-  unfold deltaDim dimQuotient
+  unfold Stacks.deltaDim Stacks.dimQuotient
   exact_mod_cast htn
 
 /-- In `PrimeSpectrum A`, immediate specialization is the covering relation `⋖`. -/
-theorem immediateSpec_iff_covby {A : Type*} [CommRing A] (x y : PrimeSpectrum A) :
-    TopologicalSpace.IsImmediateSpecialization x y ↔ x ⋖ y := by
-  unfold TopologicalSpace.IsImmediateSpecialization
+theorem _root_.Stacks.immediateSpec_iff_covby {A : Type*} [CommRing A] (x y : PrimeSpectrum A) :
+    Stacks.TopologicalSpace.IsImmediateSpecialization x y ↔ x ⋖ y := by
+  unfold Stacks.TopologicalSpace.IsImmediateSpecialization
   simp only [← PrimeSpectrum.le_iff_specializes]
   constructor
   · rintro ⟨hle, hne, hmid⟩
@@ -839,12 +839,12 @@ theorem immediateSpec_iff_covby {A : Type*} [CommRing A] (x y : PrimeSpectrum A)
 
 /-- In a Noetherian local ring, `deltaDim x = deltaDim y + 1` if and only if
 `coheight x = coheight y + 1`. -/
-theorem deltaDim_eq_iff_coheight {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
+theorem _root_.Stacks.deltaDim_eq_iff_coheight {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (x y : PrimeSpectrum A) :
-    deltaDim x = deltaDim y + 1 ↔ Order.coheight x = Order.coheight y + 1 := by
-  have hxt : Order.coheight x ≠ ⊤ := (coheight_lt_top_of_noetherianLocal x).ne
-  have hyt : Order.coheight y ≠ ⊤ := (coheight_lt_top_of_noetherianLocal y).ne
-  unfold deltaDim dimQuotient
+    Stacks.deltaDim x = Stacks.deltaDim y + 1 ↔ Order.coheight x = Order.coheight y + 1 := by
+  have hxt : Order.coheight x ≠ ⊤ := (Stacks.coheight_lt_top_of_noetherianLocal x).ne
+  have hyt : Order.coheight y ≠ ⊤ := (Stacks.coheight_lt_top_of_noetherianLocal y).ne
+  unfold Stacks.deltaDim Stacks.dimQuotient
   lift Order.coheight x to ℕ using hxt with a ha
   lift Order.coheight y to ℕ using hyt with b hb
   rw [ENat.toNat_natCast, ENat.toNat_natCast,
@@ -856,31 +856,31 @@ theorem deltaDim_eq_iff_coheight {A : Type*} [CommRing A] [IsNoetherianRing A] [
   · intro h; subst h; push_cast; ring
 
 /-- A saturated chain, as an `LTSeries` with the same entries. -/
-noncomputable def covToLT {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b}) :
+noncomputable def _root_.Stacks.covToLT {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b}) :
     LTSeries α :=
   LTSeries.mk s.length s.toFun (by
     rw [Fin.strictMono_iff_lt_succ]; intro i; exact (s.step i).lt)
 
 /-- `covToLT` preserves the head of the chain. -/
-lemma covToLT_head {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b}) :
-    (covToLT s).head = s.head := rfl
+lemma _root_.Stacks.covToLT_head {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b}) :
+    (Stacks.covToLT s).head = s.head := rfl
 /-- `covToLT` preserves the length of the chain. -/
-lemma covToLT_length {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b}) :
-    (covToLT s).length = s.length := rfl
+lemma _root_.Stacks.covToLT_length {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b}) :
+    (Stacks.covToLT s).length = s.length := rfl
 /-- `covToLT` leaves each entry of the chain unchanged. -/
-lemma covToLT_apply {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b})
-    (j : Fin (s.length + 1)) : (covToLT s) j = s j := rfl
+lemma _root_.Stacks.covToLT_apply {α : Type*} [PartialOrder α] (s : RelSeries {(a, b) : α × α | a ⋖ b})
+    (j : Fin (s.length + 1)) : (Stacks.covToLT s) j = s j := rfl
 
 /-- In a Noetherian local ring, for every prime `p` there is a saturated chain from `p` to the
 maximal ideal `⊤` whose length is `coheight p`. -/
-lemma exists_covchain_top {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
+lemma _root_.Stacks.exists_covchain_top {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (p : PrimeSpectrum A) :
-    ∃ s : CovChain A, s.head = p ∧ s.last = ⊤ ∧ (s.length : ℕ∞) = Order.coheight p := by
+    ∃ s : Stacks.CovChain A, s.head = p ∧ s.last = ⊤ ∧ (s.length : ℕ∞) = Order.coheight p := by
   have : WellFoundedGT (PrimeSpectrum A) := by
     apply WellFounded.onFun (f := PrimeSpectrum.asIdeal) (r := (· > ·))
-    exact (wellFounded_gt : WellFounded (· > · : Ideal A → Ideal A → Prop))
+    exact (wellFounded_gt : WellFounded (· > · : _root_.Ideal A → _root_.Ideal A → Prop))
   have := FiniteDimensionalOrder.wellFoundedLT (PrimeSpectrum A)
-  have hfin : Order.coheight p < ⊤ := coheight_lt_top_of_noetherianLocal p
+  have hfin : Order.coheight p < ⊤ := Stacks.coheight_lt_top_of_noetherianLocal p
   set n := (Order.coheight p).toNat with hndef
   have hn : Order.coheight p = (n : ℕ∞) := by rw [hndef]; exact (ENat.natCast_toNat hfin.ne).symm
   obtain ⟨q0, hq0head, hq0len⟩ := exists_series_of_coheight_eq_coe p hn
@@ -894,8 +894,8 @@ lemma exists_covchain_top {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocal
     simp only [Fintype.card_fin] at hcard
     omega
   have hub : (t.length : ℕ∞) ≤ Order.coheight p := by
-    have := Order.length_le_coheight_head (p := covToLT t)
-    rw [covToLT_length, covToLT_head, hthead] at this
+    have := Order.length_le_coheight_head (p := Stacks.covToLT t)
+    rw [Stacks.covToLT_length, Stacks.covToLT_head, hthead] at this
     exact this
   have hlen : t.length = n := by
     have h1 : n ≤ t.length := by omega
@@ -903,24 +903,24 @@ lemma exists_covchain_top {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocal
     have : (t.length : ℕ∞) = n := le_antisymm hub (by exact_mod_cast h1)
     exact_mod_cast this
   refine ⟨t, hthead, ?_, by rw [hlen, hn]⟩
-  have hidx : (covToLT t).length = Order.coheight (covToLT t).head := by
-    rw [covToLT_length, covToLT_head, hthead, hlen, hn]
+  have hidx : (Stacks.covToLT t).length = Order.coheight (Stacks.covToLT t).head := by
+    rw [Stacks.covToLT_length, Stacks.covToLT_head, hthead, hlen, hn]
   have hc := Order.coheight_eq_index_of_length_eq_head_coheight hidx (Fin.last _)
   rw [Fin.rev_last] at hc
-  have hlast : (covToLT t) (Fin.last (covToLT t).length) = t.last := covToLT_apply t _
+  have hlast : (Stacks.covToLT t) (Fin.last (Stacks.covToLT t).length) = t.last := Stacks.covToLT_apply t _
   rw [hlast] at hc
   exact IsMax.eq_top (Order.coheight_eq_zero.mp hc)
 
 /-- In a catenary Noetherian local ring, `coheight x = coheight y + 1` for every covering pair
 `x ⋖ y`. -/
-theorem coheight_covby_of_catenary {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
-    (hcat : IsCatenaryRingSaturated A) (x y : PrimeSpectrum A) (hxy : x ⋖ y) :
+theorem _root_.Stacks.coheight_covby_of_catenary {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
+    (hcat : Stacks.IsCatenaryRingSaturated A) (x y : PrimeSpectrum A) (hxy : x ⋖ y) :
     Order.coheight x = Order.coheight y + 1 := by
-  obtain ⟨sy, syhead, sylast, sylen⟩ := exists_covchain_top y
-  obtain ⟨sx, sxhead, sxlast, sxlen⟩ := exists_covchain_top x
+  obtain ⟨sy, syhead, sylast, sylen⟩ := Stacks.exists_covchain_top y
+  obtain ⟨sx, sxhead, sxlast, sxlen⟩ := Stacks.exists_covchain_top x
   have hcons : (x, sy.head) ∈ {(a, b) : PrimeSpectrum A × PrimeSpectrum A | a ⋖ b} := by
     simpa [syhead] using hxy
-  set sx' : CovChain A := sy.cons x hcons with hsx'
+  set sx' : Stacks.CovChain A := sy.cons x hcons with hsx'
   have hx'head : sx'.head = x := RelSeries.head_cons _ _ _
   have hx'last : sx'.last = ⊤ := by rw [hsx', RelSeries.last_cons]; exact sylast
   have hx'len : sx'.length = sy.length + 1 := RelSeries.cons_length _ _ _
@@ -931,10 +931,10 @@ theorem coheight_covby_of_catenary {A : Type*} [CommRing A] [IsNoetherianRing A]
 
 /-- A Noetherian local ring in which `coheight x = coheight y + 1` for every covering pair `x ⋖ y`
 is catenary. -/
-theorem catenary_of_coheight_covby {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
+theorem _root_.Stacks.catenary_of_coheight_covby {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (hcov : ∀ x y : PrimeSpectrum A, x ⋖ y → Order.coheight x = Order.coheight y + 1) :
-    IsCatenaryRingSaturated A := by
-  have tele : ∀ s : CovChain A,
+    Stacks.IsCatenaryRingSaturated A := by
+  have tele : ∀ s : Stacks.CovChain A,
       (Order.coheight s.head : ℕ∞) = Order.coheight s.last + s.length := by
     intro s
     induction s using RelSeries.inductionOn with
@@ -952,7 +952,7 @@ theorem catenary_of_coheight_covby {A : Type*} [CommRing A] [IsNoetherianRing A]
   · intro l hlhead _
     have hub : (l.length : ℕ∞) ≤ Order.coheight l.head := Order.length_le_coheight_head
     rw [hlhead] at hub
-    have hpfin : Order.coheight p ≠ ⊤ := (coheight_lt_top_of_noetherianLocal p).ne
+    have hpfin : Order.coheight p ≠ ⊤ := (Stacks.coheight_lt_top_of_noetherianLocal p).ne
     have hcoe : Order.coheight p = ((Order.coheight p).toNat : ℕ∞) :=
       (ENat.natCast_toNat hpfin).symm
     rw [hcoe] at hub
@@ -962,7 +962,7 @@ theorem catenary_of_coheight_covby {A : Type*} [CommRing A] [IsNoetherianRing A]
     have ht := tele t
     rw [shead, slast] at hs
     rw [thead, tlast] at ht
-    have hqfin : Order.coheight q ≠ ⊤ := (coheight_lt_top_of_noetherianLocal q).ne
+    have hqfin : Order.coheight q ≠ ⊤ := (Stacks.coheight_lt_top_of_noetherianLocal q).ne
     have heq : (Order.coheight q + (s.length : ℕ∞)) = Order.coheight q + (t.length : ℕ∞) := by
       rw [← hs, ← ht]
     exact ENat.natCast_inj.mp (WithTop.add_left_cancel hqfin heq)
@@ -970,22 +970,22 @@ theorem catenary_of_coheight_covby {A : Type*} [CommRing A] [IsNoetherianRing A]
 /-- A Noetherian local ring `A` is catenary if and only if `p ↦ dim(A ⧸ p)` is a dimension function
 on `PrimeSpectrum A`. -/
 @[stacks 0ECF]
-theorem catenary_iff_isDimensionFunction
+theorem _root_.Stacks.catenary_iff_isDimensionFunction
     (A : Type*) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] :
-    IsCatenaryRingSaturated A ↔ IsDimensionFunctionProp (X := PrimeSpectrum A) deltaDim := by
+    Stacks.IsCatenaryRingSaturated A ↔ Stacks.IsDimensionFunctionProp (X := PrimeSpectrum A) Stacks.deltaDim := by
   constructor
   · intro hcat
-    refine ⟨deltaDim_lt_of_specializes, ?_⟩
+    refine ⟨Stacks.deltaDim_lt_of_specializes, ?_⟩
     intro x y himm
-    have hxy : x ⋖ y := (immediateSpec_iff_covby x y).mp himm
-    exact (deltaDim_eq_iff_coheight x y).mpr (coheight_covby_of_catenary hcat x y hxy)
+    have hxy : x ⋖ y := (Stacks.immediateSpec_iff_covby x y).mp himm
+    exact (Stacks.deltaDim_eq_iff_coheight x y).mpr (Stacks.coheight_covby_of_catenary hcat x y hxy)
   · intro hdim
-    apply catenary_of_coheight_covby
+    apply Stacks.catenary_of_coheight_covby
     intro x y hxy
-    have himm : TopologicalSpace.IsImmediateSpecialization x y :=
-      (immediateSpec_iff_covby x y).mpr hxy
-    have hstep : deltaDim x = deltaDim y + 1 := hdim.right x y himm
-    exact (deltaDim_eq_iff_coheight x y).mp hstep
+    have himm : Stacks.TopologicalSpace.IsImmediateSpecialization x y :=
+      (Stacks.immediateSpec_iff_covby x y).mpr hxy
+    have hstep : Stacks.deltaDim x = Stacks.deltaDim y + 1 := hdim.right x y himm
+    exact (Stacks.deltaDim_eq_iff_coheight x y).mp hstep
 
 /-! ## Catenarity is detected by localizations -/
 
@@ -995,53 +995,53 @@ open Ring
 
 /-- A localization of a catenary ring is catenary. -/
 @[ega "0 16.1.4", ega "IV 5.1.5" "special case", ega "IV 5.6.3"]
-theorem isCatenary_of_isLocalization
+theorem _root_.Stacks.isCatenary_of_isLocalization
     (R : Type u) [CommRing R] (M : Submonoid R) (S : Type u) [CommRing S] [Algebra R S]
-    [IsLocalization M S] (h : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R)) :
-    IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum S) :=
-  localization_isCatenary R M S h
+    [IsLocalization M S] (h : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R)) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum S) :=
+  Stacks.localization_isCatenary R M S h
 
 /-- If the localization `R_m` is catenary at every maximal ideal `m`, then `R` is catenary. -/
 @[ega "0 16.1.4" "partial", ega "IV 5.1.5" "special case"]
-theorem isCatenary_of_forall_isMaximal
+theorem _root_.Stacks.isCatenary_of_forall_isMaximal
     (R : Type u) [CommRing R]
-    (h : ∀ (m : Ideal R) [m.IsMaximal],
-      IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum (Localization.AtPrime m))) :
-    IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R) := by
-  rw [IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain]
+    (h : ∀ (m : _root_.Ideal R) [m.IsMaximal],
+      Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum (Localization.AtPrime m))) :
+    Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R) := by
+  rw [Stacks.IrreducibleClosedsCodim.isCatenarySpace_iff_isIrreducibleChain]
   intro T T' hTirr hTcl hT'irr hT'cl hTT'
   obtain ⟨ξ, hξ⟩ := QuasiSober.sober hTirr hTcl
   obtain ⟨m, hm, hξm⟩ := Ideal.exists_le_maximal ξ.asIdeal ξ.isPrime.ne_top
-  refine CatenaryTransport.exists_isIrreducibleChain_of_mem
-    (stableUnderGeneralization_primesDisjointFrom R m.primeCompl)
-    (isCatenary_primesDisjointFrom_of_isLocalization R m.primeCompl _ (h m))
+  refine Stacks.CatenaryTransport.exists_isIrreducibleChain_of_mem
+    (Stacks.stableUnderGeneralization_primesDisjointFrom R m.primeCompl)
+    (Stacks.isCatenary_primesDisjointFrom_of_isLocalization R m.primeCompl _ (h m))
     hTirr hTcl hT'irr hT'cl hTT' ?_ hξ.mem
   exact Set.disjoint_left.2 fun a ha haξ => ha (hξm haξ)
 
 /-- A localization of a Noetherian universally catenary ring is universally catenary. -/
 @[ega "IV 10.7.2" "more general", ega "IV 5.6.3", ega "IV 7.8.2" "partial"]
-theorem isUniversallyCatenary_of_isLocalization
+theorem _root_.Stacks.isUniversallyCatenary_of_isLocalization
     (R : Type u) [CommRing R] [IsNoetherianRing R] (M : Submonoid R)
     (S : Type u) [CommRing S] [Algebra R S]
-    [IsLocalization M S] (h : IsUniversallyCatenary R) :
-    IsUniversallyCatenary S :=
-  localization_isUniversallyCatenary R M S h
+    [IsLocalization M S] (h : Stacks.IsUniversallyCatenary R) :
+    Stacks.IsUniversallyCatenary S :=
+  Stacks.localization_isUniversallyCatenary R M S h
 
 /-- If `R` is Noetherian and the localization `R_m` is universally catenary at every maximal ideal
 `m`, then `R` is universally catenary. -/
 @[ega "IV 5.6.3" "(i)", ega "IV 7.8.2" "partial", ega "IV 7.8.3" "(i)"]
-theorem isUniversallyCatenary_of_forall_isMaximal
+theorem _root_.Stacks.isUniversallyCatenary_of_forall_isMaximal
     (R : Type u) [CommRing R] [IsNoetherianRing R]
-    (h : ∀ (m : Ideal R) [m.IsMaximal], IsUniversallyCatenary (Localization.AtPrime m)) :
-    IsUniversallyCatenary R := by
+    (h : ∀ (m : _root_.Ideal R) [m.IsMaximal], Stacks.IsUniversallyCatenary (Localization.AtPrime m)) :
+    Stacks.IsUniversallyCatenary R := by
   intro C _ _ hCFT
-  apply isCatenary_of_forall_isMaximal C
+  apply Stacks.isCatenary_of_forall_isMaximal C
   intro n _
-  set p : Ideal R := n.comap (algebraMap R C) with hp
+  set p : _root_.Ideal R := n.comap (algebraMap R C) with hp
   have hpp : p.IsPrime := Ideal.IsPrime.comap _
   obtain ⟨m, hm, hpm⟩ := Ideal.exists_le_maximal p hpp.ne_top
   have : m.IsMaximal := hm
-  have hRp : IsUniversallyCatenary (Localization.AtPrime p) := by
+  have hRp : Stacks.IsUniversallyCatenary (Localization.AtPrime p) := by
     have hle : m.primeCompl ≤ p.primeCompl := by
       intro x hx
       simp only [Ideal.primeCompl, Submonoid.mem_mk, Subsemigroup.mem_mk, Set.mem_compl_iff,
@@ -1058,10 +1058,10 @@ theorem isUniversallyCatenary_of_forall_isMaximal
         (Localization.AtPrime p) :=
       IsLocalization.isLocalization_of_submonoid_le (Localization.AtPrime m)
         (Localization.AtPrime p) m.primeCompl p.primeCompl hle
-    exact localization_isUniversallyCatenary (Localization.AtPrime m)
+    exact Stacks.localization_isUniversallyCatenary (Localization.AtPrime m)
       (Submonoid.map (algebraMap R (Localization.AtPrime m)) p.primeCompl)
       (Localization.AtPrime p) (h m)
-  have hS' : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum
+  have hS' : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum
       (Localization (Submonoid.map (algebraMap R C) p.primeCompl))) := by
     have hfin : (algebraMap R C).FiniteType := by
       have heq : (algebraMap R C).toAlgebra = ‹Algebra R C› :=
@@ -1093,7 +1093,7 @@ theorem isUniversallyCatenary_of_forall_isMaximal
       (Localization.AtPrime n) :=
     IsLocalization.isLocalization_of_submonoid_le (Localization N₁) (Localization.AtPrime n)
       N₁ n.primeCompl hle
-  exact isCatenary_of_isLocalization (Localization N₁)
+  exact Stacks.isCatenary_of_isLocalization (Localization N₁)
     (Submonoid.map (algebraMap C (Localization N₁)) n.primeCompl)
     (Localization.AtPrime n) hS'
 
@@ -1105,22 +1105,22 @@ theorem isUniversallyCatenary_of_forall_isMaximal
   ega "0 16.1.4",
   ega "IV 5.1.5" "special case",
   ega "IV 5.6.3" "(i), special case"]
-theorem catenary_tfae (R : Type u) [CommRing R] :
-    [ IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R),
-      ∀ (p : Ideal R) [p.IsPrime],
-        IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum (Localization.AtPrime p)),
-      ∀ (m : Ideal R) [m.IsMaximal],
-        IrreducibleClosedsCodim.IsCatenarySpace
+theorem _root_.Stacks.catenary_tfae (R : Type u) [CommRing R] :
+    [ Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum R),
+      ∀ (p : _root_.Ideal R) [p.IsPrime],
+        Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum (Localization.AtPrime p)),
+      ∀ (m : _root_.Ideal R) [m.IsMaximal],
+        Stacks.IrreducibleClosedsCodim.IsCatenarySpace
           (PrimeSpectrum (Localization.AtPrime m)) ].TFAE := by
   tfae_have 1 → 2 := by
     intro h p _
-    exact isCatenary_of_isLocalization R p.primeCompl (Localization.AtPrime p) h
+    exact Stacks.isCatenary_of_isLocalization R p.primeCompl (Localization.AtPrime p) h
   tfae_have 2 → 3 := by
     intro h m _
     exact h m
   tfae_have 3 → 1 := by
     intro h
-    exact isCatenary_of_forall_isMaximal R h
+    exact Stacks.isCatenary_of_forall_isMaximal R h
   tfae_finish
 
 /-- For a Noetherian commutative ring `R` the following are equivalent:
@@ -1132,19 +1132,19 @@ theorem catenary_tfae (R : Type u) [CommRing R] :
   ega "IV 5.6.3",
   ega "IV 7.8.2",
   ega "IV 7.8.3" "(i)"]
-theorem universallyCatenary_tfae (R : Type u) [CommRing R] [IsNoetherianRing R] :
-    [ IsUniversallyCatenary R,
-      ∀ (p : Ideal R) [p.IsPrime], IsUniversallyCatenary (Localization.AtPrime p),
-      ∀ (m : Ideal R) [m.IsMaximal], IsUniversallyCatenary (Localization.AtPrime m) ].TFAE := by
+theorem _root_.Stacks.universallyCatenary_tfae (R : Type u) [CommRing R] [IsNoetherianRing R] :
+    [ Stacks.IsUniversallyCatenary R,
+      ∀ (p : _root_.Ideal R) [p.IsPrime], Stacks.IsUniversallyCatenary (Localization.AtPrime p),
+      ∀ (m : _root_.Ideal R) [m.IsMaximal], Stacks.IsUniversallyCatenary (Localization.AtPrime m) ].TFAE := by
   tfae_have 1 → 2 := by
     intro h p _
-    exact isUniversallyCatenary_of_isLocalization R p.primeCompl (Localization.AtPrime p) h
+    exact Stacks.isUniversallyCatenary_of_isLocalization R p.primeCompl (Localization.AtPrime p) h
   tfae_have 2 → 3 := by
     intro h m _
     exact h m
   tfae_have 3 → 1 := by
     intro h
-    exact isUniversallyCatenary_of_forall_isMaximal R h
+    exact Stacks.isUniversallyCatenary_of_forall_isMaximal R h
   tfae_finish
 
 /-! ## Algebras essentially of finite type over a universally catenary ring -/
@@ -1160,14 +1160,14 @@ Then every `A`-algebra `S` essentially of finite type is Noetherian, and every f
   ega "IV 10.7.3" "partial",
   ega "IV 5.6.3",
   ega "IV 7.8.2" "partial"]
-theorem universally_catenary
+theorem _root_.Stacks.universally_catenary
     (A : Type*) [CommRing A] [IsNoetherianRing A]
     (hA : ∀ (B : Type u) [CommRing B] [Algebra A B] [Algebra.FiniteType A B],
-            IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum B))
+            Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum B))
     (S : Type*) [CommRing S] [Algebra A S] [Algebra.EssFiniteType A S] :
     IsNoetherianRing S ∧
     (∀ (C : Type u) [CommRing C] [Algebra S C] [Algebra.FiniteType S C],
-       IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C)) := by
+       Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C)) := by
   refine ⟨?_, ?_⟩
   · exact Algebra.EssFiniteType.isNoetherianRing A S
   · intro C _ _ _
@@ -1179,8 +1179,8 @@ theorem universally_catenary
     obtain ⟨C₀, M, hC₀ft, hloc⟩ :=
       (Algebra.essFiniteType_iff_exists_subalgebra A C).mp inferInstance
     have : Algebra.FiniteType A C₀ := hC₀ft
-    have hC₀ : IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C₀) := hA C₀
-    exact localization_isCatenary C₀ M C hC₀
+    have hC₀ : Stacks.IrreducibleClosedsCodim.IsCatenarySpace (PrimeSpectrum C₀) := hA C₀
+    exact Stacks.localization_isCatenary C₀ M C hC₀
 
 /-! ## Catenarity passes to the target of a surjection -/
 
@@ -1257,7 +1257,7 @@ such chains have the same length. Chains are `LTSeries` in `PrimeSpectrum R`, an
 non-refinability of a chain with fixed endpoints is the condition that each of its steps be a
 covering pair `⋖`. -/
 @[stacks 00NI, ega "0 16.1.4" "catenary ring def"]
-public def Ring.IsCatenary (R : Type*) [CommRing R] : Prop :=
+public def _root_.Stacks.Ring.IsCatenary (R : Type*) [CommRing R] : Prop :=
   ∀ p q : PrimeSpectrum R, p ≤ q →
     (∃ N : ℕ, ∀ s : LTSeries (PrimeSpectrum R), s.head = p → s.last = q → s.length ≤ N) ∧
     ∃ n : ℕ, ∀ s : LTSeries (PrimeSpectrum R), s.head = p → s.last = q →
@@ -1267,8 +1267,8 @@ public def Ring.IsCatenary (R : Type*) [CommRing R] : Prop :=
 clause of Stacks Definition 00NL only: it does not require `R` to be Noetherian, so it is strictly
 weaker than the source's notion, which is `Ring.IsUniversallyCatenaryNoetherian`. Results stated
 for a Noetherian `R` with this hypothesis use the source's notion. -/
-public def Ring.IsUniversallyCatenary (R : Type u) [CommRing R] : Prop :=
-  ∀ (C : Type u) [CommRing C] [Algebra R C] [Algebra.FiniteType R C], Ring.IsCatenary C
+public def _root_.Stacks.Ring.IsUniversallyCatenary (R : Type u) [CommRing R] : Prop :=
+  ∀ (C : Type u) [CommRing C] [Algebra R C] [Algebra.FiniteType R C], Stacks.Ring.IsCatenary C
 
 /-- A ring `R` is **universally catenary** if `R` is Noetherian and every `R`-algebra of finite
 type is catenary. The finite-type algebras range over the universe of `R`; this is no restriction,
@@ -1276,31 +1276,31 @@ since every finite-type `R`-algebra is isomorphic to a quotient of a polynomial 
 `R[X₁, …, Xₙ]` (`Ring.isUniversallyCatenary_iff_forall_finiteType`). -/
 @[stacks 00NL "Noetherianity is a conjunct of the definition, as in the source",
   ega "IV 5.6.2"]
-public def Ring.IsUniversallyCatenaryNoetherian (R : Type u) [CommRing R] : Prop :=
+public def _root_.Stacks.Ring.IsUniversallyCatenaryNoetherian (R : Type u) [CommRing R] : Prop :=
   IsNoetherianRing R ∧
-    ∀ (C : Type u) [CommRing C] [Algebra R C] [Algebra.FiniteType R C], Ring.IsCatenary C
+    ∀ (C : Type u) [CommRing C] [Algebra R C] [Algebra.FiniteType R C], Stacks.Ring.IsCatenary C
 
 /-- Universal catenarity in the sense of Stacks 00NL is Noetherianity together with
 `Ring.IsUniversallyCatenary`. -/
-public theorem Ring.isUniversallyCatenaryNoetherian_iff {R : Type u} [CommRing R] :
-    Ring.IsUniversallyCatenaryNoetherian R ↔
-      IsNoetherianRing R ∧ Ring.IsUniversallyCatenary R :=
+public theorem _root_.Stacks.Ring.isUniversallyCatenaryNoetherian_iff {R : Type u} [CommRing R] :
+    Stacks.Ring.IsUniversallyCatenaryNoetherian R ↔
+      IsNoetherianRing R ∧ Stacks.Ring.IsUniversallyCatenary R :=
   Iff.rfl
 
 /-- A universally catenary ring is Noetherian. -/
-public theorem Ring.IsUniversallyCatenaryNoetherian.isNoetherianRing {R : Type u} [CommRing R]
-    (h : Ring.IsUniversallyCatenaryNoetherian R) : IsNoetherianRing R :=
+public theorem _root_.Stacks.Ring.IsUniversallyCatenaryNoetherian.isNoetherianRing {R : Type u} [CommRing R]
+    (h : Stacks.Ring.IsUniversallyCatenaryNoetherian R) : IsNoetherianRing R :=
   h.1
 
 /-- Over a universally catenary ring, every finite-type algebra is catenary. -/
-public theorem Ring.IsUniversallyCatenaryNoetherian.isUniversallyCatenary {R : Type u}
-    [CommRing R] (h : Ring.IsUniversallyCatenaryNoetherian R) : Ring.IsUniversallyCatenary R :=
+public theorem _root_.Stacks.Ring.IsUniversallyCatenaryNoetherian.isUniversallyCatenary {R : Type u}
+    [CommRing R] (h : Stacks.Ring.IsUniversallyCatenaryNoetherian R) : Stacks.Ring.IsUniversallyCatenary R :=
   h.2
 
 /-- `Ring.IsCatenary`, phrased with `LTSeries` and covering pairs, agrees with `IsCatenaryRing`,
 phrased with `PrimeChain`. -/
-public theorem Ring.isCatenary_iff_isCatenaryRing {R : Type*} [CommRing R] :
-    Ring.IsCatenary R ↔ IsCatenaryRing R := by
+public theorem _root_.Stacks.Ring.isCatenary_iff_isCatenaryRing {R : Type*} [CommRing R] :
+    Stacks.Ring.IsCatenary R ↔ Stacks.IsCatenaryRing R := by
   classical
   constructor
   · intro h p q hpq
@@ -1312,28 +1312,28 @@ public theorem Ring.isCatenary_iff_isCatenaryRing {R : Type*} [CommRing R] :
   · intro h p q hpq
     obtain ⟨⟨N, hN⟩, heq⟩ := h p q hpq
     refine ⟨⟨N, fun s hs ht => hN ⟨s, hs, ht⟩⟩, ?_⟩
-    by_cases hex : ∃ c : PrimeChain R p q, c.IsMaximal
+    by_cases hex : ∃ c : Stacks.PrimeChain R p q, c.IsMaximal
     · obtain ⟨c, hc⟩ := hex
       exact ⟨c.length, fun s hs ht hsat => heq ⟨s, hs, ht⟩ c hsat hc⟩
     · exact ⟨0, fun s hs ht hsat => (hex ⟨⟨s, hs, ht⟩, hsat⟩).elim⟩
 
 /-- Universal catenarity in the sense of Stacks 00NL is Noetherianity together with
 `IsUniversallyCatenaryRing`, which is defined for Noetherian rings only. -/
-public theorem Ring.isUniversallyCatenaryNoetherian_iff_isUniversallyCatenaryRing {R : Type u}
+public theorem _root_.Stacks.Ring.isUniversallyCatenaryNoetherian_iff_isUniversallyCatenaryRing {R : Type u}
     [CommRing R] :
-    Ring.IsUniversallyCatenaryNoetherian R ↔
-      ∃ _ : IsNoetherianRing R, IsUniversallyCatenaryRing R := by
+    Stacks.Ring.IsUniversallyCatenaryNoetherian R ↔
+      ∃ _ : IsNoetherianRing R, Stacks.IsUniversallyCatenaryRing R := by
   refine ⟨fun ⟨hR, h⟩ => ⟨hR, fun A _ _ hA => ?_⟩, fun ⟨hR, h⟩ => ⟨hR, fun A _ _ hA => ?_⟩⟩
-  · exact Ring.isCatenary_iff_isCatenaryRing.mp (h A)
-  · exact Ring.isCatenary_iff_isCatenaryRing.mpr (h A hA)
+  · exact Stacks.Ring.isCatenary_iff_isCatenaryRing.mp (h A)
+  · exact Stacks.Ring.isCatenary_iff_isCatenaryRing.mpr (h A hA)
 
 /-- If `f : A →+* B` is surjective, then `B` is catenary if `A` is, and `B` is universally catenary
 if `A` is. -/
 @[stacks 00NK, ega "0 16.1.4", ega "IV 5.6.3" "partial"]
-public theorem Ring.isCatenary_and_isUniversallyCatenary_of_surjective {A B : Type u} [CommRing A]
+public theorem _root_.Stacks.Ring.isCatenary_and_isUniversallyCatenary_of_surjective {A B : Type u} [CommRing A]
     [CommRing B] {f : A →+* B} (hf : Function.Surjective f) :
-    (Ring.IsCatenary A → Ring.IsCatenary B) ∧
-      (Ring.IsUniversallyCatenary A → Ring.IsUniversallyCatenary B) := by
+    (Stacks.Ring.IsCatenary A → Stacks.Ring.IsCatenary B) ∧
+      (Stacks.Ring.IsUniversallyCatenary A → Stacks.Ring.IsUniversallyCatenary B) := by
   constructor
   · intro hA p q hpq
     exact Stacks.Catenary.SurjectiveImage.IsCatenaryAt.of_image
@@ -1348,13 +1348,13 @@ public theorem Ring.isCatenary_and_isUniversallyCatenary_of_surjective {A B : Ty
 
 /-- If `f : A →+* B` is surjective and `A` is catenary, then so is `B`. -/
 @[stacks 00NK]
-public theorem Ring.IsCatenary.of_surjective {A B : Type u} [CommRing A] [CommRing B]
-    {f : A →+* B} (hf : Function.Surjective f) (hA : Ring.IsCatenary A) : Ring.IsCatenary B :=
-  (Ring.isCatenary_and_isUniversallyCatenary_of_surjective hf).1 hA
+public theorem _root_.Stacks.Ring.IsCatenary.of_surjective {A B : Type u} [CommRing A] [CommRing B]
+    {f : A →+* B} (hf : Function.Surjective f) (hA : Stacks.Ring.IsCatenary A) : Stacks.Ring.IsCatenary B :=
+  (Stacks.Ring.isCatenary_and_isUniversallyCatenary_of_surjective hf).1 hA
 
 /-- If `f : A →+* B` is surjective and `A` is universally catenary, then so is `B`. -/
 @[stacks 00NK]
-public theorem Ring.IsUniversallyCatenary.of_surjective {A B : Type u} [CommRing A] [CommRing B]
-    {f : A →+* B} (hf : Function.Surjective f) (hA : Ring.IsUniversallyCatenary A) :
-    Ring.IsUniversallyCatenary B :=
-  (Ring.isCatenary_and_isUniversallyCatenary_of_surjective hf).2 hA
+public theorem _root_.Stacks.Ring.IsUniversallyCatenary.of_surjective {A B : Type u} [CommRing A] [CommRing B]
+    {f : A →+* B} (hf : Function.Surjective f) (hA : Stacks.Ring.IsUniversallyCatenary A) :
+    Stacks.Ring.IsUniversallyCatenary B :=
+  (Stacks.Ring.isCatenary_and_isUniversallyCatenary_of_surjective hf).2 hA

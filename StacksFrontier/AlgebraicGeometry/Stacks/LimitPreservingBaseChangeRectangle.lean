@@ -54,16 +54,18 @@ all of them from the rectangle alone.
 * [Stacks Project, Tag 003R](https://stacks.math.columbia.edu/tag/003R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, max u v, u + 1, max (u + 1) v w}
     (BigFppfOver B S hS))
   (p : 𝒳 ⟶ 𝒴) (q : 𝒵 ⟶ 𝒴) {I : Type v} [Category.{w} I]
 
@@ -80,53 +82,53 @@ lemma isEquivalence_squareComparison_baseChangeRectangle_iff (E : I ⥤ BigFppfO
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
     letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
-    (CategoricalPullback.squareComparison
+    (CategoryTheory.Limits.CategoricalPullback.squareComparison
           ((Deformation.Artin.colimitComparison
               (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p E d ⋙
             AsSmall.up) ⋙
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
                 (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) d.pt ⋙
               AsSmall.up))
           (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
             (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor
           (AsSmall.down ⋙
-            Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+            CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
             AsSmall.up)
           ((Deformation.Artin.colimitComparison 𝒵.val.p E d ⋙ AsSmall.up) ⋙
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
               AsSmall.up))
-          (CategoricalPullback.pasteFiller
+          (CategoryTheory.Limits.CategoricalPullback.pasteFiller
             (Deformation.Artin.colimitComparison
               (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p E d ⋙ AsSmall.up)
             (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
               (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
                 (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) d.pt ⋙
               AsSmall.up)
             (Deformation.Artin.colimitComparison 𝒵.val.p E d ⋙ AsSmall.up)
             (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v} B S hS
               (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E d)
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
                 (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) d.pt ⋙
               AsSmall.up)
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
               AsSmall.up)
             (AsSmall.down ⋙
-              Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
+              CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p q) d.pt ⋙
               AsSmall.up)
             (baseChangeFiberFiller.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q d.pt))).IsEquivalence ↔
-      (CategoricalPullback.squareComparison
+      (CategoryTheory.Limits.CategoricalPullback.squareComparison
         (Deformation.Artin.colimitComparison
           (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p E d ⋙ AsSmall.up)
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor
         (AsSmall.down ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p
             (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q)) d.pt ⋙
           AsSmall.up)
         (Deformation.Artin.colimitComparison 𝒵.val.p E d ⋙ AsSmall.up)
@@ -139,7 +141,7 @@ lemma isEquivalence_squareComparison_baseChangeRectangle_iff (E : I ⥤ BigFppfO
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   let := isEquivalence_squareComparison_baseChangeFiber.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q d.pt
-  CategoricalPullback.isEquivalence_squareComparison_paste_iff _ _ _ _ _ _ _ _ _
+  CategoryTheory.Limits.CategoricalPullback.isEquivalence_squareComparison_paste_iff _ _ _ _ _ _ _ _ _
 
 /-- **The second pasting of Stacks 0CMT.** Pasting the square of Stacks 0CMR for `p` onto the right
 of the square of the colimits gives a rectangle with the same apex, left leg and right leg as the
@@ -152,11 +154,11 @@ lemma isEquivalence_squareComparison_baseChangeColimitRectangle (E : I ⥤ BigFp
     (hp : letI : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
       letI : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
       letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
-      (CategoricalPullback.squareComparison
+      (CategoryTheory.Limits.CategoricalPullback.squareComparison
         (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)).toFunctor
         (AsSmall.down ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
           AsSmall.up)
         (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
         (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v}
@@ -167,26 +169,26 @@ lemma isEquivalence_squareComparison_baseChangeColimitRectangle (E : I ⥤ BigFp
     letI : (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).val.p.IsFibered :=
       (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
     letI := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
-    (CategoricalPullback.squareComparison
+    (CategoryTheory.Limits.CategoricalPullback.squareComparison
       ((colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor ⋙
         (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up))
       (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
         (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor
       (AsSmall.down ⋙
-        Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+        CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
         AsSmall.up)
       ((colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v}
           B S hS q E)).toFunctor ⋙
         (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up))
-      (CategoricalPullback.pasteFiller
+      (CategoryTheory.Limits.CategoricalPullback.pasteFiller
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (BigFppfOver.twoFibreProductFst.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS
           (BigFppfOver.twoFibreProductSnd.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q) E)).toFunctor
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS p E)).toFunctor
         (colimMap (fiberDiagramMap.{u, v, w, max (u + 1) v w, max u v} B S hS q E)).toFunctor
-        (CategoricalPullback.projFillerOfEq _ _ _ _
+        (CategoryTheory.Limits.CategoricalPullback.projFillerOfEq _ _ _ _
           (colimitSplitFiberTwoFibreProductComparison B S hS 𝒳 𝒴 𝒵 p q E)
           (BigFppfOver.colimMap_twoFibreProductFst_comp_comparison.{u, v, w}
             B S hS 𝒳 𝒴 𝒵 p q E)
@@ -194,7 +196,7 @@ lemma isEquivalence_squareComparison_baseChangeColimitRectangle (E : I ⥤ BigFp
             B S hS 𝒳 𝒴 𝒵 p q E))
         (Deformation.Artin.colimitComparison 𝒳.val.p E d ⋙ AsSmall.up)
         (AsSmall.down ⋙
-          Functor.fiberFunctorOfCompEq (CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
+          CategoryTheory.Functor.fiberFunctorOfCompEq (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p p) d.pt ⋙
           AsSmall.up)
         (Deformation.Artin.colimitComparison 𝒴.val.p E d ⋙ AsSmall.up)
         (canonicalTwoCellUp.{u, v, w, max (u + 1) v w, max u v}
@@ -206,10 +208,11 @@ lemma isEquivalence_squareComparison_baseChangeColimitRectangle (E : I ⥤ BigFp
     (BigFppfOver.twoFibreProduct.{u, v, w} B S hS 𝒳 𝒴 𝒵 p q).property.isFibered
   let := hasColimitsOfSize_cat_fiberDiagram.{u, v, w}
   let := hp
-  (CategoricalPullback.isEquivalence_squareComparison_paste_iff _ _ _ _ _ _ _ _ _).mpr
+  (CategoryTheory.Limits.CategoricalPullback.isEquivalence_squareComparison_paste_iff _ _ _ _ _ _ _ _ _).mpr
     (BigFppfOver.isEquivalence_squareComparison_colimitTwoFibreProduct.{u, v, w}
       B S hS 𝒳 𝒴 𝒵 p q E)
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

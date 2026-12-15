@@ -48,7 +48,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Algebraization
 
@@ -60,7 +60,7 @@ public theorem idealQuotientπ_app_eq_zero_iff (J : X.IdealSheafData) (U : X.aff
     (cokernel.π (C := X.Modules)
         (idealPowerMultiple J 1 (SheafOfModules.unit X.ringCatSheaf)).ι).app U.val s = 0 ↔
       s ∈ J.ideal U := by
-  have h := idealPowerMultiple_unit_obj_affineOpens J 1 U
+  have h := AlgebraicGeometry.idealPowerMultiple_unit_obj_affineOpens J 1 U
   rw [pow_one] at h
   exact (cokernel_π_app_eq_zero_iff (SheafOfModules.unit X.ringCatSheaf)
     (idealPowerMultiple J 1 (SheafOfModules.unit X.ringCatSheaf)) U.val s).trans
@@ -149,7 +149,7 @@ public theorem eq_schemeTheoreticSupport_sup_of_epi (𝓘 J : X.IdealSheafData) 
     (h : cokernel.π (C := X.Modules)
         (idealPowerMultiple J 1 (SheafOfModules.unit X.ringCatSheaf)).ι =
       φ ≫ cokernel.π (C := X.Modules) (idealPowerMultiple 𝓘 m G).ι ≫ e.hom) :
-    J = Scheme.Modules.schemeTheoreticSupport G ⊔ 𝓘 ^ m := by
+    J = AlgebraicGeometry.Scheme.Modules.schemeTheoreticSupport G ⊔ 𝓘 ^ m := by
   refine Scheme.IdealSheafData.ext (funext fun U => ?_)
   change J.ideal U = Module.annihilator Γ(X, U.val) Γ(G, U.val) ⊔ 𝓘.ideal U ^ m
   ext s
@@ -164,7 +164,7 @@ public theorem eq_schemeTheoreticSupport_sup_of_epi (𝓘 J : X.IdealSheafData) 
 private theorem isQuasicoherent_isFiniteType_of_isCoherent_object [IsLocallyNoetherian X]
     (M : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     (M.obj : X.Modules).IsQuasicoherent ∧ (M.obj : X.Modules).IsFiniteType :=
-  haveI : M.obj.IsCoherent := M.property
+  haveI : (Root.SheafOfModules.IsCoherent M.obj) := M.property
   Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent M.obj
 
 /-- A morphism of coherent modules which is an epimorphism among coherent modules is an
@@ -174,12 +174,12 @@ public theorem epi_hom_of_epi [IsLocallyNoetherian X]
     [Epi φ] : Epi (C := X.Modules) φ.hom := by
   have hqcM := (isQuasicoherent_isFiniteType_of_isCoherent_object M).1
   have hqcN := (isQuasicoherent_isFiniteType_of_isCoherent_object N).1
-  have hcohN : N.obj.IsCoherent := N.property
+  have hcohN : (Root.SheafOfModules.IsCoherent N.obj) := N.property
   have hqcQ : (cokernel (C := X.Modules) φ.hom).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel (M := M.obj)
       (N := N.obj) φ.hom
   have hepiπ : Epi (C := X.Modules) (cokernel.π (C := X.Modules) φ.hom) := coequalizer.π_epi
-  have hcohQ : (cokernel (C := X.Modules) φ.hom).IsCoherent :=
+  have hcohQ : (Root.SheafOfModules.IsCoherent (cokernel (C := X.Modules) φ.hom)) :=
     @Stacks.AlgebraicGeometry.CoherentSubquotients.isCoherent_of_epi X _ N.obj _ hcohN hqcQ
       (cokernel.π (C := X.Modules) φ.hom) hepiπ
   let Q : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
@@ -208,7 +208,7 @@ public theorem exists_idealSheaf_sup_eq_of_isEquivalence [IsLocallyNoetherian X]
     ∃ K : X.IdealSheafData, ∀ n, J n = K ⊔ 𝓘 ^ (n + 1) := by
   have hanti : Antitone J := antitone_nat_of_succ_le fun n => le_sup_right.trans (hJ n).ge
   have hle (n : ℕ) : 𝓘 ^ (n + 1) ≤ J n := le_sup_left.trans (hJ n).ge
-  have hcohO : (SheafOfModules.unit X.ringCatSheaf : X.Modules).IsCoherent :=
+  have hcohO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit X.ringCatSheaf : X.Modules)) :=
     Stacks.AlgebraicGeometry.CoherentTFAE.isCoherent_unit X
   let O : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf :=
     ⟨SheafOfModules.unit X.ringCatSheaf, hcohO⟩
@@ -254,7 +254,7 @@ public theorem exists_idealSheaf_sup_eq_of_isEquivalence [IsLocallyNoetherian X]
     fun n => (cancel_epi (ψapp n.unop)).1 (congrArg (fun k => k.hom.app n) huv)))⟩
   have hφepi : Epi φ := C.epi_of_epi_map (hφ ▸ epi_comp ψ eG.inv)
   obtain ⟨hqcG, hftG⟩ := isQuasicoherent_isFiniteType_of_isCoherent_object G
-  exact ⟨Scheme.Modules.schemeTheoreticSupport (G.obj : X.Modules), fun n =>
+  exact ⟨AlgebraicGeometry.Scheme.Modules.schemeTheoreticSupport (G.obj : X.Modules), fun n =>
     eq_schemeTheoreticSupport_sup_of_epi 𝓘 (J n) (n + 1) φ.hom (epi_hom_of_epi φ)
       (eqToIso (completionFunctor_obj X 𝓘 G n).symm ≪≫ e n) (hrel n)⟩
 

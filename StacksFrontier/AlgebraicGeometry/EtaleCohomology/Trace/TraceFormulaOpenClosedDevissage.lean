@@ -47,7 +47,7 @@ dévissage step of the trace formula in any dimension, [Stacks, Tag 03UI] (1).
 
 open CategoryTheory CategoryTheory.Limits
 open AlgebraicGeometry AlgebraicGeometry.Scheme
-open CategoryTheory.FilteredDerived Stacks.Frobenius
+open _root_.Stacks.CategoryTheory.FilteredDerived Stacks.Frobenius
 
 universe u
 
@@ -116,7 +116,7 @@ end Iso
 section Pieces
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} (j : CompactificationOf (Over.mk f))
+  {f : X ⟶ Spec (.of k)} (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -181,7 +181,7 @@ end Pieces
 section Closed
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+  {f : X ⟶ Spec (.of k)} [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q) {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
 
@@ -253,7 +253,7 @@ end Closed
 section Devissage
 
 variable (Λ : Type) [Ring Λ] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
-  {f : X ⟶ Spec (.of k)} [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+  {f : X ⟶ Spec (.of k)} [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q) {U Z : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
   (i : Z ⟶ X) [IsClosedImmersion i] (hij : Set.range jU.base = (Set.range i.base)ᶜ)
@@ -398,7 +398,7 @@ the stalks of `K` at the rational points are perfect, and
 
 in `Λ^natural`, for the canonical actions. -/
 def CanonicalTraceFormula {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-    (j : CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : CochainComplex.Plus (EtaleModules.{u, 0} Λ X)) :
     Prop :=
   ∃ (hX : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ f j kbar K)))
@@ -409,7 +409,7 @@ def CanonicalTraceFormula {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
         (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.val K))
 
 variable {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [QuasiCompact f] [LocallyOfFiniteType f]
-  (j : CompactificationOf (Over.mk f)) {U Z : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) {U Z : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU]
   (i : Z ⟶ X) [IsClosedImmersion i] (hij : Set.range jU.base = (Set.range i.base)ᶜ)
 
 include hij in

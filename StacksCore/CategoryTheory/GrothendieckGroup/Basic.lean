@@ -66,19 +66,21 @@ quotient functor `𝒜 ⥤ 𝒜/𝒞` by a Serre subcategory `𝒞`.
 
 @[expose] public section
 
+namespace Stacks
 universe w v v' u u'
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits ZeroObject
+open _root_.CategoryTheory.Limits ZeroObject
 
-variable (C : Type u) [Category.{v} C] [HasZeroMorphisms C]
+variable (C : Type u) [CategoryTheory.Category.{v} C] [HasZeroMorphisms C]
 
 /-- `IsRelation C x` says that `x` is one of the relations `[S.X₂] - [S.X₁] - [S.X₃]` in the free
 abelian group on the objects of `C`, one for each short exact sequence `S`. -/
 inductive GrothendieckGroup.IsRelation : FreeAddCommGroup C → Prop
   /-- The relation `[S.X₂] - [S.X₁] - [S.X₃]` of a short exact sequence `S`. -/
-  | ofShortExact {S : ShortComplex C} (hS : S.ShortExact) :
+  | ofShortExact {S : CategoryTheory.ShortComplex C} (hS : S.ShortExact) :
       IsRelation (.of S.X₂ - .of S.X₁ - .of S.X₃)
 
 /-- The relations `[S.X₂] - [S.X₁] - [S.X₃]` in the free abelian group on the objects of `C`,
@@ -129,7 +131,7 @@ lemma mk_eq_zero_iff {x : FreeAddCommGroup C} :
 
 /-- The universal property: a function on objects that is additive on short exact sequences
 induces a homomorphism out of `K₀(C)`. -/
-def lift (f : C → G) (hf : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃) :
+def lift (f : C → G) (hf : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃) :
     GrothendieckGroup C →+ G :=
   QuotientAddGroup.lift _ (FreeAddCommGroup.lift f) <| (AddSubgroup.closure_le _).2 <| by
     rintro _ ⟨hS⟩
@@ -138,7 +140,7 @@ def lift (f : C → G) (hf : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → f S.
 /-- `lift f hf` sends the class of a formal sum of objects `x` to `FreeAddCommGroup.lift f x`. -/
 @[simp]
 lemma lift_mk {f : C → G}
-    (hf : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃)
+    (hf : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃)
     (x : FreeAddCommGroup C) : lift f hf (mk x) = FreeAddCommGroup.lift f x :=
   rfl
 
@@ -160,17 +162,17 @@ abbrev of (X : C) : GrothendieckGroup C := mk (FreeAddCommGroup.of X)
 
 /-- The class of the middle term of a short exact sequence is the sum of the other two. -/
 @[stacks 02MU "the relation `[B] = [A] + [C]` of a short exact sequence"]
-lemma additivity {S : ShortComplex C} (hS : S.ShortExact) : of S.X₂ = of S.X₁ + of S.X₃ := by
+lemma additivity {S : CategoryTheory.ShortComplex C} (hS : S.ShortExact) : of S.X₂ = of S.X₁ + of S.X₃ := by
   have h := mk_eq_zero_iff.2 (AddSubgroup.mem_closure_of_mem (IsRelation.ofShortExact hS))
   rwa [map_sub, map_sub, sub_sub, sub_eq_zero] at h
 
-variable {D : Type u'} [Category.{v'} D] [HasZeroMorphisms D]
+variable {D : Type u'} [CategoryTheory.Category.{v'} D] [HasZeroMorphisms D]
 
 /-- The homomorphism `K₀(F) : K₀(C) → K₀(D)`, `[X] ↦ [F(X)]`, induced by a functor preserving
 zero morphisms and short exact sequences. -/
 @[stacks 02MV "for any functor preserving zero morphisms and short exact sequences"]
 def map (F : C ⥤ D) [F.PreservesZeroMorphisms]
-    (hF : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact) :
+    (hF : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact) :
     GrothendieckGroup C →+ GrothendieckGroup D :=
   lift (fun X ↦ of (F.obj X)) fun _ hS ↦ additivity (hF hS)
 
@@ -191,7 +193,7 @@ lemma of_eq_of_iff {X Y : C} :
 proves it from `lift_mk` and `FreeAddCommGroup.lift_apply_of`, since `of X` is
 `mk (FreeAddCommGroup.of X)`. -/
 lemma lift_of {f : C → G}
-    (hf : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃) (X : C) :
+    (hf : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → f S.X₂ = f S.X₁ + f S.X₃) (X : C) :
     lift f hf (of X) = f X := by
   rw [lift_mk, FreeAddCommGroup.lift_apply_of]
 
@@ -225,8 +227,8 @@ lemma hom_ext {M : Type*} [AddMonoid M] {φ ψ : GrothendieckGroup C →+ M}
 
 /-- A zero object has class `0`. -/
 lemma of_eq_zero_of_isZero {X : C} (hX : IsZero X) : of X = 0 := by
-  have hS : (ShortComplex.mk (𝟙 X) (𝟙 X) (hX.eq_of_src _ _)).ShortExact :=
-    { exact := ShortComplex.exact_of_isZero_X₂ _ hX }
+  have hS : (CategoryTheory.ShortComplex.mk (𝟙 X) (𝟙 X) (hX.eq_of_src _ _)).ShortExact :=
+    { exact := CategoryTheory.ShortComplex.exact_of_isZero_X₂ _ hX }
   have := additivity hS
   rwa [left_eq_add] at this
 
@@ -237,10 +239,10 @@ lemma of_zero [HasZeroObject C] : of (0 : C) = 0 :=
 
 /-- In a category with a zero object, isomorphic objects have the same class. -/
 lemma of_eq_of_iso [HasZeroObject C] {X Y : C} (e : X ≅ Y) : of X = of Y := by
-  let S := ShortComplex.mk e.hom (0 : Y ⟶ 0) comp_zero
+  let S := CategoryTheory.ShortComplex.mk e.hom (0 : Y ⟶ 0) comp_zero
   have hS : S.ShortExact :=
     { exact := by
-        rw [(ShortComplex.HomologyData.ofIsColimitCokernelCofork S rfl _
+        rw [(CategoryTheory.ShortComplex.HomologyData.ofIsColimitCokernelCofork S rfl _
           (CokernelCofork.IsColimit.ofEpiOfIsZero (CokernelCofork.ofπ (0 : S.X₂ ⟶ 0) comp_zero)
             inferInstance (isZero_zero C))).exact_iff]
         simpa using isZero_zero C
@@ -249,13 +251,13 @@ lemma of_eq_of_iso [HasZeroObject C] {X Y : C} (e : X ≅ Y) : of X = of Y := by
 
 /-- The class of a binary biproduct is the sum of the classes of the two factors. -/
 @[simp]
-lemma of_biprod {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
+lemma of_biprod {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [HasZeroObject C]
     (X Y : C) [HasBinaryBiproduct X Y] : of (X ⊞ Y) = of X + of Y :=
-  additivity (ShortComplex.Splitting.ofHasBinaryBiproduct X Y).shortExact
+  additivity (CategoryTheory.ShortComplex.Splitting.ofHasBinaryBiproduct X Y).shortExact
 
 /-- With binary biproducts, every element of `K₀(C)` is a difference `[X] - [Y]` of the classes
 of two objects. -/
-lemma exists_eq_of_sub_of {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C]
+lemma exists_eq_of_sub_of {C : Type u} [CategoryTheory.Category.{v} C] [CategoryTheory.Preadditive C] [HasZeroObject C]
     [HasBinaryBiproducts C] (x : GrothendieckGroup C) : ∃ X Y : C, x = of X - of Y := by
   induction x with
   | zero => exact ⟨0, 0, by simp⟩
@@ -273,7 +275,7 @@ variable {E : Type*} [Category* E] [HasZeroMorphisms E]
 /-- `K₀(F)` sends the class of `X` to the class of `F(X)`. -/
 @[simp, stacks 02MV "`K₀(F)[A] = [F(A)]`"]
 lemma map_of (F : C ⥤ D) [F.PreservesZeroMorphisms]
-    (hF : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact) (X : C) :
+    (hF : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact) (X : C) :
     map F hF (of X) = of (F.obj X) := by
   rw [map, lift_of]
 
@@ -285,8 +287,8 @@ lemma map_id : map (𝟭 C) (fun _ hS ↦ hS) = AddMonoidHom.id _ := by
 
 /-- `K₀` of a composite of two functors is the composite of their maps on `K₀`. -/
 lemma map_comp (F : C ⥤ D) (G : D ⥤ E) [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms]
-    (hF : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact)
-    (hG : ∀ ⦃S : ShortComplex D⦄, S.ShortExact → (S.map G).ShortExact) :
+    (hF : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact)
+    (hG : ∀ ⦃S : CategoryTheory.ShortComplex D⦄, S.ShortExact → (S.map G).ShortExact) :
     map (F ⋙ G) (fun _ hS ↦ hG (hF hS)) = (map G hG).comp (map F hF) := by
   ext X
   simp
@@ -296,8 +298,8 @@ induce the same map on `K₀`; no naturality is needed. For a natural isomorphis
 `map_eq_of_iso`. -/
 lemma map_congr [HasZeroObject D] {F G : C ⥤ D} [F.PreservesZeroMorphisms]
     [G.PreservesZeroMorphisms] (e : ∀ X, F.obj X ≅ G.obj X)
-    (hF : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact)
-    (hG : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map G).ShortExact) :
+    (hF : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact)
+    (hG : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map G).ShortExact) :
     map F hF = map G hG := by
   ext X
   simpa using of_eq_of_iso (e X)
@@ -306,8 +308,8 @@ lemma map_congr [HasZeroObject D] {F G : C ⥤ D} [F.PreservesZeroMorphisms]
 `K₀`. -/
 lemma map_eq_of_iso [HasZeroObject D] {F G : C ⥤ D} [F.PreservesZeroMorphisms]
     [G.PreservesZeroMorphisms] (e : F ≅ G)
-    (hF : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact)
-    (hG : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map G).ShortExact) :
+    (hF : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact)
+    (hG : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map G).ShortExact) :
     map F hF = map G hG :=
   map_congr e.app hF hG
 
@@ -316,7 +318,7 @@ lemma map_eq_of_iso [HasZeroObject D] {F G : C ⥤ D} [F.PreservesZeroMorphisms]
 `K₀(𝒜) → K₀(𝒜/𝒞)` in Stacks 02MX (1). -/
 @[stacks 02MX "(1), surjectivity, for any essentially surjective `F` to a category with `0`"]
 lemma map_surjective [HasZeroObject D] (F : C ⥤ D) [F.PreservesZeroMorphisms] [F.EssSurj]
-    (hF : ∀ ⦃S : ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact) :
+    (hF : ∀ ⦃S : CategoryTheory.ShortComplex C⦄, S.ShortExact → (S.map F).ShortExact) :
     Function.Surjective (map F hF) := by
   intro y
   induction y with
@@ -335,3 +337,4 @@ end map
 end GrothendieckGroup
 
 end CategoryTheory
+end Stacks

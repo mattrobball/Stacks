@@ -58,10 +58,11 @@ universe as the site.
 * [Stacks Project, Tag 0312](https://stacks.math.columbia.edu/tag/0312)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -267,8 +268,9 @@ theorem IsWeaklyAssociatedPrime.tensorProduct_of_flat_square {R A R' A' M : Type
 end CommutativeAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-- The affine chart presentation of a pair of geometric stalks at a geometric point `x̄` of `X`:
@@ -340,16 +342,16 @@ equal. Stacks 0CU8 itself, with neither input assumed, is
 `weaklyAssociatedPoints_modulePushforward_eq_image_of_isAffineHom_locallyNoetherian`. -/
 theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isAffineHom
     (hf : IsAffineHom B S hS f.hom)
-    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (hX : HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (h0CU2 : IsAffineHom B S hS f.hom →
-      HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) →
-      F.IsQuasicoherentOnSite →
+      HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) →
+      (SheafOfModules.IsQuasicoherentOnSite F) →
       weaklyAssociatedPoints B S hS Y ((modulePushforward B S hS f).obj F) ⊆
         pointsMap B S hS X.obj f.hom '' weaklyAssociatedPoints B S hS X F)
     (h05VP : IsAffineHom B S hS f.hom →
-      HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T) →
-      F.IsQuasicoherentOnSite →
+      HasEtaleLocalProperty B S hS X.obj (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) →
+      (SheafOfModules.IsQuasicoherentOnSite F) →
       ∀ xbar : GeometricPoint B S hS X.obj,
         HasAffineStalkSquare B S hS f F ((modulePushforward B S hS f).obj F) xbar) :
     weaklyAssociatedPoints B S hS Y ((modulePushforward B S hS f).obj F) =
@@ -362,3 +364,4 @@ theorem weaklyAssociatedPoints_modulePushforward_eq_image_of_isAffineHom
 end AlgebraicGeometry.Space
 
 end
+end Stacks

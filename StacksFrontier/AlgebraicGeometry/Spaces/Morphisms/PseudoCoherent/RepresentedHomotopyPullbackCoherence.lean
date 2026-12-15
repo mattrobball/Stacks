@@ -55,15 +55,17 @@ Nothing here is registered.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedToposHom_pullbackModules_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -72,15 +74,15 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 attribute [local instance 6000] preadditive_smallEtaleModules_model
 
 attribute [local instance]
-  _root_.AlgebraicGeometry.SmallEtale.preservesFiniteLimits_associatedModule
+  SmallEtale.preservesFiniteLimits_associatedModule
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The Zariski side -/
 
 section Zariski
 
-variable {X Y Z : Scheme.{u}}
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}}
 
 /-- The compositor `Scheme.Modules.pullbackComp` of the pullbacks of modules on schemes and the
 compositor of the inverse images of modules on ringed spaces correspond under
@@ -88,23 +90,23 @@ compositor of the inverse images of modules on ringed spaces correspond under
 the same direct images. -/
 theorem pullbackComp_pullbackIso_compCoherence (a : X ⟶ Y) (b : Y ⟶ Z) (h : a ≫ b = a ≫ b)
     (M : Z.Modules) :
-    (Scheme.Modules.pullbackComp a b).hom.app M ≫
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp a b).hom.app M ≫
         (Stacks.ProjectiveBundleQuotients.pullbackIso (a ≫ b)).hom.app M =
       (Stacks.ProjectiveBundleQuotients.pullbackIso a).hom.app
-          ((Scheme.Modules.pullback b).obj M) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pullback b).obj M) ≫
         (RingedSpaceModuleAdjunction.modulePullback a.toLRSHom.toShHom).map
           ((Stacks.ProjectiveBundleQuotients.pullbackIso b).hom.app M) ≫
         (schemeFactorModulePullbackIso a b (a ≫ b) h).hom.app M :=
-  Functor.leftAdjointUniq_compCoherence (Scheme.Modules.pullbackPushforwardAdjunction a)
+  CategoryTheory.Functor.leftAdjointUniq_compCoherence (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction a)
     (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction a.toLRSHom.toShHom)
-    (Scheme.Modules.pullbackPushforwardAdjunction b)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction b)
     (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction b.toLRSHom.toShHom)
-    (Scheme.Modules.pullbackPushforwardAdjunction (a ≫ b))
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (a ≫ b))
     (RingedSpaceModuleAdjunction.modulePullbackPushforwardAdjunction
       (a.toLRSHom.toShHom ≫ b.toLRSHom.toShHom))
-    (Scheme.Modules.pullbackComp a b)
+    (AlgebraicGeometry.Scheme.Modules.pullbackComp a b)
     (Stacks.DerivedPullback.Composition.modulePullbackComp a.toLRSHom.toShHom b.toLRSHom.toShHom)
-    (Scheme.Modules.pushforwardComp a b) (Scheme.Modules.conjugateEquiv_pullbackComp_inv a b)
+    (AlgebraicGeometry.Scheme.Modules.pushforwardComp a b) (AlgebraicGeometry.Scheme.Modules.conjugateEquiv_pullbackComp_inv a b)
     (Stacks.AlgebraicGeometry.FlatSourceBaseChange.conjugateEquiv_modulePullbackComp_inv _ _) M
 
 end Zariski
@@ -186,12 +188,12 @@ variable {T'' T' T : BigFppfOver B S hS} (f : T'' ⟶ T') (g : T' ⟶ T)
 `AlgebraicGeometry.Space.representedModulePullbackIso_comp` read through the equivalences of the
 small étale sites of the represented algebraic spaces with those of their schemes. -/
 theorem representedModuleEquivalencePullbackSquare_compCoherence :
-    Functor.UnderivedCompCoherence (representedModuleEquivalencePullbackSquare B S hS g)
+    CategoryTheory.Functor.UnderivedCompCoherence (representedModuleEquivalencePullbackSquare B S hS g)
       (representedModuleEquivalencePullbackSquare B S hS f)
       (representedModuleEquivalencePullbackSquare B S hS (f ≫ g))
       (representedSchemeModulePullbackCompIso B S hS f g).hom
       (representedModulePullbackCompIso B S hS f g).hom :=
-  Functor.underivedCompCoherence_equivalenceConjSquare _ _ _
+  CategoryTheory.Functor.underivedCompCoherence_equivalenceConjSquare _ _ _
     (representedModulePullbackIso_comp B S hS f g (relativelyRepresentable_yoneda_map B S hS f)
       (relativelyRepresentable_yoneda_map B S hS g)
       (relativelyRepresentable_yoneda_map B S hS (f ≫ g)))
@@ -200,22 +202,22 @@ theorem representedModuleEquivalencePullbackSquare_compCoherence :
 compose: the squares of the comparison of the sites compose, and so do the identifications of
 Stacks 03LC (1) (`AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso_comp`). -/
 theorem representedAssociatedModulePullbackFunctorIso_compCoherence :
-    Functor.UnderivedCompCoherence (representedAssociatedModulePullbackFunctorIso B S hS g)
+    CategoryTheory.Functor.UnderivedCompCoherence (representedAssociatedModulePullbackFunctorIso B S hS g)
       (representedAssociatedModulePullbackFunctorIso B S hS f)
       (representedAssociatedModulePullbackFunctorIso B S hS (f ≫ g))
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map f)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map f)
         ((BigFppfOver.toScheme B S hS).map g)).hom
       (representedModulePullbackCompIso B S hS f g).hom :=
-  Functor.underivedCompCoherence_pastedUnderivedSquare
+  CategoryTheory.Functor.underivedCompCoherence_pastedUnderivedSquare
     (representedModuleEquivalencePullbackSquare_compCoherence f g)
-    (fun M => _root_.AlgebraicGeometry.SmallEtale.associatedModuleObjBaseChangeIso_comp
+    (fun M => SmallEtale.associatedModuleObjBaseChangeIso_comp
       (associatedBigEtaleSite B) f.left g.left M)
 
 /-- **The identifications `h_g^* ∘ ε^* ≅ ε^* ∘ r^*` on modules are compatible with the
 compositors**: the compositor of Stacks 03D6 followed by the 2-isomorphism of Stacks 03G8 on the
 small étale sides, and the compositor of the inverse images of modules on the Zariski sides. -/
 theorem representedAssociatedModulePullbackModulesIso_compCoherence :
-    Functor.UnderivedCompCoherence (representedAssociatedModulePullbackModulesIso g)
+    CategoryTheory.Functor.UnderivedCompCoherence (representedAssociatedModulePullbackModulesIso g)
       (representedAssociatedModulePullbackModulesIso f)
       (representedAssociatedModulePullbackModulesIso (f ≫ g))
       (schemeFactorModulePullbackIso ((BigFppfOver.toScheme B S hS).map f)
@@ -228,7 +230,7 @@ theorem representedAssociatedModulePullbackModulesIso_compCoherence :
           (representedSpaceMap B S hS g)).pullbackModulesIso) ≪≫
         eqToIso (congrArg (fun m ↦ (smallEtaleRingedToposHom B S hS m).toModulesHom.pullbackModules)
           (representedSpaceMap_comp_eq B S hS f g (f ≫ g) rfl))).hom :=
-  Functor.underivedCompCoherence_transferredUnderivedSquare_eqToIso _ _
+  CategoryTheory.Functor.underivedCompCoherence_transferredUnderivedSquare_eqToIso _ _
     (toModulesHom_pullbackModules_eq_modulePullback B S hS
       (representedSpaceMap B S hS f ≫ representedSpaceMap B S hS g)) _ _ _
     (congrArg₂ (fun (a : Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T) ⥤
@@ -257,7 +259,7 @@ unbounded homotopy categories: every identification and compositor involved is, 
 a complex, the image of its underived counterpart applied degreewise. -/
 theorem representedHomotopyPullbackCoherence_app {T'' T' T : BigFppfOver B S hS} (f : T'' ⟶ T')
     (g : T' ⟶ T) :
-    Functor.UnderivedCompCoherence (representedAssociatedModulePullbackHomotopyIso g)
+    CategoryTheory.Functor.UnderivedCompCoherence (representedAssociatedModulePullbackHomotopyIso g)
       (representedAssociatedModulePullbackHomotopyIso f)
       (representedAssociatedModulePullbackHomotopyIso (f ≫ g))
       (schemeFactorMapHomotopyIso ((BigFppfOver.toScheme B S hS).map f)
@@ -266,7 +268,7 @@ theorem representedHomotopyPullbackCoherence_app {T'' T' T : BigFppfOver B S hS}
       (smallEtalePullbackMapHomotopyFactorIso (representedSpaceMap B S hS f)
         (representedSpaceMap B S hS g) (representedSpaceMap B S hS (f ≫ g))
         (representedSpaceMap_comp_eq B S hS f g (f ≫ g) rfl)).hom := by
-  refine Functor.underivedCompCoherence_mapHomotopyCategory
+  refine CategoryTheory.Functor.underivedCompCoherence_mapHomotopyCategory
     (ug := representedAssociatedModulePullbackModulesIso g)
     (uf := representedAssociatedModulePullbackModulesIso f)
     (uk := representedAssociatedModulePullbackModulesIso (f ≫ g))
@@ -281,7 +283,7 @@ theorem representedHomotopyPullbackCoherence_app {T'' T' T : BigFppfOver B S hS}
         eqToIso (congrArg (fun m ↦ (smallEtaleRingedToposHom B S hS m).toModulesHom.pullbackModules)
           (representedSpaceMap_comp_eq B S hS f g (f ≫ g) rfl))).hom)
     ?_ ?_ ?_ ?_ ?_ ?_
-  iterate 3 exact fun K => Functor.mapHomotopyCategoryUnderivedIso_hom_app_quotient _ _ K
+  iterate 3 exact fun K => CategoryTheory.Functor.mapHomotopyCategoryUnderivedIso_hom_app_quotient _ _ K
   · exact fun K => schemeFactorMapHomotopyIso_hom_app_quotient _ _ _ _ K
   · intro K
     convert smallEtalePullbackMapHomotopyFactorIso_hom_app_quotient (representedSpaceMap B S hS f)
@@ -308,3 +310,4 @@ end Homotopy
 end AlgebraicGeometry.Space
 
 end
+end Stacks

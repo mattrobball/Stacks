@@ -73,7 +73,7 @@ theorem isGE_etaleModuleDerivedDirectImageUnbounded_obj (Λ : Type r) [Ring Λ] 
 theorem isGE_etaleModuleDerivedInverseImage_obj (Λ : Type r) [CommRing Λ] {W X : Scheme.{u}}
     (g : W ⟶ X) (K : DerivedCategory (EtaleModules.{u, r} Λ X)) (a : ℤ) (hK : K.IsGE a) :
     ((etaleModuleDerivedInverseImage.{u, r} Λ g).obj K).IsGE a :=
-  Functor.isGE_obj_mapDerivedCategory (etaleModuleInverseImage.{u, r} Λ g) K a hK
+  CategoryTheory.Functor.isGE_obj_mapDerivedCategory (etaleModuleInverseImage.{u, r} Λ g) K a hK
 
 /-- **The inverse image of an object with torsion cohomology sheaves has torsion cohomology
 sheaves**: the inverse image is exact and carries torsion sheaves to torsion sheaves. -/
@@ -85,7 +85,7 @@ theorem isTorsionEtaleModule_homology_etaleModuleDerivedInverseImage_obj (Λ : T
       ((DerivedCategory.homologyFunctor (EtaleModules.{u, 0} Λ W) n).obj
         ((etaleModuleDerivedInverseImage.{u, 0} Λ g).obj K)) :=
   IsTorsionEtaleModule.of_iso Λ W
-    (((etaleModuleInverseImage.{u, 0} Λ g).mapDerivedCategoryHomologyIso n).app K).symm
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModuleInverseImage.{u, 0} Λ g) n)).app K).symm
     (isTorsionEtaleModule_etaleModuleInverseImage_obj Λ g _ (hK n))
 
 end Stacks.EtaleCohomology

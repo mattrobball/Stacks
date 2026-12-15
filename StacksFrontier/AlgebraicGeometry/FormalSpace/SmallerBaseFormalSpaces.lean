@@ -42,15 +42,17 @@ base.
 * [Stacks Project, Tag 0AIS](https://stacks.math.columbia.edu/tag/0AIS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (V S : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V) (hS : B.Contains S)
   (g : B.obj hV ⟶ B.obj hS)
 
 attribute [local instance] bigFppfOver_subcanonical
@@ -143,22 +145,22 @@ theorem exists_smallerBaseAffineDiagramLift {I : Type w} [Category.{w'} I]
     (D : I ⥤ BigAffineFppf B S hS) (G : FppfSheaf B V hV)
     (e : (smallerBaseSheafFunctor B V S hV hS g).obj G ≅
       colimit (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
     ∃ (ψ : ∀ i, (D.obj i).obj ⟶ Over.mk g)
       (hψ : ∀ ⦃i j : I⦄ (f : i ⟶ j), (D.map f).hom ≫ ψ j = ψ i),
       Nonempty (G ≅ colimit (smallerBaseAffineDiagramLift B V S hV hS g D ψ hψ ⋙
         BigAffineFppf.inclusion B V hV ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV))) := by
+          CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV))) := by
   let e' : (smallerBaseSheafFunctor B V S hV hS g).obj G ≅
       colimit ((D ⋙ BigAffineFppf.inclusion B S hS) ⋙
         (BigFppfOver.topology B S hS).uliftYoneda.{u + 1}) :=
     e ≪≫ HasColimit.isoOfNatIso (Functor.isoWhiskerLeft (D ⋙ BigAffineFppf.inclusion B S hS)
-      (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).symm)
+      (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B S hS)).symm)
   obtain ⟨ψ, hψ, he⟩ := exists_smallerBase_structure B V S hV hS g _ G e'
   obtain ⟨eG⟩ := nonempty_iso_colimit_smallerBaseDiagramLift B V S hV hS g _ ψ hψ G e' he
   exact ⟨ψ, hψ, ⟨eG ≪≫ HasColimit.isoOfNatIso (Functor.isoWhiskerLeft
     (smallerBaseAffineDiagramLift B V S hV hS g D ψ hψ ⋙ BigAffineFppf.inclusion B V hV)
-    (Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B V hV)))⟩⟩
+    (CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology B V hV)))⟩⟩
 
 /-- A presentation of `G` by a diagram of affine objects over `V` gives a presentation of the
 attached sheaf by the same diagram viewed over `S`. -/
@@ -166,10 +168,10 @@ def smallerBaseColimitIso {I : Type w} [Category.{w'} I]
     [HasColimitsOfShape I (FppfSheaf B S hS)] [HasColimitsOfShape I (FppfSheaf B V hV)]
     (D : I ⥤ BigAffineFppf B V hV) (G : FppfSheaf B V hV)
     (e : G ≅ colimit (D ⋙ BigAffineFppf.inclusion B V hV ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV))) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B V hV))) :
     (smallerBaseSheafFunctor B V S hV hS g).obj G ≅
       colimit ((D ⋙ smallerBaseAffineFunctor B V S hV hS g) ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) :=
   (smallerBaseSheafFunctor B V S hV hS g).mapIso e ≪≫
     preservesColimitIso (smallerBaseSheafFunctor B V S hV hS g) _ ≪≫
     HasColimit.isoOfNatIso (Functor.isoWhiskerLeft (D ⋙ BigAffineFppf.inclusion B V hV)
@@ -242,7 +244,7 @@ theorem satisfiesSetTheoreticCondition_of_smallerBaseSheafFunctor (G : FppfSheaf
       (Iso.refl _) (by simp) (by simp) (by rwa [Iso.refl_hom, Category.comp_id])
       (by rwa [Iso.refl_hom, Category.comp_id])
   obtain ⟨GR, kV, -, -, hkV', R₀, ⟨eR₀⟩⟩ :=
-    exists_epi_lift_of_iso_uliftYoneda B V S hV hS g (pullback fV fV) R
+    exists_epi_lift_of_iso_uliftYoneda B V S hV hS g (Limits.pullback fV fV) R
       (k ≫ hpb.isoPullback.inv) inferInstance eR
   exact ⟨U₀, R₀, GU, GR, ⟨eU₀⟩, ⟨eR₀⟩, fV, hfV', kV, hkV'⟩
 
@@ -289,12 +291,12 @@ theorem exists_smallerBaseAtlas (G : FppfSheaf B V hV) {I : Type (u + 1)}
     (het : ∀ i, IsRepresentableEtale B S hS (f i))
     (hsurj : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
       Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc f)) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc f)) :
     letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B V hV) := Sheaf.instHasColimitsOfSize
     ∃ (Xi' : I → FppfSheaf B V hV) (f' : ∀ i, Xi' i ⟶ G)
       (_ : ∀ i, (smallerBaseSheafFunctor B V S hV hS g).obj (Xi' i) ≅ Xi i),
       (∀ i, IsAffineFormalAlgebraicSpace B V hV (Xi' i)) ∧
-        (∀ i, IsRepresentableEtale B V hV (f' i)) ∧ Sheaf.IsLocallySurjective (Sigma.desc f') := by
+        (∀ i, IsRepresentableEtale B V hV (f' i)) ∧ Sheaf.IsLocallySurjective (Limits.Sigma.desc f') := by
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let _ : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B V hV) := Sheaf.instHasColimitsOfSize
   let Ψ := smallerBaseSheafFunctor B V S hV hS g
@@ -306,14 +308,14 @@ theorem exists_smallerBaseAtlas (G : FppfSheaf B V hV) {I : Type (u + 1)}
       rw [hf' i]
       exact IsRepresentableEtale.comp B S hS (isRepresentableEtale_of_isIso B S hS _) (het i)
     exact (representableEtale_smallerBaseULiftMap_iff B V S hV hS g (f' i).hom).mp h
-  · have h1 : sigmaComparison Ψ Xi' ≫ Ψ.map (Sigma.desc f') =
-        Limits.Sigma.map (fun i => (ε i).hom) ≫ Sigma.desc f := by
+  · have h1 : sigmaComparison Ψ Xi' ≫ Ψ.map (Limits.Sigma.desc f') =
+        Limits.Sigma.map (fun i => (ε i).hom) ≫ Limits.Sigma.desc f := by
       rw [sigmaComparison_map_desc]
       refine Sigma.hom_ext _ _ fun i => ?_
       rw [Sigma.ι_comp_desc, Sigma.ι_map_assoc, Sigma.ι_comp_desc]
       exact hf' i
-    have : Epi (Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
-    have h2 : Epi (sigmaComparison Ψ Xi' ≫ Ψ.map (Sigma.desc f')) := by
+    have : Epi (Limits.Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
+    have h2 : Epi (sigmaComparison Ψ Xi' ≫ Ψ.map (Limits.Sigma.desc f')) := by
       rw [h1]
       infer_instance
     rw [Sheaf.isLocallySurjective_iff_epi]
@@ -391,9 +393,9 @@ theorem hasAffineEtaleAtlasWithProperty_of_iso {X Y : FppfSheaf B S hS} (e : X �
   refine ⟨I, Xi, fun i ↦ f i ≫ e.hom, haff,
     fun i ↦ IsRepresentableEtale.comp B S hS (het i) (isRepresentableEtale_of_isIso B S hS e.hom),
     ?_, hP⟩
-  have h : Sigma.desc (fun i ↦ f i ≫ e.hom) = Sigma.desc f ≫ e.hom :=
+  have h : Limits.Sigma.desc (fun i ↦ f i ≫ e.hom) = Limits.Sigma.desc f ≫ e.hom :=
     Sigma.hom_ext _ _ fun i ↦ by simp
-  have _ : Epi (Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
+  have _ : Epi (Limits.Sigma.desc f) := (Sheaf.isLocallySurjective_iff_epi _).mp hsurj
   rw [h]
   exact (Sheaf.isLocallySurjective_iff_epi _).mpr (epi_comp _ _)
 
@@ -420,3 +422,4 @@ theorem isLocallyNoetherian_of_smallerBaseSheafFunctor (G : FppfSheaf B V hV)
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

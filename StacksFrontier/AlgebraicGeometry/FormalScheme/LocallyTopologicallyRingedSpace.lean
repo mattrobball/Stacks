@@ -37,11 +37,13 @@ universe `u` is used for the underlying space and the rings of sections.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace TopCommRingCat
+open scoped _root_.TopCommRingCat
 
 /-- An isomorphism of topological commutative rings is a local homomorphism of the underlying
 rings: a unit in the target pulls back to a unit. -/
@@ -55,10 +57,11 @@ theorem isLocalHom_val_of_isIso {R S : TopCommRingCat.{u}} (φ : R ⟶ S) [IsIso
 end TopCommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A *locally topologically ringed space* is a topological space `X` together with a sheaf
 `𝒪_X` of topological rings whose stalks are local rings when one forgets the topology. -/
-structure LocallyTopologicallyRingedSpace extends SheafedSpace TopCommRingCat.{u} where
+structure LocallyTopologicallyRingedSpace extends AlgebraicGeometry.SheafedSpace TopCommRingCat.{u} where
   /-- Forgetting the topologies, the stalks of a locally topologically ringed space are local
   rings. -/
   isLocalRing : ∀ x, IsLocalRing (presheaf.stalk x).α
@@ -104,7 +107,7 @@ def id (X : LTRS.{u}) : X ⟶ X where
   toHom := 𝟙 X.toPresheafedSpace
   isLocalHom x := by
     rw [show (𝟙 X.toPresheafedSpace : X.toPresheafedSpace ⟶ _).stalkMap x = 𝟙 _ from
-      PresheafedSpace.stalkMap.id X.toPresheafedSpace x]
+      AlgebraicGeometry.PresheafedSpace.stalkMap.id X.toPresheafedSpace x]
     exact isLocalHom_id _
 
 /-- Composition of morphisms of locally topologically ringed spaces, which is the composition of
@@ -114,7 +117,7 @@ def comp {X Y Z : LTRS.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) : X ⟶ Z where
   isLocalHom x := by
     have hf : IsLocalHom (f.toHom.stalkMap x).val := f.isLocalHom x
     have hg : IsLocalHom (g.toHom.stalkMap (f.toHom.base x)).val := g.isLocalHom _
-    rw [PresheafedSpace.stalkMap.comp]
+    rw [AlgebraicGeometry.PresheafedSpace.stalkMap.comp]
     exact RingHom.isLocalHom_comp (f.toHom.stalkMap x).val (g.toHom.stalkMap _).val
 
 /-- The category `LTRS` of locally topologically ringed spaces. -/
@@ -135,15 +138,16 @@ theorem comp_toHom {X Y Z : LTRS.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 /-- The forgetful functor from `LTRS` to sheaves of topological rings on a space. -/
 @[simps]
-def forgetToSheafedSpace : LTRS.{u} ⥤ SheafedSpace TopCommRingCat.{u} where
+def forgetToSheafedSpace : LTRS.{u} ⥤ AlgebraicGeometry.SheafedSpace TopCommRingCat.{u} where
   obj X := X.toSheafedSpace
   map f := InducedCategory.homMk f.toHom
 
 /-- The forgetful functor from `LTRS` to topological spaces. -/
 @[simps!]
 def forgetToTop : LTRS.{u} ⥤ TopCat.{u} :=
-  forgetToSheafedSpace ⋙ SheafedSpace.forget _
+  forgetToSheafedSpace ⋙ AlgebraicGeometry.SheafedSpace.forget _
 
 end LocallyTopologicallyRingedSpace
 
 end AlgebraicGeometry
+end Stacks

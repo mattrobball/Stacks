@@ -46,11 +46,13 @@ derivation with no vanishing condition beyond the Leibniz rule.
 
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory Opposite TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SheafOfModules
+open scoped _root_.AlgebraicGeometry
 
 /-- The constant presheaf of commutative rings `ℤ` on a topological space. -/
 noncomputable def constIntPresheaf (T : TopCat.{u}) : (Opens T)ᵒᵖ ⥤ CommRingCat.{u} :=
@@ -82,7 +84,7 @@ theorem constIntMap_app_eq_zero {T : TopCat.{u}} {P : (Opens T)ᵒᵖ ⥤ CommRi
 /-- A relative derivation of `𝒪_X` which annihilates every section pulled back along the
 comorphism of `f : X ⟶ S` is a relative derivation along the structural map `f⁻¹ 𝒪_S ⟶ 𝒪_X`.
 -/
-noncomputable def ofComorphism {X S : Scheme.{u}} (f : X ⟶ S) {M : X.Modules}
+noncomputable def ofComorphism {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {M : X.Modules}
     {R : (Opens ↥X)ᵒᵖ ⥤ CommRingCat.{u}} {ψ : R ⟶ X.presheaf}
     (D : PresheafOfModulesOfCommRing.Derivation' M.val ψ)
     (hc : ∀ (W : S.Opens) (b : Γ(S, W)), D.d ((f.app W).hom b) = 0) :
@@ -96,7 +98,7 @@ noncomputable def ofComorphism {X S : Scheme.{u}} (f : X ⟶ S) {M : X.Modules}
 
 /-- A relative derivation of `𝒪_X` along the structural map `f⁻¹ 𝒪_S ⟶ 𝒪_X` annihilates every
 section pulled back along the comorphism of `f`. -/
-theorem d_comorphism_eq_zero {X S : Scheme.{u}} (f : X ⟶ S) {M : X.Modules}
+theorem d_comorphism_eq_zero {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) {M : X.Modules}
     (D : SheafDerivation (inverseImageStructureMap f) M) (W : S.Opens) (b : Γ(S, W)) :
     D.d ((f.app W).hom b) = 0 := by
   have e : (⟨f.c⟩ : S.sheaf ⟶ (TopCat.Sheaf.pushforward CommRingCat.{u} f.base).obj X.sheaf) =
@@ -110,3 +112,4 @@ theorem d_comorphism_eq_zero {X S : Scheme.{u}} (f : X ⟶ S) {M : X.Modules}
       (t.hom.app (op W)).hom b) e)).trans (PresheafOfModulesOfCommRing.Derivation'.d_app D _)
 
 end AlgebraicGeometry.SheafOfModules
+end Stacks

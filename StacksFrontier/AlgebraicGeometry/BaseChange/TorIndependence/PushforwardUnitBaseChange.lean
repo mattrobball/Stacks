@@ -35,9 +35,10 @@ This is the affine base-change isomorphism of [Stacks, Tag 02KG] at the structur
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.AlgebraicGeometry.AffineBaseChange
 
 universe u
@@ -88,3 +89,4 @@ theorem pullbackPushforwardUnitIso_hom (hsq : IsPullback g' f' f g) [IsAffineHom
 end AlgebraicGeometry
 
 end
+end Stacks

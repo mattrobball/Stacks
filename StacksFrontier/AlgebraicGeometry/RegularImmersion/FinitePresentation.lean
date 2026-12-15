@@ -84,7 +84,7 @@ theorem fg_ker_liftCoborder_of_isQuasiRegularImmersion (i : Z ⟶ X) [IsImmersio
     isFiniteType_of_isQuasiRegularIdealSheaf i.coborderRange.toScheme (definingIdeal i) hqr
   have hqc : (definingIdeal i).toSheafOfModules.IsQuasicoherent :=
     isQuasicoherent_of_isQuasiRegularIdealSheaf i.coborderRange.toScheme (definingIdeal i) hqr
-  have hfin := _root_.AlgebraicGeometry.moduleFinite_sections_on_affine
+  have hfin := moduleFinite_sections_on_affine
     (X := i.coborderRange.toScheme) (definingIdeal i).toSheafOfModules U.val U.property
   have hfg : ((definingIdeal i).obj (op U.val)).FG := Module.Finite.iff_fg.mp hfin
   rwa [definingIdealOfHom_obj_eq_ker i.liftCoborder U] at hfg

@@ -28,9 +28,10 @@ that map and the global sections `1 ⊗ m` of the coefficient sheaf through whic
 * [Stacks Project, Tag 0E3V](https://stacks.math.columbia.edu/tag/0E3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
@@ -68,7 +69,7 @@ def coefficientSheafSection {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k))
 `g : M ⟶ N` sends `1 ⊗ m` to `1 ⊗ g m`. -/
 theorem coefficientSheafSection_map {X : Scheme.{u}} (p : X ⟶ Spec (CommRingCat.of k))
     {M N : FGModuleCat.{u} k} (g : M ⟶ N) (m : M) :
-    (((coefficientSheafFunctor p).map g).val.app (op ⊤)).hom (coefficientSheafSection p M m) =
+    (((AlgebraicGeometry.coefficientSheafFunctor p).map g).val.app (op ⊤)).hom (coefficientSheafSection p M m) =
       coefficientSheafSection p N (g.hom m) :=
   (congrArg (fun φ => (φ.val.app (op ⊤)).hom (tildeTopSection M m))
     ((Scheme.Modules.pullbackPushforwardAdjunction p).unit.naturality
@@ -122,13 +123,13 @@ abbrev sourceIdealCoefficients :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
       (J := Opens.grothendieckTopology X.carrier)
       ((TopCat.Sheaf.pullback CommRingCat.{u} f.toLRSHom.toShHom.hom.base).obj Y.sheaf)) :=
-  (modulePushforward (RingedSpace.inverseImageSourceInclusion f.toLRSHom.toShHom)).obj H
+  (modulePushforward (AlgebraicGeometry.RingedSpace.inverseImageSourceInclusion f.toLRSHom.toShHom)).obj H
 
 /-- The value relation of the canonical map on the ideal of `f⁻¹𝒪_{Y'} ⟶ f⁻¹𝒪_Y`: a kernel
 section induced by the section `incl q` of the ideal of `Y` in `Y'` goes to the image of `q`
 under `θ`. -/
 def sourceIdealRel (V : Opens X.carrier)
-    (a : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op V)))
+    (a : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op V)))
     (h : ↥((sourceIdealCoefficients f H).val.obj (op V))) : Prop :=
   ∃ (W : Opens yε.val.scheme.carrier)
     (hV : V ≤ (Opens.map (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base).obj W)
@@ -150,14 +151,14 @@ theorem ringPresheaf_map_map {T : TopCat.{u}} (F : TopCat.Presheaf CommRingCat.{
 
 /-- The relation `sourceIdealRel` is stable under restriction to a smaller open `W ≤ V`. -/
 theorem sourceIdealRel_res {V W : Opens X.carrier} (hWV : W ≤ V)
-    {a : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
+    {a : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
     {h : ↥((sourceIdealCoefficients f H).val.obj (op V))}
     (hR : sourceIdealRel f pY yε θ V a h) :
     sourceIdealRel f pY yε θ W (kernelRes _ hWV a)
       (((sourceIdealCoefficients f H).val.map (homOfLE hWV).op) h) := by
   obtain ⟨W₁, hV₁, q, ha, hh⟩ := hR
   refine ⟨W₁, hWV.trans hV₁, q, ?_, ?_⟩
-  · exact (congrArg (((Scheme.liftSource yε.val.specialMap f).obj.map (homOfLE hWV).op).hom)
+  · exact (congrArg (((AlgebraicGeometry.Scheme.liftSource yε.val.specialMap f).obj.map (homOfLE hWV).op).hom)
       ha).trans (ambientSection_res_apply _ _ hV₁ hWV _)
   · rw [hh]
     exact map_map_eq_map H _ _ _ _
@@ -180,7 +181,7 @@ theorem sourceIdealTheta_res {W W' : Opens yε.val.scheme.carrier} (hW : W' ≤ 
 /-- The relation `sourceIdealRel` is additive: if `a` is related to `h` and `b` to `h'`, then
 `a + b` is related to `h + h'`. -/
 theorem sourceIdealRel_add {V : Opens X.carrier}
-    {a b : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
+    {a b : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
     {h h' : ↥((sourceIdealCoefficients f H).val.obj (op V))}
     (ha : sourceIdealRel f pY yε θ V a h) (hb : sourceIdealRel f pY yε θ V b h') :
     sourceIdealRel f pY yε θ V (a + b) (h + h') := by
@@ -216,7 +217,7 @@ theorem sourceIdealRel_add {V : Opens X.carrier}
 /-- The relation `sourceIdealRel` is functional: a kernel section is related to at most one
 section of the coefficients. -/
 theorem sourceIdealRel_unique {V : Opens X.carrier}
-    {a : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
+    {a : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
     {h h' : ↥((sourceIdealCoefficients f H).val.obj (op V))}
     (hR : sourceIdealRel f pY yε θ V a h) (hR' : sourceIdealRel f pY yε θ V a h') : h = h' := by
   obtain ⟨W₁, hV₁, q₁, ha₁, hh₁⟩ := hR
@@ -258,10 +259,10 @@ theorem sourceIdealRel_unique {V : Opens X.carrier}
 some section of the coefficients: there is an open `x ∈ V ≤ U` on which the restriction of `a`
 has an image. -/
 theorem sourceIdealRel_exists {U : Opens X.carrier}
-    (a : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op U))) (x : X.carrier)
+    (a : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op U))) (x : X.carrier)
     (hx : x ∈ U) :
     ∃ (V : Opens X.carrier) (hVU : V ≤ U), x ∈ V ∧ ∃ h, sourceIdealRel f pY yε θ V
-      (kernelRes (Scheme.liftSourceReduction yε.val.specialMap f) hVU a) h := by
+      (kernelRes (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f) hVU a) h := by
   have : IsClosedImmersion yε.val.specialMap := deformationSpecialMap_isClosedImmersion yε.val
   obtain ⟨W, V, hVU, hVW, hxV, t, ht⟩ := exists_res_eq_ambientSection
     (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base yε.val.scheme.sheaf a.val x hx
@@ -270,10 +271,10 @@ theorem sourceIdealRel_exists {U : Opens X.carrier}
   have h0 : ambientSection f.toLRSHom.toShHom.hom.base Y.sheaf hVW'
       ((yε.val.specialMap.toLRSHom.toShHom.hom.c.app (op W)).hom t) =
       ambientSection f.toLRSHom.toShHom.hom.base Y.sheaf hVW' 0 :=
-    (Scheme.liftSourceReduction_ambientSection _ _ hVW t).symm.trans
-      ((congrArg ((Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op V)).hom
+    (AlgebraicGeometry.Scheme.liftSourceReduction_ambientSection _ _ hVW t).symm.trans
+      ((congrArg ((AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op V)).hom
           ht.symm).trans
-        ((kernelRes (Scheme.liftSourceReduction yε.val.specialMap f) hVU a).property.trans
+        ((kernelRes (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f) hVU a).property.trans
           (map_zero _).symm))
   obtain ⟨O, hO, hxO, hOe⟩ := exists_map_eq_of_ambientSection_eq _ _ hVW' _ _ h0 x hxV
   obtain ⟨W'', hW''o, hW''⟩ :=
@@ -314,14 +315,14 @@ theorem sourceIdealRel_exists {U : Opens X.carrier}
 then near each point `x ∈ V` the restriction of `r • a` is related to the restriction of the
 image of `r` acting on `h`. -/
 theorem sourceIdealRel_smul {V : Opens X.carrier}
-    {a : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
+    {a : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
     {h : ↥((sourceIdealCoefficients f H).val.obj (op V))}
     (hR : sourceIdealRel f pY yε θ V a h)
-    (r : ↥((Scheme.liftSource yε.val.specialMap f).obj.obj (op V))) (x : X.carrier) (hx : x ∈ V) :
+    (r : ↥((AlgebraicGeometry.Scheme.liftSource yε.val.specialMap f).obj.obj (op V))) (x : X.carrier) (hx : x ∈ V) :
     ∃ (V₂ : Opens X.carrier) (hV₂ : V₂ ≤ V), x ∈ V₂ ∧
       sourceIdealRel f pY yε θ V₂ (kernelRes _ hV₂ (r • a))
         (((sourceIdealCoefficients f H).val.map (homOfLE hV₂).op)
-          (presentationScalar (Scheme.liftSourceReduction yε.val.specialMap f) (op V) r • h)) := by
+          (presentationScalar (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f) (op V) r • h)) := by
   obtain ⟨W, hV, q, ha, hh⟩ := hR
   obtain ⟨Wb, V₂, hV₂, hV₂b, hxV₂, b, hb⟩ := exists_res_eq_ambientSection
     (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base yε.val.scheme.sheaf r x hx
@@ -336,7 +337,7 @@ theorem sourceIdealRel_smul {V : Opens X.carrier}
       yε.val.scheme.sheaf hV₃).hom
         (DeformationSolution.mul_incl (Q := sourceSolution pY yε) b₃ q₃).symm).trans
       (map_mul _ _ _)
-    refine (map_mul ((Scheme.liftSource yε.val.specialMap f).obj.map (homOfLE hV₂).op).hom
+    refine (map_mul ((AlgebraicGeometry.Scheme.liftSource yε.val.specialMap f).obj.map (homOfLE hV₂).op).hom
       r a.val).trans (Eq.trans ?_ e2.symm)
     refine congrArg₂ (· * ·) (hb.trans (ambientSection_map_apply' _ _ _ _ _).symm) ?_
     refine (congrArg _ ha).trans ((ambientSection_res_apply _ _ hV hV₂ _).trans ?_)
@@ -344,20 +345,20 @@ theorem sourceIdealRel_smul {V : Opens X.carrier}
     exact congrArg _ (DeformationSolution.incl_naturality (Q := sourceSolution pY yε)
       (homOfLE (inf_le_left : W ⊓ Wb ≤ W)).op q).symm
   · have hcomp := ConcreteCategory.congr_hom (congrArg (fun φ => φ.hom.app (op V₂))
-      (Scheme.liftSourceReduction_comp yε.val.specialMap f))
-      (((Scheme.liftSource yε.val.specialMap f).obj.map (homOfLE hV₂).op).hom r)
+      (AlgebraicGeometry.Scheme.liftSourceReduction_comp yε.val.specialMap f))
+      (((AlgebraicGeometry.Scheme.liftSource yε.val.specialMap f).obj.map (homOfLE hV₂).op).hom r)
     have hL : (X.presheaf.map (homOfLE hV₂).op).hom
         (((ringedSpaceStructureMap f.toLRSHom.toShHom).hom.app (op V)).hom
-          ((Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op V) r)) =
+          ((AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op V) r)) =
         (X.presheaf.map (homOfLE hV₂b).op).hom
           (((f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.c.app (op Wb)).hom b) := by
       refine (NatTrans.naturality_apply (ringedSpaceStructureMap f.toLRSHom.toShHom).hom
         (homOfLE hV₂).op _).symm.trans ?_
       refine (congrArg _ (NatTrans.naturality_apply
-        (Scheme.liftSourceReduction yε.val.specialMap f).hom (homOfLE hV₂).op r).symm).trans ?_
+        (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (homOfLE hV₂).op r).symm).trans ?_
       refine (CommRingCat.comp_apply _ _ _).symm.trans (hcomp.trans ?_)
       exact (congrArg _ hb).trans
-        (ringedSpaceStructureMap_ambientSection (f ≫ yε.val.specialMap).toLRSHom.toShHom hV₂b b)
+        (AlgebraicGeometry.ringedSpaceStructureMap_ambientSection (f ≫ yε.val.specialMap).toLRSHom.toShHom hV₂b b)
     have hR : (X.presheaf.map (homOfLE hV₃).op).hom
         (((f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.c.app (op (W ⊓ Wb))).hom b₃) =
         (X.presheaf.map (homOfLE hV₂b).op).hom
@@ -368,7 +369,7 @@ theorem sourceIdealRel_smul {V : Opens X.carrier}
       exact ringPresheaf_map_map _ _ _ _ _
     let c₀ : (structureSheafRing X.toRingedSpace).obj.obj (op V) :=
       ((ringedSpaceStructureMap f.toLRSHom.toShHom).hom.app (op V)).hom
-        ((Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op V) r)
+        ((AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom.app (op V) r)
     let h₀ : H.val.obj (op V) := h
     let c₁ : (structureSheafRing X.toRingedSpace).obj.obj
         (op ((Opens.map (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base).obj (W ⊓ Wb))) :=
@@ -377,7 +378,7 @@ theorem sourceIdealRel_smul {V : Opens X.carrier}
         (op ((Opens.map (f ≫ yε.val.specialMap).toLRSHom.toShHom.hom.base).obj (W ⊓ Wb))) :=
       θ.val.app (op ((Opens.map yε.val.specialMap.toLRSHom.toShHom.hom.base).obj (W ⊓ Wb))) q₃
     have eA : ((sourceIdealCoefficients f H).val.map (homOfLE hV₂).op)
-        (presentationScalar (Scheme.liftSourceReduction yε.val.specialMap f) (op V) r • h) =
+        (presentationScalar (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f) (op V) r • h) =
         H.val.map (homOfLE hV₂).op (c₀ • h₀) := rfl
     have eB : θ.val.app (op ((Opens.map yε.val.specialMap.toLRSHom.toShHom.hom.base).obj (W ⊓ Wb)))
         (b₃ • q₃) = c₁ • θ₃ :=
@@ -395,7 +396,7 @@ variable (f pY yε θ)
 
 /-- The local rule of the canonical map on the ideal of `f⁻¹𝒪_{Y'} ⟶ f⁻¹𝒪_Y`. -/
 def sourceIdealRule :
-    LocalRule (Scheme.liftSourceReduction yε.val.specialMap f) (sourceIdealCoefficients f H) where
+    LocalRule (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f) (sourceIdealCoefficients f H) where
   R := sourceIdealRel f pY yε θ
   exists_local a x hx := sourceIdealRel_exists a x hx
   unique := sourceIdealRel_unique
@@ -407,7 +408,7 @@ def sourceIdealRule :
 the pulled-back ideal: the restriction datum `Ker(f⁻¹𝒪_{Y'} ⟶ f⁻¹𝒪_Y) ⟶ H` which takes the
 section induced by `incl q` to `θ(q)`. -/
 def sourceIdealRestrictionOf :
-    IdealRestriction.{u, u, u, u} (Scheme.liftSourceReduction yε.val.specialMap f)
+    IdealRestriction.{u, u, u, u} (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f)
       (sourceIdealCoefficients f H) :=
   (sourceIdealRule f pY yε θ).toIdealRestriction
 
@@ -416,7 +417,7 @@ variable {f pY yε θ}
 /-- The map `sourceIdealRestrictionOf` sends a kernel section `a` to any section `h` related to
 it by `sourceIdealRel`. -/
 theorem sourceIdealRestrictionOf_app_eq {V : Opens X.carrier}
-    {a : ↥(kernelIdeal (Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
+    {a : ↥(kernelIdeal (AlgebraicGeometry.Scheme.liftSourceReduction yε.val.specialMap f).hom (op V))}
     {h : ↥((sourceIdealCoefficients f H).val.obj (op V))}
     (hR : sourceIdealRel f pY yε θ V a h) : (sourceIdealRestrictionOf f pY yε θ).app (op V) a = h :=
   LocalRule.toIdealRestriction_app_eq _ hR
@@ -449,3 +450,4 @@ end SourceIdeal
 end Deformation.Examples
 
 end
+end Stacks

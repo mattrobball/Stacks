@@ -47,15 +47,17 @@ The source argues with `U = X ×_{X₀} U₀` and deduces nonemptiness of `X` fr
 * [Stacks Project, Tag 03H5](https://stacks.math.columbia.edu/tag/03H5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type u} [Category.{u} I] [IsCofiltered I]
   (D : I ⥤ (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
@@ -100,12 +102,12 @@ theorem nonempty_points_limit_of_limitBridge
   set L := hbridge C with hL
   have _ : ∀ j, Nonempty (C.schemeDiagram.obj j) :=
     nonempty_affineChartSystem_obj B S hS D C hsurj hNonempty
-  have _ : ∀ j, IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
+  have _ : ∀ j, AlgebraicGeometry.IsAffine (C.schemeDiagram.obj j) := C.isAffine_obj
   have _ : ∀ j, CompactSpace (C.schemeDiagram.obj j) := fun j ↦ inferInstance
   have _ : ∀ {j k : Over i₀} (g : j ⟶ k),
       _root_.AlgebraicGeometry.IsAffineHom (C.schemeDiagram.map g) := fun g ↦ C.isAffineHom_map g
   obtain ⟨z⟩ : Nonempty ((BigFppfOver.toScheme B S hS).obj L.cone.pt) :=
-    Scheme.nonempty_of_isLimit C.schemeDiagram _ L.schemeIsLimit
+    AlgebraicGeometry.Scheme.nonempty_of_isLimit C.schemeDiagram _ L.schemeIsLimit
   exact ⟨pointsMap B S hS (yoneda.obj L.cone.pt) L.toLimit
     ((schemePointRepresentative B S hS L.cone.pt z).class B S hS (yoneda.obj L.cone.pt))⟩
 
@@ -144,3 +146,4 @@ theorem nonempty_points_limit_of_mono {ν : Cardinal.{u}} (hSize : #I < B.cutoff
 end AlgebraicGeometry.Space
 
 end
+end Stacks

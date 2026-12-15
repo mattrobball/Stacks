@@ -27,13 +27,13 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [Fintype k] {U : Scheme.{u}} (fU : U ⟶ Spec (.of k))
-  [IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU]
-  (j : CompactificationOf (Over.mk fU)) (kbar : Type u) [Field kbar]
+  [AlgebraicGeometry.IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk fU)) (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
-  (C : CoverCompactification k j.toBase j.immersion (𝟙 U))
+  (C : AlgebraicGeometry.CoverCompactification k j.toBase j.immersion (𝟙 U))
 
-omit [IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU] in
+omit [AlgebraicGeometry.IsCurve k fU] [Smooth fU] [LocallyOfFiniteType fU] [QuasiCompact fU] [IsSeparated fU] in
 /-- **`H²_c(U_k̄, L|_U) ≅ H²(V̄_k̄, L)`, compatibly with `π^*` and naturally in `L`**, for the
 smooth projective compactification `j' : U ⟶ V̄` of a smooth connected curve `U` over a finite
 field. -/
@@ -42,17 +42,17 @@ theorem exists_linearEquiv_compactSupportSheafCohomology_two_coverCompactificati
     (L : EtaleModules.{u, 0} (ZMod m) C.Vb) :
     ∃ e : (compactSupportSheafCohomology (ZMod m) fU j kbar 2).obj
         ((etaleModuleRestriction.{u, 0} (ZMod m) C.j).obj L) ≃ₗ[ZMod m]
-        (compactSupportSheafCohomology (ZMod m) C.q (CompactificationOf.ofProper C.q) kbar 2).obj L,
+        (compactSupportSheafCohomology (ZMod m) C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar 2).obj L,
       (∀ t, e (((compactSupportSheafFrobenius (ZMod m) fU j kbar p q hcard 2).app
           ((etaleModuleRestriction.{u, 0} (ZMod m) C.j).obj L)).hom t) =
-        ((compactSupportSheafFrobenius (ZMod m) C.q (CompactificationOf.ofProper C.q) kbar p q
+        ((compactSupportSheafFrobenius (ZMod m) C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar p q
           hcard 2).app L).hom (e t)) ∧
       ∀ (a : L ⟶ L) t, e (((compactSupportSheafCohomology (ZMod m) fU j kbar 2).map
           ((etaleModuleRestriction.{u, 0} (ZMod m) C.j).map a)).hom t) =
-        ((compactSupportSheafCohomology (ZMod m) C.q (CompactificationOf.ofProper C.q) kbar 2).map
+        ((compactSupportSheafCohomology (ZMod m) C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar 2).map
           a).hom (e t) := by
   let Λ := ZMod m
-  let jO := (CompactificationOf.ofProper C.q).restrictOpen C.j
+  let jO := (AlgebraicGeometry.CompactificationOf.ofProper C.q).restrictOpen C.j
   have : IsIntegralHom (show jO.space ⟶ j.space from C.fb) :=
     ((IsFinite.iff_isIntegralHom_and_locallyOfFiniteType C.fb).1 C.isFinite).1
   have hφb : C.fb ≫ j.toBase = jO.toBase := C.hq
@@ -61,18 +61,18 @@ theorem exists_linearEquiv_compactSupportSheafCohomology_two_coverCompactificati
     rw [Category.comp_id]
     exact C.isPullback.flip
   let α := compactSupportSheafCohomologyIntegralIso Λ fU j (C.j ≫ C.q) jO (𝟙 U) C.fb hφb sq kbar 2
-  let β := compactSupportSheafCohomologyRestrictOpenIso Λ C.q (CompactificationOf.ofProper C.q)
+  let β := compactSupportSheafCohomologyRestrictOpenIso Λ C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q)
     kbar 2 C.j
   let G := (etaleModuleRestriction.{u, 0} Λ C.j).obj L
   let TU := compactSupportSheafCohomology Λ fU j kbar 2
-  let TV := compactSupportSheafCohomology Λ C.q (CompactificationOf.ofProper C.q) kbar 2
+  let TV := compactSupportSheafCohomology Λ C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar 2
   let ι := TU.mapIso
     ((etaleModuleDirectImageIdIso Λ U).app G)
   let c := (etaleModuleExtensionByZeroAdj.{u, 0} Λ C.j).counit.app L
   have hZ : topologicalKrullDim C.boundary ≤ 0 :=
     topologicalKrullDim_le_zero_of_isFinite (C.boundaryι ≫ C.q)
   have hc := bijective_compactSupportSheafCohomology_two_extensionByZero_counit C.q
-    (CompactificationOf.ofProper C.q) kbar m C.boundaryι C.j C.range_j_eq_compl hZ L
+    (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar m C.boundaryι C.j C.range_j_eq_compl hZ L
   let e₁ : TU.obj G ≅ TV.obj ((etaleModuleExtensionByZero.{u, 0} Λ C.j).obj G) :=
     ι.symm ≪≫ (α.app G).symm ≪≫ β.app G
   let e₃ := LinearEquiv.ofBijective (TV.map c).hom hc
@@ -101,7 +101,7 @@ theorem exists_linearEquiv_compactSupportSheafCohomology_two_coverCompactificati
     exact congrArg (fun φ => φ.hom t) hall
   let πU := compactSupportSheafFrobenius Λ fU j kbar p q hcard 2
   let πO := compactSupportSheafFrobenius Λ (C.j ≫ C.q) jO kbar p q hcard 2
-  let πV := compactSupportSheafFrobenius Λ C.q (CompactificationOf.ofProper C.q) kbar p q hcard 2
+  let πV := compactSupportSheafFrobenius Λ C.q (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar p q hcard 2
   have h₁ : ι.inv ≫ πU.app _ = πU.app G ≫ ι.inv := πU.naturality _
   have h₂ : (α.app G).inv ≫ πO.app G = πU.app _ ≫ (α.app G).inv := by
     have h : πO.app G ≫ (α.app G).hom = (α.app G).hom ≫ πU.app _ := NatTrans.congr_app
@@ -111,7 +111,7 @@ theorem exists_linearEquiv_compactSupportSheafCohomology_two_coverCompactificati
   have h₃ : (β.app G).hom ≫ πV.app ((etaleModuleExtensionByZero.{u, 0} Λ C.j).obj G) =
       πO.app G ≫ (β.app G).hom := (NatTrans.congr_app
       (compactSupportSheafCohomologyRestrictOpenIso_hom_frobenius Λ C.q
-        (CompactificationOf.ofProper C.q) kbar 2 C.j p q hcard) G).symm
+        (AlgebraicGeometry.CompactificationOf.ofProper C.q) kbar 2 C.j p q hcard) G).symm
   have h₄ : TV.map c ≫ πV.app L =
       πV.app ((etaleModuleExtensionByZero.{u, 0} Λ C.j).obj G) ≫ TV.map c := πV.naturality c
   have hall : e₁.hom ≫ TV.map c ≫ πV.app L = πU.app G ≫ e₁.hom ≫ TV.map c := by

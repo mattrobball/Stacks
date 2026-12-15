@@ -87,9 +87,10 @@ among them can clash with another.
 * [Stacks Project, Tag 06TP](https://stacks.math.columbia.edu/tag/06TP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 open Stacks.Cohomology.SiteModules
 
 universe u w a v v'
@@ -152,7 +153,7 @@ theorem preservesColimitsOfShape_abelianFibreCohomologyPresheaf
     AddCommGrpCat.{max (u + 1) a}).right_adjoint_additive
   have := h y.unop
   exact preservesColimitsOfShape_of_natIso
-    (Functor.rightDerivedCompIso
+    (CategoryTheory.Functor.rightDerivedCompIso
       (sheafToPresheaf (BigFppfOver.associatedTopology B S hS pX τ)
         AddCommGrpCat.{max (u + 1) a} ⋙ f.op.ran)
       ((evaluation Yᵒᵖ AddCommGrpCat.{max (u + 1) a}).obj y) n)
@@ -195,7 +196,7 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage (n : ℕ)
           AddCommGrpCat.{max (u + 1) a})
       ∀ y : 𝒴.val.val.obj, PreservesColimitsOfShape I
         ((fibreSections.{u, a} B S hS 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) τ y).rightDerived n)) :
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) τ y).rightDerived n)) :
     letI := site_hasSheafify_addCommGrp.{u + 1, u, a}
       (J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
     letI := site_hasSheafify_addCommGrp.{u + 1, u, a}
@@ -207,7 +208,7 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage (n : ℕ)
         AddCommGrpCat.{max (u + 1) a})
     letI := abelianDirectImageAdditive.{u, w, a} B S hS f τ
     PreservesColimitsOfShape I
-      (((CatFiberedInGroupoids.homFunctor f.hom).sheafPushforwardCocontinuous
+      (((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).sheafPushforwardCocontinuous
         AddCommGrpCat.{max (u + 1) a}
         (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p τ)
         (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p τ)).rightDerived n) := by
@@ -223,9 +224,9 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage (n : ℕ)
   let := abelianDirectImageAdditive.{u, w, a} B S hS f τ
   have : PreservesColimitsOfShape I
       (abelianFibreCohomologyPresheaf.{u, a} B S hS 𝒳.val.val.p
-        (CatFiberedInGroupoids.homFunctor f.hom) τ n) :=
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) τ n) :=
     preservesColimitsOfShape_abelianFibreCohomologyPresheaf.{u, a, v, v'} B S hS
-      𝒳.val.val.p (CatFiberedInGroupoids.homFunctor f.hom) τ n h
+      𝒳.val.val.p (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) τ n h
   have : PreservesColimitsOfShape I
       (presheafToSheaf (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p τ)
         AddCommGrpCat.{max (u + 1) a}) :=
@@ -258,7 +259,7 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage_fppf (n : ℕ)
           AddCommGrpCat.{max (u + 1) a})
       ∀ y : 𝒴.val.val.obj, PreservesColimitsOfShape I
         ((fibreSections.{u, a} B S hS 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) .fppf y).rightDerived n)) :
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) .fppf y).rightDerived n)) :
     letI := site_hasSheafify_addCommGrp.{u + 1, u, a}
       (J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
     letI := site_hasSheafify_addCommGrp.{u + 1, u, a}
@@ -270,7 +271,7 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage_fppf (n : ℕ)
         AddCommGrpCat.{max (u + 1) a})
     letI := abelianDirectImageAdditive.{u, w, a} B S hS f .fppf
     PreservesColimitsOfShape I
-      (((CatFiberedInGroupoids.homFunctor f.hom).sheafPushforwardCocontinuous
+      (((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).sheafPushforwardCocontinuous
         AddCommGrpCat.{max (u + 1) a}
         (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .fppf)
         (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p .fppf)).rightDerived n) :=
@@ -300,7 +301,7 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage_etale (n : ℕ)
           AddCommGrpCat.{max (u + 1) a})
       ∀ y : 𝒴.val.val.obj, PreservesColimitsOfShape I
         ((fibreSections.{u, a} B S hS 𝒳.val.val.p
-          (CatFiberedInGroupoids.homFunctor f.hom) .etale y).rightDerived n)) :
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) .etale y).rightDerived n)) :
     letI := site_hasSheafify_addCommGrp.{u + 1, u, a}
       (J := BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
     letI := site_hasSheafify_addCommGrp.{u + 1, u, a}
@@ -312,7 +313,7 @@ theorem preservesColimitsOfShape_rightDerived_abelianDirectImage_etale (n : ℕ)
         AddCommGrpCat.{max (u + 1) a})
     letI := abelianDirectImageAdditive.{u, w, a} B S hS f .etale
     PreservesColimitsOfShape I
-      (((CatFiberedInGroupoids.homFunctor f.hom).sheafPushforwardCocontinuous
+      (((CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).sheafPushforwardCocontinuous
         AddCommGrpCat.{max (u + 1) a}
         (BigFppfOver.associatedTopology B S hS 𝒳.val.val.p .etale)
         (BigFppfOver.associatedTopology B S hS 𝒴.val.val.p .etale)).rightDerived n) :=
@@ -323,3 +324,4 @@ end AlgebraicStacks
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

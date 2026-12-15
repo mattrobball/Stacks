@@ -70,6 +70,7 @@ in the module documentation of
 * [Stacks Project, Tag 07H8](https://stacks.math.columbia.edu/tag/07H8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Crystalline
@@ -252,3 +253,4 @@ end TorsionExample
 end Crystalline
 
 end
+end Stacks

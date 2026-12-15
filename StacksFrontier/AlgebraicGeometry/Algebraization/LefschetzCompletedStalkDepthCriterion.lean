@@ -72,22 +72,22 @@ theorem topologicalKrullDim_eq_of_isEmbedding {α β : Type*} [TopologicalSpace 
 
 /-- The generic point of the reduced closure of `z` is `z` itself. -/
 theorem subschemeι_genericPoint_reducedPointClosure (X : Scheme.{u}) (z : X)
-    [IrreducibleSpace (reducedPointClosure X z).subscheme] :
-    (reducedPointClosure X z).subschemeι
-        (genericPoint (reducedPointClosure X z).subscheme) = z := by
-  have hrange : Set.range (reducedPointClosure X z).subschemeι = (closure {z} : Set X) := by
-    rw [Scheme.IdealSheafData.range_subschemeι, reducedPointClosure_support]
-  have hgen := (genericPoint_spec (reducedPointClosure X z).subscheme).image
-    (reducedPointClosure X z).subschemeι.continuous
-  rw [show closure ((reducedPointClosure X z).subschemeι ''
-      (Set.univ : Set (reducedPointClosure X z).subscheme)) = (closure {z} : Set X) by
+    [IrreducibleSpace (AlgebraicGeometry.reducedPointClosure X z).subscheme] :
+    (AlgebraicGeometry.reducedPointClosure X z).subschemeι
+        (genericPoint (AlgebraicGeometry.reducedPointClosure X z).subscheme) = z := by
+  have hrange : Set.range (AlgebraicGeometry.reducedPointClosure X z).subschemeι = (closure {z} : Set X) := by
+    rw [Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.reducedPointClosure_support]
+  have hgen := (genericPoint_spec (AlgebraicGeometry.reducedPointClosure X z).subscheme).image
+    (AlgebraicGeometry.reducedPointClosure X z).subschemeι.continuous
+  rw [show closure ((AlgebraicGeometry.reducedPointClosure X z).subschemeι ''
+      (Set.univ : Set (AlgebraicGeometry.reducedPointClosure X z).subscheme)) = (closure {z} : Set X) by
     rw [Set.image_univ, hrange, closure_closure]] at hgen
   exact hgen.eq isGenericPoint_closure
 
 /-- Let `P` be a prime of `𝒪_{X,q}` and `x` the point of `X` it defines. The local ring at `q` of
 an integral closed subscheme `Z` of `X` with generic point `x` is `𝒪_{X,q} ⧸ P`. -/
 theorem nonempty_ringEquiv_stalk_reducedPointClosure {X : Scheme.{u}} (q : X)
-    (P : PrimeSpectrum (X.presheaf.stalk q)) (I : X.IdealSheafData) [IsIntegral I.subscheme]
+    (P : PrimeSpectrum (X.presheaf.stalk q)) (I : X.IdealSheafData) [AlgebraicGeometry.IsIntegral I.subscheme]
     (hgen : I.subschemeι (genericPoint I.subscheme) = X.fromSpecStalk q P)
     (z : I.subscheme) (hz : I.subschemeι z = q) :
     Nonempty ((X.presheaf.stalk q ⧸ P.asIdeal) ≃+* I.subscheme.presheaf.stalk z) := by
@@ -116,7 +116,7 @@ theorem nonempty_ringEquiv_stalk_reducedPointClosure {X : Scheme.{u}} (q : X)
             (genericPoint (Spec (I.subscheme.presheaf.stalk z))) := by
               rw [← Scheme.Hom.comp_apply, hdiag]
       _ = I.subschemeι (genericPoint I.subscheme) := by
-            rw [Scheme.Hom.comp_apply, fromSpecStalk_genericPoint]
+            rw [Scheme.Hom.comp_apply, AlgebraicGeometry.fromSpecStalk_genericPoint]
   have hpt : (Spec.map φcat) (genericPoint (Spec (I.subscheme.presheaf.stalk z))) = P :=
     (X.fromSpecStalk q).isEmbedding.injective (hpoint.trans hgen)
   have hq : P.asIdeal = RingHom.ker φcat.hom := by
@@ -150,15 +150,15 @@ theorem ringKrullDim_quotient_add_dimClosureAt (k : Type u) [Field k] {X : Schem
     ringKrullDim (X.presheaf.stalk q ⧸ P.asIdeal) + dimClosureAt X q =
       dimClosureAt X (X.fromSpecStalk q P) := by
   set x := X.fromSpecStalk q P with hx
-  set Z := reducedPointClosure X x with hZ
+  set Z := AlgebraicGeometry.reducedPointClosure X x with hZ
   have hxq := fromSpecStalk_specializes q P
   have hrange : Set.range Z.subschemeι = closure ({x} : Set X) := by
-    rw [Scheme.IdealSheafData.range_subschemeι, reducedPointClosure_support]
+    rw [Scheme.IdealSheafData.range_subschemeι, AlgebraicGeometry.reducedPointClosure_support]
   have : IrreducibleSpace Z.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme X _ (by
       rw [hrange]; exact isIrreducible_singleton.closure)
-  have : IsReduced Z.subscheme := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-  have : IsIntegral Z.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
+  have : AlgebraicGeometry.IsReduced Z.subscheme := AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have : AlgebraicGeometry.IsIntegral Z.subscheme := isIntegral_of_irreducibleSpace_of_isReduced _
   obtain ⟨z, hz⟩ : q ∈ Set.range Z.subschemeι := by
     rw [hrange]; exact specializes_iff_mem_closure.mp hxq
   have hdim := ringKrullDim_stalk_add_dimClosureAt k Z.subscheme (Z.subschemeι ≫ f) z
@@ -207,11 +207,11 @@ theorem depth_add_ringKrullDim_add_dimClosureAt_completedLocalRing (k : Type u) 
   obtain ⟨_, K, hK⟩ := Dualizing.exists_isDualizingComplex_of_essentiallyOfFiniteType
     (AlgebraicGeometry.isEssentiallyOfFiniteType_of_essFiniteType hφ)
     (Dualizing.exists_isDualizingComplex k)
-  have hJ : IdealSheafData.stalk J q ≤ maximalIdeal (X.presheaf.stalk q) :=
-    le_maximalIdeal fun h => (IdealSheafData.stalk_eq_top_iff_notMem_support J q).mp h hq
+  have hJ : AlgebraicGeometry.IdealSheafData.stalk J q ≤ maximalIdeal (X.presheaf.stalk q) :=
+    le_maximalIdeal fun h => (AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support J q).mp h hq
   have : p.asIdeal.LiesOver P.asIdeal := ⟨rfl⟩
   have h0EHW := Module.depth_add_ringKrullDim_quotient_adicCompletion (X.presheaf.stalk q)
-    ⟨K, hK⟩ (IdealSheafData.stalk J q) hJ (X.presheaf.stalk q) P.asIdeal p.asIdeal
+    ⟨K, hK⟩ (AlgebraicGeometry.IdealSheafData.stalk J q) hJ (X.presheaf.stalk q) P.asIdeal p.asIdeal
   have hxq := fromSpecStalk_specializes q P
   let _ : Algebra (X.presheaf.stalk q) (X.presheaf.stalk x) :=
     (X.presheaf.stalkSpecializes hxq).hom.toAlgebra
@@ -249,11 +249,11 @@ theorem fromSpecStalk_comap_notMem_support {X : Scheme.{u}} [IsLocallyNoetherian
   let _ : Algebra (X.presheaf.stalk q) (X.presheaf.stalk x) :=
     (X.presheaf.stalkSpecializes hxq).hom.toAlgebra
   have hloc := isLocalization_stalk_fromSpecStalk q P
-  obtain ⟨a, haJ, hap⟩ : ∃ a ∈ IdealSheafData.stalk J q, a ∉ P.asIdeal := by
+  obtain ⟨a, haJ, hap⟩ : ∃ a ∈ AlgebraicGeometry.IdealSheafData.stalk J q, a ∉ P.asIdeal := by
     by_contra hcon
     push Not at hcon
     exact hp (Ideal.map_le_iff_le_comap.mpr hcon)
-  rw [← IdealSheafData.stalk_eq_top_iff_notMem_support,
+  rw [← AlgebraicGeometry.IdealSheafData.stalk_eq_top_iff_notMem_support,
     Chow.idealStalk_eq_map_stalkSpecializes J hxq]
   refine Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ haJ) ?_
   exact IsLocalization.map_units (M := P.asIdeal.primeCompl) (X.presheaf.stalk x) ⟨a, hap⟩

@@ -26,17 +26,19 @@ point of `Z` is a specialization of `η`. Applying the same fact at `η`, whose 
 * `AlgebraicGeometry.topologicalKrullDim_le_of_isOpen_of_dense`
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The generic point of an irreducible component of a Noetherian space lies in every dense open
 subset. -/
-theorem _root_.IsGenericPoint.mem_of_isOpen_of_dense_of_mem_irreducibleComponents {T : Type*}
+theorem _root_.Stacks.IsGenericPoint.mem_of_isOpen_of_dense_of_mem_irreducibleComponents {T : Type*}
     [TopologicalSpace T] [NoetherianSpace T]
     {Z : Set T} (hZ : Z ∈ irreducibleComponents T) {η : T} (hη : IsGenericPoint η Z)
     {U : Set T} (hU : IsOpen U) (hd : Dense U) : η ∈ U := by
@@ -59,13 +61,13 @@ theorem _root_.IsGenericPoint.mem_of_isOpen_of_dense_of_mem_irreducibleComponent
 /-- **A dense open subset of a Noetherian scheme locally of finite type over a field has the
 full dimension**: `dim T ≤ dim U`. -/
 @[ega "IV 10.6.2" "partial", ega "IV 5.2.5" "special case"]
-theorem topologicalKrullDim_le_of_isOpen_of_dense (k : Type u) [Field k] (T : Scheme.{u})
-    (f : T ⟶ Spec (.of k)) [LocallyOfFiniteType f] [NoetherianSpace T] (U : Set T)
+theorem topologicalKrullDim_le_of_isOpen_of_dense (k : Type u) [Field k] (T : AlgebraicGeometry.Scheme.{u})
+    (f : T ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] [NoetherianSpace T] (U : Set T)
     (hU : IsOpen U) (hd : Dense U) :
     topologicalKrullDim T ≤ topologicalKrullDim U := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun x ↦ ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   obtain ⟨Z, hZ, -, hdim⟩ :=
     exists_mem_irreducibleComponents_topologicalKrullDim_eq_topologicalKrullDimAt k T f x
   obtain ⟨η, hη⟩ := QuasiSober.sober hZ.1 (isClosed_of_mem_irreducibleComponents Z hZ)
@@ -78,9 +80,10 @@ theorem topologicalKrullDim_le_of_isOpen_of_dense (k : Type u) [Field k] (T : Sc
       (isClosed_of_mem_irreducibleComponents Z' hZ')
   have hZZ' : Z = Z' := le_antisymm hsub (hZ.2 hZ'.1 hsub)
   rw [← hdim, hZZ', hdim']
-  have h := hU.isOpenEmbedding_subtypeVal.topologicalKrullDimAt_eq (⟨η, hηU⟩ : U)
+  have h := (Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hU.isOpenEmbedding_subtypeVal (⟨η, hηU⟩ : U))
   exact h.le.trans (topologicalKrullDimAt_le_topologicalKrullDim _)
 
 end AlgebraicGeometry
 
 end
+end Stacks

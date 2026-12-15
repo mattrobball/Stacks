@@ -73,41 +73,43 @@ the inclusion into schemes preserve cospan limits.
 * [Stacks Project, Tag 03FF](https://stacks.math.columbia.edu/tag/03FF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v u' v'
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The precoverage of jointly surjective families of `P`-morphisms is stable under
 composition as soon as `P` is. -/
 public lemma schemePrecoverage_stableUnderComposition
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.IsStableUnderComposition P] :
-    (Scheme.precoverage P).IsStableUnderComposition := by
-  unfold Scheme.precoverage
+    (AlgebraicGeometry.Scheme.precoverage P).IsStableUnderComposition := by
+  unfold AlgebraicGeometry.Scheme.precoverage
   infer_instance
 
 /-- The precoverage of jointly surjective families of `P`-morphisms is stable under base
 change as soon as `P` is. -/
 public lemma schemePrecoverage_stableUnderBaseChange
-    (P : MorphismProperty Scheme.{u})
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     [MorphismProperty.IsStableUnderBaseChange P] :
-    (Scheme.precoverage P).IsStableUnderBaseChange := by
-  have : Scheme.IsJointlySurjectivePreserving P :=
-    Scheme.isJointlySurjectivePreserving P
-  unfold Scheme.precoverage
+    (AlgebraicGeometry.Scheme.precoverage P).IsStableUnderBaseChange := by
+  have : AlgebraicGeometry.Scheme.IsJointlySurjectivePreserving P :=
+    AlgebraicGeometry.Scheme.isJointlySurjectivePreserving P
+  unfold AlgebraicGeometry.Scheme.precoverage
   infer_instance
 
 /-- The precoverage of jointly surjective families of `P`-morphisms has isomorphisms as soon as
 every isomorphism of schemes satisfies `P`, an isomorphism being surjective. -/
-public lemma schemePrecoverage_hasIsos (P : MorphismProperty Scheme.{u})
-    (hP : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f], P f) :
-    (Scheme.precoverage P).HasIsos := by
+public lemma schemePrecoverage_hasIsos (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
+    (hP : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f], P f) :
+    (AlgebraicGeometry.Scheme.precoverage P).HasIsos := by
   refine ⟨fun {S T} f hf => ?_⟩
-  exact (Scheme.singleton_mem_precoverage_iff (P := P) f).mpr
+  exact (AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (P := P) f).mpr
     ⟨(TopCat.homeoOfIso (asIso f.base)).surjective, hP f⟩
 
 /-- Conjoining a class of covering families satisfying the site axioms with the condition
@@ -167,27 +169,27 @@ public lemma map_mem_iff_of_combEquiv {C : Type u} [Category.{v} C]
   rcases E with ⟨U, E⟩
   rcases F with ⟨V, F⟩
   change (∃ hUV : U = V,
-    PreZeroHypercover.CombinatoriallyEquivalent (hUV ▸ E) F) at h
+    CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (hUV ▸ E) F) at h
   rcases h with ⟨hUV, hEquiv⟩
   cases hUV
   have hp : (E.map G).presieve₀ = (F.map G).presieve₀ := by
     simpa [PreZeroHypercover.map] using
     congrArg (fun R : Presieve U => R.map G)
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEquiv)
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hEquiv)
   exact ⟨fun h => hp ▸ h, fun h => hp.symm ▸ h⟩
 
 /-- Every covering of the common category whose image lies in a precoverage below the fppf
 precoverage has a representative among the families selected by the fppf site. -/
 public lemma covering_has_representative (B : BigFppfSite.{u})
-    (Q : Precoverage Scheme.{u})
-    (hQ : Q ≤ Scheme.fppfPrecoverage)
+    (Q : Precoverage AlgebraicGeometry.Scheme.{u})
+    (hQ : Q ≤ AlgebraicGeometry.Scheme.fppfPrecoverage)
     (E : Covering B.Schemes)
     (hE : (E.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E.1)) :
     ∃ E' : Covering B.Schemes, B.IsCovering E' ∧
       (E'.2.map B.inclusion).presieve₀ ∈ Q (B.inclusion.obj E'.1) ∧
       Covering.CombEquiv E E' := by
   have hF : IsFppfCovering E := by
-    change E.2.presieve₀ ∈ Scheme.fppfPrecoverage.comap B.inclusion E.1
+    change E.2.presieve₀ ∈ AlgebraicGeometry.Scheme.fppfPrecoverage.comap B.inclusion E.1
     rw [Precoverage.mem_comap_iff]
     simpa [PreZeroHypercover.map] using hQ _ hE
   obtain ⟨E', hB, hCE⟩ := B.fppf_has_representative E hF
@@ -220,18 +222,18 @@ public abbrev etaleTopology (B : BigFppfSite.{u}) : GrothendieckTopology B.Schem
 /-- The étale precoverage of all schemes has isomorphisms and is stable under composition and
 base change. -/
 private theorem etalePrecoverage_hasIsos_and_stable :
-    Scheme.etalePrecoverage.{u}.HasIsos ∧ Scheme.etalePrecoverage.{u}.IsStableUnderComposition ∧
-      Scheme.etalePrecoverage.{u}.IsStableUnderBaseChange := by
+    AlgebraicGeometry.Scheme.etalePrecoverage.{u}.HasIsos ∧ AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderComposition ∧
+      AlgebraicGeometry.Scheme.etalePrecoverage.{u}.IsStableUnderBaseChange := by
   have : MorphismProperty.IsStableUnderComposition
-      (@Etale : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     (inferInstance : MorphismProperty.IsMultiplicative
-      (@Etale : MorphismProperty Scheme.{u})).toIsStableUnderComposition
+      (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u})).toIsStableUnderComposition
   refine ⟨⟨fun {_ _} f hf => ?_⟩, ?_, ?_⟩
   · let _ : IsIso f := hf
-    exact Scheme.etalePretopology.has_isos f
-  · unfold Scheme.etalePrecoverage
+    exact AlgebraicGeometry.Scheme.etalePretopology.has_isos f
+  · unfold AlgebraicGeometry.Scheme.etalePrecoverage
     exact schemePrecoverage_stableUnderComposition _
-  · unfold Scheme.etalePrecoverage
+  · unfold AlgebraicGeometry.Scheme.etalePrecoverage
     exact schemePrecoverage_stableUnderBaseChange _
 
 /-- **Stacks 03FF.** The étale subcollection of a chosen big fppf site satisfies the site
@@ -241,7 +243,7 @@ public theorem etaleCovering_isSite (B : BigFppfSite.{u}) :
     IsSite (etaleCovering B) := by
   have ⟨_, _, _⟩ := etalePrecoverage_hasIsos_and_stable.{u}
   exact isSite_and_precoverage B.inclusion B.IsCovering
-    Scheme.etalePrecoverage B.isSite
+    AlgebraicGeometry.Scheme.etalePrecoverage B.isSite
 
 /-- **Stacks 03FF.** Every étale covering of the common category is combinatorially
 equivalent to a selected étale covering. -/
@@ -251,7 +253,7 @@ public theorem etaleCovering_has_representative (B : BigFppfSite.{u})
     ∃ E' : Covering B.Schemes,
       etaleCovering B E' ∧ Covering.CombEquiv E E' := by
   obtain ⟨E', hB, hEt, hCE⟩ := covering_has_representative B
-    Scheme.etalePrecoverage Scheme.etalePrecoverage_le_fppfPrecoverage E hE
+    AlgebraicGeometry.Scheme.etalePrecoverage Scheme.etalePrecoverage_le_fppfPrecoverage E hE
   exact ⟨E', ⟨hB, hEt⟩, hCE⟩
 
 /-! ### The chosen precoverage as a comap, and the families inside a covering sieve -/
@@ -260,7 +262,7 @@ public theorem etaleCovering_has_representative (B : BigFppfSite.{u})
 presents the comap, along the site's inclusion into all schemes, of a precoverage of schemes,
 provided every chosen family lies in that precoverage and every family of the precoverage has a
 chosen representative. -/
-public theorem chosenPrecoverage_eq_comap (B : BigFppfSite.{u}) (K : Precoverage Scheme.{u})
+public theorem chosenPrecoverage_eq_comap (B : BigFppfSite.{u}) (K : Precoverage AlgebraicGeometry.Scheme.{u})
     (P : Covering B.Schemes → Prop)
     (hP : ∀ E : Covering B.Schemes, P E →
       (E.2.map B.inclusion).presieve₀ ∈ K (B.inclusion.obj E.1))
@@ -286,20 +288,20 @@ public theorem chosenPrecoverage_eq_comap (B : BigFppfSite.{u}) (K : Precoverage
     rcases hCE with ⟨hXE, hcomb⟩
     cases hXE
     exact ⟨E'.2, hE.symm.trans
-      (PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb), hE'⟩
+      (CategoryTheory.PreZeroHypercover.presieve₀_eq_of_combinatoriallyEquivalent hcomb), hE'⟩
 
 /-- The big étale precoverage carried by a chosen big fppf site is the étale precoverage of all
 schemes comapped along the site's inclusion: a selected étale family is étale, and every étale
 family of the bounded category has a selected étale representative. -/
 public theorem etalePrecoverage_eq_comap (B : BigFppfSite.{u}) :
-    etalePrecoverage B = Scheme.etalePrecoverage.comap B.inclusion :=
-  chosenPrecoverage_eq_comap B Scheme.etalePrecoverage (etaleCovering B)
+    etalePrecoverage B = AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion :=
+  chosenPrecoverage_eq_comap B AlgebraicGeometry.Scheme.etalePrecoverage (etaleCovering B)
     (fun _ hE => hE.2) (etaleCovering_has_representative B)
 
 /-- The big étale topology carried by a chosen big fppf site is generated by the comap, along
 the site's inclusion, of the étale precoverage of all schemes. -/
 public theorem etaleTopology_eq_comap (B : BigFppfSite.{u}) :
-    etaleTopology B = (Scheme.etalePrecoverage.comap B.inclusion).toGrothendieck :=
+    etaleTopology B = (AlgebraicGeometry.Scheme.etalePrecoverage.comap B.inclusion).toGrothendieck :=
   congrArg Precoverage.toGrothendieck (etalePrecoverage_eq_comap B)
 
 /-- The selected étale covering families present a precoverage with isomorphisms, stable under
@@ -333,3 +335,4 @@ public theorem exists_etaleCovering_le_of_mem_etaleTopology (B : BigFppfSite.{u}
 end AlgebraicGeometry
 
 end
+end Stacks

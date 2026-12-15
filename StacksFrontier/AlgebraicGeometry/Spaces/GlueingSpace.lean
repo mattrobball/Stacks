@@ -71,18 +71,20 @@ free.
 * [Stacks Project, Tag 0ECL](https://stacks.math.columbia.edu/tag/0ECL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasPullbacks_bigFppfOver preservesPullbacks_bigFppfOverToScheme
   pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -233,7 +235,7 @@ include ha in
 /-- **The chart-level pushout over a chart is the base change of the one over a larger chart**,
 as a cartesian square of the site. -/
 theorem isPullback_glueingChartSitePushoutMap
-    (het : Etale ((BigFppfOver.toScheme B S hS).map a))
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map a)) :
     IsPullback (glueingChartSitePushoutMap B S hS f hf hy a ha)
       (glueingChartSiteToBase B S hS f hf hy v)
@@ -247,9 +249,9 @@ theorem isPullback_glueingChartSitePushoutMap
 
 /-- The induced morphism of chart-level pushouts is étale, as a morphism of the site. -/
 theorem etale_glueingChartSitePushoutMap
-    (het : Etale ((BigFppfOver.toScheme B S hS).map a))
+    (het : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map a))
     (hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map a)) :
-    Etale ((BigFppfOver.toScheme B S hS).map
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map
       (glueingChartSitePushoutMap B S hS f hf hy a ha)) := by
   rw [toScheme_map_glueingChartSitePushoutMap]
   exact etale_glueingChartPushoutMap B S hS f hf hy a ha het hsep
@@ -459,12 +461,12 @@ theorem glueingRelationComp_comp_source :
 
 /-- The target leg of the relation on the chart-level pushouts is étale. -/
 theorem etale_glueingRelationTarget :
-    Etale ((BigFppfOver.toScheme B S hS).map (glueingRelationTarget B S hS f hf hy c)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (glueingRelationTarget B S hS f hf hy c)) :=
   etale_glueingChartSitePushoutMap B S hS f hf hy c.t c.t_chart c.etale_t c.isSeparated_t
 
 /-- The source leg of the relation on the chart-level pushouts is étale. -/
 theorem etale_glueingRelationSource :
-    Etale ((BigFppfOver.toScheme B S hS).map (glueingRelationSource B S hS f hf hy c)) :=
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (glueingRelationSource B S hS f hf hy c)) :=
   etale_glueingChartSitePushoutMap B S hS f hf hy c.s c.s_chart c.etale_s c.isSeparated_s
 
 /-- The target leg is the base change of `P_U ⟶ U` along the target projection `R ⟶ U`. -/
@@ -558,7 +560,7 @@ theorem isEquivalenceRelation_yoneda_glueingRelation :
 
 /-- A property of presheaf morphisms that holds after every representable base change is stable
 under base change. -/
-private theorem presheaf_inverseImage_of_isPullback (P : MorphismProperty Scheme.{u})
+private theorem presheaf_inverseImage_of_isPullback (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {W X Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {fst : W ⟶ X} {snd : W ⟶ Z} {f : X ⟶ T}
     {g : Z ⟶ T} (h : IsPullback fst snd f g)
     (hf : (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS)).presheaf f) :
@@ -633,14 +635,14 @@ theorem isPullback_glueingSpaceChart :
 
 /-- The chart of the quotient is surjective after every representable base change. -/
 theorem surjective_glueingSpaceChart :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingSpaceChart B S hS f hf hy c) :=
   have := isEtaleEquivalenceRelation_glueingRelation B S hS f hf hy c
   quotientMap_surjective_unconditional B S hS _ _
 
 /-- The chart of the quotient is étale after every representable base change. -/
 theorem etale_glueingSpaceChart :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingSpaceChart B S hS f hf hy c) :=
   have := isEtaleEquivalenceRelation_glueingRelation B S hS f hf hy c
   quotientMap_etale_unconditional B S hS _ _
@@ -667,7 +669,7 @@ theorem isPullback_glueingSourceChart :
 omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 /-- The base-changed chart is surjective after every representable base change. -/
 theorem surjective_glueingSourceChart :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingSourceChart B S hS f hf c) :=
   presheaf_inverseImage_of_isPullback B S hS _ (glueingChartSource_isPullback B S hS f hf c.u).flip
     c.surjective_u
@@ -675,7 +677,7 @@ theorem surjective_glueingSourceChart :
 omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 /-- The base-changed chart is étale after every representable base change. -/
 theorem etale_glueingSourceChart :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingSourceChart B S hS f hf c) :=
   presheaf_inverseImage_of_isPullback B S hS _ (glueingChartSource_isPullback B S hS f hf c.u).flip
     c.etale_u
@@ -838,7 +840,7 @@ theorem isPullback_glueingSpaceChart_toBase :
 of the chart-level pushout, which is integral by the local form of clause (1). -/
 theorem presheaf_isIntegralHom_pullback_snd_glueingSpaceToBase :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsIntegralHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (Limits.pullback.snd (glueingSpaceToBase B S hS f hf hy c) c.u) :=
   presheaf_pullback_snd_of_isPullback
@@ -868,9 +870,9 @@ theorem isIntegralHom_glueingSpaceToBase :
 /-- The base change of `X' ⟶ Y` along the chart of `Y` is finite when `f` is finite and the
 chart is locally Noetherian. -/
 theorem presheaf_isFinite_pullback_snd_glueingSpaceToBase (hfin : IsFinite B S hS f.hom)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.U)] :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf
       (Limits.pullback.snd (glueingSpaceToBase B S hS f hf hy c) c.u) :=
   presheaf_pullback_snd_of_isPullback
@@ -885,10 +887,10 @@ Finiteness descends along the surjective étale chart
 Stacks 03I2 at the class of finite morphisms), and over the chart the morphism is finite by
 `AlgebraicGeometry.isFinite_glueingToBase`, which is clause (1) together with Tag 0E27. -/
 theorem isFinite_glueingSpaceToBase (hfin : IsFinite B S hS f.hom)
-    [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.U)] :
+    [AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.U)] :
     IsFinite B S hS (glueingSpaceToBase B S hS f hf hy c) := by
   have : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have hpre := presheaf_of_surjectiveEtaleChart
     (isEffectiveDescentAlongSurjectiveEtale_isFinite_of_isAffineHom
@@ -922,7 +924,7 @@ theorem isPullback_glueingFibreChart :
 omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 /-- The base-changed chart of `Spec k` is surjective after every representable base change. -/
 theorem surjective_glueingFibreChart :
-    (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingFibreChart B S hS hy c) :=
   presheaf_inverseImage_of_isPullback B S hS _ (glueingChartFibre_isPullback B S hS hy c.u).flip
     c.surjective_u
@@ -930,7 +932,7 @@ theorem surjective_glueingFibreChart :
 omit [HasSheafify (BigFppfOver.topology B S hS) (Type u)] in
 /-- The base-changed chart of `Spec k` is étale after every representable base change. -/
 theorem etale_glueingFibreChart :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (glueingFibreChart B S hS hy c) :=
   presheaf_inverseImage_of_isPullback B S hS _ (glueingChartFibre_isPullback B S hS hy c.u).flip
     c.etale_u
@@ -1025,7 +1027,7 @@ chart `P_U ⟶ X'`. -/
 theorem isClosedImmersion_glueingSpacePoint :
     IsClosedImmersion B S hS (glueingSpacePoint B S hS f hf hy c) := by
   have hres := presheaf_pullback_snd_of_isPullback
-    (P := (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u}))
+    (P := (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     (isPullback_glueingSpacePoint B S hS f hf hy c).flip
     (inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion
       (pushoutInr (glueingChartSituation B S hS f hf hy c.u))))
@@ -1136,3 +1138,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

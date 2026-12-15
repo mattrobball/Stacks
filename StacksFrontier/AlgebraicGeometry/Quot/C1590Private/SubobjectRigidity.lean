@@ -32,11 +32,13 @@ ever needed.
 * `AlgebraicGeometry.C1590Private.kernelSubobject_comp_eq_of_isSubobjectRigid`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -143,12 +145,12 @@ theorem isSubobjectRigid_unit (hR : ∀ (X : Cᵒᵖ) (a b : R.obj.obj X), a * b
 end Unit
 
 /-- The structure sheaf of a scheme, read as a module over itself, is subobject-rigid. -/
-theorem isSubobjectRigid_unitModule (X : Scheme.{u}) :
+theorem isSubobjectRigid_unitModule (X : AlgebraicGeometry.Scheme.{u}) :
     IsSubobjectRigid (Scheme.unitModule X) :=
   isSubobjectRigid_unit fun U a b => mul_comm (G := ↑(X.presheaf.obj U)) a b
 
 /-- **`𝒪^{⊕ 1}` on `ℙⁿ_T` is subobject-rigid.** -/
-theorem isSubobjectRigid_freeModule_one (n : ℕ) (T : Scheme.{u}) :
+theorem isSubobjectRigid_freeModule_one (n : ℕ) (T : AlgebraicGeometry.Scheme.{u}) :
     IsSubobjectRigid (ProjectiveQuot.freeModule n 1 T) :=
   (isSubobjectRigid_unitModule _).of_iso
     (coproductUniqueIso fun _ : Fin 1 => Scheme.unitModule (projectiveSpaceOver n T)).symm
@@ -156,3 +158,4 @@ theorem isSubobjectRigid_freeModule_one (n : ℕ) (T : Scheme.{u}) :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

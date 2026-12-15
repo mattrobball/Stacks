@@ -110,15 +110,17 @@ Clause (7) of the source is the editorial note *Add more here* and states nothin
 * [Stacks Project, Tag 0DTY](https://stacks.math.columbia.edu/tag/0DTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -200,7 +202,7 @@ over the site to its quotient stack `[U/R]`. If `(t, s) : R ⟶ U ×_S U` is loc
 `𝒳` is quasi-DM. -/
 @[stacks 0DTY "part (3): a locally quasi-finite relation gives a quasi-DM quotient"]
 theorem isAbsolutelyQuasiDM_of_isLocallyQuasiFinite_sourceTarget
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
       (quotientStack G).p 𝒳.val.val.p))
     (_hsFlat : Space.IsFlat B S hS G.source.hom)
@@ -224,7 +226,7 @@ over the site to its quotient stack `[U/R]`. If `s` and `t` are locally quasi-fi
 quasi-DM. -/
 @[stacks 0DTY "part (4): a locally quasi-finite source and target give a quasi-DM quotient"]
 theorem isAbsolutelyQuasiDM_of_isLocallyQuasiFinite_source_target
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
       (quotientStack G).p 𝒳.val.val.p))
     (_hsFlat : Space.IsFlat B S hS G.source.hom)
@@ -299,7 +301,7 @@ quotient stack `[U/R]`. If `(t, s) : R ⟶ U ×_S U` is proper, then `𝒳` is s
 unqualified, absolute sense of Stacks 050D, part (7), provided the algebraic stack of the base
 scheme of the site is separated. -/
 theorem isAbsolutelySeparated_of_isProper_sourceTarget
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hBase : AlgebraicStacks.IsAbsolutelySeparated.{u, w} B S hS hZ
       (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -321,7 +323,7 @@ quotient stack `[U/R]`. If `s` and `t` are proper and `U` is separated, then `�
 the unqualified, absolute sense of Stacks 050D, part (7), provided the algebraic stack of the base
 scheme of the site is separated. -/
 theorem isAbsolutelySeparated_of_isProper_source_target
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hBase : AlgebraicStacks.IsAbsolutelySeparated.{u, w} B S hS hZ
       (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))))
     (hequiv : Nonempty (StacksRepresentableCFG.EquivalenceOver
@@ -344,3 +346,4 @@ end Clauses
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

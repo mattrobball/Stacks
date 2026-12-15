@@ -76,6 +76,7 @@ giving `IsField ℚ`.
 * [StackProject 0CY7](https://stacks.math.columbia.edu/tag/0CY7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **Stacks 0CY7.** Let `R` be a Jacobson ring and let `K` be a field which is of finite type
@@ -91,3 +92,4 @@ public theorem Algebra.ker_algebraMap_isMaximal_of_finiteType_of_isJacobsonRing
   exact Algebra.ker_algebraMap_isMaximal_of_isIntegral R K
 
 end
+end Stacks

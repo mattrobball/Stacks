@@ -87,15 +87,17 @@ it is throughout the rest of the section.
 * [Stacks Project, Tag 086X](https://stacks.math.columbia.edu/tag/086X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
@@ -112,7 +114,7 @@ the morphism is a represented one up to that isomorphism, and a morphism of affi
 affine. -/
 theorem isAffineHom_of_isAffineSpace_source {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAffineSpace B S hS F) {W : BigFppfOver B S hS}
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (h : F ⟶ yoneda.obj W) :
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (h : F ⟶ yoneda.obj W) :
     IsAffineHom B S hS h := by
   obtain ⟨V, hV, ⟨e⟩⟩ := hF
   have hmap : yoneda.map (yoneda.preimage (e.inv ≫ h)) = e.inv ≫ h := yoneda.map_preimage _
@@ -140,9 +142,9 @@ an affine algebraic space to an affine object of the site, hence affine, and the
 theorem isAffineHom_of_isAffineSpace_pullback_of_etaleChart
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (p : X ⟶ Y) {W : BigFppfOver B S hS}
-    (hW : IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (a : yoneda.obj W ⟶ Y)
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)) (a : yoneda.obj W ⟶ Y)
     (hsurj : IsSurjective B S hS a) (hetale : IsEtale B S hS a)
-    (hpb : IsAffineSpace B S hS (pullback p a)) :
+    (hpb : IsAffineSpace B S hS (Limits.pullback p a)) :
     IsAffineHom B S hS p := by
   refine ((isAffineHom_tfae_of_isAlgebraicSpace B S hS p hX hY).out 4 2).1 ?_
   exact ⟨W, a, hsurj, hetale,
@@ -152,7 +154,7 @@ theorem isAffineHom_of_isAffineSpace_pullback_of_etaleChart
 
 section OverBase
 
-variable (hZ : B.Contains (⊤_ Scheme.{u})) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- **The base change of an affine limit along an affine point of the base is affine.** If the
@@ -167,7 +169,7 @@ theorem DescentSituation.isAffineSpace_baseChangeOver_limitCone_pt
     (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y)
     (t : D.system ⟶ (Functor.const Iᵒᵖ).obj Y) (f : D.limitCone.pt ⟶ Y)
     (hf : ∀ j, D.limitCone.π.app j ≫ t.app j = f) (U : BigFppfOver B S hS)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (u : yoneda.obj U ⟶ Y)
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) (u : yoneda.obj U ⟶ Y)
     (haff : IsAffineHom B S hS f) :
     IsAffineSpace B S hS
       (DescentSituation.baseChangeOver B S hS hZ D hY hYqs t f hf U hU u).limitCone.pt :=
@@ -241,3 +243,4 @@ end OverBase
 end AlgebraicGeometry.Space
 
 end
+end Stacks

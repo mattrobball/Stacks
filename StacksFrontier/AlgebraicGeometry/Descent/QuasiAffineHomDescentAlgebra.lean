@@ -66,19 +66,21 @@ datum, so the property carried by the datum is simply transported.
 * [Stacks Project, Tag 02KH](https://stacks.math.columbia.edu/tag/02KH)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open CategoryTheory CategoryTheory.Limits CommRingCat
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The descent datum and its action, for an arbitrary property -/
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a}
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
@@ -101,7 +103,7 @@ This is `AlgebraicGeometry.Space.exists_affineDescentAction_of_isPullback` witho
 hypotheses and for an arbitrary `P`. The equation
 `yoneda.map s ≫ e.inv ≫ m = yoneda.map ρ₂ ≫ e.inv ≫ m` is what makes the cocycle condition
 available through `AlgebraicGeometry.Space.descentAction_assoc`. -/
-theorem exists_descentDatumAction_of_isPullback {P : MorphismProperty Scheme.{u}}
+theorem exists_descentDatumAction_of_isPullback {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (sq : IsPullback m r f (yoneda.map q ≫ h))
     (hr : (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf r) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
@@ -152,7 +154,7 @@ end Space
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f : X ⟶ Y}
     {a c : BigFppfOver B S hS} {h : yoneda.obj a ⟶ Y} {q : c ⟶ a}
     {A₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A₀ ⟶ X} {r : A₀ ⟶ yoneda.obj c}
@@ -175,15 +177,15 @@ which `v` cuts out is then cut out in
 `StacksFrontier.AlgebraicGeometry.Descent.QuasiAffineHomEffectiveDescent`. -/
 theorem exists_descentPushout_appTop_of_isQuasiAffineHom
     (sq : IsPullback m r f (yoneda.map q ≫ h))
-    (hr : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u})
+    (hr : (MorphismProperty.inverseImage (@AlgebraicGeometry.IsQuasiAffineHom.{u})
       (BigFppfOver.toScheme B S hS)).presheaf r)
-    (ha : IsAffine ((BigFppfOver.toScheme B S hS).obj a))
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqf : Flat ((BigFppfOver.toScheme B S hS).map q)) :
+    (ha : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj a))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqf : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map q)) :
     ∃ (v : BigFppfOver B S hS) (w : v ⟶ c) (e : A₀ ≅ yoneda.obj v),
-      Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
-      _root_.AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
+      AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj v) ∧
+      AlgebraicGeometry.IsQuasiAffineHom ((BigFppfOver.toScheme B S hS).map w) ∧
       e.hom ≫ yoneda.map w = r ∧
       ∃ (P₂ : BigFppfOver B S hS) (ρ₁ : P₂ ⟶ c) (ρ₂ s : P₂ ⟶ v),
         IsPullback ρ₁ ρ₂ q (w ≫ q) ∧ s ≫ w = ρ₁ ∧
@@ -197,7 +199,7 @@ theorem exists_descentPushout_appTop_of_isQuasiAffineHom
           ((BigFppfOver.toScheme B S hS).map w).appTop p := by
   obtain ⟨v, w, e, hwqa, hew, P₁, P₂, π₁, π₂, ρ₁, ρ₂, s, φ, sq₁, sq₂,
     hs₁, hs₂, hφ₁, hφ₂⟩ := exists_descentDatumAction_of_isPullback sq hr
-  have hvqa : Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj v) :=
+  have hvqa : AlgebraicGeometry.Scheme.IsQuasiAffine ((BigFppfOver.toScheme B S hS).obj v) :=
     (isQuasiAffineHom_iff_isQuasiAffine ((BigFppfOver.toScheme B S hS).map w)).1 hwqa
   refine ⟨v, w, e, hvqa, hwqa, hew, P₂, ρ₁, ρ₂, s, sq₂, hs₁, hs₂, ?_⟩
   have vsq := isPullback_inv_comp_of_comp_eq sq e hew
@@ -245,3 +247,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

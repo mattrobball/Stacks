@@ -174,9 +174,10 @@ not the source's and, with the carried clauses discharged, would be false.
 * [Stacks Project, Tag 0GQI](https://stacks.math.columbia.edu/tag/0GQI)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u t s
 
@@ -199,7 +200,7 @@ This is the conjunction `AlgebraicGeometry.Stack.isLocallyQuasicoherentWithFlatB
 the module universe pinned to the universe `u` of the schemes, which is below the universe the
 higher direct images of module sheaves live in. -/
 abbrev IsLocallyQuasicoherentWithFlatBaseChangeUnivLE {𝒵 : Type (u + 1)} [Category.{u} 𝒵]
-    (p : 𝒵 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+    (p : 𝒵 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
     (F : PresheafOfModules.{u + 1} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj) : Prop :=
   IsLocallyQuasicoherent B E h S hS p hp F ∧
@@ -221,7 +222,7 @@ as the morphism's functor followed by the structure functor of the target, which
 the higher direct images of module sheaves are constructed in. -/
 abbrev etaleModulesOfHomSource (f : 𝒳 ⟶ 𝒴) :=
   SheafOfModules.{u + 1} (ringStructureSheafCore B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom)
     (etaleTopology B) (etaleTopology_le_topology B))
 
@@ -231,9 +232,9 @@ of algebraic stacks over `S`: the direct image of **Stacks 06WE** at the étale 
 abbrev etaleModuleDirectImage (f : 𝒳 ⟶ 𝒴) :
     etaleModulesOfHomSource B S hS f ⥤ etaleModulesOfStack B S hS 𝒴 :=
   moduleSheafPushforward.{u, u + 1, u, u, u + 1, u} B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
     (etaleTopology_le_topology B)
 
 /-- The higher direct image `Rⁱf_* : Mod(𝒪_𝒳) ⟶ Mod(𝒪_𝒴)` of modules on the étale sites of a
@@ -243,9 +244,9 @@ abbrev etaleModuleDirectImage (f : 𝒳 ⟶ 𝒴) :
 abbrev etaleModuleHigherDirectImage (f : 𝒳 ⟶ 𝒴) (i : ℕ) :
     etaleModulesOfHomSource B S hS f ⥤ etaleModulesOfStack B S hS 𝒴 :=
   moduleSheafHigherDirectImage.{u, u + 1, u, u + 1, u} B S hS
-    (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p) 𝒴.val.val.p
     (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) 𝒴.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom) rfl (etaleTopology B)
     (etaleTopology_le_topology B) i
 
 /-! ### Assertion (3): vanishing of the higher direct images -/
@@ -289,7 +290,7 @@ no coproducts, and the index type is unrestricted. -/
 def DirectImagePreservesDirectSums (f : 𝒳 ⟶ 𝒴) : Prop :=
   ∀ {I : Type s} (ℱ : I → etaleModulesOfHomSource B S hS f),
     (∀ j, IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (ℱ j).val) →
     PreservesColimit (Discrete.functor ℱ) (etaleModuleDirectImage B S hS f)
 
@@ -321,34 +322,34 @@ theorem shortExact_map_etaleModuleDirectImage_of_isZero_higherDirectImage (f : �
     (_hf : AlgebraicStacks.IsAffineHom B S hS f)
     (hvan : ∀ (i : ℕ), 0 < i → ∀ ℱ : etaleModulesOfHomSource B S hS f,
       IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
         IsZero ((etaleModuleHigherDirectImage B S hS f i).obj ℱ))
     (Sq : ShortComplex (etaleModulesOfHomSource B S hS f)) (hSq : Sq.ShortExact)
     (h₁ : IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) Sq.X₁.val)
     (h₃ : IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) Sq.X₃.val) :
     (Sq.map (etaleModuleDirectImage B S hS f)).ShortExact := by
   have : EnoughInjectives (etaleModulesOfHomSource B S hS f) :=
     enoughInjectives_moduleSheaves.{u, u + 1, u, u + 1} B S hS
-      (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
       (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) (etaleTopology B)
       (etaleTopology_le_topology B)
   have hac : ∀ ℱ : etaleModulesOfHomSource B S hS f,
       IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
-        (etaleModuleDirectImage B S hS f).rightAcyclic ℱ := by
+        (CategoryTheory.Functor.rightAcyclic (etaleModuleDirectImage B S hS f) ℱ) := by
     intro ℱ hℱ
-    refine ((Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
+    refine ((CategoryTheory.Functor.rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus
       (etaleModuleDirectImage B S hS f) ℱ).2 inferInstance).2 fun i hi => ?_
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hi.le).symm⟩
     exact (Stacks.DerivedIndexing.isZero_rightDerivedPlus_obj_iff _ rfl ℱ).2
       (hvan n (by exact_mod_cast hi) ℱ hℱ)
-  exact ((Functor.rightAcyclic_and_shortExact_map_of_shortExact
+  exact ((CategoryTheory.Functor.rightAcyclic_and_shortExact_map_of_shortExact
     (etaleModuleDirectImage B S hS f) Sq hSq).1 (hac _ h₁) (hac _ h₃)).2
 
 /-- **The three assertions of Stacks 0GQI on the étale sites, over two carried clauses.** Let
@@ -372,27 +373,27 @@ theorem stacks0GQI_of_objectwise_of_preservesDirectSums (f : 𝒳 ⟶ 𝒴)
     (_hf : AlgebraicStacks.IsAffineHom B S hS f)
     (hobj : ∀ (i : ℕ), 0 < i → ∀ ℱ : etaleModulesOfHomSource B S hS f,
       IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
         ObjectwiseIsZeroHigherDirectImage B S hS f ℱ i)
     (h01SB : DirectImagePreservesDirectSums.{u, t, s} B E h S hS f) :
     (∀ Sq : ShortComplex (etaleModulesOfHomSource B S hS f), Sq.ShortExact →
         IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) Sq.X₁.val →
         IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) Sq.X₃.val →
         (Sq.map (etaleModuleDirectImage B S hS f)).ShortExact) ∧
       DirectImagePreservesDirectSums.{u, t, s} B E h S hS f ∧
       ∀ (i : ℕ), 0 < i → ∀ ℱ : etaleModulesOfHomSource B S hS f,
         IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-            (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+            (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
             (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
           IsZero ((etaleModuleHigherDirectImage B S hS f i).obj ℱ) :=
   have hvan : ∀ (i : ℕ), 0 < i → ∀ ℱ : etaleModulesOfHomSource B S hS f,
       IsLocallyQuasicoherentWithFlatBaseChangeUnivLE B E h S hS
-          (CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom ⋙ 𝒴.val.val.p)
           (isFiberedInGroupoids_homFunctor_comp B S hS f.hom) ℱ.val →
         IsZero ((etaleModuleHigherDirectImage B S hS f i).obj ℱ) :=
     fun i hi ℱ hℱ =>
@@ -405,3 +406,4 @@ end Affine
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

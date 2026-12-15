@@ -60,6 +60,7 @@ the same reason: the caller has it in whatever shape its own instances produced.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory TopologicalSpace Opposite TensorProduct
@@ -68,46 +69,47 @@ open scoped ChangeOfRings
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- An isomorphism of modules on a scheme induces a linear equivalence on the sections over
 any open. -/
 noncomputable def sectionsLinearEquivOfIso {M N : X.Modules} (e : M ≅ N) (V : X.Opens) :
     Γ(M, V) ≃ₗ[Γ(X, V)] Γ(N, V) where
-  toFun a := Scheme.Modules.Hom.app e.hom V a
+  toFun a := AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V a
   map_add' a b := by exact map_add _ a b
-  map_smul' r a := Scheme.Modules.Hom.app_smul e.hom r a
-  invFun a := Scheme.Modules.Hom.app e.inv V a
+  map_smul' r a := AlgebraicGeometry.Scheme.Modules.Hom.app_smul e.hom r a
+  invFun a := AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V a
   left_inv a := by
-    have h : Scheme.Modules.Hom.app e.hom V ≫ Scheme.Modules.Hom.app e.inv V = 𝟙 _ := by
-      rw [← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]
-    calc Scheme.Modules.Hom.app e.inv V (Scheme.Modules.Hom.app e.hom V a)
-        = (Scheme.Modules.Hom.app e.hom V ≫ Scheme.Modules.Hom.app e.inv V) a :=
+    have h : AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V ≫ AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V = 𝟙 _ := by
+      rw [← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.hom_inv_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app]
+    calc AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V (AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V a)
+        = (AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V ≫ AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V) a :=
           (ConcreteCategory.comp_apply _ _ a).symm
       _ = a := by rw [h]; rfl
   right_inv a := by
-    have h : Scheme.Modules.Hom.app e.inv V ≫ Scheme.Modules.Hom.app e.hom V = 𝟙 _ := by
-      rw [← Scheme.Modules.Hom.comp_app, e.inv_hom_id, Scheme.Modules.Hom.id_app]
-    calc Scheme.Modules.Hom.app e.hom V (Scheme.Modules.Hom.app e.inv V a)
-        = (Scheme.Modules.Hom.app e.inv V ≫ Scheme.Modules.Hom.app e.hom V) a :=
+    have h : AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V ≫ AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V = 𝟙 _ := by
+      rw [← AlgebraicGeometry.Scheme.Modules.Hom.comp_app, e.inv_hom_id, AlgebraicGeometry.Scheme.Modules.Hom.id_app]
+    calc AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V a)
+        = (AlgebraicGeometry.Scheme.Modules.Hom.app e.inv V ≫ AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V) a :=
           (ConcreteCategory.comp_apply _ _ a).symm
       _ = a := by rw [h]; rfl
 
 @[simp]
 theorem sectionsLinearEquivOfIso_apply {M N : X.Modules} (e : M ≅ N) (V : X.Opens)
     (a : Γ(M, V)) :
-    sectionsLinearEquivOfIso e V a = Scheme.Modules.Hom.app e.hom V a := rfl
+    sectionsLinearEquivOfIso e V a = AlgebraicGeometry.Scheme.Modules.Hom.app e.hom V a := rfl
 
 /-- Pulling a module back along the identity is isomorphic to doing nothing. -/
 noncomputable def pullbackIdIso (F : X.Modules) :
-    (Scheme.Modules.pullback (𝟙 X)).obj F ≅ F :=
-  ((Scheme.Modules.restrictFunctorIsoPullback (𝟙 X)).app F).symm ≪≫
-    (Scheme.Modules.restrictFunctorId (X := X)).app F
+    (AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj F ≅ F :=
+  ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (𝟙 X)).app F).symm ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorId (X := X)).app F
 
 /-- Pulling a module back along the identity does not change the sections over an open. -/
 noncomputable def pullbackIdSectionsEquiv (F : X.Modules) (V : X.Opens) :
-    Γ((Scheme.Modules.pullback (𝟙 X)).obj F, V) ≃ₗ[Γ(X, V)] Γ(F, V) :=
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback (𝟙 X)).obj F, V) ≃ₗ[Γ(X, V)] Γ(F, V) :=
   sectionsLinearEquivOfIso (pullbackIdIso F) V
 
 /-- `AlgebraicGeometry.pullbackIdSectionsEquiv` sends the pullback of a section along `𝟙 X` to
@@ -124,15 +126,15 @@ theorem pullbackIdSectionsEquiv_pullbackSection (F : X.Modules) (U V : X.Opens)
     rw [← Functor.map_comp]
     congr 1
   calc pullbackIdSectionsEquiv F V (Scheme.Modules.pullbackSection (𝟙 X) F U V h a)
-      = Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorId (X := X)).hom.app F) V
-          (Scheme.Modules.Hom.app
-            ((Scheme.Modules.restrictFunctorIsoPullback (𝟙 X)).inv.app F) V
+      = AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorId (X := X)).hom.app F) V
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (𝟙 X)).inv.app F) V
             (Scheme.Modules.pullbackSection (𝟙 X) F U V h a)) := rfl
-    _ = Scheme.Modules.Hom.app ((Scheme.Modules.restrictFunctorId (X := X)).hom.app F) V
+    _ = AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.restrictFunctorId (X := X)).hom.app F) V
           (F.presheaf.map (homOfLE hIm).op a) :=
         congrArg _ h₁
     _ = F.presheaf.map (eqToHom hVeq).op (F.presheaf.map (homOfLE hIm).op a) := by
-        rw [Scheme.Modules.restrictFunctorId_hom_app_app]
+        rw [AlgebraicGeometry.Scheme.Modules.restrictFunctorId_hom_app_app]
         rfl
     _ = F.presheaf.map (homOfLE h').op a := by
         rw [← ConcreteCategory.comp_apply, hcomp]
@@ -143,7 +145,7 @@ noncomputable def sectionsModuleIsoOfIso {M N : X.Modules} (e : M ≅ N) (V : X.
     ModuleCat.of Γ(X, V) Γ(M, V) ≅ ModuleCat.of Γ(X, V) Γ(N, V) :=
   (sectionsLinearEquivOfIso e V).toModuleIso
 
-variable (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U) (g : Γ(X, U))
+variable (F : X.Modules) [F.IsQuasicoherent] {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (g : Γ(X, U))
 
 /-- A basic open of an open sits inside the preimage of that open along the identity. -/
 theorem basicOpen_le_id_preimage : X.basicOpen g ≤ (𝟙 X) ⁻¹ᵁ U := by
@@ -152,7 +154,7 @@ theorem basicOpen_le_id_preimage : X.basicOpen g ≤ (𝟙 X) ⁻¹ᵁ U := by
 /-- The sections of a quasi-coherent module over a basic open of an affine open, identified with
 the base change of the sections over that affine open. -/
 noncomputable def basicOpenSectionsBaseChangeIso :
-    (ModuleCat.extendScalars (Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g)
+    (ModuleCat.extendScalars (AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g)
           (basicOpen_le_id_preimage g)).hom).obj (ModuleCat.of Γ(X, U) Γ(F, U)) ≅
       ModuleCat.of Γ(X, X.basicOpen g) Γ(F, X.basicOpen g) :=
   affinePullbackSectionsBaseChangeIso (𝟙 X) F hU (hU.basicOpen g)
@@ -164,7 +166,7 @@ which is what identifies it as the canonical comparison. -/
 theorem basicOpenSectionsBaseChangeIso_hom_one_tmul (a : Γ(F, U)) :
     (basicOpenSectionsBaseChangeIso F hU g).hom
         ((1 : Γ(X, X.basicOpen g)) ⊗ₜ[Γ(X, U),
-          (Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g) (basicOpen_le_id_preimage g)).hom] a) =
+          (AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g) (basicOpen_le_id_preimage g)).hom] a) =
       F.presheaf.map (homOfLE (X.basicOpen_le g)).op a := by
   have h1 := affinePullbackSectionsBaseChangeIso_one_tmul (𝟙 X) F hU (hU.basicOpen g)
     (basicOpen_le_id_preimage g) a
@@ -179,16 +181,16 @@ opaque is what makes the proof cheap: the two spellings of `1 ⊗ a` — through
 instance of the structure sheaf and through the ring map the extension of scalars is taken
 along — are definitionally equal, but checking that under a *named* comparison unfolds the
 comparison, and under a parameter it does not. -/
-private theorem isBaseChange_of_iso {X : Scheme.{u}} (F : X.Modules) {U : X.Opens}
+private theorem isBaseChange_of_iso {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) {U : X.Opens}
     (g : Γ(X, U)) (h : X.basicOpen g ≤ (𝟙 X) ⁻¹ᵁ U)
     [Module Γ(X, U) Γ(F, X.basicOpen g)]
     [IsScalarTower Γ(X, U) Γ(X, X.basicOpen g) Γ(F, X.basicOpen g)]
     (ρ : Γ(F, U) →ₗ[Γ(X, U)] Γ(F, X.basicOpen g))
-    (Φ : ((ModuleCat.extendScalars (Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g) h).hom).obj
+    (Φ : ((ModuleCat.extendScalars (AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g) h).hom).obj
         (ModuleCat.of Γ(X, U) Γ(F, U))) ≅
       ModuleCat.of Γ(X, X.basicOpen g) Γ(F, X.basicOpen g))
     (hΦ : ∀ a, Φ.hom ((1 : Γ(X, X.basicOpen g)) ⊗ₜ[Γ(X, U),
-        (Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g) h).hom] a) = ρ a) :
+        (AlgebraicGeometry.Scheme.Hom.appLE (𝟙 X) U (X.basicOpen g) h).hom] a) = ρ a) :
     IsBaseChange Γ(X, X.basicOpen g) ρ :=
   IsBaseChange.of_equiv Φ.toLinearEquiv fun a =>
     (Iso.toLinearEquiv_apply Φ _).trans (hΦ a)
@@ -212,3 +214,4 @@ theorem isLocalizedModule_restrict_basicOpen
 end AlgebraicGeometry
 
 end
+end Stacks

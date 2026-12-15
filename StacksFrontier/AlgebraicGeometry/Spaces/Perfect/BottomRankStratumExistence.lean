@@ -17,6 +17,7 @@ with matrix `A` it is `V(Fit_{r-1}(C_A)) ∩ D(Fit_r(C_A))`. This is Stacks 0D21
 `AlgebraicGeometry.Space.BottomRankLocus.exists_isBottomRankStratum_isFinitePresentation`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance]
@@ -27,15 +28,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.BottomRankLocus
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X))}
   {a : ℤ} {r : ℕ}
 
@@ -75,9 +77,9 @@ theorem isCutOutBy_bottomRankSubfunctor (V : SmallEtale B S hS X.obj) {m n : ℕ
       ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
       (repRho V.obj.left) A) :
     IsCutOutBy (bottomRankSubfunctor E a r) V.obj.hom
-      (_root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+      (Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
         ((r : ℤ) - 1))
-      (_root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+      (Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
         (r : ℤ)) := by
   intro T hT t
   have := hT
@@ -100,7 +102,7 @@ theorem exists_chart_bottomModel
     (hT : DerivedTensorProduct.HasTorAmplitude T E a b) (x : points B S hS X.obj) :
     ∃ V : SmallEtale B S hS X.obj,
       x ∈ Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ∧
-      IsAffine (chartScheme V) ∧ ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing V.obj.left)),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing V.obj.left)),
         Nonempty (BottomModel (Y := representedAlgebraicSpace B S hS V.obj.left)
           ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
           (repRho V.obj.left) A) :=
@@ -120,7 +122,7 @@ theorem isAlgebraicSpace_isImmersion_isFinitePresentation_bottomRankSubfunctor
       IsFinitePresentation B S hS (bottomRankSubfunctor E a r).ι := by
   have hchart : ∀ x : points B S hS X.obj, ∃ V : SmallEtale B S hS X.obj,
       x ∈ Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ∧
-      IsAffine (chartScheme V) ∧ ∃ I J : Ideal Γ(chartScheme V, ⊤),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ I J : Ideal Γ(chartScheme V, ⊤),
         IsCutOutBy (bottomRankSubfunctor E a r) V.obj.hom I J ∧ I.FG ∧ J.FG := by
     intro x
     obtain ⟨V, hx, hV, m, n, A, hM⟩ := exists_chart_bottomModel T hE b hT x
@@ -130,7 +132,7 @@ theorem isAlgebraicSpace_isImmersion_isFinitePresentation_bottomRankSubfunctor
       Matrix.fg_fittingIdeal_cokerTranspose_kernelRankStratum A _⟩
   have hchart₀ : ∀ x : points B S hS X.obj, ∃ V : SmallEtale B S hS X.obj,
       x ∈ Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ∧
-      IsAffine (chartScheme V) ∧ ∃ I J : Ideal Γ(chartScheme V, ⊤),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ I J : Ideal Γ(chartScheme V, ⊤),
         IsCutOutBy (bottomRankSubfunctor E a r) V.obj.hom I J := fun x => by
     obtain ⟨V, hx, hV, I, J, h, -⟩ := hchart x
     exact ⟨V, hx, hV, I, J, h⟩
@@ -172,7 +174,7 @@ theorem exists_affine_smallEtale_chart_lift {Y : AlgebraicSpaces B S hS} (f : Y 
       Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom)) :
     ∃ (W : SmallEtale B S hS Y.obj) (k : W.obj.left ⟶ V.obj.left),
       y ∈ Set.range (pointsMap B S hS (yoneda.obj W.obj.left) W.obj.hom) ∧
-        IsAffine (chartScheme W) ∧
+        AlgebraicGeometry.IsAffine (chartScheme W) ∧
         chartToSpace B S hS Y W ≫ f = representedSpaceMap B S hS k ≫ chartToSpace B S hS X V := by
   obtain ⟨W, k, ⟨w, rfl⟩, hk⟩ := exists_smallEtale_chart_lift B S hS Y.property f.hom V y hy
   obtain ⟨_, ⟨O, hO, rfl⟩, hwO, -⟩ :=
@@ -209,7 +211,7 @@ private theorem isUniversallyFreeBottom_of_forall_chart_bottomModel
         Nonempty (BottomModel (Y := representedAlgebraicSpace B S hS V.obj.left)
           ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
           (repRho V.obj.left) A) ∧
-        _root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+        Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
           (r : ℤ) = ⊤)
     {Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (h : ∀ (V : SmallEtale B S hS X.obj) {m n : ℕ}
@@ -218,8 +220,8 @@ private theorem isUniversallyFreeBottom_of_forall_chart_bottomModel
         ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
         (repRho V.obj.left) A →
       ∀ (W : SmallEtale B S hS Y.obj) (k : W.obj.left ⟶ V.obj.left),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
-      _root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W.obj.left) →
+      Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
         (r : ℤ) = ⊤ →
       chartToSpace B S hS Y W ≫ f = representedSpaceMap B S hS k ≫ chartToSpace B S hS X V →
       IsUniversallyFreeBottom ((smallEtaleDerivedModulePullback B S hS
@@ -243,7 +245,7 @@ theorem isUniversallyFreeBottom_of_isFiniteLocallyFreeOfIntRank
         Nonempty (BottomModel (Y := representedAlgebraicSpace B S hS V.obj.left)
           ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
           (repRho V.obj.left) A) ∧
-        _root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+        Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
           (r : ℤ) = ⊤)
     {Y : AlgebraicSpaces B S hS} (f : Y ⟶ X)
     (hf : SheafOfModules.IsFiniteLocallyFreeOfIntRank (pullbackHomology E a f) (r : ℤ)) :
@@ -288,7 +290,7 @@ theorem le_of_bettiAt_le (V : SmallEtale B S hS X.obj) {m n : ℕ}
       (repRho V.obj.left) A)
     {T : BigFppfOver B S hS} (t : T ⟶ V.obj.left) [Nontrivial (repRing T)]
     (hβ : bettiAt E a T (V.obj.hom.app _ t) ≤ r) {d : ℕ}
-    (hsplit : (A.map (repTheta t)).HasFreeKernelSplittingKernelRankStratum d) : d ≤ r := by
+    (hsplit : (Matrix.HasFreeKernelSplittingKernelRankStratum (A.map (repTheta t)) d)) : d ≤ r := by
   have h1 : sectionsFinrank T (pullbackHomology E a (sectionMap T (V.obj.hom.app _ t))) ≤ r := hβ
   have e : pullbackHomology E a (sectionMap T (V.obj.hom.app _ t)) ≅
       pullbackHomology (X := representedAlgebraicSpace B S hS V.obj.left)
@@ -302,18 +304,18 @@ theorem le_of_bettiAt_le (V : SmallEtale B S hS X.obj) {m n : ℕ}
 bottom model of matrix `A`.** -/
 theorem fittingIdeal_eq_top_of_geometricPointBetti_le
     (hβ : ∀ p : GeometricPoint B S hS X.obj, bettiAt E a p.val.siteObject p.val.value ≤ r)
-    (V : SmallEtale B S hS X.obj) [IsAffine (chartScheme V)] {m n : ℕ}
+    (V : SmallEtale B S hS X.obj) [AlgebraicGeometry.IsAffine (chartScheme V)] {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing V.obj.left)}
     (M : BottomModel (Y := representedAlgebraicSpace B S hS V.obj.left)
       ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
       (repRho V.obj.left) A) :
-    _root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+    Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
       (r : ℤ) = ⊤ := by
   by_contra hne
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := ‹IsAffine (chartScheme V)›
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := ‹AlgebraicGeometry.IsAffine (chartScheme V)›
   obtain ⟨q, hq⟩ := exists_geometricPoint_repTheta_eq_zero V.obj.left _ hne
   let ε : repRing q.val.siteObject ≃+* q.val.carrier :=
-    (Scheme.ΓSpecIso (CommRingCat.of q.val.carrier)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of q.val.carrier)).commRingCatIsoToRingEquiv
   let φ : repRing V.obj.left →+* q.val.carrier := ε.toRingHom.comp (repTheta q.val.value)
   refine Matrix.not_fittingIdeal_cokerTranspose_le_kernelRankStratum A φ r ?_
     (fun f hf => (RingHom.mem_ker).2 (by simp [φ, hq f hf]))
@@ -327,8 +329,8 @@ theorem fittingIdeal_eq_top_of_geometricPointBetti_le
   have : Nontrivial (repRing q.val.siteObject) := ε.symm.injective.nontrivial
   have h2 : bettiAt E a q.val.siteObject (V.obj.hom.app (op q.val.siteObject) q.val.value) ≤ r :=
     hβ ⟨FieldValuedPoint.map B S hS _ V.obj.hom q.val, q.property⟩
-  have key : ∀ d, (A.map (repTheta (T := q.val.siteObject)
-      q.val.value)).HasFreeKernelSplittingKernelRankStratum d → d ≤ r :=
+  have key : ∀ d, (Matrix.HasFreeKernelSplittingKernelRankStratum (A.map (repTheta (T := q.val.siteObject)
+      q.val.value)) d) → d ≤ r :=
     fun d h => le_of_bettiAt_le (T := q.val.siteObject) V M q.val.value h2 h
   exact key _ hsplit
 
@@ -344,14 +346,14 @@ theorem exists_chart_bottomModel_fittingIdeal_eq_top
     (x : points B S hS X.obj) :
     ∃ V : SmallEtale B S hS X.obj,
       x ∈ Set.range (pointsMap B S hS (yoneda.obj V.obj.left) V.obj.hom) ∧
-      IsAffine (chartScheme V) ∧ ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing V.obj.left)),
+      AlgebraicGeometry.IsAffine (chartScheme V) ∧ ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing V.obj.left)),
         Nonempty (BottomModel (Y := representedAlgebraicSpace B S hS V.obj.left)
           ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E) a
           (repRho V.obj.left) A) ∧
-        _root_.fittingIdeal (R := repRing V.obj.left) (M := A.cokerTransposeKernelRankStratum)
+        Stacks.fittingIdeal (R := repRing V.obj.left) (M := (Matrix.cokerTransposeKernelRankStratum A))
           (r : ℤ) = ⊤ := by
   obtain ⟨V, hx, hV, m, n, A, hM⟩ := exists_chart_bottomModel T hE b hT x
-  have : IsAffine (chartScheme V) := hV
+  have : AlgebraicGeometry.IsAffine (chartScheme V) := hV
   exact ⟨V, hx, hV, m, n, A, hM, fittingIdeal_eq_top_of_geometricPointBetti_le hβ V hM.some⟩
 
 open Stacks.SheafOfModules (DerivedTensorProduct) in
@@ -410,7 +412,7 @@ theorem exists_chart_splitBottomModel
       z ∈ Set.range (pointsMap B S hS (yoneda.obj (openChart B S hS Z.obj W O).obj.left)
         (openChart B S hS Z.obj W O).obj.hom) ∧
       ∃ (m n : ℕ) (A : Matrix (Fin m) (Fin n) (repRing (openSub W.obj.left O))),
-        A.HasFreeKernelSplittingKernelRankStratum r ∧
+        (Matrix.HasFreeKernelSplittingKernelRankStratum A r) ∧
         Nonempty (BottomModel (Y := representedAlgebraicSpace B S hS (openSub W.obj.left O))
           ((smallEtaleDerivedModulePullback B S hS
             ((representedSpaceMap B S hS (openSubHom W.obj.left O) ≫ chartToSpace B S hS Z W) ≫
@@ -419,7 +421,7 @@ theorem exists_chart_splitBottomModel
     exists_chart_bottomModel T hE b hT (pointsMap B S hS Z.obj j.hom z)
   have M := hM.some
   obtain ⟨W₀, k, hzW₀, hW₀, hk⟩ := exists_affine_smallEtale_chart_lift j V z hV
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W₀.obj.left) := hW₀
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W₀.obj.left) := hW₀
   have hu : IsUniversallyFreeBottom ((smallEtaleDerivedModulePullback B S hS
       (chartToSpace B S hS X V)).obj E) a r (representedSpaceMap B S hS k) := by
     have h0 := hj.comp (chartToSpace B S hS Z W₀)
@@ -428,7 +430,7 @@ theorem exists_chart_splitBottomModel
   obtain ⟨h₁, h₂⟩ := (BottomModel.isUniversallyFreeBottom_iff (U := V.obj.left) M k).1 hu
   obtain ⟨ι, s, hs, hsplit⟩ := Matrix.exists_span_hasFreeKernelSplitting_kernelRankStratum _ r h₁ h₂
   obtain ⟨w, rfl⟩ := hzW₀
-  have hcov := iSup_basicOpen_of_span_eq_top (X := (BigFppfOver.toScheme B S hS).obj W₀.obj.left) ⊤
+  have hcov := AlgebraicGeometry.iSup_basicOpen_of_span_eq_top (X := (BigFppfOver.toScheme B S hS).obj W₀.obj.left) ⊤
     (Set.range fun i => (s i : Γ((BigFppfOver.toScheme B S hS).obj W₀.obj.left, ⊤))) hs
   have hw : pointsToScheme B S hS W₀.obj.left w ∈
       (⊤ : ((BigFppfOver.toScheme B S hS).obj W₀.obj.left).Opens) := trivial
@@ -488,11 +490,11 @@ theorem nonempty_pullbackHomology_comp_iso
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj N) := smallEtaleModuleKFlat_pb j K hK
   have : (pb g).Additive := modulePullback_additive _
   have := preservesFiniteColimits_pb g
-  have key : IsIso ((pb g).homologyComparisonRightExactHomologyComparison N a) := by
+  have key : IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb g) N a)) := by
     have hloc : ∀ y : points B S hS Y.obj, ∃ W : SmallEtale B S hS Y.obj,
         y ∈ Set.range (pointsMap B S hS (yoneda.obj W.obj.left) W.obj.hom) ∧
         IsIso ((pb (chartToSpace B S hS Y W)).map
-          ((pb g).homologyComparisonRightExactHomologyComparison N a)) := by
+          ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb g) N a))) := by
       intro y
       obtain ⟨W₀, O, hz, m, n, A, hA, hM⟩ :=
         exists_chart_splitBottomModel T hE b hT j hj (pointsMap B S hS Y.obj g.hom y)
@@ -514,12 +516,12 @@ theorem nonempty_pullbackHomology_comp_iso
       have := preservesFiniteLimits_pb_chartToSpace Y W
       have : (pb (chartToSpace B S hS Y W)).Additive := modulePullback_additive _
       have := preservesFiniteColimits_pb (chartToSpace B S hS Y W)
-      have : IsIso ((pb (chartToSpace B S hS Y W)).homologyComparisonRightExactHomologyComparison
-          (((pb g).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) a) :=
-        (pb _).isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison _ a
+      have : IsIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb (chartToSpace B S hS Y W))
+          (((pb g).mapHomologicalComplex (ComplexShape.up ℤ)).obj N) a)) :=
+        (CategoryTheory.Functor.isIso_homologyComparison_of_preservesFiniteLimits_rightExactHomologyComparison (pb _) _ a)
       have heq : ψ ≫ φ = chartToSpace B S hS Y W ≫ g := InducedCategory.hom_ext hk
       have h2 := (isIso_homologyComparison_congr heq N a).1 h1
-      exact (Functor.isIso_map_homologyComparison_iff_leftExactHomologyComparison (pb g)
+      exact (CategoryTheory.Functor.isIso_map_homologyComparison_iff_leftExactHomologyComparison (pb g)
         (pb (chartToSpace B S hS Y W)) (pb (chartToSpace B S hS Y W ≫ g))
         (modulePullbackCompIso B S hS _ g) N a).2 h2
     choose V hV hiso using hloc
@@ -535,9 +537,9 @@ theorem nonempty_pullbackHomology_comp_iso
       (smallEtaleDerivedModulePullbackObjIsoOfKFlat K hK e (g ≫ j)) ≪≫
     (DerivedCategory.homologyFunctorFactors _ a).app _ ≪≫
     HomologicalComplex.homologyMapIso
-      (Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison (pb j) (pb g)
+      (CategoryTheory.Functor.mapHomologicalComplexCompIsoOfIsoRightExactHomologyComparison (pb j) (pb g)
         (pb (g ≫ j)) (modulePullbackCompIso B S hS g j) K) a ≪≫
-    (asIso ((pb g).homologyComparisonRightExactHomologyComparison N a)).symm ≪≫
+    (asIso ((CategoryTheory.Functor.homologyComparisonRightExactHomologyComparison (pb g) N a))).symm ≪≫
       (pb g).mapIso hj'.symm⟩
 
 
@@ -622,3 +624,5 @@ theorem exists_isBottomRankStratum_isFinitePresentation
   exact AlgebraicGeometry.SheafOfModules.isScalarFaithful_of_isFiniteLocallyFreeOfIntRank_one _ h1
 
 end AlgebraicGeometry.Space.BottomRankLocus
+end
+end Stacks

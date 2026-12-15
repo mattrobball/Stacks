@@ -159,7 +159,7 @@ there without renaming.
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite SheafOfModules _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u t m uC vC r
 
@@ -204,7 +204,7 @@ theorem hasFiniteGlobalGenerators_of_epi'
     [HasWeakSheafify J AddCommGrpCat.{max uC vC r m}]
     [J.WEqualsLocallyBijective AddCommGrpCat.{max uC vC r m}]
     {M N : SheafOfModules.{m} R} (q : M ⟶ N) [Epi q]
-    (hM : M.HasFiniteGlobalGenerators) : N.HasFiniteGlobalGenerators := by
+    (hM : (HasFiniteGlobalGenerators M)) : (HasFiniteGlobalGenerators N) := by
   have : PreservesColimitsOfSize.{0, 0}
       (uliftForPresentationFunctor.{uC, vC, r, m, max uC vC r} (R := R)) :=
     have := uliftForPresentationFunctor_preservesColimits.{uC, vC, r, m, max uC vC r} (R := R)
@@ -227,7 +227,7 @@ theorem isFiniteTypeOnSite_of_epi' [HasSheafify J AddCommGrpCat.{m}]
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{max uC vC r m}]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{max uC vC r m}]
     {M N : SheafOfModules.{m} R} (p : M ⟶ N) [Epi p]
-    (hM : M.IsFiniteTypeOnSite) : N.IsFiniteTypeOnSite := by
+    (hM : (IsFiniteTypeOnSite M)) : (IsFiniteTypeOnSite N) := by
   refine ⟨fun U => ?_⟩
   obtain ⟨I, V, f, hf, h⟩ := hM.locally_finitelyGenerated U
   refine ⟨I, V, f, hf, fun i => ?_⟩
@@ -238,11 +238,11 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Stack
 
-attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
+attribute [local instance] Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒳 : AlgebraicStacks.{u, t} B S hS) [UnivLE.{u + 1, m}]
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, t} B S hS) [UnivLE.{u + 1, m}]
 
 /-- **Stacks 0GRB, part (1).**  Let `𝒳` be a locally Noetherian algebraic stack and let
 `φ : ℱ ⟶ 𝒢` be a surjective map of quasi-coherent `𝒪_𝒳`-modules.  If `ℱ` is coherent then so
@@ -257,15 +257,15 @@ surjectivity, by `Stacks.SheafOfModules.EpiMono.epi_iff_isLocallySurjective`.  L
 Noetherianity is the hypothesis of the source and is not used. -/
 @[stacks 0GRB "part (1): a quotient of a coherent module by a surjection of quasi-coherent
 modules is coherent"]
-theorem isQuasicoherentFiniteTypeModule_of_epi
-    (_h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isQuasicoherentFiniteTypeModule_of_epi
+    (_h𝒳 : Stacks.AlgebraicGeometry.Stack.HasPropertyOnSomeSchemeAtlas B S hS
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
-    {F G : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
+    {F G : SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)}
     (φ : F ⟶ G) [Epi φ]
-    (hF : IsQuasicoherentFiniteTypeModule B S hS 𝒳 F)
-    (hG : G.IsQuasicoherentOnSite) :
-    IsQuasicoherentFiniteTypeModule B S hS 𝒳 G :=
+    (hF : Stacks.AlgebraicGeometry.Stack.IsQuasicoherentFiniteTypeModule B S hS 𝒳 F)
+    (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) :
+    Stacks.AlgebraicGeometry.Stack.IsQuasicoherentFiniteTypeModule B S hS 𝒳 G :=
   ⟨hG, Stacks.SheafOfModules.isFiniteTypeOnSite_of_epi' (M := F) φ hF.2⟩
 
 /-- **The finite-type half of Stacks 0GRB, part (2).**  Let `𝒳` be a locally Noetherian
@@ -276,13 +276,13 @@ This is part (1) applied to `CategoryTheory.Limits.factorThruImage φ`, which is
 It is the whole of part (2) except for quasi-coherence of the image, which is Stacks 06WV (3),
 (7) and is not in this library; the statement therefore carries no tag.  Local Noetherianity is
 the hypothesis of the source and is not used. -/
-theorem isFiniteTypeOnSite_image
-    (_h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isFiniteTypeOnSite_image
+    (_h𝒳 : Stacks.AlgebraicGeometry.Stack.HasPropertyOnSomeSchemeAtlas B S hS
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
-    {F G : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
+    {F G : SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)}
-    (φ : F ⟶ G) (hF : IsQuasicoherentFiniteTypeModule B S hS 𝒳 F) :
-    (image φ).IsFiniteTypeOnSite :=
+    (φ : F ⟶ G) (hF : Stacks.AlgebraicGeometry.Stack.IsQuasicoherentFiniteTypeModule B S hS 𝒳 F) :
+    (Stacks.SheafOfModules.IsFiniteTypeOnSite (image φ)) :=
   Stacks.SheafOfModules.isFiniteTypeOnSite_of_epi' (M := F) (factorThruImage φ) hF.2
 
 /-- **Stacks 0GRB, part (2), over quasi-coherence of the image.**  Let `𝒳` be a locally
@@ -297,15 +297,15 @@ but not exact.  That part of Stacks 06WV is not in this library, so the hypothes
 the statement is not tagged.  Everything else is the finite-type statement
 `AlgebraicGeometry.Stack.isFiniteTypeOnSite_image`.  Local Noetherianity is the hypothesis of the
 source and is not used. -/
-theorem isQuasicoherentFiniteTypeModule_image
-    (_h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS
+theorem _root_.Stacks.AlgebraicGeometry.Stack.isQuasicoherentFiniteTypeModule_image
+    (_h𝒳 : Stacks.AlgebraicGeometry.Stack.HasPropertyOnSomeSchemeAtlas B S hS
       (fun T : Scheme.{u} ↦ IsLocallyNoetherian T) 𝒳)
-    {F G : SheafOfModules.{m} (ringStructureSheafCore B S hS 𝒳.val.val.p
+    {F G : SheafOfModules.{m} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)}
-    (φ : F ⟶ G) (hF : IsQuasicoherentFiniteTypeModule B S hS 𝒳 F)
-    (hIm : (image φ).IsQuasicoherentOnSite) :
-    IsQuasicoherentFiniteTypeModule B S hS 𝒳 (image φ) :=
-  ⟨hIm, isFiniteTypeOnSite_image B S hS 𝒳 _h𝒳 φ hF⟩
+    (φ : F ⟶ G) (hF : Stacks.AlgebraicGeometry.Stack.IsQuasicoherentFiniteTypeModule B S hS 𝒳 F)
+    (hIm : (Stacks.SheafOfModules.IsQuasicoherentOnSite (image φ))) :
+    Stacks.AlgebraicGeometry.Stack.IsQuasicoherentFiniteTypeModule B S hS 𝒳 (image φ) :=
+  ⟨hIm, Stacks.AlgebraicGeometry.Stack.isFiniteTypeOnSite_image B S hS 𝒳 _h𝒳 φ hF⟩
 
 end AlgebraicGeometry.Stack
 

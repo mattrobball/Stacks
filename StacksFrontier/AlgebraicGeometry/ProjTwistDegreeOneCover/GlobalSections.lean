@@ -71,7 +71,7 @@ public abbrev twistedModuleGlobalSections (n : ℤ) : Type _ :=
   ((((Stacks.SheafOfModules.Tensor.sheafTensor
     ⟨(((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).presheaf,
       (((AlgebraicGeometry.Proj 𝒮).toRingedSpace)).IsSheaf⟩).obj
-    ((associatedModuleSheaf 𝒮 𝒨))).obj ((twistingSheaf 𝒮 n)))).val.obj (op ⊤)
+    ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 𝒨))).obj ((ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n)))).val.obj (op ⊤)
 
 /-- The isomorphism `M(n)~ ≅ M̃(n)` of Tag 01MT is bijective on global sections. -/
 public theorem bijective_moduleTwistIso_inv_app_top (hcover : DegreeOneCover 𝒮) (n : ℤ) :

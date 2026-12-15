@@ -32,17 +32,19 @@ and `j_F⁻¹ = Over.star F`.  The triangle for the lower shrieks,
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe v u
 
 -- `E/F` has binary products as soon as `E` has pullbacks; this is what makes `Over.star`
 -- available on the slice, and hence what lets `E/F` be localized at one of its objects.
-attribute [local instance] Over.ConstructProducts.over_binaryProduct_of_pullback
+attribute [local instance] CategoryTheory.Over.ConstructProducts.over_binaryProduct_of_pullback
 
-variable {E : Type u} [Category.{v} E] {F G : E} (s : G ⟶ F)
+variable {E : Type u} [CategoryTheory.Category.{v} E] {F G : E} (s : G ⟶ F)
 
 /-- Let `s : G ⟶ F` be a morphism of a topos `E` and write `G/F` for the corresponding object of
 the slice topos `E/F`.  Localizing `E/F` at `G/F` produces the morphism of topoi whose inverse
@@ -56,11 +58,11 @@ lower shriek with `Over.map s`, this is the assertion that `j` is the localizati
 `G/F`. -/
 @[stacks 04IR "j = j_{G/F} and j^{-1}(H → F) = (H ×_F G → G)", sga "7 VII 2.0" "partial"]
 noncomputable def starIteratedSliceForwardIsoPullback [HasPullbacks E] :
-    Over.star (Over.mk s) ⋙ (Over.mk s).iteratedSliceForward ≅ Over.pullback s :=
-  conjugateIsoEquiv
-    ((Over.mk s).iteratedSliceEquiv.symm.toAdjunction.comp (Over.forgetAdjStar (Over.mk s)))
-    (Over.mapPullbackAdj s)
-    (eqToIso (Over.iteratedSliceBackward_forget (Over.mk s)).symm)
+    CategoryTheory.Over.star (CategoryTheory.Over.mk s) ⋙ (CategoryTheory.Over.mk s).iteratedSliceForward ≅ CategoryTheory.Over.pullback s :=
+  CategoryTheory.conjugateIsoEquiv
+    ((CategoryTheory.Over.mk s).iteratedSliceEquiv.symm.toAdjunction.comp (CategoryTheory.Over.forgetAdjStar (CategoryTheory.Over.mk s)))
+    (CategoryTheory.Over.mapPullbackAdj s)
+    (CategoryTheory.eqToIso (CategoryTheory.Over.iteratedSliceBackward_forget (CategoryTheory.Over.mk s)).symm)
 
 /-- The pushforwards of the localizations satisfy `j_{G,*} = j_{F,*} ∘ j_*`.
 
@@ -70,9 +72,10 @@ pushforwards are given as data, since a general category with pullbacks and bina
 need not have them (in a topos they exist, by Stacks 04GZ). -/
 @[stacks 04IR "j_{G,*} = j_{F,*} ∘ j_*"]
 noncomputable def pushforwardIsoCompPushforward [HasPullbacks E] [HasBinaryProducts E]
-    {pF : Over F ⥤ E} {pG : Over G ⥤ E} {p : Over G ⥤ Over F}
-    (adjF : Over.star F ⊣ pF) (adjG : Over.star G ⊣ pG) (adj : Over.pullback s ⊣ p) :
+    {pF : CategoryTheory.Over F ⥤ E} {pG : CategoryTheory.Over G ⥤ E} {p : CategoryTheory.Over G ⥤ CategoryTheory.Over F}
+    (adjF : CategoryTheory.Over.star F ⊣ pF) (adjG : CategoryTheory.Over.star G ⊣ pG) (adj : CategoryTheory.Over.pullback s ⊣ p) :
     pG ≅ p ⋙ pF :=
-  Adjunction.rightAdjointUniq adjG ((adjF.comp adj).ofNatIsoLeft (Over.starPullbackIsoStar s))
+  CategoryTheory.Adjunction.rightAdjointUniq adjG ((adjF.comp adj).ofNatIsoLeft (CategoryTheory.Over.starPullbackIsoStar s))
 
 end CategoryTheory
+end Stacks

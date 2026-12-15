@@ -25,6 +25,7 @@ Stacks 09MB (1) bounding the degrees from above.
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -32,7 +33,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Pretriangulated
 
 namespace CategoryTheory.Pretriangulated
 
@@ -96,6 +97,7 @@ end CategoryTheory.Pretriangulated
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard etaleModulePullback_additive
   preservesFiniteLimits_etaleModulePullback preservesFiniteColimits_etaleModulePullback
@@ -106,7 +108,7 @@ attribute [local instance] smallEtaleRingedSite_hasSheafify_addCommGrpCat
 attribute [local instance] hasProductsOfShape_nat_modules_ringUniverse
   enoughInjectives_modules_ringUniverse isGrothendieckAbelian_modules_ringUniverse
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The bound for one compact object `K` of `D_QCoh(𝒪_X)`. -/
 def HomVanishingFarLeft (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hX : IsAlgebraicSpace B S hS X)
@@ -124,7 +126,7 @@ attribute [local instance] AlgebraicGeometry.Space.isStableUnderShift_qcohDerive
 /-- `HomVanishingFarLeft` is `upHomVanishing` for the objects with quasi-coherent cohomology. -/
 theorem homVanishingFarLeft_iff (X : AlgebraicSpaces B S hS)
     (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property)) :
-    HomVanishingFarLeft X.obj X.property K ↔ upHomVanishing (QcohDerived B S hS X) K :=
+    HomVanishingFarLeft X.obj X.property K ↔ CategoryTheory.Pretriangulated.upHomVanishing (QcohDerived B S hS X) K :=
   ⟨fun ⟨N, h⟩ => ⟨N, fun L hL hLN => ⟨fun f g => (h L hL hLN f).trans (h L hL hLN g).symm⟩⟩,
     fun ⟨N, h⟩ => ⟨N, fun L hL hLN f => (h L hL hLN).elim f 0⟩⟩
 
@@ -133,14 +135,14 @@ bound, `𝒪_X` having it with `N = 1`. -/
 theorem homVanishingFarLeft_of_isAffineSpace {X : AlgebraicSpaces B S hS}
     (hXa : IsAffineSpace B S hS X.obj) (K : QuasicoherentDerivedCategory.{u, u} B S hS X.obj
         X.property)
-    (hK : IsCompactObject.{u} K) : HomVanishingFarLeft X.obj X.property K.obj := by
+    (hK : CategoryTheory.IsCompactObject.{u} K) : HomVanishingFarLeft X.obj X.property K.obj := by
   obtain ⟨hOc, hOg⟩ := isCompactObject_and_isWeakTriangulatedGenerator_unitQuasicoherent
     (hX := X.property) hXa
-  have := isStableUnderRetracts_inverseImage (upHomVanishing (QcohDerived B S hS X))
+  have := CategoryTheory.Pretriangulated.isStableUnderRetracts_inverseImage (CategoryTheory.Pretriangulated.upHomVanishing (QcohDerived B S hS X))
     (QcohDerived B S hS X).ι
   rw [homVanishingFarLeft_iff]
   refine prop_of_isCompactObject_of_isWeakTriangulatedGenerator _ hOc hOg
-    ((upHomVanishing (QcohDerived B S hS X)).inverseImage (QcohDerived B S hS X).ι) ?_ K hK
+    ((CategoryTheory.Pretriangulated.upHomVanishing (QcohDerived B S hS X)).inverseImage (QcohDerived B S hS X).ι) ?_ K hK
   obtain ⟨T₀, hT₀, ⟨i⟩⟩ := hXa
   have hT := isTerminalChartOfIso (B := B) (S := S) (hS := hS) T₀ i
   have hTa : IsAffineChart B S hS X.obj (chartOfIso B S hS T₀ i) := hT₀
@@ -157,7 +159,7 @@ theorem isLE_etaleModulePullback_mapDerivedCategory_obj {X Y : AlgebraicSpaces B
   rw [DerivedCategory.isLE_iff] at hL ⊢
   intro q hq
   exact ((etaleModulePullback.{u, u} B S hS f hf).map_isZero (hL q hq)).of_iso
-    (((etaleModulePullback.{u, u} B S hS f hf).mapDerivedCategoryHomologyIso q).app L)
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS f hf) q)).app L)
 
 /-- A shift of an object bounded above by `m` is bounded above by `n` if `m ≤ n + a`. -/
 private theorem isLE_shift_of_isLE_of_le {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
@@ -174,17 +176,17 @@ variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
 /-- **The induction step.** Let `(U ⊆ W, V ⟶ W)` be an elementary distinguished square with `W`
 quasi-separated, `U` quasi-compact and `V` affine. If every compact object of `D_QCoh` on `U`, on
 `V` and on `U ×_W V` has the bound, then so does every compact object of `D_QCoh(𝒪_W)`. -/
-theorem homVanishingFarLeft_of_eds (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem homVanishingFarLeft_of_eds (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV) (hVa : IsAffineSpace B S hS V)
     (hUqc : IsQuasiCompactSpace B S hS Uo.toFunctor)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W.obj)
     (hU : ∀ K : QuasicoherentDerivedCategory.{u, u} B S hS (edsOpen B S hS hsq).obj
-      (edsOpen B S hS hsq).property, IsCompactObject.{u} K → HomVanishingFarLeft _ _ K.obj)
+      (edsOpen B S hS hsq).property, CategoryTheory.IsCompactObject.{u} K → HomVanishingFarLeft _ _ K.obj)
     (hV : ∀ K : QuasicoherentDerivedCategory.{u, u} B S hS (edsEtale B S hS hsq).obj
-      (edsEtale B S hS hsq).property, IsCompactObject.{u} K → HomVanishingFarLeft _ _ K.obj)
+      (edsEtale B S hS hsq).property, CategoryTheory.IsCompactObject.{u} K → HomVanishingFarLeft _ _ K.obj)
     (hP : ∀ K : QuasicoherentDerivedCategory.{u, u} B S hS (edsInter B S hS hsq).obj
-      (edsInter B S hS hsq).property, IsCompactObject.{u} K → HomVanishingFarLeft _ _ K.obj)
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property) (hK : IsCompactObject.{u} K) :
+      (edsInter B S hS hsq).property, CategoryTheory.IsCompactObject.{u} K → HomVanishingFarLeft _ _ K.obj)
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS W.obj W.property) (hK : CategoryTheory.IsCompactObject.{u} K) :
     HomVanishingFarLeft W.obj W.property K.obj := by
   have hVqc : IsQuasiCompactSpace B S hS V := hVa.isQuasiCompactSpace
   have hVqs := isAbsolutelyQuasiSeparated_of_isAffineSpace B S hS hZ hVa
@@ -264,11 +266,11 @@ with `H^i(L) = 0` for `i > -N` is zero. -/
 theorem exists_hom_eq_zero_of_isCompactObject (X : AlgebraicSpaces B S hS)
     (hqc : IsQuasiCompactSpace B S hS X.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (hK : IsCompactObject.{u} K) :
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) (hK : CategoryTheory.IsCompactObject.{u} K) :
     HomVanishingFarLeft X.obj X.property K.obj :=
   qcqs_induction_on_self B S hS B.contains_terminal X hqc hqs
     (fun Z _ => ∀ hZ' : IsAlgebraicSpace B S hS Z,
-      ∀ K : QuasicoherentDerivedCategory.{u, u} B S hS Z hZ', IsCompactObject.{u} K →
+      ∀ K : QuasicoherentDerivedCategory.{u, u} B S hS Z hZ', CategoryTheory.IsCompactObject.{u} K →
         HomVanishingFarLeft Z hZ' K.obj)
     (fun _ hV hZ' K hK => homVanishingFarLeft_of_isAffineSpace (X := ⟨_, hZ'⟩) hV K hK)
     (fun _ _ _ _ _ hsq _ hWqs hUqc hVa hPU hPV hPP _ K hK =>
@@ -280,3 +282,4 @@ theorem exists_hom_eq_zero_of_isCompactObject (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

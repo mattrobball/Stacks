@@ -33,18 +33,20 @@ kernel and cokernel clauses are
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Quasi-coherence is closed under extensions** on the small étale site of an algebraic
 space, at the universe of the schemes. -/
@@ -60,9 +62,9 @@ theorem isClosedUnderExtensions_quasicoherentSheaves (X : AlgebraicSpaces B S hS
 site of an algebraic space form a weak Serre subcategory of all `𝒪_X`-modules, at the universe of
 the schemes. -/
 theorem isWeakSerreClass_quasicoherentSheaves (X : AlgebraicSpaces B S hS) :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.obj X.property).O))).IsWeakSerreClass :=
+        (smallEtaleRingedSite B S hS X.obj X.property).O)))) :=
   have := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS X.obj X.property
   have := isClosedUnderCokernels_quasicoherentSheaves B S hS X.obj X.property
   have := isClosedUnderExtensions_quasicoherentSheaves B S hS X
@@ -71,3 +73,4 @@ theorem isWeakSerreClass_quasicoherentSheaves (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

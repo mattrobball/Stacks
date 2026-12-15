@@ -37,7 +37,7 @@ variable {X S X₀ S₀ : Scheme.{u}} {f : X ⟶ S} {f₀ : X₀ ⟶ S₀} {j : 
 include h in
 /-- **The fibre of `X₀ = X ×_S S₀` over `s₀` is the fibre of `X` over `i s₀`.** -/
 def fiberIsoOfIsPullback (s₀ : S₀) : f₀.fiber s₀ ≅ f.fiber (i s₀) :=
-  haveI := residueFieldMap_isIso_of_isClosedImmersion i s₀
+  haveI := AlgebraicGeometry.residueFieldMap_isIso_of_isClosedImmersion i s₀
   @asIso _ _ _ _ _ (isPullback_fiberToSpecResidueField_of_isPullback h s₀).isIso_fst_of_isIso
 
 /-- The identification of fibres commutes with the inclusions of the fibres into `X`. -/

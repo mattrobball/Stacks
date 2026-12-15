@@ -130,11 +130,12 @@ two diagram chases.
 * [Stacks Project, Tag 0152](https://stacks.math.columbia.edu/tag/0152)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w v u
 
@@ -486,6 +487,7 @@ end MayerVietoris
 end CategoryTheory.PushforwardMayerVietoris
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory.PushforwardMayerVietoris
 
@@ -499,7 +501,7 @@ attribute [local instance] HasDerivedCategory.standard
   smallEtaleRingedSite_wEqualsLocallyBijective_addCommGrpCat
   hasRightDerivedFunctor_mapHomotopyCategory_modules
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
   (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
@@ -761,3 +763,4 @@ end LowerShriek
 end AlgebraicGeometry.Space
 
 end
+end Stacks

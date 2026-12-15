@@ -52,9 +52,10 @@ different hypotheses.
 * [Stacks Project, Tag 0810](https://stacks.math.columbia.edu/tag/0810)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u
 
@@ -81,7 +82,7 @@ theorem FreeNearFibreGeneric.isFlatOverAt {B T : Scheme.{u}} (g : B ⟶ T) [Flat
 /-- Free neighbourhoods of generic points of fibres, one over each point of `T`, whose union
 surjects onto `T`. -/
 private theorem exists_family_free_surjective_of_freeNearFibreGeneric {B T : Scheme.{u}}
-    (g : B ⟶ T) [GeometricallyIntegral g] (G : B.Modules) (h : FreeNearFibreGeneric g G) :
+    (g : B ⟶ T) [AlgebraicGeometry.GeometricallyIntegral g] (G : B.Modules) (h : FreeNearFibreGeneric g G) :
     ∃ (W : T → B.Opens) (n : T → ℕ),
       (∀ t, Nonempty (G.over (W t) ≅ SheafOfModules.free (ULift.{u} (Fin (n t))))) ∧
       Function.Surjective ((⨆ t : T, W t).ι ≫ g).base := by
@@ -102,7 +103,7 @@ geometrically integral and `G` is free of finite rank near the generic point of 
 union of those neighbourhoods is an open `V` which surjects onto `T` and on which `G` is free of
 finite rank near every point. -/
 theorem exists_opens_forall_free_surjective_of_freeNearFibreGeneric {B T : Scheme.{u}}
-    (g : B ⟶ T) [GeometricallyIntegral g] (G : B.Modules) (h : FreeNearFibreGeneric g G) :
+    (g : B ⟶ T) [AlgebraicGeometry.GeometricallyIntegral g] (G : B.Modules) (h : FreeNearFibreGeneric g G) :
     ∃ V : B.Opens,
       (∀ b : B, b ∈ V → ∃ (W : B.Opens) (n : ℕ), b ∈ W ∧ W ≤ V ∧
         Nonempty (G.over W ≅ SheafOfModules.free (ULift.{u} (Fin n)))) ∧
@@ -115,7 +116,7 @@ theorem exists_opens_forall_free_surjective_of_freeNearFibreGeneric {B T : Schem
 /-- **The open subscheme of the conclusion of [Stacks, Tag 0811]**, with the freeness in the form
 the source states it: `G` restricts to a finitely locally free module on `V`. -/
 theorem exists_opens_isFiniteLocallyFree_surjective_of_freeNearFibreGeneric {B T : Scheme.{u}}
-    (g : B ⟶ T) [GeometricallyIntegral g] (G : B.Modules) (h : FreeNearFibreGeneric g G) :
+    (g : B ⟶ T) [AlgebraicGeometry.GeometricallyIntegral g] (G : B.Modules) (h : FreeNearFibreGeneric g G) :
     ∃ V : B.Opens, SheafOfModules.IsFiniteLocallyFree.{u, u, u} (G.over V) ∧
       Function.Surjective (V.ι ≫ g).base := by
   obtain ⟨W, n, hfree, hsurj⟩ := exists_family_free_surjective_of_freeNearFibreGeneric g G h
@@ -125,3 +126,4 @@ theorem exists_opens_isFiniteLocallyFree_surjective_of_freeNearFibreGeneric {B T
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -270,7 +270,7 @@ dimension `< n`. The source's bound `≤ n` is the case `n + 1`. -/
 `n + 1`; item (1) is the global dimension `⨆ M, projectiveDimension M` of Tag 00O6, and the
 modules of items (2) and (3) range over an arbitrary universe `v` with `Small.{v} R`, of which the
 source is the case `v = u`. See the module docstring.", ega "0 17.2.8" "a) <=> a')"]
-public theorem ringGlobalDimension_lt_tfae (R : Type u) [Ring R] [Small.{v} R] (n : ℕ) :
+public theorem _root_.Stacks.ringGlobalDimension_lt_tfae (R : Type u) [Ring R] [Small.{v} R] (n : ℕ) :
     List.TFAE
       [(⨆ M : ModuleCat.{u} R, projectiveDimension M) < n,
        ∀ M : ModuleCat.{v} R, HasProjectiveDimensionLT M n,

@@ -31,35 +31,38 @@ covariant ones.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Pretriangulated.Opposite
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Pretriangulated.Opposite
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C D : Type*} [Category* C] [Category* D] [HasShift C ℤ] [HasShift D ℤ]
+variable {C D : Type*} [Category* C] [Category* D] [CategoryTheory.HasShift C ℤ] [CategoryTheory.HasShift D ℤ]
   (F : Cᵒᵖ ⥤ D)
 
 /-- **The covariant reading of a contravariant functor is its opposite after `opOp`**:
 `F.rightOp ≅ opOp C ⋙ F.op`, objectwise by the identity. -/
-def rightOpIsoOpOpComp : F.rightOp ≅ opOp C ⋙ F.op :=
-  NatIso.ofComponents (fun _ => Iso.refl _)
+def rightOpIsoOpOpComp : F.rightOp ≅ CategoryTheory.opOp C ⋙ F.op :=
+  CategoryTheory.NatIso.ofComponents (fun _ => CategoryTheory.Iso.refl _)
 
 variable [F.CommShift ℤ]
 
 /-- **The covariant reading of a contravariant functor commuting with the shifts commutes with
 the shifts**, transported from `opOp C ⋙ F.op` along `rightOpIsoOpOpComp`. -/
 noncomputable scoped instance commShiftRightOp : F.rightOp.CommShift ℤ :=
-  Functor.CommShift.ofIso (rightOpIsoOpOpComp F).symm ℤ
+  CategoryTheory.Functor.CommShift.ofIso (rightOpIsoOpOpComp F).symm ℤ
 
 /-- The identification `rightOpIsoOpOpComp` is compatible with the shifts. -/
 noncomputable scoped instance commShift_rightOpIsoOpOpComp_hom :
-    NatTrans.CommShift (rightOpIsoOpOpComp F).symm.hom ℤ :=
-  Functor.CommShift.ofIso_compatibility (rightOpIsoOpOpComp F).symm ℤ
+    CategoryTheory.NatTrans.CommShift (rightOpIsoOpOpComp F).symm.hom ℤ :=
+  CategoryTheory.Functor.CommShift.ofIso_compatibility (rightOpIsoOpOpComp F).symm ℤ
 
 /-- **The covariant reading of a contravariant triangulated functor is triangulated.** -/
-scoped instance isTriangulated_rightOp [Preadditive C] [HasZeroObject C]
-    [∀ n : ℤ, (shiftFunctor C n).Additive] [Pretriangulated C]
-    [Preadditive D] [HasZeroObject D] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+scoped instance isTriangulated_rightOp [CategoryTheory.Preadditive C] [HasZeroObject C]
+    [∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive] [CategoryTheory.Pretriangulated C]
+    [CategoryTheory.Preadditive D] [HasZeroObject D] [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
     [F.IsTriangulated] : F.rightOp.IsTriangulated :=
-  Functor.isTriangulated_of_iso (rightOpIsoOpOpComp F).symm
+  CategoryTheory.Functor.isTriangulated_of_iso (rightOpIsoOpOpComp F).symm
 
 end CategoryTheory.Pretriangulated.Opposite
+end Stacks

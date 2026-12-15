@@ -30,9 +30,11 @@ merely to form the function. The twist is the pullback of the integral projectiv
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -41,10 +43,11 @@ degree, of a coherent sheaf on projective space over a field. -/
 @[stacks 08AD,
   sga "6 XIII 6.1" "partial"]
 noncomputable def hilbertPolynomial (k : Type u) [Field k] (n : ℕ)
-    (F : (projectiveSpaceOverRing n (.of k)).Modules) [F.IsCoherent] : ℤ → ℤ :=
+    (F : (projectiveSpaceOverRing n (.of k)).Modules) [(Root.SheafOfModules.IsCoherent F)] : ℤ → ℤ :=
   fun d => ∑ᶠ i : ℕ, (-1 : ℤ) ^ i *
     (Module.finrank k (cohomologyOverField k
-      (projectiveSpaceOverRing n (.of k) ↘ Spec (.of k))
+      (projectiveSpaceOverRing n (.of k) ↘ AlgebraicGeometry.Spec (.of k))
       (projectiveTwist n F d) i) : ℤ)
 
 end AlgebraicGeometry
+end Stacks

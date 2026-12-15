@@ -270,15 +270,15 @@ on `m` with the constant simplicial object on `Y` in the sense of [Stacks, Tag 0
 value at `Y` of the left adjoint of evaluation at `op m`, maps out of it being the morphisms
 `Y ⟶ ℱ(m)`. -/
 abbrev freeSimplicial (m : SimplexCategory) (Y : A) : SimplexCategoryᵒᵖ ⥤ A :=
-  ((Functor.const SimplexCategoryᵒᵖ).obj Y).copower ((𝟭 SimplexCategory).op ⋙ yoneda.obj m)
+  (CategoryTheory.Functor.copower ((Functor.const SimplexCategoryᵒᵖ).obj Y) ((𝟭 SimplexCategory).op ⋙ yoneda.obj m))
 
 /-- **The projection of the free simplicial object onto the constant simplicial object**, the
 identity of `Y` on each summand. This is the projection of [Stacks, Tag 017E] (2) off the standard
 simplex factor. -/
 abbrev freeSimplicialProj (m : SimplexCategory) (Y : A) :
     freeSimplicial m Y ⟶ (Functor.const SimplexCategoryᵒᵖ).obj Y :=
-  ((Functor.const SimplexCategoryᵒᵖ).obj Y).copowerProj
-    ((𝟭 SimplexCategory).op ⋙ yoneda.obj m)
+  (CategoryTheory.Functor.copowerProj ((Functor.const SimplexCategoryᵒᵖ).obj Y)
+    ((𝟭 SimplexCategory).op ⋙ yoneda.obj m))
 
 variable [Abelian A]
 
@@ -301,7 +301,7 @@ theorem isZero_homology_alternatingFaceMapComplex_freeSimplicial_succ
       ((ChainComplex.alternatingConst_exactAt Y (n + 1) (Nat.succ_ne_zero n)).isZero_homology)
       ((HomologicalComplex.homologyFunctor A (ComplexShape.down ℕ) (n + 1)).mapIso
         (alternatingFaceMapComplexConst.app Y))
-  have hproj := SimplicialObject.isIso_homologyMap_copowerProj
+  have hproj := CategoryTheory.SimplicialObject.isIso_homologyMap_copowerProj
     ((Functor.const SimplexCategoryᵒᵖ).obj Y) (n + 1)
     ((𝟭 SimplexCategory).op ⋙ yoneda.obj m)
     (Stacks.ChaoticSite.isPointResolution_id_simplexCategory m)

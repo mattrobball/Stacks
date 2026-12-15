@@ -95,13 +95,15 @@ tautological version needs no terminal object, so neither statement specialises 
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w u v r t
 
 namespace CategoryTheory.GrothendieckTopology
+open scoped _root_.CategoryTheory.GrothendieckTopology
 
 variable {C : Type u} [Category.{v} C]
 
@@ -118,10 +120,11 @@ def HasFiniteSubcovering (J : GrothendieckTopology C) (V : C) : Prop :=
 end CategoryTheory.GrothendieckTopology
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   {I : Type w} {N : SheafOfModules.{max t r} R}
-  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (unit R) ⟶ N)
+  (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶ N)
 
 /-- **The tautological generator** of a family of morphisms out of the universe lift of the
 structure sheaf: the image of the unit section under the morphism indexed by `i`.  For a
@@ -174,7 +177,7 @@ lemma restrict_mem_tautSpanOn (s : Set I) {X Y : Cᵒᵖ} (f : X ⟶ Y) {n : N.v
 
 /-- Every value of the morphism indexed by a member of `s` lies in the span over `s`. -/
 lemma val_app_mem_tautSpanOn {s : Set I} {i : I} (hi : i ∈ s) (X : Cᵒᵖ)
-    (a : (uliftForPresentation.{u, v, r, r, t} (unit R)).val.obj X) :
+    (a : (uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R)).val.obj X) :
     (ι i).val.app X a ∈ tautSpanOn ι s X := by
   rw [val_app_eq_smul ι i X a]
   exact _root_.Submodule.smul_mem _ _ (tautGen_mem_tautSpanOn ι hi X)
@@ -252,13 +255,13 @@ theorem exists_mem_tautSpan_of_isColimit_cofan (hN : IsColimit (Cofan.mk N ι)) 
       N.val.restrictₛₗ g.op n ∈ tautSpanOn ι Set.univ (op W) := by
   obtain ⟨k, hk⟩ : ∃ k : N ⟶ (localTautSpan ι).toSheafOfModules,
       k ≫ (localTautSpan ι).ι = 𝟙 N := by
-    refine ⟨Cofan.IsColimit.desc hN fun i ↦ (localTautSpan ι).lift (ι i)
+    refine ⟨Cofan.IsColimit.desc hN fun i ↦ (Submodule.lift (localTautSpan ι) (ι i)
       (fun X a ↦ tautSpanOn_univ_le_localTautSpan ι X
-        (val_app_mem_tautSpanOn ι (Set.mem_univ i) X a)),
+        (val_app_mem_tautSpanOn ι (Set.mem_univ i) X a))),
       Cofan.IsColimit.hom_ext hN _ _ fun i ↦ ?_⟩
     rw [← Category.assoc, Cofan.IsColimit.fac hN _ i, Submodule.lift_ι]
     simp
-  exact ⟨tautSieve ι n, (localTautSpan ι).mem_of_retraction k hk (op V) n, fun {_} _ hg ↦ hg⟩
+  exact ⟨tautSieve ι n, (Submodule.mem_of_retraction (localTautSpan ι) k hk (op V) n), fun {_} _ hg ↦ hg⟩
 
 section Projections
 
@@ -267,7 +270,7 @@ variable [DecidableEq I] (hN : IsColimit (Cofan.mk N ι))
 /-- **The projection of a coproduct of copies of the universe lift of the structure sheaf onto
 one of its summands**, the morphism induced by the identity on that summand and zero on the
 others. -/
-noncomputable def tautProj (i : I) : N ⟶ uliftForPresentation.{u, v, r, r, t} (unit R) :=
+noncomputable def tautProj (i : I) : N ⟶ uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) :=
   Cofan.IsColimit.desc hN fun j ↦ if j = i then 𝟙 _ else 0
 
 /-- The projection onto the `i`-th summand restricted to the `j`-th summand is the identity when
@@ -282,13 +285,13 @@ lemma tautProj_tautGen (i j : I) (X : Cᵒᵖ) :
   by_cases hji : j = i
   · have h : ι j ≫ tautProj ι hN i = 𝟙 _ := (ι_tautProj ι hN i j).trans (ite_eq_left hji)
     rw [ite_eq_left hji]
-    exact congrArg (fun φ : uliftForPresentation.{u, v, r, r, t} (unit R) ⟶
-      uliftForPresentation.{u, v, r, r, t} (unit R) ↦
+    exact congrArg (fun φ : uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶
+      uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ↦
         φ.val.app X (uliftUnitGen.{u, v, r, t} R X)) h
   · have h : ι j ≫ tautProj ι hN i = 0 := (ι_tautProj ι hN i j).trans (ite_eq_right hji)
     rw [ite_eq_right hji]
-    exact congrArg (fun φ : uliftForPresentation.{u, v, r, r, t} (unit R) ⟶
-      uliftForPresentation.{u, v, r, r, t} (unit R) ↦
+    exact congrArg (fun φ : uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ⟶
+      uliftForPresentation.{u, v, r, r, t} (SheafOfModules.unit R) ↦
         φ.val.app X (uliftUnitGen.{u, v, r, t} R X)) h
 
 /-- **The truncation of the sections to a finite set of summands**, the sum over that set of the
@@ -363,7 +366,7 @@ covering sieve so obtained uses only finitely many generators between them; the 
 those finitely many fixes the restriction of the section to each member of the family, hence
 fixes the section itself, and takes values in their span. -/
 theorem tautSpanOn_univ_eq_top (hN : IsColimit (Cofan.mk N ι)) {V : C}
-    (hV : J.HasFiniteSubcovering V) :
+    (hV : (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering J V)) :
     tautSpanOn ι Set.univ (op V) = ⊤ := by
   classical
   rw [eq_top_iff]
@@ -419,7 +422,7 @@ the structure sheaf.**  This is the affine form of the statement that a coproduc
 the structure sheaf is computed section by section; it fails without the finiteness hypothesis,
 because the presheaf direct sum is not a sheaf. -/
 theorem bijective_linearCombination_tautGen (hN : IsColimit (Cofan.mk N ι)) {V : C}
-    (hV : J.HasFiniteSubcovering V) :
+    (hV : (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering J V)) :
     Function.Bijective
       (Finsupp.linearCombination (R.obj.obj (op V)) fun i ↦ tautGen ι i (op V)) := by
   refine ⟨injective_linearCombination_tautGen ι hN (op V), fun n ↦ ?_⟩
@@ -430,14 +433,14 @@ theorem bijective_linearCombination_tautGen (hN : IsColimit (Cofan.mk N ι)) {V 
 /-- **(⊕ I, 𝒪)(V) = ⊕ I, 𝒪(V) at an object with the finite subcovering property**, as a linear
 equivalence.  This is `SheafOfModules.bijective_linearCombination_tautGen` bundled. -/
 noncomputable def sectionsEquivFinsupp (hN : IsColimit (Cofan.mk N ι)) {V : C}
-    (hV : J.HasFiniteSubcovering V) :
+    (hV : (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering J V)) :
     (I →₀ R.obj.obj (op V)) ≃ₗ[R.obj.obj (op V)] N.val.obj (op V) :=
   LinearEquiv.ofBijective _ (bijective_linearCombination_tautGen ι hN hV)
 
 /-- `SheafOfModules.sectionsEquivFinsupp` is the linear combination of the tautological
 generators. -/
 lemma sectionsEquivFinsupp_apply (hN : IsColimit (Cofan.mk N ι)) {V : C}
-    (hV : J.HasFiniteSubcovering V) (c : I →₀ R.obj.obj (op V)) :
+    (hV : (CategoryTheory.GrothendieckTopology.HasFiniteSubcovering J V)) (c : I →₀ R.obj.obj (op V)) :
     sectionsEquivFinsupp ι hN hV c =
       Finsupp.linearCombination (R.obj.obj (op V)) (fun i ↦ tautGen ι i (op V)) c := rfl
 
@@ -461,3 +464,4 @@ lemma restrict_linearCombination_tautGen {X Y : Cᵒᵖ} (f : X ⟶ Y) (c : I �
 end SheafOfModules
 
 end
+end Stacks

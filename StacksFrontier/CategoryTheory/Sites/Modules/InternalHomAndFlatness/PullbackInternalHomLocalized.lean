@@ -54,7 +54,7 @@ universe u
 
 section Localized
 
-variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}} (f : AlgebraicGeometry.RingedSite.Hom X Y)
   (F G : _root_.SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
 
 /-- **Stacks 0GN2 for the localized morphism, at an object over which the source is globally
@@ -70,7 +70,7 @@ whose presentation hypothesis is exactly `hV`. -/
 theorem isIso_pullbackInternalHomMap_localized
     (hf : AlgebraicGeometry.SheafOfModules.IsFlatMapULift
       f.ringedToposHom.fSharpInverseImage)
-    (V : Y.C) (hV : _root_.SheafOfModules.HasFiniteGlobalPresentation (F.over V)) :
+    (V : Y.C) (hV : HasFiniteGlobalPresentation (F.over V)) :
     IsIso (pullbackInternalHomMap (f.localized V) (F.over V) (G.over V)) :=
   isIso_pullbackInternalHomMap_of_hasFiniteGlobalPresentation (f.localized V) (F.over V)
     (G.over V) (f.isFlatMapULift_localized_ringedToposHom_fSharpInverseImage V hf) hV

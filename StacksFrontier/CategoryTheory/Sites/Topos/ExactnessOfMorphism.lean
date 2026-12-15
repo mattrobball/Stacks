@@ -54,6 +54,7 @@ The complete lemma, for a morphism of topoi `f : Sh(C) → Sh(D)`, is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 universe v₁ v₂ u₁ u₂
@@ -137,3 +138,4 @@ noncomputable def fullyFaithful_R_of_counit_app_isIso
 faithful. -/
 lemma faithful_R_of_fullyFaithful (hRff : R.FullyFaithful) : R.Faithful :=
   hRff.faithful
+end Stacks

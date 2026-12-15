@@ -19,19 +19,21 @@ defines the ring map `ψ : B ⟶ C_{k₀}^∧` of `ℓ` and proves two facts abo
 * [Stacks Project, Tag 0GI5](https://stacks.math.columbia.edu/tag/0GI5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Artin.LimitStages
+open scoped _root_.AlgebraicGeometry
 
 open Space FormalSpace FormalDictionary FormalRing ContractionSituation
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance]
   AlgebraicGeometry.Artin.FormalDictionary.instTopologicalSpaceAdicCompletion
@@ -129,8 +131,8 @@ theorem completionSheafRestrict_stageA_stageFormal (k : Over k₀) :
 
 section Psi
 
-variable [hD : ∀ j, IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
-  [hpt : IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
+variable [hD : ∀ j, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (D.obj j).obj)]
+  [hpt : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj κ.pt.obj)]
   {I₀ : Ideal Γ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj, ⊤)}
   (hZI₀ : ∀ x, x ∈ W.Z ↔ Space.pointsToScheme B S hS (D.obj k₀).obj x ∈
     ((BigFppfOver.toScheme B S hS).obj (D.obj k₀).obj).zeroLocus
@@ -219,3 +221,4 @@ end Psi
 end AlgebraicGeometry.Artin.LimitStages
 
 end
+end Stacks

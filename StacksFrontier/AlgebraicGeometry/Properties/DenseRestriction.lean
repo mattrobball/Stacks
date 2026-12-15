@@ -30,7 +30,7 @@ open AlgebraicGeometry CategoryTheory TopologicalSpace
 
 namespace Stacks.DenseRestriction
 
-variable {X : Scheme.{u}} [IsReduced X]
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsReduced X]
 
 /-- If a section over `W` restricts to zero on `V ≤ W`, then `V` misses its basic open set. -/
 private lemma inf_basicOpen_eq_bot_of_res_eq_zero {X : Scheme.{u}} {V W : X.Opens} (h : V ≤ W)

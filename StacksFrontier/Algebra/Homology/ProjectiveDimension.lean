@@ -75,6 +75,7 @@ of a module over a ring.
 
 @[expose] public section
 
+namespace Stacks
 universe v u
 
 /-!
@@ -257,7 +258,7 @@ produces the spliced resolutions. Its degree-`0` input is repackaged as
 section
 
 
-open CategoryTheory Limits ChainComplex HomologicalComplex
+open _root_.CategoryTheory Limits _root_.ChainComplex _root_.HomologicalComplex
 
 section Helpers
 
@@ -271,7 +272,7 @@ the sense of Stacks 00LQ. This is the converse reading to
 projective objects recovers the plain statement that a projective resolution is a left resolution
 by projectives. -/
 public def leftResolutionOfProjectiveResolution {Q : ObjectProperty C} {X : C}
-    (P : ProjectiveResolution X) (hQ : ∀ n, Q (P.complex.X n)) : Q.LeftResolution X where
+    (P : ProjectiveResolution X) (hQ : ∀ n, Q (P.complex.X n)) : (CategoryTheory.ObjectProperty.LeftResolution Q X) where
   complex := P.complex
   property := hQ
   π := P.π
@@ -755,7 +756,7 @@ the second component lying in `im c₂` because its image under `p₂` is `0`.
 
 @[expose] public section
 
-open LinearMap
+open _root_.LinearMap
 
 -- Main Definition(s)
 -- The maps of the diagram are realised directly via `LinearMap.prodMap` and
@@ -1056,7 +1057,7 @@ and never terminating, it shows `M` has no finite projective resolution; equival
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace DualNumberInfiniteProjDim
 
@@ -1287,7 +1288,7 @@ below.
 @[expose] public section
 
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 variable {R : Type*} [Ring R]
 
@@ -1582,7 +1583,7 @@ Exactness of localization (Stacks 00CS) is `LocalizedModule.map_exact`.
 
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 
 /-- An `A`-module `N` has *projective dimension `≤ n`* iff `Extⁱ(N, -) = 0` for
@@ -1822,3 +1823,8 @@ add_to_stacks 065S "(1)" CategoryTheory.ShortComplex.ShortExact.hasProjectiveDim
 add_to_stacks 065S "(2)" CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₂
 add_to_stacks 065S "(3)" CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₃
 
+end
+end
+end
+end
+end Stacks

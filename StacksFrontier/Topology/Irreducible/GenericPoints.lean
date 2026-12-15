@@ -20,11 +20,13 @@ points.
   two sets of generic points.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 namespace Homeomorph
+open scoped _root_.Homeomorph
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -41,15 +43,16 @@ theorem mem_genericPoints (e : X ≃ₜ Y) {x : X} (hx : x ∈ genericPoints X) 
 with those of its target. -/
 theorem mem_genericPoints_iff (e : X ≃ₜ Y) (x : X) :
     e x ∈ genericPoints Y ↔ x ∈ genericPoints X :=
-  ⟨fun hx ↦ by simpa using e.symm.mem_genericPoints hx, e.mem_genericPoints⟩
+  ⟨fun hx ↦ by simpa using (Homeomorph.mem_genericPoints e.symm hx), (Homeomorph.mem_genericPoints e)⟩
 
 /-- A homeomorphism restricts to a bijection from the generic points of its source onto those of
 its target. -/
 theorem bijOn_genericPoints (e : X ≃ₜ Y) :
     Set.BijOn e (genericPoints X) (genericPoints Y) :=
-  ⟨fun _ hx ↦ e.mem_genericPoints hx, e.injective.injOn,
-    fun y hy ↦ ⟨e.symm y, e.symm.mem_genericPoints hy, e.apply_symm_apply y⟩⟩
+  ⟨fun _ hx ↦ (Homeomorph.mem_genericPoints e hx), e.injective.injOn,
+    fun y hy ↦ ⟨e.symm y, (Homeomorph.mem_genericPoints e.symm hy), e.apply_symm_apply y⟩⟩
 
 end Homeomorph
 
 end
+end Stacks

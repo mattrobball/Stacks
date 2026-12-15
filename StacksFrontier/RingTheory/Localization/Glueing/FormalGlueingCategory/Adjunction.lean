@@ -35,13 +35,14 @@ functors have matching source and target categories.
 * [Stacks Project, Tag 0H77](https://stacks.math.columbia.edu/tag/0H77)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory Cech TensorProduct
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
@@ -212,7 +213,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open FormalGlueing Cech
+open FormalGlueing Cech _root_.Stacks.Root.Cech
 
 variable {R : Type u} [CommRing R] (S : Type v) [CommRing S] [Algebra R S]
 variable {r : ℕ} (f : Fin r → R)
@@ -599,3 +600,4 @@ end FormalGlueing
 end
 
 end
+end Stacks

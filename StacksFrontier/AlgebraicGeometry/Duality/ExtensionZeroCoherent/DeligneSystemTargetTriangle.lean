@@ -58,9 +58,10 @@ first and third objects, and exactness of its image at the second object.
 * [Stacks Project, Tag 0G2H](https://stacks.math.columbia.edu/tag/0G2H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe v u u'
 
@@ -232,3 +233,4 @@ public lemma restrictionLifting_target_triangle (F : ℕᵒᵖ ⥤ 𝒟) (R : �
 end CategoryTheory
 
 end
+end Stacks

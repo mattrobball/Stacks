@@ -38,6 +38,7 @@ inside a single Hom module of `A`, with the comparison inserted.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -270,3 +271,4 @@ theorem reshiftIso_natural {x y : A.Obj} {k : ℤ} (f : A.Hom x y k) :
 end ShiftAxiomBIso
 
 end DGCategory
+end Stacks

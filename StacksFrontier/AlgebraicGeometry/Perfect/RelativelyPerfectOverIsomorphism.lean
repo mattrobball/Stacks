@@ -18,26 +18,28 @@ An object of `D(𝒪_X)` which is perfect relative to an isomorphism `X ⟶ S` i
   relative to an isomorphism is perfect.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
 open StacksDraft.TorAmplitude
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
 
 /-- **An object perfect relative to an isomorphism is perfect.** For an isomorphism of schemes
 `f : X ⟶ S` with `X` quasi-compact, an object of `D(𝒪_X)` perfect relative to `S` at the
 canonical certificates is perfect. -/
 theorem isPerfect_of_isPerfectRelativeTo_of_isIso [IsIso f] [CompactSpace X]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : f.IsPerfectRelativeTo
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E) :
+    (hE : (IsPerfectRelativeTo f
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily.{u + 1, u} _) E)) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E := by
   obtain ⟨a, b, h⟩ := exists_stalkTorAmplitude_of_isPerfectRelativeTo_of_compactSpace f _
     (isGenuineRelativeTensorFamily_canonical f) E hE
@@ -64,3 +66,4 @@ theorem isPerfect_of_isPerfectRelativeTo_of_isIso [IsIso f] [CompactSpace X]
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

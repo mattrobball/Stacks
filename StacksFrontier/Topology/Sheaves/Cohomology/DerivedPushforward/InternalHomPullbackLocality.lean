@@ -35,8 +35,8 @@ on `Y`" of the proof of Tag 0GM7.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -159,7 +159,7 @@ vanish. -/
 theorem isIso_projectionMap_of_isIso_unit (hunit : IsIso adj.unit)
     (hker : ∀ (A C : D₁), IsZero (P.obj C) → IsZero (P.obj ((H₁.obj (op A)).obj C)))
     (W : D₂) (A : D₁) : IsIso (projectionMap P T₁ T₂ m adj W A) := by
-  obtain ⟨C, g, δ, hT⟩ := distinguished_cocone_triangle (projectionMap P T₁ T₂ m adj W A)
+  obtain ⟨C, g, δ, hT⟩ := Pretriangulated.distinguished_cocone_triangle (projectionMap P T₁ T₂ m adj W A)
   have hPπ := isIso_map_projectionMap P T₁ T₂ m adj hunit W A
   have hPC : IsZero (P.obj C) :=
     Triangle.isZero₃_of_isIso₁ _ (P.map_distinguished _ hT) hPπ
@@ -380,7 +380,7 @@ end Stacks.Cohomology.DerivedInternalHomPullback.Transpose
 
 namespace Stacks.Cohomology.DerivedOpenImmersion
 
-open _root_.Stacks.AlgebraicGeometry TopologicalSpace ExtensionByZeroModules
+open _root_.Stacks.AlgebraicGeometry _root_.TopologicalSpace ExtensionByZeroModules
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -398,7 +398,7 @@ def jShriekDerivedPullbackAdjunction :
       (derivedPullback (X.ofRestrict U.isOpenEmbedding) :
         DerivedCategory (SheafOfModules.{u} (structureSheafRing X)) ⥤
           DerivedCategory (SheafOfModules.{u} (resRing U (structureSheafRing X)))) :=
-  (Adjunction.mapDerivedCategory (jShriekAdjunction U (structureSheafRing X))).ofNatIsoRight
+  (CategoryTheory.Adjunction.mapDerivedCategory (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing X))).ofNatIsoRight
     (derivedPullbackOpenRestrictionIso X U).symm
 
 /-- The unit of `jShriekDerivedPullbackAdjunction` is invertible: derived extension by zero is
@@ -429,7 +429,7 @@ end Stacks.Cohomology.DerivedOpenImmersion
 
 namespace Stacks.Cohomology.DerivedOpenImmersion
 
-open _root_.Stacks.AlgebraicGeometry TopologicalSpace RingedSpaceModuleAdjunction
+open _root_.Stacks.AlgebraicGeometry _root_.TopologicalSpace RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 universe u

@@ -52,15 +52,15 @@ Stacks 08HF and Stacks 08EA are stated.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
-attribute [local instance] AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_toZariskiSmallModel
+attribute [local instance] Stacks.AlgebraicGeometry.SmallEtale.hasLeftDerivedFunctor_toZariskiSmallModel
 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
-open StrictlyPerfect
+open _root_.Stacks.StrictlyPerfect
 
 universe u d
 
@@ -127,7 +127,7 @@ open Stacks.SheafOfModules Stacks.SheafOfModules.DerivedTensorProduct
 
 attribute [local instance 20000] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The representable case of Stacks 08IL**, on the `Type u`-presented model of the small étale
 ringed topos.  Let `S` be a quasi-separated scheme and `E` an object of `D_QCoh(𝒪_S)`.  If
@@ -140,38 +140,38 @@ detects the zero sheaf (Stacks 08H8,
 `Stacks.SheafOfModules.DerivedTensorProduct.isZero_homology_tensor_single_of_derivedPullback`);
 the scheme case Stacks 08EA then gives Tor amplitude of `E` in `[a, b]`, and Stacks 08HF carries
 it to `Lε^*E`. -/
-theorem hasTorAmplitude_derivedPullback_of_quasicoherent_tests [QuasiSeparatedSpace S]
-    (T' : DerivedTensorProduct (smallModelRingedTopos B S hS))
-    (E : RingedSite.DerivedModules S.zariskiRingedTopos) (a b : ℤ)
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.hasTorAmplitude_derivedPullback_of_quasicoherent_tests [QuasiSeparatedSpace S]
+    (T' : DerivedTensorProduct (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS))
+    (E : Stacks.AlgebraicGeometry.RingedSite.DerivedModules (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S)) (a b : ℤ)
     (hqc : ∀ n : ℤ, ((DerivedCategory.homologyFunctor
-      (RingedSite.Modules S.zariskiRingedTopos) n).obj E).IsQuasicoherent)
-    (h : ∀ F : RingedSite.Modules S.zariskiRingedTopos, F.IsQuasicoherent →
+      (Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S)) n).obj E).IsQuasicoherent)
+    (h : ∀ F : Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S), F.IsQuasicoherent →
       ∀ i : ℤ, i ∉ Set.Icc a b →
         IsZero ((DerivedCategory.homologyFunctor
-            (RingedSite.Modules (smallModelRingedTopos B S hS)) i).obj
-          ((T'.tensor.obj ((derivedPullback (toZariskiSmallModelHom B S hS)).obj E)).obj
+            (Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS)) i).obj
+          ((T'.tensor.obj ((derivedPullback (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS)).obj E)).obj
             ((DerivedCategory.singleFunctor
-                (RingedSite.Modules (smallModelRingedTopos B S hS)) 0).obj
-              ((toZariskiSmallModelHom B S hS).pullbackTopos.obj F))))) :
-    HasTorAmplitude T' ((derivedPullback (toZariskiSmallModelHom B S hS)).obj E) a b := by
-  let T : DerivedTensorProduct S.zariskiRingedTopos :=
-    canonicalDerivedTensorProduct S.zariskiRingedTopos
-  have h₀ : ∀ F : RingedSite.Modules S.zariskiRingedTopos, F.IsQuasicoherent →
+                (Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.SmallEtale.smallModelRingedTopos B S hS)) 0).obj
+              ((Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS).pullbackTopos.obj F))))) :
+    HasTorAmplitude T' ((derivedPullback (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS)).obj E) a b := by
+  let T : DerivedTensorProduct (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S) :=
+    canonicalDerivedTensorProduct (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S)
+  have h₀ : ∀ F : Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S), F.IsQuasicoherent →
       ∀ i : ℤ, i ∉ Set.Icc a b →
         IsZero ((DerivedCategory.homologyFunctor
-            (RingedSite.Modules S.zariskiRingedTopos) i).obj
+            (Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S)) i).obj
           ((T.tensor.obj E).obj
             ((DerivedCategory.singleFunctor
-              (RingedSite.Modules S.zariskiRingedTopos) 0).obj F))) :=
+              (Stacks.AlgebraicGeometry.RingedSite.Modules (Stacks.AlgebraicGeometry.Scheme.zariskiRingedTopos S)) 0).obj F))) :=
     fun F hF i hi => isZero_homology_tensor_single_of_derivedPullback
-      (toZariskiSmallModelHom B S hS) (isMorphismOfSites_toZariskiSmallModelHom_u B S hS)
-      (isZero_of_isZero_pullbackTopos_toZariskiSmallModelHom B S hS) T T' E F i (h F hF i hi)
+      (Stacks.AlgebraicGeometry.SmallEtale.toZariskiSmallModelHom B S hS) (Stacks.AlgebraicGeometry.SmallEtale.isMorphismOfSites_toZariskiSmallModelHom_u B S hS)
+      (Stacks.AlgebraicGeometry.SmallEtale.isZero_of_isZero_pullbackTopos_toZariskiSmallModelHom B S hS) T T' E F i (h F hF i hi)
   have h₁ : Stacks.Cohomology.TorAmplitude.HasTorAmplitudeOnQuasicoherent S.toRingedSpace E a b :=
     (Stacks.Cohomology.TorAmplitude.hasTorAmplitudeOnQuasicoherent_iff_derivedTensorProduct
       S.toRingedSpace T E a b).1 h₀
   have h₂ : Stacks.Cohomology.TorAmplitude.HasTorAmplitude S.toRingedSpace E a b :=
-    hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent E a b hqc h₁
-  exact (hasTorAmplitude_derivedPullback_of_hasTorAmplitude B S hS T T' E a b).2
+    Stacks.AlgebraicGeometry.hasTorAmplitude_of_hasTorAmplitudeOnQuasicoherent E a b hqc h₁
+  exact (Stacks.AlgebraicGeometry.SmallEtale.hasTorAmplitude_derivedPullback_of_hasTorAmplitude B S hS T T' E a b).2
     ((Stacks.Cohomology.TorAmplitude.hasTorAmplitude_iff_derivedTensorProduct
       S.toRingedSpace T E a b).2 h₂)
 

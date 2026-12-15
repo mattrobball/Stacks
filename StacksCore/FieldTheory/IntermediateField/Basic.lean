@@ -6,6 +6,7 @@ public import Mathlib.FieldTheory.IntermediateField.Basic
 
 @[expose] public section
 
+namespace Stacks
 /-- The range of the algebra map from an intermediate field `L` of `E/F` into `E`,
 viewed as a subring of `E`, is `L.toSubring`. -/
 @[simp]
@@ -16,4 +17,5 @@ theorem IntermediateField.range_algebraMap
 @[simp] theorem IntermediateField.map_inj
     {F E K : Type*} [Field F] [Field E] [Field K] [Algebra F E] [Algebra F K]
     (f : E →ₐ[F] K) (E₁ E₂ : IntermediateField F E) :
-    E₁.map f = E₂.map f ↔ E₁ = E₂ := (map_injective f).eq_iff
+    E₁.map f = E₂.map f ↔ E₁ = E₂ := (_root_.IntermediateField.map_injective f).eq_iff
+end Stacks

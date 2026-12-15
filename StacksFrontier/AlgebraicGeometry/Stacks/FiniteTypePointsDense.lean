@@ -47,15 +47,17 @@ spelling of the scheme-level **Stacks 02J4** and the algebraic-space-level **Sta
 * [Stacks Project, Tag 075V](https://stacks.math.columbia.edu/tag/075V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### A nonempty locally closed set of points contains a finite type point -/
 
@@ -96,7 +98,7 @@ theorem exists_isFiniteTypePoint_mem_of_isLocallyClosed (𝒳 : AlgebraicStacks.
   obtain ⟨-, ⟨V₀, hV₀, rfl⟩, hmem, hVW⟩ :=
     ((BigFppfOver.toScheme B S hS).obj U).isBasis_affineOpens.exists_subset_of_mem_open
       hz₀mem.1 hW
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U ⟨V₀, hV₀⟩)) :=
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (affChart U ⟨V₀, hV₀⟩)) :=
     isAffine_affChart U ⟨V₀, hV₀⟩
   obtain ⟨v, hvC, hvclosed⟩ :=
     Stacks.SerreAffinenessCriterion.exists_isClosed_singleton_mem
@@ -130,7 +132,7 @@ theorem exists_isFiniteTypePoint_mem_of_isLocallyClosed (𝒳 : AlgebraicStacks.
   · have hmemWC : (BigFppfOver.toScheme B S hS).map (affChartHom U ⟨V₀, hV₀⟩) v ∈ W ∩ C := by
       refine ⟨hVW ?_, hvC⟩
       rw [affChartHom_toScheme]
-      exact (Scheme.Opens.range_ι V₀) ▸ Set.mem_range_self v
+      exact (AlgebraicGeometry.Scheme.Opens.range_ι V₀) ▸ Set.mem_range_self v
     rw [← hWC] at hmemWC
     rw [hcomp, hchart]
     exact hmemWC
@@ -178,3 +180,4 @@ theorem nonempty_inter_and_closure_inter_finiteTypePoints
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

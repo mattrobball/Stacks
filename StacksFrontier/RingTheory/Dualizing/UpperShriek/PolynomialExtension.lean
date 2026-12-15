@@ -42,9 +42,10 @@ hypothesis, since base change along any ring map carries finite modules to finit
 * [Stacks Project, Tag 0BZK](https://stacks.math.columbia.edu/tag/0BZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -156,3 +157,4 @@ end PolynomialPresentation
 end Dualizing
 
 end
+end Stacks

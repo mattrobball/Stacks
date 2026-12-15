@@ -38,20 +38,22 @@ fully faithful.
 * [Stacks Project, Tag 04W8](https://stacks.math.columbia.edu/tag/04W8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 open QuasiCoherentDescent
 
 /-- The canonical comparison along a first morphism equal to another one. -/
-theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_congr_left
+theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_congr_left
     {A P Q R : AlgebraicSpaces B S hS} {x x' : P ⟶ Q} (hx : x = x') (y : P ⟶ R) (fi : Q ⟶ A)
     (fj : R ⟶ A) (h : x ≫ fi = y ≫ fj) (h' : x' ≫ fi = y ≫ fj)
     (M : Modules.{u, u} B S hS A.obj A.property) :
@@ -65,15 +67,15 @@ theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_
 `f₁ ≫ g = h₁ ≫ e₁` and `f₂ ≫ g = h₂ ≫ e₂` and two morphisms `p₁, p₂` out of one space with
 `p₁ ≫ f₁ = p₂ ≫ f₂`, the two ways of comparing `p₁^*f₁^*g^*M` with `p₂^*h₂^*e₂^*M` through
 canonical comparisons agree. -/
-theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_squares
+theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_squares
     {A X P Q₁ Q₂ R₁ R₂ : AlgebraicSpaces B S hS} (p₁ : P ⟶ Q₁) (p₂ : P ⟶ Q₂) (f₁ : Q₁ ⟶ X)
     (f₂ : Q₂ ⟶ X) (g : X ⟶ A) (h₁ : Q₁ ⟶ R₁) (h₂ : Q₂ ⟶ R₂) (e₁ : R₁ ⟶ A) (e₂ : R₂ ⟶ A)
     (sq₁ : f₁ ≫ g = h₁ ≫ e₁) (sq₂ : f₂ ≫ g = h₂ ≫ e₂) (hp : p₁ ≫ f₁ = p₂ ≫ f₂)
     (hc : (p₁ ≫ h₁) ≫ e₁ = (p₂ ≫ h₂) ≫ e₂) (M : Modules.{u, u} B S hS A.obj A.property) :
     (modulePullback B S hS p₁).mapIso (canonicalComparison f₁ h₁ g e₁ sq₁ M) ≪≫
-        (pullbackComparison B S hS p₁ h₁ (p₁ ≫ h₁) rfl ((modulePullback B S hS e₁).obj M)).symm ≪≫
+        (QuasiCoherentDescent.pullbackComparison B S hS p₁ h₁ (p₁ ≫ h₁) rfl ((modulePullback B S hS e₁).obj M)).symm ≪≫
         canonicalComparison (p₁ ≫ h₁) (p₂ ≫ h₂) e₁ e₂ hc M ≪≫
-        pullbackComparison B S hS p₂ h₂ (p₂ ≫ h₂) rfl ((modulePullback B S hS e₂).obj M) =
+        QuasiCoherentDescent.pullbackComparison B S hS p₂ h₂ (p₂ ≫ h₂) rfl ((modulePullback B S hS e₂).obj M) =
       canonicalComparison p₁ p₂ f₁ f₂ hp ((modulePullback B S hS g).obj M) ≪≫
         (modulePullback B S hS p₂).mapIso (canonicalComparison f₂ h₂ g e₂ sq₂ M) := by
   have h₁' : (p₁ ≫ f₁) ≫ g = (p₁ ≫ h₁) ≫ e₁ := by
@@ -94,7 +96,7 @@ theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc]
 
 /-- `canonicalComparison_squares`, solved for the composite before the last comparison. -/
-theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_squares_assoc
+theorem _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_squares_assoc
     {A X P Q₁ Q₂ R₁ R₂ : AlgebraicSpaces B S hS} (p₁ : P ⟶ Q₁) (p₂ : P ⟶ Q₂) (f₁ : Q₁ ⟶ X)
     (f₂ : Q₂ ⟶ X) (g : X ⟶ A) (h₁ : Q₁ ⟶ R₁) (h₂ : Q₂ ⟶ R₂) (e₁ : R₁ ⟶ A) (e₂ : R₂ ⟶ A)
     (sq₁ : f₁ ≫ g = h₁ ≫ e₁) (sq₂ : f₂ ≫ g = h₂ ≫ e₂) (hp : p₁ ≫ f₁ = p₂ ≫ f₂)
@@ -102,24 +104,24 @@ theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalComparison_
     {K : Modules.{u, u} B S hS P.obj P.property}
     (k : (modulePullback B S hS (p₂ ≫ h₂)).obj ((modulePullback B S hS e₂).obj M) ≅ K) :
     (modulePullback B S hS p₁).mapIso (canonicalComparison f₁ h₁ g e₁ sq₁ M) ≪≫
-        (pullbackComparison B S hS p₁ h₁ (p₁ ≫ h₁) rfl ((modulePullback B S hS e₁).obj M)).symm ≪≫
+        (QuasiCoherentDescent.pullbackComparison B S hS p₁ h₁ (p₁ ≫ h₁) rfl ((modulePullback B S hS e₁).obj M)).symm ≪≫
         canonicalComparison (p₁ ≫ h₁) (p₂ ≫ h₂) e₁ e₂ hc M ≪≫ k =
       canonicalComparison p₁ p₂ f₁ f₂ hp ((modulePullback B S hS g).obj M) ≪≫
         (modulePullback B S hS p₂).mapIso (canonicalComparison f₂ h₂ g e₂ sq₂ M) ≪≫
-        (pullbackComparison B S hS p₂ h₂ (p₂ ≫ h₂) rfl ((modulePullback B S hS e₂).obj M)).symm ≪≫
+        (QuasiCoherentDescent.pullbackComparison B S hS p₂ h₂ (p₂ ≫ h₂) rfl ((modulePullback B S hS e₂).obj M)).symm ≪≫
         k := by
   simpa only [Iso.trans_assoc, Iso.self_symm_id_assoc] using
-    congrArg (fun x ↦ x ≪≫ (pullbackComparison B S hS p₂ h₂ (p₂ ≫ h₂) rfl
+    congrArg (fun x ↦ x ≪≫ (QuasiCoherentDescent.pullbackComparison B S hS p₂ h₂ (p₂ ≫ h₂) rfl
       ((modulePullback B S hS e₂).obj M)).symm ≪≫ k)
       (canonicalComparison_squares p₁ p₂ f₁ f₂ g h₁ h₂ e₁ e₂ sq₁ sq₂ hp hc M)
 
 /-- A family of isomorphisms of the inverse images of two quasi-coherent modules, compatible with
 the canonical comparisons on the pairwise fibre products, is an isomorphism of their canonical
 descent data. -/
-def _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalDescentDatumIsoMk
+def _root_.Stacks.AlgebraicGeometry.Space.QuasiCoherentDescent.canonicalDescentDatumIsoMk
     {I : Type*} {X : AlgebraicSpaces B S hS} {Y : I → AlgebraicSpaces B S hS} {f : ∀ i, Y i ⟶ X}
-    {P Q : Modules.{u, u} B S hS X.obj X.property} (hP : P.IsQuasicoherentOnSite)
-    (hQ : Q.IsQuasicoherentOnSite)
+    {P Q : Modules.{u, u} B S hS X.obj X.property} (hP : (SheafOfModules.IsQuasicoherentOnSite P))
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite Q))
     (κ : ∀ i, (modulePullback B S hS (f i)).obj P ≅ (modulePullback B S hS (f i)).obj Q)
     (hκ : ∀ i j, (modulePullback B S hS (pairFst B S hS Y f i j)).map (κ i).hom ≫
         (canonicalComparison (pairFst B S hS Y f i j) (pairSnd B S hS Y f i j) (f i) (f j)
@@ -152,7 +154,7 @@ variable {s : PicardSituation B S hS} {T : s.SchemesOver}
   {L : Modules.{u, u} B S hS (s.baseChange T).obj (s.baseChange T).property}
   (t : s.LocalTrivialization T L) (h : s.StructureSheafMapIso)
   {N : Modules.{u, u} B S hS (s.baseSpaceAt T).obj (s.baseSpaceAt T).property}
-  (hN : N.IsQuasicoherentOnSite)
+  (hN : (SheafOfModules.IsQuasicoherentOnSite N))
   (e : t.descentDatum h ≅ canonicalDescentDatum' B S hS t.Y t.fY N hN)
 
 /-- The components of an identification of the descent datum with a canonical one. -/
@@ -178,7 +180,7 @@ theorem α_naturality (i j : t.I) :
 
 /-- The components `α` intertwine the transition isomorphisms with the canonical comparisons,
 read on any test space. -/
-theorem α_reading {Z : AlgebraicSpaces B S hS} (i j : t.I) (v : Z ⟶ pair B S hS t.Y t.fY i j)
+theorem α_reading {Z : AlgebraicSpaces B S hS} (i j : t.I) (v : Z ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY i j)
     (vi : Z ⟶ t.Y i) (vj : Z ⟶ t.Y j) (hi : v ≫ pairFst B S hS t.Y t.fY i j = vi)
     (hj : v ≫ pairSnd B S hS t.Y t.fY i j = vj) (hc : vi ≫ t.fY i = vj ≫ t.fY j) :
     (modulePullback B S hS vi).mapIso (t.α h hN e i) ≪≫
@@ -198,8 +200,8 @@ theorem α_reading {Z : AlgebraicSpaces B S hS} (i j : t.I) (v : Z ⟶ pair B S 
     modulePullback_mapIso_canonicalComparison B S hS v _ _ (t.fY i) (t.fY j)
       (pair_condition B S hS t.Y t.fY i j) _ _ rfl rfl hc N] at h₁
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc] at h₁
-  have h₂ := congrArg (fun z ↦ pullbackComparison B S hS v (pairFst B S hS t.Y t.fY i j) _ rfl
-    (t.O i) ≪≫ z ≪≫ (pullbackComparison B S hS v (pairSnd B S hS t.Y t.fY i j) _ rfl
+  have h₂ := congrArg (fun z ↦ QuasiCoherentDescent.pullbackComparison B S hS v (pairFst B S hS t.Y t.fY i j) _ rfl
+    (t.O i) ≪≫ z ≪≫ (QuasiCoherentDescent.pullbackComparison B S hS v (pairSnd B S hS t.Y t.fY i j) _ rfl
       ((modulePullback B S hS (t.fY j)).obj N)).symm) h₁
   simp only [Iso.trans_assoc, Iso.self_symm_id_assoc, Iso.self_symm_id, Iso.trans_refl] at h₂
   rw [transitionOn]
@@ -210,18 +212,18 @@ theorem α_reading {Z : AlgebraicSpaces B S hS} (i j : t.I) (v : Z ⟶ pair B S 
 
 /-- The ratio of trivializations on the overlap of the base-changed family, expressed through the
 descended module. -/
-theorem ρ_eq_of_descent (i j : t.I) (vi : pair B S hS t.Y' t.f' i j ⟶ t.Y i)
-    (vj : pair B S hS t.Y' t.f' i j ⟶ t.Y j)
+theorem ρ_eq_of_descent (i j : t.I) (vi : QuasiCoherentDescent.pair B S hS t.Y' t.f' i j ⟶ t.Y i)
+    (vj : QuasiCoherentDescent.pair B S hS t.Y' t.f' i j ⟶ t.Y j)
     (hvi : pairFst B S hS t.Y' t.f' i j ≫ t.hh i = vi)
     (hvj : pairSnd B S hS t.Y' t.f' i j ≫ t.hh j = vj) (hc : vi ≫ t.fY i = vj ≫ t.fY j) :
     t.ρ (pairFst B S hS t.Y' t.f' i j) (pairSnd B S hS t.Y' t.f' i j)
         (pair_condition B S hS t.Y' t.f' i j) =
-      (pullbackComparison B S hS _ (t.hh i) vi hvi _).symm ≪≫
+      (QuasiCoherentDescent.pullbackComparison B S hS _ (t.hh i) vi hvi _).symm ≪≫
         (modulePullback B S hS vi).mapIso (t.α h hN e i) ≪≫
         canonicalComparison vi vj (t.fY i) (t.fY j) hc N ≪≫
         ((modulePullback B S hS vj).mapIso (t.α h hN e j)).symm ≪≫
-        pullbackComparison B S hS _ (t.hh j) vj hvj _ := by
-  obtain ⟨G, hGi, hGj⟩ : ∃ G : pair B S hS t.Y' t.f' i j ⟶ pair B S hS t.Y t.fY i j,
+        QuasiCoherentDescent.pullbackComparison B S hS _ (t.hh j) vj hvj _ := by
+  obtain ⟨G, hGi, hGj⟩ : ∃ G : QuasiCoherentDescent.pair B S hS t.Y' t.f' i j ⟶ QuasiCoherentDescent.pair B S hS t.Y t.fY i j,
       G ≫ pairFst B S hS t.Y t.fY i j = vi ∧ G ≫ pairSnd B S hS t.Y t.fY i j = vj :=
     ⟨_, (AlgebraicSpaces.isPullback_fiberProduct B S hS (t.fY i) (t.fY j)).lift_fst _ _ hc,
       (AlgebraicSpaces.isPullback_fiberProduct B S hS (t.fY i) (t.fY j)).lift_snd _ _ hc⟩
@@ -229,9 +231,9 @@ theorem ρ_eq_of_descent (i j : t.I) (vi : pair B S hS t.Y' t.f' i j ⟶ t.Y i)
     (pair_condition B S hS t.Y' t.f' i j) G vi vj hGi hGj hvi hvj
   have hK2 := t.α_reading h hN e i j G vi vj hGi hGj hc
   rw [hKR] at hK2
-  have h₃ := congrArg (fun z ↦ (pullbackComparison B S hS _ (t.hh i) vi hvi _).symm ≪≫ z ≪≫
+  have h₃ := congrArg (fun z ↦ (QuasiCoherentDescent.pullbackComparison B S hS _ (t.hh i) vi hvi _).symm ≪≫ z ≪≫
     ((modulePullback B S hS vj).mapIso (t.α h hN e j)).symm ≪≫
-      pullbackComparison B S hS _ (t.hh j) vj hvj _) hK2
+      QuasiCoherentDescent.pullbackComparison B S hS _ (t.hh j) vj hvj _) hK2
   simp only [Iso.trans_assoc, Iso.symm_self_id_assoc, Iso.self_symm_id_assoc] at h₃
   dsimp only [O] at h₃ ⊢
   simp only [Iso.symm_self_id, Iso.trans_refl] at h₃
@@ -330,3 +332,4 @@ end PicardSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

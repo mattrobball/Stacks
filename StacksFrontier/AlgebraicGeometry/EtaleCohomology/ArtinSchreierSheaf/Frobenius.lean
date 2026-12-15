@@ -40,7 +40,7 @@ variable {k A g}
 /-- The ring homomorphism of a point of the fibre at the geometric point at `y`, on `A`, is the
 evaluation at `y` followed by `κ(y) ⊆ κ(y)^alg`. -/
 public theorem fiberRingHom_algebraMap_geometricPointAt (y : Spec (.of A))
-    (p : (finiteEtaleFiberFunctor (geometricPointAt _ y)).obj (cover k A g)) (x : A) :
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y)).obj (cover k A g)) (x : A) :
     (fiberRingHom p).hom (algebraMap A (Ring k g) x) =
       algebraMap ((Spec (.of A)).residueField y) (AlgebraicClosure ((Spec (.of A)).residueField y))
         (residueRingHom A y x) := by
@@ -59,13 +59,13 @@ fibre of the Artin–Schreier cover by `Tr_{κ(y)/𝔽_q}(g(y))`**: a root `t` o
 to `t ^ #κ(y) = t + ∑_{i < [κ(y):𝔽_q]} g(y) ^ (q ^ i)`. -/
 public theorem smul_eq_of_arithmeticFrobenius [ConnectedSpace (Spec (.of A))]
     (y : Spec (.of A)) [Finite ((Spec (.of A)).residueField y)]
-    (σ : EtaleFundamentalGroup (Spec (.of A)) (geometricPointAt _ y))
-    (hσ : ∀ (V : FiniteEtaleOver (Spec (.of A))) (q : finiteEtaleFiber (geometricPointAt _ y) V),
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup (Spec (.of A)) (geometricPointAt _ y))
+    (hσ : ∀ (V : AlgebraicGeometry.FiniteEtaleOver (Spec (.of A))) (q : AlgebraicGeometry.finiteEtaleFiber (geometricPointAt _ y) V),
       ((σ.asIso.app V).hom q).val =
         Spec.map
             (CommRingCat.ofHom (residueGeometricFrobenius _ y).symm.toAlgHom.toRingHom) ≫ q.val)
-    (p : (finiteEtaleFiberFunctor (geometricPointAt _ y)).obj (cover k A g)) :
-    σ • p = (finiteEtaleFiberFunctor _).map (coverTranslate k A g
+    (p : (AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y)).obj (cover k A g)) :
+    σ • p = (AlgebraicGeometry.finiteEtaleFiberFunctor _).map (coverTranslate k A g
         (letI := residueAlgebra k A y; Algebra.trace k _ (residueRingHom A y g))) p := by
   let := residueAlgebra k A y
   let : Algebra k (AlgebraicClosure ((Spec (.of A)).residueField y)) :=
@@ -105,9 +105,9 @@ public theorem smul_eq_of_arithmeticFrobenius [ConnectedSpace (Spec (.of A))]
 `Tr_{κ(y)/𝔽_q}(g(y))`**, at the geometric point over `y`. -/
 public theorem character_localElement [ConnectedSpace (Spec (.of A))]
     (y : closedPoints (Spec (.of A))) [Finite ((Spec (.of A)).residueField y.val)]
-    (base : GeometricPoint (Spec (.of A)))
-    (t : finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ finiteEtaleFiberFunctor base)
-    (p₀ : (finiteEtaleFiberFunctor (geometricPointAt _ y.val)).obj (cover k A g)) :
+    (base : AlgebraicGeometry.GeometricPoint (Spec (.of A)))
+    (t : AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val) ≅ AlgebraicGeometry.finiteEtaleFiberFunctor base)
+    (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (geometricPointAt _ y.val)).obj (cover k A g)) :
     Multiplicative.toAdd ((torsorCover k A g).character (geometricPointAt _ y.val) p₀
       (frobeniusDataOfPath base y t).localElement) =
       (letI := residueAlgebra k A y.val; Algebra.trace k _ (residueRingHom A y.val g)) :=

@@ -55,23 +55,25 @@ image of sheaves of `Λ`-modules by
 * [Stacks Project, Tag 09BZ](https://stacks.math.columbia.edu/tag/09BZ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.RingedSite.moduleHasSheafify
   AlgebraicGeometry.RingedSite.moduleWEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (X : Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
+variable (X : AlgebraicGeometry.Scheme.{u}) (Λ : Type (max (u + 1) w)) [CommRing Λ] (I : Ideal Λ)
   [IsNoetherianRing Λ]
 
 /-- **Stacks 09C3.** Let `X` be a weakly contractible affine scheme, `Λ` a Noetherian ring,
@@ -86,11 +88,11 @@ The covering, the restrictions and the models are those of
 `AlgebraicGeometry.ProEtale.HasFiniteDisjointCompletedConstantModel`; weak contractibility of `X`
 is that of Stacks 090L. -/
 @[stacks 09C3]
-theorem hasFiniteDisjointCompletedConstantModel_of_isLocallyConstant [IsAffine X]
+theorem hasFiniteDisjointCompletedConstantModel_of_isLocallyConstant [AlgebraicGeometry.IsAffine X]
     (hX : ProetaleWContractible.IsWeaklyContractibleObj X)
     (K : DerivedSheaves.{u, max (u + 1) w, w} X Λ)
     (hK : IsConstructibleViaDerivedReduction.{u, w} X Λ I K)
-    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (Scheme.ProEt.topology X)
+    (hloc : ∀ i : ℤ, Stacks.ConstantSheaf.IsLocallyConstant (AlgebraicGeometry.Scheme.ProEt.topology X)
       ((DerivedCategory.homologyFunctor _ i).obj ((derivedReduction.{u, w} X Λ I).obj K))) :
     HasFiniteDisjointCompletedConstantModel.{u, max (u + 1) w, w} X Λ I K := by
   let E := constantCoefficientModuleEquiv.{u, max (u + 1) w, w} X Λ
@@ -135,3 +137,4 @@ theorem hasFiniteDisjointCompletedConstantModel_of_isLocallyConstant [IsAffine X
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

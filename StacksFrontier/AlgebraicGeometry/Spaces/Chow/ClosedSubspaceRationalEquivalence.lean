@@ -38,13 +38,15 @@ subspaces of `Y` is the pushforward of a cycle on `Y` which is rationally equiva
 * [Stacks Project, Tag 0ENK](https://stacks.math.columbia.edu/tag/0ENK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -185,3 +187,4 @@ theorem exists_cycleFamilySum_canonicalPrincipalDivisorCycleAt_eq_of_forall_eq
 end AlgebraicGeometry.Space
 
 end
+end Stacks

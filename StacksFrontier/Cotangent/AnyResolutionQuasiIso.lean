@@ -34,13 +34,15 @@ is a quasi-isomorphism.
 * [Stacks Project, Tag 08PU](https://stacks.math.columbia.edu/tag/08PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicTopology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicTopology
 
 universe u
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -115,3 +117,4 @@ theorem cotangentComputedByEveryResolution (A : Type u) [CommRing A] (B : CommAl
 end CommAlgCat
 
 end
+end Stacks

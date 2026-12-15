@@ -84,15 +84,17 @@ is the image of a geometric point by
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two spellings of the structure sheaf of rings -/
 
@@ -216,3 +218,4 @@ theorem supportOfSheaf_structureSheafModule (X : AlgebraicSpaces B S hS) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

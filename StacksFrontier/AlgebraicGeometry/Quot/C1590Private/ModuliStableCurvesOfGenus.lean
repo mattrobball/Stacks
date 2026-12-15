@@ -45,13 +45,15 @@ comparison.
 * [Stacks Project, Tag 0E75](https://stacks.math.columbia.edu/tag/0E75)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 
@@ -79,7 +81,7 @@ fibred in groupoids over the big fppf site of `Spec(ℤ)`: the substack of `𝓜
 (`AlgebraicGeometry.moduliStableCurves`) of stable families all of whose fibres have genus `g`, the
 characterization of `𝓜̄_g` in part (2) of Stacks 0E78. -/
 abbrev moduliStableCurvesOfGenus (g : ℕ) :
-    CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
+    CategoryTheory.CatFiberedInGroupoids.{u, u + 1, u + 1, u + 1} (BigFppfOver B integerBase hZ) :=
   curvesSubstack B hZ (IsStableCurveFamilyOfFibreGenus B hZ g)
     (isStableCurveFamilyOfFibreGenus_of_hom B hZ g)
 
@@ -92,3 +94,4 @@ abbrev moduliStableCurvesOfGenusInclusion (g : ℕ) :
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -39,20 +39,22 @@ statements here are steps of the proof of Stacks 0H16.
 * [Stacks Project, Tag 0H16](https://stacks.math.columbia.edu/tag/0H16)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w t t'
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
 
 /-- The affine subsite `𝒳_{affine, fppf}` with the restricted structure sheaf, the ringed site of
@@ -178,3 +180,4 @@ end QuasiCoherent
 end AlgebraicGeometry.Stack.FlatFppf
 
 end
+end Stacks

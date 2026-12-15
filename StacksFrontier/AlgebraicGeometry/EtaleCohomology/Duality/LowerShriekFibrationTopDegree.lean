@@ -102,7 +102,7 @@ open ExtensionTorsor HomologicalDuality Stacks.TopTruncationExt DerivedCategory.
 attribute [local instance] HasDerivedCategory.standard
 
 variable {k : Type u} [Field k] [IsAlgClosed k] (ℓ : ℕ) [Fact ℓ.Prime] {U S : Scheme.{u}}
-  (f : U ⟶ S) (jf : CompactificationOf (Over.mk f))
+  (f : U ⟶ S) (jf : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (hf : ∀ y : S, topologicalKrullDim (jf.toBase.fiber y) ≤ 1)
   (ν : etaleModuleInverseImage.{u, 0} (ZMod ℓ) f ⋙ DerivedCategory.Plus.singleFunctor _ 0 ⋙
     derivedLowerShriek.{u, 0} f jf (ZMod ℓ) ⋙ DerivedCategory.Plus.homologyFunctor _ 2 ≅
@@ -187,7 +187,7 @@ theorem isGE_one_lowerShriek_inverseImage_single
 `2d + 1`**, for a compactification of `S` of dimension at most `d`
 ([Tag 095U](https://stacks.math.columbia.edu/tag/095U)). -/
 theorem subsingleton_lowerShriek_plusTruncLT (q : S ⟶ Spec (.of k))
-    (jS : CompactificationOf (Over.mk q)) (d : ℕ)
+    (jS : AlgebraicGeometry.CompactificationOf (Over.mk q)) (d : ℕ)
     (hdimS : topologicalKrullDim jS.space ≤ d)
     (hR0 : IsZero ((DerivedCategory.Plus.homologyFunctor _ 0).obj
       ((derivedLowerShriek.{u, 0} f jf (ZMod ℓ)).obj ((DerivedCategory.Plus.singleFunctor _ 0).obj
@@ -216,8 +216,8 @@ section TopDegree
 
 variable (q : S ⟶ Spec (.of k)) [CompactSpace U] [QuasiSeparatedSpace U] [CompactSpace S]
   [QuasiSeparatedSpace S] [IsSeparated f] [LocallyOfFiniteType f] [IsSeparated q]
-  [LocallyOfFiniteType q] (jS : CompactificationOf (Over.mk q))
-  (jU : CompactificationOf (Over.mk (f ≫ q)))
+  [LocallyOfFiniteType q] (jS : AlgebraicGeometry.CompactificationOf (Over.mk q))
+  (jU : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ q)))
 
 /-- **The top-degree trace is an isomorphism on top-degree compactly supported cohomology**: for
 an elementary fibration `f : U → S` with `R⁰f_! Λ = 0`, a compactification of `S` of dimension at

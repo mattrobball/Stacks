@@ -22,59 +22,62 @@ open, which is the sentence "such local free resolutions exist" of the source's 
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
+namespace Stacks
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect
+open scoped AlgebraicGeometry _root_.AlgebraicGeometry
 
 noncomputable section
 
 universe u w w'
 
 namespace Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- The two spellings of the restriction of a complex of `𝒪_X`-modules to an open subscheme: the
 pushforward along the functor on opens, which is the idiom of Stacks 08CB, and Mathlib's
 restriction along the open immersion `U.ι`. -/
-def ringedSpaceRestrictComplexIso (X : Scheme.{u}) (U : X.Opens)
+def ringedSpaceRestrictComplexIso (X : AlgebraicGeometry.Scheme.{u}) (U : X.Opens)
     (C : CochainComplex X.Modules ℤ) :
     RingedSpace.restrictComplex (X := X.toRingedSpace) C U ≅ restrictComplex C U :=
   have : (RingedSpace.restrictModules X.toRingedSpace U).PreservesZeroMorphisms :=
     ⟨fun _ _ ↦ by ext _ _; rfl⟩
   have : (show StrictlyPerfect.OXMod.{u, u} X.toRingedSpace ⥤
         StrictlyPerfect.OXMod.{u, u} (X.toRingedSpace.restrict U.isOpenEmbedding) from
-      restrictFunctor U.ι).PreservesZeroMorphisms := ⟨fun _ _ ↦ by ext _ _; rfl⟩
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).PreservesZeroMorphisms := ⟨fun _ _ ↦ by ext _ _; rfl⟩
   (NatIso.mapHomologicalComplex (RingedSpace.restrictModulesIsoRestrictFunctor X U)
     (ComplexShape.up ℤ)).app C
 
 /-- Restricting to `⊤` and then back along `AlgebraicGeometry.Scheme.topIso` is the identity. -/
-def restrictFunctorTopIso (Y : Scheme.{u}) :
-    restrictFunctor (⊤ : Y.Opens).ι ⋙ restrictFunctor Y.topIso.inv ≅ 𝟭 Y.Modules :=
-  (restrictFunctorComp Y.topIso.inv (⊤ : Y.Opens).ι).symm ≪≫
-    restrictFunctorCongr Y.topIso.inv_hom_id ≪≫ restrictFunctorId
+def restrictFunctorTopIso (Y : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor (⊤ : Y.Opens).ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor Y.topIso.inv ≅ 𝟭 Y.Modules :=
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctorComp Y.topIso.inv (⊤ : Y.Opens).ι).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr Y.topIso.inv_hom_id ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorId
 
 /-- **An object of `D(𝒪_Y)` is recovered from its restriction to `⊤`.** Restriction to `⊤` is
 exact, so it descends to the derived categories, and composing it with the restriction along
 `AlgebraicGeometry.Scheme.topIso` gives back the identity. -/
-def qRestrictTopIso (Y : Scheme.{u}) [HasDerivedCategory.{w} Y.Modules]
+def qRestrictTopIso (Y : AlgebraicGeometry.Scheme.{u}) [HasDerivedCategory.{w} Y.Modules]
     [HasDerivedCategory.{w'} (⊤ : Y.Opens).toScheme.Modules]
     (C : CochainComplex Y.Modules ℤ) :
     DerivedCategory.Q.obj C ≅
-      (restrictFunctor Y.topIso.inv).mapDerivedCategory.obj
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor Y.topIso.inv).mapDerivedCategory.obj
         (DerivedCategory.Q.obj (restrictComplex C (⊤ : Y.Opens))) :=
   DerivedCategory.Q.mapIso
       ((NatIso.mapHomologicalComplex (restrictFunctorTopIso Y) (ComplexShape.up ℤ)).app C).symm ≪≫
-    ((restrictFunctor Y.topIso.inv).mapDerivedCategoryFactors.app
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor Y.topIso.inv).mapDerivedCategoryFactors.app
       (restrictComplex C (⊤ : Y.Opens))).symm
 
 end Scheme.Modules
 
 /-- The restriction of a pseudo-coherent complex of `𝒪_X`-modules to an open is pseudo-coherent. -/
-private theorem isPseudoCoherentComplex_restrictComplex {X : Scheme.{u}}
+private theorem isPseudoCoherentComplex_restrictComplex {X : AlgebraicGeometry.Scheme.{u}}
     (K : CochainComplex X.Modules ℤ)
     (hK : RingedSpace.IsPseudoCoherentComplex (X := X.toRingedSpace) K) (U : X.Opens) :
     RingedSpace.IsPseudoCoherentComplex (X := (U.toScheme).toRingedSpace)
@@ -88,7 +91,7 @@ This is [Stacks, Tag 08EE], `AlgebraicGeometry.exists_boundedAbove_finiteFree_li
 `⊤`: there the complex produced lives on the ambient affine scheme and the comparison is read
 after restricting to the given open, so the comparison is transported back along
 `AlgebraicGeometry.Scheme.Modules.qRestrictTopIso`. -/
-theorem exists_freeComplex_of_isAffine (Y : Scheme.{u}) [IsAffine Y]
+theorem exists_freeComplex_of_isAffine (Y : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine Y]
     [HasDerivedCategory.{w} Y.Modules] (K : CochainComplex Y.Modules ℤ)
     (hK : RingedSpace.IsPseudoCoherentComplex (X := Y.toRingedSpace) K) :
     ∃ P : CochainComplex Y.Modules ℤ,
@@ -105,9 +108,9 @@ theorem exists_freeComplex_of_isAffine (Y : Scheme.{u}) [IsAffine Y]
       isPseudoCoherentComplex_restrictComplex K hK ⊤,
       ⟨Iso.refl _⟩⟩
   obtain ⟨P, hPb, hPfree, ⟨eP⟩⟩ :=
-    exists_boundedAbove_finiteFree_lift Y ⊤ (isAffineOpen_top Y).isCompact _ hpc
+    exists_boundedAbove_finiteFree_lift Y ⊤ (AlgebraicGeometry.isAffineOpen_top Y).isCompact _ hpc
   refine ⟨P, hPb, hPfree, ⟨Scheme.Modules.qRestrictTopIso Y P ≪≫
-    (Scheme.Modules.restrictFunctor Y.topIso.inv).mapDerivedCategory.mapIso ?_ ≪≫
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor Y.topIso.inv).mapDerivedCategory.mapIso ?_ ≪≫
     (Scheme.Modules.qRestrictTopIso Y K).symm⟩⟩
   exact DerivedCategory.Q.mapIso
       (Scheme.Modules.ringedSpaceRestrictComplexIso Y ⊤ P).symm ≪≫ eP ≪≫
@@ -126,25 +129,25 @@ sections over `U` are therefore given bases by
 `AlgebraicGeometry.Scheme.Modules.exists_basis_pair_of_isoFree`. The ranks are cut off above a
 degree where the complex vanishes: a free module on an empty index type is a zero object, so the
 trivialization still holds there. -/
-theorem nonempty_freeModel_of_isAffineOpen {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
+theorem nonempty_freeModel_of_isAffineOpen {X : AlgebraicGeometry.Scheme.{u}} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
     (K : CochainComplex X.Modules ℤ)
     (hK : RingedSpace.IsPseudoCoherentComplex (X := X.toRingedSpace) K) :
     Nonempty (DerivedFreeModel K U) := by
   classical
-  have : IsAffine (U.toScheme) := hU
+  have : AlgebraicGeometry.IsAffine (U.toScheme) := hU
   let : HasDerivedCategory.{u + 1} ((U.toScheme).Modules) := HasDerivedCategory.standard _
   obtain ⟨P, ⟨b, hb⟩, hPfree, ⟨eP⟩⟩ := exists_freeComplex_of_isAffine (U.toScheme)
     (RingedSpace.restrictComplex (X := X.toRingedSpace) K U)
     (isPseudoCoherentComplex_restrictComplex K hK U)
   choose I hIfin hIiso using hPfree
   let Md : CochainComplex X.Modules ℤ :=
-    ((Scheme.Modules.pushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj P
+    ((AlgebraicGeometry.Scheme.Modules.pushforward U.ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj P
   let rk : ℤ → ℕ := fun i => if b < i then 0 else Nat.card (I i)
-  have hfree : ∀ i : ℤ, Nonempty ((Scheme.Modules.restrictFunctor U.ι).obj (Md.X i) ≅
+  have hfree : ∀ i : ℤ, Nonempty ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (Md.X i) ≅
       SheafOfModules.free (R := (U.toScheme).ringCatSheaf) (ULift.{u} (Fin (rk i)))) := by
     intro i
-    have hcounit : (Scheme.Modules.restrictFunctor U.ι).obj (Md.X i) ≅ P.X i :=
-      (Scheme.Modules.restrictFunctorAdjCounitIso U.ι).app (P.X i)
+    have hcounit : (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj (Md.X i) ≅ P.X i :=
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso U.ι).app (P.X i)
     by_cases hi : b < i
     · have hempty : IsEmpty (ULift.{u} (Fin (rk i))) := by
         rw [show rk i = 0 from ite_eq_left hi]
@@ -171,7 +174,7 @@ theorem nonempty_freeModel_of_isAffineOpen {X : Scheme.{u}} {U : X.Opens} (hU : 
            basis := bas
            derivedIso := ⟨DerivedCategory.Q.mapIso
              ((NatIso.mapHomologicalComplex
-               (Scheme.Modules.restrictFunctorAdjCounitIso U.ι) (ComplexShape.up ℤ)).app P) ≪≫
+               (AlgebraicGeometry.Scheme.Modules.restrictFunctorAdjCounitIso U.ι) (ComplexShape.up ℤ)).app P) ≪≫
              eP ≪≫ DerivedCategory.Q.mapIso
                (Scheme.Modules.ringedSpaceRestrictComplexIso X U K)⟩ }⟩
 
@@ -180,3 +183,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

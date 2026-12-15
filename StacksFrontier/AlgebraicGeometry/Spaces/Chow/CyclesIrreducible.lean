@@ -39,13 +39,15 @@ dimension `k`.
 * [Stacks Project, Tag 0ERU](https://stacks.math.columbia.edu/tag/0ERU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -112,3 +114,4 @@ theorem eq_of_mem_cyclesOfDimension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

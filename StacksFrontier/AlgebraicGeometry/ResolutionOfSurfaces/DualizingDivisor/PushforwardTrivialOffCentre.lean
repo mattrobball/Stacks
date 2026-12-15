@@ -17,30 +17,33 @@ image `b_* L` is trivial over `U`: `(b_* L)|_U = (b ∣_ U)_* (L|_{b⁻¹ U}) �
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.DualizingDivisor
+open scoped _root_.AlgebraicGeometry
 
 /-- **The direct image of a module trivial over `b⁻¹(U)` is trivial over `U`**, when `b` is an
 isomorphism over `U`. -/
-theorem nonempty_pullback_pushforward_iso_unit {X Y : Scheme.{u}} (b : X ⟶ Y) (U : Y.Opens)
+theorem nonempty_pullback_pushforward_iso_unit {X Y : AlgebraicGeometry.Scheme.{u}} (b : X ⟶ Y) (U : Y.Opens)
     [IsIso (b ∣_ U)] (L : X.Modules)
-    (eU : (Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj L ≅
-      (Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj (SheafOfModules.unit X.ringCatSheaf)) :
-    Nonempty ((Scheme.Modules.pullback U.ι).obj ((Scheme.Modules.pushforward b).obj L) ≅
-      (Scheme.Modules.pullback U.ι).obj (SheafOfModules.unit Y.ringCatSheaf)) := by
+    (eU : (AlgebraicGeometry.Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj L ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback (b ⁻¹ᵁ U).ι).obj (SheafOfModules.unit X.ringCatSheaf)) :
+    Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj ((AlgebraicGeometry.Scheme.Modules.pushforward b).obj L) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback U.ι).obj (SheafOfModules.unit Y.ringCatSheaf)) := by
   have : IsIso (b.resLE U (b ⁻¹ᵁ U) le_rfl) := by
-    rw [Scheme.Hom.resLE_eq_morphismRestrict]; infer_instance
-  have ρ := Scheme.Modules.restrictFunctorIsoPullback (X := (b ⁻¹ᵁ U).toScheme) (b ⁻¹ᵁ U).ι
-  have ρU := Scheme.Modules.restrictFunctorIsoPullback (X := U.toScheme) U.ι
+    rw [AlgebraicGeometry.Scheme.Hom.resLE_eq_morphismRestrict]; infer_instance
+  have ρ := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (X := (b ⁻¹ᵁ U).toScheme) (b ⁻¹ᵁ U).ι
+  have ρU := AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback (X := U.toScheme) U.ι
   exact ⟨(ρU.app _).symm ≪≫
     (Stacks.Perfect.PushforwardRestrict.pushforwardRestrictIso b U).app L ≪≫
-    (Scheme.Modules.pushforward (b.resLE U (b ⁻¹ᵁ U) le_rfl)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward (b.resLE U (b ⁻¹ᵁ U) le_rfl)).mapIso
       (ρ.app L ≪≫ eU ≪≫ (ρ.app _).symm ≪≫
-        Scheme.Modules.restrictUnitIso _) ≪≫
-    pushforwardUnitIso _ ≪≫ (Scheme.Modules.restrictUnitIso U.ι).symm ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictUnitIso _) ≪≫
+    pushforwardUnitIso _ ≪≫ (AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι).symm ≪≫
       ρU.app _⟩
 
 end AlgebraicGeometry.DualizingDivisor
+end Stacks

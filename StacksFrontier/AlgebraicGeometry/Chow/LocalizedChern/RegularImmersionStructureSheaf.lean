@@ -169,7 +169,7 @@ end NormalSheaf
 section Situation
 
 variable (C : ChowSituation.{u}) {Z X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
-  (i : Z ⟶ X) [IsClosedImmersion i] [Perfect i]
+  (i : Z ⟶ X) [IsClosedImmersion i] [AlgebraicGeometry.Perfect i]
 
 /-- **Situation 0GUJ for `i_*𝒪_Z`.** For a closed immersion `i : Z ⟶ X` which is a perfect
 morphism, for instance a regular closed immersion (Stacks 068C,
@@ -187,7 +187,7 @@ abbrev pushforwardStructureSheafSituation
   E := (DerivedCategory.singleFunctor X.Modules 0).obj
     ((Scheme.Modules.pushforward i).obj (SheafOfModules.unit Z.ringCatSheaf))
   p := p
-  perfect := isPerfect_pushforward_structureSheaf i
+  perfect := AlgebraicGeometry.isPerfect_pushforward_structureSheaf i
   restriction := Or.inl (isZero_derivedPullback_ofRestrict_compl _ _
     i.isClosedEmbedding.isClosed_range (supp_pushforwardStructureSheaf i).subset _ (Iso.refl _))
   finiteness := hX.elim Or.inl fun h => Or.inr (Or.inl h)
@@ -403,13 +403,13 @@ quasi-compact or with quasi-compact irreducible components, in degree `p`:
 `Stacks.Chow.pushforwardStructureSheafSituation`, the closed immersion being perfect by
 Stacks 068C (`AlgebraicGeometry.perfect_of_isRegularImmersion`). -/
 abbrev regularImmersionStructureSheafSituation (p : ℕ) : LocalizedSituation.{u} :=
-  haveI := perfect_of_isRegularImmersion i hreg.isRegularImmersion
+  haveI := AlgebraicGeometry.perfect_of_isRegularImmersion i hreg.isRegularImmersion
   pushforwardStructureSheafSituation C sX i hX p
 
 /-- For a regular closed immersion `i`, `i_*𝒪_Z` vanishes on `X ∖ Z`. -/
 theorem isZeroOnComplement_regularImmersionStructureSheafSituation (p : ℕ) :
     (regularImmersionStructureSheafSituation C sX i hreg hX p).IsZeroOnComplement :=
-  have := perfect_of_isRegularImmersion i hreg.isRegularImmersion
+  have := AlgebraicGeometry.perfect_of_isRegularImmersion i hreg.isRegularImmersion
   isZeroOnComplement_pushforwardStructureSheafSituation C sX i hX p
 
 /-- For a regular closed immersion `i` and `p ≥ 1`, `i_*𝒪_Z` is finite locally free of rank
@@ -418,7 +418,7 @@ theorem isFiniteLocallyFreeOfRankLTOnComplement_regularImmersionStructureSheafSi
     (hp : 0 < p) :
     LocalizedSituation.IsFiniteLocallyFreeOfRankLTOnComplement
       (regularImmersionStructureSheafSituation C sX i hreg hX p) :=
-  have := perfect_of_isRegularImmersion i hreg.isRegularImmersion
+  have := AlgebraicGeometry.perfect_of_isRegularImmersion i hreg.isRegularImmersion
   isFiniteLocallyFreeOfRankLTOnComplement_pushforwardStructureSheafSituation C sX i hX hp
 
 end StructureSheaf

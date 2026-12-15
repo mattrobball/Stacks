@@ -71,7 +71,7 @@ theorem sum_twistedCount_eq_card_mul {k : Type u} [Field k] [Finite k] {B : Type
     ∑ σ : constantFixing B E G, twistedCount B ι (pr ^ n) (σ : G) =
       Fintype.card (constantFixing B E G) * pr ^ n := by
   have := Fintype.ofFinite E
-  set xB : B := algebraMap k[X] B X
+  set xB : B := algebraMap k[X] B Polynomial.X
   let : Algebra E[X] B := (Polynomial.aeval xB : E[X] →ₐ[E] B).toRingHom.toAlgebra
   have : IsScalarTower E E[X] B := IsScalarTower.of_algebraMap_eq fun c => by
     change algebraMap E B c = Polynomial.aeval xB (Polynomial.C c)
@@ -275,15 +275,15 @@ contained in any subalgebra `B` of `L` holding the `R`-integral elements. -/
 private theorem exists_constantField {k : Type u} [Field k] [Finite k] {R : Type u} [CommRing R]
     {L : Type u} [Field L] [Algebra k L] [Algebra R L] [Algebra k R] [IsScalarTower k R L]
     (B : Subalgebra R L) [IsDomain B] [Algebra k B] [IsScalarTower k B L]
-    [Algebra.FiniteType k B] [IsFractionRing B L] (hB : ∀ c : L, IsIntegral R c → c ∈ B)
+    [Algebra.FiniteType k B] [IsFractionRing B L] (hB : ∀ c : L, _root_.IsIntegral R c → c ∈ B)
     (htrL : Algebra.trdeg k L = 1) :
     ∃ (E : Type u) (_ : Field E) (_ : Fintype E) (_ : Algebra k E) (_ : Algebra E L)
       (_ : Algebra E B) (_ : IsScalarTower k E L) (_ : IsScalarTower E B L)
       (_ : IsScalarTower k E B) (_ : Algebra.IsIntegral k E) (_ : Algebra.FiniteType E B)
       (_ : Algebra.EssFiniteType E L),
-      (∀ c : L, IsIntegral E c → c ∈ (algebraMap E L).range) ∧ Algebra.trdeg E L = 1 := by
+      (∀ c : L, _root_.IsIntegral E c → c ∈ (algebraMap E L).range) ∧ Algebra.trdeg E L = 1 := by
   obtain ⟨E, _, _, jE, hjE⟩ : ∃ (E : Type u) (_ : Field E) (_ : Algebra k E) (j : E →ₐ[k] L),
-      ∀ c : L, c ∈ Set.range j ↔ IsIntegral k c :=
+      ∀ c : L, c ∈ Set.range j ↔ _root_.IsIntegral k c :=
     ⟨algebraicClosure k L, inferInstance, inferInstance, (algebraicClosure k L).val,
       fun c => ⟨by rintro ⟨e, rfl⟩; exact e.property, fun h => ⟨⟨c, h⟩, rfl⟩⟩⟩
   let : Algebra E L := (jE : E →+* L).toAlgebra
@@ -397,7 +397,7 @@ theorem exists_lower_bound_of_isSeparable {k : Type u} [Field k] [Fintype k] (pr
   set K' : IntermediateField F₀ L := (IsScalarTower.toAlgHom F₀ K L).fieldRange
   set H : Subgroup G := K'.fixingSubgroup
   set BH := integralClosure k[X] K
-  have hBHL : ∀ c : BH, IsIntegral k[X] (algebraMap K L c) := fun c =>
+  have hBHL : ∀ c : BH, _root_.IsIntegral k[X] (algebraMap K L c) := fun c =>
     (c.property.map (IsScalarTower.toAlgHom k[X] K L) :)
   let : Algebra BH B := ((algebraMap K L).comp (algebraMap BH K)).codRestrict B.toSubring
     hBHL |>.toAlgebra
@@ -423,7 +423,7 @@ theorem exists_lower_bound_of_isSeparable {k : Type u} [Field k] [Fintype k] (pr
       exact congrArg Subtype.val (hb h hh)
     rw [IsGalois.fixedField_fixingSubgroup] at hfix
     obtain ⟨c, hc⟩ := hfix
-    have hcint : IsIntegral k[X] c := by
+    have hcint : _root_.IsIntegral k[X] c := by
       have := b.property
       rw [← hc] at this
       exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom k[X] K L)

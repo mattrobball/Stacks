@@ -34,6 +34,7 @@ equation in the first paragraph of the proof of Stacks tag `0H5P`.
 * [Stacks Project, Lemma 030K](https://stacks.math.columbia.edu/tag/030K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open scoped TensorProduct
@@ -247,6 +248,7 @@ private lemma length_atPrime_mul_finInsepDegree_of_ringEquivs
     exact Field.length_atPrime_algClosedTensor_eq_finInsepDegree k L K _
 
 namespace Field
+open scoped _root_.Field
 
 /-- **Stacks 0H5P, first paragraph.** Let `L/k` be a finite field extension, let `k'/k` be a field
 extension and let `t` be a prime of `k' ⊗[k] L`. Present the residue field at `t` as a surjection
@@ -277,3 +279,4 @@ theorem length_atPrime_mul_finInsepDegree_eq_finInsepDegree
 end Field
 
 end
+end Stacks

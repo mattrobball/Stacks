@@ -49,11 +49,13 @@ when the ring universe and the space universe of the ringed space agree.
 * [The Stacks Project, Definition 20.46.4 (08CB)](https://stacks.math.columbia.edu/tag/08CB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace StrictlyPerfect _root_.AlgebraicGeometry
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 universe u v₁ u₁
 
@@ -70,6 +72,7 @@ public theorem IsFiniteType.of_iso {M N : SheafOfModules.{u} R} (h : M.IsFiniteT
 end SheafOfModules
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry.RingedSpace
 
 universe u d
 
@@ -153,3 +156,4 @@ public theorem isPseudoCoherentFrom_singleFunctor_zero_iff_isFiniteType
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

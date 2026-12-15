@@ -25,6 +25,7 @@ field map carries.
 * [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -32,38 +33,39 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism which is presented as the base change of a geometrically irreducible morphism by
 a pullback square is geometrically irreducible, in the chosen pullback. -/
 private theorem geometricallyIrreducible_pullbackSnd_of_isPullback
-    {P A B C : Scheme.{u}} {m : P ⟶ A} {n : P ⟶ B} {p : A ⟶ C} {q : B ⟶ C}
-    (hsq : IsPullback m n p q) (h : GeometricallyIrreducible n) :
-    GeometricallyIrreducible (pullback.snd p q) := by
-  have : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+    {P A B C : AlgebraicGeometry.Scheme.{u}} {m : P ⟶ A} {n : P ⟶ B} {p : A ⟶ C} {q : B ⟶ C}
+    (hsq : IsPullback m n p q) (h : AlgebraicGeometry.GeometricallyIrreducible n) :
+    AlgebraicGeometry.GeometricallyIrreducible (pullback.snd p q) := by
+  have : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have key := MorphismProperty.cancel_left_of_respectsIso (P := @GeometricallyIrreducible)
+  have key := MorphismProperty.cancel_left_of_respectsIso (P := @AlgebraicGeometry.GeometricallyIrreducible)
     hsq.isoPullback.hom (pullback.snd p q)
   rw [hsq.isoPullback_hom_snd] at key
   exact key.mp h
 
 /-- The fibre of the base change of `f` along `a` at `y'` is the base change of the fibre of `f`
 at `a y'` along the residue field extension at `y'`. -/
-theorem isPullback_fiberToSpecResidueField_pullbackFst {X Y Y' : Scheme.{u}} (f : X ⟶ Y)
+theorem isPullback_fiberToSpecResidueField_pullbackFst {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (a : Y' ⟶ Y) (y' : Y') :
     IsPullback
-      (pullback.map _ _ _ _ (pullback.snd a f) (Spec.map (a.residueFieldMap y')) a
+      (pullback.map _ _ _ _ (pullback.snd a f) (AlgebraicGeometry.Spec.map (a.residueFieldMap y')) a
         (IsPullback.of_hasPullback a f).flip.w.symm (by simp))
       ((pullback.fst a f).fiberToSpecResidueField y')
       (f.fiberToSpecResidueField (a y'))
-      (Spec.map (a.residueFieldMap y')) :=
-  isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback a f).flip y'
+      (AlgebraicGeometry.Spec.map (a.residueFieldMap y')) :=
+  AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback (IsPullback.of_hasPullback a f).flip y'
 
 /-- Geometric irreducibility of the fibre at `y'` of a base change of `f` along `a` is
 equivalent to geometric irreducibility of the fibre of `f` at the image point. -/
-theorem geometricallyIrreducible_fiber_pullbackFst_iff {X Y Y' : Scheme.{u}} (f : X ⟶ Y)
+theorem geometricallyIrreducible_fiber_pullbackFst_iff {X Y Y' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (a : Y' ⟶ Y) (y' : Y') {y : Y} (hy : a y' = y) :
-    GeometricallyIrreducible ((pullback.fst a f).fiberToSpecResidueField y') ↔
-      GeometricallyIrreducible (f.fiberToSpecResidueField y) := by
+    AlgebraicGeometry.GeometricallyIrreducible ((pullback.fst a f).fiberToSpecResidueField y') ↔
+      AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField y) := by
   subst hy
   have hsq := isPullback_fiberToSpecResidueField_pullbackFst f a y'
   refine ⟨fun h ↦ ?_, fun h ↦ MorphismProperty.of_isPullback hsq h⟩
@@ -77,3 +79,4 @@ theorem geometricallyIrreducible_fiber_pullbackFst_iff {X Y Y' : Scheme.{u}} (f 
 end AlgebraicGeometry
 
 end
+end Stacks

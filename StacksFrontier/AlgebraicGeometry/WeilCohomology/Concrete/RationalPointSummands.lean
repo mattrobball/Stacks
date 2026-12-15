@@ -45,38 +45,38 @@ and `a ∘ b = c₀`; the second by the class `a' = [x] ∈ Corr^d(Spec k, X)` a
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.GradedCategory
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.CategoryTheory.GradedCategory
   MonoidalCategory Stacks.Chow
 
 universe u
 
 namespace CategoryTheory.GradedCategory.TwistedKaroubi
 
-variable {R : Type*} [Ring R] {C : Type*} [Category C] [Preadditive C] [GradedCategory R C]
+variable {R : Type*} [Ring R] {C : Type*} [Category C] [Preadditive C] [Stacks.CategoryTheory.GradedCategory R C]
 
 /-- A twisted idempotent `M` is isomorphic to a twisted idempotent `N` with identity idempotent
 as soon as the idempotent of `M` splits through `N` in the right degrees: given `a : N ⟶ M` of
 degree `M.twist - N.twist` and `b : M ⟶ N` of degree `N.twist - M.twist` with `a ≫ b = 𝟙` and
 `b ≫ a = M.p`, the two are mutually inverse morphisms of the twisted Karoubi envelope. -/
-def isoOfSplit {M N : TwistedKaroubi R C} (hN : N.p = 𝟙 N.X) (a : N.X ⟶ M.X)
-    (ha : a ∈ grade (R := R) N.X M.X (M.twist - N.twist)) (b : M.X ⟶ N.X)
-    (hb : b ∈ grade (R := R) M.X N.X (N.twist - M.twist)) (hab : a ≫ b = 𝟙 N.X)
+def _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.isoOfSplit {M N : TwistedKaroubi R C} (hN : N.p = 𝟙 N.X) (a : N.X ⟶ M.X)
+    (ha : a ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) N.X M.X (M.twist - N.twist)) (b : M.X ⟶ N.X)
+    (hb : b ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) M.X N.X (N.twist - M.twist)) (hab : a ≫ b = 𝟙 N.X)
     (hba : b ≫ a = M.p) : M ≅ N where
-  hom := Hom.mk b ⟨hb, by rw [← hba, Category.assoc, hab, Category.comp_id],
+  hom := Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.Hom.mk b ⟨hb, by rw [← hba, Category.assoc, hab, Category.comp_id],
     by rw [hN, Category.comp_id]⟩
-  inv := Hom.mk a ⟨ha, by rw [hN, Category.id_comp],
+  inv := Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.Hom.mk a ⟨ha, by rw [hN, Category.id_comp],
     by rw [← hba, ← Category.assoc, hab, Category.id_comp]⟩
-  hom_inv_id := hom_ext hba
-  inv_hom_id := hom_ext (hab.trans hN.symm)
+  hom_inv_id := Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.hom_ext hba
+  inv_hom_id := Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.hom_ext (hab.trans hN.symm)
 
 /-- The triple `(X, p, m)` is isomorphic to `(Y, 𝟙, n)` when `p` splits through `Y` in the right
 degrees. -/
-def isoOfSplitMk {X Y : C} {p : X ⟶ X} (hp : p ∈ grade (R := R) X X 0) (hpp : p ≫ p = p)
-    {m n : ℤ} (a : Y ⟶ X) (ha : a ∈ grade (R := R) Y X (m - n)) (b : X ⟶ Y)
-    (hb : b ∈ grade (R := R) X Y (n - m)) (hab : a ≫ b = 𝟙 Y) (hba : b ≫ a = p) :
+def _root_.Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.isoOfSplitMk {X Y : C} {p : X ⟶ X} (hp : p ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) X X 0) (hpp : p ≫ p = p)
+    {m n : ℤ} (a : Y ⟶ X) (ha : a ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) Y X (m - n)) (b : X ⟶ Y)
+    (hb : b ∈ Stacks.CategoryTheory.GradedCategory.grade (R := R) X Y (n - m)) (hab : a ≫ b = 𝟙 Y) (hba : b ≫ a = p) :
     (⟨X, p, hp, hpp, m⟩ : TwistedKaroubi R C) ≅
       ⟨Y, 𝟙 Y, id_mem Y, Category.comp_id _, n⟩ :=
-  isoOfSplit rfl a ha b hb hab hba
+  Stacks.CategoryTheory.GradedCategory.TwistedKaroubi.isoOfSplit rfl a ha b hb hab hba
 
 end CategoryTheory.GradedCategory.TwistedKaroubi
 
@@ -99,7 +99,7 @@ namespace ChowMotiveCat
 /-- Two homogeneous morphisms between equidimensional schemes agree once their equidimensional
 forms agree, after transport of degrees. -/
 theorem homOf_eq_homOf {X Y : (SmoothProjectiveScheme k).FullSubcategory} {d e : ℕ}
-    (hX : RelativeDimension X.obj.hom d) (hY : RelativeDimension Y.obj.hom e) {r r' : ℤ}
+    (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (hY : AlgebraicGeometry.RelativeDimension Y.obj.hom e) {r r' : ℤ}
     (h : r = r') (a : SmoothProjectiveCorr X Y r) (b : SmoothProjectiveCorr X Y r')
     (hab : correspondenceCongr k X.obj.hom Y.obj.hom h
         (corrEquivCorrespondence k X.obj.hom Y.obj.hom hX hY r
@@ -118,13 +118,13 @@ attribute [local instance] isClosedImmersion_pointSectionEmbedding
   isClosedImmersion_unitSectionEmbedding isClosedImmersion_constantFibreEmbedding
 
 /-- The monoidal unit `Spec k` has dimension zero. -/
-theorem relativeDimension_tensorUnit_hom : RelativeDimension (𝟙ₛ).obj.hom 0 :=
+theorem relativeDimension_tensorUnit_hom : AlgebraicGeometry.RelativeDimension (𝟙ₛ).obj.hom 0 :=
   relativeDimension_of_isOpenImmersion _
 
 variable {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ}
 
 /-- The class `a' = [x] ∈ Corr^d(Spec k, X) = CH^d(X)` of a rational point. -/
-def pointClassCorr (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
+def pointClassCorr (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
     SmoothProjectiveCorr 𝟙ₛ X d :=
   (SmoothProjectiveCorr.toCorr _ _ d).symm
     ((corrEquivCorrespondence k (𝟙ₛ).obj.hom X.obj.hom relativeDimension_tensorUnit_hom hX d).symm
@@ -134,7 +134,7 @@ def pointClassCorr (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
         ((d : ℤ) - d))))
 
 /-- The fundamental class `b' = [X] ∈ Corr^{-d}(X, Spec k) = CH_d(X)`. -/
-def fundamentalClassCorr (hX : RelativeDimension X.obj.hom d) : SmoothProjectiveCorr X 𝟙ₛ (-d) :=
+def fundamentalClassCorr (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) : SmoothProjectiveCorr X 𝟙ₛ (-d) :=
   (SmoothProjectiveCorr.toCorr _ _ (-d)).symm
     ((corrEquivCorrespondence k X.obj.hom (𝟙ₛ).obj.hom hX relativeDimension_tensorUnit_hom
         (-d)).symm
@@ -144,7 +144,7 @@ def fundamentalClassCorr (hX : RelativeDimension X.obj.hom d) : SmoothProjective
 
 /-- **`b' ∘ a' = 1`** in the category of correspondences, for the class `a'` of a rational point
 and the fundamental class `b'`. -/
-theorem pointClass_comp_fundamentalClass (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
+theorem pointClass_comp_fundamentalClass (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
     homOf d (pointClassCorr hX x) ≫ homOf (-d) (fundamentalClassCorr hX) =
       𝟙 (GradedCompositionData.Obj.mk 𝟙ₛ : (canonicalCorrespondenceCompositionData k).Obj) := by
   rw [homOf_comp_homOf, id_eq_homOf]
@@ -164,7 +164,7 @@ theorem pointClass_comp_fundamentalClass (hX : RelativeDimension X.obj.hom d) (x
   rw [corrEquivCorrespondence_diagonalCorr, graphCorrespondence]
 
 /-- The class `c₂ = [X × x] ∈ Corr⁰(X, X)` of the fibre over a rational point. -/
-def fibreClassCorr (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) : SmoothProjectiveCorr X X 0 :=
+def fibreClassCorr (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) : SmoothProjectiveCorr X X 0 :=
   (SmoothProjectiveCorr.toCorr _ _ 0).symm
     ((corrEquivCorrespondence k X.obj.hom X.obj.hom hX hX 0).symm
       ((1 : ℚ) ⊗ₜ[ℤ] QuotientAddGroup.mk (cycleAssociatedToClosedSubscheme (fieldChowSituation k)
@@ -174,7 +174,7 @@ def fibreClassCorr (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) : Sm
 
 /-- **`a' ∘ b' = c₂`** in the category of correspondences, for the class `a'` of a rational point,
 the fundamental class `b'` and the class `c₂` of the fibre over the point. -/
-theorem fundamentalClass_comp_pointClass (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
+theorem fundamentalClass_comp_pointClass (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
     homOf (-d) (fundamentalClassCorr hX) ≫ homOf d (pointClassCorr hX x) =
       homOf 0 (fibreClassCorr hX x) := by
   rw [homOf_comp_homOf]
@@ -203,7 +203,7 @@ private theorem comp_self_of_homOf_comp_eq_id {X Y : (SmoothProjectiveScheme k).
   rw [← homOf_comp_homOf, ← hgf, Category.assoc, ← Category.assoc f, hfg, Category.id_comp]
 
 /-- `c₂ ∘ c₂ = c₂`: the class of the fibre over a rational point is idempotent. -/
-theorem fibreClassCorr_comp_self (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
+theorem fibreClassCorr_comp_self (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
     (canonicalCorrespondenceCompositionData k).comp (fibreClassCorr hX x) (fibreClassCorr hX x) =
       fibreClassCorr hX x := by
   exact comp_self_of_homOf_comp_eq_id _ _ (pointClass_comp_fundamentalClass hX x)
@@ -213,7 +213,7 @@ theorem fibreClassCorr_comp_self (hX : RelativeDimension X.obj.hom d) (x : 𝟙�
 point.** The motive `(X, c₂, 0)`, with `c₂ = [X × x]` the class of the fibre over `x`, is
 isomorphic to `1(-d) = (Spec k, 1, -d)`. The two mutually inverse morphisms are the class
 `a' = [x] ∈ Corr^d(Spec k, X)` and the fundamental class `b' = [X] ∈ Corr^{-d}(X, Spec k)`. -/
-def pointFibreMotiveIso (hX : RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
+def pointFibreMotiveIso (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d) (x : 𝟙ₛ ⟶ X) :
     mk' X (fibreClassCorr hX x) (fibreClassCorr_comp_self hX x) 0 ≅ tate k (-d) :=
   TwistedKaroubi.isoOfSplitMk (X := GradedCompositionData.Obj.mk X)
     (Y := GradedCompositionData.Obj.mk 𝟙ₛ) (m := 0) (n := -d) (homOf_mem_grade _) _

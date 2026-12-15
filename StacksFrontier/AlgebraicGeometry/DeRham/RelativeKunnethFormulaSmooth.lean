@@ -32,8 +32,8 @@ is an isomorphism in `D(𝒪_S)`.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -58,8 +58,8 @@ variable {X S : Scheme.{u}} (a : X ⟶ S)
 
 /-- In a nonnegative degree the extended de Rham complex is, as an object, `Ω^n_{X/S}`. -/
 theorem deRhamDiffOpCochainComplex_X_eq (n : ℕ) :
-    (Scheme.Hom.deRhamDiffOpCochainComplex a).X (n : ℤ) =
-      (Scheme.Hom.deRhamDiffOpComplex a).X n := by
+    (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X (n : ℤ) =
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpComplex a).X n := by
   change HomologicalComplex.extend.X _ (ComplexShape.embeddingUpNat.r (n : ℤ)) = _
   rw [ComplexShape.embeddingUpNat.r_eq_some
     (by simp : ComplexShape.embeddingUpNat.f n = (n : ℤ))]
@@ -69,7 +69,7 @@ theorem deRhamDiffOpCochainComplex_X_eq (n : ℕ) :
 `n ≥ 0` the term is `Ω^n_{X/S}`, finite locally free by [Stacks, Tag 02G1]. -/
 theorem isFlat_deRhamDiffOpCochainComplex_X [Smooth a] (n : ℕ) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf)
-      ((Scheme.Hom.deRhamDiffOpCochainComplex a).X (n : ℤ)).module := by
+      ((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).X (n : ℤ)).module := by
   rw [deRhamDiffOpCochainComplex_X_eq]
   exact AlgebraicGeometry.ProperSmoothDeRham.isFlat_relativeDifferentialForms a n
 
@@ -77,7 +77,7 @@ theorem isFlat_deRhamDiffOpCochainComplex_X [Smooth a] (n : ℕ) :
 theorem isFlat_leftComplex_deRham_X [Smooth a] (i : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}
       (O := (Stacks.DeRhamDirectImage.inverseImageBase a).sheaf)
-      ((leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)).X i) :=
+      ((leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)).X i) :=
   AlgebraicGeometry.SheafOfModules.IsFlat.of_iso _
     (((HomologicalComplex.eval _ _ i).mapIso (leftComplexDeRhamIso a)).symm)
     (Stacks.DeRhamDirectImage.isFlat_deRhamCochainComplex_X a i)
@@ -87,7 +87,7 @@ open Stacks.DeRhamDirectImage in
 locally on `X` only finitely many `Ω^n_{X/S}` are nonzero. -/
 theorem isLocallyBounded_leftComplex_deRham [Smooth a] :
     Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a)
-      (leftComplex a (Scheme.Hom.deRhamDiffOpCochainComplex a)) :=
+      (leftComplex a (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)) :=
   isLocallyBounded_of_isZero_or_nonempty_iso (isLocallyBounded_deRhamCochainComplex a)
     fun i => Or.inr ⟨(HomologicalComplex.eval _ _ i).mapIso (leftComplexDeRhamIso a)⟩
 
@@ -96,7 +96,7 @@ morphism has a flat `𝒪_X`-module as its term. -/
 theorem isFlat_stupidTrunc_deRhamDiffOpCochainComplex_X [Smooth a] (N i : ℤ) (h₀ : 0 ≤ i)
     (hN : i ≤ N) :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf)
-      (((Scheme.Hom.deRhamDiffOpCochainComplex a).stupidTrunc
+      (((AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a).stupidTrunc
         (ComplexShape.embeddingUpIntLE N)).X i).module := by
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le h₀
   rw [stupidTrunc_X_eq_of_eq _ (ComplexShape.embeddingUpIntLE N) (i := (N - n).toNat)
@@ -115,24 +115,24 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.DeRhamDirectImage 
 map of [Stacks, Tag 0G4B] at the two de Rham complexes is: the remaining factor is `Rf_*` of the
 isomorphism `Tot(Ω^•_{X/S} ⊠ Ω^•_{Y/S}) ≅ Ω^•_{X ×_S Y/S}` of [Stacks, Tag 0FMA]. -/
 theorem isIso_deRhamRelativeKunnethMap_of_isIso {Y : Scheme.{u}} (b : Y ⟶ S)
-    (h : IsIso (relativeBoxKunnethMap a b (Scheme.Hom.deRhamDiffOpCochainComplex a)
-      (Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)) :
+    (h : IsIso (relativeBoxKunnethMap a b (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex a)
+      (AlgebraicGeometry.Scheme.Hom.deRhamDiffOpCochainComplex b) 0 0)) :
     IsIso (deRhamRelativeKunnethMap a b) := by
   have hiso : IsIso ((derivedPushforward
       (inverseImageBaseProjection (pullback.fst a b ≫ a))).map
       (DerivedCategory.Q.map
-        (((FiniteOrderDifferentialOperatorCategory.toInverseImageModules
+        (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules
           (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).map (deRhamBoxTotalKunnethIso a b).hom))) :=
     (((derivedPushforward (inverseImageBaseProjection (pullback.fst a b ≫ a))).mapIso
       (DerivedCategory.Q.mapIso
-        (((FiniteOrderDifferentialOperatorCategory.toInverseImageModules
+        (((AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory.toInverseImageModules
           (pullback.fst a b ≫ a)).mapHomologicalComplex
           (ComplexShape.up ℤ)).mapIso (deRhamBoxTotalKunnethIso a b))))).isIso_hom
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ h hiso
 
 
-open Stacks.DeRhamDirectImage ComplexShape in
+open Stacks.DeRhamDirectImage _root_.ComplexShape _root_.Stacks.CategoryTheory.ComplexShape in
 /-- **[Stacks, Tag 0FMC] from the single-degree case, the dévissage and the truncation.** The
 relative cup product of the two de Rham complexes is invertible as soon as: the relative Künneth
 map of [Stacks, Tag 0G4B] is invertible at two flat modules placed in single degrees
@@ -144,25 +144,25 @@ truncations gives it at a locally bounded complex with terms flat over `a^{-1}�
 `isIso_relativeBoxKunnethMap_of_isIso_stupidTrunc` at `a` and `b`. -/
 theorem isIso_deRhamRelativeKunnethMap_of_single_of_devissage_of_truncation [Smooth a]
     {Y : Scheme.{u}} (b : Y ⟶ S) [Smooth b]
-    (hsingle : ∀ (i j : ℤ) (E : FiniteOrderDifferentialOperatorCategory a)
-      (E' : FiniteOrderDifferentialOperatorCategory b),
+    (hsingle : ∀ (i j : ℤ) (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+      (E' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b),
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := X.sheaf) E.module →
       AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) E'.module →
       IsIso (relativeBoxKunnethMap a b ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj E)
         ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj E') i j))
-    (hdevissage : ∀ (Pa : FiniteOrderDifferentialOperatorCategory a → Prop)
-      (Pb : FiniteOrderDifferentialOperatorCategory b → Prop),
-      (∀ (i j : ℤ) (E : FiniteOrderDifferentialOperatorCategory a)
-        (E' : FiniteOrderDifferentialOperatorCategory b), Pa E → Pb E' →
+    (hdevissage : ∀ (Pa : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a → Prop)
+      (Pb : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b → Prop),
+      (∀ (i j : ℤ) (E : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a)
+        (E' : AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b), Pa E → Pb E' →
         IsIso (relativeBoxKunnethMap a b ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj E)
           ((HomologicalComplex.single _ (ComplexShape.up ℤ) j).obj E') i j)) →
-      ∀ (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-        (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+      ∀ (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+        (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
         (n₁ m₁ n₂ m₂ : ℤ) [K.IsStrictlyGE n₁] [K.IsStrictlyLE m₁] [L.IsStrictlyGE n₂]
         [L.IsStrictlyLE m₂], (∀ i, n₁ ≤ i → i ≤ m₁ → Pa (K.X i)) →
         (∀ j, n₂ ≤ j → j ≤ m₂ → Pb (L.X j)) → IsIso (relativeBoxKunnethMap a b K L n₁ n₂))
-    (htruncation : ∀ (K : CochainComplex (FiniteOrderDifferentialOperatorCategory a) ℤ)
-      (L : CochainComplex (FiniteOrderDifferentialOperatorCategory b) ℤ)
+    (htruncation : ∀ (K : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory a) ℤ)
+      (L : CochainComplex (AlgebraicGeometry.FiniteOrderDifferentialOperatorCategory b) ℤ)
       (n₁ n₂ : ℤ) [K.IsStrictlyGE n₁] [L.IsStrictlyGE n₂],
       Stacks.SheafOfModules.OnSpace.IsLocallyBounded (inverseImageBase a) (leftComplex a K) →
       (∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u}

@@ -69,9 +69,10 @@ families are arbitrary in all the statements, as they are there.
 * [Stacks Project, Tag 04IX](https://stacks.math.columbia.edu/tag/04IX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 
 universe u d e u₁ v₁
 
@@ -179,7 +180,7 @@ private theorem hasTorAmplitude_derivedRestriction_iff_forall_fiber
     {V : Z.C} [HasSheafify (Z.J.over V) (Type u)]
     (TV : Stacks.SheafOfModules.DerivedTensorProduct.{max u₁ v₁, v₁, u, d} (Z.over V))
     (E : RingedSite.DerivedModules.{u₁, v₁, u, d} Z) (a b : ℤ) :
-    HasTorAmplitude TV ((RingedSite.derivedRestriction.{u₁, v₁, u, d} Z V).obj E) a b ↔
+    SheafOfModules.DerivedTensorProduct.HasTorAmplitude TV ((RingedSite.derivedRestriction.{u₁, v₁, u, d} Z V).obj E) a b ↔
       ∀ Φ : P.FullSubcategory, Φ.obj.fiber.obj V →
         letI : HasDerivedCategory.{d} (SheafOfModules.{u}
             (Stacks.commRingSheafToRingSheaf.{v₁, u₁, u} Z.O)) := hZ
@@ -239,7 +240,7 @@ theorem hasTorAmplitude_derivedRestriction_inverseImageRingedSite_iff
       ((Scheme.Hom.inverseImageRingedSite f).over V))
     (E : RingedSite.DerivedModules.{u, u, u, d} (Scheme.Hom.inverseImageRingedSite f))
     (a b : ℤ) :
-    HasTorAmplitude TV
+    SheafOfModules.DerivedTensorProduct.HasTorAmplitude TV
         ((RingedSite.derivedRestriction.{u, u, u, d} (Scheme.Hom.inverseImageRingedSite f) V).obj
           E) a b ↔
       ∀ y : X, y ∈ V →
@@ -297,7 +298,7 @@ theorem hasTorAmplitude_derivedRestriction_relativeRingedTopos_iff
       ((relativeRingedTopos B X hX f).over W))
     (E : RingedSite.DerivedModules.{u, u, u, d} (Scheme.Hom.inverseImageRingedSite f))
     (a b : ℤ) :
-    HasTorAmplitude TW
+    SheafOfModules.DerivedTensorProduct.HasTorAmplitude TW
         ((RingedSite.derivedRestriction.{u + 1, u, u, e}
           (relativeRingedTopos B X hX f) W).obj
           ((relativeDerivedAssociatedModule B X hX f).obj E)) a b ↔
@@ -393,8 +394,8 @@ theorem hasTorAmplitude_derivedRestriction_of_relativeDerivedAssociatedModule
     (TU : Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, d}
       ((Scheme.Hom.inverseImageRingedSite f).over U))
     (a b : ℤ) (hab : a ≤ b)
-    (hamp : HasTorAmplitude T' ((relativeDerivedAssociatedModule B X hX f).obj E) a b) :
-    HasTorAmplitude TU
+    (hamp : SheafOfModules.DerivedTensorProduct.HasTorAmplitude T' ((relativeDerivedAssociatedModule B X hX f).obj E) a b) :
+    SheafOfModules.DerivedTensorProduct.HasTorAmplitude TU
       ((RingedSite.derivedRestriction.{u, u, u, d}
         (Scheme.Hom.inverseImageRingedSite f) U).obj E) a b :=
   hasTorAmplitude_derivedRestriction T U TU E a b hab
@@ -409,7 +410,7 @@ theorem locallyHasFiniteTorDimension_of_relativeDerivedAssociatedModule
       Stacks.SheafOfModules.DerivedTensorProduct.{u, u, u, d}
         ((Scheme.Hom.inverseImageRingedSite f).over U))
     (E : RingedSite.DerivedModules.{u, u, u, d} (Scheme.Hom.inverseImageRingedSite f))
-    (h : HasFiniteTorDimension T' ((relativeDerivedAssociatedModule B X hX f).obj E)) :
+    (h : SheafOfModules.DerivedTensorProduct.HasFiniteTorDimension T' ((relativeDerivedAssociatedModule B X hX f).obj E)) :
     LocallyHasFiniteTorDimension TU E :=
   locallyHasFiniteTorDimension_of_hasFiniteTorDimension T TU E
     ((hasFiniteTorDimension_relativeDerivedAssociatedModule_iff B X hX f T T' E).2 h)
@@ -450,8 +451,8 @@ theorem hasTorAmplitude_derivedRestriction_relativeDerivedAssociatedModule
     (W : (relativeRingedTopos B X hX f).C)
     (TW : Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, u, e}
       ((relativeRingedTopos B X hX f).over W))
-    (a b : ℤ) (hamp : HasTorAmplitude T E a b) :
-    HasTorAmplitude TW
+    (a b : ℤ) (hamp : SheafOfModules.DerivedTensorProduct.HasTorAmplitude T E a b) :
+    SheafOfModules.DerivedTensorProduct.HasTorAmplitude TW
       ((RingedSite.derivedRestriction.{u + 1, u, u, e}
         (relativeRingedTopos B X hX f) W).obj
         ((relativeDerivedAssociatedModule B X hX f).obj E)) a b :=
@@ -547,7 +548,7 @@ theorem locallyHasFiniteTorDimension_relativeDerivedAssociatedModule
     exact (hasTorAmplitude_derivedRestriction_inverseImageRingedSite_iff X f V (TU V) E a b).1
       hab x hx
   · obtain ⟨R, hR, hfin⟩ := h ((opensToSmallEtale B X hX).obj U)
-    refine ⟨fun V _ => ∃ a b : ℤ, HasTorAmplitude (TU V)
+    refine ⟨fun V _ => ∃ a b : ℤ, SheafOfModules.DerivedTensorProduct.HasTorAmplitude (TU V)
         ((RingedSite.derivedRestriction (Scheme.Hom.inverseImageRingedSite f) V).obj E) a b, ?_,
       fun _ _ h => h⟩
     intro y hy
@@ -577,3 +578,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

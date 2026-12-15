@@ -23,12 +23,14 @@ K-flat over `R`, so `N ⊗ᴸ_R R' = N ⊗_R R'`, and `N ⊗_R R' = N ⊗_A A'` 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -110,3 +112,4 @@ theorem isIso_ringHomSquareComparison_comp_comparison_of_flat
     (Iso.isIso_hom ((ModuleCat.restrictScalars.{u} i).mapDerivedCategoryFactors.app _)) hR
 
 end RingTheory.TorIndependence
+end Stacks

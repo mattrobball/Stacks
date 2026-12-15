@@ -13,10 +13,11 @@ comparison `AlgebraicGeometry.BigFppfOver.openSubStructureMap` along it, and the
 `AlgebraicGeometry.BigFppfOver.openSubBeta` of the generators, with its values on generators.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry ChangeOfRings
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry ChangeOfRings
 
 universe u
 
@@ -24,7 +25,7 @@ namespace AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison on a restricted pulled-back section.**  Over an object `T` of the big site
 whose structure morphism factors through an open `U` of `S`, the component of
@@ -49,7 +50,7 @@ public theorem pullbackSectionsComparison_app_map_unit (F : S.Modules)
               (structureMap B S hS).hom).unit.app
                 ((SheafOfModules.forget S.ringCatSheaf).obj F)).app (op U) a)) =
       (pullbackSectionHom T.hom.hom F U ⊤ hX a :
-        Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) := by
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) := by
   refine Eq.trans
     (PresheafOfModules.naturality_apply (pullbackSectionsComparison B S hS F) j.op _) ?_
   refine Eq.trans (congrArg (fun z => (pullbackSectionsPresheaf B S hS F).map j.op z)
@@ -120,7 +121,7 @@ structures are definitionally equal, so the underlying function is unchanged. -/
 public noncomputable def pullbackSectionsComparisonGamma (F : S.Modules)
     (T : BigFppfOver B S hS) :
     ModuleCat.of Γ(T.left.obj, ⊤) ((presheafPullback B S hS F).obj (op T)) ⟶
-      ModuleCat.of Γ(T.left.obj, ⊤) Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤) :=
+      ModuleCat.of Γ(T.left.obj, ⊤) Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤) :=
   ModuleCat.homEquiv.symm
     { toFun := fun x => (pullbackSectionsComparison B S hS F).app (op T) x
       map_add' := fun x y => map_add ((pullbackSectionsComparison B S hS F).app (op T)).hom x y
@@ -254,7 +255,7 @@ public noncomputable def openSubObjHom (T : BigFppfOver B S hS) {V V' : T.left.o
     (by
       apply ObjectProperty.hom_ext
       rw [ObjectProperty.FullSubcategory.comp_hom, openSubObj_hom_hom, openSubObj_hom_hom]
-      exact congrArg (fun k : (V : Scheme.{u}) ⟶ T.left.obj => k ≫ T.hom.hom)
+      exact congrArg (fun k : (V : AlgebraicGeometry.Scheme.{u}) ⟶ T.left.obj => k ≫ T.hom.hom)
         (T.left.obj.homOfLE_ι h))
 
 /-- The morphism of schemes underlying `openSubObjHom T h` is the inclusion
@@ -275,13 +276,13 @@ public noncomputable def openSubFunctor (T : BigFppfOver B S hS) :
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     rw [openSubObjHom_left_hom, Over.id_left, ObjectProperty.FullSubcategory.id_hom,
-      Scheme.homOfLE_rfl]
+      AlgebraicGeometry.Scheme.homOfLE_rfl]
     rfl
   map_comp f g := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     rw [openSubObjHom_left_hom, Over.comp_left, ObjectProperty.FullSubcategory.comp_hom,
-      openSubObjHom_left_hom, openSubObjHom_left_hom, Scheme.homOfLE_homOfLE]
+      openSubObjHom_left_hom, openSubObjHom_left_hom, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 /-- `openSubFunctor T` sends an open `V` to `openSubObj T V`. -/
 @[simp]
@@ -302,12 +303,12 @@ public noncomputable def openSubStructureMap (T : BigFppfOver B S hS) :
     T.left.obj.ringCatSheaf.obj ⟶
       (openSubFunctor B S hS T).op ⋙ (structureSheaf B S hS).obj where
   app V := (forget₂ CommRingCat.{u} RingCat.{u}).map
-    (Scheme.Opens.topIso (X := T.left.obj) V.unop).inv
+    (AlgebraicGeometry.Scheme.Opens.topIso (X := T.left.obj) V.unop).inv
   naturality {V V'} h := by
-    have key : T.left.obj.presheaf.map h ≫ (Scheme.Opens.topIso V'.unop).inv =
-        (Scheme.Opens.topIso V.unop).inv ≫
+    have key : T.left.obj.presheaf.map h ≫ (AlgebraicGeometry.Scheme.Opens.topIso V'.unop).inv =
+        (AlgebraicGeometry.Scheme.Opens.topIso V.unop).inv ≫
           (T.left.obj.homOfLE (leOfHom h.unop)).appTop := by
-      simp only [Scheme.Opens.topIso_inv, Scheme.homOfLE_appTop]
+      simp only [AlgebraicGeometry.Scheme.Opens.topIso_inv, AlgebraicGeometry.Scheme.homOfLE_appTop]
       refine Eq.trans (T.left.obj.presheaf.map_comp _ _).symm
         (Eq.trans ?_ (T.left.obj.presheaf.map_comp _ _))
       exact congrArg T.left.obj.presheaf.map (Subsingleton.elim _ _)
@@ -350,9 +351,9 @@ public theorem openSubObj_appLE_top (T : BigFppfOver B S hS) {U : S.Opens}
     (hX : (⊤ : ((toScheme B S hS).obj (openSubObj B S hS T V)).Opens) ≤
       (openSubObj B S hS T V).hom.hom ⁻¹ᵁ U) :
     (openSubObj B S hS T V).hom.hom.appLE U ⊤ hX =
-      T.hom.hom.appLE U V hVU ≫ (Scheme.Opens.topIso V).inv := by
+      T.hom.hom.appLE U V hVU ≫ (AlgebraicGeometry.Scheme.Opens.topIso V).inv := by
   rw [← Scheme.Opens.ι_appLE_top V (Scheme.Opens.top_le_ι_preimage le_rfl)]
-  exact (Scheme.Hom.appLE_comp_appLE V.ι T.hom.hom U V ⊤ hVU
+  exact (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE V.ι T.hom.hom U V ⊤ hVU
     (Scheme.Opens.top_le_ι_preimage le_rfl)).symm
 
 /-- **The scalars along which the transpose datum is semilinear.**  Over an open `U` of `S`, the
@@ -368,14 +369,14 @@ public theorem structureSheaf_map_openSubPreimageHom (T : BigFppfOver B S hS) (U
     (r : Γ(S, U)) :
     (structureSheaf B S hS).obj.map (openSubPreimageHom B S hS T U).op
         ((structureMap B S hS).hom.app (op U) r) =
-      (Scheme.Opens.topIso (T.hom.hom ⁻¹ᵁ U)).inv (T.hom.hom.app U r) := by
+      (AlgebraicGeometry.Scheme.Opens.topIso (T.hom.hom ⁻¹ᵁ U)).inv (T.hom.hom.app U r) := by
   refine Eq.trans (structureSheaf_map_structureMap_app B S hS
     (openSubPreimageHom B S hS T U) hX r) ?_
   refine Eq.trans (ConcreteCategory.congr_hom
     (openSubObj_appLE_top B S hS T (le_refl (T.hom.hom ⁻¹ᵁ U)) hX) r) ?_
   refine Eq.trans (CommRingCat.comp_apply _ _ r) ?_
-  exact congrArg (fun z => (Scheme.Opens.topIso (T.hom.hom ⁻¹ᵁ U)).inv z)
-    (ConcreteCategory.congr_hom (Scheme.Hom.appLE_eq_app T.hom.hom) r)
+  exact congrArg (fun z => (AlgebraicGeometry.Scheme.Opens.topIso (T.hom.hom ⁻¹ᵁ U)).inv z)
+    (ConcreteCategory.congr_hom (AlgebraicGeometry.Scheme.Hom.appLE_eq_app T.hom.hom) r)
 
 /-- **The transpose datum.**  Over an open `U` of `S`, the map carrying a section `a` of `F` to
 the generator `AlgebraicGeometry.BigFppfOver.presheafPullbackGenerator` at the object
@@ -503,3 +504,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

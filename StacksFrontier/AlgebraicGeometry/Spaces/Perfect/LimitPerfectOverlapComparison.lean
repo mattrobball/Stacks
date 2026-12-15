@@ -142,6 +142,7 @@ of these two and would be the ones to unify with if this file and that one ever 
 * [Stacks Project, Definition 36.11.1 (Tag 0F8I)](https://stacks.math.columbia.edu/tag/0F8I)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance]
@@ -150,11 +151,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ w₃ w₄ v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C E : Type*} [Category C] [Category E]
 
@@ -178,13 +180,14 @@ theorem conjugate_map_comp (F : C ⥤ E) {X Y Z : C} {X' Y' Z' : E} (eX : F.obj 
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace DescentSituation
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
   [∀ {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y), (modulePullback B S hS f).Additive]
   {D : DescentSituation B S hS hZ I} (sys : D.DerivedPullbackSystem)
   (E₀ K₀ G₀ : DerivedCategory
@@ -197,7 +200,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 target, so it preserves identities. -/
 theorem homProjection_id (i : D.Stages) :
     homProjection sys E₀ E₀ i (𝟙 _) = 𝟙 _ :=
-  (sys.projPullback i).functor.conjugate_map_id ((sys.projComp i).app E₀)
+  (CategoryTheory.Functor.conjugate_map_id (sys.projPullback i).functor ((sys.projComp i).app E₀))
 
 /-- **The map to the limit of Stacks 09RI respects composition.**  The two copies of the
 comparison `Lf_i^*Lf_{i0}^* ≅ Lf_0^*` at the middle object `K₀` cancel, so composing at a stage
@@ -207,13 +210,13 @@ theorem homProjection_comp (i : D.Stages) (g : stageObj sys E₀ i ⟶ stageObj 
     (g' : stageObj sys K₀ i ⟶ stageObj sys G₀ i) :
     homProjection sys E₀ G₀ i (g ≫ g') =
       homProjection sys E₀ K₀ i g ≫ homProjection sys K₀ G₀ i g' :=
-  (sys.projPullback i).functor.conjugate_map_comp ((sys.projComp i).app E₀)
-    ((sys.projComp i).app K₀) ((sys.projComp i).app G₀) g g'
+  (CategoryTheory.Functor.conjugate_map_comp (sys.projPullback i).functor ((sys.projComp i).app E₀)
+    ((sys.projComp i).app K₀) ((sys.projComp i).app G₀) g g')
 
 /-- **The transition map of Stacks 09RI sends an identity to an identity.** -/
 theorem homTransition_id (i j : D.Stages) (h : i ≤ j) :
     homTransition sys E₀ E₀ i j h (𝟙 _) = 𝟙 _ :=
-  (sys.transPullback i j h).functor.conjugate_map_id ((sys.transComp i j h).app E₀)
+  (CategoryTheory.Functor.conjugate_map_id (sys.transPullback i j h).functor ((sys.transComp i j h).app E₀))
 
 /-- **The transition map of Stacks 09RI respects composition.** -/
 theorem homTransition_comp (i j : D.Stages) (h : i ≤ j)
@@ -221,8 +224,8 @@ theorem homTransition_comp (i j : D.Stages) (h : i ≤ j)
     (g' : stageObj sys K₀ i ⟶ stageObj sys G₀ i) :
     homTransition sys E₀ G₀ i j h (g ≫ g') =
       homTransition sys E₀ K₀ i j h g ≫ homTransition sys K₀ G₀ i j h g' :=
-  (sys.transPullback i j h).functor.conjugate_map_comp ((sys.transComp i j h).app E₀)
-    ((sys.transComp i j h).app K₀) ((sys.transComp i j h).app G₀) g g'
+  (CategoryTheory.Functor.conjugate_map_comp (sys.transPullback i j h).functor ((sys.transComp i j h).app E₀)
+    ((sys.transComp i j h).app K₀) ((sys.transComp i j h).app G₀) g g')
 
 /-- **Transition maps carry a pair of mutually inverse morphisms to such a pair.** -/
 private theorem homTransition_comp_eq_id (i j : D.Stages) (h : i ≤ j)
@@ -424,3 +427,4 @@ end DescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

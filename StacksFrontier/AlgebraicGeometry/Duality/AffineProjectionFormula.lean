@@ -139,9 +139,9 @@ variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
 /-- `adjunctionTensorMap_unit` after any further morphism out of the tensor product on the
 source: the composite is still the adjoint transpose of `α` followed by that morphism. -/
 lemma adjunctionTensorMap_unit_comp (F H : C) {K : D} (e : B.obj (L.obj F, L.obj H) ⟶ K) :
-    A.map (adj.unit.app F ×ₘ 𝟙 H) ≫ adjunctionTensorMap adj A B α (L.obj F) H ≫ R.map e =
+    A.map (adj.unit.app F ×ₘ 𝟙 H) ≫ CategoryTheory.adjunctionTensorMap adj A B α (L.obj F) H ≫ R.map e =
       adj.homEquiv _ _ (α.app (F, H) ≫ e) := by
-  rw [← Category.assoc, adjunctionTensorMap_unit, Adjunction.homEquiv_naturality_right]
+  rw [← Category.assoc, CategoryTheory.adjunctionTensorMap_unit, Adjunction.homEquiv_naturality_right]
 
 end Abstract
 
@@ -186,13 +186,13 @@ lemma projectionFormulaMap_eq {T S : Scheme.{u}} (h : T ⟶ S)
     (G : SheafOfModules.{u} (structureSheafRing T.toRingedSpace))
     (H : SheafOfModules.{u} (structureSheafRing S.toRingedSpace)) :
     projectionFormulaMap h G H =
-      adjunctionTensorMap (modulePullbackPushforwardAdjunction h.toLRSHom.toShHom)
+      CategoryTheory.adjunctionTensorMap (modulePullbackPushforwardAdjunction h.toLRSHom.toShHom)
         ((Functor.uncurry.obj (sheafTensor.{u, u, u, u, u}
       ⟨S.toRingedSpace.presheaf, S.toRingedSpace.IsSheaf⟩)))
         ((Functor.uncurry.obj (sheafTensor.{u, u, u, u, u}
       ⟨T.toRingedSpace.presheaf, T.toRingedSpace.IsSheaf⟩)))
         (Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom) G H := by
-  unfold projectionFormulaMap adjunctionTensorMap
+  unfold projectionFormulaMap CategoryTheory.adjunctionTensorMap
   apply congrArg ((modulePullbackPushforwardAdjunction h.toLRSHom.toShHom).homEquiv _ _)
   apply congrArg ((Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).app
     ((modulePushforward h.toLRSHom.toShHom).obj G, H) ≫ ·)
@@ -221,7 +221,7 @@ lemma projectionFormulaMap_natural {T S : Scheme.{u}} (h : T ⟶ S)
             (Y := (G', (modulePullback h.toLRSHom.toShHom).obj H'))
             (g, (modulePullback h.toLRSHom.toShHom).map k)) := by
   rw [projectionFormulaMap_eq, projectionFormulaMap_eq]
-  exact adjunctionTensorMap_natural _ _ _ _ g k
+  exact CategoryTheory.adjunctionTensorMap_natural _ _ _ _ g k
 
 /-- Tensoring the unit of `h^* ⊣ h_*` into the first factor and then applying the
 projection-formula morphism gives the adjoint transpose of the pullback-tensor comparison. -/
@@ -235,7 +235,7 @@ lemma projectionFormulaMap_natural_unit {T S : Scheme.{u}} (h : T ⟶ S)
     (modulePullbackPushforwardAdjunction h.toLRSHom.toShHom).homEquiv _ _
       ((Stacks.RingedSpace.comparisonNatTrans h.toLRSHom.toShHom).app (F, H)) := by
   rw [← tensorSheaf_map S.toRingedSpace, projectionFormulaMap_eq]
-  exact adjunctionTensorMap_unit _ _ _ _ F H
+  exact CategoryTheory.adjunctionTensorMap_unit _ _ _ _ F H
 
 /-- After any morphism out of the tensor product on the source, the composite of the
 tensorized unit with the projection-formula morphism is still computed by adjunction.  This

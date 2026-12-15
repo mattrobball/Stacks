@@ -10,7 +10,9 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.ChowLemma.Basic
 public import StacksFrontier.AlgebraicGeometry.Spaces.Perfect.RepresentedAffineLiftStep
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Proper.ProperClosedSubset
 
+namespace Stacks
 namespace AlgebraicGeometry.Space.C1573
+open scoped _root_.AlgebraicGeometry
 end AlgebraicGeometry.Space.C1573
 
 /-!
@@ -24,31 +26,32 @@ of the algebraic space `h_U` is proper over `h_V` (Stacks 0CZD)
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry.Space.C1573
+open _root_.Stacks.AlgebraicGeometry.Space.C1573
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An immersion into the scheme of an object of the site, as an object of the site. -/
-def C1573.immersionSiteObject {U : BigFppfOver B S hS} {W : Scheme.{u}}
+def C1573.immersionSiteObject {U : BigFppfOver B S hS} {W : AlgebraicGeometry.Scheme.{u}}
     (i : W ⟶ (BigFppfOver.toScheme B S hS).obj U) [_root_.AlgebraicGeometry.IsImmersion i] :
     BigFppfOver B S hS :=
   Over.mk (⟨i ≫ U.hom.hom⟩ : B.obj (contains_of_isImmersion B U.left.property i) ⟶ B.obj hS)
 
 /-- An immersion into the scheme of an object of the site, as a morphism of the site. -/
-def C1573.immersionSiteHom {U : BigFppfOver B S hS} {W : Scheme.{u}}
+def C1573.immersionSiteHom {U : BigFppfOver B S hS} {W : AlgebraicGeometry.Scheme.{u}}
     (i : W ⟶ (BigFppfOver.toScheme B S hS).obj U) [_root_.AlgebraicGeometry.IsImmersion i] :
     immersionSiteObject B S hS i ⟶ U :=
   Over.homMk ⟨i⟩ rfl
 
 /-- The scheme morphism underlying `C1573.immersionSiteHom B S hS i` is the immersion `i`. -/
-theorem C1573.toScheme_map_immersionSiteHom {U : BigFppfOver B S hS} {W : Scheme.{u}}
+theorem C1573.toScheme_map_immersionSiteHom {U : BigFppfOver B S hS} {W : AlgebraicGeometry.Scheme.{u}}
     (i : W ⟶ (BigFppfOver.toScheme B S hS).obj U) [_root_.AlgebraicGeometry.IsImmersion i] :
     (BigFppfOver.toScheme B S hS).map (immersionSiteHom B S hS i) = i := rfl
 
@@ -88,14 +91,14 @@ theorem C1573.range_pointsMap_range_ι {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
 /-- **A closed subset of the scheme of `U` is proper over `V` exactly when the corresponding
 closed set of points of `h_U` is proper over `h_V`.** -/
 theorem C1573.isProperOver_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U ⟶ V)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q)]
     (hq : IsLocallyOfFiniteType B S hS (yoneda.map q))
     (Z : Closeds ((BigFppfOver.toScheme B S hS).obj U))
     (hcl : IsClosed (pointsEquivScheme B S hS U ⁻¹' (Z : Set _))) :
     IsProperOver B S hS (isAlgebraicSpace_yoneda B S hS U) (isAlgebraicSpace_yoneda B S hS V)
         (yoneda.map q) hq (pointsEquivScheme B S hS U ⁻¹' (Z : Set _)) hcl ↔
-      _root_.AlgebraicGeometry.IsProperOver ((BigFppfOver.toScheme B S hS).map q) Z := by
-  let g := (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι
+      AlgebraicGeometry.IsProperOver ((BigFppfOver.toScheme B S hS).map q) Z := by
+  let g := (AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal Z).subschemeι
   let j := immersionSiteHom B S hS g
   have hZf := isClosedSubspace_range_yoneda_map B S hS j
     (inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion g))
@@ -104,8 +107,8 @@ theorem C1573.isProperOver_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U ⟶ 
       (Subfunctor.range (yoneda.map j)).ι) = pointsEquivScheme B S hS U ⁻¹' (Z : Set _) := by
     rw [range_pointsMap_range_ι, range_pointsMap_yoneda_map_eq_preimage_pointsEquivScheme]
     congr 1
-    exact (Scheme.IdealSheafData.range_subschemeι _).trans
-      (Scheme.IdealSheafData.coe_support_vanishingIdeal Z)
+    exact (AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι _).trans
+      (AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal Z)
   have hprop : IsProper B S hS ((Subfunctor.range (yoneda.map j)).ι ≫ yoneda.map q) ↔
       _root_.AlgebraicGeometry.IsProper (g ≫ (BigFppfOver.toScheme B S hS).map q) := by
     have hfac : Subfunctor.toRange (yoneda.map j) ≫
@@ -136,3 +139,4 @@ theorem C1573.isProperOver_yoneda_map_iff {U V : BigFppfOver B S hS} (q : U ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,15 +53,17 @@ Stacks 06FI across that equivalence:
 * [Stacks Project, Tag 06FI](https://stacks.math.columbia.edu/tag/06FI)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S} {A : AlgebraicSpaces C S hS}
   (G : GroupoidInAlgebraicSpaces C S hS A)
 
 /-- The canonical 1-morphism from the fibred category of the object space up to its universe lift
@@ -80,15 +82,15 @@ instance : (objectSpaceLiftUp G).toFunctor.IsEquivalence :=
 `[U/R]`, as a category fibred in groupoids over the big fppf site whose morphisms live at the
 site's universe. It is fibred in groupoids by Stacks 042X, being equivalent to `[U/R]`. -/
 noncomputable def smallQuotientStackCFG :
-    CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS) :=
-  CatFiberedInGroupoids.mk (smallQuotientStackBased G)
+    CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver C S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (smallQuotientStackBased G)
     (StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver
       (smallQuotientStackEquivalenceOver G).symm (isFiberedInGroupoids_quotientStack G))
 
 /-- The equivalence over the site between the small quotient stack and the quotient stack. -/
 noncomputable def smallQuotientStackEquivalence :
-    BasedCategory.Equivalence (smallQuotientStackCFG G).val (quotientStack G) :=
-  (smallQuotientStackEquivalenceOver G).symm.toBasedEquivalence
+    CategoryTheory.BasedCategory.Equivalence (smallQuotientStackCFG G).val (quotientStack G) :=
+  (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence (smallQuotientStackEquivalenceOver G).symm)
 
 /-- The functor of the equivalence `AlgebraicGeometry.Stack.smallQuotientStackEquivalence` from the
 small quotient stack to `[U/R]` is an equivalence of categories. -/
@@ -118,8 +120,8 @@ noncomputable def smallQuotientStackProjectionSquare :
 
 /-- **The small quotient stack is a stack**, by Stacks 042W from Stacks 044Q. -/
 theorem isStack_smallQuotientStackCFG :
-    (smallQuotientStackCFG G).val.p.IsStack (BigFppfOver.topology C S hS) :=
-  (BasedCategory.isStack_iff_of_equivalence (smallQuotientStackEquivalence G)
+    (CategoryTheory.Functor.IsStack (smallQuotientStackCFG G).val.p (BigFppfOver.topology C S hS)) :=
+  (CategoryTheory.BasedCategory.isStack_iff_of_equivalence (smallQuotientStackEquivalence G)
     (BigFppfOver.topology C S hS)).mpr (isStack_quotientStack G)
 
 /-- **The projection into the small quotient stack is representable by algebraic spaces**: Stacks
@@ -147,10 +149,10 @@ theorem surjective_flat_lfp_smallQuotientStackProjection
     (F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace C V.left.obj V.left.property F)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (fibredCategory C S hS G.objects.obj).val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (fibredCategory C S hS G.objects.obj).val.p
         (smallQuotientStackCFG G).val.p y
-        (CatFiberedInGroupoids.homFunctor (smallQuotientStackProjection G)))
-      (presheafOfCategories (F ⋙ typeToCat)).p)) :
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (smallQuotientStackProjection G)))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)) :
     let g := (algebraicSpaceMap C S hS V
       ((spacesOverSmallerBaseFunctor C V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom
     Space.IsSurjective C S hS g ∧ Space.IsFlat C S hS g ∧
@@ -177,3 +179,4 @@ theorem isAlgebraicStack_quotientStack_of_small
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

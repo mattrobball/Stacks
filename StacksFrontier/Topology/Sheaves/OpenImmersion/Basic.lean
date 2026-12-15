@@ -48,6 +48,7 @@ modules over a (pre)sheaf of rings.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 open TopCat
 
@@ -278,3 +279,4 @@ theorem sheaf_pullback_pushforward_counit_isIso
   exact Adjunction.counit_isIso_of_R_fully_faithful _
 
 end OpenImmersionSheaves
+end Stacks

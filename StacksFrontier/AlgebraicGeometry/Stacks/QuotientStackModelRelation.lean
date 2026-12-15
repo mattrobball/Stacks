@@ -76,20 +76,22 @@ read on `R` then has the two components `s` and `t`.
 * [Stacks Project, Tag 0CQ2](https://stacks.math.columbia.edu/tag/0CQ2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Y)
 
 /-- The morphism `(s, t) : R ⟶ U ×_Y U` of a groupoid in algebraic spaces over `Y`. -/
 noncomputable abbrev relationMap :
-    G.arrows.obj ⟶ pullback G.objectsToBase.hom G.objectsToBase.hom :=
+    G.arrows.obj ⟶ Limits.pullback G.objectsToBase.hom G.objectsToBase.hom :=
   pullback.lift G.source.hom G.target.hom
     ((congrArg (fun k => k.hom) G.source_over).trans
       (congrArg (fun k => k.hom) G.target_over).symm)
@@ -97,10 +99,11 @@ noncomputable abbrev relationMap :
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open GroupoidInAlgebraicSpaces
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y : AlgebraicSpaces B S hS} (G : GroupoidInAlgebraicSpaces B S hS Y)
 
 /-- The 2-isomorphism `π ∘ s ≅ π ∘ t` of Stacks 044S: the canonical 2-morphism
@@ -140,12 +143,12 @@ variable {G} (M : QuotientStackModel.{u, w} Y G)
 with its source and target maps, over the model atlas `U ⟶ [U/R] ≃ 𝒳` twice, filled by the
 2-isomorphism of Stacks 044S. -/
 noncomputable def relationSquare :
-    Bicategory.TwoCommSq M.projection.hom M.projection.hom where
+    CategoryTheory.Bicategory.TwoCommSq M.projection.hom M.projection.hom where
   pt := fibredCategory B S hS G.arrows.obj
   fst := (associatedMap B S hS G.source.hom).val
   snd := (associatedMap B S hS G.target.hom).val
   iso := Bicategory.InducedBicategory.isoMk
-    (BasedCategory.isoWhiskerRight (quotientStackTwoArrowBasedIso G) M.equivOver.equiv.functor)
+    (CategoryTheory.BasedCategory.isoWhiskerRight (quotientStackTwoArrowBasedIso G) M.equivOver.equiv.functor)
 
 /-- The reindexing 2-isomorphism `U ⟶ [U/R] ≃ 𝒳 ≃ [U/R]` ≅ `U ⟶ [U/R]` used to compare the
 2-fibre product of the model atlas with itself with that of the projection of Stacks 044R. -/
@@ -156,7 +159,7 @@ noncomputable abbrev atlasUnitIso :
         ULiftHom.{u + 1} (fibredCategory B S hS G.objects.obj).val.obj) ⋙
         (liftedQuotientStackProjection G).toFunctor :=
   Functor.isoWhiskerLeft (quotientStackProjection G).toFunctor
-    (BasedFunctor.toFunctorIso M.equivOver.equiv.functor M.equivOver.equiv.inverse
+    (CategoryTheory.BasedFunctor.toFunctorIso M.equivOver.equiv.functor M.equivOver.equiv.inverse
       M.equivOver.equiv.unitIso)
 
 /-- Each component of `atlasUnitIso` lies over an identity of the base. -/
@@ -171,34 +174,34 @@ product `𝒮_U ×_{[U/R]} 𝒮_U` of Stacks 04M9**: change of target along the 
 identification with `[U/R]`, then on each factor a reindexing along `atlasUnitIso` and the
 universe lift of the object space. -/
 noncomputable def atlasComparison :
-    TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p
+    CategoryTheory.TwoFibreProductOver (fibredCategory B S hS G.objects.obj).val.p
         (fibredCategory B S hS G.objects.obj).val.p M.stack.val.val.p
         M.projection.hom.hom.toFunctor M.projection.hom.hom.toFunctor ⥤
-      TwoFibreProductOver (liftedFibredCategory G.objects).p (liftedFibredCategory G.objects).p
+      CategoryTheory.TwoFibreProductOver (liftedFibredCategory G.objects).p (liftedFibredCategory G.objects).p
         (quotientStack G).p (liftedQuotientStackProjection G).toFunctor
         (liftedQuotientStackProjection G).toFunctor :=
-  TwoFibreProductOver.mapBase (pT := (fibredCategory B S hS G.objects.obj).val.p)
+  CategoryTheory.TwoFibreProductOver.mapBase (pT := (fibredCategory B S hS G.objects.obj).val.p)
       (p𝒜 := (fibredCategory B S hS G.objects.obj).val.p) _ _
       M.equivOver.equiv.inverse.toFunctor M.equivOver.equiv.inverse.w ⋙
-  TwoFibreProductOver.reindex (p𝒴 := (fibredCategory B S hS G.objects.obj).val.p)
+  CategoryTheory.TwoFibreProductOver.reindex (p𝒴 := (fibredCategory B S hS G.objects.obj).val.p)
     (atlasUnitIso M) (atlasUnitIso_isHomLift M) ⋙
-  TwoFibreProductOver.precomposeFst (fibredCategory B S hS G.objects.obj).val.p
+  CategoryTheory.TwoFibreProductOver.precomposeFst (fibredCategory B S hS G.objects.obj).val.p
     (liftedFibredCategory G.objects).p (fibredCategory B S hS G.objects.obj).val.p
     (quotientStack G).p (liftedQuotientStackProjection G).toFunctor
     ((quotientStackProjection G).toFunctor ⋙ M.equivOver.equiv.functor.toFunctor ⋙
         M.equivOver.equiv.inverse.toFunctor)
     (ULiftHom.up : (fibredCategory B S hS G.objects.obj).val.obj ⥤
         ULiftHom.{u + 1} (fibredCategory B S hS G.objects.obj).val.obj) rfl ⋙
-  TwoFibreProductOver.swap _ _ _ _ _ ⋙
-  TwoFibreProductOver.reindex (p𝒴 := (liftedFibredCategory G.objects).p)
+  CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _ ⋙
+  CategoryTheory.TwoFibreProductOver.reindex (p𝒴 := (liftedFibredCategory G.objects).p)
     (atlasUnitIso M) (atlasUnitIso_isHomLift M) ⋙
-  TwoFibreProductOver.precomposeFst (fibredCategory B S hS G.objects.obj).val.p
+  CategoryTheory.TwoFibreProductOver.precomposeFst (fibredCategory B S hS G.objects.obj).val.p
     (liftedFibredCategory G.objects).p (liftedFibredCategory G.objects).p
     (quotientStack G).p (liftedQuotientStackProjection G).toFunctor
     (liftedQuotientStackProjection G).toFunctor
     (ULiftHom.up : (fibredCategory B S hS G.objects.obj).val.obj ⥤
         ULiftHom.{u + 1} (fibredCategory B S hS G.objects.obj).val.obj) rfl ⋙
-  TwoFibreProductOver.swap _ _ _ _ _
+  CategoryTheory.TwoFibreProductOver.swap _ _ _ _ _
 
 /-- The comparison is an equivalence: a change of target along a fully faithful functor, two
 reindexings along 2-isomorphisms, two changes of a factor along an equivalence, and two exchanges
@@ -209,16 +212,16 @@ theorem isEquivalence_atlasComparison : (atlasComparison M).IsEquivalence := by
   have hL := isFiberedInGroupoids_liftedFibredCategory G.objects
   have : M.equivOver.equiv.inverse.toFunctor.IsEquivalence :=
     M.equivOver.equiv.symm.equiv.isEquivalence_functor
-  have h1 := TwoFibreProductOver.isEquivalence_mapBase
+  have h1 := CategoryTheory.TwoFibreProductOver.isEquivalence_mapBase
     (pT := (fibredCategory B S hS G.objects.obj).val.p)
     (p𝒜 := (fibredCategory B S hS G.objects.obj).val.p)
     (G := M.projection.hom.hom.toFunctor) (F := M.projection.hom.hom.toFunctor)
     M.equivOver.equiv.inverse.w
-  have h2 := TwoFibreProductOver.isEquivalence_reindex
+  have h2 := CategoryTheory.TwoFibreProductOver.isEquivalence_reindex
     (p𝒴 := (fibredCategory B S hS G.objects.obj).val.p)
     (G := M.projection.hom.hom.toFunctor ⋙ M.equivOver.equiv.inverse.toFunctor)
     (atlasUnitIso M) (atlasUnitIso_isHomLift M)
-  have h3 := TwoFibreProductOver.isEquivalence_precomposeFst
+  have h3 := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst
     (fibredCategory B S hS G.objects.obj).val.p
     (liftedFibredCategory G.objects).p (fibredCategory B S hS G.objects.obj).val.p
     (quotientStack G).p (liftedQuotientStackProjection G).toFunctor
@@ -228,11 +231,11 @@ theorem isEquivalence_atlasComparison : (atlasComparison M).IsEquivalence := by
         ULiftHom.{u + 1} (fibredCategory B S hS G.objects.obj).val.obj) rfl hU hU hL
     (ULiftHom.equiv (C := (fibredCategory B S hS G.objects.obj).val.obj)).isEquivalence_functor
     (liftedQuotientStackProjection G).w
-  have h5 := TwoFibreProductOver.isEquivalence_reindex
+  have h5 := CategoryTheory.TwoFibreProductOver.isEquivalence_reindex
     (p𝒴 := (liftedFibredCategory G.objects).p)
     (G := (liftedQuotientStackProjection G).toFunctor)
     (atlasUnitIso M) (atlasUnitIso_isHomLift M)
-  have h6 := TwoFibreProductOver.isEquivalence_precomposeFst
+  have h6 := CategoryTheory.TwoFibreProductOver.isEquivalence_precomposeFst
     (fibredCategory B S hS G.objects.obj).val.p
     (liftedFibredCategory G.objects).p (liftedFibredCategory G.objects).p
     (quotientStack G).p (liftedQuotientStackProjection G).toFunctor
@@ -252,9 +255,9 @@ theorem isEquivalence_atlasComparison : (atlasComparison M).IsEquivalence := by
 itself. -/
 noncomputable def relationLift :
     (fibredCategory B S hS G.arrows.obj) ⟶
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} M.projection.hom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} M.projection.hom
         M.projection.hom).pt :=
-  CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _ M.relationSquare
+  CategoryTheory.CatFiberedInGroupoids.liftTwoFibreProductSquare.{u, u, u + 1, u + 1} _ _ M.relationSquare
 
 /-- The 2-isomorphism of the image of `relationLift` at `r` under `atlasComparison`: the 2-arrow
 of `[U/R]` at `r`, conjugated by the components of `atlasUnitIso`. -/
@@ -314,11 +317,11 @@ noncomputable def relationLiftComparisonIsoApp (r : (fibredCategory B S hS G.arr
       (arrowToRelativeProduct G).obj
         ((ULiftHom.up : (fibredCategory B S hS G.arrows.obj).val.obj ⥤
         ULiftHom.{u + 1} (fibredCategory B S hS G.arrows.obj).val.obj).obj r) :=
-  TwoFibreProductOver.isoMkVertical
+  CategoryTheory.TwoFibreProductOver.isoMkVertical
     (U := ((atlasComparison M).obj (M.relationLift.hom.toFunctor.obj r)).base) (Iso.refl _)
     (Iso.refl _) (IsHomLift.id ((atlasComparison M).obj (M.relationLift.hom.toFunctor.obj r)).hx)
     (IsHomLift.id ((atlasComparison M).obj (M.relationLift.hom.toFunctor.obj r)).hy) (by
-      let ε := BasedFunctor.toFunctorIso M.equivOver.equiv.functor M.equivOver.equiv.inverse
+      let ε := CategoryTheory.BasedFunctor.toFunctorIso M.equivOver.equiv.functor M.equivOver.equiv.inverse
         M.equivOver.equiv.unitIso
       let τ := (quotientStackTwoArrow G).app r
       have hn : (M.equivOver.equiv.functor.toFunctor ⋙ M.equivOver.equiv.inverse.toFunctor).map τ ≫
@@ -343,15 +346,15 @@ noncomputable def relationLiftComparisonIso :
         arrowToRelativeProduct G :=
   NatIso.ofComponents (relationLiftComparisonIsoApp M) (by
     intro r r' f
-    apply TwoFibreProductOver.Hom.ext'
-    · rw [TwoFibreProductOver.comp_a, TwoFibreProductOver.comp_a]
+    apply CategoryTheory.TwoFibreProductOver.Hom.ext'
+    · rw [CategoryTheory.TwoFibreProductOver.comp_a, CategoryTheory.TwoFibreProductOver.comp_a]
       exact comp_eq_comp_of_heq _ _ _ _
         ((ULiftHom.up : (fibredCategory B S hS G.objects.obj).val.obj ⥤
         ULiftHom.{u + 1} (fibredCategory B S hS G.objects.obj).val.obj).map
           ((associatedMap B S hS G.source.hom).val.hom.toFunctor.map f)) rfl rfl rfl rfl
         (heq_of_eq (relationLiftComparison_map_a M f))
         (heq_of_eq (arrowToRelativeProduct_map_a f)) HEq.rfl HEq.rfl
-    · rw [TwoFibreProductOver.comp_b, TwoFibreProductOver.comp_b]
+    · rw [CategoryTheory.TwoFibreProductOver.comp_b, CategoryTheory.TwoFibreProductOver.comp_b]
       exact comp_eq_comp_of_heq _ _ _ _
         ((ULiftHom.up : (fibredCategory B S hS G.objects.obj).val.obj ⥤
         ULiftHom.{u + 1} (fibredCategory B S hS G.objects.obj).val.obj).map
@@ -428,10 +431,10 @@ theorem isProper_relationMapBase_iff :
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS
       (algebraicSpaceStack.{u, w} B S hS Y.obj Y.property).property hU
       (M.projection ≫ M.structureMorphism).hom
-  let K₁ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let K₁ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (M.projection ≫ M.structureMorphism).hom (M.projection ≫ M.structureMorphism).hom
-  have hK₁ : Bicategory.IsTwoFibreProduct K₁ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hK₁ : CategoryTheory.Bicategory.IsTwoFibreProduct K₁ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   obtain ⟨V, hV, ⟨eV⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS K₁.pt _
     K₁.fst (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ _ _ K₁ hK₁
       hxf) hU
@@ -482,7 +485,7 @@ theorem isProper_relationMapBase_iff :
       exact h₁
     · rw [Category.assoc, IsPullback.isoPullback_hom_snd, pullback.lift_snd]
       exact h₂
-  have hPB : IsAlgebraicSpace B S hS (pullback G.objectsToBase.hom G.objectsToBase.hom) :=
+  have hPB : IsAlgebraicSpace B S hS (Limits.pullback G.objectsToBase.hom G.objectsToBase.hom) :=
     isAlgebraicSpace_pullback B S hS _ _ G.objects.property G.objects.property Y.property
   refine (hasRelativeProperty_iff_prop_representingMap.{u, u} B S hS
     (spaceProperty B S hS (fun _ _ h => Space.IsProper B S hS h)) M.relationMapBase ha
@@ -535,17 +538,18 @@ theorem isProper_relationMap_of_isSeparated
 that quotient stack. -/
 noncomputable def ofEquivalenceOver (𝒳 : AlgebraicStacks.{u, w} B S hS)
     (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y.obj Y.property)
-    (e : BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) :
+    (e : CategoryTheory.BasedCategory.EquivalenceOver f.hom.hom (quotientStackToBase G)) :
     QuotientStackModel.{u, w} Y G where
   stack := 𝒳
   structureMorphism := f
   equivOver :=
     { equiv := e.equiv.symm
-      compIso := BasedCategory.isoWhiskerLeft e.equiv.inverse e.compIso.symm ≪≫
-        BasedCategory.isoWhiskerRight e.equiv.counitIso (quotientStackToBase G) }
+      compIso := CategoryTheory.BasedCategory.isoWhiskerLeft e.equiv.inverse e.compIso.symm ≪≫
+        CategoryTheory.BasedCategory.isoWhiskerRight e.equiv.counitIso (quotientStackToBase G) }
 
 end QuotientStackModel
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

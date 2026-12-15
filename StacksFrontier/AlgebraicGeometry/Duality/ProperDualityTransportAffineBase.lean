@@ -160,35 +160,35 @@ small `AlgebraicGeometry.derivedTilde_isEquivalence`. -/
 def standardTildeEquivalence :
     DerivedCategory (ModuleCat.{u} A) ≌
       quasiCoherentDerivedCategory (Spec (CommRingCat.of A)) :=
-  @Functor.asEquivalence _ _ _ _ (derivedTilde (CommRingCat.of A))
-    (StandardModel.derivedTilde_isEquivalence (CommRingCat.of A))
+  @Functor.asEquivalence _ _ _ _ (AlgebraicGeometry.derivedTilde (CommRingCat.of A))
+    (AlgebraicGeometry.StandardModel.derivedTilde_isEquivalence (CommRingCat.of A))
 
 /-- The inverse of derived sheafification is `RΓ(Spec A, -)` on `D_QCoh(𝒪_{Spec A})`: both are
 right adjoint to derived sheafification, which at the standard model is
 `AlgebraicGeometry.StandardModel.derivedTildeQuasicoherentAdjunction`. -/
 def standardTildeEquivalenceInverseIso :
     (standardTildeEquivalence A).inverse ≅
-      derivedGlobalSectionsQuasicoherent (CommRingCat.of A) :=
+      AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A) :=
   (standardTildeEquivalence A).toAdjunction.rightAdjointUniq
-    (StandardModel.derivedTildeQuasicoherentAdjunction (CommRingCat.of A))
+    (AlgebraicGeometry.StandardModel.derivedTildeQuasicoherentAdjunction (CommRingCat.of A))
 
 /-- **The unit of [Stacks, Tag 06Z0] at the standard model.** For `M` in `D(A)` the canonical
 comparison `M ⟶ RΓ(Spec A, M̃)` is an isomorphism: it is the unit of the equivalence
 `standardTildeEquivalence`, with the inverse functor named by
 `standardTildeEquivalenceInverseIso`. -/
 def standardTildeGlobalSectionsUnitIso (M : DerivedCategory (ModuleCat.{u} A)) :
-    M ≅ (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
-      ((derivedTilde (CommRingCat.of A)).obj M) :=
+    M ≅ (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
+      ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj M) :=
   (standardTildeEquivalence A).unitIso.app M ≪≫
-    (standardTildeEquivalenceInverseIso A).app ((derivedTilde (CommRingCat.of A)).obj M)
+    (standardTildeEquivalenceInverseIso A).app ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj M)
 
 /-- **The counit of [Stacks, Tag 06Z0] at the standard model.** For `E` in `D_QCoh(𝒪_{Spec A})`
 the canonical comparison `RΓ(Spec A, E)~ ⟶ E` is an isomorphism. -/
 def standardTildeGlobalSectionsCounitIso
     (E : quasiCoherentDerivedCategory (Spec (CommRingCat.of A))) :
-    (derivedTilde (CommRingCat.of A)).obj
-        ((derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj E) ≅ E :=
-  (derivedTilde (CommRingCat.of A)).mapIso
+    (AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj E) ≅ E :=
+  (AlgebraicGeometry.derivedTilde (CommRingCat.of A)).mapIso
       ((standardTildeEquivalenceInverseIso A).app E).symm ≪≫
     (standardTildeEquivalence A).counitIso.app E
 
@@ -221,10 +221,10 @@ the underlying object of `(quasiCoherentDerivedPushforward f hpush).obj F` is
 `RΓ(Spec A, -)` composed with the inclusion. This is the standard-model counterpart of
 `AlgebraicGeometry.DualizingDivisor.lerayIso`. -/
 def standardLerayIso (F : quasiCoherentDerivedCategory X) :
-    (derivedGlobalSectionsOver f).obj F.obj ≅
-      (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
+    (AlgebraicGeometry.derivedGlobalSectionsOver f).obj F.obj ≅
+      (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj
         ((quasiCoherentDerivedPushforward f hpush).obj F) :=
-  (derivedGlobalSectionsOverPushforwardIso f).app F.obj
+  (AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso f).app F.obj
 
 /-- **`(RΓ(X, F))~ ≅ Rf_*F` for `F` in `D_QCoh(𝒪_X)`.** Derived sheafification of the `A`-linear
 derived global sections of `F` is the restricted derived direct image of `F`.
@@ -234,9 +234,9 @@ Leray (`standardLerayIso`) rewrites `RΓ(X, F)` as `RΓ(Spec A, Rf_*F)`, and the
 the counit is invertible precisely because `Rf_*F` has quasi-coherent cohomology, which is the
 hypothesis `hpush`. -/
 def derivedTildeDerivedGlobalSectionsPushforwardIso (F : quasiCoherentDerivedCategory X) :
-    (derivedTilde (CommRingCat.of A)).obj ((derivedGlobalSectionsOver f).obj F.obj) ≅
+    (AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj F.obj) ≅
       (quasiCoherentDerivedPushforward f hpush).obj F :=
-  (derivedTilde (CommRingCat.of A)).mapIso (standardLerayIso f hpush F) ≪≫
+  (AlgebraicGeometry.derivedTilde (CommRingCat.of A)).mapIso (standardLerayIso f hpush F) ≪≫
     standardTildeGlobalSectionsCounitIso A _
 
 end Leray
@@ -247,7 +247,7 @@ section Transport
 
 variable {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
   (f : X ⟶ Spec (CommRingCat.of A)) [IsProper f] [CompactSpace X] [QuasiSeparatedSpace X]
-  [IsNoetherian X]
+  [AlgebraicGeometry.IsNoetherian X]
 
 omit [IsNoetherianRing A] [IsProper f] [AlgebraicGeometry.IsNoetherian X] in
 /-- **`f^×(ω̃_A^•)` is the relative dualizing complex of [Stacks, Tag 0AWI].** The value of
@@ -298,29 +298,29 @@ from `AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`.
 statement with those three discharged. -/
 def dualizingDerivedHomDerivedGlobalSectionsRelativeDualizingIso
     (ωA : DerivedCategory (ModuleCat.{u} A))
-    (hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent)
-      ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj)
+    (hbm : DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N))
+      ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj)
     (hbb : DerivedCategoryB.IsBoundedBelow
-      ((derivedTilde (CommRingCat.of A)).obj ωA).obj)
-    (hK : IsDualizingComplex ((derivedTilde (CommRingCat.of A)).obj ωA).obj)
+      ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj)
+    (hK : IsDualizingComplex ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj)
     (hpc : StacksDraft.PseudoCoherence.IsPseudoCoherent
-      ((derivedGlobalSectionsOver f).obj
-        ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj))
+      ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+        ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj))
     (hplus : (DerivedCategory.TStructure.t).plus ωA) :
     letI := derivedMonoidalStructure X.sheaf
     (Dualizing.dualizingDerivedHomFunctor.{u, u} A ωA).obj
-        (op ((derivedGlobalSectionsOver f).obj
-          ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj)) ≅
-      (derivedGlobalSectionsOver f).obj
+        (op ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+          ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj)) ≅
+      (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
         (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf))) := by
   letI := derivedMonoidalStructure X.sheaf
-  haveI : IsNoetherian (Spec (CommRingCat.of A)) := isNoetherian_Spec.mpr ‹_›
+  haveI : AlgebraicGeometry.IsNoetherian (Spec (CommRingCat.of A)) := isNoetherian_Spec.mpr ‹_›
   -- `ω_X^• = f^×(ω̃_A^•)` and `RΓ(X, ω_X^•)`.
-  have eG : ((derivedTilde (CommRingCat.of A)).obj
-        ((derivedGlobalSectionsOver f).obj
-          ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj)).obj ≅
+  have eG : ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+          ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj)).obj ≅
       (derivedPushforward f).obj
-        ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj :=
+        ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj :=
     (ObjectProperty.ι (DerivedCategoryB.derivedCategoryB
         (A := (Spec (CommRingCat.of A)).Modules)
         (SheafOfModules.isQuasicoherent (Spec (CommRingCat.of A)).ringCatSheaf))).mapIso
@@ -331,18 +331,18 @@ def dualizingDerivedHomDerivedGlobalSectionsRelativeDualizingIso
   refine (StacksDraft.DerivedHom.derivedHomAdjunctionHomObjCompare A _ ωA).symm ≪≫
     standardTildeGlobalSectionsUnitIso A _ ≪≫ ?_
   -- [Stacks, Tag 0A6H] (3)(a): the sheafified derived Hom is a derived internal Hom.
-  refine (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
-      (affinePseudoCoherentDerivedSheafHomIso (CommRingCat.of A) _ ωA hpc hplus).symm ≪≫ ?_
+  refine (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
+      (AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso (CommRingCat.of A) _ ωA hpc hplus).symm ≪≫ ?_
   -- `(RΓ(X, ω_X^•))~ ≅ Rf_*ω_X^•`, in the contravariant slot.
-  refine (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
+  refine (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
       (((derivedSheafHom (Spec (CommRingCat.of A)).sheaf).mapIso eG.symm.op).app
-        ((derivedTilde (CommRingCat.of A)).obj ωA).obj) ≪≫ ?_
+        ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj) ≪≫ ?_
   -- [Stacks, Tag 0GEW] with [Stacks, Tag 08DI]: the internal Hom is `Rf_*𝒪_X`.
-  refine (derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
+  refine (AlgebraicGeometry.derivedGlobalSectionsOver (𝟙 (Spec (CommRingCat.of A)))).mapIso
       (derivedPushforwardUnitIsoSheafHomPushforwardOfIsDualizingComplex f
-        ((derivedTilde (CommRingCat.of A)).obj ωA) hbm hbb hK).symm ≪≫ ?_
+        ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA) hbm hbb hK).symm ≪≫ ?_
   -- Leray again, on the structure sheaf.
-  exact ((derivedGlobalSectionsOverPushforwardIso f).app
+  exact ((AlgebraicGeometry.derivedGlobalSectionsOverPushforwardIso f).app
     (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)))).symm
 
 omit [CompactSpace X] [QuasiSeparatedSpace X] [AlgebraicGeometry.IsNoetherian X] in
@@ -355,25 +355,25 @@ theorem nonempty_dualizingDerivedHomDerivedGlobalSectionsRelativeDualizing_iso
     letI : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
     letI : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-    letI : IsNoetherian X := ⟨⟩
+    letI : AlgebraicGeometry.IsNoetherian X := ⟨⟩
     letI := derivedMonoidalStructure X.sheaf
-    DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => N.IsCoherent)
-        ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj →
-      DerivedCategoryB.IsBoundedBelow ((derivedTilde (CommRingCat.of A)).obj ωA).obj →
-      IsDualizingComplex ((derivedTilde (CommRingCat.of A)).obj ωA).obj →
+    DerivedCategoryB.derivedCategoryBMinus (fun N : X.Modules => (Root.SheafOfModules.IsCoherent N))
+        ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj →
+      DerivedCategoryB.IsBoundedBelow ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj →
+      IsDualizingComplex ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA).obj →
       StacksDraft.PseudoCoherence.IsPseudoCoherent
-        ((derivedGlobalSectionsOver f).obj
-          ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj) →
+        ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+          ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj) →
       (DerivedCategory.TStructure.t).plus ωA →
       Nonempty ((Dualizing.dualizingDerivedHomFunctor.{u, u} A ωA).obj
-          (op ((derivedGlobalSectionsOver f).obj
-            ((properRightAdjoint f).obj ((derivedTilde (CommRingCat.of A)).obj ωA)).obj)) ≅
-        (derivedGlobalSectionsOver f).obj
+          (op ((AlgebraicGeometry.derivedGlobalSectionsOver f).obj
+            ((properRightAdjoint f).obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj ωA)).obj)) ≅
+        (AlgebraicGeometry.derivedGlobalSectionsOver f).obj
           (𝟙_ (DerivedCategory (StructureSheafModules X.sheaf)))) := by
   let : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
   let : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
-  let : IsNoetherian X := ⟨⟩
+  let : AlgebraicGeometry.IsNoetherian X := ⟨⟩
   intro hbm hbb hK hpc hplus
   exact ⟨dualizingDerivedHomDerivedGlobalSectionsRelativeDualizingIso f ωA hbm hbb hK hpc hplus⟩
 

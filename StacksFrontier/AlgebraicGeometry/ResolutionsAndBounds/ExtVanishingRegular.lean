@@ -58,16 +58,18 @@ vanishing it implies.
 * [Stacks Project, Tag 02UZ](https://stacks.math.columbia.edu/tag/02UZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite Abelian
 open Stacks.SheafHomInjective Stacks.SupportedVanishing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The underlying abelian sheaf of a module vanishing near `x` has zero stalk at `x`. -/
 theorem isZero_stalk_toSheaf_of_vanishesOn
@@ -102,17 +104,17 @@ theorem isZero_of_isZero_stalk (E : Sheaf (Opens.grothendieckTopology X) AddComm
 Noetherian scheme of dimension `d`, for `F` coherent, `G` arbitrary with injective resolution
 `I^•`, and for every `q` and `k` with `d < k + q`, the sheaf `𝓔xt^q(F, G)` has
 `H^k(X, 𝓔xt^q(F, G)) = 0`. -/
-theorem subsingleton_ext_homology_cx_of_isRegular [IsNoetherian X] (hX : IsRegular X) (d : ℕ)
+theorem subsingleton_ext_homology_cx_of_isRegular [AlgebraicGeometry.IsNoetherian X] (hX : IsRegular X) (d : ℕ)
     (hd : topologicalKrullDim X = d)
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))
-    (hF : SheafOfModules.IsCoherent F) (Res : InjectiveResolution G)
+    (hF : Root.SheafOfModules.IsCoherent F) (Res : InjectiveResolution G)
     [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
     (q k : ℕ) (hqk : d < k + q) :
     Subsingleton (Ext.{u} (constZ X.toTopCat)
       ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)).obj
         ((cx X.sheaf F Res.cocomplex).homology q)) k) := by
   have hreg := ((isRegular_tfae X).out 1 2).1 hX
-  have : IsLocallyNoetherian X := hreg.1
+  have : AlgebraicGeometry.IsLocallyNoetherian X := hreg.1
   have hdy : ∀ y : X, ∃ n : ℕ, n ≤ d ∧ ringKrullDim (X.presheaf.stalk y) = n := by
     intro y
     have h₁ := coheight_le_topologicalKrullDim y
@@ -120,7 +122,7 @@ theorem subsingleton_ext_homology_cx_of_isRegular [IsNoetherian X] (hX : IsRegul
     have h₂ : Order.coheight y ≤ (d : ℕ∞) := by exact_mod_cast h₁
     obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 (ne_top_of_le_ne_top (ENat.natCast_ne_top d) h₂)
     refine ⟨n, by exact_mod_cast hn ▸ h₂, ?_⟩
-    rw [ringKrullDim_stalk_eq_coheight, ← hn]
+    rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight, ← hn]
     rfl
   choose dy hdy_le hdy_eq using hdy
   have : Stacks.SheafOfModules.IsCoherent F :=
@@ -166,10 +168,10 @@ theorem sectionOf_zero {A I : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.r
 
 /-- **Ext vanishing above the dimension.** On a regular Noetherian scheme of dimension `d`,
 `Ext^{m+1}(F, G) = 0` for `F` coherent, `G` arbitrary and `d < m + 1`. -/
-theorem subsingleton_ext_of_isRegular [IsNoetherian X] (hX : IsRegular X) (d : ℕ)
+theorem subsingleton_ext_of_isRegular [AlgebraicGeometry.IsNoetherian X] (hX : IsRegular X) (d : ℕ)
     (hd : topologicalKrullDim X = d)
     (F G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))
-    (hF : SheafOfModules.IsCoherent F)
+    (hF : Root.SheafOfModules.IsCoherent F)
     [HasExt.{u} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))]
     (m : ℕ) (hm : d < m + 1) :
     Subsingleton (Ext.{u} F G (m + 1)) := by
@@ -220,9 +222,9 @@ attribute [local instance] HasDerivedCategory.standard
 `Ext^n_X(F, G) = 0` for every `n > d`. -/
 @[stacks 0FZ3 "part (1): on a regular Noetherian scheme of dimension d, Ext^n(F, G) = 0 for \
 n > d, F coherent (G arbitrary)"]
-theorem subsingleton_zExt_of_isRegular (X : Scheme.{u}) [IsNoetherian X] (hX : IsRegular X)
+theorem subsingleton_zExt_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (hX : IsRegular X)
     (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞)) (F G : X.Modules)
-    (hF : F.IsCoherent) (n : ℤ) (hn : (d : ℤ) < n) : Subsingleton (Abelian.zExt F G n) := by
+    (hF : (Root.SheafOfModules.IsCoherent F)) (n : ℤ) (hn : (d : ℤ) < n) : Subsingleton (CategoryTheory.Abelian.zExt F G n) := by
   obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = ((m + 1 : ℕ) : ℤ) := ⟨(n - 1).toNat, by omega⟩
   let : HasExt.{u} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf)) :=
     IsGrothendieckAbelian.hasExt _
@@ -235,13 +237,13 @@ theorem subsingleton_zExt_of_isRegular (X : Scheme.{u}) [IsNoetherian X] (hX : I
 `H^i(K) = 0` for `i < a + d` and `H^i(L) = 0` for `i ≥ a`, then `Hom_X(K, L) = 0`. -/
 @[stacks 0FZ3 "part (2): on a regular Noetherian scheme of dimension d, Hom(K, L) = 0 for \
 K, L in D^b_Coh with H^i(K) = 0 for i < a + d and H^i(L) = 0 for i >= a"]
-theorem subsingleton_hom_of_homology_separated_of_isRegular (X : Scheme.{u}) [IsNoetherian X]
+theorem subsingleton_hom_of_homology_separated_of_isRegular (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (hX : IsRegular X) (d : ℕ) (hd : topologicalKrullDim X = (d : WithBot ℕ∞))
     (K L : DerivedCategory X.Modules) (a : ℤ)
     (hKb : DerivedCategory.TStructure.t.bounded K)
     (hLb : DerivedCategory.TStructure.t.bounded L)
-    (hKcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hKcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)))
+    (hLcoh : ∀ i : ℤ, (Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (hK : ∀ i : ℤ, i < a + d → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K))
     (hL : ∀ i : ℤ, a ≤ i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj L)) :
     Subsingleton (K ⟶ L) :=
@@ -252,7 +254,7 @@ theorem subsingleton_hom_of_homology_separated_of_isRegular (X : Scheme.{u}) [Is
 /-- [Stacks, Tag 0FZ3] part (2) for every Noetherian scheme and every dimension, in the form of
 `AlgebraicGeometry.SeparatedCohomologyHomVanishing`. -/
 theorem forall_separatedCohomologyHomVanishing :
-    ∀ (W : Scheme.{u}) [IsNoetherian W] (e : ℕ), SeparatedCohomologyHomVanishing W e :=
+    ∀ (W : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian W] (e : ℕ), SeparatedCohomologyHomVanishing W e :=
   fun W _ e hW hd K L hKb hLb hKcoh hLcoh a hK hL =>
     subsingleton_hom_of_homology_separated_of_isRegular W hW e hd K L a hKb hLb hKcoh hLcoh hK hL
 
@@ -261,3 +263,4 @@ end Regular
 end AlgebraicGeometry
 
 end
+end Stacks

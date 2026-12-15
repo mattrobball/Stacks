@@ -47,15 +47,17 @@ bundled form.
 * [Stacks Project, Tag 02YU](https://stacks.math.columbia.edu/tag/02YU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The comparison of the Yoneda image of a closed immersion of the site with its range is an
 isomorphism**, that image being a monomorphism. -/
@@ -140,3 +142,4 @@ theorem rangeSpaceIso_hom_comp_subspaceInclusion {R V : BigFppfOver B S hS} (j :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

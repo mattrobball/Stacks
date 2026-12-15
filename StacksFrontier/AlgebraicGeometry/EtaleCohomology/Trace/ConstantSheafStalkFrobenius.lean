@@ -53,25 +53,25 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C}
 
 /-- A morphism of points commutes with the identifications of the fibres of a constant presheaf
 with its value. -/
-theorem pointHom_presheafFiber_app_const_comp {Φ₁ Φ₂ : J.Point.{w}} (f : Φ₁ ⟶ Φ₂) (A : D) :
-    f.presheafFiber.app ((Functor.const Cᵒᵖ).obj A) ≫ (constantPresheafFiberIso Φ₁ A).hom =
-      (constantPresheafFiberIso Φ₂ A).hom := by
+theorem _root_.Stacks.CategoryTheory.Sites.pointHom_presheafFiber_app_const_comp {Φ₁ Φ₂ : J.Point.{w}} (f : Φ₁ ⟶ Φ₂) (A : D) :
+    f.presheafFiber.app ((Functor.const Cᵒᵖ).obj A) ≫ (Stacks.CategoryTheory.Sites.constantPresheafFiberIso Φ₁ A).hom =
+      (Stacks.CategoryTheory.Sites.constantPresheafFiberIso Φ₂ A).hom := by
   refine Φ₂.presheafFiber_hom_ext fun X x => ?_
   have h : Φ₂.toPresheafFiber X x ((Functor.const Cᵒᵖ).obj A) ≫
       f.presheafFiber.app ((Functor.const Cᵒᵖ).obj A) =
         Φ₁.toPresheafFiber X (f.hom.app X x) ((Functor.const Cᵒᵖ).obj A) := by
     simp
-  rw [← Category.assoc, h, constantPresheafFiberIso_ι, constantPresheafFiberIso_ι]
+  rw [← Category.assoc, h, Stacks.CategoryTheory.Sites.constantPresheafFiberIso_ι, Stacks.CategoryTheory.Sites.constantPresheafFiberIso_ι]
 
 variable [hP : HasProducts.{w} D] [hS : HasWeakSheafify J D]
 
 /-- **An endomorphism of a point acts as the identity on the fibre of a constant sheaf.** On the
 constant presheaf it is the identity by `pointHom_presheafFiber_app_const_comp`. The
 sheafification map is an isomorphism on fibres, and the action commutes with it. -/
-theorem pointHom_sheafFiber_app_constantSheaf {Φ : J.Point.{w}} (f : Φ ⟶ Φ) (A : D) :
+theorem _root_.Stacks.CategoryTheory.Sites.pointHom_sheafFiber_app_constantSheaf {Φ : J.Point.{w}} (f : Φ ⟶ Φ) (A : D) :
     f.sheafFiber.app ((constantSheaf J D).obj A) = 𝟙 _ := by
   have h1 : f.presheafFiber.app ((Functor.const Cᵒᵖ).obj A) = 𝟙 _ := by
-    rw [← cancel_mono (constantPresheafFiberIso Φ A).hom, pointHom_presheafFiber_app_const_comp,
+    rw [← cancel_mono (Stacks.CategoryTheory.Sites.constantPresheafFiberIso Φ A).hom, Stacks.CategoryTheory.Sites.pointHom_presheafFiber_app_const_comp,
       Category.id_comp]
   have hnat := f.presheafFiber.naturality (toSheafify J ((Functor.const Cᵒᵖ).obj A))
   rw [h1, Category.id_comp] at hnat
@@ -87,14 +87,14 @@ namespace CategoryTheory.FilteredDerived
 attribute [local instance] HasDerivedCategory.standard
 
 /-- A module placed in degree zero has trivial components away from degree zero. -/
-private theorem subsingleton_single_obj_X (R : Type u₁) [Ring R] (A : ModuleCat.{v₁} R) {i : ℤ}
+private theorem _root_.Stacks.CategoryTheory.FilteredDerived.subsingleton_single_obj_X (R : Type u₁) [Ring R] (A : ModuleCat.{v₁} R) {i : ℤ}
     (hi : i ≠ 0) :
     Subsingleton (((HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).obj A).X
       i) :=
   ModuleCat.subsingleton_of_isZero (HomologicalComplex.isZero_single_obj_X _ _ _ _ hi)
 
 /-- A finite projective module placed in degree zero has finite projective components. -/
-private theorem projective_finite_single_obj_X (R : Type u₁) [Ring R] (A : ModuleCat.{v₁} R)
+private theorem _root_.Stacks.CategoryTheory.FilteredDerived.projective_finite_single_obj_X (R : Type u₁) [Ring R] (A : ModuleCat.{v₁} R)
     [Module.Finite R A] [Module.Projective R A] (i : ℤ) :
     Module.Projective R (((HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).obj
       A).X i) ∧
@@ -104,27 +104,27 @@ private theorem projective_finite_single_obj_X (R : Type u₁) [Ring R] (A : Mod
   · subst hi
     let e₀ := (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 A).toLinearEquiv
     exact ⟨Module.Projective.of_equiv e₀.symm, Module.Finite.equiv e₀.symm⟩
-  · have := subsingleton_single_obj_X R A hi
+  · have := Stacks.CategoryTheory.FilteredDerived.subsingleton_single_obj_X R A hi
     exact ⟨inferInstance, inferInstance⟩
 
 /-- **The trace of an endomorphism of a module placed in degree zero** is its trace as an
 endomorphism of the finite projective module. -/
-theorem perfectDerivedTrace_single_map (R : Type u₁) [Ring R] (A : ModuleCat.{v₁} R)
+theorem _root_.Stacks.CategoryTheory.FilteredDerived.perfectDerivedTrace_single_map (R : Type u₁) [Ring R] (A : ModuleCat.{v₁} R)
     [Module.Finite R A] [Module.Projective R A] (f : A ⟶ A)
-    (hS : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
+    (hS : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
       ((HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).obj A))) :
-    perfectDerivedTrace R ⟨_, hS⟩ (DerivedCategory.Q.map
+    Stacks.CategoryTheory.FilteredDerived.perfectDerivedTrace R ⟨_, hS⟩ (DerivedCategory.Q.map
         ((HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).map f)) =
       Stacks.Trace.projectiveModuleTrace R A f.hom := by
   classical
   set P := (HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).obj A
   let e₀ : P.X 0 ≃ₗ[R] A :=
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 A).toLinearEquiv
-  have hP : finiteProjectiveComplex R P :=
-    ⟨⟨⟨0, inferInstance⟩, ⟨0, inferInstance⟩⟩, projective_finite_single_obj_X R A⟩
-  rw [perfectDerivedTrace_eq_alternatingTrace R ⟨_, hS⟩ _ P hP (Iso.refl _)
+  have hP : Stacks.CategoryTheory.FilteredDerived.finiteProjectiveComplex R P :=
+    ⟨⟨⟨0, inferInstance⟩, ⟨0, inferInstance⟩⟩, Stacks.CategoryTheory.FilteredDerived.projective_finite_single_obj_X R A⟩
+  rw [Stacks.CategoryTheory.FilteredDerived.perfectDerivedTrace_eq_alternatingTrace R ⟨_, hS⟩ _ P hP (Iso.refl _)
     ((HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).map f) (by simp),
-    alternatingTrace, finsum_eq_single _ (0 : ℤ) fun i hi => ?_]
+    Stacks.CategoryTheory.FilteredDerived.alternatingTrace, finsum_eq_single _ (0 : ℤ) fun i hi => ?_]
   · have := (hP.2 0).1
     have := (hP.2 0).2
     have hf : ((HomologicalComplex.single (ModuleCat.{v₁} R) (ComplexShape.up ℤ) 0).map f).f 0 =
@@ -133,17 +133,17 @@ theorem perfectDerivedTrace_single_map (R : Type u₁) [Ring R] (A : ModuleCat.{
       rfl
     simp only [ite_eq_left (even_iff_two_dvd.mpr (dvd_zero 2) : Even (0 : ℤ)), hf,
       ModuleCat.hom_ofHom]
-    simpa only [LinearEquiv.symm_symm] using projectiveModuleTrace_conj R e₀.symm f.hom
-  · have := subsingleton_single_obj_X R A hi
+    simpa only [LinearEquiv.symm_symm] using Stacks.CategoryTheory.FilteredDerived.projectiveModuleTrace_conj R e₀.symm f.hom
+  · have := Stacks.CategoryTheory.FilteredDerived.subsingleton_single_obj_X R A hi
     have := (hP.2 i).1
     have := (hP.2 i).2
-    simp only [projectiveModuleTrace_eq_zero_of_subsingleton, neg_zero, ite_self]
+    simp only [Stacks.CategoryTheory.FilteredDerived.projectiveModuleTrace_eq_zero_of_subsingleton, neg_zero, ite_self]
 
 end CategoryTheory.FilteredDerived
 
 namespace Stacks.EtaleCohomology
 
-open CategoryTheory.FilteredDerived
+open _root_.CategoryTheory.FilteredDerived
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -227,13 +227,13 @@ theorem perfectDerivedTrace_rationalPointStalkFrobenius_constant (hcard : Fintyp
       kbar x
       ((constantSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)).mapCochainComplexPlus.obj
         N)))) :
-    perfectDerivedTrace Λ ⟨_, hS⟩ (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, r} Λ kbar
+    CategoryTheory.FilteredDerived.perfectDerivedTrace Λ ⟨_, hS⟩ (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, r} Λ kbar
         p q hcard x
         ((constantSheaf X.smallEtaleTopology
           (ModuleCat.{max (u + 1) r} Λ)).mapCochainComplexPlus.obj N))) =
-      perfectDerivedTrace Λ ⟨_, hN⟩ (𝟙 _) := by
+      CategoryTheory.FilteredDerived.perfectDerivedTrace Λ ⟨_, hN⟩ (𝟙 _) := by
   rw [rationalPointStalkFrobenius_constant, CategoryTheory.Functor.map_id]
-  exact perfectDerivedTrace_congr Λ _ _
+  exact CategoryTheory.FilteredDerived.perfectDerivedTrace_congr Λ _ _
     (DerivedCategory.Q.mapIso (rationalPointStalkComplexConstantIso Λ kbar x N)) _ _ (by simp)
 
 /-- The module `Λ`, in the module universe of sheaves of `Λ`-modules on a small étale site, placed
@@ -252,15 +252,15 @@ theorem isPerfect_constantCoefficientComplex :
     inferInstanceAs (CochainComplex.IsStrictlyLE ((HomologicalComplex.single
       (ModuleCat.{max (u + 1) r} Λ) (ComplexShape.up ℤ) 0).obj
         (ModuleCat.of Λ (ULift.{u + 1} Λ))) 0),
-    fun i => (projective_finite_single_obj_X Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) i).2,
-    fun i => (projective_finite_single_obj_X Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) i).1,
+    fun i => (CategoryTheory.FilteredDerived.projective_finite_single_obj_X Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) i).2,
+    fun i => (CategoryTheory.FilteredDerived.projective_finite_single_obj_X Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) i).1,
     ⟨Iso.refl _⟩⟩
 
 /-- **The trace of the identity of `Λ` placed in degree zero is `1`.** -/
 theorem perfectDerivedTrace_id_constantCoefficientComplex
     (hN : StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj (constantCoefficientComplex.{u, r} Λ).obj)) :
-    perfectDerivedTrace Λ ⟨_, hN⟩ (𝟙 _) = additiveCommutatorQuotientMk Λ 1 := by
+    CategoryTheory.FilteredDerived.perfectDerivedTrace Λ ⟨_, hN⟩ (𝟙 _) = CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk Λ 1 := by
   let eU : ULift.{u + 1} Λ ≃ₗ[Λ] Λ := ULift.moduleEquiv
   have : Module.Finite Λ (ULift.{u + 1} Λ) := Module.Finite.equiv eU.symm
   have : Module.Projective Λ (ULift.{u + 1} Λ) := Module.Projective.of_equiv eU.symm
@@ -270,13 +270,13 @@ theorem perfectDerivedTrace_id_constantCoefficientComplex
     simp only [CategoryTheory.Functor.map_id]
     rfl
   rw [h1]
-  refine (perfectDerivedTrace_single_map Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) (𝟙 _) hN).trans ?_
+  refine (CategoryTheory.FilteredDerived.perfectDerivedTrace_single_map Λ (ModuleCat.of Λ (ULift.{u + 1} Λ)) (𝟙 _) hN).trans ?_
   classical
   let pr : (Fin 1 → Λ) →ₗ[Λ] ULift.{u + 1} Λ := eU.symm.toLinearMap.comp (LinearMap.proj 0)
   let ι : ULift.{u + 1} Λ →ₗ[Λ] (Fin 1 → Λ) := LinearMap.pi fun _ => eU.toLinearMap
-  rw [ModuleCat.hom_id, projectiveModuleTrace_eq_of_split Λ _ _ pr ι
-    (LinearMap.ext fun x => by simp [pr, ι]), freeModuleTrace_apply, Fin.sum_univ_one]
-  simp [pr, ι, standardBasisVector]
+  rw [ModuleCat.hom_id, CategoryTheory.FilteredDerived.projectiveModuleTrace_eq_of_split Λ _ _ pr ι
+    (LinearMap.ext fun x => by simp [pr, ι]), CategoryTheory.FilteredDerived.freeModuleTrace_apply, Fin.sum_univ_one]
+  simp [pr, ι, CategoryTheory.FilteredDerived.standardBasisVector]
 
 end Constant
 
@@ -294,11 +294,11 @@ theorem perfectDerivedTrace_rationalPointStalkFrobenius_constantModuleSheaf
       kbar x ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
         (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{r, u, u + 1} Λ
           X.smallEtaleTopology))))) :
-    perfectDerivedTrace Λ ⟨_, hS⟩ (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, r} Λ kbar
+    CategoryTheory.FilteredDerived.perfectDerivedTrace Λ ⟨_, hS⟩ (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, r} Λ kbar
         p q hcard x ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj
           (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{r, u, u + 1} Λ
             X.smallEtaleTopology)))) =
-      additiveCommutatorQuotientMk Λ 1 := by
+      CategoryTheory.FilteredDerived.additiveCommutatorQuotientMk Λ 1 := by
   let F := constantSheaf X.smallEtaleTopology (ModuleCat.{max (u + 1) r} Λ)
   let E := (HomologicalComplex.singleMapHomologicalComplex F (ComplexShape.up ℤ) 0).app
     (ModuleCat.of Λ (ULift.{u + 1} Λ))

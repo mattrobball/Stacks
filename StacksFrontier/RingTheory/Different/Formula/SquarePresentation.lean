@@ -35,11 +35,13 @@ so the empty presentation is covered.
 * [Stacks Project, Tag 0BWD](https://stacks.math.columbia.edu/tag/0BWD)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v
 
 namespace Algebra.Presentation
+open scoped _root_.Algebra _root_.Algebra.Presentation
 
 /-- A presentation `B = A[x_i, i ∈ ι]/(f_j, j ∈ σ)` of a quasi-finite algebra with as many
 relations as variables is a relative global complete intersection presentation (Definition
@@ -48,7 +50,7 @@ so its Krull dimension is `0 = #ι - #σ`. -/
 theorem isRelativeGlobalCompleteIntersection_of_card_eq {A : Type u} {B : Type v} [CommRing A]
     [CommRing B] [Algebra A B] [Algebra.QuasiFinite A B] {ι σ : Type*} [Finite ι] [Finite σ]
     (P : Algebra.Presentation A B ι σ) (hcard : Nat.card σ = Nat.card ι) :
-    P.IsRelativeGlobalCompleteIntersection :=
+    (IsRelativeGlobalCompleteIntersection P) :=
   ⟨fun p _ _ => by
     have : IsArtinianRing (p.Fiber B) := inferInstance
     rw [ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance]
@@ -63,6 +65,7 @@ theorem Algebra.IsRelativeGlobalCompleteIntersection.of_card_eq {A : Type u} {B 
     [Finite σ] (P : Algebra.Presentation A B ι σ) (hcard : Nat.card σ = Nat.card ι) :
     Algebra.IsRelativeGlobalCompleteIntersection A B :=
   Algebra.IsRelativeGlobalCompleteIntersection.of_presentation P
-    (hP := P.isRelativeGlobalCompleteIntersection_of_card_eq hcard)
+    (hP := (Presentation.isRelativeGlobalCompleteIntersection_of_card_eq P hcard))
 
 end
+end Stacks

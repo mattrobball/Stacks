@@ -50,6 +50,7 @@ the proofs of Stacks 0B8E and Stacks 0B8G rather than as a numbered result.
 * [Stacks Project, Tag 0B8G](https://stacks.math.columbia.edu/tag/0B8G)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -59,6 +60,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being a filtered colimit of finite products of copies of `k` only depends on the
 isomorphism class of the `k`-algebra. -/
@@ -197,3 +199,4 @@ theorem isFilteredColimitOfFiniteProducts_tensorProduct_of_isSeparable
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -26,16 +26,18 @@ absorbed into the charts, never into the morphism of schemes `P` is tested on.
 * [Stacks Project, Tag 03MJ](https://stacks.math.columbia.edu/tag/03MJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (P : MorphismProperty Scheme.{u})
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
 
 /-- **The every-étale-chart condition of Stacks 03MJ is the same for isomorphic arrows.** If
 `eF.hom ≫ g' = g ≫ eG.hom` for isomorphisms `eF : F ≅ F'` and `eG : G ≅ G'` of presheaves on the
@@ -66,3 +68,4 @@ theorem holdsOnEveryEtaleChart_hom_iff_of_comm_iso {F G F' G' : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

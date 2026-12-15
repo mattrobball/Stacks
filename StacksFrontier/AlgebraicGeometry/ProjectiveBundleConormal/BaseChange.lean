@@ -130,7 +130,7 @@ clause, not the clause. The label is on
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MonoidalCategory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.ProjectiveBundleSplitting
 open Stacks.SymGraded

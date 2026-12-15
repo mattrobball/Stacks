@@ -47,10 +47,11 @@ none is registered.
 * [Stacks Project, Tag 00XL](https://stacks.math.columbia.edu/tag/00XL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
-open CategoryTheory.Pseudofunctor Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Functor
+open _root_.CategoryTheory.Pseudofunctor Opposite
 
 namespace CategoryTheory
 
@@ -88,7 +89,7 @@ private theorem pushforwardCocontinuousIso_hom_app (Y : Sheaf J A) :
 /-- The unit of the adjunction of Stacks 00XL is the unit of the right Kan extension along `u.op`
 followed by the Kan extension of the sheafification unit. -/
 theorem sheafAdjunctionPullbackCocontinuous_unit_app_hom (X : Sheaf K A) :
-    ((u.sheafAdjunctionPullbackCocontinuous A J K).unit.app X).hom =
+    (((sheafAdjunctionPullbackCocontinuous u A J K)).unit.app X).hom =
       (u.op.ranAdjunction A).unit.app X.obj ≫
         u.op.ran.map (toSheafify J (u.op ⋙ X.obj)) := by
   have hjunk : ∀ {P Q R : Dᵒᵖ ⥤ A} (a : P ⟶ Q) (b : Q ⟶ R) (j₁ j₂ : R ⟶ R),
@@ -107,12 +108,12 @@ theorem sheafAdjunctionPullbackCocontinuous_unit_app_hom (X : Sheaf K A) :
 /-- Transposing along the adjunction of Stacks 00XL is composing with the sheafification unit and
 transposing along the right Kan extension along `u.op`. -/
 theorem sheafAdjunctionPullbackCocontinuous_homEquiv_apply_hom
-    {X : Sheaf K A} {Y : Sheaf J A} (f : (u.sheafPullbackCocontinuous A J K).obj X ⟶ Y) :
-    ((u.sheafAdjunctionPullbackCocontinuous A J K).homEquiv X Y f).hom =
+    {X : Sheaf K A} {Y : Sheaf J A} (f : ((sheafPullbackCocontinuous u A J K)).obj X ⟶ Y) :
+    (((sheafAdjunctionPullbackCocontinuous u A J K)).homEquiv X Y f).hom =
       (u.op.ranAdjunction A).unit.app X.obj ≫
         u.op.ran.map (toSheafify J (u.op ⋙ X.obj)) ≫ u.op.ran.map f.hom := by
   refine Eq.trans (congrArg InducedCategory.Hom.hom
-    ((u.sheafAdjunctionPullbackCocontinuous A J K).homEquiv_unit X Y f)) ?_
+    (((sheafAdjunctionPullbackCocontinuous u A J K)).homEquiv_unit X Y f)) ?_
   refine Eq.trans (congrArg (fun k => k ≫ u.op.ran.map f.hom)
     (sheafAdjunctionPullbackCocontinuous_unit_app_hom u A J K X)) ?_
   exact Category.assoc _ _ _
@@ -122,7 +123,7 @@ is the inverse transpose along the right Kan extension along `u.op`. -/
 theorem toSheafify_comp_sheafAdjunctionPullbackCocontinuous_homEquiv_symm_hom
     {X : Sheaf K A} {Y : Sheaf J A} (r : X ⟶ (u.sheafPushforwardCocontinuous A J K).obj Y) :
     toSheafify J (u.op ⋙ X.obj) ≫
-        (((u.sheafAdjunctionPullbackCocontinuous A J K).homEquiv X Y).symm r).hom =
+        ((((sheafAdjunctionPullbackCocontinuous u A J K)).homEquiv X Y).symm r).hom =
       ((u.op.ranAdjunction A).homEquiv X.obj Y.obj).symm r.hom := by
   refine ((u.op.ranAdjunction A).homEquiv X.obj Y.obj).injective ?_
   refine Eq.trans ?_
@@ -132,13 +133,13 @@ theorem toSheafify_comp_sheafAdjunctionPullbackCocontinuous_homEquiv_symm_hom
     (u.op.ran.map_comp _ _)) ?_
   refine Eq.trans (sheafAdjunctionPullbackCocontinuous_homEquiv_apply_hom u A J K _).symm ?_
   exact congrArg InducedCategory.Hom.hom
-    (Equiv.apply_symm_apply ((u.sheafAdjunctionPullbackCocontinuous A J K).homEquiv X Y) r)
+    (Equiv.apply_symm_apply (((sheafAdjunctionPullbackCocontinuous u A J K)).homEquiv X Y) r)
 
 omit [u.IsCocontinuous J K] [∀ F : Cᵒᵖ ⥤ A, u.op.HasPointwiseRightKanExtension F] in
 /-- The sheafification unit followed by the pullback of a map of sheaves along a cocontinuous
 functor is the restriction of that map followed by the sheafification unit. -/
 theorem toSheafify_comp_sheafPullbackCocontinuous_map_hom {X Y : Sheaf K A} (h : X ⟶ Y) :
-    toSheafify J (u.op ⋙ X.obj) ≫ ((u.sheafPullbackCocontinuous A J K).map h).hom =
+    toSheafify J (u.op ⋙ X.obj) ≫ (((sheafPullbackCocontinuous u A J K)).map h).hom =
       Functor.whiskerLeft u.op h.hom ≫ toSheafify J (u.op ⋙ Y.obj) :=
   (toSheafify_naturality J (Functor.whiskerLeft u.op h.hom)).symm
 
@@ -207,7 +208,7 @@ theorem lanRestrictComparison_app_comp_whiskerLeft_toSheafify (i : I) (P : Cnᵒ
   exact congrArg (fun k => (vn.op.lanUnit.app P).app (op ((t i).obj V)) ≫ k)
     ((toSheafify L (vn.op.lan.obj P)).naturality ((σ i).app V).op)
 
-variable [HasCoproduct fun i => (t i).sheafPullbackCocontinuous A Jm Jn]
+variable [HasCoproduct fun i => (sheafPullbackCocontinuous (t i) A Jm Jn)]
   (hcofan : ∀ (P : Cnᵒᵖ ⥤ A) (V : Cm),
     IsColimit (Cofan.mk ((vn.op.lan.obj P).obj (op (vm.obj V)))
       fun i => (vn.op.lanUnit.app P).app (op ((t i).obj V)) ≫
@@ -220,13 +221,13 @@ sheafification unit of the left Kan extension. -/
 theorem toSheafify_comp_sigma_ι_comp_sheafPullbackCompPushforwardIsoCoproductOfLan_inv_app
     (i : I) (X : Sheaf Jn A) :
     toSheafify Jm ((t i).op ⋙ X.obj) ≫
-        ((Sigma.ι (fun i => (t i).sheafPullbackCocontinuous A Jm Jn) i ≫
+        ((Sigma.ι (fun i => (sheafPullbackCocontinuous (t i) A Jm Jn)) i ≫
           (sheafPullbackCompPushforwardIsoCoproductOfLan A Jn Jm L vn vm t σ hcofan).inv).app
             X).hom =
       (lanRestrictComparison A vn vm t σ i).app X.obj ≫
         Functor.whiskerLeft vm.op (toSheafify L (vn.op.lan.obj X.obj)) := by
   refine Eq.trans (congrArg
-    (fun α : (t i).sheafPullbackCocontinuous A Jm Jn ⟶
+    (fun α : (sheafPullbackCocontinuous (t i) A Jm Jn) ⟶
         sheafPullbackConstruction.sheafPullback vn A Jn L ⋙
           vm.sheafPushforwardContinuous A Jm L =>
       toSheafify Jm ((t i).op ⋙ X.obj) ≫ (α.app X).hom)
@@ -437,3 +438,4 @@ end CocontinuousSimplicialSite
 end CategoryTheory
 
 end
+end Stacks

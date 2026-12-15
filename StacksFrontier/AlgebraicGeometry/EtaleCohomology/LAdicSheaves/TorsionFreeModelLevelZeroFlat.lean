@@ -34,31 +34,31 @@ form in which the bottom level of the flat model of the family sheaf of Laumon's
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-open AlgebraicGeometry AlgebraicGeometry.SmallEtale
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.obj S.property)
-    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+    (topology B S.obj S.property)
+    (topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.obj X.property)
+  (topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 attribute [local instance] moduleCat_hasLimitsOfSize underlyingLevelFunctor_additive
   underlyingLevelFunctor_preservesMonomorphisms underlyingLevelFunctor_isLeftAdjoint
   underlyingLevelFunctor_preservesKernels underlyingLevelFunctor_full
 
-variable [Fact ℓ.Prime] [IsNoetherian X.obj]
+variable [Fact ℓ.Prime] [AlgebraicGeometry.IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -69,7 +69,7 @@ variable {B X ℓ} (F : LAdicSheaf.{u, u + 1} B X ℓ)
 /-- **The Verschiebung `Fₙ ⟶ Fₙ₊₁` is a monomorphism when `Fₙ₊₁` is flat**: a section of `Fₙ₊₁`
 killed by `ℓ` is locally a multiple of `ℓⁿ⁺¹`, and such sections die in `Fₙ = Fₙ₊₁ / ℓⁿ⁺¹`. -/
 theorem mono_underlyingLAdicVerschiebung_of_powExact (n : ℕ)
-    (hP : PowExact ℓ (n + 1 + 1) (underlyingLAdicLevel B X ℓ F (n + 1))) :
+    (hP : CategoryTheory.Abelian.PowExact ℓ (n + 1 + 1) (underlyingLAdicLevel B X ℓ F (n + 1))) :
     Mono (underlyingLAdicVerschiebung B X ℓ F n) := by
   have hτ : Epi (underlyingLAdicTransition B X ℓ F n) :=
     Cofork.IsColimit.epi (underlyingTransition_isCokernel B X ℓ F n)
@@ -89,7 +89,7 @@ theorem mono_underlyingLAdicVerschiebung_of_powExact (n : ℕ)
 /-- **The iterated Verschiebung `F₀ ⟶ F_N` is a monomorphism when the levels of `F` are
 flat.** -/
 theorem mono_initialVerschiebung_of_powExact
-    (hF : ∀ n : ℕ, PowExact ℓ (n + 1) (underlyingLAdicLevel B X ℓ F n)) :
+    (hF : ∀ n : ℕ, CategoryTheory.Abelian.PowExact ℓ (n + 1) (underlyingLAdicLevel B X ℓ F n)) :
     ∀ N : ℕ, Mono (initialVerschiebung B X ℓ F N)
   | 0 => inferInstanceAs (Mono (𝟙 _))
   | N + 1 => by
@@ -101,7 +101,7 @@ theorem mono_initialVerschiebung_of_powExact
 abelian sheaves, multiplication by `ℓᴺ` on `F_N` factors as the epimorphism `F_N ↠ F₀` followed
 by the monomorphism `F₀ ⟶ F_N` of the iterated Verschiebung, so its image is `F₀`. -/
 def torsionFreeModelLevelZeroIsoOfPowExact
-    (hF : ∀ n : ℕ, PowExact ℓ (n + 1) (underlyingLAdicLevel B X ℓ F n)) (N : ℕ) :
+    (hF : ∀ n : ℕ, CategoryTheory.Abelian.PowExact ℓ (n + 1) (underlyingLAdicLevel B X ℓ F n)) (N : ℕ) :
     (torsionFreeModel F N).level 0 ≅ F.level 0 :=
   haveI := mono_initialVerschiebung_of_powExact F hF N
   haveI : StrongEpi (underlyingTransitionLE B X ℓ F (Nat.zero_le N)) := strongEpi_of_epi _
@@ -110,22 +110,22 @@ def torsionFreeModelLevelZeroIsoOfPowExact
       (image.isoStrongEpiMono _ _ (initialVerschiebung_scalar B X ℓ F N)).symm)
 
 variable (B X) in
-omit [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+omit [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+  HasWeakSheafify ((topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] in
 /-- **The underlying abelian sheaves of the levels of `ℱ_ρ` are flat**, for a continuous
 `ρ : π₁(X, x̄) → GL_r(ℤ_ℓ)`: the levels are
 (`Stacks.EtaleCohomology.powExact_representationLevelSheaf`), and forgetting the module structure
 is exact. -/
 theorem powExact_underlyingLAdicLevel_representationLAdicSheaf [ConnectedSpace X.obj]
-    (x : GeometricPoint X.obj) {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ])
+    (x : AlgebraicGeometry.GeometricPoint X.obj) {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ])
     (hρ : Continuous ρ) (n : ℕ) :
-    PowExact ℓ (n + 1) (underlyingLAdicLevel B X ℓ (representationLAdicSheaf B X x
+    CategoryTheory.Abelian.PowExact ℓ (n + 1) (underlyingLAdicLevel B X ℓ (representationLAdicSheaf B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ) n) := by
   have : PreservesFiniteLimits (underlyingLevelFunctor B X ℓ n) :=
     Functor.preservesFiniteLimits_of_preservesKernels _
   exact (powExact_representationLevelSheaf B X x ρ hρ n).map (underlyingLevelFunctor B X ℓ n)
-    (zmodSheaf_nsmul_id (SmallEtale.topology B X.obj X.property) (ℓ ^ (n + 1)) _)
+    (zmodSheaf_nsmul_id (topology B X.obj X.property) (ℓ ^ (n + 1)) _)
 
 end LAdicSheaf
 

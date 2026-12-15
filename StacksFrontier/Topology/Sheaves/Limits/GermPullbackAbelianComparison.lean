@@ -34,6 +34,7 @@ For a continuous map `g : Z ⟶ Y` and a sheaf of abelian groups `F` on `Y`, the
 * [Stacks Project, Tag 0A37](https://stacks.math.columbia.edu/tag/0A37)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -127,3 +128,4 @@ def abelianSheafPullbackIso (F : Y.Sheaf AddCommGrpCat.{u}) :
 end GermPullback
 
 end
+end Stacks

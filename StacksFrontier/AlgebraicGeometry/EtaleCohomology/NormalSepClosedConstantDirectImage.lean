@@ -125,7 +125,7 @@ private noncomputable def smallEtaleHigherDirectImageSectionsEvaluationIso
   exact DerivedFunctor.rightDerivedEvaluationIso P E F q
 
 private theorem exists_open_lift_of_separated_etale
-    {X U : Scheme.{u}} [IsIntegral X] [IsNormal X]
+    {X U : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField] (f : U ⟶ X) [Etale f] [IsSeparated f] (x : U) :
     ∃ (V : X.Opens) (g : V.toScheme ⟶ U),
       g ≫ f = V.ι ∧ x ∈ Set.range g := by
@@ -146,7 +146,7 @@ private theorem exists_open_lift_of_separated_etale
     simpa [g, Scheme.Hom.comp_apply] using congrArg (fun z => e.inv z) hy'
 
 private theorem exists_open_lift_of_etale
-    {X U : Scheme.{u}} [IsIntegral X] [IsNormal X]
+    {X U : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField] (f : U ⟶ X) [Etale f] (x : U) :
     ∃ (V : X.Opens) (g : V.toScheme ⟶ U),
       g ≫ f = V.ι ∧ x ∈ Set.range g := by
@@ -157,14 +157,14 @@ private theorem exists_open_lift_of_etale
     z, by simp only [Scheme.Hom.comp_apply, hz]⟩
 
 private theorem opensToEtale_isCoverDense
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField] :
-    (opensToEtale X).IsCoverDense X.smallEtaleTopology where
+    (AlgebraicGeometry.opensToEtale X).IsCoverDense X.smallEtaleTopology where
   is_cover U := by
     classical
     have h (x : U.left) := exists_open_lift_of_etale (X := X) U.hom x
     choose V g hg hx using h
-    let a (x : U.left) : (opensToEtale X).obj (V x) ⟶ U :=
+    let a (x : U.left) : (AlgebraicGeometry.opensToEtale X).obj (V x) ⟶ U :=
       MorphismProperty.Over.homMk (g x) (hg x)
     have ha : Sieve.ofArrows _ a ∈ X.smallEtaleTopology U :=
       (Scheme.ofArrows_mem_smallEtaleTopology_iff a).mpr
@@ -174,7 +174,7 @@ private theorem opensToEtale_isCoverDense
     exact ⟨⟨V x, c, a x, hc⟩⟩
 
 private theorem opensToEtale_full (X : Scheme.{u}) :
-    (opensToEtale X).Full where
+    (AlgebraicGeometry.opensToEtale X).Full where
   map_surjective {U V} f := by
     have hUV : U ≤ V := by
       intro x hx
@@ -191,8 +191,8 @@ private theorem opensToEtale_full (X : Scheme.{u}) :
 
 private theorem opensToEtale_functorPushforward_mem_iff (X : Scheme.{u})
     (U : X.Opens) (S : Sieve U) :
-    S.functorPushforward (opensToEtale X) ∈
-      X.smallEtaleTopology ((opensToEtale X).obj U) ↔
+    S.functorPushforward (AlgebraicGeometry.opensToEtale X) ∈
+      X.smallEtaleTopology ((AlgebraicGeometry.opensToEtale X).obj U) ↔
         S ∈ Opens.grothendieckTopology X U := by
   obtain ⟨I, V, f, rfl⟩ := S.exists_eq_ofArrows
   rw [Sieve.functorPushforward_ofArrows, Scheme.ofArrows_mem_smallEtaleTopology_iff,
@@ -200,7 +200,7 @@ private theorem opensToEtale_functorPushforward_mem_iff (X : Scheme.{u})
   constructor
   · intro h x hx
     have hm : (⟨x, hx⟩ : U) ∈ ⋃ i, Set.range
-        (((opensToEtale X).map (f i)).left) := h ▸ Set.mem_univ _
+        (((AlgebraicGeometry.opensToEtale X).map (f i)).left) := h ▸ Set.mem_univ _
     obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hm
     refine ⟨V i, f i, Sieve.ofArrows_mk _ _ i, ?_⟩
     have hy' : y.val = x := by
@@ -219,29 +219,29 @@ private theorem opensToEtale_functorPushforward_mem_iff (X : Scheme.{u})
     exact X.homOfLE_apply _ _
 
 private theorem opensToEtale_isDenseSubsite
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField] :
-    (opensToEtale X).IsDenseSubsite
+    (AlgebraicGeometry.opensToEtale X).IsDenseSubsite
       (Opens.grothendieckTopology X) X.smallEtaleTopology := by
   let := opensToEtale_isCoverDense X
   let := opensToEtale_full X
-  let : (opensToEtale X).Faithful := ⟨fun _ => Subsingleton.elim _ _⟩
+  let : (AlgebraicGeometry.opensToEtale X).Faithful := ⟨fun _ => Subsingleton.elim _ _⟩
   exact { functorPushforward_mem_iff :=
     fun {U} {S} => opensToEtale_functorPushforward_mem_iff X U S }
 
 private noncomputable def constantSheafZariskiRestrictionIso
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField]
     [HasSheafify X.smallEtaleTopology AddCommGrpCat.{w}]
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{w}]
     [∀ V : X.Etaleᵒᵖ,
-      HasLimitsOfShape (StructuredArrow V (opensToEtale X).op) AddCommGrpCat.{w}]
+      HasLimitsOfShape (StructuredArrow V (AlgebraicGeometry.opensToEtale X).op) AddCommGrpCat.{w}]
     (M : AddCommGrpCat.{w}) :
-    (zariskiRestrictionFunctor X).obj
+    (AlgebraicGeometry.zariskiRestrictionFunctor X).obj
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{w}).obj M) ≅
         (constantSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{w}).obj M := by
   letI := opensToEtale_isDenseSubsite X
-  let G := opensToEtale X
+  let G := AlgebraicGeometry.opensToEtale X
   let J := Opens.grothendieckTopology X
   let K := X.smallEtaleTopology
   let E := Functor.IsDenseSubsite.sheafEquiv J K G AddCommGrpCat.{w}
@@ -705,13 +705,13 @@ private theorem isZero_rightDerived_etaleSections_of_isEmpty
     (etaleSections_isZero_of_isEmpty (R.cocomplex.X q) V)
 
 private theorem isZero_rightDerived_etaleOpenSections_constantSheaf
-    (X : Scheme.{u}) [IsIntegral X] [IsNormal X]
+    (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     [IsSepClosed X.functionField] [UnivLE.{u, w}]
     [HasSheafify X.smallEtaleTopology AddCommGrpCat.{w}]
     [HasInjectiveResolutions (Sheaf X.smallEtaleTopology AddCommGrpCat.{w})]
     (U : X.Opens) (M : AddCommGrpCat.{w}) (q : ℕ) (hq : 0 < q) :
     IsZero ((((sheafSections X.smallEtaleTopology AddCommGrpCat.{w}).obj
-      (Opposite.op ((opensToEtale X).obj U))).rightDerived q).obj
+      (Opposite.op ((AlgebraicGeometry.opensToEtale X).obj U))).rightDerived q).obj
         ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{w}).obj M)) := by
   classical
   by_cases hU : Nonempty U
@@ -727,7 +727,7 @@ private theorem isZero_rightDerived_etaleOpenSections_constantSheaf
       hasLimitsOfSizeOfUnivLE AddCommGrpCat.{w}
     let := opensToEtale_isDenseSubsite X
     let E := Functor.IsDenseSubsite.sheafEquiv (Opens.grothendieckTopology X)
-      X.smallEtaleTopology (opensToEtale X) AddCommGrpCat.{w}
+      X.smallEtaleTopology (AlgebraicGeometry.opensToEtale X) AddCommGrpCat.{w}
     let G := E.inverse
     let H := (sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{w}).obj
       (Opposite.op U)
@@ -757,7 +757,7 @@ private theorem isZero_rightDerived_etaleOpenSections_constantSheaf
       (hasInjectiveResolutions_opens_of_univLE.{u, w} U)
       (HasExt.standard (Sheaf (Opens.grothendieckTopology U) AddCommGrpCat.{w})) M q hq
   · let : IsEmpty U := not_nonempty_iff.mp hU
-    let : IsEmpty ((opensToEtale X).obj U).left := ‹IsEmpty U›
+    let : IsEmpty ((AlgebraicGeometry.opensToEtale X).obj U).left := ‹IsEmpty U›
     exact isZero_rightDerived_etaleSections_of_isEmpty _ _ q
 
 private theorem affineEtale_isCoverDense (X : Scheme.{u}) :
@@ -803,7 +803,7 @@ closed function field. -/
 @[stacks 0EZP]
 public theorem isZero_rightDerived_smallEtalePushforward_constantSheaf
     {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsIntegral X] [IsNormal X] [IsSepClosed X.functionField]
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X] [IsSepClosed X.functionField]
     [HasSheafify X.smallEtaleTopology AddCommGrpCat.{w}]
     [HasSheafify Y.smallEtaleTopology AddCommGrpCat.{w}]
     [HasInjectiveResolutions (Sheaf X.smallEtaleTopology AddCommGrpCat.{w})]
@@ -832,7 +832,7 @@ public theorem isZero_rightDerived_smallEtalePushforward_constantSheaf
     refine isZero_rightDerived_etaleSections_of_iso eP _ q ?_
     apply isZero_rightDerived_etaleCoproduct_of_components W _ q hq
     intro i
-    let ei : W i ≅ (opensToEtale X).obj (j i).opensRange :=
+    let ei : W i ≅ (AlgebraicGeometry.opensToEtale X).obj (j i).opensRange :=
       MorphismProperty.Over.isoMk (j i).isoOpensRange
         (Scheme.Hom.isoOpensRange_hom_ι (j i))
     refine isZero_rightDerived_etaleSections_of_iso ei _ q ?_

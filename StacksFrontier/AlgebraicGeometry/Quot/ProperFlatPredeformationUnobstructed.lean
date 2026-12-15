@@ -41,15 +41,17 @@ vanishes, so `x` lifts to an object over `Spec A'`, which is a deformation over 
 * [Stacks Project, Tag 08V5](https://stacks.math.columbia.edu/tag/08V5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Deformation Deformation.Artin InfinitesimalLifting
+open _root_.CategoryTheory Deformation Deformation.Artin InfinitesimalLifting
 
 universe t u
 
 /-! ### The kernel of a small extension -/
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
+open scoped _root_.AlgebraicGeometry
 
 section SmallExtension
 
@@ -165,11 +167,11 @@ theorem eqToHom_comp_comp_eqToHom_eq_of_comp_eqToHom {C : Type*} [Category C] {P
   subst e e'
   simpa using h
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : Spec (.of Λ) ⟶ S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k] {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S}
   {x₀ : CartesianProperFlatSpaces B S hS}
   {hx₀ : (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj x₀ =
-    Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
+    Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)}
 
 /-- **The square-zero thickening of Situation 07YX attached to a surjection `A' → A` of `𝒞_Λ`**
 with square-zero kernel, whose spectrum lies in the site, over the base of a deformation over `A`;
@@ -178,7 +180,7 @@ def deformationThickening
     (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
       hx₀) {A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (f : A' ⟶ a.algebra)
     (hsurj : Function.Surjective f.hom) (hsq : RingHom.ker f.hom.toRingHom ^ 2 = ⊥)
-    (hA' : B.Contains (Spec (.of A'))) :
+    (hA' : B.Contains (AlgebraicGeometry.Spec (.of A'))) :
     SquareZeroThickening a.algebra B S hS a.toS a.contains A' :=
   letI : Algebra A' a.algebra := f.hom.toRingHom.toAlgebra
   haveI : IsScalarTower Λ A' a.algebra :=
@@ -190,14 +192,14 @@ section Lift
 variable (a : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion)
     x₀ hx₀) {A' : ArtinianLocalAlgCat.{u, u, u} Λ k} (f : A' ⟶ a.algebra)
   (hsurj : Function.Surjective f.hom) (hsq : RingHom.ker f.hom.toRingHom ^ 2 = ⊥)
-  (hA' : B.Contains (Spec (.of A')))
+  (hA' : B.Contains (AlgebraicGeometry.Spec (.of A')))
   (y : (Under.post (cartesianProperFlatProjection B S hS)).Fiber
     (Under.mk (eqToHom a.obj_eq ≫ (deformationThickening a f hsurj hsq hA').arrow)))
 
 /-- The object a lift of `a` along the thickening of `A' → A` lives on lies over `Spec A'`. -/
 theorem lift_base :
     (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).obj y.val.right =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) :=
+      Over.mk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ A')) ≫ iΛ) :=
   congrArg (Over.post B.inclusion).obj (congrArg Under.right y.property)
 
 /-- The arrow of a lift of `a` along the thickening of `A' → A` lies over `Spec A ⟶ Spec A'`. -/
@@ -205,7 +207,7 @@ theorem lift_hom_base :
     eqToHom (congrArg Over.left a.base).symm ≫
       ((cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion).map y.val.hom).left ≫
         eqToHom (congrArg Over.left (lift_base a f hsurj hsq hA' y)) =
-      Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
   have hw : (cartesianProperFlatProjection B S hS).map y.val.hom ≫
       eqToHom (congrArg Under.right y.property) =
         eqToHom a.obj_eq ≫ (deformationThickening a f hsurj hsq hA').arrow := by
@@ -228,10 +230,10 @@ def liftDeformation :
   arrow_base := by
     have h1 := a.arrow_base
     have h2 := lift_hom_base a f hsurj hsq hA' y
-    have hres : Spec.map (CommRingCat.ofHom (residueMap A')) =
-        Spec.map (CommRingCat.ofHom (residueMap a.algebra)) ≫
-          Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
-      rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← residueMap_comp f]
+    have hres : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap A')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Artin.residueMap a.algebra)) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.hom.toRingHom) := by
+      rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, ← residueMap_comp f]
     rw [hres, ← h1, ← h2, Functor.map_comp, Over.comp_left]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
 
@@ -250,7 +252,7 @@ end Lift
 `T²(I) = Ext²_{𝒪_X}(L_{X/A}, 𝒪_X ⊗_A I)`, `I = D.kernel` (Stacks 08V5). The structure of derived
 category is an implicit argument, so that it is read off the hypothesis. -/
 theorem nonempty_lift_of_subsingleton_cotangentExtTwo {A : Type u} [CommRing A]
-    {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+    {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
     (x : CartesianProperFlatSpaces B S hS)
     (hx : (cartesianProperFlatProjection B S hS).obj x = algebraOver A B S hS toS hA)
     {A₁ : Type u} [CommRing A₁] (D : SquareZeroThickening A B S hS toS hA A₁)
@@ -282,7 +284,7 @@ theorem exists_deformationMorphism_of_isSmallExtension
   have hsq : RingHom.ker f.hom.toRingHom ^ 2 = ⊥ :=
     (IsSmallExtension.isSquareZeroSurjection _
       ⟨inferInstance, inferInstance, inferInstance, inferInstance, hsurj, hlen⟩).2.2.2
-  have hA' : B.Contains (Spec (.of A')) :=
+  have hA' : B.Contains (AlgebraicGeometry.Spec (.of A')) :=
     contains_spec_of_surjective_of_mk_ker_le B a.contains A' f.hom.toRingHom hsurj'
       ((mk_ker_le_of_length_eq_one f.hom.toRingHom hsurj' hlen).trans (le_max_right _ _))
   let D := deformationThickening a f hsurj hsq hA'
@@ -348,3 +350,4 @@ theorem isSmooth_baseProjection_predeformationCat_of_obstructionGroupsVanish
 end AlgebraicGeometry.ProperFlatSpaceDeformation
 
 end
+end Stacks

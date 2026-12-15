@@ -78,7 +78,7 @@ isomorphism `f^* SheafHom(G, F) ≅ SheafHom(f^* G, f^* F)` from `SheafHom(G, F)
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open scoped AlgebraicGeometry TensorProduct
 
@@ -290,7 +290,7 @@ restriction of that section to `U`. -/
 public theorem pullbackGlobalSections_restrict (f : W ⟶ Z) (H : Z.Modules) (U : Z.Opens)
     (s : Γ(H, (⊤ : Z.Opens))) :
     ((Scheme.Modules.pullback f).obj H).presheaf.map
-        (homOfLE (le_top : f ⁻¹ᵁ U ≤ ⊤)).op ((pullbackGlobalSections f H).hom s) =
+        (homOfLE (le_top : f ⁻¹ᵁ U ≤ ⊤)).op ((AlgebraicGeometry.pullbackGlobalSections f H).hom s) =
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app H).val.app (op U)
         (H.presheaf.map (homOfLE (le_top : U ≤ (⊤ : Z.Opens))).op s) := by
   refine Eq.trans ?_ (PresheafOfModules.naturality_apply
@@ -317,7 +317,7 @@ public theorem pullbackSheafHomMap_app_top_restrict (f : W ⟶ Z) (G F : Z.Modul
             ((Scheme.Modules.pullback f).obj F)).presheaf.map
         (homOfLE (le_top : f ⁻¹ᵁ U ≤ ⊤)).op
         ((pullbackSheafHomMap f G F).val.app (op (⊤ : W.Opens))
-          ((pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)) =
+          ((AlgebraicGeometry.pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)) =
       (pullbackSheafHomMap f G F).val.app (op (f ⁻¹ᵁ U))
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
             ((sheafHomFunctor Z G).obj F)).val.app (op U)
@@ -325,7 +325,7 @@ public theorem pullbackSheafHomMap_app_top_restrict (f : W ⟶ Z) (G F : Z.Modul
             (homOfLE (le_top : U ≤ (⊤ : Z.Opens))).op t)) :=
   (PresheafOfModules.naturality_apply (pullbackSheafHomMap f G F).val
       (homOfLE (le_top : f ⁻¹ᵁ U ≤ ⊤)).op
-      ((pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)).symm.trans
+      ((AlgebraicGeometry.pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)).symm.trans
     (congrArg (fun z => (pullbackSheafHomMap f G F).val.app (op (f ⁻¹ᵁ U)) z)
       (pullbackGlobalSections_restrict f ((sheafHomFunctor Z G).obj F) U t))
 
@@ -345,7 +345,7 @@ public theorem pullbackSheafHomMap_app_top_terminal (f : W ⟶ Z) (G F : Z.Modul
     (t : Γ((sheafHomFunctor Z G).obj F, (⊤ : Z.Opens)))
     (b : Γ((Scheme.Modules.pullback f).obj G, f ⁻¹ᵁ U)) :
     (((pullbackSheafHomMap f G F).val.app (op (⊤ : W.Opens))
-            ((pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)).app
+            ((AlgebraicGeometry.pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)).app
           (op (Over.mk (homOfLE (le_top : f ⁻¹ᵁ U ≤ ⊤))))).hom b =
       (((pullbackSheafHomMap f G F).val.app (op (f ⁻¹ᵁ U))
             (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
@@ -365,7 +365,7 @@ canonical image of the value of `t` at `U` on `m`. -/
 public theorem pullbackSheafHomMap_app_top_eval (f : W ⟶ Z) (G F : Z.Modules) (U : Z.Opens)
     (t : Γ((sheafHomFunctor Z G).obj F, (⊤ : Z.Opens))) (m : Γ(G, U)) :
     (((pullbackSheafHomMap f G F).val.app (op (⊤ : W.Opens))
-            ((pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)).app
+            ((AlgebraicGeometry.pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom t)).app
           (op (Over.mk (homOfLE (le_top : f ⁻¹ᵁ U ≤ ⊤))))).hom
         (((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app G).val.app (op U) m) =
       ((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app F).val.app (op U)
@@ -383,7 +383,7 @@ public theorem pullbackSheafHomMap_app_top (f : W ⟶ Z) (G F : Z.Modules) (φ :
     internalHomSectionsTopEquiv ((Scheme.Modules.pullback f).obj G)
         ((Scheme.Modules.pullback f).obj F)
         ((pullbackSheafHomMap f G F).val.app (op (⊤ : W.Opens))
-          ((pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom
+          ((AlgebraicGeometry.pullbackGlobalSections f ((sheafHomFunctor Z G).obj F)).hom
             ((internalHomSectionsTopEquiv G F).symm φ))) =
       (Scheme.Modules.pullback f).map φ := by
   refine hom_ext_pullback_of_unit f G (fun U m => ?_)

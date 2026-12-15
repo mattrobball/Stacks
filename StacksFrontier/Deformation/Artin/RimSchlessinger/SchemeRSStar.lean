@@ -41,9 +41,10 @@ product of rings over a surjection is a pushout in the category of all schemes.
 * [Stacks Project, Tag 0ET0](https://stacks.math.columbia.edu/tag/0ET0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -112,13 +113,13 @@ public theorem sliceFiberStructureHom_eq_of_hom {T : 𝒮} {a b : (Over.forget X
 
 /-- The chosen pullback along `k` of an object of a fibre of a slice has underlying morphism
 the composite with `k`. -/
-public theorem sliceFiberStructureHom_pullback (c : (Over.forget X₀).ChoiceOfPullbacks) {T T' : 𝒮}
+public theorem sliceFiberStructureHom_pullback (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget X₀))) {T T' : 𝒮}
     (k : T ⟶ T') (a : (Over.forget X₀).Fiber T') :
     sliceFiberStructureHom X₀ ((c.pullbackFunctor k).obj a) = k ≫ sliceFiberStructureHom X₀ a :=
   sliceFiberStructureHom_of_isHomLift (c.map k a) (c.isStronglyCartesian k a).toIsHomLift
 
 /-- The underlying morphisms of two pulled-back objects related by a fibre morphism agree. -/
-private theorem comp_sliceFiberStructureHom_eq_of_hom (c : (Over.forget X₀).ChoiceOfPullbacks)
+private theorem comp_sliceFiberStructureHom_eq_of_hom (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget X₀)))
     {T T' T'' : 𝒮} {k : T ⟶ T'} {k' : T ⟶ T''} {a : (Over.forget X₀).Fiber T'}
     {b : (Over.forget X₀).Fiber T''}
     (φ : (c.pullbackFunctor k).obj a ⟶ (c.pullbackFunctor k').obj b) :
@@ -132,7 +133,7 @@ end SliceFiber
 
 section Comparison
 
-variable {𝒮 : Type u} [Category.{v} 𝒮] {X₀ : 𝒮} (c : (Over.forget X₀).ChoiceOfPullbacks)
+variable {𝒮 : Type u} [Category.{v} 𝒮] {X₀ : 𝒮} (c : (CategoryTheory.Functor.ChoiceOfPullbacks (Over.forget X₀)))
   {U V W Z : 𝒮} (f : U ⟶ V) (g : U ⟶ W) (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
 
 /-- **The comparison functor of a slice is an equivalence over a square that is a pushout as
@@ -169,17 +170,17 @@ end Comparison
 
 section Affine
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- A square of the big fppf site over `S` whose underlying square of schemes is a pushout has
 the universal property of a pushout towards every object of the site. -/
-public theorem existsUnique_desc_of_isPushout_toScheme {U V W Z X₀ : BigFppfOver B S hS}
+public theorem existsUnique_desc_of_isPushout_toScheme {U V W Z X₀ : AlgebraicGeometry.BigFppfOver B S hS}
     {f : U ⟶ V} {g : U ⟶ W} {i : V ⟶ Z} {j : W ⟶ Z}
-    (H : IsPushout ((BigFppfOver.toScheme B S hS).map f) ((BigFppfOver.toScheme B S hS).map g)
-      ((BigFppfOver.toScheme B S hS).map i) ((BigFppfOver.toScheme B S hS).map j))
+    (H : IsPushout ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map f) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map g)
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i) ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j))
     (a : V ⟶ X₀) (b : W ⟶ X₀) (hab : f ≫ a = g ≫ b) :
     ∃! z : Z ⟶ X₀, i ≫ z = a ∧ j ≫ z = b := by
-  set T := BigFppfOver.toScheme B S hS
+  set T := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have hab' : T.map f ≫ T.map a = T.map g ≫ T.map b := by
     rw [← T.map_comp, ← T.map_comp, hab]
   let z₀ := H.desc (T.map a) (T.map b) hab'
@@ -217,8 +218,8 @@ public theorem existsUnique_desc_of_isPushout_toScheme {U V W Z X₀ : BigFppfOv
 regarded as a category fibred in groupoids through its slice, satisfies the Rim–Schlessinger
 condition of Stacks 07Y8: morphisms to `X₀` out of the spectrum of a fibre product of rings
 over a surjection are the compatible pairs of morphisms out of the two factors, by Stacks 0ET0. -/
-public theorem satisfiesRSStar_overForget (X₀ : BigFppfOver B S hS) :
-    SatisfiesRSStar B S hS (Over.forget X₀) (Functor.IsFiberedInGroupoids.over_forget X₀) := by
+public theorem satisfiesRSStar_overForget (X₀ : AlgebraicGeometry.BigFppfOver B S hS) :
+    SatisfiesRSStar B S hS (Over.forget X₀) (CategoryTheory.Functor.IsFiberedInGroupoids.over_forget X₀) := by
   intro U V W Z f g i j h hpb hg _
   apply fiberSquareComparison_overForget_isEquivalence
   apply existsUnique_desc_of_isPushout_toScheme
@@ -226,12 +227,13 @@ public theorem satisfiesRSStar_overForget (X₀ : BigFppfOver B S hS) :
   have := V.property
   have := W.property
   have := Z.property
-  exact isPushout_of_isPullback_appTop (U := (BigAffineFppf.toScheme B S hS).obj U)
-    (V := (BigAffineFppf.toScheme B S hS).obj V) (W := (BigAffineFppf.toScheme B S hS).obj W)
-    (Z := (BigAffineFppf.toScheme B S hS).obj Z) _ _ _ _ hpb hg
+  exact isPushout_of_isPullback_appTop (U := (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj U)
+    (V := (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj V) (W := (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj W)
+    (Z := (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj Z) _ _ _ _ hpb hg
 
 end Affine
 
 end Deformation.Artin
 
 end
+end Stacks

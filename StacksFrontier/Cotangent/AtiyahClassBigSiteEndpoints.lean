@@ -48,16 +48,18 @@ this one is proved rather than transported.
 * [Stacks Project, Tag 09CZ](https://stacks.math.columbia.edu/tag/09CZ)
 -/
 
+namespace Stacks
 public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry.SheafOfModules (moduleSheaves)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleSheaves)
 
 universe u
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A)
   (M : ModuleCat.{u + 1} (ULift.{u + 1} (B : Type u)))
@@ -110,3 +112,4 @@ def polynomialAtiyahTriangleObj₃Iso :
 end CommAlgCat
 
 end
+end Stacks

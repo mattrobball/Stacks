@@ -57,11 +57,13 @@ Part (1) of Remark 0F77, the associativity of the composition isomorphisms, is
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z X' Y' Z' : B.Scheme}
   (c : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (b : Y' ⟶ Y) (g' : Y' ⟶ Z') (g : Y ⟶ Z) (a : Z' ⟶ Z)
@@ -125,16 +127,16 @@ end BaseChangeMap
 /-- The inclusion of the proper-support direct image into the ordinary direct image is a
 monomorphism. -/
 instance mono_properSupportToPushforward_app {S T : B.Scheme} (k : S ⟶ T)
-    [LocallyOfFiniteType (B.inclusion.map k)] (F : AbelianSheaf.{u, v} B S) :
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)] (F : AbelianSheaf.{u, v} B S) :
     Mono ((properSupportToPushforward.{u, max (u + 1) v} B k).app F) :=
   inferInstanceAs (Mono (fShriekSubsheaf B k F).val.arrow)
 
 /-- The composition isomorphism of Stacks 0F50 is the restriction of the comparison of ordinary
 direct images. -/
 @[sga "4 XVII 6.1.3" "partial"]
-theorem properSupportFunctor_compIso_hom_app_comp [LocallyOfFiniteType (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map g)] [IsSeparated (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map g)] (F : AbelianSheaf.{u, v} B X) :
+theorem properSupportFunctor_compIso_hom_app_comp [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] (F : AbelianSheaf.{u, v} B X) :
     letI := locallyOfFiniteType_map_comp B f g
     (properSupportFunctor_compIso.{u, max (u + 1) v} B f g).val.hom.app F ≫
         (properSupportToPushforward B (f ≫ g)).app F =
@@ -159,12 +161,12 @@ hypotheses on `f'`, `g'` and the composites hold automatically (base change and 
 and are taken as instance arguments. -/
 theorem properSupport_baseChange_paste_app (sq₁ : IsPullback c f' f b)
     (sq₂ : IsPullback b g' g a)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map g)]
-    [LocallyOfFiniteType (B.inclusion.map f')] [LocallyOfFiniteType (B.inclusion.map g')]
-    [LocallyOfFiniteType (B.inclusion.map (f ≫ g))]
-    [LocallyOfFiniteType (B.inclusion.map (f' ≫ g'))]
-    [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map f')] [IsSeparated (B.inclusion.map g')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (f ≫ g))]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (f' ≫ g'))]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f')] [AlgebraicGeometry.IsSeparated (B.inclusion.map g')]
     (ε₁ :
       haveI :=
         AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y'.obj Y'.property
@@ -243,7 +245,7 @@ theorem properSupport_baseChange_paste_app (sq₁ : IsPullback c f' f b)
     AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y'.obj Y'.property
   haveI :=
     AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Z'.obj Z'.property
-  subfunctor_baseChange_paste_app
+  CategoryTheory.subfunctor_baseChange_paste_app
     (smallEtaleSheafPushforwardCompIso B X Y Z f g AddCommGrpCat.{max (u + 1) v})
     (smallEtaleSheafPushforwardCompIso B X' Y' Z' f' g' AddCommGrpCat.{max (u + 1) v})
     (smallEtalePushforwardBaseChange B AddCommGrpCat.{max (u + 1) v} c f' f b sq₁.w)
@@ -271,12 +273,12 @@ a⁻¹ g_! f_! --ε₂--> g'_! b⁻¹ f_! --g'_! ε₁--> g'_! f'_! c⁻¹
 whose vertical arrows are the composition isomorphisms of Stacks 0F50, commutes. -/
 theorem properSupport_baseChange_compIso_app (sq₁ : IsPullback c f' f b)
     (sq₂ : IsPullback b g' g a)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map g)]
-    [LocallyOfFiniteType (B.inclusion.map f')] [LocallyOfFiniteType (B.inclusion.map g')]
-    [LocallyOfFiniteType (B.inclusion.map (f ≫ g))]
-    [LocallyOfFiniteType (B.inclusion.map (f' ≫ g'))]
-    [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map f')] [IsSeparated (B.inclusion.map g')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g')]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (f ≫ g))]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (f' ≫ g'))]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f')] [AlgebraicGeometry.IsSeparated (B.inclusion.map g')]
     (ε₁ :
       haveI :=
         AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y'.obj Y'.property
@@ -384,16 +386,16 @@ vertical arrows are the composition isomorphisms of Stacks 0F50
 isomorphisms of 0F50"]
 theorem properSupportBaseChange_compIso (sq₁ : IsPullback c f' f b)
     (sq₂ : IsPullback b g' g a)
-    [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map g)]
-    [IsSeparated (B.inclusion.map f)] [IsSeparated (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
     (F : AbelianSheaf.{u, v} B X) :
-    letI : LocallyOfFiniteType (B.inclusion.map f') :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f') :=
       MorphismProperty.of_isPullback (sq₁.map B.inclusion) inferInstance
-    letI : LocallyOfFiniteType (B.inclusion.map g') :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g') :=
       MorphismProperty.of_isPullback (sq₂.map B.inclusion) inferInstance
-    letI : IsSeparated (B.inclusion.map f') :=
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map f') :=
       MorphismProperty.of_isPullback (sq₁.map B.inclusion) inferInstance
-    letI : IsSeparated (B.inclusion.map g') :=
+    letI : AlgebraicGeometry.IsSeparated (B.inclusion.map g') :=
       MorphismProperty.of_isPullback (sq₂.map B.inclusion) inferInstance
     letI := locallyOfFiniteType_map_comp B f g
     letI := locallyOfFiniteType_map_comp B f' g'
@@ -402,13 +404,13 @@ theorem properSupportBaseChange_compIso (sq₁ : IsPullback c f' f b)
       (abPullback.{u, v} B a).map ((properSupportFunctor_compIso B f g).val.inv.app F) ≫
         properSupportBaseChange.{u, v} B b g' g a sq₂ ((properSupportFunctor B f).obj F) ≫
         (properSupportFunctor B g').map (properSupportBaseChange.{u, v} B c f' f b sq₁ F) := by
-  let : LocallyOfFiniteType (B.inclusion.map f') :=
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f') :=
     MorphismProperty.of_isPullback (sq₁.map B.inclusion) inferInstance
-  let : LocallyOfFiniteType (B.inclusion.map g') :=
+  let : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g') :=
     MorphismProperty.of_isPullback (sq₂.map B.inclusion) inferInstance
-  let : IsSeparated (B.inclusion.map f') :=
+  let : AlgebraicGeometry.IsSeparated (B.inclusion.map f') :=
     MorphismProperty.of_isPullback (sq₁.map B.inclusion) inferInstance
-  let : IsSeparated (B.inclusion.map g') :=
+  let : AlgebraicGeometry.IsSeparated (B.inclusion.map g') :=
     MorphismProperty.of_isPullback (sq₂.map B.inclusion) inferInstance
   let := locallyOfFiniteType_map_comp B f g
   let := locallyOfFiniteType_map_comp B f' g'
@@ -421,3 +423,4 @@ theorem properSupportBaseChange_compIso (sq₁ : IsPullback c f' f b)
    exact properSupportBaseChange_comp_arrow.{u, v} B _ _ _ _ _ _)
 
 end AlgebraicGeometry.SmallEtale
+end Stacks

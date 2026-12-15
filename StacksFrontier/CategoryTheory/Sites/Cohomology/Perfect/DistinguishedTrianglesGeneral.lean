@@ -26,13 +26,15 @@ Stacks 08FR (1) read at independent universes
 * [Stacks Project, Tag 08G9](https://stacks.math.columbia.edu/tag/08G9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe u₁ u₂ v₁ v₂ u v w d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, v, w})
 variable [HasSheafify X.J AddCommGrpCat.{w}]
@@ -213,3 +215,4 @@ theorem isPerfect_obj₁_of_distinguished_general
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

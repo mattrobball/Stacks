@@ -77,9 +77,10 @@ universe `w`, as for the rest of this directory.
 * [Stacks Project, Tag 0FPV](https://stacks.math.columbia.edu/tag/0FPV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v w d
 
@@ -97,18 +98,18 @@ theorem isStrictlyPerfect_bottomCover {K : CochainComplex (SheafOfModules.{w} R)
     {A : SheafOfModules.{w} R} (q : A ⟶ K.X n) (hA : IsDirectSummandOfFiniteFree R A)
     (hbdd : {i : ℤ | ¬ IsZero (K.X i)}.Finite)
     (hterm : ∀ i : ℤ, i ≠ n → IsDirectSummandOfFiniteFree R (K.X i)) :
-    IsStrictlyPerfect R (K.bottomCover n hd q) where
+    IsStrictlyPerfect R ((HomologicalComplex.bottomCover K n hd q)) where
   bounded := by
     refine (hbdd.union (Set.finite_singleton n)).subset fun i hi => ?_
     simp only [Set.mem_ofPred_eq] at hi
     by_cases hin : i = n
     · exact Or.inr (by simpa only [Set.mem_singleton_iff] using hin)
-    · exact Or.inl (fun hz => hi ((hz.of_iso (K.bottomCoverXIsoOfNe n hd q i hin))))
+    · exact Or.inl (fun hz => hi ((hz.of_iso ((HomologicalComplex.bottomCoverXIsoOfNe K n hd q i hin)))))
   termDirectSummand i := by
     by_cases hin : i = n
     · exact IsDirectSummandOfFiniteFree.of_iso R
-        ((K.bottomCover n hd q).XIsoOfEq hin ≪≫ K.bottomCoverXIsoSelf n hd q) hA
-    · exact IsDirectSummandOfFiniteFree.of_iso R (K.bottomCoverXIsoOfNe n hd q i hin)
+        (((HomologicalComplex.bottomCover K n hd q)).XIsoOfEq hin ≪≫ (HomologicalComplex.bottomCoverXIsoSelf K n hd q)) hA
+    · exact IsDirectSummandOfFiniteFree.of_iso R ((HomologicalComplex.bottomCoverXIsoOfNe K n hd q i hin))
         (hterm i hin)
 
 /-- **A cover of the lowest term turns an approximation into a strictly perfect one.** Let
@@ -141,9 +142,9 @@ theorem exists_isStrictlyPerfect_approximation_of_bottomCover
     · exact IsDirectSummandOfFiniteFree.of_isZero_general R (hzero i h)
     · exact absurd h hi
     · exact hterm i h
-  refine ⟨K.bottomCover n hd q,
+  refine ⟨(HomologicalComplex.bottomCover K n hd q),
     isStrictlyPerfect_bottomCover R hd q hA hbdd hterm',
-    K.bottomCoverι n hd q ≫ α, fun j hj => ?_, ?_⟩
+    (HomologicalComplex.bottomCoverι K n hd q) ≫ α, fun j hj => ?_, ?_⟩
   · rw [HomologicalComplex.homologyMap_comp]
     have := HomologicalComplex.isIso_homologyMap_bottomCoverι K n hd q j (by omega)
       (by simp only [CochainComplex.next]; omega)
@@ -227,3 +228,4 @@ end Site
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -26,6 +26,7 @@ product, the map `pullback.map` of the two canonical morphisms `Spec 𝒪_{X, x}
 local rings.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -35,6 +36,7 @@ open scoped TensorProduct
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The composite `R → Γ(X, ⊤) → 𝒪_{X, x}` has `Spec` the canonical morphism
 `Spec 𝒪_{X, x} ⟶ X` followed by `f`. -/
@@ -47,13 +49,13 @@ product of the local rings.**  Let `X` and `Y` be schemes over `Spec A` and `w` 
 local rings induced by the projections, and `ψ` exhibits `𝒪_{W, w}` as the localization of the
 tensor product at the contraction of the maximal ideal of `𝒪_{W, w}`. -/
 theorem exists_isLocalization_atPrime_stalk_pullback_tensorProduct
-    (A : Type u) [CommRing A] {X Y : Scheme.{u}} (f : X ⟶ Spec (.of A)) (g : Y ⟶ Spec (.of A))
-    (w : (pullback f g : Scheme.{u})) :
+    (A : Type u) [CommRing A] {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A)) (g : Y ⟶ AlgebraicGeometry.Spec (.of A))
+    (w : (pullback f g : AlgebraicGeometry.Scheme.{u})) :
     letI : Algebra A (X.presheaf.stalk (pullback.fst f g w)) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫
         X.presheaf.germ ⊤ (pullback.fst f g w) trivial).hom.toAlgebra
     letI : Algebra A (Y.presheaf.stalk (pullback.snd f g w)) :=
-      ((Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop ≫
         Y.presheaf.germ ⊤ (pullback.snd f g w) trivial).hom.toAlgebra
     ∃ ψ : X.presheaf.stalk (pullback.fst f g w) ⊗[A] Y.presheaf.stalk (pullback.snd f g w) →+*
         (pullback f g).presheaf.stalk w,
@@ -64,13 +66,13 @@ theorem exists_isLocalization_atPrime_stalk_pullback_tensorProduct
         Y.presheaf.stalk (pullback.snd f g w)) ((pullback f g).presheaf.stalk w) := ψ.toAlgebra
       IsLocalization.AtPrime ((pullback f g).presheaf.stalk w)
         (Ideal.comap ψ (IsLocalRing.maximalIdeal ((pullback f g).presheaf.stalk w))) := by
-  let W := (pullback f g : Scheme.{u})
+  let W := (pullback f g : AlgebraicGeometry.Scheme.{u})
   let p₁ : W ⟶ X := pullback.fst f g
   let p₂ : W ⟶ Y := pullback.snd f g
   let ax : CommRingCat.of A ⟶ X.presheaf.stalk (p₁ w) :=
-    (Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ (p₁ w) trivial
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ (p₁ w) trivial
   let ay : CommRingCat.of A ⟶ Y.presheaf.stalk (p₂ w) :=
-    (Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ (p₂ w) trivial
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of A)).inv ≫ g.appTop ≫ Y.presheaf.germ ⊤ (p₂ w) trivial
   let : Algebra A (X.presheaf.stalk (p₁ w)) := ax.hom.toAlgebra
   let : Algebra A (Y.presheaf.stalk (p₂ w)) := ay.hom.toAlgebra
   let P : CommRingCat.{u} :=
@@ -85,12 +87,12 @@ theorem exists_isLocalization_atPrime_stalk_pullback_tensorProduct
       Algebra.TensorProduct.includeRight.toRingHom
   have hpo : IsPushout ax ay il ir :=
     CommRingCat.isPushout_tensorProduct A (X.presheaf.stalk (p₁ w)) (Y.presheaf.stalk (p₂ w))
-  have hax : Spec.map ax = X.fromSpecStalk (p₁ w) ≫ f := specMap_stalkStructureMap' f (p₁ w)
-  have hay : Spec.map ay = Y.fromSpecStalk (p₂ w) ≫ g := specMap_stalkStructureMap' g (p₂ w)
+  have hax : AlgebraicGeometry.Spec.map ax = X.fromSpecStalk (p₁ w) ≫ f := specMap_stalkStructureMap' f (p₁ w)
+  have hay : AlgebraicGeometry.Spec.map ay = Y.fromSpecStalk (p₂ w) ≫ g := specMap_stalkStructureMap' g (p₂ w)
   have hab : ax ≫ p₁.stalkMap w = ay ≫ p₂.stalkMap w := by
-    apply Spec.map_injective
-    rw [Spec.map_comp ax, Spec.map_comp ay, hax, hay, ← Category.assoc, ← Category.assoc,
-      Scheme.SpecMap_stalkMap_fromSpecStalk, Scheme.SpecMap_stalkMap_fromSpecStalk,
+    apply AlgebraicGeometry.Spec.map_injective
+    rw [AlgebraicGeometry.Spec.map_comp ax, AlgebraicGeometry.Spec.map_comp ay, hax, hay, ← Category.assoc, ← Category.assoc,
+      AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk, AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk,
       Category.assoc, Category.assoc]
     exact congrArg (W.fromSpecStalk w ≫ ·) pullback.condition
   let Φ : P ⟶ W.presheaf.stalk w := hpo.desc (p₁.stalkMap w) (p₂.stalkMap w) hab
@@ -99,65 +101,66 @@ theorem exists_isLocalization_atPrime_stalk_pullback_tensorProduct
   refine ⟨Φ.hom, ?_, ?_, ?_⟩
   · exact congrArg CommRingCat.Hom.hom hleft
   · exact congrArg CommRingCat.Hom.hom hright
-  have hsq : IsPullback (Spec.map il) (Spec.map ir) (Spec.map ax) (Spec.map ay) :=
-    isPullback_SpecMap_of_isPushout ax ay il ir hpo
-  let m : pullback (Spec.map ax) (Spec.map ay) ⟶ W :=
-    pullback.map (Spec.map ax) (Spec.map ay) f g (X.fromSpecStalk (p₁ w))
+  have hsq : IsPullback (AlgebraicGeometry.Spec.map il) (AlgebraicGeometry.Spec.map ir) (AlgebraicGeometry.Spec.map ax) (AlgebraicGeometry.Spec.map ay) :=
+    AlgebraicGeometry.isPullback_SpecMap_of_isPushout ax ay il ir hpo
+  let m : pullback (AlgebraicGeometry.Spec.map ax) (AlgebraicGeometry.Spec.map ay) ⟶ W :=
+    pullback.map (AlgebraicGeometry.Spec.map ax) (AlgebraicGeometry.Spec.map ay) f g (X.fromSpecStalk (p₁ w))
       (Y.fromSpecStalk (p₂ w)) (𝟙 _) ((Category.comp_id _).trans hax)
       ((Category.comp_id _).trans hay)
-  have : Flat (X.fromSpecStalk (p₁ w)) := flat_fromSpecStalk X (p₁ w)
-  have : Flat (Y.fromSpecStalk (p₂ w)) := flat_fromSpecStalk Y (p₂ w)
-  have hmflat : Flat m :=
-    MorphismProperty.pullbackMap (P := @Flat) (f := Spec.map ax) (g := Spec.map ay)
+  have : AlgebraicGeometry.Flat (X.fromSpecStalk (p₁ w)) := flat_fromSpecStalk X (p₁ w)
+  have : AlgebraicGeometry.Flat (Y.fromSpecStalk (p₂ w)) := flat_fromSpecStalk Y (p₂ w)
+  have hmflat : AlgebraicGeometry.Flat m :=
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.Flat) (f := AlgebraicGeometry.Spec.map ax) (g := AlgebraicGeometry.Spec.map ay)
       (f' := f) (g' := g) inferInstance inferInstance hax hay
-  have : MorphismProperty.IsStableUnderComposition @IsPreimmersion :=
+  have : MorphismProperty.IsStableUnderComposition @AlgebraicGeometry.IsPreimmersion :=
     MorphismProperty.IsMultiplicative.toIsStableUnderComposition
-  have hmpre : IsPreimmersion m :=
-    MorphismProperty.pullbackMap (P := @IsPreimmersion) (f := Spec.map ax) (g := Spec.map ay)
+  have hmpre : AlgebraicGeometry.IsPreimmersion m :=
+    MorphismProperty.pullbackMap (P := @AlgebraicGeometry.IsPreimmersion) (f := AlgebraicGeometry.Spec.map ax) (g := AlgebraicGeometry.Spec.map ay)
       (f' := f) (g' := g) inferInstance inferInstance hax hay
-  let v : Spec P ⟶ W := hsq.isoPullback.hom ≫ m
-  have hvleft : v ≫ p₁ = Spec.map il ≫ X.fromSpecStalk (p₁ w) := by
+  let v : AlgebraicGeometry.Spec P ⟶ W := hsq.isoPullback.hom ≫ m
+  have hvleft : v ≫ p₁ = AlgebraicGeometry.Spec.map il ≫ X.fromSpecStalk (p₁ w) := by
     simp only [v, m, p₁, pullback.map, Category.assoc, pullback.lift_fst,
       IsPullback.isoPullback_hom_fst_assoc]
-  have hvright : v ≫ p₂ = Spec.map ir ≫ Y.fromSpecStalk (p₂ w) := by
+  have hvright : v ≫ p₂ = AlgebraicGeometry.Spec.map ir ≫ Y.fromSpecStalk (p₂ w) := by
     simp only [v, m, p₂, pullback.map, Category.assoc, pullback.lift_snd,
       IsPullback.isoPullback_hom_snd_assoc]
-  have : Flat v := inferInstance
-  have : IsPreimmersion v := inferInstance
-  have hfac : Spec.map Φ ≫ v = W.fromSpecStalk w := by
+  have : AlgebraicGeometry.Flat v := inferInstance
+  have : AlgebraicGeometry.IsPreimmersion v := inferInstance
+  have hfac : AlgebraicGeometry.Spec.map Φ ≫ v = W.fromSpecStalk w := by
     apply pullback.hom_ext
-    · rw [Category.assoc, hvleft, ← Category.assoc, ← Spec.map_comp, hleft,
-        Scheme.SpecMap_stalkMap_fromSpecStalk]
-    · rw [Category.assoc, hvright, ← Category.assoc, ← Spec.map_comp, hright,
-        Scheme.SpecMap_stalkMap_fromSpecStalk]
-  let q : Spec P := Spec.map Φ (IsLocalRing.closedPoint (W.presheaf.stalk w))
+    · rw [Category.assoc, hvleft, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hleft,
+        AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
+    · rw [Category.assoc, hvright, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp, hright,
+        AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]
+  let q : AlgebraicGeometry.Spec P := AlgebraicGeometry.Spec.map Φ (IsLocalRing.closedPoint (W.presheaf.stalk w))
   have : IsIso (v.stalkMap q) := isIso_stalkMap_of_flat_isPreimmersion v q
-  let ρ : (Spec P).presheaf.stalk q ⟶ W.presheaf.stalk w :=
-    Scheme.stalkClosedPointTo (Spec.map Φ)
+  let ρ : (AlgebraicGeometry.Spec P).presheaf.stalk q ⟶ W.presheaf.stalk w :=
+    AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map Φ)
   have hρcomp : IsIso (v.stalkMap q ≫ ρ) := by
-    have h : IsIso (Scheme.stalkClosedPointTo (Spec.map Φ ≫ v)) := by
-      rw [hfac, Scheme.stalkClosedPointTo_fromSpecStalk]
+    have h : IsIso (AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map Φ ≫ v)) := by
+      rw [hfac, AlgebraicGeometry.Scheme.stalkClosedPointTo_fromSpecStalk]
       infer_instance
-    change IsIso (v.stalkMap ((Spec.map Φ) (IsLocalRing.closedPoint (W.presheaf.stalk w))) ≫
-      Scheme.stalkClosedPointTo (Spec.map Φ))
-    rwa [← Scheme.stalkClosedPointTo_comp]
+    change IsIso (v.stalkMap ((AlgebraicGeometry.Spec.map Φ) (IsLocalRing.closedPoint (W.presheaf.stalk w))) ≫
+      AlgebraicGeometry.Scheme.stalkClosedPointTo (AlgebraicGeometry.Spec.map Φ))
+    rwa [← AlgebraicGeometry.Scheme.stalkClosedPointTo_comp]
   have : IsIso ρ := (isIso_comp_left_iff _ _).mp hρcomp
-  let : Algebra P ((Spec P).presheaf.stalk q) := StructureSheaf.stalkAlgebra P q
-  have hmap : CommRingCat.ofHom (algebraMap P ((Spec P).presheaf.stalk q)) ≫ ρ = Φ := by
-    change StructureSheaf.toStalk P q ≫ ρ = Φ
-    change ((Scheme.ΓSpecIso P).inv ≫ (Spec P).presheaf.germ ⊤ q trivial) ≫ ρ = Φ
-    rw [Category.assoc, Scheme.germ_stalkClosedPointTo_Spec]
+  let : Algebra P ((AlgebraicGeometry.Spec P).presheaf.stalk q) := AlgebraicGeometry.StructureSheaf.stalkAlgebra P q
+  have hmap : CommRingCat.ofHom (algebraMap P ((AlgebraicGeometry.Spec P).presheaf.stalk q)) ≫ ρ = Φ := by
+    change AlgebraicGeometry.StructureSheaf.toStalk P q ≫ ρ = Φ
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso P).inv ≫ (AlgebraicGeometry.Spec P).presheaf.germ ⊤ q trivial) ≫ ρ = Φ
+    rw [Category.assoc, AlgebraicGeometry.Scheme.germ_stalkClosedPointTo_Spec]
     simp
-  let e : ((Spec P).presheaf.stalk q : Type u) ≃+* W.presheaf.stalk w :=
+  let e : ((AlgebraicGeometry.Spec P).presheaf.stalk q : Type u) ≃+* W.presheaf.stalk w :=
     (asIso ρ).commRingCatIsoToRingEquiv
   let : Algebra P (W.presheaf.stalk w) := Φ.hom.toAlgebra
-  let ae : ((Spec P).presheaf.stalk q : Type u) ≃ₐ[P] W.presheaf.stalk w :=
+  let ae : ((AlgebraicGeometry.Spec P).presheaf.stalk q : Type u) ≃ₐ[P] W.presheaf.stalk w :=
     AlgEquiv.ofCommutes e (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hmap) r)
   have : q.asIdeal.IsPrime := q.isPrime
-  have : IsLocalization.AtPrime ((Spec P).presheaf.stalk q) q.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk P q
+  have : IsLocalization.AtPrime ((AlgebraicGeometry.Spec P).presheaf.stalk q) q.asIdeal :=
+    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk P q
   exact IsLocalization.isLocalization_of_algEquiv q.asIdeal.primeCompl ae
 
 end AlgebraicGeometry
 
 end
+end Stacks

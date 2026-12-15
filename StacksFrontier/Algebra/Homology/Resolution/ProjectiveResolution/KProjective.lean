@@ -34,6 +34,7 @@ Lifting and homotopy properties of K-projective complexes ([Stacks, Tag 0648], [
 projective resolutions of complexes ([Stacks, Tag 064C]).
 -/
 
+namespace Stacks
 section
 
 /-!
@@ -188,7 +189,7 @@ K-projective complex, projective resolution, quasi-isomorphism, homotopy, derive
 
 universe w v u u' v'
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 section Homotopy
 
@@ -434,7 +435,7 @@ section Horseshoe
 
 open Category Limits Preadditive
 
-open HomologicalComplex HomologicalComplex.HomologySequence CategoryTheory.ComposableArrows in
+open _root_.HomologicalComplex HomologicalComplex.HomologySequence CategoryTheory.ComposableArrows in
 /-- **Two out of three for quasi-isomorphisms.** A morphism of short exact sequences of
 homological complexes which is a quasi-isomorphism on the two outer terms is one on the
 middle term. This is the `τ₂` analogue of
@@ -668,6 +669,7 @@ private theorem exists_shortExact_isProjectiveResolution_aux {C : Type u} [Categ
     (twist_shortExact δ hδcoc) hS hR1 inferInstance
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
@@ -696,3 +698,4 @@ end Horseshoe
 end
 
 end
+end Stacks

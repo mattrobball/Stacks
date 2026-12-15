@@ -41,23 +41,25 @@ applying the map in the fibre.
 * [Stacks Project, Tag 0458](https://stacks.math.columbia.edu/tag/0458)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The category fibred in groupoids attached to a set-valued presheaf on the big fppf site
 of `S`: the Grothendieck construction of the presheaf of discrete groupoids it defines. -/
 def fibredCategory
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
-    CatFiberedInGroupoids (BigFppfOver B S hS) :=
-  CatFiberedInGroupoids.mk (presheafOfGroupoids (F ⋙ typeToGrpd))
-    (isFiberedInGroupoids_presheafOfGroupoids (F ⋙ typeToGrpd))
+    CategoryTheory.CatFiberedInGroupoids (BigFppfOver B S hS) :=
+  CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.presheafOfGroupoids (F ⋙ CategoryTheory.typeToGrpd))
+    (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids (F ⋙ CategoryTheory.typeToGrpd))
 
 /-- The 1-morphism of categories fibred in groupoids induced by a map `a` of set-valued
 presheaves, together with its value on objects: it sends `(U, x)` to `(U, a_U(x))`. -/
@@ -66,7 +68,7 @@ def associatedMap
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : F ⟶ G) :
     {f : fibredCategory B S hS F ⟶ fibredCategory B S hS G //
       ∀ x : (fibredCategory B S hS F).val.obj,
-      HEq ((CatFiberedInGroupoids.homFunctor f).obj x).fiber
+      HEq ((CategoryTheory.CatFiberedInGroupoids.homFunctor f).obj x).fiber
           (Discrete.mk (a.app (Opposite.op x.base)
             (Discrete.as (show Discrete (F.obj (Opposite.op x.base)) from x.fiber))))} := by
   let f : (fibredCategory B S hS F).val.obj ⥤ (fibredCategory B S hS G).val.obj :=
@@ -91,7 +93,7 @@ def associatedMap
         refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl) ?_
         apply Discrete.hom_eq }
   let bf : (fibredCategory B S hS F).val ⥤ᵇ (fibredCategory B S hS G).val := ⟨f, rfl⟩
-  exact ⟨(CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm bf, fun _ => HEq.rfl⟩
+  exact ⟨(CategoryTheory.CatFiberedInGroupoids.homEquivBasedFunctor _ _).symm bf, fun _ => HEq.rfl⟩
 
 /-- The 1-morphism attached to a map `a : F ⟶ G` of set-valued presheaves sends the pair
 `(U, x)` to the pair `(U, a_U(x))`. -/
@@ -102,7 +104,7 @@ theorem associatedMap_obj
     (associatedMap B S hS a).val.hom.obj x =
       ⟨x.base, Discrete.mk (a.app (Opposite.op x.base) x.fiber.as)⟩ := by
   have hb := congrArg (fun H => H.obj x)
-    (CatFiberedInGroupoids.homFunctor_comp_p (associatedMap B S hS a).val)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (associatedMap B S hS a).val)
   have hf := (associatedMap B S hS a).property x
   change ((associatedMap B S hS a).val.hom.obj x).base = x.base at hb
   generalize (associatedMap B S hS a).val.hom.obj x = t at *
@@ -120,7 +122,7 @@ section Hom
 
 open CategoryTheory.PresheafOfCategories
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A 1-morphism into the category attached to a presheaf of sets is determined by the family
@@ -131,7 +133,7 @@ theorem hom_ext_of_section (f g : 𝒳 ⟶ fibredCategory B S hS F)
     (h : ∀ x, sectionOfBasedFunctor f.hom.toFunctor f.hom.w x =
       sectionOfBasedFunctor g.hom.toFunctor g.hom.w x) : f = g :=
   Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext' (eq_of_sections_eq _ _ f.hom.w g.hom.w h))
+    (CategoryTheory.BasedCategory.BasedFunctor.ext' (eq_of_sections_eq _ _ f.hom.w g.hom.w h))
 
 /-- The element named by a 1-morphism at an object depends only on the image of that object. -/
 theorem section_eq_of_obj_eq (f g : 𝒳 ⟶ fibredCategory B S hS F) (x : 𝒳.val.obj)
@@ -158,7 +160,7 @@ theorem obj_eq_mk_section (f : 𝒳 ⟶ fibredCategory B S hS F) (x : 𝒳.val.o
 equal. -/
 theorem hom_eq_of_hom₂ {f g : 𝒳 ⟶ fibredCategory B S hS F} (η : f ⟶ g) : f = g :=
   Bicategory.InducedBicategory.hom_ext
-    (BasedCategory.BasedFunctor.ext' (eq_of_vertical_natTrans f.hom.w g.hom.w η.hom.toNatTrans
+    (CategoryTheory.BasedCategory.BasedFunctor.ext' (eq_of_vertical_natTrans f.hom.w g.hom.w η.hom.toNatTrans
       fun x => η.hom.isHomLift' x))
 
 /-- A 2-morphism between two 1-morphisms into the category attached to a presheaf of sets is
@@ -185,3 +187,4 @@ end Hom
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

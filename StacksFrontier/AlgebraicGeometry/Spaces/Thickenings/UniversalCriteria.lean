@@ -66,16 +66,18 @@ pull back to.
 * [Stacks Project, Tag 0262](https://stacks.math.columbia.edu/tag/0262)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The inverse image of an `n`th-order thickening along an étale morphism of algebraic spaces
 is an `n`th-order thickening: on an étale chart `V` of the source the defining ideal of the
@@ -84,7 +86,7 @@ target obtained by composing `V` with the morphism. -/
 private theorem isNthOrderThickening_preimage_of_etale {n : ℕ} {X Y : AlgebraicSpaces B S hS}
     (f : Y.obj ⟶ X.obj)
     (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (G : Subfunctor X.obj) (hG : IsNthOrderThickening B S hS n X G) :
     IsNthOrderThickening B S hS n Y (G.preimage f) := by
@@ -102,7 +104,7 @@ is a first-order thickening. -/
 private theorem isFirstOrderThickening_preimage_of_etale {X Y : AlgebraicSpaces B S hS}
     (f : Y.obj ⟶ X.obj)
     (hf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f)
     (G : Subfunctor X.obj) (hG : IsFirstOrderThickening B S hS X G) :
     IsFirstOrderThickening B S hS Y (G.preimage f) :=
@@ -116,9 +118,9 @@ private theorem presheaf_etale_yoneda_map_comp {T' : AlgebraicSpaces B S hS}
     (hj : _root_.AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j))
     (m : yoneda.obj W ⟶ T'.obj)
     (hm : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) m) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) m) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map j ≫ m) := by
   have hmul := (isMultiplicative_presheaf_etale B S hS).toIsStableUnderComposition
   exact MorphismProperty.comp_mem _ _ _
@@ -138,7 +140,7 @@ private theorem lift_cond_restrict
   refine ⟨?_, by rw [Category.assoc, hc2, Category.assoc]⟩
   have hsq : T.fromPreimage (n ≫ m) ≫ T.ι = ((T.preimage (n ≫ m)).ι ≫ n) ≫ m := by
     rw [Subfunctor.fromPreimage_ι, Category.assoc]
-  have hpb := Subfunctor.isPullback_preimage m T
+  have hpb := CategoryTheory.Subfunctor.isPullback_preimage m T
   obtain ⟨ψ, h1, h2⟩ : ∃ ψ : (T.preimage (n ≫ m)).toFunctor ⟶ (T.preimage m).toFunctor,
       ψ ≫ T.fromPreimage m = T.fromPreimage (n ≫ m) ∧
         ψ ≫ (T.preimage m).ι = (T.preimage (n ≫ m)).ι ≫ n :=
@@ -167,9 +169,9 @@ arrow `U ⟶ Y` which agrees on the two projections of any kernel pair of `f` co
 private theorem atlas_descent {T' : AlgebraicSpaces B S hS} {U : BigFppfOver B S hS}
     (f : yoneda.obj U ⟶ T'.obj)
     (hsurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hetale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hY : Presheaf.IsSheaf (BigFppfOver.topology B S hS) Y) :
     (∀ c d : T'.obj ⟶ Y, f ≫ c = f ≫ d → c = d) ∧
@@ -215,7 +217,7 @@ private theorem lift_existsUnique_of_chart_lifting
     (a : T.toFunctor ⟶ Z.toFunctor) (b : T'.obj ⟶ X.obj)
     (hchart : ∀ {W : BigFppfOver B S hS} (m : yoneda.obj W ⟶ T'.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) m →
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) m →
       ∃! c : yoneda.obj W ⟶ Z'.obj,
         (T.preimage m).ι ≫ c = T.fromPreimage m ≫ a ≫ Z.ι ∧ c ≫ p.hom = m ≫ b) :
     ∃! c : T'.obj ⟶ Z'.obj, (T.ι ≫ c = a ≫ Z.ι) ∧ (c ≫ p.hom = b) := by
@@ -243,9 +245,9 @@ private theorem lift_existsUnique_of_chart_lifting
     have : Sheaf.IsLocallySurjective qSh := isLocallySurjective_of_surjective_etale B S hS
       (T.fromPreimage f)
       ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-        (Subfunctor.isPullback_preimage f T).flip hsurj)
+        (CategoryTheory.Subfunctor.isPullback_preimage f T).flip hsurj)
       ((MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
-        (Subfunctor.isPullback_preimage f T).flip hetale)
+        (CategoryTheory.Subfunctor.isPullback_preimage f T).flip hetale)
     have : Epi qSh := inferInstance
     let ZF : Sheaf J (Type u) := ⟨Z'.obj, Z'.property.isSheaf⟩
     have h' : qSh ≫ (⟨T.ι ≫ c⟩ : _ ⟶ ZF) = qSh ≫ ⟨a ≫ Z.ι⟩ := by
@@ -276,7 +278,7 @@ private theorem lift_chart_existsUnique_of_scheme_lifting
     (comm : T.ι ≫ b = a ≫ Z.ι ≫ p.hom)
     {W : BigFppfOver B S hS} (m : yoneda.obj W ⟶ T'.obj)
     (hm : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) m) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) m) :
     ∃! c : yoneda.obj W ⟶ Z'.obj,
       (T.preimage m).ι ≫ c = T.fromPreimage m ≫ a ≫ Z.ι ∧ c ≫ p.hom = m ≫ b := by
   simpa only [Category.assoc] using
@@ -383,7 +385,7 @@ private theorem lift_unique_of_affine_lifting_chart
     (a : T.toFunctor ⟶ Z.toFunctor) (b : T'.obj ⟶ X.obj)
     {W : BigFppfOver B S hS} (m : yoneda.obj W ⟶ T'.obj)
     (hm : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) m)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) m)
     (c d : yoneda.obj W ⟶ Z'.obj)
     (hc1 : (T.preimage m).ι ≫ c = T.fromPreimage m ≫ a ≫ Z.ι)
     (hc2 : c ≫ p.hom = m ≫ b)
@@ -441,7 +443,7 @@ private theorem lift_exists_of_affine_lifting_chart
     (comm : T.ι ≫ b = a ≫ Z.ι ≫ p.hom)
     {W : BigFppfOver B S hS} (m : yoneda.obj W ⟶ T'.obj)
     (hm : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) m) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) m) :
     ∃ c : yoneda.obj W ⟶ Z'.obj,
       (T.preimage m).ι ≫ c = T.fromPreimage m ≫ a ≫ Z.ι ∧ c ≫ p.hom = m ≫ b := by
   classical
@@ -451,7 +453,7 @@ private theorem lift_exists_of_affine_lifting_chart
   have hoiI : ∀ k, _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (r k)) := hoi
   have hmk : ∀ k, (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)))
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)))
       (yoneda.map (r k) ≫ m) := fun k ↦ by
     have _ : _root_.AlgebraicGeometry.IsOpenImmersion
       ((BigFppfOver.toScheme B S hS).map (r k)) := hoi k
@@ -572,3 +574,4 @@ theorem isUniversalFirstOrderThickening_iff_affine_lifting
 end AlgebraicGeometry.Space
 
 end
+end Stacks

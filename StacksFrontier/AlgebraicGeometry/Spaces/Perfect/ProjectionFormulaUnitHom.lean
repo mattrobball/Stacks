@@ -30,6 +30,7 @@ of `D(𝒪_Y)`, it is compatible with the boundary maps of distinguished triangl
   `D_QCoh(𝒪_Y)` for `f` quasi-compact and quasi-separated and `P ∈ D_QCoh(𝒪_X)`.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
 attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
@@ -38,16 +39,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open Stacks.Cohomology.DerivedPushforward (derivedPushforward)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS}
 
 /-- `Lf^*𝒪_Y[0] ≅ 𝒪_X[0]` for a morphism of algebraic spaces. -/
@@ -85,7 +87,7 @@ theorem smallEtaleProjectionFormulaMap_natural_right (f : X ⟶ Y)
           (Y := smallEtaleRingedTopos B S hS _) (smallEtaleRingedToposHom B S hS f)).map
           (((smallEtaleDerivedTensor B S hS X).obj P).map
             ((smallEtaleDerivedModulePullback B S hS f).map k)) :=
-  adjunctionTensorMap_natural_right_curried (smallEtaleDerivedModuleAdjunction B S hS f)
+  CategoryTheory.adjunctionTensorMap_natural_right_curried (smallEtaleDerivedModuleAdjunction B S hS f)
     (smallEtaleDerivedTensor B S hS Y) (smallEtaleDerivedTensor B S hS X)
     (smallEtaleDerivedPullbackTensorIso f).hom P k
 
@@ -180,3 +182,4 @@ theorem isIso_unitHomProjectionFormula_app (f : X ⟶ Y) (hfqc : IsQuasiCompact 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

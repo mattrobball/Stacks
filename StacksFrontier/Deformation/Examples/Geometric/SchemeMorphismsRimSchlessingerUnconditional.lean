@@ -33,9 +33,10 @@ assertion with no hypothesis. Together with that theorem it is the whole of Stac
 * [Stacks Project, Tag 06JC](https://stacks.math.columbia.edu/tag/06JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -82,3 +83,4 @@ theorem isDeformationCategory_schemeMorphismDeformationCategoryProjection {X Y :
 end Deformation.Examples
 
 end
+end Stacks

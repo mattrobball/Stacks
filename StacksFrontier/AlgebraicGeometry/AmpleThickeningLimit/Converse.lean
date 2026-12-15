@@ -34,7 +34,7 @@ hypothesis beyond the source's, and states the biconditional.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules Stacks.SheafOfModules.Invertible
 
 universe u

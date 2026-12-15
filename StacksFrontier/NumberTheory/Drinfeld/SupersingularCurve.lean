@@ -469,8 +469,8 @@ public theorem exists_unique_infinitePlace :
   have key := prod_resCard_pow_ord_le (ZMod 2) (gen (ZMod 2) K)⁻¹
     (gen_inv_transcendental (ZMod 2) K) (f := X) X_ne_zero T hT
   rw [finrank_adjoin_gen_inv, natDegree_X, mul_one, Nat.card_zmod] at key
-  have hdeg : degree (ZMod 2) K ≤ 2 := finrank_adjoin_x_le
-  have hRHS : 2 ^ degree (ZMod 2) K ≤ 4 :=
+  have hdeg : GlobalFunctionField.degree (ZMod 2) K ≤ 2 := finrank_adjoin_x_le
+  have hRHS : 2 ^ GlobalFunctionField.degree (ZMod 2) K ≤ 4 :=
     (Nat.pow_le_pow_right (by norm_num) hdeg).trans (by norm_num)
   have hfac : ∀ v ∈ T,
       4 ≤ v.resCard ^ (v.ord (aeval (gen (ZMod 2) K)⁻¹ (X : (ZMod 2)[X]))).toNat := by

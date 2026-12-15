@@ -39,16 +39,18 @@ underlying topological space lie in one universe.
 * [Stacks Project, Tag 08TN](https://stacks.math.columbia.edu/tag/08TN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 open Stacks.Sheaves.RingedSpaceDifferentials (inverseImageSheaf inverseImageStructureMap)
 
 universe u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
 /-- The naive cotangent complex `NL_f = NL_{X/Y}` of a morphism of ringed spaces
 `f : (X, 𝒪_X) ⟶ (Y, 𝒪_Y)`: the naive cotangent complex of the homomorphism of sheaves of rings
@@ -106,3 +108,4 @@ theorem naiveCotangentComplex_d_negOne_zero :
 end AlgebraicGeometry.RingedSpace
 
 end
+end Stacks

@@ -25,15 +25,17 @@ functors.
   faithful.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison `𝓕 ↦ 𝓕^a` from quasi-coherent Zariski modules on the scheme underlying `U`
 to modules on the algebraic space `h_U`. -/
@@ -42,7 +44,7 @@ noncomputable abbrev representedModuleFunctor (U : BigFppfOver B S hS) :
         ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory ⥤
       Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property :=
   ObjectProperty.ι _ ⋙
-    _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS U).functor
 
@@ -55,7 +57,7 @@ noncomputable def representedModuleFunctorPullbackIso {U' U : BigFppfOver B S hS
   Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (representedSmallEtaleModuleEquivalencePullbackIso B S hS g) ≪≫
     (Functor.associator _ _ _).symm ≪≫
-    Functor.isoWhiskerRight (_root_.AlgebraicGeometry.SmallEtale.associatedModuleBaseChangeIso
+    Functor.isoWhiskerRight (SmallEtale.associatedModuleBaseChangeIso
       (associatedBigEtaleSite B) g.left).symm _ ≪≫ Functor.associator _ _ _) ≪≫
     (Functor.associator _ _ _).symm
 
@@ -68,7 +70,7 @@ noncomputable def representedModuleFunctorFullyFaithful (U : BigFppfOver B S hS)
 /-- Every quasi-coherent module on `h_U` is in the essential image of the comparison. -/
 theorem exists_representedModuleFunctor_iso (U : BigFppfOver B S hS)
     (M : Modules.{u, u} B S hS (schemeSpace U).obj
-        (schemeSpace U).property) (hM : M.IsQuasicoherentOnSite) :
+        (schemeSpace U).property) (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
     ∃ N, Nonempty ((representedModuleFunctor B S hS U).obj N ≅ M) :=
   ⟨(representedQuasicoherentSchemeEquivalence B S hS U).inverse.obj ⟨M, hM⟩,
     ⟨(ObjectProperty.ι _).mapIso
@@ -77,24 +79,24 @@ theorem exists_representedModuleFunctor_iso (U : BigFppfOver B S hS)
 /-- The inverse image of the comparison of a quasi-coherent module, along a morphism of affine
 schemes of the site, has central natural endomorphisms. -/
 theorem natEndCentral_representedModuleFunctor_comp_modulePullback {U' U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (g : U' ⟶ U) :
-    (representedModuleFunctor B S hS U ⋙
-      modulePullback B S hS (schemeSpaceMap g)).NatEndCentral := by
-  refine Functor.NatEndCentral.of_iso (representedModuleFunctorPullbackIso B S hS g) ?_
-  refine Functor.NatEndCentral.comp (representedModuleFunctorFullyFaithful B S hS U') ?_
-  exact Functor.NatEndCentral.of_comp_faithful (d := ObjectProperty.ι _)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (g : U' ⟶ U) :
+    (CategoryTheory.Functor.NatEndCentral (representedModuleFunctor B S hS U ⋙
+      modulePullback B S hS (schemeSpaceMap g))) := by
+  refine CategoryTheory.Functor.NatEndCentral.of_iso (representedModuleFunctorPullbackIso B S hS g) ?_
+  refine CategoryTheory.Functor.NatEndCentral.comp (representedModuleFunctorFullyFaithful B S hS U') ?_
+  exact CategoryTheory.Functor.NatEndCentral.of_comp_faithful (d := ObjectProperty.ι _)
     (Scheme.Modules.natEndCentral_pullback_of_isAffine ((BigFppfOver.toScheme B S hS).map g))
 
 /-- The inverse image along a morphism of affine represented algebraic spaces has central
 natural endomorphisms on quasi-coherent modules: every natural endomorphism of `g^*` commutes
 with every morphism `g^*M ⟶ g^*N`. -/
 theorem natEndCentral_modulePullback_schemeSpaceMap {U' U : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (g : U' ⟶ U) :
-    ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U')]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)] (g : U' ⟶ U) :
+    (CategoryTheory.Functor.NatEndCentral ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (representedStructureRingSheaf B S hS U)).ι ⋙
-        modulePullback B S hS (schemeSpaceMap g)).NatEndCentral := by
+        modulePullback B S hS (schemeSpaceMap g))) := by
   let P := SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
     (representedStructureRingSheaf B S hS U)
   let e : (SheafOfModules.isQuasicoherent
@@ -102,9 +104,10 @@ theorem natEndCentral_modulePullback_schemeSpaceMap {U' U : BigFppfOver B S hS}
     (representedQuasicoherentSchemeEquivalence B S hS U).functor
   have : e.EssSurj := inferInstanceAs
     (representedQuasicoherentSchemeEquivalence B S hS U).functor.EssSurj
-  exact Functor.NatEndCentral.of_comp (e := e)
+  exact CategoryTheory.Functor.NatEndCentral.of_comp (e := e)
     (natEndCentral_representedModuleFunctor_comp_modulePullback B S hS g)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

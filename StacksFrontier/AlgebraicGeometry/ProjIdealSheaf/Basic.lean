@@ -78,11 +78,13 @@ degree one, so the generating set only has to be enlarged.
 * [Stacks Project, Tag 02OR](https://stacks.math.columbia.edu/tag/02OR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory TopologicalSpace Opposite
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -90,18 +92,19 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 homogeneous of degree one and generate the ring over the constants, hence a fortiori over the
 larger base of all degree-zero elements. -/
 theorem adjoin_homogeneousSubmodule_one_eq_top (ι R : Type*) [CommRing R] :
-    Algebra.adjoin (homogeneousSubmodule ι R 0)
-      ((homogeneousSubmodule ι R 1 : Submodule R (MvPolynomial ι R)) :
+    Algebra.adjoin (_root_.MvPolynomial.homogeneousSubmodule ι R 0)
+      ((_root_.MvPolynomial.homogeneousSubmodule ι R 1 : Submodule R (MvPolynomial ι R)) :
         Set (MvPolynomial ι R)) = ⊤ := by
   refine Stacks.Algebra.adjoin_eq_top_of_isScalarTower (R := R) _ (top_unique ?_)
-  rw [← adjoin_range_X (R := R) (σ := ι)]
-  exact Algebra.adjoin_mono (by rintro _ ⟨i, rfl⟩; exact isHomogeneous_X R i)
+  rw [← _root_.MvPolynomial.adjoin_range_X (R := R) (σ := ι)]
+  exact Algebra.adjoin_mono (by rintro _ ⟨i, rfl⟩; exact _root_.MvPolynomial.isHomogeneous_X R i)
 
 end MvPolynomial
 
 namespace AlgebraicGeometry.ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
-open AlgebraicGeometry
+open AlgebraicGeometry _root_.AlgebraicGeometry
 
 universe u w
 
@@ -115,8 +118,8 @@ coinciding `IsInvertible` classes. -/
 @[ega "II 8.6.4" "partial"]
 theorem algebraicGeometry_isInvertible_twistingSheaf
     (hgen : Algebra.adjoin (𝒮 0) ((𝒮 1 : Set S)) = ⊤) (n : ℤ) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 n) :=
+    AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 n) :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
     (Stacks.AlgebraicGeometry.ProjDegreeOne.isInvertible_twistingSheaf 𝒮 hgen n)
 
@@ -132,8 +135,8 @@ once over the two coinciding `IsInvertible` classes, exactly as
 `algebraicGeometry_isInvertible_twistingSheaf` crosses its degree-one counterpart. -/
 theorem algebraicGeometry_isInvertible_twistingSheaf_of_cover {ι : Type*} (g : ι → S) (D : ℕ)
     (hg : ∀ k, g k ∈ 𝒮 D) (hcov : ⨆ k, Proj.basicOpen 𝒮 (g k) = ⊤) (n : ℕ) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 ((n • D : ℕ) : ℤ)) :=
+    AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 ((n • D : ℕ) : ℤ)) :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
     (Stacks.AlgebraicGeometry.ProjTwistCommonMultiple.isInvertible_twistingSheaf_of_cover
       𝒮 g (fun _ => D) hg hcov (fun _ => (n : ℤ)) fun _ => by push_cast [smul_eq_mul]; ring)
@@ -143,24 +146,24 @@ when the zero scheme of that section contains `Z`.** Vanishing of the pullback i
 through the zero scheme (Tag 02OR), and factorization through a closed subscheme is an inequality
 of ideal sheaves. -/
 theorem pullbackGlobalSections_degreeSection_eq_zero_iff_zeroScheme_le_ker
-    {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) {n : ℕ} (b : 𝒮 n)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 (n : ℤ))] :
+    {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) {n : ℕ} (b : 𝒮 n)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 (n : ℤ))] :
     pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) = 0 ↔
-      zeroScheme (Proj 𝒮) (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) ≤ i.ker :=
-  (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme (Proj 𝒮)
+      zeroScheme (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) ≤ i.ker :=
+  (pullbackSection_eq_zero_iff_factorsThrough_zeroScheme (AlgebraicGeometry.Proj 𝒮)
       (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) i).trans
     (factorsThrough_ideal_iff_ideal_le_ker _ i)
 
 /-- **The ideal-sheaf criterion for the ideal of a closed subscheme of `Proj`.** An element of `S`
 lies in the ideal of `Z` exactly when, for every `n`, the zero scheme of the twisted section
 attached to its degree-`n` component contains `Z`. -/
-theorem mem_idealOfClosedSubscheme_iff_zeroScheme_le_ker {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem mem_idealOfClosedSubscheme_iff_zeroScheme_le_ker {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i]
-    [∀ n : ℕ, AlgebraicGeometry.SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 (n : ℤ))] (a : S) :
+    [∀ n : ℕ, AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 (n : ℤ))] (a : S) :
     a ∈ idealOfClosedSubscheme 𝒮 i ↔
-      ∀ n : ℕ, zeroScheme (Proj 𝒮) (twistingSheaf 𝒮 (n : ℤ))
+      ∀ n : ℕ, zeroScheme (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 (n : ℤ))
         (degreeSection 𝒮 n (DirectSum.decompose 𝒮 a n)) ≤ i.ker :=
   (mem_idealOfClosedSubscheme_iff 𝒮 i a).trans (forall_congr' fun n =>
     pullbackGlobalSections_degreeSection_eq_zero_iff_zeroScheme_le_ker 𝒮 i
@@ -171,13 +174,13 @@ lies in the ideal of `Z` exactly when, for every degree `n` and every affine ope
 `Proj 𝒮`, the defining ideal over `U` of the zero scheme of the `n`-th twisted section is carried
 to zero by `i`. This is the form in which the condition becomes a statement about ideals of a
 commutative ring. -/
-theorem mem_idealOfClosedSubscheme_iff_forall_affineOpens {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem mem_idealOfClosedSubscheme_iff_forall_affineOpens {Z : Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     [IsClosedImmersion i]
-    [∀ n : ℕ, AlgebraicGeometry.SheafOfModules.IsInvertible (Proj 𝒮).sheaf.obj
-      (Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 (n : ℤ))] (a : S) :
+    [∀ n : ℕ, AlgebraicGeometry.SheafOfModules.IsInvertible (AlgebraicGeometry.Proj 𝒮).sheaf.obj
+      (AlgebraicGeometry.Proj 𝒮).ringCatSheaf.property (twistingSheaf 𝒮 (n : ℤ))] (a : S) :
     a ∈ idealOfClosedSubscheme 𝒮 i ↔
-      ∀ (n : ℕ) (U : (Proj 𝒮).affineOpens),
-        (zeroScheme (Proj 𝒮) (twistingSheaf 𝒮 (n : ℤ))
+      ∀ (n : ℕ) (U : (AlgebraicGeometry.Proj 𝒮).affineOpens),
+        (zeroScheme (AlgebraicGeometry.Proj 𝒮) (twistingSheaf 𝒮 (n : ℤ))
             (degreeSection 𝒮 n (DirectSum.decompose 𝒮 a n))).ideal U ≤
           RingHom.ker (i.app U.val).hom :=
   (mem_idealOfClosedSubscheme_iff_zeroScheme_le_ker 𝒮 i a).trans
@@ -193,8 +196,8 @@ variable (R : Type u) [CommRing R] (d : ℕ)
 degree one. -/
 instance projectiveSpace_isInvertible_twistingSheaf (n : ℤ) :
     AlgebraicGeometry.SheafOfModules.IsInvertible
-      (Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)).sheaf.obj
-      (Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)).ringCatSheaf.property
+      (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)).sheaf.obj
+      (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)).ringCatSheaf.property
       (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin d) R) n) :=
   algebraicGeometry_isInvertible_twistingSheaf _
     (MvPolynomial.adjoin_homogeneousSubmodule_one_eq_top (Fin d) R) n
@@ -203,11 +206,11 @@ instance projectiveSpace_isInvertible_twistingSheaf (n : ℤ) :
 a closed subscheme `Z ⊆ P^{d-1}_R` exactly when, in every degree and over every affine open, the
 defining ideal of the zero scheme of the corresponding twisted section dies on `Z`. -/
 theorem projectiveSpace_mem_idealOfClosedSubscheme_iff {Z : Scheme.{u}}
-    (i : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)) [IsClosedImmersion i]
+    (i : Z ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)) [IsClosedImmersion i]
     (a : MvPolynomial (Fin d) R) :
     a ∈ idealOfClosedSubscheme (MvPolynomial.homogeneousSubmodule (Fin d) R) i ↔
-      ∀ (n : ℕ) (U : (Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)).affineOpens),
-        (zeroScheme (Proj (MvPolynomial.homogeneousSubmodule (Fin d) R))
+      ∀ (n : ℕ) (U : (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin d) R)).affineOpens),
+        (zeroScheme (AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin d) R))
             (twistingSheaf (MvPolynomial.homogeneousSubmodule (Fin d) R) (n : ℤ))
             (degreeSection (MvPolynomial.homogeneousSubmodule (Fin d) R) n
               (DirectSum.decompose (MvPolynomial.homogeneousSubmodule (Fin d) R) a n))).ideal U ≤
@@ -219,3 +222,4 @@ end ProjectiveSpace
 end AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 end
+end Stacks

@@ -50,6 +50,7 @@ flat, formally unramified and locally of finite type, and the Noetherian hypothe
 * [Stacks Project, Tag 0DC6](https://stacks.math.columbia.edu/tag/0DC6)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open IsLocalRing CategoryTheory
@@ -70,23 +71,24 @@ theorem ringKrullDim_eq_of_flat_of_map_maximalIdeal {R S : Type*} [CommRing R] [
   rw [← maximalIdeal_height_eq_ringKrullDim, ← maximalIdeal_height_eq_ringKrullDim, key]
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 /-- **Étale morphisms preserve the dimension of local rings.** Let `g : V' ⟶ V` be flat, formally
 unramified and locally of finite type (for instance étale), with `V` locally Noetherian. Then
 `dim 𝒪_{V', v'} = dim 𝒪_{V, g(v')}` for every `v' ∈ V'`. -/
-theorem ringKrullDim_stalk_eq_of_formallyUnramified {V' V : Scheme} (g : V' ⟶ V) [Flat g]
-    [FormallyUnramified g] [LocallyOfFiniteType g] [IsLocallyNoetherian V] (v' : V') :
+theorem ringKrullDim_stalk_eq_of_formallyUnramified {V' V : AlgebraicGeometry.Scheme} (g : V' ⟶ V) [AlgebraicGeometry.Flat g]
+    [AlgebraicGeometry.FormallyUnramified g] [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.IsLocallyNoetherian V] (v' : V') :
     ringKrullDim (V'.presheaf.stalk v') = ringKrullDim (V.presheaf.stalk (g.base v')) := by
-  have : IsLocallyNoetherian V' := LocallyOfFiniteType.isLocallyNoetherian g
+  have : AlgebraicGeometry.IsLocallyNoetherian V' := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian g
   let := (g.stalkMap v').hom.toAlgebra
   have : IsLocalHom (algebraMap (V.presheaf.stalk (g.base v')) (V'.presheaf.stalk v')) :=
     inferInstanceAs (IsLocalHom (g.stalkMap v').hom)
   have : Module.Flat (V.presheaf.stalk (g.base v')) (V'.presheaf.stalk v') :=
-    Flat.stalkMap g v'
+    AlgebraicGeometry.Flat.stalkMap g v'
   have : Algebra.FormallyUnramified (V.presheaf.stalk (g.base v')) (V'.presheaf.stalk v') :=
-    FormallyUnramified.stalkMap g v'
+    AlgebraicGeometry.FormallyUnramified.stalkMap g v'
   have : Algebra.EssFiniteType (V.presheaf.stalk (g.base v')) (V'.presheaf.stalk v') :=
-    LocallyOfFiniteType.stalkMap g v'
+    AlgebraicGeometry.LocallyOfFiniteType.stalkMap g v'
   exact ringKrullDim_eq_of_flat_of_map_maximalIdeal Algebra.FormallyUnramified.map_maximalIdeal
 
 /-- **Étale morphisms preserve transcendence degrees of points.** Let `g : V' ⟶ V` be formally
@@ -94,8 +96,8 @@ unramified and locally of finite type (for instance étale) and `f : V ⟶ S` an
 `v' ∈ V'`, with `v = g(v')` and `s = f(v)`, the residue field `κ(v')` is a finite separable
 extension of `κ(v)`, so `trdeg_{κ(s)} κ(v') = trdeg_{κ(s)} κ(v)`; here `κ(v')` is a
 `κ(s)`-algebra through `κ(s) ⟶ κ(v) ⟶ κ(v')`. -/
-theorem trdeg_residueField_eq_of_formallyUnramified {S V' V : Scheme} (f : V ⟶ S) (g : V' ⟶ V)
-    [FormallyUnramified g] [LocallyOfFiniteType g] (v' : V') :
+theorem trdeg_residueField_eq_of_formallyUnramified {S V' V : AlgebraicGeometry.Scheme} (f : V ⟶ S) (g : V' ⟶ V)
+    [AlgebraicGeometry.FormallyUnramified g] [AlgebraicGeometry.LocallyOfFiniteType g] (v' : V') :
     letI := (f.residueFieldMap (g.base v')).hom.toAlgebra
     letI := ((g.residueFieldMap v').hom.comp (f.residueFieldMap (g.base v')).hom).toAlgebra
     Algebra.trdeg (S.residueField (f.base (g.base v'))) (V'.residueField v') =
@@ -113,3 +115,4 @@ theorem trdeg_residueField_eq_of_formallyUnramified {S V' V : Scheme} (f : V ⟶
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

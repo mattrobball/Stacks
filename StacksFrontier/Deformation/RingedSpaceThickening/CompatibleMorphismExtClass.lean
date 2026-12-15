@@ -45,13 +45,14 @@ factorization glues to a compatible morphism
 * [Stacks Project, Tag 0GQ0](https://stacks.math.columbia.edu/tag/0GQ0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction HomologicalComplex
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open RingedSpaceModuleAdjunction _root_.HomologicalComplex
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.DerivedPullback.Composition (derivedPullbackComparisonOnComplex)
-open AlgebraicGeometry.RingedSpaceThickening.CompatibleMorphism (comparisonX comparisonY)
+open _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.CompatibleMorphism (comparisonX comparisonY)
 
 universe u v w
 
@@ -241,7 +242,7 @@ theorem mapDoubleIso_inv_comp_pullMap_f_negOne (h : CompatibleMorphism P Q c) :
           (doubleXIso₀ (dβ g Q) ComplexShape.upIntRelNegOneZero).hom =
       h.pullbackConormalMap := by
   rw [HomologicalComplex.comp_f, pullMap_f_negOne]
-  simp only [mapDoubleIso, Iso.symm_inv, doubleMapFunctorIso, asIso_hom, doubleMapFunctorHom,
+  simp only [mapDoubleIso, Iso.symm_inv, HomologicalComplex.doubleMapFunctorIso, asIso_hom, HomologicalComplex.doubleMapFunctorHom,
     mkHomFromDouble_f₀, Category.assoc, Iso.inv_hom_id_assoc]
   rw [← Functor.map_comp_assoc, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
   exact (Category.assoc _ _ _).trans ((congrArg (h.pullbackConormalMap ≫ ·)
@@ -371,3 +372,4 @@ theorem nonempty_compatibleMorphism_iff_pullbackExtClass_eq (P : SquareZeroAlgeb
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

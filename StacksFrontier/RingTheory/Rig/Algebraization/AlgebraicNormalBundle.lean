@@ -36,9 +36,10 @@ is a finite type `A[X]`-algebra whose `(a)`-adic completion is the completed nor
 * [Stacks Project, Tag 0ALQ](https://stacks.math.columbia.edu/tag/0ALQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open MvPolynomial
+open _root_.MvPolynomial
 
 universe u v
 
@@ -269,3 +270,4 @@ end NormalBundle
 end Rig
 
 end
+end Stacks

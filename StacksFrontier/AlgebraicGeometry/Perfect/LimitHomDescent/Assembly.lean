@@ -51,20 +51,20 @@ theorem isQuasicoherent_homology_pb [IsOpenImmersion j] (K : DMod W)
     (n : ℤ) :
     ((DerivedCategory.homologyFunctor V.Modules n).obj ((pb j).obj K)).IsQuasicoherent := by
   have : PreservesFiniteLimits (RingedSpaceModuleAdjunction.modulePullback j.toLRSHom.toShHom) :=
-    pullback_preservesFiniteLimits_of_isOpenImmersion j
+    AlgebraicGeometry.pullback_preservesFiniteLimits_of_isOpenImmersion j
   have : PreservesFiniteColimits (RingedSpaceModuleAdjunction.modulePullback j.toLRSHom.toShHom) :=
     RingedSpaceModuleAdjunction.preservesFiniteColimits_modulePullback _
   exact (SheafOfModules.isQuasicoherent V.ringCatSheaf).prop_of_iso
-    (derivedHomologyMapIso (RingedSpaceModuleAdjunction.modulePullback j.toLRSHom.toShHom) K n ≪≫
+    (AlgebraicGeometry.derivedHomologyMapIso (RingedSpaceModuleAdjunction.modulePullback j.toLRSHom.toShHom) K n ≪≫
       (DerivedCategory.homologyFunctor _ n).mapIso
-        ((SpecField.derivedPullbackMapDerivedIso j.toLRSHom.toShHom).app K).symm)
+        ((AlgebraicGeometry.SpecField.derivedPullbackMapDerivedIso j.toLRSHom.toShHom).app K).symm)
     (Stacks.Modules.isQuasicoherent_pullback j _ (hK n))
 
 /-- The derived pullback of a perfect object is perfect. -/
 theorem isPerfect_pb (E : DMod W)
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := W.toRingedSpace) E) :
     Stacks.Cohomology.PerfectComplexes.IsPerfect (X := V.toRingedSpace) ((pb j).obj E) :=
-  RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback j.toLRSHom.toShHom E hE
+  AlgebraicGeometry.RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback j.toLRSHom.toShHom E hE
 
 /-- The derived pullback of a pseudo-coherent object is pseudo-coherent. -/
 theorem isPseudoCoherent_pb (E : DMod W)
@@ -73,7 +73,7 @@ theorem isPseudoCoherent_pb (E : DMod W)
       ((pb j).obj E) :=
   (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
     (X := V.toRingedSpace) _).2
-    (DerivedFibreBetti.isPseudoCoherent_derivedPullback j E
+    (AlgebraicGeometry.DerivedFibreBetti.isPseudoCoherent_derivedPullback j E
       ((Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent'
         (X := W.toRingedSpace) E).1 hE))
 
@@ -94,7 +94,7 @@ theorem isPseudoCoherent_shift {X : RingedSpace.{u, u}}
   obtain ⟨K, hK, ⟨e⟩⟩ := hE
   refine ⟨K⟦m⟧, fun n => ?_, ⟨(DerivedCategory.Q.commShiftIso m).app K ≪≫
     (shiftFunctor _ m).mapIso e⟩⟩
-  have h := RingedSpace.isPseudoCoherentComplexFrom_shift (hK (n + m)) m
+  have h := AlgebraicGeometry.RingedSpace.isPseudoCoherentComplexFrom_shift (hK (n + m)) m
   rwa [add_sub_cancel_right] at h
 
 end Transfer
@@ -151,7 +151,7 @@ theorem proj_preimage_opensRange (U : B.Opens) (j : J) :
 /-- **The restriction of a limit to an open of the base is a limit.** -/
 def isLimitRestrict [IsDirected J (· ≤ ·)] [Nonempty J] (hS : IsLimit S.cone) (U : B.Opens) :
     IsLimit (S.restrict U).cone := by
-  have : IsConnected Jᵒᵖ := IsCofiltered.isConnected _
+  have : CategoryTheory.IsConnected Jᵒᵖ := IsCofiltered.isConnected _
   exact isLimitOfIsPullbackOfIsConnected (S.restrictDiagramι U) (S.restrict U).cone S.cone
     (S.restrictConeι U)
     (fun j => IsOpenImmersion.isPullback _ _ _ _ (Scheme.Hom.resLE_comp_ι _ _).symm
@@ -174,7 +174,7 @@ theorem isStagesColimit_restrict {U : B.Opens} (hU : IsAffineOpen U) :
       (fun j (x : (S.restrict U).ringSystem.A j) => (S.restrict U).ringSystem.γ j x) := by
   have : ∀ j : Jᵒᵖ, IsAffine ((S.restrict U).diagram.obj j) := fun j =>
     hU.preimage (S.toBase j.unop)
-  exact isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed (S.restrict U).diagram
+  exact AlgebraicGeometry.isStagesColimit_appTop_of_isAffine_of_isLimit_of_directed (S.restrict U).diagram
     (S.restrict U).cone (S.isLimitRestrict hS U)
 
 include hS in

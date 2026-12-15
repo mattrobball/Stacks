@@ -91,12 +91,12 @@ global sections on `X`, on the right the global sections of `S` of the derived f
 direct image. -/
 theorem cohomologyIsoGlobalSectionsRightDerivedPushforward_hom_naturality :
     (ModuleCat.restrictScalars f.appTop.hom).map
-          (((moduleGlobalSections X).rightDerivedPlus q).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) q)).map
             ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map φ)) ≫
         (cohomologyIsoGlobalSectionsRightDerivedPushforward f q).hom.app B =
       (cohomologyIsoGlobalSectionsRightDerivedPushforward f q).hom.app A ≫
-        (moduleGlobalSections S).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus q).map
+        (Cohomology.AffineBase.moduleGlobalSections S).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)).map
             ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map φ)) :=
   (cohomologyIsoGlobalSectionsRightDerivedPushforward f q).hom.naturality φ
 
@@ -108,13 +108,13 @@ This is the form a consumer meets when the identification enters a computation i
 does in `…TopDegreeBaseChange.affineOpenCohomologyIsoSectionsOf` at the source end of the
 comparison of conclusion (c). -/
 theorem cohomologyIsoGlobalSectionsRightDerivedPushforward_inv_naturality :
-    (moduleGlobalSections S).map
-          (((Scheme.Modules.pushforward f).rightDerivedPlus q).map
+    (Cohomology.AffineBase.moduleGlobalSections S).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) q)).map
             ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map φ)) ≫
         (cohomologyIsoGlobalSectionsRightDerivedPushforward f q).inv.app B =
       (cohomologyIsoGlobalSectionsRightDerivedPushforward f q).inv.app A ≫
         (ModuleCat.restrictScalars f.appTop.hom).map
-          (((moduleGlobalSections X).rightDerivedPlus q).map
+          (((CategoryTheory.Functor.rightDerivedPlus (Cohomology.AffineBase.moduleGlobalSections X) q)).map
             ((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.map φ)) :=
   (cohomologyIsoGlobalSectionsRightDerivedPushforward f q).inv.naturality φ
 

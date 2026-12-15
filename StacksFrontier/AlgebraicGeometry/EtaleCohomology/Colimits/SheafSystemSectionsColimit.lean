@@ -252,7 +252,7 @@ private lemma EtaleSheafSystem.isSystemColimit_sections_pullbackDiagram (hc : Is
       (smallEtalePullbackAb (c.π.app i)).map (F.map a) ≫ ι i = ι j)
     (hpres : LimitHigherDirectImage.IsPullbackColimitPresentation c 𝓖 F ι) {i₀ : Iᵒᵖ}
     (V₀ : (D.obj i₀).Etale) [CompactSpace V₀.left] [QuasiSeparatedSpace V₀.left] :
-    IsSystemColimit
+    CategoryTheory.Limits.IsSystemColimit
       (fun i => ((sheafSections (smallEtaleTopology c.pt) Ab.{u + 1}).obj
         (op ((smallEtaleBaseChange (c.π.app i₀)).obj V₀))).obj
           ((smallEtalePullbackAb (c.π.app i)).obj (F.obj i)))

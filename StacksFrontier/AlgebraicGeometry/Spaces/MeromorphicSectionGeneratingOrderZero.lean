@@ -66,23 +66,25 @@ them local.
 * [Stacks Project, Tag 0EPU](https://stacks.math.columbia.edu/tag/0EPU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 attribute [local instance] chartMeromorphicAlgebra
 attribute [local instance] meromorphicSectionModuleRingedSiteModule
 attribute [local instance] PrimeDivisor.genericStalkMeromorphicAlgebra
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hdec : IsDecentSpace B S hS X)
 
@@ -110,7 +112,7 @@ theorem generatesOnChart_of_hom (L : Modules.{u, u} B S hS X hX)
       (congrArg (e V') (Category.id_comp j).symm)
 
 variable (hInt : IsIntegralSpace B S hS X)
-variable (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} ↦ IsLocallyNoetherian Y))
+variable (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian Y))
 
 /-! ### The order of vanishing at the canonical ratio -/
 
@@ -208,3 +210,4 @@ theorem exists_isOpen_nonempty_genericPoint_mem_compl_of_isUnit
 end AlgebraicGeometry.Space
 
 end
+end Stacks

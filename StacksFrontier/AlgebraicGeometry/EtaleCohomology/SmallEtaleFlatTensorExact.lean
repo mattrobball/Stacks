@@ -72,7 +72,7 @@ theorem isMonoidal_W_etaleModules (S : Scheme.{u}) :
     (S.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)).IsMonoidal :=
   by
   have : GrothendieckTopology.HasEnoughPoints.{u + 1} S.smallEtaleTopology :=
-    Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} S
+    AlgebraicGeometry.Scheme.hasEnoughPoints_smallEtaleTopology.{0, u} S
   obtain ⟨P, _, hP⟩ :=
     GrothendieckTopology.HasEnoughPoints.exists_objectProperty S.smallEtaleTopology
   exact hP.isMonoidal_W (ModuleCat.{u + 1} Λ)
@@ -89,12 +89,12 @@ theorem preservesFiniteLimits_tensorRight_etaleModules_of_flat (S : Scheme.{u})
     (s : ∀ i, Spec (.of (Ω i)) ⟶ S) (hs : ⋃ i, Set.range (s i) = .univ)
     (G : EtaleModules.{u, 0} Λ S)
     (hG : ∀ i, Module.Flat Λ
-      (((Scheme.pointSmallEtale (s i)).ulift.{u + 1}).sheafFiber
+      (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale (s i)))).sheafFiber
         (A := ModuleCat.{u + 1} Λ) |>.obj G)) :
     (tensorRight G).Additive ∧ PreservesFiniteLimits (tensorRight G) ∧
       PreservesFiniteColimits (tensorRight G) := by
-  have hP := Scheme.isConservative_pointSmallEtale_ulift.{0, u} s hs
-  refine hP.preservesFiniteLimits_tensorRight_of_flat Λ G fun Φ => ?_
+  have hP := AlgebraicGeometry.Scheme.isConservative_pointSmallEtale_ulift.{0, u} s hs
+  refine (CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.preservesFiniteLimits_tensorRight_of_flat hP Λ G) fun Φ => ?_
   obtain ⟨Φ, hΦ⟩ := Φ
   obtain ⟨i⟩ := hΦ
   exact hG i

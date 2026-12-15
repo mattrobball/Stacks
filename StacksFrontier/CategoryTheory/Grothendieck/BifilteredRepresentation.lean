@@ -139,14 +139,14 @@ private lemma pushforwardLevel_isIso
     (S : CochainComplex.Filtered A) {P : CochainComplex A ℤ}
     (g : S.X ⟶ P) [Mono g] (i : ℤᵒᵖ) :
     IsIso (DerivedCategory.Q.map
-      ((FilteredObject.pushforwardHom S g).natTrans.app i)) := by
-  have : Mono ((FilteredObject.pushforwardHom S g).natTrans.app i) := by
+      ((CategoryTheory.FilteredObject.pushforwardHom S g).natTrans.app i)) := by
+  have : Mono ((CategoryTheory.FilteredObject.pushforwardHom S g).natTrans.app i) := by
     change Mono (factorThruImage (S.filtration.ι.app i ≫ g))
     exact mono_of_mono_fac (image.fac _)
-  have : Epi ((FilteredObject.pushforwardHom S g).natTrans.app i) := by
+  have : Epi ((CategoryTheory.FilteredObject.pushforwardHom S g).natTrans.app i) := by
     change Epi (factorThruImage (S.filtration.ι.app i ≫ g))
     infer_instance
-  have := isIso_of_mono_of_epi ((FilteredObject.pushforwardHom S g).natTrans.app i)
+  have := isIso_of_mono_of_epi ((CategoryTheory.FilteredObject.pushforwardHom S g).natTrans.app i)
   exact Functor.map_isIso _ _
 
 /-- The filtration inclusions of the pushforward filtration, expressed through the original
@@ -156,24 +156,24 @@ private lemma pushforward_inclusion_map
     (S : CochainComplex.Filtered A) {P : CochainComplex A ℤ}
     (g : S.X ⟶ P) [Mono g] (i : ℤᵒᵖ)
     [IsIso (DerivedCategory.Q.map
-      ((FilteredObject.pushforwardHom S g).natTrans.app i))] :
+      ((CategoryTheory.FilteredObject.pushforwardHom S g).natTrans.app i))] :
     DerivedCategory.Q.map
-        ((FilteredObject.pushforwardObj S g).filtration.ι.app i) =
+        ((CategoryTheory.FilteredObject.pushforwardObj S g).filtration.ι.app i) =
       inv (DerivedCategory.Q.map
-        ((FilteredObject.pushforwardHom S g).natTrans.app i)) ≫
+        ((CategoryTheory.FilteredObject.pushforwardHom S g).natTrans.app i)) ≫
         DerivedCategory.Q.map (S.filtration.ι.app i) ≫
-          DerivedCategory.Q.map (FilteredObject.pushforwardHom S g).hom := by
+          DerivedCategory.Q.map (CategoryTheory.FilteredObject.pushforwardHom S g).hom := by
   rw [IsIso.eq_inv_comp, ← Functor.map_comp, ← Functor.map_comp]
-  exact congrArg DerivedCategory.Q.map ((FilteredObject.pushforwardHom S g).comm i)
+  exact congrArg DerivedCategory.Q.map ((CategoryTheory.FilteredObject.pushforwardHom S g).comm i)
 
 /-- Pushing a filtration forward along a monomorphism does not change its derived filtration
 diagram. -/
 private noncomputable def imageFiltrationDiagramIso
     {A : Type u} [Category.{v} A] [Abelian A] [HasDerivedCategory.{w'} A]
     (S : CochainComplex.Filtered A) {P : CochainComplex A ℤ} (g : S.X ⟶ P) [Mono g] :
-      (FilteredObject.pushforwardObj S g).filtration.diagram ⋙ DerivedCategory.Q ≅
+      (CategoryTheory.FilteredObject.pushforwardObj S g).filtration.diagram ⋙ DerivedCategory.Q ≅
       S.filtration.diagram ⋙ DerivedCategory.Q := by
-  let t := FilteredObject.pushforwardHom S g
+  let t := CategoryTheory.FilteredObject.pushforwardHom S g
   have hlevel (i : ℤᵒᵖ) : IsIso (DerivedCategory.Q.map (t.natTrans.app i)) :=
     pushforwardLevel_isIso S g i
   exact inverseMapNatIso t.natTrans hlevel
@@ -189,10 +189,10 @@ private lemma pushforward_inclusion_comp
     (φ : F ⟶ (Functor.const ℤᵒᵖ).obj E)
     (h : ∀ i : ℤᵒᵖ, DerivedCategory.Q.map (S.filtration.ι.app i) ≫ eS.hom =
       η.hom.app i ≫ φ.app i) (i : ℤᵒᵖ) :
-    DerivedCategory.Q.map ((FilteredObject.pushforwardObj S g).filtration.ι.app i) ≫ eP.hom =
+    DerivedCategory.Q.map ((CategoryTheory.FilteredObject.pushforwardObj S g).filtration.ι.app i) ≫ eP.hom =
       (imageFiltrationDiagramIso S g ≪≫ η).hom.app i ≫ φ.app i := by
   have := pushforwardLevel_isIso S g i
-  have hg' : DerivedCategory.Q.map (FilteredObject.pushforwardHom S g).hom ≫ eP.hom =
+  have hg' : DerivedCategory.Q.map (CategoryTheory.FilteredObject.pushforwardHom S g).hom ≫ eP.hom =
     eS.hom := hg
   rw [pushforward_inclusion_map S g i, Category.assoc, Category.assoc, hg', ← Category.assoc,
     Category.assoc, h i]
@@ -323,8 +323,8 @@ theorem exists_bifilteredComplex_representation
       DerivedCategory.Q.map m ≫ qbp.hom ≫ eJ.hom =
           (DerivedCategory.Q.map m ≫ qbp.hom) ≫ eJ.hom := by simp [Category.assoc]
       _ = eL.hom := by rw [hmap, hf]; simp [eJ, Category.assoc]
-  let K : CochainComplex.Filtered A := FilteredObject.pushforwardObj J jP
-  let filtration' : Filtration P ℤᵒᵖ := (FilteredObject.pushforwardObj L m).filtration
+  let K : CochainComplex.Filtered A := CategoryTheory.FilteredObject.pushforwardObj J jP
+  let filtration' : Filtration P ℤᵒᵖ := (CategoryTheory.FilteredObject.pushforwardObj L m).filtration
   let η : K.filtration.diagram ⋙ DerivedCategory.Q ≅ F :=
     imageFiltrationDiagramIso J jP ≪≫ ηJ
   let η' : filtration'.diagram ⋙ DerivedCategory.Q ≅ F' :=

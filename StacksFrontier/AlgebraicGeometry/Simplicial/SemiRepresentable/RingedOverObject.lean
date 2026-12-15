@@ -86,12 +86,13 @@ restriction along the continuous functor `j_total` out of an essentially small s
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 open CategoryTheory.SemiRepresentable
 
 universe x u v w
 
-attribute [local instance] GrothendieckTopology.hasSheafify_addCommGrpCat
+attribute [local instance] CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat
 
 namespace CategoryTheory.SemiRepresentable.Simplicial
@@ -312,3 +313,4 @@ theorem exactFunctor_componentLowerShriekOver (n : SimplexCategory) :
     (AlgebraicGeometry.RingedSite.liftedRingedSite.{x} (X.over U)) K n
 
 end CategoryTheory.SemiRepresentable.Simplicial
+end Stacks

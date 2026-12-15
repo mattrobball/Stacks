@@ -49,11 +49,11 @@ definitional equality rather than being mixed.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open scoped AlgebraicGeometry
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
-  PresheafOfModules.presheaf structureSheafRing Scheme.Modules
+  PresheafOfModules.presheaf Stacks.structureSheafRing Scheme.Modules
 
 universe u
 
@@ -87,11 +87,11 @@ theorem traceCoker_eq (ω : RelativeDualizingModuleData f)
 
 /-- The cokernel of the trace morphism is coherent. -/
 theorem isCoherent_traceCoker (ω : RelativeDualizingModuleData f)
-    (τ : RelativeTraceSection ω) : (traceCoker ω τ).IsCoherent :=
-  have : (unitModule Y).IsCoherent :=
+    (τ : RelativeTraceSection ω) : (Root.SheafOfModules.IsCoherent (traceCoker ω τ)) :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Y)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
-  have : _root_.SheafOfModules.IsCoherent ω.sheaf := ω.isCoherent
-  _root_.SheafOfModules.cokernel_isCoherent (traceHom ω τ)
+  have : Root.SheafOfModules.IsCoherent ω.sheaf := ω.isCoherent
+  SheafOfModules.cokernel_isCoherent (traceHom ω τ)
 
 /-- The sections of the different over an affine chart are the annihilator of the sections of
 the cokernel of the trace morphism there.  This is [Stacks, Tag 02OM] applied to the coherent
@@ -112,7 +112,7 @@ theorem different_sections_eq_annihilator (ω : RelativeDualizingModuleData f)
 /-- The structure sheaf of a locally Noetherian scheme is quasi-coherent. -/
 theorem isQuasicoherent_unitModule (Y : Scheme.{u}) [IsLocallyNoetherian Y] :
     (unitModule Y).IsQuasicoherent :=
-  have : (unitModule Y).IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent (unitModule Y)) :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.structureSheaf_isCoherent Y
   (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
     (unitModule Y)).1
@@ -127,17 +127,17 @@ def cokernelSectionsEquiv (ω : RelativeDualizingModuleData f)
   have : (unitModule Y).IsQuasicoherent := isQuasicoherent_unitModule Y
   have : ω.sheaf.IsQuasicoherent := ω.isQuasicoherent
   have hsurj : Function.Surjective
-      (Scheme.Modules.sectionsLinearMap (cokernel.π (traceHom ω τ)) V.val) :=
+      (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (cokernel.π (traceHom ω τ)) V.val) :=
     AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen (cokernel.π (traceHom ω τ)) V.property
   have hker : LinearMap.ker
-        (Scheme.Modules.sectionsLinearMap (cokernel.π (traceHom ω τ)) V.val) =
-      LinearMap.range (Scheme.Modules.sectionsLinearMap (traceHom ω τ) V.val) :=
+        (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (cokernel.π (traceHom ω τ)) V.val) =
+      LinearMap.range (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (traceHom ω τ) V.val) :=
     LinearMap.exact_iff.mp
       (Stacks.Algebraization.affine_sections_cokernel_exact (traceHom ω τ) V)
-  have hrange : LinearMap.range (Scheme.Modules.sectionsLinearMap (traceHom ω τ) V.val) =
+  have hrange : LinearMap.range (AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (traceHom ω τ) V.val) =
       Submodule.span Γ(Y, V.val) {(traceHom ω τ).app V.val (1 : Γ(Y, V.val))} := by
     have hgen : ∀ b : Γ(unitModule Y, V.val),
-        Scheme.Modules.sectionsLinearMap (traceHom ω τ) V.val b =
+        AlgebraicGeometry.Scheme.Modules.sectionsLinearMap (traceHom ω τ) V.val b =
           (show Γ(Y, V.val) from b) • (traceHom ω τ).app V.val (1 : Γ(Y, V.val)) := by
       intro b
       have hb : (show Γ(Y, V.val) from b) •

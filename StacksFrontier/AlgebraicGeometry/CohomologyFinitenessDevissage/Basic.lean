@@ -106,15 +106,17 @@ finite-dimensional".
 * [Stacks Project, Tag 08AA](https://stacks.math.columbia.edu/tag/08AA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k))
 
 /-! ### Above the vanishing bound there is nothing to assume -/
 
@@ -124,7 +126,7 @@ over a field `k` there is a single degree `N` beyond which `Hⁿ(X, ℱ)` is a f
 
 The bound is the one produced by `exists_isZero_cohomologyOverField_of_isProper`, namely the
 size of an affine open cover of `X`, and like it does not depend on the module. -/
-theorem exists_forall_finiteDimensional_cohomologyOverField_of_le_of_isProper [IsProper f] :
+theorem exists_forall_finiteDimensional_cohomologyOverField_of_le_of_isProper [AlgebraicGeometry.IsProper f] :
     ∃ N : ℕ, ∀ G : X.Modules, G.IsQuasicoherent →
       ∀ n : ℕ, N ≤ n → FiniteDimensional k (cohomologyOverField k f G n) := by
   obtain ⟨N, hN⟩ := exists_isZero_cohomologyOverField_of_isProper k f
@@ -136,7 +138,7 @@ for `n < N` gives it in every degree. So the restricted form of the hypothesis c
 `AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_outer` is not a weakening of the
 unrestricted one: for a proper morphism the two are equivalent. -/
 theorem exists_forall_finiteDimensional_cohomologyOverField_of_forall_lt_of_isProper
-    [IsProper f] :
+    [AlgebraicGeometry.IsProper f] :
     ∃ N : ℕ, ∀ G : X.Modules, G.IsQuasicoherent →
       (∀ n < N, FiniteDimensional k (cohomologyOverField k f G n)) →
         ∀ n : ℕ, FiniteDimensional k (cohomologyOverField k f G n) := by
@@ -230,23 +232,23 @@ The dévissage hypothesis is stated in exactly the form
 carries it, so the two can be fed the same term. -/
 theorem forall_finiteDimensional_cohomologyOverField_of_devissage
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ n, FiniteDimensional k (cohomologyOverField k f G n))
     (hunit : ∀ n,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n)) :
-    ∀ G : X.Modules, SheafOfModules.IsCoherent G →
+    ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G →
       ∀ n, FiniteDimensional k (cohomologyOverField k f G n) :=
   fun G hG =>
-    hdev (fun G => SheafOfModules.IsCoherent G →
+    hdev (fun G => Root.SheafOfModules.IsCoherent G →
         ∀ n, FiniteDimensional k (cohomologyOverField k f G n))
       (fun _ hT t₁ t₂ t₃ =>
         have H := forall_finiteDimensional_cohomologyOverField_twoOutOfThree k f hT
@@ -264,16 +266,16 @@ theorem forall_finiteDimensional_cohomologyOverField_of_isFiniteLocallyFreeOfRan
     [IsCurve k f] (E : X.Modules) (r : ℕ)
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     (hdev : ∀ P : X.Modules → Prop,
-      (∀ T : ShortComplex X.Modules, T.ShortExact → SheafOfModules.IsCoherent T.X₁ →
-        SheafOfModules.IsCoherent T.X₂ → SheafOfModules.IsCoherent T.X₃ →
+      (∀ T : ShortComplex X.Modules, T.ShortExact → Root.SheafOfModules.IsCoherent T.X₁ →
+        Root.SheafOfModules.IsCoherent T.X₂ → Root.SheafOfModules.IsCoherent T.X₃ →
         ((P T.X₁ ∧ P T.X₂ → P T.X₃) ∧ (P T.X₁ ∧ P T.X₃ → P T.X₂) ∧
           (P T.X₂ ∧ P T.X₃ → P T.X₁))) →
       (∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-        _root_.SheafOfModules.supp G ⊆ Z → P G) →
+        SheafOfModules.supp G ⊆ Z → P G) →
       P (SheafOfModules.unit X.ringCatSheaf) →
-      ∀ G : X.Modules, SheafOfModules.IsCoherent G → P G)
+      ∀ G : X.Modules, Root.SheafOfModules.IsCoherent G → P G)
     (hclosed : ∀ (G : X.Modules) (Z : Set X), IsClosed Z → Z ≠ Set.univ →
-      _root_.SheafOfModules.supp G ⊆ Z → SheafOfModules.IsCoherent G →
+      SheafOfModules.supp G ⊆ Z → Root.SheafOfModules.IsCoherent G →
         ∀ n, FiniteDimensional k (cohomologyOverField k f G n))
     (hunit : ∀ n,
       FiniteDimensional k (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n)) :
@@ -284,3 +286,4 @@ theorem forall_finiteDimensional_cohomologyOverField_of_isFiniteLocallyFreeOfRan
 end AlgebraicGeometry
 
 end
+end Stacks

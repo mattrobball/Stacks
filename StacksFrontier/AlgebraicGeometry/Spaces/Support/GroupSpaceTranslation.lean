@@ -29,25 +29,27 @@ them — holds at the identity point exactly when it holds at the point given by
   and at the value of a section.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonObj MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj CategoryTheory.MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Precomposing with an isomorphism of presheaves does not change whether a property of
 scheme morphisms holds on every commuting square of étale charts. -/
-theorem holdsOnEveryEtaleChart_precomp_iso (P : MorphismProperty Scheme.{u})
+theorem holdsOnEveryEtaleChart_precomp_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {F F' Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ≅ F') (f : F' ⟶ Y) :
     HoldsOnEveryEtaleChart B S hS P f ↔ HoldsOnEveryEtaleChart B S hS P (e.hom ≫ f) := by
   let Q := MorphismProperty.presheaf (MorphismProperty.inverseImage
-    (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))
   exact ⟨fun hf U V a b h ha hb hab =>
       hf U V (a ≫ e.hom) b h ((Q.cancel_right_of_respectsIso a e.hom).2 ha) hb (by simpa using hab),
     fun hf U V a b h ha hb hab =>
@@ -56,7 +58,7 @@ theorem holdsOnEveryEtaleChart_precomp_iso (P : MorphismProperty Scheme.{u})
 /-- An automorphism `e` of the source which the morphism `f` absorbs, in the sense that
 `e.hom ≫ f = f`, transports the open-subspace witness defining a pointwise property of `f`
 from a point to its image under `e`. -/
-theorem pointwiseProperty_precomp_iso (P : MorphismProperty Scheme.{u})
+theorem pointwiseProperty_precomp_iso (P : MorphismProperty AlgebraicGeometry.Scheme.{u})
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (e : X ≅ X) (he : e.hom ≫ f = f)
     (x : points B S hS X) :
     (∃ U : Subfunctor X, IsOpenSubspace B S hS U ∧
@@ -69,7 +71,7 @@ theorem pointwiseProperty_precomp_iso (P : MorphismProperty Scheme.{u})
           HoldsOnEveryEtaleChart B S hS P (U.ι ≫ f)) := by
   let Qopen : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
     MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))
   have heInv : e.inv ≫ f = f := (Iso.inv_comp_eq e).2 he.symm
   have key : ∀ (ε : X ≅ X), ε.hom ≫ f = f →
@@ -150,7 +152,7 @@ theorem isUnramifiedAt_one_iff_at_section (G : GroupAlgebraicSpace B S hS Bs hBs
   rw [show IsUnramifiedAt B S hS G.obj.X.hom
       (pointsMap B S hS Bs (MonObj.one (X := G.obj.X)).left b) ↔ _ from
     pointwiseProperty_precomp_iso B S hS
-      (@_root_.AlgebraicGeometry.Unramified.{u} : MorphismProperty Scheme.{u})
+      (@Unramified.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       G.obj.X.hom e he _, hpoint]
 
 /-- The structure morphism of a group algebraic space is quasi-finite at the identity point over
@@ -165,8 +167,8 @@ theorem isQuasiFiniteAt_one_iff_at_section (G : GroupAlgebraicSpace B S hS Bs hB
   rw [show IsQuasiFiniteAt B S hS G.obj.X.hom
       (pointsMap B S hS Bs (MonObj.one (X := G.obj.X)).left b) ↔ _ from
     pointwiseProperty_precomp_iso B S hS
-      ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) ⊓
-        (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty Scheme.{u}))
+      ((@_root_.AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓
+        (@_root_.AlgebraicGeometry.LocallyQuasiFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
       G.obj.X.hom e he _, hpoint]
 
 end Translation
@@ -174,3 +176,4 @@ end Translation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

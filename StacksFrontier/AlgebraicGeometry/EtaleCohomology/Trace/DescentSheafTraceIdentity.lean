@@ -26,7 +26,7 @@ identities of the key lemma of [Stacks, Tag 03UZ].
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme
-open Stacks.Frobenius CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
+open Stacks.Frobenius _root_.Stacks.CategoryTheory.FilteredDerived Stacks.CharSeriesTraceDetection
 
 universe u w
 
@@ -36,10 +36,10 @@ attribute [local instance] HasDerivedCategory.standard
 
 variable (R : Type) [Ring R] {k : Type u} [Field k] [Fintype k] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
   (hcard : Fintype.card k = p ^ q)
-  {H : Type w} [Group H] (C : EtaleGaloisCovering X H) (N : Type (u + 1)) [AddCommGroup N]
+  {H : Type w} [Group H] (C : AlgebraicGeometry.EtaleGaloisCovering X H) (N : Type (u + 1)) [AddCommGroup N]
   [Module R N] (ρ : H →* Module.End R N) (eN : N ≃ₗ[R] R) (τ : H → R)
   (hτ : ∀ g x, eN (ρ g x) = eN x * τ g)
   (P : EtaleModules.{u, 0} R X) (eP : P ≅ C.descentSheaf.{u, 0, w, 0} R N ρ)
@@ -58,7 +58,7 @@ omit [Fintype k] [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- The order of the residue field at a closed point of degree `d` is `#k ^ d`. -/
 theorem natCard_residueField_eq_natCard_pow_residueDegree (x : X) [Finite (X.residueField x)] :
     Nat.card (X.residueField x) = Nat.card k ^ residueDegree f x := by
-  let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
+  let : Algebra k (X.residueField x) := (AlgebraicGeometry.fieldToResidue f x).hom.toAlgebra
   have : Finite k := Finite.of_injective _ (algebraMap k (X.residueField x)).injective
   have : Module.Finite k (X.residueField x) := Module.Finite.of_finite
   exact Module.natCard_eq_pow_finrank

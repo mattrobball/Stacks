@@ -31,15 +31,17 @@ and `W_U ∩ W_V = W_{U ∩ V}`. This is the form in which the proof of Stacks 0
 * [Stacks Project, Lemma 48.28.6 (Tag 0E2X)](https://stacks.math.columbia.edu/tag/0E2X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
+variable {X S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DiagonalOpen f)
 
 /-- The second projection restricted to `W`, that is `pr₂|_W : W ⟶ X`. -/
 abbrev projSnd : D.W ⟶ X := D.ι ≫ pullback.snd f f
@@ -74,13 +76,13 @@ theorem squareOpens_mono {U V : X.Opens} (h : V ≤ U) : D.squareOpens V ≤ D.s
 /-- `W ∩ ((U ∩ V) ×_S (U ∩ V)) = (W ∩ (U ×_S U)) ∩ (W ∩ (V ×_S V))`. -/
 theorem squareOpens_inf (U V : X.Opens) :
     D.squareOpens (U ⊓ V) = D.squareOpens U ⊓ D.squareOpens V := by
-  simp only [squareOpens, Scheme.Hom.preimage_inf]
+  simp only [squareOpens, AlgebraicGeometry.Scheme.Hom.preimage_inf]
   ac_rfl
 
 /-- `Δ⁻¹(W ∩ (U ×_S U)) = U`. -/
 theorem diag_preimage_squareOpens (U : X.Opens) : D.diag ⁻¹ᵁ D.squareOpens U = U := by
-  rw [squareOpens, Scheme.Hom.preimage_inf, ← Scheme.Hom.comp_preimage,
-    ← Scheme.Hom.comp_preimage, diag_proj_eq_id, diag_projSnd_eq_id, Scheme.Hom.id_preimage,
+  rw [squareOpens, AlgebraicGeometry.Scheme.Hom.preimage_inf, ← AlgebraicGeometry.Scheme.Hom.comp_preimage,
+    ← AlgebraicGeometry.Scheme.Hom.comp_preimage, diag_proj_eq_id, diag_projSnd_eq_id, AlgebraicGeometry.Scheme.Hom.id_preimage,
     inf_idem]
 
 /-- A point `x` of `X` lies in `U` if and only if `Δ(x)` lies in `W ∩ (U ×_S U)`. -/
@@ -100,7 +102,7 @@ variable (U : X.Opens)
 def opensRestrictIota : (D.squareOpens U).toScheme ⟶ pullback (U.ι ≫ f) (U.ι ≫ f) :=
   pullback.lift (D.proj.resLE U (D.squareOpens U) (D.squareOpens_le_proj U))
     (D.projSnd.resLE U (D.squareOpens U) (D.squareOpens_le_projSnd U)) (by
-      rw [Scheme.Hom.resLE_comp_ι_assoc, Scheme.Hom.resLE_comp_ι_assoc, Category.assoc,
+      rw [AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι_assoc, Category.assoc,
         Category.assoc, pullback.condition])
 
 /-- The first coordinate of `W ∩ (U ×_S U) ⟶ U ×_S U` is the restriction of `pr₁|_W`. -/
@@ -124,12 +126,12 @@ theorem opensRestrictIota_pullbackOpensMap :
   apply pullback.hom_ext <;> simp
 
 /-- `W ∩ (U ×_S U) ⟶ U ×_S U` is an open immersion. -/
-instance isOpenImmersion_opensRestrictIota : IsOpenImmersion (D.opensRestrictIota U) := by
+instance isOpenImmersion_opensRestrictIota : AlgebraicGeometry.IsOpenImmersion (D.opensRestrictIota U) := by
   have := D.isOpenImmersion
-  have : IsOpenImmersion (D.opensRestrictIota U ≫ pullbackOpensMap U.ι) := by
+  have : AlgebraicGeometry.IsOpenImmersion (D.opensRestrictIota U ≫ pullbackOpensMap U.ι) := by
     rw [opensRestrictIota_pullbackOpensMap]
     infer_instance
-  exact IsOpenImmersion.of_comp _ (pullbackOpensMap U.ι)
+  exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (pullbackOpensMap U.ι)
 
 /-- `Δ_U : U ⟶ W ∩ (U ×_S U)`, the restriction of `Δ`. -/
 def opensRestrictDiag : U.toScheme ⟶ (D.squareOpens U).toScheme :=
@@ -138,18 +140,18 @@ def opensRestrictDiag : U.toScheme ⟶ (D.squareOpens U).toScheme :=
 /-- `Δ_U` followed by the inclusion `W ∩ (U ×_S U) ⊆ W` is `U ⊆ X` followed by `Δ`. -/
 @[reassoc (attr := simp)]
 theorem opensRestrictDiag_ι : D.opensRestrictDiag U ≫ (D.squareOpens U).ι = U.ι ≫ D.diag :=
-  Scheme.Hom.resLE_comp_ι _ _
+  AlgebraicGeometry.Scheme.Hom.resLE_comp_ι _ _
 
 /-- **`Δ_U` is the base change of `Δ` along `W ∩ (U ×_S U) ⊆ W`.** -/
 theorem isPullback_opensRestrictDiag :
     IsPullback (D.opensRestrictDiag U) U.ι (D.squareOpens U).ι D.diag :=
-  IsOpenImmersion.isPullback _ _ _ _ (D.opensRestrictDiag_ι U).symm (by
-    rw [Scheme.Opens.opensRange_ι, Scheme.Opens.opensRange_ι, diag_preimage_squareOpens])
+  AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ (D.opensRestrictDiag_ι U).symm (by
+    rw [AlgebraicGeometry.Scheme.Opens.opensRange_ι, AlgebraicGeometry.Scheme.Opens.opensRange_ι, diag_preimage_squareOpens])
 
 /-- `Δ_U : U ⟶ W ∩ (U ×_S U)` is a closed immersion. -/
-instance isClosedImmersion_opensRestrictDiag : IsClosedImmersion (D.opensRestrictDiag U) := by
+instance isClosedImmersion_opensRestrictDiag : AlgebraicGeometry.IsClosedImmersion (D.opensRestrictDiag U) := by
   have := D.isClosedImmersion
-  exact MorphismProperty.of_isPullback (P := @IsClosedImmersion)
+  exact MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsClosedImmersion)
     (D.isPullback_opensRestrictDiag U).flip ‹_›
 
 /-- `Δ_U` followed by `W ∩ (U ×_S U) ⟶ U ×_S U` is the relative diagonal of `U ⟶ S`. -/
@@ -175,29 +177,30 @@ theorem opensRestrict_proj :
 /-- The first projection of `W ∩ (U ×_S U)` lies over that of `W`. -/
 @[reassoc]
 theorem opensRestrict_proj_ι : (D.opensRestrict U).proj ≫ U.ι = (D.squareOpens U).ι ≫ D.proj := by
-  rw [opensRestrict_proj, Scheme.Hom.resLE_comp_ι]
+  rw [opensRestrict_proj, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
 
 /-- For `V ⊆ U`, the first projections of `W_V ⊆ W_U` lie over `V ⊆ U`. -/
 @[reassoc]
 theorem homOfLE_opensRestrict_proj {U V : X.Opens} (h : V ≤ U) :
     D.W.homOfLE (squareOpens_mono h) ≫ (D.opensRestrict U).proj =
       (D.opensRestrict V).proj ≫ X.homOfLE h := by
-  rw [← cancel_mono U.ι, Category.assoc, opensRestrict_proj_ι, Scheme.homOfLE_ι_assoc,
-    Category.assoc, Scheme.homOfLE_ι, opensRestrict_proj_ι]
+  rw [← cancel_mono U.ι, Category.assoc, opensRestrict_proj_ι, AlgebraicGeometry.Scheme.homOfLE_ι_assoc,
+    Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, opensRestrict_proj_ι]
 
 /-- **For `V ⊆ U`, `Δ_V` is the base change of `Δ_U` along `W_V ⊆ W_U`.** -/
 theorem isPullback_opensRestrictDiag_homOfLE {U V : X.Opens} (h : V ≤ U) :
     IsPullback (D.opensRestrict V).diag (X.homOfLE h) (D.W.homOfLE (squareOpens_mono h))
       (D.opensRestrict U).diag := by
-  refine IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
+  refine AlgebraicGeometry.IsOpenImmersion.isPullback _ _ _ _ ?_ ?_
   · rw [← cancel_mono (D.squareOpens U).ι, Category.assoc, Category.assoc,
-      Scheme.homOfLE_ι]
+      AlgebraicGeometry.Scheme.homOfLE_ι]
     change X.homOfLE h ≫ D.opensRestrictDiag U ≫ _ = D.opensRestrictDiag V ≫ _
-    rw [opensRestrictDiag_ι, opensRestrictDiag_ι, Scheme.homOfLE_ι_assoc]
-  · rw [Scheme.opensRange_homOfLE, Scheme.opensRange_homOfLE, ← Scheme.Hom.comp_preimage]
+    rw [opensRestrictDiag_ι, opensRestrictDiag_ι, AlgebraicGeometry.Scheme.homOfLE_ι_assoc]
+  · rw [AlgebraicGeometry.Scheme.opensRange_homOfLE, AlgebraicGeometry.Scheme.opensRange_homOfLE, ← AlgebraicGeometry.Scheme.Hom.comp_preimage]
     change (D.opensRestrictDiag U ≫ (D.squareOpens U).ι) ⁻¹ᵁ D.squareOpens V = _
-    rw [opensRestrictDiag_ι, Scheme.Hom.comp_preimage, diag_preimage_squareOpens]
+    rw [opensRestrictDiag_ι, AlgebraicGeometry.Scheme.Hom.comp_preimage, diag_preimage_squareOpens]
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 
 end
+end Stacks

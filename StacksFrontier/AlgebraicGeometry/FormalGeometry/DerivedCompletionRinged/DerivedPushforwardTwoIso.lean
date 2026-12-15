@@ -31,13 +31,15 @@ This is one of the steps the reduction of [Stacks, Tag 03CR] needs in order to s
 * [Stacks Project, Tag 07A5](https://stacks.math.columbia.edu/tag/07A5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.RingedToposHom.TwoIso
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -91,3 +93,4 @@ def derivedPushforwardIso (t : TwoIso f g) :
 end AlgebraicGeometry.RingedToposHom.TwoIso
 
 end
+end Stacks

@@ -54,24 +54,26 @@ phrased with it for the same reason.
 * [Stacks Project, Tag 0BBL](https://stacks.math.columbia.edu/tag/0BBL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- An étale-local property of schemes passes from the target of an étale morphism to its
 source. -/
-private theorem property_of_etale_map {P : ObjectProperty Scheme.{u}}
-    [P.IsLocal Scheme.etalePrecoverage] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (hf : Etale f) (hY : P Y) : P X := by
-  let Z : Bool → Scheme.{u} := fun | true => X | false => Y
+private theorem property_of_etale_map {P : ObjectProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hf : AlgebraicGeometry.Etale f) (hY : P Y) : P X := by
+  let Z : Bool → AlgebraicGeometry.Scheme.{u} := fun | true => X | false => Y
   let g : ∀ i, Z i ⟶ Y := fun | true => f | false => 𝟙 Y
-  have hcover : Presieve.ofArrows Z g ∈ Scheme.etalePrecoverage Y := by
-    change Presieve.ofArrows Z g ∈ Scheme.precoverage (fun X Y f => Etale f) Y
-    rw [Scheme.ofArrows_mem_precoverage_iff (P := fun X Y f => Etale f)]
+  have hcover : Presieve.ofArrows Z g ∈ AlgebraicGeometry.Scheme.etalePrecoverage Y := by
+    change Presieve.ofArrows Z g ∈ AlgebraicGeometry.Scheme.precoverage (fun X Y f => AlgebraicGeometry.Etale f) Y
+    rw [AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff (P := fun X Y f => AlgebraicGeometry.Etale f)]
     refine ⟨fun y => ⟨false, y, rfl⟩, ?_⟩
     rintro (_ | _)
     · infer_instance
@@ -80,12 +82,12 @@ private theorem property_of_etale_map {P : ObjectProperty Scheme.{u}}
     (Presieve.ofArrows.mk true) hY
 
 /-- An étale-local property of schemes descends along a surjective étale morphism. -/
-private theorem property_of_surjective_etale_map {P : ObjectProperty Scheme.{u}}
-    [P.IsLocal Scheme.etalePrecoverage] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (hs : Surjective f) (he : Etale f) (hX : P X) : P Y := by
-  have hcover : Presieve.singleton f ∈ Scheme.etalePrecoverage Y := by
-    change Presieve.singleton f ∈ Scheme.precoverage (fun X Y f => Etale f) Y
-    rw [Scheme.singleton_mem_precoverage_iff (P := fun X Y f => Etale f)]
+private theorem property_of_surjective_etale_map {P : ObjectProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (hs : AlgebraicGeometry.Surjective f) (he : AlgebraicGeometry.Etale f) (hX : P X) : P Y := by
+  have hcover : Presieve.singleton f ∈ AlgebraicGeometry.Scheme.etalePrecoverage Y := by
+    change Presieve.singleton f ∈ AlgebraicGeometry.Scheme.precoverage (fun X Y f => AlgebraicGeometry.Etale f) Y
+    rw [AlgebraicGeometry.Scheme.singleton_mem_precoverage_iff (P := fun X Y f => AlgebraicGeometry.Etale f)]
     exact ⟨hs.surj, he⟩
   apply ObjectProperty.of_presieve (P := P) hcover
   rintro Z g ⟨rfl⟩
@@ -93,13 +95,13 @@ private theorem property_of_surjective_etale_map {P : ObjectProperty Scheme.{u}}
 
 /-- An étale-local property of schemes descends along a surjective étale presheaf morphism, given a
 pullback square whose source has the property. -/
-private theorem property_of_surjective_etale_presheaf_map {P : ObjectProperty Scheme.{u}}
-    [P.IsLocal Scheme.etalePrecoverage] {C : Type v} [Category.{u} C] (T : C ⥤ Scheme.{u})
+private theorem property_of_surjective_etale_presheaf_map {P : ObjectProperty AlgebraicGeometry.Scheme.{u}}
+    [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] {C : Type v} [Category.{u} C] (T : C ⥤ AlgebraicGeometry.Scheme.{u})
     {U V W : C} {A : Cᵒᵖ ⥤ Type u} {f : yoneda.obj U ⟶ A} {g : yoneda.obj V ⟶ A}
     (hfₛ : (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) T).presheaf f)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf f)
     (hfₑ : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf f)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf f)
     (q : W ⟶ U) (r : W ⟶ V) (hpb : IsPullback (yoneda.map q) (yoneda.map r) f g)
     (hW : P (T.obj W)) : P (T.obj V) :=
   property_of_surjective_etale_map (T.map r) (hfₛ.property g _ r hpb) (hfₑ.property g _ r hpb) hW
@@ -107,8 +109,8 @@ private theorem property_of_surjective_etale_presheaf_map {P : ObjectProperty Sc
 /-- A relative morphism property is unchanged by postcomposition with an isomorphism of
 presheaves. -/
 private theorem presheaf_postcompose_iso_iff
-    (Q : MorphismProperty Scheme.{u}) {C : Type v} [Category.{u} C]
-    (T : C ⥤ Scheme.{u})
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) {C : Type v} [Category.{u} C]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u})
     {A B D : Cᵒᵖ ⥤ Type u} (f : A ⟶ B) (e : B ≅ D) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage Q T)) f ↔
       (MorphismProperty.presheaf (MorphismProperty.inverseImage Q T)) (f ≫ e.hom) :=
@@ -118,8 +120,8 @@ private theorem presheaf_postcompose_iso_iff
 /-- An isomorphism of presheaves has every relative morphism property whose underlying
 scheme property holds for isomorphisms. -/
 private theorem presheaf_property_of_iso
-    (Q : MorphismProperty Scheme.{u}) {C : Type v} [Category.{u} C]
-    (T : C ⥤ Scheme.{u}) (hQiso : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), IsIso f → Q f)
+    (Q : MorphismProperty AlgebraicGeometry.Scheme.{u}) {C : Type v} [Category.{u} C]
+    (T : C ⥤ AlgebraicGeometry.Scheme.{u}) (hQiso : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y), IsIso f → Q f)
     {A D : Cᵒᵖ ⥤ Type u} (e : A ≅ D) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage Q T)) e.hom := by
   refine ⟨Functor.relativelyRepresentable.of_isIso yoneda e.hom,
@@ -128,9 +130,9 @@ private theorem presheaf_property_of_iso
   have : IsIso snd := Functor.FullyFaithful.isIso_of_isIso_map Yoneda.fullyFaithful snd
   exact hQiso (T.map snd) inferInstance
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
-variable (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
+variable (P : ObjectProperty AlgebraicGeometry.Scheme.{u}) [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage]
 
 /-- **Stacks 03E6.** An algebraic space has an étale-local property of schemes if it has a
 surjective étale atlas by a scheme with that property. -/
@@ -138,10 +140,10 @@ surjective étale atlas by a scheme with that property. -/
 abbrev HasEtaleLocalProperty : Prop :=
   ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ F),
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f ∧
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f ∧
     P ((BigFppfOver.toScheme B S hS).obj U)
 
@@ -152,7 +154,7 @@ theorem exists_atlas_iff_forall_etale (hF : IsAlgebraicSpace B S hS F) :
     HasEtaleLocalProperty B S hS F P ↔
     (∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ F),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) g →
       P ((BigFppfOver.toScheme B S hS).obj V)) := by
   let T := BigFppfOver.toScheme B S hS
@@ -175,7 +177,7 @@ theorem exists_atlas_iff_forall_etale (hF : IsAlgebraicSpace B S hS F) :
     obtain ⟨U, f, hfₛ, hfₑ⟩ := hF.exists_atlas
     exact ⟨U, f, hfₛ, hfₑ, h U f hfₑ⟩
 
-omit [P.IsLocal Scheme.etalePrecoverage] in
+omit [P.IsLocal AlgebraicGeometry.Scheme.etalePrecoverage] in
 /-- A presheaf isomorphic to one represented by an object of the site has an étale-local
 property of schemes as soon as the underlying scheme of that object has it: the isomorphism
 is itself a surjective étale atlas.
@@ -188,8 +190,8 @@ theorem hasEtaleLocalProperty_of_representable
     (X : BigFppfOver B S hS) (e : F ≅ yoneda.obj X)
     (hX : P ((BigFppfOver.toScheme B S hS).obj X)) :
     HasEtaleLocalProperty B S hS F P :=
-  ⟨X, e.inv, presheaf_property_of_iso (@Surjective.{u}) _ (fun _ _ => inferInstance) e.symm,
-    presheaf_property_of_iso (@Etale.{u}) _ (fun _ _ => inferInstance) e.symm, hX⟩
+  ⟨X, e.inv, presheaf_property_of_iso (@AlgebraicGeometry.Surjective.{u}) _ (fun _ _ => inferInstance) e.symm,
+    presheaf_property_of_iso (@AlgebraicGeometry.Etale.{u}) _ (fun _ _ => inferInstance) e.symm, hX⟩
 
 /-- **Stacks 03E8.** For a represented algebraic space, the atlas condition is equivalent
 to the property of its representing scheme. -/
@@ -217,3 +219,4 @@ localizations at corresponding primes, which is the stronger form of that assert
 add_to_stacks 0BBL "dimension" RingHom.Etale.ringKrullDim_localization_atPrime_eq
 
 end
+end Stacks

@@ -30,7 +30,7 @@ universe u
 namespace Stacks.Chow
 
 variable (C : ChowSituation.{u}) {M : Scheme.{u}} (p : M ⟶ C.S) [LocallyOfFiniteType p] (k : ℤ)
-  (a : Γ(Scheme.unitModule M, ⊤)) (L : M.Modules)
+  (a : Γ(AlgebraicGeometry.Scheme.unitModule M, ⊤)) (L : M.Modules)
   [AlgebraicGeometry.SheafOfModules.IsInvertible M.sheaf.obj M.ringCatSheaf.property L]
   (b : Γ(L, ⊤))
 
@@ -50,37 +50,37 @@ theorem deformation_gysin_identity
         (N.subschemeι ≫ (Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) ≤
       ((k + 1 : ℤ) : EInt))
     (hNa : Stacks.Divisors.IsEffectiveCartierDivisor
-      ((zeroSchemeInter L (Scheme.unitModule M) b a).comap N.subschemeι))
+      ((zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).comap N.subschemeι))
     (hagree : ∀ y : (Stacks.Divisors.zeroScheme M L b).subscheme,
-      y ∉ Set.range (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι.base →
+      y ∉ Set.range (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι.base →
         (fundamentalCycle C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) (k + 1)).val y =
           (cycleAssociatedToClosedSubscheme C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
             N.subschemeι (k + 1)).val y)
-    (e : (zeroSchemeInter (Scheme.unitModule M) L a b).subscheme ≅
-      (zeroSchemeInter L (Scheme.unitModule M) b a).subscheme)
-    (he : e.hom ≫ (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι ≫
+    (e : (zeroSchemeInter (AlgebraicGeometry.Scheme.unitModule M) L a b).subscheme ≅
+      (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subscheme)
+    (he : e.hom ≫ (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι ≫
         (Stacks.Divisors.zeroScheme M L b).subschemeι =
-      (zeroSchemeInter (Scheme.unitModule M) L a b).subschemeι ≫
-        (Stacks.Divisors.zeroScheme M (Scheme.unitModule M) a).subschemeι) :
-    chowPushforwardOfIso C ((zeroSchemeInter (Scheme.unitModule M) L a b).subschemeι ≫
-          (Stacks.Divisors.zeroScheme M (Scheme.unitModule M) a).subschemeι ≫ p)
-        ((zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι ≫
+      (zeroSchemeInter (AlgebraicGeometry.Scheme.unitModule M) L a b).subschemeι ≫
+        (Stacks.Divisors.zeroScheme M (AlgebraicGeometry.Scheme.unitModule M) a).subschemeι) :
+    chowPushforwardOfIso C ((zeroSchemeInter (AlgebraicGeometry.Scheme.unitModule M) L a b).subschemeι ≫
+          (Stacks.Divisors.zeroScheme M (AlgebraicGeometry.Scheme.unitModule M) a).subschemeι ≫ p)
+        ((zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι ≫
           (Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
         e.hom (iso_zeroSchemeInter_comp_structureMorphism C p _ L a b e he) k
         (gysinChowOfInvertible C
-          ((Stacks.Divisors.zeroScheme M (Scheme.unitModule M) a).subschemeι ≫ p) k
-          (zeroSchemeRestrictModule (Scheme.unitModule M) L a)
-          (restrictSectionToZeroScheme (Scheme.unitModule M) L a b)
-          (gysinChowOfInvertible C p (k + 1) (Scheme.unitModule M) a
+          ((Stacks.Divisors.zeroScheme M (AlgebraicGeometry.Scheme.unitModule M) a).subschemeι ≫ p) k
+          (zeroSchemeRestrictModule (AlgebraicGeometry.Scheme.unitModule M) L a)
+          (restrictSectionToZeroScheme (AlgebraicGeometry.Scheme.unitModule M) L a b)
+          (gysinChowOfInvertible C p (k + 1) (AlgebraicGeometry.Scheme.unitModule M) a
             (fundamentalChowClass C p (k + 1 + 1)))) =
       QuotientAddGroup.mk' (rationalEquivalences C
-        ((zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι ≫
+        ((zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι ≫
           (Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) k)
         (cycleAssociatedToClosedSubscheme C
-          ((zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι ≫
+          ((zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι ≫
             (Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
-          ((N.comap (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι).subschemeι) k) := by
-  rw [gysinChowOfInvertible_comm C p k (Scheme.unitModule M) L a b e he,
+          ((N.comap (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι).subschemeι) k) := by
+  rw [gysinChowOfInvertible_comm C p k (AlgebraicGeometry.Scheme.unitModule M) L a b e he,
     gysinChowOfInvertible_fundamentalChowClass C p (k + 1) L b hM hb]
   -- `[Z(b)] = [N] + (a class from Z(a) ∩ Z(b))`
   let δ : CycleGroup C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) (k + 1) :=
@@ -88,7 +88,7 @@ theorem deformation_gysin_identity
       cycleAssociatedToClosedSubscheme C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
         N.subschemeι (k + 1)
   have hδ : ∀ y : (Stacks.Divisors.zeroScheme M L b).subscheme,
-      y ∉ Set.range (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι.base →
+      y ∉ Set.range (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι.base →
           δ.val y = 0 := by
     intro y hy
     change (fundamentalCycle C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) (k + 1)).val y -
@@ -96,10 +96,10 @@ theorem deformation_gysin_identity
         N.subschemeι (k + 1)).val y = 0
     rw [hagree y hy, sub_self]
   have hδ' := properPushforward_cyclePullbackAlongClosedImmersion_eq C
-    ((zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι ≫
+    ((zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι ≫
       (Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
     ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
-    (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι rfl (k + 1) δ hδ
+    (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι rfl (k + 1) δ hδ
   have hsplit :
       fundamentalChowClass C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) (k + 1) =
         QuotientAddGroup.mk'
@@ -107,28 +107,28 @@ theorem deformation_gysin_identity
           (cycleAssociatedToClosedSubscheme C ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
             N.subschemeι (k + 1)) +
         chowPushforwardOfIsClosedImmersion C _ ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
-          (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι rfl (k + 1)
+          (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι rfl (k + 1)
           (QuotientAddGroup.mk' _ (cyclePullbackAlongClosedImmersion C
-            ((zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι ≫
+            ((zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι ≫
               (Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
             ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p)
-            (zeroSchemeInter L (Scheme.unitModule M) b a).subschemeι rfl (k + 1) δ)) := by
+            (zeroSchemeInter L (AlgebraicGeometry.Scheme.unitModule M) b a).subschemeι rfl (k + 1) δ)) := by
     rw [chowPushforwardOfIsClosedImmersion_mk, hδ', ← map_add]
     simp only [δ, add_sub_cancel]
     rfl
   rw [hsplit, map_add, gysinChowOfInvertible_pushforward_eq_zero C
       ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) k
-      (zeroSchemeRestrictModule L (Scheme.unitModule M) b)
-      (restrictSectionToZeroScheme L (Scheme.unitModule M) b a)
-      (Scheme.Modules.pullbackUnitIso (Stacks.Divisors.zeroScheme M L b).subschemeι), add_zero,
+      (zeroSchemeRestrictModule L (AlgebraicGeometry.Scheme.unitModule M) b)
+      (restrictSectionToZeroScheme L (AlgebraicGeometry.Scheme.unitModule M) b a)
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (Stacks.Divisors.zeroScheme M L b).subschemeι), add_zero,
     gysinChowOfInvertible_mk]
   have hs : (Stacks.Divisors.sectionsOfTop _ (restrictSectionToZeroScheme L
-      (Scheme.unitModule M) b a)).eval (op ⊤) = restrictSectionToZeroScheme L
-      (Scheme.unitModule M) b a := Stacks.Divisors.sectionsOfTop_eval_top _ _
+      (AlgebraicGeometry.Scheme.unitModule M) b a)).eval (op ⊤) = restrictSectionToZeroScheme L
+      (AlgebraicGeometry.Scheme.unitModule M) b a := Stacks.Divisors.sectionsOfTop_eval_top _ _
   have key := gysinHomomorphismOfInvertible_cycleAssociatedToClosedSubscheme C
     ((Stacks.Divisors.zeroScheme M L b).subschemeι ≫ p) k
-    (zeroSchemeRestrictModule L (Scheme.unitModule M) b)
-    (Stacks.Divisors.sectionsOfTop _ (restrictSectionToZeroScheme L (Scheme.unitModule M) b a))
+    (zeroSchemeRestrictModule L (AlgebraicGeometry.Scheme.unitModule M) b)
+    (Stacks.Divisors.sectionsOfTop _ (restrictSectionToZeroScheme L (AlgebraicGeometry.Scheme.unitModule M) b a))
     N hN
     (by rw [hs]; exact hNa)
   rw [hs] at key

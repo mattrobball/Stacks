@@ -33,9 +33,11 @@ The trace pairing then shows that `ρ₀ h ↦ σ h` extends to an algebra map
 
 @[expose] public noncomputable section
 
-open IsLocalRing
+namespace Stacks
+open _root_.IsLocalRing
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {S : Type*} [CommRing S] [IsLocalRing S] [Algebra (ZMod ℓ) S]
   {n : Type*} [Fintype n] [DecidableEq n]
@@ -57,7 +59,7 @@ theorem trace_eq_algebraMap_trace_of_pow_eq_pow [IsReduced S] (X : Matrix n n S)
     have h3 := AddMonoidHom.map_trace (algebraMap (ZMod ℓ) S).toAddMonoidHom X₀
     simp only [RingHom.toAddMonoidHom_eq_coe, AddMonoidHom.coe_ofClass] at h1 h2 h3
     rw [h1, h3, h2]
-    exact congrArg trace hX
+    exact congrArg _root_.Matrix.trace hX
   have hfrob : ∀ k, b ^ ℓ ^ k = (X ^ ℓ ^ k).trace - algebraMap (ZMod ℓ) S X₀.trace := by
     intro k
     rw [hbdef, sub_pow_char_pow, ← map_pow, ZMod.pow_card_pow, trace_pow_char_pow]
@@ -76,7 +78,7 @@ whole matrix algebra is scalar. -/
 theorem mem_range_scalar_of_commute_span_eq_top {ι : Type*} (v : ι → Matrix n n (ZMod ℓ))
     (hv : Submodule.span (ZMod ℓ) (Set.range v) = ⊤) (M : Matrix n n S)
     (hM : ∀ i, Commute ((v i).map (algebraMap (ZMod ℓ) S)) M) :
-    M ∈ Set.range (scalar n) := by
+    M ∈ Set.range (_root_.Matrix.scalar n) := by
   let C : Submodule (ZMod ℓ) (Matrix n n (ZMod ℓ)) :=
     { carrier := {Y | Commute (Y.map (algebraMap (ZMod ℓ) S)) M}
       add_mem' := fun {Y Z} hY hZ => by
@@ -97,12 +99,12 @@ theorem mem_range_scalar_of_commute_span_eq_top {ι : Type*} (v : ι → Matrix 
     rw [eq_top_iff, ← hv, Submodule.span_le]
     rintro _ ⟨i, rfl⟩
     exact hM i
-  refine mem_range_scalar_of_commute_single fun i j _ => ?_
-  have h : single i j (1 : ZMod ℓ) ∈ C := hC ▸ Submodule.mem_top
-  have hmap : (single i j (1 : ZMod ℓ)).map (algebraMap (ZMod ℓ) S) = single i j 1 := by
+  refine _root_.Matrix.mem_range_scalar_of_commute_single fun i j _ => ?_
+  have h : _root_.Matrix.single i j (1 : ZMod ℓ) ∈ C := hC ▸ Submodule.mem_top
+  have hmap : (_root_.Matrix.single i j (1 : ZMod ℓ)).map (algebraMap (ZMod ℓ) S) = _root_.Matrix.single i j 1 := by
     ext a b
-    by_cases h1 : a = i <;> by_cases h2 : b = j <;> simp [single_apply, h1, h2]
-  change Commute ((single i j (1 : ZMod ℓ)).map (algebraMap (ZMod ℓ) S)) M at h
+    by_cases h1 : a = i <;> by_cases h2 : b = j <;> simp [_root_.Matrix.single_apply, h1, h2]
+  change Commute ((_root_.Matrix.single i j (1 : ZMod ℓ)).map (algebraMap (ZMod ℓ) S)) M at h
   rwa [hmap] at h
 
 omit [Fintype n] [DecidableEq n] in
@@ -111,10 +113,10 @@ theorem mem_smul_top_of_forall_mem [Finite n] {R : Type*} [CommRing R] (I : Idea
     (X : Matrix n n R) (hX : ∀ i j, X i j ∈ I) : X ∈ I • (⊤ : Submodule R (Matrix n n R)) := by
   classical
   have := Fintype.ofFinite n
-  rw [matrix_eq_sum_single X]
+  rw [_root_.Matrix.matrix_eq_sum_single X]
   refine Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ => ?_
-  rw [show single i j (X i j) = X i j • single i j (1 : R) by
-    rw [smul_single, smul_eq_mul, mul_one]]
+  rw [show _root_.Matrix.single i j (X i j) = X i j • _root_.Matrix.single i j (1 : R) by
+    rw [_root_.Matrix.smul_single, smul_eq_mul, mul_one]]
   exact Submodule.smul_mem_smul (hX i j) Submodule.mem_top
 
 variable {N : Type*} [Monoid N]
@@ -172,21 +174,21 @@ theorem eq_zero_of_trace_mul_eq_zero {ι : Type*} (v : ι → Matrix n n S)
   classical
   let f : Matrix n n S →ₗ[S] S :=
     { toFun := fun Y => (Z * Y).trace
-      map_add' := fun Y W => by rw [Matrix.mul_add, trace_add]
+      map_add' := fun Y W => by rw [Matrix.mul_add, _root_.Matrix.trace_add]
       map_smul' := fun c Y => by
-        rw [Matrix.mul_smul, trace_smul]
+        rw [Matrix.mul_smul, _root_.Matrix.trace_smul]
         rfl }
   have hf : f = 0 := LinearMap.ext_on_range hv hZ
   ext i j
-  have := LinearMap.congr_fun hf (single j i 1)
-  simp only [f, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.zero_apply, trace_mul_single] at this
+  have := LinearMap.congr_fun hf (_root_.Matrix.single j i 1)
+  simp only [f, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.zero_apply, _root_.Matrix.trace_mul_single] at this
   simpa using this
 
 /-- Right multiplication of a matrix by a matrix unit, column by column. -/
 theorem mul_single_one_eq_sum {R : Type*} [CommRing R] (M : Matrix n n R) (b i₀ : n) :
-    M * single b i₀ (1 : R) = ∑ k, M k b • single k i₀ (1 : R) := by
+    M * _root_.Matrix.single b i₀ (1 : R) = ∑ k, M k b • _root_.Matrix.single k i₀ (1 : R) := by
   ext a c
-  simp only [Matrix.mul_apply, single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+  simp only [Matrix.mul_apply, _root_.Matrix.single_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
   by_cases hc : i₀ = c <;> simp [hc, eq_comm]
 
 /-- Entrywise congruence modulo the maximal ideal is equality of residue matrices. -/
@@ -237,18 +239,18 @@ theorem exists_conj_of_trace_eq (σ : N →* Matrix n n S) (ρ₀ : N →* Matri
     intro c g
     induction c using Finsupp.induction_linear with
     | zero => simp
-    | add x y hx hy => rw [map_add, map_add, Matrix.add_mul, Matrix.add_mul, trace_add,
-        trace_add, hx, hy, map_add]
+    | add x y hx hy => rw [map_add, map_add, Matrix.add_mul, Matrix.add_mul, _root_.Matrix.trace_add,
+        _root_.Matrix.trace_add, hx, hy, map_add]
     | single h b =>
       simp only [L₀, L₁, Finsupp.linearCombination_single]
-      rw [hsmul, Matrix.smul_mul, Matrix.smul_mul, trace_smul, trace_smul, ← map_mul, ← map_mul,
+      rw [hsmul, Matrix.smul_mul, Matrix.smul_mul, _root_.Matrix.trace_smul, _root_.Matrix.trace_smul, ← map_mul, ← map_mul,
         htr, smul_eq_mul, smul_eq_mul]
       exact (map_mul alg b _).symm
   have hker : LinearMap.ker L₀ ≤ LinearMap.ker L₁ := by
     intro c hc
     rw [LinearMap.mem_ker] at hc ⊢
     refine eq_zero_of_trace_mul_eq_zero (fun h => σ h) hspanS _ fun g => ?_
-    rw [key, hc, Matrix.zero_mul, trace_zero, map_zero]
+    rw [key, hc, Matrix.zero_mul, _root_.Matrix.trace_zero, map_zero]
   let Φ : Matrix n n (ZMod ℓ) →ₗ[ZMod ℓ] Matrix n n S :=
     (LinearMap.ker L₀).liftQ L₁ hker ∘ₗ (L₀.quotKerEquivOfSurjective hsurj).symm.toLinearMap
   have hΦ : ∀ c, Φ (L₀ c) = L₁ c := fun c => by
@@ -282,31 +284,31 @@ theorem exists_conj_of_trace_eq (σ : N →* Matrix n n S) (ρ₀ : N →* Matri
         LinearMap.coe_restrictScalars]
       rw [← map_mul, hΦρ, hΦρ, map_mul]
     exact LinearMap.congr_fun this
-  let P : Matrix n n S := Matrix.of fun a b => Φ (single b i₀ 1) a i₀
+  let P : Matrix n n S := Matrix.of fun a b => Φ (_root_.Matrix.single b i₀ 1) a i₀
   have hP1 : ∀ a b, P a b - (1 : Matrix n n S) a b ∈ maximalIdeal S := by
     intro a b
-    have h2 : alg ((single b i₀ (1 : ZMod ℓ)) a i₀) = (1 : Matrix n n S) a b := by
+    have h2 : alg ((_root_.Matrix.single b i₀ (1 : ZMod ℓ)) a i₀) = (1 : Matrix n n S) a b := by
       by_cases hab : a = b
       · simp [Matrix.one_apply, hab]
       · simp [hab, Ne.symm hab]
-    simpa [P, h2] using hΦcong (single b i₀ 1) a i₀
+    simpa [P, h2] using hΦcong (_root_.Matrix.single b i₀ 1) a i₀
   have hPres : P.map (residue S) = 1 :=
     (forall_sub_one_mem_iff_map_residue_eq_one P).1 hP1
   have hPunit : IsUnit P := by
-    rw [isUnit_iff_isUnit_det]
+    rw [_root_.Matrix.isUnit_iff_isUnit_det]
     have hdet : residue S P.det = 1 := by
       rw [RingHom.map_det]
-      exact (congrArg det hPres).trans det_one
+      exact (congrArg _root_.Matrix.det hPres).trans _root_.Matrix.det_one
     by_contra hnu
     have := (residue_eq_zero_iff P.det).2 ((mem_maximalIdeal _).2 hnu)
     rw [hdet] at this
     exact one_ne_zero this
   refine ⟨P, hPunit, hP1, fun g => ?_⟩
   ext a b
-  have hl : (σ g * P) a b = (σ g * Φ (single b i₀ 1)) a i₀ := by
-    simp only [Matrix.mul_apply, P, of_apply]
-  have hr : (P * (ρ₀ g).map alg) a b = (∑ k, (ρ₀ g k b) • Φ (single k i₀ 1)) a i₀ := by
-    simp only [Matrix.mul_apply, P, of_apply, Matrix.sum_apply, Matrix.map_apply, hsmul,
+  have hl : (σ g * P) a b = (σ g * Φ (_root_.Matrix.single b i₀ 1)) a i₀ := by
+    simp only [Matrix.mul_apply, P, _root_.Matrix.of_apply]
+  have hr : (P * (ρ₀ g).map alg) a b = (∑ k, (ρ₀ g k b) • Φ (_root_.Matrix.single k i₀ 1)) a i₀ := by
+    simp only [Matrix.mul_apply, P, _root_.Matrix.of_apply, Matrix.sum_apply, Matrix.map_apply, hsmul,
       Matrix.smul_apply, smul_eq_mul, mul_comm]
   rw [hl, hr, ← hequiv, mul_single_one_eq_sum, map_sum]
   simp only [map_smul]
@@ -314,6 +316,7 @@ theorem exists_conj_of_trace_eq (σ : N →* Matrix n n S) (ρ₀ : N →* Matri
 end Matrix
 
 namespace Matrix.GeneralLinearGroup
+open scoped _root_.Matrix _root_.Matrix.GeneralLinearGroup
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {S : Type*} [CommRing S] [IsLocalRing S] [Algebra (ZMod ℓ) S]
   {n : Type*} [Fintype n] [DecidableEq n]
@@ -331,24 +334,24 @@ theorem eq_map_of_eq_map_of_mem_normal {π : Type*} [Group π] (N : Subgroup π)
     (hcong : ∀ g i j, (σ g : Matrix n n S) i j - algebraMap (ZMod ℓ) S (ρ₀ g i j) ∈
       maximalIdeal S)
     (hdet : ∀ g, (σ g : Matrix n n S).det = algebraMap (ZMod ℓ) S (ρ₀ g : Matrix n n _).det)
-    (hN : ∀ h ∈ N, σ h = map (algebraMap (ZMod ℓ) S) (ρ₀ h)) (g : π) :
-    σ g = map (algebraMap (ZMod ℓ) S) (ρ₀ g) := by
+    (hN : ∀ h ∈ N, σ h = _root_.Matrix.GeneralLinearGroup.map (algebraMap (ZMod ℓ) S) (ρ₀ h)) (g : π) :
+    σ g = _root_.Matrix.GeneralLinearGroup.map (algebraMap (ZMod ℓ) S) (ρ₀ g) := by
   classical
   set alg := algebraMap (ZMod ℓ) S
   rcases isEmpty_or_nonempty n with hne | ⟨⟨i₀⟩⟩
-  · exact ext fun i => isEmptyElim i
-  set A : GL n S := map alg (ρ₀ g)
+  · exact _root_.Matrix.GeneralLinearGroup.ext fun i => isEmptyElim i
+  set A : GL n S := _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ g)
   set M : Matrix n n S := ((A⁻¹ * σ g : GL n S) : Matrix n n S)
   have hcomm : ∀ h : N, Commute ((ρ₀ h : Matrix n n (ZMod ℓ)).map alg) M := by
     intro ⟨h, hh⟩
     have hk : g * h * g⁻¹ ∈ N := Subgroup.Normal.conj_mem h hh g
     have e1 := hN _ hk
     simp only [map_mul, map_inv, hN h hh] at e1
-    have e2 : A⁻¹ * σ g * map alg (ρ₀ h) = map alg (ρ₀ h) * (A⁻¹ * σ g) := by
-      calc A⁻¹ * σ g * map alg (ρ₀ h)
-          = A⁻¹ * (σ g * map alg (ρ₀ h) * (σ g)⁻¹) * σ g := by group
-        _ = A⁻¹ * (A * map alg (ρ₀ h) * A⁻¹) * σ g := by rw [e1]
-        _ = map alg (ρ₀ h) * (A⁻¹ * σ g) := by group
+    have e2 : A⁻¹ * σ g * _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ h) = _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ h) * (A⁻¹ * σ g) := by
+      calc A⁻¹ * σ g * _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ h)
+          = A⁻¹ * (σ g * _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ h) * (σ g)⁻¹) * σ g := by group
+        _ = A⁻¹ * (A * _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ h) * A⁻¹) * σ g := by rw [e1]
+        _ = _root_.Matrix.GeneralLinearGroup.map alg (ρ₀ h) * (A⁻¹ * σ g) := by group
     have := congrArg (fun x : GL n S => (x : Matrix n n S)) e2
     simpa [Commute, SemiconjBy, M, Matrix.mul_assoc] using this.symm
   obtain ⟨u, hu⟩ := mem_range_scalar_of_commute_span_eq_top _ hspan M hcomm
@@ -360,30 +363,30 @@ theorem eq_map_of_eq_map_of_mem_normal {π : Type*} [Group π] (N : Subgroup π)
       have : M = (A⁻¹ : GL n S) * (σ g : Matrix n n S) := rfl
       rw [this, ← RingHom.mapMatrix_apply, map_mul, RingHom.mapMatrix_apply,
         RingHom.mapMatrix_apply, hres, ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply,
-        ← map_mul, ← coe_mul, inv_mul_cancel, coe_one, map_one]
+        ← map_mul, ← _root_.Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel, _root_.Matrix.GeneralLinearGroup.coe_one, map_one]
     exact (forall_sub_one_mem_iff_map_residue_eq_one M).2 hM i j
   have hu1 : u - 1 ∈ maximalIdeal S := by
     have := hMcong i₀ i₀
-    rwa [← hu, scalar_apply, diagonal_apply_eq, one_apply_eq] at this
+    rwa [← hu, _root_.Matrix.scalar_apply, _root_.Matrix.diagonal_apply_eq, _root_.Matrix.one_apply_eq] at this
   have hdetM : u ^ Fintype.card n = 1 := by
     have h1 : M.det = 1 := by
       have : M = (A⁻¹ : GL n S) * (σ g : Matrix n n S) := rfl
-      rw [this, det_mul, hdet g]
+      rw [this, _root_.Matrix.det_mul, hdet g]
       have hA : (A : Matrix n n S).det = alg (ρ₀ g : Matrix n n _).det := by
         simp only [A]
-        rw [show ((map alg (ρ₀ g) : GL n S) : Matrix n n S) =
+        rw [show ((_root_.Matrix.GeneralLinearGroup.map alg (ρ₀ g) : GL n S) : Matrix n n S) =
           (alg.mapMatrix (ρ₀ g : Matrix n n (ZMod ℓ))) from rfl, ← RingHom.map_det]
-      rw [← hA, ← det_mul, ← coe_mul, inv_mul_cancel, coe_one, det_one]
-    rwa [← hu, scalar_apply, det_diagonal, Finset.prod_const, Finset.card_univ] at h1
+      rw [← hA, ← _root_.Matrix.det_mul, ← _root_.Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel, _root_.Matrix.GeneralLinearGroup.coe_one, _root_.Matrix.det_one]
+    rwa [← hu, _root_.Matrix.scalar_apply, _root_.Matrix.det_diagonal, Finset.prod_const, Finset.card_univ] at h1
   have hu' : u = 1 :=
     sub_eq_zero.1 (IsLocalRing.eq_zero_of_one_add_pow_eq_one hu1 hn (by rwa [add_sub_cancel]))
   have hM1 : M = 1 := by rw [← hu, hu', map_one]
-  have : A⁻¹ * σ g = 1 := ext fun i j => by simpa [M] using congrFun (congrFun hM1 i) j
+  have : A⁻¹ * σ g = 1 := _root_.Matrix.GeneralLinearGroup.ext fun i j => by simpa [M] using congrFun (congrFun hM1 i) j
   rw [← mul_left_cancel_iff (a := A⁻¹), this, inv_mul_cancel]
 
 omit [Fintype n] [DecidableEq n] in
 /-- Entrywise congruence modulo the maximal ideal is equality of residue matrices. -/
-theorem _root_.Matrix.forall_sub_mem_maximalIdeal_iff {m : Type*} (X Y : Matrix n m S) :
+theorem _root_.Stacks.Matrix.forall_sub_mem_maximalIdeal_iff {m : Type*} (X Y : Matrix n m S) :
     (∀ i j, X i j - Y i j ∈ maximalIdeal S) ↔ X.map (residue S) = Y.map (residue S) :=
   forall_sub_mem_iff_map_residue_eq X Y
 
@@ -403,7 +406,7 @@ theorem exists_conj_eq_map_of_finite_image [IsReduced S] {π : Type*} [Group π]
     (hdet : ∀ g, (σ g : Matrix n n S).det = algebraMap (ZMod ℓ) S (ρ₀ g : Matrix n n _).det)
     (hfin : (σ '' N).Finite) :
     ∃ P : GL n S, (∀ i j, (P : Matrix n n S) i j - (1 : Matrix n n S) i j ∈ maximalIdeal S) ∧
-      ∀ g, P⁻¹ * σ g * P = map (algebraMap (ZMod ℓ) S) (ρ₀ g) := by
+      ∀ g, P⁻¹ * σ g * P = _root_.Matrix.GeneralLinearGroup.map (algebraMap (ZMod ℓ) S) (ρ₀ g) := by
   classical
   set alg := algebraMap (ZMod ℓ) S
   let σN : N →* Matrix n n S := (Units.coeHom _).comp (σ.comp N.subtype)
@@ -430,7 +433,7 @@ theorem exists_conj_eq_map_of_finite_image [IsReduced S] {π : Type*} [Group π]
   have hPinvres : ((Pu⁻¹ : GL n S) : Matrix n n S).map (residue S) = 1 := by
     have h := congrArg (fun x : GL n S => (residue S).mapMatrix (x : Matrix n n S))
       (inv_mul_cancel Pu)
-    simp only [coe_mul, map_mul, coe_one, map_one] at h
+    simp only [_root_.Matrix.GeneralLinearGroup.coe_mul, map_mul, _root_.Matrix.GeneralLinearGroup.coe_one, map_one] at h
     rwa [RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, hPres, Matrix.mul_one] at h
   refine ⟨Pu, by rwa [hPu_coe], fun g => ?_⟩
   rw [← hτ]
@@ -438,13 +441,13 @@ theorem exists_conj_eq_map_of_finite_image [IsReduced S] {π : Type*} [Group π]
     (fun h hh => ?_) g
   · refine (Matrix.forall_sub_mem_maximalIdeal_iff _
       ((ρ₀ g' : Matrix n n (ZMod ℓ)).map alg)).2 ?_
-    rw [hτ, coe_mul, coe_mul,
+    rw [hτ, _root_.Matrix.GeneralLinearGroup.coe_mul, _root_.Matrix.GeneralLinearGroup.coe_mul,
       ← RingHom.mapMatrix_apply, map_mul, map_mul, RingHom.mapMatrix_apply,
       RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, hPres, hPinvres, Matrix.one_mul,
       Matrix.mul_one]
     exact (Matrix.forall_sub_mem_maximalIdeal_iff _ _).1 (hcong g')
-  · rw [hτ, coe_mul, coe_mul, det_mul, det_mul, mul_comm, ← mul_assoc, ← det_mul, ← coe_mul,
-      mul_inv_cancel, coe_one, det_one, one_mul]
+  · rw [hτ, _root_.Matrix.GeneralLinearGroup.coe_mul, _root_.Matrix.GeneralLinearGroup.coe_mul, _root_.Matrix.det_mul, _root_.Matrix.det_mul, mul_comm, ← mul_assoc, ← _root_.Matrix.det_mul, ← _root_.Matrix.GeneralLinearGroup.coe_mul,
+      mul_inv_cancel, _root_.Matrix.GeneralLinearGroup.coe_one, _root_.Matrix.det_one, one_mul]
     exact hdet g'
   · rw [hτ]
     have h1 := hPconj ⟨h, hh⟩
@@ -452,8 +455,9 @@ theorem exists_conj_eq_map_of_finite_image [IsReduced S] {π : Type*} [Group π]
       Units.coeHom_apply] at h1
     rw [← hPu_coe] at h1
     refine Units.ext ?_
-    rw [coe_mul, coe_mul, Matrix.mul_assoc, h1, ← Matrix.mul_assoc, ← coe_mul,
-      inv_mul_cancel, coe_one, Matrix.one_mul]
+    rw [_root_.Matrix.GeneralLinearGroup.coe_mul, _root_.Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_assoc, h1, ← Matrix.mul_assoc, ← _root_.Matrix.GeneralLinearGroup.coe_mul,
+      inv_mul_cancel, _root_.Matrix.GeneralLinearGroup.coe_one, Matrix.one_mul]
     rfl
 
 end Matrix.GeneralLinearGroup
+end Stacks

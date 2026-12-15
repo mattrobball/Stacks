@@ -54,13 +54,15 @@ it carries the relation for `α` to the relation for `c ∩ α`. By the uniquene
 * [Stacks Project, Tag 0ERK](https://stacks.math.columbia.edu/tag/0ERK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Operations commuting with the pullback and the caps preserve the relation -/
 
@@ -473,3 +475,4 @@ end Chern
 end AlgebraicGeometry.Space
 
 end
+end Stacks

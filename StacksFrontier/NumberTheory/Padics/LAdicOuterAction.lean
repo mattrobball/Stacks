@@ -50,7 +50,7 @@ attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 omit [DecidableEq n] in
 /-- The sup norm of a product of matrices over an ultrametric normed ring is at most the product
 of the sup norms. -/
-theorem norm_mul_le_of_ultrametric [NormedRing α] [IsUltrametricDist α] (A B : Matrix n n α) :
+theorem _root_.Stacks.Matrix.norm_mul_le_of_ultrametric [NormedRing α] [IsUltrametricDist α] (A B : Matrix n n α) :
     ‖A * B‖ ≤ ‖A‖ * ‖B‖ := by
   rw [norm_le_iff (by positivity)]
   intro i j
@@ -62,29 +62,29 @@ theorem norm_mul_le_of_ultrametric [NormedRing α] [IsUltrametricDist α] (A B :
 /-- The normed ring structure on square matrices over an ultrametric normed ring given by the
 entrywise sup norm.  Not an instance, as there are several natural norms on matrices. -/
 @[instance_reducible]
-protected def ultraNormedRing [NormedRing α] [IsUltrametricDist α] : NormedRing (Matrix n n α) :=
+protected def _root_.Stacks.Matrix.ultraNormedRing [NormedRing α] [IsUltrametricDist α] : NormedRing (Matrix n n α) :=
   { Matrix.normedAddCommGroup, Matrix.instRing with
-    norm_mul_le := norm_mul_le_of_ultrametric }
+    norm_mul_le := Stacks.Matrix.norm_mul_le_of_ultrametric }
 
-attribute [local instance] Matrix.ultraNormedRing
+attribute [local instance] Stacks.Matrix.ultraNormedRing
 
 /-- The normed algebra structure on square matrices over an ultrametric normed algebra given by
 the entrywise sup norm. -/
 @[instance_reducible]
-protected def ultraNormedAlgebra {R : Type*} [NormedField R] [NormedRing α] [IsUltrametricDist α]
+protected def _root_.Stacks.Matrix.ultraNormedAlgebra {R : Type*} [NormedField R] [NormedRing α] [IsUltrametricDist α]
     [NormedAlgebra R α] : NormedAlgebra R (Matrix n n α) :=
   { Matrix.normedSpace, Matrix.instAlgebra with }
 
 /-- The entrywise sup distance on square matrices over an ultrametric normed ring is itself
 ultrametric. -/
-theorem isUltrametricDist [NormedRing α] [IsUltrametricDist α] :
+theorem _root_.Stacks.Matrix.isUltrametricDist [NormedRing α] [IsUltrametricDist α] :
     IsUltrametricDist (Matrix n n α) :=
   Pi.instIsUltrametricDist (X := fun _ : n => n → α)
 
 omit [DecidableEq n] in
 /-- Square matrices over a complete normed ring form a complete space for the entrywise sup
 norm. -/
-theorem completeSpace_of_ultra [NormedRing α] [CompleteSpace α] :
+theorem _root_.Stacks.Matrix.completeSpace_of_ultra [NormedRing α] [CompleteSpace α] :
     CompleteSpace (Matrix n n α) :=
   inferInstanceAs (CompleteSpace (n → n → α))
 
@@ -202,7 +202,7 @@ end Abstract
 
 section Matrix
 
-open Matrix
+open _root_.Matrix
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace Matrix.ultraNormedRing
   Matrix.ultraNormedAlgebra Matrix.isUltrametricDist Matrix.completeSpace_of_ultra

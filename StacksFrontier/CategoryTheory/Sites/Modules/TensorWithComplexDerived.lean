@@ -97,12 +97,13 @@ see `AlgebraicGeometry.RingedSite.tensorWithComplexDerivedHomMap` and the implem
 * [Stacks Project, Tag 0CS6](https://stacks.math.columbia.edu/tag/0CS6)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
 attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
 
 @[expose] public noncomputable section
 
-open CategoryTheory DifferentialGradedModule
+open _root_.CategoryTheory DifferentialGradedModule
 
 universe u v w t s o
 
@@ -147,11 +148,11 @@ followed by localization of the target, is defined at every object of `K(Mod_(E,
 pro-object of its values along the quasi-isomorphisms into an object is essentially constant. -/
 @[stacks 09LX "existence in the pro-object sense"]
 theorem tensorWithComplexToDerivedCategory_isLeftDerivable :
-    (tensorWithComplexToDerivedCategory.{u, v, w, t, s, o} X R K).IsLeftDerivable
-      (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra) := by
+    (CategoryTheory.Functor.IsLeftDerivable (tensorWithComplexToDerivedCategory.{u, v, w, t, s, o} X R K)
+      (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra)) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms]
-  refine (acyclic (Rep.{u, v, w, t, s, o} X R
-    K).algebra).isLeftDerivable_of_leftOrthogonal_resolutions
+  refine (CategoryTheory.ObjectProperty.isLeftDerivable_of_leftOrthogonal_resolutions (acyclic (Rep.{u, v, w, t, s, o} X R
+    K).algebra))
     _ (exists_trW_leftOrthogonal_acyclic_rep.{u, v, w, t, s, o} X R K) ?_
   rw [acyclic_trW_eq_quasiIsomorphisms]
   exact (quasiIsomorphisms_isSaturated _).isSaturatedMultiplicative
@@ -163,7 +164,7 @@ theorem tensorWithComplexToDerivedCategory_hasLeftDerivedFunctor :
     (tensorWithComplexToDerivedCategory.{u, v, w, t, s, o} X R K).HasLeftDerivedFunctor
       (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra) := by
   rw [← acyclic_trW_eq_quasiIsomorphisms]
-  exact ObjectProperty.hasLeftDerivedFunctor_of_leftOrthogonal_resolutions
+  exact CategoryTheory.ObjectProperty.hasLeftDerivedFunctor_of_leftOrthogonal_resolutions
     (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra) _
     (exists_trW_leftOrthogonal_acyclic_rep.{u, v, w, t, s, o} X R K)
 
@@ -259,7 +260,7 @@ exist. This is the form of existence that locates the comparison map. -/
 instance tensorWithComplexToDerivedCategory_hasPointwiseLeftDerivedFunctor :
     (tensorWithComplexToDerivedCategory.{u, v, w, t, s, o} X R K).HasPointwiseLeftDerivedFunctor
       (quasiIsomorphisms (Rep.{u, v, w, t, s, o} X R K).algebra) :=
-  Functor.hasPointwiseLeftDerivedFunctor_of_resolutions _ _
+  CategoryTheory.Functor.hasPointwiseLeftDerivedFunctor_of_resolutions _ _
     (exists_resolution_q_map_bijective_rep.{u, v, w, t, s, o} X R K)
 
 /-- **The comparison `- ⊗_E^𝐋 K → - ⊗_E K` is invertible at a left-orthogonal object.** At an
@@ -274,8 +275,8 @@ theorem isIso_tensorWithComplexDerivedCounit_app_of_leftOrthogonal
       (Rep.{u, v, w, t, s, o} X R K).algebra}
     (hP : (acyclic (Rep.{u, v, w, t, s, o} X R K).algebra).leftOrthogonal P) :
     IsIso ((tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K).app P) :=
-  (Functor.RightExtension.mk _
-      (tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K)).isIso_hom_app_of_bijective
+  (CategoryTheory.Functor.RightExtension.isIso_hom_app_of_bijective (Functor.RightExtension.mk _
+      (tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K)))
     (Functor.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor
       (tensorWithComplexDerived.{u, v, w, t, s, o} X R K)
       (tensorWithComplexDerivedCounit.{u, v, w, t, s, o} X R K)
@@ -398,3 +399,4 @@ theorem tensorWithComplexDerivedExtMap_q
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

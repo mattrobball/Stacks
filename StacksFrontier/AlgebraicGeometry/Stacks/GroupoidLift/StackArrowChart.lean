@@ -24,18 +24,20 @@ formally étale because `U₁` is étale over the space of arrows.
 * `AlgebraicGeometry.Stack.GroupoidLift.exists_arrowChart`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite Limits
+open _root_.CategoryTheory Opposite Limits
 open AlgebraicGeometry.Space.ChartDescent
 
 namespace AlgebraicGeometry.Stack.GroupoidLift
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
-  [IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
-  {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {T' : BigFppfOver B S hS}
+  [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T')]
+  {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {U₀ : BigFppfOver B S hS} (a : schemeFibredCategory B S hS U₀ ⟶ 𝒳)
   {P : SmallAlg (ringOf B S hS T') B.cutoff} (ι : specOver P ⟶ U₀)
 
@@ -49,8 +51,8 @@ target given by `sV, tV : P → Q`, and a point `ε : Q → C₁` at which `b` i
 theorem exists_arrowChart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     {C : SmallAlg (ringOf B S hS T') B.cutoff} (w : P.obj →ₐ[ringOf B S hS T'] C.obj) :
     ∃ (C₁ : SmallAlg (ringOf B S hS T') B.cutoff) (f : C ⟶ C₁)
-      (_ : Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
-      (_ : Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
+      (_ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (specOverMap f)))
       (Q : SmallAlg (ringOf B S hS T') B.cutoff) (b : Chart (stackArr a ι) Q.obj)
       (_ : b.IsFormallyEtale) (sV tV : P.obj →ₐ[ringOf B S hS T'] Q.obj)
       (_ : ∀ (D : SmallAlg (ringOf B S hS T') B.cutoff) (v : Q.obj →ₐ[ringOf B S hS T'] D.obj),
@@ -67,19 +69,19 @@ theorem exists_arrowChart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
   set hrep := haS.rep
   set q : hrep.pullback g ⟶ specOver C := hrep.snd g
   set k : hrep.pullback g ⟶ U := hrep.fst' g
-  have hqs : Surjective ((BigFppfOver.toScheme B S hS).map q) := haS.property_snd g
-  have hqe : Etale ((BigFppfOver.toScheme B S hS).map q) :=
+  have hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q) := haS.property_snd g
+  have hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q) :=
     haE.2 g (hrep.fst g) q (hrep.isPullback g)
   obtain ⟨c, U₁, r, s, m, hc, hU₁, hrs, hre, hse, hms⟩ :=
     BigFppfOver.exists_affine_surjective_etale_refinement_factor inferInstance q hqs hqe k
   have := hc
   have := hU₁
   set ξ : X.obj (op U₁) := aU.app (op U₁) s
-  have hξ : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hξ : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yonedaEquiv.symm ξ) := by
     rw [yonedaEquiv_symm_app_eq]
     exact MorphismProperty.comp_mem _ _ _
-      ((Space.presheaf_yoneda_map_iff B S hS (P := @Etale.{u}) inferInstance _).mpr hse) haE
+      ((Space.presheaf_yoneda_map_iff B S hS (P := @AlgebraicGeometry.Etale.{u}) inferInstance _).mpr hse) haE
   set j₁ : U₁ ⟶ T' := π.app (op U₁) ξ
   set Q := sectionsAlg U₁ j₁
   set qQ := sectionsPoint π ξ
@@ -123,3 +125,4 @@ theorem exists_arrowChart (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
 end AlgebraicGeometry.Stack.GroupoidLift
 
 end
+end Stacks

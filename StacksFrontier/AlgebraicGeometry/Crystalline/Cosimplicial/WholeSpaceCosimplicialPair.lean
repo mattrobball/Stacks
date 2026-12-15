@@ -67,6 +67,7 @@ the column half of the double complex hypotheses of the reduction.
 * [Stacks Project, Proposition 60.20.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -76,8 +77,8 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial AlgebraicTopology
-open CategoryTheory.Limits
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial _root_.AlgebraicTopology
+open _root_.CategoryTheory.Limits
 
 universe u
 
@@ -183,3 +184,4 @@ end GlobalCrystallineSituation.SmallSite
 end Crystalline
 
 end
+end Stacks

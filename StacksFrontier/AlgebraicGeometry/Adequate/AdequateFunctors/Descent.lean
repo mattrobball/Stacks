@@ -62,7 +62,8 @@ theorem at all.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits
 universe w u
 
 namespace AdequateFunctor
@@ -613,3 +614,4 @@ public theorem cechRingMap_eq_baseChangeRingHom {A A' : Type u} [CommRing A] [Co
     (f : A →+* A') : cechRingMap f = baseChangeRingHom f := rfl
 
 end AdequateFunctor
+end Stacks

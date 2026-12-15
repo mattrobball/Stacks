@@ -84,9 +84,10 @@ right-derived sections canonically.
 * [Stacks Project, Tag 0DBZ](https://stacks.math.columbia.edu/tag/0DBZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Cohomology.CompositeRightDerived
 
 universe u
@@ -126,3 +127,4 @@ noncomputable def componentDerivedSectionsIso (U : S.component n) :
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

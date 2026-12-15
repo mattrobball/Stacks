@@ -36,9 +36,9 @@ category; the compactness argument runs at the locally small model.
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -51,12 +51,12 @@ namespace StacksDraft.DerivedModel
 variable {C : Type*} [Category C] [Abelian C]
 
 /-- **An isomorphism of localized complexes at one model gives one at any other model.** -/
-theorem nonempty_Q_iso_of_nonempty_Q_iso (h₁ : HasDerivedCategory.{w} C)
+theorem _root_.Stacks.StacksDraft.DerivedModel.nonempty_Q_iso_of_nonempty_Q_iso (h₁ : HasDerivedCategory.{w} C)
     (h₂ : HasDerivedCategory.{z} C) {K L : CochainComplex C ℤ}
     (e : Nonempty ((@DerivedCategory.Q C _ _ h₁).obj K ≅ (@DerivedCategory.Q C _ _ h₁).obj L)) :
     Nonempty ((@DerivedCategory.Q C _ _ h₂).obj K ≅ (@DerivedCategory.Q C _ _ h₂).obj L) :=
-  e.map fun e => ((modelCompQIso h₁ h₂).app K).symm ≪≫ (modelEquiv h₁ h₂).functor.mapIso e ≪≫
-    (modelCompQIso h₁ h₂).app L
+  e.map fun e => ((Stacks.StacksDraft.DerivedModel.modelCompQIso h₁ h₂).app K).symm ≪≫ (Stacks.StacksDraft.DerivedModel.modelEquiv h₁ h₂).functor.mapIso e ≪≫
+    (Stacks.StacksDraft.DerivedModel.modelCompQIso h₁ h₂).app L
 
 end StacksDraft.DerivedModel
 
@@ -74,10 +74,10 @@ attribute [local instance 10000] HasDerivedCategory.standard
 model: `AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect`. -/
 theorem isQuasicoherent_homology_Q_of_isPerfectComplex_standard {X : Scheme.{u}}
     (E : CochainComplex X.Modules ℤ)
-    (hE : RingedSpace.IsPerfectComplex (X := X.toRingedSpace) E) (i : ℤ) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := X.toRingedSpace) E) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj (DerivedCategory.Q.obj E)).IsQuasicoherent :=
   AlgebraicGeometry.PerfectApproximation.isQuasicoherent_homology_of_isPerfect X
-    (DerivedCategory.Q.obj E) (RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} hE) i
+    (DerivedCategory.Q.obj E) (AlgebraicGeometry.RingedSpace.IsPerfectComplex.isPerfect.{u, u + 1} hE) i
 
 end Standard
 
@@ -86,7 +86,7 @@ model of the derived category: the standard-model statement, moved along the ide
 both cohomology functors with the cohomology of the complex. -/
 theorem isQuasicoherent_homology_Q_of_isPerfectComplex {X : Scheme.{u}}
     [HasDerivedCategory.{w} X.Modules] (E : CochainComplex X.Modules ℤ)
-    (hE : RingedSpace.IsPerfectComplex (X := X.toRingedSpace) E) (i : ℤ) :
+    (hE : AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := X.toRingedSpace) E) (i : ℤ) :
     ((DerivedCategory.homologyFunctor X.Modules i).obj (DerivedCategory.Q.obj E)).IsQuasicoherent :=
   (SheafOfModules.isQuasicoherent X.ringCatSheaf).prop_of_iso
     ((@DerivedCategory.homologyFunctorFactors _ _ _ (HasDerivedCategory.standard X.Modules) i).app
@@ -104,9 +104,9 @@ complex `Q` of `𝒪_{Spec A}`-modules with `Q|_W ≅ N ⊕ N[1]` in `D(𝒪_W)`
 perfect ([Stacks, Tag 09M1]), so represented by a perfect complex. -/
 theorem exists_isPerfectComplex_restrict_iso_biprod_shift {r : ℕ} (f : Fin r → A)
     (N : CochainComplex (openComplement f).toScheme.Modules ℤ)
-    (hN : RingedSpace.IsPerfectComplex (X := (openComplement f).toScheme.toRingedSpace) N) :
+    (hN : AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := (openComplement f).toScheme.toRingedSpace) N) :
     ∃ Q₀ : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ,
-      RingedSpace.IsPerfectComplex (X := (Spec (CommRingCat.of A)).toRingedSpace) Q₀ ∧
+      AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := (Spec (CommRingCat.of A)).toRingedSpace) Q₀ ∧
         Nonempty (DerivedCategory.Q.obj
             (((Scheme.Modules.restrictFunctor (openComplement f).ι).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj Q₀) ≅
@@ -115,7 +115,7 @@ theorem exists_isPerfectComplex_restrict_iso_biprod_shift {r : ℕ} (f : Fin r �
     quasiSeparatedSpace_of_quasiSeparated (openComplement f).ι
   let P : Stacks.Duality.quasiCoherentDerivedCategory (openComplement f).toScheme :=
     ⟨DerivedCategory.Q.obj N, fun i => isQuasicoherent_homology_Q_of_isPerfectComplex N hN i⟩
-  have hPc : IsCompactObject.{u} P :=
+  have hPc : CategoryTheory.IsCompactObject.{u} P :=
     Stacks.Duality.PerfectCompact.isCompactObject_of_isPerfect _ P hN.isPerfect
   obtain ⟨Q, hQc, ⟨e⟩⟩ := exists_isCompactObject_restrict_iso_biprod_shift f P hPc
   obtain ⟨Q₀, hQ₀, ⟨eQ⟩⟩ :=
@@ -140,9 +140,9 @@ The image of `j` is an open `D(f₁) ∪ … ∪ D(f_r)`, isomorphic to `X` over
 theorem exists_isPerfectComplex_pullback_iso_biprod_shift {X : Scheme.{u}}
     (j : X ⟶ Spec (CommRingCat.of A)) [IsOpenImmersion j] [CompactSpace X]
     [HasDerivedCategory.{w} X.Modules] (N : CochainComplex X.Modules ℤ)
-    (hN : RingedSpace.IsPerfectComplex (X := X.toRingedSpace) N) :
+    (hN : AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := X.toRingedSpace) N) :
     ∃ Q₀ : CochainComplex (Spec (CommRingCat.of A)).Modules ℤ,
-      RingedSpace.IsPerfectComplex (X := (Spec (CommRingCat.of A)).toRingedSpace) Q₀ ∧
+      AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := (Spec (CommRingCat.of A)).toRingedSpace) Q₀ ∧
         Nonempty (DerivedCategory.Q.obj
             (((Scheme.Modules.pullback j).mapHomologicalComplex (ComplexShape.up ℤ)).obj Q₀) ≅
           DerivedCategory.Q.obj (N ⊞ N⟦(1 : ℤ)⟧)) := by
@@ -157,7 +157,7 @@ theorem exists_isPerfectComplex_pullback_iso_biprod_shift {X : Scheme.{u}}
   have he : e.hom ≫ (openComplement f).ι = j := IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
   let N₁ := ((Scheme.Modules.restrictFunctor e.inv).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj N
-  have hN₁ : RingedSpace.IsPerfectComplex (X := (openComplement f).toScheme.toRingedSpace) N₁ :=
+  have hN₁ : AlgebraicGeometry.RingedSpace.IsPerfectComplex (X := (openComplement f).toScheme.toRingedSpace) N₁ :=
     Stacks.Duality.SupportedGeneration.isPerfectComplex_restrictFunctor_of_isIso e.inv N hN
   obtain ⟨Q₀, hQ₀, ⟨eQ⟩⟩ := exists_isPerfectComplex_restrict_iso_biprod_shift f N₁ hN₁
   refine ⟨Q₀, hQ₀, ⟨?_⟩⟩

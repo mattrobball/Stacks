@@ -62,9 +62,10 @@ ideal sheaves a variable, and
   of a closed subspace.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 universe u
 
@@ -101,7 +102,7 @@ theorem representedAssociatedModule_pullbackIso_inv_naturality
     {𝓕 𝓖 : ((BigFppfOver.toScheme B S hS).obj T).Modules} (φ : 𝓕 ⟶ 𝓖) :
     (representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).map
           ((Scheme.Modules.pullback
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left)).map φ) ≫
         (representedAssociatedModulePullbackIso B S hS g
             (relativelyRepresentable_yoneda_map B S hS g) 𝓖).inv =
@@ -121,56 +122,56 @@ inclusion followed by `RingedSpaceModuleAdjunction.modulePullbackUnitToUnit`. -/
 theorem idealSheafMapConjugate_comp_definingIdealOfHom_ι
     (fs : (BigFppfOver.toScheme B S hS).obj (representingObj B S hS T' Z) ⟶
       (BigFppfOver.toScheme B S hS).obj (representingObj B S hS T Z'))
-    (comm : (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (comm : (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T' Z).left).toLRSHom.toShHom ≫
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toLRSHom.toShHom =
         fs.toLRSHom.toShHom ≫
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T Z').left).toLRSHom.toShHom) :
     ((RingedSpaceModuleAdjunction.modulePullback
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   g.left).toLRSHom.toShHom).map
               (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   (representingHom B S hS T Z').left)).hom ≫
             Stacks.ClosedImmersion.idealSheafMap comm ≫
               (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   (representingHom B S hS T' Z).left)).inv) ≫
         (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T' Z).left)).ι =
       (RingedSpaceModuleAdjunction.modulePullback
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left).toLRSHom.toShHom).map
           (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               (representingHom B S hS T Z').left)).ι ≫
         RingedSpaceModuleAdjunction.modulePullbackUnitToUnit
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toLRSHom.toShHom :=
   conjugate_comp_of_inclusions _
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T Z').left))
     _
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso_hom_comp_idealSheafι
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T Z').left))
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T' Z).left))
     _
     (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso_hom_comp_idealSheafι
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T' Z).left))
     _ _ (Stacks.ClosedImmersion.idealSheafMap_comp_ι comm)
 
 section Affine
 
 variable [_root_.AlgebraicGeometry.IsAffineHom
-  (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
+  (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left)]
 
 /-- **The comparison functor carries the canonical map `g^*𝒪_T ⟶ 𝒪_{T'}` of Zariski modules on
 the schemes to `AlgebraicGeometry.Space.structureModulePullbackMap` of the represented
@@ -183,7 +184,7 @@ spaces. -/
 theorem representedAssociatedModule_modulePullbackUnitToUnit_square :
     (representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).map
           (RingedSpaceModuleAdjunction.modulePullbackUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left).toLRSHom.toShHom) ≫
         (representedAssociatedModuleObjUnitIso B S hS T'
           (isAlgebraicSpace_yoneda B S hS T')).hom =
@@ -199,7 +200,7 @@ theorem representedAssociatedModule_modulePullbackUnitToUnit_square :
         (congrArg
           (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).map
           (homEquiv_modulePullbackUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left).toLRSHom.toShHom))
         _)
       (representedAssociatedModule_structureProjection_square B S hS g))
@@ -221,32 +222,32 @@ theorem representedAssociatedModule_idealComparison
         representedSpaceMap B S hS g =
       f ≫ subspaceInclusion B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ Z')
     (m : (Scheme.Modules.pullback
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left)).obj
           (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               (representingHom B S hS T Z').left)).toSheafOfModules ⟶
       (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (SmallEtale.schemeHom (associatedBigEtaleSite B)
           (representingHom B S hS T' Z).left)).toSheafOfModules)
     (hm : m ≫
           (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               (representingHom B S hS T' Z).left)).ι =
         (Scheme.Modules.pullback
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+              (SmallEtale.schemeHom (associatedBigEtaleSite B)
                 g.left)).map
             (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+              (SmallEtale.schemeHom (associatedBigEtaleSite B)
                 (representingHom B S hS T Z').left)).ι ≫
           RingedSpaceModuleAdjunction.modulePullbackUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+            (SmallEtale.schemeHom (associatedBigEtaleSite B)
               g.left).toLRSHom.toShHom) :
     (representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).map m ≫
         (definingIdealSheafIsoRepresented B S hS T' Z).inv =
       (representedAssociatedModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
             (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+              (SmallEtale.schemeHom (associatedBigEtaleSite B)
                 (representingHom B S hS T Z').left)).toSheafOfModules).inv ≫
         (modulePullback B S hS (representedSpaceMap B S hS g)).map
             (definingIdealSheafIsoRepresented B S hS T Z').inv ≫
@@ -258,21 +259,21 @@ theorem representedAssociatedModule_idealComparison
     (EX := representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T'))
     (EX' := representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T))
     (ag := Scheme.Modules.pullback
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B) g.left))
+      (SmallEtale.schemeHom (associatedBigEtaleSite B) g.left))
     (bg := modulePullback B S hS (representedSpaceMap B S hS g))
     (pG := fun M => (representedAssociatedModulePullbackIso B S hS g
         (relativelyRepresentable_yoneda_map B S hS g) M).inv)
     (OA := SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf)
     (OA' := SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)
     (ιI := (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T' Z).left)).ι)
     (ιI' := (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         (representingHom B S hS T Z').left)).ι)
     (m := m)
     (sA := RingedSpaceModuleAdjunction.modulePullbackUnitToUnit
-      (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+      (SmallEtale.schemeHom (associatedBigEtaleSite B)
         g.left).toLRSHom.toShHom)
     (hm := hm)
     (ιJ := (definingIdealSheaf B S hS
@@ -303,7 +304,7 @@ theorem representedAssociatedModule_idealComparison
     exact representedAssociatedModule_pullbackIso_inv_naturality B S hS g
       (𝓖 := SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T).ringCatSheaf)
       (φ := (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-        (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+        (SmallEtale.schemeHom (associatedBigEtaleSite B)
           (representingHom B S hS T Z').left)).ι)
   case hstr => exact representedAssociatedModule_modulePullbackUnitToUnit_square B S hS g
 
@@ -323,28 +324,28 @@ theorem representedAssociatedModule_idealSheafMap_square
       f ≫ subspaceInclusion B S hS ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩ Z')
     (fs : (BigFppfOver.toScheme B S hS).obj (representingObj B S hS T' Z) ⟶
       (BigFppfOver.toScheme B S hS).obj (representingObj B S hS T Z'))
-    (comm : (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+    (comm : (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T' Z).left).toLRSHom.toShHom ≫
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             g.left).toLRSHom.toShHom =
         fs.toLRSHom.toShHom ≫
-          (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+          (SmallEtale.schemeHom (associatedBigEtaleSite B)
             (representingHom B S hS T Z').left).toLRSHom.toShHom) :
     (representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).map
           ((RingedSpaceModuleAdjunction.modulePullback
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   g.left).toLRSHom.toShHom).map
               (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   (representingHom B S hS T Z').left)).hom ≫
             Stacks.ClosedImmersion.idealSheafMap comm ≫
               (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHomIso
-                (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+                (SmallEtale.schemeHom (associatedBigEtaleSite B)
                   (representingHom B S hS T' Z).left)).inv) ≫
         (definingIdealSheafIsoRepresented B S hS T' Z).inv =
       (representedAssociatedModulePullbackIso B S hS g (relativelyRepresentable_yoneda_map B S hS g)
             (Stacks.AlgebraicGeometry.RegularIdealSheaf.definingIdealOfHom
-              (_root_.AlgebraicGeometry.SmallEtale.schemeHom (associatedBigEtaleSite B)
+              (SmallEtale.schemeHom (associatedBigEtaleSite B)
                 (representingHom B S hS T Z').left)).toSheafOfModules).inv ≫
         (modulePullback B S hS (representedSpaceMap B S hS g)).map
             (definingIdealSheafIsoRepresented B S hS T Z').inv ≫
@@ -360,3 +361,4 @@ end Affine
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -33,9 +33,10 @@ The imports collect the inputs of the key case of the proof of Tag 0FIT
 * [Stacks Project, Tag 0FIH](https://stacks.math.columbia.edu/tag/0FIH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry AlgebraicGeometry.VectorBundleKZero
   Stacks.Chow
 
 universe u w
@@ -54,3 +55,4 @@ theorem pullback_apply_eq_pullbackRingHom {X Y : Scheme.{u}} (f : X ⟶ Y)
 end AlgebraicGeometry.VectorBundleKZero
 
 end
+end Stacks

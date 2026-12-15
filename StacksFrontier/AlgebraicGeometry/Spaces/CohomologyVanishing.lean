@@ -61,11 +61,13 @@ instance transparency with the `Ring` structure `ModuleCat` uses and with
 * [Stacks Project, Tag 03E3](https://stacks.math.columbia.edu/tag/03E3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u m
 
@@ -76,12 +78,12 @@ structure CohomologyVanishingSituation where
   /-- The ambient big fppf site. -/
   site : BigFppfSite.{u}
   /-- The base scheme. -/
-  base : Scheme.{u}
+  base : AlgebraicGeometry.Scheme.{u}
   /-- The base scheme belongs to the ambient big fppf site. -/
   containsBase : site.Contains base
   /-- The terminal scheme belongs to the ambient big fppf site, so that absolute
   quasi-separatedness can be expressed. -/
-  containsTerminal : site.Contains (⊤_ Scheme.{u})
+  containsTerminal : site.Contains (⊤_ AlgebraicGeometry.Scheme.{u})
   /-- The algebraic space over the base. -/
   space : AlgebraicSpaces site base containsBase
   /-- The space is quasi-compact. -/
@@ -123,3 +125,4 @@ end CohomologyVanishingSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -60,15 +60,17 @@ surjection is closed is itself closed.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, stated once: instance search for them
@@ -123,7 +125,7 @@ theorem universallyClosed_of_isSurjective_comp
     (hfq : UniversallyClosed B S hS (f ≫ q)) (hf : IsSurjective B S hS f) :
     UniversallyClosed B S hS q := by
   intro W hW k
-  set r : pullback k (f ≫ q) ⟶ pullback k q :=
+  set r : Limits.pullback k (f ≫ q) ⟶ Limits.pullback k q :=
     pullback.lift (pullback.fst k (f ≫ q)) (pullback.snd k (f ≫ q) ≫ f)
       (pullback.condition.trans (Category.assoc _ _ _).symm)
   have hrfst : r ≫ pullback.fst k q = pullback.fst k (f ≫ q) := pullback.lift_fst _ _ _
@@ -133,9 +135,9 @@ theorem universallyClosed_of_isSurjective_comp
       (IsPullback.of_hasPullback k q)
   have hsurj : IsSurjective B S hS r := by
     let Rₐ : AlgebraicSpaces B S hS :=
-      ⟨pullback k (f ≫ q), isAlgebraicSpace_pullback B S hS k (f ≫ q) hW hX hT⟩
+      ⟨Limits.pullback k (f ≫ q), isAlgebraicSpace_pullback B S hS k (f ≫ q) hW hX hT⟩
     let Pₐ : AlgebraicSpaces B S hS :=
-      ⟨pullback k q, isAlgebraicSpace_pullback B S hS k q hW hY hT⟩
+      ⟨Limits.pullback k q, isAlgebraicSpace_pullback B S hS k q hW hY hT⟩
     let Xₐ : AlgebraicSpaces B S hS := ⟨X, hX⟩
     let Yₐ : AlgebraicSpaces B S hS := ⟨Y, hY⟩
     have hA : IsPullback
@@ -146,8 +148,8 @@ theorem universallyClosed_of_isSurjective_comp
       IsPullback.of_map (ObjectProperty.ι _)
         (ObjectProperty.hom_ext _ hsquare.flip.w) hsquare.flip
     exact isSurjective_of_isPullback B S hS hA hf
-  let _tR := pointTopology B S hS (pullback k (f ≫ q))
-  let _tP := pointTopology B S hS (pullback k q)
+  let _tR := pointTopology B S hS (Limits.pullback k (f ≫ q))
+  let _tP := pointTopology B S hS (Limits.pullback k q)
   let _tW := pointTopology B S hS W
   refine IsClosedMap.of_comp_surjective hsurj (continuous_pointsMap B S hS r) ?_
   rw [← pointsMap_comp, hrfst]
@@ -168,3 +170,4 @@ theorem isProper_of_isSurjective_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

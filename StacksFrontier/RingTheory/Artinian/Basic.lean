@@ -99,7 +99,7 @@ bijective. -/
   `PrimeSpectrum.discreteTopology_iff_finite_isMaximal_and_sInf_le_nilradical`.",
   stacks 00JB "The final assertion, under discreteness of `Spec R` in place of Artinian-ness",
   sga "3 VIIB 0.1.1" "partial"]
-public theorem algebraMap_pi_bijective (R : Type*) [CommSemiring R]
+public theorem _root_.Stacks.MaximalSpectrum.algebraMap_pi_bijective (R : Type*) [CommSemiring R]
     [DiscreteTopology (PrimeSpectrum R)]
     (Rₘ : MaximalSpectrum R → Type*) [∀ m, CommSemiring (Rₘ m)] [∀ m, Algebra R (Rₘ m)]
     [∀ m, IsLocalization.AtPrime (Rₘ m) m.asIdeal] :
@@ -119,7 +119,7 @@ end MaximalSpectrum
 nilradical is isomorphic to the product of its localizations at its maximal ideals, and
 every prime ideal of it is maximal. -/
 @[stacks 00JA, ega "I 6.2.2" "affine, special case"]
-theorem nonempty_ringEquiv_pi_localization_and_isMaximal (R : Type*) [CommRing R] [Finite
+theorem _root_.Stacks.nonempty_ringEquiv_pi_localization_and_isMaximal (R : Type*) [CommRing R] [Finite
   (MaximalSpectrum R)]
     (h : Ring.jacobson R ≤ nilradical R) :
     Nonempty (R ≃+* (Π m : MaximalSpectrum R, Localization.AtPrime m.asIdeal)) ∧
@@ -155,7 +155,7 @@ theorem nonempty_ringEquiv_pi_localization_and_isMaximal (R : Type*) [CommRing R
 
 /-- A finite-dimensional algebra over a field is an Artinian ring. -/
 @[stacks 00J6, ega "IV 2.5.8.8" "special case"]
-theorem finite_dimensional_algebra_is_artinian
+theorem _root_.Stacks.finite_dimensional_algebra_is_artinian
     (K : Type*) [Field K] (R : Type*) [Ring R] [Algebra K R]
     [FiniteDimensional K R] : IsArtinianRing R :=
   isArtinian_of_tower K inferInstance
@@ -289,7 +289,7 @@ the product of its localizations at them, in the sense that the canonical `R`-al
   the primes, and the product decomposition, the last as bijectivity of the canonical map.",
   ega "I 6.2.2" "affine, special case", sga "3 VIIB 0.1.1" "partial, special case"]
 public theorem
-    isArtinianRing_iff_isFiniteLength_and_isNoetherianRing_and_toPiLocalization_bijective
+    _root_.Stacks.isArtinianRing_iff_isFiniteLength_and_isNoetherianRing_and_toPiLocalization_bijective
     (R : Type*) [CommRing R] :
     (IsArtinianRing R ↔ IsFiniteLength R R) ∧
       (IsArtinianRing R → IsNoetherianRing R ∧ (∀ p : Ideal R, p.IsPrime → p.IsMaximal) ∧

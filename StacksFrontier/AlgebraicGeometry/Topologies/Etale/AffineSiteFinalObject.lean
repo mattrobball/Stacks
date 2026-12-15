@@ -15,25 +15,27 @@ affine étale site of `S` has a final object, namely `S` itself, and therefore h
 * `AlgebraicGeometry.SmallAffineEtale.finalIsTerminal`: `S / S` is a terminal object.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The object `S / S`, with identity structure morphism, in the small affine étale category of
 an affine scheme `S`. -/
-public def SmallAffineEtale.final [IsAffine S] : SmallAffineEtale B S hS :=
+public def SmallAffineEtale.final [AlgebraicGeometry.IsAffine S] : SmallAffineEtale B S hS :=
   ⟨SmallEtale.final B S hS, by
     dsimp [SmallEtale.IsAffine, SmallEtale.final]
     infer_instance⟩
 
 /-- For an affine scheme the object `S / S` is final in the small affine étale category. -/
-public noncomputable def SmallAffineEtale.finalIsTerminal [IsAffine S] :
+public noncomputable def SmallAffineEtale.finalIsTerminal [AlgebraicGeometry.IsAffine S] :
     IsTerminal (SmallAffineEtale.final B S hS) :=
   IsTerminal.ofUniqueHom
     (fun Y ↦ (SmallAffineEtale.inclusion B S hS).preimage
@@ -43,15 +45,16 @@ public noncomputable def SmallAffineEtale.finalIsTerminal [IsAffine S] :
       ((SmallEtale.finalIsTerminal B S hS).hom_ext _ _))
 
 /-- The small affine étale category of an affine scheme has a terminal object. -/
-public instance hasTerminal_smallAffineEtale [IsAffine S] :
+public instance hasTerminal_smallAffineEtale [AlgebraicGeometry.IsAffine S] :
     HasTerminal (SmallAffineEtale B S hS) :=
   (SmallAffineEtale.finalIsTerminal B S hS).hasTerminal
 
 /-- The small affine étale category of an affine scheme has finite limits. -/
-public instance hasFiniteLimits_smallAffineEtale [IsAffine S] :
+public instance hasFiniteLimits_smallAffineEtale [AlgebraicGeometry.IsAffine S] :
     HasFiniteLimits (SmallAffineEtale B S hS) :=
   hasFiniteLimits_of_hasTerminal_and_pullbacks
 
 end AlgebraicGeometry
 
 end
+end Stacks

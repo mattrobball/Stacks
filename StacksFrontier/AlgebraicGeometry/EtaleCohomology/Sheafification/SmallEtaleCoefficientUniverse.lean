@@ -58,20 +58,22 @@ universe, the first by the comparison lemma for a cover-dense functor and the se
   cohomology on the small étale site.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian
 open Stacks.Sheaves.UniverseLift
 
 universe w₁ w₂ s v u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- **On the affine étale site the universe lift preserves injective abelian sheaves.** The site is
 essentially small at `u`; on a small model, with the induced topology, the statement is
@@ -79,25 +81,25 @@ essentially small at `u`; on a small model, with the induced topology, the state
 restriction along the small model is an equivalence of sheaf categories in both coefficient
 universes. -/
 theorem preservesInjectiveObjects_uliftSheafFunctor_affineEtale :
-    (uliftSheafFunctor.{s, u} (AffineEtale.topology X)).PreservesInjectiveObjects := by
+    (uliftSheafFunctor.{s, u} (AlgebraicGeometry.Scheme.AffineEtale.topology X)).PreservesInjectiveObjects := by
   let e := equivSmallModel.{u} X.AffineEtale
-  let J₀ := e.inverse.inducedTopology (AffineEtale.topology X)
+  let J₀ := e.inverse.inducedTopology (AlgebraicGeometry.Scheme.AffineEtale.topology X)
   let : EssentiallySmall.{max u s} (SmallModel.{u} X.AffineEtale) :=
-    essentiallySmall_lift.{s, u} _
+    CategoryTheory.essentiallySmall_lift.{s, u} _
   let : HasSheafify J₀ AddCommGrpCat.{max u s} :=
-    hasSheafify_addCommGrpCat_of_essentiallySmall.{max u s} J₀
+    CategoryTheory.hasSheafify_addCommGrpCat_of_essentiallySmall.{max u s} J₀
   have : AddCommGrpCat.uliftFunctor.{s, u}.PreservesInjectiveObjects :=
     preservesInjectiveObjects_addCommGrpCat_uliftFunctor.{s, u}
   have h : (uliftSheafFunctor.{s, u} J₀).PreservesInjectiveObjects :=
     _root_.Stacks.Cohomology.CoefficientLowering.sheafCompose_preservesInjectiveObjects J₀
       AddCommGrpCat.uliftFunctor.{s, u}
   have : (e.inverse.sheafPushforwardContinuous AddCommGrpCat.{max u s} J₀
-      (AffineEtale.topology X)).IsEquivalence :=
+      (AlgebraicGeometry.Scheme.AffineEtale.topology X)).IsEquivalence :=
     have : ∀ Y, HasLimitsOfShape (StructuredArrow Y e.inverse.op) AddCommGrpCat.{max u s} :=
       fun _ ↦ inferInstance
     inferInstance
   exact preservesInjectiveObjects_uliftSheafFunctor_of_isEquivalence.{s, u} e.inverse J₀
-    (AffineEtale.topology X) h
+    (AlgebraicGeometry.Scheme.AffineEtale.topology X) h
 
 /-- **On the small étale site the universe lift preserves injective abelian sheaves.** This is
 `AlgebraicGeometry.Scheme.preservesInjectiveObjects_uliftSheafFunctor_affineEtale` carried along
@@ -105,11 +107,11 @@ the dense subsite of affine schemes étale over `X`, whose restriction of sheave
 equivalence in both coefficient universes. -/
 theorem preservesInjectiveObjects_uliftSheafFunctor_smallEtale :
     (uliftSheafFunctor.{s, u} X.smallEtaleTopology).PreservesInjectiveObjects := by
-  have : ((AffineEtale.Spec X).sheafPushforwardContinuous AddCommGrpCat.{max u s}
-      (AffineEtale.topology X) X.smallEtaleTopology).IsEquivalence :=
+  have : ((AlgebraicGeometry.Scheme.AffineEtale.Spec X).sheafPushforwardContinuous AddCommGrpCat.{max u s}
+      (AlgebraicGeometry.Scheme.AffineEtale.topology X) X.smallEtaleTopology).IsEquivalence :=
     Functor.isEquivalence_of_isOneHypercoverDense.{u} _ _ _ _
-  exact preservesInjectiveObjects_uliftSheafFunctor_of_isEquivalence.{s, u} (AffineEtale.Spec X)
-    (AffineEtale.topology X) X.smallEtaleTopology
+  exact preservesInjectiveObjects_uliftSheafFunctor_of_isEquivalence.{s, u} (AlgebraicGeometry.Scheme.AffineEtale.Spec X)
+    (AlgebraicGeometry.Scheme.AffineEtale.topology X) X.smallEtaleTopology
     (preservesInjectiveObjects_uliftSheafFunctor_affineEtale X)
 
 /-- **Étale cohomology does not depend on the coefficient universe.** For an abelian sheaf `F` on
@@ -194,3 +196,4 @@ def smallEtaleConstantSheafHAddEquiv
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

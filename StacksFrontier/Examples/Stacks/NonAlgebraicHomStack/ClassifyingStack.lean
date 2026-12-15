@@ -57,43 +57,43 @@ theorem smooth_abelianScheme : Smooth sit.abelianScheme.hom := by
   have := sit.isAbelianVariety
   have : GrpObj (Over.mk sit.A₀.hom) := inferInstanceAs (GrpObj sit.A₀)
   have h0 : Smooth sit.A₀.hom :=
-    smooth_of_isReduced_groupScheme_of_perfectField k sit.A₀.left sit.A₀.hom
+    AlgebraicGeometry.smooth_of_isReduced_groupScheme_of_perfectField k sit.A₀.left sit.A₀.hom
   exact AlgebraicGeometry.smooth_isStableUnderBaseChange.of_isPullback
     (IsPullback.of_hasPullback sit.A₀.hom (baseToField (k := k))) h0
 
-variable (B : BigFppfSite.{u}) (hS : B.Contains (base k)) (hA : B.Contains sit.abelianScheme.left)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (base k)) (hA : B.Contains sit.abelianScheme.left)
 
 /-- The abelian sheaf of points of the constant abelian scheme on the big fppf site of `S`. -/
-abbrev pointsSheafA : Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u} :=
-  pointsSheaf B (base k) hS sit.abelianScheme hA
+abbrev pointsSheafA : Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u} :=
+  AlgebraicGeometry.pointsSheaf B (base k) hS sit.abelianScheme hA
 
 /-- **The small model of the classifying stack `[S/A]`**, with the universes of the
 2-category of algebraic stacks. -/
-abbrev classifyingStackModel : BasedCategory.{u, u + 1} (BigFppfOver B (base k) hS) :=
-  Stack.classifyingStackModel B (base k) hS sit.abelianScheme hA sit.smooth_abelianScheme
+abbrev classifyingStackModel : BasedCategory.{u, u + 1} (AlgebraicGeometry.BigFppfOver B (base k) hS) :=
+  AlgebraicGeometry.Stack.classifyingStackModel B (base k) hS sit.abelianScheme hA sit.smooth_abelianScheme
 
 /-- The small model is equivalent to `[S/A]` over the site. -/
 def classifyingStackModelEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (sit.classifyingStackModel B hS hA).p
-      (Stack.classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme hA).p :=
-  Stack.classifyingStackModelEquivalenceOver B (base k) hS sit.abelianScheme hA
+      (AlgebraicGeometry.Stack.classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme hA).p :=
+  AlgebraicGeometry.Stack.classifyingStackModelEquivalenceOver B (base k) hS sit.abelianScheme hA
     sit.smooth_abelianScheme
 
 /-- The small model of `[S/A]` is fibred in groupoids. -/
 theorem isFiberedInGroupoids_classifyingStackModel :
-    (sit.classifyingStackModel B hS hA).p.IsFiberedInGroupoids :=
-  (Stack.AlgebraicStacks.smallModel B (base k) hS _
-    (Stack.isAlgebraicStack_classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme hA
+    (CategoryTheory.Functor.IsFiberedInGroupoids (sit.classifyingStackModel B hS hA).p) :=
+  (AlgebraicGeometry.Stack.AlgebraicStacks.smallModel B (base k) hS _
+    (AlgebraicGeometry.Stack.isAlgebraicStack_classifyingStackOfGroupScheme B (base k) hS sit.abelianScheme hA
       sit.smooth_abelianScheme)).val.property
 
-variable [HasSheafify (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
-  [HasExt.{u} (Sheaf (BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
+variable [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u}]
+  [HasExt.{u} (Sheaf (AlgebraicGeometry.BigFppfOver.topology B (base k) hS) AddCommGrpCat.{u})]
 
 /-- **The class in `H¹(U, A)` of an object of the small model of `[S/A]` over `U`.** -/
 def classifyingStackModelClass (z : (sit.classifyingStackModel B hS hA).obj) :
     (h1Presheaf B hS (sit.pointsSheafA B hS hA)).obj
       (op ((sit.classifyingStackModel B hS hA).p.obj z)) :=
-  Stack.classifyingStackClass B (base k) hS sit.abelianScheme hA sit.smooth_abelianScheme z
+  AlgebraicGeometry.Stack.classifyingStackClass B (base k) hS sit.abelianScheme hA sit.smooth_abelianScheme z
 
 /-- **The class in `H¹(-, A)` is a classifying invariant of the small model of `[S/A]`**: it is
 natural, every class over `U` is the class of an object over `U`, and objects whose classes agree
@@ -101,7 +101,7 @@ along an isomorphism of their bases are related by a morphism over that isomorph
 theorem isClassifyingInvariant_classifyingStackModelClass :
     Deformation.Artin.IsClassifyingInvariant (h1Presheaf B hS (sit.pointsSheafA B hS hA))
       (sit.classifyingStackModelClass B hS hA) :=
-  Stack.isClassifyingInvariant_classifyingStackClass B (base k) hS sit.abelianScheme hA
+  AlgebraicGeometry.Stack.isClassifyingInvariant_classifyingStackClass B (base k) hS sit.abelianScheme hA
     sit.smooth_abelianScheme
 
 end Stacks.Examples.NonAlgebraicHomStack.Situation

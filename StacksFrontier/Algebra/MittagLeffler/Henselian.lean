@@ -85,7 +85,7 @@ repeat.
 
 namespace Stacks.MittagLeffler.OverHenselianRing
 
-open Polynomial IsLocalRing Submodule
+open Polynomial IsLocalRing _root_.Submodule
 
 
 
@@ -623,7 +623,7 @@ submodules of `M` whose supremum is `⊤`. -/
 059P, 059R, 05CQ and 0AS7; countable generation as a countable spanning set, as in 0590; and the
 direct sum decomposition internally, as an independent set of submodules of `M` with supremum `⊤`,
 as in 058W. Test data in the universe of `M`, whence `Small.{v} R`. See the module docstring."]
-public theorem Module.exists_sSupIndep_finitePresentation_of_countable_span_of_mittagLeffler
+public theorem _root_.Stacks.Module.exists_sSupIndep_finitePresentation_of_countable_span_of_mittagLeffler
     (R : Type u) [CommRing R] [HenselianLocalRing R] [Small.{v} R]
     (M : Type v) [AddCommGroup M] [Module R M]
     (hcg : ∃ s : Set M, s.Countable ∧ Submodule.span R s = ⊤)

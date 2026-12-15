@@ -72,9 +72,10 @@ Everything here is at `HasDerivedCategory.standard`, the model [Stacks, Tag 0D5W
 * [Stacks Project, Tag 071L](https://stacks.math.columbia.edu/tag/071L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPushforward)
 
 universe u
@@ -82,6 +83,7 @@ universe u
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The bound on the cohomology sheaves of a derived direct image across a commutative
 square.** Let `pr ≫ f = f' ≫ g` be a commutative square of schemes, let `S = S₁ ∪ … ∪ S_m` be a
@@ -98,15 +100,15 @@ of `S'` over whose preimages the higher cohomology of quasi-coherent modules van
 degree `d` onwards; `AlgebraicGeometry.isZero_homology_derivedPushforward_of_isBasis` turns that
 into the bound. -/
 @[ega "III 1.4.12" "more general"]
-theorem isZero_homology_derivedPushforward_of_commSq {X S X' S' : Scheme.{u}} (f : X ⟶ S)
+theorem isZero_homology_derivedPushforward_of_commSq {X S X' S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (f' : X' ⟶ S') (pr : X' ⟶ X) (g : S' ⟶ S) (hsq : pr ≫ f = f' ≫ g)
     {m : ℕ} {S₀ : Fin m → S.Opens} (hS₀cov : ⨆ j, S₀ j = ⊤)
-    (haff : ∀ (j : Fin m) (A : X.Opens) (V : S'.Opens), IsAffineOpen A → IsAffineOpen V →
-      A ≤ f ⁻¹ᵁ S₀ j → V ≤ g ⁻¹ᵁ S₀ j → IsAffineOpen (pr ⁻¹ᵁ A ⊓ f' ⁻¹ᵁ V))
-    {t : Fin m → ℕ} {U : ∀ j, Fin (t j) → X.Opens} (hUaff : ∀ j i, IsAffineOpen (U j i))
+    (haff : ∀ (j : Fin m) (A : X.Opens) (V : S'.Opens), AlgebraicGeometry.IsAffineOpen A → AlgebraicGeometry.IsAffineOpen V →
+      A ≤ f ⁻¹ᵁ S₀ j → V ≤ g ⁻¹ᵁ S₀ j → AlgebraicGeometry.IsAffineOpen (pr ⁻¹ᵁ A ⊓ f' ⁻¹ᵁ V))
+    {t : Fin m → ℕ} {U : ∀ j, Fin (t j) → X.Opens} (hUaff : ∀ j i, AlgebraicGeometry.IsAffineOpen (U j i))
     (hUcov : ∀ j, ⨆ i, U j i = f ⁻¹ᵁ S₀ j) {d : ℕ}
     (hUbd : ∀ (j : Fin m) (s : Finset (Fin (t j))), s.Nonempty →
-      ∃ (c : ℕ) (A : Fin c → X.Opens), (∀ a, IsAffineOpen (A a)) ∧
+      ∃ (c : ℕ) (A : Fin c → X.Opens), (∀ a, AlgebraicGeometry.IsAffineOpen (A a)) ∧
         (⨆ a, A a = s.inf (U j)) ∧ s.card + c - 1 ≤ d)
     (E : DerivedCategory.{u + 1} X'.Modules)
     (hcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X'.Modules i).obj E).IsQuasicoherent)
@@ -141,9 +143,9 @@ This is one of the three declarations carrying [Stacks, Tag 08D5]; the other two
 `AlgebraicGeometry.isQuasicoherent_derivedPushforward` (part (1)) and
 `AlgebraicGeometry.exists_isZero_homology_derivedPushforward_of_isLE_zero` (part (2)). -/
 @[stacks 08D5 "uniform_bound_after_base_change"]
-theorem exists_uniform_isZero_homology_derivedPushforward {X S : Scheme.{u}} (f : X ⟶ S)
-    [QuasiCompact f] [QuasiSeparated f] [CompactSpace S] :
-    ∃ N : ℤ, ∀ (S' : Scheme.{u}) (g : S' ⟶ S)
+theorem exists_uniform_isZero_homology_derivedPushforward {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.QuasiSeparated f] [CompactSpace S] :
+    ∃ N : ℤ, ∀ (S' : AlgebraicGeometry.Scheme.{u}) (g : S' ⟶ S)
       (E : DerivedCategory.{u + 1} (pullback f g).Modules),
       (∀ i : ℤ, ((DerivedCategory.homologyFunctor (pullback f g).Modules i).obj
         E).IsQuasicoherent) →
@@ -154,11 +156,12 @@ theorem exists_uniform_isZero_homology_derivedPushforward {X S : Scheme.{u}} (f 
   refine ⟨(d : ℤ), fun S' g E hcoh hE q hq ↦ ?_⟩
   refine isZero_homology_derivedPushforward_of_commSq f (pullback.snd f g) (pullback.fst f g) g
     pullback.condition hS₀cov (fun j A V hA hV hAle hVle ↦ ?_) hUaff hUcov hUbd E hcoh hE q hq
-  have : IsAffine A.toScheme := hA
-  have : IsAffine V.toScheme := hV
-  have : IsAffine (S₀ j).toScheme := hS₀aff j
+  have : AlgebraicGeometry.IsAffine A.toScheme := hA
+  have : AlgebraicGeometry.IsAffine V.toScheme := hV
+  have : AlgebraicGeometry.IsAffine (S₀ j).toScheme := hS₀aff j
   exact isAffineOpen_inf_preimage f g hAle hVle
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,7 +37,7 @@ rectangles `A + B`, `B + C`, `A` and `C` are pasted from the base change maps of
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -295,10 +295,10 @@ namespace NestedCompactification
 
 section TowerConstruction
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z T : FTS S} (f : X ⟶ Y)
-  (g : Y ⟶ Z) (h : Z ⟶ T) (ch : CompactificationOf (Over.mk h.left))
-  (cgh : CompactificationOf (Over.mk (g ≫ h).left))
-  (cfgh : CompactificationOf (Over.mk (f ≫ g ≫ h).left))
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] {X Y Z T : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
+  (g : Y ⟶ Z) (h : Z ⟶ T) (ch : AlgebraicGeometry.CompactificationOf (Over.mk h.left))
+  (cgh : AlgebraicGeometry.CompactificationOf (Over.mk (g ≫ h).left))
+  (cfgh : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g ≫ h).left))
 
 /-- The nested compactification `Ȳ ⊇ W ⊇ Y` over `Z̄` of the tower (the square `C`). -/
 noncomputable abbrev towerC : NestedCompactification g h ch := ofCompCompactification g h ch cgh
@@ -350,7 +350,7 @@ noncomputable def towerBC : NestedCompactification (f ≫ g) h ch where
   r := (towerAB f g h ch cgh cfgh).r ≫ towerRC g h ch cgh
   u := (towerAB f g h ch cgh cfgh).u
   u_r := towerBC_u_r f g h ch cgh cfgh
-  Q := pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh)
+  Q := Limits.pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh)
   v := pullback.fst _ _
   rQ := pullback.snd _ _ ≫ (towerC g h ch cgh).rQ
   isPullback := (IsPullback.of_hasPullback _ _).paste_vert (isPullback_towerC g h ch cgh)
@@ -366,7 +366,7 @@ theorem towerA_lift_cond : (towerAB f g h ch cgh cfgh).v ≫ (towerAB f g h ch c
 
 /-- The open immersion `U ⟶ V` of the tower. -/
 noncomputable abbrev towerUV : (towerAB f g h ch cgh cfgh).Q ⟶
-    pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh) :=
+    Limits.pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh) :=
   pullback.lift _ _ (towerA_lift_cond f g h ch cgh cfgh)
 
 /-- The composite `U ⟶ V ⟶ X̄` is the open immersion `U ⟶ X̄`. -/
@@ -390,7 +390,7 @@ theorem towerA_uQ_v : (towerAB f g h ch cgh cfgh).uQ ≫ towerUV f g h ch cgh cf
 
 /-- The nested compactification `V ⊇ U ⊇ X` over `W` of the tower (the square `A`). -/
 noncomputable def towerA : NestedCompactification f g (towerC g h ch cgh).compF where
-  R := pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh)
+  R := Limits.pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh)
   r := pullback.snd _ _
   isProper_r :=
     haveI : IsProper (X := (towerAB f g h ch cgh cfgh).R)
@@ -429,10 +429,10 @@ theorem compHom_tower (K : quasiCoherentDerivedCategory T.left) :
         (upperShriek f (towerAB f g h ch cgh cfgh).compF).map
           ((towerC g h ch cgh).compHom.app K) := by
   rw [compHom_app, compHom_app, compHom_app, compHom_app]
-  have : CompactSpace ↥(pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh) : Scheme.{u}) :=
+  have : CompactSpace ↥(Limits.pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh) : Scheme.{u}) :=
     (inferInstance : CompactSpace (towerA f g h ch cgh cfgh).R)
   have : QuasiSeparatedSpace
-      ↥(pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh) : Scheme.{u}) :=
+      ↥(Limits.pullback (towerAB f g h ch cgh cfgh).r (towerVW g h ch cgh) : Scheme.{u}) :=
     (inferInstance : QuasiSeparatedSpace (towerA f g h ch cgh cfgh).R)
   exact (upperShriek_tower (towerAB f g h ch cgh cfgh).uQ (pullback.fst _ _)
     (towerUV f g h ch cgh cfgh) (towerAB f g h ch cgh cfgh).r (towerAB f g h ch cgh cfgh).rQ
@@ -445,14 +445,14 @@ theorem compHom_tower (K : quasiCoherentDerivedCategory T.left) :
 
 section Assoc
 
-variable [IsNoetherian S]
+variable [AlgebraicGeometry.IsNoetherian S]
 
 /-- The component at `K` of `compIsoVia cf cg cfg N` is the composite of the comparisons of
 `cfg` with `N.compFG`, the comparison `N.compHom` of `N`, the comparison of `N.compF` with `cf`,
 and `f^!` of the comparison of `c` with `cg`. -/
-theorem compIsoVia_hom_app_hom {X Y Z : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z}
-    (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
-    (cfg : CompactificationOf (Over.mk (f ≫ g).left)) {c : CompactificationOf (Over.mk g.left)}
+theorem compIsoVia_hom_app_hom {X Y Z : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z}
+    (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+    (cfg : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) {c : AlgebraicGeometry.CompactificationOf (Over.mk g.left)}
     (N : NestedCompactification f g c) (K : quasiCoherentDerivedCategoryPlusOfModel Z.left) :
     ((compIsoVia cf cg cfg N).hom.app K).hom =
       ((DominatingCompactification.upperShriekPlusIso (f ≫ g) cfg N.compFG).hom.app K).hom ≫
@@ -487,23 +487,23 @@ end NestedCompactification
 
 section UpperShriekAssoc
 
-variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [IsNoetherian S]
+variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S]
 
 /-- **The composition isomorphism `k^! ≅ f^! ∘ g^!` of a factorization `k = g ∘ f`** on
 `D⁺_QCoh`, for arbitrary compactifications of `f`, `g` and `k` (the isomorphism of
 [Stacks, Tag 0ATX] read through `e : f ≫ g = k`). -/
-noncomputable def upperShriekFactorIso {X Y Z : FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z}
-    (e : f ≫ g = k) (cf : CompactificationOf (Over.mk f.left))
-    (cg : CompactificationOf (Over.mk g.left)) (ck : CompactificationOf (Over.mk k.left)) :
+noncomputable def upperShriekFactorIso {X Y Z : AlgebraicGeometry.FTS S} {f : X ⟶ Y} {g : Y ⟶ Z} {k : X ⟶ Z}
+    (e : f ≫ g = k) (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (ck : AlgebraicGeometry.CompactificationOf (Over.mk k.left)) :
     upperShriekPlus k ck ≅ upperShriekPlus g cg ⋙ upperShriekPlus f cf := by
   subst e
   exact upperShriekCompIso f g cf cg ck
 
 /-- For the factorization `f ≫ g = f ≫ g` by `rfl`, `upperShriekFactorIso` is
 `upperShriekCompIso f g cf cg ck`. -/
-theorem upperShriekFactorIso_rfl {X Y Z : FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (cf : CompactificationOf (Over.mk f.left)) (cg : CompactificationOf (Over.mk g.left))
-    (ck : CompactificationOf (Over.mk (f ≫ g).left)) :
+theorem upperShriekFactorIso_rfl {X Y Z : AlgebraicGeometry.FTS S} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
+    (ck : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ g).left)) :
     upperShriekFactorIso rfl cf cg ck = upperShriekCompIso f g cf cg ck := rfl
 
 omit [CompactSpace S] [QuasiSeparatedSpace S] [AlgebraicGeometry.IsNoetherian S] in
@@ -516,12 +516,12 @@ private lemma hom_comp_hom_eq_id {C D : Type*} [Category C] [Category D] {P : Ob
 for `k = h ∘ g ∘ f` in `FTS_S` over a Noetherian base and arbitrary compactifications of the six
 morphisms, splitting off `f` first and splitting off `h` first give the same isomorphism
 `k^! ≅ f^! ∘ g^! ∘ h^!` on `D⁺_QCoh`. -/
-theorem upperShriekFactorIso_assoc {W X Y Z : FTS S} {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z}
+theorem upperShriekFactorIso_assoc {W X Y Z : AlgebraicGeometry.FTS S} {f : W ⟶ X} {g : X ⟶ Y} {h : Y ⟶ Z}
     {fg : W ⟶ Y} {gh : X ⟶ Z} {k : W ⟶ Z} (efg : f ≫ g = fg) (egh : g ≫ h = gh)
-    (ek : fg ≫ h = k) (ek' : f ≫ gh = k) (cf : CompactificationOf (Over.mk f.left))
-    (cg : CompactificationOf (Over.mk g.left)) (ch : CompactificationOf (Over.mk h.left))
-    (cfg : CompactificationOf (Over.mk fg.left)) (cgh : CompactificationOf (Over.mk gh.left))
-    (ck : CompactificationOf (Over.mk k.left))
+    (ek : fg ≫ h = k) (ek' : f ≫ gh = k) (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (ch : AlgebraicGeometry.CompactificationOf (Over.mk h.left))
+    (cfg : AlgebraicGeometry.CompactificationOf (Over.mk fg.left)) (cgh : AlgebraicGeometry.CompactificationOf (Over.mk gh.left))
+    (ck : AlgebraicGeometry.CompactificationOf (Over.mk k.left))
     (K : quasiCoherentDerivedCategoryPlusOfModel Z.left) :
     (upperShriekFactorIso ek' cf cgh ck).hom.app K ≫
         (upperShriekPlus f cf).map ((upperShriekFactorIso egh cg ch cgh).hom.app K) =
@@ -609,7 +609,7 @@ private lemma unit_chase {C D : Type*} [Category C] [Category D] (L : D ⥤ C) {
 variable {S : Scheme.{u}} [CompactSpace S] [QuasiSeparatedSpace S]
 
 /-- `(𝟙_X)^! = a_{𝟙} ⋙ L𝟙^* ≅ 𝟭` at the identity compactification. -/
-noncomputable def upperShriekIdIsoProper (X : FTS S) :
+noncomputable def upperShriekIdIsoProper (X : AlgebraicGeometry.FTS S) :
     upperShriek (𝟙 X) (properCompactification (𝟙 X)) ≅ 𝟭 _ :=
   NatIso.ofComponents
     (fun K => (quasiCoherentDerivedPullbackIdIsoOfComp X.left).app
@@ -632,7 +632,7 @@ noncomputable def upperShriekIdIsoProper (X : FTS S) :
 
 /-- The component at `K` of `upperShriekIdIsoProper X` is the composite of
 `L𝟙^* ≅ 𝟭` at `a_{𝟙} K` with `a_{𝟙} ≅ 𝟭` at `K`. -/
-theorem upperShriekIdIsoProper_hom_app (X : FTS S) (K : quasiCoherentDerivedCategory X.left) :
+theorem upperShriekIdIsoProper_hom_app (X : AlgebraicGeometry.FTS S) (K : quasiCoherentDerivedCategory X.left) :
     (upperShriekIdIsoProper X).hom.app K =
       (quasiCoherentDerivedPullbackIdIsoOfComp X.left).hom.app
           ((twistedInverseImage (𝟙 X.left)
@@ -642,11 +642,11 @@ theorem upperShriekIdIsoProper_hom_app (X : FTS S) (K : quasiCoherentDerivedCate
 
 namespace NestedCompactification
 
-variable {X Y : FTS S}
+variable {X Y : AlgebraicGeometry.FTS S}
 
 /-- The nested compactification of `𝟙_X` and `g` over a compactification `Ȳ` of `g`:
 `R = Ȳ` over itself and `Q = X`. -/
-noncomputable def idComp (g : X ⟶ Y) (cg : CompactificationOf (Over.mk g.left)) :
+noncomputable def idComp (g : X ⟶ Y) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) :
     NestedCompactification (𝟙 X) g cg where
   R := cg.space
   r := 𝟙 _
@@ -664,7 +664,7 @@ end NestedCompactification
 
 /-- The comparison of the nested compactification `NestedCompactification.idComp`, followed by
 `(𝟙_X)^! ≅ 𝟭`, is the map `α_{𝟙}` of the identity of `Ȳ`. -/
-theorem compHom_idComp_app {X Y : FTS S} (g : X ⟶ Y) (cg : CompactificationOf (Over.mk g.left))
+theorem compHom_idComp_app {X Y : AlgebraicGeometry.FTS S} (g : X ⟶ Y) (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
     (K : quasiCoherentDerivedCategory Y.left) :
     (NestedCompactification.idComp g cg).compHom.app K ≫
         (upperShriekIdIsoProper X).hom.app ((upperShriek g cg).obj K) =
@@ -737,7 +737,7 @@ private lemma right_unit_formal {C D : Type*} [Category C] [Category D] (F : C �
 variable [AlgebraicGeometry.IsNoetherian S]
 
 /-- `(𝟙_X)^! ≅ 𝟭` on `D⁺_QCoh` at the identity compactification. -/
-noncomputable def upperShriekPlusIdIsoProper (X : FTS S) :
+noncomputable def upperShriekPlusIdIsoProper (X : AlgebraicGeometry.FTS S) :
     upperShriekPlus (𝟙 X) (properCompactification (𝟙 X)) ≅ 𝟭 _ :=
   @isoOfNatTransι _ _ _ _ _ (upperShriekPlus (𝟙 X) (properCompactification (𝟙 X))) (𝟭 _)
     (Functor.whiskerLeft (ObjectProperty.ι _) (upperShriekIdIsoProper X).hom)
@@ -746,15 +746,15 @@ noncomputable def upperShriekPlusIdIsoProper (X : FTS S) :
 omit [AlgebraicGeometry.IsNoetherian S] in
 /-- The underlying morphism of the component at `K` of `upperShriekPlusIdIsoProper X` is the
 component of `upperShriekIdIsoProper X` at the underlying complex of `K`. -/
-theorem upperShriekPlusIdIsoProper_hom_app_hom (X : FTS S)
+theorem upperShriekPlusIdIsoProper_hom_app_hom (X : AlgebraicGeometry.FTS S)
     (K : quasiCoherentDerivedCategoryPlusOfModel X.left) :
     ((upperShriekPlusIdIsoProper X).hom.app K).hom = (upperShriekIdIsoProper X).hom.app K.obj :=
   rfl
 
 /-- **The unit `(𝟙_X)^! ≅ 𝟭` on `D⁺_QCoh`** at an arbitrary compactification `c` of `𝟙_X`:
 `(𝟙_X)^!_c ≅ (𝟙_X)^!_X` ([Stacks, Tag 0AA0]) followed by `a_{𝟙} ⋙ L𝟙^* ≅ 𝟭`. -/
-noncomputable def upperShriekPlusIdIso (X : FTS S)
-    (c : CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left)) :
+noncomputable def upperShriekPlusIdIso (X : AlgebraicGeometry.FTS S)
+    (c : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left)) :
     upperShriekPlus (𝟙 X) c ≅ 𝟭 _ :=
   DominatingCompactification.upperShriekPlusIso (𝟙 X) c (properCompactification (𝟙 X)) ≪≫
     upperShriekPlusIdIsoProper X
@@ -763,9 +763,9 @@ noncomputable def upperShriekPlusIdIso (X : FTS S)
 of `𝟙_X`, `g` and `𝟙_X ≫ g = g`, the composition isomorphism `(𝟙 ≫ g)^! ≅ 𝟙^! ∘ g^!` followed by
 the unit `𝟙^! ≅ 𝟭` is the isomorphism of [Stacks, Tag 0AA0] between the two compactifications
 of `g`. -/
-theorem upperShriekCompIso_id_comp {X Y : FTS S} (g : X ⟶ Y)
-    (c₁ : CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
-    (cg : CompactificationOf (Over.mk g.left)) (ck : CompactificationOf (Over.mk (𝟙 X ≫ g).left))
+theorem upperShriekCompIso_id_comp {X Y : AlgebraicGeometry.FTS S} (g : X ⟶ Y)
+    (c₁ : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left)) (ck : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X ≫ g).left))
     (K : quasiCoherentDerivedCategoryPlusOfModel Y.left) :
     (upperShriekCompIso (𝟙 X) g c₁ cg ck).hom.app K ≫
         (upperShriekPlusIdIso X c₁).hom.app ((upperShriekPlus g cg).obj K) =
@@ -810,10 +810,10 @@ of `f`, `𝟙_X` and `f ≫ 𝟙_X = f`, the composition isomorphism `(f ≫ �
 `f^!` of the unit `𝟙^! ≅ 𝟭` is the isomorphism of [Stacks, Tag 0AA0] between the two
 compactifications of `f`. It follows from the left unit law at `𝟙_X` and the associativity
 `Stacks.Duality.upperShriekFactorIso_assoc` for `f, 𝟙_X, 𝟙_X`. -/
-theorem upperShriekCompIso_comp_id {W X : FTS S} (f : W ⟶ X)
-    (cf : CompactificationOf (Over.mk f.left))
-    (c₁ : CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
-    (ck : CompactificationOf (Over.mk (f ≫ 𝟙 X).left))
+theorem upperShriekCompIso_comp_id {W X : AlgebraicGeometry.FTS S} (f : W ⟶ X)
+    (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (c₁ : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
+    (ck : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ 𝟙 X).left))
     (K : quasiCoherentDerivedCategoryPlusOfModel X.left) :
     (upperShriekCompIso f (𝟙 X) cf c₁ ck).hom.app K ≫
         (upperShriekPlus f cf).map ((upperShriekPlusIdIso X c₁).hom.app K) =
@@ -835,9 +835,9 @@ theorem upperShriekCompIso_comp_id {W X : FTS S} (f : W ⟶ X)
 
 /-- **The left unit law of [Stacks, Tag 0ATY] in factored form**: for `e : 𝟙_X ≫ g = g` and any
 compactifications of `𝟙_X` and `g`, `g^! ≅ g^! ∘ 𝟙^!` followed by `𝟙^! ≅ 𝟭` is the identity. -/
-theorem upperShriekFactorIso_id_comp {X Y : FTS S} {g : X ⟶ Y} (e : 𝟙 X ≫ g = g)
-    (c₁ : CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
-    (cg : CompactificationOf (Over.mk g.left))
+theorem upperShriekFactorIso_id_comp {X Y : AlgebraicGeometry.FTS S} {g : X ⟶ Y} (e : 𝟙 X ≫ g = g)
+    (c₁ : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
+    (cg : AlgebraicGeometry.CompactificationOf (Over.mk g.left))
     (K : quasiCoherentDerivedCategoryPlusOfModel Y.left) :
     (upperShriekFactorIso e c₁ cg cg).hom.app K ≫
         (upperShriekPlusIdIso X c₁).hom.app ((upperShriekPlus g cg).obj K) = 𝟙 _ := by
@@ -848,9 +848,9 @@ theorem upperShriekFactorIso_id_comp {X Y : FTS S} {g : X ⟶ Y} (e : 𝟙 X ≫
 /-- **The right unit law of [Stacks, Tag 0ATY] in factored form**: for `e : f ≫ 𝟙_X = f` and any
 compactifications of `f` and `𝟙_X`, `f^! ≅ 𝟙^! ⋙ f^!` followed by `f^!` of `𝟙^! ≅ 𝟭` is the
 identity. -/
-theorem upperShriekFactorIso_comp_id {W X : FTS S} {f : W ⟶ X} (e : f ≫ 𝟙 X = f)
-    (cf : CompactificationOf (Over.mk f.left))
-    (c₁ : CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
+theorem upperShriekFactorIso_comp_id {W X : AlgebraicGeometry.FTS S} {f : W ⟶ X} (e : f ≫ 𝟙 X = f)
+    (cf : AlgebraicGeometry.CompactificationOf (Over.mk f.left))
+    (c₁ : AlgebraicGeometry.CompactificationOf (Over.mk (𝟙 X : X ⟶ X).left))
     (K : quasiCoherentDerivedCategoryPlusOfModel X.left) :
     (upperShriekFactorIso e cf c₁ cf).hom.app K ≫
         (upperShriekPlus f cf).map ((upperShriekPlusIdIso X c₁).hom.app K) = 𝟙 _ := by

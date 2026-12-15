@@ -61,19 +61,21 @@ canonical embeddings, to `div(e_* f)`:
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.TopologicalSpace Opposite
 
 universe u z
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 section PrimeDivisor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X X' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hX' : IsAlgebraicSpace B S hS X') (hdec : IsDecentSpace B S hS X)
     (hdec' : IsDecentSpace B S hS X') (e : X ≅ X')
@@ -85,12 +87,12 @@ theorem IntegralClosedSubspace.codimension_equivOfIso (Z : IntegralClosedSubspac
       codimension (integralClosedSubspaceSupport B S hS hX Z) := by
   have h : integralClosedSubspaceSupport B S hS hX'
       (IntegralClosedSubspace.equivOfIso _ _ _ hX hX' hdec hdec' e Z) =
-      IrreducibleCloseds.orderIsoOfHomeomorph (pointsHomeomorphOfIso B S hS e)
+      TopologicalSpace.IrreducibleCloseds.orderIsoOfHomeomorph (pointsHomeomorphOfIso B S hS e)
         (integralClosedSubspaceSupport B S hS hX Z) := by
     refine IrreducibleCloseds.ext ?_
     change subspacePointSet B S hS X' _ = _
     rw [IntegralClosedSubspace.subspacePointSet_equivOfIso,
-      IrreducibleCloseds.coe_orderIsoOfHomeomorph]
+      TopologicalSpace.IrreducibleCloseds.coe_orderIsoOfHomeomorph]
     rfl
   rw [h, codimension_orderIsoOfHomeomorph]
 
@@ -188,8 +190,8 @@ rational function `e_* f` is the image of the canonical embedding at `P` of `f` 
 isomorphism of total rings of fractions induced by `e`. -/
 theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRing_mapIso
     (hInt : IsIntegralSpace B S hS X) (hInt' : IsIntegralSpace B S hS X')
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
-    (hN' : HasEtaleLocalProperty B S hS X' (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
+    (hN' : HasEtaleLocalProperty B S hS X' (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (P : PrimeDivisor B S hS X) (P' : PrimeDivisor B S hS X')
     (hP : pointsMap B S hS X e.hom (P.genericPoint B S hS X) = P'.genericPoint B S hS X')
     (r : rationalFunctions B S hS hX) :
@@ -205,12 +207,12 @@ theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRing_mapIso
   let U := P.genericChart B S hS hX hdec
   let U' : ElementaryEtaleNeighborhood B S hS X' hX' (P'.genericPoint B S hS X') :=
     ElementaryEtaleNeighborhood.mapIso e hP U
-  have : IsAffine U.scheme.left.obj := P.isAffine_genericChart B S hS hX hdec
-  have : IsReduced U.scheme.left.obj := P.isReduced_chart B S hS hX hInt U
-  have : IsLocallyNoetherian U.scheme.left.obj := P.isLocallyNoetherian_chart B S hS hX hN U
-  have : IsAffine U'.scheme.left.obj := P.isAffine_genericChart B S hS hX hdec
-  have : IsReduced U'.scheme.left.obj := P.isReduced_chart B S hS hX hInt U
-  have : IsLocallyNoetherian U'.scheme.left.obj := P.isLocallyNoetherian_chart B S hS hX hN U
+  have : AlgebraicGeometry.IsAffine U.scheme.left.obj := P.isAffine_genericChart B S hS hX hdec
+  have : AlgebraicGeometry.IsReduced U.scheme.left.obj := P.isReduced_chart B S hS hX hInt U
+  have : AlgebraicGeometry.IsLocallyNoetherian U.scheme.left.obj := P.isLocallyNoetherian_chart B S hS hX hN U
+  have : AlgebraicGeometry.IsAffine U'.scheme.left.obj := P.isAffine_genericChart B S hS hX hdec
+  have : AlgebraicGeometry.IsReduced U'.scheme.left.obj := P.isReduced_chart B S hS hX hInt U
+  have : AlgebraicGeometry.IsLocallyNoetherian U'.scheme.left.obj := P.isLocallyNoetherian_chart B S hS hX hN U
   have key : P'.neighborhoodTotalFractionRingToGeneric B S hS hX' hdec' U' =
       (Ring.totalFracRingEquiv (henselianLocalRingEquivOfIso hdec hdec' e hP)
         (K' := P'.genericTotalFractionRing B S hS hX' hdec')).toRingHom.comp
@@ -499,3 +501,4 @@ end PrincipalDivisor
 end AlgebraicGeometry.Space
 
 end
+end Stacks

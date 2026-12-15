@@ -63,15 +63,17 @@ library already proves it is an equivalence.
 * [Stacks Project, Tag 0CHZ](https://stacks.math.columbia.edu/tag/0CHZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The comparison 1-morphism over the site from the base change of `f ≫ g` along `k` to the
 iterated base change — first base change `g` along `k`, then base change `f` along the second
@@ -84,9 +86,9 @@ def iteratedBaseChangeComparison {𝒯 𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u
     (Stack.twoFibreProductSquareAlgebraicStacks B S hS k (f ≫ g)).pt.val.val ⥤ᵇ
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS
         (Stack.twoFibreProductSquareAlgebraicStacks B S hS k g).snd f).pt.val.val where
-  toFunctor := TwoFibreProductOver.splitSnd 𝒯.val.val.p 𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p
+  toFunctor := CategoryTheory.TwoFibreProductOver.splitSnd 𝒯.val.val.p 𝒳.val.val.p 𝒴.val.val.p 𝒵.val.val.p
     k.hom.hom.toFunctor f.hom.hom.toFunctor g.hom.hom.toFunctor f.hom.hom.w
-  w := TwoFibreProductOver.splitSnd_comp_structureFunctor _ _ _ _ _ _ _ f.hom.hom.w
+  w := CategoryTheory.TwoFibreProductOver.splitSnd_comp_structureFunctor _ _ _ _ _ _ _ f.hom.hom.w
 
 /-- The comparison is an equivalence of the underlying categories:
 `CategoryTheory.TwoFibreProductOver.isEquivalence_splitSnd`. -/
@@ -94,7 +96,7 @@ theorem isEquivalence_iteratedBaseChangeComparison
     {𝒯 𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
     (k : 𝒯 ⟶ 𝒵) (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵) :
     (iteratedBaseChangeComparison B S hS k f g).toFunctor.IsEquivalence :=
-  TwoFibreProductOver.isEquivalence_splitSnd _ _ _ _ _ _ _ f.hom.hom.w g.hom.hom.w
+  CategoryTheory.TwoFibreProductOver.isEquivalence_splitSnd _ _ _ _ _ _ _ f.hom.hom.w g.hom.hom.w
 
 /-- The comparison is strictly over the target of `k`: composed with the two first projections of
 the iterated square it is the first projection of the direct one. -/
@@ -106,8 +108,8 @@ theorem iteratedBaseChangeComparison_comp_fst
           (Stack.twoFibreProductSquareAlgebraicStacks B S hS k g).snd f).fst ≫
           (Stack.twoFibreProductSquareAlgebraicStacks B S hS k g).fst).hom.hom =
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS k (f ≫ g)).fst.hom.hom :=
-  BasedCategory.BasedFunctor.ext'
-    (TwoFibreProductOver.splitSnd_comp_fst_comp_fst _ _ _ _ _ _ _ f.hom.hom.w)
+  CategoryTheory.BasedCategory.BasedFunctor.ext'
+    (CategoryTheory.TwoFibreProductOver.splitSnd_comp_fst_comp_fst _ _ _ _ _ _ _ f.hom.hom.w)
 
 /-- **Stacks 06U4.** The composite of two universally open 1-morphisms of algebraic stacks over
 `S` is universally open. -/
@@ -146,3 +148,4 @@ theorem isUniversallySubmersive_comp {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u,
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

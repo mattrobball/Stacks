@@ -279,7 +279,7 @@ def graphHom {X Y : C} (f : Y ⟶ X) : (Obj.mk X : D.Obj) ⟶ Obj.mk Y :=
 /-- The morphism of correspondences attached to `f : Y ⟶ X` is homogeneous of degree zero: it
 lies in `Corr⁰(X, Y)`. -/
 theorem graphHom_mem_grade {X Y : C} (f : Y ⟶ X) :
-    P.graphHom f ∈ GradedCategory.grade (R := ℚ) (Obj.mk X : D.Obj) (Obj.mk Y) 0 :=
+    P.graphHom f ∈ CategoryTheory.GradedCategory.grade (R := ℚ) (Obj.mk X : D.Obj) (Obj.mk Y) 0 :=
   (D.mem_grade_iff).2 ⟨P.graphCorrespondence f, rfl⟩
 
 /-- The graph of an identity is the identity correspondence. -/

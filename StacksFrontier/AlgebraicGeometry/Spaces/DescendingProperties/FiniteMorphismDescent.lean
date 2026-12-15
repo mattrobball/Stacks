@@ -95,18 +95,20 @@ standard way to make `V_k ×_{Y_k} X_k` a scheme (Stacks 0418).
 * [Stacks Project, Tag 03ZQ](https://stacks.math.columbia.edu/tag/03ZQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MorphismProperty.relative_isStableUnderBaseChange
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 namespace MorphismDescentSituation
 
@@ -200,17 +202,17 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
   have : PreservesLimitsOfShape WalkingCospan (BigFppfOver.toScheme B S hS) :=
     comp_preservesLimitsOfShape _ _
   have _hri : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   -- `W_k`, the base change of `f_k` along the chart of the target at the stage `k`
   have hsq : IsPullback (hrep.fst (T.stageChart k)) (yoneda.map (hrep.snd (T.stageChart k)))
       (D.mapAt k.left.unop (leOfHom k.hom.unop)) (T.stageChart k) :=
     hrep.isPullback (T.stageChart k)
   have hetaleW : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (hrep.fst (T.stageChart k)) :=
     MorphismProperty.of_isPullback hsq.flip (T.stageChart_etale k)
-  have hlftW : LocallyOfFiniteType
+  have hlftW : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :=
     D.isLocallyOfFiniteType_mapAt hf₀ k.left.unop (leOfHom k.hom.unop) _ _
       (hrep.fst (T.stageChart k)) (T.stageChart k) _ hetaleW (T.stageChart_etale k) hsq.w.symm
@@ -222,9 +224,9 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
         (D.isQuasiCompactSpace_sourceAt _ _)
         (isQuasiCompactSpace_yoneda_of_isAffine B S hS _ (T.system.isAffine_obj k))
         (D.isAbsolutelyQuasiSeparated_targetAt _ _))
-  have hVkaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (T.system.siteDiagram.obj k)) :=
+  have hVkaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (T.system.siteDiagram.obj k)) :=
     T.system.isAffine_obj k
-  have hVkaff' : IsAffine (T.system.schemeDiagram.obj k) := T.system.isAffine_obj k
+  have hVkaff' : AlgebraicGeometry.IsAffine (T.system.schemeDiagram.obj k) := T.system.isAffine_obj k
   have hsepW : _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :=
     ((isSeparated_iff_presheaf B S hS (D.mapAt k.left.unop (leOfHom k.hom.unop))
@@ -242,7 +244,7 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
     exact ⟨_, IsPullback.of_right' houter hα⟩
   -- finiteness of `W_k ×_{V_k} V' ⟶ V'` in the site or in `Scheme`
   have hiff := fun {Z} (t : Z ⟶ T.system.siteDiagram.obj k) =>
-    prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsFinite.{u})
+    CategoryTheory.prop_snd_iff_of_isPullback (@_root_.AlgebraicGeometry.IsFinite.{u})
       ((IsPullback.of_hasPullback (hrep.snd (T.stageChart k)) t).map
         (BigFppfOver.toScheme B S hS))
       (IsPullback.of_hasPullback ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k)))
@@ -265,7 +267,7 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
   have hEhom : ∀ {a b : Over (op D.initial)} (g : a ⟶ b),
       _root_.AlgebraicGeometry.IsAffineHom (T.system.schemeDiagram.map g) :=
     fun g ↦ T.system.isAffineHom_map g
-  have : IsAffine (Over.mk (𝟙 (T.system.schemeDiagram.obj k))).left := hVkaff'
+  have : AlgebraicGeometry.IsAffine (Over.mk (𝟙 (T.system.schemeDiagram.obj k))).left := hVkaff'
   have : CompactSpace
       (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
         Over (T.system.schemeDiagram.obj k)).left :=
@@ -273,9 +275,9 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
   have : QuasiSeparatedSpace
       (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
         Over (T.system.schemeDiagram.obj k)).left :=
-    quasiSeparatedSpace_of_quasiSeparated
+    AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k)))
-  have : LocallyOfFiniteType (Over.homMk
+  have : AlgebraicGeometry.LocallyOfFiniteType (Over.homMk
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) (Category.comp_id _) :
       (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
         Over (T.system.schemeDiagram.obj k)) ⟶ Over.mk (𝟙 _)).left := hlftW
@@ -285,9 +287,9 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
         (Category.comp_id _) :
         (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))) :
           Over (T.system.schemeDiagram.obj k)) ⟶ Over.mk (𝟙 _))).left :=
-    (prop_overPullback_map_left_iff_pullback_snd
+    (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
       (@_root_.AlgebraicGeometry.IsFinite.{u}) _ _).mpr hlimFin
-  obtain ⟨l, g, hres⟩ := _root_.AlgebraicGeometry.exists_isFinite_baseChange_of_isLimit
+  obtain ⟨l, g, hres⟩ := exists_isFinite_baseChange_of_isLimit
     T.system.schemeDiagram _ T.bridge.schemeIsLimit k
     (Over.mk ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k))))
     (Over.mk (𝟙 (T.system.schemeDiagram.obj k)))
@@ -297,16 +299,16 @@ theorem exists_isFinite_mapAt_of_isSeparated_of_relativelyRepresentable
   have hstage : _root_.AlgebraicGeometry.IsFinite (pullback.snd
       ((BigFppfOver.toScheme B S hS).map (hrep.snd (T.stageChart k)))
       (T.system.schemeDiagram.map g)) :=
-    (prop_overPullback_map_left_iff_pullback_snd
+    (CategoryTheory.prop_overPullback_map_left_iff_pullback_snd
       (@_root_.AlgebraicGeometry.IsFinite.{u}) _ _).mp hres
   have hpre : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map
         (pullback.snd (hrep.snd (T.stageChart k)) (T.system.siteDiagram.map g))) :=
     (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ _).2 ((hiff _).mpr hstage)
   obtain ⟨_, hchart⟩ := hbc _ _ _ _ (T.yoneda_map_siteDiagram_map_comp_stageChart g)
     (D.exists_isPullback_mapAt_targetAtProj (leOfHom k.hom.unop) (leOfHom g.left.unop))
-  have hchart := (prop_snd_iff_of_isPullback _ hchart (IsPullback.of_hasPullback _ _)).mp hpre
+  have hchart := (CategoryTheory.prop_snd_iff_of_isPullback _ hchart (IsPullback.of_hasPullback _ _)).mp hpre
   refine ⟨l.left.unop, leOfHom l.hom.unop,
     T.isFinite_mapAt_of_isFinite_pullback_stageChart l ?_⟩
   exact (isFinite_iff_representable B S hS _
@@ -389,3 +391,4 @@ end MorphismDescentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

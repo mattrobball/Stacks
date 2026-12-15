@@ -76,6 +76,7 @@ type-correct at `implicit` transparency.
 
 * [Stacks Project, Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM)
 -/
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -85,6 +86,7 @@ open CategoryTheory CategoryTheory.Limits
 universe w v u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- Mathlib's `AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation` for
 a diagram indexed by an essentially small, but not necessarily small, cofiltered category: an
@@ -92,21 +94,21 @@ a diagram indexed by an essentially small, but not necessarily small, cofiltered
 factors through some `D.obj i`. -/
 theorem exists_π_app_comp_eq_of_essentiallySmall
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    {S X : Scheme.{u}} (t : D ⟶ (Functor.const I).obj S) (f : X ⟶ S)
-    [LocallyOfFinitePresentation f]
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    {S X : AlgebraicGeometry.Scheme.{u}} (t : D ⟶ (Functor.const I).obj S) (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f]
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (a : c.pt ⟶ X) (ha : c.π ≫ t = (Functor.const I).map (a ≫ f)) :
     ∃ (i : I) (g : D.obj i ⟶ X), c.π.app i ≫ g = a ∧ g ≫ f = t.app i := by
   let e := equivSmallModel.{u} I
   let _ : IsCofiltered (SmallModel.{u} I) := IsCofiltered.of_equivalence e
-  have {i j} (h : i ⟶ j) : IsAffineHom ((e.inverse ⋙ D).map h) := by dsimp; infer_instance
+  have {i j} (h : i ⟶ j) : AlgebraicGeometry.IsAffineHom ((e.inverse ⋙ D).map h) := by dsimp; infer_instance
   have (i : SmallModel.{u} I) : CompactSpace ((e.inverse ⋙ D).obj i) := by dsimp; infer_instance
   have (i : SmallModel.{u} I) : QuasiSeparatedSpace ((e.inverse ⋙ D).obj i) := by
     dsimp; infer_instance
-  obtain ⟨i, g, hg⟩ := Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
+  obtain ⟨i, g, hg⟩ := AlgebraicGeometry.Scheme.exists_π_app_comp_eq_of_locallyOfFinitePresentation
     (e.inverse ⋙ D) (Functor.whiskerLeft e.inverse t) f (c.whisker e.inverse)
     ((Functor.Initial.isLimitWhiskerEquiv e.inverse c).symm hc) a
     (by ext i; exact congrArg (fun n => n.app (e.inverse.obj i)) ha)
@@ -118,10 +120,10 @@ diagram indexed by an essentially small, but not necessarily small, cofiltered c
 composing with the limit projection already agree at some `j ⟶ i`. -/
 theorem exists_hom_comp_eq_comp_of_essentiallySmall
     {I : Type v} [Category.{w} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    {S X : Scheme.{u}} (t : D ⟶ (Functor.const I).obj S) (f : X ⟶ S)
-    [LocallyOfFiniteType f]
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    {S X : AlgebraicGeometry.Scheme.{u}} (t : D ⟶ (Functor.const I).obj S) (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f]
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     {i : I} (a b : D.obj i ⟶ X) (ha : t.app i = a ≫ f) (hb : t.app i = b ≫ f)
     (hab : c.π.app i ≫ a = c.π.app i ≫ b) :
@@ -129,9 +131,9 @@ theorem exists_hom_comp_eq_comp_of_essentiallySmall
   let e := equivSmallModel.{u} I
   let _ : IsCofiltered (SmallModel.{u} I) := IsCofiltered.of_equivalence e
   have (j : SmallModel.{u} I) : CompactSpace ((e.inverse ⋙ D).obj j) := by dsimp; infer_instance
-  have {j k} (h : j ⟶ k) : IsAffineHom ((e.inverse ⋙ D).map h) := by dsimp; infer_instance
+  have {j k} (h : j ⟶ k) : AlgebraicGeometry.IsAffineHom ((e.inverse ⋙ D).map h) := by dsimp; infer_instance
   let q := e.unitIso.inv.app i
-  obtain ⟨j, h, hh⟩ := Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
+  obtain ⟨j, h, hh⟩ := AlgebraicGeometry.Scheme.exists_hom_comp_eq_comp_of_locallyOfFiniteType
     (e.inverse ⋙ D) (Functor.whiskerLeft e.inverse t) f (c.whisker e.inverse)
     ((Functor.Initial.isLimitWhiskerEquiv e.inverse c).symm hc)
     (D.map q ≫ a) (D.map q ≫ b)
@@ -142,12 +144,12 @@ theorem exists_hom_comp_eq_comp_of_essentiallySmall
 
 section BaseChange
 
-variable {I : Type v} [Category.{w} I] (D : I ⥤ Scheme.{u}) (i : I) (X : Over (D.obj i))
+variable {I : Type v} [Category.{w} I] (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (i : I) (X : Over (D.obj i))
 
 /-- Given a diagram `D` of schemes, an index `i` and a scheme `X` over `D.obj i`, the diagram
 `j ↦ X ×_{D.obj i} D.obj j` of base changes of `X`, indexed by the objects of `D` over `i`. -/
 @[sga "3 VIB 10.0"]
-def baseChangeDiagram : Over i ⥤ Scheme.{u} :=
+def baseChangeDiagram : Over i ⥤ AlgebraicGeometry.Scheme.{u} :=
   Over.post D ⋙ Over.pullback X.hom ⋙ Over.forget _
 
 /-- The value of `AlgebraicGeometry.Scheme.baseChangeDiagram` at `j` is the base change of `X`
@@ -178,9 +180,9 @@ theorem baseChangeDiagram_map_snd {j k : Over i} (e : j ⟶ k) :
 /-- The transition morphisms of `AlgebraicGeometry.Scheme.baseChangeDiagram` are affine, being
 base changes of the transition morphisms of `D`. -/
 theorem isAffineHom_baseChangeDiagram_map
-    [∀ {j k : I} (e : j ⟶ k), IsAffineHom (D.map e)] {j k : Over i} (e : j ⟶ k) :
-    IsAffineHom ((baseChangeDiagram D i X).map e) := by
-  have inst : IsAffineHom (D.map e.left) := inferInstance
+    [∀ {j k : I} (e : j ⟶ k), AlgebraicGeometry.IsAffineHom (D.map e)] {j k : Over i} (e : j ⟶ k) :
+    AlgebraicGeometry.IsAffineHom ((baseChangeDiagram D i X).map e) := by
+  have inst : AlgebraicGeometry.IsAffineHom (D.map e.left) := inferInstance
   have sq : IsPullback ((baseChangeDiagram D i X).map e) (pullback.fst (D.map j.hom) X.hom)
       (pullback.fst (D.map k.hom) X.hom) (D.map e.left) := by
     refine IsPullback.of_right ?_ (baseChangeDiagram_map_fst D i X e)
@@ -243,7 +245,7 @@ theorem baseChangeCone_π_snd (j : Over i) :
 preserves limits, and `CategoryTheory.Over.forget i` is initial on a cofiltered category. -/
 def isLimitBaseChangeCone [IsCofiltered I] (hc : IsLimit c) :
     IsLimit (baseChangeCone D i X c) :=
-  haveI : IsConnected (Over i) := isConnected_of_isTerminal (Over i) Over.mkIdTerminal
+  haveI : CategoryTheory.IsConnected (Over i) := isConnected_of_isTerminal (Over i) Over.mkIdTerminal
   isLimitOfPreserves (Over.pullback X.hom ⋙ Over.forget _) (Over.isLimitConePost _ hc)
 
 /-- The over category of an essentially small category is essentially small. -/
@@ -254,7 +256,7 @@ end BaseChange
 
 section Comparison
 
-variable {S S' T : Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T) (h : q ≫ p = r) (X : Over T)
+variable {S S' T : AlgebraicGeometry.Scheme.{u}} (p : S ⟶ T) (q : S' ⟶ S) (r : S' ⟶ T) (h : q ≫ p = r) (X : Over T)
 
 /-- Base changing along `q` and then along `p` is base changing along `r = q ≫ p`. -/
 def baseChangeComparison :
@@ -281,28 +283,28 @@ variable {I : Type v} [Category.{w} I]
 `D.obj i` is used, and of the target only local finite type. -/
 theorem eventually_eq_of_baseChange_eq_of_locallyOfFiniteType
     [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
-    (hX : QuasiCompact X.hom) (hY : LocallyOfFiniteType Y.hom) (f g : X ⟶ Y)
+    (hX : AlgebraicGeometry.QuasiCompact X.hom) (hY : AlgebraicGeometry.LocallyOfFiniteType Y.hom) (f g : X ⟶ Y)
     (hfg : (Over.pullback (c.π.app i)).map f = (Over.pullback (c.π.app i)).map g) :
     ∃ (j : I) (e : j ⟶ i),
       (Over.pullback (D.map e)).map f = (Over.pullback (D.map e)).map g := by
-  let _ : LocallyOfFiniteType Y.hom := hY
-  let _ : QuasiCompact X.hom := hX
-  let _ : CompactSpace X.left := QuasiCompact.compactSpace_of_compactSpace X.hom
+  let _ : AlgebraicGeometry.LocallyOfFiniteType Y.hom := hY
+  let _ : AlgebraicGeometry.QuasiCompact X.hom := hX
+  let _ : CompactSpace X.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace X.hom
   let _ : EssentiallySmall.{u} (Over i) := essentiallySmall_over i
   let E := baseChangeDiagram D i X
   let d := baseChangeCone D i X c
   let t := baseChangeStructureMap D i X
-  have {j k : Over i} (e : j ⟶ k) : IsAffineHom (E.map e) :=
+  have {j k : Over i} (e : j ⟶ k) : AlgebraicGeometry.IsAffineHom (E.map e) :=
     isAffineHom_baseChangeDiagram_map D i X e
-  have hqc (j : Over i) : QuasiCompact (pullback.fst (D.map j.hom) X.hom) :=
+  have hqc (j : Over i) : AlgebraicGeometry.QuasiCompact (pullback.fst (D.map j.hom) X.hom) :=
     MorphismProperty.IsStableUnderBaseChange.of_isPullback
       (IsPullback.of_hasPullback (D.map j.hom) X.hom).flip hX
   have (j : Over i) : CompactSpace (E.obj j) :=
-    @QuasiCompact.compactSpace_of_compactSpace _ _ (pullback.fst (D.map j.hom) X.hom)
+    @AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace _ _ (pullback.fst (D.map j.hom) X.hom)
       (hqc j) inferInstance
   have heq : pullback.fst X.hom (c.π.app i) ≫ f.left =
       pullback.fst X.hom (c.π.app i) ≫ g.left := by
@@ -345,8 +347,8 @@ passing to a later stage. -/
   sga "4 VII 5.3" "faithfulness", ega "IV 8.13.1" "special case, uniqueness"]
 theorem eventually_eq_of_baseChange_eq
     [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
-    [∀ {i j : I} (e : i ⟶ j), IsAffineHom (D.map e)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    [∀ {i j : I} (e : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map e)]
     [∀ i : I, CompactSpace (D.obj i)]
     [∀ i : I, QuasiSeparatedSpace (D.obj i)]
     (i : I) (X Y : Over (D.obj i))
@@ -354,7 +356,7 @@ theorem eventually_eq_of_baseChange_eq
     (hfg : (Over.pullback (c.π.app i)).map f = (Over.pullback (c.π.app i)).map g) :
     ∃ (j : I) (e : j ⟶ i),
       (Over.pullback (D.map e)).map f = (Over.pullback (D.map e)).map g := by
-  let _ : LocallyOfFinitePresentation Y.hom := hY.1
+  let _ : AlgebraicGeometry.LocallyOfFinitePresentation Y.hom := hY.1
   exact eventually_eq_of_baseChange_eq_of_locallyOfFiniteType D c hc i X Y hX.2.1 inferInstance
     f g hfg
 
@@ -363,3 +365,4 @@ end AlgebraicGeometry.Scheme
 end
 
 end
+end Stacks

@@ -151,12 +151,13 @@ assumed.
 * [Stacks Project, Tag 08DW](https://stacks.math.columbia.edu/tag/08DW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open StacksDraft.TorAmplitude
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 open CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
@@ -674,3 +675,4 @@ end Affine
 end AlgebraicGeometry.RelativeDescentSituation
 
 end
+end Stacks

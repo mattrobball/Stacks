@@ -175,7 +175,7 @@ It is the direction opposite to `SheafOfModules.idCoreMonoidalStrictToSheafTenso
 built with `Iso.refl` rather than as the mate of that one across the identity equivalence, so
 that its tensorator is the identity definitionally. -/
 def idCoreMonoidalSheafTensorToStrict :
-    @Functor.CoreMonoidal _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R) _ _
+    @Functor.CoreMonoidal _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor R) _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R))
       (𝟭 (Stacks.SheafOfModules.Strict.Mod R)) :=
@@ -191,22 +191,22 @@ def idCoreMonoidalSheafTensorToStrict :
   have hwl' : ∀ (A B W : Stacks.SheafOfModules.Strict.Mod R) (b : W ⟶ A ⊗ B),
       b ≫ A ◁ 𝟙 B ≫ 𝟙 (A ⊗ B) = b := fun _ _ _ _ => by
     rw [MonoidalCategory.whiskerLeft_id, Category.id_comp, Category.comp_id]
-  @Functor.CoreMonoidal.mk _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor R) _ _
+  @Functor.CoreMonoidal.mk _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor R) _ _
     (Stacks.SheafOfModules.Strict.monoidalCategory R.obj
       (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf R))
     (𝟭 (Stacks.SheafOfModules.Strict.Mod R)) (Iso.refl _) (fun _ _ => Iso.refl _)
     (fun a X' => (Category.comp_id _).trans
-      ((_root_.SheafOfModules.whiskerRight_eq_strict R a X').symm.trans
+      ((Stacks.SheafOfModules.whiskerRight_eq_strict R a X').symm.trans
         (Category.id_comp _).symm))
     (fun X' a => (Category.comp_id _).trans
-      ((_root_.SheafOfModules.whiskerLeft_eq_strict R X' a).symm.trans
+      ((Stacks.SheafOfModules.whiskerLeft_eq_strict R X' a).symm.trans
         (Category.id_comp _).symm))
     (fun A B D => (hwr (A ⊗ B) D _ _).trans
-      ((congrArg Iso.hom (_root_.SheafOfModules.associator_eq_strict R A B D)).trans
+      ((congrArg Iso.hom (Stacks.SheafOfModules.associator_eq_strict R A B D)).trans
         (hwl' A (B ⊗ D) _ _).symm))
-    (fun A => (congrArg Iso.hom (_root_.SheafOfModules.leftUnitor_eq_strict R A)).symm.trans
+    (fun A => (congrArg Iso.hom (Stacks.SheafOfModules.leftUnitor_eq_strict R A)).symm.trans
       (hwr _ A A _).symm)
-    (fun A => (congrArg Iso.hom (_root_.SheafOfModules.rightUnitor_eq_strict R A)).symm.trans
+    (fun A => (congrArg Iso.hom (Stacks.SheafOfModules.rightUnitor_eq_strict R A)).symm.trans
       (hwl A _ A _).symm)
 
 end Reseat
@@ -215,7 +215,7 @@ end Reseat
 `Stacks.SheafOfModules.coefficientSheafification`. It is made a local instance of high priority
 so that the declarations below find it rather than the section variable
 `[HasSheafify X.J AddCommGrpCat.{u}]`, and so do not depend on that variable. -/
-private abbrev hasWeakSheafifyAddCommGrpCatAssociator (X : RingedSite.{u, u, u}) :
+private abbrev hasWeakSheafifyAddCommGrpCatAssociator (X : AlgebraicGeometry.RingedSite.{u, u, u}) :
     HasWeakSheafify X.J AddCommGrpCat.{u} :=
   inferInstance
 
@@ -231,7 +231,7 @@ attribute [-instance] instHasWeakSheafifyOfHasSheafify
 
 section Seating
 
-variable (Z : RingedSite.{u, u, u})
+variable (Z : AlgebraicGeometry.RingedSite.{u, u, u})
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Z.J AddCommGrpCat.{u}] [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -240,23 +240,23 @@ variable (Z : RingedSite.{u, u, u})
 structure the total tensor complex is stated at, and the one everything below is read at. -/
 @[instance_reducible] local instance monoidalModules :
     MonoidalCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :=
-  _root_.SheafOfModules.monoidalCategorySheafTensor Z.O
+  Stacks.SheafOfModules.monoidalCategorySheafTensor Z.O
 
 /-- The symmetry of that monoidal structure on `Mod(O)`. -/
 @[instance_reducible] local instance symmetricModules :
     SymmetricCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :=
-  _root_.SheafOfModules.symmetricCategorySheafTensor Z.O
+  Stacks.SheafOfModules.symmetricCategorySheafTensor Z.O
 
 /-- The tensor product of `Mod(O)` is bilinear on morphisms. -/
 local instance monoidalPreadditiveModules :
     MonoidalPreadditive (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :=
-  _root_.SheafOfModules.monoidalPreadditiveSheafTensor Z.O
+  Stacks.SheafOfModules.monoidalPreadditiveSheafTensor Z.O
 
 /-- `Mod(O)` is monoidal closed; this is what makes the tensor product commute with the
 coproducts the total tensor complex is assembled from. -/
 @[instance_reducible] local instance monoidalClosedModules :
     MonoidalClosed (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :=
-  _root_.SheafOfModules.monoidalClosedSheafTensor Z.O
+  Stacks.SheafOfModules.monoidalClosedSheafTensor Z.O
 
 /-- Two `ℤ`-graded objects of `Mod(O)` have a tensor product. -/
 local instance hasTensorModules :
@@ -324,7 +324,7 @@ section ToposHom
 attribute [local instance] monoidalModules symmetricModules
   monoidalPreadditiveModules monoidalClosedModules hasTensorModules monoidalComplexes
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -343,14 +343,14 @@ here, and the oplax tensorator is still the comparison of [Stacks, Tag 03EL]
 @[instance_reducible,
   ega "IV 10.2.8" "more general"]
 local instance pullbackModulesMonoidalSheafTensor :
-    @Functor.Monoidal _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor X.O) f.pullbackModules :=
-  @Functor.Monoidal.instComp _ _ (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
+    @Functor.Monoidal _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor X.O) f.pullbackModules :=
+  @Functor.Monoidal.instComp _ _ (Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory Y.O.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf Y.O)) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor X.O) (𝟭 _) _
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor X.O) (𝟭 _) _
       (@Functor.CoreMonoidal.toMonoidal _ _
-        (_root_.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
+        (Stacks.SheafOfModules.monoidalCategorySheafTensor Y.O) _ _
         (Stacks.SheafOfModules.Strict.monoidalCategory Y.O.obj
           (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf Y.O)) _
         (idCoreMonoidalSheafTensorToStrict Y.O))
@@ -359,10 +359,10 @@ local instance pullbackModulesMonoidalSheafTensor :
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf Y.O)) _ _
       (Stacks.SheafOfModules.Strict.monoidalCategory X.O.obj
         (Stacks.SheafOfModules.Strict.isSheaf_ringSheaf X.O)) _ _
-      (_root_.SheafOfModules.monoidalCategorySheafTensor X.O)
+      (Stacks.SheafOfModules.monoidalCategorySheafTensor X.O)
       f.pullbackModules (𝟭 _)
       (Stacks.SheafOfModules.RingedToposPullback.pullbackMonoidal f)
-      (_root_.SheafOfModules.idMonoidalStrictToSheafTensor X.O))
+      (Stacks.SheafOfModules.idMonoidalStrictToSheafTensor X.O))
 
 omit [HasSheafify X.J AddCommGrpCat] [HasSheafify Y.J AddCommGrpCat] in
 /-- **The oplax tensorator of the monoidal structure carried by `f^*` is the comparison
@@ -415,27 +415,27 @@ theorem pullbackTensorTotalIso_hom_eq
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (pullbackTensorTotalIso f K L).hom =
-      (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).inv := by
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).inv := by
   refine HomologicalComplex.hom_ext _ _ (fun n => ?_)
   refine hom_ext_pullbackTotal f K L n (fun p q hpq => ?_)
   have h : HomologicalComplex.ιMapBifunctor ((pullbackComplexFunctor f).obj K)
         ((pullbackComplexFunctor f).obj L)
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O) (ComplexShape.up ℤ)
         p q n hpq ≫
-      (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom.f n =
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom.f n =
       μ f.pullbackModules (K.X p) (L.X q) ≫ f.pullbackModules.map
         (HomologicalComplex.ιMapBifunctor K L
           (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)
           p q n hpq) :=
-    Functor.ι_mapHomologicalComplexTensorator_hom f.pullbackModules K L p q n hpq
-  have hid : (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom.f n ≫
-      (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).inv.f n =
+    CategoryTheory.Functor.ι_mapHomologicalComplexTensorator_hom f.pullbackModules K L p q n hpq
+  have hid : (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom.f n ≫
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).inv.f n =
       𝟙 ((HomologicalComplex.mapBifunctor ((pullbackComplexFunctor f).obj K)
         ((pullbackComplexFunctor f).obj L)
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O)
         (ComplexShape.up ℤ)).X n) :=
     congrArg (fun φ => HomologicalComplex.Hom.f φ n)
-      (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom_inv_id
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom_inv_id
   have hmc : μ f.pullbackModules (K.X p) (L.X q) ≫
       (Stacks.SheafOfModules.pullbackTensorIso f).hom.app (K.X p, L.X q) =
       𝟙 (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj
@@ -456,7 +456,7 @@ theorem pullbackTensorTotalIso_eq_tensorator
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     pullbackTensorTotalIso f K L =
-      (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).symm :=
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).symm :=
   Iso.ext (pullbackTensorTotalIso_hom_eq f K L)
 
 /-- **The comparison of total tensor complexes, read at the monoidal spelling of the total tensor
@@ -478,7 +478,7 @@ theorem pullbackTensorTotalMu_eq_tensorator
     (K L : CochainComplex
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     pullbackTensorTotalMu f K L =
-      (Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom :=
+      (CategoryTheory.Functor.mapHomologicalComplexTensorator f.pullbackModules K L).hom :=
   congrArg Iso.inv (pullbackTensorTotalIso_eq_tensorator f K L)
 
 /-- **The associativity coherence of the comparison of total tensor complexes on a ringed
@@ -507,7 +507,7 @@ theorem pullbackTensorTotalIso_associator
         (pullbackComplexFunctor f).obj K ◁ pullbackTensorTotalMu f L M ≫
           pullbackTensorTotalMu f K (L ⊗ M) := by
   simp only [pullbackTensorTotalMu_eq_tensorator]
-  exact Functor.mapHomologicalComplexTensorator_associativity f.pullbackModules K L M
+  exact CategoryTheory.Functor.mapHomologicalComplexTensorator_associativity f.pullbackModules K L M
 
 /-- **The oplax tensorator of the monoidal lift of `f^*` to complexes is the comparison of total
 tensor complexes**, in the forward direction. -/
@@ -529,7 +529,7 @@ attribute [local instance] monoidalModules symmetricModules
 
 open Stacks.Sheaves.DerivedPullback.KFlatPullback
 
-variable {X Y : RingedSite.{u, u, u}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -544,7 +544,7 @@ variable {X Y : RingedSite.{u, u, u}}
   [∀ (A B : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ),
     HomologicalComplex.HasMapBifunctor A B
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.O) (ComplexShape.up ℤ)]
-  (f : RingedToposSiteHom X Y) (hmos : f.u.IsMorphismOfSites Y.J X.J)
+  (f : AlgebraicGeometry.RingedToposSiteHom X Y) (hmos : (CategoryTheory.Functor.IsMorphismOfSites f.u Y.J X.J))
 
 /-- **The degreewise pullback of cochain complexes along a site-presented morphism of ringed
 topoi is a monoidal functor** for the total tensor product.

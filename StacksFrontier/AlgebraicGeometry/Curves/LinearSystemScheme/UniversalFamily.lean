@@ -119,7 +119,7 @@ theorem familyOf_of_chart {T : Over (Spec (.of k))} (g : T ⟶ projOver k (n := 
   rfl
 
 /-- The preimages of the standard charts cover the source of a morphism into `Q`. -/
-theorem iSup_preimage_basicOpen_X {T : Scheme.{u}} (g : T ⟶ Proj (coordGrading k n)) :
+theorem iSup_preimage_basicOpen_X {T : Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Proj (coordGrading k n)) :
     ⨆ i : Fin (n + 1), g ⁻¹ᵁ basicOpen (coordGrading k n) (MvPolynomial.X i) = ⊤ := by
   rw [← Scheme.Hom.preimage_iSup, Stacks.ProjectiveSpace.iSup_basicOpen_X_eq_top]
   simp
@@ -166,22 +166,22 @@ theorem comap_familyOf_chartPreimageHom {T : Over (Spec (.of k))} (g : T ⟶ pro
 effective Cartier divisor.** -/
 theorem nonempty_invertibleSheaf_zeroScheme_iso {Y : Scheme.{u}} (M : Y.Modules)
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M] (σ : Γ(M, ⊤))
-    (hσ : Stacks.Divisors.IsEffectiveCartierDivisor (zeroScheme Y M σ)) :
-    Nonempty (Stacks.Divisors.invertibleSheaf' (zeroScheme Y M σ) ≅ M) := by
-  have hreg := (isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection Y M
+    (hσ : Stacks.Divisors.IsEffectiveCartierDivisor (AlgebraicGeometry.zeroScheme Y M σ)) :
+    Nonempty (Stacks.Divisors.invertibleSheaf' (AlgebraicGeometry.zeroScheme Y M σ) ≅ M) := by
+  have hreg := (AlgebraicGeometry.isEffectiveCartierDivisor_zeroScheme_iff_isRegularSection Y M
     (Stacks.Divisors.sectionsOfTop M σ)).mp (by
       rwa [Stacks.Divisors.sectionsOfTop_eval_top])
-  have e := (invertibleSheafIsoZeroSchemeOfIsRegularSection M _ hreg).symm
+  have e := (AlgebraicGeometry.invertibleSheafIsoZeroSchemeOfIsRegularSection M _ hreg).symm
   rw [Stacks.Divisors.sectionsOfTop_eval_top] at e
   exact ⟨e⟩
 
-variable [IsAlgClosed k] [IsCurve k f] [IsProjectiveVariety k f] [Smooth f]
+variable [IsAlgClosed k] [AlgebraicGeometry.IsCurve k f] [AlgebraicGeometry.IsProjectiveVariety k f] [Smooth f]
 
 /-- **The universal divisor along any `k`-morphism `T ⟶ Q` is finite locally free of rank
 `deg L` over `T`.** -/
 theorem isFiniteLocallyFreeOfRank_familyOf {T : Over (Spec (.of k))} (g : T ⟶ projOver k (n := n))
     (hdim : topologicalKrullDim X ≤ 1) {d : ℕ}
-    (hd : @invertibleCurveDegree k _ X f _ hdim L
+    (hd : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L
       ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L› = d) :
     Stacks.Morphisms.IsFiniteLocallyFreeOfRank
       ((familyOf k f L w g).subschemeι ≫ pullback.snd f T.hom) d := by
@@ -214,7 +214,7 @@ theorem isFiniteLocallyFreeOfRank_familyOf {T : Over (Spec (.of k))} (g : T ⟶ 
 /-- The universal divisor along any `k`-morphism `T ⟶ Q` is an effective Cartier divisor. -/
 theorem isEffectiveCartierDivisor_familyOf {T : Over (Spec (.of k))} (g : T ⟶ projOver k (n := n))
     (hdim : topologicalKrullDim X ≤ 1) {d : ℕ}
-    (hd : @invertibleCurveDegree k _ X f _ hdim L
+    (hd : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L
       ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L› = d) :
     Stacks.Divisors.IsEffectiveCartierDivisor (familyOf k f L w g) := by
   have := isFiniteLocallyFreeOfRank_familyOf k f L w g hdim hd
@@ -225,13 +225,13 @@ theorem isEffectiveCartierDivisor_familyOf {T : Over (Spec (.of k))} (g : T ⟶ 
   have : SmoothOfRelativeDimension 1 (pullback.snd f T.hom) :=
     (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback
       (IsPullback.of_hasPullback f T.hom) ‹_›
-  exact (isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree (pullback.snd f T.hom) _).1
+  exact (AlgebraicGeometry.isRelativeEffectiveCartierDivisor_of_isFiniteLocallyFree (pullback.snd f T.hom) _).1
 
 /-- **The universal divisor along any `k`-morphism `T ⟶ Q` has invertible sheaf locally
 isomorphic to `pr_X^* L`**, on affine opens. -/
 theorem isLocallyIso_familyOf {T : Over (Spec (.of k))} (g : T ⟶ projOver k (n := n))
     (hdim : topologicalKrullDim X ≤ 1) {d : ℕ}
-    (hd : @invertibleCurveDegree k _ X f _ hdim L
+    (hd : @AlgebraicGeometry.invertibleCurveDegree k _ X f _ hdim L
       ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L› = d)
     (t : T.left) :
     ∃ V : T.left.Opens, IsAffineOpen V ∧ t ∈ V ∧

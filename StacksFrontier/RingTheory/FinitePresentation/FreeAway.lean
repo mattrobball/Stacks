@@ -382,7 +382,7 @@ powers of `f`, and `M_f = S_f ⊗[S] M`; by `Algebra.isFinitePresentationFreeAwa
 properties may be tested on any other models. -/
 @[stacks 051U "The condition of the source's display, as a predicate on `f`, with the canonical
 models of the localizations; `M_f` is the base change `S_f ⊗[S] M`. See the module docstring."]
-public def IsFinitePresentationFreeAway (R S M : Type*) [CommRing R] [CommRing S] [Algebra R S]
+public def _root_.Stacks.Algebra.IsFinitePresentationFreeAway (R S M : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [AddCommGroup M] [Module S M] (f : R) : Prop :=
   Algebra.FinitePresentation (Localization.Away f)
       (Localization (algebraMapSubmonoid S (Submonoid.powers f))) ∧
@@ -400,7 +400,7 @@ localization of `M` at the powers of the image of `f`, whose `Rf`-action is the 
 `Sf`-action, then `Algebra.IsFinitePresentationFreeAway R S M f` holds exactly when `Sf` is of
 finite presentation over `Rf`, `Mf` is of finite presentation over `Sf`, and `Sf` and `Mf` are
 free over `Rf`. -/
-public theorem isFinitePresentationFreeAway_iff {R S M : Type*} [CommRing R] [CommRing S]
+public theorem _root_.Stacks.Algebra.isFinitePresentationFreeAway_iff {R S M : Type*} [CommRing R] [CommRing S]
     [Algebra R S] [AddCommGroup M] [Module S M] (f : R)
     (Rf : Type*) [CommRing Rf] [Algebra R Rf] [IsLocalization.Away f Rf]
     (Sf : Type*) [CommRing Sf] [Algebra R Sf] [Algebra S Sf] [Algebra Rf Sf]
@@ -409,7 +409,7 @@ public theorem isFinitePresentationFreeAway_iff {R S M : Type*} [CommRing R] [Co
     (Mf : Type*) [AddCommGroup Mf] [Module S Mf] [Module Sf Mf] [Module Rf Mf]
       [IsScalarTower S Sf Mf] [IsScalarTower Rf Sf Mf]
     (l : M →ₗ[S] Mf) [IsLocalizedModule (Submonoid.powers (algebraMap R S f)) l] :
-    IsFinitePresentationFreeAway R S M f ↔
+    Stacks.Algebra.IsFinitePresentationFreeAway R S M f ↔
       Algebra.FinitePresentation Rf Sf ∧ Module.FinitePresentation Sf Mf ∧
         Module.Free Rf Sf ∧ Module.Free Rf Mf :=
   Stacks.FinitePresentation.FreeAwayModels.solution f Rf Sf Mf l

@@ -38,7 +38,8 @@ conjugates of composite adjunctions.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.GrothendieckTopology Opposite
 
 noncomputable section
 
@@ -80,8 +81,9 @@ theorem conjugateIsoEquiv_symm_comp_of_eq {A B C T : Type*} [Category A] [Catego
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y Z : AlgebraicSpaces B S hS}
 
 /-- The maps on lifts of geometric points induced by base change compose, through the
@@ -248,7 +250,7 @@ theorem smallEtaleInverseImageFiberIso_comp (f : X ⟶ Y) (g : Y ⟶ Z)
         (Functor.associator _ _ _).symm ≪≫
         Functor.isoWhiskerRight (smallEtaleInverseImageCompIso B S hS f g).symm
           ((etaleSitePoint B S hS X.obj x X.property).sheafFiber (A := Type u)) :=
-  conjugateIsoEquiv_symm_comp_of_eq _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.conjugateIsoEquiv_symm_comp_of_eq _ _ _ _ _ _ _ _ _ _
     (smallEtaleSkyscraperIso_comp B S hS f g x)
 
 /-- The component form of `AlgebraicGeometry.Space.smallEtaleInverseImageFiberIso_comp`. -/
@@ -266,3 +268,4 @@ theorem smallEtaleInverseImageFiberIso_comp_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

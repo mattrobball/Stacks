@@ -22,18 +22,20 @@ Morphisms between base changes of compactifications, used to compare base change
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.CompactificationOf
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
+variable {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y' ⟶ Y} {g' : X' ⟶ X} {f' : X' ⟶ Y'}
   (sq : IsPullback g' f' f g)
 
 /-- The morphism `X̄₁ ×_Y Y' ⟶ X̄₂ ×_Y Y'` induced by a morphism of compactifications. -/
 noncomputable abbrev baseChangeMap {j₁ j₂ : CompactificationOf (Over.mk f)} (ψ : j₁ ⟶ j₂) :
-    pullback j₁.toBase g ⟶ pullback j₂.toBase g :=
+    Limits.pullback j₁.toBase g ⟶ Limits.pullback j₂.toBase g :=
   pullback.map j₁.toBase g j₂.toBase g (Hom.map ψ) (𝟙 Y') (𝟙 Y)
     (by rw [map_comp_toBase, Category.comp_id]) (by rw [Category.id_comp, Category.comp_id])
 
@@ -84,3 +86,4 @@ lemma toBaseChange_map_fst (j : CompactificationOf (Over.mk f))
   pullback.lift_fst _ _ _
 
 end AlgebraicGeometry.CompactificationOf
+end Stacks

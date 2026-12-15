@@ -28,15 +28,17 @@ pullbacks, in both variables of `R𝓗om`; and this survives postcomposition wit
 
 /- Instances that come into scope here only through the base versions of imported modules,
 and that would change the elaboration below (universe joins, the small model of `D(R)`). -/
+namespace Stacks
 attribute [-instance] SheafOfModules.hasBinBiprod
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -44,7 +46,7 @@ attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preserves
 
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X X' Z Z' : AlgebraicSpaces B S hS} (g' : X' ⟶ X) (a : Z ⟶ X) (a' : Z' ⟶ X') (g₀ : Z' ⟶ Z)
   (ha' : g₀ ≫ a = a' ≫ g')
 
@@ -107,3 +109,4 @@ theorem smallEtaleDerivedPullbackSheafHomMap_square
 end AlgebraicGeometry.Space
 
 end
+end Stacks

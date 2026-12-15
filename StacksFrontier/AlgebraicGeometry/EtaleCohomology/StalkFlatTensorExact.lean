@@ -43,10 +43,10 @@ universe u
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (Λ : Type) [CommRing Λ]
 
 /-- Forgetting the module structure preserves filtered colimits of size `u`. -/
-private instance preservesFilteredColimits_forget₂_addCommGrp :
+private instance _root_.Stacks.AlgebraicGeometry.preservesFilteredColimits_forget₂_addCommGrp :
     PreservesFilteredColimitsOfSize.{u, u}
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1}) :=
   preservesFilteredColimitsOfSize_shrink.{u, u + 1, u, u + 1} _
@@ -55,15 +55,15 @@ private instance preservesFilteredColimits_forget₂_addCommGrp :
 jointly faithful, because they are so on the underlying abelian sheaves and forgetting the
 module structure commutes with stalks and is faithful. -/
 @[sga "4 VIII 3.7" "special case"]
-theorem jointlyFaithful_etaleStalkSheafFiber_moduleCat :
-    JointlyFaithful (fun s : GeometricPoint S =>
-      (geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ)) := by
+theorem _root_.Stacks.AlgebraicGeometry.jointlyFaithful_etaleStalkSheafFiber_moduleCat :
+    JointlyFaithful (fun s : Stacks.AlgebraicGeometry.GeometricPoint S =>
+      (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ)) := by
   refine ⟨fun {F G} {φ ψ} h => ?_⟩
-  apply (sheafCompose (SmallEtale.topology B S hS)
+  apply (sheafCompose (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS)
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})).map_injective
-  apply (jointlyFaithful_etaleStalkSheafFiber.{u, u + 1} B S hS).map_injective
+  apply (Stacks.AlgebraicGeometry.jointlyFaithful_etaleStalkSheafFiber.{u, u + 1} B S hS).map_injective
   intro s
-  have e := (geometricPointSitePoint B S hS s).sheafFiberCompIso
+  have e := (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).sheafFiberCompIso
     (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})
   have hφ := e.hom.naturality φ
   have hψ := e.hom.naturality ψ
@@ -76,69 +76,69 @@ attribute [local instance] Sheaf.monoidalCategory
 
 /-- Tensoring on the left with a module preserves colimits, the large-universe tensor product
 of modules being closed. -/
-theorem moduleCat_preservesColimits_tensorLeft (M : ModuleCat.{u + 1} Λ) :
+theorem _root_.Stacks.AlgebraicGeometry.moduleCat_preservesColimits_tensorLeft (M : ModuleCat.{u + 1} Λ) :
     PreservesColimitsOfSize.{u, u} (tensorLeft M) :=
   (ihom.adjunction M).leftAdjoint_preservesColimits
 
 /-- Tensoring on the right with a module preserves colimits, through the braiding. -/
-theorem moduleCat_preservesColimits_tensorRight (M : ModuleCat.{u + 1} Λ) :
+theorem _root_.Stacks.AlgebraicGeometry.moduleCat_preservesColimits_tensorRight (M : ModuleCat.{u + 1} Λ) :
     PreservesColimitsOfSize.{u, u} (tensorRight M) :=
   preservesColimits_of_natIso (BraidedCategory.tensorLeftIsoTensorRight M)
 
-attribute [local instance] moduleCat_preservesColimits_tensorLeft
-  moduleCat_preservesColimits_tensorRight
+attribute [local instance] Stacks.AlgebraicGeometry.moduleCat_preservesColimits_tensorLeft
+  Stacks.AlgebraicGeometry.moduleCat_preservesColimits_tensorRight
 
 /-- On modules, the large-universe tensor product with a flat module preserves injectivity. -/
-theorem moduleCat_mono_whiskerRight_of_flat {M N : ModuleCat.{u + 1} Λ} (f : M ⟶ N) [Mono f]
+theorem _root_.Stacks.AlgebraicGeometry.moduleCat_mono_whiskerRight_of_flat {M N : ModuleCat.{u + 1} Λ} (f : M ⟶ N) [Mono f]
     (P : ModuleCat.{u + 1} Λ) [Module.Flat Λ P] : Mono (f ▷ P) := by
   rw [ModuleCat.mono_iff_injective]
   exact Module.Flat.rTensor_preserves_injective_linearMap f.hom
     ((ModuleCat.mono_iff_injective f).1 inferInstance)
 
-variable [((SmallEtale.topology B S hS).W (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
-  [HasWeakSheafify (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)]
+variable [((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).W (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
+  [HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)]
 
 /-- The monoidal structure on sheaves of modules given by sheafifying the tensor product of
 presheaves. -/
-local instance : MonoidalCategory (Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) :=
+local instance _root_.Stacks.AlgebraicGeometry.instMonoidalCategorySheafSmallEtaleTopologyModuleCat : MonoidalCategory (Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)) :=
   Sheaf.monoidalCategory _ _
 
 /-- The category of `Λ`-modules in `Type (u + 1)` has all colimits of size `u`. -/
-local instance : HasColimitsOfSize.{u, u, u + 1, u + 2} (ModuleCat.{u + 1, 0} Λ) :=
+local instance _root_.Stacks.AlgebraicGeometry.instHasColimitsOfSizeModuleCat_stacksFrontier : HasColimitsOfSize.{u, u, u + 1, u + 2} (ModuleCat.{u + 1, 0} Λ) :=
   ModuleCat.hasColimitsOfSize.{u + 1, 0, u, u} Λ
 
 /-- The category of `Λ`-modules in `Type (u + 1)` has all limits of size `u`. -/
-local instance : HasLimitsOfSize.{u, u, u + 1, u + 2} (ModuleCat.{u + 1, 0} Λ) :=
+local instance _root_.Stacks.AlgebraicGeometry.instHasLimitsOfSizeModuleCat_stacksFrontier : HasLimitsOfSize.{u, u, u + 1, u + 2} (ModuleCat.{u + 1, 0} Λ) :=
   ModuleCat.instHasLimitsOfSize.{u + 1, u, 0}
 
-omit [((SmallEtale.topology B S hS).W (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
-  [HasWeakSheafify (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)] in
+omit [((Stacks.AlgebraicGeometry.SmallEtale.topology B S hS).W (A := ModuleCat.{u + 1} Λ)).IsMonoidal]
+  [HasWeakSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)] in
 /-- Filtered colimits of size `u` of modules in `Type (u + 1)` are exact: they are computed on
 the underlying abelian groups. -/
-theorem moduleCat_AB5OfSize : AB5OfSize.{u, u} (ModuleCat.{u + 1, 0} Λ) where
+theorem _root_.Stacks.AlgebraicGeometry.moduleCat_AB5OfSize : AB5OfSize.{u, u} (ModuleCat.{u + 1, 0} Λ) where
   ofShape J _ _ := by
     have : AB5OfSize.{u, u} AddCommGrpCat.{u + 1} :=
       AB5OfSize_of_univLE.{u, u, u + 1, u + 1} _
     exact HasExactColimitsOfShape.domain_of_functor J
       (forget₂ (ModuleCat.{u + 1} Λ) AddCommGrpCat.{u + 1})
 
-attribute [local instance] moduleCat_AB5OfSize
+attribute [local instance] Stacks.AlgebraicGeometry.moduleCat_AB5OfSize
 
 /-- **Tensoring with a sheaf whose stalks are flat preserves monomorphisms**: on the stalk at a
 geometric point, `f ▷ G` becomes `f_s̄ ▷ G_s̄`, injective by flatness, and the stalk functors
 jointly reflect monomorphisms. -/
-theorem preservesMonomorphisms_tensorRight_of_flat
-    (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ))
-    (hG : ∀ s : GeometricPoint S, Module.Flat Λ
-      ((geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ) |>.obj G)) :
+theorem _root_.Stacks.AlgebraicGeometry.preservesMonomorphisms_tensorRight_of_flat
+    (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ))
+    (hG : ∀ s : Stacks.AlgebraicGeometry.GeometricPoint S, Module.Flat Λ
+      ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ) |>.obj G)) :
     (tensorRight G).PreservesMonomorphisms := by
   refine ⟨fun {X Y} f _ => ?_⟩
-  have key (s : GeometricPoint S) :
-      Mono (((geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ)).map
+  have key (s : Stacks.AlgebraicGeometry.GeometricPoint S) :
+      Mono (((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ)).map
         (f ▷ G)) := by
-    let Ψ := (geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ)
+    let Ψ := (Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ)
     have := hG s
-    have := moduleCat_mono_whiskerRight_of_flat Λ (Ψ.map f) (Ψ.obj G)
+    have := Stacks.AlgebraicGeometry.moduleCat_mono_whiskerRight_of_flat Λ (Ψ.map f) (Ψ.obj G)
     change Mono (Ψ.map (f ▷ G))
     have e : Ψ.map (f ▷ G) = (Functor.Monoidal.μIso Ψ X G).inv ≫
         (Ψ.map f ▷ Ψ.obj G) ≫ (Functor.Monoidal.μIso Ψ Y G).hom :=
@@ -146,21 +146,21 @@ theorem preservesMonomorphisms_tensorRight_of_flat
     rw [e]
     infer_instance
   exact @JointlyReflectMonomorphisms.mono _ _ _ _ _ _
-    (jointlyFaithful_etaleStalkSheafFiber_moduleCat B S hS Λ).jointlyReflectMonomorphisms _ _
+    (Stacks.AlgebraicGeometry.jointlyFaithful_etaleStalkSheafFiber_moduleCat B S hS Λ).jointlyReflectMonomorphisms _ _
     (f ▷ G) key
 
 /-- **Tensoring with a sheaf whose stalks are flat is exact**: it is right exact, being a left
 adjoint up to the braiding (`CategoryTheory.Sheaf.preservesColimitsOfSize_tensorRight_moduleCat`),
 hence additive, and it preserves monomorphisms. -/
-theorem preservesFiniteLimits_tensorRight_of_flat
-    [HasSheafify (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)]
-    (G : Sheaf (SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ))
-    (hG : ∀ s : GeometricPoint S, Module.Flat Λ
-      ((geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ) |>.obj G)) :
+theorem _root_.Stacks.AlgebraicGeometry.preservesFiniteLimits_tensorRight_of_flat
+    [HasSheafify (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ)]
+    (G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B S hS) (ModuleCat.{u + 1} Λ))
+    (hG : ∀ s : Stacks.AlgebraicGeometry.GeometricPoint S, Module.Flat Λ
+      ((Stacks.AlgebraicGeometry.geometricPointSitePoint B S hS s).sheafFiber (A := ModuleCat.{u + 1} Λ) |>.obj G)) :
     (tensorRight G).Additive ∧ PreservesFiniteLimits (tensorRight G) ∧
       PreservesFiniteColimits (tensorRight G) := by
   have hc : PreservesColimitsOfSize.{u, u + 1} (tensorRight G) :=
-    Sheaf.preservesColimitsOfSize_tensorRight_moduleCat.{u + 1} G
+    Stacks.CategoryTheory.Sheaf.preservesColimitsOfSize_tensorRight_moduleCat.{u + 1} G
   have : PreservesFiniteColimits (tensorRight G) :=
     PreservesColimitsOfSize.preservesFiniteColimits _
   have : PreservesColimitsOfShape (Discrete WalkingPair) (tensorRight G) :=
@@ -168,7 +168,7 @@ theorem preservesFiniteLimits_tensorRight_of_flat
   have : PreservesBinaryBiproducts (tensorRight G) :=
     preservesBinaryBiproducts_of_preservesBinaryCoproducts _
   have : (tensorRight G).Additive := Functor.additive_of_preservesBinaryBiproducts _
-  have := preservesMonomorphisms_tensorRight_of_flat B S hS Λ G hG
+  have := Stacks.AlgebraicGeometry.preservesMonomorphisms_tensorRight_of_flat B S hS Λ G hG
   exact ⟨inferInstance,
     Stacks.Sites.AbelianLowerShriek.preservesFiniteLimits_of_preservesMonomorphisms _,
     inferInstance⟩
@@ -181,22 +181,22 @@ namespace Stacks.EtaleCohomology
 
 open _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
 
 /-- **The stalks of the level sheaves of `ℱ_ρ` are free `ℤ/ℓ^kℤ`-modules**, hence flat: the stalk
 at any geometric point is `(ℤ/ℓ^kℤ)^r` (`Stacks.EtaleCohomology.representationLevelStalkIso`,
 for a path from the geometric point to `x̄`, which exists because `X` is connected). -/
 theorem flat_sheafFiber_representationLevelSheaf
-    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ)
-    (s : GeometricPoint X.obj) :
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ)
+    (s : AlgebraicGeometry.GeometricPoint X.obj) :
     Module.Flat (ZMod (ℓ ^ k))
-      ((geometricPointSitePoint B X.obj X.property s).sheafFiber
+      ((AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))
         |>.obj (representationLevelSheaf B X x
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) := by
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (X := X.obj) (x := s) (x' := x)
-  let e : ((geometricPointSitePoint B X.obj X.property s).sheafFiber
+  obtain ⟨t⟩ := AlgebraicGeometry.nonempty_finiteEtaleFiberFunctorIso (X := X.obj) (x := s) (x' := x)
+  let e : ((AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k))) |>.obj (representationLevelSheaf B X x
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) ≃+
       ULift.{u + 1} (Fin r → ZMod (ℓ ^ k)) :=
@@ -209,14 +209,14 @@ attribute [local instance] Sheaf.monoidalCategory in
 small étale site: its stalks are free. This is the hypothesis under which the cup product
 `Stacks.ExtCup.cup` with coefficients in `ℱ_{ρ,k}` is defined. -/
 theorem exact_tensorRight_representationLevelSheaf
-    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ) :
+    (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ) :
     (MonoidalCategory.tensorRight (representationLevelSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)).Additive ∧
       PreservesFiniteLimits (MonoidalCategory.tensorRight (representationLevelSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) ∧
       PreservesFiniteColimits (MonoidalCategory.tensorRight (representationLevelSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) :=
-  preservesFiniteLimits_tensorRight_of_flat B X.obj X.property (ZMod (ℓ ^ k)) _
+  AlgebraicGeometry.preservesFiniteLimits_tensorRight_of_flat B X.obj X.property (ZMod (ℓ ^ k)) _
     (flat_sheafFiber_representationLevelSheaf B X x ρ hρ k)
 
 end Stacks.EtaleCohomology

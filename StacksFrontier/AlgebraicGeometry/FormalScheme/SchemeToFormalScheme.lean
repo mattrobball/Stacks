@@ -56,12 +56,14 @@ together with the fact that pseudo-discretisation does not change sections or re
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite CategoryTheory.Limits
 open scoped Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The verifications deferred by the source -/
 
@@ -70,7 +72,7 @@ gluing a compatible family of sections of a scheme's structure sheaf over an ope
 continuous for the pseudo-discrete topologies. A quasi-compact open of the base is covered by
 finitely many quasi-compact opens subordinate to the covering, on each of which the glued
 section is locally constant, and sections of a sheaf agreeing on a covering agree. -/
-theorem continuous_pseudoDiscrete_gluing (X : Scheme.{u}) {ι : Type u}
+theorem continuous_pseudoDiscrete_gluing (X : AlgebraicGeometry.Scheme.{u}) {ι : Type u}
     (cover : ι → Opens X)
     (cone : Cone ((ObjectProperty.ι (fun V : Opens X => ∃ i, V ≤ cover i)).op ⋙
       pseudoDiscrete X.presheaf))
@@ -133,7 +135,7 @@ quasi-compact basis — the pseudo-discrete presheaf of topological rings attach
 rings is a sheaf of topological rings. The point is that over an open covering the sections over
 the base are a *subspace* of the product of the sections over the pieces. -/
 @[ega "0 3.8.1" "special case", ega "I 10.1.1" "partial"]
-theorem isSheaf_pseudoDiscrete (X : Scheme.{u}) : (pseudoDiscrete X.presheaf).IsSheaf := by
+theorem isSheaf_pseudoDiscrete (X : AlgebraicGeometry.Scheme.{u}) : (pseudoDiscrete X.presheaf).IsSheaf := by
   classical
   refine (TopCat.Presheaf.isSheaf_iff_isSheafOpensLeCover _).2 fun ι cover => ?_
   let ringLimit := (X.IsSheaf.isSheafOpensLeCover cover).some
@@ -152,7 +154,7 @@ map of a morphism of schemes is continuous for the pseudo-discrete topologies. G
 quasi-compact open `W ⊆ f⁻¹V` of `X`, its image is a quasi-compact subset of `V`, so it is
 contained in a quasi-compact open `V' ⊆ V` with `W ⊆ f⁻¹V'`, and the map factors through the
 discrete `𝒪_Y(V')`. -/
-theorem continuous_pseudoDiscrete_c {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Opens Y) :
+theorem continuous_pseudoDiscrete_c {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (V : Opens Y) :
     Continuous[pseudoDiscreteTopology Y.presheaf V,
       pseudoDiscreteTopology X.presheaf ((Opens.map f.base).obj V)] (f.c.app (op V)).hom := by
   refine continuous_iInf_rng.2 fun W => continuous_induced_rng.2 ?_
@@ -184,7 +186,7 @@ theorem continuous_pseudoDiscrete_c {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Opens 
 
 /-- The comparison map of a morphism of schemes, as a morphism of the pseudo-discrete sheaves of
 topological rings. -/
-noncomputable def pseudoDiscreteC {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable def pseudoDiscreteC {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     pseudoDiscrete Y.presheaf ⟶ f.base _* pseudoDiscrete X.presheaf where
   app V := ⟨(f.c.app V).hom, continuous_pseudoDiscrete_c f V.unop⟩
   naturality _ _ i := Subtype.ext (congrArg CommRingCat.Hom.hom (f.c.naturality i))
@@ -192,7 +194,7 @@ noncomputable def pseudoDiscreteC {X Y : Scheme.{u}} (f : X ⟶ Y) :
 /-- A scheme `(X, 𝒪_X)` as a locally topologically ringed space `(X, 𝒪'_X)`, where `𝒪'_X` is the
 pseudo-discrete sheaf of topological rings whose underlying sheaf of rings is `𝒪_X`. -/
 @[ega "0 3.8.1" "special case", ega "I 10.1.1" "partial"]
-noncomputable def schemeToLTRSObj (X : Scheme.{u}) : LTRS.{u} where
+noncomputable def schemeToLTRSObj (X : AlgebraicGeometry.Scheme.{u}) : LTRS.{u} where
   carrier := X.toPresheafedSpace.carrier
   presheaf := pseudoDiscrete X.presheaf
   IsSheaf := isSheaf_pseudoDiscrete X
@@ -200,24 +202,24 @@ noncomputable def schemeToLTRSObj (X : Scheme.{u}) : LTRS.{u} where
 
 /-- The locally topologically ringed space attached to a scheme is the pseudo-discretisation of
 its presheafed space. -/
-theorem schemeToLTRSObj_toPresheafedSpace (X : Scheme.{u}) :
+theorem schemeToLTRSObj_toPresheafedSpace (X : AlgebraicGeometry.Scheme.{u}) :
     (schemeToLTRSObj X).toPresheafedSpace = pseudoDiscreteSpace X.toPresheafedSpace := rfl
 
 /-- The morphism of locally topologically ringed spaces underlying the image of a morphism of
 schemes: the same continuous map and the same comparison map. -/
-noncomputable def schemeToLTRSHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
+noncomputable def schemeToLTRSHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     pseudoDiscreteSpace X.toPresheafedSpace ⟶ pseudoDiscreteSpace Y.toPresheafedSpace where
   base := f.base
   c := pseudoDiscreteC f
 
 /-- Forgetting the pseudo-discrete topologies recovers the original morphism of schemes. -/
-theorem forgetPseudoDiscreteHom_schemeToLTRSHom {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem forgetPseudoDiscreteHom_schemeToLTRSHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     forgetPseudoDiscreteHom (schemeToLTRSHom f) = f.toHom := rfl
 
 /-- **Deferred by the source**: the stalk map of the pseudo-discretised comparison map is, after
 forgetting the topologies, the stalk map of the morphism of schemes — stalks of topological
 rings are computed on the underlying rings, Stacks 0B24 — hence a local homomorphism. -/
-theorem isLocalHom_stalkMap_schemeToLTRSHom {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+theorem isLocalHom_stalkMap_schemeToLTRSHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     IsLocalHom ((schemeToLTRSHom f).stalkMap x).val :=
   (isLocalHom_stalkMap_iff (schemeToLTRSHom f) x).2 <| by
     rw [forgetPseudoDiscreteHom_schemeToLTRSHom]
@@ -229,26 +231,26 @@ affine open `Spec R`; the discrete topological ring `R` is admissible, and `0` i
 object of its ordered family of ideals of definition, so the limit defining the structure sheaf
 of `Spf R` is canonically its component at `0`. -/
 @[ega "I 10.4.8"]
-theorem isFormalScheme_schemeToLTRSObj (X : Scheme.{u}) :
+theorem isFormalScheme_schemeToLTRSObj (X : AlgebraicGeometry.Scheme.{u}) :
     IsFormalScheme (schemeToLTRSObj X) := by
   intro point
   obtain ⟨U, R, ⟨affineIso⟩⟩ := X.local_affine point
   let _ : TopologicalSpace R := ⊥
   have _ : DiscreteTopology R := discreteTopology_bot R
   refine ⟨U.val, U.property, TopCommRingCat.of R, inferInstance, isAdmissible_discrete R, ?_⟩
-  refine ⟨?_ ≪≫ pseudoDiscreteSpaceIso ((LocallyRingedSpace.forgetToSheafedSpace ⋙
-    SheafedSpace.forgetToPresheafedSpace).mapIso affineIso)
+  refine ⟨?_ ≪≫ pseudoDiscreteSpaceIso ((AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace ⋙
+    AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace).mapIso affineIso)
     ≪≫ discreteSpecSpfIsoOn R (isIdealOfDefinition_bot_discrete R)⟩
-  exact PresheafedSpace.isoOfComponents (Iso.refl _)
+  exact AlgebraicGeometry.PresheafedSpace.isoOfComponents (Iso.refl _)
     (pseudoDiscreteWhiskerIso U.val.inclusion' U.val.isOpenEmbedding' X.presheaf).symm
 
 /-- Pseudo-discretisation respects identities: the underlying continuous map and comparison map
 are unchanged, so this holds definitionally. -/
-theorem schemeToLTRSHom_id (X : Scheme.{u}) :
+theorem schemeToLTRSHom_id (X : AlgebraicGeometry.Scheme.{u}) :
     schemeToLTRSHom (𝟙 X) = 𝟙 (schemeToLTRSObj X).toPresheafedSpace := rfl
 
 /-- Pseudo-discretisation respects composition, again definitionally. -/
-theorem schemeToLTRSHom_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+theorem schemeToLTRSHom_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     schemeToLTRSHom (f ≫ g) = schemeToLTRSHom f ≫ schemeToLTRSHom g := rfl
 
 /-- The pseudo-discretisation functor `Schemes ⟶ LTRS`: a scheme `(X, 𝒪_X)` goes to
@@ -259,7 +261,7 @@ continuous map and the same comparison map.
 The functor of Stacks 0AI0 is this one followed by the inclusion of the formal schemes, and the
 same functor lands in McQuillan's larger category of formal schemes. -/
 @[ega "0 3.8.1" "special case"]
-noncomputable def schemeToLTRS : Scheme.{u} ⥤ LTRS.{u} where
+noncomputable def schemeToLTRS : AlgebraicGeometry.Scheme.{u} ⥤ LTRS.{u} where
   obj X := schemeToLTRSObj X
   map f :=
     { toHom := schemeToLTRSHom f
@@ -270,13 +272,13 @@ noncomputable def schemeToLTRS : Scheme.{u} ⥤ LTRS.{u} where
 /-- **Stacks 0AI0.** The functor `Schemes ⟶ Formal Schemes`: pseudo-discretisation, a scheme
 being a formal scheme by `AlgebraicGeometry.isFormalScheme_schemeToLTRSObj`. -/
 @[stacks 0AI0]
-noncomputable def schemeToFormalScheme : Scheme.{u} ⥤ FormalScheme.{u} :=
+noncomputable def schemeToFormalScheme : AlgebraicGeometry.Scheme.{u} ⥤ FormalScheme.{u} :=
   IsFormalScheme.lift schemeToLTRS isFormalScheme_schemeToLTRSObj
 
 /-- The morphism of schemes underlying a morphism of the pseudo-discretised locally
 topologically ringed spaces: the same continuous map, and the same comparison map with the
 topologies forgotten, which is local on stalks because the stalks are unchanged. -/
-noncomputable def schemeOfLTRSHom {X Y : Scheme.{u}}
+noncomputable def schemeOfLTRSHom {X Y : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj X ⟶ schemeToLTRSObj Y) : X ⟶ Y where
   toLRSHom' :=
     { toHom := forgetPseudoDiscreteHom g.toHom
@@ -284,7 +286,7 @@ noncomputable def schemeOfLTRSHom {X Y : Scheme.{u}}
 
 /-- Pseudo-discretising the morphism of schemes underlying a morphism of locally topologically
 ringed spaces returns that morphism. -/
-theorem schemeToLTRSHom_schemeOfLTRSHom {X Y : Scheme.{u}}
+theorem schemeToLTRSHom_schemeOfLTRSHom {X Y : AlgebraicGeometry.Scheme.{u}}
     (g : schemeToLTRSObj X ⟶ schemeToLTRSObj Y) :
     schemeToLTRSHom (schemeOfLTRSHom g) = g.toHom := rfl
 
@@ -306,7 +308,7 @@ instance faithful_schemeToFormalScheme : schemeToFormalScheme.{u}.Faithful where
     have h1 : schemeToLTRSHom f = schemeToLTRSHom f' :=
       congrArg (fun k : schemeToFormalScheme.obj X ⟶ schemeToFormalScheme.obj Y =>
         k.hom.toHom) h
-    refine Scheme.Hom.ext' (LocallyRingedSpace.Hom.ext' ?_)
+    refine AlgebraicGeometry.Scheme.Hom.ext' (AlgebraicGeometry.LocallyRingedSpace.Hom.ext' ?_)
     rw [← forgetPseudoDiscreteHom_schemeToLTRSHom f,
       ← forgetPseudoDiscreteHom_schemeToLTRSHom f', h1]
 
@@ -315,32 +317,33 @@ instance faithful_schemeToFormalScheme : schemeToFormalScheme.{u}.Faithful where
 /-- The formal scheme attached to a scheme is the scheme's own locally topologically ringed
 space. -/
 @[simp]
-theorem schemeToFormalScheme_obj (X : Scheme.{u}) :
+theorem schemeToFormalScheme_obj (X : AlgebraicGeometry.Scheme.{u}) :
     (schemeToFormalScheme.obj X).obj = schemeToLTRSObj X := rfl
 
 /-- The underlying space of the formal scheme attached to a scheme is the space of the
 scheme. -/
 @[simp]
-theorem schemeToLTRSObj_carrier (X : Scheme.{u}) :
+theorem schemeToLTRSObj_carrier (X : AlgebraicGeometry.Scheme.{u}) :
     (schemeToLTRSObj X).carrier = X.toPresheafedSpace.carrier := rfl
 
 /-- The underlying sheaf of topological rings of the formal scheme attached to a scheme is the
 pseudo-discretisation of `𝒪_X`; by `AlgebraicGeometry.pseudoDiscrete_obj_α` and
 `AlgebraicGeometry.pseudoDiscrete_map_val` its underlying sheaf of rings is `𝒪_X` itself. -/
 @[simp]
-theorem schemeToLTRSObj_presheaf (X : Scheme.{u}) :
+theorem schemeToLTRSObj_presheaf (X : AlgebraicGeometry.Scheme.{u}) :
     (schemeToLTRSObj X).presheaf = pseudoDiscrete X.presheaf := rfl
 
 /-- The continuous map underlying the image of a morphism of schemes is the morphism's own. -/
 @[simp]
-theorem schemeToFormalScheme_map_base {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem schemeToFormalScheme_map_base {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     (schemeToFormalScheme.map f).hom.toHom.base = f.base := rfl
 
 /-- The comparison map underlying the image of a morphism of schemes is, forgetting the
 topologies, the morphism's own. -/
 @[simp]
-theorem schemeToFormalScheme_map_c_app {X Y : Scheme.{u}} (f : X ⟶ Y)
+theorem schemeToFormalScheme_map_c_app {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (V : (Opens Y.toPresheafedSpace.carrier)ᵒᵖ) :
     ((schemeToFormalScheme.map f).hom.toHom.c.app V).val = (f.c.app V).hom := rfl
 
 end AlgebraicGeometry
+end Stacks

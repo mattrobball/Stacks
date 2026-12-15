@@ -80,13 +80,15 @@ K-injective complexes.
 * [Stacks Project, Tag 0A95](https://stacks.math.columbia.edu/tag/0A95)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J AddCommGrpCat.{u}]
 variable [HasDerivedCategory.{d} (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
@@ -129,7 +131,7 @@ theorem exists_distinguished_derivedSheafHom_of_ses
         (DerivedCategory.Q.obj M))
       δ ∈ distTriang _ := by
   obtain ⟨w, hSE⟩ := Stacks.Cohomology.InternalHom.internalHom_shortExact_first X S hS M
-  exact exists_distinguished_of_iso _ _ _ (DerivedCategory.triangleOfSES_distinguished hSE)
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ (DerivedCategory.triangleOfSES_distinguished hSE)
     (derivedSheafHomComparison X S.X₃ M) (derivedSheafHomComparison X S.X₂ M)
     (derivedSheafHomComparison X S.X₁ M)
     (derivedSheafHomComparison_naturality_id X S.g)
@@ -155,7 +157,7 @@ theorem exists_distinguished_derivedSheafHom_of_ses_obj
           (DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
   obtain ⟨δ, hδ⟩ := exists_distinguished_derivedSheafHom_of_ses X S hS (kInjectiveModel X E)
   let c := (derivedSheafHomBifunctor X).flip.mapIso (kInjectiveModelIso X E).symm
-  exact exists_distinguished_of_iso _ _ _ hδ
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ hδ
     (c.app (op (DerivedCategory.Q.obj S.X₃)))
     (c.app (op (DerivedCategory.Q.obj S.X₂)))
     (c.app (op (DerivedCategory.Q.obj S.X₁)))
@@ -206,7 +208,7 @@ theorem exists_distinguished_derivedSheafHom
       {a : A ⟶ B} {b : C ⟶ D} {u : A ⟶ C} {v : B ⟶ D} (_ : a ≫ v = u ≫ b),
       H.map v.op ≫ H.map a.op = H.map b.op ≫ H.map u.op := fun h => by
     rw [← H.map_comp, ← H.map_comp, ← op_comp, ← op_comp, h]
-  refine exists_distinguished_of_iso _ _ _ hδ
+  refine CategoryTheory.Pretriangulated.exists_distinguished_of_iso _ _ _ hδ
     (H.mapIso i₃.symm.op) (H.mapIso i₂.symm.op) (H.mapIso i₁.symm.op) ?_ ?_
   · exact (key e'.inv.comm₂).symm
   · exact (key e'.inv.comm₁).symm
@@ -214,3 +216,4 @@ theorem exists_distinguished_derivedSheafHom
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

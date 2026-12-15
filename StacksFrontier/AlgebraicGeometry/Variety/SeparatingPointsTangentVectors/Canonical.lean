@@ -92,9 +92,10 @@ clause carry no side condition at all.
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Ample (IsInvertibleModule)
 open Stacks.ProjectiveFromSections
 open Stacks.AmpleProjectiveImmersion (twistingSheafAtUniverse projectiveSpaceTwistingSheaf)
@@ -103,6 +104,7 @@ open Stacks.TwistPullbackPinned (coordGlobalSection pullbackCoordSection)
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Generation from nonvanishing at the closed points -/
 
@@ -111,11 +113,11 @@ closed point generates the stalks.** The points at which every member vanishes f
 meeting no closed point, and the closed points are dense in every closed subset of a scheme
 locally of finite type over a field. -/
 theorem generatesStalks_of_forall_isClosed_exists_mem_nonvanishingLocus {k : Type u} [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (L : X.Modules)
     [IsInvertibleModule X L] {ι : Type u} (t : ι → Γ(L, ⊤))
     (h : ∀ x : X, IsClosed ({x} : Set X) → ∃ i, x ∈ Stacks.Ample.nonvanishingLocus L (t i)) :
     GeneratesStalks t := by
-  let : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
+  let : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace p
   refine generatesStalks_of_forall_exists_mem_nonvanishingLocus L t fun z => ?_
   by_contra hz
   push Not at hz
@@ -138,8 +140,8 @@ theorem generatesStalks_of_forall_isClosed_exists_mem_nonvanishingLocus {k : Typ
 /-- **A section nonvanishing at a point forces a member of any family spanning it to be
 nonvanishing there.** The sections whose germ at the point lies in `𝔪ₓ · ℒₓ` form a
 `k`-submodule, the germ map being semilinear and the base field acting through `Γ(X, 𝒪_X)`. -/
-theorem exists_mem_nonvanishingLocus_of_mem_span {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] {ι : Type*}
+theorem exists_mem_nonvanishingLocus_of_mem_span {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] {ι : Type*}
     (t : ι → Γ(L, ⊤)) {z : X} {σ : Γ(L, ⊤)}
     (hz : z ∈ Stacks.Ample.nonvanishingLocus L σ) :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
@@ -168,8 +170,8 @@ theorem exists_mem_nonvanishingLocus_of_mem_span {k : Type u} [Field k] {X : Sch
 
 /-- **A finite family whose span contains a generating system generates.** At every point a
 member of the generating system is nonvanishing, hence so is a member of the family. -/
-theorem generatesStalks_fin_of_mem_span {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] {m : ℕ}
+theorem generatesStalks_fin_of_mem_span {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (L : X.Modules) [IsInvertibleModule X L] {m : ℕ}
     (t : Fin m → Γ(L, ⊤)) {ι : Type u} (ψ : ι → Γ(L, ⊤)) (hgen : GeneratesStalks ψ) :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
     (∀ i, ψ i ∈ Submodule.span k (Set.range t)) → GeneratesStalks t := by
@@ -196,7 +198,7 @@ theorem mem_span_range_coe_basis {R M : Type*} [Semiring R] [AddCommMonoid M] [M
 a second closed point is available: the ordered pair `(y, x)` gives a member of the family
 vanishing at `y` and not at `x`, and a section not vanishing at a point is nonvanishing
 there. -/
-theorem exists_mem_nonvanishingLocus_of_separatesClosedPoints {X : Scheme.{u}} {L : X.Modules}
+theorem exists_mem_nonvanishingLocus_of_separatesClosedPoints {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
     {ι : Type u} {ψ : ι → Γ(L, ⊤)} (hpoints : SeparatesClosedPoints ψ) (x y : X)
     (hx : IsClosed ({x} : Set X)) (hy : IsClosed ({y} : Set X)) (hyx : y ≠ x) :
     ∃ i, x ∈ Stacks.Ample.nonvanishingLocus L (ψ i) := by
@@ -208,8 +210,8 @@ point of which is its only one.
 
 The side condition cannot be dropped: see the section "The one-closed-point gap in the source" of
 this module. It is vacuous on the empty scheme. -/
-theorem generatesStalks_of_separatesClosedPoints {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (L : X.Modules) [IsInvertibleModule X L]
+theorem generatesStalks_of_separatesClosedPoints {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (L : X.Modules) [IsInvertibleModule X L]
     {ι : Type u} {ψ : ι → Γ(L, ⊤)} (hpoints : SeparatesClosedPoints ψ)
     (hX : ∀ x : X, IsClosed ({x} : Set X) → ∃ y : X, IsClosed ({y} : Set X) ∧ y ≠ x) :
     GeneratesStalks ψ :=
@@ -222,13 +224,13 @@ points holding. With a second closed point beside `x` this is condition (1); and
 none, `X` is a single point and an invertible module there has a nonvanishing global section
 outright. -/
 theorem exists_mem_nonvanishingLocus_of_isClosed_of_separatesClosedPoints {k : Type u} [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (L : X.Modules)
     [IsInvertibleModule X L] {ι : Type u} {ψ : ι → Γ(L, ⊤)}
     (hpoints : SeparatesClosedPoints ψ) (x : X) (hx : IsClosed ({x} : Set X)) :
     ∃ s : Γ(L, ⊤), x ∈ Stacks.Ample.nonvanishingLocus L s := by
   by_cases hsub : Subsingleton X
   · exact exists_mem_nonvanishingLocus_of_subsingleton L x
-  · let : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
+  · let : JacobsonSpace X := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace p
     obtain ⟨y, hy, hyx⟩ := exists_isClosed_singleton_ne hsub x hx
     obtain ⟨i, hi⟩ := exists_mem_nonvanishingLocus_of_separatesClosedPoints hpoints x y hx hy hyx
     exact ⟨ψ i, hi⟩
@@ -237,8 +239,8 @@ theorem exists_mem_nonvanishingLocus_of_isClosed_of_separatesClosedPoints {k : T
 `AlgebraicGeometry.generatesStalks_of_separatesClosedPoints` this needs no hypothesis on `X`: in
 the one-point case the nonvanishing section is supplied by invertibility rather than by
 condition (1). -/
-theorem generatesStalks_id_of_separatesClosedPoints {k : Type u} [Field k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType p] (L : X.Modules) [IsInvertibleModule X L]
+theorem generatesStalks_id_of_separatesClosedPoints {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType p] (L : X.Modules) [IsInvertibleModule X L]
     {ι : Type u} {ψ : ι → Γ(L, ⊤)} (hpoints : SeparatesClosedPoints ψ) :
     GeneratesStalks (id : Γ(L, ⊤) → Γ(L, ⊤)) :=
   generatesStalks_of_forall_isClosed_exists_mem_nonvanishingLocus p L id fun x hx =>
@@ -248,7 +250,7 @@ theorem generatesStalks_id_of_separatesClosedPoints {k : Type u} [Field k] {X : 
 
 /-- Separation of closed points by a family is inherited by any family whose range contains
 its own. -/
-theorem SeparatesClosedPoints.mono {X : Scheme.{u}} {L : X.Modules} {ι ι' : Type u}
+theorem SeparatesClosedPoints.mono {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} {ι ι' : Type u}
     {ψ : ι → Γ(L, ⊤)} {ψ' : ι' → Γ(L, ⊤)} (h : SeparatesClosedPoints ψ)
     (hr : ∀ i, ∃ i', ψ' i' = ψ i) : SeparatesClosedPoints ψ' := fun x y hx hy hxy => by
   obtain ⟨i, h₁, h₂⟩ := h x y hx hy hxy
@@ -257,7 +259,7 @@ theorem SeparatesClosedPoints.mono {X : Scheme.{u}} {L : X.Modules} {ι ι' : Ty
 
 /-- Separation of tangent vectors by a family is inherited by any family whose range contains
 its own. -/
-theorem SeparatesTangentVectors.mono {X S : Scheme.{u}} {L : X.Modules} (p : X ⟶ S)
+theorem SeparatesTangentVectors.mono {X S : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} (p : X ⟶ S)
     {ι ι' : Type u} {ψ : ι → Γ(L, ⊤)} {ψ' : ι' → Γ(L, ⊤)} (h : SeparatesTangentVectors p ψ)
     (hr : ∀ i, ∃ i', ψ' i' = ψ i) : SeparatesTangentVectors p ψ' := fun x hx θ hθ => by
   obtain ⟨i, h₁, h₂⟩ := h x hx θ hθ
@@ -270,7 +272,7 @@ theorem SeparatesTangentVectors.mono {X S : Scheme.{u}} {L : X.Modules} (p : X �
 `H⁰(X, ℒ)`.** The space is finite-dimensional by [Stacks, Tag 02O6], and a spanning family
 generates as soon as the complete system does. -/
 theorem exists_fin_basis_generatesStalks_of_generatesStalks_id {k : Type u} [Field k]
-    {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsProper p] (L : X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (L : X.Modules)
     [IsInvertibleModule X L] (hgen : GeneratesStalks (id : Γ(L, ⊤) → Γ(L, ⊤))) :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
     ∃ (n : ℕ) (t : Fin (n + 1) → Γ(L, ⊤)),
@@ -291,9 +293,9 @@ theorem exists_fin_basis_generatesStalks_of_generatesStalks_id {k : Type u} [Fie
 /-- **Every member of the span of the realized family is itself realized.** Pulling back along
 `φ` and transporting along `θ` is additive and carries the action of `k` upstairs to its action
 downstairs, so its image is a `k`-submodule. -/
-theorem exists_eq_pullbackSectionTop_of_mem_span {k : Type u} [Field k] {X P : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) (q : P ⟶ Spec (.of k)) (φ : X ⟶ P) (hφ : φ ≫ q = p)
-    (M : P.Modules) {L : X.Modules} (θ : (Scheme.Modules.pullback φ).obj M ≅ L)
+theorem exists_eq_pullbackSectionTop_of_mem_span {k : Type u} [Field k] {X P : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) (q : P ⟶ AlgebraicGeometry.Spec (.of k)) (φ : X ⟶ P) (hφ : φ ≫ q = p)
+    (M : P.Modules) {L : X.Modules} (θ : (AlgebraicGeometry.Scheme.Modules.pullback φ).obj M ≅ L)
     {ι : Type*} (T : ι → Γ(M, ⊤)) (t : ι → Γ(L, ⊤))
     (hpin : ∀ i, θ.hom.app ⊤ (pullbackSectionTop φ M (T i)) = t i) :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
@@ -306,7 +308,7 @@ theorem exists_eq_pullbackSectionTop_of_mem_span {k : Type u} [Field k] {X P : S
         c • θ.hom.app ⊤ (pullbackSectionTop φ M u) := by
     intro c u
     rw [show (c • u : Γ(M, ⊤)) = baseRingMap q c • u from rfl, pullbackSectionTop_smul,
-      Scheme.Modules.Hom.app_smul, baseRingMap_comp p q φ hφ]
+      AlgebraicGeometry.Scheme.Modules.Hom.app_smul, baseRingMap_comp p q φ hφ]
     rfl
   intro σ hσ
   induction hσ using Submodule.span_induction with
@@ -328,10 +330,10 @@ theorem exists_eq_pullbackSectionTop_of_mem_span {k : Type u} [Field k] {X P : S
 `φ_{(ℒ, (s₀, …, sₙ))} : X ⟶ ℙⁿ_ℤ`.** The glued morphism of a generating family restricts on each
 nonvanishing open to the morphism of the ratio family, which is exactly the pinning the
 comparison asks for. -/
-theorem exists_iso_twistingSheafAtUniverse_toProjectiveSpaceAtUniverse {X : Scheme.{u}} {n : ℕ}
+theorem exists_iso_twistingSheafAtUniverse_toProjectiveSpaceAtUniverse {X : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     {L : X.Modules} [IsInvertibleModule X L] (s : Fin (n + 1) → Γ(L, ⊤))
     (hs : GeneratesStalks s) :
-    ∃ α : (Scheme.Modules.pullback (toProjectiveSpaceAtUniverse s hs)).obj
+    ∃ α : (AlgebraicGeometry.Scheme.Modules.pullback (toProjectiveSpaceAtUniverse s hs)).obj
         (twistingSheafAtUniverse.{u} n) ⟶ L,
       IsIso α ∧ ∀ i, α.app ⊤ (pullbackCoordSection (toProjectiveSpaceAtUniverse s hs) i) = s i :=
   Stacks.TwistPullbackPinned.exists_iso_pullback_twistingSheafAtUniverse s
@@ -344,10 +346,10 @@ pullback of the `i`-th homogeneous coordinate to `sᵢ`.
 The comparison of the previous statement is taken along the morphism to the integral model
 underlying `φ`; the canonical isomorphism `φ^* q^* ≅ (φ ≫ q)^*` of pullback functors moves it to
 a pullback along `φ` of the hyperplane sheaf of `ℙⁿ_S` itself. -/
-theorem exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver {X S : Scheme.{u}} {n : ℕ}
+theorem exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver {X S : AlgebraicGeometry.Scheme.{u}} {n : ℕ}
     {L : X.Modules} [IsInvertibleModule X L] (s : Fin (n + 1) → Γ(L, ⊤))
     (hs : GeneratesStalks s) (f : X ⟶ S) :
-    ∃ θ : (Scheme.Modules.pullback (toProjectiveSpaceOver s hs f)).obj
+    ∃ θ : (AlgebraicGeometry.Scheme.Modules.pullback (toProjectiveSpaceOver s hs f)).obj
         (projectiveSpaceTwistingSheaf n S) ≅ L,
       ∀ i, θ.hom.app ⊤ (pullbackSectionTop (toProjectiveSpaceOver s hs f)
           (projectiveSpaceTwistingSheaf n S)
@@ -358,19 +360,19 @@ theorem exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver {X S : Sch
   set φ := toProjectiveSpaceOver s hs f with hφdef
   set q := projectiveSpaceOver.toIntegralAtUniverse n S with hqdef
   have hsnd : φ ≫ q = toProjectiveSpaceAtUniverse s hs := toProjectiveSpaceOver_snd s hs f
-  refine ⟨(Scheme.Modules.pullbackComp φ q).app (twistingSheafAtUniverse.{u} n) ≪≫
-      (Scheme.Modules.pullbackCongr hsnd).app (twistingSheafAtUniverse.{u} n) ≪≫ asIso α,
+  refine ⟨(AlgebraicGeometry.Scheme.Modules.pullbackComp φ q).app (twistingSheafAtUniverse.{u} n) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsnd).app (twistingSheafAtUniverse.{u} n) ≪≫ asIso α,
     fun i => ?_⟩
-  have hcomp : ((Scheme.Modules.pullbackComp φ q).app
+  have hcomp : ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ q).app
         (twistingSheafAtUniverse.{u} n)).hom.val.app (op ⊤)
-      (pullbackSectionTop φ ((Scheme.Modules.pullback q).obj (twistingSheafAtUniverse.{u} n))
+      (pullbackSectionTop φ ((AlgebraicGeometry.Scheme.Modules.pullback q).obj (twistingSheafAtUniverse.{u} n))
         (pullbackSectionTop q (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n i))) =
       pullbackSectionTop (φ ≫ q) (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n i) := by
     rw [← pullbackSectionTop_comp φ q (twistingSheafAtUniverse.{u} n)
       (coordGlobalSection.{u} n i)]
     exact Scheme.Modules.hom_app_inv_app
-      ((Scheme.Modules.pullbackComp φ q).app (twistingSheafAtUniverse.{u} n)) (op ⊤) _
-  have hcongr : ((Scheme.Modules.pullbackCongr hsnd).hom.app
+      ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ q).app (twistingSheafAtUniverse.{u} n)) (op ⊤) _
+  have hcongr : ((AlgebraicGeometry.Scheme.Modules.pullbackCongr hsnd).hom.app
         (twistingSheafAtUniverse.{u} n)).val.app (op ⊤)
       (pullbackSectionTop (φ ≫ q) (twistingSheafAtUniverse.{u} n)
         (coordGlobalSection.{u} n i)) =
@@ -381,14 +383,14 @@ theorem exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver {X S : Sch
       (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n i)) = s i := by
     rw [← pullbackCoordSection_eq (toProjectiveSpaceAtUniverse s hs) i]
     exact hα i
-  calc ((Scheme.Modules.pullbackComp φ q).app (twistingSheafAtUniverse.{u} n) ≪≫
-        (Scheme.Modules.pullbackCongr hsnd).app (twistingSheafAtUniverse.{u} n) ≪≫
+  calc ((AlgebraicGeometry.Scheme.Modules.pullbackComp φ q).app (twistingSheafAtUniverse.{u} n) ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullbackCongr hsnd).app (twistingSheafAtUniverse.{u} n) ≪≫
           asIso α).hom.app ⊤
         (pullbackSectionTop φ (projectiveSpaceTwistingSheaf n S)
           (pullbackSectionTop q (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n i)))
-      = α.app ⊤ (((Scheme.Modules.pullbackCongr hsnd).hom.app
+      = α.app ⊤ (((AlgebraicGeometry.Scheme.Modules.pullbackCongr hsnd).hom.app
             (twistingSheafAtUniverse.{u} n)).val.app (op ⊤)
-          (((Scheme.Modules.pullbackComp φ q).app
+          (((AlgebraicGeometry.Scheme.Modules.pullbackComp φ q).app
               (twistingSheafAtUniverse.{u} n)).hom.val.app (op ⊤)
             (pullbackSectionTop φ (projectiveSpaceTwistingSheaf n S)
               (pullbackSectionTop q (twistingSheafAtUniverse.{u} n)
@@ -397,7 +399,7 @@ theorem exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver {X S : Sch
 
 /-! ### Tag 0E8S -/
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+variable {k : Type u} [Field k] [IsAlgClosed k] {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The canonical morphism of a generating family is a closed immersion**, the system it
 realizes separating the closed points and the tangent vectors of `X` over `k`.
@@ -405,27 +407,27 @@ realizes separating the closed points and the tangent vectors of `X` over `k`.
 The family is not asked to separate anything by itself: what separates is the system `ψ` its
 images span, and the spanning is what makes every member of `ψ` a pullback along the morphism,
 which is what the criterion of [Stacks, Tag 0E8S] consumes. -/
-theorem isClosedImmersion_toProjectiveSpaceOver_of_separates (p : X ⟶ Spec (.of k)) [IsProper p]
+theorem isClosedImmersion_toProjectiveSpaceOver_of_separates (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p]
     {L : X.Modules} [IsInvertibleModule X L] {n : ℕ} (s : Fin (n + 1) → Γ(L, ⊤))
     (hs : GeneratesStalks s) {ι : Type u} {ψ : ι → Γ(L, ⊤)}
     (hspan : letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
       ∀ i, ψ i ∈ Submodule.span k (Set.range s))
     (hpoints : SeparatesClosedPoints ψ) (htangent : SeparatesTangentVectors p ψ) :
-    IsClosedImmersion (toProjectiveSpaceOver s hs p) := by
+    AlgebraicGeometry.IsClosedImmersion (toProjectiveSpaceOver s hs p) := by
   classical
   let : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
   obtain ⟨θ, hθ⟩ := exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver s hs p
-  have : IsProper (Stacks.Tag01VT.projectiveSpaceHom n (Spec (.of k))) :=
-    projectiveSpaceOver_isProper n (Spec (.of k))
+  have : AlgebraicGeometry.IsProper (Stacks.Tag01VT.projectiveSpaceHom n (AlgebraicGeometry.Spec (.of k))) :=
+    projectiveSpaceOver_isProper n (AlgebraicGeometry.Spec (.of k))
   have hover : toProjectiveSpaceOver s hs p ≫ Stacks.Tag01VT.projectiveSpaceHom n
-      (Spec (.of k)) = p := toProjectiveSpaceOver_fst s hs p
+      (AlgebraicGeometry.Spec (.of k)) = p := toProjectiveSpaceOver_fst s hs p
   choose U hU using fun i : ι => exists_eq_pullbackSectionTop_of_mem_span p
-    (Stacks.Tag01VT.projectiveSpaceHom n (Spec (.of k))) (toProjectiveSpaceOver s hs p) hover
-    (projectiveSpaceTwistingSheaf n (Spec (.of k))) θ
-    (fun j => pullbackSectionTop (projectiveSpaceOver.toIntegralAtUniverse n (Spec (.of k)))
+    (Stacks.Tag01VT.projectiveSpaceHom n (AlgebraicGeometry.Spec (.of k))) (toProjectiveSpaceOver s hs p) hover
+    (projectiveSpaceTwistingSheaf n (AlgebraicGeometry.Spec (.of k))) θ
+    (fun j => pullbackSectionTop (projectiveSpaceOver.toIntegralAtUniverse n (AlgebraicGeometry.Spec (.of k)))
       (twistingSheafAtUniverse.{u} n) (coordGlobalSection.{u} n j)) s hθ (ψ i) (hspan i)
   exact isClosedImmersion_of_separatesClosedPoints_of_separatesTangentVectors
-    (toProjectiveSpaceOver s hs p) p (Stacks.Tag01VT.projectiveSpaceHom n (Spec (.of k)))
+    (toProjectiveSpaceOver s hs p) p (Stacks.Tag01VT.projectiveSpaceHom n (AlgebraicGeometry.Spec (.of k)))
     hover θ (t := U) (ψ := ψ) hU hpoints htangent
 
 /-- **[Stacks, Tag 0E8S](https://stacks.math.columbia.edu/tag/0E8S).** Let `k` be an
@@ -452,7 +454,7 @@ module documentation: on a scheme with exactly one closed point condition (1) is
 `V` can generate nothing. -/
 @[stacks 0E8S]
 theorem isRelativelyVeryAmple_and_isClosedImmersion_toProjectiveSpaceOfModule_of_separates
-    (p : X ⟶ Spec (.of k)) [IsProper p] (L : X.Modules) [IsInvertibleModule X L] :
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper p] (L : X.Modules) [IsInvertibleModule X L] :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
     ∀ V : Submodule k Γ(L, ⊤),
       SeparatesClosedPoints (fun v : V => (v : Γ(L, ⊤))) →
@@ -463,7 +465,7 @@ theorem isRelativelyVeryAmple_and_isClosedImmersion_toProjectiveSpaceOfModule_of
         GeneratesStalks (fun v : V => (v : Γ(L, ⊤)))) ∧
       ∀ (n : ℕ) (b : Module.Basis (Fin (n + 1)) k V)
         (hb : GeneratesStalks fun i => ((b i : V) : Γ(L, ⊤))),
-        IsClosedImmersion (toProjectiveSpaceOfModule b (fun i => ((b i : V) : Γ(L, ⊤))) hb p) := by
+        AlgebraicGeometry.IsClosedImmersion (toProjectiveSpaceOfModule b (fun i => ((b i : V) : Γ(L, ⊤))) hb p) := by
   let : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
   intro V hpoints htangent
   have : Module.Finite k Γ(L, ⊤) := moduleFinite_sections_of_isProper p L
@@ -477,11 +479,11 @@ theorem isRelativelyVeryAmple_and_isClosedImmersion_toProjectiveSpaceOfModule_of
   · obtain ⟨m, t, hgen, hspan⟩ :=
       exists_fin_basis_generatesStalks_of_generatesStalks_id p L hgenid
     obtain ⟨θ, hθ⟩ := exists_iso_projectiveSpaceTwistingSheaf_toProjectiveSpaceOver t hgen p
-    have : IsClosedImmersion (toProjectiveSpaceOver t hgen p) :=
+    have : AlgebraicGeometry.IsClosedImmersion (toProjectiveSpaceOver t hgen p) :=
       isClosedImmersion_toProjectiveSpaceOver_of_separates p t hgen
         (ψ := (id : Γ(L, ⊤) → Γ(L, ⊤))) hspan hpointsId htangentId
     exact Stacks.AmpleRelativeFiniteType.isRelativelyVeryAmple_of_hasImmersionTwistOver
-      (fun m => Stacks.SymGraded.hasFreeBundleTwistOne (Spec (.of k)) m) p L
+      (fun m => Stacks.SymGraded.hasFreeBundleTwistOne (AlgebraicGeometry.Spec (.of k)) m) p L
       ⟨m, toProjectiveSpaceOver t hgen p, inferInstance,
         toProjectiveSpaceOver_fst t hgen p, ⟨θ.symm⟩⟩
   · exact fun hX => generatesStalks_of_separatesClosedPoints p L hpoints hX
@@ -489,7 +491,7 @@ theorem isRelativelyVeryAmple_and_isClosedImmersion_toProjectiveSpaceOfModule_of
     have hVspan : ∀ v : V, (v : Γ(L, ⊤)) ∈
         Submodule.span k (Set.range fun i => ((b i : V) : Γ(L, ⊤))) :=
       mem_span_range_coe_basis V b
-    have : IsClosedImmersion
+    have : AlgebraicGeometry.IsClosedImmersion
         (toProjectiveSpaceOver (fun i => ((b i : V) : Γ(L, ⊤))) hb p) :=
       isClosedImmersion_toProjectiveSpaceOver_of_separates p _ hb
         (ψ := fun v : V => (v : Γ(L, ⊤))) hVspan hpoints htangent
@@ -505,15 +507,15 @@ This is the previous theorem with its third clause fed into its fourth, so that 
 closed-immersion assertion is about the canonical morphism itself rather than about the
 morphisms of those bases whose images happen to generate. The side condition is the one the
 source's proof needs and does not state; see the module documentation. -/
-theorem isClosedImmersion_toProjectiveSpaceOfModule_of_separates (p : X ⟶ Spec (.of k))
-    [IsProper p] (L : X.Modules) [IsInvertibleModule X L] :
+theorem isClosedImmersion_toProjectiveSpaceOfModule_of_separates (p : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsProper p] (L : X.Modules) [IsInvertibleModule X L] :
     letI : Module k Γ(L, ⊤) := Module.compHom _ (baseRingMap p)
     ∀ (V : Submodule k Γ(L, ⊤))
       (hpoints : SeparatesClosedPoints (fun v : V => (v : Γ(L, ⊤)))),
       SeparatesTangentVectors p (fun v : V => (v : Γ(L, ⊤))) →
       ∀ (hX : ∀ x : X, IsClosed ({x} : Set X) → ∃ y : X, IsClosed ({y} : Set X) ∧ y ≠ x)
       (n : ℕ) (b : Module.Basis (Fin (n + 1)) k V),
-      IsClosedImmersion (toProjectiveSpaceOfModule b (fun i => ((b i : V) : Γ(L, ⊤)))
+      AlgebraicGeometry.IsClosedImmersion (toProjectiveSpaceOfModule b (fun i => ((b i : V) : Γ(L, ⊤)))
         (generatesStalks_fin_of_mem_span p L (fun i => ((b i : V) : Γ(L, ⊤)))
           (fun v : V => (v : Γ(L, ⊤)))
           (generatesStalks_of_separatesClosedPoints p L hpoints hX)
@@ -526,3 +528,4 @@ theorem isClosedImmersion_toProjectiveSpaceOfModule_of_separates (p : X ⟶ Spec
 end AlgebraicGeometry
 
 end
+end Stacks

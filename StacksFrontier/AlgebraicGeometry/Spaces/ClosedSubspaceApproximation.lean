@@ -62,15 +62,17 @@ used in the step; the final statement is translated back to
 * [Stacks Project, Tag 0860](https://stacks.math.columbia.edu/tag/0860)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Closed subschemes of a chart, read as subfunctors -/
 
@@ -85,7 +87,7 @@ abbrev idealPoints {U : BigFppfOver B S hS}
 variable {B S hS}
 
 /-- The arrow of the subobject of a closed subscheme is a closed immersion. -/
-theorem isClosedImmersion_arrow_mk_subschemeι {X : Scheme.{u}} (J : X.IdealSheafData) :
+theorem isClosedImmersion_arrow_mk_subschemeι {X : AlgebraicGeometry.Scheme.{u}} (J : X.IdealSheafData) :
     _root_.AlgebraicGeometry.IsClosedImmersion (Subobject.mk J.subschemeι).arrow := by
   rw [← Subobject.underlyingIso_hom_comp_eq_mk]
   infer_instance
@@ -98,7 +100,7 @@ theorem idealPoints_le_iff {U : BigFppfOver B S hS}
   swap
   · rw [mem_subschemePoints_iff] at hx ⊢
     exact Subobject.factors_of_le _ (Subobject.mk_le_mk_of_comm
-      (Scheme.IdealSheafData.inclusion h) (Scheme.IdealSheafData.inclusion_subschemeι h)) hx
+      (AlgebraicGeometry.Scheme.IdealSheafData.inclusion h) (AlgebraicGeometry.Scheme.IdealSheafData.inclusion_subschemeι h)) hx
   have hZ : _root_.AlgebraicGeometry.IsImmersion (Subobject.mk J.subschemeι).arrow :=
     have := isClosedImmersion_arrow_mk_subschemeι J
     inferInstance
@@ -109,8 +111,8 @@ theorem idealPoints_le_iff {U : BigFppfOver B S hS}
       (mem_subschemePoints_iff B S hS _).2 (Subobject.factors_self _)
     exact (mem_subschemePoints_iff B S hS _).1 (h _ h₁)
   calc I = I.subschemeι.ker := I.ker_subschemeι.symm
-    _ ≤ (Subobject.ofMkLEMk _ _ hle ≫ I.subschemeι).ker := Scheme.Hom.le_ker_comp _ _
-    _ = J := by rw [Subobject.ofMkLEMk_comp, Scheme.IdealSheafData.ker_subschemeι]
+    _ ≤ (Subobject.ofMkLEMk _ _ hle ≫ I.subschemeι).ker := AlgebraicGeometry.Scheme.Hom.le_ker_comp _ _
+    _ = J := by rw [Subobject.ofMkLEMk_comp, AlgebraicGeometry.Scheme.IdealSheafData.ker_subschemeι]
 
 /-- The functor of points of an inverse image is the preimage of the functor of points. -/
 theorem idealPoints_comap {U V : BigFppfOver B S hS} (r : V ⟶ U)
@@ -198,8 +200,8 @@ private theorem exists_approx_of_isAffineSpace_aux {Y : (BigFppfOver B S hS)ᵒ�
     {U : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)]
     (p : yoneda.obj U ⟶ Y)
     (hp : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p)
-    (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : J₀.IsFiniteType)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p)
+    (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J₀))
     (hCp : C.preimage p ≤ idealPoints B S hS J₀)
     (hT₀p : ∀ (i : ι) (W : BigFppfOver B S hS) (k : W ⟶ U) (ω : (Ω i).toFunctor.obj (op W)),
       (Ω i).ι.app (op W) ω = p.app (op W) k → ω ∈ (T₀ i).obj (op W) →
@@ -209,15 +211,15 @@ private theorem exists_approx_of_isAffineSpace_aux {Y : (BigFppfOver B S hS)ᵒ�
   classical
   obtain ⟨Y₀, hY₀, ⟨e⟩⟩ := hYa
   let F := BigFppfOver.toScheme B S hS
-  have : IsAffine (F.obj Y₀) := hY₀
+  have : AlgebraicGeometry.IsAffine (F.obj Y₀) := hY₀
   let φ : yoneda.obj Y₀ ⟶ Y := e.inv
   have hRIe : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) F).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) F).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   have hRIs : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Surjective.{u} :
-      MorphismProperty Scheme.{u}) F).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) F).RespectsIso := MorphismProperty.RespectsIso.inverseImage _ _
   have isoE : ∀ {G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : G ⟶ H) [IsIso g],
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u}) F).presheaf g := fun g _ =>
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) F).presheaf g := fun g _ =>
     presheaf_of_isIso B S hS hRIe
       (fun V => by
         change _root_.AlgebraicGeometry.Etale (F.map (𝟙 V))
@@ -225,7 +227,7 @@ private theorem exists_approx_of_isAffineSpace_aux {Y : (BigFppfOver B S hS)ᵒ�
         infer_instance) g
   have isoS : ∀ {G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : G ⟶ H) [IsIso g],
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Surjective.{u} :
-        MorphismProperty Scheme.{u}) F).presheaf g := fun g _ =>
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) F).presheaf g := fun g _ =>
     presheaf_of_isIso B S hS hRIs
       (fun V => by
         change _root_.AlgebraicGeometry.Surjective (F.map (𝟙 V))
@@ -251,7 +253,7 @@ private theorem exists_approx_of_isAffineSpace_aux {Y : (BigFppfOver B S hS)ᵒ�
   let I : ∀ i, (F.obj (V₁ i)).IdealSheafData := fun i => (F.map ((hT₀ i).2.rep.snd (b i))).ker
   have hI : ∀ i, idealPoints B S hS (I i) = (T₀ i).preimage (b i) := fun i =>
     idealPoints_ker_rep_snd (hT₀ i).2 (b i)
-  have hIft : ∀ i, (I i).IsFiniteType := fun i =>
+  have hIft : ∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i)) := fun i =>
     (isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart B S hS
       (Z := ⟨(T₀ i).toFunctor, (hT₀ i).1⟩) (X := ⟨(Ω i).toFunctor, (hΩ i).1⟩)
       (ObjectProperty.homMk (T₀ i).ι) (hT₀ i).2 (isoE (b i)) (isoS (b i))).1 (hT₀f i)
@@ -298,18 +300,18 @@ private theorem exists_approx_of_isAffineSpace_aux {Y : (BigFppfOver B S hS)ᵒ�
       rw [h1, ← h2]
       change φ.app W ((k ≫ s') ≫ s₀ i) = φ.app W ((k ≫ r) ≫ q')
       rw [Category.assoc, hw, Category.assoc]
-    have hback : ∀ M : (pullback q (A i)).IdealSheafData,
+    have hback : ∀ M : (Limits.pullback q (A i)).IdealSheafData,
         (M.comap sqS'.isoPullback.hom).comap sqS'.isoPullback.inv = M := fun M => by
-      rw [← Scheme.IdealSheafData.comap_comp, sqS'.isoPullback.inv_hom_id,
-        Scheme.IdealSheafData.comap_id]
+      rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, sqS'.isoPullback.inv_hom_id,
+        AlgebraicGeometry.Scheme.IdealSheafData.comap_id]
     have key' : (J₀.comap (pullback.fst q (A i))).comap sqS'.isoPullback.hom ≤
         ((I i).comap (pullback.snd q (A i))).comap sqS'.isoPullback.hom := by
-      rwa [← Scheme.IdealSheafData.comap_comp, ← Scheme.IdealSheafData.comap_comp,
+      rwa [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp, ← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp,
         sqS'.isoPullback_hom_fst, sqS'.isoPullback_hom_snd]
     have h3 : ((J₀.comap (pullback.fst q (A i))).comap sqS'.isoPullback.hom).comap
         sqS'.isoPullback.inv ≤ (((I i).comap (pullback.snd q (A i))).comap
           sqS'.isoPullback.hom).comap sqS'.isoPullback.inv :=
-      Scheme.IdealSheafData.comap_mono sqS'.isoPullback.inv key'
+      AlgebraicGeometry.Scheme.IdealSheafData.comap_mono sqS'.isoPullback.inv key'
     rwa [hback, hback] at h3
   obtain ⟨J, hJft, hJK, hJA, hJq⟩ :=
     Stacks.FiniteTypeIdealSheaf.exists_isFiniteType_le_comap_eq_of_flat K A I hIft
@@ -363,8 +365,8 @@ theorem exists_closedSubspace_approx_of_isAffineSpace {Y : (BigFppfOver B S hS)�
     {U : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)]
     (p : yoneda.obj U ⟶ Y)
     (hp : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p)
-    (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : J₀.IsFiniteType)
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p)
+    (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J₀))
     (hCp : C.preimage p ≤ idealPoints B S hS J₀)
     (hT₀p : ∀ (W : BigFppfOver B S hS) (k : W ⟶ U) (ω : Ω.toFunctor.obj (op W)),
       Ω.ι.app (op W) ω = p.app (op W) k → ω ∈ T₀.obj (op W) →
@@ -390,8 +392,8 @@ def HasFinitePresentationApproximation (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     ∀ (U : BigFppfOver B S hS) [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)]
       (p : yoneda.obj U ⟶ Y),
       (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-        MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p →
-      ∀ J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData, J₀.IsFiniteType →
+        MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p →
+      ∀ J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J₀) →
         C.preimage p ≤ idealPoints B S hS J₀ →
         ∃ T : Subfunctor Y, IsClosedSubspace B S hS T ∧ IsFinitePresentation B S hS T.ι ∧
           C ≤ T ∧ T.preimage p ≤ idealPoints B S hS J₀
@@ -409,7 +411,7 @@ theorem hasFinitePresentationApproximation_of_isAffineSpace {Y : (BigFppfOver B 
 
 /-- A scheme of the site sitting in a cartesian square over a quasi-separated algebraic space,
 opposite a quasi-compact space and over a quasi-compact space, is quasi-compact. -/
-private theorem compactSpace_of_isPullback_aux (hZ : B.Contains (⊤_ Scheme.{u}))
+private theorem compactSpace_of_isPullback_aux (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W Ω G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W) (hΩqc : IsQuasiCompactSpace B S hS Ω)
     (ι : Ω ⟶ W) (hG : IsAlgebraicSpace B S hS G) (hGqc : IsQuasiCompactSpace B S hS G)
@@ -428,7 +430,7 @@ over `U₀`; on the affine `V` it is approximated by
 preimage of `U₀` by the approximation already found and with the chart pulled back to `V`; and
 the two are glued by `AlgebraicGeometry.Space.squareGlue`. -/
 theorem hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare
-    (hZ : B.Contains (⊤_ Scheme.{u}))
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {W V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hW : IsAlgebraicSpace B S hS W)
     (hWqs : IsAbsolutelyQuasiSeparated B S hS hZ W) {U₀ : Subfunctor W} {f : V ⟶ W}
     (h : IsElementaryDistinguishedSquare B S hS hW U₀ f)
@@ -450,7 +452,7 @@ theorem hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj U₁) :=
     compactSpace_of_isPullback_aux hZ hW hWqs hU₀qc U₀.ι hUa hUqc p p₀ (yoneda.map i₀) sq
   have hp₀ : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p₀ :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf p₀ :=
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback sq.flip hp
   have hC₀ := isClosedSubspace_preimage B S hS U₀.ι C hW hU₀.1 hC
   have hC₀p : (C.preimage U₀.ι).preimage p₀ ≤
@@ -495,16 +497,16 @@ theorem hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare
   have hpVf : pV ≫ f = yoneda.map prj ≫ p := by
     rw [Category.assoc, ← hψ, sqV.w]
   have hRIe : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   have hpV : (MorphismProperty.inverseImage (@_root_.AlgebraicGeometry.Etale.{u} :
-      MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf pV := by
+      MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf pV := by
     refine (MorphismProperty.cancel_right_of_respectsIso _ _ e.inv).2 ?_
     exact (BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS _ s).2 (hp.property_snd ψ)
   set Ω := U₀.preimage f
   have hΩ : IsOpenSubspace B S hS Ω := isOpenSubspace_preimage B S hS f U₀ hW hV hU₀
   have hΩqc : IsQuasiCompactSpace B S hS Ω.toFunctor :=
-    isQuasiCompactSpace_of_iso B S hS (Subfunctor.isPullback_preimage f U₀).flip.isoPullback.symm
+    isQuasiCompactSpace_of_iso B S hS (CategoryTheory.Subfunctor.isPullback_preimage f U₀).flip.isoPullback.symm
       (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ hW hWqs hU₀qc U₀.ι V hV
         (IsAffineSpace.isQuasiCompactSpace ⟨V', hV', ⟨e⟩⟩) f)
   set T₀' : Subfunctor Ω.toFunctor := T₀.preimage (U₀.fromPreimage f)
@@ -512,7 +514,7 @@ theorem hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare
     isClosedSubspace_preimage B S hS _ T₀ hU₀.1 hΩ.1 hT₀
   have hT₀'f : IsFinitePresentation B S hS T₀'.ι :=
     isFinitePresentation_of_isPullback B S hS hT₀'.1 hT₀.1 hΩ.1 hU₀.1
-      (Subfunctor.isPullback_preimage (U₀.fromPreimage f) T₀) hT₀f
+      (CategoryTheory.Subfunctor.isPullback_preimage (U₀.fromPreimage f) T₀) hT₀f
   have hCT₀' : (C.preimage f).preimage Ω.ι ≤ T₀' := by
     exact preimage_preimage_le_preimage_of_comp_eq (Subfunctor.fromPreimage_ι U₀ f) hCT₀
   have hCpV : (C.preimage f).preimage pV ≤
@@ -630,14 +632,14 @@ by Noetherian approximation: the affine case is
 `AlgebraicGeometry.Space.exists_closedSubspace_approx_of_isAffineSpace` and the step across an
 elementary distinguished square is
 `AlgebraicGeometry.Space.hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare`. -/
-theorem exists_isFinitePresentation_le_chartKer (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem exists_isFinitePresentation_le_chartKer (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
     (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (C : ClosedSubspaces B S hS X.obj)
     {U : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)]
     (p : yoneda.obj U ⟶ X.obj)
-    (hp : MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale
+    (hp : MorphismProperty.presheaf (MorphismProperty.inverseImage @AlgebraicGeometry.Etale
       (BigFppfOver.toScheme B S hS)) p)
-    (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : J₀.IsFiniteType)
+    (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J₀))
     (hJ₀C : J₀ ≤ chartKer B S hS X C p) :
     ∃ T : ClosedSubspaces B S hS X.obj, IsFinitePresentation B S hS T.val.ι ∧ C.val ≤ T.val ∧
       J₀ ≤ chartKer B S hS X T p := by
@@ -656,3 +658,4 @@ theorem exists_isFinitePresentation_le_chartKer (hZ : B.Contains (⊤_ Scheme.{u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

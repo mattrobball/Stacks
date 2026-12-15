@@ -79,7 +79,7 @@ private lemma final_assembly {C D : Type*} [Category* C] [Category* D] (H : C �
 
 variable {Λ Λ' : Type} [CommRing Λ] [CommRing Λ'] (ρ : Λ →+* Λ')
   {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 /-- The restriction to `X̄_k̄` of the extension by zero along the compactification, termwise on
 bounded below complexes. -/
@@ -120,7 +120,7 @@ theorem compactSupportFrobeniusCohomologyRestrictScalarsIso_hom_eq
             (DerivedCategory.Plus.Q.obj ((compactSupportRestriction f j kbar Λ').obj K)) ≫
           (etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd (Over.mk j.toBase).hom
             (specAlgebraMap k kbar))).map
-            ((Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+            ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
               (fieldBaseChange (Over.mk j.toBase) kbar))).hom.app
               ((compactSupportRestriction f j kbar Λ').obj K) ≫
               DerivedCategory.Plus.Q.map
@@ -153,7 +153,7 @@ theorem compactSupportFrobeniusFunctor_map_comp_restrictScalarsIso_inv
       a ≫ μ) :
     (compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar).map tc ≫
         (compactSupportFrobeniusCohomologyRestrictScalarsIso ρ f j kbar K').inv ≫
-        (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ)).map
           ((etaleModuleDerivedGlobalSections.{u, 0} Λ' (Spec (.of kbar))).map
             ((etaleModuleDerivedDirectImage.{u, 0} Λ' (pullback.snd (Over.mk j.toBase).hom
               (specAlgebraMap k kbar))).map (DerivedCategory.Plus.Q.map b))) ≫
@@ -169,7 +169,7 @@ theorem compactSupportFrobeniusFunctor_map_comp_restrictScalarsIso_inv
       (etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))).map
         ((etaleModuleDerivedDirectImage.{u, 0} Λ (pullback.snd (Over.mk j.toBase).hom
           (specAlgebraMap k kbar))).map (DerivedCategory.Plus.Q.map μ ≫
-          (Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
+          (CategoryTheory.Functor.mapDerivedCategoryPlusQIso (etaleModuleRestrictScalars ρ
             (fieldBaseChange (Over.mk j.toBase) kbar))).inv.app C)) := by
   let gk := pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)
   let RΓ := etaleModuleDerivedGlobalSections.{u, 0} Λ (Spec (.of kbar))
@@ -177,28 +177,28 @@ theorem compactSupportFrobeniusFunctor_map_comp_restrictScalarsIso_inv
   let Rg := etaleModuleDerivedDirectImage.{u, 0} Λ gk
   let Rg' := etaleModuleDerivedDirectImage.{u, 0} Λ' gk
   let rY := etaleModuleRestrictScalars ρ (fieldBaseChange (Over.mk j.toBase) kbar)
-  let rM := (ModuleCat.restrictScalars.{u + 1} ρ).mapDerivedCategoryPlus
+  let rM := (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1} ρ))
   let θΓ := etaleModuleDerivedGlobalSectionsRestrictScalars ρ (Spec (.of kbar))
   let θg := etaleModuleDerivedDirectImageRestrictScalars ρ gk
-  let ψ := Functor.mapDerivedCategoryPlusQIso rY
+  let ψ := CategoryTheory.Functor.mapDerivedCategoryPlusQIso rY
   let N' := (compactSupportRestriction f j kbar Λ').obj K'
   let χ := compactSupportRestrictionRestrictScalarsIso ρ f j kbar K'
   -- the comparison `θΨ` of `RΓ(Rg_* -)` with `res_ρ`, and its naturality in `b`
-  let θΨ : ∀ D, rM.obj (RΓ'.obj (Rg'.obj D)) ⟶ RΓ.obj (Rg.obj (rY.mapDerivedCategoryPlus.obj D)) :=
+  let θΨ : ∀ D, rM.obj (RΓ'.obj (Rg'.obj D)) ⟶ RΓ.obj (Rg.obj ((CategoryTheory.Functor.mapDerivedCategoryPlus rY).obj D)) :=
     fun D => θΓ.hom.app (Rg'.obj D) ≫ RΓ.map (θg.hom.app D)
   have hθΨ : rM.map (RΓ'.map (Rg'.map (DerivedCategory.Plus.Q.map b))) ≫
       θΨ (DerivedCategory.Plus.Q.obj C) = θΨ (DerivedCategory.Plus.Q.obj N') ≫
-        RΓ.map (Rg.map (rY.mapDerivedCategoryPlus.map (DerivedCategory.Plus.Q.map b))) := by
+        RΓ.map (Rg.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (DerivedCategory.Plus.Q.map b))) := by
     have h₁ : rM.map (RΓ'.map (Rg'.map (DerivedCategory.Plus.Q.map b))) ≫
         θΓ.hom.app (Rg'.obj (DerivedCategory.Plus.Q.obj C)) =
         θΓ.hom.app (Rg'.obj (DerivedCategory.Plus.Q.obj N')) ≫
-          RΓ.map ((etaleModuleRestrictScalars ρ (Spec (.of kbar))).mapDerivedCategoryPlus.map
+          RΓ.map ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (Spec (.of kbar)))).map
             (Rg'.map (DerivedCategory.Plus.Q.map b))) :=
       θΓ.hom.naturality (Rg'.map (DerivedCategory.Plus.Q.map b))
-    have h₂ : (etaleModuleRestrictScalars ρ (Spec (.of kbar))).mapDerivedCategoryPlus.map
+    have h₂ : (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (Spec (.of kbar)))).map
           (Rg'.map (DerivedCategory.Plus.Q.map b)) ≫ θg.hom.app (DerivedCategory.Plus.Q.obj C) =
         θg.hom.app (DerivedCategory.Plus.Q.obj N') ≫
-          Rg.map (rY.mapDerivedCategoryPlus.map (DerivedCategory.Plus.Q.map b)) :=
+          Rg.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (DerivedCategory.Plus.Q.map b)) :=
       θg.hom.naturality (DerivedCategory.Plus.Q.map b)
     calc rM.map (RΓ'.map (Rg'.map (DerivedCategory.Plus.Q.map b))) ≫
           (θΓ.hom.app (Rg'.obj (DerivedCategory.Plus.Q.obj C)) ≫
@@ -207,7 +207,7 @@ theorem compactSupportFrobeniusFunctor_map_comp_restrictScalarsIso_inv
           θΓ.hom.app (Rg'.obj (DerivedCategory.Plus.Q.obj C))) ≫
             RΓ.map (θg.hom.app (DerivedCategory.Plus.Q.obj C)) := (Category.assoc _ _ _).symm
       _ = θΓ.hom.app (Rg'.obj (DerivedCategory.Plus.Q.obj N')) ≫
-          RΓ.map ((etaleModuleRestrictScalars ρ (Spec (.of kbar))).mapDerivedCategoryPlus.map
+          RΓ.map ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestrictScalars ρ (Spec (.of kbar)))).map
             (Rg'.map (DerivedCategory.Plus.Q.map b)) ≫
               θg.hom.app (DerivedCategory.Plus.Q.obj C)) := by
           rw [h₁, Category.assoc, RΓ.map_comp]
@@ -221,7 +221,7 @@ theorem compactSupportFrobeniusFunctor_map_comp_restrictScalarsIso_inv
     exact (whisker_eq _ (RΓ.map_comp _ _)).trans (Category.assoc _ _ _).symm
   -- the naturality of `ψ⁻¹` in `b`
   have hψ : DerivedCategory.Plus.Q.map (rY.mapCochainComplexPlus.map b) ≫ ψ.inv.app C =
-      ψ.inv.app N' ≫ rY.mapDerivedCategoryPlus.map (DerivedCategory.Plus.Q.map b) :=
+      ψ.inv.app N' ≫ (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (DerivedCategory.Plus.Q.map b) :=
     ψ.inv.naturality b
   let X := ψ.app N' ≪≫ DerivedCategory.Plus.Q.mapIso χ
   let Z := RΓ.mapIso (Rg.mapIso X)
@@ -231,7 +231,7 @@ theorem compactSupportFrobeniusFunctor_map_comp_restrictScalarsIso_inv
   have hZ : Z.inv = RΓ.map (Rg.map (DerivedCategory.Plus.Q.map χ.inv ≫ ψ.inv.app N')) := rfl
   have hμ' : DerivedCategory.Plus.Q.map ((compactSupportRestriction f j kbar Λ).map tc) ≫
       (DerivedCategory.Plus.Q.map χ.inv ≫ ψ.inv.app N') ≫
-      rY.mapDerivedCategoryPlus.map (DerivedCategory.Plus.Q.map b) =
+      (CategoryTheory.Functor.mapDerivedCategoryPlus rY).map (DerivedCategory.Plus.Q.map b) =
       DerivedCategory.Plus.Q.map a ≫ DerivedCategory.Plus.Q.map μ ≫ ψ.inv.app C :=
     comp_eq_of_map_comp DerivedCategory.Plus.Q _ _ _ _ _ _ _ _ hψ hμ
   exact final_assembly (Rg ⋙ RΓ) _ _ _ _ _ _ _ _ _ _ hθΨ (hθ'.trans hZ) hμ'
@@ -262,7 +262,7 @@ local notation "ρₙ" => Stacks.InverseSystem.levelCast ℓ n
 
 /-- The `ℓⁿ⁺¹`-torsion `F[ℓⁿ⁺¹] ⟶ F` of a sheaf of `ℤ/ℓⁿ⁺²ℤ`-modules is a torsion kernel. -/
 theorem isTorsionKernel_levelTorsion (F : EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) Y) :
-    IsTorsionKernel (ℓ ^ (n + 1)) ((etaleModuleCoextendScalarsAdj ρₙ Y).counit.app F) :=
+    CategoryTheory.Abelian.IsTorsionKernel (ℓ ^ (n + 1)) ((etaleModuleCoextendScalarsAdj ρₙ Y).counit.app F) :=
   isTorsionKernel_etaleModuleTorsionι (N := ℓ ^ (n + 1)) (hN := pow_dvd_pow ℓ (by omega)) F
 
 /-- Multiplication by `ℓ`, from a complex of sheaves of `ℤ/ℓⁿ⁺²ℤ`-modules to its `ℓⁿ⁺¹`-torsion. -/
@@ -274,19 +274,19 @@ def levelTorsionLift (I : CochainComplex (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 
   comm' k k' _ := by
     have := (isTorsionKernel_levelTorsion Y n (I.X k')).mono
     rw [← cancel_mono ((etaleModuleCoextendScalarsAdj ρₙ Y).counit.app (I.X k')), Category.assoc,
-      Category.assoc, IsTorsionKernel.torsionLift_comp]
+      Category.assoc, CategoryTheory.Abelian.IsTorsionKernel.torsionLift_comp]
     change _ ≫ (etaleModuleRestrictScalars ρₙ Y).map
       ((etaleModuleCoextendScalars ρₙ Y).map (I.d k k')) ≫ _ = _
     have hn := (etaleModuleCoextendScalarsAdj ρₙ Y).counit.naturality (I.d k k')
     dsimp only [Functor.comp_map, Functor.id_map] at hn
-    rw [hn, ← Category.assoc, IsTorsionKernel.torsionLift_comp, nsmul_id_comp]
+    rw [hn, ← Category.assoc, CategoryTheory.Abelian.IsTorsionKernel.torsionLift_comp, CategoryTheory.Abelian.nsmul_id_comp]
     rfl
 
 /-- On a complex of flat sheaves, multiplication by `ℓ` into the `ℓⁿ⁺¹`-torsion is termwise a
 cokernel of `ℓⁿ⁺¹`. -/
 def isColimitLevelTorsionLift
     (I : CochainComplex (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) Y) ℤ)
-    (hI : ∀ i, PowExact ℓ (n + 1 + 1) (I.X i)) (i : ℤ) :
+    (hI : ∀ i, CategoryTheory.Abelian.PowExact ℓ (n + 1 + 1) (I.X i)) (i : ℤ) :
     IsColimit (CokernelCofork.ofπ ((levelTorsionLift Y n I).f i)
       ((isTorsionKernel_levelTorsion Y n (I.X i)).nsmul_comp_torsionLift
         (etaleModules_pow_nsmul_id _) (Nat.le_succ _))) :=
@@ -321,7 +321,7 @@ def levelMultiplication {N : CochainComplex (EtaleModules.{u, 0} (ZMod (ℓ ^ (n
         (ℓ ^ (n + 1 + 1 - (n + 1))) • 𝟙 (N.X i') :=
       Cofork.IsColimit.π_desc' (ht i') _ ((levelPow_nsmul_comp_nsmul (N.X i')).trans zero_comp.symm)
     change t.f i ≫ _ ≫ _ = t.f i ≫ _ ≫ _
-    rw [← Category.assoc, h₁, nsmul_id_comp, ← Category.assoc, t.comm i i', Category.assoc, h₂]
+    rw [← Category.assoc, h₁, CategoryTheory.Abelian.nsmul_id_comp, ← Category.assoc, t.comm i i', Category.assoc, h₂]
 
 /-- In each degree, `t` followed by `levelMultiplication t w ht` is multiplication by `ℓ`. -/
 theorem levelMultiplication_f
@@ -342,10 +342,10 @@ theorem isIso_levelMultiplication_adjoint
     (t : N ⟶ ((etaleModuleRestrictScalars ρₙ Y).mapHomologicalComplex (ComplexShape.up ℤ)).obj N')
     (w : ∀ i, ((ℓ ^ (n + 1)) • 𝟙 (N.X i)) ≫ t.f i = 0)
     (ht : ∀ i, IsColimit (CokernelCofork.ofπ (t.f i) (w i)))
-    (hN : ∀ i, PowExact ℓ (n + 1 + 1) (N.X i)) :
-    IsIso ((((etaleModuleCoextendScalarsAdj ρₙ Y).mapHomologicalComplex
-      (ComplexShape.up ℤ)).homEquiv _ _) (levelMultiplication t w ht)) := by
-  let adj := (etaleModuleCoextendScalarsAdj ρₙ Y).mapHomologicalComplex (ComplexShape.up ℤ)
+    (hN : ∀ i, CategoryTheory.Abelian.PowExact ℓ (n + 1 + 1) (N.X i)) :
+    IsIso ((((CategoryTheory.Adjunction.mapHomologicalComplex (etaleModuleCoextendScalarsAdj ρₙ Y)
+      (ComplexShape.up ℤ))).homEquiv _ _) (levelMultiplication t w ht)) := by
+  let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (etaleModuleCoextendScalarsAdj ρₙ Y) (ComplexShape.up ℤ))
   let ν := levelMultiplication t w ht
   let β := adj.homEquiv _ _ ν
   have hβ : ((etaleModuleRestrictScalars ρₙ Y).mapHomologicalComplex (ComplexShape.up ℤ)).map β ≫
@@ -461,7 +461,7 @@ open Stacks.InverseSystem
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] (n : ℕ)
   {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
 local notation "ρₙ" => Stacks.InverseSystem.levelCast ℓ n
 
@@ -474,7 +474,7 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
     (K : CochainComplex.Plus (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) X))
     (K' : CochainComplex.Plus (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) X))
     (tc : K ⟶ (etaleModuleRestrictScalars ρₙ X).mapCochainComplexPlus.obj K')
-    (hK : ∀ i, PowExact ℓ (n + 1 + 1) (K.obj.X i))
+    (hK : ∀ i, CategoryTheory.Abelian.PowExact ℓ (n + 1 + 1) (K.obj.X i))
     (w : ∀ i, ((ℓ ^ (n + 1)) • 𝟙 (K.obj.X i)) ≫ tc.hom.f i = 0)
     (ht : ∀ i, IsColimit (CokernelCofork.ofπ (tc.hom.f i) (w i)))
     (hP : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
@@ -516,7 +516,7 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
     have := (etaleModuleExtensionByZeroAdj.{u, 0} (ZMod (ℓ ^ (n + 1 + 1)))
       j.immersion).isLeftAdjoint
     inferInstance
-  have hN : ∀ i, PowExact ℓ (n + 1 + 1) (N.obj.X i) := fun i =>
+  have hN : ∀ i, CategoryTheory.Abelian.PowExact ℓ (n + 1 + 1) (N.obj.X i) := fun i =>
     ((hK i).map (etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) j.immersion)
         (etaleModules_pow_nsmul_id _)).map
       (etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1 + 1)))
@@ -536,7 +536,7 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
   obtain ⟨a₀, ha₀⟩ := (CochainComplex.plus_iff _ N.obj).1 N.property
   obtain ⟨Rs, -, hRs⟩ := CochainComplex.exists_injectiveResolution_isStrictlyGE a₀ N.obj
   let coext := etaleModuleCoextendScalars ρₙ Yb
-  let adj := (etaleModuleCoextendScalarsAdj ρₙ Yb).mapHomologicalComplex (ComplexShape.up ℤ)
+  let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (etaleModuleCoextendScalarsAdj ρₙ Yb) (ComplexShape.up ℤ))
   let Ip : CochainComplex.Plus (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1 + 1))) Yb) :=
     ⟨Rs.cocomplex, Rs.boundedBelow⟩
   have hCs : CochainComplex.IsStrictlyGE
@@ -569,7 +569,7 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
       ext q : 1
       simp only [HomologicalComplex.comp_f, HomologicalComplex.nsmul_f_apply,
         HomologicalComplex.id_f]
-      exact IsTorsionKernel.torsionLift_comp (isTorsionKernel_levelTorsion Yb n (Rs.cocomplex.X q))
+      exact CategoryTheory.Abelian.IsTorsionKernel.torsionLift_comp (isTorsionKernel_levelTorsion Yb n (Rs.cocomplex.X q))
         (etaleModules_pow_nsmul_id _) (Nat.le_succ _)
     dsimp only [Functor.comp_map, Functor.id_map] at hc
     calc (tN ≫ (rY.mapHomologicalComplex (ComplexShape.up ℤ)).map b₀) ≫ adj.counit.app Rs.cocomplex
@@ -580,7 +580,7 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
           simp only [b₀, Functor.map_comp, Category.assoc]
       _ = (tN ≫ ν) ≫ Rs.ι := by rw [hc, ← Category.assoc ((rY.mapHomologicalComplex _).map β), hβ,
           Category.assoc]
-      _ = _ := by rw [hl, Category.assoc, hr, nsmul_id_comp]
+      _ = _ := by rw [hl, Category.assoc, hr, CategoryTheory.Abelian.nsmul_id_comp]
   let a' : N ⟶ Ip := ObjectProperty.homMk Rs.ι
   let b' : N' ⟶ Cp := ObjectProperty.homMk b₀
   let μ' : Ip ⟶ rY.mapCochainComplexPlus.obj Cp := ObjectProperty.homMk μ₀
@@ -617,11 +617,11 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
     inv ((etaleModuleDerivedGlobalSections.{u, 0} _ (Spec (.of kbar))).map
       ((etaleModuleDerivedDirectImage.{u, 0} _ gk).map (DerivedCategory.Plus.Q.map b')))
   have hV : DerivedCategory.Plus.ι.map
-      ((Functor.mapDerivedCategoryPlusQIso rM).inv.app Mp) =
+      ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso rM).inv.app Mp) =
         rM.mapDerivedCategoryFactors.inv.app Mp.obj := by
-    have e : DerivedCategory.Plus.ι.mapIso ((Functor.mapDerivedCategoryPlusQIso rM).app Mp) =
+    have e : DerivedCategory.Plus.ι.mapIso ((CategoryTheory.Functor.mapDerivedCategoryPlusQIso rM).app Mp) =
         rM.mapDerivedCategoryFactors.app Mp.obj :=
-      Iso.ext (Functor.ι_map_mapDerivedCategoryPlusQIso_hom_app rM Mp)
+      Iso.ext (CategoryTheory.Functor.ι_map_mapDerivedCategoryPlusQIso_hom_app rM Mp)
     exact congrArg Iso.inv e
   have hι : DerivedCategory.Plus.ι.map ((compactSupportFrobeniusFunctor.{u, 0} _ f j kbar).map tc ≫
       (compactSupportFrobeniusCohomologyRestrictScalarsIso ρₙ f j kbar K').inv) =
@@ -629,9 +629,9 @@ theorem isIso_levelAdjunction_homEquiv_symm_compactSupport
         rM.mapDerivedCategoryFactors.inv.app Mp.obj) ≫
         (levelRestrict.{u + 1} ℓ n).map (DerivedCategory.Plus.ι.map γ) := by
     rw [key]
-    have hw : DerivedCategory.Plus.ι.map (rM.mapDerivedCategoryPlus.map
+    have hw : DerivedCategory.Plus.ι.map ((CategoryTheory.Functor.mapDerivedCategoryPlus rM).map
         ((directImageSectionsDerivedUnit (ZMod (ℓ ^ (n + 1))) gk).app Cp) ≫
-        inv (rM.mapDerivedCategoryPlus.map
+        inv ((CategoryTheory.Functor.mapDerivedCategoryPlus rM).map
         ((etaleModuleDerivedGlobalSections.{u, 0} _ (Spec (.of kbar))).map
           ((etaleModuleDerivedDirectImage.{u, 0} _ gk).map (DerivedCategory.Plus.Q.map b'))))) =
         (levelRestrict.{u + 1} ℓ n).map (DerivedCategory.Plus.ι.map γ) := by

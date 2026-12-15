@@ -53,6 +53,7 @@ compatibility needed for the transport, that the stalk isomorphism carries
 
 @[expose] public section
 
+namespace Stacks
 open AlgebraicGeometry
 
 namespace AlgebraicGeometry
@@ -162,3 +163,4 @@ public theorem stalkMap_quotient_ker {R : Type u} [CommRing R]
     e₁.commRingCatIsoToRingEquiv.bijective
 
 end AlgebraicGeometry
+end Stacks

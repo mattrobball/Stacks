@@ -61,14 +61,14 @@ The centre is the product `I · J` of [Stacks, Tag 080B], for `(d, J)` the pair 
 and `e` of [Stacks, Tag 080I]. -/
 public theorem exists_centre_of_successive {Y : Scheme.{u}} [CompactSpace Y]
     [QuasiSeparatedSpace Y] (factorization : SecondCentreFactorization.{u}) (U : Y.Opens)
-    (I : Y.IdealSheafData) (hI : FinitePresentation I.subschemeι)
+    (I : Y.IdealSheafData) (hI : AlgebraicGeometry.FinitePresentation I.subschemeι)
     (hUI : Disjoint (U : Set Y) (I.support : Set Y))
     (Z' : (AlgebraicGeometry.blowUp I).IdealSheafData)
-    (hZ' : FinitePresentation Z'.subschemeι)
+    (hZ' : AlgebraicGeometry.FinitePresentation Z'.subschemeι)
     (hUZ' : Disjoint ((AlgebraicGeometry.blowUpToBase I ⁻¹ᵁ U :
         (AlgebraicGeometry.blowUp I).Opens) : Set (AlgebraicGeometry.blowUp I))
       (Z'.support : Set (AlgebraicGeometry.blowUp I))) :
-    ∃ K : Y.IdealSheafData, FinitePresentation K.subschemeι ∧
+    ∃ K : Y.IdealSheafData, AlgebraicGeometry.FinitePresentation K.subschemeι ∧
       Disjoint (U : Set Y) (K.support : Set Y) ∧
       K.supportSet = I.supportSet ∪
           (AlgebraicGeometry.blowUpToBase I).base '' Z'.supportSet ∧

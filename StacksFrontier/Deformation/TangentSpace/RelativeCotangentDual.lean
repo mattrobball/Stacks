@@ -58,10 +58,11 @@ statement.
 * [Stacks Project, Tag 06SS](https://stacks.math.columbia.edu/tag/06SS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory KaehlerDifferential
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.KaehlerDifferential
+open scoped _root_.TensorProduct
 
 namespace Deformation
 
@@ -404,3 +405,4 @@ theorem existsUnique_tangentSpaceRelativeCotangentDualEquiv_of_isClassical
 end Deformation
 
 end
+end Stacks

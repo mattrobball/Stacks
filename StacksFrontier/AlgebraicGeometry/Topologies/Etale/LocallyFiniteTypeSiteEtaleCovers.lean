@@ -36,13 +36,15 @@ stable under the local character axiom by composing étale morphisms.
 * [Stacks Project, Tag 021R](https://stacks.math.columbia.edu/tag/021R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}}
 
@@ -196,3 +198,4 @@ theorem mem_topology_iff_hasEtalePointCover {V : LocallyFiniteTypeEtale S} (R : 
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

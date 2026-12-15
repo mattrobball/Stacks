@@ -77,7 +77,7 @@ restriction of scalars from `Γ(X, U)` to `Γ(S, V)`. So this is still an input 
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
-open SheafOfModules.GradedAlgebra (IsExteriorAlgebra)
+open _root_.Stacks.SheafOfModules.GradedAlgebra (IsExteriorAlgebra)
 
 universe u
 
@@ -95,7 +95,7 @@ same degree-one generator; so the two spellings are the same section. -/
 theorem exteriorGenerator_d_eq_exactOne (W : (X.Opens)ᵒᵖ) (b : Γ(X, W.unop)) :
     (Scheme.Modules.exteriorGenerator (Scheme.Hom.relativeDifferentials f)).val.app W
         ((Scheme.Hom.universalRelativeDerivation f).d b) =
-      _root_.AlgebraicGeometry.SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras f) W b :=
+      SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras f) W b :=
   rfl
 
 include hU hV in
@@ -122,7 +122,7 @@ theorem formsSectionsIso_inv_ιMulti_d (p : ℕ) (a : Fin p → Γ(X, U)) :
           CommRingCat.KaehlerDifferential.d (a i)) =
       (Scheme.Hom.deRhamAlgebras f).exterior.toPresheafGradedAlgebra.homogeneousProdLeft
         (op U) p fun i ↦
-          _root_.AlgebraicGeometry.SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras f)
+          SheafOfModules.exactOne (Scheme.Hom.deRhamAlgebras f)
             (op U) (a i) := by
   have := Scheme.Hom.isQuasicoherent_relativeDifferentials f
   change (Stacks.AffineExteriorPower.affineOpenExteriorPowerΓIso
@@ -148,7 +148,7 @@ proof verbatim with the top open replaced by `U`, because
 `AlgebraicGeometry.Scheme.Hom.deRhamComplex_d_homogeneousProdLeft` is already stated at an
 arbitrary open. -/
 theorem deRhamComplex_d_formsSectionsIso (p : ℕ) (a : Fin (p + 1) → Γ(X, U)) :
-    ((f.deRhamComplex.d p (p + 1)).val.app (op U))
+    (((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).d p (p + 1)).val.app (op U))
         ((formsSectionsIso f hU hV e p).inv
           (a 0 • exteriorPower.ιMulti Γ(X, U) p fun i ↦
             CommRingCat.KaehlerDifferential.d (a i.succ))) =

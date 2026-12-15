@@ -22,13 +22,15 @@ obtain from `A → Λ^∧`."
 * [Stacks Project, Tag 0E7C](https://stacks.math.columbia.edu/tag/0E7C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 /-- **An approximate section over a henselian G-ring** ([Stacks, Tag 07QY]). Let `Λ` be a
 Noetherian henselian local G-ring and `ι : A ⟶ Λ^∧` a homomorphism from a finite type
@@ -84,3 +86,4 @@ theorem exists_approximationSection {Λ : Type u} [CommRing Λ] [HenselianLocalR
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

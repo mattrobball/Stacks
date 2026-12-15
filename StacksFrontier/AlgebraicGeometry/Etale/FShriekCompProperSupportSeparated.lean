@@ -33,18 +33,20 @@ readings of a section of `F` over `W ×_Z X` and over `(W ×_Z Y) ×_Y X` have t
 * [Stacks Project, Tag 0F6N](https://stacks.math.columbia.edu/tag/0F6N)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y Z : B.Scheme} (f : X ⟶ Y) (g : Y ⟶ Z)
-  [IsSeparated (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)]
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-  [LocallyQuasiFinite (B.inclusion.map (f ≫ g))] [IsSeparated (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map (f ≫ g))] [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The identification of Stacks 0F50, read through the identifications of Stacks 0F6N,
@@ -99,3 +101,4 @@ public theorem sepCompShriekMap_eq_of_isSeparated :
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -39,6 +39,7 @@ of a `B`-module for the powers of the image of `a` is its `R`-torsion for the po
 * [Stacks Project, Tag 053H](https://stacks.math.columbia.edu/tag/053H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -48,6 +49,7 @@ universe u
 /-! ### Torsion submodules for the powers of a scalar -/
 
 namespace Submodule
+open scoped _root_.Submodule
 
 variable {R : Type u} [CommRing R] {X Y : Type u} [AddCommGroup X] [Module R X]
   [AddCommGroup Y] [Module R Y]
@@ -142,3 +144,4 @@ def strictTransformEquivBaseChangeQuotientTorsion :
 end
 
 end
+end Stacks

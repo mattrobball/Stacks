@@ -40,11 +40,13 @@ belongs to the chapter's own decomposition of that tag and is placed elsewhere.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe t a m v u s₁ s₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{t}}
 
@@ -61,3 +63,4 @@ instance forgetToGradedModule_preservesLimits (A : DifferentialGradedAlgebra.{t,
   forgetToGradedModule_preservesLimitsOfSize A
 
 end SheafOfModules
+end Stacks

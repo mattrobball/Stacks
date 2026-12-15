@@ -84,7 +84,7 @@ theorem isAffine_isClosed_isSepClosed_of_isFinite {K : Type u} [Field K] [IsAlgC
     {Z : Scheme.{u}} (g : Z ⟶ Spec (.of K)) [IsFinite g] :
     IsAffine Z ∧ (∀ z : Z, IsClosed ({z} : Set Z)) ∧
       ∀ z : Z, IsSepClosed (Z.residueField z) := by
-  have : DiscreteTopology Z := discreteTopology_of_isFinite_over_field K g
+  have : DiscreteTopology Z := AlgebraicGeometry.discreteTopology_of_isFinite_over_field K g
   have hcl : ∀ z : Z, IsClosed ({z} : Set Z) := fun z => isClosed_discrete _
   refine ⟨isAffine_of_isAffineHom g, hcl, fun z => ?_⟩
   have : IsAlgClosed (Z.residueField z) :=
@@ -131,13 +131,13 @@ include hij in
 /-- **Vanishing of higher cohomology after inverse image**, when the base change of the closed
 part is finite over an algebraically closed field. -/
 theorem subsingleton_sheafH_inverseImage_of_isZero_etaleRestriction (a : Y ⟶ X)
-    {K : Type u} [Field K] [IsAlgClosed K] (g : pullback i a ⟶ Spec (.of K)) [IsFinite g]
+    {K : Type u} [Field K] [IsAlgClosed K] (g : Limits.pullback i a ⟶ Spec (.of K)) [IsFinite g]
     [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
     (Q : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hQ : IsZero ((etaleRestriction.{u, u + 1} j).obj Q)) (q : ℕ) (hq : 0 < q) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((etaleAbelianInverseImage.{u, u + 1} a).obj Q) q) := by
   obtain ⟨hA, hcl, hsep⟩ := isAffine_isClosed_isSepClosed_of_isFinite g
-  let : HasExt.{u + 1} (Sheaf (pullback i a).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
+  let : HasExt.{u + 1} (Sheaf (Limits.pullback i a).smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     hasExt_of_enoughInjectives.{u + 1} _
   exact subsingleton_sheafH_of_isZero_etaleRestriction_of_affine_closedPoints (pullback.snd i a)
     (pullback.snd j a)
@@ -168,7 +168,7 @@ omit [IsAlgClosed k] [IsClosedImmersion i]
   [HasExt.{u + 1} (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})] in
 /-- The base change of the closed part to an open subscheme is finite over the field. -/
 theorem isFinite_pullback_opens (V : X.Opens) : IsFinite (pullback.fst i V.ι ≫ i ≫ f) := by
-  have : DiscreteTopology Z := discreteTopology_of_isFinite_over_field k (i ≫ f)
+  have : DiscreteTopology Z := AlgebraicGeometry.discreteTopology_of_isFinite_over_field k (i ≫ f)
   have : IsClosedImmersion (pullback.fst i V.ι) :=
     IsClosedImmersion.of_isPreimmersion _ (isClosed_discrete _)
   infer_instance

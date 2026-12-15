@@ -56,13 +56,15 @@ differential graded algebra in the ambient library requires to be the universe o
 * [Stacks Project, Tag 0BYX](https://stacks.math.columbia.edu/tag/0BYX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory DirectSum
+open _root_.CategoryTheory _root_.DirectSum
 
 universe t a v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 namespace DifferentialGradedModule
 
@@ -219,7 +221,7 @@ theorem sectionD_sectionD (x : M.totalSections U) : M.sectionD U (M.sectionD U x
       have h₂ : M.sectionDApp U (n + 1) (M.sectionDApp U n y) = 0 := by
         change (M.complex.d (n + 1) (n + 1 + 1)).val.app U
           ((M.complex.d n (n + 1)).val.app U y) = 0
-        rw [← comp_val_app_apply, h, zero_val_app_apply]
+        rw [← Root.SheafOfModules.comp_val_app_apply, h, Root.SheafOfModules.zero_val_app_apply]
       rw [h₂, map_zero]
   | add x y hx hy => rw [map_add, map_add, hx, hy, add_zero]
 
@@ -229,7 +231,7 @@ theorem sectionD_sectionD (x : M.totalSections U) : M.sectionD U (M.sectionD U x
 `A`-module.** Its underlying group is the direct sum of the sections of the homogeneous pieces,
 its grading is by the summands of that direct sum, its right action is the right action of `A`
 read on sections, and its differential is the differential of `M` read on sections. -/
-def sectionModule : _root_.DifferentialGradedModule.{a, a, a} (A.sectionAlgebra U) where
+def sectionModule : Stacks.DifferentialGradedModule.{a, a, a} (A.sectionAlgebra U) where
   M := M.totalSections U
   rmodule := M.sectionRModule U
   isScalarTower := by
@@ -333,7 +335,7 @@ theorem sectionMapAdd_sectionD (f : M ⟶ N) (U : Cᵒᵖ) (x : M.totalSections 
       change (f.toHomologicalComplex.f (n + 1)).val.app U
           ((M.complex.d n (n + 1)).val.app U p) =
         (N.complex.d n (n + 1)).val.app U ((f.toHomologicalComplex.f n).val.app U p)
-      rw [← comp_val_app_apply, ← comp_val_app_apply,
+      rw [← Root.SheafOfModules.comp_val_app_apply, ← Root.SheafOfModules.comp_val_app_apply,
         f.toHomologicalComplex.comm n (n + 1)]
 
 /-- **The homomorphism of section modules induced by a homomorphism of right differential graded
@@ -357,18 +359,18 @@ def sectionMap (f : M ⟶ N) (U : Cᵒᵖ) : M.sectionModule U ⟶ N.sectionModu
 right differential graded `A(U)`-modules. -/
 def sectionModuleFunctor (A : DifferentialGradedAlgebra.{t, a} R) (U : Cᵒᵖ) :
     DifferentialGradedModule.{t, a, a} A ⥤
-      _root_.DifferentialGradedModule.{a, a, a} (A.sectionAlgebra U) where
+      Stacks.DifferentialGradedModule.{a, a, a} (A.sectionAlgebra U) where
   obj M := M.sectionModule U
   map f := sectionMap f U
   map_id M := by
-    refine _root_.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
+    refine Stacks.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
     change sectionMapAdd (𝟙 M) U x = x
     induction x using DirectSum.induction_on with
     | zero => simp only [map_zero]
     | add x y hx hy => rw [map_add, hx, hy]
     | of n p => rw [sectionMapAdd_of]; rfl
   map_comp f g := by
-    refine _root_.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
+    refine Stacks.DifferentialGradedModule.Hom.ext (LinearMap.ext fun x ↦ ?_)
     change sectionMapAdd (f ≫ g) U x = sectionMapAdd g U (sectionMapAdd f U x)
     induction x using DirectSum.induction_on with
     | zero => simp only [map_zero]
@@ -466,7 +468,7 @@ theorem sectionRestrictAdd_sectionMapAdd {M N : DifferentialGradedModule.{t, a, 
 homomorphism `A(V) ⟶ A(U)`. -/
 def sectionModuleRestriction (M : DifferentialGradedModule.{t, a, a} A) (a : V ⟶ U) :
     M.sectionModule V ⟶
-      _root_.DifferentialGradedModule.restrictScalars (A.sectionRestriction a)
+      Stacks.DifferentialGradedModule.restrictScalars (A.sectionRestriction a)
         (M.sectionModule U) where
   toFun := uliftIntLinear (M.sectionRestrictAdd a)
   map_smul x s := M.sectionRestrictAdd_act a x s
@@ -491,3 +493,4 @@ end DifferentialGradedModule
 end SheafOfModules
 
 end
+end Stacks

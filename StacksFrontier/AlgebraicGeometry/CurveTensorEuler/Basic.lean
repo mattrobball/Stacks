@@ -105,7 +105,7 @@ namespace AlgebraicGeometry.Scheme.Modules
 /-- The dimension over the residue field at `x` of the fibre at `x` of a sheaf of modules:
 the residue field tensored with the stalk, over the local ring at `x`. -/
 @[sga "1 I 7.5" "more general"]
-public noncomputable def fiberRank {X : Scheme.{u}} (F : X.Modules) (x : X) : ℕ :=
+public noncomputable def _root_.Stacks.AlgebraicGeometry.Scheme.Modules.fiberRank {X : Scheme.{u}} (F : X.Modules) (x : X) : ℕ :=
   letI : Module (X.presheaf.stalk x) (F.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) F.val x
@@ -121,7 +121,7 @@ namespace Stacks.AlgebraicGeometry.CurveTensorEuler
 /-- The Euler characteristic of a module on a proper scheme over a field does not depend on
 which proof of coherence is supplied: coherence is `Prop`-valued. -/
 public theorem eulerCharacteristic_irrelevant (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (G : X.Modules) (h h' : G.IsCoherent) :
+    (f : X ⟶ Spec (.of k)) [IsProper f] (G : X.Modules) (h h' : (Root.SheafOfModules.IsCoherent G)) :
     @eulerCharacteristic k _ X f _ G h = @eulerCharacteristic k _ X f _ G h' :=
   rfl
 

@@ -64,13 +64,15 @@ No Stacks tag is attached: Steps D, E and F are not themselves tags of the sourc
   first proof
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Two morphisms out of a localization away from `a` agree as soon as they agree after
 precomposition with the localization map. -/
@@ -89,47 +91,47 @@ and geometrically irreducible on spectra, and let the residue field of `X` at it
 be a field of fractions of `S` compatibly with the canonical map of `R`. Then `X` has
 geometrically irreducible fibres over a nonempty open subscheme of `Spec R`. -/
 theorem exists_open_geometricallyIrreducible_of_awayModel {R : CommRingCat.{u}} [IsDomain R]
-    {X : Scheme.{u}} (f : X ⟶ Spec R) [IsIntegral X] [LocallyOfFiniteType f] [QuasiCompact f]
-    (hgen : f (genericPoint X) = genericPoint (Spec R))
-    (hgi : GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (Spec R))))
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec R) [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
+    (hgen : f (genericPoint X) = genericPoint (AlgebraicGeometry.Spec R))
+    (hgi : AlgebraicGeometry.GeometricallyIrreducible (f.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec R))))
     {a : R} (ha : a ≠ 0) {S : CommRingCat.{u}} [IsDomain S]
     (φ : CommRingCat.of (Localization.Away a) ⟶ S) (hφ : Function.Injective φ.hom)
-    [LocallyOfFiniteType (Spec.map φ)] [GeometricallyIrreducible (Spec.map φ)]
+    [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ)] [AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map φ)]
     [Algebra ↥S ↥(X.residueField (genericPoint X))]
     (hfrac : IsFractionRing ↥S ↥(X.residueField (genericPoint X)))
     (hmodel : CommRingCat.ofHom (algebraMap ↥R (Localization.Away a)) ≫ φ ≫
         CommRingCat.ofHom (algebraMap ↥S ↥(X.residueField (genericPoint X))) =
-      (Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation (genericPoint X)) :
-    ∃ V : (Spec R).Opens, Nonempty V ∧ GeometricallyIrreducible (f ∣_ V) := by
-  have hri : MorphismProperty.RespectsIso @GeometricallyIrreducible.{u} :=
+      (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation (genericPoint X)) :
+    ∃ V : (AlgebraicGeometry.Spec R).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (f ∣_ V) := by
+  have hri : MorphismProperty.RespectsIso @AlgebraicGeometry.GeometricallyIrreducible.{u} :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have : IsDomain ↥(CommRingCat.of (Localization.Away a)) :=
     IsLocalization.Away.isDomain (S := Localization.Away a) (x := a) ha
-  set W : (Spec R).Opens := PrimeSpectrum.basicOpen a with hWdef
-  set e : W.toScheme ≅ Spec (CommRingCat.of (Localization.Away a)) :=
-    basicOpenIsoSpecAway a with hedef
+  set W : (AlgebraicGeometry.Spec R).Opens := PrimeSpectrum.basicOpen a with hWdef
+  set e : W.toScheme ≅ AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away a)) :=
+    AlgebraicGeometry.basicOpenIsoSpecAway a with hedef
   set κ : R ⟶ CommRingCat.of (Localization.Away a) :=
     CommRingCat.ofHom (algebraMap ↥R (Localization.Away a)) with hκdef
   -- Both open subschemes are nonempty, hence irreducible, hence integral.
-  have hWmem : genericPoint (Spec R) ∈ W := genericPoint_mem_basicOpen R ha
+  have hWmem : genericPoint (AlgebraicGeometry.Spec R) ∈ W := genericPoint_mem_basicOpen R ha
   have hmem : genericPoint X ∈ f ⁻¹ᵁ W := by
     change f (genericPoint X) ∈ W
     rw [hgen]
     exact hWmem
-  have hWne : Nonempty W.toScheme := ⟨⟨genericPoint (Spec R), hWmem⟩⟩
+  have hWne : Nonempty W.toScheme := ⟨⟨genericPoint (AlgebraicGeometry.Spec R), hWmem⟩⟩
   have hXne : Nonempty (f ⁻¹ᵁ W).toScheme := ⟨⟨genericPoint X, hmem⟩⟩
   -- The generic points of the two open subschemes, and of `Spec R_a`.
   have hj : (f ⁻¹ᵁ W).ι (genericPoint (f ⁻¹ᵁ W).toScheme) = genericPoint X :=
-    (f ⁻¹ᵁ W).ι_genericPoint
-  have hgW : W.ι (genericPoint W.toScheme) = genericPoint (Spec R) := W.ι_genericPoint
-  have hstar : (f ∣_ W ≫ e.hom) ≫ Spec.map κ = (f ⁻¹ᵁ W).ι ≫ f := by
-    rw [Category.assoc, hedef, hκdef, basicOpenIsoSpecAway_hom_SpecMap, morphismRestrict_ι]
+    (AlgebraicGeometry.Scheme.Opens.ι_genericPoint (f ⁻¹ᵁ W))
+  have hgW : W.ι (genericPoint W.toScheme) = genericPoint (AlgebraicGeometry.Spec R) := (AlgebraicGeometry.Scheme.Opens.ι_genericPoint W)
+  have hstar : (f ∣_ W ≫ e.hom) ≫ AlgebraicGeometry.Spec.map κ = (f ⁻¹ᵁ W).ι ≫ f := by
+    rw [Category.assoc, hedef, hκdef, AlgebraicGeometry.basicOpenIsoSpecAway_hom_SpecMap, AlgebraicGeometry.morphismRestrict_ι]
   have hrestrict : (f ∣_ W) (genericPoint (f ⁻¹ᵁ W).toScheme) = genericPoint W.toScheme := by
     refine W.ι.isOpenEmbedding.injective ?_
-    rw [hgW, ← Scheme.Hom.comp_apply, morphismRestrict_ι, Scheme.Hom.comp_apply, hj, hgen]
+    rw [hgW, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι, AlgebraicGeometry.Scheme.Hom.comp_apply, hj, hgen]
   have hgA : (f ∣_ W ≫ e.hom) (genericPoint (f ⁻¹ᵁ W).toScheme) =
-      genericPoint (Spec (CommRingCat.of (Localization.Away a))) := by
-    rw [Scheme.Hom.comp_apply, hrestrict]
+      genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away a))) := by
+    rw [AlgebraicGeometry.Scheme.Hom.comp_apply, hrestrict]
     exact apply_genericPoint_of_isIso e
   -- The residue field of the restricted source at its generic point, identified with `κ(ηₓ)`.
   set ε : X.residueField (genericPoint X) ≅
@@ -153,7 +155,7 @@ theorem exists_open_geometricallyIrreducible_of_awayModel {R : CommRingCat.{u}} 
   -- The two `R_a`-algebra structures on the generic residue field agree.
   have hcompat : φ ≫ CommRingCat.ofHom (algebraMap ↥S
         ↥((f ⁻¹ᵁ W).toScheme.residueField (genericPoint (f ⁻¹ᵁ W).toScheme))) =
-      (Scheme.ΓSpecIso (CommRingCat.of (Localization.Away a))).inv ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (Localization.Away a))).inv ≫
         (f ∣_ W ≫ e.hom).appTop ≫
           (f ⁻¹ᵁ W).toScheme.Γevaluation (genericPoint (f ⁻¹ᵁ W).toScheme) := by
     refine hom_ext_of_away a ?_
@@ -161,23 +163,23 @@ theorem exists_open_geometricallyIrreducible_of_awayModel {R : CommRingCat.{u}} 
         X.Γevaluation ((f ⁻¹ᵁ W).ι (genericPoint (f ⁻¹ᵁ W).toScheme)) ≫
           ((f ⁻¹ᵁ W).ι).residueFieldMap (genericPoint (f ⁻¹ᵁ W).toScheme) := by
       rw [hεhom, ← Category.assoc, Scheme.Γevaluation_residueFieldCongr_inv hj]
-    have hRHS : ((Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation (genericPoint X)) ≫ ε.hom =
-        (Scheme.ΓSpecIso R).inv ≫ f.appTop ≫
+    have hRHS : ((AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫ X.Γevaluation (genericPoint X)) ≫ ε.hom =
+        (AlgebraicGeometry.Scheme.ΓSpecIso R).inv ≫ f.appTop ≫
           X.Γevaluation ((f ⁻¹ᵁ W).ι (genericPoint (f ⁻¹ᵁ W).toScheme)) ≫
             ((f ⁻¹ᵁ W).ι).residueFieldMap (genericPoint (f ⁻¹ᵁ W).toScheme) := by
       rw [Category.assoc, Category.assoc, hcongr]
-    rw [← hκdef, Scheme.ΓSpecIso_inv_naturality_assoc, ← Scheme.Hom.comp_appTop_assoc, hstar,
-      Scheme.Hom.comp_appTop_assoc, ← Scheme.Γevaluation_naturality, hmapS]
+    rw [← hκdef, AlgebraicGeometry.Scheme.ΓSpecIso_inv_naturality_assoc, ← AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, hstar,
+      AlgebraicGeometry.Scheme.Hom.comp_appTop_assoc, ← AlgebraicGeometry.Scheme.Γevaluation_naturality, hmapS]
     refine Eq.trans ?_ hRHS
     rw [← hmodel]
     simp only [Category.assoc]
   -- The geometrically irreducible generic fibre, read over `Spec R_a`.
-  have hfib : GeometricallyIrreducible ((f ∣_ W ≫ e.hom).fiberToSpecResidueField
-      (genericPoint (Spec (CommRingCat.of (Localization.Away a))))) := by
+  have hfib : AlgebraicGeometry.GeometricallyIrreducible ((f ∣_ W ≫ e.hom).fiberToSpecResidueField
+      (genericPoint (AlgebraicGeometry.Spec (CommRingCat.of (Localization.Away a))))) := by
     rw [← apply_genericPoint_of_isIso e]
-    refine (prop_fiberToSpecResidueField_comp_iso_iff (P := @GeometricallyIrreducible)
+    refine (prop_fiberToSpecResidueField_comp_iso_iff (P := @AlgebraicGeometry.GeometricallyIrreducible)
       (f ∣_ W) e _).mpr ((prop_fiberToSpecResidueField_of_morphismRestrict
-        (P := @GeometricallyIrreducible) f W _).mpr ?_)
+        (P := @AlgebraicGeometry.GeometricallyIrreducible) f W _).mpr ?_)
     rwa [hgW]
   obtain ⟨V, hVne, hV⟩ := exists_open_geometricallyIrreducible_of_specModel φ hφ
     (f ∣_ W ≫ e.hom) hgA hfrac' hcompat hfib
@@ -186,3 +188,4 @@ theorem exists_open_geometricallyIrreducible_of_awayModel {R : CommRingCat.{u}} 
 end AlgebraicGeometry
 
 end
+end Stacks

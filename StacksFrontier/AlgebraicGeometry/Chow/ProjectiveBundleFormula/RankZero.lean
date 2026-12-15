@@ -49,7 +49,7 @@ theorem isZero_of_isFiniteLocallyFreeOfRank_zero
     ‹_›
   refine Stacks.AlgebraicGeometry.Tag01XJUniformVanishing.isZero_of_isZero_restrict U
     (top_unique fun x _ ↦ Opens.mem_iSup.2 ⟨x, hU x⟩) E fun x ↦ ?_
-  exact (SheafOfModules.isZero_free_of_isEmpty _).of_iso (e x).some
+  exact (Root.SheafOfModules.isZero_free_of_isEmpty _).of_iso (e x).some
 
 /-- **The projective bundle of a module of rank zero is empty.** The tautological map
 `π^*ℰ ⟶ 𝒪_{𝐏(ℰ)}(1)` is an epimorphism out of a zero object, so the twist is zero; being also

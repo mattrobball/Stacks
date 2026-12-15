@@ -44,9 +44,10 @@ independent module universe by the exact universe enlargement
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -102,7 +103,7 @@ public theorem derivedCompleteModules_isWeakSerreClass_and_homology_iff
       Stacks.DerivedProducts.hasProductsOfShape_derivedCategory
     let C : ObjectProperty (ModuleCat.{v} A) :=
       fun M => IsDerivedCompleteModule I M
-    C.IsWeakSerreClass ∧
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass C) ∧
       ∀ K : DerivedCategory (ModuleCat.{v} A),
         (∀ n : ℤ, C ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) n).obj K)) ↔
           IsDerivedComplete I K := by
@@ -116,13 +117,13 @@ public theorem derivedCompleteModules_isWeakSerreClass_and_homology_iff
   let F := AdicKoszul.moduleUniverseLift.{u, v} A
   let P : ObjectProperty (ModuleCat.{max u v} (ULift.{v} A)) :=
     fun M => IsDerivedCompleteModule J M
-  have hP1 : P.IsWeakSerreClass :=
+  have hP1 : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) :=
     DerivedCompleteRecurrence.isWeakSerreClass_isDerivedCompleteModule J
   have hP2 : ∀ K : DerivedCategory (ModuleCat.{max u v} (ULift.{v} A)),
       (∀ n : ℤ, P ((DerivedCategory.homologyFunctor
         (ModuleCat.{max u v} (ULift.{v} A)) n).obj K)) ↔ IsDerivedComplete J K := fun K =>
     (isDerivedComplete_iff_forall_isDerivedCompleteModule_homology J K).symm
-  have : P.IsWeakSerreClass := hP1
+  have : (CategoryTheory.ObjectProperty.IsWeakSerreClass P) := hP1
   dsimp only
   refine ⟨DerivedCompleteRecurrence.isWeakSerreClass_isDerivedCompleteModule I, ?_⟩
   intro K
@@ -131,7 +132,7 @@ public theorem derivedCompleteModules_isWeakSerreClass_and_homology_iff
   let e : (DerivedCategory.homologyFunctor (ModuleCat.{max u v} (ULift.{v} A)) n).obj
         (F.mapDerivedCategory.obj K) ≅
       F.obj ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) n).obj K) :=
-    (F.mapDerivedCategoryCompHomologyFunctorIso n).app K
+    ((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso F n)).app K
   exact (completeModule_universeLift_iff A I _).symm.trans (P.prop_iff_of_iso e).symm
 
 end AdicWeakSerre
@@ -139,3 +140,4 @@ end AdicWeakSerre
 end
 
 end
+end Stacks

@@ -36,9 +36,11 @@ transport `P` across the comparison isomorphisms.
 * [Stacks Project, Tag 0BBL](https://stacks.math.columbia.edu/tag/0BBL)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,7 +65,7 @@ theorem GermOfScheme.isEtaleLocal_stalk_property (P : (R : Type u) → [CommRing
   obtain ⟨U, hU, hxU, V, hV, hUV, hAffineEtale⟩ :=
     (etale_iff_forall_etaleAt r.hom).mp hEtale xR
   let x : U := ⟨xR, hxU⟩
-  have hxV : r.hom xR ∈ V := (Scheme.Hom.mem_preimage (f := r.hom)).mp (hUV hxU)
+  have hxV : r.hom xR ∈ V := (AlgebraicGeometry.Scheme.Hom.mem_preimage (f := r.hom)).mp (hUV hxU)
   let y : V := ⟨S.point, r.map_point ▸ hxV⟩
   let p : Ideal Γ(S.scheme, V) := (hV.primeIdealOf y).asIdeal
   let q : Ideal Γ(r.source.toScheme, U) := (hU.primeIdealOf x).asIdeal
@@ -71,12 +73,12 @@ theorem GermOfScheme.isEtaleLocal_stalk_property (P : (R : Type u) → [CommRing
     change ((hU.primeIdealOf x).asIdeal).comap (r.hom.appLE V U hUV).hom =
       (hV.primeIdealOf y).asIdeal
     simpa [xR, x, y, p, q, r.map_point] using congrArg PrimeSpectrum.asIdeal
-      (IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU)
+      (AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU)
   let : Algebra Γ(S.scheme, V) Γ(r.source.toScheme, U) :=
     (r.hom.appLE V U hUV).hom.toAlgebra
   let : Algebra.Etale Γ(S.scheme, V) Γ(r.source.toScheme, U) := hAffineEtale
   have hLoc := hP p q hpq
-  have key {Y : Scheme.{u}} {W : Y.Opens} (hW : IsAffineOpen W) (y : W) :
+  have key {Y : AlgebraicGeometry.Scheme.{u}} {W : Y.Opens} (hW : AlgebraicGeometry.IsAffineOpen W) (y : W) :
       P (Y.presheaf.stalk y) ↔ P (Localization.AtPrime (hW.primeIdealOf y).asIdeal) := by
     let : Algebra Γ(Y, W) (Y.presheaf.stalk y) :=
       TopCat.Presheaf.algebra_section_stalk Y.presheaf y
@@ -89,3 +91,4 @@ theorem GermOfScheme.isEtaleLocal_stalk_property (P : (R : Type u) → [CommRing
 end AlgebraicGeometry
 
 end
+end Stacks

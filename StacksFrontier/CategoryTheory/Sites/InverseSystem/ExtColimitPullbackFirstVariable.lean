@@ -39,7 +39,6 @@ equivalence of sheaf categories.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
-open CategoryTheory.Sites.InverseSystem
 
 universe v u w w₁ w₂ w₃ w₄ w₅ jv ju tv tu y z
 
@@ -49,7 +48,7 @@ variable {J : Type ju} [Category.{jv} J] {T : J → Type tu} [∀ i, Category.{t
   {S : Type y} [Category.{z} S]
 
 /-- Transposing the unit followed by a comparison `ε` is natural in the object. -/
-private theorem homEquiv_symm_unit_comp_naturality {X Y Z : Type*} [Category X] [Category Y]
+private theorem _root_.Stacks.CategoryTheory.PushforwardCocone.homEquiv_symm_unit_comp_naturality {X Y Z : Type*} [Category X] [Category Y]
     [Category Z] {L : X ⥤ Y} {R : Y ⥤ X} {L₁ : X ⥤ Z} {R₁ : Z ⥤ X} {Q : Z ⥤ Y} (adj : L ⊣ R)
     (adj₁ : L₁ ⊣ R₁) (ε : R₁ ⟶ Q ⋙ R) {F F' : X} (g : F ⟶ F') :
     L.map g ≫ (adj.homEquiv F' _).symm (adj₁.unit.app F' ≫ ε.app (L₁.obj F')) =
@@ -64,19 +63,19 @@ private theorem homEquiv_symm_unit_comp_naturality {X Y Z : Type*} [Category X] 
   exact (adj₁.unit_naturality g).symm
 
 /-- **The transition map of the system of inverse images is natural** in the sheaf. -/
-theorem transitionPushforward_naturality {P : ∀ {i j : J}, (i ⟶ j) → (T i ⥤ T j)}
+theorem _root_.Stacks.CategoryTheory.PushforwardCocone.transitionPushforward_naturality {P : ∀ {i j : J}, (i ⟶ j) → (T i ⥤ T j)}
     {L : ∀ i, S ⥤ T i} {R : ∀ i, T i ⥤ S} (adj : ∀ i, L i ⊣ R i)
     (e : ∀ {i j : J} (a : i ⟶ j), P a ⋙ R j ≅ R i) {F F' : S} (g : F ⟶ F') {i j : J}
     (a : i ⟶ j) :
-    (L j).map g ≫ transitionPushforward adj e F' a =
-      transitionPushforward adj e F a ≫ (P a).map ((L i).map g) :=
-  homEquiv_symm_unit_comp_naturality (adj j) (adj i) (e a).inv g
+    (L j).map g ≫ Stacks.CategoryTheory.PushforwardCocone.transitionPushforward adj e F' a =
+      Stacks.CategoryTheory.PushforwardCocone.transitionPushforward adj e F a ≫ (P a).map ((L i).map g) :=
+  Stacks.CategoryTheory.PushforwardCocone.homEquiv_symm_unit_comp_naturality (adj j) (adj i) (e a).inv g
 
 end CategoryTheory.PushforwardCocone
 
 namespace Stacks.WeakSites.ExtColimit
 
-open InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
+open InverseSystemOfFiniteSites _root_.Stacks.CategoryTheory.Sites.InverseSystem.InverseSystemOfFiniteSites Stacks.Homology Stacks.WeakSites.ColimitSiteCohomology
 
 section Corepresenting
 

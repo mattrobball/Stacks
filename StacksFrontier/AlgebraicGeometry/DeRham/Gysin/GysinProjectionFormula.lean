@@ -35,13 +35,13 @@ convention of 0FNH. The statement proved here is the corrected one.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.SupportedComplexes
 open Stacks.DeRham.CohomologicalGysin
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.Cohomology.GlobalKunneth (baseSections baseRing)
 open Stacks.Cohomology.DerivedGlobalCupProduct (cohomologyModule)
-open AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (moduleDerived canonicalPairingModule tensorBifunctorNat
   baseRingedSpace multiplicationInt)
 
 universe u
@@ -92,7 +92,7 @@ attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
 
 section Geometric
 
-open AlgebraicGeometry.Scheme.Hom Stacks.Gysin
+open _root_.AlgebraicGeometry.Scheme.Hom Stacks.Gysin
 open Stacks.AlgebraicGeometry.ConormalEquations (ConormalRank)
 open Stacks.AlgebraicGeometry.RegularIdealSheaf (IsKoszulRegularImmersion)
 
@@ -128,16 +128,16 @@ between the two is needed. -/
 abbrev hodgeCupStructureSheaf (π : X ⟶ S) (p p' : ℕ) (i j : ℤ) :=
   canonicalPairingModule (A := X.sheaf)
     (singleTensorMult (X := X.toRingedSpace)
-      (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (p : ℤ)
+      (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (p : ℤ)
         (p' : ℤ)) 0 0 0 rfl) i j
 
 /-- The restriction `α ↦ α|_Z` of a Hodge class to the closed subscheme. -/
 def hodgeRestriction (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) (p q : ℕ) :
-    Hgroup X.ringCatSheaf ⊤ q (relativeDifferentialForms π (p : ℤ)) ⟶
-      Hgroup Z.ringCatSheaf ⊤ q (relativeDifferentialForms (i ≫ π) (p : ℤ)) :=
-  (Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)) ≫
+    Hgroup X.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) ⟶
+      Hgroup Z.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (i ≫ π) (p : ℤ)) :=
+  (Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
     ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i q).app
-      ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).inv
+      ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).inv
 
 /-- **The Gysin map of Tag 0G8A on the restriction of a class, as a single map on cohomology**:
 `γ^{p,q}(α|_Z)` is the map induced by right multiplication by `γ^0(1)` along the pairing of
@@ -147,56 +147,56 @@ theorem gysinHodgeFormsMap_hodgeRestriction (i : Z ⟶ X) [IsClosedImmersion i]
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
-    (α : Hgroup X.ringCatSheaf ⊤ q (relativeDifferentialForms π (p : ℤ))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))))))
+    (α : Hgroup X.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))) :
     (Stacks.DeRham.CohomologicalGysin.gysinHodgeFormsMapOfConormalRank i π p hE hvan q).hom
         ((hodgeRestriction i π p q).hom α) =
-      (cohomologyMapOfSingleHom X.toRingedSpace (relativeDifferentialForms π (p : ℤ))
-        (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) c q
+      (cohomologyMapOfSingleHom X.toRingedSpace (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) c q
         ((DerivedCategory.singleFunctor _ (c : ℤ)).map (rightMulTensor (X := X.toRingedSpace)
           (Stacks.RingedSpace.ofBilinearSheaf (conormalWedgePair i π c p))
           (conormalUnitClass i π
-            (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+            (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
             (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE))) ≫
           formsGysinEdge i π c ((p : ℤ) + (c : ℤ)) hvan)).hom α := by
   have hR := formRestriction_comp_gysinHom i π p hE
-    (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+    (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
     (fun _ f _ hV => eqToHom_app_gysinWedgeOn_one π f hV) _
     (fun a V hV x => Stacks.DeRham.CohomologicalGysin.conormalGysinHom_app i π p hE a V hV x) _
     (fun a V hV x => Stacks.DeRham.CohomologicalGysin.conormalGysinHom_app i π 0 hE a V hV x)
   have e₁ : rightMulTensor (X := X.toRingedSpace)
       (Stacks.RingedSpace.ofBilinearSheaf (conormalWedgePair i π c p))
       (conormalUnitClass i π
-        (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+        (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
         (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE)) =
-      formRestriction i π (p : ℤ) ≫ Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π p hE :=
+      AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ) ≫ Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π p hE :=
     (rightMulTensor_ofBilinearSheaf _ _).trans hR.symm
   have e₂ : (DerivedCategory.singleFunctor _ (c : ℤ)).map (rightMulTensor (X := X.toRingedSpace)
       (Stacks.RingedSpace.ofBilinearSheaf (conormalWedgePair i π c p))
       (conormalUnitClass i π
-        (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+        (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
         (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE))) ≫
         formsGysinEdge i π c ((p : ℤ) + (c : ℤ)) hvan =
-      (DerivedCategory.singleFunctor _ (c : ℤ)).map (formRestriction i π (p : ℤ)) ≫
+      (DerivedCategory.singleFunctor _ (c : ℤ)).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)) ≫
         ((DerivedCategory.singleFunctor _ (c : ℤ)).map
           ((Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π p hE) ≫
             (Stacks.DeRham.CohomologicalGysin.conormalGysinTargetIso i π c p).hom) ≫
         supportedGysinEdge (Set.range i.base) i.isClosedEmbedding.isClosed_range (c : ℤ)
           ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-            (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) hvan) :=
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) hvan) :=
     e2_chase (DerivedCategory.singleFunctor X.Modules (c : ℤ)) _ _ _ _ _ e₁
   have hsplit := Stacks.DeRham.GysinProjection.cohomologyMapOfSingleHom_single_comp X.toRingedSpace
-    (relativeDifferentialForms π (p : ℤ)) (pushforwardRelativeForms i π (p : ℤ))
-    (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) c q (formRestriction i π (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) (pushforwardRelativeForms i π (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) c q (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ))
     ((DerivedCategory.singleFunctor _ (c : ℤ)).map
         ((Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π p hE) ≫
           (Stacks.DeRham.CohomologicalGysin.conormalGysinTargetIso i π c p).hom) ≫
       supportedGysinEdge (Set.range i.base) i.isClosedEmbedding.isClosed_range (c : ℤ)
         ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) hvan)
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))) hvan)
   have hnat := Stacks.DeRham.GysinProjection.comparisonIsNatural X.toRingedSpace c q
-    (relativeDifferentialForms π (p : ℤ)) (pushforwardRelativeForms i π (p : ℤ))
-    (formRestriction i π (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) (pushforwardRelativeForms i π (p : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ))
   have hk := ((congrArg (cohomologyMapOfSingleHom X.toRingedSpace _ _ c q) e₂).trans hsplit).trans
     (congrArg (· ≫ _) hnat)
   unfold Stacks.DeRham.CohomologicalGysin.gysinHodgeFormsMapOfConormalRank
@@ -204,13 +204,13 @@ theorem gysinHodgeFormsMap_hodgeRestriction (i : Z ⟶ X) [IsClosedImmersion i]
     Stacks.DeRham.CohomologicalGysin.gysinHodgeMap
     Stacks.DeRham.CohomologicalGysin.gysinHodgeMapOfClosed hodgeRestriction
   have hk' := A1_chase
-    ((Hfunctor X.ringCatSheaf ⊤ q).map (formRestriction i π (p : ℤ)))
+    ((Hfunctor X.ringCatSheaf ⊤ q).map (AlgebraicGeometry.Scheme.Hom.formRestriction i π (p : ℤ)))
     ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i q).app
-      ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).inv
+      ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).inv
     ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i q).app
-      ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom
+      ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) p⟩).hom
     (gysinCohomologyMap (Set.range i.base) i.isClosedEmbedding.isClosed_range c
-      (pushforwardRelativeForms i π (p : ℤ)) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan
+      (pushforwardRelativeForms i π (p : ℤ)) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ))) hvan
       ((Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π p hE) ≫
         (Stacks.DeRham.CohomologicalGysin.conormalGysinTargetIso i π c p).hom) q)
     _ (Iso.inv_hom_id _) hk
@@ -261,16 +261,16 @@ theorem formsGysinEdge_eqToHom (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S
     (hvan : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π d))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d))))
     (hvan' : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π d')))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π d')))) :
     formsGysinEdge i π c d hvan ≫ (DerivedCategory.singleFunctor X.Modules ((0 : ℕ) : ℤ)).map
-        (eqToHom (congrArg (relativeDifferentialForms π) h)) =
+        (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) h)) =
       (DerivedCategory.singleFunctor X.Modules (c : ℤ)).map
         ((Stacks.Perfect.SupportedFraction.supportCohomologySheafFunctor (isClosed_range_base i)
-          (c : ℤ)).map (eqToHom (congrArg (relativeDifferentialForms π) h))) ≫
+          (c : ℤ)).map (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) h))) ≫
         formsGysinEdge i π c d' hvan' := by
   subst h
   simp only [eqToHom_refl, CategoryTheory.Functor.map_id, Category.comp_id, Category.id_comp]
@@ -280,11 +280,11 @@ the class of the restriction of `1` to `Z`. -/
 theorem cohomologyPushforwardIso_oneFormCohomologyClass (i : Z ⟶ X) [IsClosedImmersion i]
     (π : X ⟶ S) :
     (((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i 0).app
-        ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom).hom
+        ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom).hom
         (Stacks.DeRham.GysinProjection.oneFormCohomologyClass (i ≫ π)) =
       sectionClass (X := X.toRingedSpace) (subschemeFormUnit i π) := by
-  have h := congrArg (fun φ => (φ.app ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom
-      ((relativeDifferentialFormsAlgebra (i ≫ π)).one.eval (Opposite.op ⊤)))
+  have h := congrArg (fun φ => (φ.app ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra (i ≫ π)).one.eval (Opposite.op ⊤)))
     (Stacks.AffineCohomologyResolution.cohomologyPushforwardIso_zero_hom i)
   refine h.trans ?_
   unfold sectionClass
@@ -296,51 +296,51 @@ theorem gysinHodgeFormsMap_one (i : Z ⟶ X) [IsClosedImmersion i]
     (hvan₀ : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))))))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))))))
     (hvanL : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π (c : ℤ))))) :
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))))) :
     ((Hfunctor X.ringCatSheaf ⊤ (0 + c)).map
-        (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))).hom
+        (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))).hom
       ((Stacks.DeRham.CohomologicalGysin.gysinHodgeFormsMapOfConormalRank i π 0 hE hvan₀ 0).hom
         (Stacks.DeRham.GysinProjection.oneFormCohomologyClass (i ≫ π))) =
     (cohomologyMapOfSingleHom X.toRingedSpace (conormalSource i π c)
-        (relativeDifferentialForms π (c : ℤ)) c 0 (formsGysinEdge i π c (c : ℤ) hvanL)).hom
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) c 0 (formsGysinEdge i π c (c : ℤ) hvanL)).hom
       (sectionClass (X := X.toRingedSpace) (conormalUnitClass i π
-        (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+        (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
         (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE))) := by
   have hedge := formsGysinEdge_eqToHom i π c (natCast_zero_add c) hvan₀ hvanL
   have hcomp := cohomologyMapOfSingleHom_comp_single (Y := X.toRingedSpace)
     (pushforwardRelativeForms i π ((0 : ℕ) : ℤ))
-    (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) (relativeDifferentialForms π (c : ℤ))
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ))
     c 0 ((DerivedCategory.singleFunctor _ (c : ℤ)).map
         (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE) ≫
       formsGysinEdge i π c (((0 : ℕ) : ℤ) + (c : ℤ)) hvan₀)
-    (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+    (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
   have hsc := cohomologyMapOfSingleHom_single_comp_sectionClass (Y := X.toRingedSpace)
     (pushforwardRelativeForms i π ((0 : ℕ) : ℤ)) (conormalSource i π c)
-    (relativeDifferentialForms π (c : ℤ)) c
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) c
     (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE ≫
-      gysinDegreeShift i π (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c))))
+      gysinDegreeShift i π (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c))))
     (formsGysinEdge i π c (c : ℤ) hvanL) (subschemeFormUnit i π)
   have hone := cohomologyPushforwardIso_oneFormCohomologyClass i π
   have hφ : (DerivedCategory.singleFunctor _ (c : ℤ)).map
         (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE ≫
-          gysinDegreeShift i π (eqToHom (congrArg (relativeDifferentialForms π)
+          gysinDegreeShift i π (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π)
             (natCast_zero_add c)))) ≫ formsGysinEdge i π c (c : ℤ) hvanL =
       ((DerivedCategory.singleFunctor _ (c : ℤ)).map
           (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE) ≫
         formsGysinEdge i π c (((0 : ℕ) : ℤ) + (c : ℤ)) hvan₀) ≫
         (DerivedCategory.singleFunctor _ ((0 : ℕ) : ℤ)).map
-          (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c))) :=
+          (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c))) :=
     hφ_chase (DerivedCategory.singleFunctor X.Modules (c : ℤ)) _ _ _ _ _ hedge
   have key := (congrArg (cohomologyMapOfSingleHom X.toRingedSpace _ _ c 0) hφ).trans hcomp
   have hγ : Stacks.DeRham.CohomologicalGysin.gysinHodgeFormsMapOfConormalRank i π 0 hE hvan₀ 0 =
       ((Stacks.AffineCohomologyResolution.cohomologyPushforwardIso i 0).app
-        ⟨_, isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom ≫
+        ⟨_, AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms (i ≫ π) 0⟩).hom ≫
         cohomologyMapOfSingleHom X.toRingedSpace (pushforwardRelativeForms i π ((0 : ℕ) : ℤ))
-          (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) c 0
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) c 0
           ((DerivedCategory.singleFunctor _ (c : ℤ)).map
               (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE) ≫
             formsGysinEdge i π c (((0 : ℕ) : ℤ) + (c : ℤ)) hvan₀) := by
@@ -352,9 +352,9 @@ theorem gysinHodgeFormsMap_one (i : Z ⟶ X) [IsClosedImmersion i]
       (Functor.map_comp_assoc (DerivedCategory.singleFunctor X.Modules (c : ℤ)) _ _ _)
   rw [hγ]
   exact (congrArg (fun x => ((Hfunctor X.ringCatSheaf ⊤ (0 + c)).map
-      (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))).hom
+      (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))).hom
       ((cohomologyMapOfSingleHom X.toRingedSpace (pushforwardRelativeForms i π ((0 : ℕ) : ℤ))
-        (relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) c 0
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((0 : ℕ) : ℤ) + (c : ℤ))) c 0
         ((DerivedCategory.singleFunctor _ (c : ℤ)).map
             (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE) ≫
           formsGysinEdge i π c (((0 : ℕ) : ℤ) + (c : ℤ)) hvan₀)).hom x)) hone).trans
@@ -390,8 +390,8 @@ the sign (-1)^{qc} of More on Algebra Tag 0FNH"]
 theorem gysinHodgeFormsMapOfConormalRank_hodgeRestriction (i : Z ⟶ X) [IsClosedImmersion i]
     [LocallyOfFinitePresentation i] (π : X ⟶ S) [Smooth π] {c : ℕ} (hE : ConormalRank i c)
     (hK : IsKoszulRegularImmersion i) (p q : ℕ)
-    (α : Hgroup X.ringCatSheaf ⊤ q (relativeDifferentialForms π (p : ℤ))) :
-    (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
+    (α : Hgroup X.ringCatSheaf ⊤ q (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ))) :
+    (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + (c : ℤ)))
         0 (q + c) ((q : ℤ) + (c : ℤ)) (by push_cast; ring)).hom
       ((Stacks.DeRham.CohomologicalGysin.gysinHodgeFormsMapOfConormalRank i π p hE
         (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms
@@ -399,12 +399,12 @@ theorem gysinHodgeFormsMapOfConormalRank_hodgeRestriction (i : Z ⟶ X) [IsClose
         ((hodgeRestriction i π p q).hom α)) =
     ((q : ℤ) * (c : ℤ)).negOnePow •
       (hodgeCupStructureSheaf π p c q c).hom
-        ((hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (p : ℤ)) 0 q q
+        ((hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) 0 q q
           (by simp)).hom α ⊗ₜ
-        (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (c : ℤ)) 0 (0 + c)
+        (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) 0 (0 + c)
           c (by push_cast; ring)).hom
           ((Hfunctor X.ringCatSheaf ⊤ (0 + c)).map
-            (eqToHom (congrArg (relativeDifferentialForms π) (by push_cast; ring)))
+            (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (by push_cast; ring)))
             ((Stacks.DeRham.CohomologicalGysin.gysinHodgeFormsMapOfConormalRank i π 0 hE
               (Stacks.DeRham.GysinCohomologyDeRhamKoszul.supportVanishing_relativeDifferentialForms
                 i π hK c hE 0) 0).hom
@@ -416,23 +416,23 @@ theorem gysinHodgeFormsMapOfConormalRank_hodgeRestriction (i : Z ⟶ X) [IsClose
   have hvanL : ∀ j : ℤ, j < (c : ℤ) →
       IsZero (localCohomologySheafOfComplex X.toRingedSpace (Set.range i.base)
         i.isClosedEmbedding.isClosed_range j ((DerivedCategory.singleFunctor _ (0 : ℤ)).obj
-          (relativeDifferentialForms π (c : ℤ)))) := by
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)))) := by
     rwa [natCast_zero_add] at hvan₀
   have hA1 := gysinHodgeFormsMap_hodgeRestriction i π hE p q hvanP α
   have hA2 := gysinHodgeFormsMap_one i π hE hvan₀ hvanL
   have hC := cup_of_edgeTensorMatching (X := X.toRingedSpace) c q
-    (SheafOfModules.GradedAlgebra.mulSheaf (relativeDifferentialFormsAlgebra π) (p : ℤ) (c : ℤ))
+    (SheafOfModules.GradedAlgebra.mulSheaf (AlgebraicGeometry.Scheme.Hom.relativeDifferentialFormsAlgebra π) (p : ℤ) (c : ℤ))
     (Stacks.RingedSpace.ofBilinearSheaf (conormalWedgePair i π c p))
     (formsGysinEdge i π c (c : ℤ) hvanL) (formsGysinEdge i π c ((p : ℤ) + (c : ℤ)) hvanP)
     (edgeTensorMatching_conormalWedge i π hE p hvanL hvanP)
     (conormalUnitClass i π
-      (eqToHom (congrArg (relativeDifferentialForms π) (natCast_zero_add c)))
+      (eqToHom (congrArg (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π) (natCast_zero_add c)))
       (Stacks.DeRham.CohomologicalGysin.conormalGysinHom i π 0 hE)) α
   refine (congrArg _ hA1).trans (hC.trans ?_)
   exact congrArg (fun y => ((q : ℤ) * (c : ℤ)).negOnePow • (hodgeCupStructureSheaf π p c q c).hom
-    ((hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (p : ℤ)) 0 q q
+    ((hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ)) 0 q q
       (by simp)).hom α ⊗ₜ
-      (hgroupModuleShiftIso (X := X.toRingedSpace) (relativeDifferentialForms π (c : ℤ)) 0 (0 + c)
+      (hgroupModuleShiftIso (X := X.toRingedSpace) (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (c : ℤ)) 0 (0 + c)
         c (by push_cast; ring)).hom y)) hA2.symm
 
 end Geometric

@@ -44,13 +44,14 @@ ringed site.
 * [Stacks Project, Tag 073E](https://stacks.math.columbia.edu/tag/073E)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -59,8 +60,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The ring map `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)` attached to a morphism `f : X ⟶ Y` of algebraic
@@ -103,8 +105,8 @@ def derivedGlobalSectionsPushforwardIso (f : X ⟶ Y) (i : ℕ) :
           (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived i ⋙
         globalSectionsRestrictScalars B S hS f) :=
   have := hasInjectiveResolutions_modules B S hS X.obj X.property
-  Functor.rightDerivedIsoOfNatIso (globalSectionsPushforwardIsoSite B S hS f) i ≪≫
-    @Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
+  CategoryTheory.Functor.rightDerivedIsoOfNatIso (globalSectionsPushforwardIsoSite B S hS f) i ≪≫
+    @CategoryTheory.Functor.rightDerivedCompIso _ _ _ _ _ _ _ _ _ _
       (globalSectionsFunctor.{u + 1, u, u, u}
         (ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)) _
       (globalSectionsRestrictScalars B S hS f) _ _ i
@@ -116,7 +118,7 @@ the ring map `Γ(Y, 𝒪_Y) ⟶ Γ(X, 𝒪_X)`. -/
   ringed sites, as a chosen isomorphism and with nothing carried"]
 def cohomologyPushforwardIsoOfIsFlatOfIsAffineHom (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
-    (hF : F.IsQuasicoherentOnSite) (i : ℕ) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     ((globalSectionsRestrictScalars B S hS f).obj
@@ -135,7 +137,7 @@ map `H^i(Y, 𝓖) ⟶ H^i(X, f^*𝓖)`: `H^i(Y, −)` of the unit `𝓖 ⟶ f_*f
 the identification of `H^i(X, f^*𝓖)` with `H^i(Y, f_*f^*𝓖)`. -/
 def cohomologyPullbackMap (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hG : G.IsQuasicoherentOnSite) (i : ℕ) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     (((globalSectionsFunctor.{u + 1, u, u, u}
@@ -156,7 +158,7 @@ def cohomologyPullbackMap (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
 /-- `AlgebraicGeometry.Space.cohomologyPullbackMap` unfolded. -/
 theorem cohomologyPullbackMap_eq (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hG : G.IsQuasicoherentOnSite) (i : ℕ) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     cohomologyPullbackMap B S hS f haff hflat G hG i =
@@ -173,7 +175,7 @@ theorem cohomologyPullbackMap_eq (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
 `𝓖 ⟶ f_*f^*𝓖`. -/
 theorem cohomologyPullbackMap_fac (f : X ⟶ Y) (haff : IsAffineHom B S hS f.hom)
     (hflat : IsFlat B S hS f.hom) (G : Modules.{u, u} B S hS Y.obj Y.property)
-    (hG : G.IsQuasicoherentOnSite) (i : ℕ) :
+    (hG : (SheafOfModules.IsQuasicoherentOnSite G)) (i : ℕ) :
     have := hasInjectiveResolutions_modules B S hS X.obj X.property
     have := enoughInjectives_modules B S hS Y.obj Y.property
     cohomologyPullbackMap B S hS f haff hflat G hG i ≫
@@ -192,3 +194,4 @@ end AlgebraicGeometry.Space
 end
 
 end
+end Stacks

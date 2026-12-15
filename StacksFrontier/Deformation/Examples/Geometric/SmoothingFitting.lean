@@ -58,7 +58,8 @@ dimension of the local rings of such schemes.
 
 @[expose] public noncomputable section
 
-open TensorProduct AlgebraicGeometry CategoryTheory TopologicalSpace
+namespace Stacks
+open _root_.TensorProduct _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
@@ -212,8 +213,8 @@ theorem fittingIdeal_kaehler_stalk_eq_top_of_mem_smoothLocus [LocallyOfFiniteTyp
   have := hU.isLocalization_stalk ⟨x, hxU⟩
   let P : PrimeSpectrum Γ(X, U) := hU.primeIdealOf ⟨x, hxU⟩
   have hsm : Algebra.IsSmoothAt k P.asIdeal := isSmoothAt_primeIdealOf f hU ⟨x, hxU⟩ hx
-  have hloc : localKrullDim (PrimeSpectrum Γ(X, U)) P ≤ 1 := by
-    rw [← topologicalKrullDimAt_eq_localKrullDim]
+  have hloc : TopologicalSpace.localKrullDim (PrimeSpectrum Γ(X, U)) P ≤ 1 := by
+    rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
     calc topologicalKrullDimAt (PrimeSpectrum Γ(X, U)) P
         ≤ topologicalKrullDim (PrimeSpectrum Γ(X, U)) := by
           unfold topologicalKrullDimAt
@@ -266,7 +267,7 @@ theorem moduleFinite_kaehler_stalkAlgebra_and_fittingIdeal_eq [LocallyOfFiniteTy
     (U : Y.affineOpens) (y : Y) (hy : y ∈ U.val) :
     letI := stalkAlgebra A g y
     letI := Stacks.Smooth.algebraAppLE g (SmoothingCriterion.le_preimage_top g U.val)
-    letI := moduleFinite_kaehlerDifferential_appLE g U.property (isAffineOpen_top _)
+    letI := AlgebraicGeometry.moduleFinite_kaehlerDifferential_appLE g U.property (isAffineOpen_top _)
       (SmoothingCriterion.le_preimage_top g U.val)
     ∃ _ : Module.Finite (Y.presheaf.stalk y) Ω[Y.presheaf.stalk y⁄A], ∀ d : ℕ,
       fittingIdeal (R := Y.presheaf.stalk y) (M := Ω[Y.presheaf.stalk y⁄A]) (d : ℤ) =
@@ -274,7 +275,7 @@ theorem moduleFinite_kaehler_stalkAlgebra_and_fittingIdeal_eq [LocallyOfFiniteTy
           (Y.presheaf.germ U.val y hy).hom := by
   let := stalkAlgebra A g y
   let := Stacks.Smooth.algebraAppLE g (SmoothingCriterion.le_preimage_top g U.val)
-  have := moduleFinite_kaehlerDifferential_appLE g U.property (isAffineOpen_top _)
+  have := AlgebraicGeometry.moduleFinite_kaehlerDifferential_appLE g U.property (isAffineOpen_top _)
     (SmoothingCriterion.le_preimage_top g U.val)
   let K := Γ(Spec (.of A), ⊤)
   let : Algebra Γ(Y, U.val) (Y.presheaf.stalk y) :=
@@ -324,13 +325,13 @@ theorem appLE_mem_fittingIdeal_relativeDifferentials_of_forall_stalk [LocallyOfF
         fittingIdeal (R := Y.presheaf.stalk y) (M := Ω[Y.presheaf.stalk y⁄A]) (d : ℤ))
     (U : Y.affineOpens) :
     g.appLE ⊤ U.val (SmoothingCriterion.le_preimage_top g U.val) ((Scheme.ΓSpecIso (.of A)).inv a) ∈
-      (AlgebraicGeometry.fittingIdeal (Scheme.Hom.relativeDifferentials g) (d : ℤ)).ideal U := by
+      (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) (d : ℤ)).ideal U := by
   refine U.property.mem_ideal_iff.mpr fun y hy => ?_
   let := stalkAlgebra A g y
   obtain ⟨hfin, hfit⟩ := moduleFinite_kaehler_stalkAlgebra_and_fittingIdeal_eq A g U y hy
-  have hst := stalk_fittingIdeal_relativeDifferentials g (d : ℤ) y U hy (isAffineOpen_top _)
+  have hst := AlgebraicGeometry.stalk_fittingIdeal_relativeDifferentials g (d : ℤ) y U hy (isAffineOpen_top _)
     (SmoothingCriterion.le_preimage_top g U.val)
-  rw [← IdealSheafData.stalk_eq_map_germ _ y U hy, hst, ← hfit d]
+  rw [← AlgebraicGeometry.IdealSheafData.stalk_eq_map_germ _ y U hy, hst, ← hfit d]
   have hy' := h y
   have hga : (Y.presheaf.germ U.val y hy).hom
       ((g.appLE ⊤ U.val (SmoothingCriterion.le_preimage_top g U.val))
@@ -409,13 +410,13 @@ theorem stalkAlgebraOver_eq_stalkAlgebra (x : X) :
 essentially of finite type over `k`** ([Stacks, Tag 01UG]), for the `k`-algebra structure
 `Deformation.Examples.stalkAlgebraOver`. -/
 theorem isCompleteIntersectionLocalRing_stalk [LocallyOfFiniteType f]
-    (hf : IsLocalCompleteIntersectionOverField f) (x : X) :
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (x : X) :
     letI : Algebra k (X.presheaf.stalk x) := stalkAlgebraOver (Over.mk f) x
     IsCompleteIntersectionLocalRing k (X.presheaf.stalk x) ∧
       Algebra.EssFiniteType k (X.presheaf.stalk x) := by
   rw [stalkAlgebraOver_eq_stalkAlgebra f x]
   let := stalkAlgebra k f x
-  have h3 := ((localCompleteIntersection_tfae k X f).out 1 3).mp hf
+  have h3 := ((AlgebraicGeometry.localCompleteIntersection_tfae k X f).out 1 3).mp hf
   dsimp only at h3
   exact ⟨(Stacks.SyntomicBaseChange.isCompleteIntersectionLocalRing_iff_isCompleteIntersection
     k _).mpr (h3 x), essFiniteType_stalk k f x⟩
@@ -433,7 +434,7 @@ theorem ringKrullDim_stalk_le_one_and_trdeg_eq_zero [LocallyOfFiniteType f]
     X x).trans hdim, ?_⟩
   rw [stalkAlgebraOver_eq_stalkAlgebra f x]
   let := stalkAlgebra k f x
-  have h := isAlgebraic_residueField_of_isClosed f hx
+  have h := AlgebraicGeometry.isAlgebraic_residueField_of_isClosed f hx
   have halg : (inferInstance : Algebra k
       (IsLocalRing.ResidueField (X.presheaf.stalk x))) =
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra :=
@@ -446,3 +447,4 @@ theorem ringKrullDim_stalk_le_one_and_trdeg_eq_zero [LocallyOfFiniteType f]
 end LocalRings
 
 end Deformation.Examples.Smoothing
+end Stacks

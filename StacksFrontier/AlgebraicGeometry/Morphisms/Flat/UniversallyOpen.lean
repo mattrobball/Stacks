@@ -48,17 +48,19 @@ Mathlib's `AlgebraicGeometry.UniversallyOpen`.
 * [Stacks Project, Tag 080T](https://stacks.math.columbia.edu/tag/080T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If the support of a quasi-coherent module is the whole scheme, then on every affine open the
 support of its module of sections is the whole spectrum. -/
-private theorem support_sections_eq_univ {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
+private theorem support_sections_eq_univ {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent]
     (hsupp : SheafOfModules.supp F = Set.univ) (U : X.affineOpens) :
     Module.support Γ(X, U.val) Γ(F, U.val) = Set.univ := by
   rw [Set.eq_univ_iff_forall]
@@ -66,7 +68,7 @@ private theorem support_sections_eq_univ {X : Scheme.{u}} (F : X.Modules) [F.IsQ
   set x : U.val := U.property.isoSpec.inv p with hx
   have hxprime : U.property.primeIdealOf x = p := by
     change U.property.isoSpec.hom (U.property.isoSpec.inv p) = p
-    exact congrArg (fun q : Spec Γ(X, U.val) ⟶ Spec Γ(X, U.val) =>
+    exact congrArg (fun q : AlgebraicGeometry.Spec Γ(X, U.val) ⟶ AlgebraicGeometry.Spec Γ(X, U.val) =>
         q p) U.property.isoSpec.inv_hom_id
   rw [← hxprime]
   have hxfull : (x : X) ∈ SheafOfModules.supp F := by rw [hsupp]; exact Set.mem_univ _
@@ -78,14 +80,14 @@ quasi-coherent module of full support which is flat over the target is generaliz
 Being generalizing is local on source and target, so the statement reduces to a ring map on
 compatible affine opens; there the module of sections is finite over the source and flat over the
 target, and its support is everything, so going-down for a finite flat module applies. -/
-public theorem generalizingMap_of_isFlatOver_of_supp_eq_univ {X Y : Scheme.{u}} (f : X ⟶ Y)
+public theorem generalizingMap_of_isFlatOver_of_supp_eq_univ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hsupp : SheafOfModules.supp F = Set.univ)
     (hflat : IsFlatOver f.toLRSHom.toShHom F) : GeneralizingMap f := by
-  have := HasRingHomProperty.of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget.{u}
-    (topologically GeneralizingMap)
-  change topologically GeneralizingMap f
-  rw [HasRingHomProperty.iff_appLE (P := topologically GeneralizingMap)]
+  have := AlgebraicGeometry.HasRingHomProperty.of_isZariskiLocalAtSource_of_isZariskiLocalAtTarget.{u}
+    (AlgebraicGeometry.topologically GeneralizingMap)
+  change AlgebraicGeometry.topologically GeneralizingMap f
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := AlgebraicGeometry.topologically GeneralizingMap)]
   intro U V hVU
   algebraize [(f.appLE U.val V.val hVU).hom]
   have hcrit := ((isFlatOver_tfae f F).out 1 2).mp hflat
@@ -113,28 +115,29 @@ public theorem generalizingMap_of_isFlatOver_of_supp_eq_univ {X Y : Scheme.{u}} 
 a finite type quasi-coherent module of full support which is flat over the target is universally
 open. -/
 @[stacks 0CVT, ega "IV 11.3.1" "f|U open", ega "IV 2.4.6"]
-public theorem universallyOpen_of_isFlatOver_of_supp_eq_univ {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
+public theorem universallyOpen_of_isFlatOver_of_supp_eq_univ {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
     (hsupp : SheafOfModules.supp F = Set.univ)
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) : UniversallyOpen f := by
-  refine ⟨MorphismProperty.universally_mk' (topologically @IsOpenMap) f ?_⟩
+    (hflat : IsFlatOver f.toLRSHom.toShHom F) : AlgebraicGeometry.UniversallyOpen f := by
+  refine ⟨MorphismProperty.universally_mk' (AlgebraicGeometry.topologically @IsOpenMap) f ?_⟩
   intro T g _
   have hpull : IsPullback (Limits.pullback.snd g f) (Limits.pullback.fst g f) f g :=
     (IsPullback.of_hasPullback g f).flip
   have hFqc : F.IsQuasicoherent := inferInstance
-  have hF' : ((Scheme.Modules.pullback (Limits.pullback.snd g f)).obj F).IsQuasicoherent :=
+  have hF' : ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd g f)).obj F).IsQuasicoherent :=
     @SheafOfModules.modulePullback_isQuasicoherent _ _
       (Limits.pullback.snd g f).toLRSHom.toShHom F hFqc
-  have hF'ft : ((Scheme.Modules.pullback (Limits.pullback.snd g f)).obj F).IsFiniteType :=
+  have hF'ft : ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd g f)).obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType (Limits.pullback.snd g f).toLRSHom.toShHom F
   have hF'supp :
-      SheafOfModules.supp ((Scheme.Modules.pullback (Limits.pullback.snd g f)).obj F) =
+      SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback (Limits.pullback.snd g f)).obj F) =
         Set.univ := by
     rw [Stacks.Modules.supp_pullback]; simp [hsupp]
-  exact isOpenMap_of_generalizingMap _
+  exact AlgebraicGeometry.isOpenMap_of_generalizingMap _
     (generalizingMap_of_isFlatOver_of_supp_eq_univ _ _ hF'supp
       (@modulePullback_isFlatOver _ _ _ _ _ _ _ _ hpull F hFqc hflat))
 
 end AlgebraicGeometry
 
 end
+end Stacks

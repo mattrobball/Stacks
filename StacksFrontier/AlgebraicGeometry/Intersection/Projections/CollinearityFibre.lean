@@ -162,9 +162,10 @@ fact that the three projections are morphisms over `Spec k`. The detour through
 taken.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite Limits TopologicalSpace AlgebraicGeometry
+open _root_.CategoryTheory Opposite Limits _root_.TopologicalSpace _root_.AlgebraicGeometry
 open Stacks.SheafOfModules Stacks.SheafOfModules.TensorStalkRingedSpace
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -631,3 +632,4 @@ public theorem mem_linearSubspace_lineSubmodule_of_mem_collinearLocus [IsAlgClos
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

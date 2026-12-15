@@ -71,7 +71,7 @@ namespace CategoryTheory
 /-- **A transport of functors commutes with the image of a morphism.** This is
 `CategoryTheory.Functor.congr_hom` with the two transports on opposite sides, which is the form
 in which a transport is moved past the image of a morphism. -/
-lemma Functor.eqToHom_comp_map {C : Type u₂} [Category.{v₂} C] {D : Type u₃} [Category.{v₃} D]
+lemma _root_.Stacks.CategoryTheory.Functor.eqToHom_comp_map {C : Type u₂} [Category.{v₂} C] {D : Type u₃} [Category.{v₃} D]
     {U V : C ⥤ D} (h : U = V) {X Y : C} (f : X ⟶ Y) :
     eqToHom (Functor.congr_obj h X) ≫ V.map f = U.map f ≫ eqToHom (Functor.congr_obj h Y) := by
   subst h
@@ -79,7 +79,7 @@ lemma Functor.eqToHom_comp_map {C : Type u₂} [Category.{v₂} C] {D : Type u�
 
 /-- **A morphism into the image of an object is recovered from its composite with the image of
 an isomorphism.** -/
-lemma Functor.eq_comp_map_hom_comp_map_inv {C : Type u₂} [Category.{v₂} C] {D : Type u₃}
+lemma _root_.Stacks.CategoryTheory.Functor.eq_comp_map_hom_comp_map_inv {C : Type u₂} [Category.{v₂} C] {D : Type u₃}
     [Category.{v₃} D] (U : C ⥤ D) {Z Z' : C} (i : Z ≅ Z') {W : D} (f : W ⟶ U.obj Z) :
     f = (f ≫ U.map i.hom) ≫ U.map i.inv := by
   rw [Category.assoc, ← U.map_comp, i.hom_inv_id, CategoryTheory.Functor.map_id,
@@ -295,9 +295,9 @@ lemma forget_map_pullbackPushforwardAdjunction_unit_app (G : _root_.SheafOfModul
     Adjunction.homEquiv_unit (PresheafOfModules.sheafificationAdjunction α) _ _
       ((pullbackIsoExtendScalars φ α ν₀ hres).inv.app G)
   have hA := unit_comp_map_pullbackIsoExtendScalars_hom_app φ α ν₀ hres G
-  have hcong := Functor.eqToHom_comp_map hres
+  have hcong := CategoryTheory.Functor.eqToHom_comp_map hres
     ((pullbackIsoExtendScalars φ α ν₀ hres).inv.app G)
-  refine Eq.trans (Functor.eq_comp_map_hom_comp_map_inv
+  refine Eq.trans (CategoryTheory.Functor.eq_comp_map_hom_comp_map_inv
     ((_root_.SheafOfModules.forget R ⋙ PresheafOfModules.restrictScalars (𝟙 R.obj)) ⋙
       PresheafOfModules.pushforward.{u} φ.hom)
     ((pullbackIsoExtendScalars φ α ν₀ hres).app G)

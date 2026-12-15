@@ -46,17 +46,19 @@ sequence is split exact, and so is its restriction along an étale morphism.
   retraction is transposed across.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 open Stacks.Sheaves.RingedToposModules
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsClosedImmersion B S hS f.hom)
   (g : Y ⟶ X) (hg : f ≫ g = 𝟙 X)
 
@@ -346,3 +348,4 @@ end EtaleLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -65,7 +65,7 @@ pulled back cocycles; this is the Čech form of `pr₁^*ξ ∪ pr₂^*ζ` used i
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
 open scoped TensorProduct
-open AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (hodgeCohomologyComponent)
 open Stacks.CechKunneth (Cochain H Hmk Hmap Idx Src LatProd extTensor prodCover cup boxOpen
   FiniteAffineCover kunnethMap kunnethEquiv transportEquiv transportCochain mapCochain inter res
   HcupT)
@@ -367,7 +367,7 @@ theorem bijective_hodgeCechKunnethMap [IsAffineHom (pullback.diagonal (terminal.
 
 section Cochain
 
-attribute [local instance] hasColimits_sheafOfModules_toRingCat
+attribute [local instance] AlgebraicGeometry.hasColimits_sheafOfModules_toRingCat
 attribute [local instance] HasFiniteBiproducts.of_hasFiniteProducts
 
 open Stacks.Cech.LinearCupProduct (frontIdx backIdx)
@@ -385,20 +385,20 @@ def hodgeKunnethCochain {a b c d : ℕ}
     Cochain (hodgeSectionsK (pullback.fst f g ≫ f) (hodgeScalarsOverField (pullback.fst f g ≫ f))
       (a + c)) ((boxOpen f g).obj ∘ prodCover U V) (b + d) := fun σ =>
   AlgebraicGeometry.SheafOfModules.formProduct
-    (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
+    (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
     (op (inter ((boxOpen f g).obj ∘ prodCover U V) σ))
-    ((Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (a : ℤ)).presheaf.map
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (a : ℤ)).presheaf.map
       (homOfLE ((Stacks.CechKunneth.boxOpen_inter_prodCover f g U V σ).ge.trans
         ((Stacks.CechKunneth.boxOpen_le_fst f g _).trans (Scheme.Hom.preimage_mono _
           (Stacks.CechKunneth.fst_inter_prodCover_le U V σ
             (frontIdx b (b + d) (Nat.le_add_right b d))))))).op
-      (Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) _
+      (AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) _
         (γ (Prod.fst ∘ σ ∘ frontIdx b (b + d) (Nat.le_add_right b d)))))
-    ((Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (c : ℤ)).presheaf.map
+    ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (c : ℤ)).presheaf.map
       (homOfLE ((Stacks.CechKunneth.boxOpen_inter_prodCover f g U V σ).ge.trans
         ((Stacks.CechKunneth.boxOpen_le_snd f g _).trans (Scheme.Hom.preimage_mono _
           (Stacks.CechKunneth.snd_inter_prodCover_le U V σ (backIdx b d (b + d) le_rfl)))))).op
-      (Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) _
+      (AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) _
         (ε (Prod.snd ∘ σ ∘ backIdx b d (b + d) le_rfl))))
 
 /-- The value of `hodgeKunnethCochain` on `σ`: the wedge product of the restricted pullbacks of
@@ -409,21 +409,21 @@ theorem hodgeKunnethCochain_apply {a b c d : ℕ}
     (σ : Fin (b + d + 1) → I × J) :
     hodgeKunnethCochain f g U V γ ε σ =
       AlgebraicGeometry.SheafOfModules.formProduct
-        (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)) a c
         (op (inter ((boxOpen f g).obj ∘ prodCover U V) σ))
-        ((Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (a : ℤ)).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (a : ℤ)).presheaf.map
           (homOfLE ((Stacks.CechKunneth.boxOpen_inter_prodCover f g U V σ).ge.trans
             ((Stacks.CechKunneth.boxOpen_le_fst f g _).trans (Scheme.Hom.preimage_mono _
               (Stacks.CechKunneth.fst_inter_prodCover_le U V σ
                 (frontIdx b (b + d) (Nat.le_add_right b d))))))).op
-          (Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) _
+          (AlgebraicGeometry.Scheme.Hom.deRhamBoxLeftPullback f g (a : ℤ) _
             (γ (Prod.fst ∘ σ ∘ frontIdx b (b + d) (Nat.le_add_right b d)))))
-        ((Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (c : ℤ)).presheaf.map
+        ((AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms (pullback.fst f g ≫ f) (c : ℤ)).presheaf.map
           (homOfLE ((Stacks.CechKunneth.boxOpen_inter_prodCover f g U V σ).ge.trans
             ((Stacks.CechKunneth.boxOpen_le_snd f g _).trans (Scheme.Hom.preimage_mono _
               (Stacks.CechKunneth.snd_inter_prodCover_le U V σ
                 (backIdx b d (b + d) le_rfl)))))).op
-          (Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) _
+          (AlgebraicGeometry.Scheme.Hom.deRhamBoxRightPullback f g (c : ℤ) _
             (ε (Prod.snd ∘ σ ∘ backIdx b d (b + d) le_rfl)))) :=
   rfl
 
@@ -454,8 +454,8 @@ theorem hodgeKunnethCochain_eq {a b c d : ℕ}
     (kunnethSectionsMap_lof_tmul_eq_app f g (a + c) a c rfl _ _ _
     _)).trans ?_
   refine (Stacks.Tag01VSPullbackTensor.homApp_presheaf_map
-    (biproduct.ι (fun i => (Scheme.Hom.deRhamBoxSummand f g (a + c) i).module) ⟨(a, c), rfl⟩ ≫
-      (Scheme.Hom.deRhamBoxModuleIso f g (a + c)).hom) (homOfLE hge) _).symm.trans ?_
+    (biproduct.ι (fun i => (AlgebraicGeometry.Scheme.Hom.deRhamBoxSummand f g (a + c) i).module) ⟨(a, c), rfl⟩ ≫
+      (AlgebraicGeometry.Scheme.Hom.deRhamBoxModuleIso f g (a + c)).hom) (homOfLE hge) _).symm.trans ?_
   refine (congrArg _ ((Stacks.Tag01VSPullbackTensor.externalTensorSection_presheaf_map f g _ _
     _ _ _ _ (hge.trans (Stacks.CechKunneth.boxOpen_le_fst f g _))
     (hge.trans (Stacks.CechKunneth.boxOpen_le_snd f g _)) (homOfLE hge)).trans
@@ -468,17 +468,17 @@ theorem hodgeKunnethCochain_eq {a b c d : ℕ}
       (backIdx b d (b + d) le_rfl))))
   have e₄ := ConcreteCategory.congr_hom (congrArg (fun ψ => Scheme.Modules.Hom.app ψ
       (inter ((boxOpen f g).obj ∘ prodCover U V) σ))
-      (Scheme.Hom.biproduct_ι_comp_deRhamBoxModuleIso_hom f g (a + c) ⟨(a, c), rfl⟩))
+      (AlgebraicGeometry.Scheme.Hom.biproduct_ι_comp_deRhamBoxModuleIso_hom f g (a + c) ⟨(a, c), rfl⟩))
     (Stacks.Tag01VSPullbackTensor.externalTensorSection f g
-      (Scheme.Hom.relativeDifferentialForms f (a : ℤ))
-      (Scheme.Hom.relativeDifferentialForms g (c : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (a : ℤ))
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms g (c : ℤ))
       (γ (Prod.fst ∘ σ ∘ frontIdx b (b + d) (Nat.le_add_right b d)))
       (ε (Prod.snd ∘ σ ∘ backIdx b d (b + d) le_rfl))
       (inter ((boxOpen f g).obj ∘ prodCover U V) σ) hU hV)
   have e₅ := congrArg ((eqToHom (congrArg (fun m : ℕ =>
-      (Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)).exteriorPower m)
+      (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras (pullback.fst f g ≫ f)).exteriorPower m)
       (rfl : a + c = a + c))).val.app (op (inter ((boxOpen f g).obj ∘ prodCover U V) σ))).hom
-    (Scheme.Hom.prodWedgeHom_deRhamBoxSummandIso_inv_externalTensorSection f g (a + c)
+    (AlgebraicGeometry.Scheme.Hom.prodWedgeHom_deRhamBoxSummandIso_inv_externalTensorSection f g (a + c)
       ⟨(a, c), rfl⟩ (γ (Prod.fst ∘ σ ∘ frontIdx b (b + d) (Nat.le_add_right b d)))
       (ε (Prod.snd ∘ σ ∘ backIdx b d (b + d) le_rfl))
       (inter ((boxOpen f g).obj ∘ prodCover U V) σ) hU hV)

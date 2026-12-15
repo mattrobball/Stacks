@@ -40,7 +40,7 @@ structure VirtualNormalBundle {Z X : Scheme.{u}} (i : Z ⟶ X) [IsImmersion i] w
   /-- The finite locally free module `𝒩` on the source of the immersion. -/
   bundle : Z.Modules
   /-- `𝒩` is finite locally free. -/
-  [isFiniteLocallyFree : SheafOfModules.IsFiniteLocallyFree.{u, u, u} bundle]
+  [isFiniteLocallyFree : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} bundle]
   /-- The map `σ : 𝒩^∨ ⟶ 𝒞_{Z/X}` onto the conormal sheaf. -/
   surjection :
     Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf bundle ⟶

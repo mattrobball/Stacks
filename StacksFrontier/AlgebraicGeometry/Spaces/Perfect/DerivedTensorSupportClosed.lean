@@ -25,23 +25,25 @@ Let `X` be an algebraic space and `Z ⊆ |X|` closed. If `K ∈ D(𝒪_X)` is su
 * [Stacks Project, Tag 08GF](https://stacks.math.columbia.edu/tag/08GF)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] etaleModulePullback_additive preservesFiniteLimits_etaleModulePullback
   preservesFiniteColimits_etaleModulePullback pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The restriction of `E ⊗^L K` along an étale morphism missing the support of `K`
 vanishes.** -/
@@ -93,7 +95,7 @@ theorem cohomologySupportedOn_smallEtaleDerivedTensor_of_right {X : AlgebraicSpa
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X.obj X.property) i).obj
         (((smallEtaleDerivedTensor B S hS X).obj E).obj K))) :=
     (Functor.map_isZero (DerivedCategory.homologyFunctor _ i) h0).of_iso
-      (((etaleModulePullback.{u, u} B S hS g hg).mapDerivedCategoryHomologyIso i).app _).symm
+      (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS g hg) i)).app _).symm
   have hy := (supportOfSheaf_eq_empty_iff_isZero B S hS U _).2 hH
   rw [supportOfSheaf_toSheaf_etaleModulePullback] at hy
   exact (Set.eq_empty_iff_forall_notMem.1 hy) y hx
@@ -101,3 +103,4 @@ theorem cohomologySupportedOn_smallEtaleDerivedTensor_of_right {X : AlgebraicSpa
 end AlgebraicGeometry.Space
 
 end
+end Stacks

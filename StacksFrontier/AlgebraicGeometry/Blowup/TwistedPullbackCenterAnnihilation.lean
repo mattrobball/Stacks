@@ -47,7 +47,7 @@ first replaced by the degreewise pullback `p^*P̃^•` of a K-flat resolution `P
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedPullbackOfATilde
 
 universe u

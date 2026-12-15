@@ -47,9 +47,10 @@ fan are taken from the ringed-space file, where they are stated for arbitrary ri
 * [Stacks Project, Tag 0FPY](https://stacks.math.columbia.edu/tag/0FPY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -410,3 +411,4 @@ end LocallyFiniteIdempotents
 end AlgebraicGeometry.RingedSite.InvertibleDerived
 
 end
+end Stacks

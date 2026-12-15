@@ -62,7 +62,7 @@ universe u
 
 namespace Stacks.Etale
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 /-- **A nonempty closed subset of `Spec A` meets `V(I)`** when `I` is contained in the Jacobson
 radical of `A`: the closed subset is a zero locus of a proper ideal, which is contained in a
@@ -175,7 +175,7 @@ theorem union_range_eq_univ_of_isIso_coprodDesc {U Wf Wa : Scheme.{u}}
     Set.range jf.base ∪ Set.range ja.base = Set.univ := by
   refine Set.eq_univ_of_forall fun u ↦ ?_
   obtain ⟨p, hp⟩ := (coprod.desc jf ja).surjective u
-  rcases Set.eq_univ_iff_forall.mp (union_range_coprod_inl_inr Wf Wa) p with ⟨w, hw⟩ | ⟨w, hw⟩
+  rcases Set.eq_univ_iff_forall.mp (AlgebraicGeometry.union_range_coprod_inl_inr Wf Wa) p with ⟨w, hw⟩ | ⟨w, hw⟩
   · refine Or.inl ⟨w, ?_⟩
     have hc : ((coprod.inl : Wf ⟶ Wf ⨿ Wa) ≫ coprod.desc jf ja).base w = u := by
       rw [Scheme.Hom.comp_base]

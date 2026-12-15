@@ -38,11 +38,13 @@ and the restriction maps of a Čech complex, as in [Stacks, Tag 0FUM].
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 universe u
 
 namespace KaehlerDifferential
+open scoped _root_.KaehlerDifferential
 
 variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra A B]
   [Algebra R B] [IsScalarTower R A B]
@@ -50,30 +52,30 @@ variable (R A B : Type u) [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [
 /-- **The wedge `d a₁ ∧ ⋯ ∧ d a_j` of the differentials of elements of `A`**, as an element of
 `⋀ʲ_B Ω_{B/R}`. -/
 noncomputable def dWedge {j : ℕ} (a : Fin j → A) : ⋀[B]^j (Ω[B⁄R]) :=
-  exteriorPower.ιMulti B j fun i => D R B (algebraMap A B (a i))
+  exteriorPower.ιMulti B j fun i => KaehlerDifferential.D R B (algebraMap A B (a i))
 
 omit [Algebra R A] [IsScalarTower R A B] in
 /-- In the exterior algebra, `dWedge R A B a` is the product `d a₁ ∧ ⋯ ∧ d a_j`. -/
 theorem coe_dWedge {j : ℕ} (a : Fin j → A) :
     (dWedge R A B a : ExteriorAlgebra B (Ω[B⁄R])) =
-      ExteriorAlgebra.ιMulti B j fun i => D R B (algebraMap A B (a i)) :=
+      ExteriorAlgebra.ιMulti B j fun i => KaehlerDifferential.D R B (algebraMap A B (a i)) :=
   rfl
 
 omit [Algebra R B] [IsScalarTower R A B] in
 /-- The `B`-module `B ⊗_A Ω_{A/R}` is spanned by the elements `1 ⊗ d a`. -/
 theorem span_one_tmul_D :
-    Submodule.span B (Set.range fun a : A => (1 : B) ⊗ₜ[A] D R A a) = ⊤ := by
+    Submodule.span B (Set.range fun a : A => (1 : B) ⊗ₜ[A] KaehlerDifferential.D R A a) = ⊤ := by
   refine eq_top_iff.2 fun z _ => ?_
   clear ‹z ∈ ⊤›
   induction z using TensorProduct.inductionOn with
   | add x y hx hy => exact add_mem hx hy
   | tmul b ω =>
-    have hω : ω ∈ Submodule.span A (Set.range (D R A)) := by
-      rw [span_range_derivation]; trivial
+    have hω : ω ∈ Submodule.span A (Set.range (KaehlerDifferential.D R A)) := by
+      rw [KaehlerDifferential.span_range_derivation]; trivial
     induction hω using Submodule.span_induction with
     | mem x hx =>
       obtain ⟨a, rfl⟩ := hx
-      rw [show b ⊗ₜ[A] D R A a = b • ((1 : B) ⊗ₜ[A] D R A a) by
+      rw [show b ⊗ₜ[A] KaehlerDifferential.D R A a = b • ((1 : B) ⊗ₜ[A] KaehlerDifferential.D R A a) by
         rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨a, rfl⟩)
     | zero => rw [TensorProduct.tmul_zero]; exact zero_mem _
@@ -84,13 +86,13 @@ theorem span_one_tmul_D :
 
 /-- The image of `ιMulti (1 ⊗ d a)` under `⋀ʲ` of `B ⊗_A Ω_{A/R} ⟶ Ω_{B/R}` is `dWedge`. -/
 theorem map_ιMulti_one_tmul_D {j : ℕ} (a : Fin j → A) :
-    ExteriorAlgebra.map (mapBaseChange R A B)
-        (ExteriorAlgebra.ιMulti B j fun i => (1 : B) ⊗ₜ[A] D R A (a i)) =
+    ExteriorAlgebra.map (KaehlerDifferential.mapBaseChange R A B)
+        (ExteriorAlgebra.ιMulti B j fun i => (1 : B) ⊗ₜ[A] KaehlerDifferential.D R A (a i)) =
       (dWedge R A B a : ExteriorAlgebra B (Ω[B⁄R])) := by
   rw [ExteriorAlgebra.map_apply_ιMulti, coe_dWedge]
   congr 1
   funext i
-  simp [mapBaseChange_tmul, map_D]
+  simp [KaehlerDifferential.mapBaseChange_tmul, KaehlerDifferential.map_D]
 
 /-- For `k ≤ j`, the wedge `d a₁ ∧ ⋯ ∧ d a_j ∧ y` of `j` differentials of elements of `A` with a
 form `y ∈ ⋀ᵐ Ω_{B/R}` lies in `F^k ⋀ⁿ Ω_{B/R}`, where `j + m = n`. -/
@@ -98,9 +100,9 @@ theorem dWedge_mul_mem_wedgeStep {k j m n : ℕ} (h : j + m = n) (hk : k ≤ j) 
     (y : ⋀[B]^m (Ω[B⁄R])) :
     (⟨(dWedge R A B a : ExteriorAlgebra B (Ω[B⁄R])) * y,
         exteriorPower.mul_mem_of_mem h (dWedge R A B a).property y.property⟩ : ⋀[B]^n (Ω[B⁄R])) ∈
-      exteriorPower.wedgeStep (mapBaseChange R A B) k n := by
-  have := exteriorPower.wedgeLeftMul_mem_wedgeStep (mapBaseChange R A B) h hk
-    (exteriorPower.ιMulti B j fun i => (1 : B) ⊗ₜ[A] D R A (a i)) y
+      exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n := by
+  have := exteriorPower.wedgeLeftMul_mem_wedgeStep (KaehlerDifferential.mapBaseChange R A B) h hk
+    (exteriorPower.ιMulti B j fun i => (1 : B) ⊗ₜ[A] KaehlerDifferential.D R A (a i)) y
   convert this using 1
   refine Subtype.ext ?_
   rw [exteriorPower.coe_wedgeLeftMul, exteriorPower.ιMulti_apply_coe, map_ιMulti_one_tmul_D]
@@ -112,23 +114,23 @@ theorem wedgeStep_le_of {k n : ℕ} (P : Submodule B (⋀[B]^n (Ω[B⁄R])))
       (⟨(dWedge R A B a : ExteriorAlgebra B (Ω[B⁄R])) * y,
         exteriorPower.mul_mem_of_mem h (dWedge R A B a).property y.property⟩ : ⋀[B]^n
             (Ω[B⁄R])) ∈ P) :
-    exteriorPower.wedgeStep (mapBaseChange R A B) k n ≤ P := by
+    exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n ≤ P := by
   rw [exteriorPower.wedgeStep_le_iff]
   intro j m h hk x y
   let L : ⋀[B]^j (B ⊗[A] Ω[A⁄R]) →ₗ[B] ⋀[B]^n (Ω[B⁄R]) :=
-    { toFun := fun x => exteriorPower.wedgeLeftMul (mapBaseChange R A B) h x y
+    { toFun := fun x => exteriorPower.wedgeLeftMul (KaehlerDifferential.mapBaseChange R A B) h x y
       map_add' := fun x x' => Subtype.ext (by simp [add_mul])
       map_smul' := fun c x => Subtype.ext (by simp [Algebra.smul_mul_assoc]) }
   suffices hL : (⊤ : Submodule B (⋀[B]^j (B ⊗[A] Ω[A⁄R]))) ≤ P.comap L from hL trivial
   rw [← exteriorPower.ιMulti_span_of_span B j _ (span_one_tmul_D R A B), Submodule.span_le]
   rintro _ ⟨e, he, rfl⟩
   choose a ha using fun i => he ⟨i, rfl⟩
-  have he' : e = fun i => (1 : B) ⊗ₜ[A] D R A (a i) := funext fun i => (ha i).symm
+  have he' : e = fun i => (1 : B) ⊗ₜ[A] KaehlerDifferential.D R A (a i) := funext fun i => (ha i).symm
   subst he'
   change L _ ∈ P
   convert hP j m h hk a y using 1
   refine Subtype.ext ?_
-  change ExteriorAlgebra.map (mapBaseChange R A B) _ * _ = _
+  change ExteriorAlgebra.map (KaehlerDifferential.mapBaseChange R A B) _ * _ = _
   rw [exteriorPower.ιMulti_apply_coe, map_ιMulti_one_tmul_D]
   rfl
 
@@ -137,10 +139,10 @@ private theorem map_mem_wedgeStep_of {k k' n n' : ℕ} (L : ⋀[B]^n (Ω[B⁄R])
     (hL : ∀ (j m : ℕ) (h : j + m = n), k ≤ j → ∀ (a : Fin j → A) (y : ⋀[B]^m (Ω[B⁄R])),
       L ⟨(dWedge R A B a : ExteriorAlgebra B (Ω[B⁄R])) * y,
         exteriorPower.mul_mem_of_mem h (dWedge R A B a).property y.property⟩ ∈
-        exteriorPower.wedgeStep (mapBaseChange R A B) k' n')
-    {x : ⋀[B]^n (Ω[B⁄R])} (hx : x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n) :
-    L x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k' n' :=
-  wedgeStep_le_of R A B ((exteriorPower.wedgeStep (mapBaseChange R A B) k' n').comap L) hL hx
+        exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k' n')
+    {x : ⋀[B]^n (Ω[B⁄R])} (hx : x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n) :
+    L x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k' n' :=
+  wedgeStep_le_of R A B ((exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k' n').comap L) hL hx
 
 omit [Algebra R A] [IsScalarTower R A B] in
 /-- `d a₁ ∧ ⋯ ∧ d a_j` is closed. -/
@@ -156,10 +158,10 @@ theorem deRhamDifferential_dWedge {j : ℕ} (a : Fin j → A) :
 /-- **The filtration is a right ideal**: wedging an element of `F^k` on the right with any form
 stays in `F^k`. -/
 theorem mul_mem_wedgeStep {k n l : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
-    (hx : x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n) (ω : ⋀[B]^l (Ω[B⁄R])) :
+    (hx : x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n) (ω : ⋀[B]^l (Ω[B⁄R])) :
     (⟨(x : ExteriorAlgebra B (Ω[B⁄R])) * ω,
         exteriorPower.mul_mem_of_mem rfl x.property ω.property⟩ :
-      ⋀[B]^(n + l) (Ω[B⁄R])) ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k (n + l) := by
+      ⋀[B]^(n + l) (Ω[B⁄R])) ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k (n + l) := by
   let L := LinearMap.flip (exteriorPower.wedgeMul (R := B) (M := Ω[B⁄R]) n l) ω
   refine map_mem_wedgeStep_of R A B L (fun j m h hk a y => ?_) hx
   have := dWedge_mul_mem_wedgeStep R A B (k := k) (m := m + l) (n := n + l) (by omega) hk a
@@ -191,11 +193,11 @@ theorem coe_deRhamDifferential_smul {n : ℕ} (b : B) (x : ⋀[B]^n (Ω[B⁄R]))
 
 /-- **The de Rham differential preserves the filtration.** -/
 theorem deRhamDifferential_mem_wedgeStep {k n : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
-    (hx : x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n) :
-    deRhamDifferential (A := R) n x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k (n + 1) := by
+    (hx : x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n) :
+    deRhamDifferential (A := R) n x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k (n + 1) := by
   let Q : Submodule B (⋀[B]^n (Ω[B⁄R])) :=
-    { carrier := {x | x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n ∧
-        deRhamDifferential (A := R) n x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k (n + 1)}
+    { carrier := {x | x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n ∧
+        deRhamDifferential (A := R) n x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k (n + 1)}
       add_mem' := fun hx hy => ⟨add_mem hx.1 hy.1, by rw [map_add]; exact add_mem hx.2 hy.2⟩
       zero_mem' := ⟨zero_mem _, by rw [map_zero]; exact zero_mem _⟩
       smul_mem' := fun b x hx => by
@@ -213,13 +215,13 @@ theorem deRhamDifferential_mem_wedgeStep {k n : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
         rw [hd]
         exact add_mem (Submodule.smul_mem _ _ hx.2)
           (Submodule.smul_mem _ _ (mul_mem_wedgeStep R A B hx.1 _)) }
-  suffices h : exteriorPower.wedgeStep (mapBaseChange R A B) k n ≤ Q from (h hx).2
+  suffices h : exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n ≤ Q from (h hx).2
   refine wedgeStep_le_of R A B _ fun j m h hk a y => ⟨dWedge_mul_mem_wedgeStep R A B h hk a y, ?_⟩
   have hd := coe_deRhamDifferential_wedgeMul (A := R) j m (dWedge R A B a) y
   rw [deRhamDifferential_dWedge, ZeroMemClass.coe_zero, zero_mul, zero_add] at hd
   have hmem := dWedge_mul_mem_wedgeStep R A B (k := k) (m := m + 1) (n := n + 1) (by omega) hk a
     (deRhamDifferential (A := R) m y)
-  have hsmul := Submodule.smul_mem (exteriorPower.wedgeStep (mapBaseChange R A B) k (n + 1))
+  have hsmul := Submodule.smul_mem (exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k (n + 1))
     ((-1 : B) ^ j) hmem
   convert hsmul using 1
   refine Subtype.ext ?_
@@ -229,16 +231,16 @@ theorem deRhamDifferential_mem_wedgeStep {k n : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
 
 /-- **The wedge on the left with a form `d a` pulled back from `A` raises the filtration.** -/
 theorem ι_D_mul_mem_wedgeStep_succ {k n : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
-    (hx : x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n) (a : A) :
-    (⟨ExteriorAlgebra.ι B (D R B (algebraMap A B a)) * x,
+    (hx : x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n) (a : A) :
+    (⟨ExteriorAlgebra.ι B (KaehlerDifferential.D R B (algebraMap A B a)) * x,
         exteriorPower.mul_mem_of_mem (by omega : 1 + n = n + 1)
           (by
             change _ ∈ LinearMap.range (ExteriorAlgebra.ι B) ^ 1
             rw [pow_one]
             exact LinearMap.mem_range_self _ _) x.property⟩ :
-      ⋀[B]^(n + 1) (Ω[B⁄R])) ∈ exteriorPower.wedgeStep (mapBaseChange R A B) (k + 1) (n + 1) := by
+      ⋀[B]^(n + 1) (Ω[B⁄R])) ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) (k + 1) (n + 1) := by
   let L : ⋀[B]^n (Ω[B⁄R]) →ₗ[B] ⋀[B]^(n + 1) (Ω[B⁄R]) :=
-    { toFun := fun x => ⟨ExteriorAlgebra.ι B (D R B (algebraMap A B a)) * x,
+    { toFun := fun x => ⟨ExteriorAlgebra.ι B (KaehlerDifferential.D R B (algebraMap A B a)) * x,
         exteriorPower.mul_mem_of_mem (by omega : 1 + n = n + 1)
           (by
             change _ ∈ LinearMap.range (ExteriorAlgebra.ι B) ^ 1
@@ -261,10 +263,10 @@ theorem ι_D_mul_mem_wedgeStep_succ {k n : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
 /-- **On the graded pieces the de Rham differential is `A`-linear**: for `x ∈ F^k`,
 `d (a • x) - a • d x = d a ∧ x` lies in `F^{k+1}`. -/
 theorem deRhamDifferential_smul_sub_mem {k n : ℕ} (a : A) {x : ⋀[B]^n (Ω[B⁄R])}
-    (hx : x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n) :
+    (hx : x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n) :
     deRhamDifferential (A := R) n (algebraMap A B a • x) -
         algebraMap A B a • deRhamDifferential (A := R) n x ∈
-      exteriorPower.wedgeStep (mapBaseChange R A B) (k + 1) (n + 1) := by
+      exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) (k + 1) (n + 1) := by
   convert ι_D_mul_mem_wedgeStep_succ R A B hx a using 1
   refine Subtype.ext ?_
   set b := algebraMap A B a
@@ -272,7 +274,7 @@ theorem deRhamDifferential_smul_sub_mem {k n : ℕ} (a : A) {x : ⋀[B]^n (Ω[B�
   have hξ : (ξ : ExteriorAlgebra B (Ω[B⁄R])) = algebraMap B _ b := by
     simp [ξ, Algebra.algebraMap_eq_smul_one]
   have hdξ : ((deRhamDifferential (A := R) 0 ξ : ⋀[B]^(0 + 1) (Ω[B⁄R])) :
-      ExteriorAlgebra B (Ω[B⁄R])) = ExteriorAlgebra.ι B (D R B b) := by
+      ExteriorAlgebra B (Ω[B⁄R])) = ExteriorAlgebra.ι B (KaehlerDifferential.D R B b) := by
     have h := deRhamDifferential_smul_ιMulti_D (A := R) 0 (fun _ : Fin 1 => b)
     change deRhamDifferential (A := R) 0 ξ = _ at h
     rw [h, exteriorPower.ιMulti_apply_coe, ExteriorAlgebra.ιMulti_succ_apply]
@@ -339,26 +341,26 @@ theorem mapExteriorPower_wedgeMul_dWedge {j m : ℕ} (a : Fin j → A) (y : ⋀[
   rw [dWedge, dWedge, mapExteriorPower_ιMulti]
   congr 1
   funext i
-  simp [map_D, ← IsScalarTower.algebraMap_apply]
+  simp [KaehlerDifferential.map_D, ← IsScalarTower.algebraMap_apply]
 
 /-- **Restriction of forms along a map of `A`-algebras preserves the filtration.** -/
 theorem mapExteriorPower_mem_wedgeStep {k n : ℕ} {x : ⋀[B]^n (Ω[B⁄R])}
-    (hx : x ∈ exteriorPower.wedgeStep (mapBaseChange R A B) k n) :
-    mapExteriorPower R B B' n x ∈ exteriorPower.wedgeStep (mapBaseChange R A B') k n := by
+    (hx : x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n) :
+    mapExteriorPower R B B' n x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B') k n := by
   let P : Submodule B (⋀[B]^n (Ω[B⁄R])) :=
     { carrier :=
-        {x | mapExteriorPower R B B' n x ∈ exteriorPower.wedgeStep (mapBaseChange R A B') k n}
+        {x | mapExteriorPower R B B' n x ∈ exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B') k n}
       add_mem' := fun hx hy => by simp only [Set.mem_ofPred_eq, map_add]; exact add_mem hx hy
       zero_mem' := by simp only [Set.mem_ofPred_eq, map_zero]; exact zero_mem _
       smul_mem' := fun c x hx => by
         simp only [Set.mem_ofPred_eq, map_smul]
         rw [← algebraMap_smul B' c]
         exact Submodule.smul_mem _ _ hx }
-  suffices h : exteriorPower.wedgeStep (mapBaseChange R A B) k n ≤ P from h hx
+  suffices h : exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B) k n ≤ P from h hx
   refine wedgeStep_le_of R A B P fun j m h hk a y => ?_
   subst h
   change mapExteriorPower R B B' (j + m) _ ∈
-    exteriorPower.wedgeStep (mapBaseChange R A B') k (j + m)
+    exteriorPower.wedgeStep (KaehlerDifferential.mapBaseChange R A B') k (j + m)
   have h₁ : (⟨(dWedge R A B a : ExteriorAlgebra B (Ω[B⁄R])) * y,
       exteriorPower.mul_mem_of_mem rfl (dWedge R A B a).property
         y.property⟩ : ⋀[B]^(j + m) (Ω[B⁄R])) =
@@ -377,3 +379,4 @@ theorem mapExteriorPower_wedgeMul (p q : ℕ) (x : ⋀[B]^p (Ω[B⁄R])) (y : �
 end Functorial
 
 end KaehlerDifferential
+end Stacks

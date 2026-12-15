@@ -14,6 +14,7 @@ If the inclusion of a subfunctor `W` of `F` factors through the inclusion of a s
   inclusion of a second subfunctor is contained in it.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -31,3 +32,4 @@ public theorem Subfunctor.le_of_comp_eq_ι {C : Type*} [Category C] {F : Cᵒᵖ
 end CategoryTheory
 
 end
+end Stacks

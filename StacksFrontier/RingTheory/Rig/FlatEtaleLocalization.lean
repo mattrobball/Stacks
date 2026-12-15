@@ -86,6 +86,7 @@ the localized map — is shared with the descent lemma of Stacks 0GGT and import
 * [Stacks Project, Tag 0GGS](https://stacks.math.columbia.edu/tag/0GGS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Rig
@@ -93,9 +94,9 @@ namespace Rig
 
 open Filter
 
-open scoped TensorProduct
-open scoped Topology
-open CategoryTheory.Limits
+open scoped _root_.TensorProduct
+open scoped _root_.Topology
+open _root_.CategoryTheory.Limits
 
 universe u
 
@@ -300,7 +301,7 @@ private lemma isAdic_map_of_isAdic_of_continuous
     [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
     [TopologicalSpace B] [IsTopologicalRing B] [IsLinearTopology B B]
     (φ : A →+* B) (hφ : Continuous φ)
-    (hφ_adic : _root_.RingHom.IsAdic φ)
+    (hφ_adic : RingHom.IsAdic φ)
     {I : Ideal A} (hI : IsAdic I) : IsAdic (I.map φ) := by
   rcases hφ_adic with ⟨J, hJ, hJφ⟩
   rcases isAdic_iff.mp hI with ⟨hIopen, hIcofinal⟩
@@ -340,9 +341,9 @@ private lemma adic_comp
     [TopologicalSpace T] [IsTopologicalRing T] [IsLinearTopology T T]
     (first : R →+* S) (second : S →+* T)
     (hsecondCont : Continuous second)
-    (hfirst : _root_.RingHom.IsAdic first)
-    (hsecond : _root_.RingHom.IsAdic second) :
-    _root_.RingHom.IsAdic (second.comp first) := by
+    (hfirst : RingHom.IsAdic first)
+    (hsecond : RingHom.IsAdic second) :
+    RingHom.IsAdic (second.comp first) := by
   obtain ⟨ideal, hideal, hmap⟩ := hfirst
   exact ⟨ideal, hideal, by
     simpa only [Ideal.map_map] using
@@ -698,7 +699,7 @@ private lemma adic_of_map_eq
     [TopologicalSpace R] [TopologicalSpace S]
     (hom : R →+* S) (sourceIdeal : Ideal R) (targetIdeal : Ideal S)
     (hsource : IsAdic sourceIdeal) (htarget : IsAdic targetIdeal)
-    (hmap : sourceIdeal.map hom = targetIdeal) : _root_.RingHom.IsAdic hom :=
+    (hmap : sourceIdeal.map hom = targetIdeal) : RingHom.IsAdic hom :=
   ⟨sourceIdeal, hsource, hmap.symm ▸ htarget⟩
 
 /-- **The structure map of a completed principal localization is an arrow of `WAdm^Noeth`, and
@@ -714,7 +715,7 @@ public lemma completedAway_canonical_properties
     let targetIdeal := ideal.map (algebraMap R target)
     letI : TopologicalSpace target := targetIdeal.adicTopology
     Continuous (algebraMap R target) ∧
-      _root_.RingHom.IsAdic (algebraMap R target) ∧
+      RingHom.IsAdic (algebraMap R target) ∧
       TopologicalRing.IsTopologicallyOfFiniteType (algebraMap R target) ∧
       (algebraMap R target).Flat ∧ DenseRange (algebraMap (Localization.Away element) target) := by
   let localized := Localization.Away element
@@ -824,7 +825,7 @@ private lemma closedPoint_comap_of_finite_quotient
     [TopologicalSpace S] [IsTopologicalRing S] [IsLinearTopology S S]
     [IsNoetherianRing R] [IsNoetherianRing S]
     (hR : TopologicalRing.IsWeaklyAdmissible R) (hS : TopologicalRing.IsWeaklyAdmissible S)
-    (hom : R →+* S) (hcont : Continuous hom) (hadic : _root_.RingHom.IsAdic hom)
+    (hom : R →+* S) (hcont : Continuous hom) (hadic : RingHom.IsAdic hom)
     (hfinite : TopologicalRing.IsTopologicallyOfFiniteType hom)
     (prime : Ideal S) [prime.IsPrime]
     (hclosed : Ideal.IsClosedPointAwayFrom (topologicalNilradical S) prime)
@@ -839,7 +840,7 @@ private lemma finite_quotient_of_closedPoint_comap
     [TopologicalSpace S] [IsTopologicalRing S] [IsLinearTopology S S]
     [IsNoetherianRing R] [IsNoetherianRing S]
     (hR : TopologicalRing.IsWeaklyAdmissible R) (hS : TopologicalRing.IsWeaklyAdmissible S)
-    (hom : R →+* S) (hcont : Continuous hom) (hadic : _root_.RingHom.IsAdic hom)
+    (hom : R →+* S) (hcont : Continuous hom) (hadic : RingHom.IsAdic hom)
     (hfinite : TopologicalRing.IsTopologicallyOfFiniteType hom)
     (prime : Ideal S) [prime.IsPrime]
     (hclosed : Ideal.IsClosedPointAwayFrom (topologicalNilradical S) prime)
@@ -857,7 +858,7 @@ private lemma closedPoint_comap_of_closedPoint_comap_comp
     (hT : TopologicalRing.IsWeaklyAdmissible T)
     (hom : R →+* S) (next : S →+* T)
     (hcont : Continuous hom) (hcontNext : Continuous next)
-    (hadic : _root_.RingHom.IsAdic hom) (hadicNext : _root_.RingHom.IsAdic next)
+    (hadic : RingHom.IsAdic hom) (hadicNext : RingHom.IsAdic next)
     (hfinite : TopologicalRing.IsTopologicallyOfFiniteType hom)
     (hfiniteNext : TopologicalRing.IsTopologicallyOfFiniteType next)
     (prime : Ideal T) [prime.IsPrime]
@@ -908,7 +909,7 @@ private theorem flatAtPrime_of_naivelyRigFlat_rigClosed
     (hA : TopologicalRing.IsWeaklyAdmissible A)
     (hB : TopologicalRing.IsWeaklyAdmissible B)
     (φ : A →+* B) (hφ : Continuous φ)
-    (hφ_adic : _root_.RingHom.IsAdic φ)
+    (hφ_adic : RingHom.IsAdic φ)
     (hφ_naive : RingHom.IsNaivelyRigFlat φ)
     (q : Ideal B) [q.IsPrime]
     (hq : Ideal.IsClosedPointAwayFrom (topologicalNilradical B) q) :
@@ -941,7 +942,7 @@ private theorem flatAtPrime_of_flat_etale_square_of_rigPoint
     (hA' : TopologicalRing.IsWeaklyAdmissible A')
     (φ : A →+* B) (φ' : A' →+* B') (α : A →+* A') (β : B →+* B')
     (hsquare : φ'.comp α = β.comp φ)
-    (hα_cont : Continuous α) (hα_adic : _root_.RingHom.IsAdic α)
+    (hα_cont : Continuous α) (hα_adic : RingHom.IsAdic α)
     (hα_ft : TopologicalRing.IsTopologicallyOfFiniteType α)
     (hα_flat : α.Flat) (hβ_flat : β.Flat)
     (I : Ideal A) (hI : TopologicalRing.IsIdealOfDefinition I)
@@ -1025,8 +1026,8 @@ private theorem flatAtPrime_of_rigFlat_flat_etale_square
     (hsquare : φ'.comp α = β.comp φ)
     (hφ_cont : Continuous φ) (hφ'_cont : Continuous φ')
     (hα_cont : Continuous α)
-    (hφ_adic : _root_.RingHom.IsAdic φ) (hφ'_adic : _root_.RingHom.IsAdic φ')
-    (hα_adic : _root_.RingHom.IsAdic α)
+    (hφ_adic : RingHom.IsAdic φ) (hφ'_adic : RingHom.IsAdic φ')
+    (hα_adic : RingHom.IsAdic α)
     (hφ_ft : TopologicalRing.IsTopologicallyOfFiniteType φ)
     (hφ'_ft : TopologicalRing.IsTopologicallyOfFiniteType φ')
     (hα_ft : TopologicalRing.IsTopologicallyOfFiniteType α)
@@ -1041,7 +1042,7 @@ private theorem flatAtPrime_of_rigFlat_flat_etale_square
   classical
   let composite := φ'.comp α
   have hcompCont : Continuous composite := hφ'_cont.comp hα_cont
-  have hcompAdic : _root_.RingHom.IsAdic composite := adic_comp α φ' hφ'_cont hα_adic hφ'_adic
+  have hcompAdic : RingHom.IsAdic composite := adic_comp α φ' hφ'_cont hα_adic hφ'_adic
   have hcompFinite : TopologicalRing.IsTopologicallyOfFiniteType composite :=
     TopologicalRing.isTopologicallyOfFiniteType_comp φ' α hφ'_cont hφ'_ft hα_ft
   obtain ⟨element, hunit, hcompletion⟩ :=
@@ -1097,7 +1098,7 @@ private theorem flatAtPrime_of_rigFlat_flat_etale_square
   let leftMap := RingHom.completedAwayMap φ idealBase element
   obtain ⟨hleftComm, hleftIdeal, hleftCont, hleftFinite⟩ :=
     completedAwayMap_properties φ idealBase element hφ_ft hleftAdic
-  have hleftMapAdic : _root_.RingHom.IsAdic leftMap :=
+  have hleftMapAdic : RingHom.IsAdic leftMap :=
     adic_of_map_eq leftMap baseExtended leftExtended rfl rfl hleftIdeal
   obtain ⟨bottomMap, hbottomComm, hbottomIdeal, hbottomCont, hbottomFinite, hbottomFlat⟩ :=
     exists_completedAwayMap_properties α idealBase idealRight element (α element)
@@ -1110,9 +1111,9 @@ private theorem flatAtPrime_of_rigFlat_flat_etale_square
     exists_completedAwayMap_properties φ' idealRight idealTarget (α element) (composite element)
       (by dsimp [idealRight, idealTarget, composite]; rw [Ideal.map_map])
       rfl hφ'_ft htargetAdic
-  have hbottomAdic : _root_.RingHom.IsAdic bottomMap :=
+  have hbottomAdic : RingHom.IsAdic bottomMap :=
     adic_of_map_eq bottomMap baseExtended rightExtended rfl rfl hbottomIdeal
-  have hrightMapAdic : _root_.RingHom.IsAdic rightMap :=
+  have hrightMapAdic : RingHom.IsAdic rightMap :=
     adic_of_map_eq rightMap rightExtended targetExtended rfl rfl hrightIdeal
   have hhatSquare : rightMap.comp bottomMap = topMap.comp leftMap :=
     completedSquare_commutes φ φ' α β leftMap rightMap bottomMap topMap element
@@ -1160,7 +1161,7 @@ private theorem flatAtPrime_of_rigFlat_flat_etale_square
     hbaseWeak hrightWeak htargetWeak bottomMap rightMap hbottomCont hrightCont
     hbottomAdic hrightMapAdic hbottomFinite hrightFinite targetPrime
     htargetClosedNil hbaseClosedNil
-  have htopAdic : _root_.RingHom.IsAdic topMap :=
+  have htopAdic : RingHom.IsAdic topMap :=
     adic_of_map_eq topMap leftExtended targetExtended rfl rfl htopIdeal
   have hleftClosedNil := closedPoint_comap_of_closedPoint_comap_comp
     hbaseWeak hleftWeak htargetWeak leftMap topMap hleftCont htopCont
@@ -1256,10 +1257,10 @@ public theorem isRigFlat_of_flat_etale_square
     (hsquare : φ'.comp α = β.comp φ)
     (hφ_cont : Continuous φ) (_hφ'_cont : Continuous φ')
     (hα_cont : Continuous α) (_hβ_cont : Continuous β)
-    (hφ_adic : _root_.RingHom.IsAdic φ)
-    (hφ'_adic : _root_.RingHom.IsAdic φ')
-    (hα_adic : _root_.RingHom.IsAdic α)
-    (_hβ_adic : _root_.RingHom.IsAdic β)
+    (hφ_adic : RingHom.IsAdic φ)
+    (hφ'_adic : RingHom.IsAdic φ')
+    (hα_adic : RingHom.IsAdic α)
+    (_hβ_adic : RingHom.IsAdic β)
     (hφ_ft : TopologicalRing.IsTopologicallyOfFiniteType φ)
     (hφ'_ft : TopologicalRing.IsTopologicallyOfFiniteType φ')
     (hα_ft : TopologicalRing.IsTopologicallyOfFiniteType α)
@@ -1310,7 +1311,7 @@ public theorem isRigFlat_of_flat_etale_square
     let : IsNoetherianRing B'_f := inferInstance
     let : IsNoetherianRing A'_hat := AdicCompletion.isNoetherianRing I'_f
     let : IsNoetherianRing B'_hat := AdicCompletion.isNoetherianRing J'_f
-    have hψadic : _root_.RingHom.IsAdic ψ' := by
+    have hψadic : RingHom.IsAdic ψ' := by
       refine ⟨I'_hat, rfl, ?_⟩
       exact congrArg Ideal.adicTopology hprops.2.1.symm
     have hψcont : Continuous ψ' := hprops.2.2.1
@@ -1379,3 +1380,4 @@ public theorem isRigFlat_of_flat_etale_square
 end Rig
 
 end
+end Stacks

@@ -26,15 +26,17 @@ commutative-algebra fact that a Gorenstein local ring is Cohen–Macaulay.
 * [Stacks Project, Tag 0C00](https://stacks.math.columbia.edu/tag/0C00)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0C00.** Every Gorenstein scheme is Cohen–Macaulay. -/
 @[stacks 0C00]
-public theorem isCohenMacaulay_of_isGorenstein (X : Scheme.{u}) [IsGorenstein X] :
+public theorem isCohenMacaulay_of_isGorenstein (X : AlgebraicGeometry.Scheme.{u}) [IsGorenstein X] :
     IsCohenMacaulay X :=
   ((isCohenMacaulay_tfae_stalk X).out 2 1 rfl rfl).mp
     ⟨inferInstance, fun x => ⟨inferInstance,
@@ -44,3 +46,4 @@ public theorem isCohenMacaulay_of_isGorenstein (X : Scheme.{u}) [IsGorenstein X]
 end AlgebraicGeometry
 
 end
+end Stacks

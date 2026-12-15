@@ -37,10 +37,11 @@ of the source readings with the base change of the conormal source.
 * [Stacks Project, Tag 0B3V](https://stacks.math.columbia.edu/tag/0B3V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
-open AlgebraicGeometry.SheafOfModules (IsInvertible)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (IsInvertible)
 
 universe u
 
@@ -68,13 +69,14 @@ theorem CategoryTheory.comp_comp_square_paste {𝒞 : Type*} [Category 𝒞] {A 
   rw [Category.assoc, hk, ← Category.assoc, hc, Category.assoc]
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 attribute [local instance] Stacks.ProjectiveBundleConormal.monoidalSheafTensor
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (X : AlgebraicSpaces B S hS) (E : SheafOfModules.{u} (structureRingSheaf B S hS X))
-  (hE : E.IsQuasicoherentOnSite)
+  (hE : (SheafOfModules.IsQuasicoherentOnSite E))
   {X' : AlgebraicSpaces B S hS} (g : X' ⟶ X)
   {T T' : BigFppfOver B S hS} (u : yoneda.obj T ⟶ X.obj) (v : yoneda.obj T' ⟶ X'.obj) (h : T' ⟶ T)
   (hvh : v ≫ g.hom = yoneda.map h ≫ u)
@@ -92,7 +94,7 @@ def pointPullbackCompIso :
 at `u`**: `(v^*g^*ℰ)_Zar ≅ τ^*(u^*ℰ)_Zar`, for `v ≫ g = u ∘ h`. -/
 def pointZariskiModuleTwoSpaceIso :
     pointZariskiModule X' ((modulePullback B S hS g).obj E) T' v ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
         (pointZariskiModule X E T u) :=
   (zariskiReadingFunctor T').mapIso ((pointPullbackCompIso X g u v h hvh).app E) ≪≫
     pointZariskiModuleBaseChangeIso X E hE u h
@@ -105,7 +107,7 @@ def sectionPointQuotientTwoSpaceL :
     (sectionPointQuotient X' ((modulePullback B S hS g).obj E)
         (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g)
         (Q.baseChange g (Iso.refl _)) T' v).L ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).obj
         (sectionPointQuotient X E hE Q T u).L :=
   (zariskiReadingFunctor T').mapIso ((pointPullbackCompIso X g u v h hvh).app Q.L) ≪≫
     sectionPointQuotientBaseChangeL X E hE Q u h
@@ -118,7 +120,7 @@ theorem sectionPointQuotient_twoSpace_q :
         (Q.baseChange g (Iso.refl _)) T' v).q ≫
         (sectionPointQuotientTwoSpaceL X E hE g u v h hvh Q).hom =
       (pointZariskiModuleTwoSpaceIso X E hE g u v h hvh).hom ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (sectionPointQuotient X E hE Q T u).q := by
   have e1 : (sectionPointQuotient X' ((modulePullback B S hS g).obj E)
       (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g)
@@ -198,7 +200,7 @@ theorem sectionPointConormalIso_twoSpace
         (sectionPointConormalIso X' ((modulePullback B S hS g).obj E)
             (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) hb' σ' hσ'
             (Q.baseChange g (Iso.refl _)) hQ' T' v).hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (sectionPointConormalIso X E hE hb σ hσ Q hQ T u).hom ≫
         Stacks.Conormal.conormalBaseChangeMap hsec :=
   have := isQuasicoherent_pointZariskiModule X E hE T u
@@ -313,7 +315,7 @@ theorem sectionPointConormalFibreIso_twoSpace
     Stacks.Conormal.conormalBaseChangeMap hsec ≫
         (sectionPointConormalFibreIso X' ((modulePullback B S hS g).obj E)
             (isQuasicoherentOnSite_modulePullback_projectiveBundle X E hE g) hb' σ' hσ' T' v).hom =
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map
           (sectionPointConormalFibreIso X E hE hb σ hσ T u).hom ≫
         Stacks.Conormal.conormalBaseChangeMap
           (toScheme_map_sectionFibreLift_comp_sectionFibreBaseChangeComparison X E hE hb g
@@ -406,7 +408,7 @@ theorem conormalChartSourceCompat_of_twoSpace
           (sectionFibreBaseChangeComparison X E hE hb g hb' u v h hvh) ≫
         (pointFibreProjectiveBundleIso X E hE hb T u).hom)
     (hsrc : (CategoryTheory.Functor.conormalGlueComparison
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)) (zariskiReadingFunctor T)
         (zariskiReadingFunctor T')
         (Ku := ((modulePullback B S hS (pointHom u)).obj (sectionConormalSource X E Q)))
         (Kx := ((modulePullback B S hS (pointHom v)).obj
@@ -422,7 +424,7 @@ theorem conormalChartSourceCompat_of_twoSpace
         (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS (pointHom u)
         (sectionConormalSource X E Q)
         (isQuasicoherentOnSite_sectionConormalSource X E hE Q))).inv) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map (s T u) ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map h)).map (s T u) ≫
         (Stacks.Divisors.conormalSourceBaseChange ((BigFppfOver.toScheme B S hS).map h)
         (pointZariskiModule X E T u) (pointZariskiModule X' ((modulePullback B S hS g).obj E) T' v)
         (pointZariskiModuleTwoSpaceIso X E hE g u v h hvh) (sectionPointQuotient X E hE Q T u)
@@ -452,3 +454,4 @@ theorem conormalChartSourceCompat_of_twoSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

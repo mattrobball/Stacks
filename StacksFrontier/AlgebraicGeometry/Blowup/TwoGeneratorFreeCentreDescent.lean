@@ -70,16 +70,16 @@ theorem exists_opens_cover_center_isIso_restrict_hom_free [IsNoetherianRing A] (
   let := (twoGeneratorSquare A f₁ f₂).modificationGraded
   have := isProper_modificationToBase A f₁ f₂
   obtain ⟨α, hαi, -, W, hWE, hαW⟩ := exists_hom_free_isIso_near_exceptional A f₁ f₂ r hG e
-  obtain ⟨U, hUT, hUW⟩ := exists_opens_preimage_le_of_universallyClosed
+  obtain ⟨U, hUT, hUW⟩ := AlgebraicGeometry.exists_opens_preimage_le_of_universallyClosed
     (modificationToBase A f₁ f₂) W
     (((centerIdealSheaf A f₁ f₂).support : Set (Spec (.of A))) ∪
       Set.range (centerToBase A f₁ f₂).base)
     (fun x' hx' => hWE (by
       rcases hx' with hx' | hx'
       · rwa [range_exceptionalToModification_eq_preimage_support A f₁ f₂]
-      · rwa [range_eq_preimage_range_of_isPullback (twoGenerator_isPullback A f₁ f₂)]))
+      · rwa [AlgebraicGeometry.range_eq_preimage_range_of_isPullback (twoGenerator_isPullback A f₁ f₂)]))
   refine ⟨U, α, ?_, fun x hx => hUT (Or.inr hx), hαi,
-    isIso_restrictFunctor_map_of_le hUW α hαW⟩
+    AlgebraicGeometry.isIso_restrictFunctor_map_of_le hUW α hαW⟩
   refine top_le_iff.mp fun x _ => ?_
   by_cases hx : x ∈ ((centerIdealSheaf A f₁ f₂).support : Set (Spec (.of A)))
   · exact Or.inl (hUT (Or.inl hx))
@@ -102,7 +102,7 @@ theorem exists_modules_isFiniteLocallyFree_pullback_center_iso_free [IsNoetheria
         _root_.SheafOfModules.free (ULift.{u} (Fin r))) :
     letI := (twoGeneratorSquare A f₁ f₂).modificationGraded
     ∃ (N : (Spec (.of A)).Modules) (U : (Spec (.of A)).Opens),
-      Scheme.Modules.IsFiniteLocallyFree N ∧
+      AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree N ∧
         U ⊔ centerComplement A f₁ f₂ = ⊤ ∧
           Nonempty (Scheme.Modules.restrict N U.ι ≅
             _root_.SheafOfModules.free (ULift.{u} (Fin r))) ∧
@@ -112,13 +112,13 @@ theorem exists_modules_isFiniteLocallyFree_pullback_center_iso_free [IsNoetheria
   obtain ⟨U, α, hcov, hZU, -, hαU⟩ :=
     exists_opens_cover_center_isIso_restrict_hom_free A f₁ f₂ r hG e
   have := isIso_modificationToBase_restrict_centerComplement A f₁ f₂
-  have hGflf : Scheme.Modules.IsFiniteLocallyFree G :=
+  have hGflf : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree G :=
     (Stacks.Modules.isFiniteLocallyFree_iff_localGenerators G).mpr hG
   obtain ⟨N, hN, ⟨eU⟩, -⟩ :=
-    exists_isFiniteLocallyFree_restrict_iso_of_isIso_restrict_free
+    AlgebraicGeometry.exists_isFiniteLocallyFree_restrict_iso_of_isIso_restrict_free
       (modificationToBase A f₁ f₂) α hcov hGflf hαU
   exact ⟨N, U, hN, hcov, ⟨eU⟩,
-    nonempty_pullback_iso_free_of_range_subset (centerToBase A f₁ f₂) U hZU eU⟩
+    AlgebraicGeometry.nonempty_pullback_iso_free_of_range_subset (centerToBase A f₁ f₂) U hZU eU⟩
 
 end Stacks.AlmostBlowUp
 

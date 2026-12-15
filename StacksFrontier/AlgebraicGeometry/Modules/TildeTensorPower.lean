@@ -67,12 +67,14 @@ degree at once.
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Opposite TopologicalSpace
+open _root_.CategoryTheory MonoidalCategory Opposite TopologicalSpace
 open scoped TensorProduct
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 -- `(Spec R).ringCatSheaf` is a `TopCat.Sheaf`, a plain `def` for `CategoryTheory.Sheaf`;
 -- projecting a sheaf of modules over it is type-correct only once that abbreviation unfolds,
@@ -86,16 +88,16 @@ universe u v w
 symmetric quotients. -/
 noncomputable def specTildeAlgebras (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
     SheafOfModules.TensorExteriorSymmetricAlgebras
-      (Opens.grothendieckTopology ↥(Spec R)) (tilde M) :=
-  SheafOfModules.ringedSpaceAlgebras (Spec R).toRingedSpace (tilde M)
+      (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (AlgebraicGeometry.tilde M) :=
+  SheafOfModules.ringedSpaceAlgebras (AlgebraicGeometry.Spec R).toRingedSpace (AlgebraicGeometry.tilde M)
 
 /-- The `n`-fold tensor power of the sheaf associated to `M` on `Spec R`. -/
 abbrev specTildeTensorPower (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (n : ℕ) :
-    (Spec R).Modules :=
-  SheafOfModules.tensorPower (Opens.grothendieckTopology ↥(Spec R)) (tilde M) n
+    (AlgebraicGeometry.Spec R).Modules :=
+  SheafOfModules.tensorPower (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec R)) (AlgebraicGeometry.tilde M) n
 
 /-- The whole affine scheme, as an object of the site of open subsets of `Spec R`. -/
-abbrev specGlobalOpen (R : CommRingCat.{u}) : (Opens ↥(Spec R))ᵒᵖ := op ⊤
+abbrev specGlobalOpen (R : CommRingCat.{u}) : (Opens ↥(AlgebraicGeometry.Spec R))ᵒᵖ := op ⊤
 
 /-- The tensor product of the global sections corresponding to a finite family of elements of
 an affine module. -/
@@ -104,14 +106,14 @@ noncomputable def tildeTensorPowerSection (R : CommRingCat.{u}) (M : ModuleCat.{
   | 0, _ =>
       (((specTildeAlgebras R M).tensorPieceIso 0).hom.val.app (specGlobalOpen R))
         ((specTildeAlgebras R M).tensor.one.eval (specGlobalOpen R))
-  | 1, a => (tilde.toOpen M ⊤).hom (a 0)
+  | 1, a => (AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0)
   | n + 2, a =>
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-        ((Spec R).toRingedSpace.sheaf)).unit.app
-        (PresheafOfModules.tensorObj ((tilde M)).val ((specTildeTensorPower R M (n + 1))).val)).app
+        ((AlgebraicGeometry.Spec R).toRingedSpace.sheaf)).unit.app
+        (PresheafOfModules.tensorObj ((AlgebraicGeometry.tilde M)).val ((specTildeTensorPower R M (n + 1))).val)).app
           (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom (a 0) ⊗ₜ[
-            (Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0) ⊗ₜ[
+            (AlgebraicGeometry.Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
           tildeTensorPowerSection R M (n + 1) fun i => a i.succ)
 
 /-- The zeroth tensor power of a module is the ring. -/
@@ -144,39 +146,39 @@ the sheafification of the sectionwise tensor product used by tag 01I8, and
 from — are the same sheafification of the same presheaf, and the identification is absorbed
 into this definition's result type so that nothing below has to rewrite across it. -/
 noncomputable def tildeTensorPowerStepIso (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (k : ℕ)
-    (e : tilde (ModuleCat.of R (TensorPower R (k + 1) M)) ≅
+    (e : AlgebraicGeometry.tilde (ModuleCat.of R (TensorPower R (k + 1) M)) ≅
       specTildeTensorPower R M (k + 1)) :
-    tilde (ModuleCat.of R (TensorPower R (k + 2) M)) ≅ specTildeTensorPower R M (k + 2) := by
-  change tilde (ModuleCat.of R (TensorPower R (k + 2) M)) ≅
+    AlgebraicGeometry.tilde (ModuleCat.of R (TensorPower R (k + 2) M)) ≅ specTildeTensorPower R M (k + 2) := by
+  change AlgebraicGeometry.tilde (ModuleCat.of R (TensorPower R (k + 2) M)) ≅
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ⟨((Spec R).toRingedSpace).presheaf, ((Spec R).toRingedSpace).IsSheaf⟩).obj
-      (tilde M)).obj (specTildeTensorPower R M (k + 1))
-  let split : tilde (ModuleCat.of R (M ⊗[R] TensorPower R (k + 1) M)) ≅
+        ⟨((AlgebraicGeometry.Spec R).toRingedSpace).presheaf, ((AlgebraicGeometry.Spec R).toRingedSpace).IsSheaf⟩).obj
+      (AlgebraicGeometry.tilde M)).obj (specTildeTensorPower R M (k + 1))
+  let split : AlgebraicGeometry.tilde (ModuleCat.of R (M ⊗[R] TensorPower R (k + 1) M)) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-          ⟨((Spec R).toRingedSpace).presheaf, ((Spec R).toRingedSpace).IsSheaf⟩).obj
-        (tilde M)).obj (tilde (ModuleCat.of R (TensorPower R (k + 1) M))) :=
+          ⟨((AlgebraicGeometry.Spec R).toRingedSpace).presheaf, ((AlgebraicGeometry.Spec R).toRingedSpace).IsSheaf⟩).obj
+        (AlgebraicGeometry.tilde M)).obj (AlgebraicGeometry.tilde (ModuleCat.of R (TensorPower R (k + 1) M))) :=
     tildeTensorIso R M (ModuleCat.of R (TensorPower R (k + 1) M))
-  exact (tilde.functor R).mapIso (tensorPowerStepEquiv R M k).toModuleIso ≪≫ split ≪≫
+  exact (AlgebraicGeometry.tilde.functor R).mapIso (tensorPowerStepEquiv R M k).toModuleIso ≪≫ split ≪≫
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ⟨((Spec R).toRingedSpace).presheaf, ((Spec R).toRingedSpace).IsSheaf⟩).obj
-      (tilde M)).mapIso e
+        ⟨((AlgebraicGeometry.Spec R).toRingedSpace).presheaf, ((AlgebraicGeometry.Spec R).toRingedSpace).IsSheaf⟩).obj
+      (AlgebraicGeometry.tilde M)).mapIso e
 
 /-- **Stacks Project, Tag 01I8 (tensor-power part).** The associated sheaf of a tensor power is
 canonically the tensor power of the associated sheaf. -/
 @[stacks 01I8 "tensor_power"]
 noncomputable def tildeTensorPowerIso (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
-    (n : ℕ) → (tilde (ModuleCat.of R (TensorPower R n M)) ≅ specTildeTensorPower R M n)
-  | 0 => Functor.mapIso (tilde.functor R) (tensorPowerEquivZero R M).toModuleIso
-  | 1 => Functor.mapIso (tilde.functor R) (tensorPowerEquivOne R M).toModuleIso
+    (n : ℕ) → (AlgebraicGeometry.tilde (ModuleCat.of R (TensorPower R n M)) ≅ specTildeTensorPower R M n)
+  | 0 => Functor.mapIso (AlgebraicGeometry.tilde.functor R) (tensorPowerEquivZero R M).toModuleIso
+  | 1 => Functor.mapIso (AlgebraicGeometry.tilde.functor R) (tensorPowerEquivOne R M).toModuleIso
   | k + 2 => tildeTensorPowerStepIso R M k (tildeTensorPowerIso R M (k + 1))
 
 private lemma tildeTensorPowerIso_zero (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
     tildeTensorPowerIso R M 0 =
-      Functor.mapIso (tilde.functor R) (tensorPowerEquivZero R M).toModuleIso := rfl
+      Functor.mapIso (AlgebraicGeometry.tilde.functor R) (tensorPowerEquivZero R M).toModuleIso := rfl
 
 private lemma tildeTensorPowerIso_one (R : CommRingCat.{u}) (M : ModuleCat.{u} R) :
     tildeTensorPowerIso R M 1 =
-      Functor.mapIso (tilde.functor R) (tensorPowerEquivOne R M).toModuleIso := rfl
+      Functor.mapIso (AlgebraicGeometry.tilde.functor R) (tensorPowerEquivOne R M).toModuleIso := rfl
 
 private lemma tildeTensorPowerIso_add_two (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (k : ℕ) :
     tildeTensorPowerIso R M (k + 2) =
@@ -192,9 +194,9 @@ private lemma tensorPowerStepEquiv_tprod (R : CommRingCat.{u}) (M : ModuleCat.{u
 
 private lemma tildeMap_toOpen_top_apply {R : CommRingCat.{u}} {X Y : ModuleCat.{u} R}
     (f : X ⟶ Y) (x : X) :
-    (tilde.map f).val.app (op ⊤) ((tilde.toOpen X ⊤).hom x) =
-      (tilde.toOpen Y ⊤).hom (f.hom x) :=
-  congrArg (fun g => g.hom x) (tilde.toOpen_map_app f ⊤)
+    (AlgebraicGeometry.tilde.map f).val.app (op ⊤) ((AlgebraicGeometry.tilde.toOpen X ⊤).hom x) =
+      (AlgebraicGeometry.tilde.toOpen Y ⊤).hom (f.hom x) :=
+  congrArg (fun g => g.hom x) (AlgebraicGeometry.tilde.toOpen_map_app f ⊤)
 
 /-- The affine tensor comparison of tag 01I8, with the sheafification unit spelled as the unit
 of `Stacks.SheafOfModules.Tensor.sheafificationAdjunction`, the one the tensor-algebra bundle's
@@ -202,13 +204,13 @@ multiplication equation uses. -/
 private lemma tildeTensorIso_app_tmul (R : CommRingCat.{u}) (M N : ModuleCat.{u} R) (m : M)
     (n : N) :
     (tildeTensorIso R M N).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (M ⊗ N) ⊤).hom (TensorProduct.tmul R m n)) =
+        ((AlgebraicGeometry.tilde.toOpen (M ⊗ N) ⊤).hom (TensorProduct.tmul R m n)) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-        ((Spec R).toRingedSpace.sheaf)).unit.app
-        (PresheafOfModules.tensorObj ((tilde M)).val ((tilde N)).val)).app (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom m ⊗ₜ[
-            (Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
-          (tilde.toOpen N ⊤).hom n) :=
+        ((AlgebraicGeometry.Spec R).toRingedSpace.sheaf)).unit.app
+        (PresheafOfModules.tensorObj ((AlgebraicGeometry.tilde M)).val ((AlgebraicGeometry.tilde N)).val)).app (specGlobalOpen R)
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m ⊗ₜ[
+            (AlgebraicGeometry.Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
+          (AlgebraicGeometry.tilde.toOpen N ⊤).hom n) :=
   (tildeTensorIso_hom_tmul R M N m n).trans
     (Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction_unit_app_app_apply _ _ _ _)
 
@@ -218,9 +220,9 @@ private lemma tensorSheafificationUnit_natural {C : Type u} [Category.{v} C]
     [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     {Osharp : Sheaf J CommRingCat.{w}}
     [J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasWeakSheafify J AddCommGrpCat.{w}]
-    {F G F' G' : SheafOfModules.{w} (Sheaf.toRingCat J Osharp)}
-    (φ : ((F, G) : SheafOfModules.{w} (Sheaf.toRingCat J Osharp) ×
-      SheafOfModules.{w} (Sheaf.toRingCat J Osharp)) ⟶ (F', G')) (U : Cᵒᵖ)
+    {F G F' G' : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)}
+    (φ : ((F, G) : SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp) ×
+      SheafOfModules.{w} (CategoryTheory.Sheaf.toRingCat J Osharp)) ⟶ (F', G')) (U : Cᵒᵖ)
     (z : (PresheafOfModules.tensorObj F.val G.val).obj U) :
     ((Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} Osharp)).map φ).val.app U
@@ -258,64 +260,64 @@ private lemma map_cast {ι : Sort*} {A B : ι → Sort*} (f : ∀ i, A i → B i
 
 /-- The value of `tilde.toOpen` at `1` is the unit section of the structure sheaf. -/
 private lemma tilde_toOpen_top_one (R : CommRingCat.{u}) :
-    (tilde.toOpen (ModuleCat.of R R) ⊤).hom (1 : R) =
-      (1 : (Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)) :=
-  StructureSheaf.const_one ⊤
+    (AlgebraicGeometry.tilde.toOpen (ModuleCat.of R R) ⊤).hom (1 : R) =
+      (1 : (AlgebraicGeometry.Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)) :=
+  AlgebraicGeometry.StructureSheaf.const_one ⊤
 
 /-- The associated sheaf of a linear equivalence, on the image of a global section. -/
 private lemma tilde_mapIso_toOpen_top_apply {R : CommRingCat.{u}} {A B : Type u}
     [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B) (x : A) :
-    (Functor.mapIso (tilde.functor R) e.toModuleIso).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of R A) ⊤).hom x) =
-      (tilde.toOpen (ModuleCat.of R B) ⊤).hom (e x) :=
+    (Functor.mapIso (AlgebraicGeometry.tilde.functor R) e.toModuleIso).hom.val.app (specGlobalOpen R)
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R A) ⊤).hom x) =
+      (AlgebraicGeometry.tilde.toOpen (ModuleCat.of R B) ⊤).hom (e x) :=
   tildeMap_toOpen_top_apply e.toModuleIso.hom x
 
 /-- The tensor comparison of tag 01I8, followed by tensoring with a comparison in the second
 argument, on a pure tensor. -/
 private lemma tildeTensorIso_tensorSheaf_step (R : CommRingCat.{u}) (M P : ModuleCat.{u} R)
-    (Q : (Spec R).Modules) (e : tilde P ≅ Q) (m : M) (p : P) :
-    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((Spec R).toRingedSpace.sheaf)).obj
-      (tilde M)).map e.hom).val.app (specGlobalOpen R)
+    (Q : (AlgebraicGeometry.Spec R).Modules) (e : AlgebraicGeometry.tilde P ≅ Q) (m : M) (p : P) :
+    (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} ((AlgebraicGeometry.Spec R).toRingedSpace.sheaf)).obj
+      (AlgebraicGeometry.tilde M)).map e.hom).val.app (specGlobalOpen R)
         ((tildeTensorIso R M P).hom.val.app (specGlobalOpen R)
-          ((tilde.toOpen (M ⊗ P) ⊤).hom (TensorProduct.tmul R m p))) =
+          ((AlgebraicGeometry.tilde.toOpen (M ⊗ P) ⊤).hom (TensorProduct.tmul R m p))) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-        ((Spec R).toRingedSpace.sheaf)).unit.app
-        (PresheafOfModules.tensorObj ((tilde M)).val Q.val)).app (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom m ⊗ₜ[
-            (Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
-          e.hom.val.app (specGlobalOpen R) ((tilde.toOpen P ⊤).hom p)) := by
+        ((AlgebraicGeometry.Spec R).toRingedSpace.sheaf)).unit.app
+        (PresheafOfModules.tensorObj ((AlgebraicGeometry.tilde M)).val Q.val)).app (specGlobalOpen R)
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m ⊗ₜ[
+            (AlgebraicGeometry.Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
+          e.hom.val.app (specGlobalOpen R) ((AlgebraicGeometry.tilde.toOpen P ⊤).hom p)) := by
   rw [tildeTensorIso_app_tmul]
   refine (Stacks.SheafOfModules.Tensor.unit_naturality_apply
-    (PresheafOfModules.tensorHom (𝟙 (tilde M).val) e.hom.val)
+    (PresheafOfModules.tensorHom (𝟙 (AlgebraicGeometry.tilde M).val) e.hom.val)
     (specGlobalOpen R) _).trans ?_
   exact congrArg _ (PresheafOfModules.tensorHom_tmul _ _ _ _ _)
 
 /-- The recursion step on pure tensors. -/
 private lemma tildeTensorPowerStepIso_hom_tprod (R : CommRingCat.{u}) (M : ModuleCat.{u} R)
-    (k : ℕ) (e : tilde (ModuleCat.of R (TensorPower R (k + 1) M)) ≅
+    (k : ℕ) (e : AlgebraicGeometry.tilde (ModuleCat.of R (TensorPower R (k + 1) M)) ≅
       specTildeTensorPower R M (k + 1)) (a : Fin (k + 2) → M) :
     (tildeTensorPowerStepIso R M k e).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of R (TensorPower R (k + 2) M)) ⊤).hom
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R (k + 2) M)) ⊤).hom
           (PiTensorProduct.tprod R a)) =
       ((Stacks.SheafOfModules.Tensor.sheafificationAdjunction
-        ((Spec R).toRingedSpace.sheaf)).unit.app
-        (PresheafOfModules.tensorObj ((tilde M)).val ((specTildeTensorPower R M (k + 1))).val)).app
+        ((AlgebraicGeometry.Spec R).toRingedSpace.sheaf)).unit.app
+        (PresheafOfModules.tensorObj ((AlgebraicGeometry.tilde M)).val ((specTildeTensorPower R M (k + 1))).val)).app
           (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom (a 0) ⊗ₜ[
-            (Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0) ⊗ₜ[
+            (AlgebraicGeometry.Spec R).toRingedSpace.sheaf.obj.obj (specGlobalOpen R)]
           e.hom.val.app (specGlobalOpen R)
-            ((tilde.toOpen (ModuleCat.of R (TensorPower R (k + 1) M)) ⊤).hom
+            ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R (k + 1) M)) ⊤).hom
               (PiTensorProduct.tprod R fun i : Fin (k + 1) => a i.succ))) := by
   have hstart : (tildeTensorPowerStepIso R M k e).hom.val.app (specGlobalOpen R)
-      ((tilde.toOpen (ModuleCat.of R (TensorPower R (k + 2) M)) ⊤).hom
+      ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R (k + 2) M)) ⊤).hom
         (PiTensorProduct.tprod R a)) =
       (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((Spec R).toRingedSpace.sheaf)).obj (tilde M)).map e.hom).val.app (specGlobalOpen R)
+        ((AlgebraicGeometry.Spec R).toRingedSpace.sheaf)).obj (AlgebraicGeometry.tilde M)).map e.hom).val.app (specGlobalOpen R)
         ((tildeTensorIso R M (ModuleCat.of R (TensorPower R (k + 1) M))).hom.val.app
           (specGlobalOpen R)
-          ((tilde.map (tensorPowerStepEquiv R M k).toModuleIso.hom).val.app
+          ((AlgebraicGeometry.tilde.map (tensorPowerStepEquiv R M k).toModuleIso.hom).val.app
             (specGlobalOpen R)
-            ((tilde.toOpen (ModuleCat.of R (TensorPower R (k + 2) M)) ⊤).hom
+            ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R (k + 2) M)) ⊤).hom
               (PiTensorProduct.tprod R a)))) := rfl
   refine hstart.trans ?_
   rw [tildeMap_toOpen_top_apply,
@@ -332,7 +334,7 @@ comparison carries a pure tensor to the tensor product of its associated global 
 theorem tildeTensorPowerIso_hom_tprod (R : CommRingCat.{u}) (M : ModuleCat.{u} R) (n : ℕ)
     (a : Fin n → M) :
     (tildeTensorPowerIso R M n).hom.val.app (specGlobalOpen R)
-        ((tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
+        ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
           (PiTensorProduct.tprod R a)) =
       tildeTensorPowerSection R M n a := by
   induction n using Nat.twoStepInduction with
@@ -348,7 +350,7 @@ theorem tildeTensorPowerIso_hom_tprod (R : CommRingCat.{u}) (M : ModuleCat.{u} R
   | one =>
       rw [tildeTensorPowerIso_one]
       refine (tilde_mapIso_toOpen_top_apply (tensorPowerEquivOne R M) _).trans ?_
-      exact congrArg (fun z => (tilde.toOpen M ⊤).hom z)
+      exact congrArg (fun z => (AlgebraicGeometry.tilde.toOpen M ⊤).hom z)
         (PiTensorProduct.subsingletonEquiv_apply_tprod (0 : Fin 1) a)
   | more n _ ihSucc =>
       rw [tildeTensorPowerIso_add_two, tildeTensorPowerStepIso_hom_tprod,
@@ -365,23 +367,23 @@ variable (R : CommRingCat.{u}) {M N : ModuleCat.{u} R} (f : M ⟶ N)
 `tildeTensorPowerSection_natural` read on a global section. -/
 private lemma unitalHom_tensorGenerator_toOpen
     (hg : (specTildeAlgebras R M).tensorGenerator ≫ g.app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (m : M) :
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (m : M) :
     (g.app 1).val.app (specGlobalOpen R)
         ((specTildeAlgebras R M).tensorGenerator.val.app (specGlobalOpen R)
-          ((tilde.toOpen M ⊤).hom m)) =
+          ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m)) =
       (specTildeAlgebras R N).tensorGenerator.val.app (specGlobalOpen R)
-        ((tilde.toOpen N ⊤).hom (f.hom m)) := by
-  refine (congrArg (fun k : tilde M ⟶ (specTildeAlgebras R N).tensor.piece 1 =>
-    k.val.app (specGlobalOpen R) ((tilde.toOpen M ⊤).hom m)) hg).trans ?_
+        ((AlgebraicGeometry.tilde.toOpen N ⊤).hom (f.hom m)) := by
+  refine (congrArg (fun k : AlgebraicGeometry.tilde M ⟶ (specTildeAlgebras R N).tensor.piece 1 =>
+    k.val.app (specGlobalOpen R) ((AlgebraicGeometry.tilde.toOpen M ⊤).hom m)) hg).trans ?_
   exact congrArg ((specTildeAlgebras R N).tensorGenerator.val.app (specGlobalOpen R))
     (tildeMap_toOpen_top_apply f m)
 
 /-- The degree-one identification of the tensor algebra undoes the degree-one generator. -/
 private lemma tensorPieceIso_hom_generator_apply (M : ModuleCat.{u} R)
-    (x : (tilde M).val.obj (specGlobalOpen R)) :
+    (x : (AlgebraicGeometry.tilde M).val.obj (specGlobalOpen R)) :
     ((specTildeAlgebras R M).tensorPieceIso 1).hom.val.app (specGlobalOpen R)
         ((specTildeAlgebras R M).tensorGenerator.val.app (specGlobalOpen R) x) = x :=
-  congrArg (fun k : tilde M ⟶ tilde M => k.val.app (specGlobalOpen R) x)
+  congrArg (fun k : AlgebraicGeometry.tilde M ⟶ AlgebraicGeometry.tilde M => k.val.app (specGlobalOpen R) x)
     (specTildeAlgebras R M).tensorPieceIso_one
 
 /-- The degree-zero case of `tildeTensorPowerSection_natural`. -/
@@ -401,16 +403,16 @@ private lemma tildeTensorPowerSection_natural_zero (a : Fin 0 → M) :
 /-- The degree-one case of `tildeTensorPowerSection_natural`. -/
 private lemma tildeTensorPowerSection_natural_one
     (hg : (specTildeAlgebras R M).tensorGenerator ≫ g.app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (a : Fin 1 → M) :
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (a : Fin 1 → M) :
     ((specTildeAlgebras R N).tensorPieceIso 1).hom.val.app (specGlobalOpen R)
         ((g.app (1 : ℕ)).val.app (specGlobalOpen R)
           (((specTildeAlgebras R M).tensorPieceIso 1).inv.val.app (specGlobalOpen R)
             (tildeTensorPowerSection R M 1 a))) =
       tildeTensorPowerSection R N 1 fun i => f.hom (a i) := by
   have hgenM : ((specTildeAlgebras R M).tensorPieceIso 1).inv.val.app (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom (a 0)) =
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0)) =
       (specTildeAlgebras R M).tensorGenerator.val.app (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom (a 0)) :=
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0)) :=
     (sheafIso_eq_inv_app_of_hom_app_eq ((specTildeAlgebras R M).tensorPieceIso 1)
       (specGlobalOpen R) (tensorPieceIso_hom_generator_apply R M _)).symm
   refine ((congrArg (fun y => ((specTildeAlgebras R N).tensorPieceIso 1).hom.val.app
@@ -423,7 +425,7 @@ private lemma tildeTensorPowerSection_natural_one
 /-- The recursion step of `tildeTensorPowerSection_natural`. -/
 private lemma tildeTensorPowerSection_natural_add_two
     (hg : (specTildeAlgebras R M).tensorGenerator ≫ g.app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (n : ℕ) (a : Fin (n + 2) → M)
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (n : ℕ) (a : Fin (n + 2) → M)
     (ih : ((specTildeAlgebras R N).tensorPieceIso (n + 1)).hom.val.app (specGlobalOpen R)
         ((g.app ((n + 1 : ℕ) : ℤ)).val.app (specGlobalOpen R)
           (((specTildeAlgebras R M).tensorPieceIso (n + 1)).inv.val.app (specGlobalOpen R)
@@ -441,13 +443,13 @@ private lemma tildeTensorPowerSection_natural_add_two
         (show 1 + ((n + 1 : ℕ) : ℤ) = ((n + 2 : ℕ) : ℤ) by omega))
         (((specTildeAlgebras R M).tensor.mul 1 ((n + 1 : ℕ) : ℤ)).app (specGlobalOpen R)
           ((specTildeAlgebras R M).tensorGenerator.val.app (specGlobalOpen R)
-            ((tilde.toOpen M ⊤).hom (a 0)))
+            ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0)))
           (((specTildeAlgebras R M).tensorPieceIso (n + 1)).inv.val.app (specGlobalOpen R)
             (tildeTensorPowerSection R M (n + 1) fun i => a i.succ))) :=
     (sheafIso_eq_inv_app_of_hom_app_eq ((specTildeAlgebras R M).tensorPieceIso (n + 2))
       (specGlobalOpen R)
       ((specTildeAlgebras R M).tensorPieceIso_mul_left n (specGlobalOpen R)
-        ((tilde.toOpen M ⊤).hom (a 0))
+        ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0))
         (tildeTensorPowerSection R M (n + 1) fun i => a i.succ))).symm
   have htail : (g.app ((n + 1 : ℕ) : ℤ)).val.app (specGlobalOpen R)
         (((specTildeAlgebras R M).tensorPieceIso (n + 1)).inv.val.app (specGlobalOpen R)
@@ -459,17 +461,17 @@ private lemma tildeTensorPowerSection_natural_add_two
   have hmul : (g.app (1 + ((n + 1 : ℕ) : ℤ))).val.app (specGlobalOpen R)
         (((specTildeAlgebras R M).tensor.mul 1 ((n + 1 : ℕ) : ℤ)).app (specGlobalOpen R)
           ((specTildeAlgebras R M).tensorGenerator.val.app (specGlobalOpen R)
-            ((tilde.toOpen M ⊤).hom (a 0)))
+            ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0)))
           (((specTildeAlgebras R M).tensorPieceIso (n + 1)).inv.val.app (specGlobalOpen R)
             (tildeTensorPowerSection R M (n + 1) fun i => a i.succ))) =
       ((specTildeAlgebras R N).tensor.mul 1 ((n + 1 : ℕ) : ℤ)).app (specGlobalOpen R)
         ((specTildeAlgebras R N).tensorGenerator.val.app (specGlobalOpen R)
-          ((tilde.toOpen N ⊤).hom (f.hom (a 0))))
+          ((AlgebraicGeometry.tilde.toOpen N ⊤).hom (f.hom (a 0))))
         (((specTildeAlgebras R N).tensorPieceIso (n + 1)).inv.val.app (specGlobalOpen R)
           (tildeTensorPowerSection R N (n + 1) fun i => f.hom (a i.succ))) :=
     (g.map_mul 1 ((n + 1 : ℕ) : ℤ) (specGlobalOpen R)
         ((specTildeAlgebras R M).tensorGenerator.val.app (specGlobalOpen R)
-          ((tilde.toOpen M ⊤).hom (a 0)))
+          ((AlgebraicGeometry.tilde.toOpen M ⊤).hom (a 0)))
         (((specTildeAlgebras R M).tensorPieceIso (n + 1)).inv.val.app (specGlobalOpen R)
           (tildeTensorPowerSection R M (n + 1) fun i => a i.succ))).trans
       (congrArg₂ (fun x y => ((specTildeAlgebras R N).tensor.mul 1 ((n + 1 : ℕ) : ℤ)).app
@@ -478,14 +480,14 @@ private lemma tildeTensorPowerSection_natural_add_two
   rw [hInv, map_cast (fun k => (g.app k).val.app (specGlobalOpen R))
       (show 1 + ((n + 1 : ℕ) : ℤ) = ((n + 2 : ℕ) : ℤ) by omega), hmul]
   exact (specTildeAlgebras R N).tensorPieceIso_mul_left n (specGlobalOpen R)
-    ((tilde.toOpen N ⊤).hom (f.hom (a 0)))
+    ((AlgebraicGeometry.tilde.toOpen N ⊤).hom (f.hom (a 0)))
     (tildeTensorPowerSection R N (n + 1) fun i => f.hom (a i.succ))
 
 /-- The global sections attached to a finite family of module elements are carried to each
 other by any unital graded-algebra map extending `tilde.map f` on degree-one generators. -/
 private theorem tildeTensorPowerSection_natural
     (hg : (specTildeAlgebras R M).tensorGenerator ≫ g.app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) :
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) :
     ∀ (n : ℕ) (a : Fin n → M),
       ((specTildeAlgebras R N).tensorPieceIso n).hom.val.app (specGlobalOpen R)
           ((g.app (n : ℤ)).val.app (specGlobalOpen R)
@@ -503,29 +505,29 @@ private theorem tildeTensorPowerSection_natural
 reduces it to. -/
 private lemma tildeTensorPowerIso_natural_apply
     (hg : (specTildeAlgebras R M).tensorGenerator ≫ g.app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (n : ℕ) (a : Fin n → M) :
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (n : ℕ) (a : Fin n → M) :
     (tildeTensorPowerIso R N n).hom.val.app (specGlobalOpen R)
-        ((tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom)))).val.app
+        ((AlgebraicGeometry.tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom)))).val.app
           (specGlobalOpen R)
-          ((tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
+          ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
             (PiTensorProduct.tprod R a))) =
       ((specTildeAlgebras R N).tensorPieceIso n).hom.val.app (specGlobalOpen R)
         ((g.app (n : ℤ)).val.app (specGlobalOpen R)
           (((specTildeAlgebras R M).tensorPieceIso n).inv.val.app (specGlobalOpen R)
             ((tildeTensorPowerIso R M n).hom.val.app (specGlobalOpen R)
-              ((tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
+              ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
                 (PiTensorProduct.tprod R a))))) := by
   have h1 : (tildeTensorPowerIso R N n).hom.val.app (specGlobalOpen R)
-        ((tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom)))).val.app
+        ((AlgebraicGeometry.tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom)))).val.app
           (specGlobalOpen R)
-          ((tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
+          ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R n M)) ⊤).hom
             (PiTensorProduct.tprod R a))) =
       tildeTensorPowerSection R N n fun i => f.hom (a i) :=
     (congrArg ((tildeTensorPowerIso R N n).hom.val.app (specGlobalOpen R))
         ((tildeMap_toOpen_top_apply
             (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom)))
             (PiTensorProduct.tprod R a)).trans
-          (congrArg ((tilde.toOpen (ModuleCat.of R (TensorPower R n N)) ⊤).hom)
+          (congrArg ((AlgebraicGeometry.tilde.toOpen (ModuleCat.of R (TensorPower R n N)) ⊤).hom)
             (PiTensorProduct.map_tprod (fun _ : Fin n => f.hom) a)))).trans
       (tildeTensorPowerIso_hom_tprod R N n fun i => f.hom (a i))
   have h2 := congrArg (fun y => ((specTildeAlgebras R N).tensorPieceIso n).hom.val.app
@@ -541,12 +543,12 @@ makes such a map unique, so quantifying over it is a statement about the canonic
 @[stacks 01I8 "tensor_power"]
 theorem tildeTensorPowerIso_natural
     (hg : (specTildeAlgebras R M).tensorGenerator ≫ g.app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (n : ℕ) :
-    tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom))) ≫
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) (n : ℕ) :
+    AlgebraicGeometry.tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom))) ≫
         (tildeTensorPowerIso R N n).hom =
       (tildeTensorPowerIso R M n).hom ≫ ((specTildeAlgebras R M).tensorPieceIso n).inv ≫
         g.app (n : ℤ) ≫ ((specTildeAlgebras R N).tensorPieceIso n).hom := by
-  apply ((tilde.adjunction (R := R)).homEquiv _ _).injective
+  apply ((AlgebraicGeometry.tilde.adjunction (R := R)).homEquiv _ _).injective
   apply ModuleCat.hom_ext
   apply PiTensorProduct.ext
   ext a
@@ -560,16 +562,16 @@ noncomputable def specTildeTensorAlgebraMap :
       (specTildeAlgebras R M).tensor (specTildeAlgebras R N).tensor :=
   (specTildeAlgebras R M).tensor_isTensorAlgebra.isUniversal.desc
     (specTildeAlgebras R N).tensor
-    (tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) trivial
+    (AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) trivial
 
 /-- The canonical tensor-algebra map extends `tilde.map f` on the degree-one generators, which is
 the hypothesis `tildeTensorPowerIso_natural` quantifies over. -/
 theorem specTildeTensorAlgebraMap_app_one :
     (specTildeAlgebras R M).tensorGenerator ≫ (specTildeTensorAlgebraMap R f).app 1 =
-      tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator :=
+      AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator :=
   (specTildeAlgebras R M).tensor_isTensorAlgebra.isUniversal.desc_extends
     (specTildeAlgebras R N).tensor
-    (tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) trivial
+    (AlgebraicGeometry.tilde.map f ≫ (specTildeAlgebras R N).tensorGenerator) trivial
 
 /-- **Stacks Project, Tag 01I8 (tensor-power part).** Naturality of the affine tensor-power
 comparison against the canonical induced map, rather than against a hypothesised one: this is
@@ -578,7 +580,7 @@ graded-algebra map the universal property of the tensor algebra provides. The le
 the associated sheaf of `PiTensorProduct.map`, the `n`-fold tensor power of `f`. -/
 @[stacks 01I8 "tensor_power"]
 theorem tildeTensorPowerIso_natural_piTensorProductMap (n : ℕ) :
-    tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom))) ≫
+    AlgebraicGeometry.tilde.map (ModuleCat.ofHom (PiTensorProduct.map (fun _ : Fin n => f.hom))) ≫
         (tildeTensorPowerIso R N n).hom =
       (tildeTensorPowerIso R M n).hom ≫ ((specTildeAlgebras R M).tensorPieceIso n).inv ≫
         (specTildeTensorAlgebraMap R f).app (n : ℤ) ≫
@@ -591,3 +593,4 @@ end Naturality
 end AlgebraicGeometry
 
 end
+end Stacks

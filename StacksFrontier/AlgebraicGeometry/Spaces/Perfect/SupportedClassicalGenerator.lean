@@ -26,6 +26,7 @@ Derived Categories, Stacks 09SR; see also Stacks 0AED and Stacks 0GFD.
 * [Stacks Project, Tag 0GFD](https://stacks.math.columbia.edu/tag/0GFD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_cohomologySupportedOn
 attribute [local instance]
   AlgebraicGeometry.Space.isTriangulated_derivedCategoryB_isQuasicoherentOnSite
@@ -35,16 +36,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated ZeroObject
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated ZeroObject
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The composite inclusion `D_{QCoh,T}(𝒪_X) ⥤ D_QCoh(𝒪_X) ⥤ D(𝒪_X)`. -/
 abbrev quasicoherentDerivedSupportedOnι (X : AlgebraicSpaces B S hS)
@@ -62,8 +64,8 @@ theorem isWeakTriangulatedGenerator_singleton_quasicoherentDerivedSupportedOn
     (hgen : ∀ E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property,
       CohomologySupportedOn B S hS X.obj X.property T E.obj →
         (∀ (n : ℤ) (g : G.obj.obj⟦n⟧ ⟶ E.obj), g = 0) → IsZero E.obj) :
-    (ObjectProperty.singleton G).IsWeakTriangulatedGenerator := by
-  rw [ObjectProperty.isWeakTriangulatedGenerator_iff]
+    (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton G)) := by
+  rw [CategoryTheory.ObjectProperty.isWeakTriangulatedGenerator_iff]
   intro K hK
   let F := quasicoherentDerivedSupportedOnι X T
   have hF : F.FullyFaithful :=
@@ -72,7 +74,7 @@ theorem isWeakTriangulatedGenerator_singleton_quasicoherentDerivedSupportedOn
     rw [IsZero.iff_id_eq_zero]
     exact hF.map_injective (h.eq_of_src _ _))
   have h := mt (hgen K.obj K.property) hK'
-  rw [forall_hom_shift_eq_zero_iff] at h
+  rw [CategoryTheory.forall_hom_shift_eq_zero_iff] at h
   push Not at h
   obtain ⟨m, g, hg⟩ := h
   refine ⟨G, (ObjectProperty.singleton_iff _ _).2 rfl, m,
@@ -84,3 +86,4 @@ theorem isWeakTriangulatedGenerator_singleton_quasicoherentDerivedSupportedOn
 end AlgebraicGeometry.Space
 
 end
+end Stacks

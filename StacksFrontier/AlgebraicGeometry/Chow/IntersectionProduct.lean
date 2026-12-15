@@ -141,7 +141,7 @@ variable (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyO
 /-- The structure morphism of `X ×_k X` over the base of the situation, the first projection
 followed by the structure morphism of `X`. The diagonal is a morphism of schemes over the base
 from `X` to this. -/
-abbrev selfProductStructure : (pullback sX sX : Scheme.{u}) ⟶ C.S := pullback.fst sX sX ≫ sX
+abbrev selfProductStructure : (Limits.pullback sX sX : Scheme.{u}) ⟶ C.S := pullback.fst sX sX ≫ sX
 
 omit [LocallyOfFiniteType sX] in
 /-- The diagonal `Δ : X ⟶ X ×_k X` is a morphism over the base: it is a section of the first
@@ -155,7 +155,7 @@ scheme the Gysin class of the diagonal is capped against to form the intersectio
 pullback of the diagonal is `Y ×_X Z`, by
 `CategoryTheory.Limits.pullbackDiagonalMapIdIso`. -/
 abbrev exteriorToSelfProduct :
-    (pullback (a ≫ sX) (b ≫ sX) : Scheme.{u}) ⟶ (pullback sX sX : Scheme.{u}) :=
+    (Limits.pullback (a ≫ sX) (b ≫ sX) : Scheme.{u}) ⟶ (Limits.pullback sX sX : Scheme.{u}) :=
   exteriorToSelfProductMap sX a b
 
 omit [LocallyOfFiniteType sX] [LocallyOfFiniteType a] [LocallyOfFiniteType b] in
@@ -203,7 +203,7 @@ end Diagonal
 
 section Product
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X Y Z : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   (a : Y ⟶ X) [LocallyOfFiniteType a] (b : Z ⟶ X) [LocallyOfFiniteType b] (d : ℤ)
@@ -300,14 +300,14 @@ end Product
 
 section VirtualNormalBundle
 
-variable (C : ChowSituation.{u}) [Subsingleton C.S] [IsIntegral C.S] [JacobsonSpace C.S]
+variable (C : ChowSituation.{u}) [Subsingleton C.S] [AlgebraicGeometry.IsIntegral C.S] [JacobsonSpace C.S]
   (hδ : ∀ s : C.S, IsClosed ({s} : Set C.S) → C.dimensionFunction s = 0) (G : GysinSystem C)
   {X Y Z N : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX] (sN : N ⟶ C.S)
   [LocallyOfFiniteType sN] (a : Y ⟶ X) [LocallyOfFiniteType a] (b : Z ⟶ X)
   [LocallyOfFiniteType b] (q : N ⟶ X) [LocallyOfFiniteType q] (hq : q ≫ sX = sN) (r : ℕ) (e : ℤ)
   (E : BivariantClass C G sN (selfProductStructure C sX) (q ≫ pullback.diagonal sX)
     (comp_comp_structureMorphism_eq hq (diagonal_comp_selfProductStructure C sX)) e)
-  (π : ∀ {T : Scheme.{u}} (g : T ⟶ (pullback sX sX : Scheme.{u}))
+  (π : ∀ {T : Scheme.{u}} (g : T ⟶ (Limits.pullback sX sX : Scheme.{u}))
     [LocallyOfFiniteType g] (k : ℤ),
     chowGroup C (pullback.fst (pullback.diagonal sX) g ≫ sX) (k - (r : ℤ)) →+
       chowGroup C (pullback.fst (q ≫ pullback.diagonal sX) g ≫ sN) (k - e))
@@ -327,7 +327,7 @@ The instance of Stacks 02S2 that the construction of Stacks 0FBK needs is not a 
 it is supplied by `Stacks.Chow.properPushforwardDescends`, which proves that statement
 outright. -/
 def diagonalVirtualNormalGysinClass (P : VirtualNormalBundleProjection (pullback.diagonal sX) q r)
-    (hπ : ∀ {T : Scheme.{u}} (g : T ⟶ (pullback sX sX : Scheme.{u})) [LocallyOfFiniteType g]
+    (hπ : ∀ {T : Scheme.{u}} (g : T ⟶ (Limits.pullback sX sX : Scheme.{u})) [LocallyOfFiniteType g]
       (k : ℤ), Function.Bijective (π g k))
     (hproper : PiProperNaturality C sX sN (pullback.diagonal sX) q r e π)
     (hflat : TransportFlatNaturality C G sX (selfProductStructure C sX) sN
@@ -348,7 +348,7 @@ the rank `r`. The intersection product of Stacks 0FC0 with none of these argumen
 the Gysin map of the diagonal of Stacks 0FBR, is `Stacks.Chow.smoothIntersectionProduct`. -/
 def intersectionProductOfVirtualNormalBundle
     (P : VirtualNormalBundleProjection (pullback.diagonal sX) q r)
-    (hπ : ∀ {T : Scheme.{u}} (g : T ⟶ (pullback sX sX : Scheme.{u})) [LocallyOfFiniteType g]
+    (hπ : ∀ {T : Scheme.{u}} (g : T ⟶ (Limits.pullback sX sX : Scheme.{u})) [LocallyOfFiniteType g]
       (k : ℤ), Function.Bijective (π g k))
     (hproper : PiProperNaturality C sX sN (pullback.diagonal sX) q r e π)
     (hflat : TransportFlatNaturality C G sX (selfProductStructure C sX) sN

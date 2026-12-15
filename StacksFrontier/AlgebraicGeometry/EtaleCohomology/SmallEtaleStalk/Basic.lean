@@ -78,14 +78,14 @@ variable {X : Scheme.{u}} {A : Type v} [Category.{w} A]
 /-- The diagram of sections of a presheaf on the small étale site over the elementary étale
 neighbourhoods of a point. -/
 public def elementaryEtaleStalkDiagram (x : X) (F : X.Etaleᵒᵖ ⥤ A) :
-    (ElementaryEtaleNeighborhood X x)ᵒᵖ ⥤ A :=
+    (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ ⥤ A :=
   (elementaryEtaleNeighborhoodToSmallEtale X x).op ⋙ F
 
 /-- The value of the stalk diagram at an elementary étale neighbourhood `N` is the object of
 sections of `F` over the étale `X`-scheme underlying `N`. -/
 @[simp]
 public theorem elementaryEtaleStalkDiagram_obj (x : X) (F : X.Etaleᵒᵖ ⥤ A)
-    (N : ElementaryEtaleNeighborhood X x) :
+    (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     (elementaryEtaleStalkDiagram x F).obj (op N) =
       F.obj (op ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N)) := rfl
 
@@ -97,7 +97,7 @@ public def elementaryEtaleStalk (x : X) (F : X.Etaleᵒᵖ ⥤ A)
 
 /-- The germ at `x` of a section of a presheaf over an elementary étale neighbourhood. -/
 public def elementaryEtaleGerm (x : X) (F : X.Etaleᵒᵖ ⥤ A)
-    [HasColimit (elementaryEtaleStalkDiagram x F)] (N : ElementaryEtaleNeighborhood X x) :
+    [HasColimit (elementaryEtaleStalkDiagram x F)] (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) :
     F.obj (op ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N)) ⟶
       elementaryEtaleStalk x F :=
   colimit.ι (elementaryEtaleStalkDiagram x F) (op N)
@@ -107,7 +107,7 @@ germ. -/
 @[reassoc]
 public theorem elementaryEtaleGerm_map (x : X) (F : X.Etaleᵒᵖ ⥤ A)
     [HasColimit (elementaryEtaleStalkDiagram x F)]
-    {N N' : ElementaryEtaleNeighborhood X x} (f : N ⟶ N') :
+    {N N' : AlgebraicGeometry.ElementaryEtaleNeighborhood X x} (f : N ⟶ N') :
     F.map ((elementaryEtaleNeighborhoodToSmallEtale X x).map f).op ≫
         elementaryEtaleGerm x F N = elementaryEtaleGerm x F N' :=
   colimit.w (elementaryEtaleStalkDiagram x F) f.op
@@ -116,7 +116,7 @@ public theorem elementaryEtaleGerm_map (x : X) (F : X.Etaleᵒᵖ ⥤ A)
 public theorem elementaryEtaleStalk_hom_ext (x : X) (F : X.Etaleᵒᵖ ⥤ A)
     [HasColimit (elementaryEtaleStalkDiagram x F)] {T : A}
     {g h : elementaryEtaleStalk x F ⟶ T}
-    (w : ∀ N : ElementaryEtaleNeighborhood X x,
+    (w : ∀ N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x,
       elementaryEtaleGerm x F N ≫ g = elementaryEtaleGerm x F N ≫ h) : g = h :=
   colimit.hom_ext (fun N => w N.unop)
 
@@ -125,28 +125,28 @@ section Functor
 variable (X) in
 /-- The stalk at an ordinary point, as a functor on presheaves on the small étale site. -/
 public def elementaryEtaleStalkFunctor (x : X) (A : Type v) [Category.{w} A]
-    [HasColimitsOfShape (ElementaryEtaleNeighborhood X x)ᵒᵖ A] :
+    [HasColimitsOfShape (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ A] :
     (X.Etaleᵒᵖ ⥤ A) ⥤ A :=
-  (Functor.whiskeringLeft (ElementaryEtaleNeighborhood X x)ᵒᵖ X.Etaleᵒᵖ A).obj
+  (Functor.whiskeringLeft (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ X.Etaleᵒᵖ A).obj
     (elementaryEtaleNeighborhoodToSmallEtale X x).op ⋙ colim
 
 /-- The stalk functor sends a presheaf `F` to its stalk `elementaryEtaleStalk x F`. -/
 @[simp]
 public theorem elementaryEtaleStalkFunctor_obj (x : X)
-    [HasColimitsOfShape (ElementaryEtaleNeighborhood X x)ᵒᵖ A] (F : X.Etaleᵒᵖ ⥤ A) :
+    [HasColimitsOfShape (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ A] (F : X.Etaleᵒᵖ ⥤ A) :
     (elementaryEtaleStalkFunctor X x A).obj F = elementaryEtaleStalk x F := rfl
 
 variable (X) in
 /-- The stalk at an ordinary point, as a functor on sheaves on the small étale site. -/
 public def sheafElementaryEtaleStalkFunctor (x : X) (A : Type v) [Category.{w} A]
-    [HasColimitsOfShape (ElementaryEtaleNeighborhood X x)ᵒᵖ A] :
+    [HasColimitsOfShape (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ A] :
     Sheaf (Scheme.smallEtaleTopology X) A ⥤ A :=
   sheafToPresheaf (Scheme.smallEtaleTopology X) A ⋙ elementaryEtaleStalkFunctor X x A
 
 /-- The stalk functor on sheaves sends a sheaf `F` to the stalk of its underlying presheaf. -/
 @[simp]
 public theorem sheafElementaryEtaleStalkFunctor_obj (x : X)
-    [HasColimitsOfShape (ElementaryEtaleNeighborhood X x)ᵒᵖ A]
+    [HasColimitsOfShape (AlgebraicGeometry.ElementaryEtaleNeighborhood X x)ᵒᵖ A]
     (F : Sheaf (Scheme.smallEtaleTopology X) A) :
     (sheafElementaryEtaleStalkFunctor X x A).obj F = elementaryEtaleStalk x F.obj := rfl
 
@@ -157,7 +157,7 @@ site, every element of the stalk at `x` is the germ of a section over some eleme
 neighbourhood of `(X, x)`. -/
 public theorem exists_elementaryEtaleGerm_eq (x : X) (F : X.Etaleᵒᵖ ⥤ Type u)
     (t : elementaryEtaleStalk x F) :
-    ∃ (N : ElementaryEtaleNeighborhood X x)
+    ∃ (N : AlgebraicGeometry.ElementaryEtaleNeighborhood X x)
       (s : F.obj (op ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N))),
       elementaryEtaleGerm x F N s = t := by
   obtain ⟨N, s, hs⟩ := Types.jointly_surjective' (F := elementaryEtaleStalkDiagram x F) t
@@ -168,11 +168,11 @@ public theorem exists_elementaryEtaleGerm_eq (x : X) (F : X.Etaleᵒᵖ ⥤ Type
 neighbourhoods of `x` have the same germ at `x` if and only if they are pulled back to the same
 section over some elementary étale neighbourhood mapping to both. -/
 public theorem elementaryEtaleGerm_eq_iff (x : X) (F : X.Etaleᵒᵖ ⥤ Type u)
-    {N N' : ElementaryEtaleNeighborhood X x}
+    {N N' : AlgebraicGeometry.ElementaryEtaleNeighborhood X x}
     (s : F.obj (op ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N)))
     (s' : F.obj (op ((elementaryEtaleNeighborhoodToSmallEtale X x).obj N'))) :
     elementaryEtaleGerm x F N s = elementaryEtaleGerm x F N' s' ↔
-      ∃ (M : ElementaryEtaleNeighborhood X x) (f : M ⟶ N) (g : M ⟶ N'),
+      ∃ (M : AlgebraicGeometry.ElementaryEtaleNeighborhood X x) (f : M ⟶ N) (g : M ⟶ N'),
         F.map ((elementaryEtaleNeighborhoodToSmallEtale X x).map f).op s =
           F.map ((elementaryEtaleNeighborhoodToSmallEtale X x).map g).op s' :=
   (Types.FilteredColimit.colimit_eq_iff (F := elementaryEtaleStalkDiagram x F)).trans

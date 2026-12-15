@@ -172,9 +172,9 @@ theorem flatPullback_properPushforward_cycleAssociatedToCoherentSheaf
     (g' : X' ⟶ X) (f' : X' ⟶ Y') (hsq : IsPullback g' f' f g)
     (hf : f ≫ sY = sX) (hg : g ≫ sY = sY') (hg' : g' ≫ sX = sX')
     (r : ℕ) (hgr : AlgebraicGeometry.RelativeDimension g r)
-    (F : X.Modules) [F.IsCoherent]
-    [((Scheme.Modules.pushforward f).obj F).IsCoherent]
-    [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)).IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj F))]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj F)))]
     (k : ℤ) (hFk : schemeDeltaDimension C ((reducedSupport F).subschemeι ≫ sX) ≤ (k : EInt))
     (hbc : IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans
       hsq.w).app F)) :
@@ -193,9 +193,9 @@ theorem flatPullback_properPushforward_cycleAssociatedToCoherentSheaf
   let : Flat g' := MorphismProperty.of_isPullback hsq.flip inferInstance
   let : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian sX'
   let : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian sY'
-  let : ((Scheme.Modules.pullback g').obj F).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g').obj F)) :=
     AlgebraicGeometry.isCoherent_pullback g' F
-  let : ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward f).obj F)).IsCoherent :=
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pushforward f).obj F))) :=
     AlgebraicGeometry.isCoherent_pullback g ((Scheme.Modules.pushforward f).obj F)
   rw [properPushforward_cycleAssociatedToCoherentSheaf C sX sY f hf F k hFk,
     flatPullback_cycleAssociatedToCoherentSheaf C sY' sY g hg r hgr
@@ -242,10 +242,10 @@ theorem flatPullback_properPushforward_cycleAssociatedToClosedSubscheme
     letI : IsProper f' := MorphismProperty.of_isPullback hsq inferInstance
     letI : LocallyOfFiniteType g' := MorphismProperty.of_isPullback hsq.flip inferInstance
     letI : Flat g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-    ∀ [((Scheme.Modules.pushforward f).obj
-        ((Scheme.Modules.pushforward i).obj (Ample.unitModule W))).IsCoherent]
-      [((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
-        ((Scheme.Modules.pushforward i).obj (Ample.unitModule W)))).IsCoherent],
+    ∀ [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
+        ((Scheme.Modules.pushforward i).obj (Ample.unitModule W))))]
+      [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
+        ((Scheme.Modules.pushforward i).obj (Ample.unitModule W)))))],
     flatPullback C sY' sY g hg r hgr k
         (properPushforward C sX sY f hf k (cycleAssociatedToClosedSubscheme C sX i k)) =
       properPushforward C sX' sY' f'
@@ -293,12 +293,12 @@ theorem flatPullback_properPushforward_of_finite_support
     letI : IsProper f' := MorphismProperty.of_isPullback hsq inferInstance
     letI : LocallyOfFiniteType g' := MorphismProperty.of_isPullback hsq.flip inferInstance
     letI : Flat g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-    (∀ x : X, ((Scheme.Modules.pushforward f).obj
+    (∀ x : X, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-          (Ample.unitModule (integralComponentAt x).subscheme))).IsCoherent) →
-    (∀ x : X, ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
+          (Ample.unitModule (integralComponentAt x).subscheme))))) →
+    (∀ x : X, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-          (Ample.unitModule (integralComponentAt x).subscheme)))).IsCoherent) →
+          (Ample.unitModule (integralComponentAt x).subscheme)))))) →
     (∀ x : X, IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
           (Ample.unitModule (integralComponentAt x).subscheme)))) →
@@ -328,12 +328,12 @@ theorem flatPullback_properPushforward_of_finite_support
   refine Finset.sum_congr rfl fun x hx ↦ ?_
   rw [map_zsmul, map_zsmul]
   refine congrArg (fun z ↦ α.val x • z) ?_
-  let : ((Scheme.Modules.pushforward f).obj
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
       ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-        (Ample.unitModule (integralComponentAt x).subscheme))).IsCoherent := hcoh x
-  let : ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
+        (Ample.unitModule (integralComponentAt x).subscheme)))) := hcoh x
+  let : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
       ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-        (Ample.unitModule (integralComponentAt x).subscheme)))).IsCoherent := hcoh' x
+        (Ample.unitModule (integralComponentAt x).subscheme))))) := hcoh' x
   exact flatPullback_properPushforward_cycleAssociatedToClosedSubscheme C sX sY sX' sY' f g g' f'
     hsq hf hg hg' r hgr (integralComponentAt x).subschemeι k
     (le_of_eq (by rw [schemeDeltaDimension_integralComponentAt C sX x, hdim x hx])) (hbc x)
@@ -374,12 +374,12 @@ theorem flatPullback_properPushforward
     letI : IsProper f' := MorphismProperty.of_isPullback hsq inferInstance
     letI : LocallyOfFiniteType g' := MorphismProperty.of_isPullback hsq.flip inferInstance
     letI : Flat g' := MorphismProperty.of_isPullback hsq.flip inferInstance
-    (∀ x : X, ((Scheme.Modules.pushforward f).obj
+    (∀ x : X, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f).obj
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-          (Ample.unitModule (integralComponentAt x).subscheme))).IsCoherent) →
-    (∀ x : X, ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
+          (Ample.unitModule (integralComponentAt x).subscheme))))) →
+    (∀ x : X, (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pushforward f').obj ((Scheme.Modules.pullback g').obj
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
-          (Ample.unitModule (integralComponentAt x).subscheme)))).IsCoherent) →
+          (Ample.unitModule (integralComponentAt x).subscheme)))))) →
     (∀ x : X, IsIso ((Stacks.AlgebraicGeometry.AffinePushforward.baseChangeNatTrans hsq.w).app
         ((Scheme.Modules.pushforward (integralComponentAt x).subschemeι).obj
           (Ample.unitModule (integralComponentAt x).subscheme)))) →

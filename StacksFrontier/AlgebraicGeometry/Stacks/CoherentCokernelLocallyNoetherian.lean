@@ -65,9 +65,10 @@ first declarations below.
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w t
 
@@ -147,3 +148,4 @@ theorem isCoherent_cokernel
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -41,7 +41,8 @@ the units, which is what makes the pair an isomorphism of geometric morphisms.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u
 
@@ -97,3 +98,4 @@ public theorem bigHMorphismOfTopoi_comp_unit (B : BigHSite.{u}) {X Y Z : B.Schem
   exact Category.comp_id _
 
 end AlgebraicGeometry
+end Stacks

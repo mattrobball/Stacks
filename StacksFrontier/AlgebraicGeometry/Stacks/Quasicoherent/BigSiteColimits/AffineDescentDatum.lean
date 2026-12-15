@@ -111,13 +111,15 @@ restrict the engine.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TensorProduct
+open _root_.CategoryTheory Opposite _root_.TensorProduct
 
 universe y z v u
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 /-- **The diagonal of a self-product.**  A fibre product square of a morphism with itself has a
 section of both projections, namely the morphism the universal property produces from the identity
@@ -129,6 +131,7 @@ theorem exists_diagonal {C : Type u} [Category.{v} C] {U W V : C} {h : W ⟶ U} 
 end CategoryTheory.IsPullback
 
 namespace Module.Descent
+open scoped _root_.Module
 
 variable (A B : Type*) [CommRing A] [CommRing B] [Algebra A B]
 variable {N : Type*} [AddCommGroup N] [Module A N] [Module B N] [IsScalarTower A B N]
@@ -242,6 +245,7 @@ end Flat
 end Module.Descent
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u} [Category.{v} C] {R : Cᵒᵖ ⥤ RingCat.{z}}
 
@@ -282,13 +286,13 @@ theorem exists_datum_of_restriction {N : PresheafOfModules.{y} R} {W V V₃ : C}
     (hv₃ : ∀ (b : B) (n : N.obj (op W)),
       e₃ (b ⊗ₜ[A] ((1 : B) ⊗ₜ[A] n)) = N.restrictₛₗ t₁₃.op (e (b ⊗ₜ[A] n))) :
     ∃ d : Module.Descent.Datum A B (N.obj (op W)),
-      ∀ n, n ∈ d.descended ↔ N.cechDiff₀ q₁ q₂ n = 0 := by
+      ∀ n, n ∈ d.descended ↔ (cechDiff₀ N q₁ q₂ n) = 0 := by
   have hrp : ∀ n, N.restrictₛₗ δ.op (N.restrictₛₗ q₁.op n) = n := fun n => by
-    rw [N.restrictₛₗ_restrictₛₗ_op, hδ]
+    rw [(restrictₛₗ_restrictₛₗ_op N), hδ]
     simp
   have huv : ∀ n, N.restrictₛₗ t₁₂.op (N.restrictₛₗ q₁.op n) =
       N.restrictₛₗ t₁₃.op (N.restrictₛₗ q₁.op n) := fun n => by
-    rw [N.restrictₛₗ_restrictₛₗ_op, N.restrictₛₗ_restrictₛₗ_op, ht]
+    rw [(restrictₛₗ_restrictₛₗ_op N), (restrictₛₗ_restrictₛₗ_op N), ht]
   obtain ⟨d, hd⟩ := Module.Descent.exists_datum_of_comparison A B e
     (N.restrictₛₗ q₁.op).toAddMonoidHom hesm (fun z => N.restrictₛₗ δ.op z) hrp hre e₃ he₃
     (N.restrictₛₗ t₁₂.op).toAddMonoidHom (N.restrictₛₗ t₁₃.op).toAddMonoidHom hu₃ hv₃ huv
@@ -339,7 +343,7 @@ theorem exists_datum_of_baseChange {N : PresheafOfModules.{y} R} {W V V₃ : C}
     (he₃tmul : ∀ (b : B) (y : B ⊗[A] N.obj (op W)),
       e₃ (b ⊗ₜ[A] y) = u₁ b • N.restrictₛₗ t₂₃.op (e y)) :
     ∃ d : Module.Descent.Datum A B (N.obj (op W)),
-      ∀ n, n ∈ d.descended ↔ N.cechDiff₀ q₁ q₂ n = 0 := by
+      ∀ n, n ∈ d.descended ↔ (cechDiff₀ N q₁ q₂ n) = 0 := by
   have he₁ : ∀ n, e ((1 : B) ⊗ₜ[A] n) = N.restrictₛₗ q₂.op n := fun n => by
     rw [he, map_one, one_smul]
   have hes : ∀ (b : B) (y : B ⊗[A] N.obj (op W)), e (b • y) = v₁ b • e y := fun b y => by
@@ -349,14 +353,14 @@ theorem exists_datum_of_baseChange {N : PresheafOfModules.{y} R} {W V V₃ : C}
   refine exists_datum_of_restriction q₁ q₂ δ t₁₂ t₁₃ hδ₁ hc₁ A B e he₁
     (fun b n y hny => by rw [hsmq₁, hny, hes]) (fun x => ?_) e₃ he₃
     (fun b n y hny => by
-      rw [he₃tmul, ← hny, N.restrictₛₗ_restrictₛₗ_op, he, hsm₁₂, h₁₂,
-        N.restrictₛₗ_restrictₛₗ_op, hc₂])
+      rw [he₃tmul, ← hny, (restrictₛₗ_restrictₛₗ_op N), he, hsm₁₂, h₁₂,
+        (restrictₛₗ_restrictₛₗ_op N), hc₂])
     fun b n => by
-      rw [he₃tmul, he₁, N.restrictₛₗ_restrictₛₗ_op, he, hsm₁₃, h₁₃,
-        N.restrictₛₗ_restrictₛₗ_op, hc₃]
+      rw [he₃tmul, he₁, (restrictₛₗ_restrictₛₗ_op N), he, hsm₁₃, h₁₃,
+        (restrictₛₗ_restrictₛₗ_op N), hc₃]
   induction x with
   | tmul b n =>
-    rw [he, hsmδ, hwδ, N.restrictₛₗ_restrictₛₗ_op, hδ₂]
+    rw [he, hsmδ, hwδ, (restrictₛₗ_restrictₛₗ_op N), hδ₂]
     simp
   | add x x' hx hx' => rw [map_add, map_add, hx, hx', map_add]
 
@@ -378,19 +382,20 @@ theorem exists_baseChangeEquiv_of_cechDiff₀ {N : PresheafOfModules.{y} R} {U W
     [Module A (N.obj (op U))]
     [Module A (N.obj (op W))] [Module B (N.obj (op W))] [IsScalarTower A B (N.obj (op W))]
     (d : Module.Descent.Datum A B (N.obj (op W)))
-    (hd : ∀ n, n ∈ d.descended ↔ N.cechDiff₀ q₁ q₂ n = 0)
+    (hd : ∀ n, n ∈ d.descended ↔ (cechDiff₀ N q₁ q₂ n) = 0)
     (ρ : N.obj (op U) →ₗ[A] N.obj (op W)) (hρ : ∀ n, ρ n = N.restrictₛₗ h.op n)
     (hinj : Function.Injective ρ)
-    (hsheaf : ∀ z : N.obj (op W), N.cechDiff₀ q₁ q₂ z = 0 → ∃ n, ρ n = z) :
+    (hsheaf : ∀ z : N.obj (op W), (cechDiff₀ N q₁ q₂ z) = 0 → ∃ n, ρ n = z) :
     ∃ eqv : B ⊗[A] N.obj (op U) ≃ₗ[B] N.obj (op W),
       ∀ n, eqv ((1 : B) ⊗ₜ[A] n) = N.restrictₛₗ h.op n := by
   obtain ⟨eqv, heqv⟩ := d.exists_baseChangeEquiv_of_mem_descended_iff ρ hinj fun n =>
     (hd n).trans ⟨hsheaf n, by
       rintro ⟨m, rfl⟩
       rw [hρ]
-      exact N.cechDiff₀_restrictₛₗ h q₁ q₂ hq m⟩
+      exact (cechDiff₀_restrictₛₗ N h q₁ q₂ hq m)⟩
   exact ⟨eqv, fun n => (heqv n).trans (hρ n)⟩
 
 end PresheafOfModules
 
 end
+end Stacks

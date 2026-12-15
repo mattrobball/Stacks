@@ -63,7 +63,7 @@ The first equality passes through the identification `RΓ(U, K^∧) = RΓ(U, K)^
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.HypercohomologyEdge
 
 universe u
 
@@ -81,7 +81,7 @@ the hypercohomology edge morphism identifies `H^p(U, K)` with `Γ(U, H^p(K))`; a
 coherent, so its sections over an affine open form a finite module. -/
 public theorem finite_homology_derivedSections_of_isPseudoCoherent (X : Scheme.{u})
     [IsLocallyNoetherian X] (K : DerivedCategory X.Modules)
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
     (U : X.affineOpens) (p : ℤ) :
     Module.Finite Γ(X, U.val)
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} Γ(X, U.val)) p).obj
@@ -152,7 +152,7 @@ equality is `homology_derivedSections_derivedCompletion_iso_adicCompletion`"]
 public theorem adicCompletion_homology_derivedSections_iso_derivedCompletion
     (X : Scheme.{u}) [IsLocallyNoetherian X] (𝓘 : X.IdealSheafData)
     (K : DerivedCategory X.Modules)
-    (hK : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
+    (hK : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) K)
     (U : X.affineOpens)
     (C : DerivedCategory (ModuleCat.{u} Γ(X, U.val)) ⥤
       (show ObjectProperty (DerivedCategory (ModuleCat.{u} Γ(X, U.val))) from

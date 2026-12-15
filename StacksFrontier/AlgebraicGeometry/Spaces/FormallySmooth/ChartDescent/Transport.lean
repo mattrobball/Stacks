@@ -35,6 +35,7 @@ unique lift of `c₂` with the same image under `a`. This file proves that the t
 * `AlgebraicGeometry.Space.ChartDescent.Chart.transport_addD`: `Θ (D +ᵥ ℓ) = τ D +ᵥ Θ ℓ`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -361,3 +362,4 @@ end Chart
 end AlgebraicGeometry.Space.ChartDescent
 
 end
+end Stacks

@@ -62,9 +62,10 @@ drops out.
 * [Stacks Project, Definition 18.2.2 (Tag 04IC)](https://stacks.math.columbia.edu/tag/04IC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
   Stacks.Sheaves.ToposPushforward
 
@@ -94,10 +95,10 @@ comparison of the square is `pushforwardModulesUnderlyingIso`, which is the iden
 theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app
     (f : RingedToposHom X Y) [IsIso f.fSharpInverseImage]
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))) :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
         ((pullbackAdjPushforwardModules f).unit.app M) =
       f.toToposHom.adj.unit.app
-          (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
+          (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
         f.toToposHom.pushforward.map ((pullbackUnderlyingIsoOfIsIso f).inv.app M) := by
   have h := unit_mateEquiv (pullbackAdjPushforwardModules f) f.toToposHom.adj
     (TwoSquare.mk _ _ _ _ (pullbackUnderlyingIsoOfIsIso f).inv) M
@@ -147,20 +148,20 @@ adjunction followed by the 2-morphism; the two levels are matched by
 and by `moduleSheafFunctor_map_pushforwardModulesMap`, and the remaining discrepancy is the
 naturality of the 2-morphism at the comparison `pullbackUnderlyingIsoOfIsIso`. -/
 theorem moduleSheafFunctor_map_pullbackModulesMap_app :
-    (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
         (t.pullbackModulesMap.app M) =
       (pullbackUnderlyingIsoOfIsIso g).hom.app M ≫
         ((conjugateEquiv f.toToposHom.adj g.toToposHom.adj).symm t.t).app
-            (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
+            (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
           (pullbackUnderlyingIsoOfIsIso f).inv.app M := by
-  have hA : (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+  have hA : (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
           ((pullbackAdjPushforwardModules g).unit.app M) ≫
         g.toToposHom.pushforward.map
-          ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
             (t.pullbackModulesMap.app M)) =
-      (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
           ((pullbackAdjPushforwardModules f).unit.app M) ≫
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
           (t.pushforwardModulesMap.app ((f.toModulesHom.pullbackModules).obj M)) := by
     have hu : (pullbackAdjPushforwardModules g).unit.app M ≫
           g.pushforwardModules.map (t.pullbackModulesMap.app M) =
@@ -168,33 +169,33 @@ theorem moduleSheafFunctor_map_pullbackModulesMap_app :
           t.pushforwardModulesMap.app ((f.toModulesHom.pullbackModules).obj M) :=
       (unit_conjugateEquiv_symm (pullbackAdjPushforwardModules f)
         (pullbackAdjPushforwardModules g) t.pushforwardModulesMap M).symm
-    change (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+    change (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
             ((pullbackAdjPushforwardModules g).unit.app M) ≫
-          (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map
             (g.pushforwardModules.map (t.pullbackModulesMap.app M)) = _
-    rw [← (Sheaf.moduleSheafFunctor
+    rw [← (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map_comp,
-      ← (Sheaf.moduleSheafFunctor
+      ← (CategoryTheory.Sheaf.moduleSheafFunctor
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O))).map_comp, hu]
   have key : (pullbackUnderlyingIsoOfIsIso g).inv.app M ≫
-        (Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
           (t.pullbackModulesMap.app M) =
       ((conjugateEquiv f.toToposHom.adj g.toToposHom.adj).symm t.t).app
-          (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
+          (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
         (pullbackUnderlyingIsoOfIsIso f).inv.app M := by
     refine (g.toToposHom.adj.homEquiv
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M)
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M)
       _).injective ?_
     rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit, Functor.map_comp, Functor.map_comp,
       ← Category.assoc, ← Category.assoc,
       ← moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app g M,
       ← unit_conjugateEquiv_symm f.toToposHom.adj g.toToposHom.adj t.t
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M)]
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M)]
     refine hA.trans ?_
     rw [moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app f M]
     exact (Category.assoc _ _ _).trans (congrArg
       (f.toToposHom.adj.unit.app
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫ ·)
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫ ·)
       (t.t.naturality ((pullbackUnderlyingIsoOfIsIso f).inv.app M)))
   rw [← key, Iso.hom_inv_id_app_assoc]
 
@@ -207,16 +208,16 @@ This is the direction a cube of mates does not give: it comes from the identity
 `AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso`. -/
 theorem isIso_conjugateEquiv_symm_app [IsIso (t.pullbackModulesMap.app M)] :
     IsIso (((conjugateEquiv f.toToposHom.adj g.toToposHom.adj).symm t.t).app
-      (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M)) := by
+      (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M)) := by
   have h := t.moduleSheafFunctor_map_pullbackModulesMap_app M
   have hiso : IsIso
-      ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
+      ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).map
         (t.pullbackModulesMap.app M)) :=
-    ((Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).mapIso
+    ((CategoryTheory.Sheaf.moduleSheafFunctor ((Stacks.SheafOfModules.Tensor.ringSheaf (J := X.J) X.O))).mapIso
       (asIso (t.pullbackModulesMap.app M))).isIso_hom
   rw [h] at hiso
   have h1 : IsIso (((conjugateEquiv f.toToposHom.adj g.toToposHom.adj).symm t.t).app
-        (Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
+        (CategoryTheory.Sheaf.moduleSheaf ((Stacks.SheafOfModules.Tensor.ringSheaf (J := Y.J) Y.O)) M) ≫
       (pullbackUnderlyingIsoOfIsIso f).inv.app M) :=
     IsIso.of_isIso_comp_left ((pullbackUnderlyingIsoOfIsIso g).hom.app M) _
   exact IsIso.of_isIso_comp_right _ ((pullbackUnderlyingIsoOfIsIso f).inv.app M)
@@ -226,3 +227,4 @@ end TwoMorphism
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

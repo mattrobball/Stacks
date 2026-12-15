@@ -35,10 +35,10 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opp
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.GradedSections (powSections sectionRing)
 open Stacks.AmpleFiniteAvoidance (nvOpen grading)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (integerGrading)
 open Stacks.LocalCohomology (powerQuotientShortComplex powerQuotientSESMap localCohomologyModule)
 
-attribute [local instance] instVAddNatIntGradedLocalizedModule
+attribute [local instance] Stacks.instVAddNatIntGradedLocalizedModule
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
   Stacks.SheafOfModules.symmetricCategoryPresheafOfModules
@@ -98,10 +98,10 @@ theorem isIdealPowerQuotientSectionsComplete_natTensorPow_of_localCohomology_tor
         Type u) 1) := fun
     | 0 => 0
     | n + 1 => quotCechSection L hL fam s haff m n (σs n)
-  have hY : ∀ n, Y n ∈ kerDegree (grading L) (famRing L fam)
+  have hY : ∀ n, Y n ∈ kerDegree (AmpleFiniteAvoidance.grading L) (famRing L fam)
       (powerQuotientShortComplex (sectionDegreeOne L s) (sectionRingModule (L := L)) n).X₃
       (quotientTowerPiece (sectionRingModule (L := L))
-        (integerGrading (S := sectionRing L) (grading L)) (sectionDegreeOne L s) n) (m : ℤ)
+        (integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L)) (sectionDegreeOne L s) n) (m : ℤ)
     | 0 => zero_mem _
     | n + 1 => quotCechSection_mem_kerDegree L hL fam s haff m n (σs n)
   have hcompat : ∀ n, towerTransition (famRing L fam) (sectionRingModule (L := L))
@@ -110,9 +110,9 @@ theorem isIdealPowerQuotientSectionsComplete_natTensorPow_of_localCohomology_tor
     | n + 1 => (towerTransition_quotCechSection L hL fam s haff m n (σs (n + 1))).trans
       (congrArg (quotCechSection L hL fam s haff m n) (hσs n (n + 1) (Nat.le_succ n)))
   obtain ⟨x, ⟨hxdeg, hxred⟩, huniq⟩ := existsUnique_mem_kerDegree_of_compatible
-    (𝒜 := grading L) (fam := famRing L fam)
+    (𝒜 := AmpleFiniteAvoidance.grading L) (fam := famRing L fam)
     (hc := fun j ↦ Stacks.ExternalGrading.of_mem_summand 1 (fam j))
-    (M := sectionRingModule (L := L)) (𝒨 := integerGrading (S := sectionRing L) (grading L))
+    (M := sectionRingModule (L := L)) (𝒨 := integerGrading (S := sectionRing L) (AmpleFiniteAvoidance.grading L))
     (f := sectionDegreeOne L s) _ hI rfl (Stacks.ExternalGrading.of_mem_summand 1 _) one_pos
     h1 h2 (m : ℤ) Y hY hcompat
   obtain ⟨σ₀, hσ₀⟩ := exists_globalCechSection_eq L hL fam hcov m x hxdeg

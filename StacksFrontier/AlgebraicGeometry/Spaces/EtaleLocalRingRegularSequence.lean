@@ -31,13 +31,15 @@ point of `F` at whose image `f` is flat.  A sequence of elements of the étale l
 * [Stacks Project, Tag 08AH](https://stacks.math.columbia.edu/tag/08AH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A sequence in a local ring is regular exactly when its image in a local ring that is flat
 and local over it is regular. -/
@@ -51,7 +53,7 @@ private theorem isRegular_map_algebraMap_iff_of_flat_of_isLocalHom (R T : Type*)
   RingTheory.Sequence.isRegular_map_algebraMap_iff_of_faithfullyFlat_of_isBaseChange
     (IsBaseChange.linearMap R T) rs
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- If the canonical homomorphism `𝒪_{G, f ∘ x} ⟶ 𝒪_{F, x}` of étale local rings induced by a
@@ -108,3 +110,4 @@ theorem isRegular_map_etaleLocalRingMap_comp_iff_of_isFlatAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

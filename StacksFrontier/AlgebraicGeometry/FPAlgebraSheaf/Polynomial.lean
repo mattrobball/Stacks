@@ -75,7 +75,7 @@ namespace Stacks.FPAlgebraSheaf
 `𝒪_X`-algebras: the direct image of the structure sheaf of affine `n`-space over `X` along the
 projection.  A direct image of a sheaf is a sheaf, so this is an object of `Under X.sheaf` with
 no sheafification. -/
-def polynomialAlgebra (X : Scheme.{u}) (n : Type u) : X.QuasicoherentAlgebra :=
+def polynomialAlgebra (X : Scheme.{u}) (n : Type u) : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X) :=
   pushforwardAlgebra (𝔸(n; X) ↘ X)
 
 /-- The sections of the polynomial algebra sheaf over an open `U` of `X` are the sections of
@@ -94,7 +94,7 @@ theorem hom_app_polynomialAlgebra (X : Scheme.{u}) (n : Type u) (U : X.Opens) :
 an affine morphism, and a direct image of the structure sheaf along an affine morphism is a
 quasi-coherent algebra. -/
 theorem isQuasicoherent_polynomialAlgebra (X : Scheme.{u}) (n : Type u) :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialAlgebra X n) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialAlgebra X n) :=
   isQuasicoherent_pushforwardAlgebra _
 
 /-- **The polynomial algebra sheaf in finitely many variables is of finite presentation.**  The
@@ -102,15 +102,15 @@ projection from affine `n`-space is affine and, for `n` finite, locally of finit
 This is the first nontrivial witness in the project to
 `AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation`. -/
 theorem isOfFinitePresentation_polynomialAlgebra (X : Scheme.{u}) (n : Type u) [Finite n] :
-    Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialAlgebra X n) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialAlgebra X n) :=
   isOfFinitePresentation_pushforwardAlgebra _
 
 /-- **The polynomial algebra sheaf in finitely many variables satisfies both conditions imposed
 on the members of the directed system of [Stacks, Tag 05JS].** -/
 theorem isQuasicoherent_and_isOfFinitePresentation_polynomialAlgebra
     (X : Scheme.{u}) (n : Type u) [Finite n] :
-    Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialAlgebra X n) ∧
-      Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialAlgebra X n) :=
+    AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsQuasicoherent (polynomialAlgebra X n) ∧
+      AlgebraicGeometry.Scheme.QuasicoherentAlgebra.IsOfFinitePresentation (polynomialAlgebra X n) :=
   ⟨isQuasicoherent_polynomialAlgebra X n, isOfFinitePresentation_polynomialAlgebra X n⟩
 
 end Stacks.FPAlgebraSheaf

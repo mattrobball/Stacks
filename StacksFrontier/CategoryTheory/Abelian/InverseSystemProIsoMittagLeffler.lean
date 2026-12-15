@@ -34,6 +34,7 @@ The refinement data of `InverseSequence.ProIso` is a pair of monotone reindexing
 * [Stacks Project, Tag 0H3D](https://stacks.math.columbia.edu/tag/0H3D)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite InverseSequence
@@ -122,3 +123,4 @@ theorem IsMittagLefflerCategorical.of_proIso {A : Type u} [Ring A]
   exact ⟨e.α N, hiK, fun k hk => (key k hk).trans (key (e.α N) le_rfl).symm⟩
 
 end
+end Stacks

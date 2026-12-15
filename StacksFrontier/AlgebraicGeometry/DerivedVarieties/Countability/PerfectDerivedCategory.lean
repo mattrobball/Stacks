@@ -62,9 +62,10 @@ properties.
 * [Stacks Project, Tag 01T6](https://stacks.math.columbia.edu/tag/01T6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v v' u u' d
 
@@ -87,19 +88,20 @@ public theorem EssentiallyCountableCategory.of_full_of_faithful
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- On a Noetherian scheme the perfect objects of `D(𝒪_X)` form an essentially countable
 category as soon as the bounded objects with coherent cohomology do, because a perfect object
 has bounded coherent cohomology ([Stacks, Tag 0FXU]) and so `D_perf(𝒪_X)` is a full subcategory
 of `D^b_Coh(𝒪_X)`. -/
-public theorem essentiallyCountable_isPerfect_of_boundedCoherent (X : Scheme.{u})
-    [IsNoetherian X]
+public theorem essentiallyCountable_isPerfect_of_boundedCoherent (X : AlgebraicGeometry.Scheme.{u})
+    [AlgebraicGeometry.IsNoetherian X]
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
-    (hbc : EssentiallyCountableCategory
+    (hbc : CategoryTheory.EssentiallyCountableCategory
       (ObjectProperty.FullSubcategory
         (DerivedCategoryB.derivedCategoryBBounded
-          (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)))) :
-    EssentiallyCountableCategory
+          (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))))) :
+    CategoryTheory.EssentiallyCountableCategory
       (ObjectProperty.FullSubcategory
         (fun K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) =>
           RingedSpace.IsPerfect (X := X.toRingedSpace) K)) := by
@@ -109,28 +111,28 @@ public theorem essentiallyCountable_isPerfect_of_boundedCoherent (X : Scheme.{u}
   let Q : ObjectProperty
       (DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)) :=
     DerivedCategoryB.derivedCategoryBBounded
-      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)
+      (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))
   have hPQ : P ≤ Q := fun K hK =>
     Stacks.AlgebraicGeometry.PerfectCohomology.isBoundedCoherent_of_isPerfect X K hK
-  exact EssentiallyCountableCategory.of_full_of_faithful (ObjectProperty.ιOfLE hPQ) hbc
+  exact CategoryTheory.EssentiallyCountableCategory.of_full_of_faithful (ObjectProperty.ιOfLE hPQ) hbc
 
 /-- The perfect half of [Stacks, Tag 0G0W], reduced to its coherent half `hbc`. Let `R` be a
 countable Noetherian ring and let `X` be a scheme of finite type over `R`. Then the perfect objects
 of `D(𝒪_X)` form an essentially countable category, as soon as the bounded objects with coherent
 cohomology do. -/
 public theorem essentiallyCountable_isPerfect_of_finiteType {R : Type u} [CommRing R]
-    [Countable R] [IsNoetherianRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    [Countable R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)]
-    (hbc : EssentiallyCountableCategory
+    (hbc : CategoryTheory.EssentiallyCountableCategory
       (ObjectProperty.FullSubcategory
         (DerivedCategoryB.derivedCategoryBBounded
-          (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent)))) :
-    EssentiallyCountableCategory
+          (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M))))) :
+    CategoryTheory.EssentiallyCountableCategory
       (ObjectProperty.FullSubcategory
         (fun K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) =>
           RingedSpace.IsPerfect (X := X.toRingedSpace) K)) :=
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   essentiallyCountable_isPerfect_of_boundedCoherent X hbc
 
 end AlgebraicGeometry
@@ -143,8 +145,8 @@ their full subcategories `D^b_B(A)`. -/
 public theorem essentiallyCountable_derivedCategoryBBounded_of_model {C : Type u}
     [Category.{v} C] [Abelian C] (B : ObjectProperty C) [B.IsClosedUnderIsomorphisms]
     (h₁ : HasDerivedCategory.{v'} C) (h₂ : HasDerivedCategory.{u'} C)
-    (H : EssentiallyCountableCategory (@derivedCategoryBBounded C _ _ h₂ B).FullSubcategory) :
-    EssentiallyCountableCategory (@derivedCategoryBBounded C _ _ h₁ B).FullSubcategory := by
+    (H : CategoryTheory.EssentiallyCountableCategory (@derivedCategoryBBounded C _ _ h₂ B).FullSubcategory) :
+    CategoryTheory.EssentiallyCountableCategory (@derivedCategoryBBounded C _ _ h₁ B).FullSubcategory := by
   let E := StacksDraft.DerivedModel.modelEquiv h₁ h₂
   have hmem : ∀ K : (@derivedCategoryBBounded C _ _ h₁ B).FullSubcategory,
       @derivedCategoryBBounded C _ _ h₂ B (E.functor.obj K.obj) := by
@@ -153,13 +155,14 @@ public theorem essentiallyCountable_derivedCategoryBBounded_of_model {C : Type u
     obtain ⟨⟨⟨a, ha⟩, ⟨b, hb⟩⟩, hB⟩ := K.property
     exact ⟨⟨⟨a, fun n hn => (ha n hn).of_iso (e n)⟩, ⟨b, fun n hn => (hb n hn).of_iso (e n)⟩⟩,
       fun n => B.prop_of_iso (e n).symm (hB n)⟩
-  exact EssentiallyCountableCategory.of_full_of_faithful
+  exact CategoryTheory.EssentiallyCountableCategory.of_full_of_faithful
     ((@derivedCategoryBBounded C _ _ h₂ B).lift
       ((@derivedCategoryBBounded C _ _ h₁ B).ι ⋙ E.functor) hmem) H
 
 end DerivedCategoryB
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Standard
 
@@ -169,11 +172,11 @@ attribute [local instance 10000] HasDerivedCategory.standard
 `D^b_Coh(𝒪_X)` is essentially countable, at the standard model of the derived category: it is
 equivalent to `D^b(Coh(𝒪_X))` by [Stacks, Tag 0FDB], which is essentially countable by
 [Stacks, Tag 0G0V]. -/
-public theorem essentiallyCountable_boundedCoherent_standard (X : Scheme.{u}) [IsNoetherian X]
-    [EssentiallyCountableCategory (SheafOfModules.CoherentModules X.ringCatSheaf)] :
-    EssentiallyCountableCategory
+public theorem essentiallyCountable_boundedCoherent_standard (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
+    [CategoryTheory.EssentiallyCountableCategory (SheafOfModules.CoherentModules X.ringCatSheaf)] :
+    CategoryTheory.EssentiallyCountableCategory
       (DerivedCategoryB.derivedCategoryBBounded (coherentInModules X)).FullSubcategory :=
-  EssentiallyCountableCategory.of_full_of_faithful
+  CategoryTheory.EssentiallyCountableCategory.of_full_of_faithful
     (coherentToModulesDerivedBoundedEquivalence X).inverse inferInstance
 
 end Standard
@@ -181,14 +184,14 @@ end Standard
 /-- **`D^b_Coh(𝒪_X)` is essentially countable** for a scheme `X` of finite type over a countable
 Noetherian ring, at any model of the derived category. -/
 public theorem essentiallyCountable_boundedCoherent_of_finiteType {R : Type u} [CommRing R]
-    [Countable R] [IsNoetherianRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    [Countable R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     [h : HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)] :
-    EssentiallyCountableCategory
+    CategoryTheory.EssentiallyCountableCategory
       (ObjectProperty.FullSubcategory
         (DerivedCategoryB.derivedCategoryBBounded
-          (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent))) :=
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
+          (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)))) :=
+  have : AlgebraicGeometry.IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
   have := essentiallyCountable_coherentModules_of_finiteType f
   DerivedCategoryB.essentiallyCountable_derivedCategoryBBounded_of_model (coherentInModules X) h
     (HasDerivedCategory.standard _) (essentiallyCountable_boundedCoherent_standard X)
@@ -207,20 +210,21 @@ derived category of the countable abelian category `Coh(𝒪_X)`
 ([Stacks, Tag 0G0V]). -/
 @[stacks 0G0W "D_perf(O_X) and D^b_Coh(O_X) are countable categories"]
 public theorem essentiallyCountable_perfect_and_boundedCoherent_of_finiteType {R : Type u}
-    [CommRing R] [Countable R] [IsNoetherianRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
-    [LocallyOfFiniteType f] [QuasiCompact f]
+    [CommRing R] [Countable R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of R))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     [HasDerivedCategory.{d} (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace)] :
-    EssentiallyCountableCategory
+    CategoryTheory.EssentiallyCountableCategory
         (ObjectProperty.FullSubcategory
           (fun K : DerivedCategory (StrictlyPerfect.OXMod.{u, u} X.toRingedSpace) =>
             RingedSpace.IsPerfect (X := X.toRingedSpace) K)) ∧
-      EssentiallyCountableCategory
+      CategoryTheory.EssentiallyCountableCategory
         (ObjectProperty.FullSubcategory
           (DerivedCategoryB.derivedCategoryBBounded
-            (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => M.IsCoherent))) :=
+            (fun M : StrictlyPerfect.OXMod.{u, u} X.toRingedSpace => (Root.SheafOfModules.IsCoherent M)))) :=
   have hbc := essentiallyCountable_boundedCoherent_of_finiteType f
   ⟨essentiallyCountable_isPerfect_of_finiteType f hbc, hbc⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

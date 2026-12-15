@@ -58,9 +58,10 @@ So the statement of [Stacks, Tag 0G2H] for `restrictFunctor j.opensRange.ι` is 
 * [Stacks Project, Tag 01YB](https://stacks.math.columbia.edu/tag/01YB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open InverseSequence
 
 universe w v u u' u''
@@ -103,8 +104,9 @@ public lemma RestrictionLifting.comp_fullyFaithful {𝒞' : Type u''} [Category.
 end CategoryTheory
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **Restriction along an isomorphism of schemes is an equivalence of categories of modules.**
 Restriction along the inverse isomorphism is a quasi-inverse: the two composites are restriction
@@ -112,13 +114,13 @@ along the two composites of the isomorphism, which are identities, by
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorComp` and
 `AlgebraicGeometry.Scheme.Modules.restrictFunctorId`. -/
 public lemma isEquivalence_restrictFunctor_of_isIso (f : U ⟶ X) [IsIso f] :
-    (restrictFunctor f).IsEquivalence :=
-  Functor.IsEquivalence.mk' (restrictFunctor (inv f))
-    (restrictFunctorId.symm ≪≫
-      restrictFunctorCongr (show 𝟙 X = inv f ≫ f from (IsIso.inv_hom_id f).symm) ≪≫
-      restrictFunctorComp (inv f) f)
-    ((restrictFunctorComp f (inv f)).symm ≪≫
-      restrictFunctorCongr (IsIso.hom_inv_id f) ≪≫ restrictFunctorId)
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).IsEquivalence :=
+  Functor.IsEquivalence.mk' (AlgebraicGeometry.Scheme.Modules.restrictFunctor (inv f))
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctorId.symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (show 𝟙 X = inv f ≫ f from (IsIso.inv_hom_id f).symm) ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorComp (inv f) f)
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp f (inv f)).symm ≪≫
+      AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (IsIso.hom_inv_id f) ≪≫ AlgebraicGeometry.Scheme.Modules.restrictFunctorId)
 
 /-- **The identification of restriction along an open immersion with restriction to its image.**
 For an open immersion `j : U ⟶ X`, restriction along `j` is restriction to the open subscheme
@@ -126,11 +128,11 @@ For an open immersion `j : U ⟶ X`, restriction along `j` is restriction to the
 
 This is `AlgebraicGeometry.Scheme.Modules.restrictFunctorComp` applied to the factorization
 `j = j.isoOpensRange.hom ≫ j.opensRange.ι`. -/
-public def restrictFunctorIsoOpensRange (j : U ⟶ X) [IsOpenImmersion j] :
-    restrictFunctor j ≅
-      restrictFunctor j.opensRange.ι ⋙ restrictFunctor j.isoOpensRange.hom :=
-  restrictFunctorCongr (Scheme.Hom.isoOpensRange_hom_ι j).symm ≪≫
-    restrictFunctorComp j.isoOpensRange.hom j.opensRange.ι
+public def restrictFunctorIsoOpensRange (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor j ≅
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι ⋙ AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom :=
+  AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr (AlgebraicGeometry.Scheme.Hom.isoOpensRange_hom_ι j).symm ≪≫
+    AlgebraicGeometry.Scheme.Modules.restrictFunctorComp j.isoOpensRange.hom j.opensRange.ι
 
 section Derived
 
@@ -140,14 +142,14 @@ attribute [local instance] HasDerivedCategory.standard
 derived categories.** It is `AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoOpensRange` read
 through `Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso` and
 `Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso`. -/
-public def mapDerivedCategoryRestrictIsoOpensRange (j : U ⟶ X) [IsOpenImmersion j] :
-    (restrictFunctor j).mapDerivedCategory ≅
-      (restrictFunctor j.opensRange.ι).mapDerivedCategory ⋙
-        (restrictFunctor j.isoOpensRange.hom).mapDerivedCategory :=
-  letI : PreservesFiniteLimits (restrictFunctor j.opensRange.ι ⋙
-      restrictFunctor j.isoOpensRange.hom) := comp_preservesFiniteLimits _ _
-  letI : PreservesFiniteColimits (restrictFunctor j.opensRange.ι ⋙
-      restrictFunctor j.isoOpensRange.hom) := comp_preservesFiniteColimits _ _
+public def mapDerivedCategoryRestrictIsoOpensRange (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j] :
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory ≅
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι).mapDerivedCategory ⋙
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom).mapDerivedCategory :=
+  letI : PreservesFiniteLimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom) := comp_preservesFiniteLimits _ _
+  letI : PreservesFiniteColimits (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι ⋙
+      AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom) := comp_preservesFiniteColimits _ _
   Stacks.DerivedCategoryComparisons.mapDerivedCategoryIsoOfNatIso _ _
       (restrictFunctorIsoOpensRange j) ≪≫
     Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _
@@ -155,19 +157,20 @@ public def mapDerivedCategoryRestrictIsoOpensRange (j : U ⟶ X) [IsOpenImmersio
 /-- **Restriction along an isomorphism of schemes induces an equivalence of derived categories of
 modules.** -/
 public lemma isEquivalence_mapDerivedCategory_restrictFunctor_of_isIso (f : U ⟶ X) [IsIso f] :
-    (restrictFunctor f).mapDerivedCategory.IsEquivalence :=
+    (AlgebraicGeometry.Scheme.Modules.restrictFunctor f).mapDerivedCategory.IsEquivalence :=
   have := isEquivalence_restrictFunctor_of_isIso f
-  Stacks.Injectives.mapDerivedCategory_isEquivalence (restrictFunctor f)
+  Stacks.Injectives.mapDerivedCategory_isEquivalence (AlgebraicGeometry.Scheme.Modules.restrictFunctor f)
 
 end Derived
 
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {U X : Scheme.{u}}
+variable {U X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **[Stacks, Tag 0G2H] for restriction to the image of `j` gives it for restriction along
 `j`.** The two restriction functors differ by postcomposition with the equivalence of derived
@@ -176,16 +179,16 @@ categories induced by the isomorphism of `U` with the image of `j`
 `CategoryTheory.RestrictionLifting` is insensitive to postcomposition with a fully faithful
 functor and to an isomorphism of the restricting functor. -/
 public lemma restrictionLifting_mapDerivedCategory_of_opensRange (j : U ⟶ X)
-    [IsOpenImmersion j] (F : ℕᵒᵖ ⥤ DerivedCategory X.Modules) (N : DerivedCategory X.Modules)
-    (h : RestrictionLifting F
-      (Scheme.Modules.restrictFunctor j.opensRange.ι).mapDerivedCategory N) :
-    RestrictionLifting F (Scheme.Modules.restrictFunctor j).mapDerivedCategory N :=
+    [AlgebraicGeometry.IsOpenImmersion j] (F : ℕᵒᵖ ⥤ DerivedCategory X.Modules) (N : DerivedCategory X.Modules)
+    (h : CategoryTheory.RestrictionLifting F
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι).mapDerivedCategory N) :
+    CategoryTheory.RestrictionLifting F (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory N :=
   have := Scheme.Modules.isEquivalence_mapDerivedCategory_restrictFunctor_of_isIso
     j.isoOpensRange.hom
-  RestrictionLifting.of_natIsoFunctor N
+  CategoryTheory.RestrictionLifting.of_natIsoFunctor N
     (Scheme.Modules.mapDerivedCategoryRestrictIsoOpensRange j).symm
     (h.comp_fullyFaithful N
-      (Scheme.Modules.restrictFunctor j.isoOpensRange.hom).mapDerivedCategory)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.isoOpensRange.hom).mapDerivedCategory)
 
 /-- **The core case of [Stacks, Tag 0G2H] for restriction along an open immersion, from the
 `Ext`-colimit statement over the image.** This is
@@ -197,28 +200,29 @@ exactly the shape in which the degree-zero case
 `Stacks.AlgebraicGeometry.IdealPowerColimit.exists_mk₀_comp_eq_zero_of_extIdealPowRestrict_eq_zero`
 are stated, those being about `AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι` for
 `V : X.Opens`. -/
-public lemma restrictionLifting_singleFunctor_of_ext_opensRange (j : U ⟶ X) [IsOpenImmersion j]
+public lemma restrictionLifting_singleFunctor_of_ext_opensRange (j : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     [HasExt.{w} X.Modules] [HasExt.{w} j.opensRange.toScheme.Modules]
     (S : ℕᵒᵖ ⥤ X.Modules) (B : X.Modules) (p q : ℤ) (i : ℕ) (hi : q + (i : ℤ) = p)
     (hlift : ∀ (n : ℕ) (η : Ext.{w}
-      ((Scheme.Modules.restrictFunctor j.opensRange.ι).obj (S.obj (op n)))
-      ((Scheme.Modules.restrictFunctor j.opensRange.ι).obj B) i),
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι).obj (S.obj (op n)))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι).obj B) i),
       ∃ (m : ℕ) (h : n ≤ m) (ξ : Ext.{w} (S.obj (op m)) B i),
-        ξ.mapExactFunctor (Scheme.Modules.restrictFunctor j.opensRange.ι) =
-          (Ext.mk₀ ((Scheme.Modules.restrictFunctor j.opensRange.ι).map (tr S h))).comp η
+        ξ.mapExactFunctor (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι) =
+          (Ext.mk₀ ((AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι).map (tr S h))).comp η
             (zero_add i))
     (heq : ∀ (n : ℕ) (ξ ξ' : Ext.{w} (S.obj (op n)) B i),
-      ξ.mapExactFunctor (Scheme.Modules.restrictFunctor j.opensRange.ι) =
-        ξ'.mapExactFunctor (Scheme.Modules.restrictFunctor j.opensRange.ι) →
+      ξ.mapExactFunctor (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι) =
+        ξ'.mapExactFunctor (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι) →
       ∃ (m : ℕ) (h : n ≤ m), (Ext.mk₀ (tr S h)).comp ξ (zero_add i) =
         (Ext.mk₀ (tr S h)).comp ξ' (zero_add i)) :
-    RestrictionLifting (S ⋙ DerivedCategory.singleFunctor X.Modules p)
-      (Scheme.Modules.restrictFunctor j).mapDerivedCategory
+    CategoryTheory.RestrictionLifting (S ⋙ DerivedCategory.singleFunctor X.Modules p)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor j).mapDerivedCategory
       ((DerivedCategory.singleFunctor X.Modules q).obj B) :=
   restrictionLifting_mapDerivedCategory_of_opensRange j _ _
-    (restrictionLifting_singleFunctor_of_ext (Scheme.Modules.restrictFunctor j.opensRange.ι)
+    (CategoryTheory.restrictionLifting_singleFunctor_of_ext (AlgebraicGeometry.Scheme.Modules.restrictFunctor j.opensRange.ι)
       S B p q i hi hlift heq)
 
 end AlgebraicGeometry
 
 end
+end Stacks

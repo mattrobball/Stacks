@@ -77,15 +77,17 @@ itself is a stack in groupoids at morphism universe `u + 1`.
 * [Stacks Project, Tag 044U](https://stacks.math.columbia.edu/tag/044U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u t
 
-variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+variable {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
   (G : GroupoidInAlgebraicSpaces C S hS B)
   (X : BasedCategory.{u + 1, t, u, u + 1} (BigFppfOver C S hS))
@@ -101,26 +103,26 @@ supplies: that the presentation and the quotient are fibred in groupoids, that t
 stack, and the two clauses of Stacks 02ZN exhibiting the quotient as the stackification of the
 presentation. -/
 theorem exists_extension_quotientStack
-    (hX : X.p.IsFiberedInGroupoids)
-    (hXs : X.p.IsStack (BigFppfOver.topology C S hS))
+    (hX : (CategoryTheory.Functor.IsFiberedInGroupoids X.p))
+    (hXs : (CategoryTheory.Functor.IsStack X.p (BigFppfOver.topology C S hS)))
     (g₀ : BasedFunctor (quotientPrestack G) X) :
     ∃ (g : BasedFunctor (quotientStack G) X)
       (η : toQuotientStack G ⋙ g.toFunctor ≅ g₀.toFunctor),
       ∀ x : (quotientPrestack G).obj,
         X.p.IsHomLift (𝟙 ((quotientPrestack G).p.obj x)) (η.hom.app x) :=
-  ⟨⟨Functor.Stackification.extendGroupoid (isFiberedInGroupoids_quotientPrestack G)
+  ⟨⟨CategoryTheory.Functor.Stackification.extendGroupoid (isFiberedInGroupoids_quotientPrestack G)
       (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G) hX hXs
       (isFibredOneMorphism_toQuotientStack G).comp_eq g₀.w
       (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G),
-    Functor.Stackification.extendGroupoid_comp_eq (isFiberedInGroupoids_quotientPrestack G)
+    CategoryTheory.Functor.Stackification.extendGroupoid_comp_eq (isFiberedInGroupoids_quotientPrestack G)
       (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G) hX hXs
       (isFibredOneMorphism_toQuotientStack G).comp_eq g₀.w
       (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G)⟩,
-    Functor.Stackification.unitGroupoid (isFiberedInGroupoids_quotientPrestack G)
+    CategoryTheory.Functor.Stackification.unitGroupoid (isFiberedInGroupoids_quotientPrestack G)
       (isFiberedInGroupoids_quotientStack G) (isStack_quotientStack G) hX hXs
       (isFibredOneMorphism_toQuotientStack G).comp_eq g₀.w
       (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G),
-    fun x => Functor.Stackification.isHomLift_unitGroupoid_app
+    fun x => CategoryTheory.Functor.Stackification.isHomLift_unitGroupoid_app
       (isFiberedInGroupoids_quotientPrestack G) (isFiberedInGroupoids_quotientStack G)
       (isStack_quotientStack G) hX hXs (isFibredOneMorphism_toQuotientStack G).comp_eq g₀.w
       (isLocallyBijective_toQuotientStack G) (essImage_toQuotientStack G) x⟩
@@ -128,3 +130,4 @@ theorem exists_extension_quotientStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

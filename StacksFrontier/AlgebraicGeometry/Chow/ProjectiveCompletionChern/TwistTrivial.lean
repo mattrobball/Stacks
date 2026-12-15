@@ -72,11 +72,11 @@ def twistOpenTIso : (Scheme.Modules.pullback (openT 𝒞).ι).obj (twist 𝒞) �
 
 /-- **`j^* 𝒪_E(1) ≅ 𝒪_C`** for the inclusion `j : C = Spec_X(Sym^*(𝒞)) ⟶ E`. -/
 def pullbackTwistIso : (Scheme.Modules.pullback (vectorBundleIncl 𝒞 r)).obj (twist 𝒞) ≅
-    SheafOfModules.unit (Scheme.Modules.vectorBundle X 𝒞).ringCatSheaf :=
+    SheafOfModules.unit (AlgebraicGeometry.Scheme.Modules.vectorBundle X 𝒞).ringCatSheaf :=
   ((Scheme.Modules.pullbackComp (inv (toVectorBundle 𝒞 r).left) (openT 𝒞).ι).app
       (twist 𝒞)).symm ≪≫
     (Scheme.Modules.pullback (inv (toVectorBundle 𝒞 r).left)).mapIso (twistOpenTIso 𝒞 r) ≪≫
-    Scheme.Modules.pullbackUnitIso (inv (toVectorBundle 𝒞 r).left)
+    AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (inv (toVectorBundle 𝒞 r).left)
 
 end Stacks.Chow.ProjectiveCompletion
 

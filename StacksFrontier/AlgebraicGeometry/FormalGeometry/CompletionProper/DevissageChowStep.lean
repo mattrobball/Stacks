@@ -81,7 +81,7 @@ open Stacks.Algebraization
 
 /-- A scheme proper over the spectrum of a Noetherian ring is Noetherian. -/
 private theorem isNoetherian_of_isProper_spec (A : Type u) [CommRing A] [IsNoetherianRing A]
-    {X : Scheme.{u}} (g : X ⟶ Spec (.of A)) [IsProper g] : IsNoetherian X :=
+    {X : Scheme.{u}} (g : X ⟶ Spec (.of A)) [IsProper g] : AlgebraicGeometry.IsNoetherian X :=
   have := LocallyOfFiniteType.isLocallyNoetherian g
   have := QuasiCompact.compactSpace_of_compactSpace g
   { }
@@ -108,21 +108,21 @@ public theorem exists_isKernelCokernelAnnihilatedByPower_of_isProper
       IsKernelCokernelAnnihilatedByPower
         (Scheme.IdealSheafData.vanishingIdeal U.compl) α.hom := by
   subst hJ
-  have : IsNoetherian Z := isNoetherian_of_isProper_spec A g
-  obtain ⟨n, Z', π, i, U, hπ, -, himm, hcomm, hdense, hiso⟩ := hasDenseChowModification g
+  have : AlgebraicGeometry.IsNoetherian Z := isNoetherian_of_isProper_spec A g
+  obtain ⟨n, Z', π, i, U, hπ, -, himm, hcomm, hdense, hiso⟩ := AlgebraicGeometry.hasDenseChowModification g
   have := hπ
   have := himm
   have hproj : AlgebraicGeometry.IsProjective (π ≫ g) :=
-    isProjective_chowModification (f := 𝟙 (Spec (.of A))) (π ≫ g) i
+    AlgebraicGeometry.isProjective_chowModification (f := 𝟙 (Spec (.of A))) (π ≫ g) i
       (by rw [Category.comp_id, hcomm])
-  have : IsNoetherian Z' := isNoetherian_of_isProper_spec A (π ≫ g)
+  have : AlgebraicGeometry.IsNoetherian Z' := isNoetherian_of_isProper_spec A (π ≫ g)
   have hEq : (completionFunctor Z' ((baseIdealSheaf A I g).comap π)).IsEquivalence := by
     rw [Stacks.PuncturedSpectrumPicard.baseIdealSheaf_comap]
     exact isEquivalence_completionFunctor_of_isProjective_of_vanishing A I (π ≫ g) hproj
   obtain ⟨F', ⟨β⟩⟩ := Functor.EssSurj.mem_essImage
     (F := completionFunctor Z' ((baseIdealSheaf A I g).comap π))
     ((coherentAdicPullback π (baseIdealSheaf A I g)).obj N)
-  have : F'.obj.IsCoherent := F'.property
+  have : (Root.SheafOfModules.IsCoherent F'.obj) := F'.property
   have hsupp : (Scheme.IdealSheafData.vanishingIdeal U.compl).support.compl = U := by
     ext x
     simp [Scheme.IdealSheafData.coe_support_vanishingIdeal]

@@ -58,7 +58,7 @@ open Stacks.AlgebraicGeometry.QuasiRegular Stacks.RingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
   [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier,
@@ -115,7 +115,7 @@ def openSubspaceRestrictUnitDerivedIso (U : Opens Y.carrier) :
 /-- Over a Koszul presentation, the augmentation of the Koszul chain data is a
 quasi-isomorphism. -/
 private theorem quasiIso_augmentation_of_presentation {Y : RingedSpace.{u, u}}
-    {J : (structureSheafModule Y).Submodule}
+    {J : (Stacks.RingedSpace.structureSheafModule Y).Submodule}
     [∀ V : Opens Y.carrier, HasSheafify (Opens.grothendieckTopology ↥V) AddCommGrpCat.{u}]
     [∀ V : Opens Y.carrier,
       (Opens.grothendieckTopology ↥V).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -496,7 +496,7 @@ open Stacks.AlgebraicGeometry.QuasiRegular Stacks.RingedSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {Y : RingedSpace.{u, u}} (J : (structureSheafModule Y).Submodule)
+variable {Y : RingedSpace.{u, u}} (J : (Stacks.RingedSpace.structureSheafModule Y).Submodule)
   [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [∀ V : Opens Y.carrier,

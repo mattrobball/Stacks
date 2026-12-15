@@ -77,28 +77,28 @@ on `Z` is zero.**
 Nothing is assumed of `Z` or of `F`. -/
 theorem eq_zero_of_mem_supportedSectionsSubmodule_cokernel (Z : Set X) (F : X.Modules)
     (U : X.Opens)
-    (t : Γ((cokernel (supportedSectionsSubmodule Z F).ι : X.Modules), U))
-    (ht : t ∈ (supportedSectionsSubmodule Z
-        (cokernel (supportedSectionsSubmodule Z F).ι : X.Modules)).toSubmodule.obj (op U)) :
+    (t : Γ((cokernel (Scheme.Modules.supportedSectionsSubmodule Z F).ι : X.Modules), U))
+    (ht : t ∈ (Scheme.Modules.supportedSectionsSubmodule Z
+        (cokernel (Scheme.Modules.supportedSectionsSubmodule Z F).ι : X.Modules)).toSubmodule.obj (op U)) :
     t = 0 := by
-  let H := supportedSectionsSubmodule Z F
+  let H := Scheme.Modules.supportedSectionsSubmodule Z F
   let HM : X.Modules := H.toSheafOfModules
   let hι : HM ⟶ F := H.ι
   let Q : X.Modules := cokernel hι
   let π : F ⟶ Q := cokernel.π hι
-  let H' := supportedSectionsSubmodule Z Q
+  let H' := Scheme.Modules.supportedSectionsSubmodule Z Q
   let HM' : X.Modules := H'.toSheafOfModules
   let hι' : HM' ⟶ Q := H'.ι
-  let a : pullback π hι' ⟶ F := pullback.fst π hι'
-  let b : pullback π hι' ⟶ HM' := pullback.snd π hι'
+  let a : Limits.pullback π hι' ⟶ F := pullback.fst π hι'
+  let b : Limits.pullback π hι' ⟶ HM' := pullback.snd π hι'
   -- the image in `F` of a section of the pullback is supported on `Z`
-  have hmem : ∀ (V : (Opens ↥X)ᵒᵖ) (p : (pullback π hι').val.obj V),
+  have hmem : ∀ (V : (Opens ↥X)ᵒᵖ) (p : (Limits.pullback π hι').val.obj V),
       a.val.app V p ∈ H.toSubmodule.obj V := by
     intro V p
     refine (Scheme.Modules.mem_supportedSectionsSubmodule_iff Z F V.unop (a.val.app V p)).mpr ?_
     intro y hy hyZ
     have hab : π.val.app V (a.val.app V p) = (b.val.app V p).val :=
-      congrArg (fun g : pullback π hι' ⟶ Q ↦ g.val.app V p) pullback.condition
+      congrArg (fun g : Limits.pullback π hι' ⟶ Q ↦ g.val.app V p) pullback.condition
     have hgq : TopCat.Presheaf.germ Q.val.presheaf V.unop y hy
         (π.val.app V (a.val.app V p)) = 0 := by
       rw [hab]
@@ -116,7 +116,7 @@ theorem eq_zero_of_mem_supportedSectionsSubmodule_cokernel (Z : Set X) (F : X.Mo
     rw [h2, hgq]
     exact (map_zero _).symm
   -- the pullback projection therefore factors through `H`, which the quotient map kills
-  obtain ⟨c, hc⟩ : ∃ c : pullback π hι' ⟶ HM, c ≫ hι = a :=
+  obtain ⟨c, hc⟩ : ∃ c : Limits.pullback π hι' ⟶ HM, c ≫ hι = a :=
     ⟨Stacks.SheafOfModules.sheafFactorThruSubmodule a H hmem,
       Stacks.SheafOfModules.sheafFactorThruSubmodule_ι a H hmem⟩
   have hπcond : hι ≫ π = 0 := cokernel.condition hι
@@ -144,22 +144,22 @@ is no longer an associated point of it. -/
 theorem not_isAssociatedPoint_cokernel_supportedSections [IsLocallyNoetherian X] (F : X.Modules)
     (hF : F.IsQuasicoherent) {x : X} (hx : IsClosed ({x} : Set X)) :
     ¬ Stacks.Divisors.IsAssociatedPoint
-      (cokernel (supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules) x := by
+      (cokernel (Scheme.Modules.supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules) x := by
   intro hass
-  have hHqc : (supportedSectionsSubmodule ({x} : Set X) F).toSheafOfModules.IsQuasicoherent :=
+  have hHqc : (Scheme.Modules.supportedSectionsSubmodule ({x} : Set X) F).toSheafOfModules.IsQuasicoherent :=
     supportedSectionsSubmodule_isQuasicoherent ({x} : Set X) hx
       (isRetrocompact_of_isLocallyNoetherian _) F hF
   have hQqc :
-      (cokernel (supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules).IsQuasicoherent :=
+      (cokernel (Scheme.Modules.supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules).IsQuasicoherent :=
     @Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel _ _ _
-      (supportedSectionsSubmodule ({x} : Set X) F).ι hHqc hF
+      (Scheme.Modules.supportedSectionsSubmodule ({x} : Set X) F).ι hHqc hF
   obtain ⟨U, hU, hxU, -⟩ :=
     exists_isAffineOpen_mem_and_subset (U := (⊤ : X.Opens)) (x := x) (by simp)
   obtain ⟨hp, s, hs⟩ :=
     (AlgebraicGeometry.isAssociatedPrime_sections_iff_isAssociatedPoint_of_isLocallyNoetherian
-      (cokernel (supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules) U hU hxU).mpr hass
+      (cokernel (Scheme.Modules.supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules) U hU hxU).mpr hass
   have hsH := mem_supportedSectionsSubmodule_closure_singleton
-    (cokernel (supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules) U hU hxU s hs
+    (cokernel (Scheme.Modules.supportedSectionsSubmodule ({x} : Set X) F).ι : X.Modules) U hU hxU s hs
   rw [hx.closure_eq] at hsH
   rw [eq_zero_of_mem_supportedSectionsSubmodule_cokernel ({x} : Set X) F U s hsH,
     Submodule.span_zero_singleton, Submodule.colon_bot] at hs

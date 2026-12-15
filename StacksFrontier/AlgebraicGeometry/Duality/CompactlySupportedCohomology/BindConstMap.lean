@@ -29,9 +29,10 @@ the composition `Rg_! Rf_! K` of [Stacks, Tag 0G54] for `G = Rg_!` and `P = Rf_!
 * [Stacks Project, Tag 0G56](https://stacks.math.columbia.edu/tag/0G56)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 attribute [local instance] CategoryTheory.uliftCategory
 
@@ -147,3 +148,4 @@ public lemma bindConstMap_unop_hom_eq {P : ProSeq 𝒞} {K : 𝒞} (φ : P ⟶ c
 end CategoryTheory.ProSeq
 
 end
+end Stacks

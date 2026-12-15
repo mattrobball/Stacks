@@ -38,32 +38,34 @@ whose underlying map is a closed embedding with image that closure.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Over a field, the second projection restricted to a fibre of the first projection is an
 open map: that restriction is, up to isomorphism, a base change of a morphism out of the
 spectrum of a field, and such a morphism is universally open. -/
-private theorem fiberSnd_isOpenMap {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (x : X) :
+private theorem fiberSnd_isOpenMap {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (x : X) :
     IsOpenMap ((pullback.fst f g).fiberι x ≫ pullback.snd f g) := by
   let p := pullback.fst f g
   let i := X.fromSpecResidueField x
-  let t : Spec (X.residueField x) ⟶ Spec (.of k) := i ≫ f
+  let t : AlgebraicGeometry.Spec (X.residueField x) ⟶ AlgebraicGeometry.Spec (.of k) := i ≫ f
   let e : p.fiber x ≅ pullback t g :=
     (pullbackSymmetry p i) ≪≫ pullbackRightPullbackFstIso f g i
   have hcomp : (p.fiberι x ≫ pullback.snd f g) = e.hom ≫ pullback.snd t g := by
     dsimp [e, p, i, t]
-    simp [Scheme.Hom.fiberι, Scheme.Hom.fiber]
+    simp [AlgebraicGeometry.Scheme.Hom.fiberι, AlgebraicGeometry.Scheme.Hom.fiber]
   rw [hcomp]
   exact (pullback.snd t g).isOpenMap.comp e.hom.isOpenMap
 
 /-- Over a field, the product of two dense subsets is dense in the fibre product. -/
-private theorem dense_pullback_product {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
+private theorem dense_pullback_product {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (A : Set X) (B : Set Y) (hA : Dense A) (hB : Dense B) :
     Dense ((pullback.fst f g).base ⁻¹' A ∩ (pullback.snd f g).base ⁻¹' B) := by
   let p := pullback.fst f g
@@ -91,14 +93,14 @@ private theorem dense_pullback_product {k : Type u} [Field k] {X Y : Scheme.{u}}
     rwa [show q.base ((p.fiberι a).base v') = b by simpa [h] using hv'b]
 
 /-- A subset is dense in the reduced induced closed subscheme structure on its closure. -/
-private theorem dense_vanishing_subscheme_preimage {X : Scheme.{u}} (A : Set X) :
-    Dense ((Scheme.IdealSheafData.vanishingIdeal
+private theorem dense_vanishing_subscheme_preimage {X : AlgebraicGeometry.Scheme.{u}} (A : Set X) :
+    Dense ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (⟨closure A, isClosed_closure⟩ : Closeds X)).subschemeι ⁻¹' A) := by
-  let I := Scheme.IdealSheafData.vanishingIdeal (⟨closure A, isClosed_closure⟩ : Closeds X)
+  let I := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal (⟨closure A, isClosed_closure⟩ : Closeds X)
   let i := I.subschemeι
   have hrange : Set.range i = closure A := by
-    simp [i, I, Scheme.IdealSheafData.range_subschemeι,
-      Scheme.IdealSheafData.coe_support_vanishingIdeal]
+    simp [i, I, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+      AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   rw [i.isClosedEmbedding.isInducing.dense_iff]
   intro x
   rw [Set.image_preimage_eq_inter_range, Set.inter_eq_left.mpr (hrange.symm ▸ subset_closure),
@@ -108,16 +110,16 @@ private theorem dense_vanishing_subscheme_preimage {X : Scheme.{u}} (A : Set X) 
 /-- **Stacks Project, Tag 047B.** The set-theoretic fibre product of the closures of two
 subsets of schemes over a field is the closure of their set-theoretic fibre product. -/
 @[stacks 047B, ega "IV 2.4.11" "more general"]
-theorem closure_product {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (A : Set X) (B : Set Y) :
+theorem closure_product {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (A : Set X) (B : Set Y) :
     (pullback.fst f g).base ⁻¹' closure A ∩ (pullback.snd f g).base ⁻¹' closure B =
       closure ((pullback.fst f g).base ⁻¹' A ∩ (pullback.snd f g).base ⁻¹' B) := by
   let p := pullback.fst f g
   let q := pullback.snd f g
   let ZA : Closeds X := ⟨closure A, isClosed_closure⟩
   let ZB : Closeds Y := ⟨closure B, isClosed_closure⟩
-  let IA := Scheme.IdealSheafData.vanishingIdeal ZA
-  let IB := Scheme.IdealSheafData.vanishingIdeal ZB
+  let IA := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ZA
+  let IB := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal ZB
   let iX := IA.subschemeι
   let iY := IB.subschemeι
   let A' := iX.base ⁻¹' A
@@ -138,15 +140,15 @@ theorem closure_product {k : Type u} [Field k] {X Y : Scheme.{u}}
     calc
       Set.range j = p.base ⁻¹' Set.range iX ∩ q.base ⁻¹' Set.range iY := by
         simpa [j, p, q, f', g'] using
-          (Scheme.Pullback.range_map f' g' f g iX iY (𝟙 _) (by simp [f']) (by simp [g']))
+          (AlgebraicGeometry.Scheme.Pullback.range_map f' g' f g iX iY (𝟙 _) (by simp [f']) (by simp [g']))
       _ = L := by
-        simp [L, iX, iY, IA, IB, ZA, ZB, Scheme.IdealSheafData.range_subschemeι,
-          Scheme.IdealSheafData.coe_support_vanishingIdeal]
+        simp [L, iX, iY, IA, IB, ZA, ZB, AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι,
+          AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal]
   have hj₁ : j ≫ p = p' ≫ iX := pullback.lift_fst _ _ _
   have hj₂ : j ≫ q = q' ≫ iY := pullback.lift_snd _ _ _
   have hpreimage : S' = j.base ⁻¹' S := by
     ext z
-    simp only [S', S, A', B', Set.mem_inter_iff, Set.mem_preimage, ← Scheme.Hom.comp_apply,
+    simp only [S', S, A', B', Set.mem_inter_iff, Set.mem_preimage, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
       hj₁, hj₂]
   have hSL : S ⊆ L :=
     Set.inter_subset_inter (Set.preimage_mono subset_closure) (Set.preimage_mono subset_closure)
@@ -166,16 +168,17 @@ theorem closure_product {k : Type u} [Field k] {X Y : Scheme.{u}}
 field, the closure of the image of the induced morphism `A ×ₖ B ⟶ X ×ₖ Y` is the
 set-theoretic fibre product of the closures of the two images. -/
 @[stacks 04Q0]
-theorem closure_range_pullback_map {k : Type u} [Field k] {A B X Y : Scheme.{u}}
-    (pA : A ⟶ Spec (.of k)) (pB : B ⟶ Spec (.of k))
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
+theorem closure_range_pullback_map {k : Type u} [Field k] {A B X Y : AlgebraicGeometry.Scheme.{u}}
+    (pA : A ⟶ AlgebraicGeometry.Spec (.of k)) (pB : B ⟶ AlgebraicGeometry.Spec (.of k))
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     (f : A ⟶ X) (g : B ⟶ Y) (hf : f ≫ pX = pA) (hg : g ≫ pY = pB) :
     (pullback.fst pX pY).base ⁻¹' closure (Set.range f.base) ∩
         (pullback.snd pX pY).base ⁻¹' closure (Set.range g.base) =
       closure (Set.range
         (pullback.map pA pB pX pY f g (𝟙 _)
           (by simpa using hf.symm) (by simpa using hg.symm)).base) := by
-  rw [closure_product, ← Scheme.Pullback.range_map pA pB pX pY f g (𝟙 _)
+  rw [closure_product, ← AlgebraicGeometry.Scheme.Pullback.range_map pA pB pX pY f g (𝟙 _)
     (by simpa using hf.symm) (by simpa using hg.symm)]
 
 end AlgebraicGeometry
+end Stacks

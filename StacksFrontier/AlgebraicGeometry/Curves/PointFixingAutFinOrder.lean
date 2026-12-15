@@ -52,13 +52,15 @@ integral schemes into a separated one is determined by its rational map.
 * [Stacks Project, Tag 0BY1](https://stacks.math.columbia.edu/tag/0BY1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -66,28 +68,28 @@ variable {k : Type u} [Field k]
 
 /-- Composition of the rational maps of two morphisms, the first dominant, is the rational map of
 the composition. -/
-lemma toRationalMap_comp' {X Y Z : Scheme.{u}} [PreirreducibleSpace X] [Nonempty Y]
-    (f : X ⟶ Y) [IsDominant f] (g : Y ⟶ Z) :
+lemma toRationalMap_comp' {X Y Z : AlgebraicGeometry.Scheme.{u}} [PreirreducibleSpace X] [Nonempty Y]
+    (f : X ⟶ Y) [AlgebraicGeometry.IsDominant f] (g : Y ⟶ Z) :
     f.toRationalMap.comp g.toRationalMap = (f ≫ g).toRationalMap := by
-  rw [Scheme.RationalMap.comp_toRationalMap]
+  rw [AlgebraicGeometry.Scheme.RationalMap.comp_toRationalMap]
   rfl
 
 /-- A morphism over `S` out of an integral scheme into a scheme separated over `S` is determined
 by its rational map. -/
 @[ega "II 7.3.3" "partial"]
-private lemma overHom_eq_of_toRationalMap_eq {S : Scheme.{u}} {X Y : Over S} [IsIntegral X.left]
-    [IsSeparated Y.hom] (f g : X ⟶ Y)
+private lemma overHom_eq_of_toRationalMap_eq {S : AlgebraicGeometry.Scheme.{u}} {X Y : Over S} [AlgebraicGeometry.IsIntegral X.left]
+    [AlgebraicGeometry.IsSeparated Y.hom] (f g : X ⟶ Y)
     (h : f.left.toRationalMap = g.left.toRationalMap) : f = g := by
-  obtain ⟨U, hU, hUl, hUr, hEq⟩ := Scheme.PartialMap.toRationalMap_eq_iff.mp h
+  obtain ⟨U, hU, hUl, hUr, hEq⟩ := AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff.mp h
   change X.left.homOfLE hUl ≫ f.left.toPartialMap.hom =
     X.left.homOfLE hUr ≫ g.left.toPartialMap.hom at hEq
   have hfgU : U.ι ≫ f.left = U.ι ≫ g.left := by
     calc
       U.ι ≫ f.left = X.left.homOfLE hUl ≫ f.left.toPartialMap.hom := by
-        simp [Scheme.Hom.toPartialMap, Scheme.topIso_hom, ← Scheme.homOfLE_ι X.left hUl]
+        simp [AlgebraicGeometry.Scheme.Hom.toPartialMap, AlgebraicGeometry.Scheme.topIso_hom, ← AlgebraicGeometry.Scheme.homOfLE_ι X.left hUl]
       _ = X.left.homOfLE hUr ≫ g.left.toPartialMap.hom := hEq
       _ = U.ι ≫ g.left := by
-        simp [Scheme.Hom.toPartialMap, Scheme.topIso_hom, ← Scheme.homOfLE_ι X.left hUr]
+        simp [AlgebraicGeometry.Scheme.Hom.toPartialMap, AlgebraicGeometry.Scheme.topIso_hom, ← AlgebraicGeometry.Scheme.homOfLE_ι X.left hUr]
   exact eq_of_isSchemeTheoreticallyDense f g U (((dense_open_tfae U).out 1 3).mp hU) hfgU
 
 /-- The automorphism of a curve, as an object of category (2) of Tag 0BY1, attached to an
@@ -101,10 +103,10 @@ noncomputable def curveAutOfOverAut (C : Curve k) (a : Aut (Over.mk C.obj.struct
   refine Aut.of
     { hom := ObjectProperty.homMk
         { toRationalMap := a.asIso.hom.left.toRationalMap
-          isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Over.w a.asIso.hom), rfl⟩ }
+          isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap (Over.w a.asIso.hom), rfl⟩ }
       inv := ObjectProperty.homMk
         { toRationalMap := a.asIso.inv.left.toRationalMap
-          isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Over.w a.asIso.inv), rfl⟩ }
+          isOver := ⟨_, AlgebraicGeometry.Scheme.Hom.isOver_toPartialMap (Over.w a.asIso.inv), rfl⟩ }
       hom_inv_id := ?_
       inv_hom_id := ?_ }
   · apply ObjectProperty.hom_ext
@@ -124,8 +126,8 @@ theorem curveAutOfOverAut_injective (C : Curve k) : Function.Injective (curveAut
   intro a b hab
   apply Aut.ext
   apply Iso.ext
-  have : IsIntegral (Over.mk C.obj.structureMap).left := C.obj.isVariety.toIsIntegral
-  have : IsSeparated (Over.mk C.obj.structureMap).hom := C.obj.isVariety.toIsSeparated
+  have : AlgebraicGeometry.IsIntegral (Over.mk C.obj.structureMap).left := C.obj.isVariety.toIsIntegral
+  have : AlgebraicGeometry.IsSeparated (Over.mk C.obj.structureMap).hom := C.obj.isVariety.toIsSeparated
   exact overHom_eq_of_toRationalMap_eq a.asIso.hom b.asIso.hom
     (congrArg (fun e : Aut C ↦ e.asIso.hom.hom.toRationalMap) hab)
 
@@ -173,15 +175,15 @@ private lemma isOfFinOrder_perm_of_finite_support {α : Type*} (e : Equiv.Perm �
     rwa [Equiv.Perm.subtypePerm_pow] at hh
 
 /-- The permutation of the underlying space induced by an automorphism over the base. -/
-noncomputable def pointPermutation {X S : Scheme.{u}} (p : X ⟶ S) :
+noncomputable def pointPermutation {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S) :
     Aut (Over.mk p) →* Equiv.Perm X where
-  toFun a := (Scheme.homeoOfIso ((Over.forget S).mapIso a.asIso)).toEquiv
+  toFun a := (AlgebraicGeometry.Scheme.homeoOfIso ((Over.forget S).mapIso a.asIso)).toEquiv
   map_one' := by ext; rfl
   map_mul' _ _ := by ext; rfl
 
 /-- An automorphism moving only finitely many points has finite order, as soon as the
 automorphisms fixing every point form a finite group: a power of it fixes every point. -/
-theorem isOfFinOrder_of_finite_pointFixingAutSubgroup {X S : Scheme.{u}} (p : X ⟶ S)
+theorem isOfFinOrder_of_finite_pointFixingAutSubgroup {X S : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ S)
     [Finite (pointFixingAutSubgroup p)] (a : Aut (Over.mk p))
     (ha : {x | a.asIso.hom.left x ≠ x}.Finite) : IsOfFinOrder a := by
   obtain ⟨n, hn, hp⟩ :=
@@ -195,7 +197,7 @@ theorem isOfFinOrder_of_finite_pointFixingAutSubgroup {X S : Scheme.{u}} (p : X 
 
 /-- A closed subset of a Noetherian integral scheme of dimension at most one which misses the
 generic point is finite. -/
-private lemma finite_closed_of_genericPoint_not_mem (X : Scheme.{u}) [IsIntegral X]
+private lemma finite_closed_of_genericPoint_not_mem (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [NoetherianSpace X] (hX : topologicalKrullDim X ≤ 1) {s : Set X} (hs : IsClosed s)
     (hη : genericPoint X ∉ s) : s.Finite := by
   classical
@@ -216,7 +218,7 @@ private lemma finite_closed_of_genericPoint_not_mem (X : Scheme.{u}) [IsIntegral
 
 /-- A constructible subset of a Noetherian integral scheme of dimension at most one which
 contains the generic point has finite complement. -/
-private lemma finite_compl_of_isConstructible_of_genericPoint_mem (X : Scheme.{u}) [IsIntegral X]
+private lemma finite_compl_of_isConstructible_of_genericPoint_mem (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsIntegral X]
     [NoetherianSpace X] (hX : topologicalKrullDim X ≤ 1) {s : Set X}
     (hs : Topology.IsConstructible s) (hη : genericPoint X ∈ s) : sᶜ.Finite := by
   have hall : (genericPoint X ∈ s → sᶜ.Finite) ∧ (genericPoint X ∉ s → s.Finite) := by
@@ -239,9 +241,9 @@ private lemma finite_compl_of_isConstructible_of_genericPoint_mem (X : Scheme.{u
 /-- The complement of the image of a dominant morphism of finite presentation into a Noetherian
 integral scheme of dimension at most one is finite: the image is constructible and contains the
 generic point. -/
-private lemma finite_compl_range_of_dominant_curve {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+private lemma finite_compl_range_of_dominant_curve {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     [NoetherianSpace Y] (hY : topologicalKrullDim Y ≤ 1) (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [IsDominant f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation f] [AlgebraicGeometry.QuasiCompact f] [AlgebraicGeometry.IsDominant f] :
     (Set.range f)ᶜ.Finite :=
   finite_compl_of_isConstructible_of_genericPoint_mem Y hY
     (by simpa using f.isConstructible_image Topology.IsConstructible.univ)
@@ -249,16 +251,16 @@ private lemma finite_compl_range_of_dominant_curve {X Y : Scheme.{u}} [IsIntegra
 
 /-- An automorphism fixing every point, intertwined with another one through a dominant partial
 map, fixes the image of that partial map over a dense open subscheme. -/
-private lemma exists_dense_partialMap_fixed_image {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
+private lemma exists_dense_partialMap_fixed_image {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
     (f : X ⟶ X) [IsIso f] (g : Y ⟶ Y) (hpoints : ∀ x, f x = x) (r : X.PartialMap Y)
-    [IsDominant r.hom]
+    [AlgebraicGeometry.IsDominant r.hom]
     (hr : f.toRationalMap.comp r.toRationalMap = r.toRationalMap.comp g.toRationalMap) :
     ∃ (U : X.Opens) (_hU : Dense (U : Set X)) (hle : U ≤ r.domain),
       ∀ x : U, g ((X.homOfLE hle ≫ r.hom) x) = (X.homOfLE hle ≫ r.hom) x := by
   have he : (f.toPartialMap.comp r).equiv (r.compHom g) := by
-    apply Scheme.PartialMap.toRationalMap_eq_iff.mp
-    rw [← Scheme.RationalMap.toRationalMap_comp, Scheme.RationalMap.compHom_toRationalMap]
-    simpa only [Scheme.RationalMap.comp_toRationalMap] using hr
+    apply AlgebraicGeometry.Scheme.PartialMap.toRationalMap_eq_iff.mp
+    rw [← AlgebraicGeometry.Scheme.RationalMap.toRationalMap_comp, AlgebraicGeometry.Scheme.RationalMap.compHom_toRationalMap]
+    simpa only [AlgebraicGeometry.Scheme.RationalMap.comp_toRationalMap] using hr
   obtain ⟨U, hU, h₁, h₂, hh⟩ := he
   refine ⟨U, hU, h₂, fun x ↦ ?_⟩
   have hx := congrArg (fun a : U.toScheme ⟶ Y ↦ a x) hh
@@ -268,52 +270,52 @@ private lemma exists_dense_partialMap_fixed_image {X Y : Scheme.{u}} [IsIntegral
   have hmor : (f.toPartialMap.domain.ι.isoImage (f.toPartialMap.hom ⁻¹ᵁ r.domain)).inv ≫
       (f.toPartialMap.hom ∣_ r.domain) ≫ r.domain.ι =
       (f.toPartialMap.domain.ι ''ᵁ (f.toPartialMap.hom ⁻¹ᵁ r.domain)).ι ≫ f := by
-    rw [morphismRestrict_ι]
-    exact Scheme.Hom.isoImage_inv_ι_assoc _ _ f
+    rw [AlgebraicGeometry.morphismRestrict_ι]
+    exact AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι_assoc _ _ f
   have hpt : ((f.toPartialMap.domain.ι.isoImage (f.toPartialMap.hom ⁻¹ᵁ r.domain)).inv ≫
       f.toPartialMap.hom ∣_ r.domain) ((X.homOfLE h₁) x) = (X.homOfLE h₂) x := by
     apply Subtype.ext
     refine (congrArg (fun m ↦ m ((X.homOfLE h₁) x)) hmor).trans ?_
     change f (((X.homOfLE h₁) x).val) = ((X.homOfLE h₂) x).val
-    rw [Scheme.homOfLE_apply, Scheme.homOfLE_apply]
+    rw [AlgebraicGeometry.Scheme.homOfLE_apply, AlgebraicGeometry.Scheme.homOfLE_apply]
     exact hpoints _
-  rw [Scheme.PartialMap.comp_hom]
+  rw [AlgebraicGeometry.Scheme.PartialMap.comp_hom]
   exact congrArg r.hom hpt
 
 /-- A scheme of finite type over a field is Noetherian. -/
-private lemma isNoetherian_of_finiteType_over (k : Type u) [Field k] (X : Scheme.{u})
-    [X.Over (Spec (.of k))] [LocallyOfFiniteType (X ↘ Spec (.of k))]
-    [QuasiCompact (X ↘ Spec (.of k))] : IsNoetherian X :=
-  have := LocallyOfFiniteType.isLocallyNoetherian (X ↘ Spec (.of k))
-  have := QuasiCompact.compactSpace_of_compactSpace (X ↘ Spec (.of k))
+private lemma isNoetherian_of_finiteType_over (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u})
+    [X.Over (AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))] : AlgebraicGeometry.IsNoetherian X :=
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian (X ↘ AlgebraicGeometry.Spec (.of k))
+  have := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (X ↘ AlgebraicGeometry.Spec (.of k))
   ⟨⟩
 
 /-- **An automorphism of a curve intertwined, through a dominant rational map, with an
 automorphism fixing every point moves only finitely many points.** The two agree on a dense open
 subscheme of the source, whose image misses only finitely many points of the target. -/
-theorem finite_moved_points_of_rational_intertwining (k : Type u) [Field k] {X Y : Scheme.{u}}
-    [IsIntegral X] [IsIntegral Y] [X.Over (Spec (.of k))] [Y.Over (Spec (.of k))]
-    [LocallyOfFiniteType (X ↘ Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))]
-    [LocallyOfFiniteType (Y ↘ Spec (.of k))] [QuasiCompact (Y ↘ Spec (.of k))]
+theorem finite_moved_points_of_rational_intertwining (k : Type u) [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y] [X.Over (AlgebraicGeometry.Spec (.of k))] [Y.Over (AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.LocallyOfFiniteType (X ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.QuasiCompact (X ↘ AlgebraicGeometry.Spec (.of k))]
+    [AlgebraicGeometry.LocallyOfFiniteType (Y ↘ AlgebraicGeometry.Spec (.of k))] [AlgebraicGeometry.QuasiCompact (Y ↘ AlgebraicGeometry.Spec (.of k))]
     (hY : topologicalKrullDim Y ≤ 1) (f : X ⟶ X) [IsIso f] (g : Y ⟶ Y) (hpoints : ∀ x, f x = x)
-    (r : X ⤏ Y) [r.IsDominant] [r.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))]
+    (r : X ⤏ Y) [r.IsDominant] [r.IsOver (X ↘ AlgebraicGeometry.Spec (.of k)) (Y ↘ AlgebraicGeometry.Spec (.of k))]
     (hr : f.toRationalMap.comp r = r.comp g.toRationalMap) : {y | g y ≠ y}.Finite := by
   have := isNoetherian_of_finiteType_over k X
   have := isNoetherian_of_finiteType_over k Y
-  obtain ⟨r, hrOver, rfl⟩ := r.exists_partialMap_over (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))
-  have : r.IsOver (X ↘ Spec (.of k)) (Y ↘ Spec (.of k)) := hrOver
-  have : IsDominant r.hom := r.isDominant_toRationalMap_iff.mp inferInstance
+  obtain ⟨r, hrOver, rfl⟩ := r.exists_partialMap_over (X ↘ AlgebraicGeometry.Spec (.of k)) (Y ↘ AlgebraicGeometry.Spec (.of k))
+  have : r.IsOver (X ↘ AlgebraicGeometry.Spec (.of k)) (Y ↘ AlgebraicGeometry.Spec (.of k)) := hrOver
+  have : AlgebraicGeometry.IsDominant r.hom := r.isDominant_toRationalMap_iff.mp inferInstance
   obtain ⟨U, hU, hle, hfix⟩ := exists_dense_partialMap_fixed_image f g hpoints r hr
   have : Nonempty U := hU.nonempty.to_subtype
   have : NoetherianSpace U.toScheme := inferInstanceAs (NoetherianSpace ↥(U : Set X))
   let l : U.toScheme ⟶ Y := (r.restrict U hU hle).hom
-  have hl : l ≫ Y ↘ Spec (.of k) = U.ι ≫ X ↘ Spec (.of k) :=
-    (r.restrict U hU hle).over (X ↘ Spec (.of k)) (Y ↘ Spec (.of k))
-  have : IsDominant l := inferInstanceAs (IsDominant (r.restrict U hU hle).hom)
-  have : LocallyOfFiniteType (l ≫ Y ↘ Spec (.of k)) := by
+  have hl : l ≫ Y ↘ AlgebraicGeometry.Spec (.of k) = U.ι ≫ X ↘ AlgebraicGeometry.Spec (.of k) :=
+    (r.restrict U hU hle).over (X ↘ AlgebraicGeometry.Spec (.of k)) (Y ↘ AlgebraicGeometry.Spec (.of k))
+  have : AlgebraicGeometry.IsDominant l := inferInstanceAs (AlgebraicGeometry.IsDominant (r.restrict U hU hle).hom)
+  have : AlgebraicGeometry.LocallyOfFiniteType (l ≫ Y ↘ AlgebraicGeometry.Spec (.of k)) := by
     rw [hl]
     infer_instance
-  have : LocallyOfFiniteType l := locallyOfFiniteType_of_comp l (Y ↘ Spec (.of k))
+  have : AlgebraicGeometry.LocallyOfFiniteType l := AlgebraicGeometry.locallyOfFiniteType_of_comp l (Y ↘ AlgebraicGeometry.Spec (.of k))
   apply (finite_compl_range_of_dominant_curve hY l).subset
   rintro y hy ⟨x, rfl⟩
   exact hy (hfix x)
@@ -333,14 +335,14 @@ theorem isOfFinOrder_curveAut_of_fixes_points [Finite k] (C : Curve k)
   let E := normalProjectiveCurveEquivalenceCurve k
   let P : NormalProjectiveCurve k := E.inverse.obj C
   let b : Aut P := E.inverse.mapAut C (curveAutOfOverAut C a)
-  let F : NormalProjectiveCurve k ⥤ Over (Spec (.of k)) :=
+  let F : NormalProjectiveCurve k ⥤ Over (AlgebraicGeometry.Spec (.of k)) :=
     ObjectProperty.ι _ ⋙ wideSubcategoryInclusion _
   let d : Aut (F.obj P) := F.mapAut P b
   let D : Curve k := (normalProjectiveCurveToCurve k).obj P
   obtain ⟨hPcurve, hPproj, hPnormal⟩ := P.property
   have : IsCurve k D.obj.structureMap := hPcurve
   have : IsNormal D.obj.toScheme := hPnormal
-  have : IsProper D.obj.structureMap := isProper_of_isProjectiveMorphism _ hPproj
+  have : AlgebraicGeometry.IsProper D.obj.structureMap := isProper_of_isProjectiveMorphism _ hPproj
   have : IsCurve k C.obj.structureMap := C.property
   have : IsIso a.asIso.hom := ⟨a.asIso.inv, a.asIso.hom_inv_id, a.asIso.inv_hom_id⟩
   have : IsIso a.asIso.hom.left := (Over.forget _).map_isIso a.asIso.hom
@@ -350,14 +352,14 @@ theorem isOfFinOrder_curveAut_of_fixes_points [Finite k] (C : Curve k)
   let i : D ≅ C := E.counitIso.app C
   have hnat := E.counitIso.inv.naturality (curveAutOfOverAut C a).asIso.hom
   have hmoved : {y | d.asIso.hom.left y ≠ y}.Finite := by
-    have (E : Curve k) : LocallyOfFiniteType (E.obj.toScheme ↘ Spec (.of k)) ∧
-        QuasiCompact (E.obj.toScheme ↘ Spec (.of k)) :=
-      ⟨inferInstanceAs (LocallyOfFiniteType E.obj.structureMap),
-        inferInstanceAs (QuasiCompact E.obj.structureMap)⟩
+    have (E : Curve k) : AlgebraicGeometry.LocallyOfFiniteType (E.obj.toScheme ↘ AlgebraicGeometry.Spec (.of k)) ∧
+        AlgebraicGeometry.QuasiCompact (E.obj.toScheme ↘ AlgebraicGeometry.Spec (.of k)) :=
+      ⟨inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType E.obj.structureMap),
+        inferInstanceAs (AlgebraicGeometry.QuasiCompact E.obj.structureMap)⟩
     obtain ⟨_, _⟩ := this C
     obtain ⟨_, _⟩ := this D
-    have : i.inv.hom.toRationalMap.IsOver (C.obj.toScheme ↘ Spec (.of k))
-        (D.obj.toScheme ↘ Spec (.of k)) := i.inv.hom.isOver
+    have : i.inv.hom.toRationalMap.IsOver (C.obj.toScheme ↘ AlgebraicGeometry.Spec (.of k))
+        (D.obj.toScheme ↘ AlgebraicGeometry.Spec (.of k)) := i.inv.hom.isOver
     exact finite_moved_points_of_rational_intertwining k
       (X := C.obj.toScheme) (Y := D.obj.toScheme) hdimD
       a.asIso.hom.left d.asIso.hom.left ha i.inv.hom.toRationalMap
@@ -373,8 +375,8 @@ theorem isOfFinOrder_curveAut_of_fixes_points [Finite k] (C : Curve k)
 /-- **An automorphism of a curve over a finite field fixing every point has an iterate equal to
 the identity**, in the shape the disjunctive hypothesis of
 `AlgebraicGeometry.eq_id_of_eq_on_points` asks for. -/
-theorem exists_iterate_comp_eq_id_of_fixes_points [Finite k] {X : Scheme.{u}}
-    (p : X ⟶ Spec (.of k)) [IsCurve k p] (f : X ⟶ X) [IsIso f] (hf : f ≫ p = p)
+theorem exists_iterate_comp_eq_id_of_fixes_points [Finite k] {X : AlgebraicGeometry.Scheme.{u}}
+    (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k p] (f : X ⟶ X) [IsIso f] (hf : f ≫ p = p)
     (hpoints : ∀ x, f x = x) :
     ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X := by
   let C : Curve k := ⟨{ toScheme := X, structureMap := p }, ‹IsCurve k p›⟩
@@ -408,7 +410,7 @@ hypothesis there.
 This is not the whole of clause (2), which is about a reduced scheme of finite type all of whose
 irreducible components have positive dimension; the reduction of that statement to curves is not
 proved here. -/
-theorem eq_id_of_eq_on_points_of_isCurve {X : Scheme.{u}} (p : X ⟶ Spec (.of k)) [IsCurve k p]
+theorem eq_id_of_eq_on_points_of_isCurve {X : AlgebraicGeometry.Scheme.{u}} (p : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k p]
     (f : X ⟶ X) [IsIso f] (hf : f ≫ p = p) (hpoints : ∀ x, f x = x) : f = 𝟙 X := by
   have hdim : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (k := k) (f := p)
   have hk : Infinite k ∨ ∃ n, 0 < n ∧ (fun g : X ⟶ X ↦ g ≫ f)^[n] (𝟙 X) = 𝟙 X := by
@@ -420,3 +422,4 @@ theorem eq_id_of_eq_on_points_of_isCurve {X : Scheme.{u}} (p : X ⟶ Spec (.of k
 end AlgebraicGeometry
 
 end
+end Stacks

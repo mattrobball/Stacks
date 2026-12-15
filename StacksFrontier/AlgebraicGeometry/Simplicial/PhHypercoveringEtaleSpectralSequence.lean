@@ -68,16 +68,18 @@ the same big fppf site of schemes (`h : P.fppfSite = E.fppfSite`), as in Stacks 
 * [Stacks Project, Tag 09WJ](https://stacks.math.columbia.edu/tag/09WJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite Stacks.CategoryTheory.Hypercovering
 open scoped Simplicial
 
 universe u
 
 namespace AlgebraicGeometry.BigPHSpaceSite
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (P : BigPHSpaceSite S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (P : BigPHSpaceSite S)
 
 /-! ### The two presentations of the big ph topology -/
 
@@ -129,10 +131,10 @@ def phCohomologyIsoEtaleCohomology (Y : P.Spaces)
     (etaleSpace P E h Y)).hasTerminal
   haveI : (Sheaf.Γ (etaleTopology P E h Y) AddCommGrpCat.{u + 1}).Additive :=
     Functor.additive_of_preserves_binary_products _
-  (Functor.rightDerivedIsoOfNatIso
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Sheaf.ΓNatIsoSheafSections _ _ (Over.mkIdTerminal (X := Y))) q).app _ ≪≫
     (etaleCohomologyIsoOfTorsion P E h Y G hG q).symm ≪≫
-    (Functor.rightDerivedIsoOfNatIso
+    (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Sheaf.ΓNatIsoSheafSections (etaleTopology P E h Y) AddCommGrpCat.{u + 1}
       (Space.SpacesEtale.final_isTerminal E.fppfSite S E.fppf_mem
         (etaleSpace P E h Y))) q).symm.app G ≪≫
@@ -225,10 +227,10 @@ torsion abelian sheaf `𝓕` on `X_étale`. The ph spectral sequence abuts to `H
 by ph descent along the hypercovering, and this is `H^n_étale(X, 𝓕)` by Stacks 0DGV; both
 vanish in the negative degrees. -/
 theorem phHypercoveringEtaleSpectralSequence_abutsTo
-    (hA : MorphismProperty.IsHypercovering P.IsPHCoveringMorphism A)
+    (hA : CategoryTheory.MorphismProperty.IsHypercovering P.IsPHCoveringMorphism A)
     (F : Sheaf (etaleTopology P E h A.right) AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty _ F) :
-    SpectralSequence.AbutsTo ((phHypercoveringEtaleSpectralSequence P E h A).obj F)
+    CategoryTheory.SpectralSequence.AbutsTo ((phHypercoveringEtaleSpectralSequence P E h A).obj F)
       (etaleCohomologyZ P E h A.right F) := by
   let G := (etaleToPhTopologyOver P E h A.right).obj F
   refine (P.phHypercoveringSpectralSequence_abutsTo hA G).of_iso fun n => ?_
@@ -263,7 +265,7 @@ structure PhHypercoveringEtaleSpectralSequence
           (etaleMap P E h (CategoryTheory.SimplicialOver.augmentationApp A.left A.hom
             (op ⦋p⦌))))).obj F)
   /-- The convergence: the spectral sequence abuts to `H^{p+q}_étale(X, 𝓕)`. -/
-  abutsTo : SpectralSequence.AbutsTo sequence (etaleCohomologyZ P E h A.right F)
+  abutsTo : CategoryTheory.SpectralSequence.AbutsTo sequence (etaleCohomologyZ P E h A.right F)
 
 variable {A} in
 /-- Let `S` be a scheme, `X` an algebraic space over `S`, `U` a simplicial algebraic space over
@@ -294,7 +296,7 @@ cohomological descent for `ℚ` along `U`, which yields the Mayer–Vietoris seq
 scheme `X`. -/
 @[stacks 0DHP]
 def phHypercoveringEtaleSpectralSequenceOfTorsion
-    (hA : MorphismProperty.IsHypercovering P.IsPHCoveringMorphism A)
+    (hA : CategoryTheory.MorphismProperty.IsHypercovering P.IsPHCoveringMorphism A)
     (F : Sheaf (etaleTopology P E h A.right) AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty _ F) :
     PhHypercoveringEtaleSpectralSequence P E h A F where
@@ -305,3 +307,4 @@ def phHypercoveringEtaleSpectralSequenceOfTorsion
 end AlgebraicGeometry.BigPHSpaceSite
 
 end
+end Stacks

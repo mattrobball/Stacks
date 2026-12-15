@@ -48,15 +48,17 @@ assembled from the pieces the library's equivalence uses.
 * [Stacks Project, Tag 0ANW](https://stacks.math.columbia.edu/tag/0ANW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section FormalSpectrum
 
@@ -85,27 +87,27 @@ theorem isFiniteType_formalSpectrumMap_of_finiteTypeModuloEveryWeakIdeal
   have _ : FunctorToTypes.Small.{u} (formalSpectrum E).obj :=
     CartesianColimit.small_of_setTheoreticCondition B S hS _ hE.1
   have _ : MorphismProperty.RespectsIso
-      (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   have _ : MorphismProperty.RespectsIso
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u}) :=
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u}) :=
     MorphismProperty.RespectsIso.inf _ _
   have _ : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)) :=
     MorphismProperty.RespectsIso.inverseImage _ _
-  have hzlA : IsZariskiLocalAtTarget (@IsAffineHom.{u} : MorphismProperty Scheme.{u}) :=
-    @HasAffineProperty.instIsZariskiLocalAtTarget _ _ instHasAffinePropertyIsAffineHomIsAffine
-  have hzlT : IsZariskiLocalAtTarget (@LocallyOfFiniteType.{u} : MorphismProperty Scheme.{u}) :=
-    HasRingHomProperty.instIsZariskiLocalAtTarget _
+  have hzlA : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    @AlgebraicGeometry.HasAffineProperty.instIsZariskiLocalAtTarget _ _ AlgebraicGeometry.instHasAffinePropertyIsAffineHomIsAffine
+  have hzlT : AlgebraicGeometry.IsZariskiLocalAtTarget (@AlgebraicGeometry.LocallyOfFiniteType.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtTarget _
   -- The affine charts glue, being affine and of finite type over an affine open.
   have hrel : (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)).relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (formalSpectrumMap hA f) := by
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) (formalSpectrumMap hA f) := by
     refine CartesianColimit.relative_of_affineBaseChanges B S hS _
       (MorphismProperty.IsLocalAtTarget.inf _ _) _ (κ := 0)
       (lt_of_lt_of_le Cardinal.aleph0_pos B.aleph0_lt_cutoff.le) fun U hU ξ => ?_
@@ -113,16 +115,16 @@ theorem isFiniteType_formalSpectrumMap_of_finiteTypeModuloEveryWeakIdeal
       exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine B S hS hA hC D E f
         hmod U hU ξ
     refine ⟨V, p, q, hq, ⟨hqa, hqt⟩, ?_⟩
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
-    have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := hqa
-    have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
-      isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q)
-    have _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := hqt
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+    have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map q) := hqa
+    have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V) :=
+      AlgebraicGeometry.isAffine_of_isAffineHom ((BigFppfOver.toScheme B S hS).map q)
+    have _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map q) := hqt
     exact (Scheme.size_le_of_locallyOfFiniteType
       ((BigFppfOver.toScheme B S hS).map q)).trans (le_max_right _ _)
   have hrel' := relative_ulift_of_relative_sheaf B S hS
     (MorphismProperty.inverseImage
-      ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})
+      ((@AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ⊓ @AlgebraicGeometry.LocallyOfFiniteType.{u})
       (BigFppfOver.toScheme B S hS)) (formalSpectrumMap hA f) hrel
   refine ⟨isRepresentableByAlgebraicSpacesULift_of_relativelyRepresentable B S hS hrel'.rep,
     fun U ξ => ?_⟩
@@ -137,10 +139,10 @@ theorem isFiniteType_formalSpectrumMap_of_finiteTypeModuloEveryWeakIdeal
         (L.map (hrel'.rep.snd ξ)) :=
       Space.isLocallyOfFiniteTypeULift_uliftYoneda_map B S hS (hrel'.rep.snd ξ) hqt
     have h2 := Space.holdsOnEveryEtaleChartULift_precomp B S hS
-      (@LocallyOfFiniteType.{u}) (hrel'.rep.isPullback ξ).flip.isoPullback.inv
+      (@AlgebraicGeometry.LocallyOfFiniteType.{u}) (hrel'.rep.isPullback ξ).flip.isoPullback.inv
       (L.map (hrel'.rep.snd ξ)) hlft
     rwa [hinv] at h2
-  · have _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map (hrel'.rep.snd ξ)) := hqa
+  · have _ : AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (hrel'.rep.snd ξ)) := hqa
     have hqc : Space.IsQuasiCompactULift.{u + 1} B S hS (L.map (hrel'.rep.snd ξ)) :=
       Space.isQuasiCompactULift_uliftYoneda_map B S hS (hrel'.rep.snd ξ) inferInstance
     have h2 : Space.IsQuasiCompactULift.{u + 1} B S hS
@@ -283,3 +285,4 @@ theorem isLocallyOfFiniteType_of_hasPropertyOnEveryAffineEtaleDiagram_tautTopolo
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

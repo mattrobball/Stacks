@@ -34,9 +34,10 @@ coordinate ring.
 * [Stacks Project, Tag 0EKK](https://stacks.math.columbia.edu/tag/0EKK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory
+open _root_.AlgebraicGeometry _root_.CategoryTheory
 open MonoidalCategory MonObj
 open scoped DirectSum
 
@@ -462,3 +463,4 @@ noncomputable def gradingOfGmAction (X : Scheme.{u}) [IsAffine X]
 end AlgebraicGeometry
 
 end
+end Stacks

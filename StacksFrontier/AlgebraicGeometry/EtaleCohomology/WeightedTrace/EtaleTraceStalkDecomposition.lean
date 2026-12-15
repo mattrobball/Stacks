@@ -61,14 +61,16 @@ they differ only in the proof field, so no transport is needed.
 * [Stacks Project, Tag 0GL4](https://stacks.math.columbia.edu/tag/0GL4)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped DirectSum
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.DirectSum
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inclusion of a summand of a direct sum does not depend on the decidability instance
 chosen for the index type. -/
@@ -78,7 +80,7 @@ private theorem directSum_of_congr {ι : Type*} (β : ι → Type*) [∀ i, AddC
   cases Subsingleton.elim inst₁ inst₂
   rfl
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (U : SmallEtale B X hX)
   (s : GeometricPoint X)
 
 /-- The unit of the extension-by-zero adjunction of Stacks 03S3, on sections over an étale
@@ -230,3 +232,4 @@ end Summand
 end AlgebraicGeometry
 
 end
+end Stacks

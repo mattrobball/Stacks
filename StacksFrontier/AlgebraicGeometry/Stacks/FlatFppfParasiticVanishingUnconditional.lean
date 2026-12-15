@@ -44,16 +44,18 @@ written out on abelian sheaves, at the `flatObject` predicate of **Stacks 0787**
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack.FlatFppf
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] isContinuous_inclusion' isCocontinuous_inclusion'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 
 /-- **Stacks 0H13.** Let `𝒳` be an algebraic stack and let `K` be an object of `D(𝒳_{fppf})`
@@ -78,3 +80,4 @@ theorem isZero_derivedSectionsFppf_of_parasitic_cohomology
     ((derivedSectionsRestrictionIsoOfFlatObject B S hS 𝒳 ⟨x, hx⟩).app K).symm
 
 end AlgebraicGeometry.Stack.FlatFppf
+end Stacks

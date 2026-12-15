@@ -62,15 +62,17 @@ Remarks 0DP6 and 0DPG about `Quot^P_{F/X/B}` and `Hilb^P_{X/B}`: by base change.
 * [Stacks Project, Tag 08KB](https://stacks.math.columbia.edu/tag/08KB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### The object of `Coh_{X/B}` of a section of the Quot presheaf -/
 
@@ -328,7 +330,7 @@ theorem relative_closedImmersion_flat_quotCondition_ι
     (hcut : CoherentSituation.IsCutOutOnTestSchemes D.toCoherentSituation Q
       fun _ Z => IsClosed Z ∧ StableUnderGeneralization Z) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (D.quotCondition Q hQ).ι :=
   relative_closedImmersion_flat_ι _ (D.isCutOutByPoints_quotCondition hQ hcut)
 
@@ -342,7 +344,7 @@ theorem relative_openImmersion_closedImmersion_quotCondition_ι
       fun _ Z => IsClopen Z) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1} (D.quotCondition Q hQ).ι :=
   relative_openImmersion_closedImmersion_ι _ (D.isCutOutByPoints_quotCondition hQ hcut)
 
@@ -385,7 +387,7 @@ theorem relative_closedImmersion_flat_hilbertCondition_ι
       (structureSheafQuotSituation f hf).toCoherentSituation Q
       fun _ Z => IsClosed Z ∧ StableUnderGeneralization Z) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (hilbertCondition f hf Q hQ).ι :=
   relative_closedImmersion_flat_ι _
@@ -399,7 +401,7 @@ theorem relative_openImmersion_closedImmersion_hilbertCondition_ι
       (structureSheafQuotSituation f hf).toCoherentSituation Q fun _ Z => IsClopen Z) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (hilbertCondition f hf Q hQ).ι :=
   relative_openImmersion_closedImmersion_ι _
@@ -423,3 +425,4 @@ end Hilbert
 end AlgebraicGeometry.Space
 
 end
+end Stacks

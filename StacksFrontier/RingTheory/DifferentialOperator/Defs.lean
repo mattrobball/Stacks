@@ -38,6 +38,7 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
 public import StacksCore.Tactic.StacksAttribute
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -91,6 +92,7 @@ order at most `k` form an `S`-submodule `Diffᵏ_{S/R}(M, N)` of `M →ₗ[R] N`
 @[expose] public section
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [AddCommGroup N]
   [Module R N]
@@ -108,7 +110,7 @@ paragraph following the definition is a separate statement. See the module docst
   sga "3 VIIA 1.4" "affine case",
   sga "6 II AppII.1.2.2" "Diff^n, affine case", sga "3 VIIA 1.1.1" "partial"]
 public def IsDifferentialOperatorOfOrderLE (S : Type*) [Semiring S] [Algebra R S] [Module S M]
-    [IsScalarTower R S M] [Module S N] [IsScalarTower R S N] : ℕ → (M →ₗ[R] N) → Prop
+    [IsScalarTower R S M] [Module S N] [IsScalarTower R S N] : ℕ → (operatorMap : (M →ₗ[R] N)) → Prop
   | 0, D => ∀ (g : S) (m : M), D (g • m) = g • D m
   | k + 1, D => ∀ g : S, IsDifferentialOperatorOfOrderLE S k
       (D ∘ₗ Algebra.lsmul R R M g - Algebra.lsmul R R N g ∘ₗ D)
@@ -181,22 +183,22 @@ public lemma commSMul_comm [SMulCommClass S S M] [SMulCommClass S S N] (D : M �
 
 /-- Order at most `0` is `S`-linearity, by definitional unfolding. -/
 public lemma isDifferentialOperatorOfOrderLE_zero_iff {D : M →ₗ[R] N} :
-    D.IsDifferentialOperatorOfOrderLE S 0 ↔ ∀ (g : S) (m : M), D (g • m) = g • D m := Iff.rfl
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 0) ↔ ∀ (g : S) (m : M), D (g • m) = g • D m := Iff.rfl
 
 /-- Order at most `0` says that every commutator with a scalar vanishes. -/
 @[ega "IV 16.8.8" "special case", sga "3 VIIA 1.1.1" "partial"]
 public lemma isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero {D : M →ₗ[R] N} :
-    D.IsDifferentialOperatorOfOrderLE S 0 ↔ ∀ g : S, commSMul D g = 0 :=
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S 0) ↔ ∀ g : S, commSMul D g = 0 :=
   forall_congr' fun _ => by simp [LinearMap.ext_iff, commSMul_apply, sub_eq_zero]
 
 /-- Order at most `k + 1` says that every commutator with a scalar has order at most `k`. -/
 public lemma isDifferentialOperatorOfOrderLE_succ_iff {k : ℕ} {D : M →ₗ[R] N} :
-    D.IsDifferentialOperatorOfOrderLE S (k + 1) ↔
-      ∀ g : S, (commSMul D g).IsDifferentialOperatorOfOrderLE S k := Iff.rfl
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S (k + 1)) ↔
+      ∀ g : S, (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (commSMul D g)) S k) := Iff.rfl
 
 /-- The zero operator has order at most `k` for every `k`. -/
 public lemma zero_isDifferentialOperatorOfOrderLE (k : ℕ) :
-    (0 : M →ₗ[R] N).IsDifferentialOperatorOfOrderLE S k := by
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (0 : M →ₗ[R] N)) S k) := by
   induction k with
   | zero => exact isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mpr commSMul_zero_left
   | succ k ih =>
@@ -205,8 +207,8 @@ public lemma zero_isDifferentialOperatorOfOrderLE (k : ℕ) :
 
 /-- A sum of two operators of order at most `k` has order at most `k`. -/
 public lemma isDifferentialOperatorOfOrderLE_add {k : ℕ} {D E : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (hE : E.IsDifferentialOperatorOfOrderLE S k) :
-    (D + E).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D + E)) S k) := by
   induction k generalizing D E with
   | zero =>
     refine isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mpr fun g => ?_
@@ -220,8 +222,8 @@ public lemma isDifferentialOperatorOfOrderLE_add {k : ℕ} {D E : M →ₗ[R] N}
 
 /-- A difference of two operators of order at most `k` has order at most `k`. -/
 public lemma isDifferentialOperatorOfOrderLE_sub {k : ℕ} {D E : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (hE : E.IsDifferentialOperatorOfOrderLE S k) :
-    (D - E).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (hE : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (D - E)) S k) := by
   induction k generalizing D E with
   | zero =>
     refine isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mpr fun g => ?_
@@ -235,14 +237,14 @@ public lemma isDifferentialOperatorOfOrderLE_sub {k : ℕ} {D E : M →ₗ[R] N}
 
 /-- The negative of an operator of order at most `k` has order at most `k`. -/
 public lemma isDifferentialOperatorOfOrderLE_neg {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) :
-    (-D).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (-D)) S k) := by
   simpa using isDifferentialOperatorOfOrderLE_sub (zero_isDifferentialOperatorOfOrderLE k) hD
 
 /-- An operator of order at most `k` has order at most `k + 1`. -/
 public lemma isDifferentialOperatorOfOrderLE_succ {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) :
-    D.IsDifferentialOperatorOfOrderLE S (k + 1) := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S (k + 1)) := by
   induction k generalizing D with
   | zero =>
     refine isDifferentialOperatorOfOrderLE_succ_iff.mpr fun g => ?_
@@ -254,8 +256,8 @@ public lemma isDifferentialOperatorOfOrderLE_succ {k : ℕ} {D : M →ₗ[R] N}
 
 /-- The commutator of an operator of order at most `k` has order at most `k`. -/
 public lemma isDifferentialOperatorOfOrderLE_commSMul {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) (g : S) :
-    (commSMul D g).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) (g : S) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (commSMul D g)) S k) := by
   cases k with
   | zero =>
     rw [isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mp hD g]
@@ -272,13 +274,13 @@ public lemma commSMul_comp (L : N →ₗ[S] N₂) (D : M →ₗ[R] N) (g : S) :
 
 /-- Postcomposition with an `S`-linear map preserves the order of a differential operator. -/
 public lemma isDifferentialOperatorOfOrderLE_postcomp (L : N →ₗ[S] N₂) {k : ℕ} {D : M →ₗ[R] N}
-    (hD : D.IsDifferentialOperatorOfOrderLE S k) :
-    (L.restrictScalars R ∘ₗ D).IsDifferentialOperatorOfOrderLE S k := by
+    (hD : (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k)) :
+    (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := (L.restrictScalars R ∘ₗ D)) S k) := by
   induction k generalizing D with
   | zero =>
     refine isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mpr fun g => ?_
     rw [commSMul_comp, isDifferentialOperatorOfOrderLE_zero_iff_commSMul_eq_zero.mp hD g,
-      comp_zero]
+      LinearMap.comp_zero]
   | succ k ih =>
     refine isDifferentialOperatorOfOrderLE_succ_iff.mpr fun g => ?_
     rw [commSMul_comp]
@@ -368,6 +370,7 @@ already for `R = ℤ` and `M = S = ℤ[X]`, since `d/dX` has order at most `1` a
 universe u v w x
 
 namespace LinearMap
+open scoped _root_.LinearMap
 
 variable {R : Type u} {M : Type w} {P : Type x} [CommSemiring R] [AddCommMonoid M] [Module R M]
   [AddCommGroup P] [Module R P]
@@ -387,9 +390,9 @@ applies to every construction. Existence of such a pair is Lemma 09CK. See the m
 public def IsUniversalDifferentialOperatorOfOrderLE (S : Type v) [Semiring S] [Algebra R S]
     [Module S M] [IsScalarTower R S M] [Module S P] [IsScalarTower R S P] (k : ℕ)
     (D : M →ₗ[R] P) : Prop :=
-  D.IsDifferentialOperatorOfOrderLE S k ∧
+  (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := D) S k) ∧
     ∀ ⦃N : Type (max v w x)⦄ [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
-      (E : M →ₗ[R] N), E.IsDifferentialOperatorOfOrderLE S k →
+      (E : M →ₗ[R] N), (LinearMap.IsDifferentialOperatorOfOrderLE (operatorMap := E) S k) →
         ∃! α : P →ₗ[S] N, ∀ m : M, α (D m) = E m
 
 end LinearMap
@@ -812,3 +815,4 @@ theorem isDiffOpLE_succ_of_comm_isDiffOpLE_on_generators
       (diffOp_map (fun c E => c • E) isBLinear_smul isALinear_smul diffOpComm_smul k x _ ihy)
 
 end
+end Stacks

@@ -108,7 +108,7 @@ public theorem not_one_le_depth_stalkModuleFunctor_of_mem_associatedPoints {X : 
     (hx : x ∈ Stacks.Divisors.associatedPoints F.obj) :
     ¬ 1 ≤ Module.depth (X.presheaf.stalk x) (IsLocalRing.maximalIdeal (X.presheaf.stalk x))
       ((stalkModuleFunctor x).obj F.obj) := by
-  have : F.obj.IsCoherent := F.property
+  have : (Root.SheafOfModules.IsCoherent F.obj) := F.property
   intro hone
   exact Stacks.Divisors.notMem_associatedPoints_of_one_le_depth F.obj x
     (hone.trans_eq (depth_stalkModuleFunctor_eq_depth_stalkModule F.obj x)) hx

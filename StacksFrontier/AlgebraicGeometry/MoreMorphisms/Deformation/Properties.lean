@@ -51,7 +51,7 @@ private theorem discreteFibers_iff_of_homeomorph
     [TopologicalSpace S] [TopologicalSpace S']
     (f : X → S) (f' : X' → S') (eX : X ≃ₜ X') (eS : S ≃ₜ S')
     (hcomm : ∀ x, eS (f x) = f' (eX x)) :
-    (∀ y, IsDiscrete (f ⁻¹' {y})) ↔ ∀ y', IsDiscrete (f' ⁻¹' {y'}) := by
+    (∀ y, _root_.IsDiscrete (f ⁻¹' {y})) ↔ ∀ y', _root_.IsDiscrete (f' ⁻¹' {y'}) := by
   constructor
   · intro h y'
     convert (h (eS.symm y')).preimage eX.symm.continuous.continuousOn eX.symm.injective using 1

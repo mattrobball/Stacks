@@ -85,15 +85,17 @@ asserts any clause of **Stacks 073K**, whose part (2) is carried by
 * [Stacks Project, Tag 08H0](https://stacks.math.columbia.edu/tag/08H0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Bijectivity on the sections over a terminal affine chart propagates to every affine
 chart**, for a morphism of quasi-coherent `𝒪_Y`-modules.
@@ -103,8 +105,8 @@ ends affine, so the base change comparison of **Descent, Proposition 03DX (2)** 
 both modules, and `AlgebraicGeometry.Space.app_sectionsBaseChange` identifies the component over
 `V` with the base change of the component over `V₀` through them. -/
 theorem bijective_val_app_of_bijective_val_app_isTerminal (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) {V₀ : SmallEtale B S hS Y.obj}
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) {V₀ : SmallEtale B S hS Y.obj}
     (hV₀ : IsTerminal V₀) (hV₀aff : IsAffineChart B S hS Y.obj V₀)
     (V : SmallEtale B S hS Y.obj) (hV : IsAffineChart B S hS Y.obj V)
     (h : Function.Bijective (φ.val.app (op V₀)).hom) :
@@ -141,8 +143,8 @@ development presents one.
 It is **not** an equivalence of categories and cannot be made into one at this seating; see the
 implementation notes. -/
 theorem isIso_of_bijective_val_app_isTerminal (Y : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N) {V₀ : SmallEtale B S hS Y.obj}
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N) {V₀ : SmallEtale B S hS Y.obj}
     (hV₀ : IsTerminal V₀) (hV₀aff : IsAffineChart B S hS Y.obj V₀)
     (h : Function.Bijective (φ.val.app (op V₀)).hom) :
     IsIso φ :=
@@ -158,14 +160,15 @@ ones under which this development states an affine base:  `[IsIso V₀.obj.hom]`
 `[IsAffine (chartScheme V₀)]`, exactly the pair carried by
 `AlgebraicGeometry.Space.BaseChangeDiagram.isIso_affineCohomologyBaseChangeMap`. -/
 theorem isIso_of_bijective_val_app_isIso_chart (Y : AlgebraicSpaces B S hS)
-    (V₀ : SmallEtale B S hS Y.obj) [IsIso V₀.obj.hom] [IsAffine (chartScheme V₀)]
-    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : M.IsQuasicoherentOnSite)
-    (hN : N.IsQuasicoherentOnSite) (φ : M ⟶ N)
+    (V₀ : SmallEtale B S hS Y.obj) [IsIso V₀.obj.hom] [AlgebraicGeometry.IsAffine (chartScheme V₀)]
+    {M N : Modules.{u, u} B S hS Y.obj Y.property} (hM : (SheafOfModules.IsQuasicoherentOnSite M))
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (φ : M ⟶ N)
     (h : Function.Bijective (φ.val.app (op V₀)).hom) :
     IsIso φ :=
   isIso_of_bijective_val_app_isTerminal B S hS Y hM hN φ
-    (isTerminal_of_isIso_chart B S hS Y V₀) ‹IsAffine (chartScheme V₀)› h
+    (isTerminal_of_isIso_chart B S hS Y V₀) ‹AlgebraicGeometry.IsAffine (chartScheme V₀)› h
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

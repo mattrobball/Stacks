@@ -29,15 +29,17 @@ hypothesis beyond local quasi-finiteness is needed.
 * [Stacks Project, Tag 0ED0](https://stacks.math.columbia.edu/tag/0ED0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0ED0.** The dimension of the source of a locally quasi-finite morphism of
 algebraic spaces over `S` is at most the dimension of its target. -/
@@ -54,3 +56,4 @@ theorem dimension_le_of_isLocallyQuasiFinite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

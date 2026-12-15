@@ -63,6 +63,7 @@ with `√I = m`, and let `M` be a finite `R`-module. The function
 Hilbert–Samuel function, numerical polynomial, degree, Noetherian local ring, length
 -/
 
+namespace Stacks
 @[expose] public section
 
 @[expose] public section
@@ -92,7 +93,7 @@ polynomial of degree `-∞` forces `M = m ^ n M` for `n ≫ 0`, hence `M = 0` by
 module docstring.", ega "0 16.2.3" "special case"]
 public noncomputable abbrev Module.hilbertSamuelDegree (R : Type*) [CommRing R] [IsLocalRing R]
     (M : Type*) [AddCommGroup M] [Module R M] : WithBot ℕ :=
-  (maximalIdeal R).hilbertSamuelDegree M
+  (Stacks.Ideal.hilbertSamuelDegree (maximalIdeal R) M)
 
 end
 
@@ -170,3 +171,4 @@ theorem isIdealOfDefinition_iff {R : Type*} [CommRing R] [IsLocalRing R] [IsNoet
   Iff.rfl
 
 end
+end Stacks

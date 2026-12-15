@@ -30,9 +30,10 @@ by the cohomological dimension of a curve.
 * [Stacks Project, Tag 03TV](https://stacks.math.columbia.edu/tag/03TV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Abelian HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Abelian _root_.HomologicalComplex
 
 universe w v u
 
@@ -162,3 +163,4 @@ lemma exists_injective_homology_ext (n : ℕ) :
 end StacksDraft.DimensionShift
 
 end
+end Stacks

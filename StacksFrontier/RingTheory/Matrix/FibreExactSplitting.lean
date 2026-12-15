@@ -34,6 +34,7 @@ neighbourhood `D(f)` of `p` the cokernel of `D₁` is free and split: there are 
 * [Stacks Project, Tag 0653](https://stacks.math.columbia.edu/tag/0653)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
@@ -41,6 +42,7 @@ open TensorProduct
 universe u
 
 namespace Matrix
+open scoped _root_.Matrix
 
 variable {R : Type u} [CommRing R]
 
@@ -52,11 +54,11 @@ abbrev rowCokernel {n₁ n₀ : ℕ} (D : Matrix (Fin n₁) (Fin n₀) R) : Type
 there are matrices `q : R^{n₀} → R^r`, `s : R^r → R^{n₀}` and `t : R^{n₀} → R^{n₁}` with `D q = 0`,
 `s q = 1` and `q s + t D = 1`. -/
 theorem exists_split_of_free_cokernel {n₁ n₀ : ℕ} (D : Matrix (Fin n₁) (Fin n₀) R)
-    [Module.Free R D.rowCokernel] :
+    [Module.Free R (Stacks.Matrix.rowCokernel D)] :
     ∃ (r : ℕ) (q : Matrix (Fin n₀) (Fin r) R) (s : Matrix (Fin r) (Fin n₀) R)
       (t : Matrix (Fin n₀) (Fin n₁) R), D * q = 0 ∧ s * q = 1 ∧ q * s + t * D = 1 := by
   classical
-  let W := D.rowCokernel
+  let W := (Stacks.Matrix.rowCokernel D)
   let π : (Fin n₀ → R) →ₗ[R] W := Submodule.mkQ _
   have hπ : Function.Surjective π := Submodule.mkQ_surjective _
   have : Module.Finite R W := Module.Finite.of_surjective π hπ
@@ -150,7 +152,7 @@ theorem free_rowCokernel_of_fibre_exact [IsLocalRing R] {n₂ n₁ n₀ : ℕ}
     (hfib : ∀ x : Fin n₁ → IsLocalRing.ResidueField R,
       x ᵥ* D₁.map (algebraMap R (IsLocalRing.ResidueField R)) = 0 →
         ∃ y, y ᵥ* D₂.map (algebraMap R (IsLocalRing.ResidueField R)) = x) :
-    Module.Free R D₁.rowCokernel := by
+    Module.Free R (Stacks.Matrix.rowCokernel D₁) := by
   let k := IsLocalRing.ResidueField R
   let ι := (LinearMap.range D₁.vecMulLinear).subtype
   refine Module.free_of_lTensor_residueField_injective ι (Submodule.mkQ _)
@@ -236,7 +238,7 @@ theorem exists_away_split_of_fibre_exact {A : Type u} [CommRing A] (p : Ideal A)
     intro m n D
     rw [Matrix.map_map, IsScalarTower.algebraMap_eq A Ap p.ResidueField]
     rfl
-  have hfree : Module.Free Ap (D₁.map φ).rowCokernel := by
+  have hfree : Module.Free Ap (Stacks.Matrix.rowCokernel (D₁.map φ)) := by
     refine free_rowCokernel_of_fibre_exact (D₂.map φ) (D₁.map φ) ?_ ?_
     · rw [← Matrix.map_mul, h, Matrix.map_zero _ (map_zero φ)]
     · intro x hx
@@ -431,3 +433,4 @@ theorem exists_away_retract_of_idempotent {A : Type u} [CommRing A] (p : Ideal A
 end Matrix
 
 end
+end Stacks

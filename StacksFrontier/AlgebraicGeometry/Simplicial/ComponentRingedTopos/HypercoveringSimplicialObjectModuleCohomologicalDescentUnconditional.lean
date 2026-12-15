@@ -84,9 +84,10 @@ being attached there as local instances they are not visible here, and are re-at
 * [Stacks Project, Section 85.21 (Tag 09X8)](https://stacks.math.columbia.edu/tag/09X8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering
 
 attribute [local instance]
@@ -175,7 +176,7 @@ def hypercoveringObjectPullbackModulesToSheafIso :
     ⟨fun {_ _ f g} => ((Augmentation.totalInverseImageAb _ _ _ _).congr_map
       ((SheafOfModules.toSheaf _).map_add (f := f) (g := g))).trans
         ((Augmentation.totalInverseImageAb _ _ _ _).map_add)⟩
-    (RingedToposHom.pullbackUnderlyingIsoOfIsIso
+    (AlgebraicGeometry.RingedToposHom.pullbackUnderlyingIsoOfIsIso
       (hypercoveringObjectRingedAugmentation P K OC).totalRingedHom)
 
 /-- **For a hypercovering of `X`, `a^*` of a K-injective complex of `O_X`-modules computes
@@ -189,7 +190,7 @@ the cocontinuous functor `j_total`; and the underlying abelian complex of `a^*I`
 of `I`, where the abelian comparison is invertible by
 `isIso_derivedAbelianTotalPushforwardOverUnit_app_inverseImage_of_isHypercovering`. -/
 theorem pullbackComputesDerivedPushforward_of_isHypercovering (hK : IsHypercovering P K) :
-    RingedToposHom.PullbackComputesDerivedPushforward.{u}
+    AlgebraicGeometry.RingedToposHom.PullbackComputesDerivedPushforward.{u}
       (hypercoveringObjectRingedAugmentation P K OC).totalRingedHom := by
   intro I hI
   have hU := fun (I' : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
@@ -321,3 +322,4 @@ theorem isIso_derivedPullbackPushforwardUnit_app_of_isHypercoveringAugmentation
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

@@ -45,7 +45,7 @@ of dimension `2`, and let `D` be an effective Cartier divisor with `D ≠ ⊤`. 
 class of `X'`, for every immersion `i : X ⟶ X'` over `k` and every isomorphism
 `ψ : 𝒞_{X/X'} ≅ ω_X` carrying the Kodaira–Spencer class of `i` to `α`. -/
 theorem not_extends_of_isEffectiveCartierDivisor {k : Type u} [Field k] [CharZero k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.Smooth f] (hf : IsProjective f)
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.Smooth f] (hf : AlgebraicGeometry.IsProjective f)
     (hX : AlgebraicGeometry.RelativeDimension f 2)
     (hequi : TopologicalSpace.Equidimensional X) (hd : topologicalKrullDim X = (2 : ℕ))
     (D : X.IdealSheafData) [Stacks.Divisors.IsEffectiveCartierDivisor D] (hD : D ≠ ⊤)
@@ -53,14 +53,14 @@ theorem not_extends_of_isEffectiveCartierDivisor {k : Type u} [Field k] [CharZer
     (hc : c = Stacks.WeilCohomology.picardClassOf X (Stacks.Divisors.divisorSheaf D)
       (Stacks.Divisors.isInvertible_divisorSheaf D)) :
     haveI : IsProper f := hf.isProper
-    ∃ α : Ext.{u} (Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) 1,
+    ∃ α : Abelian.Ext.{u} (AlgebraicGeometry.Scheme.Hom.relativeDifferentials f) (Stacks.Duality.dualizingModule f) 1,
       ∀ {X' : Scheme.{u}} (i : X ⟶ X') [IsImmersion i] (q : X' ⟶ Spec (.of k))
         (hq : i ≫ q = f) (ψ : conormalModule i ≅ Stacks.Duality.dualizingModule f),
         (kodairaSpencerClassOf f i q hq).comp (Ext.mk₀ ψ.hom) (add_zero 1) = α →
           ∀ c' : ofScheme X', schemePullbackClassHom i c' ≠ c :=
   haveI : IsProper f := hf.isProper
   not_extends_of_firstChern_ne_zero f hequi hd c
-    (Scheme.Hom.hodgeFirstChernClass_ne_zero_of_isEffectiveCartierDivisor f hf hX D hD c hc)
+    (AlgebraicGeometry.Scheme.Hom.hodgeFirstChernClass_ne_zero_of_isEffectiveCartierDivisor f hf hX D hD c hc)
 
 end Stacks.Thickenings.LineBundleLift
 

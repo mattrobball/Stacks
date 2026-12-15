@@ -30,11 +30,13 @@ exponent is represented by a natural number.
 * [Stacks Project, Tag 0CNA](https://stacks.math.columbia.edu/tag/0CNA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Subring
+open scoped _root_.Subring
 
 /-- Once two consecutive powers of `b` with exponents `n` and `n + 1` lie in `A`, every power
 of `b` with exponent at least `n ^ 2` lies in `A`: such an exponent decomposes as a
@@ -84,3 +86,4 @@ lemma exists_not_mem_and_sq_mem_and_cube_mem_of_pow_mem_of_succ_pow_mem
 end Subring
 
 end
+end Stacks

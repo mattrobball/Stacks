@@ -20,13 +20,15 @@ of a fibre along an extension of fields is the fibre of the base change
 * `AlgebraicGeometry.CurveFamily.exists_fibre_baseChange`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -34,7 +36,7 @@ variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
 /-- A cartesian square of schemes of the site is a cartesian square of representable
 presheaves. -/
-theorem isPullback_yoneda_integerSiteMap {P Q R W : Scheme.{u}} {hP : B.Contains P}
+theorem isPullback_yoneda_integerSiteMap {P Q R W : AlgebraicGeometry.Scheme.{u}} {hP : B.Contains P}
     {hQ : B.Contains Q} {hR : B.Contains R} {hW : B.Contains W} {a : P ⟶ Q} {b : P ⟶ R}
     {c : Q ⟶ W} {d : R ⟶ W} (h : IsPullback a b c d) :
     IsPullback (yoneda.map (integerSiteMap B hZ hP hQ a)) (yoneda.map (integerSiteMap B hZ hP hR b))
@@ -44,8 +46,8 @@ theorem isPullback_yoneda_integerSiteMap {P Q R W : Scheme.{u}} {hP : B.Contains
 /-- **The fibre of a family of curves over a point with values in a field is a proper scheme.** -/
 theorem exists_fibre {V : BigFppfOver B integerBase hZ} (F : CurveFamily B hZ)
     (hF : F.base = V) {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (c : integerSiteObject B hZ hK ⟶ V) :
-    ∃ (X : Over (Spec (.of K))) (_ : IsProper X.hom) (hX : B.Contains X.left)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (c : integerSiteObject B hZ hK ⟶ V) :
+    ∃ (X : Over (AlgebraicGeometry.Spec (.of K))) (_ : AlgebraicGeometry.IsProper X.hom) (hX : B.Contains X.left)
       (ι : yoneda.obj (integerSiteObject B hZ hX) ⟶ F.total.obj),
       topologicalKrullDim X.left ≤ 1 ∧
       IsPullback ι (yoneda.map (integerSiteMap B hZ hX hK X.hom)) (F.toBaseYonedaOfEq hF)
@@ -66,14 +68,14 @@ theorem exists_fibre {V : BigFppfOver B integerBase hZ} (F : CurveFamily B hZ)
       Fc.toBaseYoneda (yoneda.map βi.hom) :=
     AlgebraicSpaces.isPullback_hom B integerBase hZ φ.inv.cartesian
   let βs := (BigFppfOver.toScheme B integerBase hZ).mapIso βi
-  let β : Spec (.of K) ⟶ Spec (.of K) := βs.hom
+  let β : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of K) := βs.hom
   have hβ : IsIso β := Iso.isIso_hom βs
   have hiso : ∀ {P X Y Y' Z : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} {fst : P ⟶ X}
       {snd : P ⟶ Y'} {f : X ⟶ Z} {g : Y' ⟶ Z}, IsPullback fst snd f g → ∀ e : Y ≅ Y',
         IsPullback fst (snd ≫ e.inv) f (e.hom ≫ g) := fun h e =>
     h.of_iso (Iso.refl _) (Iso.refl _) e.symm (Iso.refl _) (by simp) (by simp) (by simp)
       (by simp)
-  let X' : Over (Spec (.of K)) := Over.mk (X.hom ≫ β)
+  let X' : Over (AlgebraicGeometry.Spec (.of K)) := Over.mk (X.hom ≫ β)
   have e_snd : (curveFamilyOfScheme X B hZ hK hdim).toBaseYoneda ≫ yoneda.map βi.hom =
       yoneda.map (integerSiteMap B hZ hX hK X'.hom) := by
     refine (yoneda.map_comp _ _).symm.trans (congrArg yoneda.map ?_)
@@ -83,16 +85,16 @@ theorem exists_fibre {V : BigFppfOver B integerBase hZ} (F : CurveFamily B hZ)
   have e_bot : (yoneda.mapIso βi).symm.hom ≫ yoneda.map βi.hom ≫
       yoneda.map c = yoneda.map c := by
     simp
-  refine ⟨X', inferInstanceAs (IsProper (X.hom ≫ β)), hX, φ.inv.totalMap.hom ≫
+  refine ⟨X', inferInstanceAs (AlgebraicGeometry.IsProper (X.hom ≫ β)), hX, φ.inv.totalMap.hom ≫
     ((F.ofBaseEq hF).pullbackHom c).totalMap.hom, hdim, ?_⟩
   rw [← e_snd, ← e_bot]
   exact hiso (hcart.paste_horiz sq) (yoneda.mapIso βi).symm
 
 /-- **Fibres are unique up to isomorphism over the field.** -/
-theorem fibreIso {K : Type u} [Field K] {hK : B.Contains (Spec (.of K))}
+theorem fibreIso {K : Type u} [Field K] {hK : B.Contains (AlgebraicGeometry.Spec (.of K))}
     {P Q : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u} (t : P ⟶ Q)
-    {c : yoneda.obj (integerSiteObject B hZ hK) ⟶ Q} {X X' : Scheme.{u}}
-    {hX : B.Contains X} {hX' : B.Contains X'} {pX : X ⟶ Spec (.of K)} {pX' : X' ⟶ Spec (.of K)}
+    {c : yoneda.obj (integerSiteObject B hZ hK) ⟶ Q} {X X' : AlgebraicGeometry.Scheme.{u}}
+    {hX : B.Contains X} {hX' : B.Contains X'} {pX : X ⟶ AlgebraicGeometry.Spec (.of K)} {pX' : X' ⟶ AlgebraicGeometry.Spec (.of K)}
     {ι : yoneda.obj (integerSiteObject B hZ hX) ⟶ P}
     {ι' : yoneda.obj (integerSiteObject B hZ hX') ⟶ P}
     (h : IsPullback ι (yoneda.map (integerSiteMap B hZ hX hK pX)) t c)
@@ -122,13 +124,13 @@ change of `F` over `S` along `w` (the cartesian square `e`), `X` the fibre of `F
 theorem exists_fibre_baseChange {P P' : (BigFppfOver B integerBase hZ)ᵒᵖ ⥤ Type u}
     {V V' : BigFppfOver B integerBase hZ} {e : P' ⟶ P} {t' : P' ⟶ yoneda.obj V'}
     {t : P ⟶ yoneda.obj V} {w : V' ⟶ V} (sq : IsPullback e t' t (yoneda.map w))
-    {K K' : Type u} [Field K] [Field K'] {hK : B.Contains (Spec (.of K))}
-    {hK' : B.Contains (Spec (.of K'))} {c : integerSiteObject B hZ hK ⟶ V}
-    {c' : integerSiteObject B hZ hK' ⟶ V'} (k : Spec (.of K') ⟶ Spec (.of K))
-    (hc : c' ≫ w = integerSiteMap B hZ hK' hK k ≫ c) {X : Scheme.{u}}
-    {hX : B.Contains X} {pX : X ⟶ Spec (.of K)} {ι : yoneda.obj (integerSiteObject B hZ hX) ⟶ P}
+    {K K' : Type u} [Field K] [Field K'] {hK : B.Contains (AlgebraicGeometry.Spec (.of K))}
+    {hK' : B.Contains (AlgebraicGeometry.Spec (.of K'))} {c : integerSiteObject B hZ hK ⟶ V}
+    {c' : integerSiteObject B hZ hK' ⟶ V'} (k : AlgebraicGeometry.Spec (.of K') ⟶ AlgebraicGeometry.Spec (.of K))
+    (hc : c' ≫ w = integerSiteMap B hZ hK' hK k ≫ c) {X : AlgebraicGeometry.Scheme.{u}}
+    {hX : B.Contains X} {pX : X ⟶ AlgebraicGeometry.Spec (.of K)} {ι : yoneda.obj (integerSiteObject B hZ hX) ⟶ P}
     (h : IsPullback ι (yoneda.map (integerSiteMap B hZ hX hK pX)) t (yoneda.map c))
-    {X' : Scheme.{u}} (hX' : B.Contains X') {fst' : X' ⟶ X} {snd' : X' ⟶ Spec (.of K')}
+    {X' : AlgebraicGeometry.Scheme.{u}} (hX' : B.Contains X') {fst' : X' ⟶ X} {snd' : X' ⟶ AlgebraicGeometry.Spec (.of K')}
     (hsq : IsPullback fst' snd' pX k) :
     ∃ ι' : yoneda.obj (integerSiteObject B hZ hX') ⟶ P',
       ι' ≫ e = yoneda.map (integerSiteMap B hZ hX' hX fst') ≫ ι ∧
@@ -147,3 +149,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

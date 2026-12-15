@@ -69,7 +69,7 @@ argument needs; so the index types and the universe at which compactness is test
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -97,14 +97,14 @@ formal half of the proof of [Stacks, Tag 0A9R]; the tag itself is
 theorem preservesCoproducts_rightAdjoint_of_isCompactObject_pushforward
     {a : quasiCoherentDerivedCategory Y ⥤ quasiCoherentDerivedCategory X}
     (adj : quasiCoherentDerivedPushforward f hpush ⊣ a)
-    (E : quasiCoherentDerivedCategory X) (hEc : IsCompactObject.{u} E)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
-    (hpushE : IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
+    (E : quasiCoherentDerivedCategory X) (hEc : CategoryTheory.IsCompactObject.{u} E)
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
+    (hpushE : CategoryTheory.IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
     ∀ J : Type u, PreservesColimitsOfShape (Discrete J) a := by
   have hsumX := hasCoproducts_quasiCoherentDerivedCategory X
   have hsumY := hasCoproducts_quasiCoherentDerivedCategory Y
   have hadd : a.Additive := adj.right_adjoint_additive
-  exact Pretriangulated.preservesCoproducts_of_isCompactObject_map adj E hE hEc hpushE
+  exact CategoryTheory.Pretriangulated.preservesCoproducts_of_isCompactObject_map adj E hE hEc hpushE
 
 /-- **The twisted inverse image commutes with direct sums once `Rf_*` keeps a compact generator
 compact.** When the restricted derived direct image is a left adjoint,
@@ -112,9 +112,9 @@ compact.** When the restricted derived direct image is a left adjoint,
 `Stacks.Duality.preservesCoproducts_rightAdjoint_of_isCompactObject_pushforward`. -/
 theorem preservesCoproducts_twistedInverseImage_of_isCompactObject_pushforward
     [(quasiCoherentDerivedPushforward f hpush).IsLeftAdjoint]
-    (E : quasiCoherentDerivedCategory X) (hEc : IsCompactObject.{u} E)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
-    (hpushE : IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
+    (E : quasiCoherentDerivedCategory X) (hEc : CategoryTheory.IsCompactObject.{u} E)
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
+    (hpushE : CategoryTheory.IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
     ∀ J : Type u, PreservesColimitsOfShape (Discrete J) (twistedInverseImage f hpush) :=
   preservesCoproducts_rightAdjoint_of_isCompactObject_pushforward f hpush
     (twistedInverseImageAdjunction f hpush) E hEc hE hpushE
@@ -140,9 +140,9 @@ theorem preservesCoproducts_quasiCoherentDerivedTensorRight_comp_rightAdjoint
     (adj : quasiCoherentDerivedPushforward f hpush ⊣ a) (L : quasiCoherentDerivedCategory Y)
     [htensor : ∀ J : Type u, PreservesColimitsOfShape (Discrete J)
       (quasiCoherentDerivedTensorRight Y L)]
-    (E : quasiCoherentDerivedCategory X) (hEc : IsCompactObject.{u} E)
-    (hE : (ObjectProperty.singleton E).IsWeakTriangulatedGenerator)
-    (hpushE : IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
+    (E : quasiCoherentDerivedCategory X) (hEc : CategoryTheory.IsCompactObject.{u} E)
+    (hE : (CategoryTheory.ObjectProperty.IsWeakTriangulatedGenerator (ObjectProperty.singleton E)))
+    (hpushE : CategoryTheory.IsCompactObject.{u} ((quasiCoherentDerivedPushforward f hpush).obj E)) :
     ∀ J : Type u, PreservesColimitsOfShape (Discrete J)
       (quasiCoherentDerivedTensorRight Y L ⋙ a) := by
   have ha := preservesCoproducts_rightAdjoint_of_isCompactObject_pushforward f hpush adj E hEc hE

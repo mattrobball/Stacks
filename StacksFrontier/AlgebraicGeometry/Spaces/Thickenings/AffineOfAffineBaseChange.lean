@@ -42,15 +42,17 @@ along a thickening of arbitrary order (Stacks 05ZH),
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Affineness across a thickening of the base, for a space étale over it.** Let
 `i : T₀ ⟶ T` be a morphism of the big fppf site of `S` whose underlying morphism of schemes is
@@ -61,7 +63,7 @@ theorem isAffineSpace_of_isEtale_of_isThickening_of_isAffineSpace_pullback
     {T₀ T : BigFppfOver B S hS} (i : T₀ ⟶ T)
     (hi : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map i))
     (p : V ⟶ yoneda.obj T) (hp : IsEtale B S hS p)
-    (h₀ : IsAffineSpace B S hS (pullback p (yoneda.map i))) :
+    (h₀ : IsAffineSpace B S hS (Limits.pullback p (yoneda.map i))) :
     IsAffineSpace B S hS V := by
   let Tsch := BigFppfOver.toScheme B S hS
   have : _root_.AlgebraicGeometry.IsClosedImmersion (Tsch.map i) := hi.1
@@ -84,10 +86,10 @@ theorem isAffineSpace_of_isEtale_of_isThickening_of_isAffineSpace_pullback
       B S hS i hi.2 U₀ (Tsch.map k) hk
   obtain ⟨p', hsq⟩ := exists_isPullback_of_iso_pullback_toScheme B S hS q i k e he
   -- `U` is affine, being a thickening of the affine `U₀`
-  have hUaff : IsAffine (Tsch.obj U) := by
+  have hUaff : AlgebraicGeometry.IsAffine (Tsch.obj U) := by
     have hth := Stacks.Thickenings.isThickening_of_isPullback
       (IsPullback.of_hasPullback (Tsch.map q) (Tsch.map i)) hi
-    have : IsAffine (pullback (Tsch.map q) (Tsch.map i)) := IsAffine.of_isIso e.hom
+    have : AlgebraicGeometry.IsAffine (Limits.pullback (Tsch.map q) (Tsch.map i)) := AlgebraicGeometry.IsAffine.of_isIso e.hom
     exact Stacks.Thickenings.isAffine_of_isThickening hth
   -- the thickening of `T` as a subspace
   let Y : AlgebraicSpaces B S hS := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
@@ -140,3 +142,4 @@ theorem isAffineSpace_of_isEtale_of_isThickening_of_isAffineSpace_pullback
 end AlgebraicGeometry.Space
 
 end
+end Stacks

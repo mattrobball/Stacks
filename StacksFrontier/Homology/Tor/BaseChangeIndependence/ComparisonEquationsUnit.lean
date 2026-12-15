@@ -27,12 +27,14 @@ records its compatibility with the units of the two extension-of-scalars adjunct
 * [The Stacks Project, Tag 065Z](https://stacks.math.columbia.edu/tag/065Z)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Functor
 open scoped TensorProduct ChangeOfRings
 
 namespace RingTheory.TorIndependence
+open scoped _root_.RingTheory
 
 universe uR uA uRp uAp v
 
@@ -118,8 +120,8 @@ extension of scalars along `A → A'` at `K`, read over `R` through the composit
 of complexes. -/
 theorem derivedBaseChangeComparison_fst_complex_unit
     (K : CochainComplex (ModuleCat.{max v uR uA uRp uAp} A) ℤ) :
-    ((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uAp} g).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app
+    ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uAp} g)
+            (ComplexShape.up ℤ))).unit.app
           (((ModuleCat.restrictScalars.{max v uR uA uRp uAp} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj K) ≫
         ((ModuleCat.restrictScalars.{max v uR uA uRp uAp} g).mapHomologicalComplex
@@ -129,8 +131,8 @@ theorem derivedBaseChangeComparison_fst_complex_unit
               L_g L_h alpha_g alpha_h).1 (ComplexShape.up ℤ)).app K) =
       ((ModuleCat.restrictScalars.{max v uR uA uRp uAp} f).mapHomologicalComplex
             (ComplexShape.up ℤ)).map
-          (((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp} h).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app K) ≫
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp} h)
+            (ComplexShape.up ℤ))).unit.app K) ≫
         (Functor.mapHomologicalComplexCompIso
             (ModuleCat.restrictScalarsComp'.{max v uR uA uRp uAp} f h (h.comp f) rfl).symm
             (ComplexShape.up ℤ)).hom.app
@@ -274,8 +276,8 @@ theorem derivedBaseChangeComparison_snd_app_unit
             (((ModuleCat.extendScalars.{uA, uAp, max v uR uA uRp uAp} h).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj P) =
         DerivedCategory.Q.map
-          (((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp} h).mapHomologicalComplex
-            (ComplexShape.up ℤ)).unit.app P) := by
+          (((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp} h)
+            (ComplexShape.up ℤ))).unit.app P) := by
     rw [reassoc_of% (derivedExtensionScalarsAdjunction_unit_app.{uA, uAp, max v uR uRp} h L_h
       alpha_h P), Iso.inv_hom_id_app]
     exact Category.comp_id _
@@ -289,11 +291,12 @@ theorem derivedBaseChangeComparison_snd_app_unit
             (ComplexShape.up ℤ)).obj
           (((ModuleCat.extendScalars.{uA, uAp, max v uR uA uRp uAp} h).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj P) from
-        ((ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp} h).mapHomologicalComplex
-          (ComplexShape.up ℤ)).unit.app P)
+        ((CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{max v uR uA uRp} h)
+          (ComplexShape.up ℤ))).unit.app P)
   simp only [Functor.comp_map] at hFfhom
   rw [reassoc_of% hFfhom, ← Functor.map_comp]
 
 end RingTheory.TorIndependence
 
 end
+end Stacks

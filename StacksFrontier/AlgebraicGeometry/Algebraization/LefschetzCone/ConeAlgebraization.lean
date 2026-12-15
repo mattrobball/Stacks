@@ -61,21 +61,21 @@ variable {X : Scheme.{u}} (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
   (hL : Stacks.Ample.IsAmple X L) [IsIso (projHomOfIsAmple L hL)] (s : Γ(L, ⊤))
 
 /-- An inverse system of coherent modules, as quasi-coherent modules. -/
-abbrev quasicoherentSystem (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (F.obj n).IsCoherent) :
-    ℕᵒᵖ ⥤ Scheme.QuasicoherentModules X :=
+abbrev quasicoherentSystem (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (Root.SheafOfModules.IsCoherent (F.obj n))) :
+    ℕᵒᵖ ⥤ AlgebraicGeometry.Scheme.QuasicoherentModules X :=
   ObjectProperty.lift _ F fun n => by
     have := hF n
     exact (Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent
       (F.obj n)).1
 
 /-- **The system `(Γ_*(X, L, ℱₙ))`** of graded modules of twisted sections. -/
-abbrev twistedSectionsSystem (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (F.obj n).IsCoherent) :
-    ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L) :=
+abbrev twistedSectionsSystem (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (Root.SheafOfModules.IsCoherent (F.obj n))) :
+    ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L) :=
   quasicoherentSystem F hF ⋙ ObjectProperty.ι _ ⋙
     Stacks.SectionRingProjQuasicoherent.gradedTwistedSectionsFunctor L
 
 /-- `Φ(Γ_*(X, L, ℱₙ)) ≅ ℱₙ`, as inverse systems. -/
-def twistedSectionsSystemIso (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (F.obj n).IsCoherent) :
+def twistedSectionsSystemIso (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (Root.SheafOfModules.IsCoherent (F.obj n))) :
     twistedSectionsSystem L F hF ⋙ restrictedTildeFunctor L hL ≅ F :=
   Functor.isoWhiskerLeft _ (show sheafFunctor L hL ⋙
       ObjectProperty.ι (SheafOfModules.isQuasicoherent X.ringCatSheaf) ≅
@@ -86,12 +86,12 @@ def twistedSectionsSystemIso (F : ℕᵒᵖ ⥤ X.Modules) (hF : ∀ n, (F.obj n
         ObjectProperty.liftCompιIso _ _ _
 
 /-- `Φ(N) ⟶ Φ(N / fᵏN)` is an isomorphism when `𝓘ᵏ Φ(N) = 0`. -/
-theorem isIso_map_powQuotientπ (N : GradedModuleCat.{u, u, u} (grading L)) (k : ℕ)
-    (h : Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
+theorem isIso_map_powQuotientπ (N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L)) (k : ℕ)
+    (h : Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k
       (restrictedTilde L hL N) = ⊥) :
     IsIso ((restrictedTildeFunctor L hL).map (powQuotientπ L s N k)) := by
   have h1 : (restrictedTildeFunctor L hL).map (powQuotientπ L s N k) =
-      cokernel.π (Stacks.Algebraization.idealPowerMultiple (zeroScheme X L s) k
+      cokernel.π (Stacks.Algebraization.idealPowerMultiple (AlgebraicGeometry.zeroScheme X L s) k
         (restrictedTilde L hL N)).ι ≫ (powQuotientIso L hL s N k).inv :=
     (Iso.eq_comp_inv _).2 (map_powQuotientπ_powQuotientIso_hom L hL s N k)
   have h2 := Stacks.Algebraization.isIso_cokernel_π_of_idealPowerMultiple_eq_bot _ _ _ h
@@ -100,8 +100,8 @@ theorem isIso_map_powQuotientπ (N : GradedModuleCat.{u, u, u} (grading L)) (k :
 
 /-- `Φ(Tₙ / fⁿ⁺¹ Tₙ) ≅ Φ(Tₙ)` as inverse systems, when `(Φ(Tₙ))` is a coherent adic system along
 the zero scheme of `s`. -/
-def truncatedSystemSheafIso (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (grading L))
-    (hT : Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+def truncatedSystemSheafIso (T : ℕᵒᵖ ⥤ GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L))
+    (hT : Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (T ⋙ restrictedTildeFunctor L hL)) :
     truncatedSystem L s T ⋙ restrictedTildeFunctor L hL ≅ T ⋙ restrictedTildeFunctor L hL :=
   (NatIso.ofComponents (F := T ⋙ restrictedTildeFunctor L hL)
@@ -119,29 +119,29 @@ variable [IsNoetherianRing (sectionRing L)] [IsLocallyNoetherian X]
 
 omit [IsNoetherianRing (sectionRing L)] [IsLocallyNoetherian X] in
 /-- The terms of a coherent adic system are coherent, indexed by `ℕᵒᵖ`. -/
-theorem isCoherent_obj (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s)) (n : ℕᵒᵖ) :
-    (F.obj.obj n).IsCoherent :=
+theorem isCoherent_obj (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s)) (n : ℕᵒᵖ) :
+    (Root.SheafOfModules.IsCoherent (F.obj.obj n)) :=
   F.property.isCoherent n.unop
 
 omit [IsNoetherianRing (sectionRing L)] in
 /-- `(Γ_*(X, L, ℱₙ))` has sheaves forming a coherent adic system along the zero scheme. -/
 theorem isCoherentAdicSystem_twistedSectionsSystem
-    (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s)) :
-    Stacks.Coherent.IsCoherentAdicSystem (zeroScheme X L s)
+    (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s)) :
+    Stacks.Coherent.IsCoherentAdicSystem (AlgebraicGeometry.zeroScheme X L s)
       (twistedSectionsSystem L F.obj (isCoherent_obj L s F) ⋙ restrictedTildeFunctor L hL) :=
   Stacks.Coherent.isCoherentAdicSystem_of_iso _
     (twistedSectionsSystemIso L hL F.obj (isCoherent_obj L s F)).symm F.property
 
 /-- **The object `(ℱ_U,ₙ)` of `Coh(U, f𝒪_U)`** on the punctured cone attached to an object of
 `Coh(X, 𝓘)` with finite modules of twisted sections: the sheaves of `Γ_*(X, L, ℱₙ) / fⁿ⁺¹`. -/
-def coneSystem (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
+def coneSystem (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s))
     (hfin : ∀ n : ℕ, Module.Finite (sectionRing L)
       (Stacks.TwistedSections.twistModule (F.obj.obj (op n)) L)) :
     Stacks.Coherent.CoherentAdicSystems
       (Stacks.Algebraization.idealOnOpen (coneSituation L s)) :=
   Stacks.Algebraization.coherentAdicSystemOfFiniteModuleModel (coneSituation L s)
     (truncatedSystem L s (twistedSectionsSystem L F.obj (isCoherent_obj L s F)) ⋙
-      GradedModuleCat.toModuleCat (grading L))
+      GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L))
     (isFiniteModuleModel_truncatedSystem L s hL _
       (isCoherentAdicSystem_twistedSectionsSystem L hL s F) hfin)
 
@@ -149,31 +149,31 @@ def coneSystem (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
 of twisted sections whose system `(ℱ_U,ₙ)` on the punctured cone extends canonically to `Spec A`
 is the completion of a coherent `𝒪_X`-module. -/
 public theorem isCompletionOfCoherent_of_canonicallyExtends
-    (F : Stacks.Coherent.CoherentAdicSystems (zeroScheme X L s))
+    (F : Stacks.Coherent.CoherentAdicSystems (AlgebraicGeometry.zeroScheme X L s))
     (hfin : ∀ n : ℕ, Module.Finite (sectionRing L)
       (Stacks.TwistedSections.twistModule (F.obj.obj (op n)) L))
     (hext : Stacks.Algebraization.CanonicallyExtends (coneSituation L s)
       (coneSystem L hL s F hfin)) :
-    Stacks.Algebraization.IsCompletionOfCoherent (zeroScheme X L s) F := by
+    Stacks.Algebraization.IsCompletionOfCoherent (AlgebraicGeometry.zeroScheme X L s) F := by
   set T := twistedSectionsSystem L F.obj (isCoherent_obj L s F) with hTdef
   have hT := isCoherentAdicSystem_twistedSectionsSystem L hL s F
   have hpres : Nonempty ((coneSystem L hL s F hfin).obj ≅
-      truncatedSystem L s T ⋙ GradedModuleCat.toModuleCat (grading L) ⋙
+      truncatedSystem L s T ⋙ GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L) ⋙
         tilde.functor (.of (coneSituation L s).A) ⋙
           Scheme.Modules.restrictFunctor (coneSituation L s).U.ι) :=
     ⟨(Iso.refl _ : (coneSystem L hL s F hfin).obj ≅
-        (truncatedSystem L s T ⋙ GradedModuleCat.toModuleCat (grading L)) ⋙
+        (truncatedSystem L s T ⋙ GradedModuleCat.toModuleCat (AmpleFiniteAvoidance.grading L)) ⋙
           (tilde.functor (.of (coneSituation L s).A) ⋙
             Scheme.Modules.pullback (coneSituation L s).U.ι)) ≪≫
       Functor.associator _ _ _ ≪≫
       Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _ (Functor.isoWhiskerLeft _
         (Scheme.Modules.restrictFunctorIsoPullback (coneSituation L s).U.ι).symm))⟩
-  have hΦN : ∀ N : GradedModuleCat.{u, u, u} (grading L),
+  have hΦN : ∀ N : GradedModuleCat.{u, u, u} (AmpleFiniteAvoidance.grading L),
       Module.Finite (coneSituation L s).A N.carrier →
       ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf,
-        Nonempty ((GradedModuleCat.adicQuotients (grading L) N (coneSituation L s).I
+        Nonempty ((GradedModuleCat.adicQuotients (AmpleFiniteAvoidance.grading L) N (coneSituation L s).I
             (isHomogeneous_span_sectionElt L s) ⋙ sheafFunctor L hL) ⋙ ObjectProperty.ι _ ≅
-          ((Stacks.Algebraization.completionFunctor X (zeroScheme X L s)).obj G).obj) := by
+          ((Stacks.Algebraization.completionFunctor X (AlgebraicGeometry.zeroScheme X L s)).obj G).obj) := by
     intro N hN
     have : Module.Finite (sectionRing L) N.carrier := hN
     exact ⟨⟨restrictedTilde L hL N, isCoherent_restrictedTilde L hL N⟩,
@@ -187,8 +187,8 @@ public theorem isCompletionOfCoherent_of_canonicallyExtends
         ObjectProperty.liftCompιIso _ _ (isQuasicoherent_restrictedTilde L hL)) ≪≫
       truncatedSystemSheafIso L hL s T hT ≪≫ twistedSectionsSystemIso L hL F.obj _⟩
   exact Stacks.Algebraization.isCompletionOfCoherent_of_gradedPresentation (coneSituation L s)
-    (𝒜 := grading L) rfl (isHomogeneous_span_sectionElt L s) (truncatedSystem L s T)
-    (coneSystem L hL s F hfin) hpres hext (zeroScheme X L s) F (sheafFunctor L hL)
+    (𝒜 := AmpleFiniteAvoidance.grading L) rfl (isHomogeneous_span_sectionElt L s) (truncatedSystem L s T)
+    (coneSystem L hL s F hfin) hpres hext (AlgebraicGeometry.zeroScheme X L s) F (sheafFunctor L hL)
     (isInvertedBy_sheafFunctor L hL) hΦN hΦM
 
 end Monoidal

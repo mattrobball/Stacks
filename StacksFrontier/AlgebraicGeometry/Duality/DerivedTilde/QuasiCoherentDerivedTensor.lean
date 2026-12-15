@@ -138,9 +138,9 @@ involved are `CategoryTheory.Functor.uncurry` and `CategoryTheory.Functor.curryO
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -266,8 +266,8 @@ theorem isQuasicoherent_homology_derivedTensor_spec (R : CommRingCat.{u})
       (((derivedTensor (Spec R)).obj K.obj).obj L.obj)).IsQuasicoherent := by
   have key : ∀ K : quasiCoherentDerivedCategory (Spec R),
       ∃ M, Nonempty ((derivedTildeFunctor R).obj M ≅ K.obj) := fun K => by
-    obtain ⟨M, ⟨eM⟩⟩ := Functor.EssSurj.mem_essImage (F := derivedTilde R) K
-    exact ⟨M, ⟨((derivedTildeCompι R).app M).symm ≪≫
+    obtain ⟨M, ⟨eM⟩⟩ := Functor.EssSurj.mem_essImage (F := AlgebraicGeometry.derivedTilde R) K
+    exact ⟨M, ⟨((AlgebraicGeometry.derivedTildeCompι R).app M).symm ≪≫
       (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.mapIso eM⟩⟩
   obtain ⟨M, ⟨eK⟩⟩ := key K
@@ -277,7 +277,7 @@ theorem isQuasicoherent_homology_derivedTensor_spec (R : CommRingCat.{u})
     tensorIsoCongr eK.symm eL.symm ≪≫ eW
   exact (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf).prop_of_iso
     ((DerivedCategory.homologyFunctor (Spec R).Modules i).mapIso e).symm
-    (isQuasicoherent_homology_mapDerivedCategory_obj R W i)
+    (AlgebraicGeometry.isQuasicoherent_homology_mapDerivedCategory_obj R W i)
 
 /-! ### Derived sheafification and the derived tensor product on an affine scheme -/
 
@@ -317,11 +317,11 @@ def derivedTensorDerivedTildeIsoOfKFlat (R : CommRingCat.{u})
   ((derivedTensor (Spec R)).mapIso
       ((tilde.functor R).mapDerivedCategoryFactors.app P)).app _ ≪≫
     ((derivedTensor (Spec R)).obj
-        (DerivedCategory.Q.obj (tildeComplexMod P))).mapIso
+        (DerivedCategory.Q.obj (AlgebraicGeometry.tildeComplexMod P))).mapIso
       ((tilde.functor R).mapDerivedCategoryFactors.app P') ≪≫
     (Stacks.Cohomology.TorAmplitude.derTensor (Spec R).toRingedSpace).comparison _ _
-      (kFlat_tilde P hP) (kFlat_tilde P' hP') ≪≫
-    DerivedCategory.Q.mapIso (affineTensorComplexIso R P P').val.symm ≪≫
+      (AlgebraicGeometry.kFlat_tilde P hP) (AlgebraicGeometry.kFlat_tilde P' hP') ≪≫
+    DerivedCategory.Q.mapIso (AlgebraicGeometry.affineTensorComplexIso R P P').val.symm ≪≫
     ((tilde.functor R).mapDerivedCategoryFactors.app (P ⊗ P')).symm
 
 /-- **The derived tensor product of two derived sheafifications is a derived sheafification.**
@@ -385,7 +385,7 @@ def pullbackHomologyQIso (C : TensorComplex Y) (i : ℤ) :
         ((DerivedCategory.homologyFunctor Y.Modules i).obj (DerivedCategory.Q.obj C)) ≅
       (DerivedCategory.homologyFunctor X.Modules i).obj
         (DerivedCategory.Q.obj (pullbackComplex g C)) :=
-  derivedHomologyMapIso (Scheme.Modules.pullback g) (DerivedCategory.Q.obj C) i ≪≫
+  AlgebraicGeometry.derivedHomologyMapIso (Scheme.Modules.pullback g) (DerivedCategory.Q.obj C) i ≪≫
     (DerivedCategory.homologyFunctor X.Modules i).mapIso
       ((Scheme.Modules.pullback g).mapDerivedCategoryFactors.app C)
 

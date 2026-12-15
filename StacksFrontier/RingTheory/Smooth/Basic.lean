@@ -61,6 +61,7 @@ smooth, `Algebra.finitePresentation_and_lifting_iff_smooth`.
 -/
 
 -- The former @[stacks 00T4] declaration is now the Mathlib theorem.
+namespace Stacks
 add_to_stacks 00T4 "smoothness is stable under base change" Algebra.Smooth.baseChange
 add_to_sga "1 II 4.13" "affine ascent" Algebra.Smooth.baseChange
 add_to_sga "3 VIB 10.1" "smoothness, special case" Algebra.Smooth.baseChange
@@ -110,6 +111,7 @@ add_to_ega "IV 17.1.3" "(ii), special case" Algebra.FormallySmooth.comp
 universe u v w
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- A lift of an `R`-algebra map `S → B ⧸ I` along `B → B ⧸ I` exists as soon as such lifts exist
 for every ideal of the universe lift `ULift B`. -/
@@ -145,14 +147,14 @@ in the sense of Stacks 00T2. -/
 finite presentation) and `H¹(L_{S/R}) = 0`."]
 theorem finitePresentation_and_lifting_iff_smooth {R : Type u} {S : Type v} [CommRing R]
     [CommRing S] [Algebra R S] :
-    (FinitePresentation R S ∧ ∀ (B : Type (max u w)) [CommRing B] [Algebra R B] (I : Ideal B),
+    (_root_.Algebra.FinitePresentation R S ∧ ∀ (B : Type (max u w)) [CommRing B] [Algebra R B] (I : Ideal B),
       I ^ 2 = ⊥ → ∀ g : S →ₐ[R] B ⧸ I, ∃ f : S →ₐ[R] B, (Ideal.Quotient.mkₐ R I).comp f = g) ↔
-      Smooth R S := by
+      _root_.Algebra.Smooth R S := by
   refine ⟨fun ⟨_, H⟩ ↦ ?_, fun h ↦ ⟨h.finitePresentation, fun B _ _ I hI g ↦
-    FormallySmooth.comp_surjective R S I hI g⟩⟩
-  obtain ⟨n, f, hf⟩ := (FiniteType.iff_quotient_mvPolynomial'' (R := R) (S := S)).mp inferInstance
-  have : FormallySmooth R S := by
-    rw [FormallySmooth.iff_split_surjection f hf]
+    _root_.Algebra.FormallySmooth.comp_surjective R S I hI g⟩⟩
+  obtain ⟨n, f, hf⟩ := (_root_.Algebra.FiniteType.iff_quotient_mvPolynomial'' (R := R) (S := S)).mp inferInstance
+  have : _root_.Algebra.FormallySmooth R S := by
+    rw [_root_.Algebra.FormallySmooth.iff_split_surjection f hf]
     have surj : Function.Surjective f.kerSquareLift :=
       Ideal.Quotient.lift_surjective_of_surjective _ _ hf
     have sqz : RingHom.ker f.kerSquareLift.toRingHom ^ 2 = ⊥ := by
@@ -169,3 +171,4 @@ theorem finitePresentation_and_lifting_iff_smooth {R : Type u} {S : Type v} [Com
 end Algebra
 
 end
+end Stacks

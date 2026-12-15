@@ -61,17 +61,19 @@ are found by instance search at these shapes, so nothing below has a hypothesis.
 * [Stacks Project, Tag 06VE](https://stacks.math.columbia.edu/tag/06VE)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0GNC (2)** for `τ = fppf`: a colimit of quasi-coherent `𝒪`-modules on the big fppf
 site of a scheme `S` is quasi-coherent.
@@ -116,3 +118,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

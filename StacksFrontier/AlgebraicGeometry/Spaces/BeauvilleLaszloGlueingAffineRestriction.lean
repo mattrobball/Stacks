@@ -54,9 +54,10 @@ fields of that structure, and keeping the functor opaque avoids unfolding its co
 * [Stacks Project, Tag 0F9S](https://stacks.math.columbia.edu/tag/0F9S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -65,7 +66,7 @@ namespace BeauvilleLaszlo.Space
 section Setup
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (B : BigFppfSite.{u})
+  (B : AlgebraicGeometry.BigFppfSite.{u})
   (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
   (hU : B.Contains (Spec (.of (Localization.Away f))))
   (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -90,81 +91,81 @@ end Setup
 
 section Representable
 
-variable (B : BigFppfSite.{u}) (S T : Scheme.{u}) (hS : B.Contains S) (hT : B.Contains T)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u}) (hS : B.Contains S) (hT : B.Contains T)
 
 /-- A representable algebraic space, as an object of `AlgebraicSpaces`: the algebraic space
 `AlgebraicGeometry.schemeSpace W` of `W`, whose algebraicity `hW` is automatic. -/
-noncomputable abbrev spaceOfSite (W : BigFppfOver B S hS)
-    (_hW : IsAlgebraicSpace B S hS (yoneda.obj W)) : AlgebraicSpaces B S hS :=
-  schemeSpace W
+noncomputable abbrev spaceOfSite (W : AlgebraicGeometry.BigFppfOver B S hS)
+    (_hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W)) : AlgebraicGeometry.AlgebraicSpaces B S hS :=
+  AlgebraicGeometry.schemeSpace W
 
 /-- An isomorphism of objects of the site induces one of the represented algebraic spaces. -/
-noncomputable def spaceOfSiteIso {W W' : BigFppfOver B S hS} (e : W ≅ W')
-    (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj W')) :
+noncomputable def spaceOfSiteIso {W W' : AlgebraicGeometry.BigFppfOver B S hS} (e : W ≅ W')
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W')) :
     spaceOfSite B S hS W hW ≅ spaceOfSite B S hS W' hW' :=
-  (schemeSpaceFunctor B S hS).mapIso e
+  (AlgebraicGeometry.schemeSpaceFunctor B S hS).mapIso e
 
 /-- The forward morphism of `spaceOfSiteIso e` is `schemeSpaceMap e.hom`. -/
 @[simp]
-theorem spaceOfSiteIso_hom {W W' : BigFppfOver B S hS} (e : W ≅ W')
-    (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj W')) :
-    (spaceOfSiteIso B S hS e hW hW').hom = schemeSpaceMap e.hom :=
+theorem spaceOfSiteIso_hom {W W' : AlgebraicGeometry.BigFppfOver B S hS} (e : W ≅ W')
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W')) :
+    (spaceOfSiteIso B S hS e hW hW').hom = AlgebraicGeometry.schemeSpaceMap e.hom :=
   rfl
 
 /-- The inverse morphism of `spaceOfSiteIso e` is `schemeSpaceMap e.inv`. -/
 @[simp]
-theorem spaceOfSiteIso_inv {W W' : BigFppfOver B S hS} (e : W ≅ W')
-    (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj W')) :
-    (spaceOfSiteIso B S hS e hW hW').inv = schemeSpaceMap e.inv :=
+theorem spaceOfSiteIso_inv {W W' : AlgebraicGeometry.BigFppfOver B S hS} (e : W ≅ W')
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W')) :
+    (spaceOfSiteIso B S hS e hW hW').inv = AlgebraicGeometry.schemeSpaceMap e.inv :=
   rfl
 
 /-- A morphism of objects of the site induces one of the represented algebraic spaces. -/
-noncomputable abbrev spaceOfSiteHom {W W' : BigFppfOver B S hS} (k : W ⟶ W')
-    (hW : IsAlgebraicSpace B S hS (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj W')) :
+noncomputable abbrev spaceOfSiteHom {W W' : AlgebraicGeometry.BigFppfOver B S hS} (k : W ⟶ W')
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj W')) :
     spaceOfSite B S hS W hW ⟶ spaceOfSite B S hS W' hW' :=
-  schemeSpaceMap k
+  AlgebraicGeometry.schemeSpaceMap k
 
 /-- **The base change of a representable algebraic space is represented by the base change of
 the representing object.** -/
-noncomputable def baseChangeSpaceOfSiteIso (g : B.obj hS ⟶ B.obj hT) (W : BigFppfOver B T hT)
-    (hW : IsAlgebraicSpace B T hT (yoneda.obj W))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj ((Over.pullback g).obj W))) :
+noncomputable def baseChangeSpaceOfSiteIso (g : B.obj hS ⟶ B.obj hT) (W : AlgebraicGeometry.BigFppfOver B T hT)
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B T hT (yoneda.obj W))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj ((Over.pullback g).obj W))) :
     (baseChange B S T hS hT g).obj (spaceOfSite B T hT W hW) ≅
       spaceOfSite B S hS ((Over.pullback g).obj W) hW' :=
-  ObjectProperty.isoMk (IsAlgebraicSpace B S hS)
-    ((OverShriek.relocalizeRestrict g).mapIso (schemeSpaceIso W) ≪≫
-      (OverShriek.restrictYonedaIso g W).symm ≪≫ (schemeSpaceIso _).symm)
+  ObjectProperty.isoMk (AlgebraicGeometry.IsAlgebraicSpace B S hS)
+    ((CategoryTheory.OverShriek.relocalizeRestrict g).mapIso (AlgebraicGeometry.schemeSpaceIso W) ≪≫
+      (CategoryTheory.OverShriek.restrictYonedaIso g W).symm ≪≫ (AlgebraicGeometry.schemeSpaceIso _).symm)
 
 /-- Base change of a representable algebraic space is base change of the representing
 object. -/
 theorem baseChangeSpaceOfSiteIso_naturality (g : B.obj hS ⟶ B.obj hT)
-    {W W' : BigFppfOver B T hT} (k : W ⟶ W')
-    (hW : IsAlgebraicSpace B T hT (yoneda.obj W))
-    (hW₂ : IsAlgebraicSpace B T hT (yoneda.obj W'))
-    (hW' : IsAlgebraicSpace B S hS (yoneda.obj ((Over.pullback g).obj W)))
-    (hW'₂ : IsAlgebraicSpace B S hS (yoneda.obj ((Over.pullback g).obj W'))) :
+    {W W' : AlgebraicGeometry.BigFppfOver B T hT} (k : W ⟶ W')
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B T hT (yoneda.obj W))
+    (hW₂ : AlgebraicGeometry.IsAlgebraicSpace B T hT (yoneda.obj W'))
+    (hW' : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj ((Over.pullback g).obj W)))
+    (hW'₂ : AlgebraicGeometry.IsAlgebraicSpace B S hS (yoneda.obj ((Over.pullback g).obj W'))) :
     (baseChange B S T hS hT g).map (spaceOfSiteHom B T hT k hW hW₂) ≫
         (baseChangeSpaceOfSiteIso B S T hS hT g W' hW₂ hW'₂).hom =
       (baseChangeSpaceOfSiteIso B S T hS hT g W hW hW').hom ≫
         spaceOfSiteHom B S hS ((Over.pullback g).map k) hW' hW'₂ := by
-  have h : (OverShriek.relocalizeRestrict g).map (yoneda.map k) ≫
-      (OverShriek.restrictYonedaIso g W').inv =
-    (OverShriek.restrictYonedaIso g W).inv ≫ yoneda.map ((Over.pullback g).map k) := by
-    rw [Iso.comp_inv_eq, Category.assoc, OverShriek.restrictYonedaIso_naturality,
+  have h : (CategoryTheory.OverShriek.relocalizeRestrict g).map (yoneda.map k) ≫
+      (CategoryTheory.OverShriek.restrictYonedaIso g W').inv =
+    (CategoryTheory.OverShriek.restrictYonedaIso g W).inv ≫ yoneda.map ((Over.pullback g).map k) := by
+    rw [Iso.comp_inv_eq, Category.assoc, CategoryTheory.OverShriek.restrictYonedaIso_naturality,
       Iso.inv_hom_id_assoc]
-  have h' : (OverShriek.relocalizeRestrict g).map (schemeSpaceMap k).hom ≫
-      (OverShriek.relocalizeRestrict g).map (schemeSpaceIso W').hom ≫
-        (OverShriek.restrictYonedaIso g W').inv ≫ (schemeSpaceIso _).inv =
-    ((OverShriek.relocalizeRestrict g).map (schemeSpaceIso W).hom ≫
-        (OverShriek.restrictYonedaIso g W).inv ≫ (schemeSpaceIso _).inv) ≫
-      (schemeSpaceMap ((Over.pullback g).map k)).hom := by
-    rw [← Functor.map_comp_assoc, schemeSpaceMap_hom_comp_schemeSpaceIso_hom, Functor.map_comp,
+  have h' : (CategoryTheory.OverShriek.relocalizeRestrict g).map (AlgebraicGeometry.schemeSpaceMap k).hom ≫
+      (CategoryTheory.OverShriek.relocalizeRestrict g).map (AlgebraicGeometry.schemeSpaceIso W').hom ≫
+        (CategoryTheory.OverShriek.restrictYonedaIso g W').inv ≫ (AlgebraicGeometry.schemeSpaceIso _).inv =
+    ((CategoryTheory.OverShriek.relocalizeRestrict g).map (AlgebraicGeometry.schemeSpaceIso W).hom ≫
+        (CategoryTheory.OverShriek.restrictYonedaIso g W).inv ≫ (AlgebraicGeometry.schemeSpaceIso _).inv) ≫
+      (AlgebraicGeometry.schemeSpaceMap ((Over.pullback g).map k)).hom := by
+    rw [← Functor.map_comp_assoc, AlgebraicGeometry.schemeSpaceMap_hom_comp_schemeSpaceIso_hom, Functor.map_comp,
       Category.assoc, reassoc_of% h]
-    simp only [Category.assoc, schemeSpaceIso_inv_comp_schemeSpaceMap_hom]
+    simp only [Category.assoc, AlgebraicGeometry.schemeSpaceIso_inv_comp_schemeSpaceMap_hom]
   exact ObjectProperty.hom_ext _ h'
 
 end Representable
@@ -172,21 +173,21 @@ end Representable
 section Glueable
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] (g : R →+* R') (f : R)
-  (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f) (B : BigFppfSite.{u})
+  (hglue : IsGlueingPair g f) (B : AlgebraicGeometry.BigFppfSite.{u})
   (hX : B.Contains (Spec (.of R)))
 
 include hglue in
 /-- **An affine algebraic space with glueable global sections is glueable.** It is covered by
 itself, so Stacks 0F9P applies to the one-member covering. -/
-theorem isGlueableAlgebraicSpace_spaceOfSite (W : BigFppfOver B (Spec (.of R)) hX)
-    (hWaff : IsAffine ((BigFppfOver.toScheme B (Spec (.of R)) hX).obj W))
+theorem isGlueableAlgebraicSpace_spaceOfSite (W : AlgebraicGeometry.BigFppfOver B (Spec (.of R)) hX)
+    (hWaff : IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B (Spec (.of R)) hX).obj W))
     (hWglue : AlgebraicGeometry.Space.IsGlueableGlobalSections g f B hX W)
-    (hW : IsAlgebraicSpace B (Spec (.of R)) hX (yoneda.obj W)) :
+    (hW : AlgebraicGeometry.IsAlgebraicSpace B (Spec (.of R)) hX (yoneda.obj W)) :
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX
       (spaceOfSite B (Spec (.of R)) hX W hW) := by
   refine (AlgebraicGeometry.Space.exists_etaleCovering_iff_isGlueable g f hglue B hX _).mp ?_
-  refine ⟨PUnit.{u + 2}, fun _ ↦ W, fun _ ↦ (schemeSpaceIso W).inv, ?_, fun _ ↦ ⟨hWaff, hWglue⟩⟩
-  refine ⟨(schemeSpace W).property, fun _ ↦ hW,
+  refine ⟨PUnit.{u + 2}, fun _ ↦ W, fun _ ↦ (AlgebraicGeometry.schemeSpaceIso W).inv, ?_, fun _ ↦ ⟨hWaff, hWglue⟩⟩
+  refine ⟨(AlgebraicGeometry.schemeSpace W).property, fun _ ↦ hW,
     fun _ ↦ AlgebraicGeometry.Space.isEtale_of_isIso _ _ _ _, ?_⟩
   exact Set.eq_univ_of_univ_subset (Set.subset_iUnion_of_subset PUnit.unit
     (AlgebraicGeometry.Space.pointsMap_surjective_of_isIso _ _ _ _).range_eq.symm.le)
@@ -195,7 +196,7 @@ end Glueable
 
 section Square
 
-variable (B : BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' X : Scheme.{u}) (hU' : B.Contains U')
   (hU : B.Contains U) (hX' : B.Contains X') (hX : B.Contains X)
   (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
   (jU : B.obj hU ⟶ B.obj hX) (jX' : B.obj hX' ⟶ B.obj hX)
@@ -211,7 +212,7 @@ proved once, here, where the square and the algebraic space are abstract: the tw
 below are the associativity of composition in the site, and asking for them anywhere the square
 is a concrete Beauville--Laszlo square instead is asking for them on much larger terms. -/
 theorem baseChange_square_obj_eq (hcomm : gU ≫ jU = gX' ≫ jX')
-    (Y : AlgebraicSpaces B X hX) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     (baseChange B U' U hU' hU gU).obj ((baseChange B U X hU hX jU).obj Y) =
       (baseChange B U' X' hU' hX' gX').obj ((baseChange B X' X hX' hX jX').obj Y) := by
   have h₁ : (baseChange B U' X hU' hX (gU ≫ jU)).obj Y =
@@ -228,7 +229,7 @@ its structure arrow with the middle component identification, so the middle one 
 the comparison of the two iterated base changes is left. -/
 theorem functor_obj_toU_comp_eq_toX'_comp {hcomm : gU ≫ jU = gX' ≫ jX'}
     (G : GlueingFunctorSpec B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm)
-    (Y : AlgebraicSpaces B X hX) :
+    (Y : AlgebraicGeometry.AlgebraicSpaces B X hX) :
     (G.functor.obj Y).obj.left.hom ≫
         (baseChange B U' U hU' hU gU).map (G.overUIso.hom.app Y) ≫
           eqToHom (baseChange_square_obj_eq B U' U X' X hU' hU hX' hX
@@ -242,8 +243,8 @@ end Square
 section Restriction
 
 variable {R R' : Type u} [CommRing R] [CommRing R'] {g : R →+* R'} {f : R}
-  (hglue : _root_.BeauvilleLaszlo.IsGlueingPair g f)
-  {B : BigFppfSite.{u}}
+  (hglue : IsGlueingPair g f)
+  {B : AlgebraicGeometry.BigFppfSite.{u}}
   {hU' : B.Contains (Spec (.of (Localization.Away (g f))))}
   {hU : B.Contains (Spec (.of (Localization.Away f)))}
   {hX' : B.Contains (Spec (.of R'))} {hX : B.Contains (Spec (.of R))}
@@ -275,7 +276,7 @@ noncomputable def affineGlueableRestrictionCompIso :
 /-- Faithfulness of the glueing functor on the affine glueable spaces, in the form in which
 Stacks 0F9S supplies it. -/
 theorem faithful_comp_glueingFunctor
-    (hinj : ∀ Y Z : AlgebraicSpaces B (Spec (.of R)) hX,
+    (hinj : ∀ Y Z : AlgebraicGeometry.AlgebraicSpaces B (Spec (.of R)) hX,
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y →
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Z →
       Function.Injective (fun φ : Y ⟶ Z ↦ G.functor.map φ)) :
@@ -290,3 +291,4 @@ end BeauvilleLaszlo.Space
 
 end
 
+end Stacks

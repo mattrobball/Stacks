@@ -100,15 +100,17 @@ routes through Tags 03F9, 03FJ, 03F7, 01XD and 013P, so it is a consumer of this
 * [Stacks Project, Tag 0GN7](https://stacks.math.columbia.edu/tag/0GN7)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Space
+open _root_.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
@@ -157,14 +159,14 @@ No `@[stacks]` attribute is claimed: Tag 03DX(2) is an equivalence of categories
 one implication of it carrying the other half of its proof as a hypothesis. -/
 theorem isCartesianOnAffineCharts_of_isQuasicoherentOnSite_of_essSurj
     (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ N : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), N.IsQuasicoherentOnSite →
+      ∀ N : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite N) →
         ∃ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent)
           (hM : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M
               (sliceToOver B S hS F Y))),
           Nonempty (N ≅ sliceAssociatedModule B S hS F hF Y M hM)) :
     ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G := fun G hG =>
+      (SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G := fun G hG =>
   isCartesianOnAffineCharts_of_essSurj B S hS F hF G fun Y hY =>
     hEss Y hY (sliceModule B S hS F hF Y G)
       (Stacks.SheafOfModules.isQuasicoherent_over G hG Y)
@@ -185,14 +187,14 @@ No `@[stacks]` attribute is claimed: the essential-surjectivity half of the prop
 is a hypothesis. -/
 theorem isQuasicoherentOnSite_iff_isCartesianOnAffineCharts_of_essSurj
     (hEss : ∀ Y : SmallEtale B S hS F, IsAffine (chartScheme Y) →
-      ∀ N : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), N.IsQuasicoherentOnSite →
+      ∀ N : SheafOfModules.{u} (sliceRingSheaf B S hS F hF Y), (SheafOfModules.IsQuasicoherentOnSite N) →
         ∃ (M : (chartScheme Y).Modules) (_ : M.IsQuasicoherent)
           (hM : Presheaf.IsSheaf ((topology B S hS F).over Y)
             (Stacks.Sites.associatedPresheaf (chartScheme Y) M
               (sliceToOver B S hS F Y))),
           Nonempty (N ≅ sliceAssociatedModule B S hS F hF Y M hM)) :
     ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G := fun G =>
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G := fun G =>
   ⟨isCartesianOnAffineCharts_of_isQuasicoherentOnSite_of_essSurj B S hS F hF hEss G,
     isQuasicoherentOnSite_of_isCartesianOnAffineCharts G⟩
 
@@ -213,8 +215,8 @@ No `@[stacks]` attribute is claimed here: the tag's content is carried by
 restatement. -/
 theorem isCartesianOnAffineCharts_of_isQuasicoherentOnSite :
     ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite → IsCartesianOnAffineCharts G := fun G hG =>
-  _root_.AlgebraicGeometry.Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite
+      (SheafOfModules.IsQuasicoherentOnSite G) → IsCartesianOnAffineCharts G := fun G hG =>
+  Space.isCartesianOnAffineCharts_of_isQuasicoherentOnSite
     B S hS F hF G hG
 
 /-- **Descent, Proposition 03DX (2) for the small étale site of an algebraic space**,
@@ -232,10 +234,11 @@ No `@[stacks]` attribute is claimed here: the tag's content is carried by
 restatement. -/
 theorem isQuasicoherentOnSite_iff_isCartesianOnAffineCharts :
     ∀ G : Modules.{u, u} B S hS F hF,
-      G.IsQuasicoherentOnSite ↔ IsCartesianOnAffineCharts G := fun G =>
-  _root_.AlgebraicGeometry.Space.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts
+      (SheafOfModules.IsQuasicoherentOnSite G) ↔ IsCartesianOnAffineCharts G := fun G =>
+  Space.isQuasicoherentOnSite_iff_isCartesianOnAffineCharts
     B S hS F hF G
 
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

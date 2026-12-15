@@ -21,22 +21,24 @@ datum `F ⇄ H ⇄ G` and the degreewise statement is also available for an arbi
 the stalk alone.
 -/
 
-open CategoryTheory CategoryTheory.Sheaf CategoryTheory.Limits TopologicalSpace Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Sheaf CategoryTheory.Limits TopologicalSpace Opposite
 open scoped DirectSum TensorProduct
 
 universe u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G H : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G H : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-! ### The stalk of a split sheaf of modules -/
 
 /-- The stalk map is functorial: a relation between composites of morphisms of sheaves of modules
 gives the corresponding relation between composites of stalk maps. -/
 theorem stalkMapL_comp_of_comp_eq_comp (x : ↥X) {M N P : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : M ⟶ N) (g : N ⟶ P) (h : M ⟶ P)
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)} (f : M ⟶ N) (g : N ⟶ P) (h : M ⟶ P)
     (hfg : f ≫ g = h) :
     (PresheafOfModules.stalkMapL x g.val).comp (PresheafOfModules.stalkMapL x f.val)
       = PresheafOfModules.stalkMapL x h.val := by
@@ -151,7 +153,7 @@ theorem stalkProdEquivOfSplit_apply (x : ↥X)
 
 /-- **The stalk of a binary biproduct of sheaves of modules is the product of the stalks.** -/
 noncomputable def biprodStalkProdEquiv (F G : SheafOfModules.{u}
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (x : ↥X) :
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)) (x : ↥X) :
     ↑(TopCat.Presheaf.stalk (F ⊞ G).val.presheaf x)
         ≃ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       (↑(TopCat.Presheaf.stalk F.val.presheaf x) ×
@@ -209,9 +211,10 @@ noncomputable def exteriorPowerStalkEquivDirectSumOfSplit (n : ℕ) (x : ↥X)
 end SheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) CommRingCat.{u}}
-  {F G : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  {F G : SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
 
 /-- **The Künneth decomposition of an exterior power of a biproduct, at a stalk.** For sheaves of
 modules `F` and `G` on `X` with chosen exterior algebras, and an exterior algebra of their
@@ -230,3 +233,4 @@ noncomputable def exteriorPowerBiprodStalkEquivDirectSum
   exteriorPowerStalkEquivDirectSumOfStalkSplit AF AG A n x (biprodStalkProdEquiv F G x)
 
 end SheafOfModules
+end Stacks

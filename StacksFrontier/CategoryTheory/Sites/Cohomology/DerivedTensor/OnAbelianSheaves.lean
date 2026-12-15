@@ -130,7 +130,7 @@ namespace CategoryTheory.Limits
 then so does `F`. A discrete diagram is a family of objects, so it lifts through `Φ` objectwise;
 no lifting of morphisms is needed, which is why the statement is for discrete shapes and not
 for a general shape. -/
-theorem preservesColimitsOfShape_discrete_of_essSurj_comp
+theorem _root_.Stacks.CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_essSurj_comp
     {C : Type*} [Category C] {D : Type*} [Category D] {E : Type*} [Category E]
     (Φ : C ⥤ D) [Φ.EssSurj] {I : Type*} [HasColimitsOfShape (Discrete I) C]
     [PreservesColimitsOfShape (Discrete I) Φ]
@@ -165,7 +165,7 @@ theorem preservesColimitsCountable_sheafTensorObj
     (X : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf R)) (I : Type) :
     PreservesColimitsOfShape (Discrete I) ((sheafTensor R).obj X) := by
   have := preservesColimits_sheafTensorObj R X
-  exact preservesColimitsOfShape_discrete_shrink.{u} _ I
+  exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ I
 
 end Stacks.SheafOfModules
 
@@ -174,7 +174,7 @@ namespace HomologicalComplex
 /-- The map of total complexes induced by a morphism in the second variable alone is the
 totalisation of the map of double complexes: `mapBifunctorMap` carries the identity of the
 first variable through `F` before composing, and `F` sends an identity to an identity. -/
-theorem mapBifunctorMap_id_left {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
+theorem _root_.Stacks.HomologicalComplex.mapBifunctorMap_id_left {C₁ C₂ D : Type*} [Category C₁] [Category C₂] [Category D]
     [HasZeroMorphisms C₁] [HasZeroMorphisms C₂] [Preadditive D]
     {I₁ I₂ I : Type*} {c₁ : ComplexShape I₁} {c₂ : ComplexShape I₂} {c : ComplexShape I}
     (F : C₁ ⥤ C₂ ⥤ D) [F.PreservesZeroMorphisms] [∀ X₁, (F.obj X₁).PreservesZeroMorphisms]
@@ -282,7 +282,7 @@ theorem preservesColimitsCountable_tensorFlipObj
     (B : DerivedCategory (Modules R)) (I : Type) :
     PreservesColimitsOfShape (Discrete I) (T.tensor.flip.obj B) := by
   have hQ : PreservesColimitsOfShape (Discrete I) (DerivedCategory.Q (C := Modules R)) :=
-    preservesColimitsOfShape_discrete_shrink.{u} _ I
+    CategoryTheory.Limits.preservesColimitsOfShape_discrete_shrink.{u} _ I
   have key : ∀ L : CochainComplex (Modules R) ℤ, Stacks.SheafOfModules.KFlat R L →
       PreservesColimitsOfShape (Discrete I) (T.tensor.flip.obj (DerivedCategory.Q.obj L)) := by
     intro L hL
@@ -293,7 +293,7 @@ theorem preservesColimitsCountable_tensorFlipObj
     have h₂ : PreservesColimitsOfShape (Discrete I)
         (DerivedCategory.Q ⋙ T.tensor.flip.obj (DerivedCategory.Q.obj L)) :=
       preservesColimitsOfShape_of_natIso (comparisonRightNatIso R T L hL).symm
-    exact preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q _
+    exact CategoryTheory.Limits.preservesColimitsOfShape_discrete_of_essSurj_comp DerivedCategory.Q _
   have := key (kFlatModel R B) (kFlatModel_kFlat R B)
   exact preservesColimitsOfShape_of_natIso (T.tensor.flip.mapIso (kFlatModelIso R B))
 
@@ -531,7 +531,7 @@ def intSheafIsoConstantSheaf :
     (constantSheaf J Ab.{u}).obj (AddCommGrpCat.of (ULift.{u} ℤ)) ≅ intSheaf J :=
   @asIso _ _ _ _ ((presheafToSheaf J Ab.{u}).map (intSheafScalars J))
       ((J.W_iff _).mp (GrothendieckTopology.W_of_isLocallyBijective J (intSheafScalars J))) ≪≫
-    asIso ((sheafificationAdjunction J Ab.{u}).counit.app (intSheaf J))
+    asIso ((CategoryTheory.sheafificationAdjunction J Ab.{u}).counit.app (intSheaf J))
 
 /-- The constant sheaf `ℤ` placed in degree zero: the unit of `- ⊗^{L}_ℤ -`. -/
 abbrev unitObject : DerivedCategory (Sheaf J Ab.{u}) :=

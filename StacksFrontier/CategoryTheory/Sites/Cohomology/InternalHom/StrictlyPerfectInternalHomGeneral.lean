@@ -60,9 +60,10 @@ equates `max u v m` with `m`.
 * [Stacks Project, Tag 08JC](https://stacks.math.columbia.edu/tag/08JC)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe m u v w
 
@@ -478,3 +479,4 @@ def unitOverHomEquiv (B : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringS
 end AlgebraicGeometry.RingedSite.Raised
 
 end
+end Stacks

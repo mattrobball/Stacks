@@ -23,21 +23,23 @@ morphism of schemes `W₀ ×_W R ⟶ W₀ ×_Y Y'` with components the first pro
 * `AlgebraicGeometry.Space.isAffineSpace_pullback_of_isIso_thin`: `X ×_Y Y'` is affine.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   {W : BigFppfOver B S hS} (w : yoneda.obj W ⟶ X)
   (hwe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) w)
   {Y Y' : BigFppfOver B S hS} (φ : X ⟶ yoneda.obj Y) (ψ : Y' ⟶ Y)
-  [Etale ((BigFppfOver.toScheme B S hS).map ψ)]
+  [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ)]
   (β : W ⟶ Y') (hβ : w ≫ φ = yoneda.map (β ≫ ψ))
   {O₀ W₀ : BigFppfOver B S hS} (x₀ : yoneda.obj O₀ ⟶ X) (ι₀ : W₀ ⟶ W) (c₀ : W₀ ⟶ O₀)
   (hsq₀ : IsPullback (yoneda.map ι₀) (yoneda.map c₀) w x₀)
@@ -52,7 +54,7 @@ local instance (priority := high) hasPullback_presheaf_chartIsoAlongThinChart
 /-- The morphism `O₀ ⟶ Y` underlying `x₀ ≫ φ`. -/
 def thinBase : O₀ ⟶ Y := yoneda.preimage (x₀ ≫ φ)
 
-omit [Etale ((BigFppfOver.toScheme B S hS).map ψ)] in
+omit [AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ψ)] in
 include hβ hsq₀ in
 /-- The square formed by `c₀`, `thinBase`, `ι₀ ≫ β` and `ψ` commutes. -/
 theorem thin_condition : c₀ ≫ thinBase B S hS φ x₀ = (ι₀ ≫ β) ≫ ψ := by
@@ -61,7 +63,7 @@ theorem thin_condition : c₀ ≫ thinBase B S hS φ x₀ = (ι₀ ≫ β) ≫ �
     Category.assoc, hβ, ← Functor.map_comp, Category.assoc]
 
 /-- The morphism of the site `W₀ ⟶ O₀ ×_Y Y'` whose invertibility is tested. -/
-def thinComparison : W₀ ⟶ pullback (thinBase B S hS φ x₀) ψ :=
+def thinComparison : W₀ ⟶ Limits.pullback (thinBase B S hS φ x₀) ψ :=
   pullback.lift c₀ (ι₀ ≫ β) (thin_condition B S hS w φ ψ β hβ x₀ ι₀ c₀ hsq₀)
 
 include hwe hX in
@@ -70,14 +72,14 @@ include hwe hX in
 theorem isIso_lift_of_isIso_thin (hx₀ : IsSurjective B S hS x₀)
     (hiso : IsIso (thinComparison B S hS w φ ψ β hβ x₀ ι₀ c₀ hsq₀)) :
     IsIso (pullback.lift w (yoneda.map β) (by rw [hβ, Functor.map_comp]) :
-      yoneda.obj W ⟶ pullback φ (yoneda.map ψ)) := by
-  set f : yoneda.obj W ⟶ pullback φ (yoneda.map ψ) :=
+      yoneda.obj W ⟶ Limits.pullback φ (yoneda.map ψ)) := by
+  set f : yoneda.obj W ⟶ Limits.pullback φ (yoneda.map ψ) :=
     pullback.lift w (yoneda.map β) (by rw [hβ, Functor.map_comp])
   have hf_fst : f ≫ pullback.fst φ (yoneda.map ψ) = w := pullback.lift_fst _ _ _
   have hf_snd : f ≫ pullback.snd φ (yoneda.map ψ) = yoneda.map β := pullback.lift_snd _ _ _
   have hY : IsAlgebraicSpace B S hS (yoneda.obj Y) := isAlgebraicSpace_yoneda B S hS Y
   have hY' : IsAlgebraicSpace B S hS (yoneda.obj Y') := isAlgebraicSpace_yoneda B S hS Y'
-  have hA : IsAlgebraicSpace B S hS (pullback φ (yoneda.map ψ)) :=
+  have hA : IsAlgebraicSpace B S hS (Limits.pullback φ (yoneda.map ψ)) :=
     isAlgebraicSpace_pullback B S hS φ (yoneda.map ψ) hX hY' hY
   have hfst : IsEtale B S hS (pullback.fst φ (yoneda.map ψ)) := by
     have h := isEtale_pullback_snd_yoneda_map (t := ψ) inferInstance φ
@@ -88,12 +90,12 @@ theorem isIso_lift_of_isIso_thin (hx₀ : IsSurjective B S hS x₀)
   have hfe : IsEtale B S hS f :=
     isEtale_of_isEtale_over B S hS (isAlgebraicSpace_yoneda B S hS W) hA hX f w _
       ((isEtale_iff_presheaf_of_yoneda B S hS w).2 hwe) hfst hf_fst
-  set A₀ := pullback (thinBase B S hS φ x₀) ψ
+  set A₀ := Limits.pullback (thinBase B S hS φ x₀) ψ
   have hcond : (yoneda.map (pullback.fst (thinBase B S hS φ x₀) ψ) ≫ x₀) ≫ φ =
       yoneda.map (pullback.snd (thinBase B S hS φ x₀) ψ) ≫ yoneda.map ψ := by
     rw [Category.assoc, ← Functor.map_preimage yoneda (x₀ ≫ φ), ← Functor.map_comp,
       ← Functor.map_comp, ← thinBase, pullback.condition]
-  set p : yoneda.obj A₀ ⟶ pullback φ (yoneda.map ψ) :=
+  set p : yoneda.obj A₀ ⟶ Limits.pullback φ (yoneda.map ψ) :=
     pullback.lift (yoneda.map (pullback.fst _ _) ≫ x₀) (yoneda.map (pullback.snd _ _)) hcond
   have hp_fst : p ≫ pullback.fst φ (yoneda.map ψ) =
       yoneda.map (pullback.fst (thinBase B S hS φ x₀) ψ) ≫ x₀ := pullback.lift_fst _ _ _
@@ -140,12 +142,13 @@ include hwe hX in
 /-- If `W` is affine, `x₀` is surjective and `thinComparison` is an isomorphism, then the
 algebraic space `X ×_Y Y'` is affine. -/
 theorem isAffineSpace_pullback_of_isIso_thin
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (hx₀ : IsSurjective B S hS x₀)
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W)] (hx₀ : IsSurjective B S hS x₀)
     (hiso : IsIso (thinComparison B S hS w φ ψ β hβ x₀ ι₀ c₀ hsq₀)) :
-    IsAffineSpace B S hS (pullback φ (yoneda.map ψ)) := by
+    IsAffineSpace B S hS (Limits.pullback φ (yoneda.map ψ)) := by
   have := isIso_lift_of_isIso_thin B S hS hX w hwe φ ψ β hβ x₀ ι₀ c₀ hsq₀ hx₀ hiso
   exact (isAffineSpace_yoneda B S hS W inferInstance).of_iso (@asIso _ _ _ _ _ this)
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

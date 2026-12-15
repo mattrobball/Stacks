@@ -150,7 +150,7 @@ product `Stacks.GradedSections.mul` of the section ring, so no transport of cohe
 
 open CategoryTheory Opposite TopologicalSpace
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open Stacks.AlgebraicGeometry.ProjTwistSections
 
@@ -194,10 +194,10 @@ theorem isGoodOpen_degreeOpen (d : ℕ) :
 
 /-- The twist `𝒪_{U_d}(nd)` is an invertible sheaf on `U_d`. -/
 theorem isInvertible_pullback_twistingSheaf_degreeOpen (d : ℕ) (n : ℤ) :
-    SheafOfModules.IsInvertible (degreeOpen 𝒜 d).toScheme.presheaf
+    Stacks.SheafOfModules.IsInvertible (degreeOpen 𝒜 d).toScheme.presheaf
       (degreeOpen 𝒜 d).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι).obj
-        (twistingSheaf 𝒜 ((d : ℤ) * n))) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((d : ℤ) * n))) :=
   (isGoodOpen_degreeOpen 𝒜 d).1 n
 
 /-- The multiplication map `𝒪(nd) ⊗ 𝒪(md) → 𝒪(nd + md)` restricts to an isomorphism on
@@ -219,7 +219,7 @@ abbrev toProj (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) : Y ⟶ AlgebraicGeometr
 
 /-- The pullback `φ⁎𝒪_X(m)` of a twist along a morphism through `U_d`. -/
 abbrev pullbackTwist (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (m : ℤ) : Y.Modules :=
-  (Scheme.Modules.pullback (toProj 𝒜 φ)).obj (twistingSheaf 𝒜 m)
+  (Scheme.Modules.pullback (toProj 𝒜 φ)).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 m)
 
 /-- **Equation 27.12.0.3, in degree `n`.** The degree-`n` component of `ψ^d_φ`: a homogeneous
 element of `S` of degree `nd` is sent to the pullback along `φ` of the global section of
@@ -227,20 +227,20 @@ element of `S` of degree `nd` is sent to the pullback along `φ` of the global s
 def psiPullbackHom (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (n : ℕ) :
     𝒜 (n * d) →+ (pullbackTwist 𝒜 φ ((n * d : ℕ) : ℤ)).val.obj (op (⊤ : Y.Opens)) :=
   AddMonoidHom.mk'
-    (fun a => pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) ⊤ ⊤
-      (by simp) (degreeSection 𝒜 (n * d) a))
+    (fun a => pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) ⊤ ⊤
+      (by simp) (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) a))
     (fun a b => by
-      rw [show degreeSection 𝒜 (n * d) (a + b) =
-          degreeSection 𝒜 (n * d) a + degreeSection 𝒜 (n * d) b from
-        map_add (degreeSectionHom 𝒜 (n * d)) a b]
+      rw [show ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) (a + b) =
+          ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) a + ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) b from
+        map_add (ProjectiveSpectrum.Proj.degreeSectionHom 𝒜 (n * d)) a b]
       exact map_add _ _ _)
 
 /-- The value of `ψ^d_φ` on a homogeneous element is the pullback of the corresponding global
 section of `𝒪_X(nd)`. -/
 theorem psiPullbackHom_apply (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (n : ℕ) (a : 𝒜 (n * d)) :
     psiPullbackHom 𝒜 φ n a =
-      pullbackSectionHom (toProj 𝒜 φ) (twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) ⊤ ⊤ (by simp)
-        (degreeSection 𝒜 (n * d) a) :=
+      pullbackSectionHom (toProj 𝒜 φ) (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((n * d : ℕ) : ℤ)) ⊤ ⊤ (by simp)
+        (ProjectiveSpectrum.Proj.degreeSection 𝒜 (n * d) a) :=
   rfl
 
 /-- The degree-`n` piece of the Veronese subring `S^{(d)}` consists of degree-`nd` elements
@@ -300,7 +300,7 @@ theorem nonvanishingLocus_psiPullbackHom_one (φ : Y ⟶ (degreeOpen 𝒜 d).toS
         (AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) : Set (AlgebraicGeometry.Proj 𝒜)) :=
   Eq.trans
     (nonvanishingLocus_pullbackSectionHom (toProj 𝒜 φ)
-      (twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ)) (by simp) (degreeSection 𝒜 (1 * d) f))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ)) (by simp) (ProjectiveSpectrum.Proj.degreeSection 𝒜 (1 * d) f))
     (Set.ext fun y =>
       Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'
         𝒜 d 1 f (degreeOpen_le_whereInvertible 𝒜 d (φ.base y).property))
@@ -336,16 +336,16 @@ theorem isInvertibleModule_pullbackTwist_one (φ : Y ⟶ (degreeOpen 𝒜 d).toS
   have hdeg : ((1 * d : ℕ) : ℤ) = (d : ℤ) * 1 := by push_cast; ring
   have h1 : Stacks.Ample.IsInvertibleModule (degreeOpen 𝒜 d).toScheme
       ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι).obj
-        (twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ))) := by
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ))) := by
     rw [hdeg]
     exact isInvertible_pullback_twistingSheaf_degreeOpen 𝒜 d 1
   have h2 : Stacks.Ample.IsInvertibleModule Y
       ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι ⋙ Scheme.Modules.pullback φ).obj
-        (twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ))) :=
+        (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ))) :=
     Stacks.InvertiblePullback.isInvertibleModule_pullback φ _
   exact Stacks.SheafOfModules.isInvertible_of_iso _ _
     ((Scheme.Modules.pullbackComp φ (degreeOpen 𝒜 d).ι).app
-      (twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ)))
+      (ProjectiveSpectrum.Proj.twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ)))
 
 /-- **Stacks Project, Equation 27.12.0.3, global generation.** The invertible sheaf
 `φ⁎𝒪_X(d)` is generated by the global sections in the image of the degree-one component

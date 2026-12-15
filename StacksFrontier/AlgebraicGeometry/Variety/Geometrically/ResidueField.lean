@@ -32,25 +32,28 @@ identification between `y` and the point reconstructed from that prime.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits IsIso
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Pullback
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Pullback
 
 /-- **Stacks Project, Tag 0C4Y (residue field).** If `y` is a point of the base change of a
 scheme over `k` to a field extension `K/k`, its residue field is canonically isomorphic to the
 residue field at the corresponding prime of `κ(x) ⊗[k] K`. -/
 @[stacks 0C4Y "residue_field"]
 public theorem isIso_residueFieldMap_to_residueField_specOfPoint
-    {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
-    (y : (pullback f g : Scheme)) :
-    let T := Scheme.Pullback.Triplet.ofPoint y
-    let p := Scheme.Pullback.SpecOfPoint y
-    IsIso (((pullback f g : Scheme).residueFieldCongr
-        (Scheme.Pullback.SpecTensorTo_SpecOfPoint y).symm).hom ≫
+    {X Y S : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
+    (y : (pullback f g : AlgebraicGeometry.Scheme)) :
+    let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint y
+    let p := AlgebraicGeometry.Scheme.Pullback.SpecOfPoint y
+    IsIso (((pullback f g : AlgebraicGeometry.Scheme).residueFieldCongr
+        (AlgebraicGeometry.Scheme.Pullback.SpecTensorTo_SpecOfPoint y).symm).hom ≫
       T.SpecTensorTo.residueFieldMap p ≫
-      (Scheme.Spec.residueFieldIso T.tensor p).hom) :=
+      (AlgebraicGeometry.Scheme.Spec.residueFieldIso T.tensor p).hom) :=
   comp_isIso' inferInstance (isIso_residueFieldMap_specTensorTo_comp_residueFieldIso _ _)
 
 end AlgebraicGeometry.Scheme.Pullback
+end Stacks

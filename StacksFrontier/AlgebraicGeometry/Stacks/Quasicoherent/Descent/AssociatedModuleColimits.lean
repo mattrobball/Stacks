@@ -144,15 +144,17 @@ colimits on a scheme is proved for the former.
 * [Stacks Project, Tag 01LA](https://stacks.math.columbia.edu/tag/01LA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe uK vK u
 
 namespace AlgebraicGeometry.BigFppfOver
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The associated-module functor, retyped so that its source carries the category instance of
 `SheafOfModules.{u} S.ringCatSheaf`.
@@ -292,3 +294,4 @@ public theorem preservesColimitsOfSize_of_isoAssociatedModule
 end AlgebraicGeometry.BigFppfOver
 
 end
+end Stacks

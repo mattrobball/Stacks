@@ -35,7 +35,7 @@ symmetric monoidal structure of the derived category (Stacks 0FPB).
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
-open RingedSpaceModuleAdjunction TopologicalSpace
+open _root_.Stacks.RingedSpaceModuleAdjunction TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 
 universe u
@@ -64,7 +64,7 @@ of `K` with its derived dual (Stacks 0FPC). -/
 def dualHomEquiv (K : Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Rc)
     (hK : (Stacks.SheafOfModules.ringedSite Rc).IsPerfect K)
     (Q : ObjectProperty (Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Rc)) :
-    ShiftedHom.NaturalHomEquiv (𝟭 _)
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 _)
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Rc).obj K)
       (Stacks.SheafOfModules.derivedDual Rc K) (derivedUnit Rc) Q :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Rc
@@ -91,7 +91,7 @@ def rightDualHomEquiv {C : Type*} [Category C]
     (F : C ⥤ Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Rc)
     (P : Stacks.SheafOfModules.DerivedMonoidal.DerivedModules Rc)
     (hP : (Stacks.SheafOfModules.ringedSite Rc).IsPerfect P) (Q : ObjectProperty C) :
-    ShiftedHom.NaturalHomEquiv F
+    CategoryTheory.ShiftedHom.NaturalHomEquiv F
       (F ⋙ (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Rc).flip.obj
         (Stacks.SheafOfModules.derivedDual Rc P)) P (derivedUnit Rc) Q :=
   letI := Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedMonoidal Rc
@@ -139,7 +139,7 @@ variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 def adjunctionHomEquiv {C : Type*} [Category C]
     (F : C ⥤ DerivedCategory (SheafOfModules.{u} (structureSheafRing X)))
     (A : DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))) (Q : ObjectProperty C) :
-    ShiftedHom.NaturalHomEquiv F (F ⋙ derivedPushforward f) ((derivedPullback f).obj A) A Q where
+    CategoryTheory.ShiftedHom.NaturalHomEquiv F (F ⋙ derivedPushforward f) ((derivedPullback f).obj A) A Q where
   equiv N _ := (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedAdjunction f).homEquiv
     A (F.obj N)
   naturality _ _ g x :=
@@ -153,7 +153,7 @@ def projectionFormulaHomEquiv (E : DerivedCategory (SheafOfModules.{u} (structur
     (Q : ObjectProperty (DerivedCategory (SheafOfModules.{u} (structureSheafRing Y))))
     (hQ : ∀ N, Q N →
       IsIso (Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap f E N)) :
-    ShiftedHom.NaturalHomEquiv
+    CategoryTheory.ShiftedHom.NaturalHomEquiv
       ((derivedPullback f ⋙ (Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor
         X.sheaf).obj E) ⋙ derivedPushforward f)
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf).obj
@@ -236,12 +236,12 @@ variable (Q : ObjectProperty (DerivedCategory (SheafOfModules.{u} (structureShea
 /-- **`Hom(P, Φ N) ≃ Hom(𝒪_Y, K(P) ⊗^L N)`**, naturally in `N` in a class at which the
 projection-formula morphism for `P^∨ ⊗^L 𝒢` is invertible. -/
 def perfectStageHomEquiv :
-    ShiftedHom.NaturalHomEquiv (pullbackTensorDerivedFunctor hG)
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (pullbackTensorDerivedFunctor hG)
       ((Stacks.DerivedTensor.RingedSite.derivedTensorProductFunctor Y.sheaf).obj
         (stageK f (G := G) P)) P (derivedUnit Y.sheaf) Q :=
   (rightDualHomEquiv X.sheaf (pullbackTensorDerivedFunctor hG) P hP Q).trans
-    ((ShiftedHom.NaturalHomEquiv.ofIso (stageTensorIso f hG P)).trans
-      ((ShiftedHom.NaturalHomEquiv.ofIsoSource
+    ((CategoryTheory.ShiftedHom.NaturalHomEquiv.ofIso (stageTensorIso f hG P)).trans
+      ((CategoryTheory.ShiftedHom.NaturalHomEquiv.ofIsoSource
           (Stacks.Cohomology.DerivedPullbackUnit.derivedPullbackUnitIso f)).trans
         ((adjunctionHomEquiv f _ _ Q).trans
           (projectionFormulaHomEquiv f (stageSource (G := G) P) _ Q hQ))))
@@ -254,7 +254,7 @@ variable (hK : (Stacks.SheafOfModules.ringedSite Y.sheaf).IsPerfect (stageK f (G
 
 /-- **`Hom(L(P), N) ≃ Hom(P, Φ N)`**, naturally in `N`, for `K(P)` perfect. -/
 def perfectStageDualEquiv :
-    ShiftedHom.NaturalHomEquiv (𝟭 _) (pullbackTensorDerivedFunctor hG) (stageL f (G := G) P) P Q :=
+    CategoryTheory.ShiftedHom.NaturalHomEquiv (𝟭 _) (pullbackTensorDerivedFunctor hG) (stageL f (G := G) P) P Q :=
   (dualHomEquiv Y.sheaf (stageK f (G := G) P) hK Q).trans
     (perfectStageHomEquiv f hG P hP Q hQ).symm
 

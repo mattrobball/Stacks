@@ -65,11 +65,13 @@ ringed topos.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.CategoryTheory.Sheaf
 
 universe u
 
 namespace SheafOfModules.DifferentialGradedModule
+open scoped _root_.SheafOfModules
 
 open Stacks.Sheaves.RingedToposModules
 
@@ -80,8 +82,8 @@ attribute [local instance] Stacks.TensorSheafWorld.monoidalCategory
 
 variable {X Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   {f : RingedToposHom X Y}
-  {A A' : DifferentialGradedAlgebra.{u, u} (toRingCat X.J X.O)}
-  {B : DifferentialGradedAlgebra.{u, u} (toRingCat Y.J Y.O)}
+  {A A' : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat X.J X.O)}
+  {B : DifferentialGradedAlgebra.{u, u} (CategoryTheory.Sheaf.toRingCat Y.J Y.O)}
   {φ : B ⟶ toposPushforwardAlgebra (Osharp := X.O) (Psharp := Y.O)
     (toposDirectImageModules (X := X) (Y := Y) f) A} {hφ : φ.IsUnital}
 
@@ -123,10 +125,10 @@ quasi-isomorphisms between flat objects to a quasi-isomorphism.** The cone of th
 quasi-isomorphism receives only the zero morphism from a flat module, so its direct image is
 acyclic, and that direct image is the cone of the direct image of the quasi-isomorphism. -/
 theorem quasiIso_toposPushforward_map {H J : DifferentialGradedModule.{u, u, u} A}
-    (hH : (quasiIsomorphisms.{u, u, u} A).IsLocalOn (IsFlatObj (X := X))
-      ((HomotopyCategory.quotient A).obj H))
-    (hJ : (quasiIsomorphisms.{u, u, u} A).IsLocalOn (IsFlatObj (X := X))
-      ((HomotopyCategory.quotient A).obj J))
+    (hH : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) (IsFlatObj (X := X))
+      ((HomotopyCategory.quotient A).obj H)))
+    (hJ : (CategoryTheory.MorphismProperty.IsLocalOn (quasiIsomorphisms.{u, u, u} A) (IsFlatObj (X := X))
+      ((HomotopyCategory.quotient A).obj J)))
     (s : H ⟶ J) (hs : QuasiIso s.toHomologicalComplex) :
     QuasiIso ((toposPushforward (toposDirectImageModules (X := X) (Y := Y) f) φ hφ).map
       s).toHomologicalComplex := by
@@ -211,11 +213,11 @@ theorem exists_iso_rightDerived_toposPushforward_comp_sheafHom
     (hRH : RH.IsRightDerivedFunctor βH (quasiIsomorphisms.{u, u, u} A')) :
     ∃ e : RT ≅ RH ⋙ derivedToposPushforward f A B φ hφ, ∀ K : HomotopyCategory.{u, u, u} A',
       βT.app K ≫ e.hom.app ((toDerivedCategory.{u, u, u} A').obj K) =
-        (Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ)).app K := by
+        (CategoryTheory.Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ)).app K := by
   have : (RH ⋙ derivedToposPushforward f A B φ hφ).IsRightDerivedFunctor
-      (Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ))
+      (CategoryTheory.Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ))
       (quasiIsomorphisms.{u, u, u} A') :=
-    Functor.isRightDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A') βH
+    CategoryTheory.Functor.isRightDerivedFunctor_comp_of_isIso (quasiIsomorphisms.{u, u, u} A') βH
       (derivedToposPushforwardUnit f A B φ hφ)
       (fun Z => IsKInjective Z.as ∧ GradedInjective Z.as)
       (exists_quasiIso_isDGInjective_topos X A')
@@ -225,7 +227,7 @@ theorem exists_iso_rightDerived_toposPushforward_comp_sheafHom
       (fun I hI => isIso_derivedToposPushforwardUnit_app_sheafHom f φ hφ N (I := I.as)
         ⟨hI.2, hI.1⟩)
   refine ⟨Functor.rightDerivedUnique RT (RH ⋙ derivedToposPushforward f A B φ hφ) βT
-    (Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ))
+    (CategoryTheory.Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ))
     (quasiIsomorphisms.{u, u, u} A'), fun K => ?_⟩
   rw [Functor.rightDerivedNatIso_hom, Functor.rightDerivedNatTrans_app, Iso.refl_hom,
     NatTrans.id_app]
@@ -248,7 +250,7 @@ theorem exists_iso_rightDerived_toposPushforwardSheafHom
     ∃ e : RT ≅ RH ⋙ derivedToposPushforward f A B φ hφ, ∀ K : HomotopyCategory.{u, u, u} A',
       βT.app K ≫ e.hom.app ((toDerivedCategory.{u, u, u} A').obj K) =
         eqToHom (by rw [homotopyToposPushforwardSheafHom_eq_comp]) ≫
-          (Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ)).app K := by
+          (CategoryTheory.Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ)).app K := by
   have key : ∀ (T : HomotopyCategory.{u, u, u} A' ⥤ HomotopyCategory.{u, u, u} B)
       (hT : T = homotopySheafHomFunctor (sheafHomHomotopyExtension N) ⋙
         homotopyToposPushforward (toposDirectImageModules (X := X) (Y := Y) f) φ hφ)
@@ -258,7 +260,7 @@ theorem exists_iso_rightDerived_toposPushforwardSheafHom
       ∃ e : RT ≅ RH ⋙ derivedToposPushforward f A B φ hφ, ∀ K : HomotopyCategory.{u, u, u} A',
         βT.app K ≫ e.hom.app ((toDerivedCategory.{u, u, u} A').obj K) =
           eqToHom (by rw [hT]) ≫
-            (Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ)).app K := by
+            (CategoryTheory.Functor.rightDerivedCompUnit βH (derivedToposPushforwardUnit f A B φ hφ)).app K := by
     intro T hT RT βT _
     subst hT
     obtain ⟨e, he⟩ :=
@@ -315,7 +317,7 @@ theorem exists_iso_derivedToposPushforwardSheafHom_fac
             e.hom.app ((toDerivedCategory.{u, u, u} A').obj K) =
           eqToHom (congrArg (fun T => (T ⋙ toDerivedCategory.{u, u, u} B).obj K)
               (homotopyToposPushforwardSheafHom_eq_comp f φ hφ N)) ≫
-            (Functor.rightDerivedCompUnit (derivedSheafHomUnitTopos N)
+            (CategoryTheory.Functor.rightDerivedCompUnit (derivedSheafHomUnitTopos N)
               (derivedToposPushforwardUnit f A B φ hφ)).app K := by
   have : (derivedToposPushforwardSheafHom f φ hφ N).IsRightDerivedFunctor
       (derivedToposPushforwardSheafHomUnit f φ hφ N) (quasiIsomorphisms.{u, u, u} A') :=
@@ -351,3 +353,4 @@ theorem exists_iso_derivedToposPushforwardSheafHom
 
 end SheafOfModules.DifferentialGradedModule
 
+end Stacks

@@ -98,8 +98,8 @@ public theorem syntomic_freeConormal_isRelativeGlobalCompleteIntersection
           (Algebra.relativeDimensionAt_comap_eq (R := R) g T qT)
       let : Algebra.IsRelativeGlobalCompleteIntersection R T := hlocal
       obtain ⟨m, t, Q, hQ⟩ := hlocal.out
-      let : Q.IsRelativeGlobalCompleteIntersection := hQ
-      obtain ⟨bQ, _⟩ := Q.exists_basis_cotangent_relation
+      let : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Q) := hQ
+      obtain ⟨bQ, _⟩ := (Stacks.Algebra.Presentation.exists_basis_cotangent_relation Q)
       let K := qT.ResidueField
       let bT : Module.Basis (Fin r) T (T ⊗[S] P₀.toExtension.Cotangent) := b₀.baseChange T
       let bK : Module.Basis (Fin r) K
@@ -159,7 +159,7 @@ public theorem syntomic_freeConormal_isRelativeGlobalCompleteIntersection
         (Fin (Nat.card (Unit ⊕ Fin r))) :=
       P.reindex (Finite.equivFin (Unit ⊕ Fin n)).symm
         (Finite.equivFin (Unit ⊕ Fin r)).symm
-    have hPfin : Pfin.IsRelativeGlobalCompleteIntersection :=
+    have hPfin : (Stacks.Algebra.Presentation.IsRelativeGlobalCompleteIntersection Pfin) :=
       Algebra.Presentation.isRelativeGlobalCompleteIntersection_of_relativeDimensionAt_add_le
         Pfin hdim
     refine ⟨fun p _ hnt => ?_⟩

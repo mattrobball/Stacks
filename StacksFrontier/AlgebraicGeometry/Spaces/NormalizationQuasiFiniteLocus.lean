@@ -102,31 +102,33 @@ representability of `f` is needed a second time.
 * [Stacks Project, Tag 081V](https://stacks.math.columbia.edu/tag/081V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Zariski's main theorem for schemes, in the form used on a chart -/
 
 section SchemeLevel
 
 /-- The range of a composite, on the underlying spaces. -/
-private theorem range_comp_base {A C D : Scheme.{u}} (g : A ⟶ C) (h : C ⟶ D) :
+private theorem range_comp_base {A C D : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ C) (h : C ⟶ D) :
     Set.range (g ≫ h).base = h.base '' Set.range g.base := by
   ext t
   simp only [Set.mem_range, Set.mem_image]
   constructor
   · rintro ⟨s, rfl⟩
-    exact ⟨g s, ⟨s, rfl⟩, Scheme.Hom.comp_apply g h s⟩
+    exact ⟨g s, ⟨s, rfl⟩, AlgebraicGeometry.Scheme.Hom.comp_apply g h s⟩
   · rintro ⟨y, ⟨s, rfl⟩, rfl⟩
-    exact ⟨s, (Scheme.Hom.comp_apply g h s).symm⟩
+    exact ⟨s, (AlgebraicGeometry.Scheme.Hom.comp_apply g h s).symm⟩
 
 /-- Precomposing with a surjection does not change the range. -/
-private theorem range_comp_base_of_surjective {A C D : Scheme.{u}} (g : A ⟶ C) (h : C ⟶ D)
+private theorem range_comp_base_of_surjective {A C D : AlgebraicGeometry.Scheme.{u}} (g : A ⟶ C) (h : C ⟶ D)
     (hg : Function.Surjective g.base) : Set.range (g ≫ h).base = Set.range h.base := by
   rw [range_comp_base, hg.range_eq, Set.image_univ]
 
@@ -140,18 +142,18 @@ open `U` of the normalization whose inverse image is the quasi-finite locus and 
 canonical morphism restricts to an isomorphism; being an isomorphism that restriction is
 surjective, so `U` is the image of the quasi-finite locus and the open of the tag is pinned
 down. -/
-theorem preimage_range_quasiFiniteLocus_comp_toNormalization {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f] :
+theorem preimage_range_quasiFiniteLocus_comp_toNormalization {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f] :
     f.toNormalization.base ⁻¹' Set.range (f.quasiFiniteLocus.ι ≫ f.toNormalization).base =
       (f.quasiFiniteLocus : Set X) := by
-  obtain ⟨U, hiso, he⟩ := Scheme.Hom.exists_isIso_morphismRestrict_toNormalization f
-  have hsurj : Function.Surjective (f.toNormalization ∣_ U).base := Surjective.surj
+  obtain ⟨U, hiso, he⟩ := AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization f
+  have hsurj : Function.Surjective (f.toNormalization ∣_ U).base := AlgebraicGeometry.Surjective.surj
   have hpre : f.toNormalization.base ⁻¹' (U : Set _) = (f.quasiFiniteLocus : Set X) := he
   have hrange : Set.range (f.quasiFiniteLocus.ι ≫ f.toNormalization).base = (U : Set _) := by
     ext y
     constructor
     · rintro ⟨x, rfl⟩
-      rw [Scheme.Hom.comp_apply]
+      rw [AlgebraicGeometry.Scheme.Hom.comp_apply]
       exact (Set.ext_iff.1 hpre (f.quasiFiniteLocus.ι x)).2 x.property
     · intro hy
       obtain ⟨z, hz⟩ := hsurj ⟨y, hy⟩
@@ -160,7 +162,7 @@ theorem preimage_range_quasiFiniteLocus_comp_toNormalization {X Y : Scheme.{u}} 
         exact z.property
       have h2 : U.ι ((f.toNormalization ∣_ U) z) =
           f.toNormalization ((f.toNormalization ⁻¹ᵁ U).ι z) := by
-        rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
+        rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.morphismRestrict_ι]
       rw [hz] at h2
       exact ⟨(⟨((f.toNormalization ⁻¹ᵁ U).ι z : X), hzmem⟩ :
         ((f.quasiFiniteLocus : Set X) : Type u)), h2.symm⟩
@@ -168,9 +170,9 @@ theorem preimage_range_quasiFiniteLocus_comp_toNormalization {X Y : Scheme.{u}} 
 
 section ChartComparison
 
-variable {X Y Z : Scheme.{u}} (f : X ⟶ Y)
-    [LocallyOfFiniteType f] [IsSeparated f] [QuasiCompact f]
-    {Q : Scheme.{u}} (j : Q ⟶ X) [IsOpenImmersion j]
+variable {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.QuasiCompact f]
+    {Q : AlgebraicGeometry.Scheme.{u}} (j : Q ⟶ X) [AlgebraicGeometry.IsOpenImmersion j]
     (hj : Set.range j.base = (f.quasiFiniteLocus : Set X))
     (ρ : X ⟶ Z) (e : Z ≅ f.normalization) (hρ : ρ ≫ e.hom = f.toNormalization)
 
@@ -180,18 +182,18 @@ include hj hρ
 target with the relative normalization, the inclusion of the quasi-finite locus followed by the
 canonical morphism to the normalization. -/
 private theorem comp_eq_isoOfRangeEq_comp :
-    j ≫ ρ = (IsOpenImmersion.isoOfRangeEq j f.quasiFiniteLocus.ι
-        (hj.trans (Scheme.Opens.range_ι _).symm)).hom ≫
+    j ≫ ρ = (AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j f.quasiFiniteLocus.ι
+        (hj.trans (AlgebraicGeometry.Scheme.Opens.range_ι _).symm)).hom ≫
       (f.quasiFiniteLocus.ι ≫ f.toNormalization) ≫ e.inv := by
-  have hcalc : j ≫ ρ = ((IsOpenImmersion.isoOfRangeEq j f.quasiFiniteLocus.ι
-      (hj.trans (Scheme.Opens.range_ι _).symm)).hom ≫ f.quasiFiniteLocus.ι) ≫
+  have hcalc : j ≫ ρ = ((AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq j f.quasiFiniteLocus.ι
+      (hj.trans (AlgebraicGeometry.Scheme.Opens.range_ι _).symm)).hom ≫ f.quasiFiniteLocus.ι) ≫
       (f.toNormalization ≫ e.inv) := by
-    rw [IsOpenImmersion.isoOfRangeEq_hom_fac, (Iso.eq_comp_inv e).2 hρ]
+    rw [AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq_hom_fac, (Iso.eq_comp_inv e).2 hρ]
   rw [hcalc]
   simp
 
 /-- **Zariski's main theorem for schemes, the open immersion, in the form used on a chart.** -/
-theorem isOpenImmersion_comp_of_range_eq_quasiFiniteLocus : IsOpenImmersion (j ≫ ρ) := by
+theorem isOpenImmersion_comp_of_range_eq_quasiFiniteLocus : AlgebraicGeometry.IsOpenImmersion (j ≫ ρ) := by
   rw [comp_eq_isoOfRangeEq_comp f j hj ρ e hρ]
   infer_instance
 
@@ -199,8 +201,8 @@ theorem isOpenImmersion_comp_of_range_eq_quasiFiniteLocus : IsOpenImmersion (j �
 theorem preimage_range_comp_eq_quasiFiniteLocus :
     ρ.base ⁻¹' Set.range (j ≫ ρ).base = (f.quasiFiniteLocus : Set X) := by
   rw [comp_eq_isoOfRangeEq_comp f j hj ρ e hρ,
-    range_comp_base_of_surjective _ _ Surjective.surj, range_comp_base, (Iso.eq_comp_inv e).2 hρ,
-    preimage_comp_base, Set.preimage_image_eq _ (Scheme.Hom.injective e.inv),
+    range_comp_base_of_surjective _ _ AlgebraicGeometry.Surjective.surj, range_comp_base, (Iso.eq_comp_inv e).2 hρ,
+    preimage_comp_base, Set.preimage_image_eq _ (AlgebraicGeometry.Scheme.Hom.injective e.inv),
     preimage_range_quasiFiniteLocus_comp_toNormalization f]
 
 end ChartComparison
@@ -211,7 +213,7 @@ namespace Space
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
@@ -260,10 +262,10 @@ theorem isOpenImmersion_of_isPullback_of_surjective_of_etale
     (hG : IsAlgebraicSpace B S hS G) {φ : F ⟶ G} {V : BigFppfOver B S hS}
     {b : yoneda.obj V ⟶ G}
     (hbs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b)
     (hbe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b)
     {g : P ⟶ F} {k : P ⟶ yoneda.obj V} (hpb : IsPullback g k φ b)
     (hk : IsOpenImmersion B S hS k) : IsOpenImmersion B S hS φ := by
@@ -281,9 +283,9 @@ theorem isOpenImmersion_and_preimage_range_eq_of_isPullback
     (hft : IsLocallyOfFiniteType B S hS f) {W XW W' : BigFppfOver B S hS}
     {w : yoneda.obj W ⟶ Y} {p : XW ⟶ W} {a : yoneda.obj XW ⟶ X}
     (hsq : IsPullback a (yoneda.map p) f w)
-    [LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p)]
+    [AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map p)]
     [_root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map p)]
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map p)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p)]
     (r : XW ⟶ W') (e : (BigFppfOver.toScheme B S hS).obj W' ≅
       ((BigFppfOver.toScheme B S hS).map p).normalization)
     (hre : (BigFppfOver.toScheme B S hS).map r ≫ e.hom =
@@ -314,7 +316,7 @@ theorem isOpenImmersion_and_preimage_range_eq_of_isPullback
       ((BigFppfOver.toScheme B S hS).map (i ≫ r)).opensRange =
       ((BigFppfOver.toScheme B S hS).map p).quasiFiniteLocus := by
     refine Opens.ext ?_
-    rw [Scheme.Hom.coe_preimage, Scheme.Hom.coe_opensRange, Functor.map_comp]
+    rw [AlgebraicGeometry.Scheme.Hom.coe_preimage, AlgebraicGeometry.Scheme.Hom.coe_opensRange, Functor.map_comp]
     exact preimage_range_comp_eq_quasiFiniteLocus _ _ hirange _ e hre
   rw [hPeq, hcomp]
   refine ⟨MorphismProperty.RespectsIso.precomp _ _ _
@@ -322,7 +324,7 @@ theorem isOpenImmersion_and_preimage_range_eq_of_isPullback
   have hepi : Epi (rangeIsoOfMono B S hS (yoneda.map i)).inv := IsIso.epi_of_iso _
   rw [Subfunctor.range_comp,
     Subfunctor.range_eq_top (p := (rangeIsoOfMono B S hS (yoneda.map i)).inv), Subfunctor.image_top,
-    range_yoneda_map_eq_subspaceOfOpens B S hS (i ≫ r) hoiS _ (Scheme.Hom.coe_opensRange _).symm,
+    range_yoneda_map_eq_subspaceOfOpens B S hS (i ≫ r) hoiS _ (AlgebraicGeometry.Scheme.Hom.coe_opensRange _).symm,
     subspaceOfOpens_preimage_yoneda_map, hOpens, hrangei]
 
 /-- The restriction of a morphism of algebraic spaces to an open subspace is an open immersion
@@ -335,20 +337,20 @@ theorem isOpenImmersion_and_preimage_range_eq_of_isPullback_of_surjective_of_eta
     {a : yoneda.obj XV ⟶ F} {r : XV ⟶ V} {b : yoneda.obj V ⟶ G}
     (hsq : IsPullback a (yoneda.map r) g b)
     (has : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
     (hbs : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b)
     (hbe : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) b)
     (hoi : IsOpenImmersion B S hS ((U.preimage a).ι ≫ yoneda.map r))
     (hrange : (Subfunctor.range ((U.preimage a).ι ≫ yoneda.map r)).preimage (yoneda.map r) =
       U.preimage a) :
     IsOpenImmersion B S hS (U.ι ≫ g) ∧ (Subfunctor.range (U.ι ≫ g)).preimage g = U := by
   have hpaste : IsPullback (U.fromPreimage a) ((U.preimage a).ι ≫ yoneda.map r) (U.ι ≫ g) b :=
-    (Subfunctor.isPullback_preimage a U).paste_vert hsq
+    (CategoryTheory.Subfunctor.isPullback_preimage a U).paste_vert hsq
   have hoi' : IsOpenImmersion B S hS (U.ι ≫ g) :=
     isOpenImmersion_of_isPullback_of_surjective_of_etale B S hS hU.1 hG hbs hbe hpaste hoi
   have hmono : Mono (U.ι ≫ g) := mono_of_presheaf_isOpenImmersion hoi'
@@ -357,7 +359,7 @@ theorem isOpenImmersion_and_preimage_range_eq_of_isPullback_of_surjective_of_eta
     (isOpenSubspace_preimage B S hS g (Subfunctor.range (U.ι ≫ g)) hG hF
       (isOpenSubspace_range_of_isAlgebraicSpace B S hS hU.1 _ hoi')) hU ?_⟩
   rw [← Subfunctor.preimage_comp, hsq.w, Subfunctor.preimage_comp,
-    ← Subfunctor.range_eq_preimage_of_isPullback hpaste.flip, hrange]
+    ← CategoryTheory.Subfunctor.range_eq_preimage_of_isPullback hpaste.flip, hrange]
 
 /-! ### The normalization of one algebraic space in another, as data -/
 
@@ -385,11 +387,11 @@ structure NormalizationInData {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f :
   chart : ∀ (W XW : BigFppfOver B S hS) (w : yoneda.obj W ⟶ Y) (p : XW ⟶ W)
       (a : yoneda.obj XW ⟶ X),
       (MorphismProperty.inverseImage
-        (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf w →
       IsPullback a (yoneda.map p) f w →
-      ∀ [QuasiCompact ((BigFppfOver.toScheme B S hS).map p)]
-        [QuasiSeparated ((BigFppfOver.toScheme B S hS).map p)],
+      ∀ [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map p)]
+        [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map p)],
       ∃ (W' : BigFppfOver B S hS) (q : W' ⟶ W) (b : yoneda.obj W' ⟶ space) (r : XW ⟶ W')
         (e : (BigFppfOver.toScheme B S hS).obj W' ≅
           ((BigFppfOver.toScheme B S hS).map p).normalization),
@@ -424,21 +426,21 @@ theorem quasiFiniteImage_spec (N : NormalizationInData B S hS f)
   obtain ⟨W, w, hwsurj, hwet⟩ := hY.exists_atlas
   have hsq : IsPullback (hrep.fst w) (yoneda.map (hrep.snd w)) f w := hrep.isPullback w
   have hbcE := MorphismProperty.relative_isStableUnderBaseChange
-    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have hbcS := MorphismProperty.relative_isStableUnderBaseChange
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (F := yoneda)
   have haet := hbcE.of_isPullback hsq.flip hwet
   have hasurj := hbcS.of_isPullback hsq.flip hwsurj
-  have hgft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+  have hgft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     hft _ _ (hrep.fst w) w (hrep.snd w) haet hwet hsq.w.symm
   have hgsep : _root_.AlgebraicGeometry.IsSeparated
       ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     ((isSeparated_iff_presheaf B S hS f hX hY hrep).1 hsep).property w (hrep.fst w)
       (hrep.snd w) hsq
-  have hgqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
+  have hgqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map (hrep.snd w)) :=
     ((presheaf_quasiCompact_iff_isQuasiCompact B S hS hrep).2 hqc).property w (hrep.fst w)
       (hrep.snd w) hsq
   obtain ⟨W', q, b, r, e, hbq, hrb, hre, heq⟩ :=
@@ -446,7 +448,7 @@ theorem quasiFiniteImage_spec (N : NormalizationInData B S hS f)
   have hrq : r ≫ q = hrep.snd w := by
     apply (BigFppfOver.toScheme B S hS).map_injective
     rw [Functor.map_comp, ← heq, ← Category.assoc, hre,
-      Scheme.Hom.toNormalization_fromNormalization]
+      AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization]
   have hsq2 : IsPullback (hrep.fst w) (yoneda.map r) N.toNorm b := by
     refine IsPullback.of_bot ?_ hrb.symm hbq
     rw [← Functor.map_comp, hrq, N.fac]
@@ -552,3 +554,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

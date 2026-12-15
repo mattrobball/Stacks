@@ -31,13 +31,15 @@ zero. Finally an affine open `Spec R` of that stage around the image of the clos
 * `AlgebraicGeometry.FormalSpace.TangentChart.exists_ringChart`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace.TangentChart
+open scoped _root_.AlgebraicGeometry
 
 variable {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
 
@@ -91,7 +93,7 @@ end Kill
 
 section Stage
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X : FppfSheaf B S hS} {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
   [IsLinearTopology A A] (hA : TopologicalRing.IsWeaklyAdmissible A)
   (pres : WeakIdealColimitPresentation B S hS A X) {I : Ideal A} (hI : _root_.IsAdic I)
@@ -103,55 +105,55 @@ abbrev sqStage : BigFppfOver B S hS :=
 /-- The factorization through the stage `Spec (A ⧸ I²)` of a point of `X` over an object of the
 site whose underlying scheme is `Spec C`, for `C` whose nilpotent elements multiply to zero. -/
 def stageOf {C : CommRingCat.{u}} (hC : ∀ a b : C, IsNilpotent a → IsNilpotent b → a * b = 0)
-    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
+    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
     (x : X.obj.obj (op W)) : W ⟶ sqStage pres hI :=
   (pres.existsUnique_stage_factor hA (sqIdeal hI) C W eW
-    (map_eq_zero_of_mem_sqIdeal hI hC) ((Sheaf.sectionEquiv _).symm x)).exists.choose
+    (map_eq_zero_of_mem_sqIdeal hI hC) ((CategoryTheory.Sheaf.sectionEquiv _).symm x)).exists.choose
 
 /-- The point factors through its stage: composing the stage with the quotient map recovers the
 point. -/
 theorem stageOf_spec {C : CommRingCat.{u}}
     (hC : ∀ a b : C, IsNilpotent a → IsNilpotent b → a * b = 0)
-    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
+    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
     (x : X.obj.obj (op W)) :
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (stageOf hA pres hI hC eW x) ≫
-      quotientMap B S hS A X pres (sqIdeal hI) = (Sheaf.sectionEquiv _).symm x :=
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (stageOf hA pres hI hC eW x) ≫
+      quotientMap B S hS A X pres (sqIdeal hI) = (CategoryTheory.Sheaf.sectionEquiv _).symm x :=
   (pres.existsUnique_stage_factor hA (sqIdeal hI) C W eW
-    (map_eq_zero_of_mem_sqIdeal hI hC) ((Sheaf.sectionEquiv _).symm x)).exists.choose_spec
+    (map_eq_zero_of_mem_sqIdeal hI hC) ((CategoryTheory.Sheaf.sectionEquiv _).symm x)).exists.choose_spec
 
 /-- The stage is the unique factorization of the point through `Spec (A ⧸ I²)`. -/
 theorem stageOf_unique {C : CommRingCat.{u}}
     (hC : ∀ a b : C, IsNilpotent a → IsNilpotent b → a * b = 0)
-    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
+    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
     (x : X.obj.obj (op W)) (σ : W ⟶ sqStage pres hI)
-    (hσ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map σ ≫
-      quotientMap B S hS A X pres (sqIdeal hI) = (Sheaf.sectionEquiv _).symm x) :
+    (hσ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map σ ≫
+      quotientMap B S hS A X pres (sqIdeal hI) = (CategoryTheory.Sheaf.sectionEquiv _).symm x) :
     σ = stageOf hA pres hI hC eW x :=
   (pres.existsUnique_stage_factor hA (sqIdeal hI) C W eW
-    (map_eq_zero_of_mem_sqIdeal hI hC) ((Sheaf.sectionEquiv _).symm x)).unique hσ
+    (map_eq_zero_of_mem_sqIdeal hI hC) ((CategoryTheory.Sheaf.sectionEquiv _).symm x)).unique hσ
     (stageOf_spec hA pres hI hC eW x)
 
 /-- The stage of a restricted point is the restricted stage. -/
 theorem stageOf_map {C C' : CommRingCat.{u}}
     (hC : ∀ a b : C, IsNilpotent a → IsNilpotent b → a * b = 0)
     (hC' : ∀ a b : C', IsNilpotent a → IsNilpotent b → a * b = 0)
-    {W W' : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
-    (eW' : (BigFppfOver.toScheme B S hS).obj W' = Spec C') (g : W' ⟶ W)
+    {W W' : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
+    (eW' : (BigFppfOver.toScheme B S hS).obj W' = AlgebraicGeometry.Spec C') (g : W' ⟶ W)
     (x : X.obj.obj (op W)) :
     stageOf hA pres hI hC' eW' (X.obj.map g.op x) = g ≫ stageOf hA pres hI hC eW x := by
   symm
   apply stageOf_unique
   rw [Functor.map_comp, Category.assoc, stageOf_spec]
-  apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
-  rw [Equiv.apply_symm_apply, Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply]
+  apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).injective
+  rw [Equiv.apply_symm_apply, CategoryTheory.Sheaf.sectionEquiv_map_comp, Equiv.apply_symm_apply]
 
 /-- A point is determined by its stage. -/
 theorem eq_of_stageOf_eq {C : CommRingCat.{u}}
     (hC : ∀ a b : C, IsNilpotent a → IsNilpotent b → a * b = 0)
-    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = Spec C)
+    {W : BigFppfOver B S hS} (eW : (BigFppfOver.toScheme B S hS).obj W = AlgebraicGeometry.Spec C)
     {x y : X.obj.obj (op W)} (h : stageOf hA pres hI hC eW x = stageOf hA pres hI hC eW y) :
     x = y := by
-  apply (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm.injective
+  apply (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm.injective
   rw [← stageOf_spec hA pres hI hC eW x, ← stageOf_spec hA pres hI hC eW y, h]
 
 end Stage
@@ -160,7 +162,7 @@ end Stage
 
 /-- The spectrum of `k[V] ⊗_k l` has exactly one point. -/
 theorem subsingleton_spec_baseChange (l : Type u) [Field l] [Algebra k l]
-    (V : FGModuleCat.{u} k) : Subsingleton (Spec (.of (TrivSqZeroExt k V ⊗[k] l))) := by
+    (V : FGModuleCat.{u} k) : Subsingleton (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))) := by
   have key : ∀ p : PrimeSpectrum (TrivSqZeroExt k V ⊗[k] l),
       p.asIdeal = RingHom.ker (residueHom l V).toRingHom := by
     intro p
@@ -177,11 +179,11 @@ theorem field_mul_eq_zero_of_isNilpotent (l : Type u) [Field l] :
   fun a _ ha _ => by rw [ha.eq_zero, zero_mul]
 
 /-- The ring map of a chart is compatible with precomposing the morphism with a spectrum map. -/
-private theorem ringMap_eq_comp {S Y : Scheme.{u}} {iΛ : Spec (.of Λ) ⟶ S} [IsOpenImmersion iΛ]
+private theorem ringMap_eq_comp {S Y : AlgebraicGeometry.Scheme.{u}} {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S} [AlgebraicGeometry.IsOpenImmersion iΛ]
     {s : Y ⟶ S} {y : Y} (c : Deformation.Artin.SliceTangent.AffineChart iΛ s y)
     {A A' : CommRingCat.{u}} (β : A ⟶ A')
-    (g : Spec A ⟶ Y) (g' : Spec A' ⟶ Y) (hg : Set.range g.base ⊆ c.U)
-    (hg' : Set.range g'.base ⊆ c.U) (h : Spec.map β ≫ g = g') :
+    (g : AlgebraicGeometry.Spec A ⟶ Y) (g' : AlgebraicGeometry.Spec A' ⟶ Y) (hg : Set.range g.base ⊆ c.U)
+    (hg' : Set.range g'.base ⊆ c.U) (h : AlgebraicGeometry.Spec.map β ≫ g = g') :
     c.ringMap g' hg' = c.ringMap g hg ≫ β := by
   subst h
   exact c.ringMap_comp β g hg hg'
@@ -192,12 +194,12 @@ section Value
 
 open Deformation.Artin.SliceTangent
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {iΛ : Spec (.of Λ) ⟶ S} {T₀ : BigFppfOver B S hS}
-  {e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k)}
-  (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S} {T₀ : BigFppfOver B S hS}
+  {e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k)}
+  (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
   {P : FppfSheaf B S hS} (p₀ : P.obj.obj (op T₀))
-  (l : Type u) [Field l] [Algebra k l] (hl : B.Contains (Spec (.of l)))
+  (l : Type u) [Field l] [Algebra k l] (hl : B.Contains (AlgebraicGeometry.Spec (.of l)))
   {X : FppfSheaf B S hS} (f : X ⟶ P) (hf : Space.FormallyEtale f.hom)
   {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsLinearTopology A A]
   (hA : TopologicalRing.IsWeaklyAdmissible A) (pres : WeakIdealColimitPresentation B S hS A X)
@@ -212,7 +214,7 @@ abbrev pointStage : fieldExtensionObject T₀ e₀ l hl ⟶ sqStage pres hI :=
 include hl in
 /-- The containment of the base change of a test datum. -/
 theorem TestDatum.baseChange_contains {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V) :
-    B.Contains (Spec (.of (TrivSqZeroExt k V ⊗[k] l))) :=
+    B.Contains (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))) :=
   BigFppfSite.contains_spec_tensorProduct B d.contains hl
 
 include hz in
@@ -229,8 +231,8 @@ theorem TestDatum.lift_condition {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀
 def TestDatum.liftOf {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V)
     (p : P.obj.obj (op d.T)) (hp : P.obj.map d.j.op p = p₀) :
     X.obj.obj (op (baseChange iΛ l V (d.baseChange_contains l hl))) :=
-  (hf _ _ (inferInstanceAs (IsAffine (Spec (.of l))))
-    (inferInstanceAs (IsAffine (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))))
+  (hf _ _ (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of l))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))))
     (closedPointMap iΛ T₀ e₀ l h₀ V (d.baseChange_contains l hl) hl)
     (isSquareZeroClosedImmersion_closedPointMap l h₀ V _ hl) z _
     (d.lift_condition h₀ p₀ l hl f z hz p hp)).exists.choose
@@ -243,8 +245,8 @@ private theorem TestDatum.existsUnique_lift {V : FGModuleCat.{u} k} (d : TestDat
     ∃! y : X.obj.obj (op (baseChange iΛ l V (d.baseChange_contains l hl))),
       X.obj.map (closedPointMap iΛ T₀ e₀ l h₀ V (d.baseChange_contains l hl) hl).op y = z ∧
         f.hom.app _ y = P.obj.map (d.baseChangeMap l (d.baseChange_contains l hl)).op p :=
-  (hf _ _ (inferInstanceAs (IsAffine (Spec (.of l))))
-    (inferInstanceAs (IsAffine (Spec (.of (TrivSqZeroExt k V ⊗[k] l)))))
+  (hf _ _ (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of l))))
+    (inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l)))))
     (closedPointMap iΛ T₀ e₀ l h₀ V (d.baseChange_contains l hl) hl)
     (isSquareZeroClosedImmersion_closedPointMap l h₀ V _ hl) z _
     (d.lift_condition h₀ p₀ l hl f z hz p hp))
@@ -289,50 +291,50 @@ include h₀ in
 /-- The chart point lies over `Spec l ⟶ Spec Λ ⟶ S`. -/
 theorem pointStage_comp : B.inclusion.map (pointStage l hl hA pres hI z).left ≫
     B.inclusion.map (sqStage pres hI).hom =
-      Spec.map (CommRingCat.ofHom ((algebraMap k l).comp (algebraMap Λ k))) ≫ iΛ := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((algebraMap k l).comp (algebraMap Λ k))) ≫ iΛ := by
   rw [← Functor.map_comp, Over.w]
   change B.inclusion.map (_ ≫ T₀.hom) = _
   rw [Functor.map_comp, Functor.map_preimage, Category.assoc, h₀, eqToHom_trans_assoc,
-    eqToHom_refl, Category.id_comp, ← Category.assoc, ← Spec.map_comp]
+    eqToHom_refl, Category.id_comp, ← Category.assoc, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 section Chart
 
-variable [IsOpenImmersion iΛ]
+variable [AlgebraicGeometry.IsOpenImmersion iΛ]
   (c : AffineChart iΛ (B.inclusion.map (sqStage pres hI).hom)
     ((B.inclusion.map (pointStage l hl hA pres hI z).left).base (closedPt (.of l))))
 
-omit [IsOpenImmersion iΛ] in
+omit [AlgebraicGeometry.IsOpenImmersion iΛ] in
 /-- The stage of the lift, composed with `Spec l ⟶ Spec (k[V] ⊗_k l)`, is the stage of the chart
 point. -/
 theorem TestDatum.specMap_residueHom_stage {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V)
     (p : P.obj.obj (op d.T)) (hp : P.obj.map d.j.op p = p₀) :
-    Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom) ≫
       B.inclusion.map (d.stage h₀ p₀ l hl f hf hA pres hI z hz p hp).left =
         B.inclusion.map (pointStage l hl hA pres hI z).left := by
   rw [← toScheme_closedPointMap l h₀ V (d.baseChange_contains l hl) hl, ← Functor.map_comp,
     ← Over.comp_left, d.closedPointMap_stage h₀ p₀ l hl f hf hA pres hI z hz p hp]
 
-omit [Algebra Λ k] [IsOpenImmersion iΛ] in
+omit [Algebra Λ k] [AlgebraicGeometry.IsOpenImmersion iΛ] in
 /-- The stage of the chart point lands in the affine open of the chart. -/
 theorem range_pointStage : Set.range (B.inclusion.map (pointStage l hl hA pres hI z).left).base ⊆
     c.U := by
   rintro _ ⟨x, rfl⟩
-  obtain rfl : x = closedPt (.of l) := @Subsingleton.elim (Spec (.of l)) inferInstance x _
+  obtain rfl : x = closedPt (.of l) := @Subsingleton.elim (AlgebraicGeometry.Spec (.of l)) inferInstance x _
   exact c.mem
 
-omit [IsOpenImmersion iΛ] in
+omit [AlgebraicGeometry.IsOpenImmersion iΛ] in
 /-- The stage of the lift of a deformation lands in the affine open of the chart. -/
 theorem TestDatum.range_stage {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V)
     (p : P.obj.obj (op d.T)) (hp : P.obj.map d.j.op p = p₀) :
     Set.range (B.inclusion.map (d.stage h₀ p₀ l hl f hf hA pres hI z hz p hp).left).base ⊆
       c.U := by
   rintro _ ⟨x, rfl⟩
-  obtain rfl : x = (Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom)).base
+  obtain rfl : x = (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (residueHom l V).toRingHom)).base
       (closedPt (.of l)) :=
-    @Subsingleton.elim (Spec (.of (TrivSqZeroExt k V ⊗[k] l))) (subsingleton_spec_baseChange l V)
+    @Subsingleton.elim (AlgebraicGeometry.Spec (.of (TrivSqZeroExt k V ⊗[k] l))) (subsingleton_spec_baseChange l V)
       x _
-  rw [← Scheme.Hom.comp_apply, d.specMap_residueHom_stage h₀ p₀ l hl f hf hA pres hI z hz p hp]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, d.specMap_residueHom_stage h₀ p₀ l hl f hf hA pres hI z hz p hp]
   exact range_pointStage l hl hA pres hI z c ⟨_, rfl⟩
 
 /-- The ring map out of the chart ring attached to a first-order deformation. -/
@@ -372,7 +374,7 @@ theorem structureMap_pointValue :
       CommRingCat.ofHom ((algebraMap k l).comp (algebraMap Λ k)) :=
   c.structureMap_ringMap _ _ _ (pointStage_comp h₀ l hl hA pres hI z)
 
-omit [IsOpenImmersion iΛ] in
+omit [AlgebraicGeometry.IsOpenImmersion iΛ] in
 /-- The lift of a deformation is compatible with morphisms of test data. -/
 theorem TestDatum.Hom.liftOf_eq {V V' : FGModuleCat.{u} k} {g : V ⟶ V'}
     {d : TestDatum iΛ T₀ e₀ V} {d' : TestDatum iΛ T₀ e₀ V'} (φ : TestDatum.Hom g d d')
@@ -391,7 +393,7 @@ theorem TestDatum.Hom.liftOf_eq {V V' : FGModuleCat.{u} k} {g : V ⟶ V'}
       ← types_comp_apply (P.obj.map _) (P.obj.map _), ← Functor.map_comp, ← op_comp,
       ← φ.baseChangeMap_comp l _ _, op_comp, Functor.map_comp, types_comp_apply, hpp]
 
-omit [IsOpenImmersion iΛ] in
+omit [AlgebraicGeometry.IsOpenImmersion iΛ] in
 /-- The stage of the lift of a deformation is compatible with morphisms of test data. -/
 theorem TestDatum.Hom.stage_eq {V V' : FGModuleCat.{u} k} {g : V ⟶ V'}
     {d : TestDatum iΛ T₀ e₀ V} {d' : TestDatum iΛ T₀ e₀ V'} (φ : TestDatum.Hom g d d')
@@ -413,7 +415,7 @@ theorem TestDatum.Hom.ringValue_eq {V V' : FGModuleCat.{u} k} {g : V ⟶ V'}
     d'.ringValue h₀ p₀ l hl f hf hA pres hI z hz c p' hp' =
       d.ringValue h₀ p₀ l hl f hf hA pres hI z hz c p hp ≫ CommRingCat.ofHom
         (Algebra.TensorProduct.map (TrivSqZeroExt.map g.hom.hom) (AlgHom.id k l)).toRingHom := by
-  have e : Spec.map (CommRingCat.ofHom
+  have e : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.map (TrivSqZeroExt.map g.hom.hom) (AlgHom.id k l)).toRingHom) ≫
         B.inclusion.map (d.stage h₀ p₀ l hl f hf hA pres hI z hz p hp).left =
       B.inclusion.map (d'.stage h₀ p₀ l hl f hf hA pres hI z hz p' hp').left := by
@@ -421,7 +423,7 @@ theorem TestDatum.Hom.ringValue_eq {V V' : FGModuleCat.{u} k} {g : V ⟶ V'}
       Functor.map_comp, toScheme_baseChangeMorph]
   exact ringMap_eq_comp c _ _ _ _ _ e
 
-omit [IsOpenImmersion iΛ] in
+omit [AlgebraicGeometry.IsOpenImmersion iΛ] in
 /-- A deformation of `p₀` over a test datum is determined by its ring map. -/
 theorem TestDatum.ringValue_injective [Module.Finite k l] {V : FGModuleCat.{u} k}
     (d : TestDatum iΛ T₀ e₀ V) (p : P.obj.obj (op d.T)) (hp : P.obj.map d.j.op p = p₀)
@@ -441,9 +443,9 @@ end Value
 
 /-! ### Existence of a ring-valued chart -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {iΛ : Spec (.of Λ) ⟶ S} {T₀ : BigFppfOver B S hS}
-  {e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = Spec (.of k)}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {iΛ : AlgebraicGeometry.Spec (.of Λ) ⟶ S} {T₀ : BigFppfOver B S hS}
+  {e₀ : (BigFppfOver.toScheme B S hS).obj T₀ = AlgebraicGeometry.Spec (.of k)}
 
 /-- **Ring-valued charts of the first-order deformations of a point of a locally Noetherian
 formal algebraic space.** Let `P` be a locally Noetherian formal algebraic space over `S` and
@@ -452,8 +454,8 @@ formal algebraic space.** Let `P` be a locally Noetherian formal algebraic space
 `φ₀ : R → l` compatible with `Λ`, and for every first-order deformation `p` of `p₀` over a test
 datum `Spec k[V]` a `Λ`-algebra map `R → k[V] ⊗_k l` reducing to `φ₀`, compatible with the
 morphisms of test data, and determining `p`. -/
-theorem exists_ringChart [IsNoetherianRing Λ] [IsOpenImmersion iΛ]
-    (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
+theorem exists_ringChart [IsNoetherianRing Λ] [AlgebraicGeometry.IsOpenImmersion iΛ]
+    (h₀ : B.inclusion.map T₀.hom = eqToHom e₀ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
     {P : FppfSheaf B S hS} (hP : IsLocallyNoetherian B S hS P) (p₀ : P.obj.obj (op T₀)) :
     ∃ (l : Type u) (_ : Field l) (_ : Algebra k l) (_ : Module.Finite k l) (_ : Algebra Λ l)
       (_ : IsScalarTower Λ k l) (R : Type u) (_ : CommRing R) (_ : Algebra Λ R)
@@ -482,13 +484,13 @@ theorem exists_ringChart [IsNoetherianRing Λ] [IsOpenImmersion iΛ]
   have hy₀ : (B.inclusion.map (sqStage pres hI).hom).base
       ((B.inclusion.map (pointStage l hl hwa pres hI z).left).base
         (Deformation.Artin.SliceTangent.closedPt (.of l))) ∈ Set.range iΛ.base := by
-    rw [← Scheme.Hom.comp_apply, pointStage_comp h₀ l hl hwa pres hI z, Scheme.Hom.comp_apply]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pointStage_comp h₀ l hl hwa pres hI z, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact ⟨_, rfl⟩
   obtain ⟨c⟩ := Deformation.Artin.SliceTangent.nonempty_affineChart hy₀
   let algΛR : Algebra Λ c.ring := c.structureMap.hom.toAlgebra
   have : _root_.AlgebraicGeometry.IsLocallyNoetherian
       (B.inclusion.obj (sqStage pres hI).left) :=
-    isLocallyNoetherian_of_isOpenImmersion (pres.quotientIso (sqIdeal hI)).hom
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion (pres.quotientIso (sqIdeal hI)).hom
   have : IsNoetherianRing c.ring :=
     _root_.AlgebraicGeometry.IsLocallyNoetherian.component_noetherian ⟨c.U, c.isAffineOpen⟩
   refine ⟨l, inferInstance, inferInstance, hfin, algΛl, inferInstance, c.ring, inferInstance,
@@ -511,3 +513,4 @@ theorem exists_ringChart [IsNoetherianRing Λ] [IsOpenImmersion iΛ]
 end AlgebraicGeometry.FormalSpace.TangentChart
 
 end
+end Stacks

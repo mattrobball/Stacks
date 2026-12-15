@@ -41,7 +41,7 @@ restriction maps.
 @[expose] public noncomputable section
 
 open CategoryTheory TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.Immersion Stacks.ClosedImmersion
 

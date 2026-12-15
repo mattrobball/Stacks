@@ -49,9 +49,10 @@ The other is discharged by
 * [Stacks Project, Tag 0990](https://stacks.math.columbia.edu/tag/0990)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -121,7 +122,7 @@ theorem isZero_of_isDerivedComplete_proetale (X : Scheme.{u})
     (I : SheafOfModules.Submodule
       (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (proetaleRingedSite X O).O)))
     (hI : ∀ W : X.ProEt, IsAffine W.left →
-      (Scheme.ProEt.topology X).IsWeaklyContractible W →
+      (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (Scheme.ProEt.topology X) W) →
       (I.toSubmodule.obj (op W)).FG)
     (F : SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf (proetaleRingedSite X O).O))
     (hF : RingedSite.IsDerivedComplete.{u + 1, u, u + 1, u + 1} (proetaleRingedSite X O) I
@@ -139,3 +140,4 @@ theorem isZero_of_isDerivedComplete_proetale (X : Scheme.{u})
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

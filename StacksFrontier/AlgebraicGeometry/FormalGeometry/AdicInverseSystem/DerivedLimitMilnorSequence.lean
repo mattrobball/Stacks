@@ -70,7 +70,7 @@ public theorem isDerivedLimit_single_limitModule :
     ∃ h : HasProduct (fun n : ℕ =>
         (S.system ⋙ DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing S.X.toRingedSpace)) 0).obj ⟨n⟩),
-      @IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X.toRingedSpace)))
+      @CategoryTheory.Pretriangulated.IsDerivedLimit (DerivedCategory (SheafOfModules.{u} (structureSheafRing S.X.toRingedSpace)))
         _ _ _ _ _ _
         (S.system ⋙ DerivedCategory.singleFunctor
           (SheafOfModules.{u} (structureSheafRing S.X.toRingedSpace)) 0) h

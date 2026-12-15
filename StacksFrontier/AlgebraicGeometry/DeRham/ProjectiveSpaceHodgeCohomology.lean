@@ -327,7 +327,7 @@ section Construction
 
 open Stacks.AlgebraicGeometry.ProjEulerSequence
 open Stacks.AlgebraicGeometry.ProjTwistRank
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 /-! #### Replacing the middle term of a short exact sequence -/
 

@@ -87,9 +87,10 @@ freeness and Chevalley's theorem, both of which are applied elsewhere.
 * [Stacks Project, Tag 055A](https://stacks.math.columbia.edu/tag/055A)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -113,6 +114,7 @@ theorem one_tmul_ne_zero_of_apply_ne_zero {R M F : Type*} [CommRing R] [AddCommG
 end TensorProduct
 
 namespace Module.Free
+open scoped _root_.Module _root_.Module.Free
 
 /-- **A nonzero element of a free module has a nonzero coordinate.** If `M` is free over `E` and
 `a : M` is nonzero then some coordinate functional of a basis of `M` is nonzero at `a`. -/
@@ -140,6 +142,7 @@ theorem one_tmul_ne_zero (E F : Type u) {M : Type u} [CommRing E] [CommRing F] [
 end Module.Free
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **The fibre of a base change.** For a `D`-algebra `E` and an `E`-algebra `F`, the fibre
 `T ⊗[D] F` of a `D`-algebra `T` at `F` is the fibre at `F` of the base change `E ⊗[D] T` of `T` to
@@ -148,8 +151,8 @@ namespace Algebra
 noncomputable def fibreTensorEquiv (D T E F : Type u) [CommRing D] [CommRing T] [Algebra D T]
     [CommRing E] [Algebra D E] [CommRing F] [Algebra D F] [Algebra E F] [IsScalarTower D E F] :
     (T ⊗[D] F) ≃+* (F ⊗[E] (E ⊗[D] T)) :=
-  (TensorProduct.comm D T F).toRingEquiv.trans
-    (TensorProduct.cancelBaseChange D E E F T).symm.toRingEquiv
+  (_root_.Algebra.TensorProduct.comm D T F).toRingEquiv.trans
+    (_root_.Algebra.TensorProduct.cancelBaseChange D E E F T).symm.toRingEquiv
 
 variable {D T : Type u} [CommRing D] [CommRing T] [Algebra D T]
 
@@ -272,7 +275,7 @@ theorem exists_ne_zero_forall_not_mem_geometricallyIntegralFibreLocus_of_free [I
     one_tmul_ne_zero_residueField E ψ q.asIdeal hqb
   have hz : ((1 : q.asIdeal.ResidueField) ⊗ₜ[E] a) *
       ((1 : q.asIdeal.ResidueField) ⊗ₜ[E] b) = 0 := by
-    rw [TensorProduct.tmul_mul_tmul, hab, _root_.TensorProduct.tmul_zero]
+    rw [_root_.Algebra.TensorProduct.tmul_mul_tmul, hab, _root_.TensorProduct.tmul_zero]
   rcases mul_eq_zero.mp hz with h | h
   · exact hA h
   · exact hB h
@@ -299,8 +302,9 @@ theorem exists_ne_zero_forall_not_mem_geometricallyReducedFibreLocus_of_free
   refine ⟨φ a, hφ, fun q hq => ?_⟩
   refine not_mem_geometricallyReducedFibreLocus_comap E q fun hred => ?_
   refine one_tmul_ne_zero_residueField E φ q.asIdeal hq (hred.eq_zero _ ⟨n, ?_⟩)
-  rw [TensorProduct.tmul_pow, one_pow, hn, _root_.TensorProduct.tmul_zero]
+  rw [_root_.Algebra.TensorProduct.tmul_pow, one_pow, hn, _root_.TensorProduct.tmul_zero]
 
 end Algebra
 
 end
+end Stacks

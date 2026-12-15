@@ -74,6 +74,7 @@ having the cardinality of `k × k` (`AlgebraicGeometry.Space.contains_spec_dualN
 * [Stacks Project, Tag 04KF](https://stacks.math.columbia.edu/tag/04KF)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
@@ -88,19 +89,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d e
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (b : AlgebraicGeometry.Spec (.of k) ⟶ S)
 
 /-- The spectrum of the dual numbers over `k` lies in every big fppf site containing `Spec k`:
 the dual numbers have the cardinality of `k × k`. -/
-theorem contains_spec_dualNumber (hk : B.Contains (Spec (.of k))) :
-    B.Contains (Spec (.of (DualNumber k))) :=
+theorem contains_spec_dualNumber (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    B.Contains (AlgebraicGeometry.Spec (.of (DualNumber k))) :=
   Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit hk (by
     change Cardinal.mk (k × k) ≤ _
     rw [Cardinal.mk_prod, Cardinal.lift_id]
@@ -123,7 +125,7 @@ def dualNumberSpaceMap : dualNumberSpace B S hS k hk b ⟶ fieldSpace B hS hk b 
 /-- The scheme underlying `dualNumberOver` is `Spec k[ε]` itself. -/
 def dualNumberSchemeIso :
     (BigFppfOver.toScheme B S hS).obj (dualNumberOver B S hS k hk b) ≅
-      Spec (CommRingCat.of (DualNumber k)) :=
+      AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)) :=
   Iso.refl _
 
 /-- The residue field of `k[ε]`, as a module on the small étale site of `Spec k[ε]`: the module
@@ -133,16 +135,16 @@ def dualNumberResidueModule :
         b).property :=
   (representedAssociatedModule B S hS (dualNumberOver B S hS k hk b)
       (isAlgebraicSpace_yoneda B S hS _)).obj
-    ((Scheme.Modules.restrictFunctor (dualNumberSchemeIso B S hS k hk b).hom).obj
-      ((tilde.functor (CommRingCat.of (DualNumber k))).obj
+    ((AlgebraicGeometry.Scheme.Modules.restrictFunctor (dualNumberSchemeIso B S hS k hk b).hom).obj
+      ((AlgebraicGeometry.tilde.functor (CommRingCat.of (DualNumber k))).obj
         (ModuleCat.of _ (IsLocalRing.ResidueField (DualNumber k)))))
 
 /-- `Spec k[ε]` is locally Noetherian, as an algebraic space. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_dualNumberSpace :
     HasEtaleLocalProperty B S hS (dualNumberSpace B S hS k hk b).obj
-      (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) :=
+      (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) :=
   hasEtaleLocalProperty_of_representable B S hS _ _ (dualNumberOver B S hS k hk b) (Iso.refl _)
-    (by change IsLocallyNoetherian (Spec (CommRingCat.of (DualNumber k))); infer_instance)
+    (by change AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))); infer_instance)
 
 /-- **The residue module of `Spec k[ε]` is coherent.** It is quasi-coherent, being associated
 with a quasi-coherent module, and of finite type, being a quotient of the structure sheaf; on a
@@ -150,11 +152,11 @@ locally Noetherian algebraic space that is coherence (Stacks 07UB). -/
 theorem isCoherentOnSite_dualNumberResidueModule :
     SheafOfModules.IsCoherentOnSite (dualNumberResidueModule B S hS k hk b) := by
   have := Fact.mk (show HasEtaleLocalProperty B S hS (yoneda.obj (dualNumberOver B S hS k hk b))
-    (fun V : Scheme.{u} ↦ IsLocallyNoetherian V) from
+    (fun V : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian V) from
       hasEtaleLocalProperty_isLocallyNoetherian_dualNumberSpace B S hS k hk b)
   let A := CommRingCat.of (DualNumber k)
-  let F := tilde.functor A ⋙
-    Scheme.Modules.restrictFunctor (dualNumberSchemeIso B S hS k hk b).hom ⋙
+  let F := AlgebraicGeometry.tilde.functor A ⋙
+    AlgebraicGeometry.Scheme.Modules.restrictFunctor (dualNumberSchemeIso B S hS k hk b).hom ⋙
     representedAssociatedModule B S hS (dualNumberOver B S hS k hk b)
       (isAlgebraicSpace_yoneda B S hS _)
   let π₀ : ModuleCat.of A A ⟶ ModuleCat.of A (IsLocalRing.ResidueField (DualNumber k)) :=
@@ -182,7 +184,7 @@ theorem isCoherentOnSite_dualNumberResidueModule :
 theorem isLocallyOfFinitePresentation_dualNumberSpaceMap :
     IsLocallyOfFinitePresentation B S hS (dualNumberSpaceMap B S hS k hk b).hom :=
   isLocallyOfFinitePresentation_yoneda_map B S hS _
-    (inferInstanceAs (LocallyOfFinitePresentation (dualNumberStructureMap k)))
+    (inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (dualNumberStructureMap k)))
 
 /-- **The stalk ring of `Spec k[ε]` at a geometric point is faithfully flat over `k[ε]`.** Read in
 the étale local ring, the map `k[ε] → 𝒪_{x̄}` is the germ map to the local ring of `Spec k[ε]`
@@ -201,10 +203,10 @@ theorem faithfullyFlat_dualNumberStalkRingHom
   let e := pointStalkRingEquiv B S hS ⟨yoneda.obj U, hU⟩ x
   let c := chartLocalRingToEtaleLocalRing B S hS (yoneda.obj U) hU V
   let T := (BigFppfOver.toScheme B S hS).obj U
-  have : IsAffine T := by change IsAffine (Spec (CommRingCat.of (DualNumber k))); infer_instance
+  have : AlgebraicGeometry.IsAffine T := by change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k))); infer_instance
   let pt : (⊤ : T.Opens) := ⟨chartPoint B S hS (yoneda.obj U) V, trivial⟩
   let := TopCat.Presheaf.algebra_section_stalk T.presheaf pt
-  have hloc := (isAffineOpen_top T).isLocalization_stalk pt
+  have hloc := (AlgebraicGeometry.isAffineOpen_top T).isLocalization_stalk pt
   let g : Γ(T, ⊤) →+* T.presheaf.stalk (chartPoint B S hS (yoneda.obj U) V) :=
     (T.presheaf.germ ⊤ (chartPoint B S hS (yoneda.obj U) V) trivial).hom
   have hg : g.Flat :=
@@ -212,14 +214,14 @@ theorem faithfullyFlat_dualNumberStalkRingHom
       (@IsLocalization.flat _ _ _ _ _ _ hloc)
   let γ : DualNumber k →+* Γ(T, ⊤) :=
     (dualNumberSchemeIso B S hS k hk b).hom.appTop.hom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).inv.hom
+      (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).inv.hom
   have : IsIso (dualNumberSchemeIso B S hS k hk b).hom.appTop := by
     change IsIso (𝟙 _)
     infer_instance
   have hγ : Function.Bijective γ :=
     (ConcreteCategory.bijective_of_isIso (dualNumberSchemeIso B S hS k hk b).hom.appTop).comp
       (ConcreteCategory.bijective_of_isIso
-        (Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).inv)
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (DualNumber k))).inv)
   have hcomp : e.toRingHom.comp φ = c.comp (g.comp γ) := by
     refine RingHom.ext fun a => ?_
     exact (pointStalkRingEquiv_representedAffineStalkRingHom B S hS U x _ _ a).trans
@@ -351,7 +353,7 @@ theorem not_isPerfect_dualNumberResidueComplex :
   intro hE
   obtain ⟨x, -, -, -⟩ := exists_geo_lift_at_chart_point B S hS
     (yoneda.obj (dualNumberOver B S hS k hk b)) (selfChart B S hS (dualNumberOver B S hS k hk b))
-    (show Spec (CommRingCat.of (DualNumber k)) from IsLocalRing.closedPoint (DualNumber k))
+    (show AlgebraicGeometry.Spec (CommRingCat.of (DualNumber k)) from IsLocalRing.closedPoint (DualNumber k))
   let φ := representedAffineStalkRingHom B S hS (dualNumberOver B S hS k hk b) x
     (CommRingCat.of (DualNumber k)) (dualNumberSchemeIso B S hS k hk b)
   let M := ModuleCat.of (CommRingCat.of (DualNumber k)) (IsLocalRing.ResidueField (DualNumber k))
@@ -412,3 +414,4 @@ end Derived
 end AlgebraicGeometry.Space
 
 end
+end Stacks

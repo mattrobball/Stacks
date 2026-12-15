@@ -89,7 +89,7 @@ contained in a closed subset of `X` whose relative dimension over `S` is at most
 def IsEquidimensional {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
     [IsLocallyNoetherian S] (r : ℕ) (α : FamilyOfCycles f r) : Prop :=
   ∃ W : X.IdealSheafData,
-    supportOfFamily f α ⊆ (W.support : Set X) ∧ RelativeDimensionLE (W.subschemeι ≫ f) r
+    supportOfFamily f α ⊆ (W.support : Set X) ∧ AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) r
 
 /-- A family of cycles is equidimensional exactly when a closed subscheme of relative dimension
 at most `r` over the base contains its support. -/
@@ -98,7 +98,7 @@ theorem isEquidimensional_iff {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteT
     IsEquidimensional f r α ↔
       ∃ W : X.IdealSheafData,
         supportOfFamily f α ⊆ (W.support : Set X) ∧
-          RelativeDimensionLE (W.subschemeι ≫ f) r :=
+          AlgebraicGeometry.RelativeDimensionLE (W.subschemeι ≫ f) r :=
   Iff.rfl
 
 /-- A morphism of open subschemes `U ⟶ V` compatible with open immersions into `X ⟶ S` is locally
@@ -144,7 +144,7 @@ theorem isEquidimensional_restrictedFamily {X S U V : Scheme.{u}} (f : X ⟶ S)
             congrArg (fun k : (W.comap j).subscheme ⟶ U => k ≫ j ≫ f)
               (Scheme.IdealSheafData.comapIso_hom_fst W j)
         _ = (W.comap j).subschemeι ≫ fU ≫ i := by rw [h]
-    set q : (W.comap j).subscheme ⟶ pullback g i :=
+    set q : (W.comap j).subscheme ⟶ Limits.pullback g i :=
       pullback.lift ((W.comapIso j).hom ≫ pullback.snd j W.subschemeι)
         ((W.comap j).subschemeι ≫ fU) (by simpa only [Category.assoc] using hqcomm) with hq
     have hqfst : q ≫ pullback.fst g i = (W.comapIso j).hom ≫ pullback.snd j W.subschemeι :=
@@ -155,10 +155,10 @@ theorem isEquidimensional_restrictedFamily {X S U V : Scheme.{u}} (f : X ⟶ S)
       have : IsOpenImmersion (q ≫ pullback.fst g i) := by
         rw [hqfst]; infer_instance
       exact IsOpenImmersion.of_comp q (pullback.fst g i)
-    have hdimT : RelativeDimensionLE (pullback.snd g i) r :=
+    have hdimT : AlgebraicGeometry.RelativeDimensionLE (pullback.snd g i) r :=
       AlgebraicGeometry.RelativeDimensionLE.of_isPullback (IsPullback.of_hasPullback g i) hdim
     intro z
-    rw [relativeDimensionLEAt_iff, ← hqsnd,
+    rw [AlgebraicGeometry.relativeDimensionLEAt_iff, ← hqsnd,
       AlgebraicGeometry.fiberDimensionAt_comp_openImmersion q _ z]
     exact hdimT (q z)
 
@@ -225,7 +225,7 @@ subset it carries: it is at most `r` exactly when that subset has relative dimen
 `r` over `S`. -/
 theorem relativeDimensionLE_subschemeι_iff {X S : Scheme.{u}} (f : X ⟶ S)
     (I : X.IdealSheafData) [LocallyOfFiniteType (I.subschemeι ≫ f)] (r : ℕ) :
-    RelativeDimensionLE (I.subschemeι ≫ f) r ↔
+    AlgebraicGeometry.RelativeDimensionLE (I.subschemeι ≫ f) r ↔
       RelativeDimensionLEOn f (I.support : Set X) r := by
   constructor
   · intro hI x hx
@@ -252,8 +252,8 @@ private theorem topologicalKrullDimAt_inter_fiber_of_openSquare {X S U V : Schem
     rw [hji w, hji u]
     exact ⟨fun hw => congrArg i.base hw, fun hw => i.isOpenEmbedding.injective hw⟩
   rw [topologicalKrullDimAt_eq_of_homeomorph (Homeomorph.setCongr hsets) ⟨u, hu, rfl⟩]
-  exact ((j.isOpenEmbedding.restrictPreimage (D ∩ f ⁻¹' {f (j u)})).topologicalKrullDimAt_eq
-    ⟨u, hu, rfl⟩).symm
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq (j.isOpenEmbedding.restrictPreimage (D ∩ f ⁻¹' {f (j u)}))
+    ⟨u, hu, rfl⟩)).symm
 
 /-- A family of cycles is equidimensional exactly when the closure of its support has relative
 dimension at most `r` over the base. -/
@@ -344,7 +344,7 @@ theorem isEquidimensional_iff_forall_restrictedFamily {X S : Scheme.{u}} (f : X 
 
 section KrullDimensionOfUnion
 
-open Order
+open _root_.Order
 
 /-- A chain of irreducible closed subsets of a space all of whose members lie in a subset `C` has
 length at most the Krull dimension of `C`. -/

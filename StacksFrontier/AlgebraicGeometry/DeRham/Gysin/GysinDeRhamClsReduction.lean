@@ -315,15 +315,15 @@ def ChartFractionCommutesWithDeRham (i : Z ⟶ X) [IsClosedImmersion i] (π : X 
     (p : ℕ) (W : X.Opens) (g : Fin (d + 1) → Γ(X, W))
     (hTW : IsClosed (W.ι ⁻¹' Set.range i.base))
     (hTf : equationsClosedSet (restrictEquations W g) ⊆ W.ι ⁻¹' Set.range i.base) : Prop :=
-  haveI : (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
-  haveI : (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π (p + 1) (d + 1)
+  haveI : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
+  haveI : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π (p + 1) (d + 1)
   (abelianSheaf W.toScheme).map (gysinWedgeOnHom π g (p : ℤ)) ≫
       (abelianSheaf W.toScheme).map
           (supportedFractionSource (restrictEquations W g)
             (Scheme.Modules.restrict
-              (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι) hTW hTf) ≫
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι) hTW hTf) ≫
         supportCohomologySheafAbelianMap hTW (d + 1)
           (restrictAbHom W (ambientDeRhamShiftAbHom π (d + 1) p)) =
     (abelianSheaf W.toScheme).map (gysinWedgeOnHom π g (p : ℤ)) ≫
@@ -331,7 +331,7 @@ def ChartFractionCommutesWithDeRham (i : Z ⟶ X) [IsClosedImmersion i] (π : X 
         (abelianSheaf W.toScheme).map
           (supportedFractionSource (restrictEquations W g)
             (Scheme.Modules.restrict
-              (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι)
+              (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι)
             hTW hTf)
 
 /-! ### The square on a chart, from the two halves -/
@@ -356,42 +356,42 @@ theorem chartClsSquare_of_excision_of_chartFraction (i : Z ⟶ X) [IsClosedImmer
         restrictAbHom W (ambientDeRhamShiftAbHom π (d + 1) p) ≫
           (abelianSheaf W.toScheme).map
             (chartClsHom i π (p + 1) W (restrictEquations W g) hTW hTf) := by
-  have : (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
-  have : (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
-    isQuasicoherent_relativeDifferentialForms_natCast_add π (p + 1) (d + 1)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π p (d + 1)
+  have : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))).IsQuasicoherent :=
+    AlgebraicGeometry.Scheme.Hom.isQuasicoherent_relativeDifferentialForms_natCast_add π (p + 1) (d + 1)
   exact chart_square_formal
     ((abelianSheaf W.toScheme).map (gysinWedgeOnHom π g (p : ℤ)))
     ((abelianSheaf W.toScheme).map
       (supportedFractionSource (restrictEquations W g)
         (Scheme.Modules.restrict
-          (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι) hTW hTf))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι) hTW hTf))
     ((abelianSheaf W.toScheme).map
       (supportedFractionSource (restrictEquations W g)
         (Scheme.Modules.restrict
-          (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι) hTW hTf))
+          (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))) W.ι) hTW hTf))
     ((abelianSheaf W.toScheme).map
       (supportCohomologyRestrictIso W (isClosed_range_base i) hTW ((d + 1 : ℕ) : ℤ)
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).hom)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).hom)
     ((abelianSheaf W.toScheme).map
       (supportCohomologyRestrictIso W (isClosed_range_base i) hTW ((d + 1 : ℕ) : ℤ)
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv)
     ((abelianSheaf W.toScheme).map
       (supportCohomologyRestrictIso W (isClosed_range_base i) hTW ((d + 1 : ℕ) : ℤ)
-        (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ)))).hom)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ)))).hom)
     ((abelianSheaf W.toScheme).map
       (supportCohomologyRestrictIso W (isClosed_range_base i) hTW ((d + 1 : ℕ) : ℤ)
-        (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ)))).inv)
     (restrictAbHom W (ambientDeRhamShiftAbHom π (d + 1) p))
     (supportCohomologySheafAbelianMap hTW (d + 1)
       (restrictAbHom W (ambientDeRhamShiftAbHom π (d + 1) p)))
     (restrictAbHom W (gysinTargetDeRhamHom i π (d + 1) p))
     (((abelianSheaf W.toScheme).mapIso
       (supportCohomologyRestrictIso W (isClosed_range_base i) hTW ((d + 1 : ℕ) : ℤ)
-        (relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))))).inv_hom_id)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ))))).inv_hom_id)
     (((abelianSheaf W.toScheme).mapIso
       (supportCohomologyRestrictIso W (isClosed_range_base i) hTW ((d + 1 : ℕ) : ℤ)
-        (relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))))).hom_inv_id)
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (((p + 1 : ℕ) : ℤ) + ((d + 1 : ℕ) : ℤ))))).hom_inv_id)
     hexc hcls
 
 /-! ### The chart-local naturality of the class map, from the two halves -/
@@ -408,7 +408,7 @@ theorem abSectionsHom_gysinTargetDeRhamHom_chartCls (i : Z ⟶ X) [IsClosedImmer
     (hexc : SupportCohomologyRestrictAbNatural W (isClosed_range_base i) hTW (d + 1)
       (ambientDeRhamShiftAbHom π (d + 1) p))
     (hcls : ChartFractionCommutesWithDeRham i π p W g hTW hTf)
-    (V : X.Opens) (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (V : X.Opens) (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     abSectionsHom (gysinTargetDeRhamHom i π (d + 1) p) V
         (chartCls i π p W (restrictEquations W g) hTW hTf V hV
           (gysinWedgeOn π g (p : ℤ) hV ω))
@@ -431,7 +431,7 @@ theorem chartClsOfGen_apply (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {
     (hvanish : ∀ (V : X.Opens) (hV : V ≤ W) (j : Fin (d + 1)),
       (i.app V).hom (X.presheaf.map (homOfLE hV).op (g j)) = 0)
     (V : X.Opens) (hV : V ≤ W)
-    (y : Γ(relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
+    (y : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π ((p : ℤ) + ((d + 1 : ℕ) : ℤ)), V)) :
     chartClsOfGen i π p W g hgen hvanish V hV y
       = chartCls i π p W (restrictEquations W g) (isClosed_preimage_range_base i W)
           (equationsClosedSet_restrictEquations i W
@@ -451,7 +451,7 @@ theorem abSectionsHom_gysinTargetDeRhamHom_chartClsOfGen (i : Z ⟶ X) [IsClosed
       (isClosed_preimage_range_base i W)
       (equationsClosedSet_restrictEquations i W
         (isCutOutByEquationsOn_of_isGeneratedByOn i hgen hvanish)).le)
-    (V : X.Opens) (hV : V ≤ W) (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (V : X.Opens) (hV : V ≤ W) (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     abSectionsHom (gysinTargetDeRhamHom i π (d + 1) p) V
         (chartClsOfGen i π p W g hgen hvanish V hV (gysinWedgeOn π g (p : ℤ) hV ω))
       = chartClsOfGen i π (p + 1) W g hgen hvanish V hV
@@ -482,7 +482,7 @@ private theorem chartGysinChartData_cls' (a : Chart) (V : X.Opens)
 equations. -/
 private theorem gysinWedgeOn_chartGysinChartData_equations (a : Chart) (V : X.Opens)
     (hV : V ≤ (chartGysinChartData i π p Chart ambient equations hvanish hcover hgen).ambient a)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) :
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) :
     gysinWedgeOn π
         ((chartGysinChartData i π p Chart ambient equations hvanish hcover hgen).equations a)
         (p : ℤ) hV ω = gysinWedgeOn π (equations a) (p : ℤ) hV ω := rfl
@@ -523,7 +523,7 @@ theorem clsCommutesWithDeRham_of_excision_of_chartFraction
       (chartGysinMatch i π p Chart ambient equations hvanish hcover hgen)
       (chartGysinMatch_ambient i π p Chart ambient equations hvanish hcover hgen) := by
   refine fun (a : Chart) (V : X.Opens) (hV : V ≤ ambient a)
-    (ω : Γ(relativeDifferentialForms π (p : ℤ), V)) => ?_
+    (ω : Γ(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms π (p : ℤ), V)) => ?_
   have ew := gysinWedgeOn_chartGysinChartData_equations i π p Chart ambient equations hvanish
     hcover hgen a V hV ω
   have ec1 := chartGysinChartData_cls' i π p Chart ambient equations hvanish hcover hgen a V hV

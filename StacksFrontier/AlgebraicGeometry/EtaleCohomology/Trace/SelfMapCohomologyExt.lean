@@ -75,7 +75,7 @@ injectives. -/
 public def selfMapCohomologySingleIso (M : EtaleModules.{u, r} Λ S) (i : ℤ) :
     (DerivedCategory.Plus.homologyFunctor (ModuleCat.{max (u + 1) r} Λ) i).obj
         (selfMapCohomology.{u, r} Λ f ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).obj M)) ≅
-      ((etaleModuleGlobalSections.{u, r} Λ Y).rightDerivedPlus i).obj
+      ((CategoryTheory.Functor.rightDerivedPlus (etaleModuleGlobalSections.{u, r} Λ Y) i)).obj
         ((etaleModuleInverseImage.{u, r} Λ f).obj M) :=
   let I := etaleModuleInverseImage.{u, r} Λ f
   let e₂ := (rightDerivedFunctorPlusCompIsoOfIso (etaleModuleDirectImage.{u, r} Λ f)

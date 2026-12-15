@@ -49,18 +49,20 @@ degree `dim_k Γ(R, 𝒪_R)`, and `deg(f)` is `AlgebraicGeometry.degreeOver f`. 
 * [Stacks Project, Tag 0BS2](https://stacks.math.columbia.edu/tag/0BS2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Differentials
 
-variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
-  [Smooth f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
+  [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 /-- **Stacks Project, Tag 0C1A, second equality.** Let `X` be a smooth proper curve over a field
 `k` with `H⁰(X, 𝒪_X) = k`, of genus `g`. Then `deg(Ω_{X/k}) = 2g - 2`: `Ω_{X/k} ≅ ω_X` by
@@ -79,10 +81,10 @@ end Differentials
 
 section RiemannHurwitz
 
-variable {k : Type u} [Field k] {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
-  (pY : Y ⟶ Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [Smooth pX] [Smooth pY]
-  [IsProper pX] [IsProper pY] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)]
-  [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop)] (f : X ⟶ Y)
+variable {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}} (pX : X ⟶ AlgebraicGeometry.Spec (.of k))
+  (pY : Y ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k pX] [IsCurve k pY] [AlgebraicGeometry.Smooth pX] [AlgebraicGeometry.Smooth pY]
+  [AlgebraicGeometry.IsProper pX] [AlgebraicGeometry.IsProper pY] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pX.appTop)]
+  [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ pY.appTop)] (f : X ⟶ Y)
 
 /-- **Stacks Project, Tag 0C1D (Riemann–Hurwitz).** Let `f : X ⟶ Y` be a morphism of smooth
 proper curves over a field `k` satisfying the equivalent conditions of Tag 0C1C (here (4): `f` is
@@ -95,11 +97,11 @@ where `R ⊆ X` is the effective Cartier divisor cut out by the different of `f`
 `dim_k Γ(R, 𝒪_R)`, and `deg(f) = [k(X) : k(Y)]`. -/
 @[stacks 0C1D]
 theorem two_mul_genus_sub_two_eq_degreeOver_mul_add_of_exists_etale (hf : f ≫ pY = pX)
-    (hgen : ∃ U : X.Opens, Nonempty U ∧ Etale (U.ι ≫ f)) :
-    letI : LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
-    letI : IsDominant f := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
+    (hgen : ∃ U : X.Opens, Nonempty U ∧ AlgebraicGeometry.Etale (U.ι ≫ f)) :
+    letI : AlgebraicGeometry.LocallyOfFiniteType f := locallyOfFiniteType_of_isCurve_comp k pX pY f hf
+    letI : AlgebraicGeometry.IsDominant f := isDominant_of_exists_etale_comp_ι pX pY f hf hgen
     letI : Algebra k Γ((Stacks.Discriminant.kaehlerDifferent f).subscheme, ⊤) :=
-      ((Scheme.ΓSpecIso (.of k)).inv ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
         ((Stacks.Discriminant.kaehlerDifferent f).subschemeι ≫ pX).appTop).hom.toAlgebra
     2 * (genus pX : ℤ) - 2 =
       (2 * (genus pY : ℤ) - 2) * (degreeOver f : ℤ) +
@@ -113,3 +115,4 @@ end RiemannHurwitz
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -28,9 +28,11 @@ images of `T₀, T₁`.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.Proj
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Proj
 
 variable {R : Type u} [CommRing R] {A : Type u} [CommRing A] {σ : Type*} [SetLike σ A]
   (𝒜 : ℕ → σ)
@@ -62,3 +64,4 @@ theorem mem_span_pair_of_mem_map_homogeneousSubmodule (φ : MvPolynomial (Fin 2)
   rwa [Ideal.map_span, ← Set.image_comp, Set.image_univ, hrange] at hmap
 
 end AlgebraicGeometry.Proj
+end Stacks

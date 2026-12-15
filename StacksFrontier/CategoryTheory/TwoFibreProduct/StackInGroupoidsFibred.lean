@@ -47,19 +47,21 @@ stacks in groupoids.
 * [Stacks Project, Tag 02ZK](https://stacks.math.columbia.edu/tag/02ZK)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory.Limits
 
 namespace CategoryTheory.StackInGroupoids
+open scoped _root_.CategoryTheory
 
 universe w v₁ v₂ u₁ u₂
 
-variable {𝒞 : Type u₁} [Category.{v₁} 𝒞] {J : GrothendieckTopology 𝒞}
+variable {𝒞 : Type u₁} [CategoryTheory.Category.{v₁} 𝒞] {J : CategoryTheory.GrothendieckTopology 𝒞}
 
 attribute [local implicit_reducible] StackInGroupoids.bicategory
-  Bicategory.InducedBicategory Bicategory.InducedBicategory.bicategory
-  Bicategory.InducedBicategory.isoMk Bicategory.InducedBicategory.isoHom
+  CategoryTheory.Bicategory.InducedBicategory CategoryTheory.Bicategory.InducedBicategory.bicategory
+  CategoryTheory.Bicategory.InducedBicategory.isoMk Bicategory.InducedBicategory.isoHom
   Bicategory.TwoCommSq.underlying
 
 /-- A stack in groupoids over `(𝒞, J)` (Stacks 02ZK), read as a category fibred in groupoids over
@@ -73,7 +75,7 @@ abbrev toFibred (𝒳 : StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J) :
 the same functor over `𝒞`. -/
 abbrev toFibredHom {𝒳 𝒴 : StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J} (f : 𝒳 ⟶ 𝒴) :
     toFibred 𝒳 ⟶ toFibred 𝒴 :=
-  Bicategory.InducedBicategory.mkHom f.hom
+  CategoryTheory.Bicategory.InducedBicategory.mkHom f.hom
 
 variable {X Y Z : StackInGroupoids.{w, v₁, v₂, u₁, u₂} 𝒞 J} {f : X ⟶ Z} {g : Y ⟶ Z}
 
@@ -85,7 +87,7 @@ def toFibredSquare (P : Bicategory.TwoCommSq f g) :
   pt := toFibred P.pt
   fst := toFibredHom P.fst
   snd := toFibredHom P.snd
-  iso := Bicategory.InducedBicategory.isoMk
+  iso := CategoryTheory.Bicategory.InducedBicategory.isoMk
     (Bicategory.InducedBicategory.isoHom (f := P.fst ≫ f) (g := P.snd ≫ g) P.iso)
 
 /-- A 2-commutative square of stacks in groupoids and its reading as a square of categories
@@ -145,3 +147,4 @@ noncomputable def isFinalTwoCommSq_of_toFibred {P : Bicategory.TwoCommSq f g}
 end CategoryTheory.StackInGroupoids
 
 end
+end Stacks

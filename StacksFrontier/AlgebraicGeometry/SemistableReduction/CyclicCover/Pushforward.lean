@@ -334,7 +334,7 @@ of `x`. -/
 theorem symPowToCoverMap_app (i : ℕ) (x : ((situation f L).symmetricAlgebra.piece (i : ℤ)).val.obj
     (op U.val)) :
     (symPowToCoverMap f φ S c i).app (baseChangeOpen f S U.val)
-      (Scheme.Modules.pullbackSection (baseChangeFst f S) _ U.val _ le_rfl x) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackSection (baseChangeFst f S) _ U.val _ le_rfl x) =
     (coverFst f φ S c).appLE (chartOpen f U) (coverMap f φ S c ⁻¹ᵁ baseChangeOpen f S U.val)
       (by rw [preimage_baseChangeOpen]) ((situation f L).totalFunction i U.val x) := by
   rw [symPowToCoverMap]
@@ -348,7 +348,7 @@ theorem symPowToCoverMap_app (i : ℕ) (x : ((situation f L).symmetricAlgebra.pi
 /-- The pullback of `sⁱ` to `U_S`. -/
 def basisPowPullback (i : ℕ) : Γ((Scheme.Modules.pullback (baseChangeFst f S)).obj
     ((situation f L).symmetricAlgebra.piece (i : ℤ)), baseChangeOpen f S U.val) :=
-  Scheme.Modules.pullbackSection (baseChangeFst f S) _ U.val _ le_rfl (basisPow f U b)
+  AlgebraicGeometry.Scheme.Modules.pullbackSection (baseChangeFst f S) _ U.val _ le_rfl (basisPow f U b)
 
 /-- In the chart ring `(A ⊗_k S)[x]/(xⁿ - c f)`, the image of `q` times the pullback of `sⁱ` is
 `q xⁱ`. -/
@@ -403,16 +403,16 @@ theorem exists_eq_smul_basisPowPullback (i : ℕ)
     (exists_eq_smul_basisPow f U b i x).imp fun _ hg => hg.symm
   let ε : ModuleCat.of Γ(Z, U.val) Γ(Z, U.val) ≅ ModuleCat.of Γ(Z, U.val) Γ(F, U.val) :=
     (LinearEquiv.ofBijective _ ⟨hinj, hsurj⟩).toModuleIso
-  obtain ⟨w, rfl⟩ : ∃ w, (affinePullbackSectionsBaseChangeIso (baseChangeFst f S) F U.property
+  obtain ⟨w, rfl⟩ : ∃ w, (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (baseChangeFst f S) F U.property
       (isAffineOpen_baseChangeOpen f S U) le_rfl).hom w = y :=
-    ⟨_, ConcreteCategory.congr_hom (Iso.inv_hom_id (affinePullbackSectionsBaseChangeIso
+    ⟨_, ConcreteCategory.congr_hom (Iso.inv_hom_id (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso
       (baseChangeFst f S) F U.property (isAffineOpen_baseChangeOpen f S U) le_rfl)) y⟩
   obtain ⟨q, hq⟩ := exists_eq_smul_extendScalars
     ((baseChangeFst f S).appLE U.val (baseChangeOpen f S U.val) le_rfl).hom
-    (affinePullbackSectionsBaseChangeIso (baseChangeFst f S) F U.property
+    (AlgebraicGeometry.affinePullbackSectionsBaseChangeIso (baseChangeFst f S) F U.property
       (isAffineOpen_baseChangeOpen f S U) le_rfl).hom ε w
   refine ⟨q, hq.trans ?_⟩
-  have h1 := affinePullbackSectionsBaseChangeIso_one_tmul (baseChangeFst f S) F U.property
+  have h1 := AlgebraicGeometry.affinePullbackSectionsBaseChangeIso_one_tmul (baseChangeFst f S) F U.property
     (isAffineOpen_baseChangeOpen f S U) le_rfl (basisPow (n := i) f U b)
   have h2 : ε.hom (1 : Γ(Z, U.val)) = basisPow (n := i) f U b := by
     change (1 : Γ(Z, U.val)) • (show Γ(F, U.val) from basisPow (n := i) f U b) = _
@@ -492,7 +492,7 @@ theorem isIso_pushforwardDecomposition (hn : n ≠ 0) :
   have : ∀ i : Fin n, ((Scheme.Modules.pullback (baseChangeFst f S)).obj
       ((situation f L).symmetricAlgebra.piece ((i : ℕ) : ℤ))).IsQuasicoherent := fun i => by
     have := (situation f L).isQuasicoherent_symmetricAlgebra_piece i
-    exact isQuasicoherent_modulesPullbackObj _ _
+    exact AlgebraicGeometry.isQuasicoherent_modulesPullbackObj _ _
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_bijective_app_of_isOpenCover _
     (fun U : TrivialOpen L => baseChangeOpen f S U.val.val)
     (iSup_baseChangeOpen_trivialOpen f (L := L) S) (fun U => isAffineOpen_baseChangeOpen f S U.val)

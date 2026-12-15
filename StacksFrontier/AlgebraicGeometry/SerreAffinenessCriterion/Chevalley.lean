@@ -154,7 +154,7 @@ Both are consequences of the vanishing of `H¹(X, 𝓘)` on quasi-coherent sheav
 is what the source proves; neither is proved here. See the module documentation for the precise
 missing statements. -/
 theorem isAffine_of_isFinite_surjective_of_isNoetherian_of_map_eq_top (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X]
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X]
     (H₁ : ∀ x : X, IsClosed ({x} : Set X) →
       ∃ r : Γ(X, ⊤), IsAffineOpen (X.basicOpen r) ∧ x ∈ X.basicOpen r)
     (H₂ : ∀ I : Ideal Γ(X, ⊤), Ideal.map f.appTop.hom I = ⊤ → I = ⊤) :
@@ -168,7 +168,7 @@ theorem isAffine_of_isFinite_surjective_of_isNoetherian_of_map_eq_top (f : Y ⟶
 quasi-affineness assumption is replaced by `H₁` — which Serre's criterion produces — and
 integrality of `φ` is weakened to surjectivity of `Spec φ`. -/
 theorem isAffine_of_isFinite_surjective_of_isNoetherian_of_surjective_SpecMap_appTop (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X] [Surjective (Spec.map f.appTop)]
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X] [Surjective (Spec.map f.appTop)]
     (H₁ : ∀ x : X, IsClosed ({x} : Set X) →
       ∃ r : Γ(X, ⊤), IsAffineOpen (X.basicOpen r) ∧ x ∈ X.basicOpen r) :
     IsAffine X := by
@@ -181,7 +181,7 @@ hypotheses recorded in `StacksFrontier/AlgebraicGeometry/ChevalleyAffine/Basic.l
 (quasi-affineness of `X`, integrality of `φ`) becomes the single extra hypothesis of
 integrality, together with the input `H₁` that Serre's criterion supplies. -/
 theorem isAffine_of_isFinite_surjective_of_isNoetherian_of_isIntegral_appTop (f : Y ⟶ X)
-    [IsFinite f] [Surjective f] [IsAffine Y] [IsNoetherian X]
+    [IsFinite f] [Surjective f] [IsAffine Y] [AlgebraicGeometry.IsNoetherian X]
     (H₁ : ∀ x : X, IsClosed ({x} : Set X) →
       ∃ r : Γ(X, ⊤), IsAffineOpen (X.basicOpen r) ∧ x ∈ X.basicOpen r)
     (h : (Scheme.Hom.appTop f).hom.IsIntegral) :

@@ -205,7 +205,7 @@ theorem exists_isZero_hgroup_projectiveTwist_of_isBilimit
     (U : (projectiveSpaceOverRing n (.of R)).Opens)
     (hvan : HasEventuallyAcyclicProjectiveTwists n U)
     {r : ℕ} (dj : Fin r → ℤ)
-    {b : Bicone fun j : Fin r => projectiveTwistingSheaf (R := R) n (dj j)}
+    {b : Limits.Bicone fun j : Fin r => projectiveTwistingSheaf (R := R) n (dj j)}
     (hb : b.IsBilimit) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
       IsZero (Hgroup (projectiveSpaceOverRing n (.of R)).ringCatSheaf U m
@@ -231,9 +231,9 @@ section Presentation
 epimorphism from a finite direct sum `⨁_{j = 1, …, r} 𝒪(dⱼ)` of twisting sheaves. -/
 def HasProjectiveTwistQuotients : Prop :=
   ∀ F : SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf,
-    _root_.SheafOfModules.IsCoherent F →
+    Root.SheafOfModules.IsCoherent F →
       ∃ (r : ℕ) (dj : Fin r → ℤ)
-        (b : Bicone fun j : Fin r => projectiveTwistingSheaf (R := R) n (dj j))
+        (b : Limits.Bicone fun j : Fin r => projectiveTwistingSheaf (R := R) n (dj j))
         (_ : b.IsBilimit) (φ : b.pt ⟶ F), Epi φ
 
 /-- **Serre's theorem on `ℙⁿ_R`, packaged as the dévissage sequence.** The short exact sequence
@@ -242,13 +242,13 @@ consumes, and it is the hypothesis the library's proof of [Stacks, Tag 01YS] ass
 the redundant extra clause that every twist of the sequence is separately short exact. -/
 def HasCoherentProjectiveTwistPresentation : Prop :=
   ∀ F : SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf,
-    _root_.SheafOfModules.IsCoherent F →
+    Root.SheafOfModules.IsCoherent F →
       ∃ (T : ShortComplex
             (SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf))
         (r : ℕ) (dj : Fin r → ℤ)
-        (b : Bicone fun j : Fin r => projectiveTwistingSheaf (R := R) n (dj j))
+        (b : Limits.Bicone fun j : Fin r => projectiveTwistingSheaf (R := R) n (dj j))
         (_ : b.IsBilimit) (_ : T.X₂ ≅ b.pt),
-        T.ShortExact ∧ T.X₃ = F ∧ _root_.SheafOfModules.IsCoherent T.X₁
+        T.ShortExact ∧ T.X₃ = F ∧ Root.SheafOfModules.IsCoherent T.X₁
 
 /-- **A finite direct sum of coherent modules is coherent**, for the root coherence predicate and
 for a direct sum presented by a bicone rather than by `⨁`.
@@ -258,9 +258,9 @@ Transported across `AlgebraicGeometry.CoherentAbelian.isCoherent_iff_stacksIsCoh
 the root predicate carries the weak Serre package but no coproduct instance of its own. -/
 theorem isCoherent_of_isBilimit {ι : Type} [Finite ι]
     {f : ι → SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf}
-    {b : Bicone f} (hb : b.IsBilimit)
-    (hf : ∀ i, _root_.SheafOfModules.IsCoherent (f i)) :
-    _root_.SheafOfModules.IsCoherent b.pt := by
+    {b : Limits.Bicone f} (hb : b.IsBilimit)
+    (hf : ∀ i, Root.SheafOfModules.IsCoherent (f i)) :
+    Root.SheafOfModules.IsCoherent b.pt := by
   have : HasBiproduct f := HasBiproduct.mk ⟨b, hb⟩
   have hsig : Stacks.SheafOfModules.IsCoherent (∐ f) :=
     Stacks.SheafOfModules.isCoherent_sigma f fun i =>
@@ -278,15 +278,15 @@ coherent modules over a ringed space is coherent
 theorem hasCoherentProjectiveTwistPresentation_of_hasProjectiveTwistQuotients
     (hquot : HasProjectiveTwistQuotients (R := R) n)
     (hcoh : ∀ k : ℤ,
-      _root_.SheafOfModules.IsCoherent (projectiveTwistingSheaf (R := R) n k)) :
+      Root.SheafOfModules.IsCoherent (projectiveTwistingSheaf (R := R) n k)) :
     HasCoherentProjectiveTwistPresentation (R := R) n := by
   intro F hF
   obtain ⟨r, dj, b, hb, φ, hφ⟩ := hquot F hF
-  have hpt : _root_.SheafOfModules.IsCoherent b.pt :=
+  have hpt : Root.SheafOfModules.IsCoherent b.pt :=
     isCoherent_of_isBilimit n hb fun j => hcoh (dj j)
-  have hFc : _root_.SheafOfModules.IsCoherent F := hF
+  have hFc : Root.SheafOfModules.IsCoherent F := hF
   refine ⟨ShortComplex.mk (kernel.ι φ) φ (kernel.condition φ), r, dj, b, hb, Iso.refl _,
-    ShortComplex.shortExact_mk_kernel_ι φ, rfl, ?_⟩
+    CategoryTheory.ShortComplex.shortExact_mk_kernel_ι φ, rfl, ?_⟩
   exact AlgebraicGeometry.CoherentAbelian.isCoherent_kernel φ
 
 end Presentation
@@ -310,10 +310,10 @@ theorem step_of_hasCoherentProjectiveTwistPresentation
     (hpres : HasCoherentProjectiveTwistPresentation (R := R) n)
     (hvan : HasEventuallyAcyclicProjectiveTwists n U) :
     ∀ F : SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf,
-      _root_.SheafOfModules.IsCoherent F →
+      Root.SheafOfModules.IsCoherent F →
         ∃ T : ShortComplex
             (SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf),
-          T.X₃ = F ∧ _root_.SheafOfModules.IsCoherent T.X₁ ∧ T.ShortExact ∧
+          T.X₃ = F ∧ Root.SheafOfModules.IsCoherent T.X₁ ∧ T.ShortExact ∧
           ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d → ∀ m : ℕ, 0 < m →
             IsZero (Hgroup (projectiveSpaceOverRing n (.of R)).ringCatSheaf U m
               (projectiveTwist n T.X₂ d)) := by
@@ -352,7 +352,7 @@ def HasUniformProjectiveTwistBound
     (U : (projectiveSpaceOverRing n (.of R)).Opens) : Prop :=
   ∃ e : ℕ, ∀ p : ℕ, e < p →
     ∀ F : SheafOfModules.{u} (projectiveSpaceOverRing n (.of R)).ringCatSheaf,
-      _root_.SheafOfModules.IsCoherent F → ∀ d : ℤ,
+      Root.SheafOfModules.IsCoherent F → ∀ d : ℤ,
         IsZero (Hgroup (projectiveSpaceOverRing n (.of R)).ringCatSheaf U p
           (projectiveTwist n F d))
 
@@ -367,14 +367,14 @@ theorem isZero_cohomology_high_twist_of_presentation
     (hbound : HasUniformProjectiveTwistBound (R := R) n ⊤)
     (hpres : HasCoherentProjectiveTwistPresentation (R := R) n)
     (hvan : HasEventuallyAcyclicProjectiveTwists (R := R) n ⊤)
-    (F : (projectiveSpaceOverRing n (.of R)).Modules) [hF : F.IsCoherent]
+    (F : (projectiveSpaceOverRing n (.of R)).Modules) [hF : (Root.SheafOfModules.IsCoherent F)]
     (i : ℕ) (hi : 0 < i) :
     ∃ d₀ : ℤ, ∀ d : ℤ, d₀ ≤ d →
       IsZero (Hgroup (projectiveSpaceOverRing n (.of R)).ringCatSheaf ⊤ i
         (projectiveTwist n F d)) := by
   obtain ⟨e, he⟩ := hbound
   exact TwistFlatness.exists_isZero_hgroup_projectiveTwist_of_descending_devissage n ⊤
-    (fun G => _root_.SheafOfModules.IsCoherent G) e he
+    (fun G => Root.SheafOfModules.IsCoherent G) e he
     (step_of_hasCoherentProjectiveTwistPresentation n ⊤ hpres hvan) i hi F hF
 
 end Conclusion

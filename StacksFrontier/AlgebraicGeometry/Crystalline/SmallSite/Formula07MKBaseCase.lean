@@ -69,6 +69,7 @@ single-sheaf form its `CategoryTheory.Iso.app`.
 * [Stacks Project, Tag 00XK](https://stacks.math.columbia.edu/tag/00XK)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -81,7 +82,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -126,7 +127,7 @@ Kan extensions of [Stacks, Tag 00XK]. -/
 def crisToBigRanIso :
     (crisToBigOp S S' fS fX hf).ran (H := AddCommGrpCat.{u + 1}) ≅
       (CrystallineThickening.ι S).op.ran ⋙ (changeBase S S' fS fX hf).op.ran :=
-  Functor.ranCompIsoOfAdjunctions AddCommGrpCat.{u + 1} (CrystallineThickening.ι S).op
+  CategoryTheory.Functor.ranCompIsoOfAdjunctions AddCommGrpCat.{u + 1} (CrystallineThickening.ι S).op
     (changeBase S S' fS fX hf).op
 
 /-- **The sections of `f_{cris, *}F` over an object `(U', T', δ')` of `Cris(X'/S')` are a limit of
@@ -142,7 +143,7 @@ def crisDirectImageSectionsNatIsoLimitCrisToBig (A' : CrystallineThickening S') 
   Functor.isoWhiskerLeft (sheafToPresheaf (smallTopology S) AddCommGrpCat.{u + 1})
     (Functor.isoWhiskerRight (crisToBigRanIso S S' fS fX hf).symm
         ((evaluation ((Thickening S')ᵒᵖ) AddCommGrpCat.{u + 1}).obj (op A'.obj)) ≪≫
-      Functor.ranObjNatIsoLimit AddCommGrpCat.{u + 1} (crisToBigOp S S' fS fX hf) (op A'.obj))
+      CategoryTheory.Functor.ranObjNatIsoLimit AddCommGrpCat.{u + 1} (crisToBigOp S S' fS fX hf) (op A'.obj))
 
 /-- `crisDirectImageSectionsNatIsoLimitCrisToBig` on a single abelian sheaf. -/
 def crisDirectImageObjObjIsoLimitCrisToBig
@@ -277,3 +278,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

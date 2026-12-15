@@ -106,15 +106,17 @@ which asks for a unique point *lying over a prescribed point of a prescribed tar
 * [Stacks Project, Tag 0GB3](https://stacks.math.columbia.edu/tag/0GB3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An algebraic stack over `S` is reduced and its space of points is a singleton, i.e.
 nonempty and a subsingleton. -/
@@ -139,17 +141,17 @@ abbrev HasLocallyOfFiniteTypeFlatFieldSpectrumCover
 
 /-- The underlying scheme of an `AlgebraicGeometry.Stack.FieldSpectrum` is reduced. -/
 theorem isReduced_fieldSpectrum (F : FieldSpectrum B S hS) :
-    IsReduced ((BigFppfOver.toScheme B S hS).obj F.base) :=
-  have : IsReduced (Spec (CommRingCat.of F.carrier)) := inferInstance
-  isReduced_of_isOpenImmersion F.isSpec.hom
+    AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj F.base) :=
+  have : AlgebraicGeometry.IsReduced (AlgebraicGeometry.Spec (CommRingCat.of F.carrier)) := inferInstance
+  AlgebraicGeometry.isReduced_of_isOpenImmersion F.isSpec.hom
 
 /-- The algebraic space represented by an `AlgebraicGeometry.Stack.FieldSpectrum` has the
 étale-local scheme property of being reduced. -/
 theorem hasEtaleLocalProperty_isReduced_fieldSpectrum (F : FieldSpectrum B S hS) :
     Space.HasEtaleLocalProperty B S hS (yoneda.obj F.base)
-      (fun X : Scheme.{u} => IsReduced X) :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) :=
   (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj F.base)
-    (fun X : Scheme.{u} => IsReduced X) F.base (Iso.refl _)).mpr
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) F.base (Iso.refl _)).mpr
       (isReduced_fieldSpectrum B S hS F)
 
 /-- For a smooth 1-morphism `b : V ⟶ 𝒵` and a surjective flat `f : F ⟶ 𝒵` from the spectrum of a
@@ -160,24 +162,24 @@ private theorem exists_representingMaps_of_flatFieldSpectrumCover
     {𝒵 : AlgebraicStacks.{u, w} B S hS} {F : FieldSpectrum B S hS} {V : BigFppfOver B S hS}
     {f : schemeStack.{u, w} B S hS F.base ⟶ 𝒵} {b : schemeStack.{u, w} B S hS V ⟶ 𝒵}
     (hbSmooth : AlgebraicStacks.IsSmooth B S hS b) (hsurj : IsSurjective B S hS f)
-    (hflat : AlgebraicStacks.IsFlat B S hS f) (Q : Bicategory.TwoCommSq f b)
+    (hflat : AlgebraicStacks.IsFlat B S hS f) (Q : CategoryTheory.Bicategory.TwoCommSq f b)
     (hQ : Q = twoFibreProductSquareAlgebraicStacks B S hS f b) :
     ∃ (R : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (_ : IsAlgebraicSpace B S hS R)
       (eR : StacksRepresentableCFG.EquivalenceOver Q.pt.val.val.p
-        (presheafOfCategories (R ⋙ typeToCat)).p),
+        (CategoryTheory.presheafOfCategories (R ⋙ typeToCat)).p),
       Space.IsSmooth B S hS (representingMap B S hS Q.pt.val
         (schemeStack.{u, w} B S hS F.base).val R (yoneda.obj F.base) eR
-        (PresheafOfCategories.sliceElementsEquivalenceOver F.base) Q.fst.hom) ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base) Q.fst.hom) ∧
       Space.IsFlat B S hS (representingMap B S hS Q.pt.val
         (schemeStack.{u, w} B S hS V).val R (yoneda.obj V) eR
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) Q.snd.hom) ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) Q.snd.hom) ∧
       Space.IsSurjective B S hS (representingMap B S hS Q.pt.val
         (schemeStack.{u, w} B S hS V).val R (yoneda.obj V) eR
-        (PresheafOfCategories.sliceElementsEquivalenceOver V) Q.snd.hom) ∧
+        (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) Q.snd.hom) ∧
       (AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f →
         Space.IsLocallyOfFinitePresentation B S hS (representingMap B S hS Q.pt.val
           (schemeStack.{u, w} B S hS V).val R (yoneda.obj V) eR
-          (PresheafOfCategories.sliceElementsEquivalenceOver V) Q.snd.hom)) := by
+          (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) Q.snd.hom)) := by
   subst hQ
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f b
   have hbrep : IsRepresentableByAlgebraicSpaces B S hS b.hom.hom :=
@@ -193,21 +195,21 @@ private theorem exists_representingMaps_of_flatFieldSpectrumCover
   have hm := isSmooth_representingMap_of_isSmooth B S hS
     (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) R (yoneda.obj F.base) hR
     (isAlgebraicSpace_yoneda B S hS F.base) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver F.base) _
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver F.base) _
     (AlgebraicStacks.isSmooth_baseChange B S hS b f _ hQ hbSmooth)
-  have hswap := Bicategory.isTwoFibreProduct_swap hQ
+  have hswap := CategoryTheory.Bicategory.isTwoFibreProduct_swap hQ
   have hn := isFlat_representingMap_of_isFlat.{u, w} B S hS R (yoneda.obj V) hR
     (isAlgebraicSpace_yoneda B S hS V) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) _
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) _
     (AlgebraicStacks.isFlat_baseChange B S hS f b _ hswap hflat)
   have hnsurj := isSurjective_representingMap_of_isSurjective B S hS R (yoneda.obj V) eR
-    (PresheafOfCategories.sliceElementsEquivalenceOver V) _
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) _
     (isSurjective_of_isTwoFibreProduct B S hS _ hQ hsurj)
   refine ⟨R, hR, eR, hm, hn, hnsurj, fun hlfp => ?_⟩
   have hnlfp :=
     isLocallyOfFinitePresentation_representingMap_of_isLocallyOfFinitePresentation.{u, w}
       B S hS R (yoneda.obj V) hR (isAlgebraicSpace_yoneda B S hS V) eR
-      (PresheafOfCategories.sliceElementsEquivalenceOver V) _
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V) _
       (AlgebraicStacks.isLocallyOfFinitePresentation_baseChange B S hS f b _ hswap hlfp)
   exact hnlfp
 
@@ -228,7 +230,7 @@ theorem isReducedStack_of_flatFieldSpectrumCover
     (isAlgebraicSpace_yoneda B S hS V) _ hn hnsurj hRred
   exact ⟨V, b, hbSurj, hbSmooth,
     (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-      (fun X : Scheme.{u} => IsReduced X) V (Iso.refl _)).mp hVred⟩
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced X) V (Iso.refl _)).mp hVred⟩
 
 /-- An algebraic stack admitting a surjective flat 1-morphism from the algebraic stack of the
 spectrum of a field is reduced and has a single point. -/
@@ -243,24 +245,24 @@ theorem isReducedWithUniquePoint_of_hasFlatFieldSpectrumCover
 
 /-- If the local ring of a scheme `X` at `x` is a field, then the canonical morphism
 `Spec 𝒪_{X,x} ⟶ X` is flat. -/
-theorem flat_fromSpecStalk_of_isField {X : Scheme.{u}} (x : X)
-    (hfield : IsField (X.presheaf.stalk x)) : Flat (X.fromSpecStalk x) := by
+theorem flat_fromSpecStalk_of_isField {X : AlgebraicGeometry.Scheme.{u}} (x : X)
+    (hfield : IsField (X.presheaf.stalk x)) : AlgebraicGeometry.Flat (X.fromSpecStalk x) := by
   let : Field (X.presheaf.stalk x) := hfield.toField
   let : _root_.IsReduced (X.presheaf.stalk x) := inferInstance
-  let : Subsingleton (Spec (X.presheaf.stalk x)) :=
+  let : Subsingleton (AlgebraicGeometry.Spec (X.presheaf.stalk x)) :=
     PrimeSpectrum.subsingleton_iff_isField_of_isReduced.2 hfield
-  refine Flat.of_stalkMap (X.fromSpecStalk x) fun z => ?_
+  refine AlgebraicGeometry.Flat.of_stalkMap (X.fromSpecStalk x) fun z => ?_
   obtain rfl : z = IsLocalRing.closedPoint (X.presheaf.stalk x) := Subsingleton.elim _ _
-  have hcomp : IsIso (Scheme.stalkClosedPointTo (X.fromSpecStalk x)) := by
-    rw [Scheme.stalkClosedPointTo_fromSpecStalk]
+  have hcomp : IsIso (AlgebraicGeometry.Scheme.stalkClosedPointTo (X.fromSpecStalk x)) := by
+    rw [AlgebraicGeometry.Scheme.stalkClosedPointTo_fromSpecStalk]
     infer_instance
   let : IsIso ((X.fromSpecStalk x).stalkMap
       (IsLocalRing.closedPoint (X.presheaf.stalk x)) ≫
-    (stalkClosedPointIso (CommRingCat.of (X.presheaf.stalk x))).hom) := hcomp
+    (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of (X.presheaf.stalk x))).hom) := hcomp
   let : IsIso ((X.fromSpecStalk x).stalkMap
       (IsLocalRing.closedPoint (X.presheaf.stalk x))) :=
     IsIso.of_isIso_comp_right _
-      (stalkClosedPointIso (CommRingCat.of (X.presheaf.stalk x))).hom
+      (AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of (X.presheaf.stalk x))).hom
   exact RingHom.Flat.of_bijective (ConcreteCategory.bijective_of_isIso _)
 
 /-- A morphism `j` of the big fppf site whose Yoneda image has a smooth-local property `P` induces
@@ -276,15 +278,15 @@ private theorem hasPropertyOnSomeSmoothDiagram_schemeFibredCategoryMap
       (schemeStack.{u, w} B S hS V).property (schemeStack.{u, w} B S hS U).property
       (yoneda.obj V) (yoneda.obj U)
       (isAlgebraicSpace_yoneda B S hS V) (isAlgebraicSpace_yoneda B S hS U)
-      (PresheafOfCategories.sliceElementsEquivalenceOver V)
-      (PresheafOfCategories.sliceElementsEquivalenceOver U),
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver V)
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U),
     representingMap_schemeFibredCategoryMap]
   exact hj
 
 /-- A flat morphism of objects of the big fppf site induces a flat 1-morphism of the algebraic
 stacks they represent. -/
 theorem isFlat_schemeFibredCategoryMap {V U : BigFppfOver B S hS} (j : V ⟶ U)
-    (hj : Flat ((BigFppfOver.toScheme B S hS).map j)) :
+    (hj : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map j)) :
     AlgebraicStacks.IsFlat B S hS
       (Bicategory.InducedBicategory.mkHom (schemeFibredCategoryMap B S hS j) :
         schemeStack.{u, w} B S hS V ⟶ schemeStack.{u, w} B S hS U) := by
@@ -299,7 +301,7 @@ theorem hasFlatFieldSpectrumCover_of_isReducedWithUniquePoint
     (𝒵 : AlgebraicStacks.{u, w} B S hS) (h : IsReducedWithUniquePoint B S hS 𝒵) :
     HasFlatFieldSpectrumCover B S hS 𝒵 := by
   obtain ⟨⟨U, a, haSurj, haSmooth, hUred⟩, ⟨z⟩, hsub⟩ := h
-  have : IsReduced ((BigFppfOver.toScheme B S hS).obj U) := hUred
+  have : AlgebraicGeometry.IsReduced ((BigFppfOver.toScheme B S hS).obj U) := hUred
   obtain ⟨zU, -⟩ := haSurj z
   let := pointTopology B S hS (schemeFibredCategory B S hS U)
   set X := (BigFppfOver.toScheme B S hS).obj U with hX
@@ -307,14 +309,14 @@ theorem hasFlatFieldSpectrumCover_of_isReducedWithUniquePoint
   set η : genericPoints X := genericPoints.ofComponent
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩ with hη
   have hηfield : IsField (X.presheaf.stalk η.val) :=
-    isField_stalk_of_closure_mem_irreducibleComponents X η.val η.property
+    AlgebraicGeometry.isField_stalk_of_closure_mem_irreducibleComponents X η.val η.property
   let : Field (X.presheaf.stalk η.val) := hηfield.toField
-  have hjflat₀ : Flat (X.fromSpecStalk η.val) := flat_fromSpecStalk_of_isField η.val hηfield
-  have hcontains : B.Contains (Spec (CommRingCat.of (X.presheaf.stalk η.val))) :=
+  have hjflat₀ : AlgebraicGeometry.Flat (X.fromSpecStalk η.val) := flat_fromSpecStalk_of_isField η.val hηfield
+  have hcontains : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (X.presheaf.stalk η.val))) :=
     BigFppfSite.contains_of_mono B (X.fromSpecStalk η.val) U.left.property
   obtain ⟨Z, j, e, hje⟩ :=
     Space.exists_siteObject_toScheme_map_eq B S hS hcontains (X.fromSpecStalk η.val)
-  have hjflat : Flat ((BigFppfOver.toScheme B S hS).map j) := by
+  have hjflat : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map j) := by
     rw [hje]
     infer_instance
   refine ⟨{ carrier := X.presheaf.stalk η.val, base := Z, isSpec := e },
@@ -355,25 +357,25 @@ theorem hasFlatFieldSpectrumCover_of_locallyOfFiniteType
 
 /-- A nonempty scheme receives a monomorphism, locally of finite type, from the spectrum of a
 field. -/
-theorem exists_mono_locallyOfFiniteType_specField {X : Scheme.{u}} (x : X) :
-    ∃ (k : Type u) (_ : Field k) (m : Spec (CommRingCat.of k) ⟶ X),
-      Mono m ∧ LocallyOfFiniteType m := by
+theorem exists_mono_locallyOfFiniteType_specField {X : AlgebraicGeometry.Scheme.{u}} (x : X) :
+    ∃ (k : Type u) (_ : Field k) (m : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ X),
+      Mono m ∧ AlgebraicGeometry.LocallyOfFiniteType m := by
   set R := X.affineOpenCover.X (X.affineOpenCover.idx x) with hR
   set ι := X.affineOpenCover.f (X.affineOpenCover.idx x) with hι
   obtain ⟨y, -⟩ := X.affineOpenCover.covers x
   obtain ⟨p, hp, -⟩ := Ideal.exists_le_maximal y.asIdeal y.isPrime.ne_top
-  obtain ⟨w, hw⟩ : ∃ w : Spec R, IsClosed {w} :=
+  obtain ⟨w, hw⟩ : ∃ w : AlgebraicGeometry.Spec R, IsClosed {w} :=
     ⟨⟨p, hp.isPrime⟩, (PrimeSpectrum.isClosed_singleton_iff_isMaximal _).2 hp⟩
   have : _root_.AlgebraicGeometry.IsClosedImmersion
-      ((Spec R).fromSpecResidueField w) :=
-    isClosed_singleton_iff_isClosedImmersion.mp hw
-  exact ⟨(Spec R).residueField w, inferInstance,
-    (Spec R).fromSpecResidueField w ≫ ι, inferInstance, inferInstance⟩
+      ((AlgebraicGeometry.Spec R).fromSpecResidueField w) :=
+    AlgebraicGeometry.isClosed_singleton_iff_isClosedImmersion.mp hw
+  exact ⟨(AlgebraicGeometry.Spec R).residueField w, inferInstance,
+    (AlgebraicGeometry.Spec R).fromSpecResidueField w ≫ ι, inferInstance, inferInstance⟩
 
 /-- A morphism of objects of the big fppf site which is locally of finite type induces a
 1-morphism of the algebraic stacks they represent which is locally of finite type. -/
 theorem isLocallyOfFiniteType_schemeFibredCategoryMap {V U : BigFppfOver B S hS} (j : V ⟶ U)
-    (hj : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j)) :
+    (hj : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j)) :
     AlgebraicStacks.IsLocallyOfFiniteType B S hS
       (Bicategory.InducedBicategory.mkHom (schemeFibredCategoryMap B S hS j) :
         schemeStack.{u, w} B S hS V ⟶ schemeStack.{u, w} B S hS U) := by
@@ -401,11 +403,11 @@ theorem hasLocallyOfFiniteTypeFlatFieldSpectrumCover_of_hasFlatFieldSpectrumCove
   obtain ⟨k, hk, m, hmono, hlft⟩ := exists_mono_locallyOfFiniteType_specField x
   let : Field k := hk
   have : Mono m := hmono
-  have : LocallyOfFiniteType m := hlft
-  have hcontains : B.Contains (Spec (CommRingCat.of k)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType m := hlft
+  have hcontains : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k)) :=
     BigFppfSite.contains_of_mono B m U.left.property
   obtain ⟨Z, j, e, hje⟩ := Space.exists_siteObject_toScheme_map_eq B S hS hcontains m
-  have hjlft : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) := by
+  have hjlft : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map j) := by
     rw [hje]
     infer_instance
   refine ⟨{ carrier := k, base := Z, isSpec := e },
@@ -453,17 +455,17 @@ abbrev HasLocallyOfFinitePresentationFlatFieldSpectrumCover
 
 /-- The underlying scheme of an `AlgebraicGeometry.Stack.FieldSpectrum` is locally Noetherian. -/
 theorem isLocallyNoetherian_fieldSpectrum (F : FieldSpectrum B S hS) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj F.base) :=
-  have : IsLocallyNoetherian (Spec (CommRingCat.of F.carrier)) := inferInstance
-  isLocallyNoetherian_of_isOpenImmersion F.isSpec.hom
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj F.base) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (CommRingCat.of F.carrier)) := inferInstance
+  AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion F.isSpec.hom
 
 /-- The algebraic space represented by an `AlgebraicGeometry.Stack.FieldSpectrum` has the
 étale-local scheme property of being locally Noetherian. -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_fieldSpectrum (F : FieldSpectrum B S hS) :
     Space.HasEtaleLocalProperty B S hS (yoneda.obj F.base)
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) :=
   (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj F.base)
-    (fun X : Scheme.{u} => IsLocallyNoetherian X) F.base (Iso.refl _)).mpr
+    (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) F.base (Iso.refl _)).mpr
       (isLocallyNoetherian_fieldSpectrum B S hS F)
 
 /-- An algebraic stack admitting a 1-morphism from the algebraic stack of the spectrum of a field
@@ -486,7 +488,7 @@ theorem isLocallyNoetherianStack_of_locallyOfFinitePresentationFlatFieldCover
       B S hS hR (isAlgebraicSpace_yoneda B S hS V) _ (hnlfp hlfp) hn hnsurj hRnoeth
   exact ⟨V, b, hbSurj, hbSmooth,
     (Space.exists_atlas_iff_of_representable B S hS (yoneda.obj V)
-      (fun X : Scheme.{u} => IsLocallyNoetherian X) V (Iso.refl _)).mp hVnoeth⟩
+      (fun X : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian X) V (Iso.refl _)).mp hVnoeth⟩
 
 /-- An algebraic stack admitting a 1-morphism from the algebraic stack of the spectrum of a field
 which is locally of finite presentation, surjective and flat is reduced, locally Noetherian, and
@@ -503,3 +505,4 @@ theorem isReducedLocallyNoetherianWithUniquePoint_of_locallyOfFinitePresentation
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -22,6 +22,7 @@ line by a unique scalar: its *determinant*.
   multiplicativity and agreement with the determinant of a matrix.
 -/
 
+namespace Stacks
 namespace ProjectiveDeterminant
 
 section
@@ -306,3 +307,4 @@ end
 end
 
 end ProjectiveDeterminant
+end Stacks

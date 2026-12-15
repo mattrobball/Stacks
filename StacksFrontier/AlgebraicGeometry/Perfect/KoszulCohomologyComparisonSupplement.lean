@@ -21,9 +21,10 @@ Results about the objects of `StacksFrontier.AlgebraicGeometry.Perfect.KoszulCoh
 that need imports beyond those of that module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 open Stacks.SheafOfModules (StructureSheafModules ringedSite derivedRestrict
   sliceToSubspaceFunctor derivedRestrictToSubspaceIso derivedSheafHomSectionsEquiv)
@@ -110,16 +111,16 @@ comparison of the two models of `𝒪_U`-modules, invert Stacks 08DK, and identi
 `RSheafHom(𝒪_X, E)` with `E`. -/
 public lemma sectionsEquiv_apply (E : DerivedCategory (StructureSheafModules Rc))
     (v : (derivedRestriction (structureSheaf Rc) U).obj
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) ⟶
         (derivedRestriction (structureSheaf Rc) U).obj E) :
     sectionsEquiv Rc U E v =
       ((sectionsDegreeZero Rc U).map
-          ((RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app E).hom)
+          ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app E).hom)
         ((derivedSheafHomSectionsEquiv Rc U
-              (RingedSite.derivedStructureSheaf (ringedSite Rc)) E).symm
+              (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) E).symm
           ((sliceToSubspaceFunctor Rc U).mapDerivedCategory.preimage
             (((derivedRestrictToSubspaceIso Rc U).app
-                  (RingedSite.derivedStructureSheaf (ringedSite Rc))).hom ≫ v ≫
+                  (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))).hom ≫ v ≫
               ((derivedRestrictToSubspaceIso Rc U).app E).inv))) :=
   rfl
 
@@ -127,19 +128,19 @@ public lemma sectionsEquiv_apply (E : DerivedCategory (StructureSheafModules Rc)
 degree-zero hypercohomology over `U`. -/
 private lemma structureSheafHomNatIso_sections_naturality
     {M M' : DerivedCategory (StructureSheafModules Rc)} (w : M ⟶ M') :
-    ((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
-          (op (RingedSite.derivedStructureSheaf (ringedSite Rc))) ⋙
+    ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+          (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc))) ⋙
         sectionsDegreeZero Rc U).map w ≫
       (sectionsDegreeZero Rc U).map
-        ((RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M').hom =
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M').hom =
     (sectionsDegreeZero Rc U).map
-        ((RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M).hom ≫
+        ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M).hom ≫
       (sectionsDegreeZero Rc U).map w := by
-  have h : ((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
-        (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).map w ≫
-      ((RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M').hom =
-      ((RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M).hom ≫ w :=
-    (RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).hom.naturality w
+  have h : ((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+        (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).map w ≫
+      ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M').hom =
+      ((AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).app M).hom ≫ w :=
+    (AlgebraicGeometry.RingedSite.derivedStructureSheafHomNatIso (ringedSite Rc)).hom.naturality w
   exact ((sectionsDegreeZero Rc U).map_comp _ _).symm.trans
     ((congrArg (sectionsDegreeZero Rc U).map h).trans ((sectionsDegreeZero Rc U).map_comp _ _))
 
@@ -149,17 +150,17 @@ identity in the contravariant variable. -/
 private lemma derivedSheafHomSectionsEquivFromUnit_naturality
     {M M' : DerivedCategory (StructureSheafModules Rc)} (w : M ⟶ M')
     (ξ : ↥((sectionsDegreeZero Rc U).obj
-      (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
-        (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M))) :
+      (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+        (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).obj M))) :
     derivedSheafHomSectionsEquiv Rc U
-        (RingedSite.derivedStructureSheaf (ringedSite Rc)) M'
+        (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M'
       (((sectionsDegreeZero Rc U).map
-        (((RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
-          (op (RingedSite.derivedStructureSheaf (ringedSite Rc)))).map w)) ξ) =
+        (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor (ringedSite Rc)).obj
+          (op (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)))).map w)) ξ) =
       derivedSheafHomSectionsEquiv Rc U
-          (RingedSite.derivedStructureSheaf (ringedSite Rc)) M ξ ≫
+          (AlgebraicGeometry.RingedSite.derivedStructureSheaf (ringedSite Rc)) M ξ ≫
         (derivedRestrict Rc U).map w :=
-  RingedSite.derivedSheafHomSectionsEquiv_naturality_target (ringedSite Rc) U w ξ
+  AlgebraicGeometry.RingedSite.derivedSheafHomSectionsEquiv_naturality_target (ringedSite Rc) U w ξ
 
 end Sections
 
@@ -168,3 +169,4 @@ variable {A : CommRingCat.{u}} {r : ℕ}
 end Koszul.DerivedSystem
 
 end
+end Stacks

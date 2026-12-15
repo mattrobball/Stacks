@@ -67,9 +67,10 @@ sections agree at the generic point.
 * [Stacks Project, Tag 03IX](https://stacks.math.columbia.edu/tag/03IX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Bicategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Bicategory
   CategoryTheory.PresheafOfCategories Opposite
 
 namespace AlgebraicGeometry.Stack
@@ -107,15 +108,15 @@ private noncomputable def dottedArrowSection
     {f : 𝒳 ⟶ 𝒴} (D : ValuativeDiagram B S hS 𝒳 𝒴 f)
     (a : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ) :
     BigFppfOver B D.whole.left.obj D.whole.left.property ⥤
-      TwoFibreProductOver (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+      CategoryTheory.TwoFibreProductOver (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
         (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor :=
-  TwoFibreProductOver.lift (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+  CategoryTheory.TwoFibreProductOver.lift (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
     (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor (Over.map D.whole.hom)
     (𝟭 _) (Over.iteratedSliceBackward D.whole ⋙ a.a.hom.toFunctor) (Functor.id_comp _)
     ((congrArg (fun H => Over.iteratedSliceBackward D.whole ⋙ H) a.a.hom.w).trans
       (Over.iteratedSliceBackward_forget D.whole))
     (Functor.isoWhiskerLeft (Over.iteratedSliceBackward D.whole)
-      (@asIso _ _ _ _ a.β.hom.toNatTrans (CatFiberedInGroupoids.isIso_toNatTrans a.β)))
+      (@asIso _ _ _ _ a.β.hom.toNatTrans (CategoryTheory.CatFiberedInGroupoids.isIso_toNatTrans a.β)))
     (fun V => a.β.hom.isHomLift' ((Over.iteratedSliceBackward D.whole).obj V))
 
 /-- `AlgebraicGeometry.Stack.dottedArrowSection` is a section of the first projection along the
@@ -126,7 +127,7 @@ private theorem dottedArrowSection_comp_fst
     {f : 𝒳 ⟶ 𝒴} (D : ValuativeDiagram B S hS 𝒳 𝒴 f)
     (a : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ) :
     dottedArrowSection B S hS D a ⋙
-      TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+      CategoryTheory.TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
         (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor = 𝟭 _ := rfl
 
 /-- A morphism conjugated by two `eqToHom`s is the identity as soon as the conjugate is the
@@ -154,7 +155,7 @@ private theorem nonempty_iso_of_dottedArrowSection_iso
     (D : ValuativeDiagram B S hS 𝒳 𝒴 f)
     (a b : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ)
     (η : dottedArrowSection B S hS D a ≅ dottedArrowSection B S hS D b)
-    (hη : ∀ V, (TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+    (hη : ∀ V, (CategoryTheory.TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
       (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor).IsHomLift (𝟙 V)
         (η.hom.app V)) : Nonempty (a ≅ b) := by
   refine CategoryTheory.DottedArrow.nonempty_iso_of_forall_hom a b fun t => ?_
@@ -165,7 +166,7 @@ private theorem nonempty_iso_of_dottedArrowSection_iso
   have hlift := hη V
   have ha : (η.hom.app V).a = 𝟙 V := by
     refine Eq.trans (IsHomLift.fac'
-      (TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
         (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor)
       (𝟙 V) (η.hom.app V)) ?_
     change 𝟙 _ ≫ 𝟙 V ≫ 𝟙 _ = 𝟙 V
@@ -193,9 +194,9 @@ private theorem nonempty_iso_of_sections_eq
     (a b : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ)
     {F : (BigFppfOver B D.whole.left.obj D.whole.left.property)ᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
         (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (h : ∀ V, sectionOfBasedFunctor (dottedArrowSection B S hS D a ⋙ e.hom.functor)
         (e.comp_hom_functor_comp_eq (dottedArrowSection_comp_fst B S hS D a)) V =
       sectionOfBasedFunctor (dottedArrowSection B S hS D b ⋙ e.hom.functor)
@@ -219,9 +220,9 @@ private theorem sectionOfBasedFunctor_dottedArrowSection_eq
     (a b : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ)
     {F : (BigFppfOver B D.whole.left.obj D.whole.left.property)ᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
         (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     sectionOfBasedFunctor (dottedArrowSection B S hS D a ⋙ e.hom.functor)
         (e.comp_hom_functor_comp_eq (dottedArrowSection_comp_fst B S hS D a))
         (Over.mk D.inclusion.left) =
@@ -279,10 +280,10 @@ private theorem nonempty_iso_of_baseChange_uniqueness
     (a b : CategoryTheory.DottedArrow D.x D.j f.hom D.y D.γ)
     {F : (BigFppfOver B D.whole.left.obj D.whole.left.property)ᵒᵖ ⥤ Type u}
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map D.whole.hom) 𝒳.val.val.p 𝒴.val.val.p
         (valuativeDiagramTargetPoint B S hS D) f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj D.whole.left.property))))
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (p : F ⟶ CategoryTheory.yoneda.obj (Over.mk (𝟙 (B.obj D.whole.left.property))))
     (hu : Space.ValuativeCriterion.Uniqueness p) : Nonempty (a ≅ b) := by
   let _ := D.ring
   let _ := D.domain
@@ -322,7 +323,7 @@ private theorem nonempty_iso_of_baseChange_uniqueness
 over the slice are connected, over the identity, at an object of the slice with invertible
 structure morphism. -/
 theorem eq_of_hom_sliceSectionOfHom {C : Type*} [Category C] {F : Cᵒᵖ ⥤ Type _} {A : C}
-    (n₁ n₂ : yoneda.obj A ⟶ F) (X : Over A) [IsIso X.hom]
+    (n₁ n₂ : CategoryTheory.yoneda.obj A ⟶ F) (X : Over A) [IsIso X.hom]
     (ψ : (sliceSectionOfHom n₁).obj X ⟶ (sliceSectionOfHom n₂).obj X)
     (hψ : ψ.base = 𝟙 X.left) : n₁ = n₂ := by
   have hv := elementOf_eq_map (P := F)
@@ -334,7 +335,7 @@ theorem eq_of_hom_sliceSectionOfHom {C : Type*} [Category C] {F : Cᵒᵖ ⥤ Ty
   have hval : n₁.app (op X.left) (𝟙 _ ≫ X.hom) = n₂.app (op X.left) (𝟙 _ ≫ X.hom) := by
     rw [Category.id_comp]
     exact hv.trans (Functor.map_id_apply F _ _)
-  exact (cancel_epi (yoneda.map X.hom)).mp (yonedaEquiv.injective hval)
+  exact (cancel_epi (CategoryTheory.yoneda.map X.hom)).mp (yonedaEquiv.injective hval)
 
 /-- **Stacks 0CLJ, the forward direction, restricted along a predicate on the valuation ring.**
 Let `Pred` be a property of valuation rings, allowed to depend on the ring structure as
@@ -371,9 +372,9 @@ theorem subsingleton_lift_baseChange_point
     (hy : y ⋙ 𝒴.val.val.p = Over.map U.hom)
     (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
     (e : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
-      (presheafOfCategories (F ⋙ typeToCat)).p)
-    (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+    (p : F ⟶ CategoryTheory.yoneda.obj (Over.mk (𝟙 (B.obj U.left.property))))
     (q : Space.ValuativeSquare p) (hq : Pred q.R) : Subsingleton q.Lift := by
   classical
   refine ⟨fun l m => ?_⟩
@@ -385,35 +386,35 @@ theorem subsingleton_lift_baseChange_point
   let r := Over.map U.hom
   let T := schemeFibredCategory B S hS (r.obj A)
   let T' := schemeFibredCategory B S hS (r.obj G)
-  let J := Over.sliceRebase U A
+  let J := CategoryTheory.Over.sliceRebase U A
   let s := J ⋙ Over.forget A
-  have hs : s ⋙ r = T.val.p := Over.sliceRebase_comp_forget_map U A
+  have hs : s ⋙ r = T.val.p := CategoryTheory.Over.sliceRebase_comp_forget_map U A
   let H := J ⋙ sliceSectionOfHom l.map ⋙ e.inv.functor
   let K := J ⋙ sliceSectionOfHom m.map ⋙ e.inv.functor
-  have hsec : ∀ n : yoneda.obj A ⟶ F, (J ⋙ sliceSectionOfHom n ⋙ e.inv.functor) ⋙
-      TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor = s := fun n => by
+  have hsec : ∀ n : CategoryTheory.yoneda.obj A ⟶ F, (J ⋙ sliceSectionOfHom n ⋙ e.inv.functor) ⋙
+      CategoryTheory.TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor = s := fun n => by
     rw [Functor.assoc, Functor.assoc, e.inv.w, sliceSectionOfHom_comp_eq]
-  have hH : H ⋙ TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor = s :=
+  have hH : H ⋙ CategoryTheory.TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor = s :=
     hsec l.map
-  have hK : K ⋙ TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor = s :=
+  have hK : K ⋙ CategoryTheory.TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor = s :=
     hsec m.map
   let j : T' ⟶ T := InducedBicategory.mkHom ⟨Over.map (r.map i), rfl⟩
-  let a := CatFiberedInGroupoids.diagonalOfSection (T := T) r y f.hom s hs H hH
-  let b := CatFiberedInGroupoids.diagonalOfSection (T := T) r y f.hom s hs K hK
-  let yT : T ⟶ 𝒴.val := CatFiberedInGroupoids.targetOfSection (T := T) r y hy s hs
+  let a := CategoryTheory.CatFiberedInGroupoids.diagonalOfSection (T := T) r y f.hom s hs H hH
+  let b := CategoryTheory.CatFiberedInGroupoids.diagonalOfSection (T := T) r y f.hom s hs K hK
+  let yT : T ⟶ 𝒴.val := CategoryTheory.CatFiberedInGroupoids.targetOfSection (T := T) r y hy s hs
   let βa : yT ⟶ a ≫ f.hom :=
-    CatFiberedInGroupoids.betaOfSection (T := T) r y hy f.hom s hs H hH
+    CategoryTheory.CatFiberedInGroupoids.betaOfSection (T := T) r y hy f.hom s hs H hH
   let βb : yT ⟶ b ≫ f.hom :=
-    CatFiberedInGroupoids.betaOfSection (T := T) r y hy f.hom s hs K hK
+    CategoryTheory.CatFiberedInGroupoids.betaOfSection (T := T) r y hy f.hom s hs K hK
   have hgen : j.hom.toFunctor ⋙ H = j.hom.toFunctor ⋙ K := by
-    have hn : ∀ n : yoneda.obj A ⟶ F,
-        Over.map (r.map i) ⋙ Over.sliceRebase U A ⋙ sliceSectionOfHom n =
-          Over.sliceRebase U G ⋙ sliceSectionOfHom (yoneda.map i ≫ n) := fun n =>
-      (congrArg (fun k => k ⋙ sliceSectionOfHom n) (Over.sliceRebase_map U i)).trans
-        (congrArg (fun k => Over.sliceRebase U G ⋙ k) (sliceSectionOfHom_map i n))
+    have hn : ∀ n : CategoryTheory.yoneda.obj A ⟶ F,
+        Over.map (r.map i) ⋙ CategoryTheory.Over.sliceRebase U A ⋙ sliceSectionOfHom n =
+          CategoryTheory.Over.sliceRebase U G ⋙ sliceSectionOfHom (CategoryTheory.yoneda.map i ≫ n) := fun n =>
+      (congrArg (fun k => k ⋙ sliceSectionOfHom n) (CategoryTheory.Over.sliceRebase_map U i)).trans
+        (congrArg (fun k => CategoryTheory.Over.sliceRebase U G ⋙ k) (sliceSectionOfHom_map i n))
     exact congrArg (fun k => k ⋙ e.inv.functor)
       ((hn l.map).trans
-        ((congrArg (fun n => Over.sliceRebase U G ⋙ sliceSectionOfHom n)
+        ((congrArg (fun n => CategoryTheory.Over.sliceRebase U G ⋙ sliceSectionOfHom n)
           (l.generic_comm.trans m.generic_comm.symm)).trans
           (hn m.map).symm))
   have hsj : (j.hom.toFunctor ⋙ s) ⋙ r = T'.val.p :=
@@ -421,9 +422,9 @@ theorem subsingleton_lift_baseChange_point
   have hjH := congrArg (fun k => j.hom.toFunctor ⋙ k) hH
   have hjK := congrArg (fun k => j.hom.toFunctor ⋙ k) hK
   have hab : j ≫ a = j ≫ b :=
-    CatFiberedInGroupoids.diagonalOfSection_congr (T := T') r y f.hom
+    CategoryTheory.CatFiberedInGroupoids.diagonalOfSection_congr (T := T') r y f.hom
       (j.hom.toFunctor ⋙ s) hsj _ _ hjH hjK hgen
-  have hβgen := CatFiberedInGroupoids.betaOfSection_congr (T := T') r y hy f.hom
+  have hβgen := CategoryTheory.CatFiberedInGroupoids.betaOfSection_congr (T := T') r y hy f.hom
     (j.hom.toFunctor ⋙ s) hsj _ _ hjH hjK hgen
   let eL := FractionRing.algEquiv q.R q.K
   let eC : CommRingCat.of (FractionRing q.R) ≅ CommRingCat.of q.K :=
@@ -465,39 +466,39 @@ theorem subsingleton_lift_baseChange_point
           βb.hom.toNatTrans.app (j.hom.toFunctor.obj z) ≫ 𝟙 _ ≫
             f.hom.hom.toFunctor.map ((eqToHom hab.symm).hom.toNatTrans.app z)
         refine Eq.trans (Category.comp_id _) ?_
-        refine Eq.trans (CatFiberedInGroupoids.betaOfSection_app (T := T) r y hy f.hom s hs
+        refine Eq.trans (CategoryTheory.CatFiberedInGroupoids.betaOfSection_app (T := T) r y hy f.hom s hs
           H hH (j.hom.toFunctor.obj z)) ?_
         refine Eq.trans ?_ (congrArg
           (fun t => βb.hom.toNatTrans.app (j.hom.toFunctor.obj z) ≫ t)
           (Category.id_comp _)).symm
         refine Eq.trans ?_ (congrArg (fun t => t ≫ f.hom.hom.toFunctor.map
           ((eqToHom hab.symm).hom.toNatTrans.app z))
-          (CatFiberedInGroupoids.betaOfSection_app (T := T) r y hy f.hom s hs
+          (CategoryTheory.CatFiberedInGroupoids.betaOfSection_app (T := T) r y hy f.hom s hs
             K hK (j.hom.toFunctor.obj z)).symm)
-        refine Eq.trans (CatFiberedInGroupoids.betaOfSection_app (T := T') r y hy f.hom
+        refine Eq.trans (CategoryTheory.CatFiberedInGroupoids.betaOfSection_app (T := T') r y hy f.hom
           (j.hom.toFunctor ⋙ s) hsj (j.hom.toFunctor ⋙ H) hjH z).symm ?_
         refine Eq.trans (congrArg (fun t => t.hom.toNatTrans.app z) hβgen) ?_
         exact congrArg (fun t => t ≫ f.hom.hom.toFunctor.map
           ((eqToHom hab.symm).hom.toNatTrans.app z))
-          (CatFiberedInGroupoids.betaOfSection_app (T := T') r y hy f.hom
+          (CategoryTheory.CatFiberedInGroupoids.betaOfSection_app (T := T') r y hy f.hom
             (j.hom.toFunctor ⋙ s) hsj (j.hom.toFunctor ⋙ K) hjK z) }
   obtain ⟨η⟩ := h D hq da db
   let z : T.val.obj := Over.mk (𝟙 (r.obj A))
-  let φ := CatFiberedInGroupoids.sectionHomApp (T := T) r y hy f.hom s hs H K hH hK
+  let φ := CategoryTheory.CatFiberedInGroupoids.sectionHomApp (T := T) r y hy f.hom s hs H K hH hK
     η.hom.θ η.hom.cond_β z
   have he : e.inv.functor.IsEquivalence := e.toEquivalence.isEquivalence_inverse
   let ψ := e.inv.functor.preimage φ
   have hψ : ψ.base = 𝟙 (s.obj z) := by
-    have hh : (TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor).map φ =
+    have hh : (CategoryTheory.TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor).map φ =
         eqToHom (Functor.congr_obj e.inv.w _) ≫ ψ.base ≫
           eqToHom (Functor.congr_obj e.inv.w _).symm :=
-      (congrArg (TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y
+      (congrArg (CategoryTheory.TwoFibreProductOver.fst r 𝒳.val.val.p 𝒴.val.val.p y
         f.hom.hom.toFunctor).map (e.inv.functor.map_preimage φ).symm).trans
         (Functor.congr_hom e.inv.w ψ)
     have hh2 : eqToHom (Functor.congr_obj hH z) ≫ eqToHom (Functor.congr_obj hK z).symm =
         eqToHom (Functor.congr_obj e.inv.w _) ≫ ψ.base ≫
           eqToHom (Functor.congr_obj e.inv.w _).symm :=
-      (CatFiberedInGroupoids.sectionHomApp_a (T := T) r y hy f.hom s hs H K hH hK
+      (CategoryTheory.CatFiberedInGroupoids.sectionHomApp_a (T := T) r y hy f.hom s hs H K hH hK
         η.hom.θ η.hom.cond_β z).symm.trans hh
     exact eq_id_of_conj_eqToHom (Functor.congr_obj hH z)
       (Functor.congr_obj hK z).symm ψ.base hh2
@@ -531,9 +532,9 @@ theorem valuativeCriterionUniqueness_iff_baseChange
         ∀ (y : 𝒰 ⥤ 𝒴.val.val.obj) (_hy : y ⋙ 𝒴.val.val.p = p𝒰) (F : 𝒰ᵒᵖ ⥤ Type u)
           (_hF : IsAlgebraicSpace B U.left.obj U.left.property F)
           (_e : StacksRepresentableCFG.EquivalenceOver
-            (TwoFibreProductOver.fst p𝒰 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
-            (presheafOfCategories (F ⋙ typeToCat)).p)
-          (p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj U.left.property)))),
+            (CategoryTheory.TwoFibreProductOver.fst p𝒰 𝒳.val.val.p 𝒴.val.val.p y f.hom.hom.toFunctor)
+            (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
+          (p : F ⟶ CategoryTheory.yoneda.obj (Over.mk (𝟙 (B.obj U.left.property)))),
           Space.ValuativeCriterion.Uniqueness p := by
   have hfaith : f.hom.hom.toFunctor.Faithful :=
     faithful_homFunctor_of_isRepresentableByAlgebraicSpaces B S hS f.hom hf
@@ -547,7 +548,7 @@ theorem valuativeCriterionUniqueness_iff_baseChange
   · intro hbase D a b
     obtain ⟨F, hF, ⟨e⟩⟩ := hf D.whole (valuativeDiagramTargetPoint B S hS D)
       (valuativeDiagramTargetPoint_comp B S hS D)
-    let p : F ⟶ yoneda.obj (Over.mk (𝟙 (B.obj D.whole.left.property))) :=
+    let p : F ⟶ CategoryTheory.yoneda.obj (Over.mk (𝟙 (B.obj D.whole.left.property))) :=
       { app := fun V => ↾fun _ => Over.mkIdTerminal.from V.unop
         naturality := by
           intros
@@ -559,3 +560,4 @@ theorem valuativeCriterionUniqueness_iff_baseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

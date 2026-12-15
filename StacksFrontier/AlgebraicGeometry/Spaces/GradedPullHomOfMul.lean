@@ -33,15 +33,17 @@ graded algebras `r^*𝒜 ⟶ ι^*𝒜'` between the inverse images of Stacks 0FQ
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
@@ -49,7 +51,7 @@ attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqual
 
 open Stacks.Sheaves.GradedAlgebraEssentiallySmall (gradedPull)
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {G X Y : AlgebraicSpaces B S hS} (r : G ⟶ X) (ι : G ⟶ Y)
 
 /-- **Morphisms `θ_n : r^*M_n ⟶ ι^*N_n` carry the inverse image along `r` of a multiplication
@@ -196,3 +198,4 @@ theorem eq_gradedPullHomOfMul
 end AlgebraicGeometry.Space
 
 end
+end Stacks

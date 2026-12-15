@@ -41,7 +41,7 @@ localization `Γ(V(K), D(e)) = Γ(V(K), ⊤)_e`.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MvPolynomial
-open AlgebraicGeometry.TwoStepTower
+open _root_.Stacks.AlgebraicGeometry.TwoStepTower
 
 universe u
 
@@ -51,40 +51,40 @@ namespace Stacks.Examples.HironakaLocalModel
 
 section General
 
-variable {W V : Scheme.{u}} (I J : W.IdealSheafData) (ι : V ⟶ blowUp I)
+variable {W V : Scheme.{u}} (I J : W.IdealSheafData) (ι : V ⟶ AlgebraicGeometry.blowUp I)
 
 /-- The comparison morphism `V(J·𝒪_V) ⟶ V(J) ×_W Bl_I W` over a morphism `ι : V ⟶ Bl_I W`. -/
 def chartBaseChangeMap :
-    (J.comap (ι ≫ blowUpToBase I)).subscheme ⟶ pullback J.subschemeι (blowUpToBase I) :=
-  pullback.lift ((J.comapIso (ι ≫ blowUpToBase I)).hom ≫ pullback.snd _ _)
-    ((J.comap (ι ≫ blowUpToBase I)).subschemeι ≫ ι) (by
+    (J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subscheme ⟶ Limits.pullback J.subschemeι (AlgebraicGeometry.blowUpToBase I) :=
+  pullback.lift ((J.comapIso (ι ≫ AlgebraicGeometry.blowUpToBase I)).hom ≫ pullback.snd _ _)
+    ((J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subschemeι ≫ ι) (by
       simp only [Category.assoc]
       rw [← pullback.condition, Scheme.IdealSheafData.comapIso_hom_fst_assoc])
 
 /-- `V(J·𝒪_V)` is the base change along `ι` of `V(J) ×_W Bl_I W ⟶ Bl_I W`. -/
 theorem isPullback_chartBaseChangeMap :
-    IsPullback (chartBaseChangeMap I J ι) (J.comap (ι ≫ blowUpToBase I)).subschemeι
-      (pullback.snd J.subschemeι (blowUpToBase I)) ι := by
+    IsPullback (chartBaseChangeMap I J ι) (J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subschemeι
+      (pullback.snd J.subschemeι (AlgebraicGeometry.blowUpToBase I)) ι := by
   refine IsPullback.of_right ?_ (pullback.lift_snd _ _ _)
-    (IsPullback.of_hasPullback J.subschemeι (blowUpToBase I))
+    (IsPullback.of_hasPullback J.subschemeι (AlgebraicGeometry.blowUpToBase I))
   rw [chartBaseChangeMap, pullback.lift_fst]
-  exact (isPullback_subschemeι_comap (ι ≫ blowUpToBase I) J).flip
+  exact (isPullback_subschemeι_comap (ι ≫ AlgebraicGeometry.blowUpToBase I) J).flip
 
 /-- The exceptional complement pulls back to the part of `V(J·𝒪_V)` off the exceptional
 divisor `V(I·𝒪_V)`. -/
 theorem preimage_exceptionalComplement_chartBaseChangeMap :
     chartBaseChangeMap I J ι ⁻¹ᵁ
-        Stacks.StrictTransform.exceptionalComplement J.subschemeι (blowUpToBase I)
-          (exceptionalIdeal I) =
-      (J.comap (ι ≫ blowUpToBase I)).subschemeι ⁻¹ᵁ
-        (I.comap (ι ≫ blowUpToBase I)).support.compl := by
+        Stacks.StrictTransform.exceptionalComplement J.subschemeι (AlgebraicGeometry.blowUpToBase I)
+          (AlgebraicGeometry.exceptionalIdeal I) =
+      (J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subschemeι ⁻¹ᵁ
+        (I.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).support.compl := by
   ext x
-  change (pullback.snd J.subschemeι (blowUpToBase I)).base ((chartBaseChangeMap I J ι).base x) ∈
-      ((I.comap (blowUpToBase I)).support : Set (blowUp I))ᶜ ↔
-    (J.comap (ι ≫ blowUpToBase I)).subschemeι.base x ∈
-      ((I.comap (ι ≫ blowUpToBase I)).support : Set V)ᶜ
+  change (pullback.snd J.subschemeι (AlgebraicGeometry.blowUpToBase I)).base ((chartBaseChangeMap I J ι).base x) ∈
+      ((I.comap (AlgebraicGeometry.blowUpToBase I)).support : Set (AlgebraicGeometry.blowUp I))ᶜ ↔
+    (J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subschemeι.base x ∈
+      ((I.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).support : Set V)ᶜ
   rw [← Scheme.Hom.comp_apply, chartBaseChangeMap, pullback.lift_snd,
-    Scheme.IdealSheafData.comap_comp I ι (blowUpToBase I), Scheme.Hom.comp_apply]
+    Scheme.IdealSheafData.comap_comp I ι (AlgebraicGeometry.blowUpToBase I), Scheme.Hom.comp_apply]
   simp only [Scheme.IdealSheafData.support_comap]
   rfl
 
@@ -95,12 +95,12 @@ variable [IsOpenImmersion ι]
 kernel of the inclusion in `V` of the part of `V(J·𝒪_V)` off `V(I·𝒪_V)`. -/
 theorem comap_strictCentre_eq_ker :
     (strictCentre I J).comap ι =
-      (((J.comap (ι ≫ blowUpToBase I)).subschemeι ⁻¹ᵁ
-          (I.comap (ι ≫ blowUpToBase I)).support.compl).ι ≫
-        (J.comap (ι ≫ blowUpToBase I)).subschemeι).ker := by
+      (((J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subschemeι ⁻¹ᵁ
+          (I.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).support.compl).ι ≫
+        (J.comap (ι ≫ AlgebraicGeometry.blowUpToBase I)).subschemeι).ker := by
   have hsq := (isPullback_morphismRestrict (chartBaseChangeMap I J ι)
-    (Stacks.StrictTransform.exceptionalComplement J.subschemeι (blowUpToBase I)
-      (exceptionalIdeal I))).paste_vert (isPullback_chartBaseChangeMap I J ι)
+    (Stacks.StrictTransform.exceptionalComplement J.subschemeι (AlgebraicGeometry.blowUpToBase I)
+      (AlgebraicGeometry.exceptionalIdeal I))).paste_vert (isPullback_chartBaseChangeMap I J ι)
   have hk := ker_eq_comap_of_isPullback hsq.flip
   rw [preimage_exceptionalComplement_chartBaseChangeMap] at hk
   rw [strictCentre_eq_ker, hk]
@@ -210,7 +210,7 @@ theorem mem_comap_chartι_strictCentre_iff (i : Fin 2) (e : Ring3 k)
 
 /-- If every variable is congruent to its image modulo `K`, so is every polynomial. -/
 theorem sub_aeval_mem {σ R : Type*} [CommRing R] (K : Ideal (MvPolynomial σ R))
-    (g : σ → MvPolynomial σ R) (hg : ∀ j, X j - g j ∈ K) (f : MvPolynomial σ R) :
+    (g : σ → MvPolynomial σ R) (hg : ∀ j, _root_.MvPolynomial.X j - g j ∈ K) (f : MvPolynomial σ R) :
     f - aeval g f ∈ K := by
   induction f using MvPolynomial.induction_on with
   | C a => simp
@@ -218,13 +218,13 @@ theorem sub_aeval_mem {σ R : Type*} [CommRing R] (K : Ideal (MvPolynomial σ R)
     rw [map_add, add_sub_add_comm]
     exact add_mem hp hq
   | mul_X p j hp =>
-    rw [map_mul, aeval_X, show p * X j - aeval g p * g j =
-      (p - aeval g p) * X j + aeval g p * (X j - g j) by ring]
+    rw [map_mul, aeval_X, show p * _root_.MvPolynomial.X j - aeval g p * g j =
+      (p - aeval g p) * _root_.MvPolynomial.X j + aeval g p * (_root_.MvPolynomial.X j - g j) by ring]
     exact add_mem (K.mul_mem_right _ hp) (K.mul_mem_left _ (hg j))
 
 /-- On the chart of the pivot `y` the total transform of `I` is `(y)`. -/
 theorem map_chartHom_one_centreRingIdeal :
-    (centreRingIdeal k).map (chartHom k 1 : Ring3 k →+* Ring3 k) = Ideal.span {X 1} := by
+    (centreRingIdeal k).map (chartHom k 1 : Ring3 k →+* Ring3 k) = Ideal.span {_root_.MvPolynomial.X 1} := by
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   simp only [chartHom, Matrix.cons_val_one, Matrix.cons_val_zero, AlgHom.coe_toRingHom, aeval_X]
   refine le_antisymm (Ideal.span_le.mpr ?_) (Ideal.span_mono (by simp))
@@ -234,7 +234,7 @@ theorem map_chartHom_one_centreRingIdeal :
 
 /-- On the chart of the pivot `x` the total transform of `I` is `(x)`. -/
 theorem map_chartHom_zero_centreRingIdeal :
-    (centreRingIdeal k).map (chartHom k 0 : Ring3 k →+* Ring3 k) = Ideal.span {X 0} := by
+    (centreRingIdeal k).map (chartHom k 0 : Ring3 k →+* Ring3 k) = Ideal.span {_root_.MvPolynomial.X 0} := by
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   simp only [chartHom, Matrix.cons_val_one, Matrix.cons_val_zero, AlgHom.coe_toRingHom, aeval_X]
   refine le_antisymm (Ideal.span_le.mpr ?_) (Ideal.span_mono (by simp))
@@ -245,14 +245,14 @@ theorem map_chartHom_zero_centreRingIdeal :
 /-- On the chart of the pivot `y` the total transform of `J` is `(x₁y - y², z)`. -/
 theorem map_chartHom_one_curveRingIdeal :
     (curveRingIdeal k).map (chartHom k 1 : Ring3 k →+* Ring3 k) =
-      Ideal.span {X 0 * X 1 - X 1 ^ 2, X 2} := by
+      Ideal.span {_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 1 ^ 2, _root_.MvPolynomial.X 2} := by
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   simp [chartHom]
 
 /-- On the chart of the pivot `x` the total transform of `J` is `(x - (x y₁)², z)`. -/
 theorem map_chartHom_zero_curveRingIdeal :
     (curveRingIdeal k).map (chartHom k 0 : Ring3 k →+* Ring3 k) =
-      Ideal.span {X 0 - (X 0 * X 1) ^ 2, X 2} := by
+      Ideal.span {_root_.MvPolynomial.X 0 - (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1) ^ 2, _root_.MvPolynomial.X 2} := by
   rw [Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   simp [chartHom]
 
@@ -274,68 +274,68 @@ private theorem exists_pow_mul_mem_span_pair {R : Type*} [CommRing R] {a e u : R
 
 /-- The saturation on the chart of the pivot `y`: `(y(x₁ - y), z) : y^∞ = (x₁ - y, z)`. -/
 theorem exists_pow_mul_mem_iff_chart_one (f : Ring3 k) :
-    (∃ n : ℕ, X 1 ^ n * f ∈ Ideal.span {X 0 * X 1 - X 1 ^ 2, (X 2 : Ring3 k)}) ↔
-      f ∈ Ideal.span {X 0 - X 1, (X 2 : Ring3 k)} := by
-  have h : (X 0 * X 1 - X 1 ^ 2 : Ring3 k) = X 1 * (X 0 - X 1) := by ring
-  set P : Ideal (Ring3 k) := Ideal.span {X 0 - X 1, X 2}
+    (∃ n : ℕ, _root_.MvPolynomial.X 1 ^ n * f ∈ Ideal.span {_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 1 ^ 2, (_root_.MvPolynomial.X 2 : Ring3 k)}) ↔
+      f ∈ Ideal.span {_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1, (_root_.MvPolynomial.X 2 : Ring3 k)} := by
+  have h : (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) = _root_.MvPolynomial.X 1 * (_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1) := by ring
+  set P : Ideal (Ring3 k) := Ideal.span {_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2}
   constructor
   · rintro ⟨n, hn⟩
-    have hle := span_pair_le_of_eq_mul (X 2 : Ring3 k) h
-    let σ : Ring3 k →ₐ[k] Ring3 k := aeval ![X 1, X 1, 0]
+    have hle := span_pair_le_of_eq_mul (_root_.MvPolynomial.X 2 : Ring3 k) h
+    let σ : Ring3 k →ₐ[k] Ring3 k := aeval ![_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 1, 0]
     have hσ : ∀ p ∈ P, σ p = 0 := by
       intro p hp
       refine (Ideal.span_le (I := RingHom.ker (σ : Ring3 k →+* Ring3 k))).mpr ?_ hp
       rintro _ (rfl | rfl) <;> simp [σ]
-    have hsub : f - σ f ∈ P := sub_aeval_mem P ![X 1, X 1, 0] (fun j ↦ by
+    have hsub : f - σ f ∈ P := sub_aeval_mem P ![_root_.MvPolynomial.X 1, _root_.MvPolynomial.X 1, 0] (fun j ↦ by
       fin_cases j
-      · change X 0 - X 1 ∈ P
+      · change _root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1 ∈ P
         exact Ideal.subset_span (Set.mem_insert _ _)
-      · change X 1 - X 1 ∈ P
+      · change _root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 1 ∈ P
         rw [sub_self]
         exact P.zero_mem
-      · change X 2 - 0 ∈ P
+      · change _root_.MvPolynomial.X 2 - 0 ∈ P
         rw [sub_zero]
         exact Ideal.subset_span (Set.mem_insert_of_mem _ rfl)) f
-    have h0 : σ (X 1 ^ n * f) = 0 := hσ _ (hle hn)
+    have h0 : σ (_root_.MvPolynomial.X 1 ^ n * f) = 0 := hσ _ (hle hn)
     have h1 : σ f = 0 := by
       rw [map_mul, map_pow] at h0
-      have hX : σ (X 1) = X 1 := by simp [σ]
+      have hX : σ (_root_.MvPolynomial.X 1) = _root_.MvPolynomial.X 1 := by simp [σ]
       rw [hX] at h0
       exact (mul_eq_zero.mp h0).resolve_left (pow_ne_zero _ (X_ne_zero _))
     rwa [h1, sub_zero] at hsub
-  · exact exists_pow_mul_mem_span_pair (X 2 : Ring3 k) h
+  · exact exists_pow_mul_mem_span_pair (_root_.MvPolynomial.X 2 : Ring3 k) h
 
 /-- The saturation on the chart of the pivot `x`:
 `(x(1 - x·y₁²), z) : x^∞ = (1 - x·y₁², z)`. -/
 theorem exists_pow_mul_mem_iff_chart_zero (f : Ring3 k) :
-    (∃ n : ℕ, X 0 ^ n * f ∈ Ideal.span {X 0 - (X 0 * X 1) ^ 2, (X 2 : Ring3 k)}) ↔
-      f ∈ Ideal.span {1 - X 0 * X 1 ^ 2, (X 2 : Ring3 k)} := by
-  have h : (X 0 - (X 0 * X 1) ^ 2 : Ring3 k) = X 0 * (1 - X 0 * X 1 ^ 2) := by ring
-  set Q : Ideal (Ring3 k) := Ideal.span {1 - X 0 * X 1 ^ 2, X 2}
+    (∃ n : ℕ, _root_.MvPolynomial.X 0 ^ n * f ∈ Ideal.span {_root_.MvPolynomial.X 0 - (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1) ^ 2, (_root_.MvPolynomial.X 2 : Ring3 k)}) ↔
+      f ∈ Ideal.span {1 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2, (_root_.MvPolynomial.X 2 : Ring3 k)} := by
+  have h : (_root_.MvPolynomial.X 0 - (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1) ^ 2 : Ring3 k) = _root_.MvPolynomial.X 0 * (1 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2) := by ring
+  set Q : Ideal (Ring3 k) := Ideal.span {1 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2, _root_.MvPolynomial.X 2}
   constructor
   · rintro ⟨n, hn⟩
-    have hle := span_pair_le_of_eq_mul (X 2 : Ring3 k) h
-    have hu : (X 0 * X 1 ^ 2 : Ring3 k) ^ n * f ∈ Q := by
-      rw [show (X 0 * X 1 ^ 2 : Ring3 k) ^ n * f = X 1 ^ (2 * n) * (X 0 ^ n * f) by ring]
+    have hle := span_pair_le_of_eq_mul (_root_.MvPolynomial.X 2 : Ring3 k) h
+    have hu : (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) ^ n * f ∈ Q := by
+      rw [show (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) ^ n * f = _root_.MvPolynomial.X 1 ^ (2 * n) * (_root_.MvPolynomial.X 0 ^ n * f) by ring]
       exact Q.mul_mem_left _ (hle hn)
-    obtain ⟨c, hc⟩ := one_sub_dvd_one_sub_pow (X 0 * X 1 ^ 2 : Ring3 k) n
-    have hv : (1 - (X 0 * X 1 ^ 2 : Ring3 k) ^ n) * f ∈ Q := by
+    obtain ⟨c, hc⟩ := one_sub_dvd_one_sub_pow (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) n
+    have hv : (1 - (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) ^ n) * f ∈ Q := by
       rw [hc, mul_assoc]
       exact Q.mul_mem_right _ (Ideal.subset_span (Set.mem_insert _ _))
-    rw [show f = (1 - (X 0 * X 1 ^ 2 : Ring3 k) ^ n) * f + (X 0 * X 1 ^ 2 : Ring3 k) ^ n * f by
+    rw [show f = (1 - (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) ^ n) * f + (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2 : Ring3 k) ^ n * f by
       ring]
     exact add_mem hv hu
-  · exact exists_pow_mul_mem_span_pair (X 2 : Ring3 k) h
+  · exact exists_pow_mul_mem_span_pair (_root_.MvPolynomial.X 2 : Ring3 k) h
 
 /-- **The strict transform on the chart of the pivot `y`.** On `U₂ = Spec k[x₁, y, z]`, with
 `x = x₁·y`, the strict transform of `V(x - y², z)` is cut out by `(x₁ - y, z)`. -/
 theorem comap_chartι_one_strictCentre :
     (strictCentre (centreIdeal k) (curveIdeal k)).comap (chartι k 1) =
-      idealSheafOf k (Ideal.span {X 0 - X 1, X 2}) := by
+      idealSheafOf k (Ideal.span {_root_.MvPolynomial.X 0 - _root_.MvPolynomial.X 1, _root_.MvPolynomial.X 2}) := by
   apply Scheme.IdealSheafData.ext_of_isAffine
   ext g
   obtain ⟨f, rfl⟩ := (gammaEquiv k).surjective g
-  rw [mem_comap_chartι_strictCentre_iff k 1 (X 1) (map_chartHom_one_centreRingIdeal k),
+  rw [mem_comap_chartι_strictCentre_iff k 1 (_root_.MvPolynomial.X 1) (map_chartHom_one_centreRingIdeal k),
     idealSheafOf_ideal_top, gammaEquiv_mem_map_iff, map_chartHom_one_curveRingIdeal]
   exact exists_pow_mul_mem_iff_chart_one k f
 
@@ -343,11 +343,11 @@ theorem comap_chartι_one_strictCentre :
 `y = x·y₁`, the strict transform of `V(x - y², z)` is cut out by `(1 - x·y₁², z)`. -/
 theorem comap_chartι_zero_strictCentre :
     (strictCentre (centreIdeal k) (curveIdeal k)).comap (chartι k 0) =
-      idealSheafOf k (Ideal.span {1 - X 0 * X 1 ^ 2, X 2}) := by
+      idealSheafOf k (Ideal.span {1 - _root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 1 ^ 2, _root_.MvPolynomial.X 2}) := by
   apply Scheme.IdealSheafData.ext_of_isAffine
   ext g
   obtain ⟨f, rfl⟩ := (gammaEquiv k).surjective g
-  rw [mem_comap_chartι_strictCentre_iff k 0 (X 0) (map_chartHom_zero_centreRingIdeal k),
+  rw [mem_comap_chartι_strictCentre_iff k 0 (_root_.MvPolynomial.X 0) (map_chartHom_zero_centreRingIdeal k),
     idealSheafOf_ideal_top, gammaEquiv_mem_map_iff, map_chartHom_zero_curveRingIdeal]
   exact exists_pow_mul_mem_iff_chart_zero k f
 

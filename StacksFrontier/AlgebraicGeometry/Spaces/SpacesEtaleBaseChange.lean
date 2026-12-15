@@ -62,15 +62,17 @@ counits of the base-change adjunctions, `CategoryTheory.conjugateEquiv_counit`.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Base change in a slice is a cartesian square -/
 
@@ -216,9 +218,9 @@ instance isContinuous_spacesBaseChange {X Y : AlgebraicSpaces B S hS} (f : X ⟶
 products, and base change preserves both. -/
 @[stacks 03G2 "part (1), morphism of sites"]
 theorem spacesBaseChange_isMorphismOfSites {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
-    (spacesBaseChange B S hS f).functor.IsMorphismOfSites
-      (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X) :=
-  Functor.isMorphismOfSites_of_isTerminal _ _ _ (SpacesEtale.isTerminal_idObj B S hS Y)
+    (CategoryTheory.Functor.IsMorphismOfSites (spacesBaseChange B S hS f).functor
+      (SpacesEtale.topology B S hS Y) (SpacesEtale.topology B S hS X)) :=
+  CategoryTheory.Functor.isMorphismOfSites_of_isTerminal _ _ _ (SpacesEtale.isTerminal_idObj B S hS Y)
     (isTerminal_spacesBaseChange_idObj B S hS f)
 
 /-! ### Compatibility with composition -/
@@ -260,3 +262,4 @@ theorem spacesBaseChange_comp_projection {X Y Z : AlgebraicSpaces B S hS} (f : X
 end AlgebraicGeometry.Space
 
 end
+end Stacks

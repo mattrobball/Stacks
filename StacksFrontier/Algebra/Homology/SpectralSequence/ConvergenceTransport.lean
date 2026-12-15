@@ -36,21 +36,23 @@ the companion of `HomologicalComplex₂.spectralSequence_congr` on morphisms.
 * [Stacks Project, Tag 0130](https://stacks.math.columbia.edu/tag/0130)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v u
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open CochainComplex FilteredComplexSpectralSequence
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.CochainComplex FilteredComplexSpectralSequence
 
 namespace CategoryTheory.SpectralSequence
+open scoped _root_.CategoryTheory.SpectralSequence
 
 variable {C : Type u} [Category.{v} C] [Abelian C] {ι : Type*} {c : ℤ → ComplexShape ι} {r₀ : ℤ}
 
 /-- The isomorphism between the infinity pages at `pq` of two equal spectral sequences. -/
 def pageInfinityEqToIso {E E' : SpectralSequence C c r₀} (h : E = E') (pq : ι)
-    [E.HasPageInfinityAt pq] [E'.HasPageInfinityAt pq] :
-    E.pageInfinity pq ≅ E'.pageInfinity pq :=
+    [(HasPageInfinityAt E pq)] [(HasPageInfinityAt E' pq)] :
+    (pageInfinity E pq) ≅ (pageInfinity E' pq) :=
   eqToIso (by subst h; rfl)
 
 /-- If two morphisms `f` and `f'` of spectral sequences are conjugate,
@@ -59,8 +61,8 @@ by `pageInfinityEqToIso`. -/
 theorem mapPageInfinity_pageInfinityEqToIso {E₁ E₂ E₁' E₂' : SpectralSequence C c r₀}
     (h₁ : E₁ = E₁') (h₂ : E₂ = E₂') (f : E₁ ⟶ E₂) (f' : E₁' ⟶ E₂')
     (hf : f ≫ eqToHom h₂ = eqToHom h₁ ≫ f') (pq : ι)
-    [E₁.HasPageInfinityAt pq] [E₂.HasPageInfinityAt pq]
-    [E₁'.HasPageInfinityAt pq] [E₂'.HasPageInfinityAt pq] :
+    [(HasPageInfinityAt E₁ pq)] [(HasPageInfinityAt E₂ pq)]
+    [(HasPageInfinityAt E₁' pq)] [(HasPageInfinityAt E₂' pq)] :
     Hom.mapPageInfinity f pq ≫ (pageInfinityEqToIso h₂ pq).hom =
       (pageInfinityEqToIso h₁ pq).hom ≫ Hom.mapPageInfinity f' pq := by
   subst h₁ h₂
@@ -97,3 +99,4 @@ theorem spectralSequenceMap_filtration_congr (φ : K ⟶ L)
 end FilteredComplexSpectralSequence
 
 end
+end Stacks

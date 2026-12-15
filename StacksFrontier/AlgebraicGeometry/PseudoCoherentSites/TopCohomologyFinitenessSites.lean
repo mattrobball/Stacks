@@ -50,13 +50,15 @@ No `@[stacks 08HE]` attribute is claimed: nothing here is a clause of that tag. 
 * [Stacks Project, Tag 08HE](https://stacks.math.columbia.edu/tag/08HE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u d
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 08FX, finite type of the top cohomology, on the small Zariski ringed site of a
 scheme.** An `m`-pseudo-coherent object of `D(𝒪_X)` whose cohomology vanishes above `m` has
@@ -66,25 +68,25 @@ The site is an `AlgebraicGeometry.RingedSite.{u, u, u}` and the modules are
 `SheafOfModules.{u}`, so this is a specialization of
 `AlgebraicGeometry.RingedSite.isFiniteType_homology_general` and not of
 `AlgebraicGeometry.RingedSite.isFiniteType_homology`. -/
-public theorem Scheme.isFiniteType_homology_zariskiRingedSite (X : Scheme.{u})
+public theorem Scheme.isFiniteType_homology_zariskiRingedSite (X : AlgebraicGeometry.Scheme.{u})
     [HasDerivedCategory.{d}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))]
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))]
     (K : DerivedCategory
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O)))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O)))
     (m : ℤ)
-    (hK : X.zariskiRingedSite.IsPseudoCoherentFrom K m)
+    (hK : (zariskiRingedSite X).IsPseudoCoherentFrom K m)
     (hvanish : ∀ i : ℤ, m < i →
       IsZero ((DerivedCategory.homologyFunctor
-        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))
+        (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))
           i).obj K)) :
     ((DerivedCategory.homologyFunctor
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.zariskiRingedSite.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite X).O))
         m).obj K).IsFiniteType :=
-  RingedSite.isFiniteType_homology_general X.zariskiRingedSite K m hK hvanish
+  RingedSite.isFiniteType_homology_general (zariskiRingedSite X) K m hK hvanish
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
+variable (B : BigEtaleSite.{u}) (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
 
 /-- **Stacks 08FX, finite type of the top cohomology, on the small étale ringed site of a
 scheme.** An `m`-pseudo-coherent object of `D(𝒪_étale)` whose cohomology vanishes above `m` has
@@ -116,3 +118,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

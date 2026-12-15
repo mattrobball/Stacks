@@ -160,30 +160,30 @@ def sectionPowTensorPow (s : Γ(L, ⊤)) (e : ℕ) : Γ(tensorPowModule X L (e :
 
 /-- **The zero scheme of `s^e` is the `e`-th power of the zero scheme of `s`.** -/
 theorem zeroScheme_sectionPowTensorPow (s : Γ(L, ⊤)) (e : ℕ) :
-    zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e) =
-      zeroScheme X L s ^ e := by
+    AlgebraicGeometry.zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e) =
+      AlgebraicGeometry.zeroScheme X L s ^ e := by
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property
       (Stacks.AmpleProjectiveImmersion.tensorPowerModule X L ((1 * e : ℕ) : ℤ)) :=
     AlgebraicGeometry.isInvertible_sheafObj_tensorPowerModule' (X := X) L _
-  exact (zeroScheme_eq_of_iso _ rfl).symm.trans (zeroScheme_sectionPow'_degreeOne L s e)
+  exact (AlgebraicGeometry.zeroScheme_eq_of_iso _ rfl).symm.trans (AlgebraicGeometry.zeroScheme_sectionPow'_degreeOne L s e)
 
 /-- `Z(s)^e ≤ Z(s^e)`. -/
 theorem pow_zeroScheme_le_zeroScheme_sectionPowTensorPow (s : Γ(L, ⊤)) (e : ℕ) :
-    zeroScheme X L s ^ e ≤ zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e) :=
+    AlgebraicGeometry.zeroScheme X L s ^ e ≤ AlgebraicGeometry.zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e) :=
   (zeroScheme_sectionPowTensorPow L s e).ge
 
 /-- `Z(s^e) ≤ Z(s)` for `e ≥ 1`. -/
 theorem zeroScheme_sectionPowTensorPow_le (s : Γ(L, ⊤)) {e : ℕ} (he : 1 ≤ e) :
-    zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e) ≤
-      zeroScheme X L s := by
+    AlgebraicGeometry.zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e) ≤
+      AlgebraicGeometry.zeroScheme X L s := by
   rw [zeroScheme_sectionPowTensorPow]
   intro U
   exact Ideal.pow_le_self (by omega)
 
 /-- `Z(s^e)` and `Z(s)` have the same support for `e ≥ 1`. -/
 theorem support_zeroScheme_sectionPowTensorPow (s : Γ(L, ⊤)) {e : ℕ} (he : 1 ≤ e) :
-    (zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e)).support =
-      (zeroScheme X L s).support := by
+    (AlgebraicGeometry.zeroScheme X (tensorPowModule X L (e : ℤ)) (sectionPowTensorPow L s e)).support =
+      (AlgebraicGeometry.zeroScheme X L s).support := by
   rw [zeroScheme_sectionPowTensorPow]
   exact Scheme.IdealSheafData.support_pow _ _ (by omega)
 

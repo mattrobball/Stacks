@@ -53,7 +53,8 @@ The steps are the source's.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -111,7 +112,7 @@ theorem algebraMap_quotientConstantCoeff (b : PowerSeries k ⧸ discIdeal k ^ (0
 
 /-- `Spec k` is the bottom thickening `Spec (k⟦t⟧ ⧸ (t))`, as schemes over `Spec k⟦t⟧`. -/
 def specBottomIso :
-    Spec (.of k) ≅ adicThickening (PowerSeries k) (discIdeal k) 0 :=
+    Spec (.of k) ≅ AlgebraicGeometry.adicThickening (PowerSeries k) (discIdeal k) 0 :=
   Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
     { quotientConstantCoeff k with
       invFun := algebraMap k _
@@ -128,9 +129,9 @@ theorem specBottomIso_inv :
 /-- Composed with the closed immersion of the bottom thickening into `Spec k⟦t⟧`, `specBottomIso`
 is the morphism induced by the constant coefficient `k⟦t⟧ → k`. -/
 theorem specBottomIso_hom_comp_ι :
-    (specBottomIso k).hom ≫ adicThickeningι (PowerSeries k) (discIdeal k) 0 =
+    (specBottomIso k).hom ≫ AlgebraicGeometry.adicThickeningι (PowerSeries k) (discIdeal k) 0 =
       Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k))) := by
-  rw [specBottomIso, adicThickeningι]
+  rw [specBottomIso, AlgebraicGeometry.adicThickeningι]
   change Spec.map _ ≫ Spec.map _ = _
   rw [← Spec.map_comp]
   rfl
@@ -164,8 +165,8 @@ thickening `Spec (k⟦t⟧ ⧸ (t))`, over `Spec k⟦t⟧`. -/
 theorem exists_iso_comp_ι_eq_fromSpecResidueField :
     ∃ E : Spec ((Spec (.of (PowerSeries k))).residueField
         (IsLocalRing.closedPoint (PowerSeries k))) ≅
-        adicThickening (PowerSeries k) (discIdeal k) 0,
-      E.hom ≫ adicThickeningι (PowerSeries k) (discIdeal k) 0 =
+        AlgebraicGeometry.adicThickening (PowerSeries k) (discIdeal k) 0,
+      E.hom ≫ AlgebraicGeometry.adicThickeningι (PowerSeries k) (discIdeal k) 0 =
         (Spec (.of (PowerSeries k))).fromSpecResidueField
           (IsLocalRing.closedPoint (PowerSeries k)) := by
   let x : Spec (.of (PowerSeries k)) := IsLocalRing.closedPoint (PowerSeries k)
@@ -182,7 +183,7 @@ thickening `Spec (k⟦t⟧ ⧸ (t ^ (n + 1)))` is flat. Over the closed point th
 [Stacks, Tag 0D4G]; over the generic point the local ring of the base is a field. -/
 theorem flat_of_flat_pullback_adicThickeningι {Y : Scheme.{u}} [IsLocallyNoetherian Y]
     (g : Y ⟶ Spec (.of (PowerSeries k)))
-    (hflat : ∀ n, Flat (pullback.snd g (adicThickeningι (PowerSeries k) (discIdeal k) n))) :
+    (hflat : ∀ n, Flat (pullback.snd g (AlgebraicGeometry.adicThickeningι (PowerSeries k) (discIdeal k) n))) :
     Flat g := by
   rw [Flat.iff_flat_stalkMap]
   intro y
@@ -205,7 +206,7 @@ special fibre of dimension `1` is smooth once the image of `t ^ m` lies in the f
 of the base change of `g` to `Spec (k⟦t⟧ ⧸ (t ^ (m + 1)))`. -/
 private theorem smooth_genericFibre_of_isPullback_quotient_span_X_pow {Y Z : Scheme.{u}}
     (g : Y ⟶ Spec (.of (PowerSeries k))) [IsProper g] [Flat g]
-    (hCM : IsCohenMacaulay (g.fiber (IsLocalRing.closedPoint (PowerSeries k))))
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (g.fiber (IsLocalRing.closedPoint (PowerSeries k))))
     (hequi : TopologicalSpace.Equidimensional (g.fiber (IsLocalRing.closedPoint (PowerSeries k))))
     (hdim : topologicalKrullDim (g.fiber (IsLocalRing.closedPoint (PowerSeries k))) =
       ((1 : ℕ) : WithBot ℕ∞))
@@ -217,7 +218,7 @@ private theorem smooth_genericFibre_of_isPullback_quotient_span_X_pow {Y Z : Sch
       Q.appLE ⊤ U.val (le_preimage_top Q U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k ⧸ J))).inv
             (Ideal.Quotient.mk J (PowerSeries.X ^ m))) ∈
-        (fittingIdeal (Scheme.Hom.relativeDifferentials Q) (1 : ℤ)).ideal U) :
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials Q) (1 : ℤ)).ideal U) :
     Smooth (g.fiberToSpecResidueField
       (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) := by
   subst hJ
@@ -248,23 +249,23 @@ This is the second half of the proof of [Stacks, Tag 0E7Y]: the algebraization o
 [Stacks, Tag 0E7T]
 (`Deformation.Examples.SmoothingCriterion.smooth_genericFibre_of_pow_mem_fittingIdeal`). -/
 theorem exists_flat_isProjective_smoothing_of_tower {Xn : ℕ → Scheme.{u}}
-    (q : ∀ n, Xn n ⟶ adicThickening (PowerSeries k) (discIdeal k) n)
+    (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening (PowerSeries k) (discIdeal k) n)
     (i : ∀ n, Xn n ⟶ Xn (n + 1))
     (hcart : ∀ n, IsPullback (i n) (q n) (q (n + 1))
-      (adicThickeningSucc (PowerSeries k) (discIdeal k) n))
+      (AlgebraicGeometry.adicThickeningSucc (PowerSeries k) (discIdeal k) n))
     (hflat : ∀ n, Flat (q n)) (hq : IsProper (q 0))
-    (hCM : IsCohenMacaulay (Xn 0)) (hequi : TopologicalSpace.Equidimensional (Xn 0))
+    (hCM : AlgebraicGeometry.IsCohenMacaulay (Xn 0)) (hequi : TopologicalSpace.Equidimensional (Xn 0))
     (hdim : topologicalKrullDim (Xn 0) = 1)
     (hfit : ∃ n, ∀ U : (Xn n).affineOpens,
       (q n).appLE ⊤ U.val (le_preimage_top (q n) U.val)
           ((Scheme.ΓSpecIso (.of (PowerSeries k ⧸ discIdeal k ^ (n + 1)))).inv
             (Ideal.Quotient.mk (discIdeal k ^ (n + 1)) (PowerSeries.X ^ n))) ∈
-        (fittingIdeal (Scheme.Hom.relativeDifferentials (q n)) (1 : ℤ)).ideal U) :
+        (AlgebraicGeometry.fittingIdeal (AlgebraicGeometry.Scheme.Hom.relativeDifferentials (q n)) (1 : ℤ)).ideal U) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of (PowerSeries k))),
       Flat g ∧ AlgebraicGeometry.IsProjective g ∧
       Smooth (g.fiberToSpecResidueField
         (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) ∧
-      ∃ e : Xn 0 ≅ pullback g
+      ∃ e : Xn 0 ≅ Limits.pullback g
           (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
         e.hom ≫ pullback.snd g
             (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) =
@@ -273,7 +274,7 @@ theorem exists_flat_isProjective_smoothing_of_tower {Xn : ℕ → Scheme.{u}}
   obtain ⟨Y, g, hproj, kk, -, hk⟩ :=
     Stacks.FormalCurve.exists_isProjectiveMorphism_of_topologicalKrullDim_le_one
       (PowerSeries k) (discIdeal k) q i hcart hq hdim.le
-  have : IsProper g := isProper_of_isProjectiveMorphism g hproj
+  have : IsProper g := AlgebraicGeometry.isProper_of_isProjectiveMorphism g hproj
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian g
   have hflatg : Flat g := by
     refine flat_of_flat_pullback_adicThickeningι k g fun n => ?_
@@ -281,9 +282,9 @@ theorem exists_flat_isProjective_smoothing_of_tower {Xn : ℕ → Scheme.{u}}
     have := hflat n
     infer_instance
   -- the fibres over the closed point, for any identification with the bottom thickening
-  have hfib : ∀ {T : Scheme.{u}} (E : T ≅ adicThickening (PowerSeries k) (discIdeal k) 0)
+  have hfib : ∀ {T : Scheme.{u}} (E : T ≅ AlgebraicGeometry.adicThickening (PowerSeries k) (discIdeal k) 0)
       (h : T ⟶ Spec (.of (PowerSeries k))),
-      E.hom ≫ adicThickeningι (PowerSeries k) (discIdeal k) 0 = h →
+      E.hom ≫ AlgebraicGeometry.adicThickeningι (PowerSeries k) (discIdeal k) 0 = h →
       IsPullback (kk 0) (q 0 ≫ E.inv) g h := fun E h hE =>
     (hk 0).of_iso (Iso.refl _) (Iso.refl _) E.symm (Iso.refl _)
       (by simp) (by simp) (by simp) (by rw [← hE]; simp)
@@ -291,8 +292,8 @@ theorem exists_flat_isProjective_smoothing_of_tower {Xn : ℕ → Scheme.{u}}
   obtain ⟨E, hE⟩ := exists_iso_comp_ι_eq_fromSpecResidueField k
   have hc := hfib E _ hE
   let F : Xn 0 ≅ g.fiber (IsLocalRing.closedPoint (PowerSeries k)) := hc.isoPullback
-  have hCM' : IsCohenMacaulay (g.fiber (IsLocalRing.closedPoint (PowerSeries k))) :=
-    (isCohenMacaulay_iff_of_iso F).mp hCM
+  have hCM' : AlgebraicGeometry.IsCohenMacaulay (g.fiber (IsLocalRing.closedPoint (PowerSeries k))) :=
+    (AlgebraicGeometry.isCohenMacaulay_iff_of_iso F).mp hCM
   have hequi' : TopologicalSpace.Equidimensional
       (g.fiber (IsLocalRing.closedPoint (PowerSeries k))) :=
     TopologicalSpace.Equidimensional.of_homeomorph (Scheme.homeoOfIso F).symm hequi
@@ -301,7 +302,7 @@ theorem exists_flat_isProjective_smoothing_of_tower {Xn : ℕ → Scheme.{u}}
     rw [← IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso F).isHomeomorph, hdim]
     rfl
   obtain ⟨m, hm⟩ := hfit
-  exact ⟨Y, g, hflatg, IsProjectiveMorphism.isProjective hproj,
+  exact ⟨Y, g, hflatg, AlgebraicGeometry.IsProjectiveMorphism.isProjective hproj,
     smooth_genericFibre_of_isPullback_quotient_span_X_pow k g hCM' hequi' hdim' m
       (Ideal.span_singleton_pow _ _) (hk m) hm,
     h0.isoPullback, by rw [IsPullback.isoPullback_hom_snd, specBottomIso_inv]⟩
@@ -317,12 +318,12 @@ complete intersection over `k` by [Stacks, Tag 01UD], and the family is the one 
 ([Stacks, Tag 0E7W]). The empty scheme is allowed. -/
 theorem exists_flat_finite_projective_smoothing_of_topologicalKrullDim_le_zero
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] [QuasiCompact f]
-    (hf : IsLocalCompleteIntersectionOverField f) (hdim : topologicalKrullDim X ≤ 0) :
+    (hf : AlgebraicGeometry.IsLocalCompleteIntersectionOverField f) (hdim : topologicalKrullDim X ≤ 0) :
     ∃ (Y : Scheme.{u}) (g : Y ⟶ Spec (.of (PowerSeries k))),
       Flat g ∧ IsFinite g ∧ AlgebraicGeometry.IsProjective g ∧
       Smooth (g.fiberToSpecResidueField
         (⟨⊥, inferInstance⟩ : PrimeSpectrum (PowerSeries k))) ∧
-      ∃ e : X ≅ pullback g
+      ∃ e : X ≅ Limits.pullback g
           (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))),
         e.hom ≫ pullback.snd g
             (Spec.map (CommRingCat.ofHom (PowerSeries.constantCoeff (R := k)))) = f := by
@@ -331,7 +332,7 @@ theorem exists_flat_finite_projective_smoothing_of_topologicalKrullDim_le_zero
     · infer_instance
     · have : Nonempty (IrreducibleCloseds X) :=
         ⟨⟨closure {Classical.arbitrary X}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
-      exact isFinite_of_finiteType_of_dimension_zero k f
+      exact AlgebraicGeometry.isFinite_of_finiteType_of_dimension_zero k f
         (le_antisymm hdim Order.krullDim_nonneg)
   have : IsAffine X := isAffine_of_isAffineHom f
   let A : Type u := Γ(X, ⊤)
@@ -358,11 +359,12 @@ theorem exists_flat_finite_projective_smoothing_of_topologicalKrullDim_le_zero
 `AlgebraicGeometry.isProjective_coprod_desc`, whose hypothesis that the base carries an ample
 invertible sheaf holds for an affine base: its structure sheaf is ample
 (`Stacks.Ample.isAmple_unitModule_of_isAffine`). -/
-theorem _root_.AlgebraicGeometry.isProjective_coprod_desc_of_isAffine {X Y S : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.isProjective_coprod_desc_of_isAffine {X Y S : Scheme.{u}}
     [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S) (hf : AlgebraicGeometry.IsProjective f)
     (hg : AlgebraicGeometry.IsProjective g) :
     AlgebraicGeometry.IsProjective (coprod.desc f g) :=
-  isProjective_coprod_desc f g ((hasAmpleInvertibleSheaf_iff S).mpr
+  AlgebraicGeometry.isProjective_coprod_desc f g ((AlgebraicGeometry.hasAmpleInvertibleSheaf_iff S).mpr
     ⟨Stacks.Ample.unitModule S, inferInstance, Stacks.Ample.isAmple_unitModule_of_isAffine S⟩) hf hg
 
 end Deformation.Examples.Smoothing
+end Stacks

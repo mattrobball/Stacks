@@ -49,7 +49,7 @@ theorem cap_fundamentalCycle_heq_of_notMem_genericPoints (hS : IsDedekindChowBas
     (a : CycleGroup C sX (1 - p))
     (ha : bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C) sX p c =
       QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) a)
-    {T : Scheme.{u}} [IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
+    {T : Scheme.{u}} [AlgebraicGeometry.IsIntegral T] (t : T ⟶ C.S) [LocallyOfFiniteType t]
     (hgen : t.base (genericPoint T) ∉ genericPoints C.S) (k : ℤ) :
     c.cap t k (chowGroupCongr C (Category.comp_id t).symm k
         (QuotientAddGroup.mk' (rationalEquivalences C t k) (fundamentalCycle C t k))) ≍

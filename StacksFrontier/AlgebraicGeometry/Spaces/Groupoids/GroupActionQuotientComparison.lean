@@ -23,9 +23,10 @@ defined by the Yoneda correspondence at the identity section.  This file identif
 * [Stacks Project, Tag 02WW](https://stacks.math.columbia.edu/tag/02WW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.AlgebraicGeometry
 open Stacks.Groupoids
 
 universe u v
@@ -48,3 +49,4 @@ theorem quotientMap_eq_actionProjection :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

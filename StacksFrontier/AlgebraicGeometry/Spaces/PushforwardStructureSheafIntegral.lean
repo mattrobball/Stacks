@@ -66,9 +66,10 @@ relative spectrum `Spec_Y(f_*𝒪_X)` of Stacks 081X.
 * [Stacks Project, Tag 08AJ](https://stacks.math.columbia.edu/tag/08AJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u m
@@ -97,12 +98,13 @@ private theorem bijective_app_of_isIso_sheaf_hom {C : Type*} [Category C]
 end CategoryTheory.Sheaf
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The structure-algebra map of the pushforward, chartwise -/
 
 section Pushforward
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- The comparison of the right Kan extension form of the small étale direct image with the direct
@@ -155,8 +157,8 @@ theorem pushforwardAlgebra_algebraMap_apply (f : X ⟶ Y) (V : SmallEtale B S hS
 over an étale chart: it is a component of an isomorphism of functors. -/
 theorem bijective_directImageRanComparison (f : X ⟶ Y) (V : SmallEtale B S hS Y.obj) :
     Function.Bijective (directImageRanComparison B S hS f V).hom := by
-  exact bijective_app_of_isIso_sheaf_hom
-    ((smallEtaleDirectImageRanIso B S hS f).inv.app (structureRingSheaf B S hS X).ringSheaf) (op V)
+  exact CategoryTheory.Sheaf.bijective_app_of_isIso_sheaf_hom
+    ((smallEtaleDirectImageRanIso B S hS f).inv.app (CategoryTheory.Sheaf.ringSheaf (structureRingSheaf B S hS X))) (op V)
 
 /-- The two descriptions of the sections of `f_*𝒪_X` over an étale chart `V` of `Y` — as the
 sections of the direct image, and as the limit over the étale scheme charts of `X` above `X ×_Y V`
@@ -180,9 +182,9 @@ theorem injective_chartProjection_of_singleton_covering (f : X ⟶ Y) (V : Small
     Function.Injective ((chartProjection B S hS f V j).app (structureSetSheaf B S hS X)) := by
   have hres : Function.Injective
       (((smallEtaleComparisonRan B S hS X).obj (structureSetSheaf B S hS X)).obj.map j.hom) :=
-    Sheaf.injective_map_of_singleton_covering
+    CategoryTheory.Sheaf.injective_map_of_singleton_covering
       ((smallEtaleComparisonRan B S hS X).obj (structureSetSheaf B S hS X)) j.hom.unop hj
-  have hiso := bijective_app_of_isIso_sheaf_hom
+  have hiso := CategoryTheory.Sheaf.bijective_app_of_isIso_sheaf_hom
     (((comparisonFunctor B S hS X).sheafAdjunctionCocontinuous (Type u)
       (SmallEtale.topology B S hS X.obj) (SpacesEtale.topology B S hS X)).counit.app
       (structureSetSheaf B S hS X)) j.right
@@ -207,7 +209,7 @@ end Pushforward
 
 namespace AlgebraSheaf
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 /-- The inclusion of the integral closure of an integral algebra sheaf is bijective on the sections
@@ -254,7 +256,7 @@ end AlgebraSheaf
 
 section Normalization
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- For a morphism `f : X ⟶ Y` of algebraic spaces whose direct image `f_*𝒪_X` is integral over
@@ -292,3 +294,4 @@ end Normalization
 end AlgebraicGeometry.Space
 
 end
+end Stacks

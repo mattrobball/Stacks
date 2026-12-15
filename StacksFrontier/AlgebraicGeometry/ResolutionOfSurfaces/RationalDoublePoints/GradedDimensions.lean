@@ -116,16 +116,18 @@ proofs of the results whose statements do not.
 * [Stacks Project, Tag 0AYR](https://stacks.math.columbia.edu/tag/0AYR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open IsLocalRing (CotangentSpace ResidueField maximalIdeal)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open _root_.IsLocalRing (CotangentSpace ResidueField maximalIdeal)
 
 attribute [local instance 2000] HasDerivedCategory.standard
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The degree of a finite locally free module depends on the module only through its
 identity.** Local freeness of a given rank is a proposition, so the two witnesses do not enter;
@@ -134,8 +136,8 @@ structure morphism. It is what lets the two constructions of the tensor product 
 modules be exchanged inside a degree, their equality
 `Stacks.TensorSheafDedup.tensorSheaf_eq` being unavailable to the elaborator as a definitional
 one across module boundaries. -/
-public theorem curveDegree_congr_module {k : Type u} [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (rank : ℕ)
+public theorem curveDegree_congr_module {k : Type u} [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (hdim : topologicalKrullDim X ≤ 1) (rank : ℕ)
     {E E' : X.Modules} (h : E = E')
     (iE : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E rank)
     (iE' : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E' rank) :
@@ -146,6 +148,7 @@ public theorem curveDegree_congr_module {k : Type u} [Field k] {X : Scheme.{u}}
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BlowUpDualizing
+open scoped _root_.AlgebraicGeometry
 
 /-- The exceptional curve of a rational singularity situation has topological dimension at most
 one. -/
@@ -154,7 +157,7 @@ private theorem topologicalKrullDim_exceptionalCurve_le_one (S : RationalSingula
   le_of_eq (topologicalKrullDim_exceptionalDivisor_residuePoint S.A S.dimension_two)
 
 variable (S : RationalSingularitySituation.{u})
-  [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))]
+  [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))]
 
 /-! ### The degree of every twist -/
 
@@ -265,7 +268,7 @@ public theorem invertibleCurveDegree_curveTwistSheaf_eq_nsmul (n : ℕ) :
 
 /-! ### The graded dimensions -/
 
-omit [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
+omit [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
 /-- **The graded dimensions of a rational surface singularity:**
 
 `dim_κ(𝔪ⁿ/𝔪ⁿ⁺¹) = n · (dim_κ(𝔪/𝔪²) − 1) + 1`.
@@ -278,7 +281,7 @@ the source, with the value of `dim_κ(𝔪/𝔪²)` left open. -/
 public theorem finrank_gradedPiece_eq (n : ℕ) :
     (Module.finrank (ResidueField S.A) (IsLocalRing.gradedPiece S.A n) : ℤ) =
       (n : ℤ) * ((Module.finrank (ResidueField S.A) (CotangentSpace S.A) : ℤ) - 1) + 1 := by
-  have : IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
+  have : AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A)) :=
     isProper_exceptionalDivisorToCentre_residuePoint S.A
   have hn := invertibleCurveDegree_curveTwistSheaf S n
   have hmul := invertibleCurveDegree_curveTwistSheaf_eq_nsmul S n
@@ -286,7 +289,7 @@ public theorem finrank_gradedPiece_eq (n : ℕ) :
   rw [hmul] at hn
   linarith [hn]
 
-omit [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
+omit [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
 /-- **`dim_κ(𝔪ⁿ/𝔪ⁿ⁺¹) = 2n + 1`**, the computation that opens Section 54.12, for a singularity of
 embedding dimension three.
 
@@ -302,7 +305,7 @@ public theorem finrank_gradedPiece_eq_two_mul_add_one (n : ℕ)
       = ((2 * n + 1 : ℕ) : ℤ) := by push_cast at hz ⊢; linarith [hz]
   exact_mod_cast this
 
-omit [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
+omit [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
 /-- **`dim_κ(𝔪ⁿ/𝔪ⁿ⁺¹) ≥ 2n + 1` for a singularity that is not regular.** Clause (3) of
 [Stacks, Tag 0B63] gives `deg 𝒪_E(1) ≥ 2` there, that is `dim_κ(𝔪/𝔪²) ≥ 3`, and the graded
 dimensions are increasing in that quantity. This is the half of the source's `2n + 1` which does
@@ -325,7 +328,7 @@ public theorem two_mul_add_one_le_finrank_gradedPiece (hreg : ¬ IsRegularLocalR
 
 /-! ### The quadratic form of Section 54.12 -/
 
-omit [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
+omit [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
 /-- **The quadratic relation of Section 54.12**, with the dimension formula discharged. For a
 singularity of embedding dimension three the maximal ideal is generated by three elements whose
 six products `xₚxᵩ`, `p ≤ q`, outnumber `dim_κ(𝔪²/𝔪³) = 5` and so satisfy a relation modulo `𝔪³`
@@ -341,7 +344,7 @@ public theorem exists_generators_and_quadraticRelation_of_finrank
     (finrank_gradedPiece_eq_two_mul_add_one S 1 h)
     (finrank_gradedPiece_eq_two_mul_add_one S 2 h)
 
-omit [IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
+omit [AlgebraicGeometry.IsProper (exceptionalDivisorToCentre (Stacks.Blowup.residuePoint S.A))] in
 /-- **The case I / case II dichotomy of Section 54.12**, with the dimension formula discharged.
 Either the singularity admits generators of the maximal ideal in the case II normal form
 `x₃² = Σ aₚᵩᵣ xₚxᵩxᵣ`, or it admits generators whose quadratic relation is in case I: upper
@@ -366,3 +369,4 @@ public theorem exists_sq_eq_cubicExpansion_or_not_isScalarSqLinear_of_finrank
 end AlgebraicGeometry.BlowUpDualizing
 
 end
+end Stacks

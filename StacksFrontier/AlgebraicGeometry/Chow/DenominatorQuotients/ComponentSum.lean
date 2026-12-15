@@ -89,14 +89,14 @@ the corresponding point of `X` — which is the `mᵢ` of part (4). The index se
 theorem exists_affineOpen_sheafMultiplicity_sub_eq_finsum_sheafMultiplicity
     (C : ChowSituation.{u}) {X : Scheme.{u}} (f : X ⟶ C.S) [LocallyOfFiniteType f]
     (L F : X.Modules) (s : AlgebraicGeometry.MeromorphicSection X.sheaf L)
-    [F.IsCoherent] {k : ℤ}
+    [(Root.SheafOfModules.IsCoherent F)] {k : ℤ}
     (hdim : schemeDeltaDimension C f ≤ ((k + 1 : ℤ) : EInt))
-    (_hX : HasNoEmbeddedPoints X)
-    (hF : HasNoEmbeddedAssociatedPoints F)
+    (_hX : AlgebraicGeometry.HasNoEmbeddedPoints X)
+    (hF : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F)
     (hSupp : (AlgebraicGeometry.SheafOfModules.moduleSheafOfModules F).supp = Set.univ)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
-    (hs : IsRegularMeromorphicSection X.sheaf L s)
-    {ξ : X} (hξ : ξ ∈ denominatorBadLocus X L s)
+    (hs : AlgebraicGeometry.IsRegularMeromorphicSection X.sheaf L s)
+    {ξ : X} (hξ : ξ ∈ AlgebraicGeometry.denominatorBadLocus X L s)
     (hδ : relativeDimension C.dimensionFunction f ξ = k) :
     ∃ (V : X.Opens) (hξV : ξ ∈ V), IsAffineOpen V ∧ ∃ a b : Γ(X, V),
       sheafMultiplicity

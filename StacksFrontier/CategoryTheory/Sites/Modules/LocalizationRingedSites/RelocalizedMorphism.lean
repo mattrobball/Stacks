@@ -62,9 +62,10 @@ the assembled morphism as
 * [Stacks Project, Tag 04J1](https://stacks.math.columbia.edu/tag/04J1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open AlgebraicGeometry.RingedToposHom
 
 universe u
@@ -173,3 +174,4 @@ noncomputable def Hom.relocalizedLocalizationSquare :
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

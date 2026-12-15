@@ -100,13 +100,15 @@ object.
 * [Stacks Project, Tag 06WC](https://stacks.math.columbia.edu/tag/06WC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w j jv
 
 namespace CategoryTheory.NatTrans
+open scoped _root_.CategoryTheory.NatTrans
 
 /-- A natural transformation `η : Φ ⟶ Ψ` between functors which preserve colimits of shape `J`
 is an isomorphism at the colimit of a diagram `K : J ⥤ C` as soon as it is an isomorphism at
@@ -138,6 +140,7 @@ theorem isIso_app_colimit {C : Type*} [Category C] {D : Type*} [Category D]
 end CategoryTheory.NatTrans
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type*} [Category C] {R R' : Cᵒᵖ ⥤ RingCat.{u}} (α : R ⟶ R')
 variable {J : Type j} [Category.{jv} J] [HasColimitsOfShape J AddCommGrpCat.{u}]
@@ -149,21 +152,21 @@ A cocone of presheaves of modules is a colimit as soon as it is one after evalua
 object, and after evaluation the functor is the change of scalars of modules over a ring, which
 is a left adjoint to coextension of scalars and hence preserves colimits. -/
 noncomputable instance preservesColimitsOfShape_restrictScalars_of_ringUniverse :
-    PreservesColimitsOfShape J (restrictScalars.{u} α) := by
+    PreservesColimitsOfShape J (_root_.PresheafOfModules.restrictScalars.{u} α) := by
   refine ⟨fun {K} => ⟨fun {c} hc => ?_⟩⟩
-  refine ⟨evaluationJointlyReflectsColimits (K ⋙ restrictScalars.{u} α) _ fun X => ?_⟩
+  refine ⟨_root_.PresheafOfModules.evaluationJointlyReflectsColimits (K ⋙ _root_.PresheafOfModules.restrictScalars.{u} α) _ fun X => ?_⟩
   exact isColimitOfPreserves (ModuleCat.restrictScalars.{u} (α.app X).hom)
-    (isColimitOfPreserves (evaluation R' X) hc)
+    (isColimitOfPreserves (_root_.PresheafOfModules.evaluation R' X) hc)
 
 variable {D : Type*} [Category D] (G : C ⥤ D) (T : Dᵒᵖ ⥤ RingCat.{u})
 
 /-- Restriction of presheaves of modules along a functor preserves colimits: after evaluation it
 is a reindexing, and colimits of presheaves of modules are computed objectwise. -/
 noncomputable instance preservesColimitsOfShape_pushforward₀ :
-    PreservesColimitsOfShape J (pushforward₀.{u} G T) := by
+    PreservesColimitsOfShape J (_root_.PresheafOfModules.pushforward₀.{u} G T) := by
   refine ⟨fun {K} => ⟨fun {c} hc => ?_⟩⟩
-  refine ⟨evaluationJointlyReflectsColimits (K ⋙ pushforward₀.{u} G T) _ fun X => ?_⟩
-  exact isColimitOfPreserves (evaluation T (G.op.obj X)) hc
+  refine ⟨_root_.PresheafOfModules.evaluationJointlyReflectsColimits (K ⋙ _root_.PresheafOfModules.pushforward₀.{u} G T) _ fun X => ?_⟩
+  exact isColimitOfPreserves (_root_.PresheafOfModules.evaluation T (G.op.obj X)) hc
 
 end PresheafOfModules
 
@@ -171,7 +174,7 @@ namespace AlgebraicGeometry.Stack
 
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
-  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids)
+  {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
 
 section Shape
@@ -221,7 +224,7 @@ theorem hasFlatBaseChangeProperty_colimit
     (K : J ⥤ PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp τ hτ).obj)
     (hK : ∀ i, HasFlatBaseChangeProperty B E h S hS p hp τ hτ (K.obj i)) :
     HasFlatBaseChangeProperty B E h S hS p hp τ hτ (colimit K) := fun φ hflat =>
-  NatTrans.isIso_app_colimit
+  CategoryTheory.NatTrans.isIso_app_colimit
     (restrictModulePullbackComparisonNatTrans B E h S hS p hp τ hτ φ) K
     fun i => hK i φ hflat
 
@@ -323,3 +326,4 @@ theorem hasFlatBaseChangeProperty_initial
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

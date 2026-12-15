@@ -138,7 +138,7 @@ universe w v u
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-- The Zariski covering families of a chosen big site: the families of the site whose images
 are Zariski covering families of schemes. -/
@@ -153,7 +153,7 @@ public theorem zariskiPrecoverageOn_le_fpqcPrecoverageOn (B : BigSite τ S) :
 /-- The canonical functor from a chosen big site to the schemes over `S` is fully faithful: it is
 `Over.post` of the inclusion of a full subcategory of schemes. -/
 public def BigSite.fullyFaithfulToOver (B : BigSite τ S) : B.toOver.FullyFaithful :=
-  Functor.FullyFaithful.over _ _ (schemeSizeBelow B.cutoff).fullyFaithfulι
+  Functor.FullyFaithful.over _ _ (AlgebraicGeometry.schemeSizeBelow B.cutoff).fullyFaithfulι
 
 /-- The canonical functor from a chosen big site to the schemes over `S` is full. -/
 public instance BigSite.full_toOver (B : BigSite τ S) : B.toOver.Full :=
@@ -167,11 +167,11 @@ public instance BigSite.faithful_toOver (B : BigSite τ S) : B.toOver.Faithful :
 forgetful functor of an over category followed by the inclusion of the small schemes. -/
 public instance BigSite.preservesPullbacks_toOver_comp_forget (B : BigSite τ S) :
     PreservesLimitsOfShape WalkingCospan (B.toOver ⋙ Over.forget S) := by
-  have h₂ : PreservesLimitsOfShape WalkingCospan (schemeBelowInclusion B.cutoff) := by
-    dsimp [schemeBelowInclusion, SchemeBelow]
+  have h₂ : PreservesLimitsOfShape WalkingCospan (AlgebraicGeometry.schemeBelowInclusion B.cutoff) := by
+    dsimp [AlgebraicGeometry.schemeBelowInclusion, AlgebraicGeometry.SchemeBelow]
     infer_instance
   change PreservesLimitsOfShape WalkingCospan
-    (Over.forget (⟨S, B.base_mem⟩ : SchemeBelow B.cutoff) ⋙ schemeBelowInclusion B.cutoff)
+    (Over.forget (⟨S, B.base_mem⟩ : AlgebraicGeometry.SchemeBelow B.cutoff) ⋙ AlgebraicGeometry.schemeBelowInclusion B.cutoff)
   apply comp_preservesLimitsOfShape
 
 /-- The canonical functor from a chosen big site to the schemes over `S` preserves fibre

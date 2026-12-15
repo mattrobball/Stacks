@@ -58,20 +58,22 @@ projections of fibre products.
 * [Stacks Project, Tag 0F53](https://stacks.math.columbia.edu/tag/0F53)
 -/
 
+namespace Stacks
 attribute [local instance high]
   AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section OpenExtension
 
-variable (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
+variable (B : BigEtaleSite.{u}) {X' X : B.Scheme} (j : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j)]
   (F : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- For an open immersion, the base change of the post-composite of a test object projects
@@ -129,10 +131,10 @@ instance isIso_openRestrictionProperSupportMap :
       exact hinj hab
     · let σ := F.obj.map (inv u).op h
       have hσ : properSupportSections B j F V σ := by
-        change IsProper ((Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫
+        change AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal _).subschemeι ≫
           B.inclusion.map (pullback.fst ((openPostcompose B j).obj W.unop).obj.hom j))
         have := isIso_pullbackFst_openPostcompose B j W.unop
-        have : IsProper (B.inclusion.map (pullback.fst ((openPostcompose B j).obj W.unop).obj.hom
+        have : AlgebraicGeometry.IsProper (B.inclusion.map (pullback.fst ((openPostcompose B j).obj W.unop).obj.hom
           j)) := inferInstance
         infer_instance
       refine ⟨⟨σ, hσ⟩, ?_⟩
@@ -222,7 +224,7 @@ end Natural
 section OpenRestrict
 
 variable (k : Type u) [Field k] (B : BigEtaleSite.{u}) {Z' Z : B.Scheme} (m : Z' ⟶ Z)
-  [IsOpenImmersion (B.inclusion.map m)]
+  [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map m)]
   (H : Sheaf (SmallEtale.topology B Z.obj Z.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- The restriction of a global section along an open immersion `m`, as a global section of the
@@ -234,8 +236,8 @@ abbrev restrictGlobal (x : H.obj.obj (op (SmallEtale.final B Z.obj Z.property)))
 
 /-- Extension by zero along an open immersion (Stacks 0F74) followed by restriction back is the
 identity. -/
-theorem restrictGlobal_openInclusion (g : Z.obj ⟶ Spec (.of k)) [IsSeparated g]
-    [LocallyOfFiniteType g]
+theorem restrictGlobal_openInclusion (g : Z.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsSeparated g]
+    [AlgebraicGeometry.LocallyOfFiniteType g]
     (s : compactlySupportedSections k Z'.obj (B.inclusion.map m ≫ g) B Z'.property
       ((abPullback.{u, v} B m).obj H)) :
     restrictGlobal B m H ((compactlySupportedSections_openInclusion k B m g H).val
@@ -261,7 +263,7 @@ private theorem fst_final_eq_snd_comp {S T : B.Scheme} (p : T ⟶ S) :
       pullback.snd (SmallEtale.final B S.obj S.property).obj.hom p ≫ p :=
   (Category.comp_id _).symm.trans pullback.condition
 
-omit [IsOpenImmersion (B.inclusion.map m)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map m)] in
 /-- The image of the projection of the base change of the final object along an open immersion
 is the image of the open immersion. -/
 theorem range_pullbackFst_final :
@@ -280,11 +282,11 @@ theorem range_pullbackFst_final :
   ext x
   constructor
   · rintro ⟨z, rfl⟩
-    exact ⟨_, (Scheme.Hom.comp_apply _ _ z).symm⟩
+    exact ⟨_, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).symm⟩
   · rintro ⟨w, rfl⟩
     obtain ⟨z, hz⟩ := (ConcreteCategory.bijective_of_isIso
       (B.inclusion.map (pullback.snd (SmallEtale.final B Z.obj Z.property).obj.hom m)).base).2 w
-    exact ⟨z, (Scheme.Hom.comp_apply _ _ z).trans (congrArg _ hz)⟩
+    exact ⟨z, (AlgebraicGeometry.Scheme.Hom.comp_apply _ _ z).trans (congrArg _ hz)⟩
 
 /-- A global section supported inside an open subscheme is determined by its restriction
 there. -/
@@ -298,7 +300,7 @@ theorem eq_of_restrictGlobal_eq (x z : H.obj.obj (op (SmallEtale.final B Z.obj Z
   have he : (SmallEtale.toScheme B Z.obj Z.property).map e =
       B.inclusion.map (pullback.fst (SmallEtale.final B Z.obj Z.property).obj.hom m) :=
     openPostcomposeAdjunction_counit_toScheme B m _
-  have : IsOpenImmersion ((SmallEtale.toScheme B Z.obj Z.property).map e) := by
+  have : AlgebraicGeometry.IsOpenImmersion ((SmallEtale.toScheme B Z.obj Z.property).map e) := by
     rw [he]
     exact MorphismProperty.of_isPullback ((IsPullback.of_hasPullback
       (SmallEtale.final B Z.obj Z.property).obj.hom m).flip.map B.inclusion) inferInstance
@@ -423,16 +425,16 @@ section Compactification
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : X ⟶ Y)
   (y : GeometricPoint Y.obj) (hy : B.Contains y.source)
-  {Y₀ X' Xb : B.Scheme} (i₀ : Y₀ ⟶ Y) [IsOpenImmersion (B.inclusion.map i₀)]
-  (j' : X' ⟶ X) [IsOpenImmersion (B.inclusion.map j')] (f' : X' ⟶ Y₀) (hf' : f' ≫ i₀ = j' ≫ f)
-  (jb : X' ⟶ Xb) [IsOpenImmersion (B.inclusion.map jb)] (fb : Xb ⟶ Y₀) (hfb : jb ≫ fb = f')
+  {Y₀ X' Xb : B.Scheme} (i₀ : Y₀ ⟶ Y) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i₀)]
+  (j' : X' ⟶ X) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] (f' : X' ⟶ Y₀) (hf' : f' ≫ i₀ = j' ≫ f)
+  (jb : X' ⟶ Xb) [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jb)] (fb : Xb ⟶ Y₀) (hfb : jb ≫ fb = f')
   (y₀ : y.source ⟶ Y₀.obj) (hy₀ : y₀ ≫ B.inclusion.map i₀ = y.hom)
 
 /-- The lift to `Y₀` of the geometric point `ȳ` of `Y`. -/
 abbrev liftedGeometricPoint : GeometricPoint Y₀.obj := ⟨y.residueField, y₀⟩
 
 include hy₀ in
-omit [IsOpenImmersion (B.inclusion.map i₀)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i₀)] in
 /-- The lift of `ȳ` to `Y₀`, followed by the open immersion `Y₀ ⟶ Y`, is `ȳ`. -/
 theorem geometricPointHom_lifted :
     geometricPointHom B (liftedGeometricPoint B y y₀) hy ≫ i₀ = geometricPointHom B y hy :=
@@ -446,21 +448,21 @@ def openFibreMap :
     rw [Category.assoc, ← hf', ← Category.assoc, pullback.condition, Category.assoc,
       geometricPointHom_lifted B y hy i₀ y₀ hy₀])
 
-omit [IsOpenImmersion (B.inclusion.map i₀)] [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i₀)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- The open immersion `X'_ȳ ⟶ X_ȳ` lies over `X' ⟶ X`. -/
 theorem openFibreMap_proj :
     openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀ ≫ geometricFibreProj B f y hy =
       geometricFibreProj B f' (liftedGeometricPoint B y y₀) hy ≫ j' :=
   pullback.lift_fst _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map i₀)] [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i₀)] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- The open immersion `X'_ȳ ⟶ X_ȳ` lies over the spectrum of the residue field. -/
 theorem openFibreMap_struct :
     openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀ ≫ geometricFibreStruct B f y hy =
       geometricFibreStruct B f' (liftedGeometricPoint B y y₀) hy :=
   pullback.lift_snd _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- `X'_ȳ` is the inverse image of `X'` in `X_ȳ`. -/
 theorem isPullback_openFibreMap :
     IsPullback (openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀) (geometricFibreProj B f'
@@ -471,7 +473,7 @@ theorem isPullback_openFibreMap :
       (geometricFibreStruct B f' (liftedGeometricPoint B y y₀) hy) (j' ≫ f)
       (geometricPointHom B y hy) := by
     rw [← hf', ← geometricPointHom_lifted B y hy i₀ y₀ hy₀]
-    exact isPullback_comp_mono hO i₀
+    exact CategoryTheory.isPullback_comp_mono hO i₀
   refine IsPullback.of_right ?_ (openFibreMap_proj B f y hy i₀ j' f' hf' y₀ hy₀)
     (IsPullback.of_hasPullback f (geometricPointHom B y hy)).flip
   rw [openFibreMap_struct]
@@ -485,14 +487,14 @@ def compFibreMap :
       jb) (geometricFibreStruct B f' (liftedGeometricPoint B y y₀) hy) (by
     rw [Category.assoc, hfb, pullback.condition])
 
-omit [IsOpenImmersion (B.inclusion.map jb)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jb)] in
 /-- The open immersion `X'_ȳ ⟶ X̄_ȳ` lies over `X' ⟶ X̄`. -/
 theorem compFibreMap_proj :
     compFibreMap B y hy f' jb fb hfb y₀ ≫ geometricFibreProj B fb (liftedGeometricPoint B y y₀) hy =
       geometricFibreProj B f' (liftedGeometricPoint B y y₀) hy ≫ jb :=
   pullback.lift_fst _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map jb)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jb)] in
 /-- The open immersion `X'_ȳ ⟶ X̄_ȳ` lies over the spectrum of the residue field. -/
 theorem compFibreMap_struct :
     compFibreMap B y hy f' jb fb hfb y₀ ≫ geometricFibreStruct B fb (liftedGeometricPoint B y
@@ -500,7 +502,7 @@ theorem compFibreMap_struct :
       geometricFibreStruct B f' (liftedGeometricPoint B y y₀) hy :=
   pullback.lift_snd _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map jb)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jb)] in
 /-- `X'_ȳ` is the inverse image of `X'` in `X̄_ȳ`. -/
 theorem isPullback_compFibreMap :
     IsPullback (compFibreMap B y hy f' jb fb hfb y₀) (geometricFibreProj B f'
@@ -519,13 +521,13 @@ theorem isPullback_compFibreMap :
 
 /-- `X'_ȳ ⟶ X_ȳ` is an open immersion, being a base change of `X' ⟶ X`. -/
 instance isOpenImmersion_openFibreMap :
-    IsOpenImmersion (B.inclusion.map (openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀)) :=
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀)) :=
   MorphismProperty.of_isPullback ((isPullback_openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀).flip.map
     B.inclusion) inferInstance
 
 /-- `X'_ȳ ⟶ X̄_ȳ` is an open immersion, being a base change of `X' ⟶ X̄`. -/
 instance isOpenImmersion_compFibreMap :
-    IsOpenImmersion (B.inclusion.map (compFibreMap B y hy f' jb fb hfb y₀)) :=
+    AlgebraicGeometry.IsOpenImmersion (B.inclusion.map (compFibreMap B y hy f' jb fb hfb y₀)) :=
   MorphismProperty.of_isPullback ((isPullback_compFibreMap B y hy f' jb fb hfb y₀).flip.map
     B.inclusion) inferInstance
 
@@ -649,7 +651,7 @@ theorem fibreComparisonF_restrict (M : (geometricPointFiber B Y.obj Y.property y
       (geometricFibreProj B f' (liftedGeometricPoint B y y₀) hy ≫ j') rfl
       AddCommGrpCat.{max (u + 1) v}) F)) _
 
-omit [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- The comparison `fibreComparisonG` on the pullback along `X'_ȳ ⟶ X'` of the section of
 `F|_{X'}` underlying a section `s` of `j̄_!(F|_{X'})`: it is the pullback of `s` along
 `X'_ȳ ⟶ X' ⟶ X̄`, read through `X̄_ȳ`. -/
@@ -710,7 +712,7 @@ theorem fibreComparisonG_pullback (W : SmallEtale B Xb.obj Xb.property)
   rw [pullbackSectionAlongHom_natural, hη]
   exact congrArg _ h4
 
-omit [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- The restriction to `X'_ȳ` of the pullback to `X̄_ȳ` of a section `s` of `j̄_!(F|_{X'})`, read
 through the comparison of iterated inverse images: the pullback of `s` along
 `X'_ȳ ⟶ X' ⟶ X̄`. -/
@@ -768,12 +770,12 @@ def neighborhoodIso (N : SmallEtale B Y₀.obj Y₀.property) :
   have sq : IsPullback (pullback.fst N.obj.hom f') (pullback.snd N.obj.hom f')
       (N.obj.hom ≫ i₀) (j' ≫ f) := by
     rw [← hf']
-    exact isPullback_comp_mono (IsPullback.of_hasPullback N.obj.hom f') i₀
+    exact CategoryTheory.isPullback_comp_mono (IsPullback.of_hasPullback N.obj.hom f') i₀
   exact (BigEtaleOver.IsEtaleOver B X'.obj X'.property).fullyFaithfulι.preimageIso
     (Over.isoMk (sq.isoIsPullback _ _ (IsPullback.of_hasPullback (N.obj.hom ≫ i₀) (j' ≫ f)))
       (sq.isoIsPullback_hom_snd _ _ _))
 
-omit [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- `AlgebraicGeometry.SmallEtale.neighborhoodIso` lies over `N`. -/
 theorem neighborhoodIso_hom_fst (N : SmallEtale B Y₀.obj Y₀.property) :
     (neighborhoodIso B f i₀ j' f' hf' N).hom.hom.left ≫
@@ -781,7 +783,7 @@ theorem neighborhoodIso_hom_fst (N : SmallEtale B Y₀.obj Y₀.property) :
       pullback.fst N.obj.hom f' :=
   IsPullback.isoIsPullback_hom_fst _ _ _ _
 
-omit [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- `AlgebraicGeometry.SmallEtale.neighborhoodIso` lies over `X'`. -/
 theorem neighborhoodIso_hom_snd (N : SmallEtale B Y₀.obj Y₀.property) :
     (neighborhoodIso B f i₀ j' f' hf' N).hom.hom.left ≫
@@ -806,7 +808,7 @@ private theorem baseChangeLift_comp_fst {T G X₀ : B.Scheme} {p : T ⟶ G} {g :
       ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) (baseChangeFinalIso_inv_fst B p))))
 
 include hfb hy₀ in
-omit [IsOpenImmersion (B.inclusion.map j')] [IsOpenImmersion (B.inclusion.map jb)] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jb)] in
 /-- The lift equality behind the comparison of the two ways of reading a section of
 `j̄_!(F|_{X'})` over the base change of `N` on `X'_ȳ`. -/
 theorem compactificationLift_eq
@@ -1006,11 +1008,11 @@ theorem compactificationLift_eq
   · exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Category.assoc _ _ _)).trans hR)
 
 include hfb in
-omit [IsOpenImmersion (B.inclusion.map j')] in
+omit [AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j')] in
 /-- Transporting a section of `j̄_!(F|_{X'})` over the base change of `N` to `X' ×_Y N` gives a
 section with support proper over `N`, since `X̄` is proper over `Y₀`. -/
-theorem properSupportSections_compactification [IsProper (B.inclusion.map fb)]
-    [LocallyOfFiniteType (B.inclusion.map (j' ≫ f))]
+theorem properSupportSections_compactification [AlgebraicGeometry.IsProper (B.inclusion.map fb)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j' ≫ f))]
     (Nw : SmallEtale B Y₀.obj Y₀.property)
     (s : (compactificationSheaf B j' jb F).obj.obj (op ((smallEtaleBaseChange B fb).obj Nw))) :
     properSupportSections B (j' ≫ f) ((abPullback.{u, v} B j').obj F)
@@ -1023,19 +1025,19 @@ theorem properSupportSections_compactification [IsProper (B.inclusion.map fb)]
     ((smallEtaleBaseChange_factoredCompIso B X' Xb Y₀ jb fb f' hfb).app Nw).symm
   let P₁ := B.inclusion.map (baseChangeObjProjection B jb ((smallEtaleBaseChange B fb).obj Nw))
   let P₂ := B.inclusion.map (baseChangeObjProjection B fb Nw)
-  have h₂ : IsProper P₂ :=
+  have h₂ : AlgebraicGeometry.IsProper P₂ :=
     MorphismProperty.of_isPullback ((isPullback_baseChangeObjProjection B fb Nw).flip.map
         B.inclusion)
       inferInstance
-  have h₁ : LocallyOfFiniteType P₁ :=
+  have h₁ : AlgebraicGeometry.LocallyOfFiniteType P₁ :=
     locallyOfFiniteType_baseChangeProjection B jb ((smallEtaleBaseChange B fb).obj Nw)
-  have : LocallyOfFiniteType (P₁ ≫ P₂) := inferInstance
-  have hs : IsProper ((Scheme.IdealSheafData.vanishingIdeal
+  have : AlgebraicGeometry.LocallyOfFiniteType (P₁ ≫ P₂) := inferInstance
+  have hs : AlgebraicGeometry.IsProper ((AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal
       (zeroOpen B X'.obj X'.property H ((smallEtaleBaseChange B jb).obj
         ((smallEtaleBaseChange B fb).obj Nw)) s.val).compl).subschemeι ≫ P₁) := s.property
   have hZ : IsProperOver (P₁ ≫ P₂) (zeroOpen B X'.obj X'.property H
       ((smallEtaleBaseChange B jb).obj ((smallEtaleBaseChange B fb).obj Nw)) s.val).compl := by
-    change IsProper (_ ≫ P₁ ≫ P₂)
+    change AlgebraicGeometry.IsProper (_ ≫ P₁ ≫ P₂)
     rw [← Category.assoc]
     infer_instance
   have hφ : φ.hom.hom.left ≫ baseChangeObjProjection B jb ((smallEtaleBaseChange B fb).obj Nw) ≫
@@ -1057,7 +1059,7 @@ theorem properSupportSections_compactification [IsProper (B.inclusion.map fb)]
         ((SmallEtale.toScheme B X'.obj X'.property).mapIso φ).hom.continuous := by
     apply TopologicalSpace.Closeds.ext
     exact supportSection_map B X'.obj X'.property H _ _ φ.hom s.val
-  have : LocallyOfFiniteType (B.inclusion.map (pullback.fst ((openPostcompose B i₀).obj Nw).obj.hom
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (pullback.fst ((openPostcompose B i₀).obj Nw).obj.hom
       (j' ≫ f))) := locallyOfFiniteType_baseChangeProjection B (j' ≫ f) _
   change IsProperOver (B.inclusion.map (pullback.fst ((openPostcompose B i₀).obj Nw).obj.hom
     (j' ≫ f))) _
@@ -1072,8 +1074,8 @@ compactly supported sections of `j̄_!(F|_{X'})` on the geometric fibre of `X̄ 
 étale neighbourhoods (proper base change in degree `0`). Then every compactly supported section
 of `F` on `X_ȳ` supported in `X'_ȳ` lies in the image of `(f_!F)_ȳ`. -/
 theorem exists_fShriekStalkToCompactSections_eq_of_compactification
-    [IsSeparated (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
-    [IsProper (B.inclusion.map fb)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map fb)]
     (hPBC : ∀ t' : geometricFibreSections B fb (liftedGeometricPoint B y y₀) hy
         (compactificationSheaf B j' jb F),
       ∃ (N : (geometricPointFiber B Y₀.obj Y₀.property (liftedGeometricPoint B y y₀)).Elements)
@@ -1086,10 +1088,10 @@ theorem exists_fShriekStalkToCompactSections_eq_of_compactification
         (geometricFibreSheaf B f y hy F) (SmallEtale.final B _ _) t.val ⊆
       Set.range (B.inclusion.map (openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀)).base) :
     ∃ g, fShriekStalkToCompactSections B f y hy F g = t := by
-  have : LocallyOfFiniteType (B.inclusion.map f') := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f') := by
     rw [← hfb, Functor.map_comp]; infer_instance
-  have : IsSeparated (B.inclusion.map fb) := inferInstance
-  have : LocallyOfFiniteType (B.inclusion.map fb) := inferInstance
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map fb) := inferInstance
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map fb) := inferInstance
   let y' := liftedGeometricPoint B y y₀
   let k := y.residueField
   let mO := openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀
@@ -1097,11 +1099,11 @@ theorem exists_fShriekStalkToCompactSections_eq_of_compactification
   let G := compactificationSheaf B j' jb F
   let Fy := geometricFibreSheaf B f y hy F
   let GQ := geometricFibreSheaf B fb y' hy G
-  have : IsSeparated (B.inclusion.map (geometricFibreStruct B fb y' hy)) :=
+  have : AlgebraicGeometry.IsSeparated (B.inclusion.map (geometricFibreStruct B fb y' hy)) :=
     isSeparated_geometricFibreStruct B fb y' hy
-  have : LocallyOfFiniteType (B.inclusion.map (geometricFibreStruct B fb y' hy)) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (geometricFibreStruct B fb y' hy)) :=
     locallyOfFiniteType_geometricFibreStruct B fb y' hy
-  have : LocallyOfFiniteType (B.inclusion.map jQ ≫
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map jQ ≫
       B.inclusion.map (geometricFibreStruct B fb y' hy)) := inferInstance
   -- Step 1: restrict `t` to `X'_ȳ` (Stacks 0F74).
   obtain ⟨t₁, ht₁⟩ := (exists_compactlySupportedSections_openInclusion_eq k B mO
@@ -1122,7 +1124,7 @@ theorem exists_fShriekStalkToCompactSections_eq_of_compactification
         zeroOpen B _ _ ((abPullback.{u, v} B mO).obj Fy) (SmallEtale.final B _ _) t₁.val :=
       zeroOpen_sheafIso B _ _ (asIso Ψ) _ t₁.val
     rw [hs]
-    change IsProper (_ ≫ _)
+    change AlgebraicGeometry.IsProper (_ ≫ _)
     rw [← hstr]
     exact h
   let t₂ : compactlySupportedSections k (geometricFibreObj B f' y' hy).obj
@@ -1140,7 +1142,7 @@ theorem exists_fShriekStalkToCompactSections_eq_of_compactification
   let φN : (smallEtaleBaseChange B (j' ≫ f)).obj V' ≅ (smallEtaleBaseChange B jb).obj W :=
     (neighborhoodIso B f i₀ j' f' hf' N.obj).symm ≪≫
       ((smallEtaleBaseChange_factoredCompIso B X' Xb Y₀ jb fb f' hfb).app N.obj).symm
-  have : LocallyOfFiniteType (B.inclusion.map (j' ≫ f)) := by
+  have : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (j' ≫ f)) := by
     rw [Functor.map_comp]; infer_instance
   have hσ' : properSupportSections B (j' ≫ f) F' V' (F'.obj.map φN.hom.op s.val) :=
     properSupportSections_compactification B f i₀ j' f' hf' jb fb hfb F N.obj s
@@ -1249,7 +1251,7 @@ theorem exists_fShriekStalkToCompactSections_eq_of_compactification
     have k2 := congrArg (fun m => m.base z) e2
     have k3 := congrArg (fun m => m.base z) e1
     have k4 := congrArg (B.inclusion.map (pullback.snd V'.obj.hom f)).base hu
-    simp only [Scheme.Hom.comp_base, TopCat.comp_app] at k1 k2 k3
+    simp only [AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at k1 k2 k3
     exact k1.symm.trans (k4.trans ((congrArg _ k3).trans k2))
   refine eq_of_restrictGlobal_eq B mO Fy _ _ hsupp ht ?_
   have hinj : Function.Injective (Ψ.hom.app (op (SmallEtale.final B
@@ -1273,11 +1275,11 @@ which `ȳ` factors; Nagata's compactification theorem (Stacks 0F41) embeds `X' �
 proper `X̄ ⟶ Y₀`, and the section is produced through the extension by zero of `F|_{X'}` to `X̄`
 (`AlgebraicGeometry.SmallEtale.exists_fShriekStalkToCompactSections_eq_of_compactification`). -/
 theorem fShriekStalkToCompactSections_surjective_of_properBaseChange (B : BigEtaleSite.{u})
-    {X Y : B.Scheme} (f : X ⟶ Y) [IsSeparated (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)] (y : GeometricPoint Y.obj)
+    {X Y : B.Scheme} (f : X ⟶ Y) [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] (y : GeometricPoint Y.obj)
     (hy : B.Contains y.source)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
-    (hPBC : ∀ {X' Y' : B.Scheme} (f' : X' ⟶ Y') [IsProper (B.inclusion.map f')]
+    (hPBC : ∀ {X' Y' : B.Scheme} (f' : X' ⟶ Y') [AlgebraicGeometry.IsProper (B.inclusion.map f')]
       (y' : GeometricPoint Y'.obj) (hy' : B.Contains y'.source)
       (F' : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{max (u + 1) v})
       (t : geometricFibreSections B f' y' hy' F'),
@@ -1301,14 +1303,14 @@ theorem fShriekStalkToCompactSections_surjective_of_properBaseChange (B : BigEta
   have hK : IsCompact K := hT.image (B.inclusion.map p).base.hom.continuous
   -- an affine open of `Y` through which `ȳ` factors
   let y0pt := y.hom.base default
-  obtain ⟨Y0, hY0a, hy0, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y0pt) trivial
+  obtain ⟨Y0, hY0a, hy0, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y0pt) trivial
   have hpt : ∀ a : y.source, y.hom.base a = y0pt := fun a => by
     rw [Subsingleton.elim a default]
   have hKY : K ⊆ (B.inclusion.map f).base ⁻¹' (Y0 : Set Y.obj) := by
     rintro _ ⟨z, -, rfl⟩
     have hc := congrArg (fun m => m.base z) (congrArg B.inclusion.map
       (pullback.condition : p ≫ f = st ≫ geometricPointHom B y hy))
-    simp only [Functor.map_comp, Scheme.Hom.comp_base, TopCat.comp_app] at hc
+    simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_base, TopCat.comp_app] at hc
     change (B.inclusion.map f).base ((B.inclusion.map p).base z) ∈ (Y0 : Set Y.obj)
     rw [hc]
     exact (hpt _).symm ▸ hy0
@@ -1317,50 +1319,50 @@ theorem fShriekStalkToCompactSections_surjective_of_properBaseChange (B : BigEta
     (Y0.isOpen.preimage (B.inclusion.map f).base.hom.continuous) hKY
   let U : X.obj.Opens := ⟨Wset, hWo⟩
   have : CompactSpace U := isCompact_iff_compactSpace.mp hWc
-  have : AlgebraicGeometry.IsAffine (Y0 : Scheme.{u}) := hY0a
-  have hXU : B.Contains (U : Scheme.{u}) :=
+  have : AlgebraicGeometry.IsAffine (Y0 : AlgebraicGeometry.Scheme.{u}) := hY0a
+  have hXU : B.Contains (U : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_le_of_locallyOfFiniteType U.ι).trans_lt X.property
-  have hY0 : B.Contains (Y0 : Scheme.{u}) :=
+  have hY0 : B.Contains (Y0 : AlgebraicGeometry.Scheme.{u}) :=
     (Scheme.size_le_of_locallyOfFiniteType Y0.ι).trans_lt Y.property
-  let X' := B.obj (U : Scheme.{u}) hXU
-  let Y₀ := B.obj (Y0 : Scheme.{u}) hY0
+  let X' := B.obj (U : AlgebraicGeometry.Scheme.{u}) hXU
+  let Y₀ := B.obj (Y0 : AlgebraicGeometry.Scheme.{u}) hY0
   let j' : X' ⟶ X := ObjectProperty.homMk U.ι
   let i₀ : Y₀ ⟶ Y := ObjectProperty.homMk Y0.ι
-  have : IsOpenImmersion (B.inclusion.map j') := (inferInstance : IsOpenImmersion U.ι)
-  have : IsOpenImmersion (B.inclusion.map i₀) := (inferInstance : IsOpenImmersion Y0.ι)
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map j') := (inferInstance : AlgebraicGeometry.IsOpenImmersion U.ι)
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map i₀) := (inferInstance : AlgebraicGeometry.IsOpenImmersion Y0.ι)
   have hrange : Set.range (U.ι ≫ B.inclusion.map f).base ⊆ Set.range Y0.ι.base := by
     rintro _ ⟨x, rfl⟩
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hWY x.property
-  let g := IsOpenImmersion.lift Y0.ι (U.ι ≫ B.inclusion.map f) hrange
-  have hg : g ≫ Y0.ι = U.ι ≫ B.inclusion.map f := IsOpenImmersion.lift_fac _ _ _
+  let g := AlgebraicGeometry.IsOpenImmersion.lift Y0.ι (U.ι ≫ B.inclusion.map f) hrange
+  have hg : g ≫ Y0.ι = U.ι ≫ B.inclusion.map f := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   let f' : X' ⟶ Y₀ := ObjectProperty.homMk g
   have hf' : f' ≫ i₀ = j' ≫ f := ObjectProperty.hom_ext _ hg
   -- Nagata's compactification of `X' ⟶ Y₀`
-  have : IsSeparated g := by
-    have : IsSeparated (g ≫ Y0.ι) := by rw [hg]; infer_instance
-    exact IsSeparated.of_comp g Y0.ι
-  have : LocallyOfFiniteType g := by
-    have : LocallyOfFiniteType (g ≫ Y0.ι) := by rw [hg]; infer_instance
-    exact locallyOfFiniteType_of_comp g Y0.ι
+  have : AlgebraicGeometry.IsSeparated g := by
+    have : AlgebraicGeometry.IsSeparated (g ≫ Y0.ι) := by rw [hg]; infer_instance
+    exact AlgebraicGeometry.IsSeparated.of_comp g Y0.ι
+  have : AlgebraicGeometry.LocallyOfFiniteType g := by
+    have : AlgebraicGeometry.LocallyOfFiniteType (g ≫ Y0.ι) := by rw [hg]; infer_instance
+    exact AlgebraicGeometry.locallyOfFiniteType_of_comp g Y0.ι
   obtain ⟨jc, -⟩ := hasCompactification_of_compactSpace_quasiSeparatedSpace g
   have hjf : jc.immersion ≫ jc.toBase = g := Over.w jc.obj.hom
-  have : CompactSpace jc.space := QuasiCompact.compactSpace_of_compactSpace jc.toBase
+  have : CompactSpace jc.space := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace jc.toBase
   have hXb : B.Contains jc.space :=
     (Scheme.size_le_of_locallyOfFiniteType jc.toBase).trans_lt hY0
   let Xb := B.obj jc.space hXb
   let jb : X' ⟶ Xb := ObjectProperty.homMk jc.immersion
   let fb : Xb ⟶ Y₀ := ObjectProperty.homMk jc.toBase
-  have : IsOpenImmersion (B.inclusion.map jb) := (inferInstance : IsOpenImmersion jc.immersion)
-  have : IsProper (B.inclusion.map fb) := (inferInstance : IsProper jc.toBase)
+  have : AlgebraicGeometry.IsOpenImmersion (B.inclusion.map jb) := (inferInstance : AlgebraicGeometry.IsOpenImmersion jc.immersion)
+  have : AlgebraicGeometry.IsProper (B.inclusion.map fb) := (inferInstance : AlgebraicGeometry.IsProper jc.toBase)
   have hfb : jb ≫ fb = f' := ObjectProperty.hom_ext _ hjf
   -- the lift of `ȳ` to `Y₀`
   have hyr : Set.range y.hom.base ⊆ Set.range Y0.ι.base := by
     rintro _ ⟨a, rfl⟩
-    rw [Scheme.Opens.range_ι, hpt a]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, hpt a]
     exact hy0
-  let y₀ := IsOpenImmersion.lift Y0.ι y.hom hyr
-  have hy₀ : y₀ ≫ B.inclusion.map i₀ = y.hom := IsOpenImmersion.lift_fac _ _ _
+  let y₀ := AlgebraicGeometry.IsOpenImmersion.lift Y0.ι y.hom hyr
+  have hy₀ : y₀ ≫ B.inclusion.map i₀ = y.hom := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
   have key := exists_fShriekStalkToCompactSections_eq_of_compactification B f y hy i₀ j' f' hf'
     jb fb hfb y₀ hy₀ F (hPBC fb (liftedGeometricPoint B y y₀) hy (compactificationSheaf B j' jb F))
   refine key t (fun z hz => ?_)
@@ -1368,10 +1370,11 @@ theorem fShriekStalkToCompactSections_surjective_of_properBaseChange (B : BigEta
     ((isPullback_openFibreMap B f y hy i₀ j' f' hf' y₀ hy₀).map B.inclusion)
   have hzU : (B.inclusion.map p).base z ∈ Set.range (B.inclusion.map j').base := by
     change (B.inclusion.map p).base z ∈ Set.range U.ι.base
-    rw [Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     exact hKW ⟨z, hz, rfl⟩
   exact (Set.ext_iff.1 hr z).2 hzU
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

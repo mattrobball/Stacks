@@ -56,11 +56,12 @@ as a detail omitted inside the proof of Stacks 0AKX.
 * [Stacks Project, Tag 0AKX](https://stacks.math.columbia.edu/tag/0AKX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open scoped Topology
+open scoped _root_.Topology
 
 namespace TopologicalRing
 
@@ -87,10 +88,11 @@ theorem isIdealOfDefinition_pi_ideal {ι : Type*} [Finite ι] (A : ι → Type*)
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A finite coproduct of fppf sheaves each presented by a weakly admissible topological ring
 is McQuillan, and the product of those rings presents it.** The product is formed over the
@@ -231,3 +233,4 @@ theorem isNoetherian_sigma {I : Type (u + 1)} [Finite I]
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

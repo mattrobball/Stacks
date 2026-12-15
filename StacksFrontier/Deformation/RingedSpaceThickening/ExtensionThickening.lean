@@ -22,9 +22,10 @@ identification `thickeningKernelIso` of `Ker(i^♯)` with `i_*𝒢`, and checks 
 * [Stacks Project, Tag 08U7](https://stacks.math.columbia.edu/tag/08U7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -269,3 +270,4 @@ def isoThickeningExtensionOf : P ≅ P.thickeningExtensionOf :=
 end AlgebraicGeometry.RingedSpaceThickening.SquareZeroAlgebraExtension
 
 end
+end Stacks

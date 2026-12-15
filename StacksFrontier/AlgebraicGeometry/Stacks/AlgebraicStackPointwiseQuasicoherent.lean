@@ -22,15 +22,17 @@ and is not itself a numbered result, so nothing here carries a `stacks` attribut
   equivalence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.FlatGroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
 /-- The inverse image of quasi-coherent modules along the 1-morphism of a flat groupoid
@@ -40,11 +42,11 @@ abbrev quasicoherentPullback (P : FlatGroupoidPresentation 𝒳) :
     FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids ⥤
       FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-        (presheafOfGroupoids (evaluationGroupoidFunctor P.G.toGroupoidInFunctors)).p
-        (isFiberedInGroupoids_presheafOfGroupoids _) :=
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor P.G.toGroupoidInFunctors)).p
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) :=
   quasicoherentPullback'.{u, u + 1, u, u, u + 1, u} B S hS
-    (presheafOfGroupoids (evaluationGroupoidFunctor P.G.toGroupoidInFunctors)).p
-    𝒳.val.val.p (isFiberedInGroupoids_presheafOfGroupoids _) 𝒳.val.isFiberedInGroupoids P.F P.hF
+    (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor P.G.toGroupoidInFunctors)).p
+    𝒳.val.val.p (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) 𝒳.val.isFiberedInGroupoids P.F P.hF
 
 /-- **The quasi-coherent modules on an algebraic stack are those on the pointwise groupoid
 fibration of a flat groupoid presentation.** -/
@@ -60,11 +62,12 @@ def quasicoherentEquivalence (P : FlatGroupoidPresentation 𝒳) :
     FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS 𝒳.val.val.p
         𝒳.val.isFiberedInGroupoids ≌
       FibredSite.quasicoherentModules.{u, u + 1, u, u} B S hS
-        (presheafOfGroupoids (evaluationGroupoidFunctor P.G.toGroupoidInFunctors)).p
-        (isFiberedInGroupoids_presheafOfGroupoids _) :=
+        (CategoryTheory.presheafOfGroupoids (evaluationGroupoidFunctor P.G.toGroupoidInFunctors)).p
+        (CategoryTheory.isFiberedInGroupoids_presheafOfGroupoids _) :=
   haveI := P.isEquivalence_quasicoherentPullback
   P.quasicoherentPullback.asEquivalence
 
 end AlgebraicGeometry.Stack.FlatGroupoidPresentation
 
 end
+end Stacks

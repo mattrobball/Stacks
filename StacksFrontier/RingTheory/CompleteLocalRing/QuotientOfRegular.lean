@@ -38,13 +38,15 @@ base ring.
 * [Stacks Project, Tag 032A](https://stacks.math.columbia.edu/tag/032A)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 namespace MvPowerSeries
+open scoped _root_.MvPowerSeries
 
 /-- **Power series over a field.** For a field `k`, the power series ring `k[[X_1, …, X_d]]` is a
 Noetherian complete local regular ring of dimension `d`. Locality is part of
@@ -129,3 +131,4 @@ theorem cohen_structure_consequences :
     fun R _ _ _ _ => isUniversallyCatenary_of_isPrecomplete_maximalIdeal R⟩
 
 end
+end Stacks

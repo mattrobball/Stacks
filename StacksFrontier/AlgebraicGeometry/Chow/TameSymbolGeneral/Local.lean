@@ -171,7 +171,7 @@ theorem dimensionLEOne_of_ringKrullDim_eq_one (hdim : ringKrullDim A = 1) :
 omit [IsDomain A] [IsNoetherianRing A] in
 /-- The maximal ideal of a local ring of Krull dimension one is nonzero. -/
 theorem maximalIdeal_ne_bot_of_ringKrullDim_eq_one (hdim : ringKrullDim A = 1) :
-    maximalIdeal A ≠ ⊥ := by
+    _root_.IsLocalRing.maximalIdeal A ≠ ⊥ := by
   intro h
   have hfield : IsField A := (isField_iff_maximalIdeal_eq).mpr h
   rw [ringKrullDim_eq_zero_of_isField hfield] at hdim

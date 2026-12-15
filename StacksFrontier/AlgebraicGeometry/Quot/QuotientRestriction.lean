@@ -35,6 +35,7 @@ morphism `π' : W' ⟶ A` with `a ≫ π = π'`, a quotient `π^*F ⟶ Q` restri
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
 attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -42,11 +43,12 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C D₀ D₁ D₂ : Type*} [Category* C] [Category* D₀] [Category* D₁] [Category* D₂]
   [Abelian D₁] [Abelian D₂]
@@ -62,8 +64,8 @@ theorem exists_iso_comp_eq_of_conjSubobject_eq {D₁' : Type*} [Category* D₁']
     [La.PreservesEpimorphisms] [Lb.PreservesEpimorphisms]
     (c₁ : P₁ ≅ P₀ ⋙ L₁) (c₁' : P₁' ≅ P₀ ⋙ L₁') (ca : P₂ ≅ P₁ ⋙ La) (cb : P₂ ≅ P₁' ⋙ Lb)
     (κ : L₁ ⋙ La ≅ L₁' ⋙ Lb)
-    (H : ca ≪≫ isoWhiskerRight c₁ La ≪≫ associator P₀ L₁ La ≪≫ isoWhiskerLeft P₀ κ =
-      cb ≪≫ isoWhiskerRight c₁' Lb ≪≫ associator P₀ L₁' Lb)
+    (H : ca ≪≫ Functor.isoWhiskerRight c₁ La ≪≫ Functor.associator P₀ L₁ La ≪≫ Functor.isoWhiskerLeft P₀ κ =
+      cb ≪≫ Functor.isoWhiskerRight c₁' Lb ≪≫ Functor.associator P₀ L₁' Lb)
     {M : C} (K : Subobject (P₁.obj M)) (K' : Subobject (P₁'.obj M))
     (hK : conjSubobject ca K = conjSubobject cb K') :
     ∃ ι : La.obj (cokernel K.arrow) ≅ Lb.obj (cokernel K'.arrow),
@@ -76,15 +78,15 @@ theorem exists_iso_comp_eq_of_conjSubobject_eq {D₁' : Type*} [Category* D₁']
     (conjQuotientProjection cb K') hK
   refine ⟨ι, ?_⟩
   have hH := congrArg (fun φ => φ.hom.app M) H
-  simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerRight_hom, whiskerRight_app,
-    associator_hom_app, isoWhiskerLeft_hom, whiskerLeft_app, Category.id_comp] at hH
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerRight_hom, Functor.whiskerRight_app,
+    Functor.associator_hom_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Category.id_comp] at hH
   simp only [conjQuotientProjection] at hι
   have hκ : κ.hom.app (P₀.obj M) = La.map (c₁.inv.app M) ≫ ca.inv.app M ≫ cb.hom.app M ≫
       Lb.map (c₁'.hom.app M) := by
     rw [← cancel_epi (ca.hom.app M ≫ La.map (c₁.hom.app M)), Category.assoc, hH]
     simp [← Functor.map_comp_assoc]
   rw [hκ, Functor.map_comp, Functor.map_comp]
-  simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, Functor.map_id,
+  simp only [Category.assoc, ← Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id,
     Category.id_comp]
   rw [← hι]
   simp
@@ -92,8 +94,9 @@ theorem exists_iso_comp_eq_of_conjSubobject_eq {D₁' : Type*} [Category* D₁']
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Restriction
 
@@ -105,14 +108,14 @@ recorded by its kernel. -/
 def quotientRestrictAlong {π : W ⟶ A} {π' : W' ⟶ A} (a : W' ⟶ W) (ha : a ≫ π = π')
     (K : Subobject ((modulePullback B S hS π).obj F)) :
     Subobject ((modulePullback B S hS π').obj F) :=
-  Functor.conjSubobject (modulePullbackTriangle B S hS ha) K
+  CategoryTheory.Functor.conjSubobject (modulePullbackTriangle B S hS ha) K
 
 /-- The quotient by a restricted quotient is the inverse image of the quotient. -/
 def quotientRestrictAlongCokernelIso {π : W ⟶ A} {π' : W' ⟶ A} (a : W' ⟶ W) (ha : a ≫ π = π')
     (K : Subobject ((modulePullback B S hS π).obj F)) :
     cokernel (quotientRestrictAlong F a ha K).arrow ≅
       (modulePullback B S hS a).obj (cokernel K.arrow) :=
-  Functor.conjSubobjectCokernelIso (modulePullbackTriangle B S hS ha) K
+  CategoryTheory.Functor.conjSubobjectCokernelIso (modulePullbackTriangle B S hS ha) K
 
 /-- The restriction depends on the morphism only, not on the proof that it lies over `A`. -/
 theorem quotientRestrictAlong_congr {π : W ⟶ A} {π' : W' ⟶ A} {a b : W' ⟶ W} (hab : a = b)
@@ -128,7 +131,7 @@ theorem quotientRestrictAlong_comp (hc : ModulePushforwardCoherence B S hS) {π 
     (K : Subobject ((modulePullback B S hS π).obj F)) :
     quotientRestrictAlong F (a ≫ b) hab K =
       quotientRestrictAlong F a ha (quotientRestrictAlong F b hb K) :=
-  Functor.conjSubobject_comp (modulePullbackTriangle B S hS hb)
+  CategoryTheory.Functor.conjSubobject_comp (modulePullbackTriangle B S hS hb)
     (modulePullbackTriangle B S hS ha) (modulePullbackTriangle B S hS hab)
     (modulePullbackTriangle B S hS (rfl : a ≫ b = a ≫ b))
     (hc.modulePullbackTriangle_comp' rfl hb ha hab) K
@@ -148,16 +151,16 @@ theorem quotientRestrictAlong_injective_of_reflects {π : W ⟶ A} {π' : W' ⟶
     have hz : K₁.arrow ≫ cokernel.π K₂.arrow = 0 := by
       refine hrefl _ ?_
       set x := (modulePullback B S hS a).map K₁.arrow ≫ e.inv.app F
-      have h₁ : x ≫ Functor.conjQuotientProjection e K₁ = 0 := by
-        simp only [x, Functor.conjQuotientProjection, Category.assoc, Iso.inv_hom_id_app_assoc]
+      have h₁ : x ≫ CategoryTheory.Functor.conjQuotientProjection e K₁ = 0 := by
+        simp only [x, CategoryTheory.Functor.conjQuotientProjection, Category.assoc, Iso.inv_hom_id_app_assoc]
         rw [← Functor.map_comp, cokernel.condition, Functor.map_zero]
-      have h₂ : x ≫ Functor.conjQuotientProjection e K₂ = 0 := by
-        have h' : kernelSubobject (Functor.conjQuotientProjection e K₁) =
-            kernelSubobject (Functor.conjQuotientProjection e K₂) := h
+      have h₂ : x ≫ CategoryTheory.Functor.conjQuotientProjection e K₂ = 0 := by
+        have h' : kernelSubobject (CategoryTheory.Functor.conjQuotientProjection e K₁) =
+            kernelSubobject (CategoryTheory.Functor.conjQuotientProjection e K₂) := h
         exact (kernelSubobject_factors_iff _ _).1 (h' ▸ (kernelSubobject_factors_iff _ _).2 h₁)
-      simpa [x, Functor.conjQuotientProjection, Category.assoc] using h₂
+      simpa [x, CategoryTheory.Functor.conjQuotientProjection, Category.assoc] using h₂
     calc K₁ ≤ kernelSubobject (cokernel.π K₂.arrow) := le_kernelSubobject _ _ hz
-      _ = K₂ := kernelSubobject_cokernel_π K₂
+      _ = K₂ := CategoryTheory.Limits.kernelSubobject_cokernel_π K₂
   intro K₁ K₂ h
   exact le_antisymm (key K₁ K₂ h) (key K₂ K₁ h.symm)
 
@@ -246,7 +249,7 @@ epimorphisms from the inverse images of one quasi-coherent module `M` which inte
 pairwise isomorphisms with the canonical comparisons, satisfies the cocycle condition: it is
 inherited from that of the canonical descent datum of `M`. -/
 theorem transitionOn_cocycle_of_epi (M : Modules.{u, u} B S hS W.obj W.property)
-    (_hM : M.IsQuasicoherentOnSite) (G : ∀ i, Modules.{u, u} B S hS (Yi i).obj (Yi i).property)
+    (_hM : (SheafOfModules.IsQuasicoherentOnSite M)) (G : ∀ i, Modules.{u, u} B S hS (Yi i).obj (Yi i).property)
     (χ : ∀ i i', (modulePullback B S hS (pairFst B S hS Yi fi i i')).obj (G i) ≅
       (modulePullback B S hS (pairSnd B S hS Yi fi i i')).obj (G i'))
     (q : ∀ i, (modulePullback B S hS (fi i)).obj M ⟶ G i) [∀ i, Epi (q i)]
@@ -257,21 +260,21 @@ theorem transitionOn_cocycle_of_epi (M : Modules.{u, u} B S hS W.obj W.property)
         (modulePullback B S hS (pairSnd B S hS Yi fi i i')).map (q i'))
     (i i' k : I) (T : AlgebraicSpaces B S hS)
     (vi : T ⟶ Yi i) (vj : T ⟶ Yi i') (vk : T ⟶ Yi k)
-    (vij : T ⟶ pair B S hS Yi fi i i') (vjk : T ⟶ pair B S hS Yi fi i' k)
-    (vik : T ⟶ pair B S hS Yi fi i k)
+    (vij : T ⟶ QuasiCoherentDescent.pair B S hS Yi fi i i') (vjk : T ⟶ QuasiCoherentDescent.pair B S hS Yi fi i' k)
+    (vik : T ⟶ QuasiCoherentDescent.pair B S hS Yi fi i k)
     (hij₀ : vij ≫ pairFst B S hS Yi fi i i' = vi) (hij₁ : vij ≫ pairSnd B S hS Yi fi i i' = vj)
     (hjk₀ : vjk ≫ pairFst B S hS Yi fi i' k = vj) (hjk₁ : vjk ≫ pairSnd B S hS Yi fi i' k = vk)
     (hik₀ : vik ≫ pairFst B S hS Yi fi i k = vi) (hik₁ : vik ≫ pairSnd B S hS Yi fi i k = vk) :
     transitionOn B S hS Yi fi G χ i i' vij vi vj hij₀ hij₁ ≪≫
         transitionOn B S hS Yi fi G χ i' k vjk vj vk hjk₀ hjk₁ =
       transitionOn B S hS Yi fi G χ i k vik vi vk hik₀ hik₁ := by
-  have n := fun (s t : I) (v : T ⟶ pair B S hS Yi fi s t) (vs : T ⟶ Yi s) (vt : T ⟶ Yi t)
+  have n := fun (s t : I) (v : T ⟶ QuasiCoherentDescent.pair B S hS Yi fi s t) (vs : T ⟶ Yi s) (vt : T ⟶ Yi t)
       (hs : v ≫ pairFst B S hS Yi fi s t = vs) (ht : v ≫ pairSnd B S hS Yi fi s t = vt) =>
     transitionOn_naturality_of_pairwise B S hS Yi fi
       (fun i => (modulePullback B S hS (fi i)).obj M) G
       (fun s t => canonicalComparison (pairFst B S hS Yi fi s t) (pairSnd B S hS Yi fi s t)
         (fi s) (fi t) (pair_condition B S hS Yi fi s t) M) χ q hnat s t v vs vt hs ht
-  have e := fun (s t : I) (v : T ⟶ pair B S hS Yi fi s t) (vs : T ⟶ Yi s) (vt : T ⟶ Yi t)
+  have e := fun (s t : I) (v : T ⟶ QuasiCoherentDescent.pair B S hS Yi fi s t) (vs : T ⟶ Yi s) (vt : T ⟶ Yi t)
       (hs : v ≫ pairFst B S hS Yi fi s t = vs) (ht : v ≫ pairSnd B S hS Yi fi s t = vt) =>
     transitionOn_canonicalComparison B S hS Yi fi M s t v vs vt hs ht
   have cocM := (congrArg₂ (· ≪≫ ·) (e i i' vij vi vj hij₀ hij₁) (e i' k vjk vj vk hjk₀ hjk₁)).trans
@@ -293,9 +296,9 @@ theorem transitionOn_cocycle_of_epi (M : Modules.{u, u} B S hS W.obj W.property)
 /-- The descent datum of Stacks 04W3 carried by a family of quotients of the inverse images of
 one quasi-coherent module, with pairwise isomorphisms intertwined with the canonical
 comparisons. -/
-def descentDatumOfEpi (M : Modules.{u, u} B S hS W.obj W.property) (hM : M.IsQuasicoherentOnSite)
+def descentDatumOfEpi (M : Modules.{u, u} B S hS W.obj W.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (G : ∀ i, Modules.{u, u} B S hS (Yi i).obj (Yi i).property) (hG : ∀ i,
-        (G i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (G i)))
     (χ : ∀ i i', (modulePullback B S hS (pairFst B S hS Yi fi i i')).obj (G i) ≅
       (modulePullback B S hS (pairSnd B S hS Yi fi i i')).obj (G i'))
     (q : ∀ i, (modulePullback B S hS (fi i)).obj M ⟶ G i) [∀ i, Epi (q i)]
@@ -317,9 +320,9 @@ datum of Stacks 04W3 relative to an étale covering `(fi i : Yi i ⟶ W)`, and l
 `D`.  Then `D` is the canonical descent datum of a quasi-coherent `Q`, and the `q i` are the
 inverse images of one epimorphism `M ⟶ Q`. -/
 theorem exists_epi_of_descentDatum
-    (M : Modules.{u, u} B S hS W.obj W.property) (hM : M.IsQuasicoherentOnSite)
+    (M : Modules.{u, u} B S hS W.obj W.property) (hM : (SheafOfModules.IsQuasicoherentOnSite M))
     (G : ∀ i, Modules.{u, u} B S hS (Yi i).obj (Yi i).property) (hG : ∀ i,
-        (G i).IsQuasicoherentOnSite)
+        (SheafOfModules.IsQuasicoherentOnSite (G i)))
     (χ : ∀ i i', (modulePullback B S hS (pairFst B S hS Yi fi i i')).obj (G i) ≅
       (modulePullback B S hS (pairSnd B S hS Yi fi i i')).obj (G i'))
     (q : ∀ i, (modulePullback B S hS (fi i)).obj M ⟶ G i) [∀ i, Epi (q i)]
@@ -330,7 +333,7 @@ theorem exists_epi_of_descentDatum
         (modulePullback B S hS (pairSnd B S hS Yi fi i i')).map (q i'))
     (hje : ∀ i, IsEtale B S hS (fi i).hom)
     (hcov : IsEtaleCovering B S hS (fun i => (Yi i).obj) (fun i => (fi i).hom)) :
-    ∃ (Q : Modules.{u, u} B S hS W.obj W.property) (_ : Q.IsQuasicoherentOnSite) (φ : M ⟶ Q)
+    ∃ (Q : Modules.{u, u} B S hS W.obj W.property) (_ : (SheafOfModules.IsQuasicoherentOnSite Q)) (φ : M ⟶ Q)
       (θ : ∀ i, G i ≅ (modulePullback B S hS (fi i)).obj Q),
       Epi φ ∧ ∀ i, q i ≫ (θ i).hom = (modulePullback B S hS (fi i)).map φ := by
   obtain ⟨Q, hQ, ⟨θ⟩⟩ := isEffective_of_isEtaleCovering B S hS Yi fi hje hcov
@@ -385,7 +388,7 @@ theorem exists_quotientTransition (hc : ModulePushforwardCoherence B S hS)
           (fi i') (pair_condition B S hS Yi fi i i') ((modulePullback B S hS πW).obj F)).hom ≫
           (modulePullback B S hS (pairSnd B S hS Yi fi i i')).map
             (descentProjection F (fi i') (hj i') (K' i')) := by
-  obtain ⟨ι, hι⟩ := Functor.exists_iso_comp_eq_of_conjSubobject_eq
+  obtain ⟨ι, hι⟩ := CategoryTheory.Functor.exists_iso_comp_eq_of_conjSubobject_eq
     (modulePullbackTriangle B S hS (hj i)) (modulePullbackTriangle B S hS (hj i'))
     (modulePullbackTriangle B S hS (rfl : pairFst B S hS Yi fi i i' ≫ πY i = _))
     (modulePullbackTriangle B S hS (pairSnd_comp_eq Yi fi hj i i'))
@@ -403,31 +406,32 @@ an étale covering lying over `A` through `πW` and the `πY i`, and let `F` be 
 pairwise fibre products agree is the family of restrictions of one quasi-coherent quotient of
 `πW^*F`. -/
 theorem exists_quotientRestrictAlong_eq_of_isEtaleCovering (hc : ModulePushforwardCoherence B S hS)
-    (F : Modules.{u, u} B S hS A.obj A.property) (hF : F.IsQuasicoherentOnSite) {πW : W ⟶ A}
+    (F : Modules.{u, u} B S hS A.obj A.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F)) {πW : W ⟶ A}
     {πY : ∀ i, Yi i ⟶ A} (hj : ∀ i, fi i ≫ πW = πY i) (hje : ∀ i, IsEtale B S hS (fi i).hom)
     (hcov : IsEtaleCovering B S hS (fun i => (Yi i).obj) (fun i => (fi i).hom))
     (K' : ∀ i, Subobject ((modulePullback B S hS (πY i)).obj F))
-    (hK' : ∀ i, (cokernel (K' i).arrow).IsQuasicoherentOnSite)
+    (hK' : ∀ i, (SheafOfModules.IsQuasicoherentOnSite (cokernel (K' i).arrow)))
     (hcomp : ∀ i i', quotientRestrictAlong F (pairFst B S hS Yi fi i i') rfl (K' i) =
       quotientRestrictAlong F (pairSnd B S hS Yi fi i i') (pairSnd_comp_eq Yi fi hj i i') (K' i')) :
     ∃ K : Subobject ((modulePullback B S hS πW).obj F),
       (∀ i, quotientRestrictAlong F (fi i) (hj i) K = K' i) ∧
-        (cokernel K.arrow).IsQuasicoherentOnSite := by
+        (SheafOfModules.IsQuasicoherentOnSite (cokernel K.arrow)) := by
   choose ι hι using exists_quotientTransition Yi fi hc F hj K' hcomp
   obtain ⟨Q, hQ, φ, θ, hφ, hθ⟩ := exists_epi_of_descentDatum Yi fi _
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS πW F hF)
     (fun i => cokernel (K' i).arrow) hK' ι
     (fun i => descentProjection F (fi i) (hj i) (K' i)) hι hje hcov
   refine ⟨kernelSubobject φ, fun i => ?_, ?_⟩
-  · refine (Functor.conjSubobject_kernelSubobject_eq (modulePullbackTriangle B S hS (hj i))
-      φ (cokernel.π (K' i).arrow) (θ i).symm ?_).trans (kernelSubobject_cokernel_π (K' i))
+  · refine (CategoryTheory.Functor.conjSubobject_kernelSubobject_eq (modulePullbackTriangle B S hS (hj i))
+      φ (cokernel.π (K' i).arrow) (θ i).symm ?_).trans (CategoryTheory.Limits.kernelSubobject_cokernel_π (K' i))
     rw [← hθ i, Iso.symm_hom, Category.assoc, Iso.hom_inv_id, Category.comp_id,
       descentProjection, Iso.hom_inv_id_app_assoc]
   · exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-      (Abelian.cokernelKernelSubobjectIso φ).symm hQ
+      (CategoryTheory.Abelian.cokernelKernelSubobjectIso φ).symm hQ
 
 end Glue
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

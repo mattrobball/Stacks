@@ -184,16 +184,16 @@ it is `Stacks.NonvanishingAffineIntersection.isAffineOpen_inf_nonvanishingOpen` 
 `@[stacks 0F20]` tag is not placed on this statement; it sits on
 `Stacks.Tag0F20.exists_affine_nonvanishingOpen_containing_finite_sections` of
 `../QuasiAffineGlobalGeneration/Basic.lean`. -/
-theorem exists_sections_finite_subset_nonvanishingOpen_of_spec {A : CommRingCat.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.exists_sections_finite_subset_nonvanishingOpen_of_spec {A : CommRingCat.{u}}
     (L : (Spec A).Modules)
     [Stacks.SheafOfModules.IsInvertible (Spec A).presheaf
-      (structureSheafRing (Spec
+      (Stacks.structureSheafRing (Spec
         A).toRingedSpace).property L]
     {E : Set (Spec A)} (hE : E.Finite) (W : (Spec A).Opens) (hEW : E ⊆ W) :
     ∃ s : L.sections,
       E ⊆ Stacks.SheafOfModules.nonvanishingOpen (X := (Spec A).toRingedSpace) L s ∧
       Stacks.SheafOfModules.nonvanishingOpen (X := (Spec A).toRingedSpace) L s ≤ W :=
-  exists_sections_finite_subset_nonvanishingOpen (Spec A) L
+  Stacks.AlgebraicGeometry.Scheme.Modules.exists_sections_finite_subset_nonvanishingOpen (Spec A) L
     (fun y => Stacks.SheafOfModules.exists_mem_nonvanishingLocus_of_spec L y) hE W hEW
 
 end AlgebraicGeometry.Scheme.Modules

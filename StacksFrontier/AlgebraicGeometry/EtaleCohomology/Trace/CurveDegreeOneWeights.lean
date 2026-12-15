@@ -28,27 +28,27 @@ pure block by `w + 1`, the filtration by the grade gives the bound for `Res_{E/�
 
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry AlgebraicGeometry.SmallEtale Matrix
+open CategoryTheory AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (U : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B U.obj U.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B U.obj U.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
+  [AlgebraicGeometry.IsNoetherian U.obj] [Fact ℓ.Prime] [ConnectedSpace U.obj]
   {k : Type u} [Field k] [Fintype k] (f : U.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] [SmoothOfRelativeDimension 1 f]
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p n : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ n)
 
 /-- **Weil II 3.2.3 in degree one for `ι`-realizable pointwise mixed `ρ`** (Kedlaya, Theorem
@@ -59,21 +59,21 @@ the restrictions of scalars of representations which are pure of integer weights
 embedding of their coefficient field: the characteristic roots of `π_U^*` on
 `H¹_c(U_k̄, ℱ_ρ ⊗ ℚ_ℓ)` have weights `≤ w + 1`. -/
 public theorem isCharpolyNormMixedOfWeightLE_one_of_isIotaRealizable (hℓp : ℓ ≠ p)
-    (x : GeometricPoint U.obj) (φ : EtaleFundamentalGroup U.obj x)
-    (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p n hcard (x.map f))⁻¹)
-    (htf : ∀ (ι₁ : ℚ_[ℓ] →+* ℂ) (m : ℕ) (τ : EtaleFundamentalGroup U.obj x →* GL (Fin m) ℚ_[ℓ]),
+    (x : AlgebraicGeometry.GeometricPoint U.obj) (φ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x)
+    (hφ : AlgebraicGeometry.etaleFundamentalGroupMap f x φ = (AlgebraicGeometry.finiteFieldFrobenius p n hcard (x.map f))⁻¹)
+    (htf : ∀ (ι₁ : ℚ_[ℓ] →+* ℂ) (m : ℕ) (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) ℚ_[ℓ]),
       Continuous τ → SatisfiesFrobeniusTraceFormula ((p ^ n : ℕ) : ℝ) ι₁
-        (etaleFundamentalGroupMap f x).toMonoidHom.ker φ
+        (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker φ
         (fun y : closedPoints U.obj => geometricFrobeniusFamily f x y)
         (fun y => residueDegree f y.val) τ)
-    (hFD : ∀ {N : ℕ} (τ : EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ),
+    (hFD : ∀ {N : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ),
       FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j
         kbar (LAdicSheaf.representationSheaf B U x τ hτ) 1))
-    (hfin : ∀ {N : ℕ} (τ : EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ)
+    (hfin : ∀ {N : ℕ} (τ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin N) ℚ_[ℓ]) (hτ : Continuous τ)
       (m : ℕ), Finite ((geometricCompactSupportPadicCohomology B U ℓ f j kbar 1).obj
         (LAdicSheaf.padicLevel B U ℓ (LAdicSheaf.representationSheaf B U x τ hτ) m)))
     (hLaumon : ∀ (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
-      (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
+      (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ} (σ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin m) E)
       (hσ : Continuous (restrictScalarsRep b σ)) (ι : ℚ_[ℓ] →+* ℂ) (w : ℤ)
       [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j
         kbar (LAdicSheaf.representationSheaf B U x (restrictScalarsRep b σ) hσ) 1)],
@@ -84,7 +84,7 @@ public theorem isCharpolyNormMixedOfWeightLE_one_of_isIotaRealizable (hℓp : �
       IsCharpolyNormMixedOfWeightLE (p ^ n) ι (w + 1)
         (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B U ℓ f j kbar p n hcard
           (LAdicSheaf.representationSheaf B U x (restrictScalarsRep b σ) hσ) 1).hom)
-    {r : ℕ} (ρ : EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    {r : ℕ} (ρ : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
     (ι : ℚ_[ℓ] →+* ℂ) (w : ℤ) (hmix : IsPointwiseMixedOfWeightLE f x (p ^ n) ι w ρ)
     (hreal : IsIotaRealizable f x ι ρ)
     [FiniteDimensional ℚ_[ℓ] (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B U ℓ f j
@@ -96,20 +96,20 @@ public theorem isCharpolyNormMixedOfWeightLE_one_of_isIotaRealizable (hℓp : �
   obtain ⟨r', ρ', hρ', hre⟩ := hreal
   -- the geometric inputs of the purity theorem
   have : Smooth f := SmoothOfRelativeDimension.smooth 1 f
-  have : IsIntegral U.obj := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
-  have : IsCurve k f := (isCurve_iff k f).2
+  have : AlgebraicGeometry.IsIntegral U.obj := Stacks.Chow.isIntegral_of_connectedSpace_of_smooth f
+  have : AlgebraicGeometry.IsCurve k f := (AlgebraicGeometry.isCurve_iff k f).2
     ⟨{ toIsIntegral := ‹_›
        toIsSeparated := inferInstance
        toLocallyOfFiniteType := inferInstance
        toQuasiCompact := inferInstance },
-      topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f⟩
-  have hD1 := forall_eq_zero_of_isCurve (K := ℂ_[ℓ]) p n hcard f x ℓ hℓp φ hφ
-  have hcomm := commutator_mem_ker_etaleFundamentalGroupMap_of_finite k f x
+      AlgebraicGeometry.topologicalKrullDim_eq_of_smoothOfRelativeDimension_over_field 1 f⟩
+  have hD1 := AlgebraicGeometry.forall_eq_zero_of_isCurve (K := ℂ_[ℓ]) p n hcard f x ℓ hℓp φ hφ
+  have hcomm := AlgebraicGeometry.commutator_mem_ker_etaleFundamentalGroupMap_of_finite k f x
   have hFr : ∀ y : closedPoints U.obj,
       (φ ^ residueDegree f y.val)⁻¹ * geometricFrobeniusFamily f x y ∈
-        (etaleFundamentalGroupMap f x).toMonoidHom.ker := fun y => by
+        (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker := fun y => by
     have := finite_residueField f y.val y.property
-    exact inv_pow_mul_geometricFrobeniusFamily_mem_ker p n hcard f x y φ hφ
+    exact AlgebraicGeometry.inv_pow_mul_geometricFrobeniusFamily_mem_ker p n hcard f x y φ hφ
   have hdeg : ∀ y : closedPoints U.obj, 0 < residueDegree f y.val := fun y =>
     residueDegree_pos f y.val y.property
   have hfinpts : ∀ m : ℕ, 0 < m → {y : closedPoints U.obj | residueDegree f y.val ∣ m}.Finite :=
@@ -129,11 +129,11 @@ public theorem isCharpolyNormMixedOfWeightLE_one_of_isIotaRealizable (hℓp : �
   have hq : (1 : ℝ) < ((p ^ n : ℕ) : ℝ) := by exact_mod_cast hqN
   -- a block form of `ρ ⊗ E`
   obtain ⟨E, hE, P, δ, hup, hirr⟩ := exists_finiteDimensional_isGradedUpper_absolutelyIrreducible
-    (k := ℚ_[ℓ]) (K := ℂ_[ℓ]) (fun g : EtaleFundamentalGroup U.obj x => (ρ g).val)
-  obtain ⟨ρE, hρEv⟩ : ∃ ρE : EtaleFundamentalGroup U.obj x →* GL (Fin r) E,
+    (k := ℚ_[ℓ]) (K := ℂ_[ℓ]) (fun g : AlgebraicGeometry.EtaleFundamentalGroup U.obj x => (ρ g).val)
+  obtain ⟨ρE, hρEv⟩ : ∃ ρE : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) E,
       ∀ g, (ρE g).val = (ρ g).val.map (algebraMap ℚ_[ℓ] E) :=
     ⟨(Units.map (RingHom.mapMatrix (algebraMap ℚ_[ℓ] E)).toMonoidHom).comp ρ, fun g => rfl⟩
-  obtain ⟨Y, hYv⟩ : ∃ Y : EtaleFundamentalGroup U.obj x →* GL (Fin r) E,
+  obtain ⟨Y, hYv⟩ : ∃ Y : AlgebraicGeometry.EtaleFundamentalGroup U.obj x →* GL (Fin r) E,
       ∀ g, (Y g).val = P⁻¹.val * (ρ g).val.map (algebraMap ℚ_[ℓ] E) * P.val :=
     ⟨(MulAut.conj P⁻¹).toMonoidHom.comp ρE, fun g => by
       simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv,
@@ -168,7 +168,7 @@ public theorem isCharpolyNormMixedOfWeightLE_one_of_isIotaRealizable (hℓp : �
       Pc fun y => ((Y (geometricFrobeniusFamily f x y)).val.toSquareBlock δ t).charpoly := by
     intro t ι' hι'
     obtain ⟨β, hβ, hpure⟩ := exists_norm_eq_pow_toSquareBlock_of_isIotaRealizable ι
-      (etaleFundamentalGroupMap f x).toMonoidHom.ker φ hcomm hD1
+      (AlgebraicGeometry.etaleFundamentalGroupMap f x).toMonoidHom.ker φ hcomm hD1
       (fun y : closedPoints U.obj => geometricFrobeniusFamily f x y)
       (fun y => residueDegree f y.val) hFr hdeg hfinpts hq htf ρ hρ ρ' hρ' hre E P δ hup hirr ι'
       hι' t

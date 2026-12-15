@@ -34,7 +34,7 @@ of the composition isomorphisms of Stacks 0097 and the counit of `τ_X^* ⊣ τ_
 
 open CategoryTheory TopologicalSpace
 open _root_.AlgebraicGeometry
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

@@ -73,13 +73,15 @@ supremum.
 * [Stacks Project, Tag 0DS0](https://stacks.math.columbia.edu/tag/0DS0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- **The local dimension of a scheme along the image of an immersion is bounded by the source.**
 Let `φ : V ⟶ W₀` be an immersion from an algebraic space to the algebraic space represented by a
@@ -93,7 +95,7 @@ point over `v` (Stacks 04N5). Every point of `A` lifts to `R` (Stacks 03H4), so 
 through the topological embedding `j`, and the local Krull dimension does not rise along an
 inducing map. -/
 theorem topologicalKrullDimAt_le_dimensionAtPoint_of_isImmersion
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hV : IsAlgebraicSpace B S hS V)
     {W₀ : BigFppfOver B S hS} (φ : V ⟶ yoneda.obj W₀) (hφ : IsImmersion B S hS φ)
     (A : Set ((BigFppfOver.toScheme B S hS).obj W₀))
@@ -147,10 +149,11 @@ theorem topologicalKrullDimAt_le_dimensionAtPoint_of_isImmersion
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0DS0, the attainment of `dim_u(U)` on an irreducible component of the chart.** Let
 `f : U ⟶ 𝒳` be a smooth 1-morphism from the algebraic stack of a scheme `U` of the site to a
@@ -237,9 +240,9 @@ theorem exists_dimensionAtPoint_le_of_isClosedImmersion_of_image_subset
       (algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) hW) :=
     AlgebraicStacks.isLocallyNoetherian_of_isLocallyOfFiniteType B S hS a hfta h𝒳
   have hQ := isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS i a
-  have hQc : Bicategory.IsTwoFibreProduct
+  have hQc : CategoryTheory.Bicategory.IsTwoFibreProduct
       (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       i.hom a.hom
   have hsmfst : AlgebraicStacks.IsSmooth B S hS
       (twoFibreProductSquareAlgebraicStacks B S hS i a).fst :=
@@ -252,7 +255,7 @@ theorem exists_dimensionAtPoint_le_of_isClosedImmersion_of_image_subset
   obtain ⟨V, hV, ⟨eV⟩⟩ := isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1}
     B S hS 𝒵.val 𝒳.val (algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) hW).val i.hom a.hom
     (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying.swap
-    (Bicategory.isTwoFibreProduct_swap hQc) hi.1
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) hi.1
     (isRepresentableByAlgebraicSpace_fibredCategory B S hS (yoneda.obj U) hW)
   let φ := representingMap B S hS (twoFibreProductSquareAlgebraicStacks B S hS i a).pt.val
     (algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) hW).val V (yoneda.obj U) eV
@@ -269,7 +272,7 @@ theorem exists_dimensionAtPoint_le_of_isClosedImmersion_of_image_subset
           Space.isImmersion_of_isClosedImmersion B S hS (hi.2 U' y hy F hF he)))
       (algebraicSpaceStack.{u, w} B S hS (yoneda.obj U) hW).val a.hom
       (twoFibreProductSquareAlgebraicStacks B S hS i a).underlying.swap
-      (Bicategory.isTwoFibreProduct_swap hQc) V (yoneda.obj U) hV hW eV
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap hQc) V (yoneda.obj U) hV hW eV
       (StacksRepresentableCFG.EquivalenceOver.refl _)
   -- a point of `V` whose image in the 2-fibre product lies over `q` maps to `q` along `φ`
   have hφpt : ∀ (v' : Space.points B S hS V) (q' : Space.points B S hS (yoneda.obj U)),
@@ -452,3 +455,4 @@ theorem exists_dimensionAtPoint_mem_componentDimensionsAt (𝒳 : AlgebraicStack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

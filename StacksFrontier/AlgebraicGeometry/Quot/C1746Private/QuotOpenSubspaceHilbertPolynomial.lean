@@ -38,19 +38,21 @@ proof of Stacks 0DPD, in its sharp form.
 * [Stacks Project, Tag 0DPD](https://stacks.math.columbia.edu/tag/0DPD)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isInvertible_invertibleTensorPower
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.QuotOpenSubspaceSituation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   (D : QuotOpenSubspaceSituation B S hS)
 
 /-- **The twisted Euler characteristics of a direct image quotient along the open immersion of
@@ -78,12 +80,12 @@ theorem twistedEuler_extendQuotient (M : Modules.{u, u} B S hS D.Y.obj D.Y.prope
   let L := D.extendQuotient T K
   have hL := D.extendQuotient_mem T hK
   let QY := D.targetSituation.quotientModule T L
-  have hQYqc : QY.IsQuasicoherentOnSite := hL.1.1.1
+  have hQYqc : (SheafOfModules.IsQuasicoherentOnSite QY) := hL.1.1.1
   have hQYft : SheafOfModules.IsFiniteTypeOnSite QY :=
     @SheafOfModules.isFiniteTypeOnSite_of_isFinitePresentationOnSite _ _ _ _ _ hL.1.2
   -- the fibre `N` of the direct image quotient on `Y_t`
   let N := (modulePullback B S hS (D.targetSituation.relativeMap h)).obj QY
-  have hNqc : N.IsQuasicoherentOnSite :=
+  have hNqc : (SheafOfModules.IsQuasicoherentOnSite N) :=
     isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS _ QY hQYqc
   have hNft : SheafOfModules.IsFiniteTypeOnSite N :=
     isFiniteTypeOnSite_modulePullback B S hS _ QY hQYft
@@ -99,7 +101,7 @@ theorem twistedEuler_extendQuotient (M : Modules.{u, u} B S hS D.Y.obj D.Y.prope
     (invertibleTensorPower B S hS D.Y.obj D.Y.property M n)
   have hinv := isInvertible_modulePullback B S hS (baseChangeProjection D.structureY Tt)
     (invertibleTensorPower B S hS D.Y.obj D.Y.property M n)
-  have hLtqc : Lt.IsQuasicoherentOnSite :=
+  have hLtqc : (SheafOfModules.IsQuasicoherentOnSite Lt) :=
     isQuasicoherentOnSite_modulePullback_of_isInvertible _ _
       (isInvertible_invertibleTensorPower B S hS D.Y.obj D.Y.property M n)
   have hk : jt ≫ baseChangeProjection D.structureY Tt =
@@ -125,7 +127,7 @@ theorem twistedEuler_extendQuotient (M : Modules.{u, u} B S hS D.Y.obj D.Y.prope
     congrArg (fun k => k.hom) (D.baseChangeOfMap_comp_inclusion Tt)
   have key := eulerCharacteristicAlong_tensor_modulePullback_of_isOpenImmersion B S hS jt hjt
     (D.targetSituation.projection Tt).hom (AX.testScheme.residueField t)
-    (Scheme.ΓSpecIso (.of (AX.testScheme.residueField t))).inv.hom N hNqc hNft hsupp Lt hLtqc
+    (AlgebraicGeometry.Scheme.ΓSpecIso (.of (AX.testScheme.residueField t))).inv.hom N hNqc hNft hsupp Lt hLtqc
     _ hφ
   exact key.trans <| eulerCharacteristicAlong_congr _ _ _ _ _ _ _
     ((((Stacks.SheafOfModules.Tensor.sheafTensor _).mapIso e1).app _) ≪≫
@@ -152,3 +154,4 @@ theorem hasHilbertPolynomial_extendQuotient_iff
 end AlgebraicGeometry.Space.QuotOpenSubspaceSituation
 
 end
+end Stacks

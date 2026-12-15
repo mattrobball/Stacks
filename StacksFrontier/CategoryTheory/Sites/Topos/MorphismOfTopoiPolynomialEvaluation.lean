@@ -57,7 +57,7 @@ universe w w' v u v' u'
 
 namespace Stacks.Sheaves
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
+open _root_.CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CommRingObj Obj
 
 attribute [local instance] Stacks.sheafCommRingObj
@@ -89,11 +89,11 @@ This is the content localized in step (3) of the proof of
 [Stacks 04I6](https://stacks.math.columbia.edu/tag/04I6). -/
 theorem inverseImage_map_evalPowRingHom (κ : Type) [Finite κ] {Γ : Type*} [CommRing Γ]
     (c : Γ →+* (𝟙_ (Sheaf K (Type w')) ⟶ underlyingRingSheaf K O)) (P : MvPolynomial κ Γ) :
-    f.inverseImage.map (CommRingObj.evalPowRingHom (underlyingRingSheaf K O) c κ P) =
+    f.inverseImage.map (CategoryTheory.CommRingObj.evalPowRingHom (underlyingRingSheaf K O) c κ P) =
       piComparison f.inverseImage (fun _ : κ => underlyingRingSheaf K O) ≫
-        CommRingObj.evalPowRingHom (f.inverseImage.obj (underlyingRingSheaf K O))
-          ((f.inverseImage.mapGlobalRingHom (underlyingRingSheaf K O)).comp c) κ P :=
-  CommRingObj.map_evalPowRingHom f.inverseImage (underlyingRingSheaf K O) c κ P
+        CategoryTheory.CommRingObj.evalPowRingHom (f.inverseImage.obj (underlyingRingSheaf K O))
+          (((CategoryTheory.Functor.mapGlobalRingHom f.inverseImage (underlyingRingSheaf K O))).comp c) κ P :=
+  CategoryTheory.CommRingObj.map_evalPowRingHom f.inverseImage (underlyingRingSheaf K O) c κ P
 
 omit [J.HasSheafCompose (forget CommRingCat.{w})] in
 /-- **The inverse image of a morphism of topoi carries the row of a system of polynomial
@@ -105,22 +105,22 @@ arrow of the same family with coefficients read into `f⁻¹𝒪`. -/
 theorem inverseImage_map_evalSystemHom (κ : Type) [Finite κ] {ν : Type} [Finite ν] {Γ : Type*}
     [CommRing Γ] (c : Γ →+* (𝟙_ (Sheaf K (Type w')) ⟶ underlyingRingSheaf K O))
     (P : ν → MvPolynomial κ Γ) :
-    f.inverseImage.map (CommRingObj.evalSystemHom (underlyingRingSheaf K O) c κ P) ≫
+    f.inverseImage.map (CategoryTheory.CommRingObj.evalSystemHom (underlyingRingSheaf K O) c κ P) ≫
         piComparison f.inverseImage (fun _ : ν => underlyingRingSheaf K O) =
       piComparison f.inverseImage (fun _ : κ => underlyingRingSheaf K O) ≫
-        CommRingObj.evalSystemHom (f.inverseImage.obj (underlyingRingSheaf K O))
-          ((f.inverseImage.mapGlobalRingHom (underlyingRingSheaf K O)).comp c) κ P :=
-  CommRingObj.map_evalSystemHom f.inverseImage (underlyingRingSheaf K O) c κ P
+        CategoryTheory.CommRingObj.evalSystemHom (f.inverseImage.obj (underlyingRingSheaf K O))
+          (((CategoryTheory.Functor.mapGlobalRingHom f.inverseImage (underlyingRingSheaf K O))).comp c) κ P :=
+  CategoryTheory.CommRingObj.map_evalSystemHom f.inverseImage (underlyingRingSheaf K O) c κ P
 
 omit [J.HasSheafCompose (forget CommRingCat.{w})] in
 /-- **The inverse image of a morphism of topoi carries the zero row to the zero row.** The second
 leg of the equalizer presentation, the companion of
 `Stacks.Sheaves.inverseImage_map_evalSystemHom`. -/
 theorem inverseImage_map_zeroSystemHom (κ : Type) [Finite κ] (ν : Type) [Finite ν] :
-    f.inverseImage.map (CommRingObj.zeroSystemHom (underlyingRingSheaf K O) κ ν) ≫
+    f.inverseImage.map (CategoryTheory.CommRingObj.zeroSystemHom (underlyingRingSheaf K O) κ ν) ≫
         piComparison f.inverseImage (fun _ : ν => underlyingRingSheaf K O) =
       piComparison f.inverseImage (fun _ : κ => underlyingRingSheaf K O) ≫
-        CommRingObj.zeroSystemHom (f.inverseImage.obj (underlyingRingSheaf K O)) κ ν :=
-  CommRingObj.map_zeroSystemHom f.inverseImage (underlyingRingSheaf K O) κ ν
+        CategoryTheory.CommRingObj.zeroSystemHom (f.inverseImage.obj (underlyingRingSheaf K O)) κ ν :=
+  CategoryTheory.CommRingObj.map_zeroSystemHom f.inverseImage (underlyingRingSheaf K O) κ ν
 
 end Stacks.Sheaves

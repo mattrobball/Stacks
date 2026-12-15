@@ -13,18 +13,20 @@ that holds for the bare equality of the scheme-theoretic closure with the chart.
 `StacksFrontier.AlgebraicGeometry.Spaces.Morphisms.SchemeTheoreticDensity` for an overview.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Scheme-theoretic density of an open subspace -/
 
@@ -56,14 +58,14 @@ of `U` is all of `X`. -/
 private lemma schemeTheoreticImageSubfunctor_eq_top_of_preimage_eq_top
     (hX : IsAlgebraicSpace B S hS X) (U : Subfunctor X) (V : BigFppfOver B S hS)
     (ψ : yoneda.obj V ⟶ X)
-    (hsurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
-    (hetale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ψ)
     (hclosure : schemeTheoreticImageSubfunctor B S hS (U.preimage ψ).ι = ⊤) :
     schemeTheoreticImageSubfunctor B S hS U.ι = ⊤ := by
   have hsq : (U.preimage ψ).ι ≫ ψ = U.fromPreimage ψ ≫ U.ι :=
-    (Subfunctor.isPullback_preimage ψ U).w.symm
+    (CategoryTheory.Subfunctor.isPullback_preimage ψ U).w.symm
   have hle := schemeTheoreticImageSubfunctor_le_preimage B S hS
     (isAlgebraicSpace_yoneda B S hS V) hX hsq
   rw [hclosure] at hle
@@ -91,7 +93,7 @@ lemma isSchemeTheoreticallyDense_iff_forall_chart (U : Subfunctor X) :
       (isEtale_of_presheafEtale B S hS V.obj.hom V.property)
   · intro h W hW φ hφ
     obtain ⟨V, ψ, hsurj, hetale⟩ := hW.exists_atlas
-    have hcomp : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    have hcomp : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf (ψ ≫ φ) := hφ V ψ hetale
     have hchart0 := h ⟨CostructuredArrow.mk (ψ ≫ φ), hcomp⟩
     refine schemeTheoreticImageSubfunctor_eq_top_of_preimage_eq_top B S hS hW _ V ψ hsurj hetale ?_
@@ -138,7 +140,7 @@ theorem isSchemeTheoreticallyDense_iff_mono_fSharp (hX : IsAlgebraicSpace B S hS
   calc
     (∀ V : SmallEtale B S hS X,
           schemeTheoreticImageSubfunctor B S hS (U.preimage V.obj.hom).ι = ⊤) ↔
-        ∀ V : SmallEtale B S hS X, IsSchemeTheoreticallyDominant
+        ∀ V : SmallEtale B S hS X, AlgebraicGeometry.IsSchemeTheoreticallyDominant
           ((BigFppfOver.toScheme B S hS).map (hU.2.rep.snd V.obj.hom)) :=
       forall_congr' fun V =>
         schemeTheoreticImageSubfunctor_preimage_eq_top_iff B S hS hU.2 V.obj.hom
@@ -192,7 +194,7 @@ private lemma eq_top_of_preimage_inf_le (hX : IsAlgebraicSpace B S hS X) (U V : 
   have hVW : IsOpenSubspace B S hS (V.preimage φ) :=
     isOpenSubspace_preimage B S hS φ V hX hW hV
   have hιetale : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (V.preimage φ).ι :=
     MorphismProperty.relative_monotone (F := yoneda)
       (fun _ _ _ hk => @AlgebraicGeometry.Etale.instOfIsOpenImmersion _ _ _ hk) _ hVW.2
@@ -262,11 +264,11 @@ relatively representable sense: apply the definition of Stacks 03FR to the ident
 the source. -/
 lemma presheafEtale_of_isEtale_chart {V : BigFppfOver B S hS} (φ : yoneda.obj V ⟶ X)
     (hφ : IsEtale B S hS φ) :
-    (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ := by
-  have hidE : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  have hidE : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (𝟙 (yoneda.obj V)) := by
-    have h := presheaf_yoneda_map_of_property B S hS (@Etale.{u}) (𝟙 V)
+    have h := presheaf_yoneda_map_of_property B S hS (@AlgebraicGeometry.Etale.{u}) (𝟙 V)
       (by rw [(BigFppfOver.toScheme B S hS).map_id V]; infer_instance)
     rwa [yoneda.map_id] at h
   have h := hφ V (𝟙 (yoneda.obj V)) hidE
@@ -303,3 +305,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

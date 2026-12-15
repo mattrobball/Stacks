@@ -103,9 +103,9 @@ functors: for `a ≫ b = ab` morphisms of schemes, the inverse of
 `AlgebraicGeometry.pullModComp` at a sheaf of modules `M` is the component at `M` of
 `AlgebraicGeometry.Scheme.Modules.pullbackComp` followed by the congruence isomorphism of the
 factorization. -/
-public theorem pullModComp_symm_app {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z)
+public theorem _root_.Stacks.AlgebraicGeometry.pullModComp_symm_app {X Y Z : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) (ab : X ⟶ Z)
     (hab : a ≫ b = ab) (M : Z.Modules) :
-    (pullModComp a b ab hab M).symm =
+    (Stacks.AlgebraicGeometry.pullModComp a b ab hab M).symm =
       (Scheme.Modules.pullbackComp a b ≪≫ Scheme.Modules.pullbackCongr hab).app M := by
   subst hab
   rfl
@@ -114,7 +114,7 @@ end AlgebraicGeometry
 
 namespace AlgebraicGeometry.BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The square, as a proposition -/
 
@@ -127,58 +127,58 @@ comparison at `W` and then at `CategoryTheory.Over.mk g.left`, the iterated pull
 schemes being contracted by `AlgebraicGeometry.Scheme.Modules.pullbackComp` and
 `AlgebraicGeometry.BigFppfOver.objHom_comp` and the iterated restriction by
 `AlgebraicGeometry.BigFppfOver.objRestrictComp`. This says the two agree. -/
-public abbrev NatIsoCompSquare {X : Scheme.{u}} (hX : B.Contains X)
-    {W W' : BigFppfOver B X hX} (g : W' ⟶ W) : Prop :=
+public abbrev _root_.Stacks.AlgebraicGeometry.BigFppfOver.NatIsoCompSquare {X : Scheme.{u}} (hX : B.Contains X)
+    {W W' : Stacks.AlgebraicGeometry.BigFppfOver B X hX} (g : W' ⟶ W) : Prop :=
   (Functor.isoWhiskerRight
         (Scheme.Modules.pullbackComp
-            (objHom B (objScheme B X hX W) (contains_objScheme B X hX W) (Over.mk g.left))
-            (objHom B X hX W) ≪≫
-          Scheme.Modules.pullbackCongr (objHom_comp B X hX g))
-        (associatedModule B (objScheme B X hX W') (contains_objScheme B X hX W'))).symm ≪≫
+            (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W) (Over.mk g.left))
+            (Stacks.AlgebraicGeometry.BigFppfOver.objHom B X hX W) ≪≫
+          Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.BigFppfOver.objHom_comp B X hX g))
+        (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W') (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W'))).symm ≪≫
       Functor.associator _ _ _ ≪≫
         Functor.isoWhiskerLeft _
-            (associatedModuleObjRestrictNatIso B (objScheme B X hX W)
-              (contains_objScheme B X hX W) (Over.mk g.left)) ≪≫
+            (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W)
+              (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W) (Over.mk g.left)) ≪≫
           (Functor.associator _ _ _).symm ≪≫
-            Functor.isoWhiskerRight (associatedModuleObjRestrictNatIso B X hX W) _ ≪≫
+            Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B X hX W) _ ≪≫
               Functor.associator _ _ _ ≪≫
-                Functor.isoWhiskerLeft _ (objRestrictComp B X hX g) =
-    associatedModuleObjRestrictNatIso B X hX W'
+                Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B X hX g) =
+    Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B X hX W'
 
 /-- `AlgebraicGeometry.BigFppfOver.NatIsoCompSquare B hX g` holds as soon as the identity between
 the mates of its two sides, with respect to an adjunction `adj` for restriction to `W'`, does. -/
-public theorem natIsoCompSquare_of_conjugate {X : Scheme.{u}} (hX : B.Contains X)
-    {W W' : BigFppfOver B X hX} (g : W' ⟶ W)
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.natIsoCompSquare_of_conjugate {X : Scheme.{u}} (hX : B.Contains X)
+    {W W' : Stacks.AlgebraicGeometry.BigFppfOver B X hX} (g : W' ⟶ W)
     {R : SheafOfModules.{u}
-        (structureSheaf B (objScheme B X hX W') (contains_objScheme B X hX W')) ⥤
-      SheafOfModules.{u} (structureSheaf B X hX)} (adj : objRestrict B X hX W' ⊣ R)
-    (h : conjugateIsoEquiv ((associatedModuleAdjunction B X hX).comp adj)
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX W')).comp
-            (associatedModuleAdjunction B (objScheme B X hX W')
-              (contains_objScheme B X hX W')))
+        (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W') (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W')) ⥤
+      SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B X hX)} (adj : Stacks.AlgebraicGeometry.BigFppfOver.objRestrict B X hX W' ⊣ R)
+    (h : conjugateIsoEquiv ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B X hX).comp adj)
+          ((Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B X hX W')).comp
+            (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W')
+              (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W')))
           ((Functor.isoWhiskerRight
                 (Scheme.Modules.pullbackComp
-                    (objHom B (objScheme B X hX W) (contains_objScheme B X hX W)
+                    (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W)
                       (Over.mk g.left))
-                    (objHom B X hX W) ≪≫
-                  Scheme.Modules.pullbackCongr (objHom_comp B X hX g))
-                (associatedModule B (objScheme B X hX W')
-                  (contains_objScheme B X hX W'))).symm ≪≫
+                    (Stacks.AlgebraicGeometry.BigFppfOver.objHom B X hX W) ≪≫
+                  Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.BigFppfOver.objHom_comp B X hX g))
+                (Stacks.AlgebraicGeometry.BigFppfOver.associatedModule B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W')
+                  (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W'))).symm ≪≫
             Functor.associator _ _ _ ≪≫
               Functor.isoWhiskerLeft _
-                  (associatedModuleObjRestrictNatIso B (objScheme B X hX W)
-                    (contains_objScheme B X hX W) (Over.mk g.left)) ≪≫
+                  (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W)
+                    (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W) (Over.mk g.left)) ≪≫
                 (Functor.associator _ _ _).symm ≪≫
-                  Functor.isoWhiskerRight (associatedModuleObjRestrictNatIso B X hX W) _ ≪≫
+                  Functor.isoWhiskerRight (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B X hX W) _ ≪≫
                     Functor.associator _ _ _ ≪≫
-                      Functor.isoWhiskerLeft _ (objRestrictComp B X hX g)) =
-        conjugateIsoEquiv ((associatedModuleAdjunction B X hX).comp adj)
-          ((Scheme.Modules.pullbackPushforwardAdjunction (objHom B X hX W')).comp
-            (associatedModuleAdjunction B (objScheme B X hX W')
-              (contains_objScheme B X hX W')))
-          (associatedModuleObjRestrictNatIso B X hX W')) :
-    NatIsoCompSquare B hX g :=
-  associatedModuleObjRestrictNatIso_comp_of_conjugate B X hX g adj h
+                      Functor.isoWhiskerLeft _ (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B X hX g)) =
+        conjugateIsoEquiv ((Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B X hX).comp adj)
+          ((Scheme.Modules.pullbackPushforwardAdjunction (Stacks.AlgebraicGeometry.BigFppfOver.objHom B X hX W')).comp
+            (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleAdjunction B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B X hX W')
+              (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B X hX W')))
+          (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B X hX W')) :
+    Stacks.AlgebraicGeometry.BigFppfOver.NatIsoCompSquare B hX g :=
+  Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso_comp_of_conjugate B X hX g adj h
 
 /-! ### Pseudonaturality of the comparison -/
 
@@ -187,32 +187,32 @@ the big fppf site over every base (the hypothesis `hsq`), then the comparison is
 `AlgebraicGeometry.BigFppfOver.localAssociatedModuleComparison` is pseudonatural:
 `AlgebraicGeometry.BigFppfOver.LocalComparisonPseudonatural B S hS G` holds for every module
 `G`. -/
-public theorem localComparisonPseudonatural_of_natIsoCompSquare
-    (hsq : ∀ {X : Scheme.{u}} (hX : B.Contains X) {W W' : BigFppfOver B X hX} (g : W' ⟶ W),
-      NatIsoCompSquare B hX g)
-    (G : SheafOfModules.{u} (structureSheaf B S hS)) :
-    LocalComparisonPseudonatural B S hS G := by
+public theorem _root_.Stacks.AlgebraicGeometry.BigFppfOver.localComparisonPseudonatural_of_natIsoCompSquare
+    (hsq : ∀ {X : Scheme.{u}} (hX : B.Contains X) {W W' : Stacks.AlgebraicGeometry.BigFppfOver B X hX} (g : W' ⟶ W),
+      Stacks.AlgebraicGeometry.BigFppfOver.NatIsoCompSquare B hX g)
+    (G : SheafOfModules.{u} (Stacks.AlgebraicGeometry.BigFppfOver.structureSheaf B S hS)) :
+    Stacks.AlgebraicGeometry.BigFppfOver.LocalComparisonPseudonatural B S hS G := by
   intro T Z Z' g g₀ F e
-  rw [pullModComp_symm_app]
+  rw [Stacks.AlgebraicGeometry.pullModComp_symm_app]
   exact Stacks.comparison_comp_of_cocycle_of_square
     (Scheme.Modules.pullbackComp
-        (objHom B (objScheme B S hS Z) (contains_objScheme B S hS Z) (Over.mk g.left))
-        (objHom B (objScheme B S hS T) (contains_objScheme B S hS T) (Over.mk g₀.left)) ≪≫
-      Scheme.Modules.pullbackCongr (objHom_comp B (objScheme B S hS T)
-        (contains_objScheme B S hS T) (Over.homMk (U := Over.mk (g ≫ g₀).left)
+        (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z) (Over.mk g.left))
+        (Stacks.AlgebraicGeometry.BigFppfOver.objHom B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.mk g₀.left)) ≪≫
+      Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.BigFppfOver.objHom_comp B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T)
+        (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.homMk (U := Over.mk (g ≫ g₀).left)
           (V := Over.mk g₀.left) g.left rfl)))
-    (objRestrictComp B S hS g₀) (objRestrictComp B S hS g)
-    (objRestrictComp B (objScheme B S hS T) (contains_objScheme B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g₀) (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS g)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
       (Over.homMk (U := Over.mk (g ≫ g₀).left) (V := Over.mk g₀.left) g.left rfl))
-    (objRestrictComp B S hS (g ≫ g₀))
-    (associatedModuleObjRestrictNatIso B (objScheme B S hS T) (contains_objScheme B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp B S hS (g ≫ g₀))
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
       (Over.mk g₀.left))
-    (associatedModuleObjRestrictNatIso B (objScheme B S hS Z) (contains_objScheme B S hS Z)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS Z) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS Z)
       (Over.mk g.left))
-    (associatedModuleObjRestrictNatIso B (objScheme B S hS T) (contains_objScheme B S hS T)
+    (Stacks.AlgebraicGeometry.BigFppfOver.associatedModuleObjRestrictNatIso B (Stacks.AlgebraicGeometry.BigFppfOver.objScheme B S hS T) (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T)
       (Over.mk (g ≫ g₀).left))
-    (objRestrictComp_cocycle B S hS g₀ g)
-    (hsq (contains_objScheme B S hS T) (Over.homMk (U := Over.mk (g ≫ g₀).left)
+    (Stacks.AlgebraicGeometry.BigFppfOver.objRestrictComp_cocycle B S hS g₀ g)
+    (hsq (Stacks.AlgebraicGeometry.BigFppfOver.contains_objScheme B S hS T) (Over.homMk (U := Over.mk (g ≫ g₀).left)
       (V := Over.mk g₀.left) g.left rfl))
     F G e
 

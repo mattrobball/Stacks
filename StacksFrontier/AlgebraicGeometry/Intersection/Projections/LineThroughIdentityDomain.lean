@@ -72,9 +72,10 @@ which over an algebraically closed field is cut out by a functional.
 * [Stacks Project, Tag 02IL](https://stacks.math.columbia.edu/tag/02IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.ProjShared
 
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
@@ -343,3 +344,4 @@ public theorem exists_forall_subset_endDomain_line
 end AlgebraicGeometry.ProjectiveSpaceOfModule
 
 end
+end Stacks

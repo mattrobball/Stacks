@@ -127,13 +127,15 @@ the removed part rather than from the ambient scheme, and that step is not avail
 * [Stacks Project, Tag 0815](https://stacks.math.columbia.edu/tag/0815)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Flatness of a base change passes to a precomposition by a flat morphism.** If `X ×_S T` is
 flat over `T` and `p : X' ⟶ X` is flat, then `X' ×_S T` is flat over `T`.
@@ -143,10 +145,10 @@ followed by the projection `X ×_S T ⟶ T`, by
 `CategoryTheory.Limits.pullbackRightPullbackFstIso`. Taking `p` to be the inclusion of a summand
 of a coproduct, which is an open immersion, this splits flatness of the base change of a
 disjoint-union morphism into flatness of the base changes of its members. -/
-theorem flat_pullback_snd_comp_left {X X' S T : Scheme.{u}} {f : X ⟶ S} (p : X' ⟶ X) [Flat p]
-    (g : T ⟶ S) (h : Flat (pullback.snd f g)) : Flat (pullback.snd (p ≫ f) g) := by
-  have h1 : Flat (pullback.snd p (pullback.fst f g)) :=
-    MorphismProperty.of_isPullback (IsPullback.of_hasPullback p (pullback.fst f g)) ‹Flat p›
+theorem flat_pullback_snd_comp_left {X X' S T : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (p : X' ⟶ X) [AlgebraicGeometry.Flat p]
+    (g : T ⟶ S) (h : AlgebraicGeometry.Flat (pullback.snd f g)) : AlgebraicGeometry.Flat (pullback.snd (p ≫ f) g) := by
+  have h1 : AlgebraicGeometry.Flat (pullback.snd p (pullback.fst f g)) :=
+    MorphismProperty.of_isPullback (IsPullback.of_hasPullback p (pullback.fst f g)) ‹AlgebraicGeometry.Flat p›
   rw [← pullbackRightPullbackFstIso_inv_snd_snd f g p]
   infer_instance
 
@@ -158,8 +160,8 @@ The base change of a coproduct is the coproduct of the base changes,
 change of `∐ Xᵢ ⟶ S` and universal submersiveness is stable under base change; the symmetry
 isomorphism of fibre products turns that into the statement for
 `CategoryTheory.Limits.pullback.snd`. -/
-theorem universallySubmersive_sigmaDesc_pullback {S T : Scheme.{u}} {I : Type v} [Small.{u} I]
-    {X : I → Scheme.{u}} (f : ∀ i, X i ⟶ S) (g : T ⟶ S)
+theorem universallySubmersive_sigmaDesc_pullback {S T : AlgebraicGeometry.Scheme.{u}} {I : Type v} [Small.{u} I]
+    {X : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, X i ⟶ S) (g : T ⟶ S)
     (h : UniversallySubmersive (Sigma.desc f)) :
     UniversallySubmersive (Sigma.desc fun i ↦ pullback.snd (f i) g) := by
   have _ : UniversallySubmersive.{u}.IsStableUnderBaseChange := by
@@ -187,18 +189,18 @@ recognizes the flattened family as an fppf covering, and that is
 `AlgebraicGeometry.denseFlatUniversallySubmersiveHasPHRefinement` in
 `StacksFrontier/AlgebraicGeometry/Topologies/HTopology/SubmersiveFlatteningRefinement.lean`. -/
 def DenseFlatUniversallySubmersiveHasPHRefinement : Prop :=
-  ∀ (X : Scheme.{u}) [IsNoetherian X] (I : Type v) [Finite I] [Small.{u} I]
-    (Y : I → Scheme.{u}) (f : ∀ i, Y i ⟶ X), (∀ i, LocallyOfFiniteType (f i)) →
-    (∀ i, QuasiCompact (f i)) → UniversallySubmersive (Sigma.desc f) →
-    ∀ U : X.Opens, Dense (U : Set X) → (∀ i, Flat (pullback.snd (f i) U.ι)) →
-    ∃ (K : Type v) (Z : K → Scheme.{u}) (g : ∀ k, Z k ⟶ X), IsPHCovering Z g ∧
+  ∀ (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] (I : Type v) [Finite I] [Small.{u} I]
+    (Y : I → AlgebraicGeometry.Scheme.{u}) (f : ∀ i, Y i ⟶ X), (∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)) →
+    (∀ i, AlgebraicGeometry.QuasiCompact (f i)) → UniversallySubmersive (Sigma.desc f) →
+    ∀ U : X.Opens, Dense (U : Set X) → (∀ i, AlgebraicGeometry.Flat (pullback.snd (f i) U.ι)) →
+    ∃ (K : Type v) (Z : K → AlgebraicGeometry.Scheme.{u}) (g : ∀ k, Z k ⟶ X), IsPHCovering Z g ∧
       Nonempty (({ I₀ := K, X := Z, f := g } : PreZeroHypercover.{v} X).Hom
         ({ I₀ := I, X := Y, f := f } : PreZeroHypercover.{v} X))
 
 /-- A compact scheme with a morphism of finite type to a Noetherian scheme is Noetherian. -/
-private theorem isNoetherian_of_compact_lft {X Y : Scheme.{u}} [IsNoetherian X]
-    [CompactSpace Y] (f : Y ⟶ X) [LocallyOfFiniteType f] : IsNoetherian Y := by
-  have := LocallyOfFiniteType.isLocallyNoetherian f
+private theorem isNoetherian_of_compact_lft {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    [CompactSpace Y] (f : Y ⟶ X) [AlgebraicGeometry.LocallyOfFiniteType f] : AlgebraicGeometry.IsNoetherian Y := by
+  have := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   exact ⟨⟩
 
 /-- **Steps 1 and 2 of the proof of Stacks 0ETT (1) ⟹ (2).** If every universally submersive
@@ -220,36 +222,36 @@ theorem UniversallySubmersiveHasPHRefinement.of_denseFlat
     UniversallySubmersiveHasPHRefinement.{u, v} := by
   classical
   intro X _ I _ _ Y f _ _ hsub
-  have _ : LocallyOfFiniteType (Sigma.desc f) := locallyOfFiniteType_sigmaDesc f
-  have _ : ∀ i, CompactSpace (Y i) := fun i ↦ QuasiCompact.compactSpace_of_compactSpace (f i)
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (Sigma.desc f) := locallyOfFiniteType_sigmaDesc f
+  have _ : ∀ i, CompactSpace (Y i) := fun i ↦ AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (f i)
   -- `∐ Y` is a Noetherian scheme, so `∐ Y ⟶ X` is quasi-compact
-  have _ : CompactSpace (∐ Y : Scheme.{u}) := by
+  have _ : CompactSpace (∐ Y : AlgebraicGeometry.Scheme.{u}) := by
     rw [← isCompact_univ_iff]
-    have huniv : (Set.univ : Set (∐ Y : Scheme.{u})) = ⋃ i, Set.range (Sigma.ι Y i).base := by
+    have huniv : (Set.univ : Set (∐ Y : AlgebraicGeometry.Scheme.{u})) = ⋃ i, Set.range (Sigma.ι Y i).base := by
       ext p
       simp only [Set.mem_univ, true_iff, Set.mem_iUnion]
-      obtain ⟨i, y, hy⟩ := (sigmaOpenCover Y).exists_eq p
+      obtain ⟨i, y, hy⟩ := (AlgebraicGeometry.sigmaOpenCover Y).exists_eq p
       exact ⟨i, y, hy⟩
     rw [huniv]
     exact isCompact_iUnion fun i ↦ isCompact_range (Sigma.ι Y i).continuous
-  have _ : IsNoetherian (∐ Y : Scheme.{u}) := isNoetherian_of_compact_lft (Sigma.desc f)
-  have _ : QuasiCompact (Sigma.desc f) := inferInstance
+  have _ : AlgebraicGeometry.IsNoetherian (∐ Y : AlgebraicGeometry.Scheme.{u}) := isNoetherian_of_compact_lft (Sigma.desc f)
+  have _ : AlgebraicGeometry.QuasiCompact (Sigma.desc f) := inferInstance
   obtain ⟨K, hK, Z, z, V, hph, hclosed, hflat, hVdense, -⟩ :=
     (HasFlatStratification.of_isNoetherian (Sigma.desc f)).exists_isPHCovering_dense_flat_stratum
   -- the hypothesis applies to the base changed family over each member of that covering
-  have hinner : ∀ k, ∃ (K' : Type v) (Z' : K' → Scheme.{u}) (g' : ∀ m, Z' m ⟶ Z k),
+  have hinner : ∀ k, ∃ (K' : Type v) (Z' : K' → AlgebraicGeometry.Scheme.{u}) (g' : ∀ m, Z' m ⟶ Z k),
       IsPHCovering Z' g' ∧
         Nonempty ((PreZeroHypercover.mk K' Z' g').Hom
-          (PreZeroHypercover.mk I (fun i ↦ pullback (f i) (z k))
+          (PreZeroHypercover.mk I (fun i ↦ Limits.pullback (f i) (z k))
             (fun i ↦ pullback.snd (f i) (z k)))) := by
     intro k
-    have _ : IsClosedImmersion (z k) := hclosed k
-    have _ : CompactSpace (Z k) := QuasiCompact.compactSpace_of_compactSpace (z k)
-    have _ : IsNoetherian (Z k) := isNoetherian_of_compact_lft (z k)
-    refine H (Z k) I (fun i ↦ pullback (f i) (z k)) (fun i ↦ pullback.snd (f i) (z k))
+    have _ : AlgebraicGeometry.IsClosedImmersion (z k) := hclosed k
+    have _ : CompactSpace (Z k) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (z k)
+    have _ : AlgebraicGeometry.IsNoetherian (Z k) := isNoetherian_of_compact_lft (z k)
+    refine H (Z k) I (fun i ↦ Limits.pullback (f i) (z k)) (fun i ↦ pullback.snd (f i) (z k))
       (fun i ↦ inferInstance) (fun i ↦ inferInstance)
       (universallySubmersive_sigmaDesc_pullback f (z k) hsub) (V k) (hVdense k) fun i ↦ ?_
-    have h1 : Flat (pullback.snd (f i) ((V k).ι ≫ z k)) := by
+    have h1 : AlgebraicGeometry.Flat (pullback.snd (f i) ((V k).ι ≫ z k)) := by
       have h0 := flat_pullback_snd_comp_left (f := Sigma.desc f) (Sigma.ι Y i)
         ((V k).ι ≫ z k) (hflat k)
       rwa [Sigma.ι_comp_desc] at h0
@@ -258,7 +260,7 @@ theorem UniversallySubmersiveHasPHRefinement.of_denseFlat
   choose K' Z' g' hph' hhom using hinner
   -- a refinement morphism over each member of the covering, and its factorization
   set φ : ∀ k, (PreZeroHypercover.mk (K' k) (Z' k) (g' k)).Hom
-      (PreZeroHypercover.mk I (fun i ↦ pullback (f i) (z k))
+      (PreZeroHypercover.mk I (fun i ↦ Limits.pullback (f i) (z k))
         (fun i ↦ pullback.snd (f i) (z k))) := fun k ↦ (hhom k).some with hφ
   have hw : ∀ (k : K) (m : K' k),
       (φ k).h₀ m ≫ pullback.snd (f ((φ k).s₀ m)) (z k) = g' k m := fun k m ↦ (φ k).w₀ m
@@ -282,9 +284,9 @@ covering.
 This is `AlgebraicGeometry.isHCovering_of_universallySubmersive` with its
 hypothesis replaced by the weaker one that remains after the reduction. -/
 theorem IsHCovering.of_universallySubmersive_of_denseFlat
-    (H : DenseFlatUniversallySubmersiveHasPHRefinement.{u, v}) {X : Scheme.{u}} [IsNoetherian X]
-    {I : Type v} [Finite I] [Small.{u} I] {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    [∀ i, LocallyOfFiniteType (f i)] [∀ i, QuasiCompact (f i)]
+    (H : DenseFlatUniversallySubmersiveHasPHRefinement.{u, v}) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {I : Type v} [Finite I] [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)] [∀ i, AlgebraicGeometry.QuasiCompact (f i)]
     (hsub : UniversallySubmersive (Sigma.desc f)) : IsHCovering Y f :=
   isHCovering_of_universallySubmersive (.of_denseFlat H) f hsub
 
@@ -297,12 +299,13 @@ This is `AlgebraicGeometry.universallySubmersive_sigmaDesc_iff_isHCovering`
 with its hypothesis replaced by the weaker one that remains after the reduction; the implication
 from the h covering condition is unconditional. -/
 theorem universallySubmersive_sigmaDesc_iff_isHCovering_of_denseFlat
-    (H : DenseFlatUniversallySubmersiveHasPHRefinement.{u, v}) {X : Scheme.{u}} [IsNoetherian X]
-    {I : Type v} [Finite I] [Small.{u} I] {Y : I → Scheme.{u}} (f : ∀ i, Y i ⟶ X)
-    [∀ i, LocallyOfFiniteType (f i)] [∀ i, QuasiCompact (f i)] :
+    (H : DenseFlatUniversallySubmersiveHasPHRefinement.{u, v}) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
+    {I : Type v} [Finite I] [Small.{u} I] {Y : I → AlgebraicGeometry.Scheme.{u}} (f : ∀ i, Y i ⟶ X)
+    [∀ i, AlgebraicGeometry.LocallyOfFiniteType (f i)] [∀ i, AlgebraicGeometry.QuasiCompact (f i)] :
     UniversallySubmersive (Sigma.desc f) ↔ IsHCovering Y f :=
   universallySubmersive_sigmaDesc_iff_isHCovering (.of_denseFlat H) f
 
 end AlgebraicGeometry
 
 end
+end Stacks

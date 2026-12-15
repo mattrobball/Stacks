@@ -40,18 +40,20 @@ complexes are indexed by `ℕ`, and the shift `[-1]` is written out: the degree-
 * [Stacks Project, Tag 0FMW](https://stacks.math.columbia.edu/tag/0FMW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open scoped ZeroObject
 open Stacks.Perfect.AbelianFraction
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
-  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : f.HasLogPolesDeRhamComplex I)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (I : X.IdealSheafData)
+  (hI : Stacks.Divisors.IsEffectiveCartierDivisor I) (hlog : (HasLogPolesDeRhamComplex f I))
 
 /-- Two morphisms of sheaves of abelian groups agreeing on all sections are equal. -/
 private theorem sheaf_hom_ext {F G : Sheaf (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}}
@@ -66,15 +68,15 @@ include hI hlog
 
 /-- The differential of forms with logarithmic poles commutes with restriction. -/
 theorem presheaf_map_logD {p : ℕ} {W W' : X.Opens} (h : W' ≤ W) (φ : Γ(logPolesForms f I p, W)) :
-    (Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map (homOfLE h).op (logD hI hlog φ) =
-      logD hI hlog ((Scheme.Modules.presheaf (logPolesForms f I p)).map (homOfLE h).op φ) :=
+    (AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map (homOfLE h).op (logD hI hlog φ) =
+      logD hI hlog ((AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I p)).map (homOfLE h).op φ) :=
   (logD_res hI hlog h φ).symm
 
 /-- The residue commutes with restriction. -/
 theorem presheaf_map_logRes {p : ℕ} {W W' : X.Opens} (h : W' ≤ W)
     (φ : Γ(logPolesForms f I (p + 1), W)) :
-    (Scheme.Modules.presheaf (divisorForms f I p)).map (homOfLE h).op (logRes hI hlog φ) =
-      logRes hI hlog ((Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map (homOfLE h).op φ) :=
+    (AlgebraicGeometry.Scheme.Modules.presheaf (divisorForms f I p)).map (homOfLE h).op (logRes hI hlog φ) =
+      logRes hI hlog ((AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map (homOfLE h).op φ) :=
   (logRes_res hI hlog h φ).symm
 
 /-- The differential on sections over `W`, as an additive map. -/
@@ -90,8 +92,8 @@ theorem logDAddHom_apply (p : ℕ) (W : X.Opens) (φ : Γ(logPolesForms f I p, W
 /-- `logDAddHom` commutes with the restriction maps of the presheaves. -/
 theorem logDAddHom_naturality (p : ℕ) {W W' : (X.Opens)ᵒᵖ} (g : W ⟶ W')
     (φ : Γ(logPolesForms f I p, W.unop)) :
-    logDAddHom f I hI hlog p W'.unop ((Scheme.Modules.presheaf (logPolesForms f I p)).map g φ) =
-      (Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map g
+    logDAddHom f I hI hlog p W'.unop ((AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I p)).map g φ) =
+      (AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map g
         (logDAddHom f I hI hlog p W.unop φ) := by
   rw [show g = (homOfLE (leOfHom g.unop)).op from rfl, logDAddHom_apply, logDAddHom_apply]
   exact (presheaf_map_logD f I hI hlog (W := W.unop) (W' := W'.unop) (leOfHom g.unop) φ).symm
@@ -99,8 +101,8 @@ theorem logDAddHom_naturality (p : ℕ) {W W' : (X.Opens)ᵒᵖ} (g : W ⟶ W')
 /-- The differential of forms with logarithmic poles, as a morphism of the underlying abelian
 presheaves. -/
 def logDPresheafHom (p : ℕ) :
-    Scheme.Modules.presheaf (logPolesForms f I p) ⟶
-      Scheme.Modules.presheaf (logPolesForms f I (p + 1)) where
+    AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I p) ⟶
+      AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I (p + 1)) where
   app W := AddCommGrpCat.ofHom (logDAddHom f I hI hlog p W.unop)
   naturality _ _ g := AddCommGrpCat.hom_ext
     (AddMonoidHom.ext fun φ => logDAddHom_naturality f I hI hlog p g φ)
@@ -144,16 +146,16 @@ theorem logResAddHom_apply (p : ℕ) (W : X.Opens) (φ : Γ(logPolesForms f I (p
 theorem logResAddHom_naturality (p : ℕ) {W W' : (X.Opens)ᵒᵖ} (g : W ⟶ W')
     (φ : Γ(logPolesForms f I (p + 1), W.unop)) :
     logResAddHom f I hI hlog p W'.unop
-        ((Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map g φ) =
-      (Scheme.Modules.presheaf (divisorForms f I p)).map g
+        ((AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I (p + 1))).map g φ) =
+      (AlgebraicGeometry.Scheme.Modules.presheaf (divisorForms f I p)).map g
         (logResAddHom f I hI hlog p W.unop φ) := by
   rw [show g = (homOfLE (leOfHom g.unop)).op from rfl, logResAddHom_apply, logResAddHom_apply]
   exact (presheaf_map_logRes f I hI hlog (W := W.unop) (W' := W'.unop) (leOfHom g.unop) φ).symm
 
 /-- The residue, as a morphism of the underlying abelian presheaves. -/
 def logResPresheafHom (p : ℕ) :
-    Scheme.Modules.presheaf (logPolesForms f I (p + 1)) ⟶
-      Scheme.Modules.presheaf (divisorForms f I p) where
+    AlgebraicGeometry.Scheme.Modules.presheaf (logPolesForms f I (p + 1)) ⟶
+      AlgebraicGeometry.Scheme.Modules.presheaf (divisorForms f I p) where
   app W := AddCommGrpCat.ofHom (logResAddHom f I hI hlog p W.unop)
   naturality _ _ g := AddCommGrpCat.hom_ext
     (AddMonoidHom.ext fun φ => logResAddHom_naturality f I hI hlog p g φ)
@@ -387,3 +389,4 @@ theorem logResidueShortComplex_shortExact : (logResidueShortComplex f I hI hlog)
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

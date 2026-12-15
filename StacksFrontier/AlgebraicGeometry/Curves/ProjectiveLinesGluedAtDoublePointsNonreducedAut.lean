@@ -50,23 +50,25 @@ locally of finite type over `k` represents the functor `Aut(X)` on schemes over 
 
 noncomputable section
 
-open CategoryTheory Limits Polynomial Opposite
+namespace Stacks
+open _root_.CategoryTheory Limits _root_.Polynomial Opposite
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 variable (k : Type u) [Field k] (pts : Fin 3 → k) (hpts : Function.Injective pts)
 
 /-- The point `Spec k` as a scheme over `Spec k`. -/
-abbrev pointOver : Over (Spec (.of k)) := Over.mk (𝟙 (Spec (.of k)))
+abbrev pointOver : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))
 
 /-- The dual numbers `Spec k[ε]` as a scheme over `Spec k`. -/
 @[sga "3 II 2.1" "special case",
   sga "3 II 4.7.1" "I_S for S = Spec k",
   sga "3 III 2.10" "special case",
   sga "3 VIIA 1.2.0" "special case"]
-abbrev dualNumbersOver : Over (Spec (.of k)) := Over.mk (dualNumbersToBase k)
+abbrev dualNumbersOver : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (dualNumbersToBase k)
 
 /-- The reduction `k[ε] ⟶ k` modulo `ε`. -/
 abbrev dualNumbersFst : DualNumber k →+* k := (TrivSqZeroExt.fstHom k k k).toRingHom
@@ -80,15 +82,15 @@ theorem dualNumbersFst_comp_algebraMap :
 /-- The closed point `Spec k ⟶ Spec k[ε]`, as a morphism of schemes over `k`. -/
 @[sga "3 II 2.1" "zero section ε_M of ρ", sga "3 VIIA 1.2.0" "zero section τ : Z → I_Z"]
 def dualNumbersClosedPoint : pointOver k ⟶ dualNumbersOver k :=
-  Over.homMk (Spec.map (CommRingCat.ofHom (dualNumbersFst k))) (by
-    change Spec.map (CommRingCat.ofHom (dualNumbersFst k)) ≫ dualNumbersToBase k = 𝟙 _
+  Over.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumbersFst k))) (by
+    change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumbersFst k)) ≫ dualNumbersToBase k = 𝟙 _
     rw [Spec_map_ofHom_comp_Spec_map_ofHom, dualNumbersFst_comp_algebraMap, CommRingCat.ofHom_id,
-      Spec.map_id])
+      AlgebraicGeometry.Spec.map_id])
 
 /-! ### `Aut(X)(k)` is finite -/
 
 /-- The curve `X` as a scheme over `k`. -/
-abbrev gluedCurveOver : Over (Spec (.of k)) := Over.mk (gluedCurveToBase k pts hpts)
+abbrev gluedCurveOver : Over (AlgebraicGeometry.Spec (.of k)) := Over.mk (gluedCurveToBase k pts hpts)
 
 /-- The base change of `X` along `𝟙 : Spec k ⟶ Spec k` is `X`. -/
 def baseChangeOverPointIso :
@@ -118,10 +120,10 @@ theorem projectiveLineTranslation_zero {R : Type u} [CommRing R] :
 /-- The closed fibre `X ⟶ X_{k[ε]}`. -/
 def gluedCurveClosedFibre : gluedCurve k pts hpts ⟶ gluedCurveDualNumbers k pts hpts :=
   pullback.lift (𝟙 _)
-    (gluedCurveToBase k pts hpts ≫ Spec.map (CommRingCat.ofHom (dualNumbersFst k)))
+    (gluedCurveToBase k pts hpts ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumbersFst k)))
     (by
       rw [Category.id_comp, Category.assoc, Spec_map_ofHom_comp_Spec_map_ofHom,
-        dualNumbersFst_comp_algebraMap, CommRingCat.ofHom_id, Spec.map_id, Category.comp_id])
+        dualNumbersFst_comp_algebraMap, CommRingCat.ofHom_id, AlgebraicGeometry.Spec.map_id, Category.comp_id])
 
 omit [IsAlgClosed k] in
 /-- The closed fibre followed by the projection to `X` is the identity. -/
@@ -135,7 +137,7 @@ omit [IsAlgClosed k] in
 @[reassoc (attr := simp)]
 theorem gluedCurveClosedFibre_snd :
     gluedCurveClosedFibre k pts hpts ≫ pullback.snd _ _ =
-      gluedCurveToBase k pts hpts ≫ Spec.map (CommRingCat.ofHom (dualNumbersFst k)) :=
+      gluedCurveToBase k pts hpts ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (dualNumbersFst k)) :=
   pullback.lift_snd _ _ _
 
 omit [IsAlgClosed k] in
@@ -148,7 +150,7 @@ theorem gluedCurveComponent_comp_closedFibre (b : Bool) :
   · rw [Category.assoc, gluedCurveClosedFibre, pullback.lift_fst, Category.comp_id,
       Category.assoc, gluedCurveDualNumbersComponent_fst, ← Category.assoc,
       projectiveLineDualNumbersMap, projectiveLineMap, projectiveLineMap,
-      projectiveLineHom_comp _ _ _ _ _ _ _ _ X X toLaurent_X_mul_overlapInverseCoordinate_X,
+      projectiveLineHom_comp _ _ _ _ _ _ _ _ Polynomial.X Polynomial.X toLaurent_X_mul_overlapInverseCoordinate_X,
       dualNumbersFst_comp_algebraMap, projectiveLineHom_id, Category.id_comp]
     all_goals exact Polynomial.ringHom_ext (fun r ↦ by simp) (by simp)
   · rw [Category.assoc, gluedCurveClosedFibre, pullback.lift_snd, Category.assoc,
@@ -222,11 +224,11 @@ represents the automorphism functor `T ↦ Aut_T(X_T)` of the curve `X` obtained
 copies of `ℙ¹_k` along the double points at the three points. -/
 @[stacks 0DSU "Aut(X) is non-reduced"]
 theorem not_exists_isReduced_represents_autFunctor_gluedCurve :
-    ¬ ∃ (G : Over (Spec (.of k))) (_ : IsReduced G.left) (_ : LocallyOfFiniteType G.hom),
+    ¬ ∃ (G : Over (AlgebraicGeometry.Spec (.of k))) (_ : AlgebraicGeometry.IsReduced G.left) (_ : AlgebraicGeometry.LocallyOfFiniteType G.hom),
       Nonempty (yoneda.obj G ≅ Scheme.autFunctor (gluedCurveOver k pts hpts)) := by
   rintro ⟨G, _, _, ⟨e⟩⟩
   set F := Scheme.autFunctor (gluedCurveOver k pts hpts)
-  have hfin : Finite {p : Spec (.of k) ⟶ G.left // p ≫ G.hom = 𝟙 _} := by
+  have hfin : Finite {p : AlgebraicGeometry.Spec (.of k) ⟶ G.left // p ≫ G.hom = 𝟙 _} := by
     have := finite_autFunctor_gluedCurve k pts hpts
     have h1 : Finite (pointOver k ⟶ G) :=
       Finite.of_equiv _ (e.app (op (pointOver k))).toEquiv.symm
@@ -257,3 +259,4 @@ theorem not_exists_isReduced_represents_autFunctor_gluedCurve :
   rwa [hnat, hnat, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
 end AlgebraicGeometry
+end Stacks

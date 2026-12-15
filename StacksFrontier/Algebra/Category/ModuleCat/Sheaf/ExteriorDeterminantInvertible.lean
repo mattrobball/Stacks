@@ -529,62 +529,62 @@ namespace SheafOfModules
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
   (Q Q' : ℕ → SheafOfModules.{u}
-    (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp))
+    (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp))
   (p : ∀ n, Q n ⟶ Q' n) (x : (X : Type u))
 
 /-- **The coproduct of a family of morphisms acts summandwise on the stalks.** Under the
 comparison of Tag 01AH the stalk of `∐ p` sends the `n`-th summand to the `n`-th summand by the
 stalk map of `p n`, because `Sigma.ι Q n ≫ Sigma.map p = p n ≫ Sigma.ι Q' n`. -/
-lemma stalkMapL_sigmaMap_of (n : ℕ)
+lemma _root_.Stacks.SheafOfModules.stalkMapL_sigmaMap_of (n : ℕ)
     (t : ToType (TopCat.Presheaf.stalk (Q n).val.presheaf x)) :
-    PresheafOfModules.stalkMapL x (CategoryTheory.Limits.Sigma.map p).val
-        (natStalkCoprodEquiv Q x (DirectSum.of _ n t)) =
-      natStalkCoprodEquiv Q' x
-        (DirectSum.of _ n (PresheafOfModules.stalkMapL x (p n).val t)) := by
-  rw [natStalkCoprodEquiv_of, natStalkCoprodEquiv_of]
-  have h := (stalkMapL_comp_of_comp_eq_comp x (CategoryTheory.Limits.Sigma.ι Q n)
+    Stacks.PresheafOfModules.stalkMapL x (CategoryTheory.Limits.Sigma.map p).val
+        (Stacks.SheafOfModules.natStalkCoprodEquiv Q x (DirectSum.of _ n t)) =
+      Stacks.SheafOfModules.natStalkCoprodEquiv Q' x
+        (DirectSum.of _ n (Stacks.PresheafOfModules.stalkMapL x (p n).val t)) := by
+  rw [Stacks.SheafOfModules.natStalkCoprodEquiv_of, Stacks.SheafOfModules.natStalkCoprodEquiv_of]
+  have h := (Stacks.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x (CategoryTheory.Limits.Sigma.ι Q n)
         (CategoryTheory.Limits.Sigma.map p) _ rfl).trans
-      (stalkMapL_comp_of_comp_eq_comp x (p n) (CategoryTheory.Limits.Sigma.ι Q' n) _
+      (Stacks.SheafOfModules.stalkMapL_comp_of_comp_eq_comp x (p n) (CategoryTheory.Limits.Sigma.ι Q' n) _
         (CategoryTheory.Limits.Sigma.ι_map p n).symm).symm
   exact DFunLike.congr_fun h t
 
 /-- `SheafOfModules.stalkMapL_sigmaMap_of` as an equality of linear maps: the summands generate
 the direct sum, so the formula on them determines the stalk of the coproduct. -/
-lemma stalkMapL_sigmaMap_comp_natStalkCoprodEquiv :
-    (PresheafOfModules.stalkMapL x (CategoryTheory.Limits.Sigma.map p).val).comp
-        (natStalkCoprodEquiv Q x).toLinearMap =
-      (natStalkCoprodEquiv Q' x).toLinearMap.comp
-        (DirectSum.lmap fun n => PresheafOfModules.stalkMapL x (p n).val) := by
+lemma _root_.Stacks.SheafOfModules.stalkMapL_sigmaMap_comp_natStalkCoprodEquiv :
+    (Stacks.PresheafOfModules.stalkMapL x (CategoryTheory.Limits.Sigma.map p).val).comp
+        (Stacks.SheafOfModules.natStalkCoprodEquiv Q x).toLinearMap =
+      (Stacks.SheafOfModules.natStalkCoprodEquiv Q' x).toLinearMap.comp
+        (DirectSum.lmap fun n => Stacks.PresheafOfModules.stalkMapL x (p n).val) := by
   refine DirectSum.linearMap_ext _ fun n => LinearMap.ext fun t => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.comp_apply,
     DirectSum.lof_eq_of, DirectSum.lmap_of]
-  exact stalkMapL_sigmaMap_of Q Q' p x n t
+  exact Stacks.SheafOfModules.stalkMapL_sigmaMap_of Q Q' p x n t
 
 /-- **The stalk of a coproduct of stalkwise injective morphisms is injective.** On the direct
 sum of the stalks the coproduct is `DirectSum.lmap` of the stalk maps. -/
-lemma injective_stalkMapL_sigmaMap
-    (hp : ∀ n, Function.Injective (PresheafOfModules.stalkMapL x (p n).val)) :
-    Function.Injective (PresheafOfModules.stalkMapL x
+lemma _root_.Stacks.SheafOfModules.injective_stalkMapL_sigmaMap
+    (hp : ∀ n, Function.Injective (Stacks.PresheafOfModules.stalkMapL x (p n).val)) :
+    Function.Injective (Stacks.PresheafOfModules.stalkMapL x
       (CategoryTheory.Limits.Sigma.map p).val) := by
-  have h := stalkMapL_sigmaMap_comp_natStalkCoprodEquiv Q Q' p x
+  have h := Stacks.SheafOfModules.stalkMapL_sigmaMap_comp_natStalkCoprodEquiv Q Q' p x
   have hinj : Function.Injective
-      ((PresheafOfModules.stalkMapL x (CategoryTheory.Limits.Sigma.map p).val).comp
-        (natStalkCoprodEquiv Q x).toLinearMap) := by
+      ((Stacks.PresheafOfModules.stalkMapL x (CategoryTheory.Limits.Sigma.map p).val).comp
+        (Stacks.SheafOfModules.natStalkCoprodEquiv Q x).toLinearMap) := by
     rw [h]
-    exact (natStalkCoprodEquiv Q' x).injective.comp ((DirectSum.lmap_injective _).mpr hp)
-  exact (Function.Injective.of_comp_iff' _ (natStalkCoprodEquiv Q x).bijective).mp hinj
+    exact (Stacks.SheafOfModules.natStalkCoprodEquiv Q' x).injective.comp ((DirectSum.lmap_injective _).mpr hp)
+  exact (Function.Injective.of_comp_iff' _ (Stacks.SheafOfModules.natStalkCoprodEquiv Q x).bijective).mp hinj
 
 /-- **An `ℕ`-indexed coproduct of morphisms of sheaves of modules on a space is a monomorphism
 as soon as each summand is injective on every stalk.** Monomorphy is stalkwise, and on the
 stalks the coproduct acts summandwise. -/
-theorem mono_sigmaMap_of_injective_stalkMapL
+theorem _root_.Stacks.SheafOfModules.mono_sigmaMap_of_injective_stalkMapL
     (hp : ∀ (y : (X : Type u)) (n : ℕ),
-      Function.Injective (PresheafOfModules.stalkMapL y (p n).val)) :
+      Function.Injective (Stacks.PresheafOfModules.stalkMapL y (p n).val)) :
     Mono (CategoryTheory.Limits.Sigma.map p) := by
-  rw [AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap]
+  rw [Stacks.AlgebraicGeometry.SheafOfModules.mono_iff_injective_stalkMap]
   intro y
-  rw [funext (stalkMap_hom_eq_stalkMapL y (CategoryTheory.Limits.Sigma.map p))]
-  exact injective_stalkMapL_sigmaMap Q Q' p y (hp y)
+  rw [funext (Stacks.SheafOfModules.stalkMap_hom_eq_stalkMapL y (CategoryTheory.Limits.Sigma.map p))]
+  exact Stacks.SheafOfModules.injective_stalkMapL_sigmaMap Q Q' p y (hp y)
 
 end SheafOfModules
 
@@ -594,17 +594,17 @@ namespace SheafOfModules.TensorExteriorSymmetricAlgebras
 
 variable {X : TopCat.{u}}
   {Osharp : Sheaf (Opens.grothendieckTopology (X : Type u)) CommRingCat.{u}}
-  {F : SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
+  {F : SheafOfModules.{u} (Stacks.CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology (X : Type u)) Osharp)}
 
 /-- **The inclusion `det(F) ⟶ ⋀(F)` is a monomorphism.** The determinant is the coproduct of
 the degreewise annihilators and its inclusion is the coproduct of their inclusions; each of
 those is injective on every stalk, because a section of a submodule of a sheaf of modules whose
 germ vanishes vanishes on a smaller object (`injective_submoduleStalkι`). -/
-theorem determinantι_mono
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F) :
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinantι_mono
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology (X : Type u)) F) :
     Mono A.determinantι :=
-  SheafOfModules.mono_sigmaMap_of_injective_stalkMapL _ _
-    (fun n => (A.exteriorAnnihilator n).ι) fun y _ => injective_submoduleStalkι y
+  Stacks.SheafOfModules.mono_sigmaMap_of_injective_stalkMapL _ _
+    (fun n => (A.exteriorAnnihilator n).ι) fun y _ => Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.injective_submoduleStalkι y
 
 end SheafOfModules.TensorExteriorSymmetricAlgebras
 
@@ -612,7 +612,7 @@ end SheafOfModules.TensorExteriorSymmetricAlgebras
 
 namespace Stacks.SheafOfModules
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open _root_.AlgebraicGeometry RingedSpaceModuleAdjunction
 
 /-- **Tag 05NE, in the spellings the determinant development uses.** A flat sheaf of modules on
 a ringed space has flat stalks, for the module structure
@@ -642,7 +642,7 @@ namespace SheafOfModules.TensorExteriorSymmetricAlgebras
 
 section RingedSpace
 
-open AlgebraicGeometry RingedSpaceModuleAdjunction
+open AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 /-- **The stalks of the determinant of a flat sheaf of modules of finite presentation are
 invertible modules.** This is
@@ -655,13 +655,13 @@ uses, and *not* `structureSheafRing Y`: the two are definitionally equal, but on
 `SheafOfModules.TensorExteriorSymmetricAlgebras` is indexed by, since `structureSheafRing` is an
 anonymous constructor rather than an application of `toRingCat`. See the implementation notes of
 this file. -/
-theorem determinant_stalk_invertible_of_isFlat {Y : RingedSpace.{u, u}}
-    (G : SheafOfModules.{u} (structureSheafRing Y)) [G.IsFinitePresentation]
-    (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
-    (hflat : AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) G)
+theorem _root_.Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant_stalk_invertible_of_isFlat {Y : RingedSpace.{u, u}}
+    (G : SheafOfModules.{u} (Stacks.structureSheafRing Y)) [G.IsFinitePresentation]
+    (A : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology Y.carrier) G)
+    (hflat : Stacks.AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := Y.sheaf) G)
     (x : Y) :
     @Module.Invertible _ _ _ _ (Stacks.SheafOfModules.stalkModule A.determinant x) :=
-  determinant_stalk_invertible G A (Stacks.SheafOfModules.flat_stalk_of_isFlat G hflat) x
+  Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras.determinant_stalk_invertible G A (Stacks.SheafOfModules.flat_stalk_of_isFlat G hflat) x
 
 end RingedSpace
 

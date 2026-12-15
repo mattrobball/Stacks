@@ -60,7 +60,7 @@ morphism of ringed spaces; `restrictPushIso` is the isomorphism between the two.
 universe v₁ u₁ v₂ u₂ w u
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AlgebraicGeometry.ModuleBaseChange
 
@@ -165,7 +165,7 @@ variable {A : Type u₁} [Category.{v₁} A] [Abelian A]
 /-- A short exact sequence of additive functors which is short exact at every injective object
 gives, at a bounded below complex of injective objects, a distinguished triangle in `D⁺(B)`. -/
 private lemma exists_distTriang_plus_of_shortExact (i : F ⟶ G) (q : G ⟶ H) (hiq : i ≫ q = 0)
-    (hinj : ∀ Z : A, Injective Z → (NatTrans.appShortComplex i q hiq Z).ShortExact)
+    (hinj : ∀ Z : A, Injective Z → (CategoryTheory.NatTrans.appShortComplex i q hiq Z).ShortExact)
     (K : HomotopyCategory.Plus A) (hK : ∀ n : ℤ, Injective (K.obj.as.X n)) :
     ∃ (f : DerivedCategory.Plus.Qh.obj (F.mapHomotopyCategoryPlus.obj K) ⟶
           DerivedCategory.Plus.Qh.obj (G.mapHomotopyCategoryPlus.obj K))
@@ -175,7 +175,7 @@ private lemma exists_distTriang_plus_of_shortExact (i : F ⟶ G) (q : G ⟶ H) (
           (DerivedCategory.Plus.Qh.obj (F.mapHomotopyCategoryPlus.obj K))⟦(1 : ℤ)⟧),
       Triangle.mk f g δ ∈ distTriang (DerivedCategory.Plus B) :=
   exists_distTriang_plus_of_iso _ _ _ _
-    (triangleOfInjectiveCochainComplex_distinguished i q hiq hinj K.obj.as hK)
+    (CategoryTheory.triangleOfInjectiveCochainComplex_distinguished i q hiq hinj K.obj.as hK)
     (plusObjιIso _) (plusObjιIso _) (plusObjιIso _)
 
 end Devissage
@@ -222,7 +222,7 @@ private lemma modMvRes_comp_modMvDiff (A B : X.Opens) :
 `𝒪_X`-module**, which is [Stacks, Tag 01EA] read on sections. -/
 private lemma shortExact_modMv (A B : X.Opens)
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) (hM : Injective M) :
-    (NatTrans.appShortComplex (modMvRes A B) (modMvDiff A B)
+    (CategoryTheory.NatTrans.appShortComplex (modMvRes A B) (modMvDiff A B)
       (modMvRes_comp_modMvDiff A B) M).ShortExact :=
   Stacks.AlgebraicGeometry.MayerVietorisInjective.shortExact_mv_of_injective M hM A B
 

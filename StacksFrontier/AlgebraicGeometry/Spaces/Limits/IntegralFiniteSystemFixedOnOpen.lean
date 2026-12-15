@@ -45,15 +45,17 @@ preimages of `V` when the presentation is an isomorphism over `V`.
 * [Stacks Project, Tag 0GUM](https://stacks.math.columbia.edu/tag/0GUM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
 
 /-! ### Points of `X` as morphisms over `Y` -/
@@ -217,13 +219,13 @@ theorem isIso_toRelativeSpecPoints (hf : IsAffineHom B S hS f.hom) :
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_IntegralFiniteSystemFixedOnOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   CategoryTheory.Limits.functorCategoryHasLimitsOfShape
 
 /-- The pullback of two morphisms of presheaves on the big fppf site over `S`. -/
 local instance (priority := high) hasPullback_presheaf_IntegralFiniteSystemFixedOnOpen
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
@@ -368,7 +370,7 @@ theorem existsUnique_toRelativeSpecPoints_comp_app (hf : IsAffineHom B S hS f.ho
   rw [Equiv.apply_symm_apply]
   exact (key x').1 hx'
 
-variable {J : Type*} [Category J] [IsConnected J]
+variable {J : Type*} [Category J] [CategoryTheory.IsConnected J]
     {D : J ⥤ AlgebraSheaf.{u, u} B S hS Y.obj Y.property}
     (ι : D ⟶ (Functor.const J).obj (pushforwardAlgebra B S hS (Over.mk f)))
 
@@ -418,3 +420,4 @@ end Assembly
 end AlgebraicGeometry.Space
 
 end
+end Stacks

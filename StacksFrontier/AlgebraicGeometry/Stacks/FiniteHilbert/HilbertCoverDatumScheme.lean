@@ -66,18 +66,20 @@ formalisation.
 * [Stacks Project, Tag 0245](https://stacks.math.columbia.edu/tag/0245)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {d : ℕ}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {d : ℕ}
   {T : BigFppfOver B S hS} {ι : Type v} {X : ι → BigFppfOver B S hS} {g : ∀ i, X i ⟶ T}
-  (D : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).SieveDescentDatum
-    (Sieve.ofArrows X g))
+  (D : (CategoryTheory.Functor.SieveDescentDatum (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d))
+    (Sieve.ofArrows X g)))
 
 /-- **The fibre-product cover of the pairwise base attached to the first index, contracted.** The
 cover `Z i ×_{X i} (X i ×_T X j)` of `X i ×_T X j` is, read over `T`, the fibre product
@@ -119,12 +121,12 @@ read through the two contractions
 `AlgebraicGeometry.Stack.isPullback_datumCoverSource` and
 `AlgebraicGeometry.Stack.isPullback_datumCoverTarget`. -/
 def datumSchemeGluing (i j : ι) :
-    pullback
+    Limits.pullback
         ((BigFppfOver.toScheme B S hS).map
             (fiberCoverHom (D.obj (g i) (Sieve.ofArrows_mk X g i))) ≫
           (BigFppfOver.toScheme B S hS).map (g i))
         ((BigFppfOver.toScheme B S hS).map (g j)) ≅
-      pullback ((BigFppfOver.toScheme B S hS).map (g i))
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map (g i))
         ((BigFppfOver.toScheme B S hS).map
             (fiberCoverHom (D.obj (g j) (Sieve.ofArrows_mk X g j))) ≫
           (BigFppfOver.toScheme B S hS).map (g j)) :=
@@ -198,3 +200,4 @@ theorem datumSchemeGluing_hom_comp_snd (i j : ι) :
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

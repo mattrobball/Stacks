@@ -62,8 +62,8 @@ namespace Stacks.Duality.Lichtenbaum
 the former is the latter with its scalars restricted. -/
 theorem isZero_cohomologyOverField_iff (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) (F : X.Modules) (n : ℕ) :
-    IsZero (cohomologyOverField k f F n) ↔
-      IsZero (((moduleGlobalSections X).rightDerived n).obj F) := by
+    IsZero (AlgebraicGeometry.cohomologyOverField k f F n) ↔
+      IsZero (((AlgebraicGeometry.moduleGlobalSections X).rightDerived n).obj F) := by
   simp only [ModuleCat.isZero_iff_subsingleton]
   rfl
 
@@ -75,18 +75,18 @@ hypothesis `lichtenbaum`. -/
 theorem tfae_isZero_cohomologyOverField_of_lichtenbaum (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (d : ℕ)
     (hd : topologicalKrullDim X = d)
-    (lichtenbaum : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) [IsVariety k g] (G : Z.Modules)
-      [G.IsCoherent], ¬ IsZero (((moduleGlobalSections Z).rightDerived d).obj G) →
+    (lichtenbaum : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of k)) [AlgebraicGeometry.IsVariety k g] (G : Z.Modules)
+      [(Root.SheafOfModules.IsCoherent G)], ¬ IsZero (((AlgebraicGeometry.moduleGlobalSections Z).rightDerived d).obj G) →
         (d : WithBot ℕ∞) ≤ topologicalKrullDim Z ∧ (topologicalKrullDim Z = d → IsProper g)) :
     List.TFAE
-      [∀ (F : X.Modules) [F.IsCoherent], IsZero (cohomologyOverField k f F d),
-       ∀ (F : X.Modules) [F.IsQuasicoherent], IsZero (cohomologyOverField k f F d),
+      [∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)], IsZero (AlgebraicGeometry.cohomologyOverField k f F d),
+       ∀ (F : X.Modules) [F.IsQuasicoherent], IsZero (AlgebraicGeometry.cohomologyOverField k f F d),
        ∀ Z : irreducibleComponents X,
         let C := Scheme.IdealSheafData.vanishingIdeal (X := X)
           ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
         topologicalKrullDim C.subscheme = d → ¬ IsProper (C.subschemeι ≫ f)] := by
-  have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  tfae_have 1 ↔ 2 := forall_isZero_cohomologyOverField_isCoherent_iff_isQuasicoherent k f d
+  have : AlgebraicGeometry.IsNoetherian X := AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType f
+  tfae_have 1 ↔ 2 := AlgebraicGeometry.forall_isZero_cohomologyOverField_isCoherent_iff_isQuasicoherent k f d
   tfae_have 1 → 3 := fun h =>
     not_isProper_irreducibleComponent_of_forall_isZero_rightDerived k f d
       fun F _ => (isZero_cohomologyOverField_iff k f F d).mp (h F)
@@ -108,8 +108,8 @@ theorem tfae_isZero_cohomologyOverField (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] (d : ℕ)
     (hd : topologicalKrullDim X = d) :
     List.TFAE
-      [∀ (F : X.Modules) [F.IsCoherent], IsZero (cohomologyOverField k f F d),
-       ∀ (F : X.Modules) [F.IsQuasicoherent], IsZero (cohomologyOverField k f F d),
+      [∀ (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)], IsZero (AlgebraicGeometry.cohomologyOverField k f F d),
+       ∀ (F : X.Modules) [F.IsQuasicoherent], IsZero (AlgebraicGeometry.cohomologyOverField k f F d),
        ∀ Z : irreducibleComponents X,
         let C := Scheme.IdealSheafData.vanishingIdeal (X := X)
           ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩

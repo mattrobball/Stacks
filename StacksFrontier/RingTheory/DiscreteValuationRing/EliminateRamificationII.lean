@@ -49,11 +49,13 @@ an algebra, as `ratFunc_not_finiteType` records.
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct nonZeroDivisors
 
 universe uA uB uK uL v
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 /-- An algebraic base change of a field extension essentially of finite type has Artinian
 reduction. -/
@@ -554,3 +556,4 @@ theorem integralClosure_reducedTensorProduct_isNoetherian_and_spec_surjective
       (tensorProduct_includeRight_essFiniteType A B A') hqf
 
 end IsDiscreteValuationRing
+end Stacks

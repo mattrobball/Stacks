@@ -104,9 +104,10 @@ those objects.
 * [Stacks Project, Tag 0788](https://stacks.math.columbia.edu/tag/0788)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory
 
@@ -135,14 +136,15 @@ theorem GrothendieckTopology.ofArrows_skeleton_mem {J : GrothendieckTopology �
     (fromSkeletonToSkeletonIso W).inv, by simp⟩
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable (p : 𝒳 ⥤ 𝒞)
 
 /-- The fibres of a functor are locally small as soon as its total category is: the inclusion of
 a fibre is faithful. -/
 theorem locallySmall_fiber [LocallySmall.{w} 𝒳] (U : 𝒞) : LocallySmall.{w} (p.Fiber U) :=
-  ⟨fun _ _ => small_of_injective (f := fun φ => Fiber.fiberInclusion.map φ)
-    Faithful.map_injective⟩
+  ⟨fun _ _ => small_of_injective (f := fun φ => Functor.Fiber.fiberInclusion.map φ)
+    Functor.Faithful.map_injective⟩
 
 /-- **The transition morphism of two local identifications of one object of a fibre.** Let `x` lie
 in the fibre over `U`, let `ki : Vi ⟶ U` and `kj : Vj ⟶ U` be two morphisms and let `P` be an
@@ -156,8 +158,8 @@ data pinning down an isomorphism class which the objects `Zi` alone do not. -/
 noncomputable def fiberCocycle [p.IsFibered] {U Vi Vj P : 𝒞} {ki : Vi ⟶ U} {kj : Vj ⟶ U}
     {pr₁ : P ⟶ Vi} {pr₂ : P ⟶ Vj} (hpr : pr₁ ≫ ki = pr₂ ≫ kj)
     {x : p.Fiber U} {Zi : p.Fiber Vi} {Zj : p.Fiber Vj}
-    (αi : p.pullbackFiber x ki ≅ Zi) (αj : p.pullbackFiber x kj ≅ Zj) :
-    p.pullbackFiber Zi pr₁ ⟶ p.pullbackFiber Zj pr₂ :=
+    (αi : (pullbackFiber p x ki) ≅ Zi) (αj : (pullbackFiber p x kj) ≅ Zj) :
+    (pullbackFiber p Zi pr₁) ⟶ (pullbackFiber p Zj pr₂) :=
   (pullbackFiberIso αi pr₁).inv ≫ (pullbackFiberCompIso' x ki pr₁ (pr₁ ≫ ki) rfl).hom ≫
     (pullbackFiberCompIso' x kj pr₂ (pr₁ ≫ ki) hpr.symm).inv ≫ (pullbackFiberIso αj pr₂).hom
 
@@ -173,8 +175,8 @@ equality of transitions by cancelling the four identifications. -/
 lemma baseChangeFiberMor_eq_of_fiberCocycle_eq {U Vi Vj P : 𝒞} {ki : Vi ⟶ U} {kj : Vj ⟶ U}
     {pr₁ : P ⟶ Vi} {pr₂ : P ⟶ Vj} (hpr : pr₁ ≫ ki = pr₂ ≫ kj)
     {x y : p.Fiber U} {Zi : p.Fiber Vi} {Zj : p.Fiber Vj}
-    (αi : p.pullbackFiber x ki ≅ Zi) (αj : p.pullbackFiber x kj ≅ Zj)
-    (βi : p.pullbackFiber y ki ≅ Zi) (βj : p.pullbackFiber y kj ≅ Zj)
+    (αi : (pullbackFiber p x ki) ≅ Zi) (αj : (pullbackFiber p x kj) ≅ Zj)
+    (βi : (pullbackFiber p y ki) ≅ Zi) (βj : (pullbackFiber p y kj) ≅ Zj)
     (h : fiberCocycle p hpr αi αj = fiberCocycle p hpr βi βj) :
     baseChangeFiberMor (αi ≪≫ βi.symm).hom pr₁ (pr₁ ≫ ki) rfl (pr₁ ≫ ki) rfl =
       baseChangeFiberMor (αj ≪≫ βj.symm).hom pr₂ (pr₁ ≫ ki) hpr.symm (pr₁ ≫ ki) hpr.symm := by
@@ -198,10 +200,10 @@ family, so they assemble into a system over the sieve compatible with base chang
 `CategoryTheory.Functor.exists_fiberIso_of_locally` glues it. Only the sheaf condition is used,
 not effectivity of descent: nothing is constructed, two given objects are compared. -/
 theorem nonempty_iso_of_fiberCocycle_eq [HasPullbacks 𝒞] {J : GrothendieckTopology 𝒞} {U : 𝒞}
-    (hmor : ∀ a b : p.Fiber U, p.IsMorSheaf J U a b)
+    (hmor : ∀ a b : p.Fiber U, (IsMorSheaf p J U a b))
     {I : Type w} {V : I → 𝒞} {k : ∀ i, V i ⟶ U} (hk : Sieve.ofArrows V k ∈ J U)
     {x y : p.Fiber U} {Z : ∀ i, p.Fiber (V i)}
-    (α : ∀ i, p.pullbackFiber x (k i) ≅ Z i) (β : ∀ i, p.pullbackFiber y (k i) ≅ Z i)
+    (α : ∀ i, (pullbackFiber p x (k i)) ≅ Z i) (β : ∀ i, (pullbackFiber p y (k i)) ≅ Z i)
     (h : ∀ i j, fiberCocycle p (pullback.condition (f := k i) (g := k j)) (α i) (α j) =
       fiberCocycle p (pullback.condition (f := k i) (g := k j)) (β i) (β j)) :
     Nonempty (x ≅ y) := by
@@ -251,8 +253,8 @@ them, and a transition morphism over the chosen fibre product of each pair of th
 private abbrev FiberCode (U : 𝒞) : Type (max (max (max uz u₁) v₁) v₂) :=
   Σ (s : Set (Σ c : Skeleton 𝒞, ((fromSkeleton 𝒞).obj c ⟶ U)))
     (Z : ∀ a : s, Zs ((fromSkeleton 𝒞).obj a.val.1)),
-    ∀ ab : s × s, (p.pullbackFiber (ZZ _ (Z ab.1)) (pullback.fst ab.1.val.2 ab.2.val.2) ⟶
-      p.pullbackFiber (ZZ _ (Z ab.2)) (pullback.snd ab.1.val.2 ab.2.val.2))
+    ∀ ab : s × s, ((pullbackFiber p (ZZ _ (Z ab.1)) (pullback.fst ab.1.val.2 ab.2.val.2)) ⟶
+      (pullbackFiber p (ZZ _ (Z ab.2)) (pullback.snd ab.1.val.2 ab.2.val.2)))
 
 /-- That a code is the local data of the object `x` of the fibre over `U`: its arrows cover `U`,
 and `x` is identified over each of them with the recorded member of the small family, by a family
@@ -260,7 +262,7 @@ whose transition morphisms are the recorded ones. -/
 private def IsFiberCode (J : GrothendieckTopology 𝒞) {U : 𝒞} (x : p.Fiber U)
     (cd : FiberCode p ZZ U) : Prop :=
   (Sieve.ofArrows (fun i : cd.1 => (fromSkeleton 𝒞).obj i.val.1) (fun i => i.val.2) ∈ J U) ∧
-    ∃ α : ∀ i : cd.1, p.pullbackFiber x i.val.2 ≅ ZZ _ (cd.2.1 i),
+    ∃ α : ∀ i : cd.1, (pullbackFiber p x i.val.2) ≅ ZZ _ (cd.2.1 i),
       ∀ i j, cd.2.2 (i, j) = fiberCocycle p pullback.condition (α i) (α j)
 
 /-- Every object of the fibre over `U` which is locally isomorphic to a member of the small family
@@ -269,7 +271,7 @@ still cover by `CategoryTheory.GrothendieckTopology.ofArrows_skeleton_mem`, the 
 family given over them, and the transition morphisms of the identifications. -/
 private theorem exists_isFiberCode {J : GrothendieckTopology 𝒞} {U : 𝒞} (x : p.Fiber U)
     (hZ : ∃ R ∈ J U, ∀ ⦃T : 𝒞⦄ ⦃k : T ⟶ U⦄, R.arrows k →
-      ∃ z : Zs T, Nonempty (p.pullbackFiber x k ≅ ZZ T z)) :
+      ∃ z : Zs T, Nonempty ((pullbackFiber p x k) ≅ ZZ T z)) :
     ∃ cd : FiberCode p ZZ U, IsFiberCode p ZZ J x cd := by
   classical
   obtain ⟨R, hR, hlift⟩ := hZ
@@ -283,7 +285,7 @@ private theorem exists_isFiberCode {J : GrothendieckTopology 𝒞} {U : 𝒞} (x
 record the same covering family, the same objects over it and the same transitions, which is the
 hypothesis of `CategoryTheory.Functor.nonempty_iso_of_fiberCocycle_eq`. -/
 private theorem nonempty_iso_of_isFiberCode {J : GrothendieckTopology 𝒞} {U : 𝒞}
-    (hmor : ∀ a b : p.Fiber U, p.IsMorSheaf J U a b) {x y : p.Fiber U} {cd : FiberCode p ZZ U}
+    (hmor : ∀ a b : p.Fiber U, (IsMorSheaf p J U a b)) {x y : p.Fiber U} {cd : FiberCode p ZZ U}
     (hx : IsFiberCode p ZZ J x cd) (hy : IsFiberCode p ZZ J y cd) : Nonempty (x ≅ y) := by
   obtain ⟨hcov, α, hα⟩ := hx
   obtain ⟨-, β, hβ⟩ := hy
@@ -300,9 +302,9 @@ The isomorphism class of an object is sent to the code of
 the same code are isomorphic. -/
 theorem small_skeleton_fiber_of_exists_localIso [Small.{w} (Skeleton 𝒞)]
     [LocallySmall.{w} 𝒞] [LocallySmall.{w} 𝒳] [∀ V, Small.{w} (Zs V)]
-    {J : GrothendieckTopology 𝒞} (hmor : ∀ (V : 𝒞) (a b : p.Fiber V), p.IsMorSheaf J V a b)
+    {J : GrothendieckTopology 𝒞} (hmor : ∀ (V : 𝒞) (a b : p.Fiber V), (IsMorSheaf p J V a b))
     (hZ : ∀ (V : 𝒞) (x : p.Fiber V), ∃ R ∈ J V, ∀ ⦃T : 𝒞⦄ ⦃k : T ⟶ V⦄, R.arrows k →
-      ∃ z : Zs T, Nonempty (p.pullbackFiber x k ≅ ZZ T z))
+      ∃ z : Zs T, Nonempty ((pullbackFiber p x k) ≅ ZZ T z))
     (U : 𝒞) : Small.{w} (Skeleton (p.Fiber U)) := by
   have hls : ∀ V : 𝒞, LocallySmall.{w} (p.Fiber V) := fun V => locallySmall_fiber p V
   choose Φ hΦ using fun Q : Skeleton (p.Fiber U) =>
@@ -318,9 +320,9 @@ essentially small: its isomorphism classes are `w`-small, and it is locally smal
 is. -/
 theorem essentiallySmall_fiber_of_exists_localIso [Small.{w} (Skeleton 𝒞)]
     [LocallySmall.{w} 𝒞] [LocallySmall.{w} 𝒳] [∀ V, Small.{w} (Zs V)]
-    {J : GrothendieckTopology 𝒞} (hmor : ∀ (V : 𝒞) (a b : p.Fiber V), p.IsMorSheaf J V a b)
+    {J : GrothendieckTopology 𝒞} (hmor : ∀ (V : 𝒞) (a b : p.Fiber V), (IsMorSheaf p J V a b))
     (hZ : ∀ (V : 𝒞) (x : p.Fiber V), ∃ R ∈ J V, ∀ ⦃T : 𝒞⦄ ⦃k : T ⟶ V⦄, R.arrows k →
-      ∃ z : Zs T, Nonempty (p.pullbackFiber x k ≅ ZZ T z))
+      ∃ z : Zs T, Nonempty ((pullbackFiber p x k) ≅ ZZ T z))
     (U : 𝒞) : EssentiallySmall.{w} (p.Fiber U) :=
   (essentiallySmall_iff (p.Fiber U)).2
     ⟨small_skeleton_fiber_of_exists_localIso p ZZ hmor hZ U, locallySmall_fiber p U⟩
@@ -332,12 +334,13 @@ end Functor
 end CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The fibres of an algebraic stack are essentially small.** The categories of scheme-valued
 points of an algebraic stack over `S` have only `u`-many isomorphism classes, `u` being the
@@ -392,3 +395,4 @@ instance essentiallySmall_flatFppf_algebraicStack (𝒳 : AlgebraicStacks.{u, w}
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -97,15 +97,17 @@ in this development; "flat over `Y`" in Stacks 0CW5 is membership of every point
 * [Stacks Project, Tag 05K6](https://stacks.math.columbia.edu/tag/05K6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -223,3 +225,4 @@ theorem isPureRelative_iff_isUniversallyPureRelative (P : PrePureSituation.{u, u
 end AlgebraicGeometry.Space
 
 end
+end Stacks

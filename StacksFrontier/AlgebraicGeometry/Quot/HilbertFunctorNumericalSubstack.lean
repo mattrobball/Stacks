@@ -69,6 +69,7 @@ and `hlc`, and the open-and-closed conditions of Stacks 0DND (`B` locally Noethe
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
@@ -76,15 +77,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
   (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
   (N : NumericalSituation.{u, v, u} B S hS (structureSheafQuotSituation f hf).toCoherentSituation)
 
@@ -125,7 +127,7 @@ theorem mem_numericalHilbertCondition_iff {T : (BigFppfOver B S hS)ᵒᵖ}
 theorem relative_closedImmersion_flat_numericalHilbertCondition_of_isLocallyConstant
     (hlc : ∀ A i, IsLocallyConstant (N.numericalEuler A i)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertCondition f hf hbc).ι :=
   relative_closedImmersion_flat_hilbertCondition_of_isLocallyConstant f hf hbc hlc N.P
@@ -136,7 +138,7 @@ theorem relative_openImmersion_closedImmersion_numericalHilbertCondition_of_isLo
     [Finite N.I] (hlc : ∀ A i, IsLocallyConstant (N.numericalEuler A i)) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertCondition f hf hbc).ι :=
   relative_openImmersion_closedImmersion_hilbertCondition_of_isLocallyConstant f hf hbc hlc N.P
@@ -147,7 +149,7 @@ theorem relative_closedImmersion_flat_numericalHilbertCondition_of_isFlatClosed
     (hQ : CoherentSituation.IsFlatClosedCondition
       (structureSheafQuotSituation f hf).toCoherentSituation N.HasNumericalInvariants) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @Flat.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} ⊓ @AlgebraicGeometry.Flat.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertCondition f hf hbc).ι :=
   relative_closedImmersion_flat_hilbertCondition_ι f hf
@@ -161,7 +163,7 @@ theorem relative_openImmersion_closedImmersion_numericalHilbertCondition_of_isOp
       (structureSheafQuotSituation f hf).toCoherentSituation N.HasNumericalInvariants) :
     (MorphismProperty.inverseImage
       (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} ⊓
-        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        @_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).relative uliftYoneda.{u + 1}
         (numericalHilbertCondition f hf hbc).ι :=
   relative_openImmersion_closedImmersion_hilbertCondition_ι f hf
@@ -197,3 +199,4 @@ end Assertions
 end AlgebraicGeometry.Space
 
 end
+end Stacks

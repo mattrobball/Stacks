@@ -40,16 +40,18 @@ positive dimension.
 * [Stacks Project, Tag 06LN](https://stacks.math.columbia.edu/tag/06LN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Base change of finite étale covers along an isomorphism is fully faithful. -/
-noncomputable def finiteEtaleBaseChangeFullyFaithfulOfIsIso {X Y : Scheme.{u}} (i : X ⟶ Y)
+noncomputable def finiteEtaleBaseChangeFullyFaithfulOfIsIso {X Y : AlgebraicGeometry.Scheme.{u}} (i : X ⟶ Y)
     [IsIso i] : (finiteEtaleBaseChange i).FullyFaithful := by
   let a := (finiteEtaleBaseChangeComp (inv i) i (𝟙 Y) (IsIso.inv_hom_id i).symm).symm ≪≫
     finiteEtaleBaseChangeId
@@ -60,7 +62,7 @@ noncomputable def finiteEtaleBaseChangeFullyFaithfulOfIsIso {X Y : Scheme.{u}} (
 
 /-- Full faithfulness of base change of finite étale covers is invariant under precomposition
 with an isomorphism. -/
-theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_iso {T T' S : Scheme.{u}} (e : T ≅ T')
+theorem nonempty_fullyFaithful_finiteEtaleBaseChange_of_iso {T T' S : AlgebraicGeometry.Scheme.{u}} (e : T ≅ T')
     (g : T' ⟶ S) (h : T ⟶ S) (hh : h = e.hom ≫ g)
     (H : Nonempty (finiteEtaleBaseChange g).FullyFaithful) :
     Nonempty (finiteEtaleBaseChange h).FullyFaithful :=
@@ -145,7 +147,7 @@ theorem isConnectedPuncturedStrictHenselization_of_isRegularLocalRing (R : Type 
 /-- A point outside a dense open of a locally Noetherian scheme has a local ring of positive
 dimension: a point whose local ring has dimension zero is a generic point of an irreducible
 component, and those lie in every dense open. -/
-theorem ringKrullDim_stalk_ne_zero_of_notMem_of_dense {X : Scheme.{u}} [IsLocallyNoetherian X]
+theorem ringKrullDim_stalk_ne_zero_of_notMem_of_dense {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X]
     {U : X.Opens} (hU : Dense (U : Set X)) (x : X) (hx : x ∉ U) :
     ringKrullDim (X.presheaf.stalk x) ≠ 0 := fun hdim ↦
   hx (scheme_genericPoints_mem_dense_open X U.is_open' hU
@@ -155,13 +157,13 @@ theorem ringKrullDim_stalk_ne_zero_of_notMem_of_dense {X : Scheme.{u}} [IsLocall
 locally Noetherian, `U ⊆ X` a dense open with `𝒪_{X, x}` regular for every `x ∉ U`, and `A ⊆ X`
 an affine open. Then base change of finite étale covers along `U ∩ A ⟶ A` is fully faithful. -/
 theorem nonempty_fullyFaithful_finiteEtaleBaseChange_inf_of_isRegularLocalRing
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hU : Dense (U : Set X))
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hU : Dense (U : Set X))
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) (A : X.affineOpens) :
     Nonempty (finiteEtaleBaseChange
         (X.homOfLE (inf_le_right : U ⊓ A.val ≤ A.val))).FullyFaithful := by
   let W : (A.val : X.Opens).toScheme.Opens := A.val.ι ⁻¹ᵁ U
-  have : IsAffine (A.val : X.Opens).toScheme := A.property
-  have : IsNoetherian (A.val : X.Opens).toScheme := {}
+  have : AlgebraicGeometry.IsAffine (A.val : X.Opens).toScheme := A.property
+  have : AlgebraicGeometry.IsNoetherian (A.val : X.Opens).toScheme := {}
   have hFF := fullyFaithful_finiteEtaleBaseChange_of_dense_of_noetherianSpace
     (A.val : X.Opens).toScheme W (hU.preimage A.val.ι.isOpenEmbedding.isOpenMap) (fun y hy ↦ by
       have hy' : A.val.ι y ∉ U := hy
@@ -174,13 +176,14 @@ theorem nonempty_fullyFaithful_finiteEtaleBaseChange_inf_of_isRegularLocalRing
       exact ringKrullDim_stalk_ne_zero_of_notMem_of_dense hU _ hy')
   -- Identify `U ⊓ A` with the preimage of `U` in `A`.
   have hEq : U ⊓ A.val = A.val.ι ''ᵁ W := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_comm]
+    rw [AlgebraicGeometry.Scheme.Hom.image_preimage_eq_opensRange_inf, AlgebraicGeometry.Scheme.Opens.opensRange_ι, inf_comm]
   let e : (U ⊓ A.val).toScheme ≅ W.toScheme := X.isoOfEq hEq ≪≫ (A.val.ι.isoImage W).symm
   refine nonempty_fullyFaithful_finiteEtaleBaseChange_of_iso e W.ι _ ?_ hFF
   apply (cancel_mono A.val.ι).1
-  simp only [Category.assoc, Scheme.homOfLE_ι, e, Iso.trans_hom, Iso.symm_hom,
-    Scheme.Hom.isoImage_inv_ι, Scheme.isoOfEq_hom_ι]
+  simp only [Category.assoc, AlgebraicGeometry.Scheme.homOfLE_ι, e, Iso.trans_hom, Iso.symm_hom,
+    AlgebraicGeometry.Scheme.Hom.isoImage_inv_ι, AlgebraicGeometry.Scheme.isoOfEq_hom_ι]
 
 end AlgebraicGeometry
 
 end
+end Stacks

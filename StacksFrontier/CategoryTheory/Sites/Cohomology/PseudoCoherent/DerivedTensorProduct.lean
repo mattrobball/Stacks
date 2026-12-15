@@ -251,7 +251,7 @@ section Site
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{0, 0, 0})
+variable (X : AlgebraicGeometry.RingedSite.{0, 0, 0})
 variable [HasSheafify X.J AddCommGrpCat.{0}]
 variable [X.J.WEqualsLocallyBijective AddCommGrpCat.{0}]
 variable [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{0}]
@@ -308,7 +308,7 @@ private theorem isLE_restrictComplex_of_hom
   have := Stacks.Homology.isLE_mapDerivedCategory_obj
     (_root_.SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g)
     (DerivedCategory.Q.obj (X.restrictComplex K V)) a
-  exact DerivedCategory.TStructure.t.isLE_of_iso (RingedSite.restrictComplexOverMapIso X K g) a
+  exact DerivedCategory.TStructure.t.isLE_of_iso (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g) a
 
 /-- A bound on the cohomology of a complex of `O`-modules bounds that of its restriction to any
 slice, restriction being exact. -/
@@ -376,16 +376,16 @@ private theorem hasApprox_of_arrow
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g hP,
     ((_root_.SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g
       ).mapDerivedCategoryFactors.app P).inv ≫
-      F.map (DerivedCategory.Q.map α) ≫ (RingedSite.restrictComplexOverMapIso X K g).hom, ?_, ?_⟩
+      F.map (DerivedCategory.Q.map α) ≫ (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g).hom, ?_, ?_⟩
   · intro j hj
     have := hFiso.1 j hj
     have h₁ := ((_root_.SheafOfModules.overMap.{0} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) g
       ).mapDerivedCategoryFactors.app P).isIso_inv
-    have h₂ := (RingedSite.restrictComplexOverMapIso X K g).isIso_hom
+    have h₂ := (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g).isIso_hom
     rw [Functor.map_comp, Functor.map_comp]
     infer_instance
   · have := hFiso.2
-    have h₂ := (RingedSite.restrictComplexOverMapIso X K g).isIso_hom
+    have h₂ := (AlgebraicGeometry.RingedSite.restrictComplexOverMapIso X K g).isIso_hom
     rw [Functor.map_comp, Functor.map_comp]
     exact epi_comp' (IsIso.epi_of_iso _) (epi_comp' hFiso.2 (IsIso.epi_of_iso _))
 
@@ -470,7 +470,7 @@ private theorem isStrictlyPerfect_zero (V : X.C) :
   · intro i hi
     simp only [Set.mem_ofPred_eq] at hi
     exact False.elim (hi (hX i))
-  · exact _root_.IsDirectSummandOfFiniteFree.of_isZero
+  · exact IsDirectSummandOfFiniteFree.of_isZero
       ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).over V) (hX i)
 
 /-- **An object of `D(O)` whose cohomology vanishes in every degree at least `t` is
@@ -723,7 +723,7 @@ section Canonical
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (X : RingedSite.{0, 0, 0})
+variable (X : AlgebraicGeometry.RingedSite.{0, 0, 0})
 
 /-- **Stacks 09J9, part (1).** Let `(C, O)` be a ringed site and let `K`, `L` be objects of
 `D(O)`. If `K` is `n`-pseudo-coherent with `H^i(K) = 0` for `i > a`, and `L` is

@@ -43,9 +43,9 @@ formal one of `Stacks.ChaoticSite.derivedCompositeOfCellularImage`.
 * [Stacks Project, Tag 0794](https://stacks.math.columbia.edu/tag/0794)
 -/
 
-attribute [local instance] CommAlgCat.hasSheafify_polynomialTopology
-attribute [local instance] CommAlgCat.hasSheafify_polynomialTowerTopology
-attribute [local instance] CommAlgCat.polynomialTowerThird_isContinuous
+attribute [local instance] Stacks.CommAlgCat.hasSheafify_polynomialTopology
+attribute [local instance] Stacks.CommAlgCat.hasSheafify_polynomialTowerTopology
+attribute [local instance] Stacks.CommAlgCat.polynomialTowerThird_isContinuous
 
 @[expose] public noncomputable section
 
@@ -150,51 +150,51 @@ variable {A : Type u} [CommRing A] {B : Type u} [CommRing B] [Algebra A B]
 
 section Bot
 
-variable [(polynomialTowerThird A B C).IsContinuous ⊥ ⊥]
+variable [(Stacks.CommAlgCat.polynomialTowerThird A B C).IsContinuous ⊥ ⊥]
 
-variable (U : PolynomialAugmentation B (towerRelativeAlgebra B C))
+variable (U : Stacks.CommAlgCat.PolynomialAugmentation B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
 
 /-- **Lower shriek along `u₃`, evaluated at `(Q̄ → C)`, is the colimit over the fibre**: the
 left Kan extension along `u₃` evaluated there is the colimit over the costructured arrows of `u₃`
 over `(Q̄ → C)`, which are the small model of the site of towers over `Q̄`. -/
-def lowerShriekThirdEvaluationIso :
-    (polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} ⊥ ⊥ ⋙
+def _root_.Stacks.CommAlgCat.lowerShriekThirdEvaluationIso :
+    (Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} ⊥ ⊥ ⋙
         sheafToPresheaf ⊥ AddCommGrpCat.{u + 1} ⋙
           (evaluation _ AddCommGrpCat.{u + 1}).obj (op (op U)) ≅
-      sheafToPresheaf ⊥ AddCommGrpCat.{u + 1} ⋙ fibreRestriction A U ⋙ colim :=
+      sheafToPresheaf ⊥ AddCommGrpCat.{u + 1} ⋙ Stacks.CommAlgCat.fibreRestriction A U ⋙ colim :=
   Functor.isoWhiskerRight (Functor.sheafPullbackConstruction.sheafPullbackIso
-      (polynomialTowerThird A B C) AddCommGrpCat.{u + 1} ⊥ ⊥) _ ≪≫
+      (Stacks.CommAlgCat.polynomialTowerThird A B C) AddCommGrpCat.{u + 1} ⊥ ⊥) _ ≪≫
     Functor.isoWhiskerLeft (sheafToPresheaf ⊥ AddCommGrpCat.{u + 1} ⋙
-        (polynomialTowerThird A B C).op.lan)
+        (Stacks.CommAlgCat.polynomialTowerThird A B C).op.lan)
       (Functor.isoWhiskerRight
         (presheafToSheafCompSheafToPresheafIsoBot (𝒜 := AddCommGrpCat.{u + 1}))
         ((evaluation _ AddCommGrpCat.{u + 1}).obj (op (op U))) ≪≫
         Functor.leftUnitor _) ≪≫
     Functor.isoWhiskerLeft (sheafToPresheaf ⊥ AddCommGrpCat.{u + 1})
-      (lanCompEvaluationIsoColim (polynomialTowerThird A B C).op AddCommGrpCat.{u + 1}
+      (lanCompEvaluationIsoColim (Stacks.CommAlgCat.polynomialTowerThird A B C).op AddCommGrpCat.{u + 1}
         (op (op U)) ≪≫
-        Functor.isoWhiskerLeft _ (Functor.Final.colimIso (fibreSiteToCostructured A U)).symm)
+        Functor.isoWhiskerLeft _ (Functor.Final.colimIso (Stacks.CommAlgCat.fibreSiteToCostructured A U)).symm)
 
 variable (A B C) in
 /-- The class of abelian sheaves on `C_{C/B/A}` acyclic on the fibres of `u₃`. -/
-abbrev IsFibreAcyclicSheaf :
-    ObjectProperty (Sheaf (⊥ : GrothendieckTopology (polynomialTowerSite A B C))
+abbrev _root_.Stacks.CommAlgCat.IsFibreAcyclicSheaf :
+    ObjectProperty (Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C))
       AddCommGrpCat.{u + 1}) :=
-  fun M => IsFibreAcyclic A B C M.obj
+  fun M => Stacks.CommAlgCat.IsFibreAcyclic A B C M.obj
 
 open ZeroObject in
 /-- The class of abelian sheaves acyclic on the fibres of `u₃` contains a zero object. -/
-instance : (IsFibreAcyclicSheaf A B C).ContainsZero :=
-  ⟨⟨0, isZero_zero _, isFibreAcyclic_of_isZero
+instance _root_.Stacks.CommAlgCat.instContainsZeroSheafPolynomialTowerSiteBotGrothendieckTopologyAddCommGrpCatIsFibreAcyclicSheaf : (Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C).ContainsZero :=
+  ⟨⟨0, isZero_zero _, Stacks.CommAlgCat.isFibreAcyclic_of_isZero
     (Functor.map_isZero (sheafToPresheaf _ _) (isZero_zero _))⟩⟩
 
-omit [(polynomialTowerThird A B C).IsContinuous ⊥ ⊥] in
+omit [(Stacks.CommAlgCat.polynomialTowerThird A B C).IsContinuous ⊥ ⊥] in
 /-- Acyclicity on the fibres is closed under finite direct sums of sheaves. -/
-lemma isFibreAcyclicSheaf_biprod (M N : Sheaf (⊥ : GrothendieckTopology (polynomialTowerSite A B C))
+lemma _root_.Stacks.CommAlgCat.isFibreAcyclicSheaf_biprod (M N : Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C))
       AddCommGrpCat.{u + 1})
-    (hM : IsFibreAcyclicSheaf A B C M) (hN : IsFibreAcyclicSheaf A B C N) :
-    IsFibreAcyclicSheaf A B C (M ⊞ N) := fun U n => by
-  let T := sheafToPresheaf ⊥ AddCommGrpCat.{u + 1} ⋙ fibreHomologyFunctor A U (n + 1)
+    (hM : Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C M) (hN : Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C N) :
+    Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C (M ⊞ N) := fun U n => by
+  let T := sheafToPresheaf ⊥ AddCommGrpCat.{u + 1} ⋙ Stacks.CommAlgCat.fibreHomologyFunctor A U (n + 1)
   have hG : IsZero (T.obj M) := hM U n
   have hG' : IsZero (T.obj N) := hN U n
   change IsZero (T.obj (M ⊞ N))
@@ -202,13 +202,13 @@ lemma isFibreAcyclicSheaf_biprod (M N : Sheaf (⊥ : GrothendieckTopology (polyn
     hG.eq_of_tgt (T.map biprod.fst) 0, hG'.eq_of_tgt (T.map biprod.snd) 0, zero_comp, zero_comp,
     add_zero]
 
-omit [(polynomialTowerThird A B C).IsContinuous ⊥ ⊥] in
+omit [(Stacks.CommAlgCat.polynomialTowerThird A B C).IsContinuous ⊥ ⊥] in
 /-- Every abelian sheaf on `C_{C/B/A}` is a quotient of one acyclic on the fibres of `u₃`. -/
-lemma exists_epi_isFibreAcyclicSheaf
-    (M : Sheaf (⊥ : GrothendieckTopology (polynomialTowerSite A B C)) AddCommGrpCat.{u + 1}) :
-    ∃ (M' : Sheaf (⊥ : GrothendieckTopology (polynomialTowerSite A B C)) AddCommGrpCat.{u + 1})
-      (_ : IsFibreAcyclicSheaf A B C M') (p : M' ⟶ M), Epi p := by
-  obtain ⟨G', hG', p, hp⟩ := exists_epi_isFibreAcyclic A B C M.obj
+lemma _root_.Stacks.CommAlgCat.exists_epi_isFibreAcyclicSheaf
+    (M : Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C)) AddCommGrpCat.{u + 1}) :
+    ∃ (M' : Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C)) AddCommGrpCat.{u + 1})
+      (_ : Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C M') (p : M' ⟶ M), Epi p := by
+  obtain ⟨G', hG', p, hp⟩ := Stacks.CommAlgCat.exists_epi_isFibreAcyclic A B C M.obj
   refine ⟨⟨G', Presheaf.isSheaf_bot G'⟩, hG', ⟨p⟩, ?_⟩
   exact (sheafToPresheaf ⊥ AddCommGrpCat.{u + 1}).epi_of_epi_map hp
 
@@ -216,11 +216,11 @@ open ZeroObject in
 /-- **Stacks 0794's acyclicity hypothesis for lower shriek along `u₃`**: a bounded above acyclic
 complex of abelian sheaves acyclic on the fibres of `u₃` has acyclic lower shriek, because its
 evaluation at `(Q̄ → C)` is the colimit over the fibre. -/
-lemma acyclic_lowerShriekThird (a : ℤ)
-    (K : CochainComplex (Sheaf (⊥ : GrothendieckTopology (polynomialTowerSite A B C))
+lemma _root_.Stacks.CommAlgCat.acyclic_lowerShriekThird (a : ℤ)
+    (K : CochainComplex (Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C))
       AddCommGrpCat.{u + 1}) ℤ) (_ : K.IsStrictlyLE a)
-    (hK : ∀ n, IsFibreAcyclicSheaf A B C (K.X n)) (hac : K.Acyclic) :
-    ((((polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} ⊥ ⊥).mapHomologicalComplex
+    (hK : ∀ n, Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C (K.X n)) (hac : K.Acyclic) :
+    ((((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} ⊥ ⊥).mapHomologicalComplex
       (ComplexShape.up ℤ)).obj K).Acyclic := by
   refine acyclic_of_forall_evaluation _ fun y => ?_
   let K' := ((sheafToPresheaf ⊥ AddCommGrpCat.{u + 1}).mapHomologicalComplex
@@ -233,23 +233,23 @@ lemma acyclic_lowerShriekThird (a : ℤ)
       (ComplexShape.up ℤ)).map (0 : K ⟶ 0)) (HomologicalComplex.acyclic_of_isZero _
       (Functor.map_isZero ((sheafToPresheaf ⊥ AddCommGrpCat.{u + 1}).mapHomologicalComplex
         (ComplexShape.up ℤ)) (isZero_zero (CochainComplex (Sheaf (⊥ : GrothendieckTopology
-          (polynomialTowerSite A B C)) AddCommGrpCat.{u + 1}) ℤ))))
-  have h := acyclic_colim_fibreRestriction y.unop.unop K' a hK'a hK hK'ac
+          (Stacks.CommAlgCat.polynomialTowerSite A B C)) AddCommGrpCat.{u + 1}) ℤ))))
+  have h := Stacks.CommAlgCat.acyclic_colim_fibreRestriction y.unop.unop K' a hK'a hK hK'ac
   exact acyclic_of_quasiIso' ((NatIso.mapHomologicalComplex
-    (lowerShriekThirdEvaluationIso (A := A) y.unop.unop) (ComplexShape.up ℤ)).app K).hom h
+    (Stacks.CommAlgCat.lowerShriekThirdEvaluationIso (A := A) y.unop.unop) (ComplexShape.up ℤ)).app K).hom h
 
 variable (A B C) in
 /-- **`g₃⁻¹` is fully faithful**: restriction of abelian sheaves along `u₃` is restriction of
 abelian presheaves, whose left adjoint, the left Kan extension, has an invertible counit
 (`CommAlgCat.isIso_lanAdjunction_counit_app`). -/
-def fullyFaithfulThirdInverseImage :
-    ((polynomialTowerThird A B C).sheafPushforwardContinuous
+def _root_.Stacks.CommAlgCat.fullyFaithfulThirdInverseImage :
+    ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} ⊥ ⊥).FullyFaithful :=
-  have : ∀ M, IsIso (((polynomialTowerThird A B C).op.lanAdjunction
-      AddCommGrpCat.{u + 1}).counit.app M) := fun M => isIso_lanAdjunction_counit_app A B C M
-  have : IsIso ((polynomialTowerThird A B C).op.lanAdjunction AddCommGrpCat.{u + 1}).counit :=
+  have : ∀ M, IsIso (((Stacks.CommAlgCat.polynomialTowerThird A B C).op.lanAdjunction
+      AddCommGrpCat.{u + 1}).counit.app M) := fun M => Stacks.CommAlgCat.isIso_lanAdjunction_counit_app A B C M
+  have : IsIso ((Stacks.CommAlgCat.polynomialTowerThird A B C).op.lanAdjunction AddCommGrpCat.{u + 1}).counit :=
     NatIso.isIso_of_isIso_app _
-  let ff := ((polynomialTowerThird A B C).op.lanAdjunction
+  let ff := ((Stacks.CommAlgCat.polynomialTowerThird A B C).op.lanAdjunction
     AddCommGrpCat.{u + 1}).fullyFaithfulROfIsIsoCounit
   { preimage := fun {_ _} φ => ⟨ff.preimage φ.hom⟩
     map_preimage := fun φ => Sheaf.hom_ext (ff.map_preimage φ.hom)
@@ -260,61 +260,61 @@ end Bot
 
 section Statement
 
-variable (J : GrothendieckTopology (polynomialTowerSite A B C))
-  (K : GrothendieckTopology (polynomialSite B (towerRelativeAlgebra B C)))
+variable (J : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C))
+  (K : GrothendieckTopology (Stacks.CommAlgCat.polynomialSite B (Stacks.CommAlgCat.towerRelativeAlgebra B C)))
 
 /-- **Tag 08QW, the case `i = 3`, for topologies equal to the chaotic ones.** -/
-def derivedLowerShriekThirdInverseImageIsoOfEqBot (hJ : J = ⊥) (hK : K = ⊥)
+def _root_.Stacks.CommAlgCat.derivedLowerShriekThirdInverseImageIsoOfEqBot (hJ : J = ⊥) (hK : K = ⊥)
     [HasSheafify J AddCommGrpCat.{u + 1}] [HasSheafify K AddCommGrpCat.{u + 1}]
-    [(polynomialTowerThird A B C).IsContinuous J K]
+    [(Stacks.CommAlgCat.polynomialTowerThird A B C).IsContinuous J K]
     (L : DerivedCategory (Sheaf J AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf K AddCommGrpCat.{u + 1}))
     (α : DerivedCategory.Qh ⋙ L ⟶
-      ((polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} J K).mapHomotopyCategory
+      ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} J K).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso (Sheaf J AddCommGrpCat.{u + 1})
       (ComplexShape.up ℤ))]
     (G : DerivedCategory (Sheaf K AddCommGrpCat.{u + 1}) ⥤
       DerivedCategory (Sheaf J AddCommGrpCat.{u + 1}))
     (e : DerivedCategory.Qh ⋙ G ≅
-      ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+      ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
         J K).mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) :
     G ⋙ L ≅ 𝟭 _ := by
   subst hJ
   subst hK
-  let ff := fullyFaithfulThirdInverseImage A B C
-  have : ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+  let ff := Stacks.CommAlgCat.fullyFaithfulThirdInverseImage A B C
+  have : ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
     ⊥ ⊥).Full := ff.full
-  have : ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+  have : ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
     ⊥ ⊥).Faithful := ff.faithful
   have := preservesFiniteLimits_sheafPushforwardContinuous_bot AddCommGrpCat.{u + 1}
-    (polynomialTowerThird A B C)
+    (Stacks.CommAlgCat.polynomialTowerThird A B C)
   have := preservesFiniteColimits_sheafPushforwardContinuous_bot AddCommGrpCat.{u + 1}
-    (polynomialTowerThird A B C)
+    (Stacks.CommAlgCat.polynomialTowerThird A B C)
   have : PreservesColimitsOfSize.{0, 0}
-      ((polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} ⊥ ⊥) :=
-    ((polynomialTowerThird A B C).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
+      ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1} ⊥ ⊥) :=
+    ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafAdjunctionContinuous AddCommGrpCat.{u + 1}
       ⊥ ⊥).leftAdjoint_preservesColimits
-  have : HasExactColimitsOfShape ℕ (Sheaf (⊥ : GrothendieckTopology (polynomialTowerSite A B C))
+  have : HasExactColimitsOfShape ℕ (Sheaf (⊥ : GrothendieckTopology (Stacks.CommAlgCat.polynomialTowerSite A B C))
       AddCommGrpCat.{u + 1}) :=
     HasExactColimitsOfShape.domain_of_functor ℕ (sheafToPresheaf ⊥ AddCommGrpCat.{u + 1})
   have : HasExactColimitsOfShape ℕ (Sheaf (⊥ : GrothendieckTopology
-      (polynomialSite B (towerRelativeAlgebra B C))) AddCommGrpCat.{u + 1}) :=
+      (Stacks.CommAlgCat.polynomialSite B (Stacks.CommAlgCat.towerRelativeAlgebra B C))) AddCommGrpCat.{u + 1}) :=
     HasExactColimitsOfShape.domain_of_functor ℕ (sheafToPresheaf ⊥ AddCommGrpCat.{u + 1})
-  have : PreservesColimitsOfShape ℕ ((polynomialTowerThird A B C).sheafPushforwardContinuous
+  have : PreservesColimitsOfShape ℕ ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous
       AddCommGrpCat.{u + 1} ⊥ ⊥) := by
     have : PreservesColimitsOfShape ℕ
-        ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1} ⊥ ⊥ ⋙
+        ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1} ⊥ ⊥ ⋙
           sheafToPresheaf ⊥ AddCommGrpCat.{u + 1}) :=
       preservesColimitsOfShape_of_natIso
-        ((polynomialTowerThird A B C).sheafPushforwardContinuousCompSheafToPresheafIso
+        ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuousCompSheafToPresheafIso
           AddCommGrpCat.{u + 1} ⊥ ⊥).symm
     exact preservesColimitsOfShape_of_reflects_of_preserves _ (sheafToPresheaf ⊥ _)
   exact derivedCompositeOfCellularImage
-    ((polynomialTowerThird A B C).sheafAdjunctionContinuous AddCommGrpCat.{u + 1} ⊥ ⊥)
-    (IsFibreAcyclicSheaf A B C) isFibreAcyclicSheaf_biprod exists_epi_isFibreAcyclicSheaf
-    (fun a K hK hKP hac => acyclic_lowerShriekThird a K hK hKP hac)
-    (fun N => isFibreAcyclic_inverseImage N.obj) L α G e
+    ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafAdjunctionContinuous AddCommGrpCat.{u + 1} ⊥ ⊥)
+    (Stacks.CommAlgCat.IsFibreAcyclicSheaf A B C) Stacks.CommAlgCat.isFibreAcyclicSheaf_biprod Stacks.CommAlgCat.exists_epi_isFibreAcyclicSheaf
+    (fun a K hK hKP hac => Stacks.CommAlgCat.acyclic_lowerShriekThird a K hK hKP hac)
+    (fun N => Stacks.CommAlgCat.isFibreAcyclic_inverseImage N.obj) L α G e
 
 /-- **Tag 08QW, the case `i = 3`.** Inverse image along `g₃` followed by derived lower shriek is
 the identity of `D(Ab(C_{C/B}))`. The statement is for an arbitrary left derived functor `L` of
@@ -329,28 +329,28 @@ sheaves acyclic on the fibres of `u₃` (`CommAlgCat.IsFibreAcyclicSheaf`) compu
 contains the image of `g₃⁻¹`, and on it the counit `g_{3,!} g₃⁻¹ ⟶ id` is invertible
 (`CommAlgCat.isIso_lanAdjunction_counit_app`), so
 `Stacks.ChaoticSite.derivedCompositeOfCellularImage` applies. -/
-def derivedLowerShriekThirdInverseImageIso
-    (L : DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (polynomialTopology B (towerRelativeAlgebra B C))
+def _root_.Stacks.CommAlgCat.derivedLowerShriekThirdInverseImageIso
+    (L : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) ⥤
+      DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
         AddCommGrpCat.{u + 1}))
     (α : DerivedCategory.Qh ⋙ L ⟶
-      ((polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
-        (polynomialTopology B (towerRelativeAlgebra B C))).mapHomotopyCategory
+      ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPullback AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+        (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
     [L.IsLeftDerivedFunctor α (HomotopyCategory.quasiIso
-      (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
-    (G : DerivedCategory (Sheaf (polynomialTopology B (towerRelativeAlgebra B C))
+      (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}) (ComplexShape.up ℤ))]
+    (G : DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))
         AddCommGrpCat.{u + 1}) ⥤
-      DerivedCategory (Sheaf (polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
+      DerivedCategory (Sheaf (Stacks.CommAlgCat.polynomialTowerTopology A B C) AddCommGrpCat.{u + 1}))
     (e : DerivedCategory.Qh ⋙ G ≅
-      ((polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
-        (polynomialTowerTopology A B C)
-        (polynomialTopology B (towerRelativeAlgebra B C))).mapHomotopyCategory
+      ((Stacks.CommAlgCat.polynomialTowerThird A B C).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
+        (Stacks.CommAlgCat.polynomialTowerTopology A B C)
+        (Stacks.CommAlgCat.polynomialTopology B (Stacks.CommAlgCat.towerRelativeAlgebra B C))).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh) :
     G ⋙ L ≅ 𝟭 _ :=
-  derivedLowerShriekThirdInverseImageIsoOfEqBot _ _ (polynomialTowerTopology_eq_bot A B C)
-    (polynomialTopology_eq_bot B (towerRelativeAlgebra B C)) L α G e
+  Stacks.CommAlgCat.derivedLowerShriekThirdInverseImageIsoOfEqBot _ _ (Stacks.CommAlgCat.polynomialTowerTopology_eq_bot A B C)
+    (Stacks.CommAlgCat.polynomialTopology_eq_bot B (Stacks.CommAlgCat.towerRelativeAlgebra B C)) L α G e
 
 end Statement
 

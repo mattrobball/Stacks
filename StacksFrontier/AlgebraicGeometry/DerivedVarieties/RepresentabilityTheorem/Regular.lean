@@ -43,13 +43,13 @@ them. So `F(E) = G(E^∨)` is a `k`-linear cohomological functor of finite total
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Opposite Stacks.Cohomology.PerfectComplexes
 
 universe u
@@ -64,12 +64,12 @@ variable (Y : Scheme.{u})
 
 /-- **The dual on `D_perf(𝒪_X)`**, `E ↦ E^∨`, at the locally small model. -/
 abbrev perfectDerivedDual : (perfectDerived Y)ᵒᵖ ⥤ perfectDerived Y :=
-  ObjectProperty.restrictDual _ (perfectDual Y) (isPerfect_perfectDual_obj Y)
+  CategoryTheory.ObjectProperty.restrictDual _ (perfectDual Y) (isPerfect_perfectDual_obj Y)
 
 /-- **The biduality isomorphism `E ≅ (E^∨)^∨` on `D_perf(𝒪_X)`** ([Stacks, Tag 08DQ]). -/
 def perfectDerivedBidualIso :
     𝟭 (perfectDerived Y) ≅ (perfectDerivedDual Y).rightOp ⋙ perfectDerivedDual Y :=
-  ObjectProperty.restrictBidualIso _ (perfectDual Y) (isPerfect_perfectDual_obj Y)
+  CategoryTheory.ObjectProperty.restrictBidualIso _ (perfectDual Y) (isPerfect_perfectDual_obj Y)
     (perfectBidual Y) (isIso_perfectBidual_app Y)
 
 /-- `(E[n])^∨ ≅ (E^∨)[-n]` on `D_perf(𝒪_X)`. -/
@@ -105,7 +105,7 @@ theorem exists_iso_linearCoyoneda_of_representability
       (_ : ∀ E : perfectDerived X.left,
         Cardinal.sum (fun n : ℤ => Module.rank k (F.obj (op (E⟦n⟧)))) < Cardinal.aleph0),
       ∃ K : DerivedCategory X.left.Modules,
-        DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => M.IsCoherent) K ∧
+        DerivedCategoryB.derivedCategoryBBounded (fun M : X.left.Modules => (Root.SheafOfModules.IsCoherent M)) K ∧
           Nonempty (F ≅ (ObjectProperty.ι _).op ⋙
             (linearYoneda k (DerivedCategory X.left.Modules)).obj K))
     (hX : IsRegular X.left)
@@ -116,12 +116,12 @@ theorem exists_iso_linearCoyoneda_of_representability
     ∃ K : perfectDerived X.left,
       Nonempty (G ≅ (linearCoyoneda k (perfectDerived X.left)).obj (op K)) := by
   let D := perfectDerivedDual X.left
-  have hDtri := ObjectProperty.exists_distinguished_restrictDual
+  have hDtri := CategoryTheory.ObjectProperty.exists_distinguished_restrictDual
     (fun K : DerivedCategory X.left.Modules => IsPerfect.{u, u, u} (X := X.left.toRingedSpace) K)
     (perfectDual X.left)
     (isPerfect_perfectDual_obj X.left) (exists_distinguished_perfectDual X.left)
   let F : (perfectDerived X.left)ᵒᵖ ⥤ ModuleCat.{u} k := D ⋙ G
-  have : F.IsHomological := Functor.isHomological_comp_of_exists_distinguished D hDtri G
+  have : F.IsHomological := CategoryTheory.Functor.isHomological_comp_of_exists_distinguished D hDtri G
   have hF : ∀ {E E' : (perfectDerived X.left)ᵒᵖ} (f : E ⟶ E') (r : k),
       F.map ((r • f.unop).op) = r • F.map f := by
     intro E E' f r
@@ -156,7 +156,7 @@ theorem exists_iso_linearCoyoneda_of_representability
       intro E E' f
       ext g
       rfl)
-  exact ⟨_, exists_iso_linearCoyoneda_of_comp_iso_linearYoneda k D (perfectDerivedDual_map_smul X)
+  exact ⟨_, CategoryTheory.exists_iso_linearCoyoneda_of_comp_iso_linearYoneda k D (perfectDerivedDual_map_smul X)
     (perfectDerivedBidualIso X.left) G KP (e ≪≫ eK)⟩
 
 /-- **Stacks Project, Tag 0H4A.** Let `X` be a proper scheme over a field `k` which is regular. Let

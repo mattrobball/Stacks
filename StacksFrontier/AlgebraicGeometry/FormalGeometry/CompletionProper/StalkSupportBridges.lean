@@ -104,9 +104,9 @@ under isomorphism, so this is `AlgebraicGeometry.supp_pullback_eq_preimage`. Not
 of the module: the support is read off the stalks of the underlying sheaf of abelian groups. -/
 public theorem supp_restrictFunctor_eq_preimage {X Y : Scheme.{u}} (g : X ⟶ Y)
     [IsOpenImmersion g] (F : Y.Modules) :
-    _root_.SheafOfModules.supp ((Scheme.Modules.restrictFunctor g).obj F) =
-      g.base ⁻¹' _root_.SheafOfModules.supp F :=
-  (_root_.SheafOfModules.supp_eq_of_iso
+    SheafOfModules.supp ((Scheme.Modules.restrictFunctor g).obj F) =
+      g.base ⁻¹' SheafOfModules.supp F :=
+  (SheafOfModules.supp_eq_of_iso
       ((Scheme.Modules.restrictFunctorIsoPullback g).app F)).trans
     (AlgebraicGeometry.supp_pullback_eq_preimage g F)
 
@@ -117,8 +117,8 @@ The image of the preimage computed by
 `Stacks.Algebraization.supp_restrictFunctor_eq_preimage` is the intersection with the range of
 `U.ι`, which is `U`. -/
 public theorem image_supp_restrictFunctor_eq {Y' : Scheme.{u}} (U : Y'.Opens) (F : Y'.Modules) :
-    U.ι.base '' _root_.SheafOfModules.supp ((Scheme.Modules.restrictFunctor U.ι).obj F) =
-      _root_.SheafOfModules.supp F ∩ (U : Set Y') := by
+    U.ι.base '' SheafOfModules.supp ((Scheme.Modules.restrictFunctor U.ι).obj F) =
+      SheafOfModules.supp F ∩ (U : Set Y') := by
   rw [supp_restrictFunctor_eq_preimage, Set.image_preimage_eq_inter_range]
   congr 1
   exact Scheme.Opens.range_ι U
@@ -134,8 +134,8 @@ structure over `𝒪_{X,x}`, so the two statements are the same one. It is state
 stalk of an ideal-power quotient is computed in the second spelling and the support in the
 first. -/
 public theorem mem_supp_iff_nontrivial_modulesStalk {X : Scheme.{u}} (M : X.Modules) (x : X) :
-    x ∈ _root_.SheafOfModules.supp M ↔ Nontrivial ((modulesStalkFunctor X x).obj M) :=
-  _root_.SheafOfModules.mem_supp_iff_nontrivial_stalk M x
+    x ∈ SheafOfModules.supp M ↔ Nontrivial ((modulesStalkFunctor X x).obj M) :=
+  SheafOfModules.mem_supp_iff_nontrivial_stalk M x
 
 open Stacks.ModuleSkyscraper in
 /-- **The stalk of a coherent module is a finite module over the local ring at the point, at the
@@ -145,7 +145,7 @@ same one `Stacks.ModuleSkyscraper.modulesStalkFunctor` carries
 (`Stacks.Modules.stalkModule`, i.e. Mathlib's instance for presheaves of modules). Coherence is
 used only through finiteness of type. -/
 public theorem finite_modulesStalk_of_isCoherent {X : Scheme.{u}} (M : X.Modules)
-    [M.IsCoherent] (x : X) :
+    [(Root.SheafOfModules.IsCoherent M)] (x : X) :
     Module.Finite (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M) :=
   AlgebraicGeometry.Scheme.Modules.finite_stalk_of_isCoherent M x
 
@@ -168,24 +168,24 @@ ideal (`IsLocalRing.maximalIdeal_le_jacobson`), in particular of the annihilator
 The hypothesis `n ≠ 0` cannot be dropped: `M / 𝒥 ⁰ M` is the zero module, whose support is
 empty. -/
 public theorem mem_supp_idealPowerQuotient_of_mem_supp {X : Scheme.{u}}
-    (J : X.IdealSheafData) (M : X.Modules) [M.IsCoherent] {n : ℕ} (hn : n ≠ 0) {x : X}
-    (hx : x ∈ _root_.SheafOfModules.supp M) (hJ : x ∈ J.support) :
-    x ∈ _root_.SheafOfModules.supp (idealPowerQuotient J n M) := by
-  have : M.IsQuasicoherent := _root_.isQuasicoherent_of_isCoherent M
+    (J : X.IdealSheafData) (M : X.Modules) [(Root.SheafOfModules.IsCoherent M)] {n : ℕ} (hn : n ≠ 0) {x : X}
+    (hx : x ∈ SheafOfModules.supp M) (hJ : x ∈ J.support) :
+    x ∈ SheafOfModules.supp (idealPowerQuotient J n M) := by
+  have : M.IsQuasicoherent := isQuasicoherent_of_isCoherent M
   have hnt : Nontrivial ((modulesStalkFunctor X x).obj M) :=
     (mem_supp_iff_nontrivial_modulesStalk M x).1 hx
   have hfin : Module.Finite (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M) :=
     finite_modulesStalk_of_isCoherent M x
-  have hjac : IdealSheafData.stalk J x ^ n ≤
+  have hjac : AlgebraicGeometry.IdealSheafData.stalk J x ^ n ≤
       (Module.annihilator (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)).jacobson :=
     ((Ideal.pow_le_self hn).trans
-      ((IdealSheafData.stalk_le_maximalIdeal_iff_mem_support J x).mpr hJ)).trans
+      ((AlgebraicGeometry.IdealSheafData.stalk_le_maximalIdeal_iff_mem_support J x).mpr hJ)).trans
         (IsLocalRing.maximalIdeal_le_jacobson _)
-  have hne : (IdealSheafData.stalk J x ^ n •
+  have hne : (AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
       (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M))) ≠ ⊤ :=
     fun h => Submodule.top_ne_ideal_smul_of_le_jacobson_annihilator hjac h.symm
   have : Nontrivial ((modulesStalkFunctor X x).obj M ⧸
-      (IdealSheafData.stalk J x ^ n •
+      (AlgebraicGeometry.IdealSheafData.stalk J x ^ n •
         (⊤ : Submodule (X.presheaf.stalk x) ((modulesStalkFunctor X x).obj M)))) :=
     Submodule.Quotient.nontrivial_iff.mpr hne
   refine (mem_supp_iff_nontrivial_modulesStalk (idealPowerQuotient J n M) x).2 ?_
@@ -206,10 +206,10 @@ The `n`-th term of the completion *is* `M / 𝒥 ⁿ⁺¹ M`, by the equality of
 public theorem mem_supp_completionFunctor_obj_of_mem_supp {X : Scheme.{u}}
     [IsLocallyNoetherian X] (J : X.IdealSheafData)
     (F : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) (n : ℕ) {x : X}
-    (hx : x ∈ _root_.SheafOfModules.supp F.obj) (hJ : x ∈ J.support) :
-    x ∈ _root_.SheafOfModules.supp (((completionFunctor X J).obj F).obj.obj (op n)) := by
-  have : _root_.SheafOfModules.IsCoherent.{u} F.obj := F.property
-  exact Eq.mpr (congrArg (fun Q : X.Modules => x ∈ _root_.SheafOfModules.supp Q)
+    (hx : x ∈ SheafOfModules.supp F.obj) (hJ : x ∈ J.support) :
+    x ∈ SheafOfModules.supp (((completionFunctor X J).obj F).obj.obj (op n)) := by
+  have : Root.SheafOfModules.IsCoherent.{u} F.obj := F.property
+  exact Eq.mpr (congrArg (fun Q : X.Modules => x ∈ SheafOfModules.supp Q)
       (completionFunctor_obj X J F n))
     (mem_supp_idealPowerQuotient_of_mem_supp J F.obj (Nat.succ_ne_zero n) hx hJ)
 
@@ -232,17 +232,17 @@ public theorem exists_hasProperSupport_iso_completionFunctor_opens_of_isProjecti
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
     {Y' : Scheme.{u}} (p : Y' ⟶ Spec (.of A))
     (hp : AlgebraicGeometry.IsProjectiveMorphism p) (U : Y'.Opens) :
-    letI : IsProper p := isProper_of_isProjectiveMorphism p hp
+    letI : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
     letI : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
     ∀ (𝓖 : Stacks.Coherent.CoherentAdicSystems ((baseIdealSheaf A I p).comap U.ι))
       (W : Closeds (U : Scheme.{u})),
-      _root_.SheafOfModules.supp (𝓖.obj.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})) →
-      IsProperOver (U.ι ≫ p) W →
+      SheafOfModules.supp (𝓖.obj.obj (op 0)) ⊆ (W : Set (U : Scheme.{u})) →
+      AlgebraicGeometry.IsProperOver (U.ι ≫ p) W →
         ∃ G : AlgebraicGeometry.SheafOfModules.CoherentModules (U : Scheme.{u}).ringCatSheaf,
           HasProperSupport (U.ι ≫ p) G.obj ∧
           Nonempty (𝓖.obj ≅ ((completionFunctor (U : Scheme.{u})
             ((baseIdealSheaf A I p).comap U.ι)).obj G).obj) := by
-  let : IsProper p := isProper_of_isProjectiveMorphism p hp
+  let : IsProper p := AlgebraicGeometry.isProper_of_isProjectiveMorphism p hp
   let : IsLocallyNoetherian Y' := LocallyOfFiniteType.isLocallyNoetherian p
   exact exists_hasProperSupport_iso_completionFunctor_of_isProjectiveMorphism A I p hp U
     (fun F y hy hyI =>

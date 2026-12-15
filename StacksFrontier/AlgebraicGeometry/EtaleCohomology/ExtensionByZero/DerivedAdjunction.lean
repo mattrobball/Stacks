@@ -86,7 +86,7 @@ The underived adjunction is `Stacks.EtaleCohomology.etaleModuleExtensionByZeroAd
 is exact by [Stacks, Tag 03S5], which is what lets it descend. -/
 def etaleModuleDerivedExtensionByZeroAdj {U X : Scheme.{u}} (j : U ⟶ X) [Etale j] :
     etaleModuleDerivedExtensionByZero.{u, r} Λ j ⊣ etaleModuleDerivedRestriction.{u, r} Λ j :=
-  (etaleModuleExtensionByZeroAdj.{u, r} Λ j).rightDerivedFunctorPlus
+  (CategoryTheory.Adjunction.rightDerivedFunctorPlus (etaleModuleExtensionByZeroAdj.{u, r} Λ j))
 
 end Stacks.EtaleCohomology
 

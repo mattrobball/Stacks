@@ -56,9 +56,10 @@ bases agree. No computation with normalizations occurs.
 * [Stacks Project, Tag 07TD](https://stacks.math.columbia.edu/tag/07TD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
@@ -486,3 +487,4 @@ theorem isEtaleEquivalenceRelation_normRel :
 end AlgebraicGeometry.Space.NormSpaceGluing
 
 end
+end Stacks

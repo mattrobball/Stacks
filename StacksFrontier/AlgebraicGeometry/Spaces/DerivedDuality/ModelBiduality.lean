@@ -27,6 +27,7 @@ chart is `ε^*` of a bounded object with coherent cohomology; in particular for 
 * [Stacks Project, Tag 0E52](https://stacks.math.columbia.edu/tag/0E52)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,13 +47,14 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
   (V : SmallEtaleModel B S hS F)
 
@@ -109,7 +111,7 @@ theorem sliceBoundedChart_models
 
 /-! ### The charts of a dualizing complex -/
 
-variable (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+variable (hN : HasEtaleLocalProperty B S hS F (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T))
 
 omit V in
 include hF hN in
@@ -117,9 +119,9 @@ include hF hN in
 theorem isNoetherian_affineChart (i : AffineChart B S hS F) :
     _root_.AlgebraicGeometry.IsNoetherian (reprScheme B S hS (chartBase B S hS F i.val)) :=
   have := i.property
-  have : IsLocallyNoetherian (reprScheme B S hS (chartBase B S hS F i.val)) :=
+  have : AlgebraicGeometry.IsLocallyNoetherian (reprScheme B S hS (chartBase B S hS F i.val)) :=
     isLocallyNoetherian_of_etaleChart B S hS F hF hN _ _ (chartObj B S hS F i.val).property
-  @IsNoetherian.mk _ inferInstance inferInstance
+  @AlgebraicGeometry.IsNoetherian.mk _ inferInstance inferInstance
 
 omit V in
 /-- **The restriction of a dualizing complex to an affine chart is `ε^* ω`** for a dualizing
@@ -197,7 +199,7 @@ theorem isZero_homology_singleFunctor_zero_of_ne {C : Type*} [Category C] [Abeli
 
 omit V in
 /-- The structure sheaf in degree zero on a locally Noetherian scheme has coherent cohomology. -/
-theorem schemeCoherent_singleFunctor_unit (T : Scheme.{u}) [IsLocallyNoetherian T] :
+theorem schemeCoherent_singleFunctor_unit (T : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian T] :
     RingedSite.SchemeCoherent T
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard T.Modules) 0).obj
         (SheafOfModules.unit T.ringCatSheaf)) := by
@@ -213,7 +215,7 @@ theorem schemeCoherent_singleFunctor_unit (T : Scheme.{u}) [IsLocallyNoetherian 
 
 omit V in
 /-- The structure sheaf in degree zero is bounded. -/
-theorem bounded_singleFunctor_unit (T : Scheme.{u}) :
+theorem bounded_singleFunctor_unit (T : AlgebraicGeometry.Scheme.{u}) :
     RingedSite.ChartClass.bounded T
       ((@DerivedCategory.singleFunctor _ _ _ (HasDerivedCategory.standard T.Modules) 0).obj
         (SheafOfModules.unit T.ringCatSheaf)) := by
@@ -315,3 +317,5 @@ theorem isIso_derivedBiduality_model_unit
     (affineChartBoundedChart_models_unit B S hS F hF hN K hK)
 
 end AlgebraicGeometry.Space
+end
+end Stacks

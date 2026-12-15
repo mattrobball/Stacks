@@ -68,7 +68,8 @@ supplies the two additivity instances explicitly.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial AlgebraicGeometry
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial _root_.AlgebraicGeometry
 open Stacks.CategoryTheory.Hypercovering Stacks.Cohomology.SiteModules
 
 attribute [local instance]
@@ -89,7 +90,7 @@ variable {C : Type u} [SmallCategory C] [HasPullbacks C] (P : Pretopology C) {X 
   (OC : Sheaf P.toGrothendieck CommRingCat.{u})
 
 /-- The ringed site `(C, O_C)`. -/
-abbrev ringedSite : RingedSite.{u, u, u} := ⟨C, P.toGrothendieck, OC⟩
+abbrev ringedSite : AlgebraicGeometry.RingedSite.{u, u, u} := ⟨C, P.toGrothendieck, OC⟩
 
 /-- The ring `O_C(X)` of sections of the structure sheaf over `X`. -/
 abbrev sectionsRing (X : C) : RingCat.{u} :=
@@ -103,12 +104,12 @@ abbrev sliceRingSheaf (X : C) : Sheaf (P.toGrothendieck.over X) RingCat.{u} :=
 abbrev moduleSectionsOverObject :
     SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf OC) ⥤
       ModuleCat.{u} (sectionsRing P OC X) :=
-  SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf OC) (op X)
+  _root_.SheafOfModules.evaluation (Stacks.SheafOfModules.Tensor.ringSheaf OC) (op X)
 
 /-- Sections at the final object `id_X` of `C/X`, as an `O_C(X)`-module. -/
 abbrev moduleSectionsAtId :
     SheafOfModules.{u} (sliceRingSheaf P OC X) ⥤ ModuleCat.{u} (sectionsRing P OC X) :=
-  SheafOfModules.evaluation (sliceRingSheaf P OC X) (op (Over.mk (𝟙 X)))
+  _root_.SheafOfModules.evaluation (sliceRingSheaf P OC X) (op (Over.mk (𝟙 X)))
 
 /-- Sections at `id_X` form an additive functor. -/
 instance additive_moduleSectionsAtId : (moduleSectionsAtId (X := X) P OC).Additive where
@@ -155,16 +156,16 @@ def moduleSectionsAtIdIso :
   NatIso.ofComponents (fun M => (sectionsAtIdLinearEquiv P OC M).toModuleIso) (fun _ => by ext; rfl)
 
 /-- The ringed topos `(Sh((C/K)_total), O)` of the total site of `K`. -/
-abbrev totalTopos : RingedSite.{u, u, u} :=
+abbrev totalTopos : AlgebraicGeometry.RingedSite.{u, u, u} :=
   (situation (P.toGrothendieck.over X) K).totalRingedTopos
     (hypercoveringObjectRingedAugmentation P K OC).O
 
 /-- The ringed topos `(Sh(C/X), O_X)` of the slice site. -/
-abbrev sliceTopos : RingedSite.{u, u, u} :=
+abbrev sliceTopos : AlgebraicGeometry.RingedSite.{u, u, u} :=
   (hypercoveringObjectRingedAugmentation P K OC).augmentationRingedTopos
 
 /-- The ringed augmentation `a : (Sh((C/K)_total), O) ⟶ (Sh(C/X), O_X)`. -/
-abbrev augmentationHom : RingedToposHom (totalTopos P K OC) (sliceTopos P K OC) :=
+abbrev augmentationHom : AlgebraicGeometry.RingedToposHom (totalTopos P K OC) (sliceTopos P K OC) :=
   (hypercoveringObjectRingedAugmentation P K OC).totalRingedHom
 
 /-- The ring map `Γ(C/X, O_X) ⟶ Γ((C/K)_total, O)` induced by the augmentation. -/
@@ -200,7 +201,7 @@ def restrictScalarsTotalSectionsRingHomIso :
 /-- The underived identity `Γ(C/X, a_*F) = Γ((C/K)_total, F)` of `Γ(C/X, O_X)`-modules, for the
 direct image of the ringed augmentation. -/
 def pushforwardGlobalSectionsIso :
-    RingedToposHom.pushforwardModules (X := totalTopos P K OC) (Y := sliceTopos P K OC)
+    AlgebraicGeometry.RingedToposHom.pushforwardModules (X := totalTopos P K OC) (Y := sliceTopos P K OC)
         (augmentationHom P K OC) ⋙
         globalSectionsFunctor.{u, u, u, u} (sliceRingSheaf P OC X) ≅
       globalSectionsFunctor.{u, u, u, u}
@@ -213,7 +214,7 @@ def pushforwardGlobalSectionsIso :
 /-- **The underived identity `Γ(X, a_*F) = Γ((C/K)_total, F)` of `O_C(X)`-modules**, the right
 hand side read through restriction of scalars along `O_C(X) ⟶ Γ((C/K)_total, O)`. -/
 def pushforwardModuleSectionsAtIdIso :
-    RingedToposHom.pushforwardModules (X := totalTopos P K OC) (Y := sliceTopos P K OC)
+    AlgebraicGeometry.RingedToposHom.pushforwardModules (X := totalTopos P K OC) (Y := sliceTopos P K OC)
         (augmentationHom P K OC) ⋙ moduleSectionsAtId P OC ≅
       globalSectionsFunctor.{u, u, u, u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (totalTopos P K OC).O) ⋙
@@ -278,27 +279,27 @@ def derivedPushforwardModuleSectionsAtIdIso :
       derivedTotalGlobalSections P K OC ⋙
         (ModuleCat.restrictScalars (totalSectionsRingHom P K OC)).mapDerivedCategory :=
   @Stacks.Cohomology.LerayUnbounded.derivedCompIso _ _ _ _ _ _ _ _ _ _ _ _ _ _
-      _ (by exact (inferInstance : (RingedToposHom.pushforwardModules (X := totalTopos P K OC)
+      _ (by exact (inferInstance : (AlgebraicGeometry.RingedToposHom.pushforwardModules (X := totalTopos P K OC)
         (Y := sliceTopos P K OC) (augmentationHom P K OC)).Additive))
       (moduleSectionsAtId P OC) (by exact additive_moduleSectionsAtId P OC) _ _
       (pushforwardModuleSectionsAtIdIso P K OC)
-      (RingedToposHom.isKInjective_pushforwardModules (augmentationHom P K OC)) ≪≫
+      (AlgebraicGeometry.RingedToposHom.isKInjective_pushforwardModules (augmentationHom P K OC)) ≪≫
     (Stacks.Cohomology.SiteCohomologyPresheaf.totalRightDerivedMapDerivedCategoryIso _ _).symm
 
 /-- `RΓ(C/X, E) = RΓ((C/K)_total, La^*E)` of `O_C(X)`-modules, for a hypercovering `K` of `X`: the
 derived unit `E ⟶ Ra_*La^*E` is invertible, and `RΓ(C/X, -) ∘ Ra_*` is `RΓ((C/K)_total, -)`. -/
 def derivedModuleSectionsAtIdPullbackIsoOfIsHypercovering (hK : IsHypercovering P K) :
     derivedModuleSectionsAtId P X OC ≅
-      (RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+      (AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
           (X := totalTopos P K OC) (Y := sliceTopos P K OC) (augmentationHom P K OC)).functor ⋙
         derivedTotalGlobalSections P K OC ⋙
           (ModuleCat.restrictScalars (totalSectionsRingHom P K OC)).mapDerivedCategory :=
-  have := RingedToposHom.isIso_derivedPullbackPushforwardUnit (augmentationHom P K OC)
+  have := AlgebraicGeometry.RingedToposHom.isIso_derivedPullbackPushforwardUnit (augmentationHom P K OC)
     (isIso_pullbackAdjPushforwardModules_unit_over P K OC hK)
     (pullbackComputesDerivedPushforward_of_isHypercovering P K OC hK)
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight
-      (asIso (RingedToposHom.derivedPullbackPushforwardUnit (augmentationHom P K OC)))
+      (asIso (AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit (augmentationHom P K OC)))
       (derivedModuleSectionsAtId P X OC) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (derivedPushforwardModuleSectionsAtIdIso P K OC)
@@ -321,7 +322,7 @@ canonical ring map `O_C(X) ⟶ Γ((C/K)_total, O)` (`totalSectionsRingHom`). -/
 def derivedModuleSectionsOverObjectIsoOfIsHypercovering (hK : IsHypercovering P K) :
     derivedModuleSectionsOverObject P X OC ≅
       Stacks.Cohomology.Localization.derivedRestriction (ringedSite P OC) X ⋙
-        (RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+        (AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
           (X := totalTopos P K OC) (Y := sliceTopos P K OC) (augmentationHom P K OC)).functor ⋙
         derivedTotalGlobalSections P K OC ⋙
           (ModuleCat.restrictScalars (totalSectionsRingHom P K OC)).mapDerivedCategory :=
@@ -339,10 +340,10 @@ theorem derivedModuleSectionsOverObjectIsoOfIsHypercovering_hom_app (hK : IsHype
     (derivedModuleSectionsOverObjectIsoOfIsHypercovering P K OC hK).hom.app E =
       (derivedModuleSectionsOverObjectIsoRestriction P OC).hom.app E ≫
         (derivedModuleSectionsAtId P X OC).map
-          ((RingedToposHom.derivedPullbackPushforwardUnit (augmentationHom P K OC)).app
+          ((AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit (augmentationHom P K OC)).app
             ((Stacks.Cohomology.Localization.derivedRestriction (ringedSite P OC) X).obj E)) ≫
         (derivedPushforwardModuleSectionsAtIdIso P K OC).hom.app
-          ((RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+          ((AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
             (X := totalTopos P K OC) (Y := sliceTopos P K OC) (augmentationHom P K OC)).functor.obj
               ((Stacks.Cohomology.Localization.derivedRestriction (ringedSite P OC) X).obj E)) := by
   simp only [derivedModuleSectionsOverObjectIsoOfIsHypercovering,
@@ -376,7 +377,7 @@ def derivedModuleSectionsOverObjectIsoOfIsHypercoveringAugmentation
     (h : IsHypercoveringAugmentation P U a) :
     derivedModuleSectionsOverObject P X OC ≅
       Stacks.Cohomology.Localization.derivedRestriction (ringedSite P OC) X ⋙
-        (RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+        (AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
           (X := totalTopos P (associatedSimplicialObject.{u} U a) OC)
           (Y := sliceTopos P (associatedSimplicialObject.{u} U a) OC)
           (augmentationHom P (associatedSimplicialObject.{u} U a) OC)).functor ⋙
@@ -399,11 +400,11 @@ theorem derivedModuleSectionsOverObjectIsoOfIsHypercoveringAugmentation_hom_app
     (derivedModuleSectionsOverObjectIsoOfIsHypercoveringAugmentation P OC U a h).hom.app E =
       (derivedModuleSectionsOverObjectIsoRestriction P OC).hom.app E ≫
         (derivedModuleSectionsAtId P X OC).map
-          ((RingedToposHom.derivedPullbackPushforwardUnit
+          ((AlgebraicGeometry.RingedToposHom.derivedPullbackPushforwardUnit
             (augmentationHom P (associatedSimplicialObject.{u} U a) OC)).app
             ((Stacks.Cohomology.Localization.derivedRestriction (ringedSite P OC) X).obj E)) ≫
         (derivedPushforwardModuleSectionsAtIdIso P (associatedSimplicialObject.{u} U a) OC).hom.app
-          ((RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
+          ((AlgebraicGeometry.RingedToposHom.leftDerivedPullbackOfIsIsoFSharp
             (X := totalTopos P (associatedSimplicialObject.{u} U a) OC)
             (Y := sliceTopos P (associatedSimplicialObject.{u} U a) OC)
             (augmentationHom P (associatedSimplicialObject.{u} U a) OC)).functor.obj
@@ -413,3 +414,4 @@ theorem derivedModuleSectionsOverObjectIsoOfIsHypercoveringAugmentation_hom_app
 end SimplicialObject
 
 end CategoryTheory.SimplicialSemiRepresentable
+end Stacks

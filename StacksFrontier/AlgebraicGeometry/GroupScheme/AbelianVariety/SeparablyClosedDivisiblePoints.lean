@@ -54,11 +54,11 @@ namespace AlgebraicGeometry
 /-- A nonempty scheme étale over a separably closed field has a rational point: its structure
 morphism has a section. -/
 @[sga "4 VIII 3.2" "partial"]
-theorem exists_comp_eq_id_of_etale_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_comp_eq_id_of_etale_of_isSepClosed (k : Type u) [Field k] [IsSepClosed k]
     {U : Scheme.{u}} (f : U ⟶ Spec (.of k)) [Etale f] (x : U) :
     ∃ s : Spec (.of k) ⟶ U, s ≫ f = 𝟙 (Spec (.of k)) := by
   obtain ⟨I, K, hK, hAlg, hFin, hSep, e, he⟩ :=
-    (etale_iff_iso_coproduct_spectra_finite_separable k f).mp inferInstance
+    (Stacks.AlgebraicGeometry.etale_iff_iso_coproduct_spectra_finite_separable k f).mp inferInstance
   let (i : I) : Field (K i) := hK i
   let (i : I) : Algebra k (K i) := hAlg i
   let (i : I) : Module.Finite k (K i) := hFin i
@@ -120,7 +120,7 @@ theorem exists_comp_zpow_id_left_eq_of_isSepClosed [IsSepClosed k]
   have := surjective_zpow_id_left_of_etale A n hE
   obtain ⟨p, -⟩ := (pullback.snd ((𝟙 A : A ⟶ A) ^ n).left g).surjective
     (Nonempty.some (inferInstanceAs (Nonempty ↥(Spec (CommRingCat.of k)))))
-  obtain ⟨s, hs⟩ := exists_comp_eq_id_of_etale_of_isSepClosed k
+  obtain ⟨s, hs⟩ := AlgebraicGeometry.exists_comp_eq_id_of_etale_of_isSepClosed k
     (pullback.snd ((𝟙 A : A ⟶ A) ^ n).left g) p
   have key : (s ≫ pullback.fst ((𝟙 A : A ⟶ A) ^ n).left g) ≫
       ((𝟙 A : A ⟶ A) ^ n).left = g := by

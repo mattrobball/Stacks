@@ -27,14 +27,16 @@ the modules (`AlgebraicGeometry.Space.baseChangeLift_bijective_of_equiv`).
   semilinear map transports along ring and module equivalences.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped ChangeOfRings
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Desc
 universe r k e c n q
@@ -160,3 +162,4 @@ end Transport
 end AlgebraicGeometry.Space
 
 end
+end Stacks

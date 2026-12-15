@@ -34,9 +34,10 @@ Grassmannian functor `G(k, n)` for the Zariski topology. This is part of the pro
 Grassmannian functor is representable.
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory AlgebraicGeometry Opposite Limits TopologicalSpace
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Limits TopologicalSpace
 
 universe u
 
@@ -767,3 +768,4 @@ lemma functor_isSheaf (k n : ℕ) :
 end AlgebraicGeometry.Grassmannian
 
 end
+end Stacks

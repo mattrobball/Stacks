@@ -42,17 +42,19 @@ These are the first two steps of the openness of the stable locus in a family of
 * [Stacks Project, Tag 055F](https://stacks.math.columbia.edu/tag/055F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image of a field-valued point of a scheme is its closed point. -/
-private theorem range_eq_singleton_closedPoint {T : Scheme.{u}} {K : Type u} [Field K]
-    (y : Spec (CommRingCat.of K) ⟶ T) : Set.range y = {y (IsLocalRing.closedPoint K)} := by
+private theorem range_eq_singleton_closedPoint {T : AlgebraicGeometry.Scheme.{u}} {K : Type u} [Field K]
+    (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T) : Set.range y = {y (IsLocalRing.closedPoint K)} := by
   ext t
   refine ⟨?_, fun ht => ⟨IsLocalRing.closedPoint K, ht.symm⟩⟩
   rintro ⟨z, rfl⟩
@@ -62,45 +64,45 @@ private theorem range_eq_singleton_closedPoint {T : Scheme.{u}} {K : Type u} [Fi
 /-- **A field-valued point landing in an open of the base presents its fibre as a fibre of the
 restriction.** If `y : Spec K ⟶ T` lands in `U` and `q ≫ π = fV ≫ y` is cartesian, then `y` and `q`
 factor through `U` and `π⁻¹ U`, and the factored square is cartesian over `π ∣_ U`. -/
-theorem exists_isPullback_restrict_of_mem {Z T V : Scheme.{u}} (π : Z ⟶ T) (U : T.Opens)
-    {K : Type u} [Field K] {y : Spec (CommRingCat.of K) ⟶ T} {q : V ⟶ Z}
-    {fV : V ⟶ Spec (CommRingCat.of K)} (sq : IsPullback q fV π y)
+theorem exists_isPullback_restrict_of_mem {Z T V : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ T) (U : T.Opens)
+    {K : Type u} [Field K] {y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T} {q : V ⟶ Z}
+    {fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)} (sq : IsPullback q fV π y)
     (hy : y (IsLocalRing.closedPoint K) ∈ U) :
-    ∃ (y' : Spec (CommRingCat.of K) ⟶ U) (q' : V ⟶ π ⁻¹ᵁ U), y' ≫ U.ι = y ∧
+    ∃ (y' : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U) (q' : V ⟶ π ⁻¹ᵁ U), y' ≫ U.ι = y ∧
       q' ≫ (π ⁻¹ᵁ U).ι = q ∧ IsPullback q' fV (π ∣_ U) y' := by
   have hrange : Set.range y.base ⊆ Set.range U.ι.base := by
     rw [U.range_ι]
     exact (range_eq_singleton_closedPoint y).trans_subset (Set.singleton_subset_iff.mpr hy)
-  let y' := IsOpenImmersion.lift U.ι y hrange
-  have hy' : y' ≫ U.ι = y := IsOpenImmersion.lift_fac _ _ _
-  have hR := (isPullback_morphismRestrict π U).flip
+  let y' := AlgebraicGeometry.IsOpenImmersion.lift U.ι y hrange
+  have hy' : y' ≫ U.ι = y := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have hR := (AlgebraicGeometry.isPullback_morphismRestrict π U).flip
   let q' : V ⟶ π ⁻¹ᵁ U := hR.lift q (fV ≫ y') (by rw [Category.assoc, hy', sq.w])
   have hq' : q' ≫ (π ⁻¹ᵁ U).ι = q := hR.lift_fst _ _ _
   exact ⟨y', q', hy', hq', IsPullback.of_right (by rwa [hq', hy']) (hR.lift_snd _ _ _) hR⟩
 
 /-- A morphism is at-worst-nodal of relative dimension one exactly when its nodal locus is
 everything. -/
-theorem nodalLocus_eq_top_iff {X S : Scheme.{u}} (f : X ⟶ S) :
+theorem nodalLocus_eq_top_iff {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) :
     nodalLocus f = ⊤ ↔ IsAtWorstNodalOfRelativeDimensionOne f := by
   constructor
   · intro h
     have h1 := nodalLocus_isAtWorstNodalOfRelativeDimensionOne f
     rw [h] at h1
-    exact IsZariskiLocalAtSource.of_iSup_eq_top (fun _ : Unit => (⊤ : X.Opens))
+    exact AlgebraicGeometry.IsZariskiLocalAtSource.of_iSup_eq_top (fun _ : Unit => (⊤ : X.Opens))
       (iSup_const) (fun _ => h1)
   · intro h
-    exact top_le_iff.mp (le_nodalLocus f (IsZariskiLocalAtSource.comp h _))
+    exact top_le_iff.mp (le_nodalLocus f (AlgebraicGeometry.IsZariskiLocalAtSource.comp h _))
 
 /-- **The nodal locus of the base.** For `π : Z ⟶ T` proper, flat and of finite presentation there
 is an open `U ⊆ T` over which `π` is at-worst-nodal of relative dimension one, and a field-valued
 point `y : Spec K ⟶ T` lands in `U` exactly when the fibre `fV : Z_K ⟶ Spec K` is at-worst-nodal of
 relative dimension one: `U` is the complement of the image of the closed complement of the nodal
 locus of `π` (Stacks 0DSC), which commutes with base change. -/
-theorem exists_opens_isAtWorstNodal_restrict_and_forall_mem_iff {Z T : Scheme.{u}} (π : Z ⟶ T)
-    [IsProper π] [Flat π] [LocallyOfFinitePresentation π] :
+theorem exists_opens_isAtWorstNodal_restrict_and_forall_mem_iff {Z T : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ T)
+    [AlgebraicGeometry.IsProper π] [AlgebraicGeometry.Flat π] [AlgebraicGeometry.LocallyOfFinitePresentation π] :
     ∃ U : T.Opens, IsAtWorstNodalOfRelativeDimensionOne (π ∣_ U) ∧
-      ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ T) (q : V ⟶ Z)
-        (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV π y →
+      ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T) (q : V ⟶ Z)
+        (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV π y →
         (y (IsLocalRing.closedPoint K) ∈ U ↔ IsAtWorstNodalOfRelativeDimensionOne fV) := by
   let N := nodalLocus π
   have hclosed : IsClosed (π '' (N : Set Z)ᶜ) :=
@@ -113,7 +115,7 @@ theorem exists_opens_isAtWorstNodal_restrict_and_forall_mem_iff {Z T : Scheme.{u
     exact ⟨fun h z hz => by_contra fun hn => h z hn hz, fun h z hn hz => hn (h z hz)⟩
   refine ⟨U, ?_, fun K _ V y q fV sq => ?_⟩
   · rw [← nodalLocus_eq_top_iff,
-      nodalLocus_baseChange _ _ _ _ (isPullback_morphismRestrict π U).flip]
+      nodalLocus_baseChange _ _ _ _ (AlgebraicGeometry.isPullback_morphismRestrict π U).flip]
     exact top_le_iff.mp fun z _ => (hU _).mp z.property _ rfl
   · rw [← nodalLocus_eq_top_iff, nodalLocus_baseChange q fV π y sq, hU]
     have hr := range_eq_preimage_range_of_isPullback sq
@@ -131,60 +133,60 @@ theorem exists_opens_isAtWorstNodal_restrict_and_forall_mem_iff {Z T : Scheme.{u
 If `y : Spec K ⟶ T` hits `t` and `q ≫ π = fV ≫ y` is cartesian, then `y` factors through
 `Spec κ(t)` by a field extension `φ : κ(t) ⟶ K`, and `V` is the base change of the fibre
 `π⁻¹(t) ⟶ Spec κ(t)` along `Spec K ⟶ Spec κ(t)`. -/
-theorem exists_isPullback_fiberToSpecResidueField {Z T V : Scheme.{u}} (π : Z ⟶ T)
-    {K : Type u} [Field K] {y : Spec (CommRingCat.of K) ⟶ T} {q : V ⟶ Z}
-    {fV : V ⟶ Spec (CommRingCat.of K)} (sq : IsPullback q fV π y) :
+theorem exists_isPullback_fiberToSpecResidueField {Z T V : AlgebraicGeometry.Scheme.{u}} (π : Z ⟶ T)
+    {K : Type u} [Field K] {y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T} {q : V ⟶ Z}
+    {fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)} (sq : IsPullback q fV π y) :
     ∃ (φ : T.residueField (y (IsLocalRing.closedPoint K)) ⟶ CommRingCat.of K)
       (a : V ⟶ π.fiber (y (IsLocalRing.closedPoint K))),
-      Spec.map φ ≫ T.fromSpecResidueField (y (IsLocalRing.closedPoint K)) = y ∧
+      AlgebraicGeometry.Spec.map φ ≫ T.fromSpecResidueField (y (IsLocalRing.closedPoint K)) = y ∧
       a ≫ π.fiberι (y (IsLocalRing.closedPoint K)) = q ∧
-      IsPullback a fV (π.fiberToSpecResidueField (y (IsLocalRing.closedPoint K))) (Spec.map φ) := by
+      IsPullback a fV (π.fiberToSpecResidueField (y (IsLocalRing.closedPoint K))) (AlgebraicGeometry.Spec.map φ) := by
   let t := y (IsLocalRing.closedPoint K)
-  let φ := T.descResidueField (Scheme.stalkClosedPointTo y)
-  have hy : Spec.map φ ≫ T.fromSpecResidueField t = y :=
-    Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K T y
+  let φ := T.descResidueField (AlgebraicGeometry.Scheme.stalkClosedPointTo y)
+  have hy : AlgebraicGeometry.Spec.map φ ≫ T.fromSpecResidueField t = y :=
+    AlgebraicGeometry.Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K T y
   have hF := IsPullback.of_hasPullback π (T.fromSpecResidueField t)
-  let a : V ⟶ π.fiber t := hF.lift q (fV ≫ Spec.map φ) (by rw [Category.assoc, hy, sq.w])
+  let a : V ⟶ π.fiber t := hF.lift q (fV ≫ AlgebraicGeometry.Spec.map φ) (by rw [Category.assoc, hy, sq.w])
   have ha : a ≫ π.fiberι t = q := hF.lift_fst _ _ _
   refine ⟨φ, a, hy, ha, IsPullback.of_right ?_ (hF.lift_snd _ _ _) hF⟩
-  change IsPullback (a ≫ π.fiberι t) fV π (Spec.map φ ≫ T.fromSpecResidueField t)
+  change IsPullback (a ≫ π.fiberι t) fV π (AlgebraicGeometry.Spec.map φ ≫ T.fromSpecResidueField t)
   rwa [ha, hy]
 
 /-- **Geometric connectedness is unchanged by extension of the ground field**, for a base change
 presented by an arbitrary cartesian square over `Spec K ⟶ Spec κ`. -/
-theorem geometricallyConnected_iff_of_isPullback_specMap {W V : Scheme.{u}} {κ K : Type u}
-    [Field κ] [Field K] (φ : CommRingCat.of κ ⟶ CommRingCat.of K) (h : W ⟶ Spec (CommRingCat.of κ))
-    {a : V ⟶ W} {fV : V ⟶ Spec (CommRingCat.of K)} (sq : IsPullback a fV h (Spec.map φ)) :
-    GeometricallyConnected h ↔ GeometricallyConnected fV := by
+theorem geometricallyConnected_iff_of_isPullback_specMap {W V : AlgebraicGeometry.Scheme.{u}} {κ K : Type u}
+    [Field κ] [Field K] (φ : CommRingCat.of κ ⟶ CommRingCat.of K) (h : W ⟶ AlgebraicGeometry.Spec (CommRingCat.of κ))
+    {a : V ⟶ W} {fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)} (sq : IsPullback a fV h (AlgebraicGeometry.Spec.map φ)) :
+    AlgebraicGeometry.GeometricallyConnected h ↔ AlgebraicGeometry.GeometricallyConnected fV := by
   let : Algebra κ K := φ.hom.toAlgebra
   rw [geometricallyConnected_iff_baseChange_fieldExtension κ K h]
-  have hφ : Spec.map (CommRingCat.ofHom (algebraMap κ K)) = Spec.map φ := rfl
-  have : MorphismProperty.RespectsIso (@GeometricallyConnected) := by
-    rw [GeometricallyConnected.eq_geometrically]; infer_instance
+  have hφ : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap κ K)) = AlgebraicGeometry.Spec.map φ := rfl
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.GeometricallyConnected) := by
+    rw [AlgebraicGeometry.GeometricallyConnected.eq_geometrically]; infer_instance
   rw [hφ]
-  refine (MorphismProperty.arrow_mk_iso_iff (P := @GeometricallyConnected)
+  refine (MorphismProperty.arrow_mk_iso_iff (P := @AlgebraicGeometry.GeometricallyConnected)
     (Arrow.isoMk sq.isoPullback (Iso.refl _) ?_)).symm
   simp [sq.isoPullback_hom_snd]
 
 /-- **An at-worst-nodal morphism of relative dimension one is geometrically reduced**: every
 nonempty fibre is a curve with at-worst-nodal singularities over its residue field, hence
 geometrically reduced ([Stacks, Tag 0E37]), and an empty fibre is reduced after any base change. -/
-theorem geometricallyReduced_of_isAtWorstNodalOfRelativeDimensionOne {X S : Scheme.{u}}
-    (f : X ⟶ S) (hf : IsAtWorstNodalOfRelativeDimensionOne f) : GeometricallyReduced f := by
+theorem geometricallyReduced_of_isAtWorstNodalOfRelativeDimensionOne {X S : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ S) (hf : IsAtWorstNodalOfRelativeDimensionOne f) : AlgebraicGeometry.GeometricallyReduced f := by
   obtain ⟨-, hlfp, h⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff f).mpr hf
-  have : LocallyOfFinitePresentation f := hlfp
-  refine ⟨geometrically_iff_forall_fiberToSpecResidueField.mpr fun s => ?_⟩
+  have : AlgebraicGeometry.LocallyOfFinitePresentation f := hlfp
+  refine ⟨AlgebraicGeometry.geometrically_iff_forall_fiberToSpecResidueField.mpr fun s => ?_⟩
   by_cases hne : Nonempty (f.fiber s)
-  · let : (f.fiber s).Over (Spec (.of (S.residueField s))) := ⟨f.fiberToSpecResidueField s⟩
-    have : LocallyOfFiniteType (f.fiber s ↘ Spec (.of (S.residueField s))) :=
-      inferInstanceAs (LocallyOfFiniteType (f.fiberToSpecResidueField s))
+  · let : (f.fiber s).Over (AlgebraicGeometry.Spec (.of (S.residueField s))) := ⟨f.fiberToSpecResidueField s⟩
+    have : AlgebraicGeometry.LocallyOfFiniteType (f.fiber s ↘ AlgebraicGeometry.Spec (.of (S.residueField s))) :=
+      inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType (f.fiberToSpecResidueField s))
     obtain ⟨heq, hdim, hnodal⟩ := h s hne
     exact (Stacks.Curves.geometricallyReduced_of_hasAtWorstNodalSingularities _ _ heq hdim
       hnodal).geometrically_isReduced
   · intro K _ y Z fst snd _
     have : IsEmpty (f.fiber s) := not_nonempty_iff.mp hne
     have : IsEmpty Z := ⟨fun z => isEmptyElim (fst z)⟩
-    exact @isReduced_of_isReduced_stalk Z fun z => isEmptyElim z
+    exact @AlgebraicGeometry.isReduced_of_isReduced_stalk Z fun z => isEmptyElim z
 
 /-- **The geometrically connected locus of a nodal family.** For `π : Z ⟶ T` proper and
 at-worst-nodal of relative dimension one there is an open `U ⊆ T` over which `π` is geometrically
@@ -192,32 +194,33 @@ connected, and a field-valued point `y : Spec K ⟶ T` lands in `U` exactly when
 `fV : Z_K ⟶ Spec K` is geometrically connected: `U` is the locus where the number of geometric
 connected components of the fibre is one, which is locally constant (Stacks 0E0N) because the
 fibres are geometrically reduced. -/
-theorem exists_opens_geometricallyConnected_restrict_and_forall_mem_iff {Z T : Scheme.{u}}
-    (π : Z ⟶ T) [IsProper π] (hπ : IsAtWorstNodalOfRelativeDimensionOne π) :
-    ∃ U : T.Opens, GeometricallyConnected (π ∣_ U) ∧
-      ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ T) (q : V ⟶ Z)
-        (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV π y →
-        (y (IsLocalRing.closedPoint K) ∈ U ↔ GeometricallyConnected fV) := by
+theorem exists_opens_geometricallyConnected_restrict_and_forall_mem_iff {Z T : AlgebraicGeometry.Scheme.{u}}
+    (π : Z ⟶ T) [AlgebraicGeometry.IsProper π] (hπ : IsAtWorstNodalOfRelativeDimensionOne π) :
+    ∃ U : T.Opens, AlgebraicGeometry.GeometricallyConnected (π ∣_ U) ∧
+      ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T) (q : V ⟶ Z)
+        (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV π y →
+        (y (IsLocalRing.closedPoint K) ∈ U ↔ AlgebraicGeometry.GeometricallyConnected fV) := by
   obtain ⟨hflat, hlfp, -⟩ := (Stacks.Curves.hasAtWorstNodalFibresOfDimensionOne_iff π).mpr hπ
-  have : Flat π := hflat
-  have : LocallyOfFinitePresentation π := hlfp
+  have : AlgebraicGeometry.Flat π := hflat
+  have : AlgebraicGeometry.LocallyOfFinitePresentation π := hlfp
   have hred := (geometricallyReduced_iff_forall_isAlgClosed π).1
     (geometricallyReduced_of_isAtWorstNodalOfRelativeDimensionOne π hπ)
   have hlc := isLocallyConstant_numGeometricConnectedComponents π hred
   let U : T.Opens := ⟨numGeometricConnectedComponents π ⁻¹' {1}, hlc.isOpen_fiber 1⟩
-  have key : ∀ (K : Type u) [Field K] (V : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ T)
-      (q : V ⟶ Z) (fV : V ⟶ Spec (CommRingCat.of K)), IsPullback q fV π y →
-      (y (IsLocalRing.closedPoint K) ∈ U ↔ GeometricallyConnected fV) := by
+  have key : ∀ (K : Type u) [Field K] (V : AlgebraicGeometry.Scheme.{u}) (y : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ T)
+      (q : V ⟶ Z) (fV : V ⟶ AlgebraicGeometry.Spec (CommRingCat.of K)), IsPullback q fV π y →
+      (y (IsLocalRing.closedPoint K) ∈ U ↔ AlgebraicGeometry.GeometricallyConnected fV) := by
     intro K _ V y q fV sq
     obtain ⟨φ, a, -, -, ha⟩ := exists_isPullback_fiberToSpecResidueField π sq
     change numGeometricConnectedComponents π _ = 1 ↔ _
     rw [← geometricallyConnected_iff_numGeometricConnectedComponents_eq_one]
     exact geometricallyConnected_iff_of_isPullback_specMap φ _ ha
   refine ⟨U, ⟨fun K _ y' Z' fst snd sq' => ?_⟩, key⟩
-  have hpaste := sq'.paste_horiz (isPullback_morphismRestrict π U).flip
+  have hpaste := sq'.paste_horiz (AlgebraicGeometry.isPullback_morphismRestrict π U).flip
   have hgc := (key K Z' (y' ≫ U.ι) _ snd hpaste).mp (y' (IsLocalRing.closedPoint K)).property
   exact hgc.geometrically_connectedSpace (𝟙 _) (𝟙 Z') snd (IsPullback.of_horiz_isIso ⟨by simp⟩)
 
 end AlgebraicGeometry
 
 end
+end Stacks

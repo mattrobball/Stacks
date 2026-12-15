@@ -40,11 +40,13 @@ derived categories, after placing a module in degree zero.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -52,10 +54,10 @@ universe u
 together with the quasi-coherent module `𝓕` on `X`. -/
 @[stacks 02KF "the cartesian square and quasi-coherent module"]
 structure BaseChangeDiagram where
-  X' : Scheme.{u}
-  X : Scheme.{u}
-  S' : Scheme.{u}
-  S : Scheme.{u}
+  X' : AlgebraicGeometry.Scheme.{u}
+  X : AlgebraicGeometry.Scheme.{u}
+  S' : AlgebraicGeometry.Scheme.{u}
+  S : AlgebraicGeometry.Scheme.{u}
   g' : X' ⟶ X
   f' : X' ⟶ S'
   f : X ⟶ S
@@ -69,22 +71,23 @@ namespace BaseChangeDiagram
 /-- The module `𝓕' = (g')^*𝓕` in the base-change diagram. -/
 @[stacks 02KF "the pulled-back module"]
 noncomputable abbrev pulledBack (d : BaseChangeDiagram) : d.X'.Modules :=
-  (Scheme.Modules.pullback d.g').obj d.F
+  (AlgebraicGeometry.Scheme.Modules.pullback d.g').obj d.F
 
 /-- The total derived direct image `Rf_*𝓕` in the base-change diagram. -/
 @[stacks 02KF "the lower-right derived direct image"]
 noncomputable abbrev derivedPushforward (d : BaseChangeDiagram) :
     DerivedCategory.Plus d.S.Modules :=
-  (Scheme.Modules.pushforward d.f).rightDerivedFunctorPlus.obj
+  (AlgebraicGeometry.Scheme.Modules.pushforward d.f).rightDerivedFunctorPlus.obj
     ((DerivedCategory.Plus.singleFunctor d.X.Modules 0).obj d.F)
 
 /-- The total derived direct image `Rf'_*𝓕'` in the base-change diagram. -/
 @[stacks 02KF "the lower-left derived direct image"]
 noncomputable abbrev derivedPushforward' (d : BaseChangeDiagram) :
     DerivedCategory.Plus d.S'.Modules :=
-  (Scheme.Modules.pushforward d.f').rightDerivedFunctorPlus.obj
+  (AlgebraicGeometry.Scheme.Modules.pushforward d.f').rightDerivedFunctorPlus.obj
     ((DerivedCategory.Plus.singleFunctor d.X'.Modules 0).obj d.pulledBack)
 
 end BaseChangeDiagram
 
 end AlgebraicGeometry
+end Stacks

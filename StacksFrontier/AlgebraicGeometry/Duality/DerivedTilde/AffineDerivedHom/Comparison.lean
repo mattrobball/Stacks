@@ -93,14 +93,16 @@ explained in the implementation notes of
 * [Stacks Project, Tag 0A66](https://stacks.math.columbia.edu/tag/0A66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalSpace
 open AlgebraicGeometry.RingedSite Stacks.SheafOfModules
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
   AlgebraicGeometry.tilde.preservesFiniteLimits
@@ -118,10 +120,10 @@ sheaf Hom cochain of the sheafifications of its components. -/
 public def affineHomComplexTildeMap (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ) :
     (tildeCx R).obj (CochainComplex.HomComplexR R P L) ⟶
-      (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj :=
+      (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj :=
   (tildeCx R).map (affineHomSectionsComplexIso R P L).inv ≫
     fromTildeΓComplex R
-      (sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj
+      (RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).obj
 
 private theorem affineHomComplexTildeMap_eq_inv (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ)
@@ -147,25 +149,25 @@ particular it excludes a global sign. -/
 public theorem affineHomComplexTildeMap_toOpen (R : CommRingCat.{u})
     (P L : CochainComplex (ModuleCat.{u} R) ℤ)
     (n p q : ℤ) (hpq : p + n = q) (α : CochainComplex.HomComplex.Cochain P L n) :
-    (((sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv ⊤ n
+    (((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)).sectionsEquiv ⊤ n
         (((affineHomComplexTildeMap R P L).f n).val.app (op ⊤)
-          (tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
-      (tilde.map (α.v p q hpq)).over ⊤ := by
-  let H := sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)
+          (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
+      (AlgebraicGeometry.tilde.map (α.v p q hpq)).over ⊤ := by
+  let H := RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P) ((tildeCx R).obj L)
   let e := affineHomSectionsLinearEquiv R P L n
   have hc := congrArg (fun k : (CochainComplex.HomComplexR R P L).X n ⟶
-      (moduleSpecΓFunctor (R := R)).obj (H.obj.X n) => k α)
+      (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj (H.obj.X n) => k α)
     (tilde_adjunction_unit_map_counit (R := R) (H.obj.X n) e.toModuleIso.inv)
   have he : affineHomSectionsLinearMap R P L n
       (((affineHomComplexTildeMap R P L).f n).val.app (op ⊤)
-        (tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α)) = α := by
+        (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α)) = α := by
     change e _ = α
     convert e.apply_symm_apply α using 1
     exact congrArg e hc
   have hv : (fullyFaithfulTildeOverTop R).preimage
       ((H.sectionsEquiv ⊤ n
         (((affineHomComplexTildeMap R P L).f n).val.app (op ⊤)
-          (tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
+          (AlgebraicGeometry.tilde.toOpen ((CochainComplex.HomComplexR R P L).X n) ⊤ α))).v p q hpq) =
       α.v p q hpq :=
     (affineHomSectionsLinearMap_v R P L n p q hpq _).symm.trans
       (congrArg (fun z : CochainComplex.HomComplex.Cochain P L n => z.v p q hpq) he)
@@ -211,12 +213,12 @@ private lemma affineHomComplexTildeMap_naturality (R : CommRingCat.{u})
   ext n : 1
   apply tildeHom_ext_globalSections R
   intro α
-  apply ((sheafHomComplex (specSite R) ((tildeCx R).obj P')
+  apply ((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P')
     ((tildeCx R).obj L')).sectionsEquiv ⊤ n).injective
   apply CochainComplex.HomComplex.Cochain.ext
   intro p q hpq
   refine Eq.trans (congrArg (fun z =>
-      (((sheafHomComplex (specSite R) ((tildeCx R).obj P')
+      (((RingedSite.sheafHomComplex (specSite R) ((tildeCx R).obj P')
           ((tildeCx R).obj L')).sectionsEquiv ⊤ n)
         (((affineHomComplexTildeMap R P' L').f n).val.app (op ⊤) z)).v p q hpq)
     (tilde_toOpen_map_app_apply
@@ -301,14 +303,14 @@ private def affineKInjectiveModelMap (R : CommRingCat.{u})
       (affineSheafDerivedHom R).obj (op (DerivedCategory.Q.obj I), DerivedCategory.Q.obj J) :=
   haveI := hJ
   (tildeDer R).map ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso I J).hom ≫
-    ((tilde.functor R).mapDerivedCategoryFactors.app
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
       (CochainComplex.HomComplexR R I J)).hom ≫
     DerivedCategory.Q.map (affineHomComplexTildeMap R I J) ≫
     strictlyPerfectHomComparison (specSite R) (specRHom R)
       ((tildeCx R).obj I) ((tildeCx R).obj J) ≫
     ((sheafDerivedHom R).mapIso
-      (Iso.prod ((tilde.functor R).mapDerivedCategoryFactors.app I).symm.op
-        ((tilde.functor R).mapDerivedCategoryFactors.app J))).inv
+      (Iso.prod ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app I).symm.op
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app J))).inv
 
 /-- The comparison on models is natural for actual chain maps in both variables. -/
 private lemma affineKInjectiveModelMap_naturality (R : CommRingCat.{u})
@@ -319,7 +321,7 @@ private lemma affineKInjectiveModelMap_naturality (R : CommRingCat.{u})
       affineKInjectiveModelMap R I J hJ ≫
         (affineSheafDerivedHom R).map
           ((DerivedCategory.Q.map f).op, DerivedCategory.Q.map g) := by
-  let c := (tilde.functor R).mapDerivedCategoryFactors
+  let c := (AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors
   let S := sheafDerivedHom R
   let E := CategoryTheory.Functor.isoWhiskerRight
     (NatIso.prod (NatIso.op c.symm) c) S
@@ -332,7 +334,7 @@ private lemma affineKInjectiveModelMap_naturality (R : CommRingCat.{u})
   have h₄ := RingedSite.strictlyPerfectHomComparison_naturality (specSite R) (specRHom R)
     ((tildeCx R).obj I) ((tildeCx R).obj I') ((tildeCx R).obj J) ((tildeCx R).obj J')
     ((tildeCx R).map f) ((tildeCx R).map g)
-  have h₅ := iso_inv_naturality (E.app (op I, J)) (E.app (op I', J')) _ _
+  have h₅ := CategoryTheory.iso_inv_naturality (E.app (op I, J)) (E.app (op I', J')) _ _
     (E.hom.naturality (show (op I, J) ⟶ (op I', J') from (f.op, g)))
   exact paste_five_squares h₁ h₂ h₃ h₄ h₅
 
@@ -384,7 +386,7 @@ public def affineDerivedTildeHomComparison (R : CommRingCat.{u})
     (K L : DerivedCategory (ModuleCat.{u} R)) :
     (tildeDer R).obj
         ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.obj (op K, L)) ⟶
-      ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+      ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
         (op ((tildeDer R).obj K))).obj ((tildeDer R).obj L) :=
   (affineGeneralComparison R).app (op K, L)
 
@@ -406,20 +408,20 @@ private lemma affineKInjectiveModelMap_eq_expanded (R : CommRingCat.{u})
     affineKInjectiveModelMap R I J hJ =
       (tildeDer R).map
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso I J).hom ≫
-        ((tilde.functor R).mapDerivedCategoryFactors.app
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
           (CochainComplex.HomComplexR R I J)).hom ≫
         DerivedCategory.Q.map (affineHomComplexTildeMap R I J) ≫
         strictlyPerfectHomComparison (specSite R) (specRHom R)
           ((tildeCx R).obj I) ((tildeCx R).obj J) ≫
         ((specRHom R).hom.map
-            ((tilde.functor R).mapDerivedCategoryFactors.hom.app I).op).app
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app I).op).app
           (DerivedCategory.Q.obj ((tildeCx R).obj J)) ≫
         ((specRHom R).hom.obj
             (op ((tildeDer R).obj (DerivedCategory.Q.obj I)))).map
-          ((tilde.functor R).mapDerivedCategoryFactors.inv.app J) :=
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.inv.app J) :=
   congrArg (fun z =>
     (tildeDer R).map ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso I J).hom ≫
-      ((tilde.functor R).mapDerivedCategoryFactors.app
+      ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
         (CochainComplex.HomComplexR R I J)).hom ≫
       DerivedCategory.Q.map (affineHomComplexTildeMap R I J) ≫
       strictlyPerfectHomComparison (specSite R) (specRHom R)
@@ -435,17 +437,17 @@ public theorem affineDerivedTildeHomComparison_model (R : CommRingCat.{u})
     affineDerivedTildeHomComparison R (DerivedCategory.Q.obj I) (DerivedCategory.Q.obj J) =
       (tildeDer R).map
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso I J).hom ≫
-        ((tilde.functor R).mapDerivedCategoryFactors.app
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
           (CochainComplex.HomComplexR R I J)).hom ≫
         DerivedCategory.Q.map (affineHomComplexTildeMap R I J) ≫
         strictlyPerfectHomComparison (specSite R) (specRHom R)
           ((tildeCx R).obj I) ((tildeCx R).obj J) ≫
         ((specRHom R).hom.map
-            ((tilde.functor R).mapDerivedCategoryFactors.hom.app I).op).app
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app I).op).app
           (DerivedCategory.Q.obj ((tildeCx R).obj J)) ≫
         ((specRHom R).hom.obj
             (op ((tildeDer R).obj (DerivedCategory.Q.obj I)))).map
-          ((tilde.functor R).mapDerivedCategoryFactors.inv.app J) := by
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.inv.app J) := by
   exact (affineGeneralComparison_app_models R I J).trans
     (affineKInjectiveModelMap_eq_expanded R I J)
 
@@ -468,7 +470,7 @@ public theorem affineDerivedTildeHomComparison_natural_right (R : CommRingCat.{u
     (tildeDer R).map ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.map
           (𝟙 (op K), g)) ≫ affineDerivedTildeHomComparison R K L' =
       affineDerivedTildeHomComparison R K L ≫
-        ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).obj
+        ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).obj
           (op ((tildeDer R).obj K))).map ((tildeDer R).map g) := by
   have h := (affineGeneralComparison R).naturality
     (show ((op K, L) : (DerivedCategory (ModuleCat.{u} R))ᵒᵖ ×
@@ -491,7 +493,7 @@ public theorem affineDerivedTildeHomComparison_natural_left (R : CommRingCat.{u}
     (tildeDer R).map ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).hom.map
           (f.op, 𝟙 L)) ≫ affineDerivedTildeHomComparison R K' L =
       affineDerivedTildeHomComparison R K L ≫
-        ((Stacks.SheafOfModules.derivedSheafHom (Spec R).sheaf).map
+        ((Stacks.SheafOfModules.derivedSheafHom (AlgebraicGeometry.Spec R).sheaf).map
           ((tildeDer R).map f).op).app ((tildeDer R).obj L) := by
   have h := (affineGeneralComparison R).naturality
     (show ((op K, L) : (DerivedCategory (ModuleCat.{u} R))ᵒᵖ ×
@@ -513,14 +515,14 @@ private lemma affineKInjectiveModelMap_eq (R : CommRingCat.{u})
     (I J : CochainComplex (ModuleCat.{u} R) ℤ) [hJ : J.IsKInjective] :
     affineKInjectiveModelMap R I J hJ =
       (tildeDer R).map ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso I J).hom ≫
-        ((tilde.functor R).mapDerivedCategoryFactors.app
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
           (CochainComplex.HomComplexR R I J)).hom ≫
         DerivedCategory.Q.map (affineHomComplexTildeMap R I J) ≫
         strictlyPerfectHomComparison (specSite R) (specRHom R)
           ((tildeCx R).obj I) ((tildeCx R).obj J) ≫
         ((sheafDerivedHom R).mapIso
-          (Iso.prod ((tilde.functor R).mapDerivedCategoryFactors.app I).symm.op
-            ((tilde.functor R).mapDerivedCategoryFactors.app J))).inv :=
+          (Iso.prod ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app I).symm.op
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app J))).inv :=
   rfl
 
 /-- Cancelling four isomorphism factors surrounding a composite, in the direction opposite to
@@ -554,7 +556,7 @@ private lemma affineKInjectiveModelMap_eq_affineModelIso_inv (R : CommRingCat.{u
     (asIso (strictlyPerfectHomComparison (specSite R) (specRHom R)
       ((tildeCx R).obj P) ((tildeCx R).obj I)))
     (DerivedCategory.Q.mapIso (affineHomComplexTildeIso R P I hP))
-    ((tilde.functor R).mapDerivedCategoryFactors.app (CochainComplex.HomComplexR R P I))
+    ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app (CochainComplex.HomComplexR R P I))
     ((tildeDer R).mapIso (StacksDraft.DerivedHom.projectiveHomComparison.iso P I b))
     _ _ _ (affineModelIso_comp_hom R P I b hP hiso)
 
@@ -591,17 +593,17 @@ public theorem affineDerivedTildeHomComparison_app_of_isKInjective (R : CommRing
     affineDerivedTildeHomComparison R (DerivedCategory.Q.obj F) (DerivedCategory.Q.obj J) =
       (tildeDer R).map
           ((StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).homIso F J).hom ≫
-        ((tilde.functor R).mapDerivedCategoryFactors.app
+        ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.app
           (CochainComplex.HomComplexR R F J)).hom ≫
         DerivedCategory.Q.map (affineHomComplexTildeMap R F J) ≫
         strictlyPerfectHomComparison (specSite R) (specRHom R)
           ((tildeCx R).obj F) ((tildeCx R).obj J) ≫
         ((specRHom R).hom.map
-            ((tilde.functor R).mapDerivedCategoryFactors.hom.app F).op).app
+            ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.hom.app F).op).app
           (DerivedCategory.Q.obj ((tildeCx R).obj J)) ≫
         ((specRHom R).hom.obj
             (op ((tildeDer R).obj (DerivedCategory.Q.obj F)))).map
-          ((tilde.functor R).mapDerivedCategoryFactors.inv.app J) :=
+          ((AlgebraicGeometry.tilde.functor R).mapDerivedCategoryFactors.inv.app J) :=
   (affineGeneralComparison_app_model R F J).trans (affineKInjectiveModelMap_eq_expanded R F J)
 
 /-- Two natural transformations that agree on the image of an essentially surjective functor
@@ -674,3 +676,4 @@ public lemma isIso_affineDerivedTildeHomComparison (R : CommRingCat.{u})
 end AlgebraicGeometry
 
 end
+end Stacks

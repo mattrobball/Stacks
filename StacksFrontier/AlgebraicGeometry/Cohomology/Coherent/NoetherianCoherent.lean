@@ -321,14 +321,14 @@ theorem stacksIsCoherent_of_isQuasicoherent_of_isFiniteType (F : X.Modules) [F.I
 Stacks Tag 01BW, `_root_.SheafOfModules.IsCoherent`. The two predicates are the same two
 conditions under two names; this is the field-by-field conversion. -/
 theorem isCoherent'_of_isQuasicoherent_of_isFiniteType (F : X.Modules) [F.IsQuasicoherent]
-    [SheafOfModules.IsFiniteType.{u, u, u} F] : _root_.SheafOfModules.IsCoherent F :=
+    [SheafOfModules.IsFiniteType.{u, u, u} F] : Root.SheafOfModules.IsCoherent F :=
   have h := stacksIsCoherent_of_isQuasicoherent_of_isFiniteType F
   ⟨h.isFiniteType, h.kernel_isFiniteType⟩
 
 /-- **(1) ⇔ (2) of [Stacks, Tag 01XZ].** On a locally Noetherian scheme a module is coherent
 exactly when it is quasi-coherent of finite type. -/
 theorem isCoherent_iff_isQuasicoherent_and_isFiniteType (F : X.Modules) :
-    _root_.SheafOfModules.IsCoherent F ↔
+    Root.SheafOfModules.IsCoherent F ↔
       F.IsQuasicoherent ∧ SheafOfModules.IsFiniteType.{u, u, u} F := by
   refine ⟨fun h => ?_, fun ⟨h1, h2⟩ => ?_⟩
   · have := h
@@ -372,7 +372,7 @@ The implications not using the Noetherian hypothesis are the ones already proved
 @[stacks 01XZ]
 theorem tfae_isCoherent (F : X.Modules) :
     List.TFAE
-      [_root_.SheafOfModules.IsCoherent F,
+      [Root.SheafOfModules.IsCoherent F,
         F.IsQuasicoherent ∧ SheafOfModules.IsFiniteType.{u, u, u} F,
         F.IsFinitePresentation,
         ∀ (U : X.Opens) (hU : IsAffineOpen U), IsFiniteTildeOn F U hU,

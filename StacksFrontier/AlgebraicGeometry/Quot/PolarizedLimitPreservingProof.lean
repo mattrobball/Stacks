@@ -44,19 +44,21 @@ category to live in the scheme universe.
 * [Stacks Project, Tag 003S](https://stacks.math.columbia.edu/tag/003S)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The comparison functor of Stacks 07XL for `𝒫olarized` is an equivalence.** For every
 cofiltered inverse system of affine schemes over the terminal base whose limit of underlying
 schemes is `T`, the canonical functor `colim 𝒫olarized_{Tᵢ} ⥤ 𝒫olarized_T` is faithful, full and
 essentially surjective. -/
-theorem isEquivalence_colimitComparison_polarized (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem isEquivalence_colimitComparison_polarized (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) (hT : IsTerminal (B.obj hS)) {I : Type u} [Category.{u} I]
     [IsCofiltered I] (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c)) :
@@ -77,7 +79,7 @@ the terminal base whose limit of underlying schemes is `T`, the canonical compar
 `colim 𝒫olarized_{Tᵢ} ⥤ 𝒫olarized_T` is an equivalence of categories. The index category is taken
 in the scheme universe, which is the smallness the source's directed sets have. -/
 @[stacks 0D43 "at a small index category"]
-theorem isLimitPreservingPolarizedUnconditional (B : BigFppfSite.{u}) {S : Scheme.{u}}
+theorem isLimitPreservingPolarizedUnconditional (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}}
     (hS : B.Contains S) (hT : IsTerminal (B.obj hS)) :
     IsLimitPreservingPolarizedUnconditional.{u, u, u} B hS hT := by
   intro I _ _ D c hc
@@ -86,3 +88,4 @@ theorem isLimitPreservingPolarizedUnconditional (B : BigFppfSite.{u}) {S : Schem
 end AlgebraicGeometry
 
 end
+end Stacks

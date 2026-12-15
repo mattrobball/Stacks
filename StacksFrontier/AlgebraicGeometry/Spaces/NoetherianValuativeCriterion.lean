@@ -78,13 +78,15 @@ is then that point itself, which does not lie over `y`.
 * [Stacks Project, Tag 0CMC](https://stacks.math.columbia.edu/tag/0CMC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -106,24 +108,24 @@ private theorem mem_closure_image_of_isOpenMap {α β γ δ : Type*} [Topologica
 
 /-- The spectrum of a ring with a morphism to the base, as an object of the big fppf site
 over `S`. -/
-noncomputable abbrev valuationObject (B : BigFppfSite.{u}) (S : Scheme.{u})
-    (hS : B.Contains S) (A : Type u) [CommRing A] (hA : B.Contains (Spec (.of A)))
-    (s : Spec (.of A) ⟶ S) : BigFppfOver B S hS :=
+noncomputable abbrev valuationObject (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
+    (hS : B.Contains S) (A : Type u) [CommRing A] (hA : B.Contains (AlgebraicGeometry.Spec (.of A)))
+    (s : AlgebraicGeometry.Spec (.of A) ⟶ S) : BigFppfOver B S hS :=
   Over.mk (⟨s⟩ : B.obj hA ⟶ B.obj hS)
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A discrete valuation ring reaching a point of a scheme can be chosen with its spectrum and
 the spectrum of its fraction field in the big fppf site: if the generic point already maps to
 the point, the local ring of the affine line over the residue field at the origin does the job,
 and otherwise the fraction field is that residue field and the valuation ring a subring of
 it. -/
-private theorem exists_contained_discreteValuationSpecialization {W V : Scheme.{u}}
+private theorem exists_contained_discreteValuationSpecialization {W V : AlgebraicGeometry.Scheme.{u}}
     (hW : B.Contains W) (f : W ⟶ V) (y : V)
-    (d : _root_.AlgebraicGeometry.DiscreteValuationSpecialization f y) :
-    ∃ d' : _root_.AlgebraicGeometry.DiscreteValuationSpecialization f y,
-      B.Contains (Spec (.of d'.fractionField)) ∧
-        B.Contains (Spec (.of d'.valuationRing)) ∧ d'.genericPoint = d.genericPoint := by
+    (d : AlgebraicGeometry.DiscreteValuationSpecialization f y) :
+    ∃ d' : AlgebraicGeometry.DiscreteValuationSpecialization f y,
+      B.Contains (AlgebraicGeometry.Spec (.of d'.fractionField)) ∧
+        B.Contains (AlgebraicGeometry.Spec (.of d'.valuationRing)) ∧ d'.genericPoint = d.genericPoint := by
   classical
   have hk := B.residueField_spec_contains hW d.genericPoint
   by_cases heq : f.base d.genericPoint = y
@@ -137,18 +139,18 @@ private theorem exists_contained_discreteValuationSpecialization {W V : Scheme.{
       IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (Polynomial k) hp A
     let r : k →+* A := (algebraMap (Polynomial k) A).comp Polynomial.C
     let i : A →+* K := algebraMap A K
-    let a : Spec (.of A) ⟶ Spec (.of k) := Scheme.Spec.map (CommRingCat.ofHom r).op
-    let b : Spec (.of K) ⟶ Spec (.of k) :=
-      Scheme.Spec.map (CommRingCat.ofHom (i.comp r)).op
-    have hcomm : Scheme.Spec.map (CommRingCat.ofHom i).op ≫ a = b := by
+    let a : AlgebraicGeometry.Spec (.of A) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom r).op
+    let b : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) :=
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (i.comp r)).op
+    have hcomm : AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom i).op ≫ a = b := by
       simp [a, b]
-    have hPoly : B.Contains (Spec (.of (Polynomial k))) :=
+    have hPoly : B.Contains (AlgebraicGeometry.Spec (.of (Polynomial k))) :=
       Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit k
         (Polynomial k) hk
-    have hA : B.Contains (Spec (.of A)) :=
+    have hA : B.Contains (AlgebraicGeometry.Spec (.of A)) :=
       Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
         p.primeCompl A hPoly
-    have hK : B.Contains (Spec (.of K)) :=
+    have hK : B.Contains (AlgebraicGeometry.Spec (.of K)) :=
       Scheme.size_Spec_lt_of_isLocalization B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
         (nonZeroDivisors A) K hA
     refine ⟨{ valuationRing := A
@@ -161,19 +163,19 @@ private theorem exists_contained_discreteValuationSpecialization {W V : Scheme.{
               toTarget := a ≫ W.fromSpecResidueField d.genericPoint ≫ f
               maps_genericPoint := by
                 change W.fromSpecResidueField d.genericPoint (b _) = d.genericPoint
-                exact Scheme.fromSpecResidueField_apply _ _
+                exact AlgebraicGeometry.Scheme.fromSpecResidueField_apply _ _
               maps_closedPoint := by
                 change f (W.fromSpecResidueField d.genericPoint (a _)) = y
-                rw [Scheme.fromSpecResidueField_apply]
+                rw [AlgebraicGeometry.Scheme.fromSpecResidueField_apply]
                 exact heq
               commutes := by
                 simpa only [Category.assoc] using
                   congrArg (fun t ↦ t ≫ W.fromSpecResidueField d.genericPoint ≫ f) hcomm
               residueFieldEquiv := fun h ↦ (h heq).elim }, hK, hA, rfl⟩
   · obtain ⟨e, -⟩ := d.residueFieldEquiv heq
-    have hK : B.Contains (Spec (.of d.fractionField)) := by
-      change (Spec (.of d.fractionField)).size < B.cutoff
-      change (Spec (.of (W.residueField d.genericPoint))).size < B.cutoff at hk
+    have hK : B.Contains (AlgebraicGeometry.Spec (.of d.fractionField)) := by
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of d.fractionField))) < B.cutoff
+      change (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of (W.residueField d.genericPoint)))) < B.cutoff at hk
       rw [Scheme.size_Spec] at hk ⊢
       simpa only [Cardinal.mk_congr e.toEquiv] using hk
     exact ⟨d, hK, Scheme.size_Spec_lt_of_mk_le_max B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit
@@ -200,14 +202,14 @@ structure DiscreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ 
   [algebra : Algebra valuationRing generic.carrier]
   [isFractionRing : IsFractionRing valuationRing generic.carrier]
   /-- The spectrum of the valuation ring lies in the chosen site. -/
-  valuation_contained : B.Contains (Spec (.of valuationRing))
+  valuation_contained : B.Contains (AlgebraicGeometry.Spec (.of valuationRing))
   /-- Its structure morphism to the base. -/
-  toBase : Spec (.of valuationRing) ⟶ S
+  toBase : AlgebraicGeometry.Spec (.of valuationRing) ⟶ S
   /-- The morphism of the site from the field-valued point to the valuation spectrum. -/
   genericToValuation : generic.siteObject ⟶
     valuationObject B S hS valuationRing valuation_contained toBase
   genericToValuation_spec : genericToValuation.left.hom =
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap valuationRing generic.carrier)).op
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap valuationRing generic.carrier)).op
   /-- The valuation-ring-valued point of the target. -/
   toTarget : yoneda.obj (valuationObject B S hS valuationRing valuation_contained toBase) ⟶ Y
   commutes : yoneda.map genericToValuation ≫ toTarget = yonedaEquiv.symm generic.value ≫ f
@@ -227,7 +229,7 @@ structure DiscreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ 
         (e : generic.carrier ≃+* ((BigFppfOver.toScheme B S hS).obj U).residueField u)
         (t : generic.siteObject ⟶ U),
         IsEtale B S hS a ∧
-          t.left.hom = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
+          t.left.hom = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
               ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u ∧
             a.app (Opposite.op generic.siteObject) t = generic.value
   /-- The image of the field-valued point differs from the chosen point as soon as the chosen
@@ -249,33 +251,33 @@ codimension-zero field-valued point of the source. -/
 theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y) (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y)
     (hFinite : IsFiniteType B S hS f)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (y : points B S hS Y) (hy : y ∈ closure (Set.range (pointsMap B S hS X f))) :
     Nonempty (DiscreteValuationSpecialization B S hS f hX hY y) := by
   classical
   obtain ⟨V, a, haSurj, haEtale, hVNoeth⟩ := hNoeth
   obtain ⟨v, hv⟩ := (surjective_iff_surjective_pointsMap B S hS Y hY V a).mp haSurj y
   -- An affine open of the chart around the chosen point.
-  obtain ⟨U, hUaff, hvU, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hUaff, hvU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (U := ⊤) (x := pointsToScheme B S hS V v) (by simp)
   let Usite : B.Schemes :=
-    ⟨(U : Scheme), (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj V) U).trans_lt
+    ⟨(U : AlgebraicGeometry.Scheme), (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj V) U).trans_lt
       V.left.property⟩
   let i : Usite ⟶ V.left := ObjectProperty.homMk U.ι
   let Vaff : BigFppfOver B S hS := Over.mk (i ≫ V.hom)
   let j : Vaff ⟶ V := Over.homMk i
   let aaff : yoneda.obj Vaff ⟶ Y := yoneda.map j ≫ a
   have hVaff := isAlgebraicSpace_yoneda B S hS Vaff
-  have hIsoJ : Etale ((BigFppfOver.toScheme B S hS).map j) := inferInstanceAs (Etale U.ι)
+  have hIsoJ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map j) := inferInstanceAs (AlgebraicGeometry.Etale U.ι)
   have hEtaleAaff : IsEtale B S hS aaff := isEtale_comp B S hS
     ((isEtale_iff_presheaf_of_yoneda B S hS _).mpr
       ((presheaf_yoneda_map_etale_iff B S hS j).2 hIsoJ))
     ((isEtale_iff_presheaf_of_yoneda B S hS a).mpr haEtale)
   -- The chosen point, seen on the affine open.
   let vAff := (schemePointsHomeomorph B S hS Vaff).symm
-    (⟨pointsToScheme B S hS V v, hvU⟩ : (U : Scheme))
+    (⟨pointsToScheme B S hS V v, hvU⟩ : (U : AlgebraicGeometry.Scheme))
   have hvAffUnderlying : pointsToScheme B S hS Vaff vAff =
-      (⟨pointsToScheme B S hS V v, hvU⟩ : (U : Scheme)) :=
+      (⟨pointsToScheme B S hS V v, hvU⟩ : (U : AlgebraicGeometry.Scheme)) :=
     (schemePointsHomeomorph B S hS Vaff).apply_symm_apply _
   have hvAff : pointsMap B S hS (yoneda.obj Vaff) (yoneda.map j) vAff = v := by
     refine injective_pointsToScheme B S hS V ?_
@@ -305,14 +307,14 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
   have hpAffClosure : vAff ∈ closure (Set.range (pointsMap B S hS Paff.obj paff.hom)) := by
     simpa [Set.range] using hclosure Set.univ (by simpa [Set.range] using hy)
   -- A quasi-compact affine étale chart of the fibre product.
-  have hid (P : MorphismProperty Scheme.{u}) (hP : ∀ ⦃X Y⦄ (g : X ⟶ Y), IsIso g → P g)
+  have hid (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : ∀ ⦃X Y⦄ (g : X ⟶ Y), IsIso g → P g)
       (Z : BigFppfOver B S hS) := AlgebraicGeometry.presheaf_id_of_iso B S hS
     (MorphismProperty.inverseImage P (BigFppfOver.toScheme B S hS))
     (fun {_ _} k hk ↦ hP _ (inferInstanceAs (IsIso ((BigFppfOver.toScheme B S hS).map k)))) Z
   have hVaffqc : IsQuasiCompactSpace B S hS (yoneda.obj Vaff) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj Vaff) := hUaff
+    have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vaff) := hUaff
     refine ⟨Vaff, 𝟙 (yoneda.obj Vaff), inferInstance,
-      hid @Surjective (fun _ _ _ _ ↦ inferInstance) Vaff, ?_⟩
+      hid @AlgebraicGeometry.Surjective (fun _ _ _ _ ↦ inferInstance) Vaff, ?_⟩
     intro U' φ hφ
     simpa using hφ
   have hPaffqc : IsQuasiCompactSpace B S hS Paff.obj :=
@@ -355,27 +357,27 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
   have hqaffEtale : IsEtale B S hS qaff.hom :=
     isEtale_of_isPullback B S hS paff qaff aaffₛ fₛ hsqaff hEtaleAaff
   have hcXEtale : IsEtale B S hS cX := isEtale_comp B S hS hbEtale hqaffEtale
-  have hidEtale := hid @Etale (fun _ _ _ _ ↦ inferInstance)
+  have hidEtale := hid @AlgebraicGeometry.Etale (fun _ _ _ _ ↦ inferInstance)
   have hbEtaleChart : (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b := by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS)).presheaf b := by
     simpa using hbEtale W (𝟙 (yoneda.obj W)) (hidEtale W)
-  have hLocScheme : LocallyOfFiniteType schemeMap :=
+  have hLocScheme : AlgebraicGeometry.LocallyOfFiniteType schemeMap :=
     hFinite.1 W Vaff cX aaff e (hqaffEtale W b hbEtaleChart)
       (by simpa using hEtaleAaff Vaff (𝟙 _) (hidEtale Vaff)) hpull.symm
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj Vaff) := hUaff
-  have : IsAffineHom schemeMap := inferInstance
-  have : QuasiCompact schemeMap := inferInstance
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVNoeth
-  have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Vaff) :=
-    isLocallyNoetherian_of_isOpenImmersion U.ι
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj W) := hWaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Vaff) := hUaff
+  have : _root_.AlgebraicGeometry.IsAffineHom schemeMap := inferInstance
+  have : AlgebraicGeometry.QuasiCompact schemeMap := inferInstance
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hVNoeth
+  have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Vaff) :=
+    AlgebraicGeometry.isLocallyNoetherian_of_isOpenImmersion U.ι
   -- The scheme-level discrete valuation ring. When the chosen point is in the closure of the
   -- images of the codimension-zero points not over it, its generic point is chosen above one of
   -- them: such points of the chart are generic points of the Noetherian scheme `W`, finitely
   -- many, so one of their images specializes to the chosen point of the chart.
   let s : Set (points B S hS X) :=
     {x' | localRingDimension B S hS x' = 0 ∧ pointsMap B S hS X f x' ≠ y}
-  have hdvr : ∃ d : _root_.AlgebraicGeometry.DiscreteValuationSpecialization schemeMap yV,
+  have hdvr : ∃ d : AlgebraicGeometry.DiscreteValuationSpecialization schemeMap yV,
       y ∈ closure (pointsMap B S hS X f '' s) →
         ∃ z : points B S hS (yoneda.obj W), pointsMap B S hS (yoneda.obj W) cX z ∈ s ∧
           pointsToScheme B S hS W z = d.genericPoint := by
@@ -393,11 +395,11 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
         rintro _ ⟨z, hz, rfl⟩
         exact (localRingDimension_eq_zero_iff_all_etale_genericPoints B S hS hX _).mp hz.1 W cX
           _ hcXEtale (chartPoint_pointsToScheme B S hS W cX z)
-      have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
-        LocallyOfFiniteType.isLocallyNoetherian schemeMap
-      have : IsNoetherian ((BigFppfOver.toScheme B S hS).obj W) := {}
+      have : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj W) :=
+        AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian schemeMap
+      have : AlgebraicGeometry.IsNoetherian ((BigFppfOver.toScheme B S hS).obj W) := {}
       have hTfin : T.Finite :=
-        (genericPoints.finite finite_irreducibleComponents_of_isNoetherian).subset hT
+        (genericPoints.finite AlgebraicGeometry.finite_irreducibleComponents_of_isNoetherian).subset hT
       have hyT : yV ∈ closure (schemeMap.base '' T) := by
         refine map_mem_closure (schemePointsHomeomorph B S hS Vaff).continuous
           (closure_mono hsub hP) ?_
@@ -440,9 +442,9 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
     (localRingDimension_eq_zero_iff_exists_etale_genericPoint B S hS hX x).2
       ⟨W, cX, η, hcXEtale, hchartPoint, hηgeneric⟩
   -- The valuation spectrum as an object of the site, and the field-valued points.
-  let toA : Spec (.of dvr.valuationRing) ⟶ S := dvr.toTarget ≫ B.inclusion.map Vaff.hom
+  let toA : AlgebraicGeometry.Spec (.of dvr.valuationRing) ⟶ S := dvr.toTarget ≫ B.inclusion.map Vaff.hom
   let Aobj := valuationObject B S hS dvr.valuationRing hA toA
-  let Kbase : Spec (.of dvr.fractionField) ⟶ S := dvr.toSource ≫ B.inclusion.map W.hom
+  let Kbase : AlgebraicGeometry.Spec (.of dvr.fractionField) ⟶ S := dvr.toSource ≫ B.inclusion.map W.hom
   let Ksite : BigFppfOver B S hS := Over.mk (⟨Kbase⟩ : B.obj hK ⟶ B.obj hS)
   let KtoWover : Ksite ⟶ W := Over.homMk (⟨dvr.toSource⟩ : B.obj hK ⟶ W.left) (by rfl)
   let genericW : FieldValuedPoint B S hS (yoneda.obj W) :=
@@ -458,11 +460,11 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
   let AtoVaff : Aobj ⟶ Vaff := Over.homMk (⟨dvr.toTarget⟩ : B.obj hA ⟶ Vaff.left) (by rfl)
   let toTarget : yoneda.obj Aobj ⟶ Y := yoneda.map AtoVaff ≫ aaff
   let genericToValuation : generic.siteObject ⟶ Aobj :=
-    Over.homMk (⟨Scheme.Spec.map
+    Over.homMk (⟨AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (algebraMap dvr.valuationRing dvr.fractionField)).op⟩ :
       B.obj hK ⟶ B.obj hA) (by
       apply ObjectProperty.hom_ext
-      change Scheme.Spec.map
+      change AlgebraicGeometry.Scheme.Spec.map
           (CommRingCat.ofHom (algebraMap dvr.valuationRing dvr.fractionField)).op ≫
             dvr.toTarget ≫ Vaff.hom.hom = dvr.toSource ≫ W.hom.hom
       rw [← Category.assoc, dvr.commutes, Category.assoc]
@@ -495,7 +497,7 @@ theorem nonempty_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒ�
       apply Over.OverMorphism.ext
       apply ObjectProperty.hom_ext
       change dvr.toSource ≫ schemeMap =
-        Scheme.Spec.map
+        AlgebraicGeometry.Scheme.Spec.map
           (CommRingCat.ofHom (algebraMap dvr.valuationRing dvr.fractionField)).op ≫ dvr.toTarget
       exact dvr.commutes.symm
     have hvalue : yonedaEquiv.symm generic.value = yoneda.map KtoWover ≫ cX := by
@@ -615,14 +617,14 @@ theorem exists_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ
     (f : X ⟶ Y) (X_isAlgebraicSpace : IsAlgebraicSpace B S hS X)
     (Y_isAlgebraicSpace : IsAlgebraicSpace B S hS Y) (f_finiteType : IsFiniteType B S hS f)
     (Y_locallyNoetherian :
-      HasEtaleLocalProperty B S hS Y (fun T : Scheme.{u} ↦ IsLocallyNoetherian T))
+      HasEtaleLocalProperty B S hS Y (fun T : AlgebraicGeometry.Scheme.{u} ↦ AlgebraicGeometry.IsLocallyNoetherian T))
     (y : points B S hS Y) (y_mem_closure : y ∈ closure (Set.range (pointsMap B S hS X f))) :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : IsDiscreteValuationRing A)
       (K : FieldValuedPoint B S hS X) (_ : Algebra A K.carrier) (_ : IsFractionRing A K.carrier)
-      (A_contained : B.Contains (Spec (.of A))) (s : Spec (.of A) ⟶ S)
+      (A_contained : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of A) ⟶ S)
       (j : K.siteObject ⟶ valuationObject B S hS A A_contained s)
       (g : yoneda.obj (valuationObject B S hS A A_contained s) ⟶ Y),
-      j.left.hom = Scheme.Spec.map (CommRingCat.ofHom (algebraMap A K.carrier)).op ∧
+      j.left.hom = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A K.carrier)).op ∧
       yoneda.map j ≫ g = yonedaEquiv.symm K.value ≫ f ∧
       pointsMap B S hS (yoneda.obj (valuationObject B S hS A A_contained s)) g
           ((schemePointRepresentative B S hS (valuationObject B S hS A A_contained s)
@@ -638,7 +640,7 @@ theorem exists_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ
           (e : K.carrier ≃+* ((BigFppfOver.toScheme B S hS).obj U).residueField u)
           (t : K.siteObject ⟶ U),
           IsEtale B S hS a ∧
-            t.left.hom = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
+            t.left.hom = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
                 ((BigFppfOver.toScheme B S hS).obj U).fromSpecResidueField u ∧
               a.app (Opposite.op K.siteObject) t = K.value) := by
   obtain ⟨d⟩ := nonempty_discreteValuationSpecialization B S hS f X_isAlgebraicSpace
@@ -651,32 +653,33 @@ theorem exists_discreteValuationSpecialization {X Y : (BigFppfOver B S hS)ᵒᵖ
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.DiscreteValuationSpecialization
+open scoped _root_.AlgebraicGeometry
 
 /-- For the identity of the spectrum of a field `k`, the field-valued point of a
 discrete-valuation-ring diagram reaching the point of `Spec k` is never the canonical point of a
 residue field of `Spec k`: otherwise the valuation ring would map onto its fraction field. -/
-theorem not_exists_residueFieldEquiv_id {k : Type u} [Field k] {y : Spec (.of k)}
-    (d : DiscreteValuationSpecialization (𝟙 (Spec (.of k))) y) :
-    ¬ ∃ e : d.fractionField ≃+* (Spec (.of k)).residueField d.genericPoint,
-      d.toSource = Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
-        (Spec (.of k)).fromSpecResidueField d.genericPoint := by
+theorem not_exists_residueFieldEquiv_id {k : Type u} [Field k] {y : AlgebraicGeometry.Spec (.of k)}
+    (d : DiscreteValuationSpecialization (𝟙 (AlgebraicGeometry.Spec (.of k))) y) :
+    ¬ ∃ e : d.fractionField ≃+* (AlgebraicGeometry.Spec (.of k)).residueField d.genericPoint,
+      d.toSource = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom e.symm.toRingHom).op ≫
+        (AlgebraicGeometry.Spec (.of k)).fromSpecResidueField d.genericPoint := by
   rintro ⟨e, he⟩
   have : d.genericPoint.asIdeal.IsPrime := d.genericPoint.isPrime
   have : d.genericPoint.asIdeal.IsMaximal := by
     rw [Ideal.eq_bot_of_prime d.genericPoint.asIdeal]
     exact Ideal.bot_isMaximal
   have hcomm := d.commutes
-  rw [Category.comp_id, he, ← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
-    ← Spec.map_preimage d.toTarget] at hcomm
-  change Spec.map _ ≫ Spec.map _ = Spec.map _ ≫ Spec.map _ ≫ Spec.map _ at hcomm
-  simp only [← Spec.map_comp, Spec.map_inj] at hcomm
+  rw [Category.comp_id, he, ← AlgebraicGeometry.Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField,
+    ← AlgebraicGeometry.Spec.map_preimage d.toTarget] at hcomm
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ at hcomm
+  simp only [← AlgebraicGeometry.Spec.map_comp, AlgebraicGeometry.Spec.map_inj] at hcomm
   have hsurj : Function.Surjective
-      ((algebraMap d.valuationRing d.fractionField).comp (Spec.preimage d.toTarget).hom) := by
+      ((algebraMap d.valuationRing d.fractionField).comp (AlgebraicGeometry.Spec.preimage d.toTarget).hom) := by
     have h := congrArg CommRingCat.Hom.hom hcomm
     simp only [CommRingCat.hom_comp, Quiver.Hom.unop_op, CommRingCat.hom_ofHom] at h
     rw [h]
     exact e.symm.surjective.comp
-      ((Scheme.Spec.residueFieldIso _ d.genericPoint).commRingCatIsoToRingEquiv
+      ((AlgebraicGeometry.Scheme.Spec.residueFieldIso _ d.genericPoint).commRingCatIsoToRingEquiv
         |>.symm.surjective.comp (Ideal.algebraMap_residueField_surjective _))
   exact IsDiscreteValuationRing.not_isField d.valuationRing
     (IsFractionRing.surjective_iff_isField.mp (Function.Surjective.of_comp hsurj))
@@ -684,3 +687,4 @@ theorem not_exists_residueFieldEquiv_id {k : Type u} [Field k] {y : Spec (.of k)
 end AlgebraicGeometry.DiscreteValuationSpecialization
 
 end
+end Stacks

@@ -41,7 +41,7 @@ namespace Stacks.Algebraization
 
 /-- A system from `Z` to a point outside `Z` has weight at least one: either it has a
 descending leg, or its single ascending leg is strict. -/
-private lemma positive_weight_of_not_mem (Y : Scheme.{u}) [IsNoetherian Y]
+private lemma positive_weight_of_not_mem (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     (Z : Closeds Y) (y : Y) (hy : y ∉ (Z : Set Y))
     (s : DistanceSystem Y Z y) : 1 ≤ s.weight := by
   cases hk : s.k with
@@ -75,7 +75,7 @@ private lemma positive_weight_of_not_mem (Y : Scheme.{u}) [IsNoetherian Y]
 /-- **Stacks Project, Tag 0EIY.** A point has distance zero from a closed subset precisely
 when it lies in that subset. -/
 @[stacks 0EIY "zero_iff_mem"]
-public theorem distanceFunction_eq_zero_iff_mem (Y : Scheme.{u}) [IsNoetherian Y]
+public theorem distanceFunction_eq_zero_iff_mem (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y]
     (Z : Closeds Y) (y : Y) :
     distanceFunction Y Z y = 0 ↔ y ∈ (Z : Set Y) := by
   classical
@@ -90,7 +90,7 @@ public theorem distanceFunction_eq_zero_iff_mem (Y : Scheme.{u}) [IsNoetherian Y
     · rw [distanceFunction_eq_top_of_disjoint Y Z y hmeet] at hzero
       norm_num at hzero
   · intro hy
-    let C : IrreducibleCloseds Y := IrreducibleCloseds.closureSingleton y
+    let C : IrreducibleCloseds Y := TopologicalSpace.IrreducibleCloseds.closureSingleton y
     let s : DistanceSystem Y Z y := {
       k := 0
       V := fun _ => C
@@ -108,7 +108,7 @@ public theorem distanceFunction_eq_zero_iff_mem (Y : Scheme.{u}) [IsNoetherian Y
 point is zero. -/
 @[stacks 0EJ1 "subvariety_contains_w"]
 public theorem distanceFunction_eq_zero_of_closure_subset
-    (Y : Scheme.{u}) [IsNoetherian Y] (Z : Closeds Y) (y : Y)
+    (Y : Scheme.{u}) [AlgebraicGeometry.IsNoetherian Y] (Z : Closeds Y) (y : Y)
     (h : closure ({y} : Set Y) ⊆ (Z : Set Y)) :
     distanceFunction Y Z y = 0 :=
   (distanceFunction_eq_zero_iff_mem Y Z y).2 (h (subset_closure (Set.mem_singleton y)))

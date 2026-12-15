@@ -30,15 +30,17 @@ trivial, read on one affine chart of `X`. In particular it makes the chart `D(g)
 change under passing to an open subscheme.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A free generator over an affine chart of a module cartesian on affine charts restricts to a
 free generator over every chart above it**, affine or not.
@@ -56,13 +58,13 @@ compatible and glue, and the glued coefficient multiplies the generator to `m` b
 separated. -/
 theorem bijective_smul_chartRestrictLinear_of_isAffine (X : AlgebraicSpaces B S hS)
     (M : Modules.{u, u} B S hS X.obj X.property) (hM : IsCartesianOnAffineCharts M)
-    {D : SmallEtale B S hS X.obj} (hD : IsAffine (chartScheme D)) {s : M.val.obj (op D)}
+    {D : SmallEtale B S hS X.obj} (hD : AlgebraicGeometry.IsAffine (chartScheme D)) {s : M.val.obj (op D)}
     (hs : Function.Bijective fun b : chartRing B S hS X.obj X.property D => b • s)
     (W : SmallEtale B S hS X.obj) (k : W ⟶ D) :
     Function.Bijective fun r : chartRing B S hS X.obj X.property W ↦
       r • chartRestrictLinear M k s := by
   classical
-  have haff : ∀ (V : SmallEtale B S hS X.obj) (hV : IsAffine (chartScheme V)) (k' : V ⟶ D),
+  have haff : ∀ (V : SmallEtale B S hS X.obj) (hV : AlgebraicGeometry.IsAffine (chartScheme V)) (k' : V ⟶ D),
       Function.Bijective fun b : chartRing B S hS X.obj X.property V =>
         b • chartRestrictLinear M k' s :=
     fun V hV k' => bijective_smul_map_of_bijective_smul M hM hD hV k' hs
@@ -72,7 +74,7 @@ theorem bijective_smul_chartRestrictLinear_of_isAffine (X : AlgebraicSpaces B S 
     intro W k r r' hrr
     have key : ∀ ⦃W' : SmallEtale B S hS X.obj⦄ (a : W' ⟶ W),
         (Sieve.generate (fun (V : SmallEtale B S hS X.obj) (_ : V ⟶ W) =>
-          IsAffine
+          AlgebraicGeometry.IsAffine
               ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))).arrows a →
         chartRestrict (hF := X.property) a r = chartRestrict (hF := X.property) a r' := by
       rintro W' a ⟨V, t, k'', hV, rfl⟩
@@ -89,7 +91,7 @@ theorem bijective_smul_chartRestrictLinear_of_isAffine (X : AlgebraicSpaces B S 
       (affineChartSieve_mem_topology B S hS X.obj W)).isSeparatedFor.ext fun _ a ha ↦ key a ha
   refine ⟨hinj W k, fun m ↦ ?_⟩
   let T : Sieve W := Sieve.generate (fun (V : SmallEtale B S hS X.obj) (_ : V ⟶ W) =>
-    IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
+    AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
   have hT : T ∈ SmallEtale.topology B S hS X.obj W := affineChartSieve_mem_topology B S hS X.obj W
   have hex : ∀ ⦃W' : SmallEtale B S hS X.obj⦄ (a : W' ⟶ W), T.arrows a →
       ∃ c : chartRing B S hS X.obj X.property W',
@@ -119,7 +121,7 @@ theorem bijective_smul_chartRestrictLinear_of_isAffine (X : AlgebraicSpaces B S 
 chart.** -/
 theorem exists_basicOpen_freeGenerator (X : AlgebraicSpaces B S hS)
     (L : Modules.{u, u} B S hS X.obj X.property) (hL : IsInvertibleModule (B := B) X L)
-    (C : SmallEtale B S hS X.obj) (hC : IsAffine (chartScheme C)) (x : chartScheme C) :
+    (C : SmallEtale B S hS X.obj) (hC : AlgebraicGeometry.IsAffine (chartScheme C)) (x : chartScheme C) :
     ∃ g : Γ(chartScheme C, ⊤), x ∈ (chartScheme C).basicOpen g ∧
       ∃ e : (W : SmallEtale B S hS X.obj) →
           (W ⟶ openChart B S hS X.obj C ((chartScheme C).basicOpen g)) → L.val.obj (op W),
@@ -140,13 +142,13 @@ theorem exists_basicOpen_freeGenerator (X : AlgebraicSpaces B S hS)
   have : p.IsPrime := Ideal.comap_isPrime _ _
   obtain ⟨g, hg, m, hm⟩ := hflf.exists_isFreeGeneratorAway p
   have hxg : x ∈ (chartScheme C).basicOpen (g : Γ(chartScheme C, ⊤)) :=
-    (Scheme.mem_basicOpen (chartScheme C) (g : Γ(chartScheme C, ⊤)) x trivial).mpr (by
+    (AlgebraicGeometry.Scheme.mem_basicOpen (chartScheme C) (g : Γ(chartScheme C, ⊤)) x trivial).mpr (by
       by_contra h
       exact hg ((IsLocalRing.mem_maximalIdeal _).mpr h))
   refine ⟨g, hxg, ?_⟩
   let D := openChart B S hS X.obj C ((chartScheme C).basicOpen g)
   let ι := openChartInclusion B S hS X.obj C ((chartScheme C).basicOpen g)
-  have hDaff : IsAffine (chartScheme D) :=
+  have hDaff : AlgebraicGeometry.IsAffine (chartScheme D) :=
     isAffine_chartScheme_openChart_basicOpen B S hS X.obj C hC g
   let s : L.val.obj (op D) := L.val.map ι.op m
   have hs : Function.Bijective fun b : chartRing B S hS X.obj X.property D => b • s := by
@@ -163,3 +165,4 @@ theorem exists_basicOpen_freeGenerator (X : AlgebraicSpaces B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

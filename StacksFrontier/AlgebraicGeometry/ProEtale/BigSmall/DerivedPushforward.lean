@@ -33,15 +33,17 @@ derived categories.
 * [Stacks Project, Tag 0F68](https://stacks.math.columbia.edu/tag/0F68)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.MonoidalCategory CategoryTheory.CartesianMonoidalCategory
 open CategoryTheory.Sites
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 section DerivedUnit
 
@@ -87,7 +89,7 @@ private lemma unit_isIso
   have hres (K : CochainComplex C ℤ) :
       ∃ (I : CochainComplex C ℤ) (f : K ⟶ I), I.IsKInjective ∧ QuasiIso f :=
     ⟨_, (Stacks.Injectives.kInjectiveResolutionInclusion C).app K, inferInstance, inferInstance⟩
-  have := (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  have := (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     Fh hres).2 DerivedCategory.Qh R β I inferInstance
   have hb : IsIso ((e.hom ≫ α ≫
       Functor.whiskerRight (DerivedCategory.quotientCompQhIso C).inv R).app I) := by
@@ -287,3 +289,4 @@ public noncomputable def bigSmallDerivedPushforwardIso
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

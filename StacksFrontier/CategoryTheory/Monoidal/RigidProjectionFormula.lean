@@ -32,7 +32,8 @@ for sheaves of modules, `N` being locally free of finite rank is what makes it d
 
 @[expose] public noncomputable section
 
-open CategoryTheory MonoidalCategory Limits
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Limits
 
 universe v₁ v₂ u₁ u₂
 
@@ -42,6 +43,7 @@ variable {C : Type u₁} {D : Type u₂} [Category.{v₁} C] [Category.{v₂} D]
   [MonoidalCategory C] [MonoidalCategory D]
 
 namespace Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 /-- The tensor structure of a monoidal functor, as an isomorphism
 `(- ⊗ N) ⋙ F ≅ F ⋙ (- ⊗ F N)`. -/
@@ -86,3 +88,4 @@ theorem preservesInjectiveObjects_tensorRight_of_exactPairing (X Y : C)
     (tensorRightAdjunction Y X)
 
 end CategoryTheory
+end Stacks

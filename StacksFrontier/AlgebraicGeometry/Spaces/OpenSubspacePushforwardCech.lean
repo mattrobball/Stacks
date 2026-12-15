@@ -51,15 +51,17 @@ quasi-coherence enters.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Covering an open of a chart by the charts of a family of opens -/
 
@@ -73,13 +75,13 @@ theorem ofArrows_openChartHomOfLE_iSup_mem_topology {F : (BigFppfOver B S hS)ᵒ
   refine SmallEtale.ofArrows_mem_topology B S hS F _ _ ?_
   rw [Scheme.ofArrows_mem_etalePrecoverage_iff]
   refine ⟨fun x => ?_, fun i => etale_toScheme_toOver_map B S hS F _⟩
-  have hx : (⨆ i, Ω i).ι x ∈ ⨆ i, Ω i := (Scheme.Opens.range_ι _).le ⟨x, rfl⟩
+  have hx : (⨆ i, Ω i).ι x ∈ ⨆ i, Ω i := (AlgebraicGeometry.Scheme.Opens.range_ι _).le ⟨x, rfl⟩
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
-  obtain ⟨y, hy⟩ := (Scheme.Opens.range_ι (Ω i)).ge hi
+  obtain ⟨y, hy⟩ := (AlgebraicGeometry.Scheme.Opens.range_ι (Ω i)).ge hi
   refine ⟨i, y, ?_⟩
   change (chartScheme M).homOfLE (le_iSup Ω i) y = x
   apply (⨆ i, Ω i).ι.isOpenEmbedding.injective
-  rwa [← Scheme.Hom.comp_apply, Scheme.homOfLE_ι]
+  rwa [← AlgebraicGeometry.Scheme.Hom.comp_apply, AlgebraicGeometry.Scheme.homOfLE_ι]
 
 /-! ### Factoring through an open subobject of the site -/
 
@@ -99,7 +101,7 @@ noncomputable def openSubLiftLeft (A : BigFppfOver B S hS)
     (O : ((BigFppfOver.toScheme B S hS).obj A).Opens) {T : BigFppfOver B S hS} (a : T ⟶ A)
     (ha : ∀ y, (BigFppfOver.toScheme B S hS).map a y ∈ O) : T.left ⟶ (openSub A O).left :=
   B.inclusion.preimage (Y := (openSub A O).left)
-    (IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a)
+    (AlgebraicGeometry.IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a)
       (range_toScheme_map_subset_range_ι A O a ha) :)
 
 variable {B S hS} in
@@ -111,13 +113,13 @@ theorem openSubLiftLeft_comp (A : BigFppfOver B S hS)
     openSubLiftLeft A O a ha ≫ (openSubHom A O).left = a.left := by
   apply B.inclusion.map_injective
   have h1 : B.inclusion.map (openSubLiftLeft A O a ha) =
-      IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a)
+      AlgebraicGeometry.IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a)
         (range_toScheme_map_subset_range_ι A O a ha) :=
     B.inclusion.map_preimage _
   rw [CategoryTheory.Functor.map_comp, h1]
-  exact (congrArg (fun k => IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a)
+  exact (congrArg (fun k => AlgebraicGeometry.IsOpenImmersion.lift O.ι ((BigFppfOver.toScheme B S hS).map a)
       (range_toScheme_map_subset_range_ι A O a ha) ≫ k)
-    (toScheme_map_openSubHom B S hS A O)).trans (IsOpenImmersion.lift_fac _ _ _)
+    (toScheme_map_openSubHom B S hS A O)).trans (AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _)
 
 variable {B S hS} in
 /-- A morphism of the big fppf site of `S` into `A` whose underlying morphism of schemes takes
@@ -372,7 +374,7 @@ theorem smul_sectionRestrict_eq_of_cech (k : ℕ) (n : Fin r → G.val.obj (op M
 
 /-- If restriction of sections from an affine chart `M` to the chart cut out by the union of the
 basic opens `D(gᵢ)` is injective, a section killed by a power of every `gᵢ` is zero. -/
-theorem eq_zero_of_injective_sectionRestrict_iSup_basicOpen (hM : IsAffine (chartScheme M))
+theorem eq_zero_of_injective_sectionRestrict_iSup_basicOpen (hM : AlgebraicGeometry.IsAffine (chartScheme M))
     (hinj : Function.Injective (chartSectionRestrict G
       (openChartInclusion B S hS F M (⨆ i, (chartScheme M).basicOpen (g i)))))
     (s : G.val.obj (op M)) (hs : ∀ i, ∃ k : ℕ, g i ^ k • s = 0) : s = 0 := by
@@ -397,7 +399,7 @@ theorem eq_zero_of_injective_sectionRestrict_iSup_basicOpen (hM : IsAffine (char
 
 /-- The glueing step: compatible local pieces over the basic-open charts glue to a section over
 the chart cut out by their union. -/
-theorem exists_sectionRestrict_iSup_basicOpen_eq (hM : IsAffine (chartScheme M)) (k : ℕ)
+theorem exists_sectionRestrict_iSup_basicOpen_eq (hM : AlgebraicGeometry.IsAffine (chartScheme M)) (k : ℕ)
     (n : Fin r → G.val.obj (op M))
     (hn : ∀ i j, ∃ l : ℕ, (g i * g j) ^ l • (g j ^ k • n i - g i ^ k • n j) = 0) :
     ∃ τ : G.val.obj (op (openChart B S hS F M (⨆ i, (chartScheme M).basicOpen (g i)))),
@@ -445,7 +447,7 @@ theorem exists_sectionRestrict_iSup_basicOpen_eq (hM : IsAffine (chartScheme M))
 basic opens `D(gᵢ)` is bijective, the sections over `M` of a module cartesian on affine charts
 satisfy Čech glueing along the `gᵢ`. -/
 theorem cechGlueingElementary_of_bijective_sectionRestrict_iSup_basicOpen
-    (hG : IsCartesianOnAffineCharts G) (hM : IsAffine (chartScheme M))
+    (hG : IsCartesianOnAffineCharts G) (hM : AlgebraicGeometry.IsAffine (chartScheme M))
     (hbij : Function.Bijective (chartSectionRestrict G
       (openChartInclusion B S hS F M (⨆ i, (chartScheme M).basicOpen (g i))))) :
     FormalGlueing.CechGlueingElementary g (G.val.obj (op M)) := by
@@ -493,7 +495,7 @@ functions `g₁, …, g_r` whose basic opens contain every point of `M` lying ov
 theorem eq_zero_of_forall_pow_smul_eq_zero_modulePushforward_openSubspace
     (W : Subfunctor X.obj) (hW : IsOpenSubspace B S hS W)
     (H : Modules.{u, u} B S hS W.toFunctor hW.1)
-    (M : SmallEtale B S hS X.obj) (hM : IsAffine (chartScheme M))
+    (M : SmallEtale B S hS X.obj) (hM : AlgebraicGeometry.IsAffine (chartScheme M))
     {r : ℕ} (g : Fin r → chartRing B S hS X.obj X.property M)
     (hcov : ∀ x : chartScheme M, chartPointsMap M x ∈
       Set.range (pointsMap B S hS W.toFunctor W.ι) → ∃ i, x ∈ (chartScheme M).basicOpen (g i))
@@ -511,9 +513,9 @@ whose members agree after inverting `gᵢgⱼ`, comes from a single section of `
 theorem cechGlueingElementary_modulePushforward_openSubspace
     (W : Subfunctor X.obj) (hW : IsOpenSubspace B S hS W)
     (H : Modules.{u, u} B S hS W.toFunctor hW.1)
-    (hF : ((modulePushforward B S hS (ObjectProperty.homMk W.ι :
-      (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X)).obj H).IsQuasicoherentOnSite)
-    (M : SmallEtale B S hS X.obj) (hM : IsAffine (chartScheme M))
+    (hF : (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS (ObjectProperty.homMk W.ι :
+      (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces B S hS) ⟶ X)).obj H)))
+    (M : SmallEtale B S hS X.obj) (hM : AlgebraicGeometry.IsAffine (chartScheme M))
     {r : ℕ} (g : Fin r → chartRing B S hS X.obj X.property M)
     (hcov : ∀ x : chartScheme M, chartPointsMap M x ∈
       Set.range (pointsMap B S hS W.toFunctor W.ι) → ∃ i, x ∈ (chartScheme M).basicOpen (g i)) :
@@ -527,3 +529,4 @@ theorem cechGlueingElementary_modulePushforward_openSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

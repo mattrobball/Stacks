@@ -19,21 +19,23 @@ Let `f : X ⟶ Y` be a proper, flat morphism of algebraic spaces of finite prese
   `R𝓗om(ω₁, ω₂)` lies in `D^{≥ 0}`.
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Derived pullback along an étale morphism of algebraic spaces preserves `D^{≥ n}`: it is
 étale restriction, an exact functor, on derived categories. -/
@@ -54,11 +56,11 @@ theorem isGE_smallEtaleDerivedModulePullback_obj_of_isEtale {X Y : AlgebraicSpac
       ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS Y.obj Y.property) m).obj K')) :=
     (etaleModulePullback.{u, u} B S hS a ha).map_isZero ((DerivedCategory.isGE_iff K n).1 hK m hm)
   exact (h₁.of_iso
-    (((etaleModulePullback.{u, u} B S hS a ha).mapDerivedCategoryHomologyIso m).app K')).of_iso
+    (((CategoryTheory.Functor.mapDerivedCategoryHomologyIso (etaleModulePullback.{u, u} B S hS a ha) m)).app K')).of_iso
     ((DerivedCategory.homologyFunctor _ m).mapIso
       ((smallEtaleDerivedModulePullbackIsoEtale B S hS a ha).app K))
 
-variable (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -89,7 +91,7 @@ theorem isGE_smallEtaleDerivedSheafHom (ω₁ ω₂ : RelativeDualizingComplex h
   obtain ⟨e₂, -⟩ := ω₂.isAffineBaseChangePair (pullback.snd f g) g (pullback.fst f g) sq hY'
   have hfac : chartToSpace B S hS X i.val ≫ f = chartSpaceMapOver B S hS q ≫ g :=
     (chartSpaceMapOver_comp_chartToSpace B S hS f q hq).symm
-  let ψ : chartSpace B S hS X i.val ⟶ pullback f g := pullback.lift _ _ hfac
+  let ψ : chartSpace B S hS X i.val ⟶ Limits.pullback f g := pullback.lift _ _ hfac
   have hψ : ψ ≫ pullback.fst f g = chartToSpace B S hS X i.val := pullback.lift_fst _ _ _
   let T : ∀ ω : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)),
       (smallEtaleDerivedModulePullback B S hS ψ).obj
@@ -111,3 +113,4 @@ end RelativeDualizingComplex
 end AlgebraicGeometry.Space
 
 end
+end Stacks

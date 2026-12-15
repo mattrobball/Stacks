@@ -45,7 +45,7 @@ namespace AlgebraicGeometry
 
 /-- A tower of thickenings `V ⟶ X₀ ⟶ X₁ ⟶ ⋯` below a scheme `V`: a sequence of schemes whose
 transition morphisms are thickenings, together with a thickening of `V` into its first term. -/
-structure ThickeningTower (V : Scheme.{u}) where
+structure _root_.Stacks.AlgebraicGeometry.ThickeningTower (V : Scheme.{u}) where
   /-- The schemes of the tower and their transition morphisms. -/
   stage : ℕ ⥤ Scheme.{u}
   /-- The inclusion of `V` into the first stage. -/
@@ -58,7 +58,7 @@ structure ThickeningTower (V : Scheme.{u}) where
 
 namespace ThickeningTower
 
-variable {V : Scheme.{u}} (T : ThickeningTower V)
+variable {V : Scheme.{u}} (T : Stacks.AlgebraicGeometry.ThickeningTower V)
 
 /-- A composite of thickenings is a thickening. -/
 theorem _root_.Stacks.Thickenings.IsThickening.comp {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
@@ -76,7 +76,7 @@ theorem _root_.Stacks.Thickenings.IsThickening.of_isIso {X Y : Scheme.{u}} (f : 
   ⟨inferInstance, (Scheme.homeoOfIso (asIso f)).surjective⟩
 
 /-- Every transition morphism of the tower is a thickening. -/
-theorem isThickening_stage_map {i j : ℕ} (h : i ≤ j) :
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.isThickening_stage_map {i j : ℕ} (h : i ≤ j) :
     Stacks.Thickenings.IsThickening (T.stage.map (homOfLE h)) := by
   induction j, h using Nat.le_induction with
   | base =>
@@ -88,51 +88,51 @@ theorem isThickening_stage_map {i j : ℕ} (h : i ≤ j) :
     exact ih.comp (T.isThickening_succ j)
 
 /-- The composite `V ⟶ Xₙ`. -/
-noncomputable def toStage (n : ℕ) : V ⟶ T.stage.obj n :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.ThickeningTower.toStage (n : ℕ) : V ⟶ T.stage.obj n :=
   T.ι ≫ T.stage.map (homOfLE (Nat.zero_le n))
 
 /-- The composite `V ⟶ Xₙ₊₁` factors through `V ⟶ Xₙ`. -/
-theorem toStage_succ (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.toStage_succ (n : ℕ) :
     T.toStage (n + 1) = T.toStage n ≫ T.stage.map (homOfLE (Nat.le_succ n)) := by
-  rw [toStage, toStage, Category.assoc, ← CategoryTheory.Functor.map_comp]
+  rw [Stacks.AlgebraicGeometry.ThickeningTower.toStage, Stacks.AlgebraicGeometry.ThickeningTower.toStage, Category.assoc, ← CategoryTheory.Functor.map_comp]
   rfl
 
 /-- **Each `V ⟶ Xₙ` is a thickening.** -/
-theorem isThickening_toStage (n : ℕ) : Stacks.Thickenings.IsThickening (T.toStage n) :=
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.isThickening_toStage (n : ℕ) : Stacks.Thickenings.IsThickening (T.toStage n) :=
   T.isThickening_ι.comp (T.isThickening_stage_map (Nat.zero_le n))
 
 /-- Each `V ⟶ Xₙ` is a closed immersion. -/
-instance isClosedImmersion_toStage (n : ℕ) : IsClosedImmersion (T.toStage n) :=
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.isClosedImmersion_toStage (n : ℕ) : IsClosedImmersion (T.toStage n) :=
   (T.isThickening_toStage n).1
 
 /-- Each `V ⟶ Xₙ` is surjective. -/
-instance surjective_toStage (n : ℕ) : Surjective (T.toStage n) :=
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.surjective_toStage (n : ℕ) : Surjective (T.toStage n) :=
   ⟨(T.isThickening_toStage n).2⟩
 
 /-- Each transition `Xₙ ⟶ Xₙ₊₁` of the tower is a closed immersion. -/
-instance isClosedImmersion_stage_map (n : ℕ) :
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.isClosedImmersion_stage_map (n : ℕ) :
     IsClosedImmersion (T.stage.map (homOfLE (Nat.le_succ n))) :=
   (T.isThickening_succ n).1
 
 /-- **Stacks 04DZ along `V ⟶ Xₙ`.** Base change along the thickening `V ⟶ Xₙ` is an equivalence
 of small étale sites. -/
-instance isEquivalence_smallEtaleBaseChange_toStage (n : ℕ) :
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.isEquivalence_smallEtaleBaseChange_toStage (n : ℕ) :
     (smallEtaleBaseChange (T.toStage n)).IsEquivalence :=
   Stacks.Etale.etalePullback_isEquivalence (T.toStage n)
 
 /-- The étale lift to the stage `Xₙ`: the inverse of base change along `V ⟶ Xₙ`. -/
-noncomputable def lift (n : ℕ) : V.Etale ⥤ (T.stage.obj n).Etale :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.ThickeningTower.lift (n : ℕ) : V.Etale ⥤ (T.stage.obj n).Etale :=
   (smallEtaleBaseChange (T.toStage n)).inv
 
 /-- Base change along `V ⟶ Xₙ` of the lift of `W` is `W` again. -/
-noncomputable def baseChangeLiftIso (n : ℕ) (W : V.Etale) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.ThickeningTower.baseChangeLiftIso (n : ℕ) (W : V.Etale) :
     (smallEtaleBaseChange (T.toStage n)).obj ((T.lift n).obj W) ≅ W :=
   (smallEtaleBaseChange (T.toStage n)).asEquivalence.counitIso.app W
 
 /-- **The lift of an affine scheme étale over `V` is affine.** The base change of the lift along
 `V ⟶ Xₙ` is the given affine scheme, and it maps to the lift by a base change of the thickening
 `V ⟶ Xₙ`, which is a thickening; a thickening of an affine scheme is affine (Stacks 06AD). -/
-theorem isAffine_lift_obj_left (n : ℕ) (W : V.Etale) [IsAffine W.left] :
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.isAffine_lift_obj_left (n : ℕ) (W : V.Etale) [IsAffine W.left] :
     IsAffine ((T.lift n).obj W).left := by
   let Z := (T.lift n).obj W
   have e : ((smallEtaleBaseChange (T.toStage n)).obj Z).left ≅ W.left :=
@@ -146,21 +146,21 @@ theorem isAffine_lift_obj_left (n : ℕ) (W : V.Etale) [IsAffine W.left] :
   exact @Stacks.Thickenings.isAffine_of_isThickening _ _ _ hthick this
 
 /-- The étale lift to `Xₙ` is an equivalence of small étale sites. -/
-instance isEquivalence_lift (n : ℕ) : (T.lift n).IsEquivalence := by
-  unfold lift
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.isEquivalence_lift (n : ℕ) : (T.lift n).IsEquivalence := by
+  unfold Stacks.AlgebraicGeometry.ThickeningTower.lift
   infer_instance
 
 /-- The étale lift to `Xₙ` preserves pullbacks. -/
-instance lift_preservesPullbacks (n : ℕ) : PreservesLimitsOfShape WalkingCospan (T.lift n) :=
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.lift_preservesPullbacks (n : ℕ) : PreservesLimitsOfShape WalkingCospan (T.lift n) :=
   inferInstance
 
 /-- Base change along the transition `Xₙ ⟶ Xₙ₊₁`. -/
-noncomputable abbrev stageRestrict (n : ℕ) : (T.stage.obj (n + 1)).Etale ⥤ (T.stage.obj n).Etale :=
+noncomputable abbrev _root_.Stacks.AlgebraicGeometry.ThickeningTower.stageRestrict (n : ℕ) : (T.stage.obj (n + 1)).Etale ⥤ (T.stage.obj n).Etale :=
   smallEtaleBaseChange (T.stage.map (homOfLE (Nat.le_succ n)))
 
 /-- Base change along `V ⟶ Xₙ₊₁` is base change along `Xₙ ⟶ Xₙ₊₁` followed by base change along
 `V ⟶ Xₙ`. -/
-noncomputable def smallEtaleBaseChangeSuccIso (n : ℕ) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.ThickeningTower.smallEtaleBaseChangeSuccIso (n : ℕ) :
     smallEtaleBaseChange (T.toStage (n + 1)) ≅
       T.stageRestrict n ⋙ smallEtaleBaseChange (T.toStage n) :=
   eqToIso (by rw [T.toStage_succ n]; rfl) ≪≫
@@ -182,7 +182,7 @@ noncomputable def smallEtaleBaseChangeSuccIso (n : ℕ) :
      MorphismProperty.Over.pullbackComp (T.toStage n) (T.stage.map (homOfLE (Nat.le_succ n))))
 
 /-- **The lift to `Xₙ` is the base change of the lift to `Xₙ₊₁`.** -/
-noncomputable def liftSuccIso (n : ℕ) : T.lift n ≅ T.lift (n + 1) ⋙ T.stageRestrict n :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.ThickeningTower.liftSuccIso (n : ℕ) : T.lift n ≅ T.lift (n + 1) ⋙ T.stageRestrict n :=
   let F := smallEtaleBaseChange (T.toStage n)
   let F' := smallEtaleBaseChange (T.toStage (n + 1))
   (Functor.leftUnitor _).symm ≪≫
@@ -195,14 +195,14 @@ noncomputable def liftSuccIso (n : ℕ) : T.lift n ≅ T.lift (n + 1) ⋙ T.stag
         Functor.rightUnitor _)
 
 /-- The closed immersion `Wₙ ⟶ Wₙ₊₁` from the lift of `W` to `Xₙ` into its lift to `Xₙ₊₁`. -/
-noncomputable def transition (n : ℕ) (W : V.Etale) :
+noncomputable def _root_.Stacks.AlgebraicGeometry.ThickeningTower.transition (n : ℕ) (W : V.Etale) :
     ((T.lift n).obj W).left ⟶ ((T.lift (n + 1)).obj W).left :=
   ((T.liftSuccIso n).hom.app W).left ≫
     pullback.fst ((T.lift (n + 1)).obj W).hom (T.stage.map (homOfLE (Nat.le_succ n)))
 
 /-- The transition `Wₙ ⟶ Wₙ₊₁` lies over the transition `Xₙ ⟶ Xₙ₊₁` of the tower. -/
 @[reassoc]
-theorem transition_hom (n : ℕ) (W : V.Etale) :
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.transition_hom (n : ℕ) (W : V.Etale) :
     T.transition n W ≫ ((T.lift (n + 1)).obj W).hom =
       ((T.lift n).obj W).hom ≫ T.stage.map (homOfLE (Nat.le_succ n)) := by
   have hw : ((T.liftSuccIso n).hom.app W).left ≫
@@ -219,7 +219,7 @@ theorem transition_hom (n : ℕ) (W : V.Etale) :
     _ = _ := (Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hw)
 
 /-- **The transition `Wₙ ⟶ Wₙ₊₁` is a closed immersion.** -/
-instance isClosedImmersion_transition (n : ℕ) (W : V.Etale) :
+instance _root_.Stacks.AlgebraicGeometry.ThickeningTower.isClosedImmersion_transition (n : ℕ) (W : V.Etale) :
     IsClosedImmersion (T.transition n W) := by
   have h : IsIso ((T.liftSuccIso n).hom.app W).left :=
     inferInstanceAs (IsIso ((Scheme.Etale.forget _ ⋙ Over.forget _).map
@@ -232,7 +232,7 @@ instance isClosedImmersion_transition (n : ℕ) (W : V.Etale) :
 
 /-- The transitions are natural in the scheme étale over `V`. -/
 @[reassoc]
-theorem transition_naturality (n : ℕ) {W W' : V.Etale} (g : W ⟶ W') :
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.transition_naturality (n : ℕ) {W W' : V.Etale} (g : W ⟶ W') :
     ((T.lift n).map g).left ≫ T.transition n W' =
       T.transition n W ≫ ((T.lift (n + 1)).map g).left := by
   have h₁ : ((T.lift n).map g).left ≫ ((T.liftSuccIso n).hom.app W').left =
@@ -261,7 +261,7 @@ theorem transition_naturality (n : ℕ) {W W' : V.Etale} (g : W ⟶ W') :
 
 /-- **Lifts of a jointly surjective family are jointly surjective.** If a family of morphisms of
 schemes étale over `V` is jointly surjective, so is the family of their lifts to `Xₙ`. -/
-theorem lift_jointlySurjective (n : ℕ) {ι : Type*} {Z : ι → V.Etale} {W : V.Etale}
+theorem _root_.Stacks.AlgebraicGeometry.ThickeningTower.lift_jointlySurjective (n : ℕ) {ι : Type*} {Z : ι → V.Etale} {W : V.Etale}
     (g : ∀ i, Z i ⟶ W) (h : ∀ x : W.left, ∃ i, ∃ y : (Z i).left, (g i).left y = x) :
     ∀ x : ((T.lift n).obj W).left, ∃ i, ∃ y : ((T.lift n).obj (Z i)).left,
       ((T.lift n).map (g i)).left y = x := by

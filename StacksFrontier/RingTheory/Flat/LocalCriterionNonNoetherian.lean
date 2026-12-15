@@ -34,10 +34,12 @@ to the class of `u x`. The cokernel `N/u(M)` is `N ⧸ LinearMap.range u`.
 @[expose] public section
 
 
+namespace Stacks
 universe u u₁ u₂ u₃ u₄
-open CategoryTheory Limits IsLocalRing
+open _root_.CategoryTheory Limits _root_.IsLocalRing
 
 namespace Module.Flat
+open scoped _root_.Module _root_.Module.Flat
 
 /-- `Module.Flat.injective_of_injective_mapQ_maximalIdeal` when `R`, `S`, `M` and `N` lie in one
 universe. -/
@@ -45,7 +47,7 @@ private theorem injective_aux {R S M N : Type u} [CommRing R] [CommRing S] [IsLo
     [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] [AddCommGroup N] [Module R N] [Module S N]
     [IsScalarTower R S N] [Module.FinitePresentation S M] [Module.FinitePresentation S N]
-    [Module.Flat R N] (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (u : M →ₗ[S] N)
+    [Module.Flat R N] (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (u : M →ₗ[S] N)
     (hu :
       Function.Injective
         (Submodule.mapQ (maximalIdeal R • (⊤ : Submodule R M))
@@ -173,7 +175,7 @@ public theorem injective_of_injective_mapQ_maximalIdeal {R : Type u₁} {S : Typ
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
     [Module.FinitePresentation S M] [Module.FinitePresentation S N] [Module.Flat R N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (u : M →ₗ[S] N)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (u : M →ₗ[S] N)
     (hu :
       Function.Injective
         (Submodule.mapQ (maximalIdeal R • (⊤ : Submodule R M))
@@ -232,8 +234,8 @@ public theorem injective_of_injective_mapQ_maximalIdeal {R : Type u₁} {S : Typ
   have hflatN' : Module.Flat (ULift.{max u₂ u₃ u₄} R) (ULift.{max u₁ u₂ u₃} N) :=
     Module.Flat.trans (ULift.{max u₂ u₃ u₄} R) R (ULift.{max u₁ u₂ u₃} N)
   have hS' :
-    (algebraMap (ULift.{max u₂ u₃ u₄} R)
-        (ULift.{max u₁ u₃ u₄} S)).EssentiallyOfFinitePresentation :=
+    (RingHom.EssentiallyOfFinitePresentation (algebraMap (ULift.{max u₂ u₃ u₄} R)
+        (ULift.{max u₁ u₃ u₄} S))) :=
     RingHom.EssentiallyOfFinitePresentation.ulift hS
   let u' : ULift.{max u₁ u₂ u₄} M →ₗ[ULift.{max u₁ u₃ u₄} S] ULift.{max u₁ u₂ u₃} N :=
     { toFun := fun m => ULift.up (u m.down)
@@ -264,7 +266,7 @@ public theorem injective_of_injective_mapQ_maximalIdeal {R : Type u₁} {S : Typ
 
 end Module.Flat
 
-open IsLocalRing in
+open _root_.IsLocalRing in
 /-- Let `R → S` be a local homomorphism of local rings with `S` essentially of finite presentation
 over `R`, let `𝔪` be the maximal ideal of `R`, and let `u : M → N` be a map of `S`-modules with
 `M`, `N` of finite presentation over `S` and `N` flat over `R`. If the induced map
@@ -281,7 +283,7 @@ public theorem Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_m
     [IsLocalHom (algebraMap R S)] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
     [AddCommGroup N] [Module R N] [Module S N] [IsScalarTower R S N]
     [Module.FinitePresentation S M] [Module.FinitePresentation S N] [Module.Flat R N]
-    (hS : (algebraMap R S).EssentiallyOfFinitePresentation) (u : M →ₗ[S] N)
+    (hS : (RingHom.EssentiallyOfFinitePresentation (algebraMap R S))) (u : M →ₗ[S] N)
     (hu :
       Function.Injective
         (Submodule.mapQ (maximalIdeal R • (⊤ : Submodule R M))
@@ -290,3 +292,4 @@ public theorem Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_m
     Function.Injective u ∧ Module.Flat R (N ⧸ LinearMap.range u) :=
   ⟨Module.Flat.injective_of_injective_mapQ_maximalIdeal hS u hu,
     Module.Flat.flat_quotient_range_of_injective_mapQ_maximalIdeal hS u hu⟩
+end Stacks

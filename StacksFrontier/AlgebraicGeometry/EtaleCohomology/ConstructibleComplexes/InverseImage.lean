@@ -60,30 +60,30 @@ universe u w r
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 section Congr
 
 variable
   [∀ (S T : B.Scheme) (g : T ⟶ S),
-    ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+    ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : Stacks.AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
 
 omit [IsNoetherianRing Λ] in
 /-- A sheaf of modules isomorphic to a constructible one is constructible: the same
 constructible stratification works, since restriction to a stratum carries the isomorphism
 along and finite-type local constancy is closed under isomorphism. -/
-public theorem isConstructibleModuleSheaf_congr (X : B.Scheme)
-    {F G : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
-    (hF : IsConstructibleModuleSheaf B X Λ F) : IsConstructibleModuleSheaf B X Λ G :=
-  isStratifiedSheaf_congr B X
+public theorem _root_.Stacks.AlgebraicGeometry.isConstructibleModuleSheaf_congr (X : B.Scheme)
+    {F G : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)} (e : F ≅ G)
+    (hF : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ F) : Stacks.AlgebraicGeometry.IsConstructibleModuleSheaf B X Λ G :=
+  Stacks.AlgebraicGeometry.isStratifiedSheaf_congr B X
     (fun T F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-      (SmallEtale.topology B T.obj T.property) F)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) F)
     (fun T _ _ e' h => Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_congr
-      (SmallEtale.topology B T.obj T.property) Λ e' h)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B T.obj T.property) Λ e' h)
     e hF
 
 end Congr
@@ -92,14 +92,14 @@ end AlgebraicGeometry
 
 namespace Stacks.EtaleCohomology
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
-  preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
-  preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
-  additive_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.preservesFiniteColimits_smallEtaleSheafPullback_moduleCat
+  AlgebraicGeometry.additive_smallEtaleSheafPullback_moduleCat
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ] [IsNoetherianRing Λ]
 
 omit [IsNoetherianRing Λ] in
 /-- **Stacks 095Y.** Let `Λ` be a Noetherian ring and `f : X ⟶ Y` a morphism of schemes. If a
@@ -108,47 +108,47 @@ constructible cohomology sheaves in every degree, then its derived inverse image
 `D_c(X_étale, Λ)`. -/
 @[stacks 095Y]
 public theorem isConstructible_derivedPullback {X Y : B.Scheme} (f : X ⟶ Y)
-    [HasSheafify (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ)]
-    [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
-      ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) w} Λ)]
-    (K : DerivedCategory (Sheaf (SmallEtale.topology B Y.obj Y.property)
+    (K : DerivedCategory (Sheaf (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
       (ModuleCat.{max (u + 1) w} Λ)))
     (hK : IsConstructible B Y Λ K) :
     IsConstructible B X Λ
-      (((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B Y.obj Y.property)
-        (SmallEtale.topology B X.obj X.property)).mapDerivedCategory.obj K) := by
+      (((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).mapDerivedCategory.obj K) := by
   intro i
-  refine isConstructibleModuleSheaf_congr B Λ X
-    ((((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-      (SmallEtale.topology B Y.obj Y.property)
-      (SmallEtale.topology B X.obj X.property)).mapDerivedCategoryCompHomologyFunctorIso
-        i).app K).symm ?_
-  exact isConstructibleModuleSheaf_pullback B Λ f _ (hK i)
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ X
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+      (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
+        i)).app K).symm ?_
+  exact AlgebraicGeometry.isConstructibleModuleSheaf_pullback B Λ f _ (hK i)
 
 /-- **Stacks 095Y, for the full subcategory.** Derived inverse image along `f : X ⟶ Y` carries an
 object of `D_c(Y_étale, Λ)` to an object of `D_c(X_étale, Λ)`. -/
 public def constructibleDerivedCategoryPullback {X Y : B.Scheme} (f : X ⟶ Y)
-    [HasSheafify (SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ)]
-    [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) (ModuleCat.{max (u + 1) w} Λ)]
+    [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) w} Λ)]
     [∀ (S T : B.Scheme) (g : T ⟶ S),
-      ((smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-    [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{max (u + 1) w} Λ)
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{max (u + 1) w} Λ)]
     (K : ConstructibleDerivedCategory B Y Λ) :
     ConstructibleDerivedCategory B X Λ :=
-  ⟨((smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
-    (SmallEtale.topology B Y.obj Y.property)
-    (SmallEtale.topology B X.obj X.property)).mapDerivedCategory.obj K.obj,
+  ⟨((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPullback (ModuleCat.{max (u + 1) w} Λ)
+    (AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).mapDerivedCategory.obj K.obj,
     isConstructible_derivedPullback B Λ f K.obj K.property⟩
 
 end Stacks.EtaleCohomology

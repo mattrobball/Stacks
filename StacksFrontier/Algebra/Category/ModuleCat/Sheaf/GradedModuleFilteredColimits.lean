@@ -41,11 +41,13 @@ colimit degreewise, hence in the category of graded modules.
 * [Stacks Project, Tag 0FR0](https://stacks.math.columbia.edu/tag/0FR0)
 -/
 
+namespace Stacks
 public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace SheafOfModules.GradedModule
+open scoped _root_.SheafOfModules
 
 universe s s' m' a t v u
 
@@ -134,7 +136,7 @@ instance filteredColimits_exact (A : GradedAlgebra.{t, a} R)
     [HasFilteredColimitsOfSize.{s, s'} (GradedModule.{t, a, max u m'} A)] :
     AB5OfSize.{s, s'} (GradedModule.{t, a, max u m'} A) :=
   have : Abelian (GradedModule.{t, a, max u m'} A) := GradedModule.abelian (A := A)
-  ab5OfSize_of_exactSmallFilteredColimits
+  CategoryTheory.ab5OfSize_of_exactSmallFilteredColimits
     (fun K => exactColimitsOnSmallFilteredShape A K)
 
 /-- **Filtered colimits of right graded modules are exact**, unconditionally, at the module
@@ -153,3 +155,4 @@ end
 end SheafOfModules.GradedModule
 
 end
+end Stacks

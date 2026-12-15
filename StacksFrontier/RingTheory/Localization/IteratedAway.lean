@@ -46,11 +46,13 @@ the `IsLocalizedModule.Away` API, and in particular into
 statements above.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
 namespace LocalizedModule
+open scoped _root_.LocalizedModule
 
 variable {R : Type u} [CommRing R]
 
@@ -160,3 +162,4 @@ theorem iteratedAwayEquiv_mk_mk (a b : R) (m : M) :
 end LocalizedModule
 
 end
+end Stacks

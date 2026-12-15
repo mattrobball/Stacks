@@ -76,17 +76,19 @@ ambient chart, together with the size estimate, which is not part of any source 
 * [Stacks Project, Theorem 101.21.6 (Tag 06N3)](https://stacks.math.columbia.edu/tag/06N3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A subfunctor of a representable presheaf whose inclusion is representable by a class of
 morphisms of the site is the functor of points of an object of the site.** Base-changing the
@@ -111,7 +113,7 @@ end Space
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (U : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hU : IsAlgebraicSpace B S hS U)
   {r : ℕ}
   (c : Fin r → (SheafOfModules.unit (Space.structureRingSheaf B S hS ⟨U, hU⟩)).sections)
@@ -140,15 +142,15 @@ theorem exists_siteObject_iso_mono_zeroLocusOnOpen {U₀ : BigFppfOver B S hS}
             Mono (z ≫ v) ∧
               e.hom ≫ (zeroLocusOnOpen B S hS U hU c V).ι ≫ V.ι =
                   yoneda.map (z ≫ v) ≫ ρ.hom ∧
-                ((BigFppfOver.toScheme B S hS).obj Z₀).size ≤
+                (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj Z₀)) ≤
                   (2 : Cardinal.{u}) ^ (2 : Cardinal.{u}) ^
-                    ((BigFppfOver.toScheme B S hS).obj U₀).size := by
+                    (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)) := by
   obtain ⟨V₀, v, e, hvoi, -, hve, -⟩ :=
     Space.exists_siteObject_iso_mono_of_isOpenSubspace B S hS ρ hV
   obtain ⟨Z₀, z, hz, e', he'⟩ :=
     Space.exists_siteObject_iso_of_presheaf B S hS
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))
       e (zeroLocusOnOpen B S hS U hU c V)
       (isClosedSubspace_zeroLocusOnOpen B S hS U hU c V hV).2
@@ -171,3 +173,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

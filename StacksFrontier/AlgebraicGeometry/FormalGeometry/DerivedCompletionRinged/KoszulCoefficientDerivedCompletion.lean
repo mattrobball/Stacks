@@ -94,15 +94,17 @@ to the sheaf side finishes the identity.
 * [Stacks Project, Tag 0BLX](https://stacks.math.columbia.edu/tag/0BLX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe v u
 
 /-! ## Two reflections into one class of objects agree -/
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- **Two reflections into one class of objects agree.** If `L` and `L'` both take values in the
 class `P` and their units `η`, `η'` both have the reflection property — composing with the unit
@@ -189,7 +191,7 @@ so `CategoryTheory.ObjectProperty.isoOfReflection` identifies them. -/
 def completionFunctorIsoDerivedCompletion {r : ℕ} (f : Fin r → A)
     (K : DerivedCategory (ModuleCat.{u} A)) :
     (completionFunctor f).obj K ≅ (DerivedCompletion.derivedCompletionFunctor A f).obj K :=
-  ObjectProperty.isoOfReflection (IsComplete f) (completionUnit f)
+  CategoryTheory.ObjectProperty.isoOfReflection (IsComplete f) (completionUnit f)
     (DerivedCompletion.derivedCompletionUnit A f) (completionFunctor_isDerivedComplete f)
     (DerivedCompletion.derivedCompletion_isReflection A f).1
     (completionUnit_hom_bijective f) (DerivedCompletion.derivedCompletion_isReflection A f).2 K
@@ -211,9 +213,9 @@ identity itself needs in addition the comparison of this tower with the tower of
 of the sheaf-level Koszul Hom complexes. -/
 theorem isDerivedLimit_coefficientKoszulTower_derivedCompletion {r : ℕ} (f : Fin r → A)
     (E : CochainComplex (ModuleCat.{u} A) ℤ) :
-    IsDerivedLimit ((KoszulCoefficientTower.coefficientKoszulTower f).obj E ⋙ DerivedCategory.Q)
+    CategoryTheory.Pretriangulated.IsDerivedLimit ((KoszulCoefficientTower.coefficientKoszulTower f).obj E ⋙ DerivedCategory.Q)
       ((DerivedCompletion.derivedCompletionFunctor A f).obj (DerivedCategory.Q.obj E)) :=
-  IsDerivedLimit.of_isoObj
+  CategoryTheory.Pretriangulated.IsDerivedLimit.of_isoObj
     (((completionLocalIso f).app E).symm.trans
       (completionFunctorIsoDerivedCompletion f (DerivedCategory.Q.obj E)))
     (Stacks.Algebraization.PrincipalQuotientTowerCompletion.isDerivedLimit_milnorTriangle_obj₁ A
@@ -222,3 +224,4 @@ theorem isDerivedLimit_coefficientKoszulTower_derivedCompletion {r : ℕ} (f : F
 end KoszulCompletion
 
 end
+end Stacks

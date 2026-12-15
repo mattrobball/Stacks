@@ -62,7 +62,7 @@ namespace Set
 
 /-- In a commuting square `j₂ ∘ f' = f ∘ j₁` with `j₁` surjective and `j₂` injective, the range
 of `f'` is the preimage under `j₂` of the range of `f`. -/
-theorem range_eq_preimage_range_of_comm {X' X Y' Y : Type*} {f' : X' → Y'} {f : X → Y}
+theorem _root_.Stacks.Set.range_eq_preimage_range_of_comm {X' X Y' Y : Type*} {f' : X' → Y'} {f : X → Y}
     {j₁ : X' → X} {j₂ : Y' → Y} (h : ∀ x, j₂ (f' x) = f (j₁ x))
     (h₁ : Function.Surjective j₁) (h₂ : Function.Injective j₂) :
     range f' = j₂ ⁻¹' range f := by
@@ -80,7 +80,7 @@ namespace Topology
 
 /-- A locally closed subset is open in the closure of itself, so its preimage under an
 embedding whose image is that closure is open. -/
-theorem IsEmbedding.isOpen_preimage_of_isLocallyClosed {X Y : Type*} [TopologicalSpace X]
+theorem _root_.Stacks.Topology.IsEmbedding.isOpen_preimage_of_isLocallyClosed {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : IsEmbedding f) {s : Set Y}
     (hs : IsLocallyClosed s) (hrange : Set.range f = closure s) : IsOpen (f ⁻¹' s) := by
   let e : X ≃ₜ ↥(closure s) := hf.toHomeomorph.trans (Homeomorph.setCongr hrange)
@@ -131,7 +131,7 @@ namespace AlgebraicGeometry
 /-! ### Identifications of schemes -/
 
 /-- The underlying map of an identification of two schemes is surjective. -/
-theorem surjective_base_eqToHom {X Y : Scheme.{u}} (e : X = Y) :
+theorem _root_.Stacks.AlgebraicGeometry.surjective_base_eqToHom {X Y : Scheme.{u}} (e : X = Y) :
     Function.Surjective (eqToHom e).base := by
   cases e
   exact fun x => ⟨x, rfl⟩
@@ -142,25 +142,25 @@ variable {S : Scheme.{u}} {G₁ G₂ : GroupoidScheme S}
 
 /-- The reduced closure of the image on arrows of the identity morphism is the whole arrow
 scheme. -/
-theorem range_subschemeι_reducedClosureArrowImage_id (G : GroupoidScheme S) :
-    Set.range (reducedClosureArrowImage (GroupoidScheme.Hom.id G)).subschemeι = Set.univ := by
-  rw [range_subschemeι_reducedClosureArrowImage]
+theorem _root_.Stacks.AlgebraicGeometry.range_subschemeι_reducedClosureArrowImage_id (G : GroupoidScheme S) :
+    Set.range (Stacks.AlgebraicGeometry.reducedClosureArrowImage (GroupoidScheme.Hom.id G)).subschemeι = Set.univ := by
+  rw [Stacks.AlgebraicGeometry.range_subschemeι_reducedClosureArrowImage]
   have h : Set.range (GroupoidScheme.Hom.id G).mapArrows.left.base = Set.univ :=
     Set.range_eq_univ.mpr fun x => ⟨x, rfl⟩
   rw [h, closure_univ]
 
 /-- The image of the canonical morphism out of the reduced-closure groupoid is the closure of
 the image on arrows. -/
-theorem range_reducedClosureInclusion_mapArrows {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.range_reducedClosureInclusion_mapArrows {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    Set.range (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+    Set.range (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
         hmapObjects).mapArrows.left.base = closure (Set.range F.mapArrows.left.base) := by
-  have hsurj := surjective_base_eqToHom (congrArg Over.left
-    (GroupoidScheme.reducedClosureGroupoid_arrows F hobjects hfield hmapObjects))
-  rw [GroupoidScheme.reducedClosureInclusion_mapArrows_left,
-    ← range_subschemeι_reducedClosureArrowImage F]
+  have hsurj := Stacks.AlgebraicGeometry.surjective_base_eqToHom (congrArg Over.left
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_arrows F hobjects hfield hmapObjects))
+  rw [Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapArrows_left,
+    ← Stacks.AlgebraicGeometry.range_subschemeι_reducedClosureArrowImage F]
   refine Set.Subset.antisymm (fun y hy => ?_) (fun y hy => ?_)
   · obtain ⟨x, rfl⟩ := hy
     exact ⟨_, rfl⟩
@@ -170,21 +170,21 @@ theorem range_reducedClosureInclusion_mapArrows {k : Type u} [Field k] [PerfectF
 
 /-- The canonical morphism out of the reduced-closure groupoid is a closed embedding on arrow
 schemes. -/
-theorem isClosedEmbedding_reducedClosureInclusion_mapArrows {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.isClosedEmbedding_reducedClosureInclusion_mapArrows {k : Type u} [Field k]
     [PerfectField k] (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
-    Topology.IsClosedEmbedding (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+    Topology.IsClosedEmbedding (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
       hmapObjects).mapArrows.left.base := by
-  rw [GroupoidScheme.reducedClosureInclusion_mapArrows_left]
+  rw [Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapArrows_left]
   exact (IsClosedImmersion.isClosedEmbedding
-      (reducedClosureArrowImage F).subschemeι).comp
-    (isHomeomorph_base_eqToHom _).isClosedEmbedding
+      (Stacks.AlgebraicGeometry.reducedClosureArrowImage F).subschemeι).comp
+    (Stacks.AlgebraicGeometry.isHomeomorph_base_eqToHom _).isClosedEmbedding
 
 /-- A pair of morphisms over the base between the objects and the arrows of two groupoid
 schemes, compatible with two morphisms to a third pair of groupoid schemes the second of which
 is a monomorphism, is a morphism of groupoid schemes. -/
-theorem GroupoidScheme.exists_hom_of_mono {H₁ H₂ : GroupoidScheme S}
+theorem _root_.Stacks.AlgebraicGeometry.GroupoidScheme.exists_hom_of_mono {H₁ H₂ : GroupoidScheme S}
     (J₁ : GroupoidScheme.Hom H₁ G₁) (J₂ : GroupoidScheme.Hom H₂ G₂)
     [Mono J₂.mapObjects] [Mono J₂.mapArrows] (F : GroupoidScheme.Hom G₁ G₂)
     (mapObjects : H₁.objects ⟶ H₂.objects) (mapArrows : H₁.arrows ⟶ H₂.arrows)
@@ -253,74 +253,74 @@ theorem GroupoidScheme.exists_hom_of_mono {H₁ H₂ : GroupoidScheme S}
 scheme of objects, the morphism between the reduced closure of the image of the identity and the
 reduced closure of its own image, together with the identification of its map on objects and the
 commuting square with the two closed immersions. -/
-theorem exists_hom_reducedClosureGroupoid {k : Type u} [Field k] [PerfectField k]
+theorem _root_.Stacks.AlgebraicGeometry.exists_hom_reducedClosureGroupoid {k : Type u} [Field k] [PerfectField k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects) :
     ∃ F' : GroupoidScheme.Hom
-        (GroupoidScheme.reducedClosureGroupoid (GroupoidScheme.Hom.id G₁) rfl hfield
+        (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid (GroupoidScheme.Hom.id G₁) rfl hfield
           (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁))
-        (GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects),
+        (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects),
       F'.mapObjects = eqToHom
-          ((GroupoidScheme.reducedClosureGroupoid_objects (GroupoidScheme.Hom.id G₁) rfl hfield
+          ((Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects (GroupoidScheme.Hom.id G₁) rfl hfield
               (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).trans
-            (hobjects.trans (GroupoidScheme.reducedClosureGroupoid_objects F
+            (hobjects.trans (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects F
               hobjects hfield hmapObjects).symm)) ∧
-        F'.mapArrows ≫ (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+        F'.mapArrows ≫ (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
             hmapObjects).mapArrows =
-          (GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
+          (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
             (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).mapArrows ≫ F.mapArrows := by
-  have hA₂ : (GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects).arrows =
-      reducedClosureArrows F :=
-    GroupoidScheme.reducedClosureGroupoid_arrows F hobjects hfield hmapObjects
-  have hJ₂ : (GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows =
-      eqToHom hA₂ ≫ reducedClosureArrowsι F :=
-    GroupoidScheme.reducedClosureInclusion_mapArrows F hobjects hfield hmapObjects
-  have hJ₂o : (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+  have hA₂ : (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid F hobjects hfield hmapObjects).arrows =
+      Stacks.AlgebraicGeometry.reducedClosureArrows F :=
+    Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_arrows F hobjects hfield hmapObjects
+  have hJ₂ : (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows =
+      eqToHom hA₂ ≫ Stacks.AlgebraicGeometry.reducedClosureArrowsι F :=
+    Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapArrows F hobjects hfield hmapObjects
+  have hJ₂o : (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
       hmapObjects).mapObjects = eqToHom
-        (GroupoidScheme.reducedClosureGroupoid_objects F hobjects hfield hmapObjects) :=
-    GroupoidScheme.reducedClosureInclusion_mapObjects F hobjects hfield hmapObjects
-  have hred : IsReduced (GroupoidScheme.reducedClosureGroupoid (GroupoidScheme.Hom.id G₁) rfl
+        (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects F hobjects hfield hmapObjects) :=
+    Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapObjects F hobjects hfield hmapObjects
+  have hred : IsReduced (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid (GroupoidScheme.Hom.id G₁) rfl
       hfield (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).arrows.left := by
-    rw [show (GroupoidScheme.reducedClosureGroupoid (GroupoidScheme.Hom.id G₁) rfl hfield
+    rw [show (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid (GroupoidScheme.Hom.id G₁) rfl hfield
         (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).arrows.left =
-        (reducedClosureArrows (GroupoidScheme.Hom.id G₁)).left from
-      congrArg Over.left (GroupoidScheme.reducedClosureGroupoid_arrows
+        (Stacks.AlgebraicGeometry.reducedClosureArrows (GroupoidScheme.Hom.id G₁)).left from
+      congrArg Over.left (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_arrows
         (GroupoidScheme.Hom.id G₁) rfl hfield
         (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁))]
     infer_instance
-  obtain ⟨lift, hlift⟩ := GroupoidScheme.exists_lift_to_reducedClosureArrows F
-    ((GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
+  obtain ⟨lift, hlift⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_lift_to_reducedClosureArrows F
+    ((Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
       (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).mapArrows ≫ F.mapArrows) (by
       rintro z ⟨x, rfl⟩
       exact subset_closure ⟨_, rfl⟩)
   have harrows : (lift ≫ eqToHom hA₂.symm) ≫
-      (GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows =
-      (GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
+      (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapArrows =
+      (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
         (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).mapArrows ≫ F.mapArrows := by
     rw [hJ₂]
     simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
     exact hlift
-  have hobjmap : eqToHom ((GroupoidScheme.reducedClosureGroupoid_objects
+  have hobjmap : eqToHom ((Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects
           (GroupoidScheme.Hom.id G₁) rfl hfield
           (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).trans
-        (hobjects.trans (GroupoidScheme.reducedClosureGroupoid_objects F
+        (hobjects.trans (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects F
           hobjects hfield hmapObjects).symm)) ≫
-      (GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapObjects =
-      (GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
+      (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects).mapObjects =
+      (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
         (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).mapObjects ≫ F.mapObjects := by
-    rw [hJ₂o, GroupoidScheme.reducedClosureInclusion_mapObjects, hmapObjects, eqToHom_trans,
+    rw [hJ₂o, Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion_mapObjects, hmapObjects, eqToHom_trans,
       eqToHom_trans]
-  have hmonoArrows : Mono (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+  have hmonoArrows : Mono (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
       hmapObjects).mapArrows := by
     rw [hJ₂]; infer_instance
-  have hmonoObjects : Mono (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+  have hmonoObjects : Mono (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
       hmapObjects).mapObjects := by
     rw [hJ₂o]; infer_instance
-  obtain ⟨F', hF'o, hF'a⟩ := GroupoidScheme.exists_hom_of_mono
-    (GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
+  obtain ⟨F', hF'o, hF'a⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.exists_hom_of_mono
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion (GroupoidScheme.Hom.id G₁) rfl hfield
       (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁))
-    (GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects) F _ _
+    (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield hmapObjects) F _ _
     hobjmap harrows
   exact ⟨F', hF'o, hF'a ▸ harrows⟩
 
@@ -329,7 +329,7 @@ theorem exists_hom_reducedClosureGroupoid {k : Type u} [Field k] [PerfectField k
 /-- If the range of `f'` is the preimage of the range of `f` under a closed embedding `j` whose
 range contains the range of `f`, and the range of `f'` is closed, then the range of `f` is
 closed. -/
-private theorem isClosed_range_of_range_eq_preimage {X X' Y' Y : Type*} [TopologicalSpace Y']
+private theorem _root_.Stacks.AlgebraicGeometry.isClosed_range_of_range_eq_preimage {X X' Y' Y : Type*} [TopologicalSpace Y']
     [TopologicalSpace Y] {f' : X' → Y'} {f : X → Y} {j : Y' → Y}
     (hj : Topology.IsClosedEmbedding j) (hrange : Set.range f' = j ⁻¹' Set.range f)
     (hsub : Set.range f ⊆ Set.range j) (hclosed : IsClosed (Set.range f')) :
@@ -343,52 +343,52 @@ private theorem isClosed_range_of_range_eq_preimage {X X' Y' Y : Type*} [Topolog
 /-- **Stacks Project, Tag 04Q9** over a perfect field. The image on arrows of a morphism of
 groupoid schemes over a perfect field which is the identity on the common scheme of objects is
 closed as soon as it is locally closed. -/
-theorem isClosed_range_mapArrows_of_isLocallyClosed_of_perfectField {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_range_mapArrows_of_isLocallyClosed_of_perfectField {k : Type u} [Field k]
     [PerfectField k] (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects)
     (h : IsLocallyClosed (Set.range F.mapArrows.left.base)) :
     IsClosed (Set.range F.mapArrows.left.base) := by
   obtain ⟨Fbar, hbarObj, hbarArr⟩ :=
-    exists_hom_reducedClosureGroupoid F hobjects hfield hmapObjects
-  have hJ₁range : Set.range (GroupoidScheme.reducedClosureInclusion
+    Stacks.AlgebraicGeometry.exists_hom_reducedClosureGroupoid F hobjects hfield hmapObjects
+  have hJ₁range : Set.range (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion
       (GroupoidScheme.Hom.id G₁) rfl hfield
       (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).mapArrows.left.base = Set.univ := by
-    rw [range_reducedClosureInclusion_mapArrows, Set.range_eq_univ.mpr
+    rw [Stacks.AlgebraicGeometry.range_reducedClosureInclusion_mapArrows, Set.range_eq_univ.mpr
       (fun x => ⟨x, rfl⟩ : Function.Surjective (GroupoidScheme.Hom.id G₁).mapArrows.left.base),
       closure_univ]
-  have hJ₂range : Set.range (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+  have hJ₂range : Set.range (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
       hmapObjects).mapArrows.left.base = closure (Set.range F.mapArrows.left.base) :=
-    range_reducedClosureInclusion_mapArrows F hobjects hfield hmapObjects
-  have hJ₂emb : Topology.IsClosedEmbedding (GroupoidScheme.reducedClosureInclusion F hobjects
+    Stacks.AlgebraicGeometry.range_reducedClosureInclusion_mapArrows F hobjects hfield hmapObjects
+  have hJ₂emb : Topology.IsClosedEmbedding (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects
       hfield hmapObjects).mapArrows.left.base :=
-    isClosedEmbedding_reducedClosureInclusion_mapArrows F hobjects hfield hmapObjects
-  have hpoint : ∀ x, (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+    Stacks.AlgebraicGeometry.isClosedEmbedding_reducedClosureInclusion_mapArrows F hobjects hfield hmapObjects
+  have hpoint : ∀ x, (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
       hmapObjects).mapArrows.left.base (Fbar.mapArrows.left.base x) =
-      F.mapArrows.left.base ((GroupoidScheme.reducedClosureInclusion
+      F.mapArrows.left.base ((Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion
         (GroupoidScheme.Hom.id G₁) rfl hfield
         (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)).mapArrows.left.base x) := fun x =>
     congrArg (fun f : Scheme.Hom _ _ => f.base x) (congrArg Over.Hom.left hbarArr)
   have hbarRange : Set.range Fbar.mapArrows.left.base =
-      (GroupoidScheme.reducedClosureInclusion F hobjects hfield
+      (Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureInclusion F hobjects hfield
         hmapObjects).mapArrows.left.base ⁻¹' Set.range F.mapArrows.left.base :=
-    Set.range_eq_preimage_range_of_comm hpoint (Set.range_eq_univ.mp hJ₁range)
+    Stacks.Set.range_eq_preimage_range_of_comm hpoint (Set.range_eq_univ.mp hJ₁range)
       hJ₂emb.injective
   have hopen : IsOpen (Set.range Fbar.mapArrows.left.base) := by
     rw [hbarRange]
-    exact hJ₂emb.isEmbedding.isOpen_preimage_of_isLocallyClosed h hJ₂range
+    exact (Stacks.Topology.IsEmbedding.isOpen_preimage_of_isLocallyClosed hJ₂emb.isEmbedding h hJ₂range)
   have hclosedbar : IsClosed (Set.range Fbar.mapArrows.left.base) :=
-    isClosed_range_mapArrows_of_isOpen Fbar _
-      ((GroupoidScheme.reducedClosureGroupoid_objects (GroupoidScheme.Hom.id G₁) rfl hfield
+    Stacks.AlgebraicGeometry.isClosed_range_mapArrows_of_isOpen Fbar _
+      ((Stacks.AlgebraicGeometry.GroupoidScheme.reducedClosureGroupoid_objects (GroupoidScheme.Hom.id G₁) rfl hfield
         (GroupoidScheme.Hom.id_mapObjects_eqToHom G₁)) ▸ hfield) hbarObj hopen
-  exact isClosed_range_of_range_eq_preimage hJ₂emb hbarRange
+  exact Stacks.AlgebraicGeometry.isClosed_range_of_range_eq_preimage hJ₂emb hbarRange
     (hJ₂range ▸ subset_closure) hclosedbar
 
 /-- **Stacks Project, Tag 04Q9.** The image on arrows of a morphism of groupoid schemes over a
 field which is the identity on their common scheme of objects is closed as soon as it is
 locally closed. -/
 @[stacks 04Q9]
-theorem isClosed_range_mapArrows_of_isLocallyClosed {k : Type u} [Field k]
+theorem _root_.Stacks.AlgebraicGeometry.isClosed_range_mapArrows_of_isLocallyClosed {k : Type u} [Field k]
     (F : GroupoidScheme.Hom G₁ G₂) (hobjects : G₁.objects = G₂.objects)
     (hfield : G₁.objects.left = Spec (.of k))
     (hmapObjects : F.mapObjects = eqToHom hobjects)
@@ -400,35 +400,35 @@ theorem isClosed_range_mapArrows_of_isLocallyClosed {k : Type u} [Field k]
   let φ : Spec (.of K) ⟶ G₁.objects.left :=
     Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ eqToHom hfield.symm
   have hφ : UniversallyInjective φ :=
-    MorphismProperty.comp_mem _ _ _ (universallyInjective_specMap_algebraMap k K)
+    MorphismProperty.comp_mem _ _ _ (Stacks.AlgebraicGeometry.universallyInjective_specMap_algebraMap k K)
       inferInstance
   let U' : Over S := Over.mk (φ ≫ G₁.objects.hom)
   let g₁ : U' ⟶ G₁.objects := Over.homMk φ rfl
   let g₂ : U' ⟶ G₂.objects := g₁ ≫ F.mapObjects
   have hg₁ : UniversallyInjective g₁.left := hφ
   have hg₂ : UniversallyInjective g₂.left :=
-    overFibreProduct_comp g₁ F.mapObjects hφ (by rw [hmapObjects]; infer_instance)
-  have hR₁homeo : IsHomeomorph (GroupoidScheme.restrict G₁ g₁).hom.mapArrows.left.base :=
-    GroupoidScheme.isHomeomorph_mapArrows_restrict G₁ g₁ k K (eqToIso hfield) (Iso.refl _)
-  have hR₂homeo : IsHomeomorph (GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left.base :=
-    GroupoidScheme.isHomeomorph_mapArrows_restrict G₂ g₂ k K (eqToIso hfield₂) (Iso.refl _)
-  obtain ⟨F', hF'obj, hF'arr⟩ := GroupoidScheme.restrictHom F g₁ g₂ rfl
-  have hfield' : (GroupoidScheme.restrict G₁ g₁).groupoid.objects.left = Spec (.of K) :=
-    congrArg Over.left (GroupoidScheme.restrict G₁ g₁).objects_eq
-  have hpoint : ∀ z, (GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left.base
+    Stacks.AlgebraicGeometry.overFibreProduct_comp g₁ F.mapObjects hφ (by rw [hmapObjects]; infer_instance)
+  have hR₁homeo : IsHomeomorph (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).hom.mapArrows.left.base :=
+    Stacks.AlgebraicGeometry.GroupoidScheme.isHomeomorph_mapArrows_restrict G₁ g₁ k K (eqToIso hfield) (Iso.refl _)
+  have hR₂homeo : IsHomeomorph (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left.base :=
+    Stacks.AlgebraicGeometry.GroupoidScheme.isHomeomorph_mapArrows_restrict G₂ g₂ k K (eqToIso hfield₂) (Iso.refl _)
+  obtain ⟨F', hF'obj, hF'arr⟩ := Stacks.AlgebraicGeometry.GroupoidScheme.restrictHom F g₁ g₂ rfl
+  have hfield' : (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).groupoid.objects.left = Spec (.of K) :=
+    congrArg Over.left (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).objects_eq
+  have hpoint : ∀ z, (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left.base
       (F'.mapArrows.left.base z) =
-      F.mapArrows.left.base ((GroupoidScheme.restrict G₁ g₁).hom.mapArrows.left.base z) :=
+      F.mapArrows.left.base ((Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).hom.mapArrows.left.base z) :=
     fun z => congrArg (fun q : Scheme.Hom _ _ => q.base z) hF'arr
   have hrange : Set.range F'.mapArrows.left.base =
-      (GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left.base ⁻¹'
+      (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).hom.mapArrows.left.base ⁻¹'
         Set.range F.mapArrows.left.base :=
-    Set.range_eq_preimage_range_of_comm hpoint hR₁homeo.surjective hR₂homeo.injective
+    Stacks.Set.range_eq_preimage_range_of_comm hpoint hR₁homeo.surjective hR₂homeo.injective
   have hclosed' : IsClosed (Set.range F'.mapArrows.left.base) :=
-    isClosed_range_mapArrows_of_isLocallyClosed_of_perfectField (k := K) F'
-      ((GroupoidScheme.restrict G₁ g₁).objects_eq.trans
-        (GroupoidScheme.restrict G₂ g₂).objects_eq.symm) hfield' hF'obj
+    Stacks.AlgebraicGeometry.isClosed_range_mapArrows_of_isLocallyClosed_of_perfectField (k := K) F'
+      ((Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₁ g₁).objects_eq.trans
+        (Stacks.AlgebraicGeometry.GroupoidScheme.restrict G₂ g₂).objects_eq.symm) hfield' hF'obj
       (by rw [hrange]; exact h.preimage hR₂homeo.continuous)
-  exact isClosed_range_of_range_eq_preimage hR₂homeo.isClosedEmbedding hrange
+  exact Stacks.AlgebraicGeometry.isClosed_range_of_range_eq_preimage hR₂homeo.isClosedEmbedding hrange
     (fun y _ => hR₂homeo.surjective y) hclosed'
 
 end AlgebraicGeometry

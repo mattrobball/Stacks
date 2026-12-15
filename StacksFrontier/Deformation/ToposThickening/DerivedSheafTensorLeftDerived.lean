@@ -73,7 +73,7 @@ namespace Stacks.SheafOfModules
 
 open AlgebraicGeometry.RingedSite
 
-variable {X : RingedSite.{u, v, w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
 
 attribute [local instance] AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 

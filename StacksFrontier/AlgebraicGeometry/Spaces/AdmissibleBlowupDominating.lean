@@ -88,15 +88,17 @@ makes the identity final in the category of Stacks 085U.
 * [Stacks Project, Tag 083Q](https://stacks.math.columbia.edu/tag/083Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Finite presentation of the inclusion of a closed subspace, read as finite generation of the
 chart ideal sheaf on the atlas chart over the affine opens there. -/
@@ -147,7 +149,7 @@ theorem subspacePointSet_sumClosedSubspaces (X : AlgebraicSpaces B S hS)
   rw [Set.mem_union, mem_range_pointsMap_ι_iff, mem_range_pointsMap_ι_iff,
     mem_range_pointsMap_ι_iff, range_rep_snd_eq_support_chartKer,
     range_rep_snd_eq_support_chartKer, range_rep_snd_eq_support_chartKer,
-    chartKer_sumClosedSubspaces, Scheme.IdealSheafData.support_mul,
+    chartKer_sumClosedSubspaces, AlgebraicGeometry.Scheme.IdealSheafData.support_mul,
     TopologicalSpace.Closeds.coe_sup, Set.mem_union]
 
 /-- Pullback-definedness along a morphism splits off the first summand of a sum of closed
@@ -189,7 +191,7 @@ theorem chartKer_eq_top_of_subspacePointSet_eq_empty (X : AlgebraicSpaces B S hS
     (D : ClosedSubspaces B S hS X.obj) (h : subspacePointSet B S hS X.obj D.val = ∅)
     {A : BigFppfOver B S hS} (q : yoneda.obj A ⟶ X.obj) :
     chartKer B S hS X D q = ⊤ := by
-  refine (Scheme.IdealSheafData.support_eq_bot_iff _).1 (SetLike.coe_injective ?_)
+  refine (AlgebraicGeometry.Scheme.IdealSheafData.support_eq_bot_iff _).1 (SetLike.coe_injective ?_)
   rw [← range_rep_snd_eq_support_chartKer]
   refine Set.eq_empty_of_forall_notMem fun x ⟨y, hy⟩ => ?_
   obtain ⟨w, rfl⟩ := surjective_pointsToScheme B S hS A x
@@ -369,7 +371,7 @@ theorem isFinitePresentation_ι_preimage {X Y : AlgebraicSpaces B S hS} (f : Y �
           ⟶ X) f :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u =>
-        IsAlgebraicSpace B S hS T)) (Subfunctor.isPullback_preimage f.hom Z.val)
+        IsAlgebraicSpace B S hS T)) (CategoryTheory.Subfunctor.isPullback_preimage f.hom Z.val)
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
     (P := fun ⦃F G : AlgebraicSpaces B S hS⦄ (g : F ⟶ G) ↦ IsFinitePresentation B S hS g.hom)
     hsqA hfp
@@ -425,7 +427,7 @@ the sum of the given centres and is built inside the proof, so it cannot be name
 none of which occurs in the conclusion"]
 theorem exists_isAdmissibleBlowup_factoring
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (hZtop : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (_hXqc : IsQuasiCompactSpace B S hS X.obj)
     (_hXqs : IsAbsolutelyQuasiSeparated B S hS hZtop X.obj)
     (U : OpenSubspaces B S hS X.obj)
@@ -497,7 +499,7 @@ the centres are built inside the proof and cannot be named in advance -- none of
 in the conclusion"]
 theorem exists_isAdmissibleBlowup_factoring_isAdmissibleBlowup
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
-    (hZtop : B.Contains (⊤_ Scheme.{u})) (X : AlgebraicSpaces B S hS)
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X : AlgebraicSpaces B S hS)
     (_hXqc : IsQuasiCompactSpace B S hS X.obj)
     (_hXqs : IsAbsolutelyQuasiSeparated B S hS hZtop X.obj)
     (U : OpenSubspaces B S hS X.obj)
@@ -578,3 +580,4 @@ theorem exists_isAdmissibleBlowup_factoring_isAdmissibleBlowup
 end AlgebraicGeometry.Space
 
 end
+end Stacks

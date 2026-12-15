@@ -139,7 +139,7 @@ theorem res_apply_congr {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S} [LocallyOfFiniteTyp
 theorem res_newtonComponents {Y' : Scheme.{u}} {sY' : Y' ⟶ C.S} [LocallyOfFiniteType sY']
     (h : Y' ⟶ Y) [LocallyOfFiniteType h] (hs : h ≫ sY = sY') (c : TotalChowClass C sY) (p : ℕ) :
     res h hs (newtonComponents c p) = newtonComponents (res h hs c) p := by
-  rw [newtonComponents, map_newtonPowerSum (res h hs), map_zero]
+  rw [newtonComponents, AlgebraicGeometry.map_newtonPowerSum (res h hs), map_zero]
   simp only [res_homComponent]
 
 /-- Each factor `c(P^n)^{(-1)^n}` of the total Chern class of a bounded complex is either `c(P^n)`
@@ -422,7 +422,7 @@ theorem EnvelopePresentation.isFiniteLocallyFreeOfRank_componentOpens (H : Envel
       (complexRank H.locallyBounded y n) := by
   let : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (H.P.X n) :=
     H.locallyBounded.1 n
-  exact Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq (H.P.X n) _ _
+  exact AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_of_fiberRank_eq (H.P.X n) _ _
     fun z hz ↦ by rw [← complexRank_apply H.locallyBounded z n,
       H.complexRank_eq_of_mem_componentOpens sX hz]
 

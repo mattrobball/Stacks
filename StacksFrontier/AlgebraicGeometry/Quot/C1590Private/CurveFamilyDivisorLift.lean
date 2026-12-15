@@ -29,11 +29,13 @@ latter.
 * [Stacks Project, Tag 0E6F](https://stacks.math.columbia.edu/tag/0E6F)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,9 +47,9 @@ residue point lifts to `U`, again a closed immersion) to a relative effective Ca
 of a base change `Y` of the family to `U`, whose preimage in the fibre is the closed subspace cut
 out by `E`. -/
 def DivisorLiftAtClosedFibre : Prop :=
-  ∀ (X : CurveFamily B hZ) (_ : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+  ∀ (X : CurveFamily B hZ) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-    (_ : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (_ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
     (E : ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData),
@@ -55,19 +57,19 @@ def DivisorLiftAtClosedFibre : Prop :=
       (E.support : Set ((BigFppfOver.toScheme B integerBase hZ).obj V)).Finite →
     ∃ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (t : P.siteObject ⟶ Y.base)
       (q' : yoneda.obj V ⟶ Y.total.obj) (D : Space.ClosedSubspaces B integerBase hZ Y.total.obj),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧
-      IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧
+      AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
       IsPullback q' (yoneda.map v) Y.toBase.hom (yoneda.map t) ∧ q' ≫ φ.totalMap.hom = q ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) ∧
       Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y.toBase D ∧
       D.val.preimage q' = (Space.closedSubspaceOfIdeal V E).val
 
 /-- `AlgebraicGeometry.C1590Private.DivisorLiftAtClosedFibre` for divisors supported in exactly one
 point. -/
 def DivisorLiftAtClosedFibreLocal : Prop :=
-  ∀ (X : CurveFamily B hZ) (_ : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
+  ∀ (X : CurveFamily B hZ) (_ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj X.base))
     (P : Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj)
-    (_ : IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
+    (_ : AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map P.value))
     (V : BigFppfOver B integerBase hZ) (v : V ⟶ P.siteObject) (q : yoneda.obj V ⟶ X.total.obj)
     (_ : IsPullback q (yoneda.map v) X.toBase.hom (yonedaEquiv.symm P.value))
     (E : ((BigFppfOver.toScheme B integerBase hZ).obj V).IdealSheafData),
@@ -75,10 +77,10 @@ def DivisorLiftAtClosedFibreLocal : Prop :=
       (∃ x, (E.support : Set ((BigFppfOver.toScheme B integerBase hZ).obj V)) = {x}) →
     ∃ (Y : CurveFamily B hZ) (φ : Y ⟶ X) (t : P.siteObject ⟶ Y.base)
       (q' : yoneda.obj V ⟶ Y.total.obj) (D : Space.ClosedSubspaces B integerBase hZ Y.total.obj),
-      Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧
-      IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
+      AlgebraicGeometry.Etale ((BigFppfOver.toScheme B integerBase hZ).map φ.baseMap) ∧ t ≫ φ.baseMap = P.value ∧
+      AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B integerBase hZ).map t) ∧
       IsPullback q' (yoneda.map v) Y.toBase.hom (yoneda.map t) ∧ q' ≫ φ.totalMap.hom = q ∧
-      IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) ∧
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj Y.base) ∧
       Space.IsRelativeEffectiveCartierDivisor B integerBase hZ Y.toBase D ∧
       D.val.preimage q' = (Space.closedSubspaceOfIdeal V E).val
 
@@ -90,3 +92,4 @@ def DivisorLiftReduction : Prop :=
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -57,13 +57,15 @@ universe to the site's hom universe, and a scheme `X : Scheme.{u}` meets that at
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 attribute [local implicit_reducible] _root_.AlgebraicGeometry.Scheme.Modules
   _root_.AlgebraicGeometry.Scheme.Modules.Hom _root_.AlgebraicGeometry.Scheme.Modules.instCategory
@@ -74,7 +76,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.preservesColimit_tensorRight_sheafTensor
   CochainComplex.symmetricCategory
 
-variable (X : Scheme.{u})
+variable (X : AlgebraicGeometry.Scheme.{u})
 
 /-- The category of modules on the ringed site attached to a scheme is Mathlib's category of
 `𝒪_X`-modules. The two are the same category, not merely equivalent ones. -/
@@ -131,3 +133,4 @@ public theorem tensorUnit_canonicalDerivedMonoidal :
 end AlgebraicGeometry.Scheme.Modules
 
 end
+end Stacks

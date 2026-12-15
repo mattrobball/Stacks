@@ -49,7 +49,7 @@ squares, which is the form in which inverse image functors supply it.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory CochainComplex.KFlatBifunctor
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CochainComplex.KFlatBifunctor
 
 universe t t' w v u v' u'
 
@@ -97,7 +97,7 @@ theorem nonempty_mapDerivedCategory_tensor_iso
   let T : (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj (N ⊗ F') ≅
       (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj N ⊗
         (G.mapHomologicalComplex (ComplexShape.up ℤ)).obj F' :=
-    Functor.mapBifunctorTotalIso (curriedTensor _) (curriedTensor _) G G G ε
+    CategoryTheory.Functor.mapBifunctorTotalIso (curriedTensor _) (curriedTensor _) G G G ε
       (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) hε₁ hε₂ N F'
   exact ⟨G.mapDerivedCategory.mapIso ((eN ⊗ᵢ eF').symm ≪≫
       derivedTensorIsoOfKFlat.{t, w, v, u} N (kFlat_of_isStrictlyLE.{w, v, u} F' b hF')) ≪≫
@@ -117,7 +117,7 @@ theorem nonempty_homology_mapDerivedCategory_tensor_iso
       (DerivedCategory.homologyFunctor _ n).obj
         (G.mapDerivedCategory.obj K ⊗ G.mapDerivedCategory.obj L)) := by
   obtain ⟨e⟩ := nonempty_mapDerivedCategory_tensor_iso G ε hε₁ hε₂ hG K L b
-  exact ⟨((G.mapDerivedCategoryHomologyIso n).app (K ⊗ L)).symm ≪≫
+  exact ⟨(((CategoryTheory.Functor.mapDerivedCategoryHomologyIso G n)).app (K ⊗ L)).symm ≪≫
     (DerivedCategory.homologyFunctor _ n).mapIso e⟩
 
 omit hε₁ hε₂ in

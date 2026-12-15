@@ -15,10 +15,11 @@ Stacks 070S (1), proves it locally surjective for every `τ`, and shows that, gr
 injectivity, its `τ`-sheafification is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry ChangeOfRings
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
+open scoped _root_.AlgebraicGeometry ChangeOfRings
 
 universe u
 
@@ -26,7 +27,7 @@ namespace AlgebraicGeometry
 
 section ZariskiLocalGeneration
 
-variable {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules)
 
 /-- **Pullbacks of sections generate the sections of a pullback locally, for an arbitrary
 module.**  Let `f : Y ⟶ X`, let `F` be any `𝒪_X`-module, let `s` be a section of `f^*F` over an
@@ -41,9 +42,9 @@ of the presheaf-level pullback; `PresheafOfModules.mem_pullbackUnitSubmodule` wr
 as a combination of restrictions of images of the unit, indexed by finitely many opens of `X`;
 and `AlgebraicGeometry.span_pullbackSection_mono` replaces those opens by their intersection. -/
 public theorem exists_span_pullbackSection (V : Y.Opens)
-    (s : ((Scheme.Modules.pullback f).obj F).val.obj (op V)) (y : ↥Y) (hy : y ∈ V) :
+    (s : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.obj (op V)) (y : ↥Y) (hy : y ∈ V) :
     ∃ (W : Y.Opens) (hWV : W ≤ V) (U : X.Opens) (hWU : W ≤ f ⁻¹ᵁ U), y ∈ W ∧
-      ((Scheme.Modules.pullback f).obj F).val.map (homOfLE hWV).op s ∈
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE hWV).op s ∈
         Submodule.span Γ(Y, W)
           (Set.range fun a : Γ(F, U) => pullbackSectionHom f F U W hWU a) := by
   obtain ⟨W, g, ⟨p, hp⟩, hyW⟩ :=
@@ -86,11 +87,11 @@ public theorem exists_span_pullbackSection (V : Y.Opens)
       exact hsm ▸ Submodule.smul_mem _ c hq
   obtain ⟨U, hWU, hspan⟩ := key
   refine ⟨W, leOfHom g, U, hWU, hyW, ?_⟩
-  have hs : ((Scheme.Modules.pullback f).obj F).val.map (homOfLE (leOfHom g)).op s
+  have hs : ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE (leOfHom g)).op s
       = (zariskiPullbackToSheaf f F).app (op W) p := by
     refine Eq.trans ?_ hp.symm
     exact congrArg (fun k : W ⟶ V =>
-      ((Scheme.Modules.pullback f).obj F).val.map k.op s) (Subsingleton.elim _ _)
+      ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map k.op s) (Subsingleton.elim _ _)
   rw [hs]
   exact hspan
 
@@ -105,42 +106,42 @@ This is the identification a site of `S`-schemes performs when it restricts a se
 pullback-sections presheaf of Stacks 03DS along the open immersion of `V`; that is
 `AlgebraicGeometry.pullbackSectionsMap_eq_openSubSections`. -/
 public noncomputable def openSubSections (V : Y.Opens)
-    (s : Γ((Scheme.Modules.pullback f).obj F, V)) :
-    Γ((Scheme.Modules.pullback (V.ι ≫ f)).obj F, ⊤) :=
-  ((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)
-    (Scheme.Modules.pullbackSection V.ι ((Scheme.Modules.pullback f).obj F) V ⊤
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)) :
+    Γ((AlgebraicGeometry.Scheme.Modules.pullback (V.ι ≫ f)).obj F, ⊤) :=
+  ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)
+    (Scheme.Modules.pullbackSection V.ι ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) V ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) s)
 
 /-- `AlgebraicGeometry.openSubSections` is a linear map applied to the pullback of a section. -/
-private theorem openSubSections_eq (V : Y.Opens) (s : Γ((Scheme.Modules.pullback f).obj F, V)) :
+private theorem openSubSections_eq (V : Y.Opens) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)) :
     openSubSections f F V s =
-      (((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom
-        (pullbackSectionHom V.ι ((Scheme.Modules.pullback f).obj F) V ⊤
+      (((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom
+        (pullbackSectionHom V.ι ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) V ⊤
           (Scheme.Opens.top_le_ι_preimage le_rfl) s) := rfl
 
 /-- `AlgebraicGeometry.openSubSections` is additive, being a composite of two additive maps. -/
 public theorem openSubSections_add (V : Y.Opens)
-    (s t : Γ((Scheme.Modules.pullback f).obj F, V)) :
+    (s t : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)) :
     openSubSections f F V (s + t) = openSubSections f F V s + openSubSections f F V t := by
   rw [openSubSections_eq, openSubSections_eq, openSubSections_eq, map_add]
-  exact map_add (((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom _ _
+  exact map_add (((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom _ _
 
 /-- `AlgebraicGeometry.openSubSections` kills zero. -/
 public theorem openSubSections_zero (V : Y.Opens) : openSubSections f F V 0 = 0 := by
   rw [openSubSections_eq, map_zero]
-  exact map_zero (((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom
+  exact map_zero (((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom
 
 /-- `AlgebraicGeometry.openSubSections` carries the action of a function on `V` to the action of
 its image under `AlgebraicGeometry.Scheme.Opens.topIso`.  Pulling a section back along an open
 immersion is semilinear over `AlgebraicGeometry.Scheme.Hom.appLE`, which for the inclusion of `V`
 and the pair `(V, ⊤)` is that isomorphism, by `AlgebraicGeometry.Scheme.Opens.ι_appLE_top`. -/
 public theorem openSubSections_smul (V : Y.Opens) (r : Γ(Y, V))
-    (s : Γ((Scheme.Modules.pullback f).obj F, V)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)) :
     openSubSections f F V (r • s) =
-      (Scheme.Opens.topIso V).inv r • openSubSections f F V s := by
+      (AlgebraicGeometry.Scheme.Opens.topIso V).inv r • openSubSections f F V s := by
   rw [openSubSections_eq, openSubSections_eq, pullbackSectionHom_smul,
     Scheme.Opens.ι_appLE_top]
-  exact (((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom.map_smul _ _
+  exact (((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤)).hom.map_smul _ _
 
 /-- **`AlgebraicGeometry.openSubSections` carries a pulled-back section to a pulled-back
 section.**  This is `AlgebraicGeometry.Scheme.Modules.pullbackSection_comp` for the pair
@@ -157,7 +158,7 @@ span of the pulled-back sections.**  Combination of
 `AlgebraicGeometry.openSubSections_pullbackSectionHom` with additivity and semilinearity. -/
 public theorem openSubSections_mem_span (V : Y.Opens) (U : X.Opens) (hVU : V ≤ f ⁻¹ᵁ U)
     (hX : (⊤ : V.toScheme.Opens) ≤ (V.ι ≫ f) ⁻¹ᵁ U)
-    {x : Γ((Scheme.Modules.pullback f).obj F, V)}
+    {x : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, V)}
     (hx : x ∈ Submodule.span Γ(Y, V)
       (Set.range fun a : Γ(F, U) => pullbackSectionHom f F U V hVU a)) :
     openSubSections f F V x ∈ Submodule.span Γ(V.toScheme, ⊤)
@@ -186,29 +187,29 @@ the target from `⊤` to `V`, and the transport along the equality of structure 
 identity because that equality is reflexivity. -/
 public theorem pullbackSectionsMap_eq_openSubSections (V : Y.Opens)
     (g : Over.mk (V.ι ≫ f) ⟶ Over.mk f) (hg : g.left = V.ι)
-    (s : Γ((Scheme.Modules.pullback f).obj F, ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F, ⊤)) :
     pullbackSectionsMap F g s =
       openSubSections f F V
-        (((Scheme.Modules.pullback f).obj F).val.map (homOfLE (le_top (a := V))).op s) := by
+        (((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE (le_top (a := V))).op s) := by
   obtain rfl : g = (Over.homMk V.ι : Over.mk (V.ι ≫ f) ⟶ Over.mk f) :=
     Over.OverMorphism.ext hg
   have h' : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ (⊤ : Y.Opens) := le_top
-  have hsec : Scheme.Modules.pullbackSection V.ι ((Scheme.Modules.pullback f).obj F) V ⊤
+  have hsec : Scheme.Modules.pullbackSection V.ι ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) V ⊤
         (Scheme.Opens.top_le_ι_preimage le_rfl)
-        (((Scheme.Modules.pullback f).obj F).val.map (homOfLE (le_top (a := V))).op s) =
-      Scheme.Modules.pullbackSection V.ι ((Scheme.Modules.pullback f).obj F) ⊤ ⊤ h' s :=
-    pullbackSectionHom_map V.ι ((Scheme.Modules.pullback f).obj F) ⊤ V le_top ⊤
+        (((AlgebraicGeometry.Scheme.Modules.pullback f).obj F).val.map (homOfLE (le_top (a := V))).op s) =
+      Scheme.Modules.pullbackSection V.ι ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) ⊤ ⊤ h' s :=
+    pullbackSectionHom_map V.ι ((AlgebraicGeometry.Scheme.Modules.pullback f).obj F) ⊤ V le_top ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) h' s
   refine (pullbackSectionsMap_eq_comp F
     (Over.homMk V.ι : Over.mk (V.ι ≫ f) ⟶ Over.mk f) h' s).trans ?_
-  exact (congrArg (fun z => ((Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤) z)
+  exact (congrArg (fun z => ((AlgebraicGeometry.Scheme.Modules.pullbackComp V.ι f).hom.app F).val.app (op ⊤) z)
     hsec).symm
 
 end ZariskiLocalGeneration
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pulling a section of `F` over an open `U` of `S` back to the open subscheme `U`, as a map
 of sections over `U`.  This is the component of
@@ -253,7 +254,7 @@ public noncomputable def pullbackSectionsUnit (F : S.Modules) :
   naturality {U V} h := by
     ext a
     have hUV : V.unop ≤ U.unop := leOfHom h.unop
-    refine Eq.trans (pullbackSectionHom_map (Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
+    refine Eq.trans (pullbackSectionHom_map (AlgebraicGeometry.Scheme.Opens.ι V.unop) F U.unop V.unop hUV ⊤
       (Scheme.Opens.top_le_ι_preimage le_rfl) (Scheme.Opens.top_le_ι_preimage hUV) a) ?_
     exact (pullbackSectionsMap_pullbackSectionHom F
       ((Over.post (X := B.obj hS) B.inclusion).map ((opensToBig B S hS).map h.unop))
@@ -329,14 +330,14 @@ The submodule is written out by hand, over the *commutative* ring `Γ(T, 𝒪_T)
 public theorem mem_range_app_pullbackSectionsComparison_of_mem_span (F : S.Modules)
     {T : BigFppfOver B S hS} {U : S.Opens} (j : T ⟶ (opensToBig B S hS).obj U)
     (hX : (⊤ : ((toScheme B S hS).obj T).Opens) ≤ T.hom.hom ⁻¹ᵁ U)
-    {y : Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)}
+    {y : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)}
     (hy : y ∈ Submodule.span Γ((toScheme B S hS).obj T, ⊤)
       (Set.range fun a : Γ(F, U) => pullbackSectionHom T.hom.hom F U ⊤ hX a)) :
     ∃ x, ModuleCat.Hom.hom ((pullbackSectionsComparison B S hS F).app (op T)) x = y := by
   have hmem : ∀ a : Γ(F, U), ∃ x, ModuleCat.Hom.hom
       ((pullbackSectionsComparison B S hS F).app (op T)) x =
       (pullbackSectionHom T.hom.hom F U ⊤ hX a :
-        Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) := by
+        Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) := by
     intro a
     refine ⟨((PresheafOfModules.pullback.{u} (structureMap B S hS).hom).obj
       ((SheafOfModules.forget S.ringCatSheaf).obj F)).map j.op
@@ -351,7 +352,7 @@ public theorem mem_range_app_pullbackSectionsComparison_of_mem_span (F : S.Modul
       ((Over.post (X := B.obj hS) B.inclusion).map j) U
       (Scheme.Opens.top_le_ι_preimage le_rfl) hX a
   let Q : Submodule Γ((toScheme B S hS).obj T, ⊤)
-      Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤) :=
+      Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤) :=
     { carrier := {y | ∃ x, ModuleCat.Hom.hom
         ((pullbackSectionsComparison B S hS F).app (op T)) x = y}
       add_mem' := by
@@ -375,10 +376,10 @@ open: the restriction map of the presheaf of Stacks 03DS is
 along has `AlgebraicGeometry.BigFppfOver.openSubHom` for its underlying open immersion. -/
 public theorem pullbackSectionsPresheaf_map_openSubHom (F : S.Modules)
     (T : BigFppfOver B S hS) (V : T.left.obj.Opens)
-    (s : Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) :
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) :
     (pullbackSectionsPresheaf B S hS F).map (openSubHom B S hS T V).op s =
       openSubSections T.hom.hom F V
-        (((Scheme.Modules.pullback T.hom.hom).obj F).val.map
+        (((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F).val.map
           (homOfLE (le_top (a := V))).op s) :=
   pullbackSectionsMap_eq_openSubSections T.hom.hom F V
     ((Over.post (X := B.obj hS) B.inclusion).map (openSubHom B S hS T V)) rfl s
@@ -390,10 +391,10 @@ span of the pullbacks of the sections of `F` over `U`, and its members are the o
 those `V`.  Those opens cover, by
 `AlgebraicGeometry.exists_span_pullbackSection`. -/
 public noncomputable def sectionSubordinateCover (F : S.Modules) (T : BigFppfOver B S hS)
-    (s : Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) : PreZeroHypercover.{u + 1} T where
+    (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) : PreZeroHypercover.{u + 1} T where
   I₀ := ULift.{u + 1} (Σ V : T.left.obj.Opens, {U : S.Opens //
     ∃ hVU : V ≤ T.hom.hom ⁻¹ᵁ U,
-      ((Scheme.Modules.pullback T.hom.hom).obj F).val.map (homOfLE (le_top (a := V))).op s ∈
+      ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F).val.map (homOfLE (le_top (a := V))).op s ∈
         Submodule.span Γ(T.left.obj, V)
           (Set.range fun a : Γ(F, U) => pullbackSectionHom T.hom.hom F U V hVU a)})
   X i := openSubObj B S hS T i.down.1
@@ -405,20 +406,20 @@ of finite presentation, and they are jointly surjective by
 `AlgebraicGeometry.exists_span_pullbackSection`, which is where the generality in the module
 enters. -/
 public theorem isFppfCovering_sectionSubordinateCover (F : S.Modules)
-    (T : BigFppfOver B S hS) (s : Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) :
+    (T : BigFppfOver B S hS) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) :
     IsFppfCovering (κ := B.cutoff)
       ⟨T.left, (sectionSubordinateCover B S hS F T s).map (Over.forget (B.obj hS))⟩ := by
   change Presieve.map B.inclusion
     ((sectionSubordinateCover B S hS F T s).map (Over.forget (B.obj hS))).presieve₀ ∈
-      Scheme.fppfPrecoverage.coverings _
+      AlgebraicGeometry.Scheme.fppfPrecoverage.coverings _
   rw [PreZeroHypercover.presieve₀, Presieve.map_ofArrows]
-  refine Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
-  rw [Scheme.zariskiPrecoverage, Scheme.ofArrows_mem_precoverage_iff]
+  refine AlgebraicGeometry.Scheme.zariskiPrecoverage_le_fppfPrecoverage _ ?_
+  rw [AlgebraicGeometry.Scheme.zariskiPrecoverage, AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff]
   refine ⟨fun x => ?_, fun i => ?_⟩
   · obtain ⟨W, hWtop, U, hWU, hxW, hspan⟩ :=
       exists_span_pullbackSection T.hom.hom F ⊤ s x trivial
     exact ⟨⟨⟨W, ⟨U, hWU, hspan⟩⟩⟩, ⟨⟨x, hxW⟩, rfl⟩⟩
-  · exact inferInstanceAs (IsOpenImmersion (i.down.1.ι))
+  · exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (i.down.1.ι))
 
 /-- **The opens of `AlgebraicGeometry.BigFppfOver.sectionSubordinateCover` cover, for each of the
 five topologies.**  As for
@@ -427,19 +428,19 @@ open immersions and they are jointly surjective because they already form an fpp
 family, so `AlgebraicGeometry.BigFppfOver.sieve₀_mem_baseTopology_of_isOpenImmersion`
 applies. -/
 public theorem mem_baseTopology_sieve₀_sectionSubordinateCover (τ : SiteKind) (F : S.Modules)
-    (T : BigFppfOver B S hS) (s : Γ((Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) :
+    (T : BigFppfOver B S hS) (s : Γ((AlgebraicGeometry.Scheme.Modules.pullback T.hom.hom).obj F, ⊤)) :
     (sectionSubordinateCover B S hS F T s).sieve₀ ∈ baseOverTopology B S hS τ T := by
   have hfppf : (((sectionSubordinateCover B S hS F T s).map (Over.forget (B.obj hS))).map
       B.inclusion).presieve₀ ∈
-      (Scheme.precoverage (@Flat ⊓ @LocallyOfFinitePresentation)).coverings
+      (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Flat ⊓ @AlgebraicGeometry.LocallyOfFinitePresentation)).coverings
         (B.inclusion.obj T.left) := by
     rw [PreZeroHypercover.presieve₀_map]
     exact isFppfCovering_sectionSubordinateCover B S hS F T s
   rw [GrothendieckTopology.mem_over_iff, Sieve.overEquiv_ofArrows]
   exact sieve₀_mem_baseTopology_of_isOpenImmersion B τ
     ((sectionSubordinateCover B S hS F T s).map (Over.forget (B.obj hS)))
-    ((Scheme.presieve₀_mem_precoverage_iff _).1 hfppf).1
-    (fun i => inferInstanceAs (IsOpenImmersion (i.down.1.ι)))
+    ((AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff _).1 hfppf).1
+    (fun i => inferInstanceAs (AlgebraicGeometry.IsOpenImmersion (i.down.1.ι)))
 
 /-- **The comparison of Stacks 070S (1) is locally surjective, for every one of the five
 topologies.**  Every section of the pullback-sections presheaf is, locally for the localized
@@ -506,3 +507,4 @@ end BigFppfOver
 end AlgebraicGeometry
 
 end
+end Stacks

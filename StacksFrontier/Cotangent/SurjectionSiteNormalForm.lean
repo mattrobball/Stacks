@@ -53,17 +53,19 @@ rings; see the module docstring of
 * [Stacks Project, Tag 08RE](https://stacks.math.columbia.edu/tag/08RE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TensorProduct
+open _root_.CategoryTheory TensorProduct
 
 universe u
 
 namespace MvPolynomial
+open scoped _root_.MvPolynomial
 
 /-- **The augmentation ideal at the point `0` is the ideal of the variables.** -/
 theorem augmentationIdeal_zero {σ : Type*} {B : Type*} [CommRing B] :
-    augmentationIdeal (0 : σ → B) = Ideal.span (Set.range (X : σ → MvPolynomial σ B)) := by
+    augmentationIdeal (0 : σ → B) = Ideal.span (Set.range (_root_.MvPolynomial.X : σ → MvPolynomial σ B)) := by
   rw [← span_range_X_sub_C_eq_augmentationIdeal]
   simp
 
@@ -77,6 +79,7 @@ theorem restrictScalars_augmentationIdeal_zero_pow (σ : Type*) (B : Type*) [Com
 end MvPolynomial
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 variable (A : Type u) [CommRing A] (B : CommAlgCat.{u} A) (κ : Cardinal.{u})
 
@@ -267,3 +270,4 @@ theorem smallPolynomialAugmentationIdealPowNormalForm_symm_comp_baseChange {n m 
 end CommAlgCat
 
 end
+end Stacks

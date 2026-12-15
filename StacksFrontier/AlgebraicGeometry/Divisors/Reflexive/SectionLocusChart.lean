@@ -41,9 +41,10 @@ there is an open `D`, a section `e` of `L` over `D` freely generating the stalks
 * [Stacks Project, Tag 01CY](https://stacks.math.columbia.edu/tag/01CY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.AlgebraicGeometry.ReflexiveModules (stalkMapOfHom)
 open Stacks.AlgebraicGeometry.ReflexivePowers (restrictSection unitHomEquiv_symm_restrictSection)
@@ -51,6 +52,7 @@ open Stacks.AlgebraicGeometry.ReflexivePowers (restrictSection unitHomEquiv_symm
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- If `m` spans `M` freely, then so does `r • m` if and only if `r` is a unit. -/
 theorem bijective_toSpanSingleton_smul_iff_isUnit {R M : Type*} [CommRing R] [AddCommGroup M]
@@ -67,7 +69,7 @@ theorem bijective_toSpanSingleton_smul_iff_isUnit {R M : Type*} [CommRing R] [Ad
   · obtain ⟨v, rfl⟩ := h
     exact (Units.mulRight v).bijective
 
-variable {Y : Scheme.{u}}
+variable {Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- A point lies in `sectionIsomorphismLocus L s` if and only if the `𝒪_{Y, y}`-linear stalk map
 `Stacks.SheafOfModules.TensorStalkRingedSpace.stalkMapL` of the morphism `𝒪_Y ⟶ L` determined
@@ -81,12 +83,12 @@ theorem mem_sectionIsomorphismLocus_iff_bijective_stalkMapL (L : Y.Modules) (s :
 
 /-- If `s` restricts to `g • e` after mapping along `i`, then `s` evaluates there as the
 restrictions of `g` and `e`. -/
-private theorem eval_eq_smul_map {Y : Scheme.{u}} (L : Y.Modules) (s : L.sections)
+private theorem eval_eq_smul_map {Y : AlgebraicGeometry.Scheme.{u}} (L : Y.Modules) (s : L.sections)
     {U V : Y.Opens} (i : op V ⟶ op U) (g : Γ(Y, V)) (e : Γ(L, V))
     (h : L.presheaf.map i (s.eval (op V)) = L.presheaf.map i (g • e)) :
     s.eval (op U) = Y.presheaf.map i g • L.presheaf.map i e :=
   (PresheafOfModules.sections_property s i).symm.trans
-    (h.trans (Scheme.Modules.map_smul L i.unop g e))
+    (h.trans (AlgebraicGeometry.Scheme.Modules.map_smul L i.unop g e))
 
 /-- Let `L` be an invertible module on a scheme `Y` and `s` a global section. Near every point
 `y` there is an open `D`, a section `e` of `L` over `D` and a function `g` on `D` with
@@ -171,24 +173,24 @@ theorem exists_sectionLocusChart_of_isInvertible (L : Y.Modules)
         (Stacks.SheafOfModules.unitStalkLinearEquiv Y.toRingedSpace x).bijective).symm
     rw [hglob] at h2
     exact h1.trans (h2.trans ((bijective_toSpanSingleton_smul_iff_isUnit hkey _).trans
-      (Scheme.mem_basicOpen Y _ x hx).symm))
+      (AlgebraicGeometry.Scheme.mem_basicOpen Y _ x hx).symm))
 
 /-- The restriction of `s` to `V`, evaluated on an open `D` of `V`, is `s` evaluated on the image
 of `D` in `X`. -/
-theorem restrictSection_eval {X : Scheme.{u}} (V : X.Opens) (F : X.Modules) (s : F.sections)
+theorem restrictSection_eval {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) (F : X.Modules) (s : F.sections)
     (D : V.toScheme.Opens) :
     (restrictSection V F s).eval (op D) = s.eval (op (V.ι ''ᵁ D)) := by
-  have hhom : ((Scheme.Modules.restrictUnitIso V.ι).hom.val.app (op D)).hom
+  have hhom : ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).hom.val.app (op D)).hom
       (1 : Γ(X, V.ι ''ᵁ D)) = (1 : Γ(V, D)) :=
     map_one (V.ι.appIso D).hom.hom
-  have hinv : ((Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom
+  have hinv : ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom
       (1 : Γ(V, D)) = (1 : Γ(X, V.ι ''ᵁ D)) := by
     rw [← hhom]
     exact congrArg (fun f => (f.val.app (op D)).hom (1 : Γ(X, V.ι ''ᵁ D)))
-      (Scheme.Modules.restrictUnitIso V.ι).hom_inv_id
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).hom_inv_id
   have h1 : (restrictSection V F s).eval (op D) =
-      (((Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)).val.app (op D)).hom
-        (((Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom (1 : Γ(V, D))) := rfl
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)).val.app (op D)).hom
+        (((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv.val.app (op D)).hom (1 : Γ(V, D))) := rfl
   rw [h1, hinv]
   have h2 := SheafOfModules.unitHomEquiv_apply_coe F (F.unitHomEquiv.symm s) (op (V.ι ''ᵁ D))
   rw [Equiv.apply_symm_apply] at h2
@@ -205,53 +207,53 @@ theorem mem_sectionIsomorphismLocus_iff_isIso_stalkMapOfHom (F : Y.Modules) (s :
 isomorphism locus of `s` under the inclusion `V ⟶ Y`. -/
 theorem mem_sectionIsomorphismLocus_restrict_iff (V : Y.Opens) (F : Y.Modules) (s : F.sections)
     (w : V.toScheme) :
-    w ∈ sectionIsomorphismLocus ((Scheme.Modules.restrictFunctor V.ι).obj F)
+    w ∈ sectionIsomorphismLocus ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F)
         (restrictSection V F s) ↔
       V.ι.base w ∈ sectionIsomorphismLocus F s := by
   rw [mem_sectionIsomorphismLocus_iff_isIso_stalkMapOfHom,
     mem_sectionIsomorphismLocus_iff_isIso_stalkMapOfHom,
     ← isIso_stalkMapOfHom_restrictFunctor_map_iff V.ι (F.unitHomEquiv.symm s) w,
     unitHomEquiv_symm_restrictSection]
-  have hmc : stalkMapOfHom ((Scheme.Modules.restrictUnitIso V.ι).inv ≫
-        (Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)) w =
-      stalkMapOfHom ((Scheme.Modules.restrictUnitIso V.ι).inv) w ≫
-        stalkMapOfHom ((Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)) w :=
-    (Scheme.Modules.toPresheaf V.toScheme ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} w).map_comp _ _
-  have hinv : IsIso (Scheme.Modules.restrictUnitIso V.ι).inv :=
-    ⟨⟨(Scheme.Modules.restrictUnitIso V.ι).hom,
-      (Scheme.Modules.restrictUnitIso V.ι).inv_hom_id,
-      (Scheme.Modules.restrictUnitIso V.ι).hom_inv_id⟩⟩
-  have hi : IsIso (stalkMapOfHom ((Scheme.Modules.restrictUnitIso V.ι).inv) w) :=
-    Functor.map_isIso (Scheme.Modules.toPresheaf V.toScheme ⋙
+  have hmc : stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv ≫
+        (AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)) w =
+      stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv) w ≫
+        stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).map (F.unitHomEquiv.symm s)) w :=
+    (AlgebraicGeometry.Scheme.Modules.toPresheaf V.toScheme ⋙ TopCat.Presheaf.stalkFunctor Ab.{u} w).map_comp _ _
+  have hinv : IsIso (AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv :=
+    ⟨⟨(AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).hom,
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv_hom_id,
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).hom_inv_id⟩⟩
+  have hi : IsIso (stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv) w) :=
+    Functor.map_isIso (AlgebraicGeometry.Scheme.Modules.toPresheaf V.toScheme ⋙
       TopCat.Presheaf.stalkFunctor Ab.{u} w) _
   rw [hmc]
   exact ⟨fun _ => IsIso.of_isIso_comp_left
-    (stalkMapOfHom ((Scheme.Modules.restrictUnitIso V.ι).inv) w) _, fun _ => inferInstance⟩
+    (stalkMapOfHom ((AlgebraicGeometry.Scheme.Modules.restrictUnitIso V.ι).inv) w) _, fun _ => inferInstance⟩
 
 /-- Let `V` be an open on which `ℱ` is invertible. Inside any neighbourhood `N` of a point `y` of
 `V` there is an affine open `D ∋ y`, a section `e` of `ℱ` over `D` and a function `g` on `D` with
 `s|_D = g e`, such that the isomorphism locus of `s` meets `D` in `D(g)`. -/
-theorem exists_affine_sectionLocusChart {X : Scheme.{u}} (F : X.Modules) (s : F.sections) (V :
+theorem exists_affine_sectionLocusChart {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules) (s : F.sections) (V :
     X.Opens)
     (hV : Stacks.SheafOfModules.IsInvertible V.toScheme.toRingedSpace.presheaf
       (structureSheafRing V.toScheme.toRingedSpace).property
-      ((Scheme.Modules.restrictFunctor V.ι).obj F))
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F))
     {y : X} (hy : y ∈ V) {N : X.Opens} (hyN : y ∈ N) :
-    ∃ D : X.Opens, IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧ ∃ (e : Γ(F, D)) (g : Γ(X, D)),
+    ∃ D : X.Opens, AlgebraicGeometry.IsAffineOpen D ∧ y ∈ D ∧ D ≤ N ∧ ∃ (e : Γ(F, D)) (g : Γ(X, D)),
       s.eval (op D) = g • e ∧
         ∀ x ∈ D, (x ∈ sectionIsomorphismLocus F s ↔ x ∈ X.basicOpen g) := by
   have := hV
   obtain ⟨D', hyD', e', g', hs', hloc'⟩ :=
-    exists_sectionLocusChart_of_isInvertible ((Scheme.Modules.restrictFunctor V.ι).obj F)
+    exists_sectionLocusChart_of_isInvertible ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F)
       (restrictSection V F s) ⟨y, hy⟩
   have hyD₀ : y ∈ V.ι ''ᵁ D' := ⟨⟨y, hy⟩, hyD', rfl⟩
   obtain ⟨D, hDaff, hyD, hDle⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
     (show y ∈ (V.ι ''ᵁ D') ⊓ N from ⟨hyD₀, hyN⟩)
   have hDD₀ : D ≤ V.ι ''ᵁ D' := hDle.trans inf_le_left
-  have hsm : (g' • e' : Γ((Scheme.Modules.restrictFunctor V.ι).obj F, D')) =
+  have hsm : (g' • e' : Γ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.ι).obj F, D')) =
       (@id Γ(X, V.ι ''ᵁ D') g') • (@id Γ(F, V.ι ''ᵁ D') e') := by
-    have h := Scheme.Modules.smul_restrictAppIso_hom_apply V.ι F D' g' e'
-    rwa [Scheme.Opens.ι_appIso] at h
+    have h := AlgebraicGeometry.Scheme.Modules.smul_restrictAppIso_hom_apply V.ι F D' g' e'
+    rwa [AlgebraicGeometry.Scheme.Opens.ι_appIso] at h
   have hs₀ : s.eval (op (V.ι ''ᵁ D')) =
       (@id Γ(X, V.ι ''ᵁ D') g') • (@id Γ(F, V.ι ''ᵁ D') e') :=
     ((restrictSection_eval V F s D').symm.trans hs').trans hsm
@@ -262,12 +264,13 @@ theorem exists_affine_sectionLocusChart {X : Scheme.{u}} (F : X.Modules) (s : F.
   · obtain ⟨x', hx'D', rfl⟩ := hDD₀ hx
     have hb : X.basicOpen (X.presheaf.map (homOfLE hDD₀).op (@id Γ(X, V.ι ''ᵁ D') g')) =
         D ⊓ X.basicOpen (@id Γ(X, V.ι ''ᵁ D') g') :=
-      Scheme.basicOpen_res X _ _
+      AlgebraicGeometry.Scheme.basicOpen_res X _ _
     rw [hb]
     refine (mem_sectionIsomorphismLocus_restrict_iff V F s x').symm.trans
       ((hloc' x' hx'D').trans ?_)
-    exact Scheme.Opens.mem_basicOpen_toScheme.trans ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
+    exact AlgebraicGeometry.Scheme.Opens.mem_basicOpen_toScheme.trans ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

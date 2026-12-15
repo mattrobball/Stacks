@@ -50,6 +50,7 @@ Stacks 0CWI enters through
 * [Stacks Project, Tag 0CWI](https://stacks.math.columbia.edu/tag/0CWI)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -58,11 +59,12 @@ attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedC
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -168,8 +170,8 @@ theorem exists_isExistenceNeighbourhood_hasProperSupport
   let H₀ := (spaceDerivedHomology D.B D.S D.containsLimitBase D.X.left 0).obj K
   let FW := (modulePullback D.B D.S D.containsLimitBase
     (openSubspaceHom D.B D.S D.containsLimitBase W hW)).obj H₀
-  have : FW.IsFinitePresentationOnSite := hN.isFinitePresentation
-  have hqc : FW.IsQuasicoherentOnSite := inferInstance
+  have : (SheafOfModules.IsFinitePresentationOnSite FW) := hN.isFinitePresentation
+  have hqc : (SheafOfModules.IsQuasicoherentOnSite FW) := inferInstance
   have hft : SheafOfModules.IsFiniteTypeOnSite FW := inferInstance
   -- `X₁ ⟶ X` factors through `W`
   obtain ⟨g, hg⟩ := (factorsThrough_openSubspace_iff_points D.B D.S D.containsLimitBase
@@ -229,7 +231,7 @@ theorem exists_isExistenceNeighbourhood_hasProperSupport
     exact h
   exact ⟨hset ▸ hcl, key _ _ hset hcl _ hp⟩
 
-open CategoryTheory.Pretriangulated in
+open _root_.CategoryTheory.Pretriangulated in
 /-- **Stacks 0CXA.** In Situation 0CX4 let `K = DQ_X(L)` be as in Stacks 0CX5: `DQ_X` is a
 coherator (`adj : ι ⊣ DQ_X`) and `L ⟶ ∏ Fₙ ⟶ ∏ Fₙ ⟶ L[1]` (first map `p`) presents `L` as
 `R lim_{D(𝒪_X)} Fₙ`, with the canonical maps `K ⟶ Fₙ`. Let `W ⊂ X` be as in Stacks 0CX9: an
@@ -276,3 +278,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

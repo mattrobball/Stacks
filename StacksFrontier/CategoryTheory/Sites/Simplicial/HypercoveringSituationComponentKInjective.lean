@@ -68,9 +68,10 @@ of which this is an instance.
 * [Stacks Project, Tag 09WM](https://stacks.math.columbia.edu/tag/09WM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open CategoryTheory.SimplicialSiteSituation
 open Stacks.Cohomology.CohomologyPresheaf
 
@@ -174,3 +175,4 @@ theorem inverseImageComputesDerivedPushforward_of_quasiIso_freeYoneda
 end CategoryTheory.SimplicialSemiRepresentable
 
 end
+end Stacks

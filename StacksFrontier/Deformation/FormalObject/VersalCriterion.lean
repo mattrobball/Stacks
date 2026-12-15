@@ -59,9 +59,10 @@ residue-field universe.
 -- `coordinateRingEquiv`, so reading the coordinates through the ring isomorphism needs no
 -- bridging lemma -- only a `change`.
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 set_option backward.isDefEq.respectTransparency false
 namespace Deformation
@@ -2230,3 +2231,4 @@ public theorem isVersal_iff_differential_surjective_and_base_lifts
 end Deformation
 
 end
+end Stacks

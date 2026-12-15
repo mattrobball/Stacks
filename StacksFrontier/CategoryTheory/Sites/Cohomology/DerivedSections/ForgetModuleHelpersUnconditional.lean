@@ -206,9 +206,9 @@ public lemma tensorSheaf_map_quasiIso_unconditional
     letI := (tensorSheafAdjunctionUnconditional J O).left_adjoint_additive
     QuasiIso (((tensorSheafUnconditional J O).mapHomologicalComplex (.up ℤ)).map q) := by
   let := (tensorSheafAdjunctionUnconditional J O).left_adjoint_additive
-  apply Functor.quasiIso_of_acyclic_mappingCone
+  apply CategoryTheory.Functor.quasiIso_of_acyclic_mappingCone
   have h := tensorSheaf_map_acyclic_unconditional J O (CochainComplex.mappingCone q)
-    (Functor.acyclic_mappingCone q inferInstance) (fun i =>
+    (CategoryTheory.Functor.acyclic_mappingCone q inferInstance) (fun i =>
       let e := HomologicalComplex.homotopyCofiber.XIsoBiprod q i (i + 1) rfl
       @isTorsionFree_of_mono _ _ _ _ _ _ e.hom (IsIso.mono_of_iso e.hom)
         (torsionFree_biprod_general J (K.X (i + 1)) (L.X i) (hK (i + 1)) (hL i)))
@@ -253,7 +253,7 @@ public lemma toSheaf_precomp_bijective_of_torsionFree_general
   let F := (tensorSheafUnconditional J O).mapHomotopyCategory (.up ℤ)
   let Q := HomotopyCategory.quotient (Sheaf J AddCommGrpCat.{w}) (.up ℤ)
   apply adjunction_precomp_bijective
-    ((tensorSheafAdjunctionUnconditional J O).mapHomotopyCategory (.up ℤ))
+    ((CategoryTheory.Adjunction.mapHomotopyCategory (tensorSheafAdjunctionUnconditional J O) (.up ℤ)))
   have hiso : IsIso (DerivedCategory.Qh.map (F.map (Q.map q))) := by
     apply Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ (.up ℤ))
     change HomotopyCategory.quasiIso _ (.up ℤ)

@@ -54,13 +54,15 @@ raised by `ULift` and the two cofans are reindexed along `ULift.up`, which is a 
 * [Stacks Project, Tag 01BD](https://stacks.math.columbia.edu/tag/01BD)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe t r v u
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{r}}
   [HasSheafify J AddCommGrpCat.{r}] [J.WEqualsLocallyBijective AddCommGrpCat.{r}]
@@ -90,14 +92,14 @@ public theorem HasGlobalPresentation.of_presentation_of_preservesColimits
     {M : SheafOfModules.{r} R}
     (hU : PreservesColimitsOfSize.{r, r}
       (uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)))
-    (P : M.Presentation) : M.HasGlobalPresentation := by
+    (P : M.Presentation) : (HasGlobalPresentation M) := by
   let U : SheafOfModules.{r} R ⥤ SheafOfModules.{max u v r} R :=
     uliftForPresentationFunctor.{u, v, r, r, max u v r} (R := R)
   let : PreservesColimitsOfSize.{r, r} U := hU
   let : PreservesColimitsOfSize.{0, 0} U := preservesColimitsOfSize_shrink U
-  set g : free P.generators.I ⟶ M := P.generators.π with hg
-  set f : free P.relations.I ⟶ free P.generators.I :=
-    (freeHomEquiv _).symm P.relations.s ≫ kernel.ι P.generators.π with hf
+  set g : SheafOfModules.free P.generators.I ⟶ M := P.generators.π with hg
+  set f : SheafOfModules.free P.relations.I ⟶ SheafOfModules.free P.generators.I :=
+    (SheafOfModules.freeHomEquiv _).symm P.relations.s ≫ kernel.ι P.generators.π with hf
   have hfg : f ≫ g = 0 := by simp [hf, hg]
   have hcoker : IsColimit (CokernelCofork.ofπ (f := f) g hfg) := P.isColimit
   have hab : U.map f ≫ U.map g = 0 := by
@@ -105,15 +107,16 @@ public theorem HasGlobalPresentation.of_presentation_of_preservesColimits
   have hbcoker : IsColimit (CokernelCofork.ofπ (U.map g) hab) :=
     (CokernelCofork.ofπ (f := f) g hfg).mapIsColimit hcoker U
   have hfree (I : Type r) : IsColimit (Cofan.mk (f := fun _ : ULift.{max u v r, r} I => _)
-      (U.obj (free I)) fun i => U.map (ιFree i.down)) :=
-    isColimitCofanULift ((Cofan.isColimitMapCoconeEquiv U _ (Cofan.mk (free I) ιFree)).toFun
-      (isColimitOfPreserves U (isColimitFreeCofan I)))
+      (U.obj (SheafOfModules.free I)) fun i => U.map (SheafOfModules.ιFree i.down)) :=
+    isColimitCofanULift ((Cofan.isColimitMapCoconeEquiv U _ (Cofan.mk (SheafOfModules.free I) SheafOfModules.ιFree)).toFun
+      (isColimitOfPreserves U (SheafOfModules.isColimitFreeCofan I)))
   exact ⟨ULift.{max u v r, r} P.generators.I, ULift.{max u v r, r} P.relations.I,
-    U.obj (free P.generators.I), U.obj (free P.relations.I),
-    (fun i => U.map (ιFree i.down)), (fun k => U.map (ιFree k.down)),
+    U.obj (SheafOfModules.free P.generators.I), U.obj (SheafOfModules.free P.relations.I),
+    (fun i => U.map (SheafOfModules.ιFree i.down)), (fun k => U.map (SheafOfModules.ιFree k.down)),
     ⟨hfree _⟩, ⟨hfree _⟩,
     U.map f, U.map g, hab, ⟨hbcoker⟩⟩
 
 end SheafOfModules
 
 end
+end Stacks

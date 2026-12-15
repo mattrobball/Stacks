@@ -62,13 +62,15 @@ continuous `Gal_{κ(s)}`-sets.
 * [Stacks Project, Tag 04JK](https://stacks.math.columbia.edu/tag/04JK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] GeometricPoint.residueFieldAlgebra
 
@@ -109,7 +111,7 @@ end FieldTheory
 
 namespace GeometricPoint
 
-variable {S X : Scheme.{u}}
+variable {S X : AlgebraicGeometry.Scheme.{u}}
 
 /-- The geometric point of `X` given by a lift `p : Spec κ(s̄) ⟶ X` of a geometric point `s̄`. -/
 abbrev ofLift (sbar : GeometricPoint S) (p : sbar.source ⟶ X) : GeometricPoint X where
@@ -119,10 +121,10 @@ abbrev ofLift (sbar : GeometricPoint S) (p : sbar.source ⟶ X) : GeometricPoint
 /-- Precomposing a geometric point with `Spec τ` only depends on `τ` through its composite with
 the residue field embedding. -/
 theorem specMap_comp_hom_eq (t : GeometricPoint X) (τ : t.residueField →+* t.residueField) :
-    Spec.map (CommRingCat.ofHom τ) ≫ t.hom =
-      Spec.map (CommRingCat.ofHom (τ.comp (residueFieldHom t))) ≫
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ) ≫ t.hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (τ.comp (residueFieldHom t))) ≫
         X.fromSpecResidueField (t.hom default) := by
-  rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc,
+  rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc,
     specMap_residueFieldHom_comp_fromSpecResidueField]
 
 /-- The residue field embedding of the image of a geometric point under a morphism is the
@@ -131,14 +133,14 @@ theorem residueFieldHom_map (t : GeometricPoint X) (f : X ⟶ S) :
     residueFieldHom (t.map f) =
       (residueFieldHom t).comp (f.residueFieldMap (t.hom default)).hom := by
   have h1 := specMap_residueFieldHom_comp_fromSpecResidueField (t.map f)
-  have h2 : Spec.map (CommRingCat.ofHom
+  have h2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((residueFieldHom t).comp (f.residueFieldMap (t.hom default)).hom)) ≫
       S.fromSpecResidueField (f (t.hom default)) = t.hom ≫ f := by
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
-      Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
+    rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
+      AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
       specMap_residueFieldHom_comp_fromSpecResidueField]
   have h3 := (cancel_mono (S.fromSpecResidueField (f (t.hom default)))).1 (h1.trans h2.symm)
-  exact congrArg CommRingCat.Hom.hom (Spec.map_inj.1 h3)
+  exact congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_inj.1 h3)
 
 /-- For a lift `p` of a geometric point `s̄` along `f : X ⟶ S`, the residue field embedding of
 `p` composed with the residue field map of `f` is the residue field embedding of `s̄`. -/
@@ -148,25 +150,25 @@ theorem residueFieldHom_comp_residueFieldMap (sbar : GeometricPoint S) (f : X �
       (residueFieldHom sbar).comp (S.residueFieldCongr h).hom.hom := by
   have key : (residueFieldHom (sbar.ofLift p)).comp (f.residueFieldMap (p default)).hom =
       residueFieldHom ((sbar.ofLift p).map f) := (residueFieldHom_map (sbar.ofLift p) f).symm
-  have e1 : Spec.map (CommRingCat.ofHom
+  have e1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((residueFieldHom (sbar.ofLift p)).comp (f.residueFieldMap (p default)).hom)) ≫
       S.fromSpecResidueField (f (p default)) = p ≫ f := by
     rw [key]
     exact specMap_residueFieldHom_comp_fromSpecResidueField _
-  have e2 : Spec.map (CommRingCat.ofHom
+  have e2 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         ((residueFieldHom sbar).comp (S.residueFieldCongr h).hom.hom)) ≫
       S.fromSpecResidueField (f (p default)) = p ≫ f := by
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
-      Scheme.residueFieldCongr_fromSpecResidueField,
+    rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc, CommRingCat.ofHom_hom,
+      AlgebraicGeometry.Scheme.residueFieldCongr_fromSpecResidueField,
       specMap_residueFieldHom_comp_fromSpecResidueField, hp]
   exact congrArg CommRingCat.Hom.hom
-    (Spec.map_inj.1 ((cancel_mono (S.fromSpecResidueField (f (p default)))).1 (e1.trans e2.symm)))
+    (AlgebraicGeometry.Spec.map_inj.1 ((cancel_mono (S.fromSpecResidueField (f (p default)))).1 (e1.trans e2.symm)))
 
 /-- **A lift of a geometric point to an étale scheme sees only the separable closure.** If
 `p : Spec κ(s̄) ⟶ X` lifts `s̄` along an étale morphism `X ⟶ S`, the residue field embedding
 `κ(p) → κ(s̄)` lands in the separable closure of `κ(s)` in `κ(s̄)`, because `κ(p)/κ(s)` is
 separable. -/
-theorem residueFieldHom_mem_separableClosure (sbar : GeometricPoint S) (f : X ⟶ S) [Etale f]
+theorem residueFieldHom_mem_separableClosure (sbar : GeometricPoint S) (f : X ⟶ S) [AlgebraicGeometry.Etale f]
     (p : sbar.source ⟶ X) (hp : p ≫ f = sbar.hom) (a : X.residueField (p default)) :
     residueFieldHom (sbar.ofLift p) a ∈ separableClosure sbar := by
   have h : f (p default) = sbar.hom default := by rw [← hp]; rfl
@@ -187,7 +189,7 @@ theorem residueFieldHom_mem_separableClosure (sbar : GeometricPoint S) (f : X �
 /-- The image of the residue field embedding of a lift of a geometric point to an étale scheme
 lies in a finite subextension of the separable closure. -/
 theorem exists_finiteDimensional_residueFieldHom (sbar : GeometricPoint S) (f : X ⟶ S)
-    [Etale f] (p : sbar.source ⟶ X) (hp : p ≫ f = sbar.hom) :
+    [AlgebraicGeometry.Etale f] (p : sbar.source ⟶ X) (hp : p ≫ f = sbar.hom) :
     ∃ E : IntermediateField (S.residueField (sbar.hom default)) (separableClosure sbar),
       FiniteDimensional (S.residueField (sbar.hom default)) E ∧
         ∀ a : separableClosure sbar,
@@ -207,7 +209,7 @@ theorem exists_finiteDimensional_residueFieldHom (sbar : GeometricPoint S) (f : 
   have hfin : letI := (f.residueFieldMap (p default)).hom.toAlgebra
       Module.Finite (S.residueField (f (p default))) (X.residueField (p default)) :=
     finite_residueField_of_etale_fibers f (fun y => by
-      change Etale (Limits.pullback.snd f (S.fromSpecResidueField y))
+      change AlgebraicGeometry.Etale (Limits.pullback.snd f (S.fromSpecResidueField y))
       infer_instance) (p default)
   let : Algebra (S.residueField (f (p default))) (X.residueField (p default)) :=
     (f.residueFieldMap (p default)).hom.toAlgebra
@@ -237,11 +239,11 @@ theorem exists_finiteDimensional_residueFieldHom (sbar : GeometricPoint S) (f : 
 
 /-- Two endomorphisms of `κ(s̄)` agreeing on the separable closure of `κ(s)` have the same
 composite with any lift of `s̄` to an étale scheme. -/
-theorem specMap_comp_eq_of_forall_eq (sbar : GeometricPoint S) (f : X ⟶ S) [Etale f]
+theorem specMap_comp_eq_of_forall_eq (sbar : GeometricPoint S) (f : X ⟶ S) [AlgebraicGeometry.Etale f]
     (p : sbar.source ⟶ X) (hp : p ≫ f = sbar.hom)
     (τ τ' : sbar.residueField →+* sbar.residueField)
     (h : ∀ a : separableClosure sbar, τ a = τ' a) :
-    Spec.map (CommRingCat.ofHom τ) ≫ p = Spec.map (CommRingCat.ofHom τ') ≫ p := by
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ) ≫ p = AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ') ≫ p := by
   have hc : τ.comp (residueFieldHom (sbar.ofLift p)) = τ'.comp (residueFieldHom (sbar.ofLift p)) :=
     RingHom.ext fun x => h ⟨_, residueFieldHom_mem_separableClosure sbar f p hp x⟩
   refine (specMap_comp_hom_eq (sbar.ofLift p) τ).trans ?_
@@ -253,7 +255,7 @@ point `s̄`. -/
 def autHom (sbar : GeometricPoint S)
     (σ : Gal(sbar.residueField/S.residueField (sbar.hom default))) :
     GeometricPoint.Hom sbar sbar :=
-  ⟨Spec.map (CommRingCat.ofHom σ.toRingHom), sbar.specMap_algEquiv_comp_hom σ⟩
+  ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom), sbar.specMap_algEquiv_comp_hom σ⟩
 
 /-- A chosen extension to `κ(s̄)` of an element of the absolute Galois group `Gal_{κ(s)}`. -/
 def galLift (sbar : GeometricPoint S) (σ : absoluteGaloisGroup sbar) :
@@ -267,13 +269,13 @@ theorem galLift_apply (sbar : GeometricPoint S) (σ : absoluteGaloisGroup sbar)
 
 end GeometricPoint
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (sbar : GeometricPoint S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (sbar : GeometricPoint S)
 
 /-- The pointed étale neighbourhood `(U, ū ∘ Spec σ)` obtained from `(U, ū)` and an automorphism
 `σ` of `κ(s̄)` over `κ(s)`. -/
 def autNeighborhood (σ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
     (U : (geometricPointFiber B S hS sbar).Elements) : (geometricPointFiber B S hS sbar).Elements :=
-  Functor.elementsMk _ U.obj ⟨Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ U.val.val, by
+  Functor.elementsMk _ U.obj ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ U.val.val, by
     rw [Category.assoc, U.val.property]
     exact sbar.specMap_algEquiv_comp_hom σ⟩
 
@@ -287,7 +289,7 @@ theorem autNeighborhood_fst (σ : Gal(sbar.residueField/S.residueField (sbar.hom
 /-- The lift of `(U, ū ∘ Spec σ)` is `ū ∘ Spec σ`. -/
 theorem autNeighborhood_snd_coe (σ : Gal(sbar.residueField/S.residueField (sbar.hom default)))
     (U : (geometricPointFiber B S hS sbar).Elements) :
-    (autNeighborhood B S hS sbar σ U).val.val = Spec.map (CommRingCat.ofHom
+    (autNeighborhood B S hS sbar σ U).val.val = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         σ.toRingHom) ≫ U.val.val :=
   rfl
 
@@ -338,9 +340,9 @@ theorem etaleStalkAut_one : etaleStalkAut.{u, v} B S hS sbar F 1 = 𝟙 _ := by
   rw [etaleStalkAut_germ]
   refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.obj (autNeighborhood B S hS sbar 1 U).val U.val
     ?_ t
-  change Spec.map (CommRingCat.ofHom (RingHom.id sbar.residueField)) ≫ U.val.val = U.val.val
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (RingHom.id sbar.residueField)) ≫ U.val.val = U.val.val
   rw [show CommRingCat.ofHom (RingHom.id sbar.residueField) = 𝟙 (CommRingCat.of _) from rfl,
-    Spec.map_id, Category.id_comp]
+    AlgebraicGeometry.Spec.map_id, Category.id_comp]
 
 /-- **The action of `Aut(κ(s̄)/κ(s))` on the stalk is a left action**: `σ₁ · (σ₂ · ξ) =
 (σ₁ σ₂) · ξ`. -/
@@ -353,9 +355,9 @@ theorem etaleStalkAut_mul (σ τ : Gal(sbar.residueField/S.residueField (sbar.ho
     (etaleStalkAut_germ.{u, v} B S hS sbar F σ (autNeighborhood B S hS sbar τ U) t).symm
   refine etaleStalkGerm_congr.{u, v} B S hS sbar F U.obj (autNeighborhood B S hS sbar (σ * τ) U).val
     (autNeighborhood B S hS sbar σ (autNeighborhood B S hS sbar τ U)).val ?_ t
-  change Spec.map (CommRingCat.ofHom (σ.toRingHom.comp τ.toRingHom)) ≫ U.val.val =
-    Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.val.val
-  rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (σ.toRingHom.comp τ.toRingHom)) ≫ U.val.val =
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom τ.toRingHom) ≫ U.val.val
+  rw [CommRingCat.ofHom_comp, AlgebraicGeometry.Spec.map_comp, Category.assoc]
 
 /-- **The action of `Aut(κ(s̄)/κ(s))` on the stalk is functorial in the sheaf.** -/
 theorem etaleStalkAut_naturality {F F' : smallEtaleTopos.{u, max u v} B S hS} (φ : F ⟶ F')
@@ -473,7 +475,7 @@ theorem etaleStalkGalSmul_germ_eq_of_forall (σ : GeometricPoint.absoluteGaloisG
     have := sbar.galLift_apply σ ⟨_, hx⟩
     rw [h ⟨_, hx⟩ ⟨x, rfl⟩] at this
     exact this
-  change Spec.map (CommRingCat.ofHom (sbar.galLift σ).toRingHom) ≫ U.val.val = U.val.val
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (sbar.galLift σ).toRingHom) ≫ U.val.val = U.val.val
   refine ((sbar.ofLift U.val.val).specMap_comp_hom_eq _).trans ?_
   rw [hι]
   exact (sbar.ofLift U.val.val).specMap_residueFieldHom_comp_fromSpecResidueField
@@ -547,10 +549,10 @@ def etaleStalkGalSetFunctor :
 /-- Over the spectrum of a field, the action of `Gal_{κ(s)}` is the action
 `AlgebraicGeometry.etaleStalkSmul` through the lifts of the geometric point. -/
 theorem etaleStalkGalSmul_eq_etaleStalkSmul (K : Type u) [Field K]
-    (hK : B.Contains (Spec (.of K))) (tbar : GeometricPoint (Spec (.of K)))
-    (G : smallEtaleTopos.{u, max u v} B (Spec (.of K)) hK)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (tbar : GeometricPoint (AlgebraicGeometry.Spec (.of K)))
+    (G : smallEtaleTopos.{u, max u v} B (AlgebraicGeometry.Spec (.of K)) hK)
     (σ : GeometricPoint.absoluteGaloisGroup tbar) :
-    etaleStalkGalSmul.{u, v} B (Spec (.of K)) hK tbar G σ = etaleStalkSmul.{u, v} B K hK tbar G σ :=
+    etaleStalkGalSmul.{u, v} B (AlgebraicGeometry.Spec (.of K)) hK tbar G σ = etaleStalkSmul.{u, v} B K hK tbar G σ :=
   (etaleStalkSmul_eq_geometricPointStalkMap.{u, v} B K hK tbar G σ (tbar.galLift σ)
     (fun a => (tbar.galLift_apply σ a).symm) (tbar.autHom (tbar.galLift σ)) rfl).symm
 
@@ -586,3 +588,4 @@ add_to_stacks 03QW "the stalk functor Sh(S_étale) → Gal_κ(s)-Sets"
 end AlgebraicGeometry
 
 end
+end Stacks

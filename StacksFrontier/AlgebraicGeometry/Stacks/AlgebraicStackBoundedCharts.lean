@@ -65,49 +65,51 @@ fibred in groupoids.
 * [Stacks Project, Tag 0DLN](https://stacks.math.columbia.edu/tag/0DLN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
 section FieldData
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The free commutative ring on a set of cardinality `size S`. Its residue fields at maximal
 ideals are, up to isomorphism, all the fields of cardinality at most `size S`. -/
-abbrev smallFieldRing : Type u := FreeCommRing S.size.out
+abbrev smallFieldRing : Type u := FreeCommRing (AlgebraicGeometry.Scheme.size S).out
 
 /-- **Data of a small field over `S`**: a maximal ideal `m` of `smallFieldRing S` and a morphism
 `Spec (smallFieldRing S ⧸ m) ⟶ S`. Every field of cardinality at most `size S` with a morphism of
 its spectrum to `S` is isomorphic to one of these. -/
 def SmallFieldData : Type u :=
   Σ m : {I : Ideal (smallFieldRing S) // I.IsMaximal},
-    Spec (CommRingCat.of (smallFieldRing S ⧸ m.val)) ⟶ S
+    AlgebraicGeometry.Spec (CommRingCat.of (smallFieldRing S ⧸ m.val)) ⟶ S
 
 /-- The free commutative ring `smallFieldRing S` has cardinality at most `size S`. -/
-theorem mk_smallFieldRing_le : #(smallFieldRing S) ≤ S.size := by
+theorem mk_smallFieldRing_le : #(smallFieldRing S) ≤ (AlgebraicGeometry.Scheme.size S) := by
   rw [mk_freeCommRing, mk_out]
-  exact max_le le_rfl S.aleph0_le_size
+  exact max_le le_rfl (AlgebraicGeometry.Scheme.aleph0_le_size S)
 
 /-- Every quotient of `smallFieldRing S` has cardinality at most `size S`. -/
 theorem mk_quotient_smallFieldRing_le (I : Ideal (smallFieldRing S)) :
-    #(smallFieldRing S ⧸ I) ≤ S.size :=
+    #(smallFieldRing S ⧸ I) ≤ (AlgebraicGeometry.Scheme.size S) :=
   (mk_le_of_surjective Ideal.Quotient.mk_surjective).trans (mk_smallFieldRing_le S)
 
 /-- The spectrum of a quotient of `smallFieldRing S` has size at most `size S`. -/
 theorem size_spec_quotient_smallFieldRing_le (I : Ideal (smallFieldRing S)) :
-    (Spec (CommRingCat.of (smallFieldRing S ⧸ I))).size ≤ S.size := by
+    (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of (smallFieldRing S ⧸ I)))) ≤ (AlgebraicGeometry.Scheme.size S) := by
   rw [Scheme.size_Spec]
-  exact max_le S.aleph0_le_size (mk_quotient_smallFieldRing_le S I)
+  exact max_le (AlgebraicGeometry.Scheme.aleph0_le_size S) (mk_quotient_smallFieldRing_le S I)
 
 include hS in
 /-- The spectrum of the residue field of small field data over `S` is a scheme of the site `B`. -/
 theorem contains_spec_smallFieldData (d : SmallFieldData S) :
-    B.Contains (Spec (CommRingCat.of (smallFieldRing S ⧸ d.1.val))) :=
+    B.Contains (AlgebraicGeometry.Spec (CommRingCat.of (smallFieldRing S ⧸ d.1.val))) :=
   (size_spec_quotient_smallFieldRing_le S d.1.val).trans_lt hS
 
 /-- The object of the big fppf site of `S` named by small field data. -/
@@ -116,7 +118,7 @@ def SmallFieldData.obj (d : SmallFieldData S) : BigFppfOver B S hS :=
 
 /-- A scheme has at most `2 ^ #(affine opens)` points: a point is determined by the affine
 opens containing it. -/
-theorem mk_le_two_power_mk_affineOpens (T : Scheme.{u}) : #T ≤ 2 ^ #T.affineOpens := by
+theorem mk_le_two_power_mk_affineOpens (T : AlgebraicGeometry.Scheme.{u}) : #T ≤ 2 ^ #T.affineOpens := by
   let m : T → Set T.affineOpens := fun x => {A | x ∈ A.val}
   have hm : Function.Injective m := by
     intro x y h
@@ -126,45 +128,45 @@ theorem mk_le_two_power_mk_affineOpens (T : Scheme.{u}) : #T ≤ 2 ^ #T.affineOp
   exact (mk_le_of_injective hm).trans mk_set.le
 
 /-- A residue field of a scheme has cardinality at most the size of the scheme. -/
-theorem mk_residueField_le_size (T : Scheme.{u}) (x : T) : #(T.residueField x) ≤ T.size := by
+theorem mk_residueField_le_size (T : AlgebraicGeometry.Scheme.{u}) (x : T) : #(T.residueField x) ≤ (AlgebraicGeometry.Scheme.size T) := by
   have h := Scheme.size_le_of_mono_quasiCompact (T.fromSpecResidueField x)
   rw [Scheme.size_Spec] at h
   exact (le_max_right _ _).trans h
 
 /-- The morphisms to `S` from the spectrum of a field of cardinality at most `size S` are at most
 `2 ^ size S` in number. -/
-theorem mk_hom_spec_le_two_pow_size {K : Type u} [Field K] (hK : #K ≤ S.size) :
-    #(Spec (CommRingCat.of K) ⟶ S) ≤ 2 ^ S.size := by
-  rw [mk_congr (Scheme.SpecToEquivOfField K S), mk_sigma]
-  refine (sum_le_sum _ (fun _ => 2 ^ S.size) fun x => ?_).trans ?_
+theorem mk_hom_spec_le_two_pow_size {K : Type u} [Field K] (hK : #K ≤ (AlgebraicGeometry.Scheme.size S)) :
+    #(AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ S) ≤ 2 ^ (AlgebraicGeometry.Scheme.size S) := by
+  rw [mk_congr (AlgebraicGeometry.Scheme.SpecToEquivOfField K S), mk_sigma]
+  refine (sum_le_sum _ (fun _ => 2 ^ (AlgebraicGeometry.Scheme.size S)) fun x => ?_).trans ?_
   · refine (mk_le_of_injective (f := fun φ : S.residueField x ⟶ CommRingCat.of K =>
         (⇑φ.hom : S.residueField x → K)) (fun φ ψ h => by ext y; exact congrFun h y)).trans ?_
     rw [mk_arrow, lift_id, lift_id]
-    calc #K ^ #(S.residueField x) ≤ S.size ^ #(S.residueField x) := power_le_power_right hK
-      _ ≤ S.size ^ S.size :=
-          power_le_power_left (aleph0_pos.trans_le S.aleph0_le_size).ne'
+    calc #K ^ #(S.residueField x) ≤ (AlgebraicGeometry.Scheme.size S) ^ #(S.residueField x) := power_le_power_right hK
+      _ ≤ (AlgebraicGeometry.Scheme.size S) ^ (AlgebraicGeometry.Scheme.size S) :=
+          power_le_power_left (aleph0_pos.trans_le (AlgebraicGeometry.Scheme.aleph0_le_size S)).ne'
             (mk_residueField_le_size S x)
-      _ = 2 ^ S.size := power_self_eq S.aleph0_le_size
+      _ = 2 ^ (AlgebraicGeometry.Scheme.size S) := power_self_eq (AlgebraicGeometry.Scheme.aleph0_le_size S)
   · rw [sum_const']
-    calc #S * 2 ^ S.size ≤ 2 ^ S.size * 2 ^ S.size :=
+    calc #S * 2 ^ (AlgebraicGeometry.Scheme.size S) ≤ 2 ^ (AlgebraicGeometry.Scheme.size S) * 2 ^ (AlgebraicGeometry.Scheme.size S) :=
           mul_le_mul_left ((mk_le_two_power_mk_affineOpens S).trans
-            (power_le_power_left two_ne_zero S.mk_affineOpens_le_size)) _
-      _ = 2 ^ S.size := mul_eq_self (S.aleph0_le_size.trans (cantor _).le)
+            (power_le_power_left two_ne_zero (AlgebraicGeometry.Scheme.mk_affineOpens_le_size S))) _
+      _ = 2 ^ (AlgebraicGeometry.Scheme.size S) := mul_eq_self ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (cantor _).le)
 
 /-- There are at most `2 ^ size S` small field data over `S`. -/
-theorem mk_smallFieldData_le : #(SmallFieldData S) ≤ 2 ^ S.size := by
-  have hI : #{I : Ideal (smallFieldRing S) // I.IsMaximal} ≤ 2 ^ S.size :=
+theorem mk_smallFieldData_le : #(SmallFieldData S) ≤ 2 ^ (AlgebraicGeometry.Scheme.size S) := by
+  have hI : #{I : Ideal (smallFieldRing S) // I.IsMaximal} ≤ 2 ^ (AlgebraicGeometry.Scheme.size S) :=
     (mk_subtype_le _).trans ((mk_le_of_injective (f := fun I : Ideal (smallFieldRing S) =>
       (I : Set (smallFieldRing S))) (fun I J h => SetLike.coe_injective h)).trans
       (mk_set.le.trans (power_le_power_left two_ne_zero (mk_smallFieldRing_le S))))
   rw [SmallFieldData, mk_sigma]
-  refine (sum_le_sum _ (fun _ => 2 ^ S.size) fun m => ?_).trans ?_
+  refine (sum_le_sum _ (fun _ => 2 ^ (AlgebraicGeometry.Scheme.size S)) fun m => ?_).trans ?_
   · let : m.val.IsMaximal := m.property
     let : Field (smallFieldRing S ⧸ m.val) := Ideal.Quotient.field m.val
     exact mk_hom_spec_le_two_pow_size S (mk_quotient_smallFieldRing_le S m.val)
   · rw [sum_const']
     exact (mul_le_mul_left hI _).trans
-      (mul_eq_self (S.aleph0_le_size.trans (cantor _).le)).le
+      (mul_eq_self ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (cantor _).le)).le
 
 include hS in
 /-- There are fewer than `B.cutoff` small field data over a scheme of the site. -/
@@ -172,13 +174,13 @@ theorem mk_smallFieldData_lt : #(SmallFieldData S) < B.cutoff :=
   (mk_smallFieldData_le S).trans_lt (B.cutoff_isStrongPrelimit hS)
 
 /-- **Every field of cardinality at most `size S` is a residue field of `smallFieldRing S`.** -/
-theorem exists_smallFieldRing_quotient_equiv {K : Type u} [Field K] (hK : #K ≤ S.size) :
+theorem exists_smallFieldRing_quotient_equiv {K : Type u} [Field K] (hK : #K ≤ (AlgebraicGeometry.Scheme.size S)) :
     ∃ m : {I : Ideal (smallFieldRing S) // I.IsMaximal},
       Nonempty (smallFieldRing S ⧸ m.val ≃+* K) := by
   classical
-  have hle : #K ≤ #S.size.out := by rwa [mk_out]
+  have hle : #K ≤ #(AlgebraicGeometry.Scheme.size S).out := by rwa [mk_out]
   obtain ⟨ι⟩ := hle
-  let φ : S.size.out → K := Function.invFun ι
+  let φ : (AlgebraicGeometry.Scheme.size S).out → K := Function.invFun ι
   have hφ : Function.Surjective φ := Function.invFun_surjective ι.injective
   let f : smallFieldRing S →+* K := FreeCommRing.lift φ
   have hf : Function.Surjective f := fun y => by
@@ -191,7 +193,7 @@ end FieldData
 
 section Selection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A type whose cardinality, lifted, is bounded by a cardinal of the lower universe is small. -/
 private theorem small_of_lift_mk_le (C : Type (u + 1)) (κ : Cardinal.{u})
@@ -202,7 +204,7 @@ private theorem small_of_lift_mk_le (C : Type (u + 1)) (κ : Cardinal.{u})
 
 /-- The chart of a family of scheme charts restricted to an affine open of one of them. -/
 private theorem isRelativelySmooth_openSubHom
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (T : BigFppfOver B S hS) (A : T.left.obj.Opens) (a : schemeFibredCategory B S hS T ⟶ 𝒳)
     (ha : IsRelativelySmooth B S hS a) :
     IsRelativelySmooth B S hS
@@ -212,15 +214,15 @@ private theorem isRelativelySmooth_openSubHom
       hasRelativeProperty_schemeFibredCategoryMap B S hS
         (Space.smoothMorphismProperty B S hS) _ ?_⟩ ha
   apply Space.isSmooth_yoneda_map
-  change Smooth A.ι
+  change AlgebraicGeometry.Smooth A.ι
   infer_instance
 
 /-- An affine open of a scheme locally of finite type over `S` has size at most that of `S`. -/
 private theorem size_openSubObj_le (T : BigFppfOver B S hS)
-    (hT : LocallyOfFiniteType (B.inclusion.map T.hom)) (A : T.left.obj.affineOpens) :
-    (A.val : Scheme.{u}).size ≤ S.size := by
-  have : IsAffine (A.val : Scheme.{u}) := A.property
-  have : LocallyOfFiniteType (A.val.ι ≫ B.inclusion.map T.hom) := inferInstance
+    (hT : AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map T.hom)) (A : T.left.obj.affineOpens) :
+    (AlgebraicGeometry.Scheme.size (A.val : AlgebraicGeometry.Scheme.{u})) ≤ (AlgebraicGeometry.Scheme.size S) := by
+  have : AlgebraicGeometry.IsAffine (A.val : AlgebraicGeometry.Scheme.{u}) := A.property
+  have : AlgebraicGeometry.LocallyOfFiniteType (A.val.ι ≫ B.inclusion.map T.hom) := inferInstance
   exact Scheme.size_le_of_locallyOfFiniteType (A.val.ι ≫ B.inclusion.map T.hom)
 
 /-- **An algebraic stack from smooth charts locally of finite type, with boundedly many points.**
@@ -235,22 +237,22 @@ No bound on the sizes of the `W i` or on their number is assumed: one affine ope
 that the affine opens realize, and the coproduct of those is in the site
 (`AlgebraicGeometry.Stack.isAlgebraicStack_of_sigmaCharts`). -/
 theorem isAlgebraicStack_of_boundedCharts
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    (hstack : 𝒳.val.p.IsStack (BigFppfOver.topology B S hS))
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.val.p (BigFppfOver.topology B S hS)))
     (hdiag : HasRepresentableDiagonal B S hS 𝒳)
     {ι : Type u} (W : ι → BigFppfOver B S hS) (a : ∀ i, schemeFibredCategory B S hS (W i) ⟶ 𝒳)
     (hsmooth : ∀ i, IsRelativelySmooth B S hS (a i))
-    (hlft : ∀ i, LocallyOfFiniteType (B.inclusion.map (W i).hom))
+    (hlft : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (W i).hom))
     (hsurj : ∀ (U : BigFppfOver B S hS), IsFieldObject B S hS U →
       ∀ (y : 𝒳.val.obj), 𝒳.val.p.obj y = U →
         ∃ (i : ι) (V : BigFppfOver B S hS), IsFieldObject B S hS V ∧
           ∃ (f : V ⟶ U) (x : (schemeFibredCategory B S hS (W i)).val.obj),
             (schemeFibredCategory B S hS (W i)).val.p.obj x = V ∧
-            ∃ α : (CatFiberedInGroupoids.homFunctor (a i)).obj x ⟶ y, 𝒳.val.p.IsHomLift f α)
+            ∃ α : (CategoryTheory.CatFiberedInGroupoids.homFunctor (a i)).obj x ⟶ y, 𝒳.val.p.IsHomLift f α)
     (hsize : ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k], U.left.obj = Spec (.of k) →
-        #k ≤ S.size →
-        Cardinal.lift.{u, u + 1} #(Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U))) ≤
+      ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k], U.left.obj = AlgebraicGeometry.Spec (.of k) →
+        #k ≤ (AlgebraicGeometry.Scheme.size S) →
+        Cardinal.lift.{u, u + 1} #(_root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber U))) ≤
           Cardinal.lift.{u + 1, u} κ) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   classical
@@ -265,10 +267,10 @@ theorem isAlgebraicStack_of_boundedCharts
   let U : SmallFieldData S → BigFppfOver B S hS := SmallFieldData.obj B S hS
   -- the classes of the field-valued points of those charts
   let Q := Σ r : Rr, Σ d : SmallFieldData S, (U d ⟶ V r)
-  let C := Σ d : SmallFieldData S, Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (U d)))
+  let C := Σ d : SmallFieldData S, _root_.Quotient (isIsomorphicSetoid (𝒳.val.p.Fiber (U d)))
   let cls : Q → C := fun q => ⟨q.2.1, Quotient.mk _
-    ⟨(CatFiberedInGroupoids.homFunctor (b q.1)).obj (Over.mk q.2.2),
-      Functor.congr_obj (CatFiberedInGroupoids.homFunctor_comp_p (b q.1)) (Over.mk q.2.2)⟩⟩
+    ⟨(CategoryTheory.CatFiberedInGroupoids.homFunctor (b q.1)).obj (Over.mk q.2.2),
+      Functor.congr_obj (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p (b q.1)) (Over.mk q.2.2)⟩⟩
   let J := Set.range cls
   have hC : #C ≤ Cardinal.lift.{u + 1} (#(SmallFieldData S) * κ) := by
     rw [mk_sigma]
@@ -290,7 +292,7 @@ theorem isAlgebraicStack_of_boundedCharts
   have hσ : ∀ c, cls (σ c) = c.val := fun c => c.property.choose_spec
   let W' : J' → BigFppfOver B S hS := fun j => V (σ (e j)).1
   let a' : ∀ j, schemeFibredCategory B S hS (W' j) ⟶ 𝒳 := fun j => b (σ (e j)).1
-  have hsizeV : ∀ r : Rr, ((BigFppfOver.toScheme B S hS).obj (V r)).size ≤ S.size :=
+  have hsizeV : ∀ r : Rr, (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj (V r))) ≤ (AlgebraicGeometry.Scheme.size S) :=
     fun r => size_openSubObj_le B S hS (W r.1) (hlft r.1) r.2
   refine isAlgebraicStack_of_sigmaCharts B S hS hstack hdiag W' a'
     (fun j => isRelativelySmooth_openSubHom B S hS (W (σ (e j)).1.1) (σ (e j)).1.2.val
@@ -307,42 +309,42 @@ theorem isAlgebraicStack_of_boundedCharts
     obtain ⟨_, ⟨A, hA, rfl⟩, hwA, -⟩ :=
       (W i).left.obj.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ w) isOpen_univ
     let r : Rr := ⟨i, ⟨A, hA⟩⟩
-    have : IsOpenImmersion (T.map (incl r)) := by
-      change IsOpenImmersion (Scheme.Opens.ι (X := (W i).left.obj) A); infer_instance
+    have : _root_.AlgebraicGeometry.IsOpenImmersion (T.map (incl r)) := by
+      change _root_.AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Scheme.Opens.ι (X := (W i).left.obj) A); infer_instance
     have hrange : Set.range (T.map x.hom) ⊆ Set.range (T.map (incl r)) := by
       rintro _ ⟨z, rfl⟩
       have hz : z = eL.inv (IsLocalRing.closedPoint L) := by
         have h1 : eL.inv (eL.hom z) = z := by
-          rw [← Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
+          rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]; rfl
         rw [← h1, Subsingleton.elim (eL.hom z) (IsLocalRing.closedPoint L)]
-      change T.map x.hom z ∈ Set.range (Scheme.Opens.ι (X := (W i).left.obj) A)
-      rw [Scheme.Opens.range_ι, hz]
+      change T.map x.hom z ∈ Set.range (AlgebraicGeometry.Scheme.Opens.ι (X := (W i).left.obj) A)
+      rw [AlgebraicGeometry.Scheme.Opens.range_ι, hz]
       exact hwA
     let xr : T.obj x.left ⟶ T.obj (V r) :=
-      IsOpenImmersion.lift (T.map (incl r)) (T.map x.hom) hrange
-    have hxr : xr ≫ T.map (incl r) = T.map x.hom := IsOpenImmersion.lift_fac _ _ hrange
+      AlgebraicGeometry.IsOpenImmersion.lift (T.map (incl r)) (T.map x.hom) hrange
+    have hxr : xr ≫ T.map (incl r) = T.map x.hom := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ hrange
     -- its residue field point and a small field datum realizing it
-    let ψ : Spec (CommRingCat.of L) ⟶ T.obj (V r) := eL.inv ≫ xr
-    let pt := Scheme.SpecToEquivOfField L (T.obj (V r)) ψ
-    have hψ : Spec.map pt.2 ≫ (T.obj (V r)).fromSpecResidueField pt.1 = ψ := by
-      have h := (Scheme.SpecToEquivOfField L (T.obj (V r))).symm_apply_apply ψ
-      rwa [Scheme.SpecToEquivOfField_symm_apply] at h
-    have hK : #((T.obj (V r)).residueField pt.1) ≤ S.size :=
+    let ψ : AlgebraicGeometry.Spec (CommRingCat.of L) ⟶ T.obj (V r) := eL.inv ≫ xr
+    let pt := AlgebraicGeometry.Scheme.SpecToEquivOfField L (T.obj (V r)) ψ
+    have hψ : AlgebraicGeometry.Spec.map pt.2 ≫ (T.obj (V r)).fromSpecResidueField pt.1 = ψ := by
+      have h := (AlgebraicGeometry.Scheme.SpecToEquivOfField L (T.obj (V r))).symm_apply_apply ψ
+      rwa [AlgebraicGeometry.Scheme.SpecToEquivOfField_symm_apply] at h
+    have hK : #((T.obj (V r)).residueField pt.1) ≤ (AlgebraicGeometry.Scheme.size S) :=
       (mk_residueField_le_size _ pt.1).trans (hsizeV r)
     obtain ⟨m, ⟨e'⟩⟩ := exists_smallFieldRing_quotient_equiv S hK
-    let ts : Spec (CommRingCat.of (smallFieldRing S ⧸ m.val)) ⟶ T.obj (V r) :=
-      Spec.map (CommRingCat.ofHom e'.symm.toRingHom) ≫
+    let ts : AlgebraicGeometry.Spec (CommRingCat.of (smallFieldRing S ⧸ m.val)) ⟶ T.obj (V r) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom e'.symm.toRingHom) ≫
         (T.obj (V r)).fromSpecResidueField pt.1
     let d : SmallFieldData S := ⟨m, ts ≫ B.inclusion.map (V r).hom⟩
     let t : U d ⟶ V r := Over.homMk (ObjectProperty.homMk ts) (by
       apply ObjectProperty.hom_ext
       rfl)
-    let gs : T.obj x.left ⟶ Spec (CommRingCat.of (smallFieldRing S ⧸ m.val)) :=
-      eL.hom ≫ Spec.map (CommRingCat.ofHom e'.toRingHom ≫ pt.2)
+    let gs : T.obj x.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of (smallFieldRing S ⧸ m.val)) :=
+      eL.hom ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom e'.toRingHom ≫ pt.2)
     have hgt : gs ≫ ts = xr := by
-      have h1 : Spec.map (CommRingCat.ofHom e'.toRingHom ≫ pt.2) ≫
-          Spec.map (CommRingCat.ofHom e'.symm.toRingHom) = Spec.map pt.2 := by
-        rw [← Spec.map_comp]
+      have h1 : AlgebraicGeometry.Spec.map (CommRingCat.ofHom e'.toRingHom ≫ pt.2) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom e'.symm.toRingHom) = AlgebraicGeometry.Spec.map pt.2 := by
+        rw [← AlgebraicGeometry.Spec.map_comp]
         congr 1
         ext z
         simp
@@ -368,7 +370,7 @@ theorem isAlgebraicStack_of_boundedCharts
     have key : ∀ q' : Q, cls q' = cls q → ∃ V₁ : BigFppfOver B S hS, IsFieldObject B S hS V₁ ∧
         ∃ (f₁ : V₁ ⟶ U0) (x₁ : (schemeFibredCategory B S hS (V q'.1)).val.obj),
           (schemeFibredCategory B S hS (V q'.1)).val.p.obj x₁ = V₁ ∧
-          ∃ α₁ : (CatFiberedInGroupoids.homFunctor (b q'.1)).obj x₁ ⟶ y,
+          ∃ α₁ : (CategoryTheory.CatFiberedInGroupoids.homFunctor (b q'.1)).obj x₁ ⟶ y,
             𝒳.val.p.IsHomLift f₁ α₁ := by
       rintro ⟨r', d', t'⟩ hspec
       dsimp only [cls] at hspec
@@ -377,7 +379,7 @@ theorem isAlgebraicStack_of_boundedCharts
       obtain ⟨φ⟩ := Quotient.exact (eq_of_heq hh)
       -- the lift through the kept chart
       refine ⟨x.left, hV0, f, Over.mk (g ≫ t'), rfl, ?_⟩
-      let β' := (CatFiberedInGroupoids.homFunctor (b r')).map
+      let β' := (CategoryTheory.CatFiberedInGroupoids.homFunctor (b r')).map
         (Over.homMk g rfl : Over.mk (g ≫ t') ⟶ Over.mk t')
       have hβ' : 𝒳.val.p.IsHomLift g β' := by
         have : (schemeFibredCategory B S hS (V r')).val.p.IsHomLift g
@@ -387,7 +389,7 @@ theorem isAlgebraicStack_of_boundedCharts
       have hφ : 𝒳.val.p.IsHomLift (𝟙 (U d)) φ.hom.val := φ.hom.property
       let γ := β' ≫ φ.hom.val
       have hγ : 𝒳.val.p.IsHomLift g γ := inferInstance
-      let β := (CatFiberedInGroupoids.homFunctor (b r)).map
+      let β := (CategoryTheory.CatFiberedInGroupoids.homFunctor (b r)).map
         (Over.homMk g rfl : Over.mk (g ≫ t) ⟶ Over.mk t)
       have hβ : 𝒳.val.p.IsHomLift g β := by
         have : (schemeFibredCategory B S hS (V r)).val.p.IsHomLift g
@@ -404,22 +406,22 @@ theorem isAlgebraicStack_of_boundedCharts
         change 𝟙 _ ≫ T.map x.hom = (gs ≫ ts) ≫ T.map (incl r)
         rw [Category.id_comp, hgt, hxr]
       let μ : (Over.mk ((g ≫ t) ≫ incl r) : Over (W i)) ⟶ x := Over.homMk (𝟙 x.left) hμw
-      let δ := (CatFiberedInGroupoids.homFunctor (a i)).map μ
+      let δ := (CategoryTheory.CatFiberedInGroupoids.homFunctor (a i)).map μ
       have hδ : 𝒳.val.p.IsHomLift (𝟙 x.left) δ := by
         have : (schemeFibredCategory B S hS (W i)).val.p.IsHomLift (𝟙 x.left) μ :=
           IsHomLift.map (Over.forget (W i)) μ
         exact BasedFunctor.preserves_isHomLift (a i).hom (𝟙 x.left) μ
       have hδα : 𝒳.val.p.IsHomLift f (δ ≫ α) := IsHomLift.comp_lift_id_left 𝒳.val.p f α δ
-      let χ' : (CatFiberedInGroupoids.homFunctor (b r')).obj (Over.mk (g ≫ t')) ⟶
-          (CatFiberedInGroupoids.homFunctor (a i)).obj (Over.mk ((g ≫ t) ≫ incl r)) := χ
+      let χ' : (CategoryTheory.CatFiberedInGroupoids.homFunctor (b r')).obj (Over.mk (g ≫ t')) ⟶
+          (CategoryTheory.CatFiberedInGroupoids.homFunctor (a i)).obj (Over.mk ((g ≫ t) ≫ incl r)) := χ
       have hχ' : 𝒳.val.p.IsHomLift (𝟙 x.left) χ' := hχ
       exact ⟨χ' ≫ δ ≫ α, IsHomLift.comp_lift_id_left 𝒳.val.p f (δ ≫ α) χ'⟩
     exact ⟨j, key _ hspec⟩
   · -- the coproduct of the kept charts is in the site
-    let κ' := max (#(SmallFieldData S) * κ) S.size
+    let κ' := max (#(SmallFieldData S) * κ) (AlgebraicGeometry.Scheme.size S)
     have hκ' : κ' < B.cutoff := max_lt hcut hS
     refine lt_of_le_of_lt (schemeSize_coproduct_le _ κ'
-      (S.aleph0_le_size.trans (le_max_right _ _)) ?_ fun j => (hsizeV _).trans (le_max_right _ _))
+      ((AlgebraicGeometry.Scheme.aleph0_le_size S).trans (le_max_right _ _)) ?_ fun j => (hsizeV _).trans (le_max_right _ _))
       hκ'
     have h1 : Cardinal.lift.{u + 1} #J' = #J := by
       have h := Cardinal.lift_mk_eq'.mpr ⟨e⟩
@@ -433,7 +435,7 @@ end Selection
 
 section LargeHoms
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 universe v
 
@@ -449,9 +451,9 @@ equivalent to it over the site; every hypothesis transports to the small model, 
 transports back by Stacks 03YQ in independent universes. -/
 theorem isAlgebraicStack_of_boundedCharts_largeHoms
     {𝒳 : BasedCategory.{v, u + 1} (BigFppfOver B S hS)}
-    (hfib : 𝒳.p.IsFiberedInGroupoids)
-    (hstack : 𝒳.p.IsStack (BigFppfOver.topology B S hS))
-    (hdiag : HasRepresentableDiagonal B S hS (CatFiberedInGroupoids.mk 𝒳 hfib))
+    (hfib : (CategoryTheory.Functor.IsFiberedInGroupoids 𝒳.p))
+    (hstack : (CategoryTheory.Functor.IsStack 𝒳.p (BigFppfOver.topology B S hS)))
+    (hdiag : HasRepresentableDiagonal B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib))
     {ι : Type u} (W : ι → BigFppfOver B S hS)
     (a : ∀ i, (schemeFibredCategory B S hS (W i)).val ⥤ᵇ 𝒳)
     (hsmooth : ∀ i (V : BigFppfOver B S hS) (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.obj)
@@ -459,12 +461,12 @@ theorem isAlgebraicStack_of_boundedCharts_largeHoms
       (F : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
       (hF : IsAlgebraicSpace B V.left.obj V.left.property F),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map V.hom)
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom)
           (schemeFibredCategory B S hS (W i)).val.p 𝒳.p y (a i).toFunctor)
-        (presheafOfCategories (F ⋙ typeToCat)).p) →
+        (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
       Space.IsSmooth B S hS (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩)).hom)
-    (hlft : ∀ i, LocallyOfFiniteType (B.inclusion.map (W i).hom))
+    (hlft : ∀ i, AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map (W i).hom))
     (hsurj : ∀ (U : BigFppfOver B S hS), IsFieldObject B S hS U →
       ∀ (y : 𝒳.obj), 𝒳.p.obj y = U →
         ∃ (i : ι) (V : BigFppfOver B S hS), IsFieldObject B S hS V ∧
@@ -472,29 +474,29 @@ theorem isAlgebraicStack_of_boundedCharts_largeHoms
             (schemeFibredCategory B S hS (W i)).val.p.obj x = V ∧
             ∃ α : (a i).obj x ⟶ y, 𝒳.p.IsHomLift f α)
     (hsize : ∃ κ : Cardinal.{u}, κ < B.cutoff ∧
-      ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k], U.left.obj = Spec (.of k) →
-        #k ≤ S.size →
-        Cardinal.lift.{u, u + 1} #(Quotient (isIsomorphicSetoid (𝒳.p.Fiber U))) ≤
+      ∀ (U : BigFppfOver B S hS) (k : Type u) [Field k], U.left.obj = AlgebraicGeometry.Spec (.of k) →
+        #k ≤ (AlgebraicGeometry.Scheme.size S) →
+        Cardinal.lift.{u, u + 1} #(_root_.Quotient (isIsomorphicSetoid (𝒳.p.Fiber U))) ≤
           Cardinal.lift.{u + 1, u} κ) :
     IsAlgebraicStack.{u, w} B S hS 𝒳 := by
   classical
   have : LocallySmall.{u} 𝒳.obj := locallySmall_of_isAlgebraicSpaceIsomPresheaf B S hS
-    (CatFiberedInGroupoids.mk 𝒳 hfib)
+    (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
     ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS _).mp hdiag)
-  let e := BasedCategory.shrinkHomsEquivalenceOver 𝒳
-  let E : BasedCategory.Equivalence 𝒳 𝒳.shrinkHoms := e.toBasedEquivalence
-  have hfibs : (𝒳.shrinkHoms).p.IsFiberedInGroupoids :=
+  let e := CategoryTheory.BasedCategory.shrinkHomsEquivalenceOver 𝒳
+  let E : CategoryTheory.BasedCategory.Equivalence 𝒳 (CategoryTheory.BasedCategory.shrinkHoms 𝒳) := (CategoryTheory.StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence e)
+  have hfibs : (CategoryTheory.Functor.IsFiberedInGroupoids ((CategoryTheory.BasedCategory.shrinkHoms 𝒳)).p) :=
     StacksRepresentableCFG.isFiberedInGroupoids_of_equivalenceOver e.symm hfib
-  let 𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
-    CatFiberedInGroupoids.mk 𝒳.shrinkHoms hfibs
-  have hstack' : 𝒴.val.p.IsStack (BigFppfOver.topology B S hS) :=
-    (BasedCategory.isStack_iff_of_equivalence E (BigFppfOver.topology B S hS)).mp hstack
-  have h₃ : IsRepresentableFromSchemes B S hS (CatFiberedInGroupoids.mk 𝒳 hfib) :=
+  let 𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS) :=
+    CategoryTheory.CatFiberedInGroupoids.mk (CategoryTheory.BasedCategory.shrinkHoms 𝒳) hfibs
+  have hstack' : (CategoryTheory.Functor.IsStack 𝒴.val.p (BigFppfOver.topology B S hS)) :=
+    (CategoryTheory.BasedCategory.isStack_iff_of_equivalence E (BigFppfOver.topology B S hS)).mp hstack
+  have h₃ : IsRepresentableFromSchemes B S hS (CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) :=
     (isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS _).mp
       ((hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS _).mp hdiag)
   have h₃' : IsRepresentableFromSchemes B S hS 𝒴 :=
     isRepresentableFromSchemes_of_equivalenceOver B S hS
-      (𝒳 := CatFiberedInGroupoids.mk 𝒳 hfib) (𝒴 := 𝒴) E h₃
+      (𝒳 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib) (𝒴 := 𝒴) E h₃
   have hdiag' : HasRepresentableDiagonal B S hS 𝒴 :=
     (hasRepresentableDiagonal_iff_isAlgebraicSpaceIsomPresheaf B S hS 𝒴).mpr
       ((isAlgebraicSpaceIsomPresheaf_iff_isRepresentableFromSchemes B S hS 𝒴).mpr h₃')
@@ -510,7 +512,7 @@ theorem isAlgebraicStack_of_boundedCharts_largeHoms
       infer_instance
     exact ⟨h₃' _ _, relativeProperty_of_equivalences B S hS (Space.smoothMorphismProperty B S hS)
       (𝒳' := schemeFibredCategory B S hS (W i)) (𝒴' := 𝒴)
-      (𝒳 := schemeFibredCategory B S hS (W i)) (𝒴 := CatFiberedInGroupoids.mk 𝒳 hfib)
+      (𝒳 := schemeFibredCategory B S hS (W i)) (𝒴 := CategoryTheory.CatFiberedInGroupoids.mk 𝒳 hfib)
       (BasedFunctor.comp (a i) E.functor) (a i) (BasedFunctor.id _) E.inverse
       (whiskerUnitIsoOver B S hS E (a i)) (hsmooth i)⟩
   refine isAlgebraicStack_of_equivalenceOver B S hS e.symm
@@ -525,10 +527,10 @@ theorem isAlgebraicStack_of_boundedCharts_largeHoms
   · obtain ⟨κ, hκ, hbound⟩ := hsize
     refine ⟨κ, hκ, fun U k _ hU hk => (le_trans ?_ (hbound U k hU hk))⟩
     -- the isomorphism classes over `U` of the small model inject into those of `𝒳`
-    let G := Functor.fiberFunctorOfCompEq E.inverse.w U
-    let H := Functor.fiberFunctorOfCompEq E.functor.w U
-    let m : Quotient (isIsomorphicSetoid (𝒴.val.p.Fiber U)) →
-        Quotient (isIsomorphicSetoid (𝒳.p.Fiber U)) :=
+    let G := CategoryTheory.Functor.fiberFunctorOfCompEq E.inverse.w U
+    let H := CategoryTheory.Functor.fiberFunctorOfCompEq E.functor.w U
+    let m : _root_.Quotient (isIsomorphicSetoid (𝒴.val.p.Fiber U)) →
+        _root_.Quotient (isIsomorphicSetoid (𝒳.p.Fiber U)) :=
       Quotient.lift (fun z => Quotient.mk _ (G.obj z)) (fun z₁ z₂ ⟨φ⟩ =>
         Quotient.sound ⟨G.mapIso φ⟩)
     have hm : Function.Injective m := by
@@ -556,3 +558,4 @@ end LargeHoms
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

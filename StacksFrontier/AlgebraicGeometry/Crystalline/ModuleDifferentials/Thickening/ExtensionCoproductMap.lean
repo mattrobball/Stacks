@@ -11,9 +11,10 @@ Compatibility of the diagonal with the two coprojections, the divided power deri
 the resulting coordinate map on the diagonal kernel, which kills the diagonal relations.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open CategoryTheory.Limits
 open DividedPowerRing
 
@@ -572,3 +573,4 @@ theorem diagonalKernelCoordinateMap_killsRelations
 end Crystalline
 
 end
+end Stacks

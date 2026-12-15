@@ -23,9 +23,10 @@ infinitesimal automorphisms and `Deformation.Artin.InfComparisonData`, and prove
 * [Stacks Project, Tag 07Y9](https://stacks.math.columbia.edu/tag/07Y9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local implicit_reducible] Deformation.Artin.squareZeroRing
   CategoryTheory.Functor.Fiber
@@ -39,16 +40,16 @@ namespace Deformation.Artin
 section Deformations
 
 variable (A : Type u) [CommRing A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (.of A) ⟶ S) (hA : B.Contains (Spec (.of A)))
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
 
 /-! ### The module structure on `Inf_x` is composition of automorphisms -/
 
 section InfinitesimalAddition
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 include hp in
 /-- Restriction along a module map preserves composition of automorphisms. -/
@@ -135,7 +136,7 @@ end InfinitesimalAddition
 
 section InfinitesimalComparison
 
-variable (hp : p.IsFiberedInGroupoids)
+variable (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
 
 /-- An infinitesimal automorphism `α` of a lift `x'` of `x` over a square-zero deformation
 `A' → A` is the *difference transport* of an infinitesimal automorphism `αI` of the trivial
@@ -151,7 +152,7 @@ public def IsGeometricInfDifference
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hI : letI : Module A (RingHom.ker q) := Stacks.Smooth.kerModule hq hsq
       IsSiteModule A B (ModuleCat.of A (RingHom.ker q)))
     (x' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g)))
@@ -172,9 +173,9 @@ public def IsGeometricInfDifference
     (hQ : B.Contains (Spec (.of Q)))
     (toSP : B.obj hP ⟶ B.obj hS)
     (toSQ : B.obj hQ ⟶ B.obj hS)
-    (r₁ r₂ : (Over.mk toS' : BigFppfOver B S hS) ⟶ Over.mk toSP)
+    (r₁ r₂ : (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS) ⟶ Over.mk toSP)
     (s : squareZeroOver A B S hS toS M ⟶ Over.mk toSQ)
-    (e : (Over.mk toSQ : BigFppfOver B S hS) ≅ Over.mk toSP)
+    (e : (Over.mk toSQ : AlgebraicGeometry.BigFppfOver B S hS) ≅ Over.mk toSP)
     (er : (q.pullback q) ≃+* Q),
       B.inclusion.map r₁.left = Spec.map (CommRingCat.ofHom (q.pullbackFst q)) ∧
       B.inclusion.map r₂.left = Spec.map (CommRingCat.ofHom (q.pullbackSnd q)) ∧
@@ -194,7 +195,7 @@ public def IsGeometricInfDifference
         x'.val.hom ≫ φ₁ = x'.val.hom ≫ φ₂ ∧
         (trivialDeformation A B S hS toS hA p x hx hp M).val.hom ≫ ψ ≫ ε =
           x'.val.hom ≫ φ₁ ∧
-        p.IsHomLift (𝟙 (Over.mk toSP : BigFppfOver B S hS)) θ ∧
+        p.IsHomLift (𝟙 (Over.mk toSP : AlgebraicGeometry.BigFppfOver B S hS)) θ ∧
         φ₂ ≫ θ = φ₂ ∧
         α.val.right ≫ φ₁ = φ₁ ≫ θ ∧
         αI.val.right ≫ ψ ≫ ε = ψ ≫ ε ≫ θ
@@ -231,18 +232,18 @@ square presenting `P` as the fibre product of `D` and `E` over `A` is an equival
 private theorem fiberSquareComparison_isEquivalence (hRS : SatisfiesRSStar B S hS p hp)
     (D E P : AffineDeformation A B S hS toS hA)
     (i : AffineDeformation.Hom P D) (j : AffineDeformation.Hom P E)
-    (hpb : IsPullback ((BigFppfOver.toScheme B S hS).map i.right).appTop
-      ((BigFppfOver.toScheme B S hS).map j.right).appTop
+    (hpb : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom E.aug)).appTop)
     (hsurj : Function.Surjective E.aug) (hsq : RingHom.ker E.aug ^ 2 = ⊥) :
     letI : p.IsFibered := hp.isFibered
-    (fiberSquareComparison p (Functor.chosenPullbacks p) D.arrow E.arrow i.right j.right
+    (fiberSquareComparison p (CategoryTheory.Functor.chosenPullbacks p) D.arrow E.arrow i.right j.right
       ((Under.w i).trans (Under.w j).symm)).IsEquivalence := by
   let : p.IsFibered := hp.isFibered
-  have hf : (BigFppfOver.toScheme B S hS).map D.arrow =
+  have hf : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map D.arrow =
       Spec.map (CommRingCat.ofHom D.aug) := D.arrow_eq
-  have hg : (BigFppfOver.toScheme B S hS).map E.arrow =
+  have hg : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map E.arrow =
       Spec.map (CommRingCat.ofHom E.aug) := E.arrow_eq
   exact hRS ⟨algebraOver A B S hS toS hA, show IsAffine (Spec (.of A)) from inferInstance⟩
     ⟨D.siteOver, show IsAffine (Spec D.ring) from inferInstance⟩
@@ -252,19 +253,19 @@ private theorem fiberSquareComparison_isEquivalence (hRS : SatisfiesRSStar B S h
     (ObjectProperty.homMk i.right) (ObjectProperty.homMk j.right)
     (ObjectProperty.hom_ext _ ((Under.w i).trans (Under.w j).symm))
     (by
-      change IsPullback ((BigFppfOver.toScheme B S hS).map i.right).appTop
-        ((BigFppfOver.toScheme B S hS).map j.right).appTop
-        ((BigFppfOver.toScheme B S hS).map D.arrow).appTop
-        ((BigFppfOver.toScheme B S hS).map E.arrow).appTop
+      change IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i.right).appTop
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j.right).appTop
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map D.arrow).appTop
+        ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map E.arrow).appTop
       rw [hf, hg]
       exact hpb)
     (by
       change Function.Surjective
-        (((BigFppfOver.toScheme B S hS).map E.arrow).appTop.hom)
+        (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map E.arrow).appTop.hom)
       rw [hg]
       exact specMap_appTop_surjective _ hsurj)
     (by
-      change RingHom.ker (((BigFppfOver.toScheme B S hS).map E.arrow).appTop.hom) ^ 2 = ⊥
+      change RingHom.ker (((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map E.arrow).appTop.hom) ^ 2 = ⊥
       rw [hg]
       exact specMap_appTop_ker_sq _ hsq)
 
@@ -275,8 +276,8 @@ over the fibre product `P` onto pairs of infinitesimal automorphisms. -/
 private theorem end_pair_bijective (hRS : SatisfiesRSStar B S hS p hp)
     (D E P : AffineDeformation A B S hS toS hA)
     (i : AffineDeformation.Hom P D) (j : AffineDeformation.Hom P E)
-    (hpb : IsPullback ((BigFppfOver.toScheme B S hS).map i.right).appTop
-      ((BigFppfOver.toScheme B S hS).map j.right).appTop
+    (hpb : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom E.aug)).appTop)
     (hsurj : Function.Surjective E.aug) (hsq : RingHom.ker E.aug ^ 2 = ⊥)
@@ -291,8 +292,8 @@ private theorem end_pair_bijective (hRS : SatisfiesRSStar B S hS p hp)
         fiberEndRestrict (Under.post p) (underPost_isFiberedInGroupoids p hp x) φ₂ hφ₂ θ)) := by
   let : p.IsFibered := hp.isFibered
   obtain ⟨t, ht⟩ :=
-    isoFiberToUnder_surjective p hp (Functor.chosenPullbacks p) P.arrow ⟨x, hx⟩ a
-  have hbij := fiberEndRestrict_underRestrictArrow_bijective p hp (Functor.chosenPullbacks p)
+    isoFiberToUnder_surjective p hp (CategoryTheory.Functor.chosenPullbacks p) P.arrow ⟨x, hx⟩ a
+  have hbij := fiberEndRestrict_underRestrictArrow_bijective p hp (CategoryTheory.Functor.chosenPullbacks p)
     D.arrow ⟨x, hx⟩ E.arrow i.right j.right ((Under.w i).trans (Under.w j).symm)
     P.arrow (Under.w i)
     (fiberSquareComparison_isEquivalence A B S hS toS hA p hp hRS D E P i j hpb hsurj hsq)
@@ -377,12 +378,12 @@ private theorem exists_differenceMulEquiv (hRS : SatisfiesRSStar B S hS p hp)
     {R : AffineDeformation A B S hS toS hA} (D E PP QQ : BasedRing A B S hS toS hA R)
     (i₁ i₂ : BasedRing.RingMap PP D) (j₁ : BasedRing.RingMap QQ D)
     (j₂ : BasedRing.RingMap QQ E)
-    (hpbP : IsPullback ((BigFppfOver.toScheme B S hS).map i₁.toHom.right).appTop
-      ((BigFppfOver.toScheme B S hS).map i₂.toHom.right).appTop
+    (hpbP : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i₁.toHom.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map i₂.toHom.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop)
-    (hpbQ : IsPullback ((BigFppfOver.toScheme B S hS).map j₁.toHom.right).appTop
-      ((BigFppfOver.toScheme B S hS).map j₂.toHom.right).appTop
+    (hpbQ : IsPullback ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₁.toHom.right).appTop
+      ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map j₂.toHom.right).appTop
       (Spec.map (CommRingCat.ofHom D.aug)).appTop
       (Spec.map (CommRingCat.ofHom E.aug)).appTop)
     (dg : BasedRing.RingMap D PP)
@@ -691,7 +692,7 @@ public structure InfComparisonData
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (x' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))) where
   /-- The kernel of the deformation situation is a module of the chosen site, so the
   infinitesimal automorphisms of the trivial deformation at it are defined. -/
@@ -723,7 +724,7 @@ private theorem nonempty_infComparisonData (hRS : SatisfiesRSStar B S hS p hp)
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     (x' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))) :
     Nonempty (InfComparisonData A B S hS toS hA p x hx hp Inf A' hA' toS' q hq hsq g x') := by
@@ -763,7 +764,7 @@ public noncomputable def exists_infComparison (hRS : SatisfiesRSStar B S hS p hp
     (A' : Type u) [CommRing A'] (hA' : B.Contains (Spec (.of A')))
     (toS' : B.obj hA' ⟶ B.obj hS) (q : A' →+* A) (hq : Function.Surjective q)
     (hsq : RingHom.ker q ^ 2 = ⊥)
-    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : BigFppfOver B S hS))
+    (g : algebraOver A B S hS toS hA ⟶ (Over.mk toS' : AlgebraicGeometry.BigFppfOver B S hS))
     (hg : B.inclusion.map g.left = Spec.map (CommRingCat.ofHom q))
     (x' : (Under.post p).Fiber (Under.mk (eqToHom hx ≫ g))) :
     InfComparisonData A B S hS toS hA p x hx hp Inf A' hA' toS' q hq hsq g x' :=
@@ -778,3 +779,4 @@ end Deformations
 end Deformation.Artin
 
 end
+end Stacks

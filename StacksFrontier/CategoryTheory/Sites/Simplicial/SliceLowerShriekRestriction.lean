@@ -43,9 +43,10 @@ underlying presheaf. Uniqueness of left adjoints then transports the sheaf pullb
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
@@ -120,3 +121,4 @@ end
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

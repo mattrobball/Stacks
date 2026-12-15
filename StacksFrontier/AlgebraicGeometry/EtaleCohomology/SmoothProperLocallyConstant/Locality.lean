@@ -71,7 +71,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_of_isOpenCover {S : Scheme.{u}}
       S.smallEtaleTopology Λ G := by
   refine Stacks.ConstantSheaf.isFiniteTypeLocallyConstantModuleSheaf_of_local _ Λ G fun W ↦ ?_
   let V : I → W.left.Opens := fun k ↦ W.hom ⁻¹ᵁ U k
-  let Wk : ULift.{u + 1} I → S.Etale := fun k ↦ Etale.mk ((V k.down).ι ≫ W.hom)
+  let Wk : ULift.{u + 1} I → S.Etale := fun k ↦ AlgebraicGeometry.Scheme.Etale.mk ((V k.down).ι ≫ W.hom)
   let fk : ∀ k, Wk k ⟶ W := fun k ↦ MorphismProperty.Over.homMk (V k.down).ι rfl trivial
   refine ⟨ULift.{u + 1} I, Wk, fk, ?_, fun k ↦ ?_⟩
   · rw [ofArrows_mem_smallEtaleTopology_iff]
@@ -95,7 +95,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_of_isOpenCover {S : Scheme.{u}}
 /-- **The stalk of an inverse image is the stalk at the image point** (Tag 03Q1), on the underlying
 abelian sheaves of sheaves of `Λ`-modules. -/
 def smallEtaleStalkAbEtaleModuleInverseImageIso (Λ : Type (u + 1)) [CommRing Λ]
-    {X' X : Scheme.{u}} (g : X' ⟶ X) (x : GeometricPoint X') (M : EtaleModules.{u, u + 1} Λ X) :
+    {X' X : Scheme.{u}} (g : X' ⟶ X) (x : AlgebraicGeometry.GeometricPoint X') (M : EtaleModules.{u, u + 1} Λ X) :
     (smallEtaleStalkAb x.hom).obj
         ((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, u + 1} Λ X').obj
           ((etaleModuleInverseImage.{u, u + 1} Λ g).obj M)) ≅
@@ -113,11 +113,11 @@ def smallEtaleStalkAbEtaleModuleInverseImageIso (Λ : Type (u + 1)) [CommRing Λ
 characteristics passes to inverse images. -/
 theorem nsmul_stalk_etaleModuleInverseImage (Λ : Type (u + 1)) [CommRing Λ]
     {X' X : Scheme.{u}} (g : X' ⟶ X) (M : EtaleModules.{u, u + 1} Λ X)
-    (hn : ∀ x : GeometricPoint X, ∃ n : ℕ, 0 < n ∧
+    (hn : ∀ x : AlgebraicGeometry.GeometricPoint X, ∃ n : ℕ, 0 < n ∧
       (ringChar x.residueField = 0 ∨ Nat.Coprime n (ringChar x.residueField)) ∧
       ∀ a : (smallEtaleStalkAb x.hom).obj
         ((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, u + 1} Λ X).obj M), n • a = 0)
-    (x : GeometricPoint X') : ∃ n : ℕ, 0 < n ∧
+    (x : AlgebraicGeometry.GeometricPoint X') : ∃ n : ℕ, 0 < n ∧
       (ringChar x.residueField = 0 ∨ Nat.Coprime n (ringChar x.residueField)) ∧
       ∀ a : (smallEtaleStalkAb x.hom).obj
         ((_root_.Stacks.EtaleCohomology.etaleModuleForgetAb.{u, u + 1} Λ X').obj

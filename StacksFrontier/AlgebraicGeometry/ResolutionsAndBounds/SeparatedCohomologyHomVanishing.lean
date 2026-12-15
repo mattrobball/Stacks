@@ -97,7 +97,7 @@ private lemma subsingleton_hom_of_distTriang' {T : Triangle (DerivedCategory C)}
 /-- Morphisms from a complex concentrated in degree `i` to one concentrated in degree `c` are the
 extensions of degree `i - c`. -/
 private lemma subsingleton_hom_single_single (F G : C) (i c : ℤ)
-    (h : Subsingleton (Abelian.zExt F G (i - c))) :
+    (h : Subsingleton (CategoryTheory.Abelian.zExt F G (i - c))) :
     Subsingleton ((singleFunctor C i).obj F ⟶ (singleFunctor C c).obj G) := by
   have e₁ : ((singleFunctor C i).obj F)⟦i⟧ ≅ (singleFunctor C 0).obj F :=
     ((singleFunctors C).shiftIso i 0 i (by omega)).app F
@@ -113,7 +113,7 @@ variable (P : C → Prop) (d : ℕ)
 
 /-- The vanishing of `Ext^n` above `d` between objects satisfying `P`. -/
 private def ExtVanishesAbove : Prop :=
-  ∀ F G : C, P F → P G → ∀ n : ℤ, (d : ℤ) < n → Subsingleton (Abelian.zExt F G n)
+  ∀ F G : C, P F → P G → ∀ n : ℤ, (d : ℤ) < n → Subsingleton (CategoryTheory.Abelian.zExt F G n)
 
 /-- Morphisms from a complex concentrated in a single degree `i` into an upper truncation of `L`
 vanish, by induction on the amplitude of that truncation. -/
@@ -132,7 +132,7 @@ private lemma subsingleton_hom_single_truncLE (hExt : ExtVanishesAbove P d)
   | succ N ih =>
     intro c hci hc
     obtain ⟨b, rfl⟩ : ∃ b : ℤ, c = b + 1 := ⟨c - 1, by ring⟩
-    obtain ⟨g, δ, hT⟩ := exists_truncLESucc_triangle L b
+    obtain ⟨g, δ, hT⟩ := Stacks.DerivedCategory.exists_truncLESucc_triangle L b
     refine subsingleton_hom_of_distTriang' hT _ ?_ ?_
     · exact ih b (by omega) (by omega)
     · exact subsingleton_hom_single_single F _ i (b + 1)
@@ -156,7 +156,7 @@ private lemma subsingleton_hom_truncGE (hExt : ExtVanishesAbove P d)
     exact ⟨fun u v => hzero.eq_of_src u v⟩
   | succ N ih =>
     intro b hab hb
-    obtain ⟨f, δ, hT⟩ := exists_truncGESucc_triangle K b
+    obtain ⟨f, δ, hT⟩ := Stacks.DerivedCategory.exists_truncGESucc_triangle K b
     refine subsingleton_hom_of_distTriang hT _ ?_ ?_
     · -- the single `H^b(K)[-b]` maps to no part of `L`, which sits in degrees `≤ a - 1`
       have hiso : (TStructure.t.truncLE (a - 1)).obj L ≅ L :=
@@ -172,7 +172,7 @@ private lemma subsingleton_hom_truncGE (hExt : ExtVanishesAbove P d)
 Let `K` and `L` be bounded objects of `D(𝒜)` all of whose cohomology objects satisfy `P`. If `K`
 is concentrated in degrees `≥ a + d` and `L` in degrees `< a`, then `Hom(K, L) = 0`. -/
 public theorem subsingleton_hom_of_isGE_of_isLE
-    (hExt : ∀ F G : C, P F → P G → ∀ n : ℤ, (d : ℤ) < n → Subsingleton (Abelian.zExt F G n))
+    (hExt : ∀ F G : C, P F → P G → ∀ n : ℤ, (d : ℤ) < n → Subsingleton (CategoryTheory.Abelian.zExt F G n))
     (K L : DerivedCategory C) (a : ℤ)
     (hKb : TStructure.t.bounded K) (hLb : TStructure.t.bounded L)
     (hK : ∀ j : ℤ, P ((homologyFunctor C j).obj K))
@@ -208,20 +208,20 @@ universe u'
 The hypothesis `hExt` is part (1) of [Stacks, Tag 0FZ3], proved as
 `AlgebraicGeometry.subsingleton_zExt_of_isRegular`; the unconditional statement, part (2) of that
 tag, is `AlgebraicGeometry.subsingleton_hom_of_homology_separated_of_isRegular`. -/
-public theorem subsingleton_hom_of_homology_separated (X : Scheme.{u'}) [IsNoetherian X]
-    (_hX : IsRegular X) (d : ℕ) (_hd : topologicalKrullDim X = (d : WithBot ℕ∞))
-    (hExt : ∀ F G : X.Modules, F.IsCoherent → G.IsCoherent →
-      ∀ n : ℤ, (d : ℤ) < n → Subsingleton (Abelian.zExt F G n))
+public theorem _root_.Stacks.AlgebraicGeometry.subsingleton_hom_of_homology_separated (X : Scheme.{u'}) [IsNoetherian X]
+    (_hX : Stacks.AlgebraicGeometry.IsRegular X) (d : ℕ) (_hd : topologicalKrullDim X = (d : WithBot ℕ∞))
+    (hExt : ∀ F G : X.Modules, (Stacks.Root.SheafOfModules.IsCoherent F) → (Stacks.Root.SheafOfModules.IsCoherent G) →
+      ∀ n : ℤ, (d : ℤ) < n → Subsingleton (Stacks.CategoryTheory.Abelian.zExt F G n))
     (K L : DerivedCategory X.Modules) (a : ℤ)
     (hKb : DerivedCategory.TStructure.t.bounded K)
     (hLb : DerivedCategory.TStructure.t.bounded L)
-    (hKcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj K).IsCoherent)
-    (hLcoh : ∀ i : ℤ, ((DerivedCategory.homologyFunctor X.Modules i).obj L).IsCoherent)
+    (hKcoh : ∀ i : ℤ, (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj K)))
+    (hLcoh : ∀ i : ℤ, (Stacks.Root.SheafOfModules.IsCoherent ((DerivedCategory.homologyFunctor X.Modules i).obj L)))
     (hK : ∀ i : ℤ, i < a + d → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj K))
     (hL : ∀ i : ℤ, a ≤ i → IsZero ((DerivedCategory.homologyFunctor X.Modules i).obj L)) :
     Subsingleton (K ⟶ L) :=
   Stacks.SeparatedCohomology.subsingleton_hom_of_isGE_of_isLE
-    (fun M : X.Modules => M.IsCoherent) d hExt K L a hKb hLb hKcoh hLcoh
+    (fun M : X.Modules => (Stacks.Root.SheafOfModules.IsCoherent M)) d hExt K L a hKb hLb hKcoh hLcoh
     ((DerivedCategory.isGE_iff K (a + d)).2 fun i hi => hK i hi)
     ((DerivedCategory.isLE_iff L (a - 1)).2 fun i hi => hL i (by omega))
 

@@ -104,7 +104,7 @@ theorem exists_sum_appTop_fst (W : X.Etale) [IsAffine W.left]
     (b : Γ(pullback W.hom (scalarExtensionFst k k' f), ⊤)) :
     ∃ (n : ℕ) (a : Fin n → Γ(W.left, ⊤)) (c : Fin n → k'),
       b = ∑ i, (pullback.snd W.hom (scalarExtensionFst k k' f)).appTop.hom
-          (baseScalarSection k' (scalarExtensionStructure f) (c i)) *
+          (AlgebraicGeometry.baseScalarSection k' (scalarExtensionStructure f) (c i)) *
         (pullback.fst W.hom (scalarExtensionFst k k' f)).appTop.hom (a i) := by
   have : IsAffine ((𝟭 Scheme.{u}).obj W.left) := ‹IsAffine W.left›
   obtain ⟨n, a, γ, hb⟩ := exists_sum_of_isPushout (isPushout_appTop_of_isPullback
@@ -124,8 +124,8 @@ end ScalarExtension
 both summands vanishes. -/
 theorem subsingleton_ext_of_decomposition {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C]
     {P A B Z : C} (i₁ : A ⟶ P) (i₂ : B ⟶ P) (p₁ : P ⟶ A) (p₂ : P ⟶ B)
-    (h : p₁ ≫ i₁ + p₂ ≫ i₂ = 𝟙 P) (n : ℕ) (hA : Subsingleton (Ext.{w} A Z n))
-    (hB : Subsingleton (Ext.{w} B Z n)) : Subsingleton (Ext.{w} P Z n) := by
+    (h : p₁ ≫ i₁ + p₂ ≫ i₂ = 𝟙 P) (n : ℕ) (hA : Subsingleton (Abelian.Ext.{w} A Z n))
+    (hB : Subsingleton (Abelian.Ext.{w} B Z n)) : Subsingleton (Abelian.Ext.{w} P Z n) := by
   refine subsingleton_of_forall_eq 0 fun z => ?_
   rw [← Ext.mk₀_id_comp z, ← h, Ext.mk₀_add, Ext.add_comp, ← Ext.mk₀_comp_mk₀,
     ← Ext.mk₀_comp_mk₀, Ext.comp_assoc _ _ _ (zero_add 0) (zero_add n) (zero_add n),
@@ -195,7 +195,7 @@ theorem exists_sum_inverseImage_comp (W : X.Opens) [IsAffine (W : Scheme.{u})]
       t = ∑ i, ((etaleAbelianInverseImage.{u, 0} (scalarExtensionFst k k' f)).map (s i) ≫
         additiveInverseImageComparison.{u, u + 1} (scalarExtensionFst k k' f)) ≫
           additiveSmul.{u, u + 1} (scalarExtension k k' f)
-            (baseScalarSection k' (scalarExtensionStructure f) (c i)) := by
+            (AlgebraicGeometry.baseScalarSection k' (scalarExtensionStructure f) (c i)) := by
   let g := scalarExtensionFst k k' f
   let adj := etaleAbelianInverseImageDirectImageAdj.{u, 0} g
   let Ψ := extensionByZeroOfRestrictionHomAddEquiv W
@@ -241,7 +241,7 @@ theorem exists_sum_additiveRestriction_one (U V : X.Opens) (hUV : U ⊔ V = ⊤)
     (y : Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} (scalarExtension k k' f)) 1) :
     ∃ (n : ℕ) (x : Fin n → Sheaf.H.{u + 1} (additiveSheaf.{u, u + 1} X) 1) (c : Fin n → k'),
       y = ∑ i, Sheaf.H.map (additiveSmul.{u, u + 1} (scalarExtension k k' f)
-        (baseScalarSection k' (scalarExtensionStructure f) (c i))) 1
+        (AlgebraicGeometry.baseScalarSection k' (scalarExtensionStructure f) (c i))) 1
           (additiveRestriction (scalarExtensionFst k k' f) 1 (x i)) := by
   let g := scalarExtensionFst k k' f
   let F := etaleAbelianInverseImage.{u, 0} g
@@ -250,7 +250,7 @@ theorem exists_sum_additiveRestriction_one (U V : X.Opens) (hUV : U ⊔ V = ⊤)
     Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse T
   let : ∀ (T : Scheme.{u}), HasExt.{u + 1} (Sheaf T.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     fun T => CategoryTheory.IsGrothendieckAbelian.hasExt _
-  have hvan : Subsingleton (Ext.{u + 1} (F.obj (coverSequence U V).X₂)
+  have hvan : Subsingleton (Abelian.Ext.{u + 1} (F.obj (coverSequence U V).X₂)
       (additiveSheaf.{u, u + 1} (scalarExtension k k' f)) 1) := by
     refine subsingleton_ext_of_decomposition (F.map biprod.inl) (F.map biprod.inr)
       (F.map biprod.fst) (F.map biprod.snd) ?_ 1

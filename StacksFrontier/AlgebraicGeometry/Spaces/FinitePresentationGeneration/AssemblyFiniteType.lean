@@ -28,6 +28,7 @@ modules maps onto `M`: a morphism out of `M` killing all of them kills the gener
 * [Stacks Project, Tag 086Y](https://stacks.math.columbia.edu/tag/086Y)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
@@ -36,15 +37,16 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open FpAssembly
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The affine charts of a finite affine refinement of a covering of a chart covering the final
 object cover the final object. -/
@@ -68,7 +70,7 @@ finite presentation is such an image on the members of a finite covering family.
 theorem exists_finite_ofArrows_liftsToFinitePresentation {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {hX : IsAlgebraicSpace B S hS X} {M : Modules.{u, u} B S hS X hX}
     (hM : IsLocallyFpGenerated B S hS hX M) {V : SmallEtale B S hS X}
-    (hV : IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj V))
+    (hV : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X ⋙ BigFppfOver.toScheme B S hS).obj V))
     (x : M.val.obj (op V)) :
     ∃ (μ : Type) (_ : Finite μ) (W : μ → SmallEtale B S hS X) (w : ∀ m, W m ⟶ V),
       Sieve.ofArrows W w ∈ SmallEtale.topology B S hS X V ∧
@@ -121,7 +123,7 @@ presentation.** -/
 theorem exists_isFinitePresentation_epi_of_isFiniteTypeOnSite
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hqc : IsQuasiCompactSpace B S hS X) (M : Modules.{u, u} B S hS X hX)
-    (hM : IsLocallyFpGenerated B S hS hX M) [M.IsFiniteTypeOnSite] :
+    (hM : IsLocallyFpGenerated B S hS hX M) [(Stacks.SheafOfModules.IsFiniteTypeOnSite M)] :
     ∃ (G : Modules.{u, u} B S hS X hX) (_ : G.IsFinitePresentation) (p : G ⟶ M), Epi p := by
   classical
   let : HasSheafify (smallEtaleRingedSite B S hS X hX).J AddCommGrpCat.{u} :=
@@ -175,3 +177,4 @@ theorem exists_isFinitePresentation_epi_of_isFiniteTypeOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

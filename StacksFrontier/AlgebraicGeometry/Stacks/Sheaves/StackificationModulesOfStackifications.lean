@@ -43,19 +43,21 @@ proves both clauses.
 * [Stacks Project, Tag 02ZN](https://stacks.math.columbia.edu/tag/02ZN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v₁ v₂ w m u₃ u₄
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Type v₁} [Category.{w} 𝒳] {𝒴 : Type v₂} [Category.{w} 𝒴]
   {p : 𝒳 ⥤ BigFppfOver B S hS} {q : 𝒴 ⥤ BigFppfOver B S hS}
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
-  {f : 𝒳 ⥤ 𝒴} (hF : p.IsFibredOneMorphism q f)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
+  {f : 𝒳 ⥤ 𝒴} (hF : (CategoryTheory.Functor.IsFibredOneMorphism p q f))
 
 variable {𝒳' : Type u₃} [Category.{w} 𝒳'] {𝒴' : Type u₄} [Category.{w} 𝒴']
   {p' : 𝒳' ⥤ BigFppfOver B S hS} {q' : 𝒴' ⥤ BigFppfOver B S hS} [p'.IsFibered] [q'.IsFibered]
@@ -77,12 +79,12 @@ concludes. -/
 @[stacks 06WR "the Mod clause: f^* is an equivalence Mod(𝒪_𝒴) ⥤ Mod(𝒪_𝒳), for categories fibred \
 in groupoids in arbitrary universes and modules in any universe containing that of the rings"]
 theorem isEquivalence_modulePullback_of_isStackification_of_isEquivalenceOver
-    {hGX : p.IsFibredOneMorphism p' GX} {hGY : q.IsFibredOneMorphism q' GY}
+    {hGX : (CategoryTheory.Functor.IsFibredOneMorphism p p' GX)} {hGY : (CategoryTheory.Functor.IsFibredOneMorphism q q' GY)}
     (hGXs : letI : p.IsFibered := hp.isFibered
       hGX.IsStackification (BigFppfOver.topology B S hS))
     (hGYs : letI : q.IsFibered := hq.isFibered
       hGY.IsStackification (BigFppfOver.topology B S hS))
-    (hf' : p'.IsFibredOneMorphism q' f') (hf'eq : Functor.IsEquivalenceOver p' q' f')
+    (hf' : (CategoryTheory.Functor.IsFibredOneMorphism p' q' f')) (hf'eq : CategoryTheory.Functor.IsEquivalenceOver p' q' f')
     (α : f ⋙ GY ≅ GX ⋙ f') (hα : ∀ a : 𝒳, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) :
     (modulePullback.{u, v₁, w, max u m, v₂, w} B S hS p q hp hq f hF.comp_eq
       B.topology le_rfl).IsEquivalence :=
@@ -110,12 +112,12 @@ concludes. -/
 fibred in groupoids in arbitrary universes and modules in any universe containing that of the \
 rings"]
 theorem isEquivalence_quasicoherentPullback_of_isStackification_of_isEquivalenceOver
-    {hGX : p.IsFibredOneMorphism p' GX} {hGY : q.IsFibredOneMorphism q' GY}
+    {hGX : (CategoryTheory.Functor.IsFibredOneMorphism p p' GX)} {hGY : (CategoryTheory.Functor.IsFibredOneMorphism q q' GY)}
     (hGXs : letI : p.IsFibered := hp.isFibered
       hGX.IsStackification (BigFppfOver.topology B S hS))
     (hGYs : letI : q.IsFibered := hq.isFibered
       hGY.IsStackification (BigFppfOver.topology B S hS))
-    (hf' : p'.IsFibredOneMorphism q' f') (hf'eq : Functor.IsEquivalenceOver p' q' f')
+    (hf' : (CategoryTheory.Functor.IsFibredOneMorphism p' q' f')) (hf'eq : CategoryTheory.Functor.IsEquivalenceOver p' q' f')
     (α : f ⋙ GY ≅ GX ⋙ f') (hα : ∀ a : 𝒳, q'.IsHomLift (𝟙 (p.obj a)) (α.hom.app a)) :
     (quasicoherentPullback'.{u, v₁, w, max u m, v₂, w} B S hS p q hp hq f
       hF.comp_eq).IsEquivalence :=
@@ -128,3 +130,4 @@ theorem isEquivalence_quasicoherentPullback_of_isStackification_of_isEquivalence
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -66,20 +66,22 @@ missing" section of
 * [Stacks Project, Tag 04I6](https://stacks.math.columbia.edu/tag/04I6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open Stacks.Sheaves.ToposPullback Stacks.EtaleCohomology AlgebraicGeometry.SmallEtale
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The restriction map from the terminal chart -/
 
 section StructureSheaf
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The restriction map of the structure sheaf of the small étale site from the terminal chart
 is the structure morphism of the chart, on global functions.**  The sections of the structure
@@ -91,10 +93,10 @@ theorem SmallEtale.commRingStructureSheaf_map_from_final (U : SmallEtale B S hS)
     (SmallEtale.commRingStructureSheaf B S hS).obj.map
         ((SmallEtale.finalIsTerminal B S hS).from U).op =
       (schemeStructureHom B S hS U).appTop := by
-  change Scheme.Γ.map ((SmallEtale.toScheme B S hS).map
+  change AlgebraicGeometry.Scheme.Γ.map ((SmallEtale.toScheme B S hS).map
     ((SmallEtale.finalIsTerminal B S hS).from U)).op = _
   rw [SmallEtale.toScheme_map_from_final]
-  exact Scheme.Γ_map_op (schemeStructureHom B S hS U)
+  exact AlgebraicGeometry.Scheme.Γ_map_op (schemeStructureHom B S hS U)
 
 end StructureSheaf
 
@@ -102,12 +104,12 @@ end StructureSheaf
 
 section Coefficients
 
-variable (B : BigEtaleSite.{u}) {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
+variable (B : BigEtaleSite.{u}) {X Y : AlgebraicGeometry.Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y)
   (g : RingedToposHom
     (RingedSite.toRingedTopos (smallEtaleRingedSite B X hX))
     (RingedSite.toRingedTopos (smallEtaleRingedSite B Y hY)))
   (V : SmallEtale B Y hY) (U : (SmallEtale B X hX)ᵒᵖ)
-  (s : (sectionsFunctor (SmallEtale.topology B X hX) U).obj
+  (s : (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).obj
     (g.toToposHom.inverseImage.obj ((SmallEtale.topology B Y hY).yoneda.obj V)))
 
 /-- **The coefficients of the comparison come from the global functions on `X`.**  A global
@@ -132,7 +134,7 @@ theorem comparisonRingHom_appTop_schemeStructureHom (t : Γ(Y, ⊤)) :
       ((g.fSharp.hom.app (op (SmallEtale.final B Y hY))).hom t) U s
   rw [← SmallEtale.commRingStructureSheaf_map_from_final B X hX U.unop,
     ← SmallEtale.commRingStructureSheaf_map_from_final B Y hY V]
-  exact (congrArg (fun c => sectionsEvalRingHom U s
+  exact (congrArg (fun c => CategoryTheory.Sheaf.sectionsEvalRingHom U s
     ((inverseImageHomRingEquiv B hX hY g V).symm c)) hnat).trans hkey
 
 /-- **The coefficient identification of step (3) of Stacks 04I6**, as an equality of ring
@@ -153,16 +155,16 @@ This is `AlgebraicGeometry.isSolution_comparisonCoord` with the coefficient map 
 one of `AlgebraicGeometry.comparisonRingHom_comp_appTop_schemeStructureHom`, and it is the shape
 step (3) of the proof of [Stacks Project, Tag 04I6] needs: the system is the base change of `P`
 along `φ`, which is the system presenting the chart `X ×_Y V` of `X`. -/
-theorem isSolution_comparisonCoord_globalSectionsMap [IsAffine Y] {n : ℕ}
+theorem isSolution_comparisonCoord_globalSectionsMap [AlgebraicGeometry.IsAffine Y] {n : ℕ}
     {P : Fin n → MvPolynomial (Fin n) Γ(Y, ⊤)}
-    [IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
+    [AlgebraicGeometry.IsAffine ((SmallEtale.toScheme B Y hY).obj V)]
     (pres : StandardPresentationOver ((SmallEtale.toScheme B Y hY).obj V)
       (schemeStructureHom B Y hY V) P) :
     MvPolynomial.IsSolution P
       ((schemeStructureHom B X hX U.unop).appTop.hom.comp
         (g.globalSectionsMap (SmallEtale.finalIsTerminal B X hX)
           (SmallEtale.finalIsTerminal B Y hY)).hom)
-      (fun i => (sectionsFunctor (SmallEtale.topology B X hX) U).map
+      (fun i => (CategoryTheory.Sheaf.sectionsFunctor (SmallEtale.topology B X hX) U).map
         (comparisonCoord B hX hY g V pres i) s) :=
   comparisonRingHom_comp_appTop_schemeStructureHom B hX hY g V U s ▸
     isSolution_comparisonCoord B hX hY g V pres U s
@@ -172,3 +174,4 @@ end Coefficients
 end AlgebraicGeometry
 
 end
+end Stacks

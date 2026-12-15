@@ -41,9 +41,10 @@ The module universe is independent of the ring universe throughout. Countable pr
 * [Stacks Project, Tag 0A6W](https://stacks.math.columbia.edu/tag/0A6W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 open scoped ZeroObject
 
 universe u v
@@ -177,3 +178,4 @@ end Property
 end Dualizing
 
 end
+end Stacks

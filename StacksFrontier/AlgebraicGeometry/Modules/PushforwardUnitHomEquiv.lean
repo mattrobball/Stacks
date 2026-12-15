@@ -61,11 +61,11 @@ namespace Stacks.Algebraization
 `g : G ⟶ S` and a module `P` on `S`, a morphism `P ⟶ g_* 𝒪_G` corresponds by adjunction to a
 morphism `g^* P ⟶ 𝒪_G`, and `𝒪_G` is `g^* 𝒪_S`. -/
 def pullbackHomEquivPushforwardUnit {S G : Scheme.{u}} (g : G ⟶ S) (P : S.Modules) :
-    (P ⟶ (Scheme.Modules.pushforward g).obj (Scheme.unitModule G)) ≃
+    (P ⟶ (Scheme.Modules.pushforward g).obj (AlgebraicGeometry.Scheme.unitModule G)) ≃
       ((Scheme.Modules.pullback g).obj P ⟶
-        (Scheme.Modules.pullback g).obj (Scheme.unitModule S)) :=
+        (Scheme.Modules.pullback g).obj (AlgebraicGeometry.Scheme.unitModule S)) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction g).homEquiv P _).symm.trans
-    ((Iso.refl _).homCongr (Scheme.Modules.pullbackUnitIso g).symm)
+    ((Iso.refl _).homCongr (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).symm)
 
 /-- **The module map underlying the canonical algebra map of a factorization.** For `h : G' ⟶ G`
 and `g : G ⟶ S`, the algebra map `g_* 𝒪_G ⟶ (h ≫ g)_* 𝒪_{G'}` attached to `h` as a morphism over
@@ -75,7 +75,7 @@ theorem underlyingModuleMap_pushforwardAlgebraMap_homMk {S G G' : Scheme.{u}} (g
     (h : G' ⟶ G) :
     AlgebraSheaf.underlyingModuleMap
         (pushforwardAlgebraMap (Over.homMk h rfl : (Over.mk (h ≫ g) : Over S) ⟶ Over.mk g)) =
-      (Scheme.Modules.pushforward g).map (Scheme.Modules.unitToPushforwardUnit h) ≫
+      (Scheme.Modules.pushforward g).map (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h) ≫
         (Scheme.Modules.pushforwardComp h g).hom.app _ := by
   ext U x
   rfl
@@ -85,24 +85,24 @@ theorem underlyingModuleMap_pushforwardAlgebraMap_homMk {S G G' : Scheme.{u}} (g
 `M = 𝒪_G` of `Stacks.Algebraization.pullbackHomEquivPushforward_comp`. -/
 theorem pullbackHomEquivPushforwardUnit_comp_aux {S G G' : Scheme.{u}} (g : G ⟶ S) (h : G' ⟶ G)
     (P : S.Modules)
-    (β : P ⟶ (Scheme.Modules.pushforward g).obj (Scheme.unitModule G)) :
+    (β : P ⟶ (Scheme.Modules.pushforward g).obj (AlgebraicGeometry.Scheme.unitModule G)) :
     pullbackHomEquivPushforwardUnit (h ≫ g) P (β ≫
-        (Scheme.Modules.pushforward g).map (Scheme.Modules.unitToPushforwardUnit h) ≫
+        (Scheme.Modules.pushforward g).map (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h) ≫
         (Scheme.Modules.pushforwardComp h g).hom.app _) =
-      pullbackHomMap P (Scheme.unitModule S) h rfl (pullbackHomEquivPushforwardUnit g P β) := by
+      pullbackHomMap P (AlgebraicGeometry.Scheme.unitModule S) h rfl (pullbackHomEquivPushforwardUnit g P β) := by
   have hU : ∀ {G₀ : Scheme.{u}} (g₀ : G₀ ⟶ S) (Q : S.Modules)
-      (γ : Q ⟶ (Scheme.Modules.pushforward g₀).obj (Scheme.unitModule G₀)),
+      (γ : Q ⟶ (Scheme.Modules.pushforward g₀).obj (AlgebraicGeometry.Scheme.unitModule G₀)),
       pullbackHomEquivPushforwardUnit g₀ Q γ =
-        pullbackHomEquivPushforward g₀ Q _ γ ≫ (Scheme.Modules.pullbackUnitIso g₀).inv := by
+        pullbackHomEquivPushforward g₀ Q _ γ ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g₀).inv := by
     intro G₀ g₀ Q γ
     simp [pullbackHomEquivPushforwardUnit, pullbackHomEquivPushforward]
-  have hh : pullbackHomEquivPushforward h _ _ (Scheme.Modules.unitToPushforwardUnit h) =
-      (Scheme.Modules.pullbackUnitIso h).hom :=
-    (Equiv.symm_apply_eq _).2 (Scheme.Modules.pullbackUnitIso_homEquiv h).symm
-  have he : (Scheme.Modules.pullbackUnitIso h).hom ≫ (Scheme.Modules.pullbackUnitIso (h ≫ g)).inv =
-      (Scheme.Modules.pullback h).map (Scheme.Modules.pullbackUnitIso g).inv ≫
-        (Scheme.Modules.pullbackComp h g).hom.app (Scheme.unitModule S) := by
-    rw [Iso.comp_inv_eq, ← Scheme.Modules.pullbackUnitIso_comp h g]
+  have hh : pullbackHomEquivPushforward h _ _ (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit h) =
+      (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom :=
+    (Equiv.symm_apply_eq _).2 (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_homEquiv h).symm
+  have he : (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso h).hom ≫ (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso (h ≫ g)).inv =
+      (Scheme.Modules.pullback h).map (AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g).inv ≫
+        (Scheme.Modules.pullbackComp h g).hom.app (AlgebraicGeometry.Scheme.unitModule S) := by
+    rw [Iso.comp_inv_eq, ← AlgebraicGeometry.Scheme.Modules.pullbackUnitIso_comp h g]
     simp only [Category.assoc, Iso.hom_inv_id_app_assoc, ← Functor.map_comp_assoc, Iso.inv_hom_id,
       CategoryTheory.Functor.map_id, Category.id_comp]
   rw [hU, pullbackHomEquivPushforward_comp_aux, hh, hU]
@@ -116,10 +116,10 @@ canonical algebra map `g_* 𝒪_G ⟶ g'_* 𝒪_{G'}` corresponds, under
 `g^* P ⟶ g^* 𝒪_S` attached to `β` back along `h`. -/
 theorem pullbackHomEquivPushforwardUnit_comp {S G G' : Scheme.{u}} (g : G ⟶ S) (h : G' ⟶ G)
     (g' : G' ⟶ S) (hh : h ≫ g = g') (P : S.Modules)
-    (β : P ⟶ (Scheme.Modules.pushforward g).obj (Scheme.unitModule G)) :
+    (β : P ⟶ (Scheme.Modules.pushforward g).obj (AlgebraicGeometry.Scheme.unitModule G)) :
     pullbackHomEquivPushforwardUnit g' P (β ≫ AlgebraSheaf.underlyingModuleMap
         (pushforwardAlgebraMap (Over.homMk h hh : (Over.mk g' : Over S) ⟶ Over.mk g))) =
-      pullbackHomMap P (Scheme.unitModule S) h hh (pullbackHomEquivPushforwardUnit g P β) := by
+      pullbackHomMap P (AlgebraicGeometry.Scheme.unitModule S) h hh (pullbackHomEquivPushforwardUnit g P β) := by
   subst hh
   rw [underlyingModuleMap_pushforwardAlgebraMap_homMk]
   exact pullbackHomEquivPushforwardUnit_comp_aux g h P β

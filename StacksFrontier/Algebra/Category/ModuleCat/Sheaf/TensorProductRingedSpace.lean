@@ -49,7 +49,7 @@ abelian presheaves, sheaf conditions for the forgetful functors) are discharged 
 @[expose] public section
 
 open CategoryTheory Limits AlgebraicGeometry CategoryTheory.Sheaf TensorProduct
-open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules Stacks.Sheaves.ToposPullback
 
 universe w v u
 
@@ -65,20 +65,20 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 `ℋ ⟶ ℋ'` acts by post-composition. -/
 noncomputable def bilinFunctor (A B : SheafOfModules.{w} R) :
     SheafOfModules.{w} R ⥤ Type (max u w) where
-  obj N := { q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N // IsBilinearPairing R q }
+  obj N := { q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N // IsBilinearPairing R q }
   map {N N'} k := TypeCat.ofHom fun
-    (q : { q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N // IsBilinearPairing R q }) ↦
-      (⟨q.val ≫ (moduleSheafFunctor R).map k, q.property.comp k⟩ :
-        { q : moduleSheaf R A ⨯ moduleSheaf R B ⟶ moduleSheaf R N' // IsBilinearPairing R q })
+    (q : { q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N // IsBilinearPairing R q }) ↦
+      (⟨q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map k, q.property.comp k⟩ :
+        { q : CategoryTheory.Sheaf.moduleSheaf R A ⨯ CategoryTheory.Sheaf.moduleSheaf R B ⟶ CategoryTheory.Sheaf.moduleSheaf R N' // IsBilinearPairing R q })
   map_id N := by
     apply ConcreteCategory.hom_ext
     intro q
-    exact Subtype.ext ((congrArg (q.val ≫ ·) ((moduleSheafFunctor R).map_id N)).trans
+    exact Subtype.ext ((congrArg (q.val ≫ ·) ((CategoryTheory.Sheaf.moduleSheafFunctor R).map_id N)).trans
       (Category.comp_id _))
   map_comp k k' := by
     apply ConcreteCategory.hom_ext
     intro q
-    exact Subtype.ext ((congrArg (q.val ≫ ·) ((moduleSheafFunctor R).map_comp k k')).trans
+    exact Subtype.ext ((congrArg (q.val ≫ ·) ((CategoryTheory.Sheaf.moduleSheafFunctor R).map_comp k k')).trans
       (Category.assoc _ _ _).symm)
 
 variable (A B : SheafOfModules.{w} R)
@@ -86,7 +86,7 @@ variable (A B : SheafOfModules.{w} R)
 @[simp]
 lemma bilinFunctor_map_coe {N N' : SheafOfModules.{w} R} (k : N ⟶ N')
     (q : (bilinFunctor R A B).obj N) :
-    ((bilinFunctor R A B).map k q).val = q.val ≫ (moduleSheafFunctor R).map k :=
+    ((bilinFunctor R A B).map k q).val = q.val ≫ (CategoryTheory.Sheaf.moduleSheafFunctor R).map k :=
   rfl
 
 end BilinFunctor

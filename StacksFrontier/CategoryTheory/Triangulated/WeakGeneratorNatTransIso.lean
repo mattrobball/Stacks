@@ -21,27 +21,29 @@ No compatibility of `Ψ` with the translation, and no exactness of `P` or `Q`, i
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Pretriangulated
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
-variable {D : Type*} [Category* D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ]
-  [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+variable {D : Type*} [Category* D] [CategoryTheory.Preadditive D] [HasZeroObject D] [CategoryTheory.HasShift D ℤ]
+  [∀ n : ℤ, (CategoryTheory.shiftFunctor D n).Additive] [CategoryTheory.Pretriangulated D]
   {E : Type*} [Category* E]
 
 /-- If `G` is a weak triangulated generator of `D` and `P Q : D ⥤ E` have right adjoints, then a
 natural transformation `Ψ : P ⟶ Q` whose component at every translate of an object of `G` is an
 isomorphism is itself an isomorphism. -/
 theorem ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_isIso_app_of_adjunction
-    {G : ObjectProperty D} (hG : G.IsWeakTriangulatedGenerator)
+    {G : CategoryTheory.ObjectProperty D} (hG : (IsWeakTriangulatedGenerator G))
     {P Q : D ⥤ E} {P' Q' : E ⥤ D} (adjP : P ⊣ P') (adjQ : Q ⊣ Q') (Ψ : P ⟶ Q)
-    (hΨ : ∀ ⦃X : D⦄, (G.shiftClosure ℤ) X → IsIso (Ψ.app X)) :
-    IsIso Ψ := by
-  let Ψ' := conjugateEquiv adjQ adjP Ψ
-  suffices h : ∀ Y : E, IsIso (Ψ'.app Y) by
+    (hΨ : ∀ ⦃X : D⦄, (G.shiftClosure ℤ) X → CategoryTheory.IsIso (Ψ.app X)) :
+    CategoryTheory.IsIso Ψ := by
+  let Ψ' := CategoryTheory.conjugateEquiv adjQ adjP Ψ
+  suffices h : ∀ Y : E, CategoryTheory.IsIso (Ψ'.app Y) by
     have := h
-    have : IsIso Ψ' := NatIso.isIso_of_isIso_app Ψ'
-    exact conjugateEquiv_of_iso adjQ adjP Ψ
+    have : CategoryTheory.IsIso Ψ' := CategoryTheory.NatIso.isIso_of_isIso_app Ψ'
+    exact CategoryTheory.conjugateEquiv_of_iso adjQ adjP Ψ
   intro Y
   refine hG.isIso_of_bijective_comp_shiftClosure (Ψ'.app Y) fun X hX => ?_
   have := hΨ hX
@@ -50,14 +52,15 @@ theorem ObjectProperty.IsWeakTriangulatedGenerator.isIso_of_isIso_app_of_adjunct
     funext f
     apply (adjP.homEquiv X Y).symm.injective
     simp only [Function.comp_apply, Equiv.symm_apply_apply]
-    rw [Adjunction.homEquiv_counit, Adjunction.homEquiv_counit, Functor.map_comp, Category.assoc,
-      conjugateEquiv_counit, ← Category.assoc, Ψ.naturality, Category.assoc]
+    rw [CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Adjunction.homEquiv_counit, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
+      CategoryTheory.conjugateEquiv_counit, ← CategoryTheory.Category.assoc, Ψ.naturality, CategoryTheory.Category.assoc]
   rw [key]
   refine (adjP.homEquiv X Y).bijective.comp ((?_ : Function.Bijective _).comp
     (adjQ.homEquiv X Y).symm.bijective)
   refine Function.bijective_iff_has_inverse.mpr
-    ⟨fun g => inv (Ψ.app X) ≫ g, fun g => ?_, fun g => ?_⟩
+    ⟨fun g => CategoryTheory.inv (Ψ.app X) ≫ g, fun g => ?_, fun g => ?_⟩
   · simp
   · simp
 
 end CategoryTheory
+end Stacks

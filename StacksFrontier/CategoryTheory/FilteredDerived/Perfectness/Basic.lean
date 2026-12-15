@@ -43,7 +43,8 @@ is the full subcategory `D_perf(R)` of perfect objects.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v
 
@@ -180,3 +181,4 @@ public abbrev PerfectDerivedCategory (R : Type u) [Ring R] :=
     (fun K : DerivedCategory (ModuleCat.{v} R) ↦ StacksDraft.Perfect.IsPerfect K)
 
 end CategoryTheory.FilteredDerived
+end Stacks

@@ -47,11 +47,13 @@ written down on `T.A`.
 * [Stacks Project, Tag 09PU](https://stacks.math.columbia.edu/tag/09PU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace DividedPowers.TateResolution
+open scoped _root_.DividedPowers
 
-open CategoryTheory Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory Limits CategoryTheory.MonoidalCategory
 
 universe u
 
@@ -283,3 +285,4 @@ public theorem not_exists_tor_vanishing_bound_of_derivation_class
 end DividedPowers.TateResolution
 
 end
+end Stacks

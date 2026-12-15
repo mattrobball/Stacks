@@ -59,6 +59,7 @@ result.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace
 
 universe u
@@ -74,18 +75,19 @@ theorem Ideal.comap_mul_of_bijective {R S : Type*} [CommRing R] [CommRing S] (φ
   rw [h, h, h, Ideal.map_mul]
 
 namespace AlgebraicGeometry.Scheme.IdealSheafData
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.IdealSheafData
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f]
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [AlgebraicGeometry.IsOpenImmersion f]
 
 /-- **The inverse image of ideal sheaves along an open immersion is multiplicative.** On an
 affine open of the source the inverse image is `Ideal.comap` along a ring isomorphism, and
 `Ideal.comap` along a bijection is multiplicative. -/
 theorem comap_mul_of_isOpenImmersion (I J : Y.IdealSheafData) :
     (I * J).comap f = I.comap f * J.comap f := by
-  refine IdealSheafData.ext (funext fun U => ?_)
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext (funext fun U => ?_)
   change ((I * J).comap f).ideal U = (I.comap f).ideal U * (J.comap f).ideal U
-  rw [ideal_comap_of_isOpenImmersion (I * J) f U, ideal_comap_of_isOpenImmersion I f U,
-    ideal_comap_of_isOpenImmersion J f U]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion (I * J) f U, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion I f U,
+    AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion J f U]
   exact Ideal.comap_mul_of_bijective _ (ConcreteCategory.bijective_of_isIso _) _ _
 
 /-- **The inverse image of ideal sheaves along an open immersion commutes with powers.** -/
@@ -94,24 +96,25 @@ theorem comap_pow_of_isOpenImmersion (I : Y.IdealSheafData) (n : ℕ) :
   induction n with
   | zero =>
     rw [pow_zero, pow_zero, show (1 : Y.IdealSheafData) = ⊤ from rfl,
-      show (1 : X.IdealSheafData) = ⊤ from rfl, comap_top]
+      show (1 : X.IdealSheafData) = ⊤ from rfl, AlgebraicGeometry.Scheme.IdealSheafData.comap_top]
   | succ n ih => rw [pow_succ, pow_succ, comap_mul_of_isOpenImmersion, ih]
 
 /-- **An ideal sheaf is determined by its inverse images on a cover by affine open subschemes.**
 If the images of morphisms `g i : Z i ⟶ X` from affine schemes, each an open immersion, cover `X`,
 and two ideal sheaves on `X` have the same inverse image along every `g i`, then they are
 equal. -/
-theorem eq_of_comap_eq_of_iUnion_range_eq_univ {ι : Type*} {Z : ι → Scheme.{u}}
-    [∀ i, IsAffine (Z i)] (g : ∀ i, Z i ⟶ X) [∀ i, IsOpenImmersion (g i)]
+theorem eq_of_comap_eq_of_iUnion_range_eq_univ {ι : Type*} {Z : ι → AlgebraicGeometry.Scheme.{u}}
+    [∀ i, AlgebraicGeometry.IsAffine (Z i)] (g : ∀ i, Z i ⟶ X) [∀ i, AlgebraicGeometry.IsOpenImmersion (g i)]
     (hg : ⋃ i, Set.range (g i).base = Set.univ) {I J : X.IdealSheafData}
     (h : ∀ i, I.comap (g i) = J.comap (g i)) : I = J := by
-  refine ext_of_iSup_eq_top
-    (fun i => ⟨g i ''ᵁ ⊤, (isAffineOpen_top (X := Z i)).image_of_isOpenImmersion (g i)⟩)
+  refine AlgebraicGeometry.Scheme.IdealSheafData.ext_of_iSup_eq_top
+    (fun i => ⟨g i ''ᵁ ⊤, (AlgebraicGeometry.isAffineOpen_top (X := Z i)).image_of_isOpenImmersion (g i)⟩)
     (SetLike.coe_injective ?_) fun i => ?_
-  · simpa [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.coe_opensRange] using hg
-  · have hi := congrArg (fun K : (Z i).IdealSheafData => K.ideal ⟨⊤, isAffineOpen_top _⟩) (h i)
-    rw [ideal_comap_of_isOpenImmersion, ideal_comap_of_isOpenImmersion] at hi
+  · simpa [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.coe_opensRange] using hg
+  · have hi := congrArg (fun K : (Z i).IdealSheafData => K.ideal ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩) (h i)
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion, AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion] at hi
     exact Ideal.comap_injective_of_surjective _
       (ConcreteCategory.bijective_of_isIso ((g i).appIso ⊤).inv).2 hi
 
 end AlgebraicGeometry.Scheme.IdealSheafData
+end Stacks

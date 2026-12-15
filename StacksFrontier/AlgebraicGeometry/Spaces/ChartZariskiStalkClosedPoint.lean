@@ -53,15 +53,17 @@ a clause of any tag, and the chart statements are readings of
 * [Stacks Project, Tag 05VP](https://stacks.math.columbia.edu/tag/05VP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe v u
 
 /-! ### Points with no proper open neighbourhood -/
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 /-- The whole space is the initial open neighbourhood of a point which has no other one. -/
 def isInitialOpenNhdsTop {X : TopCat.{v}} (x : X)
@@ -92,6 +94,7 @@ end TopCat.Presheaf
 /-! ### Points to which everything specializes -/
 
 namespace TopCat.Presheaf
+open scoped _root_.TopCat _root_.TopCat.Presheaf
 
 /-- A point to which every point of the space specializes lies in no proper open. -/
 theorem forall_eq_top_of_specializes {X : TopCat.{v}} (x : X)
@@ -101,11 +104,12 @@ theorem forall_eq_top_of_specializes {X : TopCat.{v}} (x : X)
 end TopCat.Presheaf
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The closed point of the spectrum of a local ring lies in no proper open.**  This is
 `IsLocalRing.closedPoint_mem_iff` read on the opens of the scheme `Spec R`. -/
 theorem forall_eq_top_of_mem_of_isLocalRing (R : CommRingCat.{u}) [IsLocalRing R]
-    (V : (Spec R).Opens) (hV : IsLocalRing.closedPoint R ∈ V) : V = ⊤ :=
+    (V : (AlgebraicGeometry.Spec R).Opens) (hV : IsLocalRing.closedPoint R ∈ V) : V = ⊤ :=
   (IsLocalRing.closedPoint_mem_iff (R := R) V).mp hV
 
 end AlgebraicGeometry
@@ -113,8 +117,9 @@ end AlgebraicGeometry
 /-! ### The chart local ring and the chart Zariski stalk at such a point -/
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
   {x : GeometricPoint B S hS X} (V : SmallEtaleNeighborhood x)
   (F : Modules.{u, u} B S hS X hX)
@@ -196,3 +201,4 @@ def chartZariskiModuleStalkTopLinearEquiv
 end AlgebraicGeometry.Space
 
 end
+end Stacks

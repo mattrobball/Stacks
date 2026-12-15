@@ -68,21 +68,21 @@ proper model `X ⟶ Spec R` of `C` which is at-worst-nodal of relative dimension
 @[stacks 0CDH "existence of a proper model of the curve that is at-worst-nodal of relative \
 dimension one"]
 def HasSemistableReduction {C : Scheme.{u}} (C_to_K : C ⟶ Spec (.of K))
-    [IsCurve K C_to_K] [Smooth C_to_K] (_ : IsProjective C_to_K)
+    [AlgebraicGeometry.IsCurve K C_to_K] [Smooth C_to_K] (_ : AlgebraicGeometry.IsProjective C_to_K)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)] : Prop :=
   ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
-    IsModel C_to_K p e ∧ IsProper p ∧ IsAtWorstNodalOfRelativeDimensionOne p
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+    IsModel C_to_K p e ∧ IsProper p ∧ AlgebraicGeometry.IsAtWorstNodalOfRelativeDimensionOne p
 
 /-- **Stacks Project, Tag 0CDJ.** A smooth projective curve `C` over the fraction field `K` of
 a discrete valuation ring `R`, with `H⁰(C, 𝒪_C) = K`, has *good reduction* if there is a
 proper model `X ⟶ Spec R` of `C` which is smooth over `R`. -/
 @[stacks 0CDJ "existence of a proper smooth model of the curve"]
 def HasGoodReduction {C : Scheme.{u}} (C_to_K : C ⟶ Spec (.of K))
-    [IsCurve K C_to_K] [Smooth C_to_K] (_ : IsProjective C_to_K)
+    [AlgebraicGeometry.IsCurve K C_to_K] [Smooth C_to_K] (_ : AlgebraicGeometry.IsProjective C_to_K)
     [IsIso ((Scheme.ΓSpecIso (.of K)).inv ≫ C_to_K.appTop)] : Prop :=
   ∃ (X : Scheme.{u}) (p : X ⟶ Spec (.of R))
-    (e : C ≅ pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
+    (e : C ≅ Limits.pullback p (Spec.map (CommRingCat.ofHom (algebraMap R K)))),
     IsModel C_to_K p e ∧ IsProper p ∧ Smooth p
 
 end Stacks.Models

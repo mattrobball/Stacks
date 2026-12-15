@@ -43,15 +43,17 @@ under `equivShrink`, as `CategoryTheory.Subobject.smallCoproductDesc` requires.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The image subobject of a morphism from a quasi-coherent module into a subobject of a
 quasi-coherent module is quasi-coherent. -/
-private lemma isQuasicoherent_imageSubobject (X : Scheme.{u}) (F : X.Modules)
+private lemma isQuasicoherent_imageSubobject (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     [F.IsQuasicoherent] (G : Subobject F) (H : X.Modules) [H.IsQuasicoherent]
     (f : H ⟶ (G : X.Modules)) :
     (imageSubobject f : X.Modules).IsQuasicoherent := by
@@ -61,7 +63,7 @@ private lemma isQuasicoherent_imageSubobject (X : Scheme.{u}) (F : X.Modules)
     (e.symm ≪≫ (imageSubobjectIso f).symm) (isQuasicoherent_image (f ≫ G.arrow))
 
 /-- A supremum of quasi-coherent subobjects is quasi-coherent. -/
-private lemma isQuasicoherent_sSup_subobject (X : Scheme.{u}) (F : X.Modules)
+private lemma isQuasicoherent_sSup_subobject (X : AlgebraicGeometry.Scheme.{u}) (F : X.Modules)
     [F.IsQuasicoherent] (G : Subobject F) (S : Set (Subobject (G : X.Modules)))
     (hS : ∀ P ∈ S, (P : X.Modules).IsQuasicoherent) :
     ((sSup S : Subobject (G : X.Modules)) : X.Modules).IsQuasicoherent := by
@@ -104,3 +106,4 @@ public lemma existsUnique_quasicoherentSubobject (X : AlgebraicGeometry.Scheme.{
   exact Subtype.ext (le_antisymm (Subobject.le_of_comm f hf) (Subobject.le_of_comm g hg))
 
 end AlgebraicGeometry
+end Stacks

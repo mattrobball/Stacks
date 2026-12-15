@@ -38,7 +38,8 @@ extension of `F` is a tensor functor" of the proof of Stacks 0GRJ.
 
 @[expose] public section
 
-open CategoryTheory Category Limits ObjectProperty MonoidalCategory
+namespace Stacks
+open _root_.CategoryTheory Category Limits ObjectProperty MonoidalCategory
 
 universe w v v' u u'
 
@@ -83,6 +84,7 @@ theorem isUnitObject_tensorUnit : IsUnitObject (𝟙_ D) :=
 end MonoidalCategory
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D]
@@ -110,37 +112,37 @@ structure TensorStructure (F : C ⥤ D) where
     F.obj X ◁ (μIso Y Z).hom ≫ (μIso X (Y ⊗ Z)).hom ≫ F.map (α_ X Y Z).inv =
       (α_ (F.obj X) (F.obj Y) (F.obj Z)).inv ≫ (μIso X Y).hom ▷ F.obj Z ≫
         (μIso (X ⊗ Y) Z).hom
-  isUnitObject_obj_tensorUnit : IsUnitObject (F.obj (𝟙_ C))
+  isUnitObject_obj_tensorUnit : MonoidalCategory.IsUnitObject (F.obj (𝟙_ C))
 
 attribute [reassoc] TensorStructure.μIso_natural_left TensorStructure.μIso_natural_right
   TensorStructure.associativity
 
 /-- A (strong) monoidal functor in the sense of Mathlib is a functor of monoidal categories in
 the sense of Stacks 0FFL. -/
-noncomputable def Monoidal.toTensorStructure (F : C ⥤ D) [F.Monoidal] : F.TensorStructure where
-  μIso X Y := Monoidal.μIso F X Y
+noncomputable def Monoidal.toTensorStructure (F : C ⥤ D) [F.Monoidal] : (Functor.TensorStructure F) where
+  μIso X Y := Functor.Monoidal.μIso F X Y
   μIso_natural_left f Y := by simp
   μIso_natural_right X g := by simp
   associativity X Y Z := by
-    simp only [Monoidal.μIso_hom]
+    simp only [Functor.Monoidal.μIso_hom]
     rw [← cancel_epi (α_ (F.obj X) (F.obj Y) (F.obj Z)).hom]
     simp only [Iso.hom_inv_id_assoc]
-    rw [← LaxMonoidal.associativity_assoc F X Y Z]
+    rw [← Functor.LaxMonoidal.associativity_assoc F X Y Z]
     simp
   isUnitObject_obj_tensorUnit :=
-    isUnitObject_tensorUnit.of_iso (Monoidal.εIso F)
+    MonoidalCategory.isUnitObject_tensorUnit.of_iso (Functor.Monoidal.εIso F)
 
 /-- An isomorphism `e : F ≅ G` of functors between monoidal categories is compatible with tensor
 structures on `F` and `G` when it intertwines their isomorphisms `F X ⊗ F Y ≅ F (X ⊗ Y)` and
 `G X ⊗ G Y ≅ G (X ⊗ Y)`. -/
-def TensorStructure.IsCompatible {F G : C ⥤ D} (hF : F.TensorStructure) (hG : G.TensorStructure)
+def TensorStructure.IsCompatible {F G : C ⥤ D} (hF : (Functor.TensorStructure F)) (hG : (Functor.TensorStructure G))
     (e : F ≅ G) : Prop :=
   ∀ X Y : C, (hF.μIso X Y).hom ≫ e.hom.app (X ⊗ Y) =
     (e.hom.app X ⊗ₘ e.hom.app Y) ≫ (hG.μIso X Y).hom
 
 /-- Transport of a functor-of-monoidal-categories structure along a natural isomorphism. -/
-noncomputable def TensorStructure.ofIso {F G : C ⥤ D} (hG : G.TensorStructure) (e : F ≅ G) :
-    F.TensorStructure where
+noncomputable def TensorStructure.ofIso {F G : C ⥤ D} (hG : (Functor.TensorStructure G)) (e : F ≅ G) :
+    (Functor.TensorStructure F) where
   μIso X Y := (e.app X ⊗ᵢ e.app Y) ≪≫ hG.μIso X Y ≪≫ (e.app (X ⊗ Y)).symm
   μIso_natural_left {X X'} f Y := by
     simp only [Iso.trans_hom, tensorIso_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, assoc]
@@ -177,8 +179,8 @@ noncomputable def TensorStructure.ofIso {F G : C ⥤ D} (hG : G.TensorStructure)
   isUnitObject_obj_tensorUnit := hG.isUnitObject_obj_tensorUnit.of_iso (e.app _).symm
 
 /-- Restriction of a functor-of-monoidal-categories structure to a full monoidal subcategory. -/
-def TensorStructure.restrict {F : C ⥤ D} (hF : F.TensorStructure) (P : ObjectProperty C)
-    [P.IsMonoidal] : (P.ι ⋙ F).TensorStructure where
+def TensorStructure.restrict {F : C ⥤ D} (hF : (Functor.TensorStructure F)) (P : ObjectProperty C)
+    [P.IsMonoidal] : (Functor.TensorStructure (P.ι ⋙ F)) where
   μIso X Y := hF.μIso X.obj Y.obj
   μIso_natural_left f Y := hF.μIso_natural_left f.hom Y.obj
   μIso_natural_right X _ _ g := hF.μIso_natural_right X.obj g.hom
@@ -187,7 +189,7 @@ def TensorStructure.restrict {F : C ⥤ D} (hF : F.TensorStructure) (P : ObjectP
 
 /-- The isomorphism `F X ⊗ F Y ≅ F (X ⊗ Y)` of the transported structure `hG.ofIso e` is
 `e X ⊗ e Y`, followed by the one of `G`, followed by the inverse of `e (X ⊗ Y)`. -/
-theorem TensorStructure.ofIso_μIso_hom {F G : C ⥤ D} (hG : G.TensorStructure) (e : F ≅ G)
+theorem TensorStructure.ofIso_μIso_hom {F G : C ⥤ D} (hG : (Functor.TensorStructure G)) (e : F ≅ G)
     (X Y : C) : ((hG.ofIso e).μIso X Y).hom =
       (e.hom.app X ⊗ₘ e.hom.app Y) ≫ (hG.μIso X Y).hom ≫ e.inv.app (X ⊗ Y) := rfl
 
@@ -279,7 +281,7 @@ variable [MonoidalCategory C] [MonoidalCategory D] [P.IsMonoidal]
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorLeft X)]
   [∀ X : D, PreservesFilteredColimitsOfSize.{w, w} (tensorRight X)]
   (F : C ⥤ D) [PreservesFilteredColimitsOfSize.{w, w} F]
-  {F' : P.FullSubcategory ⥤ D} (e : P.ι ⋙ F ≅ F') (hF' : F'.TensorStructure)
+  {F' : P.FullSubcategory ⥤ D} (e : P.ι ⋙ F ≅ F') (hF' : (Functor.TensorStructure F'))
 
 /-- The tensor isomorphism of the extension, for `X` and `Y` both `P`-objects: transport of the
 one of `F'` along `e`. -/
@@ -510,7 +512,7 @@ theorem tensorExtension_associativity (X Y Z : C) :
 /-- **The extension of a tensor functor is a tensor functor.** If `F : C ⥤ D` commutes with
 filtered colimits and its restriction to the `P`-objects is identified by `e` with a functor of
 monoidal categories `F'` (Stacks 0FFL), then `F` is a functor of monoidal categories. -/
-noncomputable def tensorStructureExtension : F.TensorStructure where
+noncomputable def tensorStructureExtension : (Functor.TensorStructure F) where
   μIso := tensorExtensionμIso P hP hgen F e hF'
   μIso_natural_left := tensorExtensionμIso_natural_left P hP hgen F e hF'
   μIso_natural_right := tensorExtensionμIso_natural_right P hP hgen F e hF'
@@ -545,7 +547,7 @@ include hP hgen in
 is compatible with their tensor structures as soon as it is so on pairs of `P`-objects. -/
 theorem isCompatible_of_preservesFilteredColimits {F G : C ⥤ D}
     [PreservesFilteredColimitsOfSize.{w, w} F] [PreservesFilteredColimitsOfSize.{w, w} G]
-    (hF : F.TensorStructure) (hG : G.TensorStructure) (φ : F ≅ G)
+    (hF : (Functor.TensorStructure F)) (hG : (Functor.TensorStructure G)) (φ : F ≅ G)
     (h : ∀ X Y : P.FullSubcategory, (hF.μIso X.obj Y.obj).hom ≫ φ.hom.app (X.obj ⊗ Y.obj) =
       (φ.hom.app X.obj ⊗ₘ φ.hom.app Y.obj) ≫ (hG.μIso X.obj Y.obj).hom) :
     hF.IsCompatible hG φ := by
@@ -591,3 +593,4 @@ end TensorUniqueness
 end ObjectProperty
 
 end CategoryTheory
+end Stacks

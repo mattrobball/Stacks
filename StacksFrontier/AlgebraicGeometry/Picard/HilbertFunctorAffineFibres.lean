@@ -97,17 +97,17 @@ Let `f : X ⟶ S` be a projective morphism with `S` affine. The images of the po
 integral model `Proj ℤ[T₀, …, Tₙ]` of projective space lie in one affine `D₊(g)` by graded prime
 avoidance, and the preimage of `D₊(g)` in `X` is affine. -/
 theorem exists_isAffineOpen_of_isProjectiveMorphism {X : Scheme.{u}} [IsAffine S] (f : X ⟶ S)
-    (hf : IsProjectiveMorphism f) {E : Set X} (hE : E.Finite) :
+    (hf : AlgebraicGeometry.IsProjectiveMorphism f) {E : Set X} (hE : E.Finite) :
     ∃ U : X.Opens, IsAffineOpen U ∧ E ⊆ U := by
   obtain ⟨n, i, hi, -⟩ := hf
   let : GradedAlgebra (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) :=
     MvPolynomial.gradedAlgebra
-  let q : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) :=
-    i ≫ projectiveSpaceOver.toIntegralAtUniverse n S
+  let q : X ⟶ AlgebraicGeometry.Proj (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) (ULift.{u} ℤ)) :=
+    i ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S
   have : IsAffineHom q := by
     have := hi
     have : IsAffineHom (pullback.snd (terminal.from S)
-        (terminal.from (projectiveSpaceAtUniverse.{u} n))) :=
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))) :=
       isAffineHom_isStableUnderBaseChange.of_isPullback (IsPullback.of_hasPullback _ _)
         (inferInstance : IsAffineHom (terminal.from S))
     exact inferInstanceAs (IsAffineHom (i ≫ pullback.snd _ _))
@@ -118,7 +118,7 @@ theorem exists_isAffineOpen_of_isProjectiveMorphism {X : Scheme.{u}} [IsAffine S
 /-- **The hypothesis of Stacks 0B9A for a projective morphism to an affine scheme**, in
 particular for a projective scheme over a field: any `d` points of `X` lie in an affine open. -/
 theorem affineFibres_of_isProjectiveMorphism [IsAffine S] (X : Over S)
-    (hX : IsProjectiveMorphism X.hom) (d : ℕ) (s : S) (x : Fin d → X.left)
+    (hX : AlgebraicGeometry.IsProjectiveMorphism X.hom) (d : ℕ) (s : S) (x : Fin d → X.left)
     (_hx : ∀ i, X.hom (x i) = s) : ∃ U : X.left.Opens, IsAffineOpen U ∧ ∀ i, x i ∈ U := by
   obtain ⟨U, hU, hxU⟩ := exists_isAffineOpen_of_isProjectiveMorphism X.hom hX (Set.finite_range x)
   exact ⟨U, hU, fun i => hxU ⟨i, rfl⟩⟩
@@ -130,7 +130,7 @@ are at most `d` in number. -/
 theorem cardinalMk_fibre_le {Z T : Scheme.{u}} (q : Z ⟶ T) (d : ℕ)
     [Stacks.Morphisms.IsFiniteLocallyFreeOfRank q d] (t : T) :
     Cardinal.mk {z : Z // q z = t} ≤ d := by
-  have key := cardinalMk_pullback_le_of_degree_le q d
+  have key := AlgebraicGeometry.cardinalMk_pullback_le_of_degree_le q d
     (fun k' _ g => ⟨d, le_rfl, Stacks.Morphisms.IsFiniteLocallyFreeOfRank.of_isPullback
       (IsPullback.of_hasPullback g q).flip⟩) (T.residueField t) (T.fromSpecResidueField t)
   obtain ⟨y⟩ : Nonempty (Spec (T.residueField t) : Type u) :=

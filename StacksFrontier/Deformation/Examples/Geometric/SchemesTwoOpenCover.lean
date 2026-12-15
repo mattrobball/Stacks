@@ -135,9 +135,10 @@ deformation categories `Def_{P_i}` of the coordinate rings, is
 * [Stacks Project, Tag 0DYZ](https://stacks.math.columbia.edu/tag/0DYZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -491,7 +492,7 @@ not shown to be an equivalence (that needs the glueing quasi-inverse of the proo
 translation into the ring deformation categories Def_{P_i} is not included"]
 def twoOpenComparisonFunctor (X : Over (Spec (.of k))) (U₁ U₂ : X.left.Opens) :
     SchemeDeformationCategory (Λ := Λ) (k := k) X ⥤
-      TwoFibreProductOver
+      CategoryTheory.TwoFibreProductOver
         (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₁.ι ≫ X.hom)))
         (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₂.ι ≫ X.hom)))
         (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk ((U₁ ⊓ U₂).ι ≫ X.hom)))
@@ -528,10 +529,10 @@ def twoOpenComparisonFunctor (X : Over (Spec (.of k))) (U₁ U₂ : X.left.Opens
         simp only [Iso.trans_hom, Iso.symm_hom]
         rw [← Category.assoc, restrictDeformationLEIso_hom_naturality, Category.assoc,
           Category.assoc, restrictDeformationLEIso_inv_naturality] }
-  map_id P := TwoFibreProductOver.Hom.ext'
+  map_id P := CategoryTheory.TwoFibreProductOver.Hom.ext'
     ((openRestrictionFunctor X U₁).toFunctor.map_id P)
     ((openRestrictionFunctor X U₂).toFunctor.map_id P)
-  map_comp := fun f g => TwoFibreProductOver.Hom.ext'
+  map_comp := fun f g => CategoryTheory.TwoFibreProductOver.Hom.ext'
     ((openRestrictionFunctor X U₁).toFunctor.map_comp f g)
     ((openRestrictionFunctor X U₂).toFunctor.map_comp f g)
 
@@ -542,7 +543,7 @@ Def_{P_i} are not involved"]
 theorem twoOpenComparisonFunctor_comp_structureFunctor (X : Over (Spec (.of k)))
     (U₁ U₂ : X.left.Opens) :
     twoOpenComparisonFunctor (Λ := Λ) (k := k) X U₁ U₂ ⋙
-        TwoFibreProductOver.structureFunctor
+        CategoryTheory.TwoFibreProductOver.structureFunctor
           (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₁.ι ≫ X.hom)))
           (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₂.ι ≫ X.hom)))
           (schemeDeformationCategoryProjection (Λ := Λ) (k := k)
@@ -558,7 +559,7 @@ equivalence and the translation into the ring deformation categories Def_{P_i} i
 included"]
 def GluingSituation.comparisonFunctor (S : GluingSituation Λ k) :
     SchemeDeformationCategory (Λ := Λ) (k := k) S.X ⥤
-      TwoFibreProductOver
+      CategoryTheory.TwoFibreProductOver
         (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (S.U₁.ι ≫ S.X.hom)))
         (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (S.U₂.ι ≫ S.X.hom)))
         (schemeDeformationCategoryProjection (Λ := Λ) (k := k)
@@ -612,7 +613,7 @@ theorem isPullback_of_iSup_eq_top {Y Z S T : Scheme.{u}} {f : Y ⟶ Z} {g : Y �
 
 /-- The 2-fibre product `Def_{U₁} ×_{Def_{U₁ ⊓ U₂}} Def_{U₂}` over `𝒞_Λ`. -/
 abbrev TwoOpenDeformations (X : Over (Spec (.of k))) (U₁ U₂ : X.left.Opens) :=
-  TwoFibreProductOver
+  CategoryTheory.TwoFibreProductOver
     (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₁.ι ≫ X.hom)))
     (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk (U₂.ι ≫ X.hom)))
     (schemeDeformationCategoryProjection (Λ := Λ) (k := k) (Over.mk ((U₁ ⊓ U₂).ι ≫ X.hom)))
@@ -1281,3 +1282,4 @@ end QuasiInverse
 end Deformation.Examples
 
 end
+end Stacks

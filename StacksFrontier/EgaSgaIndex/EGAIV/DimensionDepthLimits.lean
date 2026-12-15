@@ -700,11 +700,11 @@ add_to_ega "IV 10.7.1" "affine case" Ring.krullDimLE_one_iff
 add_to_ega "IV 10.7.1" "integral affine case" Ring.krullDimLE_one_iff_of_isPrime_bot
 add_to_ega "IV 10.7.3" "partial" AlgebraicGeometry.isIso_specMap_stalkMap_localization
 add_to_ega "IV 10.7.3" "partial" IsLocalization.isMaximal_of_isMaximal_under
-add_to_ega "IV 10.7.3" "partial" Ideal.map_addIdeal_le_ringJacobson
-add_to_ega "IV 10.7.3" "partial" Ideal.map_le_ringJacobson_of_add_mem
+add_to_ega "IV 10.7.3" "partial" Stacks.Ideal.map_addIdeal_le_ringJacobson
+add_to_ega "IV 10.7.3" "partial" Stacks.Ideal.map_le_ringJacobson_of_add_mem
 add_to_ega "IV 10.7.3" "partial" IsLocalization.primeSpectrumOrderIso
 add_to_ega "IV 10.7.3" "partial" Polynomial.height_eq_height_add_one
-add_to_ega "IV 10.7.3" Submonoid.addIdeal
+add_to_ega "IV 10.7.3" Stacks.Submonoid.addIdeal
 add_to_ega "IV 10.9.2" "more general"
   AlgebraicGeometry.Scheme.Hom.closedPoints_subset_preimage_closedPoints
 add_to_ega "IV 10.9.2" "open immersions" Topology.IsOpenEmbedding.preimage_closedPoints

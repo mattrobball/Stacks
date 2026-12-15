@@ -51,13 +51,15 @@ degree `k`. So no single `f` witnesses two distinct cycles.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -175,3 +177,4 @@ theorem isPrincipalDivisorCycle_add (sY : Y ⟶ D.space) (k : ℤ) {c c' : Cycle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

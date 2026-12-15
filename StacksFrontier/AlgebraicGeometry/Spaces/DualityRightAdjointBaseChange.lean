@@ -48,6 +48,7 @@ of quasi-compact and quasi-separated algebraic spaces. Write `a : D_QCoh(𝒪_Y)
 * [Stacks Project, Tag 07A7](https://stacks.math.columbia.edu/tag/07A7)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -55,16 +56,17 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-! ### The right adjoint of pushforward -/
 
@@ -194,7 +196,7 @@ def quasicoherentDerivedRightAdjointBaseChange :
           (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ Y'.property
               hY'qs g.hom) ⋙
         quasicoherentDerivedRightAdjoint hZ f hXqc hXqs hYqs :=
-  RightAdjointBaseChange.rightAdjointMate
+  CategoryTheory.RightAdjointBaseChange.rightAdjointMate
     (quasicoherentDerivedRightAdjointAdjunction hZ f hXqc hXqs hYqs
       (isQuasiCompact_of_isQuasiCompactSpace B S hS hZ Y.property hYqs hXqc f.hom)
       (isQuasiSeparated_of_isAbsolutelyQuasiSeparated_source B S hS hZ X.property hXqs f.hom))
@@ -226,3 +228,4 @@ end RightAdjointBaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -61,15 +61,17 @@ and needs no motive.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {U V W : BigFppfOver B S hS}
 
 /-- The canonical derivation `d^a` of Stacks 04CS, on the small étale site of the represented
@@ -111,7 +113,7 @@ theorem homEquiv_comp_apply_of_eq_universalDerivation (f : X' ⟶ X) (p : X ⟶ 
     (J ≫ (modulePullbackAdjunction B S hS f).homEquiv
         (sheafOfDifferentials B S hS p) N (c ≫ k)).val.app Z m =
       ((smallEtaleDirectImage B S hS f).map (universalDerivationHom B S hS p' ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app Z
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app Z
         ((structureSharpSet B S hS f).hom.app Z t) := by
   have e1 : (J ≫ (modulePullbackAdjunction B S hS f).homEquiv
         (sheafOfDifferentials B S hS p) N (c ≫ k)).val.app Z m =
@@ -134,17 +136,17 @@ theorem homEquiv_comp_apply_of_eq_universalDerivation (f : X' ⟶ X) (p : X ⟶ 
             (modulePushforward B S hS f).map k).val.app Z
           ((universalDerivation B S hS p).d t) =
       ((smallEtaleDirectImage B S hS f).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app Z
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app Z
         (((smallEtaleDirectImage B S hS f).map
             (universalDerivationHom B S hS p')).hom.app Z
           ((structureSharpSet B S hS f).hom.app Z t)) :=
     congrArg (fun z ↦ ((smallEtaleDirectImage B S hS f).map
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app Z z)
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k)).hom.app Z z)
       (hc Z t)
   exact e1.trans (e2.trans (e3.trans
-    (Sheaf.map_comp_hom_app_apply (smallEtaleDirectImage B S hS f)
+    (CategoryTheory.Sheaf.map_comp_hom_app_apply (smallEtaleDirectImage B S hS f)
       (universalDerivationHom B S hS p')
-      ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k) Z
+      ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X')).map k) Z
       ((structureSharpSet B S hS f).hom.app Z t) rfl rfl).symm))
 
 end General
@@ -176,18 +178,19 @@ theorem representedDifferentialsComparison_comp_homEquiv_representedUniversalDer
     isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS (schemeSpaceMap ψ)
       (schemeSpaceMap χ) (schemeSpaceMap ψ ≫ schemeSpaceMap χ) (𝟙 _) (by simp)
   have key : universalDerivationHom B S hS (schemeSpaceMap ψ ≫ schemeSpaceMap χ) ≫
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace U))).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS (schemeSpace U))).map
         (sheafOfDifferentialsRepresentedIso B S hS (ψ ≫ χ)).hom =
       representedUniversalDerivationHom B S hS (ψ ≫ χ) :=
-    Sheaf.hom_ext_sections fun T y ↦
+    CategoryTheory.Sheaf.hom_ext_sections fun T y ↦
       sheafOfDifferentialsRepresentedIso_hom_universalDerivation B S hS (ψ ≫ χ) T y
   refine Eq.trans (homEquiv_comp_apply_of_eq_universalDerivation B S hS (schemeSpaceMap ψ)
     (schemeSpaceMap χ) (schemeSpaceMap ψ ≫ schemeSpaceMap χ)
     (representedDifferentialsComparison B S hS χ) hc
     (sheafOfDifferentialsRepresentedIso B S hS (ψ ≫ χ)).hom Z _ x
     (representedDifferentialsComparison_representedUniversalDerivation B S hS χ Z x)) ?_
-  exact Sheaf.map_hom_app_congr (smallEtaleDirectImage B S hS (schemeSpaceMap ψ)) key Z _
+  exact CategoryTheory.Sheaf.map_hom_app_congr (smallEtaleDirectImage B S hS (schemeSpaceMap ψ)) key Z _
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

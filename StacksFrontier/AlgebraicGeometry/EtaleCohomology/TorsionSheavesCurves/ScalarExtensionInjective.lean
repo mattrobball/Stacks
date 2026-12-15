@@ -68,7 +68,7 @@ variable {k : Type u} [Field k]
 /-- The base change of `X` along `Spec A ⟶ Spec k` has a section when `A` has a `k`-point. -/
 theorem exists_section_pullback_fst {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) (A : Type u)
     [CommRing A] [Algebra k A] (φ : A →ₐ[k] k) :
-    ∃ s : X ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap k A))),
+    ∃ s : X ⟶ Limits.pullback f (Spec.map (CommRingCat.ofHom (algebraMap k A))),
       s ≫ pullback.fst _ _ = 𝟙 X := by
   have hφ : CommRingCat.ofHom (algebraMap k A) ≫ CommRingCat.ofHom (φ : A →+* k) = 𝟙 _ := by
     ext c

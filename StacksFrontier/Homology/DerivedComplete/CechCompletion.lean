@@ -17,6 +17,7 @@ public import StacksFrontier.RingTheory.Cech.Extended
 public import StacksFrontier.RingTheory.Cech.KFlat
 public import StacksFrontier.RingTheory.Cech.Tensor
 
+namespace Stacks
 section
 
 
@@ -55,7 +56,7 @@ tensor product are those of `StacksDraft.DerivedHom.derivedHomAdjunction`.
 * [Bhatt--Scholze, *Projectivity of the Witt vector affine Grassmannian*][BS]
 -/
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,15 +72,15 @@ set_option backward.isDefEq.respectTransparency false in
 /-- The isomorphism `Č(f, M) ≅ M ⊗ Č(f, R)` of Čech complexes. -/
 private noncomputable def cechTensorIso {R : Type u} [CommRing R]
     {r : ℕ} (f : Fin r → R) (M : ModuleCat.{u} R) :
-    Cech.cechComplex f M ≅
+    Root.Cech.cechComplex f M ≅
       ((tensorLeft M).mapHomologicalComplex (ComplexShape.up ℕ)).obj
-        (Cech.cechComplex f R) := by
+        (Root.Cech.cechComplex f R) := by
   refine HomologicalComplex.Hom.isoOfComponents
     (fun p => (ExtendedCech.termTensorEquiv f M p).toModuleIso) ?_
   intro p q hpq
   obtain rfl : q = p + 1 := hpq.symm
   apply ModuleCat.hom_ext
-  simpa only [Functor.mapHomologicalComplex_obj_d, Cech.cechComplex,
+  simpa only [Functor.mapHomologicalComplex_obj_d, Root.Cech.cechComplex,
     CochainComplex.of_d, ModuleCat.hom_comp, ModuleCat.hom_ofHom,
     LinearEquiv.toModuleIso_hom, curriedTensor_obj_map,
     ModuleCat.hom_whiskerLeft] using (ExtendedCech.termTensorEquiv_comm_d f M p).symm
@@ -91,15 +92,15 @@ public noncomputable def extendedCechObject_tensorIso {R : Type u} [CommRing R]
     (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).tensor.obj
         (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat R) 0).obj M),
           DerivedCategory.Q.obj
-            ((Cech.cechComplex f R).extend ComplexShape.embeddingUpNat)) ≅
+            ((Root.Cech.cechComplex f R).extend ComplexShape.embeddingUpNat)) ≅
       DerivedCategory.Q.obj
-        ((Cech.cechComplex f M).extend ComplexShape.embeddingUpNat) :=
+        ((Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat) :=
   (StacksDraft.DerivedHom.derivedHomAdjunction (R := R)).tensorIso _ _
       (Cech.kFlat_extend_cechComplex f) ≪≫
     DerivedCategory.Q.mapIso
       (StacksDraft.TorAmplitude.FaithfullyFlat.singleTensorLeftMapHomologicalComplexIso M _ ≪≫
         (HomologicalComplex.mapHomologicalComplexExtendIso (tensorLeft M)
-          (Cech.cechComplex f R) ComplexShape.embeddingUpNat).symm ≪≫
+          (Root.Cech.cechComplex f R) ComplexShape.embeddingUpNat).symm ≪≫
         (ComplexShape.embeddingUpNat.extendFunctor _).mapIso (cechTensorIso f M).symm)
 
 /-- Localizing the extended Čech object at any element of its defining ideal annihilates it:
@@ -111,7 +112,7 @@ public theorem extendedCechObject_localizedTensor_isZero
       (DerivedCategory.Q.obj ((CochainComplex.singleFunctor (ModuleCat R) 0).obj
         (ModuleCat.of R (Localization.Away g))),
        DerivedCategory.Q.obj
-        ((Cech.cechComplex f R).extend ComplexShape.embeddingUpNat))) :=
+        ((Root.Cech.cechComplex f R).extend ComplexShape.embeddingUpNat))) :=
   IsZero.of_iso (Cech.extendedCechObject_localized_isZero f g hg)
     (extendedCechObject_tensorIso f (ModuleCat.of R (Localization.Away g)))
 
@@ -126,7 +127,7 @@ namespace CechCompletion
 /-- The extended alternating Čech complex of a finite family `f`, viewed in `D(A)`. -/
 public noncomputable abbrev extendedCechObject (A : Type u) [CommRing A] {r : ℕ}
     (f : Fin r → A) : DerivedCategory (ModuleCat.{u} A) :=
-  DerivedCategory.Q.obj ((Cech.cechComplex f A).extend ComplexShape.embeddingUpNat)
+  DerivedCategory.Q.obj ((Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat)
 
 /-- The functor `K ↦ RHom_A(Č(f), K)`, where `Č(f)` is the extended alternating Čech
 complex of the finite family `f`. -/
@@ -149,7 +150,7 @@ public noncomputable def cechCompletion_localizedHomIso
           (ModuleCat.of A (Localization.Away g)))),
         (cechCompletionFunctor A f).obj K) ≅
       D.hom.obj (Opposite.op (DerivedCategory.Q.obj
-        ((Cech.cechComplex f (Localization.Away g)).extend
+        ((Root.Cech.cechComplex f (Localization.Away g)).extend
           ComplexShape.embeddingUpNat)), K) :=
   (StacksDraft.DerivedHom.derivedHomCurrying.iso _ _ K) ≪≫
     (StacksDraft.DerivedHom.derivedHomAdjunction (R := A)).hom.mapIso
@@ -164,7 +165,7 @@ end
 section
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
@@ -279,7 +280,7 @@ open MonoidalCategory
 /-- The degree-zero term of the extended Čech complex is its coefficient module. -/
 private noncomputable def cechTermZeroIso {R : Type u} [CommRing R]
     {r : ℕ} (f : Fin r → R) (M : ModuleCat.{u} R) :
-    (Cech.cechComplex f M).X 0 ≅ M := by
+    (Root.Cech.cechComplex f M).X 0 ≅ M := by
   classical
   exact ((DirectSum.linearEquivFunOnFintype R _ _).trans
     (ExtendedAlternatingCech.cechZeroEquiv f M)).toModuleIso
@@ -287,9 +288,9 @@ private noncomputable def cechTermZeroIso {R : Type u} [CommRing R]
 /-- The augmentation of the extended Čech complex to the coefficient module in degree zero. -/
 private noncomputable def cechAugmentation {R : Type u} [CommRing R]
     {r : ℕ} (f : Fin r → R) (M : ModuleCat.{u} R) :
-    (Cech.cechComplex f M).extend ComplexShape.embeddingUpNat ⟶
+    (Root.Cech.cechComplex f M).extend ComplexShape.embeddingUpNat ⟶
       (CochainComplex.singleFunctor (ModuleCat R) 0).obj M := by
-  let K := Cech.cechComplex f M
+  let K := Root.Cech.cechComplex f M
   let e := ComplexShape.embeddingUpNat
   refine HomologicalComplex.mkHomToSingle
     ((K.extendXIso e (i := 0) (i' := 0) rfl).hom ≫
@@ -345,7 +346,7 @@ private theorem cechCompletion_localizedHom_isZero
     (cechCompletion_localizedHomIso A f g K)
 
 private theorem kFlat_single_ring (A : Type u) [CommRing A] (n : ℤ) :
-    ((CochainComplex.singleFunctor (ModuleCat A) n).obj (ModuleCat.of A A)).KFlat := by
+    (Stacks.CochainComplex.KFlat ((CochainComplex.singleFunctor (ModuleCat A) n).obj (ModuleCat.of A A))) := by
   let K := (CochainComplex.singleFunctor (ModuleCat A) n).obj (ModuleCat.of A A)
   have (i : ℤ) : Module.Flat A (K.X i) := by
     by_cases hi : i = n
@@ -392,7 +393,7 @@ private theorem subsingleton_ext_of_single_hom
     (A : Type u) [CommRing A] (M : ModuleCat.{u} A)
     (E : DerivedCategory (ModuleCat.{u} A))
     (h : ∀ n : ℤ, Subsingleton ((DerivedCategory.singleFunctor (ModuleCat A) n).obj M ⟶ E))
-    (n : ℤ) : Subsingleton (DerivedCategory.Ext
+    (n : ℤ) : Subsingleton (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat A) 0).obj M) E n) := by
   let S := DerivedCategory.singleFunctors (ModuleCat A)
   let e := (S.shiftIso (-n) n 0 (neg_add_cancel n)).app M
@@ -428,7 +429,7 @@ private theorem cechCompletion_isDerivedComplete
 
 private theorem tensorIso_naturality_left {R : Type u} [CommRing R]
     (d : StacksDraft.DerivedHom.DerivedHomData R)
-    (K K' L : CochainComplex (ModuleCat R) ℤ) (hL : L.KFlat) (f : K ⟶ K') :
+    (K K' L : CochainComplex (ModuleCat R) ℤ) (hL : (Stacks.CochainComplex.KFlat L)) (f : K ⟶ K') :
     d.tensor.map (DerivedCategory.Q.map f, 𝟙 (DerivedCategory.Q.obj L)) ≫
       (d.tensorIso K' L hL).hom =
     (d.tensorIso K L hL).hom ≫ DerivedCategory.Q.map (f ▷ L) := by
@@ -504,10 +505,10 @@ private theorem subsingleton_single_cechTerm_hom_of_isDerivedComplete
     (hE : IsDerivedComplete (Ideal.span (Set.range f)) E)
     (p : ℕ) (hp : 0 < p) (n : ℤ) :
     Subsingleton ((DerivedCategory.singleFunctor (ModuleCat A) n).obj
-      ((Cech.cechComplex f A).X p) ⟶ E) := by
+      ((Root.Cech.cechComplex f A).X p) ⟶ E) := by
   classical
   change Subsingleton ((DerivedCategory.singleFunctor (ModuleCat A) n).obj
-    (ModuleCat.of A (Cech.cechTerm f A p)) ⟶ E)
+    (ModuleCat.of A (Root.Cech.cechTerm f A p)) ⟶ E)
   refine subsingleton_map_directSum_hom (DerivedCategory.singleFunctor (ModuleCat A) n)
     (fun s : { s : Finset (Fin r) // s.card = p } =>
       ModuleCat.of A (Cech.cechMod f A s.val)) E ?_
@@ -653,10 +654,10 @@ private noncomputable def tensorSingleRingXIso
 private theorem extendedCechComplex_isZero_X
     {A : Type u} [CommRing A] {r : ℕ} (f : Fin r → A) (i : ℤ)
     (hi : i < 0 ∨ (r : ℤ) + 1 ≤ i) :
-    IsZero (((Cech.cechComplex f A).extend ComplexShape.embeddingUpNat).X i) := by
+    IsZero (((Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat).X i) := by
   by_cases hn : 0 ≤ i
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = n := ⟨i.toNat, by simp [hn]⟩
-    have hs : Subsingleton (Cech.cechTerm f A n) := by
+    have hs : Subsingleton (Root.Cech.cechTerm f A n) := by
       constructor
       intro x y
       apply DirectSum.ext
@@ -666,7 +667,7 @@ private theorem extendedCechComplex_isZero_X
         simp only [Fintype.card_fin] at ht
         omega)
     exact (ModuleCat.isZero_iff_subsingleton.mpr hs).of_iso
-      ((Cech.cechComplex f A).extendXIso ComplexShape.embeddingUpNat
+      ((Root.Cech.cechComplex f A).extendXIso ComplexShape.embeddingUpNat
         (i := n) (i' := (n : ℤ)) (by simp))
   · apply HomologicalComplex.isZero_extend_X
     intro n hn'
@@ -681,12 +682,12 @@ private theorem subsingleton_single_extendedCech_hom
     (hE : IsDerivedComplete (Ideal.span (Set.range f)) E)
     (i : ℤ) (hi : i ≠ 0) (q : ℤ) :
     Subsingleton ((DerivedCategory.singleFunctor (ModuleCat A) q).obj
-      (((Cech.cechComplex f A).extend ComplexShape.embeddingUpNat).X i) ⟶ E) := by
+      (((Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat).X i) ⟶ E) := by
   by_cases hn : 0 ≤ i
   · obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = n := ⟨i.toNat, by simp [hn]⟩
     have := subsingleton_single_cechTerm_hom_of_isDerivedComplete A f E hE n (by omega) q
     exact subsingleton_hom_of_iso ((DerivedCategory.singleFunctor (ModuleCat A) q).mapIso
-      ((Cech.cechComplex f A).extendXIso ComplexShape.embeddingUpNat
+      ((Root.Cech.cechComplex f A).extendXIso ComplexShape.embeddingUpNat
         (i := n) (i' := (n : ℤ)) (by simp)))
   · exact ⟨fun a b => ((DerivedCategory.singleFunctor (ModuleCat A) q).map_isZero
       (extendedCechComplex_isZero_X f i (Or.inl (lt_of_not_ge hn)))).eq_of_src a b⟩
@@ -736,7 +737,7 @@ private theorem bijective_precomp_cechAugmentation_tensor_single
     Function.Bijective (fun g : DerivedCategory.Q.obj S ⟶ E =>
       DerivedCategory.Q.map ((cechAugmentation f (ModuleCat.of A A) ▷ S) ≫
         (λ_ S).hom) ≫ g) := by
-  let C := (Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
+  let C := (Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
   let S := (CochainComplex.singleFunctor (ModuleCat A) n).obj (ModuleCat.of A A)
   let π := (cechAugmentation f (ModuleCat.of A A) ▷ S) ≫ (λ_ S).hom
   have hε : IsIso ((cechAugmentation f (ModuleCat.of A A)).f (n - n)) := by
@@ -802,7 +803,7 @@ private theorem bijective_postcomp_cechCompletionUnit_single
       a ≫ (cechCompletionUnit A f).app E) := by
   let d := StacksDraft.DerivedHom.derivedHomAdjunction (R := A)
   let c := StacksDraft.DerivedHom.derivedHomCurrying (R := A)
-  let C := (Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
+  let C := (Root.Cech.cechComplex f A).extend ComplexShape.embeddingUpNat
   let S := (CochainComplex.singleFunctor (ModuleCat A) n).obj (ModuleCat.of A A)
   let ε : C ⟶ 𝟙_ (CochainComplex (ModuleCat A) ℤ) :=
     cechAugmentation f (ModuleCat.of A A)
@@ -825,7 +826,7 @@ private theorem bijective_postcomp_cechCompletionUnit_single
   dsimp only [Function.comp_apply]
   rw [← Category.assoc, heq, Category.assoc]
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- The homology map of a morphism from a single complex is the induced map on cycles. -/
 private theorem homologyMap_mkHomFromSingle_cycles
     {C : Type u} [Category.{v} C] [Abelian C]
@@ -845,7 +846,7 @@ private theorem homologyMap_mkHomFromSingle_cycles
   rw [← singleObjCyclesSelfIso_inv_homologyπ (ComplexShape.up ℤ) n P,
     Category.assoc, homologyπ_naturality, ← Category.assoc, hc]
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- The homology map of a morphism `P[-n] ⟶ K` from a single complex, induced by a map `u` into
 the cycles, is `u` followed by the projection of the cycles onto homology. -/
 public theorem singleObjHomologySelfIso_inv_comp_homologyMap_mkHomFromSingle
@@ -857,7 +858,7 @@ public theorem singleObjHomologySelfIso_inv_comp_homologyMap_mkHomFromSingle
       u ≫ K.homologyπ n :=
   homologyMap_mkHomFromSingle_cycles K P n u
 
-open HomologicalComplex in
+open _root_.HomologicalComplex in
 /-- Shifted copies of the ring detect zero objects in the unbounded derived category. -/
 private theorem isZero_of_single_hom_eq_zero
     (A : Type u) [Ring A] (E : DerivedCategory (ModuleCat.{u} A))
@@ -1109,7 +1110,7 @@ end
 section
 
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -1141,3 +1142,4 @@ end CechCompletion
 end
 
 end
+end Stacks

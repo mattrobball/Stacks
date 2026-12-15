@@ -46,9 +46,10 @@ group, and the shift is identified with `δ_K(m)` through [Stacks, Tag 0A7Y].
 * [Stacks Project, Tag 0A5T](https://stacks.math.columbia.edu/tag/0A5T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StacksDraft.PseudoCoherence TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StacksDraft.PseudoCoherence _root_.TopologicalSpace
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -225,7 +226,7 @@ private theorem residueExt_nontrivial_of_derivedHom_shift {A B : Type u} [CommRi
     (hIso : Nonempty ((derivedHom.{u, v} f).obj K ≅
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} B) 0).obj
         ((ModuleCat.uliftFunctor.{v} B).obj (ModuleCat.of B B)))⟦n⟧)) :
-    Nontrivial (DerivedCategory.Ext
+    Nontrivial (CategoryTheory.DerivedCategory.Ext
       ((DerivedCategory.singleFunctor (ModuleCat.{max v u} A) 0).obj
         ((ModuleCat.restrictScalars.{max v u} f).obj
           ((ModuleCat.uliftFunctor.{v} B).obj (ModuleCat.of B B)))) K (-n)) := by
@@ -245,9 +246,9 @@ private theorem residueExt_nontrivial_of_derivedHom_shift {A B : Type u} [CommRi
     (shiftFunctor C n).mapIso eSingle
   let adj := Classical.choice (restrictScalarsDerived_adj_derivedHom.{u, v} f)
   let eAdj : (F.obj (S₀⟦n⟧) ⟶ K) ≃ (S₀⟦n⟧ ⟶ G.obj K) := adj.homEquiv _ _
-  let eTarget : (F.obj (S₀⟦n⟧) ⟶ K) ≃ DerivedCategory.Ext X K (-n) :=
+  let eTarget : (F.obj (S₀⟦n⟧) ⟶ K) ≃ CategoryTheory.DerivedCategory.Ext X K (-n) :=
     (eShift.homCongr (Iso.refl K)).trans ((shiftEquiv C n).toAdjunction.homEquiv X K)
-  let e : (S₀⟦n⟧ ⟶ G.obj K) ≃ DerivedCategory.Ext X K (-n) := eAdj.symm.trans eTarget
+  let e : (S₀⟦n⟧ ⟶ G.obj K) ≃ CategoryTheory.DerivedCategory.Ext X K (-n) := eAdj.symm.trans eTarget
   have hId₀ : (𝟙 S₀ : S₀ ⟶ S₀) ≠ 0 := by
     let M := (ModuleCat.uliftFunctor.{v} B).obj (ModuleCat.of B B)
     let SF := DerivedCategory.singleFunctor (ModuleCat.{max v u} B) 0
@@ -424,3 +425,4 @@ theorem exists_height_le_of_isDualizingComplex {A : Type u} [CommRing A] [IsNoet
 end Dualizing
 
 end
+end Stacks

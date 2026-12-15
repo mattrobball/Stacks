@@ -28,9 +28,10 @@ particular these modules have at most `max ℵ₀ #Γ(U, ⊤)` isomorphism class
   the ring of sections over an affine terminal chart.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
@@ -46,6 +47,7 @@ theorem Cardinal.mk_le_of_module_finite (A M : Type u) [Ring A] [AddCommGroup M]
       exact (power_le_power_right (le_max_right _ _)).trans (power_nat_le (le_max_left _ _))
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -66,8 +68,9 @@ theorem sections_eval_injective_of_isTerminal {X : C} (hX : IsTerminal X)
 end SheafOfModules
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Two modules whose restrictions to the slice at a terminal object are isomorphic are
 isomorphic.** The slice at a terminal object is the site again, and restricting to it and back
@@ -104,9 +107,9 @@ variable {B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicS
 /-- **A finitely presented quasi-coherent module has a finite global presentation on the slice at
 an affine chart.** -/
 theorem hasFiniteGlobalPresentation_over_of_isAffine
-    (hTa : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T))
+    (hTa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T))
     (G : Modules.{u, u} B S hS F hF)
-    (hq : G.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
+    (hq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
     SheafOfModules.HasFiniteGlobalPresentation (G.over T) :=
   hasFiniteGlobalPresentation_over_of_moduleFinitePresentation B S hS F hF G
     (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF G hq) T hTa
@@ -135,15 +138,15 @@ theorem exists_injective_endUlift_over (T : (smallEtaleRingedSite B S hS F hF).C
 site of an algebraic space with an affine terminal chart `T` inject into the finite matrices over
 the ring of sections over `T`.** -/
 theorem exists_code_of_isTerminal (hT : IsTerminal T)
-    (hTa : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T)) :
+    (hTa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T)) :
     ∃ c : {G : Modules.{u, u} B S hS F hF //
-        G.IsQuasicoherentOnSite ∧ SheafOfModules.IsFinitePresentationOnSite G} →
+        (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ∧ SheafOfModules.IsFinitePresentationOnSite G} →
         (Σ n k : ℕ, Fin k → Fin n → chartRing B S hS F hF T),
       ∀ G G', c G = c G' → Nonempty (G.val ≅ G'.val) := by
   classical
   obtain ⟨f, hf⟩ := exists_injective_endUlift_over hF T
   let d : ∀ G : {G : Modules.{u, u} B S hS F hF //
-      G.IsQuasicoherentOnSite ∧ SheafOfModules.IsFinitePresentationOnSite G},
+      (Stacks.SheafOfModules.IsQuasicoherentOnSite G) ∧ SheafOfModules.IsFinitePresentationOnSite G},
       SheafOfModules.FinitePresentationData (G.val.over T) := fun G =>
     (SheafOfModules.nonempty_finitePresentationData
       (hasFiniteGlobalPresentation_over_of_isAffine hF hTa G.val G.property.1 G.property.2)).some
@@ -187,9 +190,9 @@ theorem overFunctor_map_injective_of_isTerminal (hT : IsTerminal T)
 algebraic space with an affine terminal chart `T` are determined by finitely many sections of the
 target over `T`.** -/
 theorem exists_injective_hom_of_isTerminal (hT : IsTerminal T)
-    (hTa : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T))
+    (hTa : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj T))
     (G G' : Modules.{u, u} B S hS F hF)
-    (hq : G.IsQuasicoherentOnSite) (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
+    (hq : (Stacks.SheafOfModules.IsQuasicoherentOnSite G)) (hfp : SheafOfModules.IsFinitePresentationOnSite G) :
     ∃ (n : ℕ) (w : (G ⟶ G') → (Fin n → G'.val.obj (op T))), Function.Injective w := by
   obtain ⟨d⟩ := SheafOfModules.nonempty_finitePresentationData
     (hasFiniteGlobalPresentation_over_of_isAffine hF hTa G hq hfp)
@@ -204,3 +207,4 @@ theorem exists_injective_hom_of_isTerminal (hT : IsTerminal T)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -29,9 +29,10 @@ recovers the forms of that module.
 * [Stacks Project, Tag 06Z6](https://stacks.math.columbia.edu/tag/06Z6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry
 
 universe u m
 
@@ -48,28 +49,28 @@ The value universe is `max u m` with `m` free, so that the family is available a
 universe above the universe `u` of the algebras; `m := u` recovers the values in `u` itself. -/
 public def ofLinearPresentationSite_large (d : LinearPresentation.{u, max u m} A) :
     (adequateOn.{max u m, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).FullSubcategory :=
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).FullSubcategory :=
   ⟨kernel ((moduleExtensionFunctorOn.{max u m, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))).map d.2.2),
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))).map d.2.2),
     ⟨_, _, d.2.2, ⟨presheafOfModulesUliftIso.{u, max u m}
-      (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) _⟩⟩⟩
+      (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) _⟩⟩⟩
 
 variable {A κ}
 
 /-- Every linearly adequate functor on the algebras of a site is isomorphic to one of the family
 `AdequateFunctor.ofLinearPresentationSite_large`: its presenting morphism of finite free module
 extensions comes from a map of modules, by fullness of extension of scalars on the site. -/
-public theorem exists_iso_ofLinearPresentationSite_large (hA : (Spec (CommRingCat.of A)).size < κ)
+public theorem exists_iso_ofLinearPresentationSite_large (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ)
     {F : ModuleValuedFunctorOn.{max u m, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))}
-    (hF : IsLinearlyAdequate (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) F) :
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))}
+    (hF : IsLinearlyAdequate (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) F) :
     ∃ d : LinearPresentation.{u, max u m} A,
       Nonempty (F ≅ (ofLinearPresentationSite_large.{u, m} A κ d).obj) := by
   obtain ⟨n, k, f, ⟨e⟩⟩ := hF
   let hfull := fullyFaithfulModuleExtensionFunctorOn.{max u m}
-    (BaseAlgebraObject.siteOfSpecMem (schemeSizeBelow κ) hA)
+    (BaseAlgebraObject.siteOfSpecMem (AlgebraicGeometry.schemeSizeBelow κ) hA)
   exact ⟨⟨n, k, hfull.preimage f⟩, ⟨(presheafOfModulesUliftIso.{u, max u m}
-    (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))) F).symm ≪≫
+    (algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))) F).symm ≪≫
       e ≪≫ kernelIsoOfEq (hfull.map_preimage f).symm⟩⟩
 
 /-- The linearly adequate functors form a separating family for the adequate functors on the
@@ -77,15 +78,15 @@ algebras of a site: by [Stacks, Tag 06UX] there, every adequate functor is a poi
 of a direct sum of linearly adequate functors, and each summand is isomorphic to one of the
 chosen family. -/
 public theorem isSeparating_ofLinearPresentationSite_large
-    (hA : (Spec (CommRingCat.of A)).size < κ) :
+    (hA : (AlgebraicGeometry.Scheme.size (Spec (CommRingCat.of A))) < κ) :
     (ObjectProperty.ofObj (ofLinearPresentationSite_large.{u, m} A κ)).IsSeparating := by
   classical
   intro X Y f g hfg
   apply ObjectProperty.hom_ext
-  let R := algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ))
+  let R := algebraRingDiagramOn.{u} (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ))
   obtain ⟨J, L, hL, cover, hcover⟩ :=
     exists_coproduct_linearlyAdequate_surjective_on.{max u m, u}
-      (siteAlgebraInclusion.{u, u} A (schemeSizeBelow κ)) X.obj X.property
+      (siteAlgebraInclusion.{u, u} A (AlgebraicGeometry.schemeSizeBelow κ)) X.obj X.property
   let eX : (presheafOfModulesUliftFunctor.{u, max u m} R).obj X.obj ≅ X.obj :=
     presheafOfModulesUliftIso.{u, max u m} R X.obj
   let cover' : (∐ L) ⟶ X.obj := cover ≫ eX.hom
@@ -116,3 +117,4 @@ end Site
 end AdequateFunctor
 
 end
+end Stacks

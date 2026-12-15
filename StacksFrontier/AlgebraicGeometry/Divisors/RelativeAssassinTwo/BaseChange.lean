@@ -38,13 +38,15 @@ are the pointwise condition of Tag 01TD.
 * [Stacks Project, Tag 05KL](https://stacks.math.columbia.edu/tag/05KL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 private theorem specPoint_mem_component_of_integral {K A : Type*} [Field K] [CommRing A]
     [Algebra K A] [Algebra.IsIntegral K A] (p : PrimeSpectrum A) :
@@ -59,8 +61,8 @@ private theorem specPoint_mem_component_of_integral {K A : Type*} [Field K] [Com
     isGenericPoint_def.mpr (PrimeSpectrum.closure_singleton p)⟩
 
 private theorem tensor_inl_integral_of_isAlgebraic
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    (T : Scheme.Pullback.Triplet f g)
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
     (h : letI := ((S.residueFieldCongr T.hy).inv ≫ g.residueFieldMap T.y).hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField T.s) (S'.residueField T.y)) :
     letI := T.tensorInl.hom.toAlgebra
@@ -83,15 +85,15 @@ private theorem tensor_inl_integral_of_isAlgebraic
     ext x
     change (i.comp a) x = (j.comp b) x
     have hp : CommRingCat.ofHom a ≫ T.tensorInl = CommRingCat.ofHom b ≫ T.tensorInr := by
-      simpa [a, b, Scheme.Pullback.Triplet.tensor, Scheme.Pullback.Triplet.tensorInl,
-        Scheme.Pullback.Triplet.tensorInr] using
+      simpa [a, b, AlgebraicGeometry.Scheme.Pullback.Triplet.tensor, AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInl,
+        AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInr] using
         (CategoryTheory.Limits.pushout.condition
           (f := CommRingCat.ofHom a) (g := CommRingCat.ofHom b))
     exact congrArg (fun φ : CommRingCat.Hom (CommRingCat.of K) T.tensor => φ.hom x) hp)
   have hpo : CategoryTheory.IsPushout
       (CommRingCat.ofHom a) (CommRingCat.ofHom b) T.tensorInl T.tensorInr := by
-    simpa [K, A, B, a, b, Scheme.Pullback.Triplet.tensor,
-      Scheme.Pullback.Triplet.tensorInl, Scheme.Pullback.Triplet.tensorInr,
+    simpa [K, A, B, a, b, AlgebraicGeometry.Scheme.Pullback.Triplet.tensor,
+      AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInl, AlgebraicGeometry.Scheme.Pullback.Triplet.tensorInr,
       CommRingCat.of_carrier] using
       (CategoryTheory.IsPushout.of_hasPushout
         (CommRingCat.ofHom a) (CommRingCat.ofHom b))
@@ -107,8 +109,8 @@ private theorem tensor_inl_integral_of_isAlgebraic
   exact Algebra.IsPushout.isIntegral K A B C
 
 private theorem residueField_algebraic_over_triplet_base
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
-    (T : Scheme.Pullback.Triplet f g)
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+    (T : AlgebraicGeometry.Scheme.Pullback.Triplet f g)
     (hg : ∀ y : S',
       letI := (g.residueFieldMap y).hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField (g y)) (S'.residueField y)) :
@@ -131,7 +133,7 @@ private theorem residueField_algebraic_over_triplet_base
   exact (Algebra.isAlgebraic_ringHom_iff_of_comp_eq e (RingEquiv.refl B) heq).mp (hg T.y)
 
 private theorem residueField_finite_of_locallyQuasiFinite
-    {S' S : Scheme.{u}} (g : S' ⟶ S) [LocallyQuasiFinite g] (y : S') :
+    {S' S : AlgebraicGeometry.Scheme.{u}} (g : S' ⟶ S) [AlgebraicGeometry.LocallyQuasiFinite g] (y : S') :
     letI := (g.residueFieldMap y).hom.toAlgebra
     Module.Finite (S.residueField (g y)) (S'.residueField y) := by
   let R : Type u := S.presheaf.stalk (g y)
@@ -139,7 +141,7 @@ private theorem residueField_finite_of_locallyQuasiFinite
   let φ : R →+* A := (g.stalkMap y).hom
   let : Algebra R A := φ.toAlgebra
   have : Algebra.QuasiFinite R A :=
-    RingHom.quasiFinite_algebraMap.mp (Scheme.Hom.quasiFiniteAt g y)
+    RingHom.quasiFinite_algebraMap.mp (AlgebraicGeometry.Scheme.Hom.quasiFiniteAt g y)
   let : Algebra R (IsLocalRing.ResidueField A) :=
     ((IsLocalRing.residue A).comp φ).toAlgebra
   let : Algebra A (IsLocalRing.ResidueField A) := (IsLocalRing.residue A).toAlgebra
@@ -158,31 +160,31 @@ private theorem residueField_finite_of_locallyQuasiFinite
   exact Module.Finite.of_quasiFinite
 
 private theorem specOfPoint_mem_irreducibleComponents_of_isAlgebraic
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
     (hg : ∀ s' : S',
       letI := (g.residueFieldMap s').hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField (g s')) (S'.residueField s'))
-    (x' : pullback (C := Scheme.{u}) f g) :
-    ∃ Z ∈ irreducibleComponents (Spec (Scheme.Pullback.Triplet.ofPoint x').tensor),
-      IsGenericPoint (Scheme.Pullback.SpecOfPoint x') Z := by
-  let T := Scheme.Pullback.Triplet.ofPoint x'
+    (x' : Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f g) :
+    ∃ Z ∈ irreducibleComponents (AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint x').tensor),
+      IsGenericPoint (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint x') Z := by
+  let T := AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint x'
   let : Algebra (X.residueField T.x) (T.tensor : Type u) := T.tensorInl.hom.toAlgebra
   have : Algebra.IsIntegral (X.residueField T.x) (T.tensor : Type u) :=
     tensor_inl_integral_of_isAlgebraic f g T (residueField_algebraic_over_triplet_base f g T hg)
   exact specPoint_mem_component_of_integral (K := X.residueField T.x)
-    (A := (T.tensor : Type u)) (Scheme.Pullback.SpecOfPoint x')
+    (A := (T.tensor : Type u)) (AlgebraicGeometry.Scheme.Pullback.SpecOfPoint x')
 
 /-- The inverse image of the relative assassin is the relative assassin of the pullback when all
 residue-field extensions of `g` are algebraic. -/
 private theorem preimage_relativeAssassin_eq_pullback_of_forall_isAlgebraic
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
-    [F.IsQuasicoherent] [LocallyOfFiniteType f]
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
+    [F.IsQuasicoherent] [AlgebraicGeometry.LocallyOfFiniteType f]
     (hg : ∀ s' : S',
       letI := (g.residueFieldMap s').hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField (g s')) (S'.residueField s')) :
-    (pullback.fst (C := Scheme.{u}) f g) ⁻¹' Stacks.Divisors.relativeAssassin f F =
-      Stacks.Divisors.relativeAssassin (pullback.snd (C := Scheme.{u}) f g)
-        ((Scheme.Modules.pullback (pullback.fst (C := Scheme.{u}) f g)).obj F) := by
+    (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g) ⁻¹' Stacks.Divisors.relativeAssassin f F =
+      Stacks.Divisors.relativeAssassin (pullback.snd (C := AlgebraicGeometry.Scheme.{u}) f g)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g)).obj F) := by
   ext x'
   rw [mem_relativeAssassin_pullback_iff]
   exact ⟨fun hx => ⟨hx, specOfPoint_mem_irreducibleComponents_of_isAlgebraic f g hg x'⟩,
@@ -192,11 +194,11 @@ private theorem preimage_relativeAssassin_eq_pullback_of_forall_isAlgebraic
 pulled-back module is contained in the inverse image of the original relative assassin. -/
 @[stacks 05KL "unconditional containment"]
 public theorem relativeAssassin_pullback_subset_preimage
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
-    [F.IsQuasicoherent] [LocallyOfFiniteType f] :
-    Stacks.Divisors.relativeAssassin (pullback.snd (C := Scheme.{u}) f g)
-        ((Scheme.Modules.pullback (pullback.fst (C := Scheme.{u}) f g)).obj F) ⊆
-      (pullback.fst (C := Scheme.{u}) f g) ⁻¹'
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
+    [F.IsQuasicoherent] [AlgebraicGeometry.LocallyOfFiniteType f] :
+    Stacks.Divisors.relativeAssassin (pullback.snd (C := AlgebraicGeometry.Scheme.{u}) f g)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g)).obj F) ⊆
+      (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g) ⁻¹'
         Stacks.Divisors.relativeAssassin f F :=
   fun x' hx' => ((mem_relativeAssassin_pullback_iff f g F x').mp hx').1
 
@@ -204,12 +206,12 @@ public theorem relativeAssassin_pullback_subset_preimage
 assassin back exactly. -/
 @[stacks 05KL "equality for locally quasi-finite base change"]
 public theorem preimage_relativeAssassin_eq_pullback_of_locallyQuasiFinite
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
-    [F.IsQuasicoherent] [LocallyOfFiniteType f]
-    [LocallyOfFiniteType g] [LocallyQuasiFinite g] :
-    (pullback.fst (C := Scheme.{u}) f g) ⁻¹' Stacks.Divisors.relativeAssassin f F =
-      Stacks.Divisors.relativeAssassin (pullback.snd (C := Scheme.{u}) f g)
-        ((Scheme.Modules.pullback (pullback.fst (C := Scheme.{u}) f g)).obj F) := by
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
+    [F.IsQuasicoherent] [AlgebraicGeometry.LocallyOfFiniteType f]
+    [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.LocallyQuasiFinite g] :
+    (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g) ⁻¹' Stacks.Divisors.relativeAssassin f F =
+      Stacks.Divisors.relativeAssassin (pullback.snd (C := AlgebraicGeometry.Scheme.{u}) f g)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g)).obj F) := by
   have hg : ∀ s' : S',
       let := (g.residueFieldMap s').hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField (g s')) (S'.residueField s') := by
@@ -223,16 +225,17 @@ public theorem preimage_relativeAssassin_eq_pullback_of_locallyQuasiFinite
 morphism is algebraic, then it pulls the relative assassin back exactly. -/
 @[stacks 05KL "equality for algebraic residue-field extensions"]
 public theorem preimage_relativeAssassin_eq_pullback_of_isAlgebraic_residueField
-    {X S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
-    [F.IsQuasicoherent] [LocallyOfFiniteType f]
+    {X S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (F : X.Modules)
+    [F.IsQuasicoherent] [AlgebraicGeometry.LocallyOfFiniteType f]
     (hg : ∀ s' : S',
       letI := (g.residueFieldMap s').hom.toAlgebra
       Algebra.IsAlgebraic (S.residueField (g s')) (S'.residueField s')) :
-    (pullback.fst (C := Scheme.{u}) f g) ⁻¹' Stacks.Divisors.relativeAssassin f F =
-      Stacks.Divisors.relativeAssassin (pullback.snd (C := Scheme.{u}) f g)
-        ((Scheme.Modules.pullback (pullback.fst (C := Scheme.{u}) f g)).obj F) := by
+    (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g) ⁻¹' Stacks.Divisors.relativeAssassin f F =
+      Stacks.Divisors.relativeAssassin (pullback.snd (C := AlgebraicGeometry.Scheme.{u}) f g)
+        ((AlgebraicGeometry.Scheme.Modules.pullback (pullback.fst (C := AlgebraicGeometry.Scheme.{u}) f g)).obj F) := by
   exact preimage_relativeAssassin_eq_pullback_of_forall_isAlgebraic f g F hg
 
 end AlgebraicGeometry
 
 end
+end Stacks

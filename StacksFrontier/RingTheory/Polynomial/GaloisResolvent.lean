@@ -37,6 +37,7 @@ They are built here as universal polynomials over `ℤ[γ₁, …, γₘ][u₁, 
 
 @[expose] public section
 
+namespace Stacks
 open Polynomial Finset Nat
 
 noncomputable section
@@ -574,3 +575,5 @@ theorem exists_resolventDisc_ne_zero {A : Type*} [CommRing A] [IsDomain A] (f : 
   exact absurd hsz (not_le.mpr (mod_cast hdeg))
 
 end Polynomial
+end
+end Stacks

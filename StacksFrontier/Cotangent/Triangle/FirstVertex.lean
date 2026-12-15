@@ -32,14 +32,16 @@ Proposition 08QX.
 -/
 
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
-open AlgebraicTopology Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
+open _root_.AlgebraicTopology Opposite Simplicial
 
 universe t u v w
 
 namespace CommAlgCat
+open scoped _root_.CommAlgCat
 
 /-- **The first term of the differential short complex of Tag 08SD is the degreewise extension
 of scalars of `L_{B/A}`.** Both are extensions along `ComplexShape.embeddingUpIntLE 0`: the
@@ -80,3 +82,4 @@ noncomputable def cotangentTriangle_obj₁DerivedBaseChangeIso (A : Type u) [Com
 end CommAlgCat
 
 end
+end Stacks

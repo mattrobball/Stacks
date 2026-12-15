@@ -54,12 +54,14 @@ coevaluation and evaluation are conjugated by it rather than being the original 
 
 @[expose] public section
 
-open CategoryTheory Limits MonoidalCategory GradedObject
-open CategoryTheory.GradedObject.Monoidal
+namespace Stacks
+open _root_.CategoryTheory Limits MonoidalCategory GradedObject
+open _root_.CategoryTheory.GradedObject.Monoidal
 
 universe v u
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
   [MonoidalPreadditive C] [HasZeroObject C]
@@ -88,35 +90,36 @@ the two units. -/
 @[instance_reducible]
 noncomputable def exactPairingX : ExactPairing (toGradedObject K) (toGradedObject L) :=
   letI := forgetMonoidal (C := C)
-  ExactPairing.map (HomologicalComplex.forget C (ComplexShape.up ℤ)) K L
+  CategoryTheory.ExactPairing.map (HomologicalComplex.forget C (ComplexShape.up ℤ)) K L
 
 /-- **The degreewise duals of a dual pair of complexes.** If `L` is a left dual of `K`, then
 in every degree `n` the term `L^{-n}` is a left dual of the term `K^n`. -/
 @[instance_reducible]
 noncomputable def exactPairingXApply (n : ℤ) : ExactPairing (K.X n) (L.X (-n)) :=
   letI := exactPairingX K L
-  exactPairingApply (toGradedObject K) (toGradedObject L) n
+  CategoryTheory.GradedObject.Monoidal.exactPairingApply (toGradedObject K) (toGradedObject L) n
 
 attribute [local instance] exactPairingX exactPairingXApply
 
 /-- The coevaluation of the degreewise dual pair is the degree-`n` component `ηₙ` of the
 coevaluation of the complexes. -/
 theorem exactPairingXApply_coevaluation (n : ℤ) :
-    η_ (K.X n) (L.X (-n)) = coevApply (toGradedObject K) (toGradedObject L) n :=
+    η_ (K.X n) (L.X (-n)) = CategoryTheory.GradedObject.Monoidal.coevApply (toGradedObject K) (toGradedObject L) n :=
   rfl
 
 /-- The evaluation of the degreewise dual pair is the degree-`n` component `εₙ` of the
 evaluation of the complexes. -/
 theorem exactPairingXApply_evaluation (n : ℤ) :
-    ε_ (K.X n) (L.X (-n)) = evalApply (toGradedObject K) (toGradedObject L) n :=
+    ε_ (K.X n) (L.X (-n)) = CategoryTheory.GradedObject.Monoidal.evalApply (toGradedObject K) (toGradedObject L) n :=
   rfl
 
 /-- A term of a complex with a left dual is a zero object as soon as the degreewise
 coevaluation in that degree vanishes. -/
 theorem isZero_X_of_coevApply_eq_zero (n : ℤ)
-    (h : coevApply (toGradedObject K) (toGradedObject L) n = 0) :
+    (h : CategoryTheory.GradedObject.Monoidal.coevApply (toGradedObject K) (toGradedObject L) n = 0) :
     IsZero (K.X n) :=
-  isZero_of_coevaluation_eq_zero (X := K.X n) (Y := L.X (-n))
+  CategoryTheory.GradedObject.Monoidal.isZero_of_coevaluation_eq_zero (X := K.X n) (Y := L.X (-n))
     ((exactPairingXApply_coevaluation K L n).trans h)
 
 end CochainComplex
+end Stacks

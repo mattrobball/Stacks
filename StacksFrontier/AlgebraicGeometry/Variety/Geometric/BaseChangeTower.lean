@@ -38,6 +38,7 @@ The transport statements are phrased with `Scheme.Hom.base` rather than with the
 `Scheme.homeoOfIso`, so that they rewrite against goals written in terms of morphisms.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,24 +46,25 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Iso
 
-variable {X Y : Scheme.{u}}
+variable {X Y : AlgebraicGeometry.Scheme.{u}}
 
 /-- An isomorphism of schemes is surjective on points. -/
 public theorem surjective_hom_base_of_iso (e : X ≅ Y) : Function.Surjective e.hom.base :=
-  (Scheme.homeoOfIso e).surjective
+  (AlgebraicGeometry.Scheme.homeoOfIso e).surjective
 
 /-- An isomorphism of schemes carries irreducible components to irreducible components. -/
 public theorem image_mem_irreducibleComponents_of_iso (e : X ≅ Y) {Z : Set X}
     (hZ : Z ∈ irreducibleComponents X) : e.hom.base '' Z ∈ irreducibleComponents Y := by
-  have h : (Scheme.homeoOfIso e) '' Z ∈ irreducibleComponents Y :=
+  have h : (AlgebraicGeometry.Scheme.homeoOfIso e) '' Z ∈ irreducibleComponents Y :=
     image_mem_irreducibleComponents_of_isPreirreducible_fiber _
-      (Scheme.homeoOfIso e).continuous (Scheme.homeoOfIso e).isOpenMap
+      (AlgebraicGeometry.Scheme.homeoOfIso e).continuous (AlgebraicGeometry.Scheme.homeoOfIso e).isOpenMap
       (fun _ => (Set.subsingleton_singleton.preimage
-        (Scheme.homeoOfIso e).injective).isPreirreducible)
-      (Scheme.homeoOfIso e).surjective hZ
+        (AlgebraicGeometry.Scheme.homeoOfIso e).injective).isPreirreducible)
+      (AlgebraicGeometry.Scheme.homeoOfIso e).surjective hZ
   exact h
 
 /-- The inverse image of a set under an isomorphism of schemes is its image under the inverse
@@ -70,9 +72,9 @@ isomorphism. -/
 public theorem preimage_eq_image_inv_of_iso (e : X ≅ Y) (Z : Set Y) :
     e.hom.base ⁻¹' Z = e.inv.base '' Z := by
   ext x
-  refine ⟨fun hx => ⟨e.hom.base x, hx, Scheme.hom_inv_apply e x⟩, ?_⟩
+  refine ⟨fun hx => ⟨e.hom.base x, hx, AlgebraicGeometry.Scheme.hom_inv_apply e x⟩, ?_⟩
   rintro ⟨y, hy, rfl⟩
-  rw [Set.mem_preimage, Scheme.inv_hom_apply]
+  rw [Set.mem_preimage, AlgebraicGeometry.Scheme.inv_hom_apply]
   exact hy
 
 /-- An isomorphism of schemes pulls irreducible components back to irreducible components. -/
@@ -83,7 +85,7 @@ public theorem preimage_mem_irreducibleComponents_of_iso (e : X ≅ Y) {Z : Set 
   exact image_mem_irreducibleComponents_of_iso e.symm hZ
 
 /-- Equal composites of morphisms of schemes agree on points. -/
-private theorem comp_base_apply_eq {W : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W) (h : X ⟶ W)
+private theorem comp_base_apply_eq {W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ W) (h : X ⟶ W)
     (hfg : f ≫ g = h) (x : X) : g.base (f.base x) = h.base x := by
   rw [← hfg]
   rfl
@@ -96,7 +98,7 @@ public theorem image_eq_of_image_eq_of_comm (e : X ≅ Y) (a : Y ⟶ Y) (b : X �
   have hpt : ∀ x, b.base x = e.inv.base (a.base (e.hom.base x)) := by
     intro x
     rw [show a.base (e.hom.base x) = e.hom.base (b.base x) from comp_base_apply_eq _ _ _ hcomm x,
-      Scheme.hom_inv_apply]
+      AlgebraicGeometry.Scheme.hom_inv_apply]
   rw [Set.image_congr' rfl hpt]
   change (e.inv.base ∘ a.base ∘ e.hom.base) '' (e.hom.base ⁻¹' Z) = e.hom.base ⁻¹' Z
   rw [Set.image_comp, Set.image_comp,
@@ -105,7 +107,7 @@ public theorem image_eq_of_image_eq_of_comm (e : X ≅ Y) (a : Y ⟶ Y) (b : X �
 
 /-- An equality of inverse images along a factorization of a morphism through a comparison
 isomorphism descends to an equality of inverse images along the morphism itself. -/
-public theorem preimage_eq_of_comp_eq {W : Scheme.{u}} (e : X ≅ Y) (p : Y ⟶ W) (q : X ⟶ W)
+public theorem preimage_eq_of_comp_eq {W : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y) (p : Y ⟶ W) (q : X ⟶ W)
     (hq : e.hom ≫ p = q) (T : Set W) (Z : Set Y)
     (hT : q.base ⁻¹' T = e.hom.base ⁻¹' Z) : p.base ⁻¹' T = Z := by
   refine Set.preimage_injective.mpr (surjective_hom_base_of_iso e) ?_
@@ -117,7 +119,7 @@ end Iso
 
 section Tower
 
-variable {X S E K : Scheme.{u}}
+variable {X S E K : AlgebraicGeometry.Scheme.{u}}
 
 /-- Base change along a morphism presented as a composite, performed in two steps. -/
 public noncomputable def baseChangeTowerIsoTo (f : X ⟶ S) (g : E ⟶ S) (h : K ⟶ E)
@@ -158,3 +160,4 @@ end Tower
 end AlgebraicGeometry
 
 end
+end Stacks

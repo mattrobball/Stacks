@@ -52,6 +52,7 @@ Mathlib has no predicate for regular ring maps, so `IsRegularAlgebra` encodes on
 * [Stacks Project, Tag 07F3](https://stacks.math.columbia.edu/tag/07F3)
 -/
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TensorProduct
 
 /-- An object `X` of the under-category `Under (CommRingCat.of R)` (i.e. an
@@ -499,7 +500,7 @@ instance prodUnderFunctor_preservesFilteredColimit (R₁ R₂ : CommRingCat)
     PreservesColimit (F.prod G) (prodUnderFunctor R₁ R₂) := by
   -- Reflect along `Under.forget` and `forget CommRingCat` to the `Type`-level statement
   -- `prodUnderForget_type_preservesColimit`.
-  have : IsConnected (I × J) := IsFiltered.isConnected (I × J)
+  have : CategoryTheory.IsConnected (I × J) := IsFiltered.isConnected (I × J)
   have : IsFiltered (I × J) := inferInstance
   -- `forget CommRingCat` preserves the filtered colimit (universe-shrunk to the `Type 0`
   -- shape `I × J`).
@@ -576,3 +577,4 @@ theorem pt_product
     --      ≅ prodObj _ (Under.mk …₁) (Under.mk …₂)  (`hiso₁`, `hiso₂` via `prodObj_congr`)
     --      ≅ Under.mk (prodMap …)                    (`prodObj_mk_iso`).
     exact ⟨e ≪≫ prodObj_congr _ _ hiso₁ hiso₂ ≪≫ prodObj_mk_iso R₁ R₂ Λ₁ Λ₂⟩
+end Stacks

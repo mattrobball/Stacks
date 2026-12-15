@@ -36,9 +36,10 @@ of opens and an equality of their underlying sets — are not interchangeable by
 * [Stacks Project, Tag 0F89](https://stacks.math.columbia.edu/tag/0F89)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite TopologicalSpace
+open _root_.CategoryTheory Opposite _root_.TopologicalSpace
 open Stacks.AlgebraicGeometry.IdealPowerColimit
 
 universe u
@@ -46,6 +47,7 @@ universe u
 noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The Noetherian case of the substantial direction of [Stacks, Tag 0F89], for morphisms out
 of finite locally free modules.** Let `X` be a Noetherian scheme with a finite affine open
@@ -53,10 +55,10 @@ covering `U`, and for each `j` let `θ j : 𝓔 j ⟶ 𝒪_X` be a morphism out 
 module whose image is a sheaf of ideals cutting out the complement of `U j`.  Then `X` has the
 resolution property. -/
 theorem hasResolutionProperty_of_isNoetherian_of_support_idealSheafDataOfHom
-    {X : Scheme.{u}} [IsNoetherian X] {m : ℕ} (U : Fin m → X.Opens) (E : Fin m → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {m : ℕ} (U : Fin m → X.Opens) (E : Fin m → X.Modules)
     (hE : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E j))
     (θ : ∀ j, E j ⟶ structureModule X) (hqc : ∀ j, (E j).IsQuasicoherent)
-    (hU : ∀ j, IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
+    (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
     (hsupp : ∀ j,
       (((@idealSheafDataOfHom X (E j) (hqc j) (θ j)).support.compl : X.Opens)) = U j) :
     HasResolutionProperty X :=
@@ -68,10 +70,10 @@ theorem hasResolutionProperty_of_isNoetherian_of_support_idealSheafDataOfHom
 /-- The same as `hasResolutionProperty_of_isNoetherian_of_support_idealSheafDataOfHom` with the
 condition on the vanishing loci read as an equality of sets. -/
 theorem hasResolutionProperty_of_isNoetherian_of_coe_support_idealSheafDataOfHom
-    {X : Scheme.{u}} [IsNoetherian X] {m : ℕ} (U : Fin m → X.Opens) (E : Fin m → X.Modules)
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] {m : ℕ} (U : Fin m → X.Opens) (E : Fin m → X.Modules)
     (hE : ∀ j, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E j))
     (θ : ∀ j, E j ⟶ structureModule X) (hqc : ∀ j, (E j).IsQuasicoherent)
-    (hU : ∀ j, IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
+    (hU : ∀ j, AlgebraicGeometry.IsAffineOpen (U j)) (hcov : ⨆ j, U j = ⊤)
     (hsupp : ∀ j,
       (((@idealSheafDataOfHom X (E j) (hqc j) (θ j)).support : Set X)) = ((U j : Set X))ᶜ) :
     HasResolutionProperty X := by
@@ -86,3 +88,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

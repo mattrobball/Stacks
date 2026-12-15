@@ -76,9 +76,10 @@ based category of its own structure functor are equal only up to unfolding that 
 * [Stacks Project, Tag 06IZ](https://stacks.math.columbia.edu/tag/06IZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Functor
+open _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 namespace Deformation
 
@@ -285,7 +286,7 @@ private theorem associatedImage_eq_comp (ξ : FormalObject 𝓕.p)
       BasedFunctor.comp (associatedMorphism hpre.cofibered ξ P).toBasedFunctor
         (toIsomorphismClasses 𝓕 hpre.cofibered) := by
   classical
-  refine BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
   let φ := toIsomorphismClasses 𝓕 hpre.cofibered
   let hq := categoryOfElements_projection_isCofibered (isomorphismClasses 𝓕 hpre.cofibered)
   let a := associatedMorphism hpre.cofibered ξ P
@@ -417,3 +418,4 @@ end
 end Deformation
 
 end
+end Stacks

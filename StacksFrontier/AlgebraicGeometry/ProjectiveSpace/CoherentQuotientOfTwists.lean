@@ -86,10 +86,10 @@ a finite-type quasi-coherent module as a quotient of a finite direct sum of nega
 powers of an ample invertible module. -/
 @[stacks 01YS "assertion (1)"]
 theorem exists_epi_biproduct_tensorPowModule (n : ℕ) (S : Scheme.{u}) [IsAffine S] (k : ℤ)
-    (F : (projectiveSpaceOver n S).Modules) (hFqc : F.IsQuasicoherent)
+    (F : (AlgebraicGeometry.projectiveSpaceOver n S).Modules) (hFqc : F.IsQuasicoherent)
     (hFft : SheafOfModules.IsFiniteType.{u, u, u} F) :
     ∃ (r : ℕ) (d : Fin r → ℤ)
-      (b : Bicone fun j : Fin r => tensorPowModule (projectiveSpaceOver n S)
+      (b : Limits.Bicone fun j : Fin r => tensorPowModule (AlgebraicGeometry.projectiveSpaceOver n S)
         (projectiveSpaceTwistingSheaf n S) (d j))
       (_ : b.IsBilimit) (p : b.pt ⟶ F), Epi p ∧ ∀ j, d j ≤ k := by
   obtain ⟨T, r, d, b, hb, he, hexact, hX3, hqc, hd⟩ :=
@@ -110,9 +110,9 @@ A coherent module is quasi-coherent and of finite type over any ringed space, so
 that a finite-type quasi-coherent module on `ℙⁿ_R` is coherent, which is how the source passes
 between the two — is [Stacks, Tag 01XZ] and is not needed here. -/
 theorem exists_epi_biproduct_of_isCoherent (n : ℕ) (S : Scheme.{u}) [IsAffine S] (k : ℤ)
-    (F : (projectiveSpaceOver n S).Modules) [F.IsCoherent] :
+    (F : (AlgebraicGeometry.projectiveSpaceOver n S).Modules) [(Root.SheafOfModules.IsCoherent F)] :
     ∃ (r : ℕ) (d : Fin r → ℤ)
-      (b : Bicone fun j : Fin r => tensorPowModule (projectiveSpaceOver n S)
+      (b : Limits.Bicone fun j : Fin r => tensorPowModule (AlgebraicGeometry.projectiveSpaceOver n S)
         (projectiveSpaceTwistingSheaf n S) (d j))
       (_ : b.IsBilimit) (p : b.pt ⟶ F), Epi p ∧ ∀ j, d j ≤ k :=
   exists_epi_biproduct_tensorPowModule n S k F
@@ -128,10 +128,10 @@ with `G` quasi-coherent, and the degrees `dⱼ` below any prescribed integer. Th
 coherence of `G` from [Stacks, Tag 01Y0]; quasi-coherence is what clause (8) of
 [Stacks, Tag 01Q3] delivers directly. -/
 theorem exists_shortExact_biproduct_tensorPowModule (n : ℕ) (S : Scheme.{u}) [IsAffine S] (k : ℤ)
-    (F : (projectiveSpaceOver n S).Modules) (hFqc : F.IsQuasicoherent)
+    (F : (AlgebraicGeometry.projectiveSpaceOver n S).Modules) (hFqc : F.IsQuasicoherent)
     (hFft : SheafOfModules.IsFiniteType.{u, u, u} F) :
-    ∃ (T : ShortComplex (projectiveSpaceOver n S).Modules) (r : ℕ) (d : Fin r → ℤ)
-      (b : Bicone fun j : Fin r => tensorPowModule (projectiveSpaceOver n S)
+    ∃ (T : ShortComplex (AlgebraicGeometry.projectiveSpaceOver n S).Modules) (r : ℕ) (d : Fin r → ℤ)
+      (b : Limits.Bicone fun j : Fin r => tensorPowModule (AlgebraicGeometry.projectiveSpaceOver n S)
         (projectiveSpaceTwistingSheaf n S) (d j))
       (_ : b.IsBilimit) (_ : T.X₂ ≅ b.pt),
       T.ShortExact ∧ T.X₃ = F ∧ T.X₁.IsQuasicoherent ∧ ∀ j, d j ≤ k := by

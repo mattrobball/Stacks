@@ -122,7 +122,7 @@ section Noetherian
 [Stacks, Tag 06VT] is an equivalence. -/
 @[stacks 09T4 "equivalence"]
 theorem derivedQuasicoherentComparison_isEquivalence_of_isNoetherian (X : Scheme.{u})
-    [IsNoetherian X] : (derivedQuasicoherentComparison.{u + 1} X).IsEquivalence :=
+    [AlgebraicGeometry.IsNoetherian X] : (derivedQuasicoherentComparison.{u + 1} X).IsEquivalence :=
   derivedQuasicoherentComparison_isEquivalence_of_affineOpenCompatible X
     (noetherianAffineOpenPushforwardCompatible X)
 
@@ -130,7 +130,7 @@ theorem derivedQuasicoherentComparison_isEquivalence_of_isNoetherian (X : Scheme
 `RQ_X`: any total right derived functor of the coherator `Q_X : Mod(𝒪_X) ⥤ QCoh(𝒪_X)` of
 [Stacks, Tag 077P], restricted to the complexes with quasi-coherent cohomology. -/
 @[stacks 09T4 "identification of the quasi-inverse"]
-theorem derivedCoherator_isoInv_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X]
+theorem derivedCoherator_isoInv_of_isNoetherian (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X]
     (RQ : DerivedCategory (SheafOfModules.{u} X.ringCatSheaf) ⥤
       DerivedCategory (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
     (RQUnit : (modulesCoherator X).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
@@ -150,7 +150,7 @@ theorem derivedCoherator_isoInv_of_isNoetherian (X : Scheme.{u}) [IsNoetherian X
 the restriction of the total right derived functor `Stacks.DerivedQCoh.schemeDerivedCoherator` of
 the coherator to the complexes with quasi-coherent cohomology. -/
 @[stacks 09T4 "identification of the quasi-inverse"]
-theorem derivedCoherator_isoInv_of_isNoetherian' (X : Scheme.{u}) [IsNoetherian X] :
+theorem derivedCoherator_isoInv_of_isNoetherian' (X : Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] :
     letI := derivedQuasicoherentComparison_isEquivalence_of_isNoetherian X
     Nonempty ((DerivedCategoryB.derivedCategoryB
         (SheafOfModules.isQuasicoherent X.ringCatSheaf)).ι ⋙ schemeDerivedCoherator.{u + 1} X ≅

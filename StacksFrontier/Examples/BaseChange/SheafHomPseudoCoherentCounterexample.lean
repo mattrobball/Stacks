@@ -97,7 +97,7 @@ theorem isPullback : IsPullback g (𝟙 X') (𝟙 X) g := IsPullback.id_vert g
 /-- The square `g ≫ 𝟙 X = 𝟙 X' ≫ g` of underlying morphisms of ringed spaces commutes. -/
 theorem sq : g.toLRSHom.toShHom ≫ (Scheme.Hom.toLRSHom (𝟙 X)).toShHom =
     (Scheme.Hom.toLRSHom (𝟙 X')).toShHom ≫ g.toLRSHom.toShHom :=
-  comp_toShHom_of_comm isPullback.w
+  AlgebraicGeometry.comp_toShHom_of_comm isPullback.w
 
 /-- `E = (ℤ/2)~`, as an object of `D(𝒪_X)`. -/
 abbrev E : DerivedCategory X.Modules :=
@@ -148,7 +148,7 @@ theorem isZero_homology_target :
     ((derivedPullback g.toLRSHom.toShHom).obj E)
     (DerivedCategory.Q.obj ((pullbackComplex g.toLRSHom.toShHom).obj G)) 0 0
     isLE_pullback_E isGE_pullback_G
-  have h' := isGE_derivedPushforward_obj_modules (𝟙 X') _ (0 - 0) h
+  have h' := AlgebraicGeometry.isGE_derivedPushforward_obj_modules (𝟙 X') _ (0 - 0) h
   exact DerivedCategory.isZero_of_isGE _ (0 - 0) (-1) (by omega) (hX := h')
 /-- Every term of the free resolution of `ℤ/2` over `ℤ/4` is finite free. -/
 private theorem isFiniteFree_resolution_X (n : ℤ) :
@@ -182,7 +182,7 @@ def gIso : DerivedCategory.Q.obj G ≅
 /-- **`R𝓗om(E, 𝒪_X) ≅ E`**. -/
 def sheafHomIso : ((derivedSheafHom X.sheaf).obj (op E)).obj (DerivedCategory.Q.obj G) ≅ E :=
   ((derivedSheafHom X.sheaf).obj (op E)).mapIso gIso ≪≫
-    affinePseudoCoherentDerivedSheafHomIso R _ _ isPseudoCoherent_two
+    AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R _ _ isPseudoCoherent_two
       ⟨0, inferInstance⟩ ≪≫
     (tilde.functor R).mapDerivedCategory.mapIso
       ((StacksDraft.DerivedHom.derivedHomAdjunction (R := ZMod 4)).hom.mapIso
@@ -227,7 +227,7 @@ theorem not_isZero_homology_source :
   have e₂ := asIso ((Stacks.DerivedPullback.derivedPullbackComplexComparison
     g.toLRSHom.toShHom).app
       (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj resolution.cochainComplex))
-  have e₃ := DerivedCategory.Q.mapIso ((tildePullbackComplexIso R R' φ).app
+  have e₃ := DerivedCategory.Q.mapIso ((AlgebraicGeometry.tildePullbackComplexIso R R' φ).app
     resolution.cochainComplex)
   have e₄ := (DerivedCategory.homologyFunctorFactors X'.Modules (-1)).app
     (((tilde.functor R').mapHomologicalComplex (ComplexShape.up ℤ)).obj
@@ -251,15 +251,15 @@ theorem not_isZero_homology_source :
 /-- **The base-change map of case (2) of Stacks 08IE is not an isomorphism** for
 `S = X = Spec ℤ/4`, `f = id`, `E = (ℤ/2)~`, `𝒢^• = 𝒪_X` and `g : Spec ℤ/2 ⟶ Spec ℤ/4`. -/
 theorem not_isIso_sheafHomFlatBaseChangeMap :
-    ¬ IsIso (sheafHomFlatBaseChangeMap (𝟙 X) g (𝟙 X') g sq E G) := fun hiso =>
+    ¬ IsIso (AlgebraicGeometry.sheafHomFlatBaseChangeMap (𝟙 X) g (𝟙 X') g sq E G) := fun hiso =>
   not_isZero_homology_source (isZero_homology_target.of_iso
     ((DerivedCategory.homologyFunctor X'.Modules (-1)).mapIso
-      (@asIso _ _ _ _ (sheafHomFlatBaseChangeMap (𝟙 X) g (𝟙 X') g sq E G) hiso)))
+      (@asIso _ _ _ _ (AlgebraicGeometry.sheafHomFlatBaseChangeMap (𝟙 X) g (𝟙 X') g sq E G) hiso)))
 
 /-- `E = (ℤ/2)~` is pseudo-coherent. -/
-theorem isPseudoCoherent_E : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E :=
+theorem isPseudoCoherent_E : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E :=
   (Stacks.Cohomology.TorAmplitude.isPseudoCoherent_iff_isPseudoCoherent' E).1
-    ((isPseudoCoherent_mapDerivedCategory_tilde_iff _).2 isPseudoCoherent_two)
+    ((AlgebraicGeometry.isPseudoCoherent_mapDerivedCategory_tilde_iff _).2 isPseudoCoherent_two)
 
 /-- The terms of `𝒢^• = 𝒪_X[0]` are quasi-coherent. -/
 theorem isQuasicoherent_G (n : ℤ) : (G.X n).IsQuasicoherent := by
@@ -272,9 +272,9 @@ theorem isQuasicoherent_G (n : ℤ) : (G.X n).IsQuasicoherent := by
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 _ n hn)
 
 /-- The terms of `𝒢^• = 𝒪_X[0]` are flat over `S = X`. -/
-theorem isFlatOver_G (n : ℤ) : IsFlatOver (Scheme.Hom.toLRSHom (𝟙 X)).toShHom (G.X n) :=
-  ProperFlatBaseChange.isFlatOver_singleDegreeComplex (𝟙 X) _
-    (fun x => (isFlatOverAt_unit_iff_isFlatAt (𝟙 X) x).mpr
+theorem isFlatOver_G (n : ℤ) : AlgebraicGeometry.IsFlatOver (Scheme.Hom.toLRSHom (𝟙 X)).toShHom (G.X n) :=
+  AlgebraicGeometry.ProperFlatBaseChange.isFlatOver_singleDegreeComplex (𝟙 X) _
+    (fun x => (AlgebraicGeometry.isFlatOverAt_unit_iff_isFlatAt (𝟙 X) x).mpr
       ((Flat.iff_flat_stalkMap (𝟙 X)).mp inferInstance x)) n
 
 /-- `𝒢^• = 𝒪_X[0]` is strictly concentrated in degrees `≥ 0`. -/
@@ -299,11 +299,11 @@ theorem not_forall_isIso_sheafHomFlatBaseChangeMap_of_isPseudoCoherent :
       (_ : IsPullback g' f' f g) (_ : QuasiCompact f) (_ : QuasiSeparated f)
       (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
         f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
-      (E : DerivedCategory X.Modules) (_ : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
+      (E : DerivedCategory X.Modules) (_ : AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E)
       (G : CochainComplex X.Modules ℤ) (a b : ℤ) (_ : G.IsStrictlyGE a) (_ : G.IsStrictlyLE b)
       (_ : ∀ n : ℤ, (G.X n).IsQuasicoherent)
-      (_ : ∀ n : ℤ, IsFlatOver f.toLRSHom.toShHom (G.X n)),
-      IsIso (sheafHomFlatBaseChangeMap f g f' g' sq E G) := fun h =>
+      (_ : ∀ n : ℤ, AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom (G.X n)),
+      IsIso (AlgebraicGeometry.sheafHomFlatBaseChangeMap f g f' g' sq E G) := fun h =>
   not_isIso_sheafHomFlatBaseChangeMap (h (𝟙 X) g (𝟙 X') g isPullback inferInstance inferInstance
     sq E isPseudoCoherent_E G 0 0 isStrictlyGE_G isStrictlyLE_G isQuasicoherent_G isFlatOver_G)
 

@@ -40,6 +40,7 @@ objects (`AlgebraicTopology.constantCosimplicialCochainComplex`), which occurs i
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -47,6 +48,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace AlgebraicTopology
+open scoped _root_.AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C]
 
@@ -80,7 +82,7 @@ differential out of degree `n` is the alternating sum of `n + 2` copies of the i
 `0` for even `n` and `𝟙` for odd `n` by
 `AlgebraicTopology.constantAlternatingCofaceMapComplex_d`. -/
 public abbrev constantAlternatingCofaceMapComplex (X : C) : CochainComplex C ℕ :=
-  (alternatingCofaceMapComplex C).obj ((CosimplicialObject.const C).obj X)
+  (AlgebraicTopology.alternatingCofaceMapComplex C).obj ((CosimplicialObject.const C).obj X)
 
 /-- Every term of the Moore complex of a constant cosimplicial object is the object itself. -/
 public theorem constantAlternatingCofaceMapComplex_X (X : C) (n : ℕ) :
@@ -88,11 +90,11 @@ public theorem constantAlternatingCofaceMapComplex_X (X : C) (n : ℕ) :
 
 private theorem constantAlternatingCofaceMapComplex_d_eq (X : C) (n : ℕ) :
     (constantAlternatingCofaceMapComplex X).d n (n + 1) =
-      AlternatingCofaceMapComplex.objD ((CosimplicialObject.const C).obj X) n := by
-  change (CochainComplex.of _ _ (AlternatingCofaceMapComplex.d_squared _)).d n (n + 1) = _
+      AlgebraicTopology.AlternatingCofaceMapComplex.objD ((CosimplicialObject.const C).obj X) n := by
+  change (CochainComplex.of _ _ (AlgebraicTopology.AlternatingCofaceMapComplex.d_squared _)).d n (n + 1) = _
   exact CochainComplex.of_d
     (fun n : ℕ ↦ ((CosimplicialObject.const C).obj X).obj (.mk n))
-    (AlternatingCofaceMapComplex.objD ((CosimplicialObject.const C).obj X)) n
+    (AlgebraicTopology.AlternatingCofaceMapComplex.objD ((CosimplicialObject.const C).obj X)) n
 
 private theorem constantAlternatingCofaceMapComplex_sum_id (X : C) (n : ℕ) :
     (∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • (𝟙 X : X ⟶ X)) = (if Even n then 0 else 𝟙 X) := by
@@ -174,3 +176,4 @@ end Abelian
 end AlgebraicTopology
 
 end
+end Stacks

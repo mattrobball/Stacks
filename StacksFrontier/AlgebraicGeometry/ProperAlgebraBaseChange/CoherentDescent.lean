@@ -238,7 +238,7 @@ setting of [Stacks, Tag 0897] — `A` Noetherian, `B` of finite type over `A`, `
 half is the finite type, for which see `isFiniteType_descendedModule_of_finite_sections`. -/
 theorem isCoherent_descendedModule [IsNoetherianRing A] [Algebra.FiniteType A B] [IsProper f]
     (hft : (descendedModule 𝓑 hc A B f F e hqc).IsFiniteType) :
-    (descendedModule 𝓑 hc A B f F e hqc).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (descendedModule 𝓑 hc A B f F e hqc)) :=
   have := isQuasicoherent_descendedModule 𝓑 hc A B f F e hqc
   have := hft
   Stacks.AlgebraicGeometry.CoherenceCriteria.isCoherent_of_isQuasicoherent_of_isFiniteType _
@@ -251,7 +251,7 @@ theorem isCoherent_descendedModule_of_finite_sections [IsNoetherianRing A]
     (hsec : ∀ V : X.affineOpens,
       Module.Finite Γ(scheme A B f, proj A B f ⁻¹ᵁ (V : X.Opens))
         Γ(descendedModule 𝓑 hc A B f F e hqc, proj A B f ⁻¹ᵁ (V : X.Opens))) :
-    (descendedModule 𝓑 hc A B f F e hqc).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (descendedModule 𝓑 hc A B f F e hqc)) :=
   isCoherent_descendedModule 𝓑 hc A B f F e hqc
     (isFiniteType_descendedModule_of_finite_sections 𝓑 hc A B f F e hqc hsec)
 
@@ -273,7 +273,7 @@ theorem isCoherent_descendedModule_of_finite_sections_realisation [IsNoetherianR
     (hfin : ∀ V : X.affineOpens,
       Module.Finite (𝓑.ungradedSheaf.obj.obj (Opposite.op (V : X.Opens)))
         ((F.ungradedSheafModule hc).val.obj (Opposite.op (V : X.Opens)))) :
-    (descendedModule 𝓑 hc A B f F e hqc).IsCoherent :=
+    (Root.SheafOfModules.IsCoherent (descendedModule 𝓑 hc A B f F e hqc)) :=
   isCoherent_descendedModule_of_finite_sections 𝓑 hc A B f F e hqc fun V =>
     finite_sections_descendedModule_of_finite_sections_realisation 𝓑 hc A B f F e hqc
       (V : X.Opens) (hfin V)

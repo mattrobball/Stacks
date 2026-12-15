@@ -76,13 +76,15 @@ Nothing here raises a compiler limit or disables a linter.
 * [Stacks Project, Tag 084U](https://stacks.math.columbia.edu/tag/084U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### The base-change homomorphism of presentations -/
 
@@ -283,27 +285,27 @@ schemes. -/
 theorem isPullback_specMap_presentationBaseChange (φ : R →+* A)
     (g : Fin n → MvPolynomial (Fin n) R) :
     IsPullback
-      (Spec.map (CommRingCat.ofHom
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (presentationStructureHom (fun k => MvPolynomial.map φ (g k)))))
-      (Spec.map (CommRingCat.ofHom (presentationBaseChangeHom φ g)))
-      (Spec.map (CommRingCat.ofHom φ))
-      (Spec.map (CommRingCat.ofHom (presentationStructureHom g))) :=
-  isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_presentationBaseChange φ g)
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationBaseChangeHom φ g)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g))) :=
+  AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_presentationBaseChange φ g)
 
 /-- **The square of a base-changed polynomial presentation is Cartesian on functors of points.**
 The Cartesian square of spectra of
 `AlgebraicGeometry.Space.isPullback_specMap_presentationBaseChange`, read on the functors of
 points over the big fppf site of a scheme `S`, is again Cartesian: the functor of points of a
 scheme preserves Cartesian squares. -/
-theorem isPullback_schemePointsMap_presentationBaseChange (B : BigFppfSite.{u}) (S : Scheme.{u})
+theorem isPullback_schemePointsMap_presentationBaseChange (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (φ : R →+* A) (g : Fin n → MvPolynomial (Fin n) R) :
     IsPullback
-      (schemePointsMap B S hS (Spec.map (CommRingCat.ofHom
+      (schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
         (presentationStructureHom (fun k => MvPolynomial.map φ (g k))))))
-      (schemePointsMap B S hS (Spec.map (CommRingCat.ofHom (presentationBaseChangeHom φ g))))
-      (schemePointsMap B S hS (Spec.map (CommRingCat.ofHom φ)))
+      (schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationBaseChangeHom φ g))))
+      (schemePointsMap B S hS (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ)))
       (schemePointsMap B S hS
-        (Spec.map (CommRingCat.ofHom (presentationStructureHom g)))) :=
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (presentationStructureHom g)))) :=
   isPullback_schemePointsMap B S hS (isPullback_specMap_presentationBaseChange φ g)
 
 end Pushout
@@ -311,3 +313,4 @@ end Pushout
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -79,7 +79,7 @@ theorem isFiniteType_of_isFinitePresentationOnSite {C : Type u} [Category.{v} C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{w}} (M : SheafOfModules.{w} R)
     [∀ U : C, HasWeakSheafify (J.over U) AddCommGrpCat.{w}]
     [∀ U : C, (J.over U).WEqualsLocallyBijective AddCommGrpCat.{w}]
-    (h : M.IsFinitePresentationOnSite) : M.IsFiniteType :=
+    (h : (SheafOfModules.IsFinitePresentationOnSite M)) : M.IsFiniteType :=
   have := h
   Stacks.SheafOfModules.isFiniteType_of_isFiniteTypeOnSite M inferInstance
 
@@ -117,7 +117,7 @@ end Stacks.CoherentModulesWitness
 
 namespace AlgebraicGeometry.Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **A module which is not of finite type on the big fppf site of an algebraic stack is not
 coherent.**  Coherence contains condition (1) of Stacks 0GR5, which contains finite type.
@@ -126,10 +126,10 @@ This is the shape a negative witness for `AlgebraicGeometry.Stack.IsCoherent` wo
 module on the site of a stack failing `SheafOfModules.IsFiniteTypeOnSite`, as
 `Stacks.CoherentModulesWitness.nodalPushforwardUnit` fails it on the Zariski site of a
 scheme. -/
-theorem not_isCoherent_of_not_isFiniteTypeOnSite {𝒳 : AlgebraicStacks.{u, v} B S hS}
-    {M : SheafOfModules.{w} (ringStructureSheafCore B S hS 𝒳.val.val.p
+theorem _root_.Stacks.AlgebraicGeometry.Stack.not_isCoherent_of_not_isFiniteTypeOnSite {𝒳 : Stacks.AlgebraicGeometry.Stack.AlgebraicStacks.{u, v} B S hS}
+    {M : SheafOfModules.{w} (Stacks.AlgebraicGeometry.Stack.ringStructureSheafCore B S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids B.topology le_rfl)}
-    (hM : ¬ M.IsFiniteTypeOnSite) : ¬ IsCoherent B S hS 𝒳 M :=
+    (hM : ¬ (Stacks.SheafOfModules.IsFiniteTypeOnSite M)) : ¬ Stacks.AlgebraicGeometry.Stack.IsCoherent B S hS 𝒳 M :=
   fun h ↦ hM h.1.2
 
 end AlgebraicGeometry.Stack

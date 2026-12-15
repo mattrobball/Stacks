@@ -23,9 +23,11 @@ the componentwise descriptions that make the instance usable: `kernelIsoApply`,
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Category Limits
 
 namespace CategoryTheory.GradedObject
+open scoped _root_.CategoryTheory.GradedObject
 
 universe w v' u' v u
 
@@ -36,21 +38,21 @@ section Limits
 variable {J : Type u'} [Category.{v'} J] (F : J ⥤ GradedObject β C)
 
 /-- A cone of graded objects is limit if it is so in each degree. -/
-def isLimitOfEval (s : Cone F) (hs : ∀ b, IsLimit ((eval b).mapCone s)) : IsLimit s where
-  lift t b := (hs b).lift ((eval b).mapCone t)
-  fac t j := funext fun b => (hs b).fac ((eval b).mapCone t) j
-  uniq t m hm := funext fun b => (hs b).uniq ((eval b).mapCone t) (m b) fun j => congr($(hm j) b)
+def isLimitOfEval (s : Cone F) (hs : ∀ b, IsLimit ((CategoryTheory.GradedObject.eval b).mapCone s)) : IsLimit s where
+  lift t b := (hs b).lift ((CategoryTheory.GradedObject.eval b).mapCone t)
+  fac t j := funext fun b => (hs b).fac ((CategoryTheory.GradedObject.eval b).mapCone t) j
+  uniq t m hm := funext fun b => (hs b).uniq ((CategoryTheory.GradedObject.eval b).mapCone t) (m b) fun j => congr($(hm j) b)
 
-variable [∀ b, HasLimit (F ⋙ eval b)]
+variable [∀ b, HasLimit (F ⋙ CategoryTheory.GradedObject.eval b)]
 
 /-- A cone for a functor `F : J ⥤ GradedObject β C` given in each degree `b` by the limit
 of `F ⋙ eval b`. -/
 @[simps]
 noncomputable def coneOfHasLimitEval : Cone F where
-  pt b := limit (F ⋙ eval b)
+  pt b := limit (F ⋙ CategoryTheory.GradedObject.eval b)
   π :=
-    { app := fun j b => limit.π (F ⋙ eval b) j
-      naturality := fun _ _ φ => funext fun b => (id_comp _).trans (limit.w (F ⋙ eval b) φ).symm }
+    { app := fun j b => limit.π (F ⋙ CategoryTheory.GradedObject.eval b) j
+      naturality := fun _ _ φ => funext fun b => (id_comp _).trans (limit.w (F ⋙ CategoryTheory.GradedObject.eval b) φ).symm }
 
 /-- The cone `coneOfHasLimitEval F` is limit. -/
 noncomputable def isLimitConeOfHasLimitEval : IsLimit (coneOfHasLimitEval F) :=
@@ -58,7 +60,7 @@ noncomputable def isLimitConeOfHasLimitEval : IsLimit (coneOfHasLimitEval F) :=
 
 instance : HasLimit F := ⟨⟨⟨_, isLimitConeOfHasLimitEval F⟩⟩⟩
 
-instance (b : β) : PreservesLimit F (eval b) :=
+instance (b : β) : PreservesLimit F (CategoryTheory.GradedObject.eval b) :=
   preservesLimit_of_preserves_limit_cone (isLimitConeOfHasLimitEval F) (limit.isLimit _)
 
 end Limits
@@ -68,21 +70,21 @@ section Colimits
 variable {J : Type u'} [Category.{v'} J] (F : J ⥤ GradedObject β C)
 
 /-- A cocone of graded objects is colimit if it is so in each degree. -/
-def isColimitOfEval (s : Cocone F) (hs : ∀ b, IsColimit ((eval b).mapCocone s)) : IsColimit s where
-  desc t b := (hs b).desc ((eval b).mapCocone t)
-  fac t j := funext fun b => (hs b).fac ((eval b).mapCocone t) j
-  uniq t m hm := funext fun b => (hs b).uniq ((eval b).mapCocone t) (m b) fun j => congr($(hm j) b)
+def isColimitOfEval (s : Cocone F) (hs : ∀ b, IsColimit ((CategoryTheory.GradedObject.eval b).mapCocone s)) : IsColimit s where
+  desc t b := (hs b).desc ((CategoryTheory.GradedObject.eval b).mapCocone t)
+  fac t j := funext fun b => (hs b).fac ((CategoryTheory.GradedObject.eval b).mapCocone t) j
+  uniq t m hm := funext fun b => (hs b).uniq ((CategoryTheory.GradedObject.eval b).mapCocone t) (m b) fun j => congr($(hm j) b)
 
-variable [∀ b, HasColimit (F ⋙ eval b)]
+variable [∀ b, HasColimit (F ⋙ CategoryTheory.GradedObject.eval b)]
 
 /-- A cocone for a functor `F : J ⥤ GradedObject β C` given in each degree `b` by the colimit
 of `F ⋙ eval b`. -/
 @[simps]
 noncomputable def coconeOfHasColimitEval : Cocone F where
-  pt b := colimit (F ⋙ eval b)
+  pt b := colimit (F ⋙ CategoryTheory.GradedObject.eval b)
   ι :=
-    { app := fun j b => colimit.ι (F ⋙ eval b) j
-      naturality := fun _ _ φ => funext fun b => (colimit.w (F ⋙ eval b) φ).trans (comp_id _).symm }
+    { app := fun j b => colimit.ι (F ⋙ CategoryTheory.GradedObject.eval b) j
+      naturality := fun _ _ φ => funext fun b => (colimit.w (F ⋙ CategoryTheory.GradedObject.eval b) φ).trans (comp_id _).symm }
 
 /-- The cocone `coconeOfHasColimitEval F` is colimit. -/
 noncomputable def isColimitCoconeOfHasColimitEval : IsColimit (coconeOfHasColimitEval F) :=
@@ -90,7 +92,7 @@ noncomputable def isColimitCoconeOfHasColimitEval : IsColimit (coconeOfHasColimi
 
 instance : HasColimit F := ⟨⟨⟨_, isColimitCoconeOfHasColimitEval F⟩⟩⟩
 
-instance (b : β) : PreservesColimit F (eval b) := preservesColimit_of_preserves_colimit_cocone
+instance (b : β) : PreservesColimit F (CategoryTheory.GradedObject.eval b) := preservesColimit_of_preserves_colimit_cocone
   (isColimitCoconeOfHasColimitEval F) (colimit.isColimit _)
 
 end Colimits
@@ -106,18 +108,18 @@ instance [HasFiniteColimits C] : HasFiniteColimits (GradedObject β C) := ⟨fun
 
 variable (b : β)
 
-instance [HasLimitsOfShape J C] : PreservesLimitsOfShape J (eval (C := C) b) := ⟨inferInstance⟩
-instance [HasColimitsOfShape J C] : PreservesColimitsOfShape J (eval (C := C) b) :=
+instance [HasLimitsOfShape J C] : PreservesLimitsOfShape J (CategoryTheory.GradedObject.eval (C := C) b) := ⟨inferInstance⟩
+instance [HasColimitsOfShape J C] : PreservesColimitsOfShape J (CategoryTheory.GradedObject.eval (C := C) b) :=
   ⟨inferInstance⟩
-instance [HasFiniteLimits C] : PreservesFiniteLimits (eval (C := C) b) := ⟨fun _ => inferInstance⟩
-instance [HasFiniteColimits C] : PreservesFiniteColimits (eval (C := C) b) :=
+instance [HasFiniteLimits C] : PreservesFiniteLimits (CategoryTheory.GradedObject.eval (C := C) b) := ⟨fun _ => inferInstance⟩
+instance [HasFiniteColimits C] : PreservesFiniteColimits (CategoryTheory.GradedObject.eval (C := C) b) :=
   ⟨fun _ => inferInstance⟩
 
 instance [HasFiniteLimits C] {X Y : GradedObject β C} (f : X ⟶ Y) [Mono f] (b : β) :
-    Mono (f b) := inferInstanceAs (Mono ((eval b).map f))
+    Mono (f b) := inferInstanceAs (Mono ((CategoryTheory.GradedObject.eval b).map f))
 
 instance [HasFiniteColimits C] {X Y : GradedObject β C} (f : X ⟶ Y) [Epi f] (b : β) :
-    Epi (f b) := inferInstanceAs (Epi ((eval b).map f))
+    Epi (f b) := inferInstanceAs (Epi ((CategoryTheory.GradedObject.eval b).map f))
 
 /-- A morphism of graded objects which is a monomorphism in each degree is a monomorphism. -/
 lemma mono_of_mono_apply {X Y : GradedObject β C} (f : X ⟶ Y) (hf : ∀ b, Mono (f b)) : Mono f where
@@ -141,7 +143,7 @@ section ZeroMorphisms
 
 variable [HasZeroMorphisms C]
 
-instance eval_preservesZeroMorphisms (b : β) : (eval (C := C) b).PreservesZeroMorphisms where
+instance eval_preservesZeroMorphisms (b : β) : (CategoryTheory.GradedObject.eval (C := C) b).PreservesZeroMorphisms where
 
 /-- A graded object is zero iff it is so in each degree. -/
 lemma isZero_iff (X : GradedObject β C) : IsZero X ↔ ∀ b, IsZero (X b) := by
@@ -173,7 +175,7 @@ variable {X Y : GradedObject β C}
 
 @[simp] lemma sub_apply (f g : X ⟶ Y) (b : β) : (f - g) b = f b - g b := rfl
 
-instance eval_additive (b : β) : (eval (C := C) b).Additive where
+instance eval_additive (b : β) : (CategoryTheory.GradedObject.eval (C := C) b).Additive where
 
 end Preadditive
 
@@ -183,12 +185,12 @@ variable [HasZeroMorphisms C] [HasEqualizers C] {X Y : GradedObject β C}
 
 /-- Kernels of morphisms of graded objects are computed degreewise. -/
 noncomputable def kernelIsoApply (f : X ⟶ Y) (b : β) : kernel f b ≅ kernel (f b) :=
-  PreservesKernel.iso (eval b) f
+  PreservesKernel.iso (CategoryTheory.GradedObject.eval b) f
 
 @[reassoc (attr := simp)]
 lemma kernelIsoApply_hom_ι (f : X ⟶ Y) (b : β) :
     (kernelIsoApply f b).hom ≫ kernel.ι (f b) = kernel.ι f b := by
-  simpa [kernelIsoApply] using kernelComparison_comp_ι f (eval b)
+  simpa [kernelIsoApply] using kernelComparison_comp_ι f (CategoryTheory.GradedObject.eval b)
 
 @[reassoc (attr := simp)]
 lemma kernelIsoApply_inv_ι (f : X ⟶ Y) (b : β) :
@@ -202,12 +204,12 @@ variable [HasZeroMorphisms C] [HasCoequalizers C] {X Y : GradedObject β C}
 
 /-- Cokernels of morphisms of graded objects are computed degreewise. -/
 noncomputable def cokernelIsoApply (f : X ⟶ Y) (b : β) : cokernel f b ≅ cokernel (f b) :=
-  PreservesCokernel.iso (eval b) f
+  PreservesCokernel.iso (CategoryTheory.GradedObject.eval b) f
 
 @[reassoc (attr := simp)]
 lemma π_cokernelIsoApply_inv (f : X ⟶ Y) (b : β) :
     cokernel.π (f b) ≫ (cokernelIsoApply f b).inv = cokernel.π f b := by
-  simpa [cokernelIsoApply] using π_comp_cokernelComparison f (eval b)
+  simpa [cokernelIsoApply] using π_comp_cokernelComparison f (CategoryTheory.GradedObject.eval b)
 
 @[reassoc (attr := simp)]
 lemma π_cokernelIsoApply_hom (f : X ⟶ Y) (b : β) :
@@ -235,25 +237,26 @@ noncomputable instance abelian : Abelian (GradedObject β C) where
 variable (S : ShortComplex (GradedObject β C))
 
 /-- A short complex of graded objects is exact if it is so in each degree. -/
-lemma exact_of_componentwise_exact (hS : ∀ b, (S.map (eval b)).Exact) : S.Exact := by
+lemma exact_of_componentwise_exact (hS : ∀ b, (S.map (CategoryTheory.GradedObject.eval b)).Exact) : S.Exact := by
   simp only [ShortComplex.exact_iff_isZero_homology, isZero_iff] at hS ⊢
-  exact fun b => .of_iso (hS b) (S.mapHomologyIso (eval b)).symm
+  exact fun b => .of_iso (hS b) (S.mapHomologyIso (CategoryTheory.GradedObject.eval b)).symm
 
 /-- A short complex of graded objects is exact iff it is so in each degree. -/
-lemma exact_iff_componentwise_exact : S.Exact ↔ ∀ b, (S.map (eval b)).Exact :=
-  ⟨fun h b => h.map (eval b), exact_of_componentwise_exact S⟩
+lemma exact_iff_componentwise_exact : S.Exact ↔ ∀ b, (S.map (CategoryTheory.GradedObject.eval b)).Exact :=
+  ⟨fun h b => h.map (CategoryTheory.GradedObject.eval b), exact_of_componentwise_exact S⟩
 
 /-- A short complex of graded objects is short exact if it is so in each degree. -/
-lemma shortExact_of_componentwise_shortExact (h : ∀ b, (S.map (eval b)).ShortExact) :
+lemma shortExact_of_componentwise_shortExact (h : ∀ b, (S.map (CategoryTheory.GradedObject.eval b)).ShortExact) :
     S.ShortExact where
   mono_f := mono_of_mono_apply _ fun b => (h b).mono_f
   epi_g := epi_of_epi_apply _ fun b => (h b).epi_g
   exact := exact_of_componentwise_exact _ fun b => (h b).exact
 
 /-- A short complex of graded objects is short exact iff it is so in each degree. -/
-lemma shortExact_iff_componentwise_shortExact : S.ShortExact ↔ ∀ b, (S.map (eval b)).ShortExact :=
-  ⟨fun h b => h.map_of_exact (eval b), shortExact_of_componentwise_shortExact S⟩
+lemma shortExact_iff_componentwise_shortExact : S.ShortExact ↔ ∀ b, (S.map (CategoryTheory.GradedObject.eval b)).ShortExact :=
+  ⟨fun h b => h.map_of_exact (CategoryTheory.GradedObject.eval b), shortExact_of_componentwise_shortExact S⟩
 
 end Abelian
 
 end CategoryTheory.GradedObject
+end Stacks

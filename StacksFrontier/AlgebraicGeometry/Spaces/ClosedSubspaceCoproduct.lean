@@ -48,17 +48,19 @@ of the coproduct injections are pairwise disjoint on points and cover `|∐ Z_i|
 * [Stacks Project, Tag 0ERS](https://stacks.math.columbia.edu/tag/0ERS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {B S hS} {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {I : Type u} (Z : I → Subfunctor Y)
   (hZ : ∀ i, IsClosedSubspace B S hS (Z i))
@@ -107,15 +109,15 @@ include hZ in
 `W` at most that of `U`. -/
 theorem exists_atlas_closedSubspace_size_le {U : BigFppfOver B S hS} (a : yoneda.obj U ⟶ Y)
     (hasurj : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a)
     (haet : (MorphismProperty.presheaf (MorphismProperty.inverseImage
-      (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) a) (i : I) :
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) a) (i : I) :
     ∃ (W : BigFppfOver B S hS) (b : yoneda.obj W ⟶ (Z i).toFunctor),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+        (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@Etale.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
-      ((BigFppfOver.toScheme B S hS).obj W).size ≤ ((BigFppfOver.toScheme B S hS).obj U).size := by
+        (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme B S hS))) b ∧
+      (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj W)) ≤ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) := by
   have hrep := (hZ i).2.1
   have hpb := (hrep.isPullback a).flip
   refine ⟨hrep.pullback a, hrep.fst a,
@@ -133,11 +135,11 @@ theorem isAlgebraicSpace_closedSubspacesCoproduct (hY : IsAlgebraicSpace B S hS 
     (hI : #I < B.cutoff) : IsAlgebraicSpace B S hS (closedSubspacesCoproduct Z hZ).obj := by
   obtain ⟨U, a, hasurj, haet⟩ := hY.exists_atlas
   choose W b hbsurj hbet hbsize using exists_atlas_closedSubspace_size_le Z hZ a hasurj haet
-  have hU : ((BigFppfOver.toScheme B S hS).obj U).size < B.cutoff := U.left.property
+  have hU : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) < B.cutoff := U.left.property
   exact isAlgebraicSpace_coproduct_of_size_le B S hS (fun i ↦ (Z i).toFunctor)
     (fun i ↦ (hZ i).1) (closedSubspacesCoproduct Z hZ) (closedSubspacesCoproductι Z hZ)
     (isColimitClosedSubspacesCoproduct Z hZ) W b hbsurj hbet (Equiv.refl I)
-    (μ := max ((BigFppfOver.toScheme B S hS).obj U).size #I)
+    (μ := max (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U)) #I)
     (le_max_of_le_left (Scheme.aleph0_le_size _)) (max_lt hU hI) (le_max_right _ _)
     (fun i ↦ le_max_of_le_left (hbsize i))
 
@@ -171,7 +173,7 @@ theorem isQuasiCompact_closedSubspacesCoproductDesc :
     (isColimitClosedSubspacesCoproduct Z hZ) (fun i ↦ (hZ i).1)
     (isAlgebraicSpace_closedSubspacesCoproduct Z hZ hY hI) hY _ (fun i ↦ ?_) fun T hT g ↦ ?_
   · simpa using isQuasiCompact_of_isClosedImmersion' B S hS (hZ i).2
-  · have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
+  · have _ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hT
     have _ : CompactSpace (points B S hS (yoneda.obj T)) := compactSpace_points_yoneda B S hS T
     have hK : IsCompact (Set.range (pointsMap B S hS (yoneda.obj T) g)) :=
       isCompact_range (continuous_pointsMap B S hS g)
@@ -216,7 +218,7 @@ theorem disjoint_range_pointsMap_closedSubspacesCoproductι {i j : I} (hij : i �
     Sheaf.isEmpty_toScheme_of_eq_of_ne _ (isColimitClosedSubspacesCoproduct Z hZ) (Ne.symm hij)
       _ _ (h1.trans (hα.trans (hβ.symm.trans h2.symm)))
   have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj r.siteObject) :=
-    inferInstanceAs (Nonempty (Spec (CommRingCat.of r.carrier)))
+    inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (CommRingCat.of r.carrier)))
   exact hT.elim hne.some
 
 include hY hI hfin in
@@ -225,7 +227,7 @@ theorem universallyClosed_closedSubspacesCoproductDesc :
     UniversallyClosed B S hS (closedSubspacesCoproductDesc Z hZ hY) := by
   intro T hT g
   set d := closedSubspacesCoproductDesc Z hZ hY
-  let m : ∀ i, pullback g (Z i).ι ⟶ pullback g d := fun i ↦
+  let m : ∀ i, Limits.pullback g (Z i).ι ⟶ Limits.pullback g d := fun i ↦
     pullback.map g (Z i).ι g d (𝟙 T) (closedSubspacesCoproductι Z hZ i).hom (𝟙 Y)
       (by simp) (by simp [d])
   have hm : ∀ i, m i ≫ pullback.fst g d = pullback.fst g (Z i).ι := fun i ↦ by simp [m]
@@ -273,3 +275,4 @@ theorem isProper_closedSubspacesCoproductDesc :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

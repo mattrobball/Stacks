@@ -88,7 +88,7 @@ lying in `S`, and a morphism `(s : X → X') ⟶ (t : X → X'')` is an arrow `a
 `S`. The diagrams `rightDiagram F S X` and `leftDiagram F S X` send `s : X → X'`, resp.
 `s : X' → X`, to `F(X')`. -/
 
-open StacksDerivedShift (RightFractionCat LeftFractionCat rightDiagram leftDiagram)
+open _root_.Stacks.StacksDerivedShift (RightFractionCat LeftFractionCat rightDiagram leftDiagram)
 
 /-! ## The identity objects of `X/S` and `S/X` -/
 
@@ -105,12 +105,12 @@ def leftIdObj (S : MorphismProperty D) [S.ContainsIdentities] (X : D) : LeftFrac
 /-- If `S` admits a left calculus of fractions, the category `X/S` is filtered. -/
 theorem isFiltered_rightCat (S : MorphismProperty D) [S.HasLeftCalculusOfFractions] (X : D) :
     IsFiltered (RightFractionCat S X) :=
-  IsFiltered.of_equivalence (S.underEquivStructuredArrow X)
+  IsFiltered.of_equivalence ((CategoryTheory.MorphismProperty.underEquivStructuredArrow S X))
 
 /-- If `S` admits a right calculus of fractions, the category `S/X` is cofiltered. -/
 theorem isCofiltered_leftCat (S : MorphismProperty D) [S.HasRightCalculusOfFractions] (X : D) :
     IsCofiltered (LeftFractionCat S X) :=
-  IsCofiltered.of_equivalence (S.overEquivCostructuredArrow X)
+  IsCofiltered.of_equivalence ((CategoryTheory.MorphismProperty.overEquivCostructuredArrow S X))
 
 /-! ## Colimits of diagrams inverting all morphisms
 
@@ -315,7 +315,7 @@ private theorem exists_coequalizing_mem (S : MorphismProperty D) [S.HasLeftCalcu
 in `S` to an object of `I`, then `JISObj S I X` is filtered. -/
 theorem rightCore_JIS_isFiltered (S : MorphismProperty D)
     [S.HasLeftCalculusOfFractions]
-    (hSat : S.IsSaturatedMultiplicative) (I : Set D) (X : D)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) (I : Set D) (X : D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X ⟶ X'), S s ∧ X' ∈ I) :
     IsFiltered (JISObj S I X) := by
   -- Left cancellation for the saturated multiplicative system `S` admitting a left
@@ -371,7 +371,7 @@ is final. -/
 theorem rightCore_JISincl_final (S : MorphismProperty D)
     [S.HasLeftCalculusOfFractions]
     [∀ X : D, IsFiltered (RightFractionCat S X)]
-    (hSat : S.IsSaturatedMultiplicative) (I : Set D) (X : D)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) (I : Set D) (X : D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X ⟶ X'), S s ∧ X' ∈ I) :
     (JISincl S I X).Final := by
   have : IsFiltered (JISObj S I X) := rightCore_JIS_isFiltered S hSat I X h1
@@ -400,7 +400,7 @@ isomorphism whenever `X ∈ I`. -/
 theorem rightCore (F : D ⥤ D') (S : MorphismProperty D)
     [S.HasLeftCalculusOfFractions]
     [∀ X : D, IsFiltered (RightFractionCat S X)]
-    (hSat : S.IsSaturatedMultiplicative)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S))
     (I : Set D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X ⟶ X'), S s ∧ X' ∈ I)
     (h2 : ∀ ⦃X X' : D⦄ (s : X ⟶ X'), S s → X ∈ I → X' ∈ I → IsIso (F.map s))
@@ -622,7 +622,7 @@ private theorem exists_equalizing_mem (S : MorphismProperty D) [S.HasRightCalcul
 in `S` from an object of `P`, then `JPSObj S P X` is cofiltered. -/
 theorem leftCore_JPS_isCofiltered (S : MorphismProperty D)
     [S.HasRightCalculusOfFractions]
-    (hSat : S.IsSaturatedMultiplicative) (P : Set D) (X : D)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) (P : Set D) (X : D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X' ⟶ X), S s ∧ X' ∈ P) :
     IsCofiltered (JPSObj S P X) := by
   -- dual cancellation: if `q, p ≫ q ∈ S` then `p ∈ S`; proved via the localization and
@@ -680,7 +680,7 @@ is initial. -/
 theorem leftCore_JPSincl_initial (S : MorphismProperty D)
     [S.HasRightCalculusOfFractions]
     [∀ X : D, IsCofiltered (LeftFractionCat S X)]
-    (hSat : S.IsSaturatedMultiplicative) (P : Set D) (X : D)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S)) (P : Set D) (X : D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X' ⟶ X), S s ∧ X' ∈ P) :
     (JPSincl S P X).Initial := by
   have : IsCofiltered (JPSObj S P X) := leftCore_JPS_isCofiltered S hSat P X h1
@@ -710,7 +710,7 @@ diagram `leftDiagram F S X` has a limit cone `c` such that every functor `yoneda
 theorem leftCore (F : D ⥤ D') (S : MorphismProperty D)
     [S.HasRightCalculusOfFractions]
     [∀ X : D, IsCofiltered (LeftFractionCat S X)]
-    (hSat : S.IsSaturatedMultiplicative)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S))
     (P : Set D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X' ⟶ X), S s ∧ X' ∈ P)
     (h2 : ∀ ⦃X X' : D⦄ (s : X ⟶ X'), S s → X ∈ P → X' ∈ P → IsIso (F.map s))
@@ -775,24 +775,24 @@ Then `RF` is everywhere defined, and every `X ∈ I` computes `RF`. -/
 theorem rightDerived_everywhereDefined_and_computes
     (F : D ⥤ D') (S : MorphismProperty D)
     [S.HasLeftCalculusOfFractions]
-    (hSat : S.IsSaturatedMultiplicative)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S))
     (I : Set D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X ⟶ X'), S s ∧ X' ∈ I)
     (h2 : ∀ ⦃X X' : D⦄ (s : X ⟶ X'), S s → X ∈ I → X' ∈ I → IsIso (F.map s)) :
-    F.IsRightDerivable S ∧ ∀ X ∈ I, F.ComputesRightDerived S X := by
+    (CategoryTheory.Functor.IsRightDerivable F S) ∧ ∀ X ∈ I, (CategoryTheory.Functor.ComputesRightDerived F S X) := by
   have := isFiltered_rightCat S
   have core := rightCore F S hSat I h1 h2
   refine ⟨fun X => ?_, fun X hX => ?_⟩
   · obtain ⟨c, -, hhom, -⟩ := core X
-    rw [Functor.exists_isRightDerivedValueAt_iff]
-    exact EssentiallyConstantInd.IsEssentiallyConstantInd.of_equivalence
-      ⟨c, EssentiallyConstantInd.exists_isEssentiallyConstantWith_of_isColimit_coyoneda c hhom⟩
-      (S.underToStructuredArrow X) (𝟭 D') (Iso.refl _)
+    rw [CategoryTheory.Functor.exists_isRightDerivedValueAt_iff]
+    exact CategoryTheory.EssentiallyConstantInd.IsEssentiallyConstantInd.of_equivalence
+      ⟨c, CategoryTheory.EssentiallyConstantInd.exists_isEssentiallyConstantWith_of_isColimit_coyoneda c hhom⟩
+      ((CategoryTheory.MorphismProperty.underToStructuredArrow S X)) (𝟭 D') (Iso.refl _)
   · obtain ⟨c, -, hhom, hiso⟩ := core X
-    rw [Functor.computesRightDerived_iff]
-    exact EssentiallyConstantInd.exists_isIso_of_equivalence (S.underToStructuredArrow X) (𝟭 D')
+    rw [CategoryTheory.Functor.computesRightDerived_iff]
+    exact CategoryTheory.EssentiallyConstantInd.exists_isIso_of_equivalence ((CategoryTheory.MorphismProperty.underToStructuredArrow S X)) (𝟭 D')
       (Iso.refl _) (i₀ := rightIdObj S X) (Iso.refl _)
-      ⟨c, EssentiallyConstantInd.exists_isEssentiallyConstantWith_of_isColimit_coyoneda c hhom,
+      ⟨c, CategoryTheory.EssentiallyConstantInd.exists_isEssentiallyConstantWith_of_isColimit_coyoneda c hhom,
         hiso hX⟩
 
 /-- Let `S` be a saturated multiplicative system on `D` admitting a right calculus of fractions,
@@ -805,24 +805,24 @@ Then `LF` is everywhere defined, and every `X ∈ P` computes `LF`. -/
 theorem leftDerived_everywhereDefined_and_computes
     (F : D ⥤ D') (S : MorphismProperty D)
     [S.HasRightCalculusOfFractions]
-    (hSat : S.IsSaturatedMultiplicative)
+    (hSat : (CategoryTheory.MorphismProperty.IsSaturatedMultiplicative S))
     (P : Set D)
     (h1 : ∀ X : D, ∃ (X' : D) (s : X' ⟶ X), S s ∧ X' ∈ P)
     (h2 : ∀ ⦃X X' : D⦄ (s : X ⟶ X'), S s → X ∈ P → X' ∈ P → IsIso (F.map s)) :
-    F.IsLeftDerivable S ∧ ∀ X ∈ P, F.ComputesLeftDerived S X := by
+    (CategoryTheory.Functor.IsLeftDerivable F S) ∧ ∀ X ∈ P, (CategoryTheory.Functor.ComputesLeftDerived F S X) := by
   have := isCofiltered_leftCat S
   have core := leftCore F S hSat P h1 h2
   refine ⟨fun X => ?_, fun X hX => ?_⟩
   · obtain ⟨c, -, hhom, -⟩ := core X
-    rw [Functor.exists_isLeftDerivedValueAt_iff]
-    exact EssentiallyConstantPro.IsEssentiallyConstantPro.of_equivalence
-      ⟨c, EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isColimit_yoneda c hhom⟩
-      (S.overToCostructuredArrow X) (𝟭 D') (Iso.refl _)
+    rw [CategoryTheory.Functor.exists_isLeftDerivedValueAt_iff]
+    exact CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantPro.of_equivalence
+      ⟨c, CategoryTheory.EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isColimit_yoneda c hhom⟩
+      ((CategoryTheory.MorphismProperty.overToCostructuredArrow S X)) (𝟭 D') (Iso.refl _)
   · obtain ⟨c, -, hhom, hiso⟩ := core X
-    rw [Functor.computesLeftDerived_iff]
-    exact EssentiallyConstantPro.exists_isIso_of_equivalence (S.overToCostructuredArrow X) (𝟭 D')
+    rw [CategoryTheory.Functor.computesLeftDerived_iff]
+    exact CategoryTheory.EssentiallyConstantPro.exists_isIso_of_equivalence ((CategoryTheory.MorphismProperty.overToCostructuredArrow S X)) (𝟭 D')
       (Iso.refl _) (i₀ := leftIdObj S X) (Iso.refl _)
-      ⟨c, EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isColimit_yoneda c hhom,
+      ⟨c, CategoryTheory.EssentiallyConstantPro.exists_isEssentiallyConstantWith_of_isColimit_yoneda c hhom,
         hiso hX⟩
 
 end Stacks.DerivedFunctor.Computing

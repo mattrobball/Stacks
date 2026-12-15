@@ -74,8 +74,8 @@ constant sheaf on `ℤ`, which corepresents it. -/
 theorem rightAcyclic_Γ_of_ext_eq_zero (F : Sheaf J AddCommGrpCat.{max u w})
     (hF : ∀ (n : ℕ) (e : Ext.{max u w} ((constantSheaf J AddCommGrpCat.{max u w}).obj
       (AddCommGrpCat.of (ULift.{max u w} ℤ))) F (n + 1)), e = 0) :
-    (Sheaf.Γ J AddCommGrpCat.{max u w}).rightAcyclic F := by
-  rw [rightAcyclic_iff_isZero_rightDerived]
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ J AddCommGrpCat.{max u w}) F) := by
+  rw [CategoryTheory.rightAcyclic_iff_isZero_rightDerived]
   intro p hp
   obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : p ≠ 0)
   have : Subsingleton (Ext.{max u w} ((constantSheaf J AddCommGrpCat.{max u w}).obj
@@ -109,7 +109,7 @@ higher `Ext` out of the constant sheaf on `ℤ` vanishes because that sheaf is t
 of a sectionwise torsion-free presheaf (`Stacks.SheafOfModules.ext_eq_zero_of_isTorsionFree`). -/
 theorem rightAcyclic_Γ_toSheaf_obj_of_injective (R : Sheaf J RingCat.{r})
     (I : SheafOfModules.{max u r w} R) [Injective I] :
-    (Sheaf.Γ J AddCommGrpCat.{max u r w}).rightAcyclic ((SheafOfModules.toSheaf R).obj I) :=
+    (CategoryTheory.Functor.rightAcyclic (Sheaf.Γ J AddCommGrpCat.{max u r w}) ((SheafOfModules.toSheaf R).obj I)) :=
   rightAcyclic_Γ_of_ext_eq_zero.{w₁, w₂, max r w} J _ fun n e =>
     Stacks.SheafOfModules.ext_eq_zero_of_isTorsionFree.{max u r w, max u w, r, v, u} J R I _
       (ModuleSheafCohomology.isTorsionFree_sheafify J _

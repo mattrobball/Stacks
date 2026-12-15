@@ -35,6 +35,7 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -45,7 +46,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry Opposite Simplicial
+open _root_.CategoryTheory _root_.AlgebraicGeometry Opposite Simplicial
 
 universe u
 
@@ -109,3 +110,4 @@ theorem mem_affineAmbientObjects_wholeSpaceSystem (n e : ℕ) :
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

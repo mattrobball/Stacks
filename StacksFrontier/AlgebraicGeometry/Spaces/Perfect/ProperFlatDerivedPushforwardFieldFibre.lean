@@ -33,6 +33,7 @@ it.
 * [Stacks Project, Tag 0733](https://stacks.math.columbia.edu/tag/0733)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
@@ -43,7 +44,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
@@ -51,12 +52,13 @@ universe u
 -- with the standard model in which the derived functors used here are stated
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 attribute [local instance] isGrothendieckAbelian_modules
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **`Hom(𝒪, M)` vanishes with the global sections of `M`**: morphisms out of the structure
 sheaf are global sections (`Stacks.Cohomology.SiteModules.unitSectionsAddEquiv`). -/
@@ -67,13 +69,13 @@ theorem isZero_homModule_unit_of_isZero_globalSections {F : (BigFppfOver B S hS)
     (M : Modules.{u, u} B S hS F hF)
     (h : IsZero ((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).obj M)) :
-    IsZero ((homModule (SheafOfModules.unit _) ρ).obj M) := by
+    IsZero ((CategoryTheory.homModule (SheafOfModules.unit _) ρ).obj M) := by
   have hsec : Subsingleton M.sections := ModuleCat.subsingleton_of_isZero h
-  have hs : Subsingleton (HomFrom (SheafOfModules.unit
+  have hs : Subsingleton (CategoryTheory.HomFrom (SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)) M ρ) :=
-    ⟨fun a b => HomFrom.ext
+    ⟨fun a b => CategoryTheory.HomFrom.ext
       ((Stacks.Cohomology.SiteModules.unitSectionsAddEquiv _ M).injective (Subsingleton.elim _ _))⟩
-  have : Subsingleton ((homModule (SheafOfModules.unit _) ρ).obj M) := hs
+  have : Subsingleton ((CategoryTheory.homModule (SheafOfModules.unit _) ρ).obj M) := hs
   exact ModuleCat.isZero_of_subsingleton _
 
 variable {X Y : AlgebraicSpaces B S hS}
@@ -94,7 +96,7 @@ theorem isZero_homModule_homology_smallEtaleDerivedModulePullback_derivedModuleP
             schemeSpace p.siteObject ⟶ Y)).property).O)).rightDerived j).obj
       (structureSheafModule B S hS (AlgebraicSpaces.fiberProduct B S hS f
           (ObjectProperty.homMk (yonedaEquiv.symm p.value) : schemeSpace p.siteObject ⟶ Y))))) :
-    IsZero ((homModule (SheafOfModules.unit _) (Stacks.SheafOfModules.unitEndRingHom.{u}
+    IsZero ((CategoryTheory.homModule (SheafOfModules.unit _) (Stacks.SheafOfModules.unitEndRingHom.{u}
         (structureSheaf B S hS (yoneda.obj p.siteObject)
           (isAlgebraicSpace_yoneda B S hS p.siteObject))
         (isTerminal_idChart B S hS p.siteObject))).obj
@@ -158,3 +160,4 @@ theorem isZero_homModule_homology_smallEtaleDerivedModulePullback_derivedModuleP
 end AlgebraicGeometry.Space
 
 end
+end Stacks

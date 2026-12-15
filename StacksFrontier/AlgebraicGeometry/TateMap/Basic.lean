@@ -24,27 +24,29 @@ The objects are the locally quasi-finite syntomic morphisms `Y ⟶ X`, and a mor
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
-open scoped TensorProduct
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry.TateMap
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism of schemes is locally quasi-finite syntomic when it is locally quasi-finite and
 syntomic. These are the objects `Y/X` of the category of Section 0FKB. -/
-abbrev IsQuasiFiniteSyntomic {X Y : Scheme.{u}} (f : Y ⟶ X) : Prop :=
-  LocallyQuasiFinite f ∧ Syntomic f
+abbrev IsQuasiFiniteSyntomic {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) : Prop :=
+  AlgebraicGeometry.LocallyQuasiFinite f ∧ Syntomic f
 
 /-- The spectrum of a quasi-finite syntomic algebra is an object of the category of
 Section 0FKB. -/
 theorem isQuasiFiniteSyntomic_specMap (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
     [Algebra.QuasiFinite A B] [Algebra.Syntomic A B] :
-    IsQuasiFiniteSyntomic (Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
+    IsQuasiFiniteSyntomic (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B))) := by
   refine ⟨?_, ?_⟩
-  · rw [HasRingHomProperty.Spec_iff (P := @LocallyQuasiFinite)]
+  · rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyQuasiFinite)]
     exact RingHom.quasiFinite_algebraMap.mpr inferInstance
-  · rw [HasRingHomProperty.Spec_iff (P := @Syntomic)]
+  · rw [AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @Syntomic)]
     change RingHom.Syntomic (algebraMap A B)
     have h : (algebraMap A B).toAlgebra = ‹Algebra A B› := Algebra.algebra_ext _ _ fun _ ↦ rfl
     rw [RingHom.syntomic_iff, h]
@@ -52,7 +54,7 @@ theorem isQuasiFiniteSyntomic_specMap (A B : Type u) [CommRing A] [CommRing B] [
 
 /-- A morphism `b/a : Y'/X' → Y/X` of the category of Section 0FKB: a commutative square whose
 induced morphism `Y' ⟶ X' ×_X Y` is an open immersion. -/
-structure OpenBaseChangeSquare {X Y X' Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') where
+structure OpenBaseChangeSquare {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') where
   /-- The morphism of bases. -/
   base : X' ⟶ X
   /-- The morphism of sources. -/
@@ -60,12 +62,12 @@ structure OpenBaseChangeSquare {X Y X' Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' �
   /-- The square commutes. -/
   w : cover ≫ f = f' ≫ base
   /-- `Y'` is an open subscheme of `X' ×_X Y`. -/
-  isOpenImmersion : IsOpenImmersion (pullback.lift f' cover w.symm)
+  isOpenImmersion : AlgebraicGeometry.IsOpenImmersion (pullback.lift f' cover w.symm)
 
 namespace OpenBaseChangeSquare
 
 /-- A cartesian square is a morphism of the category of Section 0FKB. -/
-def ofIsPullback {X Y X' Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') (g : X' ⟶ X)
+def ofIsPullback {X Y X' Y' : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') (g : X' ⟶ X)
     (g' : Y' ⟶ Y) (h : IsPullback g' f' f g) : OpenBaseChangeSquare f f' where
   base := g
   cover := g'
@@ -80,64 +82,64 @@ def ofIsPullback {X Y X' Y' : Scheme.{u}} (f : Y ⟶ X) (f' : Y' ⟶ X') (g : X'
 
 /-- Restriction to opens: for opens `U ⊆ X` and `V ⊆ f⁻¹(U)` the square of the inclusions is
 a morphism of the category of Section 0FKB. -/
-def ofOpens {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) :
+def ofOpens {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.Opens) (V : Y.Opens) (hVU : V ≤ f ⁻¹ᵁ U) :
     OpenBaseChangeSquare f (f.resLE U V hVU) where
   base := U.ι
   cover := V.ι
   w := by simp
   isOpenImmersion := by
-    have : IsOpenImmersion (pullback.lift (f.resLE U V hVU) V.ι (by simp) ≫
+    have : AlgebraicGeometry.IsOpenImmersion (pullback.lift (f.resLE U V hVU) V.ι (by simp) ≫
         pullback.snd U.ι f) := by
       rw [pullback.lift_snd]
       infer_instance
-    exact IsOpenImmersion.of_comp _ (pullback.snd U.ι f)
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (pullback.snd U.ι f)
 
 /-- The spectrum of a chart base change `A → B` to `A' → B'` is a morphism of the category of
 Section 0FKB from `Spec B' → Spec A'` to `Spec B → Spec A`. -/
 def ofSpec {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRing B']
     [Algebra A B] [Algebra A A'] [Algebra A' B'] [Algebra B B']
     (D : Stacks.TateMap.ChartBaseChange A B A' B') :
-    OpenBaseChangeSquare (Spec.map (CommRingCat.ofHom (algebraMap A B)))
-      (Spec.map (CommRingCat.ofHom (algebraMap A' B'))) where
-  base := Spec.map (CommRingCat.ofHom (algebraMap A A'))
-  cover := Spec.map (CommRingCat.ofHom (algebraMap B B'))
+    OpenBaseChangeSquare (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A B)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B'))) where
+  base := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A A'))
+  cover := AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B B'))
   w := by
-    rw [← Spec.map_comp, ← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext a
     exact D.algebraMap_comm a
   isOpenImmersion := by
     let := D.algebra
     have := D.isLocalization
-    have he : pullback.lift (Spec.map (CommRingCat.ofHom (algebraMap A' B')))
-        (Spec.map (CommRingCat.ofHom (algebraMap B B')))
+    have he : pullback.lift (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A' B')))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap B B')))
         (by
-          rw [← Spec.map_comp, ← Spec.map_comp]
+          rw [← AlgebraicGeometry.Spec.map_comp, ← AlgebraicGeometry.Spec.map_comp]
           congr 1
           ext a
           exact (D.algebraMap_comm a).symm) =
-        Spec.map (CommRingCat.ofHom (algebraMap (A' ⊗[A] B) B')) ≫
-          (pullbackSpecIso A A' B).inv := by
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (A' ⊗[A] B) B')) ≫
+          (AlgebraicGeometry.pullbackSpecIso A A' B).inv := by
       apply pullback.hom_ext
-      · rw [pullback.lift_fst, Category.assoc, pullbackSpecIso_inv_fst', ← Spec.map_comp]
+      · rw [pullback.lift_fst, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst', ← AlgebraicGeometry.Spec.map_comp]
         congr 1
         ext y
         exact (D.base_left y).symm
-      · rw [pullback.lift_snd, Category.assoc, pullbackSpecIso_inv_snd, ← Spec.map_comp]
+      · rw [pullback.lift_snd, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← AlgebraicGeometry.Spec.map_comp]
         congr 1
         ext x
         exact (D.base_right x).symm
     rw [he]
     let e : Localization.Away D.elt ≃ₐ[A' ⊗[A] B] B' :=
       IsLocalization.algEquiv (Submonoid.powers D.elt) _ _
-    have he' : Spec.map (CommRingCat.ofHom (algebraMap (A' ⊗[A] B) B')) =
-        Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap (A' ⊗[A] B) (Localization.Away D.elt))) := by
-      rw [← Spec.map_comp]
+    have he' : AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (A' ⊗[A] B) B')) =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap (A' ⊗[A] B) (Localization.Away D.elt))) := by
+      rw [← AlgebraicGeometry.Spec.map_comp]
       congr 1
       exact CommRingCat.hom_ext (RingHom.ext fun z ↦ (e.commutes z).symm)
     rw [he']
-    have : IsIso (Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom)) := by
+    have : IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom)) := by
       have : IsIso (CommRingCat.ofHom e.toRingEquiv.toRingHom) :=
         (RingEquiv.toCommRingCatIso e.toRingEquiv).isIso_hom
       infer_instance
@@ -145,20 +147,20 @@ def ofSpec {A B A' B' : Type u} [CommRing A] [CommRing B] [CommRing A'] [CommRin
 
 /-- An affine chart `(U, V)` of `f` exhibits `Spec Γ(Y, V) → Spec Γ(X, U)` as an object of the
 category of Section 0FKB mapping to `f`, by the canonical open immersions. -/
-def ofAffineChart {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.affineOpens) (V : Y.affineOpens)
-    (hVU : V.val ≤ f ⁻¹ᵁ U.val) : OpenBaseChangeSquare f (Spec.map (f.appLE U.val V.val hVU)) where
+def ofAffineChart {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.affineOpens) (V : Y.affineOpens)
+    (hVU : V.val ≤ f ⁻¹ᵁ U.val) : OpenBaseChangeSquare f (AlgebraicGeometry.Spec.map (f.appLE U.val V.val hVU)) where
   base := U.property.fromSpec
   cover := V.property.fromSpec
-  w := (IsAffineOpen.SpecMap_appLE_fromSpec f U.property V.property hVU).symm
+  w := (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f U.property V.property hVU).symm
   isOpenImmersion := by
     have := U.property.isOpenImmersion_fromSpec
     have := V.property.isOpenImmersion_fromSpec
-    have : IsOpenImmersion (pullback.lift (Spec.map (f.appLE U.val V.val hVU)) V.property.fromSpec
-        (IsAffineOpen.SpecMap_appLE_fromSpec f U.property V.property hVU) ≫
+    have : AlgebraicGeometry.IsOpenImmersion (pullback.lift (AlgebraicGeometry.Spec.map (f.appLE U.val V.val hVU)) V.property.fromSpec
+        (AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec f U.property V.property hVU) ≫
             pullback.snd U.property.fromSpec f) := by
       rw [pullback.lift_snd]
       infer_instance
-    exact IsOpenImmersion.of_comp _ (pullback.snd U.property.fromSpec f)
+    exact AlgebraicGeometry.IsOpenImmersion.of_comp _ (pullback.snd U.property.fromSpec f)
 
 end OpenBaseChangeSquare
 
@@ -167,7 +169,7 @@ end OpenBaseChangeSquare
 `f.appLE` on the two charts and by restriction of sections from `U` to `U₀` and from `V` to
 `V₀`. The opens are taken with their presentations as principal opens, so that the same open
 can be presented in several charts. -/
-def chartBaseChangeBasicOpen {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.affineOpens)
+def chartBaseChangeBasicOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U : X.affineOpens)
     (V : Y.affineOpens) (hVU : V.val ≤ f ⁻¹ᵁ U.val) (U₀ : X.Opens) (V₀ : Y.Opens)
     (a : Γ(X, U.val)) (b : Γ(Y, V.val)) (ha : U₀ = X.basicOpen a) (hb : V₀ = Y.basicOpen b)
     (hU₀ : U₀ ≤ U.val) (hV₀ : V₀ ≤ V.val) (hV₀U₀ : V₀ ≤ f ⁻¹ᵁ U₀) :
@@ -187,10 +189,10 @@ def chartBaseChangeBasicOpen {X Y : Scheme.{u}} (f : Y ⟶ X) (U : X.affineOpens
   Stacks.TateMap.ChartBaseChange.ofAway a b fun x ↦ by
     change (f.appLE U.val V.val hVU ≫ Y.presheaf.map (homOfLE hV₀).op) x =
       (X.presheaf.map (homOfLE hU₀).op ≫ f.appLE U₀ V₀ hV₀U₀) x
-    rw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
+    rw [AlgebraicGeometry.Scheme.Hom.appLE_map, AlgebraicGeometry.Scheme.Hom.map_appLE]
 
 /-- A principal open of a principal open of an affine open `V` is a principal open of `V`. -/
-theorem exists_basicOpen_eq_of_le_basicOpen {Y : Scheme.{u}} (V : Y.affineOpens) (b : Γ(Y, V.val))
+theorem exists_basicOpen_eq_of_le_basicOpen {Y : AlgebraicGeometry.Scheme.{u}} (V : Y.affineOpens) (b : Γ(Y, V.val))
     {W : Y.Opens} (hW : W = Y.basicOpen b) (c : Γ(Y, W)) :
     ∃ b' : Γ(Y, V.val), Y.basicOpen b' = Y.basicOpen c := by
   subst hW
@@ -200,15 +202,15 @@ theorem exists_basicOpen_eq_of_le_basicOpen {Y : Scheme.{u}} (V : Y.affineOpens)
 source opens of two affine charts `(U₁, V₁)` and `(U₂, V₂)` of `f`, and inside any open `W`
 containing `y`, there is an open which is a principal open of both `V₁` and `V₂`, lying over an
 open which is a principal open of both `U₁` and `U₂`. -/
-theorem exists_common_basicOpen {X Y : Scheme.{u}} (f : Y ⟶ X) (U₁ U₂ : X.affineOpens)
+theorem exists_common_basicOpen {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (U₁ U₂ : X.affineOpens)
     (V₁ V₂ : Y.affineOpens) (h₁ : V₁.val ≤ f ⁻¹ᵁ U₁.val) (h₂ : V₂.val ≤ f ⁻¹ᵁ U₂.val) (y : Y)
     (hy₁ : y ∈ V₁.val) (hy₂ : y ∈ V₂.val) (W : Y.Opens) (hyW : y ∈ W) :
     ∃ (a₁ : Γ(X, U₁.val)) (a₂ : Γ(X, U₂.val)) (b₁ : Γ(Y, V₁.val)) (b₂ : Γ(Y, V₂.val)),
       X.basicOpen a₁ = X.basicOpen a₂ ∧ Y.basicOpen b₁ = Y.basicOpen b₂ ∧
         y ∈ Y.basicOpen b₁ ∧ Y.basicOpen b₁ ≤ f ⁻¹ᵁ X.basicOpen a₁ ∧ Y.basicOpen b₁ ≤ W := by
-  obtain ⟨a₁, a₂, ha, hya⟩ := exists_basicOpen_le_affine_inter U₁.property U₂.property (f.base y)
+  obtain ⟨a₁, a₂, ha, hya⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter U₁.property U₂.property (f.base y)
     ⟨h₁ hy₁, h₂ hy₂⟩
-  obtain ⟨c₁, c₂, hc, hyc⟩ := exists_basicOpen_le_affine_inter V₁.property V₂.property y ⟨hy₁, hy₂⟩
+  obtain ⟨c₁, c₂, hc, hyc⟩ := AlgebraicGeometry.exists_basicOpen_le_affine_inter V₁.property V₂.property y ⟨hy₁, hy₂⟩
   obtain ⟨d, hd, hyd⟩ := (V₁.property.basicOpen c₁).exists_basicOpen_le
     (V := W ⊓ f ⁻¹ᵁ X.basicOpen a₁) ⟨y, ⟨hyW, hya⟩⟩ hyc
   obtain ⟨b₁, hb₁⟩ := exists_basicOpen_eq_of_le_basicOpen V₁ c₁ rfl d
@@ -217,3 +219,4 @@ theorem exists_common_basicOpen {X Y : Scheme.{u}} (f : Y ⟶ X) (U₁ U₂ : X.
     hb₁.le.trans (hd.trans inf_le_right), hb₁.le.trans (hd.trans inf_le_left)⟩
 
 end AlgebraicGeometry.TateMap
+end Stacks

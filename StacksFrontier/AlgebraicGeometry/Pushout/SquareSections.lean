@@ -49,6 +49,7 @@ are `rfl` and the square's own commutativity.
 * [Stacks Project, Tag 0ECI](https://stacks.math.columbia.edu/tag/0ECI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -56,19 +57,20 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Small facts about sections of a morphism -/
 
 /-- Composing the sections of a morphism over an open with an equality of opens gives the
 restriction map to the open on the other side of the equality. -/
-theorem app_comp_eqToHom_eq_appLE {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
+theorem app_comp_eqToHom_eq_appLE {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
     {V : X.Opens} (h : f ⁻¹ᵁ U = V) (e : V ≤ f ⁻¹ᵁ U) :
     f.app U ≫ eqToHom (congrArg (fun W ↦ Γ(X, W)) h) = f.appLE U V e := by
   subst h
-  simp [Scheme.Hom.app_eq_appLE]
+  simp [AlgebraicGeometry.Scheme.Hom.app_eq_appLE]
 
 /-- Equal morphisms of schemes induce equal maps on sections. -/
-theorem appLE_eq_appLE_of_eq {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
+theorem appLE_eq_appLE_of_eq {X Y : AlgebraicGeometry.Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
     (U : Y.Opens) (V : X.Opens) (ef : V ≤ f ⁻¹ᵁ U) (eg : V ≤ g ⁻¹ᵁ U) :
     f.appLE U V ef = g.appLE U V eg := by
   subst h
@@ -76,39 +78,39 @@ theorem appLE_eq_appLE_of_eq {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g)
 
 /-- A closed immersion is surjective on sections over an affine open, also after replacing the
 inverse image by an equal open. -/
-theorem appLE_surjective_of_isClosedImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [IsClosedImmersion f] {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens}
+theorem appLE_surjective_of_isClosedImmersion {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    [AlgebraicGeometry.IsClosedImmersion f] {U : Y.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) {V : X.Opens}
     (h : f ⁻¹ᵁ U = V) (e : V ≤ f ⁻¹ᵁ U) :
     Function.Surjective (f.appLE U V e).hom := by
   subst h
-  rw [Scheme.Hom.appLE_eq_app]
+  rw [AlgebraicGeometry.Scheme.Hom.appLE_eq_app]
   exact f.app_surjective _ hU
 
 /-- In a commuting square of schemes, the inverse image of an open contained in the inverse
 image of `U` is contained in the inverse image of the inverse image of `U`. -/
-theorem preimage_le_preimage_of_comm {X Y A B : Scheme.{u}} {f : X ⟶ Y} {h : A ⟶ B}
+theorem preimage_le_preimage_of_comm {X Y A B : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {h : A ⟶ B}
     {a : Y ⟶ B} {b : X ⟶ A} (comm : b ≫ h = f ≫ a) {U : B.Opens} {V : A.Opens}
     (e : V ≤ h ⁻¹ᵁ U) : b ⁻¹ᵁ V ≤ f ⁻¹ᵁ (a ⁻¹ᵁ U) := by
-  simpa only [← Scheme.Hom.comp_preimage, comm] using b.preimage_mono e
+  simpa only [← AlgebraicGeometry.Scheme.Hom.comp_preimage, comm] using b.preimage_mono e
 
 /-- A property of morphisms of schemes which is detected on sections over affine opens holds for
 `f` as soon as it holds for the maps on sections induced by `f` over the inverse images of
 affine opens along two affine morphisms sitting in a commuting square with `f`. -/
-theorem of_forall_appLE_preimage {P : MorphismProperty Scheme.{u}}
+theorem of_forall_appLE_preimage {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop}
-    [HasRingHomProperty P Q]
+    [AlgebraicGeometry.HasRingHomProperty P Q]
     (hQ : RingHom.StableUnderCompositionWithLocalizationAwaySource Q)
-    {X Y A B : Scheme.{u}} (f : X ⟶ Y) (h : A ⟶ B) (a : Y ⟶ B) (b : X ⟶ A)
-    [IsAffineHom a] [IsAffineHom b] (comm : b ≫ h = f ≫ a)
-    (H : ∀ (U : B.Opens) (V : A.Opens), IsAffineOpen U → IsAffineOpen V →
+    {X Y A B : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (h : A ⟶ B) (a : Y ⟶ B) (b : X ⟶ A)
+    [AlgebraicGeometry.IsAffineHom a] [AlgebraicGeometry.IsAffineHom b] (comm : b ≫ h = f ≫ a)
+    (H : ∀ (U : B.Opens) (V : A.Opens), AlgebraicGeometry.IsAffineOpen U → AlgebraicGeometry.IsAffineOpen V →
       ∀ e : V ≤ h ⁻¹ᵁ U,
         Q (f.appLE (a ⁻¹ᵁ U) (b ⁻¹ᵁ V) (preimage_le_preimage_of_comm comm e)).hom) :
     P f := by
-  rw [HasRingHomProperty.iff_exists_appLE (P := P) hQ]
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_exists_appLE (P := P) hQ]
   intro x
-  obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset
+  obtain ⟨U, hU, hxU, -⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset
     (show h (b x) ∈ (⊤ : B.Opens) from trivial)
-  obtain ⟨V, hV, hxV, e⟩ := exists_isAffineOpen_mem_and_subset (show b x ∈ h ⁻¹ᵁ U from hxU)
+  obtain ⟨V, hV, hxV, e⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show b x ∈ h ⁻¹ᵁ U from hxU)
   exact ⟨⟨a ⁻¹ᵁ U, hU.preimage a⟩, ⟨b ⁻¹ᵁ V, hV.preimage b⟩, hxV,
     preimage_le_preimage_of_comm comm e, H U V hU hV e⟩
 
@@ -120,10 +122,10 @@ the maps on sections are those of the given square.
 
 This is the content of the last assertion of [Stacks Project, Tag 0E25]. -/
 theorem structureSheaf_isPullback_of_isPushout
-    {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsClosedImmersion i] [IsIntegralHom j]
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegralHom j]
     (h : IsPushout i j a b)
-    (hAffine : ∀ y : Y, ∃ V : X.Opens, IsAffineOpen V ∧ ∀ z : Z, j z = y → i z ∈ V)
+    (hAffine : ∀ y : Y, ∃ V : X.Opens, AlgebraicGeometry.IsAffineOpen V ∧ ∀ z : Z, j z = y → i z ∈ V)
     (U : P.Opens) :
     let e : i ⁻¹ᵁ (a ⁻¹ᵁ U) = j ⁻¹ᵁ (b ⁻¹ᵁ U) :=
       congrArg (fun f : Z ⟶ P ↦ f ⁻¹ᵁ U) h.w
@@ -148,8 +150,8 @@ theorem structureSheaf_isPullback_of_isPushout
             (congrArg (fun f : Z ⟶ P ↦ f ⁻¹ᵁ U) hw))) := by
     intro _
     apply hpb.of_iso' (asIso (e.hom.app U)) (Iso.refl _) (Iso.refl _) (Iso.refl _)
-    · simp [Scheme.Hom.comp_app]
-    · simp [Scheme.Hom.comp_app]
+    · simp [AlgebraicGeometry.Scheme.Hom.comp_app]
+    · simp [AlgebraicGeometry.Scheme.Hom.comp_app]
     all_goals simp only [Iso.refl_hom, Category.id_comp]; rfl
   rw [ha, hb] at hpb'
   exact hpb' h.w
@@ -161,16 +163,16 @@ neighbourhood of the image of `y`.
 This is the special case of the hypothesis of [Stacks Project, Tag 0ECI] that occurs when the
 two morphisms are already given a common affine target. -/
 theorem fiber_preimage_subset_affine_of_isAffineHom
-    {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsAffineHom a] (h : CommSq i j a b) :
-    ∀ y : Y, ∃ V : X.Opens, IsAffineOpen V ∧ ∀ z : Z, j z = y → i z ∈ V := by
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsAffineHom a] (h : CommSq i j a b) :
+    ∀ y : Y, ∃ V : X.Opens, AlgebraicGeometry.IsAffineOpen V ∧ ∀ z : Z, j z = y → i z ∈ V := by
   intro y
   obtain ⟨V, hV, hy, _⟩ :=
-    exists_isAffineOpen_mem_and_subset (show b y ∈ (⊤ : P.Opens) from trivial)
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (show b y ∈ (⊤ : P.Opens) from trivial)
   refine ⟨a ⁻¹ᵁ V, hV.preimage a, ?_⟩
   intro z hz
   change a (i z) ∈ V
-  rw [← Scheme.Hom.comp_apply, h.w, Scheme.Hom.comp_apply, hz]
+  rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, h.w, AlgebraicGeometry.Scheme.Hom.comp_apply, hz]
   exact hy
 
 /-- The sections of a pushout square form a fibre product whenever the canonical map out of `X`
@@ -179,9 +181,9 @@ is already known to be affine, with no further hypothesis.
 This is [Stacks Project, Tag 0E25] in the shape in which the affine-neighbourhood condition of
 [Stacks Project, Tag 0ECI] is automatic. -/
 theorem structureSheaf_isPullback_of_isPushout_of_isAffineHom
-    {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsClosedImmersion i] [IsIntegralHom j]
-    [IsAffineHom a] (h : IsPushout i j a b) (U : P.Opens) :
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegralHom j]
+    [AlgebraicGeometry.IsAffineHom a] (h : IsPushout i j a b) (U : P.Opens) :
     let e : i ⁻¹ᵁ (a ⁻¹ᵁ U) = j ⁻¹ᵁ (b ⁻¹ᵁ U) :=
       congrArg (fun f : Z ⟶ P ↦ f ⁻¹ᵁ U) h.w
     IsPullback (b.app U) (a.app U) (j.app (b ⁻¹ᵁ U))
@@ -193,13 +195,13 @@ theorem structureSheaf_isPullback_of_isPushout_of_isAffineHom
 isomorphism on sections.  This is the local picture of the construction of
 [Stacks Project, Tag 0E25]: away from `Y` nothing is glued. -/
 theorem isIso_app_of_isPushout_of_preimage_eq_bot
-    {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsClosedImmersion i] [IsIntegralHom j]
-    [IsAffineHom a] (h : IsPushout i j a b) (U : P.Opens)
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegralHom j]
+    [AlgebraicGeometry.IsAffineHom a] (h : IsPushout i j a b) (U : P.Opens)
     (hU : b ⁻¹ᵁ U = ⊥) : IsIso (a.app U) := by
   have : Subsingleton Γ(Y, b ⁻¹ᵁ U) := by rw [hU]; infer_instance
   have : Subsingleton Γ(Z, j ⁻¹ᵁ (b ⁻¹ᵁ U)) := by
-    rw [hU, Scheme.Hom.preimage_bot]
+    rw [hU, AlgebraicGeometry.Scheme.Hom.preimage_bot]
     infer_instance
   have : IsIso (j.app (b ⁻¹ᵁ U)) :=
     (ConcreteCategory.isIso_iff_bijective _).mpr
@@ -211,9 +213,9 @@ restricts to an isomorphism of schemes.  This is the scheme-level form of
 `AlgebraicGeometry.isIso_app_of_isPushout_of_preimage_eq_bot`, obtained by testing on affine
 opens. -/
 theorem isIso_morphismRestrict_of_isPushout_of_preimage_eq_bot
-    {X Y Z P : Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
-    {a : X ⟶ P} {b : Y ⟶ P} [IsClosedImmersion i] [IsIntegralHom j]
-    [IsAffineHom a] (h : IsPushout i j a b) (U : P.Opens)
+    {X Y Z P : AlgebraicGeometry.Scheme.{u}} {i : Z ⟶ X} {j : Z ⟶ Y}
+    {a : X ⟶ P} {b : Y ⟶ P} [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsIntegralHom j]
+    [AlgebraicGeometry.IsAffineHom a] (h : IsPushout i j a b) (U : P.Opens)
     (hU : b ⁻¹ᵁ U = ⊥) : IsIso (a ∣_ U) :=
   Stacks.Pushout.isIso_morphismRestrict_of_forall_isIso_app a U fun W _ hWU ↦
     isIso_app_of_isPushout_of_preimage_eq_bot h W
@@ -235,9 +237,10 @@ theorem pushoutInl_morphismRestrict_app
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u})
     (U : (pushoutScheme s).Opens) (V : U.toScheme.Opens) :
     (pushoutInl s ∣_ U).app V = (pushoutInl s).app (U.ι ''ᵁ V) ≫
-      s.X.presheaf.map (eqToHom (image_morphismRestrict_preimage (pushoutInl s) U V)).op :=
-  morphismRestrict_app _ _ _
+      s.X.presheaf.map (eqToHom (AlgebraicGeometry.image_morphismRestrict_preimage (pushoutInl s) U V)).op :=
+  AlgebraicGeometry.morphismRestrict_app _ _ _
 
 end AlgebraicGeometry
 
 end
+end Stacks

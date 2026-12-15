@@ -52,6 +52,7 @@ public import Mathlib.Topology.Sheaves.Init
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 /-- A topological space `X` has continuous sections from quasi-compact Hausdorff spaces if every
@@ -92,3 +93,4 @@ theorem extremallyDisconnected_tfae (X : Type u) [TopologicalSpace X] [CompactSp
   tfae_have h31 : 3 → 1 := fun hLift =>
     CompactT2.projective_iff_extremallyDisconnected.mp hLift
   tfae_finish
+end Stacks

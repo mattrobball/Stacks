@@ -83,14 +83,16 @@ of the orders of vanishing on the irreducible components of `Y`.
 * [Stacks Project, Tag 0EQQ](https://stacks.math.columbia.edu/tag/0EQQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open scoped nonZeroDivisors
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -181,7 +183,7 @@ theorem exists_natCast_ord_sub_eq_finsum_components_mul_sections
       (∀ i, yoneda.map (j i) ≫
             (Z.genericChart D.site D.base D.base_mem hY hYdec).toSpace =
           (U i).toSpace ≫ (Z.genericComponentSubspace D Y hY hYdec i).subspace.ι) ∧
-      (∀ i, IsAffine (U i).scheme.left.obj) ∧
+      (∀ i, AlgebraicGeometry.IsAffine (U i).scheme.left.obj) ∧
       (∀ i, (Zc i).neighborhoodSectionsToGenericHenselianLocalRing D.site D.base D.base_mem
             (Z.genericComponentSubspace D Y hY hYdec i).isClosedSubspace.1
             ((Z.genericComponentSubspace D Y hY hYdec i).isIntegralSpace.isDecentSpace) (U i)
@@ -241,7 +243,7 @@ theorem exists_natCast_ord_sub_eq_finsum_components_mul_sections
   have hNc : ∀ i : Z.genericComponentIndex D Y hY hYdec,
       HasEtaleLocalProperty D.site D.base D.base_mem
         (Z.genericComponentSubspace D Y hY hYdec i).subspace.toFunctor
-        (fun T : Scheme.{u} => IsLocallyNoetherian T) := fun i =>
+        (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) := fun i =>
     hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D
       ((Z.genericComponentSubspace D Y hY hYdec i).subspace.ι ≫ sY)
       (isGood_integralClosedSubspace D sY hYg (Z.genericComponentSubspace D Y hY hYdec i))
@@ -439,3 +441,4 @@ end SectionAdditivity
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -37,8 +37,8 @@ fully faithful inclusion, which commutes with the shift and with direct sums.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -98,8 +98,8 @@ instance isTriangulated_quasiCoherentDerivedTensorFlipObj :
 monoidal structure of [Stacks, Tag 0FPT] is symmetric, and `L ⊗ᴸ -` commutes with direct sums. -/
 theorem preservesColimitsOfShape_derivedTensorFlipObj (L : DerivedCategory X.Modules)
     (J : Type u) : PreservesColimitsOfShape (Discrete J) ((derivedTensor X).flip.obj L) := by
-  let := Scheme.Modules.derivedMonoidal X
-  let := Scheme.Modules.derivedSymmetric X
+  let := AlgebraicGeometry.Scheme.Modules.derivedMonoidal X
+  let := AlgebraicGeometry.Scheme.Modules.derivedSymmetric X
   have : PreservesColimitsOfShape (Discrete J) (tensorLeft L) :=
     Stacks.SheafOfModules.DerivedMonoidal.preservesColimitsOfShape_derivedTensorLeft X.sheaf L J
   have : PreservesColimitsOfShape (Discrete J) (tensorRight L) :=

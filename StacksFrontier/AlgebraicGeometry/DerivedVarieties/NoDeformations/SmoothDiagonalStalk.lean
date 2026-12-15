@@ -42,25 +42,27 @@ corresponding family.
 * [Stacks Project, Tag 0G0R](https://stacks.math.columbia.edu/tag/0G0R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits RingTheory.Sequence
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.RingTheory.Sequence
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {Y T : Scheme.{u}} (π : Y ⟶ T) [IsLocallyNoetherian Y] [IsLocallyNoetherian T]
-  [LocallyOfFiniteType π] [QuasiCompact π] [Smooth π]
+variable {Y T : AlgebraicGeometry.Scheme.{u}} (π : Y ⟶ T) [AlgebraicGeometry.IsLocallyNoetherian Y] [AlgebraicGeometry.IsLocallyNoetherian T]
+  [AlgebraicGeometry.LocallyOfFiniteType π] [AlgebraicGeometry.QuasiCompact π] [AlgebraicGeometry.Smooth π]
 
 /-- **The ideal of the diagonal of a smooth morphism is generated, in each local ring, by a
 regular sequence.** -/
 theorem exists_isRegular_ker_stalkMap_diagonal_of_smooth (y : Y) :
     ∃ rs : List ((pullback π π).presheaf.stalk ((pullback.diagonal π).base y)),
-      IsRegular ((pullback π π).presheaf.stalk ((pullback.diagonal π).base y)) rs ∧
+      RingTheory.Sequence.IsRegular ((pullback π π).presheaf.stalk ((pullback.diagonal π).base y)) rs ∧
         Ideal.ofList rs = RingHom.ker ((pullback.diagonal π).stalkMap y).hom := by
-  have h : Flat π ∧ Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion
-      (pullback.diagonal π) := ((smooth_tfae_diagonal π).out 1 2).mp ‹Smooth π›
+  have h : AlgebraicGeometry.Flat π ∧ Stacks.AlgebraicGeometry.RegularIdealSheaf.IsRegularImmersion
+      (pullback.diagonal π) := ((smooth_tfae_diagonal π).out 1 2).mp ‹AlgebraicGeometry.Smooth π›
   exact
     Stacks.AlgebraicGeometry.RegularIdealSheaf.exists_isRegular_ker_stalkMap_of_isRegularImmersion
       (pullback.diagonal π) h.2 y
@@ -70,7 +72,7 @@ diagonal in `𝒪_{Y ×_T Y, Δ(y)}` is the span of the range of a regular seque
 `f̄_1, …, f̄_r`. -/
 theorem exists_isRegular_span_ker_stalkMap_diagonal_of_smooth (y : Y) :
     ∃ (r : ℕ) (f : Fin r → (pullback π π).presheaf.stalk ((pullback.diagonal π).base y)),
-      IsRegular ((pullback π π).presheaf.stalk ((pullback.diagonal π).base y)) (List.ofFn f) ∧
+      RingTheory.Sequence.IsRegular ((pullback π π).presheaf.stalk ((pullback.diagonal π).base y)) (List.ofFn f) ∧
         Ideal.span (Set.range f) = RingHom.ker ((pullback.diagonal π).stalkMap y).hom := by
   obtain ⟨rs, hreg, hspan⟩ := exists_isRegular_ker_stalkMap_diagonal_of_smooth π y
   refine ⟨rs.length, rs.get, ?_, ?_⟩
@@ -84,3 +86,4 @@ theorem exists_isRegular_span_ker_stalkMap_diagonal_of_smooth (y : Y) :
 end AlgebraicGeometry
 
 end
+end Stacks

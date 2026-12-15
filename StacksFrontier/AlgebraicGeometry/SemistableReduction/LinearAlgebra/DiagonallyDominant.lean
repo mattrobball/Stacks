@@ -49,6 +49,7 @@ the source's enumeration is used. For a set `I` of indices the source's vector
 
 @[expose] public section
 
+namespace Stacks
 open Matrix
 
 namespace Matrix
@@ -391,3 +392,4 @@ is `det_ne_zero_of_sum_row_lt_diag`.
 -/
 
 add_to_stacks 0C5U "part (1)" det_ne_zero_of_sum_row_lt_diag
+end Stacks

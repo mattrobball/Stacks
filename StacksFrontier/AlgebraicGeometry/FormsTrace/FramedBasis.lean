@@ -48,7 +48,7 @@ pulled back from a universal chart, and the framed opens form a basis of the top
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry AlgebraicGeometry.FiniteFreeAlgebra CategoryTheory Opposite TopologicalSpace
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.FiniteFreeAlgebra CategoryTheory Opposite TopologicalSpace
 
 universe u
 
@@ -80,7 +80,7 @@ theorem pushoutBasis_zero (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) :
 /-- The table of the induced basis is the base change of the table of the basis. -/
 theorem ofBasis_pushoutBasis (b : Module.Basis (Fin d) A B) (hb : b 0 = 1) :
     ofBasis (pushoutBasis (A' := A') (B' := B') b) (pushoutBasis_zero b hb) =
-      FiniteFreeAlgebra.map (algebraMap A A') (ofBasis b hb) := by
+      AlgebraicGeometry.FiniteFreeAlgebra.map (algebraMap A A') (ofBasis b hb) := by
   refine (ofBasis_map (algebraMap A A') (algebraMap B B') (fun r => ?_) b hb
     (pushoutBasis b) (pushoutBasis_zero b hb) fun i => ?_).symm
   · rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
@@ -126,11 +126,11 @@ def frameOfBasisRestrict (U V : X.affineOpens) (h : V.val ≤ U.val) :
     IsScalarTower.of_algebraMap_eq fun x => by
       change (f.app U.val ≫ Y.presheaf.map (homOfLE (f.preimage_mono h)).op).hom x =
         (X.presheaf.map (homOfLE h).op ≫ f.app V.val).hom x
-      rw [(f.isPushout_app_restrict U V h).w]
+      rw [((AlgebraicGeometry.Scheme.Hom.isPushout_app_restrict f U V h)).w]
   haveI : IsScalarTower Γ(X, U.val) Γ(Y, f ⁻¹ᵁ U.val) Γ(Y, f ⁻¹ᵁ V.val) :=
     IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.IsPushout Γ(X, U.val) Γ(Y, f ⁻¹ᵁ U.val) Γ(X, V.val) Γ(Y, f ⁻¹ᵁ V.val) :=
-    (CommRingCat.isPushout_iff_isPushout.mp (f.isPushout_app_restrict U V h).flip).symm
+    (CommRingCat.isPushout_iff_isPushout.mp ((AlgebraicGeometry.Scheme.Hom.isPushout_app_restrict f U V h)).flip).symm
   fun b hb g hg hu => ChartFrame.ofIsPushout b hb g hg hu
 
 /-- **Restriction of a frame** over an affine open `U` to an affine open `V ⊆ U`. -/
@@ -159,7 +159,7 @@ def IsFramedOpen (U : X.Opens) : Prop :=
 
 /-- **The framed opens of a finite syntomic morphism form a basis of the topology** of the
 target. -/
-theorem isBasis_framedOpens (hf : Syntomic f) :
+theorem isBasis_framedOpens (hf : AlgebraicGeometry.Syntomic f) :
     Opens.IsBasis {U : X.Opens | IsFramedOpen f U} := by
   rw [Opens.isBasis_iff_nbhd]
   intro W x hxW
@@ -167,12 +167,12 @@ theorem isBasis_framedOpens (hf : Syntomic f) :
   · have : Stacks.Morphisms.IsFiniteLocallyFree f :=
       (Stacks.Morphisms.isFiniteLocallyFree_iff_isFinite_flat_locallyOfFinitePresentation f).2
         ⟨‹_›, ‹_›, ‹_›⟩
-    obtain ⟨U, hU, hxU, d, hd, hb⟩ := exists_isAffineOpen_basis_one f x hx
+    obtain ⟨U, hU, hxU, d, hd, hb⟩ := AlgebraicGeometry.exists_isAffineOpen_basis_one f x hx
     let : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
     obtain ⟨b, hb⟩ := hb
     have : Algebra.Syntomic Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := by
       have h : RingHom.Syntomic (f.appLE U (f ⁻¹ᵁ U) le_rfl).hom :=
-        f.syntomic_chartAlgebra hf ⟨U, hU⟩ ⟨f ⁻¹ᵁ U, hU.preimage f⟩ le_rfl
+        (AlgebraicGeometry.Scheme.Hom.syntomic_chartAlgebra f hf ⟨U, hU⟩ ⟨f ⁻¹ᵁ U, hU.preimage f⟩ le_rfl)
       rw [← Scheme.Hom.app_eq_appLE] at h
       exact h
     have hspan := span_classify_isSyntomicGood_eq_top b hb

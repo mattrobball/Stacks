@@ -37,16 +37,18 @@ have sections which are not `u`-small.
   `D(𝒪_{X_étale})` lies in `D_QCoh` exactly when its transport does.
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 -- No global `HasDerivedCategory` instance applies to modules on the small étale or spaces-étale
 -- sites, which are not `SmallCategory`; at low priority the standard model chooses nothing where
@@ -54,7 +56,7 @@ namespace AlgebraicGeometry.Space
 attribute [local instance low] HasDerivedCategory.standard
 attribute [local instance 5000] SmallEtale.instHasSheafify SmallEtale.instWEqualsLocallyBijective
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- The universe lift of `𝒪_X`-modules on the small étale site of `X`, from sections in `Type u`
 to sections in `Type (u + 1)`. -/
@@ -149,7 +151,7 @@ abbrev toSpacesEtaleDerivedModulesHomologyIso (n : ℤ) :
         @DerivedCategory.homologyFunctor _ _ _ (spacesEtaleHasDerivedCategory B S hS X) n ≅
       DerivedCategory.homologyFunctor _ n ⋙ toSpacesEtaleModules B S hS X :=
   letI := spacesEtaleHasDerivedCategory B S hS X
-  (toSpacesEtaleModules B S hS X).mapDerivedCategoryHomologyFunctorIso n
+  (CategoryTheory.Functor.mapDerivedCategoryHomologyFunctorIso (toSpacesEtaleModules B S hS X) n)
 
 /-- **`ι` preserves and reflects `D_QCoh`**: an object of `D(𝒪_{X_étale})` has quasi-coherent
 cohomology sheaves exactly when its transport to `X_{spaces,étale}` has. -/
@@ -166,8 +168,8 @@ theorem qcohDerived_iff_toSpacesEtaleDerivedModules_obj
     exact SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((toSpacesEtaleDerivedModulesHomologyIso B S hS X n).app K).symm
       (isQuasicoherentOnSite_toSpacesEtaleModules B S hS X _)
-  · have : ((toSpacesEtaleModules B S hS X).obj
-        ((DerivedCategory.homologyFunctor _ n).obj K)).IsQuasicoherentOnSite :=
+  · have : (SheafOfModules.IsQuasicoherentOnSite ((toSpacesEtaleModules B S hS X).obj
+        ((DerivedCategory.homologyFunctor _ n).obj K))) :=
       SheafOfModules.IsQuasicoherentOnSite.of_iso
         ((toSpacesEtaleDerivedModulesHomologyIso B S hS X n).app K) (h n)
     exact isQuasicoherentOnSite_of_toSpacesEtaleModules B S hS X _
@@ -175,3 +177,4 @@ theorem qcohDerived_iff_toSpacesEtaleDerivedModules_obj
 end AlgebraicGeometry.Space
 
 end
+end Stacks

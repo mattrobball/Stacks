@@ -52,6 +52,7 @@ the canonical equality of the two ways to extend scalars from `R` to `S[1/f]`.
 
 /-! ### Formal glueing of modules along a principal localization -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -60,7 +61,7 @@ namespace FormalGlueing
 
 universe u v w
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 /-- The canonical map `R[1/f] → S[1/f]` induced by a ring map `R → S`. -/
 public noncomputable abbrev principalLocalizationMap
@@ -87,7 +88,7 @@ section
 
 namespace FormalGlueing
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory CategoryTheory.Limits TensorProduct
 open scoped ChangeOfRings
 universe u v w
 set_option backward.isDefEq.respectTransparency false
@@ -559,3 +560,4 @@ end FormalGlueing
 
 
 end
+end Stacks

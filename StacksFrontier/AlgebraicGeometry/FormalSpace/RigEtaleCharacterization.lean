@@ -35,9 +35,10 @@ equivalence of Definition 0AQM with that condition and with its two covering for
 * [Stacks Project, Tag 0GCZ](https://stacks.math.columbia.edu/tag/0GCZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -56,3 +57,4 @@ abbrev IsRigEtaleHom {R₁ R₂ : Type u} [CommRing R₁] [TopologicalSpace R₁
 end TopologicalRing
 
 end
+end Stacks

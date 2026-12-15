@@ -40,7 +40,7 @@ universe u v w t
 
 namespace Stacks.RingHomGluing
 
-open CategoryTheory Cech TensorProduct FormalGlueing
+open CategoryTheory Cech _root_.Stacks.Root.Cech TensorProduct FormalGlueing
 
 section Construction
 
@@ -112,7 +112,7 @@ theorem range_gluePsi :
     rfl
 
 /-- The kernel of the structure map is `I A'`-power torsion. -/
-theorem isIPowerTorsion_ker_gluePsi (hm : Pairwise fun i j ↦ m i ≠ m j)
+theorem isIPowerTorsion_ker_gluePsi (hm : _root_.Pairwise fun i j ↦ m i ≠ m j)
     (hev : ∀ (a : ∀ i, Localization.AtPrime (m i)) (i : I),
       ev i (algebraMap (∀ i, Localization.AtPrime (m i)) T a) = f i (a i))
     (hker : ∀ i, KernelIsKilledByIdealPower (f i)
@@ -131,7 +131,7 @@ theorem isIPowerTorsion_ker_gluePsi (hm : Pairwise fun i j ↦ m i ≠ m j)
   exact Subtype.ext key
 
 /-- The cokernel of the structure map is `I A'`-power torsion. -/
-theorem isIPowerTorsion_cokernel_gluePsi (hm : Pairwise fun i j ↦ m i ≠ m j)
+theorem isIPowerTorsion_cokernel_gluePsi (hm : _root_.Pairwise fun i j ↦ m i ≠ m j)
     (hev : ∀ (a : ∀ i, Localization.AtPrime (m i)) (i : I),
       ev i (algebraMap (∀ i, Localization.AtPrime (m i)) T a) = f i (a i))
     (hinj : ∀ s s' : T, (∀ i, ev i s = ev i s') → s = s')
@@ -147,7 +147,7 @@ theorem isIPowerTorsion_cokernel_gluePsi (hm : Pairwise fun i j ↦ m i ≠ m j)
 ideals.** The structure map becomes bijective after inverting any generator of the
 intersection. -/
 theorem bijective_transportMap (hx : Ideal.span (Set.range x) = ⨅ j, m j)
-    (hm : Pairwise fun i j ↦ m i ≠ m j)
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j)
     (hev : ∀ (a : ∀ i, Localization.AtPrime (m i)) (i : I),
       ev i (algebraMap (∀ i, Localization.AtPrime (m i)) T a) = f i (a i))
     (hinj : ∀ s s' : T, (∀ i, ev i s = ev i s') → s = s')
@@ -188,7 +188,7 @@ abbrev glueSections :=
 /-- **The glued module.** The base change to the product of the localizations of the module of
 compatible sections is the glued target, by way of the projection to the generic component. -/
 theorem exists_baseChange_equiv_glueTarget (hx : Ideal.span (Set.range x) = ⨅ j, m j)
-    (hm : Pairwise fun i j ↦ m i ≠ m j) :
+    (hm : _root_.Pairwise fun i j ↦ m i ≠ m j) :
     ∃ e : TensorProduct A (∀ i, Localization.AtPrime (m i))
         (glueSections.{u, v, w} m x hψ) ≃ₗ[∀ i, Localization.AtPrime (m i)] T,
       ∀ (s : ∀ i, Localization.AtPrime (m i)) (y : glueSections.{u, v, w} m x hψ),

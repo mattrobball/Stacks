@@ -39,16 +39,18 @@ transported along that identification, so the oplax tensorator of `g^*` is the c
 * [Stacks Project, Tag 0GQM](https://stacks.math.columbia.edu/tag/0GQM)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Stack.hasSheafify_associatedRingedTopos
 attribute [local instance] AlgebraicGeometry.Stack.wEqualsLocallyBijective_associatedRingedTopos
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] hasSheafCompose_forget_ringCat
   hasSheafCompose_forget_commRingCat Stacks.hasSheafCompose_forget₂_commRingCat
@@ -57,7 +59,7 @@ attribute [local instance] hasSheafCompose_forget_ringCat
   FlatFppf.hasSheafify_associatedTopology_ab
   FlatFppf.wEqualsLocallyBijective_fppfTopology_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒰 𝒳 : AlgebraicStacks.{u, w} B S hS} (g : 𝒰 ⟶ 𝒳)
 
 /-- **The morphism of ringed topoi of a 1-morphism `g` of algebraic stacks on the fppf sites**
@@ -65,17 +67,17 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 abbrev fppfModulesRingedToposHom :=
   (FibredSite.ringedToposMorphism B S hS 𝒰.val.val.p 𝒳.val.val.p
     𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-    (CatFiberedInGroupoids.homFunctor g.hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom)
     (𝒳.val.isFiberedInGroupoids.isFibredOneMorphism
-      (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) .fppf).toModulesHom
+      (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) .fppf).toModulesHom
 
 local notation "ψ" => fppfModulesRingedToposHom g
 
 /-- The pullback of modules along `ψ` is the inverse image `g^*`. -/
 local notation "𝔦" => FibredSite.pullbackModulesIsoModulePullback B S hS 𝒰.val.val.p
   𝒳.val.val.p 𝒰.val.isFiberedInGroupoids 𝒳.val.isFiberedInGroupoids
-  (CatFiberedInGroupoids.homFunctor g.hom) (𝒳.val.isFiberedInGroupoids.isFibredOneMorphism
-    (CatFiberedInGroupoids.homFunctor_comp_p g.hom)) SiteKind.fppf
+  (CategoryTheory.CatFiberedInGroupoids.homFunctor g.hom) (𝒳.val.isFiberedInGroupoids.isFibredOneMorphism
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p g.hom)) SiteKind.fppf
 
 /-- **The inverse image `g^* : Mod(𝒪_𝒳) ⥤ Mod(𝒪_𝒰)` along a 1-morphism of algebraic stacks is a
 monoidal functor** for the monoidal structures of Tag 01CA: the monoidal structure of the
@@ -101,7 +103,7 @@ def fppfModulesPullbackBraided :
     letI := fppfModulesBraided B S hS 𝒰
     letI := fppfModulesBraided B S hS 𝒳
     (fppfModulesPullback B S hS g).Braided :=
-  @Functor.Braided.transport (Stack.fppfModules B S hS 𝒳) (Stack.fppfModules B S hS 𝒰) _ _
+  @CategoryTheory.Functor.Braided.transport (Stack.fppfModules B S hS 𝒳) (Stack.fppfModules B S hS 𝒰) _ _
     (fppfModulesMonoidal B S hS 𝒳) (fppfModulesMonoidal B S hS 𝒰)
     (fppfModulesBraided B S hS 𝒳) (fppfModulesBraided B S hS 𝒰) (ψ).pullbackModules
     (fppfModulesPullback B S hS g)
@@ -123,7 +125,7 @@ quasi-coherent modules (Stacks 0GQM). Its unit and tensorator are those of `g^*`
 @[instance_reducible]
 def quasicoherentPullbackMonoidal : (quasicoherentPullback B S hS g).Monoidal :=
   letI := fppfModulesPullbackMonoidal g
-  ObjectProperty.liftMonoidal _ _ _
+  CategoryTheory.ObjectProperty.liftMonoidal _ _ _
 
 /-- **The inverse image `g^* : QCoh(𝒪_𝒳) ⥤ QCoh(𝒪_𝒰)` along a 1-morphism of algebraic stacks is
 a braided monoidal functor** for the symmetric monoidal structures of Stacks 0GQM. Its underlying
@@ -132,7 +134,7 @@ monoidal structure is `quasicoherentPullbackMonoidal`. -/
 def quasicoherentPullbackBraided : (quasicoherentPullback B S hS g).Braided :=
   letI := fppfModulesPullbackBraided g
   letI := quasicoherentPullbackMonoidal g
-  { braided := fun M N => (ObjectProperty.liftLaxBraided _ _ _).braided M N }
+  { braided := fun M N => (CategoryTheory.ObjectProperty.liftLaxBraided _ _ _).braided M N }
 
 /-- The monoidal structure underlying `quasicoherentPullbackBraided` is
 `quasicoherentPullbackMonoidal`. -/
@@ -161,3 +163,5 @@ theorem quasicoherentPullbackMonoidal_ε_hom :
 end Quasicoherent
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
+end
+end Stacks

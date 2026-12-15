@@ -666,7 +666,7 @@ and the section are not fixed in advance: one refinement works for all of them a
 @[stacks 00YP "The main step of Deligne's criterion: a cofiltered system can be refined so as to
   keep two germs of a separated presheaf distinct while every section of `u'` becomes covered by
   every finite covering of the site.", sga "4 VI 9.2", sga "4 VI 9.4"]
-public theorem exists_refinement_forall_covering_of_ne {C : Type u} [Category.{v} C] [Small.{w'} C]
+public theorem _root_.Stacks.CategoryTheory.GrothendieckTopology.exists_refinement_forall_covering_of_ne {C : Type u} [Category.{v} C] [Small.{w'} C]
     [LocallySmall.{w'} C] (J : GrothendieckTopology C) {F : Cᵒᵖ ⥤ Type w}
     (hF : Presieve.IsSeparated J F)
     (hpb :

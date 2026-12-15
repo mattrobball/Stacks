@@ -53,15 +53,17 @@ carried as a hypothesis below, and the tag belongs on a statement that assumes n
 * [Stacks Project, Tag 03MQ](https://stacks.math.columbia.edu/tag/03MQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v
 
 namespace AlgebraicGeometry.Space.QuasiCoherentDescent
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {I : Type v} {X : AlgebraicSpaces B S hS} (Xi : I → AlgebraicSpaces B S hS)
   (f : ∀ i, Xi i ⟶ X)
 
@@ -117,3 +119,4 @@ theorem isEquivalence_canonicalDescentFunctor'_of_forall_isEffective
 end AlgebraicGeometry.Space.QuasiCoherentDescent
 
 end
+end Stacks

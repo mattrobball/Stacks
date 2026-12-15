@@ -94,11 +94,11 @@ private theorem nontrivial_sections_of_mem_supp {X : Scheme.{u}} (F : X.Modules)
   have : Subsingleton Γ(F, U.val) := not_nontrivial_iff_subsingleton.mp hM
   exact not_nontrivial_iff_subsingleton.mpr inferInstance hp
 
-private theorem genericPoint_mem_of_nonempty {X : Scheme.{u}} [IsIntegral X] (U : X.Opens)
+private theorem genericPoint_mem_of_nonempty {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (U : X.Opens)
     [Nonempty U] : genericPoint X ∈ U :=
   ((genericPoint_spec X).mem_open_set_iff U.isOpen).mpr (by simpa using ‹Nonempty U›)
 
-private theorem primeIdealOf_genericPoint_eq_bot {X : Scheme.{u}} [IsIntegral X] {U : X.Opens}
+private theorem primeIdealOf_genericPoint_eq_bot {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {U : X.Opens}
     (hU : IsAffineOpen U) [Nonempty U] :
     hU.primeIdealOf ⟨genericPoint X, genericPoint_mem_of_nonempty U⟩ = ⊥ := by
   have : IsDomain Γ(X, U) := IsIntegral.component_integral U
@@ -119,11 +119,11 @@ private theorem mem_associatedPoints_iff_primeIdealOf_mem_associatedPrimes {X : 
 /-- On an affine open meeting the support of a torsion-free coherent module, the zero ideal is the
 only associated prime of the sections. -/
 private theorem associatedPrimes_sections_eq_bot {X : Scheme.{u}} [IsLocallyNoetherian X]
-    [IsIntegral X] (F : X.Modules) [F.IsCoherent] (hTF : IsTorsionFree F) {U : X.Opens}
+    [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hTF : IsTorsionFree F) {U : X.Opens}
     (hU : IsAffineOpen U) (x : X) (hx : x ∈ U) (hxs : x ∈ SheafOfModules.supp F) :
     associatedPrimes Γ(X, U) Γ(F, U) = {⊥} := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hft : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have hft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have : Nonempty U := ⟨⟨x, hx⟩⟩
   have : IsDomain Γ(X, U) := IsIntegral.component_integral U
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
@@ -133,7 +133,7 @@ private theorem associatedPrimes_sections_eq_bot {X : Scheme.{u}} [IsLocallyNoet
     ((AlgebraicGeometry.isTorsionFree_iff_forall_isAffineOpen F).mp hTF U hU)
 
 private theorem genericPoint_mem_associatedPoints_of_isTorsionFree {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : (SheafOfModules.supp F).Nonempty) (hTF : IsTorsionFree F) :
     genericPoint X ∈ Stacks.Divisors.associatedPoints F := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -147,7 +147,7 @@ private theorem genericPoint_mem_associatedPoints_of_isTorsionFree {X : Scheme.{
   simp [hass]
 
 private theorem eq_genericPoint_of_mem_associatedPoints_of_isTorsionFree {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hTF : IsTorsionFree F) {x : X} (hx : x ∈ Stacks.Divisors.associatedPoints F) :
     x = genericPoint X := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -167,7 +167,7 @@ private theorem eq_genericPoint_of_mem_associatedPoints_of_isTorsionFree {X : Sc
 /-- If the generic point is the only associated point, every associated prime of the sections over
 a nonempty affine open is the zero ideal. -/
 private theorem eq_bot_of_mem_associatedPrimes_sections {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hass : Stacks.Divisors.associatedPoints F = {genericPoint X}) {U : X.Opens}
     (hU : IsAffineOpen U) [Nonempty U] {p : Ideal Γ(X, U)}
     (hp : p ∈ associatedPrimes Γ(X, U) Γ(F, U)) : p = ⊥ := by
@@ -193,11 +193,11 @@ private theorem eq_bot_of_mem_associatedPrimes_sections {X : Scheme.{u}}
 /-- If the generic point is the only associated point, the sections over a nonempty affine open
 are torsion free. -/
 private theorem isTorsionFree_sections_of_associatedPoints_eq {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hass : Stacks.Divisors.associatedPoints F = {genericPoint X}) {U : X.Opens}
     (hU : IsAffineOpen U) [Nonempty U] : Module.IsTorsionFree Γ(X, U) Γ(F, U) := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hft : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have hft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have : IsDomain Γ(X, U) := IsIntegral.component_integral U
   have : IsNoetherianRing Γ(X, U) := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
   have : Module.Finite Γ(X, U) Γ(F, U) := AlgebraicGeometry.moduleFinite_sections_on_affine F U hU
@@ -214,7 +214,7 @@ private theorem isTorsionFree_sections_of_associatedPoints_eq {X : Scheme.{u}}
 /-- For a coherent module with nonempty support on a locally Noetherian integral scheme, torsion
 freeness is the same as the generic point being the only associated point. -/
 private theorem isTorsionFree_iff_associatedPoints_eq_genericPoint {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (F : X.Modules) [F.IsCoherent]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (hF : (SheafOfModules.supp F).Nonempty) :
     IsTorsionFree F ↔ Stacks.Divisors.associatedPoints F = {genericPoint X} := by
   have hqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
@@ -231,12 +231,12 @@ private theorem isTorsionFree_iff_associatedPoints_eq_genericPoint {X : Scheme.{
     apply TopCat.Presheaf.IsSheaf.section_ext (U := Opposite.op (⊥ : X.Opens)) F.isSheaf
     exact fun x hx => (hne ⟨⟨x, hx⟩⟩).elim
 
-private theorem eq_genericPoint_of_specializes {X : Scheme.{u}} [IsIntegral X] {y : X}
+private theorem eq_genericPoint_of_specializes {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] {y : X}
     (h : y ⤳ genericPoint X) : y = genericPoint X :=
   (h.antisymm (genericPoint_specializes y)).eq
 
 private theorem hasNoEmbeddedAssociatedPoints_of_associatedPoints_eq {X : Scheme.{u}}
-    [IsIntegral X] (F : X.Modules)
+    [AlgebraicGeometry.IsIntegral X] (F : X.Modules)
     (h : Stacks.Divisors.associatedPoints F = {genericPoint X}) :
     genericPoint X ∈ SheafOfModules.supp F ∧
       AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F := by
@@ -249,7 +249,7 @@ private theorem hasNoEmbeddedAssociatedPoints_of_associatedPoints_eq {X : Scheme
   exact hyne (hyη.trans hxη.symm)
 
 private theorem associatedPoints_eq_of_hasNoEmbeddedAssociatedPoints {X : Scheme.{u}}
-    [IsLocallyNoetherian X] [IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
+    [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X] (F : X.Modules) [F.IsQuasicoherent]
     (hηsupp : genericPoint X ∈ SheafOfModules.supp F)
     (hnoEmbedded : AlgebraicGeometry.HasNoEmbeddedAssociatedPoints F) :
     Stacks.Divisors.associatedPoints F = {genericPoint X} := by
@@ -267,8 +267,8 @@ point as associated point, Serre's condition `(S₁)` with support at the generi
 absence of embedded associated points with support at the generic point. -/
 @[stacks 0AXY, ega "IV 5.10.14" "integral case, (i)"]
 theorem isTorsionFree_tfae
-    (X : Scheme.{u}) [IsLocallyNoetherian X] [IsIntegral X]
-    (F : X.Modules) [F.IsCoherent] (hF : (SheafOfModules.supp F).Nonempty) :
+    (X : Scheme.{u}) [IsLocallyNoetherian X] [AlgebraicGeometry.IsIntegral X]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)] (hF : (SheafOfModules.supp F).Nonempty) :
     letI : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
     List.TFAE [
       IsTorsionFree F,

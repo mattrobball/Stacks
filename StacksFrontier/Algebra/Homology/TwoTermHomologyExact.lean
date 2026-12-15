@@ -38,9 +38,10 @@ The composite `φ ≫ ψ` is *not* assumed to be zero, only to induce zero on ho
 
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
@@ -67,6 +68,7 @@ theorem epi_of_exact_of_exact_of_mono {C : Type*} [Category* C] [Abelian C] {A B
 end CategoryTheory
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {R : Type u} [Ring R] {ι : Type*} {c : ComplexShape ι}
   {K L M : HomologicalComplex (ModuleCat.{v} R) c}
@@ -76,48 +78,48 @@ last complex**, from the elementwise condition that a cycle of `L` in degree `i`
 is the image of a cycle of `K`. -/
 theorem exact_homologyMap_of_exists_cycle (φ : K ⟶ L) (ψ : L ⟶ M) (i j k : ι)
     (hj : c.next i = j) (hk : c.prev i = k) (hdM : M.d k i = 0)
-    (hzero : homologyMap φ i ≫ homologyMap ψ i = 0)
+    (hzero : HomologicalComplex.homologyMap φ i ≫ HomologicalComplex.homologyMap ψ i = 0)
     (hex : ∀ y : L.X i, L.d i j y = 0 → ψ.f i y = 0 →
       ∃ x : K.X i, K.d i j x = 0 ∧ φ.f i x = y) :
-    (ShortComplex.mk (homologyMap φ i) (homologyMap ψ i) hzero).Exact := by
+    (ShortComplex.mk (HomologicalComplex.homologyMap φ i) (HomologicalComplex.homologyMap ψ i) hzero).Exact := by
   subst hj
   have hMπ := M.isIso_homologyπ k i hk hdM
   have hLπ : Function.Surjective (L.homologyπ i) :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
   have hLi : Function.Injective (L.iCycles i) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
-  have hiψ : ∀ u : L.cycles i, M.iCycles i (cyclesMap ψ i u) = ψ.f i (L.iCycles i u) :=
-    fun u ↦ congr($(cyclesMap_i ψ i) u)
-  have hiφ : ∀ u : K.cycles i, L.iCycles i (cyclesMap φ i u) = φ.f i (K.iCycles i u) :=
-    fun u ↦ congr($(cyclesMap_i φ i) u)
+  have hiψ : ∀ u : L.cycles i, M.iCycles i (HomologicalComplex.cyclesMap ψ i u) = ψ.f i (L.iCycles i u) :=
+    fun u ↦ congr($(HomologicalComplex.cyclesMap_i ψ i) u)
+  have hiφ : ∀ u : K.cycles i, L.iCycles i (HomologicalComplex.cyclesMap φ i u) = φ.f i (K.iCycles i u) :=
+    fun u ↦ congr($(HomologicalComplex.cyclesMap_i φ i) u)
   have hπψ : ∀ u : L.cycles i,
-      homologyMap ψ i (L.homologyπ i u) = M.homologyπ i (cyclesMap ψ i u) :=
-    fun u ↦ congr($(homologyπ_naturality ψ i) u)
+      HomologicalComplex.homologyMap ψ i (L.homologyπ i u) = M.homologyπ i (HomologicalComplex.cyclesMap ψ i u) :=
+    fun u ↦ congr($(HomologicalComplex.homologyπ_naturality ψ i) u)
   have hπφ : ∀ u : K.cycles i,
-      homologyMap φ i (K.homologyπ i u) = L.homologyπ i (cyclesMap φ i u) :=
-    fun u ↦ congr($(homologyπ_naturality φ i) u)
+      HomologicalComplex.homologyMap φ i (K.homologyπ i u) = L.homologyπ i (HomologicalComplex.cyclesMap φ i u) :=
+    fun u ↦ congr($(HomologicalComplex.homologyπ_naturality φ i) u)
   have hdi : ∀ u : L.cycles i, L.d i (c.next i) (L.iCycles i u) = 0 :=
     fun u ↦ congr($(L.iCycles_d i (c.next i)) u)
   refine (ShortComplex.moduleCat_exact_iff _).mpr fun b hb ↦ ?_
   obtain ⟨b', rfl⟩ := hLπ b
-  have hb' : homologyMap ψ i (L.homologyπ i b') = 0 := hb
-  have hψ : cyclesMap ψ i b' = 0 :=
+  have hb' : HomologicalComplex.homologyMap ψ i (L.homologyπ i b') = 0 := hb
+  have hψ : HomologicalComplex.cyclesMap ψ i b' = 0 :=
     (ModuleCat.mono_iff_injective (M.homologyπ i)).mp inferInstance
       (by rw [map_zero, ← hπψ b', hb'])
   obtain ⟨x, hx, hxy⟩ := hex (L.iCycles i b') (hdi b')
     (by rw [← hiψ b', hψ, map_zero])
-  obtain ⟨a, ha⟩ := K.exists_iCycles_eq i x hx
-  have hcyc : cyclesMap φ i a = b' := hLi (by rw [hiφ a, ha, hxy])
-  exact ⟨K.homologyπ i a, by rw [show (ShortComplex.mk (homologyMap φ i) (homologyMap ψ i)
-    hzero).f = homologyMap φ i from rfl, hπφ a, hcyc]⟩
+  obtain ⟨a, ha⟩ := (exists_iCycles_eq K i x hx)
+  have hcyc : HomologicalComplex.cyclesMap φ i a = b' := hLi (by rw [hiφ a, ha, hxy])
+  exact ⟨K.homologyπ i a, by rw [show (ShortComplex.mk (HomologicalComplex.homologyMap φ i) (HomologicalComplex.homologyMap ψ i)
+    hzero).f = HomologicalComplex.homologyMap φ i from rfl, hπφ a, hcyc]⟩
 
 /-- If `φ x + d z = y`, then `x` and `y` have the same image in opcycles under `opcyclesMap φ`. -/
 private theorem opcyclesMap_pOpcycles_eq_of_add_d (φ : K ⟶ L) (i j : ι) (hi : c.prev j = i)
     (x : K.X j) (z : L.X i) (y : L.X j) (h : φ.f j x + L.d i j z = y) :
-    opcyclesMap φ j (K.pOpcycles j x) = L.pOpcycles j y := by
+    HomologicalComplex.opcyclesMap φ j (K.pOpcycles j x) = L.pOpcycles j y := by
   subst hi h
-  have h₁ : opcyclesMap φ j (K.pOpcycles j x) = L.pOpcycles j (φ.f j x) :=
-    congr($(p_opcyclesMap φ j) x)
+  have h₁ : HomologicalComplex.opcyclesMap φ j (K.pOpcycles j x) = L.pOpcycles j (φ.f j x) :=
+    congr($(HomologicalComplex.p_opcyclesMap φ j) x)
   have h₂ : L.pOpcycles j (L.d (c.prev j) j z) = 0 := congr($(L.d_pOpcycles (c.prev j) j) z)
   rw [h₁, map_add, h₂, add_zero]
 
@@ -126,50 +128,50 @@ first complex**, from the elementwise condition that an element of `L` in degree
 under `ψ` is a boundary differs from an element of the image of `φ` by a boundary. -/
 theorem exact_homologyMap_of_exists_add_d (φ : K ⟶ L) (ψ : L ⟶ M) (i j k : ι)
     (hi : c.prev j = i) (hk : c.next j = k) (hdK : K.d j k = 0)
-    (hzero : homologyMap φ j ≫ homologyMap ψ j = 0)
+    (hzero : HomologicalComplex.homologyMap φ j ≫ HomologicalComplex.homologyMap ψ j = 0)
     (hex : ∀ y : L.X j, (∃ w : M.X i, M.d i j w = ψ.f j y) →
       ∃ (x : K.X j) (z : L.X i), φ.f j x + L.d i j z = y) :
-    (ShortComplex.mk (homologyMap φ j) (homologyMap ψ j) hzero).Exact := by
+    (ShortComplex.mk (HomologicalComplex.homologyMap φ j) (HomologicalComplex.homologyMap ψ j) hzero).Exact := by
   subst hi
   have hKι := K.isIso_homologyι j k hk hdK
   have hKe : Function.Surjective (K.homologyι j) :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
   have hLp : Function.Surjective (L.pOpcycles j) :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
-  have hpψ : ∀ y : L.X j, opcyclesMap ψ j (L.pOpcycles j y) = M.pOpcycles j (ψ.f j y) :=
-    fun y ↦ congr($(p_opcyclesMap ψ j) y)
+  have hpψ : ∀ y : L.X j, HomologicalComplex.opcyclesMap ψ j (L.pOpcycles j y) = M.pOpcycles j (ψ.f j y) :=
+    fun y ↦ congr($(HomologicalComplex.p_opcyclesMap ψ j) y)
   have hιψ : ∀ u : L.homology j,
-      M.homologyι j (homologyMap ψ j u) = opcyclesMap ψ j (L.homologyι j u) :=
-    fun u ↦ congr($(homologyι_naturality ψ j) u)
+      M.homologyι j (HomologicalComplex.homologyMap ψ j u) = HomologicalComplex.opcyclesMap ψ j (L.homologyι j u) :=
+    fun u ↦ congr($(HomologicalComplex.homologyι_naturality ψ j) u)
   have hιφ : ∀ u : K.homology j,
-      L.homologyι j (homologyMap φ j u) = opcyclesMap φ j (K.homologyι j u) :=
-    fun u ↦ congr($(homologyι_naturality φ j) u)
+      L.homologyι j (HomologicalComplex.homologyMap φ j u) = HomologicalComplex.opcyclesMap φ j (K.homologyι j u) :=
+    fun u ↦ congr($(HomologicalComplex.homologyι_naturality φ j) u)
   refine (ShortComplex.moduleCat_exact_iff _).mpr fun b hb ↦ ?_
-  have hb' : homologyMap ψ j b = 0 := hb
+  have hb' : HomologicalComplex.homologyMap ψ j b = 0 := hb
   obtain ⟨y, hy⟩ := hLp (L.homologyι j b)
-  obtain ⟨x, z, hxz⟩ := hex y (M.exists_d_eq_of_pOpcycles_eq_zero j (ψ.f j y)
-    (by rw [← hpψ y, hy, ← hιψ b, hb', map_zero]))
+  obtain ⟨x, z, hxz⟩ := hex y ((exists_d_eq_of_pOpcycles_eq_zero M j (ψ.f j y)
+    (by rw [← hpψ y, hy, ← hιψ b, hb', map_zero])))
   obtain ⟨a, ha⟩ := hKe (K.pOpcycles j x)
   refine ⟨a, (ModuleCat.mono_iff_injective (L.homologyι j)).mp inferInstance ?_⟩
-  rw [show (ShortComplex.mk (homologyMap φ j) (homologyMap ψ j) hzero).f = homologyMap φ j from
+  rw [show (ShortComplex.mk (HomologicalComplex.homologyMap φ j) (HomologicalComplex.homologyMap ψ j) hzero).f = HomologicalComplex.homologyMap φ j from
     rfl, hιφ a, ha, opcyclesMap_pOpcycles_eq_of_add_d φ _ j rfl x z y hxz, hy]
 
 /-- **In a degree with no outgoing differential, homology is opcycles**: if the map of opcycles
 in degree `i` is an epimorphism, so is the map of homology. -/
 theorem epi_homologyMap_of_epi_opcyclesMap (φ : K ⟶ L) (i j : ι) (hj : c.next i = j)
-    (hK : K.d i j = 0) (hL : L.d i j = 0) (h : Epi (opcyclesMap φ i)) :
-    Epi (homologyMap φ i) := by
+    (hK : K.d i j = 0) (hL : L.d i j = 0) (h : Epi (HomologicalComplex.opcyclesMap φ i)) :
+    Epi (HomologicalComplex.homologyMap φ i) := by
   have h₁ := K.isIso_homologyι i j hj hK
   have h₂ := L.isIso_homologyι i j hj hL
-  rw [show homologyMap φ i = K.homologyι i ≫ opcyclesMap φ i ≫ inv (L.homologyι i) by
-    rw [← homologyι_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]]
+  rw [show HomologicalComplex.homologyMap φ i = K.homologyι i ≫ HomologicalComplex.opcyclesMap φ i ≫ inv (L.homologyι i) by
+    rw [← HomologicalComplex.homologyι_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]]
   infer_instance
 
 /-- **The map of opcycles induced by a morphism of complexes of modules is an epimorphism as soon
 as it is surjective on the cokernels of the differentials into that degree.** -/
 theorem epi_opcyclesMap_of_surjective (φ : K ⟶ L) (i j : ι) (hi : c.prev j = i)
     (hsurj : ∀ y : L.X j, ∃ (x : K.X j) (z : L.X i), φ.f j x + L.d i j z = y) :
-    Epi (opcyclesMap φ j) := by
+    Epi (HomologicalComplex.opcyclesMap φ j) := by
   subst hi
   have hLp : Function.Surjective (L.pOpcycles j) :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
@@ -183,6 +185,7 @@ end HomologicalComplex
 /-! ### Transport of the two conditions along additive identifications -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C₁ T₁ C₂ T₂ C₃ T₃ M₁ N₁ M₂ N₂ M₃ N₃ : Type*} [AddCommGroup C₁] [AddCommGroup T₁]
   [AddCommGroup C₂] [AddCommGroup T₂] [AddCommGroup C₃] [AddCommGroup T₃] [AddCommGroup M₁]
@@ -219,3 +222,4 @@ theorem exists_add_d_of_addEquiv
 end CochainComplex
 
 end
+end Stacks

@@ -90,13 +90,15 @@ rather than re-inferred through
 * [Stacks Project, Lemma 56.6.4 (Tag 0GPH)](https://stacks.math.columbia.edu/tag/0GPH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /- One object is named through two chains of definitions — the structure sheaf of a scheme as
 `AlgebraicGeometry.Scheme.ringCatSheaf` and as
@@ -152,7 +154,7 @@ schemes and `N` an invertible sheaf of `𝒪_W`-modules, `F ↦ β^*F ⊗ N` on 
 inclusion of the quasi-coherent modules (fully faithful) followed by
 `AlgebraicGeometry.twistedPullback`, which is an equivalence
 (`AlgebraicGeometry.twistedPullback_isEquivalence`). -/
-def fullyFaithfulPullbackTensorFunctor {U W : Scheme.{u}} (β : W ≅ U)
+def fullyFaithfulPullbackTensorFunctor {U W : AlgebraicGeometry.Scheme.{u}} (β : W ≅ U)
     (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N) :
     (pullbackTensorFunctor β.hom N).FullyFaithful :=
@@ -163,12 +165,12 @@ def fullyFaithfulPullbackTensorFunctor {U W : Scheme.{u}} (β : W ≅ U)
 /-- **The restriction to an open of a quasi-coherent module isomorphic to the structure sheaf is
 the structure sheaf.**  Restriction along an open immersion is a functor, and it takes `𝒪_X` to
 `𝒪_U` (`AlgebraicGeometry.Scheme.Modules.restrictUnitIso`). -/
-def restrictUnitIsoQuasicoherentRestriction {X : Scheme.{u}} (U : X.Opens)
+def restrictUnitIsoQuasicoherentRestriction {X : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
     (hA : A.obj ≅ SheafOfModules.unit X.ringCatSheaf) :
     ((quasicoherentRestriction U.ι).obj A).obj ≅
       SheafOfModules.unit U.toScheme.ringCatSheaf :=
-  (Scheme.Modules.restrictFunctor U.ι).mapIso hA ≪≫ Scheme.Modules.restrictUnitIso U.ι
+  (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).mapIso hA ≪≫ AlgebraicGeometry.Scheme.Modules.restrictUnitIso U.ι
 
 /-! ### The rigidity over the affine chart -/
 
@@ -180,15 +182,15 @@ endomorphism of the identity functor of `QCoh(𝒪_U)`, and that is the identity
 
 The object at which the endomorphism is prescribed is the restriction to `U` of a quasi-coherent
 `𝒪_X`-module isomorphic to `𝒪_X`, which is how the global statement below hands it over. -/
-theorem natTrans_eq_id_of_app_restrictUnit {X W : Scheme.{u}} (U : X.Opens)
-    (hU : IsAffineOpen U) (β : W ≅ U.toScheme) (N : SheafOfModules.{u} W.ringCatSheaf)
+theorem natTrans_eq_id_of_app_restrictUnit {X W : AlgebraicGeometry.Scheme.{u}} (U : X.Opens)
+    (hU : AlgebraicGeometry.IsAffineOpen U) (β : W ≅ U.toScheme) (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
     (hA : Nonempty (A.obj ≅ SheafOfModules.unit X.ringCatSheaf))
     (σ : pullbackTensorFunctor β.hom N ⟶ pullbackTensorFunctor β.hom N)
     (hσ : σ.app ((quasicoherentRestriction U.ι).obj A) = 𝟙 _) :
     σ = 𝟙 (pullbackTensorFunctor β.hom N) := by
-  have hUaff : IsAffine U.toScheme := hU
+  have hUaff : AlgebraicGeometry.IsAffine U.toScheme := hU
   have hPff := fullyFaithfulPullbackTensorFunctor β N hN
   refine eq_id_of_catCenterOfFullyFaithful_eq_one hPff σ ?_
   refine catCenter_eq_one_of_app_unit_eq_id U.toScheme _
@@ -209,8 +211,8 @@ identity.
 The three cancellations are described in the module documentation: the localization of
 [Stacks, Tag 0GPH], the chart equivalence, and the centre of the quasi-coherent modules on the
 affine `U`. -/
-theorem natTrans_eq_id_of_app_unit_eq_id {X W : Scheme.{u}} [CompactSpace X]
-    [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsAffineOpen U) (β : W ≅ U.toScheme)
+theorem natTrans_eq_id_of_app_unit_eq_id {X W : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
+    [QuasiSeparatedSpace X] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (β : W ≅ U.toScheme)
     (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
@@ -244,8 +246,8 @@ structure sheaf are equal.**  This is
 `AlgebraicGeometry.natTrans_eq_id_of_app_unit_eq_id` in the form the gluing of the per-chart
 comparisons consumes: the difference of two such transformations, conjugated back to an
 endomorphism of the source, is the identity. -/
-theorem natIso_eq_of_app_unit_eq {X W : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
-    (U : X.Opens) (hU : IsAffineOpen U) (β : W ≅ U.toScheme)
+theorem natIso_eq_of_app_unit_eq {X W : AlgebraicGeometry.Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (β : W ≅ U.toScheme)
     (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
@@ -269,8 +271,8 @@ comparisons needs: there the common target is the restriction to an open of the 
 functor `F ↦ g^*F ⊗ M`, and its identification with a chart functor is a composite of the
 comparison isomorphisms for restriction, inverse image and the tensor product, not an
 equality. -/
-theorem natIso_eq_of_app_unit_eq_of_iso {X W : Scheme.{u}} [CompactSpace X]
-    [QuasiSeparatedSpace X] (U : X.Opens) (hU : IsAffineOpen U) (β : W ≅ U.toScheme)
+theorem natIso_eq_of_app_unit_eq_of_iso {X W : AlgebraicGeometry.Scheme.{u}} [CompactSpace X]
+    [QuasiSeparatedSpace X] (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) (β : W ≅ U.toScheme)
     (N : SheafOfModules.{u} W.ringCatSheaf)
     (hN : Stacks.SheafOfModules.IsInvertible W.presheaf W.ringCatSheaf.property N)
     (A : (SheafOfModules.isQuasicoherent X.ringCatSheaf).FullSubcategory)
@@ -289,3 +291,4 @@ theorem natIso_eq_of_app_unit_eq_of_iso {X W : Scheme.{u}} [CompactSpace X]
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -89,13 +89,15 @@ is not proved.
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w w' v u v' u'
 
 namespace CategoryTheory.Over
+open scoped _root_.CategoryTheory.Over
 
 /-- **`CategoryTheory.Over.post` preserves connected limits that the functor preserves.**  For a
 connected shape `J`, a functor `G : C ⥤ D` preserving limits of shape `J`, and an object `X` of
@@ -107,7 +109,7 @@ functor of the source slice followed by `G`.  This is the connected-limits route
 instance for `CategoryTheory.Over.post` instead asks `G` to preserve limits of shape
 `CategoryTheory.WithTerminal J`. -/
 theorem preservesLimitsOfShape_post_of_isConnected {J : Type w} [Category.{w'} J]
-    [IsConnected J] {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (G : C ⥤ D)
+    [CategoryTheory.IsConnected J] {C : Type u} [Category.{v} C] {D : Type u'} [Category.{v'} D] (G : C ⥤ D)
     (X : C) [PreservesLimitsOfShape J G] [HasLimitsOfShape J C] :
     PreservesLimitsOfShape J (Over.post G (X := X)) := by
   constructor
@@ -119,8 +121,9 @@ theorem preservesLimitsOfShape_post_of_isConnected {J : Type w} [Category.{w'} J
 end CategoryTheory.Over
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (X : SmallEtale B S hS F)
 
 /-! ### Continuity of the slice projection -/
@@ -135,13 +138,13 @@ scheme; that functor preserves fibre products by
 statement for `AlgebraicGeometry.BigFppfOver.toScheme`. -/
 instance instPreservesPullbacksSliceToOver :
     PreservesLimitsOfShape WalkingCospan (sliceToOver B S hS F X) :=
-  Over.preservesLimitsOfShape_post_of_isConnected _ _
+  CategoryTheory.Over.preservesLimitsOfShape_post_of_isConnected _ _
 
 /-- The slice projection is compatible-preserving for the localized fpqc topology of the schemes
 over the chart's scheme: it preserves fibre products, so the lift of a cospan is its fibre
 product. -/
 theorem compatiblePreserving_sliceToOver : CompatiblePreserving.{u + 1}
-    (Scheme.fpqcTopology.{u}.over (chartScheme X)) (sliceToOver B S hS F X) :=
+    (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over (chartScheme X)) (sliceToOver B S hS F X) :=
   Stacks.Sites.compatiblePreserving_of_preservesPullbacks _ _
 
 /-- The slice projection carries covering sieves of the localized small étale topology of `F` to
@@ -151,9 +154,9 @@ This is `CategoryTheory.CoverPreserving.overPost` applied to the unlocalized sta
 `AlgebraicGeometry.Space.SmallEtale.isContinuous_toScheme`. -/
 theorem coverPreserving_sliceToOver :
     CoverPreserving ((topology B S hS F).over X)
-      (Scheme.fpqcTopology.{u}.over (chartScheme X)) (sliceToOver B S hS F X) :=
+      (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over (chartScheme X)) (sliceToOver B S hS F X) :=
   have : (toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).IsContinuous
-      (topology B S hS F) Scheme.fpqcTopology.{u} := isContinuous_toScheme B S hS F
+      (topology B S hS F) AlgebraicGeometry.Scheme.fpqcTopology.{u} := isContinuous_toScheme B S hS F
   CoverPreserving.overPost (F := toOver B S hS F ⋙ BigFppfOver.toScheme B S hS) X
     (CoverPreserving.of_isContinuous _ _ _)
 
@@ -164,7 +167,7 @@ scheme restricts along the slice projection to a sheaf for the localized small �
 `AlgebraicGeometry.Space.SmallEtale.coverPreserving_sliceToOver`. -/
 instance instIsContinuousSliceToOver : (sliceToOver B S hS F X).IsContinuous
     ((topology B S hS F).over X)
-    (Scheme.fpqcTopology.{u}.over (chartScheme X)) :=
+    (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over (chartScheme X)) :=
   Functor.isContinuous_of_coverPreserving (compatiblePreserving_sliceToOver B S hS F X)
     (coverPreserving_sliceToOver B S hS F X)
 
@@ -181,7 +184,7 @@ exists on the slice at a chart with no input beyond Tag 03DT.  The hypothesis is
 Tag 03DT that the tree already carries as `h03DT`, instantiated at the chart's scheme. -/
 theorem isSheaf_sliceAssociatedPresheaf (M : (chartScheme X).Modules)
     [M.IsQuasicoherent]
-    (h03DT : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over (chartScheme X))
+    (h03DT : Presieve.IsSheaf (AlgebraicGeometry.Scheme.fpqcTopology.{u}.over (chartScheme X))
       (quasiCoherentPresheafFunctor (chartScheme X) M ⋙
         CategoryTheory.forget AddCommGrpCat)) :
     Presheaf.IsSheaf ((topology B S hS F).over X)
@@ -192,3 +195,4 @@ theorem isSheaf_sliceAssociatedPresheaf (M : (chartScheme X).Modules)
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

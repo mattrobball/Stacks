@@ -58,15 +58,17 @@ and it matches the first with `(𝟙_Y)_* 𝒪_Y`.
 * [Stacks Project, Tag 03M9](https://stacks.math.columbia.edu/tag/03M9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `Y` over itself is terminal, and `𝒪_Y` is the initial algebra -/
 
@@ -143,11 +145,11 @@ a direct image preserves quasi-coherence of modules; the form with Stacks 03M9 s
 theorem isQuasicoherent_pushforwardAlgebra (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (h03M9 : IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
-      ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite) :
+      ∀ F : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite F) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F))) :
     (pushforwardAlgebra B S hS (Over.mk f)).IsQuasicoherent := by
   have h := h03M9 hfqc hfqs _
-    (SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y))
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit (structureRingSheaf B S hS Y))
   rwa [← underlyingModule_pushforwardAlgebra] at h
 
 /-! ### The canonical factorization -/
@@ -181,8 +183,8 @@ theorem isAffineHom_relativeSpecDirectImage (f : Y ⟶ X)
 variable (f : Y ⟶ X) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom)
     (h03M9 : IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
-      ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite →
-        ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite)
+      ∀ F : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite F) →
+        (SheafOfModules.IsQuasicoherentOnSite ((modulePushforward B S hS f).obj F)))
 
 /-- The relative spectrum `\underline{Spec}_X(f_* 𝒪_Y)` of the direct-image algebra of a
 quasi-compact, quasi-separated morphism, as an algebraic space affine over `X`. -/
@@ -211,3 +213,4 @@ theorem qcqsDirectImageFactorizationMap_factorization :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

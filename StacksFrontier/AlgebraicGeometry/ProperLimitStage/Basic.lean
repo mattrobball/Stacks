@@ -71,11 +71,13 @@ missing is Stacks 0202, the quasi-compact quasi-separated case, whose residue is
 * [Stacks Project, Tag 0202](https://stacks.math.columbia.edu/tag/0202)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe v u
 
@@ -88,10 +90,10 @@ The universal closedness of `g` is the first conclusion of Stacks 03GN, which is
 `g` is part of universal closedness, so `IsProper g` follows from the structure constructor. -/
 @[stacks 03GN "the properness conclusion: Y is proper over S when also separated and locally of \
 finite type"]
-lemma isProper_of_comp_surjective {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
-    [UniversallyClosed (f ≫ g)] [Surjective f] [IsSeparated g] [LocallyOfFiniteType g] :
-    IsProper g :=
-  have := UniversallyClosed.of_comp_surjective f g
+lemma isProper_of_comp_surjective {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+    [AlgebraicGeometry.UniversallyClosed (f ≫ g)] [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.IsSeparated g] [AlgebraicGeometry.LocallyOfFiniteType g] :
+    AlgebraicGeometry.IsProper g :=
+  have := AlgebraicGeometry.UniversallyClosed.of_comp_surjective f g
   ⟨⟩
 
 add_to_stacks 03GN "the universal closedness conclusion"
@@ -114,16 +116,16 @@ quasi-separated `Y₀`; separatedness at the limit is part of the properness ass
 hypothesis is exactly the content of Stacks 0202 that this repository cannot yet produce. -/
 theorem exists_isProper_baseChange_of_isLimit_of_hasChowModification
     {I : Type v} [Category.{v} I] [IsCofiltered I] [EssentiallySmall.{u} I]
-    (D : I ⥤ Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), IsAffineHom (D.map g)]
+    (D : I ⥤ AlgebraicGeometry.Scheme.{u}) [∀ {i j : I} (g : i ⟶ j), AlgebraicGeometry.IsAffineHom (D.map g)]
     (c : Cone D) (hc : IsLimit c) (i₀ : I)
     (X₀ Y₀ : Over (D.obj i₀)) (f₀ : X₀ ⟶ Y₀)
     [CompactSpace (D.obj i₀)] [QuasiSeparatedSpace (D.obj i₀)]
     [CompactSpace X₀.left] [QuasiSeparatedSpace X₀.left]
     [CompactSpace Y₀.left] [QuasiSeparatedSpace Y₀.left]
-    [LocallyOfFiniteType f₀.left]
-    [IsProper ((Over.pullback (c.π.app i₀)).map f₀).left]
+    [AlgebraicGeometry.LocallyOfFiniteType f₀.left]
+    [AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map f₀).left]
     (hchow : HasChowModification f₀.left) :
-    ∃ (i : I) (hi : i ⟶ i₀), IsProper ((Over.pullback (D.map hi)).map f₀).left := by
+    ∃ (i : I) (hi : i ⟶ i₀), AlgebraicGeometry.IsProper ((Over.pullback (D.map hi)).map f₀).left := by
   classical
   obtain ⟨n, X', π, jimm, hproper, hsurj, himm, hcomm⟩ := hchow
   -- Projective space over `Y₀` and the modification `X'`, as schemes over `D.obj i₀`.
@@ -140,29 +142,29 @@ theorem exists_isProper_baseChange_of_isLimit_of_hasChowModification
     ext
     change jimm ≫ (ProjectiveSpace n Y₀.left ↘ Y₀.left) = π ≫ f₀.left
     exact hcomm.symm
-  have : CompactSpace Xp.left := QuasiCompact.compactSpace_of_compactSpace π
-  have : QuasiSeparatedSpace Xp.left := (quasiSeparated_iff_quasiSeparatedSpace π).mp inferInstance
+  have : CompactSpace Xp.left := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace π
+  have : QuasiSeparatedSpace Xp.left := (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace π).mp inferInstance
   have : CompactSpace P.left := inferInstanceAs (CompactSpace (ProjectiveSpace n Y₀.left))
   have : QuasiSeparatedSpace P.left :=
-    (quasiSeparated_iff_quasiSeparatedSpace (ProjectiveSpace n Y₀.left ↘ Y₀.left)).mp inferInstance
-  have hlft : LocallyOfFiniteType u.left := inferInstanceAs (LocallyOfFiniteType jimm)
+    (AlgebraicGeometry.quasiSeparated_iff_quasiSeparatedSpace (ProjectiveSpace n Y₀.left ↘ Y₀.left)).mp inferInstance
+  have hlft : AlgebraicGeometry.LocallyOfFiniteType u.left := inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType jimm)
   -- Base change preserves the Chow triangle.
-  have hcompose : ∀ {T : Scheme.{u}} (q : T ⟶ D.obj i₀),
+  have hcompose : ∀ {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ D.obj i₀),
       ((Over.pullback q).map u).left ≫ ((Over.pullback q).map pr).left
         = ((Over.pullback q).map ρ).left ≫ ((Over.pullback q).map f₀).left := by
     intro T q
     rw [← Over.comp_left, ← Over.comp_left, ← Functor.map_comp, ← Functor.map_comp, hupr]
-  have hprop : ∀ {T : Scheme.{u}} (q : T ⟶ D.obj i₀), IsProper ((Over.pullback q).map pr).left :=
-    fun q => MorphismProperty.overPullbackMap (P := @IsProper) q pr
-      (inferInstanceAs (IsProper (ProjectiveSpace n Y₀.left ↘ Y₀.left)))
+  have hprop : ∀ {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ D.obj i₀), AlgebraicGeometry.IsProper ((Over.pullback q).map pr).left :=
+    fun q => MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsProper) q pr
+      (inferInstanceAs (AlgebraicGeometry.IsProper (ProjectiveSpace n Y₀.left ↘ Y₀.left)))
   -- Over the limit, `X' ⟶ ℙⁿ_Y` is a proper monomorphism, hence a closed immersion.
-  have hciLimit : IsClosedImmersion ((Over.pullback (c.π.app i₀)).map u).left := by
-    have h1 : IsImmersion ((Over.pullback (c.π.app i₀)).map u).left :=
-      MorphismProperty.overPullbackMap (P := @IsImmersion) (c.π.app i₀) u himm
-    have h2 : IsProper ((Over.pullback (c.π.app i₀)).map ρ).left :=
-      MorphismProperty.overPullbackMap (P := @IsProper) (c.π.app i₀) ρ hproper
+  have hciLimit : AlgebraicGeometry.IsClosedImmersion ((Over.pullback (c.π.app i₀)).map u).left := by
+    have h1 : AlgebraicGeometry.IsImmersion ((Over.pullback (c.π.app i₀)).map u).left :=
+      MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsImmersion) (c.π.app i₀) u himm
+    have h2 : AlgebraicGeometry.IsProper ((Over.pullback (c.π.app i₀)).map ρ).left :=
+      MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.IsProper) (c.π.app i₀) ρ hproper
     have := hprop (c.π.app i₀)
-    have h3 : IsProper (((Over.pullback (c.π.app i₀)).map u).left ≫
+    have h3 : AlgebraicGeometry.IsProper (((Over.pullback (c.π.app i₀)).map u).left ≫
         ((Over.pullback (c.π.app i₀)).map pr).left) := by
       rw [hcompose]; infer_instance
     exact isClosedImmersion_of_mono_of_isProper_of_comp _
@@ -173,7 +175,7 @@ theorem exists_isProper_baseChange_of_isLimit_of_hasChowModification
   obtain ⟨i₁, h₁, hsep₁⟩ :=
     exists_isSeparated_baseChange_of_isLimit D c i₀ X₀ Y₀ f₀ hc
   -- Merge the two stages: a base-change-stable property passes from `b` to any `a ⟶ b`.
-  have hmove : ∀ (R : MorphismProperty Scheme.{u}) [R.IsStableUnderBaseChange]
+  have hmove : ∀ (R : MorphismProperty AlgebraicGeometry.Scheme.{u}) [R.IsStableUnderBaseChange]
       {X Y : Over (D.obj i₀)} (f : X ⟶ Y) {a b : Over i₀} (g : a ⟶ b),
       R ((Over.pullback (D.map b.hom)).map f).left →
         R ((Over.pullback (D.map a.hom)).map f).left :=
@@ -185,17 +187,18 @@ theorem exists_isProper_baseChange_of_isLimit_of_hasChowModification
   have := hmove _ u (IsCofiltered.minToRight (Over.mk h₁) (Over.mk h₂)) hci₂
   refine ⟨C.left, C.hom, ?_⟩
   have := hprop (D.map C.hom)
-  have : IsProper (((Over.pullback (D.map C.hom)).map ρ).left ≫
+  have : AlgebraicGeometry.IsProper (((Over.pullback (D.map C.hom)).map ρ).left ≫
       ((Over.pullback (D.map C.hom)).map f₀).left) := by
     rw [← hcompose]
     infer_instance
-  have : Surjective _ :=
-    MorphismProperty.overPullbackMap (P := @Surjective) (D.map C.hom) ρ hsurj
-  have : LocallyOfFiniteType _ :=
-    MorphismProperty.overPullbackMap (P := @LocallyOfFiniteType) (D.map C.hom) f₀ inferInstance
+  have : AlgebraicGeometry.Surjective _ :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.Surjective) (D.map C.hom) ρ hsurj
+  have : AlgebraicGeometry.LocallyOfFiniteType _ :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType) (D.map C.hom) f₀ inferInstance
   exact isProper_of_comp_surjective ((Over.pullback (D.map C.hom)).map ρ).left
     ((Over.pullback (D.map C.hom)).map f₀).left
 
 end AlgebraicGeometry
 
 end
+end Stacks

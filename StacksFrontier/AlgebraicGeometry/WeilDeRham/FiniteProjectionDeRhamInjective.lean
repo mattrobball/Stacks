@@ -44,8 +44,8 @@ direct image is zero, whereas its sections are those of `𝒪_X` over a nonempty
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -136,16 +136,16 @@ locally free of degree `e` and, in every degree `n`, there is a map
 `f^* : H^n_{dR}(𝐏^d_k/k) ⟶ H^n_{dR}(X/k)` is injective. -/
 theorem exists_isFinite_syntomic_toProjectiveSpace_deRhamCohomologyTrace [IsAlgClosed k]
     [CharZero k] {X : Scheme.{u}} [IrreducibleSpace X] (sX : X ⟶ Spec (.of k)) [Smooth sX]
-    (hproj : IsProjective sX) (d : ℕ) (hd : RelativeDimension sX d) :
+    (hproj : AlgebraicGeometry.IsProjective sX) (d : ℕ) (hd : AlgebraicGeometry.RelativeDimension sX d) :
     ∃ (f : X ⟶ AlgebraicGeometry.Proj (polyGrading k d)) (hf : f ≫ projToSpecCoeff k d = sX),
-      IsFinite f ∧ Surjective f ∧ Syntomic f ∧
+      IsFinite f ∧ Surjective f ∧ AlgebraicGeometry.Syntomic f ∧
       ∃ e : ℕ, 0 < e ∧ Stacks.Morphisms.IsFiniteLocallyFreeOfRank f e ∧ ∀ n : ℤ,
-        (∃ Θ : Scheme.Hom.deRhamCohomology sX n ⟶
-            Scheme.Hom.deRhamCohomology (projToSpecCoeff k d) n,
-          ∀ x : Scheme.Hom.deRhamCohomology (projToSpecCoeff k d) n,
-            Θ.hom ((Scheme.Hom.deRhamCohomologyPullback f (projToSpecCoeff k d) sX (𝟙 _)
+        (∃ Θ : AlgebraicGeometry.Scheme.Hom.deRhamCohomology sX n ⟶
+            AlgebraicGeometry.Scheme.Hom.deRhamCohomology (projToSpecCoeff k d) n,
+          ∀ x : AlgebraicGeometry.Scheme.Hom.deRhamCohomology (projToSpecCoeff k d) n,
+            Θ.hom ((AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f (projToSpecCoeff k d) sX (𝟙 _)
               (hf.trans (Category.comp_id sX).symm) n).hom x) = e • x) ∧
-        Function.Injective (Scheme.Hom.deRhamCohomologyPullback f (projToSpecCoeff k d) sX
+        Function.Injective (AlgebraicGeometry.Scheme.Hom.deRhamCohomologyPullback f (projToSpecCoeff k d) sX
           (𝟙 _) (hf.trans (Category.comp_id sX).symm) n).hom := by
   obtain ⟨f, hf, hfin, hsurj, hflat, hsyn, -⟩ :=
     exists_isFinite_syntomic_toProjectiveSpace_of_relativeDimension sX hproj d hd

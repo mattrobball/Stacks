@@ -52,7 +52,7 @@ theorem localCohomologyAdicCone_zeroLocus_of_essentiallyConstant (s : ℤ)
     (hdepth : SourceDepthHypothesis I a M s)
     (hEC : ∀ (S : BootstrapSituation.{u, u, w}) (i : ℤ), i ≤ S.s →
       ∃ (j : ℕᵒᵖ) (σ : (Bootstrap.tower.{u, u} S i).obj j ⟶ (Bootstrap.cone.{u, u} S i).pt),
-        EssentiallyConstantPro.IsEssentiallyConstantWith
+        CategoryTheory.EssentiallyConstantPro.IsEssentiallyConstantWith
           (Bootstrap.tower.{u, u} S i) (Bootstrap.cone.{u, u} S i) j σ)
     (i : ℤ) (hi : i ≤ s) :
     Nonempty (IsLimit (localCohomologyAdicCone.{u, u} A

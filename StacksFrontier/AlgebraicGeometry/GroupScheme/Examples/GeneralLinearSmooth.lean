@@ -44,13 +44,15 @@ for `AlgebraicGeometry.Smooth`.
 * [Stacks Project, Tag 022W](https://stacks.math.columbia.edu/tag/022W)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **`GL_n` is smooth over the spectrum of the integers.** Its coordinate ring is the
 polynomial ring on the `n²` entries of a generic matrix with the determinant inverted, so `GL_n`
@@ -58,7 +60,7 @@ is a basic open of affine `n²`-space over `ℤ`, and a basic open of affine spa
 the base. -/
 @[sga "3 XX 5.1" "special case"]
 theorem smooth_generalLinearStructureMorphism (n : ℕ) :
-    Smooth (generalLinearStructureMorphism.{u} n) :=
+    AlgebraicGeometry.Smooth (generalLinearStructureMorphism.{u} n) :=
   smooth_Spec_map_algebraMap_of_isLocalization_away_mvPolynomial (ULift.{u} ℤ)
     (generalLinearDeterminant.{u} n) (generalLinearCoordinateRing.{u} n)
 
@@ -66,11 +68,11 @@ theorem smooth_generalLinearStructureMorphism (n : ℕ) :
 integers, and smoothness of morphisms of schemes is stable under base change. In particular this
 covers `GL_n` over the spectrum of a field, for an arbitrary field. -/
 @[sga "3 XX 5.1" "special case"]
-theorem smooth_generalLinearBaseChange (n : ℕ) (S : Scheme.{u}) :
-    Smooth (generalLinearBaseChange.{u} n S).hom := by
-  have _ : Smooth (generalLinearStructureMorphism.{u} n) :=
+theorem smooth_generalLinearBaseChange (n : ℕ) (S : AlgebraicGeometry.Scheme.{u}) :
+    AlgebraicGeometry.Smooth (generalLinearBaseChange.{u} n S).hom := by
+  have _ : AlgebraicGeometry.Smooth (generalLinearStructureMorphism.{u} n) :=
     smooth_generalLinearStructureMorphism n
-  change Smooth (pullback.snd (generalLinearStructureMorphism.{u} n) (specULiftZIsTerminal.from S))
+  change AlgebraicGeometry.Smooth (pullback.snd (generalLinearStructureMorphism.{u} n) (AlgebraicGeometry.specULiftZIsTerminal.from S))
   infer_instance
 
 /-- **The coordinate ring of `GL_n` over the integers is a domain.** It is a localization of the
@@ -88,10 +90,11 @@ theorem irreducibleSpace_generalLinearScheme (n : ℕ) :
   inferInstanceAs (IrreducibleSpace (PrimeSpectrum (generalLinearCoordinateRing.{u} n)))
 
 /-- **`GL_n` over the integers is an integral scheme.** Its coordinate ring is a domain. -/
-theorem isIntegral_generalLinearScheme (n : ℕ) : IsIntegral (generalLinearScheme.{u} n) :=
+theorem isIntegral_generalLinearScheme (n : ℕ) : AlgebraicGeometry.IsIntegral (generalLinearScheme.{u} n) :=
   let := isDomain_generalLinearCoordinateRing.{u} n
   inferInstance
 
 end AlgebraicGeometry
 
 end
+end Stacks

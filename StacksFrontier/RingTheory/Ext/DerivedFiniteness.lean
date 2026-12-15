@@ -37,9 +37,10 @@ K-injective representative `I` of `L` the degree-`i` cohomology of the Hom compl
 * [Stacks Project, Tag 0D0C](https://stacks.math.columbia.edu/tag/0D0C)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Pretriangulated DerivedCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Pretriangulated _root_.DerivedCategory _root_.Stacks.CategoryTheory.DerivedCategory
   CochainComplex.HomComplex
 open StacksDraft.DerivedHomFiniteness
 
@@ -86,7 +87,7 @@ private lemma finite_ext_from_single_shift (M : ModuleCat.{u} R) [Module.Finite 
     (L : DerivedCategory (ModuleCat.{u} R)) (a : ℤ) [L.IsGE a]
     (hL : ∀ k, Module.Finite R ((homologyFunctor (ModuleCat.{u} R) k).obj L)) (i : ℤ) :
     Module.Finite R
-      (DerivedCategory.Ext ((singleFunctor (ModuleCat.{u} R) d).obj M) L i) := by
+      (Ext ((singleFunctor (ModuleCat.{u} R) d).obj M) L i) := by
   let S0 := (singleFunctor (ModuleCat.{u} R) 0).obj M
   let Sd := (singleFunctor (ModuleCat.{u} R) d).obj M
   let eS : Sd ≅ S0⟦-d⟧ :=
@@ -100,7 +101,7 @@ private lemma finite_ext_from_single_shift (M : ModuleCat.{u} R) [Module.Finite 
   let eBoth : (S0⟦-d⟧ ⟶ L⟦i⟧) ≃ₗ[R] (S0 ⟶ L⟦i + d⟧) :=
     (shiftHomLinearEquiv (S0⟦-d⟧) (L⟦i⟧) d).trans (Linear.homCongr R eDom eCod)
   have hfin : Module.Finite R (S0 ⟶ L⟦i + d⟧) := by
-    simpa [DerivedCategory.Ext] using finite_ext_of_isGE M L a hL (i + d)
+    simpa [Ext] using finite_ext_of_isGE M L a hL (i + d)
   change Module.Finite R (Sd ⟶ L⟦i⟧)
   exact Module.Finite.equiv (eShift.trans eBoth).symm
 
@@ -123,7 +124,7 @@ private lemma finite_ext_of_bounded_source (a : ℤ) (n : ℕ) :
       (_ : ∀ k, Module.Finite R ((homologyFunctor (ModuleCat.{u} R) k).obj K))
       (b : ℤ) (_ : L.IsGE b)
       (_ : ∀ k, Module.Finite R ((homologyFunctor (ModuleCat.{u} R) k).obj L)) (i : ℤ),
-      Module.Finite R (DerivedCategory.Ext K L i) := by
+      Module.Finite R (Ext K L i) := by
   induction n with
   | zero =>
     intro K L hKge hKle hK b hLge hL i
@@ -164,7 +165,7 @@ public lemma finite_ext_of_isLE_of_isGE (K L : DerivedCategory (ModuleCat.{u} R)
     (hKle : K.IsLE d) (hLge : L.IsGE b)
     (hK : ∀ k, Module.Finite R ((homologyFunctor (ModuleCat.{u} R) k).obj K))
     (hL : ∀ k, Module.Finite R ((homologyFunctor (ModuleCat.{u} R) k).obj L)) (i : ℤ) :
-    Module.Finite R (DerivedCategory.Ext K L i) := by
+    Module.Finite R (Ext K L i) := by
   have : L.IsGE b := hLge
   have hYge : (L⟦i⟧).IsGE (b - i) := TStructure.t.isGE_shift L b i (b - i) (by omega)
   by_cases hd : d < b - i
@@ -291,3 +292,4 @@ end DerivedHom
 end StacksDraft.DerivedHom
 
 end
+end Stacks

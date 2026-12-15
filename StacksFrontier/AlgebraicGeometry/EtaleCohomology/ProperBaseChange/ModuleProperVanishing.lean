@@ -58,12 +58,12 @@ def etaleModuleDirectImageForgetIso :
 forgetting the module structure. -/
 def etaleModuleDerivedDirectImageForgetIso :
     etaleModuleDerivedDirectImage.{u, 0} Λ f ⋙
-        (etaleModuleForgetAb.{u, 0} Λ Y).mapDerivedCategoryPlus ≅
-      (etaleModuleForgetAb.{u, 0} Λ X).mapDerivedCategoryPlus ⋙
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ Y)) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ X)) ⋙
         (etaleAbelianDirectImage.{u, 0} f).rightDerivedFunctorPlus :=
   letI := etaleModules_enoughInjectives.{u, 0} Λ X
   letI := etaleModules_enoughInjectives.{u, 0} Λ Y
-  Functor.rightDerivedRestrictionIso _ _ _ _ (etaleModuleDirectImageForgetIso Λ f)
+  CategoryTheory.Functor.rightDerivedRestrictionIso _ _ _ _ (etaleModuleDirectImageForgetIso Λ f)
     (fun I _ => rightAcyclic_etaleAbelianDirectImage_etaleModuleForgetUniv_obj Λ f I)
 
 /-- Forgetting the module structure commutes with the cohomology objects of bounded below
@@ -71,7 +71,7 @@ complexes. -/
 def etaleModuleForgetPlusHomologyIso (Z : Scheme.{u})
     (K : DerivedCategory.Plus (EtaleModules.{u, 0} Λ Z)) (q : ℤ) :
     (DerivedCategory.Plus.homologyFunctor (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) q).obj
-        ((etaleModuleForgetAb.{u, 0} Λ Z).mapDerivedCategoryPlus.obj K) ≅
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ Z)).obj K) ≅
       (etaleModuleForgetAb.{u, 0} Λ Z).obj
         ((DerivedCategory.Plus.homologyFunctor (EtaleModules.{u, 0} Λ Z) q).obj K) :=
   (StacksDraft.PseudoCoherence.mapDerivedCategoryCompHomologyFunctorIso
@@ -80,7 +80,7 @@ def etaleModuleForgetPlusHomologyIso (Z : Scheme.{u})
 /-- Forgetting the module structure commutes with placing a sheaf in degree `n`, on bounded below
 derived categories. -/
 def etaleModuleForgetPlusSingleIso (Z : Scheme.{u}) (n : ℤ) (G : EtaleModules.{u, 0} Λ Z) :
-    (etaleModuleForgetAb.{u, 0} Λ Z).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleForgetAb.{u, 0} Λ Z)).obj
         ((DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} Λ Z) n).obj G) ≅
       (DerivedCategory.Plus.singleFunctor (Sheaf Z.smallEtaleTopology AddCommGrpCat.{u + 1}) n).obj
         ((etaleModuleForgetAb.{u, 0} Λ Z).obj G) :=

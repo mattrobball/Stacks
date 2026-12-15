@@ -33,14 +33,16 @@ cohomology of cotangent complexes.
   quasi-isomorphism, it is an isomorphism.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open scoped ChangeOfRings
 
 universe u
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S')
   {L : CochainComplex (ModuleCat.{u} S) ℤ} {L' : CochainComplex (ModuleCat.{u} S') ℤ}
@@ -167,3 +169,4 @@ theorem isIso_homologyExtendScalarsAdjoint (hflat : φ.Flat)
 end ModuleCat
 
 end
+end Stacks

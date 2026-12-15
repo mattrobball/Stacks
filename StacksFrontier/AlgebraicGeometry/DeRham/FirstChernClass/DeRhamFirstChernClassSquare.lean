@@ -67,13 +67,14 @@ side.
 * [Stacks Project, Tag 09NU](https://stacks.math.columbia.edu/tag/09NU)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Opposite TopologicalSpace
+open _root_.CategoryTheory Category Limits Opposite _root_.TopologicalSpace
 open Stacks.Cohomology.Leray Stacks.Cohomology.LerayLowDegree
 open Stacks.Cohomology.DerivedPushforwardSections
 open Stacks.GlueSquishUnits (unitsPushforwardMap)
@@ -81,6 +82,7 @@ open Stacks.GlueSquishUnits (unitsPushforwardMap)
 universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -101,7 +103,7 @@ private theorem square_algebra {V : Type*} [Category V] {A₀ B₀ C₀ D₀ E�
   subst h4
   rw [reassoc_of% h3, h1, reassoc_of% h2]
 
-variable {X' X S' S : Scheme.{u}} (f : X' ⟶ X)
+variable {X' X S' S : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X)
 
 /-- **The degreewise comparison of a composite of right derived functors, moved from degree one
 to degree two.** The degree-one instance is what [Stacks, Tag 09NU]'s pullback of first
@@ -136,7 +138,7 @@ theorem rightDerivedPlusEdge_comp_singleFunctorCompHomologyFunctorShiftIso_inv :
 naturality of `DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso` at that
 morphism. -/
 theorem rightDerivedPlus_map_comp_singleFunctorCompHomologyFunctorShiftIso_inv :
-    ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedPlus (1 : ℤ)).map
+    ((CategoryTheory.Functor.rightDerivedPlus (sectionsFunctor X.toRingedSpace.carrier ⊤) (1 : ℤ))).map
           (unitsPushforwardMap f) ≫
         ((DerivedCategory.Plus.singleFunctorCompHomologyFunctorShiftIso
           (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus 1 1).app
@@ -251,3 +253,4 @@ theorem deRhamFirstChernClassAbelian_schemePullbackClassHom (c : Stacks.Picard.o
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

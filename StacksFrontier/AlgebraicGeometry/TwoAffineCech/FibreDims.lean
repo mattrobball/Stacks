@@ -37,14 +37,14 @@ namespace Stacks.FibreCohomology
 /-- An isomorphism of modules induces an isomorphism of their cohomology over a field. -/
 def cohomologyOverFieldMapIso (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
     {F G : X.Modules} (e : F ≅ G) (n : ℕ) :
-    cohomologyOverField k f F n ≅ cohomologyOverField k f G n :=
+    AlgebraicGeometry.cohomologyOverField k f F n ≅ AlgebraicGeometry.cohomologyOverField k f G n :=
   (ModuleCat.restrictScalars _).mapIso
     (((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).mapIso e)
 
 variable {Y T : Scheme.{u}} (f : Y ⟶ T) (L : Y.Modules) (t : T)
 
 /-- The fibre `Y_t = Y ×_T Spec κ(t)` of `f` over a point. -/
-abbrev fibreAt : Scheme.{u} := pullback f (T.fromSpecResidueField t)
+abbrev fibreAt : Scheme.{u} := Limits.pullback f (T.fromSpecResidueField t)
 
 /-- The projection of the fibre onto `Y`. -/
 abbrev fibreAtMap : fibreAt f t ⟶ Y := pullback.fst _ _
@@ -54,7 +54,7 @@ abbrev fibreAtProj : fibreAt f t ⟶ Spec (T.residueField t) := pullback.snd _ _
 
 /-- **The fibre cohomology** `Hⁿ(Y_t, L_t)`, a `κ(t)`-vector space. -/
 abbrev fibreCohomology (n : ℕ) : ModuleCat.{u} (T.residueField t) :=
-  cohomologyOverField (T.residueField t) (fibreAtProj f t)
+  AlgebraicGeometry.cohomologyOverField (T.residueField t) (fibreAtProj f t)
     ((Scheme.Modules.pullback (fibreAtMap f t)).obj L) n
 
 /-- The fibre of `f` over `t` is a pullback square. -/
@@ -71,7 +71,7 @@ theorem finrank_eq_of_isPullback {K : Type u} [Field K] (φ : T.residueField t �
     {Z : Scheme.{u}} (gZ : Z ⟶ Y) (fZ : Z ⟶ Spec (.of K))
     (hZ : IsPullback gZ fZ f (Spec.map φ ≫ T.fromSpecResidueField t)) (M : Z.Modules)
     (eM : M ≅ (Scheme.Modules.pullback gZ).obj L) (n : ℕ) :
-    Module.finrank K (cohomologyOverField K fZ M n) =
+    Module.finrank K (AlgebraicGeometry.cohomologyOverField K fZ M n) =
       Module.finrank (T.residueField t) (fibreCohomology f L t n) := by
   let : Algebra (T.residueField t) K := φ.hom.toAlgebra
   have hfib := isPullback_fibreAt f t
@@ -85,7 +85,7 @@ theorem finrank_eq_of_isPullback {K : Type u} [Field K] (φ : T.residueField t �
       (Spec.map (CommRingCat.ofHom (algebraMap (T.residueField t) K))) := hsq
   have hproper : IsProper (fibreAtProj f t) :=
     MorphismProperty.of_isPullback hfib inferInstance
-  have h := finrank_cohomologyOverField_baseChange_field (T.residueField t) K gZ' fZ
+  have h := AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field (T.residueField t) K gZ' fZ
     (fibreAtProj f t) hsq' ((Scheme.Modules.pullback (fibreAtMap f t)).obj L) n
   rw [← h]
   refine LinearEquiv.finrank_eq (cohomologyOverFieldMapIso K fZ ?_ n).toLinearEquiv

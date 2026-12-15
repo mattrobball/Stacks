@@ -64,7 +64,7 @@ sheaf at the type `X.Modules`, and is what the statements below use.
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -87,7 +87,7 @@ variable {X : Type u} [TopologicalSpace X]
 valued cohomology of [Stacks, Tag 01E3] on the right: postcomposing an extension class with
 `g : ℱ ⟶ 𝒢` corresponds to applying `H¹(X, g)`. -/
 theorem extEquivCohomology_naturality_one (M N : SheafOfModules.{u} R) (g : M ⟶ N)
-    (e : Ext (_root_.SheafOfModules.unit R) M 1) :
+    (e : Abelian.Ext (_root_.SheafOfModules.unit R) M 1) :
     extEquivCohomology R N 1 (e.comp (Ext.mk₀ g) (add_zero 1)) =
       (Hfunctor R ⊤ 1).map g (extEquivCohomology R M 1 e) := by
   have h1 : SiteModules.extEquivCohomology R N 1 (e.comp (Ext.mk₀ g) (add_zero 1)) =
@@ -103,7 +103,7 @@ theorem extEquivCohomology_naturality_one (M N : SheafOfModules.{u} R) (g : M �
 presentation of cohomology: the right derived functor of module-valued sections over the whole
 space. -/
 theorem extEquivModuleCohomology_naturality_one (M N : SheafOfModules.{u} R) (g : M ⟶ N)
-    (e : Ext (_root_.SheafOfModules.unit R) M 1) :
+    (e : Abelian.Ext (_root_.SheafOfModules.unit R) M 1) :
     extEquivModuleCohomology R N 1 (e.comp (Ext.mk₀ g) (add_zero 1)) =
       ((_root_.SheafOfModules.evaluation R (op (⊤ : Opens X))).rightDerived 1).map g
         (extEquivModuleCohomology R M 1 e) := by
@@ -123,22 +123,22 @@ namespace AlgebraicGeometry
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
 
 /-- **`Hⁿ(X, -) : X.Modules ⥤ ModuleCat k` is a `k`-linear functor.** -/
-theorem linear_cohomologyOverFieldFunctor (n : ℕ) :
-    letI := Scheme.Modules.linearOverBase f
-    Functor.Linear k (cohomologyOverFieldFunctor k f n) := by
-  let := Scheme.Modules.linearOverBase f
-  let : Functor.Linear k (globalSectionsOver f) := globalSectionsOver_linear_linearOverBase f
+theorem _root_.Stacks.AlgebraicGeometry.linear_cohomologyOverFieldFunctor (n : ℕ) :
+    letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+    Functor.Linear k (Stacks.AlgebraicGeometry.cohomologyOverFieldFunctor k f n) := by
+  let := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+  let : Functor.Linear k (Stacks.AlgebraicGeometry.globalSectionsOver f) := Stacks.AlgebraicGeometry.globalSectionsOver_linear_linearOverBase f
   set e := Stacks.Duality.rightDerivedCompRestrictScalarsIso
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp)).hom
       (_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens)))
-      (globalSectionsOver f) (Stacks.Duality.evaluationCompRestrictScalarsIsoGlobalSectionsOver k f)
-      n (hE := AlgebraicGeometry.evaluationAdditive X)
-      (hH := AlgebraicGeometry.globalSectionsOver_additive f) with he
+      (Stacks.AlgebraicGeometry.globalSectionsOver f) (Stacks.Duality.evaluationCompRestrictScalarsIsoGlobalSectionsOver k f)
+      n (hE := Stacks.AlgebraicGeometry.evaluationAdditive X)
+      (hH := Stacks.AlgebraicGeometry.globalSectionsOver_additive f) with he
   rw [Functor.linear_iff]
   intro M a
-  have hlin : ((globalSectionsOver f).rightDerived n).map (a • 𝟙 M) =
-      a • 𝟙 (((globalSectionsOver f).rightDerived n).obj M) :=
-    (Functor.linear_iff k ((globalSectionsOver f).rightDerived n)).1
+  have hlin : ((Stacks.AlgebraicGeometry.globalSectionsOver f).rightDerived n).map (a • 𝟙 M) =
+      a • 𝟙 (((Stacks.AlgebraicGeometry.globalSectionsOver f).rightDerived n).obj M) :=
+    (Functor.linear_iff k ((Stacks.AlgebraicGeometry.globalSectionsOver f).rightDerived n)).1
       (Stacks.DerivedLinear.rightDerived_linear _ n) M a
   refine Eq.trans (NatIso.naturality_2 e (a • 𝟙 M)).symm ?_
   refine Eq.trans (congrArg (fun z => e.hom.app M ≫ z ≫ e.inv.app M) hlin) ?_
@@ -151,15 +151,15 @@ theorem linear_cohomologyOverFieldFunctor (n : ℕ) :
 
 /-- **`Hⁿ(X, a · id)` is multiplication by `a` on `Hⁿ(X, ℱ)`**, read on elements. The morphism is
 the one of the module-valued cohomology, whose underlying map is that of the `k`-linear one. -/
-theorem rightDerived_evaluation_map_smul_id_apply (n : ℕ) (a : k) (F : X.Modules)
-    (x : cohomologyOverField k f F n) :
-    letI := Scheme.Modules.linearOverBase f
+theorem _root_.Stacks.AlgebraicGeometry.rightDerived_evaluation_map_smul_id_apply (n : ℕ) (a : k) (F : X.Modules)
+    (x : Stacks.AlgebraicGeometry.cohomologyOverField k f F n) :
+    letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
     ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).rightDerived n).map
       (a • 𝟙 F) x = a • x := by
-  let := Scheme.Modules.linearOverBase f
+  let := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
   exact congrFun (congrArg (fun z => (ModuleCat.Hom.hom z).toFun)
-    ((Functor.linear_iff k (cohomologyOverFieldFunctor k f n)).1
-      (linear_cohomologyOverFieldFunctor f n) F a)) x
+    ((Functor.linear_iff k (Stacks.AlgebraicGeometry.cohomologyOverFieldFunctor k f n)).1
+      (Stacks.AlgebraicGeometry.linear_cohomologyOverFieldFunctor f n) F a)) x
 
 section ExtLinear
 
@@ -171,10 +171,10 @@ extensions of the structure sheaf with first cohomology, as an isomorphism of `k
 The underlying additive isomorphism is
 `Stacks.Cohomology.SpaceModules.extEquivModuleCohomology`, read over `k` — restricting scalars
 changes the scalars and not the group. -/
-def extOneLinearEquivCohomologyOverField (F : X.Modules) :
-    letI := Scheme.Modules.linearOverBase f
-    Abelian.Ext (Stacks.Ample.unitModule X) F 1 ≃ₗ[k] cohomologyOverField k f F 1 :=
-  letI := Scheme.Modules.linearOverBase f
+def _root_.Stacks.AlgebraicGeometry.extOneLinearEquivCohomologyOverField (F : X.Modules) :
+    letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+    Abelian.Ext (Stacks.Ample.unitModule X) F 1 ≃ₗ[k] Stacks.AlgebraicGeometry.cohomologyOverField k f F 1 :=
+  letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
   { __ := Stacks.Cohomology.SpaceModules.extEquivModuleCohomology X.ringCatSheaf F 1
     map_smul' := fun a α => by
       refine Eq.trans (congrArg
@@ -182,7 +182,7 @@ def extOneLinearEquivCohomologyOverField (F : X.Modules) :
         (Abelian.Ext.smul_eq_comp_mk₀ α a)) ?_
       refine Eq.trans (Stacks.Cohomology.SpaceModules.extEquivModuleCohomology_naturality_one
         X.ringCatSheaf F F (a • 𝟙 F) α) ?_
-      exact rightDerived_evaluation_map_smul_id_apply f 1 a F
+      exact Stacks.AlgebraicGeometry.rightDerived_evaluation_map_smul_id_apply f 1 a F
         (Stacks.Cohomology.SpaceModules.extEquivModuleCohomology X.ringCatSheaf F 1 α) }
 
 /-- **`Hom_{D(𝒪_X)}(𝒪_X[0], ℱ[0]⟦1⟧) ≃ₗ[k] H¹(X, ℱ)` at the locally small model of the derived
@@ -195,13 +195,13 @@ at whichever model is in scope. The composite therefore crosses from the model
 `CategoryTheory.HasDerivedCategory.standard`, at which the comparison with sheaf cohomology is
 baked and in whose universe the morphism group below does not even live, to the locally small
 one. -/
-def zExtOneLinearEquivCohomologyOverField (F : X.Modules) :
-    letI := Scheme.Modules.linearOverBase f
-    Abelian.zExt (Stacks.Ample.unitModule X) F (1 : ℤ) ≃ₗ[k] cohomologyOverField k f F 1 :=
-  letI := Scheme.Modules.linearOverBase f
+def _root_.Stacks.AlgebraicGeometry.zExtOneLinearEquivCohomologyOverField (F : X.Modules) :
+    letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
+    Stacks.CategoryTheory.Abelian.zExt (Stacks.Ample.unitModule X) F (1 : ℤ) ≃ₗ[k] Stacks.AlgebraicGeometry.cohomologyOverField k f F 1 :=
+  letI := Stacks.AlgebraicGeometry.Scheme.Modules.linearOverBase f
   (Abelian.Ext.homLinearEquiv (R := k) (X := Stacks.Ample.unitModule X)
       (Y := F) (n := 1)).symm.trans
-    (extOneLinearEquivCohomologyOverField f F)
+    (Stacks.AlgebraicGeometry.extOneLinearEquivCohomologyOverField f F)
 
 end ExtLinear
 

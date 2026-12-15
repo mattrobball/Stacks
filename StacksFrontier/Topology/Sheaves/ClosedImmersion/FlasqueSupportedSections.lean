@@ -40,10 +40,11 @@ than as an instance argument.
 * [Stacks Project, Remark 17.5.4 (Tag 01AY)](https://stacks.math.columbia.edu/tag/01AY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopCat TopologicalSpace
-open AlgebraicGeometry.SheafOfModules (supportedSections supportedSectionsPresheafι)
+open CategoryTheory CategoryTheory.Limits Opposite _root_.TopCat TopologicalSpace
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (supportedSections supportedSectionsPresheafι)
 
 universe u
 
@@ -100,3 +101,4 @@ lemma supportedSections_restriction_shortExact (Z : Set X) (hZ : IsClosed Z)
 end ClosedImmersionSheaves
 
 end
+end Stacks

@@ -188,9 +188,10 @@ proved nor stated.
 * [Stacks Project, Tag 0CYM](https://stacks.math.columbia.edu/tag/0CYM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward)
 open Stacks.Cohomology.DerivedBaseChange (derivedBaseChangeMap derivedBaseChangeMap_naturality)
 open Stacks.Cohomology.DerivedBaseChangeComparison (baseChangeTensorComparison)
@@ -203,6 +204,7 @@ open Stacks.Cohomology.PerfectPushforward (isFlatOver_structureModule isProperOv
 universe u
 
 namespace AlgebraicGeometry.PseudoCoherentTensorBaseChange
+open scoped _root_.AlgebraicGeometry
 
 -- Priority `10000`: the import of `AlgebraicGeometry.isIso_tensorFlatBaseChangeMap_of_isPullback`
 -- brings global locally small `HasDerivedCategory` instances into scope, which a plain local
@@ -233,7 +235,7 @@ file say which inputs it needs that this library does not have.
 
 Cf. Stacks Tag 0CSC; not registered because it is the base-change half only. -/
 public theorem isIso_tensorFlatBaseChangeMap_of_isPseudoCoherent
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (hsq : IsPullback g' f' f g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
@@ -280,19 +282,19 @@ of [Stacks, Tag 0CSC], which the implementation notes of this file discuss.
 
 Cf. Stacks Tag 0CSD; not registered because it is the base-change half only. -/
 public theorem isIso_tensorFlatBaseChangeMap_structure_of_isPseudoCoherent
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (hsq : IsPullback g' f' f g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
-    (hf : FinitePresentation f) (hproper : IsProper f) (hflat : Flat f)
+    (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f) (hflat : AlgebraicGeometry.Flat f)
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     IsIso (tensorFlatBaseChangeMap f g f' g' sq E
       (ProperFlatBaseChange.singleDegreeComplex
         (StrictlyPerfect.structureModule X.toRingedSpace : X.Modules))) :=
-  let : LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
-  let : IsProper f := hproper
-  let : Flat f := hflat
+  let : AlgebraicGeometry.LocallyOfFinitePresentation f := hf.locallyOfFinitePresentation
+  let : AlgebraicGeometry.IsProper f := hproper
+  let : AlgebraicGeometry.Flat f := hflat
   isIso_tensorFlatBaseChangeMap_of_isPseudoCoherent f g f' g' hsq sq hf
     E hE _
     ⟨0, (CochainComplex.isStrictlyLE_iff _ 0).2 fun i hi =>
@@ -376,7 +378,7 @@ factor, the base-change map at `E ⊗^𝐋_{𝒪_X} 𝒢^•`, is invertible, an
 unit coherence for `Stacks.Cohomology.DerivedPullbackTensor.derivedPullbackTensorIso` is
 needed — only invertibility of the comparison, not its compatibility with the unit. -/
 public theorem isIso_derivedBaseChangeMap_of_isIso_tensorFlatBaseChangeMap
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
     (E : DerivedCategory X.Modules) (G : CochainComplex X.Modules ℤ)
@@ -444,11 +446,11 @@ discuss.
 
 Cf. Stacks Tag 0CSD; not registered because it is the base-change half only. -/
 public theorem isIso_derivedBaseChangeMap_of_isPseudoCoherent
-    {X X' S S' : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
+    {X X' S S' : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S) (f' : X' ⟶ S') (g' : X' ⟶ X)
     (hsq : IsPullback g' f' f g)
     (sq : g'.toLRSHom.toShHom ≫ f.toLRSHom.toShHom =
       f'.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
-    (hf : FinitePresentation f) (hproper : IsProper f) (hflat : Flat f)
+    (hf : FinitePresentation f) (hproper : AlgebraicGeometry.IsProper f) (hflat : AlgebraicGeometry.Flat f)
     (E : DerivedCategory X.Modules)
     (hE : RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) E) :
     IsIso (derivedBaseChangeMap g'.toLRSHom.toShHom f'.toLRSHom.toShHom f.toLRSHom.toShHom
@@ -466,3 +468,4 @@ end UnitTransport
 end AlgebraicGeometry.PseudoCoherentTensorBaseChange
 
 end
+end Stacks

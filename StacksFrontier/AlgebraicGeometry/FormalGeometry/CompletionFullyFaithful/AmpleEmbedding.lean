@@ -100,7 +100,7 @@ public theorem exists_epi_bicone_of_isAmple (L : X.Modules) [IsInvertibleModule 
     (hL : IsAmple X L) (N : ℤ) (F : X.Modules) (hqc : F.IsQuasicoherent)
     (hft : _root_.SheafOfModules.IsFiniteType.{u, u, u} F) :
     ∃ (n : ℤ) (ι : Type u) (_ : Finite ι) (_ : N ≤ n)
-      (b : Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit) (p : b.pt ⟶ F),
+      (b : Limits.Bicone fun _ : ι => tensorPowModule X L (-n)) (_ : b.IsBilimit) (p : b.pt ⟶ F),
       Epi p := by
   obtain ⟨n₀, hgen⟩ :=
     Stacks.AmpleLocalGeneration.isEventuallyGloballyGenerated_of_isAmple L hL F hqc hft
@@ -147,11 +147,11 @@ public theorem isQuasicoherent_isFiniteType_kernel_of_isFiniteLocallyFree [IsLoc
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) P]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) F]
     (f : P ⟶ F) : (kernel f).IsQuasicoherent ∧ (kernel f).IsFiniteType := by
-  have : P.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent P) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree X P
-  have : F.IsCoherent :=
+  have : (Root.SheafOfModules.IsCoherent F) :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isFiniteLocallyFree X F
-  have hKc : _root_.SheafOfModules.IsCoherent (kernel f) :=
+  have hKc : Root.SheafOfModules.IsCoherent (kernel f) :=
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel f
   exact @Stacks.AlgebraicGeometry.CoherentTFAE.isQuasicoherent_isFiniteType_of_isCoherent X
     (kernel f) hKc
@@ -162,8 +162,8 @@ public theorem exists_dual_embedding [IsLocallyNoetherian X] (L : X.Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := X.ringCatSheaf) E) :
     ∃ (p q : ℤ) (ιp ιq : Type u) (_ : Finite ιp) (_ : Finite ιq) (_ : N ≤ p) (_ : N ≤ q)
-      (bp : Bicone fun _ : ιp => tensorPowModule X L (-p)) (_ : bp.IsBilimit)
-      (bq : Bicone fun _ : ιq => tensorPowModule X L (-q)) (_ : bq.IsBilimit)
+      (bp : Limits.Bicone fun _ : ιp => tensorPowModule X L (-p)) (_ : bp.IsBilimit)
+      (bq : Limits.Bicone fun _ : ιq => tensorPowModule X L (-q)) (_ : bq.IsBilimit)
       (q₀ : bp.pt ⟶ dualSheaf E) (_ : Epi q₀)
       (β : dualSheaf bp.pt ⟶ dualSheaf bq.pt)
       (w : (toDoubleDual E ≫ dualMap q₀) ≫ β = 0),
@@ -207,7 +207,7 @@ public theorem exists_dual_embedding [IsLocallyNoetherian X] (L : X.Modules)
   -- reflexivity of `E`
   have hrefl : IsIso (toDoubleDual E) :=
     Stacks.FundamentalGroup.ExtendedEtale.isReflexive_of_isFiniteLocallyFree E
-      ((Scheme.Modules.isFiniteLocallyFree_iff E).mpr hE)
+      ((AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree_iff E).mpr hE)
   refine ⟨p, q, ιp, ιq, hιp, hιq, hpN, hqN, bp, hbp, bq, hbq, q₀, hq₀,
     dualMap (q₁ ≫ kernel.ι q₀), by rw [Category.assoc, w2, comp_zero], hrefl,
     @mono_comp _ _ _ _ _ _ (@IsIso.mono_of_iso _ _ _ _ _ hrefl) _ hmono, ?_, ?_⟩

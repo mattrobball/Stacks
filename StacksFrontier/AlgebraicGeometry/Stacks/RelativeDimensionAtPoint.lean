@@ -130,21 +130,23 @@ relative dimension `dim_t(T_x)` by choosing a field-valued point `Spec k ⟶ �
 * [Stacks Project, Tag 0D4M](https://stacks.math.columbia.edu/tag/0D4M)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The fibre over a field-valued point -/
 
 section FieldFibre
 
-variable {𝒯 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒯 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The field spectrum of a field-valued point `p` of `𝒳`, read as a field-valued point of the
 category it represents: its object is the identity of the base of `p`. -/
@@ -165,14 +167,14 @@ theorem pointsMap_baseFieldValuedPoint (p : FieldValuedPoint B S hS 𝒳.val) :
   rw [pointsMap_class]
   apply (class_eq_class_iff_hasCommonExtension B S hS 𝒳.val 𝒳.property _ _).2
   refine ⟨_, ⟨𝟙 _⟩, ⟨?_⟩⟩
-  exact (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
+  exact (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
     (Functor.Fiber.mk p.over) (Over.mk (𝟙 p.base))).φ
 
 /-- The fibre `𝒯 ×_𝒳 Spec k` of `f` over a field-valued point `p` of `𝒳`: the canonical
 2-fibre product square of `f` with the 1-morphism `Spec k ⟶ 𝒳` of `p`. -/
 noncomputable abbrev fieldFibreSquare (f : 𝒯 ⟶ 𝒳) (p : FieldValuedPoint B S hS 𝒳.val) :
-    Bicategory.TwoCommSq f (fieldValuedPointMorphism B S hS 𝒳 p) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f
+    CategoryTheory.Bicategory.TwoCommSq f (fieldValuedPointMorphism B S hS 𝒳 p) :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f
     (fieldValuedPointMorphism B S hS 𝒳 p)
 
 /-- **Stacks 04XH at the fibre over a field-valued point.** If `p` represents the image of `t`,
@@ -188,7 +190,7 @@ theorem exists_point_fieldFibreSquare (f : 𝒯 ⟶ 𝒳) (t : points B S hS �
         (fieldFibreSquare B S hS f p).fst.hom q = t := by
   obtain ⟨q, hq, -⟩ :=
     exists_point_of_isTwoFibreProduct B S hS (fieldFibreSquare B S hS f p)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f
         (fieldValuedPointMorphism B S hS 𝒳 p)) t
       (pointClass B S hS (schemeFibredCategory B S hS p.base).val
         (schemeFibredCategory B S hS p.base).property (baseFieldValuedPoint B S hS p))
@@ -207,7 +209,7 @@ theorem isRepresentableByAlgebraicSpace_fieldFibreSquare (f : 𝒯 ⟶ 𝒳)
   isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
     (schemeFibredCategory B S hS p.base) 𝒳 𝒯 (fieldValuedPointMorphism B S hS 𝒳 p) f
     (fieldFibreSquare B S hS f p)
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f
       (fieldValuedPointMorphism B S hS 𝒳 p))
     (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS h𝒳
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS p.base) _) h𝒯
@@ -218,12 +220,12 @@ end FieldFibre
 
 section Represented
 
-variable {𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   (F F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
   (e : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-    (presheafOfCategories (F ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
   (e' : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-    (presheafOfCategories (F' ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (F' ⋙ typeToCat)).p)
 
 /-- The comparison isomorphism between two algebraic spaces representing the same category
 fibred in groupoids: the morphism of representing presheaves of Stacks 04SW attached to the
@@ -270,7 +272,7 @@ end Represented
 
 section RepresentedDimension
 
-variable (𝒲 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+variable (𝒲 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
   (h𝒲 : IsRepresentableByAlgebraicSpace B S hS 𝒲)
 
 /-- The dimension at a point of a category fibred in groupoids represented by an algebraic
@@ -287,7 +289,7 @@ algebraic space: its value at the image of a point `x` of `F` is the dimension o
 theorem representedDimensionAtPoint_eq (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒲.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (x : Space.points B S hS F) :
     representedDimensionAtPoint B S hS 𝒲 h𝒲
         (spacePointMap B S hS F 𝒲 (representingEquivalence B S hS F 𝒲 e).functor x) =
@@ -306,7 +308,7 @@ section RelativeDimension
 `𝒯 ×_𝒳 Spec k` at a point `q`, for a field-valued point `p` of `𝒳` with field spectrum
 `Spec k`. -/
 noncomputable def fieldFibreDimensionAt
-    {𝒯 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒯 ⟶ 𝒳)
+    {𝒯 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)} (f : 𝒯 ⟶ 𝒳)
     (h𝒳 : IsAlgebraicStack.{u, w} B S hS 𝒳.val)
     (h𝒯 : IsRepresentableByAlgebraicSpace B S hS 𝒯)
     (p : FieldValuedPoint B S hS 𝒳.val)
@@ -378,8 +380,8 @@ variable {𝒜 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)}
 /-- The field spectrum of a field-valued point lies in the chosen big fppf site: it has the
 size of the recorded base, which is an object of the site. -/
 theorem contains_spectrum_fieldValuedPoint (p : FieldValuedPoint B S hS 𝒜) :
-    B.Contains (Spec (.of p.carrier)) := by
-  have hb : ((BigFppfOver.toScheme B S hS).obj p.base).size < B.cutoff := p.base.left.property
+    B.Contains (AlgebraicGeometry.Spec (.of p.carrier)) := by
+  have hb : (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj p.base)) < B.cutoff := p.base.left.property
   rw [Scheme.size_congr p.isSpec] at hb
   exact hb
 
@@ -387,7 +389,7 @@ theorem contains_spectrum_fieldValuedPoint (p : FieldValuedPoint B S hS 𝒜) :
 morphism of the recorded base, read through the identification of that base with the field
 spectrum. -/
 noncomputable def spectrumStructureMorphism (p : FieldValuedPoint B S hS 𝒜) :
-    Spec (.of p.carrier) ⟶ S :=
+    AlgebraicGeometry.Spec (.of p.carrier) ⟶ S :=
   p.isSpec.inv ≫ B.inclusion.map p.base.hom
 
 /-- The field spectrum of a field-valued point, as an object of the site over `S`. -/
@@ -528,7 +530,7 @@ end FieldBase
 
 section FieldFibreRepresented
 
-variable {𝒯 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒯 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- `AlgebraicGeometry.Stack.fieldFibreDimensionAt` is computed by every algebraic space
 representing the fibre `𝒯 ×_𝒳 Spec k`: its value at the point of the fibre corresponding to a
@@ -538,7 +540,7 @@ theorem fieldFibreDimensionAt_eq_dimensionAtPoint (f : 𝒯 ⟶ 𝒳)
     (h𝒯 : IsRepresentableByAlgebraicSpace B S hS 𝒯) (p : FieldValuedPoint B S hS 𝒳.val)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver (fieldFibreSquare B S hS f p).pt.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (x : Space.points B S hS F) :
     fieldFibreDimensionAt.{u, w} B S hS f h𝒳 h𝒯 p
         (spacePointMap B S hS F (fieldFibreSquare B S hS f p).pt
@@ -553,7 +555,7 @@ end FieldFibreRepresented
 
 section Refinement
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The arrow of the site underlying an arrow between the objects of two field-valued points of
 `𝒳`: the image of that arrow under the structure functor, read on the recorded bases. -/
@@ -569,22 +571,22 @@ the image of that unit object identifies the two based functors over `p.base`, t
 being invertible because the fibres are groupoids. -/
 noncomputable def refinementLiftIso {p q : FieldValuedPoint B S hS 𝒳.val}
     (g : p.obj ⟶ q.obj) :
-    Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property p.base
+    CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property p.base
         (Functor.Fiber.mk (a := p.obj) p.«over») ≅
-      BasedFunctor.comp (BasedFunctor.overMap (refinementBaseMap B S hS g))
-        (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property q.base
+      BasedFunctor.comp (CategoryTheory.BasedFunctor.overMap (refinementBaseMap B S hS g))
+        (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property q.base
           (Functor.Fiber.mk (a := q.obj) q.«over»)) := by
   let r := refinementBaseMap B S hS (𝒳 := 𝒳) g
-  let F := Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property p.base
+  let F := CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property p.base
     (Functor.Fiber.mk (a := p.obj) p.«over»)
-  let G := BasedFunctor.comp (BasedFunctor.overMap r)
-    (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property q.base
+  let G := BasedFunctor.comp (CategoryTheory.BasedFunctor.overMap r)
+    (CategoryTheory.Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.property q.base
       (Functor.Fiber.mk (a := q.obj) q.«over»))
   let z : Over p.base := Over.mk (𝟙 p.base)
-  let lp := Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
+  let lp := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property p.base
     (Functor.Fiber.mk (a := p.obj) p.«over») z
   let z' := (Over.map r).obj z
-  let lq := Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property q.base
+  let lq := CategoryTheory.Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.property q.base
     (Functor.Fiber.mk (a := q.obj) q.«over») z'
   have hz' : z'.hom = r := by simp [z, z']
   let _ : 𝒳.val.p.IsStronglyCartesian r lq.φ := hz' ▸ lq.isStronglyCartesian
@@ -592,7 +594,7 @@ noncomputable def refinementLiftIso {p q : FieldValuedPoint B S hS 𝒳.val}
     IsHomLift.of_fac 𝒳.val.p r g p.«over» q.«over» rfl
   let _ : Functor.IsHomLift 𝒳.val.p r g := hg
   have hlp : 𝒳.val.p.IsHomLift (𝟙 p.base) lp.φ := by
-    simpa [z, Functor.TwoYoneda.Lift.isStronglyCartesian] using lp.isStronglyCartesian.toIsHomLift
+    simpa [z, CategoryTheory.Functor.TwoYoneda.Lift.isStronglyCartesian] using lp.isStronglyCartesian.toIsHomLift
   have hcomp : 𝒳.val.p.IsHomLift (𝟙 p.base ≫ r) (lp.φ ≫ g) :=
     @CategoryTheory.IsHomLift.comp _ _ _ _ 𝒳.val.p p.base p.base q.base lp.y p.obj q.obj
       (𝟙 p.base) r lp.φ g hlp hg
@@ -604,11 +606,11 @@ noncomputable def refinementLiftIso {p q : FieldValuedPoint B S hS 𝒳.val}
     @Functor.IsStronglyCartesian.map_isHomLift _ _ _ _ 𝒳.val.p p.base q.base lq.y q.obj r lq.φ
       (hz' ▸ lq.isStronglyCartesian) p.base lp.y (𝟙 p.base) (𝟙 p.base ≫ r) rfl (lp.φ ≫ g) hcomp
   let _ : Functor.IsHomLift 𝒳.val.p (𝟙 p.base) θ := hθ
-  let ev := Functor.twoYonedaEvaluation 𝒳.val.p p.base
+  let ev := CategoryTheory.Functor.twoYonedaEvaluation 𝒳.val.p p.base
   let θF : ev.obj F ⟶ ev.obj G := Functor.Fiber.homMk 𝒳.val.p p.base θ
-  have : ev.Full := Functor.twoYonedaEvaluation_full 𝒳.val.p 𝒳.property p.base
+  have : ev.Full := CategoryTheory.Functor.twoYonedaEvaluation_full 𝒳.val.p 𝒳.property p.base
   let η := ev.preimage θF
-  have : IsGroupoid (BasedCategory.slice p.base ⥤ᵇ BasedCategory.ofFunctor 𝒳.val.p) :=
+  have : IsGroupoid (CategoryTheory.BasedCategory.slice p.base ⥤ᵇ BasedCategory.ofFunctor 𝒳.val.p) :=
     CategoryTheory.isGroupoid_basedFunctor_slice 𝒳.val.p 𝒳.property p.base
   exact asIso η
 
@@ -628,15 +630,15 @@ end Refinement
 
 section RefinedFibre
 
-variable {𝒯 𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒯 𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- The canonical 2-fibre product square exhibiting the base change of the fibre of `f` over a
 field-valued point `p` along the morphism of field spectra underlying a refinement. -/
 noncomputable abbrev refinementBaseChangeSquare (f : 𝒯 ⟶ 𝒳)
     {π p : FieldValuedPoint B S hS 𝒳.val} (g : π.obj ⟶ p.obj) :
-    Bicategory.TwoCommSq (fieldFibreSquare B S hS f p).snd
+    CategoryTheory.Bicategory.TwoCommSq (fieldFibreSquare B S hS f p).snd
       (schemeMorphism B (refinementBaseMap B S hS g)) :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (fieldFibreSquare B S hS f p).snd (schemeMorphism B (refinementBaseMap B S hS g))
 
 /-- **The fibre of `f` over a refinement `π` of a field-valued point `p`, presented as the base
@@ -645,8 +647,8 @@ change along `Spec κ(π) ⟶ Spec κ(p)` of the fibre of `f` over `p`.** Its ap
 one over the *outer* cospan, so that it is a 2-fibre product of `f` and the 1-morphism of `π`. -/
 noncomputable def refinedFieldFibreSquare (f : 𝒯 ⟶ 𝒳)
     {π p : FieldValuedPoint B S hS 𝒳.val} (g : π.obj ⟶ p.obj) :
-    Bicategory.TwoCommSq f (fieldValuedPointMorphism B S hS 𝒳 π) :=
-  CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} f
+    CategoryTheory.Bicategory.TwoCommSq f (fieldValuedPointMorphism B S hS 𝒳 π) :=
+  CategoryTheory.CatFiberedInGroupoids.cancelSndSquare.{u, u, u + 1, u + 1} f
     (fieldValuedPointMorphism B S hS 𝒳 p) (schemeMorphism B (refinementBaseMap B S hS g))
     (fieldValuedPointMorphism B S hS 𝒳 π) (refinementMorphismIso B S hS g).symm
 
@@ -663,8 +665,8 @@ theorem refinedFieldFibreSquare_pt (f : 𝒯 ⟶ 𝒳)
 1-morphism of the refinement**, by Stacks 02XD. -/
 noncomputable def isTwoFibreProduct_refinedFieldFibreSquare (f : 𝒯 ⟶ 𝒳)
     {π p : FieldValuedPoint B S hS 𝒳.val} (g : π.obj ⟶ p.obj) :
-    Bicategory.IsTwoFibreProduct (refinedFieldFibreSquare B S hS f g) :=
-  CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} f
+    CategoryTheory.Bicategory.IsTwoFibreProduct (refinedFieldFibreSquare B S hS f g) :=
+  CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_cancelSndSquare.{u, u, u + 1, u + 1} f
     (fieldValuedPointMorphism B S hS 𝒳 p) (schemeMorphism B (refinementBaseMap B S hS g))
     (fieldValuedPointMorphism B S hS 𝒳 π) (refinementMorphismIso B S hS g).symm
 
@@ -703,7 +705,7 @@ theorem hasPropertyOnEverySmoothDiagram_fieldFibreSquare_snd (f : 𝒯 ⟶ 𝒳)
     (fieldValuedPointStackMorphism B S hS 𝒳 p)
     (twoFibreProductSquareAlgebraicStacks B S hS f
       (fieldValuedPointStackMorphism B S hS 𝒳 p)).swap
-    (Bicategory.isTwoFibreProduct_swap
+    (CategoryTheory.Bicategory.isTwoFibreProduct_swap
       (isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS f
         (fieldValuedPointStackMorphism B S hS 𝒳 p))) hf
 
@@ -722,10 +724,10 @@ theorem isLocallyOfFiniteType_representingMap_fieldFibreSquare_snd (f : 𝒯 ⟶
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G)
     (eF : StacksRepresentableCFG.EquivalenceOver
       (fieldFibreSquare B S hS f.hom p).pt.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver
       (schemeFibredCategory B S hS p.base).val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p) :
     Space.IsLocallyOfFiniteType B S hS
       (representingMap B S hS (fieldFibreSquare B S hS f.hom p).pt
         (schemeFibredCategory B S hS p.base) F G eF eG
@@ -769,57 +771,57 @@ theorem dimensionAtPoint_eq_dimensionAtPoint_of_isPullback_fieldSpectra
 /-- The square of morphisms of representing presheaves attached to a 2-fibre product square is a
 pullback square. -/
 private theorem isPullback_representingMap_of_isTwoFibreProduct_aux
-    {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P)
+    {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (F G H T C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver 𝒵.val.p
-      (presheafOfCategories (H ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver P.pt.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (eC : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p
-      (presheafOfCategories (C ⋙ typeToCat)).p) :
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p
+      (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p) :
     IsPullback (representingMap B S hS P.pt 𝒳 T F eT eF P.fst)
         (representingMap B S hS P.pt 𝒴 T G eT eG P.snd)
       (representingMap B S hS 𝒳 𝒵 F H eF eH f)
       (representingMap B S hS 𝒴 𝒵 G H eG eH g) := by
   have hfib : (twoFibreProductStructureFunctor B S hS 𝒳 𝒴 𝒵 f g).IsFibered :=
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.property.isFibered
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.property.isFibered
   have hcan :=
     isPullback_representingMap_twoFibreProductSquare B S hS 𝒳 𝒴 𝒵 F G H eF eG eH f g C eC
-  have A := Bicategory.twoFibreProductPreHom hP
-    (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
-  have D := Bicategory.twoFibreProductPreHom
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) P
+  have A := CategoryTheory.Bicategory.twoFibreProductPreHom hP
+    (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
+  have D := CategoryTheory.Bicategory.twoFibreProductPreHom
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g) P
   refine hcan.of_iso
     (Iso.mk
       (representingMap B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt P.pt C T eC eT
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt P.pt C T eC eT
         A.hom)
       (representingMap B S hS P.pt
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt T C eT eC
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt T C eT eC
         D.hom) ?_ ?_)
     (Iso.refl F) (Iso.refl G) (Iso.refl H) ?_ ?_ (by simp) (by simp)
-  · obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
-      (A.comp D) (Bicategory.TwoCommSq.PreHom.id _)
+  · obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} f g)
+      (A.comp D) (CategoryTheory.Bicategory.TwoCommSq.PreHom.id _)
     have key : representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt C C eC eC
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt C C eC eC
           (A.hom ≫ D.hom) =
         representingMap B S hS
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt C C eC eC
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt C C eC eC
           (𝟙 _) :=
       representingMap_congr_twoIso B S hS C C eC eC θ
     rw [← representingMap_comp B S hS C T C eC eT eC, key, representingMap_id]
-  · obtain ⟨θ, -, -⟩ := Bicategory.twoFibreProductPreHom_rel hP (D.comp A)
-      (Bicategory.TwoCommSq.PreHom.id P)
+  · obtain ⟨θ, -, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hP (D.comp A)
+      (CategoryTheory.Bicategory.TwoCommSq.PreHom.id P)
     have key : representingMap B S hS P.pt P.pt T T eT eT (D.hom ≫ A.hom) =
         representingMap B S hS P.pt P.pt T T eT eT (𝟙 _) :=
       representingMap_congr_twoIso B S hS T T eT eT θ
@@ -841,8 +843,8 @@ private theorem representedDimensionAtPoint_eq_fieldFibreDimensionAt_aux
     (p : FieldValuedPoint B S hS 𝒳.val.val)
     {𝒜 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)} (ρ : FieldValuedPoint B S hS 𝒜)
     {c : schemeFibredCategory B S hS ρ.base ⟶ schemeFibredCategory B S hS p.base}
-    {P : Bicategory.TwoCommSq (fieldFibreSquare B S hS f.hom p).snd c}
-    (hP : Bicategory.IsTwoFibreProduct P)
+    {P : CategoryTheory.Bicategory.TwoCommSq (fieldFibreSquare B S hS f.hom p).snd c}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hPpt : IsRepresentableByAlgebraicSpace B S hS P.pt)
     (y : points B S hS P.pt.val P.pt.property)
     (q : points B S hS (fieldFibreSquare B S hS f.hom p).pt.val
@@ -857,14 +859,14 @@ private theorem representedDimensionAtPoint_eq_fieldFibreDimensionAt_aux
   obtain ⟨E, hE, ⟨eE⟩⟩ := id hPpt
   obtain ⟨C, -, ⟨eC⟩⟩ :
       IsRepresentableByAlgebraicSpace B S hS
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (fieldFibreSquare B S hS f.hom p).snd c).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (schemeFibredCategory B S hS ρ.base) (schemeFibredCategory B S hS p.base)
       (fieldFibreSquare B S hS f.hom p).pt c (fieldFibreSquare B S hS f.hom p).snd
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldFibreSquare B S hS f.hom p).snd c)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldFibreSquare B S hS f.hom p).snd c)
       (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS
         (isAlgebraicStack_schemeFibredCategory.{u, w} B S hS p.base)
@@ -875,8 +877,8 @@ private theorem representedDimensionAtPoint_eq_fieldFibreDimensionAt_aux
       (fieldFibreSquare B S hS f.hom p).pt eF).surjective q
   obtain ⟨z, hz⟩ := (bijective_spacePointMap_representing B S hS E P.pt eE).surjective y
   have hsq := (isPullback_representingMap_of_isTwoFibreProduct_aux B S hS hP F (yoneda.obj ρ.base)
-    (yoneda.obj p.base) E C eF (PresheafOfCategories.sliceElementsEquivalenceOver ρ.base)
-    (PresheafOfCategories.sliceElementsEquivalenceOver p.base) eE eC).flip
+    (yoneda.obj p.base) E C eF (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver ρ.base)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base) eE eC).flip
   have hbx : Space.pointsMap B S hS E
       (representingMap B S hS P.pt (fieldFibreSquare B S hS f.hom p).pt E F eE eF P.fst) z =
       x := by
@@ -896,7 +898,7 @@ private theorem representedDimensionAtPoint_eq_fieldFibreDimensionAt_aux
     hE hF
     (isLocallyOfFiniteType_representingMap_fieldFibreSquare_snd.{u, w} B S hS f hf p F
       (yoneda.obj p.base) hF (isAlgebraicSpace_yoneda B S hS p.base) eF
-      (PresheafOfCategories.sliceElementsEquivalenceOver p.base)) z, hbx]
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base)) z, hbx]
 
 /-- **The value of the formula of Stacks 0DRG is unchanged by refining the field-valued point.**
 Let `g : π.obj ⟶ p.obj` be an arrow between the objects of two field-valued points of `𝒳`, so that
@@ -921,7 +923,7 @@ theorem representedDimensionAtPoint_refinedFieldFibreSquare (f : 𝒯 ⟶ 𝒳)
           𝒳.property h𝒯 g) y =
       fieldFibreDimensionAt.{u, w} B S hS f.hom 𝒳.property h𝒯 p q :=
   representedDimensionAtPoint_eq_fieldFibreDimensionAt_aux.{u, w} B S hS f h𝒯 hf p π
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       (fieldFibreSquare B S hS f.hom p).snd (schemeMorphism B (refinementBaseMap B S hS g)))
     (isRepresentableByAlgebraicSpace_refinedFieldFibreSquare.{u, w} B S hS f.hom 𝒳.property h𝒯 g)
     y q hy
@@ -932,27 +934,27 @@ end RefinementInvariance
 
 section RecognisedTwoFibreProduct
 
-variable {𝒳 𝒴 𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 𝒴 𝒵 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
 
 /-- **Stacks 04SD at a 2-fibre product square recognised rather than constructed.** For *any*
 2-commutative square which is a 2-fibre product of a cospan of categories fibred in groupoids,
 all five categories in sight represented by presheaves, the square of morphisms of representing
 presheaves of Stacks 04SW is a pullback square. -/
 theorem isPullback_representingMap_of_isTwoFibreProduct
-    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P : Bicategory.TwoCommSq f g}
-    (hP : Bicategory.IsTwoFibreProduct P)
+    {f : 𝒳 ⟶ 𝒵} {g : 𝒴 ⟶ 𝒵} {P : CategoryTheory.Bicategory.TwoCommSq f g}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (F G H T C : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (eF : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (eH : StacksRepresentableCFG.EquivalenceOver 𝒵.val.p
-      (presheafOfCategories (H ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (H ⋙ typeToCat)).p)
     (eT : StacksRepresentableCFG.EquivalenceOver P.pt.val.p
-      (presheafOfCategories (T ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (T ⋙ typeToCat)).p)
     (eC : StacksRepresentableCFG.EquivalenceOver
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p
-      (presheafOfCategories (C ⋙ typeToCat)).p) :
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f g).pt.val.p
+      (CategoryTheory.presheafOfCategories (C ⋙ typeToCat)).p) :
     IsPullback (representingMap B S hS P.pt 𝒳 T F eT eF P.fst)
         (representingMap B S hS P.pt 𝒴 T G eT eG P.snd)
       (representingMap B S hS 𝒳 𝒵 F H eF eH f)
@@ -1001,8 +1003,8 @@ theorem representedDimensionAtPoint_eq_fieldFibreDimensionAt
     (p : FieldValuedPoint B S hS 𝒳.val.val)
     {𝒜 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)} (ρ : FieldValuedPoint B S hS 𝒜)
     {c : schemeFibredCategory B S hS ρ.base ⟶ schemeFibredCategory B S hS p.base}
-    {P : Bicategory.TwoCommSq (fieldFibreSquare B S hS f.hom p).snd c}
-    (hP : Bicategory.IsTwoFibreProduct P)
+    {P : CategoryTheory.Bicategory.TwoCommSq (fieldFibreSquare B S hS f.hom p).snd c}
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
     (hPpt : IsRepresentableByAlgebraicSpace B S hS P.pt)
     (y : points B S hS P.pt.val P.pt.property)
     (q : points B S hS (fieldFibreSquare B S hS f.hom p).pt.val
@@ -1035,118 +1037,118 @@ theorem fieldFibreDimensionAt_eq_fieldFibreDimensionAt_of_pointsMap_eq
   classical
   obtain ⟨r, hr₁, hr₂⟩ :=
     exists_point_of_isTwoFibreProduct B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldFibreSquare B S hS f.hom p).fst (fieldFibreSquare B S hS f.hom p').fst)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldFibreSquare B S hS f.hom p).fst (fieldFibreSquare B S hS f.hom p').fst) q q' h
   obtain ⟨ρ, hρ⟩ : ∃ ρ : FieldValuedPoint B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldValuedPointMorphism B S hS 𝒳.val p')
         (fieldValuedPointMorphism B S hS 𝒳.val p)).pt.val,
       pointClass B S hS _ _ ρ =
         pointsMap B S hS _ _
-          (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+          (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
             (fieldValuedPointMorphism B S hS 𝒳.val p')
             (fieldValuedPointMorphism B S hS 𝒳.val p)).pt.property
-          (CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
+          (CategoryTheory.CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
             (fieldValuedPointMorphism B S hS 𝒳.val p)
             (fieldValuedPointMorphism B S hS 𝒳.val p')).hom r :=
     ⟨Quotient.out _, Quotient.out_eq _⟩
   obtain ⟨s, hs, -⟩ :=
     exists_point_of_isTwoFibreProduct B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-        (CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
           (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
         (fieldValuedPointMorphism B S hS _ ρ))
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) r
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _) r
       (pointClass B S hS _ _ (baseFieldValuedPoint B S hS ρ))
       (by rw [pointsMap_baseFieldValuedPoint, hρ])
   have hW := isRepresentableByAlgebraicSpace_fieldFibreSquare.{u, w} B S hS f.hom 𝒳.property h𝒯 p
   have hW' := isRepresentableByAlgebraicSpace_fieldFibreSquare.{u, w} B S hS f.hom 𝒳.property h𝒯 p'
   have hR : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldValuedPointMorphism B S hS 𝒳.val p')
         (fieldValuedPointMorphism B S hS 𝒳.val p)).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (schemeFibredCategory B S hS p.base) 𝒳.val (schemeFibredCategory B S hS p'.base)
       (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p')
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒳.property
         (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS p.base) _)
       (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS p'.base)
   have hV : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldFibreSquare B S hS f.hom p).fst (fieldFibreSquare B S hS f.hom p').fst).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (fieldFibreSquare B S hS f.hom p').pt 𝒯.val (fieldFibreSquare B S hS f.hom p).pt
       (fieldFibreSquare B S hS f.hom p').fst (fieldFibreSquare B S hS f.hom p).fst
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS 𝒯.property hW' _) hW
   have hE : IsRepresentableByAlgebraicSpace B S hS
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-        (CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
           (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
         (fieldValuedPointMorphism B S hS _ ρ)).pt :=
     isRepresentableByAlgebraicSpace_of_isTwoFibreProduct.{u, u, u + 1} B S hS
       (schemeFibredCategory B S hS ρ.base)
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldValuedPointMorphism B S hS 𝒳.val p')
         (fieldValuedPointMorphism B S hS 𝒳.val p)).pt
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (fieldFibreSquare B S hS f.hom p).fst (fieldFibreSquare B S hS f.hom p').fst).pt
       (fieldValuedPointMorphism B S hS _ ρ)
-      (CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
+      (CategoryTheory.CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
         (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _)
       (isRepresentableByAlgebraicSpaces_of_isAlgebraicStack.{u, w} B S hS
         (isAlgebraicStack_of_isRepresentableByAlgebraicSpace.{u, w} B S hS _ hR)
         (isRepresentableByAlgebraicSpace_schemeFibredCategory B S hS ρ.base) _) hV
   have hy₁ : pointsMap B S hS _ _ (fieldFibreSquare B S hS f.hom p).pt.property
-      ((CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-            (CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
+      ((CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+            (CategoryTheory.CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
               (fieldValuedPointMorphism B S hS 𝒳.val p)
               (fieldValuedPointMorphism B S hS 𝒳.val p'))
             (fieldValuedPointMorphism B S hS _ ρ)).fst.hom.comp
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (fieldFibreSquare B S hS f.hom p).fst
           (fieldFibreSquare B S hS f.hom p').fst).fst.hom) s = q := by
     rw [← pointsMap_comp, hs]
     exact hr₁
   have hy₂ : pointsMap B S hS _ _ (fieldFibreSquare B S hS f.hom p').pt.property
-      ((CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
-            (CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
+      ((CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+            (CategoryTheory.CatFiberedInGroupoids.triplePairingMor.{u, u, u + 1, u + 1} f.hom
               (fieldValuedPointMorphism B S hS 𝒳.val p)
               (fieldValuedPointMorphism B S hS 𝒳.val p'))
             (fieldValuedPointMorphism B S hS _ ρ)).fst.hom.comp
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (fieldFibreSquare B S hS f.hom p).fst
           (fieldFibreSquare B S hS f.hom p').fst).snd.hom) s = q' := by
     rw [← pointsMap_comp, hs]
     exact hr₂
   have key₁ := representedDimensionAtPoint_eq_fieldFibreDimensionAt
     B S hS f h𝒯 hf p ρ
-    (Bicategory.isTwoFibreProduct_pasteSnd
-      (CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} f.hom
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd
+      (CategoryTheory.CatFiberedInGroupoids.tripleProductSquare.{u, u, u + 1, u + 1} f.hom
         (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
-      (CatFiberedInGroupoids.isTwoFibreProduct_tripleProductSquare.{u, u, u + 1, u + 1} f.hom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_tripleProductSquare.{u, u, u + 1, u + 1} f.hom
         (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _
         (fieldValuedPointMorphism B S hS _ ρ))
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _))
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _))
     hE s q hy₁
   have key₂ := representedDimensionAtPoint_eq_fieldFibreDimensionAt
     B S hS f h𝒯 hf p' ρ
-    (Bicategory.isTwoFibreProduct_pasteSnd
-      (CatFiberedInGroupoids.tripleProductSndSquare.{u, u, u + 1, u + 1} f.hom
+    (CategoryTheory.Bicategory.isTwoFibreProduct_pasteSnd
+      (CategoryTheory.CatFiberedInGroupoids.tripleProductSndSquare.{u, u, u + 1, u + 1} f.hom
         (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
-      (CatFiberedInGroupoids.isTwoFibreProduct_tripleProductSndSquare.{u, u, u + 1, u + 1} f.hom
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_tripleProductSndSquare.{u, u, u + 1, u + 1} f.hom
         (fieldValuedPointMorphism B S hS 𝒳.val p) (fieldValuedPointMorphism B S hS 𝒳.val p'))
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} _
         (fieldValuedPointMorphism B S hS _ ρ))
-      (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _))
+      (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _))
     hE s q' hy₂
   exact key₁.symm.trans key₂
 
@@ -1257,7 +1259,7 @@ theorem relativeDimensionAt_eq_iff_hasRelativeDimensionAt_representingMap
     (hf : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hG : IsAlgebraicSpace B S hS G)
     (eG : StacksRepresentableCFG.EquivalenceOver 𝒳.val.val.p
-      (presheafOfCategories (G ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)
     (t : Space.points B S hS T) (d : ℕ∞) :
     relativeDimensionAt.{u, w} B S hS T hT 𝒳 f hf t = (d : WithBot ℕ∞) ↔
       Space.HasRelativeDimensionAt d B S hS
@@ -1280,11 +1282,11 @@ theorem relativeDimensionAt_eq_iff_hasRelativeDimensionAt_representingMap
   obtain ⟨x, hx⟩ := (bijective_spacePointMap_representing B S hS W
     (fieldFibreSquare B S hS f.hom p).pt eW).surjective q
   have hsq := (isPullback_representingMap_of_isTwoFibreProduct B S hS
-    (CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1}
       f.hom (fieldValuedPointMorphism B S hS 𝒳.val p))
     T (yoneda.obj p.base) G W W
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (PresheafOfCategories.sliceElementsEquivalenceOver p.base) eG eW eW).flip
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver p.base) eG eW eW).flip
   have hpt : Space.pointsMap B S hS W
       (representingMap B S hS (fieldFibreSquare B S hS f.hom p).pt
         (fibredCategory B S hS T) W T eW (StacksRepresentableCFG.EquivalenceOver.refl _)
@@ -1328,3 +1330,4 @@ end AgreesWithSpaces
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

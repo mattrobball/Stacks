@@ -126,13 +126,15 @@ square needs.
 * [Stacks Project, Tag 020X](https://stacks.math.columbia.edu/tag/020X)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallZariski
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigZariskiSite.{u}) {S T : B.Schemes} (f : T ⟶ S)
 
@@ -141,7 +143,7 @@ small Zariski sites of its source and target consume. -/
 public abbrev lcSchemeHom : T.obj ⟶ S.obj := B.inclusion.map f
 
 /-- Two objects of the small Zariski site with the same open image are isomorphic. -/
-public noncomputable def lcIsoOfOpensEq (X : Scheme.{u}) (hX : B.Contains X)
+public noncomputable def lcIsoOfOpensEq (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     {U V : SmallZariski B X hX}
     (h : (smallZariskiToOpens B X hX).obj U = (smallZariskiToOpens B X hX).obj V) :
     U ≅ V :=
@@ -204,7 +206,7 @@ public noncomputable def lcStructureMapRing :
 
 /-- The object chosen over an open `V` has `V` as the preimage of `V` along its open
 immersion. -/
-public theorem lcTop_le_preimage (X : Scheme.{u}) (hX : B.Contains X) (V : X.Opens) :
+public theorem lcTop_le_preimage (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (V : X.Opens) :
     (⊤ : ((SmallZariski.toScheme B X hX).obj
         ((opensToSmallZariski B X hX).obj V)).Opens) ≤
       smallZariskiOpenImmersion B X hX ((opensToSmallZariski B X hX).obj V) ⁻¹ᵁ V := by
@@ -220,16 +222,16 @@ public theorem lcTop_le_preimage (X : Scheme.{u}) (hX : B.Contains X) (V : X.Ope
 
 /-- **The component of the structure-sheaf comparison of the small Zariski site at an open `V`
 is the pullback of functions along the open immersion of the object chosen over `V`.** -/
-public theorem lcStructureIso_hom_app (X : Scheme.{u}) (hX : B.Contains X) (V : X.Opens) :
+public theorem lcStructureIso_hom_app (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X) (V : X.Opens) :
     (smallZariskiCommStructureIso B X hX).hom.app (op V) =
       (smallZariskiOpenImmersion B X hX ((opensToSmallZariski B X hX).obj V)).appLE V ⊤
         (lcTop_le_preimage B X hX V) := by
-  change X.presheaf.map _ ≫ (IsOpenImmersion.ΓIsoTop _).inv = _
+  change X.presheaf.map _ ≫ (AlgebraicGeometry.IsOpenImmersion.ΓIsoTop _).inv = _
   refine Eq.trans (congrArg (fun k => X.presheaf.map
       ((smallZariskiSiteEquiv B X hX).op.counitIso.inv.app (op V)) ≫ k)
     (openImmersion_ΓIsoTop_inv (smallZariskiOpenImmersion B X hX
       ((opensToSmallZariski B X hX).obj V)))) ?_
-  exact Scheme.Hom.map_appLE _ _ _
+  exact AlgebraicGeometry.Scheme.Hom.map_appLE _ _ _
 
 /-- **The base-change projection of the object chosen over an open, followed by its open
 immersion, is the open immersion of the object chosen over the preimage followed by `f`.**  This
@@ -290,17 +292,17 @@ public theorem lcProjection_comp_openImmersion (V : (S.obj).Opens) :
   exact (Category.assoc _ _ _).symm.trans (congrArg (fun k => k ≫ lcSchemeHom B f) hc)
 
 /-- The whole space is contained in the preimage of the whole space. -/
-public theorem lcTop_le_preimage_top {X Y : Scheme.{u}} (g : X ⟶ Y) :
+public theorem lcTop_le_preimage_top {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) :
     (⊤ : X.Opens) ≤ g ⁻¹ᵁ (⊤ : Y.Opens) := fun _ _ => trivial
 
 /-- Over the whole space, `AlgebraicGeometry.Scheme.Hom.appLE` is
 `AlgebraicGeometry.Scheme.Hom.appTop`. -/
-public theorem lcAppLE_top {X Y : Scheme.{u}} (g : X ⟶ Y) :
+public theorem lcAppLE_top {X Y : AlgebraicGeometry.Scheme.{u}} (g : X ⟶ Y) :
     g.appLE ⊤ ⊤ (lcTop_le_preimage_top g) = g.appTop :=
   Scheme.Hom.appLE_preimage_self g ⊤
 
 /-- `AlgebraicGeometry.Scheme.Hom.appLE` depends on the morphism only through its value. -/
-public theorem lcAppLE_congr {X Y : Scheme.{u}} {g g' : X ⟶ Y} (h : g = g')
+public theorem lcAppLE_congr {X Y : AlgebraicGeometry.Scheme.{u}} {g g' : X ⟶ Y} (h : g = g')
     (U : Y.Opens) (W : X.Opens) (e : W ≤ g ⁻¹ᵁ U) (e' : W ≤ g' ⁻¹ᵁ U) :
     g.appLE U W e = g'.appLE U W e' := by
   subst h
@@ -324,7 +326,7 @@ public theorem lcSections_square (V : (S.obj).Opens) :
       (smallZariskiOpenImmersion B T.obj T.property
           ((opensToSmallZariski B T.obj T.property).obj (lcSchemeHom B f ⁻¹ᵁ V))).appLE
         (lcSchemeHom B f ⁻¹ᵁ V) ⊤ (lcTop_le_preimage B T.obj T.property _) := by
-  have h1 := Scheme.Hom.appLE_comp_appLE
+  have h1 := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE
     ((SmallZariski.toScheme B T.obj T.property).map ((lcBaseChangeOpensIso B f).hom.app V) ≫
       ((smallZariskiBaseChangeIso B f).hom.app
           ((opensToSmallZariski B S.obj S.property).obj V)).left ≫
@@ -332,7 +334,7 @@ public theorem lcSections_square (V : (S.obj).Opens) :
           ((opensToSmallZariski B S.obj S.property).obj V)).hom (B.inclusion.map f))
     (smallZariskiOpenImmersion B S.obj S.property ((opensToSmallZariski B S.obj S.property).obj V))
     V ⊤ ⊤ (lcTop_le_preimage B S.obj S.property V) (lcTop_le_preimage_top _)
-  have h2 := Scheme.Hom.appLE_comp_appLE
+  have h2 := AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE
     (smallZariskiOpenImmersion B T.obj T.property
       ((opensToSmallZariski B T.obj T.property).obj (lcSchemeHom B f ⁻¹ᵁ V)))
     (lcSchemeHom B f) V (lcSchemeHom B f ⁻¹ᵁ V) ⊤ le_rfl
@@ -342,19 +344,19 @@ public theorem lcSections_square (V : (S.obj).Opens) :
         (lcTop_le_preimage B S.obj S.property V) ≫ k) (lcAppLE_top _).symm) ?_
   refine h1.trans ?_
   refine (lcAppLE_congr (lcProjection_comp_openImmersion B f V) V ⊤ _
-    (by rw [Scheme.Hom.comp_preimage]; exact lcTop_le_preimage B T.obj T.property _)).trans ?_
+    (by rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]; exact lcTop_le_preimage B T.obj T.property _)).trans ?_
   refine h2.symm.trans ?_
   exact congrArg (fun k => k ≫ (smallZariskiOpenImmersion B T.obj T.property
       ((opensToSmallZariski B T.obj T.property).obj (lcSchemeHom B f ⁻¹ᵁ V))).appLE
       (lcSchemeHom B f ⁻¹ᵁ V) ⊤ (lcTop_le_preimage B T.obj T.property _))
-    (Scheme.Hom.app_eq_appLE _).symm
+    (AlgebraicGeometry.Scheme.Hom.app_eq_appLE _).symm
 
 /-- The restriction maps of the structure presheaf of the small Zariski site are the pullbacks
 of functions along the underlying morphisms of schemes. -/
-public theorem lcCommRings_map (X : Scheme.{u}) (hX : B.Contains X)
+public theorem lcCommRings_map (X : AlgebraicGeometry.Scheme.{u}) (hX : B.Contains X)
     {U W : SmallZariski B X hX} (g : U ⟶ W) :
     (smallZariskiCommRings B X hX).map g.op =
-      Scheme.Γ.map ((SmallZariski.toScheme B X hX).map g).op := rfl
+      AlgebraicGeometry.Scheme.Γ.map ((SmallZariski.toScheme B X hX).map g).op := rfl
 
 /-- **`f_small^♯` at the object chosen over an open `V`, followed by restriction along the
 comparison of chosen objects, is the pullback of functions along one morphism of schemes.** -/
@@ -368,8 +370,8 @@ public theorem lcSharp_comp_restriction (V : (S.obj).Opens) :
             ((opensToSmallZariski B S.obj S.property).obj V)).left ≫
           pullback.fst ((smallSiteInSchemesOver B S).obj
             ((opensToSmallZariski B S.obj S.property).obj V)).hom (B.inclusion.map f)).appTop := by
-  rw [smallZariskiStructureSharp_hom_app, lcCommRings_map, Scheme.Γ_map_op]
-  exact (Scheme.Hom.comp_appTop
+  rw [smallZariskiStructureSharp_hom_app, lcCommRings_map, AlgebraicGeometry.Scheme.Γ_map_op]
+  exact (AlgebraicGeometry.Scheme.Hom.comp_appTop
     ((SmallZariski.toScheme B T.obj T.property).map ((lcBaseChangeOpensIso B f).hom.app V))
     (((smallZariskiBaseChangeIso B f).hom.app
         ((opensToSmallZariski B S.obj S.property).obj V)).left ≫
@@ -422,7 +424,7 @@ public instance lcPushforward_isRightAdjoint :
 consumes. -/
 public instance lcPushforwardScheme_isRightAdjoint :
     (SheafOfModules.pushforward.{u} (lcSchemeHom B f).toRingCatSheafHom).IsRightAdjoint :=
-  inferInstanceAs (Scheme.Modules.pushforward (lcSchemeHom B f)).IsRightAdjoint
+  inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f)).IsRightAdjoint
 
 /-- **Stacks 03LC part (1) at `τ = Zariski`, for the small Zariski sites.**  The equivalence of
 Stacks 03DX (2) at `τ = Zariski` is compatible with pullback: for `f : T ⟶ S` a morphism of
@@ -465,7 +467,7 @@ f_small^*(𝓖^a), for an arbitrary morphism of schemes of the site and arbitrar
   stacks 03FH "part (2), for the morphism f_small : (T_Zar, 𝒪_T) → (S_Zar, 𝒪_S) of \
 Stacks 070R (2), for the associated-module functor of Definition 03DU (4)"]
 public noncomputable def lcAssociatedModulePullbackIso :
-    Scheme.Modules.pullback (lcSchemeHom B f) ⋙ associatedModule B T.obj T.property ≅
+    AlgebraicGeometry.Scheme.Modules.pullback (lcSchemeHom B f) ⋙ associatedModule B T.obj T.property ≅
       associatedModule B S.obj S.property ⋙
         SheafOfModules.pullback.{u} (lcStructureMapRing B f) :=
   SheafOfModules.pullbackSquareIso.{u} (lcSchemeHom B f).toRingCatSheafHom
@@ -481,7 +483,7 @@ form in which Stacks 03FH states its clause, read off from
 the associated-module functor of Definition 03DU (4)"]
 public noncomputable def lcAssociatedModuleObjPullbackIso (𝓖 : (S.obj).Modules) :
     (associatedModule B T.obj T.property).obj
-        ((Scheme.Modules.pullback (lcSchemeHom B f)).obj 𝓖) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (lcSchemeHom B f)).obj 𝓖) ≅
       (SheafOfModules.pullback.{u} (lcStructureMapRing B f)).obj
         ((associatedModule B S.obj S.property).obj 𝓖) :=
   (lcAssociatedModulePullbackIso B f).app 𝓖
@@ -493,7 +495,7 @@ right-adjoint transpose of `AlgebraicGeometry.SmallZariski.lcAssociatedModulePul
 public noncomputable abbrev lcRestrictModuleBaseChangeIso :
     SheafOfModules.pushforward.{u} (lcStructureMapRing B f) ⋙
         restrictModule B S.obj S.property ≅
-      restrictModule B T.obj T.property ⋙ Scheme.Modules.pushforward (lcSchemeHom B f) :=
+      restrictModule B T.obj T.property ⋙ AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f) :=
   SheafOfModules.pushforwardComp.{u} (structureMap B S.obj S.property)
       (lcStructureMapRing B f) ≪≫
     SheafOfModules.pushforwardCongr₂.{u} _ (lcBaseChangeOpensIso B f)
@@ -513,9 +515,9 @@ public noncomputable def lcRestrictModuleSmallPushforwardAssociatedModuleIso
     (restrictModule B S.obj S.property).obj
         ((SheafOfModules.pushforward.{u} (lcStructureMapRing B f)).obj
           ((associatedModule B T.obj T.property).obj 𝓕)) ≅
-      (Scheme.Modules.pushforward (lcSchemeHom B f)).obj 𝓕 :=
+      (AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f)).obj 𝓕 :=
   (lcRestrictModuleBaseChangeIso B f).app ((associatedModule B T.obj T.property).obj 𝓕) ≪≫
-    (Scheme.Modules.pushforward (lcSchemeHom B f)).mapIso
+    (AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f)).mapIso
       ((restrictAssociatedModuleIso B T.obj T.property).app 𝓕).symm
 
 /-- **Stacks 03LC part (3) at `τ = Zariski`, the commuting square**, at one module and with no
@@ -539,7 +541,7 @@ quasi-coherence of the two corners under them. -/
 one module and with no hypothesis on f"]
 public noncomputable def lcAssociatedModuleSmallPushforwardIso (𝓕 : (T.obj).Modules) :
     (associatedModule B S.obj S.property).obj
-        ((Scheme.Modules.pushforward (lcSchemeHom B f)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f)).obj 𝓕) ≅
       (SheafOfModules.pushforward.{u} (lcStructureMapRing B f)).obj
         ((associatedModule B T.obj T.property).obj 𝓕) :=
   (associatedModule B S.obj S.property).mapIso
@@ -567,11 +569,11 @@ associated-module adjunction of `S_Zar`, which is an isomorphism of functors bec
 @[stacks 03LC "part (3) at τ = Zariski, the commuting square of the part, as an isomorphism of \
 functors Mod(𝒪_T) ⥤ Mod(S_Zar, 𝒪) and with no hypothesis on f"]
 public noncomputable def lcAssociatedModuleSmallPushforwardNatIso :
-    Scheme.Modules.pushforward (lcSchemeHom B f) ⋙ associatedModule B S.obj S.property ≅
+    AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f) ⋙ associatedModule B S.obj S.property ≅
       associatedModule B T.obj T.property ⋙
         SheafOfModules.pushforward.{u} (lcStructureMapRing B f) :=
   Functor.isoWhiskerRight (restrictAssociatedModuleIso B T.obj T.property)
-      (Scheme.Modules.pushforward (lcSchemeHom B f) ⋙ associatedModule B S.obj S.property) ≪≫
+      (AlgebraicGeometry.Scheme.Modules.pushforward (lcSchemeHom B f) ⋙ associatedModule B S.obj S.property) ≪≫
     Functor.isoWhiskerLeft (associatedModule B T.obj T.property)
       (Functor.isoWhiskerRight (lcRestrictModuleBaseChangeIso B f).symm
           (associatedModule B S.obj S.property) ≪≫
@@ -592,10 +594,10 @@ by Stacks 03DV (2). -/
 @[stacks 03LC "part (3) at τ = Zariski, f_{small,*} carries quasi-coherent 𝒪-modules on the \
 small Zariski site to quasi-coherent 𝒪-modules on the small Zariski site"]
 public theorem lcIsQuasicoherentOnSite_smallPushforward
-    [QuasiCompact (lcSchemeHom B f)] [QuasiSeparated (lcSchemeHom B f)]
+    [AlgebraicGeometry.QuasiCompact (lcSchemeHom B f)] [AlgebraicGeometry.QuasiSeparated (lcSchemeHom B f)]
     (𝒢 : SheafOfModules.{u} (structureSheaf B T.obj T.property))
-    (h𝒢 : 𝒢.IsQuasicoherentOnSite) :
-    ((SheafOfModules.pushforward.{u} (lcStructureMapRing B f)).obj 𝒢).IsQuasicoherentOnSite := by
+    (h𝒢 : (SheafOfModules.IsQuasicoherentOnSite 𝒢)) :
+    (SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (lcStructureMapRing B f)).obj 𝒢)) := by
   have h1 : SheafOfModules.IsQuasicoherent (R := (T.obj).ringCatSheaf)
       ((restrictModule B T.obj T.property).obj 𝒢) :=
     isQuasicoherent_restrictModule B T.obj T.property 𝒢 h𝒢
@@ -611,3 +613,4 @@ public theorem lcIsQuasicoherentOnSite_smallPushforward
 end AlgebraicGeometry.SmallZariski
 
 end
+end Stacks

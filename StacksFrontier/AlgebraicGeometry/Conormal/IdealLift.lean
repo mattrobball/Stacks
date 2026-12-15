@@ -97,7 +97,7 @@ affine computation enters: the affine open `V` and the hypothesis `he` are used 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion.AffineConormal Stacks.ClosedImmersion.IdealSheafAffine
 
@@ -112,7 +112,7 @@ the zero morphism by definition.
 Mathlib has `CategoryTheory.SheafOfModules.evaluationPreservesFiniteLimits` but not this, and
 without it `CategoryTheory.Limits.kernel` of an evaluated morphism cannot be formed, so none of
 the preservation statements can be used. -/
-instance evaluation_preservesZeroMorphisms {C : Type*} [Category C] {J : GrothendieckTopology C}
+instance _root_.Stacks.CategoryTheory.SheafOfModules.evaluation_preservesZeroMorphisms {C : Type*} [Category C] {J : GrothendieckTopology C}
     (R : Sheaf J RingCat.{u}) (W : Cᵒᵖ) :
     (SheafOfModules.evaluation.{v} R W).PreservesZeroMorphisms where
   map_zero _ _ := rfl
@@ -271,7 +271,7 @@ Sectionwise injectivity of the ideal-sheaf inclusion
 sections inside `𝒪`; then
 `Stacks.Immersion.conormalQuotientMap_apply_idealSheafComparison` is exactly the claim. -/
 theorem conormalQuotientMap_apply_eq_canonical_of_appLE (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
-    (I : Ideal Γ(X, V)) (a : I) (U : X.Opens) (i' : Z ⟶ U.toScheme) [IsClosedImmersion i']
+    (I : Ideal Γ(X, V)) (a : I) (U : X.Opens) (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i']
     (hfac : i' ≫ U.ι = i) (W : U.toScheme.Opens) (hW : W ≤ U.ι ⁻¹ᵁ V)
     (x : (idealSheaf i'.toLRSHom.toShHom).val.obj (op W))
     (y : (idealSheaf i.toLRSHom.toShHom).val.obj (op V))
@@ -334,7 +334,7 @@ def IsCanonicalAffineGenerators (i : Z ⟶ X) [IsImmersion i] (V : X.Opens) (I :
     (c : ((modulePushforward i.toLRSHom.toShHom).obj
         (conormalSheaf i.liftCoborder.toLRSHom.toShHom)).val.obj (op V) ≅
       ModuleCat.of Γ(X, V) I.Cotangent) : Prop :=
-  ∀ (U : X.Opens) (i' : Z ⟶ U.toScheme) [IsClosedImmersion i'] (hfac : i' ≫ U.ι = i)
+  ∀ (U : X.Opens) (i' : Z ⟶ U.toScheme) [AlgebraicGeometry.IsClosedImmersion i'] (hfac : i' ≫ U.ι = i)
     (W : U.toScheme.Opens) (hW : W ≤ U.ι ⁻¹ᵁ V) (a : I)
     (x : (idealSheaf i'.toLRSHom.toShHom).val.obj (op W)),
     (U.ι.appLE V W hW).hom (a : Γ(X, V)) =

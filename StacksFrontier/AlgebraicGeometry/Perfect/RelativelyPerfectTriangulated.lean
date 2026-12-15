@@ -91,14 +91,16 @@ and saturation hold for an arbitrary family of certificates.
 * [Stacks Project, Lemma 36.61.9 (Tag 09UN)](https://stacks.math.columbia.edu/tag/09UN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.TopologicalSpace
   StrictlyPerfect ZeroObject
 
 universe d d' u
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
 /-! ### Tor amplitude at a single certificate -/
 
@@ -106,7 +108,7 @@ namespace CertifiedDerivedSheafTensoring
 
 section OneSpace
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   (D : CertifiedDerivedSheafTensoring.{d, u} X)
 
 /-- Widening the interval weakens Tor amplitude. -/
@@ -242,7 +244,7 @@ section Local
 
 open CertifiedDerivedSheafTensoring
 
-variable (X : RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable (X : AlgebraicGeometry.RingedSpace.{u, u}) [HasDerivedCategory.{d} (OXMod.{u, u} X)]
   [∀ U : Opens X.carrier,
     HasDerivedCategory.{d'} (OXMod.{u, u} (X.restrict U.isOpenEmbedding))]
   (D : ∀ U : Opens X.carrier,
@@ -407,7 +409,7 @@ end Local
 
 section PseudoCoherent
 
-variable {X : RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}} [HasDerivedCategory.{d} (OXMod.{u, u} X)]
 
 /-- **Stacks 08CD** without a fixed degree: two out of three for pseudo-coherence in a
 distinguished triangle. Pseudo-coherence is `m`-pseudo-coherence for every `m`, and the three
@@ -435,6 +437,7 @@ end AlgebraicGeometry.RingedSpace
 /-! ### Shift stability from two out of three -/
 
 namespace CategoryTheory.ObjectProperty
+open scoped _root_.CategoryTheory.ObjectProperty
 
 /-- An object property of a pretriangulated category that contains the zero object, is closed
 under isomorphisms and satisfies the first and third two-out-of-three rules in a distinguished
@@ -465,11 +468,12 @@ end CategoryTheory.ObjectProperty
 /-! ### The subcategory of objects perfect relative to the base -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-open CategoryTheory.ObjectProperty AlgebraicGeometry.RingedSpace
+open CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty AlgebraicGeometry.RingedSpace _root_.AlgebraicGeometry.RingedSpace
   AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
 
-variable {X S : Scheme.{u}} (f : X ⟶ S)
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
   [HasDerivedCategory.{d} (OXMod.{u, u} X.toRingedSpace)]
   [HasDerivedCategory.{d'} (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens
@@ -477,7 +481,7 @@ variable {X S : Scheme.{u}} (f : X ⟶ S)
     HasDerivedCategory.{d'}
       (OXMod.{u, u} ((RingedSpace.inverseImage S.toRingedSpace f.base).restrict
         U.isOpenEmbedding))]
-  [Flat f] [LocallyOfFinitePresentation f]
+  [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f]
   (D : ∀ U : TopologicalSpace.Opens
       (RingedSpace.inverseImage S.toRingedSpace f.base).carrier,
     RingedSpace.CertifiedDerivedSheafTensoring.{d', u}
@@ -488,12 +492,12 @@ viewed as a property of the objects of `D(𝒪_X)`. The packaging is what lets t
 properties of Stacks 0DI3 be stated as conditions on a subcategory. -/
 public def isPerfectRelativeTo :
     ObjectProperty (DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :=
-  fun E => f.IsPerfectRelativeTo D E
+  fun E => (IsPerfectRelativeTo f D E)
 
 /-- An object of `D(𝒪_X)` lies in `isPerfectRelativeTo` exactly when it is perfect relative to
 `S`. -/
 public theorem isPerfectRelativeTo_iff (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    isPerfectRelativeTo f D E ↔ f.IsPerfectRelativeTo D E :=
+    isPerfectRelativeTo f D E ↔ (IsPerfectRelativeTo f D E) :=
   Iff.rfl
 
 /-- For a flat, locally finitely presented morphism `f : X ⟶ S` of schemes and an arbitrary
@@ -508,11 +512,11 @@ public theorem isClosedUnderIsomorphisms_isPerfectRelativeTo :
 family of Stacks 08CG certificates, the `S`-perfect objects of `D(𝒪_X)` form a *saturated*
 (thick) subcategory: a direct summand of an `S`-perfect object is `S`-perfect. -/
 public theorem isSaturated_isPerfectRelativeTo :
-    (isPerfectRelativeTo f D).IsSaturated := by
+    (IsSaturated (isPerfectRelativeTo f D)) := by
   let _ := isClosedUnderIsomorphisms_isPerfectRelativeTo f D
   have key (A B : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) [HasBinaryBiproduct A B]
-      (h : f.IsPerfectRelativeTo D (A ⊞ B)) :
-      f.IsPerfectRelativeTo D A ∧ f.IsPerfectRelativeTo D B :=
+      (h : (IsPerfectRelativeTo f D (A ⊞ B))) :
+      (IsPerfectRelativeTo f D A) ∧ (IsPerfectRelativeTo f D B) :=
     ⟨⟨isPseudoCoherent_left_of_biprod A B h.1, locallyHasFiniteTorDimension_of_retract _ D
         (derivedScalarRestriction f) ⟨biprod.inl, biprod.fst, biprod.inl_fst⟩ h.2⟩,
       ⟨isPseudoCoherent_right_of_biprod A B h.1, locallyHasFiniteTorDimension_of_retract _ D
@@ -576,7 +580,7 @@ public theorem isTriangulated_isPerfectRelativeTo :
         locallyHasFiniteTorDimension_of_isZero _ D commShift triangulated
           ((derivedScalarRestriction f).map_isZero (isZero_zero _))⟩⟩⟩
   have htri := isPerfectRelativeTo_of_distinguished f D commShift triangulated hres
-  let _ := ObjectProperty.isStableUnderShift_of_twoOutOfThree (isPerfectRelativeTo f D)
+  let _ := CategoryTheory.ObjectProperty.isStableUnderShift_of_twoOutOfThree (isPerfectRelativeTo f D)
     (fun T hT => (htri T hT).2.2) (fun T hT => (htri T hT).1)
   exact { ext₂' T hT h₁ h₃ := ObjectProperty.le_isoClosure _ _ ((htri T hT).2.1 h₁ h₃) }
 
@@ -585,15 +589,16 @@ end AlgebraicGeometry.Scheme.Hom
 /-! ### Condition (B) of Stacks 0DI9 -/
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
-open CategoryTheory.ObjectProperty AlgebraicGeometry.RingedSpace
+open CategoryTheory.ObjectProperty _root_.CategoryTheory.ObjectProperty AlgebraicGeometry.RingedSpace _root_.AlgebraicGeometry.RingedSpace
   AlgebraicGeometry.RingedSpace.CertifiedDerivedSheafTensoring
 
 section ConditionB
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFiniteType f]
+variable {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType f]
   [HasDerivedCategory.{d'}
     (OXMod.{u, u} (RingedSpace.inverseImage S.toRingedSpace f.base))]
   [∀ U : TopologicalSpace.Opens
@@ -626,13 +631,13 @@ pseudo-coherent relative to `S` and locally has finite Tor dimension over `f⁻�
 public theorem isPseudoCoherentOfFiniteTorDimensionRelativeTo_iff
     (E : DerivedCategory X.Modules) :
     isPseudoCoherentOfFiniteTorDimensionRelativeTo f D E ↔
-      f.IsPseudoCoherent E ∧
+      (IsPseudoCoherent f E) ∧
         RingedSpace.LocallyHasFiniteTorDimension
           (RingedSpace.inverseImage S.toRingedSpace f.base) D
           ((derivedScalarRestriction f).obj E) :=
   Iff.rfl
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 /-- Locally finite Tor dimension over `f⁻¹𝒪_S` only depends on the isomorphism class of the
 object of `D(𝒪_X)`. -/
 private theorem isClosedUnderIsomorphisms_locallyHasFiniteTorDimensionOver :
@@ -670,7 +675,7 @@ variable
   (hres : RingedSpace.FiniteTorDimensionRestricts
     (RingedSpace.inverseImage S.toRingedSpace f.base) D)
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 include commShift triangulated hres in
 /-- Two out of three for locally finite Tor dimension over `f⁻¹𝒪_S` in a distinguished triangle
 of `D(𝒪_X)`: restriction of scalars along `f⁻¹𝒪_S ⟶ 𝒪_X` is exact, so it carries the triangle to
@@ -685,7 +690,7 @@ private theorem locallyHasFiniteTorDimensionOver_of_distinguished
   exact locallyHasFiniteTorDimension_of_distinguished _ D commShift triangulated hres _
     (Functor.map_distinguished (derivedScalarRestriction f) _ hT')
 
-omit [LocallyOfFiniteType f] in
+omit [AlgebraicGeometry.LocallyOfFiniteType f] in
 include commShift triangulated hres in
 /-- The objects of `D(𝒪_X)` which locally have finite Tor dimension over `f⁻¹𝒪_S` form a
 triangulated subcategory. Exactness of each `- ⊗^{L} ℱ[0]` and locality of finite Tor dimension
@@ -699,7 +704,7 @@ private theorem isTriangulated_locallyHasFiniteTorDimensionOver :
       ((derivedScalarRestriction f).map_isZero (isZero_zero _))⟩⟩
   have htri :=
     locallyHasFiniteTorDimensionOver_of_distinguished f D commShift triangulated hres
-  let _ := ObjectProperty.isStableUnderShift_of_twoOutOfThree
+  let _ := CategoryTheory.ObjectProperty.isStableUnderShift_of_twoOutOfThree
     (locallyHasFiniteTorDimensionOver f D)
     (fun T hT => (htri T hT).2.2) (fun T hT => (htri T hT).1)
   exact { ext₂' T hT h₁ h₃ := ObjectProperty.le_isoClosure _ _ ((htri T hT).2.1 h₁ h₃) }
@@ -729,7 +734,7 @@ public theorem isTriangulated_isPseudoCoherentOfFiniteTorDimensionRelativeTo :
 subcategory: a direct summand of such an object is one again, by Stacks 09UN for relative
 pseudo-coherence and by Stacks 08CK for finite Tor dimension. -/
 public theorem isSaturated_isPseudoCoherentOfFiniteTorDimensionRelativeTo :
-    (isPseudoCoherentOfFiniteTorDimensionRelativeTo f D).IsSaturated := by
+    (IsSaturated (isPseudoCoherentOfFiniteTorDimensionRelativeTo f D)) := by
   let _ := isClosedUnderIsomorphisms_isPseudoCoherentOfFiniteTorDimensionRelativeTo f D
   have key (A B : DerivedCategory X.Modules) [HasBinaryBiproduct A B]
       (h : isPseudoCoherentOfFiniteTorDimensionRelativeTo f D (A ⊞ B)) :
@@ -750,3 +755,4 @@ end ConditionB
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

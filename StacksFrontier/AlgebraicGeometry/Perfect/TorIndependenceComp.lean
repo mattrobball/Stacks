@@ -26,22 +26,24 @@ sections `Γ(V₀) ⊗_{Γ(W₀)} Γ(W₀')`, so the statement becomes the ring-
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits TopologicalSpace
 
 open scoped TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The affine-local form of `AlgebraicGeometry.TorIndependent.comp_of_isPullback`: over affine
 opens `W₀ ⊆ W`, `V₀ ⊆ V`, `U₀ ⊆ U` and `W₀' ⊆ W'` compatible with the morphisms, the rings of
 sections of `U₀` and `W₀'` are Tor independent over that of `W₀`. -/
-theorem torIndependent_appLE_comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : U ⟶ V}
+theorem torIndependent_appLE_comp_of_isPullback {U V W W' V' : AlgebraicGeometry.Scheme.{u}} {p : U ⟶ V}
     {q : V ⟶ W} {s : W' ⟶ W} {π₁ : V' ⟶ V} {π₂ : V' ⟶ W'} (sq : IsPullback π₁ π₂ q s)
     (hqs : TorIndependent q s) (hp : TorIndependent p π₁) {W₀ : W.Opens} {V₀ : V.Opens}
-    {U₀ : U.Opens} {W₀' : W'.Opens} (hW₀ : IsAffineOpen W₀) (hV₀ : IsAffineOpen V₀)
-    (hU₀ : IsAffineOpen U₀) (hW₀' : IsAffineOpen W₀') (hV : V₀ ≤ q ⁻¹ᵁ W₀)
+    {U₀ : U.Opens} {W₀' : W'.Opens} (hW₀ : AlgebraicGeometry.IsAffineOpen W₀) (hV₀ : AlgebraicGeometry.IsAffineOpen V₀)
+    (hU₀ : AlgebraicGeometry.IsAffineOpen U₀) (hW₀' : AlgebraicGeometry.IsAffineOpen W₀') (hV : V₀ ≤ q ⁻¹ᵁ W₀)
     (hU : U₀ ≤ p ⁻¹ᵁ V₀) (hW' : W₀' ≤ s ⁻¹ᵁ W₀) (hUW : U₀ ≤ (p ≫ q) ⁻¹ᵁ W₀) :
     letI : Algebra Γ(W, W₀) Γ(U, U₀) := ((p ≫ q).appLE W₀ U₀ hUW).hom.toAlgebra
     letI : Algebra Γ(W, W₀) Γ(W', W₀') := (s.appLE W₀ W₀' hW').hom.toAlgebra
@@ -51,16 +53,16 @@ theorem torIndependent_appLE_comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : 
   let : Algebra Γ(W, W₀) Γ(U, U₀) := ((p ≫ q).appLE W₀ U₀ hUW).hom.toAlgebra
   let : Algebra Γ(W, W₀) Γ(W', W₀') := (s.appLE W₀ W₀' hW').hom.toAlgebra
   have : IsScalarTower Γ(W, W₀) Γ(V, V₀) Γ(U, U₀) := IsScalarTower.of_algebraMap_eq' <|
-    (congrArg CommRingCat.Hom.hom (Scheme.Hom.appLE_comp_appLE p q W₀ V₀ U₀ hV hU)).symm
+    (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appLE_comp_appLE p q W₀ V₀ U₀ hV hU)).symm
   -- the open `V₀ ×_{W₀} W₀'` of the fibre product
   let Y₀ : V'.Opens := π₁ ⁻¹ᵁ V₀ ⊓ π₂ ⁻¹ᵁ W₀'
-  have hY₀ : IsAffineOpen Y₀ := by
-    have : IsAffine W₀ := hW₀
-    have : IsAffine W₀' := hW₀'
-    have : IsAffine V₀ := hV₀
-    exact .of_isIso (Scheme.Hom.isPullback_resLE sq hW' hV rfl).isoPullback.hom
-  have hpush := (isIso_pushoutSection_iff sq hW' hV (rfl : Y₀ = _)).mp
-    (isIso_pushoutSection_of_isAffineOpen sq hW' hV rfl hW₀ hW₀' hV₀)
+  have hY₀ : AlgebraicGeometry.IsAffineOpen Y₀ := by
+    have : AlgebraicGeometry.IsAffine W₀ := hW₀
+    have : AlgebraicGeometry.IsAffine W₀' := hW₀'
+    have : AlgebraicGeometry.IsAffine V₀ := hV₀
+    exact .of_isIso (AlgebraicGeometry.Scheme.Hom.isPullback_resLE sq hW' hV rfl).isoPullback.hom
+  have hpush := (AlgebraicGeometry.isIso_pushoutSection_iff sq hW' hV (rfl : Y₀ = _)).mp
+    (AlgebraicGeometry.isIso_pushoutSection_of_isAffineOpen sq hW' hV rfl hW₀ hW₀' hV₀)
   have ht := CommRingCat.isPushout_tensorProduct Γ(W, W₀) Γ(V, V₀) Γ(W', W₀')
   let e := ht.isoIsPushout _ _ hpush
   let eB : Γ(V', Y₀) ≃+* Γ(V, V₀) ⊗[Γ(W, W₀)] Γ(W', W₀') := e.symm.commRingCatIsoToRingEquiv
@@ -86,11 +88,11 @@ theorem torIndependent_appLE_comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : 
 /-- Tor independence along a composition: if `V ⟶ W` and `W' ⟶ W` are Tor independent, and
 `U ⟶ V` is Tor independent of the base change `V ×_W W' ⟶ V`, then `U ⟶ W` and `W' ⟶ W` are
 Tor independent. -/
-theorem TorIndependent.comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : U ⟶ V} {q : V ⟶ W}
+theorem TorIndependent.comp_of_isPullback {U V W W' V' : AlgebraicGeometry.Scheme.{u}} {p : U ⟶ V} {q : V ⟶ W}
     {s : W' ⟶ W} {π₁ : V' ⟶ V} {π₂ : V' ⟶ W'} (sq : IsPullback π₁ π₂ q s)
     (hqs : TorIndependent q s) (hp : TorIndependent p π₁) : TorIndependent (p ≫ q) s := by
   refine ((torIndependent_tfae (p ≫ q) s).out 1 3).mpr ?_
-  refine ⟨W.affineOpens, fun i => i.val, iSup_affineOpens_eq_top W, fun i => i.property,
+  refine ⟨W.affineOpens, fun i => i.val, AlgebraicGeometry.iSup_affineOpens_eq_top W, fun i => i.property,
       fun i => ?_⟩
   let J := {x : U.affineOpens × V.affineOpens //
     (x.2 : V.Opens) ≤ q ⁻¹ᵁ i.val ∧ (x.1 : U.Opens) ≤ p ⁻¹ᵁ (x.2 : V.Opens)}
@@ -100,10 +102,10 @@ theorem TorIndependent.comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : U ⟶ 
     fun j k => ?_⟩
   · apply le_antisymm
     · refine iSup_le fun j => j.property.2.trans ?_
-      rw [Scheme.Hom.comp_preimage]
-      exact Scheme.Hom.preimage_mono p j.property.1
+      rw [AlgebraicGeometry.Scheme.Hom.comp_preimage]
+      exact AlgebraicGeometry.Scheme.Hom.preimage_mono p j.property.1
     · intro x hx
-      rw [Scheme.Hom.comp_preimage] at hx
+      rw [AlgebraicGeometry.Scheme.Hom.comp_preimage] at hx
       obtain ⟨_, ⟨V₀, hV₀, rfl⟩, hxV₀, hV₀le⟩ :=
         V.isBasis_affineOpens.exists_subset_of_mem_open hx (q ⁻¹ᵁ i.val).is_open'
       obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU₀, hU₀le⟩ :=
@@ -121,3 +123,4 @@ theorem TorIndependent.comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : U ⟶ 
       j.property.1 j.property.2 k.property _
 
 end AlgebraicGeometry
+end Stacks

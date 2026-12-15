@@ -52,6 +52,7 @@ Everything here takes the degree-zero bridge as a hypothesis; nothing else is as
 * [Stacks Project, Lemma 60.17.3, Tag 07JG](https://stacks.math.columbia.edu/tag/07JG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -64,18 +65,19 @@ attribute [local instance high]
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial DividedPowers
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite Simplicial _root_.DividedPowers
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
 open AffineConnection
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hA : IsNilpotent (S.p : Γ(S.S.scheme, ⊤))) (hp : IsNilpotent (S.p : Γ(S.X, ⊤)))
-  {F : SheafOfModules.{u} (structureSheaf S)} (hF : F.IsQuasicoherentOnSite)
+  {F : SheafOfModules.{u} (structureSheaf S)} (hF : (Stacks.SheafOfModules.IsQuasicoherentOnSite F))
 
 /-- The crystal in quasi-coherent modules of a quasi-coherent sheaf of modules on `Cris(X/S)`. -/
 abbrev quasiCoherentCrystalOf : QuasiCoherentCrystal S :=
@@ -89,7 +91,7 @@ abbrev stableLevelObject (b : ℕ) : AffineOverAffineCrystallineThickening S :=
 
 /-- `p^{N+e}` vanishes in the envelope `E(b)` at the stable level `e`. -/
 theorem natCast_pow_stableLevel_wsEnvelope (b : ℕ) :
-    ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) +
+    ((S.p ^ (uniformLevel (affineSituation S hp) +
       wholeSpaceStableLevel hA) : ℕ) : wsEnvelope hp b) = 0 := by
   rw [Nat.cast_pow]
   exact natCast_pow_eq_zero_wsEnvelope hA hp b le_rfl
@@ -428,3 +430,4 @@ end Bridge
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end Stacks

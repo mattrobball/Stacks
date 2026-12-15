@@ -104,7 +104,7 @@ theorem schemeDeltaDimension_pullbackSnd_le (C : ChowSituation.{u}) {X' X Z : Sc
   refine schemeDeltaDimension_le_of_forall_relativeDimension_le C sX'
     (pullback.snd i f) fun w ↦ ?_
   have hpt : pullback.fst f i ((pullbackSymmetry i f).hom w) = pullback.snd i f w :=
-    congrArg (fun m : (pullback i f : Scheme.{u}) ⟶ X' ↦ m w) (pullbackSymmetry_hom_comp_fst i f)
+    congrArg (fun m : (Limits.pullback i f : Scheme.{u}) ⟶ X' ↦ m w) (pullbackSymmetry_hom_comp_fst i f)
   have h := relativeDimension_le_of_schemeDeltaDimension_le C sX' (pullback.fst f i) hbound
     ((pullbackSymmetry i f).hom w)
   rwa [hpt] at h
@@ -136,8 +136,8 @@ theorem flatPullback_cycleAssociatedToClosedSubscheme_snd (C : ChowSituation.{u}
       cycleAssociatedToClosedSubscheme C sX' (pullback.snd i f) (k + (r : ℤ)) := by
   let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
   let _ : IsLocallyNoetherian X' := LocallyOfFiniteType.isLocallyNoetherian sX'
-  let _ : ((Scheme.Modules.pullback f).obj
-      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))).IsCoherent :=
+  let _ : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback f).obj
+      ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z)))) :=
     AlgebraicGeometry.isCoherent_pullback f
       ((Scheme.Modules.pushforward i).obj (Ample.unitModule Z))
   rw [cycleAssociatedToClosedSubscheme_eq_cycleAssociatedToCoherentSheaf C sX i k hZ,

@@ -33,40 +33,43 @@ base gives the first again. The two agree when `P` is closed under isomorphisms.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 universe v₁ v₂ u₁ u₂
 
 namespace Functor
+open scoped _root_.CategoryTheory.Functor
 
-variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.{v₂} 𝒳]
+variable {𝒮 : Type u₁} [CategoryTheory.Category.{v₁} 𝒮] {𝒳 : Type u₂} [CategoryTheory.Category.{v₂} 𝒳]
 
 /-- The restriction of `p : 𝒳 ⥤ 𝒮` to the full subcategory of `𝒳` cut out by `P`. -/
-abbrev restrict (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) : P.FullSubcategory ⥤ 𝒮 := P.ι ⋙ p
+abbrev restrict (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) : P.FullSubcategory ⥤ 𝒮 := P.ι ⋙ p
 
 /-- `y` is isomorphic over the identity to an object with property `P`, i.e. isomorphic to one in
 the fibre of `p` over `p.obj y`. -/
-def IsoOverId (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) (y : 𝒳) : Prop :=
+def IsoOverId (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) (y : 𝒳) : Prop :=
   ∃ y' : 𝒳, P y' ∧ ∃ e : y ≅ y', p.IsHomLift (𝟙 (p.obj y)) e.hom
 
 /-- An object with property `P` is isomorphic over the identity to an object with property `P`,
 namely to itself. -/
-lemma isoOverId_of_prop {p : 𝒳 ⥤ 𝒮} {P : ObjectProperty 𝒳} {y : 𝒳} (hy : P y) :
+lemma isoOverId_of_prop {p : 𝒳 ⥤ 𝒮} {P : CategoryTheory.ObjectProperty 𝒳} {y : 𝒳} (hy : P y) :
     IsoOverId p P y :=
-  ⟨y, hy, Iso.refl y, IsHomLift.id rfl⟩
+  ⟨y, hy, CategoryTheory.Iso.refl y, CategoryTheory.IsHomLift.id rfl⟩
 
 /-- An object isomorphic over the identity to an object with property `P` is isomorphic to an
 object with property `P`. -/
-lemma isoClosure_of_isoOverId {p : 𝒳 ⥤ 𝒮} {P : ObjectProperty 𝒳} {y : 𝒳}
+lemma isoClosure_of_isoOverId {p : 𝒳 ⥤ 𝒮} {P : CategoryTheory.ObjectProperty 𝒳} {y : 𝒳}
     (h : IsoOverId p P y) : P.isoClosure y :=
   have ⟨y', hy', e, _⟩ := h
   ⟨y', hy', ⟨e⟩⟩
 
 /-- `y` is isomorphic to an object with property `P` if and only if it is so by an isomorphism
 lying over some isomorphism of the base. -/
-lemma isoClosure_iff_exists_isHomLift (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) (y : 𝒳) :
+lemma isoClosure_iff_exists_isHomLift (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) (y : 𝒳) :
     P.isoClosure y ↔
       ∃ (y' : 𝒳) (_ : P y') (e : y ≅ y') (α : p.obj y ≅ p.obj y'), p.IsHomLift α.hom e.hom :=
   ⟨fun ⟨y', hy', ⟨e⟩⟩ =>
@@ -75,16 +78,17 @@ lemma isoClosure_iff_exists_isHomLift (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty �
 
 /-- For a subcategory closed under isomorphism, being isomorphic over the identity to an object of
 the subcategory is being an object of the subcategory. -/
-lemma isoOverId_iff_prop (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳) [P.IsClosedUnderIsomorphisms]
+lemma isoOverId_iff_prop (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳) [P.IsClosedUnderIsomorphisms]
     (y : 𝒳) : IsoOverId p P y ↔ P y :=
   ⟨fun ⟨_, hy', e, _⟩ => P.prop_of_iso e.symm hy', isoOverId_of_prop⟩
 
 /-- For `P` closed under isomorphisms, `y` is isomorphic over the identity to an object with
 property `P` if and only if it is isomorphic to one. -/
-lemma isoOverId_iff_isoClosure (p : 𝒳 ⥤ 𝒮) (P : ObjectProperty 𝒳)
+lemma isoOverId_iff_isoClosure (p : 𝒳 ⥤ 𝒮) (P : CategoryTheory.ObjectProperty 𝒳)
     [P.IsClosedUnderIsomorphisms] (y : 𝒳) : IsoOverId p P y ↔ P.isoClosure y :=
   ⟨isoClosure_of_isoOverId, fun ⟨_, hy', ⟨e⟩⟩ => isoOverId_of_prop (P.prop_of_iso e.symm hy')⟩
 
 end Functor
 
 end CategoryTheory
+end Stacks

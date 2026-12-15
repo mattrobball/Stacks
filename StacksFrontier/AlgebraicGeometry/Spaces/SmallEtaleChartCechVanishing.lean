@@ -38,22 +38,24 @@ Descent, Lemma 03FJ, for the small étale site of an algebraic space.
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (W : SmallEtale B S hS F)
 
 /-- The image of a finite affine covering family of an affine chart is a standard étale
 covering of the chart's scheme. -/
-theorem isStandardCovering_sliceImageFamily [IsAffine (chartScheme W)]
+theorem isStandardCovering_sliceImageFamily [AlgebraicGeometry.IsAffine (chartScheme W)]
     (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W) :
     IsStandardCovering .etale
       (Stacks.CechSite.sliceImageFamily E (sliceToOver B S hS F W)).X
@@ -79,7 +81,7 @@ theorem isStandardCovering_sliceImageFamily [IsAffine (chartScheme W)]
 quasi-coherent `𝒪_Y`-module, and let `E` be a family of charts over `W` whose image family of
 schemes over `Y` is a standard étale covering.  Then the Čech cohomology of the associated
 presheaf `Mᵃ` on the slice at `W` vanishes in every positive degree. -/
-theorem isZero_sliceCechCohomology_associatedPresheaf [hY : IsAffine (chartScheme W)]
+theorem isZero_sliceCechCohomology_associatedPresheaf [hY : AlgebraicGeometry.IsAffine (chartScheme W)]
     (E : PreZeroHypercover.{u} W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -95,7 +97,7 @@ theorem isZero_sliceCechCohomology_associatedPresheaf [hY : IsAffine (chartSchem
       HasProduct (fun a ↦ Over.mk (𝒢.f (i a))) := fun _ _ ↦ inferInstance
   have hfl : HasFiniteLimits (Over (Over.mk (𝟙 (chartScheme W)))) :=
     hasFiniteLimits_of_hasTerminal_and_pullbacks
-  have hYU : IsAffine (Over.mk (𝟙 (chartScheme W))).left := hY
+  have hYU : AlgebraicGeometry.IsAffine (Over.mk (𝟙 (chartScheme W))).left := hY
   have hprodT : ∀ (n : ℕ) (i : Fin (n + 1) → (Stacks.CechSite.toTerminalSliceFamily 𝒢).I₀),
       HasProduct (fun a ↦ Over.mk ((Stacks.CechSite.toTerminalSliceFamily 𝒢).f (i a))) :=
     fun _ _ ↦ inferInstance
@@ -117,8 +119,8 @@ quasi-coherent module on it, and let `E` be a finite covering family of `W` by c
 underlying schemes.  Then the Čech cohomology of the associated presheaf `Mᵃ` on the slice at `W`
 vanishes in every positive degree. -/
 theorem isZero_sliceCechCohomology_associatedPresheaf_of_covering
-    [IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    [AlgebraicGeometry.IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -133,8 +135,8 @@ quasi-coherent module on it, and let `E` be a finite covering family of `W` by c
 underlying schemes.  For a coefficient presheaf on the site whose restriction to the slice at `W`
 is identified with `Mᵃ`, the Čech cohomology on `E` vanishes in every positive degree. -/
 theorem isZero_cechCohomology_of_iso_associatedPresheaf
-    [IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
-    (haff : ∀ i, IsAffine (chartScheme (E.X i)))
+    [AlgebraicGeometry.IsAffine (chartScheme W)] (E : PreZeroHypercover.{u} W) (hfin : Finite E.I₀)
+    (haff : ∀ i, AlgebraicGeometry.IsAffine (chartScheme (E.X i)))
     (hcov : E.sieve₀ ∈ SmallEtale.topology B S hS F W)
     [hprodE : ∀ (n : ℕ) (i : Fin (n + 1) → E.I₀),
       HasProduct (fun a ↦ Over.mk (E.f (i a)))]
@@ -150,3 +152,4 @@ theorem isZero_cechCohomology_of_iso_associatedPresheaf
 end AlgebraicGeometry.Space.SmallEtale
 
 end
+end Stacks

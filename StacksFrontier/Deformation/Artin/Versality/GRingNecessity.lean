@@ -66,16 +66,17 @@ G-ring is a G-ring (`Stacks.ApproximationProperty.isGRing_atPrime_of_isGRing_isH
 * [C. Rotthaus, *Rings with approximation property*, Math. Ann. 287 (1990), 455–466][Rotthaus]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace Deformation.Artin.GRingNecessity
 
 variable {Λ : Type u} [CommRing Λ] [IsNoetherianRing Λ] (𝔪 : Ideal Λ) [𝔪.IsMaximal]
-  (B : BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of Λ)))
+  (B : AlgebraicGeometry.BigFppfSite.{u}) (hS : B.Contains (AlgebraicGeometry.Spec (.of Λ)))
 
 /-- **Stacks Example 98.12.8 (Tag 07XI), the approximation property of `Λ_𝔪^h`.** If the
 conclusion of Lemma 98.12.7 holds for the categories `𝒳 = 𝒮_F` and formal objects `ξ` of the
@@ -91,10 +92,10 @@ theorem hasApproximationProperty_and_isGRing_henselization
           (factorizationCategory 𝔪 C B hS) (formalObject 𝔪 C φ B hS))
     (H : Type u) [CommRing H] [IsLocalRing H] [Algebra Λ H] [Algebra (Localization.AtPrime 𝔪) H]
     [IsScalarTower Λ (Localization.AtPrime 𝔪) H]
-    [IsHenselization (Localization.AtPrime 𝔪) (ResidueField (Localization.AtPrime 𝔪)) H] :
-    HasApproximationProperty H ∧ IsGRing H := by
+    [IsLocalRing.IsHenselization (Localization.AtPrime 𝔪) (ResidueField (Localization.AtPrime 𝔪)) H] :
+    IsLocalRing.HasApproximationProperty H ∧ IsGRing H := by
   have hdatum := algebraizesFiniteTypeFactorizations_of_forall 𝔪 B hS h
-  have hAP : HasApproximationProperty H :=
+  have hAP : IsLocalRing.HasApproximationProperty H :=
     Stacks.ApproximationProperty.hasApproximationProperty_of_forall_exists_solution Λ 𝔪 H
       fun _ _ f a ha =>
         exists_solution_henselization_of_algebraizesFiniteTypeFactorizations Λ 𝔪 hdatum H f a ha
@@ -137,3 +138,4 @@ theorem isGRing_of_forall_algebraizationLemmaHolds
 end Deformation.Artin.GRingNecessity
 
 end
+end Stacks

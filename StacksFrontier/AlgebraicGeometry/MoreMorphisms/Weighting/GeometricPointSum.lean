@@ -36,11 +36,13 @@ second description of the weighted fibre sum in Stacks 0F39.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The weighted fibre sum is a plain sum over geometric points.** For `K` algebraically closed
 and `ψ` an embedding of the residue field at `v` into `K`, the separable-degree weighted fibre
@@ -50,12 +52,12 @@ sum of `ω` over `v` is the plain sum of `ω` over the `K`-points of `U` lying a
 Only `ω` is assumed to have finite support on the fibre; the fibre itself may be infinite. -/
 @[ega "I 6.4.7" "partial", sga "1 IX 5.4" "more general"]
 public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints
-    {U V : Scheme.{u}} (π : U ⟶ V) [LocallyQuasiFinite π] (ω : U → ℤ) (v : V)
+    {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) [AlgebraicGeometry.LocallyQuasiFinite π] (ω : U → ℤ) (v : V)
     {K : Type u} [Field K] [IsAlgClosed K] (ψ : V.residueField v ⟶ CommRingCat.of K)
     (hfin : {x : U | π.base x = v ∧ ω x ≠ 0}.Finite) :
     separableDegreeWeightedFiberSum π ω v =
-      ∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U //
-                q ≫ π = Spec.map ψ ≫ V.fromSpecResidueField v},
+      ∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U //
+                q ≫ π = AlgebraicGeometry.Spec.map ψ ≫ V.fromSpecResidueField v},
         ω (q.val.base (IsLocalRing.closedPoint K)) := by
   classical
   let Fib := {x : U // π x = v}
@@ -85,13 +87,13 @@ public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints
       _ = ∑ x ∈ hsupp.toFinset, ω x.val * (Fintype.card (L x) : ℤ) := by
           refine finsum_eq_sum_of_support_subset _ fun x hx => hsupp.mem_toFinset.mpr fun h0 => ?_
           simp [h0] at hx
-  have hrhs : (∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U //
-        q ≫ π = Spec.map ψ ≫ V.fromSpecResidueField v},
+  have hrhs : (∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U //
+        q ≫ π = AlgebraicGeometry.Spec.map ψ ≫ V.fromSpecResidueField v},
           ω (q.val.base (IsLocalRing.closedPoint K))) =
       ∑ x ∈ hsupp.toFinset, ω x.val * (Fintype.card (L x) : ℤ) := by
     have he : (∑ᶠ d : Σ x : Fib, L x, ω d.1.val) =
-        ∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U //
-            q ≫ π = Spec.map ψ ≫ V.fromSpecResidueField v},
+        ∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U //
+            q ≫ π = AlgebraicGeometry.Spec.map ψ ≫ V.fromSpecResidueField v},
           ω (q.val.base (IsLocalRing.closedPoint K)) :=
       (finsum_comp_equiv (specPointFiberFieldSigmaEquiv π v ψ)
         (f := fun d : Σ x : Fib, L x => ω d.1.val)).symm.trans
@@ -111,12 +113,12 @@ public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints
 /-- The weighted fibre sum over a point with finite fibre is the plain sum of `ω` over the
 `K`-points above `Spec ψ`, for `K` algebraically closed. No hypothesis on `ω` is needed. -/
 public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_finite_fiber
-    {U V : Scheme.{u}} (π : U ⟶ V) [LocallyQuasiFinite π] (ω : U → ℤ) (v : V)
+    {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) [AlgebraicGeometry.LocallyQuasiFinite π] (ω : U → ℤ) (v : V)
     {K : Type u} [Field K] [IsAlgClosed K] (ψ : V.residueField v ⟶ CommRingCat.of K)
     (hfibre : (π.base ⁻¹' {v}).Finite) :
     separableDegreeWeightedFiberSum π ω v =
-      ∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U //
-                q ≫ π = Spec.map ψ ≫ V.fromSpecResidueField v},
+      ∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U //
+                q ≫ π = AlgebraicGeometry.Spec.map ψ ≫ V.fromSpecResidueField v},
         ω (q.val.base (IsLocalRing.closedPoint K)) :=
   separableDegreeWeightedFiberSum_eq_finsum_specPoints π ω v ψ
     (hfibre.subset fun _ hx => hx.1)
@@ -124,11 +126,11 @@ public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_finite_fi
 /-- The weighted fibre sum along a finite morphism is the plain sum of `ω` over the `K`-points
 above `Spec ψ`, for `K` algebraically closed. -/
 public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_isFinite
-    {U V : Scheme.{u}} (π : U ⟶ V) [IsFinite π] (ω : U → ℤ) (v : V)
+    {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) [AlgebraicGeometry.IsFinite π] (ω : U → ℤ) (v : V)
     {K : Type u} [Field K] [IsAlgClosed K] (ψ : V.residueField v ⟶ CommRingCat.of K) :
     separableDegreeWeightedFiberSum π ω v =
-      ∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U //
-                q ≫ π = Spec.map ψ ≫ V.fromSpecResidueField v},
+      ∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U //
+                q ≫ π = AlgebraicGeometry.Spec.map ψ ≫ V.fromSpecResidueField v},
         ω (q.val.base (IsLocalRing.closedPoint K)) :=
   separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_finite_fiber π ω v ψ
     (π.finite_preimage_singleton v)
@@ -136,13 +138,13 @@ public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_isFinite
 /-- The weighted fibre sum as a plain sum over the `K`-points above a `K`-point `q₀` of `V`,
 given a factorisation of `q₀` through the residue field at its image. -/
 public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_eq
-    {U V : Scheme.{u}} (π : U ⟶ V) [LocallyQuasiFinite π] (ω : U → ℤ) (v : V)
+    {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) [AlgebraicGeometry.LocallyQuasiFinite π] (ω : U → ℤ) (v : V)
     {K : Type u} [Field K] [IsAlgClosed K] (ψ : V.residueField v ⟶ CommRingCat.of K)
-    (q₀ : Spec (CommRingCat.of K) ⟶ V)
-    (hq₀ : Spec.map ψ ≫ V.fromSpecResidueField v = q₀)
+    (q₀ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ V)
+    (hq₀ : AlgebraicGeometry.Spec.map ψ ≫ V.fromSpecResidueField v = q₀)
     (hfin : {x : U | π.base x = v ∧ ω x ≠ 0}.Finite) :
     separableDegreeWeightedFiberSum π ω v =
-      ∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U // q ≫ π = q₀},
+      ∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U // q ≫ π = q₀},
         ω (q.val.base (IsLocalRing.closedPoint K)) := by
   subst hq₀
   exact separableDegreeWeightedFiberSum_eq_finsum_specPoints π ω v ψ hfin
@@ -151,14 +153,15 @@ public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_eq
 `K` algebraically closed, the weighted fibre sum of `ω` over the image of `q₀` is the plain sum
 of `ω` over the `K`-points of `U` above `q₀`, provided `ω` has finite support on that fibre. -/
 public theorem separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_hom
-    {U V : Scheme.{u}} (π : U ⟶ V) [LocallyQuasiFinite π] (ω : U → ℤ)
-    {K : Type u} [Field K] [IsAlgClosed K] (q₀ : Spec (CommRingCat.of K) ⟶ V)
+    {U V : AlgebraicGeometry.Scheme.{u}} (π : U ⟶ V) [AlgebraicGeometry.LocallyQuasiFinite π] (ω : U → ℤ)
+    {K : Type u} [Field K] [IsAlgClosed K] (q₀ : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ V)
     (hfin : {x : U | π.base x = q₀.base (IsLocalRing.closedPoint K) ∧ ω x ≠ 0}.Finite) :
     separableDegreeWeightedFiberSum π ω (q₀.base (IsLocalRing.closedPoint K)) =
-      ∑ᶠ q : {q : Spec (CommRingCat.of K) ⟶ U // q ≫ π = q₀},
+      ∑ᶠ q : {q : AlgebraicGeometry.Spec (CommRingCat.of K) ⟶ U // q ≫ π = q₀},
         ω (q.val.base (IsLocalRing.closedPoint K)) :=
   separableDegreeWeightedFiberSum_eq_finsum_specPoints_of_eq π ω
-    (q₀.base (IsLocalRing.closedPoint K)) (Scheme.SpecToEquivOfField K V q₀).2 q₀
-    ((Scheme.SpecToEquivOfField K V).symm_apply_apply q₀) hfin
+    (q₀.base (IsLocalRing.closedPoint K)) (AlgebraicGeometry.Scheme.SpecToEquivOfField K V q₀).2 q₀
+    ((AlgebraicGeometry.Scheme.SpecToEquivOfField K V).symm_apply_apply q₀) hfin
 
 end AlgebraicGeometry
+end Stacks

@@ -435,47 +435,47 @@ public theorem changeOfRingsComparison_app (φ : R ⟶ R') (B : Under R) (U : C�
     letI := (B.hom.hom.app U).hom.toAlgebra
     ∀ x : R'.obj.obj U ⊗[R.obj.obj U] B.right.obj.obj U,
     ((changeOfRingsComparison φ B).app U).hom x =
-      ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
+      ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
         ((tensorSectionsIso φ B U).hom.hom x) := by
   let := (φ.hom.app U).hom.toAlgebra
   let := (B.hom.hom.app U).hom.toAlgebra
   have hil : ∀ y : B.right.obj.obj U,
-      ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
+      ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
           (((colimit.ι (span B.hom φ ⋙ sheafToPresheaf J CommRingCat.{u})
             WalkingSpan.left).app U).hom y) =
         ((pushout.inl B.hom φ).hom.app U).hom y := fun y =>
     DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (NatTrans.congr_app
-      (Sheaf.ι_colimitToColimitObj J (span B.hom φ) WalkingSpan.left) U)) y
+      (CategoryTheory.Sheaf.ι_colimitToColimitObj J (span B.hom φ) WalkingSpan.left) U)) y
   have hir : ∀ y : R'.obj.obj U,
-      ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
+      ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
           (((colimit.ι (span B.hom φ ⋙ sheafToPresheaf J CommRingCat.{u})
             WalkingSpan.right).app U).hom y) =
         ((pushout.inr B.hom φ).hom.app U).hom y := fun y =>
     DFunLike.congr_fun (congrArg CommRingCat.Hom.hom (NatTrans.congr_app
-      (Sheaf.ι_colimitToColimitObj J (span B.hom φ) WalkingSpan.right) U)) y
+      (CategoryTheory.Sheaf.ι_colimitToColimitObj J (span B.hom φ) WalkingSpan.right) U)) y
   intro x
   induction x using TensorProduct.inductionOn with
   | add u v hu hv =>
     refine (map_add (ModuleCat.Hom.hom ((changeOfRingsComparison φ B).app U)) u v).trans ?_
     refine (congrArg (fun z => z + ((changeOfRingsComparison φ B).app U).hom v) hu).trans
-      ((congrArg (fun z => ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
+      ((congrArg (fun z => ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
         ((tensorSectionsIso φ B U).hom.hom u) + z) hv).trans ?_)
     exact ((congrArg (CommRingCat.Hom.hom
-      ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U))
+      ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U))
       (map_add (CommRingCat.Hom.hom (tensorSectionsIso φ B U).hom) u v)).trans
       (map_add _ _ _)).symm
   | tmul a b =>
     have hmul : ((pushout.inr B.hom φ).hom.app U).hom a *
           ((pushout.inl B.hom φ).hom.app U).hom b =
-        ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
+        ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
             (((colimit.ι (span B.hom φ ⋙ sheafToPresheaf J CommRingCat.{u})
               WalkingSpan.right).app U).hom a) *
-          ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
+          ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U).hom
             (((colimit.ι (span B.hom φ ⋙ sheafToPresheaf J CommRingCat.{u})
               WalkingSpan.left).app U).hom b) := by
       rw [hil b, hir a]
     exact (changeOfRingsComparison_app_tmul φ B U a b).trans (hmul.trans
-      ((map_mul (CommRingCat.Hom.hom ((Sheaf.colimitToColimitObj J (span B.hom φ)).app U))
+      ((map_mul (CommRingCat.Hom.hom ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app U))
           _ _).symm.trans
         (congrArg _ (tensorSectionsIso_hom_tmul φ B U a b).symm)))
 
@@ -486,14 +486,14 @@ injective, so they agree locally to begin with. -/
 public instance isLocallyInjective_changeOfRingsComparison (φ : R ⟶ R') (B : Under R) :
     PresheafOfModules.IsLocallyInjective J (changeOfRingsComparison φ B) where
   equalizerSieve_mem {X} x y h := by
-    have h' : ((Sheaf.colimitToColimitObj J (span B.hom φ)).app X).hom
+    have h' : ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app X).hom
           ((tensorSectionsIso φ B X).hom.hom x) =
-        ((Sheaf.colimitToColimitObj J (span B.hom φ)).app X).hom
+        ((CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)).app X).hom
           ((tensorSectionsIso φ B X).hom.hom y) :=
       (changeOfRingsComparison_app φ B X x).symm.trans
         (h.trans (changeOfRingsComparison_app φ B X y))
     refine J.superset_covering ?_ (Presheaf.equalizerSieve_mem J
-      (Sheaf.colimitToColimitObj J (span B.hom φ)) _ _ h')
+      (CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)) _ _ h')
     intro Y p hp
     exact (ConcreteCategory.bijective_of_isIso
         (tensorSectionsIso φ B (op Y)).hom).injective
@@ -507,7 +507,7 @@ public instance isLocallySurjective_changeOfRingsComparison (φ : R ⟶ R') (B :
     PresheafOfModules.IsLocallySurjective J (changeOfRingsComparison φ B) where
   imageSieve_mem {U} s := by
     refine J.superset_covering ?_ (Presheaf.imageSieve_mem J
-      (Sheaf.colimitToColimitObj J (span B.hom φ)) s)
+      (CategoryTheory.Sheaf.colimitToColimitObj J (span B.hom φ)) s)
     rintro Y p ⟨t, ht⟩
     refine ⟨(tensorSectionsIso φ B (op Y)).inv.hom t, ?_⟩
     have e : (tensorSectionsIso φ B (op Y)).hom.hom

@@ -25,29 +25,31 @@ the proof of [Stacks Project, Tag 0D1K] the vector spaces `Ext¹(NL_{X/k}, 𝒪_
 * [Stacks Project, Tag 0D1K](https://stacks.math.columbia.edu/tag/0D1K)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v v' u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {k : Type u} [CommRing k] {C : Type*} [Category.{v} C] [Preadditive C]
   [CategoryTheory.Linear k C] (G : ModuleCat.{u} k ⥤ C) [G.Additive] (X : C)
 
 /-- **`Functor.evalModule` is the linear structure** when `G` carries `c · 1` to `c · 1`. -/
-theorem evalModule_eq_of_scalarMap_eq (h : ∀ c : k, G.scalarMap c = c • 𝟙 _) :
-    G.evalModule X = Linear.homModule X (G.obj (ModuleCat.of k k)) :=
+theorem evalModule_eq_of_scalarMap_eq (h : ∀ c : k, (scalarMap G c) = c • 𝟙 _) :
+    (evalModule G X) = Linear.homModule X (G.obj (ModuleCat.of k k)) :=
   Module.ext' _ _ fun c e => by
-    change e ≫ G.scalarMap c = c • e
+    change e ≫ (scalarMap G c) = c • e
     rw [h, Linear.comp_smul, Category.comp_id]
 
 /-- **Finiteness of `Hom(X, G(k))` for `Functor.evalModule`** follows from finiteness in the
 linear category, when `G` carries `c · 1` to `c · 1`. -/
-theorem moduleFinite_evalModule_of_scalarMap_eq (h : ∀ c : k, G.scalarMap c = c • 𝟙 _)
+theorem moduleFinite_evalModule_of_scalarMap_eq (h : ∀ c : k, (scalarMap G c) = c • 𝟙 _)
     (hf : Module.Finite k (X ⟶ G.obj (ModuleCat.of k k))) :
-    letI := G.evalModule X
+    letI := (evalModule G X)
     Module.Finite k (X ⟶ G.obj (ModuleCat.of k k)) := by
   rw [evalModule_eq_of_scalarMap_eq G X h]
   exact hf
@@ -57,12 +59,13 @@ omit [G.Additive] in
 `(G ⋙ F)(c · 1) = c · 1` for every `k`-linear functor `F`. -/
 theorem scalarMap_comp_eq_smul_id {D : Type*} [Category.{v'} D] [Preadditive D]
     [CategoryTheory.Linear k D] (F : C ⥤ D) [F.Additive] [F.Linear k]
-    (h : ∀ c : k, G.scalarMap c = c • 𝟙 _) (c : k) :
-    (G ⋙ F).scalarMap c = c • 𝟙 _ := by
-  change F.map (G.scalarMap c) = _
+    (h : ∀ c : k, (scalarMap G c) = c • 𝟙 _) (c : k) :
+    (scalarMap (G ⋙ F) c) = c • 𝟙 _ := by
+  change F.map ((scalarMap G c)) = _
   rw [h, F.map_smul, F.map_id]
   rfl
 
 end CategoryTheory.Functor
 
 end
+end Stacks

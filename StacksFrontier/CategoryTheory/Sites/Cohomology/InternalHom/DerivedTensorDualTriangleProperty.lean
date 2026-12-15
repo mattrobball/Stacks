@@ -62,11 +62,13 @@ such `CommShift` exists for the derived internal Hom in either variable.
 * [Stacks Project, Tag 08JJ](https://stacks.math.columbia.edu/tag/08JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -137,3 +139,4 @@ theorem exists_distinguished_tensorDualSourceFunctor
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -45,14 +45,16 @@ hypothesis: a group scheme over a field is separated (Stacks 047L,
 * [Stacks Project, Tag 047L](https://stacks.math.columbia.edu/tag/047L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ProjPolyChart
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {k : Type u} [Field k]
 
@@ -67,7 +69,7 @@ carries the structure morphism of `ℙ¹_{Spec k}` to `projToSpecCoeff k 1`. -/
 @[reassoc]
 theorem projectiveLineProjIsoProjectiveSpaceOverRing_hom_comp :
     projectiveLineProjIsoProjectiveSpaceOverRing.hom ≫
-        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ Spec (CommRingCat.of k)) =
+        (projectiveSpaceOverRing 1 (CommRingCat.of k) ↘ AlgebraicGeometry.Spec (CommRingCat.of k)) =
       projToSpecCoeff k 1 := by
   simp only [projectiveLineProjIsoProjectiveSpaceOverRing, Iso.trans_hom, Iso.symm_hom,
     Category.assoc, projectiveLineIsoProjectiveSpaceOver_hom_fst]
@@ -80,14 +82,14 @@ be a field and let `G` be a group scheme over `k` locally of finite type. Every 
 
 This is the scheme form of [Stacks, Tag 0AEN], deduced from the version for group algebraic
 spaces, `AlgebraicGeometry.Space.morphism_projectiveLine_constant`. -/
-theorem exists_section_eq_comp_of_projectiveLineProj (G : Over (Spec (CommRingCat.of k)))
-    [GrpObj G] [LocallyOfFiniteType G.hom] (f : projectiveLineProj k ⟶ G.left)
+theorem exists_section_eq_comp_of_projectiveLineProj (G : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    [GrpObj G] [AlgebraicGeometry.LocallyOfFiniteType G.hom] (f : projectiveLineProj k ⟶ G.left)
     (hf : f ≫ G.hom = projToSpecCoeff k 1) :
-    ∃ c : Spec (CommRingCat.of k) ⟶ G.left, c ≫ G.hom = 𝟙 _ ∧ f = projToSpecCoeff k 1 ≫ c := by
+    ∃ c : AlgebraicGeometry.Spec (CommRingCat.of k) ⟶ G.left, c ≫ G.hom = 𝟙 _ ∧ f = projToSpecCoeff k 1 ≫ c := by
   classical
-  let S := Spec (CommRingCat.of k)
+  let S := AlgebraicGeometry.Spec (CommRingCat.of k)
   -- A big fppf site containing `Spec k` and `G`.
-  obtain ⟨C, hC⟩ := BigFppfSite.exists_containing ({S, G.left} : Set Scheme.{u})
+  obtain ⟨C, hC⟩ := BigFppfSite.exists_containing ({S, G.left} : Set AlgebraicGeometry.Scheme.{u})
   have hk : C.Contains S := hC _ (by simp)
   have hG : C.Contains G.left := hC _ (by simp)
   -- `G` as an object of the site over `Spec k`, with its group structure.
@@ -102,7 +104,7 @@ theorem exists_section_eq_comp_of_projectiveLineProj (G : Over (Spec (CommRingCa
     Space.GroupAlgebraicSpace.ofGroupSchemeInSiteIsoYoneda T hT
   have ht := Space.base_isTerminal k C hk
   -- Separatedness and local finite type of `Γ`.
-  have hTsep : Scheme.IsSeparated ((BigFppfOver.toScheme C S hk).obj T) :=
+  have hTsep : AlgebraicGeometry.Scheme.IsSeparated ((BigFppfOver.toScheme C S hk).obj T) :=
     isSeparated_of_groupScheme_over_field (Grp.mk G)
   have hsep : Space.IsSeparatedOver C S hk Γ.obj.X.left := by
     refine (Space.isSeparatedOver_iff_isSeparated_of_isTerminal C S hk ht
@@ -112,7 +114,7 @@ theorem exists_section_eq_comp_of_projectiveLineProj (G : Over (Spec (CommRingCa
         (Space.isSeparatedOver_yoneda_obj C S hk T hTsep) _)
   have hft : Space.IsLocallyOfFiniteType C S hk Γ.obj.X.hom :=
     (Space.isLocallyOfFiniteType_hom_iff_of_iso_yoneda Γ.obj.X T e).2
-      (inferInstanceAs (LocallyOfFiniteType G.hom))
+      (inferInstanceAs (AlgebraicGeometry.LocallyOfFiniteType G.hom))
   -- The morphism `f`, transported to the base-change model of `ℙ¹_k` and to the site.
   let ι := projectiveLineProjIsoProjectiveSpaceOverRing (k := k)
   let g : projectiveSpaceOverRing 1 (CommRingCat.of k) ⟶ G.left := ι.inv ≫ f
@@ -161,8 +163,8 @@ theorem exists_section_eq_comp_of_projectiveLineProj (G : Over (Spec (CommRingCa
 point.** Let `k` be a field and let `G` be a group scheme over `k` locally of finite type. Every
 morphism `f : ℙ¹_k ⟶ G` over `Spec k` sends every point of `ℙ¹_k` to one and the same point of
 `G`. -/
-theorem exists_base_eq_of_projectiveLineProj (G : Over (Spec (CommRingCat.of k)))
-    [GrpObj G] [LocallyOfFiniteType G.hom] (f : projectiveLineProj k ⟶ G.left)
+theorem exists_base_eq_of_projectiveLineProj (G : Over (AlgebraicGeometry.Spec (CommRingCat.of k)))
+    [GrpObj G] [AlgebraicGeometry.LocallyOfFiniteType G.hom] (f : projectiveLineProj k ⟶ G.left)
     (hf : f ≫ G.hom = projToSpecCoeff k 1) :
     ∃ g : G.left, ∀ z, f.base z = g := by
   obtain ⟨c, -, rfl⟩ := exists_section_eq_comp_of_projectiveLineProj G f hf
@@ -173,3 +175,4 @@ theorem exists_base_eq_of_projectiveLineProj (G : Over (Spec (CommRingCat.of k))
 end AlgebraicGeometry
 
 end
+end Stacks

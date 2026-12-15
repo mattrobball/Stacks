@@ -52,7 +52,7 @@ checked at default transparency, where they are.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace AlgebraicGeometry
-open StrictlyPerfect AlgebraicGeometry.RingedSpace.PseudoCoherence
+open _root_.Stacks.StrictlyPerfect _root_.Stacks.AlgebraicGeometry.RingedSpace.PseudoCoherence
 
 namespace Stacks.Cohomology.OpcyclesFiniteFreeSummand
 

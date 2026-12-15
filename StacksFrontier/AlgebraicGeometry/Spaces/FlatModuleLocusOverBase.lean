@@ -45,17 +45,19 @@ reading instead.
 * [Stacks Project, Tag 05WV](https://stacks.math.columbia.edu/tag/05WV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 05X2, the openness assertion.** Let `f : X ⟶ Y` be a morphism of algebraic spaces
@@ -116,3 +118,4 @@ theorem isOpen_flatLocus_of_isFinitePresentationOnSite_comp
 end AlgebraicGeometry.Space
 
 end
+end Stacks

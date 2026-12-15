@@ -40,9 +40,10 @@ which needs a factorization of every truncation `Spec (R ⧸ 𝔪 ^ k)` through 
 * [Stacks Project, Tag 0AQH](https://stacks.math.columbia.edu/tag/0AQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.IsLocalRing
 
 namespace AlgebraicGeometry.FormalSpace
 
@@ -190,7 +191,7 @@ public theorem existsUnique_section_of_compatible_truncations
   let : IsLinearTopology R R := (maximalIdeal R).isLinearTopology
   have : IsAdicComplete (maximalIdeal R) R := hR.isComplete
   have hRS : B.Contains (Spec (.of R)) := by
-    change (Spec (.of R)).size < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (Spec (.of R))) < B.cutoff
     rw [← Scheme.size_congr eT]
     exact T.left.property
   let p : Spec (.of R) ⟶ S := eT.inv ≫ B.inclusion.map T.hom
@@ -285,15 +286,15 @@ public theorem existsUnique_section_of_compatible_truncations
     exact (map_map_of_comp X rfl (x (n + 1))).symm.trans (congrArg (X.map (s n).op) (hx n))
   let z : ∀ n, (formalSpectrumDiagram D).obj (OrderDual.toDual (Jw n)) ⟶
       upliftedSheaf X hX := fun n =>
-    (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm (ULift.up (x' n))
+    (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm (ULift.up (x' n))
   have hz : ∀ n, (formalSpectrumDiagram D).map (tr n) ≫ z (n + 1) = z n := by
     intro n
     have h : (upliftedSheaf X hX).obj.map ((BigAffineFppf.inclusion B S hS).map
         (D.transition (J := Jw (n + 1)) (L := Jw n) (hJmono n))).op (ULift.up (x' (n + 1))) =
           ULift.up (x' n) :=
       congrArg ULift.up (hx' n)
-    refine Eq.trans ?_ (congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm h)
-    exact (Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS)
+    refine Eq.trans ?_ (congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)).symm h)
+    exact (CategoryTheory.Sheaf.sectionEquiv_symm_map (BigFppfOver.topology B S hS)
       ((BigAffineFppf.inclusion B S hS).map
         (D.transition (J := Jw (n + 1)) (L := Jw n) (hJmono n))) (F := upliftedSheaf X hX)
       (ULift.up (x' (n + 1)))).symm
@@ -314,16 +315,16 @@ public theorem existsUnique_section_of_compatible_truncations
         (Ideal.pow_le_self (Nat.succ_ne_zero n))⟩, Ideal.pow_le_pow_right (Nat.le_succ n)⟩
   obtain ⟨f, hf⟩ := (bijective_map_into_algebraicSpace hR D hD₁ hD₂ hRS p (fun _ => rfl)
     X hX).2 q
-  let y₀ : X.obj (op T₀) := (Sheaf.sectionEquiv (BigFppfOver.topology B S hS) f).down
+  let y₀ : X.obj (op T₀) := (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS) f).down
   have hres : ∀ n, X.map ((BigAffineFppf.inclusion B S hS).map
       (stageToSpec D hRS p (Jw n) rfl)).op y₀ = x' n := by
     intro n
-    have h₂ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    have h₂ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (stageToSpec D hRS p (Jw n) rfl)) ≫ f = z n := by
       rw [← formalSpectrumToSpec_spec D hRS p (fun _ => rfl) (Jw n)]
       exact (Category.assoc _ _ _).trans ((congrArg _ hf).trans (hq n))
-    have h₃ := congrArg (Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) h₂
-    rw [Sheaf.sectionEquiv_map_comp] at h₃
+    have h₃ := congrArg (CategoryTheory.Sheaf.sectionEquiv (BigFppfOver.topology B S hS)) h₂
+    rw [CategoryTheory.Sheaf.sectionEquiv_map_comp] at h₃
     exact congrArg ULift.down (h₃.trans (Equiv.apply_symm_apply _ _))
   have hinj : ∀ n, Function.Injective (X.map (s n).op) := by
     intro n a b hab
@@ -360,3 +361,4 @@ end Truncations
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

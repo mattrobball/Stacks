@@ -37,16 +37,18 @@ thickening.
 * [Stacks Project, Tag 09ZX](https://stacks.math.columbia.edu/tag/09ZX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Thickenings
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Matching a cartesian square with an inverse-image subfunctor -/
 
@@ -61,7 +63,7 @@ private theorem exists_iso_preimage_of_isPullback
   have h1 : IsPullback π.hom q.hom v.hom f.hom := AlgebraicSpaces.isPullback_hom B S hS hpb
   have hiso : IsPullback (inv e) G.ι f.hom (𝟙 Y.obj) :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.comp_id, ← hei, IsIso.inv_hom_id_assoc]⟩
-  have hpaste := (Subfunctor.isPullback_preimage v.hom G).paste_horiz hiso
+  have hpaste := (CategoryTheory.Subfunctor.isPullback_preimage v.hom G).paste_horiz hiso
   rw [Category.comp_id] at hpaste
   exact ⟨(h1.isoIsPullback _ _ hpaste.flip).hom, inferInstance,
     IsPullback.isoIsPullback_hom_fst _ _ h1 hpaste.flip⟩
@@ -239,3 +241,4 @@ noncomputable def fullyFaithfulSpacesBaseChangeOfMonoOfIsThickening [Mono f.hom]
 end AlgebraicGeometry.Space
 
 end
+end Stacks

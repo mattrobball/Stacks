@@ -48,10 +48,11 @@ strict henselization `C^sh_p` of the local ring `C_p`, regarded as a `C`-algebra
 strict henselization, prime ideal, ind-étale, filtered colimit, étale neighbourhood
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
-open scoped TensorProduct
+open CategoryTheory _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u v w
 
@@ -79,7 +80,7 @@ variable {C : Type u} (Cp : Type v) {Ch : Type w}
   [CommRing Cp] [IsLocalRing Cp] [Algebra C Cp] [IsLocalization.AtPrime Cp p]
   (L : Type*) [Field L] [Algebra (ResidueField Cp) L]
   [CommRing Ch] [IsLocalRing Ch] [Algebra Cp Ch] [Algebra C Ch]
-  [IsScalarTower C Cp Ch] [IsHenselization Cp L Ch]
+  [IsScalarTower C Cp Ch] [IsLocalRing.IsHenselization Cp L Ch]
 
 include Cp p L in
 /-- A henselization of the local ring at a prime is a filtered colimit of étale algebras over the
@@ -99,7 +100,7 @@ include Cp p L in
 theorem under_maximalIdeal_of_isHenselization_atPrime :
     (maximalIdeal Ch).under C = p := by
   have : IsLocalHom (algebraMap Cp Ch) :=
-    IsHenselization.isLocalHom (R := Cp) (L := L) (Rh := Ch)
+    IsLocalRing.IsHenselization.isLocalHom (R := Cp) (L := L) (Rh := Ch)
   have hcomp : (maximalIdeal Ch).comap (algebraMap C Ch) =
       ((maximalIdeal Ch).comap (algebraMap Cp Ch)).comap (algebraMap C Cp) := by
     rw [Ideal.comap_comap, ← IsScalarTower.algebraMap_eq]
@@ -115,9 +116,9 @@ variable (C : Type u) [CommRing C] (p : Ideal C) [p.IsPrime]
 /-- The chosen henselization tower of the local ring `C_p`, taken with respect to the absolute
 separable closure of the residue field `κ(p)`. -/
 noncomputable def henselizationTowerAtPrime :
-    HenselizationTower (Localization.AtPrime p)
+    IsLocalRing.HenselizationTower (Localization.AtPrime p)
       (SeparableClosure (ResidueField (Localization.AtPrime p))) :=
-  henselizationTower _ _
+  IsLocalRing.henselizationTower _ _
 
 /-- The strict henselization of `C` at the prime `p`: the strict henselization of the local ring
 `C_p` with respect to the absolute separable closure of `κ(p)`, carrying the `C`-algebra structure
@@ -152,10 +153,10 @@ noncomputable instance instAlgebraLocalizationStrictHenselizationAtPrime :
 /-- `C^sh_p` is a strict henselization of `C_p`: it is henselian, it is a filtered colimit of
 étale `C_p`-algebras, and its residue field is the chosen separable closure of `κ(p)`. -/
 instance instIsHenselizationStrictHenselizationAtPrime :
-    IsHenselization (Localization.AtPrime p)
+    IsLocalRing.IsHenselization (Localization.AtPrime p)
       (SeparableClosure (ResidueField (Localization.AtPrime p)))
       (strictHenselizationAtPrime C p) :=
-  inferInstanceAs (IsHenselization (Localization.AtPrime p)
+  inferInstanceAs (IsLocalRing.IsHenselization (Localization.AtPrime p)
     (SeparableClosure (ResidueField (Localization.AtPrime p)))
     (henselizationTowerAtPrime C p).strictHenselization)
 
@@ -198,3 +199,4 @@ end Chosen
 end StacksDraft
 
 end
+end Stacks

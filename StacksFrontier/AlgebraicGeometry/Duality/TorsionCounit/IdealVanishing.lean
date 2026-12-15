@@ -49,9 +49,10 @@ that file's module docstring records why the Noetherian hypothesis is there.
 * [Stacks Project, Tag 0A6P](https://stacks.math.columbia.edu/tag/0A6P)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -97,3 +98,4 @@ theorem idealLocalCohomology_torsion_higher
 end Dualizing.TorsionCounit
 
 end
+end Stacks

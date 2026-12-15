@@ -24,6 +24,6 @@ not to the notion.
 
 @[expose] public section
 
-add_to_stacks 0843 AlgebraicGeometry.IsRegularSection
+add_to_stacks 0843 Stacks.AlgebraicGeometry.IsRegularSection
 
 end

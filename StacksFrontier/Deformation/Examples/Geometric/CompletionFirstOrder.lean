@@ -89,6 +89,7 @@ statement that `Hom_B(C, N^)` is the `J`-adic completion of `Hom_B(C, N)`.
 * [Stacks Project, Tag 0GPV](https://stacks.math.columbia.edu/tag/0GPV)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe uk uB uN uC uw uw' uw'' v
@@ -1072,3 +1073,4 @@ public theorem exists_squareZeroAlgebraExtensionClassesCompletionEquiv
 end Deformation.Examples
 
 end
+end Stacks

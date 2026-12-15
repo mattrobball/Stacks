@@ -31,6 +31,7 @@ glueing pair.
 * [Stacks Project, Tag 0BNY](https://stacks.math.columbia.edu/tag/0BNY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace BeauvilleLaszlo
@@ -40,7 +41,7 @@ section
 noncomputable section
 
 open scoped Manifold _root_.ContDiff
-open Opposite Topology CategoryTheory Filter TopologicalSpace
+open Opposite Topology _root_.CategoryTheory Filter TopologicalSpace
 
 
 
@@ -781,3 +782,4 @@ end
 end BeauvilleLaszlo
 
 end
+end Stacks

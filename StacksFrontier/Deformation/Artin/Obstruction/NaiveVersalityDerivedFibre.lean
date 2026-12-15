@@ -60,7 +60,8 @@ are applied at a residue field by instantiation.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u
 
@@ -91,7 +92,7 @@ public theorem surjective_derivedTensorFibre_neg_one_iff_injective_extOne
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               (ModuleCat.of A k))).map ξ)) ↔
       Function.Injective
-        (fun α : DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
+        (fun α : CategoryTheory.DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               ((ModuleCat.restrictScalars (algebraMap A k)).obj
                 (ModuleCat.of k (ULift.{u} k)))) 1 =>
@@ -120,7 +121,7 @@ public theorem injective_derivedTensorFibre_zero_iff_surjective_extZero
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               (ModuleCat.of A k))).map ξ)) ↔
       Function.Surjective
-        (fun α : DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
+        (fun α : CategoryTheory.DerivedCategory.Ext (derivedNaiveCotangentComplex Λ A)
             ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
               ((ModuleCat.restrictScalars (algebraMap A k)).obj
                 (ModuleCat.of k (ULift.{u} k)))) 0 =>
@@ -156,3 +157,4 @@ public theorem injective_derivedTensorFibre_zero_iff_surjective_comp
     (DerivedCategory.surjective_extZero_comp_iff_surjective_comp ξ _)
 
 end Deformation.Artin
+end Stacks

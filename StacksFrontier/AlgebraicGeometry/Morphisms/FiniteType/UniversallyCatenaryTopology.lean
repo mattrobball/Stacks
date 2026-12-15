@@ -28,28 +28,31 @@ gives the unbundled predicate, both for `S` and for any scheme locally of finite
 * [Stacks Project, Tag 02J8](https://stacks.math.columbia.edu/tag/02J8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- The underlying topological space of a scheme locally of finite type over a universally
 catenary scheme is topologically catenary. -/
 @[ega "IV 10.6.1" "(i)"]
 theorem IsUniversallyCatenary.isTopologicallyCatenary_of_locallyOfFiniteType
-    {S X : Scheme.{u}} [IsLocallyNoetherian S] (hS : IsUniversallyCatenary S) (f : X ⟶ S)
-    [LocallyOfFiniteType f] : IsTopologicallyCatenary X :=
+    {S X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S] (hS : IsUniversallyCatenary S) (f : X ⟶ S)
+    [AlgebraicGeometry.LocallyOfFiniteType f] : TopologicalSpace.IsTopologicallyCatenary X :=
   (hS.isCatenarySpace f).isTopologicallyCatenary
 
 /-- The underlying topological space of a universally catenary scheme is topologically
 catenary. -/
-theorem IsUniversallyCatenary.isTopologicallyCatenary {S : Scheme.{u}} [IsLocallyNoetherian S]
-    (hS : IsUniversallyCatenary S) : IsTopologicallyCatenary S :=
+theorem IsUniversallyCatenary.isTopologicallyCatenary {S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian S]
+    (hS : IsUniversallyCatenary S) : TopologicalSpace.IsTopologicallyCatenary S :=
   hS.isTopologicallyCatenary_of_locallyOfFiniteType (𝟙 S)
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

@@ -120,7 +120,7 @@ private theorem nsmul_id_comp_eq_comp_nsmul_id {C : Type*} [Category C] [Preaddi
 `1`. -/
 instance smoothOfRelativeDimension_affineLine (Y : Scheme.{u}) [IsAffine Y] :
     SmoothOfRelativeDimension 1 (𝔸(ULift.{u} (Fin 1); Y) ↘ Y) :=
-  smoothOfRelativeDimension_affineSpace_over Y 1
+  AlgebraicGeometry.smoothOfRelativeDimension_affineSpace_over Y 1
 
 /-- **Tag 0GKZ over a Noetherian base**, granted Tags 095T, 0GKV and 095U: for `Y` Noetherian
 affine and `ℱ` a constructible sheaf of `Λ`-modules on `𝔸¹_Y` killed by an integer `n > 0`
@@ -145,8 +145,8 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_affineLine_of_is
         ∀ F : Sheaf S.smallEtaleTopology AddCommGrpCat.{u + 1},
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, u + 1} p).rightDerived q).obj F))
-    (Y : Scheme.{u}) [IsAffine Y] [IsNoetherian Y]
-    (j : CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
+    (Y : Scheme.{u}) [IsAffine Y] [AlgebraicGeometry.IsNoetherian Y]
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
     (F : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y)) (hF : IsConstructibleEtaleModule Λ F)
     {n : ℕ} (hn0 : 0 < n) (hn : n • 𝟙 F = 0) (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤))) :
     IsConstructibleEtaleComplex Λ
@@ -163,7 +163,7 @@ on it. -/
 theorem exists_isConstructibleEtaleModule_etaleModuleInverseImage_affineLine_iso_of_isUnit
     (Y : Scheme.{u}) [IsAffine Y] (F : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y))
     (hF : IsConstructibleEtaleModule Λ F) {n : ℕ} (hnY : IsUnit ((n : ℕ) : Γ(Y, ⊤))) :
-    ∃ (Y₀ : Scheme.{u}) (_ : IsAffine Y₀) (_ : IsNoetherian Y₀) (g : Y ⟶ Y₀)
+    ∃ (Y₀ : Scheme.{u}) (_ : IsAffine Y₀) (_ : AlgebraicGeometry.IsNoetherian Y₀) (g : Y ⟶ Y₀)
       (F₀ : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y₀)), IsConstructibleEtaleModule Λ F₀ ∧
         Nonempty ((etaleModuleInverseImage.{u, u + 1} Λ
           (AffineSpace.map (ULift.{u} (Fin 1)) g)).obj F₀ ≅ F) ∧
@@ -172,7 +172,7 @@ theorem exists_isConstructibleEtaleModule_etaleModuleInverseImage_affineLine_iso
     exists_isConstructibleEtaleModule_etaleModuleInverseImage_affineLine_iso Λ Y F hF
   let D : Y₀.Opens := Y₀.basicOpen ((n : ℕ) : Γ(Y₀, ⊤))
   have : IsAffine D := (isAffineOpen_top Y₀).basicOpen _
-  have : IsNoetherian D := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian D := ⟨⟩
   have hgD : Set.range g.base ⊆ Set.range D.ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨y, rfl⟩
@@ -221,7 +221,7 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_affineLine_of_is
           Stacks.Torsion.torsionSheafProperty S.smallEtaleTopology F → ∀ q : ℕ, 2 * N < q →
             IsZero (((etaleAbelianDirectImage.{u, u + 1} p).rightDerived q).obj F)) :
     ∀ (Y : Scheme.{u}) [IsAffine Y]
-      (j : CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
+      (j : AlgebraicGeometry.CompactificationOf (Over.mk (𝔸(ULift.{u} (Fin 1); Y) ↘ Y)))
       (F : EtaleModules.{u, u + 1} Λ 𝔸(ULift.{u} (Fin 1); Y)),
       IsConstructibleEtaleModule Λ F → ∀ {n : ℕ}, 0 < n → n • 𝟙 F = 0 →
       IsUnit ((n : ℕ) : Γ(Y, ⊤)) →
@@ -246,10 +246,10 @@ theorem isConstructibleEtaleComplex_derivedLowerShriekUnbounded_affineLine_of_is
       cokernel.mapIso (n • 𝟙 _) (n • 𝟙 F) e e 
         (nsmul_id_comp_eq_comp_nsmul_id _ _) ≪≫
       cokernelIsoOfEq hn ≪≫ cokernelZeroIsoTarget
-  have : IsNoetherian 𝔸(ULift.{u} (Fin 1); Y₀) :=
-    isNoetherian_of_locallyOfFiniteType (𝔸(ULift.{u} (Fin 1); Y₀) ↘ Y₀)
+  have : AlgebraicGeometry.IsNoetherian 𝔸(ULift.{u} (Fin 1); Y₀) :=
+    AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType (𝔸(ULift.{u} (Fin 1); Y₀) ↘ Y₀)
   have : 𝔸(ULift.{u} (Fin 1); Y₀).IsQuasiAffine := inferInstance
-  obtain ⟨j₀, -⟩ := exists_quasiCompact_compactificationOf_of_isQuasiAffine
+  obtain ⟨j₀, -⟩ := AlgebraicGeometry.exists_quasiCompact_compactificationOf_of_isQuasiAffine
     (𝔸(ULift.{u} (Fin 1); Y₀) ↘ Y₀)
   have h₀ :=
     isConstructibleEtaleComplex_derivedLowerShriekUnbounded_affineLine_of_isNoetherian_of_isUnit Λ

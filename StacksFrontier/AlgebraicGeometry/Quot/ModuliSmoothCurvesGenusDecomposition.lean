@@ -85,13 +85,15 @@ stated with "smooth of relative dimension one", which is what membership in `�
 * [Stacks Project, Tag 0BY9](https://stacks.math.columbia.edu/tag/0BY9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -111,7 +113,7 @@ theorem openClosedDecomposition_fibreGenusLocus {P : ObjectProperty (CurveFamily
     (hPh : ∀ F : CurveFamily B hZ, P F → HasUniversallyBijectiveGlobalFunctions B hZ F)
     (G : CurveFamily B hZ) (hG : P G) :
     (∀ g : ℕ, IsClopen (fibreGenusLocus B hZ G g)) ∧
-      Pairwise (fun g g' : ℕ => Disjoint (fibreGenusLocus B hZ G g) (fibreGenusLocus B hZ G g')) ∧
+      _root_.Pairwise (fun g g' : ℕ => Disjoint (fibreGenusLocus B hZ G g) (fibreGenusLocus B hZ G g')) ∧
       (⋃ g : ℕ, fibreGenusLocus B hZ G g) = Set.univ ∧
       ∀ (g : ℕ) (F : CurveFamily B hZ) (a : F ⟶ G),
         (P F ∧ HasFieldPointFibreGenus B hZ F g ↔
@@ -173,7 +175,7 @@ scheme-valued points of 𝓜"]
 theorem moduliSmoothCurves_openClosedDecomposition (G : CurveFamily B hZ)
     (hG : IsSmoothH0Family B hZ G) :
     (∀ g : ℕ, IsClopen (CurveFamily.fibreGenusLocus B hZ G g)) ∧
-      Pairwise (fun g g' : ℕ => Disjoint (CurveFamily.fibreGenusLocus B hZ G g)
+      _root_.Pairwise (fun g g' : ℕ => Disjoint (CurveFamily.fibreGenusLocus B hZ G g)
         (CurveFamily.fibreGenusLocus B hZ G g')) ∧
       (⋃ g : ℕ, CurveFamily.fibreGenusLocus B hZ G g) = Set.univ ∧
       ∀ g : ℕ, ∃ W : Subfunctor (schemeSpace G.base).obj,
@@ -260,39 +262,39 @@ theorem factors_moduliSmoothCurvesOfGenus_iff (g : ℕ) (U : BigFppfOver B integ
 relative dimension one exactly when `X` is smooth over `k`, equidimensional, of dimension one
 (Stacks 0DZZ, part (2)). -/
 theorem isSmoothDimOneFamily_curveFamilyOfScheme_iff {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (hne : Nonempty X.left) :
     IsSmoothDimOneFamily B hZ (curveFamilyOfScheme X B hZ hk hdim) ↔
-      Smooth X.hom ∧ TopologicalSpace.Equidimensional X.left ∧
+      AlgebraicGeometry.Smooth X.hom ∧ TopologicalSpace.Equidimensional X.left ∧
         topologicalKrullDim X.left = 1 :=
   isSmoothDimOneFamily_curveFamilyOfSchemeMorphism_iff B hZ
     (integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk X.hom)
-    (inferInstance : Flat X.hom) ‹_› (inferInstance : LocallyOfFinitePresentation X.hom)
+    (inferInstance : AlgebraicGeometry.Flat X.hom) ‹_› (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation X.hom)
     (Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ _
-      (inferInstanceAs (QuasiCompact X.hom)))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom)))
     ((Space.isSeparated_yoneda_map_iff B integerBase hZ _).2
-      (inferInstanceAs (IsSeparated X.hom)))
+      (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom)))
     ((Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ _).2
-      (inferInstanceAs (QuasiSeparated X.hom))) hdim k rfl hne
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))) hdim k rfl hne
 
 /-- **The family of a proper scheme over a field lies in `𝓜_g`** exactly when the scheme is
 smooth, of dimension one, with `k = H⁰(X, 𝒪_X)`, and of genus `g` (Stacks 0DZZ, part (2), and
 Stacks 0BY5). -/
 theorem isSmoothH0FamilyOfFibreGenus_curveFamilyOfScheme_iff (g : ℕ) {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) :
     IsSmoothH0FamilyOfFibreGenus B hZ g (curveFamilyOfScheme X B hZ hk hdim) ↔
-      Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g := by
+      AlgebraicGeometry.Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g := by
   have hsm := fun hne : Nonempty X.left =>
     isSmoothDimOneFamily_curveFamilyOfScheme_iff (hZ := hZ) hk X hdim hne
-  have hne_of_H0 : IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) → Nonempty X.left := by
+  have hne_of_H0 : IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) → Nonempty X.left := by
     intro hH0
     by_contra hempty
     rw [not_nonempty_iff] at hempty
     have : Subsingleton Γ(X.left, ⊤) := inferInstance
     have hinj := (ConcreteCategory.bijective_of_isIso
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)).1
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop)).1
     exact zero_ne_one (hinj (Subsingleton.elim _ _) : (0 : k) = 1)
   have hH := hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff (hZ := hZ) hk X hdim
   have hG := hasFieldPointFibreGenus_curveFamilyOfScheme_iff (hZ := hZ) hk X hdim g
@@ -321,7 +323,7 @@ closure of `k` and `g ≥ 0`. The following are equivalent:
 @[stacks 0E83 "part (2): over a field, (a) the classifying morphism factors through 𝓜_g, \
 (b)-(e) the conditions on X"]
 theorem factors_moduliSmoothCurvesOfGenus_over_field_iff (g : ℕ) {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (K : Type u) [Field K] [Algebra k K]
     [IsAlgClosure k K] :
     (∀ (U : BigFppfOver B integerBase hZ)
@@ -331,18 +333,18 @@ theorem factors_moduliSmoothCurvesOfGenus_over_field_iff (g : ℕ) {k : Type u} 
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsSmoothH0FamilyOfFibreGenus B hZ g),
           z ⋙ ObjectProperty.ι (IsSmoothH0FamilyOfFibreGenus B hZ g) = y) ↔
-        Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧
-          IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g)) ∧
+        AlgebraicGeometry.Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧
+          IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g)) ∧
     List.TFAE [
-      Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧
-        IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g,
-      Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧ GeometricallyConnected X.hom ∧
+      AlgebraicGeometry.Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧
+        IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.hom.appTop) ∧ genus X.hom = g,
+      AlgebraicGeometry.Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧ AlgebraicGeometry.GeometricallyConnected X.hom ∧
         genus X.hom = g,
-      Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧ GeometricallyIntegral X.hom ∧
+      AlgebraicGeometry.Smooth X.hom ∧ topologicalKrullDim X.left = 1 ∧ AlgebraicGeometry.GeometricallyIntegral X.hom ∧
         genus X.hom = g,
-      Smooth (pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-        IsCurve K (pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
-        genus (pullback.snd X.hom (Spec.map (CommRingCat.ofHom (algebraMap k K)))) = g] := by
+      AlgebraicGeometry.Smooth (pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+        IsCurve K (pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) ∧
+        genus (pullback.snd X.hom (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))) = g] := by
   refine ⟨fun U y hy e => ?_, smoothProperCurveOfGenus_tfae k X.hom K g⟩
   exact (exists_lift_iff_isSmoothH0FamilyOfFibreGenus g U y _ e).trans
     (isSmoothH0FamilyOfFibreGenus_curveFamilyOfScheme_iff (hZ := hZ) g hk X hdim)
@@ -357,60 +359,61 @@ classifying morphism does not factor through `𝓜_0`, because the family is not
 dimension one. So condition (1)(b) of Stacks 0E83, with "smooth" read without a relative
 dimension, does not imply (1)(a) for `g = 0`. -/
 theorem not_factors_moduliSmoothCurvesOfGenus_zero_of_identity {k : Type u} [Field k]
-    (hk : B.Contains (Spec (.of k))) :
-    haveI : IsProper (Over.mk (𝟙 (Spec (.of k)))).hom := inferInstanceAs (IsProper (𝟙 _))
-    ∃ hdim : topologicalKrullDim (Over.mk (𝟙 (Spec (.of k)))).left ≤ 1,
-      IsSmoothFamily B hZ (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) ∧
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) :
+    haveI : AlgebraicGeometry.IsProper (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).hom := inferInstanceAs (AlgebraicGeometry.IsProper (𝟙 _))
+    ∃ hdim : topologicalKrullDim (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).left ≤ 1,
+      IsSmoothFamily B hZ (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) ∧
       HasUniversallyBijectiveGlobalFunctions B hZ
-        (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) ∧
+        (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) ∧
       CurveFamily.HasGenus B hZ
-        (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) 0 ∧
+        (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) 0 ∧
       ∀ (U : BigFppfOver B integerBase hZ)
         (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
         y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
         (y.obj (Over.mk (𝟙 U.left)) ≅
-          curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) →
+          curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) →
         ¬ ∃ z : BigFppfOver B U.left.obj U.left.property ⥤
             ObjectProperty.FullSubcategory (IsSmoothH0FamilyOfFibreGenus B hZ 0),
             z ⋙ ObjectProperty.ι (IsSmoothH0FamilyOfFibreGenus B hZ 0) = y := by
-  have : IsProper (Over.mk (𝟙 (Spec (.of k)))).hom := inferInstanceAs (IsProper (𝟙 _))
-  have hdim0 : topologicalKrullDim (Over.mk (𝟙 (Spec (.of k)))).left = 0 :=
+  have : AlgebraicGeometry.IsProper (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).hom := inferInstanceAs (AlgebraicGeometry.IsProper (𝟙 _))
+  have hdim0 : topologicalKrullDim (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).left = 0 :=
     (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (R := k)).trans
       (ringKrullDim_eq_zero_of_field k)
-  have hdim : topologicalKrullDim (Over.mk (𝟙 (Spec (.of k)))).left ≤ 1 :=
+  have hdim : topologicalKrullDim (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).left ≤ 1 :=
     hdim0.le.trans zero_le_one
   have hH : HasUniversallyBijectiveGlobalFunctions B hZ
-      (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) :=
+      (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) :=
     (hasUniversallyBijectiveGlobalFunctions_curveFamilyOfScheme_iff hk _ hdim).2 (by
-      change IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ Scheme.Hom.appTop (𝟙 (Spec (.of k))))
-      rw [Scheme.Hom.id_appTop, Category.comp_id]
+      change IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ AlgebraicGeometry.Scheme.Hom.appTop (𝟙 (AlgebraicGeometry.Spec (.of k))))
+      rw [AlgebraicGeometry.Scheme.Hom.id_appTop, Category.comp_id]
       infer_instance)
-  have hgen : genus (Over.mk (𝟙 (Spec (.of k)))).hom = 0 := by
+  have hgen : genus (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).hom = 0 := by
     rw [genus_eq_finrank_structureSheafCohomology]
-    have : IsAffine (Over.mk (𝟙 (Spec (.of k)))).left := inferInstanceAs (IsAffine (Spec (.of k)))
+    have : AlgebraicGeometry.IsAffine (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).left := inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of k)))
     have := ModuleCat.isZero_iff_subsingleton.1
-      (isZero_structureSheafCohomology_of_isAffine k (Over.mk (𝟙 (Spec (.of k)))).hom 1 one_pos)
+      (isZero_structureSheafCohomology_of_isAffine k (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))).hom 1 one_pos)
     exact Module.finrank_zero_of_subsingleton
   have hnot : ¬ IsSmoothDimOneFamily B hZ
-      (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) := by
+      (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) := by
     intro h
     obtain ⟨-, -, h1⟩ :=
       (isSmoothDimOneFamily_curveFamilyOfScheme_iff hk _ hdim
-        (inferInstanceAs (Nonempty (Spec (.of k))))).1 h
+        (inferInstanceAs (Nonempty (AlgebraicGeometry.Spec (.of k))))).1 h
     exact zero_ne_one (hdim0.symm.trans h1)
   have hG : CurveFamily.HasGenus B hZ
-      (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) 0 :=
+      (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) 0 :=
     (CurveFamily.hasFieldPointFibreGenus_iff_hasGenus_of_hasUniversallyBijectiveGlobalFunctions
       hH 0).1
       ((hasFieldPointFibreGenus_curveFamilyOfScheme_iff hk _ hdim 0).2 hgen)
   have hS : IsSmoothFamily B hZ
-      (curveFamilyOfScheme (Over.mk (𝟙 (Spec (.of k)))) B hZ hk hdim) :=
+      (curveFamilyOfScheme (Over.mk (𝟙 (AlgebraicGeometry.Spec (.of k)))) B hZ hk hdim) :=
     (Space.isSmooth_yoneda_map_iff B integerBase hZ
-      (integerSiteMap B hZ hk hk (𝟙 (Spec (.of k))))).2
-      (inferInstanceAs (Smooth (𝟙 (Spec (.of k)))))
+      (integerSiteMap B hZ hk hk (𝟙 (AlgebraicGeometry.Spec (.of k))))).2
+      (inferInstanceAs (AlgebraicGeometry.Smooth (𝟙 (AlgebraicGeometry.Spec (.of k)))))
   exact ⟨hdim, hS, hH, hG, fun U y hy e hz =>
     hnot ((factors_moduliSmoothCurvesOfGenus_iff B hZ 0 U y hy _ e).1 hz).1⟩
 
 end AlgebraicGeometry
 
 end
+end Stacks

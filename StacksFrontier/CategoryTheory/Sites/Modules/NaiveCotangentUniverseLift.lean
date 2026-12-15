@@ -89,22 +89,22 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 sheafification is natural** in the presheaf of modules.  Both composites are adjunct to the
 universe lift of the sheafification unit followed by the universe lift of the map, by the
 naturality of the unit. -/
-theorem sheafifyULiftHom_naturality {M N : PresheafOfModules.{z} R₀} (g : M ⟶ N) :
-    (sheafification.{max z t} α).map (uliftFunctor.{_, _, _, _, t}.map g) ≫
-        sheafifyULiftHom.{_, _, _, _, t} α N =
-      sheafifyULiftHom.{_, _, _, _, t} α M ≫
-        SheafOfModules.uliftFunctor.{_, _, _, _, t}.map ((sheafification.{z} α).map g) := by
-  have h₁ : (sheafification.{max z t} α).map (uliftFunctor.{_, _, _, _, t}.map g) ≫
-      sheafifyULiftHom.{_, _, _, _, t} α N =
+theorem _root_.Stacks.PresheafOfModules.sheafifyULiftHom_naturality {M N : PresheafOfModules.{z} R₀} (g : M ⟶ N) :
+    (sheafification.{max z t} α).map (Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t}.map g) ≫
+        Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α N =
+      Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M ≫
+        Stacks.SheafOfModules.uliftFunctor.{_, _, _, _, t}.map ((sheafification.{z} α).map g) := by
+  have h₁ : (sheafification.{max z t} α).map (Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t}.map g) ≫
+      Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α N =
         ((sheafificationAdjunction.{max z t} α).homEquiv _ _).symm
-          (uliftFunctor.{_, _, _, _, t}.map g ≫ uliftSheafifyUnit.{_, _, _, _, t} α N) :=
+          (Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t}.map g ≫ Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α N) :=
     ((sheafificationAdjunction.{max z t} α).homEquiv_naturality_left_symm _ _).symm
-  have h₂ : sheafifyULiftHom.{_, _, _, _, t} α M ≫
-      SheafOfModules.uliftFunctor.{_, _, _, _, t}.map ((sheafification.{z} α).map g) =
+  have h₂ : Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M ≫
+      Stacks.SheafOfModules.uliftFunctor.{_, _, _, _, t}.map ((sheafification.{z} α).map g) =
         ((sheafificationAdjunction.{max z t} α).homEquiv _ _).symm
-          (uliftSheafifyUnit.{_, _, _, _, t} α M ≫
+          (Stacks.PresheafOfModules.uliftSheafifyUnit.{_, _, _, _, t} α M ≫
             (SheafOfModules.forget R ⋙ restrictScalars α).map
-              (SheafOfModules.uliftFunctor.{_, _, _, _, t}.map ((sheafification.{z} α).map g))) :=
+              (Stacks.SheafOfModules.uliftFunctor.{_, _, _, _, t}.map ((sheafification.{z} α).map g))) :=
     ((sheafificationAdjunction.{max z t} α).homEquiv_naturality_right_symm _ _).symm
   rw [h₁, h₂]
   congr 1
@@ -115,12 +115,12 @@ theorem sheafifyULiftHom_naturality {M N : PresheafOfModules.{z} R₀} (g : M �
 /-- **Sheafification of presheaves of modules commutes with the universe lift of the module
 sections, naturally**: `PresheafOfModules.sheafifyULiftHom`, an isomorphism by
 `PresheafOfModules.isIso_sheafifyULiftHom`, assembled into an isomorphism of functors. -/
-def sheafificationULiftNatIso :
-    uliftFunctor.{_, _, _, _, t} ⋙ sheafification.{max z t} α ≅
-      sheafification.{z} α ⋙ SheafOfModules.uliftFunctor.{_, _, _, _, t} :=
-  NatIso.ofComponents (fun M ↦ @asIso _ _ _ _ (sheafifyULiftHom.{_, _, _, _, t} α M)
-      (isIso_sheafifyULiftHom.{_, _, _, _, t} α M))
-    (fun g ↦ sheafifyULiftHom_naturality α g)
+def _root_.Stacks.PresheafOfModules.sheafificationULiftNatIso :
+    Stacks.PresheafOfModules.uliftFunctor.{_, _, _, _, t} ⋙ sheafification.{max z t} α ≅
+      sheafification.{z} α ⋙ Stacks.SheafOfModules.uliftFunctor.{_, _, _, _, t} :=
+  NatIso.ofComponents (fun M ↦ @asIso _ _ _ _ (Stacks.PresheafOfModules.sheafifyULiftHom.{_, _, _, _, t} α M)
+      (Stacks.PresheafOfModules.isIso_sheafifyULiftHom.{_, _, _, _, t} α M))
+    (fun g ↦ Stacks.PresheafOfModules.sheafifyULiftHom_naturality α g)
 
 end PresheafOfModules
 
@@ -171,7 +171,7 @@ two-term complex is the two-term complex of the lifted map
 (`HomologicalComplex.doubleMapFunctorIso`). -/
 def naiveCotangentComplexULiftIso :
     naiveCotangentComplex.{v, u, w, max z t} J A B a ≅
-      ((_root_.SheafOfModules.uliftFunctor.{v, u, w, max w u v z, t}).mapHomologicalComplex
+      ((uliftFunctor.{v, u, w, max w u v z, t}).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj (naiveCotangentComplex.{v, u, w, z} J A B a) :=
   have : Presheaf.IsLocallySurjective J
       (Stacks.Sites.FreeAlgebra.canonicalPresentation J A B a).hom :=
@@ -191,7 +191,7 @@ def naiveCotangentComplexULiftIso :
       (by decide) _ (ShortComplex.π₁.mapIso e)
       (ShortComplex.π₂.mapIso e) e.hom.comm₁₂.symm ≪≫
     HomologicalComplex.doubleMapFunctorIso
-      (_root_.SheafOfModules.uliftFunctor.{v, u, w, max w u v z, t})
+      (uliftFunctor.{v, u, w, max w u v z, t})
       (canonicalConormalSequence.{v, u, w, z} J A B a).f
       (show (ComplexShape.up ℤ).Rel (-1) 0 from by decide) (by decide)
 

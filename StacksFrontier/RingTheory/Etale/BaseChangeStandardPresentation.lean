@@ -24,6 +24,7 @@ under base change.
 * [Stacks Project, Tag 00U9](https://stacks.math.columbia.edu/tag/00U9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open TensorProduct
@@ -31,6 +32,7 @@ open TensorProduct
 universe v u
 
 namespace Algebra
+open scoped _root_.Algebra
 
 /-- **Étaleness of a standard presentation is stable under pushing the coefficients along the
 structure map of an algebra.**  If the quotient `R[x] ⧸ (v)` of a polynomial ring by a family of
@@ -58,3 +60,4 @@ theorem etale_mvPolynomialQuotientMap_of_etale_ringHom {R : Type u} [CommRing R]
 end Algebra
 
 end
+end Stacks

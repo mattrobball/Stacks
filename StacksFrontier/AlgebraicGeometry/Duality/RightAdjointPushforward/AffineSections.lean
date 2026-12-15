@@ -54,6 +54,7 @@ a restriction to `Spec Γ(X, U)` with sections on the affine open itself is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory TopologicalSpace Opposite
 open Stacks.AlgebraicGeometry.QuasicoherentBaseChange
 
@@ -86,19 +87,20 @@ public noncomputable def isoAddEquiv {C : Type*} [Category C] [Preadditive C]
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 0BUZ "the adjunction" RingedSpaceModuleAdjunction.restrictScalarsHomAdjunction
 
 /-- The module of global sections of the restriction of `F` to `Spec Γ(X, V)`, as an object of
 `ModuleCat Γ(X, V)`, is the module of sections of `F` over the affine open `V`. -/
-public noncomputable def moduleSpecSectionsIso {X : Scheme.{u}} (F : X.Modules)
-    (V : X.affineOpens) [IsOpenImmersion V.property.fromSpec] :
+public noncomputable def moduleSpecSectionsIso {X : AlgebraicGeometry.Scheme.{u}} (F : X.Modules)
+    (V : X.affineOpens) [AlgebraicGeometry.IsOpenImmersion V.property.fromSpec] :
     (AlgebraicGeometry.moduleSpecΓFunctor
       (R := CommRingCat.of Γ(X, V.val))).obj
-        ((Scheme.Modules.restrictFunctor V.property.fromSpec).obj F) ≅
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor V.property.fromSpec).obj F) ≅
       ModuleCat.of Γ(X, V.val) Γ(F, V.val) := by
-  have hTop : V.property.fromSpec ''ᵁ (⊤ : (Spec Γ(X, V.val)).Opens) = V.val :=
-    (Scheme.Hom.image_top_eq_opensRange _).trans V.property.opensRange_fromSpec
+  have hTop : V.property.fromSpec ''ᵁ (⊤ : (AlgebraicGeometry.Spec Γ(X, V.val)).Opens) = V.val :=
+    (AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange _).trans V.property.opensRange_fromSpec
   let e : Γ(F.restrict V.property.fromSpec, ⊤) ≃ₗ[Γ(X, V.val)] Γ(F, V.val) :=
     (restrictSectionsEquiv F V.property ⊤).trans
       (sectionsCongrSelf F hTop (fromSpec_image_le V.property ⊤))
@@ -107,14 +109,14 @@ public noncomputable def moduleSpecSectionsIso {X : Scheme.{u}} (F : X.Modules)
 /-- The explicit coextension-of-scalars sections over `U` are the morphisms, over `U`, from the
 pushforward of the structure sheaf of `Y` to `F`. -/
 public noncomputable def coextSecToHom
-    {X Y : Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) (U : X.Opens) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) (F : X.Modules) (U : X.Opens) :
     Stacks.PresheafOfModules.CoextendScalars.coextSec f.toRingCatSheafHom.hom F.val (op U) ≃+
-      ((Scheme.Modules.restrictFunctor U.ι).obj
-        ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)) ⟶
-       (Scheme.Modules.restrictFunctor U.ι).obj F) := by
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj
+        ((AlgebraicGeometry.Scheme.Modules.pushforward f).obj (SheafOfModules.unit Y.ringCatSheaf)) ⟶
+       (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F) := by
   let G := SheafOfModules.overFunctor X.ringCatSheaf U
-  let E := Scheme.Modules.overEquiv U
-  let M : X.Modules := (Scheme.Modules.pushforward f).obj
+  let E := AlgebraicGeometry.Scheme.Modules.overEquiv U
+  let M : X.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
     (SheafOfModules.unit Y.ringCatSheaf)
   let S := G.obj M
   let T := G.obj F
@@ -123,42 +125,42 @@ public noncomputable def coextSecToHom
   let h₁ : AddEquiv (Stacks.PresheafOfModules.CoextendScalars.coextSec f.toRingCatSheafHom.hom F.val
     (op U)) (S ⟶ T) := by
     change AddEquiv (S.val ⟶ T.val) (S ⟶ T)
-    exact (ffAddEquiv hForget S T).symm
+    exact (CategoryTheory.ffAddEquiv hForget S T).symm
   let h₂ : AddEquiv (S ⟶ T) (E.functor.obj S ⟶ E.functor.obj T) :=
-    ffAddEquiv E.fullyFaithfulFunctor S T
-  let eS := (Scheme.Modules.overFunctorEquiv U).app M
-  change E.functor.obj S ≅ (Scheme.Modules.restrictFunctor U.ι).obj M at eS
-  let eT := (Scheme.Modules.overFunctorEquiv U).app F
-  change E.functor.obj T ≅ (Scheme.Modules.restrictFunctor U.ι).obj F at eT
-  exact h₁.trans (h₂.trans (isoAddEquiv eS eT))
+    CategoryTheory.ffAddEquiv E.fullyFaithfulFunctor S T
+  let eS := (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app M
+  change E.functor.obj S ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj M at eS
+  let eT := (AlgebraicGeometry.Scheme.Modules.overFunctorEquiv U).app F
+  change E.functor.obj T ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F at eT
+  exact h₁.trans (h₂.trans (CategoryTheory.isoAddEquiv eS eT))
 
 /-- **Stacks Project, Tag 0BUZ (sections on an affine open).** If `f : Y ⟶ X` is
 affine and `U ⊆ X` is affine, sections over `U` of the internal-Hom right adjoint
 are the `Γ(X,U)`-linear maps from `Γ(Y,f⁻¹U)` to the sections of `F` over `U`. -/
 @[stacks 0BUZ "sections on an affine open"]
 public noncomputable def sections_rightAdjoint_restrictionToStructureSheaf
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsAffineHom f] (F : X.Modules)
-    (U : X.Opens) (hU : IsAffineOpen U) :
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f] (F : X.Modules)
+    (U : X.Opens) (hU : AlgebraicGeometry.IsAffineOpen U) :
     letI : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
     (((RingedSpaceModuleAdjunction.homSheaf f.toRingCatSheafHom).obj F).val.obj
         (op U) : Type u) ≃+
       (ModuleCat.of Γ(X, U) Γ(Y, f ⁻¹ᵁ U) ⟶ ModuleCat.of Γ(X, U) Γ(F, U)) := by
   letI : Algebra Γ(X, U) Γ(Y, f ⁻¹ᵁ U) := (f.app U).hom.toAlgebra
   let R : CommRingCat := CommRingCat.of Γ(X, U)
-  let S : X.Modules := (Scheme.Modules.pushforward f).obj
+  let S : X.Modules := (AlgebraicGeometry.Scheme.Modules.pushforward f).obj
     (SheafOfModules.unit Y.ringCatSheaf)
-  let M : (U : Scheme).Modules := (Scheme.Modules.restrictFunctor U.ι).obj S
-  let N : (U : Scheme).Modules := (Scheme.Modules.restrictFunctor U.ι).obj F
+  let M : (U : AlgebraicGeometry.Scheme).Modules := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj S
+  let N : (U : AlgebraicGeometry.Scheme).Modules := (AlgebraicGeometry.Scheme.Modules.restrictFunctor U.ι).obj F
   let e := hU.isoSpec
-  let E : (U : Scheme).Modules ≌ (Spec R).Modules :=
-    CategoryTheory.Equivalence.mk (Scheme.Modules.restrictFunctor e.inv)
-      (Scheme.Modules.restrictFunctor e.hom)
-      (((Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫
-        Scheme.Modules.restrictFunctorCongr e.hom_inv_id ≪≫
-        Scheme.Modules.restrictFunctorId).symm)
-      ((Scheme.Modules.restrictFunctorComp e.inv e.hom).symm ≪≫
-        Scheme.Modules.restrictFunctorCongr e.inv_hom_id ≪≫
-        Scheme.Modules.restrictFunctorId)
+  let E : (U : AlgebraicGeometry.Scheme).Modules ≌ (AlgebraicGeometry.Spec R).Modules :=
+    CategoryTheory.Equivalence.mk (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.inv)
+      (AlgebraicGeometry.Scheme.Modules.restrictFunctor e.hom)
+      (((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.hom e.inv).symm ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.hom_inv_id ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorId).symm)
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.inv e.hom).symm ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr e.inv_hom_id ≪≫
+        AlgebraicGeometry.Scheme.Modules.restrictFunctorId)
   letI : E.functor.IsEquivalence := E.isEquivalence_functor
   letI : E.functor.Additive :=
     { map_add := by
@@ -174,23 +176,23 @@ public noncomputable def sections_rightAdjoint_restrictionToStructureSheaf
   letI : M.IsQuasicoherent := inferInstance
   letI : M'.IsQuasicoherent := by
     dsimp [M', E]
-    exact Scheme.Modules.isQuasicoherent_restrictFunctor e.inv M
+    exact AlgebraicGeometry.Scheme.Modules.isQuasicoherent_restrictFunctor e.inv M
   let hM : IsIso M'.fromTildeΓ :=
-    Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M'
-  let eM : tilde ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M') ≅ M' :=
+    AlgebraicGeometry.Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent M'
+  let eM : AlgebraicGeometry.tilde ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M') ≅ M' :=
     @asIso _ _ _ _ M'.fromTildeΓ hM
   let h₁ := coextSecToHom f F U
-  let h₂ := ffAddEquiv E.fullyFaithfulFunctor M N
-  let h₃ := isoAddEquiv eM.symm (Iso.refl N')
-  let c := Scheme.Modules.restrictFunctorComp e.inv U.ι
+  let h₂ := CategoryTheory.ffAddEquiv E.fullyFaithfulFunctor M N
+  let h₃ := CategoryTheory.isoAddEquiv eM.symm (Iso.refl N')
+  let c := AlgebraicGeometry.Scheme.Modules.restrictFunctorComp e.inv U.ι
   let hc : e.inv ≫ U.ι = hU.fromSpec := hU.isoSpec_inv_ι
-  let d := Scheme.Modules.restrictFunctorCongr hc
-  let isoM : M' ≅ (Scheme.Modules.restrictFunctor hU.fromSpec).obj S :=
+  let d := AlgebraicGeometry.Scheme.Modules.restrictFunctorCongr hc
+  let isoM : M' ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.fromSpec).obj S :=
     (c.app S).symm ≪≫ d.app S
-  let isoN : N' ≅ (Scheme.Modules.restrictFunctor hU.fromSpec).obj F :=
+  let isoN : N' ≅ (AlgebraicGeometry.Scheme.Modules.restrictFunctor hU.fromSpec).obj F :=
     (c.app F).symm ≪≫ d.app F
   let V : X.affineOpens := ⟨U, hU⟩
-  letI : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
+  letI : AlgebraicGeometry.IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
   let isoMΓ : (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M' ≅
       ModuleCat.of Γ(X, U) Γ(Y, f ⁻¹ᵁ U) :=
     (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).mapIso isoM ≪≫
@@ -200,11 +202,12 @@ public noncomputable def sections_rightAdjoint_restrictionToStructureSheaf
     (AlgebraicGeometry.moduleSpecΓFunctor (R := R)).mapIso isoN ≪≫
       moduleSpecSectionsIso F V
   let h₄ : AddEquiv
-      (tilde ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M') ⟶ N')
+      (AlgebraicGeometry.tilde ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M') ⟶ N')
       (ModuleCat.of Γ(X, U) Γ(Y, f ⁻¹ᵁ U) ⟶ ModuleCat.of Γ(X, U) Γ(F, U)) :=
-    ((tilde.adjunction (R := R)).homAddEquiv
+    ((AlgebraicGeometry.tilde.adjunction (R := R)).homAddEquiv
       ((AlgebraicGeometry.moduleSpecΓFunctor (R := R)).obj M') N').trans
-        (isoAddEquiv isoMΓ isoNΓ)
+        (CategoryTheory.isoAddEquiv isoMΓ isoNΓ)
   exact h₁.trans (h₂.trans (h₃.trans h₄))
 
 end AlgebraicGeometry
+end Stacks

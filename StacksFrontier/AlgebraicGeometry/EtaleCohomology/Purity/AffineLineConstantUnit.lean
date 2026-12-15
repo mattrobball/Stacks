@@ -107,7 +107,7 @@ end Topology
 
 /-- Every point of a scheme étale over an integral normal scheme has a preirreducible open
 neighbourhood. -/
-theorem exists_isPreirreducible_open_of_etale {X W : Scheme.{u}} [IsIntegral X] [IsNormal X]
+theorem exists_isPreirreducible_open_of_etale {X W : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     (g : W ⟶ X) [Etale g] (w : W) :
     ∃ Z : Set W, IsOpen Z ∧ w ∈ Z ∧ IsPreirreducible Z := by
   obtain ⟨Z, i, hi, hZ, hw⟩ := exists_isIntegral_open_of_etale g w
@@ -119,14 +119,14 @@ theorem exists_isPreirreducible_open_of_etale {X W : Scheme.{u}} [IsIntegral X] 
 /-- **The constant sheaf on an integral normal scheme is the direct image of the constant sheaf
 on a nonempty open** (the abelian form of [Stacks, Tag 09Z5]): pulling back locally constant
 functions, `A_X ⟶ j_* A_U`, is an isomorphism. -/
-theorem isIso_constantSheafDirectImageMap_opensι {X : Scheme.{u}} [IsIntegral X] [IsNormal X]
+theorem isIso_constantSheafDirectImageMap_opensι {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsNormal X]
     (U : X.Opens) (hU : (U : Set X).Nonempty) (A : Type (u + 1)) [AddCommGroup A] :
     IsIso (constantSheafDirectImageMap.{u, 0} U.ι A) := by
   rw [← isIso_iff_of_reflects_iso _ (sheafToPresheaf _ _), NatTrans.isIso_iff_isIso_app]
   rintro ⟨V⟩
   rw [ConcreteCategory.isIso_iff_bijective]
-  let e := smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, 0} X A V
-  let e' := smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, 0} U.toScheme A
+  let e := AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, 0} X A V
+  let e' := AlgebraicGeometry.smallEtaleConstantSheafSectionsIsoLocallyConstantMapsAb.{u, 0} U.toScheme A
     ((smallEtaleBaseChange U.ι).obj V)
   have hV : Etale V.hom := V.prop
   have hVo : IsOpenMap V.hom.base := by
@@ -164,9 +164,9 @@ theorem isIso_smallEtaleAdjunctionAb_unit_app_pushforward {U X : Scheme.{u}} (j 
     ((smallEtaleAdjunctionAb j).counit.app B))
 
 /-- `𝐀¹_k` is a normal scheme. -/
-theorem isNormal_affineLine (k : Type u) [Field k] : IsNormal (affineLine k) :=
-  have := smooth_affineSpace_over (ULift.{u} (Fin 1)) (Spec (.of k))
-  isNormal_of_smooth_over_field (affineLine k ↘ Spec (.of k))
+theorem isNormal_affineLine (k : Type u) [Field k] : AlgebraicGeometry.IsNormal (affineLine k) :=
+  have := AlgebraicGeometry.smooth_affineSpace_over (ULift.{u} (Fin 1)) (Spec (.of k))
+  AlgebraicGeometry.isNormal_of_smooth_over_field (affineLine k ↘ Spec (.of k))
 
 /-- **The unit `A ⟶ j_* j⁻¹ A` along `j : 𝐆_m ⟶ 𝐀¹_k` is an isomorphism at every constant
 abelian sheaf** (input A1b of relative purity), over every field `k`: the constant sheaf on
@@ -175,7 +175,7 @@ abelian sheaf** (input A1b of relative purity), over every field `k`: the consta
 invertible on the essential image of the fully faithful `j_*`. -/
 theorem affineLineConstantUnitIso (k : Type u) [Field k] : AffineLineConstantUnitIso k := by
   intro M _ _ _ _
-  have : IsIntegral (affineLine k) :=
+  have : AlgebraicGeometry.IsIntegral (affineLine k) :=
     IsIntegral.of_isIso (AffineSpace.SpecIso (ULift.{u} (Fin 1)) (CommRingCat.of k)).inv
   have := isNormal_affineLine k
   obtain ⟨⟨x, hx⟩⟩ := nonempty_punctured k

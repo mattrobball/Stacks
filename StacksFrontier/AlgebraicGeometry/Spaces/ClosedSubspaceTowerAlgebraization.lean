@@ -29,18 +29,20 @@ of a closed subspace `Z ⊆ X` proper over `S` (Stacks 08BG).
 * [Stacks Project, Tag 08B9](https://stacks.math.columbia.edu/tag/08B9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
 variable (A : Type u) [CommRing A] (I : Ideal A) (B : BigFppfSite.{u})
-  (hS : B.Contains (Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
+  (hS : B.Contains (AlgebraicGeometry.Spec (.of A))) (hSn : ∀ n, B.Contains (adicThickening A I n))
 
 /-- **Stacks 08BG.** Let `A` be a Noetherian ring complete with respect to an ideal `I`, write
 `S = Spec A` and `S_n = Spec(A / I^{n+1})`, and let `X ⟶ S` be a separated morphism of finite
@@ -54,48 +56,48 @@ maps.
 The index `n` stands for the source's `n + 1`: `Z 0 = Z_1`, `X 0 = X_1`, `S 0 = S_1`. -/
 @[stacks 08BG]
 theorem exists_isClosedImmersion_adicFibre_iso [IsNoetherianRing A] [IsAdicComplete I A]
-    {X : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of A)) hS X)
-    (fX : X ⟶ yoneda.obj (baseObject A B hS)) (hft : IsFiniteType B (Spec (.of A)) hS fX)
-    (hsep : IsSeparated B (Spec (.of A)) hS fX)
-    (Z : ℕ → (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
-    (hZ : ∀ n, IsAlgebraicSpace B (Spec (.of A)) hS (Z n))
+    {X : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS X)
+    (fX : X ⟶ yoneda.obj (baseObject A B hS)) (hft : IsFiniteType B (AlgebraicGeometry.Spec (.of A)) hS fX)
+    (hsep : IsSeparated B (AlgebraicGeometry.Spec (.of A)) hS fX)
+    (Z : ℕ → (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
+    (hZ : ∀ n, IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS (Z n))
     (j : ∀ n, Z n ⟶ adicFibre A I B hS hSn fX n) (t : ∀ n, Z n ⟶ Z (n + 1))
     (hcart : ∀ n, IsPullback (t n) (j n) (j (n + 1)) (adicFibreSucc A I B hS hSn fX n))
-    (hj : IsClosedImmersion B (Spec (.of A)) hS (j 0))
-    (hprop : IsProper B (Spec (.of A)) hS
+    (hj : IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (j 0))
+    (hprop : IsProper B (AlgebraicGeometry.Spec (.of A)) hS
       (j 0 ≫ pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn 0)))) :
-    ∃ (W : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
-      (_ : IsAlgebraicSpace B (Spec (.of A)) hS W) (i : W ⟶ X),
-      IsClosedImmersion B (Spec (.of A)) hS i ∧ IsProper B (Spec (.of A)) hS (i ≫ fX) ∧
+    ∃ (W : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u)
+      (_ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of A)) hS W) (i : W ⟶ X),
+      IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS i ∧ IsProper B (AlgebraicGeometry.Spec (.of A)) hS (i ≫ fX) ∧
       ∃ e : ∀ n, Z n ≅ adicFibre A I B hS hSn (i ≫ fX) n,
         (∀ n, (e n).hom ≫ adicFibreMap A I B hS hSn i rfl n = j n) ∧
         (∀ n, t n ≫ (e (n + 1)).hom = (e n).hom ≫ adicFibreSucc A I B hS hSn (i ≫ fX) n) := by
-  let Xs : AlgebraicSpaces B (Spec (.of A)) hS := ⟨X, hX⟩
+  let Xs : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hS := ⟨X, hX⟩
   let f : Xs ⟶ schemeSpace (baseObject A B hS) := ObjectProperty.homMk fX
-  have hjn : ∀ n, IsClosedImmersion B (Spec (.of A)) hS (j n) :=
+  have hjn : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (j n) :=
     isClosedImmersion_of_isPullback_adicFibreSucc_tower A I B hS hSn hX fX Z hZ j t hcart hj
   let p : ∀ n, adicFibre A I B hS hSn fX n ⟶ X := fun n =>
     pullback.fst fX (yoneda.map (adicThickeningMap A I B hS hSn n))
-  have hth : ∀ n, IsClosedImmersion B (Spec (.of A)) hS
+  have hth : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS
       (yoneda.map (adicThickeningMap A I B hS hSn n)) := fun n =>
-    (presheaf_yoneda_map_iff B (Spec (.of A)) hS inferInstance _).2
+    (presheaf_yoneda_map_iff B (AlgebraicGeometry.Spec (.of A)) hS inferInstance _).2
       (isClosedImmersion_toScheme_map_adicThickeningMap A I B hS hSn n)
-  have hp : ∀ n, IsClosedImmersion B (Spec (.of A)) hS (p n) := fun n => by
-    have := isClosedImmersion_isStableUnderBaseChange B (Spec (.of A)) hS
+  have hp : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (p n) := fun n => by
+    have := isClosedImmersion_isStableUnderBaseChange B (AlgebraicGeometry.Spec (.of A)) hS
     exact MorphismProperty.of_isPullback (IsPullback.of_hasPullback fX _).flip (hth n)
-  have hpm : ∀ n, Mono (p n) := fun n => mono_of_isClosedImmersion B (Spec (.of A)) hS _ (hp n)
-  have hjm : ∀ n, Mono (j n) := fun n => mono_of_isClosedImmersion B (Spec (.of A)) hS _ (hjn n)
+  have hpm : ∀ n, Mono (p n) := fun n => mono_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS _ (hp n)
+  have hjm : ∀ n, Mono (j n) := fun n => mono_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS _ (hjn n)
   have hps : ∀ n, adicFibreSucc A I B hS hSn fX n ≫ p (n + 1) = p n := fun n =>
     adicFibreSucc_fst A I B hS hSn fX n
-  have hkk : ∀ n, IsClosedImmersion B (Spec (.of A)) hS (j n ≫ p n) := fun n =>
-    isClosedImmersion_comp B (Spec (.of A)) hS _ _ (hjn n) (hp n)
-  let C : ℕ → ClosedSubspaces B (Spec (.of A)) hS X := fun n =>
+  have hkk : ∀ n, IsClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS (j n ≫ p n) := fun n =>
+    isClosedImmersion_comp B (AlgebraicGeometry.Spec (.of A)) hS _ _ (hjn n) (hp n)
+  let C : ℕ → ClosedSubspaces B (AlgebraicGeometry.Spec (.of A)) hS X := fun n =>
     ⟨Subfunctor.range (j n ≫ p n),
-      isClosedSubspace_range_of_isClosedImmersion B (Spec (.of A)) hS _ (hZ n) (hkk n)⟩
+      isClosedSubspace_range_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS _ (hZ n) (hkk n)⟩
   have hD : ∀ n, (adicFibreSubspace A I B hS hSn Xs fX n).val = Subfunctor.range (p n) := fun n =>
     (range_adicFibre_fst A I B hS hSn fX n).symm
-  have hinj : ∀ {F G : (BigFppfOver B (Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (g : F ⟶ G) [Mono g] T,
+  have hinj : ∀ {F G : (BigFppfOver B (AlgebraicGeometry.Spec (.of A)) hS)ᵒᵖ ⥤ Type u} (g : F ⟶ G) [Mono g] T,
       Function.Injective (g.app T) := fun g _ T =>
     (mono_iff_injective (g.app T)).1 ((NatTrans.mono_iff_mono_app g).1 inferInstance T)
   have hCD : ∀ n, (C n).val = (C (n + 1)).val ⊓ Subfunctor.range (p n) := by
@@ -117,30 +119,30 @@ theorem exists_isClosedImmersion_adicFibre_iso [IsNoetherianRing A] [IsAdicCompl
       change (p n).app T ((j n).app T z) = x
       rw [show (j n).app T z = y from hz2]
       exact hy
-  have hC0 : IsProper B (Spec (.of A)) hS ((C 0).val.ι ≫ f.hom) := by
-    have : Mono (j 0 ≫ p 0) := mono_of_isClosedImmersion B (Spec (.of A)) hS _ (hkk 0)
-    have heq : (C 0).val.ι ≫ f.hom = (rangeIsoOfMono B (Spec (.of A)) hS (j 0 ≫ p 0)).inv ≫
+  have hC0 : IsProper B (AlgebraicGeometry.Spec (.of A)) hS ((C 0).val.ι ≫ f.hom) := by
+    have : Mono (j 0 ≫ p 0) := mono_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS _ (hkk 0)
+    have heq : (C 0).val.ι ≫ f.hom = (rangeIsoOfMono B (AlgebraicGeometry.Spec (.of A)) hS (j 0 ≫ p 0)).inv ≫
         ((j 0 ≫ pullback.snd fX (yoneda.map (adicThickeningMap A I B hS hSn 0))) ≫
           yoneda.map (adicThickeningMap A I B hS hSn 0)) := by
-      rw [← rangeIsoOfMono_inv_comp B (Spec (.of A)) hS (j 0 ≫ p 0)]
+      rw [← rangeIsoOfMono_inv_comp B (AlgebraicGeometry.Spec (.of A)) hS (j 0 ≫ p 0)]
       simp only [Category.assoc]
-      exact congrArg (fun m => (rangeIsoOfMono B (Spec (.of A)) hS (j 0 ≫ p 0)).inv ≫ j 0 ≫ m)
+      exact congrArg (fun m => (rangeIsoOfMono B (AlgebraicGeometry.Spec (.of A)) hS (j 0 ≫ p 0)).inv ≫ j 0 ≫ m)
         pullback.condition
     rw [heq]
-    refine isProper_comp' B (Spec (.of A)) hS _ _ (hZ 0) (schemeSpace (baseObject A B hS)).property
-      (isProper_of_isIso B (Spec (.of A)) hS _) ?_
-    exact isProper_comp' B (Spec (.of A)) hS _ _
-      (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _) (schemeSpace
+    refine isProper_comp' B (AlgebraicGeometry.Spec (.of A)) hS _ _ (hZ 0) (schemeSpace (baseObject A B hS)).property
+      (isProper_of_isIso B (AlgebraicGeometry.Spec (.of A)) hS _) ?_
+    exact isProper_comp' B (AlgebraicGeometry.Spec (.of A)) hS _ _
+      (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _) (schemeSpace
           (baseObject A B hS)).property hprop
-      (isProper_of_isClosedImmersion B (Spec (.of A)) hS
-        (isAlgebraicSpace_yoneda B (Spec (.of A)) hS _) (schemeSpace (baseObject A B hS)).property _
+      (isProper_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS
+        (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hS _) (schemeSpace (baseObject A B hS)).property _
         (hth 0))
   obtain ⟨W, hWC, hWp⟩ := exists_closedSubspace_inf_adicFibreSubspace_eq A I B hS hSn Xs f hft
     hsep C (fun n => (hCD n).trans (congrArg ((C (n + 1)).val ⊓ ·) (hD n).symm)) hC0
   have hCW : ∀ n, (C n).val = W.val ⊓ Subfunctor.range (p n) := fun n =>
     (hWC n).symm.trans (congrArg (W.val ⊓ ·) (hD n))
   let i : W.val.toFunctor ⟶ X := W.val.ι
-  have : Mono i := mono_of_isClosedImmersion B (Spec (.of A)) hS _ W.property.2
+  have : Mono i := mono_of_isClosedImmersion B (AlgebraicGeometry.Spec (.of A)) hS _ W.property.2
   have hle : ∀ n, Subfunctor.range (j n ≫ p n) ≤ W.val := fun n =>
     (hCW n).le.trans inf_le_left
   let ℓ : ∀ n, Z n ⟶ W.val.toFunctor := fun n => Subfunctor.lift (j n ≫ p n) (hle n)
@@ -184,7 +186,7 @@ theorem exists_isClosedImmersion_adicFibre_iso [IsNoetherianRing A] [IsAdicCompl
     obtain ⟨z, hz⟩ := hmem
     exact ⟨z, hinj (p n) T hz⟩
   let v : ∀ n, adicFibre A I B hS hSn (i ≫ fX) n ⟶ Z n := fun n =>
-    Subfunctor.lift (w n) (hrange n) ≫ (rangeIsoOfMono B (Spec (.of A)) hS (j n)).inv
+    Subfunctor.lift (w n) (hrange n) ≫ (rangeIsoOfMono B (AlgebraicGeometry.Spec (.of A)) hS (j n)).inv
   have hvj : ∀ n, v n ≫ j n = w n := fun n => by
     dsimp only [v]
     rw [Category.assoc, rangeIsoOfMono_inv_comp, Subfunctor.lift_ι]
@@ -207,3 +209,4 @@ theorem exists_isClosedImmersion_adicFibre_iso [IsNoetherianRing A] [IsAdicCompl
 end AlgebraicGeometry.Space
 
 end
+end Stacks

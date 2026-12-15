@@ -76,9 +76,10 @@ Stacks 04SV. Both are kept as separate declarations, since each carries its own 
 * [Stacks Project, Tag 04SV](https://stacks.math.columbia.edu/tag/04SV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CategoryTheory.PresheafOfCategories
 
 namespace CategoryTheory.TwoFibreProductOver
@@ -96,8 +97,8 @@ nose, read through
 `StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence`. -/
 theorem nonempty_equivalenceOver_reindex (α : F ≅ F')
     (hα : ∀ x : 𝒳, p𝒮.IsHomLift (𝟙 (p𝒳.obj x)) (α.hom.app x))
-    (h : (fst p𝒳 p𝒴 p𝒮 F G).IsFiberedInGroupoids)
-    (h' : (fst p𝒳 p𝒴 p𝒮 F' G).IsFiberedInGroupoids) :
+    (h : (Functor.IsFiberedInGroupoids (fst p𝒳 p𝒴 p𝒮 F G)))
+    (h' : (Functor.IsFiberedInGroupoids (fst p𝒳 p𝒴 p𝒮 F' G))) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver (fst p𝒳 p𝒴 p𝒮 F G)
       (fst p𝒳 p𝒴 p𝒮 F' G)) :=
   StacksRepresentableCFG.nonempty_equivalenceOver_of_isEquivalence h h'
@@ -106,10 +107,11 @@ theorem nonempty_equivalenceOver_reindex (α : F ≅ F')
 end CategoryTheory.TwoFibreProductOver
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace Stack
 
@@ -129,10 +131,10 @@ the presentation exactly, and reindexing the first leg along the unit isomorphis
 into `y`. -/
 theorem prop_transportedPresentation
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange]
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p)
     (U : BigFppfOver B S hS) (atl : yoneda.obj U ⟶ F)
     (hatl : P (ObjectProperty.homMk atl :
       (⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩ : AlgebraicSpaces B S hS) ⟶ ⟨F, hF⟩))
@@ -142,12 +144,12 @@ theorem prop_transportedPresentation
     (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (hG : IsAlgebraicSpace B V.left.obj V.left.property G)
     (he : Nonempty (StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U).val.p
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) (schemeFibredCategory B S hS U).val.p
         𝒳.val.p y
         (BasedFunctor.comp (presentationBasedFunctor B S hS U atl)
           (⟨e.inv.functor, e.inv.w⟩ :
             (fibredCategory B S hS F).val ⥤ᵇ 𝒳.val)).toFunctor)
-      (presheafOfCategories (G ⋙ typeToCat)).p)) :
+      (CategoryTheory.presheafOfCategories (G ⋙ typeToCat)).p)) :
     P (algebraicSpaceMap B S hS V
       ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)) := by
   have hinve : Functor.IsEquivalence e.inv.functor := e.isEquivalence_inv_functor
@@ -179,11 +181,11 @@ theorem prop_transportedPresentation
   refine prop_presentationBasedFunctor B S hS P U hF atl hatl V (y ⋙ e.hom.functor) hy' G hG
     (he.map fun eq => ?_)
   refine StacksRepresentableCFG.EquivalenceOver.trans
-    (TwoFibreProductOver.nonempty_equivalenceOver_mapBase (y ⋙ e.hom.functor)
+    (CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_mapBase (y ⋙ e.hom.functor)
       (presentationBasedFunctor B S hS U atl).toFunctor e.inv.functor e.inv.w
       hfpbf hfmid).some
     (StacksRepresentableCFG.EquivalenceOver.trans
-      (TwoFibreProductOver.nonempty_equivalenceOver_reindex
+      (CategoryTheory.TwoFibreProductOver.nonempty_equivalenceOver_reindex
         (Functor.isoWhiskerLeft y e.unitIso).symm hα hfmid hfcl).some eq)
 
 /-- **Stacks 026O for a category representable by an algebraic space.** A category fibred in
@@ -195,7 +197,7 @@ consequences of Stacks 02ZZ, and a surjective smooth scheme atlas of the represe
 algebraic space presents it, by
 `AlgebraicGeometry.Stack.prop_transportedPresentation`. -/
 theorem isAlgebraicStack_of_isRepresentableByAlgebraicSpace
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsAlgebraicStack.{u, w} B S hS 𝒳.val := by
   obtain ⟨F, hF, ⟨e⟩⟩ := id h𝒳
@@ -221,7 +223,7 @@ surjective étale scheme atlas of Stacks 025Y for the representing algebraic spa
 étale-ly, again by `AlgebraicGeometry.Stack.prop_transportedPresentation`. -/
 @[stacks 03YS "part (1)"]
 theorem isDeligneMumfordStack_of_isRepresentableByAlgebraicSpace
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒳 : IsRepresentableByAlgebraicSpace B S hS 𝒳) :
     IsDeligneMumfordStack.{u, w} B S hS 𝒳.val := by
   obtain ⟨F, hF, ⟨e⟩⟩ := id h𝒳
@@ -246,3 +248,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

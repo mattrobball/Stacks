@@ -41,13 +41,15 @@ as an `(n - 1)`-cycle on `X`, where `ord_Z(f)` is the order of vanishing along t
 * [Stacks Project, Tag 0EQ1](https://stacks.math.columbia.edu/tag/0EQ1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -123,3 +125,4 @@ theorem rationalFunctionPrincipalDivisorCycle_toIntegralClosedSubspace {n : ℤ}
 end AlgebraicGeometry.Space
 
 end
+end Stacks

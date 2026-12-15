@@ -87,7 +87,7 @@ stops `simp` outright.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
-open RingedSpaceModuleAdjunction ExtensionByZeroModules
+open _root_.Stacks.RingedSpaceModuleAdjunction _root_.Stacks.ExtensionByZeroModules
 open Stacks.Cohomology.ExtensionByZeroBaseChange
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
@@ -105,12 +105,12 @@ On the image of `DerivedCategory.Qh` the isomorphism
 `CategoryTheory.Functor.mapDerivedCategoryIdIso` is
 `CategoryTheory.Functor.mapHomotopyCategoryIdIso` read through
 `CategoryTheory.Functor.mapDerivedCategoryFactorsh`. -/
-theorem Functor.mapDerivedCategoryIdIso_hom_app_Qh
+theorem _root_.Stacks.CategoryTheory.Functor.mapDerivedCategoryIdIso_hom_app_Qh
     (M : HomotopyCategory C (ComplexShape.up ℤ)) :
     (Functor.mapDerivedCategoryIdIso C).hom.app (DerivedCategory.Qh.obj M) =
       (𝟭 C).mapDerivedCategoryFactorsh.hom.app M ≫
         DerivedCategory.Qh.map
-          ((Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M) := by
+          ((Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M) := by
   obtain ⟨K, rfl⟩ := HomotopyCategory.quotient_obj_surjective M
   have h := ((Functor.mapDerivedCategoryIdIso C).hom.naturality
     ((DerivedCategory.quotientCompQhIso C).hom.app K))
@@ -118,7 +118,7 @@ theorem Functor.mapDerivedCategoryIdIso_hom_app_Qh
   dsimp at h ⊢
   rw [← h, Functor.mapDerivedCategoryIdIso_hom_app, Functor.mapDerivedCategoryFactorsh_hom_app]
   have hq : ((𝟭 C).mapHomotopyCategoryFactors (ComplexShape.up ℤ)).inv.app K ≫
-      (Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app
+      (Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app
         ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K) =
       (HomotopyCategory.quotient C (ComplexShape.up ℤ)).map
         ((Functor.mapHomologicalComplexIdIso C (ComplexShape.up ℤ)).hom.app K) :=
@@ -138,7 +138,7 @@ image of `DerivedCategory.Qh`.**  Conjugating by
 `CategoryTheory.Functor.mapDerivedCategoryFactorsh` turns
 `CategoryTheory.NatTrans.mapDerivedCategory` at `DerivedCategory.Qh.obj M` into
 `CategoryTheory.NatTrans.mapHomotopyCategory` at `M`. -/
-theorem NatTrans.mapDerivedCategory_factorsh_hom (η : F ⟶ G)
+theorem _root_.Stacks.CategoryTheory.NatTrans.mapDerivedCategory_factorsh_hom (η : F ⟶ G)
     (M : HomotopyCategory C (ComplexShape.up ℤ)) :
     F.mapDerivedCategoryFactorsh.hom.app M ≫
         DerivedCategory.Qh.map
@@ -164,7 +164,7 @@ theorem NatTrans.mapDerivedCategory_factorsh_hom (η : F ⟶ G)
   have hG := hfac G
   have hq := DerivedCategory.quotientCompQhIso_inv_naturality
     ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app M.as)
-  have hη := NatTrans.mapDerivedCategory_app_Qh_comp η M
+  have hη := Stacks.CategoryTheory.NatTrans.mapDerivedCategory_app_Qh_comp η M
   have key₁ : F.mapDerivedCategoryFactorsh.hom.app M ≫
         DerivedCategory.Qh.map
           ((NatTrans.mapHomotopyCategory η (ComplexShape.up ℤ)).app M) =
@@ -220,35 +220,35 @@ variable (G : C ⥤ D) (F : D ⥤ C) [G.Additive] [PreservesFiniteLimits G]
 `CategoryTheory.NatTrans.mapDerivedCategory_factorsh_hom`: the two coherence isomorphisms
 `Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso` and
 `CategoryTheory.Functor.mapHomotopyCategoryIdIso` are what make the two sides composable. -/
-theorem NatTrans.mapDerivedCategoryCompToId_app_Qh (η : G ⋙ F ⟶ 𝟭 C)
+theorem _root_.Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Qh (η : G ⋙ F ⟶ 𝟭 C)
     (M : HomotopyCategory C (ComplexShape.up ℤ)) :
     (G ⋙ F).mapDerivedCategoryFactorsh.hom.app M ≫
         DerivedCategory.Qh.map
           ((NatTrans.mapHomotopyCategory η (ComplexShape.up ℤ)).app M ≫
-            (Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M) =
+            (Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M) =
       (Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso G F).hom.app
           (DerivedCategory.Qh.obj M) ≫
-        (NatTrans.mapDerivedCategoryCompToId G F η).app (DerivedCategory.Qh.obj M) := by
-  have hA := NatTrans.mapDerivedCategory_factorsh_hom η M
-  have hB := Functor.mapDerivedCategoryIdIso_hom_app_Qh (C := C) M
-  have hC := NatTrans.mapDerivedCategoryCompToId_app G F η (DerivedCategory.Qh.obj M)
+        (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId G F η).app (DerivedCategory.Qh.obj M) := by
+  have hA := Stacks.CategoryTheory.NatTrans.mapDerivedCategory_factorsh_hom η M
+  have hB := Stacks.CategoryTheory.Functor.mapDerivedCategoryIdIso_hom_app_Qh (C := C) M
+  have hC := Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app G F η (DerivedCategory.Qh.obj M)
   have key₁ : (G ⋙ F).mapDerivedCategoryFactorsh.hom.app M ≫
         DerivedCategory.Qh.map
           ((NatTrans.mapHomotopyCategory η (ComplexShape.up ℤ)).app M ≫
-            (Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M) =
+            (Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M) =
       (NatTrans.mapDerivedCategory η).app (DerivedCategory.Qh.obj M) ≫
         (Functor.mapDerivedCategoryIdIso C).hom.app (DerivedCategory.Qh.obj M) :=
     (congrArg (fun t => (G ⋙ F).mapDerivedCategoryFactorsh.hom.app M ≫ t)
       (DerivedCategory.Qh.map_comp _ _)).trans
       ((Category.assoc _ _ _).symm.trans
         ((congrArg (fun t => t ≫ DerivedCategory.Qh.map
-            ((Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M)) hA).trans
+            ((Stacks.CategoryTheory.Functor.mapHomotopyCategoryIdIso C (ComplexShape.up ℤ)).hom.app M)) hA).trans
           ((Category.assoc _ _ _).trans
             (congrArg (fun t =>
               (NatTrans.mapDerivedCategory η).app (DerivedCategory.Qh.obj M) ≫ t) hB.symm))))
   have key₂ : (Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso G F).hom.app
           (DerivedCategory.Qh.obj M) ≫
-        (NatTrans.mapDerivedCategoryCompToId G F η).app (DerivedCategory.Qh.obj M) =
+        (Stacks.CategoryTheory.NatTrans.mapDerivedCategoryCompToId G F η).app (DerivedCategory.Qh.obj M) =
       (NatTrans.mapDerivedCategory η).app (DerivedCategory.Qh.obj M) ≫
         (Functor.mapDerivedCategoryIdIso C).hom.app (DerivedCategory.Qh.obj M) :=
     (congrArg (fun t =>
@@ -299,14 +299,14 @@ theorem extensionRestrictionHomotopyCounit :
     (modulePullbackExtensionRestrictionHomotopyIso f U).hom ≫
         Functor.whiskerLeft ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ))
           (NatTrans.mapHomotopyCategory
-              (jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit
+              (ExtensionByZeroModules.jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit
               (ComplexShape.up ℤ) ≫
-            (Functor.mapHomotopyCategoryIdIso (SheafOfModules.{u} (structureSheafRing X))
+            (CategoryTheory.Functor.mapHomotopyCategoryIdIso (SheafOfModules.{u} (structureSheafRing X))
               (ComplexShape.up ℤ)).hom) =
       Functor.whiskerRight
-        (NatTrans.mapHomotopyCategory (jShriekAdjunction U (structureSheafRing Y)).counit
+        (NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing Y)).counit
             (ComplexShape.up ℤ) ≫
-          (Functor.mapHomotopyCategoryIdIso (SheafOfModules.{u} (structureSheafRing Y))
+          (CategoryTheory.Functor.mapHomotopyCategoryIdIso (SheafOfModules.{u} (structureSheafRing Y))
             (ComplexShape.up ℤ)).hom)
         ((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)) := by
   ext N
@@ -317,11 +317,11 @@ theorem extensionRestrictionHomotopyCounit :
               jShriek ((Opens.map f.hom.base).obj U) (structureSheafRing X))))
             (ComplexShape.up ℤ)).inv.app N.as ≫
           (NatTrans.mapHomologicalComplex
-              (jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit
+              (ExtensionByZeroModules.jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit
               (ComplexShape.up ℤ)).app
             (((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).obj N.as) =
       ((modulePullback f).mapHomologicalComplex (ComplexShape.up ℤ)).map
-        ((NatTrans.mapHomologicalComplex (jShriekAdjunction U (structureSheafRing Y)).counit
+        ((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing Y)).counit
           (ComplexShape.up ℤ)).app N.as) := by
     refine HomologicalComplex.hom_ext _ _ fun i => ?_
     simpa using
@@ -336,7 +336,7 @@ theorem extensionRestrictionHomotopyCounit :
     (Category.comp_id
       ((HomotopyCategory.quotient (SheafOfModules.{u} (structureSheafRing Y))
           (ComplexShape.up ℤ)).map
-        ((NatTrans.mapHomologicalComplex (jShriekAdjunction U (structureSheafRing Y)).counit
+        ((NatTrans.mapHomologicalComplex (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing Y)).counit
           (ComplexShape.up ℤ)).app N.as)))).symm
 
 end Homotopy
@@ -363,14 +363,14 @@ theorem extensionRestrictionHomotopyPullbackIso_hom_counit :
           ((Stacks.Cohomology.PerfectComplexTriangles.mapDerivedCategoryCompIso
               (jStar ((Opens.map f.hom.base).obj U) (structureSheafRing X))
               (jShriek ((Opens.map f.hom.base).obj U) (structureSheafRing X))).hom ≫
-            NatTrans.mapDerivedCategoryCompToId
+            CategoryTheory.NatTrans.mapDerivedCategoryCompToId
               (jStar ((Opens.map f.hom.base).obj U) (structureSheafRing X))
               (jShriek ((Opens.map f.hom.base).obj U) (structureSheafRing X))
-              (jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit) =
+              (ExtensionByZeroModules.jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit) =
       Functor.whiskerRight
-        (NatTrans.mapHomotopyCategory (jShriekAdjunction U (structureSheafRing Y)).counit
+        (NatTrans.mapHomotopyCategory (ExtensionByZeroModules.jShriekAdjunction U (structureSheafRing Y)).counit
             (ComplexShape.up ℤ) ≫
-          (Functor.mapHomotopyCategoryIdIso (SheafOfModules.{u} (structureSheafRing Y))
+          (CategoryTheory.Functor.mapHomotopyCategoryIdIso (SheafOfModules.{u} (structureSheafRing Y))
             (ComplexShape.up ℤ)).hom)
         (pullbackOnHomotopy f) := by
   ext K
@@ -382,10 +382,10 @@ theorem extensionRestrictionHomotopyPullbackIso_hom_counit :
             (structureSheafRing X)).mapDerivedCategoryFactorsh.inv.app
           (((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).obj K) := by
     simp [extensionRestrictionHomotopyPullbackIso, modulePullbackExtensionRestrictionHomotopyIso]
-  have hstar := NatTrans.mapDerivedCategoryCompToId_app_Qh
+  have hstar := CategoryTheory.NatTrans.mapDerivedCategoryCompToId_app_Qh
     (jStar ((Opens.map f.hom.base).obj U) (structureSheafRing X))
     (jShriek ((Opens.map f.hom.base).obj U) (structureSheafRing X))
-    (jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit
+    (ExtensionByZeroModules.jShriekAdjunction ((Opens.map f.hom.base).obj U) (structureSheafRing X)).counit
     (((modulePullback f).mapHomotopyCategory (ComplexShape.up ℤ)).obj K)
   have hstep := NatTrans.congr_app (extensionRestrictionHomotopyCounit f U) K
   refine (congrArg (fun t =>

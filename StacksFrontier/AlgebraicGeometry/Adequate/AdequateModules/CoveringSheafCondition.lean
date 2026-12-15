@@ -112,7 +112,7 @@ universe w v u m
 
 namespace Stacks.Adequate
 
-variable {τ : CoveringTopology} {S : Scheme.{u}}
+variable {τ : AlgebraicGeometry.CoveringTopology} {S : Scheme.{u}}
 
 /-! ### Covering sieves from `τ`-covering families -/
 
@@ -126,7 +126,7 @@ transporting the topology along the equality of the two cutoffs — applied to
 statement for a localized big site, uniformly in `τ`. -/
 public theorem sieve_generate_mem_topology_of_coveringMorphismProperty (B : BigSite τ S)
     {T : B.category} {I : Type w} (X : I → B.category) (f : ∀ i, X i ⟶ T)
-    (hprop : ∀ i, coveringMorphismProperty τ (B.toOver.map (f i)).left)
+    (hprop : ∀ i, AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map (f i)).left)
     (hsurj : ∀ x : T.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (f i)).left) :
     Sieve.generate (Presieve.ofArrows X f) ∈ B.topology T := by
   obtain ⟨cut, base_mem, J, isSheaf, chosen⟩ := B
@@ -135,15 +135,15 @@ public theorem sieve_generate_mem_topology_of_coveringMorphismProperty (B : BigS
   all_goals
     subst hτ; subst he; obtain rfl := eq_of_heq hJ
     first
-    | exact sieve₀_mem_overTopology_of_coveringMorphismProperty .zariski C S hC ⟨I, X, f⟩ hprop
+    | exact AlgebraicGeometry.sieve₀_mem_overTopology_of_coveringMorphismProperty .zariski C S hC ⟨I, X, f⟩ hprop
         hsurj
-    | exact sieve₀_mem_overTopology_of_coveringMorphismProperty .etale C S hC ⟨I, X, f⟩ hprop
+    | exact AlgebraicGeometry.sieve₀_mem_overTopology_of_coveringMorphismProperty .etale C S hC ⟨I, X, f⟩ hprop
         hsurj
-    | exact sieve₀_mem_overTopology_of_coveringMorphismProperty .fppf C S hC ⟨I, X, f⟩ hprop
+    | exact AlgebraicGeometry.sieve₀_mem_overTopology_of_coveringMorphismProperty .fppf C S hC ⟨I, X, f⟩ hprop
         hsurj
-    | exact sieve₀_mem_overTopology_of_coveringMorphismProperty .smooth C S hC ⟨I, X, f⟩ hprop
+    | exact AlgebraicGeometry.sieve₀_mem_overTopology_of_coveringMorphismProperty .smooth C S hC ⟨I, X, f⟩ hprop
         hsurj
-    | exact sieve₀_mem_overTopology_of_coveringMorphismProperty .syntomic C S hC ⟨I, X, f⟩ hprop
+    | exact AlgebraicGeometry.sieve₀_mem_overTopology_of_coveringMorphismProperty .syntomic C S hC ⟨I, X, f⟩ hprop
         hsurj
 
 /-- **The standard affine `τ`-coverings of a chosen big site are cofinal**, and the topology
@@ -170,20 +170,20 @@ public theorem BigSite.standardAffineCovCofinal (B : BigSite τ S) : B.StandardC
     subst hτ; subst he; obtain rfl := eq_of_heq hJ
     intro U hU R hR
     first
-    | (obtain ⟨E, hEstd, hER⟩ := exists_isOverStandardCovering_sieve₀_le .zariski C S hC hU hR
-       exact ⟨⟨E, IsOverStandardCovering.sieve₀_mem_overTopology .zariski C S hC E hEstd⟩,
+    | (obtain ⟨E, hEstd, hER⟩ := AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le .zariski C S hC hU hR
+       exact ⟨⟨E, AlgebraicGeometry.IsOverStandardCovering.sieve₀_mem_overTopology .zariski C S hC E hEstd⟩,
          hEstd, hER⟩)
-    | (obtain ⟨E, hEstd, hER⟩ := exists_isOverStandardCovering_sieve₀_le .etale C S hC hU hR
-       exact ⟨⟨E, IsOverStandardCovering.sieve₀_mem_overTopology .etale C S hC E hEstd⟩,
+    | (obtain ⟨E, hEstd, hER⟩ := AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le .etale C S hC hU hR
+       exact ⟨⟨E, AlgebraicGeometry.IsOverStandardCovering.sieve₀_mem_overTopology .etale C S hC E hEstd⟩,
          hEstd, hER⟩)
-    | (obtain ⟨E, hEstd, hER⟩ := exists_isOverStandardCovering_sieve₀_le .fppf C S hC hU hR
-       exact ⟨⟨E, IsOverStandardCovering.sieve₀_mem_overTopology .fppf C S hC E hEstd⟩,
+    | (obtain ⟨E, hEstd, hER⟩ := AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le .fppf C S hC hU hR
+       exact ⟨⟨E, AlgebraicGeometry.IsOverStandardCovering.sieve₀_mem_overTopology .fppf C S hC E hEstd⟩,
          hEstd, hER⟩)
-    | (obtain ⟨E, hEstd, hER⟩ := exists_isOverStandardCovering_sieve₀_le .smooth C S hC hU hR
-       exact ⟨⟨E, IsOverStandardCovering.sieve₀_mem_overTopology .smooth C S hC E hEstd⟩,
+    | (obtain ⟨E, hEstd, hER⟩ := AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le .smooth C S hC hU hR
+       exact ⟨⟨E, AlgebraicGeometry.IsOverStandardCovering.sieve₀_mem_overTopology .smooth C S hC E hEstd⟩,
          hEstd, hER⟩)
-    | (obtain ⟨E, hEstd, hER⟩ := exists_isOverStandardCovering_sieve₀_le .syntomic C S hC hU hR
-       exact ⟨⟨E, IsOverStandardCovering.sieve₀_mem_overTopology .syntomic C S hC E hEstd⟩,
+    | (obtain ⟨E, hEstd, hER⟩ := AlgebraicGeometry.exists_isOverStandardCovering_sieve₀_le .syntomic C S hC hU hR
+       exact ⟨⟨E, AlgebraicGeometry.IsOverStandardCovering.sieve₀_mem_overTopology .syntomic C S hC E hEstd⟩,
          hEstd, hER⟩)
 
 /-! ### Covered morphisms -/
@@ -198,14 +198,14 @@ a `τ`-covering morphism, `Spec(C ⊗_A A')` being a disjoint union of the membe
 public def BigSite.HasFactoringCovering (B : BigSite τ S) {X T : B.category} (g : X ⟶ T) :
     Prop :=
   ∃ (I : Type u) (Y : I → B.category) (k : ∀ i, Y i ⟶ X),
-    (∀ i, coveringMorphismProperty τ (B.toOver.map (k i ≫ g)).left) ∧
+    (∀ i, AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map (k i ≫ g)).left) ∧
       ∀ x : T.left.obj, ∃ i, x ∈ Set.range (B.toOver.map (k i ≫ g)).left
 
 /-- A `τ`-covering morphism of a chosen big site is covered: the one-member family of its
 identity factors through it. -/
 public theorem BigSite.hasFactoringCovering_of_coveringMorphismProperty (B : BigSite τ S)
     {X T : B.category} (g : X ⟶ T)
-    (hprop : coveringMorphismProperty τ (B.toOver.map g).left)
+    (hprop : AlgebraicGeometry.coveringMorphismProperty τ (B.toOver.map g).left)
     (hsurj : ∀ x : T.left.obj, ∃ _ : PUnit.{u + 1}, x ∈ Set.range (B.toOver.map g).left) :
     B.HasFactoringCovering g :=
   ⟨PUnit.{u + 1}, fun _ => X, fun _ => 𝟙 X,
@@ -267,15 +267,15 @@ is assumed and in particular [Stacks, Tag 03O1] is not invoked. -/
 public theorem cechExactOn_affineSectionFunctor_of_hasFactoringCovering (B : BigSite τ S)
     (F : SheafOfModules.{max u m} B.structureSheaf)
     (A : CommRingCat.{u}) (f : Spec A ⟶ S)
-    (A' : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff))
-    (hcov : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (schemeSizeBelow B.cutoff)}
+    (A' : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
+    (hcov : ∀ {C₀ C₁ : AdequateFunctor.AlgebrasInSite A (AlgebraicGeometry.schemeSizeBelow B.cutoff)}
       (iB : C₀ ⟶ C₁) (iA : A' ⟶ C₁),
       IsColimit (BinaryCofan.mk
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iB)
-        ((AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff)).map iA)) →
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iB)
+        ((AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff)).map iA)) →
       B.HasFactoringCovering ((affineSpecOver B A f).map iB.op)) :
     AdequateFunctor.CechExactOn
-      (AdequateFunctor.siteAlgebraInclusion A (schemeSizeBelow B.cutoff))
+      (AdequateFunctor.siteAlgebraInclusion A (AlgebraicGeometry.schemeSizeBelow B.cutoff))
       (affineSectionFunctor B F A f) A' :=
   cechExactOn_affineSectionFunctor B F A f A' fun iB iA hc =>
     isSheafFor_singleton_of_hasFactoringCovering B (isSheaf_forget_presheaf B F) (hcov iB iA hc)

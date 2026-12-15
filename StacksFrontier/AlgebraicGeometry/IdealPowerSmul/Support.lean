@@ -106,14 +106,14 @@ theorem mem_closed_iff_vanishingIdeal_le (Z : Closeds X) (U : X.affineOpens) (x 
 /-- On a locally Noetherian scheme, if the support of a coherent module `F` lies in `Z₁ ∪ Z₂`,
 then on each affine open `U` some power of `I₁(U) · I₂(U)` annihilates `Γ(F, U)`. -/
 theorem exists_pow_mul_le_annihilator_of_isLocallyNoetherian [IsLocallyNoetherian X]
-    (F : X.Modules) [F.IsCoherent]
+    (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z₁ Z₂ : Closeds X)
     (hsupp : SheafOfModules.supp F ⊆ (Z₁ : Set X) ∪ (Z₂ : Set X)) (U : X.affineOpens) :
     ∃ t : ℕ, ((closedIdeal Z₁).ideal U * (closedIdeal Z₂).ideal U) ^ t ≤
       Module.annihilator Γ(X, U.val) Γ(F, U.val) := by
   have hNoeth : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
   have hFqc : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
-  have hFft : F.IsFiniteType := SheafOfModules.IsCoherent.isFiniteType
+  have hFft : F.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hMfin : Module.Finite Γ(X, U.val) Γ(F, U.val) := finite_sections F U.property
   have hrad : (closedIdeal Z₁).ideal U * (closedIdeal Z₂).ideal U ≤
       (Module.annihilator Γ(X, U.val) Γ(F, U.val)).radical := by
@@ -140,7 +140,7 @@ theorem exists_pow_mul_le_annihilator_of_isLocallyNoetherian [IsLocallyNoetheria
 /-- **On one affine open, a power of `I₁(U) · I₂(U)` annihilates `Γ(F, U)`.** Every prime
 containing the annihilator is in the support of `Γ(F, U)`, hence corresponds to a point of the
 support of `F`, hence lies in `Z₁` or in `Z₂`, hence contains `I₁(U)` or `I₂(U)`. -/
-theorem exists_pow_mul_le_annihilator [IsNoetherian X] (F : X.Modules) [F.IsCoherent]
+theorem exists_pow_mul_le_annihilator [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z₁ Z₂ : Closeds X)
     (hsupp : SheafOfModules.supp F ⊆ (Z₁ : Set X) ∪ (Z₂ : Set X)) (U : X.affineOpens) :
     ∃ t : ℕ, ((closedIdeal Z₁).ideal U * (closedIdeal Z₂).ideal U) ^ t ≤
@@ -148,7 +148,7 @@ theorem exists_pow_mul_le_annihilator [IsNoetherian X] (F : X.Modules) [F.IsCohe
   exists_pow_mul_le_annihilator_of_isLocallyNoetherian F Z₁ Z₂ hsupp U
 
 /-- **One exponent for a finite family of affine opens.** -/
-theorem exists_uniform_pow_mul_le_annihilator [IsNoetherian X] (F : X.Modules) [F.IsCoherent]
+theorem exists_uniform_pow_mul_le_annihilator [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (Z₁ Z₂ : Closeds X)
     (hsupp : SheafOfModules.supp F ⊆ (Z₁ : Set X) ∪ (Z₂ : Set X))
     {ι : Type*} [Finite ι] (V : ι → X.affineOpens) :
@@ -179,8 +179,8 @@ theorem notMem_supp_of_smul_eq_zero (F : X.Modules) (G : F.Submodule)
 /-- **[Stacks, Tag 01Y9] in the form the splitting of [Stacks, Tag 01YD] uses it.** For a
 coherent module whose support is contained in `Z₁ ∪ Z₂`, some power of the ideal sheaf of `Z₂`
 cuts `F` down to a subsheaf supported in `Z₁`. -/
-theorem exists_supp_idealPowSmul_subset [IsNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
-    [F.IsCoherent] (Z₁ Z₂ : Closeds X)
+theorem exists_supp_idealPowSmul_subset [AlgebraicGeometry.IsNoetherian X] (F : X.Modules) [F.IsQuasicoherent]
+    [(Root.SheafOfModules.IsCoherent F)] (Z₁ Z₂ : Closeds X)
     (hsupp : SheafOfModules.supp F ⊆ (Z₁ : Set X) ∪ (Z₂ : Set X)) :
     ∃ n : ℕ, SheafOfModules.supp
       (idealPowSmul (closedIdeal Z₂) n F).toSheafOfModules ⊆ (Z₁ : Set X) := by

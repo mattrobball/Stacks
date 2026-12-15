@@ -755,7 +755,7 @@ hypothesis. `B ⊗_A R` is `R ⊗[A] B` and `u ⊗ 1` is `Algebra.TensorProduct.
 `R = colim_i R_i` is bijectivity of `DirectLimit.Algebra.lift`, as in `00QN`; item (3)'s
 `v = v_i ⊗ 1` is the commuting square with the comparison maps `rTensor _ (g i)`. See the module
 docstring."]
-public theorem exists_of_directLimit {A : Type u} [CommRing A]
+public theorem _root_.Stacks.Algebra.TensorProduct.exists_of_directLimit {A : Type u} [CommRing A]
     {B : Type v} [CommRing B] [Algebra A B] {C : Type w} [CommRing C] [Algebra A C]
     {ι : Type t} [Preorder ι] [Nonempty ι] [IsDirectedOrder ι]
     {G : ι → Type s} [∀ i, CommRing (G i)] [∀ i, Algebra A (G i)]

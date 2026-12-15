@@ -27,15 +27,17 @@ the atlas of an étale presentation, the setting `R = U ×_X U` of Stacks 03M3.
 * [Stacks Project, Tag 03M3](https://stacks.math.columbia.edu/tag/03M3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
 
 /-- **Descent of morphisms of `𝒪_X`-modules from the atlas of an étale presentation.**  A
 morphism `a` of the restrictions of two `𝒪_X`-modules to the atlas of an étale presentation,
@@ -59,3 +61,4 @@ theorem existsUnique_hom_of_presentation (P : Presentation B S hS X.obj X.proper
 end AlgebraicGeometry.Space
 
 end
+end Stacks

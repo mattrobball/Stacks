@@ -141,7 +141,7 @@ theorem pullbackStalkAt_germ_top {A : Scheme.{u}} (j : A ⟶ X) (a : A) {y : X}
 /-- The restriction of `componentGeneratorAt` to an integral closed subscheme generates the
 stalk of the restricted module. -/
 theorem isStalkBasis_pullbackStalkAt_componentGeneratorAt (W : X.IdealSheafData)
-    [IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme] (w : W.subscheme) {y : X}
+    [AlgebraicGeometry.IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme] (w : W.subscheme) {y : X}
     (hy : W.subschemeι.base w = y) :
     IsStalkBasis ((Scheme.Modules.pullback W.subschemeι).obj L) w
       (Stacks.Divisors.pullbackStalkAt W.subschemeι L w hy (componentGeneratorAt L s y)) := by

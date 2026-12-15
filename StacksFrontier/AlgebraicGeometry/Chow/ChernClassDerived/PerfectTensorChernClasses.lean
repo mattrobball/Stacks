@@ -74,7 +74,7 @@ section RankChoose
 
 variable (C : ChowSituation.{u}) {X : Scheme.{u}} (sX : X ⟶ C.S) [LocallyOfFiniteType sX]
   {E : DerivedCategory X.Modules}
-  (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+  (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
 
 /-- **The class `C(r(E), k)`** of a perfect object `E`: the class of degree zero which is
 `C(n, k)` times the unit on the open and closed locus where the rank of `E` (the Euler
@@ -156,7 +156,7 @@ theorem SplitChart.res_perfectRankClass (χ : SplitChart C sX H₁ y)
 /-- A split chart maps into the locus where the rank of the object is the rank of the signed
 roots. -/
 theorem SplitChart.range_subset_eulerLocus (χ : SplitChart C sX H₁ y)
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E') :
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E') :
     Set.range χ.map.base ⊆ (eulerLocus perfect (rootRank χ.roots) : Set X) := by
   rintro _ ⟨t, rfl⟩
   set v := ((H₁.componentOpens sX y).ι.base (χ.T.π.base t))
@@ -175,7 +175,7 @@ theorem SplitChart.range_subset_eulerLocus (χ : SplitChart C sX H₁ y)
 /-- **The class `C(r(E), k)` on a split chart** is `C(m, k)`, where `m` is the rank of the signed
 roots. -/
 theorem SplitChart.res_perfectRankChooseClass (χ : SplitChart C sX H₁ y)
-    (perfect : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E') (k : ℕ) :
+    (perfect : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E') (k : ℕ) :
     χ.res (perfectRankChooseClass C sX perfect k) =
       ((Ring.choose (rootRank χ.roots) k : ℤ) : TotalChowClass C χ.T.sP) := by
   rw [SplitChart.res, res_perfectRankChooseClass_of_range C sX perfect k χ.map χ.map_comp _
@@ -276,8 +276,8 @@ Stacks.Chow.perfectRankClass and binom(r, 2) is Stacks.Chow.perfectRankChooseCla
 class which is binom(n, 2) on the open and closed locus where the rank of the perfect object is \
 n; E and F perfect as in the source"]
 theorem homComponent_two_perfectChernClass_derivedTensor
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
-    (perfectF : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfectF : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
     (hE : HasDefinedChernClasses E) (hF : HasDefinedChernClasses F) :
     TotalChowClass.homComponent 2
         (perfectChernClass C sX (hasDefinedChernClasses_derivedTensor hE hF)) =
@@ -331,8 +331,8 @@ in A^2(X), the degree-two component of Stacks.Chow.perfectChernClass, is the deg
 component of r(E) c_2(F) + r(F) c_2(E) + binom(r(E), 2) c_1(F)^2 + (r(E) r(F) - 1) c_1(F) \
 c_1(E) + binom(r(F), 2) c_1(E)^2; E and F perfect as in the source"]
 theorem perfectChernClass_derivedTensor_apply_two
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
-    (perfectF : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfectF : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
     (hE : HasDefinedChernClasses E) (hF : HasDefinedChernClasses F) :
     perfectChernClass C sX (hasDefinedChernClasses_derivedTensor hE hF) 2 =
       (perfectRankClass C sX hE * TotalChowClass.homComponent 2 (perfectChernClass C sX hF) +
@@ -356,7 +356,7 @@ degree-p component of the sum over p_1 + p_2 = p of binom(p, p_1) P_{p_1}(E) P_{
 theorem perfectPowerSumComponent_derivedTensor (hE : HasDefinedChernClasses E)
     (hF : HasDefinedChernClasses F) (p : ℕ) :
     perfectPowerSumComponent C sX (hasDefinedChernClasses_derivedTensor hE hF) p =
-      ∑ q ∈ antidiagonal p, ((p.choose q.1 : TotalChowClass C sX) *
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, ((p.choose q.1 : TotalChowClass C sX) *
         (perfectPowerSum C sX hE q.1 * perfectPowerSum C sX hF q.2)) p := by
   change perfectPowerSum C sX (hasDefinedChernClasses_derivedTensor hE hF) p p = _
   rw [perfectPowerSum_derivedTensor C sX hE hF _ p, TotalChowClass.sum_apply]
@@ -407,7 +407,7 @@ theorem map_coeff_perfectTotalChernCharacter (hE : HasDefinedChernClasses E) (p 
 theorem perfectTotalChernCharacter_eq_mul_of_perfectPowerSum {E' : DerivedCategory X.Modules}
     (hE' : HasDefinedChernClasses E') (hE : HasDefinedChernClasses E)
     (hF : HasDefinedChernClasses F)
-    (h : ∀ p, perfectPowerSum C sX hE' p = ∑ q ∈ antidiagonal p,
+    (h : ∀ p, perfectPowerSum C sX hE' p = ∑ q ∈ HasAntidiagonal.antidiagonal p,
       (p.choose q.1 : TotalChowClass C sX) *
         (perfectPowerSum C sX hE q.1 * perfectPowerSum C sX hF q.2)) :
     perfectTotalChernCharacter C sX hE' =
@@ -479,8 +479,8 @@ with product signs on injective tensor split charts of any presentations); ch(E 
 ch(E) ch(F) in A^*(X) tensor Q; and P_p(E tensor^L F) = sum of binom(p, p_1) P_{p_1}(E) \
 P_{p_2}(F) in A^p(X) for every p, under exactly the source's hypotheses"]
 theorem perfectChernClasses_derivedTensor
-    (perfectE : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
-    (perfectF : RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
+    (perfectE : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) E)
+    (perfectF : AlgebraicGeometry.RingedSpace.IsPerfect.{u, u + 1} (X := X.toRingedSpace) F)
     (hE : HasDefinedChernClasses E) (hF : HasDefinedChernClasses F) :
     HasDefinedChernClasses (((derivedTensorProductFunctor X.sheaf).obj E).obj F) ∧
     TotalChowClass.homComponent 1
@@ -514,7 +514,7 @@ theorem perfectChernClasses_derivedTensor
     perfectTotalChernCharacter C sX (hasDefinedChernClasses_derivedTensor hE hF) =
       perfectTotalChernCharacter C sX hE * perfectTotalChernCharacter C sX hF ∧
     ∀ p : ℕ, perfectPowerSumComponent C sX (hasDefinedChernClasses_derivedTensor hE hF) p =
-      ∑ q ∈ antidiagonal p, ((p.choose q.1 : TotalChowClass C sX) *
+      ∑ q ∈ HasAntidiagonal.antidiagonal p, ((p.choose q.1 : TotalChowClass C sX) *
         (perfectPowerSum C sX hE q.1 * perfectPowerSum C sX hF q.2)) p :=
   ⟨hasDefinedChernClasses_derivedTensor hE hF,
     homComponent_one_perfectChernClass_derivedTensor C sX hE hF,

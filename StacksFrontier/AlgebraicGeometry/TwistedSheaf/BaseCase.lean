@@ -65,17 +65,19 @@ this file independent of which `dim` the induction is run with.
 * [Stacks Project, Tag 0BEJ](https://stacks.math.columbia.edu/tag/0BEJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 open Stacks.SheafOfModules.TensorSheafification
 open Stacks.SheafOfModules.Invertible (tensorPower tensorPower_isInvertible)
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} {r : ℕ} (L : Fin r → X.Modules)
+variable {X : AlgebraicGeometry.Scheme.{u}} {r : ℕ} (L : Fin r → X.Modules)
   [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- **Twisting does not move a sheaf that no invertible sheaf moves.** If
@@ -111,13 +113,13 @@ noncomputable def twistedSheafIsoOfTensorInvertibleIso (G : X.Modules)
 
 section EulerCharacteristic
 
-variable (k : Type u) [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
+variable (k : Type u) [Field k] (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f]
 
 /-- **The base case of Tag 0BEM's induction, from the sheaf-level isomorphism.** If tensoring
 the coherent sheaf `𝒢` by any invertible sheaf of modules gives `𝒢` back, then the Euler
 characteristic of every twist of `𝒢` is that of `𝒢`, the two sheaves being isomorphic. -/
 theorem eulerCharacteristic_twistedSheaf_eq_of_tensorInvertibleIso (G : X.Modules)
-    (hG : SheafOfModules.IsCoherent G)
+    (hG : Root.SheafOfModules.IsCoherent G)
     (h : ∀ M : X.Modules, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M →
       (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
           Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
@@ -135,14 +137,14 @@ theorem eulerCharacteristic_twistedSheaf_eq_of_tensorInvertibleIso (G : X.Module
 0AYT] establishes at zero-dimensional support, from which that tag's clause (5) at rank one
 follows. The remaining debt of Tag 0BEM is `hstep` and `hdim`. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_tensorInvertibleIso (dim : X.Modules → ℕ)
-    (hbase : ∀ (G : X.Modules), SheafOfModules.IsCoherent G → dim G = 0 →
+    (hbase : ∀ (G : X.Modules), Root.SheafOfModules.IsCoherent G → dim G = 0 →
       ∀ M : X.Modules, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M →
         (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
             Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
               (X.ringCatSheaf.property)⟩).obj (G)).obj (M)) : X.Modules) ≅ G))
-    (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
-      ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)
-        (hG₂ : SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
+    (hstep : ∀ (G : X.Modules) (hG : Root.SheafOfModules.IsCoherent G), dim G ≠ 0 → ∀ i : Fin r,
+      ∃ (G₁ G₂ : X.Modules) (hG₁ : Root.SheafOfModules.IsCoherent G₁)
+        (hG₂ : Root.SheafOfModules.IsCoherent G₂), dim G₁ < dim G ∧ dim G₂ < dim G ∧
         ∀ n : Fin r → ℤ,
           (@eulerCharacteristic k _ X f _ (twistedSheaf G L (Function.update n i (n i + 1)))
               (@twistedSheaf_isCoherent X r G L _ hG _) : ℚ)
@@ -152,7 +154,7 @@ theorem exists_eulerPolynomial_twistedSheaf_of_tensorInvertibleIso (dim : X.Modu
                 (@twistedSheaf_isCoherent X r G₁ L _ hG₁ n) : ℚ)
               - (@eulerCharacteristic k _ X f _ (twistedSheaf G₂ L n)
                   (@twistedSheaf_isCoherent X r G₂ L _ hG₂ n) : ℚ))
-    (F : X.Modules) (hF : SheafOfModules.IsCoherent F)
+    (F : X.Modules) (hF : Root.SheafOfModules.IsCoherent F)
     (hdim : SheafOfModules.supp F ≠ ∅ →
       ((dim F : ℕ) : WithBot ℕ∞) ≤ topologicalKrullDim (SheafOfModules.supp F)) :
     ∃ P : MvPolynomial (Fin r) ℚ,
@@ -171,3 +173,4 @@ end EulerCharacteristic
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -43,20 +43,20 @@ namespace Stacks.ProjectiveLineCover
 
 /-- The coordinate ring `ℤ[y/x]` or `ℤ[x/y]` of a standard chart of `ℙ¹_ℤ`. -/
 abbrev chartRing (i : Fin 2) : Type u :=
-  Away (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (X i)
+  Away (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (MvPolynomial.X i)
 
 /-- The coordinate ring of the overlap of the two standard charts of `ℙ¹_ℤ`. -/
 abbrev overlapRing : Type u :=
   Away (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-    (X 0 * X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ))
+    (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ))
 
 /-- The affine coordinate `t = y / x` on the chart `x ≠ 0`. -/
 def coordT : chartRing.{u} 0 :=
-  Away.mk _ (X_mem_one (ULift.{u} ℤ) 1 0) 1 (X 1) (X_mem_smul (ULift.{u} ℤ) 1 1)
+  Away.mk _ (X_mem_one (ULift.{u} ℤ) 1 0) 1 (MvPolynomial.X 1) (X_mem_smul (ULift.{u} ℤ) 1 1)
 
 /-- The affine coordinate `σ = x / y` on the chart `y ≠ 0`. -/
 def coordS : chartRing.{u} 1 :=
-  Away.mk _ (X_mem_one (ULift.{u} ℤ) 1 1) 1 (X 0) (X_mem_smul (ULift.{u} ℤ) 1 0)
+  Away.mk _ (X_mem_one (ULift.{u} ℤ) 1 1) 1 (MvPolynomial.X 0) (X_mem_smul (ULift.{u} ℤ) 1 0)
 
 /-- Restriction from the chart `x ≠ 0` to the overlap. -/
 def toOverlapX : chartRing.{u} 0 →+* overlapRing.{u} :=
@@ -81,14 +81,14 @@ variable (n : ℕ)
 
 /-- The open immersion of the `i`-th standard chart into `ℙ¹_ℤ`. -/
 def lineChart (i : Fin 2) :
-    Spec (CommRingCat.of (chartRing.{u} i)) ⟶ projectiveSpaceAtUniverse.{u} 1 :=
-  Proj.awayι (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (X i)
+    Spec (CommRingCat.of (chartRing.{u} i)) ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1 :=
+  Proj.awayι (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (MvPolynomial.X i)
     (X_mem_one (ULift.{u} ℤ) 1 i) Nat.one_pos
 
 /-- Each standard chart of `ℙ¹_ℤ` is an open immersion. -/
 instance (i : Fin 2) : IsOpenImmersion (lineChart.{u} i) :=
   inferInstanceAs (IsOpenImmersion (Proj.awayι
-    (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (X i)
+    (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1) (MvPolynomial.X i)
     (X_mem_one (ULift.{u} ℤ) 1 i) Nat.one_pos))
 
 /-- The two charts of the projective line meet in the spectrum of `overlapRing`. -/
@@ -97,24 +97,24 @@ theorem isPullback_lineChart :
       (Spec.map (CommRingCat.ofHom toOverlapY.{u})) (lineChart.{u} 0) (lineChart.{u} 1) :=
   IsPullback.of_iso_pullback
     ⟨(Proj.SpecMap_awayMap_awayι _ (X_mem_one (ULift.{u} ℤ) 1 0) Nat.one_pos
-        (X_mem_one (ULift.{u} ℤ) 1 1) (rfl : (X 0 * X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) =
-          X 0 * X 1)).trans
+        (X_mem_one (ULift.{u} ℤ) 1 1) (rfl : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) =
+          MvPolynomial.X 0 * MvPolynomial.X 1)).trans
       (Proj.SpecMap_awayMap_awayι _ (X_mem_one (ULift.{u} ℤ) 1 1) Nat.one_pos
         (X_mem_one (ULift.{u} ℤ) 1 0) (mul_comm _ _)).symm⟩
     (Proj.pullbackAwayιIso (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
       (X_mem_one (ULift.{u} ℤ) 1 0) Nat.one_pos (X_mem_one (ULift.{u} ℤ) 1 1) Nat.one_pos
-      (rfl : (X 0 * X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) = X 0 * X 1)).symm
+      (rfl : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) = MvPolynomial.X 0 * MvPolynomial.X 1)).symm
     (Proj.pullbackAwayιIso_inv_fst _ _ _ _ _
-      (rfl : (X 0 * X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) = X 0 * X 1))
+      (rfl : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) = MvPolynomial.X 0 * MvPolynomial.X 1))
     (Proj.pullbackAwayιIso_inv_snd _ _ _ _ _
-      (rfl : (X 0 * X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) = X 0 * X 1))
+      (rfl : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (ULift.{u} ℤ)) = MvPolynomial.X 0 * MvPolynomial.X 1))
 
 /-- `ℙ¹ × ℙⁿ`, as the projective line over `ℙⁿ_ℤ`. -/
-abbrev Prod : Scheme.{u} := projectiveSpaceOver 1 (projectiveSpaceAtUniverse.{u} n)
+abbrev Prod : Scheme.{u} := AlgebraicGeometry.projectiveSpaceOver 1 (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)
 
 /-- The preimage in `ℙ¹ × ℙⁿ` of the `i`-th chart of the projective line. -/
 abbrev Piece (i : Fin 2) : Scheme.{u} :=
-  pullback (terminal.from (projectiveSpaceAtUniverse.{u} n))
+  Limits.pullback (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
     (terminal.from (Spec (CommRingCat.of (chartRing.{u} i))))
 
 /-- The inclusion of the `i`-th piece. -/
@@ -133,14 +133,14 @@ theorem pieceι_snd (i : Fin 2) :
   rw [pieceι, pullback.map, pullback.lift_snd]
 
 /-- The cover of `ℙ¹_ℤ` by its two standard charts. -/
-abbrev lineCover : (projectiveSpaceAtUniverse.{u} 1).OpenCover :=
+abbrev lineCover : (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1).OpenCover :=
   (affineChartCover (ULift.{u} ℤ) 1).openCover
 
 /-- The `i`-th piece is the preimage of the `i`-th chart of the projective line. -/
 theorem isPullback_pieceι (i : Fin 2) :
     IsPullback (pieceι.{u} n i) (pullback.snd _ _) (pullback.snd _ _) (lineChart.{u} i) := by
   refine IsPullback.of_right ?_ (pieceι_snd n i) (IsPullback.of_hasPullback _ _)
-  rw [pieceι_fst, show lineChart.{u} i ≫ terminal.from (projectiveSpaceAtUniverse.{u} 1) =
+  rw [pieceι_fst, show lineChart.{u} i ≫ terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1) =
     terminal.from _ from terminal.hom_ext _ _]
   exact IsPullback.of_hasPullback _ _
 
@@ -151,10 +151,10 @@ instance (i : Fin 2) : IsOpenImmersion (pieceι.{u} n i) :=
 /-- The cover of `ℙ¹ × ℙⁿ` by its two pieces. -/
 def productCover : (Prod.{u} n).OpenCover :=
   Scheme.Cover.mkOfCovers (Fin 2) (Piece.{u} n) (pieceι n) fun x => by
-    have hx : pullback.snd (terminal.from (projectiveSpaceAtUniverse.{u} n))
-        (terminal.from (projectiveSpaceAtUniverse.{u} 1)) x ∈ (⨆ i : Fin 2,
+    have hx : pullback.snd (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
+        (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1)) x ∈ (⨆ i : Fin 2,
           Proj.basicOpen (Stacks.AlgebraicGeometry.ProjPolyChart.polyGrading (ULift.{u} ℤ) 1)
-            (X i)) := by
+            (MvPolynomial.X i)) := by
       rw [iSup_basicOpen_X_eq_top]
       trivial
     obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
@@ -170,34 +170,34 @@ def productCover : (Prod.{u} n).OpenCover :=
 
 /-- The `i`-th piece, read as projective `n`-space over the chart ring. -/
 abbrev pieceIso (i : Fin 2) :
-    Piece.{u} n i ≅ projectiveSpaceOverRing n (CommRingCat.of (chartRing.{u} i)) :=
+    Piece.{u} n i ≅ AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of (chartRing.{u} i)) :=
   pullbackSymmetry _ _
 
 /-- A morphism to projective `n`-space over `R` whose coefficient component factors through
 `Spec S → Spec R` factors through `projectiveSpaceOverRingMap n f`. -/
 theorem lift_comp_projectiveSpaceOverRingMap {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) {W : Scheme.{u}} (δ : W ⟶ Spec (CommRingCat.of S))
-    (β : W ⟶ projectiveSpaceAtUniverse.{u} n) :
+    (β : W ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     (pullback.lift (δ ≫ Spec.map (CommRingCat.ofHom f)) β (terminal.hom_ext _ _) :
-        W ⟶ projectiveSpaceOverRing n (CommRingCat.of R)) =
+        W ⟶ AlgebraicGeometry.projectiveSpaceOverRing n (CommRingCat.of R)) =
       pullback.lift δ β (terminal.hom_ext _ _) ≫
-        projectiveSpaceOverRingMap n (CommRingCat.ofHom f) := by
+        AlgebraicGeometry.projectiveSpaceOverRingMap n (CommRingCat.ofHom f) := by
   refine pullback.hom_ext ?_ ?_
-  · simp only [Category.assoc, projectiveSpaceOverRingMap, projectiveSpaceOverMap_fst,
+  · simp only [Category.assoc, AlgebraicGeometry.projectiveSpaceOverRingMap, AlgebraicGeometry.projectiveSpaceOverMap_fst,
       pullback.lift_fst, pullback.lift_fst_assoc]
-  · simp only [Category.assoc, projectiveSpaceOverRingMap, projectiveSpaceOverMap_snd,
+  · simp only [Category.assoc, AlgebraicGeometry.projectiveSpaceOverRingMap, AlgebraicGeometry.projectiveSpaceOverMap_snd,
       pullback.lift_snd]
 
 /-- Naturality of `projModelIso` in the coefficient ring: under it, the base change morphism
 `projectiveSpaceOverRingMap n f` corresponds to `projModelMap n f`. -/
 theorem projectiveSpaceOverRingMap_comp_projModelIso_inv {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) :
-    projectiveSpaceOverRingMap n (CommRingCat.ofHom f) ≫ (projModelIso R n).inv =
+    AlgebraicGeometry.projectiveSpaceOverRingMap n (CommRingCat.ofHom f) ≫ (projModelIso R n).inv =
       (projModelIso S n).inv ≫ projModelMap n f := by
   rw [Iso.comp_inv_eq, Category.assoc, projModelMap_comp_projModelIso_hom, Iso.inv_hom_id_assoc]
 
 /-- The multiplication morphism on the `i`-th piece. -/
-def chartMul : (i : Fin 2) → (Piece.{u} n i ⟶ projectiveSpaceAtUniverse.{u} (n + 1))
+def chartMul : (i : Fin 2) → (Piece.{u} n i ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1))
   | 0 => (pieceIso n 0).hom ≫ (projModelIso (chartRing.{u} 0) n).inv ≫ mulMapX n coordT
   | 1 => (pieceIso n 1).hom ≫ (projModelIso (chartRing.{u} 1) n).inv ≫ mulMapY n coordS
 
@@ -205,7 +205,7 @@ def chartMul : (i : Fin 2) → (Piece.{u} n i ⟶ projectiveSpaceAtUniverse.{u} 
 ring homomorphism `f : chartRing i → R`. -/
 theorem lift_comp_pieceIso_projModelIso {W : Scheme.{u}} {R : Type u} [CommRing R] (i : Fin 2)
     (f : chartRing.{u} i →+* R) (δ : W ⟶ Spec (CommRingCat.of R))
-    (β : W ⟶ projectiveSpaceAtUniverse.{u} n) :
+    (β : W ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n) :
     (pullback.lift β (δ ≫ Spec.map (CommRingCat.ofHom f)) (terminal.hom_ext _ _) :
         W ⟶ Piece.{u} n i) ≫ (pieceIso n i).hom ≫ (projModelIso (chartRing.{u} i) n).inv =
       pullback.lift δ β (terminal.hom_ext _ _) ≫ (projModelIso R n).inv ≫ projModelMap n f := by
@@ -223,12 +223,12 @@ theorem chartMul_compat {W : Scheme.{u}} (a : W ⟶ Piece.{u} n 0) (b : W ⟶ Pi
     (hab : a ≫ pieceι n 0 = b ≫ pieceι n 1) :
     a ≫ chartMul n 0 = b ≫ chartMul n 1 := by
   have hP : a ≫ pullback.fst _ _ = b ≫ pullback.fst _ _ := by
-    simpa using congrArg (· ≫ pullback.fst (terminal.from (projectiveSpaceAtUniverse.{u} n))
-      (terminal.from (projectiveSpaceAtUniverse.{u} 1))) hab
+    simpa using congrArg (· ≫ pullback.fst (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1))) hab
   have hL : (a ≫ pullback.snd _ _) ≫ lineChart.{u} 0 =
       (b ≫ pullback.snd _ _) ≫ lineChart.{u} 1 := by
-    simpa using congrArg (· ≫ pullback.snd (terminal.from (projectiveSpaceAtUniverse.{u} n))
-      (terminal.from (projectiveSpaceAtUniverse.{u} 1))) hab
+    simpa using congrArg (· ≫ pullback.snd (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n))
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} 1))) hab
   obtain ⟨δ, hδx, hδy⟩ : ∃ δ : W ⟶ Spec (CommRingCat.of overlapRing.{u}),
       δ ≫ Spec.map (CommRingCat.ofHom toOverlapX.{u}) = a ≫ pullback.snd _ _ ∧
       δ ≫ Spec.map (CommRingCat.ofHom toOverlapY.{u}) = b ≫ pullback.snd _ _ :=
@@ -270,7 +270,7 @@ theorem chartMul_glue (i j : Fin 2) :
     rw [fst_eq_snd_of_mono_eq]
 
 /-- **The multiplication morphism `ℙ¹ × ℙⁿ ⟶ ℙⁿ⁺¹`**, sending `((x : y), A)` to `(x T + y) A`. -/
-def multiplication : Prod.{u} n ⟶ projectiveSpaceAtUniverse.{u} (n + 1) :=
+def multiplication : Prod.{u} n ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} (n + 1) :=
   (productCover.{u} n).glueMorphisms (chartMul n) fun i j => chartMul_glue n i j
 
 /-- On the `i`-th piece, `multiplication` restricts to the chart morphism `chartMul n i`. -/

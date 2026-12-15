@@ -34,9 +34,10 @@ Nothing here is registered.
 * [Stacks Project, Tag 0D66](https://stacks.math.columbia.edu/tag/0D66)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace CochainComplex.HomComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace CochainComplex.HomComplex
 open Stacks.FlasqueCokernel
 
 universe v₀ v₁ u₁ v₂ u₂
@@ -274,3 +275,4 @@ def cochainFlasqueTriple (hsh : ∀ N N' : M a₀, (P.relHomOpens hP κ N N').Is
 end CategoryTheory.PullbackData
 
 end
+end Stacks

@@ -26,9 +26,11 @@ adic complete ring when a positive power of the quotient ideal lies in an ideal 
 
 @[expose] public section
 
+namespace Stacks
 universe u v w
 
 namespace RingHom.FormallySmoothTop
+open scoped _root_.RingHom
 
 private theorem discrete_quotient_of_adic_power
     {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
@@ -699,3 +701,4 @@ theorem exists_continuous_lift_of_isAdic
   exact ⟨φ, hφc, hφf, hφJ⟩
 
 end RingHom.FormallySmoothTop
+end Stacks

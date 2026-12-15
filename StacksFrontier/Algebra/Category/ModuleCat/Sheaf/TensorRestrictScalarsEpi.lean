@@ -48,7 +48,7 @@ precomposition with a morphism of presheaves of modules is an epimorphism
 
 open CategoryTheory Opposite TensorProduct TopologicalSpace
 open Stacks.SheafOfModules.TensorStalkRingedSpace
-open PresheafOfModules (ringedSpaceOfSheaf)
+open _root_.Stacks.PresheafOfModules (ringedSpaceOfSheaf)
 
 universe u
 

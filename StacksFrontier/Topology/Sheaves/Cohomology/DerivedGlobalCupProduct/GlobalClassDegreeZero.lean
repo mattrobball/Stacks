@@ -48,34 +48,34 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
 /-- In a complex concentrated in degrees `≥ 0` the projection from the cycles in degree `0` to the
 homology is an isomorphism. -/
-theorem isIso_homologyπ_zero (K : CochainComplex C ℤ) (h : K.d (-1) 0 = 0) :
+theorem _root_.Stacks.HomologicalComplex.isIso_homologyπ_zero (K : CochainComplex C ℤ) (h : K.d (-1) 0 = 0) :
     IsIso (K.homologyπ 0) :=
   K.isIso_homologyπ (-1) 0 (by simp) h
 
 /-- The differential into degree `0` of a complex concentrated in degrees `≥ 0` vanishes. -/
-private theorem d_neg_one_zero_of_isStrictlyGE (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] :
+private theorem _root_.Stacks.HomologicalComplex.d_neg_one_zero_of_isStrictlyGE (K : CochainComplex C ℤ) [K.IsStrictlyGE 0] :
     K.d (-1) 0 = 0 :=
   (K.isZero_of_isStrictlyGE 0 (-1) (by omega)).eq_of_src _ _
 
 /-- The image of a complex in degrees `≥ 0` under an additive functor has `H⁰` equal to its
 degree-zero cycles. -/
-private theorem isIso_homologyπ_zero_map (F : C ⥤ D) [F.Additive] (K : CochainComplex C ℤ)
+private theorem _root_.Stacks.HomologicalComplex.isIso_homologyπ_zero_map (F : C ⥤ D) [F.Additive] (K : CochainComplex C ℤ)
     [K.IsStrictlyGE 0] :
     IsIso (((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K).homologyπ 0) :=
-  isIso_homologyπ_zero _ (by
+  Stacks.HomologicalComplex.isIso_homologyπ_zero _ (by
     change F.map (K.d (-1) 0) = 0
-    rw [d_neg_one_zero_of_isStrictlyGE, F.map_zero])
+    rw [Stacks.HomologicalComplex.d_neg_one_zero_of_isStrictlyGE, F.map_zero])
 
 /-- **A left exact functor is bijective on `H⁰` along a quasi-isomorphism of complexes in degrees
 `≥ 0`.** Both `H⁰` are the kernels of the first differential, which the functor preserves. -/
-theorem isIso_homologyMap_mapHomologicalComplex_zero_of_isStrictlyGE (F : C ⥤ D) [F.Additive]
+theorem _root_.Stacks.HomologicalComplex.isIso_homologyMap_mapHomologicalComplex_zero_of_isStrictlyGE (F : C ⥤ D) [F.Additive]
     [PreservesFiniteLimits F] {K L : CochainComplex C ℤ} [K.IsStrictlyGE 0] [L.IsStrictlyGE 0]
     (φ : K ⟶ L) [QuasiIsoAt φ 0] :
     IsIso (homologyMap ((F.mapHomologicalComplex (ComplexShape.up ℤ)).map φ) 0) := by
-  have := isIso_homologyπ_zero K (d_neg_one_zero_of_isStrictlyGE K)
-  have := isIso_homologyπ_zero L (d_neg_one_zero_of_isStrictlyGE L)
-  have := isIso_homologyπ_zero_map F K
-  have := isIso_homologyπ_zero_map F L
+  have := Stacks.HomologicalComplex.isIso_homologyπ_zero K (Stacks.HomologicalComplex.d_neg_one_zero_of_isStrictlyGE K)
+  have := Stacks.HomologicalComplex.isIso_homologyπ_zero L (Stacks.HomologicalComplex.d_neg_one_zero_of_isStrictlyGE L)
+  have := Stacks.HomologicalComplex.isIso_homologyπ_zero_map F K
+  have := Stacks.HomologicalComplex.isIso_homologyπ_zero_map F L
   have hc : IsIso (cyclesMap φ 0) := by
     have e : cyclesMap φ 0 = K.homologyπ 0 ≫ homologyMap φ 0 ≫ inv (L.homologyπ 0) := by
       rw [homologyπ_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]

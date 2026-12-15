@@ -84,13 +84,13 @@ theorem isZero_rightDerivedPlus_moduleGlobalSections_of_affine_base_of_isQuasico
     [CompactSpace (X₀ : Type u)] [QuasiSeparatedSpace (X₀ : Type u)] {d : ℕ}
     (hfib : ∀ s : Y₀, topologicalKrullDim (g.fiber s) ≤ (d : WithBot ℕ∞))
     (F : X₀.Modules) [F.IsQuasicoherent] {p : ℕ} (hp : d < p) :
-    IsZero (((Stacks.Cohomology.AffineBase.moduleGlobalSections X₀).rightDerivedPlus
-      (p : ℤ)).obj F) := by
+    IsZero (((CategoryTheory.Functor.rightDerivedPlus (Stacks.Cohomology.AffineBase.moduleGlobalSections X₀)
+      (p : ℤ))).obj F) := by
   have : IsLocallyNoetherian X₀ := LocallyOfFiniteType.isLocallyNoetherian g
   refine
     TopDegreeBaseChange.isZero_rightDerivedPlus_moduleGlobalSections_of_forall_isFinitePresentation
       X₀ p F fun G hG => ?_
-  have : G.IsCoherent := CoherenceCriteria.isCoherent_of_isFinitePresentation G hG
+  have : (Root.SheafOfModules.IsCoherent G) := CoherenceCriteria.isCoherent_of_isFinitePresentation G hG
   rw [Stacks.Cohomology.AffineBase.isZero_rightDerivedPlus_moduleGlobalSections_iff_isZero_Hgroup,
     ← Stacks.Cohomology.ModuleComparison.isZero_rightDerived_evaluation_iff_isZero_hgroup
       (R := X₀.ringCatSheaf) (U := ⊤) p G]
@@ -116,9 +116,9 @@ theorem isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_of_isQuasicoherent
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] [IsLocallyNoetherian Y] (y : Y) (d : ℕ)
     (hdim : topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞))
     (F : X.Modules) [F.IsQuasicoherent] (p : ℤ) (hp : (d : ℤ) < p) :
-    IsZero ((((Scheme.Modules.pushforward f).rightDerivedPlus p).obj F).presheaf.stalk y) := by
+    IsZero ((((CategoryTheory.Functor.rightDerivedPlus (Scheme.Modules.pushforward f) p)).obj F).presheaf.stalk y) := by
   obtain ⟨V, hyV, hVaff, hVdim⟩ :=
-    _root_.AlgebraicGeometry.exists_isAffineOpen_forall_topologicalKrullDim_fiber_le f
+    exists_isAffineOpen_forall_topologicalKrullDim_fiber_le f
       f.isClosedMap y d hdim
   let : IsAffine V.toScheme := hVaff
   have : CompactSpace ((f ⁻¹ᵁ V).toScheme : Type u) :=
@@ -135,7 +135,7 @@ theorem isZero_stalk_rightDerivedPlus_of_fiber_dimension_le_of_isQuasicoherent
     (TopDegreeBaseChange.isZero_rightDerivedPlus_pushforward_of_isZero_cohomology
       (f ∣_ V) (n : ℤ) _ ?_)
   exact isZero_rightDerivedPlus_moduleGlobalSections_of_affine_base_of_isQuasicoherent (f ∣_ V)
-    (fun s => _root_.AlgebraicGeometry.topologicalKrullDim_fiber_morphismRestrict_le f V d
+    (fun s => topologicalKrullDim_fiber_morphismRestrict_le f V d
       (fun z hz => hVdim z hz) s) _ hn
 
 end Stacks.AlgebraicGeometry.FibreDimension

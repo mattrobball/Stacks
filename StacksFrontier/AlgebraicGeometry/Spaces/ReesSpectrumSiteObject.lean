@@ -29,41 +29,43 @@ the site over `S`.
 * [Stacks Project, Tag 02O8](https://stacks.math.columbia.edu/tag/02O8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
-variable (T : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+variable (T : BigFppfOver B S hS) [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
 
 /-- The morphism of schemes `Spec A[Jt] ⟶ T₀` for an ideal `J` of `A = Γ(T₀, ⊤)`. -/
 def reesSpectrumMap (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
-    Spec (.of (reesAlgebra J)) ⟶ (BigFppfOver.toScheme B S hS).obj T :=
-  Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
+    AlgebraicGeometry.Spec (.of (reesAlgebra J)) ⟶ (BigFppfOver.toScheme B S hS).obj T :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)
     (reesAlgebra J))) ≫ ((BigFppfOver.toScheme B S hS).obj T).isoSpec.inv
 
 /-- The morphism `Spec A[Jt] ⟶ T₀` is quasi-compact. -/
 instance (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) :
-    QuasiCompact (reesSpectrumMap B S hS T J) := by
+    AlgebraicGeometry.QuasiCompact (reesSpectrumMap B S hS T J) := by
   unfold reesSpectrumMap
   infer_instance
 
 /-- For a finitely generated ideal `J`, the morphism `Spec A[Jt] ⟶ T₀` is locally of finite
 type. -/
 theorem locallyOfFiniteType_reesSpectrumMap (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
-    (hJ : J.FG) : LocallyOfFiniteType (reesSpectrumMap B S hS T J) := by
+    (hJ : J.FG) : AlgebraicGeometry.LocallyOfFiniteType (reesSpectrumMap B S hS T J) := by
   have hft : Algebra.FiniteType Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) (reesAlgebra J) :=
     (Subalgebra.fg_iff_finiteType _).mp (reesAlgebra.fg hJ)
   have : (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) (reesAlgebra J)).FiniteType :=
     RingHom.finiteType_algebraMap.mpr hft
-  have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (algebraMap Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) (reesAlgebra J)))) :=
-    (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).mpr this
+    (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.LocallyOfFiniteType)).mpr this
   unfold reesSpectrumMap
   infer_instance
 
@@ -82,7 +84,7 @@ def reesSpectrumOver (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) (h
 theorem toScheme_obj_reesSpectrumOver (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤))
     (hJ : J.FG) :
     (BigFppfOver.toScheme B S hS).obj (reesSpectrumOver B S hS T J hJ) =
-      Spec (.of (reesAlgebra J)) :=
+      AlgebraicGeometry.Spec (.of (reesAlgebra J)) :=
   rfl
 
 /-- The morphism `Spec A[Jt] ⟶ T` of the site. -/
@@ -101,17 +103,18 @@ theorem toScheme_map_reesSpectrumSiteHom (J : Ideal Γ((BigFppfOver.toScheme B S
 
 /-- The underlying scheme of `reesSpectrumOver B S hS T J hJ` is affine. -/
 instance (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) (hJ : J.FG) :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (reesSpectrumOver B S hS T J hJ)) :=
-  inferInstanceAs (IsAffine (Spec (.of (reesAlgebra J))))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (reesSpectrumOver B S hS T J hJ)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of (reesAlgebra J))))
 
 /-- If `A` is Noetherian, then the underlying scheme of `reesSpectrumOver B S hS T J hJ` is locally
 Noetherian. -/
 theorem isLocallyNoetherian_reesSpectrumOver
     [IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)]
     (J : Ideal Γ((BigFppfOver.toScheme B S hS).obj T, ⊤)) (hJ : J.FG) :
-    IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (reesSpectrumOver B S hS T J hJ)) := by
-  exact inferInstanceAs (IsLocallyNoetherian (Spec (.of (reesAlgebra J))))
+    AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj (reesSpectrumOver B S hS T J hJ)) := by
+  exact inferInstanceAs (AlgebraicGeometry.IsLocallyNoetherian (AlgebraicGeometry.Spec (.of (reesAlgebra J))))
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

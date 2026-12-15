@@ -108,13 +108,15 @@ would make it one is not constructed in this library.
 * [Stacks Project, Tag 0APN](https://stacks.math.columbia.edu/tag/0APN)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -179,9 +181,9 @@ over itself, so its cardinality is bounded by that of its residue field. -/
 private theorem contains_spec_of_isArtinianRing_of_residueFieldEquiv
     (B : BigFppfSite.{u}) {R K : Type u}
     [CommRing R] [IsLocalRing R] [IsArtinianRing R] [CommRing K]
-    (hK : (Spec (.of K)).size < B.cutoff)
+    (hK : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of K))) < B.cutoff)
     (e : IsLocalRing.ResidueField R ≃+* K) :
-    B.Contains (Spec (.of R)) := by
+    B.Contains (AlgebraicGeometry.Spec (.of R)) := by
   have hR := cardinalMk_le_max_residueField_of_isFiniteLength
     ((isArtinianRing_iff_isFiniteLength R).mp inferInstance)
   rw [Cardinal.mk_congr e.toEquiv] at hR
@@ -209,48 +211,48 @@ private noncomputable def residueFieldEquivOfSurjective
 induced morphism of spectra. -/
 theorem specMap_ker_sq_eq_bot {R' R : CommRingCat.{u}}
     (φ : R' ⟶ R) (hker : RingHom.ker φ.hom ^ 2 = ⊥) :
-    RingHom.ker (Spec.map φ).appTop.hom ^ 2 = ⊥ := by
-  let : IsAffine (Spec R') := inferInstance
+    RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom ^ 2 = ⊥ := by
+  let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R') := inferInstance
   have hkerApp :
-      RingHom.ker (Spec.map φ).appTop.hom =
-        (RingHom.ker φ.hom).comap (Scheme.ΓSpecIso R').hom.hom := by
+      RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom =
+        (RingHom.ker φ.hom).comap (AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom := by
     calc
-      _ = RingHom.ker ((Scheme.ΓSpecIso R).hom.hom.comp
-          (Spec.map φ).appTop.hom) :=
+      _ = RingHom.ker ((AlgebraicGeometry.Scheme.ΓSpecIso R).hom.hom.comp
+          (AlgebraicGeometry.Spec.map φ).appTop.hom) :=
         (RingHom.ker_comp_of_injective _
-          (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R).hom).1).symm
-      _ = RingHom.ker (φ.hom.comp (Scheme.ΓSpecIso R').hom.hom) := by
+          (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R).hom).1).symm
+      _ = RingHom.ker (φ.hom.comp (AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom) := by
         rw [← CommRingCat.hom_comp, ← CommRingCat.hom_comp,
-          Scheme.ΓSpecIso_naturality]
+          AlgebraicGeometry.Scheme.ΓSpecIso_naturality]
       _ = _ := (RingHom.comap_ker _ _).symm
   rw [hkerApp]
   apply eq_bot_iff.mpr
-  have hbot : RingHom.ker (Scheme.ΓSpecIso R').hom.hom = ⊥ :=
+  have hbot : RingHom.ker (AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom = ⊥ :=
     (RingHom.injective_iff_ker_eq_bot _).mp
-      (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso R').hom).1
+      (ConcreteCategory.bijective_of_isIso (AlgebraicGeometry.Scheme.ΓSpecIso R').hom).1
   simpa [hker, ← RingHom.ker_eq_comap_bot, hbot] using
     (Ideal.le_comap_pow (K := RingHom.ker φ.hom)
-      (f := (Scheme.ΓSpecIso R').hom.hom) 2)
+      (f := (AlgebraicGeometry.Scheme.ΓSpecIso R').hom.hom) 2)
 
 /-- A morphism of the big fppf site over `S` whose underlying morphism of schemes is, up to
 isomorphisms of its source and target, the map of spectra induced by a surjection of rings with
 square-zero kernel, is a square-zero closed immersion. -/
 theorem isSquareZeroClosedImmersion_of_specMap
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {R' R : CommRingCat.{u}} (φ : R' ⟶ R)
     (hsurj : Function.Surjective φ.hom)
     (hker : RingHom.ker φ.hom ^ 2 = ⊥)
     (T T' : BigFppfOver B S hS) (i : T ⟶ T')
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R')
-    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv) :
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R')
+    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv) :
     IsSquareZeroClosedImmersion B S hS i := by
   let Tₛ := (BigFppfOver.toScheme B S hS).obj T
   let T'ₛ := (BigFppfOver.toScheme B S hS).obj T'
-  let : IsAffine Tₛ := IsAffine.of_isIso e.hom
-  let : IsAffine T'ₛ := IsAffine.of_isIso e'.hom
-  let : IsAffine (Spec R) := inferInstance
-  let : IsAffine (Spec R') := inferInstance
+  let : AlgebraicGeometry.IsAffine Tₛ := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  let : AlgebraicGeometry.IsAffine T'ₛ := AlgebraicGeometry.IsAffine.of_isIso e'.hom
+  let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R) := inferInstance
+  let : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec R') := inferInstance
   let : IsIso e.hom := e.isIso_hom
   let : IsIso e'.inv := e'.isIso_inv
   let : IsIso e.hom.appTop := by
@@ -259,50 +261,50 @@ theorem isSquareZeroClosedImmersion_of_specMap
   let : IsIso e'.inv.appTop := by
     change IsIso (e'.inv.app ⊤)
     infer_instance
-  let _ : _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map φ) :=
-    IsClosedImmersion.spec_of_surjective φ hsurj
+  let _ : _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ) :=
+    AlgebraicGeometry.IsClosedImmersion.spec_of_surjective φ hsurj
   refine ⟨?_, ?_⟩
   · rw [hi]
     infer_instance
-  · have hSpecSqTop : RingHom.ker (Spec.map φ).appTop.hom ^ 2 = ⊥ :=
+  · have hSpecSqTop : RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom ^ 2 = ⊥ :=
       specMap_ker_sq_eq_bot φ hker
     have hmap :
         ((BigFppfOver.toScheme B S hS).map i).appTop.hom =
           e.hom.appTop.hom.comp
-            ((Spec.map φ).appTop.hom.comp e'.inv.appTop.hom) := by
-      simpa only [Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
+            ((AlgebraicGeometry.Spec.map φ).appTop.hom.comp e'.inv.appTop.hom) := by
+      simpa only [AlgebraicGeometry.Scheme.Hom.comp_appTop, CommRingCat.hom_comp] using
         congrArg (fun g : Tₛ ⟶ T'ₛ => g.appTop.hom) hi
     have heInjective : Function.Injective e.hom.appTop.hom :=
       (ConcreteCategory.bijective_of_isIso e.hom.appTop).1
     have hkerComp :
         RingHom.ker (e.hom.appTop.hom.comp
-          ((Spec.map φ).appTop.hom.comp e'.inv.appTop.hom)) =
-            (RingHom.ker (Spec.map φ).appTop.hom).comap e'.inv.appTop.hom := by
+          ((AlgebraicGeometry.Spec.map φ).appTop.hom.comp e'.inv.appTop.hom)) =
+            (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom).comap e'.inv.appTop.hom := by
       rw [RingHom.ker_comp_of_injective _ heInjective, RingHom.comap_ker]
     have hkerSq :
         RingHom.ker ((BigFppfOver.toScheme B S hS).map i).appTop.hom ^ 2 = ⊥ := by
       let ρ := (asIso e'.inv.appTop).commRingCatIsoToRingEquiv
       have hρ : e'.inv.appTop.hom = (ρ : _ →+* _) := rfl
       have hcomap :
-          (RingHom.ker (Spec.map φ).appTop.hom).comap e'.inv.appTop.hom =
-            (RingHom.ker (Spec.map φ).appTop.hom).map ρ.symm := by
+          (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom).comap e'.inv.appTop.hom =
+            (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom).map ρ.symm := by
         rw [hρ]
         exact (Ideal.map_symm ρ).symm
       rw [hmap, hkerComp]
       calc
-        _ = (RingHom.ker (Spec.map φ).appTop.hom).map ρ.symm ^ 2 := by rw [hcomap]
-        _ = (RingHom.ker (Spec.map φ).appTop.hom ^ 2).map ρ.symm := by rw [Ideal.map_pow]
+        _ = (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom).map ρ.symm ^ 2 := by rw [hcomap]
+        _ = (RingHom.ker (AlgebraicGeometry.Spec.map φ).appTop.hom ^ 2).map ρ.symm := by rw [Ideal.map_pow]
         _ = ⊥ := by rw [hSpecSqTop]; simp
-    apply Scheme.IdealSheafData.ext_of_isAffine
+    apply AlgebraicGeometry.Scheme.IdealSheafData.ext_of_isAffine
     change (((BigFppfOver.toScheme B S hS).map i).ker.ideal
-      ⟨⊤, isAffineOpen_top T'ₛ⟩) ^ 2 = ⊥
+      ⟨⊤, AlgebraicGeometry.isAffineOpen_top T'ₛ⟩) ^ 2 = ⊥
     rw [AlgebraicGeometry.Scheme.ker_of_isAffine]
-    simpa [Scheme.IdealSheafData.ideal_pow, Scheme.IdealSheafData.ideal_bot,
-      Scheme.IdealSheafData.ofIdealTop] using hkerSq
+    simpa [AlgebraicGeometry.Scheme.IdealSheafData.ideal_pow, AlgebraicGeometry.Scheme.IdealSheafData.ideal_bot,
+      AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop] using hkerSq
 
 /-! ### The pointwise lifting condition -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The infinitesimal lifting property of a morphism of algebraic spaces at a point of its
 source, against a class of ring maps.
@@ -315,9 +317,9 @@ abbrev LiftsAt {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) (x : 
     (extension : ∀ ⦃R' R : CommRingCat.{u}⦄, (R' ⟶ R) → Prop) : Prop :=
   ∀ ⦃R' R : CommRingCat.{u}⦄ (φ : R' ⟶ R), extension φ →
     ∀ (T T' : BigFppfOver B S hS) (i : T ⟶ T')
-      (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-      (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R'),
-      (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv →
+      (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+      (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R'),
+      (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv →
       ∀ [IsLocalRing R] (p : FieldValuedPoint B S hS (yoneda.obj T)),
         schemePoint B S hS T p = e.inv (IsLocalRing.closedPoint R) →
         ∀ (α : yoneda.obj T ⟶ X) (β : yoneda.obj T' ⟶ Y),
@@ -372,8 +374,8 @@ private theorem liftsAt_of_formallySmooth
   have hsq : InfinitesimalLifting.IsSquareZeroSurjection φ := hextension φ hφ
   have hsite : IsSquareZeroClosedImmersion B S hS i :=
     isSquareZeroClosedImmersion_of_specMap B S hS φ hsq.2.2.1 hsq.2.2.2 T T' i e e' hi
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso e.hom
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := IsAffine.of_isIso e'.hom
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := AlgebraicGeometry.IsAffine.of_isIso e'.hom
   obtain ⟨z, hz⟩ := hformal T T' ‹_› ‹_› i hsite (yonedaEquiv α) (yonedaEquiv β)
     ((app_yonedaEquiv_eq_map_iff B S hS f i α β).mpr hcomm)
   obtain ⟨γ, rfl⟩ := yonedaEquiv.surjective z
@@ -386,7 +388,7 @@ private theorem factorsThrough_of_spec_isLocalRing
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (U : Subfunctor X) (hU : IsOpenSubspace B S hS U)
     (T : BigFppfOver B S hS) (R : CommRingCat.{u}) [IsLocalRing R]
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
     (α : yoneda.obj T ⟶ X) (p : FieldValuedPoint B S hS (yoneda.obj T))
     (hp : schemePoint B S hS T p = e.inv (IsLocalRing.closedPoint R))
     (x : points B S hS X)
@@ -457,7 +459,7 @@ theorem formallySmooth_of_isSmooth (hdescent : FormallySmoothEtaleDescent.{u})
   obtain ⟨V, b, hbSurj, hbEtale⟩ := hY.exists_atlas
   obtain ⟨U, a, ψ, hdiag, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
-  have hψ : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
+  have hψ : AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
     hf U V a b ψ haEtale hbEtale hdiag.symm
   have hψF : FormallySmooth (yoneda.map ψ) :=
     formallySmooth_yoneda_map_of_formallySmoothScheme
@@ -520,17 +522,17 @@ private theorem liftsAt_chartMap
     (H : LiftsAt B S hS f x extension)
     {U V : BigFppfOver B S hS}
     (a : yoneda.obj U ⟶ X) (b : yoneda.obj V ⟶ Y) (h : U ⟶ V)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hb : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hb : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
     (hcomm : yoneda.map h ≫ b = a ≫ f)
     {R' R : CommRingCat.{u}} (φ : R' ⟶ R) (hφ : extension φ)
     (hsq : InfinitesimalLifting.IsSquareZeroSurjection φ)
     (T T' : BigFppfOver B S hS) (i : T ⟶ T')
-    (e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R)
-    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R')
-    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv)
+    (e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R)
+    (e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R')
+    (hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv)
     [IsLocalRing R] (pT : FieldValuedPoint B S hS (yoneda.obj T))
     (hpT : schemePoint B S hS T pT = e.inv (IsLocalRing.closedPoint R))
     (α : yoneda.obj T ⟶ yoneda.obj U) (β : yoneda.obj T' ⟶ yoneda.obj V)
@@ -544,8 +546,8 @@ private theorem liftsAt_chartMap
   have hsolid : (α ≫ a) ≫ f = yoneda.map i ≫ (β ≫ b) := by
     rw [Category.assoc, ← hcomm, ← Category.assoc, hαβ, Category.assoc]
   obtain ⟨γX, hγX⟩ := H φ hφ T T' i e e' hi pT hpT (α ≫ a) (β ≫ b) hcenter hsolid
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := IsAffine.of_isIso e.hom
-  let : IsAffine ((BigFppfOver.toScheme B S hS).obj T') := IsAffine.of_isIso e'.hom
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) := AlgebraicGeometry.IsAffine.of_isIso e.hom
+  let : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T') := AlgebraicGeometry.IsAffine.of_isIso e'.hom
   have haFormal : FormallyEtale a := formallyEtale_of_etale B S hS a ha
   have hbFormal : FormallyEtale b := formallyEtale_of_etale B S hS b hb
   obtain ⟨z, hz, -⟩ := haFormal T T' ‹_› ‹_› i hsite (yonedaEquiv α) (yonedaEquiv γX)
@@ -571,11 +573,11 @@ finite type. -/
 private theorem exists_etaleChartAtPoint_isLocallyNoetherian
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (x : points B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (hFiniteType : IsLocallyOfFiniteType B S hS f) :
     ∃ c : EtaleChartAtPoint B S hS f x,
-      IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.V) ∧
-      LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := by
+      AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.V) ∧
+      AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := by
   obtain ⟨V, b, hbSurj, hbEtale, hVnoeth⟩ := hNoeth
   obtain ⟨U, a, h, hcomm, haSurj, haEtale⟩ :=
     exists_surjective_etale_presentation_lift B S hS hX hY f V b hbSurj hbEtale
@@ -611,23 +613,23 @@ private theorem liftsAgainstResiduallyTrivialSmallExtension_chartMap
   let : IsArtinianRing R := hArtR
   have hsmall : InfinitesimalLifting.IsSmallExtension φ :=
     ⟨hR', hR, hArtR', hArtR, hsurj, hlen⟩
-  let cp : Spec R := IsLocalRing.closedPoint R
-  have hK : (Spec (.of k)).size < B.cutoff := B.residueField_spec_contains U.left.property u
-  let αres : CommRingCat.of k ⟶ CommRingCat.of ((Spec R).residueField cp) :=
+  let cp : AlgebraicGeometry.Spec R := IsLocalRing.closedPoint R
+  have hK : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (.of k))) < B.cutoff := B.residueField_spec_contains U.left.property u
+  let αres : CommRingCat.of k ⟶ CommRingCat.of ((AlgebraicGeometry.Spec R).residueField cp) :=
     (chartX.residueFieldCongr hclosed.symm).hom ≫ α.residueFieldMap cp
   have hαresIso : IsIso αres := by
     let : IsIso (chartX.residueFieldCongr hclosed.symm).hom :=
       (chartX.residueFieldCongr hclosed.symm).isIso_hom
     let : IsIso (α.residueFieldMap cp) := hresIso
     infer_instance
-  let eAlpha : k ≃+* (Spec R).residueField cp := (asIso αres).commRingCatIsoToRingEquiv
+  let eAlpha : k ≃+* (AlgebraicGeometry.Spec R).residueField cp := (asIso αres).commRingCatIsoToRingEquiv
   let eR : IsLocalRing.ResidueField R ≃+* k :=
     (AlgebraicGeometry.residueFieldAtClosedPointEquiv (R := R)).symm.trans eAlpha.symm
-  have hRsite : B.Contains (Spec R) :=
+  have hRsite : B.Contains (AlgebraicGeometry.Spec R) :=
     contains_spec_of_isArtinianRing_of_residueFieldEquiv B hK eR
   let eR' : IsLocalRing.ResidueField R' ≃+* k :=
     (residueFieldEquivOfSurjective φ hsurj).trans eR
-  have hR'site : B.Contains (Spec R') :=
+  have hR'site : B.Contains (AlgebraicGeometry.Spec R') :=
     contains_spec_of_isArtinianRing_of_residueFieldEquiv B hK eR'
   let T₀ : B.Schemes := B.obj hRsite
   let T'₀ : B.Schemes := B.obj hR'site
@@ -635,17 +637,17 @@ private theorem liftsAgainstResiduallyTrivialSmallExtension_chartMap
   let tV : T'₀ ⟶ c.V.left := B.inclusion.preimage β
   let T : BigFppfOver B S hS := Over.mk (tU ≫ U.hom)
   let T' : BigFppfOver B S hS := Over.mk (tV ≫ c.V.hom)
-  let i₀ : T₀ ⟶ T'₀ := B.inclusion.preimage (Spec.map φ)
+  let i₀ : T₀ ⟶ T'₀ := B.inclusion.preimage (AlgebraicGeometry.Spec.map φ)
   have hiBase : i₀ ≫ tV ≫ c.V.hom = tU ≫ U.hom := by
     apply B.inclusion.map_injective
     simp only [Functor.map_comp, i₀, tU, tV, B.inclusion.map_preimage]
-    change Spec.map φ ≫ β ≫ B.inclusion.map c.V.hom = α ≫ B.inclusion.map U.hom
+    change AlgebraicGeometry.Spec.map φ ≫ β ≫ B.inclusion.map c.V.hom = α ≫ B.inclusion.map U.hom
     have hcbase : (BigFppfOver.toScheme B S hS).map c.h ≫ B.inclusion.map c.V.hom =
         B.inclusion.map U.hom := by
       change B.inclusion.map c.h.left ≫ B.inclusion.map c.V.hom = B.inclusion.map U.hom
       rw [← B.inclusion.map_comp, c.h.w]
     calc
-      Spec.map φ ≫ β ≫ B.inclusion.map c.V.hom =
+      AlgebraicGeometry.Spec.map φ ≫ β ≫ B.inclusion.map c.V.hom =
           α ≫ (BigFppfOver.toScheme B S hS).map c.h ≫ B.inclusion.map c.V.hom := by
             simpa only [Category.assoc] using
               congrArg (fun g => g ≫ B.inclusion.map c.V.hom) hcomm.symm
@@ -663,14 +665,14 @@ private theorem liftsAgainstResiduallyTrivialSmallExtension_chartMap
     exact hcomm
   have hαβ : yoneda.map aT ≫ yoneda.map c.h = yoneda.map i ≫ yoneda.map bT' := by
     simpa only [Functor.map_comp] using congrArg yoneda.map hsiteSq
-  let e : (BigFppfOver.toScheme B S hS).obj T ≅ Spec R := Iso.refl _
-  let e' : (BigFppfOver.toScheme B S hS).obj T' ≅ Spec R' := Iso.refl _
-  have hi' : (BigFppfOver.toScheme B S hS).map i = Spec.map φ := by
-    change B.inclusion.map i₀ = Spec.map φ
+  let e : (BigFppfOver.toScheme B S hS).obj T ≅ AlgebraicGeometry.Spec R := Iso.refl _
+  let e' : (BigFppfOver.toScheme B S hS).obj T' ≅ AlgebraicGeometry.Spec R' := Iso.refl _
+  have hi' : (BigFppfOver.toScheme B S hS).map i = AlgebraicGeometry.Spec.map φ := by
+    change B.inclusion.map i₀ = AlgebraicGeometry.Spec.map φ
     exact B.inclusion.map_preimage _
-  have hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ Spec.map φ ≫ e'.inv := by
+  have hi : (BigFppfOver.toScheme B S hS).map i = e.hom ≫ AlgebraicGeometry.Spec.map φ ≫ e'.inv := by
     rw [hi']
-    change Spec.map φ = 𝟙 (Spec R) ≫ Spec.map φ ≫ 𝟙 (Spec R')
+    change AlgebraicGeometry.Spec.map φ = 𝟙 (AlgebraicGeometry.Spec R) ≫ AlgebraicGeometry.Spec.map φ ≫ 𝟙 (AlgebraicGeometry.Spec R')
     simp
   have haT : (BigFppfOver.toScheme B S hS).map aT = α := by
     change B.inclusion.map tU = α
@@ -679,8 +681,8 @@ private theorem liftsAgainstResiduallyTrivialSmallExtension_chartMap
     change B.inclusion.map tV = β
     exact B.inclusion.map_preimage
       (show B.inclusion.obj T'₀ ⟶ B.inclusion.obj c.V.left from β)
-  let j : Spec (.of k) ⟶ Spec R :=
-    Spec.map (asIso αres).inv ≫ (Spec R).fromSpecResidueField cp
+  let j : AlgebraicGeometry.Spec (.of k) ⟶ AlgebraicGeometry.Spec R :=
+    AlgebraicGeometry.Spec.map (asIso αres).inv ≫ (AlgebraicGeometry.Spec R).fromSpecResidueField cp
   let k₀ : B.Schemes := B.obj hK
   let v : k₀ ⟶ T₀ := B.inclusion.preimage j
   let P : BigFppfOver B S hS := Over.mk (v ≫ T.hom)
@@ -752,14 +754,14 @@ point. -/
 theorem isSmoothAt_of_liftsAt_isSmallExtension
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (x : points B S hS X)
-    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : Scheme.{u} => IsLocallyNoetherian Z))
+    (hNoeth : HasEtaleLocalProperty B S hS Y (fun Z : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Z))
     (hFiniteType : IsLocallyOfFiniteType B S hS f)
     (hlift : LiftsAt B S hS f x fun ⦃_ _⦄ φ => InfinitesimalLifting.IsSmallExtension φ) :
     IsSmoothAt B S hS f x := by
   obtain ⟨c, hVnoeth, hft⟩ :=
     exists_etaleChartAtPoint_isLocallyNoetherian B S hS hX hY f x hNoeth hFiniteType
-  let _ : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.V) := hVnoeth
-  let _ : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hft
+  let _ : AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj c.V) := hVnoeth
+  let _ : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map c.h) := hft
   have hchart : InfinitesimalLifting.SmoothAt ((BigFppfOver.toScheme B S hS).map c.h)
       (c.sourcePoint B S hS) :=
     ((InfinitesimalLifting.infinitesimal_lifting_criterion_for_smoothness
@@ -768,7 +770,7 @@ theorem isSmoothAt_of_liftsAt_isSmallExtension
   rw [isSmoothAt_iff_holdsOnEveryEtaleChartAtPoint B S hS hX hY f x,
     holdsOnEveryEtaleChartAtPoint_iff_of_chart B S hS _
       (MorphismOfGerms.hasRepresentativeWithProperty_isEtaleLocalOnSourceAndTarget
-        (@Smooth.{u} : MorphismProperty Scheme.{u}) Smooth.isEtaleLocalOnSourceAndTarget) f x c]
+        (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) Smooth.isEtaleLocalOnSourceAndTarget) f x c]
   exact (smoothAt_iff_hasRepresentativeWithProperty
     ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS)).mp hchart
 
@@ -777,3 +779,4 @@ theorem isSmoothAt_of_liftsAt_isSmallExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

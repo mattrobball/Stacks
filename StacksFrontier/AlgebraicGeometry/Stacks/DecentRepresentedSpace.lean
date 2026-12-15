@@ -39,25 +39,27 @@ definition of decency.
 * [Stacks Project, Tag 0GW1](https://stacks.math.columbia.edu/tag/0GW1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A decent category fibred in groupoids represented by an algebraic space has decent
 representing space.** If `𝒴` is decent (**Stacks 0GW1**) and represented by the algebraic space
 `F`, then `F` is decent (**Stacks 03I8**). -/
 theorem isDecentSpace_of_isDecent_representing
-    (𝒴 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS))
     (h𝒴 : IsDecent B S hS 𝒴)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒴.val.p
-      (presheafOfCategories (F ⋙ typeToCat)).p) :
+      (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) :
     Space.IsDecentSpace B S hS F := by
   intro x
   refine Space.hasQuasiCompactMonomorphicFieldRepresentative_of_hasQuasiCompactFieldRepresentative
@@ -66,8 +68,8 @@ theorem isDecentSpace_of_isDecent_representing
   have hφ : Function.Bijective φ := bijective_spacePointMap_representing B S hS F 𝒴 e
   obtain ⟨q, hq, hrep, hqc⟩ := h𝒴 (φ x)
   let eQ : StacksRepresentableCFG.EquivalenceOver (schemeFibredCategory B S hS q.base).val.p
-      (presheafOfCategories (yoneda.obj q.base ⋙ typeToCat)).p :=
-    PresheafOfCategories.sliceElementsEquivalenceOver q.base
+      (CategoryTheory.presheafOfCategories (yoneda.obj q.base ⋙ typeToCat)).p :=
+    CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver q.base
   let a := fieldValuedPointMorphism B S hS 𝒴 q
   let : (Space.quasiCompactProperty B S hS).IsLocalAtTarget
       (Space.Topology.fppf.precoverage.{u, u} B S hS) :=
@@ -94,7 +96,7 @@ theorem isDecentSpace_of_isDecent_representing
         (spaceFieldValuedPoint B S hS _ (baseSpacePoint B S hS q)))) = _
     refine (class_eq_class_iff_hasCommonExtension B S hS 𝒴.val 𝒴.property _ _).2
       ⟨_, ⟨𝟙 _⟩, ⟨?_⟩⟩
-    exact (Functor.TwoYoneda.chosenLift 𝒴.val.p 𝒴.property q.base ⟨q.obj, q.over⟩
+    exact (CategoryTheory.Functor.TwoYoneda.chosenLift 𝒴.val.p 𝒴.property q.base ⟨q.obj, q.over⟩
       (Over.mk (spectrumSiteObjectIso B S hS q).hom)).φ
   · have hv : yonedaEquiv.symm (spectrumSiteObjectIso B S hS q).hom =
         yoneda.map (spectrumSiteObjectIso B S hS q).hom :=
@@ -113,3 +115,4 @@ theorem isDecentSpace_of_isDecent_representing
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

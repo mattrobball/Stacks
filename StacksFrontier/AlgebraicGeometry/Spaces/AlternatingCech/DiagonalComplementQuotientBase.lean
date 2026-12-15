@@ -70,15 +70,17 @@ morphism through the quotient is then
 * [Stacks Project, Tag 0AHD](https://stacks.math.columbia.edu/tag/0AHD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space.SpacesEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X) (n : ℕ)
     (hsep : IsSeparated B S hS U.obj.hom.hom)
 
@@ -245,3 +247,4 @@ end Quotient
 end AlgebraicGeometry.Space.SpacesEtale
 
 end
+end Stacks

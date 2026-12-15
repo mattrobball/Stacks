@@ -104,6 +104,7 @@ needs it for an arbitrary `γ`, since the index types of a presentation are unre
 * [Stacks Project, Section 17.21](https://stacks.math.columbia.edu/tag/01CF)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w u v₁ u₁
@@ -117,7 +118,7 @@ variable {D : Type u₁} [Category.{v₁} D] [HasZeroMorphisms D] {β : Type w} 
 
 /-- A coproduct of zero composites is zero. -/
 lemma sigmaMap_comp_sigmaMap_eq_zero (hfg : ∀ b, f b ≫ g b = 0) :
-    Sigma.map f ≫ Sigma.map g = 0 := by
+    Limits.Sigma.map f ≫ Limits.Sigma.map g = 0 := by
   rw [Sigma.map_comp_map]
   ext b
   simp [hfg b]
@@ -126,19 +127,19 @@ lemma sigmaMap_comp_sigmaMap_eq_zero (hfg : ∀ b, f b ≫ g b = 0) :
 commuting with colimits, and in particular needs no exactness of coproducts. -/
 noncomputable def isCokernelSigmaMap {hfg : ∀ b, f b ≫ g b = 0}
     (h : ∀ b, IsColimit (CokernelCofork.ofπ (g b) (hfg b))) :
-    IsColimit (CokernelCofork.ofπ (f := Sigma.map f) (Sigma.map g)
+    IsColimit (CokernelCofork.ofπ (f := Limits.Sigma.map f) (Limits.Sigma.map g)
       (sigmaMap_comp_sigmaMap_eq_zero f g hfg)) := by
-  have hc : ∀ (s : CokernelCofork (Sigma.map f)) (b : β),
+  have hc : ∀ (s : CokernelCofork (Limits.Sigma.map f)) (b : β),
       f b ≫ Sigma.ι B b ≫ Cofork.π s = 0 := fun s b => by
     rw [← Category.assoc, ← Sigma.ι_map, Category.assoc, CokernelCofork.condition, comp_zero]
-  have key : ∀ (s : CokernelCofork (Sigma.map f)) (b : β),
+  have key : ∀ (s : CokernelCofork (Limits.Sigma.map f)) (b : β),
       g b ≫ (h b).desc (CokernelCofork.ofπ (Sigma.ι B b ≫ Cofork.π s) (hc s b)) =
         Sigma.ι B b ≫ Cofork.π s := fun s b => Cofork.IsColimit.π_desc (h b)
   refine Cofork.IsColimit.mk _
     (fun s => Sigma.desc fun b => (h b).desc (CokernelCofork.ofπ _ (hc s b)))
     (fun s => Sigma.hom_ext _ _ fun b => ?_) (fun s m hm => Sigma.hom_ext _ _ fun b => ?_)
   · rw [Cofork.π_ofπ, Sigma.ι_map_assoc, Sigma.ι_comp_desc, key s b]
-  · have hm' : Sigma.map g ≫ m = Cofork.π s := by rw [← hm, Cofork.π_ofπ]
+  · have hm' : Limits.Sigma.map g ≫ m = Cofork.π s := by rw [← hm, Cofork.π_ofπ]
     rw [Sigma.ι_comp_desc]
     refine Cofork.IsColimit.hom_ext (h b) ?_
     rw [Cofork.π_ofπ, key s b, ← hm', Sigma.ι_map_assoc]
@@ -146,6 +147,7 @@ noncomputable def isCokernelSigmaMap {hfg : ∀ b, f b ≫ g b = 0}
 end CategoryTheory.Limits
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}}
 
@@ -161,13 +163,13 @@ presented sheaf of modules. Mathlib spells this out inside
 `SheafOfModules.Presentation.isColimit`; naming it lets that statement be restated at a folded
 spelling, which is what the coproduct construction below consumes. -/
 noncomputable def Presentation.relationsHom (p : M.Presentation) :
-    free (R := R) p.relations.I ⟶ free (R := R) p.generators.I :=
-  (freeHomEquiv _).symm p.relations.s ≫ kernel.ι p.generators.π
+    _root_.SheafOfModules.free (R := R) p.relations.I ⟶ _root_.SheafOfModules.free (R := R) p.generators.I :=
+  (_root_.SheafOfModules.freeHomEquiv _).symm p.relations.s ≫ kernel.ι p.generators.π
 
 /-- `Presentation.relationsHom` followed by the generators' projection `π` is zero. -/
 @[simp]
 lemma Presentation.relationsHom_comp_π (p : M.Presentation) :
-    p.relationsHom ≫ p.generators.π = 0 := by
+    (relationsHom p) ≫ p.generators.π = 0 := by
   simp [Presentation.relationsHom]
 
 /-- `SheafOfModules.Presentation.isColimit` written with
@@ -175,8 +177,8 @@ lemma Presentation.relationsHom_comp_π (p : M.Presentation) :
 `:=` below is where that is crossed: a goal mixing the two spellings is not type-correct at
 `implicit` transparency, so no rewrite may cross it. -/
 noncomputable def Presentation.isColimitRelationsHom (p : M.Presentation) :
-    IsColimit (CokernelCofork.ofπ (f := p.relationsHom) p.generators.π
-      p.relationsHom_comp_π) :=
+    IsColimit (CokernelCofork.ofπ (f := (relationsHom p)) p.generators.π
+      (relationsHom_comp_π p)) :=
   p.isColimit
 
 end Presentation
@@ -191,23 +193,23 @@ variable [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrp
 /-- **A coproduct of presented sheaves of modules is presented**, by the sigma type of the
 generators and the sigma type of the relations of the summands. -/
 noncomputable def Presentation.coprod (p : ∀ n, (P n).Presentation)
-    [HasCoproduct fun n => free (R := R) (p n).relations.I]
-    [HasCoproduct fun n => free (R := R) (p n).generators.I] :
+    [HasCoproduct fun n => _root_.SheafOfModules.free (R := R) (p n).relations.I]
+    [HasCoproduct fun n => _root_.SheafOfModules.free (R := R) (p n).generators.I] :
     (∐ P).Presentation :=
-  presentationOfIsCokernelFree
+  _root_.SheafOfModules.presentationOfIsCokernelFree
     ((freeSigmaIso (O := R) fun n => (p n).relations.I).inv ≫
-      Limits.Sigma.map (fun n => (p n).relationsHom) ≫
+      Limits.Sigma.map (fun n => (relationsHom (p n))) ≫
         (freeSigmaIso (O := R) fun n => (p n).generators.I).hom)
     ((freeSigmaIso (O := R) fun n => (p n).generators.I).inv ≫
       Limits.Sigma.map fun n => (p n).generators.π)
     (by
-      have h0 := sigmaMap_comp_sigmaMap_eq_zero (fun n => (p n).relationsHom)
-        (fun n => (p n).generators.π) fun n => (p n).relationsHom_comp_π
+      have h0 := CategoryTheory.Limits.sigmaMap_comp_sigmaMap_eq_zero (fun n => (relationsHom (p n)))
+        (fun n => (p n).generators.π) fun n => (relationsHom_comp_π (p n))
       simp [h0])
     (by
       refine IsCokernel.ofIso _
-        (isCokernelSigmaMap (fun n => (p n).relationsHom) (fun n => (p n).generators.π)
-          fun n => (p n).isColimitRelationsHom) _ (freeSigmaIso _) (freeSigmaIso _)
+        (CategoryTheory.Limits.isCokernelSigmaMap (fun n => (relationsHom (p n))) (fun n => (p n).generators.π)
+          fun n => (isColimitRelationsHom (p n))) _ (freeSigmaIso _) (freeSigmaIso _)
           (Iso.refl _) ?_ ?_ <;>
         simp)
 
@@ -237,7 +239,7 @@ noncomputable def QuasicoherentData.ofCoprodPresentations (M : SheafOfModules.{u
     (Q : ∀ i, ι i → SheafOfModules.{u} (R.over (X i))) [∀ i, HasCoproduct (Q i)]
     (p : ∀ (i : I) (n : ι i), (Q i n).Presentation)
     (e : ∀ i, (∐ Q i) ≅ M.over (X i)) :
-    QuasicoherentData.{w} M where
+    _root_.SheafOfModules.QuasicoherentData.{w} M where
   I := I
   X := X
   coversTop := hX
@@ -264,7 +266,7 @@ sheaves of modules on the site itself, with the summands over `X i` the restrict
 noncomputable def QuasicoherentData.coprod {I : Type w} (X : I → C) (hX : J.CoversTop X)
     (p : ∀ (i : I) (n : ι), ((P n).over (X i)).Presentation)
     (e : ∀ i, (∐ fun n => (P n).over (X i)) ≅ (∐ P).over (X i)) :
-    QuasicoherentData.{w} (∐ P) :=
+    _root_.SheafOfModules.QuasicoherentData.{w} (∐ P) :=
   QuasicoherentData.ofCoprodPresentations _ X hX (fun i n => (P n).over (X i)) p e
 
 /-- **A coproduct of sheaves of modules presented over one common covering family is
@@ -283,14 +285,15 @@ theorem isQuasicoherent_coprod [HasBinaryProducts C] {I : Type w} (X : I → C)
     (hX : J.CoversTop X) (p : ∀ (i : I) (n : ι), ((P n).over (X i)).Presentation) :
     (∐ P).IsQuasicoherent := by
   refine isQuasicoherent_coprod_of_coversTop X hX p fun i => ?_
-  have : (overFunctor.{u} R (X i)).IsLeftAdjoint :=
+  have : (_root_.SheafOfModules.overFunctor.{u} R (X i)).IsLeftAdjoint :=
     inferInstanceAs (SheafOfModules.pushforward.{u} (𝟙 (R.over (X i)))).IsLeftAdjoint
-  have : PreservesColimitsOfSize.{u, u} (overFunctor.{u} R (X i)) :=
-    (Adjunction.ofIsLeftAdjoint (overFunctor.{u} R (X i))).leftAdjoint_preservesColimits
-  exact (PreservesCoproduct.iso (overFunctor.{u} R (X i)) P).symm
+  have : PreservesColimitsOfSize.{u, u} (_root_.SheafOfModules.overFunctor.{u} R (X i)) :=
+    (Adjunction.ofIsLeftAdjoint (_root_.SheafOfModules.overFunctor.{u} R (X i))).leftAdjoint_preservesColimits
+  exact (PreservesCoproduct.iso (_root_.SheafOfModules.overFunctor.{u} R (X i)) P).symm
 
 end Quasicoherent
 
 end SheafOfModules
 
 end
+end Stacks

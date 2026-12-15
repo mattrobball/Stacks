@@ -32,9 +32,11 @@ from an étale chart to the family.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -51,8 +53,8 @@ locally of finite type with `X` affine, `w ∈ X`, `y` the point of the fibre `X
 `y` whose zero locus in `N` is `{y}` near `y`. Then there is a closed subscheme `Z` of `X` through
 `w`, principal near `w`, whose fibre over `s` is an effective Cartier divisor near `y`, and which
 is quasi-finite over `S` at a point over `w`. -/
-theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}} [IsAffine X]
-    (g : X ⟶ S) [LocallyOfFiniteType g] (w : X) {N : (g.fiber (g w)).Opens} (hN : IsAffineOpen N)
+theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
+    (g : X ⟶ S) [AlgebraicGeometry.LocallyOfFiniteType g] (w : X) {N : (g.fiber (g w)).Opens} (hN : AlgebraicGeometry.IsAffineOpen N)
     (b : Γ(g.fiber (g w), N)) (hyN : g.asFiber w ∈ N) (hb : IsRegular b)
     (hyb : g.asFiber w ∉ (g.fiber (g w)).basicOpen b) (O : (g.fiber (g w)).Opens)
     (hyO : g.asFiber w ∈ O)
@@ -71,10 +73,10 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
   obtain ⟨γ, hγ⟩ := ι.stalkMap_surjective y (((g.fiber (g w)).presheaf.germ N y hyN).hom b)
   let _ : Algebra Γ(X, ⊤) (X.presheaf.stalk (ι y)) :=
     X.presheaf.algebra_section_stalk (⟨ι y, hιyT⟩ : (⊤ : X.Opens))
-  set q : Ideal Γ(X, ⊤) := ((isAffineOpen_top X).primeIdealOf ⟨ι y, hιyT⟩).asIdeal
-  have _ : q.IsPrime := ((isAffineOpen_top X).primeIdealOf ⟨ι y, hιyT⟩).isPrime
+  set q : Ideal Γ(X, ⊤) := ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨ι y, hιyT⟩).asIdeal
+  have _ : q.IsPrime := ((AlgebraicGeometry.isAffineOpen_top X).primeIdealOf ⟨ι y, hιyT⟩).isPrime
   have _ : IsLocalization.AtPrime (X.presheaf.stalk (ι y)) q :=
-    (isAffineOpen_top X).isLocalization_stalk ⟨ι y, hιyT⟩
+    (AlgebraicGeometry.isAffineOpen_top X).isLocalization_stalk ⟨ι y, hιyT⟩
   obtain ⟨⟨c, ⟨s, hsq⟩⟩, hcs⟩ := IsLocalization.mk'_surjective q.primeCompl γ
   have hcγ : algebraMap Γ(X, ⊤) (X.presheaf.stalk (ι y)) c =
       γ * algebraMap Γ(X, ⊤) (X.presheaf.stalk (ι y)) s := by
@@ -98,7 +100,7 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
   obtain ⟨h', hh'le, hyh'⟩ := hN.exists_basicOpen_le
     (⟨y, ⟨hyW, hysb⟩⟩ : (W ⊓ (g.fiber (g w)).basicOpen sb : (g.fiber (g w)).Opens)) hyN
   set N' : (g.fiber (g w)).Opens := (g.fiber (g w)).basicOpen h'
-  have hN' : IsAffineOpen N' := hN.basicOpen h'
+  have hN' : AlgebraicGeometry.IsAffineOpen N' := hN.basicOpen h'
   have hN'N : N' ≤ N := (g.fiber (g w)).basicOpen_le h'
   have hN'W : N' ≤ W := hh'le.trans inf_le_left
   have hN'sb : N' ≤ (g.fiber (g w)).basicOpen sb := hh'le.trans inf_le_right
@@ -147,7 +149,7 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
       have : y' ∈ (g.fiber (g w)).basicOpen (res b) := by rw [e2]; exact ⟨hy', h⟩
       rw [← e4, e1] at this; exact this.2
   have hbasiccb : (g.fiber (g w)).basicOpen cb = N ⊓ ι ⁻¹ᵁ X.basicOpen c :=
-    Scheme.basicOpen_appLE ι N ⊤ hNT c
+    AlgebraicGeometry.Scheme.basicOpen_appLE ι N ⊤ hNT c
   have hyN' : y ∈ N' := hyh'
   have hwc : w ∉ X.basicOpen c := by
     intro hw
@@ -155,24 +157,24 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
       rw [hbasiccb]; exact ⟨hyN, by rwa [← hιy] at hw⟩
     exact hyb ((hvan y hyN').1 this)
   -- the closed subscheme
-  let Z : X.IdealSheafData := Scheme.IdealSheafData.ofIdealTop (Ideal.span {c})
+  let Z : X.IdealSheafData := AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop (Ideal.span {c})
   have hsuppZ : (Z.support : Set X) = (X.basicOpen c : Set X)ᶜ := by
     ext x
     change x ∈ Z.support ↔ _
-    rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨⊤, isAffineOpen_top X⟩) trivial,
-      Stacks.Divisors.ideal_ofIdealTop_top, Scheme.zeroLocus_span, Scheme.zeroLocus_singleton]
+    rw [AlgebraicGeometry.Scheme.IdealSheafData.mem_support_iff_of_mem (U := ⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩) trivial,
+      Stacks.Divisors.ideal_ofIdealTop_top, AlgebraicGeometry.Scheme.zeroLocus_span, AlgebraicGeometry.Scheme.zeroLocus_singleton]
   have hwZ : w ∈ Z.support := by
     change w ∈ (Z.support : Set X); rw [hsuppZ]; exact hwc
   obtain ⟨z, hz⟩ : w ∈ Set.range Z.subschemeι := by
-    rwa [Scheme.IdealSheafData.range_subschemeι]
-  refine ⟨Z, hwZ, ⟨⟨⊤, isAffineOpen_top X⟩, trivial, ?_⟩, ⟨N', hyN', ?_⟩, z, hz, ?_⟩
+    rwa [AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]
+  refine ⟨Z, hwZ, ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top X⟩, trivial, ?_⟩, ⟨N', hyN', ?_⟩, z, hz, ?_⟩
   · rw [Stacks.Divisors.ideal_ofIdealTop_top]; exact ⟨c, rfl⟩
   · -- the fibre of `Z` on `N'` is cut out by `cb` restricted, a nonzerodivisor
-    have hN'aff : IsAffine N'.toScheme := hN'
-    rw [← Scheme.IdealSheafData.comap_comp]
+    have hN'aff : AlgebraicGeometry.IsAffine N'.toScheme := hN'
+    rw [← AlgebraicGeometry.Scheme.IdealSheafData.comap_comp]
     refine (Stacks.CartierAffineLocalConverse.isEffectiveCartierDivisor_iff_isRegular _).2
-      fun x _ => ⟨⟨⊤, isAffineOpen_top _⟩, trivial, _, ?_,
-        Stacks.Divisors.ideal_comap_ofIdealTop_span (N'.ι ≫ ι) c ⊤ (isAffineOpen_top _)⟩
+      fun x _ => ⟨⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩, trivial, _, ?_,
+        Stacks.Divisors.ideal_comap_ofIdealTop_span (N'.ι ≫ ι) c ⊤ (AlgebraicGeometry.isAffineOpen_top _)⟩
     have hk : N'.ι ''ᵁ (⊤ : N'.toScheme.Opens) ≤ ι ⁻¹ᵁ ⊤ := fun _ _ => trivial
     change IsRegular (((g.fiber (g w)).presheaf.map
       (homOfLE (le_refl (N'.ι ''ᵁ (⊤ : N'.toScheme.Opens)))).op).hom
@@ -190,8 +192,8 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
       (ConcreteCategory.bijective_of_isIso _).1 ?_
     rwa [key5]
   · -- the point over `w` is isolated in its fibre
-    have : LocallyOfFiniteType (Z.subschemeι ≫ g) := inferInstance
-    rw [Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber]
+    have : AlgebraicGeometry.LocallyOfFiniteType (Z.subschemeι ≫ g) := inferInstance
+    rw [AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_iff_isOpen_singleton_asFiber]
     set G := (Z.subschemeι ≫ g).fiber ((Z.subschemeι ≫ g) z)
     set ιG := (Z.subschemeι ≫ g).fiberι ((Z.subschemeι ≫ g) z)
     obtain ⟨U₀, hU₀, hU₀eq⟩ := (isOpen_induced_iff.1 (by
@@ -203,20 +205,20 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
       simp only [Set.mem_singleton_iff, Set.mem_preimage]
       constructor
       · rintro rfl
-        rw [Scheme.Hom.fiberι_asFiber, hz]
+        rw [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber, hz]
         have : y ∈ ι ⁻¹' U₀ := by rw [hU₀eq]; exact ⟨hyO, hyN'⟩
         rwa [Set.mem_preimage, hιy] at this
       · intro he
         set z' := ιG e
         have hz's : (Z.subschemeι ≫ g) z' = (Z.subschemeι ≫ g) z := by
           have := Set.mem_range_self (f := ιG) e
-          rwa [Scheme.Hom.range_fiberι] at this
+          rwa [AlgebraicGeometry.Scheme.Hom.range_fiberι] at this
         have hw'Z : Z.subschemeι z' ∈ (Z.support : Set X) := by
-          rw [← Scheme.IdealSheafData.range_subschemeι]; exact Set.mem_range_self _
+          rw [← AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι]; exact Set.mem_range_self _
         have hw's : g (Z.subschemeι z') = g w := by
           rwa [← hz]
         obtain ⟨y', hy'⟩ : Z.subschemeι z' ∈ Set.range ι := by
-          rwa [hιdef, Scheme.Hom.range_fiberι]
+          rwa [hιdef, AlgebraicGeometry.Scheme.Hom.range_fiberι]
         have hy'U : y' ∈ ι ⁻¹' U₀ := by rwa [Set.mem_preimage, hy']
         rw [hU₀eq] at hy'U
         obtain ⟨hy'O, hy'N'⟩ := hy'U
@@ -231,8 +233,9 @@ theorem exists_idealSheafData_quasiFiniteAt_of_fibre_equation {X S : Scheme.{u}}
           apply Z.subschemeι.isEmbedding.injective
           rw [hz, ← hy', hy'y, hιy]
         apply ιG.isEmbedding.injective
-        rwa [Scheme.Hom.fiberι_asFiber]
+        rwa [AlgebraicGeometry.Scheme.Hom.fiberι_asFiber]
     rw [hE]
     exact (hU₀.preimage Z.subschemeι.continuous).preimage ιG.continuous
 
 end AlgebraicGeometry
+end Stacks

@@ -53,7 +53,7 @@ universe u v r m w i
 
 /-- Flatness of morphisms of schemes, named as a `MorphismProperty` so that the stability
 instances of its precoverage can be located by instance search. -/
-private abbrev flatProp : MorphismProperty Scheme.{u} := @AlgebraicGeometry.Flat
+private abbrev _root_.Stacks.flatProp : MorphismProperty Scheme.{u} := @AlgebraicGeometry.Flat
 
 namespace Stacks.PresheafOfModules
 

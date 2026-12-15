@@ -153,15 +153,17 @@ family of prime divisors whose generic points avoid a nonempty open.
 * [Stacks Project, Tag 0EQ6](https://stacks.math.columbia.edu/tag/0EQ6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 /-! ### The order of vanishing of the image of a unit -/
 
 namespace Ring
+open scoped _root_.Ring
 
 /-- **The order of vanishing of the image of a unit is zero.** If a unit `x` of a total ring of
 fractions of a Noetherian ring `R` of Krull dimension at most one is the image of a unit `r` of
@@ -174,12 +176,13 @@ theorem ordTotalFracInt_eq_zero_of_eq_algebraMap (R : Type*) [CommRing R] [IsNoe
     ordTotalFracInt R x hx = 0 := by
   have hr' : r ∈ nonZeroDivisors R := hr.mem_nonZeroDivisors
   rw [ordTotalFracInt_congr R hx (IsLocalization.map_units K ⟨r, hr'⟩) hxr,
-    ordTotalFracInt_algebraMap R r hr', ord_of_isUnit hr]
+    ordTotalFracInt_algebraMap R r hr', Ring.ord_of_isUnit hr]
   rfl
 
 end Ring
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -187,7 +190,7 @@ attribute [local instance] pointTopology
 
 section WeilForm
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
 variable (hdec : IsDecentSpace B S hS X)
 variable [∀ W : PrimeDivisor B S hS X,
@@ -286,7 +289,7 @@ library in exactly this generality; it is also the Stacks 0EE5 step in the proof
   first set, the prime divisors at whose generic point f is not regular, is
   locallyFinite_primeDivisor_not_isDefinedAt"]
 theorem locallyFinite_principalDivisorCoefficients_ne_zero
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X))
     (emb : ∀ W : PrimeDivisor B S hS X, rationalFunctions B S hS hX →+*
       W.genericTotalFractionRing B S hS hX hdec)
@@ -350,7 +353,7 @@ nonempty open subset of `|X|` over which `f` is invertible. -/
   proved from a nonempty open U over which f is invertible, the datum (U, hUopen, hUne, hreg)
   that is the first sentence of the source's own proof of Stacks 0ENN"]
 def principalWeilDivisorOfRegularLocus
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X))
     (emb : ∀ W : PrimeDivisor B S hS X, rationalFunctions B S hS hX →+*
       W.genericTotalFractionRing B S hS hX hdec)
@@ -502,7 +505,7 @@ Stacks 0ENN proved for all three divisors from a nonempty open subset of `|X|` o
 `f` and `g` are invertible. -/
 @[stacks 0ENQ "div(fg) = div(f) + div(g) in Div(X), local finiteness proved throughout"]
 theorem principalWeilDivisorOfRegularLocus_mul
-    (hN : HasEtaleLocalProperty B S hS X (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+    (hN : HasEtaleLocalProperty B S hS X (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (hirr : IrreducibleSpace (points B S hS X))
     (emb : ∀ W : PrimeDivisor B S hS X, rationalFunctions B S hS hX →+*
       W.genericTotalFractionRing B S hS hX hdec)
@@ -624,7 +627,7 @@ theorem principalDivisorCycleCoefficients_mem_cyclesOfDimension
       if principalDivisorCoefficients D.site D.base D.base_mem hX.1 hdec emb f hf W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     principalDivisorCycleCoefficients D sX hX hdec emb f hf ∈
@@ -651,7 +654,7 @@ def principalDivisorCycle
       if principalDivisorCoefficients D.site D.base D.base_mem hX.1 hdec emb f hf W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     CycleGroup D sX (n - 1) :=
@@ -666,7 +669,7 @@ theorem principalDivisorCycle_coe
       if principalDivisorCoefficients D.site D.base D.base_mem hX.1 hdec emb f hf W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     (principalDivisorCycle D sX hX hdec emb f hf hfin hint d hd hn).val =
@@ -682,7 +685,7 @@ a nonempty open subset of `|X|` over which `f` is invertible. -/
   Stacks 0EDN, carried"]
 def principalDivisorCycleOfRegularLocus
     (hN : HasEtaleLocalProperty D.site D.base D.base_mem X
-      (fun Y : Scheme.{u} => IsLocallyNoetherian Y))
+      (fun Y : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian Y))
     (U : Set (points D.site D.base D.base_mem X)) (hUopen : IsOpen U) (hUne : U.Nonempty)
     (hreg : ∀ W : PrimeDivisor D.site D.base D.base_mem X,
       W.genericPoint D.site D.base D.base_mem X ∈ U →
@@ -690,7 +693,7 @@ def principalDivisorCycleOfRegularLocus
           emb W f =
             algebraMap _ (W.genericTotalFractionRing D.site D.base D.base_mem hX.1 hdec) r)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     CycleGroup D sX (n - 1) :=
@@ -742,7 +745,7 @@ theorem principalDivisorCycle_mem_principalDivisorCycleSet
       if principalDivisorCoefficients D.site D.base D.base_mem hX.1 hdec emb f hf W = 0 then ∅
       else W.support D.site D.base D.base_mem X)
     (hint : IsIntegralSpace D.site D.base D.base_mem X)
-    (d : DimensionFunction (points D.site D.base D.base_mem X))
+    (d : TopologicalSpace.DimensionFunction (points D.site D.base D.base_mem X))
     (hd : ∀ x, d x = D.deltaValue sX x) {n : ℤ}
     (hn : deltaDimensionClosed D sX hX Set.univ isClosed_univ = (n : EInt)) :
     principalDivisorCycle D sX hX hdec emb f hf hfin hint d hd hn ∈
@@ -790,3 +793,4 @@ def principalDivisorsOfIntegralClosedSubspaces (D : BaseSpaceDimensionSituation.
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -39,11 +39,12 @@ sections over `W`, and both sides are identified with `Ω¹_{Γ(W,𝒪_T)/Γ(V,�
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Opposite _root_.TopologicalSpace
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -237,3 +238,4 @@ end GlobalCrystallineSituation
 end Crystalline
 
 end
+end Stacks

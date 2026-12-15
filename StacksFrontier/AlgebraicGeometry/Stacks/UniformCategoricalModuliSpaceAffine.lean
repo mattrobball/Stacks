@@ -83,21 +83,23 @@ they consume has to be built where it stays opaque.
 * [Stacks Project, Tag 0DUJ](https://stacks.math.columbia.edu/tag/0DUJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.PresheafOfCategories
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.PresheafOfCategories
 
 universe u
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Reading a base change along a composite as one along the second factor -/
 
 section BaseChangeSquare
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {F F' G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The canonical base change of a 1-morphism `f` to the category attached to `H` along a map
@@ -108,16 +110,16 @@ This is a reducible abbreviation rather than a definition: every consumer below 
 apex and its two projections, and the proofs that transport a factorization across it need those
 to compute. -/
 abbrev presheafBaseChangeSquare (c : F ⟶ H) (f : 𝒳 ⟶ fibredCategory B S hS H) :
-    Bicategory.TwoCommSq (associatedMap B S hS c).val f :=
-  CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (associatedMap B S hS c).val f
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS c).val f :=
+  CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} (associatedMap B S hS c).val f
 
 /-- **A 2-commutative square over the 1-morphism attached to a composite `b ≫ a`, read as one
 over the 1-morphism attached to `a`.** The apex and the second leg are unchanged; the first leg
 is composed with the 1-morphism attached to `b`, and the filling 2-cell is the same one, since
 `AlgebraicGeometry.Stack.associatedMap` is functorial. -/
 def baseChangeSquareOfComp (a : G ⟶ H) (b : F ⟶ G) (f : 𝒳 ⟶ fibredCategory B S hS H)
-    (Q : Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a)).val f) :
-    Bicategory.TwoCommSq (associatedMap B S hS a).val f where
+    (Q : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a)).val f) :
+    CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a).val f where
   pt := Q.pt
   fst := Q.fst ≫ (associatedMap B S hS b).val
   snd := Q.snd
@@ -136,13 +138,13 @@ category attached to a presheaf of sets, between which there is at most one
 (`AlgebraicGeometry.Stack.subsingleton_hom₂`). -/
 def preHomOfBaseChangeSquareOfComp (a : G ⟶ H) (b : F ⟶ G) (r : F' ⟶ F)
     (f : 𝒳 ⟶ fibredCategory B S hS H)
-    (P : Bicategory.TwoCommSq (associatedMap B S hS a).val f)
-    (Q : Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a)).val f)
-    (Q' : Bicategory.TwoCommSq (associatedMap B S hS (r ≫ b ≫ a)).val f)
-    (N : Bicategory.TwoCommSq.PreHom
+    (P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a).val f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a)).val f)
+    (Q' : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (r ≫ b ≫ a)).val f)
+    (N : CategoryTheory.Bicategory.TwoCommSq.PreHom
       (baseChangeSquareOfComp B S hS (b ≫ a) r f Q') Q)
-    (L : Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a b f Q) P) :
-    Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a (r ≫ b) f Q') P where
+    (L : CategoryTheory.Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a b f Q) P) :
+    CategoryTheory.Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a (r ≫ b) f Q') P where
   hom := N.hom ≫ L.hom
   isoFst := by
     change Q'.fst ≫ (associatedMap B S hS (r ≫ b)).val ≅ (N.hom ≫ L.hom) ≫ P.fst
@@ -156,9 +158,9 @@ def preHomOfBaseChangeSquareOfComp (a : G ⟶ H) (b : F ⟶ G) (r : F' ⟶ F)
 projection followed by the 1-morphism attached to `b ≫ m` is `M.hom ≫ P.fst ≫ associatedMap m`. -/
 private def restrict_iso_of_comp {W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (a : G ⟶ H) (b : F ⟶ G)
     (m : G ⟶ W) (f : 𝒳 ⟶ fibredCategory B S hS H)
-    (P : Bicategory.TwoCommSq (associatedMap B S hS a).val f)
-    (Q : Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a)).val f)
-    (M : Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a b f Q) P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a).val f)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a)).val f)
+    (M : CategoryTheory.Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a b f Q) P) :
     Q.fst ≫ (associatedMap B S hS (b ≫ m)).val ≅ M.hom ≫ P.fst ≫ (associatedMap B S hS m).val :=
   eqToIso (congrArg (fun z => Q.fst ≫ z) (associatedMap_comp B S hS b m)) ≪≫
     Bicategory.whiskerRightIso M.isoFst (associatedMap B S hS m).val
@@ -178,30 +180,30 @@ morphisms into `P`, and the composite of the two mediating morphisms through `Q`
 direct one because `P` is a 2-fibre product. -/
 theorem categoricalFactorization_baseChange_naturality
     {F F' G H W : AlgebraicSpaces B S hS}
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (a : G ⟶ H) (b : F ⟶ G) (r : F' ⟶ F)
     (f : 𝒳 ⟶ fibredCategory B S hS H.obj)
-    (P : Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f)
-    (hP : Bicategory.IsTwoFibreProduct P)
-    (Q : Bicategory.TwoCommSq (associatedMap B S hS (b.hom ≫ a.hom)).val f)
-    (hQ : Bicategory.IsTwoFibreProduct Q)
-    (Q' : Bicategory.TwoCommSq (associatedMap B S hS (r.hom ≫ b.hom ≫ a.hom)).val f)
+    (P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f)
+    (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P)
+    (Q : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b.hom ≫ a.hom)).val f)
+    (hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q)
+    (Q' : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (r.hom ≫ b.hom ≫ a.hom)).val f)
     (hQ' : IsCategoricalModuliSpace B S hS F' Q'.fst)
     (g : P.pt ⟶ fibredCategory B S hS W.obj) (k : F ⟶ W) (k' : F' ⟶ W)
     (hk : Nonempty (Q.fst ≫ (associatedMap B S hS k.hom).val ≅
-      (Bicategory.twoFibreProductPreHom hP
+      (CategoryTheory.Bicategory.twoFibreProductPreHom hP
         (baseChangeSquareOfComp B S hS a.hom b.hom f Q)).hom ≫ g))
     (hk' : Nonempty (Q'.fst ≫ (associatedMap B S hS k'.hom).val ≅
-      (Bicategory.twoFibreProductPreHom hP
+      (CategoryTheory.Bicategory.twoFibreProductPreHom hP
         (baseChangeSquareOfComp B S hS a.hom (r.hom ≫ b.hom) f Q')).hom ≫ g)) :
     r ≫ k = k' := by
   classical
-  let L := Bicategory.twoFibreProductPreHom hP (baseChangeSquareOfComp B S hS a.hom b.hom f Q)
-  let L' := Bicategory.twoFibreProductPreHom hP
+  let L := CategoryTheory.Bicategory.twoFibreProductPreHom hP (baseChangeSquareOfComp B S hS a.hom b.hom f Q)
+  let L' := CategoryTheory.Bicategory.twoFibreProductPreHom hP
     (baseChangeSquareOfComp B S hS a.hom (r.hom ≫ b.hom) f Q')
-  let N := Bicategory.twoFibreProductPreHom hQ
+  let N := CategoryTheory.Bicategory.twoFibreProductPreHom hQ
     (baseChangeSquareOfComp B S hS (b.hom ≫ a.hom) r.hom f Q')
-  obtain ⟨e, -⟩ := Bicategory.twoFibreProductPreHom_rel hP
+  obtain ⟨e, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hP
     (preHomOfBaseChangeSquareOfComp B S hS a.hom b.hom r.hom f P Q Q' N L) L'
   exact categoricalFactorization_comp B S hS hQ' r N.hom (L.hom ≫ g) (L'.hom ≫ g)
     N.isoFst (Bicategory.whiskerRightIso e g) k k' hk hk'
@@ -213,7 +215,7 @@ theorem categoricalFactorization_baseChange_naturality
 base change along `b ≫ a` with the same base and second component, and with the element of
 `yoneda.obj T` given by the factorization `t` of the first component through the chart. -/
 theorem exists_preimage_preHomTwoFibreProductSquare_obj
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     {F H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ H) (f : 𝒳 ⟶ fibredCategory B S hS H)
     (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ F)
@@ -221,7 +223,7 @@ theorem exists_preimage_preHomTwoFibreProductSquare_obj
     (ht : sectionOfBasedFunctor (presheafBaseChangeSquare B S hS a f).fst.hom.toFunctor
       (presheafBaseChangeSquare B S hS a f).fst.hom.w x = b.app (Opposite.op x.base) t) :
     ∃ y : (presheafBaseChangeSquare B S hS (b ≫ a) f).pt.val.obj,
-      (CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a).val f (baseChangeSquareOfComp B S hS a b f
           (presheafBaseChangeSquare B S hS (b ≫ a) f))).hom.hom.obj y = x := by
   have hfaith : (fibredCategory B S hS H).val.p.Faithful := faithful_discreteProjection
@@ -238,7 +240,7 @@ theorem exists_preimage_preHomTwoFibreProductSquare_obj
     change (associatedMap B S hS a).val.hom.obj ((associatedMap B S hS b).val.hom.obj z) = _
     rw [hz]
   refine ⟨⟨x.base, z, x.y, rfl, x.hy, eqToIso hza ≪≫ x.iso, ?_⟩,
-    TwoFibreProductOver.obj_ext_of_faithful rfl hz rfl⟩
+    CategoryTheory.TwoFibreProductOver.obj_ext_of_faithful rfl hz rfl⟩
   have := x.vertical
   exact IsHomLift.comp_eqToHom_lift _ (𝟙 x.base) x.iso.hom hza
 
@@ -246,15 +248,15 @@ theorem exists_preimage_preHomTwoFibreProductSquare_obj
 
 section ChartFactorization
 
-variable {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+variable {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
   {Y Y' W : AlgebraicSpaces B S hS} (f : 𝒳 ⟶ fibredCategory B S hS Y.obj) (a : Y' ⟶ Y)
-  (hP₀ : Bicategory.IsTwoFibreProduct (presheafBaseChangeSquare B S hS a.hom f))
+  (hP₀ : CategoryTheory.Bicategory.IsTwoFibreProduct (presheafBaseChangeSquare B S hS a.hom f))
   (g : (presheafBaseChangeSquare B S hS a.hom f).pt ⟶ fibredCategory B S hS W.obj)
   (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ Y'.obj)
   (k : (schemeSpace T : AlgebraicSpaces B S hS) ⟶ W)
   (hk : Nonempty ((presheafBaseChangeSquare B S hS (b ≫ a.hom) f).fst ≫
       (associatedMap B S hS k.hom).val ≅
-    (Bicategory.twoFibreProductPreHom hP₀ (baseChangeSquareOfComp B S hS a.hom b f
+    (CategoryTheory.Bicategory.twoFibreProductPreHom hP₀ (baseChangeSquareOfComp B S hS a.hom b f
       (presheafBaseChangeSquare B S hS (b ≫ a.hom) f))).hom ≫ g))
 
 include hP₀ hk
@@ -276,13 +278,13 @@ theorem section_eq_of_chart_factorization (m : Y'.obj ⟶ W.obj) (hm : b ≫ m =
           (associatedMap B S hS m).val).hom.w x =
       sectionOfBasedFunctor g.hom.toFunctor g.hom.w x := by
   classical
-  let M := CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
+  let M := CategoryTheory.CatFiberedInGroupoids.preHomTwoFibreProductSquare.{u, u, u + 1, u + 1}
     (associatedMap B S hS a.hom).val f
     (baseChangeSquareOfComp B S hS a.hom b f (presheafBaseChangeSquare B S hS (b ≫ a.hom) f))
   obtain ⟨y, hy⟩ := exists_preimage_preHomTwoFibreProductSquare_obj B S hS a.hom f T b x t ht
   change M.hom.hom.obj y = x at hy
-  obtain ⟨e, -⟩ := Bicategory.twoFibreProductPreHom_rel hP₀ M
-    (Bicategory.twoFibreProductPreHom hP₀ (baseChangeSquareOfComp B S hS a.hom b f
+  obtain ⟨e, -⟩ := CategoryTheory.Bicategory.twoFibreProductPreHom_rel hP₀ M
+    (CategoryTheory.Bicategory.twoFibreProductPreHom hP₀ (baseChangeSquareOfComp B S hS a.hom b f
       (presheafBaseChangeSquare B S hS (b ≫ a.hom) f)))
   have he : M.hom ≫ ((presheafBaseChangeSquare B S hS a.hom f).fst ≫
       (associatedMap B S hS m).val) = M.hom ≫ g :=
@@ -310,7 +312,7 @@ theorem chart_eq_of_factorization
     b ≫ m = k.hom :=
   congrArg (fun z => z.hom) (eq_of_isCategoricalModuliSpace B S hS hc _
     (ObjectProperty.homMk (b ≫ m)) k
-    ⟨restrict_iso_of_comp B S hS a.hom b m f _ _ (Bicategory.twoFibreProductPreHom hP₀
+    ⟨restrict_iso_of_comp B S hS a.hom b m f _ _ (CategoryTheory.Bicategory.twoFibreProductPreHom hP₀
         (baseChangeSquareOfComp B S hS a.hom b f
           (presheafBaseChangeSquare B S hS (b ≫ a.hom) f))) ≪≫
       Bicategory.whiskerLeftIso _ hm⟩ hk)
@@ -328,13 +330,13 @@ The source states this for a 1-morphism from an algebraic stack; nothing of `�
 fibred in groupoids is used, so it is stated here at that generality. -/
 @[stacks 0DUJ]
 theorem isUniformCategoricalModuliSpace_of_affineFlatBaseChange
-    {𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (BigFppfOver B S hS)}
     (Y : AlgebraicSpaces B S hS) (f : 𝒳 ⟶ fibredCategory B S hS Y.obj)
-    (h : ∀ T : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
+    (h : ∀ T : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) →
       ∀ a : (schemeSpace T : AlgebraicSpaces B S hS) ⟶ Y,
         Space.IsFlat B S hS a.hom →
-          ∀ P : Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f,
-            Bicategory.IsTwoFibreProduct P →
+          ∀ P : CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS a.hom).val f,
+            CategoryTheory.Bicategory.IsTwoFibreProduct P →
               IsCategoricalModuliSpace B S hS
                 (schemeSpace T : AlgebraicSpaces B S hS)
                 P.fst) :
@@ -342,21 +344,21 @@ theorem isUniformCategoricalModuliSpace_of_affineFlatBaseChange
   classical
   intro Y' a ha P hP
   let P₀ := presheafBaseChangeSquare B S hS a.hom f
-  have hP₀ : Bicategory.IsTwoFibreProduct P₀ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hP₀ : CategoryTheory.Bicategory.IsTwoFibreProduct P₀ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   refine isCategoricalModuliSpace_of_isTwoFibreProduct B S hS hP hP₀ ?_
   intro W g
   let A : BigFppfOver B S hS → AlgebraicSpaces B S hS :=
     fun T => schemeSpace T
   let Q : ∀ (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ Y'.obj),
-      Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a.hom)).val f :=
+      CategoryTheory.Bicategory.TwoCommSq (associatedMap B S hS (b ≫ a.hom)).val f :=
     fun T b => presheafBaseChangeSquare B S hS (b ≫ a.hom) f
   have hQ (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ Y'.obj) :
-      Bicategory.IsTwoFibreProduct (Q T b) :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+      CategoryTheory.Bicategory.IsTwoFibreProduct (Q T b) :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   let L : ∀ (T : BigFppfOver B S hS) (b : yoneda.obj T ⟶ Y'.obj),
-      Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a.hom b f (Q T b)) P₀ :=
-    fun T b => Bicategory.twoFibreProductPreHom hP₀
+      CategoryTheory.Bicategory.TwoCommSq.PreHom (baseChangeSquareOfComp B S hS a.hom b f (Q T b)) P₀ :=
+    fun T b => CategoryTheory.Bicategory.twoFibreProductPreHom hP₀
       (baseChangeSquareOfComp B S hS a.hom b f (Q T b))
   have hc (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T)
       (b : yoneda.obj T ⟶ Y'.obj) (hb : Space.IsEtale B S hS b) :
@@ -403,3 +405,4 @@ theorem isUniformCategoricalModuliSpace_of_affineFlatBaseChange
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

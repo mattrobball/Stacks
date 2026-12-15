@@ -129,12 +129,12 @@ pullback are explicit arguments of that lemma and not instance arguments.
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedPushforward
   derivedPushforwardUnit)
 open Stacks.Cohomology.ClosedSupportPerfect
@@ -331,11 +331,11 @@ def biprodShiftIsoOfFunctorIso {C₁ C₂ C₃ : Type*} [Category C₁] [Categor
   letI := hK
   letI := cH
   letI := cK
-  Functor.biprodIsoOfAdditive H G (G⟦(1 : ℤ)⟧) ≪≫
+  CategoryTheory.Functor.biprodIsoOfAdditive H G (G⟦(1 : ℤ)⟧) ≪≫
     biprod.mapIso (Iso.refl _) ((Functor.commShiftIso H (1 : ℤ)).app G) ≪≫
     biprod.mapIso e ((shiftFunctor C₃ (1 : ℤ)).mapIso e) ≪≫
     biprod.mapIso (Iso.refl _) ((Functor.commShiftIso K (1 : ℤ)).app F).symm ≪≫
-    (Functor.biprodIsoOfAdditive K F (F⟦(1 : ℤ)⟧)).symm
+    (CategoryTheory.Functor.biprodIsoOfAdditive K F (F⟦(1 : ℤ)⟧)).symm
 
 /-! ### The conclusion over an affine scheme -/
 

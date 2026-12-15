@@ -402,9 +402,9 @@ below `V`. So the source of `nbhdHomComparison` is `colim_{V ∈ 𝒱} Hom_V(�
 public theorem sectionsNearVanishing_internalHomNear
     (V : OpensNearVanishing A I a) :
     ToType ((sectionsNearVanishing A I a (internalHomNear A a G F).obj).obj V) =
-      ((_root_.restrFun (complementZeroLocus A a : Scheme).sheaf.obj V.openSet).obj
+      ((restrFun (complementZeroLocus A a : Scheme).sheaf.obj V.openSet).obj
           G.obj.val ⟶
-        (_root_.restrFun (complementZeroLocus A a : Scheme).sheaf.obj V.openSet).obj
+        (restrFun (complementZeroLocus A a : Scheme).sheaf.obj V.openSet).obj
           F.obj.val) := rfl
 
 variable [IsNoetherianRing A]

@@ -53,9 +53,10 @@ of `M` is therefore the ideal sheaf of the fibre of the constant family, which i
 * [Stacks Project, Tag 01N2](https://stacks.math.columbia.edu/tag/01N2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace TensorProduct
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace _root_.TensorProduct
 
 universe u
 
@@ -68,12 +69,12 @@ public theorem Scheme.IdealSheafData.comap_vanishingIdeal_of_isOpenImmersion {X 
     (f : X ⟶ Y) [IsOpenImmersion f] (Z : Closeds Y) :
     (Scheme.IdealSheafData.vanishingIdeal Z).comap f =
       Scheme.IdealSheafData.vanishingIdeal ⟨f.base ⁻¹' Z, Z.isClosed.preimage f.continuous⟩ := by
-  have : IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
-    inferInstanceAs (IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme)
-  have : IsReduced (pullback f (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι) :=
+  have : AlgebraicGeometry.IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme :=
+    inferInstanceAs (AlgebraicGeometry.IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme)
+  have : AlgebraicGeometry.IsReduced (Limits.pullback f (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι) :=
     isReduced_of_isOpenImmersion (pullback.snd f _)
-  have : IsReduced ((Scheme.IdealSheafData.vanishingIdeal Z).comap f).subscheme :=
-    ObjectProperty.prop_of_iso IsReduced
+  have : AlgebraicGeometry.IsReduced ((Scheme.IdealSheafData.vanishingIdeal Z).comap f).subscheme :=
+    ObjectProperty.prop_of_iso AlgebraicGeometry.IsReduced
       ((Scheme.IdealSheafData.vanishingIdeal Z).comapIso f).symm inferInstance
   refine Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme _ _ ?_
   refine Closeds.ext ?_
@@ -694,3 +695,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

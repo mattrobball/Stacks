@@ -40,11 +40,13 @@ of 06FM's statement.
 * [Stacks Project, Tag 06F8](https://stacks.math.columbia.edu/tag/06F8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -53,7 +55,7 @@ the source-and-target* when it is stable under smooth precomposition and smooth 
 can be checked in smooth neighbourhoods of every point of the source. -/
 @[stacks 06F8]
 structure IsSmoothLocalOnSourceAndTarget
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) : Prop where
   /-- Precomposition with a smooth morphism preserves the property. -/
   precomp :
@@ -93,3 +95,4 @@ structure IsSmoothLocalOnSourceAndTarget
 end AlgebraicGeometry.Space
 
 end
+end Stacks

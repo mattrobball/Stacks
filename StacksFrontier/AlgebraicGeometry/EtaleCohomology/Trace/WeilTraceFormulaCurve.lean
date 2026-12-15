@@ -44,11 +44,11 @@ universe u
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable] [IsAlgClosed k]
   (φ : X ⟶ X) (w : φ ≫ B.inclusion.map f = B.inclusion.map f)
@@ -58,10 +58,10 @@ attribute [local instance] isAbelianVariety_jacobian
 include σ hσ in
 /-- **Weil's formula in positive genus**, at the level of the site. -/
 theorem fixedPointIntersection_eq_of_genus_pos (hdim : topologicalKrullDim X ≤ 1)
-    (hg : 0 < genus (B.inclusion.map f)) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
-        (CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
+    (hg : 0 < AlgebraicGeometry.genus (B.inclusion.map f)) (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
+    ((AlgebraicGeometry.CurveGraph.fixedPointIntersection (B.inclusion.map f) hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - AlgebraicGeometry.CurveGraph.jacobianTateTrace (B.inclusion.map f) hdim φ w ℓ +
+        (AlgebraicGeometry.CurveGraph.curveMapDegree (B.inclusion.map f) φ w : ℤ_[ℓ]) := by
   have := isSeparated_of_isCurve B hX hk f
   have := isNoetherian_of_isCurve B hX hk f
   obtain ⟨U, hU, hUaff⟩ := Stacks.TwoAffineCech.exists_cover_isAffineOpen X hdim
@@ -81,33 +81,33 @@ namespace AlgebraicGeometry.CurveGraph
 open Stacks.PicardFunctor
 
 /-- **Weil's formula, at the level of the site, in any genus.** -/
-theorem fixedPointIntersection_eq_padic {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}}
-    (f : C ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection_eq_padic {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}}
+    (f : C ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((fixedPointIntersection f hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - jacobianTateTrace f hdim φ w ℓ + (curveMapDegree f φ w : ℤ_[ℓ]) := by
+    ((Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection f hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - Stacks.AlgebraicGeometry.CurveGraph.jacobianTateTrace f hdim φ w ℓ + (Stacks.AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ℤ_[ℓ]) := by
   let S₀ : Set Scheme.{u} := insert C {Spec (.of k)}
   have : Small.{u} S₀ := by dsimp [S₀]; infer_instance
-  obtain ⟨B, hB⟩ := BigFppfSite.exists_containing S₀
+  obtain ⟨B, hB⟩ := Stacks.AlgebraicGeometry.BigFppfSite.exists_containing S₀
   have hX : B.Contains C := hB C (by simp [S₀])
   have hk : B.Contains (Spec (.of k)) := hB _ (by simp [S₀])
   let f' : B.obj hX ⟶ B.obj hk := ObjectProperty.homMk f
-  have : IsCurve k (B.inclusion.map f') := ‹IsCurve k f›
+  have : Stacks.AlgebraicGeometry.IsCurve k (B.inclusion.map f') := ‹Stacks.AlgebraicGeometry.IsCurve k f›
   have : Smooth (B.inclusion.map f') := ‹Smooth f›
   have : IsProper (B.inclusion.map f') := ‹IsProper f›
-  have : IsIntegral C := (‹IsCurve k f›).toIsIntegral
+  have : IsIntegral C := (‹Stacks.AlgebraicGeometry.IsCurve k f›).toIsIntegral
   have : IrreducibleSpace C := irreducibleSpace_of_isIntegral C
   have : GeometricallyIrreducible (B.inclusion.map f') :=
-    geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k C f
-  have : IsProjectiveVariety k (B.inclusion.map f') :=
-    (isProjectiveVariety_iff_isProjectiveMorphism k f).2
-      (isProjectiveMorphism_of_isProper_of_isCurve k f)
+    Stacks.AlgebraicGeometry.geometricallyIrreducible_of_irreducibleSpace_of_isSepClosed k C f
+  have : Stacks.AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f') :=
+    (Stacks.AlgebraicGeometry.isProjectiveVariety_iff_isProjectiveMorphism k f).2
+      (Stacks.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k f)
   have : Nonempty C := inferInstance
   obtain ⟨σ, hσ⟩ := Stacks.RigidifiedPicard.exists_section_of_smooth_of_isSepClosed k f
   have := Stacks.RigidifiedPicard.isRepresentable_picardFunctor_of_isSepClosed k B hX hk f'
-    (isProjectiveMorphism_of_isProper_of_isCurve k f)
-  by_cases hg : genus (B.inclusion.map f') = 0
+    (Stacks.AlgebraicGeometry.isProjectiveMorphism_of_isProper_of_isCurve k f)
+  by_cases hg : Stacks.AlgebraicGeometry.genus (B.inclusion.map f') = 0
   · exact fixedPointIntersection_eq_of_dimension_eq_zero_padic B hX hk f' σ hσ φ w hdim
       (by rw [abelianVarietyDimension_jacobian, hg]) ℓ hℓ
   · exact fixedPointIntersection_eq_of_genus_pos B hX hk f' σ hσ φ w hdim
@@ -122,26 +122,26 @@ Let `V(φ) = (Δ · Γ_φ)` be the intersection number of the diagonal and the g
 `J`, for any prime `ℓ` invertible in `k` (an integer independent of `ℓ`, see
 `AlgebraicGeometry.CurveGraph.existsUnique_jacobianTrace`). -/
 @[stacks 03U1]
-theorem fixedPointIntersection_eq {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}}
-    (f : C ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection_eq {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}}
+    (f : C ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k)) :
-    ((fixedPointIntersection f hdim φ w : ℤ) : ℤ_[ℓ]) =
-      1 - jacobianTateTrace f hdim φ w ℓ + (curveMapDegree f φ w : ℤ_[ℓ]) :=
-  fixedPointIntersection_eq_padic f hdim φ w ℓ hℓ
+    ((Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection f hdim φ w : ℤ) : ℤ_[ℓ]) =
+      1 - Stacks.AlgebraicGeometry.CurveGraph.jacobianTateTrace f hdim φ w ℓ + (Stacks.AlgebraicGeometry.CurveGraph.curveMapDegree f φ w : ℤ_[ℓ]) :=
+  Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection_eq_padic f hdim φ w ℓ hℓ
 
 /-- **The trace of `φ^*` on the Tate module of the Jacobian is an integer independent of `ℓ`**:
 `t = 1 + deg φ - V(φ)` is the unique integer whose image in `ℤ_ℓ` is the trace for every prime
 `ℓ` invertible in `k`, so that `V(φ) = 1 - t + deg φ` in `ℤ`. -/
-theorem existsUnique_jacobianTrace {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}}
-    (f : C ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f]
+theorem _root_.Stacks.AlgebraicGeometry.CurveGraph.existsUnique_jacobianTrace {k : Type u} [Field k] [IsAlgClosed k] {C : Scheme.{u}}
+    (f : C ⟶ Spec (.of k)) [Stacks.AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
     (hdim : topologicalKrullDim C ≤ 1) (φ : C ⟶ C) (w : φ ≫ f = f) :
     ∃! t : ℤ, (∀ (ℓ : ℕ) [Fact ℓ.Prime], IsUnit (ℓ : k) →
-        (t : ℤ_[ℓ]) = jacobianTateTrace f hdim φ w ℓ) ∧
-      fixedPointIntersection f hdim φ w = 1 - t + curveMapDegree f φ w := by
-  refine ⟨1 + curveMapDegree f φ w - fixedPointIntersection f hdim φ w, ⟨fun ℓ _ hℓ => ?_, by ring⟩,
+        (t : ℤ_[ℓ]) = Stacks.AlgebraicGeometry.CurveGraph.jacobianTateTrace f hdim φ w ℓ) ∧
+      Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection f hdim φ w = 1 - t + Stacks.AlgebraicGeometry.CurveGraph.curveMapDegree f φ w := by
+  refine ⟨1 + Stacks.AlgebraicGeometry.CurveGraph.curveMapDegree f φ w - Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection f hdim φ w, ⟨fun ℓ _ hℓ => ?_, by ring⟩,
     fun t ⟨_, ht⟩ => by rw [ht]; ring⟩
-  have h := fixedPointIntersection_eq_padic f hdim φ w ℓ hℓ
+  have h := Stacks.AlgebraicGeometry.CurveGraph.fixedPointIntersection_eq_padic f hdim φ w ℓ hℓ
   push_cast
   rw [h]
   ring

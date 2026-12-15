@@ -100,27 +100,29 @@ of a restriction of scalars, read at the identity of the base.
 * [Stacks Project, Tag 05YF](https://stacks.math.columbia.edu/tag/05YF)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] etale_scheme_respectsIso
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Étaleness descends along the lower-shriek extension -/
 
 /-- **Étaleness of a morphism of presheaves is reflected by the lower-shriek extension.** If
 `Λ_h k` is étale then so is `k`. -/
-theorem isEtale_of_isEtale_relocalizePresheafFunctor_map (V : Scheme.{u}) (hV : B.Contains V)
+theorem isEtale_of_isEtale_relocalizePresheafFunctor_map (V : AlgebraicGeometry.Scheme.{u}) (hV : B.Contains V)
     (h : B.obj hV ⟶ B.obj hS) {F G : (BigFppfOver B V hV)ᵒᵖ ⥤ Type u} (k : F ⟶ G)
-    (hk : IsEtale B S hS ((OverShriek.relocalizePresheafFunctor h).map k)) :
+    (hk : IsEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor h).map k)) :
     IsEtale B V hV k := by
   intro T φ hφ
   refine (presheaf_relocalizeChart_iff B V S hV hS h
@@ -173,7 +175,7 @@ def relocalizedFibreTotalHom {U : BigFppfOver B S hS} (Z₀ : BigFppfOver B U.le
     {FW FZ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (wh : FW ⟶ FZ) (ζh : FZ ⟶ yoneda.obj U)
     (eZ : FZ ≅ yoneda.obj (relocalizedBase B S hS U Z₀))
     (heZ : eZ.hom ≫ yoneda.map (relocalizedBaseHom B S hS U Z₀) = ζh) :
-    OverShriek.fibreOfSection U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)) ⟶ yoneda.obj Z₀ where
+    CategoryTheory.OverShriek.fibreOfSection U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)) ⟶ yoneda.obj Z₀ where
   app V := ↾fun s =>
     Over.homMk (eZ.hom.app (op ((Over.map U.hom).obj V.unop)) (wh.app _ s.val)).left (by
       have h1 := types_congr_hom (NatTrans.congr_app heZ
@@ -209,27 +211,27 @@ theorem relocalizeFibreOfSectionMap_comp_eq_relocalizedTotalHom {U : BigFppfOver
     (wh : FW ⟶ FZ) (ζh : FZ ⟶ yoneda.obj U)
     (eZ : FZ ≅ yoneda.obj (relocalizedBase B S hS U Z₀))
     (heZ : eZ.hom ≫ yoneda.map (relocalizedBaseHom B S hS U Z₀) = ζh) :
-    OverShriek.relocalizeFibreOfSectionMap U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)) ≫ wh ≫ eZ.hom =
+    CategoryTheory.OverShriek.relocalizeFibreOfSectionMap U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)) ≫ wh ≫ eZ.hom =
       relocalizedTotalHom B S hS U Z₀
-        (OverShriek.fibreOfSection U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)))
+        (CategoryTheory.OverShriek.fibreOfSection U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)))
         (relocalizedFibreTotalHom Z₀ wh ζh eZ heZ) := by
   refine NatTrans.ext (funext fun T => ConcreteCategory.hom_ext _ _ fun x => ?_)
   refine Over.OverMorphism.ext ?_
   have hx : x.val.1 ≫ U.hom = T.unop.hom := x.property
-  have hmap : (OverShriek.relocalizeFibreOfSectionMap U.hom (wh ≫ ζh)
-        (𝟙 (yoneda.obj U))).app T x = FW.map (OverShriek.overMapMkIso U.hom
+  have hmap : (CategoryTheory.OverShriek.relocalizeFibreOfSectionMap U.hom (wh ≫ ζh)
+        (𝟙 (yoneda.obj U))).app T x = FW.map (CategoryTheory.OverShriek.overMapMkIso U.hom
             hx).hom.op x.val.2.val :=
-    OverShriek.relocalizeFibreOfSectionMap_app_apply U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)) x
+    CategoryTheory.OverShriek.relocalizeFibreOfSectionMap_app_apply U.hom (wh ≫ ζh) (𝟙 (yoneda.obj U)) x
   have hn := NatTrans.naturality_apply (wh ≫ eZ.hom)
-    (OverShriek.overMapMkIso U.hom hx).hom.op x.val.2.val
+    (CategoryTheory.OverShriek.overMapMkIso U.hom hx).hom.op x.val.2.val
   have hn' : eZ.hom.app T (wh.app T
-      (FW.map (OverShriek.overMapMkIso U.hom hx).hom.op x.val.2.val)) =
-      (OverShriek.overMapMkIso U.hom hx).hom ≫
+      (FW.map (CategoryTheory.OverShriek.overMapMkIso U.hom hx).hom.op x.val.2.val)) =
+      (CategoryTheory.OverShriek.overMapMkIso U.hom hx).hom ≫
         eZ.hom.app (op ((Over.map U.hom).obj (Over.mk x.val.1))) (wh.app _ x.val.2.val) := hn
-  change (eZ.hom.app T (wh.app T ((OverShriek.relocalizeFibreOfSectionMap U.hom (wh ≫ ζh)
+  change (eZ.hom.app T (wh.app T ((CategoryTheory.OverShriek.relocalizeFibreOfSectionMap U.hom (wh ≫ ζh)
       (𝟙 (yoneda.obj U))).app T x))).left =
     ((relocalizedFibreTotalHom Z₀ wh ζh eZ heZ).app (op (Over.mk x.val.1)) x.val.2).left
-  rw [hmap, hn', Over.comp_left, OverShriek.overMapMkIso_hom_left, Category.id_comp]
+  rw [hmap, hn', Over.comp_left, CategoryTheory.OverShriek.overMapMkIso_hom_left, Category.id_comp]
   rfl
 
 /-- For fibre data whose base is identified with the relocalization of an object `Z₀` of the
@@ -245,14 +247,14 @@ theorem isAlgebraicSpace_isEtale_restrictionOfScalars_of_relocalizedBase
     (hZfin : _root_.AlgebraicGeometry.IsFinite (B.inclusion.map Z₀.hom)) :
     IsAlgebraicSpace B S hS (restrictionOfScalars B S hS w ζ).presheaf ∧
       IsEtale B S hS (restrictionOfScalars B S hS w ζ).projection := by
-  let W₀ := OverShriek.fibreOfSection U.hom (w.hom ≫ ζ.hom) (𝟙 (yoneda.obj U))
+  let W₀ := CategoryTheory.OverShriek.fibreOfSection U.hom (w.hom ≫ ζ.hom) (𝟙 (yoneda.obj U))
   let w₀ : W₀ ⟶ yoneda.obj Z₀ := relocalizedFibreTotalHom Z₀ w.hom ζ.hom eZ heZ
-  have hpb := OverShriek.isPullback_relocalizeFibreOfSectionMap U.hom (w.hom ≫ ζ.hom)
+  have hpb := CategoryTheory.OverShriek.isPullback_relocalizeFibreOfSectionMap U.hom (w.hom ≫ ζ.hom)
     (𝟙 (yoneda.obj U))
-  let eW : (OverShriek.relocalizePresheafFunctor U.hom).obj W₀ ≅ W.obj :=
+  let eW : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).obj W₀ ≅ W.obj :=
     hpb.isoIsPullback _ _ IsPullback.of_id_fst
   have heWhom : eW.hom =
-      OverShriek.relocalizeFibreOfSectionMap U.hom (w.hom ≫ ζ.hom) (𝟙 (yoneda.obj U)) := by
+      CategoryTheory.OverShriek.relocalizeFibreOfSectionMap U.hom (w.hom ≫ ζ.hom) (𝟙 (yoneda.obj U)) := by
     simpa only [Category.comp_id] using hpb.isoIsPullback_hom_fst _ _ IsPullback.of_id_fst
   have htotal : eW.hom ≫ w.hom ≫ eZ.hom = relocalizedTotalHom B S hS U Z₀ W₀ w₀ := by
     rw [heWhom]
@@ -260,23 +262,23 @@ theorem isAlgebraicSpace_isEtale_restrictionOfScalars_of_relocalizedBase
   have hW₀ : IsAlgebraicSpace B U.left.obj U.left.property W₀ :=
     (isAlgebraicSpace_viewOver_iff B U.left.obj S U.left.property hS U.hom W₀).1
       (isAlgebraicSpace_of_iso B S hS eW.symm W.property)
-  have hΛw₀ : IsEtale B S hS ((OverShriek.relocalizePresheafFunctor U.hom).map w₀) := by
+  have hΛw₀ : IsEtale B S hS ((CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map w₀) := by
     have h1 : IsEtale B S hS (relocalizedTotalHom B S hS U Z₀ W₀ w₀) := by
       rw [← htotal]
       exact isEtale_comp B S hS (isEtale_of_isIso B S hS eW.hom)
         (isEtale_comp B S hS hw (isEtale_of_isIso B S hS eZ.hom))
-    have h2 : (OverShriek.relocalizePresheafFunctor U.hom).map w₀ =
+    have h2 : (CategoryTheory.OverShriek.relocalizePresheafFunctor U.hom).map w₀ =
         relocalizedTotalHom B S hS U Z₀ W₀ w₀ ≫
-          ((OverShriek.relocalizeYonedaIso U.hom).app Z₀).inv := by
+          ((CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app Z₀).inv := by
       rw [relocalizedTotalHom, Category.assoc]
-      change _ = _ ≫ (OverShriek.relocalizeYonedaIso U.hom).hom.app Z₀ ≫
-        ((OverShriek.relocalizeYonedaIso U.hom).app Z₀).inv
-      rw [show (OverShriek.relocalizeYonedaIso U.hom).hom.app Z₀ =
-        ((OverShriek.relocalizeYonedaIso U.hom).app Z₀).hom from rfl,
+      change _ = _ ≫ (CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).hom.app Z₀ ≫
+        ((CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app Z₀).inv
+      rw [show (CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).hom.app Z₀ =
+        ((CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app Z₀).hom from rfl,
         Iso.hom_inv_id, Category.comp_id]
     rw [h2]
     exact isEtale_comp B S hS h1
-      (isEtale_of_isIso B S hS ((OverShriek.relocalizeYonedaIso U.hom).app Z₀).inv)
+      (isEtale_of_isIso B S hS ((CategoryTheory.OverShriek.relocalizeYonedaIso U.hom).app Z₀).inv)
   have hw₀ : IsEtale B U.left.obj U.left.property w₀ :=
     isEtale_of_isEtale_relocalizePresheafFunctor_map B S hS U.left.obj U.left.property U.hom w₀ hΛw₀
   have hss : IsAlgebraicSpace B U.left.obj U.left.property
@@ -500,3 +502,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

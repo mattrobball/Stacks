@@ -45,6 +45,7 @@ here is all of `X`, and the identification of that domain with `⊤` is what the
 * [Stacks Project, Tag 04R7](https://stacks.math.columbia.edu/tag/04R7)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -52,11 +53,12 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry.MorphismOfGerms
+open scoped _root_.AlgebraicGeometry
 
 /-- The germ morphism induced by a scheme morphism `f` at a point `x` of its source, with the
 distinguished target point given by an equality `f x = y`. It is represented on the whole
 source scheme. -/
-noncomputable def ofSchemeHomOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
+noncomputable def ofSchemeHomOfEq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
     (hxy : f x = y) : MorphismOfGerms ⟨X, x⟩ ⟨Y, y⟩ :=
   mk { source := ⊤
        mem_source := by simp
@@ -64,18 +66,18 @@ noncomputable def ofSchemeHomOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : 
        map_point := by change f x = y; exact hxy }
 
 /-- The germ morphism induced by a scheme morphism at a point of its source. -/
-noncomputable abbrev ofSchemeHom {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
+noncomputable abbrev ofSchemeHom {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) :
     MorphismOfGerms ⟨X, x⟩ ⟨Y, f x⟩ :=
   ofSchemeHomOfEq f x (f x) rfl
 
 /-- The composite of the germ morphisms induced by `f` and `g` is the germ morphism induced
 by `f ≫ g`. -/
-theorem ofSchemeHomOfEq_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+theorem ofSchemeHomOfEq_comp {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     (x : X) (y : Y) (z : Z) (hxy : f x = y) (hyz : g y = z) :
     comp (ofSchemeHomOfEq f x y hxy) (ofSchemeHomOfEq g y z hyz) =
       ofSchemeHomOfEq (f ≫ g) x z (by
         calc
-          (f ≫ g) x = g (f x) := by rw [← Scheme.Hom.comp_apply]
+          (f ≫ g) x = g (f x) := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
           _ = g y := congrArg g hxy
           _ = z := hyz) := by
   change comp (mk _) (mk _) = _
@@ -96,11 +98,11 @@ theorem ofSchemeHomOfEq_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
       hom := X.topIso.hom ≫ (f ≫ g)
       map_point := by
         calc
-          (f ≫ g) x = g (f x) := by rw [← Scheme.Hom.comp_apply]
+          (f ≫ g) x = g (f x) := by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply]
           _ = g y := congrArg g hxy
           _ = z := hyz }
   change mk (compRepresentative fr gr) = mk rr
-  let _ : IsOpenImmersion X.topIso.hom := inferInstance
+  let _ : AlgebraicGeometry.IsOpenImmersion X.topIso.hom := inferInstance
   let hC : (⊤ : X.Opens) = (compRepresentative fr gr).source := by
     simp [compRepresentative, fr, gr]
   have hR : (⊤ : X.Opens) = rr.source := rfl
@@ -111,36 +113,36 @@ theorem ofSchemeHomOfEq_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   have hpre : fr.hom ⁻¹ᵁ gr.source = ⊤ := by simp [fr, gr]
   have hImage : fr.source.ι ''ᵁ (fr.hom ⁻¹ᵁ gr.source) =
       (compRepresentative fr gr).source := rfl
-  have hImageFac := Scheme.isoOfEq_hom_ι X hImage
-  have hIsoImageFac := Scheme.Hom.isoImage_hom_ι fr.source.ι (fr.hom ⁻¹ᵁ gr.source)
-  have hPreFac := Scheme.isoOfEq_hom_ι fr.source.toScheme hpre.symm
+  have hImageFac := AlgebraicGeometry.Scheme.isoOfEq_hom_ι X hImage
+  have hIsoImageFac := AlgebraicGeometry.Scheme.Hom.isoImage_hom_ι fr.source.ι (fr.hom ⁻¹ᵁ gr.source)
+  have hPreFac := AlgebraicGeometry.Scheme.isoOfEq_hom_ι fr.source.toScheme hpre.symm
   have hIso : X.homOfLE hC.le =
       fr.source.toScheme.topIso.inv ≫
         (fr.source.toScheme.isoOfEq hpre.symm).hom ≫
-        (Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
+        (AlgebraicGeometry.Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
         (X.isoOfEq hImage).hom := by
     have hleft : X.homOfLE hC.le ≫ (compRepresentative fr gr).source.ι = fr.source.ι := by
-      rw [Scheme.homOfLE_ι]
+      rw [AlgebraicGeometry.Scheme.homOfLE_ι]
     have hright :
         (fr.source.toScheme.topIso.inv ≫
           (fr.source.toScheme.isoOfEq hpre.symm).hom ≫
-          (Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
+          (AlgebraicGeometry.Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
           (X.isoOfEq hImage).hom) ≫ (compRepresentative fr gr).source.ι = fr.source.ι := by
       calc
         _ = fr.source.toScheme.topIso.inv ≫
             ((fr.source.toScheme.isoOfEq hpre.symm).hom ≫
-              ((Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
+              ((AlgebraicGeometry.Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
                 ((X.isoOfEq hImage).hom ≫
                   (compRepresentative fr gr).source.ι))) := by
               simp only [Category.assoc]
         _ = fr.source.toScheme.topIso.inv ≫
             ((fr.source.toScheme.isoOfEq hpre.symm).hom ≫
-              ((Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
+              ((AlgebraicGeometry.Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫
                 (fr.source.ι ''ᵁ (fr.hom ⁻¹ᵁ gr.source)).ι)) :=
               congrArg (fun k =>
                 fr.source.toScheme.topIso.inv ≫
                   ((fr.source.toScheme.isoOfEq hpre.symm).hom ≫
-                    ((Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫ k)))
+                    ((AlgebraicGeometry.Scheme.Hom.isoImage fr.source.ι (fr.hom ⁻¹ᵁ gr.source)).hom ≫ k)))
                 hImageFac
         _ = fr.source.toScheme.topIso.inv ≫
             ((fr.source.toScheme.isoOfEq hpre.symm).hom ≫
@@ -164,27 +166,27 @@ theorem ofSchemeHomOfEq_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
   have hRestrict :
       fr.hom ∣_ gr.source ≫ gr.hom = (fr.hom ⁻¹ᵁ gr.source).ι ≫ fr.hom ≫ g := by
     rw [hgrhom']
-    exact morphismRestrict_ι_assoc fr.hom gr.source g
+    exact AlgebraicGeometry.morphismRestrict_ι_assoc fr.hom gr.source g
   rw [hRestrict]
   dsimp only [rr] at ⊢
-  simp only [Category.assoc, Category.id_comp, Scheme.isoOfEq_rfl, Iso.refl_hom]
+  simp only [Category.assoc, Category.id_comp, AlgebraicGeometry.Scheme.isoOfEq_rfl, Iso.refl_hom]
   rw [Iso.hom_inv_id_assoc]
   simp only [← Category.assoc, hPreFac]
   have hfrTop : fr.source.toScheme.topIso.inv ≫ (⊤ : fr.source.toScheme.Opens).ι =
       𝟙 fr.source.toScheme :=
-    Scheme.toIso_inv_ι _
+    AlgebraicGeometry.Scheme.toIso_inv_ι _
   rw [Category.assoc X.topIso.inv fr.source.toScheme.topIso.inv
     (⊤ : fr.source.toScheme.Opens).ι]
   rw [hfrTop]
   rw [hfrhom]
   dsimp [fr] at ⊢
-  simp [Scheme.toIso_inv_ι]
+  simp [AlgebraicGeometry.Scheme.toIso_inv_ι]
 
 /-- An étale morphism of schemes induces an étale morphism of germs. -/
-theorem isEtale_ofSchemeHomOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
-    (hxy : f x = y) (hf : Etale f) : IsEtale (ofSchemeHomOfEq f x y hxy) := by
-  let _ : Etale X.topIso.hom := inferInstance
-  have hcomp : Etale (X.topIso.hom ≫ f) := Etale.etale_comp _ _
+theorem isEtale_ofSchemeHomOfEq {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
+    (hxy : f x = y) (hf : AlgebraicGeometry.Etale f) : IsEtale (ofSchemeHomOfEq f x y hxy) := by
+  let _ : AlgebraicGeometry.Etale X.topIso.hom := inferInstance
+  have hcomp : AlgebraicGeometry.Etale (X.topIso.hom ≫ f) := AlgebraicGeometry.Etale.etale_comp _ _
   refine ⟨{ source := ⊤
             mem_source := by simp
             hom := X.topIso.hom ≫ f
@@ -194,3 +196,4 @@ theorem isEtale_ofSchemeHomOfEq {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y)
 end AlgebraicGeometry.MorphismOfGerms
 
 end
+end Stacks

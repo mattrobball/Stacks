@@ -25,8 +25,8 @@ short exact sequences in place of the Kummer comparison.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -43,7 +43,7 @@ component is the adjoint transpose under `π⁻¹ ⊣ π_*`. -/
 def inverseImageShortComplexHom
     {S : ShortComplex (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     {S' : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
-    (φ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (φ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       S ⟶ S'.map (etaleAbelianDirectImage.{u, v} π)) :
     S.map (etaleAbelianInverseImage.{u, v} π) ⟶ S' :=
   { τ₁ := ((etaleAbelianInverseImageDirectImageAdj.{u, v} π).homEquiv _ _).symm φ.τ₁
@@ -68,17 +68,17 @@ def inverseImageShortComplexHom
 `x ∈ H^q(Y, S₃)`, restricting its coboundary along `π` and moving it along `ψ₁` gives the
 coboundary in the sequence `S'` of the restriction of `x` moved along `ψ₃`. -/
 theorem etaleCohomologyRestrictionMap_extClass_of_hom
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
       HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     {S : ShortComplex (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     {S' : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})}
     (hS : S.ShortExact) (hS' : S'.ShortExact)
-    (ψ : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (ψ : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       S.map (etaleAbelianInverseImage.{u, v} π) ⟶ S')
     (q r : ℕ) (hqr : q + 1 = r)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Sheaf.H.{w} S.X₃ q) :
     Sheaf.H.map ψ.τ₁ r (etaleCohomologyRestrictionMap.{u, v, w} π S.X₁ r (x.comp hS.extClass hqr)) =
       (Sheaf.H.map ψ.τ₃ q (etaleCohomologyRestrictionMap.{u, v, w} π S.X₃ q x)).comp

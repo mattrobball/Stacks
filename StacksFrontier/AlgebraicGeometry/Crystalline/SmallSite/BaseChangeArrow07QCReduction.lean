@@ -43,6 +43,7 @@ namespace `StacksDraft.PseudoCoherence`) concludes, by (P1).
 * `Crystalline.GlobalCrystallineSituation.SmallSite.isIso_baseChangeArrow07QC_of_levels`.
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,8 +56,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
+open scoped _root_.AlgebraicGeometry
 
 universe u wS wB wA
 
@@ -307,19 +308,19 @@ theorem derivedChangeBaseBigGlobalSectionsMap_paste_twist
       g' ≫ T.frobeniusTwistSituation.toClosedFiber) (N : BigModuleSheaf T.global) :
     derivedChangeBaseBigGlobalSectionsMap (S := T.frobeniusTwistSituation) (S' := T.global)
         T.specSigma T.twistProjection T.twistToClosedFiber_comp_closedFiberMap_specSigma N ≫
-      (twistSigmaRestrictScalars T).mapDerivedCategoryPlus.map
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (twistSigmaRestrictScalars T)).map
         (derivedChangeBaseBigGlobalSectionsMap (S := SN') (S' := T.frobeniusTwistSituation) ι' g' h'
           ((sigmaBigModulePullback T).obj N)) ≫
-      (Functor.mapDerivedCategoryPlusCompIsoh (Iso.refl (ModuleCat.restrictScalars.{u + 1}
+      (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (Iso.refl (ModuleCat.restrictScalars.{u + 1}
           (baseChangeRingHom (S := SN') (S' := T.frobeniusTwistSituation) ι') ⋙
             twistSigmaRestrictScalars T))).hom.app _ =
-      Functor.derivedSquareMap (twistPasteTrans T ι' g' h') N := by
+      CategoryTheory.Functor.derivedSquareMap (twistPasteTrans T ι' g' h') N := by
   rw [derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap (S := SN')]
   refine (congrArg (· ≫ _) (derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap
     (S := T.frobeniusTwistSituation) (S' := T.global) T.specSigma T.twistProjection
     T.twistToClosedFiber_comp_closedFiberMap_specSigma N)).trans ?_
-  refine (Functor.derivedSquareMap_comp _ _ (twistPasteTrans T ι' g' h') (𝟙 _)
-    (Iso.refl _).hom _ (Functor.mapDerivedCategoryPlusCompIsoh_compatible _) ?_ N).trans ?_
+  refine (CategoryTheory.Functor.derivedSquareMap_comp _ _ (twistPasteTrans T ι' g' h') (𝟙 _)
+    (Iso.refl _).hom _ (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible _) ?_ N).trans ?_
   · intro X
     exact (congrArg (_ ≫ ·) (Category.comp_id _)).trans rfl
   · simp
@@ -377,24 +378,24 @@ theorem derivedChangeBaseBigGlobalSectionsMap_paste_level (ι : SN.S ⟶ T.globa
     (hf : σN ≫ ι = ι' ≫ T.specSigma) (hg : gσ ≫ g = g' ≫ T.twistProjection)
     (N : BigModuleSheaf T.global) :
     derivedChangeBaseBigGlobalSectionsMap (S := SN) (S' := T.global) ι g h N ≫
-      (ModuleCat.restrictScalars.{u + 1}
-          (baseChangeRingHom (S := SN) (S' := T.global) ι)).mapDerivedCategoryPlus.map
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1}
+          (baseChangeRingHom (S := SN) (S' := T.global) ι))).map
         (derivedChangeBaseBigGlobalSectionsMap (S := SN') (S' := SN) σN gσ hσ
           ((changeBaseBigModulePullback SN T.global ι g h).obj N)) ≫
-      (Functor.mapDerivedCategoryPlusCompIsoh (levelRestrictScalarsIso T ι σN ι' hf)).hom.app _ =
-      Functor.derivedSquareMap (twistPasteTrans T ι' g' h') N ≫
-        (ModuleCat.restrictScalars.{u + 1}
+      (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (levelRestrictScalarsIso T ι σN ι' hf)).hom.app _ =
+      CategoryTheory.Functor.derivedSquareMap (twistPasteTrans T ι' g' h') N ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{u + 1}
             (baseChangeRingHom (S := SN') (S' := T.frobeniusTwistSituation) ι') ⋙
-          twistSigmaRestrictScalars T).mapDerivedCategoryPlus.map
+          twistSigmaRestrictScalars T)).map
           ((bigBaseModuleGlobalSections SN').rightDerivedFunctorPlus.map
             ((DerivedCategory.Plus.singleFunctor (BigModuleSheaf SN') 0).map
               ((levelPullbackIso T ι g h σN gσ hσ ι' g' h' hf hg).inv.app N))) := by
   rw [derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap,
     derivedChangeBaseBigGlobalSectionsMap_eq_derivedSquareMap]
-  refine Functor.derivedSquareMap_comp _ _ (twistPasteTrans T ι' g' h')
+  refine CategoryTheory.Functor.derivedSquareMap_comp _ _ (twistPasteTrans T ι' g' h')
     (levelPullbackIso T ι g h σN gσ hσ ι' g' h' hf hg).inv
     (levelRestrictScalarsIso T ι σN ι' hf).hom _
-    (Functor.mapDerivedCategoryPlusCompIsoh_compatible _) ?_ N
+    (CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible _) ?_ N
   intro M
   ext x
   exact Subtype.ext <| funext fun A ↦ (x.property ((changeBaseCompCompIso hσ h h'
@@ -468,18 +469,18 @@ theorem isIso_baseChangeArrow07QC_of_levels (E : Crystalline.FCrystal T)
   let adjq' := derivedBaseChangeTensorAdjunction (S := SN') (S' := T.frobeniusTwistSituation) ι'
   let adjq := derivedBaseChangeTensorAdjunction (S := SN) (S' := T.global) ι
   let adjσN := derivedBaseChangeTensorAdjunction (S := SN') (S' := SN) σN
-  let eA := Functor.mapDerivedCategoryCompIsoh (Iso.refl (ModuleCat.restrictScalars.{u + 1}
+  let eA := CategoryTheory.Functor.mapDerivedCategoryCompIsoh (Iso.refl (ModuleCat.restrictScalars.{u + 1}
     (baseChangeRingHom (S := SN') (S' := T.frobeniusTwistSituation) ι') ⋙
       twistSigmaRestrictScalars T))
-  let eB := Functor.mapDerivedCategoryCompIsoh (levelRestrictScalarsIso T ι σN ι' hf)
+  let eB := CategoryTheory.Functor.mapDerivedCategoryCompIsoh (levelRestrictScalarsIso T ι σN ι' hf)
   -- the two pastings
   have hA := congrArg DerivedCategory.Plus.ι.map
     (derivedChangeBaseBigGlobalSectionsMap_paste_twist T ι' g' h' Eb)
   have hB := congrArg DerivedCategory.Plus.ι.map
     (derivedChangeBaseBigGlobalSectionsMap_paste_level T ι g h σN gσ hσ ι' g' h' hf hg Eb)
-  simp only [Functor.map_comp, Functor.ι_map_mapDerivedCategoryPlusCompIsoh_hom_app] at hA hB
+  simp only [Functor.map_comp, CategoryTheory.Functor.ι_map_mapDerivedCategoryPlusCompIsoh_hom_app] at hA hB
   let z₁ := DerivedCategory.Plus.ι.map
-    (Functor.derivedSquareMap (twistPasteTrans T ι' g' h') Eb)
+    (CategoryTheory.Functor.derivedSquareMap (twistPasteTrans T ι' g' h') Eb)
   let k := DerivedCategory.Plus.ι.map
     ((bigBaseModuleGlobalSections SN').rightDerivedFunctorPlus.map
       ((DerivedCategory.Plus.singleFunctor (BigModuleSheaf SN') 0).map
@@ -597,3 +598,6 @@ end Reduction
 end SmallSite
 
 end Crystalline.GlobalCrystallineSituation
+end
+end
+end Stacks

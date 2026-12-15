@@ -171,43 +171,43 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.PresheafOfModules.InternalHom Stacks.SheafOfModules.InternalHom
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The sheaf-level trivialisation, inverted, on underlying presheaves. -/
-theorem unitHomSheafIso_inv_val
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso_inv_val
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (unitHomSheafIso X G).inv.val =
-      curryGlobal X.O.obj G.val (PresheafOfModules.unit (Oforget X.O.obj)) G.val
+    (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X G).inv.val =
+      curryGlobal X.O.obj G.val (PresheafOfModules.unit (Stacks.Oforget X.O.obj)) G.val
         (ρ_ G.val).hom := by
   refine Eq.trans ?_ (unitInternalHomIso_inv_eq X.O.obj G.val)
   exact (SheafOfModules.fullyFaithfulForget
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map_preimage
     (show (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj G ⟶
         (SheafOfModules.forget (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj
-          (unitHomSheaf X G) from
+          (Stacks.AlgebraicGeometry.RingedSite.unitHomSheaf X G) from
       (unitInternalHomIso X.O.obj G.val).inv)
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The trivialisation, inverted, on sections: a section `x` of `G` over `U` goes to the
 morphism `𝒪|_U ⟶ G|_U` sending `y` to `y • x`. -/
-theorem unitHomSheafIso_inv_val_app_app
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso_inv_val_app_app
     (G : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (U : X.C)
     (x : G.val.obj (op U)) {T : X.C} (q : T ⟶ U)
     (y : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op T)) :
     sectionOfRestr X.O.obj G.val U q
-        (((((unitHomSheafIso X G).inv.val.app (op U)).hom x).app (op (Over.mk q))).hom
-          (restrSection X.O.obj (PresheafOfModules.unit (Oforget X.O.obj)) U q y)) =
+        (((((Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X G).inv.val.app (op U)).hom x).app (op (Over.mk q))).hom
+          (restrSection X.O.obj (PresheafOfModules.unit (Stacks.Oforget X.O.obj)) U q y)) =
       y • G.val.restrictₛₗ q.op x := by
   have h := congrArg (fun φ : G.val ⟶
-      internalHom X.O.obj (PresheafOfModules.unit (Oforget X.O.obj)) G.val =>
+      Stacks.internalHom X.O.obj (PresheafOfModules.unit (Stacks.Oforget X.O.obj)) G.val =>
       sectionOfRestr X.O.obj G.val U q ((((φ.app (op U)).hom x).app (op (Over.mk q))).hom
-        (restrSection X.O.obj (PresheafOfModules.unit (Oforget X.O.obj)) U q y)))
-    (unitHomSheafIso_inv_val X G)
+        (restrSection X.O.obj (PresheafOfModules.unit (Stacks.Oforget X.O.obj)) U q y)))
+    (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso_inv_val X G)
   refine h.trans ?_
-  refine (curryGlobalMap_apply X.O.obj G.val (PresheafOfModules.unit (Oforget X.O.obj)) G.val
+  refine (curryGlobalMap_apply X.O.obj G.val (PresheafOfModules.unit (Stacks.Oforget X.O.obj)) G.val
     (ρ_ G.val).hom U x q y).trans ?_
   exact ModuleCat.MonoidalCategory.rightUnitor_hom_apply _ _
 
@@ -218,105 +218,105 @@ example (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
 zero.** Reading a degree-zero section of `SheafHom•(𝒪[0], N[0])` as a homomorphism out of the
 degree-zero term of `𝒪[0]` (`AlgebraicGeometry.RingedSite.homDegreeIsoSingle`), precomposing with
 the identification of that term with `𝒪` and trivialising, is evaluation at the unit section. -/
-theorem homDegreeIsoSingle_comp_internalHomPre_unit
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle_comp_internalHomPre_unit
     (N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
-    (homDegreeIsoSingle X (structureSheafComplex X) N 0).hom ≫
-        internalHomPre X (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
+    (Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) N 0).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.internalHomPre X (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).inv =
-      evalAtOneHom X (singleSheafComplex X N) 0 ≫ (unitHomSheafIso X N).inv := by
+      Stacks.AlgebraicGeometry.RingedSite.evalAtOneHom X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N) 0 ≫ (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X N).inv := by
   ext U s
   refine PresheafOfModules.hom_ext fun V => ModuleCat.hom_ext (LinearMap.ext fun z => ?_)
   obtain ⟨z, rfl⟩ : ∃ z' : (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op V.unop.left),
-      (z' : (((restrFun X.O.obj U.unop).obj
-        (valOf X (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj V)) = z :=
+      (z' : (((Stacks.restrFun X.O.obj U.unop).obj
+        (Stacks.AlgebraicGeometry.RingedSite.valOf X (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).obj V)) = z :=
     ⟨z, rfl⟩
-  refine Eq.trans ?_ (unitHomSheafIso_inv_val_app_app X N U.unop
-    (evalAtOneFun X (singleSheafComplex X N) 0 U.unop s) V.unop.hom z).symm
-  refine Eq.trans (homDegreeIsoSingle_app_apply X (structureSheafComplex X) N 0 U.unop
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso_inv_val_app_app X N U.unop
+    (Stacks.AlgebraicGeometry.RingedSite.evalAtOneFun X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N) 0 U.unop s) V.unop.hom z).symm
+  refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle_app_apply X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) N 0 U.unop
     V.unop.left V.unop.hom s z) ?_
-  have hz : (z • structureSheafOne X V.unop.left :
-      ((structureSheafComplex X).X 0).val.obj (op V.unop.left)) = z := mul_one z
-  change applyHomSectionOver X (sheafHomComplex X (structureSheafComplex X)
-      (singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s z = _
-  refine Eq.trans (congrArg (applyHomSectionOver X (sheafHomComplex X (structureSheafComplex X)
-    (singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s) hz.symm) ?_
-  refine Eq.trans (applyHomSectionOver_smul_right X (sheafHomComplex X (structureSheafComplex X)
-    (singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s z
-    (structureSheafOne X V.unop.left)) ?_
+  have hz : (z • Stacks.AlgebraicGeometry.RingedSite.structureSheafOne X V.unop.left :
+      ((Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X).X 0).val.obj (op V.unop.left)) = z := mul_one z
+  change Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
+      (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s z = _
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
+    (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s) hz.symm) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver_smul_right X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
+    (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s z
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne X V.unop.left)) ?_
   refine congrArg (fun w => z • w) ?_
-  refine Eq.trans (congrArg (applyHomSectionOver X (sheafHomComplex X (structureSheafComplex X)
-    (singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s)
-    (structureSheafOne_restrict X V.unop.hom).symm) ?_
-  exact applyHomSectionOver_map X (sheafHomComplex X (structureSheafComplex X)
-    (singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s
-    (structureSheafOne X U.unop)
+  refine Eq.trans (congrArg (Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
+    (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s)
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne_restrict X V.unop.hom).symm) ?_
+  exact Stacks.AlgebraicGeometry.RingedSite.applyHomSectionOver_map X (Stacks.AlgebraicGeometry.RingedSite.sheafHomComplex X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
+    (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X N)) U.unop V.unop.left V.unop.hom 0 0 0 (by omega) s
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafOne X U.unop)
 
 section KoszulAugmentation
 
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- Multiplication by the empty subproduct is the identity. -/
-theorem awaySmul_pow_app_prodGlobalSection_empty (k : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.awaySmul_pow_app_prodGlobalSection_empty (k : ℕ)
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :
-    ((awaySmul X (prodGlobalSection f (∅ : Finset (Fin r))) ^ k).asHom.app M) = 𝟙 M :=
+    ((Stacks.AlgebraicGeometry.RingedSite.awaySmul X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) ^ k).asHom.app M) = 𝟙 M :=
   SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext
     (LinearMap.ext fun x => by
-      rw [awaySmul_pow_app_apply, globalSectionVal_prodGlobalSection, Finset.prod_empty,
+      rw [Stacks.AlgebraicGeometry.RingedSite.awaySmul_pow_app_apply, Stacks.AlgebraicGeometry.RingedSite.globalSectionVal_prodGlobalSection, Finset.prod_empty,
         one_pow, one_smul]
       rfl))
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The leg of the cocone at the empty subset is the canonical map. -/
-theorem awayModuleCoconeι_prodGlobalSection_empty (k : ℕ) :
-    awayModuleCoconeι X (prodGlobalSection f (∅ : Finset (Fin r))) k =
-      unitToAwayModule X (prodGlobalSection f (∅ : Finset (Fin r))) := by
-  have hinv : inv ((awaySmul X (prodGlobalSection f (∅ : Finset (Fin r))) ^ k).asHom.app
-      (awayModule X (prodGlobalSection f (∅ : Finset (Fin r))))) =
-      𝟙 (awayModule X (prodGlobalSection f (∅ : Finset (Fin r)))) :=
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.awayModuleCoconeι_prodGlobalSection_empty (k : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.awayModuleCoconeι X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) k =
+      Stacks.AlgebraicGeometry.RingedSite.unitToAwayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) := by
+  have hinv : inv ((Stacks.AlgebraicGeometry.RingedSite.awaySmul X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) ^ k).asHom.app
+      (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))))) =
+      𝟙 (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r)))) :=
     IsIso.inv_eq_of_hom_inv_id (by
-      rw [awaySmul_pow_app_prodGlobalSection_empty]
+      rw [Stacks.AlgebraicGeometry.RingedSite.awaySmul_pow_app_prodGlobalSection_empty]
       exact Category.id_comp _)
-  change unitToAwayModule X (prodGlobalSection f (∅ : Finset (Fin r))) ≫
-    inv ((awaySmul X (prodGlobalSection f (∅ : Finset (Fin r))) ^ k).asHom.app
-      (awayModule X (prodGlobalSection f (∅ : Finset (Fin r))))) = _
-  exact (congrArg (fun w => unitToAwayModule X (prodGlobalSection f (∅ : Finset (Fin r))) ≫ w)
+  change Stacks.AlgebraicGeometry.RingedSite.unitToAwayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) ≫
+    inv ((Stacks.AlgebraicGeometry.RingedSite.awaySmul X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) ^ k).asHom.app
+      (Stacks.AlgebraicGeometry.RingedSite.awayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))))) = _
+  exact (congrArg (fun w => Stacks.AlgebraicGeometry.RingedSite.unitToAwayModule X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) ≫ w)
     hinv).trans (Category.comp_id _)
 
 omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **The degree-zero component of the Koszul–Čech comparison followed by the augmentation is the
 identity**, read through the unique degree-zero factor. -/
-theorem termι_comp_koszulCechComplexMap_f_zero_comp_cechAugmentationZero (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.termι_comp_koszulCechComplexMap_f_zero_comp_cechAugmentationZero (n : ℕ)
     (S : Idx r (0 : ℤ)) :
-    termι (koszulPowerFunctor X f n) S ≫ (koszulCechComplexMap X f n).f 0 ≫
-        cechAugmentationZero X f =
+    termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n) S ≫ (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n).f 0 ≫
+        Stacks.AlgebraicGeometry.RingedSite.cechAugmentationZero X f =
       𝟙 (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) := by
   obtain rfl : S = default := Subsingleton.elim _ _
-  have h1 : termι (koszulPowerFunctor X f n) (default : Idx r (0 : ℤ)) ≫
-      (koszulCechComplexMap X f n).f 0 =
-      awayModuleCoconeι X (prodGlobalSection f (∅ : Finset (Fin r))) (n + 1) ≫
-        termι (awayLocalizationFunctor X f) (default : Idx r (0 : ℤ)) :=
-    termι_comp_mapX (koszulCechTrans X f n) default
-  have h2 : termι (awayLocalizationFunctor X f) (default : Idx r (0 : ℤ)) ≫
-      cechAugmentationZero X f = (unitIsoAwayModuleEmpty X f).inv :=
+  have h1 : termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n) (default : Idx r (0 : ℤ)) ≫
+      (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n).f 0 =
+      Stacks.AlgebraicGeometry.RingedSite.awayModuleCoconeι X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) (n + 1) ≫
+        termι (Stacks.AlgebraicGeometry.RingedSite.awayLocalizationFunctor X f) (default : Idx r (0 : ℤ)) :=
+    termι_comp_mapX (Stacks.AlgebraicGeometry.RingedSite.koszulCechTrans X f n) default
+  have h2 : termι (Stacks.AlgebraicGeometry.RingedSite.awayLocalizationFunctor X f) (default : Idx r (0 : ℤ)) ≫
+      Stacks.AlgebraicGeometry.RingedSite.cechAugmentationZero X f = (Stacks.AlgebraicGeometry.RingedSite.unitIsoAwayModuleEmpty X f).inv :=
     (Category.assoc _ _ _).symm.trans
-      ((congrArg (fun w => w ≫ (unitIsoAwayModuleEmpty X f).inv)
-        (termι_comp_π_self (awayLocalizationFunctor X f) (default : Idx r (0 : ℤ)))).trans
+      ((congrArg (fun w => w ≫ (Stacks.AlgebraicGeometry.RingedSite.unitIsoAwayModuleEmpty X f).inv)
+        (termι_comp_π_self (Stacks.AlgebraicGeometry.RingedSite.awayLocalizationFunctor X f) (default : Idx r (0 : ℤ)))).trans
         (Category.id_comp _))
   refine (Category.assoc _ _ _).symm.trans ?_
-  refine (h1 =≫ cechAugmentationZero X f).trans ?_
+  refine (h1 =≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentationZero X f).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (awayModuleCoconeι X (prodGlobalSection f (∅ : Finset (Fin r))) (n + 1) ≫= h2).trans ?_
-  rw [awayModuleCoconeι_prodGlobalSection_empty, ← unitIsoAwayModuleEmpty_hom, Iso.hom_inv_id]
+  refine (Stacks.AlgebraicGeometry.RingedSite.awayModuleCoconeι X (Stacks.AlgebraicGeometry.RingedSite.prodGlobalSection f (∅ : Finset (Fin r))) (n + 1) ≫= h2).trans ?_
+  rw [Stacks.AlgebraicGeometry.RingedSite.awayModuleCoconeι_prodGlobalSection_empty, ← Stacks.AlgebraicGeometry.RingedSite.unitIsoAwayModuleEmpty_hom, Iso.hom_inv_id]
 
 end KoszulAugmentation
 
@@ -332,28 +332,28 @@ open Stacks.PresheafOfModules.InternalHom Stacks.SheafOfModules.InternalHom
 
 section TopDegree
 
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
-variable (X : RingedSite.{u, u, u}) [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u}) [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- `koszulToTopHomologyOn` at an arbitrary spelling of the top degree, written out. -/
-theorem koszulToTopHomologyAt_eq (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt_eq (p : ℤ) (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) (n : ℕ)
     (hnext : (ComplexShape.up ℤ).next p = p + 1)
-    (hz : (koszulPowerComplexOn X f ℱ n).d p (p + 1) = 0) :
-    koszulToTopHomologyAt X f ℱ p hp n =
-      koszulTopTermInj X f ℱ n ≫
-        ((koszulPowerComplexOn X f ℱ n).XIsoOfEq hp).hom ≫
-        HomologicalComplex.topToHomology
-          (koszulPowerComplexOn X f ℱ n) hnext hz := by
+    (hz : (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).d p (p + 1) = 0) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f ℱ p hp n =
+      Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f ℱ n ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).XIsoOfEq hp).hom ≫
+        Stacks.HomologicalComplex.topToHomology
+          (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n) hnext hz := by
   subst hp
   rw [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.id_comp]
   rfl
@@ -361,7 +361,7 @@ theorem koszulToTopHomologyAt_eq (p : ℤ) (hp : koszulTopDeg r = p) (n : ℕ)
 omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The three identifications of the top-degree term of the single complex compose to the
 identity. -/
-theorem singleShiftIso_f_zero
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.singleShiftIso_f_zero
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :
     (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (r : ℤ) A).inv ≫
         (((HomologicalComplex.single
@@ -388,7 +388,7 @@ theorem singleShiftIso_f_zero
 
 omit [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The same, absorbed into a precomposition. -/
-theorem comp_singleShiftIso_f_zero
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.comp_singleShiftIso_f_zero
     (A : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     {Z : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)} (g : Z ⟶ A) :
     g ≫ (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (r : ℤ) A).inv ≫
@@ -399,41 +399,41 @@ theorem comp_singleShiftIso_f_zero
         (((CochainComplex.singleFunctors
           (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).shiftIso
           (r : ℤ) 0 (r : ℤ) (by ring)).hom.app A).f 0 = g := by
-  rw [singleShiftIso_f_zero]
+  rw [Stacks.AlgebraicGeometry.RingedSite.singleShiftIso_f_zero]
   exact Category.comp_id g
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- **The inclusion of the unique top-degree factor, followed by the degree-zero component of
 the comparison across the shift, is the canonical map onto the top cohomology sheaf.** -/
-theorem koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero (n : ℕ) :
-    koszulTopTermInj X f ℱ n ≫
-        ((koszulPowerComplexOn X f ℱ n).XIsoOfEq
-          (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom ≫
-        (koszulShiftedToTopSingleComplexMap X f ℱ n).f 0 =
-      koszulToTopHomologyAt X f ℱ (r : ℤ) koszulTopDeg_eq n := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero (n : ℕ) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f ℱ n ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).XIsoOfEq
+          (show Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulShiftedToTopSingleComplexMap X f ℱ n).f 0 =
+      Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f ℱ (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n := by
   have hr : (0 : ℤ) + (r : ℤ) = (r : ℤ) := zero_add _
   have hψ := (Iso.eq_comp_inv _).2 (HomologicalComplex.XIsoOfEq_hom_naturality
-    (HomologicalComplex.toSingleTopCohomology
-      (koszulPowerComplexOn X f ℱ n) (next_top_eq (r := r))
-      (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ n)) hr)
-  refine Eq.trans ?_ (koszulToTopHomologyAt_eq X f ℱ (r : ℤ) koszulTopDeg_eq n
-    (next_top_eq (r := r))
-    (koszulPowerComplexOn_d_at_top_eq_zero X f ℱ n)).symm
-  change koszulTopTermInj X f ℱ n ≫
-      ((koszulPowerComplexOn X f ℱ n).XIsoOfEq
-        (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom ≫
-      (HomologicalComplex.toSingleTopCohomology
-        (koszulPowerComplexOn X f ℱ n) (next_top_eq (r := r))
-        (koszulPowerComplexOn_d_at_top_eq_zero X f
+    (Stacks.HomologicalComplex.toSingleTopCohomology
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n) (Stacks.AlgebraicGeometry.RingedSite.next_top_eq (r := r))
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f ℱ n)) hr)
+  refine Eq.trans ?_ (Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt_eq X f ℱ (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n
+    (Stacks.AlgebraicGeometry.RingedSite.next_top_eq (r := r))
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f ℱ n)).symm
+  change Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f ℱ n ≫
+      ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).XIsoOfEq
+        (show Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom ≫
+      (Stacks.HomologicalComplex.toSingleTopCohomology
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n) (Stacks.AlgebraicGeometry.RingedSite.next_top_eq (r := r))
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn_d_at_top_eq_zero X f
           ℱ n)).f ((0 : ℤ) + (r : ℤ)) ≫
       (((CochainComplex.singleFunctors
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))).shiftIso
         (r : ℤ) 0 (r : ℤ) (by ring)).hom.app
-          ((koszulPowerComplexOn X f ℱ n).homology
+          ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).homology
             (r : ℤ))).f 0 = _
-  rw [hψ, HomologicalComplex.toSingleTopCohomology_f]
+  rw [hψ, Stacks.HomologicalComplex.toSingleTopCohomology_f]
   simp only [Category.assoc, HomologicalComplex.XIsoOfEq_hom_comp_XIsoOfEq_hom_assoc]
-  rw [comp_singleShiftIso_f_zero]
+  rw [Stacks.AlgebraicGeometry.RingedSite.comp_singleShiftIso_f_zero]
 
 end TopDegree
 
@@ -443,26 +443,26 @@ namespace AlgebraicGeometry.RingedSite
 
 open Stacks.PresheafOfModules.InternalHom Stacks.SheafOfModules.InternalHom
 
-variable (X : RingedSite.{u, u, u})
+variable (X : Stacks.AlgebraicGeometry.RingedSite.{u, u, u})
   [HasSheafify X.J AddCommGrpCat.{u}]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 section DegreeZero
 
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 variable [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
   (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
 
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 /-- **The dual twist at the full subset is `(-1)^r`.** The exponent is
 `r(r-1)/2 + r(r+1)/2 = r²`. -/
-theorem dualSign_univ : dualSign (Finset.univ : Finset (Fin r)) = (-1 : ℤ) ^ r := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.dualSign_univ : dualSign (Finset.univ : Finset (Fin r)) = (-1 : ℤ) ^ r := by
   rw [dualSign, Finset.card_univ, Fintype.card_fin, triangleSum, Finset.sum_range_succ,
     Fin.sum_univ_eq_sum_range (fun i => i) r,
     show (∑ i ∈ Finset.range r, i) + ((∑ i ∈ Finset.range r, i) + r) =
@@ -473,10 +473,10 @@ omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrp
   [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- `koszulTopTermInj` transported to an arbitrary spelling of the top degree is the lift all of
 whose components are the identity. -/
-theorem koszulTopTermInj_comp_XIsoOfEq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_XIsoOfEq
     (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) (p : ℤ)
-    (hp : koszulTopDeg r = p) :
-    koszulTopTermInj X f M n ≫ ((koszulPowerComplexOn X f M n).XIsoOfEq hp).hom =
+    (hp : Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = p) :
+    Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f M n ≫ ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f M n).XIsoOfEq hp).hom =
       Pi.lift fun _ : Idx r p => 𝟙 M := by
   subst hp
   rw [HomologicalComplex.XIsoOfEq_rfl, Iso.refl_hom, Category.comp_id]
@@ -491,14 +491,14 @@ inclusion of the unique top-degree factor of `K^n ⊗ ℱ`.
 At `ℱ = 𝒪` this is the coefficient-free statement part (1) of [Stacks, Tag 0A0K] consumes; at a
 general `ℱ` it is what part (3) consumes, where the coefficient stays inside the Koszul complex
 and does not drop out of the tower comparison. -/
-theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_zero (n : ℕ) :
-    (structureSheafHomIso X (singleSheafComplex X ℱ)).inv.f 0 ≫
-        (homMap X (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-          (𝟙 (singleSheafComplex X ℱ))).f 0 ≫
-        (koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 =
-      (-1 : ℤ) ^ r • (koszulTopTermInj X f ℱ n ≫
-        ((koszulPowerComplexOn X f ℱ n).XIsoOfEq
-          (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom) := by
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_zero (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv.f 0 ≫
+        (Stacks.AlgebraicGeometry.RingedSite.homMap X (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+          (𝟙 (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ))).f 0 ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 =
+      (-1 : ℤ) ^ r • (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f ℱ n ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).XIsoOfEq
+          (show Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom) := by
   refine Pi.hom_ext _ _ fun S => ?_
   have hS : S.val = (Finset.univ : Finset (Fin r)) := by
     have hc : S.val.card = Fintype.card (Fin r) := by
@@ -507,94 +507,94 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
       omega
     rw [Finset.card_eq_iff_eq_univ] at hc
     exact hc
-  have hR : ((-1 : ℤ) ^ r • (koszulTopTermInj X f ℱ n ≫
-        ((koszulPowerComplexOn X f ℱ n).XIsoOfEq
-          (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom)) ≫
+  have hR : ((-1 : ℤ) ^ r • (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj X f ℱ n ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplexOn X f ℱ n).XIsoOfEq
+          (show Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring)).hom)) ≫
         Pi.π (fun T : Idx r ((0 : ℤ) + (r : ℤ)) =>
-          (koszulPowerFunctorOn X f ℱ n).obj T.val) S =
+          (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOn X f ℱ n).obj T.val) S =
       (-1 : ℤ) ^ r • 𝟙 ℱ :=
     (Preadditive.zsmul_comp _ _ _).trans
       (congrArg (fun w => (-1 : ℤ) ^ r • w)
-        ((koszulTopTermInj_comp_XIsoOfEq X f ℱ n
-            ((0 : ℤ) + (r : ℤ)) (show koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring) =≫
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_XIsoOfEq X f ℱ n
+            ((0 : ℤ) + (r : ℤ)) (show Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg r = (0 : ℤ) + (r : ℤ) by ring) =≫
           Pi.π (fun T : Idx r ((0 : ℤ) + (r : ℤ)) =>
-            (koszulPowerFunctorOn X f ℱ n).obj T.val) S).trans
+            (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOn X f ℱ n).obj T.val) S).trans
           (Pi.lift_comp_π _ S)))
   refine Eq.trans ?_ hR.symm
-  have hA : (structureSheafHomIso X (singleSheafComplex X ℱ)).inv.f 0 ≫
-      evalAtOneHom X (singleSheafComplex X ℱ) 0 =
-      𝟙 ((singleSheafComplex X ℱ).X 0) :=
+  have hA : (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv.f 0 ≫
+      Stacks.AlgebraicGeometry.RingedSite.evalAtOneHom X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ) 0 =
+      𝟙 ((Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ).X 0) :=
     congrArg (fun φ => HomologicalComplex.Hom.f φ 0)
-      (structureSheafHomIso X (singleSheafComplex X ℱ)).inv_hom_id
-  have haug : termι (koszulPowerFunctor X f n)
-        (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
-      (koszulCechComplexMap X f n ≫ cechAugmentation X f).f (-0) =
+      (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv_hom_id
+  have haug : termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n)
+        (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
+      (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f).f (-0) =
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).inv := by
-    refine Eq.trans (congrArg (fun w => termι (koszulPowerFunctor X f n)
-      (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
-      (koszulCechComplexMap X f n).f 0 ≫ w) (cechAugmentation_f_zero X f)) ?_
-    refine Eq.trans (congrArg (fun w => termι (koszulPowerFunctor X f n)
-      (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫ w)
+    refine Eq.trans (congrArg (fun w => termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n)
+      (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
+      (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n).f 0 ≫ w) (Stacks.AlgebraicGeometry.RingedSite.cechAugmentation_f_zero X f)) ?_
+    refine Eq.trans (congrArg (fun w => termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n)
+      (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫ w)
       (Category.assoc _ _ _).symm) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    refine Eq.trans (termι_comp_koszulCechComplexMap_f_zero_comp_cechAugmentationZero X f n
-      (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) =≫
+    refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.termι_comp_koszulCechComplexMap_f_zero_comp_cechAugmentationZero X f n
+      (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) =≫
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
         (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).inv) ?_
     exact Category.id_comp _
-  have hkey : (structureSheafHomIso X (singleSheafComplex X ℱ)).inv.f 0 ≫
-      (homMap X (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-        (𝟙 (singleSheafComplex X ℱ))).f 0 ≫
-      ((homDegreeIsoSingle X (koszulPowerComplex X f n)
+  have hkey : (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv.f 0 ≫
+      (Stacks.AlgebraicGeometry.RingedSite.homMap X (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+        (𝟙 (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ))).f 0 ≫
+      ((Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle X (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplex X f n)
           ℱ 0).hom ≫
-        koszulDualFactor X f ℱ n (-0)
-          (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
-        (unitHomSheafIso X ℱ).hom) =
+        Stacks.AlgebraicGeometry.RingedSite.koszulDualFactor X f ℱ n (-0)
+          (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X ℱ).hom) =
       𝟙 ℱ := by
-    rw [← Category.assoc ((homMap X (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-        (𝟙 (singleSheafComplex X ℱ))).f 0),
-      homDegreeIsoSingle_homMap, Category.assoc]
-    change (structureSheafHomIso X (singleSheafComplex X ℱ)).inv.f 0 ≫
-      (homDegreeIsoSingle X (structureSheafComplex X)
+    rw [← Category.assoc ((Stacks.AlgebraicGeometry.RingedSite.homMap X (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+        (𝟙 (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ))).f 0),
+      Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle_homMap, Category.assoc]
+    change (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv.f 0 ≫
+      (Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle X (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
           ℱ 0).hom ≫
-        internalHomPre X ((koszulCechComplexMap X f n ≫ cechAugmentation X f).f (-0)) ≫
-          internalHomPre X (termι (koszulPowerFunctor X f n)
-            (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S)) ≫
-          (unitHomSheafIso X ℱ).hom = _
-    have hihp : internalHomPre X ((koszulCechComplexMap X f n ≫ cechAugmentation X f).f (-0)) ≫
-        koszulDualFactor X f ℱ n (-0)
-          (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) =
-        internalHomPre X (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
+        Stacks.AlgebraicGeometry.RingedSite.internalHomPre X ((Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f).f (-0)) ≫
+          Stacks.AlgebraicGeometry.RingedSite.internalHomPre X (termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n)
+            (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S)) ≫
+          (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X ℱ).hom = _
+    have hihp : Stacks.AlgebraicGeometry.RingedSite.internalHomPre X ((Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f).f (-0)) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulDualFactor X f ℱ n (-0)
+          (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) =
+        Stacks.AlgebraicGeometry.RingedSite.internalHomPre X (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) (0 : ℤ)
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).inv :=
-      (internalHomPre_comp X (termι (koszulPowerFunctor X f n)
-          (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S))
-          ((koszulCechComplexMap X f n ≫ cechAugmentation X f).f (-0))).trans
-        (congrArg (fun w => internalHomPre X w) haug)
+      (Stacks.AlgebraicGeometry.RingedSite.internalHomPre_comp X (termι (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctor X f n)
+          (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S))
+          ((Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f).f (-0))).trans
+        (congrArg (fun w => Stacks.AlgebraicGeometry.RingedSite.internalHomPre X w) haug)
     refine Eq.trans ?_ hA
     refine whisker_eq _ ?_
     refine Eq.trans (whisker_eq _ (Category.assoc _ _ _).symm) ?_
     refine Eq.trans (whisker_eq _ (eq_whisker hihp _)) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    refine Eq.trans (eq_whisker (homDegreeIsoSingle_comp_internalHomPre_unit X ℱ) _) ?_
+    refine Eq.trans (eq_whisker (Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle_comp_internalHomPre_unit X ℱ) _) ?_
     refine Eq.trans (Category.assoc _ _ _) ?_
     refine Eq.trans (whisker_eq _ (Iso.inv_hom_id _)) ?_
     exact Category.comp_id _
-  have hC : (koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 ≫
+  have hC : (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 ≫
       Pi.π (fun T : Idx r ((0 : ℤ) + (r : ℤ)) =>
-        (koszulPowerFunctorOn X f ℱ n).obj T.val) S =
-      dualSign S.val • ((homDegreeIsoSingle X (koszulPowerComplex X f n)
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOn X f ℱ n).obj T.val) S =
+      dualSign S.val • ((Stacks.AlgebraicGeometry.RingedSite.homDegreeIsoSingle X (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplex X f n)
           ℱ 0).hom ≫
-        koszulDualFactor X f ℱ n (-0)
-          (Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
-        (unitHomSheafIso X ℱ).hom) := by
+        Stacks.AlgebraicGeometry.RingedSite.koszulDualFactor X f ℱ n (-0)
+          (Stacks.AlgebraicGeometry.RingedSite.Idx.compl (show ((0 : ℤ) + (r : ℤ)) + (-0 : ℤ) = (r : ℤ) by ring) S) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X ℱ).hom) := by
     refine Eq.trans (Category.assoc _ _ _) ?_
-    refine Eq.trans (whisker_eq _ (AlternatingCech.mapX_comp_pi
-      (koszulPowerFunctorOnMapIso X f n (unitHomSheafIso X
+    refine Eq.trans (whisker_eq _ (mapX_comp_pi
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerFunctorOnMapIso X f n (Stacks.AlgebraicGeometry.RingedSite.unitHomSheafIso X
         ℱ)).hom S)) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
     refine Eq.trans (eq_whisker (Category.assoc _ _ _) _) ?_
-    refine Eq.trans (eq_whisker (whisker_eq _ (koszulDualIsoAt_hom_π X f
+    refine Eq.trans (eq_whisker (whisker_eq _ (Stacks.AlgebraicGeometry.RingedSite.koszulDualIsoAt_hom_π X f
       ℱ n (-0) ((0 : ℤ) + (r : ℤ)) (by omega) S)) _) ?_
     refine Eq.trans (eq_whisker (Preadditive.comp_zsmul _ _ _) _) ?_
     refine Eq.trans (Preadditive.zsmul_comp _ _ _) ?_
@@ -605,7 +605,7 @@ theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_ze
   refine Eq.trans (whisker_eq _ (Preadditive.comp_zsmul _ _ _)) ?_
   refine Eq.trans (Preadditive.comp_zsmul _ _ _) ?_
   refine Eq.trans (congrArg (fun w => dualSign S.val • w) hkey) ?_
-  rw [hS, dualSign_univ]
+  rw [hS, Stacks.AlgebraicGeometry.RingedSite.dualSign_univ]
   rfl
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
@@ -614,53 +614,53 @@ complexes.** The trivialisation of `SheafHom•(𝒪[0], ℱ[0])`, the dual of t
 `K^n ⟶ Č(f) ⟶ 𝒪[0]`, the self-duality of the Koszul complex and the comparison across the shift
 by `r` compose to `(-1)^r` times the canonical map `ℱ ⟶ H^r(K^n ⊗ ℱ)` onto the top Koszul
 cohomology sheaf, placed in degree zero. -/
-theorem structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_comp (n : ℕ) :
-    (structureSheafHomIso X (singleSheafComplex X ℱ)).inv ≫
-        homMap X (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-          (𝟙 (singleSheafComplex X ℱ)) ≫
-        (koszulDualComplexIsoCoeff X f ℱ n).hom ≫
-        koszulShiftedToTopSingleComplexMap X f ℱ n =
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_comp (n : ℕ) :
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv ≫
+        Stacks.AlgebraicGeometry.RingedSite.homMap X (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+          (𝟙 (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f ℱ n).hom ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulShiftedToTopSingleComplexMap X f ℱ n =
       (CochainComplex.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).map
-        ((-1 : ℤ) ^ r • koszulToTopHomologyAt X f ℱ (r : ℤ) koszulTopDeg_eq n) := by
+        ((-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f ℱ (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n) := by
   refine HomologicalComplex.from_single_hom_ext ?_
-  change (structureSheafHomIso X (singleSheafComplex X ℱ)).inv.f 0 ≫
-      (homMap X (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-        (𝟙 (singleSheafComplex X ℱ))).f 0 ≫
-      (koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 ≫
-      (koszulShiftedToTopSingleComplexMap X f ℱ n).f 0 =
-    (-1 : ℤ) ^ r • koszulToTopHomologyAt X f ℱ (r : ℤ) koszulTopDeg_eq n
+  change (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv.f 0 ≫
+      (Stacks.AlgebraicGeometry.RingedSite.homMap X (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+        (𝟙 (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ))).f 0 ≫
+      (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f ℱ n).hom.f 0 ≫
+      (Stacks.AlgebraicGeometry.RingedSite.koszulShiftedToTopSingleComplexMap X f ℱ n).f 0 =
+    (-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f ℱ (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n
   refine Eq.trans ((Category.assoc _ _ _).trans (whisker_eq _ (Category.assoc _ _ _))).symm ?_
   refine Eq.trans (eq_whisker
-    (structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_zero X f ℱ n) _) ?_
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_f_zero X f ℱ n) _) ?_
   refine Eq.trans (Preadditive.zsmul_comp _ _ _) ?_
   refine Eq.trans (congrArg (fun w => (-1 : ℤ) ^ r • w) (Category.assoc _ _ _)) ?_
   exact congrArg (fun w => (-1 : ℤ) ^ r • w)
-    (koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero X f ℱ n)
+    (Stacks.AlgebraicGeometry.RingedSite.koszulTopTermInj_comp_koszulShiftedToTopSingleComplexMap_f_zero X f ℱ n)
 
 omit [HasWeakSheafify X.J AddCommGrpCat.{u}] in
 /-- The chain-level identity, pushed through `DerivedCategory.Q`. -/
-private theorem Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq
+private theorem _root_.Stacks.AlgebraicGeometry.RingedSite.Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq
     [HasDerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
     (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) :
-    DerivedCategory.Q.map ((structureSheafHomIso X (singleSheafComplex X ℱ)).inv ≫
-        homMap X (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-          (𝟙 (singleSheafComplex X ℱ))) ≫
-      DerivedCategory.Q.map (koszulDualComplexIsoCoeff X f ℱ n).hom ≫
-        DerivedCategory.Q.map (koszulShiftedToTopSingleComplexMap X f ℱ n) =
+    DerivedCategory.Q.map ((Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)).inv ≫
+        Stacks.AlgebraicGeometry.RingedSite.homMap X (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+          (𝟙 (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ))) ≫
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f ℱ n).hom ≫
+        DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulShiftedToTopSingleComplexMap X f ℱ n) =
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).map
-        ((-1 : ℤ) ^ r • koszulToTopHomologyAt X f ℱ (r : ℤ) koszulTopDeg_eq n) := by
+        ((-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f ℱ (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n) := by
   refine Eq.trans (whisker_eq _ (DerivedCategory.Q.map_comp _ _).symm) ?_
   refine Eq.trans (DerivedCategory.Q.map_comp _ _).symm ?_
   exact congrArg DerivedCategory.Q.map
-    (structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_comp X f ℱ n)
+    (Stacks.AlgebraicGeometry.RingedSite.structureSheafHomIso_inv_comp_homMap_comp_koszulDualComplexIsoCoeff_comp X f ℱ n)
 
 end DegreeZero
 
 section DerivedChain
 
-open CategoryTheory.AlternatingCech
+open _root_.Stacks.CategoryTheory.AlternatingCech
 
 attribute [local instance 100000] HasDerivedCategory.standard
 
@@ -673,12 +673,12 @@ variable [HasWeakSheafify X.J AddCommGrpCat.{u}]
     HomologicalComplex.HasMapBifunctor K₁ K₂ (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
   [HasWeakSheafify X.J CommRingCat.{u}] {r : ℕ}
-  (f : Fin r → Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
+  (f : Fin r → Stacks.CategoryTheory.Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}))
 
 open scoped IsMulCommutative
 
 attribute [local instance]
-  hasFiniteBiproducts_sheafOfModules hasSheafCompose_forget₂_ringCat
+  Stacks.AlgebraicGeometry.RingedSite.hasFiniteBiproducts_sheafOfModules Stacks.AlgebraicGeometry.RingedSite.hasSheafCompose_forget₂_ringCat
 
 /-- **The coefficient-free identity of part (1) of [Stacks, Tag 0A0K].** The trivialisation of
 `R𝑆heafHom_𝒪(𝒪[0], 𝒪[0])`, the dual of the morphism `K^n ⟶ Č(f) ⟶ 𝒪[0]` of complexes, and the
@@ -695,39 +695,39 @@ the shift commutation of `DerivedCategory.Q`, by
 `AlgebraicGeometry.RingedSite.koszulShiftedDualToTopSingle_app`; and the sign `(-1)^r` of the
 Koszul self-duality against the twist in
 `AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSigned`. -/
-theorem derivedStructureSheafHomIso_inv_comp_map_comp_derivedSheafHomToAdicQuotientTower
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_inv_comp_map_comp_derivedSheafHomToAdicQuotientTower
     (n : ℕ) :
-    (derivedStructureSheafHomIso X (derivedStructureSheaf X)).inv ≫
-        ((derivedSheafHomBifunctor X).map
+    (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso X (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X)).inv ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).map
             (DerivedCategory.Q.map
-              (koszulCechComplexMap X f n ≫ cechAugmentation X f)).op).app
-          (derivedStructureSheaf X) ≫
-        (derivedSheafHomToAdicQuotientTower X f).app (op n) =
+              (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)).op).app
+          (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheaf X) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomToAdicQuotientTower X f).app (op n) =
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map
-        (Stacks.Sites.adicQuotientModuleπ (X := X) (generatedIdealSheaf f) (n + 1)) := by
-  have h1 := derivedStructureSheafHomIso_inv_comp_map_eq_Q_map_comp X
-    (koszulPowerComplex X f n) (structureSheafComplex X)
-    (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-  have hshift := koszulShiftedDualToTopSingle_app X f
+        (Stacks.Sites.adicQuotientModuleπ (X := X) (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) (n + 1)) := by
+  have h1 := Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_inv_comp_map_eq_Q_map_comp X
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplex X f n) (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X)
+    (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+  have hshift := Stacks.AlgebraicGeometry.RingedSite.koszulShiftedDualToTopSingle_app X f
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n
-  have hmid : strictlyPerfectHomComparison X (derivedInternalHomOfBifunctor X)
-        (koszulPowerComplex X f n) (structureSheafComplex X) ≫
-        (derivedSheafHomToAdicQuotientTower X f).app (op n) =
-      DerivedCategory.Q.map (koszulDualComplexIsoCoeff X f
+  have hmid : Stacks.AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison X (Stacks.AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor X)
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplex X f n) (Stacks.AlgebraicGeometry.RingedSite.structureSheafComplex X) ≫
+        (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomToAdicQuotientTower X f).app (op n) =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n).hom ≫
-        ((koszulShiftedDualToTopSingle X f
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulShiftedDualToTopSingle X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).app (op n) ≫
           (DerivedCategory.singleFunctor
             (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map
-            ((koszulTopHomologyToAdicQuotientSigned X f (r : ℤ) koszulTopDeg_eq).app (op n))) :=
+            ((Stacks.AlgebraicGeometry.RingedSite.koszulTopHomologyToAdicQuotientSigned X f (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq).app (op n))) :=
     ((whisker_eq _ (Category.assoc _ _ _).symm).trans (Category.assoc _ _ _).symm).trans
-      (eq_whisker (koszulDerivedSheafHomSystemComparison_app_comp_koszulTensorDualSystemIso_inv_app
+      (eq_whisker (Stacks.AlgebraicGeometry.RingedSite.koszulDerivedSheafHomSystemComparison_app_comp_koszulTensorDualSystemIso_inv_app
         X f (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n) _)
-  have hQ := Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq X f
+  have hQ := Stacks.AlgebraicGeometry.RingedSite.Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq X f
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) n
-  have hπ := zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientSigned X f
-    (r : ℤ) koszulTopDeg_eq n
+  have hπ := Stacks.AlgebraicGeometry.RingedSite.zsmul_koszulToTopHomologyAt_comp_koszulTopHomologyToAdicQuotientSigned X f
+    (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker h1 _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
@@ -741,7 +741,7 @@ theorem derivedStructureSheafHomIso_inv_comp_map_comp_derivedSheafHomToAdicQuoti
   exact congrArg (DerivedCategory.singleFunctor
     (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) 0).map hπ
 
-attribute [local instance] isRightAdjoint_ι_isDerivedComplete_generatedIdealSheaf
+attribute [local instance] Stacks.AlgebraicGeometry.RingedSite.isRightAdjoint_ι_isDerivedComplete_generatedIdealSheaf
 
 /-- **The `n`-th canonical factorization is the `n`-th projection of the Koszul presentation.**
 Through the identification `AlgebraicGeometry.RingedSite.reflectorIsoCompletionFunctor` of the
@@ -750,32 +750,32 @@ reflector with the Čech completion, the canonical factorization of [Stacks, Tag
 comparison of the dual Koszul tower with the adic quotient tower. Both restrict along the
 completion map to the derived reduction, and a map into a derived-complete object is determined
 by that restriction (`AlgebraicGeometry.RingedSite.derivedCompletion_hom_ext`). -/
-theorem reflectorIsoCompletionFunctor_inv_comp_derivedCompletionAdicFactor
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.reflectorIsoCompletionFunctor_inv_comp_derivedCompletionAdicFactor
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     (n : ℕ) :
-    (reflectorIsoCompletionFunctor X f K).inv ≫
-        derivedCompletionAdicFactor X (generatedIdealSheaf f) K (n + 1) =
-      (((derivedSheafHomBifunctor X).flip.obj K).map
-            (DerivedCategory.Q.map (koszulCechComplexMap X f n)).op ≫
-          (koszulTensorDualSystemIso X f K).inv.app (op n)) ≫
-        (Functor.whiskerRight (derivedSheafHomToAdicQuotientTower X f)
+    (Stacks.AlgebraicGeometry.RingedSite.reflectorIsoCompletionFunctor X f K).inv ≫
+        Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdicFactor X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K (n + 1) =
+      (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).map
+            (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n)).op ≫
+          (Stacks.AlgebraicGeometry.RingedSite.koszulTensorDualSystemIso X f K).inv.app (op n)) ≫
+        (Functor.whiskerRight (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomToAdicQuotientTower X f)
           ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).tensor.obj K)).app ⟨n⟩ := by
   refine (Iso.inv_comp_eq _).2 ?_
-  refine derivedCompletion_hom_ext X (generatedIdealSheaf f)
-    (isDerivedComplete_derivedTensor_adicQuotient X (generatedIdealSheaf f) K (n + 1)) ?_
-  refine Eq.trans (derivedCompletionUnit_comp_derivedCompletionAdicFactor X
-    (generatedIdealSheaf f) K (n + 1)) ?_
+  refine Stacks.AlgebraicGeometry.RingedSite.derivedCompletion_hom_ext X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f)
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedComplete_derivedTensor_adicQuotient X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K (n + 1)) ?_
+  refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_derivedCompletionAdicFactor X
+    (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K (n + 1)) ?_
   refine Eq.trans ?_ (Category.assoc _ _ _)
   refine Eq.trans ?_
-    (eq_whisker (derivedCompletionUnit_comp_reflectorToCompletionFunctor X f K).symm _)
+    (eq_whisker (Stacks.AlgebraicGeometry.RingedSite.derivedCompletionUnit_comp_reflectorToCompletionFunctor X f K).symm _)
   symm
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (eq_whisker
-    (completionUnit_app_comp_tensorDerivedDualSystem_π X f K n) _) ?_
-  exact eq_adicQuotientReduction_of_dual_comp_eq X (generatedIdealSheaf f) f K n (n + 1)
-    (DerivedCategory.Q.map (koszulCechComplexMap X f n ≫ cechAugmentation X f))
-    ((derivedSheafHomToAdicQuotientTower X f).app (op n))
-    (derivedStructureSheafHomIso_inv_comp_map_comp_derivedSheafHomToAdicQuotientTower X f n)
+    (Stacks.AlgebraicGeometry.RingedSite.completionUnit_app_comp_tensorDerivedDualSystem_π X f K n) _) ?_
+  exact Stacks.AlgebraicGeometry.RingedSite.eq_adicQuotientReduction_of_dual_comp_eq X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) f K n (n + 1)
+    (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f))
+    ((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomToAdicQuotientTower X f).app (op n))
+    (Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_inv_comp_map_comp_derivedSheafHomToAdicQuotientTower X f n)
 
 /-- **Part (1) of [Stacks, Tag 0A0K] over the adic quotient tower, with its projections named.**
 The Čech completion `K^∧` of an **arbitrary** object `K` of `D(𝒪)` is a derived limit of the
@@ -792,38 +792,38 @@ pinned by `AlgebraicGeometry.RingedSite.derivedCompletion_hom_ext`: both they an
 factorizations restrict along the completion map to the derived reduction of [Stacks, Tag 0CQH],
 which is the content of the coefficient-free identity. The pro-vanishing hypothesis `hpz` is the
 only hypothesis, exactly as in the existential form. -/
-theorem isDerivedLimitWithProjections_adicReductionTower_completion
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isDerivedLimitWithProjections_adicReductionTower_completion
     (K : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    [HasCoproduct ((koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
-    [HasProduct fun n : ℕ ↦ (derivedSheafHomSystem X
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (tensorDerivedDualSystem X
+    [HasCoproduct ((Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q).obj)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomSystem X
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.tensorDerivedDualSystem X
       (Stacks.SheafOfModules.canonicalDerivedTensorProduct X)
-      (koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
-    [HasProduct fun n : ℕ ↦ (adicReductionTower X (generatedIdealSheaf f) K).obj (op n)]
+      (Stacks.AlgebraicGeometry.RingedSite.koszulPowerSystem X f ⋙ DerivedCategory.Q) K).obj (op n)]
+    [HasProduct fun n : ℕ ↦ (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K).obj (op n)]
     (hpz : ∀ (n : ℕ) (p : ℤ), p < r → ∃ (m : ℕ) (_ : n ≤ m),
       HomologicalComplex.homologyMap
-        ((koszulDualSystemOn X f
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulDualSystemOn X f
             (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)))).map
           (homOfLE ‹n ≤ m›).op) p = 0) :
-    NoetherianAdicCompletion.IsDerivedLimitWithProjections
-      (adicReductionTower X (generatedIdealSheaf f) K)
-      ((completionFunctor X f).obj K)
-      (fun n : ℕ => (reflectorIsoCompletionFunctor X f K).inv ≫
-        derivedCompletionAdicFactor X (generatedIdealSheaf f) K (n + 1)) := by
-  have hlim := NoetherianAdicCompletion.IsDerivedLimitWithProjections.comp_of_hasEventualInverses
-    (Functor.whiskerRight (derivedSheafHomToAdicQuotientTower X f)
+    Stacks.NoetherianAdicCompletion.IsDerivedLimitWithProjections
+      (Stacks.AlgebraicGeometry.RingedSite.adicReductionTower X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K)
+      ((Stacks.AlgebraicGeometry.RingedSite.completionFunctor X f).obj K)
+      (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.reflectorIsoCompletionFunctor X f K).inv ≫
+        Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdicFactor X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K (n + 1)) := by
+  have hlim := Stacks.NoetherianAdicCompletion.IsDerivedLimitWithProjections.comp_of_hasEventualInverses
+    (Functor.whiskerRight (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomToAdicQuotientTower X f)
       ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).tensor.obj K))
-    ((hasEventualInverses_derivedSheafHomToAdicQuotientTower X f hpz).whiskerRight _)
-    (isDerivedLimitWithProjections_tensorDerivedDualSystem_koszulPowerSystem_completion X f K)
-  have hfam : (fun n : ℕ => (reflectorIsoCompletionFunctor X f K).inv ≫
-        derivedCompletionAdicFactor X (generatedIdealSheaf f) K (n + 1)) =
-      fun n : ℕ => (((derivedSheafHomBifunctor X).flip.obj K).map
-            (DerivedCategory.Q.map (koszulCechComplexMap X f n)).op ≫
-          (koszulTensorDualSystemIso X f K).inv.app (op n)) ≫
-        (Functor.whiskerRight (derivedSheafHomToAdicQuotientTower X f)
+    ((Stacks.AlgebraicGeometry.RingedSite.hasEventualInverses_derivedSheafHomToAdicQuotientTower X f hpz).whiskerRight _)
+    (Stacks.AlgebraicGeometry.RingedSite.isDerivedLimitWithProjections_tensorDerivedDualSystem_koszulPowerSystem_completion X f K)
+  have hfam : (fun n : ℕ => (Stacks.AlgebraicGeometry.RingedSite.reflectorIsoCompletionFunctor X f K).inv ≫
+        Stacks.AlgebraicGeometry.RingedSite.derivedCompletionAdicFactor X (Stacks.AlgebraicGeometry.RingedSite.generatedIdealSheaf f) K (n + 1)) =
+      fun n : ℕ => (((Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor X).flip.obj K).map
+            (DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n)).op ≫
+          (Stacks.AlgebraicGeometry.RingedSite.koszulTensorDualSystemIso X f K).inv.app (op n)) ≫
+        (Functor.whiskerRight (Stacks.AlgebraicGeometry.RingedSite.derivedSheafHomToAdicQuotientTower X f)
           ((Stacks.SheafOfModules.canonicalDerivedTensorProduct X).tensor.obj K)).app ⟨n⟩ :=
-    funext fun n => reflectorIsoCompletionFunctor_inv_comp_derivedCompletionAdicFactor X f K n
+    funext fun n => Stacks.AlgebraicGeometry.RingedSite.reflectorIsoCompletionFunctor_inv_comp_derivedCompletionAdicFactor X f K n
   exact hfam ▸ hlim
 
 /-- **The cone of the pinned Koszul presentation of `ℱ^∧` over the tower of top Koszul cohomology
@@ -868,26 +868,26 @@ cancels, is `AlgebraicGeometry.RingedSite.koszulTopHomologyToIdealSmulQuotientTo
 there; part (3) at the tag's own hypotheses is
 `Stacks.Algebraization.isIso_comparisonDerivedCompletionLimitAdicQuotient` of
 `Completion/AdicQuotientSliceTowerKoszul.lean`. -/
-theorem completionUnit_app_comp_koszulTopSingleProjection_eq
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.completionUnit_app_comp_koszulTopSingleProjection_eq
     (ℱ : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (n : ℕ) :
-    (completionUnit X f).app (DerivedCategory.Q.obj (singleSheafComplex X ℱ)) ≫
-        koszulTopSingleProjection X f ℱ n =
+    (Stacks.AlgebraicGeometry.RingedSite.completionUnit X f).app (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)) ≫
+        Stacks.AlgebraicGeometry.RingedSite.koszulTopSingleProjection X f ℱ n =
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) 0).map
-        ((-1 : ℤ) ^ r • koszulToTopHomologyAt X f ℱ (r : ℤ) koszulTopDeg_eq n) := by
-  have h1 := derivedStructureSheafHomIso_inv_comp_map_eq_Q_map_comp X
-    (koszulPowerComplex X f n) (singleSheafComplex X ℱ)
-    (koszulCechComplexMap X f n ≫ cechAugmentation X f)
-  have hshift := koszulShiftedDualToTopSingle_app X f ℱ n
-  have hmid : strictlyPerfectHomComparison X (derivedInternalHomOfBifunctor X)
-        (koszulPowerComplex X f n) (singleSheafComplex X ℱ) ≫
-        ((koszulTensorDualSystemIso X f
-            (DerivedCategory.Q.obj (singleSheafComplex X ℱ))).inv.app (op n) ≫
-          (koszulTensorDualSystemCoefficientIso X f ℱ).hom.app (op n)) =
-      DerivedCategory.Q.map (koszulDualComplexIsoCoeff X f ℱ n).hom :=
-    koszulDerivedSheafHomSystemComparison_app_comp_koszulTensorDualSystemIso_inv_app X f ℱ n
-  have hQ := Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq X f ℱ n
-  refine Eq.trans (completionUnit_app_comp_koszulTopSingleProjection X f ℱ n) ?_
+        ((-1 : ℤ) ^ r • Stacks.AlgebraicGeometry.RingedSite.koszulToTopHomologyAt X f ℱ (r : ℤ) Stacks.AlgebraicGeometry.RingedSite.koszulTopDeg_eq n) := by
+  have h1 := Stacks.AlgebraicGeometry.RingedSite.derivedStructureSheafHomIso_inv_comp_map_eq_Q_map_comp X
+    (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplex X f n) (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ)
+    (Stacks.AlgebraicGeometry.RingedSite.koszulCechComplexMap X f n ≫ Stacks.AlgebraicGeometry.RingedSite.cechAugmentation X f)
+  have hshift := Stacks.AlgebraicGeometry.RingedSite.koszulShiftedDualToTopSingle_app X f ℱ n
+  have hmid : Stacks.AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison X (Stacks.AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor X)
+        (Stacks.AlgebraicGeometry.RingedSite.koszulPowerComplex X f n) (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ) ≫
+        ((Stacks.AlgebraicGeometry.RingedSite.koszulTensorDualSystemIso X f
+            (DerivedCategory.Q.obj (Stacks.AlgebraicGeometry.RingedSite.singleSheafComplex X ℱ))).inv.app (op n) ≫
+          (Stacks.AlgebraicGeometry.RingedSite.koszulTensorDualSystemCoefficientIso X f ℱ).hom.app (op n)) =
+      DerivedCategory.Q.map (Stacks.AlgebraicGeometry.RingedSite.koszulDualComplexIsoCoeff X f ℱ n).hom :=
+    Stacks.AlgebraicGeometry.RingedSite.koszulDerivedSheafHomSystemComparison_app_comp_koszulTensorDualSystemIso_inv_app X f ℱ n
+  have hQ := Stacks.AlgebraicGeometry.RingedSite.Q_map_structureSheafHomIso_inv_comp_homMap_comp_eq X f ℱ n
+  refine Eq.trans (Stacks.AlgebraicGeometry.RingedSite.completionUnit_app_comp_koszulTopSingleProjection X f ℱ n) ?_
   refine Eq.trans ?_ hQ
   refine Eq.trans (eq_whisker (Category.assoc _ _ _).symm _) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_

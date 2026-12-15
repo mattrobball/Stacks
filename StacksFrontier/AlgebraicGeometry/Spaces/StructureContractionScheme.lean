@@ -80,28 +80,30 @@ placed in this file.
 * [Stacks Project, Tag 0E88](https://stacks.math.columbia.edu/tag/0E88)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- For a morphism of schemes `f : X ⟶ Y`, the canonical map `𝒪_Y ⟶ f_*𝒪_X` is an isomorphism
 exactly when `f` is bijective on the sections over every open of `Y`: on the sections over `U`
 that map is the ring map `f.app U`. -/
-theorem _root_.AlgebraicGeometry.Scheme.Modules.isIso_unitToPushforwardUnit_iff_bijective_app
-    {X Y : Scheme.{u}} (f : X ⟶ Y) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Modules.isIso_unitToPushforwardUnit_iff_bijective_app
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) :
     IsIso (Scheme.Modules.unitToPushforwardUnit f) ↔
       ∀ U : Y.Opens, Function.Bijective (f.app U) := by
-  rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
+  rw [AlgebraicGeometry.Scheme.Modules.Hom.isIso_iff_isIso_app]
   refine forall_congr' fun U => ?_
   rw [ConcreteCategory.isIso_iff_bijective]
   rfl
@@ -133,12 +135,12 @@ variable {B S hS} {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
 /-- The morphism of schemes underlying an étale chart of a represented algebraic space is
 étale. -/
 theorem etale_toScheme_map_yonedaEquiv (V : SmallEtale B S hS (yoneda.obj T)) :
-    Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V.obj.hom)) := by
+    AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V.obj.hom)) := by
   have hmap : yoneda.map (yonedaEquiv V.obj.hom) = V.obj.hom := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_yoneda_map]
   have hV := V.property
-  change (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+  change (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     (BigFppfOver.toScheme B S hS)).presheaf V.obj.hom at hV
   rw [← hmap] at hV
   exact (presheaf_yoneda_map_iff B S hS inferInstance _).1 hV
@@ -160,15 +162,15 @@ theorem isPullback_toScheme_representedChart (V : SmallEtale B S hS (yoneda.obj 
 an étale chart `V` of `T` the cartesian projection is a flat base change of `φ`, for which
 `𝒪 ⟶ (-)_*𝒪` stays an isomorphism (Stacks 02KH in degree zero). -/
 theorem isIso_structureSharp_schemeSpaceMap_of_isIso
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
-    [QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g)]
     (h : IsIso (Scheme.Modules.unitToPushforwardUnit ((BigFppfOver.toScheme B S hS).map g))) :
     IsIso (structureSharp B S hS (schemeSpaceMap g)) := by
   rw [isIso_structureSharp_iff_bijective_appTop B S hS (schemeSpaceMap g)
     (relativelyRepresentable_yoneda_map B S hS g)]
   intro (V : SmallEtale B S hS (yoneda.obj T))
-  have : Flat ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V.obj.hom)) := by
-    exact (Etale.iff_flat_and_formallyUnramified.1 (etale_toScheme_map_yonedaEquiv V)).1
+  have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map (yonedaEquiv V.obj.hom)) := by
+    exact (AlgebraicGeometry.Etale.iff_flat_and_formallyUnramified.1 (etale_toScheme_map_yonedaEquiv V)).1
   have hiso :=
     Stacks.AlgebraicGeometry.TopDegreeBaseChange.isIso_unitToPushforwardUnit_of_isPullback
     (isPullback_toScheme_representedChart g V).flip
@@ -198,9 +200,9 @@ theorem isIso_unitToPushforwardUnit_of_isIso_structureSharp
       exact toScheme_map_openSubHom B S hS _ W
     rw [hc] at H
     let e := H.isoIsPullback _ _
-      (isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map g) W)
+      (AlgebraicGeometry.isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map g) W)
     have he := H.isoIsPullback_hom_fst _ _
-      (isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map g) W)
+      (AlgebraicGeometry.isPullback_morphismRestrict ((BigFppfOver.toScheme B S hS).map g) W)
     have hb : Function.Bijective ((BigFppfOver.toScheme B S hS).map
         ((relativelyRepresentable_yoneda_map B S hS g).snd V.obj.hom)).appTop := hA V
     have hb2 : Function.Bijective (⇑e.hom.appTop ∘
@@ -208,16 +210,16 @@ theorem isIso_unitToPushforwardUnit_of_isIso_structureSharp
       rw [← he] at hb
       exact hb
     have : IsIso e.hom.appTop := by
-      rw [← Scheme.Γ_map_op]
-      exact (Scheme.Γ.mapIso e.op).isIso_hom
+      rw [← AlgebraicGeometry.Scheme.Γ_map_op]
+      exact (AlgebraicGeometry.Scheme.Γ.mapIso e.op).isIso_hom
     have h3 := (Function.Bijective.of_comp_iff' (ConcreteCategory.bijective_of_isIso _) _).1 hb2
-    rw [morphismRestrict_appTop] at h3
+    rw [AlgebraicGeometry.morphismRestrict_appTop] at h3
     exact (Function.Bijective.of_comp_iff' (ConcreteCategory.bijective_of_isIso
       (((BigFppfOver.toScheme B S hS).obj T').presheaf.map (eqToHom
-        (image_morphismRestrict_preimage ((BigFppfOver.toScheme B S hS).map g) W ⊤)).op)) _).1 h3
+        (AlgebraicGeometry.image_morphismRestrict_preimage ((BigFppfOver.toScheme B S hS).map g) W ⊤)).op)) _).1 h3
   intro W
   have := key W
-  rwa [Scheme.Opens.ι_image_top] at this
+  rwa [AlgebraicGeometry.Scheme.Opens.ι_image_top] at this
 
 /-- **Degree one.** For `φ` quasi-compact and separated, `R¹(h_g)_*𝒪_{h_{T'}} = 0` exactly when
 `R¹φ_*𝒪_{T'} = 0`. The degree-one comparison of Stacks 071N for such a morphism is the
@@ -225,7 +227,7 @@ hypothesis `h071N`, with exactly the statement of
 `AlgebraicGeometry.Space.nonempty_rightDerived_modulePushforward_representedSpaceMap_iso`. -/
 theorem isZero_rightDerived_one_schemeSpaceMap_iff
     (h071N : ∀ {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
       (_hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g))
       (F : ((BigFppfOver.toScheme B S hS).obj T').Modules) (_hF : F.IsQuasicoherent) (k : ℕ),
       have := hasInjectiveResolutions_modules B S hS (yoneda.obj T')
@@ -234,9 +236,9 @@ theorem isZero_rightDerived_one_schemeSpaceMap_iff
       Nonempty (((modulePushforward B S hS (representedSpaceMap B S hS g)).rightDerived k).obj
           ((representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).obj F) ≅
         (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
-          (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived k).obj
+          (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived k).obj
             F)))
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
     [_root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g)] :
     (have := hasInjectiveResolutions_modules B S hS (schemeSpace T').obj (schemeSpace T').property;
       IsZero (((modulePushforward B S hS (schemeSpaceMap g)).rightDerived 1).obj
@@ -250,14 +252,14 @@ theorem isZero_rightDerived_one_schemeSpaceMap_iff
     (representedAssociatedModuleObjUnitIso B S hS T' (isAlgebraicSpace_yoneda B S hS T'))
   change IsZero _ ↔ _
   refine (Iso.isZero_iff (e₁.symm ≪≫ e)).trans ?_
-  have : (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived 1).obj
+  have : (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived 1).obj
       (SheafOfModules.unit ((BigFppfOver.toScheme B S hS).obj T').ringCatSheaf)).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.HigherDirectImageQcoh.isQuasicoherent_rightDerived _ _ 1
   refine (isZero_representedAssociatedModule_iff B S hS T _).trans ?_
   let := HasDerivedCategory.standard ((BigFppfOver.toScheme B S hS).obj T').Modules
   let := HasDerivedCategory.standard ((BigFppfOver.toScheme B S hS).obj T).Modules
   exact Iso.isZero_iff ((Stacks.DerivedIndexing.rightDerivedIso
-    (Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)) 1).app _)
+    (AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)) 1).app _)
 
 /-- **`c_*𝒪 = 𝒪` and `R¹c_*𝒪 = 0` for a morphism of schemes.** Let `g : T' ⟶ T` be a morphism of
 the big fppf site whose morphism of schemes `φ` is quasi-compact and separated. Then
@@ -267,7 +269,7 @@ Zariski sites), in the spellings of Stacks 0E7L. The degree-one comparison of St
 hypothesis `h071N`, as in `AlgebraicGeometry.Space.isZero_rightDerived_one_schemeSpaceMap_iff`. -/
 theorem isStructureContraction_schemeSpaceMap_iff
     (h071N : ∀ {T' T : BigFppfOver B S hS} (g : T' ⟶ T)
-      (_hqc : QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
+      (_hqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g))
       (_hsep : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g))
       (F : ((BigFppfOver.toScheme B S hS).obj T').Modules) (_hF : F.IsQuasicoherent) (k : ℕ),
       have := hasInjectiveResolutions_modules B S hS (yoneda.obj T')
@@ -276,9 +278,9 @@ theorem isStructureContraction_schemeSpaceMap_iff
       Nonempty (((modulePushforward B S hS (representedSpaceMap B S hS g)).rightDerived k).obj
           ((representedAssociatedModule B S hS T' (isAlgebraicSpace_yoneda B S hS T')).obj F) ≅
         (representedAssociatedModule B S hS T (isAlgebraicSpace_yoneda B S hS T)).obj
-          (((Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived k).obj
+          (((AlgebraicGeometry.Scheme.Modules.pushforward ((BigFppfOver.toScheme B S hS).map g)).rightDerived k).obj
             F)))
-    [QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
+    [AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g)]
     [_root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map g)] :
     IsStructureContraction B S hS (schemeSpaceMap g) ↔
       IsIso (Scheme.Modules.unitToPushforwardUnit ((BigFppfOver.toScheme B S hS).map g)) ∧
@@ -293,3 +295,4 @@ end Represented
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -8,6 +8,7 @@ public import StacksFrontier.RingTheory.Henselian.Pair.Criteria
 public import StacksFrontier.RingTheory.Henselian.Pair.Nilpotent
 public import StacksFrontier.RingTheory.Smooth.Lifting
 
+namespace Stacks
 @[expose] public section
 
 /-!
@@ -102,3 +103,4 @@ theorem etaleBaseChange_isEquivalence_and_henselianPair_of_le_nilradical
 end
 
 end
+end Stacks

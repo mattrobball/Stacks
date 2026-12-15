@@ -21,9 +21,10 @@ to the existence of a Jacobian cover (Stacks 0GAJ); on one Jacobian chart `H⁻�
 power torsion.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 open Rig.AdicFiniteTypeAlgebra
 open Rig.CompletedPolynomialPresentation
 open Rig.CompletedNaiveCotangentComplex
@@ -55,7 +56,7 @@ private def linearEquivOfModuleCatIso {R : Type u} [CommRing R]
 
 private def extOneAnnihilatorIdeal {R : Type u} [CommRing R]
     (K : DerivedCategory (ModuleCat.{v} R)) : Ideal R where
-  carrier := {r | ∀ (N : ModuleCat.{v} R), ∀ x : DerivedCategory.Ext K
+  carrier := {r | ∀ (N : ModuleCat.{v} R), ∀ x : CategoryTheory.DerivedCategory.Ext K
     ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) 1, r • x = 0}
   zero_mem' := by simp
   add_mem' := by
@@ -81,7 +82,7 @@ private lemma exists_forall_ext_smul_eq_zero_iff
     {A : Type u} [CommRing A] {I : Ideal A} (B : AdicFiniteTypeAlgebra.{u, v} A I)
     (K : DerivedCategory (ModuleCat.{max u v} B.carrier)) :
     (∃ c : ℕ, ∀ (N : ModuleCat.{max u v} B.carrier)
-      (x : DerivedCategory.Ext K ((DerivedCategory.singleFunctor
+      (x : CategoryTheory.DerivedCategory.Ext K ((DerivedCategory.singleFunctor
         (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       ∀ a : A, a ∈ I ^ c → (algebraMap A B.carrier a) • x = 0) ↔
     ∃ c : ℕ, B.adicIdeal ^ c ≤ extOneAnnihilatorIdeal K :=
@@ -387,7 +388,7 @@ public theorem isRigSmooth_iff_cotangentCohomologyCondition
   let J := extOneAnnihilatorIdeal (R := B.carrier) K
   have hExt : _ ↔ ∃ c : ℕ, ∀ (N : ModuleCat.{max u v} B.carrier)
       (b : B.carrier), b ∈ B.adicIdeal ^ c →
-      ∀ (x : DerivedCategory.Ext K ((DerivedCategory.singleFunctor
+      ∀ (x : CategoryTheory.DerivedCategory.Ext K ((DerivedCategory.singleFunctor
         (ModuleCat.{max u v} B.carrier) 0).obj N) 1), b • x = 0 :=
     (exists_forall_ext_smul_eq_zero_iff B K).trans
       (exists_congr fun c => ⟨fun h N b hb x => h hb N x, fun h b hb N x => h N b hb x⟩)
@@ -428,7 +429,7 @@ public theorem isRigSmooth_iff_cotangentFactorization
       have hcrit :=
         TwoTermComplex.ext_one_annihilated_iff_twoTerm_factorization Q K hK'
       have hext : ∀ (N : ModuleCat.{max u v} B.carrier) (a : B.carrier),
-          a ∈ Q → ∀ x : DerivedCategory.Ext K
+          a ∈ Q → ∀ x : CategoryTheory.DerivedCategory.Ext K
             ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1,
             a • x = 0 := fun N a ha x => hc ha N x
       have hfactor := hcrit.2.1.mp (hcrit.1.mp hext)
@@ -553,3 +554,4 @@ public theorem isElementPowerTorsion_hneg_of_jacobianChart
 end Rig
 
 end
+end Stacks

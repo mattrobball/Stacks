@@ -44,15 +44,17 @@ so the finite product is faithfully flat.
 * [Stacks Project, Tag 0ANG](https://stacks.math.columbia.edu/tag/0ANG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TopologicalRing
 
 universe u
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {R : Type u} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [IsLinearTopology R R]
 
 /-- Two morphisms from an object of the site into stages `Spec (R ⧸ J)` and `Spec (R ⧸ L)` of a
@@ -62,9 +64,9 @@ theorem comap_mk_eq_of_formalSpectrumInclusion_eq (_hR : TopologicalRing.IsWeakl
     {J L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I }}
     (a : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J))
     (b : V ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage L))
-    (h : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map a ≫
+    (h : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map a ≫
         formalSpectrumInclusion D (OrderDual.toDual J) =
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫
         formalSpectrumInclusion D (OrderDual.toDual L))
     (v : (BigFppfOver.toScheme B S hS).obj V) :
     PrimeSpectrum.comap (Ideal.Quotient.mk J.val)
@@ -86,33 +88,33 @@ theorem comap_mk_eq_of_formalSpectrumInclusion_eq (_hR : TopologicalRing.IsWeakl
           show K₁.val ⊓ K₂.val ≤ K₂.val from inf_le_right⟩⟩
   let _ : (BigFppfOver.topology B S hS).Subcanonical := bigFppfOver_subcanonical B S hS
   have hmono : Mono (formalSpectrumInclusion D (OrderDual.toDual M)) := by
-    refine Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D) (fun K₁ K₂ g ↦ ?_) _
-    refine Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS) _ ?_
-    change Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
+    refine CategoryTheory.Sheaf.mono_colimit_ι_of_mono_transition (formalSpectrumDiagram D) (fun K₁ K₂ g ↦ ?_) _
+    refine CategoryTheory.Sheaf.mono_sheafifiedYoneda_map_of_mono_underlying _ (BigFppfOver.toScheme B S hS) _ ?_
+    change Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g))))
     have : AlgebraicGeometry.IsClosedImmersion
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g)))) :=
-      IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective (leOfHom g))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor (leOfHom g)))) :=
+      AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ (Ideal.Quotient.factor_surjective (leOfHom g))
     infer_instance
   let hJM : OrderDual.toDual J ⟶ OrderDual.toDual M := homOfLE hMJ
   let hLM : OrderDual.toDual L ⟶ OrderDual.toDual M := homOfLE hML
   have he : a ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map hJM) =
       b ≫ (BigAffineFppf.inclusion B S hS).map (D.diagram.map hLM) := by
-    apply (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
+    apply (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map_injective
     apply (cancel_mono (formalSpectrumInclusion D (OrderDual.toDual M))).1
-    have hwJ : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    have hwJ : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.diagram.map hJM)) ≫
           formalSpectrumInclusion D (OrderDual.toDual M) =
         formalSpectrumInclusion D (OrderDual.toDual J) := colimit.w (formalSpectrumDiagram D) hJM
-    have hwL : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
+    have hwL : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
         ((BigAffineFppf.inclusion B S hS).map (D.diagram.map hLM)) ≫
           formalSpectrumInclusion D (OrderDual.toDual M) =
         formalSpectrumInclusion D (OrderDual.toDual L) := colimit.w (formalSpectrumDiagram D) hLM
     rw [Functor.map_comp, Functor.map_comp, Category.assoc, Category.assoc]
-    exact ((congrArg (fun z ↦ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map a ≫ z)
+    exact ((congrArg (fun z ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map a ≫ z)
       hwJ).trans h).trans
-      (congrArg (fun z ↦ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ z) hwL).symm
+      (congrArg (fun z ↦ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map b ≫ z) hwL).symm
   have hpt := congrArg (fun q ↦ ((BigFppfOver.toScheme B S hS).map q).base v) he
-  simp only [Functor.map_comp, Scheme.Hom.comp_apply] at hpt
+  simp only [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply] at hpt
   change PrimeSpectrum.comap (Ideal.Quotient.factor hMJ)
       (show PrimeSpectrum (R ⧸ J.val) from ((BigFppfOver.toScheme B S hS).map a).base v) =
     PrimeSpectrum.comap (Ideal.Quotient.factor hML)
@@ -141,7 +143,7 @@ theorem exists_prime_comap_eq_of_isLocallySurjective (hR : TopologicalRing.IsWea
     (hg : ∀ k, (g k).toRingHom = CompletionOver.canonicalMap (f k))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun k ↦ formalSpectrumMap hR (g k)))
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k ↦ formalSpectrumMap hR (g k)))
     (J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I })
     (x : PrimeSpectrum (R ⧸ J.val)) :
     ∃ (k : K) (q : PrimeSpectrum (C k)),
@@ -149,19 +151,19 @@ theorem exists_prime_comap_eq_of_isLocallySurjective (hR : TopologicalRing.IsWea
   classical
   let : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) := Sheaf.instHasColimitsOfSize
   let Jt := BigFppfOver.topology B S hS
-  let Yo := Sheaf.sheafifiedYoneda Jt
+  let Yo := CategoryTheory.Sheaf.sheafifiedYoneda Jt
   let T : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (D.stage J)
   let s : (formalSpectrum D).obj.obj (op T) :=
-    Sheaf.sectionEquiv Jt (formalSpectrumInclusion D (OrderDual.toDual J))
-  obtain ⟨Sv, hSv, hlift⟩ := Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc _ hcov s
+    CategoryTheory.Sheaf.sectionEquiv Jt (formalSpectrumInclusion D (OrderDual.toDual J))
+  obtain ⟨Sv, hSv, hlift⟩ := CategoryTheory.Sheaf.exists_sieve_of_isLocallySurjective_sigmaDesc _ hcov s
   obtain ⟨V, h, hh, v, rfl⟩ := BigFppfOver.exists_mem_range_of_mem_topology B S hS hSv
     (show (BigFppfOver.toScheme B S hS).obj T from x)
   obtain ⟨k, t, ht⟩ := hlift h hh
   obtain ⟨Ia, Va, πa, hVa, -, hcovA⟩ := BigFppfOver.exists_affine_open_cover B S hS V
   obtain ⟨V', _, ⟨Z, c, _, ⟨i⟩, rfl⟩, v', rfl⟩ :=
     BigFppfOver.exists_mem_range_of_mem_topology B S hS hcovA v
-  let a := (Sheaf.sectionEquiv Jt).symm ((formalSpectrum (Q k)).obj.map (πa i).op t)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj (Va i)) := hVa i
+  let a := (CategoryTheory.Sheaf.sectionEquiv Jt).symm ((formalSpectrum (Q k)).obj.map (πa i).op t)
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Va i)) := hVa i
   obtain ⟨K₁, p, hp⟩ := exists_factorsThroughStage_of_compactSpace
     (completionOver_isWeaklyAdmissible (f k) hR).1 (Q k) (Va i) inferInstance a
   let J₁ : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I } :=
@@ -172,11 +174,11 @@ theorem exists_prime_comap_eq_of_isLocallySurjective (hR : TopologicalRing.IsWea
   have hspec := formalSpectrumMap_spec hR (g k) J₁ K₁ hJ₁
   have hsec : a ≫ formalSpectrumMap hR (g k) =
       Yo.map (πa i ≫ h) ≫ formalSpectrumInclusion D (OrderDual.toDual J) := by
-    have h1 : a = Yo.map (πa i) ≫ (Sheaf.sectionEquiv Jt).symm t :=
-      Sheaf.sectionEquiv_symm_map Jt (πa i) t
-    have h2 : (Sheaf.sectionEquiv Jt).symm t ≫ formalSpectrumMap hR (g k) =
+    have h1 : a = Yo.map (πa i) ≫ (CategoryTheory.Sheaf.sectionEquiv Jt).symm t :=
+      CategoryTheory.Sheaf.sectionEquiv_symm_map Jt (πa i) t
+    have h2 : (CategoryTheory.Sheaf.sectionEquiv Jt).symm t ≫ formalSpectrumMap hR (g k) =
         Yo.map h ≫ formalSpectrumInclusion D (OrderDual.toDual J) := by
-      rw [← Sheaf.sectionEquiv_symm_comp Jt, ht, Sheaf.sectionEquiv_symm_map Jt h s]
+      rw [← CategoryTheory.Sheaf.sectionEquiv_symm_comp Jt, ht, CategoryTheory.Sheaf.sectionEquiv_symm_map Jt h s]
       exact congrArg (fun z ↦ Yo.map h ≫ z) (Equiv.symm_apply_apply _ _)
     rw [h1, Category.assoc, h2, Functor.map_comp]
     exact (Category.assoc _ _ _).symm
@@ -200,9 +202,9 @@ theorem exists_prime_comap_eq_of_isLocallySurjective (hR : TopologicalRing.IsWea
       (show PrimeSpectrum (R ⧸ J₁.val) from ((BigFppfOver.toScheme B S hS).map
         (p ≫ (BigAffineFppf.inclusion B S hS).map ((g k).stageMap J₁ K₁ hJ₁))).base w) =
       P.comap (g k).toRingHom := by
-    rw [Functor.map_comp, Scheme.Hom.comp_apply]
+    rw [Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
     exact comap_mk_comap_quotientMap J₁.val K₁.val (g k).toRingHom hJ₁ _
-  rw [← hl, hpt, Functor.map_comp, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply,
+  rw [← hl, hpt, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     ← Functor.map_comp]
   rfl
 
@@ -224,7 +226,7 @@ theorem exists_finite_faithfullyFlat_of_isLocallySurjective
     (hg : ∀ k, (g k).toRingHom = CompletionOver.canonicalMap (f k))
     (hcov : letI : HasColimitsOfSize.{u + 1, u + 1} (FppfSheaf B S hS) :=
         Sheaf.instHasColimitsOfSize
-      Sheaf.IsLocallySurjective (Sigma.desc fun k ↦ formalSpectrumMap hR (g k))) :
+      Sheaf.IsLocallySurjective (Limits.Sigma.desc fun k ↦ formalSpectrumMap hR (g k))) :
     ∃ (σ : Type u) (_ : Fintype σ) (k : σ → K),
       letI : ∀ i, Algebra R (C (k i)) := fun i ↦ (f (k i)).toAlgebra
       Module.FaithfullyFlat R (∀ i, C (k i)) := by
@@ -301,3 +303,4 @@ theorem exists_finite_faithfullyFlat_of_isLocallySurjective
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

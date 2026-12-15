@@ -53,7 +53,7 @@ universe u
 
 namespace Stacks.Chow
 
-variable (X : Scheme.{u}) (L : SheafOfModules.{u} (O X)) (s : MeromorphicSection.{u, u} X.sheaf L)
+variable (X : Scheme.{u}) (L : SheafOfModules.{u} (O X)) (s : AlgebraicGeometry.MeromorphicSection.{u, u} X.sheaf L)
 
 /-- **The image of the denominator ideal on the sections over a trivializing affine open is the
 denominator ideal of the local ratio.** This is

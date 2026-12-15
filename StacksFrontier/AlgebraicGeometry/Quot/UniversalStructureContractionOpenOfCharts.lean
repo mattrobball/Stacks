@@ -50,11 +50,13 @@ contraction. Taking `T = W` gives the statement for `c` over `W`, and the quanti
 * [Stacks Project, Tag 0E7L](https://stacks.math.columbia.edu/tag/0E7L)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -70,7 +72,7 @@ cartesian square exhibiting `schemeSpace Z` as the base change `X ×_S U`. This 
 conclusion of Stacks 0E6F. -/
 def HasEtaleSchemeChartAt (X : CurveFamily B hZ) (s : (𝒯).obj X.base) : Prop :=
   ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ X.base) (u : (𝒯).obj U),
-    Etale ((𝒯).map φ) ∧ (𝒯).map φ u = s ∧
+    AlgebraicGeometry.Etale ((𝒯).map φ) ∧ (𝒯).map φ u = s ∧
       ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ X.total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap φ)
 
@@ -79,7 +81,7 @@ of the family. -/
 theorem HasEtaleSchemeChartAt.of_base_eq {X : CurveFamily B hZ} {S : BigFppfOver B integerBase hZ}
     (h : X.base = S) (s : (𝒯).obj S) (hX : X.HasEtaleSchemeChartAt (cast (by rw [h]) s)) :
     ∃ (T' : BigFppfOver B integerBase hZ) (π : T' ⟶ S),
-      Etale ((𝒯).map π) ∧ s ∈ Set.range ((𝒯).map π) ∧
+      AlgebraicGeometry.Etale ((𝒯).map π) ∧ s ∈ Set.range ((𝒯).map π) ∧
       ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ X.total) (q : Z ⟶ T'),
         IsPullback p (schemeSpaceMap q) X.toBase (schemeSpaceMap (π ≫ eqToHom h.symm)) := by
   subst h
@@ -95,7 +97,7 @@ theorem exists_isPullback_of_schemeChart (X : CurveFamily B hZ)
     (g : U ⟶ T') :
     ∃ (Z' : BigFppfOver B integerBase hZ) (p' : schemeSpace Z' ⟶ X.total) (q' : Z' ⟶ U),
       IsPullback p' (schemeSpaceMap q') X.toBase (schemeSpaceMap ((g ≫ π) ≫ eqToHom hS.symm)) := by
-  refine ⟨pullback q g, schemeSpaceMap (pullback.fst q g) ≫ p, pullback.snd q g, ?_⟩
+  refine ⟨Limits.pullback q g, schemeSpaceMap (pullback.fst q g) ≫ p, pullback.snd q g, ?_⟩
   rw [Category.assoc, schemeSpaceMap_comp]
   exact (isPullback_schemeSpaceMap_fst_snd q g).paste_horiz hsq
 
@@ -106,7 +108,7 @@ theorem exists_etale_isPullback_of_hasEtaleSchemeChartAt {ι : Type*} [Finite ι
     {S : BigFppfOver B integerBase hZ} (X : ι → CurveFamily B hZ) (hX : ∀ i, (X i).base = S)
     (s : (𝒯).obj S) (hch : ∀ i, (X i).HasEtaleSchemeChartAt (cast (by rw [hX i]) s)) :
     ∃ (U : BigFppfOver B integerBase hZ) (φ : U ⟶ S) (u : (𝒯).obj U),
-      Etale ((𝒯).map φ) ∧ (𝒯).map φ u = s ∧
+      AlgebraicGeometry.Etale ((𝒯).map φ) ∧ (𝒯).map φ u = s ∧
       ∀ i, ∃ (Z : BigFppfOver B integerBase hZ) (p : schemeSpace Z ⟶ (X i).total) (q : Z ⟶ U),
         IsPullback p (schemeSpaceMap q) (X i).toBase
           (schemeSpaceMap (φ ≫ eqToHom (hX i).symm)) := by
@@ -160,3 +162,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

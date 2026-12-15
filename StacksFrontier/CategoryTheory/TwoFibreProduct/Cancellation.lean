@@ -23,12 +23,14 @@ or equality of categories.
 
 @[expose] public section
 
+namespace Stacks
 universe u₁ u₂ u₃ u₄ v₁ v₂ v₃ v₄
 
 namespace CategoryTheory.Limits.CategoricalPullback
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Limits.CategoricalPullback
 
 variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
-    [Category.{v₁} A] [Category.{v₂} B] [Category.{v₃} C] [Category.{v₄} D]
+    [CategoryTheory.Category.{v₁} A] [CategoryTheory.Category.{v₂} B] [CategoryTheory.Category.{v₃} C] [CategoryTheory.Category.{v₄} D]
     (F : A ⥤ B) (G : C ⥤ B) (H : D ⥤ C)
 
 -- `π₂` is a plain `def`, and Lean 4.34 checks implicit arguments at `implicit` transparency,
@@ -36,52 +38,52 @@ variable {A : Type u₁} {B : Type u₂} {C : Type u₃} {D : Type u₄}
 -- Objects of `(A ×_B C) ×_C D` have their structural isomorphism typed as
 -- `(π₂ F G).obj X.fst ≅ H.obj X.snd`, and every `simp`/`rw` below has to see that this is
 -- `X.fst.snd ≅ H.obj X.snd`. `Functor.comp` already carries this attribute upstream.
-attribute [local implicit_reducible] π₂
+attribute [local implicit_reducible] CategoryTheory.Limits.CategoricalPullback.π₂
 
 /-- The comparison functor `(A ×_B C) ×_C D ⥤ A ×_B D`, sending
 `((a, c, φ), d, ψ)` to `(a, d, G(ψ) ∘ φ)`. -/
 def assocCompFunctor :
-    CategoricalPullback (π₂ F G) H ⥤ CategoricalPullback F (H ⋙ G) where
+    CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G) H ⥤ CategoryTheory.Limits.CategoricalPullback F (H ⋙ G) where
   obj X := ⟨X.fst.fst, X.snd, X.fst.iso ≪≫ G.mapIso X.iso⟩
   map {X Y} f := ⟨f.fst.fst, f.snd, by
     have w1 := f.fst.w
     have w2 : f.fst.snd ≫ Y.iso.hom = X.iso.hom ≫ H.map f.snd := f.w
     have w2' : G.map f.fst.snd ≫ G.map Y.iso.hom = G.map X.iso.hom ≫ G.map (H.map f.snd) := by
       rw [← G.map_comp, ← G.map_comp]; exact congrArg _ w2
-    dsimp only [Iso.trans_hom, Functor.mapIso_hom, Functor.comp_map]
-    rw [reassoc_of% w1, Category.assoc]
+    dsimp only [CategoryTheory.Iso.trans_hom, CategoryTheory.Functor.mapIso_hom, CategoryTheory.Functor.comp_map]
+    rw [reassoc_of% w1, CategoryTheory.Category.assoc]
     exact congrArg (X.fst.iso.hom ≫ ·) w2'⟩
-  map_id X := by apply hom_ext <;> rfl
-  map_comp f g := by apply hom_ext <;> rfl
+  map_id X := by apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> rfl
+  map_comp f g := by apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;> rfl
 
 /-- The functor `A ×_B D ⥤ (A ×_B C) ×_C D` inverse to `assocCompFunctor`, sending
 `(a, d, χ)` to `((a, H d, χ), d, 𝟙 (H d))`. -/
 def assocCompInverse :
-    CategoricalPullback F (H ⋙ G) ⥤ CategoricalPullback (π₂ F G) H where
-  obj X := ⟨⟨X.fst, H.obj X.snd, X.iso⟩, X.snd, Iso.refl (H.obj X.snd)⟩
+    CategoryTheory.Limits.CategoricalPullback F (H ⋙ G) ⥤ CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G) H where
+  obj X := ⟨⟨X.fst, H.obj X.snd, X.iso⟩, X.snd, CategoryTheory.Iso.refl (H.obj X.snd)⟩
   map {X Y} f := ⟨⟨f.fst, H.map f.snd, by
       have w1 := f.w
-      dsimp only [Functor.comp_map] at w1 ⊢
+      dsimp only [CategoryTheory.Functor.comp_map] at w1 ⊢
       exact w1⟩, f.snd, by
       -- Stated with the identities pinned at `H.obj _`: in the goal they are spelled through
       -- `π₂` of a structure literal, which `simp` cannot retype under.
       have key : H.map f.snd ≫ 𝟙 (H.obj Y.snd) = 𝟙 (H.obj X.snd) ≫ H.map f.snd := by simp
       exact key⟩
   map_id X := by
-    refine hom_ext ?_ ?_
-    · refine hom_ext ?_ ?_ <;> simp
+    refine CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_
+    · refine CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_ <;> simp
     · simp
   map_comp f g := by
-    refine hom_ext ?_ ?_
-    · refine hom_ext ?_ ?_ <;> simp
+    refine CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_
+    · refine CategoryTheory.Limits.CategoricalPullback.hom_ext ?_ ?_ <;> simp
     · simp
 
 /-- Component of the unit isomorphism `𝟭 ≅ assocCompFunctor ⋙ assocCompInverse`; on
 `((a, c, φ), d, ψ)` it is `ψ` in the middle factor and the identity elsewhere. -/
-def assocCompUnitIsoApp (p : CategoricalPullback (π₂ F G) H) :
+def assocCompUnitIsoApp (p : CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G) H) :
     p ≅ (assocCompFunctor F G H ⋙ assocCompInverse F G H).obj p :=
-  mkIso (mkIso (Iso.refl _) p.iso (by dsimp [assocCompFunctor, assocCompInverse]; simp))
-    (Iso.refl _) (by
+  CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Iso.refl _) p.iso (by dsimp [assocCompFunctor, assocCompInverse]; simp))
+    (CategoryTheory.Iso.refl _) (by
       -- Both sides pinned to the reduced spelling; in the goal they are read off through `π₂`
       -- of a `mkIso` and through the composite functor, which `simp` cannot retype under.
       have key : p.iso.hom ≫ 𝟙 (H.obj p.snd) = p.iso.hom ≫ H.map (𝟙 p.snd) := by simp
@@ -89,9 +91,9 @@ def assocCompUnitIsoApp (p : CategoricalPullback (π₂ F G) H) :
 
 /-- Component of the counit isomorphism `assocCompInverse ⋙ assocCompFunctor ≅ 𝟭`; it is the
 identity in both factors. -/
-def assocCompCounitIsoApp (q : CategoricalPullback F (H ⋙ G)) :
+def assocCompCounitIsoApp (q : CategoryTheory.Limits.CategoricalPullback F (H ⋙ G)) :
     (assocCompInverse F G H ⋙ assocCompFunctor F G H).obj q ≅ q :=
-  mkIso (Iso.refl _) (Iso.refl _) (by
+  CategoryTheory.Limits.CategoricalPullback.mkIso (CategoryTheory.Iso.refl _) (CategoryTheory.Iso.refl _) (by
     dsimp [assocCompFunctor, assocCompInverse]
     simp)
 
@@ -105,18 +107,19 @@ for `A --F--> B <--G-- C <--H-- D`, i.e.
 `assocCompFunctor`. -/
 @[stacks 02XD]
 def assocComp :
-    CategoricalPullback (π₂ F G) H ≌ CategoricalPullback F (H ⋙ G) :=
-  Equivalence.mk (assocCompFunctor F G H) (assocCompInverse F G H)
-    (NatIso.ofComponents (assocCompUnitIsoApp F G H) (by
+    CategoryTheory.Limits.CategoricalPullback (CategoryTheory.Limits.CategoricalPullback.π₂ F G) H ≌ CategoryTheory.Limits.CategoricalPullback F (H ⋙ G) :=
+  CategoryTheory.Equivalence.mk (assocCompFunctor F G H) (assocCompInverse F G H)
+    (CategoryTheory.NatIso.ofComponents (assocCompUnitIsoApp F G H) (by
       intro X Y f
-      apply hom_ext
-      · apply hom_ext
+      apply CategoryTheory.Limits.CategoricalPullback.hom_ext
+      · apply CategoryTheory.Limits.CategoricalPullback.hom_ext
         · dsimp [assocCompFunctor, assocCompInverse, assocCompUnitIsoApp]; simp
         · dsimp [assocCompFunctor, assocCompInverse, assocCompUnitIsoApp]; exact f.w
       · dsimp [assocCompFunctor, assocCompInverse, assocCompUnitIsoApp]; simp))
-    (NatIso.ofComponents (assocCompCounitIsoApp F G H) (by
+    (CategoryTheory.NatIso.ofComponents (assocCompCounitIsoApp F G H) (by
       intro X Y f
-      apply hom_ext <;>
+      apply CategoryTheory.Limits.CategoricalPullback.hom_ext <;>
         · dsimp [assocCompFunctor, assocCompInverse, assocCompCounitIsoApp]; simp))
 
 end CategoryTheory.Limits.CategoricalPullback
+end Stacks

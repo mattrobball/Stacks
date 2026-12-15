@@ -34,6 +34,7 @@ everywhere.
 * [Stacks Project, Tag 07IY](https://stacks.math.columbia.edu/tag/07IY)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Finset
@@ -197,3 +198,4 @@ end Leibniz
 end Crystalline
 
 end
+end Stacks

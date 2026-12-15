@@ -46,7 +46,7 @@ variable {R : Type*} [CommRing R] {P M Q : Type*} [AddCommGroup P] [Module R P]
 
 /-- `exteriorPower.injective_and_range_eq_ker_of_wedgeLeft` with the target degree a variable
 `n = k + 2` and the wedge-and-lift formula read in the exterior algebra. -/
-theorem injective_and_range_eq_ker_of_mul (a : P →ₗ[R] M) (g : M →ₗ[R] Q)
+theorem _root_.Stacks.exteriorPower.injective_and_range_eq_ker_of_mul (a : P →ₗ[R] M) (g : M →ₗ[R] Q)
     (ha : Function.Injective a) (hg : Function.Surjective g)
     (hex : LinearMap.range a = LinearMap.ker g) (b : Module.Basis (Fin 1) R P)
     [Module.Projective R Q] (k n : ℕ) (hn : n = k + 2)
@@ -55,12 +55,12 @@ theorem injective_and_range_eq_ker_of_mul (a : P →ₗ[R] M) (g : M →ₗ[R] Q
       ExteriorAlgebra.ι R (a p) * (y : ExteriorAlgebra R M)) :
     Function.Injective L ∧ LinearMap.range L = LinearMap.ker (map n g) := by
   subst hn
-  refine injective_and_range_eq_ker_of_wedgeLeft a g ha hg hex b k L fun p y ↦ ?_
-  exact Subtype.ext ((hL p y).trans (coe_wedgeLeft (a p) (k + 1) y).symm)
+  refine Stacks.exteriorPower.injective_and_range_eq_ker_of_wedgeLeft a g ha hg hex b k L fun p y ↦ ?_
+  exact Subtype.ext ((hL p y).trans (Stacks.exteriorPower.coe_wedgeLeft (a p) (k + 1) y).symm)
 
 /-- A wedge of a concatenated family whose first block has length one is the product of the
 generator of that block with the wedge of the second block, in the exterior algebra. -/
-theorem coe_ιMulti_append_one {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+theorem _root_.Stacks.exteriorPower.coe_ιMulti_append_one {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
     (k : ℕ) (u : Fin 1 → M) (w : Fin (k + 1) → M) :
     (ιMulti R (1 + (k + 1)) (Fin.append u w) : ExteriorAlgebra R M) =
       ExteriorAlgebra.ι R (u 0) * (ιMulti R (k + 1) w : ExteriorAlgebra R M) := by
@@ -72,7 +72,7 @@ theorem coe_ιMulti_append_one {R : Type*} [CommRing R] {M : Type*} [AddCommGrou
 /-- **The wedge-and-lift formula from its values on wedges.** A linear map out of
 `⋀¹ P ⊗ ⋀ᵏ⁺¹ Q` satisfies `L (p ⊗ ⋀ᵏ⁺¹(g)(y)) = a(p) ∧ y` as soon as it does on wedges of
 vectors, both sides being bilinear. -/
-theorem wedge_formula_of_ιMulti {R : Type*} [CommRing R] {P M Q : Type*} [AddCommGroup P]
+theorem _root_.Stacks.exteriorPower.wedge_formula_of_ιMulti {R : Type*} [CommRing R] {P M Q : Type*} [AddCommGroup P]
     [Module R P] [AddCommGroup M] [Module R M] [AddCommGroup Q] [Module R Q] (k n : ℕ)
     (a : P →ₗ[R] M) (g : M →ₗ[R] Q) (L : ⋀[R]^1 P ⊗[R] ⋀[R]^(k + 1) Q →ₗ[R] ⋀[R]^n M)
     (h : ∀ (v : Fin 1 → P) (w : Fin (k + 1) → M),
@@ -107,7 +107,7 @@ variable {X : TopCat.{u}} {Osharp : Sheaf (Opens.grothendieckTopology ↥X) Comm
 of whose germs vanish is zero, and the germ of the image of a section is the stalk map of its
 germ. -/
 theorem eq_zero_of_stalkMapL_eq_zero
-    {M N : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+    {M N : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
     (v : M ⟶ N)
     (hv : ∀ (y : ↥X) (z : ↑(TopCat.Presheaf.stalk M.val.presheaf y)),
       PresheafOfModules.stalkMapL y v.val z = 0) : v = 0 := by
@@ -115,15 +115,15 @@ theorem eq_zero_of_stalkMapL_eq_zero
     ModuleCat.hom_ext (LinearMap.ext fun s => ?_))
   exact (TopCat.Presheaf.section_ext
     ((AlgebraicGeometry.SheafOfModules.toTopSheaf
-      (toRingCat (Opens.grothendieckTopology ↥X) Osharp)).obj N) V.unop
+      (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)).obj N) V.unop
     (v.val.app V s) 0 fun y hy =>
       (PresheafOfModules.stalkMapL_germ y v.val V.unop hy s).symm.trans
         ((hv y _).trans (map_zero _).symm) : v.val.app V s = 0)
 
-variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
-  (A' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E')
-  (A : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
-  (A'' : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
+variable {E' E E'' : _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp)}
+  (A' : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E')
+  (A : TensorExteriorSymmetricAlgebras (Opens.grothendieckTopology ↥X) E)
+  (A'' : TensorExteriorSymmetricAlgebras
     (Opens.grothendieckTopology ↥X) E'')
   (f : E' ⟶ E) (g : E ⟶ E'') (hfg : f ≫ g = 0) (hS : (ShortComplex.mk f g hfg).Exact)
 
@@ -131,7 +131,7 @@ variable {E' E E'' : _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTop
 [Stacks, Tag 01CJ]: both are the unique unital homomorphism extending `g`. -/
 theorem extHom_eq_extDesc :
     extHom A A'' g =
-      _root_.SheafOfModules.ExtPresentation.extDesc A.exteriorGenerator A''.exteriorGenerator
+      ExtPresentation.extDesc A.exteriorGenerator A''.exteriorGenerator
         A.exterior_isExteriorAlgebra A''.exterior_isExteriorAlgebra g :=
   rfl
 
@@ -139,13 +139,13 @@ theorem extHom_eq_extDesc :
 [Stacks, Tag 01CH]. -/
 theorem exteriorPowerStalkEquiv_stalkMapL_extHom (n : ℕ) (x : ↥X)
     (t : ↑(TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x)) :
-    _root_.SheafOfModules.exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
+    exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
         A''.exterior_isExteriorAlgebra n x
         (PresheafOfModules.stalkMapL x ((extHom A A'' g).app (n : ℤ)).val t) =
       exteriorPower.map n (PresheafOfModules.stalkMapL x g.val)
-        (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+        (exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
           A.exterior_isExteriorAlgebra n x t) :=
-  _root_.SheafOfModules.ExtPresentation.exteriorPowerStalkEquiv_extDesc
+  ExtPresentation.exteriorPowerStalkEquiv_extDesc
     A.exteriorGenerator A''.exteriorGenerator A.exterior_isExteriorAlgebra
     A''.exterior_isExteriorAlgebra g n x t
 
@@ -155,10 +155,10 @@ private theorem stalkMapL_extHom_eq_zero_iff (n : ℕ) (x : ↥X)
     (w : ↑(TopCat.Presheaf.stalk (A.exteriorPower n).val.presheaf x)) :
     PresheafOfModules.stalkMapL x ((extHom A A'' g).app (n : ℤ)).val w = 0 ↔
       exteriorPower.map n (PresheafOfModules.stalkMapL x g.val)
-        (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+        (exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
           A.exterior_isExteriorAlgebra n x w) = 0 := by
   rw [← exteriorPowerStalkEquiv_stalkMapL_extHom A A'' g n x w,
-    ← (_root_.SheafOfModules.exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
+    ← (exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
       A''.exterior_isExteriorAlgebra n x).map_eq_zero_iff]
 
 /-- The stalk of the source of the comparison, identified with
@@ -175,9 +175,9 @@ noncomputable def sourceStalkEquiv (r' k : ℕ) (x : ↥X) :
   (PresheafOfModules.tensorSheafStalkEquiv Osharp (A'.exteriorPower r')
       (A''.exteriorPower (k + 1)) x).trans
     (TensorProduct.congr
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv A'.exterior A'.exteriorGenerator
+      (exteriorPowerStalkEquiv A'.exterior A'.exteriorGenerator
         A'.exterior_isExteriorAlgebra r' x)
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
+      (exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
         A''.exterior_isExteriorAlgebra (k + 1) x))
 
 /-- `sourceStalkEquiv` sends the germ of `wedgeSec s ⊗ₜ wedgeSec l` to the tensor product of the
@@ -196,17 +196,17 @@ theorem sourceStalkEquiv_germ (r' k : ℕ) (x : ↥X) (W : Opens ↥X) (hxW : x 
         exteriorPower.ιMulti ↑(TopCat.Presheaf.stalk Osharp.obj x) (k + 1)
           (fun i => TopCat.Presheaf.germ E''.val.presheaf W x hxW (l i)) := by
   refine Eq.trans (congrArg (TensorProduct.congr
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv A'.exterior A'.exteriorGenerator
+      (exteriorPowerStalkEquiv A'.exterior A'.exteriorGenerator
         A'.exterior_isExteriorAlgebra r' x)
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
+      (exteriorPowerStalkEquiv A''.exterior A''.exteriorGenerator
         A''.exterior_isExteriorAlgebra (k + 1) x))
     (PresheafOfModules.tensorSheafStalkEquiv_tensorSheafGerm Osharp (A'.exteriorPower r')
       (A''.exteriorPower (k + 1)) x W hxW _ _)) ?_
   refine Eq.trans (TensorProduct.congr_tmul _ _ _ _) ?_
   exact congrArg₂ (· ⊗ₜ ·)
-    (_root_.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A'.exterior
+    (exteriorPowerStalkEquiv_germ_homogeneousProd A'.exterior
       A'.exteriorGenerator A'.exterior_isExteriorAlgebra r' x W hxW s)
-    (_root_.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A''.exterior
+    (exteriorPowerStalkEquiv_germ_homogeneousProd A''.exterior
       A''.exteriorGenerator A''.exterior_isExteriorAlgebra (k + 1) x W hxW l)
 
 /-- The stalk at `x` of `detComparison` for `r' = 1`, read through `sourceStalkEquiv` and
@@ -220,7 +220,7 @@ noncomputable def stalkComparisonOne [Epi g]
           ↑(TopCat.Presheaf.stalk E''.val.presheaf x) →ₗ[↑(TopCat.Presheaf.stalk Osharp.obj x)]
       ⋀[↑(TopCat.Presheaf.stalk Osharp.obj x)]^(1 + (k + 1))
         ↑(TopCat.Presheaf.stalk E.val.presheaf x) :=
-  (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+  (exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
       A.exterior_isExteriorAlgebra (1 + (k + 1)) x).toLinearMap ∘ₗ
     PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val ∘ₗ
       (sourceStalkEquiv A' A'' 1 k x).symm.toLinearMap
@@ -234,7 +234,7 @@ theorem stalkComparisonOne_apply [Epi g]
       ⋀[↑(TopCat.Presheaf.stalk Osharp.obj x)]^(k + 1)
         ↑(TopCat.Presheaf.stalk E''.val.presheaf x)) :
     stalkComparisonOne A' A A'' f g hfg hS k x z =
-      _root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+      exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
         A.exterior_isExteriorAlgebra (1 + (k + 1)) x
         (PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val
           ((sourceStalkEquiv A' A'' 1 k x).symm z)) :=
@@ -269,15 +269,15 @@ theorem stalkComparisonOne_germ [Epi g]
     (sourceStalkEquiv A' A'' 1 k x).symm_apply_eq.2
       (sourceStalkEquiv_germ A' A'' 1 k x W hxW s fun j => g.val.app (op W) (l j)).symm
   refine Eq.trans (stalkComparisonOne_apply A' A A'' f g hfg hS k x _) ?_
-  refine Eq.trans (congrArg (fun z => _root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior
+  refine Eq.trans (congrArg (fun z => exteriorPowerStalkEquiv A.exterior
       A.exteriorGenerator A.exterior_isExteriorAlgebra (1 + (k + 1)) x
       (PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val z)) hsym) ?_
-  refine Eq.trans (congrArg (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior
+  refine Eq.trans (congrArg (exteriorPowerStalkEquiv A.exterior
       A.exteriorGenerator A.exterior_isExteriorAlgebra (1 + (k + 1)) x)
     ((PresheafOfModules.stalkMapL_germ x (detComparison A' A A'' f g hfg hS 1 k).val W hxW _).trans
       (congrArg (TopCat.Presheaf.germ (A.exteriorPower (1 + (k + 1))).val.presheaf W x hxW)
         (detComparison_wedge A' A A'' f g hfg hS 1 k (op W) s l)))) ?_
-  exact _root_.SheafOfModules.exteriorPowerStalkEquiv_germ_homogeneousProd A.exterior
+  exact exteriorPowerStalkEquiv_germ_homogeneousProd A.exterior
     A.exteriorGenerator A.exterior_isExteriorAlgebra (1 + (k + 1)) x W hxW _
 
 /-- **The wedge-and-lift formula on stalks**: the stalk of the comparison at `r' = 1` sends
@@ -386,11 +386,11 @@ theorem stalkComparisonOne_sourceStalkEquiv [Epi g]
         (PresheafOfModules.tensorSheafVal Osharp (A'.exteriorPower 1)
           (A''.exteriorPower (k + 1))).presheaf x)) :
     stalkComparisonOne A' A A'' f g hfg hS k x (sourceStalkEquiv A' A'' 1 k x t) =
-      _root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+      exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
         A.exterior_isExteriorAlgebra (1 + (k + 1)) x
         (PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val t) :=
   (stalkComparisonOne_apply A' A A'' f g hfg hS k x _).trans
-    (congrArg (fun t' => _root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior
+    (congrArg (fun t' => exteriorPowerStalkEquiv A.exterior
       A.exteriorGenerator A.exterior_isExteriorAlgebra (1 + (k + 1)) x
       (PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val t'))
       ((sourceStalkEquiv A' A'' 1 k x).symm_apply_apply t))
@@ -404,7 +404,7 @@ theorem injective_stalkMapL_detComparison_one [Mono f] [Epi g]
       (PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val) := by
   intro z z' hzz'
   have hinj := (stalkComparisonOne_injective_range A' A A'' f g hfg hS m k x).1
-  have h := congrArg (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior
+  have h := congrArg (exteriorPowerStalkEquiv A.exterior
     A.exteriorGenerator A.exterior_isExteriorAlgebra (1 + (k + 1)) x) hzz'
   refine (sourceStalkEquiv A' A'' 1 k x).injective (hinj ?_)
   exact (stalkComparisonOne_sourceStalkEquiv A' A A'' f g hfg hS k x z).trans
@@ -418,7 +418,7 @@ theorem map_stalkMapL_detComparison_one [Mono f] [Epi g]
         (PresheafOfModules.tensorSheafVal Osharp (A'.exteriorPower 1)
           (A''.exteriorPower (k + 1))).presheaf x)) :
     exteriorPower.map (1 + (k + 1)) (PresheafOfModules.stalkMapL x g.val)
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+      (exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
         A.exterior_isExteriorAlgebra (1 + (k + 1)) x
         (PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val ξ)) = 0 := by
   have hrange := (stalkComparisonOne_injective_range A' A A'' f g hfg hS m k x).2
@@ -435,22 +435,22 @@ theorem exists_stalkMapL_detComparison_one [Mono f] [Epi g]
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E'' m] (k : ℕ)
     (x : ↥X) (w : ↑(TopCat.Presheaf.stalk (A.exteriorPower (1 + (k + 1))).val.presheaf x))
     (hw : exteriorPower.map (1 + (k + 1)) (PresheafOfModules.stalkMapL x g.val)
-      (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+      (exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
         A.exterior_isExteriorAlgebra (1 + (k + 1)) x w) = 0) :
     ∃ ξ, PresheafOfModules.stalkMapL x (detComparison A' A A'' f g hfg hS 1 k).val ξ = w := by
   obtain ⟨t, ht⟩ :=
     (stalkComparisonOne_injective_range A' A A'' f g hfg hS m k x).2.ge (LinearMap.mem_ker.2 hw)
   refine ⟨(sourceStalkEquiv A' A'' 1 k x).symm t,
-    (_root_.SheafOfModules.exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
+    (exteriorPowerStalkEquiv A.exterior A.exteriorGenerator
       A.exterior_isExteriorAlgebra (1 + (k + 1)) x).injective ?_⟩
   exact (stalkComparisonOne_apply A' A A'' f g hfg hS k x t).symm.trans ht
 
 /-- The source `⋀¹ N ⊗ ⋀ᵏ⁺¹ Q` of the comparison at `r' = 1`, as a sheaf of modules over the
 structure sheaf. -/
 noncomputable abbrev lineSource (k : ℕ) :
-    _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
-  (show _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
-      _root_.SheafOfModules.{u} (toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
+    _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) :=
+  (show _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) ⥤
+      _root_.SheafOfModules.{u} (CategoryTheory.Sheaf.toRingCat (Opens.grothendieckTopology ↥X) Osharp) from
     (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, _, u, u} Osharp).obj
       (A'.exteriorPower 1)).obj (A''.exteriorPower (k + 1))
 
@@ -486,7 +486,7 @@ theorem shortExact_lineComparison [Mono f] [Epi g]
       ((extHom A A'' g).app ((1 + (k + 1) : ℕ) : ℤ))
       (lineComparison_comp_extHom A' A A'' f g hfg hS m k)).ShortExact := by
   have hepi : Epi ((extHom A A'' g).app ((1 + (k + 1) : ℕ) : ℤ)) :=
-    _root_.SheafOfModules.ExtPresentation.epi_extDesc_app A.exteriorGenerator
+    ExtPresentation.epi_extDesc_app A.exteriorGenerator
       A''.exteriorGenerator A.exterior_isExteriorAlgebra A''.exterior_isExteriorAlgebra g
       (1 + (k + 1))
   have hmono : Mono (lineComparison A' A A'' f g hfg hS k) :=

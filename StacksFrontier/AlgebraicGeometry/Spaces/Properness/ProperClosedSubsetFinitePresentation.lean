@@ -49,17 +49,19 @@ over `Y`; that `Z_i` is `W`. The reduced closed subspace on the point set of `W`
 * [Stacks Project, Tag 03JJ](https://stacks.math.columbia.edu/tag/03JJ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The point set of a closed subspace proper over the base is proper over the base.** The
 reduced closed subspace on the point set of `W` is contained in `W` by Stacks 03JJ, and the
@@ -112,7 +114,7 @@ The reduced closed subspace on `Z` is the limit of a directed antitone family of
 presented closed subspaces of `X` (Stacks 0A0U), and one of them is proper over `Y` by the
 claim in the proof of Stacks 0A0W. -/
 theorem exists_closedSubspace_isFinitePresentation_of_isProperOver
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X Y : AlgebraicSpaces B S hS) (f : X.obj ⟶ Y.obj)
+    (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (X Y : AlgebraicSpaces B S hS) (f : X.obj ⟶ Y.obj)
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
     (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
@@ -150,3 +152,4 @@ theorem exists_closedSubspace_isFinitePresentation_of_isProperOver
 end AlgebraicGeometry.Space
 
 end
+end Stacks

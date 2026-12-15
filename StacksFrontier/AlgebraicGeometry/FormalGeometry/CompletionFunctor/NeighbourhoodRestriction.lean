@@ -106,7 +106,7 @@ def colimitSectionsNearVanishingUnderIso (V : OpensNearVanishing A I a)
 prime of `A` as its prime. -/
 private theorem isAssociatedPrimeStacks_of_mem_associatedPoints
     (V : OpensNearVanishing A I a) (F : V.openSet.toScheme.Modules)
-    (hF : Scheme.Modules.IsFiniteLocallyFree F) (x : V.openSet.toScheme)
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F) (x : V.openSet.toScheme)
     (hx : x ∈ Stacks.Divisors.associatedPoints F) :
     IsAssociatedPrimeStacks A A x.val.val.asIdeal :=
   Stacks.Divisors.isAssociatedPrimeStacks_of_mem_schemeAssociatedPoints
@@ -120,7 +120,7 @@ every `𝔮 ∈ V(𝔭) ∩ V(𝔞)`, `dim((A/𝔭)_𝔮) > cd(A, I) + 1`. Then 
 `AssociatedPointsClosureDimensionBound`. -/
 theorem associatedPointsClosureDimensionBound_of_isFiniteLocallyFree_restrict
     (V : OpensNearVanishing A I a) (F : (complementZeroLocus A a : Scheme).Modules)
-    (hF : Scheme.Modules.IsFiniteLocallyFree (F.restrict V.openSet.ι))
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree (F.restrict V.openSet.ι))
     (hdim : ∀ p : PrimeSpectrum A, IsAssociatedPrimeStacks A A p.asIdeal →
       ¬ I ≤ p.asIdeal →
       (∃ y : PrimeSpectrum A, p.asIdeal ≤ y.asIdeal ∧ I ≤ y.asIdeal ∧ ¬ a ≤ y.asIdeal) →
@@ -161,15 +161,15 @@ theorem associatedPointsClosureDimensionBound_of_restrictIso (V : OpensNearVanis
 whose associated points lie in `V`, and if `F` satisfies `AssociatedPointsClosureDimensionBoundOn`
 then `F'` satisfies `AssociatedPointsClosureDimensionBound`. -/
 theorem exists_extension_associatedPointsClosureDimensionBound (V : OpensNearVanishing A I a)
-    (F : V.openSet.toScheme.Modules) [F.IsCoherent]
+    (F : V.openSet.toScheme.Modules) [(Root.SheafOfModules.IsCoherent F)]
     (h : AssociatedPointsClosureDimensionBoundOn V F) :
     ∃ F' : AlgebraicGeometry.SheafOfModules.CoherentModules
         (complementZeroLocus A a : Scheme).ringCatSheaf,
       Nonempty (Scheme.Modules.restrict F'.obj V.openSet.ι ≅ F) ∧
         Stacks.Divisors.associatedPoints F'.obj ⊆ (V.openSet : Set _) ∧
         AssociatedPointsClosureDimensionBound A I a F'.obj := by
-  have : IsNoetherian (complementZeroLocus A a : Scheme) := ⟨⟩
-  obtain ⟨F', hF', ⟨e⟩, hass⟩ := exists_isCoherent_extension_associatedPoints_subset V.openSet F
+  have : AlgebraicGeometry.IsNoetherian (complementZeroLocus A a : Scheme) := ⟨⟩
+  obtain ⟨F', hF', ⟨e⟩, hass⟩ := AlgebraicGeometry.exists_isCoherent_extension_associatedPoints_subset V.openSet F
   exact ⟨⟨F', hF'⟩, ⟨e⟩, hass, associatedPointsClosureDimensionBound_of_restrictIso V F' F e h⟩
 
 /-- A finite locally free module on a member `V` of `𝒱` satisfies
@@ -177,7 +177,7 @@ theorem exists_extension_associatedPointsClosureDimensionBound (V : OpensNearVan
 primes of `A`. -/
 theorem associatedPointsClosureDimensionBoundOn_of_isFiniteLocallyFree
     (V : OpensNearVanishing A I a) (F : V.openSet.toScheme.Modules)
-    (hF : Scheme.Modules.IsFiniteLocallyFree F)
+    (hF : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree F)
     (hdim : ∀ p : PrimeSpectrum A, IsAssociatedPrimeStacks A A p.asIdeal →
       ¬ I ≤ p.asIdeal →
       (∃ y : PrimeSpectrum A, p.asIdeal ≤ y.asIdeal ∧ I ≤ y.asIdeal ∧ ¬ a ≤ y.asIdeal) →

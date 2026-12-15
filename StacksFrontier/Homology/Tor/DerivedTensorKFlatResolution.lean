@@ -77,18 +77,20 @@ proof rests on.
   quasi-isomorphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace CochainComplex.DerivedTensor
+open scoped _root_.CochainComplex
 
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
 
-open MonoidalCategory HomologicalComplex
+open MonoidalCategory _root_.HomologicalComplex
 
 variable {R : Type u} [CommRing R]
 
@@ -123,7 +125,7 @@ whose fixed factor is the left one. -/
 @[stacks 064L]
 theorem quasiIso_trightCochain_map
     {P Q : CochainComplex (ModuleCat.{max u v} R) ℤ} (α : P ⟶ Q) [QuasiIso α]
-    (hP : P.KFlat) (hQ : Q.KFlat) (L : CochainComplex (ModuleCat.{max u v} R) ℤ) :
+    (hP : (KFlat P)) (hQ : (KFlat Q)) (L : CochainComplex (ModuleCat.{max u v} R) ℤ) :
     QuasiIso ((TrightCochain L).map α) := by
   have hl : QuasiIso ((TleftCochain L).map α) := quasiIso_tleftCochain_map α hP hQ L
   have heq : (TleftCochain L).map α ≫ (tensorFlipIso L Q).hom =
@@ -166,7 +168,7 @@ Tensoring with the K-flat `L` preserves quasi-isomorphisms (Stacks 06Y0), which 
 statement with the two factors in the other order; the associator and the Koszul symmetry
 `G ⊗ L ≅ L ⊗ G` of total complexes carry it to this one. -/
 theorem quasiIso_whiskerRight_whiskerRight_of_kFlat
-    (L G : CochainComplex (ModuleCat.{max u v} R) ℤ) (hL : L.KFlat)
+    (L G : CochainComplex (ModuleCat.{max u v} R) ℤ) (hL : (KFlat L))
     {X Y : CochainComplex (ModuleCat.{max u v} R) ℤ} (p : X ⟶ Y)
     (h : QuasiIso (p ▷ G)) :
     QuasiIso ((p ▷ L) ▷ G) := by
@@ -183,7 +185,7 @@ theorem quasiIso_whiskerRight_whiskerRight_of_kFlat
 state: if `- ⊗ G` carries `p` to a quasi-isomorphism and `L` is K-flat, then it carries
 `p ⊗ 1_L` to one. -/
 theorem quasiIso_trightCochain_map_whiskerRight
-    (L G : CochainComplex (ModuleCat.{max u v} R) ℤ) (hL : L.KFlat)
+    (L G : CochainComplex (ModuleCat.{max u v} R) ℤ) (hL : (KFlat L))
     {X Y : CochainComplex (ModuleCat.{max u v} R) ℤ} (p : X ⟶ Y)
     (h : QuasiIso ((TrightCochain G).map p)) :
     QuasiIso ((TrightCochain G).map (p ▷ L)) := by
@@ -251,3 +253,4 @@ theorem quasiIso_trightCochain_map_of_kFlat_resolution
 end CochainComplex.DerivedTensor
 
 end
+end Stacks

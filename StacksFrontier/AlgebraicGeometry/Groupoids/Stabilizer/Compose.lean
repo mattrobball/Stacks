@@ -24,6 +24,7 @@ replacing the two arrows of a composite by equal ones.
 * [Stacks Project, Tag 0231](https://stacks.math.columbia.edu/tag/0231)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -88,3 +89,4 @@ lemma groupoidCompose_arrow_eq {S : Scheme.{u}} {G : GroupoidScheme S}
 end AlgebraicGeometry
 
 end
+end Stacks

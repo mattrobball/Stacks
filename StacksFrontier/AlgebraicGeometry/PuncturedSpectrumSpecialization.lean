@@ -24,29 +24,31 @@ point `y ∈ E` with `y ⤳ x` admitting no intermediate point.
 * [Stacks Project, Tag 0EJ5](https://stacks.math.columbia.edu/tag/0EJ5)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A locally closed subset of a locally Noetherian scheme which contains a nontrivial
 generalization `w` of a point `x` contains an immediate generalization of `x`. -/
 theorem exists_isImmediateSpecialization_mem_of_isLocallyClosed
-    (X : Scheme.{u}) [IsLocallyNoetherian X] {x w : X} {E : Set X}
+    (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsLocallyNoetherian X] {x w : X} {E : Set X}
     (hE : IsLocallyClosed E) (hw : w ∈ E) (hwx : w ⤳ x) (hne : w ≠ x) :
-    ∃ y ∈ E, IsImmediateSpecialization y x := by
+    ∃ y ∈ E, TopologicalSpace.IsImmediateSpecialization y x := by
   let R := X.presheaf.stalk x
   let f := X.fromSpecStalk x
   let m : PrimeSpectrum R := IsLocalRing.closedPoint R
   let S : Set (PrimeSpectrum R) := ({m} : Set (PrimeSpectrum R))ᶜ
   have : IsNoetherianRing R := inferInstance
   have : JacobsonSpace ↥S := PrimeSpectrum.jacobsonSpace_compl_closedPoint R
-  have hm : f m = x := Scheme.fromSpecStalk_closedPoint
+  have hm : f m = x := AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   obtain ⟨t, ht⟩ : w ∈ Set.range f := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact hwx
   have htm : t ≠ m := fun e => hne (ht.symm.trans ((congrArg f e).trans hm))
   let V : Set S := Subtype.val ⁻¹' (f ⁻¹' E)
@@ -79,7 +81,7 @@ theorem exists_isImmediateSpecialization_mem_of_isLocallyClosed
   refine ⟨f z₀, hzE, hrel, hne', ?_⟩
   intro v hyv hvx
   obtain ⟨v₀, hv₀⟩ : v ∈ Set.range f := by
-    rw [Scheme.range_fromSpecStalk]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]
     exact hvx
   have hzv₀ : z₀ ⤳ v₀ := by
     apply (f.isEmbedding.isInducing.specializes_iff).mp
@@ -97,3 +99,4 @@ theorem exists_isImmediateSpecialization_mem_of_isLocallyClosed
 end AlgebraicGeometry
 
 end
+end Stacks

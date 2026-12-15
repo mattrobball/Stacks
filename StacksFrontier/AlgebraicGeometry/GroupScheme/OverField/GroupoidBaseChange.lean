@@ -33,11 +33,13 @@ composition then says precisely that all the structure maps are their base chang
 * [Stacks Project, Tag 0DT8](https://stacks.math.columbia.edu/tag/0DT8)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -45,7 +47,7 @@ universe u
 
 The functor `Over.map f` regards an object over `S'` as an object over `S`, so the two
 displayed maps are morphisms in the same over category as the structure maps of `G`. -/
-structure HomOver {S S' : Scheme.{u}} (f : S' ⟶ S)
+structure HomOver {S S' : AlgebraicGeometry.Scheme.{u}} (f : S' ⟶ S)
     (G' : Stacks.Groupoids.GroupoidScheme S') (G : Stacks.Groupoids.GroupoidScheme S) where
   /-- The map on objects. -/
   mapObjects : (Over.map f).obj G'.objects ⟶ G.objects
@@ -66,7 +68,7 @@ structure HomOver {S S' : Scheme.{u}} (f : S' ⟶ S)
 
 The last two fields assert that its object and arrow schemes are the fibre products with
 `S'`. -/
-structure BaseChange {S S' : Scheme.{u}} (f : S' ⟶ S)
+structure BaseChange {S S' : AlgebraicGeometry.Scheme.{u}} (f : S' ⟶ S)
     (G : Stacks.Groupoids.GroupoidScheme S) where
   /-- The groupoid scheme over the new base. -/
   groupoid : Stacks.Groupoids.GroupoidScheme S'
@@ -79,7 +81,7 @@ structure BaseChange {S S' : Scheme.{u}} (f : S' ⟶ S)
 maps, produces a groupoid scheme over the new base whose projections form a morphism of
 groupoid schemes. -/
 @[stacks 0DT8]
-theorem exists_baseChange {S S' : Scheme.{u}} (f : S' ⟶ S)
+theorem exists_baseChange {S S' : AlgebraicGeometry.Scheme.{u}} (f : S' ⟶ S)
     (G : Stacks.Groupoids.GroupoidScheme S) : Nonempty (BaseChange f G) := by
   classical
   let F : CategoryTheory.Functor (Over S) (Over S') := Over.pullback f
@@ -227,3 +229,4 @@ theorem exists_baseChange {S S' : Scheme.{u}} (f : S' ⟶ S)
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

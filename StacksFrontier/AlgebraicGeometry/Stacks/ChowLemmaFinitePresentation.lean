@@ -46,16 +46,18 @@ obtained there base changes along `Y ⟶ Y_{i₀}` to one of `f`.
 * [Stacks Project, Tag 07SU](https://stacks.math.columbia.edu/tag/07SU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Space.NoetherianApproximation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **The stages of a Noetherian approximation are quasi-compact.** The view of a stage over
 `Spec ℤ` is of finite type over it, hence quasi-compact, and quasi-compactness of an algebraic
@@ -64,7 +66,7 @@ theorem isQuasiCompactSpace (A : NoetherianApproximation B S hS hZ X)
     (j : letI := A.preorder; (A.I)ᵒᵖ) :
     letI := A.preorder
     IsQuasiCompactSpace B S hS (A.diagram.obj j) :=
-  isQuasiCompactSpace_of_relocalize B S (⊤_ Scheme.{u}) hS hZ
+  isQuasiCompactSpace_of_relocalize B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
     (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) _
     (isQuasiCompactSpace_of_isFiniteType_terminal B hZ (A.isFiniteTypeOverIntegers j))
 
@@ -78,17 +80,18 @@ theorem isNoetherian (A : NoetherianApproximation B S hS hZ X)
     IsNoetherian B S hS hZ (A.diagram.obj j) := by
   let := A.preorder
   exact ⟨A.isQuasiCompactSpace j, A.isAbsolutelyQuasiSeparated j,
-    hasEtaleLocalProperty_of_relocalize B S (⊤_ Scheme.{u}) hS hZ
+    hasEtaleLocalProperty_of_relocalize B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ
       (⟨terminal.from S⟩ : B.obj hS ⟶ B.obj hZ) _ (A.isAlgebraicSpace j)
       (hasEtaleLocalProperty_isLocallyNoetherian_of_isFiniteType_terminal B hZ
-        (isAlgebraicSpace_viewOver B S (⊤_ Scheme.{u}) hS hZ _ _ (A.isAlgebraicSpace j))
+        (isAlgebraicSpace_viewOver B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ _ _ (A.isAlgebraicSpace j))
         (A.isFiniteTypeOverIntegers j))⟩
 
 end AlgebraicGeometry.Space.NoetherianApproximation
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The finite presentation step of the proof of Stacks 0CQ8.** Let `Y` be an algebraic space
 with a Noetherian approximation `Y = lim Y_i` and `f : 𝒳 ⟶ Y` a separated 1-morphism of finite
@@ -180,16 +183,16 @@ theorem HasChowCover.of_hasNoetherianApproximation
   -- the 2-fibre product `Y ×_{Y_i} 𝒳ᵢ` and its separatedness
   let P := twoFibreProductSquareAlgebraicStacks B S hS fᵢ
     (algebraicSpaceStackMap.{u, w} B S hS hY (A.isAlgebraicSpace i) (A.π.app i))
-  have hP : Bicategory.IsTwoFibreProduct P :=
+  have hP : CategoryTheory.Bicategory.IsTwoFibreProduct P :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _
-  let T : Bicategory.TwoCommSq fᵢ
+  let T : CategoryTheory.Bicategory.TwoCommSq fᵢ
       (algebraicSpaceStackMap.{u, w} B S hS hY (A.isAlgebraicSpace i) (A.π.app i)) :=
     { pt := 𝒳
       fst := e.hom ≫ P.fst
       snd := e.hom ≫ P.snd
       iso := Bicategory.associator _ _ _ ≪≫ Bicategory.whiskerLeftIso e.hom P.iso ≪≫
         (Bicategory.associator _ _ _).symm }
-  let a : Bicategory.TwoCommSq.PreHom T P :=
+  let a : CategoryTheory.Bicategory.TwoCommSq.PreHom T P :=
     { hom := e.hom
       isoFst := Iso.refl _
       isoSnd := Iso.refl _
@@ -197,9 +200,9 @@ theorem HasChowCover.of_hasNoetherianApproximation
         simp only [T, Iso.trans_hom, Iso.symm_hom, Bicategory.whiskerLeftIso_hom, Iso.refl_hom,
           Bicategory.id_whiskerRight, Category.id_comp, Category.comp_id, Category.assoc,
           Iso.inv_hom_id, Bicategory.associator] }
-  have hT : Bicategory.IsTwoFibreProduct T :=
-    Bicategory.isTwoFibreProduct_of_section hP (a.ofSection e.inv e.counit) e.hom e.unit.symm
-  let d : Bicategory.TwoCommSq.PreHom P T := _root_.Quotient.out (hT.from P)
+  have hT : CategoryTheory.Bicategory.IsTwoFibreProduct T :=
+    CategoryTheory.Bicategory.isTwoFibreProduct_of_section hP (a.ofSection e.inv e.counit) e.hom e.unit.symm
+  let d : CategoryTheory.Bicategory.TwoCommSq.PreHom P T := _root_.Quotient.out (hT.from P)
   have hd : Functor.IsEquivalence d.hom.hom.hom.toFunctor :=
     isEquivalence_of_isTwoFibreProduct_algebraicStacks B S hS hP hT d
   have hPsep : IsSeparated B S hS P.snd :=
@@ -221,13 +224,13 @@ theorem HasChowCover.of_hasNoetherianApproximation
   let t : A.diagram.obj (op i₀) ⟶ A.diagram.obj i := A.diagram.map (homOfLE h₀).op
   let Sq := twoFibreProductSquareAlgebraicStacks B S hS fᵢ
     (algebraicSpaceStackMap.{u, w} B S hS hY₀ (A.isAlgebraicSpace i) t)
-  have hSq : Bicategory.IsTwoFibreProduct Sq :=
+  have hSq : CategoryTheory.Bicategory.IsTwoFibreProduct Sq :=
     isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS _ _
   have h₀cover : HasChowCover.{u, w} B S hS hY₀ Sq.snd :=
     hN _ hY₀ (A.isNoetherian (op i₀)) Sq.pt Sq.snd (hsep₀ i₀ le_rfl)
       (isFiniteType_of_isFinitePresentation B S hS _
         (isFinitePresentation_baseChange B S hS fᵢ _ Sq.swap
-          (Bicategory.isTwoFibreProduct_swap hSq) hfᵢ))
+          (CategoryTheory.Bicategory.isTwoFibreProduct_swap hSq) hfᵢ))
   -- pasting: `Y ×_{Y_i} 𝒳ᵢ = Y ×_{Y_{i₀}} (Y_{i₀} ×_{Y_i} 𝒳ᵢ)`
   have hcomp : algebraicSpaceStackMap.{u, w} B S hS hY (A.isAlgebraicSpace i) (A.π.app i) =
       algebraicSpaceStackMap.{u, w} B S hS hY hY₀ (A.π.app (op i₀)) ≫
@@ -237,10 +240,11 @@ theorem HasChowCover.of_hasNoetherianApproximation
         A.π.app i = A.π.app (op i₀) ≫ t)).trans
       (algebraicSpaceStackMap_comp B S hS hY hY₀ (A.isAlgebraicSpace i) _ t)
   exact HasChowCover.of_equivalence_twoFibreProduct B S hS hY hY₀ (A.π.app (op i₀)) Sq.snd
-    (Bicategory.innerSq hSq (P.reindexSnd (eqToIso hcomp)))
-    (isTwoFibreProduct_innerSq B S hS hSq (Bicategory.isTwoFibreProduct_reindexSnd _ hP))
+    (CategoryTheory.Bicategory.innerSq hSq (P.reindexSnd (eqToIso hcomp)))
+    (isTwoFibreProduct_innerSq B S hS hSq (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd _ hP))
     f e he h₀cover
 
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

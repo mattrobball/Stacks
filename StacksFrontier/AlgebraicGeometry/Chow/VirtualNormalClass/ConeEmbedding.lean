@@ -52,7 +52,7 @@ identification of Stacks 0632 (`Stacks.Conormal.conormalDegreeOneIso`).
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 
@@ -85,7 +85,7 @@ instance isClosedImmersion_normalConeToNormalBundle :
     (normalBundleSituation i) (conormalAlgebraSheaf i) (isQuasicoherent_conormalAlgebraSheaf i)
     (conormalSymmetricAlgebraSheafHom i)
     (Stacks.RelativeSpec.isLocallySurjective_gradedAlgebraSheafMap Z (conormalSymmetricHom i)
-      (Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i))
+      (AlgebraicGeometry.Scheme.Modules.symmetricAlgebra_mul_comm Z (conormalSheafDegreeOne i))
       (conormalAlgebra i).mul_comm_int (isLocallySurjective_conormalSymmetricHom_app_int i))
 
 /-- **The conormal sheaf of an immersion is the degree-one piece of its conormal algebra**: the
@@ -123,22 +123,22 @@ instance epi_surjectionDegreeOne : Epi 𝒩.surjectionDegreeOne := by
 /-- **The closed immersion `N_ZX ⟶ N`**, the relative spectrum of the surjection
 `Sym(𝒩^∨) ⟶ Sym(𝒞_{Z/X})` induced by `σ`. -/
 def bundleEmbedding :
-    Scheme.Modules.vectorBundle Z (Stacks.Conormal.conormalSheafDegreeOne i) ⟶
-      Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
-  (Scheme.Modules.vectorBundleMap Z 𝒩.surjectionDegreeOne).left
+    AlgebraicGeometry.Scheme.Modules.vectorBundle Z (Stacks.Conormal.conormalSheafDegreeOne i) ⟶
+      AlgebraicGeometry.Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
+  (AlgebraicGeometry.Scheme.Modules.vectorBundleMap Z 𝒩.surjectionDegreeOne).left
 
 instance isClosedImmersion_bundleEmbedding : IsClosedImmersion 𝒩.bundleEmbedding :=
-  Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi 𝒩.surjectionDegreeOne
+  AlgebraicGeometry.Scheme.Modules.isClosedImmersion_vectorBundleMap_of_epi 𝒩.surjectionDegreeOne
 
 theorem bundleEmbedding_toBase :
-    𝒩.bundleEmbedding ≫ Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle) =
-      Scheme.Modules.vectorBundleToBase Z (Stacks.Conormal.conormalSheafDegreeOne i) :=
-  Scheme.Modules.vectorBundleMap_left_comp Z 𝒩.surjectionDegreeOne
+    𝒩.bundleEmbedding ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle) =
+      AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (Stacks.Conormal.conormalSheafDegreeOne i) :=
+  AlgebraicGeometry.Scheme.Modules.vectorBundleMap_left_comp Z 𝒩.surjectionDegreeOne
 
 /-- **The closed immersion `C_ZX ⟶ N`** of the construction preceding Stacks 0FBK: the canonical
 closed immersion `C_ZX ⟶ N_ZX` of Divisors, Equation 0637, followed by `N_ZX ⟶ N`. -/
 def coneEmbedding :
-    Stacks.Conormal.normalCone i ⟶ Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
+    Stacks.Conormal.normalCone i ⟶ AlgebraicGeometry.Scheme.Modules.vectorBundle Z (dualSheaf 𝒩.bundle) :=
   Stacks.Conormal.normalConeToNormalBundle i ≫ 𝒩.bundleEmbedding
 
 instance isClosedImmersion_coneEmbedding : IsClosedImmersion 𝒩.coneEmbedding := by
@@ -147,7 +147,7 @@ instance isClosedImmersion_coneEmbedding : IsClosedImmersion 𝒩.coneEmbedding 
 
 /-- The closed immersion `C_ZX ⟶ N` is a morphism over `Z`. -/
 theorem coneEmbedding_toBase :
-    𝒩.coneEmbedding ≫ Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle) =
+    𝒩.coneEmbedding ≫ AlgebraicGeometry.Scheme.Modules.vectorBundleToBase Z (dualSheaf 𝒩.bundle) =
       Stacks.Conormal.normalConeToBase i := by
   rw [coneEmbedding, Category.assoc, bundleEmbedding_toBase,
     Stacks.Conormal.normalConeToNormalBundle_toBase]

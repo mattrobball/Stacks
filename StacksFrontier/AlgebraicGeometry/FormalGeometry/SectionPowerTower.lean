@@ -71,12 +71,12 @@ namespace AlgebraicGeometry
 presheaf of rings is written `X.toRingedSpace.presheaf`, the one the sectionwise powers of a
 section are indexed by. The ringed-space statement is
 `Stacks.SheafOfModules.Invertible.tensorPower_isInvertible`. -/
-instance isInvertible_toRingedSpace_tensorPowerModule' (X : Scheme.{u}) (L : X.Modules)
+instance _root_.Stacks.AlgebraicGeometry.isInvertible_toRingedSpace_tensorPowerModule' (X : Scheme.{u}) (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (n : ℤ) :
-    AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property (tensorPowerModule' L n) :=
+    Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.toRingedSpace.presheaf
+      (Stacks.structureSheafRing X.toRingedSpace).property (tensorPowerModule' L n) :=
   Stacks.SheafOfModules.Invertible.tensorPower_isInvertible X.toRingedSpace.presheaf
-    (structureSheafRing X.toRingedSpace).property L n
+    (Stacks.structureSheafRing X.toRingedSpace).property L n
 
 end AlgebraicGeometry
 
@@ -118,14 +118,14 @@ variable (X : Scheme.{u}) (L : X.Modules) [Stacks.Ample.IsInvertibleModule X L] 
 invertible module `L`, the `n`-th power being a global section of `L^{⊗ n}`. Its `n`-th subscheme
 is the `n`-th infinitesimal neighbourhood of `Z(s)`, the `Qₙ` of [Stacks, Tag 0EL1]. -/
 abbrev sectionPowerTowerIdeal (n : ℕ) : X.IdealSheafData :=
-  zeroScheme X (tensorPowerModule' L ((1 * n : ℕ) : ℤ))
+  AlgebraicGeometry.zeroScheme X (tensorPowerModule' L ((1 * n : ℕ) : ℤ))
     ((sectionPow' L (sectionsDegreeOne L s) n).eval (op ⊤))
 
 /-- **`Z(sⁿ) = Z(s)ⁿ`**: the zero scheme of the `n`-th power of `s` is cut out by the `n`-th power
 of the ideal of `Z(s)`. -/
 theorem sectionPowerTowerIdeal_eq (n : ℕ) :
     sectionPowerTowerIdeal X L s n = zeroSchemeTowerIdeal X L s n :=
-  zeroScheme_sectionPow'_degreeOne L s n
+  AlgebraicGeometry.zeroScheme_sectionPow'_degreeOne L s n
 
 /-- The tower of zero schemes of the powers of `s` and the tower of powers of the ideal of `Z(s)`
 are the same function `ℕ → X.IdealSheafData`. -/

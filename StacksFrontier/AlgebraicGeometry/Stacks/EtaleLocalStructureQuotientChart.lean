@@ -36,15 +36,17 @@ quotient stack which is representable by algebraic spaces, étale and fully fait
   spaces.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.EtaleLocalStructure
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The groupoid of Stacks 04T4 (4) is a realized groupoid scheme.** A groupoid in algebraic
 spaces built by `AlgebraicGeometry.GroupoidInAlgebraicSpaces.ofComposable` on the representable
@@ -84,12 +86,12 @@ variable {B S hS} {𝒳 : AlgebraicStacks.{u, w} B S hS} {U : BigFppfOver B S hS
   (f : schemeStack.{u, w} B S hS U ⟶ 𝒳) (Rsp : AlgebraicSpaces B S hS)
   (eR : StacksRepresentableCFG.EquivalenceOver
     (AlgebraicStacks.twoFibreProduct B S hS f f).val.val.p
-    (presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (Rsp.obj ⋙ typeToCat)).p)
 
 /-- The structure morphism to the base of the representable algebraic space of an affine object of
 the site is separated. -/
 theorem isSeparated_objectsToBase_pointGroupoid
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)) :
     Space.IsSeparated B S hS
       (SelfIntersection.pointGroupoid B S hS U f Rsp eR).objectsToBase.hom := by
   obtain ⟨a, ha⟩ := yoneda.map_surjective
@@ -108,7 +110,7 @@ theorem isSeparated_objectsToBase_pointGroupoid
 /-- **The source of the groupoid of a chart by an affine scheme is separated** when the diagonal
 of the stack over `S` is: it is the pair `(t, s)`, a base change of the diagonal, followed by the
 second projection `U ×_S U ⟶ U`, a base change of the separated `U ⟶ S`. -/
-theorem isSeparated_source_pointGroupoid (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+theorem isSeparated_source_pointGroupoid (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hΔ : Stack.IsSeparated.{u, u, u + 1} B S hS
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
@@ -123,7 +125,7 @@ theorem isSeparated_source_pointGroupoid (hU : IsAffine ((BigFppfOver.toScheme B
 
 /-- **The target of the groupoid of a chart by an affine scheme is separated** when the diagonal
 of the stack over `S` is. -/
-theorem isSeparated_target_pointGroupoid (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+theorem isSeparated_target_pointGroupoid (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hΔ : Stack.IsSeparated.{u, u, u + 1} B S hS
       (relativeDiagonal.{u, u, u + 1} B S hS 𝒳.val
         (schemeStack.{u, w} B S hS (Over.mk (𝟙 (B.obj hS)))).val
@@ -164,25 +166,25 @@ structure ChartGroupoid (𝒳 : AlgebraicStacks.{u, w} B S hS) where
   hG : ∀ T, Nonempty (Deformation.PointwiseGroupoid ((yoneda.map s).app T)
     ((yoneda.map t).app T) fun p => c.app T p)
   /-- The object scheme is affine. -/
-  isAffine_U : IsAffine ((BigFppfOver.toScheme B S hS).obj U)
+  isAffine_U : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U)
   /-- The source is flat. -/
-  flat_s : Flat ((BigFppfOver.toScheme B S hS).map s)
+  flat_s : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map s)
   /-- The source is locally of finite presentation. -/
-  lfp_s : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map s)
+  lfp_s : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map s)
   /-- The target is flat. -/
-  flat_t : Flat ((BigFppfOver.toScheme B S hS).map t)
+  flat_t : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map t)
   /-- The target is locally of finite presentation. -/
-  lfp_t : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t)
+  lfp_t : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map t)
   /-- The source is separated. -/
   separated_s : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map s)
   /-- The target is separated. -/
   separated_t : _root_.AlgebraicGeometry.IsSeparated ((BigFppfOver.toScheme B S hS).map t)
   /-- The source is locally of finite type. -/
-  lft_s : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map s)
+  lft_s : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map s)
   /-- The target is locally of finite type. -/
-  lft_t : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t)
+  lft_t : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t)
   /-- The source is locally quasi-finite. -/
-  lqf_s : LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map s)
+  lqf_s : AlgebraicGeometry.LocallyQuasiFinite ((BigFppfOver.toScheme B S hS).map s)
   /-- The quotient stack of the realization is algebraic. -/
   alg : IsAlgebraicStack.{u, w} B S hS (quotientStack (Space.representedRealization s t c hG))
   /-- The 1-morphism to the stack. -/
@@ -190,9 +192,9 @@ structure ChartGroupoid (𝒳 : AlgebraicStacks.{u, w} B S hS) where
   /-- The 1-morphism is étale. -/
   etale : IsRelativelyEtale B S hS map.hom
   /-- The 1-morphism is full. -/
-  full : (CatFiberedInGroupoids.homFunctor map.hom).Full
+  full : (CategoryTheory.CatFiberedInGroupoids.homFunctor map.hom).Full
   /-- The 1-morphism is faithful. -/
-  faithful : (CatFiberedInGroupoids.homFunctor map.hom).Faithful
+  faithful : (CategoryTheory.CatFiberedInGroupoids.homFunctor map.hom).Faithful
 
 namespace ChartGroupoid
 
@@ -239,11 +241,11 @@ chart to the image of the corresponding point of the quotient stack. -/
 theorem pointsMap_chart_point {𝒳 : AlgebraicStacks.{u, w} B S hS} {U V : BigFppfOver B S hS}
     (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS U).val.val.p
-      (presheafOfCategories ((schemeSpace U :
+      (CategoryTheory.presheafOfCategories ((schemeSpace U :
         AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val f.hom.hom).val.p
-      (presheafOfCategories ((schemeSpace V :
+      (CategoryTheory.presheafOfCategories ((schemeSpace V :
         AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p)
     {s t : V ⟶ U}
     {c' : Deformation.composableArrows (yoneda.obj U) (yoneda.obj V) (yoneda.map s) (yoneda.map t) ⟶
@@ -334,14 +336,14 @@ theorem nonempty_fullyFaithful_smallQuotientStackMap_comp_lift {A : AlgebraicSpa
     (hG : IsAlgebraicStack.{u, w} B S hS (quotientStack G))
     (hH : IsAlgebraicStack.{u, w} B S hS (quotientStack H))
     (X : quotientStack H ⥤ᵇ 𝒳.val.val) (hX : X.toFunctor.IsEquivalence) :
-    Nonempty (CatFiberedInGroupoids.homFunctor
+    Nonempty (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (smallQuotientStackMap.{u, w} φ hG hH ≫
         smallQuotientStackLift.{u, w} H hH X).hom).FullyFaithful := by
   have := isEquivalence_smallQuotientStackLift.{u, w} H hH X
   obtain ⟨hFF⟩ := nonempty_fullyFaithful_smallQuotientStackMap.{u, w} φ hG hH
     (nonempty_fullyFaithful_quotientStackMap B S hS φ hfull hfaith)
   exact ⟨hFF.comp (Functor.FullyFaithful.ofFullyFaithful
-    (CatFiberedInGroupoids.homFunctor (smallQuotientStackLift.{u, w} H hH X).hom))⟩
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (smallQuotientStackLift.{u, w} H hH X).hom))⟩
 
 variable {B S hS} in
 /-- **The quotient chart of a groupoid scheme realizing the self-intersection.** Let `(U, V, s, t)`
@@ -353,13 +355,13 @@ gives a quotient chart of `𝒳` through which every point of the image of `f` f
 theorem exists_chartGroupoid_of_representedRealizationHom {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {U V : BigFppfOver B S hS} (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
     (eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS U).val.val.p
-      (presheafOfCategories ((schemeSpace U :
+      (CategoryTheory.presheafOfCategories ((schemeSpace U :
         AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p)
     (eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val f.hom.hom).val.p
-      (presheafOfCategories ((schemeSpace V :
+      (CategoryTheory.presheafOfCategories ((schemeSpace V :
         AlgebraicSpaces B S hS).obj ⋙ typeToCat)).p)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     {s t : V ⟶ U}
     {c' : Deformation.composableArrows (yoneda.obj U) (yoneda.obj V) (yoneda.map s) (yoneda.map t) ⟶
       yoneda.obj V}
@@ -385,7 +387,7 @@ theorem exists_chartGroupoid_of_representedRealizationHom {𝒳 : AlgebraicStack
       ∃ z, AlgebraicStacks.pointsMap B S hS K.map (K.point z) =
         AlgebraicStacks.pointsMap B S hS f p := by
   let P := SelfIntersection.selfIntersectionPresentation eU eR 𝒳.property
-  have key {P : MorphismProperty Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P) {k : V ⟶ U}
+  have key {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P) {k : V ⟶ U}
       {r : yoneda.obj V ⟶ yoneda.obj U} (hk : yoneda.map k = r)
       (h : Space.HoldsOnEveryEtaleChart B S hS P r) : P ((BigFppfOver.toScheme B S hS).map k) :=
     (Space.holdsOnEveryEtaleChart_yoneda_map_iff B S hS hP k).1 (hk ▸ h)
@@ -395,15 +397,15 @@ theorem exists_chartGroupoid_of_representedRealizationHom {𝒳 : AlgebraicStack
   have lfp_t := key LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget ht htL
   obtain ⟨lft_s, lqf_s⟩ :=
     key isEtaleLocalOnSourceAndTarget_locallyOfFiniteType_inf_locallyQuasiFinite hs hsQ
-  have lft_t : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) := inferInstance
+  have lft_t : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map t) := inferInstance
   have separated_s := (Space.isSeparated_yoneda_map_iff B S hS s).1 (by rwa [hs])
   have separated_t := (Space.isSeparated_yoneda_map_iff B S hS t).1 (by rwa [ht])
   -- algebraicity of the two quotient stacks
-  have : Flat (Space.representedGroupoidScheme s t c' hG').source.left := flat_s
-  have : Flat (Space.representedGroupoidScheme s t c' hG').target.left := flat_t
-  have : LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').source.left :=
+  have : AlgebraicGeometry.Flat (Space.representedGroupoidScheme s t c' hG').source.left := flat_s
+  have : AlgebraicGeometry.Flat (Space.representedGroupoidScheme s t c' hG').target.left := flat_t
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').source.left :=
     lfp_s
-  have : LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').target.left :=
+  have : AlgebraicGeometry.LocallyOfFinitePresentation (Space.representedGroupoidScheme s t c' hG').target.left :=
     lfp_t
   have alg :
       IsAlgebraicStack.{u, w} B S hS (quotientStack (Space.representedRealization s t c' hG')) :=
@@ -411,8 +413,8 @@ theorem exists_chartGroupoid_of_representedRealizationHom {𝒳 : AlgebraicStack
   have algP : IsAlgebraicStack.{u, w} B S hS (quotientStack P.groupoid) :=
     isAlgebraicStack_quotientStack_of_flat P.groupoid hsFl htFl hsL htL
   -- the comparison 1-morphism `[U/R] ⟶ [U/R]` and the canonical 1-morphism `[U/R] ⟶ 𝒳`
-  have hobj (Q : MorphismProperty Scheme.{u})
-      (hQ : (@Etale.{u} : MorphismProperty Scheme.{u}) ≤ Q) :
+  have hobj (Q : MorphismProperty AlgebraicGeometry.Scheme.{u})
+      (hQ : (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) ≤ Q) :
       Space.HoldsOnEveryEtaleChart B S hS Q φ.toGroupoidHom.mapObjects := by
     rw [hφobj]
     exact Space.holdsOnEveryEtaleChart_id_presheaf B S hS Q hQ _
@@ -440,7 +442,7 @@ equivalence (Stacks 04WY), which gives a quotient chart of `𝒳` through which 
 image of `f` factors. -/
 theorem exists_chartGroupoid_of_isSurjective {𝒳 : AlgebraicStacks.{u, w} B S hS}
     {U : BigFppfOver B S hS} (f : schemeStack.{u, w} B S hS U ⟶ 𝒳)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U))
     (hsurj : IsSurjective B S hS f) (hflat : AlgebraicStacks.IsFlat B S hS f)
     (hlfp : AlgebraicStacks.IsLocallyOfFinitePresentation B S hS f)
     (hlqf : IsLocallyQuasiFinite B S hS f.hom) (hQ : IsQuasiDMOver B S hS 𝒳)
@@ -456,10 +458,10 @@ theorem exists_chartGroupoid_of_isSurjective {𝒳 : AlgebraicStacks.{u, w} B S 
   let Uₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩
   let Rₛ : AlgebraicSpaces B S hS := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
   let eU : StacksRepresentableCFG.EquivalenceOver (schemeStack.{u, w} B S hS U).val.val.p
-      (presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p := representedChart B S hS U
+      (CategoryTheory.presheafOfCategories (Uₛ.obj ⋙ typeToCat)).p := representedChart B S hS U
   let eR : StacksRepresentableCFG.EquivalenceOver
       (SelfIntersection.relation B S hS (schemeStack.{u, w} B S hS U).val 𝒳.val f.hom.hom).val.p
-      (presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p := eR₀
+      (CategoryTheory.presheafOfCategories (Rₛ.obj ⋙ typeToCat)).p := eR₀
   have hrep := isRepresentableByAlgebraicSpaces_schemeStack_hom B S hS f
   have hflatP := (hasPropertyOnSomeSmoothDiagram_iff_relative.{u, w, u} B S hS _
     (Space.isSmoothLocalOnSourceAndTarget_flat B S hS) (schemeStack.{u, w} B S hS U).property
@@ -497,3 +499,4 @@ theorem exists_chartGroupoid_of_isSurjective {𝒳 : AlgebraicStacks.{u, w} B S 
 end AlgebraicGeometry.Stack.EtaleLocalStructure
 
 end
+end Stacks

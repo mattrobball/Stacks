@@ -70,57 +70,59 @@ target displayed as `Γ(Y, ⊤)`.
 * [Stacks Project, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Morphisms into the spectrum of an algebra over an affine scheme -/
 
 /-- `AlgebraicGeometry.specRingHomEquiv` with its target written as the global sections
 `Γ(Y, ⊤)`: morphisms `Y ⟶ Spec R` are the ring maps `R ⟶ Γ(Y, ⊤)`. -/
-def specHomEquivGlobalSections (R : Type u) [CommRing R] (Y : Scheme.{u}) :
-    (Y ⟶ Spec (CommRingCat.of R)) ≃ (R →+* Γ(Y, ⊤)) :=
+def specHomEquivGlobalSections (R : Type u) [CommRing R] (Y : AlgebraicGeometry.Scheme.{u}) :
+    (Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) ≃ (R →+* Γ(Y, ⊤)) :=
   specRingHomEquiv R Y
 
 /-- `AlgebraicGeometry.specHomEquivGlobalSections` is natural in the scheme. -/
-theorem specHomEquivGlobalSections_comp (R : Type u) [CommRing R] {X Y : Scheme.{u}}
-    (f : X ⟶ Y) (g : Y ⟶ Spec (CommRingCat.of R)) :
+theorem specHomEquivGlobalSections_comp (R : Type u) [CommRing R] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ Y) (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) :
     specHomEquivGlobalSections R X (f ≫ g) =
       f.appTop.hom.comp (specHomEquivGlobalSections R Y g) :=
   specRingHomEquiv_comp R f g
 
 /-- `AlgebraicGeometry.specHomEquivGlobalSections` is the map induced on global sections, read
 through the global-sections isomorphism of the spectrum. -/
-theorem specHomEquivGlobalSections_apply (R : Type u) [CommRing R] {Y : Scheme.{u}}
-    (g : Y ⟶ Spec (CommRingCat.of R)) :
+theorem specHomEquivGlobalSections_apply (R : Type u) [CommRing R] {Y : AlgebraicGeometry.Scheme.{u}}
+    (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) :
     specHomEquivGlobalSections R Y g =
-      ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g.appTop).hom := by
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ g.appTop).hom := by
   have h := specHomEquivGlobalSections_comp R g (𝟙 _)
   rw [Category.comp_id] at h
-  rw [h, show specHomEquivGlobalSections R _ (𝟙 (Spec (CommRingCat.of R))) =
-    (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom from specRingHomEquiv_id R]
+  rw [h, show specHomEquivGlobalSections R _ (𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R))) =
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom from specRingHomEquiv_id R]
   rfl
 
 /-- **Morphisms into `Spec R` over an affine scheme.** For an affine scheme `A` and a ring map
 `ι : Γ(A) ⟶ R`, a morphism `g : Y ⟶ Spec R` lies over `τ : Y ⟶ A` (through
 `Spec R ⟶ Spec Γ(A) ≅ A`) exactly when its ring map `R ⟶ Γ(Y)` restricts along `ι` to the map
 induced by `τ` on global sections. -/
-theorem comp_specMap_comp_isoSpec_inv_eq_iff {A Y : Scheme.{u}} [IsAffine A] {R : Type u}
-    [CommRing R] (ι : Γ(A, ⊤) →+* R) (g : Y ⟶ Spec (CommRingCat.of R)) (τ : Y ⟶ A) :
-    g ≫ Spec.map (CommRingCat.ofHom ι) ≫ A.isoSpec.inv = τ ↔
+theorem comp_specMap_comp_isoSpec_inv_eq_iff {A Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine A] {R : Type u}
+    [CommRing R] (ι : Γ(A, ⊤) →+* R) (g : Y ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (τ : Y ⟶ A) :
+    g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ≫ A.isoSpec.inv = τ ↔
       (specHomEquivGlobalSections R Y g).comp ι = τ.appTop.hom := by
   rw [specHomEquivGlobalSections_apply]
   constructor
   · rintro rfl
-    rw [Scheme.Hom.comp_appTop, Scheme.appTop_specMap_comp_isoSpec_inv]
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Scheme.appTop_specMap_comp_isoSpec_inv]
     rfl
   · intro h
-    apply ext_of_isAffine
-    rw [Scheme.Hom.comp_appTop, Scheme.appTop_specMap_comp_isoSpec_inv]
+    apply AlgebraicGeometry.ext_of_isAffine
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop, Scheme.appTop_specMap_comp_isoSpec_inv]
     ext r
     exact congrArg (fun φ : Γ(A, ⊤) →+* Γ(Y, ⊤) => φ r) h
 
@@ -128,19 +130,19 @@ theorem comp_specMap_comp_isoSpec_inv_eq_iff {A Y : Scheme.{u}} [IsAffine A] {R 
 
 namespace BigFppfOver
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S)
 
 section SpecAlgebra
 
 variable {W₀ : BigFppfOver B S hS} {Z : B.Schemes} (hZ : Z = W₀.left)
-  [IsAffine (B.inclusion.obj Z)] {R : Type u} [CommRing R] (ι : Γ(B.inclusion.obj Z, ⊤) →+* R)
-  (hR : B.Contains (Spec (CommRingCat.of R)))
+  [AlgebraicGeometry.IsAffine (B.inclusion.obj Z)] {R : Type u} [CommRing R] (ι : Γ(B.inclusion.obj Z, ⊤) →+* R)
+  (hR : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of R)))
 
 /-- The structure morphism `Spec R ⟶ Spec Γ(Z) ≅ Z = W₀` of the spectrum of an algebra `R` over
 the ring of global sections of an affine scheme `Z` of the site equal to the underlying scheme of
 `W₀`. -/
-def specAlgebraToScheme : Spec (CommRingCat.of R) ⟶ B.inclusion.obj W₀.left :=
-  Spec.map (CommRingCat.ofHom ι) ≫ (B.inclusion.obj Z).isoSpec.inv ≫
+def specAlgebraToScheme : AlgebraicGeometry.Spec (CommRingCat.of R) ⟶ B.inclusion.obj W₀.left :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom ι) ≫ (B.inclusion.obj Z).isoSpec.inv ≫
     eqToHom (congrArg B.inclusion.obj hZ)
 
 /-- The spectrum of an algebra `R` over the global sections of an affine scheme `Z = W₀`, as an
@@ -157,20 +159,20 @@ def specAlgebraHom : specAlgebraObj B hS hZ ι hR ⟶ W₀ :=
 /-- The morphism of schemes `W ⟶ Spec R` underlying a morphism of the site into
 `AlgebraicGeometry.BigFppfOver.specAlgebraObj`. -/
 def specAlgebraObjHomScheme {W : BigFppfOver B S hS} (f : W ⟶ specAlgebraObj B hS hZ ι hR) :
-    B.inclusion.obj W.left ⟶ Spec (CommRingCat.of R) :=
+    B.inclusion.obj W.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of R) :=
   B.inclusion.map f.left
 
 /-- A morphism of schemes `W ⟶ Spec R` over `S` as a morphism of the site into
 `AlgebraicGeometry.BigFppfOver.specAlgebraObj`. -/
 def specAlgebraObjHomMk {W : BigFppfOver B S hS}
-    (g : B.inclusion.obj W.left ⟶ Spec (CommRingCat.of R))
+    (g : B.inclusion.obj W.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hg : g ≫ specAlgebraToScheme B hS hZ ι ≫ B.inclusion.map W₀.hom = B.inclusion.map W.hom) :
     W ⟶ specAlgebraObj B hS hZ ι hR :=
   Over.homMk (ObjectProperty.homMk g) (ObjectProperty.hom_ext _ hg)
 
 /-- The underlying morphism of `AlgebraicGeometry.BigFppfOver.specAlgebraObjHomMk`. -/
 theorem specAlgebraObjHomScheme_homMk {W : BigFppfOver B S hS}
-    (g : B.inclusion.obj W.left ⟶ Spec (CommRingCat.of R))
+    (g : B.inclusion.obj W.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of R))
     (hg : g ≫ specAlgebraToScheme B hS hZ ι ≫ B.inclusion.map W₀.hom = B.inclusion.map W.hom) :
     specAlgebraObjHomScheme B hS hZ ι hR (specAlgebraObjHomMk B hS hZ ι hR g hg) = g :=
   rfl
@@ -191,7 +193,7 @@ theorem specAlgebraObjHomScheme_precomp {W W' : BigFppfOver B S hS} (k : W' ⟶ 
 
 /-- The underlying morphism of the identity. -/
 theorem specAlgebraObjHomScheme_id :
-    specAlgebraObjHomScheme B hS hZ ι hR (𝟙 _) = 𝟙 (Spec (CommRingCat.of R)) :=
+    specAlgebraObjHomScheme B hS hZ ι hR (𝟙 _) = 𝟙 (AlgebraicGeometry.Spec (CommRingCat.of R)) :=
   rfl
 
 /-- A morphism of the site into `AlgebraicGeometry.BigFppfOver.specAlgebraObj` is determined by
@@ -221,7 +223,7 @@ theorem specAlgebraRingHom_injective {W : BigFppfOver B S hS} {Y : B.Schemes} (h
 /-- A morphism `g : W ⟶ Spec R` lies over `t : W ⟶ W₀` exactly when its ring map, read on
 `Y = W`, restricts along `ι` to the map on global sections of `Y = W ⟶ W₀ = Z`. -/
 theorem comp_specAlgebraToScheme_eq_iff {W : BigFppfOver B S hS} {Y : B.Schemes}
-    (hY : Y = W.left) (t : W ⟶ W₀) (g : B.inclusion.obj W.left ⟶ Spec (CommRingCat.of R)) :
+    (hY : Y = W.left) (t : W ⟶ W₀) (g : B.inclusion.obj W.left ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) :
     g ≫ specAlgebraToScheme B hS hZ ι = B.inclusion.map t.left ↔
       (specHomEquivGlobalSections R (B.inclusion.obj Y)
           (eqToHom (congrArg B.inclusion.obj hY) ≫ g)).comp ι =
@@ -299,7 +301,7 @@ end BigFppfOver
 
 section Restrictions
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
   (U : BigFppfOver B S hS)
 
 /-- The base of the chosen pullback `AlgebraicGeometry.polarizedRestriction` of `x` to `W` is the
@@ -319,8 +321,8 @@ theorem polarizedRestriction_base_eq_base (x y : (polarizedSliceProjection B hS 
 is. -/
 theorem isAffine_polarizedRestriction_base (x : (polarizedSliceProjection B hS hT).Fiber U)
     (W : BigFppfOver B U.left.obj U.left.property)
-    (hW : IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj W)) :
-    IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W).val.base) := by
+    (hW : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj W)) :
+    AlgebraicGeometry.IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W).val.base) := by
   rwa [polarizedRestriction_base]
 
 /-- The base map of `AlgebraicGeometry.polarizedRestrictionMap` along `f` is the underlying
@@ -358,7 +360,7 @@ theorem polarizedRestrictionMap_comp (x : (polarizedSliceProjection B hS hT).Fib
     {W₁ W₂ W₃ : BigFppfOver B U.left.obj U.left.property} (f : W₁ ⟶ W₂) (g : W₂ ⟶ W₃) :
     polarizedRestrictionMap B hS hT U x f ≫ polarizedRestrictionMap B hS hT U x g =
       polarizedRestrictionMap B hS hT U x (f ≫ g) := by
-  rw [Functor.pullbackFiberMap_comp, ← Functor.map_comp]
+  rw [CategoryTheory.Functor.pullbackFiberMap_comp, ← Functor.map_comp]
 
 /-- The sections over `W` of the isomorphism presheaf `Isom(x, y)` are the morphisms of polarized
 families between the chosen pullbacks over the identity of the base:
@@ -399,19 +401,19 @@ restriction along `f : T ⟶ Spec H` corresponds to the ring map of `f` by the n
 theorem exists_bijective_polarizedIsomPresheaf_specAlgebraObj
     (x y : (polarizedStackUnconditional B hS hT).val.p.Fiber U)
     (W₀ : BigFppfOver B U.left.obj U.left.property)
-    [IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W₀).val.base)]
+    [AlgebraicGeometry.IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W₀).val.base)]
     (H : Type u) [CommRing H]
     (ι : Γ(B.inclusion.obj (polarizedRestriction B hS hT U x W₀).val.base, ⊤) →+* H)
-    (hH : B.Contains (Spec (CommRingCat.of H)))
+    (hH : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of H)))
     (hrep : PolarizedFamily.IsIsoOverBaseCorepresented (polarizedRestriction B hS hT U x W₀).val
       (polarizedRestriction B hS hT U y W₀).val (polarizedRestriction_base_eq_base B hS hT U x y W₀)
       H ι) :
     ∃ p : yoneda.obj (BigFppfOver.specAlgebraObj B U.left.property
           (polarizedRestriction_base B hS hT U x W₀) ι hH) ⟶
         (Over.iteratedSliceBackward U).op ⋙
-          (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y,
+          (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y),
       ∀ T : BigFppfOver B U.left.obj U.left.property,
-        IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj T) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B U.left.obj U.left.property).obj T) →
           Function.Bijective (fun f : T ⟶ BigFppfOver.specAlgebraObj B U.left.property
               (polarizedRestriction_base B hS hT U x W₀) ι hH =>
             ((⟨p.app (op T) f, f ≫ BigFppfOver.specAlgebraHom B U.left.property
@@ -420,7 +422,7 @@ theorem exists_bijective_polarizedIsomPresheaf_specAlgebraObj
   set π := BigFppfOver.specAlgebraHom B U.left.property
     (polarizedRestriction_base B hS hT U x W₀) ι hH
   have econg : ∀ (W : BigFppfOver B U.left.obj U.left.property)
-      (hW : IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W).val.base))
+      (hW : AlgebraicGeometry.IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x W).val.base))
       (c₁ c₂ : (polarizedRestriction B hS hT U x W).val ⟶ (polarizedRestriction B hS hT U x W₀).val)
       (d₁ d₂ : (polarizedRestriction B hS hT U y W).val ⟶ (polarizedRestriction B hS hT U y W₀).val)
       (h₁ : c₁.baseMap ≫ eqToHom (polarizedRestriction_base_eq_base B hS hT U x y W₀) =
@@ -441,13 +443,13 @@ theorem exists_bijective_polarizedIsomPresheaf_specAlgebraObj
             eqToHom (congrArg B.inclusion.obj (polarizedRestriction_base B hS hT U x W₀)).symm
               ).appTop.hom := fun T t =>
     congrArg (fun k => k.appTop.hom) (inclusion_map_polarizedRestrictionMap_baseMap B hS hT U x t)
-  have hXaff : IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
+  have hXaff : AlgebraicGeometry.IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
       (BigFppfOver.specAlgebraObj B U.left.property
         (polarizedRestriction_base B hS hT U x W₀) ι hH)).val).base) :=
     isAffine_polarizedRestriction_base B hS hT U x _
-      (show IsAffine (Spec (CommRingCat.of H)) from inferInstance)
+      (show AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of H)) from inferInstance)
   obtain ⟨u, hu⟩ : ∃ u : ((Over.iteratedSliceBackward U).op ⋙
-        (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y).obj
+        (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)).obj
         (op (BigFppfOver.specAlgebraObj B U.left.property
           (polarizedRestriction_base B hS hT U x W₀) ι hH)),
       (e _ _ _ hXaff (polarizedRestrictionMap B hS hT U x π)
@@ -467,14 +469,14 @@ theorem exists_bijective_polarizedIsomPresheaf_specAlgebraObj
         ⟨𝟙 _, Category.id_comp _⟩).property.trans (hc _ _).symm
     · simp
   have key : ∀ (T : BigFppfOver B U.left.obj U.left.property)
-      (hTa : IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x T).val.base))
+      (hTa : AlgebraicGeometry.IsAffine (B.inclusion.obj (polarizedRestriction B hS hT U x T).val.base))
       (f : T ⟶ BigFppfOver.specAlgebraObj B U.left.property
         (polarizedRestriction_base B hS hT U x W₀) ι hH),
       (e _ _ _ hTa (polarizedRestrictionMap B hS hT U x (f ≫ π))
         (polarizedRestrictionMap B hS hT U y (f ≫ π))
         (polarizedRestrictionMap_baseMap_comm B hS hT U x y _)
         (polarizedIsomSectionEquiv B hS hT U x y T (((Over.iteratedSliceBackward U).op ⋙
-          (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y).map f.op u))).val =
+          (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)).map f.op u))).val =
         BigFppfOver.specAlgebraRingHom B U.left.property (polarizedRestriction_base B hS hT U x W₀)
           ι hH (polarizedRestriction_base B hS hT U x T) f := by
     intro T hTa f
@@ -495,9 +497,9 @@ theorem exists_bijective_polarizedIsomPresheaf_specAlgebraObj
   constructor
   · intro f₁ f₂ hf
     have hs : ((Over.iteratedSliceBackward U).op ⋙
-        (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y).map f₁.op u =
+        (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)).map f₁.op u =
         ((Over.iteratedSliceBackward U).op ⋙
-          (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y).map f₂.op u :=
+          (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)).map f₂.op u :=
       congrArg Prod.fst hf
     have ht := congrArg Prod.snd hf
     dsimp only at ht
@@ -525,7 +527,7 @@ theorem exists_bijective_polarizedIsomPresheaf_specAlgebraObj
               (polarizedRestriction_base B hS hT U x T) t).apply_symm_apply _)⟩
     refine ⟨f, Prod.ext ?_ hf⟩
     change ((Over.iteratedSliceBackward U).op ⋙
-      (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y).map f.op u = s
+      (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)).map f.op u = s
     apply (polarizedIsomSectionEquiv B hS hT U x y T).injective
     apply (e _ _ _ hTa _ _ (polarizedRestrictionMap_baseMap_comm B hS hT U x y t)).injective
     apply Subtype.ext
@@ -538,7 +540,7 @@ end Restrictions
 
 section Representability
 
-variable (B : BigFppfSite.{u}) {S : Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
+variable (B : BigFppfSite.{u}) {S : AlgebraicGeometry.Scheme.{u}} (hS : B.Contains S) (hT : IsTerminal (B.obj hS))
 
 /-- The isomorphism presheaf of two objects of `𝒫olarized` over `U` is representable, given
 that it is an fppf sheaf and that isomorphisms of polarized families over affine bases are
@@ -547,25 +549,25 @@ theorem isRepresentable_isomPresheaf_of_corepresented (U : BigFppfOver B S hS)
     (x y : (polarizedStackUnconditional B hS hT).val.p.Fiber U)
     (hsheaf : Presheaf.IsSheaf (BigFppfOver.topology B U.left.obj U.left.property)
       ((Over.iteratedSliceBackward U).op ⋙
-        (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y))
+        (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)))
     (hcore : ∀ (a b : PolarizedFamily B) (hab : a.base = b.base),
-      IsAffine (B.inclusion.obj a.base) →
+      AlgebraicGeometry.IsAffine (B.inclusion.obj a.base) →
       ∃ (H : Type u) (_ : CommRing H) (ι : Γ(B.inclusion.obj a.base, ⊤) →+* H),
         Cardinal.mk H ≤ max Cardinal.aleph0 (Cardinal.mk Γ(B.inclusion.obj a.base, ⊤)) ∧
           PolarizedFamily.IsIsoOverBaseCorepresented a b hab H ι) :
     ((Over.iteratedSliceBackward U).op ⋙
-        (polarizedStackUnconditional B hS hT).val.p.isomPresheaf x y).IsRepresentable := by
+        (CategoryTheory.Functor.isomPresheaf (polarizedStackUnconditional B hS hT).val.p x y)).IsRepresentable := by
   refine Space.isRepresentable_of_isAffineOpen_represented B U.left.obj U.left.property _ hsheaf
     fun V => ?_
-  have hV : IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
+  have hV : AlgebraicGeometry.IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
       (BigFppfOver.opensObj B U.left.obj U.left.property V.val)).val).base) :=
-    isAffine_polarizedRestriction_base B hS hT U x _ (V.property : IsAffineOpen V.val)
+    isAffine_polarizedRestriction_base B hS hT U x _ (V.property : AlgebraicGeometry.IsAffineOpen V.val)
   obtain ⟨H, _, ι, hcard, hrep⟩ := hcore _ _
     (polarizedRestriction_base_eq_base B hS hT U x y _) hV
-  have hsize : (Spec (CommRingCat.of H)).size ≤ U.left.obj.size := by
+  have hsize : (AlgebraicGeometry.Scheme.size (AlgebraicGeometry.Spec (CommRingCat.of H))) ≤ (AlgebraicGeometry.Scheme.size U.left.obj) := by
     rw [Scheme.size_Spec]
-    refine max_le U.left.obj.aleph0_le_size (hcard.trans (max_le U.left.obj.aleph0_le_size ?_))
-    refine ((B.inclusion.obj _).mk_sections_le_size ⟨⊤, isAffineOpen_top _⟩).trans ?_
+    refine max_le (AlgebraicGeometry.Scheme.aleph0_le_size U.left.obj) (hcard.trans (max_le (AlgebraicGeometry.Scheme.aleph0_le_size U.left.obj) ?_))
+    refine ((AlgebraicGeometry.Scheme.mk_sections_le_size (B.inclusion.obj _) ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩)).trans ?_
     exact (Scheme.size_congr (eqToIso (congrArg B.inclusion.obj
       (polarizedRestriction_base B hS hT U x _)))).le.trans
         (Scheme.size_le_of_isOpenImmersion V.val.ι)
@@ -578,3 +580,4 @@ end Representability
 end AlgebraicGeometry
 
 end
+end Stacks

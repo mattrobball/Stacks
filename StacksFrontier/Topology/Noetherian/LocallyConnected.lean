@@ -25,7 +25,8 @@ connected open neighbourhoods of `x` form a basis of `𝓝 x`.
 
 @[expose] public section
 
-open TopologicalSpace Topology
+namespace Stacks
+open _root_.TopologicalSpace Topology
 
 namespace TopologicalSpace
 
@@ -118,3 +119,4 @@ theorem IsLocallyNoetherianSpace.locallyConnectedSpace
   exact ⟨V, ⟨hVopen, hxV, hVconn⟩, hVU.trans hUt⟩
 
 end TopologicalSpace
+end Stacks

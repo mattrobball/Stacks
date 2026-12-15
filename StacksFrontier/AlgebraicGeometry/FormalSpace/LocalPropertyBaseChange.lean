@@ -74,15 +74,17 @@ Stacks 0ANI this follows from descent along the isomorphism, which is faithfully
 * [Stacks Project, Tag 0AN0](https://stacks.math.columbia.edu/tag/0AN0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A continuous homomorphism `φ : A₁ →+* A₂` of topological rings is a *chart map* of
 `f : X ⟶ Y` when it presents the upper horizontal arrow of some commutative square whose
@@ -359,3 +361,4 @@ end
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

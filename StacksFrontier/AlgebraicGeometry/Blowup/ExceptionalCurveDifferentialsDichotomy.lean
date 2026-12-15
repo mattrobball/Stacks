@@ -71,7 +71,7 @@ include hdim in
 presentation `Stacks.Blowup.blowUp`: part of [Stacks, Tag 0AGR], transported along
 `Stacks.Blowup.blowUpIso`. -/
 theorem isIntegral_blowUp_residuePoint :
-    IsIntegral (Stacks.Blowup.blowUp (residuePoint A).ker) := by
+    AlgebraicGeometry.IsIntegral (Stacks.Blowup.blowUp (residuePoint A).ker) := by
   have : IsDomain A := IsRegularLocalRing.isDomain A
   rw [AlgebraicGeometry.ker_residuePoint_eq_ofIdealTop_map]
   have := AlgebraicGeometry.isIntegral_blowUp_maximalIdeal A hdim
@@ -125,17 +125,17 @@ invertible because `E` is the projective line over `κ`; the bound `k ≤ min 1 
 [Stacks, Tag 0B3T] then leaves only the two alternatives. -/
 theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_residuePoint
     {S₀ : Scheme.{u}} (q : Spec (.of A) ⟶ S₀) (r : ℕ)
-    [((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase (residuePoint A).ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).IsCoherent]
-    [(Scheme.Hom.relativeDifferentials
-        (Stacks.Blowup.blowUpToBase (residuePoint A).ker ≫ q)).IsCoherent]
+    [(Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase (residuePoint A).ker)).obj
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)))]
+    [(Root.SheafOfModules.IsCoherent (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
+        (Stacks.Blowup.blowUpToBase (residuePoint A).ker ≫ q)))]
     (U : (Stacks.Blowup.blowUp (residuePoint A).ker).Opens)
     (hU : ∃ x : Stacks.Blowup.blowUp (residuePoint A).ker, x ∈ U)
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (((Scheme.Modules.pullback (Stacks.Blowup.blowUpToBase (residuePoint A).ker)).obj
-        (Scheme.Hom.relativeDifferentials q)).over U) r]
-    [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
-      ((Scheme.Hom.relativeDifferentials
+        (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)).over U) r]
+    [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
+      ((AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase (residuePoint A).ker ≫ q)).over U) r] :
     Nonempty
       (((Stacks.SheafOfModules.Tensor.sheafTensor
@@ -146,19 +146,19 @@ theorem nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower_residuePo
                 (Stacks.Blowup.blowUp (residuePoint A).ker).ringCatSheaf.property⟩).obj
           (Stacks.Divisors.invertibleSheaf'
             (Stacks.Blowup.exceptionalIdeal (residuePoint A).ker))).obj
-        (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+        (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase (residuePoint A).ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ))) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase (residuePoint A).ker ≫ q)) (r : ℤ))) ∨
     Nonempty
-      (reflexiveHull (exteriorPower ((Scheme.Modules.pullback
+      (reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower ((Scheme.Modules.pullback
           (Stacks.Blowup.blowUpToBase (residuePoint A).ker)).obj
-            (Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
-      reflexiveHull (exteriorPower (Scheme.Hom.relativeDifferentials
+            (AlgebraicGeometry.Scheme.Hom.relativeDifferentials q)) (r : ℤ)) ≅
+      reflexiveHull (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials
         (Stacks.Blowup.blowUpToBase (residuePoint A).ker ≫ q)) (r : ℤ))) := by
   have := isIntegral_blowUp_residuePoint A hdim
-  have : IsIntegral (Stacks.Blowup.exceptionalIdeal (residuePoint A).ker).subscheme :=
+  have : AlgebraicGeometry.IsIntegral (Stacks.Blowup.exceptionalIdeal (residuePoint A).ker).subscheme :=
     isIntegral_exceptionalDivisor_residuePoint A hdim
   exact Stacks.BlowupFormsDichotomy.nonempty_tensorIso_or_nonempty_iso_reflexiveHull_exteriorPower
     (residuePoint A) q (isRegular_blowUp_residuePoint A hdim)

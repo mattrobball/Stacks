@@ -78,14 +78,16 @@ does not see an open immersion through that unfolding.
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open scoped _root_.TensorProduct
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A] {G : Type u} [Group G]
   (ρ : G →* (A ≃ₐ[R] A))
@@ -107,36 +109,36 @@ lemma galoisTensorPi_tmul (a b : A) (σ : G) :
 
 /-- The automorphism `Spec σ` of `Spec A` lies over `Spec R`, `σ` being an `R`-algebra map. -/
 lemma specMap_aut_comp_specMap_algebraMap (σ : G) :
-    Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap R A)) =
-      Spec.map (CommRingCat.ofHom (algebraMap R A)) := by
-  rw [← Spec.map_comp]
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) := by
+  rw [← AlgebraicGeometry.Spec.map_comp]
   congr 1
   ext x
   exact (ρ σ).commutes x
 
 /-- The graph `(id, Spec σ) : Spec A → Spec A ×_{Spec R} Spec A` of the automorphism `Spec σ`. -/
-def specGraph (σ : G) : Spec (.of A) ⟶ pullback (Spec.map (CommRingCat.ofHom (algebraMap R A)))
-    (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-  pullback.lift (𝟙 _) (Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom)) (by
+def specGraph (σ : G) : AlgebraicGeometry.Spec (.of A) ⟶ pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))
+    (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+  pullback.lift (𝟙 _) (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom)) (by
     rw [Category.id_comp, specMap_aut_comp_specMap_algebraMap])
 
 /-- Read on `Spec (A ⊗[R] A)`, the graph of `Spec σ` is the spectrum of the coordinate of
 `AlgebraicGeometry.galoisTensorPi` at `σ`. -/
 lemma specGraph_comp_pullbackSpecIso (σ : G) :
-    specGraph ρ σ ≫ (pullbackSpecIso R A A).hom =
-      Spec.map (CommRingCat.ofHom ((Pi.evalRingHom (fun _ : G ↦ A) σ).comp
+    specGraph ρ σ ≫ (AlgebraicGeometry.pullbackSpecIso R A A).hom =
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom ((Pi.evalRingHom (fun _ : G ↦ A) σ).comp
         (galoisTensorPi ρ).toRingHom)) := by
   rw [← Iso.eq_comp_inv]
   apply pullback.hom_ext
-  · rw [specGraph, pullback.lift_fst, Category.assoc, pullbackSpecIso_inv_fst, ← Spec.map_comp]
+  · rw [specGraph, pullback.lift_fst, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_fst, ← AlgebraicGeometry.Spec.map_comp]
     have : CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] A) ≫
         CommRingCat.ofHom ((Pi.evalRingHom (fun _ : G ↦ A) σ).comp
           (galoisTensorPi ρ).toRingHom) = 𝟙 _ := by
       ext x
       simp
-    rw [this, Spec.map_id]
-  · rw [specGraph, pullback.lift_snd, Category.assoc, pullbackSpecIso_inv_snd, ← Spec.map_comp]
+    rw [this, AlgebraicGeometry.Spec.map_id]
+  · rw [specGraph, pullback.lift_snd, Category.assoc, AlgebraicGeometry.pullbackSpecIso_inv_snd, ← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext x
     simp
@@ -149,32 +151,32 @@ include h
 /-- **The Galois decomposition of `Spec A ×_{Spec R} Spec A`.**  Under the Galois condition the
 fibre product is the disjoint union of copies of `Spec A` indexed by `G`: it is
 `Spec (A ⊗[R] A) ≅ Spec (G → A) ≅ ∐_{σ : G} Spec A`. -/
-def galoisSigmaIso : (∐ fun _ : G ↦ Spec (.of A)) ≅
-    pullback (Spec.map (CommRingCat.ofHom (algebraMap R A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-  asIso (sigmaSpec (fun _ : G ↦ CommRingCat.of A)) ≪≫
-    Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
+def galoisSigmaIso : (∐ fun _ : G ↦ AlgebraicGeometry.Spec (.of A)) ≅
+    pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+  asIso (AlgebraicGeometry.sigmaSpec (fun _ : G ↦ CommRingCat.of A)) ≪≫
+    AlgebraicGeometry.Scheme.Spec.mapIso (RingEquiv.toCommRingCatIso
       (RingEquiv.ofBijective (galoisTensorPi ρ).toRingHom h)).op ≪≫
-    (pullbackSpecIso R A A).symm
+    (AlgebraicGeometry.pullbackSpecIso R A A).symm
 
 /-- The summand of the Galois decomposition indexed by `σ` is the graph of `Spec σ`. -/
 lemma ι_galoisSigmaIso_hom (σ : G) :
-    Sigma.ι (fun _ : G ↦ Spec (.of A)) σ ≫ (galoisSigmaIso ρ h).hom = specGraph ρ σ := by
-  rw [← cancel_mono (pullbackSpecIso R A A).hom, specGraph_comp_pullbackSpecIso]
+    Sigma.ι (fun _ : G ↦ AlgebraicGeometry.Spec (.of A)) σ ≫ (galoisSigmaIso ρ h).hom = specGraph ρ σ := by
+  rw [← cancel_mono (AlgebraicGeometry.pullbackSpecIso R A A).hom, specGraph_comp_pullbackSpecIso]
   simp only [galoisSigmaIso, Iso.trans_hom, asIso_hom, Functor.mapIso_hom, Iso.op_hom,
-    Iso.symm_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id, ι_sigmaSpec_assoc]
-  change Spec.map _ ≫ Spec.map _ = _
-  rw [← Spec.map_comp]
+    Iso.symm_hom, Category.assoc, Iso.inv_hom_id, Category.comp_id, AlgebraicGeometry.ι_sigmaSpec_assoc]
+  change AlgebraicGeometry.Spec.map _ ≫ AlgebraicGeometry.Spec.map _ = _
+  rw [← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- **Under the Galois condition the graph of `Spec σ` is an open immersion**, being a summand
 inclusion of the Galois decomposition; in particular it is étale. -/
-theorem isOpenImmersion_specGraph (σ : G) : IsOpenImmersion (specGraph ρ σ) := by
+theorem isOpenImmersion_specGraph (σ : G) : AlgebraicGeometry.IsOpenImmersion (specGraph ρ σ) := by
   rw [← ι_galoisSigmaIso_hom ρ h]
   infer_instance
 
 /-- Under the Galois condition the graph of `Spec σ` is étale. -/
-theorem etale_specGraph (σ : G) : Etale (specGraph ρ σ) := by
+theorem etale_specGraph (σ : G) : AlgebraicGeometry.Etale (specGraph ρ σ) := by
   have := isOpenImmersion_specGraph ρ h σ
   infer_instance
 
@@ -182,22 +184,22 @@ omit [Finite G] in
 /-- **Under the Galois condition the graph of `Spec σ` is a closed immersion**: on
 `Spec (A ⊗[R] A)` it is the spectrum of the coordinate of `AlgebraicGeometry.galoisTensorPi` at
 `σ`, which is surjective. -/
-theorem isClosedImmersion_specGraph (σ : G) : IsClosedImmersion (specGraph ρ σ) := by
-  rw [← MorphismProperty.cancel_right_of_respectsIso @IsClosedImmersion _
-    (pullbackSpecIso R A A).hom, specGraph_comp_pullbackSpecIso]
-  refine IsClosedImmersion.spec_of_surjective _ fun a ↦ ?_
+theorem isClosedImmersion_specGraph (σ : G) : AlgebraicGeometry.IsClosedImmersion (specGraph ρ σ) := by
+  rw [← MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsClosedImmersion _
+    (AlgebraicGeometry.pullbackSpecIso R A A).hom, specGraph_comp_pullbackSpecIso]
+  refine AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ fun a ↦ ?_
   obtain ⟨t, ht⟩ := h.2 fun _ ↦ a
   exact ⟨t, congrFun ht σ⟩
 
 /-- **Under the Galois condition the graphs jointly cover `Spec A ×_{Spec R} Spec A`.** -/
-theorem exists_specGraph_eq (x : ↥(pullback (Spec.map (CommRingCat.ofHom (algebraMap R A)))
-      (Spec.map (CommRingCat.ofHom (algebraMap R A))))) :
+theorem exists_specGraph_eq (x : ↥(pullback (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))) :
     ∃ σ y, specGraph ρ σ y = x := by
-  obtain ⟨⟨σ, z⟩, hz⟩ := (sigmaMk (fun _ : G ↦ Spec (.of A))).surjective
+  obtain ⟨⟨σ, z⟩, hz⟩ := (AlgebraicGeometry.sigmaMk (fun _ : G ↦ AlgebraicGeometry.Spec (.of A))).surjective
     ((galoisSigmaIso ρ h).inv x)
   refine ⟨σ, z, ?_⟩
-  rw [sigmaMk_mk] at hz
-  rw [← ι_galoisSigmaIso_hom ρ h, Scheme.Hom.comp_apply, hz, ← Scheme.Hom.comp_apply,
+  rw [AlgebraicGeometry.sigmaMk_mk] at hz
+  rw [← ι_galoisSigmaIso_hom ρ h, AlgebraicGeometry.Scheme.Hom.comp_apply, hz, ← AlgebraicGeometry.Scheme.Hom.comp_apply,
     Iso.inv_hom_id]
   rfl
 
@@ -205,29 +207,29 @@ end Galois
 
 /-! ### The Galois situation in the big fppf site -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hR : B.Contains (Spec (.of R))) (hA : B.Contains (Spec (.of A))) (s : Spec (.of R) ⟶ S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hR : B.Contains (AlgebraicGeometry.Spec (.of R))) (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (s : AlgebraicGeometry.Spec (.of R) ⟶ S)
 
 /-- `Spec R`, as an object of the big fppf site over `S` through the structure morphism `s`. -/
 abbrev galoisBaseObj : BigFppfOver B S hS := siteObject B S hS hR s
 
 /-- `Spec A`, as an object of the big fppf site over `S` through `Spec A → Spec R → S`. -/
 abbrev galoisCoverObj : BigFppfOver B S hS :=
-  siteObject B S hS hA (Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ s)
+  siteObject B S hS hA (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ s)
 
 /-- The morphism `Spec A → Spec R` of the big fppf site over `S`. -/
 def galoisCoverMap : galoisCoverObj (R := R) B S hS hA s ⟶ galoisBaseObj B S hS hR s :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (algebraMap R A))))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))))
     (by ext : 1; rfl)
 
 /-- The automorphism `Spec σ` of `Spec A`, as a morphism of the big fppf site over `S`. -/
 def galoisCoverAut (σ : G) : galoisCoverObj (R := R) B S hS hA s ⟶ galoisCoverObj B S hS hA s :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom)))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom)))
     (by
       ext : 1
-      change Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ s =
-        Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ s
+      change AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ρ σ).toRingEquiv.toRingHom) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ s =
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A)) ≫ s
       rw [← Category.assoc, specMap_aut_comp_specMap_algebraMap])
 
 /-- In the big fppf site over `S`, the automorphism `Spec σ` of `Spec A` lies over `Spec R`. -/
@@ -243,12 +245,12 @@ surjective because `A` is faithfully flat over `R`, and locally of finite presen
 theorem galoisCoverMap_mem_topology [Module.FaithfullyFlat R A] [Algebra.FinitePresentation R A] :
     Sieve.generate (Presieve.singleton (galoisCoverMap B S hS hR hA s)) ∈
       BigFppfOver.topology B S hS (galoisBaseObj B S hS hR s) := by
-  have hff : Flat (Spec.map (CommRingCat.ofHom (algebraMap R A))) ∧
-      Surjective (Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
-    (flat_and_surjective_SpecMap_iff _).2
+  have hff : AlgebraicGeometry.Flat (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) ∧
+      AlgebraicGeometry.Surjective (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap R A))) :=
+    (AlgebraicGeometry.flat_and_surjective_SpecMap_iff _).2
       (RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance)
   exact Space.sieve_generate_singleton_mem_topology_over_of_flat B S hS _ hff.2 hff.1
-    ((LocallyOfFinitePresentation.SpecMap_iff _).2
+    ((AlgebraicGeometry.LocallyOfFinitePresentation.SpecMap_iff _).2
       (RingHom.finitePresentation_algebraMap.2 inferInstance))
 
 /-- The graph `(id, Spec σ) : Spec A → Spec A ×_{Spec R} Spec A`, in the big fppf site over
@@ -286,7 +288,7 @@ theorem galoisGraph_mem_topology [Finite G] (h : Function.Bijective (galoisTenso
       specGraph ρ σ ≫ e.inv := fun σ ↦
     (Iso.eq_comp_inv e).2 (toScheme_map_galoisGraph ρ B S hS hR hA s σ)
   refine BigFppfOver.sieve_generate_ofArrows_mem_topology _ _ ?_
-  refine (Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x ↦ ?_, fun σ ↦ ?_⟩
+  refine (AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).2 ⟨fun x ↦ ?_, fun σ ↦ ?_⟩
   · obtain ⟨σ, y, hy⟩ := exists_specGraph_eq ρ h (e.hom x)
     refine ⟨σ, y, ?_⟩
     rw [hj]
@@ -295,9 +297,9 @@ theorem galoisGraph_mem_topology [Finite G] (h : Function.Bijective (galoisTenso
     change (e.hom ≫ e.inv) x = x
     rw [Iso.hom_inv_id]
     rfl
-  · have hoi : IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
+  · have hoi : AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map
         (galoisGraph ρ B S hS hR hA s σ)) := by
-      rw [← MorphismProperty.cancel_right_of_respectsIso @IsOpenImmersion _ e.hom,
+      rw [← MorphismProperty.cancel_right_of_respectsIso @AlgebraicGeometry.IsOpenImmersion _ e.hom,
         toScheme_map_galoisGraph]
       exact isOpenImmersion_specGraph ρ h σ
     exact ⟨inferInstance, inferInstance⟩
@@ -384,3 +386,4 @@ theorem bijective_galoisRestriction [Module.FaithfullyFlat R A] [Algebra.FiniteP
 end AlgebraicGeometry
 
 end
+end Stacks

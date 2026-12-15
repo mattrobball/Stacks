@@ -26,9 +26,10 @@ derived fibre computed degreewise and compared with the fibre over the extension
   neighbourhood and the homotopy equivalence.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CochainComplex.DerivedExtensionScalars
 
 universe u v
 
@@ -216,3 +217,4 @@ theorem nonempty_homotopyEquiv_single_of_isUnit (L : CochainComplex (ModuleCat.{
 end StacksDraft.Perfect
 
 end
+end Stacks

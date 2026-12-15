@@ -35,6 +35,7 @@ with connecting homomorphism from degree `n` to degree `n + 1`.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -122,3 +123,4 @@ theorem longExactCohomology (S : ShortComplex (DifferentialGradedModule A))
     (shortExact_forgetToCochainComplex A S hS) n m hnm
 
 end DifferentialGradedModule
+end Stacks

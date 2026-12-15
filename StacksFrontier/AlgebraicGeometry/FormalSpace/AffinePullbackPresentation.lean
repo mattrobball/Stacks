@@ -59,7 +59,7 @@ end Stacks.Thickenings
 namespace AlgebraicGeometry.FormalSpace
 
 /-- Composing the legs of the colimit cocone with an isomorphism keeps them compatible. -/
-private theorem map_comp_colimit_ι_comp_inv {J C : Type*} [Category J] [Category C]
+private theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.map_comp_colimit_ι_comp_inv {J C : Type*} [Category J] [Category C]
     (G : J ⥤ C) [HasColimit G] {Z : C} (h : Z ≅ colimit G) {i j : J} (g : i ⟶ j) :
     G.map g ≫ colimit.ι G j ≫ h.inv = colimit.ι G i ≫ h.inv := by
   rw [← Category.assoc, colimit.w]
@@ -67,49 +67,49 @@ private theorem map_comp_colimit_ι_comp_inv {J C : Type*} [Category J] [Categor
 /-- Pulling an affine presentation back along a representable affine morphism of fppf sheaves
 gives an affine presentation of the source, whose stages are the fibre products with the stages
 of the given presentation. -/
-theorem exists_affine_pullback_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.exists_affine_pullback_presentation
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} (f : X ⟶ Y)
     (hf :
       ((MorphismProperty.inverseImage
         (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS)).relative
-        (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) f)
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS)).relative
+        (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS))) f)
     {I : Type (u + 1)} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    (D : I ⥤ BigAffineFppf B S hS)
+    (D : I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS)
     (hY : Y ≅ colimit
-      (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :
-    ∃ (E : I ⥤ BigAffineFppf B S hS) (p : E ⟶ D)
+      (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+        Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS))) :
+    ∃ (E : I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS) (p : E ⟶ D)
       (hX : X ≅ colimit
-        (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))),
+        (E ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+          Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS))),
       (∀ i : I,
         IsPullback
           ((colimit.ι
-            (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hX.inv)
-          ((BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (p.app i))
+            (E ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+              Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) i) ≫ hX.inv)
+          ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+            Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).map (p.app i))
           f
           ((colimit.ι
-            (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hY.inv)) := by
+            (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+              Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) i) ≫ hY.inv)) := by
   classical
-  let C := BigFppfOver B S hS
-  let J := BigFppfOver.topology B S hS
-  let K := BigAffineFppf.inclusion B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let C := Stacks.AlgebraicGeometry.BigFppfOver B S hS
+  let J := Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS
+  let K := Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS
+  let F := Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J
   let D₀ := D ⋙ K
   let G := D ⋙ K ⋙ F
-  let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let _ : J.Subcanonical := Stacks.AlgebraicGeometry.bigFppfOver_subcanonical B S hS
+  let _ : F.Full := (Stacks.CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (Stacks.CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let gi (i : I) : F.obj (D₀.obj i) ⟶ Y :=
-    colimit.ι (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i ≫ hY.inv
+    colimit.ι (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+      Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) i ≫ hY.inv
   have hgi (i j : I) (g : i ⟶ j) : G.map g ≫ gi j = gi i :=
-    map_comp_colimit_ι_comp_inv G hY g
+    Stacks.AlgebraicGeometry.FormalSpace.map_comp_colimit_ι_comp_inv G hY g
   let t (i j : I) (g : i ⟶ j) :
       hf.rep.pullback (gi i) ⟶ hf.rep.pullback (gi j) :=
     hf.rep.lift (hf.rep.fst (gi i))
@@ -119,21 +119,21 @@ theorem exists_affine_pullback_presentation
           _ = F.map (hf.rep.snd (gi i)) ≫ G.map g ≫ gi j := by rw [hgi]
           _ = F.map (hf.rep.snd (gi i) ≫ D₀.map g) ≫ gi j := by
             simp [G, D₀, Functor.map_comp])
-  let Eobj (i : I) : BigAffineFppf B S hS :=
+  let Eobj (i : I) : Stacks.AlgebraicGeometry.BigAffineFppf B S hS :=
     ⟨hf.rep.pullback (gi i), by
-      let _ : IsAffineHom ((BigFppfOver.toScheme B S hS).map (hf.rep.snd (gi i))) :=
+      let _ : IsAffineHom ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.rep.snd (gi i))) :=
         hf.property_snd (gi i)
-      let _ : IsAffine ((BigFppfOver.toScheme B S hS).obj (D₀.obj i)) :=
-        BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj i)
+      let _ : IsAffine ((Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (D₀.obj i)) :=
+        Stacks.AlgebraicGeometry.BigAffineFppf.isAffine_toScheme_obj B S hS (D.obj i)
       exact AlgebraicGeometry.isAffine_of_isAffineHom
-        (f := (BigFppfOver.toScheme B S hS).map (hf.rep.snd (gi i)))⟩
+        (f := (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (hf.rep.snd (gi i)))⟩
   have ht_fst (i j : I) (g : i ⟶ j) :
       F.map (t i j g) ≫ hf.rep.fst (gi j) = hf.rep.fst (gi i) := by
     simp [t]
   have ht_snd (i j : I) (g : i ⟶ j) :
       t i j g ≫ hf.rep.snd (gi j) = hf.rep.snd (gi i) ≫ D₀.map g := by
     simp [t]
-  let E : I ⥤ BigAffineFppf B S hS := {
+  let E : I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS := {
     obj := Eobj
     map := fun {i j} g => InducedCategory.homMk (t i j g)
     map_id := by
@@ -188,8 +188,8 @@ theorem exists_affine_pullback_presentation
     pt := Y
     ι := { app i := gi i, naturality := fun i j g => hgi i j g } }
   have eY : colimit.cocone
-      (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) ≅ cY :=
+      (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+        Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) ≅ cY :=
     Cocone.ext hY.symm (by intro i; rfl)
   have hpapp (i : I) : (K ⋙ F).map (p.app i) = F.map (hf.rep.snd (gi i)) := rfl
   have hcomm : α ≫ cY.ι = cX.ι ≫ (Functor.const I).map f := by
@@ -212,9 +212,9 @@ theorem exists_affine_pullback_presentation
   have hpb (i : I) : IsPullback (cX.ι.app i) (α.app i) f (cY.ι.app i) := by
     simpa [cX, cY, α, p, E, Eobj, F, K, D₀, G] using hf.rep.isPullback (gi i)
   have hU0 : IsUniversalColimit (colimit.cocone
-      (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) :=
-    sheaf_filteredColimit_isUniversalColimit (C := C) (J := J) (F := G)
+      (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+        Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS))) :=
+    Stacks.CategoryTheory.Limits.sheaf_filteredColimit_isUniversalColimit (C := C) (J := J) (F := G)
   have hUY : IsUniversalColimit cY := hU0.of_iso eY
   have hcX : IsColimit cX :=
     (hUY (F' := E ⋙ K ⋙ F) (c' := cX) (α := α) (f := f) hcomm hα hpb).some
@@ -230,49 +230,49 @@ theorem exists_affine_pullback_presentation
 /-- If the stages of a diagram `E` of affine schemes over `S` are cartesian over the stages of a
 diagram `D` along a morphism `f` of fppf sheaves, and the transition morphisms of `D` are
 thickenings, then so are the transition morphisms of `E`. -/
-theorem isThickening_of_cartesian_presentation
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isThickening_of_cartesian_presentation
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} (f : X ⟶ Y)
     {I : Type (u + 1)} [Preorder I]
-    (D E : I ⥤ BigAffineFppf B S hS) (p : E ⟶ D)
+    (D E : I ⥤ Stacks.AlgebraicGeometry.BigAffineFppf B S hS) (p : E ⟶ D)
     (hY : Y ≅ colimit
-      (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+        Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)))
     (hX : X ≅ colimit
-      (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))
+      (E ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+        Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)))
     (hcart : ∀ i : I,
       IsPullback
         ((colimit.ι
-          (E ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hX.inv)
-        ((BigAffineFppf.inclusion B S hS ⋙
-          Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map (p.app i))
+          (E ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+            Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) i) ≫ hX.inv)
+        ((Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+          Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)).map (p.app i))
         f
         ((colimit.ι
-          (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)) i) ≫ hY.inv))
+          (D ⋙ Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS ⋙
+            Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS)) i) ≫ hY.inv))
     (hD : ∀ ⦃i j : I⦄ (g : i ⟶ j),
-      Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map g))) :
+      Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (D.map g))) :
     ∀ ⦃i j : I⦄ (g : i ⟶ j),
-      Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (E.map g)) := by
+      Stacks.Thickenings.IsThickening ((Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (E.map g)) := by
   classical
-  let J := BigFppfOver.topology B S hS
-  let K := BigAffineFppf.inclusion B S hS
-  let F := Sheaf.sheafifiedYoneda J
+  let J := Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS
+  let K := Stacks.AlgebraicGeometry.BigAffineFppf.inclusion B S hS
+  let F := Stacks.CategoryTheory.Sheaf.sheafifiedYoneda J
   let L := K ⋙ F
   let FE := E ⋙ K ⋙ F
   let FD := D ⋙ K ⋙ F
-  let T := BigAffineFppf.toScheme B S hS
-  let _ : J.Subcanonical := bigFppfOver_subcanonical B S hS
-  let _ : F.Full := (Sheaf.fullyFaithfulSheafifiedYoneda J).full
-  let _ : F.Faithful := (Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
+  let T := Stacks.AlgebraicGeometry.BigAffineFppf.toScheme B S hS
+  let _ : J.Subcanonical := Stacks.AlgebraicGeometry.bigFppfOver_subcanonical B S hS
+  let _ : F.Full := (Stacks.CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).full
+  let _ : F.Faithful := (Stacks.CategoryTheory.Sheaf.fullyFaithfulSheafifiedYoneda J).faithful
   let uE (i : I) : F.obj (K.obj (E.obj i)) ⟶ X := colimit.ι FE i ≫ hX.inv
   let uD (i : I) : F.obj (K.obj (D.obj i)) ⟶ Y := colimit.ι FD i ≫ hY.inv
   have huE {i j : I} (g : i ⟶ j) : FE.map g ≫ uE j = uE i :=
-    map_comp_colimit_ι_comp_inv FE hX g
+    Stacks.AlgebraicGeometry.FormalSpace.map_comp_colimit_ι_comp_inv FE hX g
   have huD {i j : I} (g : i ⟶ j) : FD.map g ≫ uD j = uD i :=
-    map_comp_colimit_ι_comp_inv FD hY g
+    Stacks.AlgebraicGeometry.FormalSpace.map_comp_colimit_ι_comp_inv FD hY g
   intro i j g
   have houter : IsPullback (FE.map g ≫ uE j) (L.map (p.app i)) f (FD.map g ≫ uD j) := by
     rw [huE g, huD g]
@@ -292,21 +292,21 @@ theorem isThickening_of_cartesian_presentation
 /-- The source of a representable affine morphism of fppf sheaves whose target is countably
 indexed is itself countably indexed. -/
 @[stacks 0AKP "countably_indexed_source"]
-theorem isCountablyIndexed_of_relative_isAffineHom
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
+theorem _root_.Stacks.AlgebraicGeometry.FormalSpace.isCountablyIndexed_of_relative_isAffineHom
+    (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    {X Y : Stacks.AlgebraicGeometry.FormalSpace.FppfSheaf B S hS} (f : X ⟶ Y)
     (hf : (MorphismProperty.relative
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      (Stacks.CategoryTheory.Sheaf.sheafifiedYoneda (Stacks.AlgebraicGeometry.BigFppfOver.topology B S hS))
       (MorphismProperty.inverseImage
         (@IsAffineHom.{u} : MorphismProperty Scheme.{u})
-        (BigFppfOver.toScheme B S hS))) f)
-    (hY : IsCountablyIndexed B S hS Y) :
-    IsCountablyIndexed B S hS X := by
+        (Stacks.AlgebraicGeometry.BigFppfOver.toScheme B S hS))) f)
+    (hY : Stacks.AlgebraicGeometry.FormalSpace.IsCountablyIndexed B S hS Y) :
+    Stacks.AlgebraicGeometry.FormalSpace.IsCountablyIndexed B S hS X := by
   obtain ⟨I, pre, hI, hd, hc, D, hD, ⟨hYiso⟩⟩ :=
-    (isCountablyIndexed_iff_exists_countable_presentation B S hS Y).1 hY
-  obtain ⟨E, p, hXiso, hcart⟩ := exists_affine_pullback_presentation B S hS f hf D hYiso
-  exact (isCountablyIndexed_iff_exists_countable_presentation B S hS X).2
-    ⟨I, pre, hI, hd, hc, E, isThickening_of_cartesian_presentation
+    (Stacks.AlgebraicGeometry.FormalSpace.isCountablyIndexed_iff_exists_countable_presentation B S hS Y).1 hY
+  obtain ⟨E, p, hXiso, hcart⟩ := Stacks.AlgebraicGeometry.FormalSpace.exists_affine_pullback_presentation B S hS f hf D hYiso
+  exact (Stacks.AlgebraicGeometry.FormalSpace.isCountablyIndexed_iff_exists_countable_presentation B S hS X).2
+    ⟨I, pre, hI, hd, hc, E, Stacks.AlgebraicGeometry.FormalSpace.isThickening_of_cartesian_presentation
       B S hS f D E p hYiso hXiso hcart hD, ⟨hXiso⟩⟩
 
 end AlgebraicGeometry.FormalSpace

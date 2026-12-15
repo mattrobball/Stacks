@@ -37,28 +37,31 @@ faithful, postcomposition with it is fully faithful too, and the isomorphism of 
 the preimage of that one.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace CategoryTheory.GrothendieckTopology.Point
+open scoped _root_.CategoryTheory _root_.CategoryTheory.GrothendieckTopology _root_.CategoryTheory.GrothendieckTopology.Point
 
-open Limits
+open _root_.CategoryTheory.Limits
 
 universe w v
 
 variable {C D : Type*} [Category* C] [Category* D]
-  {J : GrothendieckTopology C} {K : GrothendieckTopology D}
+  {J : CategoryTheory.GrothendieckTopology C} {K : CategoryTheory.GrothendieckTopology D}
 
 /-- Restriction of sheaves along a continuous functor `F : (C, J) ⥤ (D, K)` carries the
 skyscraper sheaf functor of a point `q` of `(D, K)` to the skyscraper sheaf functor of a point
 `p` of `(C, J)`, given an isomorphism `F ⋙ q.fiber ≅ p.fiber` of fibre functors. -/
-def skyscraperSheafFunctorCompSheafPushforwardContinuousIso (p : Point.{w} J) (q : Point.{w} K)
+def skyscraperSheafFunctorCompSheafPushforwardContinuousIso (p : CategoryTheory.GrothendieckTopology.Point.{w} J) (q : CategoryTheory.GrothendieckTopology.Point.{w} K)
     (F : C ⥤ D) [F.IsContinuous J K] (e : F ⋙ q.fiber ≅ p.fiber)
-    (A : Type*) [Category.{v} A] [HasProducts.{w} A] :
+    (A : Type*) [CategoryTheory.Category.{v} A] [HasProducts.{w} A] :
     q.skyscraperSheafFunctor (A := A) ⋙ F.sheafPushforwardContinuous A J K ≅
       p.skyscraperSheafFunctor :=
-  ((fullyFaithfulSheafToPresheaf J A).whiskeringRight A).preimageIso
-    ((flipFunctor _ _ A).mapIso (Functor.isoWhiskerRight (NatIso.op e.symm) piConst.flip))
+  ((CategoryTheory.fullyFaithfulSheafToPresheaf J A).whiskeringRight A).preimageIso
+    ((CategoryTheory.flipFunctor _ _ A).mapIso (CategoryTheory.Functor.isoWhiskerRight (CategoryTheory.NatIso.op e.symm) piConst.flip))
 
 end CategoryTheory.GrothendieckTopology.Point
 
 end
+end Stacks

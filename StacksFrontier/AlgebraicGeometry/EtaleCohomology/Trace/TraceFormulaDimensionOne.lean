@@ -152,7 +152,7 @@ from those inputs.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open CategoryTheory.FilteredDerived
+open _root_.Stacks.CategoryTheory.FilteredDerived
 open AlgebraicGeometry AlgebraicGeometry.Scheme
 
 universe u r t
@@ -325,7 +325,7 @@ public theorem compactSupportLefschetzNumber_eq_localLefschetzNumber
     (_hcoprime : Nat.Coprime (Nat.card Λ) (Fintype.card k))
     (K : CochainComplex.Plus (EtaleModules.{u, r} Λ Y.left))
     [Fintype (rationalPoints Y.hom)]
-    (j : CompactificationOf
+    (j : AlgebraicGeometry.CompactificationOf
       (Over.mk (pullback.snd Y.hom (Stacks.Frobenius.specAlgebraMap k kbar))))
     (E : CompactificationEndomorphism j
       (Stacks.Frobenius.geometricFrobeniusBaseChange Y kbar p q hcard))

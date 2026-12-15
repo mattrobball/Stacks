@@ -67,26 +67,28 @@ the descent statements genuinely need it, here to keep the limit of the affine c
 * [Stacks Project, Tag 084Y](https://stacks.math.columbia.edu/tag/084Y)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] MorphismProperty.IsStableUnderBaseChange.respectsIso
   MorphismProperty.relative_isStableUnderBaseChange
 
 private local instance schemeCutoffIsClosedUnderIsomorphisms (B : BigFppfSite.{u}) :
-    ObjectProperty.IsClosedUnderIsomorphisms (fun X : Scheme.{u} => X.size < B.cutoff) where
+    ObjectProperty.IsClosedUnderIsomorphisms (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) where
   of_iso {X Y} e h := by
-    change X.size < B.cutoff at h
+    change (AlgebraicGeometry.Scheme.size X) < B.cutoff at h
     rwa [← Scheme.size_congr e]
 
 private local instance schemeCutoffIsClosedUnderPullbacks (B : BigFppfSite.{u}) :
     ObjectProperty.IsClosedUnderLimitsOfShape
-      (fun X : Scheme.{u} => X.size < B.cutoff) WalkingCospan :=
+      (fun X : AlgebraicGeometry.Scheme.{u} => (AlgebraicGeometry.Scheme.size X) < B.cutoff) WalkingCospan :=
   .mk' (by
     rintro _ ⟨F, hF⟩
     rw [Scheme.size_congr (HasLimit.isoOfNatIso (diagramIsoCospan F))]
@@ -106,7 +108,7 @@ This is the shape of every morphism produced by Stacks 084W: `mapAt` and `mapLim
 construction for the transition morphism and for the projection from the limit. -/
 private noncomputable def descentBaseChange
     {B₀ Bs X Y : A} (g : Bs ⟶ B₀) {sx : X ⟶ B₀} {sy : Y ⟶ B₀} (m : X ⟶ Y)
-    (hm : m ≫ sy = sx) : pullback g sx ⟶ pullback g sy :=
+    (hm : m ≫ sy = sx) : Limits.pullback g sx ⟶ Limits.pullback g sy :=
   pullback.lift (pullback.fst g sx) (pullback.snd g sx ≫ m)
     (by rw [Category.assoc, hm, pullback.condition])
 
@@ -159,46 +161,46 @@ affine schemes, finiteness of the base change of `source ⟶ target` to the limi
 system descends to a stage. -/
 private theorem exists_finite_pullback
     {J : Type u} [Category.{u} J] [IsCofiltered J] [EssentiallySmall.{u} J]
-    (diagram : J ⥤ Scheme.{u}) (cone : Cone diagram) (hc : IsLimit cone)
-    [∀ {first second : J} (arrow : first ⟶ second), IsAffineHom (diagram.map arrow)]
-    [∀ stage, IsAffine (diagram.obj stage)]
-    (initial : J) {source target : Scheme.{u}} [IsAffine source] [IsAffine target]
-    (morphism : source ⟶ target) [LocallyOfFiniteType morphism]
+    (diagram : J ⥤ AlgebraicGeometry.Scheme.{u}) (cone : Cone diagram) (hc : IsLimit cone)
+    [∀ {first second : J} (arrow : first ⟶ second), AlgebraicGeometry.IsAffineHom (diagram.map arrow)]
+    [∀ stage, AlgebraicGeometry.IsAffine (diagram.obj stage)]
+    (initial : J) {source target : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine source] [AlgebraicGeometry.IsAffine target]
+    (morphism : source ⟶ target) [AlgebraicGeometry.LocallyOfFiniteType morphism]
     (structureMap : diagram ⟶ (Functor.const J).obj target)
     (limitMap : cone.pt ⟶ target)
     (hlimit : ∀ stage, cone.π.app stage ≫ structureMap.app stage = limitMap)
-    (hfinite : IsFinite (pullback.snd morphism limitMap)) :
-    ∃ stage, IsFinite (pullback.snd morphism (structureMap.app stage)) := by
+    (hfinite : AlgebraicGeometry.IsFinite (pullback.snd morphism limitMap)) :
+    ∃ stage, AlgebraicGeometry.IsFinite (pullback.snd morphism (structureMap.app stage)) := by
   let original : Over.mk morphism ⟶ Over.mk (𝟙 target) := Over.homMk morphism (by simp)
   let firstMap := structureMap.app initial
   let model := (Over.pullback firstMap).map original
-  let : MorphismProperty.IsStableUnderBaseChangeAlong (@IsAffineHom) firstMap :=
+  let : MorphismProperty.IsStableUnderBaseChangeAlong (@AlgebraicGeometry.IsAffineHom) firstMap :=
     ⟨fun sq hf => MorphismProperty.IsStableUnderBaseChange.of_isPullback sq hf⟩
-  let : MorphismProperty.RespectsIso (@IsFinite : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have : IsAffine (diagram.obj initial) := inferInstance
-  have : IsAffineHom morphism := isAffineHom_of_isAffine _
-  have : IsAffineHom (pullback.snd morphism firstMap) :=
-    MorphismProperty.pullback_snd (P := @IsAffineHom) morphism firstMap ‹IsAffineHom morphism›
-  have : LocallyOfFiniteType model.left :=
-    MorphismProperty.overPullbackMap (P := @LocallyOfFiniteType) firstMap original
-      (show LocallyOfFiniteType original.left from ‹LocallyOfFiniteType morphism›)
-  have : IsAffine ((Over.pullback firstMap).obj (Over.mk morphism)).left :=
-    isAffine_of_isAffineHom (pullback.snd morphism firstMap)
-  have : IsAffine ((Over.pullback firstMap).obj (Over.mk (𝟙 target))).left :=
-    isAffine_of_isAffineHom (pullback.snd (𝟙 target) firstMap)
-  have : IsFinite ((Over.pullback (cone.π.app initial)).map model).left := by
-    apply (overPullback_comp_iff (@IsFinite) firstMap (cone.π.app initial) original).mp
-    apply (overPullback_toId_iff (@IsFinite) morphism _).mpr
-    change IsFinite (pullback.snd morphism (cone.π.app initial ≫ structureMap.app initial))
+  have : AlgebraicGeometry.IsAffine (diagram.obj initial) := inferInstance
+  have : AlgebraicGeometry.IsAffineHom morphism := AlgebraicGeometry.isAffineHom_of_isAffine _
+  have : AlgebraicGeometry.IsAffineHom (pullback.snd morphism firstMap) :=
+    MorphismProperty.pullback_snd (P := @AlgebraicGeometry.IsAffineHom) morphism firstMap ‹AlgebraicGeometry.IsAffineHom morphism›
+  have : AlgebraicGeometry.LocallyOfFiniteType model.left :=
+    MorphismProperty.overPullbackMap (P := @AlgebraicGeometry.LocallyOfFiniteType) firstMap original
+      (show AlgebraicGeometry.LocallyOfFiniteType original.left from ‹AlgebraicGeometry.LocallyOfFiniteType morphism›)
+  have : AlgebraicGeometry.IsAffine ((Over.pullback firstMap).obj (Over.mk morphism)).left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd morphism firstMap)
+  have : AlgebraicGeometry.IsAffine ((Over.pullback firstMap).obj (Over.mk (𝟙 target))).left :=
+    AlgebraicGeometry.isAffine_of_isAffineHom (pullback.snd (𝟙 target) firstMap)
+  have : AlgebraicGeometry.IsFinite ((Over.pullback (cone.π.app initial)).map model).left := by
+    apply (overPullback_comp_iff (@AlgebraicGeometry.IsFinite) firstMap (cone.π.app initial) original).mp
+    apply (overPullback_toId_iff (@AlgebraicGeometry.IsFinite) morphism _).mpr
+    change AlgebraicGeometry.IsFinite (pullback.snd morphism (cone.π.app initial ≫ structureMap.app initial))
     rwa [hlimit]
   obtain ⟨stage, arrow, hstage⟩ :=
     exists_isFinite_baseChange_of_isLimit diagram cone hc initial _ _ model
   refine ⟨stage, ?_⟩
   have hnat : diagram.map arrow ≫ firstMap = structureMap.app stage :=
     (structureMap.naturality arrow).trans (Category.comp_id _)
-  exact hnat ▸ (overPullback_toId_iff (@IsFinite) morphism _).mp
-    ((overPullback_comp_iff (@IsFinite) firstMap (diagram.map arrow) original).mpr hstage)
+  exact hnat ▸ (overPullback_toId_iff (@AlgebraicGeometry.IsFinite) morphism _).mp
+    ((overPullback_comp_iff (@AlgebraicGeometry.IsFinite) firstMap (diagram.map arrow) original).mpr hstage)
 
 /-- The comma category over an object of a category with few objects and thin hom-sets is
 itself small. -/
@@ -239,20 +241,20 @@ private theorem mk_over_lt_cof
 private theorem size_limit_le_of_affine
     {μ : Cardinal.{u}} (hμ : ℵ₀ ≤ μ)
     {K : Type u} [Category.{u} K] [IsCofiltered K]
-    (E : K ⥤ Scheme.{u}) [HasLimit E]
-    (hAffine : ∀ j, IsAffine (E.obj j))
-    (hSize : ∀ j, (E.obj j).size ≤ μ)
+    (E : K ⥤ AlgebraicGeometry.Scheme.{u}) [HasLimit E]
+    (hAffine : ∀ j, AlgebraicGeometry.IsAffine (E.obj j))
+    (hSize : ∀ j, (AlgebraicGeometry.Scheme.size (E.obj j)) ≤ μ)
     (hIndex : Cardinal.mk K ≤ μ) :
-    (limit E).size ≤ μ := by
+    (AlgebraicGeometry.Scheme.size (limit E)) ≤ μ := by
   classical
-  let (j : K) : IsAffine (E.obj j) := hAffine j
-  have : IsAffine (limit E) := Scheme.isAffine_of_isLimit _ (limit.isLimit E)
-  let R : Kᵒᵖ ⥤ CommRingCat.{u} := E.op ⋙ Scheme.Γ
-  let (j : Kᵒᵖ) : IsAffine ((E.op).obj j).unop := hAffine j.unop
-  let : PreservesColimit E.op Scheme.Γ := preservesColimit_Γ E.op
-  have hR : IsColimit (Scheme.Γ.mapCocone (limit.cone E).op) :=
-    isColimitOfPreserves Scheme.Γ (limit.isLimit E).op
-  let eR : Scheme.Γ.obj (op (limit E)) ≅ colimit R :=
+  let (j : K) : AlgebraicGeometry.IsAffine (E.obj j) := hAffine j
+  have : AlgebraicGeometry.IsAffine (limit E) := AlgebraicGeometry.Scheme.isAffine_of_isLimit _ (limit.isLimit E)
+  let R : Kᵒᵖ ⥤ CommRingCat.{u} := E.op ⋙ AlgebraicGeometry.Scheme.Γ
+  let (j : Kᵒᵖ) : AlgebraicGeometry.IsAffine ((E.op).obj j).unop := hAffine j.unop
+  let : PreservesColimit E.op AlgebraicGeometry.Scheme.Γ := AlgebraicGeometry.preservesColimit_Γ E.op
+  have hR : IsColimit (AlgebraicGeometry.Scheme.Γ.mapCocone (limit.cone E).op) :=
+    isColimitOfPreserves AlgebraicGeometry.Scheme.Γ (limit.isLimit E).op
+  let eR : AlgebraicGeometry.Scheme.Γ.obj (op (limit E)) ≅ colimit R :=
     hR.coconePointUniqueUpToIso (colimit.isColimit R)
   have hRsize : Cardinal.mk (↑(colimit R)) ≤ μ := by
     let G : Kᵒᵖ ⥤ Type u := R ⋙ forget CommRingCat
@@ -275,14 +277,14 @@ private theorem size_limit_le_of_affine
         apply Cardinal.mul_le_of_le hμ hKmu
         calc
           (⨆ j : Kᵒᵖ, Cardinal.mk (G.obj j)) ≤
-              ⨆ j : Kᵒᵖ, (E.obj j.unop).size := by
+              ⨆ j : Kᵒᵖ, (AlgebraicGeometry.Scheme.size (E.obj j.unop)) := by
             have hLift := Cardinal.lift_iSup_le_lift_iSup'
               (f := fun j : Kᵒᵖ => Cardinal.mk (G.obj j))
-              (f' := fun j : Kᵒᵖ => (E.obj j.unop).size)
+              (f' := fun j : Kᵒᵖ => (AlgebraicGeometry.Scheme.size (E.obj j.unop)))
               Cardinal.bddAbove_of_small Cardinal.bddAbove_of_small
               (fun j => j) (fun j => by
                 rw [Cardinal.lift_id, Cardinal.lift_id]
-                change Cardinal.mk (Scheme.Γ.obj (op (E.obj j.unop))) ≤ _
+                change Cardinal.mk (AlgebraicGeometry.Scheme.Γ.obj (op (E.obj j.unop))) ≤ _
                 rw [Scheme.size_of_isAffine (E.obj j.unop)]
                 exact le_max_right _ _)
             simpa only [Cardinal.lift_id] using hLift
@@ -293,13 +295,13 @@ private theorem size_limit_le_of_affine
 private theorem size_limit_lt_of_affine
     (B : BigFppfSite.{u})
     {J : Type u} [Category.{u} J] [IsCofiltered J]
-    (diagram : J ⥤ Scheme.{u}) [HasLimit diagram]
-    (hAffine : ∀ stage, IsAffine (diagram.obj stage))
-    (hSize : ∀ stage, (diagram.obj stage).size < B.cutoff)
-    (hIndex : Cardinal.mk J < B.cutoff.ord.cof) : (limit diagram).size < B.cutoff := by
-  have hSup : (⨆ stage, (diagram.obj stage).size) < B.cutoff :=
+    (diagram : J ⥤ AlgebraicGeometry.Scheme.{u}) [HasLimit diagram]
+    (hAffine : ∀ stage, AlgebraicGeometry.IsAffine (diagram.obj stage))
+    (hSize : ∀ stage, (AlgebraicGeometry.Scheme.size (diagram.obj stage)) < B.cutoff)
+    (hIndex : Cardinal.mk J < B.cutoff.ord.cof) : (AlgebraicGeometry.Scheme.size (limit diagram)) < B.cutoff := by
+  have hSup : (⨆ stage, (AlgebraicGeometry.Scheme.size (diagram.obj stage))) < B.cutoff :=
     Cardinal.iSup_lt_of_lt_cof_ord hIndex hSize
-  let bound := max ℵ₀ (max (Cardinal.mk J) (⨆ stage, (diagram.obj stage).size))
+  let bound := max ℵ₀ (max (Cardinal.mk J) (⨆ stage, (AlgebraicGeometry.Scheme.size (diagram.obj stage))))
   have hbound : bound < B.cutoff :=
     max_lt B.aleph0_lt_cutoff (max_lt (hIndex.trans_le (Ordinal.cof_ord_le _)) hSup)
   exact (size_limit_le_of_affine (le_max_left _ _) diagram hAffine
@@ -308,7 +310,7 @@ private theorem size_limit_lt_of_affine
     ((le_max_left _ _).trans (le_max_right _ _))).trans_lt hbound
 
 private theorem finite_of_square
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (morphism : X ⟶ Y)
     (hX : IsAlgebraicSpace B S hS X)
@@ -318,25 +320,25 @@ private theorem finite_of_square
     (represented : source ⟶ target) (sourceMap : yoneda.obj source ⟶ X)
     (targetMap : yoneda.obj target ⟶ Y)
     (hsquare : IsPullback sourceMap (yoneda.map represented) morphism targetMap) :
-    IsFinite ((BigFppfOver.toScheme B S hS).map represented) :=
+    AlgebraicGeometry.IsFinite ((BigFppfOver.toScheme B S hS).map represented) :=
   ((Space.isFinite_iff_representable B S hS morphism hX hY).mp hf).2.property
     targetMap sourceMap represented hsquare
 
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_descendingFiniteMorphism {B : BigFppfSite.{u}}
-    {S : Scheme.{u}} {hS : B.Contains S} :
+    {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
 private instance (priority := high) hasPullback_presheaf_descendingFiniteMorphism
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
 section ChartSquares
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Bs B₀ X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {U V W : BigFppfOver B S hS}
 
 /-- A chart `U ⟶ Y` of the target, read in the base `B₀` through `sy`, is computed by the chart
@@ -354,7 +356,7 @@ of the chart `U ⟶ Y` gives a morphism `W ⟶ Bs ×_{B₀} Y`. -/
 private noncomputable def chartTarget (g : Bs ⟶ B₀) (sy : Y ⟶ B₀)
     (chart : yoneda.obj U ⟶ Y) (pW : yoneda.obj W ⟶ Bs) (qW : W ⟶ U)
     (hsq : IsPullback pW (yoneda.map qW) g (chart ≫ sy)) :
-    yoneda.obj W ⟶ pullback g sy :=
+    yoneda.obj W ⟶ Limits.pullback g sy :=
   pullback.lift pW (yoneda.map qW ≫ chart) (by rw [hsq.w, Category.assoc])
 
 @[simp]
@@ -389,7 +391,7 @@ private noncomputable def chartSource (g : Bs ⟶ B₀) {sx : X ⟶ B₀} {sy : 
     (hrep : IsPullback sourceChart (yoneda.map represented) m chart)
     (pW : yoneda.obj W ⟶ Bs) (qW : W ⟶ U)
     (hsq : IsPullback pW (yoneda.map qW) g (chart ≫ sy)) :
-    yoneda.obj (pullback represented qW) ⟶ pullback g sx :=
+    yoneda.obj (Limits.pullback represented qW) ⟶ Limits.pullback g sx :=
   pullback.lift (yoneda.map (pullback.snd represented qW) ≫ pW)
     (yoneda.map (pullback.fst represented qW) ≫ sourceChart)
     (calc (yoneda.map (pullback.snd represented qW) ≫ pW) ≫ g
@@ -471,8 +473,8 @@ end ChartSquares
 
 section
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}}
-  {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
+  {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 private theorem exists_isFinite_of_isAffineHom_map₀
@@ -487,15 +489,15 @@ private theorem exists_isFinite_of_isAffineHom_map₀
   let T := BigFppfOver.toScheme B S hS
   let : PreservesLimitsOfShape WalkingCospan T := by
     apply comp_preservesLimitsOfShape
-  let : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
+  let : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  let : (MorphismProperty.inverseImage (@Etale.{u}) T).RespectsIso :=
+  let : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   let : MorphismProperty.RespectsIso
-      (@_root_.AlgebraicGeometry.IsFinite : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   let : MorphismProperty.IsStableUnderBaseChange (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsFinite : MorphismProperty Scheme.{u}) T) :=
+      (@_root_.AlgebraicGeometry.IsFinite : MorphismProperty AlgebraicGeometry.Scheme.{u}) T) :=
     BigFppfOver.isStableUnderBaseChange_inverseImage B S hS _
   obtain ⟨U, chart, hU, hsurj, hetale⟩ :=
     (Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover
@@ -503,23 +505,23 @@ private theorem exists_isFinite_of_isAffineHom_map₀
   let Uaff : BigAffineFppf B S hS := ⟨U, hU⟩
   obtain ⟨Vaff, sourceChart, represented, hrepresented⟩ := hAffine Uaff chart
   let V := (BigAffineFppf.inclusion B S hS).obj Vaff
-  have hV : IsAffine (T.obj V) := Vaff.property
-  have hchartEtale : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf chart := by
-    have hid : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf
+  have hV : AlgebraicGeometry.IsAffine (T.obj V) := Vaff.property
+  have hchartEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf chart := by
+    have hid : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf
         (𝟙 (yoneda.obj U)) := by
       apply MorphismProperty.relative.of_exists
       intro test arrow
       refine ⟨test, arrow, 𝟙 _, IsPullback.of_id_snd, ?_⟩
-      change Etale (T.map (𝟙 test))
+      change AlgebraicGeometry.Etale (T.map (𝟙 test))
       rw [T.map_id]
       infer_instance
     simpa only [Category.id_comp] using hetale U (𝟙 _) hid
-  have hsourceEtale : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf sourceChart :=
+  have hsourceEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf sourceChart :=
     MorphismProperty.of_isPullback hrepresented.flip hchartEtale
-  have hrepresentedType : LocallyOfFiniteType (T.map represented) :=
+  have hrepresentedType : AlgebraicGeometry.LocallyOfFiniteType (T.map represented) :=
     hlft V U sourceChart chart represented hsourceEtale hchartEtale hrepresented.w.symm
   let K := Over (op D.initial)
-  let : IsConnected K := IsCofiltered.isConnected K
+  let : CategoryTheory.IsConnected K := IsCofiltered.isConnected K
   let baseChart := chart ≫ D.targetToBase
   let G : K ⥤ Over (yoneda.obj U) := Over.post D.base ⋙ Over.pullback baseChart
   let F := G ⋙ Over.forget (yoneda.obj U)
@@ -553,10 +555,10 @@ private theorem exists_isFinite_of_isAffineHom_map₀
   have hiso (stage : K) : (iso stage).hom ≫ (G.obj stage).hom = yoneda.map (q stage) :=
     (hsquare stage).isoPullback_hom_snd
   let E := A ⋙ T
-  have hW (stage : K) : IsAffine (E.obj stage) := (affine stage).property
-  let (stage : K) : IsAffine (E.obj stage) := hW stage
-  have {first second : K} (arrow : first ⟶ second) : IsAffineHom (E.map arrow) :=
-    isAffineHom_of_isAffine _
+  have hW (stage : K) : AlgebraicGeometry.IsAffine (E.obj stage) := (affine stage).property
+  let (stage : K) : AlgebraicGeometry.IsAffine (E.obj stage) := hW stage
+  have {first second : K} (arrow : first ⟶ second) : AlgebraicGeometry.IsAffineHom (E.map arrow) :=
+    AlgebraicGeometry.isAffineHom_of_isAffine _
   let : HasLimit E := Scheme.hasLimit_of_isAffine E
   have hIndex : Cardinal.mk K < B.cutoff.ord.cof := mk_over_lt_cof (op D.initial)
     B.cutoff B.aleph0_lt_cutoff_cof
@@ -567,7 +569,7 @@ private theorem exists_isFinite_of_isAffineHom_map₀
       (fun _ _ _ => Subsingleton.elim _ _)).trans_lt
         (by simpa only [Cardinal.mk_punit] using
           Cardinal.one_lt_aleph0.trans B.aleph0_lt_cutoff_cof))
-  have hLimitSize : (limit E).size < B.cutoff := size_limit_lt_of_affine B E hW
+  have hLimitSize : (AlgebraicGeometry.Scheme.size (limit E)) < B.cutoff := size_limit_lt_of_affine B E hW
     (fun stage => (W stage).left.property) hIndex
   let underlying := A ⋙ Over.forget (B.obj hS)
   let limitObject : B.Schemes := ⟨limit E, hLimitSize⟩
@@ -631,16 +633,16 @@ private theorem exists_isFinite_of_isAffineHom_map₀
     isPullback_chartFinite (limit.π D.base (op D.initial)) D.map₀_over chart sourceChart
       represented hrepresented pLimit qLimit hLimitSquare
   have hcmp {Z : BigFppfOver B S hS} (r : Z ⟶ U) :
-      IsFinite (T.map (pullback.snd represented r)) ↔
-        IsFinite (pullback.snd (T.map represented) (T.map r)) := by
+      AlgebraicGeometry.IsFinite (T.map (pullback.snd represented r)) ↔
+        AlgebraicGeometry.IsFinite (pullback.snd (T.map represented) (T.map r)) := by
     let comparison := ((IsPullback.of_hasPullback represented r).map T).isoPullback
     rw [← IsPullback.isoPullback_hom_snd ((IsPullback.of_hasPullback represented r).map T)]
     exact MorphismProperty.cancel_left_of_respectsIso
       (@_root_.AlgebraicGeometry.IsFinite) comparison.hom _
-  have hfiniteLimit : IsFinite (T.map (pullback.snd represented qLimit)) :=
+  have hfiniteLimit : AlgebraicGeometry.IsFinite (T.map (pullback.snd represented qLimit)) :=
     finite_of_square D.mapLimit D.sourceLimit_isAlgebraicSpace
       D.targetLimit_isAlgebraicSpace hf _ _ _ hFiniteSquare
-  have hfiniteScheme : IsFinite (pullback.snd (T.map represented) (T.map qLimit)) :=
+  have hfiniteScheme : AlgebraicGeometry.IsFinite (pullback.snd (T.map represented) (T.map qLimit)) :=
     (hcmp qLimit).mp hfiniteLimit
   let structureMap : E ⟶ (Functor.const K).obj (T.obj U) := {
     app := fun stage => T.map (q stage)
@@ -662,11 +664,11 @@ private theorem exists_isFinite_of_isAffineHom_map₀
     change T.map (siteCone.π.app stage) ≫ T.map (q stage) = T.map qLimit
     refine (T.map_comp (siteCone.π.app stage) (q stage)).symm.trans (congrArg T.map ?_)
     exact yoneda.map_injective ((hcone stage).symm.trans hqLimit)
-  have : IsAffine (T.obj U) := hU
-  have : IsAffine (T.obj V) := hV
-  have : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Uaff)) := hU
-  have : IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Vaff)) := hV
-  have : LocallyOfFiniteType (T.map represented) := hrepresentedType
+  have : AlgebraicGeometry.IsAffine (T.obj U) := hU
+  have : AlgebraicGeometry.IsAffine (T.obj V) := hV
+  have : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Uaff)) := hU
+  have : AlgebraicGeometry.IsAffine (T.obj ((BigAffineFppf.inclusion B S hS).obj Vaff)) := hV
+  have : AlgebraicGeometry.LocallyOfFiniteType (T.map represented) := hrepresentedType
   obtain ⟨stage, hfiniteStage⟩ := exists_finite_pullback E (T.mapCone siteCone) hScheme
     initial (T.map represented) structureMap (T.map qLimit) hlimit hfiniteScheme
   let stageIndex := stage.left.unop
@@ -715,9 +717,9 @@ private theorem exists_isFinite_of_isAffineHom_map₀
       ((MorphismProperty.inverseImage
         (@_root_.AlgebraicGeometry.IsFinite.{u}) T).presheaf) comparison.hom _).mp hcomp
     exact ⟨hrel.rep, hrel⟩
-  have hStageSurj : (MorphismProperty.inverseImage (@Surjective.{u}) T).presheaf
+  have hStageSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u}) T).presheaf
       targetStageChart := MorphismProperty.of_isPullback hTargetStage hsurj
-  have hStageEtale : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf
+  have hStageEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) T).presheaf
       targetStageChart := MorphismProperty.of_isPullback hTargetStage hchartEtale
   exact ⟨stageIndex, hstage,
     (Space.isFinite_iff_etaleLocal B S hS (D.mapAt stageIndex hstage)
@@ -729,8 +731,8 @@ end
 
 namespace Space
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}}
-  {hS : B.Contains S} {hZ : B.Contains (⊤_ Scheme.{u})}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}}
+  {hS : B.Contains S} {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})}
   {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- **The affine case of Stacks 084Z.** In the situation of Stacks 084W, if the base change
@@ -755,3 +757,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

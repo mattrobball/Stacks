@@ -17,6 +17,7 @@ factors through one of the stages of the diagram.
   module into a filtered colimit of modules factors through a stage.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe w uJ vJ u
@@ -24,6 +25,7 @@ universe w uJ vJ u
 open CategoryTheory CategoryTheory.Limits
 
 namespace Module
+open scoped _root_.Module
 
 variable {R : Type u} [Ring R] {J : Type uJ} [Category.{vJ} J] [IsFiltered J]
   {D : J ⥤ ModuleCat.{w} R} [PreservesColimit D (forget (ModuleCat.{w} R))] {c : Cocone D}
@@ -100,3 +102,4 @@ theorem FinitePresentation.exists_comp_eq_of_isColimit (hc : IsColimit c) {M : M
 end Module
 
 end
+end Stacks

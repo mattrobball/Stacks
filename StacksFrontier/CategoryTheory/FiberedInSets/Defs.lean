@@ -23,4 +23,4 @@ identities). This file registers the predicate for the tag.
 
 add_to_stacks 0043 "Stated through the equivalent unique-lift property; \
 `Functor.isFiberedInSets_iff` identifies it with Stacks' definition: fibred in groupoids with \
-discrete fibre categories." CategoryTheory.Functor.IsFiberedInSets
+discrete fibre categories." Stacks.CategoryTheory.Functor.IsFiberedInSets

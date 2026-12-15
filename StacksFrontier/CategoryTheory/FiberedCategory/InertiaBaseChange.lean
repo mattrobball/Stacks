@@ -67,9 +67,10 @@ field, and the `eqToHom` coherence goals below are discharged by `simp`/`rw`, wh
 works at that transparency.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe uC vC uX vX uY vY uZ vZ uT vT
 
@@ -943,3 +944,4 @@ end RelativeInertia
 end CategoryTheory
 
 end
+end Stacks

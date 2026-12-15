@@ -133,7 +133,7 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   (R : Sheaf J CommRingCat.{max u v}) [HasWeakSheafify J AddCommGrpCat.{max u v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v}]
 
-attribute [local instance] _root_.SheafOfModules.monoidalCategory
+attribute [local instance] Root.SheafOfModules.monoidalCategory
 
 variable (M : SheafOfModules.{max u v} (ringSheaf R))
 
@@ -161,9 +161,9 @@ the first variable: the components are its components at `M` and the squares are
 in the first variable, applied at `M`. -/
 def sheafTensorFlipIsoTensorRight :
     (sheafTensor.{u, v, max u v, max u v, max u v} R).flip.obj M ≅ MonoidalCategory.tensorRight M :=
-  (NatIso.ofComponents (fun F => ((_root_.SheafOfModules.sheafTensorNatIso R).app F).app M)
+  (NatIso.ofComponents (fun F => ((sheafTensorNatIso R).app F).app M)
     (fun {_ _} f => NatTrans.congr_app
-      ((_root_.SheafOfModules.sheafTensorNatIso R).hom.naturality f) M)).symm
+      ((sheafTensorNatIso R).hom.naturality f) M)).symm
 
 /-- The component of `sheafTensorFlipIsoTensorRight R M` at `F`: the identification
 `Stacks.SheafOfModules.Tensor.sheafTensorObjIso R F M` of the sealed sheafification with Mathlib's,
@@ -172,7 +172,7 @@ followed by the inverse of `SheafOfModules.sheafTensorIso R F M`. -/
 lemma sheafTensorFlipIsoTensorRight_hom_app
     (F : SheafOfModules.{max u v} (ringSheaf R)) :
     (sheafTensorFlipIsoTensorRight R M).hom.app F =
-      (sheafTensorObjIso R F M).hom ≫ (_root_.SheafOfModules.sheafTensorIso R F M).inv :=
+      (sheafTensorObjIso R F M).hom ≫ (sheafTensorIso R F M).inv :=
   rfl
 
 variable [(sheafTensor.{u, v, max u v, max u v, max u v} R).Additive]
@@ -211,7 +211,7 @@ lemma rowComplexIsoTensorRightComplex_hom_f
     (E : CochainComplex (SheafOfModules.{max u v} (ringSheaf R)) ℤ) (p : ℤ) :
     (rowComplexIsoTensorRightComplex R M E).hom.f p =
       (sheafTensorObjIso R (E.X p) M).hom ≫
-        (_root_.SheafOfModules.sheafTensorIso R (E.X p) M).inv :=
+        (sheafTensorIso R (E.X p) M).inv :=
   rfl
 
 end Site
@@ -234,7 +234,7 @@ is `max u v`, and over the site of a scheme instance search has to solve `max ?u
 it does not. -/
 local instance monoidalCategoryRingSheafScheme :
     MonoidalCategory (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))) :=
-  _root_.SheafOfModules.monoidalCategory X.sheaf
+  Root.SheafOfModules.monoidalCategory X.sheaf
 
 /-- **The localized tensor product of the `𝒪_X`-modules of a scheme is bilinear on morphisms**,
 which is what makes `MonoidalCategory.tensorRight M` an additive functor and so puts
@@ -244,7 +244,7 @@ which is what makes `MonoidalCategory.tensorRight M` an additive functor and so 
 is the same statement at the `AlgebraicGeometry.Scheme.Modules` spelling. -/
 local instance monoidalPreadditiveRingSheafScheme :
     MonoidalPreadditive (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))) :=
-  _root_.SheafOfModules.monoidalPreadditiveRingSheaf X.sheaf
+  Stacks.SheafOfModules.monoidalPreadditiveRingSheaf X.sheaf
 
 omit [(sheafTensor.{u, u, u, u, u} X.sheaf).Additive] in
 /-- **`Stacks.SectionTensorFormula.tensorComplex` is `MonoidalCategory.tensorRight` applied
@@ -309,7 +309,7 @@ lemma rowComplexIsoTensorComplex_hom_f
     (M : SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.sheaf))) (p : ℤ) :
     (rowComplexIsoTensorComplex E M).hom.f p =
       (Stacks.SheafOfModules.Tensor.sheafTensorObjIso X.sheaf (E.X p) M).hom ≫
-        (_root_.SheafOfModules.sheafTensorIso X.sheaf (E.X p) M).inv :=
+        (Stacks.SheafOfModules.sheafTensorIso X.sheaf (E.X p) M).inv :=
   rfl
 
 end SchemeLevel

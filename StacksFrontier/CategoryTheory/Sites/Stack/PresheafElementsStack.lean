@@ -37,15 +37,17 @@ presheaf of objects that Stacks 0430 attaches to a category fibred in sets is `P
 * [Stacks Project, Tag 03YS](https://stacks.math.columbia.edu/tag/03YS)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Opposite
 
 namespace CategoryTheory.PresheafOfCategories
+open scoped _root_.CategoryTheory
 
 universe vC uC
 
-variable {C : Type uC} [Category.{vC} C]
+variable {C : Type uC} [CategoryTheory.Category.{vC} C]
 
 /-- The category of elements of a presheaf of sets is fibred in sets. -/
 @[sga "4 I 6.5" "(iv)⇒(ii), special case",
@@ -53,7 +55,7 @@ variable {C : Type uC} [Category.{vC} C]
   sga "6 I 8.5" "partial",
   sga "7 VI 1.1(d)" "partial"]
 instance isFiberedInSets_discreteProjection (P : Cᵒᵖ ⥤ Type vC) :
-    (discreteProjection P).IsFiberedInSets :=
+    (Functor.IsFiberedInSets (discreteProjection P)) :=
   (Functor.isFiberedInSets_iff _).2
     ⟨(isFiberedInSetoids_discreteProjection P).isFiberedInGroupoids,
         isDiscrete_fiber_discreteProjection P⟩
@@ -67,8 +69,8 @@ instance isFibered_discreteProjection (P : Cᵒᵖ ⥤ Type vC) :
 /-- The presheaf of objects of the category of elements of `P` is `P`, up to the `ULift` that
 raises `P`'s values to the universe of the objects of the total category. -/
 noncomputable def objPresheafIso (P : Cᵒᵖ ⥤ Type vC) :
-    (discreteProjection P).objPresheaf ≅ P ⋙ uliftFunctor.{uC, vC} :=
-  NatIso.ofComponents
+    (Functor.objPresheaf (discreteProjection P)) ≅ P ⋙ CategoryTheory.uliftFunctor.{uC, vC} :=
+  CategoryTheory.NatIso.ofComponents
     (fun U ↦ Equiv.toIso ((discreteFiberEquiv P U.unop).trans Equiv.ulift.symm))
     (by
       intro U V f
@@ -76,29 +78,30 @@ noncomputable def objPresheafIso (P : Cᵒᵖ ⥤ Type vC) :
       refine ULift.ext ?_
       exact discreteFiberEquiv_eq_map_of_isHomLift P f.unop x
         (Functor.pullbackFiber (discreteProjection P) x f.unop)
-        (Functor.IsPreFibered.pullbackMap x.property f.unop)
-        (Functor.IsPreFibered.pullbackMap.IsCartesian x.property f.unop).toIsHomLift)
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap x.property f.unop)
+        (CategoryTheory.Functor.IsPreFibered.pullbackMap.IsCartesian x.property f.unop).toIsHomLift)
 
 /-- The category of elements of a sheaf of sets on the site `(𝒞, J)` is a stack in sets. -/
 @[sga "1 XIII 1.11" "partial", sga "1 XIII 1.2"]
-theorem isStackInSets_discreteProjection (P : Cᵒᵖ ⥤ Type vC) (J : GrothendieckTopology C)
-    (hP : Presheaf.IsSheaf J P) : (discreteProjection P).IsStackInSets J := by
+theorem isStackInSets_discreteProjection (P : Cᵒᵖ ⥤ Type vC) (J : CategoryTheory.GrothendieckTopology C)
+    (hP : CategoryTheory.Presheaf.IsSheaf J P) : (Functor.IsStackInSets (discreteProjection P) J) := by
   rwa [Functor.isStackInSets_iff_isSheaf_objPresheaf,
-    Presheaf.isSheaf_of_iso_iff (objPresheafIso P), isSheaf_iff_isSheaf_of_type,
-    Presieve.isSheaf_comp_uliftFunctor_iff, ← isSheaf_iff_isSheaf_of_type]
+    CategoryTheory.Presheaf.isSheaf_of_iso_iff (objPresheafIso P), CategoryTheory.isSheaf_iff_isSheaf_of_type,
+    CategoryTheory.Presieve.isSheaf_comp_uliftFunctor_iff, ← CategoryTheory.isSheaf_iff_isSheaf_of_type]
 
 /-- A category over `𝒞` equivalent over `𝒞` to the category of elements of a sheaf of sets on the
 site `(𝒞, J)` is a stack in setoids. -/
 theorem isStackInSetoids_of_equivalenceOver_discreteProjection
-    {𝒳 : BasedCategory.{vC, max uC vC} C} (P : Cᵒᵖ ⥤ Type vC) (J : GrothendieckTopology C)
-    (hP : Presheaf.IsSheaf J P)
+    {𝒳 : CategoryTheory.BasedCategory.{vC, max uC vC} C} (P : Cᵒᵖ ⥤ Type vC) (J : CategoryTheory.GrothendieckTopology C)
+    (hP : CategoryTheory.Presheaf.IsSheaf J P)
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.p (discreteProjection P)) :
-    𝒳.p.IsStackInSetoids J :=
+    (Functor.IsStackInSetoids 𝒳.p J) :=
   (BasedCategory.isStackInSetoids_iff_of_equivalence
     (StacksRepresentableCFG.EquivalenceOver.toBasedEquivalence
-      (𝒴 := presheafOfCategories (P ⋙ typeToCat)) e) J).2
+      (𝒴 := presheafOfCategories (P ⋙ CategoryTheory.typeToCat)) e) J).2
     (isStackInSets_discreteProjection P J hP).isStackInSetoids
 
 end CategoryTheory.PresheafOfCategories
 
 end
+end Stacks

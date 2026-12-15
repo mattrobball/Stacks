@@ -54,7 +54,7 @@ integral closures over the affine opens of `X`.
 
 open AlgebraicGeometry CategoryTheory Opposite
 open Stacks.AffineAlgebraEquivalence Stacks.RelativeSpec
-open AlgebraicGeometry.Scheme.QuasicoherentAlgebra
+open _root_.Stacks.AlgebraicGeometry.Scheme.QuasicoherentAlgebra
 
 universe u
 
@@ -65,7 +65,7 @@ variable {Y X : Scheme.{u}} (f : Y ⟶ X)
 /-- The integral closure `𝒪'` of `𝒪_X` in the `𝒪_X`-algebra `f_* 𝒪_Y`, as a sheaf of
 `𝒪_X`-algebras. -/
 @[ega "IV 8.12.3" "the O_Y-algebra C"]
-abbrev integralClosurePushforward : X.QuasicoherentAlgebra :=
+abbrev integralClosurePushforward : (AlgebraicGeometry.Scheme.QuasicoherentAlgebra X) :=
   integralClosureAlgebra (pushforwardAlgebra f)
 
 variable [QuasiCompact f] [QuasiSeparated f]
@@ -368,7 +368,7 @@ theorem integralClosureSpectrum_isRelativeNormalization :
         e.hom ≫ f.fromNormalization = (integralClosureSpectrum f).toBase :=
   ⟨toIntegralClosureSpectrum_toBase f, toRelativeSpec_comp_relativeSpectrumMapOfAlgebraHom f,
     inferInstance, inferInstance,
-    (Scheme.Hom.normalization_universalProperty_iff_existsUnique_iso f _ _
+    (AlgebraicGeometry.Scheme.Hom.normalization_universalProperty_iff_existsUnique_iso f _ _
       (toIntegralClosureSpectrum_toBase f)).mpr
         (existsUnique_integralClosureSpectrum_iso_normalization f),
     existsUnique_integralClosureSpectrum_iso_normalization f⟩

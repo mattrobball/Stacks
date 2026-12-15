@@ -34,9 +34,11 @@ nonemptiness is `ULift ℚ` rather than `ℚ`.
 * [Stacks Project, Tag 0H7E](https://stacks.math.columbia.edu/tag/0H7E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -63,3 +65,4 @@ public instance instNonemptyDoubledOriginSource : Nonempty DoubledOriginSource.{
 end AlgebraicGeometry
 
 end
+end Stacks

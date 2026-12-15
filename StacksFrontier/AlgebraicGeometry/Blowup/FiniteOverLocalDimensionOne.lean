@@ -36,41 +36,43 @@ the only open of the spectrum of a local ring containing the closed point is eve
 * [Stacks Project, Tag 0BFM](https://stacks.math.columbia.edu/tag/0BFM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A morphism whose restriction over the whole target is finite is finite.** Finiteness is
 Zariski-local on the target and `⊤` covers the target. -/
-theorem isFinite_of_isFinite_morphismRestrict_top {X Y : Scheme.{u}} (f : X ⟶ Y)
-    (h : IsFinite (f ∣_ (⊤ : Y.Opens))) : IsFinite f := by
-  have hι : ∀ {Z : Scheme.{u}} (V : Z.Opens), V = ⊤ → IsIso V.ι := by
+theorem isFinite_of_isFinite_morphismRestrict_top {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
+    (h : AlgebraicGeometry.IsFinite (f ∣_ (⊤ : Y.Opens))) : AlgebraicGeometry.IsFinite f := by
+  have hι : ∀ {Z : AlgebraicGeometry.Scheme.{u}} (V : Z.Opens), V = ⊤ → IsIso V.ι := by
     rintro Z V rfl
-    rw [← Scheme.topIso_hom]
+    rw [← AlgebraicGeometry.Scheme.topIso_hom]
     infer_instance
-  have : IsIso (Scheme.Opens.ι (⊤ : Y.Opens)) := hι _ rfl
-  have : IsIso (Scheme.Opens.ι (f ⁻¹ᵁ (⊤ : Y.Opens))) := hι _ (by simp)
-  have h1 : IsFinite (Scheme.Opens.ι (f ⁻¹ᵁ (⊤ : Y.Opens)) ≫ f) := by
-    rw [← morphismRestrict_ι]
-    exact MorphismProperty.comp_mem @IsFinite _ _ h inferInstance
-  simpa using MorphismProperty.comp_mem @IsFinite _ _
-    (inferInstance : IsFinite (inv (Scheme.Opens.ι (f ⁻¹ᵁ (⊤ : Y.Opens))))) h1
+  have : IsIso (AlgebraicGeometry.Scheme.Opens.ι (⊤ : Y.Opens)) := hι _ rfl
+  have : IsIso (AlgebraicGeometry.Scheme.Opens.ι (f ⁻¹ᵁ (⊤ : Y.Opens))) := hι _ (by simp)
+  have h1 : AlgebraicGeometry.IsFinite (AlgebraicGeometry.Scheme.Opens.ι (f ⁻¹ᵁ (⊤ : Y.Opens)) ≫ f) := by
+    rw [← AlgebraicGeometry.morphismRestrict_ι]
+    exact MorphismProperty.comp_mem @AlgebraicGeometry.IsFinite _ _ h inferInstance
+  simpa using MorphismProperty.comp_mem @AlgebraicGeometry.IsFinite _ _
+    (inferInstance : AlgebraicGeometry.IsFinite (inv (AlgebraicGeometry.Scheme.Opens.ι (f ⁻¹ᵁ (⊤ : Y.Opens))))) h1
 
 /-- **A morphism restricting to an isomorphism over an open induces isomorphisms on the stalks at
 the points above that open.** -/
-theorem isIso_stalkMap_of_isIso_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
+theorem isIso_stalkMap_of_isIso_morphismRestrict {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {U : Y.Opens}
     (hU : IsIso (f ∣_ U)) {x : X} (hx : x ∈ f ⁻¹ᵁ U) : IsIso (f.stalkMap x) :=
   (MorphismProperty.arrow_mk_iso_iff (P := .isomorphisms _)
-    (morphismRestrictStalkMap f U ⟨x, hx⟩)).mp
-      (((isIso_iff_isIso_stalkMap (f ∣_ U)).mp hU).2 ⟨x, hx⟩)
+    (AlgebraicGeometry.morphismRestrictStalkMap f U ⟨x, hx⟩)).mp
+      (((AlgebraicGeometry.isIso_iff_isIso_stalkMap (f ∣_ U)).mp hU).2 ⟨x, hx⟩)
 
 /-- **An isomorphism on a stalk gives an algebraic extension of residue fields.** The induced map
 of residue fields is then an isomorphism, in particular surjective. -/
-theorem isAlgebraic_residueField_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X)
+theorem isAlgebraic_residueField_of_isIso_stalkMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (x : X)
     (h : IsIso (f.stalkMap x)) :
     letI := (f.residueFieldMap x).hom.toAlgebra
     Algebra.IsAlgebraic (Y.residueField (f x)) (X.residueField x) := by
@@ -86,21 +88,21 @@ theorem isAlgebraic_residueField_of_isIso_stalkMap {X Y : Scheme.{u}} (f : X ⟶
 the localization of the ring at its maximal ideal. -/
 theorem isNoetherianRing_stalk_closedPoint (R : Type u) [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] :
-    IsNoetherianRing ((Spec (CommRingCat.of R)).presheaf.stalk (IsLocalRing.closedPoint R)) := by
+    IsNoetherianRing ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (IsLocalRing.closedPoint R)) := by
   have : IsNoetherianRing (Localization.AtPrime (IsLocalRing.maximalIdeal R)) :=
     IsLocalization.isNoetherianRing (IsLocalRing.maximalIdeal R).primeCompl _ inferInstance
   exact isNoetherianRing_of_ringEquiv _
-    (Spec.stalkIso (CommRingCat.of R) (IsLocalRing.closedPoint R)).commRingCatIsoToRingEquiv.symm
+    (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of R) (IsLocalRing.closedPoint R)).commRingCatIsoToRingEquiv.symm
 
 /-- The stalk of the spectrum of a local ring at its closed point has the Krull dimension of the
 ring. -/
 theorem ringKrullDim_stalk_closedPoint (R : Type u) [CommRing R] [IsLocalRing R] :
-    ringKrullDim ((Spec (CommRingCat.of R)).presheaf.stalk (IsLocalRing.closedPoint R)) =
+    ringKrullDim ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (IsLocalRing.closedPoint R)) =
       ringKrullDim R :=
-  calc ringKrullDim ((Spec (CommRingCat.of R)).presheaf.stalk (IsLocalRing.closedPoint R))
+  calc ringKrullDim ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (IsLocalRing.closedPoint R))
       = ringKrullDim (Localization.AtPrime (IsLocalRing.maximalIdeal R)) :=
         ringKrullDim_eq_of_ringEquiv
-          (Spec.stalkIso (CommRingCat.of R)
+          (AlgebraicGeometry.Spec.stalkIso (CommRingCat.of R)
             (IsLocalRing.closedPoint R)).commRingCatIsoToRingEquiv
     _ = ((IsLocalRing.maximalIdeal R).height : WithBot ℕ∞) :=
         IsLocalization.AtPrime.ringKrullDim_eq_height (IsLocalRing.maximalIdeal R) _
@@ -112,20 +114,20 @@ contains every generic point of the blowup, so Tag 0AB7 applies at the closed po
 neighbourhood it produces is the whole spectrum. -/
 theorem isFinite_blowUpToBase_of_ringKrullDim_le_one {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] (hdim : ringKrullDim R ≤ 1)
-    (I : (Spec (CommRingCat.of R)).IdealSheafData) :
-    IsFinite (blowUpToBase I) := by
+    (I : (AlgebraicGeometry.Spec (CommRingCat.of R)).IdealSheafData) :
+    AlgebraicGeometry.IsFinite (blowUpToBase I) := by
   have hiso : IsIso (blowUpToBase I ∣_
-      (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : (Spec (CommRingCat.of R)).Opens)) :=
+      (⟨I.supportᶜ, I.support.isClosed.isOpen_compl⟩ : (AlgebraicGeometry.Spec (CommRingCat.of R)).Opens)) :=
     isIso_blowUp_restrict_compl_support I
   have hgeneric : ∀ η : blowUp I, η ∈ genericPoints (blowUp I) →
       let := ((blowUpToBase I).residueFieldMap η).hom.toAlgebra
-      Algebra.IsAlgebraic ((Spec (CommRingCat.of R)).residueField (blowUpToBase I η))
+      Algebra.IsAlgebraic ((AlgebraicGeometry.Spec (CommRingCat.of R)).residueField (blowUpToBase I η))
         ((blowUp I).residueField η) := by
     intro η hη
     refine isAlgebraic_residueField_of_isIso_stalkMap _ η
       (isIso_stalkMap_of_isIso_morphismRestrict _ hiso ?_)
     exact fun hmem => ((bijOn_genericPoints_blowUpToBase I).1 hη).2
-      (Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hmem)
+      (AlgebraicGeometry.Scheme.IdealSheafData.mem_supportSet_iff_mem_support.mpr hmem)
   have := isNoetherianRing_stalk_closedPoint R
   obtain ⟨V, hVmem, hVfin⟩ := exists_isFinite_morphismRestrict_of_ringKrullDim_stalk_le_one
     (blowUpToBase I) (IsLocalRing.closedPoint R)
@@ -136,3 +138,4 @@ theorem isFinite_blowUpToBase_of_ringKrullDim_le_one {R : Type u} [CommRing R] [
 end AlgebraicGeometry
 
 end
+end Stacks

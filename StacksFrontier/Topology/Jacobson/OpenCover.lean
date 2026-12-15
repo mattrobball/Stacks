@@ -48,6 +48,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 005W TopologicalSpace.IsOpenCover.jacobsonSpace_iff
 
 /-- For an open covering `U : ι → TopologicalSpace.Opens X` of a Jacobson space `X`, the set of
@@ -68,3 +69,4 @@ theorem closedPoints_eq_iUnion_image_closedPoints_of_isOpenCover
     exact Set.mem_iUnion.mpr ⟨i, ⟨x, hxi⟩, (hpre i).symm ▸ hx, rfl⟩
   · rintro ⟨_, ⟨i, rfl⟩, y, hy, rfl⟩
     rwa [← hpre i] at hy
+end Stacks

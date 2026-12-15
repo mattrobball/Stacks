@@ -26,13 +26,15 @@ subsets of `|X|`. The pushforwards `f_*α_i` are supported on the closures of th
 * [Stacks Project, Tag 0EQ8](https://stacks.math.columbia.edu/tag/0EQ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -145,3 +147,4 @@ theorem properCyclePushforward_locallyFiniteCycleSum (k : ℤ)
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

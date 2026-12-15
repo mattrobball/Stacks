@@ -34,15 +34,17 @@ the small étale site (Stacks 05VG).
 * [Stacks Project, Tag 0D12](https://stacks.math.columbia.edu/tag/0D12)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Finite local freeness of `Ω_{X/Y}` read on a square of étale scheme charts.** In a
 commuting square of étale scheme charts of `f : X ⟶ Y` whose chart of the source is surjective,
@@ -52,11 +54,11 @@ morphism is finite locally free. -/
 theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials_iff_chart {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj)
     (ψ : U ⟶ V)
-    (haEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (haEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
-    (hbEtale : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hbEtale : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b)
-    (haSurj : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (haSurj : (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a)
     (hdiag : yoneda.map ψ ≫ b = a ≫ f.hom) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (sheafOfDifferentials B S hS f) ↔
@@ -81,7 +83,7 @@ theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials_iff_chart {X Y : Algebrai
       AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
         (Scheme.Hom.relativeDifferentials ((BigFppfOver.toScheme B S hS).map ψ)) :=
     (isFiniteLocallyFreeOnSite_representedSmallEtaleModule_iff B S hS U _).trans
-      (_root_.AlgebraicGeometry.SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff
+      (SmallEtale.isFiniteLocallyFreeOnSite_associatedModule_iff
         (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U) U.left.property _)
   exact ⟨fun h ↦ key.1 (SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso e h),
     fun h ↦ SheafOfModules.IsFiniteLocallyFreeOnSite.of_iso e.symm (key.2 h)⟩
@@ -89,3 +91,4 @@ theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials_iff_chart {X Y : Algebrai
 end AlgebraicGeometry.Space
 
 end
+end Stacks

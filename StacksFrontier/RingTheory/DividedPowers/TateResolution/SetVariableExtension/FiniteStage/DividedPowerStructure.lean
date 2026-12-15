@@ -49,6 +49,7 @@ result applies both to a concrete directed union of subrings and to an abstract 
 
 @[expose] public section
 
+namespace Stacks
 namespace DividedPowers.TateResolution
 
 universe u v w z
@@ -1221,3 +1222,4 @@ public theorem dividedPowerStructure_unique_of_generators
   · rw [ε.dpow_null hx, δ.dpow_null hx]
 
 end DividedPowers.TateResolution
+end Stacks

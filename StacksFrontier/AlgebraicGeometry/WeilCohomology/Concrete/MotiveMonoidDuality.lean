@@ -53,7 +53,7 @@ local notation "𝐎" => (GradedCompositionData.Obj.mk :
     CorrespondenceCategory _)
 
 variable {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ}
-  (hX : RelativeDimension X.obj.hom d)
+  (hX : AlgebraicGeometry.RelativeDimension X.obj.hom d)
 
 /-- The diagonal `x ↦ ((x, x), ⋆)` of `(X × X) × Spec k` is the point pairing of the identity. -/
 theorem counitDiagonal_eq_pointPairingMap :
@@ -71,7 +71,7 @@ correspondences (the class of the diagonal in `Corr^{-d}(X × X, Spec k)`) is th
 diagonal `X ⟶ X × X` followed by the fundamental class `[X] ∈ Corr^{-d}(X, Spec k)`. -/
 theorem dualityCounit_eq_diagonalGraphHom_comp :
     dualityCounit X hX = diagonalGraphHom X ≫ fundamentalClassHom hX := by
-  have hXX : RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
+  have hXX : AlgebraicGeometry.RelativeDimension (prodBase X.obj.hom X.obj.hom) (d + d) :=
     relativeDimension_prodBase k X.obj.hom X.obj.hom hX hX
   have key : correspondenceCongr k (X ⊗ X).obj.hom 𝐏.obj.hom
       (show -(d : ℤ) = (0 + 0) + 0 + -(d : ℤ) by ring)
@@ -113,7 +113,7 @@ theorem mul_eq_diagonalGraphHom (X : (SmoothProjectiveScheme k).FullSubcategory)
 
 /-- The fundamental class `[X] ∈ Corr^{-d}(X, Spec k)` has degree `-d`. -/
 theorem fundamentalClassHom_mem_grade :
-    fundamentalClassHom hX ∈ GradedCategory.grade (R := ℚ) _ _ (-(d : ℤ)) :=
+    fundamentalClassHom hX ∈ CategoryTheory.GradedCategory.grade (R := ℚ) _ _ (-(d : ℤ)) :=
   (GradedCompositionData.mem_grade_iff _).2 ⟨_, rfl⟩
 
 section

@@ -54,7 +54,8 @@ there directly.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe u v w
 
@@ -142,3 +143,4 @@ theorem isLocallyRinged_over (X : RingedSite.{u, v, w}) (U : X.C)
   ⟨isIso_oneIsNeverZero_over X U hX.1, locallyEitherUnit_over X.O U hX.2⟩
 
 end AlgebraicGeometry.RingedSite
+end Stacks

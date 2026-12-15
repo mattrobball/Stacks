@@ -31,13 +31,15 @@ the two have the same Weil divisor of Stacks 0EQE:
 * [Stacks Project, Tag 0EQE](https://stacks.math.columbia.edu/tag/0EQE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -148,3 +150,4 @@ theorem pullbackMeromorphicSection_ne_zero_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -71,7 +71,7 @@ on the presentation of a quasi-coherent sheaf.
 open AlgebraicGeometry CategoryTheory Filter Opposite TopologicalSpace
 open CategoryTheory.Limits
 open scoped Topology
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.AssociatedSheaf
 

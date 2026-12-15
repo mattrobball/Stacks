@@ -50,6 +50,7 @@ schemes glue to a single scheme over `S`.
 * [Stacks Project, Tag 02W3](https://stacks.math.columbia.edu/tag/02W3)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -57,12 +58,13 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory CategoryTheory.Limits MorphismOfSchemeFamilies
+open _root_.CategoryTheory _root_.CategoryTheory.Limits MorphismOfSchemeFamilies
 
 namespace DescentData
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- The canonical map from a component of the datum restricted to `V` to the corresponding
 component of the datum restricted to `U`, for `V ≤ U` opens of the base. -/
@@ -72,7 +74,7 @@ def restrictBaseObjMap (𝒰 : PreZeroHypercover.{u} S) (D : DescentData 𝒰.f)
       pullback (D.obj i).hom (((𝒰.f i) ⁻¹ᵁ U).ι) :=
   pullback.map _ _ _ _ (𝟙 _) ((𝒰.X i).homOfLE ((𝒰.f i).preimage_mono h)) (𝟙 _)
     (Category.comp_id _ |>.trans (Category.id_comp _).symm)
-    (by rw [Category.comp_id, Scheme.homOfLE_ι])
+    (by rw [Category.comp_id, AlgebraicGeometry.Scheme.homOfLE_ι])
 
 /-- The map `restrictBaseObjMap` commutes with the first projections to the component of the
 datum. -/
@@ -101,7 +103,7 @@ lemma restrictBaseObjMap_trans (𝒰 : PreZeroHypercover.{u} S) (D : DescentData
   refine pullback.hom_ext ?_ ?_
   · rw [restrictBaseObjMap_fst, Category.assoc, restrictBaseObjMap_fst, restrictBaseObjMap_fst]
   · rw [restrictBaseObjMap_snd, Category.assoc, restrictBaseObjMap_snd,
-      restrictBaseObjMap_snd_assoc, Scheme.homOfLE_homOfLE]
+      restrictBaseObjMap_snd_assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
 
 section Chosen
 
@@ -109,7 +111,7 @@ attribute [local implicit_reducible] MorphismOfSchemeFamilies.ofRestrictBase
   MorphismOfSchemeFamilies.pulledBackDatum
 
 variable {𝒰 : PreZeroHypercover.{u} S}
-  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
+  (h𝒰 : Presieve.ofArrows 𝒰.X 𝒰.f ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage S) (D : DescentData 𝒰.f)
   (hD : ∀ U : S.affineOpens, ((MorphismOfSchemeFamilies.pullbackFunctor
     (MorphismOfSchemeFamilies.ofRestrictBase 𝒰 U.val)).functor.obj D).IsFamilyEffective)
 
@@ -127,8 +129,8 @@ lemma exists_res {V U : S.affineOpens} (h : V.val ≤ U.val) :
         ∀ i, (affineChart D hD V).proj i ≫ r =
           restrictBaseObjMap 𝒰 D h i ≫ (affineChart D hD U).proj i := by
   obtain ⟨r, hr, hrproj⟩ := exists_isPullback_restrictBase 𝒰 D h (affineChart D hD U)
-    (fun i ↦ ((𝒰.f i) ⁻¹ᵁ V.val).ι) (fun i ↦ (morphismRestrict_ι (𝒰.f i) V.val).symm)
-    (funext fun i ↦ (Scheme.homOfLE_ι (𝒰.X i) ((𝒰.f i).preimage_mono h)).symm)
+    (fun i ↦ ((𝒰.f i) ⁻¹ᵁ V.val).ι) (fun i ↦ (AlgebraicGeometry.morphismRestrict_ι (𝒰.f i) V.val).symm)
+    (funext fun i ↦ (AlgebraicGeometry.Scheme.homOfLE_ι (𝒰.X i) ((𝒰.f i).preimage_mono h)).symm)
     (PreZeroHypercover.mem_fpqcPrecoverage_restrictBase 𝒰 V.val h𝒰) (affineChart D hD V)
   exact ⟨r, hr, fun i ↦ hrproj i (restrictBaseObjMap 𝒰 D h i)
     (restrictBaseObjMap_fst 𝒰 D h i) (restrictBaseObjMap_snd 𝒰 D h i)⟩
@@ -162,7 +164,7 @@ lemma res_trans {W V U : S.affineOpens} (hWV : W.val ≤ V.val) (hVU : V.val ≤
   have hc₂ : (res h𝒰 D hD hWV ≫ res h𝒰 D hD hVU) ≫ (affineChart D hD U).base.hom =
       (affineChart D hD W).base.hom ≫ S.homOfLE (hWV.trans hVU) := by
     rw [Category.assoc, (isPullback_res h𝒰 D hD hVU).w, ← Category.assoc,
-      (isPullback_res h𝒰 D hD hWV).w, Category.assoc, Scheme.homOfLE_homOfLE]
+      (isPullback_res h𝒰 D hD hWV).w, Category.assoc, AlgebraicGeometry.Scheme.homOfLE_homOfLE]
   have key : (Over.homMk (pullback.lift (res h𝒰 D hD (hWV.trans hVU))
           (affineChart D hD W).base.hom hc₁) (pullback.lift_snd _ _ _) :
         (affineChart D hD W).base ⟶
@@ -195,12 +197,12 @@ def basisGluingData : Scheme.BasisGluingData S S.affineOpens where
 scheme over the base receives a morphism from each of them, identifying it with the part lying
 over the corresponding affine open, compatibly with the comparison morphisms. -/
 lemma exists_glued_chart :
-    ∃ (X : Scheme.{u}) (p : X ⟶ S)
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (p : X ⟶ S)
       (c : ∀ U : S.affineOpens, (affineChart D hD U).base.left ⟶ X),
       (∀ U : S.affineOpens,
           IsPullback (affineChart D hD U).base.hom (c U) U.val.ι p) ∧
         ∀ {V U : S.affineOpens} (h : V.val ≤ U.val), res h𝒰 D hD h ≫ c U = c V :=
-  Scheme.BasisGluingData.exists_isPullback_res_comp (Scheme.isBasis_affineOpens S)
+  Scheme.BasisGluingData.exists_isPullback_res_comp (AlgebraicGeometry.Scheme.isBasis_affineOpens S)
     (basisGluingData h𝒰 D hD)
 
 end Chosen
@@ -212,3 +214,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

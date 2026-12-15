@@ -56,17 +56,19 @@ quasi-coherence.
 * [Stacks, Tag 05VG](https://stacks.math.columbia.edu/tag/05VG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Cells05VG
+open scoped _root_.AlgebraicGeometry
 
 section Big
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, freeness, big Zariski site.**  A quasi-coherent `𝒪_S`-module `𝓕` is
 free if and only if `𝓕^a` is free on `(Sch/S)_Zar`. -/
@@ -113,7 +115,7 @@ end Big
 /-- **Descent, Lemma 05VG, freeness, small Zariski site.**  A quasi-coherent `𝒪_S`-module `𝓕`
 is free if and only if `𝓕^a` is free on `S_Zar`. -/
 @[stacks 05VG "free, small site S_Zar"]
-theorem isFree_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : Scheme.{u})
+theorem isFree_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsFree (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.IsFree ((SmallZariski.associatedModule B S hS).obj 𝓕) :=
@@ -122,7 +124,7 @@ theorem isFree_iff_smallZariskiAssociatedModule (B : BigZariskiSite.{u}) (S : Sc
 /-- **Descent, Lemma 05VG, freeness, small étale site.**  A quasi-coherent `𝒪_S`-module `𝓕`
 is free if and only if `𝓕^a` is free on `S_étale`. -/
 @[stacks 05VG "free, small site S_étale"]
-theorem isFree_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : Scheme.{u})
+theorem isFree_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u})
     (hS : B.Contains S) (𝓕 : S.Modules) [h𝓕 : 𝓕.IsQuasicoherent] :
     SheafOfModules.IsFree (R := S.ringCatSheaf) 𝓕 ↔
       SheafOfModules.IsFree ((SmallEtale.associatedModule B S hS).obj 𝓕) :=
@@ -130,7 +132,7 @@ theorem isFree_iff_smallEtaleAssociatedModule (B : BigEtaleSite.{u}) (S : Scheme
 
 section SmallFlat
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Descent, Lemma 05VG, freeness, small smooth site.**  A quasi-coherent `𝒪_S`-module `𝓕`
 is free if and only if `𝓕^a` is free on `S_smooth`. -/
@@ -164,3 +166,4 @@ end SmallFlat
 end AlgebraicGeometry.Cells05VG
 
 end
+end Stacks

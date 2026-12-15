@@ -61,8 +61,8 @@ therefore applied in term position, where default transparency settles the two s
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.MonoidalCategory
-open CochainComplex.ExtendScalars
-open StacksDraft.DerivedHom
+open _root_.Stacks.CochainComplex.ExtendScalars
+open _root_.Stacks.StacksDraft.DerivedHom
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -84,8 +84,8 @@ theorem uncurry_homComplexChangeOfRingsMap
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I) :
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z
@@ -113,9 +113,9 @@ theorem homEquiv_Q_map_homComplexChangeOfRingsMap
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
-    (hK : K.KFlat) [I.IsKInjective] :
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective] :
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z
@@ -143,9 +143,9 @@ theorem Q_map_homComplexChangeOfRingsMap_eq
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
-    (hK : K.KFlat) [I.IsKInjective] :
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective] :
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z
@@ -172,11 +172,11 @@ theorem isIso_homEquiv_symm_tensorIso
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
-    (hK : K.KFlat) [I.IsKInjective]
+    (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
     [IsIso (DerivedCategory.Q.map
       (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q))] :
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z
@@ -202,11 +202,11 @@ theorem inv_Q_map_homComplexChangeOfRingsMap_comp
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
-    (hK : K.KFlat) [I.IsKInjective]
+    (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
     [IsIso (DerivedCategory.Q.map
       (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q))] :
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z
@@ -233,11 +233,11 @@ theorem inv_Q_map_homComplexChangeOfRingsMap_eq
     (K : CochainComplex (ModuleCat.{u} R) ℤ) (J : CochainComplex (ModuleCat.{u} A) ℤ)
     (I : CochainComplex (ModuleCat.{u} R) ℤ)
     (q : (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj J ⟶ I)
-    (hK : K.KFlat) [I.IsKInjective]
+    (hK : (Stacks.CochainComplex.KFlat K)) [I.IsKInjective]
     [IsIso (DerivedCategory.Q.map
       (Stacks.DerivedHom.BaseChange.homComplexChangeOfRingsMap f K J I q))] :
-    let adj := (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f).mapHomologicalComplex
-      (ComplexShape.up ℤ)
+    let adj := (CategoryTheory.Adjunction.mapHomologicalComplex (ModuleCat.extendRestrictScalarsAdj.{u, u, u} f)
+      (ComplexShape.up ℤ))
     let Z := CochainComplex.HomComplexR A
       ((CochainComplex.extendScalarsLarge.{u, u, u} f).obj K) J
     let P := (CochainComplex.restrictScalarsLarge.{u, u, u} f).obj Z

@@ -37,9 +37,10 @@ functors it names.
 * [Stacks Project, Tag 09WG](https://stacks.math.columbia.edu/tag/09WG)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
@@ -106,3 +107,4 @@ end SimplicialSiteMorphism
 end CategoryTheory
 
 end
+end Stacks

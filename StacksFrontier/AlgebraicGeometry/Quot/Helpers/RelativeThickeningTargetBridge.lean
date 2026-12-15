@@ -30,9 +30,10 @@ Stacks 08WA). This module is a helper and carries no `@[stacks]` attribute.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Deformation.ToposThickening
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -41,6 +42,7 @@ attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 universe u vS uS wS vS' uS' wS' vT uT wT vT' uT' wT'
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section Generic
 
@@ -54,7 +56,7 @@ attribute [local instance 10000] smallEtaleRingedTopos_hasSheafCompose_forget_ri
   smallEtaleRingedTopos_hasSheafify_addCommGrpCat
   smallEtaleRingedTopos_wEqualsLocallyBijective_addCommGrpCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z) (k : X ⟶ Z) (hk : f ≫ g = k)
 
 /-- **The morphism `j` of `smallEtaleThickeningTargetOfEq f g k hk` is that of `g`.** -/
@@ -128,7 +130,7 @@ attribute [local instance 10000] relBaseTop_hasSheafCompose_forget_ringCat
   relBaseTop_hasSheafCompose_forget₂_commRingCat relBaseTop_hasSheafCompose_forget_addCommGrpCat
   relBaseBottom_hasSheafCompose_forget_ringCat relBaseBottom_hasSheafCompose_forget₂_commRingCat
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} {D : CoherentSituation B S hS}
   {ξ : CoherentObject D} {T'₁ T'₂ : SchemesOver D.Y} (h₁ : ξ.T ⟶ T'₁) (h₂ : ξ.T ⟶ T'₂)
   (g : T'₂ ⟶ T'₁) (hg : h₂ ≫ g = h₁)
   (hh₁ : Stacks.Thickenings.IsFirstOrderThickening ((BigFppfOver.toScheme B S hS).map h₁.left))
@@ -147,3 +149,4 @@ end CoherentSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

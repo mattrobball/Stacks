@@ -69,13 +69,15 @@ diagram chase that identifies the two restrictions of the section over `Spec M`.
 * [Stacks Project, Tag 03BU](https://stacks.math.columbia.edu/tag/03BU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Amalgamating two field extensions inside the site
 
@@ -97,33 +99,33 @@ field which is itself an object of the site.
 The field is the quotient of the ring of global sections by a maximal ideal; its spectrum
 satisfies the site's size cutoff because `Scheme.size` bounds the cardinality of the
 sections over an affine open. -/
-theorem exists_fieldSpec_of_isAffine (B : BigFppfSite.{u}) (P : Scheme.{u}) [IsAffine P]
+theorem exists_fieldSpec_of_isAffine (B : BigFppfSite.{u}) (P : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsAffine P]
     (x : P) (hP : B.Contains P) :
-    ∃ (K : Type u) (_ : Field K), ∃ _ : B.Contains (Spec (.of K)),
-      Nonempty (Spec (.of K) ⟶ P) := by
+    ∃ (K : Type u) (_ : Field K), ∃ _ : B.Contains (AlgebraicGeometry.Spec (.of K)),
+      Nonempty (AlgebraicGeometry.Spec (.of K) ⟶ P) := by
   have : Nontrivial Γ(P, (⊤ : P.Opens)) :=
     (P.presheaf.germ ⊤ x trivial).hom.domain_nontrivial
   obtain ⟨K, instK, ⟨φ⟩, hcard⟩ := exists_field_ringHom_of_nontrivial Γ(P, (⊤ : P.Opens))
-  refine ⟨K, instK, ?_, ⟨Spec.map (CommRingCat.ofHom φ) ≫ P.isoSpec.inv⟩⟩
+  refine ⟨K, instK, ?_, ⟨AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ) ≫ P.isoSpec.inv⟩⟩
   refine lt_of_le_of_lt ?_ hP
   rw [Scheme.size_Spec]
   calc max ℵ₀ #K ≤ max ℵ₀ (max ℵ₀ #Γ(P, (⊤ : P.Opens))) := max_le_max le_rfl hcard
     _ = max ℵ₀ #Γ(P, (⊤ : P.Opens)) := by rw [← max_assoc, max_self]
-    _ ≤ P.size := max_le P.aleph0_le_size (P.mk_sections_le_size ⟨⊤, isAffineOpen_top P⟩)
+    _ ≤ (AlgebraicGeometry.Scheme.size P) := max_le (AlgebraicGeometry.Scheme.aleph0_le_size P) ((AlgebraicGeometry.Scheme.mk_sections_le_size P ⟨⊤, AlgebraicGeometry.isAffineOpen_top P⟩))
 
 /-- Two morphisms of field spectra in a big fppf site with a common target admit a common
 extension by the spectrum of a field which is again an object of the site: a compositum of
 the two extensions, obtained from a point of their fibre product. -/
 theorem exists_fieldSpec_common (B : BigFppfSite.{u}) {K L M : Type u}
     [Field K] [Field L] [Field M]
-    (hK : B.Contains (Spec (.of K))) (hL : B.Contains (Spec (.of L)))
-    (a : Spec (.of K) ⟶ Spec (.of M)) (b : Spec (.of L) ⟶ Spec (.of M)) :
-    ∃ (Ω : Type u) (_ : Field Ω), ∃ _ : B.Contains (Spec (.of Ω)),
-      ∃ (ca : Spec (.of Ω) ⟶ Spec (.of K)) (cb : Spec (.of Ω) ⟶ Spec (.of L)),
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (hL : B.Contains (AlgebraicGeometry.Spec (.of L)))
+    (a : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of M)) (b : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of M)) :
+    ∃ (Ω : Type u) (_ : Field Ω), ∃ _ : B.Contains (AlgebraicGeometry.Spec (.of Ω)),
+      ∃ (ca : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of K)) (cb : AlgebraicGeometry.Spec (.of Ω) ⟶ AlgebraicGeometry.Spec (.of L)),
         ca ≫ a = cb ≫ b := by
-  have hsurj : Surjective a := ⟨fun _ ↦ ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩⟩
-  have hsnd : Surjective (pullback.snd a b) := inferInstance
-  obtain ⟨x, -⟩ := hsnd.surj (Classical.arbitrary (Spec (CommRingCat.of L)))
+  have hsurj : AlgebraicGeometry.Surjective a := ⟨fun _ ↦ ⟨Classical.arbitrary _, Subsingleton.elim _ _⟩⟩
+  have hsnd : AlgebraicGeometry.Surjective (pullback.snd a b) := inferInstance
+  obtain ⟨x, -⟩ := hsnd.surj (Classical.arbitrary (AlgebraicGeometry.Spec (CommRingCat.of L)))
   obtain ⟨Ω, instΩ, hΩ, ⟨w⟩⟩ :=
     exists_fieldSpec_of_isAffine B (pullback a b) x (Scheme.size_pullback_lt a b hK hL)
   refine ⟨Ω, instΩ, hΩ, w ≫ pullback.fst a b, w ≫ pullback.snd a b, ?_⟩
@@ -131,7 +133,7 @@ theorem exists_fieldSpec_common (B : BigFppfSite.{u}) {K L M : Type u}
 
 /-! ### Field-valued points -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 /-- A representative of a point of a presheaf over `S`, given by a section over a field
@@ -142,9 +144,9 @@ structure FieldValuedPoint where
   /-- Its field structure. -/
   [field : Field carrier]
   /-- The field spectrum lies in the chosen site. -/
-  contained : B.Contains (Spec (.of carrier))
+  contained : B.Contains (AlgebraicGeometry.Spec (.of carrier))
   /-- The structure map to the base. -/
-  toBase : Spec (.of carrier) ⟶ S
+  toBase : AlgebraicGeometry.Spec (.of carrier) ⟶ S
   /-- The corresponding section of the presheaf. -/
   value : F.obj (Opposite.op (Over.mk
     (⟨toBase⟩ : B.obj contained ⟶ B.obj hS)))
@@ -258,7 +260,7 @@ theorem FieldValuedPoint.hasCommonExtension_trans
 
 /-- Common extension of field-valued points is an equivalence relation. -/
 theorem FieldValuedPoint.hasCommonExtension_equivalence :
-    Equivalence (FieldValuedPoint.HasCommonExtension B S hS F) :=
+    _root_.Equivalence (FieldValuedPoint.HasCommonExtension B S hS F) :=
   ⟨FieldValuedPoint.hasCommonExtension_refl B S hS F,
     FieldValuedPoint.hasCommonExtension_symm B S hS F,
     FieldValuedPoint.hasCommonExtension_trans B S hS F⟩
@@ -363,3 +365,4 @@ public theorem range_pointsMap_ι_subset_of_le {F : (BigFppfOver B S hS)ᵒᵖ �
 end AlgebraicGeometry.Space
 
 end
+end Stacks

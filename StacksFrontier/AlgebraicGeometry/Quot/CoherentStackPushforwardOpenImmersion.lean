@@ -87,17 +87,19 @@ within the heartbeat budget.
 * [Stacks Project, Tag 08W5](https://stacks.math.columbia.edu/tag/08W5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace CoherentPushforwardSituation
 
@@ -514,7 +516,7 @@ theorem exists_twoFibreProductFst_pushforwardBased_iff (U : BigFppfOver B S hS)
         (coherentBasedCategory D.target.categoryData).obj)
     (hy : y ⋙ (coherentBasedCategory D.target.categoryData).p = Over.map U.hom)
     (T : BigFppfOver B U.left.obj U.left.property) :
-    (∃ a, (TwoFibreProductOver.fst (Over.map U.hom)
+    (∃ a, (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom)
         (coherentBasedCategory D.source.categoryData).p
         (coherentBasedCategory D.target.categoryData).p y
         (pushforwardBased H).toFunctor).obj a = T) ↔
@@ -539,7 +541,7 @@ theorem exists_twoFibreProductFst_pushforwardBased_iff (U : BigFppfOver B S hS)
       rw [← this]
       exact Functor.IsHomLift.map (p := D.target.categoryData.projection ⋙
         CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.target.Y) φ
-    have hiso : IsIso φ := Functor.isIso_of_isHomLift_id' _
+    have hiso : IsIso φ := CategoryTheory.Functor.isIso_of_isHomLift_id' _
       D.target.projection_isFiberedInGroupoids φ hlift'
     have hp : (D.target.categoryData.projection ⋙
         CostructuredArrow.proj (schemeSpaceFunctor B S hS) D.target.Y) =
@@ -685,3 +687,4 @@ theorem isRepresentableByAlgebraicSpaces_and_isOpenImmersion_cohPushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

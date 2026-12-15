@@ -52,6 +52,7 @@ The hypotheses are exactly those of the openness and closedness statements next 
 continuity of `q`, so a situation already set up for those needs nothing further.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open Function Set
@@ -108,3 +109,4 @@ theorem isInducing_of_isInducing_fibreProduct [TopologicalSpace B] [TopologicalS
     (fun y c h ↦ ⟨⟨(y, c), h⟩, rfl, rfl⟩) hp
 
 end
+end Stacks

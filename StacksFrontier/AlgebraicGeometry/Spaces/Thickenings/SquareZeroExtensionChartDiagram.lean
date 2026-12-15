@@ -100,15 +100,17 @@ quantifies over anything but a single chart.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8), the structure map.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The spectra of the sections of the structure sheaf, as a diagram on the small étale
 site**: `U ↦ Spec(𝒪_X(U))`.
@@ -117,8 +119,8 @@ Over an affine chart this is the chart itself; over a general chart it is the af
 chart's global functions define.  It is the source of
 `AlgebraicGeometry.Space.SquareZeroExtension.reductionChartSpec`. -/
 def structureSheafChartSpec (X : AlgebraicSpaces B S hS) :
-    SmallEtale B S hS X.obj ⥤ Scheme.{u} :=
-  (smallEtaleRingedTopos B S hS X).O.obj.rightOp ⋙ Scheme.Spec
+    SmallEtale B S hS X.obj ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (smallEtaleRingedTopos B S hS X).O.obj.rightOp ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- **The spectra of the sections of `f^{-1}𝒪_Y`, as a diagram on the small étale site of `X`**:
 `U ↦ Spec((f^{-1}𝒪_Y)(U))`.
@@ -128,8 +130,8 @@ This is the target of the two structure morphisms
 `AlgebraicGeometry.Space.structureSharpChartSpec`, which is the form in which "over `Y`" is
 available on the charts. -/
 def inverseImageChartSpec {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
-    SmallEtale B S hS X.obj ⥤ Scheme.{u} :=
-  (inverseImageStructureCommRingSheaf B S hS f).obj.rightOp ⋙ Scheme.Spec
+    SmallEtale B S hS X.obj ⥤ AlgebraicGeometry.Scheme.{u} :=
+  (inverseImageStructureCommRingSheaf B S hS f).obj.rightOp ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- **The structure map of `f`, read on the chart diagrams**: the natural transformation
 `Spec(𝒪_X(U)) ⟶ Spec((f^{-1}𝒪_Y)(U))` induced by the inverse-image form
@@ -137,7 +139,7 @@ def inverseImageChartSpec {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
 def structureSharpChartSpec {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     structureSheafChartSpec B S hS X ⟶ inverseImageChartSpec B S hS f :=
   Functor.whiskerRight
-    (NatTrans.rightOp (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom) Scheme.Spec
+    (NatTrans.rightOp (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom) AlgebraicGeometry.Scheme.Spec
 
 /-- **An affine chart is the spectrum of its own sections of the structure sheaf.**  The
 sections of `𝒪_X` over a chart of the small étale site are by definition the global functions on
@@ -151,7 +153,7 @@ from diverging: `Spec Γ(U, ⊤)` and `(structureSheafChartSpec B S hS X).obj U`
 equal but not syntactically so, and `rw` type-checks its result under `implicit` transparency,
 where the difference is fatal. -/
 def structureSheafChartSpecIso (X : AlgebraicSpaces B S hS) (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U ≅
       (structureSheafChartSpec B S hS X).obj U :=
   letI := hU
@@ -161,7 +163,7 @@ def structureSheafChartSpecIso (X : AlgebraicSpaces B S hS) (U : SmallEtale B S 
 theorem structureSharpChartSpec_app {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (U : SmallEtale B S hS X.obj) :
     (structureSharpChartSpec B S hS f).app U =
-      Spec.map ((smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom.app (op U)) :=
+      AlgebraicGeometry.Spec.map ((smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom.app (op U)) :=
   rfl
 
 namespace SquareZeroExtension
@@ -177,17 +179,17 @@ restriction back around into `Spec(𝒜(U)) ⟶ Spec(𝒜(V))`.
 
 Its arrows between affine charts are étale, by
 `AlgebraicGeometry.Space.SquareZeroExtension.etale_chartSpec_map_of_isAffine`. -/
-def chartSpec : SmallEtale B S hS X.obj ⥤ Scheme.{u} :=
-  E.A.obj.rightOp ⋙ Scheme.Spec
+def chartSpec : SmallEtale B S hS X.obj ⥤ AlgebraicGeometry.Scheme.{u} :=
+  E.A.obj.rightOp ⋙ AlgebraicGeometry.Scheme.Spec
 
 /-- The chart diagram over a chart is the spectrum of the sections of `𝒜` there. -/
 theorem chartSpec_obj (U : SmallEtale B S hS X.obj) :
-    (chartSpec B S hS E).obj U = Spec (E.A.obj.obj (op U)) :=
+    (chartSpec B S hS E).obj U = AlgebraicGeometry.Spec (E.A.obj.obj (op U)) :=
   rfl
 
 /-- The chart diagram on an arrow is `Spec` of the restriction map of `𝒜`. -/
 theorem chartSpec_map {U V : SmallEtale B S hS X.obj} (h : U ⟶ V) :
-    (chartSpec B S hS E).map h = Spec.map (E.A.obj.map h.op) :=
+    (chartSpec B S hS E).map h = AlgebraicGeometry.Spec.map (E.A.obj.map h.op) :=
   rfl
 
 /-- **The arrows of the chart diagram between affine charts are étale**, with no hypothesis
@@ -200,15 +202,15 @@ of schemes.  The algebra structure is the one the restriction map of `𝒜` defi
 hypothesis `halg` of the algebraic statement holds by
 `RingHom.algebraMap_toAlgebra`. -/
 theorem etale_chartSpec_map_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V))) :
-    Etale ((chartSpec B S hS E).map h) := by
+    (hU : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V))) :
+    AlgebraicGeometry.Etale ((chartSpec B S hS E).map h) := by
   let : Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) := (E.A.obj.map h.op).hom.toAlgebra
   have halg : RingHom.Etale (E.A.obj.map h.op).hom :=
     SquareZeroExtension.algebraEtale_app_of_isAffine B S hS E h hU hV
       (RingHom.algebraMap_toAlgebra _)
-  change Etale (Spec.map (E.A.obj.map h.op))
-  exact (HasRingHomProperty.Spec_iff (P := @Etale)).mpr halg
+  change AlgebraicGeometry.Etale (AlgebraicGeometry.Spec.map (E.A.obj.map h.op))
+  exact (AlgebraicGeometry.HasRingHomProperty.Spec_iff (P := @AlgebraicGeometry.Etale)).mpr halg
 
 /-- **The reduction of a square-zero extension, read on the chart diagrams**: the natural
 transformation `Spec(𝒪_X(U)) ⟶ Spec(𝒜(U))` induced by `π : 𝒜 ⟶ 𝒪_X`.
@@ -218,11 +220,11 @@ Over an affine chart it is a closed immersion, by
 it is the chart-level form of the inclusion `X ⊂ X'` of the thickening that
 [Stacks Project, Tag 05ZT] produces. -/
 def reductionChartSpec : structureSheafChartSpec B S hS X ⟶ chartSpec B S hS E :=
-  Functor.whiskerRight (NatTrans.rightOp E.π.hom) Scheme.Spec
+  Functor.whiskerRight (NatTrans.rightOp E.π.hom) AlgebraicGeometry.Scheme.Spec
 
 /-- The reduction on the chart diagrams, over a single chart. -/
 theorem reductionChartSpec_app (U : SmallEtale B S hS X.obj) :
-    (reductionChartSpec B S hS E).app U = Spec.map (E.π.hom.app (op U)) :=
+    (reductionChartSpec B S hS E).app U = AlgebraicGeometry.Spec.map (E.π.hom.app (op U)) :=
   rfl
 
 /-- **The reduction is a closed immersion over an affine chart.**  The reduction of a square-zero
@@ -230,9 +232,9 @@ extension is surjective on the sections over an affine chart
 (`AlgebraicGeometry.Space.SquareZeroExtension.surjective_π_app_of_isAffine`), and the spectrum of
 a surjection of rings is a closed immersion. -/
 theorem isClosedImmersion_reductionChartSpec_app_of_isAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     _root_.AlgebraicGeometry.IsClosedImmersion ((reductionChartSpec B S hS E).app U) := by
-  change _root_.AlgebraicGeometry.IsClosedImmersion (Spec.map (E.π.hom.app (op U)))
+  change _root_.AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (E.π.hom.app (op U)))
   exact _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     (SquareZeroExtension.surjective_π_app_of_isAffine B S hS E U hU)
 
@@ -247,9 +249,9 @@ and the vanishing of the square of the kernel ideal sheaf is
 `AlgebraicGeometry.ker_pow_spec_map_eq_bot_iff`.  Only the closed immersion uses the affineness
 of the chart; the square-zero condition holds over every chart. -/
 theorem isFirstOrderThickening_reductionChartSpec_app_of_isAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Stacks.Thickenings.IsFirstOrderThickening ((reductionChartSpec B S hS E).app U) := by
-  have hker : (Spec.map (E.π.hom.app (op U))).ker ^ 2 = ⊥ :=
+  have hker : (AlgebraicGeometry.Spec.map (E.π.hom.app (op U))).ker ^ 2 = ⊥ :=
     (ker_pow_spec_map_eq_bot_iff (E.π.hom.app (op U)) 2).mpr
       (SquareZeroExtension.ker_pow_two_eq_bot B S hS E (op U))
   exact ⟨isClosedImmersion_reductionChartSpec_app_of_isAffine B S hS E U hU, hker⟩
@@ -262,7 +264,7 @@ the reduction gives a morphism `U ⟶ Spec(𝒜(U))`.
 This is the arrow [Stacks Project, Tag 05ZT] glues: over each affine chart the ambient space of
 the realizing thickening is `Spec(𝒜(U))`, and the thickening restricts to this morphism. -/
 def chartThickeningOfIsAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     (SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U ⟶
       (chartSpec B S hS E).obj U :=
   (structureSheafChartSpecIso B S hS X U hU).hom ≫ (reductionChartSpec B S hS E).app U
@@ -275,7 +277,7 @@ Precomposing with the isomorphism `U ≅ Spec(𝒪_X(U))` changes neither proper
 immersion stays one after an isomorphism, and
 `AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso` says the kernel ideal sheaf is unchanged. -/
 theorem isFirstOrderThickening_chartThickening_of_isAffine (U : SmallEtale B S hS X.obj)
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj U)) :
     Stacks.Thickenings.IsFirstOrderThickening (chartThickeningOfIsAffine B S hS E U hU) := by
   obtain ⟨hclosed, hker⟩ := isFirstOrderThickening_reductionChartSpec_app_of_isAffine B S hS E U hU
   have := hclosed
@@ -285,7 +287,7 @@ theorem isFirstOrderThickening_chartThickening_of_isAffine (U : SmallEtale B S h
     exact _root_.AlgebraicGeometry.IsClosedImmersion.comp _ _
   · change ((structureSheafChartSpecIso B S hS X U hU).hom ≫
       (reductionChartSpec B S hS E).app U).ker ^ 2 = ⊥
-    rw [Scheme.Hom.ker_comp_of_isIso]
+    rw [AlgebraicGeometry.Scheme.Hom.ker_comp_of_isIso]
     exact hker
 
 /-- **The `f^{-1}𝒪_Y`-algebra structure of `𝒜`, read on the chart diagrams**: the natural
@@ -294,11 +296,11 @@ transformation `Spec(𝒜(U)) ⟶ Spec((f^{-1}𝒪_Y)(U))` induced by the field 
 This is the chart-level form of the structure morphism `X' ⟶ Y` of the thickening that
 [Stacks Project, Tag 05ZT] produces. -/
 def chartSpecToBase : chartSpec B S hS E ⟶ inverseImageChartSpec B S hS f :=
-  Functor.whiskerRight (NatTrans.rightOp E.toBase.hom) Scheme.Spec
+  Functor.whiskerRight (NatTrans.rightOp E.toBase.hom) AlgebraicGeometry.Scheme.Spec
 
 /-- The structure morphism of the chart diagram, over a single chart. -/
 theorem chartSpecToBase_app (U : SmallEtale B S hS X.obj) :
-    (chartSpecToBase B S hS E).app U = Spec.map (E.toBase.hom.app (op U)) :=
+    (chartSpecToBase B S hS E).app U = AlgebraicGeometry.Spec.map (E.toBase.hom.app (op U)) :=
   rfl
 
 /-- **The inclusion of the chart diagram of `𝒪_X` into that of `𝒜` lies over the base**: the
@@ -316,8 +318,8 @@ theorem reductionChartSpec_comp_chartSpecToBase :
       (smallEtaleRingedToposHom B S hS f).fSharpInverseImage.hom :=
     congrArg (fun α : inverseImageStructureCommRingSheaf B S hS f ⟶
       (smallEtaleRingedTopos B S hS X).O => α.hom) E.toBase_π
-  change Functor.whiskerRight (NatTrans.rightOp E.π.hom) Scheme.Spec ≫
-      Functor.whiskerRight (NatTrans.rightOp E.toBase.hom) Scheme.Spec = _
+  change Functor.whiskerRight (NatTrans.rightOp E.π.hom) AlgebraicGeometry.Scheme.Spec ≫
+      Functor.whiskerRight (NatTrans.rightOp E.toBase.hom) AlgebraicGeometry.Scheme.Spec = _
   rw [← Functor.whiskerRight_comp, ← NatTrans.rightOp_comp, h]
   rfl
 
@@ -326,3 +328,4 @@ end SquareZeroExtension
 end AlgebraicGeometry.Space
 
 end
+end Stacks

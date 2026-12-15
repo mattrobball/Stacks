@@ -125,7 +125,7 @@ The source's "universal homeomorphism" is `AlgebraicGeometry.UniversalHomeomorph
 Being a universal homeomorphism is fppf local on the base. -/
 @[sga "1 VIII 4.6" "special case", sga "4 IV 8.5.5" "fppf target coverings"]
 public instance universalHomeomorphism_isLocalAtTarget_fppf :
-    MorphismProperty.IsLocalAtTarget (@UniversalHomeomorphism : MorphismProperty Scheme.{u})
+    MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.UniversalHomeomorphism : MorphismProperty Scheme.{u})
       Scheme.fppfPrecoverage :=
   isLocalAtTarget_fppfPrecoverage _
 

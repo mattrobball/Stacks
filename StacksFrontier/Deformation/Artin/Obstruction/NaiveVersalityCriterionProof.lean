@@ -93,9 +93,10 @@ universe-polymorphic, so they are composed again here.
 * [Stacks Project, Tag 0CXJ](https://stacks.math.columbia.edu/tag/0CXJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Artin
 
@@ -183,13 +184,13 @@ section Forward
 
 variable (Λ A : Type u) [CommRing Λ] [CommRing A] [Algebra Λ A]
   [IsNoetherianRing Λ] [Algebra.FiniteType Λ A]
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (toS : Spec (CommRingCat.of A) ⟶ S) (hA : B.Contains (Spec (CommRingCat.of A)))
   (baseMap : Spec (CommRingCat.of Λ) ⟶ S) [IsOpenImmersion baseMap]
   (hbase : Spec.map (CommRingCat.ofHom (algebraMap Λ A)) ≫ baseMap = toS)
-variable {X : Type v} [Category.{w} X] (p : X ⥤ BigFppfOver B S hS) (x : X)
+variable {X : Type v} [Category.{w} X] (p : X ⥤ AlgebraicGeometry.BigFppfOver B S hS) (x : X)
   (hx : p.obj x = algebraOver A B S hS toS hA)
-  (hp : p.IsFiberedInGroupoids) (hRS : SatisfiesRSStar B S hS p hp)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hRS : SatisfiesRSStar B S hS p hp)
   (hΩ : B.Contains (Spec (squareZeroRing A (differentialsModule Λ A))))
 variable (E : DerivedCategory (ModuleCat.{u} A))
   (hE : (DerivedCategory.TStructure.t (C := ModuleCat.{u} A)).minus E)
@@ -232,7 +233,7 @@ public theorem isVersalAt_of_derivedFibreHomologyMap_conditions
   have : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing Λ A
   subst hbase
   refine isVersalAt_of_forall_approximation Λ A B S hS _ baseMap rfl p hp x _ u₀ hu₀ ?_ ?_
-  · exact BigFppfSite.contains_spec_completedLocalRing B hA u₀
+  · exact AlgebraicGeometry.BigFppfSite.contains_spec_completedLocalRing B hA u₀
   · intro xR ζ hζ e g hg hbase' hclosed r hr hrbase algR hΛ hAR
     -- The `A`-algebra structure on the residue field of the complete local base, read off the
     -- presentation `g`.
@@ -288,7 +289,7 @@ public theorem isVersalAt_of_derivedFibreHomologyMap_conditions
     have hcomp : Function.Surjective (fun f : derivedNaiveCotangentComplex Λ A ⟶
         (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj
           (ModuleCat.of A (ResidueField ζ.base.R)) => ξ ≫ f) := by
-      refine surjective_comp_of_iso ξ
+      refine CategoryTheory.surjective_comp_of_iso ξ
         ((DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).mapIso
           ((uliftRestrictScalarsIso A (ResidueField ζ.base.R) ≪≫
             LinearEquiv.toModuleIso
@@ -336,17 +337,17 @@ public theorem isVersalAt_of_derivedFibreHomologyMap_conditions
       rw [hRHS]
       refine hLHS.trans ?_
       rfl
-    let Z := ((Functor.chosenPullbacks p).pullbackFunctor fmap).obj ⟨x, hx⟩
+    let Z := ((CategoryTheory.Functor.chosenPullbacks p).pullbackFunctor fmap).obj ⟨x, hx⟩
     have hextZ := key Z.val
       ((congrArg (Over.post B.inclusion).obj Z.property).trans
         (algebraOver_post_eq A (ResidueField ζ.base.R) B S hS q hAk Λ baseMap hiR))
-      ((Functor.chosenPullbacks p).map fmap ⟨x, hx⟩)
-      ((Functor.chosenPullbacks p).isStronglyCartesian fmap ⟨x, hx⟩).toIsHomLift
+      ((CategoryTheory.Functor.chosenPullbacks p).map fmap ⟨x, hx⟩)
+      ((CategoryTheory.Functor.chosenPullbacks p).isStronglyCartesian fmap ⟨x, hx⟩).toIsHomLift
       (extendsAtArtinianBase_of_exists_extends A (ResidueField ζ.base.R) B S hS q hAk p Λ
         baseMap hiR
         (⟨ModuleCat.of (ResidueField ζ.base.R) (ResidueField ζ.base.R), hkk⟩ :
           SiteModule (ResidueField ζ.base.R) B)
-        Z.property ((Functor.chosenPullbacks p).map fmap ⟨x, hx⟩) hA hx hp
+        Z.property ((CategoryTheory.Functor.chosenPullbacks p).map fmap ⟨x, hx⟩) hA hx hp
         (exists_extends_of_surjective_canonicalTangentMap Λ A (ResidueField ζ.base.R) B S hS q hA
           hAk p x hx hp hRS hΩ hkS hkk baseMap rfl htan))
     -- Rim--Schlessinger for the predeformation category of the closed fibre.
@@ -446,3 +447,4 @@ end Forward
 end Deformation.Artin
 
 end
+end Stacks

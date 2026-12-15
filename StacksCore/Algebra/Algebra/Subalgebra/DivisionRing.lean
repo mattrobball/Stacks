@@ -23,7 +23,8 @@ We also prove that a directed supremum of separable subalgebras is separable
 
 @[expose] public section
 
-open scoped IsMulCommutative Subalgebra
+namespace Stacks
+open scoped IsMulCommutative Subalgebra _root_.Subalgebra
 
 variable {k D : Type*} [Field k] [DivisionRing D] [Algebra k D]
 
@@ -50,14 +51,14 @@ canonical `Ring` instance, so no instance diamonds arise. -/
 noncomputable abbrev Subalgebra.divisionRingOfFinite [FiniteDimensional k D]
     (L : Subalgebra k D) : DivisionRing ↥L :=
   haveI : Nontrivial ↥L := ⟨1, 0, fun h ↦ one_ne_zero (α := D) (congrArg Subtype.val h)⟩
-  DivisionRing.ofIsUnitOrEqZero L.isUnit_or_eq_zero_of_finite
+  DivisionRing.ofIsUnitOrEqZero (isUnit_or_eq_zero_of_finite L)
 
 /-- A commutative subalgebra of a finite-dimensional division algebra is a field. Built over
 the canonical `CommRing` instance, so no instance diamonds arise. -/
 noncomputable abbrev Subalgebra.fieldOfIsMulCommutative [FiniteDimensional k D]
     (L : Subalgebra k D) [IsMulCommutative L] : Field ↥L :=
   haveI : Nontrivial ↥L := ⟨1, 0, fun h ↦ one_ne_zero (α := D) (congrArg Subtype.val h)⟩
-  Field.ofIsUnitOrEqZero L.isUnit_or_eq_zero_of_finite
+  Field.ofIsUnitOrEqZero (isUnit_or_eq_zero_of_finite L)
 
 /-! ### Directed suprema of separable subalgebras -/
 
@@ -81,6 +82,7 @@ theorem Subalgebra.isSeparable_iSup_of_directed {ι : Type*}
 /-! ### Koethe's theorem -/
 
 namespace JacobsonNoether
+open scoped _root_.JacobsonNoether
 
 variable (k D) in
 /-- The Zorn family for Koethe's theorem: commutative subalgebras of `D` that are separable
@@ -149,8 +151,8 @@ private lemma adjoin_insert_mem_S [FiniteDimensional k D] [IsMulCommutative L]
       ((Subalgebra.le_centralizer_iff_isMulCommutative L).2 inferInstance))
   set L' := Algebra.adjoin k (insert (x : D) (L : Set D))
   -- the tower of fields `k ⊆ L ⊆ L'`, with all algebra maps given by inclusions
-  let : Field ↥L := L.fieldOfIsMulCommutative
-  let : Field ↥L' := L'.fieldOfIsMulCommutative
+  let : Field ↥L := (Stacks.Subalgebra.fieldOfIsMulCommutative L)
+  let : Field ↥L' := (Stacks.Subalgebra.fieldOfIsMulCommutative L')
   let : Algebra ↥L ↥L' := (Subalgebra.inclusion hLL').toRingHom.toAlgebra
   have : IsScalarTower k ↥L ↥L' := IsScalarTower.of_algebraMap_eq fun _ ↦ Subtype.ext rfl
   have : Module.Finite ↥L ↥L' := Module.Finite.of_restrictScalars_finite k ↥L ↥L'
@@ -194,7 +196,7 @@ private lemma adjoin_insert_mem_S [FiniteDimensional k D] [IsMulCommutative L]
 
 end JacobsonNoether
 
-open JacobsonNoether in
+open JacobsonNoether _root_.JacobsonNoether in
 /-- **Koethe's theorem**: a finite-dimensional central division algebra `D` over a field `k`
 contains a *separable maximal subfield*, stated here as: there is a commutative subalgebra
 `L` that is self-centralizing — equivalently maximal commutative, by
@@ -229,16 +231,17 @@ theorem DivisionRing.exists_separable_maxSubfield [FiniteDimensional k D]
   have := hL.1.1
   have := hL.1.2
   -- step 2: the centralizer is a central division algebra over the field `L`
-  let : Field ↥L := L.fieldOfIsMulCommutative
+  let : Field ↥L := (Stacks.Subalgebra.fieldOfIsMulCommutative L)
   let : DivisionRing ↥(Subalgebra.centralizer k (L : Set D)) :=
-    (Subalgebra.centralizer k (L : Set D)).divisionRingOfFinite
+    (Stacks.Subalgebra.divisionRingOfFinite (Subalgebra.centralizer k (L : Set D)))
   have : Algebra.IsAlgebraic ↥L ↥(Subalgebra.centralizer k (L : Set D)) :=
     Algebra.IsAlgebraic.of_finite ↥L ↥(Subalgebra.centralizer k (L : Set D))
   -- step 3: Jacobson–Noether provides a separable element outside `L`
   obtain ⟨x, hx1, hx2⟩ := exists_separable_and_not_isCentral'
-    (L := ↥L) (D := ↥(Subalgebra.centralizer k (L : Set D))) (bot_ne_top h)
+    (L := ↥L) (D := ↥(Subalgebra.centralizer k (L : Set D))) (JacobsonNoether.bot_ne_top h)
   have hxL : (x : D) ∉ L := fun hxL ↦ hx1 (Algebra.mem_bot.2 ⟨⟨(x : D), hxL⟩, Subtype.ext rfl⟩)
   -- steps 4–5: adjoining `x` contradicts the maximality of `L`
   exact hxL (hL.2 (adjoin_insert_mem_S hx2)
     ((Set.subset_insert _ _).trans Algebra.subset_adjoin)
     (Algebra.subset_adjoin (Set.mem_insert _ _)))
+end Stacks

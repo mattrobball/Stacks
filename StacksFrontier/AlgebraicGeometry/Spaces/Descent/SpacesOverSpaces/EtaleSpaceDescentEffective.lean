@@ -37,15 +37,17 @@ descends to a sheaf `M` on `Y` with `f⁻¹ M ≅ h_U`. The inverse image `f⁻�
 * [Stacks Project, Tag 0GFW](https://stacks.math.columbia.edu/tag/0GFW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] uliftCategory in
 /-- **Étale descent data of spaces are effective along morphisms of sheaf descent.** If descent
@@ -57,8 +59,8 @@ theorem etaleSpaceDescentEffectiveOfSheafDescent :
     EtaleSpaceDescentEffectiveOfSheafDescent B S hS := by
   intro X Y f hdescent D hD
   let Φ := (spacesEtalePseudofunctor B S hS).toDescentData (fun _ : Unit ↦ f)
-  let DG := ((spacesEtaleYonedaStrongTrans B S hS).descentDataFunctor (fun _ : Unit ↦ f)).obj
-    (D.toSpacesEtaleDescentData hD).uliftObj.{u + 2}
+  let DG := ((CategoryTheory.Pseudofunctor.StrongTrans.descentDataFunctor (spacesEtaleYonedaStrongTrans B S hS) (fun _ : Unit ↦ f))).obj
+    (CategoryTheory.Pseudofunctor.DescentData.uliftObj.{u + 2} (D.toSpacesEtaleDescentData hD))
   let M := Φ.objPreimage DG
   let eM : Φ.obj M ≅ DG := Φ.objObjPreimageIso DG
   have hfaith : ((spacesEtalePseudofunctor B S hS).map f.op.toLoc).toFunctor.Faithful :=
@@ -77,3 +79,4 @@ theorem etaleSpaceDescentEffectiveOfSheafDescent :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

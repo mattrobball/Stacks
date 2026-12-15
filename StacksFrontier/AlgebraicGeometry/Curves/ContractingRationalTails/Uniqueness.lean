@@ -40,9 +40,10 @@ of `Y` (`AlgebraicGeometry.isRationalTail_of_finrank_globalSections_intersection
 * [Stacks Project, Tag 0E3J](https://stacks.math.columbia.edu/tag/0E3J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.TopologicalSpace
 open Stacks.Curves.StableModel
 
 universe u
@@ -105,12 +106,12 @@ private theorem support_ker_eq_range {W Y : Scheme.{u}} (f : W ⟶ Y) [IsProper 
 
 /-- The scheme-theoretic image of an integral scheme under a proper morphism to a scheme of
 dimension at most one is an integral curve, unless the image is a point. -/
-theorem isIntegral_ker_and_topologicalKrullDim_eq_one {T Y : Scheme.{u}} [IsIntegral T]
+theorem isIntegral_ker_and_topologicalKrullDim_eq_one {T Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral T]
     (h : T ⟶ Y) [IsProper h] (hYdim : topologicalKrullDim Y ≤ 1)
     (hns : ¬ (Set.range h).Subsingleton) :
-    IsIntegral h.ker.subscheme ∧ topologicalKrullDim h.ker.subscheme = 1 := by
+    AlgebraicGeometry.IsIntegral h.ker.subscheme ∧ topologicalKrullDim h.ker.subscheme = 1 := by
   have hsupp := support_ker_eq_range h
-  have : IsReduced h.ker.subscheme := Scheme.Hom.isReduced_image h
+  have : AlgebraicGeometry.IsReduced h.ker.subscheme := Scheme.Hom.isReduced_image h
   have : IrreducibleSpace h.ker.subscheme :=
     Scheme.IdealSheafData.irreducibleSpace_subscheme Y h.ker (by
       rw [Scheme.IdealSheafData.range_subschemeι, hsupp, ← Set.image_univ]
@@ -154,7 +155,7 @@ theorem genus_eq_zero_of_finsum_finrank_unit_eq {Y : Scheme.{u}} (gY : Y ⟶ Spe
 dimension at most one, proper over `k`, such that `D ∩ Z` has dimension zero and
 `χ(𝒪_Y) = χ(𝒪_Z)`. Then `χ(𝒪_{D ∩ Y'}) ≤ χ(𝒪_D)`, where `Y'` is the closure of `Y ∖ D`. -/
 theorem finsum_finrank_unit_intersection_le {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k))
-    [IsProper gY] [IsReduced Y] (hYdim : topologicalKrullDim Y ≤ 1) {D Z : Y.IdealSheafData}
+    [IsProper gY] [AlgebraicGeometry.IsReduced Y] (hYdim : topologicalKrullDim Y ≤ 1) {D Z : Y.IdealSheafData}
     (hcov : ∀ y : Y, y ∈ (D.support : Set Y) ∨ y ∈ (Z.support : Set Y))
     (hdim : topologicalKrullDim (D ⊔ Z).subscheme ≤ 0)
     (hYZ : (∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k gY
@@ -201,7 +202,7 @@ closed subscheme with `χ(𝒪_{D ∩ Y'}) ≤ χ(𝒪_D)`, where `Y'` is the cl
 one `k'`-point and `D` has genus zero. -/
 theorem isRationalTail_of_finsum_finrank_unit_le {Y : Scheme.{u}} (gY : Y ⟶ Spec (.of k))
     [IsProper gY] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ gY.appTop)]
-    (hYdim : topologicalKrullDim Y ≤ 1) (D : Y.IdealSheafData) [IsIntegral D.subscheme]
+    (hYdim : topologicalKrullDim Y ≤ 1) (D : Y.IdealSheafData) [AlgebraicGeometry.IsIntegral D.subscheme]
     (hDdim : topologicalKrullDim D.subscheme = 1) (hDY : (D.support : Set Y) ≠ Set.univ)
     (hχ : ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k
         ((D ⊔ complementaryCurveIdeal D).subschemeι ≫ gY)
@@ -213,7 +214,7 @@ theorem isRationalTail_of_finsum_finrank_unit_le {Y : Scheme.{u}} (gY : Y ⟶ Sp
   have : IsProper (Y ↘ Spec (.of k)) := inferInstanceAs (IsProper gY)
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian gY
   have : CompactSpace Y := QuasiCompact.compactSpace_of_compactSpace gY
-  have : IsNoetherian Y := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian Y := ⟨⟩
   have : ConnectedSpace Y := connectedSpace_of_isIso_globalSections k gY
   set fD := D.subschemeι ≫ gY
   let : Field Γ(D.subscheme, ⊤) := (isField_of_universallyClosed k fD).toField
@@ -289,19 +290,19 @@ theorem subsingleton_range_of_isRationalTail_of_forall_not_isRationalTail {X Y :
   have : IsProper c := IsProper.of_comp c gY
   have hiso : ∀ U : Y.Opens, IsIso (c.app U) :=
     Stacks.Curves.DualizingPullback.isIso_app_of_isIso_unitToPushforwardObjUnit c hO
-  have : Surjective c := c.surjective_of_isIso_app hiso
-  have : IsIntegral C.subscheme := hC.isIntegral
+  have : Surjective c := (AlgebraicGeometry.Scheme.Hom.surjective_of_isIso_app c hiso)
+  have : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   have hCdim := Stacks.Curves.topologicalKrullDim_subscheme_eq_one_of_isRationalTail k X hdim C hC
   have : IsLocallyNoetherian C.subscheme :=
     LocallyOfFiniteType.isLocallyNoetherian (C.subschemeι ≫ (X ↘ Spec (.of k)))
   have : CompactSpace C.subscheme :=
     QuasiCompact.compactSpace_of_compactSpace (C.subschemeι ≫ (X ↘ Spec (.of k)))
-  have : IsNoetherian C.subscheme := ⟨⟩
+  have : AlgebraicGeometry.IsNoetherian C.subscheme := ⟨⟩
   set h := C.subschemeι ≫ c
-  have : IsFinite h := h.isFinite_of_not_subsingleton_range hCdim.le hns
+  have : IsFinite h := (AlgebraicGeometry.Scheme.Hom.isFinite_of_not_subsingleton_range h hCdim.le hns)
   let : Y.Over (Spec (.of k)) := ⟨gY⟩
   have : IsProper (Y ↘ Spec (.of k)) := inferInstanceAs (IsProper gY)
-  have : IsReduced Y := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y hYnodal
+  have : AlgebraicGeometry.IsReduced Y := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y hYnodal
   have := isIso_globalSections_of_comp k c gY hcomp (hiso ⊤)
   obtain ⟨_, hDdim⟩ := isIntegral_ker_and_topologicalKrullDim_eq_one h hYdim.le hns
   set Z := ((complementaryCurveIdeal C).subschemeι ≫ c).ker
@@ -430,10 +431,10 @@ theorem existsUnique_iso {X Y₁ Y₂ : Scheme.{u}} {fX : X ⟶ Spec (.of k)}
     intro Y Y' fY fY' c hseq _ a b hab
     let : Y.Over (Spec (.of k)) := ⟨fY⟩
     have : IsProper (Y ↘ Spec (.of k)) := hseq.isProper_target hdim hnodal
-    have : IsReduced Y := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y
+    have : AlgebraicGeometry.IsReduced Y := Stacks.Curves.isReduced_of_hasAtWorstNodalSingularities k Y
       (hseq.hasAtWorstNodalSingularities_target hdim hnodal)
-    have : IsDominant c := c.isDominant_of_isIso_unitToPushforwardObjUnit
-      (hseq.isIso_unitToPushforwardObjUnit hdim hnodal)
+    have : IsDominant c := (AlgebraicGeometry.Scheme.Hom.isDominant_of_isIso_unitToPushforwardObjUnit c
+      (hseq.isIso_unitToPushforwardObjUnit hdim hnodal))
     exact ext_of_isDominant_of_isSeparated fY'
       (ext_of_isDominant c (by rw [← Category.assoc, ← Category.assoc, hab])) c hab
   have h12 : d ≫ d' = 𝟙 Y₁ := hext hseq₁ (inferInstance : IsProper fY₁)
@@ -448,3 +449,4 @@ end IsIteratedContractionOfRationalTails
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -58,9 +58,10 @@ its own.
 * [Stacks Project, Tag 003V](https://stacks.math.columbia.edu/tag/003V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open Stacks.Frobenius
 
 namespace CategoryTheory
@@ -146,10 +147,11 @@ lemma Functor.coreRightUnit (mF mFE : C ⥤ D) (mE : D ⥤ D)
 end CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
+variable (B : BigHSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (p : ℕ) [Fact p.Prime]
   (hpS : IsInCharacteristic S p)
 
 include hpS
@@ -171,7 +173,7 @@ def frobeniusColimitModuleCorePseudofunctor :
     (fun {_ _ _} f g =>
       Cat.Hom.isoMk (bigHFrobeniusColimitPullbackComp B S hS p hpS f g).core.symm)
     (fun {_ _ _ _} f g h =>
-      Cat.map₂_associator_of_pentagon
+      CategoryTheory.Cat.map₂_associator_of_pentagon
         (bigHFrobeniusColimitPullback B S hS p hpS f).core
         (bigHFrobeniusColimitPullback B S hS p hpS g).core
         (bigHFrobeniusColimitPullback B S hS p hpS h).core
@@ -182,10 +184,10 @@ def frobeniusColimitModuleCorePseudofunctor :
         (bigHFrobeniusColimitPullbackComp B S hS p hpS g h).core
         (bigHFrobeniusColimitPullbackComp B S hS p hpS f (g ≫ h)).core
         (bigHFrobeniusColimitPullbackComp B S hS p hpS (f ≫ g) h).core
-        (Functor.corePentagon _ _ _ _ _ _ _ _ _ _
+        (CategoryTheory.Functor.corePentagon _ _ _ _ _ _ _ _ _ _
           (bigHFrobeniusColimitPullbackComp_assoc B S hS p hpS f g h)))
     (fun {b₀ b₁} f =>
-      Cat.map₂_left_unitor_of_unit
+      CategoryTheory.Cat.map₂_left_unitor_of_unit
         (bigHFrobeniusColimitPullback B S hS p hpS (𝟙 b₀)).core
         (bigHFrobeniusColimitPullback B S hS p hpS f).core
         (bigHFrobeniusColimitPullback B S hS p hpS (𝟙 b₀ ≫ f)).core
@@ -194,10 +196,10 @@ def frobeniusColimitModuleCorePseudofunctor :
         (congrArg Functor.core
           (congrArg (fun x : b₀ ⟶ b₁ => bigHFrobeniusColimitPullback B S hS p hpS x)
             (Category.id_comp f)))
-        (Functor.coreLeftUnit _ _ _ _ _ _
+        (CategoryTheory.Functor.coreLeftUnit _ _ _ _ _ _
           (bigHFrobeniusColimitPullbackId_comp B S hS p hpS f)))
     (fun {b₀ b₁} f =>
-      Cat.map₂_right_unitor_of_unit
+      CategoryTheory.Cat.map₂_right_unitor_of_unit
         (bigHFrobeniusColimitPullback B S hS p hpS f).core
         (bigHFrobeniusColimitPullback B S hS p hpS (f ≫ 𝟙 b₁)).core
         (bigHFrobeniusColimitPullback B S hS p hpS (𝟙 b₁)).core
@@ -206,7 +208,7 @@ def frobeniusColimitModuleCorePseudofunctor :
         (congrArg Functor.core
           (congrArg (fun x : b₀ ⟶ b₁ => bigHFrobeniusColimitPullback B S hS p hpS x)
             (Category.comp_id f)))
-        (Functor.coreRightUnit _ _ _ _ _ _
+        (CategoryTheory.Functor.coreRightUnit _ _ _ _ _ _
           (bigHFrobeniusColimitPullbackComp_id B S hS p hpS f)))
 
 /-- **Being finite locally free**, as a property of the objects of the groupoids of
@@ -253,7 +255,7 @@ instance isGroupoid_frobeniusColimitModuleCoreObj (U : (BigHOver B S hS)ᵒᵖ) 
 groupoid is a groupoid, the inclusion of a full subcategory being fully faithful. -/
 instance isGroupoid_frobeniusColimitCoreFiniteLocallyFreeObj (U : (BigHOver B S hS)ᵒᵖ) :
     IsGroupoid ((frobeniusColimitCoreFiniteLocallyFree B S hS p hpS).Obj ⟨U⟩) :=
-  isGroupoid_of_fullyFaithful
+  CategoryTheory.isGroupoid_of_fullyFaithful
     (ObjectProperty.ι ((frobeniusColimitCoreFiniteLocallyFree B S hS p hpS).prop ⟨U⟩))
 
 /-- **Each category of the pseudofunctor in groupoids of Stacks Tag 0EXE really is a groupoid.**
@@ -279,12 +281,13 @@ def frobeniusVectorBundleGroupoidFiberEquiv (U : BigHOver B S hS) :
 fibred category, by the Grothendieck construction, and each of its fibres is equivalent to the
 groupoid the pseudofunctor assigns, so Stacks Tag 003V applies. -/
 theorem frobeniusVectorBundleGroupoidFibration_isFiberedInGroupoids :
-    (frobeniusVectorBundleGroupoidFibration B S hS p hpS).IsFiberedInGroupoids :=
-  Functor.IsFiberedInGroupoids.mk' fun U =>
-    isGroupoid_of_equivalence
+    (CategoryTheory.Functor.IsFiberedInGroupoids (frobeniusVectorBundleGroupoidFibration B S hS p hpS)) :=
+  CategoryTheory.Functor.IsFiberedInGroupoids.mk' fun U =>
+    CategoryTheory.isGroupoid_of_equivalence
       (Functor.Fiber.inducedFunctor (Pseudofunctor.CoGrothendieck.comp_const
         (frobeniusVectorBundleGroupoidPseudofunctor B S hS p hpS) U)).asEquivalence
 
 end AlgebraicGeometry
 
 end
+end Stacks

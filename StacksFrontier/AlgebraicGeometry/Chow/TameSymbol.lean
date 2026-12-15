@@ -91,13 +91,13 @@ def rationalFunctionsIntegralComponentEquiv {X : Scheme.{u}} (x : X) :
 
 /-- The units of `R(X)`, transported to the units of the function field of `X` (the fraction
 field of each local ring `𝒪_{X, ξ}`). -/
-def rationalFunctionsUnitsEquivFunctionField (X : Scheme.{u}) [IsIntegral X] :
+def rationalFunctionsUnitsEquivFunctionField (X : Scheme.{u}) [AlgebraicGeometry.IsIntegral X] :
     (rationalFunctions X)ˣ ≃* X.functionFieldˣ :=
   Units.mapEquiv (rationalFunctionsEquivFunctionField X).val.toMulEquiv
 
 section
 
-variable {X : Scheme.{u}} [IsIntegral X] (x : X)
+variable {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X] (x : X)
 
 /-- The units of `R(Z_ξ)`, transported to the units of the residue field of `𝒪_{X, ξ}`. -/
 def rationalFunctionsUnitsIntegralComponentEquiv :

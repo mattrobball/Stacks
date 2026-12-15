@@ -65,66 +65,68 @@ along a further morphism of the site is constant.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite ProetaleWContractible
 
 universe t w v' u' u
 
 namespace AlgebraicGeometry.Scheme.ProEt
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.ProEt
 
 section Sections
 
-variable {S : Scheme.{u}}
+variable {S : AlgebraicGeometry.Scheme.{u}}
 
 /-- A sieve on an object of `S_proét` whose underlying scheme has empty underlying space is
 covering: the empty family is a pro-étale covering of such a scheme. -/
 theorem bot_mem_topology_of_isEmpty (Z : S.ProEt) (hZ : IsEmpty Z.left) :
-    (⊥ : Sieve Z) ∈ ProEt.topology S Z := by
+    (⊥ : Sieve Z) ∈ AlgebraicGeometry.Scheme.ProEt.topology S Z := by
   rw [← Sieve.generate_bot]
   refine Precoverage.generate_mem_toGrothendieck ?_
-  change (⊥ : Presieve Z).map (ProEt.forget S ⋙ Over.forget S) ∈
-    Scheme.proetalePrecoverage.coverings Z.left
+  change (⊥ : Presieve Z).map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) ∈
+    AlgebraicGeometry.Scheme.proetalePrecoverage.coverings Z.left
   rw [Presieve.map_bot]
-  exact Scheme.bot_mem_propQCPrecoverage (P := @WeaklyEtale) Z.left
+  exact AlgebraicGeometry.Scheme.bot_mem_propQCPrecoverage (P := @AlgebraicGeometry.WeaklyEtale) Z.left
 
 /-- **Sections over a w-contractible affine are exact.** Let `W` be an affine object of
 `S_proét` whose ring of global sections is w-contractible. A locally surjective morphism of
 sheaves of types on `S_proét`, in any universe, is surjective on sections over `W`. -/
-theorem surjective_app_of_isWContractible (W : S.ProEt) [IsAffine W.left]
+theorem surjective_app_of_isWContractible (W : S.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
-    {F G : Sheaf (ProEt.topology S) (Type t)} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
+    {F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) (Type t)} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op W)) :=
-  GrothendieckTopology.surjective_sections_of_clopenRefinements _
-    (ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ bot_mem_topology_of_isEmpty Z hZ)
-    (fun _ hf ↦ (ProEt.forget S ⋙ Over.forget S).mono_of_mono_map hf)
+  CategoryTheory.GrothendieckTopology.surjective_sections_of_clopenRefinements _
+    (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ bot_mem_topology_of_isEmpty Z hZ)
+    (fun _ hf ↦ (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map hf)
     (exists_clopenRefinement_of_isWContractible W hW) F G φ hφ
 
 /-- **Sections over a w-contractible affine are exact, on its slice site.** Let `W` be an affine
 object of `S_proét` whose ring of global sections is w-contractible. A locally surjective
 morphism of sheaves of types on the slice site `S_proét/W`, in any universe, is surjective on
 sections over the final object `W ⟶ W`. -/
-theorem surjective_app_over_of_isWContractible (W : S.ProEt) [IsAffine W.left]
+theorem surjective_app_over_of_isWContractible (W : S.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
-    {F G : Sheaf ((ProEt.topology S).over W) (Type t)} (φ : F ⟶ G)
+    {F G : Sheaf ((AlgebraicGeometry.Scheme.ProEt.topology S).over W) (Type t)} (φ : F ⟶ G)
     (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op (Over.mk (𝟙 W)))) :=
-  GrothendieckTopology.surjective_sections_over_of_clopenRefinements _
-    (ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ bot_mem_topology_of_isEmpty Z hZ)
-    (fun _ hf ↦ (ProEt.forget S ⋙ Over.forget S).mono_of_mono_map hf)
+  CategoryTheory.GrothendieckTopology.surjective_sections_over_of_clopenRefinements _
+    (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) W (fun Z hZ ↦ bot_mem_topology_of_isEmpty Z hZ)
+    (fun _ hf ↦ (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map hf)
     (exists_clopenRefinement_of_isWContractible W hW) φ hφ
 
 /-- **Sections over a w-contractible affine are exact**, for sheaves with values in a concrete
 category `A` whose forgetful functor carries sheaves to sheaves (for instance modules or abelian
 groups). A locally surjective morphism of such sheaves on `S_proét` is surjective on sections
 over an affine object `W` with w-contractible ring of global sections. -/
-theorem surjective_app_of_isWContractible_of_concrete (W : S.ProEt) [IsAffine W.left]
+theorem surjective_app_of_isWContractible_of_concrete (W : S.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
     {A : Type u'} [Category.{v'} A] {FA : A → A → Type*} {CA : A → Type w}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
-    [(ProEt.topology S).HasSheafCompose (CategoryTheory.forget A)]
-    {F G : Sheaf (ProEt.topology S) A} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
+    [(AlgebraicGeometry.Scheme.ProEt.topology S).HasSheafCompose (CategoryTheory.forget A)]
+    {F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) A} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
     Function.Surjective (φ.hom.app (op W)) := by
   have hφ' : Sheaf.IsLocallySurjective
-      ((sheafCompose (ProEt.topology S) (CategoryTheory.forget A)).map φ) := by
+      ((sheafCompose (AlgebraicGeometry.Scheme.ProEt.topology S) (CategoryTheory.forget A)).map φ) := by
     rw [← Sheaf.isLocallySurjective_sheafToPresheaf_map_iff]
     exact (Presheaf.isLocallySurjective_iff_whisker_forget _ φ.hom).mp
       ((Sheaf.isLocallySurjective_sheafToPresheaf_map_iff φ).mpr hφ)
@@ -133,9 +135,9 @@ theorem surjective_app_of_isWContractible_of_concrete (W : S.ProEt) [IsAffine W.
 /-- **An affine object of `S_proét` with w-contractible global sections is weakly
 contractible** (Stacks 090L): every locally surjective morphism of sheaves of sets, valued in
 the morphism universe of the site, is surjective on sections over it. -/
-theorem isWeaklyContractible_of_isWContractible (W : S.ProEt) [IsAffine W.left]
+theorem isWeaklyContractible_of_isWContractible (W : S.ProEt) [AlgebraicGeometry.IsAffine W.left]
     (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) :
-    (ProEt.topology S).IsWeaklyContractible W :=
+    (CategoryTheory.GrothendieckTopology.IsWeaklyContractible (AlgebraicGeometry.Scheme.ProEt.topology S) W) :=
   fun _ _ φ hφ ↦ surjective_app_of_isWContractible W hW φ hφ
 
 /-- **Sections over a weakly contractible affine scheme are exact.** Let `X` be an affine scheme
@@ -143,15 +145,15 @@ which is weakly contractible as an object of the big pro-étale site (Stacks 090
 surjective morphism of sheaves on `X_proét` with values in a concrete category whose forgetful
 functor preserves sheaves is surjective on global sections, that is, on sections over the final
 object `X ⟶ X` of `X_proét`. -/
-theorem surjective_app_mk_id_of_isWeaklyContractibleObj {X : Scheme.{u}} [IsAffine X]
+theorem surjective_app_mk_id_of_isWeaklyContractibleObj {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X)
     {A : Type u'} [Category.{v'} A] {FA : A → A → Type*} {CA : A → Type w}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
-    [(ProEt.topology X).HasSheafCompose (CategoryTheory.forget A)]
-    {F G : Sheaf (ProEt.topology X) A} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
-    Function.Surjective (φ.hom.app (op (ProEt.mk (𝟙 X)))) :=
-  have : IsAffine (ProEt.mk (𝟙 X)).left := inferInstanceAs (IsAffine X)
-  surjective_app_of_isWContractible_of_concrete (ProEt.mk (𝟙 X))
+    [(AlgebraicGeometry.Scheme.ProEt.topology X).HasSheafCompose (CategoryTheory.forget A)]
+    {F G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology X) A} (φ : F ⟶ G) (hφ : Sheaf.IsLocallySurjective φ) :
+    Function.Surjective (φ.hom.app (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) :=
+  have : AlgebraicGeometry.IsAffine (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)).left := inferInstanceAs (AlgebraicGeometry.IsAffine X)
+  surjective_app_of_isWContractible_of_concrete (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X))
     (isWContractible_of_isWeaklyContractible X hX) φ hφ
 
 /-- **Global sections over a weakly contractible affine scheme are an exact functor** on
@@ -159,12 +161,12 @@ sheaves of modules on `X_proét`: they preserve finite limits as every evaluatio
 and they preserve epimorphisms because an epimorphism of sheaves of modules is locally
 surjective, hence surjective on global sections
 (`AlgebraicGeometry.Scheme.ProEt.surjective_app_mk_id_of_isWeaklyContractibleObj`). -/
-theorem preservesFiniteColimits_sheafSections_mk_id {X : Scheme.{u}} [IsAffine X]
+theorem preservesFiniteColimits_sheafSections_mk_id {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X]
     (hX : IsWeaklyContractibleObj X) (R : Type (max (u + 1) w)) [Ring R] :
-    PreservesFiniteColimits ((sheafSections (ProEt.topology X)
-      (ModuleCat.{max (u + 1) w} R)).obj (op (ProEt.mk (𝟙 X)))) := by
-  let E := (sheafSections (ProEt.topology X) (ModuleCat.{max (u + 1) w} R)).obj
-    (op (ProEt.mk (𝟙 X)))
+    PreservesFiniteColimits ((sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X)
+      (ModuleCat.{max (u + 1) w} R)).obj (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))) := by
+  let E := (sheafSections (AlgebraicGeometry.Scheme.ProEt.topology X) (ModuleCat.{max (u + 1) w} R)).obj
+    (op (AlgebraicGeometry.Scheme.ProEt.mk (𝟙 X)))
   have : E.Additive := E.additive_of_preserves_binary_products
   have : E.PreservesEpimorphisms := ⟨fun {F G} φ _ => by
     have hφ : Sheaf.IsLocallySurjective φ :=
@@ -176,7 +178,7 @@ theorem preservesFiniteColimits_sheafSections_mk_id {X : Scheme.{u}} [IsAffine X
 
 /-- Over an object of `S_proét` whose underlying scheme is empty, a sheaf of types has at most
 one section. -/
-theorem subsingleton_sections_of_isEmpty (G : Sheaf (ProEt.topology S) (Type t)) (Z : S.ProEt)
+theorem subsingleton_sections_of_isEmpty (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) (Type t)) (Z : S.ProEt)
     (hZ : IsEmpty Z.left) : Subsingleton (G.obj.obj (op Z)) :=
   ⟨fun _ _ => ((isSheaf_iff_isSheaf_of_type _ G.obj).mp G.property _
     (bot_mem_topology_of_isEmpty Z hZ)).isSeparatedFor.ext fun _ _ h => h.elim⟩
@@ -184,9 +186,9 @@ theorem subsingleton_sections_of_isEmpty (G : Sheaf (ProEt.topology S) (Type t))
 /-- **Sections over a clopen decomposition.** For a finite decomposition of the underlying scheme
 of an object `W` of `S_proét` into disjoint clopen subschemes `W_i`, the sections over `W` of a
 sheaf of types are exactly the families of sections over the `W_i`. -/
-theorem bijective_restrict_clopenDecomposition (G : Sheaf (ProEt.topology S) (Type t))
-    (W : S.ProEt) {n : ℕ} {U : Fin n → Scheme.{u}} (f : (i : Fin n) → U i ⟶ W.left)
-    (hdec : IsClopenDecompositionCover U f) (hf : ∀ i, WeaklyEtale (f i ≫ W.hom)) :
+theorem bijective_restrict_clopenDecomposition (G : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) (Type t))
+    (W : S.ProEt) {n : ℕ} {U : Fin n → AlgebraicGeometry.Scheme.{u}} (f : (i : Fin n) → U i ⟶ W.left)
+    (hdec : IsClopenDecompositionCover U f) (hf : ∀ i, AlgebraicGeometry.WeaklyEtale (f i ≫ W.hom)) :
     Function.Bijective (fun (x : G.obj.obj (op W)) (i : Fin n) =>
       G.obj.map (clopenDecompositionHom W f hf i).op x) := by
   have hG := (isSheaf_iff_isSheaf_of_type _ G.obj).mp G.property
@@ -198,13 +200,13 @@ theorem bijective_restrict_clopenDecomposition (G : Sheaf (ProEt.topology S) (Ty
   · by_cases h : i = j
     · subst h
       have : Mono (clopenDecompositionHom W f hf i) :=
-        (ProEt.forget S ⋙ Over.forget S).mono_of_mono_map (hdec.openImmersion i).mono
+        (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).mono_of_mono_map (hdec.openImmersion i).mono
       rw [cancel_mono] at hij
       rw [hij]
     · have : IsEmpty Z.left := ⟨fun z => by
-        have h1 : (f i).base (((ProEt.forget S ⋙ Over.forget S).map gi).base z) =
-            (f j).base (((ProEt.forget S ⋙ Over.forget S).map gj).base z) := by
-          have := congrArg (fun g => ((ProEt.forget S ⋙ Over.forget S).map g).base z) hij
+        have h1 : (f i).base (((AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map gi).base z) =
+            (f j).base (((AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map gj).base z) := by
+          have := congrArg (fun g => ((AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S).map g).base z) hij
           simp only [Functor.map_comp] at this
           exact this
         exact Set.disjoint_left.mp (hdec.disjoint i j h) ⟨_, rfl⟩ ⟨_, h1.symm⟩⟩
@@ -215,31 +217,31 @@ end Sections
 
 section LocallyConstant
 
-variable {S : Scheme.{u}} {D : Type u'} [Category.{v'} D] [HasLimitsOfSize.{u, u + 1} D]
-  [∀ U : S.ProEt, HasWeakSheafify ((ProEt.topology S).over U) D]
+variable {S : AlgebraicGeometry.Scheme.{u}} {D : Type u'} [Category.{v'} D] [HasLimitsOfSize.{u, u + 1} D]
+  [∀ U : S.ProEt, HasWeakSheafify ((AlgebraicGeometry.Scheme.ProEt.topology S).over U) D]
 
 /-- The restriction of a sheaf on `S_proét` which is constant over `U` to an object `V` with a
 morphism `V ⟶ U` is constant: restricting along `V ⟶ U` carries the constant sheaf on the
 slice over `U` to the constant sheaf on the slice over `V`. -/
 theorem isConstant_overPullback_of_hom {U V : S.ProEt} (g : V ⟶ U)
-    (F : Sheaf (ProEt.topology S) D)
-    (hF : Sheaf.IsConstant ((ProEt.topology S).over U)
-      (((ProEt.topology S).overPullback D U).obj F)) :
-    Sheaf.IsConstant ((ProEt.topology S).over V)
-      (((ProEt.topology S).overPullback D V).obj F) := by
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) D)
+    (hF : Sheaf.IsConstant ((AlgebraicGeometry.Scheme.ProEt.topology S).over U)
+      (((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback D U).obj F)) :
+    Sheaf.IsConstant ((AlgebraicGeometry.Scheme.ProEt.topology S).over V)
+      (((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback D V).obj F) := by
   obtain ⟨E, ⟨φ⟩⟩ := hF.mem_essImage
-  exact ⟨E, ⟨(Stacks.ConstantSheaf.mapPullbackConstantSheafIso (ProEt.topology S) D g).app E ≪≫
-    ((ProEt.topology S).overMapPullback D g).mapIso φ⟩⟩
+  exact ⟨E, ⟨(Stacks.ConstantSheaf.mapPullbackConstantSheafIso (AlgebraicGeometry.Scheme.ProEt.topology S) D g).app E ≪≫
+    ((AlgebraicGeometry.Scheme.ProEt.topology S).overMapPullback D g).mapIso φ⟩⟩
 
 /-- A sheaf which is constant over each `X i` is constant over every object `V` whose structure
 map to `W` factors through some `g i`. -/
 private theorem isConstant_overPullback_of_mem_ofArrows {W V : S.ProEt} {I : Type*}
     {X : I → S.ProEt} {g : ∀ i, X i ⟶ W} {h : V ⟶ W} (hh : (Sieve.ofArrows X g).arrows h)
-    (F : Sheaf (ProEt.topology S) D)
-    (hconst : ∀ i, Sheaf.IsConstant ((ProEt.topology S).over (X i))
-      (((ProEt.topology S).overPullback D (X i)).obj F)) :
-    Sheaf.IsConstant ((ProEt.topology S).over V)
-      (((ProEt.topology S).overPullback D V).obj F) := by
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) D)
+    (hconst : ∀ i, Sheaf.IsConstant ((AlgebraicGeometry.Scheme.ProEt.topology S).over (X i))
+      (((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback D (X i)).obj F)) :
+    Sheaf.IsConstant ((AlgebraicGeometry.Scheme.ProEt.topology S).over V)
+      (((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback D V).obj F) := by
   obtain ⟨j, h, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hh
   exact isConstant_overPullback_of_hom h F (hconst j)
 
@@ -248,12 +250,12 @@ affine.** Let `W` be an affine object of `S_proét` whose ring of global section
 w-contractible. Every locally constant sheaf on `S_proét` is constant on each member of some
 finite decomposition of `W` into disjoint clopen subschemes `W_i ⟶ W`. -/
 theorem exists_clopenDecomposition_isConstant_of_isLocallyConstant (W : S.ProEt)
-    [IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
-    (F : Sheaf (ProEt.topology S) D) [hF : Stacks.ConstantSheaf.IsLocallyConstant _ F] :
-    ∃ (n : ℕ) (U : Fin n → Scheme.{u}) (f : (i : Fin n) → U i ⟶ W.left)
-      (_ : IsClopenDecompositionCover U f) (hf : ∀ i, WeaklyEtale (f i ≫ W.hom)),
-      ∀ i, Sheaf.IsConstant ((ProEt.topology S).over (clopenDecompositionObj W f hf i))
-        (((ProEt.topology S).overPullback D (clopenDecompositionObj W f hf i)).obj F) := by
+    [AlgebraicGeometry.IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤))
+    (F : Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) D) [hF : Stacks.ConstantSheaf.IsLocallyConstant _ F] :
+    ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.Scheme.{u}) (f : (i : Fin n) → U i ⟶ W.left)
+      (_ : IsClopenDecompositionCover U f) (hf : ∀ i, AlgebraicGeometry.WeaklyEtale (f i ≫ W.hom)),
+      ∀ i, Sheaf.IsConstant ((AlgebraicGeometry.Scheme.ProEt.topology S).over (clopenDecompositionObj W f hf i))
+        (((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback D (clopenDecompositionObj W f hf i)).obj F) := by
   obtain ⟨I, X, g, hcov, hconst⟩ := hF.exists_cover W
   obtain ⟨n, U, f, hdec, hf, hR⟩ :=
     exists_clopenDecomposition_of_isWContractible W hW _ hcov
@@ -265,13 +267,13 @@ of global sections is w-contractible, and let `F k`, for `k` in a finite type, b
 constant sheaves on `S_proét`. Then there is a finite decomposition of `W` into disjoint clopen
 subschemes `W_i ⟶ W` such that every `F k` is constant on every `W_i`. -/
 theorem exists_clopenDecomposition_forall_isConstant_of_isLocallyConstant (W : S.ProEt)
-    [IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) {ι : Type*} [Finite ι]
-    (F : ι → Sheaf (ProEt.topology S) D)
+    [AlgebraicGeometry.IsAffine W.left] (hW : IsWContractible.{u, u} Γ(W.left, ⊤)) {ι : Type*} [Finite ι]
+    (F : ι → Sheaf (AlgebraicGeometry.Scheme.ProEt.topology S) D)
     (hF : ∀ k, Stacks.ConstantSheaf.IsLocallyConstant _ (F k)) :
-    ∃ (n : ℕ) (U : Fin n → Scheme.{u}) (f : (i : Fin n) → U i ⟶ W.left)
-      (_ : IsClopenDecompositionCover U f) (hf : ∀ i, WeaklyEtale (f i ≫ W.hom)),
-      ∀ i k, Sheaf.IsConstant ((ProEt.topology S).over (clopenDecompositionObj W f hf i))
-        (((ProEt.topology S).overPullback D (clopenDecompositionObj W f hf i)).obj (F k)) := by
+    ∃ (n : ℕ) (U : Fin n → AlgebraicGeometry.Scheme.{u}) (f : (i : Fin n) → U i ⟶ W.left)
+      (_ : IsClopenDecompositionCover U f) (hf : ∀ i, AlgebraicGeometry.WeaklyEtale (f i ≫ W.hom)),
+      ∀ i k, Sheaf.IsConstant ((AlgebraicGeometry.Scheme.ProEt.topology S).over (clopenDecompositionObj W f hf i))
+        (((AlgebraicGeometry.Scheme.ProEt.topology S).overPullback D (clopenDecompositionObj W f hf i)).obj (F k)) := by
   choose I X g hcov hconst using fun k ↦ (hF k).exists_cover W
   obtain ⟨n, U, f, hdec, hf, hR⟩ := exists_clopenDecomposition_of_isWContractible W hW
     (⨅ k, Sieve.ofArrows (X k) (g k))
@@ -282,3 +284,4 @@ theorem exists_clopenDecomposition_forall_isConstant_of_isLocallyConstant (W : S
 end LocallyConstant
 
 end AlgebraicGeometry.Scheme.ProEt
+end Stacks

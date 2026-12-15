@@ -90,13 +90,15 @@ the shape the duality step asks for.
 * [Stacks Project, Tag 0B4X](https://stacks.math.columbia.edu/tag/0B4X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Triangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Triangulated Opposite
 
 universe w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A morphism out of a single complex which is an isomorphism on cohomology -/
 
@@ -129,7 +131,7 @@ section Shift
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
+variable {A : Type u} [CommRing A] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
 
 /-- **`RΓ(X, 𝒪_X)` as an object of `D(A)` at the standard model**, the model the duality step of
 [Stacks, Tag 0B4S] is stated at: the object
@@ -219,7 +221,7 @@ theorem nonempty_homologyIso_standardDerivedGlobalSectionsUnitShift_neg_two
 omit [IsLocalRing A] [IsNoetherianRing A] [IsNormalDomain A] in
 /-- **`H^{-1}(RΓ(X, 𝒪_X)[2]) ≅ H¹(X, 𝒪_X)`**, the latter in the spelling
 `AlgebraicGeometry.firstCohomologyAsBaseModule` that [Stacks, Tag 0B4N] uses. -/
-theorem nonempty_homologyIso_standardDerivedGlobalSectionsUnitShift_neg_one [IsProper f]
+theorem nonempty_homologyIso_standardDerivedGlobalSectionsUnitShift_neg_one [AlgebraicGeometry.IsProper f]
     [CompactSpace X] [QuasiSeparatedSpace X] :
     Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-1)).obj
       (standardDerivedGlobalSectionsUnitShift f) ≅ firstCohomologyAsBaseModule X f) :=
@@ -250,9 +252,9 @@ theorem exists_triangle_data_standardDerivedGlobalSectionsUnitShift [IsNormal X]
         (standardDerivedGlobalSectionsUnitShift f)) ∧
       Nonempty ((DerivedCategory.homologyFunctor (ModuleCat.{u} A) (-1)).obj
         (standardDerivedGlobalSectionsUnitShift f) ≅ firstCohomologyAsBaseModule X f) := by
-  have : IsProper f := hf.isProper
-  have : CompactSpace X := QuasiCompact.compactSpace_of_compactSpace f
-  have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
+  have : AlgebraicGeometry.IsProper f := hf.isProper
+  have : CompactSpace X := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace f
+  have : QuasiSeparatedSpace X := AlgebraicGeometry.quasiSeparatedSpace_of_quasiSeparated f
   have hge := isGE_standardDerivedGlobalSectionsUnitShift f
   have hle := isLE_standardDerivedGlobalSectionsUnitShift f hdim hf
   obtain ⟨u, hu⟩ := exists_hom_singleFunctor_of_homologyIso
@@ -269,3 +271,4 @@ end Shift
 end AlgebraicGeometry
 
 end
+end Stacks

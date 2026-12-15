@@ -33,9 +33,10 @@ its companions, Tag 0E3H), so [Stacks, Tag 0E3K] applies to `X'` over `k`.
 * [Stacks Project, Tag 0E3H](https://stacks.math.columbia.edu/tag/0E3H)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 open Stacks.SheafOfModules.Invertible (tensorPower)
 
 universe u
@@ -115,3 +116,4 @@ theorem isGeneratedByGlobalSections_tensorPower_dualizingSheafOverField
 end AlgebraicGeometry.IsIteratedContractionOfRationalTails
 
 end
+end Stacks

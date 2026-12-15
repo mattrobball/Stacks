@@ -28,9 +28,11 @@ way.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 variable {V : Type*} [Category V] [Preadditive V] {ι : Type*} {c : ComplexShape ι}
   {X Y Z : HomologicalComplex V c} (p : X ⟶ Y)
@@ -63,8 +65,9 @@ theorem comp_descOfBijectiveComp (g : X ⟶ Z) : p ≫ descOfBijectiveComp p hp 
 end HomologicalComplex
 
 namespace Homotopy
+open scoped _root_.Homotopy
 
-open HomologicalComplex
+open HomologicalComplex _root_.HomologicalComplex
 
 variable {V : Type*} [Category V] [Preadditive V] {ι : Type*} {c : ComplexShape ι}
   {X Y Z : HomologicalComplex V c} (p : X ⟶ Y)
@@ -87,8 +90,9 @@ def ofBijectiveComp {a b : Y ⟶ Z} (H : Homotopy (p ≫ a) (p ≫ b)) : Homotop
 end Homotopy
 
 namespace HomotopyCategory
+open scoped _root_.HomotopyCategory
 
-open HomologicalComplex
+open HomologicalComplex _root_.HomologicalComplex
 
 /-- **Precomposition with a termwise precomposition-bijective chain map is bijective in the
 homotopy category.** Let `p : X ⟶ Y` be a chain map such that precomposition with each `p.f k` is
@@ -100,12 +104,13 @@ theorem bijective_quotient_map_comp {V : Type*} [Category V] [Preadditive V]
     Function.Bijective (fun φ : (HomotopyCategory.quotient V c).obj Y ⟶
         (HomotopyCategory.quotient V c).obj Z => (HomotopyCategory.quotient V c).map p ≫ φ) := by
   refine ⟨fun φ₁ φ₂ h => ?_, fun ψ => ?_⟩
-  · obtain ⟨a, rfl⟩ := (quotient V c).map_surjective φ₁
-    obtain ⟨b, rfl⟩ := (quotient V c).map_surjective φ₂
+  · obtain ⟨a, rfl⟩ := (HomotopyCategory.quotient V c).map_surjective φ₁
+    obtain ⟨b, rfl⟩ := (HomotopyCategory.quotient V c).map_surjective φ₂
     simp only [← Functor.map_comp] at h
-    exact eq_of_homotopy _ _ (Homotopy.ofBijectiveComp p hp (homotopyOfEq _ _ h))
-  · obtain ⟨g, rfl⟩ := (quotient V c).map_surjective ψ
-    exact ⟨(quotient V c).map (descOfBijectiveComp p hp g), by
+    exact HomotopyCategory.eq_of_homotopy _ _ (Homotopy.ofBijectiveComp p hp (HomotopyCategory.homotopyOfEq _ _ h))
+  · obtain ⟨g, rfl⟩ := (HomotopyCategory.quotient V c).map_surjective ψ
+    exact ⟨(HomotopyCategory.quotient V c).map (descOfBijectiveComp p hp g), by
       simp only [← Functor.map_comp, comp_descOfBijectiveComp]⟩
 
 end HomotopyCategory
+end Stacks

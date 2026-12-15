@@ -32,15 +32,17 @@ the projection agrees with `g` after restriction along `x'`, hence everywhere
 * [Stacks Project, Tag 0DUG](https://stacks.math.columbia.edu/tag/0DUG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **A 1-morphism from the stack of a scheme of the site to the category of elements of a
 presheaf is the 1-morphism attached to a morphism of presheaves.** -/
@@ -51,16 +53,16 @@ theorem exists_eq_comp_sliceElementsComparison {U : BigFppfOver B S hS}
       θ = BasedFunctor.comp (sliceElementsComparison B S hS U) (associatedMap B S hS
           ψ).val.hom := by
   let θ' : (fibredCategory B S hS (yoneda.obj U)).val ⥤ᵇ (fibredCategory B S hS W).val :=
-    BasedFunctor.comp ⟨(PresheafOfCategories.sliceElementsEquivalenceOver U).inv.functor,
-      (PresheafOfCategories.sliceElementsEquivalenceOver U).inv.w⟩ θ
-  refine ⟨PresheafOfCategories.natTransOfBasedFunctor θ'.toFunctor θ'.w, ?_⟩
-  have : (fibredCategory B S hS W).val.p.IsFiberedInSets :=
-    inferInstanceAs (PresheafOfCategories.discreteProjection W).IsFiberedInSets
-  refine BasedCategory.BasedFunctor.ext' ?_
-  refine Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _ θ.w
+    BasedFunctor.comp ⟨(CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).inv.functor,
+      (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U).inv.w⟩ θ
+  refine ⟨CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ'.toFunctor θ'.w, ?_⟩
+  have : (CategoryTheory.Functor.IsFiberedInSets (fibredCategory B S hS W).val.p) :=
+    inferInstanceAs (CategoryTheory.Functor.IsFiberedInSets (CategoryTheory.PresheafOfCategories.discreteProjection W))
+  refine CategoryTheory.BasedCategory.BasedFunctor.ext' ?_
+  refine CategoryTheory.Functor.IsFiberedInSets.eq_of_obj_eq _ _ _ _ θ.w
     (BasedFunctor.comp (sliceElementsComparison B S hS U)
       (associatedMap B S hS
-        (PresheafOfCategories.natTransOfBasedFunctor θ'.toFunctor θ'.w)).val.hom).w
+        (CategoryTheory.PresheafOfCategories.natTransOfBasedFunctor θ'.toFunctor θ'.w)).val.hom).w
     (fun z => ?_)
   exact (obj_eq_mk_natTransOfBasedFunctor θ' ((sliceElementsComparison B S hS U).obj z)).trans
     (associatedMap_obj B S hS _ _).symm
@@ -109,14 +111,14 @@ variable {𝒳 : AlgebraicStacks.{u, w} B S hS} (K : WellNighAffineChart.{u, w} 
 /-- The base-changed chart followed by the first projection is the first leg `U' ⟶ T ≅ Y'`. -/
 theorem baseChart_comp_fst :
     BasedFunctor.comp (K.baseChart ha hpb.w).hom
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val K.moduliMap.hom).fst.hom = baseFst pr₁ e := rfl
 
 include hpb in
 /-- **A 1-morphism from `T ×_M 𝒳` to an algebraic space, restricted to `U'`, identifies `s'` and
 `t'`.** -/
 theorem yoneda_comp_eq_of_baseChart {W : AlgebraicSpaces B S hS} (ψ : yoneda.obj U' ⟶ W.obj)
-    (g : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    (g : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val K.moduliMap.hom).pt.val ⥤ᵇ
             (fibredCategory B S hS W.obj).val)
     (hψ : BasedFunctor.comp (K.baseChart ha hpb.w).hom g =
@@ -148,13 +150,13 @@ include ha hpb in
 affine schemes**, as soon as `U' ⟶ T` is a categorical quotient of `s', t' : R' ⇉ U'` in the
 category of affine schemes. -/
 theorem isCategoricalModuliSpaceIn_baseChange
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T))
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T))
     {V' : BigFppfOver B S hS} (s' t' : V' ⟶ U') (ρ : V' ⟶ K.V)
     (hs : s' ≫ pr₂ = ρ ≫ K.s) (ht : t' ≫ pr₂ = ρ ≫ K.t) (hpr : s' ≫ pr₁ = t' ≫ pr₁)
-    (hmod : ∀ (Z : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (hmod : ∀ (Z : BigFppfOver B S hS), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ ψ : U' ⟶ Z, s' ≫ ψ = t' ≫ ψ → ∃! h : T ⟶ Z, pr₁ ≫ h = ψ) :
     IsCategoricalModuliSpaceIn B S hS (fun W => Space.IsAffineSpace B S hS W.obj) Y'
-      (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+      (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val K.moduliMap.hom).fst := by
   refine ⟨⟨T, hT, ⟨e⟩⟩, fun W hW g => ?_⟩
   obtain ⟨Z, hZ, ⟨eW⟩⟩ := hW
@@ -171,25 +173,25 @@ theorem isCategoricalModuliSpaceIn_baseChange
     change yoneda.map pr₁ ≫ e.inv ≫ e.hom ≫ yoneda.map h₀ ≫ eW.inv = ψ
     rw [Iso.inv_hom_id_assoc, ← Category.assoc, ← yoneda.map_comp, hh₀, hψ₀, Category.assoc,
       Iso.hom_inv_id, Category.comp_id]
-  have key : BasedFunctor.comp (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have key : BasedFunctor.comp (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val K.moduliMap.hom).fst.hom
       (associatedMap B S hS h.hom).val.hom = g.hom := by
     refine K.baseChart_ext ha hpb _ _ (Eq.trans ?_ hψ.symm)
     change BasedFunctor.comp (BasedFunctor.comp (K.baseChart ha hpb.w).hom
-        (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+        (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
           (associatedMap B S hS a.hom).val K.moduliMap.hom).fst.hom)
       (associatedMap B S hS h.hom).val.hom = _
     rw [K.baseChart_comp_fst ha hpb, baseFst_comp_associatedMap, hψh]
   refine ⟨h, ⟨eqToIso (Bicategory.InducedBicategory.hom_ext key)⟩, ?_⟩
   rintro h' ⟨i⟩
-  have key' : BasedFunctor.comp (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  have key' : BasedFunctor.comp (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val K.moduliMap.hom).fst.hom
       (associatedMap B S hS h'.hom).val.hom = g.hom :=
     basedFunctor_eq_of_basedNatTrans i.hom.hom
   have hψh' : yoneda.map pr₁ ≫ e.inv ≫ h'.hom = ψ := by
     refine eq_of_comp_sliceElementsComparison_obj_eq _ _ ?_
     rw [← baseFst_comp_associatedMap, ← K.baseChart_comp_fst ha hpb, ← hψ]
-    exact congrArg (fun L : (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+    exact congrArg (fun L : (CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
         (associatedMap B S hS a.hom).val K.moduliMap.hom).pt.val ⥤ᵇ
           (fibredCategory B S hS W.obj).val =>
       L.obj ((K.baseChart ha hpb.w).hom.obj (Over.mk (𝟙 U')))) key'
@@ -208,3 +210,4 @@ end WellNighAffineChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

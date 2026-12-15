@@ -45,6 +45,7 @@ types local surjectivity is the same as being an epimorphism
 epimorphism (`CategoryTheory.Limits.Sigma.map_epi`).
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -52,6 +53,7 @@ open CategoryTheory CategoryTheory.Limits
 universe u v w
 
 namespace CategoryTheory.Presheaf
+open scoped _root_.CategoryTheory.Presheaf
 
 /-- **Joint local surjectivity is inherited from a dominating family.** Let `f i : A i ⟶ F` be a
 family of maps of presheaves of types, let `h : P ⟶ F` be locally surjective, and let
@@ -78,6 +80,7 @@ theorem isLocallySurjective_sigmaDesc_of_fac {C : Type v} [Category.{w} C]
 end CategoryTheory.Presheaf
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 variable {C : Type v} [Category.{w} C] {J : GrothendieckTopology C} [HasSheafify J (Type u)]
   {I : Type*} {A Bi : I → Sheaf J (Type u)} [HasCoproduct A] [HasCoproduct Bi]
@@ -89,11 +92,12 @@ If `f i : A i ⟶ B i` is locally surjective for every `i`, then so is the induc
 For sheaves of types local surjectivity is epimorphy, and a coproduct of epimorphisms is an
 epimorphism. -/
 theorem isLocallySurjective_sigmaMap (f : ∀ i, A i ⟶ Bi i)
-    (hf : ∀ i, IsLocallySurjective (f i)) :
-    IsLocallySurjective (Limits.Sigma.map f) := by
-  have : ∀ i, Epi (f i) := fun i => (isLocallySurjective_iff_epi (f i)).1 (hf i)
-  exact (isLocallySurjective_iff_epi _).2 inferInstance
+    (hf : ∀ i, Sheaf.IsLocallySurjective (f i)) :
+    Sheaf.IsLocallySurjective (Limits.Sigma.map f) := by
+  have : ∀ i, Epi (f i) := fun i => (Sheaf.isLocallySurjective_iff_epi (f i)).1 (hf i)
+  exact (Sheaf.isLocallySurjective_iff_epi _).2 inferInstance
 
 end CategoryTheory.Sheaf
 
 end
+end Stacks

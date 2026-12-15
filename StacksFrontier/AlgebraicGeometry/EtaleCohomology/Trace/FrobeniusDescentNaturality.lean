@@ -65,30 +65,30 @@ private lemma frobeniusBaseChangeChain {D : Type*} [Category* D]
 
 variable {S S' : Scheme.{u}} (h : S' ⟶ S) (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
   (hS' : IsInCharacteristic S' p) {n : ℕ} (hn : n ≠ 0) (m : S' ⟶ S)
-  (hm' : m = absoluteFrobeniusPow S' p hS' n ≫ h) (hm : m = h ≫ absoluteFrobeniusPow S p hS n)
+  (hm' : m = AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n ≫ h) (hm : m = h ≫ AlgebraicGeometry.absoluteFrobeniusPow S p hS n)
 
 /-- **Naturality of the relative Frobenius against base change.** For an étale `U` over `S`, the
 relative Frobenius of `U ×_S S'`, followed by the comparisons of the base changes along
 `F_{S'}^n ≫ h = h ≫ F_S^n`, is the base change along `h` of the relative Frobenius of `U`. -/
 lemma absoluteFrobeniusPowEtaleSiteIso_baseChange (U : S.Etale) :
     (absoluteFrobeniusPowEtaleSiteIso S' p hS' hn).hom.app ((smallEtaleBaseChange h).obj U) ≫
-        (smallEtaleBaseChangeComp' (absoluteFrobeniusPow S' p hS' n) h m hm').inv.app U ≫
-        (smallEtaleBaseChangeComp' h (absoluteFrobeniusPow S p hS n) m hm).hom.app U =
+        (smallEtaleBaseChangeComp' (AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n) h m hm').inv.app U ≫
+        (smallEtaleBaseChangeComp' h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) m hm).hom.app U =
       (smallEtaleBaseChange h).map ((absoluteFrobeniusPowEtaleSiteIso S p hS hn).hom.app U) := by
   have hext : ∀ {A : S'.Etale} {a b : A ⟶ (smallEtaleBaseChange h).obj
-      ((smallEtaleBaseChange (absoluteFrobeniusPow S p hS n)).obj U)},
-      a.left ≫ pullback.fst ((smallEtaleBaseChange (absoluteFrobeniusPow S p hS n)).obj U).hom h ≫
-          pullback.fst U.hom (absoluteFrobeniusPow S p hS n) =
-        b.left ≫ pullback.fst ((smallEtaleBaseChange (absoluteFrobeniusPow S p hS n)).obj U).hom h ≫
-          pullback.fst U.hom (absoluteFrobeniusPow S p hS n) → a = b :=
+      ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow S p hS n)).obj U)},
+      a.left ≫ pullback.fst ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow S p hS n)).obj U).hom h ≫
+          pullback.fst U.hom (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) =
+        b.left ≫ pullback.fst ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow S p hS n)).obj U).hom h ≫
+          pullback.fst U.hom (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) → a = b :=
     fun {_ a b} hab => smallEtaleBaseChange_hom_ext h (pullback.hom_ext hab
-      ((smallEtaleBaseChange_fst_snd h (absoluteFrobeniusPow S p hS n) a).trans
-        (smallEtaleBaseChange_fst_snd h (absoluteFrobeniusPow S p hS n) b).symm))
+      ((smallEtaleBaseChange_fst_snd h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) a).trans
+        (smallEtaleBaseChange_fst_snd h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) b).symm))
   exact hext <| frobeniusBaseChangeChain _ _ _ _ _ _ _ _ _ _ _ _
-    (smallEtaleBaseChangeComp'_fst_fst h (absoluteFrobeniusPow S p hS n) m hm U)
-    (smallEtaleBaseChangeComp'_inv_fst (absoluteFrobeniusPow S' p hS' n) h m hm' U)
+    (smallEtaleBaseChangeComp'_fst_fst h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) m hm U)
+    (smallEtaleBaseChangeComp'_inv_fst (AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n) h m hm' U)
     (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst S' p hS' hn ((smallEtaleBaseChange h).obj U))
-    (absoluteFrobeniusPow_naturality (pullback.fst U.hom h) p _ _ n)
+    (AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst U.hom h) p _ _ n)
     (smallEtaleBaseChange_map_left_fst h ((absoluteFrobeniusPowEtaleSiteIso S p hS hn).hom.app U))
     (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst S p hS hn U)
 
@@ -115,13 +115,13 @@ private lemma hom_comp_inv_eq_of_triangle {D : Type*} [Category* D] {A B M E : D
 /-- The site-level naturality, read with the inverses of the two relative Frobenius
 identifications. -/
 lemma absoluteFrobeniusPowEtaleSiteIso_baseChange_inv (U : S.Etale) :
-    (smallEtaleBaseChangeComp' (absoluteFrobeniusPow S' p hS' n) h m hm').hom.app U ≫
+    (smallEtaleBaseChangeComp' (AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n) h m hm').hom.app U ≫
         (absoluteFrobeniusPowEtaleSiteIso S' p hS' hn).inv.app ((smallEtaleBaseChange h).obj U) =
-      (smallEtaleBaseChangeComp' h (absoluteFrobeniusPow S p hS n) m hm).hom.app U ≫
+      (smallEtaleBaseChangeComp' h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) m hm).hom.app U ≫
         (smallEtaleBaseChange h).map ((absoluteFrobeniusPowEtaleSiteIso S p hS hn).inv.app U) :=
   hom_comp_inv_eq_of_triangle ((absoluteFrobeniusPowEtaleSiteIso S' p hS' hn).app _)
-    ((smallEtaleBaseChangeComp' (absoluteFrobeniusPow S' p hS' n) h m hm').app U)
-    ((smallEtaleBaseChangeComp' h (absoluteFrobeniusPow S p hS n) m hm).app U)
+    ((smallEtaleBaseChangeComp' (AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n) h m hm').app U)
+    ((smallEtaleBaseChangeComp' h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) m hm).app U)
     ((smallEtaleBaseChange h).mapIso ((absoluteFrobeniusPowEtaleSiteIso S p hS hn).app U))
     (absoluteFrobeniusPowEtaleSiteIso_baseChange h p hS hS' hn m hm' hm U)
 
@@ -133,13 +133,13 @@ sheaf `M` on `S'_étale`, the direct image along `h` of `M ≅ (F_{S'}^n)_* M`, 
 theorem smallEtalePushforward_map_etaleSheafPushforwardComparison (A : Type*) [Category* A]
     (M : Sheaf (smallEtaleTopology S') A) :
     (smallEtalePushforward h A).map ((etaleSheafPushforwardComparison S'
-          (absoluteFrobeniusPow S' p hS' n) (absoluteFrobeniusPowEtaleSiteIso S' p hS' hn)
+          (AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n) (absoluteFrobeniusPowEtaleSiteIso S' p hS' hn)
           A).hom.app M) ≫
-        (smallEtalePushforwardComp' (absoluteFrobeniusPow S' p hS' n) h m hm' A).hom.app M =
-      (etaleSheafPushforwardComparison S (absoluteFrobeniusPow S p hS n)
+        (smallEtalePushforwardComp' (AlgebraicGeometry.absoluteFrobeniusPow S' p hS' n) h m hm' A).hom.app M =
+      (etaleSheafPushforwardComparison S (AlgebraicGeometry.absoluteFrobeniusPow S p hS n)
           (absoluteFrobeniusPowEtaleSiteIso S p hS hn) A).hom.app
           ((smallEtalePushforward h A).obj M) ≫
-        (smallEtalePushforwardComp' h (absoluteFrobeniusPow S p hS n) m hm A).hom.app M := by
+        (smallEtalePushforwardComp' h (AlgebraicGeometry.absoluteFrobeniusPow S p hS n) m hm A).hom.app M := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   have hU := absoluteFrobeniusPowEtaleSiteIso_baseChange_inv h p hS hS' hn m hm' hm U.unop
   rw [ObjectProperty.FullSubcategory.comp_hom, ObjectProperty.FullSubcategory.comp_hom,
@@ -156,17 +156,17 @@ variable {S : Scheme.{u}} (p : ℕ) [Fact p.Prime] (hS : IsInCharacteristic S p)
 
 /-- The `(a + b)`-fold absolute Frobenius is the `b`-fold one followed by the `a`-fold one. -/
 lemma absoluteFrobeniusPow_add_eq_comp :
-    absoluteFrobeniusPow S p hS (a + b) =
-      absoluteFrobeniusPow S p hS b ≫ absoluteFrobeniusPow S p hS a := by
-  simp only [absoluteFrobeniusPow, pow_add, End.mul_asHom]
+    AlgebraicGeometry.absoluteFrobeniusPow S p hS (a + b) =
+      AlgebraicGeometry.absoluteFrobeniusPow S p hS b ≫ AlgebraicGeometry.absoluteFrobeniusPow S p hS a := by
+  simp only [AlgebraicGeometry.absoluteFrobeniusPow, pow_add, End.mul_asHom]
 
 omit hS in
 /-- The `a`-fold absolute Frobenius followed by the `b`-fold one is the `(a + b)`-fold one. -/
 lemma absoluteFrobeniusPow_comp_eq_add (X : Scheme.{u}) (hX : IsInCharacteristic X p) :
-    absoluteFrobeniusPow X p hX a ≫ absoluteFrobeniusPow X p hX b =
-      absoluteFrobeniusPow X p hX (a + b) := by
+    AlgebraicGeometry.absoluteFrobeniusPow X p hX a ≫ AlgebraicGeometry.absoluteFrobeniusPow X p hX b =
+      AlgebraicGeometry.absoluteFrobeniusPow X p hX (a + b) := by
   rw [Nat.add_comm]
-  simp only [absoluteFrobeniusPow, pow_add, End.mul_asHom]
+  simp only [AlgebraicGeometry.absoluteFrobeniusPow, pow_add, End.mul_asHom]
 
 /-- In a category, `eab ≫ pab = (ea ≫ eb ≫ i) ≫ pab` given six compatible factorizations of its
 pieces. -/
@@ -187,27 +187,27 @@ lemma absoluteFrobeniusPowEtaleSiteIso_add (U : S.Etale) :
     (absoluteFrobeniusPowEtaleSiteIso S p hS hab).hom.app U =
       (absoluteFrobeniusPowEtaleSiteIso S p hS ha).hom.app U ≫
         (absoluteFrobeniusPowEtaleSiteIso S p hS hb).hom.app
-          ((smallEtaleBaseChange (absoluteFrobeniusPow S p hS a)).obj U) ≫
-        (smallEtaleBaseChangeComp' (absoluteFrobeniusPow S p hS b) (absoluteFrobeniusPow S p hS a)
-          (absoluteFrobeniusPow S p hS (a + b))
+          ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)).obj U) ≫
+        (smallEtaleBaseChangeComp' (AlgebraicGeometry.absoluteFrobeniusPow S p hS b) (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)
+          (AlgebraicGeometry.absoluteFrobeniusPow S p hS (a + b))
           (absoluteFrobeniusPow_add_eq_comp p hS)).inv.app U := by
   refine smallEtaleBaseChange_hom_ext _ ?_
   exact frobeniusCompositionChain _ _ _ _ _ _ _ _ _ _ _
-    (smallEtaleBaseChangeComp'_inv_fst (absoluteFrobeniusPow S p hS b)
-      (absoluteFrobeniusPow S p hS a) _ (absoluteFrobeniusPow_add_eq_comp p hS) U)
+    (smallEtaleBaseChangeComp'_inv_fst (AlgebraicGeometry.absoluteFrobeniusPow S p hS b)
+      (AlgebraicGeometry.absoluteFrobeniusPow S p hS a) _ (absoluteFrobeniusPow_add_eq_comp p hS) U)
     (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst S p hS hb
-      ((smallEtaleBaseChange (absoluteFrobeniusPow S p hS a)).obj U))
-    (absoluteFrobeniusPow_naturality (pullback.fst U.hom (absoluteFrobeniusPow S p hS a)) p _ _ b)
+      ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)).obj U))
+    (AlgebraicGeometry.absoluteFrobeniusPow_naturality (pullback.fst U.hom (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)) p _ _ b)
     (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst S p hS ha U)
     (absoluteFrobeniusPow_comp_eq_add p U.left _)
     (absoluteFrobeniusPowEtaleSiteIso_hom_app_left_fst S p hS hab U)
 
 /-- The composition law, read with the inverses. -/
 lemma absoluteFrobeniusPowEtaleSiteIso_add_inv (U : S.Etale) :
-    (smallEtaleBaseChangeComp' (absoluteFrobeniusPow S p hS b) (absoluteFrobeniusPow S p hS a)
-          (absoluteFrobeniusPow S p hS (a + b)) (absoluteFrobeniusPow_add_eq_comp p hS)).hom.app U ≫
+    (smallEtaleBaseChangeComp' (AlgebraicGeometry.absoluteFrobeniusPow S p hS b) (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)
+          (AlgebraicGeometry.absoluteFrobeniusPow S p hS (a + b)) (absoluteFrobeniusPow_add_eq_comp p hS)).hom.app U ≫
         (absoluteFrobeniusPowEtaleSiteIso S p hS hb).inv.app
-          ((smallEtaleBaseChange (absoluteFrobeniusPow S p hS a)).obj U) ≫
+          ((smallEtaleBaseChange (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)).obj U) ≫
         (absoluteFrobeniusPowEtaleSiteIso S p hS ha).inv.app U =
       (absoluteFrobeniusPowEtaleSiteIso S p hS hab).inv.app U := by
   rw [← cancel_mono ((absoluteFrobeniusPowEtaleSiteIso S p hS hab).hom.app U),
@@ -219,15 +219,15 @@ lemma absoluteFrobeniusPowEtaleSiteIso_add_inv (U : S.Etale) :
 `(F_S^a)_* (F_S^b)_* = (F_S^b ≫ F_S^a)_*`. -/
 theorem etaleSheafPushforwardComparison_add (A : Type*) [Category* A]
     (M : Sheaf (smallEtaleTopology S) A) :
-    (etaleSheafPushforwardComparison S (absoluteFrobeniusPow S p hS a)
+    (etaleSheafPushforwardComparison S (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)
           (absoluteFrobeniusPowEtaleSiteIso S p hS ha) A).hom.app M ≫
-        (smallEtalePushforward (absoluteFrobeniusPow S p hS a) A).map
-          ((etaleSheafPushforwardComparison S (absoluteFrobeniusPow S p hS b)
+        (smallEtalePushforward (AlgebraicGeometry.absoluteFrobeniusPow S p hS a) A).map
+          ((etaleSheafPushforwardComparison S (AlgebraicGeometry.absoluteFrobeniusPow S p hS b)
             (absoluteFrobeniusPowEtaleSiteIso S p hS hb) A).hom.app M) ≫
-        (smallEtalePushforwardComp' (absoluteFrobeniusPow S p hS b) (absoluteFrobeniusPow S p hS a)
-          (absoluteFrobeniusPow S p hS (a + b)) (absoluteFrobeniusPow_add_eq_comp p hS)
+        (smallEtalePushforwardComp' (AlgebraicGeometry.absoluteFrobeniusPow S p hS b) (AlgebraicGeometry.absoluteFrobeniusPow S p hS a)
+          (AlgebraicGeometry.absoluteFrobeniusPow S p hS (a + b)) (absoluteFrobeniusPow_add_eq_comp p hS)
           A).hom.app M =
-      (etaleSheafPushforwardComparison S (absoluteFrobeniusPow S p hS (a + b))
+      (etaleSheafPushforwardComparison S (AlgebraicGeometry.absoluteFrobeniusPow S p hS (a + b))
           (absoluteFrobeniusPowEtaleSiteIso S p hS hab) A).hom.app M := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun U => ?_))
   have hU := absoluteFrobeniusPowEtaleSiteIso_add_inv p hS ha hb hab U.unop

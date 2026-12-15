@@ -50,10 +50,10 @@ of `A`. There are `g ∉ p` and a `β × r` matrix `D` over `A` with all entries
 every `A`-algebra `φ : A ⟶ B` in which `g` is invertible and every cartesian square exhibiting
 `X'` as `X ×_A B`, the `B`-module `Γ(X', F_{X'})` is identified with `ker(D ⊗ B : B^r → B^β)`,
 naturally in `B`. -/
-theorem exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.C1590Private.exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [IsProper f] [LocallyOfFinitePresentation f] (F : X.Modules)
     [F.IsFinitePresentation]
-    (hflat : IsFlatOver f.toLRSHom.toShHom F) (p : Ideal A) [p.IsPrime] :
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) (p : Ideal A) [p.IsPrime] :
     ∃ (g : A) (_ : g ∉ p) (r β : ℕ) (D : Matrix (Fin β) (Fin r) A) (_ : ∀ i j, D i j ∈ p)
       (Φ : ∀ {B : Type u} [CommRing B] (φ : A →+* B) (_ : IsUnit (φ g)) {X' : Scheme.{u}}
           {f' : X' ⟶ Spec (.of B)} {g' : X' ⟶ X}
@@ -68,7 +68,7 @@ theorem exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] 
         (hsq' : IsPullback g'' f'' f' (Spec.map (CommRingCat.ofHom ψ)))
         (v : LinearMap.ker (Matrix.mulVecLin (D.map φ))),
         ((Scheme.Modules.pullbackComp g'' g').hom.app F).app ⊤
-            (AlgebraicGeometry.pullbackSectionHom g'' ((Scheme.Modules.pullback g').obj F) ⊤ ⊤
+            (Stacks.AlgebraicGeometry.pullbackSectionHom g'' ((Scheme.Modules.pullback g').obj F) ⊤ ⊤
               (by simp) (Φ φ hg hsq v)) =
           Φ (ψ.comp φ) (hg.map ψ)
             (Stacks.Cech.isPullback_comp_specMap φ ψ f f' f'' g' g'' hsq hsq')
@@ -80,29 +80,29 @@ theorem exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] 
               rw [hv, Pi.zero_apply, map_zero, Matrix.map_map] at h
               exact h.symm⟩ := by
   classical
-  have : F.IsQuasicoherent := isQuasicoherent_of_isFinitePresentation F
+  have : F.IsQuasicoherent := Stacks.isQuasicoherent_of_isFinitePresentation F
   let : HasDerivedCategory (ModuleCat.{u} A) := HasDerivedCategory.standard _
   let : HasDerivedCategory (ModuleCat.{u} p.ResidueField) := HasDerivedCategory.standard _
   obtain ⟨I, hIfin, hIlin, U, hU, hUaff, haff⟩ := exists_finiteAffineCover_of_isProper f
   let := hIlin
   have := hIfin
   let C := baseAlternatingCechComplex f U hU F
-  have hperf : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj C) :=
-    StacksDraft.Perfect.isPerfect_of_iso
+  have hperf : Stacks.StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj C) :=
+    Stacks.StacksDraft.Perfect.isPerfect_of_iso
       (alternatingCechIsoDerivedGlobalSectionsOverBase f U hU F haff)
       (isPerfect_derivedGlobalSectionsOverBase_of_isProper f F hflat)
-  have hpc := StacksDraft.Perfect.isPseudoCoherent_of_isPerfect.{u, u} _ hperf
+  have hpc := Stacks.StacksDraft.Perfect.isPseudoCoherent_of_isPerfect.{u, u} _ hperf
   let κ := p.ResidueField
   have hmodel : ∀ i : ℤ, Module.finrank κ
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} κ) i).obj
-        ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+        ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           (algebraMap A κ)).functor.obj (DerivedCategory.Q.obj C))) =
       Module.finrank κ ((extendScalarsComplex (algebraMap A κ) C).homology i) := fun i =>
     ((DerivedCategory.homologyFunctor (ModuleCat.{u} κ) i).mapIso
       (totalDerivedExtensionScalarsModelIso f U hU F (algebraMap A κ) hUaff hflat) ≪≫
       (DerivedCategory.homologyFunctorFactors (ModuleCat.{u} κ) i).app _).toLinearEquiv.finrank_eq
   have hvan : ∀ i : ℤ, i < 0 → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{u} κ) i).obj
-      ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+      ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (algebraMap A κ)).functor.obj (DerivedCategory.Q.obj C))) := fun i hi => by
     refine IsZero.of_iso ?_ ((DerivedCategory.homologyFunctor (ModuleCat.{u} κ) i).mapIso
       (totalDerivedExtensionScalarsModelIso f U hU F (algebraMap A κ) hUaff hflat) ≪≫
@@ -111,16 +111,16 @@ theorem exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] 
       ((ModuleCat.extendScalars.{u, u, u} (algebraMap A κ)).map_isZero
         (isZero_baseAlternatingCechComplex_X_of_neg f U hU F i hi))
   obtain ⟨g, hg, -, P, b, hPge, hPle, hPX, ⟨eP⟩⟩ :=
-    StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below
+    Stacks.StacksDraft.Perfect.exists_away_bounded_free_complex_representing_of_fibre_vanishing_below
       p (DerivedCategory.Q.obj C) hpc ⟨0, inferInstance⟩ 0 hvan
   let Ag := Localization.Away g
   let : HasDerivedCategory (ModuleCat.{u} Ag) := HasDerivedCategory.standard _
   let α := algebraMap A Ag
   let r := Module.finrank κ ((DerivedCategory.homologyFunctor (ModuleCat.{u} κ) 0).obj
-      ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+      ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (algebraMap A κ)).functor.obj (DerivedCategory.Q.obj C)))
   let β := Module.finrank κ ((DerivedCategory.homologyFunctor (ModuleCat.{u} κ) 1).obj
-      ((CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
+      ((Stacks.CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
         (algebraMap A κ)).functor.obj (DerivedCategory.Q.obj C)))
   have : P.IsStrictlyLE b := hPle
   have : P.IsStrictlyGE 0 := hPge
@@ -130,7 +130,7 @@ theorem exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] 
   have : ∀ n, Module.Flat Ag (P.X n) := fun n =>
     Module.Flat.of_linearEquiv (hPX n).some.toLinearEquiv
   have : P.IsKProjective := CochainComplex.isKProjective_of_projective P b
-  obtain ⟨u, hu⟩ := StacksDraft.PseudoCoherence.exists_chainMap_of_isKProjective P
+  obtain ⟨u, hu⟩ := Stacks.StacksDraft.PseudoCoherence.exists_chainMap_of_isKProjective P
     (extendScalarsComplex α C)
     (eP.hom ≫ (totalDerivedExtensionScalarsModelIso f U hU F α hUaff hflat).hom)
   have : QuasiIso u := (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).1 (by
@@ -159,7 +159,7 @@ theorem exists_away_kernelModel_of_finitePresentation {A : Type u} [CommRing A] 
     exact Module.Flat.baseChange A Ag (C.X n)
   have hqu : QuasiIso (((ModuleCat.extendScalars.{u, u, u} χ).mapHomologicalComplex
       (ComplexShape.up ℤ)).map u) :=
-    StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat χ b (Fintype.card I : ℤ) u
+    Stacks.StacksDraft.PseudoCoherence.quasiIso_extendScalars_map_of_flat χ b (Fintype.card I : ℤ) u
   have hr0 : Module.finrank κ ((extendScalarsComplex χ P).homology 0) = r :=
     (isoOfQuasiIsoAt (((ModuleCat.extendScalars.{u, u, u} χ).mapHomologicalComplex
       (ComplexShape.up ℤ)).map u) 0).toLinearEquiv.finrank_eq.trans

@@ -30,71 +30,75 @@ the pairing with `rightAdjointMate_comp_evaluation`.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits MonoidalCategory
+open _root_.CategoryTheory.Limits _root_.CategoryTheory.MonoidalCategory
 
-variable {C : Type*} [Category C] [MonoidalCategory C]
+variable {C : Type*} [CategoryTheory.Category C] [CategoryTheory.MonoidalCategory C]
 
 namespace Retract
+open scoped _root_.CategoryTheory.Retract
 
-variable {X X' : C} [HasRightDual X] (h : Retract X' X)
+variable {X X' : C} [CategoryTheory.HasRightDual X] (h : CategoryTheory.Retract X' X)
 
-omit [MonoidalCategory C] [HasRightDual X] in
+omit [CategoryTheory.MonoidalCategory C] [CategoryTheory.HasRightDual X] in
 /-- A retract of `X` determines an idempotent endomorphism `r ≫ i` of `X`. -/
 lemma idem : (h.r ≫ h.i) ≫ (h.r ≫ h.i) = h.r ≫ h.i := by simp
 
 /-- The right adjoint mate of the idempotent determined by a retract is again idempotent,
 because taking mates reverses composition. -/
 lemma rightAdjointMate_idem : ((h.r ≫ h.i)ᘁ) ≫ ((h.r ≫ h.i)ᘁ) = (h.r ≫ h.i)ᘁ := by
-  rw [← comp_rightAdjointMate, h.idem]
+  rw [← CategoryTheory.comp_rightAdjointMate, (CategoryTheory.Retract.idem h)]
 
 /-- Meeting the evaluation, the mate of the retract's idempotent is absorbed into `i`. -/
 private lemma rightAdjointMate_tensorHom_comp_evaluation :
     (((h.r ≫ h.i)ᘁ) ⊗ₘ h.i) ≫ ε_ X (Xᘁ) = (Xᘁ : C) ◁ h.i ≫ ε_ X (Xᘁ) := by
-  rw [tensorHom_def'_assoc, rightAdjointMate_comp_evaluation, ← whiskerLeft_comp_assoc]; simp
+  rw [tensorHom_def'_assoc, CategoryTheory.rightAdjointMate_comp_evaluation, ← whiskerLeft_comp_assoc]; simp
 
 variable {Y' : C} (j : Y' ⟶ (Xᘁ : C)) (q : (Xᘁ : C) ⟶ Y')
 
 /-- Meeting the evaluation, the retract's idempotent is absorbed into a section `j` of its mate. -/
 private lemma tensorHom_idem_comp_evaluation (hjq : j ≫ q = 𝟙 Y') (hqj : q ≫ j = (h.r ≫ h.i)ᘁ) :
     (j ⊗ₘ (h.r ≫ h.i)) ≫ ε_ X (Xᘁ) = j ▷ X ≫ ε_ X (Xᘁ) := by
-  rw [tensorHom_def_assoc, ← rightAdjointMate_comp_evaluation, ← comp_whiskerRight_assoc,
+  rw [tensorHom_def_assoc, ← CategoryTheory.rightAdjointMate_comp_evaluation, ← comp_whiskerRight_assoc,
     ← hqj, reassoc_of% hjq]
 
 /-- A splitting of the mate idempotent turns the pairing of `X` into a pairing of the retract
 `X'`. -/
 @[implicit_reducible]
-def exactPairing (hjq : j ≫ q = 𝟙 Y') (hqj : q ≫ j = (h.r ≫ h.i)ᘁ) : ExactPairing X' Y' where
+def exactPairing (hjq : j ≫ q = 𝟙 Y') (hqj : q ≫ j = (h.r ≫ h.i)ᘁ) : CategoryTheory.ExactPairing X' Y' where
   coevaluation' := η_ X (Xᘁ) ≫ (h.r ⊗ₘ q)
   evaluation' := (j ⊗ₘ h.i) ≫ ε_ X (Xᘁ)
   coevaluation_evaluation' := by
-    rw [coevaluation_evaluation_comp, h.tensorHom_idem_comp_evaluation j q hjq hqj]
+    rw [coevaluation_evaluation_comp, (CategoryTheory.Retract.tensorHom_idem_comp_evaluation h j q hjq hqj)]
     simp [-comp_whiskerRight, whiskerRight_coevaluation_evaluation, reassoc_of% hjq]
   evaluation_coevaluation' := by
-    rw [evaluation_coevaluation_comp, hqj, h.rightAdjointMate_tensorHom_comp_evaluation]
+    rw [evaluation_coevaluation_comp, hqj, (CategoryTheory.Retract.rightAdjointMate_tensorHom_comp_evaluation h)]
     simp [-whiskerLeft_comp, whiskerLeft_evaluation_coevaluation, reassoc_of% h.retract]
 
 end Retract
 
 /-- **Stacks 0FFU**: in an idempotent-complete monoidal category, a retract of an object with a
 right dual has a right dual. -/
-theorem nonempty_hasRightDual_of_retract [IsIdempotentComplete C] {X X' : C} [HasRightDual X]
-    (h : Retract X' X) : Nonempty (HasRightDual X') := by
-  obtain ⟨Y', j, q, hjq, hqj⟩ := IsIdempotentComplete.idempotents_split _ _ h.rightAdjointMate_idem
-  exact ⟨{ rightDual := Y', exact := h.exactPairing j q hjq hqj }⟩
+theorem nonempty_hasRightDual_of_retract [CategoryTheory.IsIdempotentComplete C] {X X' : C} [CategoryTheory.HasRightDual X]
+    (h : CategoryTheory.Retract X' X) : Nonempty (CategoryTheory.HasRightDual X') := by
+  obtain ⟨Y', j, q, hjq, hqj⟩ := CategoryTheory.IsIdempotentComplete.idempotents_split _ _ (CategoryTheory.Retract.rightAdjointMate_idem h)
+  exact ⟨{ rightDual := Y', exact := (CategoryTheory.Retract.exactPairing h j q hjq hqj) }⟩
 
 /-- **Stacks 0FFU**, as data: the right dual of a retract. -/
 @[stacks 0FFU "for a retract in any idempotent-complete monoidal category", implicit_reducible]
-noncomputable def hasRightDualOfRetract [IsIdempotentComplete C] {X X' : C} [HasRightDual X]
-    (h : Retract X' X) : HasRightDual X' :=
+noncomputable def hasRightDualOfRetract [CategoryTheory.IsIdempotentComplete C] {X X' : C} [CategoryTheory.HasRightDual X]
+    (h : CategoryTheory.Retract X' X) : CategoryTheory.HasRightDual X' :=
   (nonempty_hasRightDual_of_retract h).some
 
 /-- **Stacks 0FFU** in the tag's own words: a direct summand of an object which has a dual has a
 dual. Stacks' "Karoubian additive" hypothesis is `[Preadditive C] [IsIdempotentComplete C]`. -/
 @[stacks 0FFU, implicit_reducible]
-noncomputable def hasRightDualBiprodFst [HasZeroMorphisms C] [IsIdempotentComplete C] {X₁ X₂ : C}
-    [HasBinaryBiproduct X₁ X₂] [HasRightDual (X₁ ⊞ X₂)] : HasRightDual X₁ :=
-  hasRightDualOfRetract ({ i := biprod.inl, r := biprod.fst } : Retract X₁ (X₁ ⊞ X₂))
+noncomputable def hasRightDualBiprodFst [HasZeroMorphisms C] [CategoryTheory.IsIdempotentComplete C] {X₁ X₂ : C}
+    [HasBinaryBiproduct X₁ X₂] [CategoryTheory.HasRightDual (X₁ ⊞ X₂)] : CategoryTheory.HasRightDual X₁ :=
+  hasRightDualOfRetract ({ i := biprod.inl, r := biprod.fst } : CategoryTheory.Retract X₁ (X₁ ⊞ X₂))
 
 end CategoryTheory
+end Stacks

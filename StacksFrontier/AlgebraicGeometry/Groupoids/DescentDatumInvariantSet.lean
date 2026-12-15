@@ -44,28 +44,30 @@ intersection of quasi-compact opens, which in general is not open.
 * [Stacks Project, Tag 03BC](https://stacks.math.columbia.edu/tag/03BC)
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The inverse of a scheme isomorphism undoes the isomorphism on points. -/
-private theorem iso_inv_hom_apply {A B : Scheme.{u}} (e : A ≅ B) (y : A) : e.inv (e.hom y) = y :=
-  (Scheme.homeoOfIso e).symm_apply_apply y
+private theorem iso_inv_hom_apply {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) (y : A) : e.inv (e.hom y) = y :=
+  (AlgebraicGeometry.Scheme.homeoOfIso e).symm_apply_apply y
 
 /-- A scheme isomorphism undoes its inverse on points. -/
-private theorem iso_hom_inv_apply {A B : Scheme.{u}} (e : A ≅ B) (y : B) : e.hom (e.inv y) = y :=
-  (Scheme.homeoOfIso e).apply_symm_apply y
+private theorem iso_hom_inv_apply {A B : AlgebraicGeometry.Scheme.{u}} (e : A ≅ B) (y : B) : e.hom (e.inv y) = y :=
+  (AlgebraicGeometry.Scheme.homeoOfIso e).apply_symm_apply y
 
 namespace DescentDatum
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f) (E : Set D.over.left)
 
 /-! ### Invariance of an arbitrary subset -/
 
@@ -114,7 +116,7 @@ theorem isTransitionInvariantSet_of_subset
     D.IsTransitionInvariantSet E := by
   have hswap : ∀ y : ↥(pullback f (D.over.hom ≫ f)), pullback.fst (D.over.hom ≫ f) f
       ((pullbackSymmetry f (D.over.hom ≫ f)).hom y) = pullback.snd f (D.over.hom ≫ f) y :=
-    fun y ↦ by rw [← Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
+    fun y ↦ by rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, pullbackSymmetry_hom_comp_fst]
   refine Set.Subset.antisymm hle fun z hz ↦ ?_
   have hz' : pullback.fst (D.over.hom ≫ f) f
       ((pullbackSymmetry f (D.over.hom ≫ f)).hom z) ∈ E := by rwa [hswap]
@@ -124,14 +126,14 @@ theorem isTransitionInvariantSet_of_subset
   refine ⟨D.transitionPullbackIso.inv z, ?_, ?_⟩
   · change pullback.fst (D.over.hom ≫ f) f (D.transitionPullbackIso.inv z) ∈ E
     rw [D.transitionPullbackIso_inv_eq]
-    simpa only [Scheme.Hom.comp_apply, hswap] using hmem
+    simpa only [AlgebraicGeometry.Scheme.Hom.comp_apply, hswap] using hmem
   · exact iso_hom_inv_apply _ z
 
 end DescentDatum
 
 /-! ### Invariance of a subset: the groupoid and the gluing isomorphism agree -/
 
-variable {S X : Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
+variable {S X : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} (D : DescentDatum f)
 
 /-- **A subset invariant under the groupoid of a descent datum is invariant under the gluing
 isomorphism.** Invariance under the groupoid is the one-sided condition
@@ -186,7 +188,7 @@ over `X`.  Then every quasi-compact open `W₀` of `V` is contained in an open `
 a nonempty family of quasi-compact opens and satisfies `φ(E ×_S X) = X ×_S E`
 set-theoretically. -/
 theorem exists_isTransitionInvariant_isTransitionInvariantSet_descentDatum
-    [IsAffine X] [Flat f] [QuasiCompact f] [IsIndQuasiAffineHom D.over.hom]
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [IsIndQuasiAffineHom D.over.hom]
     (W₀ : D.over.left.Opens) (hW₀ : IsCompact (W₀ : Set D.over.left)) :
     ∃ (W : D.over.left.Opens) (E : Set D.over.left) (I : Type u) (_ : Nonempty I)
         (U : I → Set D.over.left),
@@ -212,7 +214,7 @@ relative to `f` whose underlying scheme `V` is ind-quasi-affine over `X`. Then e
 lies in an open `W` invariant under the gluing isomorphism, contained in a set-theoretically
 invariant intersection `E` of a nonempty family of quasi-compact opens. -/
 theorem exists_mem_isTransitionInvariant_isTransitionInvariantSet_descentDatum
-    [IsAffine X] [Flat f] [QuasiCompact f] [IsIndQuasiAffineHom D.over.hom]
+    [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.Flat f] [AlgebraicGeometry.QuasiCompact f] [IsIndQuasiAffineHom D.over.hom]
     (v : D.over.left) :
     ∃ (W : D.over.left.Opens) (E : Set D.over.left) (I : Type u) (_ : Nonempty I)
         (U : I → Set D.over.left),
@@ -221,7 +223,7 @@ theorem exists_mem_isTransitionInvariant_isTransitionInvariantSet_descentDatum
           E = ⋂ i, U i ∧
             D.IsTransitionInvariantSet E ∧ v ∈ W ∧ (W : Set D.over.left) ⊆ E := by
   obtain ⟨W₀, hW₀aff, hvW₀, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := D.over.left) (x := v) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := D.over.left) (x := v) (U := ⊤) trivial
   obtain ⟨W, E, I, hI, U, hWinv, hU, hEeq, hEinv, hW₀W, hWE⟩ :=
     exists_isTransitionInvariant_isTransitionInvariantSet_descentDatum D
       (W₀ : D.over.left.Opens) hW₀aff.isCompact
@@ -232,3 +234,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks

@@ -21,14 +21,16 @@ isomorphic, as an `𝒪_X`-algebra, to the sheaf of meromorphic functions `𝒦_
 * `AlgebraicGeometry.Space.iso_meromorphic_of_isLocalization_affineCharts`: the reconstruction.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 open scoped nonZeroDivisors
 
 universe u v w
 
 namespace CategoryTheory.Under
+open scoped _root_.CategoryTheory.Under
 
 /-- Two algebras over the same presheaf of rings which are objectwise localizations at the same
 submonoid are isomorphic as algebras. -/
@@ -89,19 +91,20 @@ public noncomputable def isoOfCoverDense
 end CategoryTheory.Under
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-open CategoryTheory.Under in
+open CategoryTheory.Under _root_.CategoryTheory.Under in
 /-- **Reconstruction of `𝒦_X` from its affine-chart sections.**  Any sheaf of `𝒪_X`-algebras
 whose sections over every affine étale chart `U` are a localization of `𝒪_X(U)` at the
 nonzerodivisors is isomorphic, as an algebra over `𝒪_X`, to the sheaf of meromorphic
 functions. -/
 public theorem iso_meromorphic_of_isLocalization_affineCharts
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (X : AlgebraicSpaces B S hS)
     (hwa : ∀ z ∈ weaklyAssociatedPointsOfSpace B S hS X, localRingDimension B S hS z = 0)
     (hfin : HasLocallyFiniteIrreducibleComponents B S hS X.obj)
     (D : Under (structurePresheaf B S hS X.obj))
     (hDsheaf : Presheaf.IsSheaf (SmallEtale.topology B S hS X.obj) D.right)
-    (hDloc : ∀ (U : SmallEtale B S hS X.obj), IsAffine (smallEtaleScheme B S hS X.obj U) →
+    (hDloc : ∀ (U : SmallEtale B S hS X.obj), AlgebraicGeometry.IsAffine (smallEtaleScheme B S hS X.obj U) →
       letI := (D.hom.app (op U)).hom.toAlgebra
       IsLocalization ((structurePresheaf B S hS X.obj).obj (op U))⁰ (D.right.obj (op U))) :
     Nonempty (Under.mk (toMeromorphicFunctionSheaf B S hS X.obj X.property).hom ≅ D) := by
@@ -119,3 +122,4 @@ public theorem iso_meromorphic_of_isLocalization_affineCharts
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,11 +54,12 @@ using `AlgebraicGeometry.Scheme.QcExtension.equivQcOpen`.
 * [Stacks Project, Tag 01NZ](https://stacks.math.columbia.edu/tag/01NZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
-open AlgebraicGeometry Stacks.RingedSpace
+open _root_.AlgebraicGeometry Stacks.RingedSpace
 open Stacks.AlgebraicGeometry.RelativeProj
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf
@@ -450,3 +451,4 @@ end GradedAlgebraRestriction
 end AlgebraicGeometry.Space
 
 end
+end Stacks

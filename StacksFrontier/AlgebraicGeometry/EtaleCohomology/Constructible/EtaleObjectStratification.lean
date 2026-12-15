@@ -36,13 +36,15 @@ the stratum.
 * [Stacks Project, Tag 03S0](https://stacks.math.columbia.edu/tag/03S0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03S0 for an object of a small étale site.** For `Y` a quasi-compact quasi-separated
 scheme of a big étale site and `U` an étale object over `Y` whose own scheme is quasi-compact and
@@ -56,13 +58,13 @@ public theorem hasFiniteEtaleStratification (B : BigEtaleSite.{u}) (Y : B.Scheme
   have hUq : QuasiSeparatedSpace (B.inclusion.obj U.obj.left) := hU.2
   have hyc : CompactSpace (B.inclusion.obj Y) := hYc
   have hyq : QuasiSeparatedSpace (B.inclusion.obj Y) := hYq
-  have het : Etale (B.inclusion.map U.obj.hom) := U.property
+  have het : AlgebraicGeometry.Etale (B.inclusion.map U.obj.hom) := U.property
   obtain ⟨P, hP, hconstr, hstrata⟩ :=
     exists_constructible_partition_finite_etale (B.inclusion.map U.obj.hom)
   refine ⟨P, hP, hconstr, fun S hS => ?_⟩
   obtain ⟨Z, i, himm, hrange, hfin, _⟩ := hstrata S hS
-  have himm' : IsImmersion i := himm
-  have hZ : Z.size < B.cutoff :=
+  have himm' : AlgebraicGeometry.IsImmersion i := himm
+  have hZ : (Scheme.size Z) < B.cutoff :=
     Scheme.size_lt_of_mono_of_isStrongPrelimit B.cutoff_isStrongPrelimit i Y.property
   let i' : B.obj Z hZ ⟶ Y := ObjectProperty.homMk i
   have hmap : B.inclusion.map i' = i := ObjectProperty.ι_map _
@@ -71,13 +73,13 @@ public theorem hasFiniteEtaleStratification (B : BigEtaleSite.{u}) (Y : B.Scheme
   · rwa [hmap]
   -- The structure morphism of the base change is the second projection of a fibre product,
   -- hence a pullback of the same cospan as the projection the statement for schemes produces.
-  change IsFinite (B.inclusion.map (pullback.snd U.obj.hom i'))
+  change AlgebraicGeometry.IsFinite (B.inclusion.map (pullback.snd U.obj.hom i'))
   have hsq : IsPullback (B.inclusion.map (pullback.snd U.obj.hom i'))
       (B.inclusion.map (pullback.fst U.obj.hom i')) (B.inclusion.map i')
       (B.inclusion.map U.obj.hom) :=
     ((IsPullback.of_hasPullback U.obj.hom i').map B.inclusion).flip
   rw [hmap] at hsq
-  have hfin' : IsFinite (pullback.fst i (B.inclusion.map U.obj.hom)) := hfin
+  have hfin' : AlgebraicGeometry.IsFinite (pullback.fst i (B.inclusion.map U.obj.hom)) := hfin
   rw [← hsq.isoPullback_hom_fst]
   infer_instance
 
@@ -95,3 +97,4 @@ public theorem etaleFiniteStratificationExists (B : BigEtaleSite.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

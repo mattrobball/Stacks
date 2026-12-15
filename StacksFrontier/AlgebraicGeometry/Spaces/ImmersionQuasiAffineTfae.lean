@@ -123,15 +123,17 @@ stability of quasi-affineness, is no longer an assumption: it is the instance
 * [Stacks Project, Tag 03WM](https://stacks.math.columbia.edu/tag/03WM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A pullback square transported along an isomorphism from the fibre product. -/
 private theorem isPullback_of_iso_pullback_snd {C : Type*} [Category C] {F G T Y : C}
@@ -164,10 +166,10 @@ by `AlgebraicGeometry.iSup_affineOpens_eq_top`. Each is an open subspace of `F`,
 cardinal below the cutoff, and the index type — the affine opens of `T` — has cardinality at
 most the size of `T`, again below the cutoff. -/
 theorem exists_representing_over_of_affineBaseChange
-    {Q : MorphismProperty Scheme.{u}} (hQ : IsZariskiLocalAtTarget Q)
+    {Q : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hQ : AlgebraicGeometry.IsZariskiLocalAtTarget Q)
     {T : BigFppfOver B S hS} {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (π : F ⟶ yoneda.obj T)
-    (hπ : ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (hπ : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g : yoneda.obj Z ⟶ yoneda.obj T,
         ∃ (W : BigFppfOver B S hS) (p : W ⟶ Z) (q : yoneda.obj W ⟶ F),
           IsPullback q (yoneda.map p) π g ∧ Q ((BigFppfOver.toScheme B S hS).map p)) :
@@ -181,16 +183,16 @@ theorem exists_representing_over_of_affineBaseChange
     (V := V) (W := W) (u := u) (p := p) (q := q) hu ?_ hpb hQp ?_
   · intro y
     have hy : y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) := trivial
-    rw [← iSup_affineOpens_eq_top] at hy
+    rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hy
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.1 hy
     exact ⟨U, by rw [hurange U]; exact hU⟩
   · intro Z k hk hkcov
     have hne : Nonempty ((BigFppfOver.toScheme B S hS).obj T).affineOpens :=
-      ⟨⟨⊥, isAffineOpen_bot _⟩⟩
+      ⟨⟨⊥, AlgebraicGeometry.isAffineOpen_bot _⟩⟩
     have hμ : max #((BigFppfOver.toScheme B S hS).obj T).affineOpens
         (max (2 ^ #((BigFppfOver.toScheme B S hS).obj U₀ : Type u))
-          (2 ^ ((BigFppfOver.toScheme B S hS).obj U₀).size)) < B.cutoff :=
-      max_lt (((BigFppfOver.toScheme B S hS).obj T).mk_affineOpens_le_size.trans_lt
+          (2 ^ (AlgebraicGeometry.Scheme.size ((BigFppfOver.toScheme B S hS).obj U₀)))) < B.cutoff :=
+      max_lt ((AlgebraicGeometry.Scheme.mk_affineOpens_le_size ((BigFppfOver.toScheme B S hS).obj T)).trans_lt
           T.left.property)
         (Scheme.max_two_pow_mk_two_pow_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit
           U₀.left.property)
@@ -213,10 +215,10 @@ the affineness of the representing objects dropped; see
 version over every test object at once. Over a test object `T` the base change of `f` is again
 an algebraic space, by `AlgebraicGeometry.isAlgebraicSpace_pullback`, and the hypothesis base
 changes to it by `CategoryTheory.IsPullback.of_right'`. -/
-theorem presheaf_of_affineBaseChange {P : MorphismProperty Scheme.{u}}
-    (hP : IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem presheaf_of_affineBaseChange {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : AlgebraicGeometry.IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {f : F ⟶ G}
-    (h : ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g : yoneda.obj Z ⟶ G,
         ∃ (W : BigFppfOver B S hS) (p : W ⟶ Z) (q : yoneda.obj W ⟶ F),
           IsPullback q (yoneda.map p) f g ∧ P ((BigFppfOver.toScheme B S hS).map p)) :
@@ -225,7 +227,7 @@ theorem presheaf_of_affineBaseChange {P : MorphismProperty Scheme.{u}}
   intro T g
   have hpbT : IsPullback (pullback.fst f g) (pullback.snd f g) f g :=
     IsPullback.of_hasPullback f g
-  have key : ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+  have key : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g' : yoneda.obj Z ⟶ yoneda.obj T,
         ∃ (W : BigFppfOver B S hS) (p : W ⟶ Z) (m : yoneda.obj W ⟶ pullback f g),
           IsPullback m (yoneda.map p) (pullback.snd f g) g' ∧
@@ -255,10 +257,10 @@ It is the implication (3) ⇒ (1) of Stacks 03M4, for an arbitrary `P`.
 Compare `CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd`, the same
 passage with no restriction on the test objects, which therefore needs neither glueing nor a
 locality hypothesis on `P`. -/
-theorem presheaf_of_affine_presheaf_pullback_snd {P : MorphismProperty Scheme.{u}}
-    (hP : IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem presheaf_of_affine_presheaf_pullback_snd {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : AlgebraicGeometry.IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {f : F ⟶ G}
-    (h : ∀ Z : BigFppfOver B S hS, IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+    (h : ∀ Z : BigFppfOver B S hS, AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
       ∀ g : yoneda.obj Z ⟶ G,
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf f := by
@@ -288,13 +290,13 @@ finite family is covered by the cofinality bound of
 `AlgebraicGeometry.BigFppfSite.contains_of_openCover` — or by
 `AlgebraicGeometry.BigFppfSite.contains_of_isEmpty`, when the finite subcovering is empty and
 `Z` therefore has no points. -/
-theorem exists_representing_of_zariskiCover_of_isAffine {P : MorphismProperty Scheme.{u}}
-    (hP : IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem exists_representing_of_zariskiCover_of_isAffine {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : AlgebraicGeometry.IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {f : F ⟶ G}
     {I : Type u} {U : I → Subfunctor G} (hU : IsZariskiCover B S hS I U)
     (h : ∀ i, (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
       (pullback.snd f (U i).ι))
-    {Z : BigFppfOver B S hS} (hZ : IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
+    {Z : BigFppfOver B S hS} (hZ : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z))
     (g : yoneda.obj Z ⟶ G) :
     ∃ (W : BigFppfOver B S hS) (p : W ⟶ Z) (q : yoneda.obj W ⟶ F),
       IsPullback q (yoneda.map p) f g ∧ P ((BigFppfOver.toScheme B S hS).map p) := by
@@ -330,7 +332,7 @@ theorem exists_representing_of_zariskiCover_of_isAffine {P : MorphismProperty Sc
     intro y
     obtain ⟨i, hi, hy⟩ := Set.mem_iUnion₂.1 (hσ (Set.mem_univ y))
     exact ⟨⟨i, hi⟩, hy⟩
-  have hcontains : ∀ (Z' : Scheme.{u}) (k : ∀ i : {i // i ∈ σ},
+  have hcontains : ∀ (Z' : AlgebraicGeometry.Scheme.{u}) (k : ∀ i : {i // i ∈ σ},
       (BigFppfOver.toScheme B S hS).obj (W i.val) ⟶ Z'),
       (∀ i, _root_.AlgebraicGeometry.IsOpenImmersion (k i)) →
       (∀ z : Z', ∃ i, z ∈ Set.range (k i)) → B.Contains Z' := by
@@ -362,8 +364,8 @@ affine test objects, and the affine test objects then suffice for all of them.
 
 It is the implication (5) ⇒ (1) of Stacks 03M4, for an arbitrary `P`. -/
 @[sga "3 XI 3.4" "special case"]
-theorem presheaf_of_zariskiCover_presheaf_pullback_snd {P : MorphismProperty Scheme.{u}}
-    (hP : IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
+theorem presheaf_of_zariskiCover_presheaf_pullback_snd {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    (hP : AlgebraicGeometry.IsZariskiLocalAtTarget P) {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) {f : F ⟶ G}
     {I : Type u} {U : I → Subfunctor G} (hU : IsZariskiCover B S hS I U)
     (h : ∀ i, (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
@@ -392,7 +394,7 @@ closed-immersion one is
 `AlgebraicGeometry.Space.isClosedImmersion_tfae` of
 `StacksFrontier.AlgebraicGeometry.Descent.ClosedImmersionLocalCriterion`, where `hdesc` is
 discharged. -/
-theorem presheaf_tfae (P : MorphismProperty Scheme.{u}) (hP : IsZariskiLocalAtTarget P)
+theorem presheaf_tfae (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : AlgebraicGeometry.IsZariskiLocalAtTarget P)
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS P)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) :
@@ -401,14 +403,14 @@ theorem presheaf_tfae (P : MorphismProperty Scheme.{u}) (hP : IsZariskiLocalAtTa
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor G),
@@ -420,7 +422,7 @@ theorem presheaf_tfae (P : MorphismProperty Scheme.{u}) (hP : IsZariskiLocalAtTa
   have hRI : (P.inverseImage (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   tfae_have 1 ↔ 2 :=
-    MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f
+    CategoryTheory.MorphismProperty.presheaf_iff_forall_presheaf_pullback_snd _ f
   tfae_have 2 → 3 := fun h Z g _ => h Z g
   tfae_have 3 → 1 := fun h =>
     presheaf_of_affine_presheaf_pullback_snd B S hS hP hF hG fun Z hZ g => h Z g hZ
@@ -445,7 +447,7 @@ The hypothesis `hdesc` is Stacks 03I2 for the class of open immersions of scheme
 only for the implication out of the fourth condition; no declaration here carries the tag 03M4. -/
 theorem isOpenImmersion_tfae
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) :
     List.TFAE [
@@ -453,14 +455,14 @@ theorem isOpenImmersion_tfae
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         IsOpenImmersion B S hS (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsOpenImmersion B S hS (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsOpenImmersion B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor G),
@@ -482,7 +484,7 @@ The hypothesis `hdesc` is Stacks 03I2 for the class of immersions of schemes, an
 for the implication out of the fourth condition; no declaration here carries the tag 03M4. -/
 theorem isImmersion_tfae
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}))
+      (@_root_.AlgebraicGeometry.IsImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) :
     List.TFAE [
@@ -490,14 +492,14 @@ theorem isImmersion_tfae
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
         IsImmersion B S hS (pullback.snd f g)),
       (∀ (Z : BigFppfOver B S hS) (g : yoneda.obj Z ⟶ G),
-        IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
+        AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj Z) →
           IsImmersion B S hS (pullback.snd f g)),
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ G),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         IsImmersion B S hS (pullback.snd f g)),
       (∃ (I : Type u) (U : I → Subfunctor G),
@@ -524,7 +526,7 @@ theorem presheaf_isQuasiAffineHom_of_isQuasiAffineHom_of_isAlgebraicSpace
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y} (hf : IsQuasiAffineHom B S hS f) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   refine presheaf_of_affineBaseChange B S hS inferInstance hX hY fun Z hZ g => ?_
   obtain ⟨W, hWqa, ⟨e⟩⟩ := hf ⟨Z, hZ⟩ g
@@ -548,12 +550,12 @@ theorem presheaf_isQuasiAffineHom_of_zariskiCover
     (hU : IsZariskiCover B S hS I U)
     (h : ∀ i, IsQuasiAffineHom B S hS (pullback.fst (U i).ι f)) :
     (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f := by
   have := MorphismProperty.IsStableUnderBaseChange.respectsIso
-    (P := @_root_.AlgebraicGeometry.IsQuasiAffineHom.{u})
+    (P := @AlgebraicGeometry.IsQuasiAffineHom.{u})
   have hRI : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).RespectsIso :=
     MorphismProperty.RespectsIso.inverseImage _ _
   refine presheaf_of_zariskiCover_presheaf_pullback_snd B S hS inferInstance hX hY hU
@@ -580,24 +582,24 @@ available as the instance `AlgebraicGeometry.isQuasiAffineHom_isStableUnderBaseC
 `hdesc` remains, no declaration here carries the tag 03WM. -/
 theorem isQuasiAffineHom_tfae
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u}))
+      (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
     List.TFAE [
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@AlgebraicGeometry.IsQuasiAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS))) f,
       IsQuasiAffineHom B S hS f,
       (∃ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
           (W : BigFppfOver B S hS)
           (e : yoneda.obj W ≅ pullback g f),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Surjective.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
-          (@Etale.{u} : MorphismProperty Scheme.{u})
+          (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS))) g ∧
-        _root_.AlgebraicGeometry.IsQuasiAffineHom
+        AlgebraicGeometry.IsQuasiAffineHom
           ((BigFppfOver.toScheme B S hS).map
             (yoneda.preimage (e.hom ≫ pullback.fst g f)))),
       (∃ (I : Type u) (U : I → Subfunctor Y),
@@ -618,3 +620,4 @@ theorem isQuasiAffineHom_tfae
 end AlgebraicGeometry.Space
 
 end
+end Stacks

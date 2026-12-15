@@ -411,14 +411,14 @@ theorem cechToDerivedGlobalSections_comp_derivedSquareMap_pushforward (hD : J.Co
     (hα : ∀ (N : SheafOfModules.{max u v w} R) (s : N.sections) (V : C'),
       ((α.app N).hom s).val (op V) = s.val (op (F.obj V)))
     (N : SheafOfModules.{max u v w} R) :
-    (cechToDerivedGlobalSections R φ D hD).app N ≫ Functor.derivedSquareMap α N =
+    (cechToDerivedGlobalSections R φ D hD).app N ≫ CategoryTheory.Functor.derivedSquareMap α N =
       (DerivedCategory.Plus.qhQIso ((cechPlusFunctor R φ D).obj N)).inv ≫
         DerivedCategory.Plus.Qh.map (cechMapPlus R φ D R' φ' D'
           (SheafOfModules.pushforward.{max u v w} ψ) ρ
           (cechIntMap R φ D R' φ' D' (SheafOfModules.pushforward.{max u v w} ψ) ρ
             (pushforwardCechMap R φ D R' φ' D' F ψ ρ γ hρ)) N) ≫
-        (ModuleCat.restrictScalars.{max u v w} ρ).mapDerivedCategoryPlusFactorsh.inv.app _ ≫
-        (ModuleCat.restrictScalars.{max u v w} ρ).mapDerivedCategoryPlus.map
+        (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh (ModuleCat.restrictScalars.{max u v w} ρ)).inv.app _ ≫
+        (CategoryTheory.Functor.mapDerivedCategoryPlus (ModuleCat.restrictScalars.{max u v w} ρ)).map
           ((DerivedCategory.Plus.qhQIso ((cechPlusFunctor R' φ' D').obj
               ((SheafOfModules.pushforward.{max u v w} ψ).obj N))).hom ≫
             (cechToDerivedGlobalSections R' φ' D' hD').app

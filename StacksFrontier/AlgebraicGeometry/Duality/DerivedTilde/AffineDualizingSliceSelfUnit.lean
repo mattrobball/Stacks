@@ -25,7 +25,7 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 attribute [local instance] Stacks.AffineTilde.preservesFiniteColimits_tildeFunctor
-attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
+attribute [local instance] monoidalCategorySheafTensor
 
 namespace Stacks.Duality
 
@@ -54,7 +54,7 @@ theorem nonempty_derivedSheafHom_restrictD_self_iso_unit
         ((SheafOfModules.overFunctor.{u} W.ringCatSheaf V).mapDerivedCategory.obj K) ≅
       (tilde.functor Γ(W, V) ⋙
         Scheme.Modules.restrictFunctor hV.isoSpec.hom).mapDerivedCategory.obj ω) :
-    Nonempty (((RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
+    Nonempty (((AlgebraicGeometry.RingedSite.derivedSheafHomBifunctor ((ringedSite W.sheaf).over V)).obj
         (op ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K))).obj
           ((Stacks.Cohomology.SliceDerivedSheafHom.restrictD (ringedSite W.sheaf) V).obj K) ≅
       (DerivedCategory.singleFunctor

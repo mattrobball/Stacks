@@ -70,7 +70,7 @@ downstream divisor and ampleness files state invertibility in its class and use 
 
 @[expose] public section
 
-open CategoryTheory AlgebraicGeometry RingedSpaceModuleAdjunction
+open CategoryTheory AlgebraicGeometry _root_.Stacks.RingedSpaceModuleAdjunction
 
 universe u
 

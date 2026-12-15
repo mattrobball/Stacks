@@ -60,10 +60,11 @@ square-zero extension `k[M × N] → k`, which is Tag 06HZ.
 
 @[expose] public section
 
+namespace Stacks
 namespace Deformation
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁
 
@@ -353,7 +354,7 @@ end
 /-! ### Condition (S2) gives the product bijection -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁
 
@@ -447,7 +448,7 @@ end
 /-! ### The special fibre and the zero module -/
 
 section
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w u₁ v₁
 
@@ -1065,3 +1066,4 @@ end Unlifted
 end
 
 end Deformation
+end Stacks

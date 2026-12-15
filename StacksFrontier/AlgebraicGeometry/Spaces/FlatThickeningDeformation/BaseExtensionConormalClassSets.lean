@@ -21,12 +21,14 @@ read as a function on `Y'`, on underlying sheaves of sets.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space.FlatThickeningDeformation
+open scoped _root_.AlgebraicGeometry
 
 /- The upstream file's shortcut instances, so that this statement elaborates with the same
 instance terms as `ringOneHom_comp_map_conormalInverseImageι_modulePullbackGlobalSection`. -/
@@ -36,7 +38,7 @@ attribute [local instance high]
   AlgebraicGeometry.Space.hasDiscreteLimits_topos_ConormalInverseImageGlobalSectionSets
   AlgebraicGeometry.Space.hasTerminal_topos_ConormalInverseImageGlobalSectionSets
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
   (hZ : IsFirstOrderThickening B S hS Y' Z.val)
 
@@ -47,16 +49,16 @@ on underlying sheaves of sets. -/
 theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_inclSheafSets
     (s : SheafOfModules.unit (structureRingSheaf B S hS Y') ⟶
       (definingIdealSheaf B S hS Y' Z).toSheafOfModules) :
-    ringOneHom (structureRingSheaf B S hS
+    CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS
         (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) ≫
-        (moduleSheafFunctor (structureRingSheaf B S hS
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS
           (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))).map
           (modulePullbackGlobalSection B S hS (subspaceInclusion B S hS Y' Z) s) ≫
         (baseExtension hZ).inclSheafSets =
-      (thickeningToposHom B S hS Z).inverseImage.globalSectionMap
-        (ringOneHom (structureRingSheaf B S hS Y') ≫
-          (moduleSheafFunctor (structureRingSheaf B S hS Y')).map
-            (s ≫ (definingIdealSheaf B S hS Y' Z).ι)) := by
+      (CategoryTheory.Functor.globalSectionMap (thickeningToposHom B S hS Z).inverseImage
+        (CategoryTheory.Sheaf.ringOneHom (structureRingSheaf B S hS Y') ≫
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y')).map
+            (s ≫ (definingIdealSheaf B S hS Y' Z).ι))) := by
   have h := ringOneHom_comp_map_conormalInverseImageι_modulePullbackGlobalSection B S hS Z hZ s
   refine Eq.trans ?_ h
   exact Deformation.AlgebraExtension.ringOneHom_comp_map_comp_inclSheafSets_eq_of_incl
@@ -67,3 +69,4 @@ theorem ringOneHom_comp_map_modulePullbackGlobalSection_comp_inclSheafSets
     (fun U => firstOrderAlgebraExtension_incl Z hZ (𝟙 Y') _)
 
 end AlgebraicGeometry.Space.FlatThickeningDeformation
+end Stacks

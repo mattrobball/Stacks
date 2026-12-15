@@ -48,7 +48,7 @@ corresponding point of `X` for `X ⟶ S`.
 The base contributions agree because the two points have the same image in `S`, and the two
 transcendence degrees agree because the residue field map of the open immersion `U.ι` is an
 isomorphism compatible with the residue field of the image point in `S`. -/
-theorem relativeDimension_opensι_comp {X S : Scheme.{u}} (δ : DimensionFunction S) (f : X ⟶ S)
+theorem relativeDimension_opensι_comp {X S : Scheme.{u}} (δ : TopologicalSpace.DimensionFunction S) (f : X ⟶ S)
     (U : X.Opens) (x : (U : Scheme.{u})) :
     relativeDimension δ (U.ι ≫ f) x = relativeDimension δ f (U.ι.base x) := by
   unfold relativeDimension

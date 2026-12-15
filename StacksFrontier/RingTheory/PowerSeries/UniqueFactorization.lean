@@ -24,11 +24,12 @@ factorization domain.
   particular `k[x,y][[t]]` is a unique factorization domain.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u v
 
-open PowerSeries TensorProduct
+open _root_.PowerSeries _root_.TensorProduct
 
 /-- **Triviality of the Picard group transports along a ring isomorphism.** -/
 public theorem CommRing.Pic.subsingleton_of_ringEquiv {S R : Type u} [CommRing S] [CommRing R]
@@ -87,3 +88,4 @@ public theorem uniqueFactorizationMonoid_mvPolynomial (k : Type u) [Field k] (ι
 end PowerSeries
 
 end
+end Stacks

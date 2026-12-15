@@ -89,10 +89,10 @@ open IsLocalRing
 
 The witness for `y` being a `p ^ m`-th power is a `p ^ (m + n)`-th root of `x`; injectivity of the
 `n`-th Frobenius iterate turns the identity of `p ^ n`-th powers into an identity of the roots. -/
-theorem mem_perfectCore_of_pow_eq {E : Type*} [Field E] {p : ℕ} [ExpChar E p] {x y : E}
-    (hx : x ∈ perfectCore E p) {n : ℕ} (hy : y ^ p ^ n = x) : y ∈ perfectCore E p := by
-  refine mem_perfectCore_iff.mpr fun m => ?_
-  obtain ⟨z, hz⟩ := mem_perfectCore_iff.mp hx (m + n)
+theorem _root_.Stacks.mem_perfectCore_of_pow_eq {E : Type*} [Field E] {p : ℕ} [ExpChar E p] {x y : E}
+    (hx : x ∈ Stacks.perfectCore E p) {n : ℕ} (hy : y ^ p ^ n = x) : y ∈ Stacks.perfectCore E p := by
+  refine Stacks.mem_perfectCore_iff.mpr fun m => ?_
+  obtain ⟨z, hz⟩ := Stacks.mem_perfectCore_iff.mp hx (m + n)
   refine ⟨z, ?_⟩
   apply (iterateFrobenius E p n).injective
   change (z ^ p ^ m) ^ p ^ n = y ^ p ^ n
@@ -109,12 +109,12 @@ because `x` lies in the perfect core, puts `x` itself in `S`.
 
 This is the ingredient that lets `minpoly_coeff_mem_perfectCore_of_finite` drop the separability
 hypothesis of `minpoly_coeff_mem_perfectCore`. -/
-theorem isSeparable_of_mem_perfectCore (F E : Type*) [Field F] [Field E] [Algebra F E]
-    [Module.Finite F E] {p : ℕ} [ExpChar E p] {x : E} (hx : x ∈ perfectCore E p) :
+theorem _root_.Stacks.isSeparable_of_mem_perfectCore (F E : Type*) [Field F] [Field E] [Algebra F E]
+    [Module.Finite F E] {p : ℕ} [ExpChar E p] {x : E} (hx : x ∈ Stacks.perfectCore E p) :
     IsSeparable F x := by
   let S := separableClosure F E
   have : Module.Finite S E := Module.Finite.right F S E
-  obtain ⟨y, hy⟩ := mem_perfectCore_iff.mp hx (IsPurelyInseparable.exponent S E)
+  obtain ⟨y, hy⟩ := Stacks.mem_perfectCore_iff.mp hx (IsPurelyInseparable.exponent S E)
   obtain ⟨z, hz⟩ := hy ▸ IsPurelyInseparable.exponent_def' S p y
   exact hz ▸ z.property
 
@@ -124,14 +124,14 @@ theorem isSeparable_of_mem_perfectCore (F E : Type*) [Field F] [Field E] [Algebr
 `minpoly_coeff_mem_perfectCore` assumes `E / F` separable; here separability of the single elements
 that matter — the `p ^ n`-th roots of `x`, which lie in the perfect core by
 `mem_perfectCore_of_pow_eq` — is supplied by `isSeparable_of_mem_perfectCore`. -/
-theorem minpoly_coeff_mem_perfectCore_of_finite (F E : Type*) [Field F] [Field E] [Algebra F E]
+theorem _root_.Stacks.minpoly_coeff_mem_perfectCore_of_finite (F E : Type*) [Field F] [Field E] [Algebra F E]
     [Module.Finite F E] {p : ℕ} [ExpChar F p] [ExpChar E p] {x : E}
-    (hx : x ∈ perfectCore E p) (i : ℕ) : (minpoly F x).coeff i ∈ perfectCore F p := by
-  refine mem_perfectCore_iff.mpr fun n => ?_
-  obtain ⟨y, hy⟩ := mem_perfectCore_iff.mp hx n
+    (hx : x ∈ Stacks.perfectCore E p) (i : ℕ) : (minpoly F x).coeff i ∈ Stacks.perfectCore F p := by
+  refine Stacks.mem_perfectCore_iff.mpr fun n => ?_
+  obtain ⟨y, hy⟩ := Stacks.mem_perfectCore_iff.mp hx n
   refine ⟨(minpoly F y).coeff i, ?_⟩
   have h := minpoly.iterateFrobenius_of_isSeparable p n
-    (isSeparable_of_mem_perfectCore F E (mem_perfectCore_of_pow_eq hx hy))
+    (Stacks.isSeparable_of_mem_perfectCore F E (Stacks.mem_perfectCore_of_pow_eq hx hy))
   rw [iterateFrobenius_def, hy] at h
   rw [h, Polynomial.coeff_map, iterateFrobenius_def]
 
@@ -153,14 +153,14 @@ polynomial over a perfect field is separable.
 Perfectness of `k` is used only in the second half, and only through
 `PerfectField.separable_of_irreducible`.  It is not implied by the hypothesis on the perfect core:
 `k = F = E = 𝔽_p(t)` satisfies the hypothesis and is imperfect. -/
-theorem isSeparable_of_mem_perfectCore_of_tower (k F E : Type*) [Field k] [Field F] [Field E]
+theorem _root_.Stacks.isSeparable_of_mem_perfectCore_of_tower (k F E : Type*) [Field k] [Field F] [Field E]
     [PerfectField k] [Algebra k F] [Algebra F E] [Algebra k E] [IsScalarTower k F E]
     [Module.Finite F E] {p : ℕ} [ExpChar F p] [ExpChar E p]
-    (hF : ∀ a : F, a ∈ perfectCore F p → IsSeparable k a)
-    {x : E} (hx : x ∈ perfectCore E p) : IsSeparable k x := by
+    (hF : ∀ a : F, a ∈ Stacks.perfectCore F p → IsSeparable k a)
+    {x : E} (hx : x ∈ Stacks.perfectCore E p) : IsSeparable k x := by
   have hxF : IsIntegral F x := Algebra.IsIntegral.isIntegral x
   have hcoeff : ∀ n : ℕ, IsIntegral k (algebraMap F E ((minpoly F x).coeff n)) := fun n =>
-    (hF _ (minpoly_coeff_mem_perfectCore_of_finite F E hx n)).isIntegral.map
+    (hF _ (Stacks.minpoly_coeff_mem_perfectCore_of_finite F E hx n)).isIntegral.map
       (IsScalarTower.toAlgHom k F E)
   have halg : Algebra.IsAlgebraic k
       (IntermediateField.adjoin k (Set.range fun n : ℕ => algebraMap F E

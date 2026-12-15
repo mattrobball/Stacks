@@ -21,6 +21,7 @@ This file collects the formalizations of [Stacks, Tag 05SA], [Stacks, Tag 05SB],
 * [Stacks, Tag 05T1](https://stacks.math.columbia.edu/tag/05T1)
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -50,7 +51,7 @@ unique morphism `RF f : RF X ⟶ RF Y` compatible with all the structural cocone
 maps. The dual statement holds for the left derived functor `LF`.
 -/
 
-open CategoryTheory CategoryTheory.MorphismProperty Limits
+open _root_.CategoryTheory _root_.CategoryTheory.MorphismProperty Limits
 
 namespace StacksDerivedFunctor
 
@@ -116,19 +117,19 @@ lemma exists_ore_square_right [S.HasRightCalculusOfFractions] {Y Z W : C} (s : Y
 /-- Cocone naturality for the ind-object diagram, packaged for an explicit
 underlying morphism `a` with `s.hom ≫ a = t.hom`. -/
 lemma underS_cocone_nat {Y : C} {D' : Type*} [Category D'] (F : C ⥤ D')
-    (c : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ Under.forget Y ⋙ F)) {s t : S.Under ⊤ Y}
+    (c : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F)) {s t : S.Under ⊤ Y}
     (a : s.right ⟶ t.right) (ha : s.hom ≫ a = t.hom) :
     F.map a ≫ c.ι.app t = c.ι.app s := by
-  have := c.ι.naturality (Under.homMk a ha)
+  have := c.ι.naturality (CategoryTheory.MorphismProperty.Under.homMk a ha)
   simpa using this
 
 /-- Cone naturality for the pro-object diagram, packaged for an explicit
 underlying morphism `a` with `a ≫ t.hom = s.hom`. -/
 lemma overS_cone_nat {Y : C} {D' : Type*} [Category D'] (F : C ⥤ D')
-    (c : Cone (MorphismProperty.Over.forget S ⊤ Y ⋙ Over.forget Y ⋙ F)) {s t : S.Over ⊤ Y}
+    (c : Cone (MorphismProperty.Over.forget S ⊤ Y ⋙ CategoryTheory.Over.forget Y ⋙ F)) {s t : S.Over ⊤ Y}
     (a : s.left ⟶ t.left) (ha : a ≫ t.hom = s.hom) :
     c.π.app s ≫ F.map a = c.π.app t := by
-  have := c.π.naturality (Over.homMk a ha)
+  have := c.π.naturality (CategoryTheory.MorphismProperty.Over.homMk a ha)
   simpa using this.symm
 
 /-- **Independence lemma (RF).** With a cocone `c` on the ind-object diagram of
@@ -147,12 +148,12 @@ to the common object `τ ≫ w`, where the two coincide by the (MS3-left)
 equality. -/
 lemma indep_RF {D' : Type*} [Category D'] (F : C ⥤ D')
     [S.HasLeftCalculusOfFractions] {X Y : C} (f : X ⟶ Y)
-    (c : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ Under.forget Y ⋙ F))
+    (c : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F))
     {X' : C} (s : X ⟶ X') (hs : S s)
     {Y₁ Y₂ : C} (s'₁ : Y ⟶ Y₁) (s'₂ : Y ⟶ Y₂) (hs'₁ : S s'₁) (hs'₂ : S s'₂)
     (f'₁ : X' ⟶ Y₁) (f'₂ : X' ⟶ Y₂)
     (hsq₁ : f ≫ s'₁ = s ≫ f'₁) (hsq₂ : f ≫ s'₂ = s ≫ f'₂) :
-    F.map f'₁ ≫ c.ι.app (Under.mk ⊤ s'₁ hs'₁) = F.map f'₂ ≫ c.ι.app (Under.mk ⊤ s'₂ hs'₂) := by
+    F.map f'₁ ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s'₁ hs'₁) = F.map f'₂ ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s'₂ hs'₂) := by
   -- Step 1: connect s'₁ and s'₂ via MS2-left.
   obtain ⟨V, σ₁, σ₂, hσ₁, hcomm⟩ := exists_ore_square_left S s'₁ s'₂ hs'₂
   -- hcomm : s'₁ ≫ σ₁ = s'₂ ≫ σ₂
@@ -173,16 +174,16 @@ lemma indep_RF {D' : Type*} [Category D'] (F : C ⥤ D')
     MorphismProperty.HasLeftCalculusOfFractions.ext (W := S) (f'₁ ≫ σ₁) (f'₂ ≫ σ₂) s hs hp
   -- hpq : (f'₁ ≫ σ₁) ≫ w = (f'₂ ≫ σ₂) ≫ w
   have hτwmem : S (τ ≫ w) := S.comp_mem _ _ hτmem hw
-  calc F.map f'₁ ≫ c.ι.app (Under.mk ⊤ s'₁ hs'₁)
-      = F.map (f'₁ ≫ σ₁) ≫ c.ι.app (Under.mk ⊤ τ hτmem) :=
-        push (Under.mk ⊤ s'₁ hs'₁) (Under.mk ⊤ τ hτmem) f'₁ σ₁ rfl
-    _ = F.map ((f'₁ ≫ σ₁) ≫ w) ≫ c.ι.app (Under.mk ⊤ (τ ≫ w) hτwmem) :=
-        push (Under.mk ⊤ τ hτmem) (Under.mk ⊤ (τ ≫ w) hτwmem) _ w rfl
-    _ = F.map ((f'₂ ≫ σ₂) ≫ w) ≫ c.ι.app (Under.mk ⊤ (τ ≫ w) hτwmem) := by rw [hpq]
-    _ = F.map (f'₂ ≫ σ₂) ≫ c.ι.app (Under.mk ⊤ τ hτmem) :=
-        (push (Under.mk ⊤ τ hτmem) (Under.mk ⊤ (τ ≫ w) hτwmem) _ w rfl).symm
-    _ = F.map f'₂ ≫ c.ι.app (Under.mk ⊤ s'₂ hs'₂) :=
-        (push (Under.mk ⊤ s'₂ hs'₂) (Under.mk ⊤ τ hτmem) f'₂ σ₂ hcomm.symm).symm
+  calc F.map f'₁ ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s'₁ hs'₁)
+      = F.map (f'₁ ≫ σ₁) ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ τ hτmem) :=
+        push (CategoryTheory.MorphismProperty.Under.mk ⊤ s'₁ hs'₁) (CategoryTheory.MorphismProperty.Under.mk ⊤ τ hτmem) f'₁ σ₁ rfl
+    _ = F.map ((f'₁ ≫ σ₁) ≫ w) ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ (τ ≫ w) hτwmem) :=
+        push (CategoryTheory.MorphismProperty.Under.mk ⊤ τ hτmem) (CategoryTheory.MorphismProperty.Under.mk ⊤ (τ ≫ w) hτwmem) _ w rfl
+    _ = F.map ((f'₂ ≫ σ₂) ≫ w) ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ (τ ≫ w) hτwmem) := by rw [hpq]
+    _ = F.map (f'₂ ≫ σ₂) ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ τ hτmem) :=
+        (push (CategoryTheory.MorphismProperty.Under.mk ⊤ τ hτmem) (CategoryTheory.MorphismProperty.Under.mk ⊤ (τ ≫ w) hτwmem) _ w rfl).symm
+    _ = F.map f'₂ ≫ c.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s'₂ hs'₂) :=
+        (push (CategoryTheory.MorphismProperty.Under.mk ⊤ s'₂ hs'₂) (CategoryTheory.MorphismProperty.Under.mk ⊤ τ hτmem) f'₂ σ₂ hcomm.symm).symm
 
 /-- **Independence lemma (LF).** With a cone `c` on the pro-object diagram of
 `X`, and a multiplicative system `S`, the value `c_s ≫ F f'` of a square over a
@@ -197,12 +198,12 @@ use (MS2-right) to find `g, t` (with `t ∈ S`) equalizing `s₁, s₂` into a c
 the common object `w ≫ τ`, where they coincide. -/
 lemma indep_LF {D' : Type*} [Category D'] (F : C ⥤ D')
     [S.HasRightCalculusOfFractions] {X Y : C} (f : X ⟶ Y)
-    (c : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ Over.forget X ⋙ F))
+    (c : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F))
     {Y' : C} (s' : Y' ⟶ Y) (hs' : S s')
     {X₁ X₂ : C} (s₁ : X₁ ⟶ X) (s₂ : X₂ ⟶ X) (hs₁ : S s₁) (hs₂ : S s₂)
     (f'₁ : X₁ ⟶ Y') (f'₂ : X₂ ⟶ Y')
     (hsq₁ : s₁ ≫ f = f'₁ ≫ s') (hsq₂ : s₂ ≫ f = f'₂ ≫ s') :
-    c.π.app (Over.mk ⊤ s₁ hs₁) ≫ F.map f'₁ = c.π.app (Over.mk ⊤ s₂ hs₂) ≫ F.map f'₂ := by
+    c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s₁ hs₁) ≫ F.map f'₁ = c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s₂ hs₂) ≫ F.map f'₂ := by
   -- Step 1: connect s₁ and s₂ via MS2-right.
   obtain ⟨V, g, t, ht, hcomm⟩ := exists_ore_square_right S s₁ s₂ hs₁
   -- hcomm : g ≫ s₁ = t ≫ s₂
@@ -223,16 +224,16 @@ lemma indep_LF {D' : Type*} [Category D'] (F : C ⥤ D')
     MorphismProperty.HasRightCalculusOfFractions.ext (W := S) (g ≫ f'₁) (t ≫ f'₂) s' hs' hp
   -- hpq : w ≫ (g ≫ f'₁) = w ≫ (t ≫ f'₂)
   have hwτmem : S (w ≫ τ) := S.comp_mem _ _ hw hτmem
-  calc c.π.app (Over.mk ⊤ s₁ hs₁) ≫ F.map f'₁
-      = c.π.app (Over.mk ⊤ τ hτmem) ≫ F.map (g ≫ f'₁) :=
-        (push (Over.mk ⊤ τ hτmem) (Over.mk ⊤ s₁ hs₁) f'₁ g rfl).symm
-    _ = c.π.app (Over.mk ⊤ (w ≫ τ) hwτmem) ≫ F.map (w ≫ (g ≫ f'₁)) :=
-        (push (Over.mk ⊤ (w ≫ τ) hwτmem) (Over.mk ⊤ τ hτmem) _ w rfl).symm
-    _ = c.π.app (Over.mk ⊤ (w ≫ τ) hwτmem) ≫ F.map (w ≫ (t ≫ f'₂)) := by rw [hpq]
-    _ = c.π.app (Over.mk ⊤ τ hτmem) ≫ F.map (t ≫ f'₂) :=
-        push (Over.mk ⊤ (w ≫ τ) hwτmem) (Over.mk ⊤ τ hτmem) _ w rfl
-    _ = c.π.app (Over.mk ⊤ s₂ hs₂) ≫ F.map f'₂ :=
-        push (Over.mk ⊤ τ hτmem) (Over.mk ⊤ s₂ hs₂) f'₂ t hcomm.symm
+  calc c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s₁ hs₁) ≫ F.map f'₁
+      = c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ τ hτmem) ≫ F.map (g ≫ f'₁) :=
+        (push (CategoryTheory.MorphismProperty.Over.mk ⊤ τ hτmem) (CategoryTheory.MorphismProperty.Over.mk ⊤ s₁ hs₁) f'₁ g rfl).symm
+    _ = c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ (w ≫ τ) hwτmem) ≫ F.map (w ≫ (g ≫ f'₁)) :=
+        (push (CategoryTheory.MorphismProperty.Over.mk ⊤ (w ≫ τ) hwτmem) (CategoryTheory.MorphismProperty.Over.mk ⊤ τ hτmem) _ w rfl).symm
+    _ = c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ (w ≫ τ) hwτmem) ≫ F.map (w ≫ (t ≫ f'₂)) := by rw [hpq]
+    _ = c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ τ hτmem) ≫ F.map (t ≫ f'₂) :=
+        push (CategoryTheory.MorphismProperty.Over.mk ⊤ (w ≫ τ) hwτmem) (CategoryTheory.MorphismProperty.Over.mk ⊤ τ hτmem) _ w rfl
+    _ = c.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s₂ hs₂) ≫ F.map f'₂ :=
+        push (CategoryTheory.MorphismProperty.Over.mk ⊤ τ hτmem) (CategoryTheory.MorphismProperty.Over.mk ⊤ s₂ hs₂) f'₂ t hcomm.symm
 
 /-! ## Main Statement(s): Stacks Lemma 13.14.3 (tag 05SA) -/
 
@@ -262,23 +263,23 @@ theorem main_RF_map_of_leftCalculus
     {D' : Type*} [Category D'] (F : C ⥤ D') (S : MorphismProperty C)
     [S.HasLeftCalculusOfFractions]
     {X Y : C} (f : X ⟶ Y)
-    {cX : Cocone (MorphismProperty.Under.forget S ⊤ X ⋙ Under.forget X ⋙ F)}
-    (cY : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ Under.forget Y ⋙ F))
-    (hX : F.IsRightDerivedValueAt S X cX) :
+    {cX : Cocone (MorphismProperty.Under.forget S ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (cY : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F))
+    (hX : (CategoryTheory.Functor.IsRightDerivedValueAt F S X cX)) :
     ∃! φ : cX.pt ⟶ cY.pt,
       ∀ (X' Y' : C) (s : X ⟶ X') (s' : Y ⟶ Y') (f' : X' ⟶ Y')
         (hs : S s) (hs' : S s') (_ : f ≫ s' = s ≫ f'),
-        cX.ι.app (Under.mk ⊤ s hs) ≫ φ = F.map f' ≫ cY.ι.app (Under.mk ⊤ s' hs') := by
+        cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ φ = F.map f' ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s' hs') := by
   -- Essential constancy on `X` provides `iX`, `rX`, and Fact A / Fact B.
   obtain ⟨iX, rX, hretr, hB⟩ := hX
   -- A square over the canonical object `iX` (via MS2-left at `g = f`, `t = iX.hom`).
   obtain ⟨YI, sI, fI, hsI, hsqI⟩ := exists_ore_square_left S f iX.hom iX.prop
   -- Define the candidate morphism.
-  refine ⟨rX ≫ F.map fI ≫ cY.ι.app (Under.mk ⊤ sI hsI), ?_, ?_⟩
+  refine ⟨rX ≫ F.map fI ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sI hsI), ?_, ?_⟩
   · -- Existence: the property holds for every square.
     intro X' Y' s s' f' hs hs' hsq
     -- Fact B at the object `⟨X', s⟩`.
-    obtain ⟨k, v, u, hBk⟩ := hB (Under.mk ⊤ s hs)
+    obtain ⟨k, v, u, hBk⟩ := hB (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs)
     -- A square over `k.hom : X ⟶ k.right` (MS2-left at `g = f`, `t = k.hom`).
     obtain ⟨YK, sK, fK, hsK, hsqK⟩ := exists_ore_square_left S f k.hom k.prop
     -- `u : iX ⟶ k`, so `iX.hom ≫ u.right = k.hom`.
@@ -288,30 +289,30 @@ theorem main_RF_map_of_leftCalculus
     -- Identify the value at `iX` with a value at `k` (cocone-compat + indep).
     have sqK : ∀ {Z : C} (z : X ⟶ Z) (m : Z ⟶ k.right), z ≫ m = k.hom → f ≫ sK = z ≫ m ≫ fK :=
       fun z m h => by rw [hsqK, ← Category.assoc, h]
-    have step1 : F.map fI ≫ cY.ι.app (Under.mk ⊤ sI hsI)
-        = F.map u.right ≫ F.map fK ≫ cY.ι.app (Under.mk ⊤ sK hsK) := by
+    have step1 : F.map fI ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sI hsI)
+        = F.map u.right ≫ F.map fK ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sK hsK) := by
       rw [← Category.assoc, ← F.map_comp]
       exact indep_RF S F f cY iX.hom iX.prop sI sK hsI hsK fI (u.right ≫ fK)
         hsqI (sqK _ _ hu)
     -- Now compute the left-hand side.
-    have hBk' : F.map v.right = cX.ι.app (Under.mk ⊤ s hs) ≫ rX ≫ F.map u.right := hBk
-    calc cX.ι.app (Under.mk ⊤ s hs) ≫ rX ≫ F.map fI ≫ cY.ι.app (Under.mk ⊤ sI hsI)
-        = cX.ι.app (Under.mk ⊤ s hs) ≫ rX ≫ F.map u.right ≫ F.map fK ≫
-            cY.ι.app (Under.mk ⊤ sK hsK) := by
+    have hBk' : F.map v.right = cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ rX ≫ F.map u.right := hBk
+    calc cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ rX ≫ F.map fI ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sI hsI)
+        = cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ rX ≫ F.map u.right ≫ F.map fK ≫
+            cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sK hsK) := by
           rw [step1]
-      _ = (cX.ι.app (Under.mk ⊤ s hs) ≫ rX ≫ F.map u.right) ≫ F.map fK ≫
-            cY.ι.app (Under.mk ⊤ sK hsK) := by
+      _ = (cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ rX ≫ F.map u.right) ≫ F.map fK ≫
+            cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sK hsK) := by
           rw [Category.assoc, Category.assoc]
-      _ = F.map v.right ≫ F.map fK ≫ cY.ι.app (Under.mk ⊤ sK hsK) := by rw [hBk']
-      _ = F.map (v.right ≫ fK) ≫ cY.ι.app (Under.mk ⊤ sK hsK) := by
+      _ = F.map v.right ≫ F.map fK ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sK hsK) := by rw [hBk']
+      _ = F.map (v.right ≫ fK) ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sK hsK) := by
           rw [F.map_comp, Category.assoc]
-      _ = F.map f' ≫ cY.ι.app (Under.mk ⊤ s' hs') :=
+      _ = F.map f' ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s' hs') :=
           indep_RF S F f cY s hs sK s' hsK hs' (v.right ≫ fK) f' (sqK _ _ hv) hsq
   · -- Uniqueness.
     intro φ' hφ'
     -- For every object `s` of `X/S`, `cX.ι.app s ≫ φ' = ψ_s`.
     -- Use Fact A: `rX ≫ cX.ι.app iX = 𝟙`.
-    have hψiX : cX.ι.app iX ≫ φ' = F.map fI ≫ cY.ι.app (Under.mk ⊤ sI hsI) :=
+    have hψiX : cX.ι.app iX ≫ φ' = F.map fI ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ sI hsI) :=
       hφ' iX.right YI iX.hom sI fI iX.prop hsI hsqI
     rw [← hψiX, ← Category.assoc, hretr, Category.id_comp]
 
@@ -341,24 +342,24 @@ theorem main_LF_map_of_rightCalculus
     {D' : Type*} [Category D'] (F : C ⥤ D') (S : MorphismProperty C)
     [S.HasRightCalculusOfFractions]
     {X Y : C} (f : X ⟶ Y)
-    (cX : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ Over.forget X ⋙ F))
-    {cY : Cone (MorphismProperty.Over.forget S ⊤ Y ⋙ Over.forget Y ⋙ F)}
-    (hY : F.IsLeftDerivedValueAt S Y cY) :
+    (cX : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F))
+    {cY : Cone (MorphismProperty.Over.forget S ⊤ Y ⋙ CategoryTheory.Over.forget Y ⋙ F)}
+    (hY : (CategoryTheory.Functor.IsLeftDerivedValueAt F S Y cY)) :
     ∃! φ : cX.pt ⟶ cY.pt,
       ∀ (X' Y' : C) (s : X' ⟶ X) (s' : Y' ⟶ Y) (f' : X' ⟶ Y')
         (hs : S s) (hs' : S s') (_ : s ≫ f = f' ≫ s'),
-        φ ≫ cY.π.app (Over.mk ⊤ s' hs') = cX.π.app (Over.mk ⊤ s hs) ≫ F.map f' := by
+        φ ≫ cY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs') = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s hs) ≫ F.map f' := by
   -- Essential constancy on `Y` provides `iY`, `rY`, and Fact A / Fact B.
   obtain ⟨iY, rY, hretr, hB⟩ := hY
   -- A square over the canonical object `iY` (via MS2-right on the cospan
   -- `iY.left →[iY.hom] Y ←[f] X`).
   obtain ⟨XI, gI, tI, htI, hsqI⟩ := exists_ore_square_right S iY.hom f iY.prop
   -- hsqI : gI ≫ iY.hom = tI ≫ f
-  refine ⟨(cX.π.app (Over.mk ⊤ tI htI) ≫ F.map gI) ≫ rY, ?_, ?_⟩
+  refine ⟨(cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tI htI) ≫ F.map gI) ≫ rY, ?_, ?_⟩
   · -- Existence.
     intro X' Y' s s' f' hs hs' hsq
     -- Fact B at the object `⟨Y', s'⟩`.
-    obtain ⟨k, v, u, hBk⟩ := hB (Over.mk ⊤ s' hs')
+    obtain ⟨k, v, u, hBk⟩ := hB (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs')
     -- A square over `k.hom` (MS2-right on the cospan
     -- `k.left →[k.hom] Y ←[f] X`).
     obtain ⟨XK, gK, tK, htK, hsqK⟩ := exists_ore_square_right S k.hom f k.prop
@@ -368,28 +369,28 @@ theorem main_LF_map_of_rightCalculus
     -- Identify the value at `iY` with a value at `k` (cone-compat + indep).
     have sqK : ∀ {Z : C} (m : k.left ⟶ Z) (z : Z ⟶ Y), m ≫ z = k.hom → tK ≫ f = (gK ≫ m) ≫ z :=
       fun m z h => by rw [Category.assoc, h, hsqK]
-    have step1 : cX.π.app (Over.mk ⊤ tI htI) ≫ F.map gI
-        = cX.π.app (Over.mk ⊤ tK htK) ≫ F.map (gK ≫ u.left) :=
+    have step1 : cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tI htI) ≫ F.map gI
+        = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tK htK) ≫ F.map (gK ≫ u.left) :=
       indep_LF S F f cX iY.hom iY.prop tI tK htI htK gI (gK ≫ u.left) hsqI.symm
         (sqK _ _ hu)
-    have hBk' : F.map v.left = F.map u.left ≫ rY ≫ cY.π.app (Over.mk ⊤ s' hs') := hBk
-    calc ((cX.π.app (Over.mk ⊤ tI htI) ≫ F.map gI) ≫ rY) ≫ cY.π.app (Over.mk ⊤ s' hs')
-        = (cX.π.app (Over.mk ⊤ tI htI) ≫ F.map gI) ≫ rY ≫ cY.π.app (Over.mk ⊤ s' hs') := by
+    have hBk' : F.map v.left = F.map u.left ≫ rY ≫ cY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs') := hBk
+    calc ((cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tI htI) ≫ F.map gI) ≫ rY) ≫ cY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs')
+        = (cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tI htI) ≫ F.map gI) ≫ rY ≫ cY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs') := by
           rw [Category.assoc]
-      _ = (cX.π.app (Over.mk ⊤ tK htK) ≫ F.map (gK ≫ u.left)) ≫ rY ≫
-            cY.π.app (Over.mk ⊤ s' hs') := by
+      _ = (cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tK htK) ≫ F.map (gK ≫ u.left)) ≫ rY ≫
+            cY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs') := by
           rw [step1]
-      _ = cX.π.app (Over.mk ⊤ tK htK) ≫ F.map gK ≫
-            (F.map u.left ≫ rY ≫ cY.π.app (Over.mk ⊤ s' hs')) := by
+      _ = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tK htK) ≫ F.map gK ≫
+            (F.map u.left ≫ rY ≫ cY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs')) := by
           simp only [F.map_comp, Category.assoc]
-      _ = cX.π.app (Over.mk ⊤ tK htK) ≫ F.map gK ≫ F.map v.left := by rw [← hBk']
-      _ = cX.π.app (Over.mk ⊤ tK htK) ≫ F.map (gK ≫ v.left) := by
+      _ = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tK htK) ≫ F.map gK ≫ F.map v.left := by rw [← hBk']
+      _ = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tK htK) ≫ F.map (gK ≫ v.left) := by
           rw [F.map_comp]
-      _ = cX.π.app (Over.mk ⊤ s hs) ≫ F.map f' :=
+      _ = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s hs) ≫ F.map f' :=
           indep_LF S F f cX s' hs' tK s htK hs (gK ≫ v.left) f' (sqK _ _ hv) hsq
   · -- Uniqueness.
     intro φ' hφ'
-    have hψiY : φ' ≫ cY.π.app iY = cX.π.app (Over.mk ⊤ tI htI) ≫ F.map gI :=
+    have hψiY : φ' ≫ cY.π.app iY = cX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ tI htI) ≫ F.map gI :=
       hφ' XI iY.left tI iY.hom gI htI iY.prop (by rw [hsqI])
     rw [← hψiY, Category.assoc, hretr, Category.comp_id]
 
@@ -402,38 +403,38 @@ morphism `LF(f)` between the values of `LF`, compatible with all the structural 
 section InducedMaps
 
 variable {D' : Type*} [Category D'] (F : C ⥤ D') {X Y : C}
-variable {cX : Cocone (MorphismProperty.Under.forget S ⊤ X ⋙ Under.forget X ⋙ F)}
-  {cY : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ Under.forget Y ⋙ F)}
-  {dX : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ Over.forget X ⋙ F)}
-  {dY : Cone (MorphismProperty.Over.forget S ⊤ Y ⋙ Over.forget Y ⋙ F)}
+variable {cX : Cocone (MorphismProperty.Under.forget S ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+  {cY : Cocone (MorphismProperty.Under.forget S ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F)}
+  {dX : Cone (MorphismProperty.Over.forget S ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)}
+  {dY : Cone (MorphismProperty.Over.forget S ⊤ Y ⋙ CategoryTheory.Over.forget Y ⋙ F)}
 
 /-- The morphism `RF(f) : RF X ⟶ RF Y` induced by `f : X ⟶ Y` between two values, characterised
 by `rightDerivedMap_spec` together with `rightDerivedMap_unique`. -/
 @[stacks 05SA "(1), the morphism itself; `rightDerivedMap_spec` is its defining property and
 `rightDerivedMap_unique` is its uniqueness"]
 noncomputable def rightDerivedMap [S.HasLeftCalculusOfFractions]
-    (hX : F.IsRightDerivedValueAt S X cX) (_hY : F.IsRightDerivedValueAt S Y cY) (f : X ⟶ Y) :
+    (hX : (CategoryTheory.Functor.IsRightDerivedValueAt F S X cX)) (_hY : (CategoryTheory.Functor.IsRightDerivedValueAt F S Y cY)) (f : X ⟶ Y) :
     cX.pt ⟶ cY.pt :=
   (main_RF_map_of_leftCalculus F S f cY hX).choose
 
 /-- `RF(f)` makes each square of Statement 1 commute. -/
 @[stacks 05SA "(1), the defining property of `rightDerivedMap`"]
 lemma rightDerivedMap_spec [S.HasLeftCalculusOfFractions]
-    (hX : F.IsRightDerivedValueAt S X cX) (hY : F.IsRightDerivedValueAt S Y cY) (f : X ⟶ Y)
+    (hX : (CategoryTheory.Functor.IsRightDerivedValueAt F S X cX)) (hY : (CategoryTheory.Functor.IsRightDerivedValueAt F S Y cY)) (f : X ⟶ Y)
     (X' Y' : C) (s : X ⟶ X') (s' : Y ⟶ Y') (f' : X' ⟶ Y') (hs : S s) (hs' : S s')
     (hsq : f ≫ s' = s ≫ f') :
-    cX.ι.app (Under.mk ⊤ s hs) ≫ rightDerivedMap S F hX hY f =
-      F.map f' ≫ cY.ι.app (Under.mk ⊤ s' hs') :=
+    cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ rightDerivedMap S F hX hY f =
+      F.map f' ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s' hs') :=
   (main_RF_map_of_leftCalculus F S f cY hX).choose_spec.left X' Y' s s' f' hs hs' hsq
 
 /-- `RF(f)` is the only morphism with that property. -/
 @[stacks 05SA "(1), uniqueness of `rightDerivedMap`"]
 lemma rightDerivedMap_unique [S.HasLeftCalculusOfFractions]
-    (hX : F.IsRightDerivedValueAt S X cX) (hY : F.IsRightDerivedValueAt S Y cY) (f : X ⟶ Y)
+    (hX : (CategoryTheory.Functor.IsRightDerivedValueAt F S X cX)) (hY : (CategoryTheory.Functor.IsRightDerivedValueAt F S Y cY)) (f : X ⟶ Y)
     (φ : cX.pt ⟶ cY.pt)
     (hφ : ∀ (X' Y' : C) (s : X ⟶ X') (s' : Y ⟶ Y') (f' : X' ⟶ Y')
       (hs : S s) (hs' : S s') (_ : f ≫ s' = s ≫ f'),
-      cX.ι.app (Under.mk ⊤ s hs) ≫ φ = F.map f' ≫ cY.ι.app (Under.mk ⊤ s' hs')) :
+      cX.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s hs) ≫ φ = F.map f' ≫ cY.ι.app (CategoryTheory.MorphismProperty.Under.mk ⊤ s' hs')) :
     φ = rightDerivedMap S F hX hY f :=
   (main_RF_map_of_leftCalculus F S f cY hX).choose_spec.right φ hφ
 
@@ -442,28 +443,28 @@ by `leftDerivedMap_spec` together with `leftDerivedMap_unique`. -/
 @[stacks 05SA "(2), the morphism itself; `leftDerivedMap_spec` is its defining property and
 `leftDerivedMap_unique` is its uniqueness"]
 noncomputable def leftDerivedMap [S.HasRightCalculusOfFractions]
-    (_hX : F.IsLeftDerivedValueAt S X dX) (hY : F.IsLeftDerivedValueAt S Y dY) (f : X ⟶ Y) :
+    (_hX : (CategoryTheory.Functor.IsLeftDerivedValueAt F S X dX)) (hY : (CategoryTheory.Functor.IsLeftDerivedValueAt F S Y dY)) (f : X ⟶ Y) :
     dX.pt ⟶ dY.pt :=
   (main_LF_map_of_rightCalculus F S f dX hY).choose
 
 /-- `LF(f)` makes each square of Statement 2 commute. -/
 @[stacks 05SA "(2), the defining property of `leftDerivedMap`"]
 lemma leftDerivedMap_spec [S.HasRightCalculusOfFractions]
-    (hX : F.IsLeftDerivedValueAt S X dX) (hY : F.IsLeftDerivedValueAt S Y dY) (f : X ⟶ Y)
+    (hX : (CategoryTheory.Functor.IsLeftDerivedValueAt F S X dX)) (hY : (CategoryTheory.Functor.IsLeftDerivedValueAt F S Y dY)) (f : X ⟶ Y)
     (X' Y' : C) (s : X' ⟶ X) (s' : Y' ⟶ Y) (f' : X' ⟶ Y') (hs : S s) (hs' : S s')
     (hsq : s ≫ f = f' ≫ s') :
-    leftDerivedMap S F hX hY f ≫ dY.π.app (Over.mk ⊤ s' hs') =
-      dX.π.app (Over.mk ⊤ s hs) ≫ F.map f' :=
+    leftDerivedMap S F hX hY f ≫ dY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs') =
+      dX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s hs) ≫ F.map f' :=
   (main_LF_map_of_rightCalculus F S f dX hY).choose_spec.left X' Y' s s' f' hs hs' hsq
 
 /-- `LF(f)` is the only morphism with that property. -/
 @[stacks 05SA "(2), uniqueness of `leftDerivedMap`"]
 lemma leftDerivedMap_unique [S.HasRightCalculusOfFractions]
-    (hX : F.IsLeftDerivedValueAt S X dX) (hY : F.IsLeftDerivedValueAt S Y dY) (f : X ⟶ Y)
+    (hX : (CategoryTheory.Functor.IsLeftDerivedValueAt F S X dX)) (hY : (CategoryTheory.Functor.IsLeftDerivedValueAt F S Y dY)) (f : X ⟶ Y)
     (φ : dX.pt ⟶ dY.pt)
     (hφ : ∀ (X' Y' : C) (s : X' ⟶ X) (s' : Y' ⟶ Y) (f' : X' ⟶ Y')
       (hs : S s) (hs' : S s') (_ : s ≫ f = f' ≫ s'),
-      φ ≫ dY.π.app (Over.mk ⊤ s' hs') = dX.π.app (Over.mk ⊤ s hs) ≫ F.map f') :
+      φ ≫ dY.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s' hs') = dX.π.app (CategoryTheory.MorphismProperty.Over.mk ⊤ s hs) ≫ F.map f') :
     φ = leftDerivedMap S F hX hY f :=
   (main_LF_map_of_rightCalculus F S f dX hY).choose_spec.right φ hφ
 
@@ -606,58 +607,59 @@ construction of `Φ b`, which `rw` and `simp` do not do.
 universe v₁ v₂ u₁ u₂
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C : Type u₁} {H : Type u₂} [Category.{v₁} C] [Category.{v₂} H]
+variable {C : Type u₁} {H : Type u₂} [CategoryTheory.Category.{v₁} C] [CategoryTheory.Category.{v₂} H]
 
 /-- Precomposition with a morphism `s : X ⟶ Y` of `W`, as a map from the objects of `Y/W` to
 the objects of `X/W`. -/
-private abbrev precompUnder {W : MorphismProperty C} [W.IsStableUnderComposition] {X Y : C}
+private abbrev precompUnder {W : CategoryTheory.MorphismProperty C} [W.IsStableUnderComposition] {X Y : C}
     {s : X ⟶ Y} (hs : W s) (b : W.Under ⊤ Y) : W.Under ⊤ X :=
-  MorphismProperty.Under.mk ⊤ (s ≫ b.hom) (W.comp_mem _ _ hs b.prop)
+  CategoryTheory.MorphismProperty.Under.mk ⊤ (s ≫ b.hom) (W.comp_mem _ _ hs b.prop)
 
 /-- The coprojection of a cocone on the ind-object at `X`, with its source written as
 `F(a.right)`. -/
-public abbrev coprj {W : MorphismProperty C} {X : C} {F : C ⥤ H}
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
+public abbrev coprj {W : CategoryTheory.MorphismProperty C} {X : C} {F : C ⥤ H}
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))
     (a : W.Under ⊤ X) : F.obj a.right ⟶ c.pt := c.ι.app a
 
 /-- Cocone compatibility on the ind-object at `X`, in terms of morphisms of `C`. -/
-public lemma map_comp_coprj {W : MorphismProperty C} {X : C} (F : C ⥤ H)
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
+public lemma map_comp_coprj {W : CategoryTheory.MorphismProperty C} {X : C} (F : C ⥤ H)
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))
     {a a' : W.Under ⊤ X} (g : a.right ⟶ a'.right) (hg : a.hom ≫ g = a'.hom) :
     F.map g ≫ coprj c a' = coprj c a :=
-  c.w (MorphismProperty.Under.homMk g hg)
+  c.w (CategoryTheory.MorphismProperty.Under.homMk g hg)
 
 /-- A morphism of `Y/W` is a morphism of `X/W` between the objects obtained from its source and
 its target by precomposition with `s`. -/
-private lemma precompUnder_w {W : MorphismProperty C} [W.IsStableUnderComposition] {X Y : C}
+private lemma precompUnder_w {W : CategoryTheory.MorphismProperty C} [W.IsStableUnderComposition] {X Y : C}
     {s : X ⟶ Y} (hs : W s) {b b' : W.Under ⊤ Y} (g : b.right ⟶ b'.right)
     (hg : b.hom ≫ g = b'.hom) : (precompUnder hs b).hom ≫ g = (precompUnder hs b').hom := by
   change (s ≫ b.hom) ≫ g = s ≫ b'.hom
-  rw [Category.assoc, hg]
+  rw [CategoryTheory.Category.assoc, hg]
 
 /-- The coprojection of a cocone on the ind-object at `X` at the object `s ≫ b.hom` of `X/W`
 attached to `b : Y/W`, with its source written as `F(b.right)`. -/
-private abbrev coprjPrecomp {W : MorphismProperty C} [W.IsStableUnderComposition] {X Y : C}
+private abbrev coprjPrecomp {W : CategoryTheory.MorphismProperty C} [W.IsStableUnderComposition] {X Y : C}
     {s : X ⟶ Y} (hs : W s) {F : C ⥤ H}
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))
     (b : W.Under ⊤ Y) : F.obj b.right ⟶ c.pt := coprj c (precompUnder hs b)
 
 section
-variable {W : MorphismProperty C} [W.IsStableUnderComposition] {X Y : C} {s : X ⟶ Y}
+variable {W : CategoryTheory.MorphismProperty C} [W.IsStableUnderComposition] {X Y : C} {s : X ⟶ Y}
 
 /-- Cocone compatibility on the ind-object at `X` along a morphism of `Y/W`. -/
 private lemma map_comp_coprjPrecomp (hs : W s) (F : C ⥤ H)
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))
     {b b' : W.Under ⊤ Y} (g : b.right ⟶ b'.right) (hg : b.hom ≫ g = b'.hom) :
     F.map g ≫ coprjPrecomp hs c b' = coprjPrecomp hs c b :=
   map_comp_coprj (a := precompUnder hs b) (a' := precompUnder hs b') F c g (precompUnder_w hs g hg)
 
 /-- Cocone compatibility on the ind-object at `X` along a square `a.hom ≫ f = s ≫ b.hom`. -/
 private lemma map_comp_coprjPrecomp_sq (hs : W s) (F : C ⥤ H)
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F))
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F))
     (a : W.Under ⊤ X) (b : W.Under ⊤ Y) (f : a.right ⟶ b.right)
     (hf : a.hom ≫ f = s ≫ b.hom) : F.map f ≫ coprjPrecomp hs c b = coprj c a :=
   map_comp_coprj (a := a) (a' := precompUnder hs b) F c f hf
@@ -666,53 +668,53 @@ end
 
 /-- **MS2**, first use: any `s : X ⟶ Y` and any `a : X/W` fit into a square
 `a.hom ≫ f = s ≫ b.hom` with `b : Y/W`. -/
-private lemma exists_under_sq {W : MorphismProperty C} [W.HasLeftCalculusOfFractions]
+private lemma exists_under_sq {W : CategoryTheory.MorphismProperty C} [W.HasLeftCalculusOfFractions]
     {X Y : C} (s : X ⟶ Y) (a : W.Under ⊤ X) :
     ∃ (b : W.Under ⊤ Y) (f : a.right ⟶ b.right), a.hom ≫ f = s ≫ b.hom := by
-  obtain ⟨ψ, hψ⟩ := (MorphismProperty.RightFraction.mk a.hom a.prop s).exists_leftFraction
-  exact ⟨MorphismProperty.Under.mk ⊤ ψ.s ψ.hs, ψ.f, hψ.symm⟩
+  obtain ⟨ψ, hψ⟩ := (CategoryTheory.MorphismProperty.RightFraction.mk a.hom a.prop s).exists_leftFraction
+  exact ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ ψ.s ψ.hs, ψ.f, hψ.symm⟩
 
 /-- **MS2**, second use: any two objects of `Y/W` admit a common target. -/
-private lemma exists_under_common {W : MorphismProperty C} [W.HasLeftCalculusOfFractions]
+private lemma exists_under_common {W : CategoryTheory.MorphismProperty C} [W.HasLeftCalculusOfFractions]
     {Y : C} (b₁ b₂ : W.Under ⊤ Y) :
     ∃ (b : W.Under ⊤ Y) (g₁ : b₁.right ⟶ b.right) (g₂ : b₂.right ⟶ b.right),
       b₁.hom ≫ g₁ = b.hom ∧ b₂.hom ≫ g₂ = b.hom := by
-  obtain ⟨ψ, hψ⟩ := (MorphismProperty.RightFraction.mk b₁.hom b₁.prop b₂.hom).exists_leftFraction
-  exact ⟨MorphismProperty.Under.mk ⊤ (b₂.hom ≫ ψ.s) (W.comp_mem _ _ b₂.prop ψ.hs), ψ.f, ψ.s,
+  obtain ⟨ψ, hψ⟩ := (CategoryTheory.MorphismProperty.RightFraction.mk b₁.hom b₁.prop b₂.hom).exists_leftFraction
+  exact ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ (b₂.hom ≫ ψ.s) (W.comp_mem _ _ b₂.prop ψ.hs), ψ.f, ψ.s,
     hψ.symm, rfl⟩
 
 /-- **MS3**: two morphisms into an object of `Y/W` that agree after precomposition with a
 morphism of `W` agree after enlarging the object of `Y/W`. -/
-private lemma exists_under_postcomp_eq {W : MorphismProperty C} [W.HasLeftCalculusOfFractions]
+private lemma exists_under_postcomp_eq {W : CategoryTheory.MorphismProperty C} [W.HasLeftCalculusOfFractions]
     {Y : C} (b : W.Under ⊤ Y) {Z Z' : C} (σ : Z' ⟶ Z) (hσ : W σ) (h₁ h₂ : Z ⟶ b.right)
     (h : σ ≫ h₁ = σ ≫ h₂) :
     ∃ (b' : W.Under ⊤ Y) (q : b.right ⟶ b'.right),
       b.hom ≫ q = b'.hom ∧ h₁ ≫ q = h₂ ≫ q := by
   obtain ⟨V, t, ht, hteq⟩ :=
-    MorphismProperty.HasLeftCalculusOfFractions.ext h₁ h₂ σ hσ h
-  exact ⟨MorphismProperty.Under.mk ⊤ (b.hom ≫ t) (W.comp_mem _ _ b.prop ht), t, rfl, hteq⟩
+    CategoryTheory.MorphismProperty.HasLeftCalculusOfFractions.ext h₁ h₂ σ hσ h
+  exact ⟨CategoryTheory.MorphismProperty.Under.mk ⊤ (b.hom ≫ t) (W.comp_mem _ _ b.prop ht), t, rfl, hteq⟩
 
 section Uniqueness
 
 /-- The retraction data of a value of `RF` at `X` computes the canonical map to the vertex of an
 arbitrary cocone on the ind-object at `X`. -/
-private lemma coprj_comp_retraction {W : MorphismProperty C} {X : C} (F : C ⥤ H)
-    {c c' : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
+private lemma coprj_comp_retraction {W : CategoryTheory.MorphismProperty C} {X : C} (F : C ⥤ H)
+    {c c' : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
     {a₀ : W.Under ⊤ X} {r : c.pt ⟶ F.obj a₀.right}
     (h : ∀ a : W.Under ⊤ X, ∃ (t : W.Under ⊤ X) (u : a ⟶ t) (v : a₀ ⟶ t),
       F.map u.right = coprj c a ≫ r ≫ F.map v.right)
     (a : W.Under ⊤ X) : coprj c a ≫ r ≫ coprj c' a₀ = coprj c' a := by
   obtain ⟨t, u, v, huv⟩ := h a
-  rw [← map_comp_coprj F c' v.right (MorphismProperty.Under.w v),
-    ← map_comp_coprj F c' u.right (MorphismProperty.Under.w u), huv]
+  rw [← map_comp_coprj F c' v.right (CategoryTheory.MorphismProperty.Under.w v),
+    ← map_comp_coprj F c' u.right (CategoryTheory.MorphismProperty.Under.w u), huv]
   simp
 
 /-- Two values of `RF` at `X` are isomorphic by a unique isomorphism compatible with the
 coprojections; this is where the isomorphism asserted by Tag 05SB comes from. -/
-private lemma exists_isIso_comp_coprj {W : MorphismProperty C} {X : C} (F : C ⥤ H)
-    {c c' : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (h : F.IsRightDerivedValueAt W X c) (h' : F.IsRightDerivedValueAt W X c') :
-    ∃ α : c.pt ⟶ c'.pt, (∀ a, coprj c a ≫ α = coprj c' a) ∧ IsIso α := by
+private lemma exists_isIso_comp_coprj {W : CategoryTheory.MorphismProperty C} {X : C} (F : C ⥤ H)
+    {c c' : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (h : (Functor.IsRightDerivedValueAt F W X c)) (h' : (Functor.IsRightDerivedValueAt F W X c')) :
+    ∃ α : c.pt ⟶ c'.pt, (∀ a, coprj c a ≫ α = coprj c' a) ∧ CategoryTheory.IsIso α := by
   obtain ⟨a₀, r, hr, hb⟩ := h
   obtain ⟨a₀', r', hr', hb'⟩ := h'
   have hr₁ : r ≫ coprj c a₀ = 𝟙 c.pt := hr
@@ -723,18 +725,18 @@ private lemma exists_isIso_comp_coprj {W : MorphismProperty C} {X : C} (F : C �
     F.map u.right = coprj c' a ≫ r' ≫ F.map v.right := hb'
   refine ⟨r ≫ coprj c' a₀, fun a => coprj_comp_retraction F hb₁ a,
     ⟨⟨r' ≫ coprj c a₀', ?_, ?_⟩⟩⟩
-  · rwa [Category.assoc, coprj_comp_retraction (c := c') (c' := c) F hb₂ a₀]
-  · rwa [Category.assoc, coprj_comp_retraction (c := c) (c' := c') F hb₁ a₀']
+  · rwa [CategoryTheory.Category.assoc, coprj_comp_retraction (c := c') (c' := c) F hb₂ a₀]
+  · rwa [CategoryTheory.Category.assoc, coprj_comp_retraction (c := c) (c' := c') F hb₁ a₀']
 
 end Uniqueness
 
 section Transport
 
-variable {W : MorphismProperty C} [W.HasLeftCalculusOfFractions] {X Y : C}
+variable {W : CategoryTheory.MorphismProperty C} [W.HasLeftCalculusOfFractions] {X Y : C}
 
 /-- The transported coprojection does not depend on the chosen square. -/
 private lemma map_comp_coprj_eq {s : X ⟶ Y} (F : C ⥤ H)
-    (d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F))
+    (d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F))
     {a : W.Under ⊤ X} {b₁ b₂ : W.Under ⊤ Y}
     (f₁ : a.right ⟶ b₁.right) (f₂ : a.right ⟶ b₂.right)
     (h₁ : a.hom ≫ f₁ = s ≫ b₁.hom) (h₂ : a.hom ≫ f₂ = s ≫ b₂.hom) :
@@ -754,12 +756,12 @@ private lemma map_comp_coprj_eq {s : X ⟶ Y} (F : C ⥤ H)
 /-- The coprojection at `a : X/W` of the cocone transported from a cocone on the ind-object
 at `Y` along a morphism `s : X ⟶ Y`. -/
 private noncomputable def transportι (s : X ⟶ Y) (F : C ⥤ H)
-    (d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F))
+    (d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F))
     (a : W.Under ⊤ X) : F.obj a.right ⟶ d.pt :=
   F.map (exists_under_sq s a).choose_spec.choose ≫ coprj d (exists_under_sq s a).choose
 
 private lemma transportι_eq (s : X ⟶ Y) (F : C ⥤ H)
-    (d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F))
+    (d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F))
     (a : W.Under ⊤ X) (b : W.Under ⊤ Y) (f : a.right ⟶ b.right)
     (hf : a.hom ≫ f = s ≫ b.hom) : transportι s F d a = F.map f ≫ coprj d b :=
   map_comp_coprj_eq F d _ f (exists_under_sq s a).choose_spec.choose_spec hf
@@ -767,16 +769,16 @@ private lemma transportι_eq (s : X ⟶ Y) (F : C ⥤ H)
 /-- At an object of `X/W` of the form `s ≫ b.hom`, for `b : Y/W`, the transported coprojection
 is the coprojection at `b`. -/
 private lemma transportι_precompUnder {s : X ⟶ Y} (hs : W s) (F : C ⥤ H)
-    (d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F))
+    (d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F))
     (b : W.Under ⊤ Y) : transportι s F d (precompUnder hs b) = coprj d b := by
   have h : transportι s F d (precompUnder hs b) = F.map (𝟙 b.right) ≫ coprj d b :=
-    transportι_eq s F d (precompUnder hs b) b (𝟙 b.right) (Category.comp_id _)
-  rw [h, F.map_id, Category.id_comp]
+    transportι_eq s F d (precompUnder hs b) b (𝟙 b.right) (CategoryTheory.Category.comp_id _)
+  rw [h, F.map_id, CategoryTheory.Category.id_comp]
 
 /-- The cocone on the ind-object at `X` transported from a cocone on the ind-object at `Y`. -/
 private noncomputable def transportCocone (s : X ⟶ Y) (F : C ⥤ H)
-    (d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F)) :
-    Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F) where
+    (d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F)) :
+    Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F) where
   pt := d.pt
   ι :=
     { app := transportι s F d
@@ -785,16 +787,16 @@ private noncomputable def transportCocone (s : X ⟶ Y) (F : C ⥤ H)
         have h1 : transportι s F d a' = F.map f ≫ coprj d b := transportι_eq s F d a' b f hf
         have h2 : transportι s F d a = F.map (u.right ≫ f) ≫ coprj d b :=
           transportι_eq s F d a b (u.right ≫ f) (by
-            rw [← Category.assoc, MorphismProperty.Under.w, hf])
+            rw [← CategoryTheory.Category.assoc, CategoryTheory.MorphismProperty.Under.w, hf])
         change F.map u.right ≫ transportι s F d a' = transportι s F d a ≫ 𝟙 d.pt
         rw [h1, h2]
         simp }
 
 /-- A value of `RF` at `Y` transports to a value of `RF` at `X` along a morphism of `W`. -/
 private lemma isRightDerivedValueAt_transportCocone {s : X ⟶ Y} (hs : W s) (F : C ⥤ H)
-    {d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F)}
-    (hd : F.IsRightDerivedValueAt W Y d) :
-    F.IsRightDerivedValueAt W X (transportCocone s F d) := by
+    {d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F)}
+    (hd : (Functor.IsRightDerivedValueAt F W Y d)) :
+    (Functor.IsRightDerivedValueAt F W X (transportCocone s F d)) := by
   obtain ⟨b₀, ρ, hρ, hbd⟩ := hd
   have hρ' : ρ ≫ coprj d b₀ = 𝟙 d.pt := hρ
   refine ⟨precompUnder hs b₀, ρ, ?_, ?_⟩
@@ -806,13 +808,13 @@ private lemma isRightDerivedValueAt_transportCocone {s : X ⟶ Y} (hs : W s) (F 
     obtain ⟨b', μ, ν, hμν⟩ := hbd b
     have hμν' : F.map μ.right = coprj d b ≫ ρ ≫ F.map ν.right := hμν
     refine ⟨precompUnder hs b',
-      MorphismProperty.Under.homMk (f ≫ μ.right)
+      CategoryTheory.MorphismProperty.Under.homMk (f ≫ μ.right)
         (by
           calc a.hom ≫ f ≫ μ.right = (a.hom ≫ f) ≫ μ.right := by simp
             _ = (s ≫ b.hom) ≫ μ.right := by rw [hf]
-            _ = s ≫ b'.hom := by rw [Category.assoc, MorphismProperty.Under.w]),
-      MorphismProperty.Under.homMk ν.right (precompUnder_w hs ν.right
-        (MorphismProperty.Under.w ν)), ?_⟩
+            _ = s ≫ b'.hom := by rw [CategoryTheory.Category.assoc, CategoryTheory.MorphismProperty.Under.w]),
+      CategoryTheory.MorphismProperty.Under.homMk ν.right (precompUnder_w hs ν.right
+        (CategoryTheory.MorphismProperty.Under.w ν)), ?_⟩
     change F.map (f ≫ μ.right) = transportι s F d a ≫ ρ ≫ F.map ν.right
     rw [transportι_eq s F d a b f hf, F.map_comp, hμν']
     simp
@@ -821,27 +823,27 @@ end Transport
 
 section Restriction
 
-variable {W : MorphismProperty C} [W.HasLeftCalculusOfFractions] {X Y : C} {s : X ⟶ Y}
+variable {W : CategoryTheory.MorphismProperty C} [W.HasLeftCalculusOfFractions] {X Y : C} {s : X ⟶ Y}
 
 /-- The cocone on the ind-object at `Y` obtained by restricting a cocone on the ind-object
 at `X` along precomposition with `s`. -/
 private def restrictCocone (hs : W s) (F : C ⥤ H)
-    (c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)) :
-    Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F) where
+    (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)) :
+    Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F) where
   pt := c.pt
   ι :=
     { app := fun b => coprjPrecomp hs c b
       naturality := fun b b' p => by
         have h : F.map p.right ≫ coprjPrecomp hs c b' = coprjPrecomp hs c b :=
-          map_comp_coprjPrecomp hs F c p.right (MorphismProperty.Under.w p)
+          map_comp_coprjPrecomp hs F c p.right (CategoryTheory.MorphismProperty.Under.w p)
         change F.map p.right ≫ coprjPrecomp hs c b' = coprjPrecomp hs c b ≫ 𝟙 c.pt
         simpa using h }
 
 /-- A value of `RF` at `X` restricts to a value of `RF` at `Y`. -/
 private lemma isRightDerivedValueAt_restrictCocone (hs : W s) (F : C ⥤ H)
-    {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-    (hc : F.IsRightDerivedValueAt W X c) :
-    F.IsRightDerivedValueAt W Y (restrictCocone hs F c) := by
+    {c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+    (hc : (Functor.IsRightDerivedValueAt F W X c)) :
+    (Functor.IsRightDerivedValueAt F W Y (restrictCocone hs F c)) := by
   obtain ⟨a₀, r, hr, hb⟩ := hc
   have hr' : r ≫ coprj c a₀ = 𝟙 c.pt := hr
   have hb' : ∀ a : W.Under ⊤ X, ∃ (t : W.Under ⊤ X) (u : a ⟶ t) (v : a₀ ⟶ t),
@@ -851,34 +853,34 @@ private lemma isRightDerivedValueAt_restrictCocone (hs : W s) (F : C ⥤ H)
   · have h : F.map f₀ ≫ coprjPrecomp hs c b₀ = coprj c a₀ :=
       map_comp_coprjPrecomp_sq hs F c a₀ b₀ f₀ hf₀
     change (r ≫ F.map f₀) ≫ coprjPrecomp hs c b₀ = 𝟙 c.pt
-    rwa [Category.assoc, h]
+    rwa [CategoryTheory.Category.assoc, h]
   · intro b
     obtain ⟨t, u, v, huv⟩ := hb' (precompUnder hs b)
     obtain ⟨g, hut, hg⟩ : ∃ g : b.right ⟶ t.right, (s ≫ b.hom) ≫ g = t.hom ∧
         F.map g = coprjPrecomp hs c b ≫ r ≫ F.map v.right :=
-      ⟨u.right, MorphismProperty.Under.w u, huv⟩
+      ⟨u.right, CategoryTheory.MorphismProperty.Under.w u, huv⟩
     obtain ⟨b₁, w, hw⟩ := exists_under_sq s t
     obtain ⟨b₂, p₀, p₁, hp₀, hp₁⟩ := exists_under_common b₀ b₁
-    have hvt : a₀.hom ≫ v.right = t.hom := MorphismProperty.Under.w v
-    simp only [Category.assoc] at hut
+    have hvt : a₀.hom ≫ v.right = t.hom := CategoryTheory.MorphismProperty.Under.w v
+    simp only [CategoryTheory.Category.assoc] at hut
     have hA : s ≫ b.hom ≫ g ≫ w ≫ p₁ = s ≫ b₂.hom := by
       rw [reassoc_of% hut, reassoc_of% hw, hp₁]
     have hB : a₀.hom ≫ v.right ≫ w ≫ p₁ = s ≫ b₂.hom := by
       rw [reassoc_of% hvt, reassoc_of% hw, hp₁]
     have hC : a₀.hom ≫ f₀ ≫ p₀ = s ≫ b₂.hom := by
-      rw [← Category.assoc, hf₀, Category.assoc, hp₀]
+      rw [← CategoryTheory.Category.assoc, hf₀, CategoryTheory.Category.assoc, hp₀]
     obtain ⟨b₃, q₁, hq₁, e₁⟩ :=
       exists_under_postcomp_eq b₂ s hs (b.hom ≫ g ≫ w ≫ p₁) b₂.hom hA
     obtain ⟨b₄, q₂, hq₂, e₂⟩ :=
       exists_under_postcomp_eq b₃ a₀.hom a₀.prop ((f₀ ≫ p₀) ≫ q₁) ((v.right ≫ w ≫ p₁) ≫ q₁)
-        (by simp only [Category.assoc, reassoc_of% hC, reassoc_of% hB])
+        (by simp only [CategoryTheory.Category.assoc, reassoc_of% hC, reassoc_of% hB])
     have hfin : ∀ {x : W.Under ⊤ Y} (m : x.right ⟶ b₂.right),
         (x.hom ≫ m) ≫ q₁ = b₂.hom ≫ q₁ → x.hom ≫ m ≫ q₁ ≫ q₂ = b₄.hom := fun m h => by
-      rw [← Category.assoc, ← Category.assoc, h, hq₁, hq₂]
+      rw [← CategoryTheory.Category.assoc, ← CategoryTheory.Category.assoc, h, hq₁, hq₂]
     have hU : b.hom ≫ (g ≫ w ≫ p₁) ≫ q₁ ≫ q₂ = b₄.hom := hfin _ e₁
     have hV : b₀.hom ≫ p₀ ≫ q₁ ≫ q₂ = b₄.hom := hfin _ (by rw [hp₀])
-    refine ⟨b₄, MorphismProperty.Under.homMk ((g ≫ w ≫ p₁) ≫ q₁ ≫ q₂) hU,
-      MorphismProperty.Under.homMk (p₀ ≫ q₁ ≫ q₂) hV, ?_⟩
+    refine ⟨b₄, CategoryTheory.MorphismProperty.Under.homMk ((g ≫ w ≫ p₁) ≫ q₁ ≫ q₂) hU,
+      CategoryTheory.MorphismProperty.Under.homMk (p₀ ≫ q₁ ≫ q₂) hV, ?_⟩
     have step : F.map (f₀ ≫ p₀ ≫ q₁ ≫ q₂) = F.map (v.right ≫ w ≫ p₁ ≫ q₁ ≫ q₂) := by
       congr 1
       calc f₀ ≫ p₀ ≫ q₁ ≫ q₂ = ((f₀ ≫ p₀) ≫ q₁) ≫ q₂ := by simp
@@ -912,15 +914,15 @@ Item (2) of the source, for the left derived functor, is
 `Functor.exists_isLeftDerivedValueAt_iff_and_isIso_of_mem`. -/
 @[stacks 05SB "(1)"]
 public theorem Functor.exists_isRightDerivedValueAt_iff_and_isIso_of_mem
-    (F : C ⥤ H) (W : MorphismProperty C) [W.HasLeftCalculusOfFractions]
+    (F : C ⥤ H) (W : CategoryTheory.MorphismProperty C) [W.HasLeftCalculusOfFractions]
     {X Y : C} {s : X ⟶ Y} (hs : W s) :
-    ((∃ c, F.IsRightDerivedValueAt W X c) ↔ (∃ d, F.IsRightDerivedValueAt W Y d)) ∧
-      ∀ {c : Cocone (MorphismProperty.Under.forget W ⊤ X ⋙ Under.forget X ⋙ F)}
-        {d : Cocone (MorphismProperty.Under.forget W ⊤ Y ⋙ Under.forget Y ⋙ F)},
-        F.IsRightDerivedValueAt W X c → F.IsRightDerivedValueAt W Y d →
+    ((∃ c, (IsRightDerivedValueAt F W X c)) ↔ (∃ d, (IsRightDerivedValueAt F W Y d))) ∧
+      ∀ {c : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ X ⋙ CategoryTheory.Under.forget X ⋙ F)}
+        {d : Cocone (CategoryTheory.MorphismProperty.Under.forget W ⊤ Y ⋙ CategoryTheory.Under.forget Y ⋙ F)},
+        (IsRightDerivedValueAt F W X c) → (IsRightDerivedValueAt F W Y d) →
           ∃ φ : c.pt ⟶ d.pt,
             (∀ (a : W.Under ⊤ X) (b : W.Under ⊤ Y) (f : a.right ⟶ b.right),
-              a.hom ≫ f = s ≫ b.hom → c.ι.app a ≫ φ = F.map f ≫ d.ι.app b) ∧ IsIso φ := by
+              a.hom ≫ f = s ≫ b.hom → c.ι.app a ≫ φ = F.map f ≫ d.ι.app b) ∧ CategoryTheory.IsIso φ := by
   refine ⟨⟨fun ⟨_, hc⟩ => ⟨_, isRightDerivedValueAt_restrictCocone hs F hc⟩,
     fun ⟨_, hd⟩ => ⟨_, isRightDerivedValueAt_transportCocone hs F hd⟩⟩, ?_⟩
   intro c d hc hd
@@ -933,74 +935,74 @@ public theorem Functor.exists_isRightDerivedValueAt_iff_and_isIso_of_mem
 
 section OpBridge
 
-variable {W : MorphismProperty C} {X : C}
+variable {W : CategoryTheory.MorphismProperty C} {X : C}
 
 /-- The index of the pro-object `W/X` opposite to an index of the ind-object `(op X)/W.op`. -/
 private abbrev overOfUnderOp (a : W.op.Under ⊤ (Opposite.op X)) : W.Over ⊤ X :=
-  MorphismProperty.Over.mk ⊤ a.hom.unop a.prop
+  CategoryTheory.MorphismProperty.Over.mk ⊤ a.hom.unop a.prop
 
 /-- The index of the ind-object `(op X)/W.op` opposite to an index of the pro-object `W/X`. -/
 private abbrev underOpOfOver (a : W.Over ⊤ X) : W.op.Under ⊤ (Opposite.op X) :=
-  MorphismProperty.Under.mk ⊤ a.hom.op a.prop
+  CategoryTheory.MorphismProperty.Under.mk ⊤ a.hom.op a.prop
 
 /-- The transition morphism of `W/X` opposite to one of `(op X)/W.op`. -/
 private abbrev overOfUnderOpMap {a b : W.op.Under ⊤ (Opposite.op X)} (f : a ⟶ b) :
     overOfUnderOp b ⟶ overOfUnderOp a :=
-  MorphismProperty.Over.homMk f.right.unop (Quiver.Hom.op_inj (MorphismProperty.Under.w f))
+  CategoryTheory.MorphismProperty.Over.homMk f.right.unop (Quiver.Hom.op_inj (CategoryTheory.MorphismProperty.Under.w f))
 
 /-- The transition morphism of `(op X)/W.op` opposite to one of `W/X`. -/
 private abbrev underOpOfOverMap {a b : W.Over ⊤ X} (f : a ⟶ b) :
     underOpOfOver b ⟶ underOpOfOver a :=
-  MorphismProperty.Under.homMk f.left.op (Quiver.Hom.unop_inj (MorphismProperty.Over.w f))
+  CategoryTheory.MorphismProperty.Under.homMk f.left.op (Quiver.Hom.unop_inj (CategoryTheory.MorphismProperty.Over.w f))
 
 variable (F : C ⥤ H)
 
 /-- The cocone on the ind-object for `F.op`, `W.op` and `op X` opposite to a cone on the
 pro-object for `F`, `W` and `X`. -/
-private def opCocone (c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)) :
-    Cocone (MorphismProperty.Under.forget W.op ⊤ (Opposite.op X) ⋙
-      Under.forget (Opposite.op X) ⋙ F.op) where
+private def opCocone (c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)) :
+    Cocone (CategoryTheory.MorphismProperty.Under.forget W.op ⊤ (Opposite.op X) ⋙
+      CategoryTheory.Under.forget (Opposite.op X) ⋙ F.op) where
   pt := Opposite.op c.pt
   ι :=
     { app a := (c.π.app (overOfUnderOp a)).op
       naturality _ _ f :=
-        (congrArg Quiver.Hom.op (c.w (overOfUnderOpMap f))).trans (Category.comp_id _).symm }
+        (congrArg Quiver.Hom.op (c.w (overOfUnderOpMap f))).trans (CategoryTheory.Category.comp_id _).symm }
 
 /-- The cone on the pro-object for `F`, `W` and `X` opposite to a cocone on the ind-object for
 `F.op`, `W.op` and `op X`. -/
-private def unopCone (c : Cocone (MorphismProperty.Under.forget W.op ⊤ (Opposite.op X) ⋙
-      Under.forget (Opposite.op X) ⋙ F.op)) :
-    Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F) where
+private def unopCone (c : Cocone (CategoryTheory.MorphismProperty.Under.forget W.op ⊤ (Opposite.op X) ⋙
+      CategoryTheory.Under.forget (Opposite.op X) ⋙ F.op)) :
+    Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F) where
   pt := c.pt.unop
   π :=
     { app a := (c.ι.app (underOpOfOver a)).unop
-      naturality _ _ f := (Category.id_comp _).trans
+      naturality _ _ f := (CategoryTheory.Category.id_comp _).trans
         (congrArg Quiver.Hom.unop (c.w (underOpOfOverMap f))).symm }
 
 /-- A cone is a value of `LF` at `X` exactly when its opposite cocone is a value of the right
 derived functor of `F.op` relative to `W.op` at `op X`. -/
 private lemma isRightDerivedValueAt_op_opCocone_iff
-    (c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)) :
-    F.op.IsRightDerivedValueAt W.op (Opposite.op X) (opCocone F c) ↔
-      F.IsLeftDerivedValueAt W X c := by
+    (c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)) :
+    (Functor.IsRightDerivedValueAt F.op W.op (Opposite.op X) (opCocone F c)) ↔
+      (Functor.IsLeftDerivedValueAt F W X c) := by
   constructor
   · rintro ⟨a₀, r, hr, hfac⟩
     refine ⟨overOfUnderOp a₀, r.unop, Quiver.Hom.op_inj hr, fun a => ?_⟩
     obtain ⟨t, u, v, huv⟩ := hfac (underOpOfOver a)
     exact ⟨overOfUnderOp t, overOfUnderOpMap u, overOfUnderOpMap v,
-      (congrArg Quiver.Hom.unop huv).trans (Category.assoc _ _ _)⟩
+      (congrArg Quiver.Hom.unop huv).trans (CategoryTheory.Category.assoc _ _ _)⟩
   · rintro ⟨a₀, r, hr, hfac⟩
     refine ⟨underOpOfOver a₀, r.op, Quiver.Hom.unop_inj hr, fun a => ?_⟩
     obtain ⟨t, u, v, huv⟩ := hfac (overOfUnderOp a)
     exact ⟨underOpOfOver t, underOpOfOverMap u, underOpOfOverMap v,
       (congrArg Quiver.Hom.op huv).trans
-        (Category.assoc ((opCocone F c).ι.app a) r.op (F.op.map (underOpOfOverMap v).right))⟩
+        (CategoryTheory.Category.assoc ((opCocone F c).ι.app a) r.op (F.op.map (underOpOfOverMap v).right))⟩
 
 /-- `LF` is defined at `X` exactly when the right derived functor of `F.op` relative to `W.op` is
 defined at `op X`. -/
 private lemma exists_isLeftDerivedValueAt_iff_op :
-    (∃ c, F.IsLeftDerivedValueAt W X c) ↔
-      ∃ c, F.op.IsRightDerivedValueAt W.op (Opposite.op X) c :=
+    (∃ c, (Functor.IsLeftDerivedValueAt F W X c)) ↔
+      ∃ c, (Functor.IsRightDerivedValueAt F.op W.op (Opposite.op X) c) :=
   ⟨fun ⟨c, hc⟩ => ⟨opCocone F c, (isRightDerivedValueAt_op_opCocone_iff F c).2 hc⟩,
     fun ⟨c, hc⟩ => ⟨unopCone F c, (isRightDerivedValueAt_op_opCocone_iff F (unopCone F c)).1 hc⟩⟩
 
@@ -1020,22 +1022,22 @@ end OpBridge
 The proof applies item (1) to `F.op`, `W.op` and `s.op`. -/
 @[stacks 05SB "(2)"]
 public theorem Functor.exists_isLeftDerivedValueAt_iff_and_isIso_of_mem
-    (F : C ⥤ H) (W : MorphismProperty C) [W.HasRightCalculusOfFractions]
+    (F : C ⥤ H) (W : CategoryTheory.MorphismProperty C) [W.HasRightCalculusOfFractions]
     {X Y : C} {s : X ⟶ Y} (hs : W s) :
-    ((∃ c, F.IsLeftDerivedValueAt W X c) ↔ (∃ d, F.IsLeftDerivedValueAt W Y d)) ∧
-      ∀ {c : Cone (MorphismProperty.Over.forget W ⊤ X ⋙ Over.forget X ⋙ F)}
-        {d : Cone (MorphismProperty.Over.forget W ⊤ Y ⋙ Over.forget Y ⋙ F)},
-        F.IsLeftDerivedValueAt W X c → F.IsLeftDerivedValueAt W Y d →
+    ((∃ c, (IsLeftDerivedValueAt F W X c)) ↔ (∃ d, (IsLeftDerivedValueAt F W Y d))) ∧
+      ∀ {c : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ X ⋙ CategoryTheory.Over.forget X ⋙ F)}
+        {d : Cone (CategoryTheory.MorphismProperty.Over.forget W ⊤ Y ⋙ CategoryTheory.Over.forget Y ⋙ F)},
+        (IsLeftDerivedValueAt F W X c) → (IsLeftDerivedValueAt F W Y d) →
           ∃ φ : c.pt ⟶ d.pt,
             (∀ (a : W.Over ⊤ X) (b : W.Over ⊤ Y) (f : a.left ⟶ b.left),
-              a.hom ≫ s = f ≫ b.hom → φ ≫ d.π.app b = c.π.app a ≫ F.map f) ∧ IsIso φ := by
-  have hR := F.op.exists_isRightDerivedValueAt_iff_and_isIso_of_mem W.op (s := s.op) hs
+              a.hom ≫ s = f ≫ b.hom → φ ≫ d.π.app b = c.π.app a ≫ F.map f) ∧ CategoryTheory.IsIso φ := by
+  have hR := (exists_isRightDerivedValueAt_iff_and_isIso_of_mem F.op W.op (s := s.op) hs)
   refine ⟨(exists_isLeftDerivedValueAt_iff_op F).trans
     (hR.1.symm.trans (exists_isLeftDerivedValueAt_iff_op F).symm), ?_⟩
   intro c d hc hd
   obtain ⟨φ, hφ, hiso⟩ := hR.2 ((isRightDerivedValueAt_op_opCocone_iff F d).2 hd)
     ((isRightDerivedValueAt_op_opCocone_iff F c).2 hc)
-  refine ⟨φ.unop, fun a b f hf => ?_, (asIso φ).unop.isIso_hom⟩
+  refine ⟨φ.unop, fun a b f hf => ?_, (CategoryTheory.asIso φ).unop.isIso_hom⟩
   have h := hφ (underOpOfOver b) (underOpOfOver a) f.op
     (show (f ≫ b.hom).op = (a.hom ≫ s).op by rw [hf])
   exact congrArg Quiver.Hom.unop h
@@ -1165,7 +1167,7 @@ universe v₁ v₂ u₁ u₂
 
 namespace DerivedFunctorDerivable
 
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 section Pro
 
@@ -1286,8 +1288,8 @@ private noncomputable def transportCone (s : X' ⟶ X) (F : D ⥤ D')
 target: the pro-side of Tag 05SB(1), in the direction Tag 05T1(2) uses. -/
 private lemma isLeftDerivedValueAt_transportCone {s : X' ⟶ X} (hs : W s) (F : D ⥤ D')
     {d : Cone (MorphismProperty.Over.forget W ⊤ X' ⋙ Over.forget X' ⋙ F)}
-    (hd : F.IsLeftDerivedValueAt W X' d) :
-    F.IsLeftDerivedValueAt W X (transportCone s F d) := by
+    (hd : (Functor.IsLeftDerivedValueAt F W X' d)) :
+    (Functor.IsLeftDerivedValueAt F W X (transportCone s F d)) := by
   obtain ⟨b₀, ρ, hρ, hbd⟩ := hd
   have hρ' : prj d b₀ ≫ ρ = 𝟙 d.pt := hρ
   refine ⟨postcompOver hs b₀, ρ, ?_, ?_⟩
@@ -1314,7 +1316,7 @@ private lemma isLeftDerivedValueAt_transportCone {s : X' ⟶ X} (hs : W s) (F : 
 /-- If `LF` is defined at the source `X'` of a morphism `s : X' ⟶ X` of `W`, it is defined at
 `X`; the dual of the transport half of Tag 05SB(1). -/
 private lemma exists_isLeftDerivedValueAt_of_mem (F : D ⥤ D') {s : X' ⟶ X} (hs : W s)
-    (h : ∃ d, F.IsLeftDerivedValueAt W X' d) : ∃ c, F.IsLeftDerivedValueAt W X c :=
+    (h : ∃ d, (Functor.IsLeftDerivedValueAt F W X' d)) : ∃ c, (Functor.IsLeftDerivedValueAt F W X c) :=
   ⟨_, isLeftDerivedValueAt_transportCone hs F h.choose_spec⟩
 
 end Transport
@@ -1324,9 +1326,10 @@ end Pro
 end DerivedFunctorDerivable
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
 open DerivedFunctorDerivable
-open CategoryTheory Limits
+open CategoryTheory _root_.CategoryTheory Limits
 
 variable {D : Type u₁} [Category.{v₁} D] {D' : Type u₂} [Category.{v₂} D']
 
@@ -1347,11 +1350,11 @@ the triangulated structure, only the relevant calculus of fractions on `W`. -/
 public theorem isRightDerivable_and_isLeftDerivable_of_forall_exists_isDerivedValueAt
     (F : D ⥤ D') (W : MorphismProperty D) :
     (W.HasLeftCalculusOfFractions →
-        (∀ X : D, ∃ (X' : D) (s : X ⟶ X'), W s ∧ ∃ c, F.IsRightDerivedValueAt W X' c) →
-        F.IsRightDerivable W) ∧
+        (∀ X : D, ∃ (X' : D) (s : X ⟶ X'), W s ∧ ∃ c, (IsRightDerivedValueAt F W X' c)) →
+        (IsRightDerivable F W)) ∧
       (W.HasRightCalculusOfFractions →
-        (∀ X : D, ∃ (X' : D) (s : X' ⟶ X), W s ∧ ∃ c, F.IsLeftDerivedValueAt W X' c) →
-        F.IsLeftDerivable W) := by
+        (∀ X : D, ∃ (X' : D) (s : X' ⟶ X), W s ∧ ∃ c, (IsLeftDerivedValueAt F W X' c)) →
+        (IsLeftDerivable F W)) := by
   refine ⟨fun hW h X => ?_, fun hW h X => ?_⟩
   · have := hW
     obtain ⟨X', s, hs, hX'⟩ := h X
@@ -1365,3 +1368,4 @@ end CategoryTheory.Functor
 end
 
 end
+end Stacks

@@ -57,11 +57,12 @@ homomorphisms, which is
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Koszul
 
 universe u
 
-open scoped ExteriorAlgebra TensorProduct
+open scoped _root_.ExteriorAlgebra TensorProduct
 
 open DifferentialGradedAlgebra DividedPowers.TateResolution
 
@@ -258,3 +259,4 @@ def koszulArrowDataEmpty (f : Fin 0 → R) :
 end Empty
 
 end Koszul
+end Stacks

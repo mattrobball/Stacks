@@ -31,11 +31,11 @@ sheaves are of finite presentation (`AlgebraicGeometry.RingedSite.coherentDerive
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public noncomputable section
 
@@ -78,67 +78,67 @@ end Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
-  (hN : HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : Stacks.AlgebraicGeometry.IsAlgebraicSpace B S hS F)
+  (hN : Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun T : Scheme.{u} => IsLocallyNoetherian T))
 
 include hN in
 /-- **Stacks 07UB, (1) ⇔ (3), in Mathlib's spelling of finite presentation**: on a locally
 Noetherian algebraic space an `𝒪_F`-module is coherent if and only if it is of finite
 presentation. -/
-theorem isCoherent_iff_isFinitePresentation (M : Modules.{u, u} B S hS F hF) :
-    IsCoherent B S hS F hF M ↔ M.IsFinitePresentation := by
-  have : Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
+theorem _root_.Stacks.AlgebraicGeometry.Space.isCoherent_iff_isFinitePresentation (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.IsCoherent B S hS F hF M ↔ M.IsFinitePresentation := by
+  have : Fact (Stacks.AlgebraicGeometry.Space.HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V)) :=
     ⟨hN⟩
   refine ⟨fun h => ?_, fun h => ?_⟩
-  · exact SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' M
-      ((isCoherent_iff_isFinitePresentationOnSite B S hS F hF M).1 h)
-  · exact (isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS F hF M).2
+  · exact Stacks.SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' M
+      ((Stacks.AlgebraicGeometry.Space.isCoherent_iff_isFinitePresentationOnSite B S hS F hF M).1 h)
+  · exact (Stacks.AlgebraicGeometry.Space.isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType B S hS F hF M).2
       ⟨Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentation M,
         Stacks.SheafOfModules.presheaf_isFiniteType_of_isFiniteType M inferInstance⟩
 
 /-- **Finite presentation is invariant under the transport to the equi-universe model.** -/
-theorem isFinitePresentation_modulesEquivModelModules_iff (M : Modules.{u, u} B S hS F hF) :
-    ((modulesEquivModelModules B S hS F hF).functor.obj M).IsFinitePresentation ↔
+theorem _root_.Stacks.AlgebraicGeometry.Space.isFinitePresentation_modulesEquivModelModules_iff (M : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF) :
+    ((Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj M).IsFinitePresentation ↔
       M.IsFinitePresentation := by
-  have : (smallEtaleModelEquivalence B S hS F).inverse.IsDenseSubsite
-      (smallEtaleRingedSite B S hS F hF).J (smallEtaleModelTopology B S hS F) :=
-    smallEtaleModelEquivalence_inverse_isDenseSubsite B S hS F
-  have : HasPullbacks (smallEtaleRingedSite B S hS F hF).C := SmallEtale.instHasPullbacks B S hS F
-  have : (smallEtaleModelEquivalence B S hS F).functor.IsDenseSubsite
-      (smallEtaleModelTopology B S hS F) (smallEtaleRingedSite B S hS F hF).J :=
-    smallEtaleModelEquivalence_functor_isDenseSubsite B S hS F
+  have : (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).inverse.IsDenseSubsite
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) :=
+    Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_inverse_isDenseSubsite B S hS F
+  have : HasPullbacks (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).C := Stacks.AlgebraicGeometry.Space.SmallEtale.instHasPullbacks B S hS F
+  have : (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F).functor.IsDenseSubsite
+      (Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J :=
+    Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence_functor_isDenseSubsite B S hS F
   exact Stacks.SheafOfModules.isFinitePresentation_reindexEquivalence_functor_obj_iff
-    (J := (smallEtaleRingedSite B S hS F hF).J) (J' := smallEtaleModelTopology B S hS F)
-    (smallEtaleModelEquivalence B S hS F)
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O) M
+    (J := (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).J) (J' := Stacks.AlgebraicGeometry.Space.smallEtaleModelTopology B S hS F)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleModelEquivalence B S hS F)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite B S hS F hF).O) M
 
 /-- The cohomology sheaves of the transport of an object of `D(𝒪_F)` to the model are the
 transports of its cohomology sheaves. -/
-def modelDerivedHomologyIso (n : ℤ) (L : DerivedModules B S hS F hF) :
-    (RingedSite.stdHomology (smallEtaleModelRingedSite B S hS F hF) n).obj
-        ((modelDerivedEquivalence B S hS F hF).functor.obj L) ≅
-      (modulesEquivModelModules B S hS F hF).functor.obj ((derivedHomology B S hS F hF n).obj L) :=
-  letI := HasDerivedCategory.standard (Modules.{u, u} B S hS F hF)
-  letI := HasDerivedCategory.standard (ModelModules B S hS F hF)
-  letI := additive_modulesEquivModelModules_functor B S hS F hF
-  (((modulesEquivModelModules B S hS F hF).functor.mapDerivedCategoryHomologyIso n).app L)
+def _root_.Stacks.AlgebraicGeometry.Space.modelDerivedHomologyIso (n : ℤ) (L : Stacks.AlgebraicGeometry.Space.DerivedModules B S hS F hF) :
+    (Stacks.AlgebraicGeometry.RingedSite.stdHomology (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF) n).obj
+        ((Stacks.AlgebraicGeometry.Space.modelDerivedEquivalence B S hS F hF).functor.obj L) ≅
+      (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor.obj ((Stacks.AlgebraicGeometry.Space.derivedHomology B S hS F hF n).obj L) :=
+  letI := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS F hF)
+  letI := HasDerivedCategory.standard (Stacks.AlgebraicGeometry.Space.ModelModules B S hS F hF)
+  letI := Stacks.AlgebraicGeometry.Space.additive_modulesEquivModelModules_functor B S hS F hF
+  (((Stacks.CategoryTheory.Functor.mapDerivedCategoryHomologyIso (Stacks.AlgebraicGeometry.Space.modulesEquivModelModules B S hS F hF).functor n)).app L)
 
 include hN in
 /-- **`D_Coh(𝒪_F)` read on the model**: an object of `D(𝒪_F)` has coherent cohomology sheaves
 if and only if its transport to the equi-universe model has cohomology sheaves of finite
 presentation. -/
-theorem coherentDerived_iff_model (L : DerivedModules B S hS F hF) :
-    coherentDerived B S hS F hF L ↔
-      RingedSite.coherentDerived (smallEtaleModelRingedSite B S hS F hF)
-        ((modelDerivedEquivalence B S hS F hF).functor.obj L) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.coherentDerived_iff_model (L : Stacks.AlgebraicGeometry.Space.DerivedModules B S hS F hF) :
+    Stacks.AlgebraicGeometry.Space.coherentDerived B S hS F hF L ↔
+      Stacks.AlgebraicGeometry.RingedSite.coherentDerived (Stacks.AlgebraicGeometry.Space.smallEtaleModelRingedSite B S hS F hF)
+        ((Stacks.AlgebraicGeometry.Space.modelDerivedEquivalence B S hS F hF).functor.obj L) := by
   refine forall_congr' fun n => ?_
-  rw [isCoherent_iff_isFinitePresentation B S hS F hF hN,
-    ← isFinitePresentation_modulesEquivModelModules_iff B S hS F hF]
+  rw [Stacks.AlgebraicGeometry.Space.isCoherent_iff_isFinitePresentation B S hS F hF hN,
+    ← Stacks.AlgebraicGeometry.Space.isFinitePresentation_modulesEquivModelModules_iff B S hS F hF]
   exact ⟨fun h => Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
-      (modelDerivedHomologyIso B S hS F hF n L).symm h,
+      (Stacks.AlgebraicGeometry.Space.modelDerivedHomologyIso B S hS F hF n L).symm h,
     fun h => Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso
-      (modelDerivedHomologyIso B S hS F hF n L) h⟩
+      (Stacks.AlgebraicGeometry.Space.modelDerivedHomologyIso B S hS F hF n L) h⟩
 
 end AlgebraicGeometry.Space
 

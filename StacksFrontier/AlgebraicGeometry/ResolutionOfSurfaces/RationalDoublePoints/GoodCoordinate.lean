@@ -93,13 +93,15 @@ form in `n + 1` variables is a form in `n` variables and the two can be discusse
 * [Stacks Project, Tag 0BGC](https://stacks.math.columbia.edu/tag/0BGC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Alternating double sums -/
 
@@ -461,3 +463,4 @@ public theorem isScalarSqLinear_comp_perm_iff {k : Type*} [CommRing k] {n : ℕ}
 end AlgebraicGeometry
 
 end
+end Stacks

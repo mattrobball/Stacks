@@ -57,15 +57,17 @@ compatibility on the overlaps requires the naturality of
 the chart square.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space.ChartSchemeModuleSystem
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : AlgebraicSpaces B S hS} (𝓜 : ChartSchemeModuleSystem B S hS X)
 
 /-- **The restriction of a pulled-back glued module to a chart of a chart square.**  For a chart
@@ -99,11 +101,11 @@ def restrictToChartSchemeModulePullbackGlueIso {X' : AlgebraicSpaces B S hS} (a 
     (g : (SmallEtale.toOver B S hS X'.obj).obj W ⟶ (SmallEtale.toOver B S hS X.obj).obj V)
     (hg : yoneda.map g ≫ V.obj.hom = W.obj.hom ≫ a.hom) :
     restrictToChartScheme B S hS X'.obj X'.property ((modulePullback B S hS a).obj 𝓜.glue) W ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj (𝓜.M V) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj (𝓜.M V) :=
   restrictToChartSchemeIsoRestrictModule B S hS X' _
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS a _
         𝓜.isQuasicoherentOnSite_glue) W ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         (chartScheme W) (chartFppfObject B S hS X' W).left.property).mapIso
       ((representedSmallEtaleModuleEquivalence B S hS (chartFppfObject B S hS X' W)).inverse.mapIso
         ((chartModuleRestrictionIsoChartSmallEtaleRestriction B S hS X' _ W).symm ≪≫
@@ -119,7 +121,7 @@ def baseChangeModuleGlueIso (T : BigFppfOver B S hS) (p : yoneda.obj T ⟶ X.obj
     (V : SmallEtale B S hS X.obj) (g : T ⟶ (SmallEtale.toOver B S hS X.obj).obj V)
     (hg : yoneda.map g ≫ V.obj.hom = p) :
     baseChangeModule B S hS 𝓜.glue T p ≅
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj (𝓜.M V) :=
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj (𝓜.M V) :=
   𝓜.restrictToChartSchemeModulePullbackGlueIso
     (X' := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩) (ObjectProperty.homMk p)
     (idEtaleChart B S hS T) V g (hg.trans (Category.id_comp p).symm)
@@ -133,7 +135,7 @@ def baseChangeModuleGlueIsoOfChartSquare (T : BigFppfOver B S hS) (p : yoneda.ob
     (𝓜' : ChartSchemeModuleSystem B S hS (schemeSpace T))
     (V : SmallEtale B S hS X.obj) (g : T ⟶ (SmallEtale.toOver B S hS X.obj).obj V)
     (hg : yoneda.map g ≫ V.obj.hom = p)
-    (c : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj (𝓜.M V) ≅
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map g)).obj (𝓜.M V) ≅
       𝓜'.M (idEtaleChart B S hS T)) :
     baseChangeModule B S hS 𝓜.glue T p ≅ 𝓜'.M (idEtaleChart B S hS T) :=
   𝓜.baseChangeModuleGlueIso T p V g hg ≪≫ c
@@ -186,13 +188,13 @@ composite square is the comparison at `q` after the pullback of `τ k`. -/
 def ComparisonCompatTarget {X' : AlgebraicSpaces B S hS} {a : X' ⟶ X}
     (𝓜' : ChartSchemeModuleSystem B S hS X')
     (c : ∀ q : ChartSquare a,
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
         𝓜'.M q.W) : Prop :=
   ∀ (q : ChartSquare a) {V₀ : SmallEtale B S hS X.obj} (k : q.V ⟶ V₀),
     (c (q.postcomp k)).hom =
-      (Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map q.g)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp ((BigFppfOver.toScheme B S hS).map q.g)
           (chartSchemeMap k)).inv.app (𝓜.M V₀) ≫
-        (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).map (𝓜.τ k).hom ≫
+        (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).map (𝓜.τ k).hom ≫
           (c q).hom
 
 /-- **Compatibility of chart-square comparisons with the transitions of the source system**: for
@@ -201,13 +203,13 @@ composite square is the pullback of the comparison at `q` followed by `τ' l`. -
 def ComparisonCompatSource {X' : AlgebraicSpaces B S hS} {a : X' ⟶ X}
     (𝓜' : ChartSchemeModuleSystem B S hS X')
     (c : ∀ q : ChartSquare a,
-      (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
+      (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
         𝓜'.M q.W) : Prop :=
   ∀ (q : ChartSquare a) {W₁ : SmallEtale B S hS X'.obj} (l : W₁ ⟶ q.W),
     (c (q.precomp l)).hom =
-      (Scheme.Modules.pullbackComp (chartSchemeMap l)
+      (AlgebraicGeometry.Scheme.Modules.pullbackComp (chartSchemeMap l)
           ((BigFppfOver.toScheme B S hS).map q.g)).inv.app (𝓜.M q.V) ≫
-        (Scheme.Modules.pullback (chartSchemeMap l)).map (c q).hom ≫ (𝓜'.τ l).hom
+        (AlgebraicGeometry.Scheme.Modules.pullback (chartSchemeMap l)).map (c q).hom ≫ (𝓜'.τ l).hom
 
 /-- **The pullback of the glued module, read on any chart square, through comparisons with a
 system on the source.**  For a chart square `q` of `a` and a comparison `c q` of `g^*(M V)` with
@@ -215,7 +217,7 @@ the chart module `M' W` of a system on `X'`, the restriction of `a^*(glue 𝓜)`
 `W` is `M' W`. -/
 def restrictToChartSchemeModulePullbackGlueIsoOfComparison {X' : AlgebraicSpaces B S hS}
     {a : X' ⟶ X} (𝓜' : ChartSchemeModuleSystem B S hS X') (q : ChartSquare a)
-    (c : (Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
+    (c : (AlgebraicGeometry.Scheme.Modules.pullback ((BigFppfOver.toScheme B S hS).map q.g)).obj (𝓜.M q.V) ≅
       𝓜'.M q.W) :
     restrictToChartScheme B S hS X'.obj X'.property ((modulePullback B S hS a).obj 𝓜.glue) q.W ≅
       restrictToChartScheme B S hS X'.obj X'.property 𝓜'.glue q.W :=
@@ -225,3 +227,4 @@ def restrictToChartSchemeModulePullbackGlueIsoOfComparison {X' : AlgebraicSpaces
 end AlgebraicGeometry.Space.ChartSchemeModuleSystem
 
 end
+end Stacks

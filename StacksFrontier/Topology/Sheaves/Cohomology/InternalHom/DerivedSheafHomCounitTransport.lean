@@ -116,19 +116,19 @@ theorem whiskerRight_comp_derivedSheafHomCounit
   let := derivedMonoidalStructure Rc
   have hnat : ∀ (b : Z ⟶ ((derivedSheafHom Rc).obj (op K)).obj M)
       (g : ((derivedSheafHom Rc).obj (op K)).obj M ⟶ ((derivedSheafHom Rc).obj (op K)).obj M),
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M (b ≫ g) =
-        b ▷ K ≫ RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M (b ≫ g) =
+        b ▷ K ≫ AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
           (((derivedSheafHom Rc).obj (op K)).obj M) K M g :=
-    fun b g => RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) b g
+    fun b g => AlgebraicGeometry.RingedSite.derivedCurryHomEquiv_naturality_source (ringedSite Rc) b g
   have hcounit : derivedSheafHomCounit Rc K M =
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc)
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc)
         (((derivedSheafHom Rc).obj (op K)).obj M) K M
         (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M)) := rfl
   rw [hcounit]
   have h0 := hnat a (𝟙 (((derivedSheafHom Rc).obj (op K)).obj M))
   exact h0.symm.trans
     (congrArg (fun v : Z ⟶ ((derivedSheafHom Rc).obj (op K)).obj M =>
-      RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M v) (Category.comp_id a))
+      AlgebraicGeometry.RingedSite.derivedCurryHomEquiv (ringedSite Rc) Z K M v) (Category.comp_id a))
 
 /-- **The derived internal hom is an internal hom through its evaluation morphism.** For objects
 `K` and `M` of `D(𝒪_X)` and every object `Z`, the map
@@ -164,12 +164,12 @@ symmetry of [Stacks, Tag 0FPT]. Nothing about dualizing complexes or about the s
 theorem isIso_derivedSheafHomCounit_iff_of_isInvertible
     (K M M' : DerivedCategory (StructureSheafModules Rc))
     {L : DerivedCategory (StructureSheafModules Rc)}
-    (hL : letI := derivedMonoidalStructure Rc; MonoidalCategory.IsInvertible L)
+    (hL : letI := derivedMonoidalStructure Rc; CategoryTheory.MonoidalCategory.IsInvertible L)
     (u : letI := derivedMonoidalStructure Rc; M ⊗ L ≅ M') :
     IsIso (derivedSheafHomCounit Rc K M') ↔ IsIso (derivedSheafHomCounit Rc K M) := by
   let := derivedMonoidalStructure Rc
   let := derivedSymmetricStructure Rc
-  exact MonoidalCategory.isIso_iff_of_tensorHomBijective_of_isInvertible
+  exact CategoryTheory.MonoidalCategory.isIso_iff_of_tensorHomBijective_of_isInvertible
     (derivedSheafHomCounit Rc K M) (derivedSheafHomCounit Rc K M')
     (tensorHomBijective_derivedSheafHomCounit Rc K M)
     (tensorHomBijective_derivedSheafHomCounit Rc K M') hL u
@@ -256,7 +256,7 @@ and what is then owed is the homothety of a single dualizing complex and nothing
 theorem isIso_derivedSheafHomCounit_of_isIso_derivedSheafHomothety
     (K M : DerivedCategory (StructureSheafModules Rc))
     {L : DerivedCategory (StructureSheafModules Rc)}
-    (hL : letI := derivedMonoidalStructure Rc; MonoidalCategory.IsInvertible L)
+    (hL : letI := derivedMonoidalStructure Rc; CategoryTheory.MonoidalCategory.IsInvertible L)
     (u : letI := derivedMonoidalStructure Rc; K ⊗ L ≅ M)
     (h : IsIso (derivedSheafHomothety Rc K)) :
     IsIso (derivedSheafHomCounit Rc K M) :=

@@ -73,14 +73,15 @@ the inverse image of modules and the pushforward of modules along `g⁻¹`, and 
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W), the derived adjunction
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 open Stacks.SheafOfModules (inverseImageMiddleRing inverseImageBaseRing inverseImageFirstRingMap
   ringedSpaceStructureMap inverseImageBaseRingOnMiddle naiveCotangentComplex)
-open AlgebraicGeometry.SheafOfModules (inverseImageRingHom moduleOfDifferentialsOfSite
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (inverseImageRingHom moduleOfDifferentialsOfSite
   pullbackDifferentialsIso inverseImageAdjunction)
 
 universe u
@@ -113,8 +114,8 @@ def inverseImageDifferentialsHomAddEquiv :
         restrictToInverseImageRing g G) ≃+
       ((show SheafOfModules.{u} (structureSheafRing X₁) from relativeDifferentials f₁) ⟶
         (modulePushforward g).obj G) :=
-  ((pullbackDifferentialsIso g.hom.base (ringedSpaceStructureMap f₁)).precompHomAddEquiv
-      (restrictToInverseImageRing g G)).trans
+  ((CategoryTheory.Iso.precompHomAddEquiv (pullbackDifferentialsIso g.hom.base (ringedSpaceStructureMap f₁))
+      (restrictToInverseImageRing g G))).trans
     (((inverseImageAdjunction g.hom.base X₁.sheaf).homAddEquiv _ _).trans
       (Linear.homCongr ℤ (Iso.refl _)
         (eqToIso (Functor.congr_obj (modulePushforward_eq g) G).symm)).toAddEquiv)
@@ -255,3 +256,4 @@ end Derived
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

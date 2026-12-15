@@ -41,6 +41,7 @@ whole-library import: the three imports above supply `Ideal.Quotient.mk`, `Ideal
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace ReducedTensorTower
@@ -164,7 +165,7 @@ namespace IsDiscreteValuationRing
 namespace ReducedTensorTower
 
 -- Compatibility aliases for the valuation-theory namespace used by older consumers.
-export _root_.ReducedTensorTower
+export _root_.Stacks.ReducedTensorTower
   (Reduction reductionMap reductionMap_mk reductionMap_id reductionMap_comp reductionEquiv
     reductionEquiv_mk reducedTensorMap reducedTensorMap_tmul reducedTensorMap_includeLeft
     reducedTensorMap_includeRight)
@@ -172,3 +173,4 @@ export _root_.ReducedTensorTower
 end ReducedTensorTower
 
 end IsDiscreteValuationRing
+end Stacks

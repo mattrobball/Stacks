@@ -40,13 +40,15 @@ the locus under generalization, which is the hypothesis `hgen`.
 * [Stacks Project, Tag 055R](https://stacks.math.columbia.edu/tag/055R)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace Topology
+open _root_.CategoryTheory _root_.TopologicalSpace _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The conclusion of Stacks Tag 0559 implies the conclusion of Stacks Tag 055G: this is
 Tag 055G, whose only input missing from the library is Tag 0559. -/
@@ -74,7 +76,7 @@ theorem clopenLocusAfterShrinking_of_geometricallyIrreducible
 a section, the locus `X⁰` is locally constructible in the source. -/
 theorem isLocallyConstructible_locus_of_geometricallyIrreducible
     (H : GeometricallyIrreducibleAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f] :
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] :
     IsLocallyConstructible D.locus :=
   isLocallyConstructible_locus_of_geometricallyConnected
     (geometricallyConnectedAfterShrinking_of_geometricallyIrreducible H) D
@@ -84,7 +86,7 @@ generalization: the locus `X⁰` is a neighbourhood of the selected connected co
 fibre over `y`. -/
 theorem locus_mem_nhdsSet_fiberComponent_of_geometricallyIrreducible
     (H : GeometricallyIrreducibleAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f] (y : D.Y)
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f] (y : D.Y)
     (hgen : ∀ x ∈ D.locus, ∀ x' : D.X, x' ⤳ x → x' ∈ D.locus) :
     D.locus ∈ 𝓝ˢ (D.f.fiberι y '' D.fiberComponent y) :=
   locus_mem_nhdsSet_fiberComponent_of_specializes'
@@ -94,7 +96,7 @@ theorem locus_mem_nhdsSet_fiberComponent_of_geometricallyIrreducible
 generalization: the locus `X⁰` is open in the source. -/
 theorem isOpen_locus_of_geometricallyIrreducible
     (H : GeometricallyIrreducibleAfterShrinking.{u}) (D : ConnectedAlongSection.{u})
-    [LocallyOfFinitePresentation D.f] [QuasiCompact D.f] [QuasiSeparated D.f]
+    [AlgebraicGeometry.LocallyOfFinitePresentation D.f] [AlgebraicGeometry.QuasiCompact D.f] [AlgebraicGeometry.QuasiSeparated D.f]
     (hgen : ∀ x ∈ D.locus, ∀ x' : D.X, x' ⤳ x → x' ∈ D.locus) :
     IsOpen D.locus :=
   isOpen_locus_of_specializes
@@ -105,3 +107,4 @@ end ConnectedAlongSection
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -131,7 +131,7 @@ theorem exists_isTriangulated_rightAdjoint
     ∃ (G : D' ⥤ QC.{w} bc) (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated := by
   obtain ⟨ι, E, hE, hE'⟩ := exists_small_generating_family.{w} bc hO
   have := hasCoproducts_qc.{w} bc
-  exact Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
+  exact CategoryTheory.Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
     F E hE hE'
 
 /-- **[Stacks, Tag 0GZ0] part (4).** The inclusion `QC(O) ⥤ D(O)` of the cartesian objects has an

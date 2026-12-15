@@ -100,9 +100,10 @@ Stacks 03FT, and étaleness of the open immersion is the comparison of Stacks 02
 * [Stacks Project, Tag 03LV](https://stacks.math.columbia.edu/tag/03LV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits Pretriangulated
+open _root_.CategoryTheory Category Limits Pretriangulated
 
 universe w₁ w₂ v₁ v₂ u₁ u₂ u
 
@@ -135,7 +136,7 @@ comparison, is the map into the biproduct of the images of the two components. -
 theorem Functor.biprodIsoOfAdditive_hom_map_lift (F : C ⥤ D) [F.Additive] (A B : C)
     [HasBinaryBiproduct A B] [HasBinaryBiproduct (F.obj A) (F.obj B)] {X : C} (f : X ⟶ A)
     (g : X ⟶ B) :
-    F.map (biprod.lift f g) ≫ (F.biprodIsoOfAdditive A B).hom =
+    F.map (biprod.lift f g) ≫ ((biprodIsoOfAdditive F A B)).hom =
       biprod.lift (F.map f) (F.map g) := by
   refine biprod.hom_ext _ _ ?_ ?_ <;>
     simp only [Functor.biprodIsoOfAdditive, assoc, biprod.lift_fst, biprod.lift_snd,
@@ -147,7 +148,7 @@ biproduct comparison, is the map out of the biproduct of the images of the two c
 theorem Functor.biprodIsoOfAdditive_inv_map_desc (F : C ⥤ D) [F.Additive] (A B : C)
     [HasBinaryBiproduct A B] [HasBinaryBiproduct (F.obj A) (F.obj B)] {X : C} (f : A ⟶ X)
     (g : B ⟶ X) :
-    (F.biprodIsoOfAdditive A B).inv ≫ F.map (biprod.desc f g) =
+    ((biprodIsoOfAdditive F A B)).inv ≫ F.map (biprod.desc f g) =
       biprod.desc (F.map f) (F.map g) := by
   refine biprod.hom_ext' _ _ ?_ ?_ <;>
     simp only [Functor.biprodIsoOfAdditive, biprod.inl_desc_assoc, biprod.inr_desc_assoc,
@@ -212,11 +213,11 @@ theorem mem_distTriang_biprod_of_natural_shortExact [Ψ.Additive] [PreservesFini
     fun n => HomologicalComplex.eval C₂ (ComplexShape.up ℤ) n
   have e1 : ∀ n : ℤ, (ev n).map (biprod.lift a' (-b')) =
       biprod.lift (a.app (K.X n)) (-(b.app (K.X n))) ≫
-        ((ev n).biprodIsoOfAdditive AU AV).inv := by
+        ((Functor.biprodIsoOfAdditive (ev n) AU AV)).inv := by
     intro n
     rw [Iso.eq_comp_inv, Functor.biprodIsoOfAdditive_hom_map_lift, (ev n).map_neg]
     rfl
-  have e2 : ∀ n : ℤ, ((ev n).biprodIsoOfAdditive AU AV).inv ≫
+  have e2 : ∀ n : ℤ, ((Functor.biprodIsoOfAdditive (ev n) AU AV)).inv ≫
       (ev n).map (biprod.desc cU' cV') =
       biprod.desc (cU.app (K.X n)) (cV.app (K.X n)) := fun n =>
     Functor.biprodIsoOfAdditive_inv_map_desc _ _ _ _ _
@@ -227,7 +228,7 @@ theorem mem_distTriang_biprod_of_natural_shortExact [Ψ.Additive] [PreservesFini
   have hS : (ShortComplex.mk _ _ hz').ShortExact := by
     refine HomologicalComplex.shortExact_of_degreewise_shortExact _ (fun n => ?_)
     refine ShortComplex.shortExact_of_iso ?_ (hex (K.X n))
-    refine ShortComplex.isoMk (Iso.refl _) ((ev n).biprodIsoOfAdditive AU AV).symm
+    refine ShortComplex.isoMk (Iso.refl _) ((Functor.biprodIsoOfAdditive (ev n) AU AV)).symm
       (Iso.refl _) ?_ ?_
     · simp only [Iso.refl_hom, id_comp, Iso.symm_hom]
       exact e1 n
@@ -256,7 +257,7 @@ theorem mem_distTriang_biprod_of_natural_shortExact [Ψ.Additive] [PreservesFini
   have comm1 : biprod.lift ((NatTrans.mapDerivedCategory a).app E)
         (-((NatTrans.mapDerivedCategory b).app E)) ≫
       (biprod.mapIso (iso ΦU) (iso ΦV) ≪≫
-        (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm).hom =
+        ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm).hom =
       (iso ΦP).hom ≫ DerivedCategory.Q.map (biprod.lift a' (-b')) := by
     rw [Iso.trans_hom, Iso.symm_hom, ← assoc, Iso.comp_inv_eq, assoc,
       Functor.biprodIsoOfAdditive_hom_map_lift, biprod.mapIso_hom]
@@ -273,7 +274,7 @@ theorem mem_distTriang_biprod_of_natural_shortExact [Ψ.Additive] [PreservesFini
   have comm2 : biprod.desc ((NatTrans.mapDerivedCategory cU).app E)
         ((NatTrans.mapDerivedCategory cV).app E) ≫ (iso Ψ).hom =
       (biprod.mapIso (iso ΦU) (iso ΦV) ≪≫
-          (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm).hom ≫
+          ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm).hom ≫
         DerivedCategory.Q.map (biprod.desc cU' cV') := by
     simp only [Iso.trans_hom, Iso.symm_hom, assoc,
       Functor.biprodIsoOfAdditive_inv_map_desc, biprod.mapIso_hom]
@@ -290,7 +291,7 @@ theorem mem_distTriang_biprod_of_natural_shortExact [Ψ.Additive] [PreservesFini
       comp_id]
   exact ⟨_, isomorphic_distinguished _ (DerivedCategory.triangleOfSES_distinguished hS) _
     (Triangle.isoMk _ _ (iso ΦP) (biprod.mapIso (iso ΦU) (iso ΦV) ≪≫
-      (DerivedCategory.Q.biprodIsoOfAdditive AU AV).symm) (iso Ψ) comm1 comm2 comm3)⟩
+      ((Functor.biprodIsoOfAdditive DerivedCategory.Q AU AV)).symm) (iso Ψ) comm1 comm2 comm3)⟩
 
 /-- The Mayer–Vietoris distinguished triangle of
 `CategoryTheory.mem_distTriang_biprod_of_natural_shortExact` when the third functor is the
@@ -325,8 +326,9 @@ end Derived
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section Square
 
@@ -468,10 +470,11 @@ theorem mem_distTriang_mayerVietoris
           (Functor.mapDerivedCategoryIdIso
             (Modules.{u, u} B S hS W.obj W.property)).hom.app E) δ ∈
       distTriang (DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :=
-  mem_distTriang_biprod_of_natural_shortExact_id a b adjU.counit adjV.counit hzero hMV E
+  CategoryTheory.mem_distTriang_biprod_of_natural_shortExact_id a b adjU.counit adjV.counit hzero hMV E
 
 end Triangle
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

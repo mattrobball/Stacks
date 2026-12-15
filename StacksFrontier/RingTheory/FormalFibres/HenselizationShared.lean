@@ -52,7 +52,7 @@ development that declare a root-level `private` of the same name.
 
 namespace Stacks.Henselization.Shared
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u v w
 
@@ -125,7 +125,7 @@ lemma henselianLocalRing_of_ringEquiv {A : Type u} {B : Type v}
 the base ring and the henselization to the join of their universes. -/
 lemma isHenselization_ulift (R : Type u) (L : Type v) (H : Type w)
     [CommRing R] [IsLocalRing R] [Field L] [Algebra (ResidueField R) L]
-    [CommRing H] [IsLocalRing H] [Algebra R H] [IsHenselization R L H] :
+    [CommRing H] [IsLocalRing H] [Algebra R H] [Stacks.IsLocalRing.IsHenselization R L H] :
     let R' := ULift.{w} R
     let H' := ULift.{u} H
     letI : IsLocalRing R' := (ULift.ringEquiv : R' ≃+* R).symm.isLocalRing
@@ -135,7 +135,7 @@ lemma isHenselization_ulift (R : Type u) (L : Type v) (H : Type w)
     letI : Algebra (ResidueField R') L :=
       ((algebraMap (ResidueField R) L).comp
         (ResidueField.mapEquiv (ULift.ringEquiv : R' ≃+* R)).toRingHom).toAlgebra
-    IsHenselization R' L H' := by
+    Stacks.IsLocalRing.IsHenselization R' L H' := by
   dsimp only
   let R' := ULift.{w} R
   let H' := ULift.{u} H
@@ -146,12 +146,12 @@ lemma isHenselization_ulift (R : Type u) (L : Type v) (H : Type w)
   let : Algebra R' H' := ((algebraMap R H').comp eR.toRingHom).toAlgebra
   let : Algebra (ResidueField R') L :=
     ((algebraMap (ResidueField R) L).comp (ResidueField.mapEquiv eR).toRingHom).toAlgebra
-  have : HenselianLocalRing H := IsHenselization.henselian R L
+  have : HenselianLocalRing H := Stacks.IsLocalRing.IsHenselization.henselian R L
   have hH : HenselianLocalRing H' := henselianLocalRing_of_ringEquiv eH
   have hind := ind_etale_restrictScalars eR (CommAlgCat.of R H')
-    (IsHenselization.ind_etale (R := R) (L := L) (Rh := H))
-  obtain ⟨eL, heL⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := H)
-  refine IsHenselization.of_ind_etale.{max u w, v, 0} hH hind
+    (Stacks.IsLocalRing.IsHenselization.ind_etale (R := R) (L := L) (Rh := H))
+  obtain ⟨eL, heL⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := H)
+  refine Stacks.IsLocalRing.IsHenselization.of_ind_etale.{max u w, v, 0} hH hind
     ⟨eL.trans (ResidueField.mapEquiv eH), fun r => ?_⟩
   change ResidueField.mapEquiv eH
     (eL (algebraMap (ResidueField R) L (ResidueField.mapEquiv eR (residue R' r)))) = _
@@ -165,12 +165,12 @@ lemma isHenselization_of_residueFieldEquiv
     (R : Type u) (L : Type v) (L' : Type*) (H : Type u)
     [CommRing R] [IsLocalRing R] [Field L] [Algebra (ResidueField R) L]
     [Field L'] [Algebra (ResidueField R) L']
-    [CommRing H] [IsLocalRing H] [Algebra R H] [IsHenselization R L H]
+    [CommRing H] [IsLocalRing H] [Algebra R H] [Stacks.IsLocalRing.IsHenselization R L H]
     (e : L' ≃+* L) (he : ∀ r, e (algebraMap (ResidueField R) L' r) =
-      algebraMap (ResidueField R) L r) : IsHenselization R L' H := by
-  obtain ⟨E, hE⟩ := IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := H)
-  exact IsHenselization.of_ind_etale.{u, _, 0} (IsHenselization.henselian R L)
-    (IsHenselization.ind_etale_of_universe_le.{u, v, 0} (R := R) L)
+      algebraMap (ResidueField R) L r) : Stacks.IsLocalRing.IsHenselization R L' H := by
+  obtain ⟨E, hE⟩ := Stacks.IsLocalRing.IsHenselization.exists_residueFieldEquiv (R := R) (L := L) (Rh := H)
+  exact Stacks.IsLocalRing.IsHenselization.of_ind_etale.{u, _, 0} (Stacks.IsLocalRing.IsHenselization.henselian R L)
+    (Stacks.IsLocalRing.IsHenselization.ind_etale_of_universe_le.{u, v, 0} (R := R) L)
     ⟨e.trans E, fun r => (congrArg E (he (residue R r))).trans (hE r)⟩
 
 /-- Topological formal smoothness of `f` for the `m`-adic and `n`-adic topologies implies

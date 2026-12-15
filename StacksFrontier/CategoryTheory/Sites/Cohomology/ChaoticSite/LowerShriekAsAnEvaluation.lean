@@ -78,7 +78,7 @@ universe v₂ u₂ v u
 functor: a cocone on a diagram indexed by a category with a terminal object is the same thing as
 a map out of its value there. -/
 @[sga "3 IV 4.3.17", sga "4 Vbis 1.2.11" "special case"]
-def evaluationObjConstAdjunction {J : Type u} [Category.{v} J] (A : Type u₂) [Category.{v₂} A]
+def _root_.Stacks.CategoryTheory.evaluationObjConstAdjunction {J : Type u} [Category.{v} J] (A : Type u₂) [Category.{v₂} A]
     {t : J} (ht : IsTerminal t) :
     (evaluation J A).obj t ⊣ Functor.const J where
   unit :=
@@ -175,7 +175,7 @@ def presheafEvaluationStarAdjunction (hT : IsTerminal T) :
     ((evaluation Cᵒᵖ A).obj T ⋙ Functor.const (Discrete PUnit.{u + 1})ᵒᵖ) ⊣
       (Functor.whiskeringLeft Cᵒᵖ ((Discrete PUnit.{u + 1})ᵒᵖ) A).obj (Functor.star C).op :=
   Adjunction.ofNatIsoRight
-    ((evaluationObjConstAdjunction A hT).comp (pointConstAdjunction.{u} A))
+    ((CategoryTheory.evaluationObjConstAdjunction A hT).comp (pointConstAdjunction.{u} A))
     (starWhiskerIso A C)
 
 variable (T) (J : GrothendieckTopology C)

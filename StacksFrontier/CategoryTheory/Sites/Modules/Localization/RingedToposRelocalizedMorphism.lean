@@ -105,9 +105,10 @@ own, and the sites are essentially small for `v`; see
 * [Stacks Project, Tag 04H1](https://stacks.math.columbia.edu/tag/04H1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPullback Stacks.Sheaves.ToposPushforward
 
 universe v u u'
@@ -386,7 +387,7 @@ noncomputable def localizedCompRelocalizationIso {G G' : Y.Topos} (b : G' ⟶ G)
       ((Y.localizationEquivalence G).functor ⋙ Over.post f.toToposHom.inverseImage)
       (X.relocalizationFibreIso (f.toToposHom.inverseImage.map b)) ≪≫
     Functor.isoWhiskerLeft (Y.localizationEquivalence G).functor
-      (Functor.isoWhiskerRight (Over.postPullbackIso f.toToposHom.inverseImage b).symm
+      (Functor.isoWhiskerRight (CategoryTheory.Over.postPullbackIso f.toToposHom.inverseImage b).symm
         (X.localizationEquivalence (f.toToposHom.inverseImage.obj G')).inverse) ≪≫
     Functor.isoWhiskerRight (Y.relocalizationInverseImageSliceIso b).symm
       (Over.post f.toToposHom.inverseImage ⋙
@@ -395,3 +396,4 @@ noncomputable def localizedCompRelocalizationIso {G G' : Y.Topos} (b : G' ⟶ G)
 end AlgebraicGeometry.RingedToposHom
 
 end
+end Stacks

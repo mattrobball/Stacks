@@ -86,13 +86,13 @@ variable (A : Type v) [Category.{w} A] [HasColimitsOfSize.{u, u} A]
 /-- The germ at `s` of a section over the étale `S`-scheme `s`, as a natural transformation in
 the presheaf. -/
 def sectionsToPresheafFiberSelf :
-    (evaluation S.Etaleᵒᵖ A).obj (op (Scheme.Etale.mk s)) ⟶ (pointSmallEtale s).presheafFiber :=
+    (CategoryTheory.evaluation S.Etaleᵒᵖ A).obj (op (Scheme.Etale.mk s)) ⟶ (pointSmallEtale s).presheafFiber :=
   (pointSmallEtale s).toPresheafFiberNatTrans (Scheme.Etale.mk s) (pointSmallEtaleSelfElement s)
 
 /-- **The stalk at an étale geometric point `s` is evaluation at the étale `S`-scheme `s`**, for
 presheaves with values in any category with the relevant colimits. -/
 def presheafFiberSelfIso :
-    (evaluation S.Etaleᵒᵖ A).obj (op (Scheme.Etale.mk s)) ≅ (pointSmallEtale s).presheafFiber := by
+    (CategoryTheory.evaluation S.Etaleᵒᵖ A).obj (op (Scheme.Etale.mk s)) ≅ (pointSmallEtale s).presheafFiber := by
   letI : ∀ P, IsIso ((sectionsToPresheafFiberSelf s A).app P) := fun P ↦
     ((pointSmallEtale s).isColimitPresheafFiberCocone P).isIso_ι_app_of_isTerminal
       (op ((pointSmallEtale s).fiber.elementsMk (Scheme.Etale.mk s) (pointSmallEtaleSelfElement s)))
@@ -165,7 +165,7 @@ abbrev EtaleSections : Type u := {y : Spec (.of Ω) ⟶ Y // y ≫ f = 𝟙 _}
 
 /-- A scheme finite over the spectrum of a field has finitely many points over it. -/
 instance finite_etaleSections [IsFinite f] : Finite (EtaleSections f) :=
-  finite_lifts_of_isFinite f (𝟙 _)
+  AlgebraicGeometry.finite_lifts_of_isFinite f (𝟙 _)
 
 variable [Etale f]
 

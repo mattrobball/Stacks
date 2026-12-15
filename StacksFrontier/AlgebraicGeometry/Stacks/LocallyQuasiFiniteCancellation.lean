@@ -58,15 +58,17 @@ proved.
 * [Stacks Project, Tag 0CPT](https://stacks.math.columbia.edu/tag/0CPT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- **Local quasi-finiteness of a 1-morphism of algebraic stacks over `S` depends on the
@@ -78,8 +80,8 @@ theorem isLocallyQuasiFinite_of_iso {f f' : 𝒳 ⟶ 𝒴} (e : f ≅ f')
     (hf' : IsLocallyQuasiFinite B S hS f') :
     IsLocallyQuasiFinite B S hS f :=
   isLocallyQuasiFinite_baseChange B S hS f' (𝟙 𝒴)
-    ((Bicategory.TwoCommSq.idCospan f).reindexSnd e)
-    (Bicategory.isTwoFibreProduct_reindexSnd e (Bicategory.isTwoFibreProduct_idCospan f)) hf'
+    ((CategoryTheory.Bicategory.TwoCommSq.idCospan f).reindexSnd e)
+    (CategoryTheory.Bicategory.isTwoFibreProduct_reindexSnd e (CategoryTheory.Bicategory.isTwoFibreProduct_idCospan f)) hf'
 
 /-- **The graph of `f : 𝒳 ⟶ 𝒴` over `𝒵` is locally quasi-finite when `g : 𝒴 ⟶ 𝒵` is quasi-DM.**
 It is locally quasi-finite in the sense of Properties of Stacks, Section 04XB by **Stacks 050I**
@@ -110,7 +112,7 @@ theorem isLocallyQuasiFinite_of_comp_of_isQuasiDM
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) g).snd :=
     isLocallyQuasiFinite_baseChange B S hS (f ≫ g) g
       (Stack.twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) g).swap
-      (Bicategory.isTwoFibreProduct_swap
+      (CategoryTheory.Bicategory.isTwoFibreProduct_swap
         (Stack.isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS (f ≫ g) g))
       hfg
   exact isLocallyQuasiFinite_of_iso B S hS
@@ -123,3 +125,4 @@ theorem isLocallyQuasiFinite_of_comp_of_isQuasiDM
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

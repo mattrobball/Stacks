@@ -184,8 +184,8 @@ The induction is on the number of summands. If `a 0` restricts to a unit the cov
 `U` itself; otherwise `1 - a 0 = ∑ i, a i.succ` restricts to a unit `u`, and the family
 `u⁻¹ • a i.succ` sums to `1`, so the inductive hypothesis applies over the member of the
 covering. -/
-theorem locallyOnCovering_exists_isUnit_of_sum_eq_one {O : Sheaf J CommRingCat.{w}}
-    (hO : LocallyEitherUnit O) :
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.locallyOnCovering_exists_isUnit_of_sum_eq_one {O : Sheaf J CommRingCat.{w}}
+    (hO : Stacks.AlgebraicGeometry.RingedSite.LocallyEitherUnit O) :
     ∀ (n : ℕ) (U : C) (a : Fin (n + 1) → O.obj.obj (op U)), ∑ i, a i = 1 →
       Stacks.Sheaves.LocallyRingedSite.LocallyOnCovering J U
         (fun {_} g ↦ ∃ i, IsUnit (O.obj.map g.op (a i))) := by
@@ -378,7 +378,7 @@ end Pairing
 
 section Main
 
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasWeakSheafify J AddCommGrpCat.{w}] [J.WEqualsLocallyBijective AddCommGrpCat.{w}]
@@ -397,7 +397,7 @@ tensor makes it nonempty, so the local-unit induction refines the covering to on
 summand pairs to a unit. `exists_bijective_smul_of_isUnit_pairing` and
 `overIsoUnitOfBijectiveSmul` turn that into a trivialization. -/
 theorem locallyOnCovering_nonempty_over_iso_unit
-    (hOloc : RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] (U : C) :
+    (hOloc : AlgebraicGeometry.RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] (U : C) :
     Stacks.Sheaves.LocallyRingedSite.LocallyOnCovering J U
       (fun {V} _ ↦ Nonempty (L.over V ≅ SheafOfModules.unit
         ((TensorSheafification.structureSheaf Osh.obj hO).over V))) := by
@@ -425,7 +425,7 @@ theorem locallyOnCovering_nonempty_over_iso_unit
     simp only [hx'c, hy'c]
     rw [← map_sum]
     exact (congrArg (fun t ↦ pairingMap ψ V t) hxy).trans hz1
-  refine (RingedSite.locallyOnCovering_exists_isUnit_of_sum_eq_one hOloc n V _ hasum).mono ?_
+  refine (AlgebraicGeometry.RingedSite.locallyOnCovering_exists_isUnit_of_sum_eq_one hOloc n V _ hasum).mono ?_
   rintro W g' ⟨j, hj⟩
   rw [← pairingMap_map ψ g'] at hj
   obtain ⟨e, he⟩ := exists_bijective_smul_of_isUnit_pairing L.isSheaf ψ W _ _ hj
@@ -436,7 +436,7 @@ satisfies the local-unit condition, an invertible sheaf of modules is trivial on
 *family* of every object. This is the previous result with the covering sieve presented by a
 family of arrows, which is the shape the rank predicates of Tag 0409 and of Tag 01C6 consume. -/
 theorem exists_cover_over_iso_unit
-    (hOloc : RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] (U : C) :
+    (hOloc : AlgebraicGeometry.RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] (U : C) :
     ∃ (I : Type (max u v)) (V : I → C) (f : ∀ i, V i ⟶ U),
       Sieve.ofArrows V f ∈ J U ∧
         ∀ i, Nonempty (L.over (V i) ≅ SheafOfModules.unit
@@ -454,7 +454,7 @@ the covering sieve it generates is contained in the sieve of objects of that fam
 argument of `Stacks.SheafOfModules.coversTop_invertibleSummandObj`, and as there it needs no
 refinement of sieves and no choice. -/
 theorem Invertible.isLocallyTrivial_of_locallyEitherUnit
-    (hOloc : RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] :
+    (hOloc : AlgebraicGeometry.RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] :
     Invertible.IsLocallyTrivial L := by
   refine ⟨{W : C // Nonempty (L.over W ≅ SheafOfModules.unit
       ((TensorSheafification.structureSheaf Osh.obj hO).over W))}, Subtype.val, ?_,
@@ -477,7 +477,7 @@ free of rank one in the sense of
 `Stacks.SheafOfModules.Invertible.IsFiniteLocallyFreeOfRank`, by local triviality and
 `Stacks.SheafOfModules.Invertible.isFiniteLocallyFreeOfRank_one_of_isLocallyTrivial`. -/
 theorem Invertible.isFiniteLocallyFreeOfRank_one_of_locallyEitherUnit
-    (hOloc : RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] :
+    (hOloc : AlgebraicGeometry.RingedSite.LocallyEitherUnit Osh) [IsInvertible Osh.obj hO L] :
     Invertible.IsFiniteLocallyFreeOfRank L 1 :=
   have := Invertible.isLocallyTrivial_of_locallyEitherUnit Osh hO L hOloc
   Invertible.isFiniteLocallyFreeOfRank_one_of_isLocallyTrivial L
@@ -505,13 +505,13 @@ Only the local-unit conjunct of local ringedness is used; see the implementation
 attribute is attached here because of the two sheafification instances in the statement —
 `AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible` is the form that
 carries it. -/
-theorem isFiniteLocallyFreeOfRank_one_of_isInvertible' (X : RingedSite.{u, v, w})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible' (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, w})
     [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     (L : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hX : IsLocallyRinged X)
+    (hX : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L] :
-    IsFiniteLocallyFreeOfRank X L 1 := by
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X L 1 := by
   intro U
   obtain ⟨I, V, f, hcov, hiso⟩ :=
     Stacks.SheafOfModules.exists_cover_over_iso_unit X.O
@@ -539,13 +539,13 @@ ringedness is the only hypothesis.
 The morphism universe of the site is left free here, whereas
 `AlgebraicGeometry.RingedSite.isInvertible_iff_isFiniteLocallyFreeOfRank_one` identifies it with
 the universe of the sections. -/
-theorem isFiniteLocallyFreeOfRank_one_of_isInvertible (X : RingedSite.{u, v, max u v})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, max u v})
     (L : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hX : IsLocallyRinged X)
+    (hX : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L] :
-    IsFiniteLocallyFreeOfRank X L 1 :=
-  isFiniteLocallyFreeOfRank_one_of_isInvertible' X L hX
+    Stacks.AlgebraicGeometry.RingedSite.IsFiniteLocallyFreeOfRank X L 1 :=
+  Stacks.AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible' X L hX
 
 /-- **The converse clause of Tag 0B8Q, as local triviality.** On a ringed site which is locally
 ringed, an invertible sheaf of `𝒪`-modules becomes isomorphic to the structure sheaf on a family
@@ -553,9 +553,9 @@ of objects covering the final object. This is the same content as
 `AlgebraicGeometry.RingedSite.isFiniteLocallyFreeOfRank_one_of_isInvertible` read through
 `Stacks.SheafOfModules.Invertible.isLocallyTrivial_iff_isFiniteLocallyFreeOfRank_one`, in the
 predicate that quantifies over a covering of the final object rather than over every object. -/
-theorem isLocallyTrivial_of_isInvertible (X : RingedSite.{u, v, max u v})
+theorem _root_.Stacks.AlgebraicGeometry.RingedSite.isLocallyTrivial_of_isInvertible (X : Stacks.AlgebraicGeometry.RingedSite.{u, v, max u v})
     (L : SheafOfModules.{max u v} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (hX : IsLocallyRinged X)
+    (hX : Stacks.AlgebraicGeometry.RingedSite.IsLocallyRinged X)
     [Stacks.SheafOfModules.IsInvertible X.O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O).property L] :
     Stacks.SheafOfModules.Invertible.IsLocallyTrivial L :=

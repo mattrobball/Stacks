@@ -55,11 +55,13 @@ hypothesis this consumes.
 * [Stacks Project, Tag 075V](https://stacks.math.columbia.edu/tag/075V)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -69,7 +71,7 @@ is smooth local on the source-and-target by the smooth case of Stacks 06FC and s
 composition by Stacks 03ZD. -/
 @[stacks 075V]
 theorem isSmooth_comp
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {𝒳 𝒴 𝒵 : Stack.AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴 ⟶ 𝒵)
     (hf : IsSmooth B S hS f) (hg : IsSmooth B S hS g) :
@@ -83,3 +85,4 @@ theorem isSmooth_comp
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

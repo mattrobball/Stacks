@@ -71,7 +71,7 @@ open scoped AlgebraicGeometry
 
 universe u
 
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.submoduleCompleteLattice
 
 namespace Stacks.Coherent
 
@@ -218,7 +218,7 @@ immersion with `R` Noetherian. There is a constant `c` such that for all levels 
 The restricted system is a coherent adic system along `ℐ|_{Spec R}`, so the affine case applies
 to it and says that the two kernel images have the same range on global sections. A morphism over
 the two inclusions is therefore bijective on global sections, hence an isomorphism. -/
-public theorem restricted_kernelImages_eventuallyConstant {X : Scheme.{u}} [IsNoetherian X]
+public theorem restricted_kernelImages_eventuallyConstant {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (R : CommRingCat.{u}) [IsNoetherianRing R] (r : Spec R ⟶ X) [IsOpenImmersion r]
     (I : X.IdealSheafData) {F G : CoherentAdicSystems I} (α : F ⟶ G) (m : ℕ) :
     ∃ c : ℕ, ∀ k l : ℕ, ∀ hk : m + c ≤ k, ∀ hl : m + c ≤ l,
@@ -237,16 +237,18 @@ public theorem restricted_kernelImages_eventuallyConstant {X : Scheme.{u}} [IsNo
     inferInstanceAs (PreservesFiniteLimits (Scheme.Modules.restrictFunctor r))
   have : PreservesFiniteLimits E := comp_preservesFiniteLimits T Ev
   have : E.PreservesZeroMorphisms := ⟨fun _ _ => rfl⟩
-  have hcohF : ∀ n : ℕ, (F.obj.obj (op n)).IsCoherent := F.property.isCoherent
-  have hcohG : ∀ n : ℕ, (G.obj.obj (op n)).IsCoherent := G.property.isCoherent
-  have hcohker : ∀ n : ℕ, (kernel (α.hom.app (op n))).IsCoherent := fun n =>
+  have hcohF : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (F.obj.obj (op n))) := F.property.isCoherent
+  have hcohG : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (G.obj.obj (op n))) := G.property.isCoherent
+  have hcohker : ∀ n : ℕ, (Root.SheafOfModules.IsCoherent (kernel (α.hom.app (op n)))) := fun n =>
     AlgebraicGeometry.CoherentAbelian.isCoherent_kernel (α.hom.app (op n))
   have key : ∀ (n : ℕ) (hn : m ≤ n),
       LinearMap.range (E.map (kernelImageAtIncl I α m n hn)).hom =
         Submodule.map (E.map (F.obj.map (homOfLE hn).op)).hom
           (LinearMap.ker (E.map (α.hom.app (op n))).hom) := by
     intro n hn
-    exact (range_image_ι_restrict_app_top r _).trans
+    exact (@range_image_ι_restrict_app_top X inferInstance (Spec R) inferInstance r inferInstance
+      _ _ (hcohker n) (hcohF m)
+      (kernel.ι (α.hom.app (op n)) ≫ F.obj.map (homOfLE hn).op)).trans
       (range_map_kernel_ι_comp E (α.hom.app (op n)) (F.obj.map (homOfLE hn).op))
   obtain ⟨c, hc⟩ : ∃ c : ℕ, ∀ l : ℕ, ∀ h : m + c ≤ l,
       Submodule.map (E.map (F.obj.map (homOfLE ((Nat.le_add_right m c).trans h)).op)).hom
@@ -261,8 +263,10 @@ public theorem restricted_kernelImages_eventuallyConstant {X : Scheme.{u}} [IsNo
   refine ⟨c, fun k l hk hl j hj => ?_⟩
   have hqc : ∀ (n : ℕ) (hn : m ≤ n), (T.obj (kernelImageAt I α m n hn)).IsQuasicoherent := by
     intro n hn
-    have : (kernelImageAt I α m n hn).IsCoherent := isCoherent_image _
-    have : (T.obj (kernelImageAt I α m n hn)).IsCoherent :=
+    have : (Root.SheafOfModules.IsCoherent (kernelImageAt I α m n hn)) :=
+      @isCoherent_image X _ _ (hcohker n) (hcohF m)
+        (kernel.ι (α.hom.app (op n)) ≫ F.obj.map (homOfLE hn).op)
+    have : (Root.SheafOfModules.IsCoherent (T.obj (kernelImageAt I α m n hn))) :=
       Stacks.Algebraization.isCoherent_restrict_of_isOpenImmersion r _
     exact isQuasicoherent_of_isCoherent _
   have hinj : ∀ (n : ℕ) (hn : m ≤ n),
@@ -302,7 +306,7 @@ computed from level `m + c`, by an isomorphism commuting with their inclusions i
 level `m + c` one over `F_m`, and quasi-compactness of `X` provides a finite cover by Noetherian
 affines on each of which, past a local constant, such a morphism is invertible; the maximum of
 those finitely many constants makes it invertible on the whole cover, hence invertible. -/
-public theorem kernelImages_eventuallyConstant {X : Scheme.{u}} [IsNoetherian X]
+public theorem kernelImages_eventuallyConstant {X : Scheme.{u}} [AlgebraicGeometry.IsNoetherian X]
     (I : X.IdealSheafData) {F G : CoherentAdicSystems I} (α : F ⟶ G) (m : ℕ) :
     ∃ c : ℕ, ∀ l : ℕ, ∀ h : m + c ≤ l,
       ∃ e : kernelImageAt I α m l ((Nat.le_add_right m c).trans h) ≅

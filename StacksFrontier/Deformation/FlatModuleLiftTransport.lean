@@ -31,10 +31,11 @@ reproved.
   `P'/J' = Q'/J'Q'` to the quotients `P/J'P = Q/J'Q`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
-open scoped TensorProduct
+open _root_.CategoryTheory
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -421,3 +422,4 @@ theorem finite_of_ringEquiv {R S M N : Type u} [CommRing R] [CommRing S]
 end Deformation
 
 end
+end Stacks

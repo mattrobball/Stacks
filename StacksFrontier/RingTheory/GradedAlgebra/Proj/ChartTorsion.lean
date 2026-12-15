@@ -34,7 +34,7 @@ kernel and the cokernel of `φ` are `𝔞`-power torsion (`isIPowerTorsion_of_fo
 
 namespace Stacks.DegreeOneUnitAway
 
-open HomogeneousLocalization Stacks.GradedLocalization
+open _root_.HomogeneousLocalization Stacks.GradedLocalization
 
 universe u v w
 

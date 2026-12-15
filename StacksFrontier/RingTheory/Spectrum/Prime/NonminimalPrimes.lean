@@ -40,9 +40,11 @@ assertion.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 variable {A : Type u} [CommRing A] {T : Set (PrimeSpectrum A)} {p : PrimeSpectrum A}
 
@@ -77,6 +79,7 @@ theorem stableUnderSpecialization_nonminimalPrimes (hT : StableUnderSpecializati
   intro p q hpq hp
   rw [mem_nonminimalPrimes] at hp ⊢
   obtain ⟨hpT, r, hrT, hrp⟩ := hp
-  exact ⟨hT hpq hpT, r, hrT, hrp.trans_le ((le_iff_specializes p q).mpr hpq)⟩
+  exact ⟨hT hpq hpT, r, hrT, hrp.trans_le ((_root_.PrimeSpectrum.le_iff_specializes p q).mpr hpq)⟩
 
 end PrimeSpectrum
+end Stacks

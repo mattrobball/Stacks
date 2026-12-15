@@ -30,7 +30,7 @@ Poincaré duality on `X̄`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry
-open AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Matrix
+open AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Matrix
 
 universe u
 
@@ -48,9 +48,9 @@ attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
 
 section Levels
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+  (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
 
 /-- **The dot product is balanced for `A` and `Aᵀ`**: `(A v) · w = v · (Aᵀ w)` on the level
 modules of `ρ₀` and of its contragredient. -/
@@ -77,15 +77,15 @@ local instance hasSheafify_smallEtale_levelPairingAdjoint (Λ : Type) [CommRing 
     (S : Scheme.{u}) : HasSheafify S.smallEtaleTopology (ModuleCat.{u + 1} Λ) :=
   Stacks.ConstantSheaf.hasSheafify_moduleCat.{u + 1, u, 0, u + 1} S.smallEtaleTopology Λ
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
+  (ρ₀ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ₀ : Continuous ρ₀)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.obj] (n : ℕ)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [AlgebraicGeometry.IsNoetherian X.obj] (n : ℕ)
 
 /-- The powers of `ℓ` are nonzero. -/
 local instance neZero_pow_levelPairingAdjoint (n : ℕ) : NeZero (ℓ ^ n) :=
@@ -100,8 +100,8 @@ theorem etaleLevelMap_representationLAdicSheafMap_comp_representationLevelEtaleI
       (representationLevelEtaleIso B X x ρ₀ hρ₀ n).hom =
     (representationLevelEtaleIso B X x ρ₀ hρ₀ n).hom ≫
       (lisseEtaleSheaf B X x (ZMod (ℓ ^ (n + 1)))).map (levelModuleMap hρ₀ A hA (n + 1)) := by
-  let E := SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-  have hmap : ∀ {P Q : Sheaf (SmallEtale.topology B X.obj X.property)
+  let E := sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
+  have hmap : ∀ {P Q : Sheaf (topology B X.obj X.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))}
       (_ : P = Q) (φ : P ⟶ P) (ψ : Q ⟶ Q), HEq φ ψ → HEq (E.functor.map φ) (E.functor.map ψ) := by
     rintro P _ rfl φ ψ hh
@@ -120,8 +120,8 @@ theorem etaleLevelMap_representationLAdicSheafMap_comp_representationLevelEtaleI
 omit [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
     [AlgebraicGeometry.IsNoetherian X.obj] in
 /-- **`A` and `Aᵀ` are adjoint for the dot product pairing of lisse sheaves.** -/
 theorem levelTensorHom_adjoint (A : Matrix (Fin r) (Fin r) ℤ_[ℓ])
@@ -162,7 +162,7 @@ theorem representationLevelEtalePairing_adjoint (A : Matrix (Fin r) (Fin r) ℤ_
     whiskerLeft_comp_assoc]
 
 variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
 
 /-- **`ℱ_A` and `ℱ_{Aᵀ}` are adjoint for the coefficient pairing of Poincaré duality on `X̄`**
 (`Stacks.EtaleCohomology.LAdicSheaf.representationCurveLevelPairing`). -/

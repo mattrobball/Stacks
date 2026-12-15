@@ -45,14 +45,16 @@ and the pair of the object `D.obj f`, over the identity of `V`.
 
 @[expose] public section
 
+namespace Stacks
 universe vb
 
 set_option backward.isDefEq.respectTransparency false
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Functor
 
-open CategoryTheory Category
+open CategoryTheory _root_.CategoryTheory Category
 
 variable {𝒮 : Type u₁} {𝒳 : Type u₂} [Category.{v₁} 𝒮] [Category.{v₂} 𝒳]
 
@@ -63,25 +65,25 @@ variable {p : 𝒳 ⥤ 𝒮} [p.IsFibered]
 /-- The chosen pullbacks along two equal morphisms of the base are canonically isomorphic. -/
 noncomputable def pullbackFiberCongr {V U : 𝒮} (x : p.Fiber U) {f f' : V ⟶ U} (h : f = f') :
     pullbackFiber p x f ≅ pullbackFiber p x f' :=
-  fiberIsoOfCartesian f' (IsPreFibered.pullbackMap x.property f) (IsPreFibered.pullbackMap
+  fiberIsoOfCartesian f' (Functor.IsPreFibered.pullbackMap x.property f) (Functor.IsPreFibered.pullbackMap
       x.property f')
-    (h ▸ IsPreFibered.pullbackMap.IsCartesian x.property f)
-    (IsPreFibered.pullbackMap.IsCartesian x.property f')
+    (h ▸ Functor.IsPreFibered.pullbackMap.IsCartesian x.property f)
+    (Functor.IsPreFibered.pullbackMap.IsCartesian x.property f')
 
 /-- The comparison `pullbackFiberCongr x h` followed by the chosen pullback map along `f'` is the
 chosen pullback map along `f`. -/
 @[reassoc (attr := simp)]
 theorem pullbackFiberCongr_hom_fac {V U : 𝒮} (x : p.Fiber U) {f f' : V ⟶ U} (h : f = f') :
-    Fiber.fiberInclusion.map (pullbackFiberCongr x h).hom ≫ IsPreFibered.pullbackMap x.property f' =
-      IsPreFibered.pullbackMap x.property f :=
+    Functor.Fiber.fiberInclusion.map (pullbackFiberCongr x h).hom ≫ Functor.IsPreFibered.pullbackMap x.property f' =
+      Functor.IsPreFibered.pullbackMap x.property f :=
   fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- The inverse of `pullbackFiberCongr x h` followed by the chosen pullback map along `f` is the
 chosen pullback map along `f'`. -/
 @[reassoc (attr := simp)]
 theorem pullbackFiberCongr_inv_fac {V U : 𝒮} (x : p.Fiber U) {f f' : V ⟶ U} (h : f = f') :
-    Fiber.fiberInclusion.map (pullbackFiberCongr x h).inv ≫ IsPreFibered.pullbackMap x.property f =
-      IsPreFibered.pullbackMap x.property f' :=
+    Functor.Fiber.fiberInclusion.map (pullbackFiberCongr x h).inv ≫ Functor.IsPreFibered.pullbackMap x.property f =
+      Functor.IsPreFibered.pullbackMap x.property f' :=
   fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- The comparison of the chosen pullback along `f` with itself is the identity. -/
@@ -113,8 +115,8 @@ theorem pullbackFiberComparison_comp_compIso {T : 𝒮} (y : p.Fiber T) {V W Z :
     {g' : W ⟶ T} (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ g = ε' ≫ g') :
     (pullbackFiberComparison y ε ε' heq).hom ≫ (pullbackFiberCompIso y g' ε').hom =
       (pullbackFiberCompIso y g ε).hom ≫ (pullbackFiberCongr y heq).hom := by
-  refine fiber_hom_ext_of_cartesian (ε' ≫ g') (IsPreFibered.pullbackMap y.property (ε' ≫ g'))
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+  refine fiber_hom_ext_of_cartesian (ε' ≫ g') (Functor.IsPreFibered.pullbackMap y.property (ε' ≫ g'))
+    (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
   simp
 
 /-- Contracting the chosen pullback along an identity, after the comparison of a twofold chosen
@@ -122,8 +124,8 @@ pullback with the chosen pullback along the composite. -/
 theorem pullbackFiberCompIso_inv_comp_idIso {T Z : 𝒮} (u : p.Fiber T) (ε : Z ⟶ T) :
     (pullbackFiberCompIso u (𝟙 T) ε).inv ≫ pullbackFiberHom (pullbackFiberIdIso u).hom ε =
       (pullbackFiberCongr u (comp_id ε)).hom := by
-  refine fiber_hom_ext_of_cartesian ε (IsPreFibered.pullbackMap u.property ε)
-    (IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
+  refine fiber_hom_ext_of_cartesian ε (Functor.IsPreFibered.pullbackMap u.property ε)
+    (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_
   simp
 
 end Congr
@@ -363,8 +365,8 @@ theorem DescentPair.contractIso_hom (A : DescentPair p J) {V : 𝒮} (f : V ⟶ 
 /-- The isomorphism of `CategoryTheory.Functor.DescentPair.contractIso` lies over the identity. -/
 theorem isHomLift_contractIso_hom (A : DescentPair p J) {V : 𝒮} (f : V ⟶ A.pt)
     (hf : A.sieve.arrows f) :
-    (p.descentPairProj J).IsHomLift (𝟙 V) (A.contractIso f hf).hom :=
-  have h : (p.descentPairProj J).IsHomLift (DescentPairData.ofContract A f hf).base
+    ((descentPairProj p J)).IsHomLift (𝟙 V) (A.contractIso f hf).hom :=
+  have h : ((descentPairProj p J)).IsHomLift (DescentPairData.ofContract A f hf).base
       (DescentMor.mk (DescentPairData.ofContract A f hf) :
         DescentPair.ofFiber (A.datum.obj f hf) J ⟶ A.pullback f) :=
     DescentMor.isHomLift_mk _
@@ -377,7 +379,7 @@ covering sieve of `A` is a covering sieve. -/
 theorem exists_isHomLift_id_iso_toDescentPair_obj (A : DescentPair p J) {V : 𝒮} (f : V ⟶ A.pt)
     (hf : A.sieve.arrows f) :
     ∃ (x : 𝒳) (e : (toDescentPair p J).obj x ≅ A.pullback f),
-      (p.descentPairProj J).IsHomLift (𝟙 V) e.hom := by
+      ((descentPairProj p J)).IsHomLift (𝟙 V) e.hom := by
   refine ⟨(A.datum.obj f hf).val, ?_⟩
   have h : (toDescentPair p J).obj (A.datum.obj f hf).val =
       DescentPair.ofFiber (A.datum.obj f hf) J :=
@@ -397,17 +399,17 @@ variable (p : 𝒳 ⥤ 𝒮) [p.IsFibered] (J : GrothendieckTopology 𝒮)
 third stage carries a covering sieve — its own — along each arrow of which its pullback is
 isomorphic, over the identity of the base, to the image under
 `CategoryTheory.Functor.toStageThree` of an object of `𝒳`. -/
-theorem exists_isHomLift_id_iso_toStageThree_obj (A : p.StageThree J) {V : 𝒮} (f : V ⟶ A.pt)
+theorem exists_isHomLift_id_iso_toStageThree_obj (A : (StageThree p J)) {V : 𝒮} (f : V ⟶ A.pt)
     (hf : A.sieve.arrows f) :
-    ∃ (x : 𝒳) (e : (p.toStageThree J).obj x ≅ A.pullback f),
-      (p.stageThreeProj J).IsHomLift (𝟙 V) e.hom := by
+    ∃ (x : 𝒳) (e : ((toStageThree p J)).obj x ≅ A.pullback f),
+      ((stageThreeProj p J)).IsHomLift (𝟙 V) e.hom := by
   obtain ⟨x, e, he⟩ := exists_isHomLift_id_iso_toDescentPair_obj A f hf
   exact ⟨x.as.as, e, he⟩
 
 /-- The covering sieve along which
 `CategoryTheory.Functor.exists_isHomLift_id_iso_toStageThree_obj` exhibits a pair as locally in
 the image is a covering sieve. -/
-theorem stageThree_sieve_mem (A : p.StageThree J) : A.sieve ∈ J ((p.stageThreeProj J).obj A) :=
+theorem stageThree_sieve_mem (A : (StageThree p J)) : A.sieve ∈ J (((stageThreeProj p J)).obj A) :=
   A.sieve_mem
 
 end StageThreeEssSurj
@@ -432,32 +434,33 @@ form: for every object `U` of the base and every object `x'` of the fibre of the
 `U` there is a covering sieve of `U` such that for each of its arrows `f : V ⟶ U` the chosen
 pullback `x'|_V` lies in the essential image of the functor `𝒴_V ⥤ (𝒴')_V` induced by
 `CategoryTheory.Functor.toStageThree`. -/
-theorem essImage_pullbackFiber_toStageThree (U : 𝒞) (x' : (q.stageThreeProj J).Fiber U) :
+theorem essImage_pullbackFiber_toStageThree (U : 𝒞) (x' : ((stageThreeProj q J)).Fiber U) :
     ∃ R ∈ J U, ∀ ⦃V : 𝒞⦄ ⦃f : V ⟶ U⦄, R.arrows f →
       (fiberFunctorOfCompEq (isFibredOneMorphism_toStageThree q J).comp_eq V).essImage
-        (pullbackFiber (q.stageThreeProj J) x' f) := by
+        (pullbackFiber ((stageThreeProj q J)) x' f) := by
   obtain ⟨A, rfl⟩ := x'
   refine ⟨A.sieve, A.sieve_mem, fun V f hf ↦ ?_⟩
   obtain ⟨x, e, he⟩ := exists_isHomLift_id_iso_toStageThree_obj q J A f hf
   have hlift := he
   have hx : q.obj x = V := by
-    have h0 := IsHomLift.domain_eq (q.stageThreeProj J) (𝟙 V) e.hom
+    have h0 := IsHomLift.domain_eq ((stageThreeProj q J)) (𝟙 V) e.hom
     rwa [← Functor.comp_obj, toStageThree_comp_stageThreeProj] at h0
-  have hcart : (q.stageThreeProj J).IsCartesian f
+  have hcart : ((stageThreeProj q J)).IsCartesian f
       (DescentMor.mk (DescentPairData.pullbackHom A f) : A.pullback f ⟶ A) :=
     have := isStronglyCartesian_pullbackHom A f
     inferInstance
-  have hV : (q.stageThreeProj J).obj (A.pullback f) = V := rfl
-  have hA : (q.stageThreeProj J).obj A = A.pt := rfl
+  have hV : ((stageThreeProj q J)).obj (A.pullback f) = V := rfl
+  have hA : ((stageThreeProj q J)).obj A = A.pt := rfl
   have hfib : ((fiberFunctorOfCompEq (isFibredOneMorphism_toStageThree q J).comp_eq V).obj
-        (Fiber.mk hx)) ≅ (Fiber.mk hV) := Fiber.isoMk e he
-  have hcmp : (Fiber.mk hV : (q.stageThreeProj J).Fiber V) ≅
-      pullbackFiber (q.stageThreeProj J) (Fiber.mk hA) f :=
-    (fiberIsoOfCartesian f (IsPreFibered.pullbackMap (Fiber.mk hA).property f)
+        (Functor.Fiber.mk hx)) ≅ (Functor.Fiber.mk hV) := Fiber.isoMk e he
+  have hcmp : (Functor.Fiber.mk hV : ((stageThreeProj q J)).Fiber V) ≅
+      pullbackFiber ((stageThreeProj q J)) (Functor.Fiber.mk hA) f :=
+    (fiberIsoOfCartesian f (Functor.IsPreFibered.pullbackMap (Functor.Fiber.mk hA).property f)
       (DescentMor.mk (DescentPairData.pullbackHom A f))
-      (IsPreFibered.pullbackMap.IsCartesian _ _) hcart).symm
-  exact ⟨Fiber.mk hx, ⟨hfib ≪≫ hcmp⟩⟩
+      (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) hcart).symm
+  exact ⟨Functor.Fiber.mk hx, ⟨hfib ≪≫ hcmp⟩⟩
 
 end EssImage
 
 end CategoryTheory.Functor
+end Stacks

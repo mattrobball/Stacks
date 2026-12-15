@@ -84,9 +84,9 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] [J.HasSheafCompose (for
 /-- A generalized element pushed along `α` is read on sections by applying `α` to its value
 there. -/
 theorem sections_map_comp_underlyingMap (α : O ⟶ O') (X : Cᵒᵖ)
-    (m : Z ⟶ Stacks.underlyingRingSheaf J O) (z : (Sheaf.sectionsFunctor J X).obj Z) :
-    (Sheaf.sectionsFunctor J X).map (m ≫ underlyingMap α) z =
-      (α.hom.app X).hom ((Sheaf.sectionsFunctor J X).map m z) := rfl
+    (m : Z ⟶ Stacks.underlyingRingSheaf J O) (z : (CategoryTheory.Sheaf.sectionsFunctor J X).obj Z) :
+    (CategoryTheory.Sheaf.sectionsFunctor J X).map (m ≫ underlyingMap α) z =
+      (α.hom.app X).hom ((CategoryTheory.Sheaf.sectionsFunctor J X).map m z) := rfl
 
 /-- **Postcomposition with a morphism of sheaves of commutative rings is a ring homomorphism on
 generalized elements.** Equivalently: the map of underlying sheaves of sets of `α` is a morphism
@@ -98,19 +98,19 @@ def postcompRingHom (α : O ⟶ O') (Z : Sheaf J (Type w)) :
     (Z ⟶ Stacks.underlyingRingSheaf J O) →+* (Z ⟶ Stacks.underlyingRingSheaf J O') where
   toFun m := m ≫ underlyingMap α
   map_one' := by
-    refine Sheaf.hom_ext_sections fun X z => ?_
+    refine CategoryTheory.Sheaf.hom_ext_sections fun X z => ?_
     simp only [sections_map_comp_underlyingMap, sections_map_one]
     exact map_one _
   map_mul' a b := by
-    refine Sheaf.hom_ext_sections fun X z => ?_
+    refine CategoryTheory.Sheaf.hom_ext_sections fun X z => ?_
     simp only [sections_map_comp_underlyingMap, sections_map_mul]
     exact map_mul _ _ _
   map_zero' := by
-    refine Sheaf.hom_ext_sections fun X z => ?_
+    refine CategoryTheory.Sheaf.hom_ext_sections fun X z => ?_
     simp only [sections_map_comp_underlyingMap, sections_map_zero]
     exact map_zero _
   map_add' a b := by
-    refine Sheaf.hom_ext_sections fun X z => ?_
+    refine CategoryTheory.Sheaf.hom_ext_sections fun X z => ?_
     simp only [sections_map_comp_underlyingMap, sections_map_add]
     exact map_add _ _ _
 
@@ -139,16 +139,16 @@ precisely by `Stacks.Sheaves.PolynomialSystem.postcompRingHom`. -/
 theorem evalRingHom_comp_underlyingMap (α : O ⟶ O')
     (c : Γ →+* (𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O))
     {κ : Type*} (x : κ → (Z ⟶ Stacks.underlyingRingSheaf J O)) (Q : MvPolynomial κ Γ) :
-    CommRingObj.evalRingHom _ c x Q ≫ underlyingMap α =
-      CommRingObj.evalRingHom _ ((postcompRingHom α _).comp c)
+    CategoryTheory.CommRingObj.evalRingHom _ c x Q ≫ underlyingMap α =
+      CategoryTheory.CommRingObj.evalRingHom _ ((postcompRingHom α _).comp c)
         (fun i => x i ≫ underlyingMap α) Q := by
-  have key : (postcompRingHom α Z).comp (CommRingObj.evalRingHom _ c x) =
-      CommRingObj.evalRingHom _ ((postcompRingHom α _).comp c)
+  have key : (postcompRingHom α Z).comp (CategoryTheory.CommRingObj.evalRingHom _ c x) =
+      CategoryTheory.CommRingObj.evalRingHom _ ((postcompRingHom α _).comp c)
         (fun i => x i ≫ underlyingMap α) := by
     refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
-    · simp only [RingHom.comp_apply, CommRingObj.evalRingHom_C, postcompRingHom_apply,
+    · simp only [RingHom.comp_apply, CategoryTheory.CommRingObj.evalRingHom_C, postcompRingHom_apply,
         Category.assoc]
-    · simp only [RingHom.comp_apply, CommRingObj.evalRingHom_X, postcompRingHom_apply]
+    · simp only [RingHom.comp_apply, CategoryTheory.CommRingObj.evalRingHom_X, postcompRingHom_apply]
   exact RingHom.congr_fun key Q
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -159,16 +159,16 @@ comparisons `CategoryTheory.Limits.Pi.map`, to the arrow of the same family over
 theorem evalSystemHom_comp_piMap (α : O ⟶ O')
     (c : Γ →+* (𝟙_ (Sheaf J (Type w)) ⟶ Stacks.underlyingRingSheaf J O))
     (κ : Type) [Finite κ] {ν : Type} [Finite ν] (P : ν → MvPolynomial κ Γ) :
-    CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O) c κ P ≫
+    CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O) c κ P ≫
         Limits.Pi.map (fun _ : ν => underlyingMap α) =
       Limits.Pi.map (fun _ : κ => underlyingMap α) ≫
-        CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O')
+        CategoryTheory.CommRingObj.evalSystemHom (Stacks.underlyingRingSheaf J O')
           ((postcompRingHom α _).comp c) κ P := by
   refine Limits.Pi.hom_ext _ _ fun j => ?_
   rw [Category.assoc, Limits.Pi.map_π, ← Category.assoc,
-    CommRingObj.evalSystemHom_comp_π, Category.assoc, CommRingObj.evalSystemHom_comp_π,
-    CommRingObj.evalPowRingHom, CommRingObj.evalPowRingHom,
-    evalRingHom_comp_underlyingMap, CommRingObj.comp_evalRingHom]
+    CategoryTheory.CommRingObj.evalSystemHom_comp_π, Category.assoc, CategoryTheory.CommRingObj.evalSystemHom_comp_π,
+    CategoryTheory.CommRingObj.evalPowRingHom, CategoryTheory.CommRingObj.evalPowRingHom,
+    evalRingHom_comp_underlyingMap, CategoryTheory.CommRingObj.comp_evalRingHom]
   simp only [Limits.Pi.map_π]
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
@@ -176,13 +176,13 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 companion of `Stacks.Sheaves.PolynomialSystem.evalSystemHom_comp_piMap` for the other leg of the
 equalizer presentation. -/
 theorem zeroSystemHom_comp_piMap (α : O ⟶ O') (κ ν : Type) [Finite κ] [Finite ν] :
-    CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O) κ ν ≫
+    CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O) κ ν ≫
         Limits.Pi.map (fun _ : ν => underlyingMap α) =
       Limits.Pi.map (fun _ : κ => underlyingMap α) ≫
-        CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν := by
+        CategoryTheory.CommRingObj.zeroSystemHom (Stacks.underlyingRingSheaf J O') κ ν := by
   refine Limits.Pi.hom_ext _ _ fun j => ?_
   rw [Category.assoc, Limits.Pi.map_π, ← Category.assoc,
-    CommRingObj.zeroSystemHom_comp_π, Category.assoc, CommRingObj.zeroSystemHom_comp_π,
+    CategoryTheory.CommRingObj.zeroSystemHom_comp_π, Category.assoc, CategoryTheory.CommRingObj.zeroSystemHom_comp_π,
     AddMonObj.comp_zero]
   exact map_zero (postcompRingHom α _)
 

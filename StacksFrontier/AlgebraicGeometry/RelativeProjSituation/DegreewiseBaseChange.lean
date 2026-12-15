@@ -67,10 +67,10 @@ variable {X Y : Scheme.{u}} (g : Y ⟶ X)
 /-- **Pulling a section back is semilinear over `appLE`.** -/
 public theorem pullbackSection_smul_appLE (M : X.Modules) (W : X.Opens) (W' : Y.Opens)
     (h : W' ≤ g ⁻¹ᵁ W) (r : Γ(X, W)) (a : M.val.obj (op W)) :
-    Scheme.Modules.pullbackSection g M W W' h
+    AlgebraicGeometry.Scheme.Modules.pullbackSection g M W W' h
         ((show X.ringCatSheaf.obj.obj (op W) from r) • a) =
       (show Y.ringCatSheaf.obj.obj (op W') from (g.appLE W W' h).hom r) •
-        Scheme.Modules.pullbackSection g M W W' h a := by
+        AlgebraicGeometry.Scheme.Modules.pullbackSection g M W W' h a := by
   rw [← Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g M W (g ⁻¹ᵁ W) W'
       le_rfl h h,
     ← Stacks.AlgebraicGeometry.ModuleLimits.pullbackSection_shrink g M W (g ⁻¹ᵁ W) W'
@@ -131,10 +131,10 @@ public theorem isBaseChange_pieceSectionHom (n : ℕ) {W : s.base.Opens} {W' : s
       rw [Algebra.smul_def x y]
       exact mul_smul (algebraMap ↥Γ(s.base, W) ↥Γ(s'.base, W') x) y z⟩
   have hrho0 : ∀ a, (pieceLinearEquiv g Φ n W' hΦ).symm (rho a) =
-      Scheme.Modules.pullbackSection g (s.pieceNat n) W W' h a := fun a =>
+      AlgebraicGeometry.Scheme.Modules.pullbackSection g (s.pieceNat n) W W' h a := fun a =>
     (congrArg _ (hrho a)).trans ((pieceLinearEquiv g Φ n W' hΦ).symm_apply_apply _)
-  exact IsBaseChange.of_linearEquiv
-    (isBaseChange_pullbackSection_of_isAffineOpen g (s.pieceNat n) hW hW' h halg
+  exact AlgebraicGeometry.IsBaseChange.of_linearEquiv
+    (AlgebraicGeometry.isBaseChange_pullbackSection_of_isAffineOpen g (s.pieceNat n) hW hW' h halg
       (((pieceLinearEquiv g Φ n W' hΦ).symm.restrictScalars ↥Γ(s.base, W)).toLinearMap.comp rho)
       hrho0)
     (LinearEquiv.refl _ _) (pieceLinearEquiv g Φ n W' hΦ).symm rho

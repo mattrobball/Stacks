@@ -51,8 +51,8 @@ namespace AlgebraicGeometry
 
 /-- The statement of [Stacks, Tag 0AWB], proved and registered as
 `AlgebraicGeometry.isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure`. -/
-alias isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure' :=
-  AlgebraicGeometry.isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure
+alias _root_.Stacks.AlgebraicGeometry.isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure' :=
+  Stacks.AlgebraicGeometry.isCoherent_pushforward_iff_two_le_ringKrullDim_stalk_pointClosure
 
 end AlgebraicGeometry
 

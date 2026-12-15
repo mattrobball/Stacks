@@ -51,9 +51,10 @@ of the kernels. In the proof of [Stacks Project, Tag 0D3X] this is the step "the
 * [Stacks Project, Tag 0D3X](https://stacks.math.columbia.edu/tag/0D3X)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -102,8 +103,9 @@ theorem inducedKernelIso_hom (P : AlgebraExtension a M) (Q : AlgebraExtension a'
 end Deformation.AlgebraExtension
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Inverse image of modules along an isomorphism reflects isomorphisms**: `e⁻¹^*e^* ≅
 (e⁻¹ ≫ e)^* = 𝟙^* ≅ 𝟭` (Stacks 03LU). -/
@@ -150,13 +152,14 @@ theorem isIso_conormalMapOfImmersions_of_isIso_modulePullback_map_idealSheafMap
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Space.EtaleSquareZeroExtension.Realization
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   {M : SheafOfModules.{u} ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj (smallEtaleRingedTopos B S hS X).O)}
   {P : Deformation.AlgebraExtension (J := SmallEtale.topology B S hS X.obj)
-      (structureSharpInverseImage B S hS f) M} {hM : M.IsQuasicoherentOnSite}
+      (structureSharpInverseImage B S hS f) M} {hM : (SheafOfModules.IsQuasicoherentOnSite M)}
   (R : Realization (SquareZeroExtension.ofAlgebraExtension f P hM))
 
 /-- The closed subspace `X ⊂ X'` of a realization. -/
@@ -235,3 +238,4 @@ theorem incl_kernelConormalIso_hom {U : (SmallEtale B S hS X.obj)ᵒᵖ} (m : M.
 end AlgebraicGeometry.Space.EtaleSquareZeroExtension.Realization
 
 end
+end Stacks

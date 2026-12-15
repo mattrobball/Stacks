@@ -39,14 +39,16 @@ weakly étale, so this applies to `Xˢʰ ×_X Xˢʰ` and `Xˢʰ ×_X Xˢʰ ×_X 
 * [Stacks Project, Tag 04GP](https://stacks.math.columbia.edu/tag/04GP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing Stacks.Divisors
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing Stacks.Divisors
 open Stacks.FundamentalGroup
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### A strict henselization is weakly étale -/
 
@@ -103,33 +105,33 @@ theorem isConnectedPuncturedStrictHenselization_of_isConnected
 
 /-- The local ring of `Spec R` at a point over the closed point is isomorphic to `R`. -/
 private def ringEquivStalkOfEqClosedPoint
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R)) (t : T)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (t : T)
     (ht : g.base t = closedPoint (CommRingCat.of R)) :
-    R ≃+* (Spec (CommRingCat.of R)).presheaf.stalk (g.base t) :=
-  ((stalkClosedPointIso (CommRingCat.of R)).symm ≪≫
-    eqToIso (congrArg (Spec (CommRingCat.of R)).presheaf.stalk ht.symm)).commRingCatIsoToRingEquiv
+    R ≃+* (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g.base t) :=
+  ((AlgebraicGeometry.stalkClosedPointIso (CommRingCat.of R)).symm ≪≫
+    eqToIso (congrArg (AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk ht.symm)).commRingCatIsoToRingEquiv
 
 /-- The local ring of `Spec R` at the image of a point mapping to the closed point is strictly
 henselian. -/
 theorem strictlyHenselianLocalRing_stalk_of_eq_closedPoint
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R)) (t : T)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) (t : T)
     (ht : g.base t = closedPoint (CommRingCat.of R)) :
-    StrictlyHenselianLocalRing ((Spec (CommRingCat.of R)).presheaf.stalk (g.base t)) :=
+    StrictlyHenselianLocalRing ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g.base t)) :=
   StrictlyHenselianLocalRing.of_ringEquiv (R := R) (ringEquivStalkOfEqClosedPoint R g t ht)
 
 /-- **Olivier's theorem on schemes.** Let `R` be a strictly henselian local ring and let
 `g : T ⟶ Spec R` be weakly étale. At a point of `T` lying over the closed point of `Spec R` the map
 of local rings induced by `g` is an isomorphism. -/
 theorem isIso_stalkMap_of_weaklyEtale_of_strictlyHenselian
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R)) [WeaklyEtale g] (t : T)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.WeaklyEtale g] (t : T)
     (ht : g.base t = closedPoint (CommRingCat.of R)) :
     IsIso (g.stalkMap t) := by
   have hsh := strictlyHenselianLocalRing_stalk_of_eq_closedPoint R g t ht
-  let : Algebra ((Spec (CommRingCat.of R)).presheaf.stalk (g.base t)) (T.presheaf.stalk t) :=
+  let : Algebra ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g.base t)) (T.presheaf.stalk t) :=
     (g.stalkMap t).hom.toAlgebra
-  have hwe : Algebra.WeaklyEtale ((Spec (CommRingCat.of R)).presheaf.stalk (g.base t))
+  have hwe : Algebra.WeaklyEtale ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g.base t))
       (T.presheaf.stalk t) := (weaklyEtale_iff_stalkMap_weaklyEtale g).mp inferInstance t
-  have hloc : IsLocalHom (algebraMap ((Spec (CommRingCat.of R)).presheaf.stalk (g.base t))
+  have hloc : IsLocalHom (algebraMap ((AlgebraicGeometry.Spec (CommRingCat.of R)).presheaf.stalk (g.base t))
       (T.presheaf.stalk t)) := inferInstanceAs (IsLocalHom (g.stalkMap t).hom)
   exact (ConcreteCategory.isIso_iff_bijective _).2
     (bijective_algebraMap_of_weaklyEtale_of_isLocalHom _ _ hwe)
@@ -137,7 +139,7 @@ theorem isIso_stalkMap_of_weaklyEtale_of_strictlyHenselian
 /-- For `R` strictly henselian local and `g : T ⟶ Spec R` weakly étale, a point of `T` lying over
 the closed point of `Spec R` is a closed point of `T`. -/
 theorem isClosed_singleton_of_weaklyEtale_of_strictlyHenselian
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R)) [WeaklyEtale g] (t : T)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.WeaklyEtale g] (t : T)
     (ht : g.base t = closedPoint (CommRingCat.of R)) :
     IsClosed ({t} : Set T) := by
   rw [← closure_eq_iff_isClosed]
@@ -147,16 +149,16 @@ theorem isClosed_singleton_of_weaklyEtale_of_strictlyHenselian
     (IsLocalRing.specializes_closedPoint (g.base s)).antisymm
       (ht ▸ hts.map g.base.hom.continuous) |>.eq
   have : IsIso (g.stalkMap s) := isIso_stalkMap_of_weaklyEtale_of_strictlyHenselian R g s hgs
-  have hiso : IsIso ((Spec (CommRingCat.of R)).fromSpecStalk (g.base s)) := by
-    rw [hgs, ← Spec_stalkClosedPointIso]; infer_instance
+  have hiso : IsIso ((AlgebraicGeometry.Spec (CommRingCat.of R)).fromSpecStalk (g.base s)) := by
+    rw [hgs, ← AlgebraicGeometry.Spec_stalkClosedPointIso]; infer_instance
   have hcomp : IsIso (T.fromSpecStalk s ≫ g) := by
-    rw [← Scheme.SpecMap_stalkMap_fromSpecStalk]; infer_instance
+    rw [← AlgebraicGeometry.Scheme.SpecMap_stalkMap_fromSpecStalk]; infer_instance
   have hinj : Function.Injective (fun x => g.base ((T.fromSpecStalk s).base x)) :=
-    fun _ _ hxy => (Scheme.homeoOfIso (asIso (T.fromSpecStalk s ≫ g))).injective hxy
+    fun _ _ hxy => (AlgebraicGeometry.Scheme.homeoOfIso (asIso (T.fromSpecStalk s ≫ g))).injective hxy
   obtain ⟨a, ha⟩ : t ∈ Set.range (T.fromSpecStalk s).base := by
-    rw [Scheme.range_fromSpecStalk]; exact hts
+    rw [AlgebraicGeometry.Scheme.range_fromSpecStalk]; exact hts
   have hb : (T.fromSpecStalk s).base (closedPoint (T.presheaf.stalk s)) = s :=
-    Scheme.fromSpecStalk_closedPoint
+    AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint
   have heq : g.base ((T.fromSpecStalk s).base a)
       = g.base ((T.fromSpecStalk s).base (closedPoint (T.presheaf.stalk s))) := by
     rw [ha, hb, ht, hgs]
@@ -167,7 +169,7 @@ theorem isClosed_singleton_of_weaklyEtale_of_strictlyHenselian
 `AlgebraicGeometry.IsConnectedPuncturedStrictHenselization`. -/
 theorem isConnectedPuncturedStrictHenselization_stalk_of_weaklyEtale
     (hconn : _root_.IsConnected ({closedPoint R}ᶜ : Set (PrimeSpectrum R)))
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R)) [WeaklyEtale g] (t : T)
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.WeaklyEtale g] (t : T)
     (ht : g.base t = closedPoint (CommRingCat.of R)) :
     IsConnectedPuncturedStrictHenselization (T.presheaf.stalk t) := by
   have := isIso_stalkMap_of_weaklyEtale_of_strictlyHenselian R g t ht
@@ -182,12 +184,12 @@ theorem isConnectedPuncturedStrictHenselization_stalk_of_weaklyEtale
 
 /-- If every point of `X` is a specialization of a point of the open `U` and `g : T ⟶ X` lifts
 generalizations, then the inclusion of `g ⁻¹ᵁ U` in `T` is dominant. -/
-theorem isDominant_preimage_ι_of_generalizingMap {T X : Scheme.{u}} (g : T ⟶ X)
+theorem isDominant_preimage_ι_of_generalizingMap {T X : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ X)
     (hgen : GeneralizingMap g.base) (U : X.Opens)
-    (hU : ∀ x : X, ∃ u, u ∈ U ∧ u ⤳ x) : IsDominant (g ⁻¹ᵁ U).ι := by
+    (hU : ∀ x : X, ∃ u, u ∈ U ∧ u ⤳ x) : AlgebraicGeometry.IsDominant (g ⁻¹ᵁ U).ι := by
   refine ⟨?_⟩
   change Dense (Set.range (g ⁻¹ᵁ U).ι.base)
-  rw [Scheme.Opens.range_ι, dense_iff_closure_eq, ← Set.univ_subset_iff]
+  rw [AlgebraicGeometry.Scheme.Opens.range_ι, dense_iff_closure_eq, ← Set.univ_subset_iff]
   intro ξ _
   obtain ⟨u, huU, hu⟩ := hU (g.base ξ)
   obtain ⟨ξ', hξ', hgξ'⟩ := hgen hu
@@ -198,7 +200,7 @@ theorem isDominant_preimage_ι_of_generalizingMap {T X : Scheme.{u}} (g : T ⟶ 
 specialization of a point of the punctured spectrum. -/
 theorem exists_mem_puncturedSpectrum_specializes (R₀ : Type u) [CommRing R₀] [IsLocalRing R₀]
     (hne : ({closedPoint R₀}ᶜ : Set (PrimeSpectrum R₀)).Nonempty)
-    (x : Spec (CommRingCat.of R₀)) :
+    (x : AlgebraicGeometry.Spec (CommRingCat.of R₀)) :
     ∃ u, u ∈ puncturedSpectrum R₀ ∧ u ⤳ x := by
   by_cases hx : x = closedPoint (CommRingCat.of R₀)
   · obtain ⟨u, hu⟩ := hne
@@ -209,15 +211,15 @@ theorem exists_mem_puncturedSpectrum_specializes (R₀ : Type u) [CommRing R₀]
 `g : T ⟶ Spec R₀` is dense in `T`. -/
 theorem isDominant_preimage_puncturedSpectrum_ι_of_flat (R₀ : Type u) [CommRing R₀]
     [IsLocalRing R₀] (hne : ({closedPoint R₀}ᶜ : Set (PrimeSpectrum R₀)).Nonempty)
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R₀)) [Flat g] :
-    IsDominant (g ⁻¹ᵁ puncturedSpectrum R₀).ι :=
-  isDominant_preimage_ι_of_generalizingMap g (Flat.generalizingMap g) _
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R₀)) [AlgebraicGeometry.Flat g] :
+    AlgebraicGeometry.IsDominant (g ⁻¹ᵁ puncturedSpectrum R₀).ι :=
+  isDominant_preimage_ι_of_generalizingMap g (AlgebraicGeometry.Flat.generalizingMap g) _
     (exists_mem_puncturedSpectrum_specializes R₀ hne)
 
 /-- If the inclusion of an open `U` is quasi-compact, so is that of its preimage under `g`. -/
-private theorem quasiCompact_ι_preimage {T X : Scheme.{u}} (g : T ⟶ X) (U : X.Opens)
-    [QuasiCompact U.ι] : QuasiCompact (g ⁻¹ᵁ U).ι :=
-  MorphismProperty.of_isPullback (isPullback_morphismRestrict g U) inferInstance
+private theorem quasiCompact_ι_preimage {T X : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ X) (U : X.Opens)
+    [AlgebraicGeometry.QuasiCompact U.ι] : AlgebraicGeometry.QuasiCompact (g ⁻¹ᵁ U).ι :=
+  MorphismProperty.of_isPullback (AlgebraicGeometry.isPullback_morphismRestrict g U) inferInstance
 
 /-- **Stacks Project, Tag 0BSA for the preimage of a punctured spectrum under a weakly étale
 morphism.** Let `R` be a strictly henselian local ring whose punctured spectrum is connected and
@@ -225,16 +227,16 @@ retrocompact, and let `g : T ⟶ Spec R` be weakly étale. Then base change of f
 along the open immersion `g ⁻¹ᵁ (Spec R ∖ {𝔪}) ⟶ T` is fully faithful. -/
 theorem fullyFaithful_finiteEtaleBaseChange_preimage_puncturedSpectrum_of_weaklyEtale
     (hconn : _root_.IsConnected ({closedPoint R}ᶜ : Set (PrimeSpectrum R)))
-    [QuasiCompact (puncturedSpectrum R).ι]
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of R)) [WeaklyEtale g] :
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum R).ι]
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of R)) [AlgebraicGeometry.WeaklyEtale g] :
     Nonempty (finiteEtaleBaseChange (g ⁻¹ᵁ puncturedSpectrum R).ι).FullyFaithful := by
-  have : QuasiCompact (g ⁻¹ᵁ puncturedSpectrum R).ι := quasiCompact_ι_preimage g _
-  have : IsDominant (g ⁻¹ᵁ puncturedSpectrum R).ι :=
+  have : AlgebraicGeometry.QuasiCompact (g ⁻¹ᵁ puncturedSpectrum R).ι := quasiCompact_ι_preimage g _
+  have : AlgebraicGeometry.IsDominant (g ⁻¹ᵁ puncturedSpectrum R).ι :=
     isDominant_preimage_puncturedSpectrum_ι_of_flat R hconn.nonempty g
   have hcp : ∀ t : T, t ∉ Set.range (g ⁻¹ᵁ puncturedSpectrum R).ι.base →
       g.base t = closedPoint (CommRingCat.of R) := by
     intro t htt
-    rw [Scheme.Opens.range_ι] at htt
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι] at htt
     by_contra hne
     exact htt (show g.base t ∈ puncturedSpectrum R from hne)
   exact fullyFaithful_finiteEtaleBaseChange_of_quasiCompact_of_isClosed_compl _
@@ -261,7 +263,7 @@ theorem strictlyHenselianLocalRing_of_isStrictHenselization
 /-- For a strict henselization `Aˢʰ` of `A`, the morphism `Spec Aˢʰ ⟶ Spec A` is weakly étale. -/
 theorem weaklyEtale_specMap_algebraMap_of_isStrictHenselization
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash) :
-    WeaklyEtale (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := by
+    AlgebraicGeometry.WeaklyEtale (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) := by
   have hwe : Algebra.WeaklyEtale A Ash := weaklyEtale_of_isStrictHenselization A κsep Ash hAsh
   have heq : (CommRingCat.ofHom (algebraMap A Ash)).hom.toAlgebra =
       (inferInstance : Algebra A Ash) := Algebra.algebra_ext _ _ fun _ => rfl
@@ -271,8 +273,8 @@ theorem weaklyEtale_specMap_algebraMap_of_isStrictHenselization
 /-- The punctured spectrum of a strict henselization of `A` is retrocompact when that of `A` is. -/
 theorem quasiCompact_ι_puncturedSpectrum_of_isStrictHenselization
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
-    [QuasiCompact (puncturedSpectrum A).ι] :
-    QuasiCompact (puncturedSpectrum Ash).ι := by
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι] :
+    AlgebraicGeometry.QuasiCompact (puncturedSpectrum Ash).ι := by
   rw [← preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh]
   exact quasiCompact_ι_preimage _ _
 
@@ -284,14 +286,14 @@ is fully faithful. -/
 theorem fullyFaithful_finiteEtaleBaseChange_preimage_puncturedSpectrum_comp
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    [QuasiCompact (puncturedSpectrum A).ι]
-    {T : Scheme.{u}} (g : T ⟶ Spec (CommRingCat.of Ash)) (hg : WeaklyEtale g) :
-    Nonempty (finiteEtaleBaseChange ((g ≫ Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι]
+    {T : AlgebraicGeometry.Scheme.{u}} (g : T ⟶ AlgebraicGeometry.Spec (CommRingCat.of Ash)) (hg : AlgebraicGeometry.WeaklyEtale g) :
+    Nonempty (finiteEtaleBaseChange ((g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
       ⁻¹ᵁ puncturedSpectrum A).ι).FullyFaithful := by
   have := strictlyHenselianLocalRing_of_isStrictHenselization A κsep Ash hAsh
   have := quasiCompact_ι_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh
   have := hg
-  have hpre : (g ≫ Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ⁻¹ᵁ puncturedSpectrum A
+  have hpre : (g ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ⁻¹ᵁ puncturedSpectrum A
       = g ⁻¹ᵁ puncturedSpectrum Ash := by
     rw [← preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh]
     rfl
@@ -311,11 +313,11 @@ is fully faithful. -/
 theorem fullyFaithful_finiteEtaleBaseChange_pullback_puncturedSpectrum
     (hAsh : Stacks.StrictHenselization.IsStrictHenselization A κsep Ash)
     (hconnected : _root_.IsConnected ({closedPoint Ash}ᶜ : Set (PrimeSpectrum Ash)))
-    [QuasiCompact (puncturedSpectrum A).ι] :
+    [AlgebraicGeometry.QuasiCompact (puncturedSpectrum A).ι] :
     Nonempty (finiteEtaleBaseChange
-      ((pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
-            (Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ≫
-          Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ⁻¹ᵁ
+      ((pullback.fst (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
+            (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ≫
+          AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ⁻¹ᵁ
         puncturedSpectrum A).ι).FullyFaithful :=
   have := weaklyEtale_specMap_algebraMap_of_isStrictHenselization A κsep Ash hAsh
   fullyFaithful_finiteEtaleBaseChange_preimage_puncturedSpectrum_comp A κsep Ash hAsh
@@ -328,7 +330,7 @@ finite limits and finite colimits whose source has finite coproducts and a termi
 theorem essImage_of_isFiniteCoproductOfTerminal {C : Type*} {D : Type*}
     [Category C] [Category D] [HasFiniteCoproducts C] [HasTerminal C]
     (H : C ⥤ D) [PreservesFiniteColimits H] [PreservesFiniteLimits H]
-    {Y : D} (hY : IsFiniteCoproductOfTerminal Y) : H.essImage Y := by
+    {Y : D} (hY : CategoryTheory.IsFiniteCoproductOfTerminal Y) : H.essImage Y := by
   obtain ⟨n, A, g, hA, ⟨hcolim⟩⟩ := hY
   have hT : IsTerminal (H.obj (⊤_ C)) := (terminalIsTerminal (C := C)).isTerminalObj H _
   let K : Discrete (Fin n) ⥤ C := Discrete.functor fun _ => (⊤_ C)
@@ -341,9 +343,9 @@ theorem essImage_of_isFiniteCoproductOfTerminal {C : Type*} {D : Type*}
 /-- A finite étale cover of a connected scheme `T` which is a finite coproduct of copies of `T` is
 the base change of a finite étale cover of any connected scheme `T'` under `T`. -/
 theorem essImage_finiteEtaleBaseChange_of_isFiniteCoproductOfTerminal
-    {T T' : Scheme.{u}} (h : T ⟶ T') [ConnectedSpace T] [ConnectedSpace T']
+    {T T' : AlgebraicGeometry.Scheme.{u}} (h : T ⟶ T') [ConnectedSpace T] [ConnectedSpace T']
     (w : GeometricPoint T) {Y : FiniteEtaleOver T}
-    (hY : IsFiniteCoproductOfTerminal Y) : (finiteEtaleBaseChange h).essImage Y := by
+    (hY : CategoryTheory.IsFiniteCoproductOfTerminal Y) : (finiteEtaleBaseChange h).essImage Y := by
   have hex := exactFunctor_finiteEtaleBaseChange h w
   have : PreservesFiniteLimits (finiteEtaleBaseChange h) := hex.1
   have : PreservesFiniteColimits (finiteEtaleBaseChange h) := hex.2
@@ -352,3 +354,4 @@ theorem essImage_finiteEtaleBaseChange_of_isFiniteCoproductOfTerminal
 end AlgebraicGeometry
 
 end
+end Stacks

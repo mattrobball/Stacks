@@ -32,9 +32,11 @@ Lemmas 0C2Y and 0C31 compare geometric reducedness and normality over `k` and ov
 
 @[expose] public section
 
+namespace Stacks
 open scoped TensorProduct
 
 namespace Algebra.TensorProduct
+open scoped _root_.Algebra _root_.Algebra.TensorProduct
 
 variable {R S A B : Type*} [CommRing R] [CommRing S] [CommRing A] [CommRing B] [Algebra R S]
   [Algebra R A] [Algebra R B] [Algebra S A] [Algebra S B] [IsScalarTower R S A]
@@ -42,7 +44,7 @@ variable {R S A B : Type*} [CommRing R] [CommRing S] [CommRing A] [CommRing B] [
 
 /-- The map `S ⊗[R] S → A ⊗[R] B` induced by the structure maps. -/
 noncomputable abbrev mapStructure : S ⊗[R] S →ₐ[R] A ⊗[R] B :=
-  map (IsScalarTower.toAlgHom R S A) (IsScalarTower.toAlgHom R S B)
+  _root_.Algebra.TensorProduct.map (IsScalarTower.toAlgHom R S A) (IsScalarTower.toAlgHom R S B)
 
 /-- The generator `(s • a) ⊗ b - a ⊗ (s • b)` of the kernel of `A ⊗[R] B → A ⊗[S] B` is the product
 of `a ⊗ b` with the image of `s ⊗ 1 - 1 ⊗ s`. -/
@@ -53,12 +55,12 @@ private theorem smul_tmul_sub_tmul_smul (s : S) (a : A) (b : B) :
 /-- The map `A ⊗[R] B → A ⊗[S] B` carries the image of `x ∈ S ⊗[R] S` to the image of the product
 `lmul' R x ∈ S`. -/
 private theorem mapOfCompatibleSMul_mapStructure (x : S ⊗[R] S) :
-    mapOfCompatibleSMul S R S A B (mapStructure x) = algebraMap S (A ⊗[S] B) (lmul' R x) := by
+    _root_.Algebra.TensorProduct.mapOfCompatibleSMul S R S A B (mapStructure x) = algebraMap S (A ⊗[S] B) (_root_.Algebra.TensorProduct.lmul' R x) := by
   induction x with
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
   | tmul s t =>
-    rw [map_tmul, IsScalarTower.coe_toAlgHom', IsScalarTower.coe_toAlgHom',
-      mapOfCompatibleSMul_tmul, lmul'_apply_tmul, Algebra.algebraMap_eq_smul_one (A := B) t,
+    rw [_root_.Algebra.TensorProduct.map_tmul, IsScalarTower.coe_toAlgHom', IsScalarTower.coe_toAlgHom',
+      _root_.Algebra.TensorProduct.mapOfCompatibleSMul_tmul, _root_.Algebra.TensorProduct.lmul'_apply_tmul, Algebra.algebraMap_eq_smul_one (A := B) t,
       TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, ← map_mul, mul_comm,
       Algebra.TensorProduct.algebraMap_apply]
 
@@ -67,10 +69,10 @@ variable (M : Submonoid (S ⊗[R] S))
 /-- An element of the kernel of `A ⊗[R] B → A ⊗[S] B` is killed by the image of an element of
 `M`, when the multiplication map `S ⊗[R] S → S` is a localization at `M`. -/
 private theorem exists_mul_eq_zero_of_mapOfCompatibleSMul_eq_zero
-    (hloc : letI := (lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra; IsLocalization M S)
-    {x : A ⊗[R] B} (hx : mapOfCompatibleSMul S R S A B x = 0) :
+    (hloc : letI := (_root_.Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra; IsLocalization M S)
+    {x : A ⊗[R] B} (hx : _root_.Algebra.TensorProduct.mapOfCompatibleSMul S R S A B x = 0) :
     ∃ c ∈ M, mapStructure c * x = 0 := by
-  let _ := (lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra
+  let _ := (_root_.Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra
   replace hx : x ∈ LinearMap.ker (_root_.TensorProduct.mapOfCompatibleSMul S R S A B) := hx
   rw [TensorProduct.AlgebraTensorModule.ker_mapOfCompatibleSMul] at hx
   induction hx using Submodule.span_induction with
@@ -96,19 +98,19 @@ private theorem exists_mul_eq_zero_of_mapOfCompatibleSMul_eq_zero
 /-- If the multiplication map `S ⊗[R] S → S` is a localization at `M`, then for `S`-algebras `A`
 and `B` the ring `A ⊗[S] B` is the localization of `A ⊗[R] B` at the image of `M`. -/
 theorem isLocalization_mapOfCompatibleSMul
-    (hloc : letI := (lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra; IsLocalization M S) :
-    letI := (mapOfCompatibleSMul S R S A B).toRingHom.toAlgebra
+    (hloc : letI := (_root_.Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra; IsLocalization M S) :
+    letI := (_root_.Algebra.TensorProduct.mapOfCompatibleSMul S R S A B).toRingHom.toAlgebra
     IsLocalization (M.map (mapStructure (A := A) (B := B))) (A ⊗[S] B) := by
-  let _ := (lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra
-  let _ := (mapOfCompatibleSMul S R S A B).toRingHom.toAlgebra
-  have halg : algebraMap (A ⊗[R] B) (A ⊗[S] B) = (mapOfCompatibleSMul S R S A B).toRingHom :=
+  let _ := (_root_.Algebra.TensorProduct.lmul' R : S ⊗[R] S →ₐ[R] S).toRingHom.toAlgebra
+  let _ := (_root_.Algebra.TensorProduct.mapOfCompatibleSMul S R S A B).toRingHom.toAlgebra
+  have halg : algebraMap (A ⊗[R] B) (A ⊗[S] B) = (_root_.Algebra.TensorProduct.mapOfCompatibleSMul S R S A B).toRingHom :=
     RingHom.algebraMap_toAlgebra _
   refine ⟨?_, fun z ↦ ?_, fun {x y} hxy ↦ ?_⟩
   · rintro ⟨_, hy⟩
     obtain ⟨c, hc, rfl⟩ := Submonoid.mem_map.mp hy
     rw [halg, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, mapOfCompatibleSMul_mapStructure]
     exact (IsLocalization.map_units S ⟨c, hc⟩).map (algebraMap S (A ⊗[S] B))
-  · obtain ⟨t, rfl⟩ := mapOfCompatibleSMul_surjective S R S A B z
+  · obtain ⟨t, rfl⟩ := _root_.Algebra.TensorProduct.mapOfCompatibleSMul_surjective S R S A B z
     exact ⟨⟨t, 1⟩, by simp [halg]⟩
   · rw [halg] at hxy
     obtain ⟨c, hc, hcxy⟩ := exists_mul_eq_zero_of_mapOfCompatibleSMul_eq_zero M hloc
@@ -121,9 +123,10 @@ extension `k'/k` and `k'`-algebras `A` and `B`, the ring `A ⊗[k'] B` is a loca
 theorem exists_isLocalization_mapOfCompatibleSMul_of_isSeparable (k k' A B : Type*) [Field k]
     [Field k'] [CommRing A] [CommRing B] [Algebra k k'] [Algebra.IsSeparable k k'] [Algebra k A]
     [Algebra k B] [Algebra k' A] [Algebra k' B] [IsScalarTower k k' A] [IsScalarTower k k' B] :
-    letI := (mapOfCompatibleSMul k' k k' A B).toRingHom.toAlgebra
+    letI := (_root_.Algebra.TensorProduct.mapOfCompatibleSMul k' k k' A B).toRingHom.toAlgebra
     ∃ M : Submonoid (A ⊗[k] B), IsLocalization M (A ⊗[k'] B) := by
   obtain ⟨M, hM⟩ := exists_isLocalization_lmul'_of_isSeparable_isAlgebraic k k'
   exact ⟨_, isLocalization_mapOfCompatibleSMul M hM⟩
 
 end Algebra.TensorProduct
+end Stacks

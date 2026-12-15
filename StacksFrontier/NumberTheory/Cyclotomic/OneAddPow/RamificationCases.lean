@@ -6,11 +6,12 @@ import Mathlib.RingTheory.LocalRing.Quotient
 
 @[expose] public section
 
-open Polynomial
+namespace Stacks
+open _root_.Polynomial
 
 section CyclotomicQuotientRamification
 
-open scoped IntermediateField
+open scoped _root_.IntermediateField
 
 attribute [local instance] FractionRing.liftAlgebra
 attribute [local instance] Ideal.Quotient.field
@@ -603,3 +604,4 @@ theorem isGalois_and_ramification_cases_of_adjoin_root_cyclotomic_quotient
       hred _ hroot hgen' π hπ
 
 end CyclotomicQuotientRamification
+end Stacks

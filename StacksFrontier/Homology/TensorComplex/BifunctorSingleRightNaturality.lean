@@ -14,11 +14,13 @@ identification is natural in `N` as well.
 * `HomologicalComplex.mapBifunctorSingleRightIso_hom_naturality_right`: naturality in `N`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 universe v₁ v₂ v u₁ u₂ u
 
@@ -32,31 +34,31 @@ variable {C₁ : Type u₁} {C₂ : Type u₂} {D : Type u} [Category.{v₁} C�
 @[reassoc]
 lemma mapBifunctorSingleRightIso_hom_naturality_right {N N' : C₂}
     [(F.flip.obj N).Additive] [(F.flip.obj N').Additive]
-    [HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
-    [HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N') F (ComplexShape.up ℤ)]
+    [HomologicalComplex.HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N) F (ComplexShape.up ℤ)]
+    [HomologicalComplex.HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj N') F (ComplexShape.up ℤ)]
     (g : N ⟶ N') :
-    mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F (ComplexShape.up ℤ) ≫
+    HomologicalComplex.mapBifunctorMap (𝟙 K) ((CochainComplex.singleFunctor C₂ 0).map g) F (ComplexShape.up ℤ) ≫
         (mapBifunctorSingleRightIso F K N').hom =
       (mapBifunctorSingleRightIso F K N).hom ≫
         (NatTrans.mapHomologicalComplex (F.flip.map g) (ComplexShape.up ℤ)).app K := by
   refine HomologicalComplex.hom_ext _ _ fun i => ?_
-  refine mapBifunctor.hom_ext fun a b hab => ?_
+  refine HomologicalComplex.mapBifunctor.hom_ext fun a b hab => ?_
   by_cases hb : b = 0
   · subst hb
     have ha : a = i := by simpa using hab
     subst ha
     have h₁ : ∀ (M : C₂) [(F.flip.obj M).Additive]
-        [HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj M) F (ComplexShape.up ℤ)],
-        ιMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj M) F (ComplexShape.up ℤ) a 0 a
+        [HomologicalComplex.HasMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj M) F (ComplexShape.up ℤ)],
+        HomologicalComplex.ιMapBifunctor K ((CochainComplex.singleFunctor C₂ 0).obj M) F (ComplexShape.up ℤ) a 0 a
             hab ≫ (mapBifunctorSingleRightIso F K M).hom.f a =
-          (F.obj (K.X a)).map (singleObjXSelf (ComplexShape.up ℤ) 0 M).hom := by
+          (F.obj (K.X a)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).hom := by
       intro M _ _
       have h := (mapBifunctorSingleRightXIso F K M a).inv_hom_id
       rw [mapBifunctorSingleRightXIso_inv, Category.assoc] at h
       change singleRightι F K M a ≫ (mapBifunctorSingleRightXIso F K M a).hom = _
-      rw [← cancel_epi ((F.obj (K.X a)).map (singleObjXSelf (ComplexShape.up ℤ) 0 M).inv), h,
+      rw [← cancel_epi ((F.obj (K.X a)).map (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).inv), h,
         ← CategoryTheory.Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id]
-    rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, ι_mapBifunctorMap_assoc, h₁,
+    rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, HomologicalComplex.ι_mapBifunctorMap_assoc, h₁,
       reassoc_of% (h₁ N)]
     simp only [HomologicalComplex.id_f, CategoryTheory.Functor.map_id, NatTrans.id_app,
       Category.id_comp, NatTrans.mapHomologicalComplex_app_f, Functor.flip_map_app]
@@ -70,3 +72,4 @@ lemma mapBifunctorSingleRightIso_hom_naturality_right {N N' : C₂}
 end HomologicalComplex
 
 end
+end Stacks

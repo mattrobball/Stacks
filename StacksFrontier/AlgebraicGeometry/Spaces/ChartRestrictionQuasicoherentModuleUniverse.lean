@@ -49,15 +49,17 @@ sites have objects in `Type (u + 1)` and morphisms in `Type u`, which is the equ
 * [Stacks Project, Tag 03DM](https://stacks.math.columbia.edu/tag/03DM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS)
 
 /-- The restriction of an `𝒪_X`-module to an étale scheme chart `U`, read as a module on the
@@ -81,8 +83,8 @@ noncomputable def chartSmallEtaleRestriction'
 the slice at that chart**, at a free module universe. -/
 theorem isQuasicoherentOnSite_over_of_chartSmallEtaleRestriction'
     (M : SheafOfModules.{m} (structureRingSheaf B S hS X)) (U : SmallEtale B S hS X.obj)
-    (h : (chartSmallEtaleRestriction' B S hS X M U).IsQuasicoherentOnSite) :
-    (M.over U).IsQuasicoherentOnSite :=
+    (h : (Stacks.SheafOfModules.IsQuasicoherentOnSite (chartSmallEtaleRestriction' B S hS X M U))) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (M.over U)) :=
   @Stacks.SheafOfModules.isQuasicoherentOnSite_of_reindex' _ _ _ _ _ _
     (SmallEtale.chartLocalizationEquivalence B S hS X.obj U)
     (isContinuous_chartLocalization_chartSpace B S hS X U)
@@ -92,3 +94,4 @@ theorem isQuasicoherentOnSite_over_of_chartSmallEtaleRestriction'
 end AlgebraicGeometry.Space
 
 end
+end Stacks

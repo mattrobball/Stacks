@@ -10,9 +10,10 @@ presentations of one field-valued point of `S`, and the rebasing of complete loc
 along the second chart; part of the proof of Stacks 0DQV.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory IsLocalRing
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.IsLocalRing
 
 namespace AlgebraicGeometry.Stack
 
@@ -677,3 +678,4 @@ end CompleteChart
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

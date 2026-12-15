@@ -29,27 +29,29 @@ rank `r` exactly when, with `θ = t^* : Γ(U) → Γ(T)`, the Fitting ideals of 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 open BottomRankLocus
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### General facts -/
 
 /-- A free module `𝒪^{⊕r}` is finite locally free of rank `r`. -/
 theorem isFiniteLocallyFreeOfIntRank_freeObj (Y : AlgebraicSpaces B S hS) (r : ℕ) :
-    SheafOfModules.IsFiniteLocallyFreeOfIntRank (freeObjMatrixKernelSplitting (ringedToposUnit Y) r)
+    SheafOfModules.IsFiniteLocallyFreeOfIntRank (CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit Y) r)
         (r : ℤ) := by
   refine (isFiniteLocallyFreeOfIntRank_iff_forall_chart B S hS _ r).2 fun y => ?_
   obtain ⟨V, hV⟩ := exists_smallEtale_mem_range B S hS Y.property y
-  exact ⟨V, hV, r, rfl, ⟨freeObjMapIsoMatrixKernelSplitting (pb (chartToSpace B S hS Y V))
+  exact ⟨V, hV, r, rfl, ⟨CategoryTheory.freeObjMapIsoMatrixKernelSplitting (pb (chartToSpace B S hS Y V))
     (pbUnitIso (chartToSpace B S hS Y V)) r ≪≫
     (Stacks.SheafOfModules.freeULiftFinIsoBiproduct
       (structureSheaf B S hS (chartSpace B S hS Y V).obj (chartSpace B S hS Y V).property) r).symm⟩⟩
@@ -110,7 +112,7 @@ variable {Y : AlgebraicSpaces B S hS}
 matrix of the model. -/
 def homologyIsoKernel (M : BottomModel K a ψ A) :
     (DerivedCategory.homologyFunctor _ a).obj K ≅
-      kernel (matrixHomMatrixKernelSplitting (ringedToposUnit Y) ψ A) := by
+      kernel (CategoryTheory.matrixHomMatrixKernelSplitting (ringedToposUnit Y) ψ A) := by
   have := M.isStrictlyGE
   exact (DerivedCategory.homologyFunctor _ a).mapIso M.iso ≪≫
     (DerivedCategory.homologyFunctorFactors _ a).app M.P ≪≫
@@ -139,7 +141,7 @@ theorem bijective_repRho (U : BigFppfOver B S hS) : Function.Bijective (repRho U
 /-- The ring map `Γ(U) → Γ(T)` induced on endomorphisms of structure sheaves by pullback along
 `t : T ⟶ U`; it is pullback of functions (`repTheta_apply`). -/
 def repTheta {T U : BigFppfOver B S hS} (t : T ⟶ U) :=
-  baseChangeRingHom.{u}
+  CategoryTheory.baseChangeRingHom.{u}
     (C := Modules.{u, u} B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U))
     (D := Modules.{u, u} B S hS (yoneda.obj T) (isAlgebraicSpace_yoneda B S hS T))
     (R := (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).obj.obj
@@ -167,7 +169,7 @@ theorem repTheta_spec {T U : BigFppfOver B S hS} (t : T ⟶ U)
       (pbUnitIso (representedSpaceMap B S hS t)).inv ≫
         (pb (representedSpaceMap B S hS t)).map (repRho U x).asHom ≫
           (pbUnitIso (representedSpaceMap B S hS t)).hom :=
-  map_baseChangeRingHom.{u} (ρ := repRho U) (repRho T) (bijective_repRho T)
+  CategoryTheory.map_baseChangeRingHom.{u} (ρ := repRho U) (repRho T) (bijective_repRho T)
     (modulePullback B S hS (representedSpaceMap B S hS t))
     (hF := modulePullback_additive (representedSpaceMap B S hS t))
     (modulePullbackUnitIso B S hS (representedSpaceMap B S hS t)) x
@@ -192,7 +194,7 @@ theorem isUniversallyFreeBottom_id_of_hasFreeKernelSplitting {Y : AlgebraicSpace
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS Y))} {a : ℤ}
     {R : Type u} [CommRing R] {ψ : R →+* End (ringedToposUnit Y)} {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) R} (M : BottomModel K a ψ A) {r : ℕ}
-    (h : A.HasFreeKernelSplittingKernelRankStratum r) : IsUniversallyFreeBottom K a r (𝟙 Y) := by
+    (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum A r)) : IsUniversallyFreeBottom K a r (𝟙 Y) := by
   intro Y' g
   obtain ⟨e⟩ := M.nonempty_homology_iso_free h g
   exact isFiniteLocallyFreeOfIntRank_of_iso B S hS
@@ -206,7 +208,7 @@ theorem repTheta_comp_apply {T' T U : BigFppfOver B S hS} (i : T' ⟶ T) (t : T 
     (x : (structureSheaf B S hS (yoneda.obj U) (isAlgebraicSpace_yoneda B S hS U)).obj.obj
       (op (idChart B S hS U))) :
     repTheta (i ≫ t) x = repTheta i (repTheta t x) := by
-  rw [repTheta_apply, repTheta_apply, repTheta_apply, Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [repTheta_apply, repTheta_apply, repTheta_apply, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   rfl
 
 /-- On the open `D(s)` of an affine `T`, the function `s` becomes a unit. -/
@@ -223,10 +225,10 @@ theorem isUnit_repTheta_openSubHom (T : BigFppfOver B S hS)
       ((BigFppfOver.toScheme B S hS).obj T).basicOpen
         (show Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) from s) = ⊤ := by
     rw [toScheme_map_openSubHom]
-    exact Scheme.Opens.ι_preimage_self _
-  exact RingedSpace.isUnit_of_isUnit_germ _ ⊤ _ fun z hz =>
-    (RingedSpace.mem_basicOpen _ _ z hz).1
-      (((Scheme.preimage_basicOpen_top _ _).symm.trans hk).ge hz)
+    exact AlgebraicGeometry.Scheme.Opens.ι_preimage_self _
+  exact AlgebraicGeometry.RingedSpace.isUnit_of_isUnit_germ _ ⊤ _ fun z hz =>
+    (AlgebraicGeometry.RingedSpace.mem_basicOpen _ _ z hz).1
+      (((AlgebraicGeometry.Scheme.preimage_basicOpen_top _ _).symm.trans hk).ge hz)
 
 /-- The ring of an object of the big fppf site, as the sections of the structure sheaf of the
 represented space at its final chart. -/
@@ -255,7 +257,7 @@ theorem exists_mem_range_basicOpenChart (T : BigFppfOver B S hS) {ι : Type*}
     (y : points B S hS (yoneda.obj T)) :
     ∃ i, y ∈ Set.range (pointsMap B S hS (yoneda.obj (basicOpenChart T (s i)).obj.left)
       (basicOpenChart T (s i)).obj.hom) := by
-  have hcov := iSup_basicOpen_of_span_eq_top (X := (BigFppfOver.toScheme B S hS).obj T) ⊤
+  have hcov := AlgebraicGeometry.iSup_basicOpen_of_span_eq_top (X := (BigFppfOver.toScheme B S hS).obj T) ⊤
     (Set.range s) hs
   have hz : pointsToScheme B S hS T y ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj T).Opens) :=
     trivial
@@ -273,10 +275,10 @@ theorem BottomModel.isUniversallyFreeBottom_of_fittingIdeal {T : BigFppfOver B S
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T)))} {a : ℤ} {m n r : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing T)} (M : BottomModel K a (repRho T) A)
-    (h₁ : _root_.fittingIdeal (R := repRing T) (M := A.cokerTransposeKernelRankStratum)
+    (h₁ : Stacks.fittingIdeal (R := repRing T) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A))
         ((r : ℤ) - 1) = ⊥)
-    (h₂ : _root_.fittingIdeal (R := repRing T)
-        (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤) :
+    (h₂ : Stacks.fittingIdeal (R := repRing T)
+        (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤) :
     IsUniversallyFreeBottom K a r (𝟙 _) := by
   obtain ⟨ι, s, hs, hsplit⟩ := Matrix.exists_span_hasFreeKernelSplitting_kernelRankStratum A r h₁ h₂
   refine isUniversallyFreeBottom_of_forall_chart _ fun y => ?_
@@ -304,10 +306,10 @@ theorem BottomModel.isUniversallyFreeBottom_of_fittingIdeal {T : BigFppfOver B S
 /-- The kernel of a matrix with a free kernel splitting of rank `r` is `O^r`. -/
 def kernelMatrixHomIsoFreeObj {C : Type*} [Category C] [Preadditive C] [HasFiniteBiproducts C]
     [HasKernels C] (O : C) {R : Type*} [CommRing R] (ψ : R →+* End O) {m n r : ℕ}
-    {A : Matrix (Fin m) (Fin n) R} (h : A.HasFreeKernelSplittingKernelRankStratum r) :
-    kernel (matrixHomMatrixKernelSplitting O ψ A) ≅ freeObjMatrixKernelSplitting O r :=
+    {A : Matrix (Fin m) (Fin n) R} (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum A r)) :
+    kernel (CategoryTheory.matrixHomMatrixKernelSplitting O ψ A) ≅ CategoryTheory.freeObjMatrixKernelSplitting O r :=
   IsLimit.conePointUniqueUpToIso (kernelIsKernel _)
-    ((exists_isLimit_kernelFork_of_hasFreeKernelSplitting_matrixKernelSplitting
+    ((CategoryTheory.exists_isLimit_kernelFork_of_hasFreeKernelSplitting_matrixKernelSplitting
         (O := O) (ψ := ψ) h).choose_spec.choose_spec
       (𝟭 C)).some
 
@@ -316,22 +318,22 @@ is an injective matrix `J` with `A J = 0`, when `ψ : R → End O` is bijective.
 theorem exists_injective_mul_eq_zero_of_kernel_iso {C : Type*} [Category C] [Preadditive C]
     [HasFiniteBiproducts C] [HasKernels C] {O : C} {R : Type*} [CommRing R] {ψ : R →+* End O}
     (hψ : Function.Bijective ψ) {m n r : ℕ} {A : Matrix (Fin m) (Fin n) R}
-    (e : kernel (matrixHomMatrixKernelSplitting O ψ A) ≅ freeObjMatrixKernelSplitting O r) :
+    (e : kernel (CategoryTheory.matrixHomMatrixKernelSplitting O ψ A) ≅ CategoryTheory.freeObjMatrixKernelSplitting O r) :
     ∃ J : Matrix (Fin n) (Fin r) R, A * J = 0 ∧ Function.Injective J.mulVec := by
-  obtain ⟨J, hJ⟩ := exists_matrixHom_eq_matrixKernelSplitting hψ.2
-      (e.inv ≫ kernel.ι (matrixHomMatrixKernelSplitting O ψ A))
-  have : Mono (matrixHomMatrixKernelSplitting O ψ J) := by
+  obtain ⟨J, hJ⟩ := CategoryTheory.exists_matrixHom_eq_matrixKernelSplitting hψ.2
+      (e.inv ≫ kernel.ι (CategoryTheory.matrixHomMatrixKernelSplitting O ψ A))
+  have : Mono (CategoryTheory.matrixHomMatrixKernelSplitting O ψ J) := by
     rw [hJ]
     infer_instance
-  refine ⟨J, mul_eq_zero_of_matrixHom_comp_matrixKernelSplitting hψ.1 A J ?_,
-      injective_mulVec_of_mono_matrixKernelSplitting hψ.1 J⟩
+  refine ⟨J, CategoryTheory.mul_eq_zero_of_matrixHom_comp_matrixKernelSplitting hψ.1 A J ?_,
+      CategoryTheory.injective_mulVec_of_mono_matrixKernelSplitting hψ.1 J⟩
   rw [hJ, Category.assoc, kernel.condition, comp_zero]
 
 /-- Over a field, a matrix has a free kernel splitting whose rank is the dimension of its
 kernel. -/
 theorem Matrix.hasFreeKernelSplitting_finrank_ker {k : Type*} [Field k] {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) k) :
-    A.HasFreeKernelSplittingKernelRankStratum (Module.finrank k (LinearMap.ker A.mulVecLin)) :=
+    (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum A (Module.finrank k (LinearMap.ker A.mulVecLin))) :=
   Matrix.hasFreeKernelSplitting_of_basis_kernelRankStratum A
     (Module.finBasisOfFinrankEq k _ (Matrix.finrank_cokerTranspose_kernelRankStratum A))
 
@@ -340,21 +342,21 @@ space. -/
 theorem natCast_eq_of_isFiniteLocallyFreeOfIntRank_freeObj {Y : AlgebraicSpaces B S hS}
     (y : points B S hS Y.obj) {d : ℕ} {r : ℤ}
     (h : SheafOfModules.IsFiniteLocallyFreeOfIntRank
-        (freeObjMatrixKernelSplitting (ringedToposUnit Y) d) r) :
+        (CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit Y) d) r) :
     (d : ℤ) = r := by
   obtain ⟨V, ⟨v, -⟩, n, rfl, ⟨e⟩⟩ :=
     (isFiniteLocallyFreeOfIntRank_iff_forall_chart B S hS _ r).1 h y
   let TV := (SmallEtale.toOver B S hS Y.obj).obj V
-  let e' : freeObjMatrixKernelSplitting (ringedToposUnit (representedAlgebraicSpace B S hS TV)) d ≅
-      freeObjMatrixKernelSplitting (ringedToposUnit (representedAlgebraicSpace B S hS TV)) n :=
-    (freeObjMapIsoMatrixKernelSplitting (pb (chartToSpace B S hS Y V))
+  let e' : CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit (representedAlgebraicSpace B S hS TV)) d ≅
+      CategoryTheory.freeObjMatrixKernelSplitting (ringedToposUnit (representedAlgebraicSpace B S hS TV)) n :=
+    (CategoryTheory.freeObjMapIsoMatrixKernelSplitting (pb (chartToSpace B S hS Y V))
         (pbUnitIso (chartToSpace B S hS Y V)) d).symm ≪≫
       e ≪≫ Stacks.SheafOfModules.freeULiftFinIsoBiproduct
         (structureSheaf B S hS (yoneda.obj TV) (isAlgebraicSpace_yoneda B S hS TV)) n
-  let G := homModule (ringedToposUnit (representedAlgebraicSpace B S hS TV)) (repRho TV)
+  let G := CategoryTheory.homModule (ringedToposUnit (representedAlgebraicSpace B S hS TV)) (repRho TV)
   let L : (Fin d → repRing TV) ≃ₗ[repRing TV] (Fin n → repRing TV) :=
-    (homModuleFiniteFreeEquiv (bijective_repRho TV) d).symm ≪≫ₗ (G.mapIso e').toLinearEquiv ≪≫ₗ
-      homModuleFiniteFreeEquiv (bijective_repRho TV) n
+    (CategoryTheory.homModuleFiniteFreeEquiv (bijective_repRho TV) d).symm ≪≫ₗ (G.mapIso e').toLinearEquiv ≪≫ₗ
+      CategoryTheory.homModuleFiniteFreeEquiv (bijective_repRho TV) n
   have : Nontrivial (repRing TV) := by
     let X := (BigFppfOver.toScheme B S hS).obj TV
     let x : X := pointsToScheme B S hS TV v
@@ -376,14 +378,14 @@ theorem repTheta_eq_zero_of_schemePoint_mem_zeroLocus {T : BigFppfOver B S hS}
     exact .of_mul_eq_one g hg
   have hmem : IsLocalRing.closedPoint p.carrier ∈
       (BigFppfOver.toScheme B S hS).map p.value ⁻¹ᵁ X.basicOpen (show Γ(X, ⊤) from f) := by
-    rw [Scheme.preimage_basicOpen_top, Scheme.basicOpen_of_isUnit _ hu]
+    rw [AlgebraicGeometry.Scheme.preimage_basicOpen_top, AlgebraicGeometry.Scheme.basicOpen_of_isUnit _ hu]
     trivial
   exact (X.mem_zeroLocus_iff _ _).1 hx f hf hmem
 
 /-- Above a proper ideal of the ring of an affine object of the site there is a geometric point
 whose ring map kills it. -/
 theorem exists_geometricPoint_repTheta_eq_zero (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (I : Ideal (repRing T)) (hI : I ≠ ⊤) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (I : Ideal (repRing T)) (hI : I ≠ ⊤) :
     ∃ p : GeometricPoint B S hS (yoneda.obj T), ∀ f ∈ I, repTheta p.val.value f = 0 := by
   let X := (BigFppfOver.toScheme B S hS).obj T
   let J : Ideal Γ(X, ⊤) := I
@@ -404,7 +406,7 @@ theorem exists_geometricPoint_repTheta_eq_zero (T : BigFppfOver B S hS)
 /-- Above a proper ideal of the ring of an affine object of the site there is a field point
 whose ring map kills it. -/
 theorem exists_fieldValuedPoint_repTheta_eq_zero (T : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (I : Ideal (repRing T)) (hI : I ≠ ⊤) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (I : Ideal (repRing T)) (hI : I ≠ ⊤) :
     ∃ p : FieldValuedPoint B S hS (yoneda.obj T), ∀ f ∈ I, repTheta p.value f = 0 :=
   let ⟨p, hp⟩ := exists_geometricPoint_repTheta_eq_zero T I hI
   ⟨p.val, hp⟩
@@ -414,18 +416,18 @@ bottom model on an affine `T` with matrix `A`, if `H^a` of the pullback of `K` t
 point of `T` is locally free of rank `r`, then `Fit_r(C_A) = Γ(T)`: at a field point `k` the
 kernel of `A ⊗ k` is free of rank `dim ker (A ⊗ k)`, which is then `r`. -/
 theorem BottomModel.fittingIdeal_eq_top_of_forall_fieldValuedPoint {T : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T)))} {a : ℤ} {m n r : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing T)} (M : BottomModel K a (repRho T) A)
     (h : ∀ p : FieldValuedPoint B S hS (yoneda.obj T),
       SheafOfModules.IsFiniteLocallyFreeOfIntRank
         (pullbackHomology K a (representedSpaceMap B S hS p.value)) (r : ℤ)) :
-    _root_.fittingIdeal (R := repRing T) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤ := by
+    Stacks.fittingIdeal (R := repRing T) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤ := by
   by_contra hne
   obtain ⟨p, hp⟩ := exists_fieldValuedPoint_repTheta_eq_zero T _ hne
   let ε : repRing p.siteObject ≃+* p.carrier :=
-    (Scheme.ΓSpecIso (CommRingCat.of p.carrier)).commRingCatIsoToRingEquiv
+    (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of p.carrier)).commRingCatIsoToRingEquiv
   let φ : repRing T →+* p.carrier := ε.toRingHom.comp (repTheta p.value)
   refine Matrix.not_fittingIdeal_cokerTranspose_le_kernelRankStratum A φ r ?_
     (fun f hf => (RingHom.mem_ker).2 (by simp [φ, hp f hf]))
@@ -476,16 +478,16 @@ theorem eq_zero_of_forall_chart {T : BigFppfOver B S hS}
       (b ≫ (isTerminal_idChart B S hS T).from (V i)))).appTop x =
     ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS (yoneda.obj T)).map
       (b ≫ (isTerminal_idChart B S hS T).from (V i)))).appTop 0
-  rw [map_zero, Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_appTop]
+  rw [map_zero, Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_appTop]
   exact (congrArg (((BigFppfOver.toScheme B S hS).map
     ((SmallEtale.toOver B S hS (yoneda.obj T)).map b)).appTop) (hx i)).trans (map_zero _)
 
 /-- If `Fit_r(C_A)` is the unit ideal, so is `Fit_r(C_{θ_t(A)})` for any `t : T ⟶ U`. -/
 private theorem fittingIdeal_map_repTheta_eq_top {T U : BigFppfOver B S hS} (t : T ⟶ U)
     {m n : ℕ} {A : Matrix (Fin m) (Fin n) (repRing U)} {r : ℤ}
-    (h : _root_.fittingIdeal (R := repRing U) (M := A.cokerTransposeKernelRankStratum) r = ⊤) :
-    _root_.fittingIdeal (R := repRing T)
-      (M := (A.map (repTheta t)).cokerTransposeKernelRankStratum) r = ⊤ := by
+    (h : Stacks.fittingIdeal (R := repRing U) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) r = ⊤) :
+    Stacks.fittingIdeal (R := repRing T)
+      (M := (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map (repTheta t)))) r = ⊤ := by
   rw [Matrix.fittingIdeal_cokerTranspose_map_kernelRankStratum, h, Ideal.map_top]
 
 /-- **The kernel test.** For a bottom model on `T` with matrix `A` such that `Fit_r(C_A) = Γ(T)`,
@@ -495,10 +497,10 @@ theorem BottomModel.fittingIdeal_pred_eq_bot {T : BigFppfOver B S hS}
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T)))} {a : ℤ} {m n r : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing T)} (M : BottomModel K a (repRho T) A)
-    (h₂ : _root_.fittingIdeal (R := repRing T) (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤)
+    (h₂ : Stacks.fittingIdeal (R := repRing T) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤)
     (hK : SheafOfModules.IsFiniteLocallyFreeOfIntRank
       ((DerivedCategory.homologyFunctor _ a).obj K) (r : ℤ)) :
-    _root_.fittingIdeal (R := repRing T) (M := A.cokerTransposeKernelRankStratum)
+    Stacks.fittingIdeal (R := repRing T) (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A))
         ((r : ℤ) - 1) = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun x hx =>
     eq_zero_of_forall_chart (T := T) (show Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) from x)
@@ -510,8 +512,8 @@ theorem BottomModel.fittingIdeal_pred_eq_bot {T : BigFppfOver B S hS}
   let v := chartMapToRep V
   let Av := A.map (repTheta v)
   let O := ringedToposUnit (representedAlgebraicSpace B S hS V.obj.left)
-  let eK : kernel (matrixHomMatrixKernelSplitting O (repRho V.obj.left) Av) ≅
-      freeObjMatrixKernelSplitting O n' :=
+  let eK : kernel (CategoryTheory.matrixHomMatrixKernelSplitting O (repRho V.obj.left) Av) ≅
+      CategoryTheory.freeObjMatrixKernelSplitting O n' :=
     (M.pullbackRep v).homologyIsoKernel.symm ≪≫
       (DerivedCategory.homologyFunctor _ a).mapIso (eqToIso (congrArg
         (fun g => (smallEtaleDerivedModulePullback B S hS g).obj K)
@@ -546,13 +548,13 @@ theorem BottomModel.isUniversallyFreeBottom_iff {U : BigFppfOver B S hS}
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS U)))} {a : ℤ} {m n r : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing U)} (M : BottomModel K a (repRho U) A)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U) :
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U) :
     IsUniversallyFreeBottom K a r (representedSpaceMap B S hS t) ↔
-      _root_.fittingIdeal (R := repRing T)
-          (M := (A.map (repTheta t)).cokerTransposeKernelRankStratum)
+      Stacks.fittingIdeal (R := repRing T)
+          (M := (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map (repTheta t))))
           ((r : ℤ) - 1) = ⊥ ∧
-        _root_.fittingIdeal (R := repRing T)
-            (M := (A.map (repTheta t)).cokerTransposeKernelRankStratum)
+        Stacks.fittingIdeal (R := repRing T)
+            (M := (Stacks.Matrix.cokerTransposeKernelRankStratum (A.map (repTheta t))))
           (r : ℤ) = ⊤ := by
   let M' := M.pullbackRep t
   constructor
@@ -573,9 +575,9 @@ theorem BottomModel.isUniversallyFreeBottom_of_fittingIdeal_eq_top {U : BigFppfO
     {K : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS U)))} {a : ℤ} {m n r : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing U)} (M : BottomModel K a (repRho U) A)
-    {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
-    (htop : _root_.fittingIdeal (R := repRing U)
-        (M := A.cokerTransposeKernelRankStratum) (r : ℤ) = ⊤)
+    {T : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (t : T ⟶ U)
+    (htop : Stacks.fittingIdeal (R := repRing U)
+        (M := (Stacks.Matrix.cokerTransposeKernelRankStratum A)) (r : ℤ) = ⊤)
     (hK : SheafOfModules.IsFiniteLocallyFreeOfIntRank
       (pullbackHomology K a (representedSpaceMap B S hS t)) (r : ℤ)) :
     IsUniversallyFreeBottom K a r (representedSpaceMap B S hS t) := by
@@ -589,14 +591,14 @@ def sectionsFinrank (T : BigFppfOver B S hS)
     (N : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T))) : ℕ :=
   Module.finrank (repRing T)
-    ((homModule (ringedToposUnit (representedAlgebraicSpace B S hS T)) (repRho T)).obj N)
+    ((CategoryTheory.homModule (ringedToposUnit (representedAlgebraicSpace B S hS T)) (repRho T)).obj N)
 
 /-- Isomorphic modules have global sections of the same dimension. -/
 theorem sectionsFinrank_eq_of_iso {T : BigFppfOver B S hS}
     {N N' : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T))} (e : N ≅ N') :
     sectionsFinrank T N = sectionsFinrank T N' :=
-  ((homModule _ (repRho T)).mapIso e).toLinearEquiv.finrank_eq
+  ((CategoryTheory.homModule _ (repRho T)).mapIso e).toLinearEquiv.finrank_eq
 
 /-- The dimension of the global sections of a module isomorphic to `H^a` of the pullback of a
 bottom model along `t`, when the pulled-back matrix has a free kernel splitting of rank `d`. -/
@@ -605,14 +607,14 @@ theorem BottomModel.sectionsFinrank_of_iso {U : BigFppfOver B S hS}
       (representedAlgebraicSpace B S hS U)))} {a : ℤ} {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing U)} (M : BottomModel K a (repRho U) A)
     {T : BigFppfOver B S hS} [Nontrivial (repRing T)] (t : T ⟶ U) {d : ℕ}
-    (h : (A.map (repTheta t)).HasFreeKernelSplittingKernelRankStratum d)
+    (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum (A.map (repTheta t)) d))
     {N : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T))}
     (e : N ≅ pullbackHomology K a (representedSpaceMap B S hS t)) :
     sectionsFinrank T N = d := by
   rw [sectionsFinrank_eq_of_iso (e ≪≫ (M.pullbackRep t).homologyIsoKernel ≪≫
     kernelMatrixHomIsoFreeObj _ _ h), sectionsFinrank,
-    (homModuleFiniteFreeEquiv (bijective_repRho T) _).finrank_eq, Module.finrank_fin_fun]
+    (CategoryTheory.homModuleFiniteFreeEquiv (bijective_repRho T) _).finrank_eq, Module.finrank_fin_fun]
 
 /-- A bound on the dimension of the global sections of a module holds for every isomorphic
 module. -/
@@ -629,7 +631,7 @@ theorem BottomModel.le_of_sectionsFinrank_le {U : BigFppfOver B S hS}
       (representedAlgebraicSpace B S hS U)))} {a : ℤ} {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing U)} (M : BottomModel K a (repRho U) A)
     {T : BigFppfOver B S hS} [Nontrivial (repRing T)] (t : T ⟶ U) {d r : ℕ}
-    (h : (A.map (repTheta t)).HasFreeKernelSplittingKernelRankStratum d)
+    (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum (A.map (repTheta t)) d))
     (hr : sectionsFinrank T (pullbackHomology K a (representedSpaceMap B S hS t)) ≤ r) : d ≤ r :=
   (M.sectionsFinrank_of_iso t h (Iso.refl _)) ▸ hr
 
@@ -641,7 +643,7 @@ theorem BottomModel.le_of_sectionsFinrank_le_of_iso {U : BigFppfOver B S hS}
       (representedAlgebraicSpace B S hS U)))} {a : ℤ} {m n : ℕ}
     {A : Matrix (Fin m) (Fin n) (repRing U)} (M : BottomModel K a (repRho U) A)
     {T : BigFppfOver B S hS} [Nontrivial (repRing T)] (t : T ⟶ U) {d r : ℕ}
-    (h : (A.map (repTheta t)).HasFreeKernelSplittingKernelRankStratum d)
+    (h : (Stacks.Matrix.HasFreeKernelSplittingKernelRankStratum (A.map (repTheta t)) d))
     {N : SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS
       (representedAlgebraicSpace B S hS T))}
     (e : N ≅ pullbackHomology K a (representedSpaceMap B S hS t))
@@ -649,3 +651,4 @@ theorem BottomModel.le_of_sectionsFinrank_le_of_iso {U : BigFppfOver B S hS}
   (M.sectionsFinrank_of_iso t h e) ▸ hr
 
 end AlgebraicGeometry.Space
+end Stacks

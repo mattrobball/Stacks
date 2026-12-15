@@ -41,7 +41,7 @@ This is the enlargement step in the proof of Abhyankar's inequality.
 
 namespace Stacks.Abhyankar
 
-open IsLocalRing
+open _root_.IsLocalRing
 
 section LiftAtPrime
 

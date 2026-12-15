@@ -103,11 +103,11 @@ variable {M : Type*} [Category M] {D : Type*} [Category D] [HasZeroObject D] [Ha
 /-- The class of a conormal homomorphism is natural in the coefficients: for `ξ : ℐ/ℐ² ⟶ 𝒢` and
 `g : 𝒢 ⟶ 𝒢'`, the class of `ξ ≫ g` in `Ext¹(NL(α), 𝒢')` is the class of `ξ` pushed forward along
 `g`. -/
-theorem NaiveCotangentTwoTerm.conormalExtClass_comp (P : NaiveCotangentTwoTerm single)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.conormalExtClass_comp (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm single)
     {G G' : M} (ξ : P.conormal ⟶ G) (g : G ⟶ G') :
     P.conormalExtClass G' (ξ ≫ g) =
       P.conormalExtClass G ξ ≫ (single.map g)⟦(1 : ℤ)⟧' := by
-  simp only [NaiveCotangentTwoTerm.conormalExtClass, Functor.map_comp, Category.assoc]
+  simp only [Stacks.AlgebraicGeometry.RingedSpaceThickening.NaiveCotangentTwoTerm.conormalExtClass, Functor.map_comp, Category.assoc]
 
 end TwoTerm
 
@@ -116,11 +116,11 @@ namespace PresentedSquareZeroExtension
 variable {f : X ⟶ S}
   {G G' : SheafOfModules.{u} (ringSheaf
     (J := Opens.grothendieckTopology X.carrier) X.sheaf)}
-  {E₁ E₂ : Functor (Opens X.carrier)ᵒᵖ (Type u)}
+  {E₁ E₂ : CategoryTheory.Functor (Opens X.carrier)ᵒᵖ (Type u)}
   {α₁ : E₁ ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
   {α₂ : E₂ ⟶ underlyingPresheaf (Opens.grothendieckTopology X.carrier) X.sheaf}
-  (P₁ : PresentedSquareZeroExtension f G E₁ α₁)
-  (P₂ : PresentedSquareZeroExtension f G' E₂ α₂)
+  (P₁ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G E₁ α₁)
+  (P₂ : Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension f G' E₂ α₂)
   (u : E₁ ⟶ E₂) (θ : P₁.sheaf ⟶ P₂.sheaf) (g : G ⟶ G')
 
 section Derived
@@ -128,39 +128,39 @@ section Derived
 attribute [local instance] HasDerivedCategory.standard
 
 variable [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-    (generatorsPresentation f E₁ α₁).hom]
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E₁ α₁).hom]
   [Presheaf.IsLocallySurjective (Opens.grothendieckTopology X.carrier)
-    (generatorsPresentation f E₂ α₂).hom]
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E₂ α₂).hom]
 
 /-- The class of the first presented extension pushed forward along `g` is the class of the second
 one read through the chain map `𝖭𝖫(α₁) ⟶ 𝖭𝖫(α₂)` of the refinement. -/
-theorem presentedExtClass_comp_eq (hu : u ≫ α₂ = α₁)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_comp_eq (hu : u ≫ α₂ = α₁)
     (hred : θ ≫ P₂.reduction = P₁.reduction)
-    (hlift : freeAlgebraMap (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f)
+    (hlift : freeAlgebraMap (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f)
       E₁ E₂ u ≫ P₂.lift = P₁.lift ≫ θ)
     (hideal : ∀ (V : (Opens X.carrier)ᵒᵖ) (y : ↥(kernelIdeal P₁.reduction.hom V)),
       P₂.ideal.app V ⟨θ.hom.app V y, kernelIdeal_le_comap P₁.reduction.hom P₂.reduction.hom
         θ.hom (hom_of_comp_eq hred) V y.property⟩ = g.val.app V (P₁.ideal.app V y)) :
     P₁.presentedExtClass ≫ ((DerivedCategory.singleFunctor _ 0).map g)⟦(1 : ℤ)⟧' =
       DerivedCategory.Q.map (presentationNaiveCotangentComplexMap.{u, u, u, u}
-          (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E₁ E₂ u X.sheaf
-          (structureRingMap f) α₁ α₂ hu) ≫
+          (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E₁ E₂ u X.sheaf
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) α₁ α₂ hu) ≫
         P₂.presentedExtClass := by
-  refine ((twoTerm f E₁ α₁).conormalExtClass_comp P₁.conormalToIdeal g).symm.trans ?_
-  refine (congrArg (fun ξ ↦ (twoTerm f E₁ α₁).conormalExtClass G' ξ)
+  refine ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E₁ α₁).conormalExtClass_comp P₁.conormalToIdeal g).symm.trans ?_
+  refine (congrArg (fun ξ ↦ (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.twoTerm f E₁ α₁).conormalExtClass G' ξ)
     (Stacks.Sites.Conormal.conormalDesc_mapCoeff P₁.idealRestriction g).symm).trans ?_
-  exact presentationConormalExtClass_eq (inverseImageBaseRing f) X.sheaf (structureRingMap f)
+  exact presentationConormalExtClass_eq (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) X.sheaf (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f)
     E₁ E₂ α₁ α₂ G' u hu _ P₂.conormalToIdeal
     (Stacks.Sites.Conormal.conormalSheafMapOfFac_comp_conormalDesc.{u, u, u, u}
-      (generatorsPresentation f E₁ α₁) (generatorsPresentation f E₂ α₂)
-      (freeAlgebraMap (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E₁ E₂ u)
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E₁ α₁) (Stacks.AlgebraicGeometry.RingedSpaceThickening.generatorsPresentation f E₂ α₂)
+      (freeAlgebraMap (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E₁ E₂ u)
       (freeAlgebraMap_comp_presentation (Opens.grothendieckTopology X.carrier)
-        (inverseImageBaseRing f) E₁ E₂ u X.sheaf (structureRingMap f) α₁ α₂ hu)
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E₁ E₂ u X.sheaf (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) α₁ α₂ hu)
       G' (P₁.idealRestriction.mapCoeff g) P₂.idealRestriction (fun V h ↦
         (P₂.idealRestriction_app V _).trans
           ((congrArg (P₂.ideal.app V) (Subtype.ext
             (congrArg (fun t : freeAlgebraSheaf (Opens.grothendieckTopology X.carrier)
-              (inverseImageBaseRing f) E₁ ⟶ P₂.sheaf ↦ (t.hom.app V).hom h.val) hlift))).trans
+              (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E₁ ⟶ P₂.sheaf ↦ (t.hom.app V).hom h.val) hlift))).trans
             (hideal V ⟨(P₁.lift.hom.app V).hom h.val, P₁.lift_mem_kernelIdeal V h⟩))))
 
 /-- The class of a presented square-zero extension is natural in the coefficient module. Let
@@ -169,35 +169,35 @@ theorem presentedExtClass_comp_eq (hu : u ≫ α₂ = α₁)
 compatible with the two maps `f⁻¹𝒪_S[ℰ] ⟶ 𝒪_{X'}`, which on the square-zero ideals is
 `g : 𝒢 ⟶ 𝒢'` under the two identifications. Then the class of the second extension in
 `Ext¹_{𝒪_X}(𝖭𝖫_{X/S}, 𝒢')` is the class of the first pushed forward along `g`. -/
-theorem extClass_comp_eq_extClass (hu : u ≫ α₂ = α₁)
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_comp_eq_extClass (hu : u ≫ α₂ = α₁)
     (hred : θ ≫ P₂.reduction = P₁.reduction)
-    (hlift : freeAlgebraMap (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f)
+    (hlift : freeAlgebraMap (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f)
       E₁ E₂ u ≫ P₂.lift = P₁.lift ≫ θ)
     (hideal : ∀ (V : (Opens X.carrier)ᵒᵖ) (y : ↥(kernelIdeal P₁.reduction.hom V)),
       P₂.ideal.app V ⟨θ.hom.app V y, kernelIdeal_le_comap P₁.reduction.hom P₂.reduction.hom
         θ.hom (hom_of_comp_eq hred) V y.property⟩ = g.val.app V (P₁.ideal.app V y)) :
     P₁.extClass ≫ ((DerivedCategory.singleFunctor _ 0).map g)⟦(1 : ℤ)⟧' = P₂.extClass := by
   have hcomp : DerivedCategory.Q.map (presentationNaiveCotangentComplexMap.{u, u, u, u}
-          (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E₁ E₂ u X.sheaf
-          (structureRingMap f) α₁ α₂ hu) ≫ (naiveCotangentIso f E₂ α₂).hom =
-      (naiveCotangentIso f E₁ α₁).hom :=
+          (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E₁ E₂ u X.sheaf
+          (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) α₁ α₂ hu) ≫ (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₂ α₂).hom =
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₁ α₁).hom :=
     (DerivedCategory.Q.map_comp _ _).symm.trans (congrArg DerivedCategory.Q.map
       (naiveCotangentComplexComparison_naturality.{u, u, u, u}
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) X.sheaf
-        (structureRingMap f) E₁ E₂ u α₁ α₂ hu))
-  have hinv : (naiveCotangentIso f E₁ α₁).inv ≫
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) X.sheaf
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) E₁ E₂ u α₁ α₂ hu))
+  have hinv : (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₁ α₁).inv ≫
       DerivedCategory.Q.map (presentationNaiveCotangentComplexMap.{u, u, u, u}
-        (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) E₁ E₂ u X.sheaf
-        (structureRingMap f) α₁ α₂ hu) = (naiveCotangentIso f E₂ α₂).inv := by
-    rw [← Category.comp_id ((naiveCotangentIso f E₁ α₁).inv ≫ _),
-      ← (naiveCotangentIso f E₂ α₂).hom_inv_id, Category.assoc,
-      ← Category.assoc _ _ (naiveCotangentIso f E₂ α₂).inv, hcomp,
-      (naiveCotangentIso f E₁ α₁).inv_hom_id_assoc]
-  change ((naiveCotangentIso f E₁ α₁).inv ≫ P₁.presentedExtClass) ≫ _ =
-    (naiveCotangentIso f E₂ α₂).inv ≫ P₂.presentedExtClass
+        (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.RingedSpaceThickening.inverseImageBaseRing f) E₁ E₂ u X.sheaf
+        (Stacks.AlgebraicGeometry.RingedSpaceThickening.structureRingMap f) α₁ α₂ hu) = (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₂ α₂).inv := by
+    rw [← Category.comp_id ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₁ α₁).inv ≫ _),
+      ← (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₂ α₂).hom_inv_id, Category.assoc,
+      ← Category.assoc _ _ (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₂ α₂).inv, hcomp,
+      (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₁ α₁).inv_hom_id_assoc]
+  change ((Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₁ α₁).inv ≫ P₁.presentedExtClass) ≫ _ =
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₂ α₂).inv ≫ P₂.presentedExtClass
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (fun t ↦ (naiveCotangentIso f E₁ α₁).inv ≫ t)
-    (presentedExtClass_comp_eq P₁ P₂ u θ g hu hred hlift hideal)).trans ?_
+  refine (congrArg (fun t ↦ (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.naiveCotangentIso f E₁ α₁).inv ≫ t)
+    (Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.presentedExtClass_comp_eq P₁ P₂ u θ g hu hred hlift hideal)).trans ?_
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (fun t ↦ t ≫ P₂.presentedExtClass) hinv)
 
@@ -220,8 +220,8 @@ square-zero extension of `f⁻¹𝒪_S`-algebras by `𝒢` and `P'` one by `𝒢
 `θ : 𝒪_{X'} ⟶ 𝒪_{X''}` be a morphism of `f⁻¹𝒪_S`-algebras over `𝒪_X` which on the square-zero
 ideals is `g : 𝒢 ⟶ 𝒢'` under the two identifications. Then the class of `P'` in
 `Ext¹_{𝒪_X}(𝖭𝖫_{X/S}, 𝒢')` is the class of `P` pushed forward along `g`. -/
-theorem extClass_comp_eq_extClass_of_hom (P : AlgebraSquareZeroExtension f G)
-    (P' : AlgebraSquareZeroExtension f G') (g : G ⟶ G')
+theorem _root_.Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.extClass_comp_eq_extClass_of_hom (P : Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension f G)
+    (P' : Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension f G') (g : G ⟶ G')
     (θ : P.sheaf ⟶ P'.sheaf) (hbase : P.base ≫ θ = P'.base)
     (hred : θ ≫ P'.reduction = P.reduction)
     (hideal : ∀ (V : (Opens X.carrier)ᵒᵖ) (y : ↥(kernelIdeal P.reduction.hom V)),
@@ -238,12 +238,12 @@ theorem extClass_comp_eq_extClass_of_hom (P : AlgebraSquareZeroExtension f G)
       (fun t : P.sheaf ⟶ X.sheaf ↦ Functor.whiskerRight t.hom (forget CommRingCat.{u})) hred
   refine Eq.trans ?_
     (P'.presentedBy_extClass (Functor.whiskerRight θ.hom (forget CommRingCat.{u})) hlift)
-  refine PresentedSquareZeroExtension.extClass_comp_eq_extClass P.toPresented
+  refine Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.extClass_comp_eq_extClass P.toPresented
     (P'.presentedBy (Functor.whiskerRight θ.hom (forget CommRingCat.{u})) hlift)
     (𝟙 _) θ g (Category.id_comp _) hred ?_ hideal
-  exact PresentedSquareZeroExtension.freeAlgebraMap_comp_lift P.toPresented
+  exact Stacks.AlgebraicGeometry.RingedSpaceThickening.PresentedSquareZeroExtension.freeAlgebraMap_comp_lift P.toPresented
     (P'.presentedBy (Functor.whiskerRight θ.hom (forget CommRingCat.{u})) hlift)
-    (𝟙 _) θ hbase (by simp [toPresented, presentedBy])
+    (𝟙 _) θ hbase (by simp [Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.toPresented, Stacks.AlgebraicGeometry.RingedSpaceThickening.AlgebraSquareZeroExtension.presentedBy])
 
 end Derived
 

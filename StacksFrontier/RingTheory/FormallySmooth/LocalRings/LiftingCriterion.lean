@@ -81,6 +81,7 @@ precisely when `IsLocalRing.ResidueField.map` is bijective.
 * [Stacks Project, Tag 0DYG](https://stacks.math.columbia.edu/tag/0DYG)
 -/
 
+namespace Stacks
 @[expose] public section
 
 section
@@ -508,3 +509,4 @@ end
 end
 
 end
+end Stacks

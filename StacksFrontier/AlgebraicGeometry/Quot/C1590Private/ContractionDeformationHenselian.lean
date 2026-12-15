@@ -39,23 +39,25 @@ the fibre of `Y` by a cartesian square `Y₀ ⟶ Y` over `t` carrying `h₀` to 
 * [Stacks Project, Tag 07QY](https://stacks.math.columbia.edu/tag/07QY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 namespace ContractionDeformation
 
 /-! ### Cartesian squares along isomorphisms -/
 
 /-- A cartesian square over `e ≫ t` with `e` an isomorphism is a cartesian square over `t`. -/
-theorem isPullback_comp_iso_iff {V X T T' S : Scheme.{u}} (q : V ⟶ X) (v : V ⟶ T) (f : X ⟶ S)
+theorem isPullback_comp_iso_iff {V X T T' S : AlgebraicGeometry.Scheme.{u}} (q : V ⟶ X) (v : V ⟶ T) (f : X ⟶ S)
     (e : T ⟶ T') [IsIso e] (t : T' ⟶ S) :
     IsPullback q v f (e ≫ t) ↔ IsPullback q (v ≫ e) f t := by
-  have key : ∀ {T T' : Scheme.{u}} (v : V ⟶ T) (e : T ⟶ T') [IsIso e] (t : T' ⟶ S),
+  have key : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} (v : V ⟶ T) (e : T ⟶ T') [IsIso e] (t : T' ⟶ S),
       IsPullback q (v ≫ e) f t → IsPullback q v f (e ≫ t) := fun v e _ t h => by
     have hl : IsPullback (𝟙 V) v (v ≫ e) e := IsPullback.of_horiz_isIso ⟨by simp⟩
     simpa using hl.paste_horiz h
@@ -69,7 +71,7 @@ variable {Λ : Type u} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ]
 
 /-- **The fibre conditions of a morphism out of a curve.** If `dim V ≤ 1`, every fibre of a
 morphism out of `V` has dimension at most one. -/
-theorem topologicalKrullDim_fiber_le_of_le {V Y : Scheme.{u}} (h : V ⟶ Y)
+theorem topologicalKrullDim_fiber_le_of_le {V Y : AlgebraicGeometry.Scheme.{u}} (h : V ⟶ Y)
     (hdim : topologicalKrullDim V ≤ ((1 : ℕ) : WithBot ℕ∞)) (y : Y) :
     topologicalKrullDim (h.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) :=
   (Topology.IsInducing.topologicalKrullDim_le (h.fiberι y).isEmbedding.isInducing).trans hdim
@@ -83,32 +85,32 @@ the closed point `s : Spec κ ⟶ Spec Λ` precomposed with an isomorphism `e : 
 `h : X ⟶ Y` over `Spec Λ`, and a cartesian presentation `Y₀ ⟶ Y` of the fibre over `t` carrying
 `h₀` to `h`. -/
 theorem exists_contraction_of_isAdicComplete_of_isPullback
-    (hc : IsAdicComplete (maximalIdeal Λ) Λ) {X : Scheme.{u}} (fX : X ⟶ Spec (.of Λ))
-    [IsProper fX] [Flat fX] {T V Y₀ : Scheme.{u}} (e : T ⟶ Spec (.of (ResidueField Λ)))
+    (hc : IsAdicComplete (maximalIdeal Λ) Λ) {X : AlgebraicGeometry.Scheme.{u}} (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ))
+    [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX] {T V Y₀ : AlgebraicGeometry.Scheme.{u}} (e : T ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ)))
     [IsIso e] (qV : V ⟶ X) (v : V ⟶ T)
     (hV : IsPullback qV v fX (e ≫ ContractionUniquenessComplete.closedPoint Λ))
-    (gY₀ : Y₀ ⟶ T) [IsProper gY₀] (h₀ : V ⟶ Y₀) (hh₀ : h₀ ≫ gY₀ = v)
+    (gY₀ : Y₀ ⟶ T) [AlgebraicGeometry.IsProper gY₀] (h₀ : V ⟶ Y₀) (hh₀ : h₀ ≫ gY₀ = v)
     (hdimV : topologicalKrullDim V ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit V.ringCatSheaf)))
     (hdimY : topologicalKrullDim Y₀ ≤ ((1 : ℕ) : WithBot ℕ∞)) :
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of Λ)) (h : X ⟶ Y), h ≫ fY = fX ∧ IsProper fY ∧
-      Flat fY ∧ ∃ iY : Y₀ ⟶ Y,
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) (h : X ⟶ Y), h ≫ fY = fX ∧ AlgebraicGeometry.IsProper fY ∧
+      AlgebraicGeometry.Flat fY ∧ ∃ iY : Y₀ ⟶ Y,
         IsPullback iY gY₀ fY (e ≫ ContractionUniquenessComplete.closedPoint Λ) ∧
           h₀ ≫ iY = qV ≫ h := by
   have hV' := (isPullback_comp_iso_iff qV v fX e (ContractionUniquenessComplete.closedPoint Λ)).1 hV
-  have : IsProper v := MorphismProperty.of_isPullback hV inferInstance
-  have : IsProper (h₀ ≫ gY₀) := by rw [hh₀]; infer_instance
-  have : IsProper h₀ := IsProper.of_comp h₀ gY₀
+  have : AlgebraicGeometry.IsProper v := MorphismProperty.of_isPullback hV inferInstance
+  have : AlgebraicGeometry.IsProper (h₀ ≫ gY₀) := by rw [hh₀]; infer_instance
+  have : AlgebraicGeometry.IsProper h₀ := AlgebraicGeometry.IsProper.of_comp h₀ gY₀
   set j := hV'.isoPullback
-  set h₀' : pullback fX (ContractionUniquenessComplete.closedPoint Λ) ⟶ Y₀ := j.inv ≫ h₀
+  set h₀' : Limits.pullback fX (ContractionUniquenessComplete.closedPoint Λ) ⟶ Y₀ := j.inv ≫ h₀
   have hh₀' : h₀' ≫ gY₀ ≫ e = pullback.snd fX (ContractionUniquenessComplete.closedPoint Λ) := by
     rw [Category.assoc, reassoc_of% hh₀, IsPullback.isoPullback_inv_snd]
   have H : IsPullback j.inv h₀' h₀ (𝟙 Y₀) := IsPullback.of_horiz_isIso ⟨by simp [h₀']⟩
   obtain ⟨h0', hR'⟩ := fibreConditions_of_isPullback H
     (topologicalKrullDim_fiber_le_of_le h₀ hdimV) h0 hR
-  have : IsProper (gY₀ ≫ e) := inferInstance
+  have : AlgebraicGeometry.IsProper (gY₀ ≫ e) := inferInstance
   obtain ⟨Y, fY, h, hh, -, hpr, hfl, ι, hι, hιh⟩ :=
     exists_contraction_of_isAdicComplete hc fX (gY₀ ≫ e) h₀' hh₀' h0' hR' hdimY
   refine ⟨Y, fY, h, hh, hpr, hfl,
@@ -128,7 +130,7 @@ variable {Λ : Type u} [CommRing Λ] [HenselianLocalRing Λ]
 
 /-- The residue field of `Λ` is that of its completion. -/
 theorem isIso_residueSpecMap_completion [IsNoetherianRing Λ] :
-    IsIso (Spec.map (CommRingCat.ofHom (ResidueField.map
+    IsIso (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ResidueField.map
       (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ))))) := by
   have hb := AdicCompletion.residueField_map_bijective_of_fg
     (maximalIdeal Λ).fg_of_isNoetherianRing
@@ -144,12 +146,12 @@ theorem closedPoint_comp_specMap_section [IsNoetherianRing Λ]
     (hσ : ∀ a : A, (a : AdicCompletion (maximalIdeal Λ) Λ) -
       algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ) (σ a) ∈
         (maximalIdeal Λ).map (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ))) :
-    Spec.map (CommRingCat.ofHom (ResidueField.map
+    AlgebraicGeometry.Spec.map (CommRingCat.ofHom (ResidueField.map
         (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ)))) ≫
-      ContractionUniquenessComplete.closedPoint Λ ≫ Spec.map (CommRingCat.ofHom σ.toRingHom) =
+      ContractionUniquenessComplete.closedPoint Λ ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom) =
     ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal Λ) Λ) ≫
-      Spec.map (CommRingCat.ofHom A.val.toRingHom) := by
-  simp only [ContractionUniquenessComplete.closedPoint, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom A.val.toRingHom) := by
+  simp only [ContractionUniquenessComplete.closedPoint, ← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
   ext a
   simp only [RingHom.coe_comp, Function.comp_apply, ResidueField.map_residue]
@@ -164,25 +166,25 @@ a cartesian presentation of the fibre over `t`, of dimension at most one, and `h
 morphism over `T` to a proper scheme of dimension at most one with `𝒪_{Y₀} ≅ h₀,*𝒪_V` and
 `R¹h₀,*𝒪_V = 0`. Then there are a proper flat `Y ⟶ Spec Λ`, a morphism `h : X ⟶ Y` over `Spec Λ`,
 and a cartesian presentation `Y₀ ⟶ Y` of the fibre over `t` carrying `h₀` to `h`. -/
-theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u}}
-    (fX : X ⟶ Spec (.of Λ)) [IsProper fX] [Flat fX] {T V Y₀ : Scheme.{u}}
-    (e₀ : T ⟶ Spec (.of (ResidueField Λ))) [IsIso e₀] (qV : V ⟶ X) (v : V ⟶ T)
+theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : AlgebraicGeometry.Scheme.{u}}
+    (fX : X ⟶ AlgebraicGeometry.Spec (.of Λ)) [AlgebraicGeometry.IsProper fX] [AlgebraicGeometry.Flat fX] {T V Y₀ : AlgebraicGeometry.Scheme.{u}}
+    (e₀ : T ⟶ AlgebraicGeometry.Spec (.of (ResidueField Λ))) [IsIso e₀] (qV : V ⟶ X) (v : V ⟶ T)
     (hV : IsPullback qV v fX (e₀ ≫ ContractionUniquenessComplete.closedPoint Λ))
-    (gY₀ : Y₀ ⟶ T) [IsProper gY₀] (h₀ : V ⟶ Y₀) (hh₀ : h₀ ≫ gY₀ = v)
+    (gY₀ : Y₀ ⟶ T) [AlgebraicGeometry.IsProper gY₀] (h₀ : V ⟶ Y₀) (hh₀ : h₀ ≫ gY₀ = v)
     (hdimV : topologicalKrullDim V ≤ ((1 : ℕ) : WithBot ℕ∞))
     (h0 : IsIso (Scheme.Modules.unitToPushforwardUnit h₀))
-    (hR : IsZero (((Scheme.Modules.pushforward h₀).rightDerived 1).obj
+    (hR : IsZero (((AlgebraicGeometry.Scheme.Modules.pushforward h₀).rightDerived 1).obj
       (SheafOfModules.unit V.ringCatSheaf)))
     (hdimY : topologicalKrullDim Y₀ ≤ ((1 : ℕ) : WithBot ℕ∞)) :
-    ∃ (Y : Scheme.{u}) (fY : Y ⟶ Spec (.of Λ)) (h : X ⟶ Y), h ≫ fY = fX ∧ IsProper fY ∧
-      Flat fY ∧ ∃ iY : Y₀ ⟶ Y,
+    ∃ (Y : AlgebraicGeometry.Scheme.{u}) (fY : Y ⟶ AlgebraicGeometry.Spec (.of Λ)) (h : X ⟶ Y), h ≫ fY = fX ∧ AlgebraicGeometry.IsProper fY ∧
+      AlgebraicGeometry.Flat fY ∧ ∃ iY : Y₀ ⟶ Y,
         IsPullback iY gY₀ fY (e₀ ≫ ContractionUniquenessComplete.closedPoint Λ) ∧
           h₀ ≫ iY = qV ≫ h := by
   have : IsNoetherianRing Λ := hG.1
   have := Stacks.AdicCompletion.NoetherianRing.solution (maximalIdeal Λ)
   let π := completionMap Λ
-  have : Flat π := (flat_and_surjective_completionMap Λ).1
-  let τ := Spec.map (CommRingCat.ofHom
+  have : AlgebraicGeometry.Flat π := (flat_and_surjective_completionMap Λ).1
+  let τ := AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (ResidueField.map (algebraMap Λ (AdicCompletion (maximalIdeal Λ) Λ))))
   have : IsIso τ := isIso_residueSpecMap_completion
   have hτ : ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal Λ) Λ) ≫ π =
@@ -192,10 +194,10 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
       π = e₀ ≫ ContractionUniquenessComplete.closedPoint Λ := by
     simp only [e, Category.assoc, hτ, IsIso.inv_hom_id_assoc]
   let fX' := pullback.snd fX π
-  have : IsProper fX' := MorphismProperty.of_isPullback (IsPullback.of_hasPullback fX π)
+  have : AlgebraicGeometry.IsProper fX' := MorphismProperty.of_isPullback (IsPullback.of_hasPullback fX π)
     inferInstance
   have sqX' : IsPullback (pullback.fst fX π) fX' fX π := IsPullback.of_hasPullback fX π
-  let qV' : V ⟶ pullback fX π :=
+  let qV' : V ⟶ Limits.pullback fX π :=
     sqX'.lift qV
       (v ≫ e ≫ ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal Λ) Λ))
       (by rw [hV.w, Category.assoc, Category.assoc, ← Category.assoc e, he])
@@ -210,23 +212,23 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
     exists_contraction_of_isAdicComplete_of_isPullback (inferInstance : IsAdicComplete
       (maximalIdeal (AdicCompletion (maximalIdeal Λ) Λ)) (AdicCompletion (maximalIdeal Λ) Λ))
       fX' e qV' v hV' gY₀ h₀ hh₀ hdimV h0 hR hdimY
-  have : LocallyOfFinitePresentation fY' := inferInstance
+  have : AlgebraicGeometry.LocallyOfFinitePresentation fY' := inferInstance
   let E := AdjoinFinset.specDiagram Λ (AdicCompletion (maximalIdeal Λ) Λ)
   let c₀ := AdjoinFinset.specCone Λ (AdicCompletion (maximalIdeal Λ) Λ)
   let c : Cone E :=
-    { pt := Spec (.of (AdicCompletion (maximalIdeal Λ) Λ))
+    { pt := AlgebraicGeometry.Spec (.of (AdicCompletion (maximalIdeal Λ) Λ))
       π := { app := fun i => c₀.π.app i, naturality := fun _ _ a => c₀.π.naturality a } }
   have hc : IsLimit c := AdjoinFinset.isLimitSpecCone Λ (AdicCompletion (maximalIdeal Λ) Λ)
   have : ∀ {i j : (Finset (AdicCompletion (maximalIdeal Λ) Λ))ᵒᵖ} (a : i ⟶ j),
-      IsAffineHom (E.map a) := fun a => by
+      AlgebraicGeometry.IsAffineHom (E.map a) := fun a => by
     dsimp [E, AdjoinFinset.specDiagram]
     infer_instance
-  have : ∀ i : (Finset (AdicCompletion (maximalIdeal Λ) Λ))ᵒᵖ, IsAffine (E.obj i) := fun i =>
-    inferInstanceAs (IsAffine (Spec _))
+  have : ∀ i : (Finset (AdicCompletion (maximalIdeal Λ) Λ))ᵒᵖ, AlgebraicGeometry.IsAffine (E.obj i) := fun i =>
+    inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec _))
   have : ∀ i : (Finset (AdicCompletion (maximalIdeal Λ) Λ))ᵒᵖ, CompactSpace (E.obj i) :=
     fun i => inferInstance
   have : ∀ i : (Finset (AdicCompletion (maximalIdeal Λ) Λ))ᵒᵖ,
-      QuasiSeparatedSpace (E.obj i) := fun i => quasiSeparatedSpace_of_isAffine _
+      QuasiSeparatedSpace (E.obj i) := fun i => AlgebraicGeometry.quasiSeparatedSpace_of_isAffine _
   let ρ := AdjoinFinset.specToBase Λ (AdicCompletion (maximalIdeal Λ) Λ)
   have hρπ : ∀ i, c.π.app i ≫ ρ.app i = π := fun i =>
     AdjoinFinset.specCone_π_comp Λ (AdicCompletion (maximalIdeal Λ) Λ) i
@@ -237,8 +239,8 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
   let fX₁ := pullback.snd fX (ρ.app i)
   have sqX₁ : IsPullback (pullback.fst fX (ρ.app i)) fX₁ fX (ρ.app i) :=
     IsPullback.of_hasPullback fX (ρ.app i)
-  have : IsProper fX₁ := MorphismProperty.of_isPullback sqX₁ inferInstance
-  let gX : pullback fX π ⟶ pullback fX (ρ.app i) := sqX₁.lift (pullback.fst fX π)
+  have : AlgebraicGeometry.IsProper fX₁ := MorphismProperty.of_isPullback sqX₁ inferInstance
+  let gX : Limits.pullback fX π ⟶ Limits.pullback fX (ρ.app i) := sqX₁.lift (pullback.fst fX π)
     (fX' ≫ c.π.app i) (by rw [pullback.condition, Category.assoc, hρπ])
   have sqX : IsPullback gX fX' fX₁ (c.π.app i) :=
     IsPullback.of_right' (by rw [hρπ]; exact sqX') sqX₁
@@ -247,9 +249,9 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
   let fY₂ := pullback.fst (E.map a) fY₁
   have sqX₂ := isPullback_stageLift (E := E) (c := c) sqX a
   have sqY₂ := isPullback_stageLift (E := E) (c := c) sqY a
-  have : IsProper fY₂ := prop_fst_stage @IsProper a hY₁p
-  have : Flat fY₂ := prop_fst_stage @Flat a hY₁f
-  let pX₂ : pullback (E.map a) fX₁ ⟶ X := pullback.snd (E.map a) fX₁ ≫ pullback.fst fX (ρ.app i)
+  have : AlgebraicGeometry.IsProper fY₂ := prop_fst_stage @AlgebraicGeometry.IsProper a hY₁p
+  have : AlgebraicGeometry.Flat fY₂ := prop_fst_stage @AlgebraicGeometry.Flat a hY₁f
+  let pX₂ : Limits.pullback (E.map a) fX₁ ⟶ X := pullback.snd (E.map a) fX₁ ≫ pullback.fst fX (ρ.app i)
   have hX₂ : IsPullback pX₂ fX₂ fX (ρ.app j) := by
     have := (IsPullback.of_hasPullback (E.map a) fX₁).flip.paste_horiz sqX₁
     rwa [hρ a] at this
@@ -257,12 +259,12 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
     Set (AdicCompletion (maximalIdeal Λ) Λ))
   have : Algebra.FiniteType Λ A := Algebra.FiniteType.adjoin_of_finite (Finset.finite_toSet _)
   obtain ⟨σ, hσ⟩ := exists_approximationSection hG A.val
-  let ψ : Spec (.of Λ) ⟶ E.obj j := Spec.map (CommRingCat.ofHom σ.toRingHom)
+  let ψ : AlgebraicGeometry.Spec (.of Λ) ⟶ E.obj j := AlgebraicGeometry.Spec.map (CommRingCat.ofHom σ.toRingHom)
   have hring : CommRingCat.ofHom (algebraMap Λ A) ≫ CommRingCat.ofHom σ.toRingHom = 𝟙 _ :=
     CommRingCat.hom_ext (RingHom.ext fun x => σ.commutes x)
   have hψρ : ψ ≫ ρ.app j = 𝟙 _ :=
-    (Spec.map_comp (CommRingCat.ofHom (algebraMap Λ A)) (CommRingCat.ofHom σ.toRingHom)).symm.trans
-      ((congrArg Spec.map hring).trans (Spec.map_id _))
+    (AlgebraicGeometry.Spec.map_comp (CommRingCat.ofHom (algebraMap Λ A)) (CommRingCat.ofHom σ.toRingHom)).symm.trans
+      ((congrArg AlgebraicGeometry.Spec.map hring).trans (AlgebraicGeometry.Spec.map_id _))
   have hψ0 : τ ≫ ContractionUniquenessComplete.closedPoint Λ ≫ ψ =
       ContractionUniquenessComplete.closedPoint (AdicCompletion (maximalIdeal Λ) Λ) ≫ c.π.app j :=
     closedPoint_comp_specMap_section A σ hσ
@@ -273,13 +275,13 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
     rw [← hψ0, IsIso.inv_hom_id_assoc]
   let fY := pullback.snd fY₂ ψ
   have sqY₃ : IsPullback (pullback.fst fY₂ ψ) fY fY₂ ψ := IsPullback.of_hasPullback fY₂ ψ
-  have : IsProper fY := MorphismProperty.of_isPullback sqY₃ inferInstance
-  have : Flat fY := MorphismProperty.of_isPullback sqY₃ inferInstance
-  let jX : X ⟶ pullback (E.map a) fX₁ := hX₂.lift (𝟙 X) (fX ≫ ψ) (by
+  have : AlgebraicGeometry.IsProper fY := MorphismProperty.of_isPullback sqY₃ inferInstance
+  have : AlgebraicGeometry.Flat fY := MorphismProperty.of_isPullback sqY₃ inferInstance
+  let jX : X ⟶ Limits.pullback (E.map a) fX₁ := hX₂.lift (𝟙 X) (fX ≫ ψ) (by
     rw [Category.id_comp, Category.assoc, hψρ, Category.comp_id])
   have hjX₁ : jX ≫ pX₂ = 𝟙 X := hX₂.lift_fst _ _ _
   have hjX₂ : jX ≫ fX₂ = fX ≫ ψ := hX₂.lift_snd _ _ _
-  let h : X ⟶ pullback fY₂ ψ := sqY₃.lift (jX ≫ h₂) fX (by rw [Category.assoc, hh₂, hjX₂])
+  let h : X ⟶ Limits.pullback fY₂ ψ := sqY₃.lift (jX ≫ h₂) fX (by rw [Category.assoc, hh₂, hjX₂])
   have hh : h ≫ fY = fX := sqY₃.lift_snd _ _ _
   have hhf : h ≫ pullback.fst fY₂ ψ = jX ≫ h₂ := sqY₃.lift_fst _ _ _
   have key : qV' ≫ stageLift (E := E) (c := c) sqX a = qV ≫ jX := by
@@ -296,7 +298,7 @@ theorem exists_contraction_of_henselian_isGRing (hG : IsGRing Λ) {X : Scheme.{u
       ((e₀ ≫ ContractionUniquenessComplete.closedPoint Λ) ≫ ψ) := by
     rw [hψ]
     exact hiY'.paste_horiz sqY₂
-  refine ⟨pullback fY₂ ψ, fY, h, hh, inferInstance, inferInstance, _,
+  refine ⟨Limits.pullback fY₂ ψ, fY, h, hh, inferInstance, inferInstance, _,
     IsPullback.of_right' hiY sqY₃, ?_⟩
   · refine sqY₃.hom_ext ?_ ?_
     · rw [Category.assoc, sqY₃.lift_fst, Category.assoc, hhf, reassoc_of% hiYh', ← hh₂c,
@@ -310,3 +312,4 @@ end ContractionDeformation
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

@@ -45,19 +45,21 @@ The comparison is the chain
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Abelian
+open _root_.CategoryTheory _root_.CategoryTheory.Abelian
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   {R : Type u} [CommRing R] (φ : R →+* modelGlobalFunctions B S hS X)
   [HasDerivedCategory (modelModules X)]
@@ -70,7 +72,7 @@ theorem subsingleton_cotangentExtFunctor_obj_of_iso (i : ℕ) (M : ModuleCat.{u}
     (eL : (modelRingedToposHom f).cotangentComplexDerived ≅
       (DerivedCategory.singleFunctor _ 0).obj A)
     (eM : (modelTensorFunctor φ).obj M ≅ C)
-    (h : Subsingleton (Ext.{u} A C i)) :
+    (h : Subsingleton (Abelian.Ext.{u} A C i)) :
     Subsingleton ((cotangentExtFunctor f φ i).obj M) := by
   refine (cotangentExtFunctorObjEquiv f φ i M).toEquiv.subsingleton_congr.2 ?_
   refine (Iso.homCongr eL ((shiftFunctor _ (i : ℤ)).mapIso
@@ -80,11 +82,12 @@ theorem subsingleton_cotangentExtFunctor_obj_of_iso (i : ℕ) (M : ModuleCat.{u}
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.ProperFlatSpaceOfScheme
+open scoped _root_.AlgebraicGeometry
 
 open ProperFlatSpaceDeformation
 
-variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.of k)))
-  {X : Scheme.{u}}
+variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
+  {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The obstruction space of a smooth proper scheme over a field vanishes when
 `Ext²_{𝒪_X}(Ω_{X/k}, 𝒪_X)` does.** For `f : X ⟶ Spec k` smooth and proper, the group
@@ -92,7 +95,7 @@ variable (B : BigFppfSite.{u}) (k : Type u) [Field k] (hk : B.Contains (Spec (.o
 `Spaces'_{fp, flat, proper}` given by `X`, formed with the cotangent complex on the model of the
 small étale site, is zero as soon as the Ext group of the Zariski sheaf of relative
 differentials into the structure sheaf is. -/
-theorem subsingleton_cotangentExtTwo_point (f : X ⟶ Spec (.of k)) [IsProper f] [Smooth f]
+theorem subsingleton_cotangentExtTwo_point (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] [AlgebraicGeometry.Smooth f]
     [HasDerivedCategory (Space.modelModules (point B k hk f).obj.obj.left)]
     (h : Subsingleton (Abelian.Ext (Scheme.Hom.relativeDifferentials f)
       (SheafOfModules.unit X.ringCatSheaf) 2)) :
@@ -104,13 +107,13 @@ theorem subsingleton_cotangentExtTwo_point (f : X ⟶ Spec (.of k)) [IsProper f]
   let x₀ := point B k hk f
   let hx := obj_eq_specialFibre x₀ (projection_point B k hk f)
   let U := siteObj B k hk f
-  let hU := AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of k)) hk U
-  let L := Space.representedAssociatedModule B (Spec (.of k)) hk U hU
-  let E := (Space.modelModulesEquiv B (Spec (.of k)) hk x₀.obj.obj.left).functor
+  let hU := AlgebraicGeometry.isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of k)) hk U
+  let L := Space.representedAssociatedModule B (AlgebraicGeometry.Spec (.of k)) hk U hU
+  let E := (Space.modelModulesEquiv B (AlgebraicGeometry.Spec (.of k)) hk x₀.obj.obj.left).functor
   let Ω := Scheme.Hom.relativeDifferentials f
   let O := SheafOfModules.unit X.ringCatSheaf
-  have h₂ : Subsingleton (Ext.{u} (E.obj (L.obj Ω)) (E.obj (L.obj O)) 2) :=
-    Space.subsingleton_ext_modelModulesEquiv_representedAssociatedModule B (Spec (.of k)) hk U
+  have h₂ : Subsingleton (Abelian.Ext.{u} (E.obj (L.obj Ω)) (E.obj (L.obj O)) 2) :=
+    Space.subsingleton_ext_modelModulesEquiv_representedAssociatedModule B (AlgebraicGeometry.Spec (.of k)) hk U
       Ω O inferInstance 2 h
   refine Space.subsingleton_cotangentExtFunctor_obj_of_iso _ _ 2 _
     (E.obj (L.obj Ω)) (E.obj (L.obj O))
@@ -119,9 +122,10 @@ theorem subsingleton_cotangentExtTwo_point (f : X ⟶ Spec (.of k)) [IsProper f]
         (cotangentHomologyZeroChartStructureMapPointIso B k hk f))
     (Stacks.Cohomology.SiteModules.baseRingTensorSelfIso.{u, u}
         (Space.ProperFlatLift.chartBaseRingHom x₀ hx) ≪≫
-      (Space.modelModulesEquivUnitIso B (Spec (.of k)) hk x₀.obj.obj.left).symm ≪≫
-      E.mapIso (Space.representedAssociatedModuleObjUnitIso B (Spec (.of k)) hk U hU).symm) h₂
+      (Space.modelModulesEquivUnitIso B (AlgebraicGeometry.Spec (.of k)) hk x₀.obj.obj.left).symm ≪≫
+      E.mapIso (Space.representedAssociatedModuleObjUnitIso B (AlgebraicGeometry.Spec (.of k)) hk U hU).symm) h₂
 
 end AlgebraicGeometry.ProperFlatSpaceOfScheme
 
 end
+end Stacks

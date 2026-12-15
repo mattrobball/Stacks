@@ -196,7 +196,7 @@ commutative `k`-algebra. The following are equivalent:
   reducedness spelled out as item (5), plus item (6), Mathlib's `Algebra.IsGeometricallyReduced`;
   `k^{1/p}` is `AdjoinPthRoots k`, and the perfect and algebraic closures are taken abstractly, as
   `IsPerfectClosure` and `IsAlgClosure`."]
-public theorem isGeometricallyReduced_tfae
+public theorem _root_.Stacks.Algebra.isGeometricallyReduced_tfae
     (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (S : Type v) [CommRing S] [Algebra k S]
     (kperf : Type w) [Field kperf] [Algebra k kperf] [ExpChar kperf p] [PerfectRing kperf p]
     [IsPerfectClosure (algebraMap k kperf) p]

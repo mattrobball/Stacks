@@ -77,17 +77,19 @@ of the descent hypothesis.
 * [Stacks Project, Tag 07TW](https://stacks.math.columbia.edu/tag/07TW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Stacks.Groupoids
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Descent at the separated quasi-finite morphisms -/
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The quasi-compact case of Stacks 02W8, outright.** Morphisms of schemes which are
 separated, locally quasi-finite, locally of finite type and quasi-compact descend effectively
@@ -101,10 +103,10 @@ namespace with its hypothesis `h0247` supplied by
 already discharged there by `AlgebraicGeometry.isSeparated_inf_quasiFinite_le_isQuasiAffineHom`. -/
 @[sga "3 X 5.4" "special case"]
 theorem isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_quasiFinite_unconditional
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     IsEffectiveDescentAlongSurjectiveEtale B S hS
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓
-        @LocallyOfFiniteType ⊓ @QuasiCompact : MorphismProperty Scheme.{u}) :=
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓
+        @AlgebraicGeometry.LocallyOfFiniteType ⊓ @AlgebraicGeometry.QuasiCompact : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
   isEffectiveDescentAlongSurjectiveEtale_isSeparated_inf_quasiFinite_of_isQuasiAffineHom
     (isEffectiveDescentAlongSurjectiveEtale_isQuasiAffineHom B S hS)
 
@@ -121,14 +123,14 @@ theorem isRepresentable_openSubspaceOfPoints_unconditional
     {G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hG : Presheaf.IsSheaf (BigFppfOver.topology B S hS) G)
     {a c : BigFppfOver B S hS} (π : G ⟶ yoneda.obj a) (q : c ⟶ a)
-    (hc : IsAffine ((BigFppfOver.toScheme B S hS).obj c))
-    (hqs : Surjective ((BigFppfOver.toScheme B S hS).map q))
-    (hqe : Etale ((BigFppfOver.toScheme B S hS).map q))
+    (hc : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj c))
+    (hqs : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map q))
+    (hqe : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map q))
     {U : BigFppfOver B S hS} {g : yoneda.obj U ⟶ G} {ρ : yoneda.obj U ⟶ yoneda.obj c}
     (sqg : IsPullback g ρ π (yoneda.map q))
     (hρ : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @LocallyQuasiFinite ⊓ @LocallyOfFiniteType :
-        MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsSeparated.{u} ⊓ @AlgebraicGeometry.LocallyQuasiFinite ⊓ @AlgebraicGeometry.LocallyOfFiniteType :
+        MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf ρ)
     {W : Set (points B S hS G)} {b : BigFppfOver B S hS} {i : b ⟶ U}
     (hi : _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i))
@@ -157,11 +159,11 @@ theorem presheaf_isAffineHom_of_surjectiveEtaleChart_unconditional
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
     (hs : IsSurjective B S hS g) (he : IsEtale B S hS g)
     (hV : (MorphismProperty.inverseImage
-      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+      (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.snd f g)) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   presheaf_isAffineHom_of_surjectiveEtaleChart
     (isEffectiveDescentAlongSurjectiveEtale_isAffineHom B S hS) hX hY hs he hV
@@ -177,7 +179,7 @@ hypothesis `hdesc` supplied by
 the base change only the affineness of Stacks 03WF, which tests the morphisms from the *affine*
 objects of the site; relative Tag 03JH closes the gap inside the conditional original. -/
 theorem presheaf_isAffineHom_of_etaleChart_of_isAlgebraicSpace_unconditional
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) {f : X ⟶ Y}
     {V : BigFppfOver B S hS} {g : yoneda.obj V ⟶ Y}
@@ -185,7 +187,7 @@ theorem presheaf_isAffineHom_of_etaleChart_of_isAlgebraicSpace_unconditional
     (h₄ : IsAffineHom B S hS (pullback.snd f g)) :
     yoneda.relativelyRepresentable f ∧
       (MorphismProperty.inverseImage
-        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty Scheme.{u})
+        (@_root_.AlgebraicGeometry.IsAffineHom.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf f :=
   presheaf_isAffineHom_of_etaleChart_of_isAlgebraicSpace B S hS
     (isEffectiveDescentAlongSurjectiveEtale_isAffineHom B S hS) hX hY hs he h₄
@@ -217,14 +219,14 @@ presenting relation, by
 noncomputable def Presentation.relationGroupoid (P : Presentation B S hS X hX) :
     GroupoidScheme S :=
   have := P.isEquivalenceRelation_preRelation B S hS
-  _root_.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation (P.preRelation B S hS)
+  groupoidSchemeOfIsEquivalenceRelation (P.preRelation B S hS)
 
 /-- The canonical groupoid scheme of a presentation extends its presenting relation. -/
 theorem Presentation.extendsRelation_relationGroupoid (P : Presentation B S hS X hX) :
-    _root_.AlgebraicGeometry.ExtendsRelation (P.preRelation B S hS)
+    ExtendsRelation (P.preRelation B S hS)
       (P.relationGroupoid B S hS) :=
   have := P.isEquivalenceRelation_preRelation B S hS
-  _root_.AlgebraicGeometry.groupoidSchemeOfIsEquivalenceRelation_extendsRelation
+  groupoidSchemeOfIsEquivalenceRelation_extendsRelation
     (P.preRelation B S hS)
 
 /-- The object scheme of the canonical groupoid scheme of a presentation is the presenting
@@ -295,3 +297,4 @@ end Invariant
 end AlgebraicGeometry.Space
 
 end
+end Stacks

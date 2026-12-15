@@ -68,9 +68,10 @@ the points side and the determinant is the empty product, namely the unit.
 * [Stacks Project, Tag 043N](https://stacks.math.columbia.edu/tag/043N)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -186,12 +187,12 @@ noncomputable def determinantSpaceHom (B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Typ
     (Over.mk (prod.fst :
         B ⨯ (generalLinearPointsOnSite 𝒞 S hS n ⋙ forget GrpCat) ⟶ B) : Over B) ⟶
       Over.mk (prod.fst : B ⨯ (multiplicativeGroupPointsOnSite 𝒞 S hS ⋙ forget GrpCat) ⟶ B) :=
-  overProdFstMap B (Functor.whiskerRight (determinantPointsOnSite 𝒞 S hS n) (forget GrpCat))
+  CategoryTheory.overProdFstMap B (Functor.whiskerRight (determinantPointsOnSite 𝒞 S hS n) (forget GrpCat))
 
 /-- `AlgebraicGeometry.Space.determinantSpaceHom` is a morphism of group objects over `B`. -/
 instance determinantSpaceHom_isMonHom (B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u) :
     IsMonHom (determinantSpaceHom 𝒞 S hS n B) :=
-  overProdFstMap_isMonHom B _
+  CategoryTheory.overProdFstMap_isMonHom B _
 
 /-- **Stacks Project, Tag 043N.** The determinant, as a morphism of group algebraic spaces
 `GLₙ,B ⟶ Gₘ,B` over an algebraic space `B` over `S`.  It is the base change to `B` of the
@@ -233,7 +234,7 @@ theorem yonedaEquiv_determinantSpaceHom (B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ T
         (prod.snd : B ⨯ (multiplicativeGroupPointsOnSite 𝒞 S hS ⋙ forget GrpCat) ⟶ _) =
       (x.left ≫ (prod.snd : B ⨯ (generalLinearPointsOnSite 𝒞 S hS n ⋙ forget GrpCat) ⟶ _)) ≫
         Functor.whiskerRight (determinantPointsOnSite 𝒞 S hS n) (forget GrpCat) :=
-    overProdFstHomMulEquiv_comp_map B _ (Over.mk b) x
+    CategoryTheory.overProdFstHomMulEquiv_comp_map B _ (Over.mk b) x
   rw [key, yonedaEquiv_comp]
   rfl
 
@@ -257,3 +258,4 @@ theorem determinantSpaceHom_apply (B : (BigFppfOver 𝒞 S hS)ᵒᵖ ⥤ Type u)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

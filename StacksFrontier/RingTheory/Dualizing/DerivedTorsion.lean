@@ -115,7 +115,8 @@ from K-injective resolutions of unbounded complexes.
 
 @[expose] public noncomputable section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u v w w' t t'
 
@@ -188,14 +189,14 @@ instance powerTorsionModuleProperty_isSerreClass
 instance powerTorsionModuleProperty_preservesFiniteLimits
     (A : Type u) [CommRing A] (I : Ideal A) (hI : I.FG) :
     PreservesFiniteLimits (powerTorsionModuleProperty A I hI).ι :=
-  ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass _
 
 /-- The inclusion of `I`-power-torsion `A`-modules into all `A`-modules preserves finite colimits.
 -/
 instance powerTorsionModuleProperty_preservesFiniteColimits
     (A : Type u) [CommRing A] (I : Ideal A) (hI : I.FG) :
     PreservesFiniteColimits (powerTorsionModuleProperty A I hI).ι :=
-  ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
+  CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass _
 
 /-- The category of `I`-power-torsion `A`-modules. -/
 abbrev PowerTorsionModule (A : Type u) [CommRing A] (I : Ideal A) (hI : I.FG) :=
@@ -299,8 +300,8 @@ private theorem injective_mapExt_one_powerTorsionModule
       ((powerTorsionModuleProperty A I hI).ι.mapExtAddHom M N 1) := by
   let P := powerTorsionModuleProperty A I hI
   let F := P.ι
-  let eP := Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum P.FullSubcategory M N
-  let eA := Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+  let eP := CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum P.FullSubcategory M N
+  let eA := CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
     (ModuleCat A) (F.obj M) (F.obj N)
   intro x y hxy
   obtain ⟨E, i, p, w, hE, hx⟩ := eP.1 x
@@ -346,7 +347,7 @@ private theorem surjective_mapExt_one_powerTorsionModule
   let F := P.ι
   intro x
   obtain ⟨E, i, p, w, hE, hx⟩ :=
-    (Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
+    (CategoryTheory.Abelian.Ext.extClass_surjective_and_eq_iff_iso_and_baerSum
       (ModuleCat A) (F.obj M) (F.obj N)).1 x
   let E' : P.FullSubcategory := ⟨E, P.prop_X₂_of_exact hE.exact N.property M.property⟩
   let i' : N ⟶ E' := ObjectProperty.homMk i
@@ -472,7 +473,7 @@ end ExtCriterion
 
 section LocalCohomology
 
-open CategoryTheory.Functor CategoryTheory.Limits
+open _root_.CategoryTheory.Functor _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -564,7 +565,7 @@ noncomputable def derivedPowerTorsion (A : Type u) [CommRing A]
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh (C := ObjectProperty.FullSubcategory P))
         (HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)) :=
-    (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
         max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)}
       (F.mapHomotopyCategory (ComplexShape.up ℤ) ⋙
@@ -658,7 +659,7 @@ noncomputable def derivedPowerTorsionUnit
     DerivedCategory.Qh (C := P.FullSubcategory)
   letI : H.HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (.up ℤ)) :=
-    (hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
         max u v, max (u + 1) (v + 1), max (u + 1) (v + 1),
         max (u + 1) (v + 1), max (u + 1) (v + 1), max (u + 1) (v + 1)} H
       (fun K ↦ by
@@ -675,17 +676,17 @@ def IsCanonicalDerivedPowerTorsionCounit
     let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     (derivedPowerTorsion.{u, v} A I hI ⋙ P.ι.mapDerivedCategory ⟶ 𝟭 _) →
       Prop := by
   let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
   letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
   letI : PreservesFiniteLimits P.ι :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   letI : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   exact fun ε ↦ ∀ K,
     P.ι.mapDerivedCategory.map
         ((derivedPowerTorsionUnit.{u, v} A I hI).app K) ≫
@@ -704,18 +705,18 @@ private noncomputable def coconeOfUnit {D D' E : Type*} [Category D] [Category D
   ι :=
     { app := fun s => by
         letI : IsIso (L.map s.hom) := hL s.hom s.prop
-        exact β.app s.right ≫ inv (RF.map (L.map s.hom))
+        exact β.app s.right ≫ CategoryTheory.inv (RF.map (L.map s.hom))
       naturality := by
         intro s t f
         dsimp
         have : IsIso (L.map s.hom) := hL s.hom s.prop
         have : IsIso (L.map t.hom) := hL t.hom t.prop
-        have hmap : RF.map (L.map f.right) ≫ inv (RF.map (L.map t.hom)) =
-            inv (RF.map (L.map s.hom)) := by
+        have hmap : RF.map (L.map f.right) ≫ CategoryTheory.inv (RF.map (L.map t.hom)) =
+            CategoryTheory.inv (RF.map (L.map s.hom)) := by
           rw [IsIso.comp_inv_eq, IsIso.eq_inv_comp]
           simp only [← Functor.map_comp, MorphismProperty.Under.w f]
         simpa only [Functor.comp_map, Category.assoc, Category.comp_id, hmap] using
-          β.naturality f.right =≫ inv (RF.map (L.map t.hom)) }
+          β.naturality f.right =≫ CategoryTheory.inv (RF.map (L.map t.hom)) }
 
 /-- Let `β : H ⟶ Qh ⋙ RF` be invertible at K-injective complexes, in a category where every
 complex has a K-injective resolution. If `β` is invertible at the target of a
@@ -737,7 +738,7 @@ private theorem exists_transition_factor_coconeOfUnit
       H.map u.right = (coconeOfUnit H (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))
           DerivedCategory.Qh (Localization.inverts DerivedCategory.Qh
             (HomotopyCategory.quasiIso C (ComplexShape.up ℤ))) RF β K).ι.app s ≫
-        (RF.map (DerivedCategory.Qh.map s₀.hom) ≫ inv (β.app s₀.right)) ≫ H.map v.right := by
+        (RF.map (DerivedCategory.Qh.map s₀.hom) ≫ CategoryTheory.inv (β.app s₀.right)) ≫ H.map v.right := by
   let W := HomotopyCategory.quasiIso C (ComplexShape.up ℤ)
   let Q := DerivedCategory.Qh (C := C)
   let z : W.RightFraction s₀.right s.right := ⟨s₀.hom, s₀.prop, s.hom⟩
@@ -761,12 +762,12 @@ private theorem exists_transition_factor_coconeOfUnit
   apply (cancel_mono (β.app ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj Jc'))).1
   have : IsIso (Q.map s.hom) := Localization.inverts Q W s.hom s.prop
   change H.map u.right ≫ β.app t.right =
-    ((β.app s.right ≫ inv (RF.map (Q.map s.hom))) ≫
-      (RF.map (Q.map s₀.hom) ≫ inv (β.app s₀.right)) ≫ H.map v.right) ≫ β.app t.right
+    ((β.app s.right ≫ CategoryTheory.inv (RF.map (Q.map s.hom))) ≫
+      (RF.map (Q.map s₀.hom) ≫ CategoryTheory.inv (β.app s₀.right)) ≫ H.map v.right) ≫ β.app t.right
   have hvβ : H.map v.right ≫ β.app t.right = β.app s₀.right ≫ RF.map (Q.map v.right) := by
     simpa only [Functor.comp_map] using β.naturality v.right
   have hX : RF.map (Q.map u.right) =
-      inv (RF.map (Q.map s.hom)) ≫ RF.map (Q.map s₀.hom) ≫ RF.map (Q.map v.right) := by
+      CategoryTheory.inv (RF.map (Q.map s.hom)) ≫ RF.map (Q.map s₀.hom) ≫ RF.map (Q.map v.right) := by
     rw [IsIso.eq_inv_comp]
     simp only [← Functor.map_comp, MorphismProperty.Under.w u, MorphismProperty.Under.w v]
   rw [β.naturality u.right]
@@ -788,7 +789,7 @@ private theorem exists_isRightDerivedValueAt_of_isIso_app_isKInjective
     (K : HomotopyCategory C (ComplexShape.up ℤ)) :
     ∃ (c : Cocone (MorphismProperty.Under.forget
           (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) ⊤ K ⋙ Under.forget K ⋙ H))
-      (_ : H.IsRightDerivedValueAt (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) K c)
+      (_ : (CategoryTheory.Functor.IsRightDerivedValueAt H (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) K c))
       (e : c.pt ≅ RF.obj (DerivedCategory.Qh.obj K)),
       ∀ s : (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)).Under ⊤ K,
         c.ι.app s ≫ e.hom ≫ RF.map (DerivedCategory.Qh.map s.hom) = β.app s.right := by
@@ -801,7 +802,7 @@ private theorem exists_isRightDerivedValueAt_of_isIso_app_isKInjective
   have : IsIso (DerivedCategory.Qh.map s₀.hom) :=
     Localization.inverts DerivedCategory.Qh W s₀.hom s₀.prop
   refine ⟨coconeOfUnit H W DerivedCategory.Qh (Localization.inverts DerivedCategory.Qh W) RF β _,
-    ⟨s₀, RF.map (DerivedCategory.Qh.map s₀.hom) ≫ inv (β.app s₀.right), by simp [coconeOfUnit],
+    ⟨s₀, RF.map (DerivedCategory.Qh.map s₀.hom) ≫ CategoryTheory.inv (β.app s₀.right), by simp [coconeOfUnit],
       fun s => exists_transition_factor_coconeOfUnit H RF β hK hβ s₀ s⟩,
     Iso.refl _, fun s => by simp [coconeOfUnit]⟩
 
@@ -816,8 +817,8 @@ private theorem exists_isLeftDerivedValueAt_mapDerivedCategory
     ∃ (d : Cone (MorphismProperty.Over.forget
           (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) ⊤ M ⋙
           Over.forget M ⋙ G.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh))
-      (_ : (G.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh).IsLeftDerivedValueAt
-        (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) M d)
+      (_ : (CategoryTheory.Functor.IsLeftDerivedValueAt (G.mapHomotopyCategory (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh)
+        (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)) M d))
       (e : G.mapDerivedCategory.obj (DerivedCategory.Qh.obj M) ≅ d.pt),
       ∀ t : (HomotopyCategory.quasiIso C (ComplexShape.up ℤ)).Over ⊤ M,
         G.mapDerivedCategory.map (DerivedCategory.Qh.map t.hom) ≫ e.hom ≫ d.π.app t =
@@ -882,17 +883,17 @@ theorem derivedInclusion_adj_derivedPowerTorsion
     let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
     letI : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
     letI : PreservesFiniteLimits P.ι :=
-      ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
     letI : PreservesFiniteColimits P.ι :=
-      ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+      CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
     ∃ adj : P.ι.mapDerivedCategory ⊣ derivedPowerTorsion.{u, v} A I hI,
       IsCanonicalDerivedPowerTorsionCounit.{u, v} A I hI adj.counit := by
   let P : ObjectProperty (ModuleCat.{max u v} A) := fun M ↦ IsIPowerTorsion A M I
   let : P.IsSerreClass := isSerreClass_isIPowerTorsion I hI
   let : PreservesFiniteLimits P.ι :=
-    ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteLimits_ι_of_isWeakSerreClass P
   let : PreservesFiniteColimits P.ι :=
-    ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
+    CategoryTheory.ObjectProperty.preservesFiniteColimits_ι_of_isWeakSerreClass P
   let W := HomotopyCategory.quasiIso (ModuleCat.{max u v} A) (ComplexShape.up ℤ)
   let W' := HomotopyCategory.quasiIso P.FullSubcategory (ComplexShape.up ℤ)
   let Q := DerivedCategory.Qh (C := ModuleCat.{max u v} A)
@@ -903,14 +904,14 @@ theorem derivedInclusion_adj_derivedPowerTorsion
         J.IsKInjective ∧ QuasiIso q := fun K =>
     (CochainComplex.exists_quasiIso_isKInjective K).imp fun _ ⟨q, hq, hJ⟩ => ⟨q, hJ, hq⟩
   have hDerived :=
-    H.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective hK
+    (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective H hK)
   have : H.HasPointwiseRightDerivedFunctor W := hDerived.1
   let RF := H.totalRightDerived Q W
   let β : H ⟶ Q ⋙ RF := H.totalRightDerivedUnit Q W
   let adjh := mapHomotopyCategoryAdjunction (powerTorsionAdjunction.{u, v} A I)
     (ComplexShape.up ℤ)
   obtain ⟨adjDerived, _, hCounit⟩ :=
-    Adjunction.exists_derived_of_isRightDerivedValueAt_of_isLeftDerivedValueAt
+    CategoryTheory.Adjunction.exists_derived_of_isRightDerivedValueAt_of_isLeftDerivedValueAt
       adjh W W' Q Q' RF β P.ι.mapDerivedCategory P.ι.mapDerivedCategoryFactorsh.hom
       (exists_isRightDerivedValueAt_of_isIso_app_isKInjective H RF β hK
         (hDerived.2 Q RF β))
@@ -926,3 +927,4 @@ theorem derivedInclusion_adj_derivedPowerTorsion
 end LocalCohomology
 
 end Dualizing
+end Stacks

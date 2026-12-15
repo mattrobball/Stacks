@@ -93,9 +93,10 @@ over which the base change is the coproduct of the base changes over those affin
 * [Stacks Project, Tag 0ANU](https://stacks.math.columbia.edu/tag/0ANU)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace TopologicalRing
 
@@ -166,10 +167,11 @@ finite type over the base, which is the ring-theoretic form of the finite type a
 end TopologicalRing
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {𝔅 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝔅.Contains S}
+variable {𝔅 : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : 𝔅.Contains S}
   {B A : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [IsLinearTopology B B] [CommRing A]
 
@@ -200,15 +202,15 @@ theorem exists_isPullback_isFiniteTypeULift_formalSpectrumMap_of_factorsThroughS
     (U : BigFppfOver 𝔅 S hS)
     (p : U ⟶ (BigAffineFppf.inclusion 𝔅 S hS).obj (D.stage I)) :
     ∃ (V : BigFppfOver 𝔅 S hS) (q : V ⟶ U)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
         (formalSpectrumMap hB φ)
-        ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map p ≫
+        ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map p ≫
           formalSpectrumInclusion D I) ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
       AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme 𝔅 S hS).map q) := by
   classical
-  let F := Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
+  let F := CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)
   let _ : (BigFppfOver.topology 𝔅 S hS).Subcanonical := bigFppfOver_subcanonical 𝔅 S hS
   let _ : PreservesLimitsOfShape WalkingCospan F := by
     change PreservesLimitsOfShape WalkingCospan
@@ -224,18 +226,18 @@ theorem exists_isPullback_isFiniteTypeULift_formalSpectrumMap_of_factorsThroughS
   set w := (BigAffineFppf.inclusion 𝔅 S hS).map (φ.stageMap I ⟨_, hKw⟩ hIK) with hw
   have hinner : IsPullback (pullback.fst w p) (pullback.snd w p) w p :=
     IsPullback.of_hasPullback w p
-  refine ⟨pullback w p, pullback.snd w p,
+  refine ⟨Limits.pullback w p, pullback.snd w p,
     F.map (pullback.fst w p) ≫ formalSpectrumInclusion E ⟨_, hKw⟩,
     ((hinner.map F).flip.paste_vert hsq.flip).flip, ?_⟩
   have hwlft : AlgebraicGeometry.LocallyOfFiniteType
       ((BigFppfOver.toScheme 𝔅 S hS).map w) := by
     rw [hw]
-    exact (show AlgebraicGeometry.LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
+    exact (show AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.map φ.toRingHom I.val).closure φ.toRingHom hIK))) from
       AlgebraicGeometry.HasRingHomProperty.Spec_iff.mpr (h.2 I.val I.property))
   have hwqc : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme 𝔅 S hS).map w) := by
     rw [hw]
-    exact (show AlgebraicGeometry.QuasiCompact (Spec.map (CommRingCat.ofHom
+    exact (show AlgebraicGeometry.QuasiCompact (AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Ideal.quotientMap (Ideal.map φ.toRingHom I.val).closure φ.toRingHom hIK))) from
       inferInstance)
   exact ⟨MorphismProperty.of_isPullback (hinner.map (BigFppfOver.toScheme 𝔅 S hS)) hwlft,
@@ -250,10 +252,10 @@ out of a quasi-compact object of the site factors through one of the quotient st
 theorem exists_factorsThroughStage_of_compactSpace
     (hB : TopologicalRing.IsWeaklyPreAdmissible B) (D : QuotientSystem 𝔅 S hS B)
     (U : BigFppfOver 𝔅 S hS) (hU : CompactSpace ((BigFppfOver.toScheme 𝔅 S hS).obj U))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (I : { I : Ideal B // TopologicalRing.IsWeakIdealOfDefinition I })
       (p : U ⟶ (BigAffineFppf.inclusion 𝔅 S hS).obj (D.stage I)),
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map p ≫
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map p ≫
         formalSpectrumInclusion D I = a := by
   classical
   obtain ⟨I₀, hI₀⟩ := hB
@@ -269,7 +271,7 @@ theorem exists_factorsThroughStage_of_compactSpace
     (isAlgebraicSpace_yoneda 𝔅 S hS U)
     (Space.isQuasiCompactSpace_yoneda_obj 𝔅 S hS hU) a
   obtain ⟨p, hp⟩ :=
-    (Sheaf.sheafifiedYoneda_full (BigFppfOver.topology 𝔅 S hS)).map_surjective t
+    (CategoryTheory.Sheaf.sheafifiedYoneda_full (BigFppfOver.topology 𝔅 S hS)).map_surjective t
   refine ⟨OrderDual.ofDual M, p, ?_⟩
   refine ((congrArg (fun z ↦ z ≫ formalSpectrumInclusion D M) hp).trans ?_).trans ht
   exact congrArg (fun z ↦ t ≫ z) (Category.comp_id (formalSpectrumInclusion D M)).symm
@@ -283,10 +285,10 @@ private theorem exists_isPullback_lft_qc_formalSpectrumMap_completionOver
     (E : QuotientSystem 𝔅 S hS (TopologicalRing.CompletionOver f))
     (g : ContinuousHom D E) (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
     (U : BigFppfOver 𝔅 S hS) (hU : CompactSpace ((BigFppfOver.toScheme 𝔅 S hS).obj U))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver 𝔅 S hS) (q : V ⟶ U)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
         (formalSpectrumMap hB g) a ∧
       AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme 𝔅 S hS).map q) ∧
       AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme 𝔅 S hS).map q) := by
@@ -318,10 +320,10 @@ theorem exists_isPullback_isFiniteType_formalSpectrumMap_completionOver_of_compa
     (E : QuotientSystem 𝔅 S hS (TopologicalRing.CompletionOver f))
     (g : ContinuousHom D E) (hg : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
     (U : BigFppfOver 𝔅 S hS) (hU : CompactSpace ((BigFppfOver.toScheme 𝔅 S hS).obj U))
-    (a : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
+    (a : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj U ⟶ formalSpectrum D) :
     ∃ (V : BigFppfOver 𝔅 S hS) (q : V ⟶ U)
-      (r : (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
-      IsPullback r ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
+      (r : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).obj V ⟶ formalSpectrum E),
+      IsPullback r ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q)
         (formalSpectrumMap hB g) a ∧
       Space.IsFiniteTypeULift.{u + 1} 𝔅 S hS ((uliftYoneda.{u + 1}).map q) := by
   obtain ⟨V, q, r, hsq, hlft, hqc⟩ :=
@@ -342,17 +344,17 @@ private theorem compactPullbackRepresentable_formalSpectrumMap_completionOver
   classical
   intro U hU ξ
   let _ : (BigFppfOver.topology 𝔅 S hS).Subcanonical := bigFppfOver_subcanonical 𝔅 S hS
-  set η := Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology 𝔅 S hS) with hη
+  set η := CategoryTheory.Sheaf.uliftYonedaIsoSheafifiedYoneda (BigFppfOver.topology 𝔅 S hS) with hη
   obtain ⟨W, q, r, hsq, hlft, hqc⟩ :=
     exists_isPullback_lft_qc_formalSpectrumMap_completionOver f hB hf D E g hg U hU
       ((η.app U).inv ≫ ξ)
   have hnat : (η.app W).hom ≫
-      (Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q =
+      (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q =
       (BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map q ≫ (η.app U).hom :=
     (η.hom.naturality q).symm
   have hleft : IsPullback ((η.app W).hom)
       ((BigFppfOver.topology 𝔅 S hS).uliftYoneda.{u + 1}.map q)
-      ((Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q) ((η.app U).hom) :=
+      ((CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology 𝔅 S hS)).map q) ((η.app U).hom) :=
     IsPullback.of_horiz_isIso ⟨hnat⟩
   refine ⟨W, q, (η.app W).hom ≫ r, ?_, hlft, hqc⟩
   have hpaste := hleft.paste_horiz hsq
@@ -419,3 +421,4 @@ theorem isFiniteType_formalSpectrumMap_completionOver
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

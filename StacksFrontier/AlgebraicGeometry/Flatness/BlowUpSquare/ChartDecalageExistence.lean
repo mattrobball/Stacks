@@ -88,9 +88,10 @@ neighbours expect.
 * [Stacks Project, Tag 0GTY](https://stacks.math.columbia.edu/tag/0GTY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open StrictlyPerfect
 open Stacks.Divisors.Eta (idealSheaf idealSheafι)
 
@@ -319,7 +320,7 @@ theorem nonempty_restrictFromSpec_iso_specTildeComplex (C : AffineChart S)
         (eF ≪≫ e₀.symm) ≪≫
     (Scheme.Modules.restrictFunctor C.U.property.fromSpec).mapDerivedCategoryFactors.app E₀ ≪≫
     DerivedCategory.Q.mapIso
-      ((NatIso.mapHomologicalComplex C.U.property.restrictCompIso.symm
+      ((NatIso.mapHomologicalComplex (IsAffineOpen.restrictCompIso C.U.property).symm
           (ComplexShape.up ℤ)).app E₀) ≪≫
     (ρ.mapDerivedCategoryFactors.app (((Scheme.Modules.restrictFunctor
       (C.U : S.X.Opens).ι).mapHomologicalComplex (ComplexShape.up ℤ)).obj E₀)).symm ≪≫
@@ -328,7 +329,7 @@ theorem nonempty_restrictFromSpec_iso_specTildeComplex (C : AffineChart S)
       Scheme.Modules.restrictFunctor C.U.property.isoSpec.hom).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj C.complex.toCochainComplex) ≪≫
     DerivedCategory.Q.mapIso ((NatIso.mapHomologicalComplex
-      (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ C.U.property.restrictIsoSpecCompIso ≪≫
+      (Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ (IsAffineOpen.restrictIsoSpecCompIso C.U.property) ≪≫
         Functor.rightUnitor _) (ComplexShape.up ℤ)).app C.complex.toCochainComplex)⟩
 
 /-- **The derived décalage on an affine chart.**  Let `(U, A, f, M^•)` be an affine chart for
@@ -424,10 +425,11 @@ same statement with the affine-chart comparison as a hypothesis. -/
 theorem IsGoodTriple.isPerfect_derivedEta_obj (S : ComplexAndDivisorSituation.{u, d})
     (E : Stacks.Divisors.Eta.DerivedEta S.D) (hS : IsGoodTriple S) :
     RingedSpace.IsPerfect (X := S.X.toRingedSpace) (E.functor.obj S.M) :=
-  _root_.AlgebraicGeometry.ComplexAndDivisorSituation.isPerfect_derivedEta_obj S E hS
+  ComplexAndDivisorSituation.isPerfect_derivedEta_obj S E hS
     (fun _ hx => S.exists_chart_isPrincipal_determinantalIdeal_of_notMem_supportSet hx)
     (S.chartDecalage_of_derivedEta E)
 
 end AlgebraicGeometry.ComplexAndDivisorSituation
 
 end
+end Stacks

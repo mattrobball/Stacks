@@ -69,13 +69,15 @@ universal property of the right derived functors (`Stacks.DerivedBaseChange.squa
 * [Stacks Project, Tag 07A7](https://stacks.math.columbia.edu/tag/07A7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Base change of the hypotheses -/
 
@@ -86,9 +88,9 @@ variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
 
 include sq in
 /-- The base change of a proper morphism along a cartesian square is proper. -/
-theorem isProper_of_isPullback [IsProper (B.inclusion.map f)] :
-    IsProper (B.inclusion.map f') :=
-  MorphismProperty.of_isPullback (P := @IsProper) (sq.map B.inclusion) inferInstance
+theorem isProper_of_isPullback [AlgebraicGeometry.IsProper (B.inclusion.map f)] :
+    AlgebraicGeometry.IsProper (B.inclusion.map f') :=
+  MorphismProperty.of_isPullback (P := @AlgebraicGeometry.IsProper) (sq.map B.inclusion) inferInstance
 
 variable {X'₁ X₁ Y'₁ Y₁ : B.Scheme} {k : X' ⟶ X} {f' : X' ⟶ Y'} {f : X ⟶ Y} {l : Y' ⟶ Y}
   {b : Y₁ ⟶ Y} {a : X₁ ⟶ X} {f₁ : X₁ ⟶ Y₁} {b' : Y'₁ ⟶ Y'} {l₁ : Y'₁ ⟶ Y₁}
@@ -114,15 +116,15 @@ variable (B : BigEtaleSite.{u})
 /-- The inclusion `f_! ⊆ f_*` of the direct image with compact support of a separated locally
 quasi-finite morphism into the direct image, on the model `fShriekFunctor` of `f_!`: Stacks 0F6N
 followed by the inclusion of the proper-support subsheaf. -/
-def fShriekToPushforward {X Y : B.Scheme} (g : X ⟶ Y) [IsSeparated (B.inclusion.map g)]
-    [LocallyQuasiFinite (B.inclusion.map g)] [LocallyOfFiniteType (B.inclusion.map g)] :
+def fShriekToPushforward {X Y : B.Scheme} (g : X ⟶ Y) [AlgebraicGeometry.IsSeparated (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)] :
     fShriekFunctor.{u, u} B g ⟶ etalePushforward.{u, u + 1} B g :=
   (fShriekFunctorIsoProperSupport.{u, u} B g).hom ≫ properSupportToPushforward.{u, u + 1} B g
 
 /-- The inclusion `f_! ⊆ f_*` is a monomorphism. -/
 theorem mono_fShriekToPushforward_app {X Y : B.Scheme} (g : X ⟶ Y)
-    [IsSeparated (B.inclusion.map g)] [LocallyQuasiFinite (B.inclusion.map g)]
-    [LocallyOfFiniteType (B.inclusion.map g)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map g)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map g)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map g)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     Mono (C := Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{u + 1})
       ((fShriekToPushforward B g).app F) := by
@@ -141,8 +143,8 @@ Stacks 0F6N of `fShriekFunctor` with the proper-support direct image. The hypoth
 read off the square. -/
 @[sga "4 XVII 5.2.6" "Degree-zero clause"]
 def fShriekProperSupportBaseChangeIso {X Y X' Y' : B.Scheme} (p : X' ⟶ X) (f' : X' ⟶ Y')
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g) [IsSeparated (B.inclusion.map f)]
-    [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)] :
+    (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g) [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] :
     letI := locallyOfFiniteType_of_isPullback B p f' f g sq
     letI := locallyQuasiFinite_of_isPullback B p f' f g sq
     fShriekFunctor.{u, u} B f ⋙ abPullback.{u, u} B g ≅
@@ -158,8 +160,8 @@ def fShriekProperSupportBaseChangeIso {X Y X' Y' : B.Scheme} (p : X' ⟶ X) (f' 
 `g⁻¹ f_* ⟶ f'_* p⁻¹` along the inclusions `f_! ⊆ f_*` and `f'_! ⊆ f'_*`. -/
 lemma fShriekProperSupportBaseChangeIso_hom_app_comp {X Y X' Y' : B.Scheme} (p : X' ⟶ X)
     (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-    [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     letI := locallyOfFiniteType_of_isPullback B p f' f g sq
     letI := locallyQuasiFinite_of_isPullback B p f' f g sq
@@ -194,9 +196,9 @@ lemma pushforwardFactoredCompIso_rfl_hom_app {X Y Z : B.Scheme} (a : X ⟶ Y) (b
 /-- Stacks 0F50 for a factorization `a ≫ b = h`, followed by the inclusion `h_! ⊆ h_*`, is the
 iterated inclusion followed by the comparison `b_* a_* ≅ h_*` of direct images. -/
 lemma properSupportFactoredCompIso_hom_app_arrow_factored {X Y Z : B.Scheme} (a : X ⟶ Y)
-    (b : Y ⟶ Z) (h : X ⟶ Z) (hab : a ≫ b = h) [LocallyOfFiniteType (B.inclusion.map a)]
-    [LocallyOfFiniteType (B.inclusion.map b)] [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map a)] [IsSeparated (B.inclusion.map b)]
+    (b : Y ⟶ Z) (h : X ⟶ Z) (hab : a ≫ b = h) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map a)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map b)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map a)] [AlgebraicGeometry.IsSeparated (B.inclusion.map b)]
     (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     (properSupportFactoredCompIso.{u, u + 1} B a b h hab).hom.app A ≫
         (properSupportToPushforward.{u, u + 1} B h).app A =
@@ -210,9 +212,9 @@ lemma properSupportFactoredCompIso_hom_app_arrow_factored {X Y Z : B.Scheme} (a 
 
 /-- The inverse form of `properSupportFactoredCompIso_hom_app_arrow_factored`. -/
 lemma properSupportFactoredCompIso_inv_app_arrow_factored {X Y Z : B.Scheme} (a : X ⟶ Y)
-    (b : Y ⟶ Z) (h : X ⟶ Z) (hab : a ≫ b = h) [LocallyOfFiniteType (B.inclusion.map a)]
-    [LocallyOfFiniteType (B.inclusion.map b)] [LocallyOfFiniteType (B.inclusion.map h)]
-    [IsSeparated (B.inclusion.map a)] [IsSeparated (B.inclusion.map b)]
+    (b : Y ⟶ Z) (h : X ⟶ Z) (hab : a ≫ b = h) [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map a)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map b)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map h)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map a)] [AlgebraicGeometry.IsSeparated (B.inclusion.map b)]
     (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}) :
     (properSupportFactoredCompIso.{u, u + 1} B a b h hab).inv.app A ≫
         (properSupportToPushforward.{u, u + 1} B b).app
@@ -233,12 +235,12 @@ direct images.** The identification of [Stacks, Tag 0F7B]'s proof,
 `l_! f'_* = l_! f'_! = f_! k_! = f_* k_!`, followed by the inclusion `k_! ⊆ k_*`, is the inclusion
 `l_! ⊆ l_*` followed by the comparison `l_* f'_* = (k ≫ f)_* = f_* k_*`. -/
 lemma pushforwardFShriekSquareIso_hom_app_comp (k : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y)
-    (l : Y' ⟶ Y) (w : k ≫ f = f' ≫ l) [IsProper (B.inclusion.map f')]
-    [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    (l : Y' ⟶ Y) (w : k ≫ f = f' ≫ l) [AlgebraicGeometry.IsProper (B.inclusion.map f')]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     (F : Sheaf (SmallEtale.topology B X'.obj X'.property) AddCommGrpCat.{u + 1}) :
     (pushforwardFShriekSquareIso B k f' f l w).hom.app F ≫
         (etalePushforward.{u, u + 1} B f).map ((fShriekToPushforward B k).app F) =
@@ -278,16 +280,16 @@ variable (B : BigEtaleSite.{u}) {X' X Y' Y X'₁ X₁ Y'₁ Y₁ : B.Scheme}
   (b' : Y'₁ ⟶ Y') (l₁ : Y'₁ ⟶ Y₁) (sqY : IsPullback b' l₁ l b)
   (a' : X'₁ ⟶ X') (f'₁ : X'₁ ⟶ Y'₁) (sqX' : IsPullback a' f'₁ f' b')
   (k₁ : X'₁ ⟶ X₁) (w₁ : k₁ ≫ f₁ = f'₁ ≫ l₁) (sqK : IsPullback a' k₁ k a)
-  [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-  [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-  [LocallyOfFiniteType (B.inclusion.map k)]
-  [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-  [LocallyOfFiniteType (B.inclusion.map l)]
-  [IsProper (B.inclusion.map f'₁)] [IsProper (B.inclusion.map f₁)]
-  [IsSeparated (B.inclusion.map k₁)] [LocallyQuasiFinite (B.inclusion.map k₁)]
-  [LocallyOfFiniteType (B.inclusion.map k₁)]
-  [IsSeparated (B.inclusion.map l₁)] [LocallyQuasiFinite (B.inclusion.map l₁)]
-  [LocallyOfFiniteType (B.inclusion.map l₁)]
+  [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
+  [AlgebraicGeometry.IsProper (B.inclusion.map f'₁)] [AlgebraicGeometry.IsProper (B.inclusion.map f₁)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map k₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k₁)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k₁)]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map l₁)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l₁)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l₁)]
 
 /-- **The underived diagram of [Stacks, Tag 0F7F] commutes**, on abelian sheaves: for an abelian
 sheaf `F` on `X'`,
@@ -572,8 +574,8 @@ def etaleDerivedBaseChangeMap {X Y X₁ Y₁ : B.Scheme} (a : X₁ ⟶ X) (f₁ 
 quasi-finite, induces an isomorphism of the functors they induce on unbounded derived categories.
 -/
 def derivedFShriekBaseChangeIso {X Y X' Y' : B.Scheme} (p : X' ⟶ X) (f' : X' ⟶ Y')
-    (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g) [IsSeparated (B.inclusion.map f)]
-    [LocallyQuasiFinite (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f)]
+    (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g) [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
@@ -586,11 +588,11 @@ def derivedFShriekBaseChangeIso {X Y X' Y' : B.Scheme} (p : X' ⟶ X) (f' : X' �
         (etaleModuleLift B Λ (fShriekFunctor.{u, u} B f')).mapDerivedCategory :=
   letI := locallyOfFiniteType_of_isPullback B p f' f g sq
   letI := locallyQuasiFinite_of_isPullback B p f' f g sq
-  Functor.mapDerivedCategoryCompIsoOfCompIso
+  CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (etaleModuleLiftSquareIso B Λ (fShriekFunctor.{u, u} B f) (abPullback.{u, u} B g)
         (abPullback.{u, u} B p) (fShriekFunctor.{u, u} B f')
         (fShriekProperSupportBaseChangeIso B p f' f g sq)) ≪≫
-    (Functor.mapDerivedCategoryCompIsoOfCompIso
+    (CategoryTheory.Functor.mapDerivedCategoryCompIsoOfCompIso
       (Iso.refl (etaleModuleLift B Λ (abPullback.{u, u} B p) ⋙
         etaleModuleLift B Λ (fShriekFunctor.{u, u} B f')))).symm
 
@@ -598,8 +600,8 @@ def derivedFShriekBaseChangeIso {X Y X' Y' : B.Scheme} (p : X' ⟶ X) (f' : X' �
 comparisons of the four exact functors with the localization functors. -/
 lemma derivedFShriekBaseChangeIso_hom_app_Qh {X Y X' Y' : B.Scheme} (p : X' ⟶ X)
     (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-    [IsSeparated (B.inclusion.map f)] [LocallyQuasiFinite (B.inclusion.map f)]
-    [LocallyOfFiniteType (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map f)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
@@ -627,7 +629,7 @@ lemma derivedFShriekBaseChangeIso_hom_app_Qh {X Y X' Y' : B.Scheme} (p : X' ⟶ 
   rw [← etaleModuleLiftSquareIso_hom, homotopySquareHom_hom]
   simp only [etaleModuleLiftFactorsh, derivedFShriekBaseChangeIso, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app,
-    Functor.mapDerivedCategoryCompIso_hom_app_Qh, Functor.mapDerivedCategoryCompIso_inv_app_Qh,
+    CategoryTheory.Functor.mapDerivedCategoryCompIso_hom_app_Qh, CategoryTheory.Functor.mapDerivedCategoryCompIso_inv_app_Qh,
     Category.assoc, Iso.inv_hom_id_app_assoc, homotopySquareIso, Iso.trans_hom, Iso.symm_hom,
     NatTrans.comp_app, Functor.map_comp]
 
@@ -635,11 +637,11 @@ lemma derivedFShriekBaseChangeIso_hom_app_Qh {X Y X' Y' : B.Scheme} (p : X' ⟶ 
 square. -/
 lemma properBaseChangeMap_eq_squareMapOfHom {X' X Y' Y : B.Scheme} (k : X' ⟶ X) (f' : X' ⟶ Y')
     (f : X ⟶ Y) (l : Y' ⟶ Y)
-    (w : k ≫ f = f' ≫ l) [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    (w : k ≫ f = f' ≫ l) [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -702,11 +704,11 @@ theorem properBaseChangeMap_baseChange {X' X Y' Y X'₁ X₁ Y'₁ Y₁ : B.Sche
     (b' : Y'₁ ⟶ Y') (l₁ : Y'₁ ⟶ Y₁) (sqY : IsPullback b' l₁ l b)
     (a' : X'₁ ⟶ X') (f'₁ : X'₁ ⟶ Y'₁) (sqX' : IsPullback a' f'₁ f' b')
     (k₁ : X'₁ ⟶ X₁) (hk₁ : k₁ ≫ a = a' ≫ k) (w₁ : k₁ ≫ f₁ = f'₁ ≫ l₁)
-    [IsProper (B.inclusion.map f')] [IsProper (B.inclusion.map f)]
-    [IsSeparated (B.inclusion.map k)] [LocallyQuasiFinite (B.inclusion.map k)]
-    [LocallyOfFiniteType (B.inclusion.map k)]
-    [IsSeparated (B.inclusion.map l)] [LocallyQuasiFinite (B.inclusion.map l)]
-    [LocallyOfFiniteType (B.inclusion.map l)]
+    [AlgebraicGeometry.IsProper (B.inclusion.map f')] [AlgebraicGeometry.IsProper (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map k)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map k)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map k)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map l)] [AlgebraicGeometry.LocallyQuasiFinite (B.inclusion.map l)]
+    [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map l)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X' Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B X Λ)]
     [HasDerivedCategory.{w} (ModuleSheaf.{u, u, u} B Y' Λ)]
@@ -814,3 +816,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

@@ -45,10 +45,11 @@ sections.
 * [Stacks Project, Tag 08MP](https://stacks.math.columbia.edu/tag/08MP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
+open _root_.CategoryTheory CategoryTheory.Limits
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor commRingImageAdjunction
   commRingImageAdjunction_unit_forget)
 
@@ -158,3 +159,4 @@ noncomputable def FirstOrderThickening.abelian {i : RingedToposHom X Y}
 end Deformation.ToposThickening
 
 end
+end Stacks

@@ -38,17 +38,19 @@ given by their components and the charts appear as the same terms on both sides.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Chart sections along equal morphisms agree under any transport of the inverse images, at a
 chart diagram given by its components. -/
@@ -196,3 +198,4 @@ theorem PrimeDivisor.modulePullbackChartFMap_genericStalk_eq_restrict
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -100,12 +100,12 @@ and the colimit clause of Stacks 0GNB(3) alike. -/
 def HasSurjectivePresentations (R : Sheaf J RingCat.{r}) (Z : C) : Prop :=
   ∀ (N : _root_.SheafOfModules.{max u v r m} R) (I K : Type (max u v r m))
     (P Q : _root_.SheafOfModules.{max u v r m} R)
-    (ι : ∀ _ : I, _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r m}
+    (ι : ∀ _ : I, uliftForPresentation.{u, v, r, r, max u v r m}
       (_root_.SheafOfModules.unit R) ⟶ P)
-    (κ : ∀ _ : K, _root_.SheafOfModules.uliftForPresentation.{u, v, r, r, max u v r m}
+    (κ : ∀ _ : K, uliftForPresentation.{u, v, r, r, max u v r m}
       (_root_.SheafOfModules.unit R) ⟶ Q),
     IsColimit (Cofan.mk P ι) → IsColimit (Cofan.mk Q κ) →
-    ∀ (a : Q ⟶ P) (b : P ⟶ _root_.SheafOfModules.uliftForPresentation.{u, v, r,
+    ∀ (a : Q ⟶ P) (b : P ⟶ uliftForPresentation.{u, v, r,
         max u v r m, max u v r} N) (hab : a ≫ b = 0),
       IsColimit (CokernelCofork.ofπ b hab) → Function.Surjective (b.val.app (op Z))
 
@@ -125,28 +125,28 @@ theorem HasGlobalPresentation.of_isColimit_cokernelCofork {Z : C} (hZ : IsTermin
     (hsurj : HasSurjectivePresentations.{u, v, r, m} R Z)
     {M N T : _root_.SheafOfModules.{max u v r m} R} {f : M ⟶ N} {π : N ⟶ T}
     (hfπ : f ≫ π = 0) (hπ : IsColimit (CokernelCofork.ofπ π hfπ))
-    (hM : M.HasGlobalPresentation) (hN : N.HasGlobalPresentation) :
-    T.HasGlobalPresentation := by
+    (hM : (SheafOfModules.HasGlobalPresentation M)) (hN : (SheafOfModules.HasGlobalPresentation N)) :
+    (SheafOfModules.HasGlobalPresentation T) := by
   obtain ⟨I, K, P, Q, ι, κ, ⟨hP⟩, ⟨hQ⟩, a, b, hab, ⟨hb⟩⟩ := hN
   obtain ⟨I', F, ν, ⟨hF⟩, p, hpepi⟩ := hM.exists_epi_of_isColimit_cofan
   have hs : HasSheafify J AddCommGrpCat.{max u v r m} :=
-    GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v r m, v, u} J
   have hw : J.WEqualsLocallyBijective AddCommGrpCat.{max u v r m} :=
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v r m, u, v} J
   have hfin : PreservesFiniteColimits
-      (_root_.SheafOfModules.uliftForPresentationFunctor.{u, v, r, max u v r m,
+      (uliftForPresentationFunctor.{u, v, r, max u v r m,
         max u v r} (R := R)) :=
-    _root_.SheafOfModules.preservesFiniteColimits_uliftForPresentationFunctor.{u, v, r,
+    preservesFiniteColimits_uliftForPresentationFunctor.{u, v, r,
       max u v m, max u v r}
   have := hpepi
   exact
-    _root_.SheafOfModules.HasGlobalPresentation.of_isColimit_cokernelCofork_of_surjective_val_app
+    of_isColimit_cokernelCofork_of_surjective_val_app
       hP hQ hF hab hb hZ (hsurj _ I K P Q ι κ hP hQ a b hab hb) (p := p)
-      (by rw [← _root_.SheafOfModules.uliftForPresentationMap_comp, hfπ]
-          exact (_root_.SheafOfModules.uliftForPresentationFunctor.{u, v, r, max u v r m,
+      (by rw [← uliftForPresentationMap_comp, hfπ]
+          exact (uliftForPresentationFunctor.{u, v, r, max u v r m,
             max u v r} (R := R)).map_zero _ _)
       (isColimitCoforkMapOfIsColimit'
-        (_root_.SheafOfModules.uliftForPresentationFunctor.{u, v, r, max u v r m, max u v r})
+        (uliftForPresentationFunctor.{u, v, r, max u v r m, max u v r})
         hfπ hπ)
 
 /-- The slice site at `W` has sheafification and satisfies `W = locally bijective` for sheaves of
@@ -154,7 +154,7 @@ abelian groups in the universe of the module sections. -/
 private theorem hasSheafify_and_wEqualsLocallyBijective_over (W : C) :
     HasSheafify (J.over W) AddCommGrpCat.{max u v m} ∧
       (J.over W).WEqualsLocallyBijective AddCommGrpCat.{max u v m} :=
-  ⟨GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, max u v} (J.over W),
+  ⟨CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{max u v m, v, max u v} (J.over W),
     AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{max u v m,
       max u v, v} (J.over W)⟩
 
@@ -171,8 +171,8 @@ theorem hasGlobalPresentation_over_of_isColimit_cokernelCofork (W : C)
     (hsurj : HasSurjectivePresentations.{max u v, v, r, m} (R.over W) (Over.mk (𝟙 W)))
     {M N T : _root_.SheafOfModules.{max u v r m} R} {f : M ⟶ N} {π : N ⟶ T}
     (hfπ : f ≫ π = 0) (hπ : IsColimit (CokernelCofork.ofπ π hfπ))
-    (hM : (M.over W).HasGlobalPresentation) (hN : (N.over W).HasGlobalPresentation) :
-    (T.over W).HasGlobalPresentation := by
+    (hM : (SheafOfModules.HasGlobalPresentation (M.over W))) (hN : (SheafOfModules.HasGlobalPresentation (N.over W))) :
+    (SheafOfModules.HasGlobalPresentation (T.over W)) := by
   obtain ⟨hs, hw⟩ := hasSheafify_and_wEqualsLocallyBijective_over.{u, v, max r m} (J := J) W
   have hz : (_root_.SheafOfModules.overFunctor.{max u v r m} R W).PreservesZeroMorphisms :=
     { map_zero := fun _ _ ↦ rfl }
@@ -204,9 +204,9 @@ theorem isQuasicoherentOnSite_of_coversTop_isColimit_cokernelCofork
       (Over.mk (𝟙 (W i))))
     {M N T : _root_.SheafOfModules.{max u v r m} R} {f : M ⟶ N} {π : N ⟶ T}
     (hfπ : f ≫ π = 0) (hπ : IsColimit (CokernelCofork.ofπ π hfπ))
-    (hM : ∀ i, (M.over (W i)).HasGlobalPresentation)
-    (hN : ∀ i, (N.over (W i)).HasGlobalPresentation) :
-    T.IsQuasicoherentOnSite :=
+    (hM : ∀ i, (SheafOfModules.HasGlobalPresentation (M.over (W i))))
+    (hN : ∀ i, (SheafOfModules.HasGlobalPresentation (N.over (W i)))) :
+    (IsQuasicoherentOnSite T) :=
   isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation T hW fun i ↦
     hasGlobalPresentation_over_of_isColimit_cokernelCofork.{u, v, r, m} (W i) (hsurj i) hfπ hπ
       (hM i) (hN i)
@@ -226,13 +226,13 @@ theorem hasGlobalPresentation_over_of_isColimit (W : C)
     (hsurj : HasSurjectivePresentations.{max u v, v, r, m} (R.over W) (Over.mk (𝟙 W)))
     {K : Type (max u v r m)} [Category.{max u v r m} K]
     {D : K ⥤ _root_.SheafOfModules.{max u v r m} R} {c : Cocone D} (hc : IsColimit c)
-    (hD : ∀ k, ((D.obj k).over W).HasGlobalPresentation) :
-    (c.pt.over W).HasGlobalPresentation := by
+    (hD : ∀ k, (SheafOfModules.HasGlobalPresentation ((D.obj k).over W))) :
+    (SheafOfModules.HasGlobalPresentation (c.pt.over W)) := by
   obtain ⟨hs, hw⟩ := hasSheafify_and_wEqualsLocallyBijective_over.{u, v, max r m} (J := J) W
   have hpc : PreservesColimitsOfSize.{max u v r m, max u v r m}
       (_root_.SheafOfModules.overFunctor.{max u v r m} R W) :=
     overFunctor_preservesColimits.{u, v, r, m} R W
-  exact _root_.SheafOfModules.HasGlobalPresentation.of_isColimit.{max u v, v, r, max u v m}
+  exact SheafOfModules.HasGlobalPresentation.of_isColimit.{max u v, v, r, max u v m}
     (Over.mkIdTerminal (X := W)) hsurj
     (isColimitOfPreserves (_root_.SheafOfModules.overFunctor.{max u v r m} R W) hc) hD
 
@@ -249,8 +249,8 @@ theorem isQuasicoherentOnSite_of_coversTop_isColimit
       (Over.mk (𝟙 (W i))))
     {K : Type (max u v r m)} [Category.{max u v r m} K]
     {D : K ⥤ _root_.SheafOfModules.{max u v r m} R} {c : Cocone D} (hc : IsColimit c)
-    (hD : ∀ (i : I) (k : K), ((D.obj k).over (W i)).HasGlobalPresentation) :
-    c.pt.IsQuasicoherentOnSite :=
+    (hD : ∀ (i : I) (k : K), (SheafOfModules.HasGlobalPresentation ((D.obj k).over (W i)))) :
+    (IsQuasicoherentOnSite c.pt) :=
   isQuasicoherentOnSite_of_coversTop_hasGlobalPresentation c.pt hW fun i ↦
     hasGlobalPresentation_over_of_isColimit.{u, v, r, m} (W i) (hsurj i) hc (hD i)
 

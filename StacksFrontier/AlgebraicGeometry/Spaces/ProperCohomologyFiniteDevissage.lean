@@ -45,12 +45,13 @@ irreducible point set is the scheme-theoretic support of a coherent module with 
 * [Stacks Project, Tag 0732](https://stacks.math.columbia.edu/tag/0732)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 
@@ -59,8 +60,9 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- **Finiteness of cohomology over the global functions of the target.**  For `f : X ⟶ Y` and
@@ -185,7 +187,7 @@ coherent `𝒪_X`-module whose cohomology is finite over `Γ(Y, 𝒪_Y)`.  Then 
 theorem hasFiniteGlobalCohomologyOver_of_witness (f : X ⟶ Y)
     [IsNoetherianRing
       (RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O).obj)]
-    (hZtop : B.Contains (⊤_ Scheme.{u})) (hX : IsNoetherian B S hS hZtop X.obj)
+    (hZtop : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})) (hX : IsNoetherian B S hS hZtop X.obj)
     (hwit : HasCoherentWitnessOnIntegralSubspaces B S hS X (HasFiniteGlobalCohomologyOver B S hS f))
     (M : Modules.{u, u} B S hS X.obj X.property) (hM : IsCoherent B S hS X.obj X.property M) :
     HasFiniteGlobalCohomologyOver B S hS f M :=
@@ -198,3 +200,5 @@ theorem hasFiniteGlobalCohomologyOver_of_witness (f : X ⟶ Y)
 end AlgebraicGeometry.Space
 
 end
+end
+end Stacks

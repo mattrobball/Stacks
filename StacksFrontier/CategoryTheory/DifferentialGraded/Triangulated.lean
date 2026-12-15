@@ -63,6 +63,7 @@ rotated one out of `z[-1]`.
 
 @[expose] public section
 
+namespace Stacks
 namespace DGCategory
 
 open CategoryTheory
@@ -611,3 +612,4 @@ public theorem shifted_connecting_comp_zero_in_K {x y z : A.Obj}
 end GradedSplitShortExact
 
 end DGCategory
+end Stacks

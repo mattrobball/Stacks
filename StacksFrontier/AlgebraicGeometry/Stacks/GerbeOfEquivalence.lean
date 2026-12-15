@@ -23,26 +23,28 @@ attached to an isomorphism of algebraic spaces is such a 1-morphism.
   gerbe.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **An equivalence of algebraic stacks is a gerbe.** If the underlying functor of
 `f : 𝒳 ⟶ 𝒴` is an equivalence of categories, it is an equivalence over the big fppf site
 (Stacks 003Z), and an equivalence over the site makes its source a gerbe over its target. -/
 theorem isGerbeOver_of_isEquivalence {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ 𝒴)
-    (hf : (CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence) : IsGerbeOver B S hS f := by
+    (hf : (CategoryTheory.CatFiberedInGroupoids.homFunctor f.hom).IsEquivalence) : IsGerbeOver B S hS f := by
   obtain ⟨e⟩ := StacksRepresentableCFG.nonempty_isEquivalenceOver_of_isEquivalence
     𝒳.val.isFiberedInGroupoids 𝒴.val.isFiberedInGroupoids _
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) hf
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) hf
   exact CategoryTheory.isGerbeOver_of_isEquivalenceOver _
-    (CatFiberedInGroupoids.homFunctor_comp_p f.hom) e 𝒴.val.isFiberedInGroupoids
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor_comp_p f.hom) e 𝒴.val.isFiberedInGroupoids
 
 /-- **The 1-morphism of algebraic stacks attached to an isomorphism of algebraic spaces has
 underlying functor an equivalence.** The 1-morphisms attached to `e.hom` and `e.inv` compose,
@@ -50,7 +52,7 @@ in either order, to the 1-morphism attached to an identity (`algebraicSpaceStack
 is 2-isomorphic to the identity (`AlgebraicGeometry.Stack.nonempty_twoIso_associatedMap_id`). -/
 theorem isEquivalence_homFunctor_algebraicSpaceStackMap {T G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hT : IsAlgebraicSpace B S hS T) (hG : IsAlgebraicSpace B S hS G) (e : T ≅ G) :
-    (CatFiberedInGroupoids.homFunctor
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor
       (algebraicSpaceStackMap.{u, w} B S hS hT hG e.hom).hom).IsEquivalence := by
   obtain ⟨κT⟩ := nonempty_twoIso_associatedMap_id B S hS T
   obtain ⟨κG⟩ := nonempty_twoIso_associatedMap_id B S hS G
@@ -67,8 +69,8 @@ theorem isEquivalence_homFunctor_algebraicSpaceStackMap {T G : (BigFppfOver B S 
   let iG : algebraicSpaceStackMap.{u, w} B S hS hG hG (𝟙 G) ≅ 𝟙 _ :=
     Bicategory.InducedBicategory.isoMk κG
   exact (CategoryTheory.Equivalence.mk
-    (CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hT hG e.hom).hom)
-    (CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hG hT e.inv).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hT hG e.hom).hom)
+    (CategoryTheory.CatFiberedInGroupoids.homFunctor (algebraicSpaceStackMap.{u, w} B S hS hG hT e.inv).hom)
     (underlyingIso B S hS (eqToIso h₁ ≪≫ iT)).symm
     (underlyingIso B S hS (eqToIso h₂ ≪≫ iG))).isEquivalence_functor
 
@@ -83,3 +85,4 @@ theorem isGerbeOver_algebraicSpaceStackMap {T G : (BigFppfOver B S hS)ᵒᵖ ⥤
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

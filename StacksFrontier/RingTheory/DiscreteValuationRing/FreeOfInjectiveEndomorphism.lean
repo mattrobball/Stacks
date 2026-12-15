@@ -19,9 +19,11 @@ Let `A` be a discrete valuation ring with maximal ideal `𝔪` and let `M` be a 
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace IsDiscreteValuationRing
+open scoped _root_.IsDiscreteValuationRing
 
 variable {A : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
   {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
@@ -47,7 +49,7 @@ theorem range_pow_le_pow_smul_top (φ : M →ₗ[A] M)
 theorem free_of_injective_of_range_le_maximalIdeal_smul (φ : M →ₗ[A] M)
     (hinj : Function.Injective φ) (hrange : LinearMap.range φ ≤ maximalIdeal A • ⊤) :
     Module.Free A M := by
-  obtain ⟨ϖ, hϖ⟩ := exists_irreducible A
+  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible A
   let S : Submodule A M := LinearMap.ker (ϖ • LinearMap.id)
   have hmemS : ∀ m : M, m ∈ S ↔ ϖ • m = 0 := fun m ↦ by simp [S]
   have hφS : ∀ m ∈ S, φ m ∈ S := fun m hm ↦ by
@@ -58,7 +60,7 @@ theorem free_of_injective_of_range_le_maximalIdeal_smul (φ : M →ₗ[A] M)
     Subtype.ext (hinj (congrArg Subtype.val hab))
   have htors : Module.IsTorsionBySet A S (maximalIdeal A : Set A) := by
     intro m a
-    have ha : (a : A) ∈ Ideal.span {ϖ} := (irreducible_iff_uniformizer ϖ).mp hϖ ▸ a.property
+    have ha : (a : A) ∈ Ideal.span {ϖ} := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ ▸ a.property
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp ha
     apply Subtype.ext
     change a.val • m.val = 0
@@ -107,9 +109,10 @@ theorem free_of_injective_of_range_le_maximalIdeal_smul (φ : M →ₗ[A] M)
     by_cases ha : a = 0
     · exact Or.inl ha
     · right
-      obtain ⟨n, u, hu⟩ := associated_pow_irreducible ha hϖ
+      obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.associated_pow_irreducible ha hϖ
       refine hpow n m ?_
       rw [← hu, mul_comm, mul_smul, ham, smul_zero]
   infer_instance
 
 end IsDiscreteValuationRing
+end Stacks

@@ -58,7 +58,7 @@ theorem smoothOfRelativeDimension_coordinateAmbientToBase (R : Type u) [CommRing
     SmoothOfRelativeDimension (m + n) (coordinateAmbientToBase R m n) := by
   let e : MvPolynomial (Fin (m + n)) R ≃ₐ[R] MvPolynomial (Fin m ⊕ Fin n) R :=
     MvPolynomial.renameEquiv R finSumFinEquiv.symm
-  have h := smoothOfRelativeDimension_specMap_C R (m + n)
+  have h := AlgebraicGeometry.smoothOfRelativeDimension_specMap_C R (m + n)
   have he : coordinateAmbientToBase R m n =
       Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom) ≫
         Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin (m + n)) (R := R))) := by
@@ -70,7 +70,7 @@ theorem smoothOfRelativeDimension_coordinateAmbientToBase (R : Type u) [CommRing
   rw [he]
   have : IsIso (Spec.map (CommRingCat.ofHom e.toRingEquiv.toRingHom)) :=
     inferInstanceAs (IsIso (Spec.map e.toRingEquiv.toCommRingCatIso.hom))
-  exact SmoothOfRelativeDimension.etale_comp (m + n) _ _
+  exact AlgebraicGeometry.SmoothOfRelativeDimension.etale_comp (m + n) _ _
 
 variable {S X Z : Scheme.{u}} {f : X ⟶ S} {i : Z ⟶ X}
 
@@ -84,15 +84,15 @@ theorem smoothOfRelativeDimension_ι_comp :
   rw [← c.comm]
   have := smoothOfRelativeDimension_coordinateAmbientToBase c.R c.m c.n
   have : SmoothOfRelativeDimension (c.m + c.n) (coordinateAmbientToBase c.R c.m c.n ≫ c.base) :=
-    SmoothOfRelativeDimension.comp_relativeDimension_zero _ _ _
-  exact SmoothOfRelativeDimension.etale_comp _ _ _
+    AlgebraicGeometry.SmoothOfRelativeDimension.comp_relativeDimension_zero _ _ _
+  exact AlgebraicGeometry.SmoothOfRelativeDimension.etale_comp _ _ _
 
 /-- **On a chart the fibre of `X ⟶ S` has local dimension `m + n`.** -/
 theorem fiberDimension_eq {x : X} (hx : x ∈ c.U) :
     topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((c.m + c.n : ℕ) : WithBot ℕ∞) := by
   have := c.smoothOfRelativeDimension_ι_comp
-  exact (fiberDimensionAt_comp_openImmersion c.U.ι f ⟨x, hx⟩).symm.trans
-    (fiberDimensionAt_eq_of_smoothOfRelativeDimension (c.U.ι ≫ f) (c.m + c.n) ⟨x, hx⟩)
+  exact (AlgebraicGeometry.fiberDimensionAt_comp_openImmersion c.U.ι f ⟨x, hx⟩).symm.trans
+    (AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension (c.U.ι ≫ f) (c.m + c.n) ⟨x, hx⟩)
 
 /-- The coordinate subspace maps to the base as relative affine `m`-space. -/
 theorem coordinateEmbedding_comp_toBase :
@@ -115,15 +115,15 @@ theorem centreFiberDimension_eq [IsClosedImmersion i] {z : Z} (hz : i z ∈ c.U)
       _ = (i ∣_ c.U) ≫ (c.g ≫ coordinateAmbientToBase c.R c.m c.n ≫ c.base) := by
           rw [c.comm, Category.assoc]
       _ = _ := by rw [← Category.assoc _ c.g, ← c.centreMap_comm]; simp only [Category.assoc]
-  have := smoothOfRelativeDimension_specMap_C c.R c.m
+  have := AlgebraicGeometry.smoothOfRelativeDimension_specMap_C c.R c.m
   have : SmoothOfRelativeDimension c.m
       (Spec.map (CommRingCat.ofHom (MvPolynomial.C (σ := Fin c.m) (R := c.R))) ≫ c.base) :=
-    SmoothOfRelativeDimension.comp_relativeDimension_zero _ _ _
+    AlgebraicGeometry.SmoothOfRelativeDimension.comp_relativeDimension_zero _ _ _
   have : SmoothOfRelativeDimension c.m ((i ⁻¹ᵁ c.U).ι ≫ i ≫ f) := by
     rw [hcomp]
-    exact SmoothOfRelativeDimension.etale_comp _ _ _
-  exact (fiberDimensionAt_comp_openImmersion (i ⁻¹ᵁ c.U).ι (i ≫ f) ⟨z, hz⟩).symm.trans
-    (fiberDimensionAt_eq_of_smoothOfRelativeDimension ((i ⁻¹ᵁ c.U).ι ≫ i ≫ f) c.m ⟨z, hz⟩)
+    exact AlgebraicGeometry.SmoothOfRelativeDimension.etale_comp _ _ _
+  exact (AlgebraicGeometry.fiberDimensionAt_comp_openImmersion (i ⁻¹ᵁ c.U).ι (i ≫ f) ⟨z, hz⟩).symm.trans
+    (AlgebraicGeometry.fiberDimensionAt_eq_of_smoothOfRelativeDimension ((i ⁻¹ᵁ c.U).ι ≫ i ≫ f) c.m ⟨z, hz⟩)
 
 end BlowupEtaleChart
 
@@ -230,20 +230,20 @@ theorem comap_centrePieceIdeal_of_le {k : ℕ} (V : X.Opens) (hV : i ⁻¹ᵁ V 
 
 /-- The summand `(c - 1)E_c` of the twisting divisor, as an ideal sheaf on the blowup: the inverse
 image of the `(c - 1)`-st power of the ideal of `Z_c`. -/
-def twistSummand (k : ℕ) : (blowUp i.ker).IdealSheafData :=
-  (centrePieceIdeal f i k ^ (k - 1)).comap (blowUpToBase i.ker)
+def twistSummand (k : ℕ) : (AlgebraicGeometry.blowUp i.ker).IdealSheafData :=
+  (centrePieceIdeal f i k ^ (k - 1)).comap (AlgebraicGeometry.blowUpToBase i.ker)
 
 /-- Over an open of `X`, the summand is computed from the ideal of `Z_c` restricted there. -/
 theorem comap_twistSummand (k : ℕ) (V : X.Opens) :
-    (twistSummand f i k).comap (blowUpToBase i.ker ⁻¹ᵁ V).ι =
-      (((centrePieceIdeal f i k).comap V.ι) ^ (k - 1)).comap (blowUpToBase i.ker ∣_ V) := by
+    (twistSummand f i k).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).ι =
+      (((centrePieceIdeal f i k).comap V.ι) ^ (k - 1)).comap (AlgebraicGeometry.blowUpToBase i.ker ∣_ V) := by
   rw [twistSummand, ← Scheme.IdealSheafData.comap_comp, ← morphismRestrict_ι,
     Scheme.IdealSheafData.comap_comp, Stacks.IdealSheaf.comap_pow]
 
 /-- Over an open of `X` whose trace on `Z` misses `Z_c`, the summand `(c - 1)E_c` is the unit
 ideal. -/
 theorem comap_twistSummand_eq_top {k : ℕ} (V : X.Opens) (hV : i ⁻¹ᵁ V ⊓ centrePiece f i k = ⊥) :
-    (twistSummand f i k).comap (blowUpToBase i.ker ⁻¹ᵁ V).ι = ⊤ := by
+    (twistSummand f i k).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).ι = ⊤ := by
   rw [comap_twistSummand, comap_centrePieceIdeal_eq_top f i V hV,
     ← Scheme.IdealSheafData.one_eq_top, one_pow, Scheme.IdealSheafData.one_eq_top,
     Scheme.IdealSheafData.comap_top]
@@ -278,10 +278,10 @@ theorem exists_open_inf_centrePiece_eq_bot (x : X) :
 
 /-- The supports of the summands `(c - 1)E_c` form a locally finite family in the blowup. -/
 theorem locallyFinite_support_twistSummand :
-    LocallyFinite fun k => ((twistSummand f i k).support : Set (blowUp i.ker)) := by
+    LocallyFinite fun k => ((twistSummand f i k).support : Set (AlgebraicGeometry.blowUp i.ker)) := by
   intro y
-  obtain ⟨V, k₀, hxV, hV⟩ := exists_open_inf_centrePiece_eq_bot f i (blowUpToBase i.ker y)
-  refine ⟨blowUpToBase i.ker ⁻¹ᵁ V, ((blowUpToBase i.ker ⁻¹ᵁ V).isOpen.mem_nhds hxV),
+  obtain ⟨V, k₀, hxV, hV⟩ := exists_open_inf_centrePiece_eq_bot f i (AlgebraicGeometry.blowUpToBase i.ker y)
+  refine ⟨AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V, ((AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).isOpen.mem_nhds hxV),
     (Set.finite_singleton k₀).subset fun k hk ↦ ?_⟩
   by_contra hne
   obtain ⟨w, hw, hwV⟩ := hk
@@ -291,37 +291,37 @@ theorem locallyFinite_support_twistSummand :
 /-- The twisting divisor `𝒟 = Σ_c (c - 1)E_c` on the blowup `X'` of `X` along `Z`, where
 `E_c = b⁻¹(Z_c)` is the part of the exceptional divisor over the piece `Z_c` of the centre of
 codimension `c`. It is the locally finite product of the ideal sheaves `(ℐ_{Z_c}^{c-1})·𝒪_{X'}`. -/
-def blowupTwistDivisor : (blowUp i.ker).IdealSheafData :=
-  Scheme.IdealSheafData.locallyFiniteProd (twistSummand f i)
+def blowupTwistDivisor : (AlgebraicGeometry.blowUp i.ker).IdealSheafData :=
+  AlgebraicGeometry.Scheme.IdealSheafData.locallyFiniteProd (twistSummand f i)
     (locallyFinite_support_twistSummand f i)
 
 /-- The product of a locally finite family whose members all pull back to the unit ideal pulls
 back to the unit ideal. -/
-theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_eq_top
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_eq_top
     {Y W : Scheme.{u}} {ι : Type*} (F : ι → Y.IdealSheafData)
     (hF : LocallyFinite fun k => ((F k).support : Set Y)) (g : W ⟶ Y)
     (h : ∀ k, (F k).comap g = ⊤) :
-    (Scheme.IdealSheafData.locallyFiniteProd F hF).comap g = ⊤ := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.locallyFiniteProd F hF).comap g = ⊤ := by
   rw [← Scheme.IdealSheafData.support_eq_bot_iff]
   ext w
   simp only [Scheme.IdealSheafData.support_comap, TopologicalSpace.Closeds.coe_preimage,
     Set.mem_preimage, TopologicalSpace.Closeds.coe_bot, Set.mem_empty_iff_false, iff_false]
   intro hw
-  have hw' : g w ∈ ((Scheme.IdealSheafData.locallyFiniteProd F hF).support : Set Y) := hw
-  rw [Scheme.IdealSheafData.coe_support_locallyFiniteProd, Set.mem_iUnion] at hw'
+  have hw' : g w ∈ ((AlgebraicGeometry.Scheme.IdealSheafData.locallyFiniteProd F hF).support : Set Y) := hw
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.coe_support_locallyFiniteProd, Set.mem_iUnion] at hw'
   obtain ⟨k, hk⟩ := hw'
   exact not_mem_support_of_comap_eq_top g (h k) w hk
 
 /-- The product of a locally finite family pulls back to the pullback of one member, if all the
 others pull back to the unit ideal. -/
-theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_of_eq_top
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_of_eq_top
     {Y W : Scheme.{u}} {ι : Type*} (F : ι → Y.IdealSheafData)
     (hF : LocallyFinite fun k => ((F k).support : Set Y)) (g : W ⟶ Y) (k₀ : ι)
     (h : ∀ k ≠ k₀, (F k).comap g = ⊤) :
-    (Scheme.IdealSheafData.locallyFiniteProd F hF).comap g = (F k₀).comap g := by
+    (AlgebraicGeometry.Scheme.IdealSheafData.locallyFiniteProd F hF).comap g = (F k₀).comap g := by
   classical
-  rw [Scheme.IdealSheafData.locallyFiniteProd_eq_mul F hF k₀, Stacks.IdealSheaf.comap_mul,
-    Scheme.IdealSheafData.comap_locallyFiniteProd_eq_top _ _ g fun k ↦ ?_,
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.locallyFiniteProd_eq_mul F hF k₀, Stacks.IdealSheaf.comap_mul,
+    AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_eq_top _ _ g fun k ↦ ?_,
     ← Scheme.IdealSheafData.one_eq_top, mul_one]
   by_cases hk : k = k₀
   · subst hk
@@ -330,18 +330,18 @@ theorem _root_.AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_o
 
 /-- Over an open of `X` disjoint from the centre, the twisting divisor is empty. -/
 theorem comap_blowupTwistDivisor_of_disjoint (V : X.Opens) (hV : i ⁻¹ᵁ V = ⊥) :
-    (blowupTwistDivisor f i).comap (blowUpToBase i.ker ⁻¹ᵁ V).ι = ⊤ :=
-  Scheme.IdealSheafData.comap_locallyFiniteProd_eq_top _ _ _ fun k ↦
+    (blowupTwistDivisor f i).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V).ι = ⊤ :=
+  AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_eq_top _ _ _ fun k ↦
     comap_twistSummand_eq_top f i V (by rw [hV, bot_inf_eq])
 
 variable {f i} in
 /-- On a chart, the twisting divisor is `(n - 1)` times the exceptional divisor of the coordinate
 blowup, pulled back along the chart. -/
 theorem BlowupEtaleChart.comap_blowupTwistDivisor (c : BlowupEtaleChart f i) :
-    (blowupTwistDivisor f i).comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
+    (blowupTwistDivisor f i).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
       (coordinateExceptional c.R c.m c.n ^ (c.n - 1)).comap c.blowupMap := by
   have hle : i ⁻¹ᵁ c.U ≤ centrePiece f i c.n := fun w hw ↦ c.centreCodim_eq hw
-  rw [blowupTwistDivisor, Scheme.IdealSheafData.comap_locallyFiniteProd_of_eq_top _ _ _ c.n
+  rw [blowupTwistDivisor, AlgebraicGeometry.Scheme.IdealSheafData.comap_locallyFiniteProd_of_eq_top _ _ _ c.n
       fun k hk ↦ comap_twistSummand_eq_top f i c.U (eq_bot_iff.mpr fun w hw ↦ hk ?_),
     comap_twistSummand, comap_centrePieceIdeal_of_le f i c.U hle, c.ker_comap,
     ← Stacks.IdealSheaf.comap_pow, ← Scheme.IdealSheafData.comap_comp, c.blowupMap_comm,
@@ -352,8 +352,8 @@ variable {f i} in
 /-- On a chart, the twisting divisor is `(n - 1)` times the exceptional divisor of `b`. -/
 theorem BlowupEtaleChart.comap_blowupTwistDivisor_eq_exceptionalIdeal_pow
     (c : BlowupEtaleChart f i) :
-    (blowupTwistDivisor f i).comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
-      (exceptionalIdeal i.ker ^ (c.n - 1)).comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι := by
+    (blowupTwistDivisor f i).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι =
+      (AlgebraicGeometry.exceptionalIdeal i.ker ^ (c.n - 1)).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι := by
   rw [c.comap_blowupTwistDivisor, Stacks.IdealSheaf.comap_pow, Stacks.IdealSheaf.comap_pow,
     c.comap_exceptionalIdeal]
 
@@ -361,34 +361,34 @@ theorem BlowupEtaleChart.comap_blowupTwistDivisor_eq_exceptionalIdeal_pow
 instance isEffectiveCartierDivisor_blowupTwistDivisor :
     Stacks.Divisors.IsEffectiveCartierDivisor (blowupTwistDivisor f i) := by
   let V₀ : X.Opens := ⟨(Set.range i.base)ᶜ, i.isClosedEmbedding.isClosed_range.isOpen_compl⟩
-  let W : Option (BlowupEtaleChart f i) → (blowUp i.ker).Opens := fun
-    | none => blowUpToBase i.ker ⁻¹ᵁ V₀
-    | some c => blowUpToBase i.ker ⁻¹ᵁ c.U
+  let W : Option (BlowupEtaleChart f i) → (AlgebraicGeometry.blowUp i.ker).Opens := fun
+    | none => AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V₀
+    | some c => AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U
   refine Stacks.Chow.GenuineChern.isEffectiveCartierDivisor_of_comap (fun o ↦ (W o).ι) ?_ _
     fun o ↦ ?_
   · refine eq_top_iff.mpr fun y _ ↦ TopologicalSpace.Opens.mem_iSup.mpr ?_
-    by_cases hx : blowUpToBase i.ker y ∈ Set.range i.base
+    by_cases hx : AlgebraicGeometry.blowUpToBase i.ker y ∈ Set.range i.base
     · obtain ⟨z, hz⟩ := hx
       obtain ⟨c, hzc, -⟩ := exists_blowupEtaleChart f i z ⊤ trivial
       refine ⟨some c, ?_⟩
-      change y ∈ (blowUpToBase i.ker ⁻¹ᵁ c.U).ι.opensRange
+      change y ∈ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι.opensRange
       rw [Scheme.Opens.opensRange_ι]
-      change blowUpToBase i.ker y ∈ c.U
+      change AlgebraicGeometry.blowUpToBase i.ker y ∈ c.U
       rwa [← hz]
     · refine ⟨none, ?_⟩
-      change y ∈ (blowUpToBase i.ker ⁻¹ᵁ V₀).ι.opensRange
+      change y ∈ (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V₀).ι.opensRange
       rw [Scheme.Opens.opensRange_ι]
       exact hx
   · cases o with
     | none =>
       change Stacks.Divisors.IsEffectiveCartierDivisor
-        ((blowupTwistDivisor f i).comap (blowUpToBase i.ker ⁻¹ᵁ V₀).ι)
+        ((blowupTwistDivisor f i).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ V₀).ι)
       rw [comap_blowupTwistDivisor_of_disjoint f i V₀
         (eq_bot_iff.mpr fun w hw ↦ hw ⟨w, rfl⟩)]
       exact Stacks.Divisors.isEffectiveCartierDivisor_top
     | some c =>
       change Stacks.Divisors.IsEffectiveCartierDivisor
-        ((blowupTwistDivisor f i).comap (blowUpToBase i.ker ⁻¹ᵁ c.U).ι)
+        ((blowupTwistDivisor f i).comap (AlgebraicGeometry.blowUpToBase i.ker ⁻¹ᵁ c.U).ι)
       rw [c.comap_blowupTwistDivisor_eq_exceptionalIdeal_pow]
       exact Stacks.Blowup.isEffectiveCartierDivisor_comap_of_isOpenImmersion _
         (Stacks.Divisors.isEffectiveCartierDivisor_pow

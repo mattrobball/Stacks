@@ -57,15 +57,17 @@ an equivalence being full, faithful and a left adjoint, and being continuous and
 through the dense-subsite instances its topology comparison provides.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Postcomposition between small étale sites along a *monomorphism* of algebraic spaces is
 fully faithful: a morphism of charts over the target commutes over the source as well, because
@@ -87,7 +89,7 @@ The terminal object of the costructured arrow category at a chart `V ⟶ Y` is t
 theorem smallEtalePostcomp_isLeftAdjoint {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsEtale B S hS f.hom) (hr : yoneda.relativelyRepresentable f.hom) :
     (smallEtalePostcomp B S hS f hf).IsLeftAdjoint := by
-  let Q := MorphismProperty.inverseImage (@Etale.{u}) (BigFppfOver.toScheme B S hS)
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u}) (BigFppfOver.toScheme B S hS)
   let : Q.presheaf.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange Q
   let I := smallEtalePostcomp B S hS f hf
   apply isLeftAdjoint_iff_hasTerminal_costructuredArrow.mpr
@@ -190,3 +192,4 @@ theorem sheafification_smallEtale_openSubspace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

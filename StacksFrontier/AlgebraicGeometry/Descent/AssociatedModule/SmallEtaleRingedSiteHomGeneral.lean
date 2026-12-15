@@ -102,17 +102,19 @@ under that identification because each is the transpose of
 * [Stacks Project, Tag 08H7](https://stacks.math.columbia.edu/tag/08H7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace SmallEtale
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Conjugating a left adjoint along an equivalence on the target -/
 
@@ -213,7 +215,7 @@ public instance opensToSmallEtale_isMorphismOfSites :
     IsMorphismOfSites.{u} (opensToSmallEtale B S hS)
       (Opens.grothendieckTopology ↥S) (topology B S hS) :=
   have _hP₀ : PreservesFiniteLimits (epsilonSmallModelPullback B S hS) :=
-    Functor.preservesFiniteLimits_sheafPullback _ _ _
+    CategoryTheory.Functor.preservesFiniteLimits_sheafPullback _ _ _
   have hL : PreservesFiniteLimits
       (epsilonSmallModelPullback B S hS ⋙ epsilonSmallModelRestrict B S hS) :=
     comp_preservesFiniteLimits _ _
@@ -242,7 +244,7 @@ is the site condition, and with it the morphism of topoi.  No tag is attached he
 registered on that declaration and this one does not restate it. -/
 @[sga "4 VII 4.2.2"]
 public def toZariskiRingedSiteHom :
-    RingedSite.HomGeneral (smallEtaleRingedSite B S hS) S.zariskiRingedSite where
+    RingedSite.HomGeneral (smallEtaleRingedSite B S hS) (AlgebraicGeometry.Scheme.zariskiRingedSite S) where
   u := opensToSmallEtale B S hS
   isMorphismOfSites := opensToSmallEtale_isMorphismOfSites B S hS
   fsharp := commRingStructureMap B S hS
@@ -266,7 +268,7 @@ records as the obstruction to discharging the exactness assertion of Stacks 08H8
 @[sga "4 VII 4.2.2"]
 public abbrev toZariskiToposHom :
     MorphismOfTopoi (Sheaf (smallEtaleRingedSite B S hS).J (Type u))
-      (Sheaf S.zariskiRingedSite.J (Type u)) :=
+      (Sheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).J (Type u)) :=
   (toZariskiRingedSiteHom B S hS).toposHom
 
 /-! ### The pullback of modules along `ε` -/
@@ -337,7 +339,7 @@ public theorem exactFunctor_pullbackModules_toZariskiRingedSiteHom
     PreservesFiniteLimits
       (Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
         (X := (smallEtaleRingedSite B S hS).toRingedTopos)
-        (Y := S.zariskiRingedSite.toRingedTopos)
+        (Y := (AlgebraicGeometry.Scheme.zariskiRingedSite S).toRingedTopos)
         (toZariskiRingedSiteHom B S hS).toRingedToposHom.toRingedToposModulesHom) :=
   ((exactFunctor_iff _).mp
     (Stacks.Sheaves.RingedToposModules.pullbackModules_exact_of_isFlatMap
@@ -348,3 +350,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

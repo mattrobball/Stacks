@@ -52,25 +52,27 @@ on the summands indexed by a subset `J ⊆ I` and zero on the others.
 * [Stacks Project, Tag 000J](https://stacks.math.columbia.edu/tag/000J)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.Cardinal
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigFppfSite.{u})
 
 /-- `Spec ℤ`, the terminal object of the big fppf site over `Spec ℤ`. -/
-abbrev cutoffFreeBaseObject : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal :=
+abbrev cutoffFreeBaseObject : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   Over.mk (𝟙 (B.obj B.contains_terminal))
 
 /-- `Spec ℤ`, the terminal object of the site over `Spec ℤ`, as an algebraic space. -/
-abbrev cutoffFreeBaseSpace : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal :=
+abbrev cutoffFreeBaseSpace : AlgebraicSpaces B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
   (schemeSpaceFunctor B _ _).obj (cutoffFreeBaseObject B)
 
 /-- An index set whose cardinality is the cutoff of the site. -/
@@ -83,28 +85,28 @@ theorem isInvertibleModule_unit_cutoffFreeBaseSpace :
 
 /-- The structure sheaf of `Spec ℤ` is of finite presentation. -/
 theorem isFinitePresentationOnSite_unit_cutoffFreeBaseSpace :
-    (SheafOfModules.unit _ : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
-      (cutoffFreeBaseSpace B).property).IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (SheafOfModules.unit _ : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
+      (cutoffFreeBaseSpace B).property)) :=
   isFinitePresentationOnSite_of_isInvertibleModule _ (isInvertibleModule_unit_cutoffFreeBaseSpace B)
 
 /-- The structure sheaf of `Spec ℤ` is quasi-coherent. -/
 theorem isQuasicoherentOnSite_unit_cutoffFreeBaseSpace :
-    (SheafOfModules.unit _ : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
-      (cutoffFreeBaseSpace B).property).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.unit _ : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
+      (cutoffFreeBaseSpace B).property)) :=
   have := isFinitePresentationOnSite_unit_cutoffFreeBaseSpace B
   SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentationOnSite _
 
 /-- A free module on `Spec ℤ` is quasi-coherent: it is a direct sum of copies of the structure
 sheaf (Stacks 03M1). -/
 theorem isQuasicoherentOnSite_free_cutoffFreeBaseSpace (I : Type u) :
-    (SheafOfModules.free I : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
-      (cutoffFreeBaseSpace B).property).IsQuasicoherentOnSite :=
+    (SheafOfModules.IsQuasicoherentOnSite (SheafOfModules.free I : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
+      (cutoffFreeBaseSpace B).property)) :=
   isQuasicoherentOnSite_of_isColimit_cofan B _ _ _ _ (SheafOfModules.freeCofan I)
     (SheafOfModules.isColimitFreeCofan I) fun _ => isQuasicoherentOnSite_unit_cutoffFreeBaseSpace B
 
 /-- **The situation `(𝟙 : Spec ℤ ⟶ Spec ℤ, ⊕_{i ∈ I} 𝒪, 𝒪)` with `#I` the cutoff of the site.**
 -/
-def freeOfCutoffHomSituation : HomSituation B (⊤_ Scheme.{u}) B.contains_terminal where
+def freeOfCutoffHomSituation : HomSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal where
   X := cutoffFreeBaseSpace B
   base := cutoffFreeBaseSpace B
   f := 𝟙 _
@@ -122,7 +124,7 @@ theorem isFinitePresentation_freeOfCutoffHomSituation :
 
 /-- The target module of the situation is of finite presentation. -/
 theorem isFinitePresentationOnSite_freeOfCutoffHomSituation_G :
-    (freeOfCutoffHomSituation B).G.IsFinitePresentationOnSite :=
+    (SheafOfModules.IsFinitePresentationOnSite (freeOfCutoffHomSituation B).G) :=
   isFinitePresentationOnSite_unit_cutoffFreeBaseSpace B
 
 /-- The target module of the situation is flat over the base. -/
@@ -146,8 +148,8 @@ theorem hasProperSupport_freeOfCutoffHomSituation_G :
 /-! ### The relative Hom functor is not an algebraic space -/
 
 /-- `Spec ℤ` is nonempty. -/
-instance nonempty_terminalScheme : Nonempty (⊤_ Scheme.{u}) :=
-  ⟨(terminal.from (Spec (.of (ULift.{u} ℤ)))).base (Nonempty.some inferInstance)⟩
+instance nonempty_terminalScheme : Nonempty (⊤_ AlgebraicGeometry.Scheme.{u}) :=
+  ⟨(terminal.from (AlgebraicGeometry.Spec (.of (ULift.{u} ℤ)))).base (Nonempty.some inferInstance)⟩
 
 /-- The identity of the structure sheaf of `Spec ℤ` is not zero: its value on the identity chart
 is the identity of the nonzero ring `Γ(Spec ℤ)`. -/
@@ -157,10 +159,10 @@ theorem id_unit_ne_zero_cutoffFreeBaseSpace :
   intro h
   let U := idChart B _ B.contains_terminal (cutoffFreeBaseObject B)
   let x : ((SheafOfModules.unit _ : Modules.{u, u} B _ _ (cutoffFreeBaseSpace B).obj
-      (cutoffFreeBaseSpace B).property).val.obj (op U) : Type u) := (1 : Γ(⊤_ Scheme.{u}, ⊤))
-  have : Nonempty (⊤ : (⊤_ Scheme.{u}).Opens) :=
+      (cutoffFreeBaseSpace B).property).val.obj (op U) : Type u) := (1 : Γ(⊤_ AlgebraicGeometry.Scheme.{u}, ⊤))
+  have : Nonempty (⊤ : (⊤_ AlgebraicGeometry.Scheme.{u}).Opens) :=
     ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
-  exact one_ne_zero (α := Γ(⊤_ Scheme.{u}, ⊤)) (congrArg (fun φ => (φ.val.app (op U)).hom x) h)
+  exact one_ne_zero (α := Γ(⊤_ AlgebraicGeometry.Scheme.{u}, ⊤)) (congrArg (fun φ => (φ.val.app (op U)).hom x) h)
 
 variable {B} in
 /-- The homomorphism `⊕_{i ∈ I} 𝒪 ⟶ 𝒪` which is the identity on the summands indexed by `J`
@@ -205,8 +207,8 @@ theorem injective_homAt_freeOfCutoffTestScheme :
     fun _ _ h => indicatorHom_injective B _ (P.map_injective h)⟩
 
 /-- `Spec ℤ`, as an object of the big affine fppf site over `Spec ℤ`. -/
-abbrev cutoffFreeBaseAffineObject : BigAffineFppf B (⊤_ Scheme.{u}) B.contains_terminal :=
-  ⟨cutoffFreeBaseObject B, inferInstanceAs (IsAffine (⊤_ Scheme.{u}))⟩
+abbrev cutoffFreeBaseAffineObject : BigAffineFppf B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal :=
+  ⟨cutoffFreeBaseObject B, inferInstanceAs (AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}))⟩
 
 /-- **The relative Hom functor out of a free module of rank the cutoff is not an algebraic space
 affine over the base.** For `X = B = Spec ℤ`, `f = 𝟙`, `G = 𝒪` and `F = ⊕_{i ∈ I} 𝒪` with `#I`
@@ -224,9 +226,9 @@ theorem not_isAffineAlgebraicSpaceOverBase_freeOfCutoffHomSituation
   obtain ⟨W, p', q, hpb⟩ := hp (cutoffFreeBaseAffineObject B) (𝟙 _)
   have : IsIso p' := hpb.isIso_fst_of_isIso (IsIso.id _)
   let W' := (BigAffineFppf.inclusion B _ _).obj W
-  have : IsAffine ((BigFppfOver.toScheme B _ _).obj W') := W.property
-  have : IsAffine ((BigFppfOver.toScheme B _ _).obj Z) :=
-    inferInstanceAs (IsAffine (⊤_ Scheme.{u}))
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj W') := W.property
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj Z) :=
+    inferInstanceAs (AlgebraicGeometry.IsAffine (⊤_ AlgebraicGeometry.Scheme.{u}))
   -- the value of `Hom(F, G)` at `T₀` is the points of `H` over `T₀`
   let e₁ : (freeOfCutoffHomSituation B).homAt T₀ ≃ ULift.{u + 1} (spacePointsOverObj p T₀) :=
     (c.app (op T₀)).symm.toEquiv
@@ -239,7 +241,7 @@ theorem not_isAffineAlgebraicSpaceOverBase_freeOfCutoffHomSituation
     fun m => ((BigFppfOver.toScheme B _ _).map m).appTop.hom
   have hφ : Function.Injective φ := fun _ _ h =>
     (BigFppfOver.toScheme B _ _).map_injective
-      (ext_of_isAffine (CommRingCat.hom_ext (RingHom.coe_inj h)))
+      (AlgebraicGeometry.ext_of_isAffine (CommRingCat.hom_ext (RingHom.coe_inj h)))
   let k : Set (CutoffIndex B) → (Γ((BigFppfOver.toScheme B _ _).obj W', ⊤) →
       Γ((BigFppfOver.toScheme B _ _).obj Z, ⊤)) :=
     fun J => φ (e₂ (e₁ (g J)).down.val)
@@ -247,11 +249,11 @@ theorem not_isAffineAlgebraicSpaceOverBase_freeOfCutoffHomSituation
     hg (e₁.injective (ULift.ext (Subtype.ext (e₂.injective (hφ h)))))
   have hle := mk_le_of_injective hk
   rw [mk_set, ← power_def, mk_out] at hle
-  have hsections : ∀ (V : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)
-      [IsAffine ((BigFppfOver.toScheme B _ _).obj V)],
+  have hsections : ∀ (V : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
+      [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B _ _).obj V)],
       #Γ((BigFppfOver.toScheme B _ _).obj V, ⊤) < B.cutoff := fun V =>
-    (Scheme.mk_sections_le_size _ ⟨⊤, isAffineOpen_top _⟩).trans_lt V.left.property
-  exact (hle.trans_lt (power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff
+    (Scheme.mk_sections_le_size _ ⟨⊤, AlgebraicGeometry.isAffineOpen_top _⟩).trans_lt V.left.property
+  exact (hle.trans_lt (Cardinal.power_lt_of_isStrongPrelimit B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit (hsections Z) (hsections W'))).not_ge (cantor B.cutoff).le
 
 /-- **The first assertion of Stacks 08K6, for an arbitrary quasi-coherent `F`, fails on every big
@@ -260,9 +262,9 @@ fppf site.** There is a relative Hom situation over `Spec ℤ` with `f` of finit
 relative Hom functor is not an algebraic space affine over the base: the situation
 `(𝟙 : Spec ℤ ⟶ Spec ℤ, ⊕_{i ∈ I} 𝒪, 𝒪)` with `#I` the cutoff of the site. -/
 theorem exists_homSituation_not_isAffineAlgebraicSpaceOverBase :
-    ∃ (s : HomSituation B (⊤_ Scheme.{u}) B.contains_terminal)
+    ∃ (s : HomSituation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)
       (hfp : IsFinitePresentation B _ _ s.f.hom),
-      s.G.IsFinitePresentationOnSite ∧ IsFlatOver B _ _ s.X.property s.f.hom s.G ∧
+      (SheafOfModules.IsFinitePresentationOnSite s.G) ∧ IsFlatOver B _ _ s.X.property s.f.hom s.G ∧
       HasProperSupport B _ _ s.X.property s.base.property s.f.hom
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ _ hfp.1)
         ((SheafOfModules.toSheaf _).obj s.G) ∧
@@ -278,9 +280,9 @@ statement "in Situation 08JT, if `f` is of finite presentation and `G` is of fin
 flat over `B`, with support proper over `B`, then `Hom(F, G)` is an algebraic space affine over
 `B`", quantified over all situations (so over all quasi-coherent `F`), does not hold. -/
 theorem not_forall_isAffineAlgebraicSpaceOverBase :
-    ¬ ∀ (S : Scheme.{u}) (hS : B.Contains S) (s : HomSituation B S hS)
+    ¬ ∀ (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (s : HomSituation B S hS)
       (hc : ModulePushforwardCoherence B S hS) (hfp : IsFinitePresentation B S hS s.f.hom),
-      s.G.IsFinitePresentationOnSite → IsFlatOver B S hS s.X.property s.f.hom s.G →
+      (SheafOfModules.IsFinitePresentationOnSite s.G) → IsFlatOver B S hS s.X.property s.f.hom s.G →
       HasProperSupport B S hS s.X.property s.base.property s.f.hom
         (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hfp.1)
         ((SheafOfModules.toSheaf _).obj s.G) →
@@ -294,3 +296,4 @@ theorem not_forall_isAffineAlgebraicSpaceOverBase :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

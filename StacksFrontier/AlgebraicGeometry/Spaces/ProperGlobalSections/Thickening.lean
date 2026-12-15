@@ -13,8 +13,8 @@ For an algebraic space `X` over `Spec A` and an ideal `I ⊆ A`, the quotient
 global sections are the global functions of that closed subspace.
 -/
 
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
-attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] Stacks.AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
@@ -27,83 +27,83 @@ namespace AlgebraicGeometry.Space
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Cohomology.SiteModules
 open Stacks.Sheaves.RingedToposModules (fSharpSet pushforwardModules)
-open CategoryTheory.Sheaf (terminalHomEquivSections)
+open _root_.Stacks.CategoryTheory.Sheaf (terminalHomEquivSections)
 
 section StructureProjection
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B S hS X.obj)
 
 /-- **Global sections of the structure projection of a closed subspace are restriction of
 functions**: the structure projection `𝒪_X ⟶ i_*𝒪_Z` on global sections, followed by the
 identification `Γ(X, i_*𝒪_Z) = Γ(Z, 𝒪_Z)` of Stacks 0732, is the ring map
 `Γ(X, 𝒪_X) ⟶ Γ(Z, 𝒪_Z)` induced by the inclusion. -/
-theorem globalSectionsPushforwardIsoSite_hom_structureProjection
-    (s : (SheafOfModules.unit (structureRingSheaf B S hS X)).sections) :
-    (((globalSectionsPushforwardIsoSite B S hS (subspaceInclusion B S hS X Z)).hom.app
-        (SheafOfModules.unit (structureRingSheaf B S hS ⟨Z.val.toFunctor, Z.property.1⟩))).hom
-      (SheafOfModules.sectionsMap (structureProjection B S hS X Z) s)).val =
-      (globalSectionsRingHomSite B S hS (subspaceInclusion B S hS X Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardIsoSite_hom_structureProjection
+    (s : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS X)).sections) :
+    (((Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardIsoSite B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).hom.app
+        (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS ⟨Z.val.toFunctor, Z.property.1⟩))).hom
+      (SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Space.structureProjection B S hS X Z) s)).val =
+      (Stacks.AlgebraicGeometry.Space.globalSectionsRingHomSite B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
           ⟨s.val, s.property⟩).val := by
-  refine (congrArg Subtype.val (globalSectionsPushforwardIsoSite_hom_app_apply
-    (subspaceInclusion B S hS X Z) (SheafOfModules.unit _)
-    (SheafOfModules.sectionsMap (structureProjection B S hS X Z) s))).trans ?_
+  refine (congrArg Subtype.val (Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardIsoSite_hom_app_apply
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z) (SheafOfModules.unit _)
+    (SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Space.structureProjection B S hS X Z) s))).trans ?_
   have key : (terminalHomEquivSections _).symm
-        (modulePushforwardSectionsEquivToposPushforward (subspaceInclusion B S hS X Z)
-          (SheafOfModules.unit (structureRingSheaf B S hS ⟨Z.val.toFunctor, Z.property.1⟩))
-          (SheafOfModules.sectionsMap (structureProjection B S hS X Z) s)) =
-      Sheaf.ringSectionHom
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardSectionsEquivToposPushforward (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
+          (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B S hS ⟨Z.val.toFunctor, Z.property.1⟩))
+          (SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Space.structureProjection B S hS X Z) s)) =
+      Stacks.CategoryTheory.Sheaf.ringSectionHom
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
           ⟨s.val, s.property⟩ ≫
-        fSharpSet (smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z)) := by
-    refine CategoryTheory.Sheaf.hom_ext_sections fun V p => ?_
-    exact (congrArg (fun φ => (CategoryTheory.Sheaf.sectionsFunctor _ V).map
-      (Sheaf.ringSectionHom
-        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
+        fSharpSet (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) := by
+    refine Stacks.CategoryTheory.Sheaf.hom_ext_sections fun V p => ?_
+    exact (congrArg (fun φ => (Stacks.CategoryTheory.Sheaf.sectionsFunctor _ V).map
+      (Stacks.CategoryTheory.Sheaf.ringSectionHom
+        (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
         ⟨s.val, s.property⟩ ≫ φ) p)
-      (fSharpSet_smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z))).symm
+      (Stacks.AlgebraicGeometry.Space.fSharpSet_smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))).symm
   have h := ringSectionHom_globalSectionsRingHom
-    (smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z)) ⟨s.val, s.property⟩
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) ⟨s.val, s.property⟩
   refine (congrArg (fun φ => (terminalHomEquivSections _
-    ((smallEtaleRingedToposModulesHom B S hS
-        (subspaceInclusion B S hS X Z)).toToposHom.pushforwardTerminalHomEquiv
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).toToposHom.pushforwardTerminalHomEquiv
       _ φ)).val) key).trans ?_
-  change (terminalHomEquivSections (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O))
-    ((smallEtaleRingedToposModulesHom B S hS
-        (subspaceInclusion B S hS X Z)).toToposHom.pushforwardTerminalHomEquiv
-      (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O))
-      (Sheaf.ringSectionHom
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS X).O)
+  change (terminalHomEquivSections (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O))
+    ((Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).toToposHom.pushforwardTerminalHomEquiv
+      (Stacks.CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O))
+      (Stacks.CategoryTheory.Sheaf.ringSectionHom
+          (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O)
           ⟨s.val, s.property⟩ ≫
-        fSharpSet (smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z))))).val =
-      (globalSectionsRingHom (smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z))
+        fSharpSet (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))))).val =
+      (globalSectionsRingHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
         ⟨s.val, s.property⟩).val
-  exact (congrArg (fun φ => (terminalHomEquivSections (Sheaf.ringSheaf
+  exact (congrArg (fun φ => (terminalHomEquivSections (Stacks.CategoryTheory.Sheaf.ringSheaf
     (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O))
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O))
     φ).val) h).symm
 
 /-- **The structure projection `𝒪_X ⟶ i_*𝒪_Z` of a closed subspace is the canonical morphism
 `1 ⟶ i_*1` of the morphism of small étale ringed topoi**, read through the comparison of the two
 spellings of the direct image. -/
-theorem pushforwardUnitSection_comp_modulePushforwardIso_hom :
-    pushforwardUnitSection (smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z)) ≫
-        (modulePushforwardIso B S hS (subspaceInclusion B S hS X Z)).hom.app
+theorem _root_.Stacks.AlgebraicGeometry.Space.pushforwardUnitSection_comp_modulePushforwardIso_hom :
+    pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)) ≫
+        (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)).hom.app
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O)) =
-      structureProjection B S hS X Z := by
+            (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O)) =
+      Stacks.AlgebraicGeometry.Space.structureProjection B S hS X Z := by
   have h := moduleSheafFunctor_map_pushforwardUnitSection
-    (smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z))
-  have h2 := fSharpSet_smallEtaleRingedToposModulesHom B S hS (subspaceInclusion B S hS X Z)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))
+  have h2 := Stacks.AlgebraicGeometry.Space.fSharpSet_smallEtaleRingedToposModulesHom B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ?_)
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-  refine (modulePushforwardIso_hom_app_val_app B S hS (subspaceInclusion B S hS X Z)
+  refine (Stacks.AlgebraicGeometry.Space.modulePushforwardIso_hom_app_val_app B S hS (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z)
     (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O)) U
-    ((pushforwardUnitSection (smallEtaleRingedToposModulesHom B S hS
-      (subspaceInclusion B S hS X Z))).val.app U x)).trans ?_
+      (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS ⟨Z.val.toFunctor, Z.property.1⟩).O)) U
+    ((pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B S hS X Z))).val.app U x)).trans ?_
   exact (congrArg (fun φ => φ.hom.app U x) h).trans (congrArg (fun φ => φ.hom.app U x) h2)
 
 end StructureProjection
@@ -138,8 +138,8 @@ variable {X : AlgebraicGeometry.RingedSite.{u₁, v, w}}
   (τ₀ : φ.toToposHom.pushforward ⋙ ψ.toToposHom.pushforward ⟶ χ.toToposHom.pushforward)
   (τ : pushforwardModules φ ⋙ pushforwardModules ψ ⟶ pushforwardModules χ)
   (hτ : ∀ N : SheafOfModules.{w} (ringSheaf X.O),
-    (Sheaf.moduleSheafFunctor (ringSheaf Z.O)).map (τ.app N) =
-      τ₀.app (Sheaf.moduleSheaf (ringSheaf X.O) N))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (ringSheaf Z.O)).map (τ.app N) =
+      τ₀.app (CategoryTheory.Sheaf.moduleSheaf (ringSheaf X.O) N))
 
 include hτ
 
@@ -207,40 +207,40 @@ open Stacks.Sheaves.RingedToposModules (fSharpSet pushforwardModules)
 
 section TransitionsSpaces
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- The unit module of the small étale ringed topos of an algebraic space. -/
-abbrev toposUnit (Y : AlgebraicSpaces B S hS) :=
-  SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedTopos B S hS Y).O)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.toposUnit (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) :=
+  SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS Y).O)
 
 /-- The identification of global sections of a direct image, on a section given by a morphism out
 of the free module of rank one, is the comparison of Stacks 0732 for the morphism of ringed topoi.
 -/
-theorem globalSectionsPushforwardIsoSite_hom_unitHomEquiv {X Y : AlgebraicSpaces B S hS}
+theorem _root_.Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardIsoSite_hom_unitHomEquiv {X Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS}
     (f : Y ⟶
-        X) (N : Modules.{u, u} B S hS Y.obj Y.property) (Q : Modules.{u, u} B S hS X.obj X.property)
-    (c : SheafOfModules.unit _ ⟶ Q) (d : Q ⟶ (modulePushforward B S hS f).obj N) :
-    ((globalSectionsPushforwardIsoSite B S hS f).hom.app N).hom
+        X) (N : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property) (Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property)
+    (c : SheafOfModules.unit _ ⟶ Q) (d : Q ⟶ (Stacks.AlgebraicGeometry.Space.modulePushforward B S hS f).obj N) :
+    ((Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardIsoSite B S hS f).hom.app N).hom
         (SheafOfModules.sectionsMap d (SheafOfModules.unitHomEquiv Q c)) =
-      globalSectionsPushforwardEquiv (smallEtaleRingedToposModulesHom B S hS f) N
-        (SheafOfModules.unitHomEquiv _ (c ≫ d ≫ (modulePushforwardIso B S hS f).inv.app N)) :=
+      globalSectionsPushforwardEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS f) N
+        (SheafOfModules.unitHomEquiv _ (c ≫ d ≫ (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B S hS f).inv.app N)) :=
   rfl
 
 /-- A bookkeeping identity in a category: moving an isomorphism across an equation. -/
-theorem comp_comp_eq_of_comp_eq {C : Type*} [Category C] {a q m n : C} (p : a ⟶ q) (c : q ⟶ m)
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_comp_eq_of_comp_eq {C : Type*} [Category C] {a q m n : C} (p : a ⟶ q) (c : q ⟶ m)
     (P : a ⟶ n) (e : n ⟶ m) (einv : m ⟶ n) (he : e ≫ einv = 𝟙 _) (h : p ≫ c = P ≫ e) :
     p ≫ c ≫ einv = P := by
   rw [← Category.assoc, h, Category.assoc, he, Category.comp_id]
 
 /-- A bookkeeping identity in a category: cancelling two isomorphisms inside a composite. -/
-theorem comp_cancel_two_isos {C : Type*} [Category C] {a q' _q m' m n' n : C} (b : a ⟶ q')
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_cancel_two_isos {C : Type*} [Category C] {a q' _q m' m n' n : C} (b : a ⟶ q')
     (c' : q' ⟶ m') (c'inv : m' ⟶ q') (hc' : c' ≫ c'inv = 𝟙 _) (e' : m' ⟶ n') (e'inv : n' ⟶ m')
     (he' : e' ≫ e'inv = 𝟙 _) (x : q' ⟶ m) (y : m ⟶ n) :
     (b ≫ c' ≫ e') ≫ e'inv ≫ c'inv ≫ x ≫ y = b ≫ x ≫ y := by
   simp only [Category.assoc, reassoc_of% he', reassoc_of% hc']
 
 /-- A bookkeeping identity in a category: the transition condition, from its factors. -/
-theorem comp_transition_eq {C : Type*} [Category C] {a q' q m' m n' n : C} (P' : a ⟶ n')
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_transition_eq {C : Type*} [Category C] {a q' q m' m n' n : C} (P' : a ⟶ n')
     (P : a ⟶ n) (p' : a ⟶ q') (p : a ⟶ q) (qq : q' ⟶ q) (hq : p' ≫ qq = p)
     (c' : q' ⟶ m') (c'inv : m' ⟶ q') (hc'i : c' ≫ c'inv = 𝟙 _) (c : q ⟶ m)
     (e' : n' ⟶ m') (e'inv : m' ⟶ n') (_he'i : e'inv ≫ e' = 𝟙 _) (e : n ⟶ m) (einv : m ⟶ n)
@@ -253,280 +253,280 @@ end TransitionsSpaces
 
 section Thickening
 
-variable (A : Type u) [CommRing A] {B : BigFppfSite.{u}} {hA : B.Contains (Spec (.of A))}
-  (X : AlgebraicSpaces B (Spec (.of A)) hA) (I : Ideal A)
+variable (A : Type u) [CommRing A] {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {hA : B.Contains (Spec (.of A))}
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA) (I : Ideal A)
 
 /-- The ideal `(I · 𝒪_X)ⁿ⁺¹` of `𝒪_X`. -/
-abbrev thickeningIdeal (n : ℕ) :
-    (SheafOfModules.unit (structureRingSheaf B (Spec (.of A)) hA X)).Submodule :=
-  idealPowerMultiple B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) (n + 1)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.thickeningIdeal (n : ℕ) :
+    (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA X)).Submodule :=
+  Stacks.AlgebraicGeometry.Space.idealPowerMultiple B (Spec (.of A)) hA X.obj X.property (Stacks.AlgebraicGeometry.Space.baseIdealSheaf A X I) (n + 1)
     (SheafOfModules.unit _)
 
 /-- The ideal `(I · 𝒪_X)ⁿ⁺¹` is quasi-coherent. -/
-theorem isQuasicoherentOnSite_thickeningIdeal (n : ℕ) :
-    (thickeningIdeal A X I n).toSheafOfModules.IsQuasicoherentOnSite :=
-  isQuasicoherentOnSite_idealPowerMultiple B (Spec
+theorem _root_.Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_thickeningIdeal (n : ℕ) :
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite (Stacks.AlgebraicGeometry.Space.thickeningIdeal A X I n).toSheafOfModules) :=
+  Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_idealPowerMultiple B (Spec
       (.of A)) hA X.obj X.property _ (SheafOfModules.unit _)
     inferInstance
-    (isQuasicoherentOnSite_baseIdealSheaf A X I) (n + 1)
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_baseIdealSheaf A X I) (n + 1)
 
 /-- **The `n`-th infinitesimal thickening** `X ×_{Spec A} Spec(A/Iⁿ⁺¹)`, as the closed subspace of
 `X` cut out by `(I · 𝒪_X)ⁿ⁺¹` (Stacks 03MB). -/
-noncomputable def thickening (n : ℕ) : ClosedSubspaces B (Spec (.of A)) hA X.obj :=
-  (exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B (Spec (.of A)) hA X _
-    (isQuasicoherentOnSite_thickeningIdeal A X I n)).choose
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.thickening (n : ℕ) : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA X.obj :=
+  (Stacks.AlgebraicGeometry.Space.exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B (Spec (.of A)) hA X _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_thickeningIdeal A X I n)).choose
 
 /-- The defining ideal of the `n`-th thickening is `(I · 𝒪_X)ⁿ⁺¹`. -/
-theorem definingIdealSheaf_thickening (n : ℕ) :
-    definingIdealSheaf B (Spec (.of A)) hA X (thickening A X I n) = thickeningIdeal A X I n :=
-  (exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B (Spec (.of A)) hA X _
-    (isQuasicoherentOnSite_thickeningIdeal A X I n)).choose_spec
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealSheaf_thickening (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.definingIdealSheaf B (Spec (.of A)) hA X (Stacks.AlgebraicGeometry.Space.thickening A X I n) = Stacks.AlgebraicGeometry.Space.thickeningIdeal A X I n :=
+  (Stacks.AlgebraicGeometry.Space.exists_definingIdealSheaf_eq_of_isQuasicoherentOnSite B (Spec (.of A)) hA X _
+    (Stacks.AlgebraicGeometry.Space.isQuasicoherentOnSite_thickeningIdeal A X I n)).choose_spec
 
 /-- For `m ≤ n`, the `m`-th thickening is contained in the `n`-th. -/
-theorem thickening_le {m n : ℕ} (h : m ≤ n) : (thickening A X I m).val ≤ (thickening A X I n).val :=
-  le_of_forall_definingIdealAt_le B (Spec (.of A)) hA X _ _ fun U _ => by
-    rw [← definingIdealSheaf_obj, ← definingIdealSheaf_obj, definingIdealSheaf_thickening,
-      definingIdealSheaf_thickening]
-    exact idealPowerMultiple_antitone B (Spec (.of A)) hA X.obj X.property _ (Nat.succ_le_succ
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickening_le {m n : ℕ} (h : m ≤ n) : (Stacks.AlgebraicGeometry.Space.thickening A X I m).val ≤ (Stacks.AlgebraicGeometry.Space.thickening A X I n).val :=
+  Stacks.AlgebraicGeometry.Space.le_of_forall_definingIdealAt_le B (Spec (.of A)) hA X _ _ fun U _ => by
+    rw [← Stacks.AlgebraicGeometry.Space.definingIdealSheaf_obj, ← Stacks.AlgebraicGeometry.Space.definingIdealSheaf_obj, Stacks.AlgebraicGeometry.Space.definingIdealSheaf_thickening,
+      Stacks.AlgebraicGeometry.Space.definingIdealSheaf_thickening]
+    exact Stacks.AlgebraicGeometry.Space.idealPowerMultiple_antitone B (Spec (.of A)) hA X.obj X.property _ (Nat.succ_le_succ
         h) _ (op U)
 
 /-- The cokernel of the inclusion of an ideal equal to the defining ideal of a closed subspace is
 the direct image of the structure sheaf of the subspace. -/
-noncomputable def cokernelIsoOfDefiningIdealSheafEq {Y : AlgebraicSpaces B (Spec (.of A)) hA}
-    (Z : ClosedSubspaces B (Spec (.of A)) hA Y.obj)
-    (N : (SheafOfModules.unit (structureRingSheaf B (Spec (.of A)) hA Y)).Submodule)
-    (h : definingIdealSheaf B (Spec (.of A)) hA Y Z = N) :
-    cokernel (C := Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property) N.ι ≅
-      pushforwardStructureSheaf B (Spec (.of A)) hA Y Z := by
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.cokernelIsoOfDefiningIdealSheafEq {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA}
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA Y.obj)
+    (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA Y)).Submodule)
+    (h : Stacks.AlgebraicGeometry.Space.definingIdealSheaf B (Spec (.of A)) hA Y Z = N) :
+    cokernel (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property) N.ι ≅
+      Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z := by
   subst h
-  exact conormalAlgebraDegreeZeroIso B (Spec (.of A)) hA Y Z
+  exact Stacks.AlgebraicGeometry.Space.conormalAlgebraDegreeZeroIso B (Spec (.of A)) hA Y Z
 
 /-- The quotient map onto the cokernel, followed by `cokernelIsoOfDefiningIdealSheafEq`, is the
 structure projection of the closed subspace. -/
-theorem π_comp_cokernelIsoOfDefiningIdealSheafEq_hom {Y : AlgebraicSpaces B (Spec (.of A)) hA}
-    (Z : ClosedSubspaces B (Spec (.of A)) hA Y.obj)
-    (N : (SheafOfModules.unit (structureRingSheaf B (Spec (.of A)) hA Y)).Submodule)
-    (h : definingIdealSheaf B (Spec (.of A)) hA Y Z = N) :
-    cokernel.π (C := Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property) N.ι ≫
-        (cokernelIsoOfDefiningIdealSheafEq A Z N h).hom =
-      structureProjection B (Spec (.of A)) hA Y Z := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.π_comp_cokernelIsoOfDefiningIdealSheafEq_hom {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA}
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA Y.obj)
+    (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA Y)).Submodule)
+    (h : Stacks.AlgebraicGeometry.Space.definingIdealSheaf B (Spec (.of A)) hA Y Z = N) :
+    cokernel.π (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property) N.ι ≫
+        (Stacks.AlgebraicGeometry.Space.cokernelIsoOfDefiningIdealSheafEq A Z N h).hom =
+      Stacks.AlgebraicGeometry.Space.structureProjection B (Spec (.of A)) hA Y Z := by
   subst h
-  exact cokernel_π_comp_conormalAlgebraDegreeZeroIso_hom B (Spec (.of A)) hA Y Z
+  exact Stacks.AlgebraicGeometry.Space.cokernel_π_comp_conormalAlgebraDegreeZeroIso_hom B (Spec (.of A)) hA Y Z
 
 /-- A map out of `𝒪_Y` that composes with `c` to the structure projection of a closed subspace is,
 after `c` and the inverse of the direct image comparison, the canonical morphism `1 ⟶ i_*1`. -/
-private theorem comp_comp_inv_app_eq_pushforwardUnitSection
-    {Y : AlgebraicSpaces B (Spec (.of A)) hA}
-    (Z : ClosedSubspaces B (Spec (.of A)) hA
-        Y.obj) {Q : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
-    (p : SheafOfModules.unit _ ⟶ Q) (c : Q ⟶ pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
-    (hc : p ≫ c = structureProjection B (Spec (.of A)) hA Y Z) :
-    p ≫ c ≫ (modulePushforwardIso B (Spec (.of A)) hA
-      (subspaceInclusion B (Spec (.of A)) hA Y Z)).inv.app
-      (toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩) =
-      pushforwardUnitSection (smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
-        (subspaceInclusion B (Spec (.of A)) hA Y Z)) :=
-  comp_comp_eq_of_comp_eq _ _ _ _ _
-    (Iso.hom_inv_id_app (modulePushforwardIso B (Spec (.of A)) hA
-      (subspaceInclusion B (Spec (.of A)) hA Y Z))
-      (toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))
-    (hc.trans (pushforwardUnitSection_comp_modulePushforwardIso_hom B (Spec (.of A)) hA Y Z).symm)
+private theorem _root_.Stacks.AlgebraicGeometry.Space.comp_comp_inv_app_eq_pushforwardUnitSection
+    {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA}
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA
+        Y.obj) {Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
+    (p : SheafOfModules.unit _ ⟶ Q) (c : Q ⟶ Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
+    (hc : p ≫ c = Stacks.AlgebraicGeometry.Space.structureProjection B (Spec (.of A)) hA Y Z) :
+    p ≫ c ≫ (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B (Spec (.of A)) hA
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)).inv.app
+      (Stacks.AlgebraicGeometry.Space.toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩) =
+      pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)) :=
+  Stacks.AlgebraicGeometry.Space.comp_comp_eq_of_comp_eq _ _ _ _ _
+    (Iso.hom_inv_id_app (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B (Spec (.of A)) hA
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z))
+      (Stacks.AlgebraicGeometry.Space.toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))
+    (hc.trans (Stacks.AlgebraicGeometry.Space.pushforwardUnitSection_comp_modulePushforwardIso_hom B (Spec (.of A)) hA Y Z).symm)
 
 /-- The quotient map onto `𝒪_X / 𝓘_Z`, followed by the identification with the direct image at the
 topos spelling, is the canonical morphism `1 ⟶ i_*1`. -/
-theorem π_comp_cokernelIsoOfDefiningIdealSheafEq_hom_comp_inv
-    {Y : AlgebraicSpaces B (Spec (.of A)) hA}
-    (Z : ClosedSubspaces B (Spec (.of A)) hA Y.obj)
-    (N : (SheafOfModules.unit (structureRingSheaf B (Spec (.of A)) hA Y)).Submodule)
-    (h : definingIdealSheaf B (Spec (.of A)) hA Y Z = N) :
-    cokernel.π (C := Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property) N.ι ≫
-        (cokernelIsoOfDefiningIdealSheafEq A Z N h).hom ≫
-          (modulePushforwardIso B (Spec (.of A)) hA
-            (subspaceInclusion B (Spec (.of A)) hA Y Z)).inv.app
-            (toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩) =
-      pushforwardUnitSection (smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
-        (subspaceInclusion B (Spec (.of A)) hA Y Z)) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.π_comp_cokernelIsoOfDefiningIdealSheafEq_hom_comp_inv
+    {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA}
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA Y.obj)
+    (N : (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA Y)).Submodule)
+    (h : Stacks.AlgebraicGeometry.Space.definingIdealSheaf B (Spec (.of A)) hA Y Z = N) :
+    cokernel.π (C := Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property) N.ι ≫
+        (Stacks.AlgebraicGeometry.Space.cokernelIsoOfDefiningIdealSheafEq A Z N h).hom ≫
+          (Stacks.AlgebraicGeometry.Space.modulePushforwardIso B (Spec (.of A)) hA
+            (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)).inv.app
+            (Stacks.AlgebraicGeometry.Space.toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩) =
+      pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)) := by
   subst h
-  exact comp_comp_inv_app_eq_pushforwardUnitSection A Z _ _
-    (cokernel_π_comp_conormalAlgebraDegreeZeroIso_hom B (Spec (.of A)) hA Y Z)
+  exact Stacks.AlgebraicGeometry.Space.comp_comp_inv_app_eq_pushforwardUnitSection A Z _ _
+    (Stacks.AlgebraicGeometry.Space.cokernel_π_comp_conormalAlgebraDegreeZeroIso_hom B (Spec (.of A)) hA Y Z)
 
 /-- `𝒪_X / (I 𝒪_X)ⁿ⁺¹` is the direct image of the structure sheaf of the `n`-th thickening. -/
-noncomputable def thickeningQuotientIso (n : ℕ) :
-    idealPowerQuotient B (Spec (.of A)) hA X.obj X.property (baseIdealSheaf A X I) (n + 1)
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.thickeningQuotientIso (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.idealPowerQuotient B (Spec (.of A)) hA X.obj X.property (Stacks.AlgebraicGeometry.Space.baseIdealSheaf A X I) (n + 1)
         (SheafOfModules.unit _) ≅
-      pushforwardStructureSheaf B (Spec (.of A)) hA X (thickening A X I n) :=
-  cokernelIsoOfDefiningIdealSheafEq A (thickening A X I n) _ (definingIdealSheaf_thickening A X I n)
+      Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA X (Stacks.AlgebraicGeometry.Space.thickening A X I n) :=
+  Stacks.AlgebraicGeometry.Space.cokernelIsoOfDefiningIdealSheafEq A (Stacks.AlgebraicGeometry.Space.thickening A X I n) _ (Stacks.AlgebraicGeometry.Space.definingIdealSheaf_thickening A X I n)
 
 /-- The quotient map onto `𝒪_X / (I 𝒪_X)ⁿ⁺¹`, followed by `thickeningQuotientIso`, is the
 structure projection of the `n`-th thickening. -/
-theorem π_comp_thickeningQuotientIso_hom (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.π_comp_thickeningQuotientIso_hom (n : ℕ) :
     cokernel.π (C :=
-        Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (thickeningIdeal A X I n).ι ≫
-        (thickeningQuotientIso A X I n).hom =
-      structureProjection B (Spec (.of A)) hA X (thickening A X I n) :=
-  π_comp_cokernelIsoOfDefiningIdealSheafEq_hom A _ _ _
+        Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (Stacks.AlgebraicGeometry.Space.thickeningIdeal A X I n).ι ≫
+        (Stacks.AlgebraicGeometry.Space.thickeningQuotientIso A X I n).hom =
+      Stacks.AlgebraicGeometry.Space.structureProjection B (Spec (.of A)) hA X (Stacks.AlgebraicGeometry.Space.thickening A X I n) :=
+  Stacks.AlgebraicGeometry.Space.π_comp_cokernelIsoOfDefiningIdealSheafEq_hom A _ _ _
 
 /-- Global sections of a module identified with the direct image of the structure sheaf of a
 closed subspace `Z` are the global sections of the structure sheaf of `Z`. -/
-noncomputable def subspaceSectionsEquiv (Y : AlgebraicSpaces B (Spec (.of A)) hA)
-    (Z : ClosedSubspaces B (Spec (.of A)) hA
-        Y.obj) {Q : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
-    (c : Q ≅ pushforwardStructureSheaf B (Spec (.of A)) hA Y Z) :
-    (sectionsOverBase A B hA Y.obj Y.property).obj Q ≅
-      (sectionsOverBase A B hA
-          (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B (Spec (.of A)) hA).obj
-        (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B (Spec (.of A)) hA).property).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA
+        Y.obj) {Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
+    (c : Q ≅ Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z) :
+    (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).obj Q ≅
+      (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA
+          (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA).obj
+        (⟨Z.val.toFunctor, Z.property.1⟩ : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA).property).obj
         (SheafOfModules.unit
-            (structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩)) :=
-  (sectionsOverBase A B hA Y.obj Y.property).mapIso c ≪≫
-    sectionsOverBasePushforwardIso A (subspaceInclusion B (Spec (.of A)) hA Y Z)
-      (SheafOfModules.unit (structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩)) :=
+  (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).mapIso c ≪≫
+    Stacks.AlgebraicGeometry.Space.sectionsOverBasePushforwardIso A (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)
+      (SheafOfModules.unit (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))
 
 /-- `subspaceSectionsEquiv` applied to a global section `x` of `Q` is the image of `x` under `c`,
 followed by the identification of global sections of the direct image. -/
-theorem subspaceSectionsEquiv_apply (Y : AlgebraicSpaces B (Spec (.of A)) hA)
-    (Z : ClosedSubspaces B (Spec (.of A)) hA
-        Y.obj) {Q : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
-    (c : Q ≅ pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
-    (x : (sectionsOverBase A B hA Y.obj Y.property).obj Q) :
-    (subspaceSectionsEquiv A Y Z c).hom x =
-      (sectionsOverBasePushforwardIso A (subspaceInclusion B (Spec (.of A)) hA Y Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv_apply (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA
+        Y.obj) {Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
+    (c : Q ≅ Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
+    (x : (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).obj Q) :
+    (Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv A Y Z c).hom x =
+      (Stacks.AlgebraicGeometry.Space.sectionsOverBasePushforwardIso A (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)
         (SheafOfModules.unit
-            (structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))).hom
-        (((sectionsOverBase A B hA Y.obj Y.property).map c.hom).hom x) := by
-  rw [subspaceSectionsEquiv, Iso.trans_hom, ModuleCat.comp_apply, Functor.mapIso_hom]
+            (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))).hom
+        (((Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).map c.hom).hom x) := by
+  rw [Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv, Iso.trans_hom, ModuleCat.comp_apply, Functor.mapIso_hom]
 
 /-- On global sections, a quotient map `𝒪_Y ⟶ Q` identified with the structure projection of a
 closed subspace `Z`, followed by `Γ(Y, i_*𝒪_Z) = Γ(Z, 𝒪_Z)`, is restriction of functions. -/
-theorem subspaceSectionsEquiv_map_eq_globalSectionsRingHomSite
-    (Y : AlgebraicSpaces B (Spec (.of A)) hA) (Z : ClosedSubspaces B (Spec (.of A)) hA Y.obj)
-    {Q : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
-    (p : SheafOfModules.unit _ ⟶ Q) (c : Q ≅ pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
-    (hc : p ≫ c.hom = structureProjection B (Spec (.of A)) hA Y Z)
-    (s : (sectionsOverBase A B hA Y.obj Y.property).obj (SheafOfModules.unit _)) :
-    ((subspaceSectionsEquiv A Y Z c).hom
-        (((sectionsOverBase A B hA Y.obj Y.property).map p).hom s)).val =
-      (globalSectionsRingHomSite B (Spec (.of A)) hA (subspaceInclusion B (Spec (.of A)) hA Y Z)
+theorem _root_.Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv_map_eq_globalSectionsRingHomSite
+    (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA) (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA Y.obj)
+    {Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
+    (p : SheafOfModules.unit _ ⟶ Q) (c : Q ≅ Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
+    (hc : p ≫ c.hom = Stacks.AlgebraicGeometry.Space.structureProjection B (Spec (.of A)) hA Y Z)
+    (s : (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).obj (SheafOfModules.unit _)) :
+    ((Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv A Y Z c).hom
+        (((Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).map p).hom s)).val =
+      (Stacks.AlgebraicGeometry.Space.globalSectionsRingHomSite B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)
         ⟨s.val, s.property⟩).val := by
-  have h : ((sectionsOverBase A B hA Y.obj Y.property).map c.hom).hom
-      (((sectionsOverBase A B hA Y.obj Y.property).map p).hom s) =
-      SheafOfModules.sectionsMap (structureProjection B (Spec (.of A)) hA Y Z) s := by
+  have h : ((Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).map c.hom).hom
+      (((Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).map p).hom s) =
+      SheafOfModules.sectionsMap (Stacks.AlgebraicGeometry.Space.structureProjection B (Spec (.of A)) hA Y Z) s := by
     rw [← hc]
     rfl
-  rw [subspaceSectionsEquiv_apply]
-  exact (congrArg (fun z => ((sectionsOverBasePushforwardIso A
-    (subspaceInclusion B (Spec (.of A)) hA Y Z)
+  rw [Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv_apply]
+  exact (congrArg (fun z => ((Stacks.AlgebraicGeometry.Space.sectionsOverBasePushforwardIso A
+    (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)
     (SheafOfModules.unit
-        (structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))).hom
+        (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩))).hom
       z).val) h).trans
-    (globalSectionsPushforwardIsoSite_hom_structureProjection B (Spec (.of A)) hA Y Z s)
+    (Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardIsoSite_hom_structureProjection B (Spec (.of A)) hA Y Z s)
 
 /-- `subspaceSectionsEquiv` is the comparison of Stacks 0732 for the morphism of ringed topoi,
 after the identification `c`. -/
-theorem subspaceSectionsEquiv_hom_eq (Y : AlgebraicSpaces B (Spec (.of A)) hA)
-    (Z : ClosedSubspaces B (Spec (.of A)) hA
-        Y.obj) {Q : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
-    (c : Q ≅ pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
-    (x : (sectionsOverBase A B hA Y.obj Y.property).obj Q) :
-    (subspaceSectionsEquiv A Y Z c).hom x =
-      globalSectionsPushforwardEquiv (smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
-          (subspaceInclusion B (Spec (.of A)) hA Y Z)) _
+theorem _root_.Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv_hom_eq (Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA)
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA
+        Y.obj) {Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
+    (c : Q ≅ Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
+    (x : (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA Y.obj Y.property).obj Q) :
+    (Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv A Y Z c).hom x =
+      globalSectionsPushforwardEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
+          (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)) _
         (SheafOfModules.sectionsMap
-          ((modulePushforwardIso B (Spec (.of A)) hA
-            (subspaceInclusion B (Spec (.of A)) hA Y Z)).inv.app
+          ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B (Spec (.of A)) hA
+            (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)).inv.app
             (SheafOfModules.unit
-                (structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩)))
+                (Stacks.AlgebraicGeometry.Space.structureRingSheaf B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩)))
           (SheafOfModules.sectionsMap c.hom x)) :=
-  (subspaceSectionsEquiv_apply A Y Z c x).trans rfl
+  (Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv_apply A Y Z c x).trans rfl
 
 /-- The `n`-th thickening, as an algebraic space. -/
-abbrev thickeningSpace (n : ℕ) : AlgebraicSpaces B (Spec (.of A)) hA :=
-  ⟨(thickening A X I n).val.toFunctor, (thickening A X I n).property.1⟩
+abbrev _root_.Stacks.AlgebraicGeometry.Space.thickeningSpace (n : ℕ) : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA :=
+  ⟨(Stacks.AlgebraicGeometry.Space.thickening A X I n).val.toFunctor, (Stacks.AlgebraicGeometry.Space.thickening A X I n).property.1⟩
 
 /-- The inclusion of the `n`-th thickening. -/
-abbrev baseThickeningInclusion (n : ℕ) : thickeningSpace A X I n ⟶ X :=
-  subspaceInclusion B (Spec (.of A)) hA X (thickening A X I n)
+abbrev _root_.Stacks.AlgebraicGeometry.Space.baseThickeningInclusion (n : ℕ) : Stacks.AlgebraicGeometry.Space.thickeningSpace A X I n ⟶ X :=
+  Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA X (Stacks.AlgebraicGeometry.Space.thickening A X I n)
 
 /-- **Global sections of `𝒪_X / (I 𝒪_X)ⁿ⁺¹` are global sections of the structure sheaf of the
 `n`-th thickening.** -/
-noncomputable def thickeningSectionsEquiv (n : ℕ) :
-    formalTower A X I (SheafOfModules.unit _) n ≃ₗ[A]
-      (sectionsOverBase A B hA (thickeningSpace A X I n).obj (thickeningSpace A X I n).property).obj
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.thickeningSectionsEquiv (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.formalTower A X I (SheafOfModules.unit _) n ≃ₗ[A]
+      (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA (Stacks.AlgebraicGeometry.Space.thickeningSpace A X I n).obj (Stacks.AlgebraicGeometry.Space.thickeningSpace A X I n).property).obj
         (SheafOfModules.unit _) :=
-  (subspaceSectionsEquiv A X (thickening A X I n) (thickeningQuotientIso A X I n)).toLinearEquiv
+  (Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv A X (Stacks.AlgebraicGeometry.Space.thickening A X I n) (Stacks.AlgebraicGeometry.Space.thickeningQuotientIso A X I n)).toLinearEquiv
 
 /-- **The identification is compatible with the projections**: the image of a global function of
 `X` in `Γ(X, 𝒪_X / (I 𝒪_X)ⁿ⁺¹)` corresponds to its restriction to the `n`-th thickening. -/
-theorem thickeningSectionsEquiv_formalTowerProj (n : ℕ)
-    (s : (sectionsOverBase A B hA X.obj X.property).obj (SheafOfModules.unit _)) :
-    (thickeningSectionsEquiv A X I n (formalTowerProj A X I (SheafOfModules.unit _) n s)).val =
-      (globalSectionsRingHomSite B (Spec (.of A)) hA (baseThickeningInclusion A X I n)
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningSectionsEquiv_formalTowerProj (n : ℕ)
+    (s : (Stacks.AlgebraicGeometry.Space.sectionsOverBase A B hA X.obj X.property).obj (SheafOfModules.unit _)) :
+    (Stacks.AlgebraicGeometry.Space.thickeningSectionsEquiv A X I n (Stacks.AlgebraicGeometry.Space.formalTowerProj A X I (SheafOfModules.unit _) n s)).val =
+      (Stacks.AlgebraicGeometry.Space.globalSectionsRingHomSite B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseThickeningInclusion A X I n)
         ⟨s.val, s.property⟩).val :=
-  subspaceSectionsEquiv_map_eq_globalSectionsRingHomSite A X (thickening A X I n)
-    _ _ (π_comp_thickeningQuotientIso_hom A X I n) s
+  Stacks.AlgebraicGeometry.Space.subspaceSectionsEquiv_map_eq_globalSectionsRingHomSite A X (Stacks.AlgebraicGeometry.Space.thickening A X I n)
+    _ _ (Stacks.AlgebraicGeometry.Space.π_comp_thickeningQuotientIso_hom A X I n) s
 
 /-- The quotient map onto `𝒪_X / (I 𝒪_X)ⁿ⁺¹`, followed by the identification with the direct
 image of the structure sheaf of the `n`-th thickening at the topos spelling, is the canonical
 morphism. -/
-theorem π_comp_thickeningQuotientIso_trans_hom (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.π_comp_thickeningQuotientIso_trans_hom (n : ℕ) :
     cokernel.π (C :=
-        Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (thickeningIdeal A X I n).ι ≫
-        (thickeningQuotientIso A X I n ≪≫
-          ((modulePushforwardIso B (Spec (.of A)) hA (baseThickeningInclusion A X I n)).app
-            (toposUnit B (Spec (.of A)) hA (thickeningSpace A X I n))).symm).hom =
-      pushforwardUnitSection (smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
-        (baseThickeningInclusion A X I n)) :=
-  π_comp_cokernelIsoOfDefiningIdealSheafEq_hom_comp_inv A (thickening A X I n) _
-    (definingIdealSheaf_thickening A X I n)
+        Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (Stacks.AlgebraicGeometry.Space.thickeningIdeal A X I n).ι ≫
+        (Stacks.AlgebraicGeometry.Space.thickeningQuotientIso A X I n ≪≫
+          ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.baseThickeningInclusion A X I n)).app
+            (Stacks.AlgebraicGeometry.Space.toposUnit B (Spec (.of A)) hA (Stacks.AlgebraicGeometry.Space.thickeningSpace A X I n))).symm).hom =
+      pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
+        (Stacks.AlgebraicGeometry.Space.baseThickeningInclusion A X I n)) :=
+  Stacks.AlgebraicGeometry.Space.π_comp_cokernelIsoOfDefiningIdealSheafEq_hom_comp_inv A (Stacks.AlgebraicGeometry.Space.thickening A X I n) _
+    (Stacks.AlgebraicGeometry.Space.definingIdealSheaf_thickening A X I n)
 
 /-- The inclusion of the `n`-th thickening into the `(n + 1)`-st. -/
-abbrev thickeningTransition (n : ℕ) : thickeningSpace A X I n ⟶ thickeningSpace A X I (n + 1) :=
+abbrev _root_.Stacks.AlgebraicGeometry.Space.thickeningTransition (n : ℕ) : Stacks.AlgebraicGeometry.Space.thickeningSpace A X I n ⟶ Stacks.AlgebraicGeometry.Space.thickeningSpace A X I (n + 1) :=
   ObjectProperty.homMk (Subfunctor.homOfLe
-    (show (thickening A X I n).val ≤ (thickening A X I (n + 1)).val from
-      thickening_le A X I (Nat.le_succ n)))
+    (show (Stacks.AlgebraicGeometry.Space.thickening A X I n).val ≤ (Stacks.AlgebraicGeometry.Space.thickening A X I (n + 1)).val from
+      Stacks.AlgebraicGeometry.Space.thickening_le A X I (Nat.le_succ n)))
 
 /-- The inclusion of the `n`-th thickening into the `(n + 1)`-st, followed by the inclusion of the
 `(n + 1)`-st thickening into `X`, is the inclusion of the `n`-th thickening. -/
-theorem thickeningTransition_comp_inclusion (n : ℕ) :
-    thickeningTransition A X I n ≫ baseThickeningInclusion A X I (n + 1) =
-      baseThickeningInclusion A X I n :=
-  ObjectProperty.hom_ext _ (Subfunctor.homOfLe_ι (thickening_le A X I (Nat.le_succ n)))
+theorem _root_.Stacks.AlgebraicGeometry.Space.thickeningTransition_comp_inclusion (n : ℕ) :
+    Stacks.AlgebraicGeometry.Space.thickeningTransition A X I n ≫ Stacks.AlgebraicGeometry.Space.baseThickeningInclusion A X I (n + 1) =
+      Stacks.AlgebraicGeometry.Space.baseThickeningInclusion A X I n :=
+  ObjectProperty.hom_ext _ (Subfunctor.homOfLe_ι (Stacks.AlgebraicGeometry.Space.thickening_le A X I (Nat.le_succ n)))
 
 /-- **Transitions between direct images of structure sheaves are restriction of functions**, for
 morphisms of algebraic spaces `j ≫ i' = i`, at the topos spelling of the direct images. -/
-theorem globalSectionsPushforwardEquiv_transition_of_comp_eq {B : BigFppfSite.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.Space.globalSectionsPushforwardEquiv_transition_of_comp_eq {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}}
     {S : Scheme.{u}} {hS : B.Contains S}
-    {W W' Y : AlgebraicSpaces B S hS} (j : W ⟶ W') (i' : W' ⟶ Y) (i : W ⟶ Y) (h : j ≫ i' = i)
-    {Q Q' : Modules.{u, u} B S hS Y.obj Y.property}
+    {W W' Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS} (j : W ⟶ W') (i' : W' ⟶ Y) (i : W ⟶ Y) (h : j ≫ i' = i)
+    {Q Q' : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B S hS Y.obj Y.property}
     (p' : SheafOfModules.unit _ ⟶ Q') (p : SheafOfModules.unit _ ⟶ Q)
     (q : Q' ⟶ Q) (hq : p' ≫ q = p)
     [hp' : Epi p']
     (c' : Q' ≅
-      (pushforwardModules (smallEtaleRingedToposModulesHom B S hS i')).obj (toposUnit B S hS W'))
+      (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i')).obj (Stacks.AlgebraicGeometry.Space.toposUnit B S hS W'))
     (c : Q ≅
-      (pushforwardModules (smallEtaleRingedToposModulesHom B S hS i)).obj (toposUnit B S hS W))
-    (hc' : p' ≫ c'.hom = pushforwardUnitSection (smallEtaleRingedToposModulesHom B S hS i'))
-    (hc : p ≫ c.hom = pushforwardUnitSection (smallEtaleRingedToposModulesHom B S hS i))
+      (pushforwardModules (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i)).obj (Stacks.AlgebraicGeometry.Space.toposUnit B S hS W))
+    (hc' : p' ≫ c'.hom = pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i'))
+    (hc : p ≫ c.hom = pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i))
     (b : SheafOfModules.unit _ ⟶ Q') :
-    (globalSectionsPushforwardEquiv (smallEtaleRingedToposModulesHom B S hS i) _
+    (globalSectionsPushforwardEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i) _
         (SheafOfModules.unitHomEquiv _ (b ≫ q ≫ c.hom))).val =
-      (globalSectionsRingHom (smallEtaleRingedToposModulesHom B S hS j)
-        ⟨(globalSectionsPushforwardEquiv (smallEtaleRingedToposModulesHom B S hS i') _
+      (globalSectionsRingHom (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS j)
+        ⟨(globalSectionsPushforwardEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i') _
             (SheafOfModules.unitHomEquiv _ (b ≫ c'.hom))).val,
-          (globalSectionsPushforwardEquiv (smallEtaleRingedToposModulesHom B S hS i') _
+          (globalSectionsPushforwardEquiv (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i') _
             (SheafOfModules.unitHomEquiv _ (b ≫ c'.hom))).property⟩).val := by
   subst h
-  have hψ : Epi (pushforwardUnitSection (smallEtaleRingedToposModulesHom B S hS i')) :=
+  have hψ : Epi (pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i')) :=
     hc' ▸ (@epi_comp _ _ _ _ _ p' ‹Epi p'› c'.hom (@IsIso.epi_of_iso _ _ _ _ _ (Iso.isIso_hom c')))
   have key := globalSectionsPushforwardEquiv_transition (hψ := hψ) (Q := Q) (Q' := Q')
-    (smallEtaleRingedToposModulesHom B S hS j)
-    (smallEtaleRingedToposModulesHom B S hS i') (smallEtaleRingedToposModulesHom B S hS (j ≫ i'))
-    (pushforwardSetCompNatIso B S hS j i').hom (pushforwardModulesCompNatIso B S hS j i').hom
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS j)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i') (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (j ≫ i'))
+    (Stacks.AlgebraicGeometry.Space.pushforwardSetCompNatIso B S hS j i').hom (Stacks.AlgebraicGeometry.Space.pushforwardModulesCompNatIso B S hS j i').hom
     (fun N =>
       Stacks.Sheaves.RingedToposModules.moduleSheafFunctor_map_pushforwardModulesCompIso_hom_app
-        (smallEtaleRingedToposModulesHom B S hS j) (smallEtaleRingedToposModulesHom B S hS i')
-        (smallEtaleRingedToposModulesHom B S hS (j ≫ i')) (pushforwardSetCompNatIso B S hS j i')
-        (fSharpSetComp_smallEtaleRingedToposModulesHom B S hS j i') N)
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS j) (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS i')
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B S hS (j ≫ i')) (Stacks.AlgebraicGeometry.Space.pushforwardSetCompNatIso B S hS j i')
+        (Stacks.AlgebraicGeometry.Space.fSharpSetComp_smallEtaleRingedToposModulesHom B S hS j i') N)
     p' p q hq c' c hc' hc b
   refine Eq.trans ?_ (key.trans ?_)
   · rfl
@@ -534,17 +534,17 @@ theorem globalSectionsPushforwardEquiv_transition_of_comp_eq {B : BigFppfSite.{u
 
 /-- A quotient map identified with the structure projection of a closed subspace is, at the topos
 spelling of the direct image, the canonical morphism `1 ⟶ i_*1`. -/
-theorem comp_trans_symm_hom_eq_pushforwardUnitSection {Y : AlgebraicSpaces B (Spec (.of A)) hA}
-    (Z : ClosedSubspaces B (Spec (.of A)) hA
-        Y.obj) {Q : Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
-    (p : SheafOfModules.unit _ ⟶ Q) (c : Q ≅ pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
-    (hc : p ≫ c.hom = structureProjection B (Spec (.of A)) hA Y Z) :
-    p ≫ (c ≪≫ ((modulePushforwardIso B (Spec (.of A)) hA
-      (subspaceInclusion B (Spec (.of A)) hA Y Z)).app
-      (toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩)).symm).hom =
-      pushforwardUnitSection (smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
-        (subspaceInclusion B (Spec (.of A)) hA Y Z)) :=
-  comp_comp_inv_app_eq_pushforwardUnitSection A Z _ _ hc
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_trans_symm_hom_eq_pushforwardUnitSection {Y : Stacks.AlgebraicGeometry.AlgebraicSpaces B (Spec (.of A)) hA}
+    (Z : Stacks.AlgebraicGeometry.Space.ClosedSubspaces B (Spec (.of A)) hA
+        Y.obj) {Q : Stacks.AlgebraicGeometry.Space.Modules.{u, u} B (Spec (.of A)) hA Y.obj Y.property}
+    (p : SheafOfModules.unit _ ⟶ Q) (c : Q ≅ Stacks.AlgebraicGeometry.Space.pushforwardStructureSheaf B (Spec (.of A)) hA Y Z)
+    (hc : p ≫ c.hom = Stacks.AlgebraicGeometry.Space.structureProjection B (Spec (.of A)) hA Y Z) :
+    p ≫ (c ≪≫ ((Stacks.AlgebraicGeometry.Space.modulePushforwardIso B (Spec (.of A)) hA
+      (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)).app
+      (Stacks.AlgebraicGeometry.Space.toposUnit B (Spec (.of A)) hA ⟨Z.val.toFunctor, Z.property.1⟩)).symm).hom =
+      pushforwardUnitSection (Stacks.AlgebraicGeometry.Space.smallEtaleRingedToposModulesHom B (Spec (.of A)) hA
+        (Stacks.AlgebraicGeometry.Space.subspaceInclusion B (Spec (.of A)) hA Y Z)) :=
+  Stacks.AlgebraicGeometry.Space.comp_comp_inv_app_eq_pushforwardUnitSection A Z _ _ hc
 
 end Thickening
 

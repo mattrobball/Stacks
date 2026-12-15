@@ -24,6 +24,7 @@ makes the function field an object of the category of finitely generated field e
 * [Stacks Project, Tag 0BXN](https://stacks.math.columbia.edu/tag/0BXN)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -31,6 +32,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The structure map `k → k(X)` of a variety over `k`, obtained from the stalk map of the
 structure morphism at the generic point and the canonical map from `k` to the stalk of
@@ -38,8 +40,8 @@ structure morphism at the generic point and the canonical map from `k` to the st
 noncomputable def functionFieldAlgebraMap {k : Type u} [Field k]
     (X : Variety k) : k →+* X.toScheme.functionField := by
   let η := genericPoint X.toScheme
-  let R := (Spec (.of k)).presheaf.stalk (X.structureMap η)
-  letI : Algebra k R := StructureSheaf.stalkAlgebra k (X.structureMap η)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (X.structureMap η)
+  letI : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (X.structureMap η)
   exact (X.structureMap.stalkMap η).hom.comp (algebraMap k R)
 
 /-- The function field of a variety over `k` is a `k`-algebra, through
@@ -54,14 +56,14 @@ the stalk of `Spec k` at the image of the generic point, and that stalk is a quo
 lemma varietyFunctionField_essFiniteType {k : Type u} [Field k]
     (X : Variety k) : Algebra.EssFiniteType k X.toScheme.functionField := by
   let η := genericPoint X.toScheme
-  let R := (Spec (.of k)).presheaf.stalk (X.structureMap η)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (X.structureMap η)
   let K := X.toScheme.functionField
-  let : Algebra k R := StructureSheaf.stalkAlgebra k (X.structureMap η)
+  let : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (X.structureMap η)
   let : Algebra R K := (X.structureMap.stalkMap η).hom.toAlgebra
   let : IsScalarTower k R K := IsScalarTower.of_algebraMap_eq' rfl
-  have : Algebra.EssFiniteType R K := LocallyOfFiniteType.stalkMap X.structureMap η
+  have : Algebra.EssFiniteType R K := AlgebraicGeometry.LocallyOfFiniteType.stalkMap X.structureMap η
   have hsurj : Function.Surjective (algebraMap k R) := by
-    change Function.Surjective (StructureSheaf.toStalk k (X.structureMap η)).hom
+    change Function.Surjective (AlgebraicGeometry.StructureSheaf.toStalk k (X.structureMap η)).hom
     exact fieldBaseStalkAlgebraMap_surjective (Subsingleton.elim _ _)
   have : Algebra.EssFiniteType k R :=
     RingHom.essFiniteType_algebraMap.mp (RingHom.FiniteType.of_surjective _ hsurj).essFiniteType
@@ -73,18 +75,18 @@ the global-sections map of the structure morphism and the germ at the generic po
 lemma functionFieldAlgebraMap_eq_germToFunctionField {k : Type u} [Field k] (X : Variety k) :
     letI : Nonempty (⊤ : X.toScheme.Opens) := ⟨⟨genericPoint X.toScheme, trivial⟩⟩
     functionFieldAlgebraMap X =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
         X.toScheme.germToFunctionField ⊤).hom := by
   let : Nonempty (⊤ : X.toScheme.Opens) := ⟨⟨genericPoint X.toScheme, trivial⟩⟩
-  have h : StructureSheaf.toStalk k (X.structureMap (genericPoint X.toScheme)) ≫
+  have h : AlgebraicGeometry.StructureSheaf.toStalk k (X.structureMap (genericPoint X.toScheme)) ≫
         X.structureMap.stalkMap (genericPoint X.toScheme) =
-      (Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
         X.toScheme.germToFunctionField ⊤ := by
-    refine (Category.assoc (Scheme.ΓSpecIso (.of k)).inv
-      ((Spec (.of k)).presheaf.germ ⊤ (X.structureMap (genericPoint X.toScheme)) trivial)
+    refine (Category.assoc (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv
+      ((AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (X.structureMap (genericPoint X.toScheme)) trivial)
       _).trans ?_
-    exact congrArg ((Scheme.ΓSpecIso (.of k)).inv ≫ ·)
-      (Scheme.Hom.germ_stalkMap X.structureMap ⊤ (genericPoint X.toScheme) trivial)
+    exact congrArg ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ ·)
+      (AlgebraicGeometry.Scheme.Hom.germ_stalkMap X.structureMap ⊤ (genericPoint X.toScheme) trivial)
   exact congrArg CommRingCat.Hom.hom h
 
 /-- The `k`-algebra structure on the function field of a variety agrees with the one built from
@@ -94,14 +96,14 @@ lemma varietyFunctionFieldAlgebra_eq_germToFunctionField {k : Type u} [Field k]
     (X : Variety k) :
     letI : Nonempty (⊤ : X.toScheme.Opens) := ⟨⟨genericPoint X.toScheme, trivial⟩⟩
     varietyFunctionFieldAlgebra X =
-      ((Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
+      ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ X.structureMap.appTop ≫
         X.toScheme.germToFunctionField ⊤).hom.toAlgebra :=
   congrArg RingHom.toAlgebra (functionFieldAlgebraMap_eq_germToFunctionField X)
 
 /-- The structure morphism of a variety over a field is locally of finite presentation: it is of
 finite type and the spectrum of a field is locally Noetherian. -/
 lemma varietyStructureMap_locallyOfFinitePresentation {k : Type u} [Field k]
-    (Y : Variety k) : LocallyOfFinitePresentation Y.structureMap :=
+    (Y : Variety k) : AlgebraicGeometry.LocallyOfFinitePresentation Y.structureMap :=
   (finitePresentation_of_finiteType Y.structureMap).locallyOfFinitePresentation
 
 /-- The finitely generated field extension of `k` underlying a variety over `k`, namely its
@@ -114,3 +116,4 @@ noncomputable def functionFieldObject {k : Type u} [Field k] (X : Variety k) :
 end AlgebraicGeometry
 
 end
+end Stacks

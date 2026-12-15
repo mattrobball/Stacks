@@ -46,9 +46,10 @@ module, so there is no way to reuse them; this is the same situation, and the sa
 * [Stacks Project, Lemma 36.10.11 (Tag 0ATN)](https://stacks.math.columbia.edu/tag/0ATN)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
 
 universe u
 
@@ -229,3 +230,4 @@ end TargetSplit
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

@@ -23,11 +23,13 @@ map of sections `(f_*F)(V) → F(U)` is bijective.
   map of sections `(f_*F)(V) → F(U)` is bijective.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace CategoryTheory.StructuredArrow
+open scoped _root_.CategoryTheory.StructuredArrow
 
 variable {C D : Type*} [Category* C] [Category* D] {S : D} {T : C ⥤ D}
 
@@ -35,7 +37,7 @@ variable {C D : Type*} [Category* C] [Category* D] {S : D} {T : C ⥤ D}
 is fully faithful. -/
 noncomputable def isInitialOfIsIsoHom [T.Full] [T.Faithful] (j : StructuredArrow S T)
     [IsIso j.hom] : IsInitial j where
-  desc c := homMk (T.preimage (inv j.hom ≫ c.pt.hom)) (by
+  desc c := StructuredArrow.homMk (T.preimage (inv j.hom ≫ c.pt.hom)) (by
     rw [Functor.map_preimage]
     exact IsIso.hom_inv_id_assoc j.hom _)
   uniq c m _ := StructuredArrow.hom_ext _ _ (T.map_injective (by
@@ -46,10 +48,11 @@ noncomputable def isInitialOfIsIsoHom [T.Full] [T.Faithful] (j : StructuredArrow
 end CategoryTheory.StructuredArrow
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : AlgebraicSpaces B S hS}
 
 /-- A chart diagram whose square of presheaves is cartesian gives a cartesian square of
@@ -90,7 +93,7 @@ noncomputable def isInitialIndexOfChartDiagram (f : X ⟶ Y)
   have := isIso_chartLift_of_isPullback B S hS f d hd
   have : IsIso (indexOfChartDiagram B S hS f d).hom :=
     inferInstanceAs (IsIso (chartLift B S hS f d).op)
-  StructuredArrow.isInitialOfIsIsoHom _
+  CategoryTheory.StructuredArrow.isInitialOfIsIsoHom _
 
 /-- **Sections of a direct image over a chart with cartesian base change.**  For any morphism
 of algebraic spaces `f : X ⟶ Y` and a chart diagram `U → V` over `f` whose square is cartesian,
@@ -123,3 +126,4 @@ theorem bijective_modulePushforwardCounitApp_of_isPullback {X Y : AlgebraicSpace
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -54,7 +54,7 @@ two points `x, x'`, a semilocal Dedekind domain and so a principal ideal domain.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits RingedSpaceModuleAdjunction
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules
 
 universe u
@@ -66,29 +66,29 @@ variable {P Q : Scheme.{u}}
 /-- The Picard class of the canonical norm, `[Norm_π ℒ] ∈ Pic(Q)`, for `π` finite locally free
 of rank `d > 0` and `ℒ` invertible. -/
 abbrev normPicardClass (π : P ⟶ Q) (d : ℕ) [Morphisms.IsFiniteLocallyFreeOfRank π d]
-    (hd : 0 < d) (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L) :
-    Q.picardGroup :=
+    (hd : 0 < d) (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L) :
+    (AlgebraicGeometry.Scheme.picardGroup Q) :=
   haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
-  Q.picardClass (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)
+  (AlgebraicGeometry.Scheme.picardClass Q (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)
     (isInvertible_normInvertible π _ L
-      (hasTrivializingTargetCover_of_isFinite_of_isInvertible π L hL))
+      (hasTrivializingTargetCover_of_isFinite_of_isInvertible π L hL)))
 
 /-- The class of the canonical norm depends only on the class of the module. -/
 theorem normPicardClass_congr (π : P ⟶ Q) (d : ℕ) [Morphisms.IsFiniteLocallyFreeOfRank π d]
-    (hd : 0 < d) (L M : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
-    (hM : IsInvertible P.presheaf P.ringCatIsSheaf M)
-    (h : P.picardClass L hL = P.picardClass M hM) :
+    (hd : 0 < d) (L M : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
+    (hM : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) M)
+    (h : (AlgebraicGeometry.Scheme.picardClass P L hL) = (AlgebraicGeometry.Scheme.picardClass P M hM)) :
     normPicardClass π d hd L hL = normPicardClass π d hd M hM := by
   have := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
-  obtain ⟨e⟩ := (P.picardClass_eq_iff L M hL hM).mp h
+  obtain ⟨e⟩ := ((AlgebraicGeometry.Scheme.picardClass_eq_iff P L M hL hM)).mp h
   exact picardClass_normInvertible_congr π (finiteLocallyFreeNormOfRank π d hd).val e
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible π L hL)
     (hasTrivializingTargetCover_of_isFinite_of_isInvertible π M hM)
 
 /-- The class of the canonical norm of a trivial module vanishes. -/
 theorem normPicardClass_eq_zero (π : P ⟶ Q) (d : ℕ) [Morphisms.IsFiniteLocallyFreeOfRank π d]
-    (hd : 0 < d) (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
-    (h : P.picardClass L hL = 0) : normPicardClass π d hd L hL = 0 := by
+    (hd : 0 < d) (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
+    (h : (AlgebraicGeometry.Scheme.picardClass P L hL) = 0) : normPicardClass π d hd L hL = 0 := by
   have := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
   exact picardClass_normInvertible_eq_zero π (finiteLocallyFreeNormOfRank π d hd).val L hL h
 
@@ -97,7 +97,7 @@ norm of the pullback of `ℒ'`, when `π` is the base change of `π'` along `i`.
 theorem pullbackPicardHom_normPicardClass {P' Q' : Scheme.{u}} (π : P ⟶ Q) (π' : P' ⟶ Q')
     (d : ℕ) [Morphisms.IsFiniteLocallyFreeOfRank π d] [Morphisms.IsFiniteLocallyFreeOfRank π' d]
     (hd : 0 < d) (i : Q ⟶ Q') (i' : P ⟶ P') (sq : IsPullback i' π π' i) (L' : P'.Modules)
-    (hL' : IsInvertible P'.presheaf P'.ringCatIsSheaf L') :
+    (hL' : IsInvertible P'.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P') L') :
     pullbackPicardHom i (normPicardClass π' d hd L' hL') =
       normPicardClass π d hd ((modulePullback i'.toLRSHom.toShHom).obj L')
         (by have := hL'; exact Stacks.RingedSpace.modulePullback_isInvertible _ L') :=
@@ -121,34 +121,34 @@ theorem pullbackPicardClass_normInvertible_eq_zero_of_family {P' Q' : Scheme.{u}
     (p q : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A)) (hp : p ≫ r = 𝟙 _)
     (ip iq : Q ⟶ Q') (ip' iq' : P ⟶ P') (sqp : IsPullback ip' π π' ip)
     (sqq : IsPullback iq' π π' iq)
-    (j : projectiveSpaceOverRing m (CommRingCat.of B) ⟶ Q)
-    (J : projectiveSpaceOverRing m (CommRingCat.of A) ⟶ Q')
-    (hJp : projectiveSpaceOverMap m p ≫ J = j ≫ ip)
-    (hJq : projectiveSpaceOverMap m q ≫ J = j ≫ iq)
-    (L' : P'.Modules) (hL' : IsInvertible P'.presheaf P'.ringCatIsSheaf L')
+    (j : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of B) ⟶ Q)
+    (J : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of A) ⟶ Q')
+    (hJp : AlgebraicGeometry.projectiveSpaceOverMap m p ≫ J = j ≫ ip)
+    (hJq : AlgebraicGeometry.projectiveSpaceOverMap m q ≫ J = j ≫ iq)
+    (L' : P'.Modules) (hL' : IsInvertible P'.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P') L')
     (hpL' : pullbackPicardClass ip' L' hL' = 0)
-    (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
-    (hqL' : pullbackPicardClass iq' L' hL' = P.picardClass L hL) :
+    (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
+    (hqL' : pullbackPicardClass iq' L' hL' = (AlgebraicGeometry.Scheme.picardClass P L hL)) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
     pullbackPicardClass j
         (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)
         (isInvertible_normInvertible π _ L
           (hasTrivializingTargetCover_of_isFinite_of_isInvertible π L hL)) = 0 := by
   have := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
-  have hinv : ∀ i' : P ⟶ P', IsInvertible P.presheaf P.ringCatIsSheaf
+  have hinv : ∀ i' : P ⟶ P', IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P)
       ((modulePullback i'.toLRSHom.toShHom).obj L') := fun i' => by
     have := hL'; exact Stacks.RingedSpace.modulePullback_isInvertible _ L'
   let x := pullbackPicardHom J (normPicardClass π' d hd L' hL')
   -- the restriction of `x` over a point `t` is `j^*` of the norm of the fibre of `ℒ'`
   have hfib : ∀ (t : Spec (CommRingCat.of B) ⟶ Spec (CommRingCat.of A)) (it : Q ⟶ Q')
       (it' : P ⟶ P') (sq : IsPullback it' π π' it)
-      (_ : projectiveSpaceOverMap m t ≫ J = j ≫ it),
-      pullbackPicardHom (projectiveSpaceOverMap m t) x =
+      (_ : AlgebraicGeometry.projectiveSpaceOverMap m t ≫ J = j ≫ it),
+      pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m t) x =
         pullbackPicardHom j (normPicardClass π d hd _ (hinv it')) := by
     intro t it it' sq ht
     rw [← pullbackPicardHom_comp_apply, ht, pullbackPicardHom_comp_apply,
       pullbackPicardHom_normPicardClass π π' d hd it it' sq L' hL']
-  have hp0 : pullbackPicardHom (projectiveSpaceOverMap m p) x = 0 := by
+  have hp0 : pullbackPicardHom (AlgebraicGeometry.projectiveSpaceOverMap m p) x = 0 := by
     rw [hfib p ip ip' sqp hJp, normPicardClass_eq_zero π d hd _ _ hpL', map_zero]
   have hx : x = 0 :=
     Stacks.PicardUFD.eq_zero_of_pullbackPicardHom_projectiveSpaceOverMap_eq_zero m r p hp x hp0
@@ -164,7 +164,7 @@ variable {k : Type u} [Field k]
 
 /-- The fibre `Q ⟶ T ×_S Q` of the product family over a section `t` of `r : T ⟶ S`. -/
 def fibreInclusion {T S : Scheme.{u}} (r : T ⟶ S) (sQ : Q ⟶ S) (t : S ⟶ T) (ht : t ≫ r = 𝟙 S) :
-    Q ⟶ pullback r sQ :=
+    Q ⟶ Limits.pullback r sQ :=
   pullback.lift (sQ ≫ t) (𝟙 Q) (by rw [Category.assoc, ht, Category.comp_id, Category.id_comp])
 
 /-- The fibre inclusion `Q ⟶ T ×_S Q` over a section `t` is a section of the second projection
@@ -176,7 +176,7 @@ theorem fibreInclusion_snd {T S : Scheme.{u}} (r : T ⟶ S) (sQ : Q ⟶ S) (t : 
 
 /-- The fibre `P ⟶ (T ×_S Q) ×_Q P` of the base-changed source over a section. -/
 def sourceFibreInclusion {T S : Scheme.{u}} (r : T ⟶ S) (sQ : Q ⟶ S) (π : P ⟶ Q) (t : S ⟶ T)
-    (ht : t ≫ r = 𝟙 S) : P ⟶ pullback (pullback.snd r sQ) π :=
+    (ht : t ≫ r = 𝟙 S) : P ⟶ Limits.pullback (pullback.snd r sQ) π :=
   pullback.lift (π ≫ fibreInclusion r sQ t ht) (𝟙 P) (by simp)
 
 /-- The source fibre and the target fibre form a cartesian square over `π`. -/
@@ -192,28 +192,28 @@ theorem isPullback_sourceFibreInclusion {T S : Scheme.{u}} (r : T ⟶ S) (sQ : Q
 variable {A : Type u} [CommRing A] [IsDomain A] [UniqueFactorizationMonoid A]
 
 /-- The structure morphism `ℙᵐ_S ⟶ S` of the base-change model of projective space. -/
-abbrev projectiveSpaceStructure (m : ℕ) (S : Scheme.{u}) : projectiveSpaceOver m S ⟶ S :=
-  pullback.fst (terminal.from S) (terminal.from (projectiveSpaceAtUniverse.{u} m))
+abbrev projectiveSpaceStructure (m : ℕ) (S : Scheme.{u}) : AlgebraicGeometry.projectiveSpaceOver m S ⟶ S :=
+  pullback.fst (terminal.from S) (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} m))
 
 /-- The morphism `ℙᵐ_T ⟶ T ×_S Q` induced by a morphism `j : ℙᵐ_S ⟶ Q` over `S`: the structure
 morphism on the first factor, `j` after the projection `ℙᵐ_T ⟶ ℙᵐ_S` on the second. -/
 def familyMorphism (m : ℕ) {T S : Scheme.{u}} (r : T ⟶ S) (sQ : Q ⟶ S)
-    (j : projectiveSpaceOver m S ⟶ Q) (hj : j ≫ sQ = projectiveSpaceStructure m S) :
-    projectiveSpaceOver m T ⟶ pullback r sQ :=
-  pullback.lift (projectiveSpaceStructure m T) (projectiveSpaceOverMap m r ≫ j) (by
-    rw [Category.assoc, hj, projectiveSpaceOverMap_fst])
+    (j : AlgebraicGeometry.projectiveSpaceOver m S ⟶ Q) (hj : j ≫ sQ = projectiveSpaceStructure m S) :
+    AlgebraicGeometry.projectiveSpaceOver m T ⟶ Limits.pullback r sQ :=
+  pullback.lift (projectiveSpaceStructure m T) (AlgebraicGeometry.projectiveSpaceOverMap m r ≫ j) (by
+    rw [Category.assoc, hj, AlgebraicGeometry.projectiveSpaceOverMap_fst])
 
 /-- The restriction of `familyMorphism m r sQ j hj` along the fibre `ℙᵐ_S ⟶ ℙᵐ_T` over a section
 `t` of `r` is `j` followed by `fibreInclusion r sQ t ht`. -/
 theorem projectiveSpaceOverMap_comp_familyMorphism (m : ℕ) {T S : Scheme.{u}} (r : T ⟶ S)
-    (sQ : Q ⟶ S) (j : projectiveSpaceOver m S ⟶ Q)
+    (sQ : Q ⟶ S) (j : AlgebraicGeometry.projectiveSpaceOver m S ⟶ Q)
     (hj : j ≫ sQ = projectiveSpaceStructure m S) (t : S ⟶ T) (ht : t ≫ r = 𝟙 S) :
-    projectiveSpaceOverMap m t ≫ familyMorphism m r sQ j hj = j ≫ fibreInclusion r sQ t ht := by
+    AlgebraicGeometry.projectiveSpaceOverMap m t ≫ familyMorphism m r sQ j hj = j ≫ fibreInclusion r sQ t ht := by
   refine pullback.hom_ext ?_ ?_
-  · rw [Category.assoc, familyMorphism, pullback.lift_fst, projectiveSpaceOverMap_fst,
+  · rw [Category.assoc, familyMorphism, pullback.lift_fst, AlgebraicGeometry.projectiveSpaceOverMap_fst,
       Category.assoc, fibreInclusion, pullback.lift_fst, ← Category.assoc, hj]
   · rw [Category.assoc, familyMorphism, pullback.lift_snd, ← Category.assoc,
-      projectiveSpaceOverMap_comp, ht, projectiveSpaceOverMap_id, Category.id_comp,
+      AlgebraicGeometry.projectiveSpaceOverMap_comp, ht, AlgebraicGeometry.projectiveSpaceOverMap_id, Category.id_comp,
       Category.assoc, fibreInclusion_snd, Category.comp_id]
 
 /-- **The norm sheaf is trivial on projective space, in the form of the source.** Let
@@ -227,15 +227,15 @@ theorem pullbackPicardClass_normInvertible_eq_zero_of_baseChangeFamily (π : P �
     (r : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of k))
     (p q : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A)) (hp : p ≫ r = 𝟙 _)
     (hq : q ≫ r = 𝟙 _) (sQ : Q ⟶ Spec (CommRingCat.of k))
-    (j : projectiveSpaceOverRing m (CommRingCat.of k) ⟶ Q)
+    (j : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k) ⟶ Q)
     (hj : j ≫ sQ = projectiveSpaceStructure m (Spec (CommRingCat.of k)))
-    (L' : (pullback (pullback.snd r sQ) π).Modules)
-    (hL' : IsInvertible (pullback (pullback.snd r sQ) π).presheaf
-      (pullback (pullback.snd r sQ) π).ringCatIsSheaf L')
+    (L' : (Limits.pullback (pullback.snd r sQ) π).Modules)
+    (hL' : IsInvertible (Limits.pullback (pullback.snd r sQ) π).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (pullback.snd r sQ) π)) L')
     (hpL' : pullbackPicardClass (sourceFibreInclusion r sQ π p hp) L' hL' = 0)
-    (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
+    (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
     (hqL' : pullbackPicardClass (sourceFibreInclusion r sQ π q hq) L' hL' =
-      P.picardClass L hL) :
+      (AlgebraicGeometry.Scheme.picardClass P L hL)) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
     pullbackPicardClass j
         (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)
@@ -261,17 +261,17 @@ theorem isTrivial_pullback_normInvertible_of_baseChangeFamily (π : P ⟶ Q) (d 
     (r : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of k))
     (p q : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A)) (hp : p ≫ r = 𝟙 _)
     (hq : q ≫ r = 𝟙 _) (sQ : Q ⟶ Spec (CommRingCat.of k))
-    (j : projectiveSpaceOverRing m (CommRingCat.of k) ⟶ Q)
+    (j : AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k) ⟶ Q)
     (hj : j ≫ sQ = projectiveSpaceStructure m (Spec (CommRingCat.of k)))
-    (L' : (pullback (pullback.snd r sQ) π).Modules)
-    (hL' : IsInvertible (pullback (pullback.snd r sQ) π).presheaf
-      (pullback (pullback.snd r sQ) π).ringCatIsSheaf L')
+    (L' : (Limits.pullback (pullback.snd r sQ) π).Modules)
+    (hL' : IsInvertible (Limits.pullback (pullback.snd r sQ) π).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (pullback.snd r sQ) π)) L')
     (hpL' : pullbackPicardClass (sourceFibreInclusion r sQ π p hp) L' hL' = 0)
-    (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
+    (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
     (hqL' : pullbackPicardClass (sourceFibreInclusion r sQ π q hq) L' hL' =
-      P.picardClass L hL) :
-    IsTrivial (projectiveSpaceOverRing m (CommRingCat.of k)).presheaf
-      (projectiveSpaceOverRing m (CommRingCat.of k)).ringCatIsSheaf
+      (AlgebraicGeometry.Scheme.picardClass P L hL)) :
+    IsTrivial (AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k)).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k)))
       ((modulePullback j.toLRSHom.toShHom).obj
         (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)) :=
   (pullbackPicardClass_eq_zero_iff j _ _).mp
@@ -287,15 +287,15 @@ theorem pullbackPicardClass_normInvertible_eq_zero_of_iso_projectiveSpace (π : 
     (r : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of k))
     (p q : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A)) (hp : p ≫ r = 𝟙 _)
     (hq : q ≫ r = 𝟙 _) (sQ : Q ⟶ Spec (CommRingCat.of k)) {F : Scheme.{u}}
-    (e : F ≅ projectiveSpaceOverRing m (CommRingCat.of k)) (j : F ⟶ Q)
+    (e : F ≅ AlgebraicGeometry.projectiveSpaceOverRing m (CommRingCat.of k)) (j : F ⟶ Q)
     (hj : j ≫ sQ = e.hom ≫ projectiveSpaceStructure m (Spec (CommRingCat.of k)))
-    (L' : (pullback (pullback.snd r sQ) π).Modules)
-    (hL' : IsInvertible (pullback (pullback.snd r sQ) π).presheaf
-      (pullback (pullback.snd r sQ) π).ringCatIsSheaf L')
+    (L' : (Limits.pullback (pullback.snd r sQ) π).Modules)
+    (hL' : IsInvertible (Limits.pullback (pullback.snd r sQ) π).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (pullback.snd r sQ) π)) L')
     (hpL' : pullbackPicardClass (sourceFibreInclusion r sQ π p hp) L' hL' = 0)
-    (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
+    (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
     (hqL' : pullbackPicardClass (sourceFibreInclusion r sQ π q hq) L' hL' =
-      P.picardClass L hL) :
+      (AlgebraicGeometry.Scheme.picardClass P L hL)) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
     pullbackPicardClass j
         (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)
@@ -323,13 +323,13 @@ theorem pullbackPicardClass_normInvertible_eq_zero_of_projModel (π : P ⟶ Q) (
     (hq : q ≫ r = 𝟙 _) (sQ : Q ⟶ Spec (CommRingCat.of k))
     (j : AlgebraicGeometry.Proj (Stacks.ProjectiveCohomology.polyGrading k m) ⟶ Q)
     (hj : j ≫ sQ = Stacks.ProjectiveCohomology.projModelToSpec k m)
-    (L' : (pullback (pullback.snd r sQ) π).Modules)
-    (hL' : IsInvertible (pullback (pullback.snd r sQ) π).presheaf
-      (pullback (pullback.snd r sQ) π).ringCatIsSheaf L')
+    (L' : (Limits.pullback (pullback.snd r sQ) π).Modules)
+    (hL' : IsInvertible (Limits.pullback (pullback.snd r sQ) π).presheaf
+      (AlgebraicGeometry.Scheme.ringCatIsSheaf (Limits.pullback (pullback.snd r sQ) π)) L')
     (hpL' : pullbackPicardClass (sourceFibreInclusion r sQ π p hp) L' hL' = 0)
-    (L : P.Modules) (hL : IsInvertible P.presheaf P.ringCatIsSheaf L)
+    (L : P.Modules) (hL : IsInvertible P.presheaf (AlgebraicGeometry.Scheme.ringCatIsSheaf P) L)
     (hqL' : pullbackPicardClass (sourceFibreInclusion r sQ π q hq) L' hL' =
-      P.picardClass L hL) :
+      (AlgebraicGeometry.Scheme.picardClass P L hL)) :
     haveI := Morphisms.isFinite_of_isFiniteLocallyFreeOfRank π d
     pullbackPicardClass j
         (normInvertible π (finiteLocallyFreeNormOfRank π d hd).val.toMorphismNormMap L)

@@ -60,15 +60,17 @@ property of the spectrum of a field it uses is that it has one point.
 * [Stacks Project, Tag 06G1](https://stacks.math.columbia.edu/tag/06G1)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The algebraic stack of the base of a field-valued point has at most one point: that base is
 the spectrum of a field, which has a unique prime ideal. -/
@@ -76,7 +78,7 @@ theorem subsingleton_points_fieldValuedPointBaseStack
     {𝒞 : BasedCategory.{u, u + 1} (BigFppfOver B S hS)} (p : FieldValuedPoint B S hS 𝒞) :
     Subsingleton (AlgebraicStacks.points B S hS (schemeStack.{u, w} B S hS p.base)) :=
   subsingleton_points_schemeStack.{u, w} B S hS p.base
-    (Scheme.homeoOfIso p.isSpec).injective.subsingleton
+    (AlgebraicGeometry.Scheme.homeoOfIso p.isSpec).injective.subsingleton
 
 /-- Let `f : 𝒳 ⟶ 𝒴` be a surjective 1-morphism of algebraic stacks over `S` and let
 `q : 𝒦 ⟶ 𝒴` be a 1-morphism locally of finite type whose source has at most one point. Then every
@@ -143,3 +145,4 @@ theorem image_finiteTypePoints_of_isSurjective {𝒳 𝒴 : AlgebraicStacks.{u, 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

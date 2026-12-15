@@ -54,7 +54,7 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 variable {R : Type u} [CommRing R] (π : R)
 
 /-- The quadratic form `T₁² + T₂² - πT₀²`. -/
-def equation : MvPolynomial (Fin 3) R := X 1 ^ 2 + X 2 ^ 2 - C π * X 0 ^ 2
+def equation : MvPolynomial (Fin 3) R := _root_.MvPolynomial.X 1 ^ 2 + _root_.MvPolynomial.X 2 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2
 
 /-- The form `T₁² + T₂² - πT₀²` is homogeneous of degree `2`. -/
 theorem isHomogeneous_equation : (equation π).IsHomogeneous 2 := by
@@ -72,7 +72,7 @@ abbrev toSpec : scheme π ⟶ Spec (CommRingCat.of R) :=
 
 /-- The coordinate `T₀` does not divide `T₁² + T₂² - πT₀²`: the form is `1` at `(0 : 1 : 0)`. -/
 theorem not_X_zero_dvd_equation [Nontrivial R] :
-    ¬ (X 0 : MvPolynomial (Fin 3) R) ∣ equation π :=
+    ¬ (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 3) R) ∣ equation π :=
   PlaneCurveModel.not_X_dvd_of_eval_ne_zero (equation π) (v := ![0, 1, 0]) rfl
     (by simp [equation])
 
@@ -80,7 +80,7 @@ theorem not_X_zero_dvd_equation [Nontrivial R] :
 
 /-- The dehomogenization of `T₁² + T₂² - πT₀²` at `T₀` is `Y₀² + Y₁² - π`. -/
 theorem dehomCoeff_equation_zero :
-    Stacks.ProjectiveChart.dehomCoeff R 0 (equation π) = X 0 ^ 2 + X 1 ^ 2 - C π := by
+    Stacks.ProjectiveChart.dehomCoeff R 0 (equation π) = _root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π := by
   have h0 : finSuccEquiv' (0 : Fin 3) 0 = none := by decide
   have h1 : finSuccEquiv' (0 : Fin 3) 1 = some 0 := by decide
   have h2 : finSuccEquiv' (0 : Fin 3) 2 = some 1 := by decide
@@ -91,7 +91,7 @@ theorem dehomCoeff_equation_zero :
 
 /-- The dehomogenization of `T₁² + T₂² - πT₀²` at `T₁` is `1 + Y₁² - πY₀²`. -/
 theorem dehomCoeff_equation_one :
-    Stacks.ProjectiveChart.dehomCoeff R 1 (equation π) = 1 + X 1 ^ 2 - C π * X 0 ^ 2 := by
+    Stacks.ProjectiveChart.dehomCoeff R 1 (equation π) = 1 + _root_.MvPolynomial.X 1 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2 := by
   have h0 : finSuccEquiv' (1 : Fin 3) 0 = some 0 := by decide
   have h1 : finSuccEquiv' (1 : Fin 3) 1 = none := by decide
   have h2 : finSuccEquiv' (1 : Fin 3) 2 = some 1 := by decide
@@ -102,7 +102,7 @@ theorem dehomCoeff_equation_one :
 
 /-- The dehomogenization of `T₁² + T₂² - πT₀²` at `T₂` is `1 + Y₁² - πY₀²`. -/
 theorem dehomCoeff_equation_two :
-    Stacks.ProjectiveChart.dehomCoeff R 2 (equation π) = 1 + X 1 ^ 2 - C π * X 0 ^ 2 := by
+    Stacks.ProjectiveChart.dehomCoeff R 2 (equation π) = 1 + _root_.MvPolynomial.X 1 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2 := by
   have h0 : finSuccEquiv' (2 : Fin 3) 0 = some 0 := by decide
   have h1 : finSuccEquiv' (2 : Fin 3) 1 = some 1 := by decide
   have h2 : finSuccEquiv' (2 : Fin 3) 2 = none := by decide
@@ -115,14 +115,14 @@ theorem dehomCoeff_equation_two :
 
 /-- The coefficient of `Y₀²` in `Y₀² + Y₁² - a` is `1`. -/
 theorem coeff_chart_zero (a : R) :
-    (X 0 ^ 2 + X 1 ^ 2 - C a : MvPolynomial (Fin 2) R).coeff (Finsupp.single 0 2) = 1 := by
+    (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C a : MvPolynomial (Fin 2) R).coeff (Finsupp.single 0 2) = 1 := by
   have h : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 0 2 :=
     (Finsupp.single_ne_zero.mpr two_ne_zero).symm
   simp [coeff_X_pow, coeff_C, Finsupp.single_eq_single_iff, h]
 
 /-- The coefficient of `Y₁²` in `1 + Y₁² - aY₀²` is `1`. -/
 theorem coeff_chart_one (a : R) :
-    (1 + X 1 ^ 2 - C a * X 0 ^ 2 : MvPolynomial (Fin 2) R).coeff (Finsupp.single 1 2) = 1 := by
+    (1 + _root_.MvPolynomial.X 1 ^ 2 - C a * _root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 2) R).coeff (Finsupp.single 1 2) = 1 := by
   have h : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 1 2 :=
     (Finsupp.single_ne_zero.mpr two_ne_zero).symm
   simp [coeff_X_pow, coeff_C_mul, coeff_one, Finsupp.single_eq_single_iff, h]
@@ -151,12 +151,12 @@ ideal of the localization. -/
 private theorem sum_sq_sub_C_notMem_sq_localization_nodalOriginIdeal (hπ : π ≠ 0)
     [(nodalOriginIdeal R π).IsPrime] :
     algebraMap (MvPolynomial (Fin 2) R) (Localization.AtPrime (nodalOriginIdeal R π))
-        (X 0 ^ 2 + X 1 ^ 2 - C π)
+        (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π)
       ∉ maximalIdeal (Localization.AtPrime (nodalOriginIdeal R π)) ^ 2 := by
   intro hsq
   refine C_notMem_sq_localization_nodalOriginIdeal (R := R) hπ ?_
   have hXX : algebraMap (MvPolynomial (Fin 2) R)
-      (Localization.AtPrime (nodalOriginIdeal R π)) (X 0 * X 0 + X 1 * X 1)
+      (Localization.AtPrime (nodalOriginIdeal R π)) (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 1)
       ∈ maximalIdeal (Localization.AtPrime (nodalOriginIdeal R π)) ^ 2 := by
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (nodalOriginIdeal R π), ← Ideal.map_pow]
     refine Ideal.mem_map_of_mem _ ?_
@@ -166,9 +166,9 @@ private theorem sum_sq_sub_C_notMem_sq_localization_nodalOriginIdeal (hπ : π �
   have hCeq : algebraMap (MvPolynomial (Fin 2) R)
       (Localization.AtPrime (nodalOriginIdeal R π)) (C π) =
       algebraMap (MvPolynomial (Fin 2) R)
-        (Localization.AtPrime (nodalOriginIdeal R π)) (X 0 * X 0 + X 1 * X 1) -
+        (Localization.AtPrime (nodalOriginIdeal R π)) (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 1) -
       algebraMap (MvPolynomial (Fin 2) R)
-        (Localization.AtPrime (nodalOriginIdeal R π)) (X 0 ^ 2 + X 1 ^ 2 - C π) := by
+        (Localization.AtPrime (nodalOriginIdeal R π)) (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π) := by
     rw [← map_sub]
     congr 1
     ring
@@ -180,22 +180,22 @@ derivative `2Yᵢ` is a unit; a prime containing both coordinates and the equati
 it is the maximal ideal `(π, Y₀, Y₁)`, where the equation is `-π` modulo the square of the
 maximal ideal. -/
 theorem isRegularRing_chart_zero (hπ : Irreducible π) (h2 : IsUnit (2 : R)) :
-    IsRegularRing (MvPolynomial (Fin 2) R ⧸ Ideal.span {(X 0 ^ 2 + X 1 ^ 2 - C π :
+    IsRegularRing (MvPolynomial (Fin 2) R ⧸ Ideal.span {(_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π :
       MvPolynomial (Fin 2) R)}) := by
   have hmax : (Ideal.span {π}).IsMaximal := PrincipalIdealRing.isMaximal_of_irreducible hπ
   refine isRegularRing_quotient_span_singleton_of_forall_notMem_sq _ ?_
   intro p hp hfp
-  have hderiv : ∀ i : Fin 2, X i ∉ p →
+  have hderiv : ∀ i : Fin 2, _root_.MvPolynomial.X i ∉ p →
       algebraMap (MvPolynomial (Fin 2) R) (Localization.AtPrime p)
-        (X 0 ^ 2 + X 1 ^ 2 - C π) ∉ maximalIdeal (Localization.AtPrime p) ^ 2 := by
+        (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π) ∉ maximalIdeal (Localization.AtPrime p) ^ 2 := by
     intro i hi
     refine notMem_sq_of_pderiv_notMem i fun hmem => hi (mem_of_two_mul_mem h2 hp ?_)
-    rwa [show pderiv (R := R) i (X 0 ^ 2 + X 1 ^ 2 - C π) = 2 * X i by
+    rwa [show pderiv (R := R) i (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π) = 2 * _root_.MvPolynomial.X i by
       fin_cases i <;> simp [pderiv_X]] at hmem
-  by_cases hx0 : X 0 ∈ p
-  · by_cases hx1 : X 1 ∈ p
+  by_cases hx0 : _root_.MvPolynomial.X 0 ∈ p
+  · by_cases hx1 : _root_.MvPolynomial.X 1 ∈ p
     · have hC : C π ∈ p := by
-        rw [← show (X 0 * X 0 + X 1 * X 1 : MvPolynomial (Fin 2) R) - (X 0 ^ 2 + X 1 ^ 2 - C π) =
+        rw [← show (_root_.MvPolynomial.X 0 * _root_.MvPolynomial.X 0 + _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 1 : MvPolynomial (Fin 2) R) - (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 - C π) =
             C π by ring]
         exact sub_mem (add_mem (Ideal.mul_mem_right _ _ hx0) (Ideal.mul_mem_right _ _ hx1)) hfp
       have hle : nodalOriginIdeal R π ≤ p := by
@@ -211,23 +211,23 @@ theorem isRegularRing_chart_zero (hπ : Irreducible π) (h2 : IsUnit (2 : R)) :
 of the partial derivatives `2Y₁` and `-2πY₀` is a unit, since a prime containing `Y₁` and `πY₀`
 contains `1 = (1 + Y₁² - πY₀²) - Y₁ · Y₁ + πY₀ · Y₀`. -/
 theorem isRegularRing_chart_one (h2 : IsUnit (2 : R)) :
-    IsRegularRing (MvPolynomial (Fin 2) R ⧸ Ideal.span {(1 + X 1 ^ 2 - C π * X 0 ^ 2 :
+    IsRegularRing (MvPolynomial (Fin 2) R ⧸ Ideal.span {(1 + _root_.MvPolynomial.X 1 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2 :
       MvPolynomial (Fin 2) R)}) := by
   refine isRegularRing_quotient_span_singleton_of_forall_notMem_sq _ ?_
   intro p hp hfp
-  by_cases hx1 : X 1 ∈ p
-  · by_cases hx0 : C π * X 0 ∈ p
+  by_cases hx1 : _root_.MvPolynomial.X 1 ∈ p
+  · by_cases hx0 : C π * _root_.MvPolynomial.X 0 ∈ p
     · exfalso
       refine hp.ne_top ((Ideal.eq_top_iff_one _).mpr ?_)
-      rw [← show (1 + X 1 ^ 2 - C π * X 0 ^ 2 : MvPolynomial (Fin 2) R) - X 1 * X 1 +
-          (C π * X 0) * X 0 = 1 by ring]
+      rw [← show (1 + _root_.MvPolynomial.X 1 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 2) R) - _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 1 +
+          (C π * _root_.MvPolynomial.X 0) * _root_.MvPolynomial.X 0 = 1 by ring]
       exact add_mem (sub_mem hfp (Ideal.mul_mem_right _ _ hx1)) (Ideal.mul_mem_right _ _ hx0)
     · refine notMem_sq_of_pderiv_notMem 0 fun h => hx0 (mem_of_two_mul_mem h2 hp ?_)
-      rwa [show pderiv (R := R) 0 (1 + X 1 ^ 2 - C π * X 0 ^ 2 : MvPolynomial (Fin 2) R) =
-        -(2 * (C π * X 0)) by simp [pderiv_X]; ring, neg_mem_iff] at h
+      rwa [show pderiv (R := R) 0 (1 + _root_.MvPolynomial.X 1 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 2) R) =
+        -(2 * (C π * _root_.MvPolynomial.X 0)) by simp [pderiv_X]; ring, neg_mem_iff] at h
   · refine notMem_sq_of_pderiv_notMem 1 fun h => hx1 (mem_of_two_mul_mem h2 hp ?_)
-    rwa [show pderiv (R := R) 1 (1 + X 1 ^ 2 - C π * X 0 ^ 2 : MvPolynomial (Fin 2) R) =
-      2 * X 1 by simp [pderiv_X]] at h
+    rwa [show pderiv (R := R) 1 (1 + _root_.MvPolynomial.X 1 ^ 2 - C π * _root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 2) R) =
+      2 * _root_.MvPolynomial.X 1 by simp [pderiv_X]] at h
 
 /-! ### Flatness of the chart rings -/
 
@@ -308,7 +308,7 @@ theorem flat_toSpec (hπ : Irreducible π) : Flat (toSpec π) := by
 
 /-- **The conic `X = V(T₁² + T₂² - πT₀²) ⊆ ℙ²_R` is regular**, for `π` a uniformizer of a discrete
 valuation ring in which `2` is invertible. Its three standard charts have regular rings. -/
-theorem isRegular_scheme (hπ : Irreducible π) (h2 : IsUnit (2 : R)) : IsRegular (scheme π) := by
+theorem isRegular_scheme (hπ : Irreducible π) (h2 : IsUnit (2 : R)) : AlgebraicGeometry.IsRegular (scheme π) := by
   intro x
   have hx : x ∈ (⨆ k : Fin 3, PlaneCurveModel.chart (equation π) (isHomogeneous_equation π) k) := by
     rw [PlaneCurveModel.iSup_chart_eq_top]
@@ -363,7 +363,7 @@ theorem irreducible_equation_zero (hk : ∀ c : k, c ^ 2 ≠ -1) : Irreducible (
 
 /-- The chart ring `k[Y₀, Y₁]/(Y₀² + Y₁²)` of `V(T₁² + T₂²)` on `D₊(T₀)`. -/
 theorem dehomCoeff_equation_zero_zero :
-    Stacks.ProjectiveChart.dehomCoeff k 0 (equation (0 : k)) = X 0 ^ 2 + X 1 ^ 2 := by
+    Stacks.ProjectiveChart.dehomCoeff k 0 (equation (0 : k)) = _root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 := by
   rw [dehomCoeff_equation_zero, map_zero, sub_zero]
 
 /-- The origin `(Y₀, Y₁)` of `k[Y₀, Y₁]`, as the ideal `(0, Y₀, Y₁)`. -/
@@ -372,14 +372,14 @@ private theorem isMaximal_origin : (nodalOriginIdeal k (0 : k)).IsMaximal :=
     (by rw [Ideal.span_singleton_eq_bot.mpr rfl]; exact Ideal.bot_isMaximal)
 
 private theorem sum_sq_mem_origin_sq :
-    (X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ nodalOriginIdeal k (0 : k) ^ 2 :=
+    (_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k) ∈ nodalOriginIdeal k (0 : k) ^ 2 :=
   add_mem (Ideal.pow_mem_pow (X_mem_nodalOriginIdeal 0 0) 2)
     (Ideal.pow_mem_pow (X_mem_nodalOriginIdeal 0 1) 2)
 
 /-- **The affine conic `k[Y₀, Y₁]/(Y₀² + Y₁²)` is singular at the origin.** -/
 theorem not_isRegular_spec_chart :
-    ¬ IsRegular (Spec (CommRingCat.of (MvPolynomial (Fin 2) k ⧸
-      Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) k)}))) := by
+    ¬ AlgebraicGeometry.IsRegular (Spec (CommRingCat.of (MvPolynomial (Fin 2) k ⧸
+      Ideal.span {(_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k)}))) := by
   have := (isMaximal_origin k).isPrime
   refine not_isRegular_spec_quotient_span_singleton_of_mem_sq (nodalOriginIdeal k 0) ?_ ?_
   · refine mem_nonZeroDivisors_of_ne_zero ?_
@@ -393,7 +393,7 @@ theorem not_isRegular_spec_chart :
     exact Ideal.mem_map_of_mem _ (sum_sq_mem_origin_sq k)
 
 private theorem not_X_zero_dvd_equation_zero :
-    ¬ (X 0 : MvPolynomial (Fin 3) k) ∣ equation (0 : k) :=
+    ¬ (_root_.MvPolynomial.X 0 : MvPolynomial (Fin 3) k) ∣ equation (0 : k) :=
   not_X_zero_dvd_equation 0
 
 /-- The degenerate conic `V(T₁² + T₂²) ⊆ ℙ²_k` is nonempty: its chart on `D₊(T₀)` has the nonzero
@@ -401,13 +401,13 @@ ring `k[Y₀, Y₁]/(Y₀² + Y₁²)`. -/
 theorem nonempty_scheme_zero : Nonempty (scheme (0 : k)) := by
   let U := PlaneCurveModel.chart (equation (0 : k)) (isHomogeneous_equation 0) 0
   have hU := PlaneCurveModel.isAffineOpen_chart (equation (0 : k)) (isHomogeneous_equation 0) 0
-  have hne : Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) k)} ≠ ⊤ := by
+  have hne : Ideal.span {(_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k)} ≠ ⊤ := by
     intro h
     refine (isMaximal_origin k).ne_top (top_le_iff.mp ?_)
     rw [← h, Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.pow_le_self two_ne_zero (sum_sq_mem_origin_sq k)
   have : Nontrivial (MvPolynomial (Fin 2) k ⧸
-      Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) k)}) :=
+      Ideal.span {(_root_.MvPolynomial.X 0 ^ 2 + _root_.MvPolynomial.X 1 ^ 2 : MvPolynomial (Fin 2) k)}) :=
     Ideal.Quotient.nontrivial_iff.mpr hne
   have e := PlaneCurveModel.chartEquiv (equation (0 : k)) (isHomogeneous_equation 0) 0
     (not_X_zero_dvd_equation_zero k) 0
@@ -432,16 +432,16 @@ theorem irreducibleSpace_scheme_zero (hk : ∀ c : k, c ^ 2 ≠ -1) :
 
 /-- **The degenerate conic `V(T₁² + T₂²) ⊆ ℙ²_k` is singular**: it is not regular at the point
 `(1 : 0 : 0)`, where its chart is `k[Y₀, Y₁]/(Y₀² + Y₁²)`. -/
-theorem not_isRegular_scheme_zero : ¬ IsRegular (scheme (0 : k)) := by
+theorem not_isRegular_scheme_zero : ¬ AlgebraicGeometry.IsRegular (scheme (0 : k)) := by
   intro hreg
   let U := PlaneCurveModel.chart (equation (0 : k)) (isHomogeneous_equation 0) 0
   have hU := PlaneCurveModel.isAffineOpen_chart (equation (0 : k)) (isHomogeneous_equation 0) 0
   have e := PlaneCurveModel.chartEquiv (equation (0 : k)) (isHomogeneous_equation 0) 0
     (not_X_zero_dvd_equation_zero k) 0
   rw [dehomCoeff_equation_zero_zero] at e
-  exact not_isRegular_spec_chart k (IsRegular.of_iso
+  exact not_isRegular_spec_chart k (AlgebraicGeometry.IsRegular.of_iso
     (Scheme.Spec.mapIso e.toCommRingCatIso.op).symm
-    (IsRegular.of_iso hU.isoSpec.symm (hreg.restrict U)))
+    (AlgebraicGeometry.IsRegular.of_iso hU.isoSpec.symm (hreg.restrict U)))
 
 end Field
 
@@ -453,7 +453,7 @@ variable {R : Type u} [CommRing R] (π : R) (k : Type u) [Field k] [Algebra R k]
 
 /-- The special fibre `X ×_{Spec R} Spec k` of the conic, for a field `k` over `R`. -/
 abbrev specialFiber : Scheme.{u} :=
-  pullback (toSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R k)))
+  Limits.pullback (toSpec π) (Spec.map (CommRingCat.ofHom (algebraMap R k)))
 
 /-- If `π` maps to zero in `k`, the fibre of `X` over `Spec k` is the degenerate conic
 `V(T₁² + T₂²) ⊆ ℙ²_k`. -/
@@ -477,8 +477,8 @@ theorem irreducibleSpace_specialFiber (hπ : algebraMap R k π = 0) (hk : ∀ c 
 
 /-- **The special fibre is singular**, when `π` maps to zero in `k`. -/
 theorem not_isRegular_specialFiber (hπ : algebraMap R k π = 0) :
-    ¬ IsRegular (specialFiber π k) := fun h =>
-  not_isRegular_scheme_zero k (IsRegular.of_iso (specialFiberIso π k hπ) h)
+    ¬ AlgebraicGeometry.IsRegular (specialFiber π k) := fun h =>
+  not_isRegular_scheme_zero k (AlgebraicGeometry.IsRegular.of_iso (specialFiberIso π k hπ) h)
 
 end SpecialFibre
 
@@ -490,26 +490,26 @@ variable {S : Type u} [CommRing S] {i c : S}
 
 /-- The substitution `T₀ ↦ T₀`, `T₁ ↦ T₁ + iT₂`, `T₂ ↦ T₁ - iT₂`. -/
 def splitSubst (i : S) : Fin 3 → MvPolynomial (Fin 3) S :=
-  ![X 0, X 1 + C i * X 2, X 1 - C i * X 2]
+  ![_root_.MvPolynomial.X 0, _root_.MvPolynomial.X 1 + C i * _root_.MvPolynomial.X 2, _root_.MvPolynomial.X 1 - C i * _root_.MvPolynomial.X 2]
 
 /-- The substitution `T₀ ↦ T₀`, `T₁ ↦ c(T₁ + T₂)`, `T₂ ↦ -ic(T₁ - T₂)`, inverse to `splitSubst i`
 when `i² = -1` and `2c = 1`. -/
 def splitSubstInv (i c : S) : Fin 3 → MvPolynomial (Fin 3) S :=
-  ![X 0, C c * (X 1 + X 2), C (-(i * c)) * (X 1 - X 2)]
+  ![_root_.MvPolynomial.X 0, C c * (_root_.MvPolynomial.X 1 + _root_.MvPolynomial.X 2), C (-(i * c)) * (_root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 2)]
 
 /-- `splitSubst i` sends `T₀` to `T₀`. -/
-@[simp] theorem splitSubst_zero (i : S) : splitSubst i 0 = X 0 := rfl
+@[simp] theorem splitSubst_zero (i : S) : splitSubst i 0 = _root_.MvPolynomial.X 0 := rfl
 /-- `splitSubst i` sends `T₁` to `T₁ + iT₂`. -/
-@[simp] theorem splitSubst_one (i : S) : splitSubst i 1 = X 1 + C i * X 2 := rfl
+@[simp] theorem splitSubst_one (i : S) : splitSubst i 1 = _root_.MvPolynomial.X 1 + C i * _root_.MvPolynomial.X 2 := rfl
 /-- `splitSubst i` sends `T₂` to `T₁ - iT₂`. -/
-@[simp] theorem splitSubst_two (i : S) : splitSubst i 2 = X 1 - C i * X 2 := rfl
+@[simp] theorem splitSubst_two (i : S) : splitSubst i 2 = _root_.MvPolynomial.X 1 - C i * _root_.MvPolynomial.X 2 := rfl
 /-- `splitSubstInv i c` sends `T₀` to `T₀`. -/
-@[simp] theorem splitSubstInv_zero (i c : S) : splitSubstInv i c 0 = X 0 := rfl
+@[simp] theorem splitSubstInv_zero (i c : S) : splitSubstInv i c 0 = _root_.MvPolynomial.X 0 := rfl
 /-- `splitSubstInv i c` sends `T₁` to `c(T₁ + T₂)`. -/
-@[simp] theorem splitSubstInv_one (i c : S) : splitSubstInv i c 1 = C c * (X 1 + X 2) := rfl
+@[simp] theorem splitSubstInv_one (i c : S) : splitSubstInv i c 1 = C c * (_root_.MvPolynomial.X 1 + _root_.MvPolynomial.X 2) := rfl
 /-- `splitSubstInv i c` sends `T₂` to `-ic(T₁ - T₂)`. -/
 @[simp] theorem splitSubstInv_two (i c : S) :
-    splitSubstInv i c 2 = C (-(i * c)) * (X 1 - X 2) := rfl
+    splitSubstInv i c 2 = C (-(i * c)) * (_root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 2) := rfl
 
 /-- Each image `splitSubst i j` is a linear form. -/
 theorem isHomogeneous_splitSubst (i : S) (j : Fin 3) : (splitSubst i j).IsHomogeneous 1 := by
@@ -544,51 +544,51 @@ include hi hc in
 /-- When `i² = -1` and `2c = 1`, substituting `splitSubstInv i c` into `splitSubst i j` gives
 `T_j`. -/
 theorem aeval_splitSubstInv_splitSubst (j : Fin 3) :
-    aeval (splitSubstInv i c) (splitSubst i j) = X j := by
+    aeval (splitSubstInv i c) (splitSubst i j) = _root_.MvPolynomial.X j := by
   have h1 := C_sq_eq hi
   have h2 := C_two_mul hc
   obtain rfl | rfl | rfl : j = 0 ∨ j = 1 ∨ j = 2 := by fin_cases j <;> simp
   · simp
   · simp only [splitSubst_one, map_add, map_mul, aeval_X, aeval_C, algebraMap_eq,
       splitSubstInv_one, splitSubstInv_two, map_neg]
-    linear_combination (-(C c * (X 1 - X 2))) * h1 + X 1 * h2
+    linear_combination (-(C c * (_root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 2))) * h1 + _root_.MvPolynomial.X 1 * h2
   · simp only [splitSubst_two, map_sub, map_mul, aeval_X, aeval_C, algebraMap_eq,
       splitSubstInv_one, splitSubstInv_two, map_neg]
-    linear_combination (C c * (X 1 - X 2)) * h1 + X 2 * h2
+    linear_combination (C c * (_root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 2)) * h1 + _root_.MvPolynomial.X 2 * h2
 
 include hi hc in
 /-- When `i² = -1` and `2c = 1`, substituting `splitSubst i` into `splitSubstInv i c j` gives
 `T_j`. -/
 theorem aeval_splitSubst_splitSubstInv (j : Fin 3) :
-    aeval (splitSubst i) (splitSubstInv i c j) = X j := by
+    aeval (splitSubst i) (splitSubstInv i c j) = _root_.MvPolynomial.X j := by
   have h2 := C_two_mul hc
   obtain rfl | rfl | rfl : j = 0 ∨ j = 1 ∨ j = 2 := by fin_cases j <;> simp
   · simp
   · simp only [splitSubstInv_one, map_add, map_mul, aeval_X, aeval_C, algebraMap_eq,
       splitSubst_one, splitSubst_two]
-    linear_combination X 1 * h2
+    linear_combination _root_.MvPolynomial.X 1 * h2
   · simp only [splitSubstInv_two, map_sub, map_mul, aeval_X, aeval_C, algebraMap_eq,
       splitSubst_one, splitSubst_two, map_neg]
-    linear_combination (-(2 * C c * X 2)) * C_sq_eq hi + X 2 * h2
+    linear_combination (-(2 * C c * _root_.MvPolynomial.X 2)) * C_sq_eq hi + _root_.MvPolynomial.X 2 * h2
 
 include hi in
 /-- The substitution `T₁ ↦ T₁ + iT₂`, `T₂ ↦ T₁ - iT₂` carries `T₁T₂ - πT₀²` to
 `T₁² + T₂² - πT₀²`. -/
 theorem aeval_splitSubst_nodal (π : S) :
-    aeval (splitSubst i) (X 1 * X 2 - C π * X 0 ^ 2 : MvPolynomial (Fin 3) S) = equation π := by
+    aeval (splitSubst i) (_root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 - C π * _root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 3) S) = equation π := by
   simp only [equation, map_sub, map_mul, map_pow, aeval_X, aeval_C, algebraMap_eq, splitSubst_zero,
     splitSubst_one, splitSubst_two]
-  linear_combination (-(X 2 ^ 2 : MvPolynomial (Fin 3) S)) * C_sq_eq hi
+  linear_combination (-(_root_.MvPolynomial.X 2 ^ 2 : MvPolynomial (Fin 3) S)) * C_sq_eq hi
 
 include hi hc in
 /-- The inverse substitution carries `T₁² + T₂² - πT₀²` to `T₁T₂ - πT₀²`. -/
 theorem aeval_splitSubstInv_equation (π : S) :
     aeval (splitSubstInv i c) (equation π) =
-      (X 1 * X 2 - C π * X 0 ^ 2 : MvPolynomial (Fin 3) S) := by
+      (_root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 - C π * _root_.MvPolynomial.X 0 ^ 2 : MvPolynomial (Fin 3) S) := by
   simp only [equation, map_sub, map_add, map_mul, map_pow, aeval_X, aeval_C, algebraMap_eq,
     splitSubstInv_zero, splitSubstInv_one, splitSubstInv_two, map_neg]
-  linear_combination (C c ^ 2 * (X 1 - X 2) ^ 2) * C_sq_eq hi +
-    X 1 * X 2 * (2 * C c + 1) * C_two_mul hc
+  linear_combination (C c ^ 2 * (_root_.MvPolynomial.X 1 - _root_.MvPolynomial.X 2) ^ 2) * C_sq_eq hi +
+    _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 * (2 * C c + 1) * C_two_mul hc
 
 end Split
 
@@ -599,7 +599,7 @@ section BaseChangeSplit
 variable {R S : Type u} [CommRing R] [CommRing S] (π : R) (φ : R →+* S) {i c : S}
   (hi : i ^ 2 = -1) (hc : 2 * c = 1)
   {G : MvPolynomial (Fin 3) S} (hG : G.IsHomogeneous 2)
-  (hGeq : G = X 1 * X 2 - C (φ π) * X 0 ^ 2)
+  (hGeq : G = _root_.MvPolynomial.X 1 * _root_.MvPolynomial.X 2 - C (φ π) * _root_.MvPolynomial.X 0 ^ 2)
 
 include hi hc hGeq in
 /-- The substitution `splitSubstInv i c` carries `T₁² + T₂² - φ(π)T₀²` into the ideal of

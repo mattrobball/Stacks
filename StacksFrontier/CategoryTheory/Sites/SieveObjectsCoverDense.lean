@@ -39,6 +39,7 @@ under `Sieve.overEquiv` is the pullback `S.pullback p`. That pullback is coverin
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -46,6 +47,7 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe v u
 
 namespace CategoryTheory.Sieve
+open scoped _root_.CategoryTheory.Sieve
 
 variable {C : Type u} [Category.{v} C] {U : C}
 
@@ -56,11 +58,11 @@ in it has its source in it as well. -/
 def overObjects (S : Sieve U) : ObjectProperty (Over U) := fun W ↦ S.arrows W.hom
 
 /-- An object `(W, p)` of `𝒞/U` lies in `S.overObjects` if and only if `S.arrows p`. -/
-theorem overObjects_iff (S : Sieve U) (W : Over U) : S.overObjects W ↔ S.arrows W.hom := Iff.rfl
+theorem overObjects_iff (S : Sieve U) (W : Over U) : (CategoryTheory.Sieve.overObjects S W) ↔ S.arrows W.hom := Iff.rfl
 
 /-- The source of any arrow of `𝒞/U` whose target lies in `S` lies in `S`. -/
-theorem overObjects_of_hom (S : Sieve U) {W W' : Over U} (h : W' ⟶ W) (hW : S.overObjects W) :
-    S.overObjects W' := by
+theorem overObjects_of_hom (S : Sieve U) {W W' : Over U} (h : W' ⟶ W) (hW : (CategoryTheory.Sieve.overObjects S W)) :
+    (CategoryTheory.Sieve.overObjects S W') := by
   have := S.downward_closed hW h.left
   simpa only [overObjects, Over.w h] using this
 
@@ -68,7 +70,7 @@ theorem overObjects_of_hom (S : Sieve U) {W W' : Over U} (h : W' ⟶ W) (hW : S.
 base.** Its arrows into `(W, p)` are exactly those whose composite to `U` lies in `S`, so the
 corresponding sieve on `W` is the pullback of `S` along `p`. -/
 theorem overEquiv_coverByImage_ι_overObjects (S : Sieve U) (W : Over U) :
-    Sieve.overEquiv W (Sieve.coverByImage (S.overObjects).ι W) = S.pullback W.hom := by
+    Sieve.overEquiv W (Sieve.coverByImage ((CategoryTheory.Sieve.overObjects S)).ι W) = S.pullback W.hom := by
   refine le_antisymm ?_ ?_
   · intro W' p hp
     rw [Sieve.overEquiv_iff] at hp
@@ -82,7 +84,7 @@ theorem overEquiv_coverByImage_ι_overObjects (S : Sieve U) (W : Over U) :
 Every object of `𝒞/U` is covered by objects lying in `S`, because the pullback of the covering
 sieve `S` along the structure map is covering. -/
 theorem isCoverDense_ι_overObjects {J : GrothendieckTopology C} (S : Sieve U) (hS : S ∈ J U) :
-    (S.overObjects).ι.IsCoverDense (J.over U) where
+    ((CategoryTheory.Sieve.overObjects S)).ι.IsCoverDense (J.over U) where
   is_cover W := by
     rw [GrothendieckTopology.mem_over_iff, overEquiv_coverByImage_ι_overObjects]
     exact J.pullback_stable W.hom hS
@@ -90,3 +92,4 @@ theorem isCoverDense_ι_overObjects {J : GrothendieckTopology C} (S : Sieve U) (
 end CategoryTheory.Sieve
 
 end
+end Stacks

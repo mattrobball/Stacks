@@ -7,8 +7,8 @@ public import StacksFrontier.AlgebraicGeometry.DeRham.LineBundle.ResidueBoundary
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -186,7 +186,7 @@ private theorem cd_paste {C D' : Type*} [Category* C] [Category* D'] (H : C ⥤ 
     σu ≫ H.map (f ≫ i) = g ≫ σZ ≫ H.map i := by
   rw [H.map_comp, ← Category.assoc, ← hσ, Category.assoc]
 
-open AlgebraicGeometry.SheafOfModules (sheafCohomologyOneIsoShiftedCohomologyTwo) in
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sheafCohomologyOneIsoShiftedCohomologyTwo) in
 /-- **`d log` on degree-two hypercohomology, through the closed forms**: on
 `H²(X, 𝒪_X^*[-1]) = H¹(X, 𝒪_X^*)`, the map induced by `d log : 𝒪_X^*[-1] ⟶ Ω^•` is the map
 induced on `H¹` by `d log : 𝒪_X^* ⟶ Z`, followed by `H¹(X, Z) = H²(X, Z[-1])` and the inclusion
@@ -223,15 +223,15 @@ abelian de Rham complex, followed by its identification with the complex underly
 complex of sheaves of `f^{-1}𝒪_S`-modules, is `logarithmicDifferentialComplexBase`. -/
 theorem Situation.logarithmicDifferentialComplexMapPlus_comp_iso :
     (AlgebraicGeometry.SheafOfModules.logarithmicDifferentialComplexMapPlus
-        (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) ≫
-      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))).hom :
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) ≫
+      (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).hom :
       D.unitsComplexBase ⟶ D.deRhamAbelianPlus) = D.logarithmicDifferentialComplexBase := by
   refine ObjectProperty.hom_ext _ (HomologicalComplex.from_single_hom_ext ?_)
   exact Category.assoc _ _ _
 
-open AlgebraicGeometry.SheafOfModules (sheafCohomologyOneIsoShiftedCohomologyTwo) in
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sheafCohomologyOneIsoShiftedCohomologyTwo) in
 /-- `H¹(X, F) ≅ H²(X, F[-1])` through the comparison of the two indexings of the right derived
 functors. -/
 theorem sheafCohomologyOneIsoShiftedCohomologyTwo_hom_apply {Y : TopCat.{u}} (F : AbelianSheaf Y)
@@ -266,7 +266,7 @@ private theorem map_comp_apply_eq {C : Type*} [Category* C] (F : C ⥤ AddCommGr
 
 open Stacks.Cohomology.RightDerivedBoundary (shortExactBoundary)
 open Stacks.Cohomology.RealizationBoundary (toSC_mapPlus_shortExact)
-open AlgebraicGeometry.SheafOfModules (sheafCohomologyOneIsoShiftedCohomologyTwo) in
+open _root_.Stacks.AlgebraicGeometry.SheafOfModules (sheafCohomologyOneIsoShiftedCohomologyTwo) in
 /-- **The abelian boundary of the residue sequence is the de Rham first Chern class, from Čech
 data.** Let `t` be a global section of the image of the degree-zero cycles of the residue
 sequence, lifting on an open covering to local cocycles `eᵢ` of the middle term, and let `z` be a
@@ -275,7 +275,7 @@ the differences of the lifts. If `z` represents the Picard class `p`, then the b
 residue sequence carries the class of `t` to `c₁^{dR}(p)`. -/
 theorem Situation.abelianBoundary_eq_chernClass
     (p : Stacks.SheafOfModules.Picard.PicardGroup D.X.toRingedSpace.sheaf.obj
-      (_root_.structureSheaf D.X.toRingedSpace.sheaf).property)
+      (structureSheaf D.X.toRingedSpace.sheaf).property)
     (t : (HomologicalComplex.shortExactCycles
       (Stacks.Cohomology.RightDerivedBoundary.toSC D.residueAbelianSequence) 0).X₃.obj.obj (op ⊤))
     {I : Type u} (Ui : I → Opens D.baseSpace.carrier)
@@ -312,12 +312,12 @@ theorem Situation.abelianBoundary_eq_chernClass
         ((sectionsFunctor D.baseSpace.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map
             (AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlusIso
-              (Scheme.Hom.deRhamAlgebras D.f)
+              (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
               (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-                (Scheme.Hom.deRhamAlgebras D.f))).hom))
+                (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))).hom))
         (AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian
-          (Scheme.Hom.deRhamAlgebras D.f)
-          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))
           p) := by
   have h₁ := Stacks.Cohomology.CechOne.shortExactBoundary_imageCycleClass
     (S := D.residueAbelianSequence)

@@ -106,8 +106,8 @@ written at that spelling rather than mixing the two, which is what keeps the pro
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open RingedSpaceModuleAdjunction
-open StacksDraft.CartanEilenbergResolutions
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.StacksDraft.CartanEilenbergResolutions
 
 universe u
 
@@ -124,12 +124,12 @@ page `'E_1^{p, q} = H^q(X, F^p)` starts. -/
 @[ega "0 12.1.7" "partial"]
 abbrev cartanEilenbergFirstSpectralSequence
     {F : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ}
-    (I : F.CartanEilenbergResolution) :
+    (I : (Stacks.CochainComplex.CartanEilenbergResolution F)) :
     CohomologicalSpectralSequence (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) 1 :=
-  ((Stacks.Cohomology.CechSpectral.totalSpectralSequence₁Functor
+  (CategoryTheory.SpectralSequence.shiftStart ((Stacks.Cohomology.CechSpectral.totalSpectralSequence₁Functor
       (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤)))).obj
     (HomologicalComplex₂.TotalMap.mapBicomplex
-      (SheafOfModules.evaluation (structureSheafRing X) (op ⊤)) I.bicomplex)).shiftStart (by omega)
+      (SheafOfModules.evaluation (structureSheafRing X) (op ⊤)) I.bicomplex)) (by omega))
 
 section GlobalSections
 
@@ -158,7 +158,7 @@ step has injective terms and is bounded below by the bound of the ambient comple
 lemma isKInjective_filtration_obj
     (M : CochainComplex.Filtered (SheafOfModules.{u} (structureSheafRing X))) (c : ℤ)
     (hMge : M.X.IsStrictlyGE c)
-    (hM : ∀ n, (CochainComplex.evalFil M n).IsFilteredInjective) (p : ℤᵒᵖ) :
+    (hM : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil M n))) (p : ℤᵒᵖ) :
     (M.filtration.obj p).IsKInjective := by
   have : ∀ n, Injective ((M.filtration.obj p).X n) := fun n =>
     CochainComplex.injective_filtration_obj_X_of_isFilteredInjective M hM p n
@@ -175,8 +175,8 @@ filtered injective objects.** Each filtration step is K-injective by
 K-injective complexes to a quasi-isomorphism. -/
 lemma quasiIso_globalSectionsFilteredComplexMap_natTrans_app
     (a b : ℤ) (hJge : J.X.IsStrictlyGE a) (hJ'ge : J'.X.IsStrictlyGE b)
-    (hJ : ∀ n, (CochainComplex.evalFil J n).IsFilteredInjective)
-    (hJ' : ∀ n, (CochainComplex.evalFil J' n).IsFilteredInjective)
+    (hJ : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil J n)))
+    (hJ' : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil J' n)))
     (φ : J ⟶ J') (hφ : ∀ p : ℤ, QuasiIso (φ.natTrans.app (op p))) (p : ℤ) :
     QuasiIso ((globalSectionsFilteredComplexMap X φ).natTrans.app (op p)) := by
   change QuasiIso (globalSectionsFilteredComplexMapf X φ (op p))
@@ -206,8 +206,8 @@ theorem nonempty_spectralSequence_iso_cartanEilenbergFirst_of_quasiIso_augmentat
     {F : CochainComplex (SheafOfModules.{u} (structureSheafRing X)) ℤ} (a : ℤ)
     (S : StupidTruncationSpectralSequence X F)
     (hge : S.replacement.X.IsStrictlyGE a)
-    (hinj : ∀ n, (CochainComplex.evalFil S.replacement n).IsFilteredInjective)
-    (I : F.CartanEilenbergResolution)
+    (hinj : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil S.replacement n)))
+    (I : (Stacks.CochainComplex.CartanEilenbergResolution F))
     [I.bicomplex.HasTotal (ComplexShape.up ℤ)]
     (hCE : ∀ p : ℤ, QuasiIso ((filteredTotalAugmentation I).natTrans.app (op p))) :
     Nonempty (S.spectralSequence ≅ cartanEilenbergFirstSpectralSequence X I) := by
@@ -232,17 +232,17 @@ theorem nonempty_spectralSequence_iso_cartanEilenbergFirst_of_quasiIso_augmentat
   let G := SheafOfModules.evaluation (structureSheafRing X) (op ⊤)
   have : (HomologicalComplex₂.TotalMap.mapBicomplex G I.bicomplex).HasTotal
     (ComplexShape.up ℤ) := inferInstance
-  let e : globalSectionsFilteredComplex X I.bicomplex.totalFiltration₁ ≅
-      (HomologicalComplex₂.TotalMap.mapBicomplex G I.bicomplex).totalFiltration₁ :=
+  let e : globalSectionsFilteredComplex X (HomologicalComplex₂.totalFiltration₁ I.bicomplex) ≅
+      (HomologicalComplex₂.totalFiltration₁ (HomologicalComplex₂.TotalMap.mapBicomplex G I.bicomplex)) :=
     (HomologicalComplex₂.TotalMap.totalFiltration₁IsoOfFinite G I.bicomplex
       (fun n => finite_not_isZero_bicomplex I n)
       (HomologicalComplex₂.TotalMap.mono_map_totalFiltration₁_ι G I.bicomplex)).symm
   have hgr (p : ℤ) :
-      QuasiIso ((FilteredObject.gr p).map (globalSectionsFilteredComplexMap X β ≫ e.hom)) := by
+      QuasiIso ((CategoryTheory.FilteredObject.gr p).map (globalSectionsFilteredComplexMap X β ≫ e.hom)) := by
     rw [Functor.map_comp]
     have := FilteredComplexSpectralSequence.quasiIso_gr_map
       (globalSectionsFilteredComplexMap X β) p (hstep p) (hstep (p + 1))
-    have : IsIso ((FilteredObject.gr p).map e.hom) :=
+    have : IsIso ((CategoryTheory.FilteredObject.gr p).map e.hom) :=
       (CategoryTheory.FilteredObject.gr p).map_isIso e.hom
     infer_instance
   have := FilteredComplexSpectralSequence.isIso_filteredSpectralSequenceMap_hom_one
@@ -269,8 +269,8 @@ theorem nonempty_spectralSequence_iso_cartanEilenbergFirst
     (hF : F.IsStrictlyGE a)
     (S : StupidTruncationSpectralSequence X F)
     (hge : S.replacement.X.IsStrictlyGE a)
-    (hinj : ∀ n, (CochainComplex.evalFil S.replacement n).IsFilteredInjective)
-    (I : F.CartanEilenbergResolution) :
+    (hinj : ∀ n, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil S.replacement n)))
+    (I : (Stacks.CochainComplex.CartanEilenbergResolution F)) :
     Nonempty (S.spectralSequence ≅ cartanEilenbergFirstSpectralSequence X I) := by
   have := hasTotal_bicomplex I
   exact nonempty_spectralSequence_iso_cartanEilenbergFirst_of_quasiIso_augmentation X a S hge hinj
@@ -295,8 +295,8 @@ theorem exists_stupidTruncationSpectralSequence_iso_cartanEilenbergFirst
     (hF : F.IsStrictlyGE a) :
     ∃ S : StupidTruncationSpectralSequence X F,
       IsBounded S.spectralSequence ∧
-      SpectralSequence.AbutsTo S.spectralSequence (fun n => hypercohomology X S.RΓ F n) ∧
-      ∀ I : F.CartanEilenbergResolution,
+      CategoryTheory.SpectralSequence.AbutsTo S.spectralSequence (fun n => hypercohomology X S.RΓ F n) ∧
+      ∀ I : (Stacks.CochainComplex.CartanEilenbergResolution F),
         Nonempty (S.spectralSequence ≅ cartanEilenbergFirstSpectralSequence X I) := by
   obtain ⟨S, hge, -, hinj, hbdd, habuts⟩ :=
     exists_boundedBelowStupidTruncationSpectralSequence X F a hF
@@ -333,8 +333,8 @@ theorem exists_filteredKInjectiveResolution_stupidTruncation_iso_cartanEilenberg
     (hRΓ : RΓ.IsRightDerivedFunctor α
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing X)) (ComplexShape.up ℤ))) :
     ∃ R : FilteredKInjectiveResolution X (CochainComplex.stupidTruncationFiltration F),
-      R.obj.X.IsStrictlyGE a ∧ R.obj.filtration.IsDegreewiseFinite ∧
-      (∀ n : ℤ, (CochainComplex.evalFil R.obj n).IsFilteredInjective) ∧
+      R.obj.X.IsStrictlyGE a ∧ (CategoryTheory.Filtration.IsDegreewiseFinite R.obj.filtration) ∧
+      (∀ n : ℤ, (CategoryTheory.FilteredObject.IsFilteredInjective (CochainComplex.evalFil R.obj n))) ∧
       (∀ p q : ℤ, Nonempty ((R.spectralSequence.page 1 (by omega)).X (p, q) ≅
         (DerivedCategory.homologyFunctor
             (ModuleCat.{u} ((structureSheafRing X).obj.obj (op ⊤))) (p + q)).obj
@@ -346,8 +346,8 @@ theorem exists_filteredKInjectiveResolution_stupidTruncation_iso_cartanEilenberg
           (RΓ.obj ((DerivedCategory.singleFunctor
             (SheafOfModules.{u} (structureSheafRing X)) 0).obj (F.X p))))) ∧
       IsBounded R.spectralSequence ∧
-      SpectralSequence.AbutsTo R.spectralSequence (fun n => hypercohomology X RΓ F n) ∧
-      ∀ I : F.CartanEilenbergResolution,
+      CategoryTheory.SpectralSequence.AbutsTo R.spectralSequence (fun n => hypercohomology X RΓ F n) ∧
+      ∀ I : (Stacks.CochainComplex.CartanEilenbergResolution F),
         Nonempty (R.spectralSequence ≅ cartanEilenbergFirstSpectralSequence X I) := by
   have := hRΓ
   obtain ⟨R, hge, hfin, hinj⟩ := exists_boundedBelow_filteredKInjectiveResolution X

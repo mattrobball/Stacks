@@ -62,16 +62,16 @@ theorem subsingleton_primeSpectrum_of_isField {R : Type u} [CommRing R] (h : IsF
 theorem isAffine_intersection_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    IsAffine (intersectionWithComplementaryCurve C) :=
-  isAffine_of_finiteType_of_dimension_zero k
-    ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k)))
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    IsAffine (AlgebraicGeometry.intersectionWithComplementaryCurve C) :=
+  AlgebraicGeometry.isAffine_of_finiteType_of_dimension_zero k
+    ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k)))
     (topologicalKrullDim_intersection_bridge_eq_zero hdim hnodal hC)
 
 /-- The spectrum of the global functions on a rational bridge has at most one point. -/
 private theorem subsingleton_primeSpectrum_bridgeSections {K : Type u} [Field K] {Z : Scheme.{u}}
     [Z.Over (Spec (.of K))] [IsProper (Z ↘ Spec (.of K))] {C : Z.IdealSheafData}
-    (hC : IsRationalBridge K Z C) : Subsingleton (PrimeSpectrum (Γ(C.subscheme, ⊤) : Type u)) :=
+    (hC : AlgebraicGeometry.IsRationalBridge K Z C) : Subsingleton (PrimeSpectrum (Γ(C.subscheme, ⊤) : Type u)) :=
   have := hC.isIntegral
   subsingleton_primeSpectrum_of_isField
     (isField_of_universallyClosed K (C.subschemeι ≫ (Z ↘ Spec (.of K))))
@@ -81,7 +81,7 @@ private theorem subsingleton_primeSpectrum_bridgeSections {K : Type u} [Field K]
 theorem surjective_j_bridgePushoutSituation
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     Surjective (bridgePushoutSituation hdim hnodal hC).j := by
   have := subsingleton_primeSpectrum_bridgeSections hC
   obtain ⟨w⟩ := nonempty_intersection_bridge hC
@@ -93,7 +93,7 @@ over the base field. -/
 theorem locallyOfFiniteType_pY_bridgePushoutSituation
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
     LocallyOfFiniteType (bridgePushoutSituation hdim hnodal hC).pY := by
   let : Algebra k Γ(C.subscheme, ⊤) := (bridgeSectionsStructureMap C).hom.toAlgebra
   have : Module.Finite k Γ(C.subscheme, ⊤) :=
@@ -107,19 +107,19 @@ theorem locallyOfFiniteType_pY_bridgePushoutSituation
 theorem isLocallyNoetherian_pushoutScheme_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    IsLocallyNoetherian (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) := by
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    IsLocallyNoetherian (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) := by
   have : LocallyOfFiniteType (bridgePushoutSituation hdim hnodal hC).pY :=
     locallyOfFiniteType_pY_bridgePushoutSituation hdim hnodal hC
   have : IsLocallyNoetherian (bridgePushoutSituation hdim hnodal hC).S :=
     inferInstanceAs (IsLocallyNoetherian (Spec (.of k)))
   have : LocallyOfFiniteType (bridgePushoutSituation hdim hnodal hC).pX :=
-    inferInstanceAs (LocallyOfFiniteType (complementaryCurveι C ≫ (X ↘ Spec (.of k))))
+    inferInstanceAs (LocallyOfFiniteType (AlgebraicGeometry.complementaryCurveι C ≫ (X ↘ Spec (.of k))))
   have : LocallyOfFiniteType (bridgePushoutSituation hdim hnodal hC).pZ :=
     inferInstanceAs (LocallyOfFiniteType
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))))
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫ (X ↘ Spec (.of k))))
   exact LocallyOfFiniteType.isLocallyNoetherian
-    (pushoutToBase (bridgePushoutSituation hdim hnodal hC))
+    (AlgebraicGeometry.pushoutToBase (bridgePushoutSituation hdim hnodal hC))
 
 /-- The completed local ring of the contraction of a rational bridge. Writing
 `k'' = Γ(C ∩ X', 𝒪)` as a product `∏ k'_i` of finite separable extensions of `k' = Γ(C, 𝒪_C)`,
@@ -130,75 +130,75 @@ product of `∏ 𝒪^∧_{X', x'_i}` and `k'` over `∏ k'_i`. -/
 theorem exists_isPullback_completedLocalRing_pushout_bridge
     (hdim : topologicalKrullDim X = 1)
     (hnodal : HasAtWorstNodalSingularities k X)
-    {C : X.IdealSheafData} (hC : IsRationalBridge k X C) :
-    letI : IsIntegral C.subscheme := hC.isIntegral
+    {C : X.IdealSheafData} (hC : AlgebraicGeometry.IsRationalBridge k X C) :
+    letI : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
     letI : Field Γ(C.subscheme, ⊤) :=
       (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
-    letI : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+    letI : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
       (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
     ∃ (n : ℕ) (Ki : Fin n → Type u) (_ : ∀ i, Field (Ki i))
       (_ : ∀ i, Algebra (Γ(C.subscheme, ⊤) : Type u) (Ki i))
       (_ : ∀ i, Module.Finite (Γ(C.subscheme, ⊤) : Type u) (Ki i))
-      (x' : Fin n → complementaryCurve C)
-      (y : pushoutScheme (bridgePushoutSituation hdim hnodal hC))
+      (x' : Fin n → AlgebraicGeometry.complementaryCurve C)
+      (y : AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC))
       (bottomResidueMap :
-        Scheme.completedLocalRing (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y →+*
+        AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y →+*
           (Γ(C.subscheme, ⊤) : Type u))
       (completionMap :
-        Scheme.completedLocalRing (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y →+*
-          (∀ i, Scheme.completedLocalRing (complementaryCurve C) (x' i)))
+        AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) y →+*
+          (∀ i, AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) (x' i)))
       (componentResidueMap :
-        ∀ i, Scheme.completedLocalRing (complementaryCurve C) (x' i) →+* Ki i),
-      Nonempty (Γ(intersectionWithComplementaryCurve C, ⊤) ≃ₐ[(Γ(C.subscheme, ⊤) : Type u)]
+        ∀ i, AlgebraicGeometry.Scheme.completedLocalRing (AlgebraicGeometry.complementaryCurve C) (x' i) →+* Ki i),
+      Nonempty (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) ≃ₐ[(Γ(C.subscheme, ⊤) : Type u)]
           (∀ i, Ki i)) ∧
         (∀ p : (bridgePushoutSituation hdim hnodal hC).Y,
-          pushoutInr (bridgePushoutSituation hdim hnodal hC) p = y) ∧
-        (∀ i, ∃ w : intersectionWithComplementaryCurve C,
+          AlgebraicGeometry.pushoutInr (bridgePushoutSituation hdim hnodal hC) p = y) ∧
+        (∀ i, ∃ w : AlgebraicGeometry.intersectionWithComplementaryCurve C,
           x' i = (Scheme.IdealSheafData.inclusion
-            (le_sup_right : complementaryCurveIdeal C ≤
-              intersectionWithComplementaryCurveIdeal C)).base w) ∧
+            (le_sup_right : AlgebraicGeometry.complementaryCurveIdeal C ≤
+              AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).base w) ∧
         (∀ i, Function.Surjective (componentResidueMap i)) ∧
         IsPullback (CommRingCat.ofHom bottomResidueMap) (CommRingCat.ofHom completionMap)
           (CommRingCat.ofHom
             (RingHom.pi fun i => algebraMap (Γ(C.subscheme, ⊤) : Type u) (Ki i)))
           (CommRingCat.ofHom
             (RingHom.pi fun i => (componentResidueMap i).comp (Pi.evalRingHom _ i))) := by
-  let : IsIntegral C.subscheme := hC.isIntegral
+  let : AlgebraicGeometry.IsIntegral C.subscheme := hC.isIntegral
   let : Field Γ(C.subscheme, ⊤) :=
     (isField_of_universallyClosed k (C.subschemeι ≫ (X ↘ Spec (.of k)))).toField
   let : Algebra k Γ(C.subscheme, ⊤) := (bridgeSectionsStructureMap C).hom.toAlgebra
-  let : Algebra k Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra k Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     ((Scheme.ΓSpecIso (.of k)).inv ≫
-      ((intersectionWithComplementaryCurveIdeal C).subschemeι ≫
+      ((AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C).subschemeι ≫
         (X ↘ Spec (.of k))).appTop).hom.toAlgebra
-  let : Algebra Γ(C.subscheme, ⊤) Γ(intersectionWithComplementaryCurve C, ⊤) :=
+  let : Algebra Γ(C.subscheme, ⊤) Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) :=
     (Scheme.IdealSheafData.inclusion
-      (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
+      (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop.hom.toAlgebra
   have := isScalarTower_bridgeSections_intersectionSections (k := k) (X := X) hC.isIntegral
   obtain ⟨hetale, hfinite⟩ := etale_intersectionSections_bridge hdim hnodal hC
   obtain ⟨n, Ki, hKifield, hKialg, hKifin, hKisep, hrk, ⟨eAlg⟩⟩ :=
     exists_fin_algEquiv_pi_of_etale k (Γ(C.subscheme, ⊤) : Type u)
-      (Γ(intersectionWithComplementaryCurve C, ⊤) : Type u)
-  have : IsAffine (intersectionWithComplementaryCurve C) :=
+      (Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) : Type u)
+  have : IsAffine (AlgebraicGeometry.intersectionWithComplementaryCurve C) :=
     isAffine_intersection_bridge hdim hnodal hC
-  have : IsLocallyNoetherian (pushoutScheme (bridgePushoutSituation hdim hnodal hC)) :=
+  have : IsLocallyNoetherian (AlgebraicGeometry.pushoutScheme (bridgePushoutSituation hdim hnodal hC)) :=
     isLocallyNoetherian_pushoutScheme_bridge hdim hnodal hC
   have : Surjective (bridgePushoutSituation hdim hnodal hC).j :=
     surjective_j_bridgePushoutSituation hdim hnodal hC
-  let ε : Γ(intersectionWithComplementaryCurve C, ⊤) ≅ CommRingCat.of (∀ i, Ki i) :=
+  let ε : Γ(AlgebraicGeometry.intersectionWithComplementaryCurve C, ⊤) ≅ CommRingCat.of (∀ i, Ki i) :=
     eAlg.toRingEquiv.toCommRingCatIso
-  let eZ : intersectionWithComplementaryCurve C ≅ Spec (.of (∀ i, Ki i)) :=
-    (intersectionWithComplementaryCurve C).isoSpec ≪≫ asIso (Spec.map ε.inv)
+  let eZ : AlgebraicGeometry.intersectionWithComplementaryCurve C ≅ Spec (.of (∀ i, Ki i)) :=
+    (AlgebraicGeometry.intersectionWithComplementaryCurve C).isoSpec ≪≫ asIso (Spec.map ε.inv)
   have hpi : CommRingCat.ofHom
         (RingHom.pi fun i => algebraMap (Γ(C.subscheme, ⊤) : Type u) (Ki i)) ≫ ε.inv =
       (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C)).appTop := by
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C)).appTop := by
     ext c
     change eAlg.symm (algebraMap (Γ(C.subscheme, ⊤) : Type u) (∀ i, Ki i) c) = _
     rw [eAlg.symm.commutes, RingHom.algebraMap_toAlgebra]
   have hjaux : (Scheme.IdealSheafData.inclusion
-        (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C) ≫
+        (le_sup_left : C ≤ AlgebraicGeometry.intersectionWithComplementaryCurveIdeal C) ≫
         C.subscheme.toSpecΓ) =
       eZ.hom ≫ Spec.map (CommRingCat.ofHom
         (RingHom.pi fun i => algebraMap (Γ(C.subscheme, ⊤) : Type u) (Ki i))) := by
@@ -212,7 +212,7 @@ theorem exists_isPullback_completedLocalRing_pushout_bridge
     rw [Iso.refl_inv, Category.comp_id]
     exact hjaux
   obtain ⟨hx, completionMap, bottomResidueMap, componentResidueMap, -, -, hcomp, hpb⟩ :=
-    exists_pushoutCompletedLocalRing_isPullback (bridgePushoutSituation hdim hnodal hC) n
+    AlgebraicGeometry.exists_pushoutCompletedLocalRing_isPullback (bridgePushoutSituation hdim hnodal hC) n
       (Γ(C.subscheme, ⊤) : Type u) Ki eZ (Iso.refl _) hj
   have := subsingleton_primeSpectrum_bridgeSections hC
   have hsurjStalk : ∀ i, Function.Surjective (Scheme.stalkClosedPointTo
@@ -238,7 +238,7 @@ theorem exists_isPullback_completedLocalRing_pushout_bridge
       (Scheme.Hom.stalkMap_surjective _ _)
   refine ⟨n, Ki, hKifield, hKialg, hKifin, _, _, bottomResidueMap, completionMap,
     componentResidueMap, ⟨eAlg⟩, fun p => ?_, fun i => ⟨_, rfl⟩, fun i x => ?_, hpb⟩
-  · exact congrArg (pushoutInr (bridgePushoutSituation hdim hnodal hC))
+  · exact congrArg (AlgebraicGeometry.pushoutInr (bridgePushoutSituation hdim hnodal hC))
       (Subsingleton.elim (α := PrimeSpectrum (Γ(C.subscheme, ⊤) : Type u)) _ _)
   · obtain ⟨a, ha⟩ := hsurjStalk i x
     exact ⟨_, (DFunLike.congr_fun (hcomp i) a).trans ha⟩

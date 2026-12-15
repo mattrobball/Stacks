@@ -60,20 +60,22 @@ universal property again — the same trade-off as in
 * [Stacks Project, Tag 06CK](https://stacks.math.columbia.edu/tag/06CK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v₁ u₁ v₂ u₂
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {D : Type u₁} [Category.{v₁} D] {X : D} {Z : Type u₂} [Category.{v₂} Z]
   (p : Z ⥤ Over X) (U : Over X) (W₁ W₂ : Over U.left ⥤ Z)
 
 section Comparison
 
-variable (hp : p.IsFiberedInGroupoids) (h₁ : W₁ ⋙ p = Over.map U.hom)
+variable (hp : (IsFiberedInGroupoids p)) (h₁ : W₁ ⋙ p = Over.map U.hom)
   (h₂ : W₂ ⋙ p = Over.map U.hom)
   (m : W₁.obj (Over.mk (𝟙 U.left)) ⟶ W₂.obj (Over.mk (𝟙 U.left)))
   (hm : p.IsHomLift (𝟙 U) m)
@@ -81,7 +83,7 @@ variable (hp : p.IsFiberedInGroupoids) (h₁ : W₁ ⋙ p = Over.map U.hom)
 /-- The image under a point of the canonical arrow `a ⟶ 1_{U.left}` is strongly cartesian over
 the structure morphism of `a`: in a category fibred in groupoids every lift is. -/
 theorem isStronglyCartesian_map_toMkId
-    (p : Z ⥤ Over X) (U : Over X) (W : Over U.left ⥤ Z) (hp : p.IsFiberedInGroupoids)
+    (p : Z ⥤ Over X) (U : Over X) (W : Over U.left ⥤ Z) (hp : (IsFiberedInGroupoids p))
     (hW : W ⋙ p = Over.map U.hom) (a : Over U.left) :
     p.IsStronglyCartesian (structHom U a) (W.map (toMkId U a)) :=
   have := isHomLift_map_toMkId p U W hW a
@@ -105,7 +107,7 @@ canonical arrow `a ⟶ 1_{U.left}` is the image under `W₁` of that arrow follo
 noncomputable def slicePointApp (a : Over U.left) : W₁.obj a ⟶ W₂.obj a :=
   have := isStronglyCartesian_map_toMkId p U W₂ hp h₂ a
   have := isHomLift_map_toMkId_comp p U W₁ W₂ h₁ m hm a
-  IsStronglyCartesian.map p (structHom U a) (W₂.map (toMkId U a))
+  Functor.IsStronglyCartesian.map p (structHom U a) (W₂.map (toMkId U a))
     (Category.id_comp (structHom U a)).symm (W₁.map (toMkId U a) ≫ m)
 
 /-- The factorisation characterising `CategoryTheory.Functor.slicePointApp`. -/
@@ -114,7 +116,7 @@ theorem slicePointApp_fac (a : Over U.left) :
       W₁.map (toMkId U a) ≫ m :=
   have := isStronglyCartesian_map_toMkId p U W₂ hp h₂ a
   have := isHomLift_map_toMkId_comp p U W₁ W₂ h₁ m hm a
-  IsStronglyCartesian.fac p (structHom U a) (W₂.map (toMkId U a))
+  Functor.IsStronglyCartesian.fac p (structHom U a) (W₂.map (toMkId U a))
     (Category.id_comp (structHom U a)).symm (W₁.map (toMkId U a) ≫ m)
 
 /-- Every component of the 2-morphism is vertical. -/
@@ -122,7 +124,7 @@ theorem isHomLift_slicePointApp (a : Over U.left) :
     p.IsHomLift (𝟙 ((Over.map U.hom).obj a)) (slicePointApp p U W₁ W₂ hp h₁ h₂ m hm a) :=
   have := isStronglyCartesian_map_toMkId p U W₂ hp h₂ a
   have := isHomLift_map_toMkId_comp p U W₁ W₂ h₁ m hm a
-  IsStronglyCartesian.map_isHomLift p (structHom U a) (W₂.map (toMkId U a))
+  Functor.IsStronglyCartesian.map_isHomLift p (structHom U a) (W₂.map (toMkId U a))
     (Category.id_comp (structHom U a)).symm (W₁.map (toMkId U a) ≫ m)
 
 /-- The components assemble into a natural transformation of the two points. Naturality is the
@@ -144,7 +146,7 @@ noncomputable def slicePointHom : W₁ ⟶ W₂ where
         TwoFibreProductOver.DiagonalFibre.VertHom.isHomLift_map h₂ k
       have hv := isHomLift_slicePointApp p U W₁ W₂ hp h₁ h₂ m hm a'
       exact IsHomLift.comp_lift_id_left p ((Over.map U.hom).map k) (W₂.map k) _
-    refine IsStronglyCartesian.ext p (structHom U a) (W₂.map (toMkId U a))
+    refine Functor.IsStronglyCartesian.ext p (structHom U a) (W₂.map (toMkId U a))
       ((Over.map U.hom).map k) ?_
     rw [Category.assoc, slicePointApp_fac, Category.assoc, ← W₂.map_comp, comp_toMkId,
       slicePointApp_fac, ← Category.assoc, ← W₁.map_comp, comp_toMkId]
@@ -163,7 +165,7 @@ theorem isIso_slicePointApp (a : Over U.left) :
   have := isHomLift_slicePointApp p U W₁ W₂ hp h₁ h₂ m hm a
   have := hp.isStronglyCartesian_homLift (𝟙 ((Over.map U.hom).obj a))
     (slicePointApp p U W₁ W₂ hp h₁ h₂ m hm a)
-  IsStronglyCartesian.isIso_of_base_isIso p (𝟙 ((Over.map U.hom).obj a)) _
+  Functor.IsStronglyCartesian.isIso_of_base_isIso p (𝟙 ((Over.map U.hom).obj a)) _
 
 /-- **Two points of a category fibred in groupoids with isomorphic values at the terminal object
 are isomorphic.** The natural transformation extending a morphism of the values is an
@@ -187,3 +189,4 @@ end Comparison
 end CategoryTheory.Functor
 
 end
+end Stacks

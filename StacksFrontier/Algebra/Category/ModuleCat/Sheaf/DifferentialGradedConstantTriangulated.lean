@@ -60,63 +60,63 @@ namespace SheafOfModules.DifferentialGradedModule
 open Stacks.ChaoticSite
 
 variable {C : Type u} [Category.{u} C] {R : Type u} [CommRing R]
-  (A : DifferentialGradedAlgebra.{u, u} (Stacks.PresheafOfModules.constRingSheaf (C := C) R))
+  (A : Stacks.SheafOfModules.DifferentialGradedAlgebra.{u, u} (Stacks.PresheafOfModules.constRingSheaf (C := C) R))
 
 namespace HomotopyCategory
 
 /-- The translation functors of `K(Mod(A, d))` (Tag 0FS7), over the constant sheaf of rings. -/
 @[instance_reducible]
-noncomputable instance constHasShift : HasShift (HomotopyCategory.{u, u, u} A) ℤ :=
-  instHasShift (X := constRingedSite C R) A
+noncomputable instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.constHasShift : HasShift (Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} A) ℤ :=
+  Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.instHasShift (X := constRingedSite C R) A
 
 /-- The translation functors of `K(Mod(A, d))` are additive, over the constant sheaf of rings. -/
-instance constShiftFunctor_additive (n : ℤ) :
-    (shiftFunctor (HomotopyCategory.{u, u, u} A) n).Additive :=
-  shiftFunctor_additive (X := constRingedSite C R) A n
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.constShiftFunctor_additive (n : ℤ) :
+    (shiftFunctor (Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} A) n).Additive :=
+  Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.shiftFunctor_additive (X := constRingedSite C R) A n
 
 /-- `K(Mod(A, d))` is pretriangulated (Tag 0FS7), over the constant sheaf of rings. -/
 @[instance_reducible]
-noncomputable instance constPretriangulated : Pretriangulated (HomotopyCategory.{u, u, u} A) :=
-  instPretriangulated (X := constRingedSite C R) A
+noncomputable instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.constPretriangulated : Pretriangulated (Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} A) :=
+  Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.instPretriangulated (X := constRingedSite C R) A
 
 /-- `K(Mod(A, d))` is triangulated (Tag 0FS7), over the constant sheaf of rings. -/
-instance constIsTriangulated : IsTriangulated (HomotopyCategory.{u, u, u} A) :=
-  instIsTriangulated (X := constRingedSite C R) A
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.constIsTriangulated : IsTriangulated (Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.{u, u, u} A) :=
+  Stacks.SheafOfModules.DifferentialGradedModule.HomotopyCategory.instIsTriangulated (X := constRingedSite C R) A
 
 end HomotopyCategory
 
 /-- The quasi-isomorphisms of `K(Mod(A, d))` are closed under composition and contain the
 identities, over the constant sheaf of rings. -/
-instance const_quasiIsomorphisms_isMultiplicative :
-    (quasiIsomorphisms.{u, u, u} A).IsMultiplicative :=
-  quasiIsomorphisms_isMultiplicative' (X := constRingedSite C R) A
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.const_quasiIsomorphisms_isMultiplicative :
+    (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A).IsMultiplicative :=
+  Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_isMultiplicative' (X := constRingedSite C R) A
 
 /-- The quasi-isomorphisms of `K(Mod(A, d))` admit a left calculus of fractions, over the
 constant sheaf of rings. -/
-instance const_quasiIsomorphisms_hasLeftCalculusOfFractions :
-    (quasiIsomorphisms.{u, u, u} A).HasLeftCalculusOfFractions :=
-  quasiIsomorphisms_hasLeftCalculusOfFractions (X := constRingedSite C R) A
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.const_quasiIsomorphisms_hasLeftCalculusOfFractions :
+    (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A).HasLeftCalculusOfFractions :=
+  Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_hasLeftCalculusOfFractions (X := constRingedSite C R) A
 
 /-- The quasi-isomorphisms of `K(Mod(A, d))` admit a right calculus of fractions, over the
 constant sheaf of rings. -/
-instance const_quasiIsomorphisms_hasRightCalculusOfFractions :
-    (quasiIsomorphisms.{u, u, u} A).HasRightCalculusOfFractions :=
-  quasiIsomorphisms_hasRightCalculusOfFractions (X := constRingedSite C R) A
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.const_quasiIsomorphisms_hasRightCalculusOfFractions :
+    (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A).HasRightCalculusOfFractions :=
+  Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_hasRightCalculusOfFractions (X := constRingedSite C R) A
 
 /-- The quasi-isomorphisms of `K(Mod(A, d))` are compatible with the triangulation, over the
 constant sheaf of rings. -/
-instance const_quasiIsomorphisms_isCompatibleWithTriangulation :
-    (quasiIsomorphisms.{u, u, u} A).IsCompatibleWithTriangulation :=
-  quasiIsomorphisms_isCompatibleWithTriangulation (X := constRingedSite C R) A
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.const_quasiIsomorphisms_isCompatibleWithTriangulation :
+    (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A).IsCompatibleWithTriangulation :=
+  Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms_isCompatibleWithTriangulation (X := constRingedSite C R) A
 
 /-- **The `R`-linear structure on `D(A, d)`**, induced from `K(Mod(A, d))` along the localization
 functor. -/
 @[instance_reducible]
-noncomputable instance derivedCategoryLinear : Linear R (derivedCategory.{u, u, u} A) :=
-  Localization.linear R (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
+noncomputable instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.derivedCategoryLinear : Linear R (Stacks.SheafOfModules.DifferentialGradedModule.derivedCategory.{u, u, u} A) :=
+  Localization.linear R (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A) (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A)
 
 /-- The localization functor `K(Mod(A, d)) ⥤ D(A, d)` is `R`-linear. -/
-instance toDerivedCategory_linear : Functor.Linear R (toDerivedCategory.{u, u, u} A) :=
-  Localization.functor_linear R (toDerivedCategory.{u, u, u} A) (quasiIsomorphisms.{u, u, u} A)
+instance _root_.Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory_linear : Functor.Linear R (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A) :=
+  Localization.functor_linear R (Stacks.SheafOfModules.DifferentialGradedModule.toDerivedCategory.{u, u, u} A) (Stacks.SheafOfModules.DifferentialGradedModule.quasiIsomorphisms.{u, u, u} A)
 
 end SheafOfModules.DifferentialGradedModule

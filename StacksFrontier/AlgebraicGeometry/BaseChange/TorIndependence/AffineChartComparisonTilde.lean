@@ -39,18 +39,20 @@ Everything is at the locally small model of the derived categories of sheaves of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.BaseChangeChart
+open scoped _root_.AlgebraicGeometry
 
-variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
+variable {X X' S S' : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 
 /-- The naturality of a composite of the shape of `sectionsBaseChangeMap`, for abstract functors
 and natural transformations: every factor is a component of a natural transformation, the unit of
@@ -97,7 +99,7 @@ theorem sectionsBaseChangeMap_naturality (ch : BaseChangeChart f g f' g')
   sectionsBaseChangeMap_naturality_aux (derivedTildeGlobalSectionsAdjunction ch.A').val
     (derivedTildeCompι ch.A').hom (affinePullbackComparison ch.A ch.A' ch.c).inv
     (derivedTildeCompι ch.A).inv (derivedTildeGlobalSectionsAdjunction ch.A).val.counit
-    (Stacks.Duality.derivedPullbackCompIso (Spec.map ch.c) ch.incU).hom
+    (Stacks.Duality.derivedPullbackCompIso (AlgebraicGeometry.Spec.map ch.c) ch.incU).hom
     (congrArg Stacks.Duality.derivedPullback ch.wU'U.symm)
     (Stacks.Duality.derivedPullbackCompIso ch.incU' g').inv e
 
@@ -233,7 +235,7 @@ theorem isIso_comp_map_iff_of_fac {𝒜₀ ℛ ℛ' 𝒜₀' : Type*} [Category*
 /-- On a chart whose opens `U` and `U'` are the whole schemes, the morphism `g'` reads, under the
 identifications `X ≅ Spec A` and `X' ≅ Spec A'`, as `Spec c`. -/
 theorem comp_inv_incU (ch : BaseChangeChart f g f' g') [IsIso ch.incU] [IsIso ch.incU'] :
-    g' ≫ inv ch.incU = inv ch.incU' ≫ Spec.map ch.c := by
+    g' ≫ inv ch.incU = inv ch.incU' ≫ AlgebraicGeometry.Spec.map ch.c := by
   rw [← cancel_epi ch.incU', IsIso.hom_inv_id_assoc, ← Category.assoc, ch.wU'U, Category.assoc,
     IsIso.hom_inv_id, Category.comp_id]
 
@@ -250,18 +252,18 @@ theorem isIso_comparison_tilde_iff (ch : BaseChangeChart f g f' g') [IsIso ch.in
       ch.c.hom).functor.obj N ⟶ N') :
     IsIso (ch.comparison
         ((Stacks.Duality.derivedPullback (inv ch.incU)).obj
-          ((tilde.functor ch.A).mapDerivedCategory.obj N))
+          ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N))
         ((Stacks.Duality.derivedPullback (inv ch.incU')).obj
-          ((tilde.functor ch.A').mapDerivedCategory.obj N'))
+          ((AlgebraicGeometry.tilde.functor ch.A').mapDerivedCategory.obj N'))
         ((Stacks.Duality.derivedPullbackCompIso g' (inv ch.incU)).hom.app
-            ((tilde.functor ch.A).mapDerivedCategory.obj N) ≫
-          eqToHom (congrArg (fun t : X' ⟶ Spec ch.A => (Stacks.Duality.derivedPullback t).obj
-            ((tilde.functor ch.A).mapDerivedCategory.obj N)) ch.comp_inv_incU) ≫
-          (Stacks.Duality.derivedPullbackCompIso (inv ch.incU') (Spec.map ch.c)).inv.app
-            ((tilde.functor ch.A).mapDerivedCategory.obj N) ≫
+            ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N) ≫
+          eqToHom (congrArg (fun t : X' ⟶ AlgebraicGeometry.Spec ch.A => (Stacks.Duality.derivedPullback t).obj
+            ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N)) ch.comp_inv_incU) ≫
+          (Stacks.Duality.derivedPullbackCompIso (inv ch.incU') (AlgebraicGeometry.Spec.map ch.c)).inv.app
+            ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N) ≫
           (Stacks.Duality.derivedPullback (inv ch.incU')).map
             ((affinePullbackComparison ch.A ch.A' ch.c).hom.app N ≫
-              (tilde.functor ch.A').mapDerivedCategory.map ψ))) ↔
+              (AlgebraicGeometry.tilde.functor ch.A').mapDerivedCategory.map ψ))) ↔
       IsIso ((@RingTheory.TorIndependence.derivedBaseChangeComparison _ _ _ _ _ _ _ _ _ _ _ _
           ch.a.hom ch.b.hom ch.c.hom ch.d.hom ch.isPushout_hom
           (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
@@ -277,15 +279,15 @@ theorem isIso_comparison_tilde_iff (ch : BaseChangeChart f g f' g') [IsIso ch.in
           (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
             ch.c.hom).isLeftDerived).2.val.app N ≫
         (ModuleCat.restrictScalars ch.d.hom).mapDerivedCategory.map ψ) := by
-  obtain ⟨ι, hιr, -⟩ := Stacks.Duality.exists_derivedPullbackIdIso_unit_laws (Spec ch.A)
-  obtain ⟨ι', -, hι'l⟩ := Stacks.Duality.exists_derivedPullbackIdIso_unit_laws (Spec ch.A')
+  obtain ⟨ι, hιr, -⟩ := Stacks.Duality.exists_derivedPullbackIdIso_unit_laws (AlgebraicGeometry.Spec ch.A)
+  obtain ⟨ι', -, hι'l⟩ := Stacks.Duality.exists_derivedPullbackIdIso_unit_laws (AlgebraicGeometry.Spec ch.A')
   have hη := isIso_derivedTildeGlobalSectionsAdjunction_unit ch.A
   have hη' := isIso_derivedTildeGlobalSectionsAdjunction_unit ch.A'
-  have hP := Stacks.Duality.derivedPullbackCompIso_retraction_square (Spec.map ch.c) ch.incU
+  have hP := Stacks.Duality.derivedPullbackCompIso_retraction_square (AlgebraicGeometry.Spec.map ch.c) ch.incU
     (inv ch.incU) ch.incU' g' (inv ch.incU') (IsIso.hom_inv_id ch.incU)
     (IsIso.hom_inv_id ch.incU') ch.wU'U.symm ch.comp_inv_incU ι ι'
-    (fun M => hιr (Spec.map ch.c) M) (fun M => hι'l (Spec.map ch.c) M)
-    ((tilde.functor ch.A).mapDerivedCategory.obj N)
+    (fun M => hιr (AlgebraicGeometry.Spec.map ch.c) M) (fun M => hι'l (AlgebraicGeometry.Spec.map ch.c) M)
+    ((AlgebraicGeometry.tilde.functor ch.A).mapDerivedCategory.obj N)
   have : IsIso ((derivedTildeGlobalSectionsAdjunction ch.A).val.unit.app N) :=
     NatIso.isIso_app_of_isIso _ _
   have : IsIso ((derivedTildeGlobalSectionsAdjunction ch.A').val.unit.app N') :=
@@ -294,7 +296,7 @@ theorem isIso_comparison_tilde_iff (ch : BaseChangeChart f g f' g') [IsIso ch.in
     (sectionsBaseChangeMap_tilde_aux (derivedTildeGlobalSectionsAdjunction ch.A).val
       (derivedTildeGlobalSectionsAdjunction ch.A').val (derivedTildeCompι ch.A)
       (derivedTildeCompι ch.A') (affinePullbackComparison ch.A ch.A' ch.c) N N' ψ _
-      (fun Y => ι'.inv.app Y ≫ eqToHom (congrArg (fun t : Spec ch.A' ⟶ Spec ch.A' =>
+      (fun Y => ι'.inv.app Y ≫ eqToHom (congrArg (fun t : AlgebraicGeometry.Spec ch.A' ⟶ AlgebraicGeometry.Spec ch.A' =>
           (Stacks.Duality.derivedPullback t).obj Y) (IsIso.hom_inv_id ch.incU').symm) ≫
         (Stacks.Duality.derivedPullbackCompIso ch.incU' (inv ch.incU')).inv.app Y)
       (fun q => Stacks.Duality.derivedPullbackCompIso_retraction_naturality ch.incU' (inv ch.incU')
@@ -302,3 +304,5 @@ theorem isIso_comparison_tilde_iff (ch : BaseChangeChart f g f' g') [IsIso ch.in
       _ _ _ _ _ _ hP)
 
 end AlgebraicGeometry.BaseChangeChart
+end
+end Stacks

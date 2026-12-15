@@ -63,9 +63,10 @@ Nothing here is a clause of Stacks 0FPY; everything is a step of the proof of it
   an invertible module.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite
 
 universe u
 
@@ -122,3 +123,4 @@ theorem isFlat_toOMod_of_isInvertibleModule (D : ProductDecomposition X) (n : â„
 end AlgebraicGeometry.RingedSite.InvertibleDerived.ProductDecomposition
 
 end
+end Stacks

@@ -12,6 +12,7 @@ public import StacksFrontier.Algebra.MittagLeffler.ProjectiveCharacterization
 
 @[expose] public section
 
+namespace Stacks
 universe u v
 
 /-!
@@ -62,6 +63,7 @@ universe as `M`, which is why the reduction needs no smallness hypothesis relati
 -/
 
 namespace Module.CountableSpanFree
+open scoped _root_.Module
 
 
 
@@ -223,6 +225,7 @@ term.
 -/
 
 namespace Module.CountableSpanProjective
+open scoped _root_.Module
 
 
 
@@ -559,6 +562,7 @@ public theorem
     R M (MvPowerSeries (Fin n) R) f hf hM hML
 
 namespace Module.MvPowerSeriesSubmodule
+open scoped _root_.Module
 
 /-- Let `R` be a Noetherian ring and `f : M →ₗ[R] MvPowerSeries (Fin n) R` universally injective.
 If `M` is the internal direct sum of an independent set of submodules, each spanned by a countable
@@ -569,3 +573,4 @@ public alias projective_of_mvPowerSeries :=
 end Module.MvPowerSeriesSubmodule
 
 end
+end Stacks

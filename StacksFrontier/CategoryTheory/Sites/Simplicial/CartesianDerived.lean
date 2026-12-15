@@ -61,9 +61,10 @@ instances.
 * [Stacks Project, Tag 09WF](https://stacks.math.columbia.edu/tag/09WF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
+open _root_.CategoryTheory CategoryTheory.Limits CategoryTheory.Sites
 
 universe u
 
@@ -188,3 +189,4 @@ abbrev IsCartesianDerived' (K : DerivedCategory (Sheaf S.totalTopology Ab.{u})) 
 end CategoryTheory.SimplicialSiteSituation
 
 end
+end Stacks

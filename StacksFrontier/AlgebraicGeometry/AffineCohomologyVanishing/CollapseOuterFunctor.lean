@@ -163,8 +163,8 @@ theorem rightDerivedCompNatIso_postcomp_square
     R.map ((rightDerivedCompNatIso E F G n hG).hom.app Z) ≫ σ.app (E.obj Z) =
       (rightDerivedCompNatIso E F (G ⋙ R) n hGR).hom.app Z := by
   rw [hσ, rightDerivedCompNatIso_hom_app, rightDerivedCompNatIso_hom_app]
-  exact map_comp₃_cancel_mid R _ _ _ _ (Iso.inv_hom_id _)
-    (ShortComplex.mapHomologyIso_comp_inv
+  exact CategoryTheory.map_comp₃_cancel_mid R _ _ _ _ (Iso.inv_hom_id _)
+    (CategoryTheory.ShortComplex.mapHomologyIso_comp_inv
       (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj
         (injectiveResolution (E.obj Z)).cocomplex).sc n) G R).symm _
 
@@ -193,7 +193,7 @@ private theorem mapHomologicalComplex_whiskerLeft_square (α : G ≅ G')
         (HomologicalComplex.homologyFunctor C (ComplexShape.up ℕ) n).map
           ((NatTrans.mapHomologicalComplex (Functor.whiskerLeft F α.hom)
             (ComplexShape.up ℕ)).app K) :=
-  ShortComplex.mapHomologyIso_inv_natTrans
+  CategoryTheory.ShortComplex.mapHomologyIso_inv_natTrans
     (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj K).sc n) α.hom
 
 /-- **Grothendieck's collapse transported along a natural isomorphism of the outer functor.** For
@@ -234,7 +234,7 @@ theorem rightDerivedCompNatIso_natIso_square (α : G ≅ G')
       α.hom.app ((F.rightDerived n).obj (E.obj Z)) ≫
         (rightDerivedCompNatIso E F G' n hG').hom.app Z := by
   rw [hρ, rightDerivedCompNatIso_hom_app, rightDerivedCompNatIso_hom_app]
-  exact comp_conj_cancel_square (Iso.inv_hom_id _)
+  exact CategoryTheory.comp_conj_cancel_square (Iso.inv_hom_id _)
     (α.hom.naturality ((injectiveResolution (E.obj Z)).isoRightDerivedObj F n).hom).symm
     (mapHomologicalComplex_whiskerLeft_square F G n G' α
       (injectiveResolution (E.obj Z)).cocomplex)

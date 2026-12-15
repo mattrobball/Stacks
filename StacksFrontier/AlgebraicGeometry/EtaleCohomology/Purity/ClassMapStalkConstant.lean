@@ -100,7 +100,7 @@ section Devissage
 variable {X U : Scheme.{u}} (g : X ⟶ U) (q : ℕ) (N : ℕ) [NeZero N]
   (s : ToType ((((smallEtalePushforwardAb g).rightDerived q).obj
     ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
-      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((opensToEtale U).obj ⊤))))
+      (rootsOfUnityModule.{u, 0} U N)))).obj.obj (op ((AlgebraicGeometry.opensToEtale U).obj ⊤))))
   {Ω : Type u} [Field Ω] [IsSepClosed Ω] (x : Spec (.of Ω) ⟶ U)
   {V : U.Etale} (v : (Scheme.pointSmallEtale x).fiber.obj V) {K : Type u} [Field K]
   (κ : K →+* Γ(V.left, ⊤)) {ζ : K} (hζ : IsPrimitiveRoot ζ N)
@@ -109,7 +109,7 @@ variable {X U : Scheme.{u}} (g : X ⟶ U) (q : ℕ) (N : ℕ) [NeZero N]
 instance constantSheaf_moduleCat_additive_classMapStalk :
     (constantSheaf U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N))).Additive :=
   (constantSheafAdj U.smallEtaleTopology (ModuleCat.{u + 1} (ZMod N))
-    (isTerminal_opensToEtale_top U)).left_adjoint_additive
+    (AlgebraicGeometry.isTerminal_opensToEtale_top U)).left_adjoint_additive
 
 /-- **The class map on the stalks of constant sheaves**, as a natural transformation of additive
 functors of the constant value. -/
@@ -135,9 +135,9 @@ include hζ in
 every `n ∣ N` the power class generates the stalk of `R^q g_*(g⁻¹ μ_n)` freely over `ℤ/n`. -/
 theorem bijective_classMapGermMap_constantSheaf
     (hgen : ∀ (ℓ n : ℕ) (hn : ℓ * n = N) [NeZero n]
-      (y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale U).obj ⊤)),
+      (y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale U).obj ⊤)),
       Function.Bijective (fun a : ZMod n => a.val • (Scheme.pointSmallEtale x).toPresheafFiber
-        ((opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb g).rightDerived q).obj
+        ((AlgebraicGeometry.opensToEtale U).obj ⊤) y (((smallEtalePushforwardAb g).rightDerived q).obj
           ((smallEtalePullbackAb g).obj (smallEtaleModuleSheafForgetAb (ZMod N)
             (restrictRootsOfUnityModule U N ℓ n hn)))).obj (powClass g q N s ℓ n hn)))
     (M : ModuleCat.{u + 1} (ZMod N)) [Finite M] :
@@ -158,8 +158,8 @@ theorem bijective_classMapGermMap_constantSheaf
           (ModuleCat.of (ZMod n) (ULift.{u + 1} (ZMod n))))))
     rw [bijective_classMapGermMap_iff_of_slice_iso g q N s (Scheme.pointSmallEtale x) v κ hζ v
       (constantSliceRootIso N V κ hℓ hζ')]
-    let y : (Scheme.pointSmallEtale x).fiber.obj ((opensToEtale U).obj ⊤) :=
-      (Scheme.pointSmallEtale x).fiber.map ((isTerminal_opensToEtale_top U).from V) v
+    let y : (Scheme.pointSmallEtale x).fiber.obj ((AlgebraicGeometry.opensToEtale U).obj ⊤) :=
+      (Scheme.pointSmallEtale x).fiber.map ((AlgebraicGeometry.isTerminal_opensToEtale_top U).from V) v
     exact bijective_classMapGermMap_restrictRootsOfUnityModule g q N s (Scheme.pointSmallEtale x) v
       κ hζ hℓ hζ' y (hgen (N / n) n hℓ y)
   rw [ConcreteCategory.isIso_iff_bijective] at hiso

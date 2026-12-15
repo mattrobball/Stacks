@@ -103,7 +103,7 @@ theorem exists_finite_etale_mvPolynomial [PerfectField k] (d : ℕ) (hA : ringKr
   have hψφ : ∀ p, ψ (φ p) = aeval x p := fun p ↦ by
     change ψk (aeval t p) = _
     rw [← AlgHom.comp_apply, comp_aeval]
-    exact congrArg (aeval · p) (funext ht)
+    exact congrArg (aeval · p) (_root_.funext ht)
   have hφinj : Function.Injective φ := fun p q h ↦ by
     apply algebraicIndependent_iff_injective_aeval.1 hx
     change aeval x p = aeval x q

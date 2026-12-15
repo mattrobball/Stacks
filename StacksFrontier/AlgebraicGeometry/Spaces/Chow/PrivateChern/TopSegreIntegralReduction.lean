@@ -36,13 +36,15 @@ All in the namespace `AlgebraicGeometry.Space.PrivateChern`:
 * [Stacks Project, Tag 0EQ8](https://stacks.math.columbia.edu/tag/0EQ8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe v u
 
 namespace AlgebraicGeometry.Space.PrivateChern
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -387,3 +389,4 @@ end Reduction
 end AlgebraicGeometry.Space.PrivateChern
 
 end
+end Stacks

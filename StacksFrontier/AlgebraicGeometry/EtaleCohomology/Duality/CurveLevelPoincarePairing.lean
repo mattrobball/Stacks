@@ -54,7 +54,7 @@ in the section `Main`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian MonoidalCategory Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.SmallEtale Stacks.Frobenius
+open AlgebraicGeometry AlgebraicGeometry.Scheme _root_.Stacks.AlgebraicGeometry.SmallEtale Stacks.Frobenius
 open Stacks.EtaleCohomology.ExtensionTorsor
 
 universe u
@@ -67,7 +67,7 @@ attribute [local instance]
   Stacks.EtaleCohomology.isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of k))
-  [IsCurve k f] [Smooth f] [IsProper f]
+  [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 include f in
 /-- **An injective trace on `H²(Y, ℤ/ℓⁿ)`** of a smooth proper curve over an algebraically closed
@@ -75,7 +75,7 @@ field in which `ℓ` is invertible: through a primitive `ℓⁿ`-th root of unit
 `H²(Y, ℤ/ℓⁿ) ≅ H²(Y, μ_{ℓⁿ}) ≅ ℤ/ℓⁿ`. -/
 theorem exists_injective_trace_zmodPow_of_curve {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
     (n : ℕ) :
-    ∃ t : Ext (unitSheaf (X := Y) (ℓ ^ n)) (unitSheaf (ℓ ^ n)) 2 →+ ZMod (ℓ ^ n),
+    ∃ t : Abelian.Ext (unitSheaf (X := Y) (ℓ ^ n)) (unitSheaf (ℓ ^ n)) 2 →+ ZMod (ℓ ^ n),
       Function.Injective t := by
   have hp : ℓ.Prime := Fact.out
   have hN0 : ℓ ^ n ≠ 0 := (pow_pos hp.pos n).ne'
@@ -105,21 +105,21 @@ local instance (Λ : Type) [CommRing Λ] (S : Scheme.{u}) :
     (S.smallEtaleTopology.W (A := ModuleCat.{u + 1} Λ)).IsMonoidal :=
   isMonoidal_W_etaleModules (Λ := Λ) S
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
+      (topology B S.obj S.property)
+      (topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
+  [∀ n : ℕ, HasWeakSheafify (topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
   {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
-  (j : CompactificationOf (Over.mk f))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   (kbar : Type u) [Field kbar] [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p]
   (hcard : Fintype.card k = p ^ q)
 
@@ -139,7 +139,7 @@ level `n`, with `M = pr^{-1} j_! Fₙ`, `G = pr^{-1} j_! F'ₙ` on `Y = X̄_k̄`
 `t` on `H²(Y, ℤ/ℓⁿ⁺¹)`: if `t(a ∪ b) = 0` for all `b ∈ H¹(Y, G)` then `ℓ^K a = 0`, and if
 `t(a ∪ b) = 0` for all `a ∈ H¹(Y, M)` then `ℓ^K ℓ^K b = 0`. -/
 theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
-    [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [IsProper (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Nonempty (fieldBaseChange (Over.mk f) kbar)] (hℓ : IsUnit (ℓ : kbar))
@@ -159,7 +159,7 @@ theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
     (hflat : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk j.toBase) kbar),
       Module.Flat (ZMod (ℓ ^ (n + 1)))
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
@@ -168,7 +168,7 @@ theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
     (hμ : ∀ (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
       Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeMap j.obj.hom kbar)).obj
@@ -182,14 +182,14 @@ theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
               (LAdicSheaf.etaleLevel B X ℓ F' n)))) ≫
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).map
           (inverseImageConstantPairing (fieldBaseChangeMap j.obj.hom kbar) (ℓ ^ (n + 1))
             (inverseImageConstantPairing (fieldBaseChangeProj (Over.mk j.toBase) kbar)
               (ℓ ^ (n + 1)) μ))).hom))
     [HasExt.{u + 1}
       (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) (fieldBaseChange (Over.mk j.toBase) kbar))]
-    (t : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+    (t : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
       (fieldBaseChange (Over.mk j.toBase) kbar)))
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) 2 →+ ZMod (ℓ ^ (n + 1)))
@@ -206,13 +206,13 @@ theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
       (ZMod (ℓ ^ (n + 1))) (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
           (LAdicSheaf.etaleLevel B X ℓ F' n))))] :
-    (∀ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+    (∀ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar)))
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
             (LAdicSheaf.etaleLevel B X ℓ F n))) 1,
-      (∀ b : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+      (∀ b : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar)))
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
@@ -221,13 +221,13 @@ theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
           t (Stacks.ExtCup.cup.{u + 1, _, _} (inverseImageConstantPairing
             (fieldBaseChangeProj (Over.mk j.toBase) kbar) (ℓ ^ (n + 1)) μ) a b
               (show 1 + 1 = 2 from rfl)) = 0) → (ℓ ^ K) • a = 0) ∧
-    (∀ b : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+    (∀ b : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar)))
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
           ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
             (LAdicSheaf.etaleLevel B X ℓ F' n))) 1,
-      (∀ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+      (∀ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar)))
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
@@ -270,9 +270,9 @@ theorem LAdicSheaf.levelCup_bounds_of_curve [IsAlgClosed kbar]
   let T := Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
     (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology
   -- duality at `G`
-  have hPD : Ext.IsDualityPerfect (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+  have hPD : CategoryTheory.Abelian.Ext.IsDualityPerfect (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
       (fieldBaseChange (Over.mk j.toBase) kbar))) T 2 t G :=
-    Ext.isDualityPerfect_of_iso e'.symm
+    CategoryTheory.Abelian.Ext.isDualityPerfect_of_iso e'.symm
       (isDualityPerfect_extensionByZero_lisse_zmodPow_of_isOpenImmersion
         (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) hℓ t ht j' A'
         hlisse).1
@@ -316,7 +316,7 @@ cup product pairings `εₙ : H¹_c(X_k̄, Fₙ) × H¹_c(X_k̄, F'ₙ) → ℤ/
 `ℓ^K` and right kernels killed by `ℓ^K · ℓ^K`, and are scaled by `p ^ q` under the canonical
 geometric Frobenius. -/
 theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
-    [IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
+    [AlgebraicGeometry.IsCurve kbar (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Smooth (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar))]
     [Nonempty X.obj] (hℓ : IsUnit (ℓ : kbar))
     (F F' : LAdicSheaf B X ℓ) {K : ℕ} (hF : LAdicSheaf.LocalTermsKilledBy B X ℓ f j kbar F K)
@@ -334,7 +334,7 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
     (hflat : ∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk j.toBase) kbar),
       Module.Flat (ZMod (ℓ ^ (n + 1)))
-        ((((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        ((((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).obj
           ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
@@ -343,7 +343,7 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
     (hμ : ∀ (n : ℕ) (Ω : Type u) [Field Ω] [IsSepClosed Ω]
       (s : Spec (.of Ω) ⟶ fieldBaseChange (Over.mk f) kbar),
       Function.Bijective (TensorProduct.curry (Functor.LaxMonoidal.μ
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1)))))
         ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChangeMap j.obj.hom kbar)).obj
@@ -357,7 +357,7 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
             (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
             ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
               (LAdicSheaf.etaleLevel B X ℓ F' n)))) ≫
-        (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+        (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
           (A := ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))).map
           (inverseImageConstantPairing (fieldBaseChangeMap j.obj.hom kbar) (ℓ ^ (n + 1))
             (inverseImageConstantPairing (fieldBaseChangeProj (Over.mk j.toBase) kbar)
@@ -395,14 +395,14 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
   choose Φl' hΦl' using fun n => LAdicSheaf.exists_addEquiv_level_frobenius B X ℓ f j kbar p q
     hcard F' 1 n
   let φ : ∀ n, (geometricCompactSupportPadicCohomology B X ℓ f j kbar 1).obj
-        (LAdicSheaf.padicLevel B X ℓ F n) ≃+ Ext.{u + 1}
+        (LAdicSheaf.padicLevel B X ℓ F n) ≃+ Abelian.Ext.{u + 1}
       (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) (fieldBaseChange (Over.mk j.toBase) kbar)))
       ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ (n + 1))) j.immersion).obj
           (LAdicSheaf.etaleLevel B X ℓ F n))) 1 := fun n => Φl n
   let φ' : ∀ n, (geometricCompactSupportPadicCohomology B X ℓ f j kbar 1).obj
-        (LAdicSheaf.padicLevel B X ℓ F' n) ≃+ Ext.{u + 1}
+        (LAdicSheaf.padicLevel B X ℓ F' n) ≃+ Abelian.Ext.{u + 1}
       (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1))) (fieldBaseChange (Over.mk j.toBase) kbar)))
       ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
@@ -410,7 +410,7 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
           (LAdicSheaf.etaleLevel B X ℓ F' n))) 1 := fun n => Φl' n
   choose t₀ ht₀ using fun n => exists_injective_trace_zmodPow_of_curve
     (pullback.snd (Over.mk j.toBase).hom (specAlgebraMap k kbar)) hℓ (ℓ := ℓ) (n + 1)
-  let t : ∀ n : ℕ, Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+  let t : ∀ n : ℕ, Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
       (fieldBaseChange (Over.mk j.toBase) kbar)))
       (Stacks.Cohomology.GlobalSections.constantModuleSheaf (ZMod (ℓ ^ (n + 1)))
         (fieldBaseChange (Over.mk j.toBase) kbar).smallEtaleTopology) 2 →+ ZMod (ℓ ^ (n + 1)) :=
@@ -433,14 +433,14 @@ theorem LAdicSheaf.exists_levelPairing_of_curve [IsAlgClosed kbar]
   have hT₃ : ∀ n, PreservesFiniteColimits (MonoidalCategory.tensorRight (G n)) := fun n =>
     (tensorRight_exact_of_flat (G n) (hflat n)).2.2
   have hnd : ∀ n,
-      (∀ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+      (∀ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk j.toBase) kbar))) (M n) 1,
-        (∀ b : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+        (∀ b : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk j.toBase) kbar))) (G n) 1,
             t n (Stacks.ExtCup.cup.{u + 1, _, _} (μY n) a b hji) = 0) → (ℓ ^ K) • a = 0) ∧
-      (∀ b : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+      (∀ b : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk j.toBase) kbar))) (G n) 1,
-        (∀ a : Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
+        (∀ a : Abelian.Ext.{u + 1} (𝟙_ (EtaleModules.{u, 0} (ZMod (ℓ ^ (n + 1)))
           (fieldBaseChange (Over.mk j.toBase) kbar))) (M n) 1,
             t n (Stacks.ExtCup.cup.{u + 1, _, _} (μY n) a b hji) = 0) → (ℓ ^ K * ℓ ^ K) • b = 0) :=
     fun n => LAdicSheaf.levelCup_bounds_of_curve B X ℓ f j kbar hℓ F F' hF n (μ n) (hlisse n)

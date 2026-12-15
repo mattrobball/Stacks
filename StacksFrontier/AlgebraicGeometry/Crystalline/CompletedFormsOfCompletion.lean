@@ -40,11 +40,11 @@ extended to the exterior powers by the completed wedge of one-forms
 -/
 
 attribute [local instance high]
-  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
-  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  Stacks.CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance high]
-  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Stacks.Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
 
 @[expose] public noncomputable section
 
@@ -60,10 +60,10 @@ section CompletedIotaMulti
 
 variable (p : ℕ) (R : Type u) [CommRing R] (X : Type v) [AddCommGroup X] [Module R X] (i : ℕ)
 
-local notation "Ip" => pAdicIdeal (A := R) p
+local notation "Ip" => Stacks.DividedPowers.pAdicIdeal (A := R) p
 
 /-- **A wedge vanishes modulo `(p)ⁿ` as soon as one factor lies in `(p)ⁿ X`.** -/
-theorem mk_ιMulti_eq_zero_of_mem {n : ℕ} (x : Fin i → X) (j : Fin i)
+theorem _root_.Stacks.Crystalline.mk_ιMulti_eq_zero_of_mem {n : ℕ} (x : Fin i → X) (j : Fin i)
     (hx : x j ∈ (Ip ^ n • ⊤ : Submodule R X)) :
     (Submodule.Quotient.mk (exteriorPower.ιMulti R i x) :
       ⋀[R]^i X ⧸ (Ip ^ n • ⊤ : Submodule R (⋀[R]^i X))) = 0 := by
@@ -79,7 +79,7 @@ theorem mk_ιMulti_eq_zero_of_mem {n : ℕ} (x : Fin i → X) (j : Fin i)
   · rw [AlternatingMap.map_update_add, Submodule.Quotient.mk_add, hy, hy', add_zero]
 
 /-- **A wedge modulo `(p)ⁿ` only depends on its factors modulo `(p)ⁿ`.** -/
-theorem mk_ιMulti_eq_of_sub_mem {n : ℕ} (x y : Fin i → X)
+theorem _root_.Stacks.Crystalline.mk_ιMulti_eq_of_sub_mem {n : ℕ} (x y : Fin i → X)
     (h : ∀ j, x j - y j ∈ (Ip ^ n • ⊤ : Submodule R X)) :
     (Submodule.Quotient.mk (exteriorPower.ιMulti R i x) :
       ⋀[R]^i X ⧸ (Ip ^ n • ⊤ : Submodule R (⋀[R]^i X))) =
@@ -95,59 +95,59 @@ theorem mk_ιMulti_eq_of_sub_mem {n : ℕ} (x y : Fin i → X)
   · simp
   · intro s _ hs
     obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hs
-    refine mk_ιMulti_eq_zero_of_mem p R X i _ j ?_
+    refine Stacks.Crystalline.mk_ιMulti_eq_zero_of_mem p R X i _ j ?_
     rw [Finset.piecewise_eq_of_mem _ _ _ hj]
     exact h j
   · intro h'
     exact absurd (Finset.mem_univ _) h'
 
 /-- The level-`pⁿ` value of the completed wedge, computed on chosen representatives. -/
-def levelIotaMulti (n : ℕ) (v : Fin i → X ⧸ (Ip ^ n • ⊤ : Submodule R X)) :
+def _root_.Stacks.Crystalline.levelIotaMulti (n : ℕ) (v : Fin i → X ⧸ (Ip ^ n • ⊤ : Submodule R X)) :
     ⋀[R]^i X ⧸ (Ip ^ n • ⊤ : Submodule R (⋀[R]^i X)) :=
   Submodule.Quotient.mk (exteriorPower.ιMulti R i fun j ↦
     Function.surjInv (Submodule.mkQ_surjective (Ip ^ n • ⊤ : Submodule R X)) (v j))
 
 /-- The level value of the completed wedge does not depend on the representatives. -/
-theorem levelIotaMulti_mk (n : ℕ) (x : Fin i → X) :
-    levelIotaMulti p R X i n (fun j ↦ Submodule.Quotient.mk (x j)) =
+theorem _root_.Stacks.Crystalline.levelIotaMulti_mk (n : ℕ) (x : Fin i → X) :
+    Stacks.Crystalline.levelIotaMulti p R X i n (fun j ↦ Submodule.Quotient.mk (x j)) =
       Submodule.Quotient.mk (exteriorPower.ιMulti R i x) := by
-  refine mk_ιMulti_eq_of_sub_mem p R X i _ _ fun j ↦ ?_
+  refine Stacks.Crystalline.mk_ιMulti_eq_of_sub_mem p R X i _ _ fun j ↦ ?_
   rw [← Submodule.Quotient.eq]
   exact Function.surjInv_eq (Submodule.mkQ_surjective (Ip ^ n • ⊤ : Submodule R X)) _
 
 /-- The underlying function of `Crystalline.completedIotaMulti`. -/
-def completedIotaMultiFun (v : Fin i → AdicCompletion Ip X) :
+def _root_.Stacks.Crystalline.completedIotaMultiFun (v : Fin i → AdicCompletion Ip X) :
     AdicCompletion Ip (⋀[R]^i X) :=
-  ⟨fun n ↦ levelIotaMulti p R X i n (fun j ↦ (v j).val n), by
+  ⟨fun n ↦ Stacks.Crystalline.levelIotaMulti p R X i n (fun j ↦ (v j).val n), by
     intro m n hmn
     choose x hx using fun j ↦ Submodule.Quotient.mk_surjective
       (Ip ^ n • ⊤ : Submodule R X) ((v j).val n)
     have hm : (fun j ↦ (v j).val m) = fun j ↦ Submodule.Quotient.mk (x j) := by
       funext j
-      rw [← (v j).property hmn, ← hx j, PAdicCompletion.transitionMap_mk p R hmn]
+      rw [← (v j).property hmn, ← hx j, Stacks.Crystalline.PAdicCompletion.transitionMap_mk p R hmn]
     have hn : (fun j ↦ (v j).val n) = fun j ↦ Submodule.Quotient.mk (x j) := by
       funext j
       rw [hx j]
     change AdicCompletion.transitionMap Ip (⋀[R]^i X) hmn
-        (levelIotaMulti p R X i n (fun j ↦ (v j).val n)) =
-      levelIotaMulti p R X i m (fun j ↦ (v j).val m)
-    rw [hm, hn, levelIotaMulti_mk, levelIotaMulti_mk, PAdicCompletion.transitionMap_mk p R hmn]⟩
+        (Stacks.Crystalline.levelIotaMulti p R X i n (fun j ↦ (v j).val n)) =
+      Stacks.Crystalline.levelIotaMulti p R X i m (fun j ↦ (v j).val m)
+    rw [hm, hn, Stacks.Crystalline.levelIotaMulti_mk, Stacks.Crystalline.levelIotaMulti_mk, Stacks.Crystalline.PAdicCompletion.transitionMap_mk p R hmn]⟩
 
 /-- The level value of the completed wedge, on any representatives. -/
-theorem completedIotaMultiFun_val (v : Fin i → AdicCompletion Ip X) (n : ℕ) (x : Fin i → X)
+theorem _root_.Stacks.Crystalline.completedIotaMultiFun_val (v : Fin i → AdicCompletion Ip X) (n : ℕ) (x : Fin i → X)
     (hx : ∀ j, (v j).val n = Submodule.Quotient.mk (x j)) :
-    (completedIotaMultiFun p R X i v).val n =
+    (Stacks.Crystalline.completedIotaMultiFun p R X i v).val n =
       Submodule.Quotient.mk (exteriorPower.ιMulti R i x) := by
-  change levelIotaMulti p R X i n (fun j ↦ (v j).val n) = _
+  change Stacks.Crystalline.levelIotaMulti p R X i n (fun j ↦ (v j).val n) = _
   rw [show (fun j ↦ (v j).val n) = fun j ↦ Submodule.Quotient.mk (x j) from funext hx,
-    levelIotaMulti_mk]
+    Stacks.Crystalline.levelIotaMulti_mk]
 
 /-- **The completed wedge `Ω̂ × ⋯ × Ω̂ → (⋀ⁱ Ω)^∧`**, the `p`-adic completion of
 `exteriorPower.ιMulti`, alternating over the completed ring.  It is built level by level, like
 `Crystalline.PAdicCompletion.mapBilinear`. -/
-def completedIotaMulti :
+def _root_.Stacks.Crystalline.completedIotaMulti :
     AdicCompletion Ip X [⋀^Fin i]→ₗ[AdicCompletion Ip R] AdicCompletion Ip (⋀[R]^i X) where
-  toFun := completedIotaMultiFun p R X i
+  toFun := Stacks.Crystalline.completedIotaMultiFun p R X i
   map_update_add' := by
     classical
     intro _ v j a b
@@ -158,10 +158,10 @@ def completedIotaMulti :
     obtain ⟨rb, hrb⟩ := Submodule.Quotient.mk_surjective (Ip ^ n • ⊤ : Submodule R X) (b.val n)
     have key : ∀ (z : AdicCompletion Ip X) (rz : X),
         z.val n = Submodule.Quotient.mk rz →
-          (completedIotaMultiFun p R X i (Function.update v j z)).val n =
+          (Stacks.Crystalline.completedIotaMultiFun p R X i (Function.update v j z)).val n =
             Submodule.Quotient.mk (exteriorPower.ιMulti R i (Function.update x j rz)) := by
       intro z rz hz
-      refine completedIotaMultiFun_val p R X i _ n _ fun k ↦ ?_
+      refine Stacks.Crystalline.completedIotaMultiFun_val p R X i _ n _ fun k ↦ ?_
       by_cases hk : k = j
       · subst hk
         simp only [Function.update_self]
@@ -182,10 +182,10 @@ def completedIotaMulti :
     obtain ⟨rc, hrc⟩ := Submodule.Quotient.mk_surjective (Ip ^ n • ⊤ : Submodule R R) (c.val n)
     have key : ∀ (z : AdicCompletion Ip X) (rz : X),
         z.val n = Submodule.Quotient.mk rz →
-          (completedIotaMultiFun p R X i (Function.update v j z)).val n =
+          (Stacks.Crystalline.completedIotaMultiFun p R X i (Function.update v j z)).val n =
             Submodule.Quotient.mk (exteriorPower.ιMulti R i (Function.update x j rz)) := by
       intro z rz hz
-      refine completedIotaMultiFun_val p R X i _ n _ fun k ↦ ?_
+      refine Stacks.Crystalline.completedIotaMultiFun_val p R X i _ n _ fun k ↦ ?_
       by_cases hk : k = j
       · subst hk
         simp only [Function.update_self]
@@ -201,22 +201,22 @@ def completedIotaMulti :
   map_eq_zero_of_eq' := by
     intro v j k hjk hne
     refine AdicCompletion.ext fun n ↦ ?_
-    change levelIotaMulti p R X i n (fun l ↦ (v l).val n) = 0
+    change Stacks.Crystalline.levelIotaMulti p R X i n (fun l ↦ (v l).val n) = 0
     exact congrArg Submodule.Quotient.mk
       ((exteriorPower.ιMulti R i).map_eq_zero_of_eq _ (by simp only [hjk]) hne) |>.trans
         (Submodule.Quotient.mk_zero _)
 
 /-- The completed wedge at a level, on any representatives. -/
-theorem completedIotaMulti_val (v : Fin i → AdicCompletion Ip X) (n : ℕ) (x : Fin i → X)
+theorem _root_.Stacks.Crystalline.completedIotaMulti_val (v : Fin i → AdicCompletion Ip X) (n : ℕ) (x : Fin i → X)
     (hx : ∀ j, (v j).val n = Submodule.Quotient.mk (x j)) :
-    (completedIotaMulti p R X i v).val n = Submodule.Quotient.mk (exteriorPower.ιMulti R i x) :=
-  completedIotaMultiFun_val p R X i v n x hx
+    (Stacks.Crystalline.completedIotaMulti p R X i v).val n = Submodule.Quotient.mk (exteriorPower.ιMulti R i x) :=
+  Stacks.Crystalline.completedIotaMultiFun_val p R X i v n x hx
 
 /-- **The completed wedge extends the wedge.** -/
-@[simp] theorem completedIotaMulti_of (x : Fin i → X) :
-    completedIotaMulti p R X i (fun j ↦ AdicCompletion.of Ip X (x j)) =
+@[simp] theorem _root_.Stacks.Crystalline.completedIotaMulti_of (x : Fin i → X) :
+    Stacks.Crystalline.completedIotaMulti p R X i (fun j ↦ AdicCompletion.of Ip X (x j)) =
       AdicCompletion.of Ip (⋀[R]^i X) (exteriorPower.ιMulti R i x) :=
-  AdicCompletion.ext fun n ↦ completedIotaMulti_val p R X i _ n x fun _ ↦ rfl
+  AdicCompletion.ext fun n ↦ Stacks.Crystalline.completedIotaMulti_val p R X i _ n x fun _ ↦ rfl
 
 end CompletedIotaMulti
 
@@ -227,83 +227,83 @@ section Completion
 variable (p : ℕ) (A : Type u) [CommRing A] {B : Type v} [CommRing B] [Algebra A B]
   {J : Ideal B} (hJ : DividedPowers J) (hp : IsNilpotent (Ideal.Quotient.mk J (p : B)))
 
-local notation "Ip" => pAdicIdeal (A := B) p
+local notation "Ip" => Stacks.DividedPowers.pAdicIdeal (A := B) p
 
 /-- **The completed divided powers `δ̂`** on the completed divided power ideal of `B̂`,
 [Stacks, Tag 07KD] part (3). -/
-abbrev completionDividedPowers : DividedPowers (completionIdeal J p hp) :=
-  (completedDividedPowers J hJ p hp).val
+abbrev _root_.Stacks.Crystalline.completionDividedPowers : DividedPowers (Stacks.DividedPowers.completionIdeal J p hp) :=
+  (Stacks.DividedPowers.completedDividedPowers J hJ p hp).val
 
 /-- **The completion `(B̂, Ĵ, δ̂)` as a divided power ring.** -/
-abbrev completionDPRing : DividedPowerRing.{v} :=
-  DividedPowerRing.of (AdicCompletion Ip B) (completionIdeal J p hp)
-    (completionDividedPowers p hJ hp)
+abbrev _root_.Stacks.Crystalline.completionDPRing : Stacks.DividedPowerRing.{v} :=
+  Stacks.DividedPowerRing.of (AdicCompletion Ip B) (Stacks.DividedPowers.completionIdeal J p hp)
+    (Stacks.Crystalline.completionDividedPowers p hJ hp)
 
 /-- The structure map `B → B̂` as a map of `A`-algebras. -/
-abbrev completionAlgHom : B →ₐ[A] AdicCompletion Ip B :=
+abbrev _root_.Stacks.Crystalline.completionAlgHom : B →ₐ[A] AdicCompletion Ip B :=
   IsScalarTower.toAlgHom A B (AdicCompletion Ip B)
 
 /-- The structure map `B → B̂` is a divided power morphism. -/
-theorem isDPMorphism_completionAlgHom :
-    IsDPMorphism hJ (completionDividedPowers p hJ hp) (completionAlgHom p A).toRingHom :=
-  (completionDPMorphism J hJ p hp).isDPMorphism
+theorem _root_.Stacks.Crystalline.isDPMorphism_completionAlgHom :
+    IsDPMorphism hJ (Stacks.Crystalline.completionDividedPowers p hJ hp) (Stacks.Crystalline.completionAlgHom p A).toRingHom :=
+  (Stacks.DividedPowers.completionDPMorphism J hJ p hp).isDPMorphism
 
 /-- **The divided power chain rule for the universal differential of `Ω̂¹_B` on the completed
 ring**: `d (δ̂_n x) = δ̂_{n-1}(x) d x` for `x` in the completed divided power ideal.  At the
 level `pᵉ` both sides are computed from a representative of `x` in `J`, where this is the chain
 rule of the uncompleted differential. -/
-theorem completedFormsDifferential_dpow {n : ℕ} (hn : 0 < n) {x : AdicCompletion Ip B}
-    (hx : x ∈ completionIdeal J p hp) :
-    completedFormsDifferential p A hJ ((completionDividedPowers p hJ hp).dpow n x) =
-      (completionDividedPowers p hJ hp).dpow (n - 1) x • completedFormsDifferential p A hJ x := by
+theorem _root_.Stacks.Crystalline.completedFormsDifferential_dpow {n : ℕ} (hn : 0 < n) {x : AdicCompletion Ip B}
+    (hx : x ∈ Stacks.DividedPowers.completionIdeal J p hp) :
+    Stacks.Crystalline.completedFormsDifferential p A hJ ((Stacks.Crystalline.completionDividedPowers p hJ hp).dpow n x) =
+      (Stacks.Crystalline.completionDividedPowers p hJ hp).dpow (n - 1) x • Stacks.Crystalline.completedFormsDifferential p A hJ x := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  set c := completionIdealRepSequence J p hp ⟨x, hx⟩ with hc
+  set c := Stacks.DividedPowers.completionIdealRepSequence J p hp ⟨x, hx⟩ with hc
   have hxc : x = AdicCompletion.map Ip J.subtype (AdicCompletion.mk Ip J c) :=
-    (completionIdealRepSequence_map_eq J p hp ⟨x, hx⟩).symm
-  have hdp : ∀ k, (completionDividedPowers p hJ hp).dpow k x =
-      AdicCompletion.mk Ip B (dividedPowerSequence J hJ p k c) := by
+    (Stacks.DividedPowers.completionIdealRepSequence_map_eq J p hp ⟨x, hx⟩).symm
+  have hdp : ∀ k, (Stacks.Crystalline.completionDividedPowers p hJ hp).dpow k x =
+      AdicCompletion.mk Ip B (Stacks.DividedPowers.dividedPowerSequence J hJ p k c) := by
     intro k
     rw [hxc]
-    exact completedDpowAux_of_rep J hJ p hp k c
+    exact Stacks.DividedPowers.completedDpowAux_of_rep J hJ p hp k c
   refine AdicCompletion.ext fun e ↦ ?_
   have hxe : x.val e = Submodule.Quotient.mk (c e : B) := by
     rw [hxc, AdicCompletion.map_mk]
     rfl
-  have hde : ∀ k, ((completionDividedPowers p hJ hp).dpow k x).val e =
+  have hde : ∀ k, ((Stacks.Crystalline.completionDividedPowers p hJ hp).dpow k x).val e =
       Submodule.Quotient.mk (hJ.dpow k (c e : B)) := by
     intro k
     rw [hdp k]
     rfl
-  rw [completedFormsDifferential_val p A hJ e _ _ (hde (m + 1)), AdicCompletion.smul_eval,
-    completedFormsDifferential_val p A hJ e _ _ hxe, Nat.add_sub_cancel, hde m,
-    dividedPowerOneForm_apply, dividedPowerOneForm_apply,
-    dividedPowerDifferential_dpow (A := A) hJ (c e) m, map_smul]
+  rw [Stacks.Crystalline.completedFormsDifferential_val p A hJ e _ _ (hde (m + 1)), AdicCompletion.smul_eval,
+    Stacks.Crystalline.completedFormsDifferential_val p A hJ e _ _ hxe, Nat.add_sub_cancel, hde m,
+    Stacks.Crystalline.dividedPowerOneForm_apply, Stacks.Crystalline.dividedPowerOneForm_apply,
+    Stacks.Crystalline.dividedPowerDifferential_dpow (A := A) hJ (c e) m, map_smul]
   rfl
 
 /-- **The universal differential of `Ω̂¹_B` as a divided power derivation of the completed
 divided power ring `(B̂, Ĵ, δ̂)`.** -/
-def completedFormsDPDerivationOfCompletion :
-    DividedPowerDerivation A (completionDPRing p hJ hp)
-      (algebraMap A (AdicCompletion Ip B)) (completedDividedPowerForms p A hJ 1) where
+def _root_.Stacks.Crystalline.completedFormsDPDerivationOfCompletion :
+    Stacks.Crystalline.DividedPowerDerivation A (Stacks.Crystalline.completionDPRing p hJ hp)
+      (algebraMap A (AdicCompletion Ip B)) (Stacks.Crystalline.completedDividedPowerForms p A hJ 1) where
   toDerivation := Derivation.mk'
-    (AddMonoidHom.toIntLinearMap (AddMonoidHom.mk' (completedFormsDifferential p A hJ)
-      (completedFormsDifferential_add p A hJ)))
-    (fun b c ↦ completedFormsDifferential_mul p A hJ b c)
+    (AddMonoidHom.toIntLinearMap (AddMonoidHom.mk' (Stacks.Crystalline.completedFormsDifferential p A hJ)
+      (Stacks.Crystalline.completedFormsDifferential_add p A hJ)))
+    (fun b c ↦ Stacks.Crystalline.completedFormsDifferential_mul p A hJ b c)
   map_ringHom' a := by
-    change completedFormsDifferential p A hJ (algebraMap A (AdicCompletion Ip B) a) = 0
+    change Stacks.Crystalline.completedFormsDifferential p A hJ (algebraMap A (AdicCompletion Ip B) a) = 0
     rw [IsScalarTower.algebraMap_apply A B (AdicCompletion Ip B), AdicCompletion.algebraMap_apply,
-      Algebra.algebraMap_self, RingHom.id_apply, completedFormsDifferential_of,
-      dividedPowerOneForm_apply]
+      Algebra.algebraMap_self, RingHom.id_apply, Stacks.Crystalline.completedFormsDifferential_of,
+      Stacks.Crystalline.dividedPowerOneForm_apply]
     change AdicCompletion.of _ _ ((exteriorPower.oneEquiv B
-      (dividedPowerDifferentials (A := A) hJ)).symm
-      ((dividedPowerDifferentialRelations (A := A) hJ).mkQ
+      (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ)).symm
+      ((Stacks.Crystalline.dividedPowerDifferentialRelations (A := A) hJ).mkQ
         (KaehlerDifferential.D A B (algebraMap A B a)))) = 0
     rw [Derivation.map_algebraMap, map_zero, LinearEquiv.map_zero, map_zero]
-  map_dpow' n hn x hx := completedFormsDifferential_dpow p A hJ hp hn hx
+  map_dpow' n hn x hx := Stacks.Crystalline.completedFormsDifferential_dpow p A hJ hp hn hx
 
 /-- The divided power derivation `B̂ → Ω̂¹_B` is the universal differential of `Ω̂¹_B`. -/
-@[simp] theorem completedFormsDPDerivationOfCompletion_apply (x : AdicCompletion Ip B) :
-    completedFormsDPDerivationOfCompletion p A hJ hp x = completedFormsDifferential p A hJ x :=
+@[simp] theorem _root_.Stacks.Crystalline.completedFormsDPDerivationOfCompletion_apply (x : AdicCompletion Ip B) :
+    Stacks.Crystalline.completedFormsDPDerivationOfCompletion p A hJ hp x = Stacks.Crystalline.completedFormsDifferential p A hJ x :=
   rfl
 
 end Completion
@@ -317,28 +317,28 @@ variable (p : ℕ) {B : Type v} [CommRing B] (Y : Type w) [AddCommGroup Y] [Modu
 /-- **The `p`-adic completion of a `B`-module is `p`-adically complete over `B̂`.**  The two
 filtrations `(p)ⁿ_{B̂} · Ŷ` and `(p)ⁿ_B · Ŷ` are both the subgroup `pⁿ Ŷ`
 (`Crystalline.PAdicCompletion.mem_pow_smul_top_iff`), and `Ŷ` is complete for the second. -/
-theorem isAdicComplete_adicCompletion_completion :
-    IsAdicComplete (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p)
-      (AdicCompletion (pAdicIdeal (A := B) p) Y) := by
-  have hmem : ∀ (n : ℕ) (z : AdicCompletion (pAdicIdeal (A := B) p) Y),
-      z ∈ (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p ^ n • ⊤ :
-        Submodule (AdicCompletion (pAdicIdeal (A := B) p) B) _) ↔
-      z ∈ (pAdicIdeal (A := B) p ^ n • ⊤ : Submodule B _) := fun n z ↦ by
-    rw [PAdicCompletion.mem_pow_smul_top_iff, PAdicCompletion.mem_pow_smul_top_iff]
-  have hsmod : ∀ (n : ℕ) (x y : AdicCompletion (pAdicIdeal (A := B) p) Y),
-      x ≡ y [SMOD (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p ^ n • ⊤ :
-        Submodule (AdicCompletion (pAdicIdeal (A := B) p) B) _)] ↔
-      x ≡ y [SMOD (pAdicIdeal (A := B) p ^ n • ⊤ : Submodule B _)] := fun n x y ↦ by
+theorem _root_.Stacks.Crystalline.isAdicComplete_adicCompletion_completion :
+    IsAdicComplete (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) Y) := by
+  have hmem : ∀ (n : ℕ) (z : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) Y),
+      z ∈ (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p ^ n • ⊤ :
+        Submodule (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _) ↔
+      z ∈ (Stacks.DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ : Submodule B _) := fun n z ↦ by
+    rw [Stacks.Crystalline.PAdicCompletion.mem_pow_smul_top_iff, Stacks.Crystalline.PAdicCompletion.mem_pow_smul_top_iff]
+  have hsmod : ∀ (n : ℕ) (x y : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) Y),
+      x ≡ y [SMOD (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p ^ n • ⊤ :
+        Submodule (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) _)] ↔
+      x ≡ y [SMOD (Stacks.DividedPowers.pAdicIdeal (A := B) p ^ n • ⊤ : Submodule B _)] := fun n x y ↦ by
     rw [SModEq.sub_mem, SModEq.sub_mem, hmem]
-  have hB : IsAdicComplete (pAdicIdeal (A := B) p) (AdicCompletion (pAdicIdeal (A := B) p) Y) :=
-    AdicCompletion.isAdicComplete (pAdicIdeal_fg (R := B) p)
-  let haus : IsHausdorff (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p)
-      (AdicCompletion (pAdicIdeal (A := B) p) Y) :=
+  have hB : IsAdicComplete (Stacks.DividedPowers.pAdicIdeal (A := B) p) (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) Y) :=
+    AdicCompletion.isAdicComplete (Stacks.DividedPowers.pAdicIdeal_fg (R := B) p)
+  let haus : IsHausdorff (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) Y) :=
     ⟨fun x hx ↦ IsHausdorff.haus hB.toIsHausdorff x fun n ↦ (hsmod n x 0).1 (hx n)⟩
-  let prec : IsPrecomplete (pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p)
-      (AdicCompletion (pAdicIdeal (A := B) p) Y) :=
+  let prec : IsPrecomplete (Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p)
+      (AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) Y) :=
     ⟨fun f hf ↦ by
-      obtain ⟨L, hL⟩ := IsPrecomplete.prec' (I := pAdicIdeal (A := B) p) f
+      obtain ⟨L, hL⟩ := IsPrecomplete.prec' (I := Stacks.DividedPowers.pAdicIdeal (A := B) p) f
         fun {m n} hmn ↦ (hsmod m _ _).1 (hf hmn)
       exact ⟨L, fun n ↦ (hsmod n _ _).2 (hL n)⟩⟩
   constructor
@@ -352,115 +352,115 @@ section Comparison
 variable (p : ℕ) (A : Type u) [CommRing A] {B : Type v} [CommRing B] [Algebra A B]
   {J : Ideal B} (hJ : DividedPowers J) (hp : IsNilpotent (Ideal.Quotient.mk J (p : B)))
 
-local notation "Ip" => pAdicIdeal (A := B) p
-local notation "Bh" => AdicCompletion (pAdicIdeal (A := B) p) B
-local notation "Iph" => pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p
+local notation "Ip" => Stacks.DividedPowers.pAdicIdeal (A := B) p
+local notation "Bh" => AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B
+local notation "Iph" => Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p
 
 /-- `Ω̂¹_B`, read as the completion of `Ω_B` rather than of `⋀¹ Ω_B`. -/
-abbrev completedOneFormsEquiv :
-    completedDividedPowerForms p A hJ 1 ≃ₗ[Bh]
-      AdicCompletion Ip (dividedPowerDifferentials (A := A) hJ) :=
-  AdicCompletion.congr Ip (exteriorPower.oneEquiv B (dividedPowerDifferentials (A := A) hJ))
+abbrev _root_.Stacks.Crystalline.completedOneFormsEquiv :
+    Stacks.Crystalline.completedDividedPowerForms p A hJ 1 ≃ₗ[Bh]
+      AdicCompletion Ip (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ) :=
+  AdicCompletion.congr Ip (exteriorPower.oneEquiv B (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ))
 
 /-- Two additive maps between `p`-adic completions that agree on the image of the module agree
 at every point. -/
-private theorem adicCompletion_addMonoidHom_apply_eq_of_of (p : ℕ) {R : Type*} [CommRing R]
+private theorem _root_.Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of (p : ℕ) {R : Type*} [CommRing R]
     {X : Type*} [AddCommGroup X] [Module R X] {S : Type*} [CommRing S] {Y : Type*}
     [AddCommGroup Y] [Module S Y]
-    {f g : AdicCompletion (pAdicIdeal (A := R) p) X →+ AdicCompletion (pAdicIdeal (A := S) p) Y}
-    {x : AdicCompletion (pAdicIdeal (A := R) p) X}
+    {f g : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) p) X →+ AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := S) p) Y}
+    {x : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := R) p) X}
     (h : ∀ t : X, f (AdicCompletion.of _ X t) = g (AdicCompletion.of _ X t)) : f x = g x :=
-  DFunLike.congr_fun (adicCompletion_addMonoidHom_ext_of_of p h) x
+  DFunLike.congr_fun (Stacks.Crystalline.adicCompletion_addMonoidHom_ext_of_of p h) x
 
 /-- **The universal differential of `Ω̂¹_B`, read in the completion of `Ω_B`**, is the
 completion of the universal differential `d : B → Ω_B`. -/
-theorem completedOneFormsEquiv_completedFormsDifferential (x : Bh) :
-    completedOneFormsEquiv p A hJ (completedFormsDifferential p A hJ x) =
-      PAdicCompletion.mapAddHom p B B
-        (AddMonoidHom.mk' (dividedPowerDifferential (A := A) hJ)
-          (dividedPowerDifferential_add hJ)) x := by
-  refine adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
-    (f := (completedOneFormsEquiv p A hJ).toLinearMap.toAddMonoidHom.comp
-      (PAdicCompletion.mapAddHom p B B (dividedPowerOneForm A hJ)))
-    (g := PAdicCompletion.mapAddHom p B B
-        (AddMonoidHom.mk' (dividedPowerDifferential (A := A) hJ)
-          (dividedPowerDifferential_add hJ))) fun b ↦ by
-      simp only [AddMonoidHom.coe_comp, Function.comp_apply, PAdicCompletion.mapAddHom_of]
+theorem _root_.Stacks.Crystalline.completedOneFormsEquiv_completedFormsDifferential (x : Bh) :
+    Stacks.Crystalline.completedOneFormsEquiv p A hJ (Stacks.Crystalline.completedFormsDifferential p A hJ x) =
+      Stacks.Crystalline.PAdicCompletion.mapAddHom p B B
+        (AddMonoidHom.mk' (Stacks.Crystalline.dividedPowerDifferential (A := A) hJ)
+          (Stacks.Crystalline.dividedPowerDifferential_add hJ)) x := by
+  refine Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
+    (f := (Stacks.Crystalline.completedOneFormsEquiv p A hJ).toLinearMap.toAddMonoidHom.comp
+      (Stacks.Crystalline.PAdicCompletion.mapAddHom p B B (Stacks.Crystalline.dividedPowerOneForm A hJ)))
+    (g := Stacks.Crystalline.PAdicCompletion.mapAddHom p B B
+        (AddMonoidHom.mk' (Stacks.Crystalline.dividedPowerDifferential (A := A) hJ)
+          (Stacks.Crystalline.dividedPowerDifferential_add hJ))) fun b ↦ by
+      simp only [AddMonoidHom.coe_comp, Function.comp_apply, Stacks.Crystalline.PAdicCompletion.mapAddHom_of]
       change AdicCompletion.map Ip _ (AdicCompletion.of _ _ _) = _
-      rw [AdicCompletion.map_of, dividedPowerOneForm_apply]
+      rw [AdicCompletion.map_of, Stacks.Crystalline.dividedPowerOneForm_apply]
       simp
 
 /-- The lift `Ω_{B̂/A,δ̂} → Ω̂¹_B` of the divided power derivation `B̂ → Ω̂¹_B`, by the universal
 property of [Stacks, Tag 07HZ]. -/
-def completedFormsLiftOne :
-    dividedPowerDifferentials (A := A) (completionDividedPowers p hJ hp) →ₗ[Bh]
-      completedDividedPowerForms p A hJ 1 :=
-  (dividedPowerDifferentials_lift (A := A) (completionDPRing p hJ hp)
-    (completedFormsDPDerivationOfCompletion p A hJ hp)).exists.choose
+def _root_.Stacks.Crystalline.completedFormsLiftOne :
+    Stacks.Crystalline.dividedPowerDifferentials (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp) →ₗ[Bh]
+      Stacks.Crystalline.completedDividedPowerForms p A hJ 1 :=
+  (Stacks.Crystalline.dividedPowerDifferentials_lift (A := A) (Stacks.Crystalline.completionDPRing p hJ hp)
+    (Stacks.Crystalline.completedFormsDPDerivationOfCompletion p A hJ hp)).exists.choose
 
 /-- The lift sends `d b` to `d b`. -/
-theorem completedFormsLiftOne_d (b : Bh) :
-    completedFormsLiftOne p A hJ hp (dividedPowerDifferential (A := A)
-        (completionDividedPowers p hJ hp) b) = completedFormsDifferential p A hJ b :=
-  (dividedPowerDifferentials_lift (A := A) (completionDPRing p hJ hp)
-    (completedFormsDPDerivationOfCompletion p A hJ hp)).exists.choose_spec b
+theorem _root_.Stacks.Crystalline.completedFormsLiftOne_d (b : Bh) :
+    Stacks.Crystalline.completedFormsLiftOne p A hJ hp (Stacks.Crystalline.dividedPowerDifferential (A := A)
+        (Stacks.Crystalline.completionDividedPowers p hJ hp) b) = Stacks.Crystalline.completedFormsDifferential p A hJ b :=
+  (Stacks.Crystalline.dividedPowerDifferentials_lift (A := A) (Stacks.Crystalline.completionDPRing p hJ hp)
+    (Stacks.Crystalline.completedFormsDPDerivationOfCompletion p A hJ hp)).exists.choose_spec b
 
 /-- **The inverse comparison on the uncompleted forms of `B̂`**:
 `⋀ⁱ_{B̂} Ω_{B̂/A,δ̂} → Ω̂ⁱ_B`, `d b₁ ∧ ⋯ ∧ d bᵢ ↦ d b₁ ∧ ⋯ ∧ d bᵢ`, through the completed wedge. -/
-def completedFormsInvAux (i : ℕ) :
-    dividedPowerDifferentialForms (A := A) (completionDividedPowers p hJ hp) i →ₗ[Bh]
-      completedDividedPowerForms p A hJ i :=
+def _root_.Stacks.Crystalline.completedFormsInvAux (i : ℕ) :
+    Stacks.Crystalline.dividedPowerDifferentialForms (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp) i →ₗ[Bh]
+      Stacks.Crystalline.completedDividedPowerForms p A hJ i :=
   exteriorPower.alternatingMapLinearEquiv
-    ((completedIotaMulti p B (dividedPowerDifferentials (A := A) hJ) i).compLinearMap
-      ((completedOneFormsEquiv p A hJ).toLinearMap ∘ₗ completedFormsLiftOne p A hJ hp))
+    ((Stacks.Crystalline.completedIotaMulti p B (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ) i).compLinearMap
+      ((Stacks.Crystalline.completedOneFormsEquiv p A hJ).toLinearMap ∘ₗ Stacks.Crystalline.completedFormsLiftOne p A hJ hp))
 
 /-- The inverse comparison on a wedge. -/
-theorem completedFormsInvAux_ιMulti (i : ℕ)
-    (w : Fin i → dividedPowerDifferentials (A := A) (completionDividedPowers p hJ hp)) :
-    completedFormsInvAux p A hJ hp i (exteriorPower.ιMulti Bh i w) =
-      completedIotaMulti p B (dividedPowerDifferentials (A := A) hJ) i
-        (fun j ↦ completedOneFormsEquiv p A hJ (completedFormsLiftOne p A hJ hp (w j))) :=
+theorem _root_.Stacks.Crystalline.completedFormsInvAux_ιMulti (i : ℕ)
+    (w : Fin i → Stacks.Crystalline.dividedPowerDifferentials (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp)) :
+    Stacks.Crystalline.completedFormsInvAux p A hJ hp i (exteriorPower.ιMulti Bh i w) =
+      Stacks.Crystalline.completedIotaMulti p B (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ) i
+        (fun j ↦ Stacks.Crystalline.completedOneFormsEquiv p A hJ (Stacks.Crystalline.completedFormsLiftOne p A hJ hp (w j))) :=
   exteriorPower.alternatingMapLinearEquiv_apply_ιMulti _ _
 
 /-- **The inverse comparison `Ω̂ⁱ_{B̂} → Ω̂ⁱ_B`**, the extension of
 `Crystalline.completedFormsInvAux` to the completion, `Ω̂ⁱ_B` being complete over `B̂`. -/
-def completedFormsInv (i : ℕ) :
-    completedDividedPowerForms p A (completionDividedPowers p hJ hp) i →ₗ[Bh]
-      completedDividedPowerForms p A hJ i :=
-  letI := isAdicComplete_adicCompletion_completion p (B := B)
-    (dividedPowerDifferentialForms (A := A) hJ i)
-  (AdicCompletion.ofLinearEquiv Iph (completedDividedPowerForms p A hJ i)).symm.toLinearMap ∘ₗ
-    (AdicCompletion.map Iph (completedFormsInvAux p A hJ hp i)).restrictScalars Bh
+def _root_.Stacks.Crystalline.completedFormsInv (i : ℕ) :
+    Stacks.Crystalline.completedDividedPowerForms p A (Stacks.Crystalline.completionDividedPowers p hJ hp) i →ₗ[Bh]
+      Stacks.Crystalline.completedDividedPowerForms p A hJ i :=
+  letI := Stacks.Crystalline.isAdicComplete_adicCompletion_completion p (B := B)
+    (Stacks.Crystalline.dividedPowerDifferentialForms (A := A) hJ i)
+  (AdicCompletion.ofLinearEquiv Iph (Stacks.Crystalline.completedDividedPowerForms p A hJ i)).symm.toLinearMap ∘ₗ
+    (AdicCompletion.map Iph (Stacks.Crystalline.completedFormsInvAux p A hJ hp i)).restrictScalars Bh
 
 /-- The inverse comparison extends `Crystalline.completedFormsInvAux`. -/
-theorem completedFormsInv_of (i : ℕ)
-    (y : dividedPowerDifferentialForms (A := A) (completionDividedPowers p hJ hp) i) :
-    completedFormsInv p A hJ hp i (AdicCompletion.of Iph _ y) =
-      completedFormsInvAux p A hJ hp i y := by
-  let := isAdicComplete_adicCompletion_completion p (B := B)
-    (dividedPowerDifferentialForms (A := A) hJ i)
-  change (AdicCompletion.ofLinearEquiv Iph (completedDividedPowerForms p A hJ i)).symm
-    (AdicCompletion.map Iph (completedFormsInvAux p A hJ hp i) (AdicCompletion.of Iph _ y)) = _
+theorem _root_.Stacks.Crystalline.completedFormsInv_of (i : ℕ)
+    (y : Stacks.Crystalline.dividedPowerDifferentialForms (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp) i) :
+    Stacks.Crystalline.completedFormsInv p A hJ hp i (AdicCompletion.of Iph _ y) =
+      Stacks.Crystalline.completedFormsInvAux p A hJ hp i y := by
+  let := Stacks.Crystalline.isAdicComplete_adicCompletion_completion p (B := B)
+    (Stacks.Crystalline.dividedPowerDifferentialForms (A := A) hJ i)
+  change (AdicCompletion.ofLinearEquiv Iph (Stacks.Crystalline.completedDividedPowerForms p A hJ i)).symm
+    (AdicCompletion.map Iph (Stacks.Crystalline.completedFormsInvAux p A hJ hp i) (AdicCompletion.of Iph _ y)) = _
   rw [AdicCompletion.map_of, AdicCompletion.ofLinearEquiv_symm_of]
 
 /-- **The comparison `Ω̂ⁱ_B → Ω̂ⁱ_{B̂}`** induced by the divided power morphism `B → B̂`, as a
 `B̂`-linear map.  It is `Crystalline.completedMapDifferentialForms`; its linearity over the
 completed ring, and not only over `B`, holds because both sides are additive and continuous in the
 scalar, and agree on the dense image of `B`. -/
-def completedFormsOfCompletionMap (i : ℕ) :
-    completedDividedPowerForms p A hJ i →ₗ[Bh]
-      completedDividedPowerForms p A (completionDividedPowers p hJ hp) i where
-  toFun := completedMapDifferentialForms p A hJ (completionDividedPowers p hJ hp)
-    (completionAlgHom p A) (isDPMorphism_completionAlgHom p A hJ hp) i
+def _root_.Stacks.Crystalline.completedFormsOfCompletionMap (i : ℕ) :
+    Stacks.Crystalline.completedDividedPowerForms p A hJ i →ₗ[Bh]
+      Stacks.Crystalline.completedDividedPowerForms p A (Stacks.Crystalline.completionDividedPowers p hJ hp) i where
+  toFun := Stacks.Crystalline.completedMapDifferentialForms p A hJ (Stacks.Crystalline.completionDividedPowers p hJ hp)
+    (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i
   map_add' := map_add _
   map_smul' c x := by
-    have h := adicCompletion_addMonoidHom_ext_of_of p
-      (f := (completedMapDifferentialForms p A hJ (completionDividedPowers p hJ hp)
-          (completionAlgHom p A) (isDPMorphism_completionAlgHom p A hJ hp) i).toAddMonoidHom.comp
+    have h := Stacks.Crystalline.adicCompletion_addMonoidHom_ext_of_of p
+      (f := (Stacks.Crystalline.completedMapDifferentialForms p A hJ (Stacks.Crystalline.completionDividedPowers p hJ hp)
+          (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i).toAddMonoidHom.comp
         ((LinearMap.toSpanSingleton Bh _ x).toAddMonoidHom))
       (g := (LinearMap.toSpanSingleton Bh _
-        (completedMapDifferentialForms p A hJ (completionDividedPowers p hJ hp)
-          (completionAlgHom p A) (isDPMorphism_completionAlgHom p A hJ hp) i x)).toAddMonoidHom)
+        (Stacks.Crystalline.completedMapDifferentialForms p A hJ (Stacks.Crystalline.completionDividedPowers p hJ hp)
+          (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i x)).toAddMonoidHom)
       fun b ↦ by
         simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
           LinearMap.toSpanSingleton_apply]
@@ -472,11 +472,11 @@ def completedFormsOfCompletionMap (i : ℕ) :
 
 /-- `completedFormsOfCompletionMap` is the comparison `completedMapDifferentialForms` along the
 completion morphism `B → B̂`. -/
-@[simp] theorem completedFormsOfCompletionMap_apply (i : ℕ)
-    (x : completedDividedPowerForms p A hJ i) :
-    completedFormsOfCompletionMap p A hJ hp i x =
-      completedMapDifferentialForms p A hJ (completionDividedPowers p hJ hp)
-        (completionAlgHom p A) (isDPMorphism_completionAlgHom p A hJ hp) i x :=
+@[simp] theorem _root_.Stacks.Crystalline.completedFormsOfCompletionMap_apply (i : ℕ)
+    (x : Stacks.Crystalline.completedDividedPowerForms p A hJ i) :
+    Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i x =
+      Stacks.Crystalline.completedMapDifferentialForms p A hJ (Stacks.Crystalline.completionDividedPowers p hJ hp)
+        (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i x :=
   rfl
 
 end Comparison
@@ -488,226 +488,226 @@ section Equiv
 variable (p : ℕ) (A : Type u) [CommRing A] {B : Type v} [CommRing B] [Algebra A B]
   {J : Ideal B} (hJ : DividedPowers J) (hp : IsNilpotent (Ideal.Quotient.mk J (p : B)))
 
-local notation "Ip" => pAdicIdeal (A := B) p
-local notation "Bh" => AdicCompletion (pAdicIdeal (A := B) p) B
-local notation "Iph" => pAdicIdeal (A := AdicCompletion (pAdicIdeal (A := B) p) B) p
+local notation "Ip" => Stacks.DividedPowers.pAdicIdeal (A := B) p
+local notation "Bh" => AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B
+local notation "Iph" => Stacks.DividedPowers.pAdicIdeal (A := AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B) p) B) p
 
 /-- The completion of the degree-one comparison `Ω_B → Ω_{B̂}`, as a map of completions. -/
-abbrev completedOneFormsMap :
-    AdicCompletion Ip (dividedPowerDifferentials (A := A) hJ)
-      →ₛₗ[(completionAlgHom p A (B := B)).toRingHom]
-      AdicCompletion Iph (dividedPowerDifferentials (A := A) (completionDividedPowers p hJ hp)) :=
-  adicCompletionMapₛₗ (mapDifferentialsOfDPMorphismₛₗ (A := A) (J := J) (delta := hJ)
-    (completionDividedPowers p hJ hp) (completionAlgHom p A)
-    (isDPMorphism_completionAlgHom p A hJ hp))
-    (pAdicIdeal_map_ringHom_le p (completionAlgHom p A (B := B)).toRingHom)
+abbrev _root_.Stacks.Crystalline.completedOneFormsMap :
+    AdicCompletion Ip (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ)
+      →ₛₗ[(Stacks.Crystalline.completionAlgHom p A (B := B)).toRingHom]
+      AdicCompletion Iph (Stacks.Crystalline.dividedPowerDifferentials (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp)) :=
+  Stacks.Crystalline.adicCompletionMapₛₗ (Stacks.Crystalline.mapDifferentialsOfDPMorphismₛₗ (A := A) (J := J) (delta := hJ)
+    (Stacks.Crystalline.completionDividedPowers p hJ hp) (Stacks.Crystalline.completionAlgHom p A)
+    (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp))
+    (Stacks.Crystalline.pAdicIdeal_map_ringHom_le p (Stacks.Crystalline.completionAlgHom p A (B := B)).toRingHom)
 
 /-- `(algebraMap B B̂) b = of b`. -/
-theorem completionAlgHom_apply (b : B) :
-    (completionAlgHom p A) b = AdicCompletion.of Ip B b := by
+theorem _root_.Stacks.Crystalline.completionAlgHom_apply (b : B) :
+    (Stacks.Crystalline.completionAlgHom p A) b = AdicCompletion.of Ip B b := by
   change algebraMap B Bh b = _
   rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
 /-- The completed degree-one comparison is linear over `B̂`. -/
-theorem completedOneFormsMap_smul (c : Bh)
-    (z : AdicCompletion Ip (dividedPowerDifferentials (A := A) hJ)) :
-    completedOneFormsMap p A hJ hp (c • z) = c • completedOneFormsMap p A hJ hp z := by
-  refine adicCompletion_addMonoidHom_apply_eq_of_of p (x := c)
-    (f := (completedOneFormsMap p A hJ hp).toAddMonoidHom.comp
+theorem _root_.Stacks.Crystalline.completedOneFormsMap_smul (c : Bh)
+    (z : AdicCompletion Ip (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ)) :
+    Stacks.Crystalline.completedOneFormsMap p A hJ hp (c • z) = c • Stacks.Crystalline.completedOneFormsMap p A hJ hp z := by
+  refine Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of p (x := c)
+    (f := (Stacks.Crystalline.completedOneFormsMap p A hJ hp).toAddMonoidHom.comp
       (LinearMap.toSpanSingleton Bh _ z).toAddMonoidHom)
-    (g := (LinearMap.toSpanSingleton Bh _ (completedOneFormsMap p A hJ hp z)).toAddMonoidHom)
+    (g := (LinearMap.toSpanSingleton Bh _ (Stacks.Crystalline.completedOneFormsMap p A hJ hp z)).toAddMonoidHom)
     fun b ↦ by
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
         LinearMap.toSpanSingleton_apply]
-      rw [← completionAlgHom_apply p A]
+      rw [← Stacks.Crystalline.completionAlgHom_apply p A]
       exact map_smulₛₗ _ b z
 
 /-- **The completed degree-one comparison carries `d x` to `d x`**, for `x ∈ B̂`. -/
-theorem completedOneFormsMap_mapAddHom (x : Bh) :
-    completedOneFormsMap p A hJ hp (PAdicCompletion.mapAddHom p B B
-        (AddMonoidHom.mk' (dividedPowerDifferential (A := A) hJ)
-          (dividedPowerDifferential_add hJ)) x) =
-      AdicCompletion.of Iph _ (dividedPowerDifferential (A := A)
-        (completionDividedPowers p hJ hp) x) := by
-  refine adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
-    (f := (completedOneFormsMap p A hJ hp).toAddMonoidHom.comp (PAdicCompletion.mapAddHom p B B
-        (AddMonoidHom.mk' (dividedPowerDifferential (A := A) hJ)
-          (dividedPowerDifferential_add hJ))))
-    (g := (AdicCompletion.of Iph (dividedPowerDifferentials (A := A)
-        (completionDividedPowers p hJ hp))).toAddMonoidHom.comp
-      (AddMonoidHom.mk' (dividedPowerDifferential (A := A) (completionDividedPowers p hJ hp))
-        (dividedPowerDifferential_add _)))
+theorem _root_.Stacks.Crystalline.completedOneFormsMap_mapAddHom (x : Bh) :
+    Stacks.Crystalline.completedOneFormsMap p A hJ hp (Stacks.Crystalline.PAdicCompletion.mapAddHom p B B
+        (AddMonoidHom.mk' (Stacks.Crystalline.dividedPowerDifferential (A := A) hJ)
+          (Stacks.Crystalline.dividedPowerDifferential_add hJ)) x) =
+      AdicCompletion.of Iph _ (Stacks.Crystalline.dividedPowerDifferential (A := A)
+        (Stacks.Crystalline.completionDividedPowers p hJ hp) x) := by
+  refine Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
+    (f := (Stacks.Crystalline.completedOneFormsMap p A hJ hp).toAddMonoidHom.comp (Stacks.Crystalline.PAdicCompletion.mapAddHom p B B
+        (AddMonoidHom.mk' (Stacks.Crystalline.dividedPowerDifferential (A := A) hJ)
+          (Stacks.Crystalline.dividedPowerDifferential_add hJ))))
+    (g := (AdicCompletion.of Iph (Stacks.Crystalline.dividedPowerDifferentials (A := A)
+        (Stacks.Crystalline.completionDividedPowers p hJ hp))).toAddMonoidHom.comp
+      (AddMonoidHom.mk' (Stacks.Crystalline.dividedPowerDifferential (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp))
+        (Stacks.Crystalline.dividedPowerDifferential_add _)))
     fun b ↦ by
-      simp only [AddMonoidHom.coe_comp, Function.comp_apply, PAdicCompletion.mapAddHom_of,
+      simp only [AddMonoidHom.coe_comp, Function.comp_apply, Stacks.Crystalline.PAdicCompletion.mapAddHom_of,
         LinearMap.toAddMonoidHom_coe, AddMonoidHom.mk'_apply]
-      rw [adicCompletionMapₛₗ_of, mapDifferentialsOfDPMorphismₛₗ_apply,
-        mapDifferentialsOfDPMorphism_d, completionAlgHom_apply]
+      rw [Stacks.Crystalline.adicCompletionMapₛₗ_of, Stacks.Crystalline.mapDifferentialsOfDPMorphismₛₗ_apply,
+        Stacks.Crystalline.mapDifferentialsOfDPMorphism_d, Stacks.Crystalline.completionAlgHom_apply]
 
 /-- The lift of `Crystalline.completedFormsLiftOne`, composed with the comparison, is the
 completion map. -/
-theorem completedOneFormsEquiv_liftOne_map (w : dividedPowerDifferentials (A := A) hJ) :
-    completedOneFormsEquiv p A hJ (completedFormsLiftOne p A hJ hp
-        (mapDifferentialsOfDPMorphism (A := A) (J := J) (delta := hJ)
-          (completionDividedPowers p hJ hp) (completionAlgHom p A)
-          (isDPMorphism_completionAlgHom p A hJ hp) w)) =
+theorem _root_.Stacks.Crystalline.completedOneFormsEquiv_liftOne_map (w : Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ) :
+    Stacks.Crystalline.completedOneFormsEquiv p A hJ (Stacks.Crystalline.completedFormsLiftOne p A hJ hp
+        (Stacks.Crystalline.mapDifferentialsOfDPMorphism (A := A) (J := J) (delta := hJ)
+          (Stacks.Crystalline.completionDividedPowers p hJ hp) (Stacks.Crystalline.completionAlgHom p A)
+          (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) w)) =
       AdicCompletion.of Ip _ w := by
-  have hw : w ∈ (⊤ : Submodule B (dividedPowerDifferentials (A := A) hJ)) := Submodule.mem_top
-  rw [← dividedPowerDifferentials_span (A := A) hJ] at hw
+  have hw : w ∈ (⊤ : Submodule B (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ)) := Submodule.mem_top
+  rw [← Stacks.Crystalline.dividedPowerDifferentials_span (A := A) hJ] at hw
   induction hw using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨b, rfl⟩ := hx
-    rw [mapDifferentialsOfDPMorphism_d, completedFormsLiftOne_d,
-      completedOneFormsEquiv_completedFormsDifferential, completionAlgHom_apply,
-      PAdicCompletion.mapAddHom_of]
+    rw [Stacks.Crystalline.mapDifferentialsOfDPMorphism_d, Stacks.Crystalline.completedFormsLiftOne_d,
+      Stacks.Crystalline.completedOneFormsEquiv_completedFormsDifferential, Stacks.Crystalline.completionAlgHom_apply,
+      Stacks.Crystalline.PAdicCompletion.mapAddHom_of]
     rfl
   | zero => simp
   | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
   | smul b x _ hx =>
-    rw [mapDifferentialsOfDPMorphism_smul, map_smul, map_smul, hx,
-      show (completionAlgHom p A) b = algebraMap B Bh b from rfl, algebraMap_smul, map_smul]
+    rw [Stacks.Crystalline.mapDifferentialsOfDPMorphism_smul, map_smul, map_smul, hx,
+      show (Stacks.Crystalline.completionAlgHom p A) b = algebraMap B Bh b from rfl, algebraMap_smul, map_smul]
 
 /-- On the side of `B̂`: the comparison of the lift is the completion map. -/
-theorem completedOneFormsMap_equiv_liftOne
-    (w : dividedPowerDifferentials (A := A) (completionDividedPowers p hJ hp)) :
-    completedOneFormsMap p A hJ hp (completedOneFormsEquiv p A hJ
-        (completedFormsLiftOne p A hJ hp w)) = AdicCompletion.of Iph _ w := by
+theorem _root_.Stacks.Crystalline.completedOneFormsMap_equiv_liftOne
+    (w : Stacks.Crystalline.dividedPowerDifferentials (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp)) :
+    Stacks.Crystalline.completedOneFormsMap p A hJ hp (Stacks.Crystalline.completedOneFormsEquiv p A hJ
+        (Stacks.Crystalline.completedFormsLiftOne p A hJ hp w)) = AdicCompletion.of Iph _ w := by
   have hw : w ∈ (⊤ : Submodule Bh
-      (dividedPowerDifferentials (A := A) (completionDividedPowers p hJ hp))) := Submodule.mem_top
-  rw [← dividedPowerDifferentials_span (A := A) (completionDividedPowers p hJ hp)] at hw
+      (Stacks.Crystalline.dividedPowerDifferentials (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp))) := Submodule.mem_top
+  rw [← Stacks.Crystalline.dividedPowerDifferentials_span (A := A) (Stacks.Crystalline.completionDividedPowers p hJ hp)] at hw
   induction hw using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨b, rfl⟩ := hx
-    rw [completedFormsLiftOne_d, completedOneFormsEquiv_completedFormsDifferential,
-      completedOneFormsMap_mapAddHom]
+    rw [Stacks.Crystalline.completedFormsLiftOne_d, Stacks.Crystalline.completedOneFormsEquiv_completedFormsDifferential,
+      Stacks.Crystalline.completedOneFormsMap_mapAddHom]
   | zero => rw [map_zero, map_zero, map_zero, map_zero]
   | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy, map_add]
-  | smul b x _ hx => rw [map_smul, map_smul, completedOneFormsMap_smul, hx, map_smul]
+  | smul b x _ hx => rw [map_smul, map_smul, Stacks.Crystalline.completedOneFormsMap_smul, hx, map_smul]
 
 /-- **The comparison is multiplicative on wedges of one-forms.** -/
-theorem completedMapDifferentialForms_completedIotaMulti (i : ℕ)
-    (v : Fin i → AdicCompletion Ip (dividedPowerDifferentials (A := A) hJ)) :
-    completedMapDifferentialForms p A hJ (completionDividedPowers p hJ hp)
-        (completionAlgHom p A) (isDPMorphism_completionAlgHom p A hJ hp) i
-        (completedIotaMulti p B (dividedPowerDifferentials (A := A) hJ) i v) =
-      completedIotaMulti p Bh (dividedPowerDifferentials (A := A)
-        (completionDividedPowers p hJ hp)) i (fun j ↦ completedOneFormsMap p A hJ hp (v j)) := by
+theorem _root_.Stacks.Crystalline.completedMapDifferentialForms_completedIotaMulti (i : ℕ)
+    (v : Fin i → AdicCompletion Ip (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ)) :
+    Stacks.Crystalline.completedMapDifferentialForms p A hJ (Stacks.Crystalline.completionDividedPowers p hJ hp)
+        (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i
+        (Stacks.Crystalline.completedIotaMulti p B (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ) i v) =
+      Stacks.Crystalline.completedIotaMulti p Bh (Stacks.Crystalline.dividedPowerDifferentials (A := A)
+        (Stacks.Crystalline.completionDividedPowers p hJ hp)) i (fun j ↦ Stacks.Crystalline.completedOneFormsMap p A hJ hp (v j)) := by
   refine AdicCompletion.ext fun n ↦ ?_
   choose x hx using fun j ↦ Submodule.Quotient.mk_surjective
-    (Ip ^ n • ⊤ : Submodule B (dividedPowerDifferentials (A := A) hJ)) ((v j).val n)
-  rw [completedMapDifferentialForms_val p A hJ _ _ _ i n _ _
-      (completedIotaMulti_val p B _ i v n x fun j ↦ (hx j).symm),
-    mapDifferentialFormsOfDPMorphism_ιMulti,
-    completedIotaMulti_val p Bh _ i _ n (fun j ↦ mapDifferentialsOfDPMorphism (A := A) (J := J)
-      (delta := hJ) (completionDividedPowers p hJ hp) (completionAlgHom p A)
-      (isDPMorphism_completionAlgHom p A hJ hp) (x j))]
+    (Ip ^ n • ⊤ : Submodule B (Stacks.Crystalline.dividedPowerDifferentials (A := A) hJ)) ((v j).val n)
+  rw [Stacks.Crystalline.completedMapDifferentialForms_val p A hJ _ _ _ i n _ _
+      (Stacks.Crystalline.completedIotaMulti_val p B _ i v n x fun j ↦ (hx j).symm),
+    Stacks.Crystalline.mapDifferentialFormsOfDPMorphism_ιMulti,
+    Stacks.Crystalline.completedIotaMulti_val p Bh _ i _ n (fun j ↦ Stacks.Crystalline.mapDifferentialsOfDPMorphism (A := A) (J := J)
+      (delta := hJ) (Stacks.Crystalline.completionDividedPowers p hJ hp) (Stacks.Crystalline.completionAlgHom p A)
+      (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) (x j))]
   intro j
-  change adicQuotientMap _ _ n ((v j).val n) = _
+  change Stacks.Crystalline.adicQuotientMap _ _ n ((v j).val n) = _
   rw [← hx j]
   rfl
 
 /-- **The inverse comparison is a left inverse.** -/
-theorem completedFormsInv_completedFormsOfCompletionMap (i : ℕ)
-    (x : completedDividedPowerForms p A hJ i) :
-    completedFormsInv p A hJ hp i (completedFormsOfCompletionMap p A hJ hp i x) = x := by
-  have hof : ∀ ω : dividedPowerDifferentialForms (A := A) hJ i,
-      completedFormsInvAux p A hJ hp i (mapDifferentialFormsOfDPMorphism (A := A) (J := J)
-        (delta := hJ) (completionDividedPowers p hJ hp) (completionAlgHom p A)
-        (isDPMorphism_completionAlgHom p A hJ hp) i ω) = AdicCompletion.of Ip _ ω := by
+theorem _root_.Stacks.Crystalline.completedFormsInv_completedFormsOfCompletionMap (i : ℕ)
+    (x : Stacks.Crystalline.completedDividedPowerForms p A hJ i) :
+    Stacks.Crystalline.completedFormsInv p A hJ hp i (Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i x) = x := by
+  have hof : ∀ ω : Stacks.Crystalline.dividedPowerDifferentialForms (A := A) hJ i,
+      Stacks.Crystalline.completedFormsInvAux p A hJ hp i (Stacks.Crystalline.mapDifferentialFormsOfDPMorphism (A := A) (J := J)
+        (delta := hJ) (Stacks.Crystalline.completionDividedPowers p hJ hp) (Stacks.Crystalline.completionAlgHom p A)
+        (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i ω) = AdicCompletion.of Ip _ ω := by
     intro ω
-    have hω : ω ∈ (⊤ : Submodule B (dividedPowerDifferentialForms (A := A) hJ i)) :=
+    have hω : ω ∈ (⊤ : Submodule B (Stacks.Crystalline.dividedPowerDifferentialForms (A := A) hJ i)) :=
       Submodule.mem_top
     rw [← exteriorPower.ιMulti_span] at hω
     induction hω using Submodule.span_induction with
     | mem y hy =>
       obtain ⟨v, rfl⟩ := hy
-      rw [mapDifferentialFormsOfDPMorphism_ιMulti, completedFormsInvAux_ιMulti]
-      simp only [completedOneFormsEquiv_liftOne_map]
-      exact completedIotaMulti_of p B _ i v
+      rw [Stacks.Crystalline.mapDifferentialFormsOfDPMorphism_ιMulti, Stacks.Crystalline.completedFormsInvAux_ιMulti]
+      simp only [Stacks.Crystalline.completedOneFormsEquiv_liftOne_map]
+      exact Stacks.Crystalline.completedIotaMulti_of p B _ i v
     | zero => rw [map_zero, map_zero, map_zero]
     | add y z _ _ hy hz => rw [map_add, map_add, hy, hz, map_add]
     | smul b y _ hy =>
       rw [map_smulₛₗ, map_smul, hy,
-        show (completionAlgHom p A).toRingHom b = algebraMap B Bh b from rfl,
+        show (Stacks.Crystalline.completionAlgHom p A).toRingHom b = algebraMap B Bh b from rfl,
         algebraMap_smul, map_smul]
-  refine adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
-    (f := ((completedFormsInv p A hJ hp i).restrictScalars B ∘ₗ
-      (completedFormsOfCompletionMap p A hJ hp i).restrictScalars B).toAddMonoidHom)
+  refine Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
+    (f := ((Stacks.Crystalline.completedFormsInv p A hJ hp i).restrictScalars B ∘ₗ
+      (Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i).restrictScalars B).toAddMonoidHom)
     (g := AddMonoidHom.id _) fun ω ↦ by
       simp only [LinearMap.toAddMonoidHom_coe, LinearMap.coe_comp, Function.comp_apply,
-        LinearMap.coe_restrictScalars, completedFormsOfCompletionMap_apply,
-        completedMapDifferentialForms_of, completedFormsInv_of, AddMonoidHom.id_apply]
+        LinearMap.coe_restrictScalars, Stacks.Crystalline.completedFormsOfCompletionMap_apply,
+        Stacks.Crystalline.completedMapDifferentialForms_of, Stacks.Crystalline.completedFormsInv_of, AddMonoidHom.id_apply]
       exact hof ω
 
 /-- **The inverse comparison is a right inverse.** -/
-theorem completedFormsOfCompletionMap_completedFormsInv (i : ℕ)
-    (z : completedDividedPowerForms p A (completionDividedPowers p hJ hp) i) :
-    completedFormsOfCompletionMap p A hJ hp i (completedFormsInv p A hJ hp i z) = z := by
-  have hof : (completedFormsOfCompletionMap p A hJ hp i) ∘ₗ completedFormsInvAux p A hJ hp i =
-      (AdicCompletion.of Iph (dividedPowerDifferentialForms (A := A)
-        (completionDividedPowers p hJ hp) i)) := by
+theorem _root_.Stacks.Crystalline.completedFormsOfCompletionMap_completedFormsInv (i : ℕ)
+    (z : Stacks.Crystalline.completedDividedPowerForms p A (Stacks.Crystalline.completionDividedPowers p hJ hp) i) :
+    Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i (Stacks.Crystalline.completedFormsInv p A hJ hp i z) = z := by
+  have hof : (Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i) ∘ₗ Stacks.Crystalline.completedFormsInvAux p A hJ hp i =
+      (AdicCompletion.of Iph (Stacks.Crystalline.dividedPowerDifferentialForms (A := A)
+        (Stacks.Crystalline.completionDividedPowers p hJ hp) i)) := by
     refine exteriorPower.linearMap_ext (AlternatingMap.ext fun w ↦ ?_)
     simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-      completedFormsInvAux_ιMulti, completedFormsOfCompletionMap_apply,
-      completedMapDifferentialForms_completedIotaMulti, completedOneFormsMap_equiv_liftOne]
-    exact completedIotaMulti_of p Bh _ i w
-  refine adicCompletion_addMonoidHom_apply_eq_of_of p (x := z)
-    (f := ((completedFormsOfCompletionMap p A hJ hp i) ∘ₗ
-      completedFormsInv p A hJ hp i).toAddMonoidHom)
+      Stacks.Crystalline.completedFormsInvAux_ιMulti, Stacks.Crystalline.completedFormsOfCompletionMap_apply,
+      Stacks.Crystalline.completedMapDifferentialForms_completedIotaMulti, Stacks.Crystalline.completedOneFormsMap_equiv_liftOne]
+    exact Stacks.Crystalline.completedIotaMulti_of p Bh _ i w
+  refine Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of p (x := z)
+    (f := ((Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i) ∘ₗ
+      Stacks.Crystalline.completedFormsInv p A hJ hp i).toAddMonoidHom)
     (g := AddMonoidHom.id _) fun y ↦ by
       simp only [LinearMap.toAddMonoidHom_coe, LinearMap.coe_comp, Function.comp_apply,
-        completedFormsInv_of, AddMonoidHom.id_apply]
+        Stacks.Crystalline.completedFormsInv_of, AddMonoidHom.id_apply]
       exact LinearMap.congr_fun hof y
 
 /-- **The completed divided power forms of `B` and of its `p`-adic completion agree**:
 `Ω̂ⁱ_B ≃ Ω̂ⁱ_{B̂}`, by the comparison along the divided power morphism `B → B̂`. -/
-def completedFormsOfCompletionEquiv (i : ℕ) :
-    completedDividedPowerForms p A hJ i ≃ₗ[Bh]
-      completedDividedPowerForms p A (completionDividedPowers p hJ hp) i :=
-  LinearEquiv.ofLinearMap (completedFormsOfCompletionMap p A hJ hp i)
-    (completedFormsInv p A hJ hp i)
-    (LinearMap.ext fun z ↦ completedFormsOfCompletionMap_completedFormsInv p A hJ hp i z)
-    (LinearMap.ext fun x ↦ completedFormsInv_completedFormsOfCompletionMap p A hJ hp i x)
+def _root_.Stacks.Crystalline.completedFormsOfCompletionEquiv (i : ℕ) :
+    Stacks.Crystalline.completedDividedPowerForms p A hJ i ≃ₗ[Bh]
+      Stacks.Crystalline.completedDividedPowerForms p A (Stacks.Crystalline.completionDividedPowers p hJ hp) i :=
+  LinearEquiv.ofLinearMap (Stacks.Crystalline.completedFormsOfCompletionMap p A hJ hp i)
+    (Stacks.Crystalline.completedFormsInv p A hJ hp i)
+    (LinearMap.ext fun z ↦ Stacks.Crystalline.completedFormsOfCompletionMap_completedFormsInv p A hJ hp i z)
+    (LinearMap.ext fun x ↦ Stacks.Crystalline.completedFormsInv_completedFormsOfCompletionMap p A hJ hp i x)
 
 /-- The forward map of `completedFormsOfCompletionEquiv` is the comparison
 `completedMapDifferentialForms` along the completion morphism `B → B̂`. -/
-@[simp] theorem completedFormsOfCompletionEquiv_apply (i : ℕ)
-    (x : completedDividedPowerForms p A hJ i) :
-    completedFormsOfCompletionEquiv p A hJ hp i x =
-      completedMapDifferentialForms p A hJ (completionDividedPowers p hJ hp)
-        (completionAlgHom p A) (isDPMorphism_completionAlgHom p A hJ hp) i x :=
+@[simp] theorem _root_.Stacks.Crystalline.completedFormsOfCompletionEquiv_apply (i : ℕ)
+    (x : Stacks.Crystalline.completedDividedPowerForms p A hJ i) :
+    Stacks.Crystalline.completedFormsOfCompletionEquiv p A hJ hp i x =
+      Stacks.Crystalline.completedMapDifferentialForms p A hJ (Stacks.Crystalline.completionDividedPowers p hJ hp)
+        (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A hJ hp) i x :=
   rfl
 
 /-- **The comparison carries the universal differential of `Ω̂¹_B` to that of `B̂` itself.** -/
-theorem completedFormsOfCompletionEquiv_completedFormsDifferential (x : Bh) :
-    completedFormsOfCompletionEquiv p A hJ hp 1 (completedFormsDifferential p A hJ x) =
-      completedDividedPowerDifferentialOnRing p A (completionDividedPowers p hJ hp) x := by
-  refine adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
-    (f := (completedFormsOfCompletionEquiv p A hJ hp 1).toLinearMap.toAddMonoidHom.comp
-      (PAdicCompletion.mapAddHom p B B (dividedPowerOneForm A hJ)))
+theorem _root_.Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsDifferential (x : Bh) :
+    Stacks.Crystalline.completedFormsOfCompletionEquiv p A hJ hp 1 (Stacks.Crystalline.completedFormsDifferential p A hJ x) =
+      Stacks.Crystalline.completedDividedPowerDifferentialOnRing p A (Stacks.Crystalline.completionDividedPowers p hJ hp) x := by
+  refine Stacks.Crystalline.adicCompletion_addMonoidHom_apply_eq_of_of p (x := x)
+    (f := (Stacks.Crystalline.completedFormsOfCompletionEquiv p A hJ hp 1).toLinearMap.toAddMonoidHom.comp
+      (Stacks.Crystalline.PAdicCompletion.mapAddHom p B B (Stacks.Crystalline.dividedPowerOneForm A hJ)))
     (g := (AdicCompletion.of Iph _).toAddMonoidHom.comp
-      (dividedPowerOneForm A (completionDividedPowers p hJ hp)))
+      (Stacks.Crystalline.dividedPowerOneForm A (Stacks.Crystalline.completionDividedPowers p hJ hp)))
     fun b ↦ by
       simp only [AddMonoidHom.coe_comp, Function.comp_apply, LinearMap.toAddMonoidHom_coe,
         LinearEquiv.coe_toLinearMap]
-      change completedFormsOfCompletionEquiv p A hJ hp 1
-          (completedFormsDifferential p A hJ (AdicCompletion.of Ip B b)) = _
-      rw [completedFormsOfCompletionEquiv_apply,
-        completedMapDifferentialForms_completedFormsDifferential_of, completedFormsDifferential_of,
-        completionAlgHom_apply]
+      change Stacks.Crystalline.completedFormsOfCompletionEquiv p A hJ hp 1
+          (Stacks.Crystalline.completedFormsDifferential p A hJ (AdicCompletion.of Ip B b)) = _
+      rw [Stacks.Crystalline.completedFormsOfCompletionEquiv_apply,
+        Stacks.Crystalline.completedMapDifferentialForms_completedFormsDifferential_of, Stacks.Crystalline.completedFormsDifferential_of,
+        Stacks.Crystalline.completionAlgHom_apply]
 
 end Equiv
 
 /-! ### The comparison of completed forms along a morphism of completed rings -/
 
 /-- The comparison of completed forms only depends on the algebra map. -/
-theorem completedMapDifferentialForms_congr' (p : ℕ) (A : Type u) [CommRing A] {B : Type v}
+theorem _root_.Stacks.Crystalline.completedMapDifferentialForms_congr' (p : ℕ) (A : Type u) [CommRing A] {B : Type v}
     [CommRing B] [Algebra A B] {C : Type w} [CommRing C] [Algebra A C] {J : Ideal B}
     {K : Ideal C} (delta : DividedPowers J) (epsilon : DividedPowers K) {f g : B →ₐ[A] C}
     (h : f = g) (hf : IsDPMorphism delta epsilon f.toRingHom)
     (hg : IsDPMorphism delta epsilon g.toRingHom) (i : ℕ)
-    (x : completedDividedPowerForms p A delta i) :
-    completedMapDifferentialForms p A delta epsilon f hf i x =
-      completedMapDifferentialForms p A delta epsilon g hg i x := by
+    (x : Stacks.Crystalline.completedDividedPowerForms p A delta i) :
+    Stacks.Crystalline.completedMapDifferentialForms p A delta epsilon f hf i x =
+      Stacks.Crystalline.completedMapDifferentialForms p A delta epsilon g hg i x := by
   subst h
   rfl
 
@@ -718,8 +718,8 @@ variable (p : ℕ) (A : Type u) [CommRing A]
   (hp₁ : IsNilpotent (Ideal.Quotient.mk J₁ (p : B₁)))
   {B₂ : Type w} [CommRing B₂] [Algebra A B₂] {J₂ : Ideal B₂} (h₂ : DividedPowers J₂)
   (hp₂ : IsNilpotent (Ideal.Quotient.mk J₂ (p : B₂)))
-  (φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A] AdicCompletion (pAdicIdeal (A := B₂) p) B₂)
-  (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
+  (φ : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₂) p) B₂)
+  (hφ : IsDPMorphism (Stacks.Crystalline.completionDividedPowers p h₁ hp₁) (Stacks.Crystalline.completionDividedPowers p h₂ hp₂)
     φ.toRingHom)
 
 /-- **The comparison `Ω̂ⁱ_{B₁} → Ω̂ⁱ_{B₂}` along a divided power morphism `φ : B̂₁ → B̂₂` of the
@@ -727,94 +727,94 @@ completions.**  It is the comparison of the completed forms of the complete ring
 read through `Crystalline.completedFormsOfCompletionEquiv` on both sides; for the completion of a
 morphism of the uncompleted rings it is the comparison along that morphism
 (`Crystalline.completedFormsMapOfCompletion_eq`). -/
-def completedFormsMapOfCompletion (i : ℕ) :
-    completedDividedPowerForms p A h₁ i →ₛₗ[φ.toRingHom] completedDividedPowerForms p A h₂ i :=
-  ((completedFormsOfCompletionEquiv p A h₂ hp₂ i).symm.toLinearMap.comp
-    (completedMapDifferentialForms p A (completionDividedPowers p h₁ hp₁)
-      (completionDividedPowers p h₂ hp₂) φ hφ i)).comp
-    (completedFormsOfCompletionEquiv p A h₁ hp₁ i).toLinearMap
+def _root_.Stacks.Crystalline.completedFormsMapOfCompletion (i : ℕ) :
+    Stacks.Crystalline.completedDividedPowerForms p A h₁ i →ₛₗ[φ.toRingHom] Stacks.Crystalline.completedDividedPowerForms p A h₂ i :=
+  ((Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₂ hp₂ i).symm.toLinearMap.comp
+    (Stacks.Crystalline.completedMapDifferentialForms p A (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+      (Stacks.Crystalline.completionDividedPowers p h₂ hp₂) φ hφ i)).comp
+    (Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₁ hp₁ i).toLinearMap
 
 /-- `completedFormsMapOfCompletion` is the comparison `completedMapDifferentialForms` along `φ`,
 read through `completedFormsOfCompletionEquiv` on both sides. -/
-theorem completedFormsMapOfCompletion_apply (i : ℕ) (x : completedDividedPowerForms p A h₁ i) :
-    completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x =
-      (completedFormsOfCompletionEquiv p A h₂ hp₂ i).symm
-        (completedMapDifferentialForms p A (completionDividedPowers p h₁ hp₁)
-          (completionDividedPowers p h₂ hp₂) φ hφ i
-          (completedFormsOfCompletionEquiv p A h₁ hp₁ i x)) :=
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_apply (i : ℕ) (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x =
+      (Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₂ hp₂ i).symm
+        (Stacks.Crystalline.completedMapDifferentialForms p A (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+          (Stacks.Crystalline.completionDividedPowers p h₂ hp₂) φ hφ i
+          (Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₁ hp₁ i x)) :=
   rfl
 
 /-- The comparison along `φ`, read on the forms of the complete rings. -/
-theorem completedFormsOfCompletionEquiv_completedFormsMapOfCompletion (i : ℕ)
-    (x : completedDividedPowerForms p A h₁ i) :
-    completedFormsOfCompletionEquiv p A h₂ hp₂ i
-        (completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x) =
-      completedMapDifferentialForms p A (completionDividedPowers p h₁ hp₁)
-        (completionDividedPowers p h₂ hp₂) φ hφ i
-        (completedFormsOfCompletionEquiv p A h₁ hp₁ i x) :=
+theorem _root_.Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsMapOfCompletion (i : ℕ)
+    (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i) :
+    Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₂ hp₂ i
+        (Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x) =
+      Stacks.Crystalline.completedMapDifferentialForms p A (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+        (Stacks.Crystalline.completionDividedPowers p h₂ hp₂) φ hφ i
+        (Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₁ hp₁ i x) :=
   LinearEquiv.apply_symm_apply _ _
 
 /-- **The comparison along the completion of a morphism of the uncompleted rings is the
 comparison along that morphism.** -/
-theorem completedFormsMapOfCompletion_eq (g : B₁ →ₐ[A] B₂) (hg : IsDPMorphism h₁ h₂ g.toRingHom)
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_eq (g : B₁ →ₐ[A] B₂) (hg : IsDPMorphism h₁ h₂ g.toRingHom)
     (hφg : ∀ b, φ (AdicCompletion.of _ B₁ b) = AdicCompletion.of _ B₂ (g b)) (i : ℕ)
-    (x : completedDividedPowerForms p A h₁ i) :
-    completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x =
-      completedMapDifferentialForms p A h₁ h₂ g hg i x := by
-  rw [completedFormsMapOfCompletion_apply, LinearEquiv.symm_apply_eq,
-    completedFormsOfCompletionEquiv_apply, completedFormsOfCompletionEquiv_apply,
-    ← completedMapDifferentialForms_comp p A h₁ (completionDividedPowers p h₁ hp₁)
-      (completionAlgHom p A) (isDPMorphism_completionAlgHom p A h₁ hp₁)
-      (completionDividedPowers p h₂ hp₂) φ hφ
-      (hφ.comp _ (isDPMorphism_completionAlgHom p A h₁ hp₁)),
-    ← completedMapDifferentialForms_comp p A h₁ h₂ g hg (completionDividedPowers p h₂ hp₂)
-      (completionAlgHom p A) (isDPMorphism_completionAlgHom p A h₂ hp₂)
-      ((isDPMorphism_completionAlgHom p A h₂ hp₂).comp _ hg)]
-  refine completedMapDifferentialForms_congr' p A h₁ _ (AlgHom.ext fun b ↦ ?_) _ _ i x
-  rw [AlgHom.comp_apply, AlgHom.comp_apply, completionAlgHom_apply, completionAlgHom_apply, hφg]
+    (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x =
+      Stacks.Crystalline.completedMapDifferentialForms p A h₁ h₂ g hg i x := by
+  rw [Stacks.Crystalline.completedFormsMapOfCompletion_apply, LinearEquiv.symm_apply_eq,
+    Stacks.Crystalline.completedFormsOfCompletionEquiv_apply, Stacks.Crystalline.completedFormsOfCompletionEquiv_apply,
+    ← Stacks.Crystalline.completedMapDifferentialForms_comp p A h₁ (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+      (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A h₁ hp₁)
+      (Stacks.Crystalline.completionDividedPowers p h₂ hp₂) φ hφ
+      (hφ.comp _ (Stacks.Crystalline.isDPMorphism_completionAlgHom p A h₁ hp₁)),
+    ← Stacks.Crystalline.completedMapDifferentialForms_comp p A h₁ h₂ g hg (Stacks.Crystalline.completionDividedPowers p h₂ hp₂)
+      (Stacks.Crystalline.completionAlgHom p A) (Stacks.Crystalline.isDPMorphism_completionAlgHom p A h₂ hp₂)
+      ((Stacks.Crystalline.isDPMorphism_completionAlgHom p A h₂ hp₂).comp _ hg)]
+  refine Stacks.Crystalline.completedMapDifferentialForms_congr' p A h₁ _ (AlgHom.ext fun b ↦ ?_) _ _ i x
+  rw [AlgHom.comp_apply, AlgHom.comp_apply, Stacks.Crystalline.completionAlgHom_apply, Stacks.Crystalline.completionAlgHom_apply, hφg]
 
 /-- The comparison along `φ` respects the wedge product. -/
-theorem completedFormsMapOfCompletion_wedge (i : ℕ) (x : completedDividedPowerForms p A h₁ i)
-    (y : completedDividedPowerForms p A h₁ 1) :
-    completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ (i + 1)
-        (completedDividedPowerWedge p A h₁ i x y) =
-      completedDividedPowerWedge p A h₂ i
-        (completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x)
-        (completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ 1 y) := by
-  refine (completedFormsOfCompletionEquiv p A h₂ hp₂ (i + 1)).injective ?_
-  rw [completedFormsOfCompletionEquiv_completedFormsMapOfCompletion,
-    completedFormsOfCompletionEquiv_apply, completedFormsOfCompletionEquiv_apply,
-    completedMapDifferentialForms_wedge, completedMapDifferentialForms_wedge,
-    completedMapDifferentialForms_wedge]
-  rw [← completedFormsOfCompletionEquiv_apply, ← completedFormsOfCompletionEquiv_apply,
-    ← completedFormsOfCompletionEquiv_completedFormsMapOfCompletion,
-    ← completedFormsOfCompletionEquiv_completedFormsMapOfCompletion]
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_wedge (i : ℕ) (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i)
+    (y : Stacks.Crystalline.completedDividedPowerForms p A h₁ 1) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ (i + 1)
+        (Stacks.Crystalline.completedDividedPowerWedge p A h₁ i x y) =
+      Stacks.Crystalline.completedDividedPowerWedge p A h₂ i
+        (Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x)
+        (Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ 1 y) := by
+  refine (Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₂ hp₂ (i + 1)).injective ?_
+  rw [Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsMapOfCompletion,
+    Stacks.Crystalline.completedFormsOfCompletionEquiv_apply, Stacks.Crystalline.completedFormsOfCompletionEquiv_apply,
+    Stacks.Crystalline.completedMapDifferentialForms_wedge, Stacks.Crystalline.completedMapDifferentialForms_wedge,
+    Stacks.Crystalline.completedMapDifferentialForms_wedge]
+  rw [← Stacks.Crystalline.completedFormsOfCompletionEquiv_apply, ← Stacks.Crystalline.completedFormsOfCompletionEquiv_apply,
+    ← Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsMapOfCompletion,
+    ← Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsMapOfCompletion]
   rfl
 
 /-- The comparison along `φ` respects the de Rham differential. -/
-theorem completedFormsMapOfCompletion_deRham (i : ℕ) (x : completedDividedPowerForms p A h₁ i) :
-    completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ (i + 1)
-        (completedDividedPowerDeRham p A h₁ i x) =
-      completedDividedPowerDeRham p A h₂ i
-        (completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x) := by
-  refine (completedFormsOfCompletionEquiv p A h₂ hp₂ (i + 1)).injective ?_
-  rw [completedFormsOfCompletionEquiv_completedFormsMapOfCompletion,
-    completedFormsOfCompletionEquiv_apply, completedFormsOfCompletionEquiv_apply,
-    completedMapDifferentialForms_deRham, completedMapDifferentialForms_deRham,
-    completedMapDifferentialForms_deRham]
-  rw [← completedFormsOfCompletionEquiv_apply,
-    ← completedFormsOfCompletionEquiv_completedFormsMapOfCompletion]
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_deRham (i : ℕ) (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ (i + 1)
+        (Stacks.Crystalline.completedDividedPowerDeRham p A h₁ i x) =
+      Stacks.Crystalline.completedDividedPowerDeRham p A h₂ i
+        (Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x) := by
+  refine (Stacks.Crystalline.completedFormsOfCompletionEquiv p A h₂ hp₂ (i + 1)).injective ?_
+  rw [Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsMapOfCompletion,
+    Stacks.Crystalline.completedFormsOfCompletionEquiv_apply, Stacks.Crystalline.completedFormsOfCompletionEquiv_apply,
+    Stacks.Crystalline.completedMapDifferentialForms_deRham, Stacks.Crystalline.completedMapDifferentialForms_deRham,
+    Stacks.Crystalline.completedMapDifferentialForms_deRham]
+  rw [← Stacks.Crystalline.completedFormsOfCompletionEquiv_apply,
+    ← Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsMapOfCompletion]
   rfl
 
 /-- The comparison along `φ` carries `d x` to `d (φ x)`. -/
-theorem completedFormsMapOfCompletion_differential
-    (x : AdicCompletion (pAdicIdeal (A := B₁) p) B₁) :
-    completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ 1 (completedFormsDifferential p A h₁ x) =
-      completedFormsDifferential p A h₂ (φ x) := by
-  rw [completedFormsMapOfCompletion_apply, LinearEquiv.symm_apply_eq,
-    completedFormsOfCompletionEquiv_completedFormsDifferential,
-    completedFormsOfCompletionEquiv_completedFormsDifferential,
-    completedMapDifferentialForms_differentialOnRing]
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_differential
+    (x : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₁) p) B₁) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ 1 (Stacks.Crystalline.completedFormsDifferential p A h₁ x) =
+      Stacks.Crystalline.completedFormsDifferential p A h₂ (φ x) := by
+  rw [Stacks.Crystalline.completedFormsMapOfCompletion_apply, LinearEquiv.symm_apply_eq,
+    Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsDifferential,
+    Stacks.Crystalline.completedFormsOfCompletionEquiv_completedFormsDifferential,
+    Stacks.Crystalline.completedMapDifferentialForms_differentialOnRing]
 
 end CompletedMap
 
@@ -829,31 +829,31 @@ variable (p : ℕ) (A : Type u) [CommRing A]
   (hp₂ : IsNilpotent (Ideal.Quotient.mk J₂ (p : B₂)))
   {B₃ : Type*} [CommRing B₃] [Algebra A B₃] {J₃ : Ideal B₃} (h₃ : DividedPowers J₃)
   (hp₃ : IsNilpotent (Ideal.Quotient.mk J₃ (p : B₃)))
-  (φ : AdicCompletion (pAdicIdeal (A := B₁) p) B₁ →ₐ[A] AdicCompletion (pAdicIdeal (A := B₂) p) B₂)
-  (hφ : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₂ hp₂)
+  (φ : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₁) p) B₁ →ₐ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₂) p) B₂)
+  (hφ : IsDPMorphism (Stacks.Crystalline.completionDividedPowers p h₁ hp₁) (Stacks.Crystalline.completionDividedPowers p h₂ hp₂)
     φ.toRingHom)
-  (ψ : AdicCompletion (pAdicIdeal (A := B₂) p) B₂ →ₐ[A] AdicCompletion (pAdicIdeal (A := B₃) p) B₃)
-  (hψ : IsDPMorphism (completionDividedPowers p h₂ hp₂) (completionDividedPowers p h₃ hp₃)
+  (ψ : AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₂) p) B₂ →ₐ[A] AdicCompletion (Stacks.DividedPowers.pAdicIdeal (A := B₃) p) B₃)
+  (hψ : IsDPMorphism (Stacks.Crystalline.completionDividedPowers p h₂ hp₂) (Stacks.Crystalline.completionDividedPowers p h₃ hp₃)
     ψ.toRingHom)
 
 /-- **The comparisons along morphisms of completed rings compose.** -/
-theorem completedFormsMapOfCompletion_comp (hψφ : IsDPMorphism (completionDividedPowers p h₁ hp₁)
-      (completionDividedPowers p h₃ hp₃) (ψ.comp φ).toRingHom) (i : ℕ)
-    (x : completedDividedPowerForms p A h₁ i) :
-    completedFormsMapOfCompletion p A h₂ hp₂ h₃ hp₃ ψ hψ i
-        (completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x) =
-      completedFormsMapOfCompletion p A h₁ hp₁ h₃ hp₃ (ψ.comp φ) hψφ i x := by
-  rw [completedFormsMapOfCompletion_apply, completedFormsMapOfCompletion_apply,
-    completedFormsMapOfCompletion_apply, LinearEquiv.apply_symm_apply,
-    completedMapDifferentialForms_comp p A (completionDividedPowers p h₁ hp₁)
-      (completionDividedPowers p h₂ hp₂) φ hφ (completionDividedPowers p h₃ hp₃) ψ hψ hψφ]
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_comp (hψφ : IsDPMorphism (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+      (Stacks.Crystalline.completionDividedPowers p h₃ hp₃) (ψ.comp φ).toRingHom) (i : ℕ)
+    (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₂ hp₂ h₃ hp₃ ψ hψ i
+        (Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₂ hp₂ φ hφ i x) =
+      Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₃ hp₃ (ψ.comp φ) hψφ i x := by
+  rw [Stacks.Crystalline.completedFormsMapOfCompletion_apply, Stacks.Crystalline.completedFormsMapOfCompletion_apply,
+    Stacks.Crystalline.completedFormsMapOfCompletion_apply, LinearEquiv.apply_symm_apply,
+    Stacks.Crystalline.completedMapDifferentialForms_comp p A (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+      (Stacks.Crystalline.completionDividedPowers p h₂ hp₂) φ hφ (Stacks.Crystalline.completionDividedPowers p h₃ hp₃) ψ hψ hψφ]
 
 /-- **The comparison along the identity is the identity.** -/
-theorem completedFormsMapOfCompletion_id
-    (hid : IsDPMorphism (completionDividedPowers p h₁ hp₁) (completionDividedPowers p h₁ hp₁)
-      (AlgHom.id A _).toRingHom) (i : ℕ) (x : completedDividedPowerForms p A h₁ i) :
-    completedFormsMapOfCompletion p A h₁ hp₁ h₁ hp₁ (AlgHom.id A _) hid i x = x := by
-  rw [completedFormsMapOfCompletion_apply, completedMapDifferentialForms_id,
+theorem _root_.Stacks.Crystalline.completedFormsMapOfCompletion_id
+    (hid : IsDPMorphism (Stacks.Crystalline.completionDividedPowers p h₁ hp₁) (Stacks.Crystalline.completionDividedPowers p h₁ hp₁)
+      (AlgHom.id A _).toRingHom) (i : ℕ) (x : Stacks.Crystalline.completedDividedPowerForms p A h₁ i) :
+    Stacks.Crystalline.completedFormsMapOfCompletion p A h₁ hp₁ h₁ hp₁ (AlgHom.id A _) hid i x = x := by
+  rw [Stacks.Crystalline.completedFormsMapOfCompletion_apply, Stacks.Crystalline.completedMapDifferentialForms_id,
     LinearEquiv.symm_apply_apply]
 
 end CompletedMapComp

@@ -63,18 +63,21 @@ visible to `rw` and `simp` there; `descentSquare_app` identifies them.  The same
 `CategoryTheory.Pseudofunctor.DescentData.ofObj` for a constant family, by `rfl`.
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe t v' v u' u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Opposite Bicategory Limits Pseudofunctor.LocallyDiscreteOpToCat
+open Opposite _root_.CategoryTheory.Bicategory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat
 
 
 namespace Pseudofunctor
+open scoped _root_.CategoryTheory.Pseudofunctor
 
-variable {C : Type u} [Category.{v} C] {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Cat.{v', u'}}
+variable {C : Type u} [CategoryTheory.Category.{v} C] {F : CategoryTheory.LocallyDiscrete Cᵒᵖ ⥤ᵖ CategoryTheory.Cat.{v', u'}}
   {X S : C} {f : X ⟶ S} (sq : ChosenPullback f f)
 
 section
@@ -83,21 +86,21 @@ section
 noncomputable def descentPullbackIso₁ :
     F.map sq.p.op.toLoc ≅ F.map f.op.toLoc ≫ F.map sq.p₁.op.toLoc :=
   F.mapComp' f.op.toLoc sq.p₁.op.toLoc sq.p.op.toLoc
-    (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₁])
+    (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₁])
 
 /-- `p₂^* ∘ f^* ≅ p^*`, for a chosen pullback of `f` with itself. -/
 noncomputable def descentPullbackIso₂ :
     F.map sq.p.op.toLoc ≅ F.map f.op.toLoc ≫ F.map sq.p₂.op.toLoc :=
   F.mapComp' f.op.toLoc sq.p₂.op.toLoc sq.p.op.toLoc
-    (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, sq.hp₂])
+    (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, sq.hp₂])
 
 /-- The canonical comparison `p₁^* f^* ≅ p₂^* f^*` over a chosen pullback of `f` with
 itself. -/
 noncomputable def descentSquare :
     (F.map f.op.toLoc).toFunctor ⋙ (F.map sq.p₁.op.toLoc).toFunctor ⟶
       (F.map f.op.toLoc).toFunctor ⋙ (F.map sq.p₂.op.toLoc).toFunctor :=
-  (Cat.Hom.toNatIso (descentPullbackIso₁ sq)).inv ≫
-    (Cat.Hom.toNatIso (descentPullbackIso₂ sq)).hom
+  (CategoryTheory.Cat.Hom.toNatIso (descentPullbackIso₁ sq)).inv ≫
+    (CategoryTheory.Cat.Hom.toNatIso (descentPullbackIso₂ sq)).hom
 
 /-- The component of `Pseudofunctor.descentSquare` at an object, written at the iterated
 pullback `p₁^* (f^* M)` rather than at the composite functor `(f^* ⋙ p₁^*) M`. -/
@@ -135,7 +138,7 @@ with itself: the mate of `Pseudofunctor.descentSquare`. -/
 noncomputable def descentBaseChange :
     Rf ⋙ (F.map f.op.toLoc).toFunctor ⟶
       (F.map sq.p₂.op.toLoc).toFunctor ⋙ Rp :=
-  mateEquiv adj adjp (descentSquare sq)
+  CategoryTheory.mateEquiv adj adjp (descentSquare sq)
 
 /-- The unit of `f^* ⊣ f_*` followed by the base-change morphism is the unit of the adjunction
 along `p₁` followed by `(p₁)_*` applied to `Pseudofunctor.descentSquareApp`. -/
@@ -143,7 +146,7 @@ lemma unit_descentBaseChange (M : F.obj (.mk (op S))) :
     (F.map f.op.toLoc).toFunctor.map (adj.unit.app M) ≫
         (descentBaseChange sq adj adjp).app _ =
       adjp.unit.app _ ≫ Rp.map (descentSquareApp sq M) :=
-  unit_mateEquiv adj adjp (descentSquare sq) M
+  CategoryTheory.unit_mateEquiv adj adjp (descentSquare sq) M
 
 end BaseChange
 
@@ -160,9 +163,9 @@ noncomputable def descentComparison (M : F.obj (.mk (op S))) ⦃Y : C⦄ (q : Y 
     (F.map f₁.op.toLoc).toFunctor.obj ((F.map f.op.toLoc).toFunctor.obj M) ⟶
       (F.map f₂.op.toLoc).toFunctor.obj ((F.map f.op.toLoc).toFunctor.obj M) :=
   (F.mapComp' f.op.toLoc f₁.op.toLoc q.op.toLoc
-      (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, hf₁])).inv.toNatTrans.app M ≫
+      (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hf₁])).inv.toNatTrans.app M ≫
     (F.mapComp' f.op.toLoc f₂.op.toLoc q.op.toLoc
-      (by rw [← Quiver.Hom.comp_toLoc, ← op_comp, hf₂])).hom.toNatTrans.app M
+      (by rw [← Quiver.Hom.comp_toLoc, ← CategoryTheory.op_comp, hf₂])).hom.toNatTrans.app M
 
 /-- `Pseudofunctor.descentSquareApp` is `Pseudofunctor.descentComparison` at the two projections
 of the chosen pullback. -/
@@ -174,7 +177,7 @@ lemma descentSquareApp_eq_descentComparison (M : F.obj (.mk (op S))) :
 morphisms `Pseudofunctor.descentComparison`. -/
 lemma ofObj_hom_eq_descentComparison (M : F.obj (.mk (op S))) ⦃Y : C⦄ (q : Y ⟶ S)
     (i₁ i₂ : ι) (f₁ f₂ : Y ⟶ X) (hf₁ : f₁ ≫ f = q) (hf₂ : f₂ ≫ f = q) :
-    (DescentData.ofObj (f := fun _ : ι ↦ f) M).hom (i₁ := i₁) (i₂ := i₂) q f₁ f₂ hf₁ hf₂ =
+    (CategoryTheory.Pseudofunctor.DescentData.ofObj (f := fun _ : ι ↦ f) M).hom (i₁ := i₁) (i₂ := i₂) q f₁ f₂ hf₁ hf₂ =
       descentComparison M q f₁ f₂ hf₁ hf₂ := rfl
 
 /-- `Pseudofunctor.descentComparison` is compatible with further pullback. -/
@@ -183,9 +186,9 @@ lemma pullHom_descentComparison (M : F.obj (.mk (op S))) ⦃Y' Y : C⦄ (g : Y' 
     (f₁ f₂ : Y ⟶ X) (hf₁ : f₁ ≫ f = q) (hf₂ : f₂ ≫ f = q)
     (gf₁ gf₂ : Y' ⟶ X) (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
     pullHom (descentComparison M q f₁ f₂ hf₁ hf₂) g gf₁ gf₂ hgf₁ hgf₂ =
-      descentComparison M q' gf₁ gf₂ (by rw [← hgf₁, Category.assoc, hf₁, hq])
-        (by rw [← hgf₂, Category.assoc, hf₂, hq]) := by
-  simp only [descentComparison, pullHom, Functor.map_comp, Category.assoc,
+      descentComparison M q' gf₁ gf₂ (by rw [← hgf₁, CategoryTheory.Category.assoc, hf₁, hq])
+        (by rw [← hgf₂, CategoryTheory.Category.assoc, hf₂, hq]) := by
+  simp only [descentComparison, pullHom, CategoryTheory.Functor.map_comp, CategoryTheory.Category.assoc,
     F.mapComp'₀₁₃_inv_app f.op.toLoc f₁.op.toLoc g.op.toLoc q.op.toLoc
       gf₁.op.toLoc q'.op.toLoc (by grind) (by grind) (by grind),
     F.mapComp'₀₂₃_inv_comp_mapComp'₀₁₃_hom_app f.op.toLoc f₂.op.toLoc g.op.toLoc
@@ -207,10 +210,10 @@ lemma descentComparison_comm_of_comm {M N : F.obj (.mk (op S))}
   rw [← pullHom_descentComparison N g sq.p q hq sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ f₁ f₂ h₁ h₂,
     ← pullHom_descentComparison M g sq.p q hq sq.p₁ sq.p₂ sq.hp₁ sq.hp₂ f₁ f₂ h₁ h₂]
   dsimp only [pullHom]
-  rw [NatTrans.naturality_assoc]
+  rw [CategoryTheory.NatTrans.naturality_assoc]
   dsimp
-  rw [← Functor.map_comp_assoc, hψ, Functor.map_comp_assoc, mapComp'_inv_naturality]
-  simp only [Category.assoc]
+  rw [← CategoryTheory.Functor.map_comp_assoc, hψ, CategoryTheory.Functor.map_comp_assoc, CategoryTheory.Pseudofunctor.mapComp'_inv_naturality]
+  simp only [CategoryTheory.Category.assoc]
 
 end DescentData
 
@@ -236,11 +239,11 @@ lemma descentSquareApp_comm_iff {M N : F.obj (.mk (op S))}
           (descentBaseChange sq adj adjp).app ((F.map f.op.toLoc).toFunctor.obj N) := by
   have hnat := (descentBaseChange sq adj adjp).naturality ψ
   dsimp at hnat
-  rw [← (adjp.homEquiv _ _).apply_eq_iff_eq, Adjunction.homEquiv_naturality_left,
-    Adjunction.homEquiv_naturality_right, Adjunction.homEquiv_unit,
-    Adjunction.homEquiv_unit, ← unit_descentBaseChange sq adj adjp N,
-    ← unit_descentBaseChange sq adj adjp M, Category.assoc, ← hnat]
-  simp only [Category.assoc]
+  rw [← (adjp.homEquiv _ _).apply_eq_iff_eq, CategoryTheory.Adjunction.homEquiv_naturality_left,
+    CategoryTheory.Adjunction.homEquiv_naturality_right, CategoryTheory.Adjunction.homEquiv_unit,
+    CategoryTheory.Adjunction.homEquiv_unit, ← unit_descentBaseChange sq adj adjp N,
+    ← unit_descentBaseChange sq adj adjp M, CategoryTheory.Category.assoc, ← hnat]
+  simp only [CategoryTheory.Category.assoc]
   exact eq_comm
 
 include adjp in
@@ -260,14 +263,14 @@ lemma descentSquareApp_comm_of_coalgebra {M N : F.obj (.mk (op S))}
 coalgebra condition. -/
 lemma coalgebra_of_descentSquareApp_comm {M N : F.obj (.mk (op S))}
     (ψ : (F.map f.op.toLoc).toFunctor.obj M ⟶ (F.map f.op.toLoc).toFunctor.obj N)
-    (hmono : Mono ((descentBaseChange sq adj adjp).app
+    (hmono : CategoryTheory.Mono ((descentBaseChange sq adj adjp).app
       ((F.map f.op.toLoc).toFunctor.obj N)))
     (hψ : (F.map sq.p₁.op.toLoc).toFunctor.map ψ ≫ descentSquareApp sq N =
       descentSquareApp sq M ≫ (F.map sq.p₂.op.toLoc).toFunctor.map ψ) :
     (F.map f.op.toLoc).toFunctor.map (adj.unit.app M) ≫
         (F.map f.op.toLoc).toFunctor.map (Rf.map ψ) =
       ψ ≫ (F.map f.op.toLoc).toFunctor.map (adj.unit.app N) :=
-  (cancel_mono _).mp ((descentSquareApp_comm_iff sq adj adjp ψ).1 hψ)
+  (CategoryTheory.cancel_mono _).mp ((descentSquareApp_comm_iff sq adj adjp ψ).1 hψ)
 
 include adjp in
 /-- **Full faithfulness of `toDescentData` for a single morphism, from comonadicity.**
@@ -278,37 +281,37 @@ descent-data comparison functor acts on morphisms `M ⟶ N` exactly as the Eilen
 comparison functor of the adjunction `f^* ⊣ f_*` does. -/
 theorem bijective_toDescentData_map_of_bijective_comparison_map
     {ι : Type t} [Unique ι] {M N : F.obj (.mk (op S))}
-    (hmono : Mono ((descentBaseChange sq adj adjp).app
+    (hmono : CategoryTheory.Mono ((descentBaseChange sq adj adjp).app
       ((F.map f.op.toLoc).toFunctor.obj N)))
-    (h : Function.Bijective ((Comonad.comparison adj).map : (M ⟶ N) → _)) :
+    (h : Function.Bijective ((CategoryTheory.Comonad.comparison adj).map : (M ⟶ N) → _)) :
     Function.Bijective ((F.toDescentData (fun _ : ι ↦ f)).map : (M ⟶ N) → _) := by
   constructor
   · intro α α' hα
-    refine h.1 (Comonad.Coalgebra.Hom.ext ?_)
-    rw [Comonad.comparison_map_f, Comonad.comparison_map_f]
-    exact congrArg (fun φ ↦ DescentData.Hom.hom φ default) hα
+    refine h.1 (CategoryTheory.Comonad.Coalgebra.Hom.ext ?_)
+    rw [CategoryTheory.Comonad.comparison_map_f, CategoryTheory.Comonad.comparison_map_f]
+    exact congrArg (fun φ ↦ CategoryTheory.Pseudofunctor.DescentData.Hom.hom φ default) hα
   · intro φ
-    have hψ : (F.map sq.p₁.op.toLoc).toFunctor.map (DescentData.Hom.hom φ default) ≫
+    have hψ : (F.map sq.p₁.op.toLoc).toFunctor.map (CategoryTheory.Pseudofunctor.DescentData.Hom.hom φ default) ≫
           descentSquareApp sq N =
         descentSquareApp sq M ≫
-          (F.map sq.p₂.op.toLoc).toFunctor.map (DescentData.Hom.hom φ default) := by
+          (F.map sq.p₂.op.toLoc).toFunctor.map (CategoryTheory.Pseudofunctor.DescentData.Hom.hom φ default) := by
       rw [descentSquareApp_eq_descentComparison, descentSquareApp_eq_descentComparison,
         ← ofObj_hom_eq_descentComparison (ι := ι) N sq.p default default,
         ← ofObj_hom_eq_descentComparison (ι := ι) M sq.p default default]
       exact φ.comm (q := sq.p) (i₁ := default) (i₂ := default) sq.p₁ sq.p₂ sq.hp₁ sq.hp₂
     obtain ⟨α, hα⟩ := h.2
-      { f := DescentData.Hom.hom φ default
+      { f := CategoryTheory.Pseudofunctor.DescentData.Hom.hom φ default
         h := coalgebra_of_descentSquareApp_comm sq adj adjp _ hmono hψ }
-    refine ⟨α, DescentData.hom_ext fun i ↦ ?_⟩
+    refine ⟨α, CategoryTheory.Pseudofunctor.DescentData.hom_ext fun i ↦ ?_⟩
     obtain rfl := Subsingleton.elim i default
-    rw [toDescentData_map_hom]
-    exact congrArg Comonad.Coalgebra.Hom.f hα
+    rw [CategoryTheory.Pseudofunctor.toDescentData_map_hom]
+    exact congrArg CategoryTheory.Comonad.Coalgebra.Hom.f hα
 
 end Coalgebra
 
 section AdjCat
 
-variable {F : LocallyDiscrete Cᵒᵖ ⥤ᵖ Adj Cat.{v', u'}} {X S : C} {f : X ⟶ S}
+variable {F : CategoryTheory.LocallyDiscrete Cᵒᵖ ⥤ᵖ Adj CategoryTheory.Cat.{v', u'}} {X S : C} {f : X ⟶ S}
 
 /-- For a one-element family, bijectivity on morphisms of
 `CategoryTheory.Pseudofunctor.toDescentDataAsCoalgebra` is bijectivity on morphisms of the
@@ -316,17 +319,17 @@ Eilenberg–Moore comparison functor of the adjunction `f^* ⊣ f_*`. -/
 lemma bijective_toDescentDataAsCoalgebra_map_iff (ι : Type t) [Unique ι]
     (M N : (F.obj (.mk (op S))).obj) :
     Function.Bijective ((F.toDescentDataAsCoalgebra (fun _ : ι ↦ f)).map : (M ⟶ N) → _) ↔
-      Function.Bijective ((Comonad.comparison
-        (Adjunction.ofCat (F.map f.op.toLoc).adj)).map : (M ⟶ N) → _) := by
+      Function.Bijective ((CategoryTheory.Comonad.comparison
+        (CategoryTheory.Adjunction.ofCat (F.map f.op.toLoc).adj)).map : (M ⟶ N) → _) := by
   have hE : Function.Bijective
-      ((DescentDataAsCoalgebra.coalgebraEquivalence F ι f).functor.map :
+      ((CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence F ι f).functor.map :
         ((F.toDescentDataAsCoalgebra (fun _ : ι ↦ f)).obj M ⟶
           (F.toDescentDataAsCoalgebra (fun _ : ι ↦ f)).obj N) → _) :=
-    (Functor.FullyFaithful.nonempty_iff_map_bijective _).1
-      ⟨(DescentDataAsCoalgebra.coalgebraEquivalence F ι f).fullyFaithfulFunctor⟩ _ _
-  have key : ((Comonad.comparison
-        (Adjunction.ofCat (F.map f.op.toLoc).adj)).map : (M ⟶ N) → _) =
-      (DescentDataAsCoalgebra.coalgebraEquivalence F ι f).functor.map ∘
+    (CategoryTheory.Functor.FullyFaithful.nonempty_iff_map_bijective _).1
+      ⟨(CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence F ι f).fullyFaithfulFunctor⟩ _ _
+  have key : ((CategoryTheory.Comonad.comparison
+        (CategoryTheory.Adjunction.ofCat (F.map f.op.toLoc).adj)).map : (M ⟶ N) → _) =
+      (CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.coalgebraEquivalence F ι f).functor.map ∘
         ((F.toDescentDataAsCoalgebra (fun _ : ι ↦ f)).map) := rfl
   rw [key]
   exact (hE.of_comp_iff' _).symm
@@ -339,17 +342,17 @@ bijectivity on `M ⟶ N` of the coalgebra comparison functor implies bijectivity
 descent-data comparison functor. -/
 theorem bijective_toDescentData_map_of_bijective_toDescentDataAsCoalgebra_map
     (sq : ChosenPullback f f) {ι : Type t} [Unique ι] {M N : (F.obj (.mk (op S))).obj}
-    (hmono : Mono ((descentBaseChange (F := F.comp Adj.forget₁) sq
-      (Adjunction.ofCat (F.map f.op.toLoc).adj)
-      (Adjunction.ofCat (F.map sq.p₁.op.toLoc).adj)).app
+    (hmono : CategoryTheory.Mono ((descentBaseChange (F := F.comp Adj.forget₁) sq
+      (CategoryTheory.Adjunction.ofCat (F.map f.op.toLoc).adj)
+      (CategoryTheory.Adjunction.ofCat (F.map sq.p₁.op.toLoc).adj)).app
         ((F.map f.op.toLoc).l.toFunctor.obj N)))
     (h : Function.Bijective ((F.toDescentDataAsCoalgebra (fun _ : ι ↦ f)).map :
       (M ⟶ N) → _)) :
     Function.Bijective
       (((F.comp Adj.forget₁).toDescentData (fun _ : ι ↦ f)).map : (M ⟶ N) → _) :=
   bijective_toDescentData_map_of_bijective_comparison_map (F := F.comp Adj.forget₁) sq
-    (Adjunction.ofCat (F.map f.op.toLoc).adj)
-    (Adjunction.ofCat (F.map sq.p₁.op.toLoc).adj) hmono
+    (CategoryTheory.Adjunction.ofCat (F.map f.op.toLoc).adj)
+    (CategoryTheory.Adjunction.ofCat (F.map sq.p₁.op.toLoc).adj) hmono
     ((bijective_toDescentDataAsCoalgebra_map_iff ι M N).1 h)
 
 end AdjCat
@@ -359,3 +362,4 @@ end Pseudofunctor
 end CategoryTheory
 
 end
+end Stacks

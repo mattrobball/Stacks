@@ -57,14 +57,14 @@ variable (U : S.Opens) (hU : IsAffineOpen U) (hB : U ∈ 𝔅)
 /-- A homomorphism of the glued algebras of two twist data, read through their chart
 identifications over a member of `𝔅`: an endomorphism of the absolute twist. -/
 def chartEndo (n : ℤ) :
-    twistingSheaf (A.grading U) n ⟶ twistingSheaf (A.grading U) n :=
+    ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n ⟶ ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n :=
   (D.chartIso U hU hB n).inv ≫
     (Scheme.Modules.restrictFunctor ((relativeProj A).chart U hU)).map (f.app n) ≫
       (E.chartIso U hU hB n).hom
 
 /-- Under the section comparisons of the two data, `chartEndo` becomes the homomorphism. -/
 theorem mapSection_chartEndo (n : ℤ) (V : (AlgebraicGeometry.Proj (A.grading U)).Opens)
-    (a : (twistingSheaf (A.grading U) n).val.obj (op V)) :
+    (a : (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n).val.obj (op V)) :
     E.mapSection U hU hB n V ((chartEndo D E f U hU hB n).val.app (op V) a) =
       (f.app n).val.app (op (((relativeProj A).chart U hU) ''ᵁ V))
         (D.mapSection U hU hB n V a) := by
@@ -133,11 +133,11 @@ theorem fixesDegreeSections_chartEndo
   refine E.mapSection_injective U hU hB (k : ℤ) ⊤ ?_
   calc E.mapSection U hU hB (k : ℤ) ⊤
           ((chartEndo D E f U hU hB (k : ℤ)).val.app (op ⊤)
-            (degreeSection (A.grading U) k
+            (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
               ⟨DirectSum.of (A.sectionPieces U) k y, A.of_mem_grading U y⟩))
       = (f.app (k : ℤ)).val.app (op (((relativeProj A).chart U hU) ''ᵁ ⊤))
           (D.mapSection U hU hB (k : ℤ) ⊤
-            (degreeSection (A.grading U) k
+            (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
               ⟨DirectSum.of (A.sectionPieces U) k y, A.of_mem_grading U y⟩)) :=
         mapSection_chartEndo D E f U hU hB (k : ℤ) ⊤ _
     _ = (f.app (k : ℤ)).val.app (op (((relativeProj A).chart U hU) ''ᵁ ⊤))
@@ -151,7 +151,7 @@ theorem fixesDegreeSections_chartEndo
     _ = (RelativeProjTwistGlue.chart_image_top (relativeProj A) U hU).symm ▸
           ((E.ψ k).val.app (op U) y) := by rw [hfk]
     _ = E.mapSection U hU hB (k : ℤ) ⊤
-          (degreeSection (A.grading U) k
+          (ProjectiveSpectrum.Proj.degreeSection (A.grading U) k
             ⟨DirectSum.of (A.sectionPieces U) k y, A.of_mem_grading U y⟩) :=
         (E.ψ_chart U hU hB k y).symm
 
@@ -159,7 +159,7 @@ theorem fixesDegreeSections_chartEndo
 theorem chartEndo_eq_id
     (hf : ∀ n : ℕ, D.ψ n ≫ (Scheme.Modules.pushforward (relativeProj A).toBase).map
       (f.app (n : ℤ)) = E.ψ n) (n : ℤ) :
-    chartEndo D E f U hU hB n = 𝟙 (twistingSheaf (A.grading U) n) :=
+    chartEndo D E f U hU hB n = 𝟙 (ProjectiveSpectrum.Proj.twistingSheaf (A.grading U) n) :=
   TwistRigidity.eq_id (isMultiplicative_chartEndo D E f U hU hB)
     (fixesDegreeSections_chartEndo U hU hB hf) n
 

@@ -46,6 +46,7 @@ the connection at each level.
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,14 +56,15 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory Opposite AlgebraicGeometry Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Opposite _root_.AlgebraicGeometry Simplicial
+open scoped _root_.TensorProduct
 
 universe u w uI
 
 noncomputable section
 
 namespace Crystalline
+open scoped _root_.Crystalline
 
 /-- The image in the completion of an element of the divided power ideal lies in the completed
 ideal. -/
@@ -165,8 +167,9 @@ end LevelEval
 end Crystalline
 
 namespace Crystalline.GlobalCrystallineSituation.SmallSite
+open scoped _root_.Crystalline
 
-open Crystalline
+open Crystalline _root_.Crystalline
 
 variable {S : GlobalCrystallineSituation.{u}} [IsAffine S.X] [IsAffine S.S.scheme]
   (hp : IsNilpotent (S.p : Γ(S.X, ⊤))) [WholeSpacePresentation S hp]
@@ -224,7 +227,7 @@ theorem isDPMorphism_wsCompletionMap_pairRing :
       (wsCompletionMap hp 0) := by
   have hmem : ∀ x ∈ (wsEnvelope hp 0).ideal, wsCompletionMap hp 0 x ∈ (pairRing hp).ideal := by
     intro x hx
-    exact _root_.Crystalline.of_mem_completionIdeal _ _ _ hx
+    exact Crystalline.of_mem_completionIdeal _ _ _ hx
   refine ⟨Ideal.map_le_iff_le_comap.mpr hmem, fun {n} x hx ↦ ?_⟩
   exact (DividedPowers.completedDividedPowers _ _ _ _).property n x hx ⟨_, hmem x hx⟩ rfl
 
@@ -235,7 +238,7 @@ theorem isDPMorphism_envLevelMap_zero :
   have h2 : DividedPowers.IsDPMorphism (wholeSpaceEnvelopeDPRing hp 0).dividedPowers
       (DividedPowers.quotientDividedPowers (wholeSpaceEnvelopeDPRing hp 0).ideal
         (wholeSpaceEnvelopeDPRing hp 0).dividedPowers (affineSituation S hp).p
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+        (uniformLevel (affineSituation S hp) + e)
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp 0 e).1
         (isPAdicLevel_wholeSpaceEnvelopeDPRing hp 0 e).2)
       (Ideal.Quotient.mk _) :=
@@ -349,7 +352,7 @@ theorem envFormsLevel_dividedPowerDifferential (y : (wsEnvelope hp 0 : Type u)) 
 
 /-- `p^{N+e}` kills the differentials of the level. -/
 theorem nsmul_pairLevelForms (w : pairLevelForms hp e) :
-    (S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) • w = 0 := by
+    (S.p ^ (uniformLevel (affineSituation S hp) + e)) • w = 0 := by
   rw [← Nat.cast_smul_eq_nsmul (wsEnvelope hp 0 : Type u), pairLevelForms_envSmul,
     envLevelMap_pow, zero_smul]
   rfl
@@ -357,15 +360,15 @@ theorem nsmul_pairLevelForms (w : pairLevelForms hp e) :
 /-- The ideal `(p)^{N+e}` of `E(0)` annihilates the differentials of the level. -/
 theorem pow_smul_top_pairLevelForms_eq_bot :
     DividedPowers.pAdicIdeal (A := (wsEnvelope hp 0 : Type u)) (affineSituation S hp).p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+        (uniformLevel (affineSituation S hp) + e) •
       (⊤ : Submodule (wsEnvelope hp 0 : Type u) (pairLevelForms hp e)) = ⊥ := by
   exact pAdicIdeal_pow_smul_top_eq_bot _ _ (nsmul_pairLevelForms hp e)
 
 /-- The reduction `Ω_D → Ω_{D_e}` as an `E(0)`-linear map: `...SmallSite.envFormsLevel` extended to
 the `p`-adic completion through the cutoff `N + e`. -/
 def pairFormsLevelFun : pairForms hp →ₗ[(wsEnvelope hp 0 : Type u)] pairLevelForms hp e :=
-  _root_.Crystalline.completionLift _
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) (envFormsLevel hp e)
+  completionLift _
+    (uniformLevel (affineSituation S hp) + e) (envFormsLevel hp e)
     (pow_smul_top_pairLevelForms_eq_bot hp e)
 
 /-- The extension to the completion agrees with `Ω_{E(0)} → Ω_{D_e}` on the image of `Ω_{E(0)}`. -/
@@ -373,7 +376,7 @@ theorem pairFormsLevelFun_of (x : letI := wsEnvelopeAlgebra hp
     dividedPowerDifferentials (A := ((affineSituation S hp).A : Type u))
       (wsEnvelope hp 0).dividedPowers) :
     pairFormsLevelFun hp e (AdicCompletion.of _ _ x) = envFormsLevel hp e x :=
-  _root_.Crystalline.completionLift_of _ _ _ _ x
+  completionLift_of _ _ _ _ x
 
 omit [IsAffine S.X] [IsAffine S.S.scheme] in
 /-- The image of `y ∈ E(0)` in `D` acts on `Ω_D` as `y` itself. -/
@@ -384,7 +387,7 @@ theorem pairOf_smul_pairForms (y : (wsEnvelope hp 0 : Type u)) (w : pairForms hp
 /-- The reduction kills `p^{N+e} Ω_D`. -/
 theorem pairFormsLevelFun_pow_smul (w : pairForms hp) :
     pairFormsLevelFun hp e
-      (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) • w) = 0 := by
   rw [Nat.cast_smul_eq_nsmul, map_nsmul]
   exact nsmul_pairLevelForms hp e _
@@ -396,7 +399,7 @@ theorem pairFormsLevelFun_smul (a : pairRing hp) (w : pairForms hp) :
   obtain ⟨t, ht⟩ :=
     exists_eq_add_of_pairLss_eq hp e (hy.symm.trans (pairLss_pairOf hp e y).symm)
   have h1 : a • w = y • w +
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) • (t • w) :=
     (congrArg (· • w) ht).trans ((add_smul _ _ w).trans
       (congrArg₂ (· + ·) (pairOf_smul_pairForms hp y w) (mul_smul _ _ w)))
@@ -426,12 +429,12 @@ omit [IsAffine S.X] [IsAffine S.S.scheme] in
 /-- `d(p^{N+e} t) = p^{N+e} d t`. -/
 theorem pairDerivation_pow_mul (t : pairRing hp) :
     pairDerivation hp
-      (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) * t) =
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) • pairDerivation hp t := by
   have hp0 : pairDerivation hp
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) : pairRing hp) =
       0 := by
     rw [← map_natCast (algebraMap ((affineSituation S hp).A : Type u)
       (pAdicCompletedTensorPowerEnvelope (affineSituation S hp)
@@ -439,7 +442,7 @@ theorem pairDerivation_pow_mul (t : pairRing hp) :
         (wholeSpacePresentation_surjective S hp) 0))]
     exact (pairDerivation hp).map_ringHom _
   have h1 := (pairDerivation hp).leibniz
-    (((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+    (((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
       pairRing hp)) t
   rw [hp0, smul_zero, add_zero] at h1
   exact h1
@@ -458,7 +461,7 @@ theorem pairFormsLevel_pairDerivation (a : pairRing hp) :
       (let := wsEnvelopeAlgebra hp
        dividedPowerDifferential (A := ((affineSituation S hp).A : Type u))
         (wsEnvelope hp 0).dividedPowers y) +
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) • pairDerivation hp t := by
     rw [ht, (pairDerivation hp).map_add, pairDerivation_pow_mul]
     exact congrArg (· + _) h0
@@ -504,13 +507,13 @@ abbrev pairLevelTmul (ω : crysDiffSections (levelObj hp 0 e).obj)
 /-- `p^{N+e}` vanishes in `Γ(T_e, 𝒪)`. -/
 theorem pairLss_natCast_pow :
     pairLss hp e
-      ((S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) : ℕ) :
+      ((S.p ^ (uniformLevel (affineSituation S hp) + e) : ℕ) :
         pairRing hp) = 0 := by
   rw [map_natCast, ← map_natCast (envLevelMap hp 0 e), envLevelMap_pow]
 
 /-- `p^{N+e}` kills `Ω_{D_e} ⊗ Γ(T_e, ℱ)`. -/
 theorem nsmul_pairLevelTensor (z : pairLevelTensor hp Fc e) :
-    (S.p ^ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)) • z = 0 := by
+    (S.p ^ (uniformLevel (affineSituation S hp) + e)) • z = 0 := by
   rw [← Nat.cast_smul_eq_nsmul (pairRing hp)]
   change pairLss hp e _ • (show crysDiffSections (levelObj hp 0 e).obj ⊗[crysSheafRing S
     (levelObj hp 0 e).obj] Fc.obj.val.obj (op (levelObj hp 0 e)) from z) = 0
@@ -519,7 +522,7 @@ theorem nsmul_pairLevelTensor (z : pairLevelTensor hp Fc e) :
 /-- The ideal `(p)^{N+e}` of `D` annihilates `Ω_{D_e} ⊗ Γ(T_e, ℱ)`. -/
 theorem pow_smul_top_pairLevelTensor_eq_bot :
     DividedPowers.pAdicIdeal (A := (pairRing hp : Type u)) S.p ^
-        (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) •
+        (uniformLevel (affineSituation S hp) + e) •
       (⊤ : Submodule (pairRing hp) (pairLevelTensor hp Fc e)) = ⊥ := by
   exact pAdicIdeal_pow_smul_top_eq_bot _ _ (nsmul_pairLevelTensor hp Fc e)
 
@@ -605,8 +608,8 @@ level `e`: the completion of `m ⊗ ω ↦ ω_e ⊗ m_e`, cut off at `p^{N+e}`. 
 def pairTensorLevel :
     CompletedTensor S.p (pairRing hp) (pairForms hp) (wholeSpaceSections hp Fc ⦋0⦌)
       →ₗ[pairRing hp] pairLevelTensor hp Fc e :=
-  _root_.Crystalline.completionLift _
-    (_root_.Crystalline.uniformLevel (affineSituation S hp) + e) (pairTensorLevelFun hp Fc e)
+  completionLift _
+    (uniformLevel (affineSituation S hp) + e) (pairTensorLevelFun hp Fc e)
     (pow_smul_top_pairLevelTensor_eq_bot hp Fc e)
 
 /-- The reduction of `M ⊗̂_D Ω_D` agrees with the uncompleted one on the image of `M ⊗_D Ω_D`. -/
@@ -614,7 +617,7 @@ theorem pairTensorLevel_toCompletedTensor (z : wholeSpaceSections hp Fc ⦋0⦌ 
     pairForms hp) :
     pairTensorLevel hp Fc e (toCompletedTensor S.p (pairRing hp) (pairForms hp) _ z) =
       pairTensorLevelFun hp Fc e z :=
-  _root_.Crystalline.completionLift_of _ _ _ _ z
+  completionLift_of _ _ _ _ z
 
 /-- **The reduction on a pure tensor**: `m ⊗ ω ↦ ω_e ⊗ m_e`. -/
 theorem pairTensorLevel_toCompletedTensor_tmul (m : wholeSpaceSections hp Fc ⦋0⦌)
@@ -636,15 +639,15 @@ coefficients of `m_e` vanish. -/
 theorem eval_pairConnection (m : wholeSpaceSections hp Fc ⦋0⦌)
     (T : Finset (wholeSpaceIndex S hp))
     (hT : ∀ c ∉ T, levelTheta hp Fc e (Finsupp.single c 1) (pairComponent hp Fc e m) = 0) :
-    AdicCompletion.eval _ _ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+    AdicCompletion.eval _ _ (uniformLevel (affineSituation S hp) + e)
         (pairConnection hp Fc m) =
-      AdicCompletion.eval _ _ (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
+      AdicCompletion.eval _ _ (uniformLevel (affineSituation S hp) + e)
         (toCompletedTensor S.p (pairRing hp) (pairForms hp) (wholeSpaceSections hp Fc ⦋0⦌)
           (∑ c ∈ T, (-crystalTheta hp Fc (Finsupp.single c 1) m) ⊗ₜ[pairRing hp]
             pairDx hp c)) :=
-  _root_.Crystalline.eval_completedConnection_ofLevels (wholeSpaceSections hp Fc ⦋0⦌)
+  Crystalline.eval_completedConnection_ofLevels (wholeSpaceSections hp Fc ⦋0⦌)
     (pairLevel hp Fc) (pairRestrict hp Fc)
-    (_root_.Crystalline.uniformLevel (affineSituation S hp))
+    (uniformLevel (affineSituation S hp))
     (pairComponent hp Fc) (surjective_pairComponent hp Fc) (ker_pairComponent hp Fc)
     (pairRestrict_comp_pairComponent hp Fc) (pairDx hp) (pairFirstOrderHom hp Fc)
     (pairLevel_leibniz hp Fc) (pairFirstOrderHom_pairRestrict hp Fc)
@@ -668,7 +671,7 @@ theorem pairTensorLevel_pairConnection_aux (m : wholeSpaceSections hp Fc ⦋0⦌
         (toCompletedTensor S.p (pairRing hp) (pairForms hp) (wholeSpaceSections hp Fc ⦋0⦌)
           (∑ c ∈ T, (-crystalTheta hp Fc (Finsupp.single c 1) m) ⊗ₜ[pairRing hp]
             pairDx hp c)) :=
-    congrArg (_root_.Crystalline.quotLift _ _ (pairTensorLevelFun hp Fc e)
+    congrArg (quotLift _ _ (pairTensorLevelFun hp Fc e)
       (pow_smul_top_pairLevelTensor_eq_bot hp Fc e)) (eval_pairConnection hp Fc e m T hT)
   refine h1.trans ((pairTensorLevel_toCompletedTensor hp Fc e _).trans ?_)
   rw [map_sum, ← Finset.sum_neg_distrib]
@@ -699,3 +702,5 @@ end Connection
 end Crystalline.GlobalCrystallineSituation.SmallSite
 
 end
+end
+end Stacks

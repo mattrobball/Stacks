@@ -44,9 +44,10 @@ square of a glueing pair, which is where the affine equivalence of Stacks 0F9Q l
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
@@ -108,7 +109,7 @@ theorem prop_productMapHom (P : MorphismProperty (AlgebraicSpaces B S hS))
     P (productMapHom B S hS a) := by
   rw [productMapHom_eq_prodMap]
   exact MorphismProperty.RespectsIso.precomp P _ _
-    (MorphismProperty.RespectsIso.postcomp P _ _ (P.prod_map_mem ha ha))
+    (MorphismProperty.RespectsIso.postcomp P _ _ ((CategoryTheory.MorphismProperty.prod_map_mem P ha ha)))
 
 end AlgebraicGeometry.AlgebraicSpaces
 
@@ -181,7 +182,7 @@ quantified over an abstract specification cannot consume Stacks 0F9Q until it is
 here. It is an `abbrev` so that its `functor` field is reducibly the functor appearing in
 `BeauvilleLaszlo.Space.affineGlueingEquivalence`, rather than merely equal to it. -/
 noncomputable abbrev canonicalGlueingFunctorSpec {R R' : Type u} [CommRing R] [CommRing R']
-    (g : R →+* R') (f : R) (B : BigFppfSite.{u})
+    (g : R →+* R') (f : R) (B : AlgebraicGeometry.BigFppfSite.{u})
     (hU' : B.Contains (Spec (.of (Localization.Away (g f)))))
     (hU : B.Contains (Spec (.of (Localization.Away f))))
     (hX' : B.Contains (Spec (.of R'))) (hX : B.Contains (Spec (.of R)))
@@ -196,3 +197,4 @@ noncomputable abbrev canonicalGlueingFunctorSpec {R R' : Type u} [CommRing R] [C
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

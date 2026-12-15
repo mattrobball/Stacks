@@ -26,13 +26,15 @@ definitionally equal.
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe u d
 
 namespace AlgebraicGeometry.RingedSpace
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 
-variable {X : RingedSpace.{u, u}}
+variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
 
 /-- The two spellings of a perfect complex of `𝒪_X`-modules agree. -/
 theorem isPerfectComplex_iff_perfectComplexes_isPerfectComplex
@@ -48,3 +50,4 @@ theorem isPerfect_iff_perfectComplexes_isPerfect
   Iff.rfl
 
 end AlgebraicGeometry.RingedSpace
+end Stacks

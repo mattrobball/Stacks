@@ -39,10 +39,11 @@ from a direct proof of the compatibility.
   quasi-excellents, Exposé XVIII-A (L. Illusie), last remark of §2, Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry AlgebraicGeometry.Scheme
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 universe u
 
@@ -137,3 +138,4 @@ def StalkTransitionStrictHenselizationRestriction : Prop :=
 end AlgebraicGeometry.Scheme.ZariskiRiemann
 
 end
+end Stacks

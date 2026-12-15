@@ -60,9 +60,10 @@ with `CategoryTheory.Limits.prod.map (𝟙 h_V)` of the image of the morphism un
 * [Stacks Project, Tag 0D85](https://stacks.math.columbia.edu/tag/0D85)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
@@ -243,3 +244,4 @@ def shriekRestrictionFreeYonedaIso : shriekRestrictionFreeYoneda J V ≅ freeYon
 end CategoryTheory.SemiRepresentable
 
 end
+end Stacks

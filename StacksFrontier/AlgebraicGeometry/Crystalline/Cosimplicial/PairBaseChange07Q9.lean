@@ -44,6 +44,7 @@ cosimplicial modules of a crystal over two cosimplicial envelopes used in the pr
 * [Stacks Project, Proposition 60.21.3, Tag 07LG](https://stacks.math.columbia.edu/tag/07LG)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -55,8 +56,8 @@ attribute [local instance high]
 
 universe u
 
-open CategoryTheory Simplicial
-open scoped TensorProduct
+open _root_.CategoryTheory Simplicial
+open scoped _root_.TensorProduct
 
 namespace Crystalline
 
@@ -232,3 +233,4 @@ end CosimplicialCompletedModule
 end Crystalline
 
 end
+end Stacks

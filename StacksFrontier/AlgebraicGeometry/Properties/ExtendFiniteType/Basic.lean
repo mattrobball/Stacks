@@ -34,7 +34,8 @@ it is the case `ℱ = 0` of Stacks 01PI, which this tree does not yet have.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Scheme Scheme.Modules
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Scheme Scheme.Modules
 
 universe u
 
@@ -56,7 +57,7 @@ theorem exists_finiteTypeQuasicoherent_extension
   -- Stacks 01PE, applied to the zero morphism into the free module on the empty type, extends
   -- `G` to a quasi-coherent module `H` on `X`, with no finiteness yet.
   obtain ⟨H, hH, ψ, e, he⟩ :=
-    exists_quasicoherent_extension U.ι (freeOn X PEmpty.{u + 1}) G 0
+    exists_quasicoherent_extension U.ι (Scheme.Modules.freeOn X PEmpty.{u + 1}) G 0
   have hHqc : H.IsQuasicoherent := hH
   -- View `H|_U` as the top subobject of itself; it is quasi-coherent and of finite type
   -- because it is isomorphic to `G`.
@@ -72,3 +73,4 @@ theorem exists_finiteTypeQuasicoherent_extension
   exact ⟨(G' : X.Modules), hG'qc, hG'ft, ⟨e' ≪≫ eTop⟩⟩
 
 end AlgebraicGeometry
+end Stacks

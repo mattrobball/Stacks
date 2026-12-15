@@ -30,15 +30,17 @@ presheaf `CategoryTheory.uliftYoneda.{w}.obj U` of an object `U` of the big fppf
 * [Stacks Project, Tag 03BX](https://stacks.math.columbia.edu/tag/03BX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe w u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The points of the universe-lifted Yoneda presheaf of an object `U` of the big fppf category
 over `S` are the points of the representing scheme. -/
@@ -67,3 +69,4 @@ theorem pointsEquivSchemeULift_naturality {V U : BigFppfOver B S hS} (q : V ⟶ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

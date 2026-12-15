@@ -97,34 +97,34 @@ theorem bijective_flip_of_isDualityPerfect {ℓ : ℕ} [Fact ℓ.Prime] {V W A :
 `Q : H^i(X, Λ) → Hom(H^j(X, Λ), A)` with `e (Q w v) = t₀ (v ∘ w)`, `i + j = 2`, `Q` is
 bijective. -/
 theorem bijective_flip_dualityPairing_unitSheaf {k : Type u} [Field k] [IsAlgClosed k]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ}
+    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f] {ℓ : ℕ}
     [Fact ℓ.Prime] (hℓ : IsUnit (ℓ : k))
-    (t₀ : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht₀ : Function.Injective t₀)
+    (t₀ : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 →+ ZMod ℓ) (ht₀ : Function.Injective t₀)
     {A : Type*} [AddCommGroup A] (e : A →+ ZMod ℓ) (he : Function.Injective e) {i j : ℕ}
     (hji : j + i = 2)
-    (Q : Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) i →+
-      (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) j →+ A))
+    (Q : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) i →+
+      (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) j →+ A))
     (hQ : ∀ v w, e (Q w v) = t₀ (v.comp w hji)) : Function.Bijective Q := by
   have hp : ℓ.Prime := Fact.out
   have : NeZero ℓ := ⟨hp.ne_zero⟩
-  have : IsIntegral X := IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
+  have : AlgebraicGeometry.IsIntegral X := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := k) (f := f)
   have : ConnectedSpace X := inferInstanceAs (ConnectedSpace X)
   have h2 := natCard_ext_two_unitSheaf f hℓ
-  have : Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) :=
+  have : Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2) :=
     Nat.finite_of_card_ne_zero (by rw [h2]; exact hp.ne_zero)
   have := finite_ext_one_unitSheaf' f hℓ
-  have : Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) := Nat.finite_of_card_ne_zero (by
+  have : Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 0) := Nat.finite_of_card_ne_zero (by
     rw [Nat.card_congr (Ext.homEquiv₀ (X := unitSheaf (X := X) ℓ) (Y := unitSheaf ℓ)),
       natCard_end_unitSheaf (X := X) ℓ]
     exact hp.ne_zero)
-  have hfin : ∀ a : ℕ, a ≤ 2 → Finite (Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) a) := by
+  have hfin : ∀ a : ℕ, a ≤ 2 → Finite (Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf ℓ) a) := by
     intro a ha
     obtain rfl | rfl | rfl : a = 0 ∨ a = 1 ∨ a = 2 := by omega
     all_goals infer_instance
   have := hfin i (by omega)
   have := hfin j (by omega)
   exact bijective_flip_of_isDualityPerfect e he
-    (Ext.dualityPairing (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t₀ (unitSheaf ℓ) hji)
+    (CategoryTheory.Abelian.Ext.dualityPairing (unitSheaf (X := X) ℓ) (unitSheaf ℓ) 2 t₀ (unitSheaf ℓ) hji)
     (isDualityPerfect_unitSheaf f hℓ t₀ ht₀ j i hji) Q hQ
 
 section Fibre
@@ -137,7 +137,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {ℓ : ℕ} [Fact ℓ.Prime] {X 
 
 /-- `f⁻¹(Λ[0]) ≅ Λ_X[0]` in `D⁺(X)`. -/
 def fibreInverseImageUnitIso :
-    (etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).mapDerivedCategoryPlus.obj
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} (ZMod ℓ) f)).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) ℓ)) ≅
       (DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := X) ℓ) :=
   DerivedCategory.Plus.ι.preimageIso
@@ -148,11 +148,11 @@ def fibreInverseImageUnitIso :
 
 /-- The adjunction `f⁻¹ ⊣ Rf_*` on `D⁺`. -/
 abbrev fibreAdjunction :
-    (etaleModuleInverseImage.{u, 0} (ZMod ℓ) f).mapDerivedCategoryPlus ⊣
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} (ZMod ℓ) f)) ⊣
       etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) f :=
   letI := etaleModules_enoughInjectives.{u, 0} (ZMod ℓ) X
   letI := etaleModules_enoughInjectives.{u, 0} (ZMod ℓ) (Spec (.of k))
-  Adjunction.mapDerivedCategoryPlusAdjunction (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) f)
+  CategoryTheory.Adjunction.mapDerivedCategoryPlusAdjunction (etaleModuleInverseImageAdj.{u, 0} (ZMod ℓ) f)
 
 /-- **The unit `Λ ⟶ Rf_* Λ_X`** of the adjunction `f⁻¹ ⊣ Rf_*` on `D⁺`, read in `D(Spec k)`. -/
 def fibreUnit : (DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) ℓ) ⟶
@@ -275,7 +275,7 @@ theorem specEndScalar_injective : Function.Injective (specEndScalar k ℓ) := by
 
 section Curve
 
-variable [IsCurve k f] [Smooth f] [IsProper f]
+variable [AlgebraicGeometry.IsCurve k f] [Smooth f] [IsProper f]
 
 omit [Smooth f] in
 include f in
@@ -284,7 +284,7 @@ theorem subsingleton_shiftedHom_unitSheaf_of_two_lt (q : ℕ) (hq : 2 < q) :
     Subsingleton (ShiftedHom ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := X) ℓ))
       ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := X) ℓ)) (q : ℤ)) := by
   have := subsingleton_ext_unitSheaf_of_proper (ℓ := ℓ) f 1
-    (by exact_mod_cast (IsCurve.topologicalKrullDim_eq_one (f := f)).le) (unitSheaf (X := X) ℓ) q
+    (by exact_mod_cast (AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (f := f)).le) (unitSheaf (X := X) ℓ) q
     (by omega)
   exact (extPlus_surjective (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) q).subsingleton
 
@@ -294,7 +294,7 @@ theorem bijective_tracePairing_fibre_of_nat (hℓ : IsUnit (ℓ : k))
     (t : ShiftedHom ((etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) f ⋙ DerivedCategory.Plus.ι).obj
       ((DerivedCategory.Plus.singleFunctor _ 0).obj (unitSheaf (X := X) ℓ)))
       ((DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) ℓ)) (-2))
-    (t₀ : Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) 2 →+ ZMod ℓ)
+    (t₀ : Abelian.Ext (unitSheaf (X := X) ℓ) (unitSheaf (X := X) ℓ) 2 →+ ZMod ℓ)
     (ht₀ : Function.Injective t₀)
     (hτ : ∀ z, t₀ z = specEndScalar k ℓ ((ShiftedHom.mk₀ (0 : ℤ) rfl (fibreUnit (ℓ := ℓ) f)).comp
       (traceMap (etaleModuleDerivedDirectImage.{u, 0} (ZMod ℓ) f ⋙ DerivedCategory.Plus.ι) t
@@ -337,12 +337,12 @@ theorem bijective_tracePairing_fibre (hℓ : IsUnit (ℓ : k))
   let u := fibreUnit (ℓ := ℓ) f
   let L := (DerivedCategory.singleFunctor _ 0).obj (unitSheaf (X := Spec (.of k)) ℓ)
   -- the trace on `H²(X, Λ)`
-  let τ : Ext Λ Λ 2 →+ ShiftedHom L L (0 : ℤ) := AddMonoidHom.mk'
+  let τ : Abelian.Ext Λ Λ 2 →+ ShiftedHom L L (0 : ℤ) := AddMonoidHom.mk'
     (fun z => (ShiftedHom.mk₀ (0 : ℤ) rfl u).comp
       (traceMap Φ t B' ((2 : ℕ) : ℤ) 0 (by norm_num) (extPlus z)) (add_zero 0))
     (fun z₁ z₂ => by rw [extPlus_add, map_add, ShiftedHom.comp_add])
-  let t₀ : Ext Λ Λ 2 →+ ZMod ℓ := (specEndScalar k ℓ).comp τ
-  have h2 : Nat.card (Ext Λ Λ 2) = ℓ := natCard_ext_two_unitSheaf f hℓ
+  let t₀ : Abelian.Ext Λ Λ 2 →+ ZMod ℓ := (specEndScalar k ℓ).comp τ
+  have h2 : Nat.card (Abelian.Ext Λ Λ 2) = ℓ := natCard_ext_two_unitSheaf f hℓ
   have ht₀ : Function.Injective t₀ := by
     refine injective_of_ne_zero_of_natCard_prime (by rw [h2]; exact hp) t₀ fun h0 => ?_
     -- then `t = 0`, by detection over `Spec k`

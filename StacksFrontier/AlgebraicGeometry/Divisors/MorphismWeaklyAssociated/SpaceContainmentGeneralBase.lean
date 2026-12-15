@@ -79,17 +79,19 @@ condition on an affine étale chart, which the affine case needs, is carried out
 * [Stacks Project, Tag 0EMK](https://stacks.math.columbia.edu/tag/0EMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Topology
+open _root_.CategoryTheory _root_.Topology
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The point set of the algebraic space of an object of the site, seen inside the point set of
 the algebraic space of a larger object along a morphism of the site, is the part of the latter
@@ -166,7 +168,7 @@ a quasi-compact open of `|V|` is quasi-compact. -/
 theorem isLocallyConstructible_relativeAssassinContainmentLocus_of_isFinitePresentation
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Set (points B S hS X.obj)) (hUopen : IsOpen U)
     (hUqc : ∀ A : ((BigFppfOver.toScheme B S hS).obj V).Opens,
@@ -177,9 +179,9 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus_of_isFinitePrese
     IsLocallyConstructible (relativeAssassinContainmentLocus B S hS V f F U) := by
   rw [Topology.IsLocallyConstructible.iff_of_isOpenCover
     (U := fun A : ((BigFppfOver.toScheme B S hS).obj V).affineOpens => A.val)
-    (by exact iSup_affineOpens_eq_top ((BigFppfOver.toScheme B S hS).obj V))]
+    (by exact AlgebraicGeometry.iSup_affineOpens_eq_top ((BigFppfOver.toScheme B S hS).obj V))]
   intro A
-  have hAaff : IsAffine A.val.toScheme := A.property
+  have hAaff : AlgebraicGeometry.IsAffine A.val.toScheme := A.property
   have hAι : _root_.AlgebraicGeometry.IsOpenImmersion A.val.ι := inferInstance
   have hψmap : (BigFppfOver.toScheme B S hS).map (openSubobjectHom B S hS V A.val.ι hAι) =
       A.val.ι := toScheme_map_openSubobjectHom B S hS V A.val.ι hAι
@@ -246,7 +248,7 @@ relative assassin of `F` above that point lies in `U` is locally constructible. 
 theorem isLocallyConstructible_relativeAssassinContainmentLocus_of_isQuasiCompact
     {X : AlgebraicSpaces B S hS} (V : BigFppfOver B S hS)
     (f : X ⟶ schemeSpace V) (hf : IsFinitePresentation B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : (SheafOfModules.IsQuasicoherentOnSite F))
     (hFfp : SheafOfModules.IsFinitePresentationOnSite F)
     (U : Subfunctor X.obj) (hU : IsOpenSubspace B S hS U)
     (hUqc : IsQuasiCompact B S hS (U.ι ≫ f.hom)) :
@@ -270,3 +272,4 @@ theorem isLocallyConstructible_relativeAssassinContainmentLocus_of_isQuasiCompac
 end AlgebraicGeometry.Space
 
 end
+end Stacks

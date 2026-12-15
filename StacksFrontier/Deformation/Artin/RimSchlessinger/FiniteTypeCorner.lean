@@ -50,7 +50,8 @@ that pushout by observation (1).
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -81,7 +82,7 @@ public theorem locallyOfFiniteType_and_quasiCompact_of_isPullback_appTop
         Category.comp_id]]
     infer_instance
   have hpo : IsPushout f g i j := isPushout_of_isPullback_appTop f g i j hsq hsurj
-  let s : PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
+  let s : AlgebraicGeometry.PushoutAlongClosedImmersionAndIntegralSituation.{u} :=
     { S := S, X := W, Y := V, Z := U
       pX := j ≫ t, pY := i ≫ t, pZ := g ≫ j ≫ t
       i := g, j := f
@@ -92,15 +93,16 @@ public theorem locallyOfFiniteType_and_quasiCompact_of_isPullback_appTop
   have : LocallyOfFiniteType s.pY := inferInstanceAs (LocallyOfFiniteType (i ≫ t))
   have : LocallyOfFiniteType s.pZ := inferInstanceAs (LocallyOfFiniteType (g ≫ j ≫ t))
   have : IsLocallyNoetherian s.S := inferInstanceAs (IsLocallyNoetherian S)
-  let e : pushoutScheme s ≅ Z :=
-    (pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout _ _ hpo.flip
-  have ht : t = e.inv ≫ pushoutToBase s := by
+  let e : AlgebraicGeometry.pushoutScheme s ≅ Z :=
+    (AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.isoIsPushout _ _ hpo.flip
+  have ht : t = e.inv ≫ AlgebraicGeometry.pushoutToBase s := by
     refine hpo.flip.hom_ext ?_ ?_
     · rw [← Category.assoc, IsPushout.inl_isoIsPushout_inv]
-      exact ((pushoutAlongClosedImmersionAndIntegral s).isPushout.inl_desc _ _ _).symm
+      exact ((AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.inl_desc _ _ _).symm
     · rw [← Category.assoc, IsPushout.inr_isoIsPushout_inv]
-      exact ((pushoutAlongClosedImmersionAndIntegral s).isPushout.inr_desc _ _ _).symm
+      exact ((AlgebraicGeometry.pushoutAlongClosedImmersionAndIntegral s).isPushout.inr_desc _ _ _).symm
   rw [ht]
   infer_instance
 
 end Deformation.Artin
+end Stacks

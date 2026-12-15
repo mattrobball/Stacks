@@ -40,9 +40,11 @@ as reducedness of the corresponding stalk.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Limits CommRingCat
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -50,27 +52,27 @@ universe u
 point of the other factor. -/
 @[stacks 035Z "reduced_at_points_over_x", ega "IV 4.6.1" "more general", ega "IV 4.6.12" "partial"]
 public theorem isReduced_stalk_pullback_of_isGeometricallyReducedAt
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k)) (x : X)
-    (hX : IsGeometricallyReducedAt f x) [IsReduced Y]
-    (z : (pullback f g : Scheme)) (hz : pullback.fst f g z = x) :
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (hX : IsGeometricallyReducedAt f x) [AlgebraicGeometry.IsReduced Y]
+    (z : (pullback f g : AlgebraicGeometry.Scheme)) (hz : pullback.fst f g z = x) :
     _root_.IsReduced ((pullback f g).presheaf.stalk z) := by
   subst x
   let pX : pullback f g ⟶ X := pullback.fst f g
   let pY : pullback f g ⟶ Y := pullback.snd f g
-  let R := (Spec (.of k)).presheaf.stalk (f.base (pX.base z))
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base (pX.base z))
   let A := X.presheaf.stalk (pX.base z)
   let B := Y.presheaf.stalk (pY.base z)
   let C := (pullback f g).presheaf.stalk z
-  let : Algebra k R := StructureSheaf.stalkAlgebra k (f.base (pX.base z))
+  let : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base (pX.base z))
   let : Algebra R A := (f.stalkMap (pX.base z)).hom.toAlgebra
   let hq : (pX ≫ f).base z = (pY ≫ g).base z :=
-    congrArg (fun m : pullback f g ⟶ Spec (.of k) => m.base z) pullback.condition
+    congrArg (fun m : pullback f g ⟶ AlgebraicGeometry.Spec (.of k) => m.base z) pullback.condition
   let : Algebra R B :=
-    ((eqToHom (congrArg (Spec (.of k)).presheaf.stalk hq)) ≫
+    ((eqToHom (congrArg (AlgebraicGeometry.Spec (.of k)).presheaf.stalk hq)) ≫
       g.stalkMap (pY.base z)).hom.toAlgebra
   let : Algebra k A := ((f.stalkMap (pX.base z)).hom.comp
-    (algebraMap k ((Spec (.of k)).presheaf.stalk (f.base (pX.base z))))).toAlgebra
+    (algebraMap k ((AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base (pX.base z))))).toAlgebra
   let : Algebra k B := ((algebraMap R B).comp (algebraMap k R)).toAlgebra
   let : IsScalarTower k R A := IsScalarTower.of_algebraMap_eq' rfl
   let : IsScalarTower k R B := IsScalarTower.of_algebraMap_eq' rfl
@@ -85,19 +87,19 @@ public theorem isReduced_stalk_pullback_of_isGeometricallyReducedAt
   have hqclosed : f.base (pX.base z) = IsLocalRing.closedPoint k := Subsingleton.elim _ _
   have halg : Function.Bijective (algebraMap k R) := by
     let eR : R ≅ .of k :=
-      (Spec (.of k)).presheaf.stalkCongr (Inseparable.of_eq hqclosed) ≪≫
-        stalkClosedPointIso (.of k)
+      (AlgebraicGeometry.Spec (.of k)).presheaf.stalkCongr (Inseparable.of_eq hqclosed) ≪≫
+        AlgebraicGeometry.stalkClosedPointIso (.of k)
     have heq : (algebraMap k R) = eR.inv.hom := by
       ext s
-      change (StructureSheaf.toStalk k (f.base (pX.base z))).hom s = _
+      change (AlgebraicGeometry.StructureSheaf.toStalk k (f.base (pX.base z))).hom s = _
       dsimp only [eR, Iso.trans_inv]
-      rw [stalkClosedPointIso_inv]
-      change (StructureSheaf.toStalk k (f.base (pX.base z))).hom s =
-        (StructureSheaf.toStalk k (IsLocalRing.closedPoint k) ≫
-          (Spec (.of k)).presheaf.stalkSpecializes (Inseparable.of_eq hqclosed).le).hom s
+      rw [AlgebraicGeometry.stalkClosedPointIso_inv]
+      change (AlgebraicGeometry.StructureSheaf.toStalk k (f.base (pX.base z))).hom s =
+        (AlgebraicGeometry.StructureSheaf.toStalk k (IsLocalRing.closedPoint k) ≫
+          (AlgebraicGeometry.Spec (.of k)).presheaf.stalkSpecializes (Inseparable.of_eq hqclosed).le).hom s
       exact congrArg
-        (fun h : .of k ⟶ (Spec (.of k)).presheaf.stalk (f.base (pX.base z)) => h.hom s)
-        (StructureSheaf.toStalk_stalkSpecializes (R := k) (Inseparable.of_eq hqclosed).le).symm
+        (fun h : .of k ⟶ (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base (pX.base z)) => h.hom s)
+        (AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes (R := k) (Inseparable.of_eq hqclosed).le).symm
     exact heq ▸ ConcreteCategory.bijective_of_isIso eR.inv
   let : TensorProduct.CompatibleSMul k R A B := ⟨fun r a b ↦ by
     obtain ⟨s, rfl⟩ := halg.2 r
@@ -111,23 +113,23 @@ public theorem isReduced_stalk_pullback_of_isGeometricallyReducedAt
   let : Algebra (TensorProduct R A B) C := φ.toAlgebra
   let : IsLocalization M C := hM
   apply isReduced_localizationPreserves M C
-  simpa only [R, A, B, pX, pY, Scheme.Hom.comp_apply] using
+  simpa only [R, A, B, pX, pY, AlgebraicGeometry.Scheme.Hom.comp_apply] using
     (inferInstance : _root_.IsReduced (TensorProduct R A B))
 
 /-- The fibre product of a geometrically reduced scheme and a reduced scheme over a field is
 reduced. -/
 @[stacks 035Z "reduced_product", ega "IV 4.6.1" "(b) ⇒ (a)"]
 public theorem isReduced_pullback
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [GeometricallyReduced f] [IsReduced Y] :
-    IsReduced (pullback f g) :=
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyReduced f] [AlgebraicGeometry.IsReduced Y] :
+    AlgebraicGeometry.IsReduced (pullback f g) :=
   @AlgebraicGeometry.isReduced_of_isReduced_stalk _ fun z ↦
     isReduced_stalk_pullback_of_isGeometricallyReducedAt f g _
       ((geometricallyReduced_iff_forall_isGeometricallyReducedAt f).mp inferInstance _) z rfl
 
 /-- Comparison of the product of two base changes with the base change of the product. -/
-private noncomputable def baseChangeProductIso {S X Y T : Scheme.{u}}
+private noncomputable def baseChangeProductIso {S X Y T : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ S) (g : Y ⟶ S) (h : T ⟶ S) :
     pullback (pullback.snd f h) (pullback.snd g h) ≅
       pullback (pullback.fst f g ≫ f) h :=
@@ -140,19 +142,19 @@ private noncomputable def baseChangeProductIso {S X Y T : Scheme.{u}}
 reduced. -/
 @[stacks 035Z "geometrically_reduced_product", ega "IV 4.6.5"]
 public theorem geometricallyReduced_pullback_over_field
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [GeometricallyReduced f] [GeometricallyReduced g] :
-    GeometricallyReduced (pullback.fst f g ≫ f) := by
-  rw [geometricallyReduced_iff,
-    geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.GeometricallyReduced f] [AlgebraicGeometry.GeometricallyReduced g] :
+    AlgebraicGeometry.GeometricallyReduced (pullback.fst f g ≫ f) := by
+  rw [AlgebraicGeometry.geometricallyReduced_iff,
+    AlgebraicGeometry.geometrically_iff_of_commRing_of_isClosedUnderIsomorphisms]
   intro K _ _
-  let h : Spec (.of K) ⟶ Spec (.of k) := Spec.map (ofHom (algebraMap k K))
-  have : GeometricallyReduced (pullback.snd f h) :=
+  let h : AlgebraicGeometry.Spec (.of K) ⟶ AlgebraicGeometry.Spec (.of k) := AlgebraicGeometry.Spec.map (ofHom (algebraMap k K))
+  have : AlgebraicGeometry.GeometricallyReduced (pullback.snd f h) :=
     (geometricallyReduced_iff_baseChange_fieldExtension k K f).mp inferInstance
-  have : GeometricallyReduced (pullback.snd g h) :=
+  have : AlgebraicGeometry.GeometricallyReduced (pullback.snd g h) :=
     (geometricallyReduced_iff_baseChange_fieldExtension k K g).mp inferInstance
-  have : IsReduced (pullback g h) := inferInstance
+  have : AlgebraicGeometry.IsReduced (pullback g h) := inferInstance
   exact ObjectProperty.prop_of_iso _ (baseChangeProductIso f g h)
     (isReduced_pullback (pullback.snd f h) (pullback.snd g h))
 
@@ -162,12 +164,13 @@ public theorem geometricallyReduced_pullback_over_field
   sga "3 VIA 0.2" "partial"]
 public theorem isReduced_pullback_over_perfectField
     {k : Type u} [Field k] [PerfectField k]
-    {X Y : Scheme.{u}} (f : X ⟶ Spec (.of k)) (g : Y ⟶ Spec (.of k))
-    [IsReduced X] [IsReduced Y] :
-    IsReduced (pullback f g) := by
+    {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (g : Y ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.IsReduced X] [AlgebraicGeometry.IsReduced Y] :
+    AlgebraicGeometry.IsReduced (pullback f g) := by
   let := geometricallyReduced_of_isReduced f
   let := geometricallyReduced_of_isReduced g
   exact (geometricallyReduced_pullback_over_field f g).geometrically_isReduced
     (𝟙 _) (𝟙 _) (pullback.fst f g ≫ f) .of_id_fst
 
 end AlgebraicGeometry
+end Stacks

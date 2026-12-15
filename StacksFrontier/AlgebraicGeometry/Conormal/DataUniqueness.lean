@@ -198,7 +198,7 @@ theorem chartMap_restrict (V W : X.affineOpens)
 /-- The chart hypothesis attached to a `ConormalChart`. -/
 theorem isClosedImmersion_resLE_chart (V : ConormalChart i) :
     IsClosedImmersion (i.resLE V.val.val (i ⁻¹ᵁ V.val.val) le_rfl) :=
-  isClosedImmersion_resLE_of_le_coborderRange i V.val.val V.property
+  AlgebraicGeometry.isClosedImmersion_resLE_of_le_coborderRange i V.val.val V.property
 
 /-- The chart comparison commutes with restriction between the preimages of two charts. -/
 theorem chartMap_restrict_of_le (V W : ConormalChart i)

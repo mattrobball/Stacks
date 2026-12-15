@@ -116,7 +116,7 @@ variable {X : Scheme.{u}}
 
 /-- An object of Mathlib's small étale site with a point is not sheaf theoretically empty: a
 covering family is jointly surjective, and the empty family is not. -/
-theorem bot_not_mem_smallEtaleTopology {T : X.Etale} (t : T.left) :
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.bot_not_mem_smallEtaleTopology {T : X.Etale} (t : T.left) :
     (⊥ : Sieve T) ∉ X.smallEtaleTopology T := by
   intro h
   have hbot : Sieve.ofArrows (fun i : PEmpty.{u + 2} ↦ (PEmpty.elim i : X.Etale))
@@ -135,7 +135,7 @@ theorem bot_not_mem_smallEtaleTopology {T : X.Etale} (t : T.left) :
 /-- On Mathlib's small étale site, two objects over an irreducible object which are not sheaf
 theoretically empty are refined, over it, by one which is not either: their fibre product, which
 is nonempty because their images are nonempty opens of the irreducible object. -/
-theorem exists_refinement_over_bot_not_mem_of_irreducibleSpace (U : X.Etale)
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.exists_refinement_over_bot_not_mem_of_irreducibleSpace (U : X.Etale)
     [IrreducibleSpace U.left] (P Q : Over U)
     (hP : (⊥ : Sieve P) ∉ (X.smallEtaleTopology.over U) P)
     (hQ : (⊥ : Sieve Q) ∉ (X.smallEtaleTopology.over U) Q) :
@@ -143,9 +143,9 @@ theorem exists_refinement_over_bot_not_mem_of_irreducibleSpace (U : X.Etale)
       (⊥ : Sieve R) ∉ (X.smallEtaleTopology.over U) R := by
   rw [GrothendieckTopology.mem_over_iff, OrderIso.map_bot] at hP hQ
   obtain ⟨p⟩ : Nonempty P.left.left :=
-    not_isEmpty_iff.1 fun h => hP (AlgebraicGeometry.smallEtale_bot_mem X h)
+    not_isEmpty_iff.1 fun h => hP (Stacks.AlgebraicGeometry.smallEtale_bot_mem X h)
   obtain ⟨q⟩ : Nonempty Q.left.left :=
-    not_isEmpty_iff.1 fun h => hQ (AlgebraicGeometry.smallEtale_bot_mem X h)
+    not_isEmpty_iff.1 fun h => hQ (Stacks.AlgebraicGeometry.smallEtale_bot_mem X h)
   obtain ⟨t, ht⟩ := nonempty_preirreducible_inter P.hom.left.isOpenMap.isOpen_range
     Q.hom.left.isOpenMap.isOpen_range ⟨_, p, rfl⟩ ⟨_, q, rfl⟩
   have hne : Nonempty ↑(Limits.pullback P.hom.left Q.hom.left) := by
@@ -158,26 +158,26 @@ theorem exists_refinement_over_bot_not_mem_of_irreducibleSpace (U : X.Etale)
     Over.homMk (Limits.pullback.fst P.hom Q.hom) rfl,
     Over.homMk (Limits.pullback.snd P.hom Q.hom) (Limits.pullback.condition).symm, ?_⟩
   rw [GrothendieckTopology.mem_over_iff, OrderIso.map_bot]
-  exact bot_not_mem_smallEtaleTopology (hiso.inv.base hne.some)
+  exact Stacks.AlgebraicGeometry.Scheme.bot_not_mem_smallEtaleTopology (hiso.inv.base hne.some)
 
 variable (Λ : Type r) [Ring Λ]
 
 /-- **The constants are exactly the sections of the constant sheaf of modules over an
 irreducible object of Mathlib's small étale site.** -/
-theorem bijective_toSheafify_const_app_of_irreducibleSpace
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.bijective_toSheafify_const_app_of_irreducibleSpace
     (M : ModuleCat.{max (u + 1) r} Λ) (U : X.Etale) [IrreducibleSpace U.left] :
     Function.Bijective ((toSheafify X.smallEtaleTopology
       ((Functor.const (X.Etale)ᵒᵖ).obj M)).app (op U)) := by
   have hbot : (⊥ : Sieve (Over.mk (𝟙 U))) ∉ (X.smallEtaleTopology.over U) (Over.mk (𝟙 U)) := by
     rw [GrothendieckTopology.mem_over_iff, OrderIso.map_bot]
-    exact bot_not_mem_smallEtaleTopology
+    exact Stacks.AlgebraicGeometry.Scheme.bot_not_mem_smallEtaleTopology
       (‹IrreducibleSpace U.left›.toNonempty.some)
   have hbij : Function.Bijective ((toSheafify (X.smallEtaleTopology.over U)
       ((Functor.const (Over U)ᵒᵖ).obj M)).app (op (Over.mk (𝟙 U)))) :=
     Function.bijective_iff_existsUnique _ |>.2 fun s =>
       Stacks.ConstantSheaf.existsUnique_toSheafify_const_app_of_forall_exists_refinement
         (X.smallEtaleTopology.over U) M (Over.mkIdTerminal (X := U)) hbot
-        (exists_refinement_over_bot_not_mem_of_irreducibleSpace U) s
+        (Stacks.AlgebraicGeometry.Scheme.exists_refinement_over_bot_not_mem_of_irreducibleSpace U) s
   have hcomp : (toSheafify (X.smallEtaleTopology.over U)
         ((Functor.const (Over U)ᵒᵖ).obj M)).app (op (Over.mk (𝟙 U))) ≫
         ((overPullbackConstantSheafIso X.smallEtaleTopology

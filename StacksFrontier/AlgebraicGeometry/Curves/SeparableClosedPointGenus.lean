@@ -34,18 +34,20 @@ followed by evaluation at `x`.
 * [Stacks Project, Tag 0CCR](https://stacks.math.columbia.edu/tag/0CCR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isCurve_projectiveSpaceOver_one
 
-variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsCurve k f]
-  [Smooth f] [IsProper f] [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
+variable (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [IsCurve k f]
+  [AlgebraicGeometry.Smooth f] [AlgebraicGeometry.IsProper f] [IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)]
 
 /-- **The canonical linear series.** On a smooth proper curve `X` over `k` with
 `H⁰(X, 𝒪_X) = k` and genus `g ≥ 1`, the sheaf `Ω_{X/k}` together with all of `H⁰(X, Ω_{X/k})` is
@@ -75,14 +77,14 @@ theorem nonempty_linearSeries_relativeDifferentials (hg : 1 ≤ genus f) :
 of degree at most `2g - 2` ([Stacks, Tags 0CCQ, 0CCR]). -/
 theorem exists_hom_projectiveLine_degreeOver_le_two_mul_genus_sub_two [PerfectField k]
     (hg : 2 ≤ genus f) :
-    ∃ (φ : X ⟶ projectiveSpaceOver 1 (Spec (.of k)))
-      (hφ : φ ≫ (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) = f)
-      (hnc : ¬ ∃ y : projectiveSpaceOver 1 (Spec (.of k)), ∀ x : X, φ.base x = y),
-      @degreeOver X (projectiveSpaceOver 1 (Spec (.of k))) φ inferInstance inferInstance
+    ∃ (φ : X ⟶ projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)))
+      (hφ : φ ≫ (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) = f)
+      (hnc : ¬ ∃ y : projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)), ∀ x : X, φ.base x = y),
+      @degreeOver X (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k))) φ inferInstance inferInstance
           (locallyOfFiniteType_of_isCurve_comp k f
-            (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) φ hφ)
+            (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) φ hφ)
           (isDominant_of_not_constant k f
-            (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) φ hnc) ≤ 2 * genus f - 2 := by
+            (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) φ hnc) ≤ 2 * genus f - 2 := by
   have hdim := Stacks.Curves.topologicalKrullDim_le_one_of_isCurve f
   obtain ⟨E⟩ := nonempty_linearSeries_relativeDifferentials k f (by omega)
   obtain ⟨E1⟩ := linearSeries_nonempty_of_le f hdim _ _ 1 ⟨E⟩ (by omega)
@@ -105,7 +107,7 @@ closed point `x` with `κ(x)/k` finite separable of degree at most `2g - 2`. -/
 theorem exists_isClosed_isSeparable_finrank_residueField_le_two_mul_genus_sub_two
     (hg : 2 ≤ genus f) :
     ∃ x : X, IsClosed ({x} : Set X) ∧
-      (letI := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra;
+      (letI := ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.Γevaluation x).hom.toAlgebra;
       Module.Finite k (X.residueField x) ∧ Algebra.IsSeparable k (X.residueField x) ∧
         Module.finrank k (X.residueField x) ≤ 2 * genus f - 2) := by
   by_cases hperf : PerfectField k
@@ -126,15 +128,15 @@ theorem exists_isClosed_isSeparable_finrank_residueField_le_two_mul_genus_sub_tw
   have : Fact p.Prime := ⟨(CharP.char_is_prime_or_zero k p).resolve_right hchar⟩
   have hdim := Stacks.Curves.topologicalKrullDim_le_one_of_isCurve f
   obtain ⟨E⟩ := nonempty_linearSeries_relativeDifferentials k f (by omega)
-  have hS : Stacks.Frobenius.IsInCharacteristic (Spec (.of k)) p :=
+  have hS : Stacks.Frobenius.IsInCharacteristic (AlgebraicGeometry.Spec (.of k)) p :=
     Stacks.Frobenius.isInCharacteristic_spec k p
   rcases exists_genericallyEtale_pencil_or_linearSeries_frobeniusTwist p hS f hdim (by omega) E
     with ⟨E₁, b₁, q, hq, α, hα, U, hU, het⟩ | h
   · have hnc := not_constant_of_etale f q hq U hU het
     have hle : @degreeOver X _ q _ _ (locallyOfFiniteType_of_isCurve_comp k f
-        (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) q hq)
+        (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) q hq)
         (isDominant_of_not_constant k f
-          (projectiveSpaceOver 1 (Spec (.of k)) ↘ Spec (.of k)) q hnc) ≤ 2 * genus f - 2 := by
+          (projectiveSpaceOver 1 (AlgebraicGeometry.Spec (.of k)) ↘ AlgebraicGeometry.Spec (.of k)) q hnc) ≤ 2 * genus f - 2 := by
       rcases Stacks.LinearSeriesMorphism.degreeOver_le_or_constant k f E₁ b₁ q hq α hα with
         ⟨_, h⟩ | ⟨⟨y, -, hy⟩, -⟩
       · exact h
@@ -159,3 +161,4 @@ theorem exists_isClosed_isSeparable_finrank_residueField_le_two_mul_genus_sub_tw
 end AlgebraicGeometry
 
 end
+end Stacks

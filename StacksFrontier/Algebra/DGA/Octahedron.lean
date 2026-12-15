@@ -67,6 +67,7 @@ arrows are the natural `DifferentialGradedModule.quotientShiftIso` throughout ra
 * [Stacks Project, Tag 09KI](https://stacks.math.columbia.edu/tag/09KI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits Pretriangulated Triangulated
@@ -416,3 +417,4 @@ instance instIsTriangulatedHomotopyCategory :
 end DifferentialGradedModule
 
 end
+end Stacks

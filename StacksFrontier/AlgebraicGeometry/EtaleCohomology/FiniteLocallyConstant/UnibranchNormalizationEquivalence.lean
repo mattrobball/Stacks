@@ -56,20 +56,22 @@ from the same irreducibility and geometric unibranchness the statement already a
 * [Stacks Project, Tag 0GIY](https://stacks.math.columbia.edu/tag/0GIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 open Stacks.ConstantSheaf Stacks.GroupCohomology
 
 universe u w r
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The normalization of an irreducible, geometrically unibranch scheme is connected: the
 normalization morphism is a universal homeomorphism by Stacks Tag 0GIQ, hence a homeomorphism,
 and an irreducible space is connected. -/
-theorem Scheme.connectedSpace_normalizationSchemeOfIrreducible (X : Scheme.{u})
+theorem Scheme.connectedSpace_normalizationSchemeOfIrreducible (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X) :
     ConnectedSpace (Scheme.normalizationSchemeOfIrreducible X) :=
   (IsHomeomorph.homeomorph _
@@ -94,7 +96,7 @@ carries this tag, and whose faithfulness half is additionally isolated as \
 declaration adds is only that the normalization morphism of an irreducible geometrically \
 unibranch scheme is such a universal homeomorphism, which is Tag 0GIQ, so that the equivalence \
 becomes available at the morphism along which the source reduces Tag 0GIY"]
-theorem finiteEtaleBaseChange_normalizationOfIrreducible_isEquivalence (X : Scheme.{u})
+theorem finiteEtaleBaseChange_normalizationOfIrreducible_isEquivalence (X : AlgebraicGeometry.Scheme.{u})
     [IrreducibleSpace X] (hX : IsGeometricallyUnibranch X) :
     (finiteEtaleBaseChange (Scheme.normalizationOfIrreducible X)).IsEquivalence :=
   have : UniversalHomeomorphism (Scheme.normalizationOfIrreducible X) :=
@@ -146,3 +148,4 @@ def finiteTypeLocallyConstantEquivContinuousModuleOfNormalization
 end AlgebraicGeometry
 
 end
+end Stacks

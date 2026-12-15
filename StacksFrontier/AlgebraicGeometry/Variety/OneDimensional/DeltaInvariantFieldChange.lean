@@ -37,10 +37,11 @@ for a flat local base change of stalks.
 * [Stacks Project, Tag 0C3X](https://stacks.math.columbia.edu/tag/0C3X)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory Limits CommRingCat
-open AlgebraicGeometry
+open _root_.AlgebraicGeometry
 
 universe u
 
@@ -327,3 +328,4 @@ public lemma deltaInvariant_mul_length_specialFibre_stalk_le_baseChange
 end AlgebraicGeometry
 
 end
+end Stacks

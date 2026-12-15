@@ -277,7 +277,7 @@ public theorem schemePullbackTensorIso_pullbackCompCongr {W W' W'' : Scheme.{u}}
               ⟨W''.toRingedSpace.presheaf, W''.toRingedSpace.IsSheaf⟩).obj P).obj Q)) ≫
         (schemePullbackTensorIso w P Q).hom := by
   refine Eq.trans (whisker_eq _
-    (tensorSheafMap_comp W.toRingedSpace
+    (AlgebraicGeometry.TwistMultTransport.tensorSheafMap_comp W.toRingedSpace
       ((Scheme.Modules.pullbackComp i v).hom.app P)
       ((Scheme.Modules.pullbackCongr hw).hom.app P)
       ((Scheme.Modules.pullbackComp i v).hom.app Q)
@@ -303,19 +303,19 @@ omit [LocallyOfFiniteType f] in
 /-- `AlgebraicGeometry.adicThickeningCompletionNatIso` written out, as an equality of
 isomorphisms of functors. Taken at this level deliberately: no component is evaluated, so no
 transport of the inverse image functor is converted. -/
-public theorem adicThickeningCompletionNatIso_eq (n : ℕ) :
-    adicThickeningCompletionNatIso A I f n =
-      Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
-          (pullback.fst f (adicThickeningι A I (n + 1))) ≪≫
-        Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n) := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso_eq (n : ℕ) :
+    Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso A I f n =
+      Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)
+          (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I (n + 1))) ≪≫
+        Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.adicBaseChangeSucc_fst A I f n) := rfl
 
 omit [LocallyOfFiniteType f] in
 /-- The canonical transition of a completion is the component at `G` of the natural isomorphism
 above. This is the definition; it is named so that the splitting below can be composed with it
 without any conversion. -/
-public theorem adicThickeningCompletionTransition_hom_eq (n : ℕ) (G : X.Modules) :
-    (adicThickeningCompletionTransition A I f G n).hom =
-      (adicThickeningCompletionNatIso A I f n).hom.app G := rfl
+public theorem _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionTransition_hom_eq (n : ℕ) (G : X.Modules) :
+    (Stacks.AlgebraicGeometry.adicThickeningCompletionTransition A I f G n).hom =
+      (Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso A I f n).hom.app G := rfl
 
 omit [LocallyOfFiniteType f] in
 /-- **`AlgebraicGeometry.adicThickeningCompletionNatIso` on components is the composition law
@@ -326,20 +326,20 @@ Proved by transporting the equality of natural isomorphisms and then naming
 of those are reflexivity, but reaching them by unification goes through the category instance on
 sheaves of modules on a scheme, which is a `def`, and exhausts the deterministic budget, as
 a `whnf` timeout. -/
-public theorem adicThickeningCompletionNatIso_hom_app (n : ℕ) (G : X.Modules) :
-    (adicThickeningCompletionNatIso A I f n).hom.app G =
-      (Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
-            (pullback.fst f (adicThickeningι A I (n + 1)))).hom.app G ≫
-        (Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n)).hom.app G := by
+public theorem _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso_hom_app (n : ℕ) (G : X.Modules) :
+    (Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso A I f n).hom.app G =
+      (Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)
+            (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I (n + 1)))).hom.app G ≫
+        (Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.adicBaseChangeSucc_fst A I f n)).hom.app G := by
   refine Eq.trans (congrArg (fun e : Scheme.Modules.pullback
-        (pullback.fst f (adicThickeningι A I (n + 1))) ⋙
-        Scheme.Modules.pullback (adicBaseChangeSucc A I f n) ≅
-        Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n)) =>
-      e.hom.app G) (adicThickeningCompletionNatIso_eq A I f n)) ?_
+        (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I (n + 1))) ⋙
+        Scheme.Modules.pullback (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n) ≅
+        Scheme.Modules.pullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n)) =>
+      e.hom.app G) (Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso_eq A I f n)) ?_
   refine Eq.trans (NatTrans.congr_app (Iso.trans_hom
-    (Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
-      (pullback.fst f (adicThickeningι A I (n + 1))))
-    (Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n))) G) ?_
+    (Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)
+      (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I (n + 1))))
+    (Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.adicBaseChangeSucc_fst A I f n))) G) ?_
   exact NatTrans.comp_app _ _ G
 
 omit [LocallyOfFiniteType f] in
@@ -350,24 +350,24 @@ side, and `AlgebraicGeometry.adicThickeningCompletion` on the right would put a 
 arguments of `Stacks.SheafOfModules.Tensor.sheafTensor` that converting
 exhausts the deterministic budget. `adicThickeningCompletionTransition_hom` is the same equation
 read the other way. -/
-public theorem pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition (n : ℕ)
+public theorem _root_.Stacks.AlgebraicGeometry.pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition (n : ℕ)
     (G : X.Modules) :
-    (Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
-            (pullback.fst f (adicThickeningι A I (n + 1)))).hom.app G ≫
-          (Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n)).hom.app G =
-      (adicThickeningCompletionTransition A I f G n).hom :=
-  ((adicThickeningCompletionTransition_hom_eq A I f n G).trans
-    (adicThickeningCompletionNatIso_hom_app A I f n G)).symm
+    (Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)
+            (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I (n + 1)))).hom.app G ≫
+          (Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.adicBaseChangeSucc_fst A I f n)).hom.app G =
+      (Stacks.AlgebraicGeometry.adicThickeningCompletionTransition A I f G n).hom :=
+  ((Stacks.AlgebraicGeometry.adicThickeningCompletionTransition_hom_eq A I f n G).trans
+    (Stacks.AlgebraicGeometry.adicThickeningCompletionNatIso_hom_app A I f n G)).symm
 
 omit [LocallyOfFiniteType f] in
 /-- The canonical transition of a completion, on components, as the two pseudofunctoriality
 factors. -/
-public theorem adicThickeningCompletionTransition_hom (n : ℕ) (G : X.Modules) :
-    (adicThickeningCompletionTransition A I f G n).hom =
-      (Scheme.Modules.pullbackComp (adicBaseChangeSucc A I f n)
-            (pullback.fst f (adicThickeningι A I (n + 1)))).hom.app G ≫
-        (Scheme.Modules.pullbackCongr (adicBaseChangeSucc_fst A I f n)).hom.app G :=
-  (pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition A I f n G).symm
+public theorem _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionTransition_hom (n : ℕ) (G : X.Modules) :
+    (Stacks.AlgebraicGeometry.adicThickeningCompletionTransition A I f G n).hom =
+      (Scheme.Modules.pullbackComp (Stacks.AlgebraicGeometry.adicBaseChangeSucc A I f n)
+            (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I (n + 1)))).hom.app G ≫
+        (Scheme.Modules.pullbackCongr (Stacks.AlgebraicGeometry.adicBaseChangeSucc_fst A I f n)).hom.app G :=
+  (Stacks.AlgebraicGeometry.pullbackComp_pullbackCongr_app_eq_adicThickeningCompletionTransition A I f n G).symm
 
 end Transitions
 
@@ -399,16 +399,16 @@ same hom-set as the terms themselves.
 normalization and its naturality; it is what carries a compatible family of units from one
 picture to the other. It carries *every* compatible family, not only the units; the unit case is
 `adicThickeningCompletionUnitHomEquiv` below. -/
-public def adicThickeningCompletionHomEquiv (n : ℕ)
-    (F G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
+public def _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionHomEquiv (n : ℕ)
+    (F G : Stacks.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     (((completionFunctor X (baseIdealSheaf A I f)).obj F).obj.obj (op n) ⟶
         ((completionFunctor X (baseIdealSheaf A I f)).obj G).obj.obj (op n)) ≃
-      (adicThickeningCompletion A I f F.obj n ⟶
-        adicThickeningCompletion A I f G.obj n) :=
-  ((adicThickeningCompletionPushforwardIso A I f F n).homCongr
-      (adicThickeningCompletionPushforwardIso A I f G n)).trans
+      (Stacks.AlgebraicGeometry.adicThickeningCompletion A I f F.obj n ⟶
+        Stacks.AlgebraicGeometry.adicThickeningCompletion A I f G.obj n) :=
+  ((Stacks.AlgebraicGeometry.adicThickeningCompletionPushforwardIso A I f F n).homCongr
+      (Stacks.AlgebraicGeometry.adicThickeningCompletionPushforwardIso A I f G n)).trans
     (Stacks.ClosedImmersion.fullyFaithfulPushforward
-      (pullback.fst f (adicThickeningι A I n))).homEquiv.symm
+      (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).homEquiv.symm
 
 /-- **The identification of hom-sets takes the completion of a morphism to its restriction.** This
 is what makes `adicThickeningCompletionHomEquiv` the right identification rather than some
@@ -418,19 +418,19 @@ morphism on `X` is carried to the family in the other picture that comes from th
 
 It is `AlgebraicGeometry.adicThickeningCompletionPushforwardIso_naturality` with the object-level
 bridge cancelled on the left and full faithfulness of the direct image used to drop it. -/
-public theorem adicThickeningCompletionHomEquiv_completionFunctor_map (n : ℕ)
-    {F G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf} (φ : F ⟶ G) :
-    adicThickeningCompletionHomEquiv A I f n F G
+public theorem _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionHomEquiv_completionFunctor_map (n : ℕ)
+    {F G : Stacks.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf} (φ : F ⟶ G) :
+    Stacks.AlgebraicGeometry.adicThickeningCompletionHomEquiv A I f n F G
         (((completionFunctor X (baseIdealSheaf A I f)).map φ).hom.app (op n)) =
-      (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map φ.hom := by
+      (Scheme.Modules.pullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).map φ.hom := by
   change (Stacks.ClosedImmersion.fullyFaithfulPushforward
-      (pullback.fst f (adicThickeningι A I n))).homEquiv.symm
-      ((adicThickeningCompletionPushforwardIso A I f F n).homCongr
-        (adicThickeningCompletionPushforwardIso A I f G n)
+      (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).homEquiv.symm
+      ((Stacks.AlgebraicGeometry.adicThickeningCompletionPushforwardIso A I f F n).homCongr
+        (Stacks.AlgebraicGeometry.adicThickeningCompletionPushforwardIso A I f G n)
         (((completionFunctor X (baseIdealSheaf A I f)).map φ).hom.app (op n))) = _
   refine (Equiv.symm_apply_eq _).mpr ?_
-  exact (whisker_eq _ (adicThickeningCompletionPushforwardIso_naturality A I f φ n)).trans
-    ((adicThickeningCompletionPushforwardIso A I f F n).inv_hom_id_assoc _)
+  exact (whisker_eq _ (Stacks.AlgebraicGeometry.adicThickeningCompletionPushforwardIso_naturality A I f φ n)).trans
+    ((Stacks.AlgebraicGeometry.adicThickeningCompletionPushforwardIso A I f F n).inv_hom_id_assoc _)
 
 /-- **The identification of the hom-sets out of the structure sheaf.** The `n`-th term of the
 completion of `𝒪_X` in the picture of `Stacks.Algebraization.completionFunctor` has the same
@@ -443,30 +443,30 @@ change of picture the unit side of `hdata` needs:
 stated in the first picture and is unconditional there, while the units
 `Stacks.RelativeSpec.AlgebraSheaf.unitModuleMap (B n)` of a system of algebra sheaves live in the
 second. -/
-public def adicThickeningCompletionUnitHomEquiv (n : ℕ)
-    (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
+public def _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionUnitHomEquiv (n : ℕ)
+    (G : Stacks.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf) :
     (((completionFunctor X (baseIdealSheaf A I f)).obj (unitCoherentModule X)).obj.obj (op n) ⟶
         ((completionFunctor X (baseIdealSheaf A I f)).obj G).obj.obj (op n)) ≃
-      (unitObj (adicBaseChange A I f n) ⟶ adicThickeningCompletion A I f G.obj n) :=
-  (adicThickeningCompletionHomEquiv A I f n (unitCoherentModule X) G).trans
-    ((pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).homCongr
-      (Iso.refl (adicThickeningCompletion A I f G.obj n)))
+      (unitObj (Stacks.AlgebraicGeometry.adicBaseChange A I f n) ⟶ Stacks.AlgebraicGeometry.adicThickeningCompletion A I f G.obj n) :=
+  (Stacks.AlgebraicGeometry.adicThickeningCompletionHomEquiv A I f n (unitCoherentModule X) G).trans
+    ((pullbackUnitIso (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).homCongr
+      (Iso.refl (Stacks.AlgebraicGeometry.adicThickeningCompletion A I f G.obj n)))
 
 /-- **The unit identification takes the completion of a morphism out of `𝒪_X` to its restriction,
 read through `Stacks.AlgebraicGeometry.AffineBaseChange.pullbackUnitIso`.** -/
-public theorem adicThickeningCompletionUnitHomEquiv_completionFunctor_map (n : ℕ)
-    {G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
+public theorem _root_.Stacks.AlgebraicGeometry.adicThickeningCompletionUnitHomEquiv_completionFunctor_map (n : ℕ)
+    {G : Stacks.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf}
     (μ : unitCoherentModule X ⟶ G) :
-    adicThickeningCompletionUnitHomEquiv A I f n G
+    Stacks.AlgebraicGeometry.adicThickeningCompletionUnitHomEquiv A I f n G
         (((completionFunctor X (baseIdealSheaf A I f)).map μ).hom.app (op n)) =
-      (pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).inv ≫
-        (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ.hom :=
-  (congrArg ((pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).homCongr
-      (Iso.refl (adicThickeningCompletion A I f G.obj n)))
-    (adicThickeningCompletionHomEquiv_completionFunctor_map A I f n μ)).trans
-    (congrArg (fun z => (pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).inv ≫ z)
+      (pullbackUnitIso (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).inv ≫
+        (Scheme.Modules.pullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).map μ.hom :=
+  (congrArg ((pullbackUnitIso (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).homCongr
+      (Iso.refl (Stacks.AlgebraicGeometry.adicThickeningCompletion A I f G.obj n)))
+    (Stacks.AlgebraicGeometry.adicThickeningCompletionHomEquiv_completionFunctor_map A I f n μ)).trans
+    (congrArg (fun z => (pullbackUnitIso (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).inv ≫ z)
       (Category.comp_id
-        ((Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ.hom)))
+        ((Scheme.Modules.pullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).map μ.hom)))
 
 /-- **The unit side of `hdata`, with only the change of picture left to the caller.** Let `G` be a
 coherent `𝒪_X`-module whose support is proper over an `I`-adically complete Noetherian base, let
@@ -491,24 +491,24 @@ that assembly is `adicThickeningCompletionUnitHomEquiv`; the compatibility is wh
 here. Taking `α` as a binder is what makes this a theorem rather than a conjecture, and it is a
 binder about one morphism of systems, with no algebra in it. -/
 @[ega "III 4.1.10" "partial"]
-public theorem exists_unit_of_adicThickeningFamily [IsNoetherianRing A] [IsAdicComplete I A]
+public theorem _root_.Stacks.AlgebraicGeometry.exists_unit_of_adicThickeningFamily [IsNoetherianRing A] [IsAdicComplete I A]
     [LocallyOfFiniteType f]
-    (G : AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
+    (G : Stacks.AlgebraicGeometry.SheafOfModules.CoherentModules X.ringCatSheaf)
     (hG : HasProperSupport f G.obj)
-    (u : ∀ n : ℕ, unitObj (adicBaseChange A I f n) ⟶ adicThickeningCompletion A I f G.obj n)
+    (u : ∀ n : ℕ, unitObj (Stacks.AlgebraicGeometry.adicBaseChange A I f n) ⟶ Stacks.AlgebraicGeometry.adicThickeningCompletion A I f G.obj n)
     (α : (completionFunctor X (baseIdealSheaf A I f)).obj (unitCoherentModule X) ⟶
       (completionFunctor X (baseIdealSheaf A I f)).obj G)
     (hα : ∀ n : ℕ,
-      adicThickeningCompletionUnitHomEquiv A I f n G (α.hom.app (op n)) = u n) :
+      Stacks.AlgebraicGeometry.adicThickeningCompletionUnitHomEquiv A I f n G (α.hom.app (op n)) = u n) :
     ∃ μ : SheafOfModules.unit X.ringCatSheaf ⟶ G.obj, ∀ n : ℕ,
-      (pullbackUnitIso (pullback.fst f (adicThickeningι A I n))).inv ≫
-        (Scheme.Modules.pullback (pullback.fst f (adicThickeningι A I n))).map μ = u n := by
+      (pullbackUnitIso (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).inv ≫
+        (Scheme.Modules.pullback (pullback.fst f (Stacks.AlgebraicGeometry.adicThickeningι A I n))).map μ = u n := by
   obtain ⟨μ, hμ⟩ :=
     (Stacks.Algebraization.bijective_completionFunctor_map_unit_of_hasProperSupport_complete
       A I f G hG).2 α
   refine ⟨μ.hom, fun n => ?_⟩
   subst hμ
-  exact (adicThickeningCompletionUnitHomEquiv_completionFunctor_map A I f n μ).symm.trans (hα n)
+  exact (Stacks.AlgebraicGeometry.adicThickeningCompletionUnitHomEquiv_completionFunctor_map A I f n μ).symm.trans (hα n)
 
 end Unit
 

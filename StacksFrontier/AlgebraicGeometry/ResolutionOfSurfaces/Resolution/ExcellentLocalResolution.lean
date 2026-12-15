@@ -28,13 +28,15 @@ and such a sequence of normalized blowups descends to `Spec(A)` ([Stacks, Tag 0B
 * [Stacks Project, Tag 0BGP](https://stacks.math.columbia.edu/tag/0BGP)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- An excellent normal local domain `A` of dimension two has a resolution of singularities by
 normalized blowups: the completion `A^` is a complete normal local domain of dimension two, so
@@ -44,7 +46,7 @@ normalized blowups: the completion `A^` is a complete normal local domain of dim
 theorem hasResolutionByNormalizedBlowUps_of_isExcellent_of_ringKrullDim_eq_two
     (A : Type u) [CommRing A] [IsLocalRing A] [IsNormalDomain A] (hexc : IsExcellent A)
     (hdim : ringKrullDim A = 2) :
-    HasResolutionByNormalizedBlowUps (Spec (.of A)) := by
+    HasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) := by
   have : IsNoetherianRing A := hexc.1.1
   have hcompl : IsNormalDomain (AdicCompletion (maximalIdeal A) A) :=
     isNormalDomain_adicCompletion_of_isExcellent A hexc (IsNormalRing.of_isIntegrallyClosed A)
@@ -62,8 +64,8 @@ theorem hasResolutionByNormalizedBlowUps_of_isExcellent_of_ringKrullDim_eq_two
 theorem exists_isResolution_of_isExcellent_of_ringKrullDim_eq_two
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A] [IsNormalDomain A]
     (hexc : IsExcellent A) (hdim : ringKrullDim A = 2) :
-    ∃ (X : Scheme.{u}) (f : X ⟶ Spec (.of A)), IsResolution f := by
-  refine exists_resolution_of_hasResolutionByNormalizedBlowUps (Spec (.of A)) ?_
+    ∃ (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of A)), IsResolution f := by
+  refine exists_resolution_of_hasResolutionByNormalizedBlowUps (AlgebraicGeometry.Spec (.of A)) ?_
     (hasResolutionByNormalizedBlowUps_of_isExcellent_of_ringKrullDim_eq_two A hexc hdim)
   rw [← hdim]
   exact PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim A
@@ -71,3 +73,4 @@ theorem exists_isResolution_of_isExcellent_of_ringKrullDim_eq_two
 end AlgebraicGeometry
 
 end
+end Stacks

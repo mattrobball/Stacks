@@ -44,13 +44,15 @@ small subsystem is used — only that its limit agrees.
   (1) ⇒ (3).
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 01ZC, injective half, for an affine dominant system at a free index universe.**
 Let `D` be an inverse system of schemes affine over `S`, indexed by the opposite of a directed
@@ -64,13 +66,13 @@ This is Mathlib's `AlgebraicGeometry.Scheme.exists_hom_hom_comp_eq_comp_of_local
 with the index universes freed and *no* smallness hypothesis on the index. -/
 public theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant_over
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsAffineHom (D.obj i).hom] [IsAffineHom c.pt.hom]
-    [∀ i, QuasiCompact (c.π.app i).left]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i).left]
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom] [AlgebraicGeometry.IsAffineHom c.pt.hom]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i).left]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i).left]
     [∀ i, CompactSpace (D.obj i).left]
-    {T W : Scheme.{u}} (τ : D ⋙ Over.forget S ⟶ (Functor.const Iᵒᵖ).obj T)
-    (g : W ⟶ T) [LocallyOfFiniteType g]
+    {T W : AlgebraicGeometry.Scheme.{u}} (τ : D ⋙ Over.forget S ⟶ (Functor.const Iᵒᵖ).obj T)
+    (g : W ⟶ T) [AlgebraicGeometry.LocallyOfFiniteType g]
     {i : I} (p : (D.obj (op i)).left ⟶ W) (hp : τ.app (op i) = p ≫ g)
     {j : I} (q : (D.obj (op j)).left ⟶ W) (hq : τ.app (op j) = q ≫ g)
     (hpq : (c.π.app (op i)).left ≫ p = (c.π.app (op j)).left ≫ q) :
@@ -84,16 +86,16 @@ public theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_domi
   let := hne
   let := hd
   let E := e.monotone.functor.op
-  let A : Jᵒᵖ ⥤ Scheme.{u} := (E ⋙ D) ⋙ Over.forget S
+  let A : Jᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u} := (E ⋙ D) ⋙ Over.forget S
   let c' : Cone A := (Over.forget S).mapCone (c.whisker E)
   have hc' : IsLimit c' := isLimitOfPreserves (Over.forget S) hlim
-  have hAff : ∀ {x y : Jᵒᵖ} (b : x ⟶ y), IsAffineHom (A.map b) := by
+  have hAff : ∀ {x y : Jᵒᵖ} (b : x ⟶ y), AlgebraicGeometry.IsAffineHom (A.map b) := by
     intro x y b
-    change IsAffineHom ((D.map (E.map b)).left)
-    have : IsAffineHom ((D.map (E.map b)).left ≫ (D.obj (E.obj y)).hom) := by
+    change AlgebraicGeometry.IsAffineHom ((D.map (E.map b)).left)
+    have : AlgebraicGeometry.IsAffineHom ((D.map (E.map b)).left ≫ (D.obj (E.obj y)).hom) := by
       rw [(D.map (E.map b)).w]
       infer_instance
-    exact IsAffineHom.of_comp _ (D.obj (E.obj y)).hom
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (D.obj (E.obj y)).hom
   have hCpt : ∀ x : Jᵒᵖ, CompactSpace (A.obj x) := fun x =>
     inferInstanceAs (CompactSpace (D.obj (E.obj x)).left)
   let τ' : A ⟶ (Functor.const Jᵒᵖ).obj T :=
@@ -114,7 +116,7 @@ public theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_domi
   have hcw {n m : I} (hm : n ≤ m) :
       (c.π.app (op m)).left ≫ (D.map (homOfLE hm).op).left = (c.π.app (op n)).left :=
     congrArg (fun h : c.pt ⟶ D.obj (op n) => h.left) (c.w ((homOfLE hm).op))
-  obtain ⟨m, him, hjm, hm⟩ := Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType
+  obtain ⟨m, him, hjm, hm⟩ := AlgebraicGeometry.Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType
     A τ' g c' hc'
     (i := op (a PUnit.unit)) ((D.map (homOfLE hik₀).op).left ≫ p)
     (hτ' p hp hik₀)
@@ -145,15 +147,15 @@ at a consumer the system is typically a whiskered diagram and instance search do
 through `CategoryTheory.Limits.Cone.whisker`. -/
 public theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_dominant
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Scheme.{u}) (c : Cone D) (hc : IsLimit c)
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u}) (c : Cone D) (hc : IsLimit c)
     (ρ : D ⟶ (Functor.const Iᵒᵖ).obj S) (ρc : c.pt ⟶ S)
     (hρc : ∀ x, c.π.app x ≫ ρ.app x = ρc)
-    (hAff : ∀ x, IsAffineHom (ρ.app x)) (hAffc : IsAffineHom ρc)
-    (hqc : ∀ x, QuasiCompact (c.π.app x))
-    (hdom : ∀ x, IsSchemeTheoreticallyDominant (c.π.app x))
+    (hAff : ∀ x, AlgebraicGeometry.IsAffineHom (ρ.app x)) (hAffc : AlgebraicGeometry.IsAffineHom ρc)
+    (hqc : ∀ x, AlgebraicGeometry.QuasiCompact (c.π.app x))
+    (hdom : ∀ x, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app x))
     (hcpt : ∀ x, CompactSpace (D.obj x))
-    {T W : Scheme.{u}} (τ : D ⟶ (Functor.const Iᵒᵖ).obj T)
-    (g : W ⟶ T) (hg : LocallyOfFiniteType g)
+    {T W : AlgebraicGeometry.Scheme.{u}} (τ : D ⟶ (Functor.const Iᵒᵖ).obj T)
+    (g : W ⟶ T) (hg : AlgebraicGeometry.LocallyOfFiniteType g)
     {i : I} (p : D.obj (op i) ⟶ W) (hp : τ.app (op i) = p ≫ g)
     {j : I} (q : D.obj (op j) ⟶ W) (hq : τ.app (op j) = q ≫ g)
     (hpq : c.π.app (op i) ≫ p = c.π.app (op j) ≫ q) :
@@ -172,10 +174,10 @@ public theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_domi
         { app x := Over.homMk (c.π.app x) (hρc x)
           naturality := fun x y a => Over.OverMorphism.ext (c.w a).symm } }
   have hc' : IsLimit c' := isLimitOfReflects (Over.forget S) hc
-  have h₁ : ∀ x, IsAffineHom (D'.obj x).hom := hAff
-  have h₂ : IsAffineHom c'.pt.hom := hAffc
-  have h₃ : ∀ x, QuasiCompact (c'.π.app x).left := hqc
-  have h₄ : ∀ x, IsSchemeTheoreticallyDominant (c'.π.app x).left := hdom
+  have h₁ : ∀ x, AlgebraicGeometry.IsAffineHom (D'.obj x).hom := hAff
+  have h₂ : AlgebraicGeometry.IsAffineHom c'.pt.hom := hAffc
+  have h₃ : ∀ x, AlgebraicGeometry.QuasiCompact (c'.π.app x).left := hqc
+  have h₄ : ∀ x, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c'.π.app x).left := hdom
   have h₅ : ∀ x, CompactSpace (D'.obj x).left := hcpt
   let τ' : D' ⋙ Over.forget S ⟶ (Functor.const Iᵒᵖ).obj T :=
     { app x := τ.app x
@@ -186,3 +188,4 @@ public theorem Scheme.exists_hom_hom_comp_eq_comp_of_locallyOfFiniteType_of_domi
 end AlgebraicGeometry
 
 end
+end Stacks

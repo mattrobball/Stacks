@@ -72,7 +72,7 @@ namespace CategoryTheory.Sheaf
 variable {D : Type u'} [Category.{v'} D] {K : GrothendieckTopology D}
 
 /-- `sheafCompose J (forget AddCommGrpCat)` preserves finite limits. -/
-theorem sheafComposeForgetAb_preservesFiniteLimits
+theorem _root_.Stacks.CategoryTheory.Sheaf.sheafComposeForgetAb_preservesFiniteLimits
     [K.HasSheafCompose (forget AddCommGrpCat.{w'})] :
     PreservesFiniteLimits (sheafCompose K (forget AddCommGrpCat.{w'})) := by
   have : PreservesFiniteLimits
@@ -89,9 +89,9 @@ variable [K.HasSheafCompose (forget RingCat.{w'})]
 
 omit [K.HasSheafCompose (forget RingCat.{w'})] in
 /-- The underlying sheaf of sets of a sheaf of modules preserves finite limits. -/
-theorem moduleSheafFunctor_preservesFiniteLimits (O : Sheaf K RingCat.{w'}) :
-    PreservesFiniteLimits (Sheaf.moduleSheafFunctor O) := by
-  have := sheafComposeForgetAb_preservesFiniteLimits (K := K)
+theorem _root_.Stacks.CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits (O : Sheaf K RingCat.{w'}) :
+    PreservesFiniteLimits (Stacks.CategoryTheory.Sheaf.moduleSheafFunctor O) := by
+  have := Stacks.CategoryTheory.Sheaf.sheafComposeForgetAb_preservesFiniteLimits (K := K)
   exact comp_preservesFiniteLimits _ _
 
 end CategoryTheory.Sheaf
@@ -113,18 +113,18 @@ modules along a morphism of topoi preserves finite limits. -/
 @[sga "4 IV 13.7" "partial"]
 theorem inverseImageModules_preservesFiniteLimits :
     PreservesFiniteLimits (inverseImageModules f O) := by
-  have hA : PreservesFiniteLimits (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)) :=
-    Sheaf.moduleSheafFunctor_preservesFiniteLimits (inverseImageRingSheaf f O)
-  have : PreservesFiniteLimits (Sheaf.moduleSheafFunctor O) :=
-    Sheaf.moduleSheafFunctor_preservesFiniteLimits O
+  have hA : PreservesFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)) :=
+    CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits (inverseImageRingSheaf f O)
+  have : PreservesFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor O) :=
+    CategoryTheory.Sheaf.moduleSheafFunctor_preservesFiniteLimits O
   have : PreservesFiniteLimits f.inverseImage := f.preservesFiniteLimits
-  have : PreservesFiniteLimits (Sheaf.moduleSheafFunctor O ⋙ f.inverseImage) :=
+  have : PreservesFiniteLimits (CategoryTheory.Sheaf.moduleSheafFunctor O ⋙ f.inverseImage) :=
     comp_preservesFiniteLimits _ _
   have : PreservesFiniteLimits
-      (inverseImageModules f O ⋙ Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)) :=
+      (inverseImageModules f O ⋙ CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O)) :=
     preservesFiniteLimits_of_natIso (inverseImageModuleSheafIso f O).symm
   exact preservesFiniteLimits_of_reflects_of_preserves (inverseImageModules f O)
-    (Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O))
+    (CategoryTheory.Sheaf.moduleSheafFunctor (inverseImageRingSheaf f O))
 
 /-- **Stacks 04JC for sheaves of modules, right exactness.** The inverse image of sheaves of
 modules preserves finite colimits. -/

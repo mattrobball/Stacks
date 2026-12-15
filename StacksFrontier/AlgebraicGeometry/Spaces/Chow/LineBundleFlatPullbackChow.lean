@@ -69,13 +69,15 @@ section are constructed; on the locally ringed small étale site the two notions
 * [Stacks Project, Tag 0EQB](https://stacks.math.columbia.edu/tag/0EQB)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe v u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -374,3 +376,4 @@ end LineBundle
 end AlgebraicGeometry.Space
 
 end
+end Stacks

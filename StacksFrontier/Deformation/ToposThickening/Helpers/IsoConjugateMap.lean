@@ -20,9 +20,11 @@ equalities of objects `F₁ = F'₁`, `G₁ = G'₁`, `G'₂ = G₂`, `F₂ = F'
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 variable {C D : Type*} [Category* C] [Category* D] (J : C ⥤ D) {F₁ F'₁ G₁ G'₁ : D}
   {F₂ F'₂ G₂ G'₂ : C}
@@ -31,8 +33,9 @@ variable {C D : Type*} [Category* C] [Category* D] (J : C ⥤ D) {F₁ F'₁ G�
 `J` of `G'₂ = G₂ ≅ F'₂ = F₂`. -/
 def isoConjugateMap (Z₁ : F₁ = F'₁) (ρ₁ : F'₁ ≅ G₁) (c₁ : G₁ = G'₁) (ν' : G'₁ ⟶ J.obj G'₂)
     (c₂ : G'₂ = G₂) (ρ₂ : F'₂ ≅ G₂) (Z₂ : F₂ = F'₂) : F₁ ⟶ J.obj F₂ :=
-  eqToHom Z₁ ≫ ρ₁.hom ≫ eqToHom c₁ ≫ ν' ≫ J.map (eqToHom c₂ ≫ ρ₂.inv ≫ eqToHom Z₂.symm)
+  CategoryTheory.eqToHom Z₁ ≫ ρ₁.hom ≫ CategoryTheory.eqToHom c₁ ≫ ν' ≫ J.map (CategoryTheory.eqToHom c₂ ≫ ρ₂.inv ≫ CategoryTheory.eqToHom Z₂.symm)
 
 end CategoryTheory
 
 end
+end Stacks

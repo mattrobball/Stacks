@@ -25,12 +25,14 @@ mate of an isomorphism along two equivalences is an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ v₃ v₄ u₁ u₂ u₃ u₄
 
-variable {C' : Type u₁} {D' : Type u₂} {C : Type u₃} {D : Type u₄} [Category.{v₁} C']
-  [Category.{v₂} D'] [Category.{v₃} C] [Category.{v₄} D]
+variable {C' : Type u₁} {D' : Type u₂} {C : Type u₃} {D : Type u₄} [CategoryTheory.Category.{v₁} C']
+  [CategoryTheory.Category.{v₂} D'] [CategoryTheory.Category.{v₃} C] [CategoryTheory.Category.{v₄} D]
 
 /-- Let `L ⊣ R` and `L' ⊣ R'` be adjunctions, `β : R ⋙ H ⟶ K ⋙ R'` a natural isomorphism and `G`
 an object of `C'`. Suppose that every object of `D` is isomorphic to `K N'` for some `N'` with
@@ -39,13 +41,13 @@ an object of `C'`. Suppose that every object of `D` is isomorphic to `K N'` for 
 isomorphism. -/
 theorem isIso_homEquiv_symm_map_unit_comp_of_bijective {L : C' ⥤ D'} {R : D' ⥤ C'}
     (adj : L ⊣ R) {L' : C ⥤ D} {R' : D ⥤ C} (adj' : L' ⊣ R') (H : C' ⥤ C) (K : D' ⥤ D)
-    (β : R ⋙ H ⟶ K ⋙ R') [IsIso β] (G : C') (P : D' → Prop)
+    (β : R ⋙ H ⟶ K ⋙ R') [CategoryTheory.IsIso β] (G : C') (P : D' → Prop)
     (hess : ∀ N : D, ∃ N' : D', P N' ∧ Nonempty (K.obj N' ≅ N))
     (hK : ∀ N' : D', P N' → Function.Bijective (fun χ : L.obj G ⟶ N' => K.map χ))
     (hH : ∀ N' : D', P N' → Function.Bijective (fun χ : G ⟶ R.obj N' => H.map χ)) :
-    IsIso ((adj'.homEquiv _ _).symm (H.map (adj.unit.app G) ≫ β.app (L.obj G))) := by
+    CategoryTheory.IsIso ((adj'.homEquiv _ _).symm (H.map (adj.unit.app G) ≫ β.app (L.obj G))) := by
   set θ := H.map (adj.unit.app G) ≫ β.app (L.obj G)
-  rw [isIso_iff_coyoneda_map_bijective]
+  rw [CategoryTheory.isIso_iff_coyoneda_map_bijective]
   intro T
   obtain ⟨N', hN', ⟨e⟩⟩ := hess T
   have hred : Function.Bijective (fun ψ : K.obj (L.obj G) ⟶ K.obj N' =>
@@ -55,11 +57,11 @@ theorem isIso_homEquiv_symm_map_unit_comp_of_bijective {L : C' ⥤ D'} {R : D' �
           (fun χ : L.obj G ⟶ N' => adj.homEquiv _ _ χ) := by
       funext χ
       have hβ := β.naturality χ
-      simp only [Functor.comp_map] at hβ
-      simp only [Function.comp_apply, Adjunction.homEquiv_naturality_right,
-        Equiv.apply_symm_apply, θ, Category.assoc, adj.homEquiv_unit, Functor.map_comp, hβ]
+      simp only [CategoryTheory.Functor.comp_map] at hβ
+      simp only [Function.comp_apply, CategoryTheory.Adjunction.homEquiv_naturality_right,
+        Equiv.apply_symm_apply, θ, CategoryTheory.Category.assoc, adj.homEquiv_unit, CategoryTheory.Functor.map_comp, hβ]
     have h₁ : Function.Bijective (fun χ' : G ⟶ R.obj N' => H.map χ' ≫ β.app N') :=
-      (((asIso (β.app N')).homToEquiv).bijective.comp (hH N' hN') :)
+      (((CategoryTheory.asIso (β.app N')).homToEquiv).bijective.comp (hH N' hN') :)
     have h₂ := h₁.comp (adj.homEquiv G N').bijective
     rw [← hcomp] at h₂
     have h₃ : Function.Bijective (fun ψ : K.obj (L.obj G) ⟶ K.obj N' =>
@@ -75,3 +77,4 @@ theorem isIso_homEquiv_symm_map_unit_comp_of_bijective {L : C' ⥤ D'} {R : D' �
   exact e.homToEquiv.bijective.comp (hred.comp e.symm.homToEquiv.bijective)
 
 end CategoryTheory.Adjunction
+end Stacks

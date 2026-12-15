@@ -876,6 +876,7 @@ purpose:
 
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.SmallEtale.hasDerivedCategory_smallEtaleRingedSite
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
@@ -884,24 +885,25 @@ attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocally
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u d d'
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   [HasDerivedCategory.{d}
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))]
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))]
   [HasDerivedCategory.{d'} (SheafOfModules.{u} (structureSheaf B S hS))]
   (E : DerivedCategory
-    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O)))
+    (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O)))
   (m : ℤ)
 
 /-- **Clause (1) of Stacks 08HE**: the object `E` of `D(𝒪_S)` is `m`-pseudo-coherent, in the
 sense of Stacks 08FT part (3) on the small Zariski ringed site of `S`. -/
 public abbrev IsPseudoCoherentFromZariski : Prop :=
-  S.zariskiRingedSite.IsPseudoCoherentFrom E m
+  (AlgebraicGeometry.Scheme.zariskiRingedSite S).IsPseudoCoherentFrom E m
 
 /-- **Clause (2) of Stacks 08HE**: the pullback `ε^*E` of `E` along the morphism of ringed sites
 `ε : (S_étale, 𝒪) ⟶ (S_Zar, 𝒪_S)` of Stacks 08H7 is `m`-pseudo-coherent on the small étale site
@@ -915,7 +917,7 @@ is the sense in which `ε` "is flat hence defines a pullback on complexes of mod
 public abbrev IsPseudoCoherentFromSmallEtale : Prop :=
   (smallEtaleRingedSite B S hS).IsPseudoCoherentFrom
     ((@Functor.mapDerivedCategory.{d, d'}
-      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O))
+      (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf (AlgebraicGeometry.Scheme.zariskiRingedSite S).O))
       _ _ inferInstance (SheafOfModules.{u} (structureSheaf B S hS)) _ _ inferInstance
       (associatedModuleOfSheaf B S hS)
       (inferInstance : (associatedModuleOfSheaf B S hS).Additive)
@@ -966,3 +968,4 @@ public theorem pseudoCoherentIff_of_imp
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

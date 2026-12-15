@@ -40,7 +40,8 @@ so that the standard API of `CategoryTheory.Over` applies directly.
 
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+namespace Stacks
+open _root_.CategoryTheory _root_.IsLocalRing
 
 namespace Deformation.Examples
 
@@ -170,3 +171,4 @@ public abbrev deformationCategory {Λ : Type u} {k : Type w}
 end ProjectiveGradedAlgebra
 
 end Deformation.Examples
+end Stacks

@@ -69,15 +69,17 @@ big fppf category over `S` and an object of the big affine fppf category over `S
 * [Stacks Project, Tag 025Z](https://stacks.math.columbia.edu/tag/025Z)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A presheaf on the big fppf category over `S` is an *affine* algebraic space when it is
 isomorphic to the presheaf represented by an object of the site whose underlying scheme is
@@ -90,12 +92,12 @@ Many predicates of this library share this signature; the nearest,
 `AlgebraicGeometry.IsAffine`, so the two are not interchangeable. -/
 abbrev IsAffineSpace (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Prop :=
   ∃ T : BigFppfOver B S hS,
-    IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (F ≅ yoneda.obj T)
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T) ∧ Nonempty (F ≅ yoneda.obj T)
 
 /-- The presheaf represented by an object of the big fppf site of `S` with affine underlying
 scheme is an affine algebraic space. -/
 theorem isAffineSpace_yoneda (T : BigFppfOver B S hS)
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
+    (hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj T)) :
     IsAffineSpace B S hS (yoneda.obj T) :=
   ⟨T, hT, ⟨Iso.refl _⟩⟩
 
@@ -120,18 +122,18 @@ chart, and an affine scheme is quasi-compact. -/
 theorem IsAffineSpace.isQuasiCompactSpace {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (h : IsAffineSpace B S hS F) : IsQuasiCompactSpace B S hS F := by
   obtain ⟨T, hT, ⟨e⟩⟩ := h
-  have hP (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] [P.IsMultiplicative] :
+  have hP (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange] [P.IsMultiplicative] :
       (P.inverseImage (BigFppfOver.toScheme B S hS)).ContainsIdentities ∧
         (P.inverseImage (BigFppfOver.toScheme B S hS)).RespectsIso :=
     ⟨MorphismProperty.ContainsIdentities.inverseImage _,
       MorphismProperty.RespectsIso.inverseImage _ _⟩
-  have := (hP (@Surjective.{u})).1
-  have := (hP (@Surjective.{u})).2
-  have := (hP (@Etale.{u})).1
-  have := (hP (@Etale.{u})).2
+  have := (hP (@AlgebraicGeometry.Surjective.{u})).1
+  have := (hP (@AlgebraicGeometry.Surjective.{u})).2
+  have := (hP (@AlgebraicGeometry.Etale.{u})).1
+  have := (hP (@AlgebraicGeometry.Etale.{u})).2
   have := hT
-  exact ⟨T, e.inv, inferInstance, MorphismProperty.presheaf_of_isIso _ e.inv,
-    isEtale_of_presheaf_etale B S hS (MorphismProperty.presheaf_of_isIso _ e.inv)⟩
+  exact ⟨T, e.inv, inferInstance, CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.inv,
+    isEtale_of_presheaf_etale B S hS (CategoryTheory.MorphismProperty.presheaf_of_isIso _ e.inv)⟩
 
 /-- A finite morphism of algebraic spaces is affine: the representing object its definition
 provides over an affine test object is affine, and its finiteness is not needed. -/
@@ -161,3 +163,4 @@ theorem IsFinite.isAffineSpace_source {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type
 end AlgebraicGeometry.Space
 
 end
+end Stacks

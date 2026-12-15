@@ -88,7 +88,7 @@ theorem finite_localCohomology_globalSections_of_isFiniteLocallyFree_restrict (A
     (F : (Spec (CommRingCat.of A)).Modules) [F.IsQuasicoherent]
     (hMfin : Module.Finite A ((moduleSpecΓFunctor (R := CommRingCat.of A)).obj F))
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A)
-    (hFL : Scheme.Modules.IsFiniteLocallyFree
+    (hFL : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       (F.restrict (Stacks.Divisors.puncturedSpectrum A).ι))
     (i : ℕ) (hi : i ≤ 2) :
     Module.Finite A (Stacks.LocalCohomology.localCohomologyWithSupportIn.{u, 0} A
@@ -109,9 +109,9 @@ theorem finite_localCohomology_globalSections_of_isFiniteLocallyFree_restrict (A
     exact finite_of_subsingleton A _
   -- `F` is the tilde of its global sections, so that tilde is finite locally free on `U`
   have hiso : IsIso F.fromTildeΓ := Scheme.Modules.isIso_fromTildeΓ_of_isQuasicoherent F
-  have hU : Scheme.Modules.IsFiniteLocallyFree
+  have hU : AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree
       ((tilde M).restrict (Stacks.Divisors.puncturedSpectrum A).ι) :=
-    Scheme.Modules.IsFiniteLocallyFree.of_iso
+    AlgebraicGeometry.Scheme.Modules.IsFiniteLocallyFree.of_iso
       ((Scheme.Modules.restrictFunctor (Stacks.Divisors.puncturedSpectrum A).ι).mapIso
         (@asIso _ _ _ _ F.fromTildeΓ hiso).symm) hFL
   -- the hypothesis Tag 0BPY asks of the module

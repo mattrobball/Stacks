@@ -13,20 +13,22 @@ composition law of the restriction (`restrictionComp`, `restrictionCompForGroupo
 the computation of the source, target and underlying arrow of a composite.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace GroupoidInAlgebraicSpaces
 
 /-- A section over `T` of the arrow space of a restriction, unpacked: an arrow of `G` together
 with a lift along `g` of each of its two endpoints. -/
 public structure RestrictionArrowData
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -43,7 +45,7 @@ public structure RestrictionArrowData
 /-- Such a datum is determined by its arrow and its two lifts; the two compatibilities it
 carries are propositions. -/
 public theorem RestrictionArrowData.ext
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     {G : GroupoidInAlgebraicSpaces C S hS B}
     {U' : AlgebraicSpaces C S hS} {g : U' ⟶ G.objects}
@@ -64,7 +66,7 @@ public theorem RestrictionArrowData.ext
 /-- Sections over `T` of the arrow space of the restriction are precisely the data of an arrow
 of `G` with a lift of each endpoint. -/
 public noncomputable def restrictionArrowDataEquiv
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -124,7 +126,7 @@ public noncomputable def restrictionArrowDataEquiv
 
 /-- The source lift of `restrictionArrowDataEquiv` is the source map of the restriction. -/
 public theorem restrictionArrowDataEquiv_source
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -148,7 +150,7 @@ public theorem restrictionArrowDataEquiv_source
 
 /-- The target lift of `restrictionArrowDataEquiv` is the target map of the restriction. -/
 public theorem restrictionArrowDataEquiv_target
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -172,7 +174,7 @@ public theorem restrictionArrowDataEquiv_target
 
 /-- The arrow of `restrictionArrowDataEquiv` is the canonical map to the original arrows. -/
 public theorem restrictionArrowDataEquiv_arrow
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -199,7 +201,7 @@ public theorem restrictionArrowDataEquiv_arrow
 precisely the sections of the restricted arrow space having those two sections as source and
 target.  This is pointwise full faithfulness of the canonical morphism, in equivalence form. -/
 public noncomputable def restrictionHomEquiv
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -266,7 +268,7 @@ public noncomputable def restrictionHomEquiv
 /-- The composition law of a restriction, together with the composite arrow of `G` underlying
 it and the three identities pinning both down. -/
 public structure RestrictionCompositionData
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) where
@@ -287,7 +289,7 @@ public structure RestrictionCompositionData
 /-- The composition law of a restriction exists: compose the two underlying arrows in `G` and
 lift the result along the two fibre-product squares defining the restricted arrow space. -/
 public noncomputable def restrictionCompositionData
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -456,7 +458,7 @@ public noncomputable def restrictionCompositionData
 
 /-- The composition law of a restriction. -/
 public noncomputable def restrictionComp
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -465,7 +467,7 @@ public noncomputable def restrictionComp
 
 /-- Evaluating an equality of composites of morphisms of algebraic spaces at a section. -/
 private theorem hom_app_app_of_comp_eq
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {X Y Z : AlgebraicSpaces C S hS} {f : X ⟶ Y} {g : Y ⟶ Z} {h : X ⟶ Z}
     (e : f ≫ g = h) (T : (BigFppfOver C S hS)ᵒᵖ) (z : X.obj.obj T) :
     g.hom.app T (f.hom.app T z) = h.hom.app T z := by
@@ -474,7 +476,7 @@ private theorem hom_app_app_of_comp_eq
 /-- The source of a composite section of the restricted arrow space is the source of the
 section composed first. -/
 public theorem restrictionCompositionData_hom_source_app
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -490,7 +492,7 @@ public theorem restrictionCompositionData_hom_source_app
 /-- The target of a composite section of the restricted arrow space is the target of the
 section composed last. -/
 public theorem restrictionCompositionData_hom_target_app
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -505,7 +507,7 @@ public theorem restrictionCompositionData_hom_target_app
 
 /-- The arrow of `G` underlying a composite section of the restricted arrow space. -/
 public theorem restrictionCompositionData_hom_arrow_app
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -519,7 +521,7 @@ public theorem restrictionCompositionData_hom_arrow_app
 
 /-- That underlying arrow is the composite in `G` of the two underlying arrows. -/
 public theorem restrictionCompositionData_underlying_comp_app
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects)
@@ -558,7 +560,7 @@ public theorem restrictionCompositionData_underlying_comp_app
 /-- The composition law of a restriction, at the shape the `comp` field of
 `AlgebraicGeometry.GroupoidInAlgebraicSpaces` expects. -/
 public noncomputable abbrev restrictionCompForGroupoid
-    {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
+    {C : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : C.Contains S}
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {U' : AlgebraicSpaces C S hS} (g : U' ⟶ G.objects) :
@@ -570,3 +572,4 @@ end GroupoidInAlgebraicSpaces
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,13 +53,15 @@ the two canonical maps are, which is what Stacks 0F76 asserts.
 * [Stacks Project, Tag 0F74](https://stacks.math.columbia.edu/tag/0F74)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 
 universe u v
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 section CompSections
 
@@ -280,13 +282,13 @@ section Transport
 
 variable (k : Type u) [Field k] (B : BigEtaleSite.{u}) {X Q₁ Q₂ : B.Scheme} (e : Q₁ ⟶ Q₂)
   [IsIso e] (a₂ : Q₂ ⟶ X) (a₁ : Q₁ ⟶ X) (ha : e ≫ a₂ = a₁)
-  (b₂ : Q₂.obj ⟶ Spec (.of k)) [IsSeparated b₂] [LocallyOfFiniteType b₂]
-  (b₁ : Q₁.obj ⟶ Spec (.of k)) [LocallyOfFiniteType b₁] (hb : B.inclusion.map e ≫ b₂ = b₁)
+  (b₂ : Q₂.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsSeparated b₂] [AlgebraicGeometry.LocallyOfFiniteType b₂]
+  (b₁ : Q₁.obj ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType b₁] (hb : B.inclusion.map e ≫ b₂ = b₁)
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- Compactly supported sections along equal structure morphisms coincide. -/
-public def compactlySupportedSectionsCongr (Q : B.Scheme) {m m' : Q.obj ⟶ Spec (.of k)}
-    [LocallyOfFiniteType m] [LocallyOfFiniteType m'] (h : m = m')
+public def compactlySupportedSectionsCongr (Q : B.Scheme) {m m' : Q.obj ⟶ AlgebraicGeometry.Spec (.of k)}
+    [AlgebraicGeometry.LocallyOfFiniteType m] [AlgebraicGeometry.LocallyOfFiniteType m'] (h : m = m')
     (G : Sheaf (SmallEtale.topology B Q.obj Q.property) AddCommGrpCat.{v}) :
     compactlySupportedSections k Q.obj m B Q.property G ≃+
       compactlySupportedSections k Q.obj m' B Q.property G :=
@@ -305,7 +307,7 @@ public def compactlySupportedSectionsPullbackIso :
   let φ := compactlySupportedSections_openInclusion k B e b₂ G
   have hsurj : Function.Surjective φ.val := fun t =>
     (exists_compactlySupportedSections_openInclusion_eq k B e b₂ G t).2 fun x _ =>
-      Surjective.surj (f := B.inclusion.map e) x
+      AlgebraicGeometry.Surjective.surj (f := B.inclusion.map e) x
   (AddEquiv.ofBijective φ.val ⟨φ.property.1, hsurj⟩).symm.trans
     ((compactlySupportedSectionsMapIso k B Q₁ (B.inclusion.map e ≫ b₂)
       ((smallEtaleSheafPullbackFactoredCompIso B Q₁ Q₂ X e a₂ a₁ ha
@@ -333,7 +335,7 @@ public theorem compactlySupportedSectionsPullbackIso_apply
   let φ := compactlySupportedSections_openInclusion k B e b₂ G
   have hsurj : Function.Surjective φ.val := fun t =>
     (exists_compactlySupportedSections_openInclusion_eq k B e b₂ G t).2 fun x _ =>
-      Surjective.surj (f := B.inclusion.map e) x
+      AlgebraicGeometry.Surjective.surj (f := B.inclusion.map e) x
   let Φ := AddEquiv.ofBijective φ.val ⟨φ.property.1, hsurj⟩
   have hcomp : (baseChangeFinalIso B e).inv ≫
       (SmallEtale.finalIsTerminal B Q₁.obj Q₁.property).from
@@ -359,7 +361,7 @@ section Stalk
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f')]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
   (t : GeometricPoint Y'.obj)
 
@@ -401,15 +403,15 @@ variable (ht : B.Contains t.source)
 
 /-- The structure morphism of a geometric fibre of a separated morphism is separated, being a
 base change of it. -/
-public instance isSeparated_geometricFibreStruct [IsSeparated (B.inclusion.map f)]
+public instance isSeparated_geometricFibreStruct [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
     (y : GeometricPoint Y.obj) (hy : B.Contains y.source) :
-    IsSeparated (B.inclusion.map (geometricFibreStruct B f y hy)) :=
+    AlgebraicGeometry.IsSeparated (B.inclusion.map (geometricFibreStruct B f y hy)) :=
   MorphismProperty.of_isPullback
     ((IsPullback.of_hasPullback f (geometricPointHom B y hy)).map B.inclusion) inferInstance
 
 /-- The bijection `H⁰_c(X_{g ∘ ȳ'}, F) ≅ H⁰_c(X'_{ȳ'}, F)` of pulling back along the comparison of
 geometric fibres, Stacks 0F74 for that isomorphism. -/
-public def geometricFibreCompactSectionsEquiv [IsSeparated (B.inclusion.map f)] :
+public def geometricFibreCompactSectionsEquiv [AlgebraicGeometry.IsSeparated (B.inclusion.map f)] :
     geometricFibreCompactSections B f (t.map (B.inclusion.map g)) ht F ≃+
       compactlySupportedSections t.residueField (geometricFibreObj B f' t ht).obj
         (B.inclusion.map (geometricFibreStruct B f' t ht)) B (geometricFibreObj B f' t ht).property
@@ -426,7 +428,7 @@ public def geometricFibreCompactSectionsEquiv [IsSeparated (B.inclusion.map f)] 
 /-- The underlying section of the image of `s` under `geometricFibreCompactSectionsEquiv` is the
 pullback of `s` along the comparison of geometric fibres, followed by the comparison of iterated
 inverse images. -/
-public theorem geometricFibreCompactSectionsEquiv_apply [IsSeparated (B.inclusion.map f)]
+public theorem geometricFibreCompactSectionsEquiv_apply [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
     (s : geometricFibreCompactSections B f (t.map (B.inclusion.map g)) ht F) :
     haveI :=
       AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B
@@ -494,7 +496,7 @@ public theorem geometricFibreCompSectionsEquiv_apply
 through the identification of the stalk of an inverse image, the comparison of the geometric
 fibres, and the comparison of iterated inverse images. -/
 public theorem fShriekStalkToCompactSections_properSupportBaseChange
-    [IsSeparated (B.inclusion.map f)]
+    [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
     (z : ↑(etaleStalk B Y.obj Y.property (t.map (B.inclusion.map g))
       ((properSupportFunctor B f).obj F).obj)) :
     haveI :=
@@ -566,7 +568,7 @@ public theorem fShriekStalkToCompactSections_properSupportBaseChange
 /-- **Stacks 0F55** on the stalk at a geometric point `ȳ'` whose spectrum lies in the site: the
 stalk of the base-change map is an isomorphism as soon as the canonical maps of Stacks 0F76 for
 `f` at `g ∘ ȳ'` and for `f'` at `ȳ'` are bijective. -/
-public theorem isIso_stalk_properSupportBaseChange [IsSeparated (B.inclusion.map f)]
+public theorem isIso_stalk_properSupportBaseChange [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
     (hc : Function.Bijective (fShriekStalkToCompactSections B f (t.map (B.inclusion.map g)) ht F))
     (hc' : Function.Bijective
       (fShriekStalkToCompactSections B f' t ht ((abPullback.{u, v} B p).obj F))) :
@@ -601,8 +603,8 @@ section Global
 
 variable (B : BigEtaleSite.{u}) {X Y X' Y' : B.Scheme}
   (p : X' ⟶ X) (f' : X' ⟶ Y') (f : X ⟶ Y) (g : Y' ⟶ Y) (sq : IsPullback p f' f g)
-  [LocallyOfFiniteType (B.inclusion.map f)] [LocallyOfFiniteType (B.inclusion.map f')]
-  [IsSeparated (B.inclusion.map f)]
+  [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f)] [AlgebraicGeometry.LocallyOfFiniteType (B.inclusion.map f')]
+  [AlgebraicGeometry.IsSeparated (B.inclusion.map f)]
   (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) v})
 
 /-- **Stacks 0F55**, the reduction to Stacks 0F76: the base-change map `g⁻¹f_!F ⟶ f'_!(p⁻¹F)` is
@@ -624,3 +626,4 @@ end Global
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

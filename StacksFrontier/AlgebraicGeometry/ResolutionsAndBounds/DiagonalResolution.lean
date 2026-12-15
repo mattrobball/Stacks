@@ -36,21 +36,23 @@ the same statement applies to it and the construction can be repeated indefinite
 * [Stacks Project, Tag 087T](https://stacks.math.columbia.edu/tag/087T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (R : Type u) [CommRing R] [IsNoetherianRing R] {X : Scheme.{u}}
-  (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] [QuasiCompact f] [HasResolutionProperty X]
+variable (R : Type u) [CommRing R] [IsNoetherianRing R] {X : AlgebraicGeometry.Scheme.{u}}
+  (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f] [HasResolutionProperty X]
 
 /-- **A coherent module on `X ×_R X` is covered by an external tensor product of finite locally
 free modules.** This is [Stacks, Tag 0FZ0] for the two factors of `X ×_R X`, packaged as the
 covering datum from which a resolution of the diagonal is assembled. -/
-theorem nonempty_externalTensorCover (M : (pullback f f).Modules) (hM : M.IsCoherent) :
+theorem nonempty_externalTensorCover (M : (Limits.pullback f f).Modules) (hM : (Root.SheafOfModules.IsCoherent M)) :
     Nonempty (ExternalTensorCover f M) := by
   have := hM
   obtain ⟨E, G, hE, hG, q, hq⟩ := exists_externalTensorProduct_epi R f f M
@@ -64,12 +66,12 @@ diagonal `Δ : X ⟶ X ×_R X` admits a resolution
 
 by external tensor products of finite locally free `𝒪_X`-modules. -/
 @[stacks 0FZ2]
-theorem exists_diagonalResolution [IsSeparated f] :
-    ∃ (C : ChainComplex (pullback f f).Modules ℕ) (E G : ℕ → X.Modules)
+theorem exists_diagonalResolution [AlgebraicGeometry.IsSeparated f] :
+    ∃ (C : ChainComplex (Limits.pullback f f).Modules ℕ) (E G : ℕ → X.Modules)
       (_ : ∀ i, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (E i))
       (_ : ∀ i, SheafOfModules.IsFiniteLocallyFree (R := X.ringCatSheaf) (G i))
       (_ : C.X 0 ≅
-        (Scheme.Modules.pushforward (pullback.diagonal f)).obj (SheafOfModules.unit _))
+        (AlgebraicGeometry.Scheme.Modules.pushforward (pullback.diagonal f)).obj (SheafOfModules.unit _))
       (_ : ∀ i, C.X (i + 1) ≅ externalTensorProduct f f (E i) (G i)),
       C.Acyclic := by
   obtain ⟨r⟩ := nonempty_diagonalResolution_of_externalTensorCovers f
@@ -80,3 +82,4 @@ theorem exists_diagonalResolution [IsSeparated f] :
 end AlgebraicGeometry
 
 end
+end Stacks

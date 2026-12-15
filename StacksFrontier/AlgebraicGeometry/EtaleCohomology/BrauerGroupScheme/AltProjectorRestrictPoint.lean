@@ -63,7 +63,7 @@ alternating projector is invariant by `Matrix.map_altProj`) and a tensor of poin
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry TopologicalSpace
+open CategoryTheory CategoryTheory.Limits MonoidalCategory _root_.Stacks.CategoryTheory.MonoidalCategory AlgebraicGeometry TopologicalSpace
 open Stacks.SheafOfModules
 
 universe u
@@ -76,8 +76,8 @@ variable {C : Type*} {D : Type*} [Category C] [Category D] [MonoidalCategory C]
   [MonoidalCategory D] (F : C ⥤ D)
 
 /-- **A transported point is natural in the monoid object.** -/
-theorem mapPoint_comp [F.LaxMonoidal] {A B : Mon C} (p : 𝟙_ C ⟶ A.X) (g : A ⟶ B) :
-    mapPoint F (C := B) (p ≫ g.hom) = mapPoint F (C := A) p ≫ (F.mapMon.map g).hom := by
+theorem _root_.Stacks.CategoryTheory.Mon.mapPoint_comp [F.LaxMonoidal] {A B : Mon C} (p : 𝟙_ C ⟶ A.X) (g : A ⟶ B) :
+    Stacks.CategoryTheory.Mon.mapPoint F (C := B) (p ≫ g.hom) = Stacks.CategoryTheory.Mon.mapPoint F (C := A) p ≫ (F.mapMon.map g).hom := by
   change Functor.LaxMonoidal.ε F ≫ F.map (p ≫ g.hom)
     = (Functor.LaxMonoidal.ε F ≫ F.map p) ≫ F.map g.hom
   rw [Functor.map_comp, Category.assoc]
@@ -85,10 +85,10 @@ theorem mapPoint_comp [F.LaxMonoidal] {A B : Mon C} (p : 𝟙_ C ⟶ A.X) (g : A
 /-- **A transported multiple of a point is the transported multiple of the transported point**:
 the scalars, i.e. the endomorphisms of the monoidal unit, are transported by conjugating with the
 unit comparison of the functor. -/
-theorem mapPoint_unit_comp [F.Monoidal] {A : Mon C} (a : 𝟙_ C ⟶ 𝟙_ C) (p : 𝟙_ C ⟶ A.X) :
-    mapPoint F (C := A) (a ≫ p)
+theorem _root_.Stacks.CategoryTheory.Mon.mapPoint_unit_comp [F.Monoidal] {A : Mon C} (a : 𝟙_ C ⟶ 𝟙_ C) (p : 𝟙_ C ⟶ A.X) :
+    Stacks.CategoryTheory.Mon.mapPoint F (C := A) (a ≫ p)
       = (Functor.LaxMonoidal.ε F ≫ F.map a ≫ (Functor.Monoidal.εIso F).inv) ≫
-        mapPoint F (C := A) p := by
+        Stacks.CategoryTheory.Mon.mapPoint F (C := A) p := by
   have hh : Functor.LaxMonoidal.ε F = (Functor.Monoidal.εIso F).hom := rfl
   change Functor.LaxMonoidal.ε F ≫ F.map (a ≫ p)
     = (Functor.LaxMonoidal.ε F ≫ F.map a ≫ (Functor.Monoidal.εIso F).inv) ≫
@@ -114,7 +114,7 @@ def freeEndAlgebraPullbackIso {V T : Scheme.{u}} (ρ : V ⟶ T) (I : Type u) [Fi
     (algebraPullback ρ).obj (endAlgebra (freeModule T I)) ≅ endAlgebra (freeModule V I) :=
   letI : HasRightDual (freeModule T I) :=
     (nonempty_hasRightDual_of_isFiniteLocallyFree (isFiniteLocallyFree_free I)).some
-  asIso (MonoidalClosed.internalEndFunctorHom (modulePullback ρ) (freeModule T I)) ≪≫
+  asIso (CategoryTheory.MonoidalClosed.internalEndFunctorHom (modulePullback ρ) (freeModule T I)) ≪≫
     endAlgebraCongr (modulePullbackFreeIso ρ I)
 
 /-- **The pullback of a matrix algebra is a matrix algebra**, canonically. -/
@@ -125,22 +125,22 @@ abbrev matrixAlgebraPullbackIso {V T : Scheme.{u}} (ρ : V ⟶ T) (d : ℕ) :
 /-- **A pullback carries the matrix units to the matrix units.** -/
 theorem mapPoint_matIncl {V T : Scheme.{u}} (ρ : V ⟶ T) {I : Type u} [Fintype I]
     [DecidableEq I] (k : I × I) :
-    Mon.mapPoint (modulePullback ρ) (C := endAlgebra (freeModule T I))
+    CategoryTheory.Mon.mapPoint (modulePullback ρ) (C := endAlgebra (freeModule T I))
         (matIncl (S := T) k) ≫ (freeEndAlgebraPullbackIso ρ I).hom.hom
       = matIncl (S := V) k := by
   have hhom : (freeEndAlgebraPullbackIso ρ I).hom.hom
-      = MonoidalClosed.ihomFunctorComparison (modulePullback ρ) (freeModule T I)
+      = CategoryTheory.MonoidalClosed.ihomFunctorComparison (modulePullback ρ) (freeModule T I)
           (freeModule T I) ≫
-        (MonoidalClosed.internalEndCongr (modulePullbackFreeIso ρ I)).hom.hom := rfl
-  have h1 := Mon.mapPoint_curry' (modulePullback ρ)
+        (CategoryTheory.MonoidalClosed.internalEndCongr (modulePullbackFreeIso ρ I)).hom.hom := rfl
+  have h1 := CategoryTheory.Mon.mapPoint_curry' (modulePullback ρ)
     (MonoidalClosed.uncurry' (matIncl (S := T) k))
   rw [MonoidalClosed.curry'_uncurry'] at h1
-  refine Eq.trans (congrArg (fun z => Mon.mapPoint (modulePullback ρ)
+  refine Eq.trans (congrArg (fun z => CategoryTheory.Mon.mapPoint (modulePullback ρ)
       (C := endAlgebra (freeModule T I)) (matIncl (S := T) k) ≫ z) hhom) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine Eq.trans (congrArg
-    (fun z => z ≫ (MonoidalClosed.internalEndCongr (modulePullbackFreeIso ρ I)).hom.hom) h1) ?_
-  refine Eq.trans (MonoidalClosed.curry'_comp_internalEndCongr_hom _ _) ?_
+    (fun z => z ≫ (CategoryTheory.MonoidalClosed.internalEndCongr (modulePullbackFreeIso ρ I)).hom.hom) h1) ?_
+  refine Eq.trans (CategoryTheory.MonoidalClosed.curry'_comp_internalEndCongr_hom _ _) ?_
   refine Eq.trans (congrArg MonoidalClosed.curry'
     (conj_modulePullbackFreeIso_uncurry'_matIncl ρ k)) ?_
   exact MonoidalClosed.curry'_uncurry' _
@@ -161,7 +161,7 @@ theorem restrictPoint_eq_mapPoint {V T S : Scheme.{u}} (ρ : V ⟶ T) (φ : T �
     (w : ρ ≫ φ = ψ) (B : AlgebraSheaf S)
     (x : 𝟙_ (ModuleSheaf T) ⟶ ((algebraPullback φ).obj B).X) :
     AlgebraicGeometry.restrictPoint ρ φ ψ w x
-      = Mon.mapPoint (modulePullback ρ) (C := (algebraPullback φ).obj B) x ≫
+      = CategoryTheory.Mon.mapPoint (modulePullback ρ) (C := (algebraPullback φ).obj B) x ≫
         (algebraRestrictIso ρ φ ψ w B).hom.hom := by
   subst w
   change Functor.LaxMonoidal.ε (modulePullback ρ) ≫ (modulePullback ρ).map x ≫
@@ -180,7 +180,7 @@ theorem restrictPoint_comp_left {V T S : Scheme.{u}} (ρ : V ⟶ T) (φ : T ⟶ 
       = (unitEndPullbackHom ρ (End.of a)).asHom ≫ AlgebraicGeometry.restrictPoint ρ φ ψ w x := by
   refine Eq.trans (restrictPoint_eq_mapPoint ρ φ ψ w B _) ?_
   refine Eq.trans (congrArg (fun z => z ≫ (algebraRestrictIso ρ φ ψ w B).hom.hom)
-    (Mon.mapPoint_unit_comp (modulePullback ρ) a x)) ?_
+    (CategoryTheory.Mon.mapPoint_unit_comp (modulePullback ρ) a x)) ?_
   refine Eq.trans (Category.assoc _ _ _) ?_
   exact congrArg (fun z => (unitEndPullbackHom ρ (End.of a)).asHom ≫ z)
     (restrictPoint_eq_mapPoint ρ φ ψ w B x).symm
@@ -202,7 +202,7 @@ theorem restrictPoint_matIncl_comp {V T S : Scheme.{u}} (ρ : V ⟶ T) (φ : T �
     (k : ULift.{u, 0} (Fin d) × ULift.{u, 0} (Fin d)) :
     AlgebraicGeometry.restrictPoint ρ φ ψ w (matIncl (S := T) k ≫ M.inv.hom)
       = matIncl (S := V) k ≫ (restrictTriv ρ φ ψ w M).inv.hom := by
-  have hmp : Mon.mapPoint (modulePullback ρ) (C := matrixAlgebra T d) (matIncl (S := T) k)
+  have hmp : CategoryTheory.Mon.mapPoint (modulePullback ρ) (C := matrixAlgebra T d) (matIncl (S := T) k)
       = matIncl (S := V) k ≫ (matrixAlgebraPullbackIso ρ d).inv.hom := by
     have hid : (matrixAlgebraPullbackIso ρ d).hom.hom ≫
         (matrixAlgebraPullbackIso ρ d).inv.hom = 𝟙 _ :=
@@ -211,7 +211,7 @@ theorem restrictPoint_matIncl_comp {V T S : Scheme.{u}} (ρ : V ⟶ T) (φ : T �
       Category.comp_id]
   refine Eq.trans (restrictPoint_eq_mapPoint ρ φ ψ w B _) ?_
   refine Eq.trans (congrArg (fun z => z ≫ (algebraRestrictIso ρ φ ψ w B).hom.hom)
-    (Mon.mapPoint_comp (modulePullback ρ) (matIncl (S := T) k) M.inv)) ?_
+    (CategoryTheory.Mon.mapPoint_comp (modulePullback ρ) (matIncl (S := T) k) M.inv)) ?_
   refine Eq.trans (congrArg (fun z => (z ≫ ((algebraPullback ρ).map M.inv).hom) ≫
     (algebraRestrictIso ρ φ ψ w B).hom.hom) hmp) ?_
   change ((matIncl (S := V) k ≫ (matrixAlgebraPullbackIso ρ d).inv.hom) ≫

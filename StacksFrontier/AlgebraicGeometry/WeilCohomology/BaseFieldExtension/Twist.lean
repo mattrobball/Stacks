@@ -51,7 +51,7 @@ variable (Φ : FieldExtensionComparison 𝔇 𝔇')
 `κ'(x') = u^n ψ(1 ⊗ κ(x))`. -/
 def twist (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ)
     (x : tateTwist F 𝔇.tate (𝔇.H X) n) :
-    tateTwist F' 𝔇'.tate (𝔇'.H ((baseChange k k').obj X)) n :=
+    tateTwist F' 𝔇'.tate (𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)) n :=
   (𝔇'.κ _ n).symm (Φ.tateUnit ^ n • Φ.ρ X (𝔇.κ X n x))
 
 variable (X : (SmoothProjectiveScheme k).FullSubcategory)
@@ -63,7 +63,7 @@ theorem κ_twist (n : ℤ) (x : tateTwist F 𝔇.tate (𝔇.H X) n) :
 
 /-- To identify `Φ.twist X n x` with `y`, it suffices to compare coordinates. -/
 private theorem twist_eq_of_κ_eq {n : ℤ} {x : tateTwist F 𝔇.tate (𝔇.H X) n}
-    {y : tateTwist F' 𝔇'.tate (𝔇'.H ((baseChange k k').obj X)) n}
+    {y : tateTwist F' 𝔇'.tate (𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)) n}
     (h : Φ.tateUnit ^ n • Φ.ρ X (𝔇.κ X n x) = 𝔇'.κ _ n y) : Φ.twist X n x = y :=
   (𝔇'.κ _ n).injective (by rw [κ_twist, h])
 
@@ -107,12 +107,12 @@ theorem twist_sum (n : ℤ) {ι : Type*} (s : Finset ι) (x : ι → tateTwist F
 
 /-- `ρ` preserves the grading. -/
 theorem ρ_mem_grade (n : ℤ) (v : 𝔇.H X) (hv : v ∈ 𝔇.grade X n) :
-    Φ.ρ X v ∈ 𝔇'.grade ((baseChange k k').obj X) n :=
+    Φ.ρ X v ∈ 𝔇'.grade ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X) n :=
   Φ.iso_grade X n v hv
 
 /-- `ρ` commutes with pullbacks. -/
 theorem ρ_pull {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) (v : 𝔇.H Y) :
-    Φ.ρ X (𝔇.pull f v) = 𝔇'.pull ((baseChange k k').map f) (Φ.ρ Y v) :=
+    Φ.ρ X (𝔇.pull f v) = 𝔇'.pull ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f) (Φ.ρ Y v) :=
   Φ.iso_natural f v
 
 /-- **At `n = 1` the comparison of twists is that of first twists.** -/
@@ -125,7 +125,7 @@ theorem twist_one_eq_twistOne (x : tateTwist F 𝔇.tate (𝔇.H X) 1) :
 /-- The comparison of twists commutes with pullbacks. -/
 theorem twist_pullTw {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y) (n : ℤ)
     (x : tateTwist F 𝔇.tate (𝔇.H Y) n) :
-    Φ.twist X n (𝔇.pullTw f n x) = 𝔇'.pullTw ((baseChange k k').map f) n (Φ.twist Y n x) := by
+    Φ.twist X n (𝔇.pullTw f n x) = 𝔇'.pullTw ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').map f) n (Φ.twist Y n x) := by
   apply twist_eq_of_κ_eq
   rw [FirstChernClassData.κ_pullTw, FirstChernClassData.κ_pullTw, κ_twist, map_smul,
     ρ_pull]
@@ -146,7 +146,7 @@ theorem twist_unitTw : Φ.twist X 0 (𝔇.unitTw X) = 𝔇'.unitTw _ := by
 
 /-- The comparison of twists applied degreewise to a family `(a_n)_{n ≥ 0}`. -/
 def twistFamily (a : ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n) :
-    ∀ n : ℕ, tateTwist F' 𝔇'.tate (𝔇'.H ((baseChange k k').obj X)) n :=
+    ∀ n : ℕ, tateTwist F' 𝔇'.tate (𝔇'.H ((WeilCohomology.SmoothProjectiveScheme.baseChange k k').obj X)) n :=
   fun n => Φ.twist X n (a n)
 
 /-- The coordinate formula `κ'(x') = u^n ρ(κ(x))` for a natural number `n`. -/

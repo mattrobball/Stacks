@@ -33,44 +33,46 @@ schemes it is also unchanged by composing the morphism with an isomorphism.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Flatness over the target transfers along an isomorphism of modules on a ringed space. -/
-public lemma isFlatOver_of_moduleIso {X Y : RingedSpace.{u}} (f : X ⟶ Y)
+public lemma isFlatOver_of_moduleIso {X Y : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ Y)
     {F G : SheafOfModules.{u} (structureSheafRing X)} (e : F ≅ G)
     (hF : IsFlatOver f F) : IsFlatOver f G :=
   fun x ↦ isFlatOverAt_of_moduleIso f e x (hF x)
 
 /-- The comparison isomorphism between the pullback of sheaves of modules along a composite of
 morphisms of schemes and the composite of the two pullbacks. -/
-public noncomputable def schemeModulePullbackCompIso {X Y Z : Scheme.{u}}
+public noncomputable def schemeModulePullbackCompIso {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Y ⟶ Z) :
     RingedSpaceModuleAdjunction.modulePullback g.toLRSHom.toShHom ⋙
         RingedSpaceModuleAdjunction.modulePullback f.toLRSHom.toShHom ≅
       RingedSpaceModuleAdjunction.modulePullback (f ≫ g).toLRSHom.toShHom := by
-  change (_root_.pullback g.toLRSHom.toShHom ⋙ _root_.pullback f.toLRSHom.toShHom) ≅
-    _root_.pullback (f.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
-  exact (_root_.pullbackComp f.toLRSHom.toShHom g.toLRSHom.toShHom).symm
+  change (Stacks.pullback g.toLRSHom.toShHom ⋙ Stacks.pullback f.toLRSHom.toShHom) ≅
+    Stacks.pullback (f.toLRSHom.toShHom ≫ g.toLRSHom.toShHom)
+  exact (pullbackComp f.toLRSHom.toShHom g.toLRSHom.toShHom).symm
 
 /-! ### Flatness over a target composed with an isomorphism -/
 
 /-- Flatness of a module over the target of a morphism of schemes is preserved by composing
 that morphism with an isomorphism. -/
-public theorem isFlatOver_comp_iso {X Y Z : Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z)
+public theorem isFlatOver_comp_iso {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z)
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
     (hM : IsFlatOver f.toLRSHom.toShHom M) :
     IsFlatOver (f ≫ e.hom).toLRSHom.toShHom M := fun x ↦
   IsFlatOverAt.comp f.toLRSHom.toShHom e.hom.toLRSHom.toShHom M x (hM x)
-    (Flat.stalkMap e.hom _)
+    (AlgebraicGeometry.Flat.stalkMap e.hom _)
 
 /-- Flatness of a module over the target of a morphism of schemes is invariant under composing
 that morphism with an isomorphism. -/
-public theorem isFlatOver_comp_iso_iff {X Y Z : Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z)
+public theorem isFlatOver_comp_iso_iff {X Y Z : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (e : Y ≅ Z)
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) :
     IsFlatOver f.toLRSHom.toShHom M ↔ IsFlatOver (f ≫ e.hom).toLRSHom.toShHom M := by
   refine ⟨isFlatOver_comp_iso f e M, fun h ↦ ?_⟩
@@ -79,8 +81,8 @@ public theorem isFlatOver_comp_iso_iff {X Y Z : Scheme.{u}} (f : X ⟶ Y) (e : Y
 /-- For a scheme `X` over `T` and a morphism `b : U ⟶ T`, a module on `X ×_T U` is flat over
 `T ×_T U` along the base change of the structure morphism of `X` if and only if it is flat over
 `U` along the second projection. -/
-public theorem isFlatOver_overPullback_map_iff {T U : Scheme.{u}} (X : Over T) (b : U ⟶ T)
-    (N : SheafOfModules.{u} (structureSheafRing (pullback X.hom b).toRingedSpace)) :
+public theorem isFlatOver_overPullback_map_iff {T U : AlgebraicGeometry.Scheme.{u}} (X : Over T) (b : U ⟶ T)
+    (N : SheafOfModules.{u} (structureSheafRing (Limits.pullback X.hom b).toRingedSpace)) :
     IsFlatOver ((Over.pullback b).map
           (Over.homMk X.hom : X ⟶ Over.mk (𝟙 T))).left.toLRSHom.toShHom N ↔
       IsFlatOver (pullback.snd X.hom b).toLRSHom.toShHom N := by
@@ -92,3 +94,4 @@ public theorem isFlatOver_overPullback_map_iff {T U : Scheme.{u}} (X : Over T) (
   rw [isFlatOver_comp_iso_iff _ (asIso (pullback.snd (𝟙 T) b)) N, hm]
 
 end AlgebraicGeometry
+end Stacks

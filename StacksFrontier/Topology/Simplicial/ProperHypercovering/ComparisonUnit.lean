@@ -61,7 +61,7 @@ functors**: along the adjunctions `i^{-1} ⊣ i_*` and `i'^{-1} ⊣ i'_*`, the m
 `T_* ⋙ i'^{-1} ⟶ i^{-1} ⋙ v_*` of the square of direct images `(i'_* ∘ v_*) ≅ (T_* ∘ i_*)` given
 by the base change of right Kan extensions along the opposite square is restriction along `w`.
 Here the lower left corner `B'` need not be a small category. -/
-theorem sheafPushforwardContinuousSquareMateOfLarge_app_hom [w.GuitartExact]
+theorem _root_.Stacks.CategoryTheory.sheafPushforwardContinuousSquareMateOfLarge_app_hom [w.GuitartExact]
     (F : Sheaf JB (Type u)) :
     (((mateEquiv (i.sheafAdjunctionCocontinuous (Type u) JA JB)
         (i'.sheafAdjunctionCocontinuous (Type u) JA' JB')).symm
@@ -148,7 +148,7 @@ theorem sheafPushforwardContinuousSquareMateOfLarge_app_hom [w.GuitartExact]
 /-- **Beck–Chevalley for a Guitart exact square with continuous horizontal functors and a large
 lower left corner.** The mate `T_* ⋙ i'^{-1} ⟶ i^{-1} ⋙ v_*` of the square of direct images is an
 isomorphism as soon as the square of site functors is. -/
-theorem isIso_sheafPushforwardContinuousSquareMateOfLarge [w.GuitartExact] [IsIso w] :
+theorem _root_.Stacks.CategoryTheory.isIso_sheafPushforwardContinuousSquareMateOfLarge [w.GuitartExact] [IsIso w] :
     IsIso ((mateEquiv (i.sheafAdjunctionCocontinuous (Type u) JA JB)
         (i'.sheafAdjunctionCocontinuous (Type u) JA' JB')).symm
         (TwoSquare.mk _ _ _ _
@@ -161,7 +161,7 @@ theorem isIso_sheafPushforwardContinuousSquareMateOfLarge [w.GuitartExact] [IsIs
                 i'.sheafPushforwardCocontinuous (Type u) JA' JB').hom)) := by
   rw [NatTrans.isIso_iff_isIso_app]
   intro F
-  rw [← ObjectProperty.isIso_hom_iff, sheafPushforwardContinuousSquareMateOfLarge_app_hom]
+  rw [← ObjectProperty.isIso_hom_iff, Stacks.CategoryTheory.sheafPushforwardContinuousSquareMateOfLarge_app_hom]
   have : IsIso w.op := by
     change IsIso (NatTrans.op w)
     infer_instance
@@ -288,21 +288,21 @@ variable (n : SimplexCategoryᵒᵖ)
 /-- The topology of the degree-`n` site of `(LC_qc/U)_total`: the localized quasi-compact
 topology of `LC_qc/U_n`, read on `(LC_qc/X)/(U_n/X)`. -/
 abbrev qcSmallDegreeTopology : GrothendieckTopology (qcSmallDegree S X U a n) :=
-  SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
+  CategoryTheory.SemiRepresentable.componentwiseTopology (S.qcSite.smallOverTopology X)
     ((qcSmallSemiRep S X U a).obj n)
 
 /-- The inclusion of the degree-`n` site into `(LC_qc/U)_total` is continuous. -/
 instance qcSmallTotalIota_isContinuous :
     (qcSmallTotalIota S X U a n).IsContinuous
       (qcSmallDegreeTopology S X U a n) (qcSmallTotalTopology S X U a) := by
-  have h := SimplicialSiteSituation.componentFunctor_isContinuous (qcTotalSituation S X U a) n.unop
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isContinuous (qcTotalSituation S X U a) n.unop
   rwa [qcTotalSituation, totalSituation, componentTopology_eq] at h
 
 /-- The inclusion of the degree-`n` site into `(LC_qc/U)_total` is cocontinuous. -/
 instance qcSmallTotalIota_isCocontinuous :
     (qcSmallTotalIota S X U a n).IsCocontinuous
       (qcSmallDegreeTopology S X U a n) (qcSmallTotalTopology S X U a) := by
-  have h := SimplicialSiteSituation.componentFunctor_isCocontinuous (qcTotalSituation S X U a)
+  have h := CategoryTheory.SimplicialSiteSituation.componentFunctor_isCocontinuous (qcTotalSituation S X U a)
     n.unop
   rwa [qcTotalSituation, totalSituation, componentTopology_eq] at h
 
@@ -332,7 +332,7 @@ model followed by the identification of `LC_qc/U_n` with the degree-`n` site. -/
 theorem qcSmallComparisonDegree_eq :
     qcSmallComparisonDegree S X U a n =
       qcSmallOpensFunctor S (U.obj n) ⋙
-        SimplicialOver.toComponentOver (qcSmallSimplicialObject S U)
+        CategoryTheory.SimplicialOver.toComponentOver (qcSmallSimplicialObject S U)
           (qcSmallAugmentation S X U a) n :=
   rfl
 
@@ -344,10 +344,10 @@ instance qcSmallComparisonDegree_isContinuous :
   have : (qcSmallOpensFunctor S (U.obj n)).IsContinuous
       (Opens.grothendieckTopology ((qcSimplicialSpace S U).obj n))
       (S.qcSite.smallOverTopology (U.obj n)) := qcSmallOpensFunctor_isContinuous S (U.obj n)
-  have : (SimplicialOver.toComponentOver (qcSmallSimplicialObject S U)
+  have : (CategoryTheory.SimplicialOver.toComponentOver (qcSmallSimplicialObject S U)
       (qcSmallAugmentation S X U a) n).IsDenseSubsite (S.qcSite.smallOverTopology (U.obj n))
       (qcSmallDegreeTopology S X U a n) :=
-    SimplicialOver.componentOverEquivalence_inverse_isDenseSubsite (qcSmallSimplicialObject S U)
+    CategoryTheory.SimplicialOver.componentOverEquivalence_inverse_isDenseSubsite (qcSmallSimplicialObject S U)
       (qcSmallAugmentation S X U a) S.qcSite.smallPretopology.toGrothendieck n
   rw [qcSmallComparisonDegree_eq]
   exact Functor.isContinuous_comp _ _ _ (S.qcSite.smallOverTopology (U.obj n)) _
@@ -408,11 +408,11 @@ def qcSmallDegreeSheafEquivalence :
     Sheaf (qcSmallDegreeTopology S X U a n) (Type u) ≌
       Sheaf (S.qcSite.smallOverTopology (U.obj n)) (Type u) :=
   haveI : Functor.IsDenseSubsite (S.qcSite.smallOverTopology (U.obj n))
-      (qcSmallDegreeTopology S X U a n) (SimplicialOver.componentOverEquivalence
+      (qcSmallDegreeTopology S X U a n) (CategoryTheory.SimplicialOver.componentOverEquivalence
         (qcSmallSimplicialObject S U) (qcSmallAugmentation S X U a) n).inverse :=
-    SimplicialOver.componentOverEquivalence_inverse_isDenseSubsite (qcSmallSimplicialObject S U)
+    CategoryTheory.SimplicialOver.componentOverEquivalence_inverse_isDenseSubsite (qcSmallSimplicialObject S U)
       (qcSmallAugmentation S X U a) S.qcSite.smallPretopology.toGrothendieck n
-  (SimplicialOver.componentOverEquivalence (qcSmallSimplicialObject S U)
+  (CategoryTheory.SimplicialOver.componentOverEquivalence (qcSmallSimplicialObject S U)
     (qcSmallAugmentation S X U a) n).sheafCongr _ _ _
 
 /-- Restriction along the comparison functor of degree `n` is the identification of the
@@ -516,7 +516,7 @@ abbrev qcSmallComparisonRestrictSquare :
 /-- The commutation `r_n ∘ h_* ⟶ h_{n,*} ∘ ρ_n` is an isomorphism. -/
 instance isIso_qcSmallComparisonRestrictSquare :
     IsIso (qcSmallComparisonRestrictSquare S X U a n) :=
-  isIso_sheafPushforwardContinuousSquareMateOfLarge _ _ _ _ _ _ _ _ _
+  CategoryTheory.isIso_sheafPushforwardContinuousSquareMateOfLarge _ _ _ _ _ _ _ _ _
 
 /-- The Beck–Chevalley comparison of Stacks 0D96 for `h`: the comparison
 `h_n^{-1} ∘ r_n ⟶ ρ_n ∘ h^{-1}` between restricting to degree `n` and then pulling back along the

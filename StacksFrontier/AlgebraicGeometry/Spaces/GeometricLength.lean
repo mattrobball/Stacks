@@ -71,15 +71,17 @@ so that it does not have to be restated when those inputs become available.
 * [Stacks Project, Tag 05VQ](https://stacks.math.columbia.edu/tag/05VQ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The length of an `𝒪_X`-module at a geometric point.** For an algebraic space `X` over a
 scheme `S`, a geometric point `x̄` of `X` and an `𝒪_X`-module `F`, this is the length of the
@@ -158,3 +160,4 @@ theorem geometricLength_eq_of_surjective_of_addEquiv {X Y : AlgebraicSpaces B S 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

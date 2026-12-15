@@ -78,9 +78,10 @@ underlying space, so there is no morphism `V ⟶ Y` for such a construction to b
 * [Stacks Project, Tag 0E3T](https://stacks.math.columbia.edu/tag/0E3T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits
 
 universe u v
 
@@ -246,3 +247,4 @@ end SourceForgetful
 end Deformation.Examples
 
 end
+end Stacks

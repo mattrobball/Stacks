@@ -26,7 +26,9 @@ an explicit identity `p a + q b + r c = 1`.
 
 @[expose] public section
 
+namespace Stacks
 namespace Polynomial
+open scoped _root_.Polynomial
 
 variable {R K : Type*} [CommRing R] [IsDomain R] [CommRing K] [LinearOrder K]
   [IsStrictOrderedRing K]
@@ -35,37 +37,37 @@ variable {R K : Type*} [CommRing R] [IsDomain R] [CommRing K] [LinearOrder K]
 negative somewhere is irreducible.** -/
 theorem irreducible_of_discrim_neg (φ : R →+* K) {a b c : R}
     (hunit : ∃ p q r : R, p * a + q * b + r * c = 1) (hdisc : φ (b ^ 2 - 4 * a * c) < 0) :
-    Irreducible (C a * X ^ 2 + C b * X + C c) := by
+    Irreducible (Polynomial.C a * Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C c) := by
   obtain ⟨p, q, r, hpqr⟩ := hunit
-  set f : R[X] := C a * X ^ 2 + C b * X + C c with hf
+  set f : R[X] := Polynomial.C a * Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C c with hf
   have hfa : f.coeff 2 = a := by simp [hf]
-  have hfb : f.coeff 1 = b := by simp [hf, coeff_C, coeff_X_pow]
-  have hfc : f.coeff 0 = c := by simp [hf, coeff_X, coeff_C, coeff_X_pow]
+  have hfb : f.coeff 1 = b := by simp [hf, Polynomial.coeff_C, Polynomial.coeff_X_pow]
+  have hfc : f.coeff 0 = c := by simp [hf, Polynomial.coeff_X, Polynomial.coeff_C, Polynomial.coeff_X_pow]
   have ha : a ≠ 0 := by
     rintro rfl
     have : (0 : K) ≤ φ (b ^ 2 - 4 * 0 * c) := by simp [map_pow, sq_nonneg]
     exact absurd hdisc (not_lt.mpr this)
   have hdeg : f.natDegree = 2 := by
     rw [hf]
-    exact natDegree_quadratic ha
+    exact Polynomial.natDegree_quadratic ha
   have hf0 : f ≠ 0 := fun h => by simp [h] at hdeg
   -- a constant factor divides all the coefficients, hence is a unit
   have hconst : ∀ g h : R[X], f = g * h → g.natDegree = 0 → IsUnit g := by
     intro g h hgh hg
-    rw [eq_C_of_natDegree_eq_zero hg] at hgh ⊢
-    refine isUnit_C.mpr (isUnit_of_dvd_one ?_)
-    have hcoef : ∀ n, f.coeff n = g.coeff 0 * h.coeff n := fun n => by rw [hgh, coeff_C_mul]
+    rw [Polynomial.eq_C_of_natDegree_eq_zero hg] at hgh ⊢
+    refine Polynomial.isUnit_C.mpr (isUnit_of_dvd_one ?_)
+    have hcoef : ∀ n, f.coeff n = g.coeff 0 * h.coeff n := fun n => by rw [hgh, Polynomial.coeff_C_mul]
     rw [← hpqr]
     refine dvd_add (dvd_add ?_ ?_) ?_
     · exact dvd_mul_of_dvd_right ⟨_, hfa ▸ hcoef 2⟩ _
     · exact dvd_mul_of_dvd_right ⟨_, hfb ▸ hcoef 1⟩ _
     · exact dvd_mul_of_dvd_right ⟨_, hfc ▸ hcoef 0⟩ _
   refine ⟨fun hu => ?_, fun g h hgh => ?_⟩
-  · have := natDegree_eq_zero_of_isUnit hu
+  · have := Polynomial.natDegree_eq_zero_of_isUnit hu
     omega
   · have hg0 : g ≠ 0 := fun h0 => hf0 (by rw [hgh, h0, zero_mul])
     have hh0 : h ≠ 0 := fun h0 => hf0 (by rw [hgh, h0, mul_zero])
-    have hsum : g.natDegree + h.natDegree = 2 := by rw [← natDegree_mul hg0 hh0, ← hgh, hdeg]
+    have hsum : g.natDegree + h.natDegree = 2 := by rw [← Polynomial.natDegree_mul hg0 hh0, ← hgh, hdeg]
     by_cases hg : g.natDegree = 0
     · exact Or.inl (hconst g h hgh hg)
     by_cases hh : h.natDegree = 0
@@ -73,23 +75,23 @@ theorem irreducible_of_discrim_neg (φ : R →+* K) {a b c : R}
     exfalso
     have hg1 : g.natDegree ≤ 1 := by omega
     have hh1 : h.natDegree ≤ 1 := by omega
-    have hfgh : f = C (g.coeff 1 * h.coeff 1) * X ^ 2 +
-        C (g.coeff 1 * h.coeff 0 + g.coeff 0 * h.coeff 1) * X + C (g.coeff 0 * h.coeff 0) := by
-      rw [hgh, eq_X_add_C_of_natDegree_le_one hg1, eq_X_add_C_of_natDegree_le_one hh1]
-      simp only [coeff_add, coeff_C_mul, coeff_X_one, coeff_C, coeff_X_zero]
-      simp only [one_ne_zero, ↓reduceIte, mul_one, mul_zero, add_zero, zero_add, C_mul, C_add]
+    have hfgh : f = Polynomial.C (g.coeff 1 * h.coeff 1) * Polynomial.X ^ 2 +
+        Polynomial.C (g.coeff 1 * h.coeff 0 + g.coeff 0 * h.coeff 1) * Polynomial.X + Polynomial.C (g.coeff 0 * h.coeff 0) := by
+      rw [hgh, Polynomial.eq_X_add_C_of_natDegree_le_one hg1, Polynomial.eq_X_add_C_of_natDegree_le_one hh1]
+      simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, Polynomial.coeff_C, Polynomial.coeff_X_zero]
+      simp only [one_ne_zero, ↓reduceIte, mul_one, mul_zero, add_zero, zero_add, Polynomial.C_mul, Polynomial.C_add]
       ring
     have e2 : a = g.coeff 1 * h.coeff 1 := by
       rw [← hfa, hfgh]
-      simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+      simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C]
       norm_num
     have e1 : b = g.coeff 1 * h.coeff 0 + g.coeff 0 * h.coeff 1 := by
       rw [← hfb, hfgh]
-      simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+      simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C]
       norm_num
     have e0 : c = g.coeff 0 * h.coeff 0 := by
       rw [← hfc, hfgh]
-      simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_C]
+      simp only [Polynomial.coeff_add, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C]
       norm_num
     have hsq : b ^ 2 - 4 * a * c = (g.coeff 1 * h.coeff 0 - g.coeff 0 * h.coeff 1) ^ 2 := by
       rw [e2, e1, e0]; ring
@@ -97,3 +99,4 @@ theorem irreducible_of_discrim_neg (φ : R →+* K) {a b c : R}
     exact absurd hdisc (not_lt.mpr (sq_nonneg _))
 
 end Polynomial
+end Stacks

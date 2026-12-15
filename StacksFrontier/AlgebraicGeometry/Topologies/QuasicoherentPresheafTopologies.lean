@@ -90,53 +90,53 @@ satisfies it for the localisation at `S` of every topology coarser than the fpqc
 public theorem isSheaf_over_quasiCoherentPresheaf_of_fpqc
     {J : GrothendieckTopology Scheme.{u}} (hJ : J ≤ Scheme.fpqcTopology.{u})
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
     Presieve.IsSheaf (J.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
-  Presieve.isSheaf_of_le _ (GrothendieckTopology.over_mono hJ S) h
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+  Presieve.isSheaf_of_le _ (CategoryTheory.GrothendieckTopology.over_mono hJ S) h
 
 /-- The Zariski case of Tag 03DT, from the fpqc case. -/
 public theorem isSheaf_zariskiTopology_over_quasiCoherentPresheaf_of_fpqc
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
     Presieve.IsSheaf (Scheme.zariskiTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
   isSheaf_over_quasiCoherentPresheaf_of_fpqc S F Scheme.zariskiTopology_le_fpqcTopology h
 
 /-- The étale case of Tag 03DT, from the fpqc case. -/
 public theorem isSheaf_etaleTopology_over_quasiCoherentPresheaf_of_fpqc
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
     Presieve.IsSheaf (Scheme.etaleTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
   isSheaf_over_quasiCoherentPresheaf_of_fpqc S F etaleTopology_le_fpqcTopology h
 
 /-- The smooth case of Tag 03DT, from the fpqc case. -/
 public theorem isSheaf_smoothTopology_over_quasiCoherentPresheaf_of_fpqc
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
     Presieve.IsSheaf
       ((Scheme.precoverage (@Smooth : MorphismProperty Scheme.{u})).toGrothendieck.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
   isSheaf_over_quasiCoherentPresheaf_of_fpqc S F
-    (Precoverage.toGrothendieck_mono Scheme.smoothPrecoverage_le_fpqcPrecoverage) h
+    (Precoverage.toGrothendieck_mono AlgebraicGeometry.Scheme.smoothPrecoverage_le_fpqcPrecoverage) h
 
 /-- The syntomic case of Tag 03DT, from the fpqc case. -/
 public theorem isSheaf_syntomicTopology_over_quasiCoherentPresheaf_of_fpqc
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
     Presieve.IsSheaf
-      ((Scheme.precoverage (@Syntomic : MorphismProperty Scheme.{u})).toGrothendieck.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+      ((Scheme.precoverage (@AlgebraicGeometry.Syntomic : MorphismProperty Scheme.{u})).toGrothendieck.over S)
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
   isSheaf_over_quasiCoherentPresheaf_of_fpqc S F
-    (Precoverage.toGrothendieck_mono Scheme.syntomicPrecoverage_le_fpqcPrecoverage) h
+    (Precoverage.toGrothendieck_mono AlgebraicGeometry.Scheme.syntomicPrecoverage_le_fpqcPrecoverage) h
 
 /-- The fppf case of Tag 03DT, from the fpqc case. -/
 public theorem isSheaf_fppfTopology_over_quasiCoherentPresheaf_of_fpqc
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
     Presieve.IsSheaf (Scheme.fppfTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat) :=
   isSheaf_over_quasiCoherentPresheaf_of_fpqc S F Scheme.fppfTopology_le_fpqcTopology h
 
 /-- **The abelian form of the transport.**  Tag 03DT is a statement about the abelian presheaf
@@ -145,8 +145,8 @@ abelian groups for every topology coarser than the fpqc topology. -/
 public theorem isSheaf_addCommGrpCat_over_quasiCoherentPresheaf_of_fpqc
     {J : GrothendieckTopology Scheme.{u}} (hJ : J ≤ Scheme.fpqcTopology.{u})
     (h : Presieve.IsSheaf (Scheme.fpqcTopology.{u}.over S)
-      (quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
-    Presheaf.IsSheaf (J.over S) (quasiCoherentPresheafFunctor S F) :=
+      (AlgebraicGeometry.quasiCoherentPresheafFunctor S F ⋙ CategoryTheory.forget AddCommGrpCat)) :
+    Presheaf.IsSheaf (J.over S) (AlgebraicGeometry.quasiCoherentPresheafFunctor S F) :=
   isSheaf_addCommGrpCat_of_isSheaf_forget _ _
     (isSheaf_over_quasiCoherentPresheaf_of_fpqc S F hJ h)
 

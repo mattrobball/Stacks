@@ -75,18 +75,20 @@ instances as binders and so holds in either model, and is the form used here.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
+namespace Stacks
 attribute [local instance] ModuleCat.hasDerivedCategory
 attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {A : Type u} [CommRing A] (X : Over (Spec (CommRingCat.of A)))
+variable {A : Type u} [CommRing A] (X : Over (AlgebraicGeometry.Spec (CommRingCat.of A)))
 
 /-- **The bridge between the two spellings of multiplication by a base scalar.**
 `AlgebraicGeometry.baseSmulModules`, written at the `SheafOfModules X.ringCatSheaf` spelling of
@@ -162,10 +164,11 @@ theorem derivedGlobalSectionsSmulTriangle_mor₁ (a : A)
   let : Linear A X.left.Modules := modulesLinear A X
   change (derivedGlobalSectionsOver X.hom).map
       ((DerivedCategory.singleFunctor X.left.Modules 0).map
-        (baseSmulModules X.left X.hom a X.left.unitModule)) = _
+        (baseSmulModules X.left X.hom a (Scheme.unitModule X.left))) = _
   rw [baseSmulModules_eq_smul_id, Functor.Linear.map_smul, CategoryTheory.Functor.map_id]
   exact derivedGlobalSectionsOver_map_smul_id_of_hasDerivedCategory X a _
 
 end AlgebraicGeometry
 
 end
+end Stacks

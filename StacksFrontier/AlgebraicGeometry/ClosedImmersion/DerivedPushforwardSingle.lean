@@ -42,12 +42,14 @@ declaration only.
 * [Stacks Project, Tag 079W](https://stacks.math.columbia.edu/tag/079W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open RingedSpaceModuleAdjunction
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -61,17 +63,17 @@ This is `Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardSin
 underlying morphism of ringed spaces, along which the direct image is exact; it is read between the
 derived categories of `X'.Modules` and `X.Modules`. Stated at the standard model
 `HasDerivedCategory.standard`, installed for this declaration only. -/
-def closedImmersionDerivedPushforwardSingleIso {X' X : Scheme.{u}} (i : X' ⟶ X)
-    [IsClosedImmersion i] :
-    Scheme.Modules.pushforward i ⋙ DerivedCategory.singleFunctor X.Modules 0 ≅
+def closedImmersionDerivedPushforwardSingleIso {X' X : AlgebraicGeometry.Scheme.{u}} (i : X' ⟶ X)
+    [AlgebraicGeometry.IsClosedImmersion i] :
+    AlgebraicGeometry.Scheme.Modules.pushforward i ⋙ DerivedCategory.singleFunctor X.Modules 0 ≅
       DerivedCategory.singleFunctor X'.Modules 0 ⋙
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward i.toLRSHom.toShHom :
           DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules) :=
   Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardSingleIso i.toLRSHom.toShHom
 
 /-- `Scheme.Modules.pushforwardCongr` at a reflexivity proof has identity components. -/
-private theorem pushforwardCongr_rfl_inv_app {X' X : Scheme.{u}} (f : X' ⟶ X) (F : X'.Modules) :
-    (Scheme.Modules.pushforwardCongr (rfl : f = f)).inv.app F = 𝟙 _ := by
+private theorem pushforwardCongr_rfl_inv_app {X' X : AlgebraicGeometry.Scheme.{u}} (f : X' ⟶ X) (F : X'.Modules) :
+    (AlgebraicGeometry.Scheme.Modules.pushforwardCongr (rfl : f = f)).inv.app F = 𝟙 _ := by
   ext U
   simp
 
@@ -88,14 +90,14 @@ morphisms of ringed spaces, transported along `j ≫ i = k` read on those morphi
 
 Stated at the standard model `HasDerivedCategory.standard`, the model of
 `derivedPushforwardCompIso`, installed for this declaration only. -/
-theorem closedImmersionDerivedPushforwardSingleIso_comp_hom_app {X'' X' X : Scheme.{u}}
+theorem closedImmersionDerivedPushforwardSingleIso_comp_hom_app {X'' X' X : AlgebraicGeometry.Scheme.{u}}
     (j : X'' ⟶ X') (i : X' ⟶ X) (k : X'' ⟶ X) (hk : j ≫ i = k)
-    [IsClosedImmersion j] [IsClosedImmersion i] [IsClosedImmersion k] (F : X''.Modules) :
+    [AlgebraicGeometry.IsClosedImmersion j] [AlgebraicGeometry.IsClosedImmersion i] [AlgebraicGeometry.IsClosedImmersion k] (F : X''.Modules) :
     (closedImmersionDerivedPushforwardSingleIso k).hom.app F =
       (DerivedCategory.singleFunctor X.Modules 0).map
-          ((Scheme.Modules.pushforwardComp j i ≪≫ Scheme.Modules.pushforwardCongr hk).inv.app F) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pushforwardComp j i ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardCongr hk).inv.app F) ≫
         (closedImmersionDerivedPushforwardSingleIso i).hom.app
-          ((Scheme.Modules.pushforward j).obj F) ≫
+          ((AlgebraicGeometry.Scheme.Modules.pushforward j).obj F) ≫
         (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforward i.toLRSHom.toShHom :
             DerivedCategory X'.Modules ⥤ DerivedCategory X.Modules).map
           ((closedImmersionDerivedPushforwardSingleIso j).hom.app F) ≫
@@ -115,7 +117,7 @@ theorem closedImmersionDerivedPushforwardSingleIso_comp_hom_app {X'' X' X : Sche
     Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardSingleIso_comp_hom_app
       j.toLRSHom.toShHom i.toLRSHom.toShHom F
   have h1 : (modulePushforwardComp j.toLRSHom.toShHom i.toLRSHom.toShHom).inv.app F =
-      (Scheme.Modules.pushforwardComp j i ≪≫ Scheme.Modules.pushforwardCongr rfl).inv.app F := by
+      (AlgebraicGeometry.Scheme.Modules.pushforwardComp j i ≪≫ AlgebraicGeometry.Scheme.Modules.pushforwardCongr rfl).inv.app F := by
     rw [Iso.trans_inv, NatTrans.comp_app, pushforwardCongr_rfl_inv_app, Category.id_comp]
     rfl
   have h2 : ∀ Y, (Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardCompIso
@@ -137,3 +139,4 @@ end
 end AlgebraicGeometry
 
 end
+end Stacks

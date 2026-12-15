@@ -64,11 +64,13 @@ why those, and not the elements themselves, are what the descent data are compar
 
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+namespace Stacks
+open _root_.CategoryTheory Opposite
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
-open IsHomLift IsFibered
+open IsHomLift _root_.CategoryTheory.Functor.IsHomLift _root_.CategoryTheory.Functor.IsFibered
 
 universe w v₁ v₂ u₁ u₂
 
@@ -181,7 +183,7 @@ lemma fiberElt_id {Y : 𝒮} (a : p.Fiber Y) : ρ.fiberElt (𝟙 a) = 1 := by
 /-- A morphism of a fibre is determined by its element. -/
 lemma fiberElt_injective {Y : 𝒮} {a b : p.Fiber Y} :
     Function.Injective (ρ.fiberElt (a := a) (b := b)) := fun _ _ h =>
-  Fiber.hom_ext (ρ.eq_of_eltOver_eq (𝟙 Y) h)
+  Functor.Fiber.hom_ext (ρ.eq_of_eltOver_eq (𝟙 Y) h)
 
 /-- Every element of `𝒜 Y` is the element of a morphism between any two given objects of the
 fibre over `Y`. -/
@@ -230,7 +232,7 @@ variable [p.IsFibered]
 
 /-- The element of the chosen cartesian lift of `f : Y ⟶ X` ending at `z`. -/
 def cartElt {X Y : 𝒮} (z : p.Fiber X) (f : Y ⟶ X) : 𝒜.obj (op Y) :=
-  ρ.eltOver f (IsPreFibered.pullbackMap z.property f)
+  ρ.eltOver f (Functor.IsPreFibered.pullbackMap z.property f)
 
 /-- The *normalized element* of a morphism `f₁^* z₁ ⟶ f₂^* z₂` between two chosen pullbacks: its
 element, corrected on both sides by the elements of the chosen cartesian lifts. It is the element
@@ -278,13 +280,13 @@ lemma fiberElt_pullbackFiberHom {W Z : 𝒮} {y y' : p.Fiber W} (α : y ⟶ y') 
       ρ.cartElt y b * 𝒜.map b.op (ρ.fiberElt α) := by
   have := (pullbackFiberHom α b).property
   have := α.property
-  have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberHom α b).val (IsPreFibered.pullbackMap
+  have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberHom α b).val (Functor.IsPreFibered.pullbackMap
       y'.property b)
-  have h₂ := ρ.eltOver_comp b (𝟙 W) (IsPreFibered.pullbackMap y.property b) α.val
+  have h₂ := ρ.eltOver_comp b (𝟙 W) (Functor.IsPreFibered.pullbackMap y.property b) α.val
   rw [map_op_id_apply] at h₁
   refine h₁.symm.trans (Eq.trans ?_ h₂)
-  have key : (pullbackFiberHom α b).val ≫ IsPreFibered.pullbackMap y'.property b =
-      IsPreFibered.pullbackMap y.property b ≫ α.val := pullbackFiberHom_fac α b
+  have key : (pullbackFiberHom α b).val ≫ Functor.IsPreFibered.pullbackMap y'.property b =
+      Functor.IsPreFibered.pullbackMap y.property b ≫ α.val := pullbackFiberHom_fac α b
   exact ρ.eltOver_congr (by rw [Category.id_comp, Category.comp_id]) key
 
 /-- The normalized element of the base change of a morphism of a fibre is the restriction of its
@@ -302,14 +304,14 @@ lemma fiberElt_pullbackFiberCompIso'_hom {T V Z : 𝒮} (y : p.Fiber T) (f : V �
       ρ.cartElt (pullbackFiber p y f) ε * 𝒜.map ε.op (ρ.cartElt y f) := by
   have := (pullbackFiberCompIso' y f ε b h).hom.property
   have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberCompIso' y f ε b h).hom.val
-    (IsPreFibered.pullbackMap y.property b)
-  have h₂ := ρ.eltOver_comp ε f (IsPreFibered.pullbackMap (pullbackFiber p y f).property ε)
-    (IsPreFibered.pullbackMap y.property f)
+    (Functor.IsPreFibered.pullbackMap y.property b)
+  have h₂ := ρ.eltOver_comp ε f (Functor.IsPreFibered.pullbackMap (pullbackFiber p y f).property ε)
+    (Functor.IsPreFibered.pullbackMap y.property f)
   rw [map_op_id_apply] at h₁
   refine h₁.symm.trans (Eq.trans ?_ h₂)
-  have key : (pullbackFiberCompIso' y f ε b h).hom.val ≫ IsPreFibered.pullbackMap y.property b =
-      IsPreFibered.pullbackMap (pullbackFiber p y
-          f).property ε ≫ IsPreFibered.pullbackMap y.property f :=
+  have key : (pullbackFiberCompIso' y f ε b h).hom.val ≫ Functor.IsPreFibered.pullbackMap y.property b =
+      Functor.IsPreFibered.pullbackMap (pullbackFiber p y
+          f).property ε ≫ Functor.IsPreFibered.pullbackMap y.property f :=
     pullbackFiberCompIso'_hom_fac y f ε b h
   exact ρ.eltOver_congr (by rw [Category.id_comp, h]) key
 
@@ -339,7 +341,7 @@ lemma pullElt_pullHom {X₁ X₂ Y Y' : 𝒮} {z₁ : p.Fiber X₁} {z₂ : p.Fi
     {f₂ : Y ⟶ X₂} (ψ : pullbackFiber p z₁ f₁ ⟶ pullbackFiber p z₂ f₂) (g : Y' ⟶ Y)
     (gf₁ : Y' ⟶ X₁) (gf₂ : Y' ⟶ X₂) (hgf₁ : g ≫ f₁ = gf₁) (hgf₂ : g ≫ f₂ = gf₂) :
     ρ.pullElt (z₁ := z₁) (z₂ := z₂) (f₁ := gf₁) (f₂ := gf₂)
-      (Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := pullbackPseudofunctor p)
+      (Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := IsFibered.pullbackPseudofunctor p)
       (M₁ := z₁) (M₂ := z₂) (f₁ := f₁) (f₂ := f₂) ψ g gf₁ gf₂ hgf₁ hgf₂) =
       𝒜.map g.op (ρ.pullElt ψ) := by
   subst hgf₁ hgf₂
@@ -403,7 +405,7 @@ lemma twist_val (c : FamilyCocycle 𝒜 f) (s : ∀ i, 𝒜.obj (op (X i))) {Y :
 
 /-- The pullback of a cocycle along a morphism of families with fixed target. -/
 def pull {S' : 𝒮} {𝒰 : PreZeroHypercover.{t} S} {𝒰' : PreZeroHypercover.{t} S'} {g : S' ⟶ S}
-    (c : FamilyCocycle 𝒜 𝒰.f) (Φ : 𝒰'.HomOver 𝒰 g) : FamilyCocycle 𝒜 𝒰'.f where
+    (c : FamilyCocycle 𝒜 𝒰.f) (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰' 𝒰 g)) : FamilyCocycle 𝒜 𝒰'.f where
   val Y i₁ i₂ a₁ a₂ := c.val (a₁ ≫ Φ.h₀ i₁) (a₂ ≫ Φ.h₀ i₂)
   map_val Y Y' g' i₁ i₂ a₁ a₂ h := by
     simp only [Category.assoc]
@@ -415,7 +417,7 @@ def pull {S' : 𝒮} {𝒰 : PreZeroHypercover.{t} S} {𝒰' : PreZeroHypercover
 
 @[simp]
 lemma pull_val {S' : 𝒮} {𝒰 : PreZeroHypercover.{t} S} {𝒰' : PreZeroHypercover.{t} S'}
-    {g : S' ⟶ S} (c : FamilyCocycle 𝒜 𝒰.f) (Φ : 𝒰'.HomOver 𝒰 g) {Y : 𝒮} {i₁ i₂ : 𝒰'.I₀}
+    {g : S' ⟶ S} (c : FamilyCocycle 𝒜 𝒰.f) (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰' 𝒰 g)) {Y : 𝒮} {i₁ i₂ : 𝒰'.I₀}
     (a₁ : Y ⟶ 𝒰'.X i₁) (a₂ : Y ⟶ 𝒰'.X i₂) :
     (c.pull Φ).val a₁ a₂ = c.val (a₁ ≫ Φ.h₀ i₁) (a₂ ≫ Φ.h₀ i₂) :=
   rfl
@@ -518,7 +520,7 @@ variable {p : 𝒳 ⥤ 𝒮} {𝒜 : 𝒮ᵒᵖ ⥤ GrpCat.{w}} (ρ : Rigidifica
 
 /-- A descent datum for `p` relative to the family `f` *is represented by* the cocycle `c` when
 the normalized element of each of its gluing morphisms is the corresponding value of `c`. -/
-def IsRepresentedBy (D : (pullbackPseudofunctor p).DescentData f) (c : FamilyCocycle 𝒜 f) :
+def IsRepresentedBy (D : (IsFibered.pullbackPseudofunctor p).DescentData f) (c : FamilyCocycle 𝒜 f) :
     Prop :=
   ∀ ⦃Y : 𝒮⦄ (q : Y ⟶ S) ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂) (hf₁ : f₁ ≫ f i₁ = q)
     (hf₂ : f₂ ≫ f i₂ = q),
@@ -528,7 +530,7 @@ def IsRepresentedBy (D : (pullbackPseudofunctor p).DescentData f) (c : FamilyCoc
 /-- **The descent datum of a cocycle**: the objects `z i`, glued by the morphisms between their
 chosen pullbacks whose normalized elements are the values of the cocycle. -/
 def descentDatumOfCocycle (z : ∀ i, p.Fiber (X i)) (c : FamilyCocycle 𝒜 f) :
-    (pullbackPseudofunctor p).DescentData f where
+    (IsFibered.pullbackPseudofunctor p).DescentData f where
   obj := z
   hom Y q i₁ i₂ f₁ f₂ _ _ := ρ.pullHomOfElt (z i₁) (z i₂) f₁ f₂ (c.val f₁ f₂)
   pullHom_hom Y' Y g q q' hq i₁ i₂ f₁ f₂ hf₁ hf₂ gf₁ gf₂ hgf₁ hgf₂ := by
@@ -559,7 +561,7 @@ lemma isRepresentedBy_descentDatumOfCocycle (z : ∀ i, p.Fiber (X i)) (c : Fami
 /-- **A morphism of descent data, read on cocycles.** If `D` and `D'` are represented by `c`
 and `c'`, the elements `s i` of the components of a morphism `D ⟶ D'` satisfy
 `f₁^* s i₁ * c' (f₁, f₂) = c (f₁, f₂) * f₂^* s i₂`: the cocycle `c'` is the twist of `c` by `s`. -/
-lemma map_mul_val_eq_of_isRepresentedBy {D D' : (pullbackPseudofunctor p).DescentData f}
+lemma map_mul_val_eq_of_isRepresentedBy {D D' : (IsFibered.pullbackPseudofunctor p).DescentData f}
     {c c' : FamilyCocycle 𝒜 f} (hD : ρ.IsRepresentedBy D c) (hD' : ρ.IsRepresentedBy D' c')
     (φ : D ⟶ D') {Y : 𝒮} {i₁ i₂ : ι} (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (h : f₁ ≫ f i₁ = f₂ ≫ f i₂) :
@@ -575,7 +577,7 @@ lemma map_mul_val_eq_of_isRepresentedBy {D D' : (pullbackPseudofunctor p).Descen
 /-- **Cohomologous cocycles give isomorphic descent data.** Two descent data represented by
 cocycles `c` and `c'` are isomorphic as soon as `c'` is the twist of `c` by a Čech `0`-cochain
 `s`; the components of the isomorphism have the elements `s i`. -/
-def isoOfIsRepresentedBy {D D' : (pullbackPseudofunctor p).DescentData f}
+def isoOfIsRepresentedBy {D D' : (IsFibered.pullbackPseudofunctor p).DescentData f}
     {c c' : FamilyCocycle 𝒜 f} (hD : ρ.IsRepresentedBy D c) (hD' : ρ.IsRepresentedBy D' c')
     (s : ∀ i, 𝒜.obj (op (X i)))
     (hs : ∀ ⦃Y : 𝒮⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂),
@@ -591,7 +593,7 @@ def isoOfIsRepresentedBy {D D' : (pullbackPseudofunctor p).DescentData f}
 
 /-- The components of `isoOfIsRepresentedBy` have the elements of the cochain. -/
 @[simp]
-lemma fiberElt_isoOfIsRepresentedBy_hom {D D' : (pullbackPseudofunctor p).DescentData f}
+lemma fiberElt_isoOfIsRepresentedBy_hom {D D' : (IsFibered.pullbackPseudofunctor p).DescentData f}
     {c c' : FamilyCocycle 𝒜 f} (hD : ρ.IsRepresentedBy D c) (hD' : ρ.IsRepresentedBy D' c')
     (s : ∀ i, 𝒜.obj (op (X i)))
     (hs : ∀ ⦃Y : 𝒮⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂),
@@ -603,7 +605,7 @@ lemma fiberElt_isoOfIsRepresentedBy_hom {D D' : (pullbackPseudofunctor p).Descen
 the twist by the elements of the chosen cartesian lifts along which the objects are pulled
 back. -/
 lemma isRepresentedBy_pull {S' : 𝒮} {𝒰 : PreZeroHypercover.{t} S}
-    {𝒰' : PreZeroHypercover.{t} S'} {g : S' ⟶ S} (Φ : 𝒰'.HomOver 𝒰 g)
+    {𝒰' : PreZeroHypercover.{t} S'} {g : S' ⟶ S} (Φ : (CategoryTheory.PreZeroHypercover.HomOver 𝒰' 𝒰 g))
     {D : FamilyDescentDatum p 𝒰} {c : FamilyCocycle 𝒜 𝒰.f} (hD : ρ.IsRepresentedBy D c) :
     ρ.IsRepresentedBy (FamilyDescentDatum.pull p Φ D)
       ((c.pull Φ).twist fun i => (ρ.cartElt (D.obj (Φ.s₀ i)) (Φ.h₀ i))⁻¹) := by
@@ -634,3 +636,4 @@ lemma isRepresentedBy_pull {S' : 𝒮} {𝒰 : PreZeroHypercover.{t} S}
 end Rigidification
 
 end CategoryTheory.Functor
+end Stacks

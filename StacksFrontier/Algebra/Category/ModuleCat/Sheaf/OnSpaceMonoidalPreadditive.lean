@@ -68,7 +68,7 @@ universe u
 
 namespace Stacks.SheafOfModules.OnSpace
 
-open AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
+open _root_.AlgebraicGeometry Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable (X : RingedSpace.{u, u})
 

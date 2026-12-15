@@ -128,15 +128,15 @@ universe u w r
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ]
   [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)]
   [HasColimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
-  [HasSheafify (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
+  [HasSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)]
   [AB5OfSize.{u, u} (ModuleCat.{w} Λ)]
   [HasLimitsOfSize.{u, u} (ModuleCat.{w} Λ)]
   {k : Type u} [Field k] [Fintype k] (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
@@ -154,14 +154,14 @@ the small étale site. -/
 @[sga "4½ Rapport 1.5" "more general"]
 public def rationalPointFrobeniusStalkFunctor (hcard : Fintype.card k = p ^ q)
     (x : Spec (.of k) ⟶ X.obj) :
-    etaleModuleStalkFunctor.{u, w, r} B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) ⟶
-      etaleModuleStalkFunctor.{u, w, r} B X Λ
+    AlgebraicGeometry.etaleModuleStalkFunctor.{u, w, r} B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) ⟶
+      AlgebraicGeometry.etaleModuleStalkFunctor.{u, w, r} B X Λ
         (Stacks.Frobenius.rationalGeometricPoint kbar x) :=
-  (sheafEquivCompSheafFiberIso.{u, w, r} B X Λ
+  (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, w, r} B X Λ
       (Stacks.Frobenius.rationalGeometricPoint kbar x)).inv ≫
-    Functor.whiskerLeft (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor
+    Functor.whiskerLeft (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{w} Λ)).functor
       (Stacks.Frobenius.geometricFrobeniusStalkFunctor (ModuleCat.{w} Λ) kbar p q hcard x) ≫
-    (sheafEquivCompSheafFiberIso.{u, w, r} B X Λ
+    (AlgebraicGeometry.sheafEquivCompSheafFiberIso.{u, w, r} B X Λ
       (Stacks.Frobenius.rationalGeometricPoint kbar x)).hom
 
 /-- **The endomorphism `π_x` of the stalk complex of a cochain complex of coefficient sheaves**:
@@ -171,9 +171,9 @@ differentials because the Frobenius is a natural transformation of the stalk fun
 public def rationalPointFrobeniusStalkComplex (hcard : Fintype.card k = p ^ q)
     (x : Spec (.of k) ⟶ X.obj)
     (K : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ) :
-    etaleModuleStalkComplex B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) K ⟶
-      etaleModuleStalkComplex B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) K :=
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ) :
+    AlgebraicGeometry.etaleModuleStalkComplex B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) K ⟶
+      AlgebraicGeometry.etaleModuleStalkComplex B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) K :=
   (NatTrans.mapHomologicalComplex
     (rationalPointFrobeniusStalkFunctor.{u, w, r} B X Λ kbar p q hcard x)
     (ComplexShape.up ℤ)).app K
@@ -184,33 +184,33 @@ of [Stacks, Tag 03SW]. -/
 @[sga "4½ Rapport 1.5" "more general"]
 public def derivedRationalPointFrobenius (hcard : Fintype.card k = p ^ q)
     (x : Spec (.of k) ⟶ X.obj) :
-    derivedEtaleModuleStalkFunctor B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) ⟶
-      derivedEtaleModuleStalkFunctor B X Λ
+    AlgebraicGeometry.derivedEtaleModuleStalkFunctor B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x) ⟶
+      AlgebraicGeometry.derivedEtaleModuleStalkFunctor B X Λ
         (Stacks.Frobenius.rationalGeometricPoint kbar x) :=
-  derivedEtaleModuleStalkEndo B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x)
+  AlgebraicGeometry.derivedEtaleModuleStalkEndo B X Λ (Stacks.Frobenius.rationalGeometricPoint kbar x)
     (rationalPointFrobeniusStalkFunctor.{u, w, r} B X Λ kbar p q hcard x)
 
 omit [∀ (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous (ModuleCat.{w} Λ)
-      (SmallEtale.topology B S.obj S.property)
-      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)] in
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V) (ModuleCat.{w} Λ)] in
 /-- On the class of a cochain complex of coefficient sheaves the Frobenius action on the derived
 stalk is the degreewise geometric Frobenius of the stalk complex. -/
 public theorem derivedRationalPointFrobenius_app_Q (hcard : Fintype.card k = p ^ q)
     (x : Spec (.of k) ⟶ X.obj)
     (K : CochainComplex
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ) :
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)) ℤ) :
     (derivedRationalPointFrobenius.{u, w, r} B X Λ kbar p q hcard x).app
         (DerivedCategory.Q.obj K) =
-      (derivedEtaleModuleStalkObjQIso B X Λ
+      (AlgebraicGeometry.derivedEtaleModuleStalkObjQIso B X Λ
           (Stacks.Frobenius.rationalGeometricPoint kbar x) K).hom ≫
         DerivedCategory.Q.map
           (rationalPointFrobeniusStalkComplex.{u, w, r} B X Λ kbar p q hcard x K) ≫
-        (derivedEtaleModuleStalkObjQIso B X Λ
+        (AlgebraicGeometry.derivedEtaleModuleStalkObjQIso B X Λ
           (Stacks.Frobenius.rationalGeometricPoint kbar x) K).inv :=
-  derivedEtaleModuleStalkEndo_app_Q B X Λ _ _ K
+  AlgebraicGeometry.derivedEtaleModuleStalkEndo_app_Q B X Λ _ _ K
 
 /-! ### The local Lefschetz number -/
 
@@ -228,13 +228,13 @@ and not supplied: that is what the source reads off membership of `D_ctf(X, Λ)`
 public def ctfStalkDatum (hcard : Fintype.card k = p ^ q)
     (f : X.obj ⟶ Spec (.of k))
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, w, r} B X Λ K) :
     FrobeniusActionOnStalks.{r, w, u} Λ (rationalPoints f) where
   stalk x :=
-    ⟨(derivedEtaleModuleStalkFunctor B X Λ
+    ⟨(AlgebraicGeometry.derivedEtaleModuleStalkFunctor B X Λ
         (Stacks.Frobenius.rationalGeometricPoint kbar x.val)).obj K,
-      derivedEtaleModuleStalk_isPerfect_of_isRepresentedByConstructibleFlatComplex
+      AlgebraicGeometry.derivedEtaleModuleStalk_isPerfect_of_isRepresentedByConstructibleFlatComplex
         B X Λ K hK _⟩
   frobeniusAction x :=
     (derivedRationalPointFrobenius.{u, w, r} B X Λ kbar p q hcard x.val).app K
@@ -271,7 +271,7 @@ D_ctf",
 public def localLefschetzNumberOfCtf (hcard : Fintype.card k = p ^ q)
     (f : X.obj ⟶ Spec (.of k)) [Fintype (rationalPoints f)]
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, w, r} B X Λ K) :
     CategoryTheory.FilteredDerived.AdditiveCommutatorQuotient Λ :=
   localLefschetzNumber Λ (rationalPoints f)
@@ -282,13 +282,13 @@ traces of the geometric Frobenius `π_x` on the derived stalks `K_x̄`. -/
 public theorem localLefschetzNumberOfCtf_eq_sum (hcard : Fintype.card k = p ^ q)
     (f : X.obj ⟶ Spec (.of k)) [Fintype (rationalPoints f)]
     (K : DerivedCategory
-      (Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
+      (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ)))
     (hK : IsRepresentedByConstructibleFlatComplex.{u, w, r} B X Λ K) :
     localLefschetzNumberOfCtf.{u, w, r} B X Λ kbar p q hcard f K hK =
       ∑ x : rationalPoints f, CategoryTheory.FilteredDerived.perfectDerivedTrace Λ
-        ⟨(derivedEtaleModuleStalkFunctor B X Λ
+        ⟨(AlgebraicGeometry.derivedEtaleModuleStalkFunctor B X Λ
             (Stacks.Frobenius.rationalGeometricPoint kbar x.val)).obj K,
-          derivedEtaleModuleStalk_isPerfect_of_isRepresentedByConstructibleFlatComplex
+          AlgebraicGeometry.derivedEtaleModuleStalk_isPerfect_of_isRepresentedByConstructibleFlatComplex
             B X Λ K hK _⟩
         ((derivedRationalPointFrobenius.{u, w, r} B X Λ kbar p q hcard x.val).app K) :=
   rfl

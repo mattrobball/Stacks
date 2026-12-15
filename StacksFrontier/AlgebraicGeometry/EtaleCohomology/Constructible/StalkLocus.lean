@@ -71,13 +71,15 @@ Neither restricts the mathematics of the source, which does not track universes.
 * [Stacks Project, Tag 09YJ](https://stacks.math.columbia.edu/tag/09YJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Topology
 
 universe v w u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A subset of a quasi-compact quasi-separated scheme whose preimage in every stratum of a
 constructible stratification of the whole scheme is open and closed is constructible. -/
@@ -99,8 +101,8 @@ public theorem isConstructible_of_isClopen_preimage_strata (B : BigEtaleSite.{u}
     have hsp := spectralSpace_of_isImmersion_of_isConstructible_range
       (B.inclusion.map (s.inclusion k)) hr
     exact (B.inclusion.map (s.inclusion k)).isEmbedding
-      |>.isConstructible_image_of_isConstructible_range hr
-        (((h k).isClosed.isCompact).isConstructible (h k).isOpen)
+      |>(Topology.IsEmbedding.isConstructible_image_of_isConstructible_range (hf := ·) hr
+        (((h k).isClosed.isCompact).isConstructible (h k).isOpen))
   have hcov : L = ⋃ k, ⇑(B.inclusion.map (s.inclusion k)).base ''
       ((B.inclusion.map (s.inclusion k)).base ⁻¹' L) := by
     have huniv : (Set.univ : Set X.obj) =
@@ -112,7 +114,7 @@ public theorem isConstructible_of_isClopen_preimage_strata (B : BigEtaleSite.{u}
 
 /-- The image of a geometric point under a morphism of schemes lies over the image of the point
 it lies over. -/
-private theorem GeometricPoint.LiesOver.map {Y Z : Scheme.{u}} (f : Z ⟶ Y)
+private theorem GeometricPoint.LiesOver.map {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y)
     {x : GeometricPoint Z} {z : Z} (hx : x.LiesOver z) : (x.map f).LiesOver (f.base z) := by
   simp only [GeometricPoint.LiesOver, GeometricPoint.map_hom] at hx ⊢
   simpa using congrArg f.base hx
@@ -120,7 +122,7 @@ private theorem GeometricPoint.LiesOver.map {Y Z : Scheme.{u}} (f : Z ⟶ Y)
 /-- For a condition on geometric points depending only on the image point, the set of points over
 which some geometric point satisfies the condition is closed as soon as the set of points over
 which some geometric point violates it is open. -/
-private theorem isClosed_setOf_exists_geometricPoint_liesOver {S : Scheme.{u}}
+private theorem isClosed_setOf_exists_geometricPoint_liesOver {S : AlgebraicGeometry.Scheme.{u}}
     (Q : GeometricPoint S → Prop)
     (hQ : ∀ {p q : GeometricPoint S}, p.hom default = q.hom default → (Q p ↔ Q q))
     (h : IsOpen {z : S | ∃ t : GeometricPoint S, t.LiesOver z ∧ ¬ Q t}) :
@@ -136,7 +138,7 @@ private theorem isClosed_setOf_exists_geometricPoint_liesOver {S : Scheme.{u}}
 
 /-- A condition on geometric points depending only on the image point defines a clopen set of
 points if both it and its negation are described by an open cover. -/
-private theorem isClopen_setOf_exists_geometricPoint_of_cover {S : Scheme.{u}} {ι : Type*}
+private theorem isClopen_setOf_exists_geometricPoint_of_cover {S : AlgebraicGeometry.Scheme.{u}} {ι : Type*}
     (U : ι → Set S) (hU : ∀ i, IsOpen (U i)) (Q : GeometricPoint S → Prop)
     (hQ : ∀ {p q : GeometricPoint S}, p.hom default = q.hom default → (Q p ↔ Q q))
     (p : ι → Prop) (h : ∀ z : S, (∃ t : GeometricPoint S, t.LiesOver z ∧ Q t) ↔ ∃ i, p i ∧ z ∈ U i)
@@ -150,7 +152,7 @@ private theorem isClopen_setOf_exists_geometricPoint_of_cover {S : Scheme.{u}} {
 
 /-- The preimage under a morphism of schemes of the locus of a condition on geometric points of the
 target is the locus of the pulled back condition. -/
-private theorem preimage_setOf_exists_geometricPoint_liesOver {Y Z : Scheme.{u}} (f : Z ⟶ Y)
+private theorem preimage_setOf_exists_geometricPoint_liesOver {Y Z : AlgebraicGeometry.Scheme.{u}} (f : Z ⟶ Y)
     (Q : GeometricPoint Y → Prop) (Q' : GeometricPoint Z → Prop)
     (hQ : ∀ {p q : GeometricPoint Y}, p.hom default = q.hom default → (Q p ↔ Q q))
     (hpull : ∀ x : GeometricPoint Z, Q' x ↔ Q (x.map f)) :
@@ -169,7 +171,7 @@ private theorem preimage_setOf_exists_geometricPoint_liesOver {Y Z : Scheme.{u}}
 
 section Sets
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 -- NO `geometricPointFiberFinal` HERE. It had a byte-identical type to the public
 -- `AlgebraicGeometry.SmallEtale.finalLift`
@@ -444,7 +446,7 @@ is locally constant on the small étale site of `S`, the set of points at which 
 stalk of `F` has an isomorphism-invariant property is open and closed: on a covering family
 trivializing `F` the condition is read off the constant value. -/
 public theorem isClopen_setOf_exists_geometricPoint_property_etaleStalk
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     [∀ V : SmallEtale B S hS, HasWeakSheafify ((SmallEtale.topology B S hS).over V) D]
     [∀ V : SmallEtale B S hS, ((SmallEtale.topology B S hS).over V).WEqualsLocallyBijective D]
     (F : Sheaf (SmallEtale.topology B S hS) D)
@@ -597,3 +599,4 @@ end Support
 end AlgebraicGeometry
 
 end
+end Stacks

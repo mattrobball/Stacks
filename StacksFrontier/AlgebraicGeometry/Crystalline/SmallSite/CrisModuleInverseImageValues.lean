@@ -35,6 +35,7 @@ definition the sections of `i_! ℱ` over `f_CRIS(A')`
 * [Stacks Project, Tag 07IJ](https://stacks.math.columbia.edu/tag/07IJ)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -46,8 +47,8 @@ attribute [local instance high]
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open scoped TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry Opposite _root_.TopologicalSpace
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -149,7 +150,7 @@ theorem bijective_crisInverseImageBaseChange_of_isQuasicoherentOnSite
     [IsAffine A.obj.thickening.target.scheme] [IsAffine A'.obj.thickening.target.scheme]
     (τ : (changeBase S S' fS fX hf).obj ((CrystallineThickening.ι S).obj A') ⟶
       (CrystallineThickening.ι S').obj A)
-    (hF : F.IsQuasicoherentOnSite) :
+    (hF : (SheafOfModules.IsQuasicoherentOnSite F)) :
     Function.Bijective (crisInverseImageBaseChange fS fX hf F τ) :=
   bijective_crisInverseImageBaseChange fS fX hf F τ ((isQuasicoherentOnSite_iff F).1 hF).1
     ((isQuasicoherentOnSite_iff F).1 hF).2
@@ -159,3 +160,4 @@ end Crystalline.GlobalCrystallineSituation.SmallSite
 end
 
 end
+end Stacks

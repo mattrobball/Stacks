@@ -50,13 +50,15 @@ on `exists_finite_algebraization_of_adicFiniteSystem_holds`,
 * [Stacks Project, Tag 0899](https://stacks.math.columbia.edu/tag/0899)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Adic rigidity over a complete base -/
 
@@ -73,8 +75,8 @@ enters. -/
 @[ega "III 5.4.1" "injectivity of f ↦ f̂"]
 public theorem adicMorphismRigidity (A : Type u) [CommRing A] (I : Ideal A) [IsNoetherianRing A]
     [IsAdicComplete I A] : AdicMorphismRigidity A I := fun fP fW hP hW _ _ a ha b hb h =>
-  have : IsProper fP := hP
-  have : IsSeparated fW := hW
+  have : AlgebraicGeometry.IsProper fP := hP
+  have : AlgebraicGeometry.IsSeparated fW := hW
   hom_ext_of_adicBaseChangeMap A I (Stacks.AdicClosedSubschemeRigidity.adicRigidity A I) fP fW a b
     ha hb h
 
@@ -93,8 +95,8 @@ predicate, and the proof below introduces them before `halg` is used. Asked of a
 could never be supplied even once the chapter's own binders are discharged. -/
 public theorem adicFiniteAlgebraization_of_adicFiniteAlgebraAlgebraization_of_qcSeparatedFiniteType
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    (halg : ∀ {P : Scheme.{u}} (fP : P ⟶ Spec (.of A)) [IsSeparated fP]
-      [LocallyOfFiniteType fP] [QuasiCompact fP],
+    (halg : ∀ {P : AlgebraicGeometry.Scheme.{u}} (fP : P ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsSeparated fP]
+      [AlgebraicGeometry.LocallyOfFiniteType fP] [AlgebraicGeometry.QuasiCompact fP],
       AdicFiniteAlgebraAlgebraization A I fP) :
     AdicFiniteAlgebraization A I := by
   intro P fP hsep hft hqc Zn zToP tr htr hfinite hproper
@@ -116,8 +118,8 @@ Stacks 09ZT discharges it, and the `halg` of Stacks 0899 is not an assumption in
 `halg` of Stacks 09ZT. -/
 public theorem adicFiniteSystemAlgebraization_of_adicFiniteAlgebraAlgebraization
     (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A) [IsAdicComplete I A]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-    [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f]
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of A))
+    [AlgebraicGeometry.IsSeparated f] [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
     (halg : AdicFiniteAlgebraAlgebraization A I f) :
     AdicFiniteSystemAlgebraization A I f := by
   intro Z j t hcart hfin hproper
@@ -128,3 +130,4 @@ public theorem adicFiniteSystemAlgebraization_of_adicFiniteAlgebraAlgebraization
 end AlgebraicGeometry
 
 end
+end Stacks

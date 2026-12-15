@@ -45,9 +45,11 @@ omitted. The residue field extension of condition (2) is the one given by
 
 @[expose] public section
 
+namespace Stacks
 open IsLocalRing
 
 namespace RingHom
+open scoped _root_.RingHom
 
 variable {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
 
@@ -96,15 +98,15 @@ private lemma isSeparable_residueFieldMap_iff :
 if and only if `B` is formally unramified and essentially of finite type over `A`. -/
 @[stacks 024M "Equivalently, `A → B` is formally unramified and essentially of finite type."]
 theorem isUnramifiedLocalHom_algebraMap_iff :
-    (algebraMap A B).IsUnramifiedLocalHom ↔
+    (RingHom.IsUnramifiedLocalHom (algebraMap A B)) ↔
       Algebra.FormallyUnramified A B ∧ Algebra.EssFiniteType A B := by
   refine ⟨fun ⟨hm, _, hsep, hess⟩ ↦ ?_, fun ⟨_, _⟩ ↦ ?_⟩
-  · have hess : Algebra.EssFiniteType A B := essFiniteType_algebraMap.mp hess
+  · have hess : Algebra.EssFiniteType A B := RingHom.essFiniteType_algebraMap.mp hess
     have := isSeparable_residueFieldMap_iff.mp hsep
     exact ⟨.of_map_maximalIdeal hm, hess⟩
   · exact ⟨Algebra.FormallyUnramified.map_maximalIdeal,
       finite_residueFieldMap_iff.mpr inferInstance,
-      isSeparable_residueFieldMap_iff.mpr inferInstance, essFiniteType_algebraMap.mpr ‹_›⟩
+      isSeparable_residueFieldMap_iff.mpr inferInstance, RingHom.essFiniteType_algebraMap.mpr ‹_›⟩
 
 end algebraMap
 
@@ -112,9 +114,10 @@ end algebraMap
 if it is formally unramified and essentially of finite type. -/
 @[stacks 024M "Equivalently, `f` is formally unramified and essentially of finite type."]
 theorem isUnramifiedLocalHom_iff (f : A →+* B) [IsLocalHom f] :
-    f.IsUnramifiedLocalHom ↔ f.FormallyUnramified ∧ f.EssFiniteType := by
+    (RingHom.IsUnramifiedLocalHom f) ↔ f.FormallyUnramified ∧ f.EssFiniteType := by
   let := f.toAlgebra
   have : IsLocalHom (algebraMap A B) := ‹IsLocalHom f›
   exact isUnramifiedLocalHom_algebraMap_iff
 
 end RingHom
+end Stacks

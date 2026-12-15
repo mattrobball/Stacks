@@ -207,7 +207,7 @@ regular local ring of dimension `Nat.card ι`. -/
 the global dimension is the supremum of the projective dimensions of all modules (Mathlib has no
 name for it), and the localization at a maximal ideal is an abstract `IsLocalization.AtPrime`.
 See the module docstring.", sga "6 VI 1.5.2" "more general"]
-public theorem isRegularRing_and_iSup_projectiveDimension_eq_and_isRegularLocalRing_localization
+public theorem _root_.Stacks.MvPolynomial.isRegularRing_and_iSup_projectiveDimension_eq_and_isRegularLocalRing_localization
     (k : Type u) [Field k] (ι : Type v) [Finite ι] :
     IsRegularRing (MvPolynomial ι k) ∧
       (⨆ M : ModuleCat.{max u v} (MvPolynomial ι k), projectiveDimension M) =

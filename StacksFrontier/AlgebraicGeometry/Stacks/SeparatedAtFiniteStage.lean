@@ -59,22 +59,24 @@ the order isomorphism with its `Shrink`; the distinguished stage is read there t
 identification of `Y_{e⁻¹(e 0)}` with `Y₀`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A base change of `m` along `q`, as a cartesian square.** For morphisms `m : T ⟶ V`,
 `b : V ⟶ Y₀` and `q : Y' ⟶ Y₀` of presheaves, any `φ : Y' ×_{Y₀} T ⟶ Y' ×_{Y₀} V` with the two
 components of the base change exhibits `φ` as the base change of `m` along the second projection
 `Y' ×_{Y₀} V ⟶ V`. -/
 theorem isPullback_snd_of_baseChange {T V Y₀ Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (m : T ⟶ V) (b : V ⟶ Y₀) (q : Y' ⟶ Y₀) (φ : pullback q (m ≫ b) ⟶ pullback q b)
+    (m : T ⟶ V) (b : V ⟶ Y₀) (q : Y' ⟶ Y₀) (φ : Limits.pullback q (m ≫ b) ⟶ Limits.pullback q b)
     (hφ₁ : φ ≫ pullback.fst _ _ = pullback.fst _ _)
     (hφ₂ : φ ≫ pullback.snd _ _ = pullback.snd _ _ ≫ m) :
     IsPullback (pullback.snd q (m ≫ b)) φ m (pullback.snd q b) :=
@@ -102,11 +104,12 @@ end AlgebraicGeometry.Space
 
 
 namespace AlgebraicGeometry.Space.DescentSituation
+open scoped _root_.AlgebraicGeometry
 
 open AlgebraicGeometry.Stack
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {hZ : B.Contains (⊤_ Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
+  {hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u})} {I : Type v} [Preorder I] [IsDirected I (· ≤ ·)]
 
 /-- **Stacks 0CPZ, from Stacks 08K1.** In Situation 0CPY, with the index set small compared to the
 cofinality of the site's size cutoff, let `f₀ : 𝒳₀ ⟶ Y₀` be a
@@ -142,7 +145,7 @@ theorem exists_isSeparated_stage_of_forall_isProper
   -- an affine smooth chart of `𝒳₀`, Stacks 04YC
   obtain ⟨U, hU, u₀, hu₀surj, hu₀smooth⟩ :=
     (isQuasiCompactStack_iff_hasAffineSmoothPresentation.{u, w} B S hS 𝒳₀).1 h𝒳₀qc
-  have hUaff : IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
+  have hUaff : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj U) := hU
   obtain ⟨hu₀rep, hu₀sm⟩ := hu₀smooth
   -- the chart is locally essentially surjective
   have hu₀LES := localEssSurj_of_isSurjective_isSmooth B S hS u₀.hom hu₀rep
@@ -157,10 +160,10 @@ theorem exists_isSeparated_stage_of_forall_isProper
   have hu₀f₀ : Stack.IsRepresentableByAlgebraicSpaces B S hS (u₀ ≫ f₀).hom.hom :=
     isRepresentableByAlgebraicSpaces_of_isAlgebraicStack B S hS
       (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).property h𝒰₀ (u₀ ≫ f₀).hom
-  let K₁ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
+  let K₁ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1}
     (u₀ ≫ f₀).hom (u₀ ≫ f₀).hom
-  have hK₁ : Bicategory.IsTwoFibreProduct K₁ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  have hK₁ : CategoryTheory.Bicategory.IsTwoFibreProduct K₁ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   obtain ⟨V₀, hV₀, ⟨eV₀⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS K₁.pt _
     K₁.fst (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ _ _ K₁ hK₁
       hu₀f₀) h𝒰₀
@@ -171,8 +174,8 @@ theorem exists_isSeparated_stage_of_forall_isProper
   have hpb₁ := isPullback_representingMap_twoFibreProductSquare B S hS
     (schemeFibredCategory B S hS U) (schemeFibredCategory B S hS U)
     (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val (yoneda.obj U) (yoneda.obj U) Y₀
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
-    (PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
+    (CategoryTheory.PresheafOfCategories.sliceElementsEquivalenceOver U)
     (StacksRepresentableCFG.EquivalenceOver.refl _) (u₀ ≫ f₀).hom (u₀ ≫ f₀).hom V₀ eV₀
   have hyU := isAlgebraicSpace_yoneda B S hS U
   have hyUqc : IsQuasiCompactSpace B S hS (yoneda.obj U) :=
@@ -193,9 +196,9 @@ theorem exists_isSeparated_stage_of_forall_isProper
     (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val f₀.hom
   have hΔ₀ : Stack.IsRepresentableByAlgebraicSpaces B S hS Δ₀.hom :=
     isRepresentableByAlgebraicSpaces_relativeDiagonal_algebraicStacks B S hS f₀
-  let Q₀ := CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ Δ₀
-  have hQ₀ : Bicategory.IsTwoFibreProduct Q₀ :=
-    CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
+  let Q₀ := CategoryTheory.CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} g₀ Δ₀
+  have hQ₀ : CategoryTheory.Bicategory.IsTwoFibreProduct Q₀ :=
+    CategoryTheory.CatFiberedInGroupoids.isTwoFibreProduct_twoFibreProductSquare.{u, u, u + 1, u + 1} _ _
   obtain ⟨T₀, hT₀, ⟨eT₀⟩⟩ := isRepresentableByAlgebraicSpace_of_representable B S hS Q₀.pt
     K₁.pt Q₀.fst (isRepresentableByAlgebraicSpaces_baseChange.{u, u, u + 1} B S hS _ _ _ Δ₀ g₀
       Q₀ hQ₀ hΔ₀) ⟨V₀, hV₀, ⟨eV₀⟩⟩
@@ -293,7 +296,7 @@ theorem exists_isSeparated_stage_of_forall_isProper
       target₀_quasiSeparated := hV₀qs }
   -- the base change of `m₀` along `q : Y' ⟶ Y₀`
   let φ : ∀ {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : Y' ⟶ Y₀),
-      pullback q (m₀ ≫ b₀) ⟶ pullback q b₀ := fun q =>
+      Limits.pullback q (m₀ ≫ b₀) ⟶ Limits.pullback q b₀ := fun q =>
     pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ m₀)
       (by rw [pullback.condition, Category.assoc])
   have hφ : ∀ {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (q : Y' ⟶ Y₀),
@@ -313,7 +316,7 @@ theorem exists_isSeparated_stage_of_forall_isProper
   have hPT : ∀ {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_ : IsAlgebraicSpace B S hS Y')
       {Y'' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (_ : IsAlgebraicSpace B S hS Y'')
       (q : Y' ⟶ Y'') (b : V₀ ⟶ Y''),
-      IsAlgebraicSpace B S hS (pullback q (m₀ ≫ b)) ∧ IsAlgebraicSpace B S hS (pullback q b) :=
+      IsAlgebraicSpace B S hS (Limits.pullback q (m₀ ≫ b)) ∧ IsAlgebraicSpace B S hS (Limits.pullback q b) :=
     fun hY' _ hY'' q b => ⟨isAlgebraicSpace_pullback B S hS _ _ hY' hT₀ hY'',
       isAlgebraicSpace_pullback B S hS _ _ hY' hV₀ hY''⟩
   -- at the limit
@@ -324,7 +327,7 @@ theorem exists_isSeparated_stage_of_forall_isProper
     have h₂ : cL.π.app (op (e D.base)) ≫ ι.hom = qc := D.limitCone.w _
     rw [← h₂, ← Category.assoc, h₁]
     rfl
-  let cLim : pullback (limit.π sys (op (e D.base))) (b₀ ≫ ι.inv) ⟶ pullback qc b₀ :=
+  let cLim : Limits.pullback (limit.π sys (op (e D.base))) (b₀ ≫ ι.inv) ⟶ Limits.pullback qc b₀ :=
     pullback.lift (pullback.fst _ _ ≫ eL.inv) (pullback.snd _ _) (by
       rw [Category.assoc, hqL, ← Category.assoc, pullback.condition]
       simp)
@@ -351,7 +354,7 @@ theorem exists_isSeparated_stage_of_forall_isProper
   have hq : t ≫ D'.baseAtToInitial j₀ h₀ = qi ≫ ι.inv :=
     let k : op i ⟶ E.functor.obj (op (e D.base)) := (homOfLE (hb₂.trans (hi₀.trans hi))).op
     (hcomp _ _ k).trans (hcomp _ _ k).symm
-  let ci : pullback qi b₀ ⟶ pullback (D'.baseAtToInitial j₀ h₀) (b₀ ≫ ι.inv) :=
+  let ci : Limits.pullback qi b₀ ⟶ Limits.pullback (D'.baseAtToInitial j₀ h₀) (b₀ ≫ ι.inv) :=
     pullback.lift (pullback.fst _ _ ≫ t) (pullback.snd _ _) (by
       rw [Category.assoc, hq, ← Category.assoc, pullback.condition, Category.assoc])
   exact isProper_of_isPullback_of_isPullback B S hS
@@ -365,3 +368,4 @@ theorem exists_isSeparated_stage_of_forall_isProper
 end AlgebraicGeometry.Space.DescentSituation
 
 end
+end Stacks

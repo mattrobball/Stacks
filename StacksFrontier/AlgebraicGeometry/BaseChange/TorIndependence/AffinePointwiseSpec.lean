@@ -24,8 +24,8 @@ degree, then the composition `Lg^*Rf_*M̃ ⟶ Rf'_*L(g')^*M̃ ⟶ Rf'_*Ñ` is an
 
 open CategoryTheory AlgebraicGeometry TensorProduct
 open scoped ChangeOfRings
-open RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
-open RingTheory.TorIndependence
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
+open _root_.Stacks.RingTheory.TorIndependence
 
 namespace Stacks.Cohomology.DerivedBaseChange
 
@@ -80,14 +80,14 @@ theorem pullbackStalk_tildeMap_germ (M : CochainComplex (ModuleCat.{u} A) ℤ)
       (tilde (M.X p)) ⊤ trivial (tilde.toOpen (M.X p) ⊤ m))).trans ?_
   refine (Stacks.ModuleSkyscraper.stalkMapLinear_germ ((SheafOfModules.forget _).map (θ.f p)) q
     ((Spec.map c) ⁻¹ᵁ ⊤) trivial _).trans ?_
-  have hθ : θ.f p = (pullbackTildeIso A A' c).hom.app (M.X p) ≫ tilde.map (ψ₀.f p) := by
+  have hθ : θ.f p = (AlgebraicGeometry.pullbackTildeIso A A' c).hom.app (M.X p) ≫ tilde.map (ψ₀.f p) := by
     simp only [θ, HomologicalComplex.comp_f,
       AlgebraicGeometry.StandardModel.tildePullbackComplexIso_hom_app_f,
       Functor.mapHomologicalComplex_map_f]
     rfl
   rw [hθ]
   change (tilde (N.X p)).presheaf.germ ⊤ q trivial
-    ((((pullbackTildeIso A A' c).hom.app (M.X p)).val.app (Opposite.op ⊤) ≫
+    ((((AlgebraicGeometry.pullbackTildeIso A A' c).hom.app (M.X p)).val.app (Opposite.op ⊤) ≫
         (tilde.map (ψ₀.f p)).val.app (Opposite.op ⊤)).hom
         ((((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map c)).unit.app
           (tilde (M.X p))).val.app (Opposite.op ⊤)) (tilde.toOpen (M.X p) ⊤ m))) =
@@ -95,7 +95,7 @@ theorem pullbackStalk_tildeMap_germ (M : CochainComplex (ModuleCat.{u} A) ℤ)
       ((1 : A') ⊗ₜ[A, c.hom] m)))
   exact congrArg (fun z => (tilde (N.X p)).presheaf.germ ⊤ q trivial z)
     ((congrArg (fun z => ((tilde.map (ψ₀.f p)).val.app (Opposite.op ⊤)).hom z)
-      (pullbackTildeIso_hom_app_unit_toOpen A A' c (M.X p) m)).trans
+      (AlgebraicGeometry.pullbackTildeIso_hom_app_unit_toOpen A A' c (M.X p) m)).trans
       (congrArg (fun φ => φ.hom ((1 : A') ⊗ₜ[A, c.hom] m)) (tilde.toOpen_map_app (ψ₀.f p) ⊤)))
 
 /-- The map `B ⊗_A X ⟶ Y` adjoint to `g : X ⟶ Y` carries `1 ⊗ m` to `g(m)`. -/
@@ -136,18 +136,18 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (hM : CochainComplex.KFlat.{u, u} M)
     (N : CochainComplex (ModuleCat.{u} A') ℤ)
     (ψ₀ : ((ModuleCat.extendScalars c.hom).mapHomologicalComplex (ComplexShape.up ℤ)).obj M ⟶ N)
-    (hp : ∀ (x' : Spec A') (n : ℤ), IsIso (baseChangeCohomologyMap (Spec.map a) (Spec.map b)
+    (hp : ∀ (x' : Spec A') (n : ℤ), IsIso (AlgebraicGeometry.baseChangeCohomologyMap (Spec.map a) (Spec.map b)
       (Spec.map d) (Spec.map c) (isPullback_specMap h).w
       (DerivedCategory.Q.obj (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))
       (DerivedCategory.Q.obj (((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).obj N))
-      (pullbackComparisonOnComplex (Spec.map c)
+      (AlgebraicGeometry.pullbackComparisonOnComplex (Spec.map c)
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M) ≫
         DerivedCategory.Q.map ((AlgebraicGeometry.tildePullbackComplexIso A A'
           c).hom.app M ≫ ((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₀))
       x' n)) :
     IsIso (derivedBaseChangeMap (Spec.map c).toLRSHom.toShHom (Spec.map d).toLRSHom.toShHom
         (Spec.map a).toLRSHom.toShHom (Spec.map b).toLRSHom.toShHom
-        (comp_toShHom_of_comm (isPullback_specMap h).w)
+        (AlgebraicGeometry.comp_toShHom_of_comm (isPullback_specMap h).w)
         (DerivedCategory.Qh.obj ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj
           (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M))) ≫
       (derivedPushforward (Spec.map d).toLRSHom.toShHom).map (specPullbackDatum c M N ψ₀)) := by
@@ -207,7 +207,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
     let R'₁ := (Spec R').presheaf.stalk s'
     let R₁ := (Spec R).presheaf.stalk s₀
     let : Algebra R₁ A₁ := ((Spec.map a).stalkMap y).hom.toAlgebra
-    let : Algebra R₁ R'₁ := (baseStalkMap (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c)
+    let : Algebra R₁ R'₁ := (AlgebraicGeometry.baseStalkMap (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c)
       hw x').toAlgebra
     let : Algebra R₁ B := (((Spec.map c).stalkMap x').hom.comp
       ((Spec.map a).stalkMap y).hom).toAlgebra
@@ -215,7 +215,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
     let : Algebra R'₁ B := ((Spec.map d).stalkMap x').hom.toAlgebra
     have : IsScalarTower R₁ A₁ B := IsScalarTower.of_algebraMap_eq' rfl
     have : IsScalarTower R₁ R'₁ B := IsScalarTower.of_algebraMap_eq'
-      (stalkMap_square (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c) hw x')
+      (AlgebraicGeometry.stalkMap_square (Spec.map a) (Spec.map b) (Spec.map d) (Spec.map c) hw x')
     let : Algebra A' B := (StructureSheaf.toStalk A' x').hom.toAlgebra
     let : Algebra A B := (c ≫ StructureSheaf.toStalk A' x').hom.toAlgebra
     let : Algebra R B := (a ≫ c ≫ StructureSheaf.toStalk A' x').hom.toAlgebra
@@ -270,7 +270,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
         (ComplexShape.up ℤ)).obj (((Stacks.ModuleSkyscraper.modulesStalkFunctor (Spec A')
           x').mapHomologicalComplex (ComplexShape.up ℤ)).obj
             (((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).obj N)) :=
-      (Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj c.hom)
+      (CategoryTheory.Adjunction.mapHomologicalComplexAdjunction (ModuleCat.extendRestrictScalarsAdj c.hom)
         (ComplexShape.up ℤ)).unit.app M ≫
       ((ModuleCat.restrictScalars c.hom).mapHomologicalComplex (ComplexShape.up ℤ)).map ψ₀ ≫
       ((ModuleCat.restrictScalars c.hom).mapHomologicalComplex (ComplexShape.up ℤ)).map ζ
@@ -295,7 +295,7 @@ theorem isIso_comp_specMap_of_pointwise (h : IsPushout a b c d)
       (s' : PrimeSpectrum R').asIdeal.primeCompl
       (AlgebraicGeometry.exists_isLocalization_stalk (isPullback_specMap h) x') eM ζ
       (isLocalizedModule_tildeStalkMap N x') α hα α₁ hα₁ n
-      ((isIso_baseChangeCohomologyMap_complex_iff (Spec.map a) (Spec.map b) (Spec.map d)
+      ((AlgebraicGeometry.isIso_baseChangeCohomologyMap_complex_iff (Spec.map a) (Spec.map b) (Spec.map d)
         (Spec.map c) hw (((tilde.functor A).mapHomologicalComplex (ComplexShape.up ℤ)).obj M)
         (((tilde.functor A').mapHomologicalComplex (ComplexShape.up ℤ)).obj N) θ x' n).1
         (hp x' n))

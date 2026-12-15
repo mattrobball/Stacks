@@ -54,9 +54,10 @@ for the first step and `IsOpenImmersion` for the second.
 * [Stacks Project, Tag 0DK6](https://stacks.math.columbia.edu/tag/0DK6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w w'
 
@@ -464,7 +465,7 @@ private theorem bounded_representative_over
   obtain ⟨R, hR, hEquiv⟩ := T.covering_representative E₀ hE
   rcases R with ⟨Rtarget, Rfamily⟩
   change ∃ hTarget : E₀.1 = Rtarget,
-      PreZeroHypercover.CombinatoriallyEquivalent (hTarget ▸ E₀.2) Rfamily at hEquiv
+      CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent (hTarget ▸ E₀.2) Rfamily at hEquiv
   rcases hEquiv with ⟨hTarget, hComb⟩
   change E₀.1 = Rtarget at hTarget
   have hindex : (hTarget ▸ E₀.2).I₀ = E.2.I₀ := by cases hTarget; rfl
@@ -761,3 +762,4 @@ public theorem holds_of_affine_of_cechLocal
 end AlgebraicGeometry.Space
 
 end
+end Stacks

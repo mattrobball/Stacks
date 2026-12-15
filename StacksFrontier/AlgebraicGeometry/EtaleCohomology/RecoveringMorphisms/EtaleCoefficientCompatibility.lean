@@ -66,9 +66,10 @@ itself is `AlgebraicGeometry.existsUnique_schemeHom_twoIso_of_isLocallyRinged` i
 * [Stacks Project, Tag 04GX](https://stacks.math.columbia.edu/tag/04GX)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf Opposite
 open AlgebraicGeometry.SmallEtale Stacks.EtaleCohomology
 open Stacks.Sheaves.RingedToposModules Stacks.Sheaves.StalkInverseImage
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.StalkTransport
@@ -76,6 +77,7 @@ open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.StalkTransport
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {X Y : B.Scheme}
   (g : RingedToposHom
@@ -95,15 +97,15 @@ It is recorded because nothing in the tree said it:
 `AlgebraicGeometry.SmallEtale.toScheme_map_from_final` is about the morphisms *to* the terminal
 chart, not about its structure map, and the coefficient germ
 `AlgebraicGeometry.etaleCoefficientGerm` is defined with that structure map in front. -/
-theorem SmallEtale.schemeStructureHom_final (S : Scheme.{u}) (hS : B.Contains S) :
+theorem SmallEtale.schemeStructureHom_final (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     schemeStructureHom B S hS (SmallEtale.final B S hS) = CategoryStruct.id S := by
   change B.inclusion.map (CategoryStruct.id (B.obj S hS)) = _
   exact B.inclusion.map_id (B.obj S hS)
 
 /-- The structure morphism of the terminal chart induces the identity on global functions. -/
-theorem SmallEtale.appTop_schemeStructureHom_final (S : Scheme.{u}) (hS : B.Contains S) :
+theorem SmallEtale.appTop_schemeStructureHom_final (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) :
     (schemeStructureHom B S hS (SmallEtale.final B S hS)).appTop.hom = RingHom.id _ := by
-  rw [SmallEtale.schemeStructureHom_final, Scheme.Hom.id_appTop]
+  rw [SmallEtale.schemeStructureHom_final, AlgebraicGeometry.Scheme.Hom.id_appTop]
   rfl
 
 /-- **The coefficient germ is the germ at the terminal chart.**
@@ -111,7 +113,7 @@ theorem SmallEtale.appTop_schemeStructureHom_final (S : Scheme.{u}) (hS : B.Cont
 precomposed with the ring map on global functions of that chart's structure morphism, and that
 structure morphism is the identity
 (`AlgebraicGeometry.SmallEtale.schemeStructureHom_final`). -/
-theorem etaleCoefficientGerm_eq_etaleLocalRingGerm (S : Scheme.{u}) (hS : B.Contains S)
+theorem etaleCoefficientGerm_eq_etaleLocalRingGerm (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (s : GeometricPoint S) :
     etaleCoefficientGerm B S hS s =
       etaleLocalRingGerm B S hS s (SmallEtale.final B S hS)
@@ -122,7 +124,7 @@ theorem etaleCoefficientGerm_eq_etaleLocalRingGerm (S : Scheme.{u}) (hS : B.Cont
 /-- `AlgebraicGeometry.etaleCoefficientGerm_eq_etaleLocalRingGerm` on an element, in the
 `CategoryTheory.GrothendieckTopology.Point.toPresheafFiber` spelling that the germ lemmas of
 `EtaleLocalRingFiber.lean` are stated in. -/
-theorem etaleCoefficientGerm_apply (S : Scheme.{u}) (hS : B.Contains S)
+theorem etaleCoefficientGerm_apply (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (s : GeometricPoint S) (t : Γ(S, ⊤)) :
     etaleCoefficientGerm B S hS s t =
       (((geometricPointSitePoint B S hS s).toPresheafFiber (SmallEtale.final B S hS)
@@ -253,3 +255,4 @@ theorem etaleLocalRingHomOfSheafFiberIso_comp_etaleCoefficientGerm :
 end AlgebraicGeometry
 
 end
+end Stacks

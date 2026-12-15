@@ -150,7 +150,7 @@ universe w v u
 
 namespace Stacks.ShiftedBoundary
 
-open DerivedCategory
+open _root_.DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
 
@@ -278,9 +278,9 @@ attribute [local instance] HasDerivedCategory.standard
 open Stacks.ShiftedBoundary
 
 variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {φ : A ⟶ X.sheaf}
-  (B : _root_.SheafOfModules.TensorExteriorSymmetricAlgebras
-    (Opens.grothendieckTopology X.carrier) (moduleOfDifferentials.{u, u, u} φ))
-  (D : DeRhamDifferential B)
+  (B : Stacks.SheafOfModules.TensorExteriorSymmetricAlgebras
+    (Opens.grothendieckTopology X.carrier) (Stacks.AlgebraicGeometry.SheafOfModules.moduleOfDifferentials.{u, u, u} φ))
+  (D : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDifferential B)
 
 /-! ### The three sequences of Tag 0FUQ and the two morphisms between them -/
 
@@ -293,33 +293,33 @@ from an explicit formula on local sections.
 None of this is in the library in global form; see the implementation notes of this file. The de
 Rham complex of the divisor is read as a complex of sheaves of `A`-modules on the ambient space,
 as the source reads `Ω^p_{Y/S}` as a quasi-coherent `𝒪_X`-module throughout Section 50.15. -/
-structure LogPolesResidueData where
+structure _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData where
   /-- `Ω^•_{Y/S}`, the de Rham complex of the divisor, read on the ambient space. -/
-  divisorDeRham : CochainComplex (_root_.SheafOfModules.{u} (underlyingRingSheaf A)) ℤ
+  divisorDeRham : CochainComplex (_root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A)) ℤ
   /-- The restriction of relative forms `Ω^•_{X/S} ⟶ Ω^•_{Y/S}`, the horizontal arrow of the
   square of Tag 0FUQ. -/
-  restriction : deRhamComplexInt B D ⟶ divisorDeRham
+  restriction : Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D ⟶ divisorDeRham
   /-- **The log poles sequence of Tag 0FMW**, shifted:
   `0 → Ω^•_{X/S}[1] → Ω^•_{X/S}(log Y)[1] → Ω^•_{Y/S} → 0`. Its boundary map is the `δ` of Tag
   0FUQ. -/
-  logPoles : Sequence (C := _root_.SheafOfModules.{u} (underlyingRingSheaf A))
-    (deRhamComplexInt B D) divisorDeRham
+  logPoles : Sequence (C := _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A))
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D) divisorDeRham
   /-- **The residue sequence of Tag 0FUF for `ℒ = 𝒪_X(-Y)` on `X`**, shifted:
   `0 → Ω^•_{X/S}[1] → Ω^•_{L^⋆/S,0}[1] → Ω^•_{X/S} → 0`. By Tag 0FUG its boundary map is the
   `ξ'` of Tag 0FUQ. -/
-  ambientChern : Sequence (C := _root_.SheafOfModules.{u} (underlyingRingSheaf A))
-    (deRhamComplexInt B D) (deRhamComplexInt B D)
+  ambientChern : Sequence (C := _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A))
+    (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D) (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D)
   /-- **The residue sequence of Tag 0FUF for the restriction `ℒ|_Y` to the divisor**, shifted:
   `0 → Ω^•_{Y/S}[1] → Ω^•_{L̄^⋆/S,0}[1] → Ω^•_{Y/S} → 0`. By Tag 0FUG its boundary map is the
   `ζ'` of Tag 0FUQ. -/
-  divisorChern : Sequence (C := _root_.SheafOfModules.{u} (underlyingRingSheaf A))
+  divisorChern : Sequence (C := _root_.SheafOfModules.{u} (Stacks.AlgebraicGeometry.SheafOfModules.underlyingRingSheaf A))
     divisorDeRham divisorDeRham
   /-- **The morphism of short exact sequences of the upper left triangle**, from the residue
   sequence of `ℒ` on `X` to the log poles sequence, over the identity of `Ω^•_{X/S}` and the
   restriction of forms. The source defines its middle arrow by
   `ω' + d log (s) ∧ ω ↦ ω' + d log (t) ∧ ω`, for `s` a local generator of `ℒ` and `t` the
   corresponding local equation of `Y`. -/
-  ambientMap : Morphism ambientChern logPoles (𝟙 (deRhamComplexInt B D)) restriction
+  ambientMap : Morphism ambientChern logPoles (𝟙 (Stacks.AlgebraicGeometry.SheafOfModules.deRhamComplexInt B D)) restriction
   /-- **The morphism of short exact sequences of the lower right triangle**, from the log poles
   sequence to the residue sequence of `ℒ|_Y` on `Y`, over the restriction of forms and the
   identity of `Ω^•_{Y/S}`. The source defines its middle arrow by
@@ -328,23 +328,23 @@ structure LogPolesResidueData where
 
 namespace LogPolesResidueData
 
-variable {B D} (d : LogPolesResidueData B D)
+variable {B D} (d : Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData B D)
 
 /-- **The boundary map `δ : Ω^•_{Y/S} ⟶ Ω^•_{X/S}[2]`** of Stacks Tag 0FUQ: the boundary map of
 the shifted log poles sequence of Tag 0FMW. -/
-abbrev boundary : DerivedCategory.Q.obj d.divisorDeRham ⟶ (deRhamDerivedObject B D)⟦(2 : ℤ)⟧ :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.boundary : DerivedCategory.Q.obj d.divisorDeRham ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedObject B D)⟦(2 : ℤ)⟧ :=
   d.logPoles.boundary
 
 /-- **The map `ξ' : Ω^•_{X/S} ⟶ Ω^•_{X/S}[2]`** of Stacks Tag 0FUQ, in the description Tag 0FUG
 gives of it: the boundary map of the shifted residue sequence of Tag 0FUF for `ℒ = 𝒪_X(-Y)` on
 `X`. -/
-abbrev ambientChernBoundary : deRhamDerivedObject B D ⟶ (deRhamDerivedObject B D)⟦(2 : ℤ)⟧ :=
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.ambientChernBoundary : Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedObject B D ⟶ (Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedObject B D)⟦(2 : ℤ)⟧ :=
   d.ambientChern.boundary
 
 /-- **The map `ζ' : Ω^•_{Y/S} ⟶ Ω^•_{Y/S}[2]`** of Stacks Tag 0FUQ, in the description Tag 0FUG
 gives of it: the boundary map of the shifted residue sequence of Tag 0FUF for the restriction
 `ℒ|_Y` of `ℒ = 𝒪_X(-Y)` to the divisor. -/
-abbrev divisorChernBoundary :
+abbrev _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.divisorChernBoundary :
     DerivedCategory.Q.obj d.divisorDeRham ⟶ (DerivedCategory.Q.obj d.divisorDeRham)⟦(2 : ℤ)⟧ :=
   d.divisorChern.boundary
 
@@ -362,7 +362,7 @@ of the log poles sequence of Tag 0FMW along the restriction of relative forms
 This is the functoriality of boundary maps along the morphism of short exact sequences
 `AlgebraicGeometry.SheafOfModules.LogPolesResidueData.ambientMap`, whose left arrow is the
 identity. -/
-theorem ambientChernBoundary_eq :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.ambientChernBoundary_eq :
     d.ambientChernBoundary = DerivedCategory.Q.map d.restriction ≫ d.boundary :=
   Morphism.boundary_eq_comp_boundary d.ambientMap
 
@@ -380,7 +380,7 @@ twofold translate of the restriction of relative forms, is the map of Tag 0FU7 f
 This is the functoriality of boundary maps along the morphism of short exact sequences
 `AlgebraicGeometry.SheafOfModules.LogPolesResidueData.divisorMap`, whose right arrow is the
 identity. -/
-theorem boundary_comp_shiftedRestriction :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.boundary_comp_shiftedRestriction :
     d.boundary ≫ (DerivedCategory.Q.map d.restriction)⟦(2 : ℤ)⟧' = d.divisorChernBoundary :=
   Morphism.boundary_comp_eq_boundary d.divisorMap
 
@@ -394,7 +394,7 @@ in `D(f^{-1}𝒪_S)`: the square built from the maps of Tag 0FU7 for `c₁^{dR}(
 restriction to the divisor, and from the restriction of relative forms in both degrees, commutes.
 As in the source this is deduced from the commutativity of the two triangles cut out by the
 boundary map `δ` of the log poles sequence of Tag 0FMW along the diagonal. -/
-theorem commSq_chernBoundary :
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.commSq_chernBoundary :
     d.ambientChernBoundary ≫ (DerivedCategory.Q.map d.restriction)⟦(2 : ℤ)⟧' =
       DerivedCategory.Q.map d.restriction ≫ d.divisorChernBoundary := by
   rw [d.ambientChernBoundary_eq, Category.assoc, d.boundary_comp_shiftedRestriction]
@@ -423,18 +423,18 @@ right differential graded `Ω^•_{X/S}`-modules, and `hev`, that its value at t
 `c₁^{dR}(ℒ)`. The third input, `realizationComparison`, transports the first Chern class from the
 abelian-sheaf realization of de Rham cohomology, in which it is constructed, to the
 sheaf-of-modules realization in which the classes of Tag 0FU7 live. -/
-theorem deRhamClassDerivedMorphism_eq (c : DeRhamDerivedModuleCorrespondence B D)
-    (realizationComparison : deRhamCohomologyAbelian B D 2 →+ deRhamCohomology B D 2)
-    (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))
-    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property L)
-    (hlift : ∃ g : deRhamDerivedRegular B D ⟶ deRhamDerivedRegularShift B D 2,
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.deRhamClassDerivedMorphism_eq (c : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDerivedModuleCorrespondence B D)
+    (realizationComparison : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D 2 →+ Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D 2)
+    (L : _root_.SheafOfModules.{u} (Stacks.structureSheaf X.sheaf))
+    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L)
+    (hlift : ∃ g : Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedRegular B D ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedRegularShift B D 2,
       c.forget 2 g = d.ambientChernBoundary)
     (hev : c.evalOne 2 d.ambientChernBoundary =
-      realizationComparison (deRhamFirstChernClassAbelianOf B D L hL)) :
-    deRhamClassDerivedMorphism B D c 2
-        (realizationComparison (deRhamFirstChernClassAbelianOf B D L hL)) =
+      realizationComparison (Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf B D L hL)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassDerivedMorphism B D c 2
+        (realizationComparison (Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf B D L hL)) =
       DerivedCategory.Q.map d.restriction ≫ d.boundary :=
-  (eq_deRhamClassDerivedMorphism B D c 2 _ hlift hev).symm.trans d.ambientChernBoundary_eq
+  (Stacks.AlgebraicGeometry.SheafOfModules.eq_deRhamClassDerivedMorphism B D c 2 _ hlift hev).symm.trans d.ambientChernBoundary_eq
 
 /-- **The square of Stacks Tag 0FUQ for carried sequences, with `ξ'` named as in the statement of
 Tag 0FUQ.** Tag 0FUQ itself, for the sequences the library constructs, is registered on
@@ -446,19 +446,19 @@ in `D(f^{-1}𝒪_S)`, where `ξ'` is the morphism of Tag 0FU7 attached to `c₁^
 invertible module `ℒ`, which for Tag 0FUQ is `𝒪_X(-Y)`, and `ζ'` is the boundary map of the
 shifted residue sequence of Tag 0FUF on the divisor, which is the description Tag 0FUG gives of
 the morphism of Tag 0FU7 attached to `c₁^{dR}(ℒ|_Y)`. -/
-theorem commSq_deRhamClassDerivedMorphism (c : DeRhamDerivedModuleCorrespondence B D)
-    (realizationComparison : deRhamCohomologyAbelian B D 2 →+ deRhamCohomology B D 2)
-    (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))
-    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (structureSheaf X.sheaf).property L)
-    (hlift : ∃ g : deRhamDerivedRegular B D ⟶ deRhamDerivedRegularShift B D 2,
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.LogPolesResidueData.commSq_deRhamClassDerivedMorphism (c : Stacks.AlgebraicGeometry.SheafOfModules.DeRhamDerivedModuleCorrespondence B D)
+    (realizationComparison : Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelian B D 2 →+ Stacks.AlgebraicGeometry.SheafOfModules.deRhamCohomology B D 2)
+    (L : _root_.SheafOfModules.{u} (Stacks.structureSheaf X.sheaf))
+    (hL : Stacks.SheafOfModules.IsInvertible X.sheaf.obj (Stacks.structureSheaf X.sheaf).property L)
+    (hlift : ∃ g : Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedRegular B D ⟶ Stacks.AlgebraicGeometry.SheafOfModules.deRhamDerivedRegularShift B D 2,
       c.forget 2 g = d.ambientChernBoundary)
     (hev : c.evalOne 2 d.ambientChernBoundary =
-      realizationComparison (deRhamFirstChernClassAbelianOf B D L hL)) :
-    deRhamClassDerivedMorphism B D c 2
-          (realizationComparison (deRhamFirstChernClassAbelianOf B D L hL)) ≫
+      realizationComparison (Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf B D L hL)) :
+    Stacks.AlgebraicGeometry.SheafOfModules.deRhamClassDerivedMorphism B D c 2
+          (realizationComparison (Stacks.AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelianOf B D L hL)) ≫
         (DerivedCategory.Q.map d.restriction)⟦(2 : ℤ)⟧' =
       DerivedCategory.Q.map d.restriction ≫ d.divisorChernBoundary := by
-  rw [← eq_deRhamClassDerivedMorphism B D c 2 _ hlift hev]
+  rw [← Stacks.AlgebraicGeometry.SheafOfModules.eq_deRhamClassDerivedMorphism B D c 2 _ hlift hev]
   exact d.commSq_chernBoundary
 
 end Chern

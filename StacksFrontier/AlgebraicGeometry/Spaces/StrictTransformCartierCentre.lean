@@ -71,17 +71,19 @@ uses.
 * [Stacks Project, Tag 080E](https://stacks.math.columbia.edu/tag/080E)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The primary component of a principal ideal -/
 
@@ -128,7 +130,7 @@ theorem mem_definingIdealAt_iff_exists_pow_mul_eq_zero
       supportedSectionsSubmodule B S hS W.obj W.property
         (Set.range (pointsMap B S hS T.val.toFunctor T.val.ι))
         (SheafOfModules.unit (structureRingSheaf B S hS W)))
-    (V : SmallEtale B S hS W.obj) (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
+    (V : SmallEtale B S hS W.obj) (hV : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left))
     (a : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤))
     (ha : definingIdealAt B S hS W T (op V) = Ideal.span {a})
     (s : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤)) :
@@ -142,7 +144,7 @@ theorem mem_definingIdealAt_iff_exists_pow_mul_eq_zero
   rw [h]
   exact (mem_supportedSectionsSubmodule_iff_mem_primaryComponent B S hS W T
     (SheafOfModules.unit (structureRingSheaf B S hS W))
-    (SheafOfModules.isQuasicoherentOnSite_unit _) V hV a ha s).trans
+    (Root.SheafOfModules.isQuasicoherentOnSite_unit _) V hV a ha s).trans
     (mem_primaryComponent_span_singleton_iff a s)
 
 /-- **The inverse image of a locally principal closed subspace on the closed subspace cut out by
@@ -182,7 +184,7 @@ theorem isPullbackDefined_ι_of_definingIdealSheaf_eq_supportedSections
   set T₀ : SmallEtale B S hS W.obj := ⟨CostructuredArrow.mk g₀, het₀⟩
   obtain ⟨V, m, hVaff, y, hy, a, ha⟩ := exists_affine_chart_definingIdealAt_eq_span B S hS W T hT
     T₀ ((schemePointsHomeomorph B S hS A₀) p)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hVaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hVaff
   obtain ⟨a, ha⟩ : ∃ a : Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤),
       definingIdealAt B S hS W T (op V) = Ideal.span {a} := ⟨a, ha⟩
   have hyx : chartPointsMap V y = pointsMap B S hS Y.obj i.hom x := by
@@ -204,8 +206,8 @@ theorem isPullbackDefined_ι_of_definingIdealSheaf_eq_supportedSections
   obtain ⟨hRaff, hφsurj⟩ :=
     _root_.AlgebraicGeometry.IsClosedImmersion.isAffine_surjective_of_isAffine
       ((BigFppfOver.toScheme B S hS).map pR)
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj R) := hRaff
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj chartR.obj.left) := hRaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj R) := hRaff
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj chartR.obj.left) := hRaff
   obtain ⟨v, hv, -⟩ := exists_points_of_isPullback B S hS hsq x
     ((schemePointsHomeomorph B S hS V.obj.left).symm y) hyx.symm
   refine ⟨R, gR, v, hgRet, hv, ?_⟩
@@ -292,3 +294,4 @@ end StrictTransform
 end AlgebraicGeometry.Space
 
 end
+end Stacks

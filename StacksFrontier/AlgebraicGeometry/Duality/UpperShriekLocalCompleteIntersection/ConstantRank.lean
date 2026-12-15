@@ -27,8 +27,8 @@ where `𝒩` is the normal sheaf of `i`. This is the computation in the proof of
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -46,15 +46,15 @@ variable {Z P Y : Scheme.{u}} (U : P.Opens) (i : Z ⟶ U.toScheme) (g : P ⟶ Y)
 /-- The top exterior power `∧^d Ω_{P/Y}` pulled back to `X`. -/
 abbrev pulledBackDeterminant : Z.Modules :=
   (Scheme.Modules.pullback (i ≫ U.ι)).obj
-    (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials g) d)
+    (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) d)
 
 /-- The top exterior power of `Ω_{P/Y}` is invertible. -/
 private theorem isFiniteLocallyFreeOfRank_exteriorPower_relativeDifferentials :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} (R := P.ringCatSheaf)
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials g) d) 1 := by
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) d) 1 := by
   have := Stacks.Discriminant.isFiniteLocallyFreeOfRank_relativeDifferentials g d
-  have h := Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
-    (Scheme.Hom.relativeDifferentials g) d d
+  have h := AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFreeOfRank_exteriorPower
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) d d
   rwa [Nat.choose_self] at h
 
 /-- The pulled back top exterior power of `Ω_{P/Y}` is invertible. -/
@@ -67,20 +67,20 @@ theorem isFiniteLocallyFreeOfRank_pulledBackDeterminant :
 /-- The top exterior power of `Ω_{P/Y}` is flat. -/
 theorem isFlat_exteriorPower_relativeDifferentials :
     AlgebraicGeometry.SheafOfModules.IsFlat.{u, u, u, u} (O := P.sheaf)
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials g) d) := by
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) d) := by
   have h := isFiniteLocallyFreeOfRank_exteriorPower_relativeDifferentials g d
   have : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := P.ringCatSheaf)
-      (Scheme.Modules.exteriorPower (Scheme.Hom.relativeDifferentials g) d) :=
+      (AlgebraicGeometry.Scheme.Modules.exteriorPower (AlgebraicGeometry.Scheme.Hom.relativeDifferentials g) d) :=
     ⟨(AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1
       (hM := h)).exists_isFiniteLocallyFreeData⟩
-  exact Scheme.Modules.isFlat_of_isFiniteLocallyFree _
+  exact AlgebraicGeometry.Scheme.Modules.isFlat_of_isFiniteLocallyFree _
 
 end Determinant
 
-variable {S : Scheme.{u}} [IsNoetherian S] {X Y : FTS S} (f : X ⟶ Y)
+variable {S : Scheme.{u}} [AlgebraicGeometry.IsNoetherian S] {X Y : AlgebraicGeometry.FTS S} (f : X ⟶ Y)
   {P : Scheme.{u}} (U : P.Opens) (i : X.left ⟶ U.toScheme) (g : P ⟶ Y.left)
   [IsClosedImmersion i] [IsProper g] (hf : i ≫ U.ι ≫ g = f.left)
-  (j : CompactificationOf (Over.mk f.left)) (d c : ℕ) [SmoothOfRelativeDimension d g]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f.left)) (d c : ℕ) [SmoothOfRelativeDimension d g]
 
 variable (hi : Stacks.AlgebraicGeometry.RegularIdealSheaf.IsKoszulRegularImmersion i)
   [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
@@ -92,14 +92,14 @@ sheaf has rank `c` and `g` proper and smooth of relative dimension `d`. -/
 def upperShriekStructureSheafIso :
     ((upperShriek f j).obj (DerivedPushforward.derivedStructureSheaf Y.left)).obj ≅
       (DerivedCategory.singleFunctor X.left.Modules ((c : ℤ) + -(d : ℤ))).obj
-        (Scheme.Modules.tensorObjRingedSpace X.left
-          (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
+        (AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace X.left
+          (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
           (pulledBackDeterminant U i g d)) :=
-  haveI : IsNoetherian P := isNoetherian_of_isProper g
-  haveI : IsNoetherian U.toScheme := isNoetherian_of_isOpenImmersion U.ι
+  haveI : AlgebraicGeometry.IsNoetherian P := isNoetherian_of_isProper g
+  haveI : AlgebraicGeometry.IsNoetherian U.toScheme := isNoetherian_of_isOpenImmersion U.ι
   haveI : CompactSpace U.toScheme := QuasiCompact.compactSpace_of_compactSpace U.ι
   haveI : QuasiSeparatedSpace U.toScheme := U.ι.isOpenEmbedding.quasiSeparatedSpace
-  haveI : Perfect i := perfect_of_isKoszulRegularImmersion i hi
+  haveI : AlgebraicGeometry.Perfect i := AlgebraicGeometry.perfect_of_isKoszulRegularImmersion i hi
   haveI : IsProper i := inferInstance
   let hpi := isQuasicoherent_homology_derivedPushforward_of_qcqs i
   let hpg := isQuasicoherent_homology_derivedPushforward_of_qcqs g
@@ -111,13 +111,13 @@ def upperShriekStructureSheafIso :
       (R := X.left.ringCatSheaf) (pulledBackDeterminant U i g d) :=
     ⟨(AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1
       (hM := hL)).exists_isFiniteLocallyFreeData⟩
-  letI := Scheme.Modules.canonicalDerivedMonoidal X.left
+  letI := AlgebraicGeometry.Scheme.Modules.canonicalDerivedMonoidal X.left
   letI : SymmetricCategory (DerivedCategory X.left.Modules) :=
     Stacks.SheafOfModules.DerivedMonoidal.canonicalDerivedSymmetric X.left.sheaf
   let A := (DerivedCategory.singleFunctor X.left.Modules (-(d : ℤ))).obj
     (pulledBackDeterminant U i g d)
   let B := (DerivedCategory.singleFunctor X.left.Modules (c : ℤ)).obj
-    (Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
+    (AlgebraicGeometry.Scheme.Modules.exteriorPower (Stacks.Divisors.normalSheaf i) c)
   let e₁ : ((derivedTensor X.left).obj ((derivedPullback i).obj K.obj)).obj
         ((twistedInverseImage i hpi).obj
           (DerivedPushforward.derivedStructureSheaf U.toScheme)).obj ≅

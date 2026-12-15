@@ -17,9 +17,10 @@ representing isomorphism carries.
 This statement extends `StacksFrontier/CategoryTheory/Sites/Localization/RelocalizeRestrict.lean`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite CategoryTheory.Limits
+open _root_.CategoryTheory Opposite CategoryTheory.Limits
 
 namespace CategoryTheory.OverShriek
 
@@ -93,3 +94,4 @@ theorem nonempty_iso_yoneda_of_relocalize {V : Over X}
 end CategoryTheory.OverShriek
 
 end
+end Stacks

@@ -47,13 +47,15 @@ This file builds that functor, a transport of iso-comma categories along
 * [Stacks Project, Tag 0E8Q](https://stacks.math.columbia.edu/tag/0E8Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe v v' u₁ u₂ u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Iso-comma categories -/
 
@@ -153,7 +155,7 @@ theorem pullbackComp_inv_app_left_fst {C : Type*} [Category C] [HasPullbacks C] 
 
 /-- Base change of schemes of finite presentation along a composite: restricting along the
 second factor and then along the first is restricting along the composite. -/
-noncomputable def finitePresentationBaseChangeComp {S T W : Scheme.{u}} (f : W ⟶ T)
+noncomputable def finitePresentationBaseChangeComp {S T W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ T)
     (g : T ⟶ S) :
     finitePresentationBaseChange g ⋙ finitePresentationBaseChange f ≅
       finitePresentationBaseChange (f ≫ g) :=
@@ -163,7 +165,7 @@ noncomputable def finitePresentationBaseChangeComp {S T W : Scheme.{u}} (f : W �
 /-- The comparison isomorphism for base change along a composite commutes with the projections
 to the scheme being restricted. -/
 @[reassoc]
-theorem finitePresentationBaseChangeComp_hom_app_hom_left_fst {S T W : Scheme.{u}} (f : W ⟶ T)
+theorem finitePresentationBaseChangeComp_hom_app_hom_left_fst {S T W : AlgebraicGeometry.Scheme.{u}} (f : W ⟶ T)
     (g : T ⟶ S) (X : FinitePresentationOver S) :
     ((finitePresentationBaseChangeComp f g).hom.app X).hom.left ≫
         pullback.fst X.obj.hom (f ≫ g) =
@@ -173,7 +175,7 @@ theorem finitePresentationBaseChangeComp_hom_app_hom_left_fst {S T W : Scheme.{u
 /-- Base change of schemes of finite presentation along a morphism commutes with the projections
 to the scheme being restricted. -/
 @[reassoc]
-theorem finitePresentationBaseChange_map_hom_left_fst {T W : Scheme.{u}} (p : W ⟶ T)
+theorem finitePresentationBaseChange_map_hom_left_fst {T W : AlgebraicGeometry.Scheme.{u}} (p : W ⟶ T)
     {X Y : FinitePresentationOver T} (φ : X ⟶ Y) :
     ((finitePresentationBaseChange p).map φ).hom.left ≫ pullback.fst Y.obj.hom p =
       pullback.fst X.obj.hom p ≫ φ.hom.left := by
@@ -181,52 +183,52 @@ theorem finitePresentationBaseChange_map_hom_left_fst {T W : Scheme.{u}} (p : W 
 
 /-- Composing the two underlying morphisms of an isomorphism of schemes of finite presentation
 over `W` in the other order gives the identity. -/
-theorem fp_iso_inv_hom_left_cancel {W : Scheme.{u}} {X Y : FinitePresentationOver W} (e : X ≅ Y) :
+theorem fp_iso_inv_hom_left_cancel {W : AlgebraicGeometry.Scheme.{u}} {X Y : FinitePresentationOver W} (e : X ≅ Y) :
     e.inv.hom.left ≫ e.hom.hom.left = 𝟙 _ :=
   congrArg (fun k ↦ k.hom.left) e.inv_hom_id
 
 /-- An isomorphism of schemes of finite presentation over `W` which is compatible with two maps
 out of the underlying schemes is compatible with them the other way round. -/
-theorem fp_iso_inv_hom_left_comp {W : Scheme.{u}} {X Y : FinitePresentationOver W} (e : X ≅ Y)
-    {Z : Scheme.{u}} {k : X.obj.left ⟶ Z} {l : Y.obj.left ⟶ Z}
+theorem fp_iso_inv_hom_left_comp {W : AlgebraicGeometry.Scheme.{u}} {X Y : FinitePresentationOver W} (e : X ≅ Y)
+    {Z : AlgebraicGeometry.Scheme.{u}} {k : X.obj.left ⟶ Z} {l : Y.obj.left ⟶ Z}
     (hk : e.hom.hom.left ≫ l = k) : e.inv.hom.left ≫ k = l := by
   rw [← hk, ← Category.assoc, fp_iso_inv_hom_left_cancel, Category.id_comp]
 
 /-- The base-change associativity isomorphism of a commutative square commutes with the
 projections to the scheme being restricted. -/
 @[reassoc]
-theorem finitePresentationPullbackSquareIso_hom_app_hom_left_fst {S U L V : Scheme.{u}}
+theorem finitePresentationPullbackSquareIso_hom_app_hom_left_fst {S U L V : AlgebraicGeometry.Scheme.{u}}
     {u : U ⟶ S} {p : L ⟶ S} {v : V ⟶ L} {q : V ⟶ U} (w : q ≫ u = v ≫ p)
     (X : FinitePresentationOver S) :
     ((finitePresentationPullbackSquareIso w).hom.app X).hom.left ≫
         pullback.fst (pullback.snd X.obj.hom p) v ≫ pullback.fst X.obj.hom p =
       pullback.fst (pullback.snd X.obj.hom u) q ≫ pullback.fst X.obj.hom u :=
-  Over.pullbackSquareObjIso_hom_left_fst w X.obj
+  CategoryTheory.Over.pullbackSquareObjIso_hom_left_fst w X.obj
 
 /-- The inverse of the base-change associativity isomorphism of a commutative square commutes
 with the projections to the scheme being restricted. -/
 @[reassoc]
-theorem finitePresentationPullbackSquareIso_inv_app_hom_left_fst {S U L V : Scheme.{u}}
+theorem finitePresentationPullbackSquareIso_inv_app_hom_left_fst {S U L V : AlgebraicGeometry.Scheme.{u}}
     {u : U ⟶ S} {p : L ⟶ S} {v : V ⟶ L} {q : V ⟶ U} (w : q ≫ u = v ≫ p)
     (X : FinitePresentationOver S) :
     ((finitePresentationPullbackSquareIso w).inv.app X).hom.left ≫
         pullback.fst (pullback.snd X.obj.hom u) q ≫ pullback.fst X.obj.hom u =
       pullback.fst (pullback.snd X.obj.hom p) v ≫ pullback.fst X.obj.hom p :=
   fp_iso_inv_hom_left_comp ((finitePresentationPullbackSquareIso w).app X)
-    (Over.pullbackSquareObjIso_hom_left_fst w X.obj)
+    (CategoryTheory.Over.pullbackSquareObjIso_hom_left_fst w X.obj)
 
 /-! ### Glueing data for a commutative square -/
 
 /-- Glueing data for a pair of maps `a : O ⟶ U` and `b : O ⟶ L`: a scheme of finite presentation
 over `U`, one over `L`, and an isomorphism of their two restrictions to `O`. -/
-abbrev glueingDataOfSquare {U L O : Scheme.{u}} (a : O ⟶ U) (b : O ⟶ L) :=
+abbrev glueingDataOfSquare {U L O : AlgebraicGeometry.Scheme.{u}} (a : O ⟶ U) (b : O ⟶ L) :=
   IsoComma (finitePresentationBaseChange a) (finitePresentationBaseChange b)
 
 /-- The canonical functor from schemes of finite presentation over `T` into the glueing data of a
 commutative square `a ≫ c = b ≫ d`: a scheme over `T` is restricted along `c` and along `d`, and
 its two restrictions to `O` are identified by the base-change associativity isomorphism of the
 square. -/
-noncomputable def restrictionFunctorOfSquare {T U L O : Scheme.{u}} (c : U ⟶ T) (d : L ⟶ T)
+noncomputable def restrictionFunctorOfSquare {T U L O : AlgebraicGeometry.Scheme.{u}} (c : U ⟶ T) (d : L ⟶ T)
     {a : O ⟶ U} {b : O ⟶ L} (h : a ≫ c = b ≫ d) :
     FinitePresentationOver T ⥤ glueingDataOfSquare a b :=
   (show ObjectProperty (Comma (finitePresentationBaseChange a) (finitePresentationBaseChange b))
@@ -244,17 +246,17 @@ noncomputable def restrictionFunctorOfSquare {T U L O : Scheme.{u}} (c : U ⟶ T
 
 /-- Two morphisms into the iterated base change attached to a commutative square agree as soon
 as they agree after projecting to the scheme being restricted. -/
-theorem over_hom_ext_of_pullbackSquare {S U L V : Scheme.{u}} {u : U ⟶ S} {p : L ⟶ S}
+theorem over_hom_ext_of_pullbackSquare {S U L V : AlgebraicGeometry.Scheme.{u}} {u : U ⟶ S} {p : L ⟶ S}
     {v : V ⟶ L} {q : V ⟶ U} (w : q ≫ u = v ≫ p) (X : Over S) {A : Over V}
     (f g : A ⟶ (Over.pullback p ⋙ Over.pullback v).obj X)
     (hfst : f.left ≫ pullback.fst (pullback.snd X.hom p) v ≫ pullback.fst X.hom p =
       g.left ≫ pullback.fst (pullback.snd X.hom p) v ≫ pullback.fst X.hom p) : f = g :=
   Over.OverMorphism.ext
-    ((Over.isPullback_pullback_snd_pullback' w X).hom_ext hfst (f.w.trans g.w.symm))
+    ((CategoryTheory.Over.isPullback_pullback_snd_pullback' w X).hom_ext hfst (f.w.trans g.w.symm))
 
 section Transport
 
-variable {T U L O U' L' O' : Scheme.{u}} {c : U ⟶ T} {d : L ⟶ T} {a : O ⟶ U} {b : O ⟶ L}
+variable {T U L O U' L' O' : AlgebraicGeometry.Scheme.{u}} {c : U ⟶ T} {d : L ⟶ T} {a : O ⟶ U} {b : O ⟶ L}
   {a' : O' ⟶ U'} {b' : O' ⟶ L'}
 
 /-- The canonical functor of a commutative square over `T`, followed by the transport of glueing
@@ -361,3 +363,4 @@ end Transport
 end AlgebraicGeometry
 
 end
+end Stacks

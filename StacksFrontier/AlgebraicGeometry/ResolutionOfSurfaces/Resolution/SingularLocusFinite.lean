@@ -51,19 +51,21 @@ has already been replaced by its completion.
 * [Stacks Project, Tag 0BGM](https://stacks.math.columbia.edu/tag/0BGM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **A normal Noetherian scheme of dimension at most two which is J-2 has a finite singular
 locus.** The J-2 condition makes the regular locus open, so the singular locus is closed; on a
 normal scheme of dimension at most two every singular point is closed; and a closed set of closed
 points on a Noetherian scheme is finite. -/
-theorem finite_singularLocus_of_isJ2 (X : Scheme.{u}) [IsNoetherian X] [IsNormal X]
+theorem finite_singularLocus_of_isJ2 (X : AlgebraicGeometry.Scheme.{u}) [AlgebraicGeometry.IsNoetherian X] [IsNormal X]
     (hdim : topologicalKrullDim X ≤ 2) (hJ2 : Scheme.IsJ2 X) : (singularLocus X).Finite := by
   have hopen : IsOpen (regularLocus X) := hJ2.isOpen_regularLocus (𝟙 X)
   exact finite_of_isClosed_of_forall_isClosed_singleton hopen.isClosed_compl
@@ -74,8 +76,8 @@ Noetherian complete local ring has a finite singular locus.** Such a scheme is J
 [Stacks, Tag 07R5]. -/
 theorem finite_singularLocus_of_locallyOfFiniteType_over_completeLocalRing (R : Type u)
     [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
-    [IsPrecomplete (IsLocalRing.maximalIdeal R) R] {X : Scheme.{u}} [IsNoetherian X] [IsNormal X]
-    (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (hdim : topologicalKrullDim X ≤ 2) :
+    [IsPrecomplete (IsLocalRing.maximalIdeal R) R] {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsNoetherian X] [IsNormal X]
+    (f : X ⟶ AlgebraicGeometry.Spec (.of R)) [AlgebraicGeometry.LocallyOfFiniteType f] (hdim : topologicalKrullDim X ≤ 2) :
     (singularLocus X).Finite :=
   finite_singularLocus_of_isJ2 X hdim
     (Scheme.isJ2_of_locallyOfFiniteType_over_completeLocalRing R f)
@@ -83,3 +85,4 @@ theorem finite_singularLocus_of_locallyOfFiniteType_over_completeLocalRing (R : 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,6 +30,7 @@ strengthened form lives here under a primed name.
   stable under composition.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace TopologicalRing
@@ -97,3 +98,4 @@ end
 end TopologicalRing
 
 end
+end Stacks

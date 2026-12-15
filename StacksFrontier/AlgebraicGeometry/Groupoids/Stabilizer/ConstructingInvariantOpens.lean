@@ -58,25 +58,27 @@ general strictly larger than the affine open, so this is not a refinement of the
 * [Stacks Project, Tag 03BC](https://stacks.math.columbia.edu/tag/03BC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 open Stacks.Groupoids
 
 universe u
 
 namespace AlgebraicGeometry.GroupoidScheme
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
 
 /-- The relation induced on the points of the object scheme of a groupoid scheme by its target
 and source maps is an equivalence relation: two points are related when some arrow has the
 first as its target and the second as its source. -/
 theorem equivalence_sourceTargetRel :
-    Equivalence (Function.SourceTargetRel G.source.left.base G.target.left.base) := by
+    _root_.Equivalence (Function.SourceTargetRel G.source.left.base G.target.left.base) := by
   simpa [groupoidPreRelation, Stacks.Groupoids.PreRelation.target,
     Stacks.Groupoids.PreRelation.source] using
-    _root_.AlgebraicGeometry.PreRelation.equivalence_sourceTargetRel (groupoidPreRelation G)
+    PreRelation.equivalence_sourceTargetRel (groupoidPreRelation G)
       (groupoidPreRelation_isPreEquivalenceRelation G)
 
 /-- An arrow is related to its own source and target. -/
@@ -86,7 +88,7 @@ theorem sourceTargetRel_target_source (r : G.arrows.left) :
   ⟨r, rfl, rfl⟩
 
 /-- Applying the points map of a composite of scheme morphisms that equals `h` is applying `h`. -/
-private theorem base_comp_apply_eq_of_comp_eq {X Y Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
+private theorem base_comp_apply_eq_of_comp_eq {X Y Z : AlgebraicGeometry.Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     {h : X ⟶ Z} (e : f ≫ g = h) (x : X) : g.base (f.base x) = h.base x := by
   rw [← e]
   rfl
@@ -155,15 +157,15 @@ theorem exists_isInvariantOpen_eq_target_image_source_preimage
 /-- Every point of the object scheme of a groupoid scheme with open target map and quasi-compact
 source map lies in an invariant quasi-compact open subscheme, namely the saturation of an affine
 open neighbourhood of it. -/
-theorem exists_isInvariantOpen_isCompact_mem [QuasiCompact G.source.left]
+theorem exists_isInvariantOpen_isCompact_mem [AlgebraicGeometry.QuasiCompact G.source.left]
     (ht : IsOpenMap G.target.left.base) (u : G.objects.left) :
     ∃ V : G.objects.left.Opens,
       IsInvariantOpen G V ∧ IsCompact (V : Set G.objects.left) ∧ u ∈ V := by
   obtain ⟨W, hWaff, huW, -⟩ :=
-    exists_isAffineOpen_mem_and_subset (X := G.objects.left) (x := u) (U := ⊤) trivial
+    AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := G.objects.left) (x := u) (U := ⊤) trivial
   refine ⟨⟨_, isOpen_target_image_source_preimage_of_isOpen G ht W.is_open'⟩,
     isInvariantSet_target_image_source_preimage G _, ?_, ?_⟩
-  · exact (QuasiCompact.isCompact_preimage _ W.is_open' hWaff.isCompact).image
+  · exact (AlgebraicGeometry.QuasiCompact.isCompact_preimage _ W.is_open' hWaff.isCompact).image
       G.target.left.continuous
   · exact subset_target_image_source_preimage G (W : Set G.objects.left) huW
 
@@ -171,7 +173,7 @@ theorem exists_isInvariantOpen_isCompact_mem [QuasiCompact G.source.left]
 its source map is quasi-compact, then the object scheme has an open covering consisting of
 invariant quasi-compact open subschemes. -/
 @[stacks 03LO "(3) covering by invariant quasi-compact opens"]
-theorem exists_isInvariantOpen_isCompact_cover [QuasiCompact G.source.left]
+theorem exists_isInvariantOpen_isCompact_cover [AlgebraicGeometry.QuasiCompact G.source.left]
     (ht : IsOpenMap G.target.left.base) :
     ∃ (ι : Type u) (V : ι → G.objects.left.Opens),
       (∀ i, IsInvariantOpen G (V i)) ∧
@@ -185,3 +187,4 @@ theorem exists_isInvariantOpen_isCompact_cover [QuasiCompact G.source.left]
 end AlgebraicGeometry.GroupoidScheme
 
 end
+end Stacks

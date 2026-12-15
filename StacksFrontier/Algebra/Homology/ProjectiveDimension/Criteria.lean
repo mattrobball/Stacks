@@ -37,7 +37,8 @@ a subsingleton.
 * [Stacks Project, Tag 0A5P](https://stacks.math.columbia.edu/tag/0A5P)
 -/
 
-open CategoryTheory Limits
+namespace Stacks
+open _root_.CategoryTheory Limits
 
 namespace StacksDraft.ProjectiveDimension
 
@@ -89,7 +90,7 @@ private lemma subsingleton_ext_of_subsingleton_hom_shift
     (e : DerivedCategory.Q.obj P ≅ K) (N : ModuleCat.{v} R) (i : ℤ)
     (hs : Subsingleton (DerivedCategory.Q.obj P ⟶ DerivedCategory.Q.obj
       (((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).obj N)⟦i⟧))) :
-    Subsingleton (DerivedCategory.Ext K
+    Subsingleton (CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i) := by
   let S := (CochainComplex.singleFunctor (ModuleCat.{v} R) 0).obj N
   let eN : ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N)⟦i⟧ ≅
@@ -106,7 +107,7 @@ public lemma ext_vanishes_of_hasProjectiveAmplitude
     {K : DerivedCategory (ModuleCat.{v} R)} {a b : ℤ}
     (h : HasProjectiveAmplitude K a b)
     (N : ModuleCat.{v} R) (i : ℤ) (hi : i ∉ Set.Icc (-b) (-a)) :
-    Subsingleton (DerivedCategory.Ext K
+    Subsingleton (CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i) := by
   obtain ⟨P, ⟨e⟩, hproj, hGE, hLE⟩ := h
   let S := (CochainComplex.singleFunctor (ModuleCat.{v} R) 0).obj N
@@ -191,7 +192,7 @@ representative of `K` to the module placed in degree `n`, when `i + n = 0`. -/
 private lemma subsingleton_hom_single_of_subsingleton_ext
     {K : DerivedCategory (ModuleCat.{v} R)} {P : CochainComplex (ModuleCat.{v} R) ℤ}
     (e : DerivedCategory.Q.obj P ≅ K) (N : ModuleCat.{v} R) (n i : ℤ) (hni : i + n = 0)
-    (h : Subsingleton (DerivedCategory.Ext K
+    (h : Subsingleton (CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) :
     Subsingleton (DerivedCategory.Q.obj P ⟶ DerivedCategory.Q.obj
       ((CochainComplex.singleFunctor (ModuleCat.{v} R) n).obj N)) := by
@@ -206,7 +207,7 @@ private lemma subsingleton_hom_single_of_subsingleton_ext
 public lemma isZero_homology_of_ext_subsingleton [Small.{v} R]
     (K : DerivedCategory (ModuleCat.{v} R)) (n : ℤ)
     (h : ∀ I : ModuleCat.{v} R,
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj I) (-n))) :
     IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K) := by
   let P := (DerivedCategory.Q (C := ModuleCat.{v} R)).objPreimage K
@@ -222,12 +223,12 @@ public lemma upperVanishing_of_extOutsideVanishes [Small.{v} R]
     (K : DerivedCategory (ModuleCat.{v} R)) (a b : ℤ)
     (h : ∀ (N : ModuleCat.{v} R) (i : ℤ),
       i ∉ Set.Icc (-b) (-a) →
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) :
     (∀ n : ℤ, b < n →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
       ∀ (N : ModuleCat.{v} R) (i : ℤ), -a < i →
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i) := by
   constructor
   · intro n hn
@@ -243,12 +244,12 @@ public lemma endpointVanishing_of_upperVanishing [Small.{v} R]
     (h : (∀ n : ℤ, b < n →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
       ∀ (N : ModuleCat.{v} R) (i : ℤ), -a < i →
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i)) :
     (∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
       ∀ N : ModuleCat.{v} R,
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-a + 1)) := by
   constructor
   · intro n hn
@@ -267,7 +268,7 @@ public lemma homologyVanishing_of_endpointVanishing [Small.{v} R]
     (h : (∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
       ∀ N : ModuleCat.{v} R,
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-a + 1))) :
     (∀ n : ℤ, n < a →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
@@ -386,7 +387,7 @@ public lemma opcycles_projective_of_ext_subsingleton [Small.{v} R]
     (K : DerivedCategory (ModuleCat.{v} R)) (e : DerivedCategory.Q.obj P ≅ K)
     (a b : ℤ) [P.IsStrictlyLE b] [∀ i, CategoryTheory.Projective (P.X i)]
     (h : ∀ N : ModuleCat.{v} R,
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-a + 1))) :
     CategoryTheory.Projective (P.opcycles a) := by
   apply opcycles_projective_of_ext_endpoint P a b
@@ -401,7 +402,7 @@ public lemma hasProjectiveAmplitude_of_endpointVanishing [Small.{v} R]
       ∀ n : ℤ, b < n →
         IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K))
     (hext : ∀ N : ModuleCat.{v} R,
-      Subsingleton (DerivedCategory.Ext K
+      Subsingleton (CategoryTheory.DerivedCategory.Ext K
         ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) (-a + 1))) :
     HasProjectiveAmplitude K a b := by
   have : K.IsLE b := (DerivedCategory.isLE_iff K b).2 hcoh.2
@@ -438,10 +439,10 @@ public lemma extOutsideVanishes_of_upperVanishing [Small.{v} R]
     (h : (∀ n : ℤ, b < n →
       IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
       ∀ (N : ModuleCat.{v} R) (i : ℤ), -a < i →
-        Subsingleton (DerivedCategory.Ext K
+        Subsingleton (CategoryTheory.DerivedCategory.Ext K
           ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i))
     (N : ModuleCat.{v} R) (i : ℤ) (hi : i ∉ Set.Icc (-b) (-a)) :
-    Subsingleton (DerivedCategory.Ext K
+    Subsingleton (CategoryTheory.DerivedCategory.Ext K
       ((DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N) i) := by
   simp only [Set.mem_Icc, not_and_or, not_le] at hi
   rcases hi with hlo | hhi
@@ -467,16 +468,16 @@ public theorem hasProjectiveAmplitude_iff_ext_vanishing [Small.{v} R]
       (DerivedCategory.singleFunctor (ModuleCat.{v} R) 0).obj N
     let projectiveAmplitude := HasProjectiveAmplitude K a b
     let extOutsideVanishes := ∀ (N : ModuleCat.{v} R) (i : ℤ),
-      i ∉ Set.Icc (-b) (-a) → Subsingleton (DerivedCategory.Ext K (moduleObject N) i)
+      i ∉ Set.Icc (-b) (-a) → Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) i)
     let upperVanishing :=
       (∀ n : ℤ, b < n → IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
         ∀ (N : ModuleCat.{v} R) (i : ℤ), -a < i →
-          Subsingleton (DerivedCategory.Ext K (moduleObject N) i)
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) i)
     let endpointVanishing :=
       (∀ n : ℤ, n ∉ Set.Icc (a - 1) b →
         IsZero ((DerivedCategory.homologyFunctor (ModuleCat.{v} R) n).obj K)) ∧
         ∀ N : ModuleCat.{v} R,
-          Subsingleton (DerivedCategory.Ext K (moduleObject N) (-a + 1))
+          Subsingleton (CategoryTheory.DerivedCategory.Ext K (moduleObject N) (-a + 1))
     (projectiveAmplitude ↔ extOutsideVanishes) ∧
       (extOutsideVanishes ↔ upperVanishing) ∧
       (upperVanishing ↔ endpointVanishing) := by
@@ -495,3 +496,4 @@ public theorem hasProjectiveAmplitude_iff_ext_vanishing [Small.{v} R]
       fun N i hi => ext_vanishes_of_hasProjectiveAmplitude hproj N i hi
 
 end StacksDraft.ProjectiveDimension
+end Stacks

@@ -36,19 +36,21 @@ kinds of lifts exists exactly when the other does. On global sections, the kerne
   identification is natural in the thickening.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space.CoherentSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (D : CoherentSituation B S hS)
   (hY : IsTerminal D.Y)
-  {A : Type u} [CommRing A] {toS : Spec (.of A) ⟶ S} {hA : B.Contains (Spec (.of A))}
+  {A : Type u} [CommRing A] {toS : AlgebraicGeometry.Spec (.of A) ⟶ S} {hA : B.Contains (AlgebraicGeometry.Spec (.of A))}
 
 /-- The test scheme `Spec A'` of a square-zero thickening, over a final `Y`. -/
 def thickeningTestScheme {A' : Type u} [CommRing A']
@@ -150,7 +152,7 @@ variable {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂]
 square-zero thickenings `A₁' → A₂'`. -/
 def thickeningOverMap (f : Deformation.Artin.SquareZeroThickening.Hom T₁ T₂) :
     (Over.mk T₂.toS' : BigFppfOver B S hS) ⟶ Over.mk T₁.toS' :=
-  Over.homMk (ObjectProperty.homMk (Spec.map (CommRingCat.ofHom f.ringHom)))
+  Over.homMk (ObjectProperty.homMk (AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.ringHom)))
     (ObjectProperty.hom_ext _ f.overS)
 
 /-- The closed immersions of the two thickenings are compatible with `Spec A₂' ⟶ Spec A₁'`. -/
@@ -159,8 +161,8 @@ theorem arrow_comp_thickeningOverMap (f : Deformation.Artin.SquareZeroThickening
   apply Over.OverMorphism.ext
   apply B.inclusion.map_injective
   rw [Over.comp_left, CategoryTheory.Functor.map_comp, T₂.arrow_spec, T₁.arrow_spec]
-  change Spec.map (CommRingCat.ofHom T₂.q) ≫ Spec.map (CommRingCat.ofHom f.ringHom) = _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, f.overBase]
+  change AlgebraicGeometry.Spec.map (CommRingCat.ofHom T₂.q) ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom f.ringHom) = _
+  rw [← AlgebraicGeometry.Spec.map_comp, ← CommRingCat.ofHom_comp, f.overBase]
 
 /-- The morphism `Spec A₂' ⟶ Spec A₁'` of test schemes over a final `Y`. -/
 def thickeningTestSchemeMap (f : Deformation.Artin.SquareZeroThickening.Hom T₁ T₂) :
@@ -185,8 +187,8 @@ variable {U : BigFppfOver B S hS} (hU : U = Deformation.Artin.algebraOver A B S 
 /-- The identification of `A` with the ring of global functions of a test scheme which is
 `Spec A`. -/
 def ringEquivOfEq : A ≃+* Γ((BigFppfOver.toScheme B S hS).obj U, ⊤) :=
-  ((Scheme.ΓSpecIso (CommRingCat.of A)).symm ≪≫
-    Scheme.Γ.mapIso
+  ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).symm ≪≫
+    AlgebraicGeometry.Scheme.Γ.mapIso
       (eqToIso (congrArg (BigFppfOver.toScheme B S hS).obj hU)).op).commRingCatIsoToRingEquiv
 
 /-- **On global sections, `Spec A ⟶ Spec A'` is `A' → A`**, through `Γ(Spec A') = A'` and the
@@ -196,28 +198,28 @@ theorem ringEquivOfEq_symm_appTop {A' : Type u} [CommRing A']
     (z : Γ((BigFppfOver.toScheme B S hS).obj (Over.mk T.toS' : BigFppfOver B S hS), ⊤)) :
     (ringEquivOfEq hU).symm
         (((BigFppfOver.toScheme B S hS).map (eqToHom hU ≫ T.arrow)).appTop z) =
-      T.q ((Scheme.ΓSpecIso (CommRingCat.of A')).hom z) := by
+      T.q ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A')).hom z) := by
   subst hU
   have h1 : ((BigFppfOver.toScheme B S hS).map
       (eqToHom (rfl : Deformation.Artin.algebraOver A B S hS toS hA = _) ≫ T.arrow)) =
-      Spec.map (CommRingCat.ofHom T.q) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom T.q) := by
     rw [eqToHom_refl, Category.id_comp]
     exact T.arrow_spec
   rw [h1]
-  have h2 := congrArg (fun f => f.hom z) (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom T.q))
+  have h2 := congrArg (fun f => f.hom z) (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom T.q))
   simp only at h2
-  change (Scheme.ΓSpecIso (CommRingCat.of A)).hom
-      ((Scheme.Γ.map (eqToIso (rfl : (BigFppfOver.toScheme B S hS).obj
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom
+      ((AlgebraicGeometry.Scheme.Γ.map (eqToIso (rfl : (BigFppfOver.toScheme B S hS).obj
         (Deformation.Artin.algebraOver A B S hS toS hA) = _)).op.inv).hom
-        ((Spec.map (CommRingCat.ofHom T.q)).appTop z)) = _
+        ((AlgebraicGeometry.Spec.map (CommRingCat.ofHom T.q)).appTop z)) = _
   simp only [eqToIso_refl]
   exact h2
 
 /-- The test scheme of a square-zero thickening is affine. -/
 instance isAffine_thickeningOver {A' : Type u} [CommRing A']
     (T : Deformation.Artin.SquareZeroThickening A B S hS toS hA A') :
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk T.toS' : BigFppfOver B S hS)) :=
-  inferInstanceAs (IsAffine (Spec (CommRingCat.of A')))
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk T.toS' : BigFppfOver B S hS)) :=
+  inferInstanceAs (AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (CommRingCat.of A')))
 
 /-- The kernel of `Γ(Spec A') ⟶ Γ(U)`, as a module over `Γ(U)`. -/
 abbrev testKernelModule {A' : Type u} [CommRing A']
@@ -239,10 +241,10 @@ def kernelModuleIso {A' : Type u} [CommRing A']
       (ModuleCat.restrictScalars (ringEquivOfEq hU).symm.toRingHom).obj T.kernel := by
   letI := Stacks.Smooth.thickeningKerModule hh
   letI := Stacks.Smooth.kerModule T.squareZeroSurjection.1 T.squareZeroSurjection.2
-  let φ := (Scheme.ΓSpecIso (CommRingCat.of A')).hom.hom
-  let ψ := (Scheme.ΓSpecIso (CommRingCat.of A')).inv.hom
-  have hφψ : ∀ a, φ (ψ a) = a := (Scheme.ΓSpecIso (CommRingCat.of A')).inv_hom_id_apply
-  have hψφ : ∀ z, ψ (φ z) = z := (Scheme.ΓSpecIso (CommRingCat.of A')).hom_inv_id_apply
+  let φ := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A')).hom.hom
+  let ψ := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A')).inv.hom
+  have hφψ : ∀ a, φ (ψ a) = a := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A')).inv_hom_id_apply
+  have hψφ : ∀ z, ψ (φ z) = z := (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A')).hom_inv_id_apply
   have hkey := ringEquivOfEq_symm_appTop hU T
   let g := ((BigFppfOver.toScheme B S hS).map (eqToHom hU ≫ T.arrow)).appTop.hom
   have hmem : ∀ z : RingHom.ker g, φ z.val ∈ RingHom.ker T.q := fun z => by
@@ -292,17 +294,18 @@ theorem kernelModuleIso_hom_apply {A₁ A₂ : Type u} [CommRing A₁] [CommRing
     (z : testKernelModule hU T₁ hh₁) :
     ((kernelModuleIso hU T₂ hh₂).hom
       ⟨((BigFppfOver.toScheme B S hS).map (thickeningOverMap f)).appTop.hom z.val, by
-        rw [RingHom.mem_ker, ← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop,
+        rw [RingHom.mem_ker, ← CommRingCat.comp_apply, ← AlgebraicGeometry.Scheme.Hom.comp_appTop,
           ← CategoryTheory.Functor.map_comp, Category.assoc, arrow_comp_thickeningOverMap]
         exact z.property⟩ : RingHom.ker T₂.q).val =
       f.ringHom (((kernelModuleIso hU T₁ hh₁).hom z : RingHom.ker T₁.q).val) := by
-  change (Scheme.ΓSpecIso (CommRingCat.of A₂)).hom.hom
+  change (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A₂)).hom.hom
       (((BigFppfOver.toScheme B S hS).map (thickeningOverMap f)).appTop.hom z.val) =
-    f.ringHom ((Scheme.ΓSpecIso (CommRingCat.of A₁)).hom.hom z.val)
-  exact congrArg (fun φ => φ.hom z.val) (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom f.ringHom))
+    f.ringHom ((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A₁)).hom.hom z.val)
+  exact congrArg (fun φ => φ.hom z.val) (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom f.ringHom))
 
 end Kernel
 
 end AlgebraicGeometry.Space.CoherentSituation
 
 end
+end Stacks

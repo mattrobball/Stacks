@@ -37,8 +37,8 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] moduleCat_hasLimitsOfSize SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+attribute [local instance] moduleCat_hasLimitsOfSize AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 section Fibre
 
@@ -72,7 +72,7 @@ end Fibre
 
 section Transfer
 
-variable (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f]
   (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ)
 
 /-- **Constructibility of `j⁻¹ Rᵠ f_* 𝐙/ℓ` is constructibility of `Rᵠ f_{T*} 𝐙/ℓ`**, for `f`
@@ -95,12 +95,12 @@ theorem isConstructibleModuleSheaf_pullback_rightDerivedConstantUnit {T XT : B.S
     (j : T ⟶ S) (gT : XT.obj ⟶ X.obj) (fT : XT.obj ⟶ T.obj)
     (sq : IsPullback gT fT f (B.inclusion.map j))
     (h : IsBigSiteConstructibleEtaleModule B T (ZMod ℓ) (rightDerivedConstantUnit fT q (ZMod ℓ))) :
-    IsConstructibleModuleSheaf B T (ZMod ℓ)
+    AlgebraicGeometry.IsConstructibleModuleSheaf B T (ZMod ℓ)
       (((AlgebraicGeometry.smallEtaleBaseChange B j).sheafPullback (ModuleCat.{u + 1} (ZMod ℓ))
-        (SmallEtale.topology B S.obj S.property)
-        (SmallEtale.topology B T.obj T.property)).obj
+        (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+        (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).obj
           ((etaleModulesToSmallEtale B S (ZMod ℓ)).obj (rightDerivedConstantUnit f q (ZMod ℓ)))) :=
-  isConstructibleModuleSheaf_congr B (ZMod ℓ) T
+  AlgebraicGeometry.isConstructibleModuleSheaf_congr B (ZMod ℓ) T
     (etaleModulesToSmallEtalePullbackIso B (ZMod ℓ) j _)
     ((isConstructibleEtaleModule_inverseImage_rightDerivedConstantUnit_iff B f ℓ q j gT fT sq).2 h)
 
@@ -108,9 +108,9 @@ end Transfer
 
 section Splitting
 
-variable (B : BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : B.Scheme} (f : X.obj ⟶ S.obj) [IsProper f] [Smooth f]
   [GeometricallyConnected f] (hdim : ∀ s : S.obj, topologicalKrullDim (f.fiber s) ≤ 1)
-  [IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ)
+  [AlgebraicGeometry.IsNoetherian S.obj] (ℓ : ℕ) [Fact ℓ.Prime] (q : ℕ)
 
 /-- If a natural number is invertible on `X`, it is invertible on `Y`. -/
 theorem isUnit_natCast_of_hom {X Y : Scheme.{u}} (g : Y ⟶ X) {p : ℕ}
@@ -137,12 +137,12 @@ constructibility is checked on the two strata ([Stacks, Tag 09YR]). -/
 theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_isNoetherian_of_invertible
     (ha : ∀ (X' S' : B.Scheme) (f' : X'.obj ⟶ S'.obj) [IsProper f'] [Smooth f']
       [GeometricallyConnected f'], (∀ s : S'.obj, topologicalKrullDim (f'.fiber s) ≤ 1) →
-      IsNoetherian S'.obj → IsUnit ((ℓ : ℕ) : Γ(S'.obj, ⊤)) →
+      AlgebraicGeometry.IsNoetherian S'.obj → IsUnit ((ℓ : ℕ) : Γ(S'.obj, ⊤)) →
       IsBigSiteConstructibleEtaleModule B S' (ZMod ℓ) (rightDerivedConstantUnit f' q (ZMod ℓ))) :
     IsBigSiteConstructibleEtaleModule B S (ZMod ℓ) (rightDerivedConstantUnit f q (ZMod ℓ)) := by
   have := fun (S T : B.Scheme) (f : T ⟶ S) =>
-    SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B (ZMod ℓ) f
-  have := SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B (ZMod ℓ)
+    AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat.{u, 0, 0} B (ZMod ℓ) f
+  have := AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat.{u, 0, 0} B (ZMod ℓ)
   let A : CommRingCat.{u} := Γ(S.obj, ⊤)
   let r : A := (ℓ : A)
   -- the open stratum `U = D(ℓ)` and the closed stratum `Z = V(ℓ)`, as base changes of affine
@@ -151,18 +151,18 @@ theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_isNoetherian_of_i
   let φZ : A ⟶ CommRingCat.of (A ⧸ Ideal.span {r}) := CommRingCat.ofHom (Ideal.Quotient.mk _)
   let ιU := pullback.snd (Spec.map φU) S.obj.toSpecΓ
   let ιZ := pullback.snd (Spec.map φZ) S.obj.toSpecΓ
-  have hU : B.Contains (pullback (Spec.map φU) S.obj.toSpecΓ) :=
-    Scheme.size_lt_of_isOpenImmersion ιU S.property
-  have hZ : B.Contains (pullback (Spec.map φZ) S.obj.toSpecΓ) :=
-    Scheme.size_lt_of_isClosedImmersion ιZ S.property
+  have hU : B.Contains (Limits.pullback (Spec.map φU) S.obj.toSpecΓ) :=
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion ιU S.property
+  have hZ : B.Contains (Limits.pullback (Spec.map φZ) S.obj.toSpecΓ) :=
+    AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion ιZ S.property
   let TU := B.obj _ hU
   let TZ := B.obj _ hZ
   let jU : TU ⟶ S := ObjectProperty.homMk ιU
   let jZ : TZ ⟶ S := ObjectProperty.homMk ιZ
-  have hXU : B.Contains (pullback f ιU) :=
-    Scheme.size_lt_of_isOpenImmersion (pullback.fst f ιU) X.property
-  have hXZ : B.Contains (pullback f ιZ) :=
-    Scheme.size_lt_of_isClosedImmersion (pullback.fst f ιZ) X.property
+  have hXU : B.Contains (Limits.pullback f ιU) :=
+    AlgebraicGeometry.Scheme.size_lt_of_isOpenImmersion (pullback.fst f ιU) X.property
+  have hXZ : B.Contains (Limits.pullback f ιZ) :=
+    AlgebraicGeometry.Scheme.size_lt_of_isClosedImmersion (pullback.fst f ιZ) X.property
   let XU := B.obj _ hXU
   let XZ := B.obj _ hXZ
   let fU : XU.obj ⟶ TU.obj := pullback.snd f ιU
@@ -186,8 +186,8 @@ theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_isNoetherian_of_i
     change ((ℓ : A ⧸ Ideal.span {r})) = 0
     rw [← map_natCast (Ideal.Quotient.mk (Ideal.span {r}))]
     exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self r)
-  have : IsNoetherian TU.obj := Stacks.Coherent.isNoetherian_of_isOpenImmersion ιU
-  have : IsNoetherian TZ.obj := isNoetherian_of_isClosedImmersion ιZ
+  have : AlgebraicGeometry.IsNoetherian TU.obj := Stacks.Coherent.isNoetherian_of_isOpenImmersion ιU
+  have : AlgebraicGeometry.IsNoetherian TZ.obj := AlgebraicGeometry.isNoetherian_of_isClosedImmersion ιZ
   -- the two strata
   have hcU : IsBigSiteConstructibleEtaleModule B TU (ZMod ℓ)
       (rightDerivedConstantUnit fU q (ZMod ℓ)) :=
@@ -220,7 +220,7 @@ theorem isConstructibleEtaleModule_rightDerivedConstantUnit_of_isNoetherian_of_i
   -- assemble over the two strata
   let T : Bool → B.Scheme := fun b => Bool.casesOn b TZ TU
   let j : ∀ b, T b ⟶ S := fun b => Bool.casesOn (motive := fun b => T b ⟶ S) b jZ jU
-  refine isConstructibleModuleSheaf_of_constructible_immersion_cover B S (ZMod ℓ) _ T j ?_ ?_ ?_ ?_
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_constructible_immersion_cover B S (ZMod ℓ) _ T j ?_ ?_ ?_ ?_
   · rintro (_ | _)
     · exact inferInstanceAs (IsImmersion ιZ)
     · exact inferInstanceAs (IsImmersion ιU)

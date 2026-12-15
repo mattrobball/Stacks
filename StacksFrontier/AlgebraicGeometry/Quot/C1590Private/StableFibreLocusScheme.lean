@@ -35,18 +35,20 @@ restrictions with the dualizing sheaves of the fibres are data of the statement.
 * [Stacks Project, Tag 0893](https://stacks.math.columbia.edu/tag/0893)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.C1590Private
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 open Stacks.AmpleLocallyClosed (pullbackModule) in
 /-- An invertible module relatively ample over an open neighbourhood `V` of `y` is ample on the
 fibre over `y`. -/
-theorem isAmple_pullbackModule_fiberι_of_isRelativelyAmple {X S : Scheme.{u}} (f : X ⟶ S)
+theorem isAmple_pullbackModule_fiberι_of_isRelativelyAmple {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
     (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {V : S.Opens}
     {y : S} (hy : y ∈ V)
     [Stacks.Ample.IsInvertibleModule (f.fiber y) (pullbackModule (f.fiberι y) L)]
@@ -54,12 +56,12 @@ theorem isAmple_pullbackModule_fiberι_of_isRelativelyAmple {X S : Scheme.{u}} (
     Stacks.Ample.IsAmple (f.fiber y) (pullbackModule (f.fiberι y) L) := by
   -- the fibre over `y` is a base change of `f ∣_ V`
   have hrange : Set.range (S.fromSpecResidueField y) ⊆ Set.range V.ι := by
-    rw [Scheme.range_fromSpecResidueField, Scheme.Opens.range_ι]
+    rw [AlgebraicGeometry.Scheme.range_fromSpecResidueField, AlgebraicGeometry.Scheme.Opens.range_ι]
     exact Set.singleton_subset_iff.2 hy
-  let g : Spec (S.residueField y) ⟶ V :=
-    IsOpenImmersion.lift V.ι (S.fromSpecResidueField y) hrange
-  have hg : g ≫ V.ι = S.fromSpecResidueField y := IsOpenImmersion.lift_fac _ _ _
-  have ht : IsPullback (f ⁻¹ᵁ V).ι (f ∣_ V) f V.ι := (isPullback_morphismRestrict f V).flip
+  let g : AlgebraicGeometry.Spec (S.residueField y) ⟶ V :=
+    AlgebraicGeometry.IsOpenImmersion.lift V.ι (S.fromSpecResidueField y) hrange
+  have hg : g ≫ V.ι = S.fromSpecResidueField y := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
+  have ht : IsPullback (f ⁻¹ᵁ V).ι (f ∣_ V) f V.ι := (AlgebraicGeometry.isPullback_morphismRestrict f V).flip
   let l : f.fiber y ⟶ f ⁻¹ᵁ V := ht.lift (f.fiberι y) (f.fiberToSpecResidueField y ≫ g)
     (by rw [Category.assoc, hg]; exact (IsPullback.of_hasPullback f _).w)
   have hl : l ≫ (f ⁻¹ᵁ V).ι = f.fiberι y := ht.lift_fst _ _ _
@@ -83,13 +85,13 @@ proper, with every fibre `Z_u` of dimension one, `H⁰(Z_u, 𝒪) = κ(u)` and a
 singularities, and let `ω` be invertible on `Z` with `ω|_{Z_u} ≅ ω_{Z_u}` for every `u`. If the
 fibre over `u₀` is a stable curve, so is the fibre over every point of an open neighbourhood of
 `u₀`. -/
-theorem exists_isOpen_isStableCurveOver_fiber {Z U : Scheme.{u}} (q : Z ⟶ U) [IsProper q]
+theorem exists_isOpen_isStableCurveOver_fiber {Z U : AlgebraicGeometry.Scheme.{u}} (q : Z ⟶ U) [AlgebraicGeometry.IsProper q]
     (ω : Z.Modules) [SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property ω]
-    (hω : ∀ u : U, Nonempty ((Scheme.Modules.pullback (q.fiberι u)).obj ω ≅
+    (hω : ∀ u : U, Nonempty ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι u)).obj ω ≅
       Stacks.Duality.dualizingSheafOverField (k := U.residueField u) (q.fiberToSpecResidueField u)))
     (hfib : ∀ u : U, topologicalKrullDim (q.fiber u) = 1 ∧
-      IsIso ((Scheme.ΓSpecIso (U.residueField u)).inv ≫ (q.fiberToSpecResidueField u).appTop) ∧
-      (letI : (q.fiber u).Over (Spec (U.residueField u)) := ⟨q.fiberToSpecResidueField u⟩;
+      IsIso ((AlgebraicGeometry.Scheme.ΓSpecIso (U.residueField u)).inv ≫ (q.fiberToSpecResidueField u).appTop) ∧
+      (letI : (q.fiber u).Over (AlgebraicGeometry.Spec (U.residueField u)) := ⟨q.fiberToSpecResidueField u⟩;
         Stacks.Curves.HasAtWorstNodalSingularities (U.residueField u) (q.fiber u)))
     (u₀ : U) (h₀ : IsStableCurveOver (U.residueField u₀) (q.fiberToSpecResidueField u₀)) :
     ∃ N : U.Opens, u₀ ∈ N ∧
@@ -107,7 +109,7 @@ theorem exists_isOpen_isStableCurveOver_fiber {Z U : Scheme.{u}} (q : Z ⟶ U) [
           (q.fiberToSpecResidueField u) :=
       ((Stacks.ProjectiveBundleQuotients.pullbackIso (q.fiberι u)).app ω).symm ≪≫ e
     have : SheafOfModules.IsInvertible (q.fiber u).presheaf (q.fiber u).ringCatSheaf.property
-        ((Scheme.Modules.pullback (q.fiberι u)).obj ω) :=
+        ((AlgebraicGeometry.Scheme.Modules.pullback (q.fiberι u)).obj ω) :=
       Stacks.Modules.isInvertible_pullback _ _
     have hinv : SheafOfModules.IsInvertible (q.fiber u).presheaf (q.fiber u).ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField (k := U.residueField u)
@@ -133,3 +135,4 @@ theorem exists_isOpen_isStableCurveOver_fiber {Z U : Scheme.{u}} (q : Z ⟶ U) [
 end AlgebraicGeometry.C1590Private
 
 end
+end Stacks

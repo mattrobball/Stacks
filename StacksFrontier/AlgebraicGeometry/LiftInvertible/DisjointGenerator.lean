@@ -82,7 +82,7 @@ theorem exists_map_eq_of_pairwise_disjoint_sheaf {C : Type*} [Category.{u} C]
     [(forget C).ReflectsIsomorphisms] [Limits.PreservesLimitsOfSize.{u, u} (forget C)]
     {T : TopCat.{u}} (F : TopCat.Sheaf C T) {ι : Type*} (U : ι → Opens T) (W : Opens T)
     (hUW : ∀ i, U i ≤ W) (hcover : W ≤ ⨆ i, U i)
-    (hdisj : Pairwise (Function.onFun Disjoint U))
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U))
     (a : ∀ i, ToType (F.obj.obj (op (U i)))) :
     ∃ s : ToType (F.obj.obj (op W)), ∀ i, (F.obj.map (homOfLE (hUW i)).op) s = a i := by
   classical
@@ -98,16 +98,16 @@ theorem exists_map_eq_of_pairwise_disjoint_sheaf {C : Type*} [Category.{u} C]
 section RingedSpace
 
 variable {X : AlgebraicGeometry.RingedSpace.{u, u}}
-  (L : _root_.SheafOfModules.{u} (_root_.structureSheaf X.sheaf))
+  (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))
 
 /-- `Stacks.SheafOfModules.map_smul_restrict` with both module terms written through
 `PresheafOfModules.restrictₛₗ`. The two spellings are equal by `rfl` but not as terms, so `rw`
 does not fire across them; this states the law once at the spelling in which the scalar action on
 a restricted section elaborates. -/
 theorem map_smul_restrictₛₗ {V W : Opens X.carrier} (h : V ≤ W)
-    (r : (_root_.structureSheaf X.sheaf).obj.obj (op W)) (x : L.val.obj (op W)) :
+    (r : (structureSheaf X.sheaf).obj.obj (op W)) (x : L.val.obj (op W)) :
     L.val.restrictₛₗ (homOfLE h).op (r • x) =
-      ((_root_.structureSheaf X.sheaf).obj.map (homOfLE h).op r) •
+      ((structureSheaf X.sheaf).obj.map (homOfLE h).op r) •
         L.val.restrictₛₗ (homOfLE h).op x :=
   map_smul_restrict L h r x
 
@@ -128,13 +128,13 @@ scalars, and surjectivity by gluing the coefficients found on the pieces — whi
 the pieces being disjoint. -/
 theorem nonempty_generatorSections_of_pairwise_disjoint {ι : Type*} (U : ι → Opens X.carrier)
     (W : Opens X.carrier) (hUW : ∀ i, U i ≤ W) (hcover : W ≤ ⨆ i, U i)
-    (hdisj : Pairwise (Function.onFun Disjoint U))
+    (hdisj : _root_.Pairwise (Function.onFun Disjoint U))
     (g : ∀ i, GeneratorSections X L (U i)) :
     Nonempty (GeneratorSections X L W) := by
   classical
   let FL : TopCat.Sheaf AddCommGrpCat.{u} X.carrier :=
     ⟨L.val.presheaf, _root_.SheafOfModules.isSheaf L⟩
-  let FR : TopCat.Sheaf RingCat.{u} X.carrier := _root_.structureSheaf X.sheaf
+  let FR : TopCat.Sheaf RingCat.{u} X.carrier := structureSheaf X.sheaf
   obtain ⟨s, hs⟩ :=
     exists_map_eq_of_pairwise_disjoint_sheaf FL U W hUW hcover hdisj (fun i => (g i).val)
   have hs' : ∀ i, L.val.map (homOfLE (hUW i)).op s = (g i).val := hs
@@ -146,7 +146,7 @@ theorem nonempty_generatorSections_of_pairwise_disjoint {ι : Type*} (U : ι →
   have hPcover : V ≤ ⨆ i, P i := fun x hx =>
     let ⟨i, hi⟩ := Opens.mem_iSup.1 (hcover (hV hx))
     Opens.mem_iSup.2 ⟨i, hx, hi⟩
-  have hPdisj : Pairwise (Function.onFun Disjoint P) := fun i j h =>
+  have hPdisj : _root_.Pairwise (Function.onFun Disjoint P) := fun i j h =>
     (hdisj h).mono inf_le_right inf_le_right
   -- the glued section restricts to the given generator on every piece
   have hsP : ∀ i, L.val.restrictₛₗ (homOfLE ((hPV i).trans hV)).op s =
@@ -156,15 +156,15 @@ theorem nonempty_generatorSections_of_pairwise_disjoint {ι : Type*} (U : ι →
     exact (map_restrict_comp L (hPU i) (hUW i) s).symm
   -- multiplication by the glued section is bijective on every piece
   have hbijP : ∀ i, Function.Bijective
-      (fun r : (_root_.structureSheaf X.sheaf).obj.obj (op (P i)) =>
+      (fun r : (structureSheaf X.sheaf).obj.obj (op (P i)) =>
         r • L.val.restrictₛₗ (homOfLE ((hPV i).trans hV)).op s) := by
     intro i
     rw [funext fun r => congrArg (fun y => r • y) (hsP i)]
     exact (g i).property (P i) (hPU i)
   -- restriction of a scalar multiple of the glued section
-  have hmul : ∀ (i : ι) (r : (_root_.structureSheaf X.sheaf).obj.obj (op V)),
+  have hmul : ∀ (i : ι) (r : (structureSheaf X.sheaf).obj.obj (op V)),
       L.val.restrictₛₗ (homOfLE (hPV i)).op (r • L.val.restrictₛₗ (homOfLE hV).op s) =
-        ((_root_.structureSheaf X.sheaf).obj.map (homOfLE (hPV i)).op r) •
+        ((structureSheaf X.sheaf).obj.map (homOfLE (hPV i)).op r) •
           L.val.restrictₛₗ (homOfLE ((hPV i).trans hV)).op s := by
     intro i r
     rw [map_smul_restrictₛₗ L (hPV i) r, map_restrict_compₛₗ L (hPV i) hV s]
@@ -173,12 +173,12 @@ theorem nonempty_generatorSections_of_pairwise_disjoint {ι : Type*} (U : ι →
     refine (hbijP i).injective ?_
     rw [← hmul i r, ← hmul i r']
     exact congrArg (L.val.restrictₛₗ (homOfLE (hPV i)).op) hrr'
-  · have hex : ∀ i, ∃ c : (_root_.structureSheaf X.sheaf).obj.obj (op (P i)),
+  · have hex : ∀ i, ∃ c : (structureSheaf X.sheaf).obj.obj (op (P i)),
         c • L.val.restrictₛₗ (homOfLE ((hPV i).trans hV)).op s =
           L.val.restrictₛₗ (homOfLE (hPV i)).op m := fun i => (hbijP i).surjective _
     choose c hcmem using hex
     obtain ⟨r, hr⟩ := exists_map_eq_of_pairwise_disjoint_sheaf FR P V hPV hPcover hPdisj c
-    have hr' : ∀ i, (_root_.structureSheaf X.sheaf).obj.map (homOfLE (hPV i)).op r = c i := hr
+    have hr' : ∀ i, (structureSheaf X.sheaf).obj.map (homOfLE (hPV i)).op r = c i := hr
     refine ⟨r, FL.eq_of_locally_eq' P V (fun i => homOfLE (hPV i)) hPcover _ m fun i => ?_⟩
     change L.val.restrictₛₗ (homOfLE (hPV i)).op (r • L.val.restrictₛₗ (homOfLE hV).op s) =
       L.val.restrictₛₗ (homOfLE (hPV i)).op m

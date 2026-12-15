@@ -30,7 +30,7 @@ attached to the extended coefficients, as graded rings.
 
 namespace Stacks.CoefficientProj
 
-open AlgebraicGeometry CategoryTheory MvPolynomial HomogeneousLocalization TensorProduct
+open _root_.AlgebraicGeometry CategoryTheory MvPolynomial _root_.HomogeneousLocalization TensorProduct
 open Stacks.GradedModel CommRingCat
 
 universe u

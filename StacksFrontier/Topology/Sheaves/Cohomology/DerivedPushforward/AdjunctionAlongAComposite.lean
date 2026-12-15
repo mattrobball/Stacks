@@ -58,7 +58,7 @@ identification is not proved in this file.
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 
 namespace Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 

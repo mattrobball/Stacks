@@ -32,13 +32,15 @@ the multiplicative set of monic polynomials.
 
 @[expose] public noncomputable section
 
+namespace Stacks
 namespace Polynomial
+open scoped _root_.Polynomial
 
 /-- The monic polynomials over `R`, as a submonoid of `R[X]`. -/
 def monicSubmonoid (R : Type*) [CommSemiring R] : Submonoid R[X] where
   carrier := {p | p.Monic}
-  mul_mem' := Monic.mul
-  one_mem' := monic_one
+  mul_mem' := Polynomial.Monic.mul
+  one_mem' := Polynomial.monic_one
 
 /-- A polynomial lies in `monicSubmonoid R` if and only if it is monic. -/
 @[simp]
@@ -53,7 +55,7 @@ abbrev MonicLocalization (R : Type*) [CommRing R] : Type _ :=
 /-- Monic polynomials are non-zero-divisors of `R[X]`. -/
 theorem monicSubmonoid_le_nonZeroDivisors (R : Type*) [CommRing R] :
     monicSubmonoid R ≤ nonZeroDivisors R[X] :=
-  fun _ hp => Monic.mem_nonZeroDivisors hp
+  fun _ hp => Polynomial.Monic.mem_nonZeroDivisors hp
 
 /-- `R⟨X⟩` is a domain when `R` is. -/
 instance isDomain_monicLocalization (R : Type*) [CommRing R] [IsDomain R] :
@@ -74,7 +76,7 @@ instance essFiniteType_monicLocalization (R : Type*) [CommRing R] :
 
 /-- For a prime `𝔭` of `R`, the ideal `𝔭 R[X]` contains no monic polynomial. -/
 theorem disjoint_monicSubmonoid_map_C {R : Type*} [CommRing R] (p : Ideal R) [p.IsPrime] :
-    Disjoint (monicSubmonoid R : Set R[X]) (Ideal.map C p) :=
+    Disjoint (monicSubmonoid R : Set R[X]) (Ideal.map Polynomial.C p) :=
   Set.disjoint_left.mpr fun g hg hgp => ‹p.IsPrime›.ne_top ((Ideal.eq_top_iff_one _).mpr
     ((show g.Monic from hg).coeff_natDegree ▸ Ideal.mem_map_C_iff.mp hgp g.natDegree))
 
@@ -85,13 +87,13 @@ theorem ringKrullDim_le_of_isLocalization_monicSubmonoid (R : Type*) [CommRing R
     ringKrullDim R ≤ ringKrullDim D := by
   let f : PrimeSpectrum R → {q : PrimeSpectrum R[X] //
       Disjoint (monicSubmonoid R : Set R[X]) q.asIdeal} := fun p =>
-    ⟨⟨Ideal.map C p.asIdeal, inferInstance⟩, disjoint_monicSubmonoid_map_C p.asIdeal⟩
+    ⟨⟨Ideal.map Polynomial.C p.asIdeal, inferInstance⟩, disjoint_monicSubmonoid_map_C p.asIdeal⟩
   have hf : StrictMono f := by
     intro p q hpq
     rw [Subtype.mk_lt_mk, ← PrimeSpectrum.asIdeal_lt_asIdeal]
     rw [← PrimeSpectrum.asIdeal_lt_asIdeal, lt_iff_le_and_exists_mem_notMem] at hpq
     obtain ⟨hle, a, haq, hap⟩ := hpq
-    refine lt_iff_le_and_exists_mem_notMem.mpr ⟨Ideal.map_mono hle, C a,
+    refine lt_iff_le_and_exists_mem_notMem.mpr ⟨Ideal.map_mono hle, Polynomial.C a,
       Ideal.mem_map_of_mem _ haq, fun h => hap ?_⟩
     simpa using Ideal.mem_map_C_iff.mp h 0
   exact Order.krullDim_le_of_strictMono _
@@ -99,3 +101,4 @@ theorem ringKrullDim_le_of_isLocalization_monicSubmonoid (R : Type*) [CommRing R
       hf)
 
 end Polynomial
+end Stacks

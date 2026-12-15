@@ -44,15 +44,17 @@ the exceptional divisor and cuts out the closed substack.
 * [Stacks Project, Tag 081R](https://stacks.math.columbia.edu/tag/081R)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An open subspace of the algebraic space represented by `T` is cut out by the points over an
 open of `T`.** Its point set is open, hence scheme open (Stacks 03BY), and an open subspace is
@@ -104,7 +106,7 @@ theorem isPullback_yoneda_openSubHomOfRestrict {U T : BigFppfOver B S hS} (g : U
 of the restriction.** If `P` holds on every étale chart of the base change of `g : U ⟶ T` to the
 range of an open `O ⊆ T`, then `P` holds for `g|_O`: the identity of `g⁻¹(O)` and the
 isomorphism of `O` onto its range form an étale chart. -/
-theorem morphismRestrict_of_holdsOnEveryEtaleChart {P : MorphismProperty Scheme.{u}}
+theorem morphismRestrict_of_holdsOnEveryEtaleChart {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {U T : BigFppfOver B S hS} (g : U ⟶ T) (O : ((BigFppfOver.toScheme B S hS).obj T).Opens)
     (h : haveI := mono_yoneda_map_openSubHom T O
       HoldsOnEveryEtaleChart B S hS P (yoneda.map (openSubHomOfRestrict g O) ≫
@@ -117,7 +119,7 @@ theorem morphismRestrict_of_holdsOnEveryEtaleChart {P : MorphismProperty Scheme.
 
 /-- A property holding on every étale chart of `k` holds on every étale chart of `e ≫ k` for an
 isomorphism `e`. -/
-theorem holdsOnEveryEtaleChart_iso_comp {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_iso_comp {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     {F G H : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (e : F ⟶ G) [IsIso e] (k : G ⟶ H)
     (hk : HoldsOnEveryEtaleChart B S hS P k) : HoldsOnEveryEtaleChart B S hS P (e ≫ k) :=
   fun U V a b h ha hb hw => hk U V (a ≫ e) b h (isEtale_of_isIso B S hS e U a ha) hb
@@ -126,7 +128,7 @@ theorem holdsOnEveryEtaleChart_iso_comp {P : MorphismProperty Scheme.{u}}
 /-- **A property of a closed subscheme over a scheme, read on the closed subspace it cuts out.**
 If `P` is étale local on the source and target and `V(J) ⟶ Q ⟶ R` has `P`, then `P` holds on every
 étale chart of the inclusion of `Z_J` followed by `Q ⟶ R`. -/
-theorem holdsOnEveryEtaleChart_closedSubspaceOfIdeal_ι_comp {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_closedSubspaceOfIdeal_ι_comp {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) {Q R : BigFppfOver B S hS}
     (J : ((BigFppfOver.toScheme B S hS).obj Q).IdealSheafData) (m : Q ⟶ R)
     (h : P (J.subschemeι ≫ (BigFppfOver.toScheme B S hS).map m)) :
@@ -163,8 +165,8 @@ theorem openComplement_preimage_le_closedSubspaceOfIdeal_strictTransform
           (closedSubspaceOfIdeal T K)))).val ≤
       (closedSubspaceOfIdeal (blowUpChartObj g K)
         (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-          (_root_.AlgebraicGeometry.blowUpToBase K)
-          (_root_.AlgebraicGeometry.exceptionalIdeal K))).val := by
+          (AlgebraicGeometry.blowUpToBase K)
+          (exceptionalIdeal K))).val := by
   let O : ((BigFppfOver.toScheme B S hS).obj T).Opens :=
     ⟨(K.support : Set _)ᶜ, K.support.isClosed.isOpen_compl⟩
   have hK : K.supportSet = (O : Set _)ᶜ := (compl_compl _).symm
@@ -208,8 +210,9 @@ theorem openComplement_preimage_le_closedSubspaceOfIdeal_strictTransform
 end AlgebraicGeometry.Space
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **[Stacks, Tag 0CQ4] over a quasi-compact quasi-separated scheme.** Let `f : 𝒳 ⟶ Y` be a
 1-morphism from an algebraic stack to the algebraic space represented by `T`, with `Y`
@@ -276,15 +279,15 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation_o
     B S hS hY hV.1 hUsp (isAlgebraicSpace_yoneda B S hS _) f _ c (yoneda.map g) ec hcsm
     (Space.isPullback_yoneda_openSubHomOfRestrict g O) _
     (isTwoFibreProduct_twoFibreProductSquare B S hS _ f) hflat hlfp
-  have hgfl : Flat ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
+  have hgfl : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
     Space.morphismRestrict_of_holdsOnEveryEtaleChart g O hφVfl
-  have hglfp : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
+  have hglfp : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map g ∣_ O) :=
     Space.morphismRestrict_of_holdsOnEveryEtaleChart g O hφVlfp
   -- the scheme-level hypotheses of Stacks 081R
-  have : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
+  have : AlgebraicGeometry.LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map g) :=
     (Space.isLocallyOfFiniteType_yoneda_map_iff B S hS g).1 hφft.1
-  have : QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := quasiCompact_of_compactSpace _
-  have : QuasiSeparated ((BigFppfOver.toScheme B S hS).map g) := inferInstance
+  have : AlgebraicGeometry.QuasiCompact ((BigFppfOver.toScheme B S hS).map g) := AlgebraicGeometry.quasiCompact_of_compactSpace _
+  have : AlgebraicGeometry.QuasiSeparated ((BigFppfOver.toScheme B S hS).map g) := inferInstance
   have hOc : IsCompact (O : Set ((BigFppfOver.toScheme B S hS).obj T)) := by
     have h := Space.compactSpace_of_isQuasiCompactSpace_yoneda_obj B S hS
       (Space.isQuasiCompactSpace_of_iso B S hS
@@ -310,7 +313,7 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation_o
   let Q := twoFibreProductSquare B S hS (algebraicSpaceStackMap.{u, w} B S hS
     (AlgebraicGeometry.schemeSpace (Space.blowUpObj T K)).property hY
       (yoneda.map (Space.blowUpObjHom T K))) f
-  have hQ : Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
+  have hQ : CategoryTheory.Bicategory.IsTwoFibreProduct Q := isTwoFibreProduct_twoFibreProductSquare B S hS _ f
   have hP := isAlgebraicSpace_yoneda B S hS (Space.blowUpChartObj g K)
   have hsq : IsPullback (yoneda.map (Space.blowUpChartSnd g K))
       (yoneda.map (Space.blowUpChartFst g K))
@@ -323,16 +326,16 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation_o
   -- the closed substack cut out by the strict transform
   have hCfl : Space.IsFlat B S hS ((Space.closedSubspaceOfIdeal (Space.blowUpChartObj g K)
       (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K)
-        (_root_.AlgebraicGeometry.exceptionalIdeal K))).val.ι ≫
+        (blowUpToBase K)
+        (exceptionalIdeal K))).val.ι ≫
       yoneda.map (Space.blowUpChartSnd g K)) :=
     Space.holdsOnEveryEtaleChart_closedSubspaceOfIdeal_ι_comp Flat.isEtaleLocalOnSourceAndTarget
       _ _ hKflat
   have hClfp : Space.IsLocallyOfFinitePresentation B S hS
       ((Space.closedSubspaceOfIdeal (Space.blowUpChartObj g K)
       (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-        (_root_.AlgebraicGeometry.blowUpToBase K)
-        (_root_.AlgebraicGeometry.exceptionalIdeal K))).val.ι ≫
+        (blowUpToBase K)
+        (exceptionalIdeal K))).val.ι ≫
       yoneda.map (Space.blowUpChartSnd g K)) :=
     Space.holdsOnEveryEtaleChart_closedSubspaceOfIdeal_ι_comp
       LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget _ _ hKfp'.1
@@ -346,8 +349,8 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation_o
         (Space.closedSubspaceOfIdeal T K)) hb.isPullbackDefined
       (Space.closedSubspaceOfIdeal (Space.blowUpChartObj g K)
         (Stacks.StrictTransform.ideal ((BigFppfOver.toScheme B S hS).map g)
-          (_root_.AlgebraicGeometry.blowUpToBase K)
-          (_root_.AlgebraicGeometry.exceptionalIdeal K)))
+          (blowUpToBase K)
+          (exceptionalIdeal K)))
       (Space.openComplement_preimage_le_closedSubspaceOfIdeal_strictTransform g K) hCfl hClfp
   refine ⟨Qp, hQc, fun x hx => hQV x
     (Space.preimage_le_openComplement_preimage_of_disjoint B S hS _ ⟨_, hV⟩ _ hdisj _ hx),
@@ -360,3 +363,4 @@ theorem exists_isAdmissibleBlowup_isClosedSubstack_isFlat_isFinitePresentation_o
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

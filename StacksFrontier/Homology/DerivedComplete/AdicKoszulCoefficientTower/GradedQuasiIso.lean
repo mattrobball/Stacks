@@ -15,9 +15,10 @@ quasi-isomorphisms.  The ordered exterior-basis wedges are compared with the Kos
 differential and with the power transitions.
 -/
 
+namespace Stacks
 noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 
 universe u v
 
@@ -610,7 +611,7 @@ private theorem koszulPowerTransition_basis {r : ℕ} (f : Fin r → A)
   classical
   let e := Set.powersetCard.ofFinEmbEquiv.symm (⟨S, rfl⟩ : Set.powersetCard (Fin r) S.card)
   have hτ := (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-    (Classical.choose_spec (_root_.koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.1
+    (Classical.choose_spec (koszulPowerComplexes_form_inverseSystem f))))).2.2.2.2.1
     m n hmn S.card (fun k ↦ (Pi.single (e k) (1 : A) : Fin r → A))
   have hp : (∏ k : Fin S.card, f (e k) ^ (m - n)) = ∏ i ∈ S, f i ^ (m - n) := by
     apply Finset.prod_bij (fun k _ ↦ e k)
@@ -790,3 +791,4 @@ private theorem tensor_mk_smul {R : Type u} [CommRing R]
 end KoszulCoefficientTower
 
 end
+end Stacks

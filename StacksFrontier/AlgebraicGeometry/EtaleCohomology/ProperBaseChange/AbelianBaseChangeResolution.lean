@@ -39,8 +39,8 @@ not injective, and `(g')^{-1} K` is not acyclic.
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -64,20 +64,20 @@ quasi-isomorphism `(g')^{-1} K ⟶ K'` onto a bounded below complex with `f'_*`-
 isomorphism of the derived category. -/
 public theorem isIso_Qh_map_etaleAbelianHomotopyBaseChange_comp_of_quasiIso
     (K : CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hK : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex.plus (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K)
-    (hac : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f).rightAcyclic (K.X n))
+    (hac : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f) (K.X n)))
     (K' : CochainComplex (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ)
-    (hK' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+    (hK' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
       CochainComplex.plus (Sheaf X'.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) K')
-    (hac' : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
-      ∀ n : ℤ, (etaleAbelianDirectImage.{u, v} f').rightAcyclic (K'.X n))
-    (q : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (hac' : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'
+      ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (etaleAbelianDirectImage.{u, v} f') (K'.X n)))
+    (q : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       ((etaleAbelianInverseImage.{u, v} g').mapHomologicalComplex (ComplexShape.up ℤ)).obj K ⟶
       K')
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'; QuasiIso q]
-    (hbc : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X'; QuasiIso q]
+    (hbc : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       IsIso ((etaleAbelianDerivedBaseChange.{u, v} f g g' f' h).app
       (DerivedCategory.Qh.obj ((HomotopyCategory.quotient
         (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) (ComplexShape.up ℤ)).obj K)))) :
@@ -171,7 +171,7 @@ attribute [local instance 10000] CategoryTheory.Abelian.toPreadditive
 /-- **The degreewise base change comparison in the homotopy category, at a complex**: the class of
 the morphism of complexes `g^{-1} f_* K ⟶ f'_* (g')^{-1} K`. -/
 public theorem etaleAbelianHomotopyBaseChange_app_quotient_obj
-    (K : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+    (K : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
       CochainComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) ℤ) :
     (etaleAbelianHomotopyBaseChange.{u, v} f g g' f' h).app
         ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K) =

@@ -62,9 +62,10 @@ produce; the identification is an isomorphism, so nothing is lost.
 * [Stacks Project, Tag 044Q](https://stacks.math.columbia.edu/tag/044Q)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
 open CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -164,3 +165,4 @@ theorem groupoidOfAction_terminal_target :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

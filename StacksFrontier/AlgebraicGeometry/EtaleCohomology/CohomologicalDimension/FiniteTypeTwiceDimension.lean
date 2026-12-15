@@ -97,7 +97,7 @@ public theorem subsingleton_sheafH_directImage_of_forall (f : X ⟶ Y)
   rw [Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0}] at hX
   refine Stacks.CompositeDegreeVanishing.isZero_rightDerived_obj_map_of_isZero
     (etaleAbelianDirectImage.{u, 0} f) (Sheaf.Γ Y.smallEtaleTopology AddCommGrpCat.{u + 1}) F n
-    (hX.of_iso ((Functor.rightDerivedIsoOfNatIso
+    (hX.of_iso ((CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (etaleAbelianDirectImageCompΓIso.{u, 0} f) n).app F)) fun q hq hqn => ?_
   exact (Stacks.Cohomology.GlobalSections.subsingleton_sheafH_iff_isZero_rightDerivedΓ.{0}
     _ _ _).1 (h q hq hqn)
@@ -110,7 +110,7 @@ namespace AlgebraicGeometry
 
 /-- Every point of a quasi-sober space lies in the closure of a generic point of an irreducible
 component. -/
-theorem exists_mem_genericPoints_mem_closure {α : Type*} [TopologicalSpace α] [QuasiSober α]
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_genericPoints_mem_closure {α : Type*} [TopologicalSpace α] [QuasiSober α]
     (x : α) : ∃ η ∈ genericPoints α, x ∈ closure {η} := by
   let c : irreducibleComponents α :=
     ⟨irreducibleComponent x, irreducibleComponent_mem_irreducibleComponents x⟩
@@ -128,7 +128,7 @@ Inside the irreducible component of each generic point `η` choose an affine ope
 of a finite affine open cover of `X`. The `A_η` are pairwise disjoint, so their union `U` is
 affine; and the intersection of `U` with a member `W` of the cover is the union of the `A_η`
 with `η ∈ W`, the others being disjoint from `W`, so it is affine too. -/
-theorem exists_isAffineOpen_isAffineHom_genericPoints (X : Scheme.{u}) [IsNoetherian X] :
+theorem _root_.Stacks.AlgebraicGeometry.exists_isAffineOpen_isAffineHom_genericPoints (X : Scheme.{u}) [IsNoetherian X] :
     ∃ U : X.Opens, IsAffineOpen U ∧ genericPoints X ⊆ U ∧ IsAffineHom U.ι := by
   classical
   have hG : (genericPoints X).Finite :=
@@ -163,7 +163,7 @@ theorem exists_isAffineOpen_isAffineHom_genericPoints (X : Scheme.{u}) [IsNoethe
   -- every point of `A_η` lies in the closure of `η`
   have hAcl : ∀ η ∈ genericPoints X, ∀ y ∈ A η, y ∈ closure {η} := by
     intro η hη y hy
-    obtain ⟨ξ, hξ, hyξ⟩ := exists_mem_genericPoints_mem_closure y
+    obtain ⟨ξ, hξ, hyξ⟩ := Stacks.AlgebraicGeometry.exists_mem_genericPoints_mem_closure y
     by_cases hξη : ξ = η
     · exact hξη ▸ hyξ
     · exfalso
@@ -235,7 +235,7 @@ subsheaves supported on closed subsets of `E_a` (Stacks 0F0N), each of which is 
 from a reduced closed subscheme of dimension at most `a` (Stacks 04CA, 0A21), and cohomology
 commutes with filtered colimits on the quasi-compact and quasi-separated scheme `X` (Stacks
 03Q5). -/
-theorem subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound (K : Type u) [Field K]
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound (K : Type u) [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [CompactSpace X] [LocallyOfFiniteType f] (a : ℕ)
     (B : ℕ∞)
     (hV : ∀ (Z : Scheme.{u}) (g : Z ⟶ Spec (.of K)) [CompactSpace Z] [LocallyOfFiniteType g],
@@ -245,16 +245,16 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound (K : Type 
             ∀ b : ℕ, B < b → Subsingleton (Sheaf.H.{u + 1, u + 1} G b))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F)
-    (hsupp : Stacks.EtaleCohomology.smallEtaleSupport F ⊆ Scheme.trdegLESet K f a)
+    (hsupp : Stacks.EtaleCohomology.smallEtaleSupport F ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f a)
     (b : ℕ) (hb : B < b) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} F b) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNoetherian X := {}
-  let E : Set X := Scheme.trdegLESet K f a
-  have hE : StableUnderSpecialization E := Scheme.stableUnderSpecialization_trdegLESet K f a
+  let E : Set X := Stacks.AlgebraicGeometry.Scheme.trdegLESet K f a
+  have hE : StableUnderSpecialization E := Stacks.AlgebraicGeometry.Scheme.stableUnderSpecialization_trdegLESet K f a
   have hG := (smallEtaleSupport_subset_iff F E).1 hsupp
   obtain ⟨I, _, _, D, ι, ⟨hcolim⟩, hmonos, hD⟩ :=
-    exists_isFilteredColimit_isClosed_support_smallEtale E hE F hG
+    Stacks.AlgebraicGeometry.exists_isFilteredColimit_isClosed_support_smallEtale E hE F hG
   -- the cohomology of each term vanishes
   have hterm : ∀ i, IsZero (((Sheaf.Γ X.smallEtaleTopology AddCommGrpCat.{u + 1}).rightDerived
       b).obj (D.obj i)) := by
@@ -277,11 +277,11 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound (K : Type 
     have : CompactSpace J.subscheme := QuasiCompact.compactSpace_of_compactSpace i₀
     -- the closed subscheme has dimension at most `a`
     have hdim : topologicalKrullDim J.subscheme ≤ a := by
-      rw [topologicalKrullDim_eq_iSup_trdeg_residueField K J.subscheme (i₀ ≫ f)]
+      rw [Stacks.AlgebraicGeometry.topologicalKrullDim_eq_iSup_trdeg_residueField K J.subscheme (i₀ ≫ f)]
       refine iSup_le fun z => ?_
-      have htr := trdeg_residueField_of_surjectiveOnStalks K f i₀ z.val
+      have htr := Stacks.AlgebraicGeometry.trdeg_residueField_of_surjectiveOnStalks K f i₀ z.val
       have hz : i₀ z.val ∈ E := hWE (hrange ▸ ⟨z.val, rfl⟩)
-      simp only [E, Scheme.trdegLESet, Set.mem_ofPred_eq] at hz
+      simp only [E, Stacks.AlgebraicGeometry.Scheme.trdegLESet, Set.mem_ofPred_eq] at hz
       rw [htr] at hz
       exact_mod_cast Cardinal.toENat_le_natCast.2 hz
     have h2 : Subsingleton (Sheaf.H.{u + 1, u + 1} ((smallEtalePushforwardAb i₀).obj H) b) :=
@@ -307,7 +307,7 @@ theorem subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound (K : Type 
 /-! ### Supports and the open `U` -/
 
 /-- `Ext` into a zero object vanishes. -/
-theorem _root_.CategoryTheory.Abelian.Ext.subsingleton_of_isZero {C : Type*} [Category* C]
+theorem _root_.Stacks.CategoryTheory.Abelian.Ext.subsingleton_of_isZero {C : Type*} [Category* C]
     [Abelian C] [HasExt.{w} C] (X : C) {Y : C} (hY : IsZero Y) (n : ℕ) :
     Subsingleton (Abelian.Ext X Y n) := by
   refine ⟨fun a b => ?_⟩
@@ -317,7 +317,7 @@ theorem _root_.CategoryTheory.Abelian.Ext.subsingleton_of_isZero {C : Type*} [Ca
 /-- If `Ext^{b+1}(X, -)` vanishes on `ker u` and on `B`, and `Ext^b(X, -)` vanishes on the
 cokernel of the coimage factorization of `u : A ⟶ B`, then `Ext^{b+1}(X, A) = 0`. -/
 private theorem
-    _root_.CategoryTheory.Abelian.Ext.subsingleton_of_kernel_of_cokernel_factorThruCoimage
+    _root_.Stacks.CategoryTheory.Abelian.Ext.subsingleton_of_kernel_of_cokernel_factorThruCoimage
     {C : Type*} [Category* C] [Abelian C] [HasExt.{w} C] (X : C) {A B : C} (u : A ⟶ B) (b : ℕ)
     (hK : Subsingleton (Abelian.Ext X (kernel u) (b + 1)))
     (hC : Subsingleton (Abelian.Ext X (cokernel (Abelian.factorThruCoimage u)) b))
@@ -346,7 +346,7 @@ private theorem
 abelian sheaf `𝓚` on `X_ét` along an open immersion `j : U ⟶ X` vanishes, then the support of `𝓚`
 is contained in the complement of `U`: a geometric point lying over `U` factors through `j`, and
 the stalk there is a stalk of `j⁻¹𝓚`. -/
-theorem smallEtaleSupport_subset_compl_range_of_isZero {U X : Scheme.{u}} (j : U ⟶ X)
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleSupport_subset_compl_range_of_isZero {U X : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (H : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hH : IsZero ((etaleAbelianInverseImage.{u, u + 1} j).obj H)) :
     smallEtaleSupport H ⊆ (Set.range j.base)ᶜ := by
@@ -367,24 +367,24 @@ theorem smallEtaleSupport_subset_compl_range_of_isZero {U X : Scheme.{u}} (j : U
 be locally of finite type over a field `K`, of dimension at most `n`, and `U` an open containing
 every generic point of `X`. A point `x ∉ U` is a proper specialization of a generic point, so
 `n = m + 1` and `trdeg_K κ(x) ≤ m`. -/
-theorem exists_mem_trdegLESet_of_notMem (K : Type u) [Field K] {X : Scheme.{u}}
+theorem _root_.Stacks.AlgebraicGeometry.exists_mem_trdegLESet_of_notMem (K : Type u) [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] {n : ℕ} (hX : topologicalKrullDim X ≤ n)
     (U : Set X) (hU : genericPoints X ⊆ U) (x : X) (hx : x ∉ U) :
-    ∃ m : ℕ, n = m + 1 ∧ x ∈ Scheme.trdegLESet K f m := by
-  obtain ⟨ξ, hξ, hxξ⟩ := exists_mem_genericPoints_mem_closure x
+    ∃ m : ℕ, n = m + 1 ∧ x ∈ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f m := by
+  obtain ⟨ξ, hξ, hxξ⟩ := Stacks.AlgebraicGeometry.exists_mem_genericPoints_mem_closure x
   have hne : ξ ≠ x := fun h => hx (h ▸ hU hξ)
-  have hlt := trdeg_residueField_lt_of_specialization K X f (specializes_iff_mem_closure.2 hxξ)
+  have hlt := Stacks.AlgebraicGeometry.trdeg_residueField_lt_of_specialization K X f (specializes_iff_mem_closure.2 hxξ)
     hne
   have hξn : let : Algebra K (X.residueField ξ) :=
       ((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop ≫ X.Γevaluation ξ).hom.toAlgebra
       Algebra.trdeg K (X.residueField ξ) ≤ n :=
-    Cardinal.toENat_le_natCast.1 (toENat_trdeg_residueField_le_of_topologicalKrullDim_le K X f hX ξ)
+    Cardinal.toENat_le_natCast.1 (Stacks.AlgebraicGeometry.toENat_trdeg_residueField_le_of_topologicalKrullDim_le K X f hX ξ)
   have hxn := lt_of_lt_of_le hlt hξn
   obtain ⟨t, ht⟩ := Cardinal.lt_aleph0.1 (hxn.trans (Cardinal.natCast_lt_aleph0))
   rw [ht] at hxn
   have htn : t < n := by exact_mod_cast hxn
   refine ⟨n - 1, by omega, ?_⟩
-  simp only [Scheme.trdegLESet, Set.mem_ofPred_eq]
+  simp only [Stacks.AlgebraicGeometry.Scheme.trdegLESet, Set.mem_ofPred_eq]
   rw [ht]
   exact_mod_cast (by omega : t ≤ n - 1)
 
@@ -395,29 +395,29 @@ over a field `K` with `dim X ≤ n`, and `U` an open containing every generic po
 torsion sheaves supported in transcendence degree `≤ m` have vanishing cohomology above `2m + c₀`
 for every `m < n`, then a torsion sheaf `𝓗` with `𝓗|_U = 0` has `H^b(X, 𝓗) = 0` for
 `2n + c₀ < b + 1`. -/
-private theorem subsingleton_H_of_isZero_inverseImage_ι (K : Type u) [Field K] {X : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_isZero_inverseImage_ι (K : Type u) [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] {n c₀ : ℕ} (hX : topologicalKrullDim X ≤ n)
     (U : X.Opens) (hU : genericPoints X ⊆ U)
     (hsupp : ∀ m < n, ∀ H : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
       Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology H →
-        smallEtaleSupport H ⊆ Scheme.trdegLESet K f m → ∀ b : ℕ, 2 * m + c₀ < b →
+        smallEtaleSupport H ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f m → ∀ b : ℕ, 2 * m + c₀ < b →
           Subsingleton (Sheaf.H.{u + 1, u + 1} H b))
     (H : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hH : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology H)
     (hH0 : IsZero ((etaleAbelianInverseImage.{u, u + 1} U.ι).obj H)) (b : ℕ)
     (hb : 2 * n + c₀ < b + 1) : Subsingleton (Sheaf.H.{u + 1, u + 1} H b) := by
   have hrange : Set.range U.ι.base = (U : Set X) := Scheme.Opens.range_ι U
-  have hHs := smallEtaleSupport_subset_compl_range_of_isZero U.ι H hH0
+  have hHs := Stacks.AlgebraicGeometry.smallEtaleSupport_subset_compl_range_of_isZero U.ι H hH0
   rw [hrange] at hHs
   rcases Nat.eq_zero_or_pos n with hn | hn
   · -- in dimension zero `U` is everything, so `H` is zero
-    refine Abelian.Ext.subsingleton_of_isZero _ (isZero_of_forall_isZero_smallEtaleStalkAb H
+    refine Stacks.CategoryTheory.Abelian.Ext.subsingleton_of_isZero _ (isZero_of_forall_isZero_smallEtaleStalkAb H
       fun s => ?_) _
     by_contra hs
-    obtain ⟨m, hm, -⟩ := exists_mem_trdegLESet_of_notMem K f hX U hU _ (hHs ⟨s, rfl, hs⟩)
+    obtain ⟨m, hm, -⟩ := Stacks.AlgebraicGeometry.exists_mem_trdegLESet_of_notMem K f hX U hU _ (hHs ⟨s, rfl, hs⟩)
     omega
   · refine hsupp (n - 1) (by omega) H hH (fun x hx => ?_) b (by omega)
-    obtain ⟨m, hm, hxm⟩ := exists_mem_trdegLESet_of_notMem K f hX U hU x (hHs hx)
+    obtain ⟨m, hm, hxm⟩ := Stacks.AlgebraicGeometry.exists_mem_trdegLESet_of_notMem K f hX U hU x (hHs hx)
     rwa [show n - 1 = m by omega]
 
 /-- **The direct image from an affine open, via Leray and Stacks 0F0X.** Let `X` be locally of
@@ -425,16 +425,16 @@ finite type over a field `K`, `U ⊆ X` an open with affine inclusion, and `𝓖
 supported in transcendence degree `≤ n`. If torsion sheaves on `X` supported in transcendence
 degree `≤ m` have vanishing cohomology above `2m + c₀` for every `m < n`, and `H^b(U, 𝓖) = 0` with
 `2n + c₀ < b`, then `H^b(X, j_*𝓖) = 0`. -/
-private theorem subsingleton_H_directImage_ι_of_forall_lt (K : Type u) [Field K] {X : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_directImage_ι_of_forall_lt (K : Type u) [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [CompactSpace X] [LocallyOfFiniteType f] (U : X.Opens)
     [IsAffineHom U.ι] {n c₀ : ℕ}
     (hsupp : ∀ m < n, ∀ H : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
       Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology H →
-        smallEtaleSupport H ⊆ Scheme.trdegLESet K f m → ∀ b : ℕ, 2 * m + c₀ < b →
+        smallEtaleSupport H ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f m → ∀ b : ℕ, 2 * m + c₀ < b →
           Subsingleton (Sheaf.H.{u + 1, u + 1} H b))
     (G : Sheaf U.toScheme.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hG : Stacks.Torsion.torsionSheafProperty U.toScheme.smallEtaleTopology G)
-    (hsuppG : smallEtaleSupport G ⊆ Scheme.trdegLESet K (U.ι ≫ f) n) {b : ℕ}
+    (hsuppG : smallEtaleSupport G ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K (U.ι ≫ f) n) {b : ℕ}
     (hb : 2 * n + c₀ < b) (hUb : Subsingleton (Sheaf.H.{u + 1, u + 1} G b)) :
     Subsingleton (Sheaf.H.{u + 1, u + 1} ((etaleAbelianDirectImage.{u, 0} U.ι).obj G) b) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -442,17 +442,17 @@ private theorem subsingleton_H_directImage_ι_of_forall_lt (K : Type u) [Field K
   let j : U.toScheme ⟶ X := U.ι
   refine LerayVanishing.subsingleton_sheafH_directImage_of_forall j G b hUb fun q hq hqb => ?_
   by_cases hqn : n < q
-  · exact Abelian.Ext.subsingleton_of_isZero _
-      (isZero_rightDerived_etaleAbelianDirectImage_of_lt K (j ≫ f) f j rfl n G hG hsuppG q
+  · exact Stacks.CategoryTheory.Abelian.Ext.subsingleton_of_isZero _
+      (Stacks.AlgebraicGeometry.isZero_rightDerived_etaleAbelianDirectImage_of_lt K (j ≫ f) f j rfl n G hG hsuppG q
         hqn) _
   · refine hsupp (n - q) (by omega) _
       (torsionSheafProperty_rightDerived_smallEtaleDirectImageAb.{0} j q G hG) ?_ (b - 1 - q)
       (by omega)
     intro y hy
-    have h := smallEtaleSupport_rightDerived_etaleAbelianDirectImage_subset K (j ≫ f) f j rfl
+    have h := Stacks.AlgebraicGeometry.smallEtaleSupport_rightDerived_etaleAbelianDirectImage_subset K (j ≫ f) f j rfl
       n G hG hsuppG q hy
     simp only [Set.mem_ofPred_eq] at h
-    simp only [Scheme.trdegLESet, Set.mem_ofPred_eq]
+    simp only [Stacks.AlgebraicGeometry.Scheme.trdegLESet, Set.mem_ofPred_eq]
     have hle := le_trans le_self_add h
     obtain ⟨t, ht⟩ := Cardinal.lt_aleph0.1 (hle.trans_lt Cardinal.natCast_lt_aleph0)
     rw [ht] at h ⊢
@@ -463,20 +463,20 @@ private theorem subsingleton_H_directImage_ι_of_forall_lt (K : Type u) [Field K
 `K` with `dim X ≤ n` and `cd(K) = c₀`. If torsion sheaves on `X` supported in transcendence degree
 `≤ m` have vanishing cohomology above `2m + c₀` for every `m < n`, then every torsion sheaf `𝓕` on
 `X_ét` has `H^b(X, 𝓕) = 0` for `b > 2n + c₀`. -/
-private theorem subsingleton_H_of_forall_lt_trdegLESet (K : Type u) [Field K] {X : Scheme.{u}}
+private theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_forall_lt_trdegLESet (K : Type u) [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [CompactSpace X] [LocallyOfFiniteType f] {n c₀ : ℕ}
     (hX : topologicalKrullDim X ≤ n)
-    (hc₀ : Scheme.etaleCohomologicalDimension (Spec (.of K)) = c₀)
+    (hc₀ : Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of K)) = c₀)
     (hsupp : ∀ m < n, ∀ H : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
       Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology H →
-        smallEtaleSupport H ⊆ Scheme.trdegLESet K f m → ∀ b : ℕ, 2 * m + c₀ < b →
+        smallEtaleSupport H ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K f m → ∀ b : ℕ, 2 * m + c₀ < b →
           Subsingleton (Sheaf.H.{u + 1, u + 1} H b))
     (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1})
     (hF : Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F) (b : ℕ)
     (hb : 2 * n + c₀ < b) : Subsingleton (Sheaf.H.{u + 1, u + 1} F b) := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNoetherian X := {}
-  obtain ⟨U, hU, hgen, hj⟩ := exists_isAffineOpen_isAffineHom_genericPoints X
+  obtain ⟨U, hU, hgen, hj⟩ := Stacks.AlgebraicGeometry.exists_isAffineOpen_isAffineHom_genericPoints X
   let j : U.toScheme ⟶ X := U.ι
   -- the inverse image to `U` and the unit `𝓕 ⟶ j_*j⁻¹𝓕`
   have : IsAffine U.toScheme := hU
@@ -505,21 +505,21 @@ private theorem subsingleton_H_of_forall_lt_trdegLESet (K : Type u) [Field K] {X
     T.prop_of_epi (cokernel.π (Abelian.factorThruCoimage cu)) hjG
   -- `H^b(U, j⁻¹𝓕) = 0` by Stacks 0F0V
   have hUb : Subsingleton (Sheaf.H.{u + 1, u + 1} G b) := by
-    refine Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension U.toScheme G hG b
-      (lt_of_le_of_lt (Scheme.etaleCohomologicalDimension_le_add_of_topologicalKrullDim_le K
+    refine Stacks.AlgebraicGeometry.Scheme.isEtaleCohomologyBound_etaleCohomologicalDimension U.toScheme G hG b
+      (lt_of_le_of_lt (Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension_le_add_of_topologicalKrullDim_le K
         U.toScheme (j ≫ f) n hdimU) ?_)
     rw [hc₀]
     exact_mod_cast (by omega : n + c₀ < b)
   -- `H^b(X, j_*j⁻¹𝓕) = 0` by the bottom edge of the Leray spectral sequence and Stacks 0F0X
-  have hsuppG : smallEtaleSupport G ⊆ Scheme.trdegLESet K (j ≫ f) n := by
-    rw [Scheme.trdegLESet_eq_univ_of_topologicalKrullDim_le K (j ≫ f) hdimU]
+  have hsuppG : smallEtaleSupport G ⊆ Stacks.AlgebraicGeometry.Scheme.trdegLESet K (j ≫ f) n := by
+    rw [Stacks.AlgebraicGeometry.Scheme.trdegLESet_eq_univ_of_topologicalKrullDim_le K (j ≫ f) hdimU]
     exact Set.subset_univ _
-  have hjb := subsingleton_H_directImage_ι_of_forall_lt K f U hsupp G hG hsuppG hb hUb
+  have hjb := Stacks.AlgebraicGeometry.subsingleton_H_directImage_ι_of_forall_lt K f U hsupp G hG hsuppG hb hUb
   obtain ⟨b', rfl⟩ : ∃ b', b = b' + 1 := ⟨b - 1, by omega⟩
   -- sheaves vanishing on `U` have vanishing cohomology from degree `2n + cd(K)` on
-  exact Abelian.Ext.subsingleton_of_kernel_of_cokernel_factorThruCoimage _ cu b'
-    (subsingleton_H_of_isZero_inverseImage_ι K f hX U hgen hsupp _ hKt hK0 (b' + 1) (by omega))
-    (subsingleton_H_of_isZero_inverseImage_ι K f hX U hgen hsupp _ hCt hC0 b' (by omega)) hjb
+  exact Stacks.CategoryTheory.Abelian.Ext.subsingleton_of_kernel_of_cokernel_factorThruCoimage _ cu b'
+    (Stacks.AlgebraicGeometry.subsingleton_H_of_isZero_inverseImage_ι K f hX U hgen hsupp _ hKt hK0 (b' + 1) (by omega))
+    (Stacks.AlgebraicGeometry.subsingleton_H_of_isZero_inverseImage_ι K f hX U hgen hsupp _ hCt hC0 b' (by omega)) hjb
 
 /-- **Étale cohomology of a scheme of finite type over a field vanishes above twice its
 dimension.** Let `K` be a field and `X` a quasi-compact scheme locally of finite type over `K` with
@@ -527,17 +527,17 @@ dimension.** Let `K` be a field and `X` a quasi-compact scheme locally of finite
 `b > 2n + cd(K)`.
 
 The proof is by induction on `n`; see the module documentation. -/
-theorem subsingleton_H_of_topologicalKrullDim_le (K : Type u) [Field K] (n : ℕ) :
+theorem _root_.Stacks.AlgebraicGeometry.subsingleton_H_of_topologicalKrullDim_le (K : Type u) [Field K] (n : ℕ) :
     ∀ (X : Scheme.{u}) (f : X ⟶ Spec (.of K)) [CompactSpace X] [LocallyOfFiniteType f],
       topologicalKrullDim X ≤ n →
         ∀ F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1},
           Stacks.Torsion.torsionSheafProperty X.smallEtaleTopology F →
-            ∀ b : ℕ, ((2 * n : ℕ) : ℕ∞) + Scheme.etaleCohomologicalDimension (Spec (.of K)) < b →
+            ∀ b : ℕ, ((2 * n : ℕ) : ℕ∞) + Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of K)) < b →
               Subsingleton (Sheaf.H.{u + 1, u + 1} F b) := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro X f _ _ hX F hF b hb
-  set c := Scheme.etaleCohomologicalDimension (Spec (.of K))
+  set c := Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of K))
   obtain ⟨c₀, hc₀⟩ : ∃ c₀ : ℕ, c = c₀ := by
     have hne : c ≠ ⊤ := fun htop => by
       rw [htop, add_top] at hb
@@ -546,9 +546,9 @@ theorem subsingleton_H_of_topologicalKrullDim_le (K : Type u) [Field K] (n : ℕ
     exact ⟨c₀, h.symm⟩
   rw [hc₀] at hb
   -- the induction hypothesis, for sheaves supported in smaller transcendence degree
-  refine subsingleton_H_of_forall_lt_trdegLESet K f hX hc₀ (fun m hm H hH hHs b' hb' => ?_) F hF b
+  refine Stacks.AlgebraicGeometry.subsingleton_H_of_forall_lt_trdegLESet K f hX hc₀ (fun m hm H hH hHs b' hb' => ?_) F hF b
     (by exact_mod_cast hb)
-  refine subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound K f m
+  refine Stacks.AlgebraicGeometry.subsingleton_H_of_smallEtaleSupport_subset_of_finiteTypeBound K f m
     (((2 * m : ℕ) : ℕ∞) + c) (fun Z g _ _ hZ G hG b'' hb'' => ih m hm Z g hZ G hG b'' hb'')
     H hH hHs b' ?_
   rw [hc₀]
@@ -557,13 +557,13 @@ theorem subsingleton_H_of_topologicalKrullDim_le (K : Type u) [Field K] (n : ℕ
 /-- **`cd(X) ≤ 2 dim(X) + cd(K)`.** A quasi-compact scheme `X` locally of finite type over a field
 `K` with `dim X ≤ n` has cohomological dimension at most `2n + cd(K)`. -/
 @[sga "5 I 1.5.2" "more general"]
-theorem Scheme.etaleCohomologicalDimension_le_two_mul_add (K : Type u) [Field K] (X : Scheme.{u})
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension_le_two_mul_add (K : Type u) [Field K] (X : Scheme.{u})
     (f : X ⟶ Spec (.of K)) [CompactSpace X] [QuasiSeparatedSpace X] [LocallyOfFiniteType f]
     (n : ℕ) (hX : topologicalKrullDim X ≤ n) :
-    Scheme.etaleCohomologicalDimension X ≤
-      ((2 * n : ℕ) : ℕ∞) + Scheme.etaleCohomologicalDimension (Spec (.of K)) :=
-  Scheme.etaleCohomologicalDimension_le X _ fun F hF q hq =>
-    subsingleton_H_of_topologicalKrullDim_le K n X f hX F hF q hq
+    Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension X ≤
+      ((2 * n : ℕ) : ℕ∞) + Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension (Spec (.of K)) :=
+  Stacks.AlgebraicGeometry.Scheme.etaleCohomologicalDimension_le X _ fun F hF q hq =>
+    Stacks.AlgebraicGeometry.subsingleton_H_of_topologicalKrullDim_le K n X f hX F hF q hq
 
 end AlgebraicGeometry
 

@@ -23,9 +23,11 @@ by `Z'` applied to the conjugate of `σ` and to `φ^*` of the counit.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory Functor
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 variable {ℰ ℰ' 𝒵 𝒵' : Type*} [Category* ℰ] [Category* ℰ'] [Category* 𝒵] [Category* 𝒵']
   {φu : ℰ ⥤ ℰ'} {φl : ℰ' ⥤ ℰ} {τu : 𝒵 ⥤ 𝒵'} {τl : 𝒵' ⥤ 𝒵}
@@ -43,11 +45,11 @@ theorem transposeComparison_eq (N : ℰ) :
       adja'.unit.app (τu.obj (Z.obj N)) ≫
         Z'.map (((conjugateEquiv (adja.comp adjφ) (adjτ.comp adja')).symm σ).app (Z.obj N)) ≫
           Z'.map (φu.map (adja.counit.app N)) := by
-  rw [transposeComparison, Equiv.symm_apply_eq, homEquiv_unit]
+  rw [transposeComparison, Equiv.symm_apply_eq, Adjunction.homEquiv_unit]
   have hc := unit_conjugateEquiv (adja.comp adjφ) (adjτ.comp adja')
     ((conjugateEquiv (adja.comp adjφ) (adjτ.comp adja')).symm σ) (Z.obj N)
   rw [Equiv.apply_symm_apply] at hc
-  simp only [comp_unit_app, Functor.comp_obj, Functor.comp_map, Category.assoc] at hc
+  simp only [Adjunction.comp_unit_app, Functor.comp_obj, Functor.comp_map, Category.assoc] at hc
   have hn := σ.naturality (φu.map (adja.counit.app N))
   simp only [Functor.comp_map, Functor.comp_obj, Functor.id_obj] at hn
   simp only [Functor.map_comp]
@@ -95,7 +97,7 @@ invertible. -/
 theorem isIso_ofNatIsoRight_unit_app {C D : Type*} [Category* C] [Category* D] {F : C ⥤ D}
     {G H : D ⥤ C} (adj : F ⊣ G) (iso : G ≅ H) (X : C) [IsIso (adj.unit.app X)] :
     IsIso ((adj.ofNatIsoRight iso).unit.app X) := by
-  simp only [ofNatIsoRight]
+  simp only [Adjunction.ofNatIsoRight]
   rw [NatTrans.comp_app, Functor.whiskerLeft_app]
   infer_instance
 
@@ -104,8 +106,9 @@ invertible. -/
 theorem isIso_ofNatIsoRight_counit_app {C D : Type*} [Category* C] [Category* D] {F : C ⥤ D}
     {G H : D ⥤ C} (adj : F ⊣ G) (iso : G ≅ H) (Y : D) [IsIso (adj.counit.app Y)] :
     IsIso ((adj.ofNatIsoRight iso).counit.app Y) := by
-  simp only [ofNatIsoRight]
+  simp only [Adjunction.ofNatIsoRight]
   rw [NatTrans.comp_app, Functor.whiskerRight_app]
   infer_instance
 
 end CategoryTheory.Adjunction
+end Stacks

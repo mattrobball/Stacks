@@ -40,17 +40,19 @@ underlying topological space, which is what the finite subcovering consumes.
 * [Stacks Project, Tag 083K](https://stacks.math.columbia.edu/tag/083K)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme
 
 /-- **A quasi-compact scheme has a finite affine open covering.**  Take the finite subcovering of
 the canonical affine covering. -/
 @[ega "IV 1.8.1" "partial"]
-theorem exists_finite_affine_openCover (T : Scheme.{u}) [CompactSpace T] :
-    ∃ 𝒰 : Scheme.OpenCover.{u, u} T, Finite 𝒰.I₀ ∧ ∀ i, IsAffine (𝒰.X i) :=
+theorem exists_finite_affine_openCover (T : AlgebraicGeometry.Scheme.{u}) [CompactSpace T] :
+    ∃ 𝒰 : AlgebraicGeometry.Scheme.OpenCover.{u, u} T, Finite 𝒰.I₀ ∧ ∀ i, AlgebraicGeometry.IsAffine (𝒰.X i) :=
   ⟨T.affineCover.finiteSubcover, inferInstance, fun _ => inferInstance⟩
 
 /-- **The global functions on a quasi-compact scheme inject into a finite product of affine
@@ -59,13 +61,14 @@ rings.**  There are finitely many affine schemes mapping to `T` such that a glob
 
 The maps are the members of a finite affine open covering, and the injectivity is separatedness
 of the structure sheaf along that covering. -/
-theorem exists_finite_affine_cover_appTop_injective (T : Scheme.{u}) [CompactSpace T] :
-    ∃ (ι : Type u) (_ : Finite ι) (A : ι → Scheme.{u}) (_ : ∀ i, IsAffine (A i))
+theorem exists_finite_affine_cover_appTop_injective (T : AlgebraicGeometry.Scheme.{u}) [CompactSpace T] :
+    ∃ (ι : Type u) (_ : Finite ι) (A : ι → AlgebraicGeometry.Scheme.{u}) (_ : ∀ i, AlgebraicGeometry.IsAffine (A i))
       (g : ∀ i, A i ⟶ T), ∀ x : Γ(T, ⊤), (∀ i, (g i).appTop.hom x = 0) → x = 0 :=
   ⟨T.affineCover.finiteSubcover.I₀, inferInstance, T.affineCover.finiteSubcover.X,
     fun _ => inferInstance, T.affineCover.finiteSubcover.f,
-    fun x hx => Scheme.zero_of_zero_cover x T.affineCover.finiteSubcover hx⟩
+    fun x hx => AlgebraicGeometry.Scheme.zero_of_zero_cover x T.affineCover.finiteSubcover hx⟩
 
 end AlgebraicGeometry.Scheme
 
 end
+end Stacks

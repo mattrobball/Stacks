@@ -83,15 +83,17 @@ is not proved here.
 * [Stacks Project, Tag 0GDL](https://stacks.math.columbia.edu/tag/0GDL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Artin's conditions imply Definition 0GDK -/
 
@@ -149,7 +151,7 @@ theorem isRigEtale_diagonal_of_isRigEtale
     (hf : IsRigEtale B S hS f) :
     IsRigEtale B S hS (pullback.diagonal f) := by
   have sq : IsPullback (pullback.fst f f) (pullback.snd f f) f f := IsPullback.of_hasPullback f f
-  have hXX : IsLocallyNoetherian B S hS (pullback f f) := h0AQ8 sq hX hft
+  have hXX : IsLocallyNoetherian B S hS (Limits.pullback f f) := h0AQ8 sq hX hft
   have hid : IsRigEtale B S hS (𝟙 X) :=
     isRigEtale_of_comp B S hS hcond htransfer (𝟙 X) f hX hX hY (by rwa [Category.id_comp]) hf
   have hfst : IsRigEtale B S hS (pullback.fst f f) := h0GD1 sq hrep hX hY hX hf
@@ -167,7 +169,7 @@ surjection of `WAdm^{Noeth}` whose kernel is annihilated by an ideal of definiti
 source, holds if and only if `Δ_f` is rig-surjective. -/
 theorem isRigSurjective_diagonal_iff_hasAnnihilatedKer' {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyNoetherian B S hS X)
-    (hXX : IsLocallyNoetherian B S hS (pullback f f))
+    (hXX : IsLocallyNoetherian B S hS (Limits.pullback f f))
     (hdiagClosed : IsClosedImmersion B S hS (pullback.diagonal f))
     (hdiagEtale : IsRigEtale B S hS (pullback.diagonal f)) :
     HasAnnihilatedKerOnPullbackCharts B S hS (pullback.diagonal f) ↔
@@ -187,7 +189,7 @@ condition of Stacks 0AQI nor Stacks 0AR0, so this has the same hypotheses as
 `isRigSurjective_diagonal_iff_hasAnnihilatedKer'`. -/
 theorem isRigSurjective_diagonal_iff_hasAnnihilatedKer {X Y : FppfSheaf B S hS} (f : X ⟶ Y)
     (hX : IsLocallyNoetherian B S hS X)
-    (hXX : IsLocallyNoetherian B S hS (pullback f f))
+    (hXX : IsLocallyNoetherian B S hS (Limits.pullback f f))
     (hdiagClosed : IsClosedImmersion B S hS (pullback.diagonal f))
     (hdiagEtale : IsRigEtale B S hS (pullback.diagonal f)) :
     HasAnnihilatedKerOnPullbackCharts B S hS (pullback.diagonal f) ↔
@@ -222,3 +224,4 @@ theorem factorsAdicCompleteDvrPoints_iff_isRigSurjective_of_isProper
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

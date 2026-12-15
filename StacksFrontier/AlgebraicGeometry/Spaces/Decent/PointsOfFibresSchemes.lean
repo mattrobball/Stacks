@@ -57,17 +57,19 @@ and that happens in particular when `g` is quasi-finite at `z`.
 * [Stacks Project, Tag 01TG](https://stacks.math.columbia.edu/tag/01TG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Transporting points along an isomorphism -/
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- An isomorphism of presheaves induces a bijection of the point sets of Tag 03BU, with
 inverse the map on points of the inverse isomorphism. -/
@@ -133,15 +135,15 @@ namespace SchemeRepresentation
 variable {D : PointsFibresDiagram B S hS}
 
 /-- The scheme representing the upper-right corner. -/
-abbrev schemeX (R : SchemeRepresentation D) : Scheme.{u} :=
+abbrev schemeX (R : SchemeRepresentation D) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj R.X
 
 /-- The scheme representing the lower-right corner. -/
-abbrev schemeY (R : SchemeRepresentation D) : Scheme.{u} :=
+abbrev schemeY (R : SchemeRepresentation D) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj R.Y
 
 /-- The scheme representing the lower-left corner. -/
-abbrev schemeZ (R : SchemeRepresentation D) : Scheme.{u} :=
+abbrev schemeZ (R : SchemeRepresentation D) : AlgebraicGeometry.Scheme.{u} :=
   (BigFppfOver.toScheme B S hS).obj R.Z
 
 /-- The morphism of schemes representing the right vertical morphism. -/
@@ -156,10 +158,10 @@ end SchemeRepresentation
 
 /-- Bijections identifying the four point sets of a cartesian square of Tag 0AC1 with the
 point sets of a cartesian square of schemes, compatibly with all four morphisms. -/
-structure SchemePointsPresentation (D : PointsFibresDiagram B S hS) {X Y Z : Scheme.{u}}
+structure SchemePointsPresentation (D : PointsFibresDiagram B S hS) {X Y Z : AlgebraicGeometry.Scheme.{u}}
     (f : X ⟶ Y) (g : Z ⟶ Y) where
   /-- The points of the upper-left corner are the points of the fibre product. -/
-  eW : points B S hS D.W ≃ (pullback f g : Scheme.{u})
+  eW : points B S hS D.W ≃ (pullback f g : AlgebraicGeometry.Scheme.{u})
   /-- The points of the upper-right corner are the points of `X`. -/
   eX : points B S hS D.X ≃ X
   /-- The points of the lower-right corner are the points of `Y`. -/
@@ -197,7 +199,7 @@ noncomputable def schemePointsPresentation (R : SchemeRepresentation D) :
   refine
     { eW := ((pointsEquivOfIso B S hS eObj).trans
         (pointsEquivScheme B S hS (pullback R.f R.g))).trans
-          (Scheme.homeoOfIso eScheme).toEquiv
+          (AlgebraicGeometry.Scheme.homeoOfIso eScheme).toEquiv
       eX := (pointsEquivOfIso B S hS R.iX).trans (pointsEquivScheme B S hS R.X)
       eY := (pointsEquivOfIso B S hS R.iY).trans (pointsEquivScheme B S hS R.Y)
       eZ := (pointsEquivOfIso B S hS R.iZ).trans (pointsEquivScheme B S hS R.Z)
@@ -205,7 +207,7 @@ noncomputable def schemePointsPresentation (R : SchemeRepresentation D) :
       q_compat := fun w ↦ ?_
       f_compat := fun x ↦ ?_
       g_compat := fun z ↦ ?_ }
-  · simp only [Equiv.trans_apply, Homeomorph.coe_toEquiv, Scheme.coe_homeoOfIso,
+  · simp only [Equiv.trans_apply, Homeomorph.coe_toEquiv, AlgebraicGeometry.Scheme.coe_homeoOfIso,
       pointsEquivOfIso_apply]
     calc pullback.fst R.schemeF R.schemeG
           (eScheme.hom (pointsEquivScheme B S hS _ (pointsMap B S hS D.W eObj.hom w)))
@@ -219,7 +221,7 @@ noncomputable def schemePointsPresentation (R : SchemeRepresentation D) :
       _ = pointsEquivScheme B S hS R.X (pointsMap B S hS D.X R.iX.hom
             (pointsMap B S hS D.W D.p w)) := by
           rw [← pointsMap_comp_apply, hfst, pointsMap_comp_apply]
-  · simp only [Equiv.trans_apply, Homeomorph.coe_toEquiv, Scheme.coe_homeoOfIso,
+  · simp only [Equiv.trans_apply, Homeomorph.coe_toEquiv, AlgebraicGeometry.Scheme.coe_homeoOfIso,
       pointsEquivOfIso_apply]
     calc pullback.snd R.schemeF R.schemeG
           (eScheme.hom (pointsEquivScheme B S hS _ (pointsMap B S hS D.W eObj.hom w)))
@@ -258,28 +260,28 @@ end PointsFibresDiagram
 spectrum of the tensor product of their residue fields over the residue field of their common
 image. -/
 @[ega "I 3.4.9" "partial"]
-noncomputable def pullbackFibreEquivSpecTensor {X Z Y : Scheme.{u}} (φ : X ⟶ Y) (ψ : Z ⟶ Y)
+noncomputable def pullbackFibreEquivSpecTensor {X Z Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) (ψ : Z ⟶ Y)
     (a : X) (b : Z) (hab : φ a = ψ b) :
     {t : ↑(pullback φ ψ) | pullback.fst φ ψ t = a ∧ pullback.snd φ ψ t = b} ≃
-      Spec (Scheme.Pullback.Triplet.mk' a b hab).tensor :=
-  (Scheme.Pullback.carrierEquiv.subtypeEquiv fun t ↦ by
+      AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' a b hab).tensor :=
+  (AlgebraicGeometry.Scheme.Pullback.carrierEquiv.subtypeEquiv fun t ↦ by
     change (pullback.fst φ ψ t = a ∧ pullback.snd φ ψ t = b) ↔
-      (Scheme.Pullback.carrierEquiv t).1 = Scheme.Pullback.Triplet.mk' a b hab
-    refine ⟨fun ht ↦ Scheme.Pullback.Triplet.ext ht.1 ht.2, fun ht ↦ ⟨?_, ?_⟩⟩
-    · simpa [Scheme.Pullback.carrierEquiv, Scheme.Pullback.Triplet.ofPoint] using
-        congrArg Scheme.Pullback.Triplet.x ht
-    · simpa [Scheme.Pullback.carrierEquiv, Scheme.Pullback.Triplet.ofPoint] using
-        congrArg Scheme.Pullback.Triplet.y ht).trans
-      (Equiv.sigmaSubtype (β := fun T ↦ Spec T.tensor) (Scheme.Pullback.Triplet.mk' a b hab))
+      (AlgebraicGeometry.Scheme.Pullback.carrierEquiv t).1 = AlgebraicGeometry.Scheme.Pullback.Triplet.mk' a b hab
+    refine ⟨fun ht ↦ AlgebraicGeometry.Scheme.Pullback.Triplet.ext ht.1 ht.2, fun ht ↦ ⟨?_, ?_⟩⟩
+    · simpa [AlgebraicGeometry.Scheme.Pullback.carrierEquiv, AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint] using
+        congrArg AlgebraicGeometry.Scheme.Pullback.Triplet.x ht
+    · simpa [AlgebraicGeometry.Scheme.Pullback.carrierEquiv, AlgebraicGeometry.Scheme.Pullback.Triplet.ofPoint] using
+        congrArg AlgebraicGeometry.Scheme.Pullback.Triplet.y ht).trans
+      (Equiv.sigmaSubtype (β := fun T ↦ AlgebraicGeometry.Spec T.tensor) (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' a b hab))
 
 /-- The inverse of `AlgebraicGeometry.Space.pullbackFibreEquivSpecTensor` is the canonical map
 `AlgebraicGeometry.Scheme.Pullback.Triplet.SpecTensorTo`. -/
-theorem pullbackFibreEquivSpecTensor_symm_coe {X Z Y : Scheme.{u}} (φ : X ⟶ Y) (ψ : Z ⟶ Y)
+theorem pullbackFibreEquivSpecTensor_symm_coe {X Z Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) (ψ : Z ⟶ Y)
     (a : X) (b : Z) (hab : φ a = ψ b)
-    (p : Spec (Scheme.Pullback.Triplet.mk' a b hab).tensor) :
+    (p : AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' a b hab).tensor) :
     ((pullbackFibreEquivSpecTensor φ ψ a b hab).symm p).val =
-      (Scheme.Pullback.Triplet.mk' a b hab).SpecTensorTo p := by
-  simp [pullbackFibreEquivSpecTensor, Equiv.sigmaSubtype, Scheme.Pullback.carrierEquiv]
+      (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' a b hab).SpecTensorTo p := by
+  simp [pullbackFibreEquivSpecTensor, Equiv.sigmaSubtype, AlgebraicGeometry.Scheme.Pullback.carrierEquiv]
 
 /-! ### Finiteness of the spectrum of a residue-field tensor product -/
 
@@ -353,7 +355,7 @@ spectrum of `κ(x) ⊗_{κ(y)} κ(z)`. -/
 noncomputable def fibreSpectrumEquiv
     (h : pointsMap B S hS D.X D.f x = pointsMap B S hS D.Z D.g z) :
     (fibrePoints D x z h) ≃
-      Spec (Scheme.Pullback.Triplet.mk' ((D.schemePointsPresentation R).eX x)
+      AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' ((D.schemePointsPresentation R).eX x)
         ((D.schemePointsPresentation R).eZ z)
         (schemeF_eq_schemeG_of_pointsMap_eq R x z h)).tensor :=
   ((D.schemePointsPresentation R).eW.subtypeEquiv fun w ↦ by
@@ -376,11 +378,11 @@ noncomputable def fibreSpectrumEquiv
 @[stacks 0AC3 "canonical correspondence"]
 theorem fibreSpectrumEquiv_symm_apply
     (h : pointsMap B S hS D.X D.f x = pointsMap B S hS D.Z D.g z)
-    (p : Spec (Scheme.Pullback.Triplet.mk' ((D.schemePointsPresentation R).eX x)
+    (p : AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' ((D.schemePointsPresentation R).eX x)
       ((D.schemePointsPresentation R).eZ z)
       (schemeF_eq_schemeG_of_pointsMap_eq R x z h)).tensor) :
     (D.schemePointsPresentation R).eW ((fibreSpectrumEquiv R x z h).symm p).val =
-      (Scheme.Pullback.Triplet.mk' ((D.schemePointsPresentation R).eX x)
+      (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' ((D.schemePointsPresentation R).eX x)
         ((D.schemePointsPresentation R).eZ z)
         (schemeF_eq_schemeG_of_pointsMap_eq R x z h)).SpecTensorTo p := by
   rw [fibreSpectrumEquiv, Equiv.symm_trans_apply, Equiv.subtypeEquiv_symm,
@@ -409,7 +411,7 @@ private theorem finite_fibrePoints_of_finite_algebraMap
     (((R.schemeY.residueFieldCongr hy).inv ≫ R.schemeF.residueFieldMap a).hom).toAlgebra
   let : Algebra (R.schemeY.residueField (R.schemeG b)) (R.schemeZ.residueField b) :=
     (((R.schemeY.residueFieldCongr rfl).inv ≫ R.schemeG.residueFieldMap b).hom).toAlgebra
-  have : Finite (Spec (Scheme.Pullback.Triplet.mk' a b hy).tensor) :=
+  have : Finite (AlgebraicGeometry.Spec (AlgebraicGeometry.Scheme.Pullback.Triplet.mk' a b hy).tensor) :=
     finite_primeSpectrum_of_isPushout _ _
       (IsPushout.of_hasPushout
         (CommRingCat.ofHom (algebraMap (R.schemeY.residueField (R.schemeG b))
@@ -467,3 +469,4 @@ theorem finite_fibrePoints_of_quasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -62,9 +62,9 @@ namespace AlgebraicGeometry
 /-! ### Pullbacks along morphisms with one-point image -/
 
 /-- **An invertible module is trivial near every point.** -/
-public theorem exists_pullback_ι_iso_unit {X : Scheme.{u}} (L : X.Modules)
+public theorem _root_.Stacks.AlgebraicGeometry.exists_pullback_ι_iso_unit {X : Scheme.{u}} (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf
-      (structureSheafRing X.toRingedSpace).property L) (x : X) :
+      (Stacks.structureSheafRing X.toRingedSpace).property L) (x : X) :
     ∃ U : X.Opens, x ∈ U ∧
       Nonempty ((Scheme.Modules.pullback U.ι).obj L ≅
         SheafOfModules.unit U.toScheme.ringCatSheaf) := by
@@ -87,12 +87,12 @@ public theorem exists_pullback_ι_iso_unit {X : Scheme.{u}} (L : X.Modules)
     Scheme.Modules.restrictUnitIso W.ι
 
 /-- **The pullback of an invertible module along a morphism with one-point image is trivial.** -/
-public theorem nonempty_pullback_iso_unit_of_forall_eq {X Y : Scheme.{u}} (g : X ⟶ Y) (y : Y)
+public theorem _root_.Stacks.AlgebraicGeometry.nonempty_pullback_iso_unit_of_forall_eq {X Y : Scheme.{u}} (g : X ⟶ Y) (y : Y)
     (hg : ∀ x, g x = y) (L : Y.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf
-      (structureSheafRing Y.toRingedSpace).property L) :
+      (Stacks.structureSheafRing Y.toRingedSpace).property L) :
     Nonempty ((Scheme.Modules.pullback g).obj L ≅ SheafOfModules.unit X.ringCatSheaf) := by
-  obtain ⟨U, hyU, ⟨e⟩⟩ := exists_pullback_ι_iso_unit L hL y
+  obtain ⟨U, hyU, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.exists_pullback_ι_iso_unit L hL y
   have hrange : Set.range g ⊆ Set.range U.ι := by
     rintro _ ⟨x, rfl⟩
     rw [hg x, Scheme.Opens.range_ι]
@@ -101,7 +101,7 @@ public theorem nonempty_pullback_iso_unit_of_forall_eq {X Y : Scheme.{u}} (g : X
   have hcomp : g' ≫ U.ι = g := IsOpenImmersion.lift_fac U.ι g hrange
   exact ⟨((Scheme.Modules.pullbackCongr hcomp).app L).symm ≪≫
     ((Scheme.Modules.pullbackComp g' U.ι).app L).symm ≪≫
-    (Scheme.Modules.pullback g').mapIso e ≪≫ Scheme.Modules.pullbackUnitIso g'⟩
+    (Scheme.Modules.pullback g').mapIso e ≪≫ Stacks.AlgebraicGeometry.Scheme.Modules.pullbackUnitIso g'⟩
 
 end AlgebraicGeometry
 
@@ -117,9 +117,9 @@ variable (S : RegularProperModelSituation.{u}) {N : irreducibleComponents S.spec
 
 /-- The components of the special fibre of the contracted model are integral. -/
 public instance isIntegral_contractedSituation_specialFiberComponentIdeal
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (W : irreducibleComponents (S.contractedSituation hf).specialFiber) :
-    IsIntegral ((S.contractedSituation hf).specialFiberComponentIdeal W).subscheme :=
+    AlgebraicGeometry.IsIntegral ((S.contractedSituation hf).specialFiberComponentIdeal W).subscheme :=
   (S.contractedSituation hf).toRegularModelSituation.isIntegral_specialFiberComponentIdeal W
 
 /-! ### Multiplicities of inverse images -/
@@ -127,20 +127,20 @@ public instance isIntegral_contractedSituation_specialFiberComponentIdeal
 /-- The order of the inverse image of an ideal sheaf of `X'` along `C_i ≠ C_n` is its order
 along `C'_i`: the contraction is an isomorphism of local rings at the generic point of `C_i`. -/
 public theorem effectiveCartierMultiplicity_comap_contraction
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (I : X'.IdealSheafData) (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
-    effectiveCartierMultiplicity (I.comap f) (S.specialFiberComponentPrimeDivisor Z.val) =
-      effectiveCartierMultiplicity I ((S.contractedSituation hf).specialFiberComponentPrimeDivisor
+    AlgebraicGeometry.effectiveCartierMultiplicity (I.comap f) (S.specialFiberComponentPrimeDivisor Z.val) =
+      AlgebraicGeometry.effectiveCartierMultiplicity I ((S.contractedSituation hf).specialFiberComponentPrimeDivisor
         (S.contractedComponentEquiv hf Z)) := by
   have := S.isIso_stalkMap_genericPoint_specialFiberComponentPrimeDivisor hf Z
-  simp only [effectiveCartierMultiplicity]
+  simp only [AlgebraicGeometry.effectiveCartierMultiplicity]
   rw [length_quotient_stalk_comap_of_isIso_stalkMap,
     S.contraction_genericPoint_specialFiberComponentPrimeDivisor hf Z]
 
 /-- **`f^{-1} C'_j = C_j + e_j C_n`.** The inverse image along the contraction of the component
 `C'_j` of `X'_k` is the sum of `C_j` and a multiple of `C_n`. -/
 public theorem exists_comap_contractedComponent_eq
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (W : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     IsEffectiveCartierDivisor (((S.contractedSituation hf).specialFiberComponentIdeal
         (S.contractedComponentEquiv hf W)).comap f) ∧
@@ -150,7 +150,7 @@ public theorem exists_comap_contractedComponent_eq
   classical
   let T := S.contractedSituation hf
   let D' := T.specialFiberComponentIdeal (S.contractedComponentEquiv hf W)
-  have : IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
+  have : AlgebraicGeometry.IsIntegral S.X := S.toRegularModelSituation.isIntegral_X
   have hD' : IsEffectiveCartierDivisor D' :=
     T.isEffectiveCartierDivisor_specialFiberComponent _
   -- the inverse image is supported in the special fibre of `X`
@@ -167,13 +167,13 @@ public theorem exists_comap_contractedComponent_eq
     exact hk
   have hpb : IsEffectiveCartierDivisor (D'.comap f) :=
     Stacks.Divisors.isPullbackDefined_of_isReduced f D' hD' fun ξ hξ hmem =>
-      notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor S.specialFiberIdeal
+      AlgebraicGeometry.notMem_support_of_mem_genericPoints_of_isEffectiveCartierDivisor S.specialFiberIdeal
         inferInstance hξ (hsupp ξ (by
           change ξ ∈ ((D'.comap f).support : Set S.X)
           rw [Scheme.IdealSheafData.support_comap]
           exact hmem))
   refine ⟨hpb, ?_⟩
-  obtain ⟨a, ha⟩ := exists_finsupp_eq_prod_of_support_cover (D'.comap f) hpb
+  obtain ⟨a, ha⟩ := AlgebraicGeometry.exists_finsupp_eq_prod_of_support_cover (D'.comap f) hpb
     (fun Y => S.specialFiberComponentIdeal Y)
     (fun Y => ⟨inferInstance, S.isEffectiveCartierDivisor_specialFiberComponent Y⟩)
     fun x hx => S.exists_mem_supportSet_specialFiberComponentIdeal (hsupp x hx)
@@ -181,7 +181,7 @@ public theorem exists_comap_contractedComponent_eq
       ∏ Y, S.specialFiberComponentIdeal Y ^ a Y :=
     Finsupp.prod_fintype _ _ fun _ => pow_zero _
   rw [hprod] at ha
-  have hmult : ∀ Y, effectiveCartierMultiplicity (D'.comap f)
+  have hmult : ∀ Y, AlgebraicGeometry.effectiveCartierMultiplicity (D'.comap f)
       (S.specialFiberComponentPrimeDivisor Y) = (a Y : ℤ) := by
     intro Y
     rw [ha, S.effectiveCartierMultiplicity_prod_specialFiberComponentIdeal_pow, ite_eq_left
@@ -199,7 +199,7 @@ public theorem exists_comap_contractedComponent_eq
     intro Y hYW hYN
     have h1 := hmult Y
     rw [S.effectiveCartierMultiplicity_comap_contraction hf D' ⟨Y, hYN⟩,
-      effectiveCartierMultiplicity_eq_zero_of_notMem_support] at h1
+      AlgebraicGeometry.effectiveCartierMultiplicity_eq_zero_of_notMem_support] at h1
     · exact_mod_cast h1.symm
     · refine T.genericPoint_specialFiberComponent_notMem_support fun h => hYW ?_
       have := (S.contractedComponentEquiv hf).injective h.symm
@@ -214,7 +214,7 @@ public theorem exists_comap_contractedComponent_eq
 /-- **A pullback along the contraction has degree zero on `C_n`**: the contraction carries `C_n`
 to a point, near which an invertible module is trivial. -/
 public theorem componentDegree_pullback_contraction_exceptional
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) (L : X'.Modules)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f) (L : X'.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X'.presheaf
       (structureSheafRing X'.toRingedSpace).property L)
     (hL' : Stacks.SheafOfModules.IsInvertible S.X.presheaf
@@ -226,13 +226,13 @@ public theorem componentDegree_pullback_contraction_exceptional
   obtain ⟨z, -, -, -, hsupp, -⟩ := hf.exists_centre
   have hconst : ∀ c, ((S.specialFiberComponentIdeal N).subschemeι ≫ f) c = z := fun c =>
     (hsupp _).1 (by rw [← Scheme.IdealSheafData.range_subschemeι]; exact ⟨c, rfl⟩)
-  obtain ⟨e⟩ := nonempty_pullback_iso_unit_of_forall_eq _ z hconst L hL
-  exact @invertibleCurveDegree_eq_zero_of_iso_unit S.k _ _ _ _ _ _
+  obtain ⟨e⟩ := AlgebraicGeometry.nonempty_pullback_iso_unit_of_forall_eq _ z hconst L hL
+  exact @AlgebraicGeometry.invertibleCurveDegree_eq_zero_of_iso_unit S.k _ _ _ _ _ _
     (isInvertible_restrict _ _ hL') (((Scheme.Modules.pullbackComp _ f).app L) ≪≫ e)
 
 /-- The morphism `C_i ⟶ C'_i` lies over the residue field. -/
 public theorem contractedComponentMap_specialFiberComponentToSpec
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.contractedComponentMap hf Z ≫ (S.contractedSituation hf).specialFiberComponentToSpec
         (S.contractedComponentEquiv hf Z) = S.specialFiberComponentToSpec Z.val := by
@@ -256,7 +256,7 @@ public theorem contractedComponentMap_specialFiberComponentToSpec
 
 /-- The morphism `C_i ⟶ C'_i` carries the generic point to the generic point. -/
 public theorem contractedComponentMap_genericPoint
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     S.contractedComponentMap hf Z (genericPoint (S.specialFiberComponentIdeal Z.val).subscheme) =
       genericPoint ((S.contractedSituation hf).specialFiberComponentIdeal
@@ -271,7 +271,7 @@ public theorem contractedComponentMap_genericPoint
 ring of `C'_i` there is a field, and the contraction is an isomorphism of local rings of the
 ambient models. -/
 public theorem isIso_stalkMap_contractedComponentMap
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
     IsIso ((S.contractedComponentMap hf Z).stalkMap
       (genericPoint (S.specialFiberComponentIdeal Z.val).subscheme)) := by
@@ -300,7 +300,7 @@ public theorem isIso_stalkMap_contractedComponentMap
 /-- **The degree of a pullback along the contraction on `C_i ≠ C_n` is the degree on `C'_i`**
 ([Stacks, Tag 0AYU]): the morphism `C_i ⟶ C'_i` is an isomorphism at the generic points. -/
 public theorem componentDegree_pullback_contraction
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     (Z : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) (L : X'.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X'.presheaf
       (structureSheafRing X'.toRingedSpace).property L)
@@ -333,8 +333,8 @@ public theorem componentDegree_pullback_contraction
     Stacks.Modules.isInvertible_pullback q E
   have hE : AlgebraicGeometry.SheafOfModules.IsInvertible C'.presheaf C'.ringCatSheaf.property E :=
     isInvertible_restrict _ L hL
-  have : IsIntegral C := inferInstance
-  have : IsIntegral C' := inferInstance
+  have : AlgebraicGeometry.IsIntegral C := inferInstance
+  have : AlgebraicGeometry.IsIntegral C' := inferInstance
   let e : (Scheme.Modules.pullback ι).obj ((Scheme.Modules.pullback f).obj L) ≅
       (Scheme.Modules.pullback q).obj E :=
     (Scheme.Modules.pullbackComp ι f).app L ≪≫
@@ -352,13 +352,13 @@ public theorem componentDegree_pullback_contraction
     subst hc
     exact S.isIso_stalkMap_contractedComponentMap hf Z
   have : IsProper (T.specialFiberComponentToSpec W) := T.isProper_specialFiberComponentToSpec W
-  change @invertibleCurveDegree S.k _ C (S.specialFiberComponentToSpec Z.val) _ _
+  change @AlgebraicGeometry.invertibleCurveDegree S.k _ C (S.specialFiberComponentToSpec Z.val) _ _
       ((Scheme.Modules.pullback ι).obj ((Scheme.Modules.pullback f).obj L))
       (isInvertible_restrict _ _ hL') =
-    @invertibleCurveDegree S.k _ C' (T.specialFiberComponentToSpec W) _ _ E hE
-  rw [invertibleCurveDegree_eq_of_iso S.k _ _ e, invertibleCurveDegree_eq_curveDegree,
-    invertibleCurveDegree_eq_curveDegree]
-  exact curveDegree_pullback_eq_of_bijOn_genericPointsOne_of_isProper S.k _ _ _ _ q
+    @AlgebraicGeometry.invertibleCurveDegree S.k _ C' (T.specialFiberComponentToSpec W) _ _ E hE
+  rw [AlgebraicGeometry.invertibleCurveDegree_eq_of_iso S.k _ _ e, AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree,
+    AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree]
+  exact AlgebraicGeometry.curveDegree_pullback_eq_of_bijOn_genericPointsOne_of_isProper S.k _ _ _ _ q
     (S.contractedComponentMap_specialFiberComponentToSpec hf Z) hbij E 1 hstalk
 
 /-! ### The intersection numbers of the contracted model -/
@@ -368,7 +368,7 @@ public theorem componentDegree_pullback_contraction
 `(C'_i · C'_j) = (C_i · C_j) + e_j (C_i · C_n)`, and on `C_n` it gives
 `0 = (C_n · C_j) + e_j (C_n · C_n)`. -/
 public theorem exists_contractedSpecialFiberIntersectionMatrix_relations
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     [DecidableEq (irreducibleComponents S.specialFiber)]
     [DecidableEq (irreducibleComponents (S.contractedSituation hf).specialFiber)]
     (W : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :
@@ -453,7 +453,7 @@ the special fibre of the contracted model. Then for `i, j < n`
 `(C'_i · C'_j) = (C_i · C_j) - (C_i · C_n)(C_j · C_n) / (C_n · C_n)`. -/
 @[stacks 0C6C "part (1): (C'_i · C'_j) = (C_i · C_j) - (C_i · C_n)(C_j · C_n)/(C_n · C_n)"]
 public theorem contractedSpecialFiberIntersectionMatrix
-    (hf : IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
+    (hf : AlgebraicGeometry.IsContractionOfExceptionalCurve (S.specialFiberComponentIdeal N) f)
     [DecidableEq (irreducibleComponents S.specialFiber)]
     [DecidableEq (irreducibleComponents (S.contractedSituation hf).specialFiber)]
     (Z W : {Z : irreducibleComponents S.specialFiber // Z ≠ N}) :

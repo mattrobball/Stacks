@@ -60,6 +60,7 @@ subtype memberships.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory
 
 namespace DifferentialGradedModule
@@ -1234,3 +1235,4 @@ public theorem homComplex_smul (n m p : ℤ) (f : (homComplex A B N P L).grading
   (homComplexPresentation A B N P L).map_smul n m p f a x
 
 end DifferentialGradedModule
+end Stacks

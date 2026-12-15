@@ -47,11 +47,11 @@ variable {ι ι' : Type*} {c : ComplexShape ι} {c' : ComplexShape ι'}
 /-- **The two comparisons of extension by zero with a functor applied degreewise agree**:
 `HomologicalComplex.mapHomologicalComplexExtendIso` and `Stacks.DerivedIndexing.mapExtendIso` are
 the same isomorphism. -/
-theorem mapHomologicalComplexExtendIso_eq_mapExtendIso (K : HomologicalComplex A c)
+theorem _root_.Stacks.HomologicalComplex.mapHomologicalComplexExtendIso_eq_mapExtendIso (K : HomologicalComplex A c)
     (e : c.Embedding c') :
-    mapHomologicalComplexExtendIso F K e = Stacks.DerivedIndexing.mapExtendIso F e K := by
+    Stacks.HomologicalComplex.mapHomologicalComplexExtendIso F K e = Stacks.DerivedIndexing.mapExtendIso F e K := by
   refine Iso.ext (Hom.ext (funext fun i' ↦ ?_))
-  change (extendMapXIso F K (e.r i')).hom = (Stacks.DerivedIndexing.mapExtendXIso F K (e.r i')).hom
+  change (Stacks.HomologicalComplex.extendMapXIso F K (e.r i')).hom = (Stacks.DerivedIndexing.mapExtendXIso F K (e.r i')).hom
   rcases h : e.r i' with _ | a
   · exact (F.map_isZero (extend.isZero_X K rfl)).eq_of_tgt _ _
   · rfl
@@ -68,10 +68,10 @@ of `i_*Ω^p_{Y/S}` with the direct image over the base rings, has the same secti
 canonical map of Section 07HX. -/
 theorem divisorRestrictionBase_comp_divisorDeRhamBaseHom_val_app (n : ℕ)
     (U : (TopologicalSpace.Opens X)ᵒᵖ)
-    (x : ((Scheme.Hom.deRhamComplex f).X n).val.obj U) :
-    (((Scheme.Hom.divisorRestrictionBase f I ≫ divisorDeRhamBaseHom f I).f n).val.app U).hom x =
+    (x : ((AlgebraicGeometry.Scheme.Hom.deRhamComplex f).X n).val.obj U) :
+    (((AlgebraicGeometry.Scheme.Hom.divisorRestrictionBase f I ≫ divisorDeRhamBaseHom f I).f n).val.app U).hom x =
       (((Stacks.DeRhamPullback.deRhamPushforwardChain I.subschemeι f).f n).val.app U).hom x := by
-  have hab := (Scheme.Hom.toSheaf_divisorRestrictionBase_comp_divisorDeRhamAbIso f I).trans
+  have hab := (AlgebraicGeometry.Scheme.Hom.toSheaf_divisorRestrictionBase_comp_divisorDeRhamAbIso f I).trans
     (Stacks.DeRhamPullback.deRhamAbelianPushforwardMap_eq_toSheaf_map I.subschemeι f (by simp))
   exact congrArg (fun φ ↦ ((φ.f n).hom.app U).hom x) hab
 
@@ -80,21 +80,21 @@ forms `Ω^•_{X/S} ⟶ i_*Ω^•_{Y/S}` of [Stacks, Tag 0FUQ], with values in t
 base rings, and the canonical map of Section 07HX, with values in the pushforward along
 `relativeBase`, agree across the equality of the two direct images. -/
 theorem divisorRestriction_heq_chain :
-    HEq (Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I)
+    HEq (AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt f I ≫ divisorDeRhamIntHom f I)
       (Stacks.DeRham.BlowupTriangle.chain I.subschemeι f) := by
-  have hJ := Scheme.Hom.basePushforward_eq_modulePushforward I.subschemeι f
-  have key : ∀ (J : SheafOfModules.{u} (Scheme.Hom.baseRingSheaf (I.subschemeι ≫ f)) ⥤
-        SheafOfModules.{u} (Scheme.Hom.baseRingSheaf f)) [J.Additive]
+  have hJ := AlgebraicGeometry.Scheme.Hom.basePushforward_eq_modulePushforward I.subschemeι f
+  have key : ∀ (J : SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf (I.subschemeι ≫ f)) ⥤
+        SheafOfModules.{u} (AlgebraicGeometry.Scheme.Hom.baseRingSheaf f)) [J.Additive]
       (hJ : J = RingedSpaceModuleAdjunction.modulePushforward
         (Stacks.DeRhamSmooth.relativeBase I.subschemeι f))
-      (φ : Scheme.Hom.deRhamComplex f ⟶
+      (φ : AlgebraicGeometry.Scheme.Hom.deRhamComplex f ⟶
         (J.mapHomologicalComplex (ComplexShape.up ℕ)).obj
-          (Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)))
+          (AlgebraicGeometry.Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)))
       (hφ : ∀ n U x, HEq (((φ.f n).val.app U).hom x)
         ((((Stacks.DeRhamPullback.deRhamPushforwardChain I.subschemeι f).f n).val.app U).hom x)),
       HEq (HomologicalComplex.extendMap φ ComplexShape.embeddingUpNat ≫
           (HomologicalComplex.mapHomologicalComplexExtendIso J
-            (Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)) ComplexShape.embeddingUpNat).hom)
+            (AlgebraicGeometry.Scheme.Hom.deRhamComplex (I.subschemeι ≫ f)) ComplexShape.embeddingUpNat).hom)
         (Stacks.DeRham.BlowupTriangle.chain I.subschemeι f) := by
     intro J _ hJ φ hφ
     subst hJ
@@ -112,7 +112,7 @@ theorem divisorRestriction_heq_chain :
   have := key _ hJ _ (fun n U x ↦
     heq_of_eq (divisorRestrictionBase_comp_divisorDeRhamBaseHom_val_app f I n U x))
   refine HEq.trans (heq_of_eq ?_) this
-  simp only [Scheme.Hom.divisorRestrictionInt, divisorDeRhamIntHom]
+  simp only [AlgebraicGeometry.Scheme.Hom.divisorRestrictionInt, divisorDeRhamIntHom]
   exact (Category.assoc _ _ _).symm.trans
     (congrArg (· ≫ _) (HomologicalComplex.extendMap_comp _ _ _).symm)
 

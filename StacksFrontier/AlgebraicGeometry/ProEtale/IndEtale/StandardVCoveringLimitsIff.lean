@@ -24,48 +24,50 @@ equivalent conditions written out as the two equivalences `(1) ↔ (2)` and `(2)
 * [Stacks Project, Tag 0EVP](https://stacks.math.columbia.edu/tag/0EVP)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 0EVP.** Let `f : X ⟶ Y` be a morphism of affine schemes. Then `f` is a standard V
 covering if and only if `X` is the limit of a directed inverse system of affine schemes `Xᵢ` over
 `Y` with each `Xᵢ ⟶ Y` a ph covering, and that holds if and only if `X` is such a limit with each
 `Xᵢ ⟶ Y` an h covering. -/
 @[stacks 0EVP]
-theorem isStandardVCovering_limit_equivalences {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
+theorem isStandardVCovering_limit_equivalences {X Y : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine X] [AlgebraicGeometry.IsAffine Y]
     (f : X ⟶ Y) :
     (IsStandardVCovering (fun _ : Unit ↦ X) (fun _ ↦ f) ↔
       ∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsPHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))) ∧
     ((∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsPHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))) ↔
       ∃ (I : Type (u + 1)) (_ : Preorder I) (_ : Nonempty I)
-          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ Scheme.{u})
+          (_ : IsDirectedOrder I) (D : Iᵒᵖ ⥤ AlgebraicGeometry.Scheme.{u})
           (t : D ⟶ (Functor.const Iᵒᵖ).obj Y)
           (p : (Functor.const Iᵒᵖ).obj X ⟶ D)
           (_ : IsLimit (Cone.mk X p))
-          (_ : IsColimit ((Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
+          (_ : IsColimit ((AlgebraicGeometry.Scheme.Γ ⋙ forget CommRingCat).mapCocone (Cone.mk X p).op)),
         (p ≫ t = (Functor.const Iᵒᵖ).map f) ∧
-          (∀ i, IsAffine (D.obj i)) ∧
+          (∀ i, AlgebraicGeometry.IsAffine (D.obj i)) ∧
           (∀ i, IsHCovering (fun _ : Unit ↦ D.obj i) (fun _ ↦ t.app i))) := by
   have h := isStandardVCovering_limit_tfae_unconditional f
   rw [List.tfae_cons_cons, List.tfae_cons_cons] at h
@@ -74,3 +76,4 @@ theorem isStandardVCovering_limit_equivalences {X Y : Scheme.{u}} [IsAffine X] [
 end AlgebraicGeometry
 
 end
+end Stacks

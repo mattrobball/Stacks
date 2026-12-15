@@ -38,28 +38,31 @@ waiting on.
 * [Stacks Project, Tag 08IL](https://stacks.math.columbia.edu/tag/08IL)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The small Zariski ringed site of a scheme is the ringed site of its underlying ringed
 space.**  Both are the opens of the underlying space with the open-cover topology and the
 structure sheaf, so the two `AlgebraicGeometry.RingedSite`s are the same three fields. -/
-theorem Scheme.zariskiRingedSite_eq_ringedSite_toRingedSpace (S : Scheme.{u}) :
-    S.zariskiRingedSite = RingedSpace.ringedSite S.toRingedSpace :=
+theorem Scheme.zariskiRingedSite_eq_ringedSite_toRingedSpace (S : AlgebraicGeometry.Scheme.{u}) :
+    (zariskiRingedSite S) = RingedSpace.ringedSite S.toRingedSpace :=
   rfl
 
 /-- The sheaf of rings an `𝒪_S`-module lives over, read off the small Zariski ringed site of a
 scheme, is the one it lives over read off the underlying ringed space.  This is
 `AlgebraicGeometry.RingedSpace.ringSheaf_ringedSite` carried across
 `AlgebraicGeometry.Scheme.zariskiRingedSite_eq_ringedSite_toRingedSpace`. -/
-theorem Scheme.ringSheaf_zariskiRingedSite_eq_structureSheafRing (S : Scheme.{u}) :
-    (Stacks.SheafOfModules.Tensor.ringSheaf S.zariskiRingedSite.O) =
-      _root_.structureSheafRing S.toRingedSpace :=
+theorem Scheme.ringSheaf_zariskiRingedSite_eq_structureSheafRing (S : AlgebraicGeometry.Scheme.{u}) :
+    (Stacks.SheafOfModules.Tensor.ringSheaf (zariskiRingedSite S).O) =
+      structureSheafRing S.toRingedSpace :=
   rfl
 
 end AlgebraicGeometry
 
 end
+end Stacks

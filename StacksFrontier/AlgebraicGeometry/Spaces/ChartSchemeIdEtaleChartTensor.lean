@@ -65,18 +65,20 @@ comparisons is assembled separately from the full composite to keep elaboration 
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 
-open CategoryTheory MonoidalCategory
+open _root_.CategoryTheory MonoidalCategory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] modulesMonoidalCategory
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
 
 /-- **The inverse of the comparison of Stacks 04M0 carries the tensor product sheaf to the tensor
 product sheaf.**
@@ -138,22 +140,22 @@ two given ones read across the comparison. -/
 def restrictToChartSchemeIdEtaleChartTensorIso
     (P Q : Modules.{u, u} B S hS (yoneda.obj U)
       (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U))
-    (hP : P.IsQuasicoherentOnSite) (hQ : Q.IsQuasicoherentOnSite) :
+    (hP : (Stacks.SheafOfModules.IsQuasicoherentOnSite P)) (hQ : (Stacks.SheafOfModules.IsQuasicoherentOnSite Q)) :
     restrictToChartScheme B S hS (yoneda.obj U)
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) (P ⊗ Q)
         (idEtaleChart B S hS U) ≅
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O).obj
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O).obj
           (restrictToChartScheme B S hS (yoneda.obj U)
             (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) P (idEtaleChart B S hS U))).obj
           (restrictToChartScheme B S hS (yoneda.obj U)
             (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS U) Q (idEtaleChart B S hS U)) := by
   set E := representedSmallEtaleModuleEquivalence B S hS U with hE
   -- the two modules read on the small étale site of the scheme, and their quasi-coherence
-  have hP' : (E.inverse.obj P).IsQuasicoherentOnSite :=
+  have hP' : (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj P)) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U (E.inverse.obj P)).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app P).symm hP)
-  have hQ' : (E.inverse.obj Q).IsQuasicoherentOnSite :=
+  have hQ' : (Stacks.SheafOfModules.IsQuasicoherentOnSite (E.inverse.obj Q)) :=
     (isQuasicoherentOnSite_representedSmallEtaleModule_iff B S hS U (E.inverse.obj Q)).1
       (SheafOfModules.IsQuasicoherentOnSite.of_iso (E.counitIso.app Q).symm hQ)
   -- the monoidal product of `Space.Modules` at the bifunctor spelling
@@ -167,14 +169,14 @@ def restrictToChartSchemeIdEtaleChartTensorIso
   let tensorRestrictionIso :=
     (Functor.uncurry.obj
       (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
-        ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedSite.toRingedTopos.O)).mapIso
+        (AlgebraicGeometry.Scheme.zariskiRingedSite ((BigFppfOver.toScheme B S hS).obj U)).toRingedTopos.O)).mapIso
       (Iso.prod (restrictToChartSchemeIdEtaleChartIso B S hS U P).symm
         (restrictToChartSchemeIdEtaleChartIso B S hS U Q).symm)
   refine restrictToChartSchemeIdEtaleChartIso B S hS U (P ⊗ Q) ≪≫
-    (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+    (SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).mapIso
       (E.inverse.mapIso hten ≪≫ representedSmallEtaleModuleInverseTensorIso B S hS U P Q) ≪≫
-    _root_.AlgebraicGeometry.SmallEtale.restrictModuleTensorIso (associatedBigEtaleSite B)
+    SmallEtale.restrictModuleTensorIso (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property
         (E.inverse.obj P) (E.inverse.obj Q) hP' hQ' ≪≫
     tensorRestrictionIso
@@ -182,3 +184,4 @@ def restrictToChartSchemeIdEtaleChartTensorIso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

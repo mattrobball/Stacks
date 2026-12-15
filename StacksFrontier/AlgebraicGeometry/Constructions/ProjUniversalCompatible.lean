@@ -66,7 +66,7 @@ family itself and the representability of `F_d`, and the identity classified her
 
 open CategoryTheory TopologicalSpace Opposite MonoidalCategory
 open AlgebraicGeometry
-open AlgebraicGeometry.Proj (degreeOpen)
+open _root_.Stacks.AlgebraicGeometry.Proj (degreeOpen)
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 open HomogeneousLocalization (Away)
 open Stacks.AlgebraicGeometry.CommonDegreeTwist (restrictedTwist restrictedDegreeSection)
@@ -78,7 +78,7 @@ open Stacks.AlgebraicGeometry.ProjChartFromRatios (VeroneseSections)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenRepresents (universalTwist)
 open Stacks.AlgebraicGeometry.ProjDegreeOpenUniversalTriple
 open Stacks.AlgebraicGeometry.ProjTwistSections (degreeSection_apply)
-open AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
+open _root_.Stacks.AlgebraicGeometry.ProjectiveSpectrum.Proj (degreeSection)
 open Stacks.AlgebraicGeometry.ProjTwistTensorPowDegreeOpen (twist theta thetaNat twistOneIso)
 open Stacks.AlgebraicGeometry.ThetaMul (theta_one_eq)
 open Stacks.NonvanishingOpen (nonvanishingOpen)
@@ -221,10 +221,10 @@ of that global section along the open immersion `U_d ⟶ X`, in the spelling
 `⊤ ⟶ ι ⁻¹ᵁ ⊤`, which is the identity. -/
 theorem restrictedDegreeSection_eq_pullbackSectionHom (k : ℕ) (a : 𝒮 k) :
     restrictedDegreeSection 𝒮 (degreeOpen 𝒮 d) k a
-      = pullbackSectionHom (degreeOpen 𝒮 d).ι (twistingSheaf 𝒮 (k : ℤ)) ⊤ ⊤ (by simp)
+      = pullbackSectionHom (degreeOpen 𝒮 d).ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k : ℤ)) ⊤ ⊤ (by simp)
           (degreeSection 𝒮 k a) :=
   (Stacks.PullbackUnitSection.pullbackSectionHom_top_eq (degreeOpen 𝒮 d).ι
-    (twistingSheaf 𝒮 (k : ℤ)) (by simp) (degreeSection 𝒮 k a)).symm
+    (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 (k : ℤ)) (by simp) (degreeSection 𝒮 k a)).symm
 
 /-- **The local identity on `U_d`**: over an open mapping into `D₊(f)` the restricted global
 section of `𝒪_{U_d}(nd)` attached to `a` is the restriction of the fraction `a/f^n` times the one
@@ -247,7 +247,7 @@ theorem resTop_restrictedDegreeSection_eq_smul {f : S} (hf : f ∈ 𝒮 d) (n : 
   have hres : ∀ c : 𝒮 (n * d),
       resTop (restrictedTwist 𝒮 (degreeOpen 𝒮 d) ((n * d : ℕ) : ℤ))
           (restrictedDegreeSection 𝒮 (degreeOpen 𝒮 d) (n * d) c) V
-        = pullbackSectionHom (degreeOpen 𝒮 d).ι (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
+        = pullbackSectionHom (degreeOpen 𝒮 d).ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ))
             (AlgebraicGeometry.Proj.basicOpen 𝒮 f) V hV
             (resTop (twistDeg 𝒮 (d := n * d)) (degreeSection 𝒮 (n * d) c)
               (AlgebraicGeometry.Proj.basicOpen 𝒮 f)) := fun c =>
@@ -255,9 +255,9 @@ theorem resTop_restrictedDegreeSection_eq_smul {f : S} (hf : f ∈ 𝒮 d) (n : 
       (congrArg (fun z => resTop (restrictedTwist 𝒮 (degreeOpen 𝒮 d) ((n * d : ℕ) : ℤ)) z V)
         (restrictedDegreeSection_eq_pullbackSectionHom 𝒮 d (n * d) c))
       (Eq.trans
-        (resTop_pullbackSectionHom (degreeOpen 𝒮 d).ι (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) ⊤
+        (resTop_pullbackSectionHom (degreeOpen 𝒮 d).ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) ⊤
           (by simp) (by simp) le_top (degreeSection 𝒮 (n * d) c))
-        (pullbackSectionHom_map (degreeOpen 𝒮 d).ι (twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) ⊤
+        (pullbackSectionHom_map (degreeOpen 𝒮 d).ι (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 ((n * d : ℕ) : ℤ)) ⊤
           (AlgebraicGeometry.Proj.basicOpen 𝒮 f) le_top V hV (by simp)
           (degreeSection 𝒮 (n * d) c)).symm)
   rw [hres a, hres b, resTop_degreeSection_eq_smul_pow 𝒮 d hf n x hx a ha b hb]

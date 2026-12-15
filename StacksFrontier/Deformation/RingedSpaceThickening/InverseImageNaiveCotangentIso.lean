@@ -34,7 +34,8 @@ pushout extension `𝒪'₁` of Stacks 0GQ2 directly in `Ext¹_{g⁻¹𝒪_X}(�
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
 open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules (ringedSpaceStructureMap)
 open Stacks.Sites.FreeAlgebra
@@ -188,7 +189,7 @@ abbrev coefficientChangeInv :
 free algebra sheaves. -/
 private theorem freeAlgebraSheafDesc_comp_desc_eq_id {C : Type*} [Category C]
     (J : GrothendieckTopology C) [HasWeakSheafify J CommRingCat.{u}]
-    (A₁ A₂ : Sheaf J CommRingCat.{u}) (E : Functor Cᵒᵖ (Type u)) (φ : A₁ ⟶ A₂) (ψ : A₂ ⟶ A₁)
+    (A₁ A₂ : Sheaf J CommRingCat.{u}) (E : CategoryTheory.Functor Cᵒᵖ (Type u)) (φ : A₁ ⟶ A₂) (ψ : A₂ ⟶ A₁)
     (h : φ ≫ ψ = 𝟙 _) :
     freeAlgebraSheafDesc J A₁ (freeAlgebraSheaf J A₂ E) E
         (φ ≫ freeAlgebraSheafCoefficientMap J A₂ E) (freeAlgebraSheafVariable J A₂ E) ≫
@@ -643,3 +644,4 @@ theorem isomorphismClassesEquivExt_inverseImagePushout (P : SquareZeroAlgebraExt
 end PushoutClass
 
 end AlgebraicGeometry.RingedSpaceThickening
+end Stacks

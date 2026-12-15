@@ -77,6 +77,7 @@ that Krasner's conclusion (for all `P` and `α`) is equivalent to every nonzero 
 `m ^ n ⊆ (u)` for some `n`, so that step is exactly what the statement needs.
 -/
 
+namespace Stacks
 open Polynomial IsLocalRing
 
 /-!
@@ -307,10 +308,10 @@ theorem krasner_lemma_of_forall_exists_maximalIdeal_pow_le
   -- STEP 1: choose a nonzero `π ∈ m`.  In a dim-1 local domain `m ≠ ⊥`
   -- (otherwise `A` would be a field, dimension 0), so such `π` exists.
   obtain ⟨π, hπmem, hπne⟩ :=
-    Submodule.exists_mem_ne_zero_of_ne_bot (maximalIdeal_ne_bot_of_ringKrullDim_eq_one hdim)
+    Submodule.exists_mem_ne_zero_of_ne_bot (Stacks.IsLocalRing.maximalIdeal_ne_bot_of_ringKrullDim_eq_one hdim)
   -- STEP 2: invert `P'(α)` up to a power of `π` (L3).
   set d : A := (derivative P).eval α with hd_def
-  obtain ⟨mm, a, ha⟩ := exists_dvd_pow_of_ne_zero hdim.le hπmem hderiv
+  obtain ⟨mm, a, ha⟩ := Stacks.IsLocalRing.exists_dvd_pow_of_ne_zero hdim.le hπmem hderiv
   have hinv : a * d = π ^ mm := by linear_combination -ha
   -- STEP 3: choose the target depth `L` so that `(π ^ L) ⊆ m ^ c`.  We take
   -- `L = c + 1` (NOT `L = c`): the Newton kernel requires `L ≥ 1`, and `c = 0` is
@@ -342,7 +343,7 @@ theorem krasner_lemma_of_forall_exists_maximalIdeal_pow_le
     rw [eval_add, hroot, zero_add]
     exact hn (eval_mem Q _ hQ)
   obtain ⟨β, hβroot, hβclose⟩ :=
-    exists_root_sub_mem_span_singleton_pow hπne hπmem (P + Q) α d a mm (c + 1)
+    Stacks.IsLocalRing.exists_root_sub_mem_span_singleton_pow hπne hπmem (P + Q) α d a mm (c + 1)
       (Nat.le_add_left 1 c) hinv hderiv_close hclose
   -- STEP 6: transfer `β - α ∈ (π ^ (c+1))` to `β - α ∈ m ^ c` using `π ∈ m`.
   exact ⟨β, hβroot, (Ideal.span_singleton_le_iff_mem _).mpr
@@ -371,7 +372,7 @@ theorem krasner_lemma
       ∃ β : A, (P + Q).eval β = 0 ∧ β - α ∈ (maximalIdeal A) ^ c :=
   krasner_lemma_of_forall_exists_maximalIdeal_pow_le A hdim
     (fun u hu hu0 => by
-      simpa using exists_maximalIdeal_pow_le_span_singleton_pow hdim.le hu0 hu 1)
+      simpa using Stacks.IsLocalRing.exists_maximalIdeal_pow_le_span_singleton_pow hdim.le hu0 hu 1)
     P α hroot hderiv
 
 /-- If a local ring satisfies the conclusion of Krasner's lemma for every polynomial and every
@@ -819,9 +820,9 @@ private theorem exists_primitive_element_monic_polynomial_of_completion
   have hev : ∀ (x : B) (p : R[X]), (p.map (algebraMap R B)).eval x = 0 ↔ aeval (x : E) p = 0 :=
     fun x p => by rw [eval_map, ← aeval_def, ← aeval_subalgebra_coe, ZeroMemClass.coe_eq_zero]
   let J := Ideal.map (algebraMap R B) (IsLocalRing.maximalIdeal R)
-  have hJ : J ≠ ⊥ := Ideal.map_ne_bot_of_ne_bot (maximalIdeal_ne_bot_of_ringKrullDim_eq_one hdim)
+  have hJ : J ≠ ⊥ := Ideal.map_ne_bot_of_ne_bot (Stacks.IsLocalRing.maximalIdeal_ne_bot_of_ringKrullDim_eq_one hdim)
   obtain ⟨c, hc⟩ := exists_maximalIdeal_pow_le_of_ne_bot hdimB J hJ
-  obtain ⟨n, hn⟩ := _root_.krasner_lemma B hdimB (P.map (algebraMap R B)) θB
+  obtain ⟨n, hn⟩ := krasner_lemma B hdimB (P.map (algebraMap R B)) θB
     ((hev θB P).mpr hz) (by rwa [derivative_map, ne_eq, hev]) c
   obtain ⟨Q, hQ, hdeg, happ⟩ := exists_monic_approx_adicCompletion P hP n
   let Q' := Q.map (algebraMap A R)
@@ -957,3 +958,4 @@ theorem exists_finite_separable_extension_tensorProduct_equiv
   · rw [hQ.natDegree_map, hdeg]
 
 end Krasner
+end Stacks

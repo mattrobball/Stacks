@@ -56,20 +56,22 @@ This is what lets `X` be only locally Noetherian.
 * [Stacks Project, Lemma 58.12.2 (0BQF)](https://stacks.math.columbia.edu/tag/0BQF)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At a point `x ∉ O` whose local ring has dimension one, the preimage of the open `O` in
 `Spec 𝒪_{X, x}` is the punctured spectrum as soon as `O` contains the generic points of the
 irreducible components of `X` through `x`: the proper generizations of `x` are such generic
 points. -/
-theorem preimage_fromSpecStalk_eq_puncturedSpectrum_of_ringKrullDim_eq_one {X : Scheme.{u}}
-    [IsLocallyNoetherian X] (O : X.Opens) (x : X) (hxO : x ∉ O)
+theorem preimage_fromSpecStalk_eq_puncturedSpectrum_of_ringKrullDim_eq_one {X : AlgebraicGeometry.Scheme.{u}}
+    [AlgebraicGeometry.IsLocallyNoetherian X] (O : X.Opens) (x : X) (hxO : x ∉ O)
     (hdim : ringKrullDim (X.presheaf.stalk x) = 1)
     (hgen : ∀ z : X, z ⤳ x → z ∈ genericPoints X → z ∈ O) :
     (X.fromSpecStalk x) ⁻¹ᵁ O = Stacks.puncturedSpectrum (X.presheaf.stalk x) := by
@@ -77,31 +79,31 @@ theorem preimage_fromSpecStalk_eq_puncturedSpectrum_of_ringKrullDim_eq_one {X : 
   refine ⟨fun hy hclosed ↦ ?_, fun hy ↦ ?_⟩
   · have hyO : X.fromSpecStalk x y ∈ O := hy
     rw [show y = IsLocalRing.closedPoint (X.presheaf.stalk x) from hclosed,
-      Scheme.fromSpecStalk_closedPoint] at hyO
+      AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint] at hyO
     exact hxO hyO
   · have hspec : X.fromSpecStalk x y ⤳ x := by
       have hmem : X.fromSpecStalk x y ∈ Set.range (X.fromSpecStalk x) := ⟨y, rfl⟩
-      rwa [Scheme.range_fromSpecStalk] at hmem
+      rwa [AlgebraicGeometry.Scheme.range_fromSpecStalk] at hmem
     have hne : X.fromSpecStalk x y ≠ x := by
       intro heq
       apply hy
       apply (X.fromSpecStalk x).isEmbedding.injective
-      rw [heq, Scheme.fromSpecStalk_closedPoint]
+      rw [heq, AlgebraicGeometry.Scheme.fromSpecStalk_closedPoint]
     have hlt : x < X.fromSpecStalk x y :=
       lt_of_le_not_ge (hspec : x ≤ _) fun h ↦ hne (hspec.antisymm h).eq
     have hx1 : Order.coheight x = 1 := by
-      have h := ringKrullDim_stalk_eq_coheight x
+      have h := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight x
       rw [hdim] at h
       exact_mod_cast h.symm
     have hfin : Order.coheight (X.fromSpecStalk x y) < ⊤ := by
       have hlt' : ringKrullDim (X.presheaf.stalk (X.fromSpecStalk x y)) < ⊤ :=
         ringKrullDim_lt_top
-      rw [ringKrullDim_stalk_eq_coheight] at hlt'
+      rw [AlgebraicGeometry.ringKrullDim_stalk_eq_coheight] at hlt'
       exact WithBot.coe_lt_coe.mp (by simpa using hlt')
     have h0 : Order.coheight (X.fromSpecStalk x y) = 0 :=
       Order.lt_one_iff.mp (hx1 ▸ Order.coheight_strictAnti hlt hfin)
     have hgp : X.fromSpecStalk x y ∈ genericPoints X := by
-      rw [← ringKrullDim_stalk_eq_zero_iff_mem_genericPoints, ringKrullDim_stalk_eq_coheight,
+      rw [← ringKrullDim_stalk_eq_zero_iff_mem_genericPoints, AlgebraicGeometry.ringKrullDim_stalk_eq_coheight,
         h0]
       rfl
     exact hgen _ hspec hgp
@@ -109,17 +111,17 @@ theorem preimage_fromSpecStalk_eq_puncturedSpectrum_of_ringKrullDim_eq_one {X : 
 /-- **Purity extends the restriction to a punctured spectrum.** If purity holds for `𝒪_{X, x}`
 and the preimage of the open `V` in `Spec 𝒪_{X, x}` is the punctured spectrum, then the
 restriction there of any finite étale cover of `V` extends over `Spec 𝒪_{X, x}`. -/
-theorem exists_finiteEtale_extension_stalk_of_hasPurity {X : Scheme.{u}} (V : X.Opens) (x : X)
+theorem exists_finiteEtale_extension_stalk_of_hasPurity {X : AlgebraicGeometry.Scheme.{u}} (V : X.Opens) (x : X)
     (hpre : (X.fromSpecStalk x) ⁻¹ᵁ V = Stacks.puncturedSpectrum (X.presheaf.stalk x))
     (hpur : HasPurity (X.presheaf.stalk x)) (F : FiniteEtaleOver V.toScheme) :
-    ∃ L : FiniteEtaleOver (Spec (X.presheaf.stalk x)),
+    ∃ L : FiniteEtaleOver (AlgebraicGeometry.Spec (X.presheaf.stalk x)),
       Nonempty ((finiteEtaleBaseChange ((X.fromSpecStalk x) ⁻¹ᵁ V).ι).obj L ≅
         (finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ V)).obj F) := by
-  let e := (Spec (X.presheaf.stalk x)).isoOfEq hpre
+  let e := (AlgebraicGeometry.Spec (X.presheaf.stalk x)).isoOfEq hpre
   let G := (finiteEtaleBaseChange e.inv).obj
     ((finiteEtaleBaseChange ((X.fromSpecStalk x) ∣_ V)).obj F)
   obtain ⟨L, ⟨i⟩⟩ := hpur.mem_essImage G
-  exact ⟨L, ⟨(finiteEtaleBaseChangeComp e.hom _ _ (Scheme.isoOfEq_hom_ι _ hpre).symm).app L ≪≫
+  exact ⟨L, ⟨(finiteEtaleBaseChangeComp e.hom _ _ (AlgebraicGeometry.Scheme.isoOfEq_hom_ι _ hpre).symm).app L ≪≫
     (finiteEtaleBaseChange e.hom).mapIso i ≪≫
     ((finiteEtaleBaseChangeComp e.hom e.inv (𝟙 _) e.hom_inv_id.symm).app _).symm ≪≫
     finiteEtaleBaseChangeId.app _⟩⟩
@@ -128,8 +130,8 @@ theorem exists_finiteEtale_extension_stalk_of_hasPurity {X : Scheme.{u}} (V : X.
 affine open `A ⊆ X` the restriction of the cover to `U ∩ A` extends to a finite étale cover of
 `A`. -/
 theorem exists_finiteEtale_extension_inf_affineOpen_of_isUnramifiedInCodimensionOne
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hunr : Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne U.ι f)
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) (A : X.affineOpens) :
     ∃ F : FiniteEtaleOver (A : X.Opens).toScheme,
@@ -138,7 +140,7 @@ theorem exists_finiteEtale_extension_inf_affineOpen_of_isUnramifiedInCodimension
           (MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩)) := by
   let E : FiniteEtaleOver U.toScheme :=
     MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩
-  have hU : Dense (U : Set X) := by rwa [DenseRange, Scheme.Opens.range_ι] at hdense
+  have hU : Dense (U : Set X) := by rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι] at hdense
   refine exists_finiteEtale_extension_of_forall_extends A.val A.property.isCompact (U ⊓ A.val)
     inf_le_right ((finiteEtaleBaseChange (X.homOfLE inf_le_left)).obj E) ?_
   intro V hUV F hF x hxA hxV hpre
@@ -181,13 +183,13 @@ there is a finite étale `p : Y' ⟶ X` and an isomorphism `Y' ×_X U ≅ Y` ove
 @[stacks 0H2W "a finite étale cover unramified in codimension one extends across a regular \
 complement", sga "1 X 3.3" "partial", sga "2 XIV 1.11" "Regular case"]
 public theorem exists_finiteEtale_extension_of_isUnramifiedInCodimensionOne
-    {X : Scheme.{u}} [IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
-    {Y : Scheme.{u}} (f : Y ⟶ U) [IsFinite f] [Etale f]
+    {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsLocallyNoetherian X] (U : X.Opens) (hdense : DenseRange U.ι.base)
+    {Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ U) [AlgebraicGeometry.IsFinite f] [AlgebraicGeometry.Etale f]
     (hunr : Stacks.FundamentalGroup.IsUnramifiedInCodimensionOne U.ι f)
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x)) :
-    ∃ (Y' : Scheme.{u}) (p : Y' ⟶ X), IsFinite p ∧ Etale p ∧
-      ∃ e : pullback p U.ι ≅ Y, e.hom ≫ f = pullback.snd p U.ι := by
-  have hU : Dense (U : Set X) := by rwa [DenseRange, Scheme.Opens.range_ι] at hdense
+    ∃ (Y' : AlgebraicGeometry.Scheme.{u}) (p : Y' ⟶ X), AlgebraicGeometry.IsFinite p ∧ AlgebraicGeometry.Etale p ∧
+      ∃ e : Limits.pullback p U.ι ≅ Y, e.hom ≫ f = pullback.snd p U.ι := by
+  have hU : Dense (U : Set X) := by rwa [DenseRange, AlgebraicGeometry.Scheme.Opens.range_ι] at hdense
   obtain ⟨F, ⟨i⟩⟩ := exists_finiteEtale_extension_of_affine_extensions U
     (MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) f ⟨‹_›, ‹_›⟩)
     (exists_finiteEtale_extension_inf_affineOpen_of_isUnramifiedInCodimensionOne U hdense f
@@ -201,3 +203,4 @@ public theorem exists_finiteEtale_extension_of_isUnramifiedInCodimensionOne
 end AlgebraicGeometry
 
 end
+end Stacks

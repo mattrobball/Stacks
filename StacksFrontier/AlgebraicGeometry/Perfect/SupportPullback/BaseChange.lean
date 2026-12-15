@@ -33,30 +33,32 @@ subset under base change, which is `AlgebraicGeometry.isProperOver_preimage_base
 * [Stacks Project, Tag 0CYT](https://stacks.math.columbia.edu/tag/0CYT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- In a cartesian square, base change preserves properness of the support
 of a finite type module over the base. -/
 @[stacks 0CYT]
-theorem isProperOver_supp_pullback {X' X S' S : Scheme.{u}}
+theorem isProperOver_supp_pullback {X' X S' S : AlgebraicGeometry.Scheme.{u}}
     (g' : X' ⟶ X) (f' : X' ⟶ S') (f : X ⟶ S) (g : S' ⟶ S)
-    (h : IsPullback g' f' f g) [LocallyOfFiniteType f]
+    (h : IsPullback g' f' f g) [AlgebraicGeometry.LocallyOfFiniteType f]
     (F : X.Modules) [F.IsFiniteType]
     (hF : IsProperOver f ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩) :
-    letI : LocallyOfFiniteType f' := MorphismProperty.of_isPullback h inferInstance
-    letI : ((Scheme.Modules.pullback g').obj F).IsFiniteType :=
+    letI : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback h inferInstance
+    letI : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsFiniteType :=
       SheafOfModules.pullback_isFiniteType g'.toLRSHom.toShHom F
     IsProperOver f'
-      ⟨SheafOfModules.supp ((Scheme.Modules.pullback g').obj F),
+      ⟨SheafOfModules.supp ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F),
         SheafOfModules.isClosed_supp _⟩ := by
-  let : LocallyOfFiniteType f' := MorphismProperty.of_isPullback h inferInstance
-  let : ((Scheme.Modules.pullback g').obj F).IsFiniteType :=
+  let : AlgebraicGeometry.LocallyOfFiniteType f' := MorphismProperty.of_isPullback h inferInstance
+  let : ((AlgebraicGeometry.Scheme.Modules.pullback g').obj F).IsFiniteType :=
     SheafOfModules.pullback_isFiniteType g'.toLRSHom.toShHom F
   convert isProperOver_preimage_baseChange g' f' f g h
     ⟨SheafOfModules.supp F, SheafOfModules.isClosed_supp F⟩ hF using 1
@@ -66,3 +68,4 @@ theorem isProperOver_supp_pullback {X' X S' S : Scheme.{u}}
 end AlgebraicGeometry
 
 end
+end Stacks

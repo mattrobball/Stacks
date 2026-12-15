@@ -55,32 +55,34 @@ accepted there by instance synthesis although the two types are definitionally e
 * [Stacks Project, Tag 04WX](https://stacks.math.columbia.edu/tag/04WX)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u v t
 
-variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : Scheme.{u})
+variable {B B' : BigFppfSite.{u}} (h : IsContained (τ := .fppf) B B') (S : AlgebraicGeometry.Scheme.{u})
   (hS : B.Contains S)
 
 /-- **Stacks 04WG** for an arbitrary fibred category over the localized big fppf site of `S`:
 `u_p 𝒳` is a fibred category over the enlarged localized big fppf site. -/
 theorem isFibered_pullbackProj (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
     [𝒳.p.IsFibered] :
-    (Comma.pullbackProj 𝒳.p (inclusionOver h S hS)).IsFibered :=
+    (CategoryTheory.Comma.pullbackProj 𝒳.p (inclusionOver h S hS)).IsFibered :=
   have : HasNonemptyFiniteLimits (BigFppfOver B S hS) := hasNonemptyFiniteLimits_bigFppfOver S hS
-  Comma.isFibered_pullbackProj _ _ (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
+  CategoryTheory.Comma.isFibered_pullbackProj _ _ (inclusionOver_preservesLimitsOfShape_of_nonempty h S hS)
 
 /-- The structure functor of `u_p 𝒳`, with its codomain written as the enlarged localized big
 fppf site rather than as the `CategoryTheory.Over` category that site unfolds to. -/
 noncomputable def pullbackStackProj (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
     [𝒳.p.IsFibered] :
-    Comma.pullbackLocalization 𝒳.p (inclusionOver h S hS) ⥤
+    CategoryTheory.Comma.pullbackLocalization 𝒳.p (inclusionOver h S hS) ⥤
       BigFppfOver B' S (largerContains h hS) :=
-  Comma.pullbackProj 𝒳.p (inclusionOver h S hS)
+  CategoryTheory.Comma.pullbackProj 𝒳.p (inclusionOver h S hS)
 
 /-- `u_p 𝒳` is a fibred category over the enlarged localized big fppf site, in the retyped
 form. -/
@@ -93,19 +95,19 @@ an enlargement of the big fppf site**: the stackification of `u_p 𝒳` over the
 big fppf site, which is what Stacks 04WJ exhibits the pullback of a stack as. -/
 noncomputable def pullbackStack (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
     [𝒳.p.IsFibered] : BasedCategory (BigFppfOver B' S (largerContains h hS)) :=
-  BasedCategory.ofFunctor ((pullbackStackProj h S hS 𝒳).stageThreeProj
-    (BigFppfOver.topology B' S (largerContains h hS)))
+  BasedCategory.ofFunctor ((CategoryTheory.Functor.stageThreeProj (pullbackStackProj h S hS 𝒳)
+    (BigFppfOver.topology B' S (largerContains h hS))))
 
 /-- `f⁻¹𝒳` is a fibred category over the enlarged localized big fppf site. -/
 instance isFibered_pullbackStack (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
     [𝒳.p.IsFibered] : (pullbackStack h S hS 𝒳).p.IsFibered :=
-  Functor.isFibered_stageThreeProj _ _
+  CategoryTheory.Functor.isFibered_stageThreeProj _ _
 
 /-- `f⁻¹𝒳` satisfies descent for the fppf topology of the enlarged localized big site. -/
 theorem isStack_pullbackStack (𝒳 : BasedCategory.{v, t} (BigFppfOver B S hS))
     [𝒳.p.IsFibered] :
-    (pullbackStack h S hS 𝒳).p.IsStack (BigFppfOver.topology B' S (largerContains h hS)) :=
-  Functor.isStack_stageThreeProj _ _
+    (CategoryTheory.Functor.IsStack (pullbackStack h S hS 𝒳).p (BigFppfOver.topology B' S (largerContains h hS))) :=
+  CategoryTheory.Functor.isStack_stageThreeProj _ _
 
 /-- For the quotient stack of a groupoid in algebraic spaces, the inverse image is the right-hand
 side of Stacks 04WX. -/
@@ -122,7 +124,7 @@ theorem nonempty_equivalenceOver_pullbackStack
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (pullbackStack h S hS 𝒳).p (pullbackStack h S hS 𝒴).p) := by
   have hschemes : HasFiniteLimits B.Schemes := hasFiniteLimits_siteCategory (τ := .fppf) B
-  exact Comma.nonempty_equivalenceOver_stageThreeProj_pullbackProj 𝒳.p 𝒴.p
+  exact CategoryTheory.Comma.nonempty_equivalenceOver_stageThreeProj_pullbackProj 𝒳.p 𝒴.p
     (inclusionOver h S hS) (BigFppfOver.topology B' S (largerContains h hS))
     inferInstance inferInstance inferInstance
     (inclusionOver_preservesFiniteLimits (τ := .fppf) B B' h S hS)
@@ -139,17 +141,18 @@ theorem nonempty_equivalenceOver_pullbackStack_of_quotient
     (e : StacksRepresentableCFG.EquivalenceOver 𝒳.p 𝒴.p) :
     Nonempty (StacksRepresentableCFG.EquivalenceOver
       (pullbackStack h S hS 𝒳).p (pullbackStack h S hS 𝒴).p) := by
-  obtain ⟨E⟩ := Functor.nonempty_equivalenceOver_of_isEquivalence
-    (p := Comma.pullbackProj 𝒳.p (inclusionOver h S hS))
-    (q := Comma.pullbackProj 𝒴.p (inclusionOver h S hS)) (isFibered_pullbackProj h S hS 𝒳)
-    (pullbackLocalizationMap (inclusionOver h S hS)
-      (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism)
-    (Comma.pullbackLocalizationMap_isEquivalence (inclusionOver h S hS) e)
-    (pullbackLocalizationMap_comp_pullbackProj (inclusionOver h S hS)
-      (Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism)
-  exact ⟨Functor.stageThreeCongr.{u, u + 1, u + 1, u}
+  obtain ⟨E⟩ := CategoryTheory.Functor.nonempty_equivalenceOver_of_isEquivalence
+    (p := CategoryTheory.Comma.pullbackProj 𝒳.p (inclusionOver h S hS))
+    (q := CategoryTheory.Comma.pullbackProj 𝒴.p (inclusionOver h S hS)) (isFibered_pullbackProj h S hS 𝒳)
+    (CategoryTheory.pullbackLocalizationMap (inclusionOver h S hS)
+      (CategoryTheory.Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism)
+    (CategoryTheory.Comma.pullbackLocalizationMap_isEquivalence (inclusionOver h S hS) e)
+    (CategoryTheory.pullbackLocalizationMap_comp_pullbackProj (inclusionOver h S hS)
+      (CategoryTheory.Functor.FibredMor.ofEquivalenceOver e).isFibredOneMorphism)
+  exact ⟨CategoryTheory.Functor.stageThreeCongr.{u, u + 1, u + 1, u}
     (BigFppfOver.topology B' S (largerContains h hS)) E⟩
 
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

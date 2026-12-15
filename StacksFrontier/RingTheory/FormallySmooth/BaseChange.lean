@@ -24,7 +24,9 @@ base-changed algebra is represented by `S ⊗[R] R'`; its structural map from `R
 
 @[expose] public section
 
+namespace Stacks
 namespace RingHom.FormallySmoothNAdic
+open scoped _root_.RingHom
 
 /-- Formal smoothness for the `n`-adic topology is preserved by arbitrary base change from
 `R` to `R'`; on `S ⊗[R] R'`, the adic ideal is the extension of `n`. -/
@@ -60,3 +62,4 @@ theorem baseChange.{u, v, w, z}
     simp [g, f']
 
 end RingHom.FormallySmoothNAdic
+end Stacks

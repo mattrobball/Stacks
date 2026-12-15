@@ -226,57 +226,57 @@ end Mono
 
 section Fibers
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  (f : X ⟶ S) (x : GeometricPoint X) {K : Type u} [Field K]
-  (k : Spec (CommRingCat.of K) ⟶ strictHenselization B S hS (x.map f))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) {K : Type u} [Field K]
+  (k : Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f))
 
 /-- The structure morphism `Spec K ⟶ S` of a point of the strict henselization of `S` at the
 image of a geometric point of `X`. -/
 public abbrev sepClosedPointToBase : Spec (CommRingCat.of K) ⟶ S :=
-  k ≫ strictHenselizationToBase B S hS (x.map f)
+  k ≫ AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)
 
 /-- The fibre product `Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K`, where `s̄` is the image of the geometric
 point `x̄` and `Spec K ⟶ S` is the structure morphism of the given point. -/
 public abbrev strictHenselizationBaseFiber : Scheme.{u} :=
-  pullback (strictHenselizationToBase B S hS (x.map f)) (sepClosedPointToBase B hS f x k)
+  pullback (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f)) (sepClosedPointToBase B hS f x k)
 
 /-- The fibre product `Spec(𝒪^{sh}_{X,x̄}) ×_S Spec K`. -/
 public abbrev strictHenselizationSourceFiber : Scheme.{u} :=
-  pullback (strictHenselizationToBase B X hX x ≫ f) (sepClosedPointToBase B hS f x k)
+  pullback (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) (sepClosedPointToBase B hS f x k)
 
 /-- The fibre product `Spec(𝒪^{sh}_{X,x̄}) ×_{Spec(𝒪^{sh}_{S,s̄})} Spec K`, taken along the
 morphism of strict henselizations and the given point. -/
 public abbrev strictHenselizationPointFiber : Scheme.{u} :=
-  pullback (strictHenselizationSquareMap B hX hS f x) k
+  pullback (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) k
 
 /-- The canonical morphism `Spec(𝒪^{sh}_{X,x̄}) ×_S Spec K ⟶ Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K`: the
 morphism of strict henselizations on the first factor and the identity on the second. -/
 public def strictHenselizationFiberMap :
     strictHenselizationSourceFiber B hX hS f x k ⟶ strictHenselizationBaseFiber B hS f x k :=
   pullback.lift
-    (pullback.fst (strictHenselizationToBase B X hX x ≫ f) (sepClosedPointToBase B hS f x k) ≫
-      strictHenselizationSquareMap B hX hS f x)
-    (pullback.snd (strictHenselizationToBase B X hX x ≫ f) (sepClosedPointToBase B hS f x k))
+    (pullback.fst (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) (sepClosedPointToBase B hS f x k) ≫
+      AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)
+    (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f) (sepClosedPointToBase B hS f x k))
     (by
-      rw [Category.assoc, strictHenselizationSquareMap_comp]
+      rw [Category.assoc, AlgebraicGeometry.strictHenselizationSquareMap_comp]
       exact pullback.condition)
 
 @[simp]
 public lemma strictHenselizationFiberMap_comp_fst :
     strictHenselizationFiberMap B hX hS f x k ≫
-        pullback.fst (strictHenselizationToBase B S hS (x.map f))
+        pullback.fst (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))
           (sepClosedPointToBase B hS f x k) =
-      pullback.fst (strictHenselizationToBase B X hX x ≫ f)
+      pullback.fst (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f)
           (sepClosedPointToBase B hS f x k) ≫
-        strictHenselizationSquareMap B hX hS f x :=
+        AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x :=
   pullback.lift_fst _ _ _
 
 @[simp]
 public lemma strictHenselizationFiberMap_comp_snd :
     strictHenselizationFiberMap B hX hS f x k ≫
-        pullback.snd (strictHenselizationToBase B S hS (x.map f))
+        pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))
           (sepClosedPointToBase B hS f x k) =
-      pullback.snd (strictHenselizationToBase B X hX x ≫ f)
+      pullback.snd (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f)
         (sepClosedPointToBase B hS f x k) :=
   pullback.lift_snd _ _ _
 
@@ -286,15 +286,15 @@ base change of the morphism of strict henselizations along the projection
 `Spec(𝒪^{sh}_{X,x̄}) ×_S Spec K`. -/
 public theorem isPullback_strictHenselizationFiberMap :
     IsPullback
-      (pullback.fst (strictHenselizationToBase B X hX x ≫ f)
+      (pullback.fst (AlgebraicGeometry.strictHenselizationToBase B X hX x ≫ f)
         (sepClosedPointToBase B hS f x k))
       (strictHenselizationFiberMap B hX hS f x k)
-      (strictHenselizationSquareMap B hX hS f x)
-      (pullback.fst (strictHenselizationToBase B S hS (x.map f))
+      (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x)
+      (pullback.fst (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))
         (sepClosedPointToBase B hS f x k)) := by
   refine IsPullback.of_bot ?_ (strictHenselizationFiberMap_comp_fst B hX hS f x k).symm
     (IsPullback.of_hasPullback _ _)
-  rw [strictHenselizationFiberMap_comp_snd, strictHenselizationSquareMap_comp]
+  rw [strictHenselizationFiberMap_comp_snd, AlgebraicGeometry.strictHenselizationSquareMap_comp]
   exact IsPullback.of_hasPullback _ _
 
 /-- The section of the projection `Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K ⟶ Spec K` determined by the
@@ -308,24 +308,24 @@ public def strictHenselizationBaseFiberSection :
 @[simp]
 public lemma strictHenselizationBaseFiberSection_comp_fst :
     strictHenselizationBaseFiberSection B hS f x k ≫
-        pullback.fst (strictHenselizationToBase B S hS (x.map f))
+        pullback.fst (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))
           (sepClosedPointToBase B hS f x k) = k :=
   pullback.lift_fst _ _ _
 
 @[simp]
 public lemma strictHenselizationBaseFiberSection_comp_snd :
     strictHenselizationBaseFiberSection B hS f x k ≫
-        pullback.snd (strictHenselizationToBase B S hS (x.map f))
+        pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))
           (sepClosedPointToBase B hS f x k) = 𝟙 _ :=
   pullback.lift_snd _ _ _
 
 /-- The canonical morphism from the strict henselization at a geometric point to the local
 scheme at its image: the spectrum of the ordinary-to-étale germ map. -/
 public def strictHenselizationToStalk :
-    strictHenselization B S hS (x.map f) ⟶
+    AlgebraicGeometry.strictHenselization B S hS (x.map f) ⟶
       Spec (CommRingCat.of ↥(S.presheaf.stalk
         ((x.map f).hom (IsLocalRing.closedPoint (x.map f).residueField)))) :=
-  Spec.map (CommRingCat.ofHom (structureSheafStalkFromLocalRing B S hS (x.map f)))
+  Spec.map (CommRingCat.ofHom (AlgebraicGeometry.structureSheafStalkFromLocalRing B S hS (x.map f)))
 
 /-- The structure morphism of the strict henselization factors through the local scheme at the
 image of the geometric point; this is how `AlgebraicGeometry.strictHenselizationToBase` is
@@ -333,7 +333,7 @@ defined. -/
 public theorem strictHenselizationToStalk_comp :
     strictHenselizationToStalk B hS f x ≫
         S.fromSpecStalk ((x.map f).hom (IsLocalRing.closedPoint (x.map f).residueField)) =
-      strictHenselizationToBase B S hS (x.map f) := rfl
+      AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f) := rfl
 
 /-- **`Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K` is affine**, although `S` need not be: both structure
 morphisms factor through the monomorphism `Spec(𝒪_{S,s}) ⟶ S`, so the fibre product is the
@@ -354,9 +354,9 @@ public theorem isAffine_strictHenselizationSourceFiber :
     IsAffine (strictHenselizationSourceFiber B hX hS f x k) :=
   isAffine_pullback_of_mono
     (S.fromSpecStalk ((x.map f).hom (IsLocalRing.closedPoint (x.map f).residueField)))
-    (strictHenselizationSquareMap B hX hS f x ≫ strictHenselizationToStalk B hS f x)
+    (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x ≫ strictHenselizationToStalk B hS f x)
     (k ≫ strictHenselizationToStalk B hS f x)
-    (by rw [Category.assoc, strictHenselizationToStalk_comp, strictHenselizationSquareMap_comp])
+    (by rw [Category.assoc, strictHenselizationToStalk_comp, AlgebraicGeometry.strictHenselizationSquareMap_comp])
     (by rw [Category.assoc, strictHenselizationToStalk_comp])
 
 /-- **`Spec(𝒪^{sh}_{X,x̄}) ×_{Spec(𝒪^{sh}_{S,s̄})} Spec K` is affine**, being a fibre product of
@@ -364,7 +364,7 @@ affine schemes over an affine scheme. -/
 public theorem isAffine_strictHenselizationPointFiber :
     IsAffine (strictHenselizationPointFiber B hX hS f x k) :=
   AlgebraicGeometry.Scheme.Pullback.isAffine_of_isAffine_isAffine_isAffine
-    (strictHenselizationSquareMap B hX hS f x) k
+    (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) k
 
 /-! ### The base fibre as the spectrum of an ind-étale `K`-algebra -/
 
@@ -385,7 +385,7 @@ affine scheme is the spectrum of the tensor product of their coordinate rings. -
 public def strictHenselizationBaseFiberIsoSpec :
     letI := sepClosedPointAlgebra B hS f x k
     strictHenselizationBaseFiber B hS f x k ≅
-      Spec (CommRingCat.of (↥(etaleLocalRing B S hS (x.map f)) ⊗[stalkRingAtImage f x] K)) :=
+      Spec (CommRingCat.of (↥(AlgebraicGeometry.etaleLocalRing B S hS (x.map f)) ⊗[stalkRingAtImage f x] K)) :=
   letI := sepClosedPointAlgebra B hS f x k
   have hk : Spec.map (CommRingCat.ofHom (algebraMap (stalkRingAtImage f x) K)) =
       k ≫ strictHenselizationToStalk B hS f x := by
@@ -397,7 +397,7 @@ public def strictHenselizationBaseFiberIsoSpec :
       (strictHenselizationToStalk B hS f x) (k ≫ strictHenselizationToStalk B hS f x))
     (S.fromSpecStalk
       ((x.map f).hom (IsLocalRing.closedPoint (x.map f).residueField)))).isoPullback.symm ≪≫
-    eqToIso (by rw [hk, strictHenselizationToStalk, algebraMap_etaleLocalRing]) ≪≫
+    eqToIso (by rw [hk, strictHenselizationToStalk, AlgebraicGeometry.algebraMap_etaleLocalRing]) ≪≫
     pullbackSpecIso (stalkRingAtImage f x) _ K
 
 /-- **The coordinate ring of `Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K` is ind-étale over `K`**, that is, a
@@ -411,9 +411,9 @@ presentation into a finite coproduct of copies of `Spec K`, it is the geometric 
 limit computation rests on. -/
 public theorem indEtale_strictHenselizationBaseFiberRing :
     letI := sepClosedPointAlgebra B hS f x k
-    StacksDraft.IndEtale K (K ⊗[stalkRingAtImage f x] ↥(etaleLocalRing B S hS (x.map f))) :=
+    StacksDraft.IndEtale K (K ⊗[stalkRingAtImage f x] ↥(AlgebraicGeometry.etaleLocalRing B S hS (x.map f))) :=
   letI := sepClosedPointAlgebra B hS f x k
-  StacksDraft.indEtale_tensorProduct K (indEtale_etaleLocalRing B S hS (x.map f))
+  StacksDraft.indEtale_tensorProduct K (AlgebraicGeometry.indEtale_etaleLocalRing B S hS (x.map f))
 
 end Fibers
 
@@ -421,9 +421,9 @@ end Fibers
 
 section Restriction
 
-variable (B : BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
-  (f : X ⟶ S) (x : GeometricPoint X) {K : Type u} [Field K]
-  (k : Spec (CommRingCat.of K) ⟶ strictHenselization B S hS (x.map f))
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) {X S : Scheme.{u}} (hX : B.Contains X) (hS : B.Contains S)
+  (f : X ⟶ S) (x : AlgebraicGeometry.GeometricPoint X) {K : Type u} [Field K]
+  (k : Spec (CommRingCat.of K) ⟶ AlgebraicGeometry.strictHenselization B S hS (x.map f))
   [HasSheafify (Spec (CommRingCat.of K)).smallEtaleTopology AddCommGrpCat.{max (u + 1) v}]
   [HasSheafify (strictHenselizationBaseFiber B hS f x k).smallEtaleTopology
     AddCommGrpCat.{max (u + 1) v}]
@@ -439,7 +439,7 @@ public abbrev strictHenselizationBaseFiberCoeff
     Sheaf (strictHenselizationBaseFiber B hS f x k).smallEtaleTopology
       AddCommGrpCat.{max (u + 1) v} :=
   (etaleAbelianInverseImage.{u, v}
-    (pullback.snd (strictHenselizationToBase B S hS (x.map f))
+    (pullback.snd (AlgebraicGeometry.strictHenselizationToBase B S hS (x.map f))
       (sepClosedPointToBase B hS f x k))).obj F
 
 variable
@@ -473,9 +473,9 @@ public abbrev strictHenselizationPointRestriction
     (q : ℕ) :
     Sheaf.H.{w} F q →+
       Sheaf.H.{w} ((etaleAbelianInverseImage.{u, v}
-        (pullback.snd (strictHenselizationSquareMap B hX hS f x) k)).obj F) q :=
+        (pullback.snd (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) k)).obj F) q :=
   etaleCohomologyRestrictionMap.{u, v, w}
-    (pullback.snd (strictHenselizationSquareMap B hX hS f x) k) F q
+    (pullback.snd (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) k) F q
 
 /-- **A locally constant presentation of the cohomology over `Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K`.**
 The proof of Tag 0EZV in the source writes that scheme as a cofiltered limit of finite disjoint
@@ -507,7 +507,7 @@ public structure SepClosedFiberLocallyConstantPresentation [IsSepClosed K] (A : 
       (strictHenselizationFiberMap B hX hS f x k)).obj
         (strictHenselizationBaseFiberCoeff.{u, v} B hS f x k F)) q ≃+
     LocallyConstant A (Sheaf.H.{w} ((etaleAbelianInverseImage.{u, v}
-      (pullback.snd (strictHenselizationSquareMap B hX hS f x) k)).obj F) q)
+      (pullback.snd (AlgebraicGeometry.strictHenselizationSquareMap B hX hS f x) k)).obj F) q)
   /-- Under these descriptions the restriction map over `Spec(𝒪^{sh}_{S,s̄}) ×_S Spec K` is
   post-composition with the restriction map over `Spec K`. -/
   compat : ∀ c, sourceEquiv

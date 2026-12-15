@@ -70,9 +70,9 @@ theorem isRightDerivedFunctor_comp_of_exists_quasiIso_isKInjective
       (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) := by
   set W := HomotopyCategory.quasiIso A (ComplexShape.up ℤ) with hW
   obtain ⟨-, hiso⟩ :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective F hA
   obtain ⟨hpt, hiso'⟩ :=
-    Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+    CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
       (F ⋙ G) hA
   have := hpt
   set RFG := (F ⋙ G).totalRightDerived DerivedCategory.Qh W with hRFG

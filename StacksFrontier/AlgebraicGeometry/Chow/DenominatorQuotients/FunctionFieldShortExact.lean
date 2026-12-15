@@ -54,12 +54,14 @@ stalk diamond and what the abstract-ring length computation uses.
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Ample (unitModule)
 
 universe u
 
 namespace AlgebraicGeometry.Scheme.Modules
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Modules
 
 /-- **The projection to a cokernel is an epimorphism, in the `SheafOfModules` reading.** The
 categorical instances on `AlgebraicGeometry.Scheme.Modules` are copies of those on
@@ -96,7 +98,7 @@ theorem shortExact_denominatorIdealι (s : MeromorphicSection X.sheaf (unitModul
 
 /-- **Stacks 02SW part (1) for `L = 𝒪_X`, second sequence.** Multiplication by a regular
 meromorphic section embeds its ideal of denominators in `𝒪_X`, with cokernel `𝒪_X/sI`. -/
-theorem shortExact_denominatorIdealMul [IsIntegral X]
+theorem shortExact_denominatorIdealMul [AlgebraicGeometry.IsIntegral X]
     (s : MeromorphicSection X.sheaf (unitModule X))
     (hs : IsRegularMeromorphicSection X.sheaf (unitModule X) s) :
     (ShortComplex.mk (C := SheafOfModules.{u} X.ringCatSheaf)
@@ -107,3 +109,4 @@ theorem shortExact_denominatorIdealMul [IsIntegral X]
     (denominatorIdeal_section_mono X (unitModule X) s (isInvertible_unitModule X) hs)
 
 end AlgebraicGeometry
+end Stacks

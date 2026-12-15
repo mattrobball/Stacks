@@ -110,7 +110,7 @@ theorem isPullback_comap_proj :
       (Scheme.IdealSheafData.subschemeMap (W.comap R.normalize.p) W R.normalize.p
         (Scheme.IdealSheafData.le_map_iff_comap_le.2 le_rfl))
       R.normalize.p W.subschemeι :=
-  Scheme.IdealSheafData.isPullback_subschemeMap_of_comap R.normalize.p rfl
+  AlgebraicGeometry.Scheme.IdealSheafData.isPullback_subschemeMap_of_comap R.normalize.p rfl
 
 /-! ### The diagram of Tag 0F97 over a closed subscheme of the base -/
 
@@ -156,7 +156,7 @@ to it is nonzero (`Stacks.Divisors.isEffectiveCartierDivisor_comap_zeroScheme_of
 (1) of Tag 0F97 for the base-changed diagram presents the result as the zero scheme of
 `s₁ ⊗ s₂`. -/
 theorem isEffectiveCartierDivisor_zeroScheme_tensorSection_decompositionComap
-    (hWint : IsIntegral W.subscheme) (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
+    (hWint : AlgebraicGeometry.IsIntegral W.subscheme) (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (Stacks.Divisors.zeroScheme (decompositionComap L₁ L₂ s R W).total
         (Stacks.Divisors.tensorModules
@@ -195,7 +195,7 @@ Cartier there, and
 `Stacks.Divisors.isEffectiveCartierDivisor_zeroScheme_of_tensorSection_left` splits off the first
 factor, whose zero scheme is `D₁ ∩ p^{-1}(W)` by condition (3) of Tag 0F97. -/
 theorem isEffectiveCartierDivisor_comap_branch₁_of_not_le
-    (hWint : IsIntegral W.subscheme) (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
+    (hWint : AlgebraicGeometry.IsIntegral W.subscheme) (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (R.normalize.D₁.comap (W.comap R.normalize.p).subschemeι) := by
   set R' := decompositionComap L₁ L₂ s R W with hR
@@ -209,7 +209,7 @@ for `W` an integral closed subscheme of `Y` not contained in `D`: the argument o
 `Stacks.Chow.TensorZeroScheme.isEffectiveCartierDivisor_comap_branch₁_of_not_le` in the second
 factor. -/
 theorem isEffectiveCartierDivisor_comap_branch₂_of_not_le
-    (hWint : IsIntegral W.subscheme) (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
+    (hWint : AlgebraicGeometry.IsIntegral W.subscheme) (hle : ¬ zeroIdeal Y L₁ L₂ s ≤ W) :
     Stacks.Divisors.IsEffectiveCartierDivisor
       (R.normalize.D₂.comap (W.comap R.normalize.p).subschemeι) := by
   set R' := decompositionComap L₁ L₂ s R W with hR

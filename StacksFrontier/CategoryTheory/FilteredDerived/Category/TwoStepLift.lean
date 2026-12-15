@@ -29,9 +29,11 @@ Frobenius `0 → j_!j^{-1}K → K → i_*i^{-1}K → 0 ⟶ π_*(…)` of Step 1 
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {𝒜 : Type*} [Category* 𝒜] [Abelian 𝒜]
   {S T T' : ShortComplex (CochainComplex 𝒜 ℤ)} [∀ n, Mono (S.f.f n)] [∀ n, Mono (T.f.f n)]
@@ -103,22 +105,22 @@ theorem Q_map_τ_eq_of_Qh_map_twoStepComplexMap_eq [HasDerivedCategory 𝒜]
   have hq := (FilteredDerivedCategory.map_bijective_Qh_of_filteredInjectivePlus
     ((HomotopyCategory.quotient _ _).obj (twoStepComplex S)) hI').1 h
   have H := HomotopyCategory.homotopyOfEq _ _ hq
-  have key : ∀ (G : FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive],
+  have key : ∀ (G : CategoryTheory.FiniteFilteredObject 𝒜 ⥤ 𝒜) [G.Additive],
       DerivedCategory.Q.map ((G.mapHomologicalComplex _).map (twoStepComplexMap x)) =
         DerivedCategory.Q.map ((G.mapHomologicalComplex _).map (twoStepComplexMap y)) :=
     fun G _ => DerivedCategory.Q_map_eq_of_homotopy (h := G.mapHomotopy H)
   exact ⟨Q_map_eq_of_comp_iso_hom_eq _ _ (twoStepComplexGrOneIso_hom_naturality S x)
-      (twoStepComplexGrOneIso_hom_naturality S y) (key (FiniteFilteredObject.grP 1)),
+      (twoStepComplexGrOneIso_hom_naturality S y) (key (CategoryTheory.FiniteFilteredObject.grP 1)),
     Q_map_eq_of_comp_iso_hom_eq _ _ (twoStepComplexForgetIso_hom_naturality S x)
-      (twoStepComplexForgetIso_hom_naturality S y) (key FiniteFilteredObject.forget),
+      (twoStepComplexForgetIso_hom_naturality S y) (key CategoryTheory.FiniteFilteredObject.forget),
     Q_map_eq_of_comp_iso_hom_eq _ _ (twoStepComplexGrZeroIso_hom_naturality S hS hT' x)
-      (twoStepComplexGrZeroIso_hom_naturality S hS hT' y) (key (FiniteFilteredObject.grP 0))⟩
+      (twoStepComplexGrZeroIso_hom_naturality S hS hT' y) (key (CategoryTheory.FiniteFilteredObject.grP 0))⟩
 
 /-! ### Injective resolutions of short exact sequences -/
 
 section Resolution
 
-open HomComplex
+open _root_.CochainComplex.HomComplex
 
 variable {S : ShortComplex (CochainComplex 𝒜 ℤ)} (hS : S.ShortExact)
   {I₁ : CochainComplex 𝒜 ℤ} [∀ n, Injective (I₁.X n)] (α : S.X₁ ⟶ I₁)
@@ -256,12 +258,12 @@ lemma resEq : δ 0 1 (resβ hS α hI₁ γ) +
   simp [← HomologicalComplex.XIsoOfEq_inv_naturality_assoc]
 
 /-- The comparison morphism `X₂ ⟶ C` into the mapping cone of `resφ`. -/
-def resΨ : S.X₂ ⟶ mappingCone (resφ hS α hI₁ γ) :=
-  mappingCone.lift _ (resα γ) (resβ hS α hI₁ γ) (resEq hS α hI₁ γ)
+def resΨ : S.X₂ ⟶ _root_.CochainComplex.mappingCone (resφ hS α hI₁ γ) :=
+  _root_.CochainComplex.mappingCone.lift _ (resα γ) (resβ hS α hI₁ γ) (resEq hS α hI₁ γ)
 
 /-- The degreewise split short exact sequence `I₁ ⟶ C ⟶ I₃⟦-1⟧⟦1⟧` of the mapping cone. -/
 abbrev resShortComplex : ShortComplex (CochainComplex 𝒜 ℤ) :=
-  mappingCone.triangleRotateShortComplex (resφ hS α hI₁ γ)
+  _root_.CochainComplex.mappingCone.triangleRotateShortComplex (resφ hS α hI₁ γ)
 
 /-- The third component of the comparison: `X₃ ⟶ I₃ ≅ I₃⟦-1⟧⟦1⟧`. -/
 def resτ₃ : S.X₃ ⟶ (I₃⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧ :=
@@ -269,18 +271,18 @@ def resτ₃ : S.X₃ ⟶ (I₃⟦(-1 : ℤ)⟧)⟦(1 : ℤ)⟧ :=
 
 /-- The composite of `S.f` with `resΨ hS α hI₁ γ` is `α` followed by the inclusion of `I₁`
 into the mapping cone. -/
-lemma f_comp_resΨ : S.f ≫ resΨ hS α hI₁ γ = α ≫ mappingCone.inr _ := by
+lemma f_comp_resΨ : S.f ≫ resΨ hS α hI₁ γ = α ≫ _root_.CochainComplex.mappingCone.inr _ := by
   refine HomologicalComplex.hom_ext _ _ fun p => ?_
-  refine mappingCone.ext_to _ p (p + 1) rfl ?_ ?_
+  refine _root_.CochainComplex.mappingCone.ext_to _ p (p + 1) rfl ?_ ?_
   · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Category.assoc, Category.assoc,
-      resΨ, mappingCone.lift_f_fst_v, mappingCone.inr_f_fst_v, comp_zero]
+      resΨ, _root_.CochainComplex.mappingCone.lift_f_fst_v, _root_.CochainComplex.mappingCone.inr_f_fst_v, comp_zero]
     simp only [resα, Cocycle.coe_neg, Cochain.neg_v, Cocycle.rightShift_coe, Cocycle.ofHom_coe,
       Preadditive.comp_neg, neg_eq_zero]
     rw [Cochain.rightShift_v _ (-1) 1 (by omega) p (p + 1) rfl p (by omega), Cochain.ofHom_v,
       ← Category.assoc, ← HomologicalComplex.comp_f, ← Category.assoc, S.zero, zero_comp,
       HomologicalComplex.zero_f, zero_comp]
   · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, Category.assoc, Category.assoc,
-      resΨ, mappingCone.lift_f_snd_v, mappingCone.inr_f_snd_v, Category.comp_id]
+      resΨ, _root_.CochainComplex.mappingCone.lift_f_snd_v, _root_.CochainComplex.mappingCone.inr_f_snd_v, Category.comp_id]
     have h := Cochain.congr_v (ofHom_f_comp_resβ₀ hS α) p p (add_zero p)
     simp only [Cochain.zero_cochain_comp_v, Cochain.ofHom_v] at h
     simp only [resβ, Cochain.add_v, Preadditive.comp_add, Cochain.zero_cochain_comp_v,
@@ -293,13 +295,13 @@ lemma resΨ_comp_g :
     resΨ hS α hI₁ γ ≫ (resShortComplex hS α hI₁ γ).g = S.g ≫ resτ₃ γ := by
   refine HomologicalComplex.hom_ext _ _ fun p => ?_
   have e : (resΨ hS α hI₁ γ ≫ (resShortComplex hS α hI₁ γ).g).f p =
-      (resΨ hS α hI₁ γ).f p ≫ (mappingCone.triangle (resφ hS α hI₁ γ)).mor₃.f p := rfl
-  have k1 := mappingCone.inl_v_triangle_mor₃_f (resφ hS α hI₁ γ) (p + 1) p (by omega)
-  have k2 := mappingCone.inr_f_triangle_mor₃_f (resφ hS α hI₁ γ) p
+      (resΨ hS α hI₁ γ).f p ≫ (_root_.CochainComplex.mappingCone.triangle (resφ hS α hI₁ γ)).mor₃.f p := rfl
+  have k1 := _root_.CochainComplex.mappingCone.inl_v_triangle_mor₃_f (resφ hS α hI₁ γ) (p + 1) p (by omega)
+  have k2 := _root_.CochainComplex.mappingCone.inr_f_triangle_mor₃_f (resφ hS α hI₁ γ) p
   have hf : (resΨ hS α hI₁ γ).f p = (resα γ).val.v p (p + 1) rfl ≫
-      (mappingCone.inl (resφ hS α hI₁ γ)).v (p + 1) p (by omega) +
-      (resβ hS α hI₁ γ).v p p (add_zero p) ≫ (mappingCone.inr (resφ hS α hI₁ γ)).f p :=
-    mappingCone.lift_f _ _ _ _ p (p + 1) rfl
+      (_root_.CochainComplex.mappingCone.inl (resφ hS α hI₁ γ)).v (p + 1) p (by omega) +
+      (resβ hS α hI₁ γ).v p p (add_zero p) ≫ (_root_.CochainComplex.mappingCone.inr (resφ hS α hI₁ γ)).f p :=
+    _root_.CochainComplex.mappingCone.lift_f _ _ _ _ p (p + 1) rfl
   rw [e, hf]
   refine ((Preadditive.add_comp _ _ _ _ _ _).trans (congrArg₂ (· + ·)
     ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) k1))
@@ -310,7 +312,7 @@ lemma resΨ_comp_g :
   simp only [resτ₃, shiftFunctorCompIsoId, Iso.trans_inv, Iso.symm_inv, NatTrans.comp_app,
     HomologicalComplex.comp_f, CochainComplex.shiftFunctorAdd'_hom_app_f',
     CochainComplex.shiftFunctorZero_inv_app_f]
-  simp only [Int.reduceNeg, shiftFunctor_obj_X', shiftFunctor_obj_X, shiftFunctorObjXIso,
+  simp only [Int.reduceNeg, _root_.CochainComplex.shiftFunctor_obj_X', _root_.CochainComplex.shiftFunctor_obj_X, _root_.CochainComplex.shiftFunctorObjXIso,
     HomologicalComplex.XIsoOfEq, eqToIso.inv, Category.assoc, add_neg_cancel_right,
     eqToHom_naturality, eqToHom_naturality_assoc, eqToIso_refl, Iso.refl_inv, eqToIso.hom,
     eqToHom_trans]
@@ -330,7 +332,7 @@ def resMap : S ⟶ resShortComplex hS α hI₁ γ where
 /-- The mapping cone sequence `resShortComplex hS α hI₁ γ` is short exact. -/
 lemma resShortComplex_shortExact : (resShortComplex hS α hI₁ γ).ShortExact :=
   HomologicalComplex.shortExact_of_degreewise_shortExact _ fun n =>
-    (mappingCone.triangleRotateShortComplexSplitting (resφ hS α hI₁ γ) n).shortExact
+    (_root_.CochainComplex.mappingCone.triangleRotateShortComplexSplitting (resφ hS α hI₁ γ) n).shortExact
 
 /-- Each component of the first morphism of `resShortComplex hS α hI₁ γ` is a monomorphism. -/
 instance (n : ℤ) : Mono ((resShortComplex hS α hI₁ γ).f.f n) :=
@@ -372,27 +374,28 @@ lemma filteredInjectivePlusC_twoStepComplex_res (hI₃ : CochainComplex.plus �
       (twoStepComplex (resShortComplex hS α hI₁ γ)) := by
   have ha₁ := hI₁.choose_spec
   have ha₃ := hI₃.choose_spec
-  refine ⟨⟨min hI₁.choose hI₃.choose, (isStrictlyGE_iff _ _).2 fun i hi => ?_⟩, fun n p => ?_⟩
+  refine ⟨⟨min hI₁.choose hI₃.choose, (_root_.CochainComplex.isStrictlyGE_iff _ _).2 fun i hi => ?_⟩, fun n p => ?_⟩
   · rw [IsZero.iff_id_eq_zero]
     ext1
     refine FilteredObject.hom_ext (IsZero.eq_of_src ?_ _ _)
-    exact (mappingCone.isZero_X_iff (resφ hS α hI₁ γ) i).2
+    exact (_root_.CochainComplex.mappingCone.isZero_X_iff (resφ hS α hI₁ γ) i).2
       ⟨CochainComplex.isZero_of_isStrictlyGE I₃ hI₃.choose (i + 1 + -1) (by omega),
         CochainComplex.isZero_of_isStrictlyGE I₁ hI₁.choose i (by omega)⟩
   by_cases hp1 : p = 1
   · subst hp1
-    exact Injective.of_iso (FilteredObject.twoStepGrOneIso _).symm
+    exact Injective.of_iso (CategoryTheory.FilteredObject.twoStepGrOneIso _).symm
       (inferInstanceAs (Injective (I₁.X n)))
   by_cases hp0 : p = 0
   · subst hp0
-    exact Injective.of_iso (FilteredObject.twoStepGrZeroIso _
+    exact Injective.of_iso (CategoryTheory.FilteredObject.twoStepGrZeroIso _
       (degreeShortComplex_shortExact _ (resShortComplex_shortExact hS α hI₁ γ) n)).symm
       (inferInstanceAs (Injective (I₃.X (n + 1 + -1))))
   · refine IsZero.injective ?_
     rcases lt_or_gt_of_ne hp0 with h | h
-    · exact FilteredObject.isZero_gr_twoStep_of_neg _ h
-    · exact FilteredObject.isZero_gr_twoStep_of_two_le _ (by omega)
+    · exact CategoryTheory.FilteredObject.isZero_gr_twoStep_of_neg _ h
+    · exact CategoryTheory.FilteredObject.isZero_gr_twoStep_of_two_le _ (by omega)
 
 end Resolution
 
 end CochainComplex
+end Stacks

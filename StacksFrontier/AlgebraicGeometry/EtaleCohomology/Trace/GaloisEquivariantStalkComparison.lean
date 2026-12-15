@@ -92,7 +92,7 @@ variable {k : Type u} [Field k] (K : Type u) [Field K] [IsAlgClosed K] [Algebra 
 /-- An automorphism `σ` of `K` over `k`, as an endomorphism of the geometric point
 `Spec K ⟶ Spec k`: `Spec σ` lies over `Spec k` because `σ` fixes `k`. -/
 def fieldGaloisPointHom (σ : K ≃ₐ[k] K) :
-    GeometricPoint.Hom (fieldGeometricPoint (k := k) K) (fieldGeometricPoint (k := k) K) where
+    AlgebraicGeometry.GeometricPoint.Hom (fieldGeometricPoint (k := k) K) (fieldGeometricPoint (k := k) K) where
   hom := Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom)
   comm := by
     have h : CommRingCat.ofHom (algebraMap k K) ≫
@@ -110,7 +110,7 @@ action of `σ ∈ G_k` on the stalk functor at the geometric point `Spec K ⟶ S
 def fieldGaloisStalkAction (σ : K ≃ₐ[k] K) :
     smallEtaleStalkAb (specAlgebraMap k K) ⟶ smallEtaleStalkAb (specAlgebraMap k K) :=
   GrothendieckTopology.Point.Hom.sheafFiber
-    (smallEtalePointHom (Spec (.of k)) (fieldGaloisPointHom K σ))
+    (AlgebraicGeometry.smallEtalePointHom (Spec (.of k)) (fieldGaloisPointHom K σ))
 
 /-- It is the action `Stacks.Frobenius.galoisStalkAction` of the base, at the rational point
 `𝟙 (Spec k)`. -/
@@ -198,7 +198,7 @@ end GaloisSections
 section DegreeZeroEquivariance
 
 variable {k : Type u} [Field k] (K : Type u) [Field K] [IsAlgClosed K] [Algebra k K]
-  (X : Over (Spec (.of k))) (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of k)))
+  (X : Over (Spec (.of k))) (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of k)))
 
 /-- **Galois equivariance in degree zero, as an identity of natural transformations.** The
 comparison `(α_* F)_{Spec K} ⟶ Γ(X_K, F|_{X_K})` carries the Galois action of Étale Cohomology
@@ -242,7 +242,7 @@ theorem fibreComparisonNatTrans_app (F : Sheaf (smallEtaleTopology X.left) Ab.{u
 
 /-- The comparison built through the strict henselization inside any big étale site is the
 degree-zero comparison. -/
-theorem fibreSectionsComparisonAb_eq (B : BigEtaleSite.{u}) (hS : B.Contains (Spec (.of k))) :
+theorem fibreSectionsComparisonAb_eq (B : AlgebraicGeometry.BigEtaleSite.{u}) (hS : B.Contains (Spec (.of k))) :
     fibreSectionsComparisonAb K X B hS = fibreComparisonNatTrans K X :=
   NatTrans.ext (funext fun F =>
     (fibreSectionsComparisonAb_app K X B hS F).trans (fibreComparisonNatTrans_app K X F).symm)

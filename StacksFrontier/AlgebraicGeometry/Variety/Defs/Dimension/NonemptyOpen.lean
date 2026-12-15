@@ -32,6 +32,7 @@ pointwise dimension are Krull dimensions of the underlying topological space.
 * [Stacks Project, Tag 0A21](https://stacks.math.columbia.edu/tag/0A21)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory
@@ -39,6 +40,7 @@ open CategoryTheory
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Local Krull dimension is preserved by open embeddings. -/
 private theorem localKrullDim_eq_of_isOpenEmbedding {X Y : Type*} [TopologicalSpace X]
@@ -46,25 +48,25 @@ private theorem localKrullDim_eq_of_isOpenEmbedding {X Y : Type*} [TopologicalSp
     TopologicalSpace.localKrullDim X x = TopologicalSpace.localKrullDim Y (g x) := by
   rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim,
     ← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
-  exact (hg.topologicalKrullDimAt_eq x).symm
+  exact ((Topology.IsOpenEmbedding.topologicalKrullDimAt_eq hg x)).symm
 
 /-- On an irreducible scheme locally of finite type over a field, the local dimension at a point
 of an affine open is the dimension of that affine open. -/
 @[sga "3 VIB 1.5" "partial"]
 private theorem localKrullDim_eq_dim_affineOpen
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [IrreducibleSpace X] (V : X.affineOpens) (x : V.val) :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X] (V : X.affineOpens) (x : V.val) :
     TopologicalSpace.localKrullDim X x.val = topologicalKrullDim (V.val : Set X) := by
   let e := V.property.isoSpec.hom.homeomorph
   let q : PrimeSpectrum Γ(X, V.val) := e x
   let g := (f.appLE ⊤ V.val (by simp)).hom
   let : Algebra k Γ(X, V.val) :=
-    (g.comp (Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
+    (g.comp (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv.hom).toAlgebra
   let : Algebra.FiniteType k Γ(X, V.val) := by
     apply RingHom.FiniteType.comp
-      (f.finiteType_appLE (isAffineOpen_top (Spec (.of k))) V.property (by simp))
+      (f.finiteType_appLE (AlgebraicGeometry.isAffineOpen_top (AlgebraicGeometry.Spec (.of k))) V.property (by simp))
     exact RingHom.FiniteType.of_surjective _
-      (Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective
+      (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).commRingCatIsoToRingEquiv.symm.surjective
   let : Nonempty (V : Set X) := ⟨x⟩
   let : IrreducibleSpace (V : Set X) :=
     V.val.isOpen.isOpenEmbedding_subtypeVal.irreducibleSpace
@@ -106,8 +108,8 @@ private theorem localKrullDim_eq_dim_affineOpen
 have the same dimension. -/
 @[sga "3 VIB 1.5" "special case"]
 private theorem dim_affineOpen_eq_of_nonempty
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [IrreducibleSpace X]
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X]
     (V W : X.affineOpens) (hV : (V : Set X).Nonempty) (hW : (W : Set X).Nonempty) :
     topologicalKrullDim (V.val : Set X) = topologicalKrullDim (W.val : Set X) := by
   have hint : ((V.val : Set X) ∩ (W.val : Set X)).Nonempty := by
@@ -127,8 +129,8 @@ private theorem dim_affineOpen_eq_of_nonempty
 same Krull dimension as the whole scheme. -/
 @[stacks 0A21 "dimension_nonempty_open", sga "3 VIB 1.5" "more general"]
 theorem topologicalKrullDim_eq_of_isOpen
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [IrreducibleSpace X] (U : Set X) (hU : IsOpen U)
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X] (U : Set X) (hU : IsOpen U)
     (hne : U.Nonempty) :
     topologicalKrullDim X = topologicalKrullDim U := by
   obtain ⟨x₀, hx₀⟩ := hne
@@ -168,8 +170,8 @@ theorem topologicalKrullDim_eq_of_isOpen
 dimension at every point. -/
 @[stacks 0A21 "dimension_at_point_irreducible"]
 theorem topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] [IrreducibleSpace X] (x : X) :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] [IrreducibleSpace X] (x : X) :
     topologicalKrullDim X = topologicalKrullDimAt X x := by
   obtain ⟨⟨U, hxU, hU, hdim⟩, _⟩ := topologicalKrullDimAt_isLeast X x
   exact (topologicalKrullDim_eq_of_isOpen k X f U hU ⟨x, hxU⟩).trans hdim.symm
@@ -177,3 +179,4 @@ theorem topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
 end AlgebraicGeometry
 
 end
+end Stacks

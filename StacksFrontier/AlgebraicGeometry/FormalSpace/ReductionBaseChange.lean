@@ -34,11 +34,13 @@ is a representable thickening, and in fact the square exhibiting it as the base 
 * [Stacks Project, Tag 0CB9](https://stacks.math.columbia.edu/tag/0CB9)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace CategoryTheory.IsPullback
+open scoped _root_.CategoryTheory.IsPullback
 
 universe v' u'
 
@@ -71,10 +73,11 @@ theorem of_comp_mono_right {X Y Xred Yred U W P : C} {f : X ⟶ Y} {iX : Xred �
 end CategoryTheory.IsPullback
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 variable {X Y Xred Yred : FppfSheaf B S hS} {f : X ⟶ Y} {iX : Xred ⟶ X} {iY : Yred ⟶ Y}
   {fred : Xred ⟶ Yred}
@@ -101,7 +104,7 @@ theorem isPullback_baseChange_of_isReduction (hiY : IsReduction B S hS Y Yred iY
     {c : P ⟶ W} (hcU : c ≫ wU = pU) (hcX : c ≫ wX = pXred ≫ iX.hom) :
     IsPullback c pXred wX iX.hom :=
   have _ : Mono iY.hom := mono_hom_of_isReduction B S hS hiY
-  IsPullback.of_comp_mono_right (hom_comp_eq_of_red B S hS hfred) hP hW hcU hcX
+  CategoryTheory.IsPullback.of_comp_mono_right (hom_comp_eq_of_red B S hS hfred) hP hW hcU hcX
 
 /-- **The comparison morphism from a fibre product of the reductions is a representable
 thickening.** In the situation of
@@ -143,3 +146,4 @@ theorem exists_isRepresentableThickeningULift_baseChange_of_isReduction
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

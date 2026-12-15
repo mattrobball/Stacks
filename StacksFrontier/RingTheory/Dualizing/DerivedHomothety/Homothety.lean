@@ -63,10 +63,11 @@ isomorphisms.
 * [Stacks Project, Tag 0A62](https://stacks.math.columbia.edu/tag/0A62)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory
-open HomologicalComplex
+open _root_.CategoryTheory _root_.CategoryTheory.Limits CategoryTheory.MonoidalCategory
+open _root_.HomologicalComplex
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -269,3 +270,4 @@ theorem isIso_derivedHomothety_of_isDualizingComplex [IsNoetherianRing R]
 end Dualizing
 
 end
+end Stacks

@@ -129,7 +129,7 @@ def derivedTildeDerivedSheafHomSelfUnitIso {ω : DerivedCategory (ModuleCat.{u} 
     (DerivedCategory.Q.obj (𝟙_ (StacksDraft.DerivedHom.Model.Complex (R : Type u))))
     d.tensorUnitLeft ω
   have : IsIso h := Dualizing.isIso_derivedHomothety_of_isDualizingComplex d ω hω
-  exact affinePseudoCoherentDerivedSheafHomIso R ω ω
+  exact AlgebraicGeometry.affinePseudoCoherentDerivedSheafHomIso R ω ω
         (Dualizing.isPseudoCoherent_of_isDualizingComplex ω hω) hω.bounded.1 ≪≫
       (derivedTildeStructureSheafModules R).mapIso (asIso h).symm ≪≫
       ((tilde.functor R).mapDerivedCategorySingleFunctor 0).app
@@ -195,7 +195,7 @@ theorem isIso_derivedSheafHomCounit_derivedTilde {ω : DerivedCategory (ModuleCa
     (hω : Dualizing.IsDualizingComplex ω)
     (M : DerivedCategory (StructureSheafModules (Spec R).sheaf))
     {L : DerivedCategory (StructureSheafModules (Spec R).sheaf)}
-    (hL : letI := derivedMonoidalStructure (Spec R).sheaf; MonoidalCategory.IsInvertible L)
+    (hL : letI := derivedMonoidalStructure (Spec R).sheaf; CategoryTheory.MonoidalCategory.IsInvertible L)
     (u : letI := derivedMonoidalStructure (Spec R).sheaf
       (derivedTildeStructureSheafModules R).obj ω ⊗ L ≅ M) :
     IsIso (derivedSheafHomCounit (Spec R).sheaf

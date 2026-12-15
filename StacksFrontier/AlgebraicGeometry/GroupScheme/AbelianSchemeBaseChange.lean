@@ -30,33 +30,35 @@ extension `κ(x) / κ(f x)`, which is an abelian variety by Stacks 0BFB
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- Being an abelian variety over a field `k` is invariant under isomorphism of schemes over
 `Spec k`; the group-object structures on the two sides play no role. -/
-theorem IsAbelianVariety.of_iso {k : Type u} [Field k] {A B : Over (Spec (.of k))} [GrpObj A]
+theorem IsAbelianVariety.of_iso {k : Type u} [Field k] {A B : Over (AlgebraicGeometry.Spec (.of k))} [GrpObj A]
     [GrpObj B] (e : A ≅ B) [IsAbelianVariety k A] : IsAbelianVariety k B := by
   let e' : A.left ≅ B.left := (Over.forget _).mapIso e
   have hB : B.hom = e'.inv ≫ A.hom := (Over.w e.inv).symm
   have : Nonempty B.left := ⟨e'.hom (Nonempty.some inferInstance)⟩
-  have : IsIntegral B.left := isIntegral_of_isOpenImmersion e'.inv
-  have : GeometricallyIntegral B.hom := by
+  have : AlgebraicGeometry.IsIntegral B.left := AlgebraicGeometry.isIntegral_of_isOpenImmersion e'.inv
+  have : AlgebraicGeometry.GeometricallyIntegral B.hom := by
     refine ⟨fun K _ y Z fst snd h => ?_⟩
     have hsq : IsPullback e'.inv B.hom A.hom (𝟙 _) :=
       IsPullback.of_horiz_isIso ⟨by rw [hB, Category.comp_id]⟩
-    exact GeometricallyIntegral.geometrically_isIntegral (f := A.hom) y (fst ≫ e'.inv) snd
+    exact AlgebraicGeometry.GeometricallyIntegral.geometrically_isIntegral (f := A.hom) y (fst ≫ e'.inv) snd
       (by simpa using h.paste_horiz hsq)
-  have : IsSeparated B.hom := by rw [hB]; infer_instance
-  have : LocallyOfFiniteType B.hom := by rw [hB]; infer_instance
-  have : QuasiCompact B.hom := by rw [hB]; infer_instance
-  have : IsProper B.hom := by rw [hB]; infer_instance
+  have : AlgebraicGeometry.IsSeparated B.hom := by rw [hB]; infer_instance
+  have : AlgebraicGeometry.LocallyOfFiniteType B.hom := by rw [hB]; infer_instance
+  have : AlgebraicGeometry.QuasiCompact B.hom := by rw [hB]; infer_instance
+  have : AlgebraicGeometry.IsProper B.hom := by rw [hB]; infer_instance
   exact .mk (toIsProperVariety := .mk (toIsVariety := .mk))
 
-variable {X W : Scheme.{u}} (f : X ⟶ W) (G : Over W) [GrpObj G]
+variable {X W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ W) (G : Over W) [GrpObj G]
 
 /-- The base change of a group scheme over `W` along `f : X ⟶ W` is a group scheme over `X`. -/
 noncomputable instance grpObjOverPullbackObj : GrpObj ((Over.pullback f).obj G) :=
@@ -70,28 +72,28 @@ instance isCommMonObj_overPullbackObj [IsCommMonObj G] :
 /-- The fibre at `x` of the base change of `G` along `f` is isomorphic, over `Spec κ(x)`, to the
 base change of the fibre of `G` at `f x` along the residue field extension `κ(x) / κ(f x)`. -/
 def overPullbackFibreIso (x : X) :
-    (Over.pullback (Spec.map (f.residueFieldMap x))).obj
+    (Over.pullback (AlgebraicGeometry.Spec.map (f.residueFieldMap x))).obj
         ((Over.pullback (W.fromSpecResidueField (f x))).obj G) ≅
       (Over.pullback (X.fromSpecResidueField x)).obj ((Over.pullback f).obj G) :=
   ((Over.pullbackComp _ _).app G).symm ≪≫
     eqToIso (congrArg (fun g => (Over.pullback g).obj G)
-      (Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x)) ≪≫
+      (AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField f x)) ≪≫
     (Over.pullbackComp _ _).app G
 
 /-- **Abelian schemes are stable under base change.** The base change of an abelian scheme over
 `W` along any morphism `f : X ⟶ W` is an abelian scheme over `X`. -/
 instance isAbelianScheme_overPullbackObj [IsAbelianScheme G] :
     IsAbelianScheme ((Over.pullback f).obj G) where
-  toFlat := inferInstanceAs (Flat (pullback.snd G.hom f))
-  toIsProper := inferInstanceAs (IsProper (pullback.snd G.hom f))
+  toFlat := inferInstanceAs (AlgebraicGeometry.Flat (pullback.snd G.hom f))
+  toIsProper := inferInstanceAs (AlgebraicGeometry.IsProper (pullback.snd G.hom f))
   toLocallyOfFinitePresentation :=
-    inferInstanceAs (LocallyOfFinitePresentation (pullback.snd G.hom f))
+    inferInstanceAs (AlgebraicGeometry.LocallyOfFinitePresentation (pullback.snd G.hom f))
   fibre_isAbelianVariety x := by
     let _ : Algebra (W.residueField (f x)) (X.residueField x) :=
       (f.residueFieldMap x).hom.toAlgebra
     have := IsAbelianScheme.fibre_isAbelianVariety (G := G) (f x)
     have hA : IsAbelianVariety (X.residueField x)
-        ((Over.pullback (Spec.map (f.residueFieldMap x))).obj
+        ((Over.pullback (AlgebraicGeometry.Spec.map (f.residueFieldMap x))).obj
           ((Over.pullback (W.fromSpecResidueField (f x))).obj G)) :=
       isAbelianVariety_pullbackObj (k := W.residueField (f x)) (K := X.residueField x)
         ((Over.pullback (W.fromSpecResidueField (f x))).mapGrp.obj (.mk G)).X
@@ -107,3 +109,4 @@ theorem isAbelianScheme_mapGrpObj [IsAbelianScheme G] :
   isAbelianScheme_overPullbackObj f G
 
 end AlgebraicGeometry
+end Stacks

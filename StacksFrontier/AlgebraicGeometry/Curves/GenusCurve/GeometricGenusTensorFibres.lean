@@ -41,13 +41,15 @@ a partition gives
 * [Stacks Project, Tag 09HJ](https://stacks.math.columbia.edu/tag/09HJ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section TensorPoints
 
@@ -55,50 +57,50 @@ variable (k : Type u) [Field k] (E : Type u) [Field E] [Algebra k E] [FiniteDime
   (L : Type u) [Field L] [Algebra k L] [IsAlgClosed L]
 
 /-- The projection `Spec (L ⊗[k] E) ⟶ Spec L`. -/
-public def specTensorToLeft : Spec (.of (L ⊗[k] E)) ⟶ Spec (.of L) :=
-  Spec.map (CommRingCat.ofHom (algebraMap L (L ⊗[k] E)))
+public def specTensorToLeft : AlgebraicGeometry.Spec (.of (L ⊗[k] E)) ⟶ AlgebraicGeometry.Spec (.of L) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L (L ⊗[k] E)))
 
 /-- The projection `Spec (L ⊗[k] E) ⟶ Spec E`. -/
-public def specTensorToRight : Spec (.of (L ⊗[k] E)) ⟶ Spec (.of E) :=
-  Spec.map (CommRingCat.ofHom
+public def specTensorToRight : AlgebraicGeometry.Spec (.of (L ⊗[k] E)) ⟶ AlgebraicGeometry.Spec (.of E) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight (R := k) (A := L) (B := E)).toRingHom)
 
 /-- The `L`-point of `Spec (L ⊗[k] E)` attached to a `k`-embedding `t : E → L`, namely `Spec` of
 the `L`-algebra map `L ⊗[k] E → L` extending `t`. -/
-public def tensorPoint (t : E →ₐ[k] L) : Spec (.of L) ⟶ Spec (.of (L ⊗[k] E)) :=
-  Spec.map (CommRingCat.ofHom (Field.algHomEquivTensorProductAlgHom k E L t).toRingHom)
+public def tensorPoint (t : E →ₐ[k] L) : AlgebraicGeometry.Spec (.of L) ⟶ AlgebraicGeometry.Spec (.of (L ⊗[k] E)) :=
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Field.algHomEquivTensorProductAlgHom k E L t).toRingHom)
 
 omit [FiniteDimensional k E] [IsAlgClosed L] in
 /-- `specTensorToLeft` is `Spec` of the algebra map `L → L ⊗[k] E`. -/
 public theorem specTensorToLeft_eq :
-    specTensorToLeft k E L = Spec.map (CommRingCat.ofHom (algebraMap L (L ⊗[k] E))) := rfl
+    specTensorToLeft k E L = AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap L (L ⊗[k] E))) := rfl
 
 omit [FiniteDimensional k E] [IsAlgClosed L] in
 /-- `specTensorToRight` is `Spec` of the inclusion `E → L ⊗[k] E`. -/
 public theorem specTensorToRight_eq :
-    specTensorToRight k E L = Spec.map (CommRingCat.ofHom
+    specTensorToRight k E L = AlgebraicGeometry.Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := k) (A := L) (B := E)).toRingHom) := rfl
 
 omit [FiniteDimensional k E] [IsAlgClosed L] in
 /-- `tensorPoint k E L t` is `Spec` of the `L`-algebra map `L ⊗[k] E → L` extending `t`. -/
 public theorem tensorPoint_eq (t : E →ₐ[k] L) :
     tensorPoint k E L t =
-      Spec.map (CommRingCat.ofHom (Field.algHomEquivTensorProductAlgHom k E L t).toRingHom) :=
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Field.algHomEquivTensorProductAlgHom k E L t).toRingHom) :=
   rfl
 
 omit [FiniteDimensional k E] [IsAlgClosed L] in
 /-- **`Spec (L ⊗[k] E)` is the fibre product of `Spec L` and `Spec E` over `Spec k`.** -/
 public theorem isPullback_specTensor :
     IsPullback (specTensorToLeft k E L) (specTensorToRight k E L)
-      (Spec.map (CommRingCat.ofHom (algebraMap k L)))
-      (Spec.map (CommRingCat.ofHom (algebraMap k E))) := by
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E))) := by
   have hleft : CommRingCat.ofHom
       (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := L) (B := E)) =
       CommRingCat.ofHom (algebraMap L (L ⊗[k] E)) := by
     ext x
     simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.TensorProduct.algebraMap_apply]
   rw [specTensorToLeft_eq, specTensorToRight_eq, ← hleft]
-  exact isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct k L E)
+  exact AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct k L E)
 
 omit [FiniteDimensional k E] [IsAlgClosed L] in
 /-- An `L`-point of `Spec (L ⊗[k] E)` is a section of the projection to `Spec L`. -/
@@ -109,13 +111,13 @@ public theorem tensorPoint_comp_specTensorToLeft (t : E →ₐ[k] L) :
       𝟙 (CommRingCat.of L) := by
     ext x
     simp
-  rw [tensorPoint_eq, specTensorToLeft_eq, ← Spec.map_comp, hcomp, Spec.map_id]
+  rw [tensorPoint_eq, specTensorToLeft_eq, ← AlgebraicGeometry.Spec.map_comp, hcomp, AlgebraicGeometry.Spec.map_id]
 
 omit [FiniteDimensional k E] [IsAlgClosed L] in
 /-- The `L`-point attached to `t` lies over `t` itself. -/
 public theorem tensorPoint_comp_specTensorToRight (t : E →ₐ[k] L) :
     tensorPoint k E L t ≫ specTensorToRight k E L =
-      Spec.map (CommRingCat.ofHom t.toRingHom) := by
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom) := by
   have hcomp : CommRingCat.ofHom
       (Algebra.TensorProduct.includeRight (R := k) (A := L) (B := E)).toRingHom ≫
       CommRingCat.ofHom (Field.algHomEquivTensorProductAlgHom k E L t).toRingHom =
@@ -123,18 +125,18 @@ public theorem tensorPoint_comp_specTensorToRight (t : E →ₐ[k] L) :
     ext x
     exact congrArg (fun φ : E →ₐ[k] L => φ x)
       ((Field.algHomEquivTensorProductAlgHom k E L).symm_apply_apply t)
-  rw [tensorPoint_eq, specTensorToRight_eq, ← Spec.map_comp, hcomp]
+  rw [tensorPoint_eq, specTensorToRight_eq, ← AlgebraicGeometry.Spec.map_comp, hcomp]
 
 /-- The `L`-points of `Spec (L ⊗[k] E)` are closed immersions. -/
 public instance isClosedImmersion_tensorPoint (t : E →ₐ[k] L) :
-    IsClosedImmersion (tensorPoint k E L t) :=
-  IsClosedImmersion.spec_of_surjective _ fun x =>
+    AlgebraicGeometry.IsClosedImmersion (tensorPoint k E L t) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ fun x =>
     ⟨algebraMap L (L ⊗[k] E) x, (Field.algHomEquivTensorProductAlgHom k E L t).commutes x⟩
 
 omit [IsAlgClosed L] in
 /-- **`Spec (L ⊗[k] E)` is discrete.** -/
 public theorem discreteTopology_specTensor :
-    DiscreteTopology (Spec (.of (L ⊗[k] E)) : Type u) := by
+    DiscreteTopology (AlgebraicGeometry.Spec (.of (L ⊗[k] E)) : Type u) := by
   have : IsArtinianRing (L ⊗[k] E) := IsArtinianRing.of_finite L _
   have : DiscreteTopology (PrimeSpectrum (L ⊗[k] E)) := by
     rw [PrimeSpectrum.discreteTopology_iff_finite_and_krullDimLE_zero]
@@ -158,7 +160,7 @@ public theorem base_tensorPoint (t : E →ₐ[k] L) (y : PrimeSpectrum L) :
 /-- **The image of the `L`-point attached to `t` is exactly the point of `Spec (L ⊗[k] E)` that
 `Field.primeSpectrumTensorProductEquivAlgHom` matches with `t`.** -/
 public theorem mem_range_tensorPoint_iff (t : E →ₐ[k] L)
-    (x : (Spec (.of (L ⊗[k] E)) : Type u)) :
+    (x : (AlgebraicGeometry.Spec (.of (L ⊗[k] E)) : Type u)) :
     x ∈ Set.range (tensorPoint k E L t).base ↔
       x = (Field.primeSpectrumTensorProductEquivAlgHom k E L).symm t := by
   refine ⟨?_, fun hx => ?_⟩
@@ -176,7 +178,7 @@ public theorem disjoint_range_tensorPoint {t t' : E →ₐ[k] L} (hne : t ≠ t'
     ((mem_range_tensorPoint_iff k E L t' x).1 hx')
 
 /-- **Every point of `Spec (L ⊗[k] E)` is the `L`-point attached to a `k`-embedding `E → L`.** -/
-public theorem exists_mem_range_tensorPoint (x : (Spec (.of (L ⊗[k] E)) : Type u)) :
+public theorem exists_mem_range_tensorPoint (x : (AlgebraicGeometry.Spec (.of (L ⊗[k] E)) : Type u)) :
     ∃ t : E →ₐ[k] L, x ∈ Set.range (tensorPoint k E L t).base :=
   ⟨Field.primeSpectrumTensorProductEquivAlgHom k E L x,
     (mem_range_tensorPoint_iff k E L _ x).2
@@ -190,42 +192,42 @@ is the sum, over the `k`-embeddings `t : E → L`, of the geometric genera of th
 private theorem geometricGenus_pullback_snd_eq_finsum
     (k : Type u) [Field k] (E : Type u) [Field E] [Algebra k E] [FiniteDimensional k E]
     (L : Type u) [Field L] [Algebra k L] [IsAlgClosed L]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (h : X ⟶ Spec (.of E)) [IsProper h]
-    (hfh : h ≫ Spec.map (CommRingCat.ofHom (algebraMap k E)) = f) :
-    geometricGenus L (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k L)))) =
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (h : X ⟶ AlgebraicGeometry.Spec (.of E)) [AlgebraicGeometry.IsProper h]
+    (hfh : h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E)) = f) :
+    geometricGenus L (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) =
       ∑ᶠ t : E →ₐ[k] L, geometricGenus L
-        (pullback.snd h (Spec.map (CommRingCat.ofHom t.toRingHom))) := by
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom))) := by
   classical
   have : Finite (E →ₐ[k] L) := inferInstance
   let : Fintype (E →ₐ[k] L) := Fintype.ofFinite _
   have hTsq := (isPullback_specTensor k E L).flip
-  have hcond : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫ h) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap k E)) =
-      pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫
-        Spec.map (CommRingCat.ofHom (algebraMap k L)) := by
+  have hcond : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫ h) ≫
+      AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E)) =
+      pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)) := by
     rw [Category.assoc, hfh]
     exact pullback.condition
-  set w := hTsq.lift (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫ h)
-    (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k L)))) hcond with hwdef
+  set w := hTsq.lift (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫ h)
+    (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) hcond with hwdef
   have hwβ : w ≫ specTensorToRight k E L =
-      pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫ h :=
+      pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) ≫ h :=
     hTsq.lift_fst _ _ _
   have hwσ : w ≫ specTensorToLeft k E L =
-      pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k L))) :=
+      pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) :=
     hTsq.lift_snd _ _ _
-  have hYsq : IsPullback (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k L)))) w h
+  have hYsq : IsPullback (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) w h
       (specTensorToRight k E L) := by
     refine IsPullback.of_bot ?_ hwβ.symm hTsq
     rw [hwσ, hfh]
     exact IsPullback.of_hasPullback _ _
-  have hfib : ∀ t : E →ₐ[k] L, ∃ i : pullback (C := Scheme.{u}) h
-        (Spec.map (CommRingCat.ofHom t.toRingHom)) ⟶
-      pullback (C := Scheme.{u}) f (Spec.map (CommRingCat.ofHom (algebraMap k L))),
-      IsPullback i (pullback.snd h (Spec.map (CommRingCat.ofHom t.toRingHom))) w
+  have hfib : ∀ t : E →ₐ[k] L, ∃ i : Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) h
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom)) ⟶
+      Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))),
+      IsPullback i (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom))) w
         (tensorPoint k E L t) := by
     intro t
-    refine ⟨hYsq.lift (pullback.fst h (Spec.map (CommRingCat.ofHom t.toRingHom)))
-      (pullback.snd h (Spec.map (CommRingCat.ofHom t.toRingHom)) ≫ tensorPoint k E L t)
+    refine ⟨hYsq.lift (pullback.fst h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom)))
+      (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom)) ≫ tensorPoint k E L t)
       (by rw [Category.assoc, tensorPoint_comp_specTensorToRight]; exact pullback.condition), ?_⟩
     refine IsPullback.of_right ?_ (hYsq.lift_snd _ _ _) hYsq
     rw [hYsq.lift_fst, tensorPoint_comp_specTensorToRight]
@@ -234,24 +236,24 @@ private theorem geometricGenus_pullback_snd_eq_finsum
       IsOpen (Set.range (pullback.fst w (tensorPoint k E L t)).base) := by
     intro t
     have := discreteTopology_specTensor k E L
-    rw [Scheme.Pullback.range_fst]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst]
     exact (isOpen_discrete _).preimage w.continuous
-  have hdisj : Pairwise fun t t' : E →ₐ[k] L =>
+  have hdisj : _root_.Pairwise fun t t' : E →ₐ[k] L =>
       Disjoint (Set.range (pullback.fst w (tensorPoint k E L t)).base)
         (Set.range (pullback.fst w (tensorPoint k E L t')).base) := by
     intro t t' hne
-    rw [Scheme.Pullback.range_fst, Scheme.Pullback.range_fst]
+    rw [AlgebraicGeometry.Scheme.Pullback.range_fst, AlgebraicGeometry.Scheme.Pullback.range_fst]
     exact Disjoint.preimage _ (disjoint_range_tensorPoint k E L hne)
-  have hcover : ∀ x : (pullback (C := Scheme.{u}) f
-      (Spec.map (CommRingCat.ofHom (algebraMap k L))) : Type u),
+  have hcover : ∀ x : (Limits.pullback (C := AlgebraicGeometry.Scheme.{u}) f
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))) : Type u),
       ∃ t : E →ₐ[k] L, x ∈ Set.range (pullback.fst w (tensorPoint k E L t)).base := by
     intro x
     obtain ⟨t, ht⟩ := exists_mem_range_tensorPoint k E L (w.base x)
-    exact ⟨t, by rwa [Scheme.Pullback.range_fst]⟩
+    exact ⟨t, by rwa [AlgebraicGeometry.Scheme.Pullback.range_fst]⟩
   have hgen : ∀ t : E →ₐ[k] L,
       geometricGenus L (pullback.fst w (tensorPoint k E L t) ≫
-        pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k L)))) =
-      geometricGenus L (pullback.snd h (Spec.map (CommRingCat.ofHom t.toRingHom))) := by
+        pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L)))) =
+      geometricGenus L (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom))) := by
     intro t
     obtain ⟨i, hi⟩ := hfib t
     refine (geometricGenus_eq_of_iso _ hi.isoPullback ?_).symm
@@ -259,7 +261,7 @@ private theorem geometricGenus_pullback_snd_eq_finsum
       Category.assoc, tensorPoint_comp_specTensorToLeft, Category.comp_id]
   rw [finsum_eq_sum_of_fintype,
     geometricGenus_eq_sum_of_isClopen_cover
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k L))))
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k L))))
       (fun t : E →ₐ[k] L => pullback.fst w (tensorPoint k E L t)) hopen hdisj hcover]
   exact Finset.sum_congr rfl fun t _ => hgen t
 
@@ -270,15 +272,16 @@ over the `k`-embeddings `t` of `E` into an algebraic closure `k̄` of `k`, of th
 over `k̄` of the fibres of `X ⟶ Spec E` at `t`. -/
 public theorem geometricGenus_eq_finsum_geometricGenus_pullback_snd
     (k : Type u) [Field k] (E : Type u) [Field E] [Algebra k E] [FiniteDimensional k E]
-    {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] (h : X ⟶ Spec (.of E)) [IsProper h]
-    (hfh : h ≫ Spec.map (CommRingCat.ofHom (algebraMap k E)) = f)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] (h : X ⟶ AlgebraicGeometry.Spec (.of E)) [AlgebraicGeometry.IsProper h]
+    (hfh : h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k E)) = f)
     (hX : topologicalKrullDim (X : Type u) ≤ 1) :
     geometricGenus k f = ∑ᶠ t : E →ₐ[k] AlgebraicClosure k,
       geometricGenus (AlgebraicClosure k)
-        (pullback.snd h (Spec.map (CommRingCat.ofHom t.toRingHom))) :=
+        (pullback.snd h (AlgebraicGeometry.Spec.map (CommRingCat.ofHom t.toRingHom))) :=
   (geometricGenus_eq_geometricGenus_pullback_snd k f hX).trans
     (geometricGenus_pullback_snd_eq_finsum k E (AlgebraicClosure k) f h hfh)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -30,7 +30,7 @@ section `s` of `F` over an affine open `V` of `S` containing `f(x)`.
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.NonvanishingLocusRestrict (nonvanishingLocusOn)
 open scoped Stacks.ModuleStalk
 

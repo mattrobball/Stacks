@@ -42,15 +42,17 @@ descended to a finite stage.
   for the base change system.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w
 
 namespace AlgebraicGeometry.BigAffineFppf
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A fibre product, in the big fppf category over `S`, of objects with affine underlying schemes
 has affine underlying scheme. -/
@@ -60,7 +62,7 @@ lemma isAffineOver_pullback {X₁ X₂ X₃ : BigFppfOver B S hS} (a : X₁ ⟶ 
   have := h₁
   have := h₂
   have := h₃
-  IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b).hom
+  AlgebraicGeometry.IsAffine.of_isIso (PreservesPullback.iso (BigFppfOver.toScheme B S hS) a b).hom
 
 variable {J : Type v} [Category.{w} J] {F₁ F₂ F₃ : J ⥤ BigFppfOver B S hS}
   (α : F₁ ⟶ F₃) (β : F₂ ⟶ F₃)
@@ -170,7 +172,7 @@ noncomputable def isLimit_pullbackSystemCone
     (hc₃ : IsLimit ((BigFppfOver.toScheme B S hS).mapCone c₃)) :
     IsLimit ((BigFppfOver.toScheme B S hS).mapCone (pullbackSystemCone hg₁ hg₂)) := by
   let T := BigFppfOver.toScheme B S hS
-  refine isLimitOfIsPullbackOfIsLimit (α := Functor.whiskerRight α T)
+  refine CategoryTheory.Limits.isLimitOfIsPullbackOfIsLimit (α := Functor.whiskerRight α T)
     (β := Functor.whiskerRight β T)
     (π₁ := Functor.whiskerRight (pullbackSystemFst α β) T)
     (π₂ := Functor.whiskerRight (pullbackSystemSnd α β) T)
@@ -217,7 +219,7 @@ variable {J : Type v} [Category.{w} J]
 /-- The image of the constant cone of an object under a functor is a limit cone, over a connected
 index category. -/
 noncomputable def isLimitMapConeConstCone {𝒞 𝒟 : Type*} [Category 𝒞] [Category 𝒟]
-    [IsConnected J] (G : 𝒞 ⥤ 𝒟) (X : 𝒞) :
+    [CategoryTheory.IsConnected J] (G : 𝒞 ⥤ 𝒟) (X : 𝒞) :
     IsLimit (G.mapCone (constCone J X)) where
   lift s := s.π.app (Classical.arbitrary J)
   fac s j := by
@@ -311,7 +313,7 @@ noncomputable abbrev baseChangePairCone : Cone (baseChangePairSystem D i₀ w) :
 noncomputable def isLimit_baseChangeCone [IsCofiltered I]
     (hc : IsLimit ((toScheme B S hS).mapCone c)) :
     IsLimit ((BigFppfOver.toScheme B S hS).mapCone (baseChangeCone D c i₀ w)) :=
-  haveI : IsConnected (Over i₀) := IsCofiltered.isConnected _
+  haveI : CategoryTheory.IsConnected (Over i₀) := IsCofiltered.isConnected _
   isLimit_pullbackSystemCone _ _ (isLimitMapConeConstCone _ _) (isLimit_overCone D c i₀ hc)
     (isLimitMapConeConstCone _ _)
 
@@ -320,3 +322,4 @@ end Base
 end AlgebraicGeometry.BigAffineFppf
 
 end
+end Stacks

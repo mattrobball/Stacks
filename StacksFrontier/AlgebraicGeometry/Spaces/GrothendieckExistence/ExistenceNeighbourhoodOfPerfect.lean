@@ -35,6 +35,7 @@ In the namespace `AlgebraicGeometry.Space.FlatSheafExistenceSituation`:
 * [Stacks Project, Tag 0CX9](https://stacks.math.columbia.edu/tag/0CX9)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.FlatSheafExistenceSituation.hasProduct_derivedSystem
 attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
@@ -45,12 +46,13 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
-open AlgebraicGeometry.GrothendieckExistence (limitBase)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated _root_.Opposite _root_.CategoryTheory.Pretriangulated.Opposite
+open _root_.Stacks.AlgebraicGeometry.GrothendieckExistence (limitBase)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -69,7 +71,7 @@ variable (D : FlatSheafExistenceSituation.{u})
 `Hⁱ(RΓ(U, K) ⊗^𝐋 Γ(Spec Aₙ, 𝒪)) = 0` for `i ≠ 0`. -/
 theorem isZero_homology_extendScalars_chartDerivedSections_of_isIso (n : ℕ)
     (U : SmallEtale D.B D.S D.containsLimitBase D.X.left.obj)
-    [IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
       ((SmallEtale.toOver D.B D.S D.containsLimitBase D.X.left.obj).obj U))]
     (h0CX6 : ∀ E : spaceDerivedCategory D.B D.S D.containsLimitBase D.X.left,
       spaceIsPerfect D.B D.S D.containsLimitBase D.X.left E →
@@ -131,7 +133,7 @@ theorem isIso_stageComparison_val_app_of_isIso (n : ℕ)
       (D.isClosedImmersion_closedImmersion n).rep).obj c) :
     IsIso ((D.stageComparison ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj
       (DQ.obj L)) (D.derivedLimitProjection adj p) n).val.app (op T)) := by
-  have : IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+  have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
       ((SmallEtale.toOver D.B D.S D.containsLimitBase D.X.left.obj).obj c)) := hc
   have hb := D.surjective_and_ker_restrictScalars_chartDerivedSections_of_isIso n c adj p h0CX6 hle
   exact isIso_homologyZeroTranspose_val_app_of_chart (B := D.B) (S := D.S)
@@ -167,11 +169,11 @@ theorem exists_isExistenceNeighbourhood_of_isIso_of_isRelativelyPseudoCoherent
       D.IsExistenceNeighbourhood
         ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj (DQ.obj L))
         (D.derivedLimitProjection adj p) W hW := by
-  have hL : IsDerivedLimit D.derivedSystem L := ⟨p, hp⟩
+  have hL : CategoryTheory.Pretriangulated.IsDerivedLimit D.derivedSystem L := ⟨p, hp⟩
   have hKb := ((D.derivedLimit_bounded.2.2.1 DQ adj L hL).2.1)
-  have hT : IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+  have hT : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
       (limitBaseObject D.system D.B D.containsLimitBase)) :=
-    inferInstanceAs (IsAffine (limitBase D.system))
+    inferInstanceAs (AlgebraicGeometry.IsAffine (limitBase D.system))
   have hloc := fun (x : points D.B D.S D.containsLimitBase D.X.left.obj)
       (hx : x ∈ D.pointsOverFirstStage) =>
     exists_affineChart_vanishing_of_isRelativelyPseudoCoherent D.B D.S D.containsLimitBase
@@ -183,7 +185,7 @@ theorem exists_isExistenceNeighbourhood_of_isIso_of_isRelativelyPseudoCoherent
       ((spaceQuasicoherentProp D.B D.S D.containsLimitBase D.X.left).ι.obj (DQ.obj L))
       (DQ.obj L).property hKb h0CX7
       (fun U hU i hi =>
-        have : IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
+        have : AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme D.B D.S D.containsLimitBase).obj
           ((SmallEtale.toOver D.B D.S D.containsLimitBase D.X.left.obj).obj U)) := hU
         D.isZero_homology_extendScalars_chartDerivedSections_of_isIso adj p 0 U (h0CX6 0) i
           (ne_of_gt hi))
@@ -205,3 +207,4 @@ end FlatSheafExistenceSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

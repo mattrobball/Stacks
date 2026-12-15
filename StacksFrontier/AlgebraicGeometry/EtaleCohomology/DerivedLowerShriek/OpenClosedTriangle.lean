@@ -71,7 +71,7 @@ variable (Λ : Type r) [Ring Λ]
 attribute [local instance] etaleModuleInverseImage_preservesFiniteLimits
   etaleModuleInverseImage_preservesFiniteColimits
 
-variable {X Y : Scheme.{u}} {f : X ⟶ Y} [QuasiCompact f] (j : CompactificationOf (Over.mk f))
+variable {X Y : Scheme.{u}} {f : X ⟶ Y} [QuasiCompact f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
   {U Z : Scheme.{u}} (jU : U ⟶ X) [IsOpenImmersion jU] (i : Z ⟶ X) [IsClosedImmersion i]
   (hij : Set.range jU.base = (Set.range i.base)ᶜ)
 
@@ -83,8 +83,8 @@ section Plus
 
 open Stacks.DerivedFunctor
 
-attribute [local instance] Functor.commShiftRightDerivedFunctorPlus
-  Functor.isTriangulated_rightDerivedFunctorPlus
+attribute [local instance] DerivedIndexing.commShiftRightDerivedFunctorPlus
+  DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 /-- **[Stacks, Tag 0GKP], bounded below case.** For `K` in `D⁺(X_étale, Λ)` there is a
 distinguished triangle `Rg_!(K|_U) ⟶ Rf_! K ⟶ Rh_!(K|_Z) ⟶ Rg_!(K|_U)[1]`, where `Rf_!` is
@@ -93,20 +93,20 @@ compactifications `j` induces on `U` and on `Z`. -/
 theorem exists_distTriang_derivedLowerShriek_openClosed_plus
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X)) :
     ∃ (a : (derivedLowerShriek.{u, r} (jU ≫ f) (j.restrictOpen jU) Λ).obj
-          ((etaleModuleRestriction.{u, r} Λ jU).mapDerivedCategoryPlus.obj K) ⟶
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ jU)).obj K) ⟶
         (derivedLowerShriek.{u, r} f j Λ).obj K)
       (b : (derivedLowerShriek.{u, r} f j Λ).obj K ⟶
         (derivedLowerShriek.{u, r} (i ≫ f) (j.restrictClosed i) Λ).obj
-          ((etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus.obj K))
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)).obj K))
       (c : (derivedLowerShriek.{u, r} (i ≫ f) (j.restrictClosed i) Λ).obj
-          ((etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus.obj K) ⟶
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)).obj K) ⟶
         ((derivedLowerShriek.{u, r} (jU ≫ f) (j.restrictOpen jU) Λ).obj
-          ((etaleModuleRestriction.{u, r} Λ jU).mapDerivedCategoryPlus.obj K))⟦(1 : ℤ)⟧),
+          ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ jU)).obj K))⟦(1 : ℤ)⟧),
       Triangle.mk a b c ∈ distTriang _ := by
   obtain ⟨δ, hδ⟩ := exists_distTriang_etaleModuleExtensionByZero_directImage Λ i jU
     hij (DerivedCategory.Plus.ι.obj K)
-  let KU := (etaleModuleRestriction.{u, r} Λ jU).mapDerivedCategoryPlus.obj K
-  let KZ := (etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus.obj K
+  let KU := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ jU)).obj K
+  let KZ := (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)).obj K
   obtain ⟨a₀, b₀, c₀, h₀⟩ := DerivedCategory.Plus.exists_distinguished_of_ι_objIso _ hδ
     ((etaleModuleDerivedExtensionByZero.{u, r} Λ jU).obj KU) K
     ((etaleModuleDerivedDirectImage.{u, r} Λ i).obj KZ)
@@ -119,7 +119,7 @@ theorem exists_distTriang_derivedLowerShriek_openClosed_plus
         ((exactMapDerivedCategoryPlusIso (etaleModuleDirectImage.{u, r} Λ i)).symm.app KZ) ≪≫
       (DerivedCategoryComparisons.mapDerivedCategoryCompIso _ _).symm.app
         (DerivedCategory.Plus.ι.obj K))
-  exact exists_distinguished_of_objIso _
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_objIso _
     ((derivedLowerShriek.{u, r} f j Λ).map_distinguished _ h₀) _ _ _
     ((derivedLowerShriekRestrictOpenIso.{u, r} Λ j jU).app KU) (Iso.refl _)
     ((derivedLowerShriekRestrictClosedIso.{u, r} Λ j i).app KZ)
@@ -156,7 +156,7 @@ theorem exists_distTriang_derivedLowerShriekUnbounded_openClosed
   let KZ := (etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategory.obj K
   let R := etaleModuleDerivedDirectImageUnbounded.{u, r} Λ j.toBase
   let E := etaleModuleDerivedExtensionByZeroUnboundedIso.{u, r} Λ j.immersion
-  exact exists_distinguished_of_objIso _ h₁ _ _ _
+  exact CategoryTheory.Pretriangulated.exists_distinguished_of_objIso _ h₁ _ _ _
     ((derivedLowerShriekUnboundedRestrictOpenIso.{u, r} Λ j jU).app KU ≪≫
       R.mapIso (E.app _ ≪≫
         (etaleModuleExtensionByZero.{u, r} Λ j.immersion).mapDerivedCategory.mapIso
@@ -190,15 +190,15 @@ there is a distinguished triangle `Rg_!(K|_U) ⟶ Rf_! K ⟶ Rh_!(K|_Z) ⟶ Rg_!
 theorem exists_distTriang_derivedLowerShriek_openClosed :
     (∀ K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X),
       ∃ (a : (derivedLowerShriek.{u, r} (jU ≫ f) (j.restrictOpen jU) Λ).obj
-            ((etaleModuleRestriction.{u, r} Λ jU).mapDerivedCategoryPlus.obj K) ⟶
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ jU)).obj K) ⟶
           (derivedLowerShriek.{u, r} f j Λ).obj K)
         (b : (derivedLowerShriek.{u, r} f j Λ).obj K ⟶
           (derivedLowerShriek.{u, r} (i ≫ f) (j.restrictClosed i) Λ).obj
-            ((etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus.obj K))
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)).obj K))
         (c : (derivedLowerShriek.{u, r} (i ≫ f) (j.restrictClosed i) Λ).obj
-            ((etaleModuleInverseImage.{u, r} Λ i).mapDerivedCategoryPlus.obj K) ⟶
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ i)).obj K) ⟶
           ((derivedLowerShriek.{u, r} (jU ≫ f) (j.restrictOpen jU) Λ).obj
-            ((etaleModuleRestriction.{u, r} Λ jU).mapDerivedCategoryPlus.obj K))⟦(1 : ℤ)⟧),
+            ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleRestriction.{u, r} Λ jU)).obj K))⟦(1 : ℤ)⟧),
         Triangle.mk a b c ∈ distTriang _) ∧
     (∀ K : DerivedCategory (EtaleModules.{u, r} Λ X),
       ∃ (a : (derivedLowerShriekUnbounded.{u, r} (jU ≫ f) (j.restrictOpen jU) Λ).obj

@@ -201,7 +201,7 @@ carrying flat cartesian refinements.** -/
 theorem span_eq_top_of_generates (J : GrothendieckTopology C)
     {P : C → Prop} {W : C} (h : HasFlatCartesianRefinement J M P W)
     {k : ℕ} (s : Fin k → M.obj (op W))
-    (hs : _root_.PresheafOfModules.Generates J M s) :
+    (hs : Generates J M s) :
     Submodule.span (R.obj (op W)) (Set.range s) = ⊤ := by
   refine Submodule.eq_top_iff'.2 fun x => ?_
   obtain ⟨T, hT, hcomb⟩ := hs W (𝟙 W) x
@@ -217,7 +217,7 @@ flat cartesian refinements a finite module over its ring of sections. -/
 theorem module_finite_sections_of_generates (J : GrothendieckTopology C)
     {P : C → Prop} {W : C} (h : HasFlatCartesianRefinement J M P W)
     {k : ℕ} (s : Fin k → M.obj (op W))
-    (hs : _root_.PresheafOfModules.Generates J M s) :
+    (hs : Generates J M s) :
     Module.Finite (R.obj (op W)) (M.obj (op W)) := by
   exact finite_of_span_range_eq_top s (span_eq_top_of_generates M J h s hs)
 
@@ -230,7 +230,7 @@ theorem module_finite_sections_of_locally_generates (J : GrothendieckTopology C)
     {W : C} (hW : HasFlatCartesianRefinement J M P W)
     {I : Type*} {V : I → C} {f : ∀ i, V i ⟶ W} (hcov : Sieve.ofArrows V f ∈ J W)
     (hgen : ∀ i, ∃ (k : ℕ) (s : Fin k → M.obj (op (V i))),
-      _root_.PresheafOfModules.Generates J M s) :
+      Generates J M s) :
     Module.Finite (R.obj (op W)) (M.obj (op W)) := by
   classical
   obtain ⟨n, z, φ, hzP, hzmem, hff, hbij⟩ := hW _ hcov

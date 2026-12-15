@@ -153,7 +153,7 @@ The `mp` direction uses none of that: it is
 is attached here: a biconditional still carrying a hypothesis the source does not make is not the
 source statement. -/
 theorem isQuasiAffine_iff_of_forall_exists_basicOpen [IsClosedImmersion i] [Surjective i]
-    [IsNoetherian X]
+    [AlgebraicGeometry.IsNoetherian X]
     (hlift : ∀ s : Γ(Z, ⊤), IsAffineOpen (Z.basicOpen s) →
       ∃ r : Γ(X, ⊤), Z.basicOpen (i.appTop r) = Z.basicOpen s) :
     X.IsQuasiAffine ↔ Z.IsQuasiAffine :=
@@ -185,7 +185,7 @@ theorem isQuasiAffine_of_surjective_appTop [IsClosedImmersion i] [Surjective i]
 
 /-- **[Stacks, Tag 0B7K] for a thickening with surjective global sections.** -/
 theorem isQuasiAffine_iff_of_surjective_appTop [IsClosedImmersion i] [Surjective i]
-    [IsNoetherian X] (hsurj : Function.Surjective i.appTop) :
+    [AlgebraicGeometry.IsNoetherian X] (hsurj : Function.Surjective i.appTop) :
     X.IsQuasiAffine ↔ Z.IsQuasiAffine :=
   isQuasiAffine_iff_of_forall_exists_basicOpen i (exists_basicOpen_of_surjective_appTop i hsurj)
 

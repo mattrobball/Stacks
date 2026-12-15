@@ -78,10 +78,11 @@ of `t` (`relationSpanSieve_incl_mem_of_sum_tmul_eq_zero`).
 * [Stacks Project, Tag 03DL](https://stacks.math.columbia.edu/tag/03DL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedSite RingedToposHom)
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
+open _root_.Stacks.AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.LocalGeneration
@@ -92,7 +93,7 @@ namespace Deformation.ToposThickening
 
 section Algebra
 
-open TensorProduct
+open _root_.TensorProduct
 
 /-- **A vanishing tensor, written out on finitely many elements.** If `∑ⱼ eⱼ ⊗ yⱼ = 0` in
 `P ⊗_R Q`, then there are finitely many further elements `z` of `Q`, elements `f` of `P` and
@@ -855,3 +856,4 @@ end Main
 end Deformation.ToposThickening
 
 end
+end Stacks

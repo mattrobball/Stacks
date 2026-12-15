@@ -39,15 +39,17 @@ rings whose generic point lies in `𝒰`.
 * [Stacks Project, Tag 06R6](https://stacks.math.columbia.edu/tag/06R6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 namespace OpenSubstack
 
@@ -56,7 +58,7 @@ variable {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS}
 /-- **The inclusion of an open substack of a locally Noetherian algebraic stack is of finite
 type.** -/
 theorem isFiniteType_inclusion (W : OpenSubstack 𝒳)
-    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒳) :
+    (h𝒳 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒳) :
     AlgebraicStacks.IsFiniteType B S hS W.inclusion := by
   have himm := AlgebraicStacks.isImmersion_of_isOpenImmersion B S hS W.inclusion W.isOpenImmersion
   exact ⟨AlgebraicStacks.isLocallyOfFiniteType_of_isOpenImmersion B S hS W.inclusion
@@ -90,7 +92,7 @@ with open substack `𝒰 ⊆ 𝒲`. If for every valuative square for `𝒲 ⟶ 
 ring whose generic point lies in `𝒰` the category of dotted arrows is either empty or a setoid
 with exactly one isomorphism class, then `𝒲 ⟶ 𝒴` is separated. -/
 theorem isSeparated_inclusion_comp_of_denseTestUniqueness (f : 𝒳 ⟶ 𝒴) (W : OpenSubstack 𝒳)
-    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : Scheme.{u} => IsLocallyNoetherian T) 𝒴)
+    (h𝒴 : HasPropertyOnSomeSchemeAtlas B S hS (fun T : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian T) 𝒴)
     (hft : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (hqs : AlgebraicStacks.IsQuasiSeparated B S hS f)
     (T : Set (AlgebraicStacks.points B S hS W.toAlgebraicStack))
@@ -120,3 +122,4 @@ end OpenSubstack
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

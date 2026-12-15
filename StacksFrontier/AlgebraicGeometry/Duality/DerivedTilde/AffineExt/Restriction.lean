@@ -19,25 +19,27 @@ with restriction of sections of the resolution, and restriction of sections of a
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
-open CochainComplex.HomComplex
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TopologicalSpace
+open _root_.CochainComplex.HomComplex
 
 universe u
 
 namespace AlgebraicGeometry.AffineExt
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
 variable (R : CommRingCat.{u}) (K L : DerivedCategory (ModuleCat.{u} R))
 
 /-- Restriction of sections from `U` to `V ⊆ U`, as `R`-linear maps. -/
-def restrictR {U V : (Spec R).Opens} (h : V ≤ U) :
+def restrictR {U V : (AlgebraicGeometry.Spec R).Opens} (h : V ≤ U) :
     TildeSlice.sectionsR U ⟶ TildeSlice.sectionsR V :=
-  Functor.whiskerLeft (modulesSpecToSheaf ⋙ TopCat.Sheaf.forget _ _)
+  Functor.whiskerLeft (AlgebraicGeometry.modulesSpecToSheaf ⋙ TopCat.Sheaf.forget _ _)
     ((evaluation _ _).map (homOfLE h).op)
 
 /-- `restrictR R h` sends a section `x` of `F` over `U` to its restriction `F(U) ⟶ F(V)`. -/
-lemma restrictR_app_apply {U V : (Spec R).Opens} (h : V ≤ U) (F : (Spec R).Modules)
+lemma restrictR_app_apply {U V : (AlgebraicGeometry.Spec R).Opens} (h : V ≤ U) (F : (AlgebraicGeometry.Spec R).Modules)
     (x : (TildeSlice.sectionsR U).obj F) :
     (restrictR R h).app F x = F.val.map (homOfLE h).op (show F.val.obj (op U) from x) :=
   rfl
@@ -45,7 +47,7 @@ lemma restrictR_app_apply {U V : (Spec R).Opens} (h : V ≤ U) (F : (Spec R).Mod
 /-- The component of `sectionComplexIso` in degree `n`, evaluated at a section `s` and the
 indices `p + n = q`, is `TildeSlice.tildeOverHomEquiv` applied to the corresponding component of
 `(homModel R K L).sectionsIso U`. -/
-lemma sectionComplexIso_hom_f_v (U : (Spec R).Opens) (n p q : ℤ) (hpq : p + n = q)
+lemma sectionComplexIso_hom_f_v (U : (AlgebraicGeometry.Spec R).Opens) (n p q : ℤ) (hpq : p + n = q)
     (s : ((homModel R K L).obj.X n).val.obj (op U)) :
     (((sectionComplexIso R K L U).hom.f n) s).v p q hpq =
       TildeSlice.tildeOverHomEquiv U _ _
@@ -55,7 +57,7 @@ lemma sectionComplexIso_hom_f_v (U : (Spec R).Opens) (n p q : ℤ) (hpq : p + n 
 /-- **The section complexes of the internal Hom complex restrict compatibly.** Restricting a
 section from `U` to `V` corresponds, on Hom complexes of `R`-modules, to composing with the
 restriction of sections of the resolution. -/
-lemma sectionComplexIso_restrict {U V : (Spec R).Opens} (h : V ≤ U) (n p q : ℤ) (hpq : p + n = q)
+lemma sectionComplexIso_restrict {U V : (AlgebraicGeometry.Spec R).Opens} (h : V ≤ U) (n p q : ℤ) (hpq : p + n = q)
     (s : ((homModel R K L).obj.X n).val.obj (op U)) :
     (((sectionComplexIso R K L V).hom.f n)
         (((homModel R K L).obj.X n).val.map (homOfLE h).op s)).v p q hpq =
@@ -72,16 +74,16 @@ lemma sectionComplexIso_restrict {U V : (Spec R).Opens} (h : V ≤ U) (n p q : �
   let φ := ((AddCommGrpCat.Hom.hom (((homModel R K L).sectionsIso U).hom.f n) s).v p q hpq).val
   have key := PresheafOfModules.naturality_apply φ
     (Over.homMk (homOfLE h) : Over.mk (homOfLE h) ⟶ Over.mk (𝟙 U)).op
-    (tilde.toOpen ((srcModel R K).X p) U m)
-  have k2 : (((tilde.functor R).obj ((srcModel R K).X p)).over U).val.map
+    (AlgebraicGeometry.tilde.toOpen ((srcModel R K).X p) U m)
+  have k2 : (((AlgebraicGeometry.tilde.functor R).obj ((srcModel R K).X p)).over U).val.map
       (Over.homMk (homOfLE h) : Over.mk (homOfLE h) ⟶ Over.mk (𝟙 U)).op
-        (tilde.toOpen ((srcModel R K).X p) U m) = tilde.toOpen ((srcModel R K).X p) V m :=
-    ConcreteCategory.congr_hom (tilde.toOpen_res ((srcModel R K).X p) U V (homOfLE h)) m
+        (AlgebraicGeometry.tilde.toOpen ((srcModel R K).X p) U m) = AlgebraicGeometry.tilde.toOpen ((srcModel R K).X p) V m :=
+    ConcreteCategory.congr_hom (AlgebraicGeometry.tilde.toOpen_res ((srcModel R K).X p) U V (homOfLE h)) m
   exact (congrArg (fun x => (φ.app (op (Over.mk (homOfLE h)))).hom x) k2).symm.trans key
 
 /-! ### Restriction between principal opens on the module side -/
 
-open TensorProduct
+open _root_.TensorProduct
 open scoped ChangeOfRings
 
 /-- For `ψ = φ`, the inverse of the `eqToIso` between `extendScalars φ` and `extendScalars ψ` sends
@@ -108,9 +110,9 @@ lemma extendScalarsCompIso_inv_app_one_tmul {f g : R} (h : basicOpen R g ≤ bas
   exact ModuleCat.extendScalarsComp_hom_app_one_tmul _ _ M m
 
 /-- Restriction of sections from `U` to `V ⊆ U`, linear over the restriction map of rings. -/
-def restrictS {U V : (Spec R).Opens} (h : V ≤ U) (F : (Spec R).Modules) :
+def restrictS {U V : (AlgebraicGeometry.Spec R).Opens} (h : V ≤ U) (F : (AlgebraicGeometry.Spec R).Modules) :
     (sectionsS R U).obj F ⟶
-      (ModuleCat.restrictScalars ((Spec R).presheaf.map (homOfLE h).op).hom).obj
+      (ModuleCat.restrictScalars ((AlgebraicGeometry.Spec R).presheaf.map (homOfLE h).op).hom).obj
         ((sectionsS R V).obj F) :=
   F.val.map (homOfLE h).op
 
@@ -141,7 +143,7 @@ lemma extendRestrictScalarsAdj_homEquiv_symm_unit {A B : Type u} [CommRing A] [C
 /-- `baseChangeRestrict R h` sends the image of a section `x ∈ F(D(f))` in `R_g ⊗_{R_f} F(D(f))`
 to the restriction of `x` to `D(g)`. -/
 lemma baseChangeRestrict_app_unit {f g : R} (h : basicOpen R g ≤ basicOpen R f)
-    (F : (Spec R).Modules) (x : (sectionsS R (basicOpen R f)).obj F) :
+    (F : (AlgebraicGeometry.Spec R).Modules) (x : (sectionsS R (basicOpen R f)).obj F) :
     (baseChangeRestrict R h).app F
         ((ModuleCat.extendRestrictScalarsAdj (resMap R h).hom).unit.app _ x) =
       restrictS R h F x :=
@@ -152,7 +154,7 @@ lemma baseChangeRestrict_app_unit {f g : R} (h : basicOpen R g ≤ basicOpen R f
 /-- The composite `R_g ⊗_R M ⟶ R_g ⊗_{R_f} (R_f ⊗_R M) ⟶ R_g ⊗_{R_f} F(D(f)) ⟶ F(D(g))` sends
 `1 ⊗ m` to the restriction to `D(g)` of the image of `m` under the `R_f`-linear map `T`. -/
 private lemma extendScalarsCompIso_inv_comp_baseChangeRestrict_one_tmul {f g : R}
-    (h : basicOpen R g ≤ basicOpen R f) (M : ModuleCat.{u} R) (F : (Spec R).Modules)
+    (h : basicOpen R g ≤ basicOpen R f) (M : ModuleCat.{u} R) (F : (AlgebraicGeometry.Spec R).Modules)
     (T : (ModuleCat.extendScalars.{u, u, u} (locMap R f).hom).obj M ⟶
       (sectionsS R (basicOpen R f)).obj F) (m : M) :
     ((extendScalarsCompIso R h).inv.app M ≫
@@ -170,7 +172,7 @@ private lemma extendScalarsCompIso_inv_comp_baseChangeRestrict_one_tmul {f g : R
 `R`-linear map `ψ : M ⟶ F(D(f))`, the `R_g`-linear extension of `ψ` followed by restriction to
 `D(g)` is the base change along `R_f ⟶ R_g` of the `R_f`-linear extension of `ψ`. -/
 lemma homEquiv_symm_comp_restrictR {f g : R} (h : basicOpen R g ≤ basicOpen R f)
-    (M : ModuleCat.{u} R) (F : (Spec R).Modules)
+    (M : ModuleCat.{u} R) (F : (AlgebraicGeometry.Spec R).Modules)
     (ψ : M ⟶ (TildeSlice.sectionsR (basicOpen R f)).obj F) :
     ((ModuleCat.extendRestrictScalarsAdj (locMap R g).hom).homEquiv M
         ((sectionsS R (basicOpen R g)).obj F)).symm (ψ ≫ (restrictR R h).app F) =
@@ -194,16 +196,17 @@ lemma tildeBasicOpenIso_restrict {f g : R} (h : basicOpen R g ≤ basicOpen R f)
     (tildeBasicOpenIso R g M).hom =
       (extendScalarsCompIso R h).inv.app M ≫
         (ModuleCat.extendScalars.{u, u, u} (resMap R h).hom).map (tildeBasicOpenIso R f M).hom ≫
-        (baseChangeRestrict R h).app ((tilde.functor R).obj M) := by
+        (baseChangeRestrict R h).app ((AlgebraicGeometry.tilde.functor R).obj M) := by
   apply ModuleCat.ExtendScalars.hom_ext
   intro m
   refine (tildeBasicOpenIso_hom_one_tmul R g M m).trans ?_
   refine Eq.trans ?_
-    (extendScalarsCompIso_inv_comp_baseChangeRestrict_one_tmul R h M ((tilde.functor R).obj M)
+    (extendScalarsCompIso_inv_comp_baseChangeRestrict_one_tmul R h M ((AlgebraicGeometry.tilde.functor R).obj M)
       (tildeBasicOpenIso R f M).hom m).symm
-  refine Eq.trans ?_ (congrArg (ConcreteCategory.hom (restrictS R h ((tilde.functor R).obj M)))
+  refine Eq.trans ?_ (congrArg (ConcreteCategory.hom (restrictS R h ((AlgebraicGeometry.tilde.functor R).obj M)))
     (tildeBasicOpenIso_hom_one_tmul R f M m).symm)
-  exact (ConcreteCategory.congr_hom (tilde.toOpen_res M (basicOpen R f) (basicOpen R g)
+  exact (ConcreteCategory.congr_hom (AlgebraicGeometry.tilde.toOpen_res M (basicOpen R f) (basicOpen R g)
     (homOfLE h)) m).symm
 
 end AlgebraicGeometry.AffineExt
+end Stacks

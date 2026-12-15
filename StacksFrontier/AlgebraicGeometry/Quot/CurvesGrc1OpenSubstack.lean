@@ -48,13 +48,15 @@ fibre has exactly one connected component (Stacks 0E1B), and the fibres have dim
 * [Stacks Project, Tag 0E1B](https://stacks.math.columbia.edu/tag/0E1B)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
@@ -131,7 +133,7 @@ reduced over `k`, geometrically connected over `k`, and of dimension `1`. -/
 classifying morphism factors through Curves^{grc,1} iff the scheme is geometrically reduced, \
 geometrically connected and of dimension 1"]
 theorem factors_curvesGrc1_over_field_iff (k : Type u) [Field k]
-    (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k))) [IsProper X.hom]
+    (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k))) [AlgebraicGeometry.IsProper X.hom]
     (hdim : topologicalKrullDim X.left ≤ 1) (U : BigFppfOver B integerBase hZ)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ)
     (hy : y ⋙ curvesProjectionOver B hZ = Over.map U.hom)
@@ -139,18 +141,18 @@ theorem factors_curvesGrc1_over_field_iff (k : Type u) [Field k]
     (∃ z : BigFppfOver B U.left.obj U.left.property ⥤
         ObjectProperty.FullSubcategory (IsGrc1CurveFamily B hZ),
         z ⋙ ObjectProperty.ι (IsGrc1CurveFamily B hZ) = y) ↔
-      GeometricallyReduced X.hom ∧ GeometricallyConnected X.hom ∧
+      AlgebraicGeometry.GeometricallyReduced X.hom ∧ AlgebraicGeometry.GeometricallyConnected X.hom ∧
         topologicalKrullDim X.left = 1 := by
   rw [factors_curvesSubstack_iff_of_iso isOpenCurvesLocus_isGrc1CurveFamily U y hy _ e]
   exact isGrc1CurveFamily_curveFamilyOfSchemeMorphism_iff_geometricallyReduced
-    (t := specULiftZIsTerminal.from _)
+    (t := AlgebraicGeometry.specULiftZIsTerminal.from _)
     (integerSiteMap B hZ (Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact X.hom hk) hk
-      X.hom) (inferInstance : Flat X.hom) ‹_› (inferInstance : LocallyOfFinitePresentation X.hom)
+      X.hom) (inferInstance : AlgebraicGeometry.Flat X.hom) ‹_› (inferInstance : AlgebraicGeometry.LocallyOfFinitePresentation X.hom)
     (Space.isQuasiCompact_yoneda_map_of_quasiCompact B integerBase hZ _
-      (inferInstanceAs (QuasiCompact X.hom)))
-    ((Space.isSeparated_yoneda_map_iff B integerBase hZ _).2 (inferInstanceAs (IsSeparated X.hom)))
+      (inferInstanceAs (AlgebraicGeometry.QuasiCompact X.hom)))
+    ((Space.isSeparated_yoneda_map_iff B integerBase hZ _).2 (inferInstanceAs (AlgebraicGeometry.IsSeparated X.hom)))
     ((Space.isQuasiSeparated_yoneda_map_iff B integerBase hZ _).2
-      (inferInstanceAs (QuasiSeparated X.hom))) hdim
+      (inferInstanceAs (AlgebraicGeometry.QuasiSeparated X.hom))) hdim
 
 /-- **Stacks 0E1I.** There is an open substack `Curves^{grc,1} ⊂ Curves` — the strictly full
 subcategory of families of curves whose geometric fibres are reduced, connected and of dimension
@@ -176,15 +178,15 @@ theorem curvesGrc1_isOpenSubstack_and_factors_iff :
           ObjectProperty.FullSubcategory (IsGrc1CurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsGrc1CurveFamily B hZ) = y) ↔
         IsGrc1CurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
-    (∀ (k : Type u) [Field k] (hk : B.Contains (Spec (.of k))) (X : Over (Spec (.of k)))
-      [IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) (U : BigFppfOver B integerBase hZ)
+    (∀ (k : Type u) [Field k] (hk : B.Contains (AlgebraicGeometry.Spec (.of k))) (X : Over (AlgebraicGeometry.Spec (.of k)))
+      [AlgebraicGeometry.IsProper X.hom] (hdim : topologicalKrullDim X.left ≤ 1) (U : BigFppfOver B integerBase hZ)
       (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOfScheme X B hZ hk hdim) →
       ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsGrc1CurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsGrc1CurveFamily B hZ) = y) ↔
-        GeometricallyReduced X.hom ∧ GeometricallyConnected X.hom ∧
+        AlgebraicGeometry.GeometricallyReduced X.hom ∧ AlgebraicGeometry.GeometricallyConnected X.hom ∧
           topologicalKrullDim X.left = 1)) :=
   ⟨curvesGrc1_isOpenSubstack B hZ, fun U y hy => factors_curvesGrc1_iff B hZ U y hy,
     fun k _ hk X _ hdim U y hy e => factors_curvesGrc1_over_field_iff B hZ k hk X hdim U y hy e⟩
@@ -192,3 +194,4 @@ theorem curvesGrc1_isOpenSubstack_and_factors_iff :
 end AlgebraicGeometry
 
 end
+end Stacks

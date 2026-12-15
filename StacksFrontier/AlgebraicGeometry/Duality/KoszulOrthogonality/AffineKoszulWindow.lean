@@ -105,8 +105,8 @@ mentioned nowhere.
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for `R`-modules.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -192,21 +192,21 @@ morphism goes into `Z` from the shift by `n` of the class of the termwise sheafi
 This is the converse of `AlgebraicGeometry.hom_eq_zero_of_hom_mapHomologicalComplex_eq_zero`: a
 morphism on the sheaf side is the image of one on the module side because
 `(tilde.functor R).mapDerivedCategory` is **full**, where that one uses faithfulness. -/
-theorem hom_mapHomologicalComplex_eq_zero_of_hom_eq_zero (R : CommRingCat.{u})
+theorem _root_.Stacks.AlgebraicGeometry.hom_mapHomologicalComplex_eq_zero_of_hom_eq_zero (R : CommRingCat.{u})
     (C : CochainComplex (ModuleCat.{u} R) ℤ) (N : DerivedCategory (ModuleCat.{u} R))
-    (Z : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    (Z : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
       (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).FullSubcategory)
-    (e : (DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
+    (e : (Stacks.DerivedCategoryB.derivedCategoryB (A := (Spec R).Modules)
         (SheafOfModules.isQuasicoherent (Spec R).ringCatSheaf)).ι.obj
-      ((derivedTilde R).obj N) ≅ Z.obj)
+      ((Stacks.AlgebraicGeometry.derivedTilde R).obj N) ≅ Z.obj)
     (n : ℤ) (h : ∀ g : (DerivedCategory.Q.obj C)⟦n⟧ ⟶ N, g = 0)
     (g : (DerivedCategory.Q.obj
       (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj C))⟦n⟧ ⟶ Z.obj) :
     g = 0 := by
   have hfull : (tilde.functor R).mapDerivedCategory.Full :=
-    Functor.Full.of_iso (derivedTildeCompι R)
+    Functor.Full.of_iso (Stacks.AlgebraicGeometry.derivedTildeCompι R)
   let δ : (tilde.functor R).mapDerivedCategory.obj N ≅ Z.obj :=
-    ((derivedTildeCompι R).app N).symm ≪≫ e
+    ((Stacks.AlgebraicGeometry.derivedTildeCompι R).app N).symm ≪≫ e
   let α : (tilde.functor R).mapDerivedCategory.obj ((DerivedCategory.Q.obj C)⟦n⟧) ≅
       (DerivedCategory.Q.obj
         (((tilde.functor R).mapHomologicalComplex (ComplexShape.up ℤ)).obj C))⟦n⟧ :=
@@ -246,12 +246,12 @@ theorem subsingleton_hom_koszulObject_shift_of_isLE {A : Type u} [CommRing A] {r
     (hM : qcohSpec A M) (b n : ℤ) (hle : M.IsLE b) (hlt : b + (r : ℤ) < -n) :
     Subsingleton ((koszulObject f)⟦n⟧ ⟶ M) := by
   let Z : (qcohSpec A).FullSubcategory := ⟨M, hM⟩
-  let N := (derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj Z
+  let N := (AlgebraicGeometry.derivedGlobalSectionsQuasicoherent (CommRingCat.of A)).obj Z
   have hcounit :=
     AlgebraicGeometry.isIso_derivedTildeQuasicoherentAdjunction_counit_app (CommRingCat.of A) Z
-  let eZ : (qcohSpec A).ι.obj ((derivedTilde (CommRingCat.of A)).obj N) ≅ Z.obj :=
+  let eZ : (qcohSpec A).ι.obj ((AlgebraicGeometry.derivedTilde (CommRingCat.of A)).obj N) ≅ Z.obj :=
     (qcohSpec A).ι.mapIso
-      (asIso ((derivedTildeQuasicoherentAdjunction (CommRingCat.of A)).counit.app Z))
+      (asIso ((AlgebraicGeometry.derivedTildeQuasicoherentAdjunction (CommRingCat.of A)).counit.app Z))
   have hNle : N.IsLE b := by
     rw [DerivedCategory.isLE_iff]
     intro i hi

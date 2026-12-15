@@ -146,9 +146,9 @@ section all of whose germs vanish is zero, by the separation axiom for the sheaf
 The emptiness of the subset is a hypothesis rather than a literal `∅` so that the companion
 `AlgebraicGeometry.SheafOfModules.cokernelSupportedSectionsSubmoduleIso` can be applied to a
 subset that is only *provably* empty, without rewriting under the `HasCokernel` instance. -/
-theorem isZero_toSheafOfModules_supportedSectionsSubmodule {X : Scheme.{u}} {Z : Set X}
+theorem _root_.Stacks.AlgebraicGeometry.SheafOfModules.isZero_toSheafOfModules_supportedSectionsSubmodule {X : Scheme.{u}} {Z : Set X}
     (hZ : Z = ∅) (F : SheafOfModules.{u} X.ringCatSheaf) :
-    IsZero (supportedSectionsSubmodule Z F).toSheafOfModules := by
+    IsZero (Stacks.AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule Z F).toSheafOfModules := by
   rw [IsZero.iff_id_eq_zero]
   ext U x
   have hx : (x.val : F.val.obj U) = 0 :=
@@ -158,10 +158,10 @@ theorem isZero_toSheafOfModules_supportedSectionsSubmodule {X : Scheme.{u}} {Z :
 
 /-- Dividing a module by its submodule of sections supported on an empty subset changes
 nothing. -/
-def cokernelSupportedSectionsSubmoduleIso {X : Scheme.{u}} {Z : Set X} (hZ : Z = ∅)
+def _root_.Stacks.AlgebraicGeometry.SheafOfModules.cokernelSupportedSectionsSubmoduleIso {X : Scheme.{u}} {Z : Set X} (hZ : Z = ∅)
     (F : SheafOfModules.{u} X.ringCatSheaf) :
-    cokernel (supportedSectionsSubmodule Z F).ι ≅ F :=
-  cokernelIsoOfEq ((isZero_toSheafOfModules_supportedSectionsSubmodule hZ F).eq_of_src _ 0) ≪≫
+    cokernel (Stacks.AlgebraicGeometry.SheafOfModules.supportedSectionsSubmodule Z F).ι ≅ F :=
+  cokernelIsoOfEq ((Stacks.AlgebraicGeometry.SheafOfModules.isZero_toSheafOfModules_supportedSectionsSubmodule hZ F).eq_of_src _ 0) ≪≫
     cokernelZeroIsoTarget
 
 end AlgebraicGeometry.SheafOfModules
@@ -210,7 +210,7 @@ pullback to `X ×_S S'`: nothing is divided out, because the exceptional divisor
 def strictTransformSheafTopIso (ℱ : X.Modules) :
     strictTransformSheaf f (⊤ : S.IdealSheafData) ℱ ≅
       (Scheme.Modules.pullback (blowUpPullbackToSource f (⊤ : S.IdealSheafData))).obj ℱ :=
-  SheafOfModules.cokernelSupportedSectionsSubmoduleIso (exceptionalPullbackSet_top f) _
+  AlgebraicGeometry.SheafOfModules.cokernelSupportedSectionsSubmoduleIso (exceptionalPullbackSet_top f) _
 
 /-- **The empty-blowup region of Stacks 0815, flatness half.** A quasi-coherent module that is
 already flat over `S` stays flat over the blowup in the unit ideal sheaf, i.e. no blowup is
@@ -223,18 +223,18 @@ divisor is empty (`Stacks.Blowup.strictTransformSheafTopIso`); and the strict tr
 is the whole of `X ×_S S'`, so pulling the module back along the closed immersion — which here
 is an isomorphism — changes neither it nor its flatness. -/
 theorem isFlatOver_strictTransformModule_top (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-    (hℱ : IsFlatOver f.toLRSHom.toShHom ℱ) :
-    IsFlatOver (strictTransformMap f (⊤ : S.IdealSheafData)).toLRSHom.toShHom
+    (hℱ : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ℱ) :
+    AlgebraicGeometry.IsFlatOver (strictTransformMap f (⊤ : S.IdealSheafData)).toLRSHom.toShHom
       (strictTransformModule f (⊤ : S.IdealSheafData) ℱ) := by
   let _ : SheafOfModules.IsQuasicoherent
       (R := structureSheafRing X.toRingedSpace) ℱ :=
     inferInstanceAs (SheafOfModules.IsQuasicoherent (R := X.ringCatSheaf) ℱ)
-  exact (isFlatOver_iff_modulePullback_isFlatOver (strictTransformι f (⊤ : S.IdealSheafData))
+  exact (AlgebraicGeometry.isFlatOver_iff_modulePullback_isFlatOver (strictTransformι f (⊤ : S.IdealSheafData))
     (blowUpPullbackToBlowUp f (⊤ : S.IdealSheafData)) _).mp
-    ((isFlatOver_iff_of_moduleIso
+    ((AlgebraicGeometry.isFlatOver_iff_of_moduleIso
       (blowUpPullbackToBlowUp f (⊤ : S.IdealSheafData)).toLRSHom.toShHom
       (strictTransformSheafTopIso f ℱ)).mpr
-      (modulePullback_isFlatOver
+      (AlgebraicGeometry.modulePullback_isFlatOver
         (IsPullback.of_hasPullback f (blowUpToBase (⊤ : S.IdealSheafData))) ℱ hℱ))
 
 end Stacks.Blowup
@@ -256,13 +256,13 @@ to a centre: `Stacks.Blowup.strictTransformMap` and `Stacks.Blowup.strictTransfo
 `ℐ`, and the predicate `Stacks.Blowup.IsAdmissibleBlowup` forgets which centre exhibits its
 morphism. The two conjuncts recorded here are exactly the two conditions that predicate asks of
 a centre. -/
-def HasModuleFlatteningBlowup {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+def _root_.Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
     (ℱ : X.Modules) : Prop :=
   ∃ ℐ : S.IdealSheafData,
-    FinitePresentation ℐ.subschemeι ∧
+    Stacks.AlgebraicGeometry.FinitePresentation ℐ.subschemeι ∧
       Disjoint (U : Set S) (ℐ.support : Set S) ∧
         (strictTransformModule f ℐ ℱ).IsFinitePresentation ∧
-          IsFlatOver (strictTransformMap f ℐ).toLRSHom.toShHom (strictTransformModule f ℐ ℱ)
+          Stacks.AlgebraicGeometry.IsFlatOver (strictTransformMap f ℐ).toLRSHom.toShHom (strictTransformModule f ℐ ℱ)
 
 /-- **The statement of Stacks 0815.** For a quasi-compact `X` over a quasi-compact and
 quasi-separated `S` by a morphism locally of finite presentation, a quasi-coherent module of
@@ -275,13 +275,13 @@ Stacks 0811, which `AlgebraicGeometry.finitePresentationHasGenericFibreFreeBlowu
 the "The inputs" section of the module documentation.
 `AlgebraicGeometry.HasModuleFlatteningBlowupFlat.of_isFlatOver` is the region proved with no
 hypothesis at all. -/
-def FinitePresentationHasModuleFlatteningBlowup : Prop :=
+def _root_.Stacks.AlgebraicGeometry.FinitePresentationHasModuleFlatteningBlowup : Prop :=
   ∀ {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) (ℱ : X.Modules) [CompactSpace X]
     [CompactSpace S] [QuasiSeparatedSpace S] [LocallyOfFinitePresentation f]
     [ℱ.IsQuasicoherent] [ℱ.IsFiniteType], IsCompact (U : Set S) →
     (ℱ.restrict (f ⁻¹ᵁ U).ι).IsFinitePresentation →
-    IsFlatOver (f.resLE U (f ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom (ℱ.restrict (f ⁻¹ᵁ U).ι) →
-    HasModuleFlatteningBlowup f U ℱ
+    Stacks.AlgebraicGeometry.IsFlatOver (f.resLE U (f ⁻¹ᵁ U) le_rfl).toLRSHom.toShHom (ℱ.restrict (f ⁻¹ᵁ U).ι) →
+    Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup f U ℱ
 
 /-- **The first half of the conclusion of Stacks 0815**: the same existential, asking only that
 the strict transform be flat over the blowup and not that it be of finite presentation.
@@ -291,17 +291,17 @@ we can find a `U`-admissible blowup such that the strict transform is flat" — 
 presentation being recovered at the very end from Stacks 081N. It is a weakening of
 `AlgebraicGeometry.HasModuleFlatteningBlowup`, by
 `AlgebraicGeometry.HasModuleFlatteningBlowup.flat`. -/
-def HasModuleFlatteningBlowupFlat {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
+def _root_.Stacks.AlgebraicGeometry.HasModuleFlatteningBlowupFlat {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens)
     (ℱ : X.Modules) : Prop :=
   ∃ ℐ : S.IdealSheafData,
-    FinitePresentation ℐ.subschemeι ∧
+    Stacks.AlgebraicGeometry.FinitePresentation ℐ.subschemeι ∧
       Disjoint (U : Set S) (ℐ.support : Set S) ∧
-        IsFlatOver (strictTransformMap f ℐ).toLRSHom.toShHom (strictTransformModule f ℐ ℱ)
+        Stacks.AlgebraicGeometry.IsFlatOver (strictTransformMap f ℐ).toLRSHom.toShHom (strictTransformModule f ℐ ℱ)
 
 /-- Tag 0815's conclusion implies its flatness half. -/
-theorem HasModuleFlatteningBlowup.flat {X S : Scheme.{u}} {f : X ⟶ S} {U : S.Opens}
-    {ℱ : X.Modules} (h : HasModuleFlatteningBlowup f U ℱ) :
-    HasModuleFlatteningBlowupFlat f U ℱ :=
+theorem _root_.Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup.flat {X S : Scheme.{u}} {f : X ⟶ S} {U : S.Opens}
+    {ℱ : X.Modules} (h : Stacks.AlgebraicGeometry.HasModuleFlatteningBlowup f U ℱ) :
+    Stacks.AlgebraicGeometry.HasModuleFlatteningBlowupFlat f U ℱ :=
   let ⟨ℐ, hfp, hdisj, _, hflat⟩ := h
   ⟨ℐ, hfp, hdisj, hflat⟩
 
@@ -319,9 +319,9 @@ This is the flatness half only. Discharging the finite-presentation conjunct of
 preserve finite presentation, which the repository now has as
 `Stacks.Modules.isFinitePresentation_pullback`; it is not done here because the strict transform
 has to be identified with that pullback first. -/
-theorem HasModuleFlatteningBlowupFlat.of_isFlatOver {X S : Scheme.{u}} (f : X ⟶ S)
+theorem _root_.Stacks.AlgebraicGeometry.HasModuleFlatteningBlowupFlat.of_isFlatOver {X S : Scheme.{u}} (f : X ⟶ S)
     (U : S.Opens) (ℱ : X.Modules) [ℱ.IsQuasicoherent]
-    (hℱ : IsFlatOver f.toLRSHom.toShHom ℱ) : HasModuleFlatteningBlowupFlat f U ℱ :=
+    (hℱ : Stacks.AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom ℱ) : Stacks.AlgebraicGeometry.HasModuleFlatteningBlowupFlat f U ℱ :=
   ⟨⊤, finitePresentation_subschemeι_top, by simp, isFlatOver_strictTransformModule_top f ℱ hℱ⟩
 
 /-- **The conclusion of Stacks 0815 at the structure sheaf**, read as a statement about
@@ -332,9 +332,9 @@ Note that the conclusion is flatness of `Stacks.Blowup.strictTransformMap f ℐ`
 morphism of the strict transform `X' ⊆ X ×_S S'`, and *not* of
 `CategoryTheory.Limits.pullback.snd f (Stacks.Blowup.blowUpToBase ℐ)`: blowing up the base does
 not flatten the plain base change. -/
-def HasFlatteningBlowup {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) : Prop :=
+def _root_.Stacks.AlgebraicGeometry.HasFlatteningBlowup {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) : Prop :=
   ∃ ℐ : S.IdealSheafData,
-    FinitePresentation ℐ.subschemeι ∧
+    Stacks.AlgebraicGeometry.FinitePresentation ℐ.subschemeι ∧
       Disjoint (U : Set S) (ℐ.support : Set S) ∧ Flat (strictTransformMap f ℐ)
 
 /-- **The statement of Stacks 0815 at the structure sheaf.** A morphism of finite presentation
@@ -347,10 +347,10 @@ This is proved, with nothing granted, in
 `AlgebraicGeometry.finitePresentationHasFlatteningBlowup`;
 `AlgebraicGeometry.HasFlatteningBlowup.of_flat` is the region proved directly, with no appeal to
 the induction at all. -/
-def FinitePresentationHasFlatteningBlowup : Prop :=
+def _root_.Stacks.AlgebraicGeometry.FinitePresentationHasFlatteningBlowup : Prop :=
   ∀ {X S : Scheme.{u}} (f : X ⟶ S) (U : S.Opens) [CompactSpace X] [CompactSpace S]
     [QuasiSeparatedSpace S] [LocallyOfFinitePresentation f], IsCompact (U : Set S) →
-    Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) → HasFlatteningBlowup f U
+    Flat (f.resLE U (f ⁻¹ᵁ U) le_rfl) → Stacks.AlgebraicGeometry.HasFlatteningBlowup f U
 
 /-- **The region of Stacks 0815 where no blowup is needed, at the structure sheaf.** If `f` is
 already flat over all of `S` then the blowup in the unit ideal sheaf works: its centre is empty,
@@ -361,8 +361,8 @@ By `Stacks.Blowup.eq_top_of_disjoint_univ_support` the unit ideal sheaf is the o
 centre when `U = ⊤`, so at `U = ⊤` no blowup is available and this is the only way the
 conclusion can be witnessed. Nothing about finite presentation or quasi-compactness is
 needed. -/
-theorem HasFlatteningBlowup.of_flat {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] (U : S.Opens) :
-    HasFlatteningBlowup f U := by
+theorem _root_.Stacks.AlgebraicGeometry.HasFlatteningBlowup.of_flat {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] (U : S.Opens) :
+    Stacks.AlgebraicGeometry.HasFlatteningBlowup f U := by
   refine ⟨⊤, finitePresentation_subschemeι_top, by simp, ?_⟩
   rw [strictTransformMap]
   infer_instance

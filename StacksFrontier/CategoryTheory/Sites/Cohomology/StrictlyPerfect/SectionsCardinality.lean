@@ -21,7 +21,8 @@ a strictly perfect complex (Stacks 08FL).
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Cardinal
+namespace Stacks
+open _root_.CategoryTheory CategoryTheory.Limits Opposite Cardinal
 
 universe t v u'
 
@@ -29,6 +30,7 @@ variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C} {R : Sheaf 
   [HasWeakSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}]
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 /-- **The sections of a finite free module are bounded by the sections of the ring.** -/
 theorem mk_free_sections_le (n : ℕ) (Y : Cᵒᵖ) {ν : Cardinal.{t}} (hν : ℵ₀ ≤ ν)
@@ -77,3 +79,4 @@ theorem mk_sections_le_of_isStrictlyPerfect {P : CochainComplex (SheafOfModules.
     change (i ≫ r).val.app Y x = x
     rw [hir]; rfl
   exact fun x y hxy => by rw [← h x, ← h y]; exact congrArg (r.val.app Y) hxy
+end Stacks

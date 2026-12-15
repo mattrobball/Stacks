@@ -66,8 +66,8 @@ factor `π : S' ⟶ S` becomes the structure morphism of the relative spectrum. 
   sga "6 XII 2.5" "partial"]
 public noncomputable def overIsoPushforwardSpectrum :
     Over.mk f.fromNormalization ≅ Over.mk (pushforwardSpectrum f).toBase :=
-  Over.isoMk (normalizationIsoPushforwardSpectrum f)
-    (normalizationIsoPushforwardSpectrum_hom_comp_toBase f)
+  Over.isoMk (AlgebraicGeometry.normalizationIsoPushforwardSpectrum f)
+    (AlgebraicGeometry.normalizationIsoPushforwardSpectrum_hom_comp_toBase f)
 
 /-- **Stacks Project, Tag 03GY (relative_spectrum).**  Under the identification of the
 intermediate scheme of the factorization with `Spec_S(f_* 𝒪_X)`, the first factor
@@ -78,7 +78,7 @@ intermediate scheme of the factorization with `Spec_S(f_* 𝒪_X)`, the first fa
   sga "6 XII 2.5" "partial"]
 public theorem toNormalization_overIsoPushforwardSpectrum_hom_left :
     f.toNormalization ≫ (overIsoPushforwardSpectrum f).hom.left = canonicalMorphism f :=
-  toNormalization_normalizationIsoPushforwardSpectrum_hom f
+  AlgebraicGeometry.toNormalization_normalizationIsoPushforwardSpectrum_hom f
 
 end UniversallyClosed
 

@@ -27,13 +27,15 @@ hypothesis is imposed on the index type.
 * [Stacks Project, Tag 0F15](https://stacks.math.columbia.edu/tag/0F15)
 * [Stacks Project, Tag 02WR](https://stacks.math.columbia.edu/tag/02WR)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The clopen decomposition half of Stacks 02WO.** Let `G` be a coproduct of a family of
 sheaves `F i` on the big fppf site of `S`, indexed by an arbitrary type, and suppose `G` is
@@ -41,15 +43,15 @@ isomorphic to the sheaf of points of an object `U` of the site. Then each summan
 isomorphic to the sheaf of points of an object `Uᵢ i` of the site, whose morphism to `U` is
 both an open and a closed immersion of schemes, compatibly with the coproduct inclusions. -/
 theorem exists_clopen_decomposition_of_representable_coproduct
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {I : Type v} {Fi : I → Sheaf (BigFppfOver.topology B S hS) (Type u)}
     {G : Sheaf (BigFppfOver.topology B S hS) (Type u)} (ι : ∀ i, Fi i ⟶ G)
     (hc : IsColimit (Cofan.mk G ι))
     (U : BigFppfOver B S hS) (e : G.obj ≅ yoneda.obj U) :
     ∃ (Uᵢ : I → BigFppfOver B S hS) (j : ∀ i, Uᵢ i ⟶ U)
       (eᵢ : ∀ i, (Fi i).obj ≅ yoneda.obj (Uᵢ i)),
-      (∀ i, IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
-        (∀ i, IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
+      (∀ i, AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
+        (∀ i, AlgebraicGeometry.IsClosedImmersion ((BigFppfOver.toScheme B S hS).map (j i))) ∧
         ∀ i, (eᵢ i).hom ≫ yoneda.map (j i) = (ι i).hom ≫ e.hom := by
   choose Uᵢ j f hpb hopen hclosed using fun i =>
     coproductIncl_pullback_rep B S hS ι hc i (A := U) e.inv
@@ -62,3 +64,4 @@ theorem exists_clopen_decomposition_of_representable_coproduct
 end AlgebraicGeometry
 
 end
+end Stacks

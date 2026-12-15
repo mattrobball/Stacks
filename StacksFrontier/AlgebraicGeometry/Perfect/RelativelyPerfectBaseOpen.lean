@@ -34,11 +34,12 @@ and relative perfectness itself, are the same over `S` and over `W`.
 * [Stacks Project, Definition 36.35.1 (Tag 0DI0)](https://stacks.math.columbia.edu/tag/0DI0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits StrictlyPerfect
+open _root_.CategoryTheory _root_.CategoryTheory.Limits StrictlyPerfect
 open RingedSpaceModuleAdjunction
-open AlgebraicGeometry AlgebraicGeometry.RingedSpace
+open _root_.AlgebraicGeometry _root_.AlgebraicGeometry.RingedSpace
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -60,6 +61,7 @@ theorem inverseImageLiftOfHom_congr₂ {V : RingedSpace.{u, u}} {g g' : V.carrie
 end AlgebraicGeometry.RingedSpace
 
 namespace AlgebraicGeometry.Scheme.Hom
+open scoped _root_.AlgebraicGeometry.Scheme _root_.AlgebraicGeometry.Scheme.Hom
 
 variable {X W S : Scheme.{u}} (g : X ⟶ W) (j : W ⟶ S) [IsOpenImmersion j]
 
@@ -80,31 +82,31 @@ def baseOpenArrowHom : ringedArrow g ⟶ ringedArrow (g ≫ j) :=
 def baseOpenInverseImageMap :
     RingedSpace.inverseImage W.toRingedSpace g.base ⟶
       RingedSpace.inverseImage S.toRingedSpace (g ≫ j).base :=
-  inverseImageArrow.map (baseOpenArrowHom g j)
+  AlgebraicGeometry.RingedSpace.inverseImageArrow.map (baseOpenArrowHom g j)
 
 omit [IsOpenImmersion j] in
 /-- The comparison `baseOpenInverseImageMap g j` is the lift to `(X, (g ≫ j)⁻¹𝒪_S)` of the
 projection of `(X, g⁻¹𝒪_W)` followed by `j`. -/
 theorem baseOpenInverseImageMap_eq :
     baseOpenInverseImageMap g j =
-      inverseImageLiftOfHom S.toRingedSpace (g ≫ j).base
+      AlgebraicGeometry.RingedSpace.inverseImageLiftOfHom S.toRingedSpace (g ≫ j).base
         (RingedSpace.inverseImage W.toRingedSpace g.base) (𝟙 _)
-        (inverseImageProjection W.toRingedSpace g.base ≫ ringedOpenImmersion j)
-        (arrow_base_comm (baseOpenArrowHom g j)) :=
+        (AlgebraicGeometry.RingedSpace.inverseImageProjection W.toRingedSpace g.base ≫ ringedOpenImmersion j)
+        (AlgebraicGeometry.RingedSpace.arrow_base_comm (baseOpenArrowHom g j)) :=
   rfl
 
 omit [IsOpenImmersion j] in
 /-- The comparison `baseOpenInverseImageMap g j`, followed by the projection of
 `(X, (g ≫ j)⁻¹𝒪_S)`, is the projection of `(X, g⁻¹𝒪_W)` followed by `j`. -/
 theorem baseOpenInverseImageMap_comp_projection :
-    baseOpenInverseImageMap g j ≫ inverseImageProjection S.toRingedSpace (g ≫ j).base =
-      inverseImageProjection W.toRingedSpace g.base ≫ ringedOpenImmersion j :=
-  inverseImageArrowMap_comp_projection (baseOpenArrowHom g j)
+    baseOpenInverseImageMap g j ≫ AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace (g ≫ j).base =
+      AlgebraicGeometry.RingedSpace.inverseImageProjection W.toRingedSpace g.base ≫ ringedOpenImmersion j :=
+  AlgebraicGeometry.RingedSpace.inverseImageArrowMap_comp_projection (baseOpenArrowHom g j)
 
 omit [IsOpenImmersion j] in
 /-- The range of the projection of `(X, (g ≫ j)⁻¹𝒪_S)` lies in the range of `j`. -/
 theorem range_projection_subset :
-    Set.range (inverseImageProjection S.toRingedSpace (g ≫ j).base).hom.base ⊆
+    Set.range (AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace (g ≫ j).base).hom.base ⊆
       Set.range (ringedOpenImmersion j).hom.base := by
   rintro _ ⟨x, rfl⟩
   refine ⟨g.base x, ?_⟩
@@ -116,15 +118,15 @@ theorem range_projection_subset :
 def baseOpenProjectionLift :
     RingedSpace.inverseImage S.toRingedSpace (g ≫ j).base ⟶ W.toRingedSpace :=
   InducedCategory.homMk (PresheafedSpace.IsOpenImmersion.lift (ringedOpenImmersion j).hom
-    (inverseImageProjection S.toRingedSpace (g ≫ j).base).hom (range_projection_subset g j))
+    (AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace (g ≫ j).base).hom (range_projection_subset g j))
 
 /-- The lift `baseOpenProjectionLift g j`, followed by `j`, is the projection of
 `(X, (g ≫ j)⁻¹𝒪_S)`. -/
 theorem baseOpenProjectionLift_comp :
     baseOpenProjectionLift g j ≫ ringedOpenImmersion j =
-      inverseImageProjection S.toRingedSpace (g ≫ j).base :=
+      AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace (g ≫ j).base :=
   InducedCategory.hom_ext (PresheafedSpace.IsOpenImmersion.lift_fac (ringedOpenImmersion j).hom
-    (inverseImageProjection S.toRingedSpace (g ≫ j).base).hom (range_projection_subset g j))
+    (AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace (g ≫ j).base).hom (range_projection_subset g j))
 
 /-- The underlying map of `baseOpenProjectionLift g j` is that of `g`. -/
 theorem baseOpenProjectionLift_base :
@@ -138,29 +140,29 @@ theorem baseOpenProjectionLift_base :
 def baseOpenInverseImageInv :
     RingedSpace.inverseImage S.toRingedSpace (g ≫ j).base ⟶
       RingedSpace.inverseImage W.toRingedSpace g.base :=
-  inverseImageLiftOfHom W.toRingedSpace g.base _ (𝟙 _) (baseOpenProjectionLift g j)
+  AlgebraicGeometry.RingedSpace.inverseImageLiftOfHom W.toRingedSpace g.base _ (𝟙 _) (baseOpenProjectionLift g j)
     ((baseOpenProjectionLift_base g j).trans (Category.id_comp _).symm)
 
 /-- The morphism `baseOpenInverseImageInv g j`, followed by the projection of `(X, g⁻¹𝒪_W)`, is
 `baseOpenProjectionLift g j`. -/
 theorem baseOpenInverseImageInv_comp_projection :
-    baseOpenInverseImageInv g j ≫ inverseImageProjection W.toRingedSpace g.base =
+    baseOpenInverseImageInv g j ≫ AlgebraicGeometry.RingedSpace.inverseImageProjection W.toRingedSpace g.base =
       baseOpenProjectionLift g j :=
-  inverseImageLiftOfHom_comp_projection _ _ _ _ _ _
+  AlgebraicGeometry.RingedSpace.inverseImageLiftOfHom_comp_projection _ _ _ _ _ _
 
 /-- The morphism `baseOpenInverseImageInv g j`, followed by the projection of `(X, g⁻¹𝒪_W)` and by
 `j`, is the projection of `(X, (g ≫ j)⁻¹𝒪_S)`. -/
 theorem baseOpenInverseImageInv_comp_projection_comp :
-    baseOpenInverseImageInv g j ≫ inverseImageProjection W.toRingedSpace g.base ≫
+    baseOpenInverseImageInv g j ≫ AlgebraicGeometry.RingedSpace.inverseImageProjection W.toRingedSpace g.base ≫
         ringedOpenImmersion j =
-      inverseImageProjection S.toRingedSpace (g ≫ j).base := by
+      AlgebraicGeometry.RingedSpace.inverseImageProjection S.toRingedSpace (g ≫ j).base := by
   rw [← Category.assoc, baseOpenInverseImageInv_comp_projection, baseOpenProjectionLift_comp]
 
 /-- The comparison `baseOpenInverseImageMap g j`, followed by `baseOpenProjectionLift g j`, is the
 projection of `(X, g⁻¹𝒪_W)`. -/
 theorem baseOpenInverseImageMap_comp_lift :
     baseOpenInverseImageMap g j ≫ baseOpenProjectionLift g j =
-      inverseImageProjection W.toRingedSpace g.base := by
+      AlgebraicGeometry.RingedSpace.inverseImageProjection W.toRingedSpace g.base := by
   rw [← cancel_mono (ringedOpenImmersion j), Category.assoc, baseOpenProjectionLift_comp,
     baseOpenInverseImageMap_comp_projection]
 
@@ -169,12 +171,12 @@ the lift of `q` along the identity of `Z`, is the identity. -/
 private theorem comp_inverseImageLiftOfHom_eq_id {S T : RingedSpace.{u, u}} {Z : TopCat.{u}}
     (i : Z ⟶ S.carrier) (k : Z ⟶ T.carrier) (γ : RingedSpace.inverseImage S i ⟶
       RingedSpace.inverseImage T k) (q : RingedSpace.inverseImage T k ⟶ S)
-    (hq : q.hom.base = 𝟙 Z ≫ i) (hγ : γ.hom.base = 𝟙 Z) (h : γ ≫ q = inverseImageProjection S i) :
-    γ ≫ inverseImageLiftOfHom S i (RingedSpace.inverseImage T k) (𝟙 _) q hq = 𝟙 _ := by
-  refine (comp_inverseImageLiftOfHom _ _ _ _ γ _ _
+    (hq : q.hom.base = 𝟙 Z ≫ i) (hγ : γ.hom.base = 𝟙 Z) (h : γ ≫ q = AlgebraicGeometry.RingedSpace.inverseImageProjection S i) :
+    γ ≫ AlgebraicGeometry.RingedSpace.inverseImageLiftOfHom S i (RingedSpace.inverseImage T k) (𝟙 _) q hq = 𝟙 _ := by
+  refine (AlgebraicGeometry.RingedSpace.comp_inverseImageLiftOfHom _ _ _ _ γ _ _
     ((congrArg (fun t => t.hom.base) h).trans (by simp [hγ]))).trans ?_
-  refine (inverseImageLiftOfHom_congr₂ S i ((Category.comp_id _).trans hγ) h _ rfl).trans ?_
-  exact inverseImageLiftOfHom_projection_eq_id _ _ rfl
+  refine (AlgebraicGeometry.RingedSpace.inverseImageLiftOfHom_congr₂ S i ((Category.comp_id _).trans hγ) h _ rfl).trans ?_
+  exact AlgebraicGeometry.RingedSpace.inverseImageLiftOfHom_projection_eq_id _ _ rfl
 
 /-- The morphism `baseOpenInverseImageInv g j`, followed by `baseOpenInverseImageMap g j`, is the
 identity. -/
@@ -204,7 +206,7 @@ def baseOpenInverseImageIso :
 spaces. -/
 theorem arrowUnit_comp_eq :
     arrowUnit (g ≫ j) = arrowUnit g ≫ (baseOpenInverseImageIso g j).inv :=
-  (Category.id_comp _).symm.trans (inverseImageArrowUnit.naturality (baseOpenArrowHom g j))
+  (Category.id_comp _).symm.trans (AlgebraicGeometry.RingedSpace.inverseImageArrowUnit.naturality (baseOpenArrowHom g j))
 
 /-- **Restriction of scalars along `g ≫ j` is restriction of scalars along `g` followed by
 pullback along the comparison of inverse-image ringed spaces.** -/
@@ -286,12 +288,13 @@ along `g`, at the canonical certificate families. -/
 theorem isPerfectRelativeTo_baseOpen_iff [CompactSpace X.carrier] {f : X ⟶ S} (hf : g ≫ j = f)
     [Flat f] [LocallyOfFinitePresentation f] [Flat g] [LocallyOfFinitePresentation g]
     (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace)) :
-    f.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage S.toRingedSpace f.base)) E ↔
-      g.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
-        (RingedSpace.inverseImage W.toRingedSpace g.base)) E :=
+    (IsPerfectRelativeTo f (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage S.toRingedSpace f.base)) E) ↔
+      (IsPerfectRelativeTo g (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage W.toRingedSpace g.base)) E) :=
   and_congr Iff.rfl (locallyHasFiniteTorDimension_baseOpen_iff g j hf E)
 
 end AlgebraicGeometry.Scheme.Hom
 
 end
+end Stacks

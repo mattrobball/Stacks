@@ -49,8 +49,8 @@ namespace Stacks.EtaleCohomology
 attribute [local instance] HasDerivedCategory.standard
 
 variable (k : Type u) [Field k] [Fintype k] (Λ : Type) [CommRing Λ] [Finite Λ] (ψ : AddChar k Λ)
-  (B : BigEtaleSite.{u})
-  (p₀ : (finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
+  (B : AlgebraicGeometry.BigEtaleSite.{u})
+  (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor (affineLineOrigin k)).obj (cover k (Polynomial k) Polynomial.X))
 
 local notation "𝔸f" => affineLineStructureMap k
 
@@ -58,7 +58,7 @@ local notation "𝔸f" => affineLineStructureMap k
 `V = 𝔸¹_k` of `Stacks.EtaleCohomology.fourierNoPunctualSectionsDegreeZeroInput`, the unit of
 `id⁻¹ ⊣ id_*` being an isomorphism. -/
 theorem isZero_homology_zero_fourierTransform_of_isFiniteTypeLocallyConstant
-    (j : CompactificationOf (Over.mk 𝔸f)) (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
+    (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f)) (H : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k))))
     (hH : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
       (Spec (.of (Polynomial k))).smallEtaleTopology H) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ 0).obj
@@ -78,8 +78,8 @@ rank, `β : G ⟶ Q` an epimorphism with `Q` locally constant with finite values
 sheaf `I`, then `n • 𝟙 Q = 0`. -/
 theorem nsmul_id_eq_zero_of_nsmul_homology_one_fourierTransform_map_eq_comp
     (hT : FourierTwistNoConstantQuotientInput.{u}) (hψ : ∑ a : k, ψ a = 0)
-    (hq : IsUnit (Fintype.card k : Λ)) (j : CompactificationOf (Over.mk 𝔸f))
-    (jQ : CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
+    (hq : IsUnit (Fintype.card k : Λ)) (j : AlgebraicGeometry.CompactificationOf (Over.mk 𝔸f))
+    (jQ : AlgebraicGeometry.CompactificationOf (Over.mk (tripleProduct₂₃ 𝔸f 𝔸f 𝔸f ≫ pullback.snd 𝔸f 𝔸f)))
     (F : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))) (hF : IsLocallyFreeEtaleModule Λ F)
     {Q : EtaleModules.{u, 0} Λ (Spec (.of (Polynomial k)))}
     (β : (DerivedCategory.Plus.homologyFunctor _ 1).obj

@@ -43,19 +43,21 @@ gives that the kernel of `Q` is exactly the parasitic modules of `LQCoh^fbc(𝒪
 * [Stacks Project, Tag 076S](https://stacks.math.columbia.edu/tag/076S)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.QuasicoherentModule.forget_additive
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u v w
 
 namespace AlgebraicGeometry.Stack.FlatGroupoidPresentation
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} (P : FlatGroupoidPresentation 𝒳)
 
 section Coherator
@@ -176,3 +178,5 @@ theorem isZero_flatBaseChangeCoherator_obj_iff_parasitic
 end Exact
 
 end AlgebraicGeometry.Stack.FlatGroupoidPresentation
+end
+end Stacks

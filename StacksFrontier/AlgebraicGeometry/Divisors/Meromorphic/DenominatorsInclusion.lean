@@ -102,7 +102,7 @@ namespace CategoryTheory.Adjunction
 /-- The unit of an adjunction at `X` is a monomorphism as soon as the left adjoint is injective
 on morphisms with target `X`. Both conditions say that `u ↦ u ≫ unit` is injective, the
 hom-equivalence identifying that map with `F.map`. -/
-theorem mono_unit_app_of_map_injective {A B : Type*} [Category A] [Category B]
+theorem _root_.Stacks.CategoryTheory.Adjunction.mono_unit_app_of_map_injective {A B : Type*} [Category A] [Category B]
     {F : A ⥤ B} {G : B ⥤ A} (adj : F ⊣ G) (X : A)
     (h : ∀ (W : A) (p q : W ⟶ X), F.map p = F.map q → p = q) :
     Mono (adj.unit.app X) where
@@ -222,7 +222,7 @@ theorem mono_extendRestrictScalarsAdjunction_unit_app
     (L : SheafOfModules.{u} (commRingSheaf J A₁ h₁))
     (hinj : ∀ V, Function.Injective ((toExtendScalars J θ h₂ L.val).app V).hom) :
     Mono ((extendRestrictScalarsAdjunction J θ h₁ h₂).unit.app L) :=
-  Adjunction.mono_unit_app_of_map_injective _ L
+  CategoryTheory.Adjunction.mono_unit_app_of_map_injective _ L
     fun _ p q h => extendScalars_map_injective J θ h₁ h₂ hinj p q h
 
 /-- Over a sheaf `L`, local injectivity of the map into the sheafified extension of scalars is
@@ -354,7 +354,7 @@ theorem isLocallyInjective_of_mono_sheafify
             (𝟙 (Stacks.SheafOfModules.TensorSheafification.structureSheaf A₁ h₁).obj)).map
               ((Stacks.SheafOfModules.TensorSheafification.sheafify A₁ h₁).map f))) :=
     Presheaf.isLocallyInjective_of_injective J _
-      fun V => SheafOfModules.app_injective_of_mono hf V
+      fun V => CategoryTheory.SheafOfModules.app_injective_of_mono hf V
   have hnat := (Stacks.SheafOfModules.TensorSheafification.sheafifyAdjunction A₁ h₁).unit_naturality
     f
   have fac : (PresheafOfModules.toPresheaf
@@ -398,7 +398,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 monomorphism. -/
 lemma mono_ringModSheafHom (hθ : ∀ V : Cᵒᵖ, Function.Injective (θ.app V).hom) :
     Mono (ringModSheafHom J θ h₁ h₂) := by
-  refine SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
+  refine CategoryTheory.SheafOfModules.mono_of_forall_app_injective _ fun V a b hab => ?_
   refine hθ V ?_
   have ha : ((ringModHom θ).app V).hom a = (θ.app V).hom a := ringModHom_app_apply θ V a
   have hb : ((ringModHom θ).app V).hom b = (θ.app V).hom b := ringModHom_app_apply θ V b
@@ -490,40 +490,40 @@ variable (X : Scheme.{u})
 is a monomorphism: it is the unit of extension of scalars along the injection
 `𝒪_X ⟶ K_X`, and tensoring by an invertible module preserves that injectivity. It is injective
 on sections, `x ↦ 1 ⊗ x` being locally injective. -/
-theorem mono_toMeromorphicSectionSheafAsModule
+theorem _root_.Stacks.AlgebraicGeometry.mono_toMeromorphicSectionSheafAsModule
     (L : SheafOfModules.{u}
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf))
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) :
-    Mono (toMeromorphicSectionSheafAsModule X L) :=
-  SheafOfModules.mono_of_forall_app_injective _
+    Mono (Stacks.AlgebraicGeometry.toMeromorphicSectionSheafAsModule X L) :=
+  Stacks.CategoryTheory.SheafOfModules.mono_of_forall_app_injective _
     (Stacks.Sheaves.RingedToposModules.toExtendScalars_app_injective_of_isLocallyInjective
-      (Opens.grothendieckTopology X) X.toTotalQuotientSheaf.hom
+      (Opens.grothendieckTopology X) (Stacks.AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-        X.totalQuotientSheaf).property L
+        (Stacks.AlgebraicGeometry.Scheme.totalQuotientSheaf X)).property L
       (Stacks.Sheaves.RingedToposModules.isLocallyInjective_unitHom
-        (Opens.grothendieckTopology X) X.toTotalQuotientSheaf.hom
+        (Opens.grothendieckTopology X) (Stacks.AlgebraicGeometry.Scheme.toTotalQuotientSheaf X).hom
         (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
           X.sheaf).property
         (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X)
-          X.totalQuotientSheaf).property
-        L hL fun V => toTotalQuotientSheaf_app_injective X V.unop))
+          (Stacks.AlgebraicGeometry.Scheme.totalQuotientSheaf X)).property
+        L hL fun V => Stacks.AlgebraicGeometry.toTotalQuotientSheaf_app_injective X V.unop))
 
 /-- **Stacks Project, Tag 02P0**, injectivity of the ideal inclusion. For an invertible sheaf of
 modules `L` and a meromorphic section `s` of `L`, the ideal of denominators of `s` embeds in the
 structure sheaf. -/
 @[stacks 02P0 "inclusion is injective"]
-theorem denominatorIdeal_inclusion_mono
+theorem _root_.Stacks.AlgebraicGeometry.denominatorIdeal_inclusion_mono
     (L : SheafOfModules.{u}
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf))
-    (s : MeromorphicSection X.sheaf L)
-    (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
+    (s : Stacks.AlgebraicGeometry.MeromorphicSection X.sheaf L)
+    (hL : Stacks.AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj
       (Stacks.Sheaves.Differentials.ringSheaf (J := Opens.grothendieckTopology X) X.sheaf).property
         L) :
-    Mono (denominatorIdealι X L s) := by
-  have := mono_toMeromorphicSectionSheafAsModule X L hL
+    Mono (Stacks.AlgebraicGeometry.denominatorIdealι X L s) := by
+  have := Stacks.AlgebraicGeometry.mono_toMeromorphicSectionSheafAsModule X L hL
   exact pullback.fst_of_mono
 
 end AlgebraicGeometry

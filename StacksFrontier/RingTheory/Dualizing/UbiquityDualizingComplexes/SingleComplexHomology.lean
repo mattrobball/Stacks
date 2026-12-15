@@ -39,7 +39,8 @@ is fully faithful, so the hom-groups on the two sides correspond.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -133,3 +134,4 @@ public theorem hom_subsingleton_iff_derivedInternalHom_homology_isZero
 end
 
 end Dualizing
+end Stacks

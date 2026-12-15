@@ -58,9 +58,9 @@ universe u
 
 namespace Stacks.Chow
 
-open TopologicalSpace
+open _root_.TopologicalSpace
 
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 -- The stalk of an ideal sheaf at a point is `AlgebraicGeometry.IdealSheafData.stalk`
 -- (StacksFrontier/AlgebraicGeometry/Divisors/FittingIdeals/Basic.lean:63).
@@ -68,7 +68,7 @@ open scoped TensorProduct
 
 universe v w
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 
 private lemma ker_subscheme_stalkMap_eq_map_ideal
     {X : Scheme.{u}} (D : X.IdealSheafData) (U : X.affineOpens)
@@ -227,7 +227,7 @@ lemma ker_zeroScheme_stalkMap_of_frame
       (Stacks.Divisors.frameSections X L eU) _ rfl,
     Ideal.map_span, Set.image_singleton]
 
-open CategoryTheory.Limits Opposite
+open _root_.CategoryTheory.Limits Opposite
 lemma supportDim_quotSMulTop_eq_zero_of_dim_one
     {R M : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     [AddCommGroup M] [Module R M] [Module.Finite R M]
@@ -367,17 +367,17 @@ private lemma coe_support_reducedPointClosure {Y : Scheme.{u}} (y : Y) :
   simp [reducedPointClosure]
 
 lemma isIntegral_reducedPointClosure {Y : Scheme.{u}} (y : Y) :
-    IsIntegral (reducedPointClosure y).subscheme := by
+    AlgebraicGeometry.IsIntegral (reducedPointClosure y).subscheme := by
   let D := reducedPointClosure y
   have hsup := coe_support_reducedPointClosure y
-  have hred : IsReduced D.subscheme :=
-    Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+  have hred : AlgebraicGeometry.IsReduced D.subscheme :=
+    AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
   have hirr : IsIrreducible (Set.range D.subschemeι) := by
     rw [D.range_subschemeι, hsup]
     exact isIrreducible_singleton.closure
-  let : IsReduced D.subscheme := hred
+  let : AlgebraicGeometry.IsReduced D.subscheme := hred
   let : IrreducibleSpace D.subscheme :=
-    Scheme.IdealSheafData.irreducibleSpace_subscheme Y D hirr
+    AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme Y D hirr
   exact isIntegral_of_irreducibleSpace_of_isReduced D.subscheme
 
 private lemma point_is_generic_in_reducedPointClosure {Y : Scheme.{u}} (y : Y) :
@@ -399,7 +399,7 @@ private lemma point_is_generic_in_reducedPointClosure {Y : Scheme.{u}} (y : Y) :
   simp
 
 private lemma reducedPointClosure_genericPoint_map {Y : Scheme.{u}} (y : Y)
-    [IsIntegral (reducedPointClosure y).subscheme] :
+    [AlgebraicGeometry.IsIntegral (reducedPointClosure y).subscheme] :
     (reducedPointClosure y).subschemeι (genericPoint (reducedPointClosure y).subscheme) = y := by
   obtain ⟨z, hzy, hzgen⟩ := point_is_generic_in_reducedPointClosure y
   have hz : z = genericPoint (reducedPointClosure y).subscheme :=
@@ -408,7 +408,7 @@ private lemma reducedPointClosure_genericPoint_map {Y : Scheme.{u}} (y : Y)
 
 private theorem schemeDeltaDimension_eq_genericPoint_of_integral
     (C : ChowSituation.{u}) {X : Scheme.{u}}
-    (p : X ⟶ C.S) [LocallyOfFiniteType p] [IsIntegral X] :
+    (p : X ⟶ C.S) [LocallyOfFiniteType p] [AlgebraicGeometry.IsIntegral X] :
     schemeDeltaDimension C p =
       (relativeDimension C.dimensionFunction p (genericPoint X) : EInt) := by
   let W : irreducibleComponents X := ⟨Set.univ, by
@@ -442,7 +442,7 @@ private lemma cycle_reducedPointClosure_apply
       (reducedPointClosure x).subschemeι k).val y = if x = y then 1 else 0 := by
   classical
   let W := reducedPointClosure x
-  let : IsIntegral W.subscheme := isIntegral_reducedPointClosure x
+  let : AlgebraicGeometry.IsIntegral W.subscheme := isIntegral_reducedPointClosure x
   have hg : ∀ ξ : genericPoints W.subscheme, W.subschemeι ξ.val = x := by
     intro ξ
     have hξ : IsGenericPoint ξ.val (Set.univ : Set W.subscheme) := by
@@ -558,7 +558,7 @@ lemma gysinHomomorphism_eq_finsum_intersections
   classical
   let J := {y : X // α.val y ≠ 0}
   let W : J → X.IdealSheafData := fun y => reducedPointClosure y.val
-  have hW (y : J) : IsIntegral (W y).subscheme := isIntegral_reducedPointClosure y.val
+  have hW (y : J) : AlgebraicGeometry.IsIntegral (W y).subscheme := isIntegral_reducedPointClosure y.val
   have hd (y : J) : schemeDeltaDimension C ((W y).subschemeι ≫ p) =
       ((k + 1 : ℤ) : EInt) := by
     rw [reducedPointClosure_schemeDeltaDimension,
@@ -577,7 +577,7 @@ lemma gysinHomomorphism_eq_finsum_intersections
 
 theorem stalk_ker_closedImmersion
     {T Y : Scheme.{u}} (i : T ⟶ Y) [IsClosedImmersion i] (ξ : T) :
-    IdealSheafData.stalk i.ker (i ξ) =
+    AlgebraicGeometry.IdealSheafData.stalk i.ker (i ξ) =
       RingHom.ker (i.stalkMap ξ).hom := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hξU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (i ξ)) isOpen_univ

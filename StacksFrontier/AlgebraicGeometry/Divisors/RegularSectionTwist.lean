@@ -154,7 +154,7 @@ degree. Every integer tensor power of an invertible module is invertible
 (`Stacks.Algebraization.isInvertibleModule_tensorPowScheme`), so this is
 `AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible`. -/
 instance isCoherent_twistPow (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
-    [F.IsCoherent] (j : ℤ) : (twistPow L F j).IsCoherent :=
+    [(Root.SheafOfModules.IsCoherent F)] (j : ℤ) : (Root.SheafOfModules.IsCoherent (twistPow L F j)) :=
   haveI := Stacks.Algebraization.isInvertibleModule_tensorPowScheme X L j
   AlgebraicGeometry.SheafOfModules.isCoherent_tensorSheaf_of_isInvertible X F
     (Stacks.Algebraization.tensorPowScheme X L j)
@@ -163,8 +163,8 @@ instance isCoherent_twistPow (L F : X.Modules) [Stacks.Ample.IsInvertibleModule 
 implies quasi-coherence, and the twist is coherent by
 `Stacks.Divisors.isCoherent_twistPow`. -/
 instance isQuasicoherent_twistPow (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
-    [F.IsCoherent] (j : ℤ) : (twistPow L F j).IsQuasicoherent :=
-  _root_.isQuasicoherent_of_isCoherent (twistPow L F j)
+    [(Root.SheafOfModules.IsCoherent F)] (j : ℤ) : (twistPow L F j).IsQuasicoherent :=
+  isQuasicoherent_of_isCoherent (twistPow L F j)
 
 /-! ### Monicity and the short exact sequence -/
 
@@ -178,7 +178,7 @@ associated points of the *source* `F ⊗ L^{⊗ j}`, and `Stacks.Divisors.associ
 identifies those with the associated points of `F`, so the hypothesis can be — and is — stated
 about `Ass(F)` alone, with no reference to `j`. -/
 theorem mono_actionOf_of_forall_stalk_injective [AlgebraicGeometry.IsLocallyNoetherian X]
-    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [F.IsCoherent] (n j : ℤ)
+    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)] (n j : ℤ)
     (s : powSection L n)
     (hs : ∀ x ∈ associatedPoints F,
       Function.Injective (Stacks.ModuleStalk.mapFun (actionPow L F n j s) x)) :
@@ -200,14 +200,14 @@ theorem shortExact_actionOf_of_mono (L F : X.Modules) [Stacks.Ample.IsInvertible
     (n j : ℤ) (s : powSection L n) [Mono (actionPow L F n j s)] :
     (ShortComplex.mk (actionPow L F n j s) (cokernel.π (actionPow L F n j s))
       (by simp)).ShortExact :=
-  ShortComplex.shortExact_mk_cokernel_π (C := X.Modules) (actionPow L F n j s)
+  CategoryTheory.ShortComplex.shortExact_mk_cokernel_π (C := X.Modules) (actionPow L F n j s)
 
 /-- **The cokernel of multiplication by a global section of `L^{⊗ n}` is coherent.** The two
 twists it connects are coherent by `Stacks.Divisors.isCoherent_twistPow`, and coherent modules
 are closed under cokernels — [Stacks, Tag 01BY] (3). -/
 theorem isCoherent_cokernel_actionOf (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L]
-    [F.IsCoherent] (n j : ℤ) (s : powSection L n) :
-    (cokernel (actionPow L F n j s)).IsCoherent :=
+    [(Root.SheafOfModules.IsCoherent F)] (n j : ℤ) (s : powSection L n) :
+    (Root.SheafOfModules.IsCoherent (cokernel (actionPow L F n j s))) :=
   AlgebraicGeometry.CoherentAbelian.isCoherent_cokernel (R := X.ringCatSheaf)
     (actionPow L F n j s)
 
@@ -326,7 +326,7 @@ theorem actionPow_eq (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (n 
     actionPow L F n j s =
       (Invertible.tensorProductLeftUnitor X.presheaf
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) (twistPow L F j)).inv ≫
-        Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j) ≫
+        AlgebraicGeometry.Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j) ≫
           (actionTail L F n j).hom := rfl
 
 /-! ### The cokernel is a twist of one fixed module -/
@@ -358,15 +358,15 @@ of `s` to the cokernel of the multiplication. -/
 def cokernelActionPowIso (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] (n j : ℤ)
     (s : powSection L n) :
     cokernel (actionPow L F n j s) ≅
-      twistPow L (Scheme.Modules.tensorObj (cokernel (powSectionHom L n s)) F) j :=
+      twistPow L (AlgebraicGeometry.Scheme.Modules.tensorObj (cokernel (powSectionHom L n s)) F) j :=
   haveI := preservesFiniteColimits_tensorRightOf (twistPow L F j)
   have hcomm : actionPow L F n j s ≫ (actionTail L F n j).inv =
       (Invertible.tensorProductLeftUnitor X.presheaf
           (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) (twistPow L F j)).inv ≫
-        Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j) :=
+        AlgebraicGeometry.Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j) :=
     (Iso.comp_inv_eq _).2 ((actionPow_eq L F n j s).trans (Category.assoc _ _ _).symm)
   cokernel.mapIso (actionPow L F n j s)
-      (Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j))
+      (AlgebraicGeometry.Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j))
       (Invertible.tensorProductLeftUnitor X.presheaf
         (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) (twistPow L F j)).symm
       (actionTail L F n j).symm hcomm ≪≫
@@ -405,7 +405,7 @@ theorem bijective_stalkLinearMap_powSectionHom (L : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (n : ℤ) (s : powSection L n) {y : X}
     (hy : y ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L n)
       (AlgebraicGeometry.restrictTerminalTopEquiv _ s)) :
-    Function.Bijective (AlgebraicGeometry.stalkLinearMap _ _ (powSectionHom L n s) y) := by
+    Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ (powSectionHom L n s) y) := by
   have := Stacks.Algebraization.isInvertibleModule_tensorPowScheme X L n
   rw [show powSectionHom L n s = Stacks.EnriquesSeveriZariski.sectionHom _
     (AlgebraicGeometry.restrictTerminalTopEquiv _ s) from globalSectionHom_eq_sectionHom _ s]
@@ -417,26 +417,26 @@ theorem injective_stalkLinearMap_actionPow (L F : X.Modules)
     [Stacks.Ample.IsInvertibleModule X L] (n j : ℤ) (s : powSection L n) {y : X}
     (hy : y ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L n)
       (AlgebraicGeometry.restrictTerminalTopEquiv _ s)) :
-    Function.Injective (AlgebraicGeometry.stalkLinearMap _ _ (actionPow L F n j s) y) := by
+    Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ (actionPow L F n j s) y) := by
   set u := (Invertible.tensorProductLeftUnitor X.presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) (twistPow L F j)).inv with hu'
-  set v := Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j) with hv'
+  set v := AlgebraicGeometry.Scheme.Modules.tensorRightMap (powSectionHom L n s) (twistPow L F j) with hv'
   have hiso : ∀ {A B : X.Modules} (e : A ≅ B),
-      Function.Bijective (AlgebraicGeometry.stalkLinearMap _ _ e.hom y) := fun e =>
+      Function.Bijective (Root.AlgebraicGeometry.stalkLinearMap _ _ e.hom y) := fun e =>
     Stacks.EnriquesSeveriZariski.bijective_stalkLinearMap_of_inverse _ _
       e.hom_inv_id e.inv_hom_id y
   have hu := hiso (Invertible.tensorProductLeftUnitor X.presheaf
     (Stacks.SheafInternalHom.isSheaf_structureRingPresheaf X) (twistPow L F j)).symm
   have hw := hiso (actionTail L F n j)
-  have hv : Function.Injective (AlgebraicGeometry.stalkLinearMap _ _ v y) :=
+  have hv : Function.Injective (Root.AlgebraicGeometry.stalkLinearMap _ _ v y) :=
     AlgebraicGeometry.injective_stalkLinearMap_tensorRightMap _ _ y
       (bijective_stalkLinearMap_powSectionHom L n s hy)
-  have key : ∀ z, AlgebraicGeometry.stalkLinearMap _ _ (actionPow L F n j s) y z =
-      AlgebraicGeometry.stalkLinearMap _ _ (actionTail L F n j).hom y
-        (AlgebraicGeometry.stalkLinearMap _ _ v y
-          (AlgebraicGeometry.stalkLinearMap _ _ u y z)) := fun z =>
-    (Scheme.Modules.stalkLinearMap_comp u (v ≫ (actionTail L F n j).hom) y z).trans
-      (Scheme.Modules.stalkLinearMap_comp v (actionTail L F n j).hom y _)
+  have key : ∀ z, Root.AlgebraicGeometry.stalkLinearMap _ _ (actionPow L F n j s) y z =
+      Root.AlgebraicGeometry.stalkLinearMap _ _ (actionTail L F n j).hom y
+        (Root.AlgebraicGeometry.stalkLinearMap _ _ v y
+          (Root.AlgebraicGeometry.stalkLinearMap _ _ u y z)) := fun z =>
+    (AlgebraicGeometry.Scheme.Modules.stalkLinearMap_comp u (v ≫ (actionTail L F n j).hom) y z).trans
+      (AlgebraicGeometry.Scheme.Modules.stalkLinearMap_comp v (actionTail L F n j).hom y _)
   exact fun a b hab =>
     hu.injective (hv (hw.injective ((key a).symm.trans (hab.trans (key b)))))
 
@@ -445,7 +445,7 @@ point of `ℱ` is a monomorphism**, in every twist degree.  This discharges the 
 `Stacks.Divisors.mono_actionOf_of_forall_stalk_injective`, which was left open when that
 criterion was stated. -/
 theorem mono_actionPow_of_nonvanishing [AlgebraicGeometry.IsLocallyNoetherian X]
-    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [F.IsCoherent] (n j : ℤ)
+    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)] (n j : ℤ)
     (s : powSection L n)
     (hs : ∀ x ∈ associatedPoints F,
       x ∈ Stacks.Ample.nonvanishingLocus (Stacks.Algebraization.tensorPowScheme X L n)
@@ -468,7 +468,7 @@ linearly isomorphic. -/
 theorem depth_stalk_tensorObj_eq (F A : X.Modules) [hA : Stacks.Ample.IsInvertibleModule X A]
     (y : X) :
     Module.depth (X.presheaf.stalk y) (IsLocalRing.maximalIdeal (X.presheaf.stalk y))
-        ((Scheme.Modules.tensorObj F A).presheaf.stalk y) =
+        ((AlgebraicGeometry.Scheme.Modules.tensorObj F A).presheaf.stalk y) =
       Module.depth (X.presheaf.stalk y) (IsLocalRing.maximalIdeal (X.presheaf.stalk y))
         (F.presheaf.stalk y) :=
   have : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property A :=
@@ -491,7 +491,7 @@ depth at least two.**  The stalks of the short exact sequence of
 the local ring, whose two outer terms have the depth of `ℱ_y`; the middle inequality of
 [Stacks, Tag 00LX] then gives `depth ≥ min(2, 2 - 1) = 1` for the quotient. -/
 theorem one_le_depth_stalk_cokernel_actionPow [AlgebraicGeometry.IsLocallyNoetherian X]
-    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [F.IsCoherent] (n j : ℤ)
+    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)] (n j : ℤ)
     (s : powSection L n) (hmono : Mono (actionPow L F n j s)) {y : X}
     (h2 : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (F.presheaf.stalk y)) :
@@ -524,13 +524,13 @@ theorem one_le_depth_stalk_cokernel_actionPow [AlgebraicGeometry.IsLocallyNoethe
 `ℱ` has depth at least two at every closed point.  This is the hypothesis of
 [Stacks, Tag 0FD7] for the cokernel. -/
 theorem notMem_associatedPoints_cokernel_actionPow [AlgebraicGeometry.IsLocallyNoetherian X]
-    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [F.IsCoherent] (n j : ℤ)
+    (L F : X.Modules) [Stacks.Ample.IsInvertibleModule X L] [(Root.SheafOfModules.IsCoherent F)] (n j : ℤ)
     (s : powSection L n) (hmono : Mono (actionPow L F n j s)) {y : X}
     (h2 : (2 : ℕ∞) ≤ Module.depth (X.presheaf.stalk y)
       (IsLocalRing.maximalIdeal (X.presheaf.stalk y)) (F.presheaf.stalk y)) :
     y ∉ associatedPoints (cokernel (actionPow L F n j s)) :=
-  have := isCoherent_cokernel_actionOf L F n j s
-  notMem_associatedPoints_of_one_le_depth _ y
+  @notMem_associatedPoints_of_one_le_depth X (cokernel (actionPow L F n j s))
+    (isCoherent_cokernel_actionOf L F n j s) y
     (one_le_depth_stalk_cokernel_actionPow L F n j s hmono h2)
 
 end Stacks.Divisors

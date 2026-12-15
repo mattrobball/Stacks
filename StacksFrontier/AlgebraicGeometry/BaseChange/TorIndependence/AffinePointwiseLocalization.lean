@@ -32,9 +32,11 @@ localizations `R ⟶ R₁`, `A ⟶ A₁`, `C ⟶ C₁` of `R`-algebras over `R�
 
 @[expose] public noncomputable section
 
+namespace Stacks
 universe u
 
 namespace IsLocalizedModule
+open scoped _root_.IsLocalizedModule
 
 /-- For submonoids `T ≤ V`, the composite of a localization at `T` and a localization at `V` is a
 localization at `V`. -/
@@ -171,6 +173,7 @@ theorem iff_of_exists_mul_mem {R M N : Type u} [CommRing R] [AddCommGroup M] [Mo
 end IsLocalizedModule
 
 namespace IsLocalization
+open scoped _root_.IsLocalization
 
 open scoped TensorProduct
 
@@ -314,3 +317,4 @@ theorem isLocalization_tensorLocalizationMap (U : Submonoid R) [IsLocalization U
 
 end IsLocalization
 
+end Stacks

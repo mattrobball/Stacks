@@ -34,9 +34,10 @@ through:
 * [Stacks Project, Tag 0B1T](https://stacks.math.columbia.edu/tag/0B1T)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory Limits TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory Limits _root_.TopologicalSpace
 
 universe u
 
@@ -159,3 +160,4 @@ end ProjectiveSpaceOfModule
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,13 +51,15 @@ property that respects isomorphisms, with no local-at-source hypothesis.
 * [Stacks Project, Tag 0GS2](https://stacks.math.columbia.edu/tag/0GS2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (A : Type u) [CommRing A] (I : Ideal A)
 
@@ -66,22 +68,22 @@ variable (A : Type u) [CommRing A] (I : Ideal A)
 /-- The quotient map `Spec (A ⧸ I) ⟶ Spec A` is a closed immersion, because
 `Ideal.Quotient.mk I` is surjective. -/
 theorem isClosedImmersion_specMap_quotientMk :
-    IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
-  IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+    AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
+  AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 /-- The quotient map `Spec (A ⧸ I) ⟶ Spec A` is a monomorphism. -/
 theorem mono_specMap_quotientMk :
-    Mono (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
+    Mono (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))) :=
   have := isClosedImmersion_specMap_quotientMk A I
   inferInstance
 
 /-- **The closed fibre of a morphism factoring through `Spec (A ⧸ I)` is the scheme itself.** The
 first projection of the pullback of `h ≫ q` along `q` is an isomorphism, since `q` is a
 monomorphism. -/
-theorem isIso_pullback_fst_of_factorsThrough_quotient {X : Scheme.{u}}
-    (h : X ⟶ Spec (.of (A ⧸ I))) :
-    IsIso (pullback.fst (h ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) :=
+theorem isIso_pullback_fst_of_factorsThrough_quotient {X : AlgebraicGeometry.Scheme.{u}}
+    (h : X ⟶ AlgebraicGeometry.Spec (.of (A ⧸ I))) :
+    IsIso (pullback.fst (h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))) :=
   have := mono_specMap_quotientMk A I
   inferInstance
 
@@ -91,11 +93,11 @@ closed fibre of `f` is an equivalence on finite étale covers.
 
 The closed fibre of such an `f` is `X` itself, so this uses neither properness of `f` nor
 henselianness of the pair; when `h` is proper, `f` is proper and need not be finite. -/
-theorem isEquivalence_finiteEtaleBaseChange_of_factorsThrough_quotient {X : Scheme.{u}}
-    (h : X ⟶ Spec (.of (A ⧸ I))) :
+theorem isEquivalence_finiteEtaleBaseChange_of_factorsThrough_quotient {X : AlgebraicGeometry.Scheme.{u}}
+    (h : X ⟶ AlgebraicGeometry.Spec (.of (A ⧸ I))) :
     (finiteEtaleBaseChange
-      (pullback.fst (h ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence :=
+      (pullback.fst (h ≫ AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))
+        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I))))).IsEquivalence :=
   have := isIso_pullback_fst_of_factorsThrough_quotient A I h
   isEquivalence_finiteEtaleBaseChange_of_isIso _
 
@@ -105,8 +107,8 @@ theorem isEquivalence_finiteEtaleBaseChange_of_factorsThrough_quotient {X : Sche
 If every point of `X` specializes into the image of `g : X₀ ⟶ X` and `V` is an open subscheme
 containing that image, then `V.ι` is an isomorphism, so `P (V.ι ≫ f)` and `P f` say the same
 thing. -/
-theorem of_restrict_opens_of_forall_exists_specializes {P : MorphismProperty Scheme.{u}}
-    [P.RespectsIso] {X X₀ Y : Scheme.{u}} (g : X₀ ⟶ X)
+theorem of_restrict_opens_of_forall_exists_specializes {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    [P.RespectsIso] {X X₀ Y : AlgebraicGeometry.Scheme.{u}} (g : X₀ ⟶ X)
     (hsp : ∀ x : X, ∃ x' ∈ Set.range g.base, x ⤳ x') (V : X.Opens)
     (hV : Set.range g.base ⊆ Set.range V.ι.base) (f : X ⟶ Y) (hf : P (V.ι ≫ f)) : P f := by
   have : IsIso V.ι := isIso_opens_ι_of_forall_exists_specializes g hsp V hV
@@ -118,17 +120,18 @@ the algebraized morphism is étale at the points of the closed fibre, hence on a
 containing it, and every point of a scheme proper over a henselian pair specializes into the closed
 fibre. -/
 theorem etale_of_etale_restrict_of_isProper_of_henselianPair (hI : HenselianPair A I)
-    {U : Scheme.{u}} (p : U ⟶ Spec (.of A)) [IsProper p] (V : U.Opens)
+    {U : AlgebraicGeometry.Scheme.{u}} (p : U ⟶ AlgebraicGeometry.Spec (.of A)) [AlgebraicGeometry.IsProper p] (V : U.Opens)
     (hV : Set.range
-        (pullback.fst p (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base
+        (pullback.fst p (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)))).base
       ⊆ Set.range V.ι.base)
-    {X : Scheme.{u}} (f : U ⟶ X) (hf : Etale (V.ι ≫ f)) : Etale f :=
-  let _ : MorphismProperty.RespectsIso (@Etale : MorphismProperty Scheme.{u}) :=
-    (HasRingHomProperty.instIsZariskiLocalAtSource (P := @Etale)
+    {X : AlgebraicGeometry.Scheme.{u}} (f : U ⟶ X) (hf : AlgebraicGeometry.Etale (V.ι ≫ f)) : AlgebraicGeometry.Etale f :=
+  let _ : MorphismProperty.RespectsIso (@AlgebraicGeometry.Etale : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
+    (AlgebraicGeometry.HasRingHomProperty.instIsZariskiLocalAtSource (P := @AlgebraicGeometry.Etale)
       (Q := RingHom.Etale)).toRespects
-  of_restrict_opens_of_forall_exists_specializes (P := @Etale) _
+  of_restrict_opens_of_forall_exists_specializes (P := @AlgebraicGeometry.Etale) _
     (exists_specializes_mem_range_pullback_fst_of_isProper A hI.le_jacobson p) V hV f hf
 
 end AlgebraicGeometry
 
 end
+end Stacks

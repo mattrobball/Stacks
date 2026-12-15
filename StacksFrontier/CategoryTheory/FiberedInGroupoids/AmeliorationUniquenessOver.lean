@@ -47,11 +47,13 @@ over `𝒴` by Stacks 003Z (2).
 
 @[expose] public section
 
-open CategoryTheory
+namespace Stacks
+open _root_.CategoryTheory
 
 universe v₁ v₂ v₃ v₄ v₅ u₁ u₂ u₃ u₄ u₅
 
 namespace CategoryTheory.Functor.IsFiberedInGroupoids
+open scoped _root_.CategoryTheory.Functor
 
 variable {𝒞 : Type u₁} [Category.{v₁} 𝒞]
     {𝒳 : Type u₂} [Category.{v₂} 𝒳]
@@ -94,8 +96,8 @@ private theorem isHomLift_id_of_eqToHom {𝒮 : Type*} {𝒟 : Type*} [Category 
 groupoids is an equivalence over the base (Stacks 003Z (2)), packaged as
 `Functor.IsEquivalenceOver`. -/
 private theorem nonempty_isEquivalenceOver {S : Type*} {S' : Type*} [Category S] [Category S']
-    {C : Type*} [Category C] {p : S ⥤ C} {p' : S' ⥤ C} (hp : p.IsFiberedInGroupoids)
-    (hp' : p'.IsFiberedInGroupoids) (G : S ⥤ S') (hG : G ⋙ p' = p) (hGe : G.IsEquivalence) :
+    {C : Type*} [Category C] {p : S ⥤ C} {p' : S' ⥤ C} (hp : (IsFiberedInGroupoids p))
+    (hp' : (IsFiberedInGroupoids p')) (G : S ⥤ S') (hG : G ⋙ p' = p) (hGe : G.IsEquivalence) :
     Nonempty (IsEquivalenceOver p p' G) := by
   obtain ⟨K, hK, η, ε, hη, hε⟩ := isEquivalence_over p p' hp hp' G hG hGe
   exact ⟨{
@@ -112,21 +114,21 @@ functor `h : 𝒵 ⥤ 𝒳'` with `h ⋙ f = g` strictly, and an isomorphism `ε
 component at `z` lies over `γ.hom.app z`. The component at `z` is a lift of `γ.hom.app z` to
 `h₀.obj z`; it is strongly cartesian over an isomorphism, hence an isomorphism. -/
 theorem exists_comp_eq_of_iso {𝒵 : Type*} [Category 𝒵] {f : 𝒳' ⥤ 𝒴}
-    (hf : f.IsFiberedInGroupoids) (h₀ : 𝒵 ⥤ 𝒳') {g : 𝒵 ⥤ 𝒴} (γ : g ≅ h₀ ⋙ f) :
+    (hf : (IsFiberedInGroupoids f)) (h₀ : 𝒵 ⥤ 𝒳') {g : 𝒵 ⥤ 𝒴} (γ : g ≅ h₀ ⋙ f) :
     ∃ (h : 𝒵 ⥤ 𝒳') (_ : h ⋙ f = g) (ε : h ≅ h₀),
       ∀ z, f.IsHomLift (γ.hom.app z) (ε.hom.app z) := by
   choose y φ hφ using fun z => hf.exists_lift (γ.hom.app z) (h₀.obj z) rfl
   have hiso (z : 𝒵) : IsIso (φ z) := by
     have := hφ z
     have := hf.isStronglyCartesian_homLift (γ.hom.app z) (φ z)
-    exact IsStronglyCartesian.isIso_of_base_isIso f (γ.hom.app z) (φ z)
+    exact Functor.IsStronglyCartesian.isIso_of_base_isIso f (γ.hom.app z) (φ z)
   have hy (z : 𝒵) : f.obj (y z) = g.obj z := by
     have := hφ z
     exact IsHomLift.domain_eq f (γ.hom.app z) (φ z)
   have hmap (z : 𝒵) : f.map (φ z) = eqToHom (hy z) ≫ γ.hom.app z := by
     have := hφ z
     simpa using IsHomLift.fac' f (γ.hom.app z) (φ z)
-  refine ⟨h₀.copyObj y fun z => (asIso (φ z)).symm, Functor.ext hy fun z z' m => ?_,
+  refine ⟨h₀.copyObj y fun z => (asIso (φ z)).symm, CategoryTheory.Functor.ext hy fun z z' m => ?_,
     (h₀.isoCopyObj y fun z => (asIso (φ z)).symm).symm, fun z => ?_⟩
   · have hnat := NatIso.naturality_2 γ m
     simp only [Functor.comp_map] at hnat
@@ -145,7 +147,7 @@ at `x` lies, for `f`, over `β.hom.app x ≫ α.inv.app x`. The equivalence `e` 
 supplies the quasi-inverse; its triangle identity is what the lift condition rests on. -/
 theorem exists_comp_eq_isEquivalence_of_iso (F : 𝒳 ⥤ 𝒴) (a : 𝒳 ⥤ 𝒳') (b : 𝒳 ⥤ 𝒳'')
     (e : 𝒳 ≌ 𝒳'') (heb : e.functor = b) (f : 𝒳' ⥤ 𝒴) (g : 𝒳'' ⥤ 𝒴) [a.IsEquivalence]
-    (hf : f.IsFiberedInGroupoids) (α : a ⋙ f ≅ F) (β : b ⋙ g ≅ F) :
+    (hf : (IsFiberedInGroupoids f)) (α : a ⋙ f ≅ F) (β : b ⋙ g ≅ F) :
     ∃ (h : 𝒳'' ⥤ 𝒳') (_ : h ⋙ f = g) (_ : h.IsEquivalence) (θ : b ⋙ h ≅ a),
       ∀ x, f.IsHomLift (β.hom.app x ≫ α.inv.app x) (θ.hom.app x) := by
   subst heb
@@ -192,20 +194,20 @@ The fibredness of `p` and `q` and the equation `F ⋙ q = p` are part of the set
 source and are not used by the proof. -/
 @[stacks 06N8 "first claim: an equivalence h over 𝒴 with h ∘ b ≅ a over 𝒞"]
 theorem amelioration_unique_isEquivalenceOver {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞} {p' : 𝒳' ⥤ 𝒞}
-    {p'' : 𝒳'' ⥤ 𝒞} (_hp : p.IsFiberedInGroupoids) (_hq : q.IsFiberedInGroupoids)
+    {p'' : 𝒳'' ⥤ 𝒞} (_hp : (IsFiberedInGroupoids p)) (_hq : (IsFiberedInGroupoids q))
     (F : 𝒳 ⥤ 𝒴) (_hF : F ⋙ q = p)
     (a : 𝒳 ⥤ 𝒳') (b : 𝒳 ⥤ 𝒳'') (_ha : a ⋙ p' = p) (_hb : b ⋙ p'' = p)
     (ea : IsEquivalenceOver p p' a) (eb : IsEquivalenceOver p p'' b)
     (f : 𝒳' ⥤ 𝒴) (g : 𝒳'' ⥤ 𝒴) (hfq : f ⋙ q = p') (_hgq : g ⋙ q = p'')
-    (hf : f.IsFiberedInGroupoids) (hg : g.IsFiberedInGroupoids)
+    (hf : (IsFiberedInGroupoids f)) (hg : (IsFiberedInGroupoids g))
     (α : a ⋙ f ≅ F) (hα : IsVerticalNatTrans q α.hom)
     (β : b ⋙ g ≅ F) (hβ : IsVerticalNatTrans q β.hom) :
     ∃ (h : 𝒳'' ⥤ 𝒳') (_ : h ⋙ f = g) (_ : Nonempty (IsEquivalenceOver g f h))
       (θ : b ⋙ h ≅ a), IsVerticalNatTrans p' θ.hom := by
   have : a.IsEquivalence :=
-    (Equivalence.mk a ea.inv ea.unitIso.symm ea.counitIso).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk a ea.inv ea.unitIso.symm ea.counitIso).isEquivalence_functor
   have : b.IsEquivalence :=
-    (Equivalence.mk b eb.inv eb.unitIso.symm eb.counitIso).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk b eb.inv eb.unitIso.symm eb.counitIso).isEquivalence_functor
   obtain ⟨h, hh, he, θ, hθ⟩ :=
     exists_comp_eq_isEquivalence_of_iso F a b b.asEquivalence rfl f g hf α β
   refine ⟨h, hh, nonempty_isEquivalenceOver hg hf h hh he, θ, fun x => ?_⟩
@@ -234,19 +236,19 @@ The fibredness of `p` and `q`, the equation `F ⋙ q = p`, and the remaining equ
 are part of the setting of the source and are not used by the proof. -/
 @[stacks 06N8 "second claim: if the diagram commutes, h ∘ b ≅ a over 𝒴"]
 theorem amelioration_unique_isEquivalenceOver_of_comp_eq {p : 𝒳 ⥤ 𝒞} {q : 𝒴 ⥤ 𝒞}
-    {p' : 𝒳' ⥤ 𝒞} {p'' : 𝒳'' ⥤ 𝒞} (_hp : p.IsFiberedInGroupoids)
-    (_hq : q.IsFiberedInGroupoids) (F : 𝒳 ⥤ 𝒴) (_hF : F ⋙ q = p)
+    {p' : 𝒳' ⥤ 𝒞} {p'' : 𝒳'' ⥤ 𝒞} (_hp : (IsFiberedInGroupoids p))
+    (_hq : (IsFiberedInGroupoids q)) (F : 𝒳 ⥤ 𝒴) (_hF : F ⋙ q = p)
     (a : 𝒳 ⥤ 𝒳') (b : 𝒳 ⥤ 𝒳'') (_ha : a ⋙ p' = p) (_hb : b ⋙ p'' = p)
     (ea : IsEquivalenceOver p p' a) (eb : IsEquivalenceOver p p'' b)
     (f : 𝒳' ⥤ 𝒴) (g : 𝒳'' ⥤ 𝒴) (hfq : f ⋙ q = p') (_hgq : g ⋙ q = p'')
-    (hf : f.IsFiberedInGroupoids) (hg : g.IsFiberedInGroupoids)
+    (hf : (IsFiberedInGroupoids f)) (hg : (IsFiberedInGroupoids g))
     (hα : a ⋙ f = F) (hβ : b ⋙ g = F) :
     ∃ (h : 𝒳'' ⥤ 𝒳') (_ : h ⋙ f = g) (_ : Nonempty (IsEquivalenceOver g f h))
       (θ : b ⋙ h ≅ a), IsVerticalNatTrans f θ.hom ∧ IsVerticalNatTrans p' θ.hom := by
   have : a.IsEquivalence :=
-    (Equivalence.mk a ea.inv ea.unitIso.symm ea.counitIso).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk a ea.inv ea.unitIso.symm ea.counitIso).isEquivalence_functor
   have : b.IsEquivalence :=
-    (Equivalence.mk b eb.inv eb.unitIso.symm eb.counitIso).isEquivalence_functor
+    (CategoryTheory.Equivalence.mk b eb.inv eb.unitIso.symm eb.counitIso).isEquivalence_functor
   obtain ⟨h, hh, he, θ, hθ⟩ :=
     exists_comp_eq_isEquivalence_of_iso F a b b.asEquivalence rfl f g hf (eqToIso hα)
       (eqToIso hβ)
@@ -265,3 +267,4 @@ theorem amelioration_unique_isEquivalenceOver_of_comp_eq {p : 𝒳 ⥤ 𝒞} {q 
   exact isHomLift_comp_id f q (f.map (θ.hom.app x)) (θ.hom.app x)
 
 end CategoryTheory.Functor.IsFiberedInGroupoids
+end Stacks

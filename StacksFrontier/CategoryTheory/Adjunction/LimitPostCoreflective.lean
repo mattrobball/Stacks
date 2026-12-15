@@ -20,13 +20,15 @@ exactly when `lim (F ⋙ L)` lies in the essential image of `L`.
   when the limit of `F ⋙ L` lies in its essential image.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
-open Limits
+open _root_.CategoryTheory.Limits
 
-variable {C D J : Type*} [Category C] [Category D] [Category J] {L : C ⥤ D} {R : D ⥤ C}
+variable {C D J : Type*} [CategoryTheory.Category C] [CategoryTheory.Category D] [CategoryTheory.Category J] {L : C ⥤ D} {R : D ⥤ C}
 
 /-- **A fully faithful left adjoint commutes with a limit landing in its essential image.** Let
 `L ⊣ R` with `L` fully faithful, and let `F : J ⥤ C` have a limit such that `F ⋙ L` has a limit
@@ -34,22 +36,23 @@ preserved by `R`. If `lim (F ⋙ L)` lies in the essential image of `L`, the com
 `L (lim F) ⟶ lim (F ⋙ L)` is an isomorphism. -/
 theorem Adjunction.isIso_limit_post_of_mem_essImage (adj : L ⊣ R) [L.Full] [L.Faithful]
     (F : J ⥤ C) [HasLimit F] [HasLimit (F ⋙ L)] [PreservesLimit (F ⋙ L) R]
-    (hmem : L.essImage (limit (F ⋙ L))) : IsIso (limit.post F L) := by
-  have : IsIso (adj.counit.app (limit (F ⋙ L))) :=
+    (hmem : L.essImage (limit (F ⋙ L))) : CategoryTheory.IsIso (limit.post F L) := by
+  have : CategoryTheory.IsIso (adj.counit.app (limit (F ⋙ L))) :=
     (adj.isIso_counit_app_iff_mem_essImage).mpr hmem
   let e : limit F ≅ limit ((F ⋙ L) ⋙ R) :=
-    HasLimit.isoOfNatIso (F.rightUnitor.symm ≪≫ Functor.isoWhiskerLeft F (asIso adj.unit))
+    HasLimit.isoOfNatIso (F.rightUnitor.symm ≪≫ CategoryTheory.Functor.isoWhiskerLeft F (CategoryTheory.asIso adj.unit))
   have hφ : adj.homEquiv _ _ (limit.post F L) =
-      e.hom ≫ (preservesLimitIso R (F ⋙ L)).inv := by
-    rw [Iso.eq_comp_inv]
+      e.hom ≫ (CategoryTheory.preservesLimitIso R (F ⋙ L)).inv := by
+    rw [CategoryTheory.Iso.eq_comp_inv]
     ext j
-    rw [Category.assoc, preservesLimitIso_hom_π, ← adj.homEquiv_naturality_right, limit.post_π,
-      Adjunction.homEquiv_unit, HasLimit.isoOfNatIso_hom_π]
+    rw [CategoryTheory.Category.assoc, CategoryTheory.preservesLimitIso_hom_π, ← adj.homEquiv_naturality_right, limit.post_π,
+      CategoryTheory.Adjunction.homEquiv_unit, HasLimit.isoOfNatIso_hom_π]
     simp
-  have : IsIso (adj.homEquiv _ _ (limit.post F L)) := by rw [hφ]; infer_instance
-  rw [← (adj.homEquiv _ _).symm_apply_apply (limit.post F L), Adjunction.homEquiv_counit]
+  have : CategoryTheory.IsIso (adj.homEquiv _ _ (limit.post F L)) := by rw [hφ]; infer_instance
+  rw [← (adj.homEquiv _ _).symm_apply_apply (limit.post F L), CategoryTheory.Adjunction.homEquiv_counit]
   infer_instance
 
 end CategoryTheory
 
 end
+end Stacks

@@ -87,9 +87,10 @@ The final `rfl` of each proof crosses `(tensorRight L).obj K` versus
 tactic crosses that.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Category Limits MonoidalCategory
+open _root_.CategoryTheory Category Limits MonoidalCategory
 open Functor.LaxMonoidal Functor.OplaxMonoidal
 
 universe v v' u u'
@@ -97,6 +98,7 @@ universe v v' u u'
 /-! ### The tensor product of cochain complexes commutes with the shift in each variable -/
 
 namespace CochainComplex.Monoidal
+open scoped _root_.CochainComplex
 
 variable {E : Type u} [Category.{v} E] [MonoidalCategory E] [Preadditive E] [HasZeroObject E]
   [(curriedTensor E).Additive] [∀ X₁ : E, ((curriedTensor E).obj X₁).Additive]
@@ -136,6 +138,7 @@ end CochainComplex.Monoidal
 /-! ### The tensorator of a degreewise monoidal functor -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 variable {C : Type u} {D : Type u'} [Category.{v} C] [Category.{v'} D]
   [MonoidalCategory C] [MonoidalCategory D] [Preadditive C] [Preadditive D]
@@ -183,13 +186,13 @@ of the degreewise functor carries a sign, so this is
 shifted pair moved to the other side of the equation. -/
 theorem commShift_μNatTransFst_mapHomologicalComplex (L : CochainComplex C ℤ) :
     NatTrans.CommShift
-      (μNatTransFst (F.mapHomologicalComplex (ComplexShape.up ℤ)) L) ℤ := by
+      (LaxMonoidal.μNatTransFst (F.mapHomologicalComplex (ComplexShape.up ℤ)) L) ℤ := by
   constructor
   intro a
   apply NatTrans.ext
   funext K
   dsimp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.comp_obj, μNatTransFst_app]
+    Functor.comp_obj, LaxMonoidal.μNatTransFst_app]
   rw [Functor.commShiftIso_comp_hom_app, Functor.commShiftIso_comp_hom_app]
   have hV : HomologicalComplex.mapBifunctorMap
         (((F.mapHomologicalComplex (ComplexShape.up ℤ)).commShiftIso a).hom.app K)
@@ -222,13 +225,13 @@ the square and passes through `F.map`, so after it cancels the statement is
 the shifted pair moved across. -/
 theorem commShift_μNatTransSnd_mapHomologicalComplex (K : CochainComplex C ℤ) :
     NatTrans.CommShift
-      (μNatTransSnd (F.mapHomologicalComplex (ComplexShape.up ℤ)) K) ℤ := by
+      (LaxMonoidal.μNatTransSnd (F.mapHomologicalComplex (ComplexShape.up ℤ)) K) ℤ := by
   constructor
   intro a
   apply NatTrans.ext
   funext L
   dsimp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
-    Functor.comp_obj, μNatTransSnd_app]
+    Functor.comp_obj, LaxMonoidal.μNatTransSnd_app]
   rw [Functor.commShiftIso_comp_hom_app, Functor.commShiftIso_comp_hom_app]
   have hV : HomologicalComplex.mapBifunctorMap
         (𝟙 ((F.mapHomologicalComplex (ComplexShape.up ℤ)).obj K))
@@ -265,3 +268,4 @@ instance mapHomologicalComplexLaxMonoidalCommShift :
 end CategoryTheory.Functor
 
 end
+end Stacks

@@ -45,27 +45,29 @@ ringed spaces.
 * [Stacks Project, Tag 0CCW](https://stacks.math.columbia.edu/tag/0CCW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks Project, Tag 0CCK.** A nonconstant morphism of curves over a field is flat if the
 target curve is normal. -/
 @[stacks 0CCK]
 lemma isFlat_of_nonconstant_of_isNormal
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k pX] [IsCurve k pY]
     (f : X ⟶ Y) (_hf : f ≫ pY = pX) (hnonconstant : (Set.range f).Nontrivial)
     [IsNormal Y] :
     IsFlat f.toLRSHom.toShHom := by
-  have : JacobsonSpace Y := LocallyOfFiniteType.jacobsonSpace pY
+  have : JacobsonSpace Y := AlgebraicGeometry.LocallyOfFiniteType.jacobsonSpace pY
   have hinjAll : ∀ x : X, Function.Injective (f.stalkMap x) :=
-    ((tfae_isDominant_of_isIntegral f).out 1 6).mp (IsDominant.mk
+    ((tfae_isDominant_of_isIntegral f).out 1 6).mp (AlgebraicGeometry.IsDominant.mk
       (Stacks.Topology.Dimension.denseRange_of_nontrivial_of_topologicalKrullDim_eq_one
         f f.continuous hnonconstant
         (IsCurve.topologicalKrullDim_eq_one (k := k) (f := pY))))
@@ -103,12 +105,12 @@ it is flat by `AlgebraicGeometry.isFlat_of_nonconstant_of_isNormal`, and smoothn
 along a flat surjection. -/
 @[stacks 0CCW]
 theorem smooth_of_surjective_of_isNormal
-    {k : Type u} [Field k] {X Y : Scheme.{u}}
-    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
+    {k : Type u} [Field k] {X Y : AlgebraicGeometry.Scheme.{u}}
+    (pX : X ⟶ AlgebraicGeometry.Spec (.of k)) (pY : Y ⟶ AlgebraicGeometry.Spec (.of k))
     [IsCurve k pX] [IsCurve k pY]
     (f : X ⟶ Y) (_hf : f ≫ pY = pX)
-    [Surjective f] [Smooth pX] [IsNormal Y] :
-    Smooth pY := by
+    [AlgebraicGeometry.Surjective f] [AlgebraicGeometry.Smooth pX] [IsNormal Y] :
+    AlgebraicGeometry.Smooth pY := by
   have : Nontrivial Y := by
     by_contra h
     have : Subsingleton Y := not_nontrivial_iff_subsingleton.mp h
@@ -123,14 +125,15 @@ theorem smooth_of_surjective_of_isNormal
     rw [IsCurve.topologicalKrullDim_eq_one pY] at hdim
     norm_num at hdim
   have hrange : (Set.range f).Nontrivial := by
-    simpa [Set.range_eq_univ.mpr (‹Surjective f›.surj)] using
+    simpa [Set.range_eq_univ.mpr (‹AlgebraicGeometry.Surjective f›.surj)] using
       (Set.nontrivial_univ : (Set.univ : Set Y).Nontrivial)
-  have : Flat f :=
+  have : AlgebraicGeometry.Flat f :=
     (AlgebraicGeometry.Flat.iff_flat_stalkMap f).2
       (isFlat_of_nonconstant_of_isNormal pX pY f _hf hrange)
-  have : Smooth (f ≫ pY) := _hf ▸ (inferInstance : Smooth pX)
+  have : AlgebraicGeometry.Smooth (f ≫ pY) := _hf ▸ (inferInstance : AlgebraicGeometry.Smooth pX)
   exact smooth_of_flat_of_surjective f pY
 
 end AlgebraicGeometry
 
 end
+end Stacks

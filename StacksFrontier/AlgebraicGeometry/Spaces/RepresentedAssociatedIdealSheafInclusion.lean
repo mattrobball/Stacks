@@ -116,9 +116,10 @@ the inclusions is a step of the proof of part (2) of Stacks 04G2, not an asserti
   sheaf.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -178,8 +179,9 @@ theorem Equivalence.counitIso_hom_app_comp_of_eq (E : C ≌ D) {M M' : D} (h : M
 end CategoryTheory
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
+variable (B : BigEtaleSite.{u}) (T : AlgebraicGeometry.Scheme.{u}) (hT : B.Contains T)
 
 /-- **The transpose of the canonical map `𝒪^a ⟶ 𝒪` of the small étale site is the structure
 comparison.**  The unit of the associated-module adjunction of Stacks 03DX at the structure sheaf
@@ -202,8 +204,9 @@ theorem unit_comp_restrictModule_map_pullbackObjUnitToUnit :
 end AlgebraicGeometry.SmallEtale
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (V : BigFppfOver B S hS)
 
 /-- **The identification of the associated module of `𝒪_V` with the structure sheaf of the
 representable algebraic space is the canonical map `𝒪^a ⟶ 𝒪` of the small étale site of the
@@ -215,7 +218,7 @@ theorem representedAssociatedModuleObjUnitIso_hom :
         (isAlgebraicSpace_yoneda B S hS V)).hom =
       (representedSmallEtaleModuleEquivalence B S hS V).functor.map
         (SheafOfModules.pullbackObjUnitToUnit
-          (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+          (SmallEtale.structureMap (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) :=
   Category.comp_id _
 
@@ -264,7 +267,7 @@ theorem chartZariskiIdealSheafIsoChartPush_comp_restrictModule_map_ι :
     ((chartZariskiIdealSheafIsoChartPush B S hS
               ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N (selfChart B S hS V)).hom ≫
             eqToHom (chartPush_selfChart B S hS V N.toSheafOfModules)) ≫
-          (_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
+          (SmallEtale.restrictModule (associatedBigEtaleSite B)
               (chartScheme (selfChart B S hS V))
               (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                 (selfChart B S hS V)).left.property).map
@@ -272,12 +275,12 @@ theorem chartZariskiIdealSheafIsoChartPush_comp_restrictModule_map_ι :
         (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
             (selfChart B S hS V)).ι ≫
           SheafOfModules.unitToPushforwardObjUnit
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property) := by
   ext W x
   rfl
 
-variable (hN : N.toSheafOfModules.IsQuasicoherentOnSite)
+variable (hN : (SheafOfModules.IsQuasicoherentOnSite N.toSheafOfModules))
 
 /-! ### On the small étale site of the representing scheme -/
 
@@ -290,22 +293,22 @@ the associated-module adjunction of Stacks 03DX, and the two transposes are the 
 theorem associatedModuleChartZariskiIdealSheafSelfChartIso_hom_comp_inverse_map_ι :
     (associatedModuleChartZariskiIdealSheafSelfChartIso B S hS V N hN).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS V).inverse.map N.ι =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
           (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
             (selfChart B S hS V)).ι ≫
         SheafOfModules.pullbackObjUnitToUnit
-          (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+          (SmallEtale.structureMap (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property) :=
   CategoryTheory.Adjunction.comp_eq_map_comp_of_transposes
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
+    (SmallEtale.associatedModuleAdjunction (associatedBigEtaleSite B)
       (chartScheme (selfChart B S hS V))
       (chartFppfObject B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
         (selfChart B S hS V)).left.property)
     ((representedSmallEtaleModuleEquivalence B S hS V).inverse.map N.ι)
     (unit_comp_restrictModule_map_associatedModuleChartZariskiIdealSheafSelfChartIso_hom
       B S hS V N hN)
-    (_root_.AlgebraicGeometry.SmallEtale.unit_comp_restrictModule_map_pullbackObjUnitToUnit
+    (SmallEtale.unit_comp_restrictModule_map_pullbackObjUnitToUnit
       (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
     (chartZariskiIdealSheafIsoChartPush_comp_restrictModule_map_ι B S hS V N)
 
@@ -336,12 +339,12 @@ The counit correction of the comparison cancels: it is the identity at the struc
 theorem representedAssociatedModuleChartZariskiIdealSheafIso_hom_comp_ι :
     (representedAssociatedModuleChartZariskiIdealSheafIso B S hS V N hN).hom ≫ N.ι =
       (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
             (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ N
               (selfChart B S hS V)).ι ≫
           SheafOfModules.pullbackObjUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) :=
   CategoryTheory.Functor.mapIso_trans_hom_comp_of_eq
     (W := SheafOfModules.unit (representedSchemeStructureSheaf B S hS V))
@@ -381,31 +384,31 @@ theorem idealSheafι_eq_chartZariskiIdealSheafSelfChartIsoIdealSheaf_inv_comp_ι
 against the canonical map `𝒪^a ⟶ 𝒪`.  Its own declaration, so that the reassociation does not
 share a heartbeat budget with the two steps around it. -/
 theorem associatedModule_map_chartZariskiIdealSheafSelfChartIsoIdealSheaf_inv_comp :
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
           (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).inv ≫
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
               (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                 (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
                   (closedSubspaceRange B S hS j hj))
                 (selfChart B S hS V)).ι ≫
             SheafOfModules.pullbackObjUnitToUnit
-              (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+              (SmallEtale.structureMap (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) =
-      (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+      (SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
           (Stacks.ClosedImmersion.idealSheafι
             ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
         SheafOfModules.pullbackObjUnitToUnit
-          (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+          (SmallEtale.structureMap (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property) :=
   (Category.assoc _ _ _).symm.trans
     (congrArg (fun t => t ≫ SheafOfModules.pullbackObjUnitToUnit
-          (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+          (SmallEtale.structureMap (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property))
       (CategoryTheory.Functor.map_comp_of_eq
-        (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        (SmallEtale.associatedModule (associatedBigEtaleSite B)
           ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
         (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj).inv
         (chartZariskiIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
@@ -425,7 +428,7 @@ equality of isomorphisms. -/
 theorem representedAssociatedModuleIdealSheafIso_eq :
     representedAssociatedModuleIdealSheafIso B S hS V j hj =
       (representedSmallEtaleModuleEquivalence B S hS V).functor.mapIso
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property).mapIso
             (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj)).symm ≪≫
         representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
@@ -444,17 +447,17 @@ theorem representedAssociatedModuleIdealSheafIso_hom_comp_ι_comp :
         (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj)).ι =
       (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
               (Stacks.ClosedImmersion.idealSheafι
                 ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
           SheafOfModules.pullbackObjUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) :=
   CategoryTheory.Functor.mapIso_trans_hom_comp_of_eq
     (W := SheafOfModules.unit (representedSchemeStructureSheaf B S hS V))
     (representedSmallEtaleModuleEquivalence B S hS V).functor
-    ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    ((SmallEtale.associatedModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj V) V.left.property).mapIso
       (chartZariskiIdealSheafSelfChartIsoIdealSheaf B S hS V j hj)).symm
     (representedAssociatedModuleChartZariskiIdealSheafIso B S hS V
@@ -494,7 +497,7 @@ theorem representedAssociatedModuleIdealSheafIso_hom_comp_ι :
         (definingIdealSheaf B S hS ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩
           (closedSubspaceRange B S hS j hj)).ι =
       (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
             (Stacks.ClosedImmersion.idealSheafι
               ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≫
@@ -503,15 +506,15 @@ theorem representedAssociatedModuleIdealSheafIso_hom_comp_ι :
   (representedAssociatedModuleIdealSheafIso_hom_comp_ι_comp B S hS V j hj).trans
     ((CategoryTheory.Functor.map_comp_of_eq
           (representedSmallEtaleModuleEquivalence B S hS V).functor
-          ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+          ((SmallEtale.associatedModule (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
             (Stacks.ClosedImmersion.idealSheafι
               ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom))
           (SheafOfModules.pullbackObjUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) _ rfl).symm.trans
       (congrArg (fun t => (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
               (Stacks.ClosedImmersion.idealSheafι
                 ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≫ t)
@@ -520,3 +523,4 @@ theorem representedAssociatedModuleIdealSheafIso_hom_comp_ι :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

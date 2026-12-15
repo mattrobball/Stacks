@@ -63,7 +63,7 @@ universe u
 
 namespace Stacks.Sheaves.UniverseLift
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 section Site
 
@@ -73,17 +73,17 @@ variable (X : B.Scheme)
 `u + 1` preserves injective objects.** -/
 instance preservesInjectiveObjects_uliftSheafFunctor_smallEtaleBounded :
     (uliftSheafFunctor.{u + 1, u}
-      (SmallEtale.topology B X.obj X.property)).PreservesInjectiveObjects :=
-  have : HasSeparator (Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}) :=
+      (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).PreservesInjectiveObjects :=
+  have : HasSeparator (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}) :=
     @IsGrothendieckAbelian.hasSeparator.{u} _ _ _
-      (SmallEtale.isGrothendieckAbelian_sheaf B X.obj X.property)
+      (AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf B X.obj X.property)
   preservesInjectiveObjects_uliftSheafFunctor_of_hasSeparator.{u + 1, u + 1, u} _
 
 /-- Abelian sheaves on the size-bounded small étale site in the smaller universe have injective
 resolutions, being a Grothendieck abelian category. -/
 instance hasInjectiveResolutions_smallEtaleBounded :
-    HasInjectiveResolutions (Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}) :=
-  have := SmallEtale.isGrothendieckAbelian_sheaf B X.obj X.property
+    HasInjectiveResolutions (Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u}) :=
+  have := AlgebraicGeometry.SmallEtale.isGrothendieckAbelian_sheaf B X.obj X.property
   inferInstance
 
 end Site
@@ -96,51 +96,51 @@ variable {Z X : B.Scheme} (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
 immersion: the direct image along post-composition with its inclusion `j`, so that sections
 over an object `W` of the complement are sections over `W`, viewed over `X`. -/
 abbrev complementRestrictionULift :
-    Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u} ⥤
-      Sheaf (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u} ⥤
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)
         AddCommGrpCat.{u} :=
-  (SmallEtale.openPostcompose B (closedComplementInclusion B i)).sheafPushforwardContinuous
+  (AlgebraicGeometry.SmallEtale.openPostcompose B (AlgebraicGeometry.closedComplementInclusion B i)).sheafPushforwardContinuous
     AddCommGrpCat.{u}
-    (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)
-    (SmallEtale.topology B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- Direct image of abelian sheaves in the smaller universe along the inclusion `j` of the open
 complement of a closed immersion. -/
 abbrev complementPushforwardULift :
-    Sheaf (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)
+    Sheaf (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)
         AddCommGrpCat.{u} ⥤
-      Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u} :=
-  (smallEtaleBaseChange B (closedComplementInclusion B i)).sheafPushforwardContinuous
-    AddCommGrpCat.{u} (SmallEtale.topology B X.obj X.property)
-    (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)
+      Sheaf (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u} :=
+  (AlgebraicGeometry.smallEtaleBaseChange B (AlgebraicGeometry.closedComplementInclusion B i)).sheafPushforwardContinuous
+    AddCommGrpCat.{u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)
 
 /-- The adjunction `j^{-1} ⊣ j_*` in the smaller universe, induced by the adjunction between
 post-composition with `j` and base change along `j` on the sites. -/
 abbrev complementAdjunctionULift :
     complementRestrictionULift B i ⊣ complementPushforwardULift B i :=
   Adjunction.sheafPushforwardContinuous
-    (SmallEtale.openPostcomposeAdjunction B (closedComplementInclusion B i))
-    (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)
-    (SmallEtale.topology B X.obj X.property)
+    (AlgebraicGeometry.SmallEtale.openPostcomposeAdjunction B (AlgebraicGeometry.closedComplementInclusion B i))
+    (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)
+    (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
 
 /-- **Restriction to the open complement commutes with the universe lift**: `j^{-1}` of the lift
 of an abelian sheaf is the lift of its restriction. -/
 def complementPullbackULiftIso :
     complementRestrictionULift B i ⋙
         uliftSheafFunctor.{u + 1, u}
-          (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property) ≅
-      uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property) ⋙
-        complementPullback B i :=
-  Functor.isoWhiskerLeft (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property))
-    (SmallEtale.openRestrictionIso.{u, 0} B (closedComplementInclusion B i))
+          (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property) ≅
+      uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ⋙
+        AlgebraicGeometry.complementPullback B i :=
+  Functor.isoWhiskerLeft (uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
+    (AlgebraicGeometry.SmallEtale.openRestrictionIso.{u, 0} B (AlgebraicGeometry.closedComplementInclusion B i))
 
 /-- **Direct image to the ambient scheme commutes with the universe lift.** -/
 def complementPushforwardULiftIso :
     complementPushforwardULift B i ⋙
-        uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property) ≅
+        uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≅
       uliftSheafFunctor.{u + 1, u}
-          (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property) ⋙
-        complementPushforward B i :=
+          (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property) ⋙
+        AlgebraicGeometry.complementPushforward B i :=
   sheafPushforwardContinuousULiftIso _ _ _
 
 /-- **The higher direct images along the inclusion of the open complement commute with the
@@ -148,10 +148,10 @@ universe lift**: `Rᵖ j_*` of the lift of an abelian sheaf is the lift of `Rᵖ
 degree `p`. -/
 def rightDerivedComplementPushforwardULiftIso (p : ℕ) :
     (complementPushforwardULift B i).rightDerived p ⋙
-        uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property) ≅
+        uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property) ≅
       uliftSheafFunctor.{u + 1, u}
-          (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property) ⋙
-        (complementPushforward B i).rightDerived p :=
+          (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property) ⋙
+        (AlgebraicGeometry.complementPushforward B i).rightDerived p :=
   rightDerivedSheafPushforwardContinuousULiftIso _ _ _ p
 
 /-- **The unit of `j^{-1} ⊣ j_*` commutes with the universe lift**: the lift of the unit
@@ -160,23 +160,23 @@ def rightDerivedComplementPushforwardULiftIso (p : ℕ) :
 `AlgebraicGeometry.complementRestriction` of the larger universe. -/
 theorem whiskerRight_complementAdjunctionULift_unit_comp :
     Functor.whiskerRight (complementAdjunctionULift B i).unit
-        (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)) ≫
-      Functor.whiskerRight (complementPullbackULiftIso B i).hom (complementPushforward B i) =
-    Functor.whiskerLeft (uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property))
-      (complementRestriction B i) := by
+        (uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)) ≫
+      Functor.whiskerRight (complementPullbackULiftIso B i).hom (AlgebraicGeometry.complementPushforward B i) =
+    Functor.whiskerLeft (uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
+      (AlgebraicGeometry.complementRestriction B i) := by
   ext F : 2
   have h := congrArg
-    (fun t ↦ t.app ((uliftSheafFunctor.{u + 1, u} (SmallEtale.topology B X.obj X.property)).obj F))
+    (fun t ↦ t.app ((uliftSheafFunctor.{u + 1, u} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)).obj F))
     (Adjunction.unit_leftAdjointUniq_hom
       (Adjunction.sheafPushforwardContinuous (E := AddCommGrpCat.{u + 1})
-        (SmallEtale.openPostcomposeAdjunction B (closedComplementInclusion B i))
-        (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)
-        (SmallEtale.topology B X.obj X.property))
-      ((smallEtaleBaseChange B (closedComplementInclusion B i)).sheafAdjunctionContinuous
-        AddCommGrpCat.{u + 1} (SmallEtale.topology B X.obj X.property)
-        (SmallEtale.topology B (closedComplement B i).obj (closedComplement B i).property)))
+        (AlgebraicGeometry.SmallEtale.openPostcomposeAdjunction B (AlgebraicGeometry.closedComplementInclusion B i))
+        (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)
+        (AlgebraicGeometry.SmallEtale.topology B X.obj X.property))
+      ((AlgebraicGeometry.smallEtaleBaseChange B (AlgebraicGeometry.closedComplementInclusion B i)).sheafAdjunctionContinuous
+        AddCommGrpCat.{u + 1} (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (AlgebraicGeometry.SmallEtale.topology B (AlgebraicGeometry.closedComplement B i).obj (AlgebraicGeometry.closedComplement B i).property)))
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app] at h ⊢
-  rw [complementRestriction, ← h]
+  rw [AlgebraicGeometry.complementRestriction, ← h]
   rfl
 
 end Complement

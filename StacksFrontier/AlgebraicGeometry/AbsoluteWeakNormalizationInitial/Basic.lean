@@ -53,13 +53,15 @@ No hypothesis beyond those of Tag 0EUS is used: `X` is an arbitrary scheme.
 * [Stacks Project, Tag 0EUS](https://stacks.math.columbia.edu/tag/0EUS)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 
 
@@ -68,42 +70,42 @@ attribute [local instance 2000] CategoryTheory.CategoryStruct.toQuiver
 section Proof
 
 open MorphismProperty
-open TopologicalSpace
-open Scheme.AffineZariskiSite
+open _root_.TopologicalSpace
+open _root_.AlgebraicGeometry.Scheme.AffineZariskiSite
 
-open Algebra
-open scoped TensorProduct
+open _root_.Algebra
+open scoped _root_.TensorProduct _root_.Algebra.TensorProduct
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 /-- The commutative ring structure on the absolute weak normalization of the ring `A`. -/
 noncomputable local instance absoluteWeakNormalization_commRing (A : Type u) [CommRing A] :
-    CommRing (AbsoluteWeakNormalization A) :=
+    CommRing (Algebra.AbsoluteWeakNormalization A) :=
   (absoluteWeakNormalizationCategoryObject A).obj.commRing
 
 /-- The `A`-algebra structure on the absolute weak normalization of the ring `A`. -/
 noncomputable local instance absoluteWeakNormalization_algebra (A : Type u) [CommRing A] :
-    Algebra A (AbsoluteWeakNormalization A) :=
+    Algebra A (Algebra.AbsoluteWeakNormalization A) :=
   (absoluteWeakNormalizationCategoryObject A).obj.algebra
 
 private noncomputable def awnMap {A B : Type u} [CommRing A] [CommRing B]
-    (φ : A →+* B) : AbsoluteWeakNormalization A →+* AbsoluteWeakNormalization B :=
+    (φ : A →+* B) : Algebra.AbsoluteWeakNormalization A →+* Algebra.AbsoluteWeakNormalization B :=
   Classical.choose (existsUnique_absoluteWeakNormalizationMap φ)
 
 private theorem awnMap_spec {A B : Type u} [CommRing A] [CommRing B]
     (φ : A →+* B) :
-    (awnMap φ).comp (algebraMap A (AbsoluteWeakNormalization A)) =
-      (algebraMap B (AbsoluteWeakNormalization B)).comp φ :=
+    (awnMap φ).comp (algebraMap A (Algebra.AbsoluteWeakNormalization A)) =
+      (algebraMap B (Algebra.AbsoluteWeakNormalization B)).comp φ :=
   (Classical.choose_spec (existsUnique_absoluteWeakNormalizationMap φ)).1
 
 private theorem awnMap_unique {A B : Type u} [CommRing A] [CommRing B]
-    (φ : A →+* B) (ψ : AbsoluteWeakNormalization A →+* AbsoluteWeakNormalization B)
-    (hψ : ψ.comp (algebraMap A (AbsoluteWeakNormalization A)) =
-      (algebraMap B (AbsoluteWeakNormalization B)).comp φ) :
+    (φ : A →+* B) (ψ : Algebra.AbsoluteWeakNormalization A →+* Algebra.AbsoluteWeakNormalization B)
+    (hψ : ψ.comp (algebraMap A (Algebra.AbsoluteWeakNormalization A)) =
+      (algebraMap B (Algebra.AbsoluteWeakNormalization B)).comp φ) :
     ψ = awnMap φ :=
   (Classical.choose_spec (existsUnique_absoluteWeakNormalizationMap φ)).2 ψ hψ
 
 private theorem awnMap_id (A : Type u) [CommRing A] :
-    awnMap (RingHom.id A) = RingHom.id (AbsoluteWeakNormalization A) :=
+    awnMap (RingHom.id A) = RingHom.id (Algebra.AbsoluteWeakNormalization A) :=
   (awnMap_unique (RingHom.id A) (RingHom.id _) (by simp)).symm
 
 private theorem awnMap_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing C]
@@ -114,9 +116,9 @@ private theorem awnMap_comp {A B C : Type u} [CommRing A] [CommRing B] [CommRing
   rw [RingHom.comp_assoc, awnMap_spec, ← RingHom.comp_assoc, awnMap_spec]
   rfl
 
-private noncomputable def awnAffineDiagram (X : Scheme.{u}) :
+private noncomputable def awnAffineDiagram (X : AlgebraicGeometry.Scheme.{u}) :
     X.AffineZariskiSiteᵒᵖ ⥤ CommRingCat.{u} where
-  obj U := CommRingCat.of (AbsoluteWeakNormalization Γ(X, U.unop.val))
+  obj U := CommRingCat.of (Algebra.AbsoluteWeakNormalization Γ(X, U.unop.val))
   map {V U} i := CommRingCat.ofHom (awnMap (restrictionRingMap X i.unop))
   map_id U := by
     apply CommRingCat.hom_ext
@@ -131,29 +133,29 @@ private noncomputable def awnAffineDiagram (X : Scheme.{u}) :
     rw [show (i ≫ j).unop = j.unop ≫ i.unop by rfl,
       restrictionRingMap_comp, ← awnMap_comp]
 
-private noncomputable def awnAffineDiagramMap (X : Scheme.{u}) :
+private noncomputable def awnAffineDiagramMap (X : AlgebraicGeometry.Scheme.{u}) :
     (toOpensFunctor X).op ⋙ X.presheaf ⟶ awnAffineDiagram X where
   app U :=
-      CommRingCat.ofHom (algebraMap Γ(X, U.unop.val) (AbsoluteWeakNormalization Γ(X, U.unop.val)))
+      CommRingCat.ofHom (algebraMap Γ(X, U.unop.val) (Algebra.AbsoluteWeakNormalization Γ(X, U.unop.val)))
   naturality {_ _} i := CommRingCat.hom_ext (awnMap_spec (restrictionRingMap X i.unop)).symm
 
-private theorem awnAffineDiagramMap_coequifibered (X : Scheme.{u}) :
+private theorem awnAffineDiagramMap_coequifibered (X : AlgebraicGeometry.Scheme.{u}) :
     (awnAffineDiagramMap X).Coequifibered := by
   refine coequifibered_iff_forall_isLocalizationAway.mpr fun U r ↦ ?_
   let A := Γ(X, U.val)
   let B := Γ(X, X.basicOpen r)
-  let N := AbsoluteWeakNormalization A
-  let N' := AbsoluteWeakNormalization B
-  let : Algebra A B := Scheme.algebra_section_section_basicOpen r
+  let N := Algebra.AbsoluteWeakNormalization A
+  let N' := Algebra.AbsoluteWeakNormalization B
+  let : Algebra A B := AlgebraicGeometry.Scheme.algebra_section_section_basicOpen r
   let φ : A →+* B := algebraMap A B
   let φ' : A →+* B := restrictionRingMap X (homOfLE (U.basicOpen_le r))
   have hφ : φ = φ' := by
     ext x
     rfl
   let : IsLocalization.Away r B := U.property.isLocalization_basicOpen r
-  let : IsOpenImmersion
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) :=
-    IsOpenImmersion.of_isLocalization r
+  let : AlgebraicGeometry.IsOpenImmersion
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A B)).op) :=
+    AlgebraicGeometry.IsOpenImmersion.of_isLocalization r
   let : Algebra A N := inferInstance
   let haux := exists_absoluteWeakNormalization_tensorProduct_equiv A B
   let e : (B ⊗[A] N) ≃+* N' := Classical.choose haux
@@ -174,60 +176,60 @@ private theorem awnAffineDiagramMap_coequifibered (X : Scheme.{u}) :
   change IsLocalization.Away (algebraMap A N (r : A)) N'
   exact IsLocalization.isLocalization_of_algEquiv _ eAlg
 
-private noncomputable def awnRelativeGluingData (X : Scheme.{u}) :=
-  Scheme.AffineZariskiSite.relativeGluingData (awnAffineDiagramMap_coequifibered X)
+private noncomputable def awnRelativeGluingData (X : AlgebraicGeometry.Scheme.{u}) :=
+  relativeGluingData (awnAffineDiagramMap_coequifibered X)
 
-private instance awnRelativeGluingData_isLocallyDirected (X : Scheme.{u}) :
-    ((awnRelativeGluingData X).functor ⋙ Scheme.forget).IsLocallyDirected :=
-  Scheme.Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin ..
+private instance awnRelativeGluingData_isLocallyDirected (X : AlgebraicGeometry.Scheme.{u}) :
+    ((awnRelativeGluingData X).functor ⋙ AlgebraicGeometry.Scheme.forget).IsLocallyDirected :=
+  AlgebraicGeometry.Scheme.Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin ..
 
 private theorem awnRelativeGluingData_local_universalHomeomorphism
-    (X : Scheme.{u}) (U : X.AffineZariskiSite) :
+    (X : AlgebraicGeometry.Scheme.{u}) (U : X.AffineZariskiSite) :
     UniversalHomeomorphism ((awnRelativeGluingData X).natTrans.app U) := by
   constructor
-  change (topologically @IsHomeomorph).universally
-    (Scheme.Spec.map (CommRingCat.ofHom
-      (algebraMap Γ(X, U.val) (AbsoluteWeakNormalization Γ(X, U.val)))).op ≫ U.property.isoSpec.inv)
+  change (AlgebraicGeometry.topologically @IsHomeomorph).universally
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
+      (algebraMap Γ(X, U.val) (Algebra.AbsoluteWeakNormalization Γ(X, U.val)))).op ≫ U.property.isoSpec.inv)
   rw [MorphismProperty.cancel_right_of_respectsIso
-    (P := (topologically @IsHomeomorph).universally) _ U.property.isoSpec.inv]
+    (P := (AlgebraicGeometry.topologically @IsHomeomorph).universally) _ U.property.isoSpec.inv]
   exact (absoluteWeakNormalizationCategoryObject
     Γ(X, U.val)).property.universally_isHomeomorph
 
-private theorem awnRelativeGluingData_toBase_universalHomeomorphism (X : Scheme.{u}) :
+private theorem awnRelativeGluingData_toBase_universalHomeomorphism (X : AlgebraicGeometry.Scheme.{u}) :
     UniversalHomeomorphism (awnRelativeGluingData X).toBase := by
   constructor
-  rw [IsZariskiLocalAtTarget.iff_of_openCover
-    (P := (topologically @IsHomeomorph).universally)
-    (Scheme.AffineZariskiSite.directedCover X)]
+  rw [AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover
+    (P := (AlgebraicGeometry.topologically @IsHomeomorph).universally)
+    (directedCover X)]
   intro U
   have hPB := (awnRelativeGluingData X).isPullback_natTrans_ι_toBase U
   let : HasPullback (awnRelativeGluingData X).toBase
-      ((Scheme.AffineZariskiSite.directedCover X).f U) := hPB.flip.hasPullback
-  rw [Scheme.Cover.pullbackHom]
+      ((directedCover X).f U) := hPB.flip.hasPullback
+  rw [AlgebraicGeometry.Scheme.Cover.pullbackHom]
   let e : CategoryTheory.Arrow.mk (pullback.snd (awnRelativeGluingData X).toBase
-        ((Scheme.AffineZariskiSite.directedCover X).f U)) ≅
+        ((directedCover X).f U)) ≅
     CategoryTheory.Arrow.mk ((awnRelativeGluingData X).natTrans.app U) :=
     CategoryTheory.Arrow.isoMk hPB.flip.isoPullback.symm (Iso.refl _) (by
       calc
         _ = pullback.snd (awnRelativeGluingData X).toBase
-            ((Scheme.AffineZariskiSite.directedCover X).f U) :=
+            ((directedCover X).f U) :=
           hPB.flip.isoPullback_inv_snd
         _ = pullback.snd (awnRelativeGluingData X).toBase
-            ((Scheme.AffineZariskiSite.directedCover X).f U) ≫ 𝟙 _ := by simp)
+            ((directedCover X).f U) ≫ 𝟙 _ := by simp)
   exact (MorphismProperty.arrow_iso_iff _ e).2
     (awnRelativeGluingData_local_universalHomeomorphism X U).universally_isHomeomorph
 
-private noncomputable def awnSchemeOver (X : Scheme.{u}) : Over X :=
-  Over.mk (awnRelativeGluingData X).toBase
+private noncomputable def awnSchemeOver (X : AlgebraicGeometry.Scheme.{u}) : Over X :=
+  CategoryTheory.Over.mk (awnRelativeGluingData X).toBase
 
-private theorem awnSchemeOver_property (X : Scheme.{u}) :
+private theorem awnSchemeOver_property (X : AlgebraicGeometry.Scheme.{u}) :
     UniversalHomeomorphism (awnSchemeOver X).hom :=
   awnRelativeGluingData_toBase_universalHomeomorphism X
 
 private noncomputable def awnCandidateMapToAWN (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B]
     (hB : IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A B)) :
-    B →+* AbsoluteWeakNormalization A :=
+    B →+* Algebra.AbsoluteWeakNormalization A :=
   (((absoluteWeakNormalizationCategoryObject_isTerminal A).from
     ⟨CommAlgCat.of A B, hB⟩).hom.hom).toRingHom
 
@@ -235,62 +237,62 @@ private theorem awnCandidateMapToAWN_comp (A B : Type u) [CommRing A] [CommRing 
     [Algebra A B]
     (hB : IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A B)) :
     (awnCandidateMapToAWN A B hB).comp (algebraMap A B) =
-      algebraMap A (AbsoluteWeakNormalization A) := by
+      algebraMap A (Algebra.AbsoluteWeakNormalization A) := by
   let f := (absoluteWeakNormalizationCategoryObject_isTerminal A).from
     (⟨CommAlgCat.of A B, hB⟩ : AbsoluteWeakNormalizationCategory A)
   change (f.hom.hom.toRingHom).comp (algebraMap A B) =
-    algebraMap A (AbsoluteWeakNormalization A)
+    algebraMap A (Algebra.AbsoluteWeakNormalization A)
   ext a
   exact f.hom.hom.commutes a
 
 private theorem awnCandidateMapToAWN_unique (A B : Type u) [CommRing A] [CommRing B]
     [Algebra A B]
     (hB : IsAbsoluteWeakNormalizationCandidate A (CommAlgCat.of A B))
-    (ψ : B →+* AbsoluteWeakNormalization A)
-    (hψ : ψ.comp (algebraMap A B) = algebraMap A (AbsoluteWeakNormalization A)) :
+    (ψ : B →+* Algebra.AbsoluteWeakNormalization A)
+    (hψ : ψ.comp (algebraMap A B) = algebraMap A (Algebra.AbsoluteWeakNormalization A)) :
     ψ = awnCandidateMapToAWN A B hB := by
   let C : AbsoluteWeakNormalizationCategory A := ⟨CommAlgCat.of A B, hB⟩
   let t := absoluteWeakNormalizationCategoryObject_isTerminal A
-  let eψ : B →ₐ[A] AbsoluteWeakNormalization A :=
+  let eψ : B →ₐ[A] Algebra.AbsoluteWeakNormalization A :=
     { toRingHom := ψ
-      commutes' := fun a => congrArg (fun k : A →+* AbsoluteWeakNormalization A => k a) hψ }
+      commutes' := fun a => congrArg (fun k : A →+* Algebra.AbsoluteWeakNormalization A => k a) hψ }
   let g : C ⟶ absoluteWeakNormalizationCategoryObject A :=
     ObjectProperty.homMk (CommAlgCat.ofHom eψ)
   ext b
   exact congrArg (fun q => q.hom.hom b) (t.hom_ext g (t.from C))
 
 /-- A universal homeomorphism is an affine morphism. -/
-private theorem isAffineHom_of_universalHomeomorphism {X Y : Scheme.{u}} (f : Y ⟶ X)
-    (hf : UniversalHomeomorphism f) : IsAffineHom f := by
-  have hhomeo : (topologically @IsHomeomorph) f :=
-    MorphismProperty.universally_le (topologically @IsHomeomorph) f hf.universally_isHomeomorph
-  exact isAffineHom_of_isInducing f hhomeo.isInducing
+private theorem isAffineHom_of_universalHomeomorphism {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
+    (hf : UniversalHomeomorphism f) : AlgebraicGeometry.IsAffineHom f := by
+  have hhomeo : (AlgebraicGeometry.topologically @IsHomeomorph) f :=
+    MorphismProperty.universally_le (AlgebraicGeometry.topologically @IsHomeomorph) f hf.universally_isHomeomorph
+  exact AlgebraicGeometry.isAffineHom_of_isInducing f hhomeo.isInducing
     (hhomeo.surjective.range_eq ▸ isClosed_univ)
 
 /-- The spectrum of the ring map `Γ(X, U) → Γ(f⁻¹ U, ⊤)` is the pullback projection up to the
 affine identifications. -/
-private theorem spec_map_pullback_snd_appTop {X Y : Scheme.{u}} (f : Y ⟶ X) [IsAffineHom f]
-    (U : X.AffineZariskiSite) [IsAffine U.val.toScheme] :
-    Scheme.Spec.map (CommRingCat.ofHom
+private theorem spec_map_pullback_snd_appTop {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X) [AlgebraicGeometry.IsAffineHom f]
+    (U : X.AffineZariskiSite) [AlgebraicGeometry.IsAffine U.val.toScheme] :
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom
       ((pullback.snd f U.val.ι).appTop.hom.comp U.val.topIso.inv.hom)).op =
       (pullback f U.val.ι).isoSpec.inv ≫ (pullback.snd f U.val.ι) ≫ U.val.toSpecΓ := by
-  rw [CommRingCat.ofHom_comp, op_comp, Scheme.Spec.map_comp]
-  have hnat : Scheme.Spec.map ((pullback.snd f U.val.ι).appTop).op ≫
+  rw [CommRingCat.ofHom_comp, op_comp, AlgebraicGeometry.Scheme.Spec.map_comp]
+  have hnat : AlgebraicGeometry.Scheme.Spec.map ((pullback.snd f U.val.ι).appTop).op ≫
       U.val.toScheme.isoSpec.inv =
       (pullback f U.val.ι).isoSpec.inv ≫ (pullback.snd f U.val.ι) :=
-    Scheme.isoSpec_inv_naturality (pullback.snd f U.val.ι)
+    AlgebraicGeometry.Scheme.isoSpec_inv_naturality (pullback.snd f U.val.ι)
   calc
-    _ = (Scheme.Spec.map ((pullback.snd f U.val.ι).appTop).op ≫
+    _ = (AlgebraicGeometry.Scheme.Spec.map ((pullback.snd f U.val.ι).appTop).op ≫
           U.val.toScheme.isoSpec.inv) ≫ U.val.toScheme.isoSpec.hom ≫
-          Scheme.Spec.map (CommRingCat.ofHom U.val.topIso.inv.hom).op := by simp
+          AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom U.val.topIso.inv.hom).op := by simp
     _ = ((pullback f U.val.ι).isoSpec.inv ≫ (pullback.snd f U.val.ι)) ≫
           U.val.toScheme.isoSpec.hom ≫
-          Scheme.Spec.map (CommRingCat.ofHom U.val.topIso.inv.hom).op := by rw [hnat]
+          AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom U.val.topIso.inv.hom).op := by rw [hnat]
     _ = (pullback f U.val.ι).isoSpec.inv ≫ (pullback.snd f U.val.ι) ≫ U.val.toSpecΓ :=
         congrArg (fun g => (pullback f U.val.ι).isoSpec.inv ≫ (pullback.snd f U.val.ι) ≫ g)
           U.property.isoSpec_hom
 
-private theorem awnLocalTarget_candidate {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem awnLocalTarget_candidate {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) (U : X.AffineZariskiSite)
     (φ : Γ(X, U.val) →+* Γ(pullback f U.val.ι, ⊤))
     [Algebra Γ(X, U.val) Γ(pullback f U.val.ι, ⊤)]
@@ -300,42 +302,42 @@ private theorem awnLocalTarget_candidate {X Y : Scheme.{u}} (f : Y ⟶ X)
       (CommAlgCat.of (Γ(X, U.val)) (Γ(pullback f U.val.ι, ⊤))) := by
   let Z := pullback f U.val.ι
   have := isAffineHom_of_universalHomeomorphism f hf
-  let : IsAffine U.val.toScheme := U.property
-  let : IsAffine Z := inferInstance
-  have hlocal : (topologically @IsHomeomorph).universally (pullback.snd f U.val.ι) :=
+  let : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  let : AlgebraicGeometry.IsAffine Z := inferInstance
+  have hlocal : (AlgebraicGeometry.topologically @IsHomeomorph).universally (pullback.snd f U.val.ι) :=
     MorphismProperty.pullback_snd f U.val.ι hf.universally_isHomeomorph
   have hspecEq := spec_map_pullback_snd_appTop f U
   have hright : IsIso U.val.toSpecΓ := by
-    dsimp [Scheme.Opens.toSpecΓ]
+    dsimp [AlgebraicGeometry.Scheme.Opens.toSpecΓ]
     infer_instance
   constructor
-  change (topologically @IsHomeomorph).universally
-    (Scheme.Spec.map (CommRingCat.ofHom (algebraMap _ _)).op)
+  change (AlgebraicGeometry.topologically @IsHomeomorph).universally
+    (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap _ _)).op)
   rw [hφ, hφ', hspecEq]
   exact (MorphismProperty.cancel_left_of_respectsIso
-    (P := (topologically @IsHomeomorph).universally) Z.isoSpec.inv _).mpr
+    (P := (AlgebraicGeometry.topologically @IsHomeomorph).universally) Z.isoSpec.inv _).mpr
       ((MorphismProperty.cancel_right_of_respectsIso
-        (P := (topologically @IsHomeomorph).universally) (pullback.snd f U.val.ι)
+        (P := (AlgebraicGeometry.topologically @IsHomeomorph).universally) (pullback.snd f U.val.ι)
           U.val.toSpecΓ).mpr hlocal)
 
-private noncomputable def awnLocalMap {X Y : Scheme.{u}} (f : Y ⟶ X)
+private noncomputable def awnLocalMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) (U : X.AffineZariskiSite) :
     (awnRelativeGluingData X).functor.obj U ⟶ pullback f U.val.ι := by
   let A := Γ(X, U.val)
   let B := Γ(pullback f U.val.ι, ⊤)
   let Z := pullback f U.val.ι
   have := isAffineHom_of_universalHomeomorphism f hf
-  let : IsAffine U.val.toScheme := U.property
-  let : IsAffine Z := inferInstance
+  let : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  let : AlgebraicGeometry.IsAffine Z := inferInstance
   let φ : A →+* B := (pullback.snd f U.val.ι).appTop.hom.comp U.val.topIso.inv.hom
   let : Algebra A B := φ.toAlgebra
   have hφ : algebraMap A B = φ := by simp [φ, RingHom.algebraMap_toAlgebra]
   have hB := awnLocalTarget_candidate f hf U φ hφ rfl
   let ψ := awnCandidateMapToAWN A B hB
-  change Scheme.Spec.obj (Opposite.op (CommRingCat.of (AbsoluteWeakNormalization A))) ⟶ Z
-  exact Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ (pullback f U.val.ι).isoSpec.inv
+  change AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of (Algebra.AbsoluteWeakNormalization A))) ⟶ Z
+  exact AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ (pullback f U.val.ι).isoSpec.inv
 
-private theorem awnLocalMap_snd {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem awnLocalMap_snd {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) (U : X.AffineZariskiSite) :
     awnLocalMap f hf U ≫ pullback.snd f U.val.ι =
       (awnRelativeGluingData X).natTrans.app U := by
@@ -343,58 +345,58 @@ private theorem awnLocalMap_snd {X Y : Scheme.{u}} (f : Y ⟶ X)
   let B := Γ(pullback f U.val.ι, ⊤)
   let Z := pullback f U.val.ι
   have := isAffineHom_of_universalHomeomorphism f hf
-  let : IsAffine U.val.toScheme := U.property
-  let : IsAffine Z := inferInstance
+  let : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  let : AlgebraicGeometry.IsAffine Z := inferInstance
   let φ : A →+* B := (pullback.snd f U.val.ι).appTop.hom.comp U.val.topIso.inv.hom
   let : Algebra A B := φ.toAlgebra
   have hφ : algebraMap A B = φ := by simp [φ, RingHom.algebraMap_toAlgebra]
   have hB := awnLocalTarget_candidate f hf U φ hφ rfl
   let ψ := awnCandidateMapToAWN A B hB
   have hspec := spec_map_pullback_snd_appTop f U
-  change Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ Z.isoSpec.inv ≫
+  change AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ Z.isoSpec.inv ≫
       (pullback.snd f U.val.ι) =
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (AbsoluteWeakNormalization A))).op ≫
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A (Algebra.AbsoluteWeakNormalization A))).op ≫
       U.property.isoSpec.inv
   refine (cancel_mono U.property.isoSpec.hom).mp ?_
   calc
-    _ = Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫
+    _ = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫
           (Z.isoSpec.inv ≫ (pullback.snd f U.val.ι) ≫ U.val.toSpecΓ) := by
             simp [Category.assoc, U.property.isoSpec_hom]
-    _ = Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ Scheme.Spec.map (CommRingCat.ofHom φ).op := by
+    _ = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op ≫ AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom φ).op := by
           rw [← hspec]
-    _ = Scheme.Spec.map (CommRingCat.ofHom (ψ.comp φ)).op := by
-          rw [← Scheme.Spec.map_comp]
+    _ = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (ψ.comp φ)).op := by
+          rw [← AlgebraicGeometry.Scheme.Spec.map_comp]
           congr 1
-    _ = Scheme.Spec.map
-          (CommRingCat.ofHom (algebraMap A (AbsoluteWeakNormalization A))).op := by
+    _ = AlgebraicGeometry.Scheme.Spec.map
+          (CommRingCat.ofHom (algebraMap A (Algebra.AbsoluteWeakNormalization A))).op := by
           rw [← hφ, show ψ.comp (algebraMap A B) = _ from awnCandidateMapToAWN_comp A B hB]
-    _ = (Scheme.Spec.map
-          (CommRingCat.ofHom (algebraMap A (AbsoluteWeakNormalization A))).op ≫
+    _ = (AlgebraicGeometry.Scheme.Spec.map
+          (CommRingCat.ofHom (algebraMap A (Algebra.AbsoluteWeakNormalization A))).op ≫
             U.property.isoSpec.inv) ≫ U.property.isoSpec.hom := by simp [Category.assoc]
 
-private theorem awnLocalMap_unique {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem awnLocalMap_unique {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) (U : X.AffineZariskiSite)
     (g : (awnRelativeGluingData X).functor.obj U ⟶ pullback f U.val.ι)
     (hg : g ≫ pullback.snd f U.val.ι = (awnRelativeGluingData X).natTrans.app U) :
     g = awnLocalMap f hf U := by
   let A := Γ(X, U.val)
   let B := Γ(pullback f U.val.ι, ⊤)
-  let N := AbsoluteWeakNormalization A
+  let N := Algebra.AbsoluteWeakNormalization A
   let Z := pullback f U.val.ι
-  change Scheme.Spec.obj (Opposite.op (CommRingCat.of N)) ⟶ Z at g
+  change AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of N)) ⟶ Z at g
   change g ≫ pullback.snd f U.val.ι =
-    Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op ≫ U.property.isoSpec.inv at hg
+    AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op ≫ U.property.isoSpec.inv at hg
   have := isAffineHom_of_universalHomeomorphism f hf
-  let : IsAffine U.val.toScheme := U.property
-  let : IsAffine Z := inferInstance
+  let : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  let : AlgebraicGeometry.IsAffine Z := inferInstance
   let φ : A →+* B := (pullback.snd f U.val.ι).appTop.hom.comp U.val.topIso.inv.hom
   let : Algebra A B := φ.toAlgebra
   have hφ : algebraMap A B = φ := by simp [φ, RingHom.algebraMap_toAlgebra]
   have hB := awnLocalTarget_candidate f hf U φ hφ rfl
-  let θ := Scheme.ΓSpecIso (CommRingCat.of N)
+  let θ := AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of N)
   let ψ : B →+* N := θ.hom.hom.comp g.appTop.hom
   have hnat : (awnRelativeGluingData X).natTrans.app U =
-      Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op ≫ U.property.isoSpec.inv := rfl
+      AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op ≫ U.property.isoSpec.inv := rfl
   have htop := congrArg (fun k => k.appTop) hg
   have hcompRaw := congrArg
     (fun k : CommRingCat.Hom _ _ => (k ≫ θ.hom).hom.comp U.val.topIso.inv.hom) htop
@@ -402,74 +404,74 @@ private theorem awnLocalMap_unique {X Y : Scheme.{u}} (f : Y ⟶ X)
       (g.appTop.hom.comp ((pullback.snd f U.val.ι).appTop.hom.comp U.val.topIso.inv.hom)) =
       θ.hom.hom.comp
         (((awnRelativeGluingData X).natTrans.app U).appTop.hom.comp U.val.topIso.inv.hom) := by
-    rw [Scheme.Hom.comp_appTop] at hcompRaw
+    rw [AlgebraicGeometry.Scheme.Hom.comp_appTop] at hcompRaw
     exact hcompRaw
   have hnatRing : θ.hom.hom.comp
       (((awnRelativeGluingData X).natTrans.app U).appTop.hom.comp U.val.topIso.inv.hom) =
       θ.hom.hom.comp
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom.comp
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) := by
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom.comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) := by
     have hcancel : U.val.topIso.inv ≫ U.property.isoSpec.inv.appTop =
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv := by
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv := by
       rw [U.property.isoSpec_inv_appTop, ← Category.assoc, U.val.topIso.inv_hom_id,
           Category.id_comp]
       rfl
     have hcancelRing : U.property.isoSpec.inv.appTop.hom.comp U.val.topIso.inv.hom =
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom :=
       congrArg CommRingCat.Hom.hom hcancel
     rw [hnat]
     change θ.hom.hom.comp
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom.comp
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom.comp
         (U.property.isoSpec.inv.appTop.hom.comp U.val.topIso.inv.hom)) = _
     rw [hcancelRing]
   have hGammaSpecRing : θ.hom.hom.comp
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom) =
-      (algebraMap A N).comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom :=
-    congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A N)))
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom) =
+      (algebraMap A N).comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom :=
+    congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso_naturality (CommRingCat.ofHom (algebraMap A N)))
   have hGammaSpec_map : θ.hom.hom.comp
-      ((Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom.comp
-        (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) = algebraMap A N := by
+      ((AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op).appTop.hom.comp
+        (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) = algebraMap A N := by
     calc
-      _ = ((algebraMap A N).comp (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom).comp
-          (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
+      _ = ((algebraMap A N).comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom).comp
+          (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom := by
         simpa [RingHom.comp_assoc] using congrArg
-          (fun q : Γ(Scheme.Spec.obj (Opposite.op (CommRingCat.of A)), ⊤) →+* N =>
-            q.comp (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) hGammaSpecRing
+          (fun q : Γ(AlgebraicGeometry.Scheme.Spec.obj (Opposite.op (CommRingCat.of A)), ⊤) →+* N =>
+            q.comp (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom) hGammaSpecRing
       _ = algebraMap A N := by
-        have hIso : (Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.comp
-            (Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom = RingHom.id _ :=
-          congrArg CommRingCat.Hom.hom (Scheme.ΓSpecIso (CommRingCat.of A)).inv_hom_id
+        have hIso : (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).hom.hom.comp
+            (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom = RingHom.id _ :=
+          congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of A)).inv_hom_id
         rw [RingHom.comp_assoc, hIso, RingHom.comp_id]
   have hψ : ψ.comp φ = algebraMap A N := by
     change θ.hom.hom.comp (g.appTop.hom.comp
       ((pullback.snd f U.val.ι).appTop.hom.comp U.val.topIso.inv.hom)) = _
     exact hcomp.trans (hnatRing.trans hGammaSpec_map)
-  change g = Scheme.Spec.map
+  change g = AlgebraicGeometry.Scheme.Spec.map
     (CommRingCat.ofHom (awnCandidateMapToAWN A B hB)).op ≫ Z.isoSpec.inv
   apply (cancel_mono Z.isoSpec.hom).mp
   calc
-    g ≫ Z.isoSpec.hom = Scheme.Spec.map (CommRingCat.ofHom ψ).op := by
-      rw [← Scheme.isoSpec_hom_naturality]
-      simp [ψ, θ, SpecMap_ΓSpecIso_hom]
-    _ = Scheme.Spec.map
+    g ≫ Z.isoSpec.hom = AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom ψ).op := by
+      rw [← AlgebraicGeometry.Scheme.isoSpec_hom_naturality]
+      simp [ψ, θ, AlgebraicGeometry.SpecMap_ΓSpecIso_hom]
+    _ = AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (awnCandidateMapToAWN A B hB)).op := by
       rw [awnCandidateMapToAWN_unique A B hB ψ hψ]
-    _ = (Scheme.Spec.map
+    _ = (AlgebraicGeometry.Scheme.Spec.map
         (CommRingCat.ofHom (awnCandidateMapToAWN A B hB)).op ≫ Z.isoSpec.inv) ≫
           Z.isoSpec.hom := by simp
 
-private noncomputable def awnLocalLift {X Y : Scheme.{u}} (f : Y ⟶ X)
+private noncomputable def awnLocalLift {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) (U : X.AffineZariskiSite) :
     (awnRelativeGluingData X).functor.obj U ⟶ Y :=
   awnLocalMap f hf U ≫ pullback.fst f U.val.ι
 
-private theorem awnLocalLift_naturality {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem awnLocalLift_naturality {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) {U V : X.AffineZariskiSite}
     (i : U ⟶ V) :
     (awnRelativeGluingData X).functor.map i ≫ awnLocalLift f hf V =
       awnLocalLift f hf U := by
   let d := awnRelativeGluingData X
-  let 𝒰 := Scheme.AffineZariskiSite.directedCover X
+  let 𝒰 := directedCover X
   let e : U.val.toScheme ⟶ V.val.toScheme := 𝒰.trans i
   have hNat : d.functor.map i ≫ d.natTrans.app V = d.natTrans.app U ≫ e := by
     change d.functor.map i ≫ d.natTrans.app V = d.natTrans.app U ≫ 𝒰.functorOfLocallyDirected.map i
@@ -507,7 +509,7 @@ private theorem awnLocalLift_naturality {X Y : Scheme.{u}} (f : Y ⟶ X)
     _ = awnLocalMap f hf U ≫ pullback.fst f U.val.ι := by rw [awnLocalMap_unique f hf U g hg]
     _ = awnLocalLift f hf U := rfl
 
-private noncomputable def awnSchemeCocone {X Y : Scheme.{u}} (f : Y ⟶ X)
+private noncomputable def awnSchemeCocone {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) :
     CategoryTheory.Limits.Cocone (awnRelativeGluingData X).functor where
   pt := Y
@@ -515,12 +517,12 @@ private noncomputable def awnSchemeCocone {X Y : Scheme.{u}} (f : Y ⟶ X)
     { app := awnLocalLift f hf
       naturality := fun _ _ i => awnLocalLift_naturality f hf i }
 
-private noncomputable def awnSchemeMap {X Y : Scheme.{u}} (f : Y ⟶ X)
+private noncomputable def awnSchemeMap {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) :
     (awnRelativeGluingData X).glued ⟶ Y :=
   colimit.desc (awnRelativeGluingData X).functor (awnSchemeCocone f hf)
 
-private theorem awnSchemeMap_over {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem awnSchemeMap_over {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) :
     awnSchemeMap f hf ≫ f = (awnRelativeGluingData X).toBase := by
   let d := awnRelativeGluingData X
@@ -532,7 +534,7 @@ private theorem awnSchemeMap_over {X Y : Scheme.{u}} (f : Y ⟶ X)
   rw [awnLocalLift, Category.assoc, pullback.condition, ← Category.assoc, awnLocalMap_snd]
   rfl
 
-private theorem awnSchemeMap_unique {X Y : Scheme.{u}} (f : Y ⟶ X)
+private theorem awnSchemeMap_unique {X Y : AlgebraicGeometry.Scheme.{u}} (f : Y ⟶ X)
     (hf : UniversalHomeomorphism f) (g : (awnRelativeGluingData X).glued ⟶ Y)
     (hg : g ≫ f = (awnRelativeGluingData X).toBase) :
     g = awnSchemeMap f hf := by
@@ -558,11 +560,11 @@ private theorem awnSchemeMap_unique {X Y : Scheme.{u}} (f : Y ⟶ X)
 
 private theorem absoluteWeakNormalization_ring_isAbsolutelyWeaklyNormal
     (A : Type u) [CommRing A] :
-    IsAbsolutelyWeaklyNormalRing (AbsoluteWeakNormalization A) := by
-  let N := AbsoluteWeakNormalization A
+    IsAbsolutelyWeaklyNormalRing (Algebra.AbsoluteWeakNormalization A) := by
+  let N := Algebra.AbsoluteWeakNormalization A
   let : CommRing N := absoluteWeakNormalization_commRing A
   let hN : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op) :=
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A N)).op) :=
     absoluteWeakNormalization_universalHomeomorphism A
   have hNobj : absoluteWeakNormalizationCategoryObject A =
       (⟨CommAlgCat.of A N, hN⟩ :
@@ -577,68 +579,68 @@ private theorem absoluteWeakNormalization_ring_isAbsolutelyWeaklyNormal
   exact (isIso_lift_to_absoluteWeakNormalization_iff_isAbsolutelyWeaklyNormalRing
     A N hN).mp hNself
 
-private theorem awnSchemeOver_isAbsolutelyWeaklyNormal (X : Scheme.{u}) :
+private theorem awnSchemeOver_isAbsolutelyWeaklyNormal (X : AlgebraicGeometry.Scheme.{u}) :
     IsAbsolutelyWeaklyNormal (awnSchemeOver X).left := by
   classical
   let d := awnRelativeGluingData X
   intro x
   let i := d.cover.idx x
   obtain ⟨y, hy⟩ := d.cover.covers x
-  have : IsOpenImmersion (d.cover.f i) := d.cover.map_prop i
+  have : AlgebraicGeometry.IsOpenImmersion (d.cover.f i) := d.cover.map_prop i
   let U := i.val
   let A := Γ(X, U)
-  let N := AbsoluteWeakNormalization A
+  let N := Algebra.AbsoluteWeakNormalization A
   let : CommRing N := absoluteWeakNormalization_commRing A
-  let : IsAffine (d.functor.obj i) := by
-    change IsAffine (Spec (.of N))
+  let : AlgebraicGeometry.IsAffine (d.functor.obj i) := by
+    change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (.of N))
     infer_instance
   let V : d.glued.Opens := (d.cover.f i).opensRange
   have hRange : Set.range (d.cover.f i) = Set.range V.ι := by
-    rw [Scheme.Opens.range_ι, Scheme.Hom.coe_opensRange]
-  have : IsOpenImmersion V.ι := inferInstance
+    rw [AlgebraicGeometry.Scheme.Opens.range_ι, AlgebraicGeometry.Scheme.Hom.coe_opensRange]
+  have : AlgebraicGeometry.IsOpenImmersion V.ι := inferInstance
   let e : d.functor.obj i ≅ V.toScheme :=
-    IsOpenImmersion.isoOfRangeEq (f := d.cover.f i) (g := V.ι)
+    AlgebraicGeometry.IsOpenImmersion.isoOfRangeEq (f := d.cover.f i) (g := V.ι)
       (H := d.cover.map_prop i) hRange
-  let : IsAffine V.toScheme := IsAffine.of_isIso e.inv
-  have hAffineV : IsAffineOpen V := IsAffine.of_isIso e.inv
+  let : AlgebraicGeometry.IsAffine V.toScheme := AlgebraicGeometry.IsAffine.of_isIso e.inv
+  have hAffineV : AlgebraicGeometry.IsAffineOpen V := AlgebraicGeometry.IsAffine.of_isIso e.inv
   have hxV : x ∈ V := by
     change ∃ z, d.cover.f i z = x
     exact ⟨y, by simpa [i] using hy⟩
   refine ⟨⟨V, hAffineV⟩, hxV, ?_⟩
   · change IsAbsolutelyWeaklyNormalRing Γ(d.glued, V)
     have himg : e.hom ''ᵁ (⊤ : (d.functor.obj i).Opens) = (⊤ : V.toScheme.Opens) := by
-      rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_of_isIso]
+      rw [AlgebraicGeometry.Scheme.Hom.image_top_eq_opensRange, AlgebraicGeometry.Scheme.Hom.opensRange_of_isIso]
     let eΓ : Γ(V.toScheme, ⊤) ≃+* N :=
       ((eqToIso (congrArg (fun W : V.toScheme.Opens => CommRingCat.of Γ(V.toScheme, W))
           himg.symm) ≪≫ e.hom.appIso ⊤) ≪≫
-        Scheme.ΓSpecIso (CommRingCat.of N)).commRingCatIsoToRingEquiv
+        AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of N)).commRingCatIsoToRingEquiv
     let eV : Γ(d.glued, V) ≃+* Γ(V.toScheme, ⊤) :=
       V.topIso.symm.commRingCatIsoToRingEquiv
     exact absolutelyWeaklyNormalRing_of_ringEquiv (eV.trans eΓ).symm
       (absoluteWeakNormalization_ring_isAbsolutelyWeaklyNormal A)
 
-private theorem absolutelyWeaklyNormal_of_iso {X Y : Scheme.{u}} (e : X ≅ Y)
+private theorem absolutelyWeaklyNormal_of_iso {X Y : AlgebraicGeometry.Scheme.{u}} (e : X ≅ Y)
     (hX : IsAbsolutelyWeaklyNormal X) :
     IsAbsolutelyWeaklyNormal Y := by
-  let : IsOpenImmersion e.hom := inferInstance
+  let : AlgebraicGeometry.IsOpenImmersion e.hom := inferInstance
   intro y
   obtain ⟨U, hx, hU⟩ := hX (e.inv y)
   let V : Y.Opens := e.hom ''ᵁ (U : X.Opens)
   let eU : U.val.toScheme ≅ V.toScheme := e.hom.isoImage U.val
-  have hV : IsAffineOpen V := IsAffine.of_isIso eU.inv
+  have hV : AlgebraicGeometry.IsAffineOpen V := AlgebraicGeometry.IsAffine.of_isIso eU.inv
   have hy : y ∈ V := by simpa [V] using e.hom.apply_mem_image_iff.mpr hx
   exact ⟨⟨V, hV⟩, hy, absolutelyWeaklyNormalRing_of_ringEquiv
     (e.hom.appIso U.val).commRingCatIsoToRingEquiv.symm hU⟩
 
 /-- The source of an open immersion into an absolutely weakly normal scheme is absolutely weakly
 normal. -/
-private theorem absolutelyWeaklyNormal_of_isOpenImmersion {Z Y : Scheme.{u}} (j : Z ⟶ Y)
-    [IsOpenImmersion j] (hY : IsAbsolutelyWeaklyNormal Y) : IsAbsolutelyWeaklyNormal Z :=
+private theorem absolutelyWeaklyNormal_of_isOpenImmersion {Z Y : AlgebraicGeometry.Scheme.{u}} (j : Z ⟶ Y)
+    [AlgebraicGeometry.IsOpenImmersion j] (hY : IsAbsolutelyWeaklyNormal Y) : IsAbsolutelyWeaklyNormal Z :=
   absolutelyWeaklyNormal_of_iso j.isoOpensRange.symm
     (isAbsolutelyWeaklyNormal_open hY j.opensRange)
 
-private theorem awnOpenPullback_isAbsolutelyWeaklyNormal {X U : Scheme.{u}}
-    (f : U ⟶ X) [IsOpenImmersion f] :
+private theorem awnOpenPullback_isAbsolutelyWeaklyNormal {X U : AlgebraicGeometry.Scheme.{u}}
+    (f : U ⟶ X) [AlgebraicGeometry.IsOpenImmersion f] :
     IsAbsolutelyWeaklyNormal
       (pullback f (awnSchemeOver X).hom) :=
   absolutelyWeaklyNormal_of_isOpenImmersion (pullback.snd f (awnSchemeOver X).hom)
@@ -655,8 +657,8 @@ private theorem awnAlgebraMap_isIso_of_awns {A B : Type u} [CommRing A] [CommRin
          commutes' := fun a => by simp } : A →ₐ[A] B)) := by
   let t := absoluteWeakNormalizationCategoryObject_isTerminal A
   have hAA : UniversalHomeomorphism
-      (Scheme.Spec.map (CommRingCat.ofHom (algebraMap A A)).op) := by
-    convert Stacks.Thickenings.universalHomeomorphism_id (Spec (.of A)) using 1 <;> simp
+      (AlgebraicGeometry.Scheme.Spec.map (CommRingCat.ofHom (algebraMap A A)).op) := by
+    convert Stacks.Thickenings.universalHomeomorphism_id (AlgebraicGeometry.Spec (.of A)) using 1 <;> simp
   let CA : AbsoluteWeakNormalizationCategory A :=
     ⟨CommAlgCat.of A A, hAA⟩
   let CB : AbsoluteWeakNormalizationCategory A :=
@@ -684,24 +686,24 @@ private theorem awnAlgebraMap_isIso_of_awns {A B : Type u} [CommRing A] [CommRin
   rw [(IsIso.eq_comp_inv qB).mpr hcomp']
   infer_instance
 
-private theorem awnRing_of_affineScheme {Z : Scheme.{u}} [IsAffine Z]
+private theorem awnRing_of_affineScheme {Z : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine Z]
     (hZ : IsAbsolutelyWeaklyNormal Z) :
     IsAbsolutelyWeaklyNormalRing Γ(Z, ⊤) := by
   have h := (isAbsolutelyWeaklyNormal_tfae Z).out 1 2
-  exact h.mp hZ ⟨⊤, isAffineOpen_top Z⟩
+  exact h.mp hZ ⟨⊤, AlgebraicGeometry.isAffineOpen_top Z⟩
 
-private theorem awnUniversalHomeomorphism_isIso {X Y : Scheme.{u}}
+private theorem awnUniversalHomeomorphism_isIso {X Y : AlgebraicGeometry.Scheme.{u}}
     (f : Y ⟶ X) (hf : UniversalHomeomorphism f)
     (hX : IsAbsolutelyWeaklyNormal X)
     (hY : IsAbsolutelyWeaklyNormal Y) : IsIso f := by
   have := isAffineHom_of_universalHomeomorphism f hf
-  rw [← isomorphisms.iff, IsZariskiLocalAtTarget.iff_of_openCover
-    (P := isomorphisms Scheme)
-    (Scheme.AffineZariskiSite.directedCover X)]
+  rw [← isomorphisms.iff, AlgebraicGeometry.IsZariskiLocalAtTarget.iff_of_openCover
+    (P := isomorphisms AlgebraicGeometry.Scheme)
+    (directedCover X)]
   intro U
   let Z := pullback f U.val.ι
-  let : IsAffine U.val.toScheme := U.property
-  let : IsAffine Z := inferInstance
+  let : AlgebraicGeometry.IsAffine U.val.toScheme := U.property
+  let : AlgebraicGeometry.IsAffine Z := inferInstance
   have hV : IsAbsolutelyWeaklyNormal U.val.toScheme :=
     isAbsolutelyWeaklyNormal_open hX U.val
   have hZ : IsAbsolutelyWeaklyNormal Z :=
@@ -735,22 +737,22 @@ private theorem awnUniversalHomeomorphism_isIso {X Y : Scheme.{u}}
     infer_instance
   have hlocal : IsIso (pullback.snd f U.val.ι) := by
     rw [← isomorphisms.iff,
-      (isomorphisms Scheme).arrow_mk_iso_iff
-        (arrowIsoSpecΓOfIsAffine (pullback.snd f U.val.ι))]
+      (isomorphisms AlgebraicGeometry.Scheme).arrow_mk_iso_iff
+        (AlgebraicGeometry.arrowIsoSpecΓOfIsAffine (pullback.snd f U.val.ι))]
     infer_instance
   exact hlocal
 
 end Proof
 
-private noncomputable def awnOverObject (X : Scheme.{u}) : UniversalHomeomorphismOver X :=
+private noncomputable def awnOverObject (X : AlgebraicGeometry.Scheme.{u}) : UniversalHomeomorphismOver X :=
   ⟨awnSchemeOver X, awnSchemeOver_property X⟩
 
-private noncomputable def awnOverMap (X : Scheme.{u}) (Z : UniversalHomeomorphismOver X) :
+private noncomputable def awnOverMap (X : AlgebraicGeometry.Scheme.{u}) (Z : UniversalHomeomorphismOver X) :
     awnOverObject X ⟶ Z :=
   ObjectProperty.homMk (Over.homMk (awnSchemeMap Z.obj.hom Z.property)
     (awnSchemeMap_over Z.obj.hom Z.property))
 
-private noncomputable def awnOverObject_isInitial (X : Scheme.{u}) :
+private noncomputable def awnOverObject_isInitial (X : AlgebraicGeometry.Scheme.{u}) :
     IsInitial (awnOverObject X) := by
   refine IsInitial.ofUniqueHom (fun Z => awnOverMap X Z) ?_
   intro Z g
@@ -762,7 +764,7 @@ private noncomputable def awnOverObject_isInitial (X : Scheme.{u}) :
 /-- The category of universal homeomorphisms to a scheme `X` has an initial object, the absolute
 weak normalization of `X`, which remains initial over every open subscheme. -/
 @[stacks 0EUS "absolute_weak_normalization_initial"]
-public instance hasInitialUniversalHomeomorphismOver (X : Scheme.{u}) :
+public instance hasInitialUniversalHomeomorphismOver (X : AlgebraicGeometry.Scheme.{u}) :
     HasLocallyInitialUniversalHomeomorphismOver X := by
   let : HasInitial (UniversalHomeomorphismOver X) :=
     (awnOverObject_isInitial X).hasInitial
@@ -821,3 +823,4 @@ public instance hasInitialUniversalHomeomorphismOver (X : Scheme.{u}) :
 end AlgebraicGeometry
 
 end
+end Stacks

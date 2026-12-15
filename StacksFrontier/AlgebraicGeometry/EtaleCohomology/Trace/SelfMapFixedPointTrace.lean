@@ -124,7 +124,7 @@ sections over `S`. -/
 @[sga "5 XII 6.1" "special case"]
 public def selfMapCohomologyEndo (C : CochainComplex.Plus (EtaleModules.{u, r} Λ S)) :
     selfMapCohomology.{u, r} Λ f C ⟶ selfMapCohomology.{u, r} Λ f C :=
-  Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ φ) (etaleModuleDirectImage.{u, r} Λ f)
+  CategoryTheory.Functor.derivedTwistEndo (etaleModuleDirectImage.{u, r} Λ φ) (etaleModuleDirectImage.{u, r} Λ f)
     (etaleModuleGlobalSections.{u, r} Λ S) (selfMapDirectImageComp.{u, r} Λ f φ w)
     ((etaleModuleInverseImage.{u, r} Λ f).mapCochainComplexPlus.obj C)
     (selfMapComplexTwist.{u, r} Λ f φ w C)

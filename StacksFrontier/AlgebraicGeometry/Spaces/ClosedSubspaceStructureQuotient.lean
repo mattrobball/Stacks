@@ -23,19 +23,21 @@ structure map `𝒪_X ⟶ i_*𝒪_Z` is an epimorphism with kernel `𝓘_Z` (Sta
 * [Stacks Project, Tag 03MB](https://stacks.math.columbia.edu/tag/03MB)
 -/
 
+namespace Stacks
 attribute [local instance]
   AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS) (Z : ClosedSubspaces B S hS X.obj)
 
 /-- **`𝒪_X / 𝓘_Z ≅ i_*𝒪_Z`** for a closed subspace `Z` of `X`: the structure map onto
@@ -78,3 +80,4 @@ theorem supportOfSheaf_cokernel_definingIdealSheaf :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

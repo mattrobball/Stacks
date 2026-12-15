@@ -45,7 +45,7 @@ The statement is at an arbitrary module universe, as Tag 08CM itself is, and for
 
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace StrictlyPerfect
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace _root_.Stacks.StrictlyPerfect
 open Stacks.Cohomology.PerfectComplexes
 
 universe u v d
@@ -59,7 +59,7 @@ theorem isSaturated_isPerfect_of_biprod {X : RingedSpace.{u, v}}
     [HasDerivedCategory.{d} (OXMod.{u, v} X)]
     (h : ∀ K L : DerivedCategory (OXMod.{u, v} X),
       IsPerfect (K ⊞ L) → IsPerfect K ∧ IsPerfect L) :
-    ObjectProperty.IsSaturated
+    CategoryTheory.ObjectProperty.IsSaturated
       (fun K : DerivedCategory (OXMod.{u, v} X) => IsPerfect K) where
   isoClosure_of_biprod_left {K L} _ hKL := by
     rw [ObjectProperty.isoClosure_eq_self] at hKL ⊢

@@ -53,7 +53,7 @@ namespace Stacks.LocalRing.ProjectiveIsFree
 
 
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- Over a commutative local ring `R`, the projective objects of `ModuleCat R` are exactly the
 free modules: an equality of classes of objects, by `Module.Projective.of_free` one way and by
@@ -78,10 +78,10 @@ resolution of length `d` by projectives — if and only if `M` admits a resoluti
 public theorem solution {R : Type u}
     [CommRing R] [IsLocalRing R] [Small.{v} R] (M : ModuleCat.{v} R) (d : ℕ) :
     HasProjectiveDimensionLE M d ↔
-      ∃ F : ObjectProperty.LeftResolution (fun N : ModuleCat.{v} R => Module.Free R N) M,
+      ∃ F : CategoryTheory.ObjectProperty.LeftResolution (fun N : ModuleCat.{v} R => Module.Free R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) := by
   rw [← isProjective_eq_free R]
-  exact (hasProjectiveDimensionLE_tfae_leftResolution M d).out 1 2
+  exact (CategoryTheory.hasProjectiveDimensionLE_tfae_leftResolution M d).out 1 2
 
 end
 
@@ -174,10 +174,10 @@ modules with `F.complex.X i = 0` for `i > d`. -/
 that lemma's `TFAE`. A resolution `0 → P_d → ⋯ → P₀ → M → 0` by frees is an
 `ObjectProperty.LeftResolution` for the class of free modules (00LQ), the notion 0CXC and 00O7
 use, vanishing in degrees `> d`; see the module docstring."]
-public theorem ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_free {R : Type u}
+public theorem _root_.Stacks.ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_free {R : Type u}
     [CommRing R] [IsLocalRing R] [Small.{v} R] (M : ModuleCat.{v} R) (d : ℕ) :
     HasProjectiveDimensionLE M d ↔
-      ∃ F : ObjectProperty.LeftResolution (fun N : ModuleCat.{v} R => Module.Free R N) M,
+      ∃ F : Stacks.CategoryTheory.ObjectProperty.LeftResolution (fun N : ModuleCat.{v} R => Module.Free R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) :=
           by apply Stacks.LocalRing.ProjectiveIsFree.solution
 
@@ -238,7 +238,7 @@ namespace Stacks.LocalRing.FiniteFreeResolution
 
 
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 /-- Over a commutative local ring `R`, the projective objects of `ModuleCat R` are exactly the free
 modules — `Module.Projective.of_free` one way and Kaplansky's theorem
@@ -262,7 +262,7 @@ if and only if `M` admits a resolution `0 → F_d → ⋯ → F₀ → M → 0` 
 public theorem solution {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     [Small.{v} R] (M : ModuleCat.{v} R) [Module.Finite R M] (d : ℕ) :
     HasProjectiveDimensionLE M d ↔
-      ∃ F : ObjectProperty.LeftResolution
+      ∃ F : CategoryTheory.ObjectProperty.LeftResolution
           (fun N : ModuleCat.{v} R => Module.Free R N ∧ Module.Finite R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) := by
   rw [← projective_and_eq_free_and R _]
@@ -376,11 +376,11 @@ left resolution `F` of `M` by free modules that are finite over `R`, with `F.com
 with item 1 of 0CXC's `TFAE`. A resolution `0 → F_d → ⋯ → F₀ → M → 0` by finite frees is an
 `ObjectProperty.LeftResolution` for the class of finite free modules (00LQ), the notion 00O7 uses,
 vanishing in degrees `> d`; see the module docstring.", ega "0 17.2.2"]
-public theorem ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_free_finite
+public theorem _root_.Stacks.ModuleCat.hasProjectiveDimensionLE_iff_exists_leftResolution_free_finite
     {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [Small.{v} R]
     (M : ModuleCat.{v} R) [Module.Finite R M] (d : ℕ) :
     HasProjectiveDimensionLE M d ↔
-      ∃ F : ObjectProperty.LeftResolution
+      ∃ F : Stacks.CategoryTheory.ObjectProperty.LeftResolution
           (fun N : ModuleCat.{v} R => Module.Free R N ∧ Module.Finite R N) M,
         ∀ i, d < i → IsZero (F.complex.X i) :=
           by apply Stacks.LocalRing.FiniteFreeResolution.solution

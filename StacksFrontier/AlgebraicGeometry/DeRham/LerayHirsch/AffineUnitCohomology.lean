@@ -120,13 +120,13 @@ namespace AlgebraicGeometry.AffineUnitCohomology
 variable (Y : Scheme.{u})
 
 /-- The terms of `𝒪_Y[-m]` are quasi-coherent. -/
-theorem isQuasicoherent_unitComplex_X (m n : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.AffineUnitCohomology.isQuasicoherent_unitComplex_X (m n : ℤ) :
     ((unitComplex Y.toRingedSpace m).X n).IsQuasicoherent := by
   by_cases h : n = m
   · subst h
-    exact (_root_.SheafOfModules.isQuasicoherent (structureSheafRing Y.toRingedSpace)).prop_of_iso
+    exact (_root_.SheafOfModules.isQuasicoherent (Stacks.structureSheafRing Y.toRingedSpace)).prop_of_iso
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) n
-        (_root_.SheafOfModules.unit (structureSheafRing Y.toRingedSpace))).symm
+        (_root_.SheafOfModules.unit (Stacks.structureSheafRing Y.toRingedSpace))).symm
       Stacks.AlgebraicGeometry.CoherentOfFiniteType.isQuasicoherent_unit
   · exact Stacks.Cohomology.AffineProjectionFormulaComplexes.isQuasicoherent_of_isZero
       Y.toRingedSpace
@@ -134,28 +134,28 @@ theorem isQuasicoherent_unitComplex_X (m n : ℤ) :
 
 /-- **Global sections compute derived global sections of `𝒪_Y[-m]` on an affine scheme**
 ([Stacks, Tag 0G9P]). -/
-theorem isIso_derivedSectionsOverOpenUnit_unitComplex [IsAffine Y] (m : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.AffineUnitCohomology.isIso_derivedSectionsOverOpenUnit_unitComplex [IsAffine Y] (m : ℤ) :
     IsIso ((derivedSectionsOverOpenUnit Y.toRingedSpace ⊤).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj (unitComplex Y.toRingedSpace m))) :=
-  @isIso_to_derivedGlobalSections_of_termwise_acyclic Y _ _ (unitComplex Y.toRingedSpace m)
-    (isQuasicoherent_unitComplex_X Y m)
+  @Stacks.AlgebraicGeometry.isIso_to_derivedGlobalSections_of_termwise_acyclic Y _ _ (unitComplex Y.toRingedSpace m)
+    (Stacks.AlgebraicGeometry.AffineUnitCohomology.isQuasicoherent_unitComplex_X Y m)
     (fun n => @Stacks.Cohomology.AffineBase.rightAcyclic_sectionsFunctor_of_isQuasicoherent Y _ _
-      (isQuasicoherent_unitComplex_X Y m n))
+      (Stacks.AlgebraicGeometry.AffineUnitCohomology.isQuasicoherent_unitComplex_X Y m n))
     (derivedSectionsOverOpen Y.toRingedSpace ⊤) (derivedSectionsOverOpenUnit Y.toRingedSpace ⊤)
     (inferInstanceAs ((derivedSectionsOverOpen Y.toRingedSpace ⊤).IsRightDerivedFunctor
       (derivedSectionsOverOpenUnit Y.toRingedSpace ⊤)
-      (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
+      (HomotopyCategory.quasiIso (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))
         (ComplexShape.up ℤ))))
 
 /-- The unit `Γ(Y, 𝒪_Y[-m]) ⟶ RΓ(Y, 𝒪_Y[-m])` is an isomorphism on an affine scheme. -/
-theorem isIso_sectionsUnitQ_unitComplex [IsAffine Y] (m : ℤ) :
+theorem _root_.Stacks.AlgebraicGeometry.AffineUnitCohomology.isIso_sectionsUnitQ_unitComplex [IsAffine Y] (m : ℤ) :
     IsIso (sectionsUnitQ Y.toRingedSpace ⊤ (unitComplex Y.toRingedSpace m)) := by
   have h2 : IsIso ((derivedSectionsOverOpen Y.toRingedSpace ⊤).map
       ((DerivedCategory.quotientCompQhIso
-        (SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))).hom.app
+        (SheafOfModules.{u} (Stacks.structureSheafRing Y.toRingedSpace))).hom.app
           (unitComplex Y.toRingedSpace m))) := Functor.map_isIso _ _
   exact @IsIso.comp_isIso _ _ _ _ _ _ _ inferInstance (@IsIso.comp_isIso _ _ _ _ _ _ _
-    (isIso_derivedSectionsOverOpenUnit_unitComplex Y m) h2)
+    (Stacks.AlgebraicGeometry.AffineUnitCohomology.isIso_derivedSectionsOverOpenUnit_unitComplex Y m) h2)
 
 end AlgebraicGeometry.AffineUnitCohomology
 

@@ -48,7 +48,7 @@ realization comparison, then the boundary map of the residue sequence takes the 
 `c₁^{dR}(p)` at the unit. -/
 theorem Situation.deRhamEvalOne_residueBoundary_eq_of_cech
     (p : Stacks.SheafOfModules.Picard.PicardGroup D.X.toRingedSpace.sheaf.obj
-      (_root_.structureSheaf D.X.toRingedSpace.sheaf).property)
+      (structureSheaf D.X.toRingedSpace.sheaf).property)
     (t : (HomologicalComplex.shortExactCycles (toSC D.residueAbelianSequence) 0).X₃.obj.obj (op ⊤))
     {I : Type u} (Ui : I → Opens D.baseSpace.carrier)
     (hUi : (⊤ : Opens D.baseSpace.carrier) = ⨆ i, Ui i)
@@ -73,19 +73,19 @@ theorem Situation.deRhamEvalOne_residueBoundary_eq_of_cech
     (hU1 : (realizationIsoAt D.baseSpace D.deRhamPlus 0).hom
         (Stacks.DerivedIndexing.imageCycleClass (sectionsFunctor D.baseSpace.carrier ⊤)
           D.residueAbelianSequence t) =
-      AlgebraicGeometry.SheafOfModules.deRhamOneClass (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))) :
-    AlgebraicGeometry.SheafOfModules.deRhamEvalOne (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f)) 2
+      AlgebraicGeometry.SheafOfModules.deRhamOneClass (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))) :
+    AlgebraicGeometry.SheafOfModules.deRhamEvalOne (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) 2
         D.residueShiftedSequence.boundary =
       (AlgebraicGeometry.SheafOfModules.deRhamCohomologyAbelianIsoDeRhamCohomology
-        (Scheme.Hom.deRhamAlgebras D.f)
-        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras D.f))
+        (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
+        (AlgebraicGeometry.SheafOfModules.deRhamDifferential (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f))
           2).hom.hom
         (AlgebraicGeometry.SheafOfModules.deRhamFirstChernClassAbelian
-          (Scheme.Hom.deRhamAlgebras D.f)
+          (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)
           (AlgebraicGeometry.SheafOfModules.deRhamDifferential
-            (Scheme.Hom.deRhamAlgebras D.f)) p) :=
+            (AlgebraicGeometry.Scheme.Hom.deRhamAlgebras D.f)) p) :=
   D.deRhamEvalOne_residueBoundary_eq_of _ hU1 _
     (D.abelianBoundary_eq_chernClass p t Ui hUi e he z ω hωz hω hz)
 

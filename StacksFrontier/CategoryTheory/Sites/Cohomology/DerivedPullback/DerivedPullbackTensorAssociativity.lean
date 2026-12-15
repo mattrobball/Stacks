@@ -63,7 +63,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
   CochainComplex.symmetricCategory
 
-variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}} {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -72,7 +72,7 @@ variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)]
-  (f : RingedToposHom X Y)
+  (f : AlgebraicGeometry.RingedToposHom X Y)
 
 
 /-! ## The comparison of Tag 03EL as a tensorator, and its associativity on complexes -/
@@ -88,7 +88,7 @@ def pullbackModulesTensor :
 
 /-- The pullback of modules `pullbackModulesTensor f` is an additive functor. -/
 instance pullbackModulesTensor_additive : (pullbackModulesTensor f).Additive :=
-  RingedToposHom.pullbackModules_additive f
+  AlgebraicGeometry.RingedToposHom.pullbackModules_additive f
 
 /-- The inverse of the comparison `f^*(a ⊗ b) ≅ f^*a ⊗ f^*b` of Tag 03EL, in the spelling of the
 monoidal structure of `Mod(O)` re-seated on `⊗`. -/
@@ -186,7 +186,7 @@ theorem pullbackTensorComplexμ_associativity
         ((pullbackModulesTensor f).mapHomologicalComplex _).obj K₁ ◁
           (pullbackTensorComplexμ f K₂ K₃).hom ≫
           (pullbackTensorComplexμ f K₁ (K₂ ⊗ K₃)).hom := by
-  refine Functor.mapHomologicalComplex_associativity_of_ι
+  refine CategoryTheory.Functor.mapHomologicalComplex_associativity_of_ι
     (pullbackModulesTensor f) (pullbackTensorμ f) ?_ ?_ ?_
     (fun K L ↦ (pullbackTensorComplexμ f K L).hom) ?_ K₁ K₂ K₃
   · exact fun g b ↦ pullbackTensorμ_natural_left f g b

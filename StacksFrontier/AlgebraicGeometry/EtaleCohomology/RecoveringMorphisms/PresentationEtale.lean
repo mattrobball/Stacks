@@ -93,8 +93,8 @@ end Stacks.EtaleCohomology
 
 namespace AlgebraicGeometry
 
-variable {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
-  {V : SmallEtale B S hS} [IsAffine ((SmallEtale.toScheme B S hS).obj V)]
+variable {B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} [IsAffine S]
+  {V : Stacks.AlgebraicGeometry.SmallEtale B S hS} [IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj V)]
   {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(S, ⊤)}
 
 /-- **The hypothesis of [Stacks Project, Tag 04GX] at a geometric point.**  For an affine étale
@@ -108,15 +108,15 @@ This is `Stacks.EtaleCohomology.StandardPresentationOver.etale` base-changed alo
 `AlgebraicGeometry.etaleLocalRing_strictHenselian` and the locality of
 `AlgebraicGeometry.etaleLocalRingHomOfSheafFiberIso` it completes the hypotheses of
 `MvPolynomial.bijective_homOverMap_of_etale`. -/
-theorem etale_etaleLocalRing_quotientSpanRange (s : GeometricPoint S)
+theorem _root_.Stacks.AlgebraicGeometry.etale_etaleLocalRing_quotientSpanRange (s : Stacks.AlgebraicGeometry.GeometricPoint S)
     (pres : Stacks.EtaleCohomology.StandardPresentationOver
-      ((SmallEtale.toScheme B S hS).obj V) (SmallEtale.schemeStructureHom B S hS V) P) :
-    Algebra.Etale ↥(etaleLocalRing B S hS s)
-      (MvPolynomial (Fin n) ↥(etaleLocalRing B S hS s) ⧸
+      ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj V) (Stacks.AlgebraicGeometry.SmallEtale.schemeStructureHom B S hS V) P) :
+    Algebra.Etale ↥(Stacks.AlgebraicGeometry.etaleLocalRing B S hS s)
+      (MvPolynomial (Fin n) ↥(Stacks.AlgebraicGeometry.etaleLocalRing B S hS s) ⧸
         Ideal.span (Set.range fun j ↦
-          MvPolynomial.map (etaleCoefficientGerm B S hS s) (P j))) :=
+          MvPolynomial.map (Stacks.AlgebraicGeometry.etaleCoefficientGerm B S hS s) (P j))) :=
   have := pres.etale
-  Algebra.etale_mvPolynomialQuotientMap_of_etale_ringHom (etaleCoefficientGerm B S hS s) P
+  Stacks.Algebra.etale_mvPolynomialQuotientMap_of_etale_ringHom (Stacks.AlgebraicGeometry.etaleCoefficientGerm B S hS s) P
 
 end AlgebraicGeometry
 

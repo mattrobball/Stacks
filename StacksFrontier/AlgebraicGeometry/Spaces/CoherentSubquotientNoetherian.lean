@@ -87,9 +87,10 @@ function.
 * [Stacks Project, Tag 03E6](https://stacks.math.columbia.edu/tag/03E6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite TensorProduct
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite _root_.TensorProduct
 
 universe u
 
@@ -115,8 +116,9 @@ theorem IsNoetherianRing.exists_fin_generating_coeffs_mem {A : Type*} [CommRing 
   simpa only [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] using h
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **Flat base change of the coefficient tuples landing in a submodule.**  Let `φ : V' ⟶ V` be a
@@ -201,7 +203,7 @@ landing in the submodule; such a family exists because those tuples form a submo
 `AlgebraicGeometry.Space.exists_coeffs_of_mem_range_of_bijective_sectionsBaseChange`, applied over
 the affine charts with Noetherian rings of sections which cover any chart over `V`. -/
 theorem exists_generates_of_mono_of_isNoetherianAffineChart
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M N : Modules.{u, u} B S hS F hF} (ι : N ⟶ M) [Mono ι]
     (hMcart : IsCartesianOnAffineCharts M) (hNcart : IsCartesianOnAffineCharts N)
     (V : (smallEtaleRingedSite B S hS F hF).C) (hV : IsNoetherianAffineChart B S hS F V)
@@ -211,7 +213,7 @@ theorem exists_generates_of_mono_of_isNoetherianAffineChart
       PresheafOfModules.Generates (smallEtaleRingedSite B S hS F hF).J N.val t := by
   classical
   let _ := chartRing_commRing B S hS F hF V
-  have hVaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) :=
+  have hVaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj V) :=
     hV.1
   have hVn : IsNoetherianRing (chartRing B S hS F hF V) := hV.2
   -- a finite generating family of the coefficient tuples landing in the submodule
@@ -242,7 +244,7 @@ theorem exists_generates_of_mono_of_isNoetherianAffineChart
     obtain ⟨A, l, mm, hA, hmm, rfl⟩ := hh
     let _ := chartRing_commRing B S hS F hF A
     let _ := chartAlgebra (hF := hF) (mm ≫ f)
-    have hAaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A) :=
+    have hAaff : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj A) :=
       hA.1
     have hflat : Module.Flat (chartRing B S hS F hF V) (chartRing B S hS F hF A) :=
       flat_chartRestrict_of_isAffine (hF := hF) (mm ≫ f) hVaff hAaff
@@ -295,7 +297,7 @@ The charts carrying finitely many generators cover because the module is of fini
 restriction of a generating family is generating; the affine charts with Noetherian rings of
 sections covering each of those are what local Noetherianity supplies. -/
 theorem coversTop_isNoetherianAffineChart_generates
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     (M : Modules.{u, u} B S hS F hF)
     (hM : PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J M.val) :
     (smallEtaleRingedSite B S hS F hF).J.CoversTop
@@ -332,9 +334,9 @@ of its members are `AlgebraicGeometry.Space.exists_generates_of_mono_of_isNoethe
 the two cartesian properties those need are Descent, Proposition 03DX(2) applied to `M`, which is
 quasi-coherent because it is coherent on the site, and to `N`. -/
 theorem isFiniteType_of_mono_of_isQuasicoherentOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M N : Modules.{u, u} B S hS F hF} (ι : N ⟶ M) [Mono ι]
-    (hN : N.IsQuasicoherentOnSite) (hM : SheafOfModules.IsCoherentOnSite M) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : SheafOfModules.IsCoherentOnSite M) :
     PresheafOfModules.IsFiniteType (smallEtaleRingedSite B S hS F hF).J N.val := by
   have hMcart := isCartesianOnAffineCharts_of_isCoherentOnSite B S hS F hF M hM
   have hNcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF N hN
@@ -357,9 +359,9 @@ type of a coherent module is coherent by
 `AlgebraicGeometry.Space.isCoherentOnSite_of_mono_of_isFiniteType`. -/
 @[stacks 07UD "a quasi-coherent submodule of a coherent module is coherent"]
 theorem isCoherentOnSite_of_mono_of_isQuasicoherentOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M N : Modules.{u, u} B S hS F hF} (ι : N ⟶ M) [Mono ι]
-    (hN : N.IsQuasicoherentOnSite) (hM : SheafOfModules.IsCoherentOnSite M) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : SheafOfModules.IsCoherentOnSite M) :
     SheafOfModules.IsCoherentOnSite N :=
   isCoherentOnSite_of_mono_of_isFiniteType B S hS F hF ι
     (isFiniteType_of_mono_of_isQuasicoherentOnSite B S hS F hF ι hN hM) hM
@@ -369,9 +371,9 @@ locally Noetherian algebraic space is coherent, for the predicate
 `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA. -/
 @[stacks 07UD "a quasi-coherent submodule of a coherent module is coherent"]
 theorem isCoherent_of_mono_of_isQuasicoherentOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M N : Modules.{u, u} B S hS F hF} (ι : N ⟶ M) [Mono ι]
-    (hN : N.IsQuasicoherentOnSite) (hM : IsCoherent B S hS F hF M) :
+    (hN : (SheafOfModules.IsQuasicoherentOnSite N)) (hM : IsCoherent B S hS F hF M) :
     IsCoherent B S hS F hF N :=
   let _ : SheafOfModules.IsCoherentOnSite N :=
     isCoherentOnSite_of_mono_of_isQuasicoherentOnSite B S hS F hF ι hN hM.toIsCoherentOnSite
@@ -389,12 +391,12 @@ coherent module by a submodule of finite type is coherent by
 `AlgebraicGeometry.Space.isCoherentOnSite_of_epi_of_isFiniteType_kernel`. -/
 @[stacks 07UD "a quasi-coherent quotient module of a coherent module is coherent"]
 theorem isCoherentOnSite_of_epi_of_isQuasicoherentOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M Q : Modules.{u, u} B S hS F hF} (p : M ⟶ Q) [Epi p]
-    (hQ : Q.IsQuasicoherentOnSite) (hM : SheafOfModules.IsCoherentOnSite M) :
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) (hM : SheafOfModules.IsCoherentOnSite M) :
     SheafOfModules.IsCoherentOnSite Q := by
   have hMcart := isCartesianOnAffineCharts_of_isCoherentOnSite B S hS F hF M hM
-  have hker : (kernel p).IsQuasicoherentOnSite :=
+  have hker : (SheafOfModules.IsQuasicoherentOnSite (kernel p)) :=
     isQuasicoherentOnSite_of_isCartesianOnAffineCharts (kernel p)
       (isCartesianOnAffineCharts_kernel p hMcart
         (isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS F hF Q hQ))
@@ -406,9 +408,9 @@ on a locally Noetherian algebraic space is coherent, for the predicate
 `AlgebraicGeometry.Space.IsCoherent` of Stacks 07UA. -/
 @[stacks 07UD "a quasi-coherent quotient module of a coherent module is coherent"]
 theorem isCoherent_of_epi_of_isQuasicoherentOnSite
-    [Fact (HasEtaleLocalProperty B S hS F (fun V : Scheme.{u} => IsLocallyNoetherian V))]
+    [Fact (HasEtaleLocalProperty B S hS F (fun V : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsLocallyNoetherian V))]
     {M Q : Modules.{u, u} B S hS F hF} (p : M ⟶ Q) [Epi p]
-    (hQ : Q.IsQuasicoherentOnSite) (hM : IsCoherent B S hS F hF M) :
+    (hQ : (SheafOfModules.IsQuasicoherentOnSite Q)) (hM : IsCoherent B S hS F hF M) :
     IsCoherent B S hS F hF Q :=
   let _ : SheafOfModules.IsCoherentOnSite Q :=
     isCoherentOnSite_of_epi_of_isQuasicoherentOnSite B S hS F hF p hQ hM.toIsCoherentOnSite
@@ -417,3 +419,4 @@ theorem isCoherent_of_epi_of_isQuasicoherentOnSite
 end AlgebraicGeometry.Space
 
 end
+end Stacks

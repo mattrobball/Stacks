@@ -41,6 +41,7 @@ description characterises the degeneracies.
 * [Stacks, Tag 0188](https://stacks.math.columbia.edu/tag/0188)
 -/
 
+namespace Stacks
 section
 
 open CategoryTheory Opposite Simplicial
@@ -49,6 +50,7 @@ open scoped SimplexCategory.Truncated CategoryTheory.SimplicialObject.Truncated
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject
 
 variable {C : Type u} [Category.{v} C]
 
@@ -330,11 +332,12 @@ degree can be added.
 
 section
 
-open CategoryTheory Opposite Limits
+open CategoryTheory _root_.CategoryTheory Opposite Limits
 
 universe v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 section Helpers
 
@@ -492,10 +495,10 @@ public theorem hasPointwiseRightKanExtension_of_incl_succ {m : ℕ}
     (∀ (n : ℕ) (h : m ≤ n),
         (SimplexCategory.Truncated.incl m n h).op.HasPointwiseRightKanExtension F) ∧
       (SimplexCategory.Truncated.inclusion m).op.HasPointwiseRightKanExtension F ∧
-      ∀ (n : ℕ) (h : m ≤ n) (X : SimplicialObject C) (β : (truncation m).obj X ⟶ F),
+      ∀ (n : ℕ) (h : m ≤ n) (X : SimplicialObject C) (β : (CategoryTheory.SimplicialObject.truncation m).obj X ⟶ F),
         X.IsRightKanExtension β →
-          ((truncation n).obj X).IsRightKanExtension
-            (((truncationCompTrunc (C := C) h).app X).hom ≫ β) := by
+          ((CategoryTheory.SimplicialObject.truncation n).obj X).IsRightKanExtension
+            (((CategoryTheory.SimplicialObject.truncationCompTrunc (C := C) h).app X).hom ≫ β) := by
   have tower : ∀ (n : ℕ) (h : m ≤ n),
       (SimplexCategory.Truncated.incl m n h).op.HasPointwiseRightKanExtension F := by
     intro n h
@@ -573,11 +576,12 @@ are more than is needed, and less suffices, level by level:
 
 section
 
-open CategoryTheory Opposite Limits
+open CategoryTheory _root_.CategoryTheory Opposite Limits
 
 universe w w' v u
 
 namespace CategoryTheory.SimplicialObject.Truncated
+open scoped _root_.CategoryTheory.SimplicialObject _root_.CategoryTheory.SimplicialObject.Truncated
 
 section Helpers
 
@@ -812,3 +816,4 @@ public theorem isIso_ranAdjunction_counit_app_of_hasFiniteLimits [HasFiniteLimit
 end CategoryTheory.SimplicialObject.Truncated
 
 end
+end Stacks

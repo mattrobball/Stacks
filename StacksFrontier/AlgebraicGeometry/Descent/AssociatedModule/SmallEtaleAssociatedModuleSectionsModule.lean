@@ -76,15 +76,17 @@ fourth is a transposition:
 * [Stacks Project, Tag 076T](https://stacks.math.columbia.edu/tag/076T)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pullback-sections presheaf of modules is functorial in the module.**  A morphism
 `φ : 𝓕 ⟶ 𝓖` of quasi-coherent `𝒪_S`-modules induces, over each object `T / S` of the small étale
@@ -98,7 +100,7 @@ public noncomputable def sectionsPresheafOfModulesMap {F G : S.Modules}
     [F.IsQuasicoherent] [G.IsQuasicoherent] (φ : F ⟶ G) :
     sectionsPresheafOfModules B S hS F ⟶ sectionsPresheafOfModules B S hS G :=
   PresheafOfModules.homMk (Stacks.Sites.associatedPresheafMap S (toOver B S hS) φ)
-    fun _ r m => Scheme.Modules.Hom.app_smul _ r m
+    fun _ r m => AlgebraicGeometry.Scheme.Modules.Hom.app_smul _ r m
 
 /-- **Pulling sections back is natural in the module.**  The morphism
 `AlgebraicGeometry.SmallEtale.sectionsUnit`, which sends a section of `𝓕` over an open `U` of
@@ -114,7 +116,7 @@ public theorem sectionsUnit_naturality_module {F G : S.Modules}
         (structureMap B S hS).hom).map (sectionsPresheafOfModulesMap B S hS φ) := by
   refine PresheafOfModules.Hom.ext ?_
   ext U a
-  exact (Scheme.Modules.pullbackSection_naturality (Scheme.Opens.ι U.unop) φ U.unop ⊤
+  exact (Scheme.Modules.pullbackSection_naturality (AlgebraicGeometry.Scheme.Opens.ι U.unop) φ U.unop ⊤
     (Scheme.Opens.top_le_ι_preimage le_rfl) a).symm
 
 /-- **The comparison of Stacks 070S (2) is natural in the module.**  For a morphism
@@ -242,7 +244,7 @@ public theorem associatedModulePresheafIso_hom_naturality_module {F G : S.Module
               ((associatedModule B S hS).map φ))).app W ≫
         (associatedModulePresheafIso B S hS G).hom.app W =
       (associatedModulePresheafIso B S hS F).hom.app W ≫
-        ((Scheme.Modules.pullback ((toOver B S hS).obj W.unop).hom).map φ).app ⊤ := by
+        ((AlgebraicGeometry.Scheme.Modules.pullback ((toOver B S hS).obj W.unop).hom).map φ).app ⊤ := by
   have key := congrArg
     (fun t => ((PresheafOfModules.toPresheaf (structureSheaf B S hS).obj).map t).app W)
     (associatedModuleIsoSectionsPresheaf_hom_naturality_module B S hS φ)
@@ -252,3 +254,4 @@ public theorem associatedModulePresheafIso_hom_naturality_module {F G : S.Module
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

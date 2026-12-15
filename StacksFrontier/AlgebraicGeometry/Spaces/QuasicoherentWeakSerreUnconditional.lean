@@ -83,19 +83,21 @@ assertion, so the weak Serre class carries no attribute either.
 * [Stacks Project, Tag 0754](https://stacks.math.columbia.edu/tag/0754)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.SheafOfModules.Tensor (ringSheaf)
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
 /-- **The extension clause of Stacks 03M1 for the small étale site of an algebraic space, in the
@@ -125,8 +127,8 @@ the definition of a weak Serre class, Stacks 0754.  The three clauses are
 `AlgebraicGeometry.Space.isClosedUnderExtensions_quasicoherentSheaves_schemeUniverse`, all three
 unconditional. -/
 theorem quasicoherentSheaves_isWeakSerreClass_schemeUniverse :
-    (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (ringSheaf (smallEtaleRingedSite B S hS F hF).O)).IsWeakSerreClass :=
+    (CategoryTheory.ObjectProperty.IsWeakSerreClass (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
+      (ringSheaf (smallEtaleRingedSite B S hS F hF).O))) :=
   let := isClosedUnderKernels_quasicoherentSheaves_schemeUniverse B S hS F hF
   let := isClosedUnderCokernels_quasicoherentSheaves B S hS F hF
   let := isClosedUnderExtensions_quasicoherentSheaves_schemeUniverse B S hS F hF
@@ -135,3 +137,4 @@ theorem quasicoherentSheaves_isWeakSerreClass_schemeUniverse :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

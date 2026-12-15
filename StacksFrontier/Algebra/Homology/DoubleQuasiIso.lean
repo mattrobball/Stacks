@@ -63,6 +63,7 @@ used through proof terms rather than `rw`: `K.cycles i` is `(K.sc i).cycles` by 
 not syntactically, and rewriting across that unfolding produces ill-typed motives.
 -/
 
+namespace Stacks
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -70,6 +71,7 @@ open CategoryTheory CategoryTheory.Limits
 universe v u
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- A functor carries a conjugate `eqToHom h₁ ≫ g ≫ eqToHom h₀.symm` of a morphism by two
 equalities of objects to the conjugate of its image by the corresponding equalities of
@@ -128,6 +130,7 @@ theorem isIso_cokernel_map_of_eqToHom {M M' N N' P P' Q Q' : C}
 end CategoryTheory.Limits
 
 namespace HomologicalComplex
+open scoped _root_.HomologicalComplex
 
 section Abelian
 
@@ -164,24 +167,24 @@ theorem quasiIso_iff_of_isZero_X (φ : K ⟶ L) (i₀ i₁ : ι)
 /-- In a degree with no incoming differential, homology is cycles: if the map of cycles in
 degree `i` is an isomorphism, so is the map of homology. -/
 theorem isIso_homologyMap_of_isIso_cyclesMap (φ : K ⟶ L) (i j : ι) (hj : c.prev i = j)
-    (hK : K.d j i = 0) (hL : L.d j i = 0) (h : IsIso (cyclesMap φ i)) :
-    IsIso (homologyMap φ i) := by
+    (hK : K.d j i = 0) (hL : L.d j i = 0) (h : IsIso (_root_.HomologicalComplex.cyclesMap φ i)) :
+    IsIso (_root_.HomologicalComplex.homologyMap φ i) := by
   have h₁ := K.isIso_homologyπ j i hj hK
   have h₂ := L.isIso_homologyπ j i hj hL
-  have e : homologyMap φ i = inv (K.homologyπ i) ≫ cyclesMap φ i ≫ L.homologyπ i := by
-    rw [← homologyπ_naturality, IsIso.inv_hom_id_assoc]
+  have e : _root_.HomologicalComplex.homologyMap φ i = inv (K.homologyπ i) ≫ _root_.HomologicalComplex.cyclesMap φ i ≫ L.homologyπ i := by
+    rw [← _root_.HomologicalComplex.homologyπ_naturality, IsIso.inv_hom_id_assoc]
   rw [e]
   infer_instance
 
 /-- In a degree with no outgoing differential, homology is opcycles: if the map of opcycles in
 degree `i` is an isomorphism, so is the map of homology. -/
 theorem isIso_homologyMap_of_isIso_opcyclesMap (φ : K ⟶ L) (i j : ι) (hj : c.next i = j)
-    (hK : K.d i j = 0) (hL : L.d i j = 0) (h : IsIso (opcyclesMap φ i)) :
-    IsIso (homologyMap φ i) := by
+    (hK : K.d i j = 0) (hL : L.d i j = 0) (h : IsIso (_root_.HomologicalComplex.opcyclesMap φ i)) :
+    IsIso (_root_.HomologicalComplex.homologyMap φ i) := by
   have h₁ := K.isIso_homologyι i j hj hK
   have h₂ := L.isIso_homologyι i j hj hL
-  have e : homologyMap φ i = K.homologyι i ≫ opcyclesMap φ i ≫ inv (L.homologyι i) := by
-    rw [← homologyι_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]
+  have e : _root_.HomologicalComplex.homologyMap φ i = K.homologyι i ≫ _root_.HomologicalComplex.opcyclesMap φ i ≫ inv (L.homologyι i) := by
+    rw [← _root_.HomologicalComplex.homologyι_naturality_assoc, IsIso.hom_inv_id, Category.comp_id]
   rw [e]
   infer_instance
 
@@ -215,15 +218,15 @@ differentials out of a degree is an isomorphism, then so is the map of cycles in
 the cycles are the kernel of the differential, compatibly with the morphism of complexes. -/
 theorem isIso_cyclesMap_of_isIso_kernelMap (φ : K ⟶ L) (i j : ι) (hj : c.next i = j)
     (h : IsIso (kernel.map (K.d i j) (L.d i j) (φ.f i) (φ.f j) (φ.comm i j).symm)) :
-    IsIso (cyclesMap φ i) := by
+    IsIso (_root_.HomologicalComplex.cyclesMap φ i) := by
   have := isIso_kernel_lift_iCycles K i j hj
   have := isIso_kernel_lift_iCycles L i j hj
-  have hsq : cyclesMap φ i ≫ kernel.lift (L.d i j) (L.iCycles i) (L.iCycles_d i j) =
+  have hsq : _root_.HomologicalComplex.cyclesMap φ i ≫ kernel.lift (L.d i j) (L.iCycles i) (L.iCycles_d i j) =
       kernel.lift (K.d i j) (K.iCycles i) (K.iCycles_d i j) ≫
         kernel.map (K.d i j) (L.d i j) (φ.f i) (φ.f j) (φ.comm i j).symm := by
     rw [← cancel_mono (kernel.ι (L.d i j))]
-    simp [cyclesMap_i]
-  have : IsIso (cyclesMap φ i ≫
+    simp [_root_.HomologicalComplex.cyclesMap_i]
+  have : IsIso (_root_.HomologicalComplex.cyclesMap φ i ≫
       kernel.lift (L.d i j) (L.iCycles i) (L.iCycles_d i j)) := by
     rw [hsq]; infer_instance
   exact IsIso.of_isIso_comp_right _ (kernel.lift (L.d i j) (L.iCycles i) (L.iCycles_d i j))
@@ -234,16 +237,16 @@ degree: the opcycles are the cokernel of the differential, compatibly with the m
 complexes. -/
 theorem isIso_opcyclesMap_of_isIso_cokernelMap (φ : K ⟶ L) (i j : ι) (hi : c.prev j = i)
     (h : IsIso (cokernel.map (K.d i j) (L.d i j) (φ.f i) (φ.f j) (φ.comm i j))) :
-    IsIso (opcyclesMap φ j) := by
+    IsIso (_root_.HomologicalComplex.opcyclesMap φ j) := by
   have := isIso_descOpcycles_pOpcycles K i j hi
   have := isIso_descOpcycles_pOpcycles L i j hi
-  have hsq : opcyclesMap φ j ≫
+  have hsq : _root_.HomologicalComplex.opcyclesMap φ j ≫
         L.descOpcycles (cokernel.π (L.d i j)) i hi (cokernel.condition (L.d i j)) =
       K.descOpcycles (cokernel.π (K.d i j)) i hi (cokernel.condition (K.d i j)) ≫
         cokernel.map (K.d i j) (L.d i j) (φ.f i) (φ.f j) (φ.comm i j) := by
     rw [← cancel_epi (K.pOpcycles j)]
     simp
-  have : IsIso (opcyclesMap φ j ≫
+  have : IsIso (_root_.HomologicalComplex.opcyclesMap φ j ≫
       L.descOpcycles (cokernel.π (L.d i j)) i hi (cokernel.condition (L.d i j))) := by
     rw [hsq]; infer_instance
   exact IsIso.of_isIso_comp_right _
@@ -275,23 +278,23 @@ of degree `i`. -/
 theorem isIso_cyclesMap_of_bijective (φ : K ⟶ L) (i j : ι) (hj : c.next i = j)
     (hinj : ∀ x : K.X i, K.d i j x = 0 → φ.f i x = 0 → x = 0)
     (hsurj : ∀ y : L.X i, L.d i j y = 0 → ∃ x : K.X i, K.d i j x = 0 ∧ φ.f i x = y) :
-    IsIso (cyclesMap φ i) := by
+    IsIso (_root_.HomologicalComplex.cyclesMap φ i) := by
   subst hj
   have hKi : Function.Injective (K.iCycles i) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
   have hLi : Function.Injective (L.iCycles i) :=
     (ModuleCat.mono_iff_injective _).mp inferInstance
-  have hmap : ∀ a : K.cycles i, L.iCycles i (cyclesMap φ i a) = φ.f i (K.iCycles i a) :=
-    fun a => congr($(cyclesMap_i φ i) a)
+  have hmap : ∀ a : K.cycles i, L.iCycles i (_root_.HomologicalComplex.cyclesMap φ i a) = φ.f i (K.iCycles i a) :=
+    fun a => congr($(_root_.HomologicalComplex.cyclesMap_i φ i) a)
   refine (ConcreteCategory.isIso_iff_bijective _).mpr ⟨?_, ?_⟩
-  · refine (injective_iff_map_eq_zero (cyclesMap φ i).hom).mpr fun a ha => ?_
+  · refine (injective_iff_map_eq_zero (_root_.HomologicalComplex.cyclesMap φ i).hom).mpr fun a ha => ?_
     refine hKi ?_
     rw [map_zero]
     refine hinj _ (congr($(K.iCycles_d i (c.next i)) a)) ?_
     rw [← hmap a, ha, map_zero]
   · intro b
     obtain ⟨x, hx, hxy⟩ := hsurj (L.iCycles i b) (congr($(L.iCycles_d i (c.next i)) b))
-    obtain ⟨a, ha⟩ := K.exists_iCycles_eq i x hx
+    obtain ⟨a, ha⟩ := (Stacks.HomologicalComplex.exists_iCycles_eq K i x hx)
     exact ⟨a, hLi (by rw [hmap a, ha, hxy])⟩
 
 /-- The map of opcycles in degree `j` induced by a morphism of complexes of modules is an
@@ -300,18 +303,18 @@ into degree `j`. -/
 theorem isIso_opcyclesMap_of_bijective (φ : K ⟶ L) (i j : ι) (hi : c.prev j = i)
     (hinj : ∀ x : K.X j, (∃ y : L.X i, L.d i j y = φ.f j x) → ∃ z : K.X i, K.d i j z = x)
     (hsurj : ∀ y : L.X j, ∃ (x : K.X j) (z : L.X i), φ.f j x + L.d i j z = y) :
-    IsIso (opcyclesMap φ j) := by
+    IsIso (_root_.HomologicalComplex.opcyclesMap φ j) := by
   subst hi
   have hKp : Function.Surjective (K.pOpcycles j) :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
   have hLp : Function.Surjective (L.pOpcycles j) :=
     (ModuleCat.epi_iff_surjective _).mp inferInstance
-  have hmap : ∀ x : K.X j, opcyclesMap φ j (K.pOpcycles j x) = L.pOpcycles j (φ.f j x) :=
-    fun x => congr($(p_opcyclesMap φ j) x)
+  have hmap : ∀ x : K.X j, _root_.HomologicalComplex.opcyclesMap φ j (K.pOpcycles j x) = L.pOpcycles j (φ.f j x) :=
+    fun x => congr($(_root_.HomologicalComplex.p_opcyclesMap φ j) x)
   refine (ConcreteCategory.isIso_iff_bijective _).mpr ⟨?_, ?_⟩
-  · refine (injective_iff_map_eq_zero (opcyclesMap φ j).hom).mpr fun a ha => ?_
+  · refine (injective_iff_map_eq_zero (_root_.HomologicalComplex.opcyclesMap φ j).hom).mpr fun a ha => ?_
     obtain ⟨x, rfl⟩ := hKp a
-    obtain ⟨z, hz⟩ := hinj x (L.exists_d_eq_of_pOpcycles_eq_zero j _ (by rw [← hmap x, ha]))
+    obtain ⟨z, hz⟩ := hinj x ((Stacks.HomologicalComplex.exists_d_eq_of_pOpcycles_eq_zero L j _ (by rw [← hmap x, ha])))
     rw [← hz]
     exact congr($(K.d_pOpcycles (c.prev j) j) z)
   · intro b
@@ -350,6 +353,7 @@ end ModuleCat
 end HomologicalComplex
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 section Abelian
 
@@ -450,6 +454,7 @@ end CochainComplex
 /-! ### Transport of the elementary conditions along additive identifications -/
 
 namespace CochainComplex
+open scoped _root_.CochainComplex
 
 variable {C₁ T₁ C₂ T₂ M₁ N₁ M₂ N₂ : Type*} [AddCommGroup C₁] [AddCommGroup T₁]
   [AddCommGroup C₂] [AddCommGroup T₂] [AddCommGroup M₁] [AddCommGroup N₁] [AddCommGroup M₂]
@@ -503,3 +508,4 @@ theorem exists_add_d_eq_of_addEquiv
 end CochainComplex
 
 end
+end Stacks

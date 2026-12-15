@@ -111,9 +111,10 @@ The module universe is the universe of the structure rings, as it is for
 * [Stacks Project, Tag 05VV](https://stacks.math.columbia.edu/tag/05VV)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 /-! ### Composing fibre morphisms along a comparison of inverse images
 
@@ -124,6 +125,7 @@ plays the same role for a morphism between two values of one functor that
 here because nothing else consumes it yet. -/
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 /-- The composite of two fibre morphisms along a comparison of a functor with a composite.
 
@@ -146,23 +148,23 @@ call can apply repeatedly to such a chain. -/
 theorem trans_isoWhiskerLeft_trans {C : Type*} {D : Type*} {E : Type*} [Category* C]
     [Category* D] [Category* E] (F : C ⥤ D) {G H K : D ⥤ E} {X : C ⥤ E} (ξ : X ≅ F ⋙ G)
     (α : G ≅ H) (β : H ≅ K) :
-    (ξ ≪≫ isoWhiskerLeft F α) ≪≫ isoWhiskerLeft F β =
-      ξ ≪≫ isoWhiskerLeft F (α ≪≫ β) := by
-  rw [isoWhiskerLeft_trans, Iso.trans_assoc]
+    (ξ ≪≫ Functor.isoWhiskerLeft F α) ≪≫ Functor.isoWhiskerLeft F β =
+      ξ ≪≫ Functor.isoWhiskerLeft F (α ≪≫ β) := by
+  rw [Functor.isoWhiskerLeft_trans, Iso.trans_assoc]
 
 /-- **The unit law at the source for composition of fibre morphisms.**  If the comparison `τ`
 followed by whiskering an identification `γ : La ≅ 𝟭` into it is an identification `w` of
 `Lab` with `Lb`, then composing with the component of `γ` transports along `w`. -/
 theorem fibreComp_id_left {C₀ : Type*} {C₂ : Type*} [Category* C₀] [Category* C₂]
     {La : C₀ ⥤ C₀} {Lb : C₂ ⥤ C₀} {Lab : C₂ ⥤ C₀} (γ : La ≅ 𝟭 C₀) (τ : Lab ≅ Lb ⋙ La)
-    (w : Lab ≅ Lb) (hfac : τ ≪≫ isoWhiskerLeft Lb γ ≪≫ rightUnitor Lb = w)
+    (w : Lab ≅ Lb) (hfac : τ ≪≫ Functor.isoWhiskerLeft Lb γ ≪≫ Functor.rightUnitor Lb = w)
     {M : C₀} {M'' : C₂} (b : Lb.obj M'' ⟶ M) :
     fibreComp τ (γ.hom.app M) b = w.hom.app M'' ≫ b := by
   subst hfac
   have hn := γ.hom.naturality b
   dsimp at hn
-  simp only [fibreComp, Iso.trans_hom, NatTrans.comp_app, isoWhiskerLeft_hom, whiskerLeft_app,
-    rightUnitor_hom_app, Category.assoc]
+  simp only [fibreComp, Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
+    Functor.rightUnitor_hom_app, Category.assoc]
   rw [hn]
   simp
 
@@ -171,7 +173,7 @@ followed by whiskering an identification `γ : Lb ≅ 𝟭` into it is an identi
 `Lab` with `La`, then composing the component of `γ` transports along `w`. -/
 theorem fibreComp_id_right {C₀ : Type*} {C₁ : Type*} [Category* C₀] [Category* C₁]
     {La : C₁ ⥤ C₀} {Lb : C₁ ⥤ C₁} {Lab : C₁ ⥤ C₀} (γ : Lb ≅ 𝟭 C₁) (τ : Lab ≅ Lb ⋙ La)
-    (w : Lab ≅ La) (hfac : τ ≪≫ isoWhiskerRight γ La ≪≫ leftUnitor La = w)
+    (w : Lab ≅ La) (hfac : τ ≪≫ Functor.isoWhiskerRight γ La ≪≫ Functor.leftUnitor La = w)
     {M : C₀} {M' : C₁} (a : La.obj M' ⟶ M) :
     fibreComp τ a (γ.hom.app M') = w.hom.app M' ≫ a := by
   subst hfac
@@ -186,15 +188,15 @@ theorem fibreComp_assoc {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} {C₃ : Typ
     {Lp : C₁ ⥤ C₀} {Lq : C₂ ⥤ C₁} {Lr : C₃ ⥤ C₂} {Lpq : C₂ ⥤ C₀} {Lqr : C₃ ⥤ C₁}
     {L₁ : C₃ ⥤ C₀} {L₂ : C₃ ⥤ C₀} (τ₁ : Lpq ≅ Lq ⋙ Lp) (τ₂ : L₁ ≅ Lr ⋙ Lpq)
     (τ₃ : Lqr ≅ Lr ⋙ Lq) (τ₄ : L₂ ≅ Lqr ⋙ Lp) (w : L₁ ≅ L₂)
-    (hfac : τ₂ ≪≫ isoWhiskerLeft Lr τ₁ =
-      w ≪≫ τ₄ ≪≫ isoWhiskerRight τ₃ Lp ≪≫ associator Lr Lq Lp)
+    (hfac : τ₂ ≪≫ Functor.isoWhiskerLeft Lr τ₁ =
+      w ≪≫ τ₄ ≪≫ Functor.isoWhiskerRight τ₃ Lp ≪≫ Functor.associator Lr Lq Lp)
     {M : C₀} {M' : C₁} {M'' : C₂} {M''' : C₃} (a : Lp.obj M' ⟶ M) (b : Lq.obj M'' ⟶ M')
     (c : Lr.obj M''' ⟶ M'') :
     fibreComp τ₂ (fibreComp τ₁ a b) c =
       w.hom.app M''' ≫ fibreComp τ₄ a (fibreComp τ₃ b c) := by
   have h := NatTrans.congr_app (congrArg Iso.hom hfac) M'''
-  simp only [Iso.trans_hom, NatTrans.comp_app, isoWhiskerLeft_hom, whiskerLeft_app,
-    isoWhiskerRight_hom, whiskerRight_app, associator_hom_app, Category.comp_id] at h
+  simp only [Iso.trans_hom, NatTrans.comp_app, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
+    Functor.isoWhiskerRight_hom, Functor.whiskerRight_app, Functor.associator_hom_app, Category.comp_id] at h
   have hn := τ₁.hom.naturality c
   dsimp at hn
   simp only [fibreComp, Functor.map_comp, Category.assoc]
@@ -203,6 +205,7 @@ theorem fibreComp_assoc {C₀ : Type*} {C₁ : Type*} {C₂ : Type*} {C₃ : Typ
 end CategoryTheory.Functor
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -214,7 +217,7 @@ attribute [local instance] pointTopology
 finite presentation: the relative algebraic space whose coherent sheaves with proper support
 the category `Coh_{X/Y}` classifies. -/
 @[stacks 08KB "the relative algebraic space"]
-structure CoherentSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) where
+structure CoherentSituation (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) where
   /-- The source of the morphism. -/
   X : AlgebraicSpaces B S hS
   /-- The target of the morphism, the base over which the category is formed. -/
@@ -224,7 +227,7 @@ structure CoherentSituation (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Conta
   /-- It is of finite presentation (Stacks 03XP). -/
   finitePresentation : IsFinitePresentation B S hS f.hom
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- Replacing the second factor of the composite by an equal morphism changes the comparison of
 `AlgebraicGeometry.Space.modulePullbackTriangle` only by the induced identification of the two
@@ -331,7 +334,7 @@ theorem idComparison_comp_fac (hc : ModulePushforwardCoherence B S hS)
     hc.modulePullbackCompIso_id_left (D.relativeMap h)]
   simp only [CoherentSituation.idComparison]
   rw [Functor.isoWhiskerLeft_trans]
-  simp only [← Iso.trans_assoc, Functor.trans_isoWhiskerLeft_trans, eqToIso_trans, eqToIso_refl,
+  simp only [← Iso.trans_assoc, CategoryTheory.Functor.trans_isoWhiskerLeft_trans, eqToIso_trans, eqToIso_refl,
     Iso.refl_trans, Iso.trans_refl, Functor.isoWhiskerLeft_refl,
     CoherentSituation.relativeMapComparison]
   simp only [Iso.trans_assoc, Iso.symm_self_id, Iso.trans_refl]
@@ -407,9 +410,9 @@ structure CoherentObject (D : CoherentSituation B S hS) where
   /-- The module on the base change `X_T`. -/
   F : Modules.{u, u} B S hS (D.space T).obj (D.space T).property
   /-- It is quasi-coherent (Stacks 03G9). -/
-  quasicoherent : F.IsQuasicoherentOnSite
+  quasicoherent : (SheafOfModules.IsQuasicoherentOnSite F)
   /-- It is of finite presentation (Stacks 03DL). -/
-  finitePresentation : F.IsFinitePresentationOnSite
+  finitePresentation : (SheafOfModules.IsFinitePresentationOnSite F)
   /-- It is flat over the test scheme (Stacks 05VV). -/
   flat : IsFlatOver B S hS (D.space T).property (D.projection T).hom F
   /-- Its support is a closed subset proper over the test scheme (Stacks 0CZD).  The
@@ -466,7 +469,7 @@ the first, read through the comparison of Stacks 03LU for the composite. -/
 def comp {A'' : CoherentObject D} (m : CoherentHom A A') (n : CoherentHom A' A'') :
     CoherentHom A A'' where
   base := m.base ≫ n.base
-  fibre := Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre
+  fibre := CategoryTheory.Functor.fibreComp (D.compComparison m.base n.base) m.fibre n.fibre
   isIso_fibre := by
     change IsIso ((D.compComparison m.base n.base).hom.app A''.F ≫
       (modulePullback B S hS (D.relativeMap m.base)).map n.fibre ≫ m.fibre)
@@ -511,3 +514,4 @@ structure CoherentCategoryData (hc : ModulePushforwardCoherence B S hS)
 end AlgebraicGeometry.Space
 
 end
+end Stacks

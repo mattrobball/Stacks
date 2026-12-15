@@ -4,6 +4,7 @@ public import StacksFrontier.Algebra.Homology.KFlat
 
 @[expose] public section
 
+namespace Stacks
 set_option backward.isDefEq.respectTransparency false
 /-!
 # Base change of K-flat complexes
@@ -382,7 +383,7 @@ Proof (wiring of ingredients A, B, C): let `L` be acyclic over `R'`.
    `(restrict φ) (L ⊗_{R'} (K ⊗_R R'))` is acyclic.
 4. By (B) again (reflecting direction), `L ⊗_{R'} (K ⊗_R R')` is acyclic. -/
 theorem kFlat_baseChange (φ : R →+* R') (K : CochainComplex (ModuleCat.{u} R) ℤ)
-    (hK : K.KFlat) : ((CochainComplex.extendScalars φ).obj K).KFlat := by
+    (hK : (Stacks.CochainComplex.KFlat K)) : (Stacks.CochainComplex.KFlat ((CochainComplex.extendScalars φ).obj K)) := by
   intro L hL
   -- (B): the restriction of `L` to an `R`-complex is acyclic.
   have hLR : ((CochainComplex.restrictScalars φ).obj L).Acyclic :=
@@ -396,3 +397,4 @@ theorem kFlat_baseChange (φ : R →+* R') (K : CochainComplex (ModuleCat.{u} R)
   -- (B) again: restriction reflects acyclicity, so the `R'`-total complex is acyclic.
   exact (CochainComplex.restrictScalars_acyclic_iff φ
     (L ⊗ (CochainComplex.extendScalars φ).obj K)).mp hrestr
+end Stacks

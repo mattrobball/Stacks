@@ -19,11 +19,13 @@ evaluation morphism of Stacks 0A97, are.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -111,3 +113,4 @@ lemma derivedBidualTrans_app
   rfl
 
 end AlgebraicGeometry.RingedSite
+end Stacks

@@ -38,15 +38,15 @@ attribute [local instance] HasDerivedCategory.standard etaleModuleInverseImage_p
 `k`, `Λ` a finite ring and `K ∈ D_ctf(X, Λ)`. Then `RΓ(X_{k̄}, K) ∈ D_perf(Λ)`: the derived global
 sections of the restriction of `K` to `X_{k̄}` form a perfect complex of `Λ`-modules. -/
 theorem isPerfect_etaleModuleDerivedGlobalSections_fieldBaseChange_of_isCtf
-    (B : BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k]
+    (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (Λ : Type r) [Ring Λ] [Finite Λ] {k : Type u} [Field k]
     (gk : X.obj ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar] [Algebra k kbar]
-    [Algebra.IsAlgebraic k kbar] (hcurve : IsCurve k gk) (hproj : IsProjective gk)
+    [Algebra.IsAlgebraic k kbar] (hcurve : AlgebraicGeometry.IsCurve k gk) (hproj : AlgebraicGeometry.IsProjective gk)
     (K : DerivedCategory.Plus (EtaleModules.{u, r} Λ X.obj))
     (hK : IsCtf.{u, r} B X Λ (DerivedCategory.Plus.ι.obj K)) :
     StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       ((etaleModuleDerivedGlobalSections.{u, r} Λ (fieldBaseChange (Over.mk gk) kbar)).obj
-        ((etaleModuleInverseImage.{u, r} Λ
-          (fieldBaseChangeProj (Over.mk gk) kbar)).mapDerivedCategoryPlus.obj K))) := by
+        ((CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ
+          (fieldBaseChangeProj (Over.mk gk) kbar))).obj K))) := by
   let Y := fieldBaseChange (Over.mk gk) kbar
   have hY : B.Contains Y := ProjectiveCurveBaseChange.contains_fieldBaseChange gk kbar B
     X.property hcurve.toLocallyOfFiniteType hcurve.toQuasiCompact
@@ -65,9 +65,9 @@ theorem isPerfect_etaleModuleDerivedGlobalSections_fieldBaseChange_of_isCtf
   have hc : CompactSpace Y'.obj := hc0
   have hq : QuasiSeparatedSpace Y'.obj := hq0
   obtain ⟨C, a, b, ha, hb, hC, ⟨e⟩⟩ := hK Y' f hc hq
-  let eL : DerivedCategory.Plus.Qh.obj (Functor.plusObj C ⟨a, ha⟩) ≅
-      (etaleModuleInverseImage.{u, r} Λ
-        (fieldBaseChangeProj (Over.mk gk) kbar)).mapDerivedCategoryPlus.obj K :=
+  let eL : DerivedCategory.Plus.Qh.obj (CategoryTheory.Functor.plusObj C ⟨a, ha⟩) ≅
+      (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, r} Λ
+        (fieldBaseChangeProj (Over.mk gk) kbar))).obj K :=
     DerivedCategory.Plus.ι.preimageIso ((DerivedCategory.quotientCompQhIso _).app C ≪≫ e)
   refine StacksDraft.Perfect.isPerfect_of_iso (DerivedCategory.Plus.ι.mapIso
     ((etaleModuleDerivedGlobalSections.{u, r} Λ Y).mapIso eL.symm)) ?_

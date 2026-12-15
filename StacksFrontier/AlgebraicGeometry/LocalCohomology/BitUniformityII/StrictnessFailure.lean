@@ -221,7 +221,7 @@ public theorem monomialExponent_apply (r k : ℕ) (j : Fin r) : monomialExponent
 
 /-- A product of equal powers of the variables is the corresponding monomial. -/
 public theorem prod_X_pow_eq_monomial (s : Finset (Fin r)) (k : ℕ) :
-    (∏ i ∈ s, (X i ^ k : MvPolynomial (Fin r) ℤ)) =
+    (∏ i ∈ s, (MvPolynomial.X i ^ k : MvPolynomial (Fin r) ℤ)) =
       monomial (∑ i ∈ s, Finsupp.single i k) 1 := by
   classical
   induction s using Finset.induction with
@@ -233,7 +233,7 @@ public theorem prod_X_pow_eq_monomial (s : Finset (Fin r)) (k : ℕ) :
 /-- An element of `(x₀ⁿ, …, x_{r-1}ⁿ)` has vanishing coefficient at every exponent vector all
 of whose entries are smaller than `n`. -/
 public theorem coeff_eq_zero_of_mem_span_X_pow (n : ℕ) (g : MvPolynomial (Fin r) ℤ)
-    (hg : g ∈ Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ) ^ n))
+    (hg : g ∈ Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ n))
     (d : Fin r →₀ ℕ) (hd : ∀ i, d i < n) : g.coeff d = 0 := by
   obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.1 hg
   rw [← hc, coeff_sum]
@@ -244,7 +244,7 @@ public theorem coeff_eq_zero_of_mem_span_X_pow (n : ℕ) (g : MvPolynomial (Fin 
 
 /-- The ideal `I = (x₀, …, x_{r-1})` of `ℤ[x₀, …, x_{r-1}]`. -/
 public def monomialIdeal (r : ℕ) : Ideal (MvPolynomial (Fin r) ℤ) :=
-  Ideal.span (Set.range fun i : Fin r => X i)
+  Ideal.span (Set.range fun i : Fin r => MvPolynomial.X i)
 
 /-- The monomial `x₀^(n-1) ⋯ x_{r-1}^(n-1)`, of total degree `r(n-1)`. -/
 public def diagonalMonomial (r n : ℕ) : MvPolynomial (Fin r) ℤ :=
@@ -253,7 +253,7 @@ public def diagonalMonomial (r n : ℕ) : MvPolynomial (Fin r) ℤ :=
 /-- The diagonal monomial is not in `(x₀ⁿ, …, x_{r-1}ⁿ)`: each of its exponents is `n - 1`. -/
 public theorem diagonalMonomial_notMem_span_X_pow (r n : ℕ) (hn : 1 ≤ n) :
     diagonalMonomial r n ∉
-      Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ) ^ n) := by
+      Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ n) := by
   intro hmem
   have h0 := coeff_eq_zero_of_mem_span_X_pow n _ hmem (monomialExponent r (n - 1))
     (fun i => by rw [monomialExponent_apply]; omega)
@@ -264,14 +264,14 @@ public theorem diagonalMonomial_notMem_span_X_pow (r n : ℕ) (hn : 1 ≤ n) :
 variables. -/
 public theorem diagonalMonomial_mem_pow (r n : ℕ) :
     diagonalMonomial r n ∈ monomialIdeal r ^ (r * (n - 1)) := by
-  have hprod : (∏ i : Fin r, (X i : MvPolynomial (Fin r) ℤ)) ∈ monomialIdeal r ^ r := by
+  have hprod : (∏ i : Fin r, (MvPolynomial.X i : MvPolynomial (Fin r) ℤ)) ∈ monomialIdeal r ^ r := by
     have hmem := Ideal.prod_mem_prod (s := (Finset.univ : Finset (Fin r)))
       (I := fun _ : Fin r => monomialIdeal r)
-      (x := fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))
+      (x := fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ))
       (fun i _ => Ideal.subset_span (Set.mem_range_self i))
     simpa [Finset.prod_const] using hmem
   have hw : diagonalMonomial r n
-      = (∏ i : Fin r, (X i : MvPolynomial (Fin r) ℤ)) ^ (n - 1) := by
+      = (∏ i : Fin r, (MvPolynomial.X i : MvPolynomial (Fin r) ℤ)) ^ (n - 1) := by
     rw [diagonalMonomial, monomialExponent, ← prod_X_pow_eq_monomial Finset.univ (n - 1),
       Finset.prod_pow]
   rw [hw, pow_mul]
@@ -286,7 +286,7 @@ public theorem not_annihilator_pow_mul_pred (r n : ℕ) (hn : 1 ≤ n) :
     ¬ (monomialIdeal r ^ (r * (n - 1)) ≤
         Module.annihilator (MvPolynomial (Fin r) ℤ)
           (MvPolynomial (Fin r) ℤ ⧸
-            Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ) ^ n))) := by
+            Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ n))) := by
   rw [Ideal.annihilator_quotient]
   intro hle
   exact diagonalMonomial_notMem_span_X_pow r n hn (hle (diagonalMonomial_mem_pow r n))
@@ -296,7 +296,7 @@ the exponent `r(n-1)` of the diagonal monomial outgrows `n + c`. -/
 public theorem not_exists_uniform_pow_le_monomialPow (r : ℕ) (hr : 2 ≤ r) :
     ¬ ∃ c N : ℕ, ∀ n ≥ N,
         monomialIdeal r ^ (n + c) ≤
-          Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ) ^ n) := by
+          Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ) ^ n) := by
   rintro ⟨c, N, hcN⟩
   set n := N + r + c + 1 with hn
   have hn1 : 1 ≤ n := by omega
@@ -317,15 +317,15 @@ strict pro-isomorphism with the system `A/Iⁿ`, proved as the negation it is"]
 public theorem not_strictProIso_monomial (r : ℕ) (hr : 2 ≤ r) :
     ¬ ∃ (φ : StrictProHomRep
           (AdicCompletionTor.idealPowerQuotientModuleSystem
-            (Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))))
-          (Koszul.powQuotientSystem fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ)))
+            (Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ))))
+          (Koszul.powQuotientSystem fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ)))
         (ψ : StrictProHomRep
-          (Koszul.powQuotientSystem fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))
+          (Koszul.powQuotientSystem fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ))
           (AdicCompletionTor.idealPowerQuotientModuleSystem
-            (Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ))))),
+            (Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ))))),
       (ψ.comp φ).Equivalent
         (StrictProHomRep.id (Koszul.powQuotientSystem fun i : Fin r =>
-          (X i : MvPolynomial (Fin r) ℤ))) := by
+          (MvPolynomial.X i : MvPolynomial (Fin r) ℤ))) := by
   rintro ⟨φ, ψ, h⟩
   obtain ⟨N, hN⟩ := exists_uniform_pow_le_powIdeal_of_strictProSection _ φ ψ h
   refine not_exists_uniform_pow_le_monomialPow r hr ⟨φ.shift, N + 1, fun n hn => ?_⟩
@@ -341,9 +341,9 @@ non-isomorphism of the two inverse sequences in the strict pro-category itself"]
 public theorem not_nonempty_iso_proObj_monomial (r : ℕ) (hr : 2 ≤ r) :
     ¬ Nonempty
       (proObj (AdicCompletionTor.idealPowerQuotientModuleSystem
-          (Ideal.span (Set.range fun i : Fin r => (X i : MvPolynomial (Fin r) ℤ)))) ≅
+          (Ideal.span (Set.range fun i : Fin r => (MvPolynomial.X i : MvPolynomial (Fin r) ℤ)))) ≅
         proObj (Koszul.powQuotientSystem fun i : Fin r =>
-          (X i : MvPolynomial (Fin r) ℤ))) := by
+          (MvPolynomial.X i : MvPolynomial (Fin r) ℤ))) := by
   rw [nonempty_iso_iff_exists_rep]
   rintro ⟨φ, ψ, -, hψφ⟩
   exact not_strictProIso_monomial r hr ⟨φ, ψ, hψφ⟩

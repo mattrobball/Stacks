@@ -73,11 +73,13 @@ one.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 add_to_stacks 04HC "direct_image"
   CategoryTheory.Functor.sheafPushforwardCocontinuousIsoRestriction
@@ -94,7 +96,7 @@ private instance bigSmoothOver_hasEqualizers (B : BigSmoothSite.{u}) (X : B.cate
 
 private instance bigSmoothOverMap_preservesLimitsOfConnectedShape
     (B : BigSmoothSite.{u}) {T S : B.category} (f : T ⟶ S)
-    {I : Type*} [SmallCategory I] [IsConnected I]
+    {I : Type*} [SmallCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over T)] [HasLimitsOfShape I (Over S)] :
     PreservesLimitsOfShape I (Over.map f) := by
   have h : PreservesLimitsOfShape I ((Over.map f) ⋙ Over.forget S) := by
@@ -155,12 +157,12 @@ public noncomputable def bigSmoothMorphismOfTopoi
     { pushforward := F.sheafPushforwardCocontinuous (Type (u + 1))
         (BigSmoothOver.topology B T.obj T.property)
         (BigSmoothOver.topology B S.obj S.property)
-      inverseImage := F.sheafPullbackCocontinuous (Type (u + 1))
+      inverseImage := (CategoryTheory.Functor.sheafPullbackCocontinuous F (Type (u + 1))
         (BigSmoothOver.topology B T.obj T.property)
-        (BigSmoothOver.topology B S.obj S.property)
-      adj := F.sheafAdjunctionPullbackCocontinuous (Type (u + 1))
+        (BigSmoothOver.topology B S.obj S.property))
+      adj := (CategoryTheory.Functor.sheafAdjunctionPullbackCocontinuous F (Type (u + 1))
         (BigSmoothOver.topology B T.obj T.property)
-        (BigSmoothOver.topology B S.obj S.property)
+        (BigSmoothOver.topology B S.obj S.property))
       preservesFiniteLimits := inferInstance }
 
 /-- The direct image of the big smooth morphism of topoi attached to postcomposition along `f`
@@ -172,7 +174,7 @@ public noncomputable def bigSmoothMorphismOfTopoiPushforwardIso
       (Over.pullback f).sheafPushforwardContinuous (Type (u + 1))
         (BigSmoothOver.topology B S.obj S.property)
         (BigSmoothOver.topology B T.obj T.property) :=
-  (Over.mapPullbackAdj f).sheafPushforwardCocontinuousIso (Type (u + 1))
+  (CategoryTheory.Adjunction.sheafPushforwardCocontinuousIso (adj := (Over.mapPullbackAdj f)) (Type (u + 1)))
 
 /-- The inverse image of the big smooth morphism of topoi is left adjoint to restriction along
 base change. -/
@@ -214,9 +216,9 @@ public noncomputable def bigSmoothInverseImageObjIso
     (G : Sheaf (BigSmoothOver.topology B S.obj S.property) (Type (u + 1))) (U : Over T) :
     ((bigSmoothMorphismOfTopoi B f).inverseImage.obj G).obj.obj (Opposite.op U) ≅
       G.obj.obj (Opposite.op (Over.mk (U.hom ≫ f))) :=
-  (Over.map f).sheafPullbackCocontinuousObjObjIso (Type (u + 1))
+  (CategoryTheory.Functor.sheafPullbackCocontinuousObjObjIso (Over.map f) (Type (u + 1))
     (BigSmoothOver.topology B T.obj T.property)
-    (BigSmoothOver.topology B S.obj S.property) G U
+    (BigSmoothOver.topology B S.obj S.property) G U)
 
 /-- The sections of a direct image on `U / S` are the sections of the sheaf on the base change
 `U ×_S T / T`: `f_*(F)(U / S) = F(U ×_S T / T)`. -/
@@ -226,7 +228,7 @@ public noncomputable def bigSmoothPushforwardObjIso
     (F : Sheaf (BigSmoothOver.topology B T.obj T.property) (Type (u + 1))) (U : Over S) :
     ((bigSmoothMorphismOfTopoi B f).pushforward.obj F).obj.obj (Opposite.op U) ≅
       F.obj.obj (Opposite.op (Over.mk (pullback.snd U.hom f))) :=
-  ((Functor.sheafPushforwardCocontinuousIsoRestriction (Type (u + 1))
+  ((CategoryTheory.Functor.sheafPushforwardCocontinuousIsoRestriction (Type (u + 1))
     (BigSmoothOver.topology B T.obj T.property)
     (BigSmoothOver.topology B S.obj S.property)
     (Over.mapPullbackAdj f)).app F).app (Opposite.op U)
@@ -236,15 +238,15 @@ public noncomputable def bigSmoothPushforwardObjIso
 public noncomputable instance bigSmoothInverseImage_isRightAdjoint
     (B : BigSmoothSite.{u}) {T S : B.category} (f : T ⟶ S) :
     (bigSmoothMorphismOfTopoi B f).inverseImage.IsRightAdjoint :=
-  (((Over.map f).sheafAdjunctionLowerShriek (Type (u + 1)) _ _).ofNatIsoRight
-    ((Over.map f).sheafPullbackCocontinuousIsoSheafPushforwardContinuous
-      (Type (u + 1)) _ _).symm).isRightAdjoint
+  (((CategoryTheory.Functor.sheafAdjunctionLowerShriek (Over.map f) (Type (u + 1)) _ _)).ofNatIsoRight
+    ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Over.map f)
+      (Type (u + 1)) _ _)).symm).isRightAdjoint
 
 /-- The lower shriek of a big smooth morphism of topoi preserves every connected finite limit
 shape for which the two slices have limits. -/
 private theorem bigSmoothLowerShriekShape
     (B : BigSmoothSite.{u}) {T S : B.category} (f : T ⟶ S)
-    {I : Type*} [SmallCategory I] [FinCategory I] [IsConnected I]
+    {I : Type*} [SmallCategory I] [FinCategory I] [CategoryTheory.IsConnected I]
     [HasLimitsOfShape I (Over T)] [HasLimitsOfShape I (Over S)] :
     PreservesLimitsOfShape I
       (bigSmoothMorphismOfTopoi B f).inverseImage.leftAdjoint := by
@@ -253,11 +255,11 @@ private theorem bigSmoothLowerShriekShape
   let K := BigSmoothOver.topology B S.obj S.property
   have : F.IsContinuous J K := bigSmoothOverMap_isContinuous B f
   have : PreservesLimitsOfShape I (F.sheafPullback (Type (u + 1)) J K) :=
-    Functor.preservesLimitsOfShape_sheafPullback F J K (I := I)
+    CategoryTheory.Functor.preservesLimitsOfShape_sheafPullback F J K (I := I)
   let i : (bigSmoothMorphismOfTopoi B f).inverseImage ≅
       F.sheafPushforwardContinuous (Type (u + 1)) J K := by
     simpa [bigSmoothMorphismOfTopoi, F, J, K] using
-      (F.sheafPullbackCocontinuousIsoSheafPushforwardContinuous (Type (u + 1)) J K)
+      ((CategoryTheory.Functor.sheafPullbackCocontinuousIsoSheafPushforwardContinuous F (Type (u + 1)) J K))
   exact preservesLimitsOfShape_of_natIso
     (Adjunction.leftAdjointUniq
       ((F.sheafAdjunctionContinuous (Type (u + 1)) J K).ofNatIsoRight i.symm)
@@ -282,3 +284,4 @@ public noncomputable instance bigSmoothLowerShriek_preservesEqualizers
   exact bigSmoothLowerShriekShape B f
 
 end AlgebraicGeometry
+end Stacks

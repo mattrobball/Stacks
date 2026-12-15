@@ -32,6 +32,6 @@ local-on-a-cover results proved for the general predicate apply unchanged.
 @[expose] public section
 
 add_to_stacks 07IS "part (2): quasi-coherent, on either crystalline site"
-  SheafOfModules.IsQuasicoherentOnSite
+  Stacks.SheafOfModules.IsQuasicoherentOnSite
 
 end

@@ -72,7 +72,7 @@ universe.
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
-open Stacks.Ample AlgebraicGeometry.SheafOfModules
+open Stacks.Ample _root_.Stacks.AlgebraicGeometry.SheafOfModules
 
 universe u
 
@@ -103,7 +103,7 @@ with quasi-coherent kernel. -/
 def IsQuotientOfNegativeTwists : Prop :=
   ∀ (n₀ : ℤ) (F : X.Modules), F.IsQuasicoherent → SheafOfModules.IsFiniteType.{u, u, u} F →
     ∃ (S : ShortComplex X.Modules) (r : ℕ) (d : Fin r → ℤ)
-      (b : Bicone fun j : Fin r => tensorPowModule X L (-(d j)))
+      (b : Limits.Bicone fun j : Fin r => tensorPowModule X L (-(d j)))
       (_ : b.IsBilimit) (_ : S.X₂ ≅ b.pt),
       S.ShortExact ∧ S.X₃ = F ∧ S.X₁.IsQuasicoherent ∧ ∀ j, n₀ ≤ d j
 
@@ -119,7 +119,7 @@ theorem exists_shortExact_biproduct_of_generatingSections
     {n₀ n : ℤ} (hn : n₀ ≤ n) (F : X.Modules) [F.IsQuasicoherent]
     (σ : (F ⊗ tensorPowModule X L n).GeneratingSections) (hσ : Finite σ.I) :
     ∃ (S : ShortComplex X.Modules) (r : ℕ) (d : Fin r → ℤ)
-      (b : Bicone fun j : Fin r => tensorPowModule X L (-(d j)))
+      (b : Limits.Bicone fun j : Fin r => tensorPowModule X L (-(d j)))
       (_ : b.IsBilimit) (_ : S.X₂ ≅ b.pt),
       S.ShortExact ∧ S.X₃ = F ∧ S.X₁.IsQuasicoherent ∧ ∀ j, n₀ ≤ d j := by
   have := hσ

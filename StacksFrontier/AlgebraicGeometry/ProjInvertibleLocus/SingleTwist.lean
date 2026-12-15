@@ -64,15 +64,15 @@ attribute [local instance] instVAddNatInt GoodOpenClose.instIsPrime
 /-- The open subset of `Proj S` on which the single twist `𝒪(n)` is invertible: the union of the
 opens `U` such that the restriction of `𝒪(n)` to `U` is an invertible `𝒪_U`-module. -/
 def twistInvertibleLocus (n : ℤ) : (AlgebraicGeometry.Proj 𝒮).Opens :=
-  sSup {U | SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
-    ((Scheme.Modules.pullback U.ι).obj (twistingSheaf 𝒮 n))}
+  sSup {U | Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+    ((Scheme.Modules.pullback U.ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n))}
 
 /-- A point lies in the locus where `𝒪(n)` is invertible exactly when it has an open
 neighbourhood on which `𝒪(n)` is invertible. -/
 theorem mem_twistInvertibleLocus_iff (n : ℤ) (x : AlgebraicGeometry.Proj 𝒮) :
     x ∈ twistInvertibleLocus 𝒮 n ↔ ∃ U : (AlgebraicGeometry.Proj 𝒮).Opens, x ∈ U ∧
-      SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
-        ((Scheme.Modules.pullback U.ι).obj (twistingSheaf 𝒮 n)) := by
+      Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+        ((Scheme.Modules.pullback U.ι).obj (ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n)) := by
   rw [twistInvertibleLocus, Opens.mem_sSup]
   exact ⟨fun ⟨U, hU, hx⟩ => ⟨U, hx, hU⟩, fun ⟨U, hx, hU⟩ => ⟨U, hU, hx⟩⟩
 
@@ -89,12 +89,12 @@ theorem whereInvertible_le_twistInvertibleLocus :
 0B8M, and the value at `x` of a trivializing section generates. -/
 theorem exists_forall_eq_smul_of_mem_twistInvertibleLocus {n : ℤ}
     {x : ProjectiveSpectrum.top 𝒮} (hx : x ∈ twistInvertibleLocus 𝒮 n) :
-    ∃ z₀ ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 n) x,
-      ∀ z ∈ degreeZeroModuleAt 𝒮 (twistGrading (S := S) 𝒮 n) x,
+    ∃ z₀ ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x,
+      ∀ z ∈ degreeZeroModuleAt 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x,
         ∃ r : HomogeneousLocalization.AtPrime 𝒮 x.asHomogeneousIdeal.toIdeal, z = r.val • z₀ := by
   obtain ⟨U, hxU, hU⟩ := (mem_twistInvertibleLocus_iff 𝒮 n x).mp hx
-  set M : (AlgebraicGeometry.Proj 𝒮).Modules := twistingSheaf 𝒮 n with hM
-  have hR : SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
+  set M : (AlgebraicGeometry.Proj 𝒮).Modules := ProjectiveSpectrum.Proj.twistingSheaf 𝒮 n with hM
+  have hR : Stacks.SheafOfModules.IsInvertible U.toScheme.presheaf U.toScheme.ringCatSheaf.property
       ((Scheme.Modules.restrictFunctor U.ι).obj M) :=
     GoodOpenClose.isInvertible_of_iso _ _
       ((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm hU
@@ -104,8 +104,8 @@ theorem exists_forall_eq_smul_of_mem_twistInvertibleLocus {n : ℤ}
   obtain ⟨W, hxW, a, ha⟩ := Stacks.SheafOfModules.exists_bijective_smul_of_isInvertible
     (X := U.toScheme.toRingedSpace) ((Scheme.Modules.restrictFunctor U.ι).obj M) ⟨x, hxU⟩
   have hxW' : x ∈ U.ι ''ᵁ W := ⟨⟨x, hxU⟩, hxW, rfl⟩
-  let a' : (associatedModuleSheaf 𝒮 (twistGrading (S := S) 𝒮 n)).val.obj (op (U.ι ''ᵁ W)) := a
-  let z₀ := associatedModuleSheafStalkEval 𝒮 (twistGrading (S := S) 𝒮 n) x
+  let a' : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n)).val.obj (op (U.ι ''ᵁ W)) := a
+  let z₀ := associatedModuleSheafStalkEval 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x
     (associatedModuleSheafGerm 𝒮 _ x _ hxW' a')
   refine ⟨z₀.val, z₀.property, fun z hz => ?_⟩
   obtain ⟨g, hg⟩ := associatedModuleSheafStalkEval_surjective 𝒮 _ x ⟨z, hz⟩
@@ -120,32 +120,32 @@ theorem exists_forall_eq_smul_of_mem_twistInvertibleLocus {n : ℤ}
     (((Scheme.Modules.restrictFunctor U.ι).obj M).val.map (homOfLE hVW).op a)
   rw [Scheme.Opens.ι_appIso] at hsmul
   let c' : (ProjectiveSpectrum.Proj.structureSheaf 𝒮).obj.obj (op (U.ι ''ᵁ V)) := c
-  let aV : (associatedModuleSheaf 𝒮 (twistGrading (S := S) 𝒮 n)).val.obj (op (U.ι ''ᵁ V)) :=
-    (associatedModuleSheaf 𝒮 _).val.map (homOfLE himgW).op a'
+  let aV : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n)).val.obj (op (U.ι ''ᵁ V)) :=
+    (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 _).val.map (homOfLE himgW).op a'
   have hkey :
-      (associatedModuleSheaf 𝒮 (twistGrading (S := S) 𝒮 n)).val.presheaf.map (homOfLE himg).op t =
+      (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n)).val.presheaf.map (homOfLE himg).op t =
         c' • aV :=
     hc.symm.trans hsmul
   refine ⟨c'.val ⟨x, hxV⟩, ?_⟩
-  have h1 := associatedModuleSheafGerm_res 𝒮 (twistGrading (S := S) 𝒮 n) x (homOfLE himg) hxV t
-  have h2 := associatedModuleSheafGerm_res 𝒮 (twistGrading (S := S) 𝒮 n) x (homOfLE himgW) hxV a'
-  have h3 := associatedModuleSheafStalkEquiv_germ_smul 𝒮 (twistGrading (S := S) 𝒮 n) x _ hxV c' aV
+  have h1 := associatedModuleSheafGerm_res 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x (homOfLE himg) hxV t
+  have h2 := associatedModuleSheafGerm_res 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x (homOfLE himgW) hxV a'
+  have h3 := associatedModuleSheafStalkEquiv_germ_smul 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x _ hxV c' aV
   have h4 := Proj.stalkIso'_germ 𝒮 (U.ι ''ᵁ V) x hxV c'
   rw [h4] at h3
-  have h3' : (associatedModuleSheafStalkEval 𝒮 (twistGrading (S := S) 𝒮 n) x
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 n) x _ hxV (c' • aV))).val =
-      (c'.val ⟨x, hxV⟩).val • (associatedModuleSheafStalkEval 𝒮 (twistGrading (S := S) 𝒮 n) x
-        (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 n) x _ hxV aV)).val :=
+  have h3' : (associatedModuleSheafStalkEval 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x _ hxV (c' • aV))).val =
+      (c'.val ⟨x, hxV⟩).val • (associatedModuleSheafStalkEval 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x
+        (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x _ hxV aV)).val :=
     congrArg Subtype.val h3
-  have hz' : z = (associatedModuleSheafStalkEval 𝒮 (twistGrading (S := S) 𝒮 n) x
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 n) x V₀ hxV₀ t)).val := by
+  have hz' : z = (associatedModuleSheafStalkEval 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x V₀ hxV₀ t)).val := by
     rw [hg]
   let ev := fun {V' : Opens (ProjectiveSpectrum.top 𝒮)} (hV' : x ∈ V')
-      (s : (associatedModuleSheaf 𝒮 (twistGrading (S := S) 𝒮 n)).val.obj (op V')) =>
-    (associatedModuleSheafStalkEval 𝒮 (twistGrading (S := S) 𝒮 n) x
-      (associatedModuleSheafGerm 𝒮 (twistGrading (S := S) 𝒮 n) x V' hV' s)).val
+      (s : (ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n)).val.obj (op V')) =>
+    (associatedModuleSheafStalkEval 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x
+      (associatedModuleSheafGerm 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n) x V' hV' s)).val
   calc z = ev hxV₀ t := hz'
-    _ = ev hxV ((associatedModuleSheaf 𝒮 (twistGrading (S := S) 𝒮 n)).val.presheaf.map
+    _ = ev hxV ((ProjectiveSpectrum.Proj.associatedModuleSheaf 𝒮 (ProjectiveSpectrum.Proj.twistGrading (S := S) 𝒮 n)).val.presheaf.map
           (homOfLE himg).op t) :=
         congrArg (fun g => (associatedModuleSheafStalkEval 𝒮 _ x g).val) h1.symm
     _ = ev hxV (c' • aV) := congrArg (ev hxV) hkey

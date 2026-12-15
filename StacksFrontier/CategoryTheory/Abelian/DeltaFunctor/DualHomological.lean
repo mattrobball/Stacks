@@ -36,7 +36,7 @@ finite coefficients is defined this way in the source of 03VM (Section 03VI, "Tr
 
 open CategoryTheory CategoryTheory.Limits
 
-open scoped CharacterModule.MulOppositeAction
+open scoped _root_.Stacks.CharacterModule.MulOppositeAction
 
 universe v u u' w
 

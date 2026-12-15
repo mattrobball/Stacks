@@ -32,7 +32,7 @@ isomorphism on `H^c` (`Stacks.BottomHomologyEdge.homologyMap_eq`), so `f' ≫ L 
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace DerivedCategory
-open RingedSpaceModuleAdjunction Stacks.Cohomology.SupportedComplexes
+open _root_.Stacks.RingedSpaceModuleAdjunction Stacks.Cohomology.SupportedComplexes
 
 namespace Stacks.DeRham.CohomologicalGysin
 

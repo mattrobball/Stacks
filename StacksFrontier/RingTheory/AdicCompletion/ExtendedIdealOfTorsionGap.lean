@@ -40,7 +40,7 @@ variable {A : Type u} [CommRing A]
 /-- **Krull.** In a Noetherian ring, an element lying in every power of an ideal `I` and
 annihilated by a power of `I` is zero: by Krull's intersection theorem `x = r x` for some
 `r ∈ I`, hence `x = r ^ k x = 0`. -/
-theorem eq_zero_of_forall_mem_pow_of_pow_mul_eq_zero [IsNoetherianRing A] (I : Ideal A) {x : A}
+theorem _root_.Stacks.Ideal.eq_zero_of_forall_mem_pow_of_pow_mul_eq_zero [IsNoetherianRing A] (I : Ideal A) {x : A}
     (hx : ∀ n, x ∈ I ^ n) {k : ℕ} (hk : ∀ y ∈ I ^ k, y * x = 0) : x = 0 := by
   have hmem : x ∈ (⨅ i : ℕ, I ^ i • ⊤ : Submodule A A) := by
     rw [Submodule.mem_iInf]
@@ -62,21 +62,21 @@ section Flat
 variable {B : Type u} [CommRing B] [Algebra A B] [Module.Flat A B]
 
 /-- `a` annihilates the class of `b` in `A ⧸ N` iff `a * b ∈ N`. -/
-private theorem mem_torsionOf_quotient_mk_iff (N : Ideal A) (a b : A) :
+private theorem _root_.Stacks.Ideal.mem_torsionOf_quotient_mk_iff (N : Ideal A) (a b : A) :
     a ∈ Ideal.torsionOf A (A ⧸ N) (Ideal.Quotient.mk N b) ↔ a * b ∈ N := by
   rw [Ideal.mem_torsionOf_iff, Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul,
     Ideal.Quotient.eq_zero_iff_mem]
 
 /-- The annihilator of the class of `1` in `A ⧸ N` is `N`. -/
-theorem torsionOf_quotient_mk_one (N : Ideal A) :
+theorem _root_.Stacks.Ideal.torsionOf_quotient_mk_one (N : Ideal A) :
     Ideal.torsionOf A (A ⧸ N) (Ideal.Quotient.mk N 1) = N := by
   ext a
-  rw [mem_torsionOf_quotient_mk_iff, mul_one]
+  rw [Stacks.Ideal.mem_torsionOf_quotient_mk_iff, mul_one]
 
 /-- **Colon ideals by finitely generated ideals commute with flat base change.** For a flat
 `A`-algebra `B`, ideals `N, L ⊆ A` with `L` finitely generated, and `x ∈ B` with
 `L x ⊆ N B`, the element `x` lies in `(N : L) B`. -/
-theorem mem_map_colon_of_flat (N L : Ideal A) (hL : L.FG) {x : B}
+theorem _root_.Stacks.Ideal.mem_map_colon_of_flat (N L : Ideal A) (hL : L.FG) {x : B}
     (hx : ∀ y ∈ L, algebraMap A B y * x ∈ N.map (algebraMap A B)) :
     x ∈ (N.colon (L : Set A)).map (algebraMap A B) := by
   obtain ⟨m, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hL
@@ -85,14 +85,14 @@ theorem mem_map_colon_of_flat (N L : Ideal A) (hL : L.FG) {x : B}
     rw [Submodule.mem_colon, Submodule.mem_iInf]
     constructor
     · intro h j
-      rw [mem_torsionOf_quotient_mk_iff]
+      rw [Stacks.Ideal.mem_torsionOf_quotient_mk_iff]
       exact h _ (hg ▸ Submodule.subset_span ⟨j, rfl⟩)
     · intro h p hp
       rw [← hg] at hp
       induction hp using Submodule.span_induction with
       | mem p hp =>
         obtain ⟨j, rfl⟩ := hp
-        exact (mem_torsionOf_quotient_mk_iff N a _).1 (h j)
+        exact (Stacks.Ideal.mem_torsionOf_quotient_mk_iff N a _).1 (h j)
       | zero => simp
       | add p q _ _ hp hq =>
         rw [smul_add]
@@ -100,16 +100,16 @@ theorem mem_map_colon_of_flat (N L : Ideal A) (hL : L.FG) {x : B}
       | smul r p _ hp =>
         rw [smul_comm]
         exact N.smul_mem r hp
-  rw [hP, Ideal.map_iInf_of_flat, Submodule.mem_iInf]
+  rw [hP, Stacks.Ideal.map_iInf_of_flat, Submodule.mem_iInf]
   intro j
-  rw [ann_extension_eq_ann_baseChange_elem, Ideal.mem_torsionOf_iff]
+  rw [Stacks.ann_extension_eq_ann_baseChange_elem, Ideal.mem_torsionOf_iff]
   have h1 : ((1 : B) ⊗ₜ[A] Ideal.Quotient.mk N (g j)) =
       algebraMap A B (g j) • ((1 : B) ⊗ₜ[A] Ideal.Quotient.mk N 1) := by
     rw [algebraMap_smul, ← TensorProduct.tmul_smul, Algebra.smul_def,
       Ideal.Quotient.algebraMap_eq, ← map_mul, mul_one]
   have h2 : x * algebraMap A B (g j) ∈ Ideal.torsionOf B (B ⊗[A] (A ⧸ N))
       ((1 : B) ⊗ₜ[A] Ideal.Quotient.mk N 1) := by
-    rw [← ann_extension_eq_ann_baseChange_elem, torsionOf_quotient_mk_one, mul_comm]
+    rw [← Stacks.ann_extension_eq_ann_baseChange_elem, Stacks.Ideal.torsionOf_quotient_mk_one, mul_comm]
     exact hx _ (hg ▸ Submodule.subset_span ⟨j, rfl⟩)
   rw [h1, smul_smul]
   rwa [Ideal.mem_torsionOf_iff] at h2
@@ -121,7 +121,7 @@ variable [IsNoetherianRing A] (I : Ideal A)
 local notation "Â" => AdicCompletion I A
 
 /-- Every element of `A^∧` is congruent modulo `I ^ k A^∧` to the image of an element of `A`. -/
-theorem exists_sub_algebraMap_mem_map_pow (c : Â) (k : ℕ) :
+theorem _root_.Stacks.Ideal.exists_sub_algebraMap_mem_map_pow (c : Â) (k : ℕ) :
     ∃ a : A, c - algebraMap A Â a ∈ (I ^ k).map (algebraMap A Â) := by
   obtain ⟨a, ha⟩ := (I ^ k • (⊤ : Submodule A A)).mkQ_surjective (AdicCompletion.eval I A k c)
   refine ⟨a, ?_⟩
@@ -135,7 +135,7 @@ theorem exists_sub_algebraMap_mem_map_pow (c : Â) (k : ℕ) :
 torsion.** Let `N ⊆ A` and `K ⊆ A^∧` be ideals with `N A^∧ ⊆ K` and `I^k K ⊆ N A^∧`. Then
 `K = J A^∧` for an ideal `J ⊆ A` with `N ⊆ J` and `I^k J ⊆ N`, namely the elements of the
 colon ideal `(N : I^k)` whose image lies in `K`. -/
-theorem exists_map_adicCompletion_eq (N : Ideal A) (K : Ideal Â) (k : ℕ)
+theorem _root_.Stacks.Ideal.exists_map_adicCompletion_eq (N : Ideal A) (K : Ideal Â) (k : ℕ)
     (hN : N.map (algebraMap A Â) ≤ K)
     (hK : (I ^ k).map (algebraMap A Â) * K ≤ N.map (algebraMap A Â)) :
     ∃ J : Ideal A, N ≤ J ∧ I ^ k * J ≤ N ∧ J.map (algebraMap A Â) = K := by
@@ -167,7 +167,7 @@ theorem exists_map_adicCompletion_eq (N : Ideal A) (K : Ideal Â) (k : ℕ)
       exact Ideal.add_mem _ hyp hzq
     | smul c y _ hy =>
       obtain ⟨p, hp, hyp⟩ := hy
-      obtain ⟨a, ha⟩ := exists_sub_algebraMap_mem_map_pow I c k
+      obtain ⟨a, ha⟩ := Stacks.Ideal.exists_sub_algebraMap_mem_map_pow I c k
       refine ⟨a * p, P.mul_mem_left a hp, ?_⟩
       have heq : c • y - algebraMap A Â (a * p) =
           c * (y - algebraMap A Â p) + (c - algebraMap A Â a) * algebraMap A Â p := by
@@ -182,7 +182,7 @@ theorem exists_map_adicCompletion_eq (N : Ideal A) (K : Ideal Â) (k : ℕ)
       exact Ideal.map_mono hIP hmem
   intro x hx
   have hxP : x ∈ P.map (algebraMap A Â) := by
-    refine mem_map_colon_of_flat N (I ^ k) (I ^ k).fg_of_isNoetherianRing fun y hy => ?_
+    refine Stacks.Ideal.mem_map_colon_of_flat N (I ^ k) (I ^ k).fg_of_isNoetherianRing fun y hy => ?_
     exact hK (Ideal.mul_mem_mul (Ideal.mem_map_of_mem _ hy) hx)
   obtain ⟨p, hp, hxp⟩ := hdecomp x hxP
   have hpK : p ∈ K.comap (algebraMap A Â) := by
@@ -197,7 +197,7 @@ completion is the intersection of the ideals `K + I ^ (n + 1) A^∧`: by Krull's
 theorem in `A^∧ ⧸ K` an element of the intersection is killed by some `1 - r` with `r ∈ I A^∧`,
 which is a unit because `A^∧` is `I A^∧`-adically complete. -/
 @[sga "3 VIIB 5.5.2" "partial"]
-theorem iInf_sup_map_pow_eq [IsNoetherianRing Â] (K : Ideal Â) :
+theorem _root_.Stacks.Ideal.iInf_sup_map_pow_eq [IsNoetherianRing Â] (K : Ideal Â) :
     ⨅ n : ℕ, (K ⊔ (I ^ (n + 1)).map (algebraMap A Â)) = K := by
   refine le_antisymm (fun x hx => ?_) (le_iInf fun _ => le_sup_left)
   let I' := I.map (algebraMap A Â)

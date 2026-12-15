@@ -31,7 +31,8 @@ the reduction of the weight bound of Weil II
 
 @[expose] public section
 
-open Polynomial TensorProduct
+namespace Stacks
+open _root_.Polynomial TensorProduct
 
 namespace Polynomial
 
@@ -83,3 +84,4 @@ theorem exists_finite_aeval_forall_minimalPrimes_ne_zero (K S : Type*) [Field K]
   exact hu P hP
 
 end Polynomial
+end Stacks

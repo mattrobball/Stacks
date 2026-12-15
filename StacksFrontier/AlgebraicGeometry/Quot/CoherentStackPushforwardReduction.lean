@@ -38,15 +38,17 @@ type.
 * [Stacks Project, Tag 03KK](https://stacks.math.columbia.edu/tag/03KK)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- Let `π : X ⟶ Y` and `pY : Y ⟶ Z` be morphisms of algebraic spaces over `S`. If the composite
@@ -96,3 +98,4 @@ theorem isFinite_comp_of_isLocallyQuasiFinite_of_comp_isProper_of_isSeparated
 end AlgebraicGeometry.Space
 
 end
+end Stacks

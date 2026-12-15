@@ -91,15 +91,17 @@ dropped on the way into the site; it is now carried.
 * [Stacks Project, Tag 03BM](https://stacks.math.columbia.edu/tag/03BM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -180,22 +182,22 @@ discharged, at the one place they are used, by results proved without them. -/
 theorem exists_etale_hom_fibre_conditions_of_openImmersion
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     {Y₀ Zu Z₁ Z : BigFppfOver B S hS} (g₀ : yoneda.obj Y₀ ⟶ Y) (ν : Zu ⟶ Y₀)
-    {ζ : Z₁ ⟶ Zu} {τ : Z ⟶ Y₀} {b : yoneda.obj Z ⟶ pullback g₀ f}
+    {ζ : Z₁ ⟶ Zu} {τ : Z ⟶ Y₀} {b : yoneda.obj Z ⟶ Limits.pullback g₀ f}
     (hbE : IsEtale B S hS b) (hτ : yoneda.map τ = b ≫ pullback.fst g₀ f)
     (θ : (BigFppfOver.toScheme B S hS).obj Z₁ ⟶
-      pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
+      Limits.pullback ((BigFppfOver.toScheme B S hS).map τ) ((BigFppfOver.toScheme B S hS).map ν))
     (hθoi : _root_.AlgebraicGeometry.IsOpenImmersion θ)
     (hθfac : θ ≫ pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
       ((BigFppfOver.toScheme B S hS).map ν) = (BigFppfOver.toScheme B S hS).map ζ)
     (u₀ : points B S hS (yoneda.obj Y₀)) (u' : (BigFppfOver.toScheme B S hS).obj Zu)
     (hνpt : (BigFppfOver.toScheme B S hS).map ν u' = pointsToScheme B S hS Y₀ u₀)
     {m p n : ℕ} (zz : Fin m → (BigFppfOver.toScheme B S hS).obj Z)
-    (w : Fin p → points B S hS (pullback g₀ f)) (x : Fin n → points B S hS X)
+    (w : Fin p → points B S hS (Limits.pullback g₀ f)) (x : Fin n → points B S hS X)
     (hθpts : ∀ t : (BigFppfOver.toScheme B S hS).obj Z₁,
       (BigFppfOver.toScheme B S hS).map ζ t = u' →
         ∃ j, (θ ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map τ)
           ((BigFppfOver.toScheme B S hS).map ν)) t = zz j)
-    (hθrange : ∀ ω : ↥(pullback ((BigFppfOver.toScheme B S hS).map τ)
+    (hθrange : ∀ ω : ↥(Limits.pullback ((BigFppfOver.toScheme B S hS).map τ)
           ((BigFppfOver.toScheme B S hS).map ν)),
       pullback.snd ((BigFppfOver.toScheme B S hS).map τ)
           ((BigFppfOver.toScheme B S hS).map ν) ω = u' →
@@ -205,12 +207,12 @@ theorem exists_etale_hom_fibre_conditions_of_openImmersion
       pointsMap B S hS (yoneda.obj Z) b ((pointsEquivScheme B S hS Z).symm a) ∈ Set.range w)
     (hhit : ∀ j, ∃ a : (BigFppfOver.toScheme B S hS).obj Z,
       pointsMap B S hS (yoneda.obj Z) b ((pointsEquivScheme B S hS Z).symm a) = w j)
-    (hwx : ∀ j, ∃ i, pointsMap B S hS (pullback g₀ f) (pullback.snd g₀ f) (w j) = x i)
-    (hwall : ∀ q : points B S hS (pullback g₀ f),
-      pointsMap B S hS (pullback g₀ f) (pullback.fst g₀ f) q = u₀ →
-        (∃ i, pointsMap B S hS (pullback g₀ f) (pullback.snd g₀ f) q = x i) →
+    (hwx : ∀ j, ∃ i, pointsMap B S hS (Limits.pullback g₀ f) (pullback.snd g₀ f) (w j) = x i)
+    (hwall : ∀ q : points B S hS (Limits.pullback g₀ f),
+      pointsMap B S hS (Limits.pullback g₀ f) (pullback.fst g₀ f) q = u₀ →
+        (∃ i, pointsMap B S hS (Limits.pullback g₀ f) (pullback.snd g₀ f) q = x i) →
           q ∈ Set.range w) :
-    ∃ z : yoneda.obj Z₁ ⟶ pullback (yoneda.map ν ≫ g₀) f,
+    ∃ z : yoneda.obj Z₁ ⟶ Limits.pullback (yoneda.map ν ≫ g₀) f,
       IsEtale B S hS z ∧
       z ≫ pullback.fst (yoneda.map ν ≫ g₀) f = yoneda.map ζ ∧
       (∀ t : points B S hS (yoneda.obj Z₁),
@@ -218,12 +220,12 @@ theorem exists_etale_hom_fibre_conditions_of_openImmersion
             (pointsEquivScheme B S hS Zu).symm u' →
           ∃ i, pointsMap B S hS (yoneda.obj Z₁)
             (z ≫ pullback.snd (yoneda.map ν ≫ g₀) f) t = x i) ∧
-      (∀ q : points B S hS (pullback (yoneda.map ν ≫ g₀) f),
+      (∀ q : points B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f),
         q ∉ Set.range (pointsMap B S hS (yoneda.obj Z₁) z) →
-          pointsMap B S hS (pullback (yoneda.map ν ≫ g₀) f)
+          pointsMap B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f)
               (pullback.fst (yoneda.map ν ≫ g₀) f) q =
               (pointsEquivScheme B S hS Zu).symm u' →
-            ∀ i, pointsMap B S hS (pullback (yoneda.map ν ≫ g₀) f)
+            ∀ i, pointsMap B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f)
               (pullback.snd (yoneda.map ν ≫ g₀) f) q ≠ x i) := by
   obtain ⟨η, hηE, hηsnd, hηθ⟩ :=
     exists_etale_site_hom_of_openImmersion B S hS ν τ ζ θ hθoi hθfac
@@ -269,22 +271,22 @@ theorem exists_etale_hom_fibre_conditions_of_openImmersion
         pullback.snd (yoneda.map ν) (pullback.fst g₀ f) ≫ pullback.snd g₀ f =
         pullback.snd (yoneda.map ν ≫ g₀) f := by
       rw [← pullbackRightPullbackFstIso_hom_snd g₀ f (yoneda.map ν), Iso.inv_hom_id_assoc]
-    have hfstmid : pointsMap B S hS (pullback (yoneda.map ν) (pullback.fst g₀ f))
+    have hfstmid : pointsMap B S hS (Limits.pullback (yoneda.map ν) (pullback.fst g₀ f))
         (pullback.fst (yoneda.map ν) (pullback.fst g₀ f))
-        (pointsMap B S hS (pullback (yoneda.map ν ≫ g₀) f)
+        (pointsMap B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f)
           (pullbackRightPullbackFstIso g₀ f (yoneda.map ν)).inv q) =
         (pointsEquivScheme B S hS Zu).symm u' := by
       rw [← pointsMap_comp_apply, hinvfst]; exact hq1
-    have hk1 : pointsMap B S hS (pullback g₀ f) (pullback.fst g₀ f)
-        (pointsMap B S hS (pullback (yoneda.map ν) (pullback.fst g₀ f))
+    have hk1 : pointsMap B S hS (Limits.pullback g₀ f) (pullback.fst g₀ f)
+        (pointsMap B S hS (Limits.pullback (yoneda.map ν) (pullback.fst g₀ f))
           (pullback.snd (yoneda.map ν) (pullback.fst g₀ f))
-          (pointsMap B S hS (pullback (yoneda.map ν ≫ g₀) f)
+          (pointsMap B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f)
             (pullbackRightPullbackFstIso g₀ f (yoneda.map ν)).inv q)) = u₀ := by
       rw [← pointsMap_comp_apply, ← pullback.condition, pointsMap_comp_apply, hfstmid, hνu]
-    have hk2 : pointsMap B S hS (pullback g₀ f) (pullback.snd g₀ f)
-        (pointsMap B S hS (pullback (yoneda.map ν) (pullback.fst g₀ f))
+    have hk2 : pointsMap B S hS (Limits.pullback g₀ f) (pullback.snd g₀ f)
+        (pointsMap B S hS (Limits.pullback (yoneda.map ν) (pullback.fst g₀ f))
           (pullback.snd (yoneda.map ν) (pullback.fst g₀ f))
-          (pointsMap B S hS (pullback (yoneda.map ν ≫ g₀) f)
+          (pointsMap B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f)
             (pullbackRightPullbackFstIso g₀ f (yoneda.map ν)).inv q)) = x i := by
       rw [← pointsMap_comp_apply, ← pointsMap_comp_apply, hinvsnd]; exact hq2
     obtain ⟨j, hj⟩ := hwall _ hk1 ⟨i, hk2⟩
@@ -294,29 +296,29 @@ theorem exists_etale_hom_fibre_conditions_of_openImmersion
       (ha.trans hj) (fun ω hωa hωc => ?_)
     -- `ω` is a point of the site fibre product; transport it to the scheme fibre product
     have hωsnd : (BigFppfOver.toScheme B S hS).map (pullback.snd τ ν) ω = u' := by
-      have h1 : pointsMap B S hS (yoneda.obj (pullback τ ν)) (yoneda.map (pullback.snd τ ν))
-          ((pointsEquivScheme B S hS (pullback τ ν)).symm ω) =
+      have h1 : pointsMap B S hS (yoneda.obj (Limits.pullback τ ν)) (yoneda.map (pullback.snd τ ν))
+          ((pointsEquivScheme B S hS (Limits.pullback τ ν)).symm ω) =
           (pointsEquivScheme B S hS Zu).symm u' := by
         rw [← hcfst, pointsMap_comp_apply, hωc, hfstmid]
       have h2 := pointsEquivScheme_pointsMap_yoneda B S hS (pullback.snd τ ν)
-        ((pointsEquivScheme B S hS (pullback τ ν)).symm ω)
+        ((pointsEquivScheme B S hS (Limits.pullback τ ν)).symm ω)
       rw [h1, (pointsEquivScheme B S hS Zu).apply_symm_apply,
-        (pointsEquivScheme B S hS (pullback τ ν)).apply_symm_apply] at h2
+        (pointsEquivScheme B S hS (Limits.pullback τ ν)).apply_symm_apply] at h2
       exact h2.symm
     have hmem : (PreservesPullback.iso (BigFppfOver.toScheme B S hS) τ ν).hom ω ∈
         Set.range θ := by
       refine hθrange _ ?_ ?_
-      · rw [← Scheme.Hom.comp_apply, PreservesPullback.iso_hom_snd]; exact hωsnd
+      · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, PreservesPullback.iso_hom_snd]; exact hωsnd
       · refine ⟨?_, ?_⟩
         · exact ((hzrange a).2 ⟨j, ha.symm⟩).choose
-        · rw [← Scheme.Hom.comp_apply, PreservesPullback.iso_hom_fst, hωa]
+        · rw [← AlgebraicGeometry.Scheme.Hom.comp_apply, PreservesPullback.iso_hom_fst, hωa]
           exact ((hzrange a).2 ⟨j, ha.symm⟩).choose_spec.symm
     obtain ⟨t, ht⟩ := hmem
     have hmapη : (BigFppfOver.toScheme B S hS).map η =
         θ ≫ (PreservesPullback.iso (BigFppfOver.toScheme B S hS) τ ν).inv := by
       rw [← hηθ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
     refine ⟨t, ?_⟩
-    rw [hmapη, Scheme.Hom.comp_apply, ht, ← Scheme.Hom.comp_apply, Iso.hom_inv_id]
+    rw [hmapη, AlgebraicGeometry.Scheme.Hom.comp_apply, ht, ← AlgebraicGeometry.Scheme.Hom.comp_apply, Iso.hom_inv_id]
     rfl
 
 /-- **Stacks Project, Tag 082H.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S`,
@@ -345,13 +347,13 @@ theorem exists_etale_decomposition_isFinite_of_isQuasiFiniteAt
     (hqf : ∀ i, IsQuasiFiniteAt B S hS f (x i))
     (hqc : IsQuasiCompact B S hS f ∨ IsDecentSpace B S hS Y) :
     ∃ (U : BigFppfOver B S hS) (g : yoneda.obj U ⟶ Y)
-      (u : points B S hS (yoneda.obj U)) (W V : Subfunctor (pullback g f)),
+      (u : points B S hS (yoneda.obj U)) (W V : Subfunctor (Limits.pullback g f)),
       IsEtale B S hS g ∧
       pointsMap B S hS (yoneda.obj U) g u = y ∧
       IsOpenSubspace B S hS W ∧ IsClosedSubspace B S hS W ∧
       IsOpenSubspace B S hS V ∧ IsClosedSubspace B S hS V ∧
       (W ⊔ V).sheafify (BigFppfOver.topology B S hS) = ⊤ ∧
-      W ⊓ V = (⊥ : Subfunctor (pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
+      W ⊓ V = (⊥ : Subfunctor (Limits.pullback g f)).sheafify (BigFppfOver.topology B S hS) ∧
       IsFinite B S hS (V.ι ≫ pullback.fst g f) ∧
       (∀ v : points B S hS V.toFunctor,
         pointsMap B S hS V.toFunctor (V.ι ≫ pullback.fst g f) v = u →
@@ -361,8 +363,8 @@ theorem exists_etale_decomposition_isFinite_of_isQuasiFiniteAt
           ∀ i, pointsMap B S hS W.toFunctor (W.ι ≫ pullback.snd g f) t ≠ x i) := by
   obtain ⟨Y₀, g₀, u₀, p, w, hY₀, hg₀E, hg₀u, hwu, hwqf, hwx, hwall⟩ :=
     exists_etale_neighbourhood_fibrePoints_eq B S hS hX hY f y x hx hft hqf hqc
-  have hP₀ : IsAlgebraicSpace B S hS (pullback g₀ f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS g₀ f
+  have hP₀ : IsAlgebraicSpace B S hS (Limits.pullback g₀ f) :=
+    isAlgebraicSpace_pullback B S hS g₀ f
       (isAlgebraicSpace_yoneda B S hS Y₀) hX hY
   have hsep₀ : IsSeparated B S hS (pullback.fst g₀ f) :=
     isSeparated_pullbackFst B S hS g₀ hsep
@@ -385,8 +387,8 @@ theorem exists_etale_decomposition_isFinite_of_isQuasiFiniteAt
     rw [pointsMap_comp_apply,
       pointsMap_yoneda_map_symm_eq_of_map_eq B S hS ν u' u₀ hνpt]
     exact hg₀u
-  have hP : IsAlgebraicSpace B S hS (pullback (yoneda.map ν ≫ g₀) f) :=
-    _root_.AlgebraicGeometry.isAlgebraicSpace_pullback B S hS (yoneda.map ν ≫ g₀) f
+  have hP : IsAlgebraicSpace B S hS (Limits.pullback (yoneda.map ν ≫ g₀) f) :=
+    isAlgebraicSpace_pullback B S hS (yoneda.map ν ≫ g₀) f
       (isAlgebraicSpace_yoneda B S hS Zu) hX hY
   obtain ⟨W, V, hWo, hWc, hVo, hVc, hsup, hinf, hVfin, hVpt, hWpt⟩ :=
     exists_clopen_part_isFinite_of_isEtale_of_isFinite B S hS hP hZuaff
@@ -400,3 +402,4 @@ theorem exists_etale_decomposition_isFinite_of_isQuasiFiniteAt
 end AlgebraicGeometry.Space
 
 end
+end Stacks

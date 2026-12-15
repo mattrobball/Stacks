@@ -51,6 +51,7 @@ or the passage from `Hom_k(colim V_n, k)` to `lim Hom_k(V_n, k)`
 
 @[expose] public noncomputable section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits Topology
 
 universe w w' u v
@@ -179,10 +180,11 @@ def LinearEquiv.toContinuousLinearEquivOfIsHomeomorph {R M N : Type*} [Semiring 
 theorem LinearEquiv.coe_toContinuousLinearEquivOfIsHomeomorph {R M N : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace M] [AddCommMonoid N] [Module R N]
     [TopologicalSpace N] (e : M ≃ₗ[R] N) (he : IsHomeomorph e) :
-    ⇑(e.toContinuousLinearEquivOfIsHomeomorph he) = e :=
+    ⇑((toContinuousLinearEquivOfIsHomeomorph e he)) = e :=
   rfl
 
 namespace ModuleCat
+open scoped _root_.ModuleCat
 
 variable {R : Type u} [Ring R] {J : Type w} [Category.{w'} J]
 
@@ -200,9 +202,9 @@ theorem isHomeomorph_conePointsIsoOfNatIso {F G : J ⥤ ModuleCat.{v} R} {c : Co
     (fun j => ⟨j, (α.hom.app j).hom, fun x => ?_⟩)
     (fun j => ⟨j, (α.inv.app j).hom, fun x => ?_⟩)
   · exact LinearMap.congr_fun
-      (congrArg Hom.hom (IsLimit.conePointsIsoOfNatIso_hom_comp hc hd α j)) x
+      (congrArg _root_.ModuleCat.Hom.hom (IsLimit.conePointsIsoOfNatIso_hom_comp hc hd α j)) x
   · exact LinearMap.congr_fun
-      (congrArg Hom.hom (IsLimit.conePointsIsoOfNatIso_inv_comp hc hd α j)) x
+      (congrArg _root_.ModuleCat.Hom.hom (IsLimit.conePointsIsoOfNatIso_inv_comp hc hd α j)) x
 
 /-- **Limit cones of one diagram have homeomorphic points.** For two limit cones `c` and `d` of
 a diagram of `R`-modules, the comparison isomorphism `c.pt ≅ d.pt` is a homeomorphism for the
@@ -216,8 +218,9 @@ theorem isHomeomorph_conePointUniqueUpToIso {F : J ⥤ ModuleCat.{v} R} {c d : C
   refine isHomeomorph_iInf_induced_bot_of_forall_exists _ _ e.toLinearEquiv.toEquiv
     (fun j => ⟨j, id, fun x => ?_⟩) (fun j => ⟨j, id, fun x => ?_⟩)
   · exact LinearMap.congr_fun
-      (congrArg Hom.hom (IsLimit.conePointUniqueUpToIso_hom_comp hc hd j)) x
+      (congrArg _root_.ModuleCat.Hom.hom (IsLimit.conePointUniqueUpToIso_hom_comp hc hd j)) x
   · exact LinearMap.congr_fun
-      (congrArg Hom.hom (IsLimit.conePointUniqueUpToIso_inv_comp hc hd j)) x
+      (congrArg _root_.ModuleCat.Hom.hom (IsLimit.conePointUniqueUpToIso_inv_comp hc hd j)) x
 
 end ModuleCat
+end Stacks

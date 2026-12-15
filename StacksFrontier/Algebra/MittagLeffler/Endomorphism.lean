@@ -100,7 +100,7 @@ private theorem exists_lift {R : Type u} [CommRing R] {M : Type v} [AddCommGroup
   · intro i x
     exact key _ _ _ _ (helt (g i x))
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 noncomputable section Presentation
 
@@ -401,7 +401,7 @@ by its leg is killed by a transition map. -/
 private theorem exists_countable_fp_presentation (R : Type u) [CommRing R] [Small.{v} R]
     (M : Type v) [AddCommGroup M] [Module R M]
     (hcg : ∃ s : Set M, s.Countable ∧ Submodule.span R s = ⊤)
-    (hML : _root_.Module.IsMittagLefflerKerEq R M) :
+    (hML : Stacks.Module.IsMittagLefflerKerEq R M) :
     ∃ (J : Type v) (_ : Preorder J) (_ : IsDirectedOrder J) (_ : Nonempty J) (_ : Countable J)
       (Q : J → Type v) (_ : ∀ i, AddCommGroup (Q i)) (_ : ∀ i, Module R (Q i))
       (_ : ∀ i, Module.FinitePresentation R (Q i))
@@ -606,7 +606,7 @@ and (2) `α ∘ f = f`. -/
 Test data in the universe of `M`, whence `Small.{v} R`; the source's `P` keeps its own universe.
 Factoring through a finitely presented module is the equation `α = v ∘ₗ u`, as in
 `Module.Flat.exists_factorization_of_finitePresentation`. See the module docstring."]
-public theorem Module.exists_end_factorization_finitePresentation_of_countable_span_of_mittagLeffler
+public theorem _root_.Stacks.Module.exists_end_factorization_finitePresentation_of_countable_span_of_mittagLeffler
     (R : Type u) [CommRing R] [Small.{v} R] (M : Type v) [AddCommGroup M] [Module R M]
     (hcg : ∃ s : Set M, s.Countable ∧ Submodule.span R s = ⊤)
     (hML : ∀ (P : Type v) [AddCommGroup P] [Module R P] [Module.FinitePresentation R P]

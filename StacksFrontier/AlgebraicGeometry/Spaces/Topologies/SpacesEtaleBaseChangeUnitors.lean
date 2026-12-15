@@ -40,15 +40,17 @@ objects étale over the base.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Base change of spaces-étale charts along `𝟙 X` is the identity functor of the spaces-étale
 site of `X`. -/
@@ -82,7 +84,7 @@ theorem spacesBaseChange_comp_id {X Y : AlgebraicSpaces B S hS} (p : X ⟶ Y) :
         (Category.comp_id p)) := by
   refine NatTrans.ext (funext fun V => ?_)
   apply ObjectProperty.hom_ext
-  have key := NatTrans.congr_app (Over.pullbackComp_id_comp p) V.obj
+  have key := NatTrans.congr_app (CategoryTheory.Over.pullbackComp_id_comp p) V.obj
   simp only [NatTrans.comp_app, Functor.whiskerRight_app,
     Functor.leftUnitor_hom_app, eqToHom_app] at key
   rw [spacesBaseChange_eqToHom_app_hom B S hS (Category.comp_id p) V]
@@ -103,7 +105,7 @@ theorem spacesBaseChange_id_comp {X Y : AlgebraicSpaces B S hS} (p : X ⟶ Y) :
         (Category.id_comp p)) := by
   refine NatTrans.ext (funext fun V => ?_)
   apply ObjectProperty.hom_ext
-  have key := NatTrans.congr_app (Over.pullbackComp_comp_id p) V.obj
+  have key := NatTrans.congr_app (CategoryTheory.Over.pullbackComp_comp_id p) V.obj
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app,
     Functor.rightUnitor_hom_app, eqToHom_app] at key
   rw [spacesBaseChange_eqToHom_app_hom B S hS (Category.id_comp p) V]
@@ -185,7 +187,7 @@ spaces-étale site and a morphism to the inverse image of Stacks 03G2 part (3), 
 nose. -/
 noncomputable def spacesEtalePseudofunctor :
     Pseudofunctor (LocallyDiscrete (AlgebraicSpaces B S hS)ᵒᵖ) Cat :=
-  LocallyDiscrete.mkPseudofunctorOfLeftAdjoints (spacesEtaleSheafCat B S hS)
+  CategoryTheory.LocallyDiscrete.mkPseudofunctorOfLeftAdjoints (spacesEtaleSheafCat B S hS)
     (fun {_ _} f => spacesEtaleInverseImage B S hS f)
     (fun {_ _} f => spacesEtaleSheafPushforward B S hS f)
     (fun {_ _} f => spacesEtaleAdjunction B S hS f)
@@ -198,3 +200,4 @@ noncomputable def spacesEtalePseudofunctor :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

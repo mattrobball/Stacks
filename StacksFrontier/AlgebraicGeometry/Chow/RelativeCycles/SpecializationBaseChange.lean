@@ -138,9 +138,9 @@ The morphism of bases along which the base change `X' = X_{R'}` is formed is
 /-- An injective algebra map of domains carries the generic point of the spectrum of the target
 to the generic point of the spectrum of the source: the fraction field `K'` of `R'` is an
 extension of the fraction field `K` of `R`. -/
-theorem specMapAlgebraMap_genericPoint (R R' : Type u) [CommRing R] [IsDomain R] [CommRing R']
+theorem _root_.Stacks.AlgebraicGeometry.specMapAlgebraMap_genericPoint (R R' : Type u) [CommRing R] [IsDomain R] [CommRing R']
     [IsDomain R'] [Algebra R R'] [FaithfulSMul R R'] :
-    specMapAlgebraMap R R' (genericPoint (Spec (.of R'))) = genericPoint (Spec (.of R)) := by
+    Stacks.AlgebraicGeometry.specMapAlgebraMap R R' (genericPoint (Spec (.of R'))) = genericPoint (Spec (.of R)) := by
   rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
   exact PrimeSpectrum.ext
     (Ideal.comap_bot_of_injective (algebraMap R R') (FaithfulSMul.algebraMap_injective R R'))
@@ -148,9 +148,9 @@ theorem specMapAlgebraMap_genericPoint (R R' : Type u) [CommRing R] [IsDomain R]
 /-- A local algebra map of local rings carries the closed point of the spectrum of the target to
 the closed point of the spectrum of the source: the residue field `κ'` of `R'` is an extension of
 the residue field `κ` of `R`. -/
-theorem specMapAlgebraMap_closedPoint (R R' : Type u) [CommRing R] [IsLocalRing R] [CommRing R']
+theorem _root_.Stacks.AlgebraicGeometry.specMapAlgebraMap_closedPoint (R R' : Type u) [CommRing R] [IsLocalRing R] [CommRing R']
     [IsLocalRing R'] [Algebra R R'] [IsLocalHom (algebraMap R R')] :
-    specMapAlgebraMap R R' (IsLocalRing.closedPoint R') = IsLocalRing.closedPoint R :=
+    Stacks.AlgebraicGeometry.specMapAlgebraMap R R' (IsLocalRing.closedPoint R') = IsLocalRing.closedPoint R :=
   AlgebraicGeometry.Spec_closedPoint (f := CommRingCat.ofHom (algebraMap R R'))
 
 end AlgebraicGeometry
@@ -199,7 +199,7 @@ theorem exists_coeff_baseChangeFiberCycleOfEq {X S S' : Scheme.{u}} (f : X ⟶ S
       ∀ (z : FiberCycleGroup f s r) (x : (pullback.snd f g).fiber t),
         (baseChangeFiberCycleOfEq f g hst r z).val x = z.val (q x) * m x := by
   subst hst
-  refine ⟨fun x ↦ restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
+  refine ⟨fun x ↦ AlgebraicGeometry.restrictedFiberMap f (pullback.snd f g) (pullback.fst f g) g
       pullback.condition t x,
     fun x ↦ flatPullbackWeight (fieldChowSituation (S'.residueField t))
       (pullback.snd (f.fiberToSpecResidueField (g t)) (residueFieldBaseChangeSituation g t).g)
@@ -286,7 +286,7 @@ theorem comap_specializationClosure_fiberι (ξ : f.fiber (genericPoint (Spec (.
 inverse image in `X_K` of the scheme-theoretic image `\overline{Z} ⊆ X`. -/
 private def specializationClosureFibreIso (ξ : f.fiber (genericPoint (Spec (.of R)))) :
     (integralComponentAt ξ).subscheme ≅
-      pullback (specializationClosure f ξ).subschemeι
+      Limits.pullback (specializationClosure f ξ).subschemeι
         (f.fiberι (genericPoint (Spec (.of R)))) :=
   eqToIso (congrArg Scheme.IdealSheafData.subscheme
       (comap_specializationClosure_fiberι f ξ).symm) ≪≫
@@ -324,9 +324,9 @@ point. -/
 theorem topologicalKrullDim_pullback_specializationClosure
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hd : fiberPointDimension f (genericPoint (Spec (.of R))) ξ = (r : ℤ)) :
-    topologicalKrullDim (pullback (specializationClosure f ξ).subschemeι
+    topologicalKrullDim (Limits.pullback (specializationClosure f ξ).subschemeι
         (f.fiberι (genericPoint (Spec (.of R)))) : Scheme.{u}) = (r : WithBot ℕ∞) := by
-  have : IsIntegral (integralComponentAt ξ).subscheme := isIntegral_integralComponentAt ξ
+  have : AlgebraicGeometry.IsIntegral (integralComponentAt ξ).subscheme := isIntegral_integralComponentAt ξ
   have : JacobsonSpace (fieldChowSituation ((Spec (.of R)).residueField
       (genericPoint (Spec (.of R))))).S :=
     inferInstanceAs (JacobsonSpace (Spec (CommRingCat.of ((Spec (.of R)).residueField
@@ -356,7 +356,7 @@ theorem topologicalKrullDim_pullback_specializationClosure_le
     (ξ : f.fiber (genericPoint (Spec (.of R))))
     (hd : fiberPointDimension f (genericPoint (Spec (.of R))) ξ = (r : ℤ))
     (s : Spec (.of R)) :
-    topologicalKrullDim (pullback (specializationClosure f ξ).subschemeι (f.fiberι s) :
+    topologicalKrullDim (Limits.pullback (specializationClosure f ξ).subschemeι (f.fiberι s) :
       Scheme.{u}) ≤ (r : WithBot ℕ∞) := by
   have : Flat ((specializationClosure f ξ).subschemeι ≫ f) :=
     flat_subschemeι_specializationClosure_comp f ξ
@@ -380,7 +380,7 @@ theorem specializationCycle_familyAssociatedToClosedSubscheme_genericPoint {R : 
     (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (i : Z ⟶ X) [IsClosedImmersion i]
     [Flat (i ≫ f)] (r : ℕ)
     (hZ : ∀ s : Spec (.of R),
-      topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
+      topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
     specializationCycle f r
         (familyAssociatedToClosedSubscheme f i r (genericPoint (Spec (.of R)))) =
       familyAssociatedToClosedSubscheme f i r (IsLocalRing.closedPoint R) :=
@@ -401,16 +401,16 @@ of Section 0H4E at the generic point of `Spec R'`, whose image is the generic po
 `Spec R`. -/
 abbrev baseChangeGenericFibreCycle :
     FiberCycleGroup f (genericPoint (Spec (.of R))) r →+
-      FiberCycleGroup (pullback.snd f (specMapAlgebraMap R R')) (genericPoint (Spec (.of R'))) r :=
-  baseChangeFiberCycleOfEq f (specMapAlgebraMap R R') (specMapAlgebraMap_genericPoint R R') r
+      FiberCycleGroup (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) (genericPoint (Spec (.of R'))) r :=
+  baseChangeFiberCycleOfEq f (AlgebraicGeometry.specMapAlgebraMap R R') (AlgebraicGeometry.specMapAlgebraMap_genericPoint R R') r
 
 /-- The base change map `Z_r(X_κ) ⟶ Z_r(X'_{κ'})` on the cycles of the special fibres: the map
 of Section 0H4E at the closed point of `Spec R'`, whose image is the closed point of
 `Spec R`. -/
 abbrev baseChangeSpecialFibreCycle :
     FiberCycleGroup f (IsLocalRing.closedPoint R) r →+
-      FiberCycleGroup (pullback.snd f (specMapAlgebraMap R R')) (IsLocalRing.closedPoint R') r :=
-  baseChangeFiberCycleOfEq f (specMapAlgebraMap R R') (specMapAlgebraMap_closedPoint R R') r
+      FiberCycleGroup (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) (IsLocalRing.closedPoint R') r :=
+  baseChangeFiberCycleOfEq f (AlgebraicGeometry.specMapAlgebraMap R R') (AlgebraicGeometry.specMapAlgebraMap_closedPoint R R') r
 
 /-- **The integral-subscheme case of Stacks 0H4K.** The square of Stacks 0H4K commutes on the
 fundamental cycle `[Z]` of a single integral closed subscheme `Z ⊆ X_K` of dimension `r`: the
@@ -424,7 +424,7 @@ scheme-theoretic image `\overline{Z} ⊆ X` of `Z`, which is flat over `R`. -/
 def SpecializationCompatibleWithBaseChange : Prop :=
   ∀ ξ : f.fiber (genericPoint (Spec (.of R))),
     fiberPointDimension f (genericPoint (Spec (.of R))) ξ = (r : ℤ) →
-      specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
+      specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
           (baseChangeGenericFibreCycle R' f r (integralGenericCycle f r ξ)) =
         baseChangeSpecialFibreCycle R' f r
           (specializationCycle f r (integralGenericCycle f r ξ))
@@ -433,7 +433,7 @@ def SpecializationCompatibleWithBaseChange : Prop :=
 is a torsion-free module over the smaller one, because the algebra map of an extension is
 injective, and a torsion-free module over a discrete valuation ring is flat. -/
 @[ega "0 6.3.4" "special case"]
-theorem flat_specMapAlgebraMap_of_isExtension : Flat (specMapAlgebraMap R R') := by
+theorem flat_specMapAlgebraMap_of_isExtension : Flat (AlgebraicGeometry.specMapAlgebraMap R R') := by
   have : Module.IsTorsionFree R R' :=
     Module.isTorsionFree_iff_algebraMap_injective.mpr (FaithfulSMul.algebraMap_injective R R')
   rw [Flat.SpecMap_iff]
@@ -453,52 +453,52 @@ the new base. -/
 theorem specializationCycle_baseChangeFamily_familyAssociatedToClosedSubscheme {Z : Scheme.{u}}
     (i : Z ⟶ X) [IsClosedImmersion i] [Flat (i ≫ f)]
     (hZ : ∀ s : Spec (.of R),
-      topologicalKrullDim (pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
-    specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
-        (baseChangeFamily f (specMapAlgebraMap R R') r
+      topologicalKrullDim (Limits.pullback i (f.fiberι s) : Scheme.{u}) ≤ (r : WithBot ℕ∞)) :
+    specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
+        (baseChangeFamily f (AlgebraicGeometry.specMapAlgebraMap R R') r
           (familyAssociatedToClosedSubscheme f i r) (genericPoint (Spec (.of R')))) =
-      baseChangeFamily f (specMapAlgebraMap R R') r
+      baseChangeFamily f (AlgebraicGeometry.specMapAlgebraMap R R') r
         (familyAssociatedToClosedSubscheme f i r) (IsLocalRing.closedPoint R') := by
-  have : Flat (specMapAlgebraMap R R') := flat_specMapAlgebraMap_of_isExtension R'
-  have : Flat (pullback.snd i (pullback.fst f (specMapAlgebraMap R R')) ≫
-      pullback.snd f (specMapAlgebraMap R R')) :=
+  have : Flat (AlgebraicGeometry.specMapAlgebraMap R R') := flat_specMapAlgebraMap_of_isExtension R'
+  have : Flat (pullback.snd i (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R')) ≫
+      pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) :=
     MorphismProperty.of_isPullback ((IsPullback.of_hasPullback i
-        (pullback.fst f (specMapAlgebraMap R R'))).paste_vert
-      (IsPullback.of_hasPullback f (specMapAlgebraMap R R'))) (P := @Flat) inferInstance
+        (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R'))).paste_vert
+      (IsPullback.of_hasPullback f (AlgebraicGeometry.specMapAlgebraMap R R'))) (P := @Flat) inferInstance
   let : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   let : (structureSheafPushforward i).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent (structureSheafPushforward i)
   let : (structureSheafPushforward (pullback.snd i
-      (pullback.fst f (specMapAlgebraMap R R')))).IsQuasicoherent :=
+      (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R')))).IsQuasicoherent :=
     isQuasicoherent_of_isCoherent _
   set e := pullbackPushforwardStructureSheafIso
-    (IsPullback.of_hasPullback i (pullback.fst f (specMapAlgebraMap R R'))) with he
+    (IsPullback.of_hasPullback i (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R'))) with he
   have hs := topologicalKrullDim_supp_pullback_fiberι_le i f hZ
-  have hsd := supportDimension_le_of_baseChange_general f (specMapAlgebraMap R R')
+  have hsd := supportDimension_le_of_baseChange_general f (AlgebraicGeometry.specMapAlgebraMap R R')
     (structureSheafPushforward i) r hs
-  have hbc := familyAssociatedToModule_baseChange_general f (specMapAlgebraMap R R')
+  have hbc := familyAssociatedToModule_baseChange_general f (AlgebraicGeometry.specMapAlgebraMap R R')
     (structureSheafPushforward i) r hs
   have hmod' : ∀ t : Spec (.of R'), topologicalKrullDim (SheafOfModules.supp
-      ((Scheme.Modules.pullback ((pullback.snd f (specMapAlgebraMap R R')).fiberι t)).obj
+      ((Scheme.Modules.pullback ((pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')).fiberι t)).obj
         (structureSheafPushforward (pullback.snd i
-          (pullback.fst f (specMapAlgebraMap R R')))))) ≤ (r : WithBot ℕ∞) := fun t => by
+          (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R')))))) ≤ (r : WithBot ℕ∞) := fun t => by
     rw [← SheafOfModules.supp_eq_of_iso
-      ((Scheme.Modules.pullback ((pullback.snd f (specMapAlgebraMap R R')).fiberι t)).mapIso e)]
+      ((Scheme.Modules.pullback ((pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')).fiberι t)).mapIso e)]
     exact hsd t
-  have hiso := familyAssociatedToModule_eq_of_iso (pullback.snd f (specMapAlgebraMap R R')) e r
+  have hiso := familyAssociatedToModule_eq_of_iso (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) e r
     hsd hmod'
-  have key : baseChangeFamily f (specMapAlgebraMap R R') r
+  have key : baseChangeFamily f (AlgebraicGeometry.specMapAlgebraMap R R') r
         (familyAssociatedToClosedSubscheme f i r) =
-      familyAssociatedToModule (pullback.snd f (specMapAlgebraMap R R'))
+      familyAssociatedToModule (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R'))
         (structureSheafPushforward (pullback.snd i
-          (pullback.fst f (specMapAlgebraMap R R')))) r hmod' :=
-    ((congrArg (baseChangeFamily f (specMapAlgebraMap R R') r)
+          (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R')))) r hmod' :=
+    ((congrArg (baseChangeFamily f (AlgebraicGeometry.specMapAlgebraMap R R') r)
       (familyAssociatedToClosedSubscheme_eq_familyAssociatedToModule f i r hZ)).trans
         hbc).trans hiso
   rw [key]
   exact specializationCycle_familyAssociatedToClosedSubscheme
-    (pullback.snd f (specMapAlgebraMap R R'))
-    (pullback.snd i (pullback.fst f (specMapAlgebraMap R R')))
+    (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R'))
+    (pullback.snd i (pullback.fst f (AlgebraicGeometry.specMapAlgebraMap R R')))
     (hmod' (genericPoint (Spec (.of R'))))
 
 /-- **The integral-subscheme case of Stacks 0H4K**, which is the whole of the source's proof.
@@ -522,14 +522,14 @@ theorem specializationCompatibleWithBaseChange :
     flat_subschemeι_specializationClosure_comp f ξ
   have hZ := topologicalKrullDim_pullback_specializationClosure_le f r ξ hd
   have hgen := familyAssociatedToClosedSubscheme_specializationClosure_genericPoint f r ξ
-  calc specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
+  calc specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
           (baseChangeGenericFibreCycle R' f r (integralGenericCycle f r ξ))
-      = specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
-          (baseChangeFamily f (specMapAlgebraMap R R') r
+      = specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
+          (baseChangeFamily f (AlgebraicGeometry.specMapAlgebraMap R R') r
             (familyAssociatedToClosedSubscheme f (specializationClosure f ξ).subschemeι r)
             (genericPoint (Spec (.of R')))) := by
         rw [← hgen, baseChangeFiberCycleOfEq_family]
-    _ = baseChangeFamily f (specMapAlgebraMap R R') r
+    _ = baseChangeFamily f (AlgebraicGeometry.specMapAlgebraMap R R') r
           (familyAssociatedToClosedSubscheme f (specializationClosure f ξ).subschemeι r)
           (IsLocalRing.closedPoint R') :=
         specializationCycle_baseChangeFamily_familyAssociatedToClosedSubscheme R' f r _ hZ
@@ -537,8 +537,8 @@ theorem specializationCompatibleWithBaseChange :
           (specializationCycle f r (integralGenericCycle f r ξ)) := by
         rw [← hgen, specializationCycle_familyAssociatedToClosedSubscheme_genericPoint f
           (specializationClosure f ξ).subschemeι r hZ]
-        exact (baseChangeFiberCycleOfEq_family f (specMapAlgebraMap R R')
-          (specMapAlgebraMap_closedPoint R R') r
+        exact (baseChangeFiberCycleOfEq_family f (AlgebraicGeometry.specMapAlgebraMap R R')
+          (AlgebraicGeometry.specMapAlgebraMap_closedPoint R R') r
           (familyAssociatedToClosedSubscheme f (specializationClosure f ξ).subschemeι r)).symm
 
 /-- **Stacks Project, Tag 0H4K** reduced to its integral-subscheme case. The content of this
@@ -553,7 +553,7 @@ unconditionally: that is
 theorem baseChangeFiberCycleOfEq_comp_specializationCycleHom_of_generator
     (hgen : SpecializationCompatibleWithBaseChange R' f r) :
     (baseChangeSpecialFibreCycle R' f r).comp (specializationCycleHom f r) =
-      (specializationCycleHom (pullback.snd f (specMapAlgebraMap R R')) r).comp
+      (specializationCycleHom (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r).comp
         (baseChangeGenericFibreCycle R' f r) := by
   classical
   apply AddMonoidHom.ext
@@ -561,28 +561,28 @@ theorem baseChangeFiberCycleOfEq_comp_specializationCycleHom_of_generator
   apply Subtype.ext
   apply Function.locallyFinsuppWithin.ext
   intro x
-  obtain ⟨q, m, hm⟩ := exists_coeff_baseChangeFiberCycleOfEq f (specMapAlgebraMap R R')
-    (specMapAlgebraMap_genericPoint R R') r
-  obtain ⟨q₀, m₀, hm₀⟩ := exists_coeff_baseChangeFiberCycleOfEq f (specMapAlgebraMap R R')
-    (specMapAlgebraMap_closedPoint R R') r
+  obtain ⟨q, m, hm⟩ := exists_coeff_baseChangeFiberCycleOfEq f (AlgebraicGeometry.specMapAlgebraMap R R')
+    (AlgebraicGeometry.specMapAlgebraMap_genericPoint R R') r
+  obtain ⟨q₀, m₀, hm₀⟩ := exists_coeff_baseChangeFiberCycleOfEq f (AlgebraicGeometry.specMapAlgebraMap R R')
+    (AlgebraicGeometry.specMapAlgebraMap_closedPoint R R') r
   have hm' : ∀ (z : FiberCycleGroup f (genericPoint (Spec (.of R))) r)
-      (y : (pullback.snd f (specMapAlgebraMap R R')).fiber (genericPoint (Spec (.of R')))),
+      (y : (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')).fiber (genericPoint (Spec (.of R')))),
       (baseChangeGenericFibreCycle R' f r z).val y = z.val (q y) * m y := hm
   have hm₀' : ∀ (z : FiberCycleGroup f (IsLocalRing.closedPoint R) r)
-      (y : (pullback.snd f (specMapAlgebraMap R R')).fiber (IsLocalRing.closedPoint R')),
+      (y : (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')).fiber (IsLocalRing.closedPoint R')),
       (baseChangeSpecialFibreCycle R' f r z).val y = z.val (q₀ y) * m₀ y := hm₀
   have hgroup : ∀ ξ : f.fiber (genericPoint (Spec (.of R))),
       (∑' z : q ⁻¹' {ξ}, (baseChangeGenericFibreCycle R' f r c).val z.val *
-          (specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
-            (integralGenericCycle (pullback.snd f (specMapAlgebraMap R R')) r z.val)).val x) =
+          (specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
+            (integralGenericCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r z.val)).val x) =
         c.val ξ * (baseChangeSpecialFibreCycle R' f r
           (specializationCycle f r (integralGenericCycle f r ξ))).val x := by
     intro ξ
     by_cases hd : fiberPointDimension f (genericPoint (Spec (.of R))) ξ = (r : ℤ)
     · have hsupp : Function.support (fun z ↦
           (baseChangeGenericFibreCycle R' f r (integralGenericCycle f r ξ)).val z *
-            (specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
-              (integralGenericCycle (pullback.snd f (specMapAlgebraMap R R')) r z)).val x) ⊆
+            (specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
+              (integralGenericCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r z)).val x) ⊆
           q ⁻¹' {ξ} := by
         intro z hz
         by_contra hne
@@ -591,13 +591,13 @@ theorem baseChangeFiberCycleOfEq_comp_specializationCycleHom_of_generator
             integralGenericCycle_apply_eq_zero f r ξ (q z) (Or.inl hne), zero_mul]
         exact hz (by simp only [h0, zero_mul])
       have hA := (hasSum_subtype_iff_of_support_subset hsupp).2
-        (hasSum_specializationCycle_of_forall (pullback.snd f (specMapAlgebraMap R R')) r
+        (hasSum_specializationCycle_of_forall (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
           (baseChangeGenericFibreCycle R' f r (integralGenericCycle f r ξ)) x)
       have hB : HasSum (fun z : q ⁻¹' {ξ} ↦
           (baseChangeGenericFibreCycle R' f r c).val z.val *
-            (specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
-              (integralGenericCycle (pullback.snd f (specMapAlgebraMap R R')) r z.val)).val x)
-          (c.val ξ * (specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
+            (specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
+              (integralGenericCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r z.val)).val x)
+          (c.val ξ * (specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
             (baseChangeGenericFibreCycle R' f r (integralGenericCycle f r ξ))).val x) := by
         refine (hA.mul_left (c.val ξ)).congr_fun ?_
         intro z
@@ -616,9 +616,9 @@ theorem baseChangeFiberCycleOfEq_comp_specializationCycleHom_of_generator
   have hleft : HasSum (fun ξ : f.fiber (genericPoint (Spec (.of R))) ↦
       c.val ξ * (baseChangeSpecialFibreCycle R' f r
         (specializationCycle f r (integralGenericCycle f r ξ))).val x)
-      ((specializationCycle (pullback.snd f (specMapAlgebraMap R R')) r
+      ((specializationCycle (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
         (baseChangeGenericFibreCycle R' f r c)).val x) :=
-    ((hasSum_specializationCycle_of_forall (pullback.snd f (specMapAlgebraMap R R')) r
+    ((hasSum_specializationCycle_of_forall (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r
       (baseChangeGenericFibreCycle R' f r c) x).tsum_fiberwise q).congr_fun
       fun ξ ↦ (hgroup ξ).symm
   have hright : HasSum (fun ξ : f.fiber (genericPoint (Spec (.of R))) ↦
@@ -644,7 +644,7 @@ cycle is `Stacks.Chow.baseChangeFiberCycleOfEq_comp_specializationCycleHom_of_ge
 @[stacks 0H4K]
 theorem baseChangeFiberCycleOfEq_comp_specializationCycleHom :
     (baseChangeSpecialFibreCycle R' f r).comp (specializationCycleHom f r) =
-      (specializationCycleHom (pullback.snd f (specMapAlgebraMap R R')) r).comp
+      (specializationCycleHom (pullback.snd f (AlgebraicGeometry.specMapAlgebraMap R R')) r).comp
         (baseChangeGenericFibreCycle R' f r) :=
   baseChangeFiberCycleOfEq_comp_specializationCycleHom_of_generator R' f r
     (specializationCompatibleWithBaseChange R' f r)

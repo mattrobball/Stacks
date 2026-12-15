@@ -159,12 +159,12 @@ being the `n`-th power map and the first the inclusion of its kernel. -/
 @[sga "7 IX 14.3" "partial"]
 def kummerSequence (X : Scheme.{u}) (n : ℕ) :
     ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   ShortComplex.kernelSequence (powMap.{u, v} X n)
 
 /-- The first map of the Kummer sequence is a monomorphism. -/
 instance mono_kummerSequence_f (X : Scheme.{u}) (n : ℕ) : Mono (kummerSequence.{u, v} X n).f :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   inferInstanceAs (Mono (ShortComplex.kernelSequence (powMap.{u, v} X n)).f)
 
 /-- The first term of the Kummer sequence is the sheaf `μ_n` of `n`-th roots of unity. -/
@@ -178,7 +178,7 @@ theorem kummerSequence_X₁ (X : Scheme.{u}) (n : ℕ) :
 @[sga "4½ Arcata 2.2.5", sga "4½ Sommes_trig 4.7" "special case", sga "7 IX 14.3" "special case"]
 theorem kummerSequence_shortExact (X : Scheme.{u}) {n : ℕ} (hn0 : n ≠ 0)
     (hX : IsUnit ((n : ℕ) : Γ(X, ⊤))) : (kummerSequence.{u, v} X n).ShortExact :=
-  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
+  haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   .mk' (ShortComplex.kernelSequence_exact _) inferInstance (epi_powMap.{u, v} X hn0 hX)
 
 end Stacks.Kummer

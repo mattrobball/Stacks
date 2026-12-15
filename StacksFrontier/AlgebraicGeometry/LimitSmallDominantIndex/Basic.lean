@@ -61,13 +61,15 @@ construction: it is the free magma on a `u`-small type.
   used.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A `u`-small family of filtered colimits of commutative rings, indexed by a directed preorder
 `I` at an arbitrary universe and with injective legs, becomes a colimit after restriction along a
@@ -114,8 +116,8 @@ public theorem exists_small_colimit_of_injective {I : Type v} [Preorder I] [None
 /-! ### The universe-freeing lemma -/
 
 /-- The pullback of an affine morphism along a morphism from an affine scheme is affine. -/
-private theorem isAffine_pullback_hom {S U : Scheme.{u}} (X : Over S) [IsAffineHom X.hom]
-    [IsAffine U] (f : U ⟶ S) : IsAffine (pullback X.hom f) := inferInstance
+private theorem isAffine_pullback_hom {S U : AlgebraicGeometry.Scheme.{u}} (X : Over S) [AlgebraicGeometry.IsAffineHom X.hom]
+    [AlgebraicGeometry.IsAffine U] (f : U ⟶ S) : AlgebraicGeometry.IsAffine (pullback X.hom f) := inferInstance
 
 attribute [local instance] IsCofiltered.isConnected in
 /-- **A `u`-small cofinal-for-limits subsystem.** An inverse system of schemes over a directed
@@ -128,10 +130,10 @@ No hypothesis relates the universe of `I` to the scheme universe `u`. -/
 public theorem exists_small_limit_of_affine_of_dominant
     {I : Type v} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
     {α : Type u} [Nonempty α] (σ : α → I)
-    {S : Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
-    [∀ i, IsAffineHom (D.obj i).hom] [IsAffineHom c.pt.hom]
-    [∀ i, QuasiCompact (c.π.app i).left]
-    [∀ i, IsSchemeTheoreticallyDominant (c.π.app i).left] :
+    {S : AlgebraicGeometry.Scheme.{u}} (D : Iᵒᵖ ⥤ Over S) (c : Cone D) (hc : IsLimit c)
+    [∀ i, AlgebraicGeometry.IsAffineHom (D.obj i).hom] [AlgebraicGeometry.IsAffineHom c.pt.hom]
+    [∀ i, AlgebraicGeometry.QuasiCompact (c.π.app i).left]
+    [∀ i, AlgebraicGeometry.IsSchemeTheoreticallyDominant (c.π.app i).left] :
     ∃ (J : Type u) (_ : Preorder J) (_ : Nonempty J) (_ : IsDirected J (· ≤ ·))
       (e : J →o I) (a : α → J), e ∘ a = σ ∧
         Nonempty (IsLimit (c.whisker e.monotone.functor.op)) := by
@@ -140,23 +142,23 @@ public theorem exists_small_limit_of_affine_of_dominant
   let B (k : U.I₀) := Over.pullback (U.f k) ⋙ Over.forget _
   let cU (k : U.I₀) := (B k).mapCone c
   have hU (k : U.I₀) : IsLimit (cU k) := isLimitOfPreserves (B k) hc
-  let (k : U.I₀) (i : Iᵒᵖ) : IsAffine ((D ⋙ B k).obj i) := isAffine_pullback_hom (D.obj i) (U.f k)
-  let (k : U.I₀) : IsAffine (cU k).pt := isAffine_pullback_hom c.pt (U.f k)
+  let (k : U.I₀) (i : Iᵒᵖ) : AlgebraicGeometry.IsAffine ((D ⋙ B k).obj i) := isAffine_pullback_hom (D.obj i) (U.f k)
+  let (k : U.I₀) : AlgebraicGeometry.IsAffine (cU k).pt := isAffine_pullback_hom c.pt (U.f k)
   let A (k : U.I₀) := (opOpEquivalence I).inverse ⋙
-    ((D ⋙ B k) ⋙ Scheme.Γ.rightOp).leftOp
+    ((D ⋙ B k) ⋙ AlgebraicGeometry.Scheme.Γ.rightOp).leftOp
   let r (k : U.I₀) : Cocone (A k) :=
-    (coconeLeftOpOfCone (Scheme.Γ.rightOp.mapCone (cU k))).whisker
+    (coconeLeftOpOfCone (AlgebraicGeometry.Scheme.Γ.rightOp.mapCone (cU k))).whisker
       (opOpEquivalence I).inverse
   have hr (k : U.I₀) : IsColimit (r k) :=
     (Functor.Final.isColimitWhiskerEquiv _ _).symm
-      (isColimitCoconeLeftOpOfCone _ (isLimitOfPreserves Scheme.Γ.rightOp (hU k)))
+      (isColimitCoconeLeftOpOfCone _ (isLimitOfPreserves AlgebraicGeometry.Scheme.Γ.rightOp (hU k)))
   have hi (k : U.I₀) (i : I) : Function.Injective ((r k).ι.app i).hom := by
     let q := ((Over.pullback (U.f k)).map (c.π.app (op i))).left
-    have : IsSchemeTheoreticallyDominant q :=
-      IsSchemeTheoreticallyDominant.of_isPullback
+    have : AlgebraicGeometry.IsSchemeTheoreticallyDominant q :=
+      AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isPullback
         (overPullback_map_isPullback (U.f k) (c.π.app (op i)))
-    let : QuasiCompact q := MorphismProperty.overPullbackMap
-      (P := @QuasiCompact) (U.f k) (c.π.app (op i)) inferInstance
+    let : AlgebraicGeometry.QuasiCompact q := MorphismProperty.overPullbackMap
+      (P := @AlgebraicGeometry.QuasiCompact) (U.f k) (c.π.app (op i)) inferInstance
     exact q.app_injective ⊤
   obtain ⟨J, hJ, hne, hd, e, a, ha, he⟩ := exists_small_colimit_of_injective σ r hr hi
   let := hJ
@@ -164,21 +166,21 @@ public theorem exists_small_limit_of_affine_of_dominant
   let := hd
   let E := e.monotone.functor.op
   let (i : Jᵒᵖ) (j : Jᵒᵖ) (b : i ⟶ j) :
-      IsAffineHom (((E ⋙ D) ⋙ Over.forget S).map b) := by
-    change IsAffineHom ((D.map (E.map b)).left)
-    have : IsAffineHom ((D.map (E.map b)).left ≫ (D.obj (E.obj j)).hom) := by
+      AlgebraicGeometry.IsAffineHom (((E ⋙ D) ⋙ Over.forget S).map b) := by
+    change AlgebraicGeometry.IsAffineHom ((D.map (E.map b)).left)
+    have : AlgebraicGeometry.IsAffineHom ((D.map (E.map b)).left ≫ (D.obj (E.obj j)).hom) := by
       rw [(D.map (E.map b)).w]
       infer_instance
-    exact IsAffineHom.of_comp _ (D.obj (E.obj j)).hom
+    exact AlgebraicGeometry.IsAffineHom.of_comp _ (D.obj (E.obj j)).hom
   let : HasLimit (E ⋙ D) := hasLimit_of_created _ (Over.forget S)
   refine ⟨J, inferInstance, inferInstance, inferInstance, e, a, ha, ⟨?_⟩⟩
   apply isLimit_of_isLimit_overPullback (E ⋙ D) (c.whisker E) U
   intro k
   apply isLimitOfReflects (Over.forget _)
-  let : IsAffine ((Over.forget (U.X k)).mapCone
+  let : AlgebraicGeometry.IsAffine ((Over.forget (U.X k)).mapCone
       ((Over.pullback (U.f k)).mapCone (c.whisker E))).pt := isAffine_pullback_hom c.pt (U.f k)
   let (j : Jᵒᵖ) :
-      IsAffine ((((E ⋙ D) ⋙ Over.pullback (U.f k)) ⋙ Over.forget (U.X k)).obj j) :=
+      AlgebraicGeometry.IsAffine ((((E ⋙ D) ⋙ Over.pullback (U.f k)) ⋙ Over.forget (U.X k)).obj j) :=
     isAffine_pullback_hom (D.obj (E.obj j)) (U.f k)
   exact isLimit_of_isLimit_globalSections _ _ <| isLimitOfCoconeLeftOpOfCone _ <|
     (Functor.Final.isColimitWhiskerEquiv (opOpEquivalence J).inverse _).toFun (he k).some
@@ -186,3 +188,4 @@ public theorem exists_small_limit_of_affine_of_dominant
 end AlgebraicGeometry
 
 end
+end Stacks

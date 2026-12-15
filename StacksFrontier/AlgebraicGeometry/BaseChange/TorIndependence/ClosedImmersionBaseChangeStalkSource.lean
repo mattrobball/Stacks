@@ -48,8 +48,8 @@ spelled at `(modulesStalkFunctor Y a).mapDerivedCategory` rather than at the sam
 @[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
-open RingedSpaceModuleAdjunction
-open CochainComplex.DerivedExtensionScalars
+open _root_.Stacks.RingedSpaceModuleAdjunction
+open _root_.Stacks.CochainComplex.DerivedExtensionScalars
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces
 
 noncomputable section
@@ -60,7 +60,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D]
 
 /-- Removing the identity morphisms from `A ≫ 𝟙 ≫ F.map (B ≫ 𝟙 ≫ G) ≫ F.map 𝟙 ≫ 𝟙 ≫ 𝟙 ≫ E` gives
 `A ≫ F.map B ≫ F.map G ≫ E`. -/
-theorem sourceCollapse (F : C ⥤ D) {m a₁ a₂ : C} {O₀ O₂ : D}
+theorem _root_.Stacks.StacksDraft.DerivedStalkSourceChase.sourceCollapse (F : C ⥤ D) {m a₁ a₂ : C} {O₀ O₂ : D}
     (A : O₀ ⟶ F.obj m) (B : m ⟶ a₁) (G : a₁ ⟶ a₂) (E : F.obj a₂ ⟶ O₂) :
     A ≫ CategoryStruct.id (F.obj m) ≫
         F.map (B ≫ CategoryStruct.id a₁ ≫ G) ≫ F.map (CategoryStruct.id a₂) ≫
@@ -71,7 +71,7 @@ theorem sourceCollapse (F : C ⥤ D) {m a₁ a₂ : C} {O₀ O₂ : D}
 /-- If `ψ = A ≫ F.map B ≫ F.map (R.map σ) ≫ E` and `σ = S.map c₁ ≫ S.map c₂ ≫ τ`, and if
 `B ≫ R.map (S.map (c₁ ≫ c₂)) = b₁ ≫ b₂` and `A ≫ F.map b₁ = x ≫ y`, then
 `ψ = x ≫ y ≫ F.map b₂ ≫ F.map (R.map τ) ≫ E`. -/
-theorem sourceComponentChaseQ {C' C'' : Type*} [Category C'] [Category C'']
+theorem _root_.Stacks.StacksDraft.DerivedStalkSourceChase.sourceComponentChaseQ {C' C'' : Type*} [Category C'] [Category C'']
     (F : C ⥤ D) (R : C' ⥤ C) (S : C'' ⥤ C')
     {m p : C} {n₂ : C'} {o₁ o₂ o₃ : C''} {O₀ O₂ N : D}
     {ψ : O₀ ⟶ O₂} {A : O₀ ⟶ F.obj m} {B : m ⟶ R.obj (S.obj o₁)}

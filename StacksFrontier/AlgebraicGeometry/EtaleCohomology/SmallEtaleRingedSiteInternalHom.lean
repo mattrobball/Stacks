@@ -71,15 +71,17 @@ which `AlgebraicGeometry.RingedSite.internalHomSheafSmallIso` is stated.
 * [Stacks Project, Tag 04HZ](https://stacks.math.columbia.edu/tag/04HZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Essential smallness and sheafification at the spelling of the ringed site -/
 
@@ -191,3 +193,4 @@ end SmallEtale
 end AlgebraicGeometry
 
 end
+end Stacks

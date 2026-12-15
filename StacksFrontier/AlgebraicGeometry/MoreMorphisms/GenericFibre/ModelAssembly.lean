@@ -55,22 +55,24 @@ is carried by the source of
 * [Stacks Project, Tag 0552](https://stacks.math.columbia.edu/tag/0552)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- A nonempty open subscheme of an integral scheme contains the generic point, so its trace on
 an irreducible fibre through the generic point is dense in that fibre. -/
-private theorem dense_fiber_preimage_of_nonempty {Y : Scheme.{u}} {Z : Scheme.{u}}
+private theorem dense_fiber_preimage_of_nonempty {Y : AlgebraicGeometry.Scheme.{u}} {Z : AlgebraicGeometry.Scheme.{u}}
     (h : Z ⟶ Y) [IrreducibleSpace Z] (y : Y)
-    [GeometricallyIrreducible (h.fiberToSpecResidueField y)] (W : Z.Opens)
+    [AlgebraicGeometry.GeometricallyIrreducible (h.fiberToSpecResidueField y)] (W : Z.Opens)
     (hW : (W : Set Z).Nonempty) (hy : h (genericPoint Z) = y) :
     Dense ((h.fiberι y ⁻¹ᵁ W : (h.fiber y).Opens) : Set ↥(h.fiber y)) := by
-  have := GeometricallyIrreducible.irreducibleSpace_of_subsingleton
+  have := AlgebraicGeometry.GeometricallyIrreducible.irreducibleSpace_of_subsingleton
     (f := h.fiberToSpecResidueField y)
   have hgen : IsGenericPoint (genericPoint Z) (Set.univ : Set Z) := by
     simpa using genericPoint_spec Z
@@ -91,29 +93,30 @@ is geometrically irreducible. If `Spec S` is geometrically irreducible of finite
 compatibly with the structure morphism of `X`, then `X` has geometrically irreducible fibres
 over a nonempty open subscheme of `Spec A`. -/
 theorem exists_open_geometricallyIrreducible_of_specModel {A S : CommRingCat.{u}} [IsDomain A]
-    [IsDomain S] (φ : A ⟶ S) (hφ : Function.Injective φ.hom) {X : Scheme.{u}} [IsIntegral X]
-    (g : X ⟶ Spec A) [LocallyOfFiniteType g] [QuasiCompact g]
-    [LocallyOfFiniteType (Spec.map φ)] [GeometricallyIrreducible (Spec.map φ)]
-    (hgen : g (genericPoint X) = genericPoint (Spec A))
+    [IsDomain S] (φ : A ⟶ S) (hφ : Function.Injective φ.hom) {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    (g : X ⟶ AlgebraicGeometry.Spec A) [AlgebraicGeometry.LocallyOfFiniteType g] [AlgebraicGeometry.QuasiCompact g]
+    [AlgebraicGeometry.LocallyOfFiniteType (AlgebraicGeometry.Spec.map φ)] [AlgebraicGeometry.GeometricallyIrreducible (AlgebraicGeometry.Spec.map φ)]
+    (hgen : g (genericPoint X) = genericPoint (AlgebraicGeometry.Spec A))
     [Algebra S (X.residueField (genericPoint X))]
     (hfrac : IsFractionRing S (X.residueField (genericPoint X)))
     (hcompat : φ ≫ CommRingCat.ofHom (algebraMap S (X.residueField (genericPoint X))) =
-      (Scheme.ΓSpecIso A).inv ≫ g.appTop ≫ X.Γevaluation (genericPoint X))
-    (hfib : GeometricallyIrreducible (g.fiberToSpecResidueField (genericPoint (Spec A)))) :
-    ∃ V : (Spec A).Opens, Nonempty V ∧ GeometricallyIrreducible (g ∣_ V) := by
+      (AlgebraicGeometry.Scheme.ΓSpecIso A).inv ≫ g.appTop ≫ X.Γevaluation (genericPoint X))
+    (hfib : AlgebraicGeometry.GeometricallyIrreducible (g.fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A)))) :
+    ∃ V : (AlgebraicGeometry.Spec A).Opens, Nonempty V ∧ AlgebraicGeometry.GeometricallyIrreducible (g ∣_ V) := by
   obtain ⟨U, V, hUne, hVne, e, he⟩ :=
     exists_nonempty_open_iso_spec_of_isFractionRing φ hφ g hgen hfrac hcompat
-  have hη : IsGenericPoint (genericPoint (Spec A)) (Set.univ : Set (Spec A)) := by
-    simpa using genericPoint_spec (Spec A)
-  have hU := dense_fiber_preimage_of_nonempty g (genericPoint (Spec A)) U hUne hgen
-  have : GeometricallyIrreducible
-      ((Spec.map φ).fiberToSpecResidueField (genericPoint (Spec A))) :=
-    (GeometricallyIrreducible.iff_geometricallyIrreducible_fiber (Spec.map φ)).mp ‹_› _
-  have hV := dense_fiber_preimage_of_nonempty (Spec.map φ) (genericPoint (Spec A)) V hVne
+  have hη : IsGenericPoint (genericPoint (AlgebraicGeometry.Spec A)) (Set.univ : Set (AlgebraicGeometry.Spec A)) := by
+    simpa using genericPoint_spec (AlgebraicGeometry.Spec A)
+  have hU := dense_fiber_preimage_of_nonempty g (genericPoint (AlgebraicGeometry.Spec A)) U hUne hgen
+  have : AlgebraicGeometry.GeometricallyIrreducible
+      ((AlgebraicGeometry.Spec.map φ).fiberToSpecResidueField (genericPoint (AlgebraicGeometry.Spec A))) :=
+    (AlgebraicGeometry.GeometricallyIrreducible.iff_geometricallyIrreducible_fiber (AlgebraicGeometry.Spec.map φ)).mp ‹_› _
+  have hV := dense_fiber_preimage_of_nonempty (AlgebraicGeometry.Spec.map φ) (genericPoint (AlgebraicGeometry.Spec A)) V hVne
     (map_genericPoint_Spec_map φ hφ)
-  exact exists_open_geometricallyIrreducible_of_denseOpenIso g (Spec.map φ) U V e he
-    (genericPoint (Spec A)) hη hU hV
+  exact exists_open_geometricallyIrreducible_of_denseOpenIso g (AlgebraicGeometry.Spec.map φ) U V e he
+    (genericPoint (AlgebraicGeometry.Spec A)) hη hU hV
 
 end AlgebraicGeometry
 
 end
+end Stacks

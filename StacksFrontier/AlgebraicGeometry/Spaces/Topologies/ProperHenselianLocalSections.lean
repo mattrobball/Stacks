@@ -29,18 +29,20 @@ henselian local ring forms a henselian pair with its maximal ideal (`henselianPa
 * [Stacks Project, Tag 0DFY](https://stacks.math.columbia.edu/tag/0DFY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory IsLocalRing
+open _root_.CategoryTheory _root_.IsLocalRing
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 variable {B : BigFppfSite.{u}} (A : Type u) [CommRing A] [HenselianLocalRing A]
-  (hA : B.Contains (Spec (.of A))) (X : AlgebraicSpaces B (Spec (.of A)) hA)
+  (hA : B.Contains (AlgebraicGeometry.Spec (.of A))) (X : AlgebraicSpaces B (AlgebraicGeometry.Spec (.of A)) hA)
   (f : X ⟶ ⟨yoneda.obj (Over.mk (𝟙 (B.obj hA))),
-    isAlgebraicSpace_yoneda B (Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))⟩)
+    isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (.of A)) hA (Over.mk (𝟙 (B.obj hA)))⟩)
 
 /-- **[Stacks, Tag 0DFZ].** Let `A` be a henselian local ring, let `X` be an algebraic space over
 `A` whose structure morphism `f : X ⟶ Spec A` is proper, and let `i : X₀ ⟶ X` be the inclusion of
@@ -49,8 +51,8 @@ field of `A`). For every sheaf of sets `ℱ` on `X_étale`, `Γ(X, ℱ) = Γ(X�
 global sections along `i`, natural in `ℱ`, is an isomorphism. -/
 @[stacks 0DFZ, sga "4 XII 5.5" "more general"]
 theorem isIso_globalSectionsRestriction_closedFibre_of_henselianLocalRing
-    (hf : IsProper B (Spec (.of A)) hA f.hom) :
-    IsIso (globalSectionsRestriction B (Spec (.of A)) hA
+    (hf : IsProper B (AlgebraicGeometry.Spec (.of A)) hA f.hom) :
+    IsIso (globalSectionsRestriction B (AlgebraicGeometry.Spec (.of A)) hA
       (closedFibreInclusion A (maximalIdeal A) hA X f)) :=
   isIso_globalSectionsRestriction_closedFibre_of_henselianPair A (maximalIdeal A) hA X f
     (henselianPair_maximalIdeal A) hf
@@ -58,3 +60,4 @@ theorem isIso_globalSectionsRestriction_closedFibre_of_henselianLocalRing
 end AlgebraicGeometry.Space
 
 end
+end Stacks

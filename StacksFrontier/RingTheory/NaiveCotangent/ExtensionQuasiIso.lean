@@ -43,11 +43,12 @@ statements below are therefore matched with it pointwise rather than by rewritin
 * [Stacks Project, Tag 07BM](https://stacks.math.columbia.edu/tag/07BM)
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace NaiveCotangent
 
-open Algebra
+open _root_.Algebra
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
@@ -104,3 +105,4 @@ theorem nlExtensionMap_isQuasiIso {P P' : Extension R S} (f : P.Hom P') (g : P'.
 end NaiveCotangent
 
 end
+end Stacks

@@ -45,9 +45,10 @@ X.sheaf)` while the hull and the canonical map are stated over the definitionall
 * [Stacks Project, Tag 0EBH](https://stacks.math.columbia.edu/tag/0EBH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.ReflexiveModules (IsReflexive isTorsionFree_of_isReflexive
   reflexiveHull toDoubleDual)
 open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveModules inclusion)
@@ -55,25 +56,26 @@ open Stacks.AlgebraicGeometry.ReflexiveHull (CoherentModules CoherentReflexiveMo
 universe u
 
 namespace AlgebraicGeometry.CoherentReflexive
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}} [IsIntegral X] [IsLocallyNoetherian X]
+variable {X : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X]
   {F G : CoherentReflexiveModules X}
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- Two morphisms of coherent reflexive modules agree as soon as the underlying morphisms of
 `𝒪_X`-modules do. -/
 theorem hom_ext₂ {A B : CoherentReflexiveModules X} {a b : A ⟶ B}
     (h : a.hom.hom = b.hom.hom) : a = b :=
   ObjectProperty.hom_ext _ (ObjectProperty.hom_ext _ h)
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- Composition of morphisms of coherent reflexive modules is composition of the underlying
 morphisms of `𝒪_X`-modules. -/
 theorem comp_hom₂ {A B C : CoherentReflexiveModules X} (a : A ⟶ B) (b : B ⟶ C) :
     (a ≫ b).hom.hom = a.hom.hom ≫ b.hom.hom :=
   rfl
 
-omit [IsIntegral X] [IsLocallyNoetherian X] in
+omit [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsLocallyNoetherian X] in
 /-- The zero morphism of coherent reflexive modules has zero underlying morphism. -/
 theorem zero_hom₂ {A B : CoherentReflexiveModules X} : (0 : A ⟶ B).hom.hom = 0 :=
   rfl
@@ -90,10 +92,10 @@ modules is reflexive: it is the kernel of a map into the reflexive, hence torsio
 `𝒢`. -/
 @[stacks 0EBH "kernels"]
 theorem isReflexive_kernel (f : F ⟶ G) : IsReflexive (kernel f.hom.hom) :=
-  have h1 : _root_.SheafOfModules.IsCoherent F.obj.obj := F.obj.property
-  have h2 : _root_.SheafOfModules.IsCoherent G.obj.obj := G.obj.property
+  have h1 : Root.SheafOfModules.IsCoherent F.obj.obj := F.obj.property
+  have h2 : Root.SheafOfModules.IsCoherent G.obj.obj := G.obj.property
   @isReflexive_of_exact_of_isReflexive_of_isTorsionFree X _ _ (kernel f.hom.hom) F.obj.obj
-    G.obj.obj (ObjectProperty.prop_kernel (fun M : X.Modules => M.IsCoherent) f.hom.hom h1 h2)
+    G.obj.obj (ObjectProperty.prop_kernel (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) f.hom.hom h1 h2)
     h1 h2 (kernel.ι f.hom.hom) f.hom.hom (mono_kernel_ι f) (kernel.condition f.hom.hom)
     (ShortComplex.exact_kernel _) F.property
     (isTorsionFree_of_isReflexive G.obj.obj G.property)
@@ -101,7 +103,7 @@ theorem isReflexive_kernel (f : F ⟶ G) : IsReflexive (kernel f.hom.hom) :=
 /-- The ordinary kernel of a morphism of coherent reflexive modules, as a coherent reflexive
 module. -/
 noncomputable abbrev kernelObj (f : F ⟶ G) : CoherentReflexiveModules X :=
-  ⟨⟨kernel f.hom.hom, ObjectProperty.prop_kernel (fun M : X.Modules => M.IsCoherent) f.hom.hom
+  ⟨⟨kernel f.hom.hom, ObjectProperty.prop_kernel (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M)) f.hom.hom
       F.obj.property G.obj.property⟩,
     isReflexive_kernel f⟩
 
@@ -137,7 +139,7 @@ noncomputable def kernelIsKernel (f : F ⟶ G) :
 
 /-- The ordinary cokernel of a morphism of coherent reflexive modules, as a coherent module. -/
 noncomputable abbrev ordinaryCokernel (f : F ⟶ G) : CoherentModules X :=
-  ⟨cokernel f.hom.hom, ObjectProperty.prop_cokernel (fun M : X.Modules => M.IsCoherent)
+  ⟨cokernel f.hom.hom, ObjectProperty.prop_cokernel (fun M : X.Modules => (Root.SheafOfModules.IsCoherent M))
     f.hom.hom F.obj.property G.obj.property⟩
 
 /-- The ordinary cokernel projection of a morphism of coherent reflexive modules is an
@@ -208,3 +210,4 @@ noncomputable def cokernelIsCokernel (f : F ⟶ G) :
 end AlgebraicGeometry.CoherentReflexive
 
 end
+end Stacks

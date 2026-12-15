@@ -32,9 +32,11 @@ One lemma per branch, named after the shape and the attachment vertex; each conc
 
 @[expose] public section
 
+namespace Stacks
 open scoped BigOperators
 
 namespace AlgebraicGeometry.NumericalType
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Matching one of the exceptional tables -/
 
@@ -707,3 +709,4 @@ public lemma isGenusOneConfiguration_of_affine_D8_mid (T : NumericalType)
     (by decide) (by decide) (by decide) (by decide) (by decide)
 
 end AlgebraicGeometry.NumericalType
+end Stacks

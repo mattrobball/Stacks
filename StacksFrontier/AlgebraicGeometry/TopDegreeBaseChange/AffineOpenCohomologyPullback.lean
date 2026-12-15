@@ -137,16 +137,16 @@ conclusion (c) of [Stacks, Tag 0EX3] over such a pair of opens. -/
 def affineOpenCohomologyPullbackMap (hsq : IsPullback h' f'' f' h) {V : Y'.Opens}
     [IsAffine (V : Scheme)] {W : Y''.Opens} [IsAffine (W : Scheme)] (hWV : W ≤ h ⁻¹ᵁ V)
     (hle : f'' ⁻¹ᵁ W ≤ h' ⁻¹ᵁ (f' ⁻¹ᵁ V)) (F' : X'.Modules) (hF' : F'.IsQuasicoherent) (n : ℕ) :
-    ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).obj
+    ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).obj
         ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F') ⟶
       (ModuleCat.restrictScalars
           (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle).appTop.hom).obj
-        (((moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).obj
+        (((Cohomology.AffineBase.moduleGlobalSections (f'' ⁻¹ᵁ W : Scheme)).rightDerived n).obj
           ((Scheme.Modules.pullback (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).obj
             ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F'))) :=
   haveI := hF'
   haveI := isAffineHom_resLE_of_isPullback hsq hWV hle
-  ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
+  ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
       ((Scheme.Modules.pullbackPushforwardAdjunction
           (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).unit.app
         ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) ≫
@@ -169,7 +169,7 @@ theorem affineOpenCohomologyPullbackMap_comp_cohomologyPullbackIsoPushforward_ho
         (cohomologyPullbackIsoPushforward (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)
           ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')
           (Scheme.Modules.isQuasicoherent_restrictFunctor (f' ⁻¹ᵁ V).ι F') n).hom =
-      ((moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
+      ((Cohomology.AffineBase.moduleGlobalSections (f' ⁻¹ᵁ V : Scheme)).rightDerived n).map
         ((Scheme.Modules.pullbackPushforwardAdjunction
             (h'.resLE (f' ⁻¹ᵁ V) (f'' ⁻¹ᵁ W) hle)).unit.app
           ((Scheme.Modules.restrictFunctor (f' ⁻¹ᵁ V).ι).obj F')) := by

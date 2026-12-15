@@ -29,11 +29,13 @@ inclusion of the flat objects, and its left adjoint is `g_!` (Stacks 0789 (2)). 
 * [Stacks Project, Tag 07B0](https://stacks.math.columbia.edu/tag/07B0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -43,7 +45,7 @@ attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclus
 
 attribute [local instance] instHasPointwiseRightKanExtensionSmall
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section LowerShriek
 
@@ -142,7 +144,7 @@ theorem structureMapSquare_eq_homEquiv :
       siteFunctor_isCocontinuous B S hS f hf
     structureMapSquare (J' := topology B S hS 𝒳) (K' := topology B S hS 𝒴)
         (structureMapHomFunctor B S hS B.topology le_rfl f)
-        (SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
+        (CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor (flatObject B S hS 𝒳.val)
           (flatObject_map B S hS f hf)) =
       ((primedSiteFunctor B S hS f hf).sheafAdjunctionCocontinuous RingCat.{u}
         (topology B S hS 𝒳) (topology B S hS 𝒴)).homEquiv _ _
@@ -151,7 +153,7 @@ theorem structureMapSquare_eq_homEquiv :
   refine ran_hom_ext (primedSiteFunctor B S hS f hf).op _ (fun j ↦ ?_)
   have e1 := homEquiv_eqToHom_app_ranπ (primedSiteFunctor B S hS f hf)
     (subsiteRingStructureSheaf B S hS 𝒴) (inverseImageRing_primedSiteFunctor B S hS f hf) V' j
-  have hsq := SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor
+  have hsq := CategoryTheory.SubsitePushforward.subsiteFunctor_comp_ι f.hom.hom.toFunctor
     (flatObject B S hS 𝒳.val) (flatObject_map B S hS f hf)
   have e2 := structureBaseChange_π (J' := topology B S hS 𝒳)
     (J := associatedTopology B S hS 𝒳.val.val.p B.topology)
@@ -206,3 +208,4 @@ end FlatFppf
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

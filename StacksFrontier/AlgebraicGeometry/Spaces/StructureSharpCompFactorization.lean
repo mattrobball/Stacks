@@ -98,14 +98,16 @@ consumed rather than proved.
   `f⁻¹ ⊣ f_*`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Sheaves.ToposPushforward Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section CategoricalChains
 
@@ -129,7 +131,7 @@ private theorem transportChain₂ {A Z1 Z2 Z3 Z4 W2 W3 W4 : C}
 
 end CategoricalChains
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Y X' Y' : AlgebraicSpaces B S hS}
 
 /-- The comparison of the direct image of sheaves of commutative rings along `f` and then along
@@ -250,3 +252,4 @@ theorem inverseImageStructureSheafSection_comp (p' : X' ⟶ Y') (q : Y' ⟶ Y) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

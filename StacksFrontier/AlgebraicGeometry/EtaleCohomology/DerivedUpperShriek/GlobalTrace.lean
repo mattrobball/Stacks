@@ -65,7 +65,7 @@ universe u r
 namespace Stacks.EtaleCohomology
 
 variable {Λ : Type r} [CommRing Λ] {X Y : Scheme.{u}} (f : X ⟶ Y)
-  (j : CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0)
 
 /-- **The map `RHom_X(L, Rf^!K) ⟶ RHom_Y(Rf_!L, K)` induced by [Stacks, Tag 0GLB]**: Leray
 `RHom_X(L, Rf^!K) = RΓ(Y, Rf_*RHom_Λ(L, Rf^!K))`, followed by `RΓ(Y, -)` of the map
@@ -105,8 +105,8 @@ theorem isIso_derivedUpperShriekUnboundedGlobalTrace (Λ : Type) [CommRing Λ]
     (hΛ : ∃ m : ℕ, 0 < m ∧ (m : Λ) = 0) {X Y : Scheme.{u}} (f : X ⟶ Y)
     [CompactSpace X] [QuasiSeparatedSpace X] [CompactSpace Y] [QuasiSeparatedSpace Y]
     [IsSeparated f] [LocallyOfFiniteType f] [QuasiCompact f] :
-    (∃ j : CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
-      ∀ (j : CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ Y))
+    (∃ j : AlgebraicGeometry.CompactificationOf (Over.mk f), QuasiCompact j.immersion) ∧
+      ∀ (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (K : DerivedCategory (EtaleModules.{u, 0} Λ Y))
         (L : DerivedCategory (EtaleModules.{u, 0} Λ X)),
         IsIso (derivedUpperShriekUnboundedGlobalTrace.{u, 0} f j hΛ L K) := by
   obtain ⟨hj, h0GLC⟩ := isIso_derivedUpperShriekUnboundedSheafyTrace Λ hΛ f

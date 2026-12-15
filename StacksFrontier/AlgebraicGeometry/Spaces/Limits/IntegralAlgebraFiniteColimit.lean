@@ -57,16 +57,18 @@ presentation giving finite type.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace SymmetricAlgebra
+open scoped _root_.SymmetricAlgebra
 
 /-- **A quotient of a symmetric algebra in which the images of a generating set of the module
 are integral is integral.**  The elements of `Sym_R(M)` whose image is integral form a
@@ -76,13 +78,13 @@ theorem isIntegral_comp_algebraMap_of_surjective {R M Q : Type*} [CommRing R] [A
     [Module R M] [CommRing Q] (θ : SymmetricAlgebra R M →+* Q) (hθ : Function.Surjective θ)
     (s : Set M) (hs : Submodule.span R s = ⊤)
     (hint : ∀ m ∈ s,
-      (θ.comp (algebraMap R (SymmetricAlgebra R M))).IsIntegralElem (θ (ι R M m))) :
+      (θ.comp (algebraMap R (SymmetricAlgebra R M))).IsIntegralElem (θ (_root_.SymmetricAlgebra.ι R M m))) :
     (θ.comp (algebraMap R (SymmetricAlgebra R M))).IsIntegral := by
   let : Algebra R Q := (θ.comp (algebraMap R (SymmetricAlgebra R M))).toAlgebra
   let θ' : SymmetricAlgebra R M →ₐ[R] Q := { θ with commutes' := fun _ => rfl }
-  have hM : ∀ m : M, IsIntegral R (θ (ι R M m)) := by
+  have hM : ∀ m : M, IsIntegral R (θ (_root_.SymmetricAlgebra.ι R M m)) := by
     have hle : Submodule.span R s ≤
-        (integralClosure R Q).toSubmodule.comap (θ'.toLinearMap ∘ₗ ι R M) :=
+        (integralClosure R Q).toSubmodule.comap (θ'.toLinearMap ∘ₗ _root_.SymmetricAlgebra.ι R M) :=
       Submodule.span_le.2 fun m hm => hint m hm
     intro m
     exact hle (hs ▸ Submodule.mem_top)
@@ -100,8 +102,9 @@ theorem isIntegral_comp_algebraMap_of_surjective {R M Q : Type*} [CommRing R] [A
 end SymmetricAlgebra
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
 
 namespace AlgebraSheaf
@@ -120,7 +123,7 @@ descends along a jointly faithfully flat finite family of affine charts each of 
 member of the family, by `AlgebraicGeometry.Space.module_finite_sections_of_coversTop`. -/
 theorem isFinite_of_coversTop {A : AlgebraSheaf.{u, u} B S hS F hF} (hA : A.IsQuasicoherent)
     {ι : Type*} {Y : ι → SmallEtale B S hS F}
-    (hY : ∀ i, IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
+    (hY : ∀ i, AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj (Y i)))
     (hcov : (SmallEtale.topology B S hS F).CoversTop Y)
     (hfin : ∀ i, RingHom.Finite (A.algebraMap (op (Y i)))) : A.IsFinite := fun V hV =>
   (finite_algebraMap_iff_module_finite A V).2 <|
@@ -139,12 +142,12 @@ variable {𝒜 : AlgebraSheaf.{u, u} B S hS F hF} {K : Type u} [SmallCategory K]
 /-- Modules of finite presentation are quasi-coherent and of finite presentation on the site. -/
 private theorem isQuasicoherentOnSite_and_isFinitePresentationOnSite
     (hfp : ∀ k, (D.obj k).IsFinitePresentation) :
-    (∀ k, (D.obj k).IsQuasicoherentOnSite) ∧
+    (∀ k, (SheafOfModules.IsQuasicoherentOnSite (D.obj k))) ∧
       ∀ k, SheafOfModules.IsFinitePresentationOnSite (D.obj k) :=
   ⟨fun k =>
     have := hfp k
     Stacks.SheafOfModules.isQuasicoherentOnSite_of_isFinitePresentation (D.obj k),
-  fun k => SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k) (h := hfp k)⟩
+  fun k => Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k) (h := hfp k)⟩
 
 /-- **Every member of the system `(k, E) ↦ Sym(F_k)/(E)` lies under a finite one with the same
 `k`.**  Here `𝒜` is an integral quasi-coherent algebra and `U` an affine étale chart covering the
@@ -158,10 +161,10 @@ submodules of `J_k` makes `Sym(F_k)/(E')` integral over `U`; finite presentation
 so it is finite over `U`, and hence over every affine chart. -/
 theorem exists_le_isFinite (hfp : ∀ k, (D.obj k).IsFinitePresentation)
     (h𝒜 : 𝒜.IsQuasicoherent) (hint : 𝒜.IsIntegral)
-    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G)))
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hcov : (SmallEtale.topology B S hS F).CoversTop fun _ : PUnit.{u + 2} => U)
     (k : K) (E₀ : FiniteTypeQuasicoherentSubobject B S hS F hF (J φ k)) :
     ∃ (E : FiniteTypeQuasicoherentSubobject B S hS F hF (J φ k)) (_ : E₀ ⟶ E),
@@ -262,10 +265,10 @@ theorem jmap_id (k : K) : jmap φ (𝟙 k) = 𝟙 (J φ k) := by
 `AlgebraicGeometry.Space.FPAlgColim.exists_le_isFinite` at the same `k`. -/
 theorem exists_hom_isFinite (hfp : ∀ k, (D.obj k).IsFinitePresentation)
     (h𝒜 : 𝒜.IsQuasicoherent) (hint : 𝒜.IsIntegral)
-    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G)))
     {U : SmallEtale B S hS F}
-    (hU : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (hU : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hcov : (SmallEtale.topology B S hS F).CoversTop fun _ : PUnit.{u + 2} => U)
     (i : Idx φ) : ∃ (j : Idx φ) (_ : i ⟶ j), ((diagram φ).obj j).IsFinite := by
   obtain ⟨E, h, hE⟩ := exists_le_isFinite hfp h𝒜 hint h0829 hU hcov i.k i.E
@@ -292,7 +295,7 @@ theorem exists_directed_isColimit_isFinite_isFinitePresentation_of_presentation
     {D : K ⥤ Modules.{u, u} B S hS F hF}
     (φ : D ⟶ (Functor.const K).obj (AlgebraSheaf.underlyingModule 𝒜))
     (hfp : ∀ k, (D.obj k).IsFinitePresentation) (hc : IsColimit (Cocone.mk _ φ))
-    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, G.IsQuasicoherentOnSite →
+    (h0829 : ∀ G : Modules.{u, u} B S hS F hF, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS F hF G))) :
     ∃ (I : Type u) (_ : Preorder I) (_ : Nonempty I) (_ : IsDirected I (· ≤ ·))
       (E : I ⥤ AlgebraSheaf.{u, u} B S hS F hF) (t : E ⟶ (Functor.const I).obj 𝒜)
@@ -335,7 +338,7 @@ The colimit assertion of Stacks 0829, which clause (2) uses on the kernels `J_k`
 theorem isFiltered_isColimit_finiteSubalgebra_and_exists_directed_finite_of_presentation
     (Y : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS Y.obj)
     (hqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj)
-    (h07V9 : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, G.IsQuasicoherentOnSite →
+    (h07V9 : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite G) →
       ∃ (K : Type u) (inst : SmallCategory K),
         let _ := inst
         ∃ (_ : IsFiltered K) (D : K ⥤ Modules.{u, u} B S hS Y.obj Y.property)
@@ -349,7 +352,7 @@ theorem isFiltered_isColimit_finiteSubalgebra_and_exists_directed_finite_of_pres
         (D : I ⥤ AlgebraSheaf.{u, u} B S hS Y.obj Y.property) (t : D ⟶ (Functor.const I).obj A)
         (_ : IsColimit (Cocone.mk A t)),
         ∀ i, (D.obj i).IsQuasicoherent ∧ (D.obj i).IsFinite ∧ (D.obj i).IsFinitePresentation := by
-  have h0829 : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, G.IsQuasicoherentOnSite →
+  have h0829 : ∀ G : Modules.{u, u} B S hS Y.obj Y.property, (SheafOfModules.IsQuasicoherentOnSite G) →
       Nonempty (IsColimit (finiteTypeQuasicoherentSubobjectCocone B S hS Y.obj Y.property G)) :=
     fun G hG => by
       have := hG
@@ -357,7 +360,7 @@ theorem isFiltered_isColimit_finiteSubalgebra_and_exists_directed_finite_of_pres
         B.contains_terminal hqc hqs (fun _ _ G' hG' => ?_) G⟩
       obtain ⟨K, inst, hK, D, φ, hfp, hc⟩ := h07V9 G' hG'
       exact ⟨K, inst, hK, D, φ, fun k =>
-        SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k)
+        Root.SheafOfModules.isFinitePresentationOnSite_of_isFinitePresentation (D.obj k)
           (h := hfp k), hc⟩
   obtain ⟨K, inst, hK, D, φ, hfp, ⟨hc⟩⟩ := h07V9 _ hA
   let _ := inst
@@ -370,3 +373,4 @@ theorem isFiltered_isColimit_finiteSubalgebra_and_exists_directed_finite_of_pres
 end AlgebraicGeometry.Space
 
 end
+end Stacks

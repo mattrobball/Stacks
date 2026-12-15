@@ -60,11 +60,13 @@ The number of geometric branches of a *scheme* at a point is
 * [Stacks Project, Tag 0DQH](https://stacks.math.columbia.edu/tag/0DQH)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
@@ -81,19 +83,19 @@ theorem GermOfScheme.isSmoothLocal_geometricBranchCountEq (n : ℕ∞) :
     GermOfScheme.IsSmoothLocal (GermOfScheme.GeometricBranchCountEq.{u} n) := by
   intro X Y f hf
   obtain ⟨g, -, hg⟩ := hf
-  have : Smooth g.hom := hg
-  have : Smooth (Scheme.Opens.ι g.source) := inferInstance
-  have h := (numberOfGeometricBranches_eq_of_smooth (Scheme.Opens.ι g.source)
+  have : AlgebraicGeometry.Smooth g.hom := hg
+  have : AlgebraicGeometry.Smooth (AlgebraicGeometry.Scheme.Opens.ι g.source) := inferInstance
+  have h := (numberOfGeometricBranches_eq_of_smooth (AlgebraicGeometry.Scheme.Opens.ι g.source)
       ⟨X.point, g.mem_source⟩).symm.trans
     (numberOfGeometricBranches_eq_of_smooth g.hom ⟨X.point, g.mem_source⟩)
-  rw [show Scheme.Opens.ι g.source ⟨X.point, g.mem_source⟩ = X.point from rfl, g.map_point] at h
+  rw [show AlgebraicGeometry.Scheme.Opens.ι g.source ⟨X.point, g.mem_source⟩ = X.point from rfl, g.map_point] at h
   change (numberOfGeometricBranches Y.scheme Y.point = n) ↔
     (numberOfGeometricBranches X.scheme X.point = n)
   rw [h]
 
 namespace Stack
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (x : points B S hS 𝒳.val.val 𝒳.val.property)
 
 /-- At most one natural number is the number of geometric branches on a smooth scheme chart
@@ -177,3 +179,4 @@ end Stack
 end AlgebraicGeometry
 
 end
+end Stacks

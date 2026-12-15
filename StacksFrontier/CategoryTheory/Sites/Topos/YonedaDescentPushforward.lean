@@ -72,9 +72,10 @@ stalks, and this file is its step (6).
 * [Stacks Project, Tag 04HR](https://stacks.math.columbia.edu/tag/04HR)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe v u₁ u₂ u₃
 
@@ -239,3 +240,4 @@ def pushforwardIsoOfInverseImageYonedaIso
 end MorphismOfTopoi
 
 end
+end Stacks

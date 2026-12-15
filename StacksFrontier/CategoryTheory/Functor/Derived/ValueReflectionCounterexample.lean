@@ -69,9 +69,10 @@ field does not fire; every statement below therefore goes through
 `CategoryTheory.SingleObjWithZero.hom`, with `hom_ext` for equality of morphisms.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
@@ -342,8 +343,8 @@ being zero objects — while that of `xSystem` is defined at no object at all: n
 morphism `X ^ k` of the system vanishes, while every one of them is killed by the constant
 coefficient. -/
 theorem isRightDerivable_comp_and_not_isRightDerivable :
-    (xSystem ⋙ constantCoeffFunctor).IsRightDerivable ⊤ ∧
-      ¬ xSystem.IsRightDerivable (⊤ : MorphismProperty ℕ) :=
+    (Functor.IsRightDerivable (xSystem ⋙ constantCoeffFunctor)) ⊤ ∧
+      ¬ (Functor.IsRightDerivable xSystem (⊤ : MorphismProperty ℕ)) :=
   Functor.isRightDerivable_comp_and_not_isRightDerivable_of_map_eq_zero xSystem
     constantCoeffFunctor
     (fun {n m} f h => by
@@ -368,7 +369,7 @@ theorem exists_conservative_not_reflecting_isRightDerivable :
       (_ : HasZeroMorphisms D') (_ : HasZeroObject D') (_ : IsIdempotentComplete D')
       (_ : HasZeroMorphisms D'') (_ : HasZeroObject D'') (F : ℕ ⥤ D') (U : D' ⥤ D'')
       (_ : U.PreservesZeroMorphisms) (_ : U.ReflectsIsomorphisms),
-      (F ⋙ U).IsRightDerivable ⊤ ∧ ¬ F.IsRightDerivable (⊤ : MorphismProperty ℕ) :=
+      (Functor.IsRightDerivable (F ⋙ U)) ⊤ ∧ ¬ (Functor.IsRightDerivable F (⊤ : MorphismProperty ℕ)) :=
   ⟨SingleObjWithZero (PowerSeries ℤ), inferInstance, SingleObjWithZero ℤ, inferInstance,
     inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, xSystem,
     constantCoeffFunctor, inferInstance, inferInstance,
@@ -379,3 +380,4 @@ end SingleObjWithZero
 end CategoryTheory
 
 end
+end Stacks

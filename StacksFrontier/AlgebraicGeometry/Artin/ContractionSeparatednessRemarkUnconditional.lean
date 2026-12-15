@@ -40,17 +40,19 @@ prove this here"). They are recorded in `errata.md` (no proof in Stacks).
 * [Stacks Project, Tag 0GIC](https://stacks.math.columbia.edu/tag/0GIC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Artin.ContractionSituation
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (c : ContractionSituation B S hS)
 
 /-- **Stacks 0GIC.** In the situation of Stacks 0GH8, with the local rings of `S` at its finite
@@ -82,7 +84,7 @@ theorem separatednessRemark
         (s : Solution c X), Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ) ∧
       (Space.IsSeparated B S hS (terminal.from c.X') → ∃ (X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
         (s : Solution c X), Set.range (Space.pointsMap B S hS s.U.toFunctor s.U.ι) = s.Tᶜ) := by
-  have hsol : ∀ {V : Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
+  have hsol : ∀ {V : AlgebraicGeometry.Scheme.{u}} {hV : B.Contains V} (c' : ContractionSituation B V hV),
       (∀ v : V, IsFiniteTypePoint v → IsGRing (V.presheaf.stalk v)) →
       Space.IsSeparated B V hV (terminal.from c'.X') →
       FormalSpace.IsSeparatedMorphism B V hV (terminal.from c'.W) →
@@ -106,3 +108,4 @@ theorem separatednessRemark
 end AlgebraicGeometry.Artin.ContractionSituation
 
 end
+end Stacks

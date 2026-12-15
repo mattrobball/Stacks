@@ -60,9 +60,10 @@ the restricted quantifier be carried through. Nothing else in the chain sees the
 * [Stacks Project, Tag 01GE](https://stacks.math.columbia.edu/tag/01GE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.Cohomology.CohomologyPresheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.Cohomology.CohomologyPresheaf
 
 universe u
 
@@ -227,3 +228,4 @@ theorem inverseImageAcyclicAgainstResolutionConeFreeYoneda_of_quasiIso_lowerShri
 end CategoryTheory.SimplicialSiteSituation.Augmentation
 
 end
+end Stacks

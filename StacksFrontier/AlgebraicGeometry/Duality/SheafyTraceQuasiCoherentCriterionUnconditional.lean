@@ -113,8 +113,8 @@ theorem sheafyTrace_quasiCoherent_criteria (L : quasiCoherentDerivedCategory X)
               (((Stacks.SheafOfModules.derivedSheafHom X.sheaf).obj (op L.obj)).obj
                 ((twistedInverseImage f
                   (StandardModel.isQuasicoherent_homology_derivedPushforward f)).obj K).obj))) ∧
-    (RingedSpace.IsPerfect (X := X.toRingedSpace) L.obj →
-      RingedSpace.IsPerfect (X := Y.toRingedSpace)
+    (AlgebraicGeometry.RingedSpace.IsPerfect (X := X.toRingedSpace) L.obj →
+      AlgebraicGeometry.RingedSpace.IsPerfect (X := Y.toRingedSpace)
         ((quasiCoherentDerivedPushforward f
           (StandardModel.isQuasicoherent_homology_derivedPushforward f)).obj L).obj →
       IsIso (sheafyTrace f
@@ -124,8 +124,8 @@ theorem sheafyTrace_quasiCoherent_criteria (L : quasiCoherentDerivedCategory X)
         (twistedInverseImageAdjunction f
           (StandardModel.isQuasicoherent_homology_derivedPushforward f)) L K)) ∧
     (DerivedCategoryB.IsBoundedBelow K.obj →
-      RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.obj →
-      RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := X.toRingedSpace) L.obj →
+      AlgebraicGeometry.RingedSpace.IsPseudoCoherent (X := Y.toRingedSpace)
         ((quasiCoherentDerivedPushforward f
           (StandardModel.isQuasicoherent_homology_derivedPushforward f)).obj L).obj →
       IsIso (sheafyTrace f

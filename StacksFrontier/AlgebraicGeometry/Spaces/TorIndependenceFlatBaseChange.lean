@@ -96,13 +96,15 @@ isomorphism of Stacks 021U, and Stacks 0CTA concludes about the comparison morph
 * [Stacks Project, Tag 021U](https://stacks.math.columbia.edu/tag/021U)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-! ### Two cartesian squares of a fibre product of base changes -/
 
@@ -265,7 +267,7 @@ private lemma isPullback_productChartFibre
       · rw [Category.assoc, hq₂]
         exact hQz.lift_snd _ _ _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves on `BigFppfOver B S hS`, given directly: instance search for them
 times out under Lean v4.35.0. -/
@@ -344,7 +346,7 @@ private theorem isEtale_isSurjective_productChart
     {B' X' Y' P' : AlgebraicSpaces B S hS} {x : X' ⟶ B'} {y : Y' ⟶ B'}
     {p'X : P' ⟶ X'} {p'Y : P' ⟶ Y'} (sqP' : IsPullback p'X.hom p'Y.hom x.hom y.hom)
     {W₀ U₀ V₀ C₀ : BigFppfOver B S hS} {w : yoneda.obj W₀ ⟶ B'.obj}
-    {u : yoneda.obj U₀ ⟶ pullback x.hom w} {v : yoneda.obj V₀ ⟶ pullback y.hom w}
+    {u : yoneda.obj U₀ ⟶ Limits.pullback x.hom w} {v : yoneda.obj V₀ ⟶ Limits.pullback y.hom w}
     {cToU : C₀ ⟶ U₀} {cToV : C₀ ⟶ V₀}
     (hcPB : IsPullback (yoneda.map cToU) (yoneda.map cToV)
       (u ≫ pullback.snd x.hom w) (v ≫ pullback.snd y.hom w))
@@ -352,26 +354,26 @@ private theorem isEtale_isSurjective_productChart
     (hc₁ : cChart ≫ p'X.hom = yoneda.map cToU ≫ u ≫ pullback.fst x.hom w)
     (hc₂ : cChart ≫ p'Y.hom = yoneda.map cToV ≫ v ≫ pullback.fst y.hom w)
     (hwE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (hwS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf w)
     (huE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     (huS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf u)
     (hvE : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v)
     (hvS : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf v) :
     IsEtale B S hS cChart ∧ IsSurjective B S hS cChart := by
   let : MorphismProperty.IsStableUnderComposition
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     refine ⟨?_⟩
     intro X₁ Y₁ Z₁ f g hf hg
     let : AlgebraicGeometry.Surjective f := hf
@@ -379,17 +381,17 @@ private theorem isEtale_isSurjective_productChart
     infer_instance
   let T := BigFppfOver.toScheme B S hS
   let PE := (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
   let PS := (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T).presheaf
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
   let : PE.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   let : PS.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   let : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         T).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (F := T)
   let : (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
         T).IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage (F := T)
   let : PE.IsStableUnderComposition := MorphismProperty.relative_isStableUnderComposition _
@@ -418,7 +420,7 @@ public theorem exists_etaleChart_square_flat
       IsEtale B S hS cF ∧ yoneda.map h ≫ cG = cF ≫ f ∧
         AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map h) := by
   have hV₀ : IsAlgebraicSpace B S hS (yoneda.obj V₀) := isAlgebraicSpace_yoneda B S hS V₀
-  have hQ : IsAlgebraicSpace B S hS (pullback f cG) :=
+  have hQ : IsAlgebraicSpace B S hS (Limits.pullback f cG) :=
     isAlgebraicSpace_pullback B S hS f cG hF hV₀ hG
   obtain ⟨U₀, α, _, hαE⟩ := hQ.exists_atlas
   have hfstE : IsEtale B S hS (pullback.fst f cG) :=
@@ -459,13 +461,13 @@ public theorem torIndependent_schemeCharts_of_isFlat
     (hcY' : IsEtale B S hS cY') (hcZ' : IsEtale B S hS cZ')
     (hsqY : yoneda.map yV ≫ cB' = cY' ≫ y.hom)
     (hsqZ : yoneda.map zxT ≫ cX' = cZ' ≫ zx.hom)
-    {Ws : Scheme.{u}} (s : Ws ⟶ (BigFppfOver.toScheme B S hS).obj W'₀) :
-    ∃ (pp : pullback (pullback.snd ((BigFppfOver.toScheme B S hS).map xU) s)
+    {Ws : AlgebraicGeometry.Scheme.{u}} (s : Ws ⟶ (BigFppfOver.toScheme B S hS).obj W'₀) :
+    ∃ (pp : Limits.pullback (pullback.snd ((BigFppfOver.toScheme B S hS).map xU) s)
           (pullback.snd ((BigFppfOver.toScheme B S hS).map yV) s) ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map xU)
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map xU)
           ((BigFppfOver.toScheme B S hS).map yV))
       (zz : (BigFppfOver.toScheme B S hS).obj T'₀ ⟶
-        pullback ((BigFppfOver.toScheme B S hS).map xU)
+        Limits.pullback ((BigFppfOver.toScheme B S hS).map xU)
           ((BigFppfOver.toScheme B S hS).map yV)),
       pp ≫ pullback.fst ((BigFppfOver.toScheme B S hS).map xU)
             ((BigFppfOver.toScheme B S hS).map yV) =
@@ -575,8 +577,8 @@ public theorem torIndependent_baseChange_product_of_isFlat
   have hbase : ∀ {M N : BigFppfOver B S hS} (f : M ⟶ N),
       T.map f ≫ B.inclusion.map (Over.hom N) = B.inclusion.map (Over.hom M) :=
     fun f => congrArg B.inclusion.map (Over.w f)
-  let Csite : BigFppfOver B S hS := pullback xsite ysite
-  let cLimitIso : T.obj Csite ≅ pullback (T.map xsite) (T.map ysite) :=
+  let Csite : BigFppfOver B S hS := Limits.pullback xsite ysite
+  let cLimitIso : T.obj Csite ≅ Limits.pullback (T.map xsite) (T.map ysite) :=
     ((IsPullback.of_hasPullback xsite ysite).map T).isoPullback
   have hcLimitFst : cLimitIso.hom ≫ pullback.fst (T.map xsite) (T.map ysite) =
       T.map (pullback.fst xsite ysite) :=
@@ -587,12 +589,12 @@ public theorem torIndependent_baseChange_product_of_isFlat
   have hCsize : (AlgebraicGeometry.schemeSizeBelow B.cutoff) (T.obj Csite) :=
     Csite.left.property
   have hCschemeSize :
-      (AlgebraicGeometry.schemeSizeBelow B.cutoff) (pullback (T.map xsite) (T.map ysite)) := by
-    change (pullback (T.map xsite) (T.map ysite)).size < B.cutoff
-    change (T.obj Csite).size < B.cutoff at hCsize
+      (AlgebraicGeometry.schemeSizeBelow B.cutoff) (Limits.pullback (T.map xsite) (T.map ysite)) := by
+    change (AlgebraicGeometry.Scheme.size (Limits.pullback (T.map xsite) (T.map ysite))) < B.cutoff
+    change (AlgebraicGeometry.Scheme.size (T.obj Csite)) < B.cutoff at hCsize
     rw [← Scheme.size_congr cLimitIso]
     exact hCsize
-  let Cscheme : B.Schemes := ⟨pullback (T.map xsite) (T.map ysite), hCschemeSize⟩
+  let Cscheme : B.Schemes := ⟨Limits.pullback (T.map xsite) (T.map ysite), hCschemeSize⟩
   let CschemeToS : Cscheme ⟶ B.obj hS := ObjectProperty.homMk
     (pullback.fst (T.map xsite) (T.map ysite) ≫ B.inclusion.map U₀.hom)
   let C : BigFppfOver B S hS := Over.mk CschemeToS
@@ -693,7 +695,7 @@ public theorem torIndependent_baseChange_product_of_isFlat
       hzsiteSnd]
   -- the chart `(U' ×_{W'} K) ×_K (V' ×_{W'} K)`
   let Pchart : BigFppfOver B S hS :=
-    pullback (pullback.snd xsite ssite) (pullback.snd ysite ssite)
+    Limits.pullback (pullback.snd xsite ssite) (pullback.snd ysite ssite)
   let pX : Pchart ⟶ U₀ :=
     pullback.fst (pullback.snd xsite ssite) (pullback.snd ysite ssite) ≫
       pullback.fst xsite ssite
@@ -718,7 +720,7 @@ public theorem torIndependent_baseChange_product_of_isFlat
   have hpCompat : pX ≫ xsite = pY ≫ ysite := by rw [hpX, hpY]
   have hpCompatT : T.map pX ≫ T.map xsite = T.map pY ≫ T.map ysite := by
     simpa only [Functor.map_comp] using congrArg T.map hpCompat
-  let pMap : T.obj Pchart ⟶ pullback (T.map xsite) (T.map ysite) :=
+  let pMap : T.obj Pchart ⟶ Limits.pullback (T.map xsite) (T.map ysite) :=
     pullback.lift (T.map pX) (T.map pY) hpCompatT
   let p : Pchart ⟶ C := Over.homMk (ObjectProperty.homMk pMap) (by
     apply ObjectProperty.hom_ext
@@ -852,7 +854,7 @@ public theorem torIndependent_baseChange_product_of_isFlat
   have heScheme : eScheme.hom ≫ T.map p = pp := by
     simp [eScheme, IsPullback.isoPullback_inv_fst]
   have hPsize : (AlgebraicGeometry.schemeSizeBelow B.cutoff)
-      (pullback (pullback.snd (T.map xsite) (T.map ssite))
+      (Limits.pullback (pullback.snd (T.map xsite) (T.map ssite))
         (pullback.snd (T.map ysite) (T.map ssite))) := by
     change _ < B.cutoff
     rw [Scheme.size_congr eScheme]
@@ -947,9 +949,9 @@ public theorem torIndependent_baseChange_product_of_isFlat
   have hpuPEtale : IsEtale B S hS puP.hom :=
     isEtale_of_isPullback B S hS puC puP cChartSpace pp' sqPU.flip hcChartEtale
   let PE := (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u}) T).presheaf
+    (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
   let PS := (MorphismProperty.inverseImage
-    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u}) T).presheaf
+    (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T).presheaf
   let : PE.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   let : PS.IsStableUnderBaseChange := MorphismProperty.relative_isStableUnderBaseChange _
   have hliftAE : PE liftA := PE.of_isPullback hAPB.flip hkE
@@ -994,3 +996,4 @@ public theorem torIndependent_baseChange_product_of_isFlat
 end AlgebraicGeometry.Space
 
 end
+end Stacks

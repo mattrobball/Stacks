@@ -66,19 +66,20 @@ The declarations below restate, under weaker hypotheses or at more general unive
 of this file whose statements are kept as they are above. Each carries the name of the declaration
 it generalizes with the suffix `_univ` (or `Univ` for a definition). -/
 
+namespace Stacks
 universe u u₁ u₂ v₁ v₂ v w vI wI vC uC uS uX uY uZ uD vX vY vZ vD
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Stack
 
 attribute [local implicit_reducible] Functor.Fiber Functor.Fiber.fiberInclusion
-  Functor.ChoiceOfPullbacks.sliceFunctor
+  CategoryTheory.Functor.ChoiceOfPullbacks.sliceFunctor
 
-attribute [local implicit_reducible] TwoFibreProductOver.reindex
-  TwoFibreProductOver.reindexSymm TwoFibreProductOver.fst
+attribute [local implicit_reducible] CategoryTheory.TwoFibreProductOver.reindex
+  CategoryTheory.TwoFibreProductOver.reindexSymm CategoryTheory.TwoFibreProductOver.fst
 
 -- The fibre of the reindexed 2-fibre product is given by a chain of definitions, and the
 -- components of one of its morphisms are typed through that chain; unification has to see
@@ -87,9 +88,9 @@ attribute [local implicit_reducible] TwoFibreProductOver.reindex
 private theorem algebraicSpaceMap_property_iff_of_sectionIso_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.RespectsIso]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)} (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (U : BigFppfOver B S hS)
     (y y' : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -97,11 +98,11 @@ private theorem algebraicSpaceMap_property_iff_of_sectionIso_univ
     (hα : ∀ W, 𝒴.val.p.IsHomLift (𝟙 ((Over.map U.hom).obj W)) (α.hom.app W))
     (F G : AlgebraicSpaces B U.left.obj U.left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        f.toFunctor) (PresheafOfCategories.discreteProjection F.obj))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection F.obj))
     (eG : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y'
-        f.toFunctor) (PresheafOfCategories.discreteProjection G.obj)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y'
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection G.obj)) :
     P (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor
         B U.left.obj S U.left.property hS U.hom).obj F)) ↔
@@ -128,9 +129,9 @@ private theorem overMap_left_comp_overMap_hom
 
 private theorem representedAlgebraicSpace_isPullback_of_sectionIso_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)} (f : 𝒳.val ⥤ᵇ 𝒴.val)
     {V U : BigFppfOver B S hS} (h : V ⟶ U)
     (yU : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -140,11 +141,11 @@ private theorem representedAlgebraicSpace_isPullback_of_sectionIso_univ
     (F : AlgebraicSpaces B U.left.obj U.left.property)
     (G : AlgebraicSpaces B V.left.obj V.left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p yU
-        f.toFunctor) (PresheafOfCategories.discreteProjection F.obj))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p yU
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection F.obj))
     (eG : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yV
-        f.toFunctor) (PresheafOfCategories.discreteProjection G.obj)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yV
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection G.obj)) :
     ∃ t, IsPullback t
       (algebraicSpaceMap B S hS V
         ((spacesOverSmallerBaseFunctor
@@ -155,9 +156,9 @@ private theorem representedAlgebraicSpace_isPullback_of_sectionIso_univ
       (ObjectProperty.homMk (yoneda.map h)) := by
   let e := composeEquivalenceOver (reverseEquivalenceOver (reindexEquivalenceOver a ha)) eG
   let e' : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map h.left ⋙ Over.map U.hom)
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map h.left ⋙ Over.map U.hom)
         𝒳.val.p 𝒴.val.p (Over.map h.left ⋙ yU) f.toFunctor)
-      (PresheafOfCategories.discreteProjection G.obj) := by
+      (CategoryTheory.PresheafOfCategories.discreteProjection G.obj) := by
     rw [overMap_left_comp_overMap_hom h]
     exact e
   let i := representedPresheafRestrictionIso (Over.map U.hom) 𝒳.val.p 𝒴.val.p
@@ -168,9 +169,9 @@ private theorem algebraicSpaceMap_property_of_sectionIso_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)} (f : 𝒳.val ⥤ᵇ 𝒴.val)
     {V U : BigFppfOver B S hS} (h : V ⟶ U)
     (yU : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
@@ -180,11 +181,11 @@ private theorem algebraicSpaceMap_property_of_sectionIso_univ
     (F : AlgebraicSpaces B U.left.obj U.left.property)
     (G : AlgebraicSpaces B V.left.obj V.left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p yU
-        f.toFunctor) (PresheafOfCategories.discreteProjection F.obj))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p yU
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection F.obj))
     (eG : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yV
-        f.toFunctor) (PresheafOfCategories.discreteProjection G.obj))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p yV
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection G.obj))
     (hF : P (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor
         B U.left.obj S U.left.property hS U.hom).obj F))) :
@@ -199,25 +200,25 @@ private theorem algebraicSpaceMap_property_of_cover_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, vI} B S hS)]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)} (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (U : BigFppfOver B S hS)
     (y : BigFppfOver B U.left.obj U.left.property ⥤ 𝒴.val.obj)
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : AlgebraicSpaces B U.left.obj U.left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        f.toFunctor) (PresheafOfCategories.discreteProjection F.obj))
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection F.obj))
     (I : Type vI) (V : I → BigFppfOver B S hS) (g : ∀ i, V i ⟶ U)
     (hcover : Space.Topology.fppf.IsCovering B S hS
       (fun i => yoneda.obj (V i)) (fun i => yoneda.map (g i)))
     (htest : ∀ i, ∃ G : AlgebraicSpaces B (V i).left.obj (V i).left.property,
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map (V i).hom) 𝒳.val.p 𝒴.val.p
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map (V i).hom) 𝒳.val.p 𝒴.val.p
           (Over.map (g i).left ⋙ y) f.toFunctor)
-        (PresheafOfCategories.discreteProjection G.obj)) ∧
+        (CategoryTheory.PresheafOfCategories.discreteProjection G.obj)) ∧
       P (algebraicSpaceMap B S hS (V i)
         ((spacesOverSmallerBaseFunctor
           B (V i).left.obj S (V i).left.property hS (V i).hom).obj G))) :
@@ -257,14 +258,14 @@ attribute [local instance] AffinePresentationData.partialOrder AffinePresentatio
 
 private theorem exists_fiberIso_pullback_of_limitPreserving_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS))
     (hlimit : IsLimitPreservingOverTerminal.{u, u, u} B S hS 𝒴)
     (I : Type u) [Category.{u} I] [IsCofiltered I]
     (D : I ⥤ BigAffineFppf B S hS) (c : Cone D)
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
     (x : 𝒴.val.p.Fiber ((BigAffineFppf.inclusion B S hS).obj c.pt))
-    (pullbacks : Functor.ChoiceOfPullbacks 𝒴.val.p) :
+    (pullbacks : CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p) :
     ∃ (i : I) (xi : 𝒴.val.p.Fiber
         ((BigAffineFppf.inclusion B S hS).obj (D.obj i))),
       Nonempty (x ≅ pullbacks.obj
@@ -289,7 +290,7 @@ private theorem exists_fiberIso_pullback_of_limitPreserving_univ
 
 private theorem exists_sectionIso_of_limitPreserving_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS))
     (hlimit : IsLimitPreservingOverTerminal.{u, u, u} B S hS 𝒴)
     (I : Type u) [Category.{u} I] [IsCofiltered I]
@@ -297,7 +298,7 @@ private theorem exists_sectionIso_of_limitPreserving_univ
     (hc : IsLimit ((BigAffineFppf.toScheme B S hS).mapCone c))
     (G : Over ((BigAffineFppf.inclusion B S hS).obj c.pt) ⥤ 𝒴.val.obj)
     (hG : G ⋙ 𝒴.val.p = Over.forget ((BigAffineFppf.inclusion B S hS).obj c.pt))
-    (pullbacks : Functor.ChoiceOfPullbacks 𝒴.val.p) :
+    (pullbacks : CategoryTheory.Functor.ChoiceOfPullbacks 𝒴.val.p) :
     ∃ (i : I) (x : 𝒴.val.p.Fiber
         ((BigAffineFppf.inclusion B S hS).obj (D.obj i)))
       (a : G ≅ Over.map
@@ -305,9 +306,9 @@ private theorem exists_sectionIso_of_limitPreserving_univ
           pullbacks.sliceFunctor x),
       ∀ W, 𝒴.val.p.IsHomLift (𝟙 W.left) (a.hom.app W) := by
   obtain ⟨i, x, ⟨e⟩⟩ := exists_fiberIso_pullback_of_limitPreserving_univ
-    B S hS 𝒴 hlimit I D c hc (Functor.ChoiceOfPullbacks.sliceObj G hG) pullbacks
+    B S hS 𝒴 hlimit I D c hc (CategoryTheory.Functor.ChoiceOfPullbacks.sliceObj G hG) pullbacks
   exact ⟨i, x, exists_sectionIso_of_fiberIso 𝒴.val.p
-    (CatFiberedInGroupoids.isFiberedInGroupoids 𝒴) pullbacks
+    (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒴) pullbacks
     ((BigAffineFppf.inclusion B S hS).map (c.π.app i)) G hG x e⟩
 
 -- The comparison isomorphism is transported along the iterated-slice equivalence, so the
@@ -315,7 +316,7 @@ private theorem exists_sectionIso_of_limitPreserving_univ
 
 private theorem exists_sectionIso_of_limitPreserving_smallerBase_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS))
     (hlimit : IsLimitPreservingOverTerminal.{u, u, u} B S hS 𝒴)
     (I : Type u) [Category.{u} I] [IsCofiltered I]
@@ -337,8 +338,8 @@ private theorem exists_sectionIso_of_limitPreserving_smallerBase_univ
           (a.hom.app W) := by
   let U := (BigAffineFppf.inclusion B S hS).obj c.pt
   let : 𝒴.val.p.IsFibered :=
-    (CatFiberedInGroupoids.isFiberedInGroupoids 𝒴).isFibered
-  let pullbacks := Functor.chosenPullbacks 𝒴.val.p
+    (CategoryTheory.CatFiberedInGroupoids.isFiberedInGroupoids 𝒴).isFibered
+  let pullbacks := CategoryTheory.Functor.chosenPullbacks 𝒴.val.p
   have hG : (Over.iteratedSliceForward U ⋙ y) ⋙ 𝒴.val.p = Over.forget U := by
     rw [Functor.assoc, hy]
     exact iteratedSliceForward_overMap_eq_forget B U
@@ -357,9 +358,9 @@ private theorem exists_representative_with_property_at_affine_finitePresentation
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -371,9 +372,9 @@ private theorem exists_representative_with_property_at_affine_finitePresentation
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
             f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor
             B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
@@ -383,9 +384,9 @@ private theorem exists_representative_with_property_at_affine_finitePresentation
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom) :
     ∃ (F : AlgebraicSpaces B U.left.obj U.left.property),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
-        (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
           f.toFunctor)
-        (PresheafOfCategories.discreteProjection F.obj)) ∧
+        (CategoryTheory.PresheafOfCategories.discreteProjection F.obj)) ∧
       P (algebraicSpaceMap B S hS U
         ((spacesOverSmallerBaseFunctor
           B U.left.obj S U.left.property hS U.hom).obj F)) := by
@@ -397,9 +398,9 @@ private theorem represented_property_of_affine_stage_univ
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -411,9 +412,9 @@ private theorem represented_property_of_affine_stage_univ
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
             f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor
             B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
@@ -427,8 +428,8 @@ private theorem represented_property_of_affine_stage_univ
     (ha : ∀ W, 𝒴.val.p.IsHomLift (𝟙 ((Over.map U.hom).obj W)) (a.hom.app W))
     (F : AlgebraicSpaces B U.left.obj U.left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p yU
-        f.toFunctor) (PresheafOfCategories.discreteProjection F.obj)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p yU
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection F.obj)) :
     P (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor
         B U.left.obj S U.left.property hS U.hom).obj F)) := by
@@ -443,9 +444,9 @@ private theorem represented_property_of_affine_presentation_univ
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -458,9 +459,9 @@ private theorem represented_property_of_affine_presentation_univ
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
             f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor
             B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
@@ -483,11 +484,11 @@ private theorem represented_property_of_affine_presentation_univ
       ((BigAffineFppf.inclusion B S hS).obj
         (affinePresentation_siteConeOver B hR S hS g hA D).pt).left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map
         ((BigAffineFppf.inclusion B S hS).obj
           (affinePresentation_siteConeOver B hR S hS g hA D).pt).hom)
         𝒳.val.p 𝒴.val.p y f.toFunctor)
-      (PresheafOfCategories.discreteProjection F.obj)) :
+      (CategoryTheory.PresheafOfCategories.discreteProjection F.obj)) :
     P (algebraicSpaceMap B S hS
       ((BigAffineFppf.inclusion B S hS).obj
         (affinePresentation_siteConeOver B hR S hS g hA D).pt)
@@ -513,7 +514,7 @@ private theorem represented_property_of_affine_presentation_univ
 
 private theorem limitPreserving_small_univ
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    (𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS))
     (h : IsLimitPreservingOverTerminal.{u, max u vI, max u wI} B S hS 𝒴) :
     IsLimitPreservingOverTerminal.{u, u, u} B S hS 𝒴 := by
@@ -536,9 +537,9 @@ private theorem represented_property_of_affine_chart_univ
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage B S hS)]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -551,9 +552,9 @@ private theorem represented_property_of_affine_chart_univ
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
             f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor
             B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)))
@@ -565,8 +566,8 @@ private theorem represented_property_of_affine_chart_univ
     (hy : y ⋙ 𝒴.val.p = Over.map U.hom)
     (F : AlgebraicSpaces B U.left.obj U.left.property)
     (eF : StacksRepresentableCFG.EquivalenceOver
-      (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
-        f.toFunctor) (PresheafOfCategories.discreteProjection F.obj)) :
+      (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+        f.toFunctor) (CategoryTheory.PresheafOfCategories.discreteProjection F.obj)) :
     P (algebraicSpaceMap B S hS U
       ((spacesOverSmallerBaseFunctor
         B U.left.obj S U.left.property hS U.hom).obj F)) := by
@@ -596,9 +597,9 @@ public theorem hasRelativeProperty_of_affine_locallyOfFinitePresentation_univ
     (P : MorphismProperty (AlgebraicSpaces B S hS))
     [P.IsStableUnderBaseChange]
     [P.IsLocalAtTarget (Space.Topology.fppf.precoverage.{u, u} B S hS)]
-    {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w}
+    {𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, v, u + 1, w}
       (BigFppfOver B S hS)}
-    {𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
+    {𝒴 : CategoryTheory.CatFiberedInGroupoids.{u, v₁, u + 1, v₂}
       (BigFppfOver B S hS)}
     (f : 𝒳.val ⥤ᵇ 𝒴.val)
     (hf : IsRepresentableByAlgebraicSpaces B S hS f)
@@ -611,9 +612,9 @@ public theorem hasRelativeProperty_of_affine_locallyOfFinitePresentation_univ
         (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
         (hF : IsAlgebraicSpace B U.left.obj U.left.property F),
         Nonempty (StacksRepresentableCFG.EquivalenceOver
-          (TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
+          (CategoryTheory.TwoFibreProductOver.fst (Over.map U.hom) 𝒳.val.p 𝒴.val.p y
             f.toFunctor)
-          (presheafOfCategories (F ⋙ typeToCat)).p) →
+          (CategoryTheory.presheafOfCategories (F ⋙ typeToCat)).p) →
         P (algebraicSpaceMap B S hS U
           ((spacesOverSmallerBaseFunctor
             B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩))) :
@@ -661,3 +662,4 @@ public theorem hasRelativeProperty_of_affine_locallyOfFinitePresentation_univ
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -75,13 +75,15 @@ the image of `CategoryTheory.SmallModel`.
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe v v₁ v₂ u₁ u₂ r
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace PresheafOfModules
+open scoped _root_.PresheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [EssentiallySmall.{v} C] [LocallySmall.{v} D]
@@ -94,19 +96,19 @@ locally small in that universe. Instance, so that `PresheafOfModules.pullback φ
 hypothesis. -/
 @[stacks 03D6 "part (2), presheaves of modules over an essentially small site"]
 instance isRightAdjoint_pushforward_of_essentiallySmall :
-    (pushforward.{v} φ).IsRightAdjoint := by
-  have h : ∀ M, RegularEpi ((freeAdjunction S).counit.app M) := fun _ ↦ regularEpiOfEpi _
+    (PresheafOfModules.pushforward.{v} φ).IsRightAdjoint := by
+  have h : ∀ M, RegularEpi ((PresheafOfModules.freeAdjunction S).counit.app M) := fun _ ↦ regularEpiOfEpi _
   let _ : ∀ P : Cᵒᵖ ⥤ Type v, F.op.HasPointwiseLeftKanExtension P := fun _ Y ↦ by
     let _ := hasColimitsOfShape_of_essentiallySmall.{v} (CostructuredArrow F.op Y) (Type v)
     infer_instance
   let _ := (F.op.lanAdjunction (Type v)).isRightAdjoint
-  let _ := (freeAdjunction R).isRightAdjoint
-  have _ : (pushforward.{v} φ ⋙ (toPresheaf S ⋙
+  let _ := (PresheafOfModules.freeAdjunction R).isRightAdjoint
+  have _ : (PresheafOfModules.pushforward.{v} φ ⋙ (PresheafOfModules.toPresheaf S ⋙
       (Functor.whiskeringRight _ _ _).obj (forget Ab))).IsRightAdjoint :=
     Functor.isRightAdjoint_of_iso (Iso.refl
-      ((toPresheaf R ⋙ (Functor.whiskeringRight _ _ _).obj (forget Ab)) ⋙
+      ((PresheafOfModules.toPresheaf R ⋙ (Functor.whiskeringRight _ _ _).obj (forget Ab)) ⋙
         (Functor.whiskeringLeft _ _ (Type v)).obj F.op))
-  exact isRightAdjoint_triangle_lift _ (freeAdjunction S) h
+  exact isRightAdjoint_triangle_lift _ (PresheafOfModules.freeAdjunction S) h
 
 section UnivLE
 
@@ -127,7 +129,7 @@ freed: the sections of a presheaf of modules may live above the universe of the 
 what the structure sheaf of a site of algebraic geometry together with a module of larger
 sections requires. -/
 instance isRightAdjoint_pushforward_of_essentiallySmall_univLE :
-    (pushforward.{v} φ).IsRightAdjoint :=
+    (PresheafOfModules.pushforward.{v} φ).IsRightAdjoint :=
   Functor.isRightAdjoint_of_leftAdjointObjIsDefined_eq_top
     (pullbackObjIsDefined_eq_top_of_family.{v} φ
       (ι := fun U : SmallModel C ↦ (equivSmallModel C).inverse.obj U)
@@ -139,6 +141,7 @@ end UnivLE
 end PresheafOfModules
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   [EssentiallySmall.{v} C] [LocallySmall.{v} D]
@@ -162,8 +165,8 @@ as soon as the source site is essentially small in the universe of the sheaves o
 the module sections. This is the existence half of the lower shriek for modules. -/
 @[stacks 03D6 "part (2), sheaves of modules over an essentially small site"]
 instance pushforward_isRightAdjoint_of_essentiallySmall :
-    (pushforward.{v} φ).IsRightAdjoint :=
-  (PullbackConstruction.adjunction.{v} φ).isRightAdjoint
+    (SheafOfModules.pushforward.{v} φ).IsRightAdjoint :=
+  (SheafOfModules.PullbackConstruction.adjunction.{v} φ).isRightAdjoint
 
 section UnivLE
 
@@ -198,11 +201,12 @@ along the functor `u_X : X_étale ⥤ 𝒳` of Stacks 073M, whose structure shea
 in the universe `u` of the schemes while the module universe has to be enlarged; see
 `AlgebraicGeometry.Space.isRightAdjoint_moduleRestriction`. -/
 instance pushforward_isRightAdjoint_of_essentiallySmall_univLE :
-    (pushforward.{v} φ).IsRightAdjoint :=
-  (PullbackConstruction.adjunction.{v} φ).isRightAdjoint
+    (SheafOfModules.pushforward.{v} φ).IsRightAdjoint :=
+  (SheafOfModules.PullbackConstruction.adjunction.{v} φ).isRightAdjoint
 
 end UnivLE
 
 end SheafOfModules
 
 end
+end Stacks

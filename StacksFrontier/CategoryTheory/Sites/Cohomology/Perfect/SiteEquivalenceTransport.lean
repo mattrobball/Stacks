@@ -43,13 +43,15 @@ The transported unit of each slice is identified with the unit by Mathlib's
 * [Stacks Project, Tag 08FT](https://stacks.math.columbia.edu/tag/08FT)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v w dX dY
 
 namespace AlgebraicGeometry.RingedSite
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.SheafOfModules.InternalHom
 
@@ -211,3 +213,4 @@ theorem isPseudoCoherentFrom_pushforward_of_siteEquivalence
 end AlgebraicGeometry.RingedSite
 
 end
+end Stacks

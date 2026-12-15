@@ -43,11 +43,13 @@ localizations `S → S_q`.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits IsLocalRing
+namespace Stacks
+open CategoryTheory CategoryTheory.Limits _root_.IsLocalRing
 
 universe u
 
 namespace Ideal
+open scoped _root_.Ideal
 
 variable {R : Type u} [CommRing R] (p : Ideal R) [p.IsPrime]
 
@@ -123,6 +125,7 @@ end EtaleNeighborhood
 end Ideal
 
 namespace Ideal.EtaleNeighborhood
+open scoped _root_.Ideal
 
 variable {R : Type u} [CommRing R] {p : Ideal R} [p.IsPrime]
 
@@ -187,46 +190,46 @@ end Ideal.EtaleNeighborhood
 
 namespace IsLocalRing.IsHenselization
 
-open Ideal
+open Ideal _root_.Ideal
 
 variable {R : Type u} [CommRing R] {p : Ideal R} [p.IsPrime] {Rh : Type u} [CommRing Rh]
   [IsLocalRing Rh] [Algebra R Rh] [Algebra (Localization.AtPrime p) Rh]
   [IsScalarTower R (Localization.AtPrime p) Rh]
-  [IsHenselization (Localization.AtPrime p) (ResidueField (Localization.AtPrime p)) Rh]
+  [IsHenselization (Localization.AtPrime p) (_root_.IsLocalRing.ResidueField (Localization.AtPrime p)) Rh]
   [IsLocalHom (algebraMap (Localization.AtPrime p) Rh)]
 
 omit [IsLocalRing Rh] [IsHenselization (Localization.AtPrime p)
-  (ResidueField (Localization.AtPrime p)) Rh] in
+  (_root_.IsLocalRing.ResidueField (Localization.AtPrime p)) Rh] in
 /-- The residue field map `κ(p) → κ(Rh)` is compatible with the structure maps from `R`. -/
 private theorem residueField_map_algebraMap [IsLocalRing Rh] (r : R) :
-    ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (algebraMap R p.ResidueField r) =
-      algebraMap R (ResidueField Rh) r := by
+    _root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (algebraMap R p.ResidueField r) =
+      algebraMap R (_root_.IsLocalRing.ResidueField Rh) r := by
   rw [IsScalarTower.algebraMap_apply R (Localization.AtPrime p) p.ResidueField,
     ResidueField.algebraMap_eq, ResidueField.map_residue, ← IsScalarTower.algebraMap_apply,
-    IsScalarTower.algebraMap_apply R Rh (ResidueField Rh), ResidueField.algebraMap_eq]
+    IsScalarTower.algebraMap_apply R Rh (_root_.IsLocalRing.ResidueField Rh), ResidueField.algebraMap_eq]
 
 variable (Rh) in
 /-- The augmentation of an étale neighborhood followed by `κ(p) → κ(Rh)`. -/
 private noncomputable abbrev residueLift (A : EtaleNeighborhood p) :
-    (A.left.obj : Type u) →ₐ[R] ResidueField Rh :=
-  { toRingHom := (ResidueField.map (algebraMap (Localization.AtPrime p) Rh)).comp
+    (A.left.obj : Type u) →ₐ[R] _root_.IsLocalRing.ResidueField Rh :=
+  { toRingHom := (_root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh)).comp
       A.hom.hom.toRingHom
     commutes' := fun r =>
-      (congrArg (ResidueField.map _) (A.hom.hom.commutes r)).trans (residueField_map_algebraMap r) }
+      (congrArg (_root_.IsLocalRing.ResidueField.map _) (A.hom.hom.commutes r)).trans (residueField_map_algebraMap r) }
 
 /-- The canonical map from an étale neighborhood to a henselization. -/
 private theorem existsUnique_leg (A : EtaleNeighborhood p) :
     ∃! f : (A.left.obj : Type u) →ₐ[R] Rh, ∀ x, residue Rh (f x) = residueLift Rh A x :=
-  have := henselian (R := Localization.AtPrime p) (L := ResidueField (Localization.AtPrime p))
+  have := henselian (R := Localization.AtPrime p) (L := _root_.IsLocalRing.ResidueField (Localization.AtPrime p))
     (Rh := Rh)
   HenselianLocalRing.existsUnique_algHom_residue_of_etale (residueLift Rh A)
 
 omit [IsLocalRing Rh] [IsHenselization (Localization.AtPrime p)
-  (ResidueField (Localization.AtPrime p)) Rh] in
+  (_root_.IsLocalRing.ResidueField (Localization.AtPrime p)) Rh] in
 /-- Unfolding `residueLift`. -/
 private theorem residueLift_apply [IsLocalRing Rh] (A : EtaleNeighborhood p)
     (x : (A.left.obj : Type u)) :
-    residueLift Rh A x = ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (A.hom.hom x) :=
+    residueLift Rh A x = _root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (A.hom.hom x) :=
   rfl
 
 variable (p Rh) in
@@ -262,19 +265,19 @@ private noncomputable def canonicalι :
     exact AlgHom.congr_fun (leg_comp_map (Rh := Rh) h) x
 
 omit [IsLocalRing Rh] [IsHenselization (Localization.AtPrime p)
-  (ResidueField (Localization.AtPrime p)) Rh]
+  (_root_.IsLocalRing.ResidueField (Localization.AtPrime p)) Rh]
   [IsLocalHom (algebraMap (Localization.AtPrime p) Rh)] in
 /-- The inverse `Rh → κ(Rh) ≅ κ(p)` of the residue field isomorphism, as an `R`-algebra map. -/
 private theorem exists_aug [IsLocalRing Rh] [IsLocalHom (algebraMap (Localization.AtPrime p) Rh)]
-    (hbij : Function.Bijective (ResidueField.map (algebraMap (Localization.AtPrime p) Rh))) :
+    (hbij : Function.Bijective (_root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh))) :
     ∃ aug : Rh →ₐ[R] p.ResidueField,
-      ∀ y, ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (aug y) = residue Rh y := by
+      ∀ y, _root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (aug y) = residue Rh y := by
   let e := RingEquiv.ofBijective _ hbij
   refine ⟨{ toRingHom := e.symm.toRingHom.comp (residue Rh), commutes' := fun r => ?_ },
     fun y => e.apply_symm_apply (residue Rh y)⟩
   refine e.injective ((e.apply_symm_apply _).trans ?_)
   rw [RingEquiv.ofBijective_apply, residueField_map_algebraMap,
-    IsScalarTower.algebraMap_apply R Rh (ResidueField Rh), ResidueField.algebraMap_eq]
+    IsScalarTower.algebraMap_apply R Rh (_root_.IsLocalRing.ResidueField Rh), ResidueField.algebraMap_eq]
 
 /-- The canonical cocone exhibits `Rh` as the colimit of the étale neighborhoods: this is Lemma
 08HR on the stages of an ind-étale presentation of `Rh`, together with the finite presentability of
@@ -286,7 +289,7 @@ private theorem nonempty_isColimit_canonical :
   obtain ⟨J, _, _, pres, hpres⟩ := CommAlgCat.ind_etale_comp
     (CommAlgCat.ind_etale_atPrime R (Localization.AtPrime p) p)
     (ind_etale_of_universe_le (R := Localization.AtPrime p)
-      (L := ResidueField (Localization.AtPrime p)) (Rh := Rh))
+      (L := _root_.IsLocalRing.ResidueField (Localization.AtPrime p)) (Rh := Rh))
   let obj (j : J) : EtaleNeighborhood p := CostructuredArrow.mk (Y := ⟨pres.diag.obj j, hpres j⟩)
     (CommAlgCat.ofHom (aug.comp (pres.ι.app j).hom))
   have hstage (j : J) : (canonicalι p Rh).app (obj j) = pres.ι.app j := by
@@ -332,10 +335,10 @@ theorem isFiltered_etaleNeighborhood_and_isColimit :
     IsFiltered (EtaleNeighborhood p) ∧
       ∃ ι : EtaleNeighborhood.forget p ⟶ (Functor.const _).obj (CommAlgCat.of R Rh),
         (∀ A x, residue Rh ((ι.app A).hom x) =
-          ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (A.hom.hom x)) ∧
+          _root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (A.hom.hom x)) ∧
         (∀ ι' : EtaleNeighborhood.forget p ⟶ (Functor.const _).obj (CommAlgCat.of R Rh),
           (∀ A x, residue Rh ((ι'.app A).hom x) =
-            ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (A.hom.hom x)) → ι' = ι) ∧
+            _root_.IsLocalRing.ResidueField.map (algebraMap (Localization.AtPrime p) Rh) (A.hom.hom x)) → ι' = ι) ∧
         Nonempty (IsColimit (Cocone.mk _ ι)) ∧
         ∃ ιLoc : EtaleNeighborhood.localization p ⟶ (Functor.const _).obj (CommAlgCat.of R Rh),
           (∀ A, (EtaleNeighborhood.toLocalization p).app A ≫ ιLoc.app A = ι.app A) ∧
@@ -348,3 +351,4 @@ theorem isFiltered_etaleNeighborhood_and_isColimit :
     EtaleNeighborhood.localizedLeg_fac _, ⟨EtaleNeighborhood.isColimitLocalizedCocone hc⟩⟩
 
 end IsLocalRing.IsHenselization
+end Stacks

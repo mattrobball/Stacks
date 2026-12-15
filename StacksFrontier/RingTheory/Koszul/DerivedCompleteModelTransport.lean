@@ -22,9 +22,10 @@ derived category, as used by Stacks 0GZK. This file transports it
 * `Koszul.derivedCompleteObjectsEquivalenceOfRingEquiv`
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u u'
 
@@ -79,3 +80,4 @@ theorem derivedCompleteObjectsEquivalenceOfRingEquiv_functor_obj_obj {R' : Type 
 end Koszul
 
 end
+end Stacks

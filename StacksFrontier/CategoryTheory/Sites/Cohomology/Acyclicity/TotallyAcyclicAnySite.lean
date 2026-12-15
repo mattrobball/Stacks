@@ -64,10 +64,10 @@ by `SheafOfModules.unitHomEquiv`, `CategoryTheory.Functor.sectionsEquivHom` and 
 `Presheaf.freeAbelianSheafAdj`. -/
 def unitHomEquivFreeFinal (M : SheafOfModules.{u} R) :
     (SheafOfModules.unit R ⟶ M) ≃
-      ((Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj ⟶ (SheafOfModules.toSheaf R).obj M) :=
+      ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj ⟶ (SheafOfModules.toSheaf R).obj M) :=
   M.unitHomEquiv.trans ((Functor.sectionsEquivHom ((sheafToPresheaf J AddCommGrpCat.{u} ⋙
-      Presheaf.forgetAbelian).obj ((SheafOfModules.toSheaf R).obj M)) PUnit).trans
-    ((Presheaf.freeAbelianSheafAdj J).homEquiv (finalSheaf J).obj
+      CategoryTheory.Presheaf.forgetAbelian).obj ((SheafOfModules.toSheaf R).obj M)) PUnit).trans
+    ((CategoryTheory.Presheaf.freeAbelianSheafAdj J).homEquiv (finalSheaf J).obj
       ((SheafOfModules.toSheaf R).obj M)).symm)
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -75,10 +75,10 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat] in
 transpose of the section of `M` that `a` corresponds to. -/
 lemma unitHomEquivFreeFinal_apply (M : SheafOfModules.{u} R) (a : SheafOfModules.unit R ⟶ M) :
     unitHomEquivFreeFinal J R M a =
-      ((Presheaf.freeAbelianSheafAdj J).homEquiv (finalSheaf J).obj
+      ((CategoryTheory.Presheaf.freeAbelianSheafAdj J).homEquiv (finalSheaf J).obj
         ((SheafOfModules.toSheaf R).obj M)).symm
         (Functor.sectionsEquivHom ((sheafToPresheaf J AddCommGrpCat.{u} ⋙
-          Presheaf.forgetAbelian).obj ((SheafOfModules.toSheaf R).obj M)) PUnit
+          CategoryTheory.Presheaf.forgetAbelian).obj ((SheafOfModules.toSheaf R).obj M)) PUnit
           (M.unitHomEquiv a)) := rfl
 
 omit [J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -107,7 +107,7 @@ corepresent the same functor on sheaves of modules, namely global sections. -/
 def unitCoyonedaIsoFreeAbelianSheaf :
     preadditiveCoyoneda.obj (op (SheafOfModules.unit R)) ≅
       SheafOfModules.toSheaf R ⋙
-        preadditiveCoyoneda.obj (op ((Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj)) :=
+        preadditiveCoyoneda.obj (op ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj)) :=
   NatIso.ofComponents
     (fun M => (AddEquiv.mk' (unitHomEquivFreeFinal J R M)
       (unitHomEquivFreeFinal_add J R M)).toAddCommGrpIso)
@@ -124,18 +124,18 @@ out of the free abelian sheaf on the final presheaf into the underlying abelian 
 This is the comparison of Stacks 03FD for global sections, whose acyclicity input is
 `Stacks.Cohomology.ObjectSections.ext_eq_zero_of_isTorsionFree`. -/
 lemma subsingleton_ext_unit (M : SheafOfModules.{u} R) (n : ℕ)
-    (hM : Subsingleton (Ext.{max u' u} ((Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj)
+    (hM : Subsingleton (Ext.{max u' u} ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj)
       ((SheafOfModules.toSheaf R).obj M) n)) :
     Subsingleton (Ext.{max u' u} (SheafOfModules.unit R) M n) := by
   have : PreservesFiniteColimits (SheafOfModules.toSheaf.{u} R) :=
     ObjectSections.toSheaf_preservesFiniteColimits J R
   have htf : ∀ U, Module.IsTorsionFree ℤ
-      (((Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj).obj.obj U) :=
+      (((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj).obj.obj U) :=
     ModuleSheafCohomology.isTorsionFree_sheafify J _ (fun V => by
       change Module.IsTorsionFree ℤ (FreeAddCommGroup PUnit)
       exact Module.Flat.isTorsionFree)
   let c := (ModuleSheafCohomology.extComparisonIso (SheafOfModules.toSheaf R)
-    ((Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj) (SheafOfModules.unit R)
+    ((CategoryTheory.Presheaf.freeAbelianSheaf J).obj (finalSheaf J).obj) (SheafOfModules.unit R)
     (fun I _ m e => ObjectSections.ext_eq_zero_of_isTorsionFree J R I _ htf m e)
     (unitCoyonedaIsoFreeAbelianSheaf J R) n).app M
   exact c.addCommGroupIsoToAddEquiv.subsingleton_congr.mpr hM
@@ -216,11 +216,11 @@ theorem ext_eq_zero_abelianPushforward_of_isTorsionFree
   · apply ModuleSheafCohomology.ext_one_eq_zero_of_extension
     intro S hS hP m
     obtain ⟨g, hg⟩ := exists_extension_of_ext_one_eq_zero
-      (ShortComplex.ShortExact.map_of_exact hS (Sites.abelianInverseImage φ)) _
+      (ShortComplex.ShortExact.map_of_exact hS (CategoryTheory.Sites.abelianInverseImage φ)) _
       (fun e => ObjectSections.ext_eq_zero_of_isTorsionFree J R I _
         (isTorsionFree_abelianInverseImage φ S.X₃ hP) 0 e)
       ((adj.homEquiv _ _).symm m)
-    have hg' : (Sites.abelianInverseImage φ).map S.f ≫ g = (adj.homEquiv _ _).symm m := hg
+    have hg' : (CategoryTheory.Sites.abelianInverseImage φ).map S.f ≫ g = (adj.homEquiv _ _).symm m := hg
     exact ⟨adj.homEquiv _ _ g, by
       rw [← adj.homEquiv_naturality_left, hg', Equiv.apply_symm_apply]⟩
 

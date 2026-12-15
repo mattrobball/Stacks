@@ -42,7 +42,7 @@ All in the namespace `Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections
 @[expose] public noncomputable section
 
 open CategoryTheory Category MonoidalCategory Opposite TopologicalSpace
-open AlgebraicGeometry AlgebraicGeometry.ProjectiveSpaceOfModule
+open AlgebraicGeometry _root_.Stacks.AlgebraicGeometry.ProjectiveSpaceOfModule
 open Stacks.AlgebraicGeometry.ProjDegreeOneRepresents
 open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.TensorPowers (natTensorPow)

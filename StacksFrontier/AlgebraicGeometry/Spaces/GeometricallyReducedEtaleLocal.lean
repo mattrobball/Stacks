@@ -42,38 +42,40 @@ the two images of the point of `U` are `x` and `y`.
 * [Stacks Project, Tag 04RH](https://stacks.math.columbia.edu/tag/04RH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (Spec (.of k)))
+variable (k : Type u) [Field k] (B : BigFppfSite.{u}) (hk : B.Contains (AlgebraicGeometry.Spec (.of k)))
 
 /-- Geometric reducedness at a point is unchanged along an étale morphism of algebraic spaces
 over a field: an étale scheme chart of the source above the point is, after composing with the
 morphism, an étale scheme chart of the target above the image point, and the chart criteria of
 Stacks 0DMR for the two spaces are matched by it. -/
 theorem isGeometricallyReducedAt_iff_of_isEtale
-    {W X : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hW : IsAlgebraicSpace B (Spec (.of k)) hk W)
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (g : W ⟶ X) (hg : IsEtale B (Spec (.of k)) hk g)
-    (w : points B (Spec (.of k)) hk W) :
+    {W X : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hW : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk W)
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (g : W ⟶ X) (hg : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk g)
+    (w : points B (AlgebraicGeometry.Spec (.of k)) hk W) :
     IsGeometricallyReducedAt k B hk W hW w ↔
-      IsGeometricallyReducedAt k B hk X hX (pointsMap B (Spec (.of k)) hk W g w) := by
+      IsGeometricallyReducedAt k B hk X hX (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk W g w) := by
   obtain ⟨U, a, hsurj, ha⟩ := hW.exists_atlas
-  have ha' : IsEtale B (Spec (.of k)) hk a :=
-    (isEtale_iff_presheaf_of_yoneda B (Spec (.of k)) hk a).mpr ha
+  have ha' : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk a :=
+    (isEtale_iff_presheaf_of_yoneda B (AlgebraicGeometry.Spec (.of k)) hk a).mpr ha
   obtain ⟨z, hz⟩ :=
-    (surjective_iff_surjective_pointsMap B (Spec (.of k)) hk W hW U a).mp hsurj w
+    (surjective_iff_surjective_pointsMap B (AlgebraicGeometry.Spec (.of k)) hk W hW U a).mp hsurj w
   obtain ⟨p, rfl⟩ := Quot.exists_rep z
-  have hag : IsEtale B (Spec (.of k)) hk (a ≫ g) := isEtale_comp B (Spec (.of k)) hk ha' hg
-  have hpg : pointsMap B (Spec (.of k)) hk (yoneda.obj U) (a ≫ g)
-      (p.class B (Spec (.of k)) hk (yoneda.obj U)) =
-      pointsMap B (Spec (.of k)) hk W g w := by
+  have hag : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk (a ≫ g) := isEtale_comp B (AlgebraicGeometry.Spec (.of k)) hk ha' hg
+  have hpg : pointsMap B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U) (a ≫ g)
+      (p.class B (AlgebraicGeometry.Spec (.of k)) hk (yoneda.obj U)) =
+      pointsMap B (AlgebraicGeometry.Spec (.of k)) hk W g w := by
     rw [← hz, pointsMap_comp]
     rfl
   constructor
@@ -91,15 +93,15 @@ theorem isGeometricallyReducedAt_iff_of_isEtale
 geometrically reduced at `x` if and only if `Y` is geometrically reduced at `y`. -/
 @[stacks 0E05 "part (1)"]
 theorem isGeometricallyReducedAt_iff_of_isEtaleAt
-    {X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
-    (f : X ⟶ Y) (x : points B (Spec (.of k)) hk X)
-    (hf : IsEtaleAt B (Spec (.of k)) hk f x) :
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
+    (f : X ⟶ Y) (x : points B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hf : IsEtaleAt B (AlgebraicGeometry.Spec (.of k)) hk f x) :
     IsGeometricallyReducedAt k B hk X hX x ↔
-      IsGeometricallyReducedAt k B hk Y hY (pointsMap B (Spec (.of k)) hk X f x) := by
+      IsGeometricallyReducedAt k B hk Y hY (pointsMap B (AlgebraicGeometry.Spec (.of k)) hk X f x) := by
   obtain ⟨U, hU, x', hx', hUf⟩ := hf
-  have hι : IsEtale B (Spec (.of k)) hk U.ι := isEtale_ι_of_isOpenSubspace hU
+  have hι : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk U.ι := isEtale_ι_of_isOpenSubspace hU
   have h₁ := isGeometricallyReducedAt_iff_of_isEtale k B hk hU.1 hX U.ι hι x'
   have h₂ := isGeometricallyReducedAt_iff_of_isEtale k B hk hU.1 hY (U.ι ≫ f) hUf x'
   rw [hx'] at h₁
@@ -110,11 +112,11 @@ theorem isGeometricallyReducedAt_iff_of_isEtaleAt
 spaces over a field `k`. Then `X` is geometrically reduced if and only if `Y` is. -/
 @[stacks 0E05 "part (2)"]
 theorem isGeometricallyReduced_iff_of_surjective_isEtale
-    {X Y : (BigFppfOver B (Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
-    (hX : IsAlgebraicSpace B (Spec (.of k)) hk X)
-    (hY : IsAlgebraicSpace B (Spec (.of k)) hk Y)
-    (f : X ⟶ Y) (hf : IsEtale B (Spec (.of k)) hk f)
-    (hs : IsSurjective B (Spec (.of k)) hk f) :
+    {X Y : (BigFppfOver B (AlgebraicGeometry.Spec (.of k)) hk)ᵒᵖ ⥤ Type u}
+    (hX : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk X)
+    (hY : IsAlgebraicSpace B (AlgebraicGeometry.Spec (.of k)) hk Y)
+    (f : X ⟶ Y) (hf : IsEtale B (AlgebraicGeometry.Spec (.of k)) hk f)
+    (hs : IsSurjective B (AlgebraicGeometry.Spec (.of k)) hk f) :
     IsGeometricallyReduced k B hk X hX ↔ IsGeometricallyReduced k B hk Y hY := by
   constructor
   · intro h y
@@ -126,3 +128,4 @@ theorem isGeometricallyReduced_iff_of_surjective_isEtale
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -57,13 +57,13 @@ No compactification and no `f^!` enter: the right hand side is `R𝓗om_{𝒪_X}
 to the derived pullback of `R𝓗om_{𝒪_Y}(M, ω_Y^•)`. -/
 abbrev fNewShriekStd (f : X ⟶ Y) (ωX : Std X) (ωY : Std Y) :
     Std Y ⥤ Std X :=
-  dualConj (dualInto ωX) (dualInto ωY) (pull f)
+  CategoryTheory.dualConj (CategoryTheory.MonoidalClosed.dualInto ωX) (CategoryTheory.MonoidalClosed.dualInto ωY) (pull f)
 
 /-- `D_X` is `R𝓗om(-, ω)`, the contravariant variable acting through `sheafHom X`: the two agree
 on objects by definition and on morphisms by
 `Stacks.Duality.TwistedInverseImageDuality.pre_app_std`. -/
-def relativeDualIsoSheafHom (ω : Std X) : dualInto ω ≅ (sheafHom X).flip.obj ω :=
-  NatIso.ofComponents (fun K => Iso.refl (((sheafHom X).obj K).obj ω))
+def relativeDualIsoSheafHom (ω : Std X) : CategoryTheory.MonoidalClosed.dualInto ω ≅ (TwistedInverseImageDuality.sheafHom X).flip.obj ω :=
+  NatIso.ofComponents (fun K => Iso.refl (((TwistedInverseImageDuality.sheafHom X).obj K).obj ω))
     (fun g => (Category.comp_id _).trans
       ((TwistedInverseImageDuality.pre_app_std X g.unop ω).trans (Category.id_comp _).symm))
 
@@ -84,7 +84,7 @@ variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C] [MonoidalClose
 /-- An isomorphism of the chosen complexes induces one of the duality functors
 `CategoryTheory.MonoidalClosed.dualInto`. -/
 def dualIntoMapIso {ω ω' : C} (e : ω ≅ ω') :
-    dualInto ω ≅ dualInto ω' :=
+    CategoryTheory.MonoidalClosed.dualInto ω ≅ CategoryTheory.MonoidalClosed.dualInto ω' :=
   MonoidalClosed.internalHom.flip.mapIso e
 
 end Twist

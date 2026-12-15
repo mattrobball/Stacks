@@ -39,17 +39,19 @@ both projections of the complementary piece to `W` land over the open complement
 * [Stacks Project, Tag 05W1](https://stacks.math.columbia.edu/tag/05W1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 attribute [local instance high] hasPullbacks_presheaf_SeparatedEtaleDiagonalComplement
@@ -80,7 +82,7 @@ theorem range_pointsMap_ι_range_diagonal (hV : IsAlgebraicSpace B S hS V)
 diagonal. -/
 theorem eq_range_diagonal_of_range_pointsMap_eq (hV : IsAlgebraicSpace B S hS V)
     (hW : IsAlgebraicSpace B S hS W) (f : V ⟶ W) (hf : IsEtale B S hS f)
-    (D : Subfunctor (pullback f f)) (hD : IsOpenSubspace B S hS D)
+    (D : Subfunctor (Limits.pullback f f)) (hD : IsOpenSubspace B S hS D)
     (hDrange : Set.range (pointsMap B S hS D.toFunctor D.ι) =
       Set.range (pointsMap B S hS V (pullback.diagonal f))) :
     D = Subfunctor.range (pullback.diagonal f) :=
@@ -107,15 +109,15 @@ private theorem isEmpty_of_mem_sheafify_bot {F : (BigFppfOver B S hS)ᵒᵖ ⥤ 
 the fibre square of `f` whose meet with the diagonal over `f⁻¹T` is contained in the
 sheafification of the bottom subfunctor lies over the open complement of `T`. -/
 theorem le_preimage_openComplement_of_inf_le_sheafify_bot (f : V ⟶ W) (T : Subfunctor W)
-    (hT : IsIso (T.fromPreimage f)) (U : Subfunctor (pullback f f))
+    (hT : IsIso (T.fromPreimage f)) (U : Subfunctor (Limits.pullback f f))
     (hU : U ⊓ Subfunctor.range ((T.preimage f).ι ≫ pullback.diagonal f) ≤
-      (⊥ : Subfunctor (pullback f f)).sheafify (BigFppfOver.topology B S hS)) :
+      (⊥ : Subfunctor (Limits.pullback f f)).sheafify (BigFppfOver.topology B S hS)) :
     U ≤ (openComplement B S hS T).preimage (pullback.fst f f ≫ f) := by
   intro A x hx A' a ha
-  have hdiag : (pullback f f).map a x
+  have hdiag : (Limits.pullback f f).map a x
       ∈ (Subfunctor.range ((T.preimage f).ι ≫ pullback.diagonal f)).obj A' := by
     rw [← preimage_fst_comp_eq_range_diagonal B S hS f T hT]
-    change (pullback.fst f f ≫ f).app A' ((pullback f f).map a x) ∈ T.obj A'
+    change (pullback.fst f f ≫ f).app A' ((Limits.pullback f f).map a x) ∈ T.obj A'
     rwa [NatTrans.naturality_apply]
   exact isEmpty_of_mem_sheafify_bot B S hS (hU _ ⟨U.map a hx, hdiag⟩)
 
@@ -140,10 +142,11 @@ theorem exists_subfunctor_sheafify_sup_range_diagonal_eq_top
   have hC := le_preimage_openComplement_of_inf_le_sheafify_bot B S hS f T hT C
     ((inf_le_inf_left C (Subfunctor.range_comp_le (T.preimage f).ι (pullback.diagonal f))).trans_eq
       hinf)
-  refine ⟨C, eq_top_iff.mpr (hsup.ge.trans (Subfunctor.sheafify_le_sheafify _
+  refine ⟨C, eq_top_iff.mpr (hsup.ge.trans (CategoryTheory.Subfunctor.sheafify_le_sheafify _
     (sup_le le_sup_right le_sup_left))), hC, ?_⟩
   rwa [← pullback.condition]
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -69,15 +69,17 @@ composite with the projection of `Res_{Z/Q}(X)` is the atlas followed by the pro
 * [Stacks Project, Tag 05YA](https://stacks.math.columbia.edu/tag/05YA)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Z Q : AlgebraicSpaces B S hS} {x : X ⟶ Z} {z : Z ⟶ Q}
 
 /-- **The morphism of restrictions of scalars induced by a morphism over `Z` reads off the same
@@ -278,3 +280,4 @@ end FibreSections
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -53,17 +53,19 @@ The source is `ξ'[d(t - 1)] ∘ ⋯ ∘ ξ'[d] ∘ ξ' = (ξ^t)'`
 * [Stacks Project, Tag 0FU7](https://stacks.math.columbia.edu/tag/0FU7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.DeRhamDirectImage Stacks.DeRhamBaseChange
 open scoped Stacks.StandardDerivedModel
 
 universe u
 
 namespace AlgebraicGeometry.DeRhamLerayHirsch
+open scoped _root_.AlgebraicGeometry
 
-variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
+variable {X Y S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S)
 
 /-- The cup power `ξ^t ∈ H^{dt}_{dR}(X/S)` of a class `ξ ∈ H^d_{dR}(X/S)`. -/
 abbrev classPow (p : X ⟶ S) (d : ℕ)
@@ -98,11 +100,11 @@ variable (d : ℕ)
 theorem classDirectImageSummand_classPow (t : ℕ) :
     classDirectImageSummand f g ((d * t : ℕ) : ℤ) (classPow (f ≫ g) d ξ t) =
       (deRhamDirectImageMap f g)⟦-((d * t : ℕ) : ℤ)⟧' ≫
-        ShiftedHom.negIterate d (classDirectImageEndo f g d ξ) t := by
+        CategoryTheory.ShiftedHom.negIterate d (classDirectImageEndo f g d ξ) t := by
   have h := SheafOfModules.iterate_deRhamClassMorphism (Scheme.Hom.deRhamAlgebras (f ≫ g))
     (SheafOfModules.deRhamDifferential (Scheme.Hom.deRhamAlgebras (f ≫ g))) d ξ t
-  simp only [ShiftedHom.negIterate_eq, classDirectImageEndo, ← ShiftedHom.map_iterate,
-    show ShiftedHom.iterate d (classMorphism (f ≫ g) d ξ) t =
+  simp only [CategoryTheory.ShiftedHom.negIterate_eq, classDirectImageEndo, ← CategoryTheory.ShiftedHom.map_iterate,
+    show CategoryTheory.ShiftedHom.iterate d (classMorphism (f ≫ g) d ξ) t =
       classMorphism (f ≫ g) _ (classPow (f ≫ g) d ξ t) from h]
   simp only [classDirectImageSummand, classDirectImageMorphism, ShiftedHom.map, Functor.map_comp,
     Category.assoc]
@@ -116,7 +118,7 @@ theorem classDirectImageSummand_classPow_comp (t : ℕ) :
           (by push_cast; ring)).hom.app (deRhamObject g) ≫
         (classDirectImageSummand f g ((d * (t + 1) : ℕ) : ℤ)
           (classPow (f ≫ g) d ξ (t + 1)))⟦(d : ℤ)⟧' := by
-  simp only [classDirectImageSummand_classPow, Category.assoc, ShiftedHom.negIterate_comp,
+  simp only [classDirectImageSummand_classPow, Category.assoc, CategoryTheory.ShiftedHom.negIterate_comp,
     Functor.map_comp]
   exact (shiftFunctorAdd' _ _ _ _ _).hom.naturality_assoc (deRhamDirectImageMap f g) _
 
@@ -139,7 +141,7 @@ theorem ι_lerayHirschPowerMorphism (t : Fin r) :
     biproduct.ι (fun t : Fin r => (deRhamObject g)⟦-((d * (t : ℕ) : ℕ) : ℤ)⟧) t ≫
         lerayHirschPowerMorphism f g d ξ r =
       (deRhamDirectImageMap f g)⟦-((d * (t : ℕ) : ℕ) : ℤ)⟧' ≫
-        ShiftedHom.negIterate d (classDirectImageEndo f g d ξ) t := by
+        CategoryTheory.ShiftedHom.negIterate d (classDirectImageEndo f g d ξ) t := by
   simp only [lerayHirschPowerMorphism, lerayHirschMorphism, biproduct.ι_desc]
   exact classDirectImageSummand_classPow f g d ξ t
 
@@ -306,3 +308,4 @@ theorem isIso_biprodDesc_of_isIso_lerayHirschPowerMorphism (hr : 0 < r)
 end AlgebraicGeometry.DeRhamLerayHirsch
 
 end
+end Stacks

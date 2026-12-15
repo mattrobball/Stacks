@@ -42,7 +42,7 @@ on `Hⁱ_c(X_k̄, K)` with its action on `Ext`.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian ModuleSheafCohomology
+open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian _root_.Stacks.ModuleSheafCohomology
 
 namespace Stacks.Cohomology.RightDerivedEdge
 

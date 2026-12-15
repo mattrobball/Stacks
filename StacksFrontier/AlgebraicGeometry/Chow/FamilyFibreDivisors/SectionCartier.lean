@@ -46,7 +46,7 @@ universe u
 namespace Stacks.Chow
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
-  (e : (⊤_ Scheme.{u}) ⟶ projectiveLine (ULift.{u} ℤ))
+  (e : (⊤_ Scheme.{u}) ⟶ AlgebraicGeometry.projectiveLine (ULift.{u} ℤ))
 
 /-- The constant section of `𝐏¹_X ⟶ X` at an integral point of `𝐏¹_ℤ` is the constant section
 of the relative projective line over the base `X`: both are the morphism into the defining

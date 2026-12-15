@@ -475,7 +475,7 @@ natural isomorphisms that relate the localisation of the complex of sections to 
 derived functor. -/
 theorem isIso_sectionsToDerived_of_rightAcyclic
     (K : CochainComplex.Plus (SheafOfModules.{u} O))
-    (hK : ∀ n : ℤ, (SheafOfModules.evaluation.{u} O (op U)).rightAcyclic (K.obj.X n)) :
+    (hK : ∀ n : ℤ, (CategoryTheory.Functor.rightAcyclic (SheafOfModules.evaluation.{u} O (op U)) (K.obj.X n))) :
     IsIso ((sectionsToDerivedNat X O U).app K) := by
   have hunit : IsIso ((SheafOfModules.evaluation.{u} O (op U)).rightDerivedFunctorPlusUnith.app
       ((HomotopyCategory.Plus.quotient (SheafOfModules.{u} O)).obj K)) := by

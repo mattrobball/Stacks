@@ -39,9 +39,10 @@ other morphism properties.
 * [The Stacks Project, Lemma 15.83.5 (067J)](https://stacks.math.columbia.edu/tag/067J)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open scoped AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -54,13 +55,14 @@ On every compatible pair of affine opens the map on sections is flat and of fini
 hence pseudo-coherent by `RingHom.PseudoCoherent.of_flat_of_finitePresentation`, the
 pseudo-coherence half of Stacks 067J. -/
 @[stacks 0695]
-instance pseudoCoherent_of_flat_of_locallyOfFinitePresentation {X S : Scheme.{u}} (f : X ⟶ S)
-    [Flat f] [LocallyOfFinitePresentation f] : PseudoCoherent f := by
-  rw [HasRingHomProperty.iff_appLE (P := @PseudoCoherent)]
+instance pseudoCoherent_of_flat_of_locallyOfFinitePresentation {X S : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S)
+    [AlgebraicGeometry.Flat f] [AlgebraicGeometry.LocallyOfFinitePresentation f] : PseudoCoherent f := by
+  rw [AlgebraicGeometry.HasRingHomProperty.iff_appLE (P := @PseudoCoherent)]
   exact fun V U e ↦ RingHom.PseudoCoherent.of_flat_of_finitePresentation
-    (HasRingHomProperty.appLE @Flat f ‹_› V U e)
-    (HasRingHomProperty.appLE @LocallyOfFinitePresentation f ‹_› V U e)
+    (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.Flat f ‹_› V U e)
+    (AlgebraicGeometry.HasRingHomProperty.appLE @AlgebraicGeometry.LocallyOfFinitePresentation f ‹_› V U e)
 
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -53,11 +53,13 @@ and which is the predicate both
 * [Stacks Project, Tag 02O6](https://stacks.math.columbia.edu/tag/02O6)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Limits
+open _root_.CategoryTheory Limits
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
@@ -85,9 +87,9 @@ hypothesis `hfin : CohomologyFiniteDimensionalOverField`, is supplied here by
 [Stacks, Tag 01XJ] is discharged inside
 `AlgebraicGeometry.eulerCharacteristic_add_of_shortExact_of_finiteDimensional'`. -/
 @[stacks 08AA, ega "III 2.5.2" "special case"]
-public theorem eulerCharacteristic_add_of_shortExact (k : Type u) [Field k] {X : Scheme.{u}}
-    (f : X ⟶ Spec (.of k)) [IsProper f] {S : ShortComplex X.Modules} (hS : S.ShortExact)
-    [S.X₁.IsCoherent] [S.X₂.IsCoherent] [S.X₃.IsCoherent] :
+public theorem eulerCharacteristic_add_of_shortExact (k : Type u) [Field k] {X : AlgebraicGeometry.Scheme.{u}}
+    (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsProper f] {S : ShortComplex X.Modules} (hS : S.ShortExact)
+    [(Root.SheafOfModules.IsCoherent S.X₁)] [(Root.SheafOfModules.IsCoherent S.X₂)] [(Root.SheafOfModules.IsCoherent S.X₃)] :
     eulerCharacteristic k f S.X₂ =
       eulerCharacteristic k f S.X₁ + eulerCharacteristic k f S.X₃ :=
   eulerCharacteristic_add_of_shortExact_of_finiteDimensional' k f hS
@@ -97,3 +99,4 @@ public theorem eulerCharacteristic_add_of_shortExact (k : Type u) [Field k] {X :
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -211,7 +211,7 @@ theorem injective_app_specialFiberMap {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of S.R
 theorem mono_unitToPushforwardUnit_specialFiberMap {Y : Scheme.{u}} (pY : Y ⟶ Spec (.of S.R))
     (c : S.X ⟶ Y) (hc : c ≫ pY = S.X_to_R)
     (hO : IsIso (SheafOfModules.unitToPushforwardObjUnit c.toRingCatSheafHom)) :
-    Mono (Scheme.Modules.unitToPushforwardUnit (S.specialFiberMap pY c hc)) := by
+    Mono (AlgebraicGeometry.Scheme.Modules.unitToPushforwardUnit (S.specialFiberMap pY c hc)) := by
   have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k))) :=
     IsClosedImmersion.spec_of_surjective _ S.surjective_algebraMap_residueField
   set j := pullback.fst pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.k)))

@@ -52,6 +52,7 @@ universe lift of the structure sheaf of the Zariski site of the ambient scheme o
 * [Stacks Project, Tag 03DE](https://stacks.math.columbia.edu/tag/03DE)
 -/
 
+namespace Stacks
 attribute [local instance high]
   CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
   CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
@@ -61,7 +62,7 @@ attribute [local instance high]
 
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace Opposite
 
 universe u
 
@@ -104,7 +105,7 @@ variable (B : Thickening S)
 exists. -/
 theorem hasSheafify_over_addCommGrpCat_succ :
     HasSheafify ((topology S).over B) AddCommGrpCat.{u + 1} :=
-  GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u + 1} _
 
 /-- On a localised crystalline site the sheafification equivalences for
 `AddCommGrpCat.{u + 1}`-valued presheaves are the local bijections. -/
@@ -227,8 +228,9 @@ theorem exists_cokernelCofork_pushforward_crystallineCoproduct
   have hab' : (eQ.hom ≫ a ≫ eP.inv) ≫ eP.hom ≫ b = 0 := by
     rw [← Category.assoc, ha', Category.assoc, hab, comp_zero]
   exact ⟨I, K, eQ.hom ≫ a ≫ eP.inv, eP.hom ≫ b, hab',
-    ⟨isColimitCokernelCoforkOfIsoDomain hab hb eQ eP ha' hab'⟩⟩
+    ⟨CategoryTheory.Limits.isColimitCokernelCoforkOfIsoDomain hab hb eQ eP ha' hab'⟩⟩
 
 end Crystalline.GlobalCrystallineSituation
 
 end
+end Stacks

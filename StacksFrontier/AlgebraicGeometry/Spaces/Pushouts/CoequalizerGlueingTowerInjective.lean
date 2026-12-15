@@ -43,15 +43,17 @@ Names are relative to the namespace `AlgebraicGeometry.Space`.
 * [Stacks Project, Tag 03G8](https://stacks.math.columbia.edu/tag/03G8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-! ### Chart values of direct-image maps along a representable morphism -/
 
@@ -122,7 +124,7 @@ theorem isQuasiCompact_of_comp_toTarget (n : ℕ) {A : AlgebraicSpaces T.B T.S T
       (hAGG.isFinite_toTarget _ T.locallyNoetherian (N.isProper_glueMapAt n) (D n)))).2.1.2
 
 /-- The defining ideal of a closed subspace which is everything is zero. -/
-theorem _root_.AlgebraicGeometry.Space.definingIdealSheaf_obj_eq_bot_of_eq_top
+theorem _root_.Stacks.AlgebraicGeometry.Space.definingIdealSheaf_obj_eq_bot_of_eq_top
     {Y : AlgebraicSpaces B S hS} (W : ClosedSubspaces B S hS Y.obj) (hW : W.val = ⊤)
     (U : (SmallEtale B S hS Y.obj)ᵒᵖ) : (definingIdealSheaf B S hS Y W).obj U = ⊥ := by
   let ι : (⟨W.val.toFunctor, W.property.1⟩ : AlgebraicSpaces B S
@@ -206,3 +208,4 @@ end CoequalizerGlueSituation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

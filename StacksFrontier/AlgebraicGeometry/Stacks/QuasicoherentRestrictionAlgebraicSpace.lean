@@ -78,17 +78,19 @@ pullback along a 1-morphism, given the comparison of the two direct images (Stac
 -/
 
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 namespace AlgebraicGeometry.FibredSite
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (τ : SiteKind)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (τ : SiteKind)
 
 /-- The functor `toSiteModules`, reading a quasi-coherent fppf module as a sheaf of modules for
 the associated topology of kind `τ`, is fully faithful. -/
@@ -109,6 +111,7 @@ instance : (toSiteModules.{u, v, w, m} B S hS p hp τ).Faithful :=
 end AlgebraicGeometry.FibredSite
 
 namespace CategoryTheory.Adjunction
+open scoped _root_.CategoryTheory.Adjunction
 
 universe v₁ v₂ u₁ u₂
 
@@ -130,15 +133,16 @@ theorem bijective_map_of_isIso_counit {Y Y' : D} (h : IsIso (adj.counit.app Y)) 
 end CategoryTheory.Adjunction
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v w m v' w'
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   (X : AlgebraicSpaces B S hS)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p))
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
+    (CategoryTheory.presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- The quasi-coherence property on the `𝒪_X`-modules of an algebraic space `X`, that is, the
 object property whose full subcategory is the category `QCoh(𝒪_X)` of Stacks 03G9. -/
@@ -260,8 +264,8 @@ theorem bijective_quasicoherentRestriction_map
     (M M' : FibredSite.quasicoherentModules.{u, v, w, m} B S hS p hp) :
     Function.Bijective
       (fun f : M ⟶ M' => (quasicoherentRestriction B S hS X p hp e hres).map f) := by
-  have hb := adj.bijective_map_of_isIso_counit
-    (Y' := (FibredSite.toSiteModules B S hS p hp .etale).obj M') (hcounit M)
+  have hb := (CategoryTheory.Adjunction.bijective_map_of_isIso_counit adj
+    (Y' := (FibredSite.toSiteModules B S hS p hp .etale).obj M') (hcounit M))
   refine ⟨fun f g h => (FibredSite.toSiteModules B S hS p hp .etale).map_injective
     (hb.1 (congrArg (fun k => (quasicoherentModulesProperty.{u, m} B S hS X).ι.map k) h)),
     fun h => ?_⟩
@@ -424,9 +428,9 @@ those along the induced morphism of algebraic spaces, and `PX`, `PY` are `π_X^*
 theorem nonempty_projectionPullback_comp_iso
     (Y : AlgebraicSpaces B S hS)
     {𝒴 : Type v'} [Category.{w'} 𝒴] (q : 𝒴 ⥤ BigFppfOver B S hS)
-    (hq : q.IsFiberedInGroupoids)
+    (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
     (eY : StacksRepresentableCFG.EquivalenceOver q
-      (presheafOfCategories (Y.obj ⋙ typeToCat)).p)
+      (CategoryTheory.presheafOfCategories (Y.obj ⋙ typeToCat)).p)
     {fStar : SheafOfModules.{m} (FibredSite.ringStructureSheafCore B S hS q hq .etale) ⥤
       SheafOfModules.{m} (FibredSite.ringStructureSheafCore B S hS p hp .etale)}
     {fPush : SheafOfModules.{m} (FibredSite.ringStructureSheafCore B S hS p hp .etale) ⥤
@@ -449,3 +453,4 @@ theorem nonempty_projectionPullback_comp_iso
 end AlgebraicGeometry.Space
 
 end
+end Stacks

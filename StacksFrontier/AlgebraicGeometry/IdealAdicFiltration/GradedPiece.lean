@@ -89,8 +89,8 @@ theorem idealPowGradedShortComplex_shortExact :
 scheme both `ℐᵖ⁺¹ℱ` and `ℐᵖℱ` are coherent, and the cokernel of a morphism of coherent modules
 is coherent by [Stacks, Tag 01BY]. -/
 @[ega "IV 6.10.1" "partial"]
-theorem isCoherent_idealPowGradedPiece [IsLocallyNoetherian X] [F.IsCoherent] :
-    (cokernel (IrreducibleDevissage.idealPowStep I F p)).IsCoherent :=
+theorem isCoherent_idealPowGradedPiece [IsLocallyNoetherian X] [(Root.SheafOfModules.IsCoherent F)] :
+    (Root.SheafOfModules.IsCoherent (cokernel (IrreducibleDevissage.idealPowStep I F p))) :=
   IrreducibleDevissage.isCoherent_cokernel' _
     (IdealPowerSmul.isCoherent_idealPowSmul I (p + 1) F)
     (IdealPowerSmul.isCoherent_idealPowSmul I p F)

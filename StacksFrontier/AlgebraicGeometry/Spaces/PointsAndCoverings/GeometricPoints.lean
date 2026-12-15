@@ -61,37 +61,39 @@ by `AlgebraicGeometry.isAlgebraicSpace_yoneda`.
 * [Stacks Project, Tag 04JW](https://stacks.math.columbia.edu/tag/04JW)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A morphism from the spectrum of an algebraically closed field to a presheaf over a scheme.
 For an algebraic space this is a geometric point. -/
 @[stacks 0486 "part (1): geometric point"]
-abbrev GeometricPoint (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+abbrev GeometricPoint (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) : Type (u + 1) :=
   {p : FieldValuedPoint B S hS F // IsAlgClosed p.carrier}
 
 /-- The point of the algebraic space represented by a geometric point. -/
 @[stacks 0486 "part (2): image point"]
-abbrev GeometricPoint.image {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+abbrev GeometricPoint.image {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : GeometricPoint B S hS F) :
     points B S hS F := p.val.class B S hS F
 
 /-- A geometric point lies over its image point in the underlying point set. -/
 @[stacks 0486 "part (2): lying over a point"]
-abbrev GeometricPoint.LiesOver {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+abbrev GeometricPoint.LiesOver {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (p : GeometricPoint B S hS F)
     (x : points B S hS F) : Prop := p.image = x
 
 /-- An étale neighbourhood of a geometric point of an algebraic space, with a chosen lift from
 the same field spectrum as the given geometric point. -/
 @[stacks 04JV "part (1): étale neighborhoods", sga "4½ Arcata 2.3.1" "étale neighbourhood"]
-structure EtaleNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+structure EtaleNeighborhood (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (_hF : IsAlgebraicSpace B S hS F)
     (x : GeometricPoint B S hS F) where
@@ -110,7 +112,7 @@ structure EtaleNeighborhood (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Conta
 
 namespace EtaleNeighborhood
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   {hF : IsAlgebraicSpace B S hS F} {x : GeometricPoint B S hS F}
 
@@ -155,17 +157,17 @@ end EtaleNeighborhood
 section: the fibre over the unique point is nonempty, and an étale morphism of schemes factors
 through any point of its source lying over a separably closed field. -/
 theorem exists_section_of_surjective_etale_spec
-    (k : Type u) [Field k] [IsAlgClosed k] {Y : Scheme.{u}}
-    (f : Y ⟶ Spec (.of k)) [Etale f] [Surjective f] :
-    ∃ s : Spec (.of k) ⟶ Y, s ≫ f = 𝟙 _ := by
+    (k : Type u) [Field k] [IsAlgClosed k] {Y : AlgebraicGeometry.Scheme.{u}}
+    (f : Y ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.Etale f] [AlgebraicGeometry.Surjective f] :
+    ∃ s : AlgebraicGeometry.Spec (.of k) ⟶ Y, s ≫ f = 𝟙 _ := by
   obtain ⟨y, _⟩ := f.surjective (IsLocalRing.closedPoint k)
-  obtain ⟨s, hs, _⟩ := Scheme.exists_fac_of_etale_of_isSepClosed f (𝟙 _) y (by subsingleton)
+  obtain ⟨s, hs, _⟩ := AlgebraicGeometry.Scheme.exists_fac_of_etale_of_isSepClosed f (𝟙 _) y (by subsingleton)
   exact ⟨s, by simpa using hs⟩
 
 /-- Every étale neighbourhood of a geometric point admits a refinement by a scheme. -/
 @[stacks 04JW "scheme_refinement"]
 theorem exists_scheme_refinement (B : BigFppfSite.{u})
-    (S : Scheme.{u}) (hS : B.Contains S)
+    (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
     (hF : IsAlgebraicSpace B S hS F)
     (x : GeometricPoint B S hS F)
@@ -179,9 +181,9 @@ theorem exists_scheme_refinement (B : BigFppfSite.{u})
   let snd := hrep.snd g
   let fst := hrep.fst g
   have hpb : IsPullback fst (yoneda.map snd) atlas g := hrep.isPullback g
-  have _ : Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
+  have _ : AlgebraicGeometry.Surjective ((BigFppfOver.toScheme B S hS).map snd) :=
     hatlas_surjective.property_snd g
-  have _ : Etale ((BigFppfOver.toScheme B S hS).map snd) :=
+  have _ : AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map snd) :=
     hatlas_etale.property g fst snd hpb
   have _ : IsAlgClosed x.val.carrier := x.property
   obtain ⟨sec, hsec⟩ := exists_section_of_surjective_etale_spec x.val.carrier
@@ -228,3 +230,4 @@ theorem exists_scheme_refinement (B : BigFppfSite.{u})
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,44 +46,47 @@ over a nonempty open of an integral scheme.
 * [Stacks Project, Tag 01R7](https://stacks.math.columbia.edu/tag/01R7)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **The projection from the scheme theoretic image of a section to the base is an isomorphism
 when it is affine.** For `X` integral and normal, `p : P ⟶ X` proper and `s` a section of `p`
 over a nonempty open `U ⊆ X`, the image of `s` is proper and birational over `X`; if it is affine
 over `X` as well then it is finite over `X` ([Stacks, Tag 01WN]) and therefore an isomorphism
 ([Stacks, Tag 0AB1]). -/
-theorem isIso_imageι_comp_of_isAffineHom {X P : Scheme.{u}} [IsIntegral X] [IsNormal X]
-    (p : P ⟶ X) [IsProper p] (U : X.Opens) [Nonempty U] (s : U.toScheme ⟶ P)
-    (hs : s ≫ p = U.ι) (haff : IsAffineHom (s.imageι ≫ p)) :
+theorem isIso_imageι_comp_of_isAffineHom {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X] [IsNormal X]
+    (p : P ⟶ X) [AlgebraicGeometry.IsProper p] (U : X.Opens) [Nonempty U] (s : U.toScheme ⟶ P)
+    (hs : s ≫ p = U.ι) (haff : AlgebraicGeometry.IsAffineHom (s.imageι ≫ p)) :
     IsIso (s.imageι ≫ p) := by
   have hmod : IsModification (s.imageι ≫ p) :=
     Stacks.Divisors.isModification_imageι_comp p U s hs
-  have : IsIntegral s.image := hmod.source_isIntegral
-  have : IsFinite (s.imageι ≫ p) :=
-    IsFinite.iff_isProper_and_isAffineHom.mpr ⟨hmod.isProper, haff⟩
+  have : AlgebraicGeometry.IsIntegral s.image := hmod.source_isIntegral
+  have : AlgebraicGeometry.IsFinite (s.imageι ≫ p) :=
+    AlgebraicGeometry.IsFinite.iff_isProper_and_isAffineHom.mpr ⟨hmod.isProper, haff⟩
   exact isIso_of_isIntegralHom_of_isBirational_of_isNormal (s.imageι ≫ p) hmod.isBirational
 
 /-- **A section over an open whose image is affine over the base extends to the whole base.** The
 extension is the inverse of `isIso_imageι_comp_of_isAffineHom` followed by the closed immersion
 of the scheme theoretic image, and it restricts to the given section on `U`. -/
-theorem exists_section_comp_eq_of_isAffineHom_imageι_comp {X P : Scheme.{u}} [IsIntegral X]
-    [IsNormal X] (p : P ⟶ X) [IsProper p] (U : X.Opens) [Nonempty U] (s : U.toScheme ⟶ P)
-    (hs : s ≫ p = U.ι) (haff : IsAffineHom (s.imageι ≫ p)) :
+theorem exists_section_comp_eq_of_isAffineHom_imageι_comp {X P : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsIntegral X]
+    [IsNormal X] (p : P ⟶ X) [AlgebraicGeometry.IsProper p] (U : X.Opens) [Nonempty U] (s : U.toScheme ⟶ P)
+    (hs : s ≫ p = U.ι) (haff : AlgebraicGeometry.IsAffineHom (s.imageι ≫ p)) :
     ∃ σ : X ⟶ P, σ ≫ p = 𝟙 X ∧ U.ι ≫ σ = s := by
   have := isIso_imageι_comp_of_isAffineHom p U s hs haff
   have hfac : s.toImage ≫ (s.imageι ≫ p) = U.ι := by
-    rw [← Category.assoc, Scheme.Hom.toImage_imageι, hs]
+    rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι, hs]
   refine ⟨inv (s.imageι ≫ p) ≫ s.imageι, ?_, ?_⟩
   · rw [Category.assoc, IsIso.inv_hom_id]
-  · rw [← hfac, Category.assoc, IsIso.hom_inv_id_assoc, Scheme.Hom.toImage_imageι]
+  · rw [← hfac, Category.assoc, IsIso.hom_inv_id_assoc, AlgebraicGeometry.Scheme.Hom.toImage_imageι]
 
 end AlgebraicGeometry
 
 end
+end Stacks

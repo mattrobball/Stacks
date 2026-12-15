@@ -107,15 +107,17 @@ the site, so no morphism is added or lost.
 * [Stacks Project, Tag 060V](https://stacks.math.columbia.edu/tag/060V)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- The Yoneda bijection, read at the identity: the section of a presheaf corresponding to a
 morphism out of a representable is recovered by evaluating that morphism at the identity. -/
@@ -348,7 +350,7 @@ theorem isPullback_preimage_chart (f : X ⟶ Y) {G G' : (BigFppfOver B S hS)ᵒ�
         (⟨pullback f.hom c', hXc'⟩ : AlgebraicSpaces B S hS) ⟶ ⟨pullback f.hom c, hXc⟩) :=
     IsPullback.of_map_of_faithful
       (F := ObjectProperty.ι (fun F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u => IsAlgebraicSpace B S hS F))
-      (Subfunctor.isPullback_preimage (hilbertChartMap f k hk) Z)
+      (CategoryTheory.Subfunctor.isPullback_preimage (hilbertChartMap f k hk) Z)
   have houter : IsPullback
       (ObjectProperty.homMk (hilbertChartMap f k hk) :
         (⟨pullback f.hom c', hXc'⟩ : AlgebraicSpaces B S hS) ⟶ ⟨pullback f.hom c, hXc⟩)
@@ -791,3 +793,4 @@ end Chart
 end AlgebraicGeometry.Space
 
 end
+end Stacks

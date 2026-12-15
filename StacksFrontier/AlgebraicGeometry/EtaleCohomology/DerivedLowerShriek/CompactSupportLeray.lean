@@ -36,8 +36,8 @@ variable (k : Type u) [Field k] {U S : Scheme.{u}} (f : U ⟶ S) (fS : S ⟶ Spe
   [IsSeparated f] [LocallyOfFiniteType f]
   [LocallyOfFiniteType fS] [QuasiCompact fS] [IsSeparated fS]
   [LocallyOfFiniteType (f ≫ fS)] [QuasiCompact (f ≫ fS)] [IsSeparated (f ≫ fS)]
-  (jf : CompactificationOf (Over.mk f)) (jS : CompactificationOf (Over.mk fS))
-  (j : CompactificationOf (Over.mk (f ≫ fS))) (Λ : Type) [Ring Λ]
+  (jf : AlgebraicGeometry.CompactificationOf (Over.mk f)) (jS : AlgebraicGeometry.CompactificationOf (Over.mk fS))
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk (f ≫ fS))) (Λ : Type) [Ring Λ]
 
 /-- **The Leray isomorphism `RΓ_c(U, K) ≅ RΓ_c(S, Rf_! K)`** on `D⁺_tors(U_étale, Λ)`, from the
 composition isomorphism of Tag 0F7J. -/

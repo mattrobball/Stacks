@@ -1109,15 +1109,15 @@ family `𝒮` of `R`-subalgebras of `R'` whose union is `R'`, each a local ring 
 covering `R'`, which is equivalent since the transition maps of such a system are injective. `K`
 is allowed to live in a universe of its own, the source's case being `v = u`. See the module
 docstring.", ega "IV 18.8.6" "(18.8.6.2)"]
-public theorem IsLocalRing.exists_finiteEtale_directed_residueField_algEquiv (R : Type u)
-    [CommRing R] [IsLocalRing R] (K : Type v) [Field K] [Algebra (ResidueField R) K]
-    [Algebra.IsSeparable (ResidueField R) K] :
+public theorem _root_.Stacks.IsLocalRing.exists_finiteEtale_directed_residueField_algEquiv (R : Type u)
+    [CommRing R] [IsLocalRing R] (K : Type v) [Field K] [Algebra (_root_.IsLocalRing.ResidueField R) K]
+    [Algebra.IsSeparable (_root_.IsLocalRing.ResidueField R) K] :
     ∃ (R' : Type (max u v)) (_ : CommRing R') (_ : Algebra R R') (_ : IsLocalRing R')
       (_ : IsLocalHom (algebraMap R R')) (𝒮 : Set (Subalgebra R R')),
       DirectedOn (· ≤ ·) 𝒮 ∧
       (∀ x : R', ∃ S ∈ 𝒮, x ∈ S) ∧
       (∀ S ∈ 𝒮, Module.Finite R S ∧ Algebra.Etale R S ∧ IsLocalRing S) ∧
-      Nonempty (ResidueField R' ≃ₐ[ResidueField R] K) :=
+      Nonempty (_root_.IsLocalRing.ResidueField R' ≃ₐ[_root_.IsLocalRing.ResidueField R] K) :=
   Stacks.Etale.ResidueFieldColimit.solution R K
 
 end

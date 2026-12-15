@@ -39,7 +39,7 @@ section Base
 variable {Λ R B : Type u} [CommRing Λ] [CommRing R] [CommRing B] [Algebra Λ B] [Algebra R B]
 
 /-- **The Kähler differentials over two bases with the same image in `B` agree.** -/
-def baseEquiv (b : Λ ≃+* R) (h : ∀ l, algebraMap Λ B l = algebraMap R B (b l)) :
+def _root_.Stacks.Root.KaehlerDifferential.baseEquiv (b : Λ ≃+* R) (h : ∀ l, algebraMap Λ B l = algebraMap R B (b l)) :
     Ω[B⁄Λ] ≃ₗ[B] Ω[B⁄R] :=
   letI : Algebra Λ R := b.toRingHom.toAlgebra
   haveI : IsScalarTower Λ R B := .of_algebraMap_eq h
@@ -53,8 +53,8 @@ def baseEquiv (b : Λ ≃+* R) (h : ∀ l, algebraMap Λ B l = algebraMap R B (b
 
 /-- `baseEquiv` sends `D Λ B x` to `D R B x`. -/
 @[simp]
-theorem baseEquiv_D (b : Λ ≃+* R) (h : ∀ l, algebraMap Λ B l = algebraMap R B (b l)) (x : B) :
-    baseEquiv b h (D Λ B x) = D R B x := by
+theorem _root_.Stacks.Root.KaehlerDifferential.baseEquiv_D (b : Λ ≃+* R) (h : ∀ l, algebraMap Λ B l = algebraMap R B (b l)) (x : B) :
+    Stacks.Root.KaehlerDifferential.baseEquiv b h (D Λ B x) = D R B x := by
   let : Algebra Λ R := b.toRingHom.toAlgebra
   have : IsScalarTower Λ R B := .of_algebraMap_eq h
   exact (map_D Λ R B B x).trans rfl
@@ -68,51 +68,51 @@ variable {Λ B : CommRingCat.{u}} (φ : Λ ⟶ B) {R C : Type u} [CommRing R] [C
 
 variable (R) in
 /-- The `R`-algebra structure of `B` transported from `C`. -/
-abbrev transportAlgebra : Algebra R B := ((e : C →+* B).comp (algebraMap R C)).toAlgebra
+abbrev _root_.Stacks.KaehlerDifferential.transportAlgebra : Algebra R B := ((e : C →+* B).comp (algebraMap R C)).toAlgebra
 
 variable (R) in
 /-- The identification `C ≅ B` as an isomorphism of `R`-algebras. -/
-def transportAlgEquiv : letI := transportAlgebra R e; C ≃ₐ[R] B :=
-  letI := transportAlgebra R e
+def _root_.Stacks.KaehlerDifferential.transportAlgEquiv : letI := Stacks.KaehlerDifferential.transportAlgebra R e; C ≃ₐ[R] B :=
+  letI := Stacks.KaehlerDifferential.transportAlgebra R e
   AlgEquiv.ofCommutes e fun _ => rfl
 
 /-- **The Kähler forms of `φ : Λ ⟶ B` are the Kähler forms of `C` over `R`.** -/
-def formsTransport (p : ℕ) :
+def _root_.Stacks.KaehlerDifferential.formsTransport (p : ℕ) :
     ⋀[B]^p ↥(CommRingCat.KaehlerDifferential φ) ≃+ ⋀[C]^p (Ω[C⁄R]) :=
   letI := φ.hom.toAlgebra
-  letI := transportAlgebra R e
+  letI := Stacks.KaehlerDifferential.transportAlgebra R e
   let hb : ∀ l, algebraMap Λ B l = algebraMap R B (b l) := h
-  ((Stacks.AffineExteriorPower.exteriorPowerCongr (baseEquiv b hb) p).toAddEquiv).trans
-    { toFun := formsₛₗ ((transportAlgEquiv R e).symm : B →ₐ[R] C) p
-      invFun := formsₛₗ (transportAlgEquiv R e : C →ₐ[R] B) p
-      left_inv := formsₛₗ_apply_symm (transportAlgEquiv R e) p
-      right_inv := formsₛₗ_symm_apply (transportAlgEquiv R e) p
+  ((Stacks.AffineExteriorPower.exteriorPowerCongr (Stacks.Root.KaehlerDifferential.baseEquiv b hb) p).toAddEquiv).trans
+    { toFun := Stacks.KaehlerDifferential.formsₛₗ ((Stacks.KaehlerDifferential.transportAlgEquiv R e).symm : B →ₐ[R] C) p
+      invFun := Stacks.KaehlerDifferential.formsₛₗ (Stacks.KaehlerDifferential.transportAlgEquiv R e : C →ₐ[R] B) p
+      left_inv := Stacks.KaehlerDifferential.formsₛₗ_apply_symm (Stacks.KaehlerDifferential.transportAlgEquiv R e) p
+      right_inv := Stacks.KaehlerDifferential.formsₛₗ_symm_apply (Stacks.KaehlerDifferential.transportAlgEquiv R e) p
       map_add' := map_add _ }
 
 /-- The transport is semilinear: `c • x` goes to `e.symm c` times the image of `x`. -/
-theorem formsTransport_smul (p : ℕ) (c : B) (x : ⋀[B]^p ↥(CommRingCat.KaehlerDifferential φ)) :
-    formsTransport φ b e h p (c • x) = e.symm c • formsTransport φ b e h p x := by
+theorem _root_.Stacks.KaehlerDifferential.formsTransport_smul (p : ℕ) (c : B) (x : ⋀[B]^p ↥(CommRingCat.KaehlerDifferential φ)) :
+    Stacks.KaehlerDifferential.formsTransport φ b e h p (c • x) = e.symm c • Stacks.KaehlerDifferential.formsTransport φ b e h p x := by
   let := φ.hom.toAlgebra
-  let := transportAlgebra R e
-  change formsₛₗ _ p (Stacks.AffineExteriorPower.exteriorPowerCongr _ p (c • x)) = _
+  let := Stacks.KaehlerDifferential.transportAlgebra R e
+  change Stacks.KaehlerDifferential.formsₛₗ _ p (Stacks.AffineExteriorPower.exteriorPowerCongr _ p (c • x)) = _
   rw [LinearEquiv.map_smul, map_smulₛₗ]
   rfl
 
 /-- **The transport on generators**: `d x₁ ∧ ⋯ ∧ d x_p` goes to the wedge of the differentials of
 the corresponding elements of `C`. -/
-theorem formsTransport_ιMulti_d (p : ℕ) (x : Fin p → B) :
-    formsTransport φ b e h p
+theorem _root_.Stacks.KaehlerDifferential.formsTransport_ιMulti_d (p : ℕ) (x : Fin p → B) :
+    Stacks.KaehlerDifferential.formsTransport φ b e h p
         (exteriorPower.ιMulti B p fun i ↦ CommRingCat.KaehlerDifferential.d (f := φ) (x i)) =
       exteriorPower.ιMulti C p fun i ↦ D R C (e.symm (x i)) := by
   let := φ.hom.toAlgebra
-  let := transportAlgebra R e
+  let := Stacks.KaehlerDifferential.transportAlgebra R e
   let hb : ∀ l, algebraMap Λ B l = algebraMap R B (b l) := h
-  change formsₛₗ _ p (exteriorPower.map p (baseEquiv b hb).toLinearMap
+  change Stacks.KaehlerDifferential.formsₛₗ _ p (exteriorPower.map p (Stacks.Root.KaehlerDifferential.baseEquiv b hb).toLinearMap
     (exteriorPower.ιMulti B p fun i ↦ D Λ B (x i))) = _
-  rw [exteriorPower.map_apply_ιMulti, formsₛₗ_ιMulti]
+  rw [exteriorPower.map_apply_ιMulti, Stacks.KaehlerDifferential.formsₛₗ_ιMulti]
   congr 1
   funext i
-  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, baseEquiv_D, mapₛₗ_D]
+  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, Stacks.Root.KaehlerDifferential.baseEquiv_D, Stacks.KaehlerDifferential.mapₛₗ_D]
   rfl
 
 end Transport
@@ -128,29 +128,29 @@ variable {Λ B₁ B₂ : CommRingCat.{u}} (φ₁ : Λ ⟶ B₁) (φ₂ : Λ ⟶ 
 include hρ in
 /-- **The transport is natural**: the map of forms along `ρ' : B₁ ⟶ B₂` is, after transport, the
 map of forms along the corresponding `ρ : C₁ → C₂`. -/
-theorem formsTransport_formsMap (p : ℕ) (x : ⋀[B₁]^p ↥(CommRingCat.KaehlerDifferential φ₁)) :
-    formsTransport φ₂ b e₂ h₂ p
+theorem _root_.Stacks.KaehlerDifferential.formsTransport_formsMap (p : ℕ) (x : ⋀[B₁]^p ↥(CommRingCat.KaehlerDifferential φ₁)) :
+    Stacks.KaehlerDifferential.formsTransport φ₂ b e₂ h₂ p
         (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap φ₁ φ₂ ρ' hρ' p x) =
-      formsₛₗ ρ p (formsTransport φ₁ b e₁ h₁ p x) := by
+      Stacks.KaehlerDifferential.formsₛₗ ρ p (Stacks.KaehlerDifferential.formsTransport φ₁ b e₁ h₁ p x) := by
   have hsymm : ∀ c : B₁, e₂.symm (ρ' c) = ρ (e₁.symm c) := fun c => by
     rw [RingEquiv.symm_apply_eq, hρ, RingEquiv.apply_symm_apply]
   refine Stacks.AlgebraicGeometry.AffineOpenDeRham.eq_of_smul_ιMulti_d φ₁ p
-    (fun y => formsTransport φ₂ b e₂ h₂ p
+    (fun y => Stacks.KaehlerDifferential.formsTransport φ₂ b e₂ h₂ p
       (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap φ₁ φ₂ ρ' hρ' p y))
-    (fun y => formsₛₗ ρ p (formsTransport φ₁ b e₁ h₁ p y)) ?_ ?_ ?_ ?_ x
+    (fun y => Stacks.KaehlerDifferential.formsₛₗ ρ p (Stacks.KaehlerDifferential.formsTransport φ₁ b e₁ h₁ p y)) ?_ ?_ ?_ ?_ x
   · rw [Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_zero, map_zero, map_zero, map_zero]
   · intro y z hy hz
     rw [Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_add, map_add, map_add, map_add, hy, hz]
   · intro c y hy
-    rw [Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_smul, formsTransport_smul, hy,
-      formsTransport_smul, map_smulₛₗ, hsymm]
+    rw [Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_smul, Stacks.KaehlerDifferential.formsTransport_smul, hy,
+      Stacks.KaehlerDifferential.formsTransport_smul, map_smulₛₗ, hsymm]
     rfl
   · intro c
-    rw [Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_ιMulti_d, formsTransport_ιMulti_d,
-      formsTransport_ιMulti_d, formsₛₗ_ιMulti]
+    rw [Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_ιMulti_d, Stacks.KaehlerDifferential.formsTransport_ιMulti_d,
+      Stacks.KaehlerDifferential.formsTransport_ιMulti_d, Stacks.KaehlerDifferential.formsₛₗ_ιMulti]
     congr 1
     funext i
-    rw [mapₛₗ_D, ← hsymm]
+    rw [Stacks.KaehlerDifferential.mapₛₗ_D, ← hsymm]
 
 end Naturality
 

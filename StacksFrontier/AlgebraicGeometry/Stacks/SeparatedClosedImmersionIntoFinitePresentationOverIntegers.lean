@@ -35,19 +35,21 @@ base change to `Y`.
 * [Stacks Project, Tag 08K1](https://stacks.math.columbia.edu/tag/08K1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u w
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 open Space
 
 section General
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 section Stage
 
@@ -66,12 +68,12 @@ theorem exists_separated_closedImmersion_of_noetherianLimitSystem
     (hlft : AlgebraicStacks.IsLocallyOfFiniteType B S hS f)
     (h𝒳qc : IsQuasiCompactStack.{u, w} B S hS 𝒳.val 𝒳.property)
     (hsep : AlgebraicStacks.IsSeparated B S hS f)
-    (h07SU : ∀ Z : (BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) B.contains_terminal Z →
-        Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) B.contains_terminal
+    (h07SU : ∀ Z : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal Z →
+        Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal
             B.contains_terminal Z →
-          HasNoetherianApproximation B (⊤_ Scheme.{u}) B.contains_terminal B.contains_terminal Z)
+          HasNoetherianApproximation B (⊤_ AlgebraicGeometry.Scheme.{u}) B.contains_terminal B.contains_terminal Z)
     (hconv : Space.SiteContainsBaseChangeLimits B S hS D.system) :
     ∃ (𝒳' : AlgebraicStacks.{u, w} B S hS)
       (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B S hS D.limitSpace.obj D.limitSpace.property)
@@ -105,7 +107,7 @@ end Stage
 
 end General
 
-variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ Scheme.{u}))
+variable {B : BigFppfSite.{u}} (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **Stacks 0CQ2 over `Spec ℤ`.** Let `f : 𝒳 ⟶ Y` be a separated 1-morphism locally of finite
 type from a quasi-compact algebraic stack over `Spec ℤ` to a quasi-compact quasi-separated
@@ -118,24 +120,24 @@ convention (`AlgebraicGeometry.Space.hasConventionalNoetherianApproximation_of_e
 `AlgebraicGeometry.Stack.exists_separated_closedImmersion_of_noetherianLimitSystem` applies to
 it. -/
 theorem exists_separated_finitePresentation_closedImmersion_overIntegers
-    (Y : (BigFppfOver B (⊤_ Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
-    (hY : IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Y)
-    (𝒳 : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ Y hY)
-    (hlft : AlgebraicStacks.IsLocallyOfFiniteType B (⊤_ Scheme.{u}) hZ f)
-    (h𝒳qc : IsQuasiCompactStack.{u, w} B (⊤_ Scheme.{u}) hZ 𝒳.val 𝒳.property)
-    (hsep : AlgebraicStacks.IsSeparated B (⊤_ Scheme.{u}) hZ f)
-    (hYqc : Space.IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Y)
-    (hYqs : Space.IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Y) :
-    ∃ (𝒳' : AlgebraicStacks.{u, w} B (⊤_ Scheme.{u}) hZ)
-      (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B (⊤_ Scheme.{u}) hZ Y hY)
+    (Y : (BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)ᵒᵖ ⥤ Type u)
+    (hY : IsAlgebraicSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (𝒳 : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+    (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY)
+    (hlft : AlgebraicStacks.IsLocallyOfFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (h𝒳qc : IsQuasiCompactStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ 𝒳.val 𝒳.property)
+    (hsep : AlgebraicStacks.IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f)
+    (hYqc : Space.IsQuasiCompactSpace B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y)
+    (hYqs : Space.IsAbsolutelyQuasiSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ hZ Y) :
+    ∃ (𝒳' : AlgebraicStacks.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ)
+      (f' : 𝒳' ⟶ algebraicSpaceStack.{u, w} B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y hY)
       (i : 𝒳 ⟶ 𝒳'),
-      AlgebraicStacks.IsSeparated B (⊤_ Scheme.{u}) hZ f' ∧
-        AlgebraicStacks.IsFinitePresentation B (⊤_ Scheme.{u}) hZ f' ∧
-          AlgebraicStacks.IsClosedImmersion B (⊤_ Scheme.{u}) hZ i ∧
+      AlgebraicStacks.IsSeparated B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' ∧
+        AlgebraicStacks.IsFinitePresentation B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ f' ∧
+          AlgebraicStacks.IsClosedImmersion B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ i ∧
             Nonempty (i ≫ f' ≅ f) := by
   obtain ⟨U, a, -, has, hae⟩ :=
-    (Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ Scheme.{u}) hZ Y
+    (Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ Y
       hY).mp hYqc
   obtain ⟨A, hconv⟩ := Space.hasConventionalNoetherianApproximation_of_etaleAtlas hY hYqc hYqs U a
     has hae
@@ -152,3 +154,4 @@ theorem exists_separated_finitePresentation_closedImmersion_overIntegers
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

@@ -66,12 +66,13 @@ No `@[stacks]` attribute is placed here: the tag of the composition theorem sits
 * [Stacks Project, Tag 0GMT](https://stacks.math.columbia.edu/tag/0GMT)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open CochainComplex.DerivedExtensionScalars
 open StacksDraft.DerivedHom
-open scoped TensorProduct
+open scoped _root_.TensorProduct
 
 universe u
 
@@ -92,7 +93,7 @@ theorem isGE_mapDerivedCategory_restrictScalars {S T : Type u} [CommRing S] [Com
   intro i hi
   have hz := (DerivedCategory.isGE_iff K b).1 inferInstance i hi
   refine IsZero.of_iso ?_
-    (((ModuleCat.restrictScalars.{u} f).mapDerivedCategoryCompHomologyFunctorIso i).app K)
+    (((CategoryTheory.Functor.mapDerivedCategoryCompHomologyFunctorIso (ModuleCat.restrictScalars.{u} f) i)).app K)
   rw [IsZero.iff_id_eq_zero]
   dsimp only [Functor.comp_obj]
   rw [← (ModuleCat.restrictScalars.{u} f).map_id, hz.eq_of_src (𝟙 _) 0, Functor.map_zero]
@@ -222,3 +223,4 @@ end
 end Dualizing
 
 end
+end Stacks

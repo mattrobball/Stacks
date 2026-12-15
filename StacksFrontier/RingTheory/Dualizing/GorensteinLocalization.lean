@@ -46,9 +46,10 @@ for this.
 * [Stacks Project, Tag 0BJL](https://stacks.math.columbia.edu/tag/0BJL)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -105,3 +106,4 @@ public theorem isGorensteinRing_of_ringEquiv {R S : Type u} [CommRing R] [CommRi
 end Dualizing
 
 end
+end Stacks

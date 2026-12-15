@@ -58,16 +58,18 @@ flat local homomorphism, whose closed fibre is a localization of `κ(x) ⊗_k K`
 * [Stacks Project, Tag 045P](https://stacks.math.columbia.edu/tag/045P)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory Limits
-open RingTheory.Sequence
-open IsLocalRing
-open scoped TensorProduct
+open _root_.CategoryTheory Limits
+open _root_.RingTheory.Sequence
+open _root_.IsLocalRing
+open scoped _root_.TensorProduct
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 attribute [local instance] Localization.AtPrime.algebraOfLiesOver
@@ -240,21 +242,21 @@ private theorem isMaximalCohenMacaulay_pushoutAtPrime_iff
 /-- The local ring at a point of a scheme locally of finite type over a field is essentially of
 finite type over that field. -/
 private lemma essFiniteType_stalk_over_field_of_locallyOfFiniteType
-    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
-    [LocallyOfFiniteType f] (x : X) :
+    (k : Type u) [Field k] (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k))
+    [AlgebraicGeometry.LocallyOfFiniteType f] (x : X) :
     letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
     Algebra.EssFiniteType k (X.presheaf.stalk x) := by
-  let R := (Spec (.of k)).presheaf.stalk (f.base x)
+  let R := (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x)
   let A := X.presheaf.stalk x
   let _ : Algebra k A := (fieldToStalk f x).hom.toAlgebra
-  let _ : Algebra k R := StructureSheaf.stalkAlgebra k (f.base x)
+  let _ : Algebra k R := AlgebraicGeometry.StructureSheaf.stalkAlgebra k (f.base x)
   let _ : Algebra R A := (f.stalkMap x).hom.toAlgebra
   have hcat : CommRingCat.ofHom (algebraMap k R) ≫ f.stalkMap x = fieldToStalk f x := by
-    change ((Scheme.ΓSpecIso (.of k)).inv ≫
-      (Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp)) ≫ f.stalkMap x =
-        (Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial
+    change ((AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫
+      (AlgebraicGeometry.Spec (.of k)).presheaf.germ ⊤ (f.base x) (by simp)) ≫ f.stalkMap x =
+        (AlgebraicGeometry.Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ x trivial
     rw [Category.assoc,
-      Scheme.Hom.germ_stalkMap (f := f) (U := ⊤) (x := x) (hx := by simp)]
+      AlgebraicGeometry.Scheme.Hom.germ_stalkMap (f := f) (U := ⊤) (x := x) (hx := by simp)]
     simp
   have hmap : algebraMap k A = (algebraMap R A).comp (algebraMap k R) := by
     simpa [RingHom.algebraMap_toAlgebra, CommRingCat.hom_comp] using
@@ -263,27 +265,27 @@ private lemma essFiniteType_stalk_over_field_of_locallyOfFiniteType
   have hclosed : f.base x = IsLocalRing.closedPoint k := Subsingleton.elim _ _
   have hsurj : Function.Surjective (algebraMap k R) := by
     let eR : R ≅ .of k :=
-      (Spec (.of k)).presheaf.stalkCongr (Inseparable.of_eq hclosed) ≪≫
-        stalkClosedPointIso (.of k)
+      (AlgebraicGeometry.Spec (.of k)).presheaf.stalkCongr (Inseparable.of_eq hclosed) ≪≫
+        AlgebraicGeometry.stalkClosedPointIso (.of k)
     have heq : (algebraMap k R) = eR.inv.hom := by
       ext s
-      change (StructureSheaf.toStalk k (f.base x)).hom s = _
+      change (AlgebraicGeometry.StructureSheaf.toStalk k (f.base x)).hom s = _
       dsimp only [eR, Iso.trans_inv]
-      rw [stalkClosedPointIso_inv]
-      change (StructureSheaf.toStalk k (f.base x)).hom s =
-        (StructureSheaf.toStalk k (IsLocalRing.closedPoint k) ≫
-          (Spec (.of k)).presheaf.stalkSpecializes
+      rw [AlgebraicGeometry.stalkClosedPointIso_inv]
+      change (AlgebraicGeometry.StructureSheaf.toStalk k (f.base x)).hom s =
+        (AlgebraicGeometry.StructureSheaf.toStalk k (IsLocalRing.closedPoint k) ≫
+          (AlgebraicGeometry.Spec (.of k)).presheaf.stalkSpecializes
             (Inseparable.of_eq hclosed).le).hom s
       exact congrArg
-        (fun h : .of k ⟶ (Spec (.of k)).presheaf.stalk (f.base x) => h.hom s)
-        (StructureSheaf.toStalk_stalkSpecializes
+        (fun h : .of k ⟶ (AlgebraicGeometry.Spec (.of k)).presheaf.stalk (f.base x) => h.hom s)
+        (AlgebraicGeometry.StructureSheaf.toStalk_stalkSpecializes
           (R := k) (Inseparable.of_eq hclosed).le).symm
     exact heq ▸ (ConcreteCategory.bijective_of_isIso eR.inv).surjective
   have hR : Algebra.EssFiniteType k R :=
     RingHom.essFiniteType_algebraMap.mp (RingHom.FiniteType.of_surjective _ hsurj).essFiniteType
   have hRA : Algebra.EssFiniteType R A := by
     rw [← RingHom.essFiniteType_algebraMap, RingHom.algebraMap_toAlgebra]
-    exact LocallyOfFiniteType.stalkMap f x
+    exact AlgebraicGeometry.LocallyOfFiniteType.stalkMap f x
   exact Algebra.EssFiniteType.comp k R A
 
 /-- Cohen–Macaulayness of the local ring of a scheme over a field is unchanged by extending the
@@ -291,20 +293,20 @@ ground field, provided one of the two residue extensions is essentially of finit
 @[ega "IV 6.3.5" "special case", ega "IV 6.7.2" "more general", sga "3 VIA 1.1.1" "more general"]
 public theorem isCohenMacaulayLocalRing_stalk_baseChange_iff
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) (x : X)
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
-    (hx' : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x)
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
+    (hx' : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x)
     [IsNoetherianRing (X.presheaf.stalk x)]
     [IsNoetherianRing
-      ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x')]
+      ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x')]
     (hfg : letI : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
       Algebra.EssFiniteType k (X.presheaf.stalk x) ∨ Algebra.EssFiniteType k K) :
     IsCohenMacaulayLocalRing (X.presheaf.stalk x) ↔
       IsCohenMacaulayLocalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') := by
-  let pX := pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') := by
+  let pX := pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))
   let A : Type u := X.presheaf.stalk x
-  let B : Type u := (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x'
+  let B : Type u := (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x'
   let α := fieldToStalk f x
   let β : CommRingCat.of k ⟶ CommRingCat.of K :=
     CommRingCat.ofHom (algebraMap k K)
@@ -373,18 +375,18 @@ that is what makes the local ring on the right a Noetherian local ring. -/
   sga "3 VIA 1.1.1" "more general"]
 public theorem isCohenMacaulayLocalRing_stalk_iff_of_finiteType_fieldExtension
     (k K : Type u) [Field k] [Field K] [Algebra k K] [Algebra.EssFiniteType k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [IsLocallyNoetherian X] (x : X)
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
-    (hx' : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
-    letI : IsLocallyNoetherian
-        (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme) :=
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.IsLocallyNoetherian X] (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
+    (hx' : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian
+        (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme) :=
       (isLocallyNoetherian_baseChange_iff k K X f).mp inferInstance
     IsCohenMacaulayLocalRing (X.presheaf.stalk x) ↔
       IsCohenMacaulayLocalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') := by
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') := by
   let _ : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
-  let _ : IsLocallyNoetherian
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme) :=
+  let _ : AlgebraicGeometry.IsLocallyNoetherian
+      (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme) :=
     (isLocallyNoetherian_baseChange_iff k K X f).mp inferInstance
   exact isCohenMacaulayLocalRing_stalk_baseChange_iff k K X f x x' hx' (.inr inferInstance)
 
@@ -397,18 +399,18 @@ field. -/
   ega "IV 6.7.1" "F = O_X, CM clause"]
 public theorem isCohenMacaulayLocalRing_stalk_iff_of_locallyOfFiniteType
     (k K : Type u) [Field k] [Field K] [Algebra k K]
-    (X : Scheme.{u}) (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (x : X)
-    (x' : (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme))
-    (hx' : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
-    letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+    (X : AlgebraicGeometry.Scheme.{u}) (f : X ⟶ AlgebraicGeometry.Spec (.of k)) [AlgebraicGeometry.LocallyOfFiniteType f] (x : X)
+    (x' : (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme))
+    (hx' : (pullback.fst f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).base x' = x) :
+    letI : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
     IsCohenMacaulayLocalRing (X.presheaf.stalk x) ↔
       IsCohenMacaulayLocalRing
-        ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') := by
-  have : IsLocallyNoetherian
-      (pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme) :=
-    LocallyOfFiniteType.isLocallyNoetherian
-      (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap k K))))
-  let _ : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+        ((pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))).presheaf.stalk x') := by
+  have : AlgebraicGeometry.IsLocallyNoetherian
+      (pullback f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))) : AlgebraicGeometry.Scheme) :=
+    AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
+      (pullback.snd f (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K))))
+  let _ : AlgebraicGeometry.IsLocallyNoetherian X := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
   let _ : Algebra k (X.presheaf.stalk x) := (fieldToStalk f x).hom.toAlgebra
   exact isCohenMacaulayLocalRing_stalk_baseChange_iff k K X f x x' hx'
     (.inl (essFiniteType_stalk_over_field_of_locallyOfFiniteType k X f x))
@@ -416,3 +418,4 @@ public theorem isCohenMacaulayLocalRing_stalk_iff_of_locallyOfFiniteType
 end AlgebraicGeometry
 
 end
+end Stacks

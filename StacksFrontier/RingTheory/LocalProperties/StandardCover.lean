@@ -40,6 +40,7 @@ public import Mathlib.RingTheory.RingHom.FinitePresentation
 public import Mathlib.RingTheory.RingHom.FiniteType
 public import Mathlib.RingTheory.TotallySplit
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -207,3 +208,4 @@ add_to_stacks 00EP "(2)" Algebra.FinitePresentation.of_span_eq_top_target
 add_to_sga "4 IV 8.5.5" "special case" Algebra.FinitePresentation.of_span_eq_top_target
 
 end
+end Stacks

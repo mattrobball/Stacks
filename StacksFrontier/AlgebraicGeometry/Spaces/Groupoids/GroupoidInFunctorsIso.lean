@@ -41,9 +41,10 @@ algebraic spaces.
 * [Stacks Project, Tag 06K3](https://stacks.math.columbia.edu/tag/06K3)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u v w
 
@@ -207,3 +208,4 @@ end Iso
 end Deformation.GroupoidInFunctors
 
 end
+end Stacks

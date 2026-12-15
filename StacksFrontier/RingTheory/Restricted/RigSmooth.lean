@@ -41,9 +41,10 @@ in degree zero.
 * [Stacks Project, Tag 0GAE](https://stacks.math.columbia.edu/tag/0GAE)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Rig.CompletedPolynomialPresentation
 
 universe u v
@@ -58,11 +59,11 @@ private theorem ext_annihilation_of_homotopyEquiv
     {K L : CochainComplex (ModuleCat.{max u v} B.carrier) ℤ}
     (e : HomotopyEquiv K L) (c : ℕ)
     (h : ∀ (N : ModuleCat.{max u v} B.carrier)
-      (x : DerivedCategory.Ext (DerivedCategory.Q.obj K)
+      (x : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj K)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       ∀ a : A, a ∈ I ^ c → (algebraMap A B.carrier a) • x = 0) :
     ∀ (N : ModuleCat.{max u v} B.carrier)
-      (x : DerivedCategory.Ext (DerivedCategory.Q.obj L)
+      (x : CategoryTheory.DerivedCategory.Ext (DerivedCategory.Q.obj L)
         ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
       ∀ a : A, a ∈ I ^ c → (algebraMap A B.carrier a) • x = 0 := by
   have he : QuasiIso e.hom := by
@@ -96,7 +97,7 @@ theorem isRigSmooth_iff {A : Type u} [CommRing A] [IsNoetherianRing A]
     (P : CompletedPolynomialPresentation I B) :
     IsRigSmooth B ↔
       ∃ c : ℕ, ∀ (N : ModuleCat.{max u v} B.carrier)
-        (x : DerivedCategory.Ext
+        (x : CategoryTheory.DerivedCategory.Ext
           (DerivedCategory.Q.obj (completedNaiveCotangentComplex B P).cochainComplex)
           ((DerivedCategory.singleFunctor (ModuleCat.{max u v} B.carrier) 0).obj N) 1),
         ∀ a : A, a ∈ I ^ c → (algebraMap A B.carrier a) • x = 0 := by
@@ -107,3 +108,4 @@ theorem isRigSmooth_iff {A : Type u} [CommRing A] [IsNoetherianRing A]
 end Rig
 
 end
+end Stacks

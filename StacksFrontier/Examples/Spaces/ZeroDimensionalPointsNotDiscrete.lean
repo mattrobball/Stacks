@@ -50,21 +50,21 @@ universe u
 
 namespace Stacks.Examples.DimensionVersusPointSet
 
-open AffineLineInvolution AffineLineTranslation NonSeparatedGroupSpace
+open _root_.Stacks.AlgebraicGeometry.AffineLineInvolution _root_.Stacks.AlgebraicGeometry.AffineLineTranslation NonSeparatedGroupSpace
 
 attribute [local instance] AlgebraicGeometry.Space.pointTopology
 
-variable (k : Type u) [Field k] [CharZero k] (B : BigFppfSite.{u})
+variable (k : Type u) [Field k] [CharZero k] (B : AlgebraicGeometry.BigFppfSite.{u})
   (hS : B.Contains (Spec (.of k)))
-  [HasSheafify (BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
+  [HasSheafify (AlgebraicGeometry.BigFppfOver.topology B (Spec (.of k)) hS) (Type u)]
 
 /-- `𝔸¹_k/ℤ` as a nonempty algebraic space locally of finite type over `k`, the standing
 situation of Stacks 0ACA. -/
-def translationQuotientData : Space.FiniteTypeOverField.{u} where
+def translationQuotientData : AlgebraicGeometry.Space.FiniteTypeOverField.{u} where
   k := k
   B := B
   base_mem := hS
-  X := Over.mk ((Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from
+  X := Over.mk ((AlgebraicGeometry.Space.yonedaMkIdTerminal B (Spec (.of k)) hS).from
     (translationQuotient k B hS (contains_affineLine k B hS)))
   isAlgebraicSpace := isAlgebraicSpace_translationQuotient k B hS
   nonempty := ⟨chartPointsMap k B hS
@@ -82,14 +82,14 @@ theorem not_zeroDimension_translationQuotientData :
     ¬ (translationQuotientData k B hS).ZeroDimension := by
   intro hD
   obtain ⟨x⟩ := (translationQuotientData k B hS).nonempty
-  have hx : Space.dimensionAtPoint (translationQuotientData k B hS).B
+  have hx : AlgebraicGeometry.Space.dimensionAtPoint (translationQuotientData k B hS).B
       (Spec (.of (translationQuotientData k B hS).k))
       (translationQuotientData k B hS).base_mem
       (translationQuotientData k B hS).X.left
       (translationQuotientData k B hS).isAlgebraicSpace x = 1 :=
     dimensionAtPoint_translationQuotient_eq_one k B hS x
   have hle : (1 : WithBot ℕ∞) ≤
-      Space.dimension (translationQuotientData k B hS).B
+      AlgebraicGeometry.Space.dimension (translationQuotientData k B hS).B
         (Spec (.of (translationQuotientData k B hS).k))
         (translationQuotientData k B hS).base_mem
         (translationQuotientData k B hS).X.left
@@ -103,23 +103,23 @@ equivalent. -/
 theorem not_discretePoints_translationQuotientData :
     ¬ (translationQuotientData k B hS).DiscretePoints := fun hD ↦
   not_zeroDimension_translationQuotientData k B hS
-    ((Space.FiniteTypeOverField.discretePoints_iff_zeroDimension _).mp hD)
+    ((AlgebraicGeometry.Space.FiniteTypeOverField.discretePoints_iff_zeroDimension _).mp hD)
 
 /-- Condition (5) of Stacks 0ACA fails for `𝔸¹_k/ℤ`, conditions (4) and (5) being
 equivalent. -/
 theorem not_locallyQuasiFiniteOverField_translationQuotientData :
     ¬ (translationQuotientData k B hS).LocallyQuasiFiniteOverField := fun hD ↦
   not_zeroDimension_translationQuotientData k B hS
-    ((Space.FiniteTypeOverField.zeroDimension_iff_locallyQuasiFinite _).mpr hD)
+    ((AlgebraicGeometry.Space.FiniteTypeOverField.zeroDimension_iff_locallyQuasiFinite _).mpr hD)
 
 /-- A big fppf site containing the spectrum of the rationals, in the universe of the schemes
 of the site. -/
-def ratSite : BigFppfSite.{u} :=
-  (BigFppfSite.exists_contains (Spec (.of (ULift.{u} ℚ)))).choose
+def ratSite : AlgebraicGeometry.BigFppfSite.{u} :=
+  (AlgebraicGeometry.BigFppfSite.exists_contains (Spec (.of (ULift.{u} ℚ)))).choose
 
 /-- The chosen site contains the spectrum of the rationals. -/
 theorem ratSite_contains : (ratSite.{u}).Contains (Spec (.of (ULift.{u} ℚ))) :=
-  (BigFppfSite.exists_contains (Spec (.of (ULift.{u} ℚ)))).choose_spec
+  (AlgebraicGeometry.BigFppfSite.exists_contains (Spec (.of (ULift.{u} ℚ)))).choose_spec
 
 /-- **Stacks 0ACA.** Conditions (2), (3), (4) and (5) are not equivalent for a general
 nonempty algebraic space locally of finite type over a field: the quotient of the affine line
@@ -127,10 +127,10 @@ by the integer translations has a point space of Krull dimension zero which is n
 and is neither of dimension zero nor locally quasi-finite over the field. -/
 @[stacks 0ACA "the erratum's counterexample: the unrestricted (3) => (2) is false"]
 theorem exists_zeroTopologicalDimension_not_discretePoints :
-    ∃ D : Space.FiniteTypeOverField.{u}, D.ZeroTopologicalDimension ∧ ¬ D.DiscretePoints ∧
+    ∃ D : AlgebraicGeometry.Space.FiniteTypeOverField.{u}, D.ZeroTopologicalDimension ∧ ¬ D.DiscretePoints ∧
       ¬ D.ZeroDimension ∧ ¬ D.LocallyQuasiFiniteOverField := by
   let : CharZero (ULift.{u} ℚ) := (ULift.ringEquiv : ULift.{u} ℚ ≃+* ℚ).toRingHom.charZero
-  let := BigFppfOver.hasSheafify_type ratSite.{u} (Spec (.of (ULift.{u} ℚ)))
+  let := AlgebraicGeometry.BigFppfOver.hasSheafify_type ratSite.{u} (Spec (.of (ULift.{u} ℚ)))
     ratSite_contains.{u}
   exact ⟨translationQuotientData (ULift.{u} ℚ) ratSite.{u} ratSite_contains.{u},
     zeroTopologicalDimension_translationQuotientData _ _ _,
@@ -146,7 +146,7 @@ This is the negation of that assertion, in the source's own vocabulary. The equi
 `|X|` is Kolmogorov — in particular for a decent space, by Stacks 03K3. -/
 @[stacks 0ACA "the erratum's counterexample: the tag's four-way equivalence, negated"]
 theorem not_forall_tfae :
-    ¬ ∀ D : Space.FiniteTypeOverField.{u},
+    ¬ ∀ D : AlgebraicGeometry.Space.FiniteTypeOverField.{u},
         [D.DiscretePoints, D.ZeroTopologicalDimension, D.ZeroDimension,
           D.LocallyQuasiFiniteOverField].TFAE := by
   intro h

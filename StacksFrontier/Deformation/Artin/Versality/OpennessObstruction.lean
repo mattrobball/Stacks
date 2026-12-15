@@ -31,9 +31,10 @@ thickenings are effective on lift classes, so `𝒳` satisfies openness of versa
 * [Hall, *Coherent versality for algebraic stacks*, Theorem 4.4][Hall-coherent]
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -52,17 +53,17 @@ by algebraic spaces, satisfying (RS*) and limit preserving, in which compatible 
 classes over towers of square-zero thickenings come from lift classes over the limit. Then `𝒳`
 satisfies openness of versality. -/
 theorem isOpenVersality_of_isSquareZeroTowerEffectiveOnClasses [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (h1 : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (h2 : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (h3 : IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
     (h4 : IsSquareZeroTowerEffectiveOnClasses B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasLocalRetractions B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids h2
     (hasLocalRetractions_of_hasRepresentableDiagonal B S hS 𝒳 h1
@@ -88,7 +89,7 @@ Then `𝒳` satisfies openness of versality: if `x` over a scheme `U` locally of
 neighbourhood of `u₀`. -/
 @[stacks 0CYF]
 theorem isOpenVersality_of_obstructionTheory [IsLocallyNoetherian S]
-    (𝒳 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
+    (𝒳 : CategoryTheory.CatFiberedInGroupoids.{u, u, u + 1, u + 1} (AlgebraicGeometry.BigFppfOver B S hS))
     (h1 : AlgebraicGeometry.Stack.HasRepresentableDiagonal B S hS 𝒳)
     (h2 : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (h3 : IsLimitPreserving.{u, u, u, u + 1, u} B S hS 𝒳)
@@ -97,10 +98,10 @@ theorem isOpenVersality_of_obstructionTheory [IsLocallyNoetherian S]
     (h5b : O.InjectiveOnCountableProducts) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
-        IsFiniteTypePoint u₀ →
+        AlgebraicGeometry.IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
         ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
-          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
+          ∀ u ∈ W.carrier, AlgebraicGeometry.IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_isSquareZeroTowerEffectiveOnClasses B S hS 𝒳 h1 h2 h3
     (isSquareZeroTowerEffectiveOnClasses_of_obstructionTheory h2 h5a O h5b)
@@ -108,3 +109,4 @@ theorem isOpenVersality_of_obstructionTheory [IsLocallyNoetherian S]
 end Deformation.Artin
 
 end
+end Stacks

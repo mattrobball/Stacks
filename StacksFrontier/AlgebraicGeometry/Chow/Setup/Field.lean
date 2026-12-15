@@ -26,9 +26,11 @@ zero function directly.
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- The base dimension function on the spectrum of a field, taking every point to zero. -/
 @[stacks 02QM "field_base_dimension_function"]
@@ -36,3 +38,4 @@ abbrev fieldBaseDimensionFunction (k : Type u) [Field k] :
     AlgebraicGeometry.Spec (.of k) → ℤ := fun _ => 0
 
 end AlgebraicGeometry
+end Stacks

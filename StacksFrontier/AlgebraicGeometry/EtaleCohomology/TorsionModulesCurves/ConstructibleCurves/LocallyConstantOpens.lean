@@ -71,8 +71,8 @@ attribute [-instance] Stacks.EtaleCohomology.preservesLeftKanExtensions_forget_s
 
 namespace Stacks.EtaleCohomology
 
-attribute [local instance] SmallEtale.isRightAdjointPushforward_moduleCat
-  SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
+attribute [local instance] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat moduleCat_hasLimitsOfSize
 
 variable (Λ : Type r) [CommRing Λ]
 
@@ -84,18 +84,18 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_etaleModuleInverseImage {T S : Sc
     IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r} T.smallEtaleTopology Λ
       ((etaleModuleInverseImage.{u, r} Λ g).obj H) := by
   have : Small.{u} ({S, T} : Set Scheme.{u}) := inferInstance
-  let B := BigEtaleSite.ofSet ({S, T} : Set Scheme.{u})
-  have hS : B.Contains S := BigEtaleSite.contains_ofSet _ (Set.mem_insert _ _)
-  have hT : B.Contains T := BigEtaleSite.contains_ofSet _ (Set.mem_insert_of_mem _ rfl)
+  let B := AlgebraicGeometry.BigEtaleSite.ofSet ({S, T} : Set Scheme.{u})
+  have hS : B.Contains S := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (Set.mem_insert _ _)
+  have hT : B.Contains T := AlgebraicGeometry.BigEtaleSite.contains_ofSet _ (Set.mem_insert_of_mem _ rfl)
   refine (isFiniteTypeLocallyConstant_sheafPullback_etaleModuleToBoundedSite_iff Λ B
     (S := B.obj S hS) (T := B.obj T hT) (ObjectProperty.homMk g) H).1 ?_
-  exact isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ _ _
+  exact AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ _ _
     ((isFiniteTypeLocallyConstantModuleSheaf_etaleModuleToBoundedSite_iff Λ B hS H).2 hH)
 
 /-- **Local constancy of finite type descends along a universal homeomorphism**, for instance a
 surjective closed immersion. -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_of_etaleModuleInverseImage {W' W : Scheme.{u}}
-    (f : W' ⟶ W) [UniversalHomeomorphism f] (H : EtaleModules.{u, r} Λ W)
+    (f : W' ⟶ W) [AlgebraicGeometry.UniversalHomeomorphism f] (H : EtaleModules.{u, r} Λ W)
     (h : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r} W'.smallEtaleTopology Λ
       ((etaleModuleInverseImage.{u, r} Λ f).obj H)) :
     IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r} W.smallEtaleTopology Λ H := by
@@ -127,7 +127,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_etaleModuleRestriction_of_subset_
   have : IsClosedImmersion f := IsClosedImmersion.of_isPreimmersion f (by
     rw [Set.range_eq_univ.2 hsurj]
     exact isClosed_univ)
-  have : UniversalHomeomorphism f :=
+  have : AlgebraicGeometry.UniversalHomeomorphism f :=
     Stacks.Etale.universalHomeomorphism_of_isClosedImmersion_of_surjective f hsurj
   refine isFiniteTypeLocallyConstantModuleSheaf_of_etaleModuleInverseImage Λ f _ ?_
   refine ObjectProperty.prop_of_iso _ ?_
@@ -150,8 +150,8 @@ theorem exists_isOpen_isFiniteTypeLocallyConstantModuleSheaf_etaleModuleRestrict
     ∃ O : X.Opens, x ∈ O ∧ ∀ W : X.Opens, W ≤ O → (W : Set X) ⊆ closure {x} →
       IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, r} W.toScheme.smallEtaleTopology Λ
         ((etaleModuleRestriction.{u, r} Λ W.ι).obj F) := by
-  let B := BigEtaleSite.containing X
-  let hX : B.Contains X := BigEtaleSite.contains_containing X
+  let B := AlgebraicGeometry.BigEtaleSite.containing X
+  let hX : B.Contains X := AlgebraicGeometry.BigEtaleSite.contains_containing X
   obtain ⟨U, hU⟩ : ∃ U : X.affineOpens, x ∈ (U.val : Set X) :=
     TopologicalSpace.Opens.mem_iSup.mp (by rw [iSup_affineOpens_eq_top X]; trivial)
   obtain ⟨st, hst⟩ := hF U

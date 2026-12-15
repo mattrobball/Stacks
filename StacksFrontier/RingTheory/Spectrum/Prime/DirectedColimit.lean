@@ -80,6 +80,7 @@ hypothesis of finite presentation or flatness is needed for this half.
 * [Stacks Project, Tag 07SQ](https://stacks.math.columbia.edu/tag/07SQ)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u v w
@@ -87,6 +88,7 @@ universe u v w
 open TensorProduct
 
 namespace PrimeSpectrum
+open scoped _root_.PrimeSpectrum
 
 /-! ### Emptiness of a basic constructible set -/
 
@@ -95,10 +97,10 @@ its defining ideal.**  The basic constructible set of a tuple `(f, g₁, …, g�
 `V(g₁, …, gₙ) ∖ V(f)`, which is empty exactly when every prime containing `g₁, …, gₙ` contains
 `f`, that is, when `f` lies in the radical of the ideal they generate. -/
 theorem BasicConstructibleSetData.toSet_eq_empty_iff {R : Type u} [CommRing R]
-    (C : BasicConstructibleSetData R) :
+    (C : _root_.PrimeSpectrum.BasicConstructibleSetData R) :
     C.toSet = ∅ ↔ C.f ∈ (Ideal.span (Set.range C.g)).radical := by
-  rw [BasicConstructibleSetData.toSet, Set.sdiff_eq_empty, ← zeroLocus_span (Set.range C.g),
-    ← zeroLocus_span {C.f}, zeroLocus_subset_zeroLocus_iff, Ideal.span_le,
+  rw [_root_.PrimeSpectrum.BasicConstructibleSetData.toSet, Set.sdiff_eq_empty, ← _root_.PrimeSpectrum.zeroLocus_span (Set.range C.g),
+    ← _root_.PrimeSpectrum.zeroLocus_span {C.f}, _root_.PrimeSpectrum.zeroLocus_subset_zeroLocus_iff, Ideal.span_le,
     Set.singleton_subset_iff, SetLike.mem_coe]
 
 /-! ### Descending emptiness along a directed colimit -/
@@ -118,11 +120,11 @@ theorem exists_ge_preimage_eq_empty_of_isConstructible_of_directed [IsDirectedOr
     (hsurj : ∀ a : A, ∃ (i : ι) (x : G i), φ i x = a)
     (hzero : ∀ (i : ι) (x : G i), φ i x = 0 → ∃ (j : ι) (h : i ≤ j), f i j h x = 0)
     {i : ι} {Z : Set (PrimeSpectrum (G i))} (hZ : Topology.IsConstructible Z)
-    (hempty : comap (φ i) ⁻¹' Z = ∅) :
-    ∃ (j : ι) (h : i ≤ j), comap (f i j h) ⁻¹' Z = ∅ := by
+    (hempty : _root_.PrimeSpectrum.comap (φ i) ⁻¹' Z = ∅) :
+    ∃ (j : ι) (h : i ≤ j), _root_.PrimeSpectrum.comap (f i j h) ⁻¹' Z = ∅ := by
   classical
   have : Nonempty ι := ⟨i⟩
-  obtain ⟨S, rfl⟩ := exists_constructibleSetData_iff.mpr hZ
+  obtain ⟨S, rfl⟩ := _root_.PrimeSpectrum.exists_constructibleSetData_iff.mpr hZ
   -- At the colimit every basic piece of the data is empty, so its defining element is in the
   -- radical of its defining ideal.
   have hbasic : ∀ C ∈ S, ∃ (j : ι) (h : i ≤ j), (C.map (f i j h)).toSet = ∅ := by
@@ -130,7 +132,7 @@ theorem exists_ge_preimage_eq_empty_of_isConstructible_of_directed [IsDirectedOr
     have h0 : (C.map (φ i)).toSet = ∅ := by
       rw [← Set.subset_empty_iff, ← hempty]
       refine Set.Subset.trans ?_ (Set.preimage_mono (Set.subset_biUnion_of_mem hC))
-      rw [BasicConstructibleSetData.toSet_map]
+      rw [_root_.PrimeSpectrum.BasicConstructibleSetData.toSet_map]
     rw [BasicConstructibleSetData.toSet_eq_empty_iff] at h0
     obtain ⟨j, hij, hj⟩ := Ring.exists_ge_mem_radical_span_range_of_directed hφ hsurj hzero
       C.g C.f h0
@@ -140,15 +142,15 @@ theorem exists_ge_preimage_eq_empty_of_isConstructible_of_directed [IsDirectedOr
   obtain ⟨m, hm⟩ := Finset.exists_le (insert i (S.image jj))
   have him : i ≤ m := hm i (Finset.mem_insert_self _ _)
   refine ⟨m, him, ?_⟩
-  rw [ConstructibleSetData.toSet]
+  rw [_root_.PrimeSpectrum.ConstructibleSetData.toSet]
   simp only [Set.preimage_iUnion]
   refine Set.iUnion_eq_empty.mpr fun C ↦ Set.iUnion_eq_empty.mpr fun hC ↦ ?_
   have hjm : jj C ≤ m := hm (jj C) (Finset.mem_insert_of_mem (Finset.mem_image_of_mem jj hC))
   -- The data at stage `m` is the image of the data at stage `jj C`, so its set is empty too.
-  rw [← BasicConstructibleSetData.toSet_map,
+  rw [← _root_.PrimeSpectrum.BasicConstructibleSetData.toSet_map,
     show f i m him = (f (jj C) m hjm).comp (f i (jj C) (hjj C hC)) from
       RingHom.ext fun x ↦ (DirectedSystem.map_map' f (hjj C hC) hjm x).symm,
-    BasicConstructibleSetData.map_comp, BasicConstructibleSetData.toSet_map, hjj' C hC,
+    _root_.PrimeSpectrum.BasicConstructibleSetData.map_comp, _root_.PrimeSpectrum.BasicConstructibleSetData.toSet_map, hjj' C hC,
     Set.preimage_empty]
 
 /-! ### Descending surjectivity on spectra -/
@@ -171,22 +173,22 @@ theorem exists_ge_range_comap_subset_range_comap_of_directed [IsDirectedOrder ι
     {i : ι} {C : Type*} [CommRing C] {ψ : G i →+* C} (hψ : ψ.FinitePresentation)
     {D : Type*} [CommRing D] (χ : A →+* D) (θ : C →+* D)
     (hcomm : χ.comp (φ i) = θ.comp ψ)
-    (hD : Function.Surjective (comap χ)) :
+    (hD : Function.Surjective (_root_.PrimeSpectrum.comap χ)) :
     ∃ (j : ι) (h : i ≤ j),
-      Set.range (comap (f i j h)) ⊆ Set.range (comap ψ) := by
-  have hc : Topology.IsConstructible ((Set.range (comap ψ))ᶜ) :=
-    (isConstructible_range_comap hψ).compl
-  have hempty : comap (φ i) ⁻¹' (Set.range (comap ψ))ᶜ = ∅ := by
+      Set.range (_root_.PrimeSpectrum.comap (f i j h)) ⊆ Set.range (_root_.PrimeSpectrum.comap ψ) := by
+  have hc : Topology.IsConstructible ((Set.range (_root_.PrimeSpectrum.comap ψ))ᶜ) :=
+    (_root_.PrimeSpectrum.isConstructible_range_comap hψ).compl
+  have hempty : _root_.PrimeSpectrum.comap (φ i) ⁻¹' (Set.range (_root_.PrimeSpectrum.comap ψ))ᶜ = ∅ := by
     refine Set.eq_empty_iff_forall_notMem.mpr fun p hp ↦ hp ?_
     obtain ⟨r, rfl⟩ := hD p
-    exact ⟨comap θ r, by
-      rw [← comap_comp_apply, ← comap_comp_apply, ← hcomm]⟩
+    exact ⟨_root_.PrimeSpectrum.comap θ r, by
+      rw [← _root_.PrimeSpectrum.comap_comp_apply, ← _root_.PrimeSpectrum.comap_comp_apply, ← hcomm]⟩
   obtain ⟨j, hij, hj⟩ :=
     exists_ge_preimage_eq_empty_of_isConstructible_of_directed hφ hsurj hzero hc hempty
   refine ⟨j, hij, fun p hp ↦ ?_⟩
   by_contra hnot
   obtain ⟨q, rfl⟩ := hp
-  exact absurd (show q ∈ comap (f i j hij) ⁻¹' (Set.range (comap ψ))ᶜ from hnot)
+  exact absurd (show q ∈ _root_.PrimeSpectrum.comap (f i j hij) ⁻¹' (Set.range (_root_.PrimeSpectrum.comap ψ))ᶜ from hnot)
     (hj ▸ Set.notMem_empty q)
 
 /-! ### The image of a base change is the preimage of the image -/
@@ -197,12 +199,12 @@ omit [Preorder ι] in
 `Spec B' → Spec R` is surjective. -/
 theorem surjective_comap_algebraMap_of_algEquiv {R B B' : Type*} [CommRing R] [CommRing B]
     [CommRing B'] [Algebra R B] [Algebra R B'] (e : B ≃ₐ[R] B')
-    (h : Function.Surjective (comap (algebraMap R B))) :
-    Function.Surjective (comap (algebraMap R B')) := by
+    (h : Function.Surjective (_root_.PrimeSpectrum.comap (algebraMap R B))) :
+    Function.Surjective (_root_.PrimeSpectrum.comap (algebraMap R B')) := by
   intro p
   obtain ⟨x, hx⟩ := h p
-  refine ⟨comap (e.symm : B' →+* B) x, ?_⟩
-  rw [← comap_comp_apply, show ((e.symm : B' →+* B).comp (algebraMap R B')) = algebraMap R B from
+  refine ⟨_root_.PrimeSpectrum.comap (e.symm : B' →+* B) x, ?_⟩
+  rw [← _root_.PrimeSpectrum.comap_comp_apply, show ((e.symm : B' →+* B).comp (algebraMap R B')) = algebraMap R B from
     RingHom.ext fun r ↦ by simp]
   exact hx
 
@@ -217,12 +219,12 @@ Equivalently: the image of `Spec (T ⊗[R] S) → Spec T` is the preimage of the
 criterion `PrimeSpectrum.nontrivial_iff_mem_rangeComap`; see the module docstring. -/
 theorem mem_range_comap_tensorProduct_of_mem_range_comap {R S T : Type*} [CommRing R] [CommRing S]
     [CommRing T] [Algebra R S] [Algebra R T] (q : PrimeSpectrum T)
-    (hq : comap (algebraMap R T) q ∈ Set.range (comap (algebraMap R S))) :
-    q ∈ Set.range (comap (algebraMap T (T ⊗[R] S))) := by
+    (hq : _root_.PrimeSpectrum.comap (algebraMap R T) q ∈ Set.range (_root_.PrimeSpectrum.comap (algebraMap R S))) :
+    q ∈ Set.range (_root_.PrimeSpectrum.comap (algebraMap T (T ⊗[R] S))) := by
   classical
-  set p := comap (algebraMap R T) q with hp
+  set p := _root_.PrimeSpectrum.comap (algebraMap R T) q with hp
   rw [← PrimeSpectrum.nontrivial_iff_mem_rangeComap] at hq ⊢
-  have hf : p.asIdeal = q.asIdeal.comap (algebraMap R T) := by rw [hp, comap_asIdeal]
+  have hf : p.asIdeal = q.asIdeal.comap (algebraMap R T) := by rw [hp, _root_.PrimeSpectrum.comap_asIdeal]
   -- The residue field of `q` is an extension of the residue field of `p`, over `R`.
   let e : p.asIdeal.ResidueField →ₐ[R] q.asIdeal.ResidueField :=
     Ideal.ResidueField.mapₐ p.asIdeal q.asIdeal (Algebra.ofId R T) hf
@@ -258,10 +260,10 @@ theorem exists_ge_surjective_comap_tensorProduct_of_directed [IsDirectedOrder ι
     (hC : (algebraMap (G i) C).FinitePresentation)
     {D : Type*} [CommRing D] (χ : A →+* D) (θ : C →+* D)
     (hcomm : χ.comp (φ i) = θ.comp (algebraMap (G i) C))
-    (hD : Function.Surjective (comap χ)) :
+    (hD : Function.Surjective (_root_.PrimeSpectrum.comap χ)) :
     ∃ (j : ι) (h : i ≤ j),
       letI := (f i j h).toAlgebra
-      Function.Surjective (comap (algebraMap (G j) (G j ⊗[G i] C))) := by
+      Function.Surjective (_root_.PrimeSpectrum.comap (algebraMap (G j) (G j ⊗[G i] C))) := by
   obtain ⟨j, hij, hsub⟩ :=
     exists_ge_range_comap_subset_range_comap_of_directed hφ hsurj hzero hC χ θ hcomm hD
   refine ⟨j, hij, ?_⟩
@@ -274,3 +276,4 @@ theorem exists_ge_surjective_comap_tensorProduct_of_directed [IsDirectedOrder ι
 end PrimeSpectrum
 
 end
+end Stacks

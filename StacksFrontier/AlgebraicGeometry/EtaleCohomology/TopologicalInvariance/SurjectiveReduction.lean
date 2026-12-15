@@ -105,31 +105,31 @@ Over a field-valued point of `Z` the fibre of `j ≫ q` is an open subscheme of 
 by `AlgebraicGeometry.isOpenImmersion_pullbackMapOfComp`, and an open subscheme of a finite
 locally free scheme over a field is finite locally free of no larger rank, by
 `AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_le_of_isOpenImmersion`. -/
-theorem boundsFiberDegrees_isOpenImmersion_comp {V U Z : Scheme.{u}} (j : V ⟶ U)
-    [IsOpenImmersion j] (q : U ⟶ Z) (n : ℤ) (h : BoundsFiberDegrees q n) :
-    BoundsFiberDegrees (j ≫ q) n := by
-  rw [boundsFiberDegrees_iff_field_baseChange] at h ⊢
+theorem _root_.Stacks.AlgebraicGeometry.boundsFiberDegrees_isOpenImmersion_comp {V U Z : Scheme.{u}} (j : V ⟶ U)
+    [IsOpenImmersion j] (q : U ⟶ Z) (n : ℤ) (h : Stacks.AlgebraicGeometry.BoundsFiberDegrees q n) :
+    Stacks.AlgebraicGeometry.BoundsFiberDegrees (j ≫ q) n := by
+  rw [Stacks.AlgebraicGeometry.boundsFiberDegrees_iff_field_baseChange] at h ⊢
   intro k _ g
   obtain ⟨r, hr, hrank⟩ := h k g
   have _hrank : Stacks.Morphisms.IsFiniteLocallyFreeOfRank (pullback.fst g q) r := hrank
   obtain ⟨r', hr', hrank'⟩ :=
-    exists_isFiniteLocallyFreeOfRank_le_of_isOpenImmersion (pullback.fst g q)
-      (pullbackMapOfComp (v := q) (v' := j ≫ q) g j rfl) r
+    Stacks.AlgebraicGeometry.exists_isFiniteLocallyFreeOfRank_le_of_isOpenImmersion (pullback.fst g q)
+      (Stacks.AlgebraicGeometry.pullbackMapOfComp (v := q) (v' := j ≫ q) g j rfl) r
   refine ⟨r', le_trans (by exact_mod_cast hr') hr, ?_⟩
-  rwa [pullbackMapOfComp_fst] at hrank'
+  rwa [Stacks.AlgebraicGeometry.pullbackMapOfComp_fst] at hrank'
 
 /-- **A bound on the degrees of the fibres of a morphism composed with a monomorphism is a bound
 for the morphism itself.** Composing both legs of the trivial cartesian square on `g` with a
 monomorphism `i` leaves it cartesian, so `g` is a base change of `g ≫ i` and Stacks Project,
 Tag 03J7 applies. -/
-theorem boundsFiberDegrees_of_comp_mono {A W Z : Scheme.{u}} (g : A ⟶ W) (i : W ⟶ Z) [Mono i]
-    (n : ℤ) (h : BoundsFiberDegrees (g ≫ i) n) : BoundsFiberDegrees g n := by
+theorem _root_.Stacks.AlgebraicGeometry.boundsFiberDegrees_of_comp_mono {A W Z : Scheme.{u}} (g : A ⟶ W) (i : W ⟶ Z) [Mono i]
+    (n : ℤ) (h : Stacks.AlgebraicGeometry.BoundsFiberDegrees (g ≫ i) n) : Stacks.AlgebraicGeometry.BoundsFiberDegrees g n := by
   have hsq : IsPullback (𝟙 A) g (g ≫ i) i := by
     have h' : IsPullback (𝟙 A) g (g ≫ i) (𝟙 W ≫ i) :=
-      isPullback_comp_mono (IsPullback.of_id_fst (f := g)) i
+      Stacks.AlgebraicGeometry.isPullback_comp_mono (IsPullback.of_id_fst (f := g)) i
     rwa [Category.id_comp] at h'
   exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-    (P := fun {_ _ : Scheme.{u}} (t : _ ⟶ _) ↦ BoundsFiberDegrees t n) hsq h
+    (P := fun {_ _ : Scheme.{u}} (t : _ ⟶ _) ↦ Stacks.AlgebraicGeometry.BoundsFiberDegrees t n) hsq h
 
 end AlgebraicGeometry
 
@@ -151,11 +151,11 @@ derivation is carried out privately inside
 public statement for a universal homeomorphism, which is what the source's induction needs in
 order to feed `Stacks.EtaleCohomology.exists_isAffine_etale_surjective_of_hasPropertyC`. -/
 theorem hasPropertyC_of_universalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y)
-    [UniversalHomeomorphism f] : Stacks.EtaleCohomology.HasPropertyC f :=
-  have hd := (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
+    [AlgebraicGeometry.UniversalHomeomorphism f] : Stacks.EtaleCohomology.HasPropertyC f :=
+  have hd := (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp
     inferInstance
   have : IsIntegralHom f := hd.1
-  have : UniversallyInjective f := hd.2.1
+  have : AlgebraicGeometry.UniversallyInjective f := hd.2.1
   Stacks.EtaleCohomology.hasPropertyC_of_isIntegralHom_of_isClosedEmbedding f
     (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap f.continuous f.injective
       (Scheme.Hom.isClosedMap f))
@@ -182,10 +182,10 @@ are still bounded by `n`, by
 `Stacks.Etale.exists_etale_pullback_iso_of_descendedOpens_cover` descends `U` itself, and
 `Stacks.Etale.isAffine_of_isAffine_pullback` recovers the affineness of the descent. -/
 theorem essSurjAffineEtalePullbackBounded_of_surjective (n : ℕ)
-    (hsurj : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), UniversalHomeomorphism f → IsAffine X →
+    (hsurj : ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), AlgebraicGeometry.UniversalHomeomorphism f → IsAffine X →
       IsAffine Y → ∀ (U : Scheme.{u}) (p : U ⟶ X), Etale p → IsAffine U → Surjective p →
-        BoundsFiberDegrees p (n : ℤ) →
-        ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : pullback q f ≅ U),
+        AlgebraicGeometry.BoundsFiberDegrees p (n : ℤ) →
+        ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : Limits.pullback q f ≅ U),
           e.hom ≫ p = pullback.snd q f) :
     EssSurjAffineEtalePullbackBounded.{u} n := by
   intro X Y f hf hX hY U p hp hU hdeg
@@ -193,7 +193,7 @@ theorem essSurjAffineEtalePullbackBounded_of_surjective (n : ℕ)
   have hfhomeo : IsHomeomorph f.base := hf.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   -- a universal homeomorphism is an affine morphism
   obtain ⟨hintegral, -, -⟩ :=
-    (universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf
+    (AlgebraicGeometry.universalHomeomorphism_iff_integral_universallyInjective_surjective f).mp hf
   have _hfaff : IsAffineHom f :=
     (IsIntegralHom.iff_universallyClosed_and_isAffineHom.mp hintegral).2
   -- an étale morphism is an open map
@@ -204,7 +204,7 @@ theorem essSurjAffineEtalePullbackBounded_of_surjective (n : ℕ)
     have : UniversallyOpen p := UniversallyOpen.of_flat p
     exact p.isOpenMap
   obtain ⟨V, q, hq, e, he⟩ :
-      ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : pullback q f ≅ U),
+      ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (e : Limits.pullback q f ≅ U),
         e.hom ≫ p = pullback.snd q f := by
     refine exists_etale_pullback_iso_of_descendedOpens_cover f p fun x ↦ ?_
     -- an affine open of `U` around `x`
@@ -220,7 +220,7 @@ theorem essSurjAffineEtalePullbackBounded_of_surjective (n : ℕ)
     have _hY₁aff : IsAffine Y₁.toScheme := hY₁
     have hfY₁ : IsAffineOpen (f ⁻¹ᵁ Y₁) := hY₁.preimage f
     have _hfY₁aff : IsAffine (f ⁻¹ᵁ Y₁).toScheme := hfY₁
-    have _huhY₁ : UniversalHomeomorphism (f ∣_ Y₁) :=
+    have _huhY₁ : AlgebraicGeometry.UniversalHomeomorphism (f ∣_ Y₁) :=
       universalHomeomorphism_morphismRestrict f Y₁
     -- the affine open of `U` over which the surjective case is invoked
     have hA'le : A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁) ≤ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁) := inf_le_right
@@ -240,10 +240,10 @@ theorem essSurjAffineEtalePullbackBounded_of_surjective (n : ℕ)
       exact ⟨⟨a, hmem⟩, Subtype.ext (by rw [Scheme.Hom.coe_resLE_apply]; exact hpa)⟩
     -- and still has its fibre degrees bounded by `n`
     have hdegres :
-        BoundsFiberDegrees (p.resLE (f ⁻¹ᵁ Y₁) (A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁)) hA'le) (n : ℤ) := by
-      refine boundsFiberDegrees_of_comp_mono _ (f ⁻¹ᵁ Y₁).ι (n : ℤ) ?_
+        AlgebraicGeometry.BoundsFiberDegrees (p.resLE (f ⁻¹ᵁ Y₁) (A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁)) hA'le) (n : ℤ) := by
+      refine AlgebraicGeometry.boundsFiberDegrees_of_comp_mono _ (f ⁻¹ᵁ Y₁).ι (n : ℤ) ?_
       rw [Scheme.Hom.resLE_comp_ι]
-      exact boundsFiberDegrees_isOpenImmersion_comp (A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁)).ι p (n : ℤ) hdeg
+      exact AlgebraicGeometry.boundsFiberDegrees_isOpenImmersion_comp (A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁)).ι p (n : ℤ) hdeg
     obtain ⟨V, q, hq, -, e, he⟩ := hsurj (f ∣_ Y₁) inferInstance inferInstance inferInstance
       (A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁)).toScheme (p.resLE (f ⁻¹ᵁ Y₁) (A ⊓ p ⁻¹ᵁ (f ⁻¹ᵁ Y₁)) hA'le)
       inferInstance hA'aff hsurjres hdegres
@@ -266,10 +266,10 @@ Stacks Project, Tag 04DW, and effectivity of affine descent (Stacks Project, Tag
 `W ⟶ Y` to be surjective, which holds exactly when `p` is. -/
 theorem essSurjAffineEtalePullback_of_inductiveStep_surjective
     (hstep : ∀ n : ℕ, 1 ≤ n → EssSurjAffineEtalePullbackBounded.{u} n →
-      ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), UniversalHomeomorphism f → IsAffine X → IsAffine Y →
+      ∀ {X Y : Scheme.{u}} (f : X ⟶ Y), AlgebraicGeometry.UniversalHomeomorphism f → IsAffine X → IsAffine Y →
         ∀ (U : Scheme.{u}) (p : U ⟶ X), Etale p → IsAffine U → Surjective p →
-          BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ) →
-          ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : pullback q f ≅ U),
+          AlgebraicGeometry.BoundsFiberDegrees p ((n + 1 : ℕ) : ℤ) →
+          ∃ (V : Scheme.{u}) (q : V ⟶ Y) (_ : Etale q) (_ : IsAffine V) (e : Limits.pullback q f ≅ U),
             e.hom ≫ p = pullback.snd q f) :
     EssSurjAffineEtalePullback.{u} :=
   essSurjAffineEtalePullback_of_inductiveStep fun n hn ih ↦

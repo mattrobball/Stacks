@@ -55,9 +55,10 @@ recorded as `Deformation.Artin.HasThickeningDescent`, which is what the argument
 * [Stacks Project, Tag 0CXM](https://stacks.math.columbia.edu/tag/0CXM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace Deformation.Artin
 
@@ -150,7 +151,7 @@ finite type over the locally Noetherian scheme under `ξ'`. If `x` is versal at 
 open neighbourhood `O'` of the image of `u₀` such that every arrow `s : z ⟶ y` whose composite
 with `e` lies over a morphism with image in `O'` admits `β : z ⟶ x` retracting `r` along `s`:
 `b ≫ β = a` whenever `a ≫ r = b ≫ s`. -/
-theorem exists_open_localRetraction_comp (hp : p.IsFiberedInGroupoids) [p.Faithful]
+theorem exists_open_localRetraction_comp (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [p.Faithful]
     (x y ξ' : F) (Z : Scheme.{u})
     (π : Z ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))
     (π' : Z ⟶ (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj ξ'))
@@ -206,7 +207,7 @@ fppf site of a locally Noetherian scheme `S`, satisfying (RS*), with agreement l
 finite type and descent along first-order thickenings. Let `x` lie over an affine scheme `U`
 locally of finite type over `S` whose image lies in an affine open of `S`. If `x` is versal at
 `u₀` and `u` is a finite type point of `U` specializing to `u₀`, then `x` is versal at `u`. -/
-theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.Faithful]
+theorem isVersalAt_of_specializes_of_faithful (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) [p.Faithful]
     [IsLocallyNoetherian S] (hRS : SatisfiesRSStar B S hS p hp)
     (hZ : HasAgreementLoci B S hS p) (hD : HasThickeningDescent B S hS p) (x : F)
     [IsAffine ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x))]
@@ -214,7 +215,7 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
     (hW : ∃ W : S.Opens, IsAffineOpen W ∧
       Set.range (B.inclusion.map (p.obj x).hom).base ⊆ (W : Set S))
     {u u₀ : (AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (p.obj x)}
-    (hu : IsFiniteTypePoint u) (hspec : u ⤳ u₀)
+    (hu : AlgebraicGeometry.IsFiniteTypePoint u) (hspec : u ⤳ u₀)
     (hvers : IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion)
       u₀ x rfl) :
     IsVersalAt ((Over.post B.inclusion).obj (p.obj x)) (p ⋙ Over.post B.inclusion) u x rfl := by
@@ -240,7 +241,7 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
   -- the open neighbourhood of `u` in `T` lying over `O'`
   let Wsch : (V.obj (p.obj y)).Opens := (V.map (p.map e)) ⁻¹ᵁ O'
   have hWc : B.Contains Wsch :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Wsch.ι) (p.obj y).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion Wsch.ι) (p.obj y).left.property
   let W := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj y) hWc Wsch.ι
   let j : W ⟶ p.obj y := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj y) hWc Wsch.ι
   have hu_mem : (V.map i).base u ∈ Wsch := by
@@ -265,7 +266,7 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
   -- the pullback of the neighbourhood to `U`
   let Pop : (V.obj (p.obj x)).Opens := (V.map i) ⁻¹ᵁ Wsch
   have hPc : B.Contains Pop :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
+    lt_of_le_of_lt (AlgebraicGeometry.Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
   let P := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hPc Pop.ι
   let ta : P ⟶ p.obj x :=
     AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hPc Pop.ι
@@ -298,3 +299,4 @@ theorem isVersalAt_of_specializes_of_faithful (hp : p.IsFiberedInGroupoids) [p.F
 end Deformation.Artin
 
 end
+end Stacks

@@ -33,9 +33,10 @@ finite type, whose universe is independent of that of the schemes.
 * [Stacks Project, Tag 0B7S](https://stacks.math.columbia.edu/tag/0B7S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.TopologicalSpace
 open MonoidalCategory CartesianMonoidalCategory
 
 universe u v
@@ -73,7 +74,7 @@ the connected component of `x₀`. -/
 private theorem Homeomorph.mem_connectedComponent_of_apply_mem {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (φ : X ≃ₜ Y) {x₀ x : X} {e : Y} (h₀ : φ x₀ ∈ connectedComponent e)
     (hx : φ x ∈ connectedComponent e) : x ∈ connectedComponent x₀ := by
-  rw [connectedComponent_eq h₀, ← φ.image_connectedComponent] at hx
+  rw [connectedComponent_eq h₀, ← (image_connectedComponent φ)] at hx
   obtain ⟨y, hy, hxy⟩ := hx
   exact φ.injective hxy ▸ hy
 
@@ -164,7 +165,7 @@ theorem exists_affineOpen_mem_identityPoint_subset_connectedComponent
       (U : Set G.X.left) ⊆ connectedComponent (identityPoint k G) := by
   let _ : IsLocallyNoetherian G.X.left := LocallyOfFiniteType.isLocallyNoetherian G.X.hom
   let _ : LocallyConnectedSpace G.X.left :=
-    IsLocallyNoetherianSpace.locallyConnectedSpace G.X.left
+    Stacks.TopologicalSpace.IsLocallyNoetherianSpace.locallyConnectedSpace G.X.left
       (isLocallyNoetherianSpace_of_isLocallyNoetherian G.X.left)
   obtain ⟨_, ⟨U, hU, rfl⟩, heU, hUsub⟩ :=
     G.X.left.isBasis_affineOpens.exists_subset_of_mem_open
@@ -239,9 +240,9 @@ theorem exists_affineOpen_containing_rational_points_of_connectedComponent_eq [I
   let aG := a ≫ H.ι.hom.hom
   let r := aG ≫ (rightTranslationIso G p₀).hom
   let invMap := (GrpObj.inv (X := G.X)).left
-  have : IsIso invMap := Over.isIso_left_of_isIso (GrpObj.inv (X := G.X))
+  have : IsIso invMap := CategoryTheory.Over.isIso_left_of_isIso (GrpObj.inv (X := G.X))
   let T := rightTranslationIso G (r ≫ GrpObj.inv)
-  have : IsIso T.hom.left := Over.isIso_left_of_isIso T.hom
+  have : IsIso T.hom.left := CategoryTheory.Over.isIso_left_of_isIso T.hom
   have hunit : toUnit (Over.mk (𝟙 (Spec (.of k)))) = 𝟙 (Over.mk (𝟙 (Spec (.of k)))) :=
     toUnit_unique _ _
   let qi (i : σ) := g i ≫ (rightTranslationIso G (p₀ ≫ GrpObj.inv)).hom
@@ -277,7 +278,7 @@ theorem exists_affineOpen_containing_rational_points_of_connectedComponent_eq [I
   · have hφx : φ x ∈ connectedComponent (identityPoint k G) := by
       change invMap.base (T.hom.left.base x) ∈ U₀ at hx
       exact hU₀subset hx
-    refine φ.mem_connectedComponent_of_apply_mem ?_ hφx
+    refine (Homeomorph.mem_connectedComponent_of_apply_mem φ) ?_ hφx
     rw [hφp₀, ← identityComponent_range]
     exact ⟨(Over.Hom.left a).base (⊥ : PrimeSpectrum k), rfl⟩
 
@@ -308,7 +309,7 @@ theorem exists_affineOpen_containing_rational_points (k : Type u) [Field k] [IsA
         (fun j : J c => g j.val) (repJ c) (fun j => j.property.trans (repJ c).property.symm)
     exact ⟨V, hV, hVpoints, fun x hx => hrep c ▸ hVsub hx⟩
   choose U hU hpoints hsubset using hEx
-  have hdisj : Pairwise fun c d => Disjoint (U c) (U d) := by
+  have hdisj : _root_.Pairwise fun c d => Disjoint (U c) (U d) := by
     intro c d hne
     rw [← Opens.coe_disjoint]
     refine Set.disjoint_left.mpr fun x hxc hxd => hne (Subtype.ext ?_)
@@ -324,3 +325,4 @@ theorem exists_affineOpen_containing_rational_points (k : Type u) [Field k] [IsA
 end AlgebraicGeometry
 
 end
+end Stacks

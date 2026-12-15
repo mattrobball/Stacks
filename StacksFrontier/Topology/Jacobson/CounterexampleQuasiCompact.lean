@@ -46,6 +46,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
 
+namespace Stacks
 open Set TopologicalSpace
 
 /-- **Stacks 02I7**. If `X` is a Kolmogorov topological space with a basis of quasi-compact open
@@ -91,3 +92,4 @@ theorem main_theorem02I7
       rw [hZ'_pre] at hmem
       simpa using congrArg Subtype.val hmem
 
+end Stacks

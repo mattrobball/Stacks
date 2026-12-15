@@ -55,17 +55,19 @@ represented base changes.
 * [Stacks Project, Tag 0CG6](https://stacks.math.columbia.edu/tag/0CG6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
 namespace CartesianFiniteOrderDeformation
 
-variable {T : BigFppfSite.{u}} {S : Scheme.{u}} {hS : T.Contains S}
+variable {T : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : T.Contains S}
     (D : CartesianFiniteOrderDeformation T S hS)
 
 /-- If `f` is finite locally free in the representable sense, so is `f'`: by Stacks 0416 both
@@ -73,10 +75,10 @@ are finite, flat and locally of finite presentation, and these three properties 
 to `f'`. -/
 theorem presheaf_isFiniteLocallyFree_f'
     (hf : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T S hS)).presheaf D.f) :
     (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T S hS)).presheaf D.f' := by
   obtain ⟨hfin, hflat, hlfp⟩ := (isFiniteLocallyFree_presheaf_iff T S hS
     D.source_thickening.1.1 D.target_thickening.1.1 D.f).1 hf
@@ -95,16 +97,16 @@ theorem presheaf_isFiniteLocallyFreeOfRank_f' (r : ℕ)
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
       (BigFppfOver.toScheme T S hS)).presheaf D.f)
     (hf' : (MorphismProperty.inverseImage
-      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
+      (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme T S hS)).presheaf D.f') :
     (MorphismProperty.inverseImage
       (Stacks.Morphisms.IsFiniteLocallyFreeOfRank.property.{u} r)
       (BigFppfOver.toScheme T S hS)).presheaf D.f' := by
   refine ⟨hf'.rep, fun A A' g fst snd sq => ?_⟩
   let Tscheme := BigFppfOver.toScheme T S hS
-  have finite_flat : ∀ {X Y : Scheme.{u}} (q : X ⟶ Y),
+  have finite_flat : ∀ {X Y : AlgebraicGeometry.Scheme.{u}} (q : X ⟶ Y),
       Stacks.Morphisms.IsFiniteLocallyFree q →
-        _root_.AlgebraicGeometry.IsFinite q ∧ Flat q :=
+        _root_.AlgebraicGeometry.IsFinite q ∧ AlgebraicGeometry.Flat q :=
     fun q hq => ⟨hq.isFinite q, hq.flat q⟩
   obtain ⟨_, _⟩ := finite_flat _ (hf'.property g fst snd sq)
   -- The thickening of `A` cut out by `Y ⊂ Y'`, and the base change of `f` over it.
@@ -136,7 +138,7 @@ theorem presheaf_isFiniteLocallyFreeOfRank_f' (r : ℕ)
   rw [Stacks.Morphisms.isFiniteLocallyFreeOfRank_iff_forall_finrank_eq _ r] at hrank₀ ⊢
   intro t
   obtain ⟨t₀, rfl⟩ := hthick.2 t
-  rw [← Scheme.Hom.finrank_of_isPullback _ _ _ _ hscheme t₀]
+  rw [← AlgebraicGeometry.Scheme.Hom.finrank_of_isPullback _ _ _ _ hscheme t₀]
   exact hrank₀ t₀
 
 /-- **Stacks 0CG6, part 0CGV.** In a cartesian finite-order deformation of algebraic spaces the
@@ -174,3 +176,4 @@ end CartesianFiniteOrderDeformation
 end AlgebraicGeometry.Space
 
 end
+end Stacks

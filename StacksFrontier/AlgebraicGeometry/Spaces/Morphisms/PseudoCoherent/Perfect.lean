@@ -48,15 +48,17 @@ in the source definition.
 * [Stacks Project, Tag 06BZ](https://stacks.math.columbia.edu/tag/06BZ)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- **Stacks 06BZ, part (1).** A morphism of algebraic spaces over `S` is *perfect* when
@@ -64,7 +66,7 @@ every commuting square of étale scheme charts induces a perfect scheme morphism
 @[stacks 06BZ "part (1): perfect morphism"]
 abbrev IsPerfect (f : X ⟶ Y) : Prop :=
   HoldsOnEveryEtaleChart B S hS
-    (@AlgebraicGeometry.Perfect.{u} : MorphismProperty Scheme.{u}) f
+    (@AlgebraicGeometry.Perfect.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
 
 /-- **Stacks 06BZ, part (2).** A morphism of algebraic spaces over `S` is *perfect at* a
 point `x` of its source when it is perfect on an open subspace of the source containing
@@ -79,3 +81,4 @@ abbrev IsPerfectAt (f : X ⟶ Y) (x : points B S hS X) : Prop :=
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -106,8 +106,6 @@ end Concrete
 
 section Modules
 
-open AlgebraicGeometry.SheafOfModules
-
 variable {Z : TopCat.{u}} {R : Sheaf (Opens.grothendieckTopology Z) RingCat.{u}}
 
 /-- The sheaf of abelian groups underlying a sheaf of modules on a space. -/
@@ -154,42 +152,42 @@ theorem exists_app_eq_of_locally {M N : _root_.SheafOfModules.{u} R} (φ : M ⟶
   rw [← PresheafOfModules.naturality_apply, hs' ⟨x, hx⟩, hm]
 
 variable {X Y : TopCat.{u}} (f : Y ⟶ X) (O : TopCat.Sheaf CommRingCat.{u} X)
-  (M : _root_.SheafOfModules.{u} (underlyingRingSheaf O))
+  (M : _root_.SheafOfModules.{u} (AlgebraicGeometry.SheafOfModules.underlyingRingSheaf O))
 
 /-- **A section of an inverse image of a sheaf of modules is near every point the restriction of
 an induced section.** -/
-theorem exists_restrict_eq_moduleUnit {U : Opens Y} (s : (inverseImageModule f O M).val.obj (op U))
+theorem exists_restrict_eq_moduleUnit {U : Opens Y} (s : (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.obj (op U))
     (y : Y) (hy : y ∈ U) :
     ∃ (V : Opens X) (_ : f y ∈ V) (m : M.val.obj (op V)) (W : Opens Y) (_ : y ∈ W)
       (hWU : W ≤ U) (hWV : W ≤ (Opens.map f).obj V),
-      (inverseImageModule f O M).val.map (homOfLE hWU).op s =
-        (inverseImageModule f O M).val.map (homOfLE hWV).op
-          ((inverseImageModuleUnit f O M).val.app (op V) m) := by
-  obtain ⟨t, ht⟩ := (inverseImageStalkHom_bijective f O M y).2
-    (TopCat.Presheaf.germ (inverseImageModule f O M).val.presheaf U y hy s)
+      (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.map (homOfLE hWU).op s =
+        (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.map (homOfLE hWV).op
+          ((AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit f O M).val.app (op V) m) := by
+  obtain ⟨t, ht⟩ := (AlgebraicGeometry.SheafOfModules.inverseImageStalkHom_bijective f O M y).2
+    (TopCat.Presheaf.germ (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.presheaf U y hy s)
   obtain ⟨V, hV, m, rfl⟩ := TopCat.Presheaf.exists_germ_eq M.val.presheaf t
-  have ht' := (inverseImageStalkHom_germ f O M y V hV m).symm.trans ht
-  obtain ⟨W, hyW, iU, iV, e⟩ := TopCat.Presheaf.germ_eq (inverseImageModule f O M).val.presheaf
-    y hy hV s ((inverseImageModuleUnit f O M).val.app (op V) m) ht'.symm
+  have ht' := (AlgebraicGeometry.SheafOfModules.inverseImageStalkHom_germ f O M y V hV m).symm.trans ht
+  obtain ⟨W, hyW, iU, iV, e⟩ := TopCat.Presheaf.germ_eq (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.presheaf
+    y hy hV s ((AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit f O M).val.app (op V) m) ht'.symm
   exact ⟨V, hV, m, W, hyW, iU.le, iV.le, e⟩
 
 /-- **Two induced sections of an inverse image of a sheaf of modules agree near a point only if
 the sections they come from agree near its image.** -/
 theorem exists_restrict_eq_of_moduleUnit_eq {V : Opens X} (m m' : M.val.obj (op V))
     {W : Opens Y} (y : Y) (hy : y ∈ W) (hWV : W ≤ (Opens.map f).obj V)
-    (h : (inverseImageModule f O M).val.map (homOfLE hWV).op
-          ((inverseImageModuleUnit f O M).val.app (op V) m) =
-        (inverseImageModule f O M).val.map (homOfLE hWV).op
-          ((inverseImageModuleUnit f O M).val.app (op V) m')) :
+    (h : (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.map (homOfLE hWV).op
+          ((AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit f O M).val.app (op V) m) =
+        (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.map (homOfLE hWV).op
+          ((AlgebraicGeometry.SheafOfModules.inverseImageModuleUnit f O M).val.app (op V) m')) :
     ∃ (V' : Opens X) (_ : f y ∈ V') (hV' : V' ≤ V),
       M.val.map (homOfLE hV').op m = M.val.map (homOfLE hV').op m' := by
   have hyV : f y ∈ V := hWV hy
-  have hg := TopCat.Presheaf.germ_ext (inverseImageModule f O M).val.presheaf
+  have hg := TopCat.Presheaf.germ_ext (AlgebraicGeometry.SheafOfModules.inverseImageModule f O M).val.presheaf
     (hxU := hWV hy) (hxV := hWV hy) W hy (homOfLE hWV) (homOfLE hWV) h
-  have hg' := ((inverseImageStalkHom_germ f O M y V hyV m).trans hg).trans
-    (inverseImageStalkHom_germ f O M y V hyV m').symm
+  have hg' := ((AlgebraicGeometry.SheafOfModules.inverseImageStalkHom_germ f O M y V hyV m).trans hg).trans
+    (AlgebraicGeometry.SheafOfModules.inverseImageStalkHom_germ f O M y V hyV m').symm
   obtain ⟨V', hV', i, i', e⟩ := TopCat.Presheaf.germ_eq M.val.presheaf (f y) hyV hyV m m'
-    ((inverseImageStalkHom_bijective f O M y).1 hg')
+    ((AlgebraicGeometry.SheafOfModules.inverseImageStalkHom_bijective f O M y).1 hg')
   refine ⟨V', hV', i.le, ?_⟩
   change M.val.presheaf.map _ m = M.val.presheaf.map _ m'
   rw [show homOfLE i.le = i from Subsingleton.elim _ _, e,

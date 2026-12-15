@@ -94,13 +94,15 @@ and is not done here; the passage from `U(K)` to `G(K)` neither needs nor weaken
 * [Stacks Project, Tag 0AEM](https://stacks.math.columbia.edu/tag/0AEM)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
@@ -108,7 +110,7 @@ attribute [local instance] pointTopology
 
 section Lift
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
 /-- A morphism out of the terminal presheaf of the big fppf site over `S` into a presheaf is a
@@ -145,8 +147,8 @@ end Lift
 section Rigidity
 
 variable (k : Type u) [Field k] [IsAlgClosed k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
-  {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
+  {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
   (z : Z ⟶ baseFunctor k B hk)
   (f : projectiveLinePower k B hk (Fin m) ⟶ Z)
   (x y : baseFunctor k B hk ⟶ projectiveLinePower k B hk (Fin m))
@@ -162,10 +164,10 @@ omit [IsAlgClosed k] in
 /-- `(GL₂)^m` is a reduced algebraic space over `Spec k`: it is represented by an object of the
 site whose underlying scheme is integral. -/
 private theorem hasEtaleLocalProperty_isReduced_generalLinearTwoPower :
-    HasEtaleLocalProperty B (Spec (CommRingCat.of k)) hk
-      (generalLinearTwoPowerFunctor k B hk m) (fun W : Scheme.{u} => IsReduced W) :=
+    HasEtaleLocalProperty B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+      (generalLinearTwoPowerFunctor k B hk m) (fun W : AlgebraicGeometry.Scheme.{u} => AlgebraicGeometry.IsReduced W) :=
   let := isVariety_generalLinearTwoPowerSiteObject k B hk m
-  hasEtaleLocalProperty_of_representable B (Spec (CommRingCat.of k)) hk _ _
+  hasEtaleLocalProperty_of_representable B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _ _
     (generalLinearTwoPowerSiteObject k B hk m) (Iso.refl _) inferInstance
 
 /-- **The rigidity step: an identity holding at every `k`-point of a nonempty open subspace of
@@ -182,11 +184,11 @@ named by an `m`-tuple of invertible matrices, each such tuple factors through `U
 equalizes the two morphisms, and the agreement locus of two morphisms into a space separated
 over the base is closed in the reduced `(GL₂)^m`. -/
 theorem comp_orbitMap_eq_of_eq_on_openSubspace
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     {U : Subfunctor (generalLinearTwoPowerFunctor k B hk m)}
-    (hU : IsOpenSubspace B (Spec (CommRingCat.of k)) hk U)
-    (hUne : ∃ p, p ∈ Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι))
+    (hU : IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U)
+    (hUne : ∃ p, p ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.toFunctor U.ι))
     (hagree : ∀ (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k)
         (s : baseFunctor k B hk ⟶ U.toFunctor),
       s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint k B hk m M) →
@@ -195,22 +197,22 @@ theorem comp_orbitMap_eq_of_eq_on_openSubspace
     generalLinearTwoPowerOrbitMap k B hk m x ≫ f =
       generalLinearTwoPowerOrbitMap k B hk m y ≫ f := by
   let := isVariety_generalLinearTwoPowerSiteObject k B hk m
-  have hopen : IsOpen (Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι)) :=
-    isOpen_range_pointsMap_of_isOpenImmersion B (Spec (CommRingCat.of k)) hk U.ι hU.2
+  have hopen : IsOpen (Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.toFunctor U.ι)) :=
+    isOpen_range_pointsMap_of_isOpenImmersion B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.ι hU.2
   have hdense := dense_setOf_exists_rationalPoint_notMem B k hk
     (generalLinearTwoPowerSiteObject k B hk m)
     (Iso.refl (generalLinearTwoPowerFunctor k B hk m)) inferInstance inferInstance
-    (Z := (Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι))ᶜ)
+    (Z := (Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.toFunctor U.ι))ᶜ)
     (isClosed_compl_iff.2 hopen) (by simpa using hUne)
-  refine eq_of_eq_on_dense_witnessed_base B (Spec (CommRingCat.of k)) hk
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) hZ
+  refine eq_of_eq_on_dense_witnessed_base B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) hZ
     (hasEtaleLocalProperty_isReduced_generalLinearTwoPower k B hk m)
     (base_isTerminal k B hk)
-    (isAlgebraicSpace_yoneda B (Spec (CommRingCat.of k)) hk _) z hz_sep _ _ _ hdense ?_
+    (isAlgebraicSpace_yoneda B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk _) z hz_sep _ _ _ hdense ?_
   rintro p ⟨⟨ξ, hpξ, hξp⟩, hpU⟩
   obtain ⟨M, hM⟩ := exists_eq_yoneda_map_generalLinearTwoPowerSitePoint k B hk m ξ
   obtain ⟨s, hs⟩ := exists_sectionOfOpenSubspace_of_range_pointsMap_subset B
-    (Spec (CommRingCat.of k)) hk (base_isTerminal k B hk) ξ hU
+    (AlgebraicGeometry.Spec (CommRingCat.of k)) hk (base_isTerminal k B hk) ξ hU
     (hξp.trans (Set.singleton_subset_iff.2 (not_not.1 hpU)))
   refine ⟨_, ξ, ?_, hpξ⟩
   rw [← hM, ← Category.assoc, ← Category.assoc,
@@ -223,11 +225,11 @@ theorem comp_orbitMap_eq_of_eq_on_openSubspace
 *every* `m`-tuple `M` of invertible two-by-two matrices over `k`, not only for those in the open
 subspace.  This is what the exercise quoted in the proof of [Stacks, Tag 0AEM] is applied to. -/
 theorem comp_matrixAut_eq_of_eq_on_openSubspace
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
     {U : Subfunctor (generalLinearTwoPowerFunctor k B hk m)}
-    (hU : IsOpenSubspace B (Spec (CommRingCat.of k)) hk U)
-    (hUne : ∃ p, p ∈ Set.range (pointsMap B (Spec (CommRingCat.of k)) hk U.toFunctor U.ι))
+    (hU : IsOpenSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U)
+    (hUne : ∃ p, p ∈ Set.range (pointsMap B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk U.toFunctor U.ι))
     (hagree : ∀ (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k)
         (s : baseFunctor k B hk ⟶ U.toFunctor),
       s ≫ U.ι = yoneda.map (generalLinearTwoPowerSitePoint k B hk m M) →
@@ -247,8 +249,8 @@ end Rigidity
 section Assemble
 
 variable (k : Type u) [Field k] [IsAlgClosed k] (B : BigFppfSite.{u})
-  (hk : B.Contains (Spec (CommRingCat.of k))) (m : ℕ)
-  {Z : (BigFppfOver B (Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
+  (hk : B.Contains (AlgebraicGeometry.Spec (CommRingCat.of k))) (m : ℕ)
+  {Z : (BigFppfOver B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk)ᵒᵖ ⥤ Type u}
   (z : Z ⟶ baseFunctor k B hk)
   (f : projectiveLinePower k B hk (Fin m) ⟶ Z)
   (C : Subfunctor (projectiveLinePower k B hk (Fin m)))
@@ -269,12 +271,12 @@ by `f` are the *same* morphism `(GL₂)^m ⟶ Z`.
 `f(M · x) = f(M · y)` for the `k`-points `M` of an open subspace `U` containing the identity;
 the rigidity step above turns that into an identity over all of `(GL₂)^m`. -/
 theorem comp_orbitMap_eq_of_contractedPiece
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z)
-    (hC : IsClosedSubspace B (Spec (CommRingCat.of k)) hk C)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hC : IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C)
     (hconst : C.ι ≫ f = toBaseFunctor k B hk C.toFunctor ≫ ζ)
-    (hCirr : PreirreducibleSpace (points B (Spec (CommRingCat.of k)) hk C.toFunctor))
+    (hCirr : PreirreducibleSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C.toFunctor))
     (hx : ∃ l, l ≫ C.ι = x) (hy : ∃ l, l ≫ C.ι = y) :
     generalLinearTwoPowerOrbitMap k B hk m x ≫ f =
       generalLinearTwoPowerOrbitMap k B hk m y ≫ f := by
@@ -291,12 +293,12 @@ at the `k`-point of `(GL₂)^m` named by `M`.
 This is what the exercise quoted in the proof of [Stacks, Tag 0AEM] is applied to, with the
 restriction to a Zariski open subset of the group already removed. -/
 theorem comp_matrixAut_eq_of_contractedPiece
-    (hZ : IsAlgebraicSpace B (Spec (CommRingCat.of k)) hk Z)
-    (hz_sep : IsSeparated B (Spec (CommRingCat.of k)) hk z)
-    (hz_lft : IsLocallyOfFiniteType B (Spec (CommRingCat.of k)) hk z)
-    (hC : IsClosedSubspace B (Spec (CommRingCat.of k)) hk C)
+    (hZ : IsAlgebraicSpace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk Z)
+    (hz_sep : IsSeparated B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hz_lft : IsLocallyOfFiniteType B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk z)
+    (hC : IsClosedSubspace B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C)
     (hconst : C.ι ≫ f = toBaseFunctor k B hk C.toFunctor ≫ ζ)
-    (hCirr : PreirreducibleSpace (points B (Spec (CommRingCat.of k)) hk C.toFunctor))
+    (hCirr : PreirreducibleSpace (points B (AlgebraicGeometry.Spec (CommRingCat.of k)) hk C.toFunctor))
     (hx : ∃ l, l ≫ C.ι = x) (hy : ∃ l, l ≫ C.ι = y)
     (M : Fin m → Matrix.GeneralLinearGroup (Fin 2) k) :
     x ≫ (projectiveLinePowerFunctorMatrixAut k B hk m M).hom ≫ f =
@@ -311,3 +313,4 @@ end Assemble
 end AlgebraicGeometry.Space
 
 end
+end Stacks

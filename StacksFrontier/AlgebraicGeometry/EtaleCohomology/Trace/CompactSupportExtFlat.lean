@@ -58,10 +58,10 @@ theorem flat_sheafFiber_ulift_inverseImage {X Y : Scheme.{u}} (g : Y ⟶ X) {Ω 
     [IsSepClosed Ω] (s : Spec (.of Ω) ⟶ Y) (G : EtaleModules.{u, 0} Λ X)
     (hG : Module.Flat Λ ((Scheme.pointSmallEtale (s ≫ g)).sheafFiber
       (A := ModuleCat.{u + 1} Λ) |>.obj G)) :
-    Module.Flat Λ (((Scheme.pointSmallEtale s).ulift.{u + 1}).sheafFiber
+    Module.Flat Λ (((CategoryTheory.GrothendieckTopology.Point.ulift.{u + 1} (Scheme.pointSmallEtale s))).sheafFiber
       (A := ModuleCat.{u + 1} Λ) |>.obj ((etaleModuleInverseImage.{u, 0} Λ g).obj G)) :=
   Module.Flat.of_linearEquiv
-    (((Scheme.pointSmallEtale s).sheafFiberUliftNatIso (ModuleCat.{u + 1} Λ)).app _ ≪≫
+    (((CategoryTheory.GrothendieckTopology.Point.sheafFiberUliftNatIso (Scheme.pointSmallEtale s) (ModuleCat.{u + 1} Λ))).app _ ≪≫
       (etaleModuleStalkPullbackIso.{u, 0} Λ g s).app G).toLinearEquiv
 
 /-- **Stalks of an extension by zero are flat.** Let `j : U ⟶ X` be an open immersion and `K` a
@@ -113,12 +113,12 @@ theorem preservesFiniteLimits_tensorRight_inverseImage_extensionByZero {U X Y : 
         ((etaleModuleInverseImage.{u, 0} Λ g).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j).obj K))) := by
   refine preservesFiniteLimits_tensorRight_etaleModules_of_flat Λ Y
-    (Ω := fun y : Y ↦ (GeometricPoint.ofPoint Y y).residueField)
-    (fun y ↦ (GeometricPoint.ofPoint Y y).hom) ?_ _ fun y ↦
+    (Ω := fun y : Y ↦ (AlgebraicGeometry.GeometricPoint.ofPoint Y y).residueField)
+    (fun y ↦ (AlgebraicGeometry.GeometricPoint.ofPoint Y y).hom) ?_ _ fun y ↦
       flat_sheafFiber_ulift_inverseImage Λ g _ _ <|
         flat_sheafFiber_extensionByZero Λ j _ K fun t _ ↦ hK _ t
   exact Set.eq_univ_of_forall fun y ↦
-    Set.mem_iUnion.2 ⟨y, default, GeometricPoint.ofPoint_liesOver Y y⟩
+    Set.mem_iUnion.2 ⟨y, default, AlgebraicGeometry.GeometricPoint.ofPoint_liesOver Y y⟩
 
 end General
 
@@ -126,9 +126,9 @@ section Representation
 
 attribute [local instance] moduleCat_hasLimitsOfSize Sheaf.monoidalCategory
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : AlgebraicGeometry.GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
-  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ)
+  (ρ : AlgebraicGeometry.EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ)
 
 /-- **The levels of `ℱ_ρ` on Mathlib's small étale site have flat stalks.** The `k`-th level
 `ℱ_{ρ,k}` of the `ℓ`-adic sheaf of a continuous representation `ρ`, transported to Mathlib's small
@@ -140,15 +140,15 @@ theorem flat_sheafFiber_sheafEquiv_representationLevelSheaf {Ω : Type u} [Field
     [IsAlgClosed Ω] (t : Spec (.of Ω) ⟶ X.obj) :
     Module.Flat (ZMod (ℓ ^ k)) ((Scheme.pointSmallEtale t).sheafFiber
       (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k))) |>.obj
-        ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
+        ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
           (representationLevelSheaf B X x
             (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k))) := by
-  let s : GeometricPoint X.obj := ⟨Ω, t⟩
+  let s : AlgebraicGeometry.GeometricPoint X.obj := ⟨Ω, t⟩
   have := flat_sheafFiber_representationLevelSheaf B X x ρ hρ k s
-  exact Module.Flat.of_linearEquiv ((sheafFiberIsoOfAdjOfFiberIso
-    (geometricPointSitePoint B X.obj X.property s) (Scheme.pointSmallEtale s.hom)
-    (SmallEtale.toEtaleSite B X.obj X.property) (toEtaleSiteFiberIso B X.obj X.property s)
-    (SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).toAdjunction).app
+  exact Module.Flat.of_linearEquiv ((AlgebraicGeometry.sheafFiberIsoOfAdjOfFiberIso
+    (AlgebraicGeometry.geometricPointSitePoint B X.obj X.property s) (Scheme.pointSmallEtale s.hom)
+    (AlgebraicGeometry.SmallEtale.toEtaleSite B X.obj X.property) (AlgebraicGeometry.toEtaleSiteFiberIso B X.obj X.property s)
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).toAdjunction).app
       _).toLinearEquiv
 
 /-- **Tensoring with `(j_! ℱ_{ρ,k})|_{X̄_k̄}` is exact.** For `X` over a field `k` with a
@@ -157,25 +157,25 @@ with the inverse image on `X̄_k̄` of the extension by zero of the `k`-th level
 Mathlib's small étale site) is additive, left exact and right exact on sheaves of
 `ℤ/ℓ^kℤ`-modules on `X̄_k̄`. -/
 theorem preservesFiniteLimits_tensorRight_compactification_representationLevelSheaf
-    {K : Type u} [Field K] (f : X.obj ⟶ Spec (.of K)) (j : CompactificationOf (Over.mk f))
+    {K : Type u} [Field K] (f : X.obj ⟶ Spec (.of K)) (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (kbar : Type u) [Field kbar] [Algebra K kbar] :
     haveI := isMonoidal_W_etaleModules (ZMod (ℓ ^ k)) (fieldBaseChange (Over.mk j.toBase) kbar)
     (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0} (ZMod (ℓ ^ k))
         (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ k)) j.immersion).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
             (representationLevelSheaf B X x
               (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k))))).Additive ∧
       PreservesFiniteLimits (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0}
         (ZMod (ℓ ^ k)) (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ k)) j.immersion).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
             (representationLevelSheaf B X x
               (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k))))) ∧
       PreservesFiniteColimits (MonoidalCategory.tensorRight ((etaleModuleInverseImage.{u, 0}
         (ZMod (ℓ ^ k)) (fieldBaseChangeProj (Over.mk j.toBase) kbar)).obj
         ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ k)) j.immersion).obj
-          ((SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
+          ((AlgebraicGeometry.SmallEtale.sheafEquiv B X.obj X.property (ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).functor.obj
             (representationLevelSheaf B X x
               (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k))))) :=
   have := isMonoidal_W_etaleModules (ZMod (ℓ ^ k)) (fieldBaseChange (Over.mk j.toBase) kbar)

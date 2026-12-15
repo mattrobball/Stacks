@@ -83,15 +83,17 @@ a morphism only after the needed equation has been stated in terms of its projec
 * [Stacks Project, Tag 04SA](https://stacks.math.columbia.edu/tag/04SA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 namespace PicardSituation
 
@@ -198,7 +200,7 @@ theorem exists_sectionedPicardHom {A C : SectionedPicardObject σ hσ}
     ∃ m : SectionedPicardHom A C, m.toPicardHom.base = b := by
   have hP := modulePullbackInvertible (baseChangeMap s.f b) _ C.toPicardObject.invertible
   let P := transportPrefix (A := A.toPicardObject) (C := C.toPicardObject) b C.trivialization
-  obtain ⟨φ, hφ⟩ := Functor.exists_mapIso_eq (sectionPullback σ hσ A.toPicardObject.T)
+  obtain ⟨φ, hφ⟩ := CategoryTheory.Functor.exists_mapIso_eq (sectionPullback σ hσ A.toPicardObject.T)
     (bijective_sectionPullback_map σ hσ hA hP e).2
     (bijective_sectionPullback_map σ hσ hA A.toPicardObject.invertible e.symm).2
     (bijective_sectionPullback_map σ hσ hA hP (Iso.refl _)).1
@@ -289,7 +291,7 @@ theorem sectionedPicardFiber_isThin (hstr : s.StructureSheafMapIso) (U : BigFppf
 /-- **`Picardstack_{X/B, σ}` is fibred in setoids** over the big fppf site of `S` when
 `𝒪_T ⟶ f_{T, *}𝒪_{X_T}` is an isomorphism for every test scheme `T` over the base. -/
 theorem sectionedPicardProjection_isFiberedInSetoids (hstr : s.StructureSheafMapIso) :
-    (sectionedPicardCFG hc ht).val.p.IsFiberedInSetoids where
+    (CategoryTheory.Functor.IsFiberedInSetoids (sectionedPicardCFG hc ht).val.p) where
   isFiberedInGroupoids := sectionedPicardProjection_isFiberedInGroupoids hc ht
   fiber_isThin := sectionedPicardFiber_isThin hc ht hstr
 
@@ -307,7 +309,7 @@ abbrev SectionKernelCoproduct (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.b
 `(h, [L])` goes to the class of the object `(U, h, L, α)` for a chosen trivialisation `α`. -/
 def kernelCoproductToIsoClass (U : BigFppfOver B S hS)
     (c : SectionKernelCoproduct σ hσ U) :
-    Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U)) :=
+    _root_.Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U)) :=
   Quotient.mk _ ⟨kernelObject c.1 c.2, rfl⟩
 
 /-- A morphism of `Picardstack_{X/B, σ}` between objects of the fibre over `U` whose base has the
@@ -388,7 +390,7 @@ theorem kernelCoproductToIsoClass_surjective (hstr : s.StructureSheafMapIso)
 to `∐_{h : U ⟶ B} Ker(σ_U^* : Pic(X ×_{B, h} U) ⟶ Pic(U))`; the class of `(U, h, L, α)` goes to
 `(h, [L])` (`AlgebraicGeometry.Space.sectionedPicardIsoClassEquiv_mk`). -/
 def sectionedPicardIsoClassEquiv (hstr : s.StructureSheafMapIso) (U : BigFppfOver B S hS) :
-    Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U)) ≃
+    _root_.Quotient (isIsomorphicSetoid ((sectionedPicardCFG hc ht).val.p.Fiber U)) ≃
       SectionKernelCoproduct σ hσ U :=
   (Equiv.ofBijective _ ⟨kernelCoproductToIsoClass_injective hc ht U,
     kernelCoproductToIsoClass_surjective hc ht hstr U⟩).symm
@@ -410,7 +412,7 @@ section; `AlgebraicGeometry.Space.sectionedPicardCFG_isFiberedInSetoids_and_isoC
 the instance at the canonical data. -/
 theorem sectionedPicardCFG_isFiberedInSetoids_and_isoClassEquiv_of_coherence
     (hstr : s.StructureSheafMapIso) :
-    (sectionedPicardCFG hc ht).val.p.IsFiberedInSetoids ∧
+    (CategoryTheory.Functor.IsFiberedInSetoids (sectionedPicardCFG hc ht).val.p) ∧
       ∀ A : SectionedPicardObject σ hσ,
         sectionedPicardIsoClassEquiv hc ht hstr A.testScheme.left (Quotient.mk _ ⟨A, rfl⟩) =
           ⟨A.testScheme.hom, ⟨picardClass _ A.toPicardObject.lineBundle
@@ -436,8 +438,8 @@ unconditional. -/
 @[stacks 0D2B]
 theorem sectionedPicardCFG_isFiberedInSetoids_and_isoClassEquiv {s : PicardSituation B S hS}
     (σ : s.base ⟶ s.X) (hσ : σ ≫ s.f = 𝟙 s.base) (hstr : s.StructureSheafMapIso) :
-    (sectionedPicardCFG (modulePushforwardCoherence B S hS)
-        (sectionTransportCoherence _ σ hσ)).val.p.IsFiberedInSetoids ∧
+    (CategoryTheory.Functor.IsFiberedInSetoids (sectionedPicardCFG (modulePushforwardCoherence B S hS)
+        (sectionTransportCoherence _ σ hσ)).val.p) ∧
       ∀ A : PicardSituation.SectionedPicardObject σ hσ,
         sectionedPicardIsoClassEquiv (modulePushforwardCoherence B S hS)
             (sectionTransportCoherence _ σ hσ) hstr A.testScheme.left
@@ -451,3 +453,4 @@ theorem sectionedPicardCFG_isFiberedInSetoids_and_isoClassEquiv {s : PicardSitua
 end AlgebraicGeometry.Space
 
 end
+end Stacks

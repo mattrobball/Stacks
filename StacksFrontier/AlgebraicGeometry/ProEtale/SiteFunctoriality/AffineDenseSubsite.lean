@@ -50,19 +50,21 @@ finite family of affines by `AlgebraicGeometry.QuasiCompactCover.exists_hom`.
 * [Stacks Project, Tag 098W](https://stacks.math.columbia.edu/tag/098W)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (S : Scheme.{u})
+variable (S : AlgebraicGeometry.Scheme.{u})
 
 /-- Affineness of a small pro-étale object. -/
 public abbrev IsAffineSmall : ObjectProperty S.ProEt :=
-  fun X ↦ IsAffine X.left
+  fun X ↦ AlgebraicGeometry.IsAffine X.left
 
 /-- The affine objects in the small pro-étale site of `S`. -/
 public abbrev AffineProetale := (IsAffineSmall S).FullSubcategory
@@ -75,7 +77,7 @@ public abbrev inclusion : AffineProetale S ⥤ S.ProEt :=
 
 /-- Standard finite pro-étale covering families of affine small objects. -/
 public abbrev IsCovering (E : Covering (AffineProetale S)) : Prop :=
-  (E.2.map (inclusion S)).presieve₀ ∈ Scheme.ProEt.precoverage S E.1.obj ∧
+  (E.2.map (inclusion S)).presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S E.1.obj ∧
     Finite E.2.I₀
 
 /-- Precoverage by standard finite pro-étale covering families. -/
@@ -92,38 +94,38 @@ end AffineProetale
 /-- A zero-hypercover of a small pro-étale object is a covering iff its underlying family of
 schemes is a pro-étale covering. -/
 private theorem presieve₀_mem_precoverage_iff.{w} {X : S.ProEt} (E : PreZeroHypercover.{w} X) :
-    E.presieve₀ ∈ Scheme.ProEt.precoverage S X ↔
-      (E.map (Scheme.ProEt.forget S ⋙ Over.forget S)).presieve₀ ∈
-        Scheme.proetalePrecoverage X.left := by
-  rw [Scheme.ProEt.precoverage, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
+    E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S X ↔
+      (E.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S)).presieve₀ ∈
+        AlgebraicGeometry.Scheme.proetalePrecoverage X.left := by
+  rw [AlgebraicGeometry.Scheme.ProEt.precoverage, Precoverage.mem_comap_iff, ← PreZeroHypercover.presieve₀_map]
   rfl
 
 /-- The affine small objects are cover-dense in the small pro-étale site. -/
 private theorem affineInclusion_isCoverDense :
-    (AffineProetale.inclusion S).IsCoverDense (Scheme.ProEt.topology S) := by
+    (AffineProetale.inclusion S).IsCoverDense (AlgebraicGeometry.Scheme.ProEt.topology S) := by
   refine ⟨fun X => ?_⟩
   let E : PreZeroHypercover X := {
     I₀ := X.left.affineCover.I₀
-    X i := Scheme.ProEt.mk (X.left.affineCover.f i ≫ X.hom)
+    X i := AlgebraicGeometry.Scheme.ProEt.mk (X.left.affineCover.f i ≫ X.hom)
     f i := MorphismProperty.Over.homMk (X.left.affineCover.f i) (by
-      rw [Scheme.ProEt.mk_hom]
+      rw [AlgebraicGeometry.Scheme.ProEt.mk_hom]
       rfl)
   }
-  have hmap : E.map (Scheme.ProEt.forget S ⋙ Over.forget S) =
+  have hmap : E.map (AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S) =
       X.left.affineCover.toPreZeroHypercover := by
     apply PreZeroHypercover.ext rfl
-    all_goals simp [E, Scheme.ProEt.forget, MorphismProperty.Over.forget,
-      MorphismProperty.Comma.forget, Over.forget, Scheme.ProEt.mk]
-  have hle : Scheme.zariskiPrecoverage ≤ Scheme.proetalePrecoverage := by
-    rw [Scheme.proetalePrecoverage]
-    change Scheme.zariskiPrecoverage ≤
-      (Scheme.qcPrecoverage ⊓ Scheme.precoverage @WeaklyEtale)
-    refine le_inf Scheme.zariskiPrecoverage_le_qcPrecoverage ?_
-    exact Scheme.precoverage_mono fun Y Z f hf => by infer_instance
-  have hE : E.presieve₀ ∈ Scheme.ProEt.precoverage S X := by
+    all_goals simp [E, AlgebraicGeometry.Scheme.ProEt.forget, MorphismProperty.Over.forget,
+      MorphismProperty.Comma.forget, Over.forget, AlgebraicGeometry.Scheme.ProEt.mk]
+  have hle : AlgebraicGeometry.Scheme.zariskiPrecoverage ≤ AlgebraicGeometry.Scheme.proetalePrecoverage := by
+    rw [AlgebraicGeometry.Scheme.proetalePrecoverage]
+    change AlgebraicGeometry.Scheme.zariskiPrecoverage ≤
+      (AlgebraicGeometry.Scheme.qcPrecoverage ⊓ AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale)
+    refine le_inf AlgebraicGeometry.Scheme.zariskiPrecoverage_le_qcPrecoverage ?_
+    exact AlgebraicGeometry.Scheme.precoverage_mono fun Y Z f hf => by infer_instance
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S X := by
     rw [presieve₀_mem_precoverage_iff, hmap]
     exact hle X.left X.left.affineCover.mem₀
-  refine (Scheme.ProEt.topology S).superset_covering ?_
+  refine (AlgebraicGeometry.Scheme.ProEt.topology S).superset_covering ?_
     (Precoverage.generate_mem_toGrothendieck hE)
   apply (Sieve.generate_le_iff _ _).2
   change Presieve.ofArrows E.X E.f ≤
@@ -132,18 +134,18 @@ private theorem affineInclusion_isCoverDense :
   intro i
   exact Presieve.in_coverByImage (G := AffineProetale.inclusion S)
     (Y := ⟨E.X i, by
-      change IsAffine (X.left.affineCover.X i)
+      change AlgebraicGeometry.IsAffine (X.left.affineCover.X i)
       infer_instance⟩) (E.f i)
 
 /-- A finite affine cover of an affine scheme is quasi-compact. -/
-private theorem quasiCompactCover_affineCover {P : MorphismProperty Scheme.{u}}
-    {T : Scheme.{u}} [IsAffine T] (V : Scheme.AffineCover P T) [Finite V.I₀] :
-    QuasiCompactCover V.cover.toPreZeroHypercover := by
+private theorem quasiCompactCover_affineCover {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
+    {T : AlgebraicGeometry.Scheme.{u}} [AlgebraicGeometry.IsAffine T] (V : AlgebraicGeometry.Scheme.AffineCover P T) [Finite V.I₀] :
+    AlgebraicGeometry.QuasiCompactCover V.cover.toPreZeroHypercover := by
   have hmapqc (i : V.I₀) : AlgebraicGeometry.QuasiCompact (V.cover.f i) := by
-    have : IsAffine (V.cover.X i) := by
-      change IsAffine (Spec (V.X i))
+    have : AlgebraicGeometry.IsAffine (V.cover.X i) := by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X i))
       infer_instance
-    have : IsAffineHom (V.cover.f i) := isAffineHom_of_isAffine (V.cover.f i)
+    have : AlgebraicGeometry.IsAffineHom (V.cover.f i) := AlgebraicGeometry.isAffineHom_of_isAffine (V.cover.f i)
     infer_instance
   have : ∀ i, AlgebraicGeometry.QuasiCompact (V.cover.f i) := hmapqc
   have : Finite V.cover.I₀ := ‹Finite V.I₀›
@@ -155,30 +157,30 @@ private theorem quasiCompactCover_affineCover {P : MorphismProperty Scheme.{u}}
 covering by affine small objects. -/
 private theorem AffineProetale.exists_isCovering_refines (X : AffineProetale S)
     (Q : PreZeroHypercover.{u + 1} ((AffineProetale.inclusion S).obj X).left)
-    (hQ : Q.presieve₀ ∈ Scheme.proetalePrecoverage ((AffineProetale.inclusion S).obj X).left) :
+    (hQ : Q.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage ((AffineProetale.inclusion S).obj X).left) :
     ∃ F : PreZeroHypercover.{u + 1} X, AffineProetale.IsCovering S ⟨X, F⟩ ∧ ∀ i, ∃ j,
       ∃ h : ((AffineProetale.inclusion S).obj (F.X i)).left ⟶ Q.X j,
         h ≫ Q.f j = ((AffineProetale.inclusion S).map (F.f i)).left := by
   let G := AffineProetale.inclusion S
-  let q := Scheme.ProEt.forget S ⋙ Over.forget S
-  have : IsAffine (G.obj X).left := X.property
-  have hprop : Q.presieve₀ ∈ Scheme.propQCPrecoverage @WeaklyEtale (G.obj X).left := hQ
-  let U : Scheme.Cover (Scheme.precoverage @WeaklyEtale) (G.obj X).left :=
+  let q := AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S
+  have : AlgebraicGeometry.IsAffine (G.obj X).left := X.property
+  have hprop : Q.presieve₀ ∈ AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale (G.obj X).left := hQ
+  let U : AlgebraicGeometry.Scheme.Cover (AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.WeaklyEtale) (G.obj X).left :=
     { __ := Q
-      mem₀ := Scheme.propQCPrecoverage_le_precoverage _ hprop }
-  have hqc : QuasiCompactCover Q := Scheme.presieve₀_mem_qcPrecoverage_iff.mp hprop.1
-  have : QuasiCompactCover U.toPreZeroHypercover := hqc
-  have : MorphismProperty.RespectsLeft @WeaklyEtale @IsOpenImmersion := ⟨by
+      mem₀ := AlgebraicGeometry.Scheme.propQCPrecoverage_le_precoverage _ hprop }
+  have hqc : AlgebraicGeometry.QuasiCompactCover Q := AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mp hprop.1
+  have : AlgebraicGeometry.QuasiCompactCover U.toPreZeroHypercover := hqc
+  have : MorphismProperty.RespectsLeft @AlgebraicGeometry.WeaklyEtale @AlgebraicGeometry.IsOpenImmersion := ⟨by
     intro A B C i hi f hf
-    have : Etale i := inferInstance
-    have : WeaklyEtale i := inferInstance
+    have : AlgebraicGeometry.Etale i := inferInstance
+    have : AlgebraicGeometry.WeaklyEtale i := inferInstance
     exact inferInstance⟩
-  obtain ⟨V, f, hfin, -⟩ := QuasiCompactCover.exists_hom U
+  obtain ⟨V, f, hfin, -⟩ := AlgebraicGeometry.QuasiCompactCover.exists_hom U
   let Y (i : V.I₀) : AffineProetale S :=
     ⟨(by
-      let : WeaklyEtale (V.cover.f i) := V.cover.map_prop i
-      exact Scheme.ProEt.mk (V.cover.f i ≫ (G.obj X).hom)), by
-      change IsAffine (Spec (V.X i))
+      let : AlgebraicGeometry.WeaklyEtale (V.cover.f i) := V.cover.map_prop i
+      exact AlgebraicGeometry.Scheme.ProEt.mk (V.cover.f i ≫ (G.obj X).hom)), by
+      change AlgebraicGeometry.IsAffine (AlgebraicGeometry.Spec (V.X i))
       infer_instance⟩
   let F : PreZeroHypercover X := {
     I₀ := V.I₀
@@ -187,32 +189,32 @@ private theorem AffineProetale.exists_isCovering_refines (X : AffineProetale S)
   }
   have hMap : (F.map G).map q = V.cover.toPreZeroHypercover := by
     apply PreZeroHypercover.ext rfl
-    all_goals simp [F, Y, G, q, Scheme.ProEt.forget,
+    all_goals simp [F, Y, G, q, AlgebraicGeometry.Scheme.ProEt.forget,
       MorphismProperty.Over.forget, MorphismProperty.Comma.forget,
-      Over.forget, Scheme.ProEt.mk]
+      Over.forget, AlgebraicGeometry.Scheme.ProEt.mk]
   have := quasiCompactCover_affineCover V
   have hV : V.cover.toPreZeroHypercover.presieve₀ ∈
-      Scheme.propQCPrecoverage @WeaklyEtale (G.obj X).left :=
-    ⟨Scheme.presieve₀_mem_qcPrecoverage_iff.mpr this, V.cover.mem₀⟩
+      AlgebraicGeometry.Scheme.propQCPrecoverage @AlgebraicGeometry.WeaklyEtale (G.obj X).left :=
+    ⟨AlgebraicGeometry.Scheme.presieve₀_mem_qcPrecoverage_iff.mpr this, V.cover.mem₀⟩
   refine ⟨F, ⟨?_, hfin⟩, fun i => ⟨f.s₀ i, f.h₀ i, f.w₀ i⟩⟩
   exact (presieve₀_mem_precoverage_iff S (F.map G)).2 (by rw [hMap]; exact hV)
 
 /-- The pullback to an affine small object of the sieve generated by a pro-étale covering
 restricts to a covering sieve of the affine site. -/
 private theorem affineInclusion_functorPullback_generate_mem {Y : S.ProEt} {R : Presieve Y}
-    (hR : R ∈ Scheme.ProEt.precoverage S Y) (X : AffineProetale S)
+    (hR : R ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S Y) (X : AffineProetale S)
     (a : (AffineProetale.inclusion S).obj X ⟶ Y) :
     ((Sieve.generate R).pullback a).functorPullback (AffineProetale.inclusion S) ∈
       AffineProetale.topology S X := by
   let G := AffineProetale.inclusion S
-  let q := Scheme.ProEt.forget S ⋙ Over.forget S
-  obtain ⟨E, hEq⟩ := (Scheme.ProEt.precoverage S).mem_iff_exists_zeroHypercover.mp hR
-  have hE : E.presieve₀ ∈ Scheme.ProEt.precoverage S Y := by simpa [hEq] using hR
+  let q := AlgebraicGeometry.Scheme.ProEt.forget S ⋙ Over.forget S
+  obtain ⟨E, hEq⟩ := (AlgebraicGeometry.Scheme.ProEt.precoverage S).mem_iff_exists_zeroHypercover.mp hR
+  have hE : E.presieve₀ ∈ AlgebraicGeometry.Scheme.ProEt.precoverage S Y := by simpa [hEq] using hR
   let E0 := E.toPreZeroHypercover.map q
-  have hE0 : E0.presieve₀ ∈ Scheme.proetalePrecoverage Y.left :=
+  have hE0 : E0.presieve₀ ∈ AlgebraicGeometry.Scheme.proetalePrecoverage Y.left :=
     (presieve₀_mem_precoverage_iff S E.toPreZeroHypercover).1 hE
   have hQ : (E0.pullback₂ (q.map a)).presieve₀ ∈
-      Scheme.proetalePrecoverage (G.obj X).left := by
+      AlgebraicGeometry.Scheme.proetalePrecoverage (G.obj X).left := by
     rw [PreZeroHypercover.presieve₀_pullback₁]
     exact Precoverage.pullbackArrows_mem (q.map a) hE0
   obtain ⟨F, hF, hFQ⟩ := AffineProetale.exists_isCovering_refines S X _ hQ
@@ -256,11 +258,11 @@ private theorem affineInclusion_functorPullback_generate_mem {Y : S.ProEt} {R : 
 /-- The inclusion of affine small objects is cocontinuous. -/
 private theorem affineInclusion_isCocontinuous :
     (AffineProetale.inclusion S).IsCocontinuous (AffineProetale.topology S)
-      (Scheme.ProEt.topology S) := by
+      (AlgebraicGeometry.Scheme.ProEt.topology S) := by
   let G := AffineProetale.inclusion S
   let J := AffineProetale.topology S
   have hlift : ∀ {Y : S.ProEt} (T : Sieve Y),
-      (Scheme.ProEt.precoverage S).Saturate Y T →
+      (AlgebraicGeometry.Scheme.ProEt.precoverage S).Saturate Y T →
       ∀ (X : AffineProetale S) (a : G.obj X ⟶ Y),
         (T.pullback a).functorPullback G ∈ J X := by
     intro Y T hsat
@@ -280,7 +282,7 @@ private theorem affineInclusion_isCocontinuous :
       simpa [Sieve.pullback_comp, Category.assoc] using hsat
   constructor
   intro U T hT
-  change (Scheme.ProEt.precoverage S).Saturate (G.obj U) T at hT
+  change (AlgebraicGeometry.Scheme.ProEt.precoverage S).Saturate (G.obj U) T at hT
   simpa only [Sieve.pullback_id, Sieve.functorPullback_id, G, J] using hlift T hT U (𝟙 _)
 
 /-- The affine objects of the small pro-étale site, with the topology of standard finite pro-étale
@@ -289,10 +291,10 @@ equivalence of topoi. -/
 @[stacks 098W]
 public theorem affineInclusion_isDenseSubsite :
     (AffineProetale.inclusion S).IsDenseSubsite
-      (AffineProetale.topology S) (Scheme.ProEt.topology S) := by
+      (AffineProetale.topology S) (AlgebraicGeometry.Scheme.ProEt.topology S) := by
   let G := AffineProetale.inclusion S
   let J := AffineProetale.topology S
-  let K := Scheme.ProEt.topology S
+  let K := AlgebraicGeometry.Scheme.ProEt.topology S
   have : G.IsCoverDense K := affineInclusion_isCoverDense S
   have : G.IsCocontinuous J K := affineInclusion_isCocontinuous S
   have hpre : AffineProetale.precoverage S ≤ (K.toPrecoverage).comap G := by
@@ -306,7 +308,7 @@ public theorem affineInclusion_isDenseSubsite :
     intro U T hT
     rw [← Functor.mem_restrictedTopology_iff]
     exact (Precoverage.toGrothendieck_mono hpre) U hT
-  exact Functor.isDenseSubsite_of_isCocontinuous G J K hcoverPres
+  exact CategoryTheory.Functor.isDenseSubsite_of_isCocontinuous G J K hcoverPres
     (by
       intro U' U f g hfg
       obtain rfl := G.map_injective hfg
@@ -319,3 +321,4 @@ public theorem affineInclusion_isDenseSubsite :
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

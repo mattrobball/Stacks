@@ -36,13 +36,15 @@ Gabber's theorem that remain unproved in this library.
   Astérisque 363–364 (2014)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory AlgebraicGeometry
+open _root_.CategoryTheory _root_.AlgebraicGeometry
 
 universe u
 
 namespace AlgebraicGeometry.Scheme
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **Travaux de Gabber, Exposé XVIII-A, Lemma 2.2, from Theorem 1.1**, for coefficients killed by
 `n`: the bound `2d - 1` on the punctured spectra of strictly henselian Noetherian local rings
@@ -56,6 +58,7 @@ theorem localToGlobalVanishingBound_of_puncturedSpectrumVanishingBound {n : ℕ}
 end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
+open scoped _root_.AlgebraicGeometry.Scheme
 
 /-- **The vanishing above `d_V` of Stacks 0DC6 from Gabber's two local bounds.** For every base
 `S` of Stacks 0DC6 and every `n` invertible on `S`, Travaux de Gabber, Exposé XVIII-A,
@@ -71,3 +74,4 @@ theorem gabberVanishing_of_puncturedSpectrum_of_fractionField {S : Scheme.{u}}
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale
 
 end
+end Stacks

@@ -144,7 +144,7 @@ theorem isPullback_closedFibre :
 
 /-- The closed point of the spectrum of a local ring is a closed immersion. -/
 theorem isClosedImmersion_residueFieldPoint : IsClosedImmersion (residueFieldPoint A) :=
-  isClosedImmersion_specMap_quotientMk A (IsLocalRing.maximalIdeal A)
+  AlgebraicGeometry.isClosedImmersion_specMap_quotientMk A (IsLocalRing.maximalIdeal A)
 
 /-- The inclusion of the closed fibre is a closed immersion, being a base change of the closed
 point of `Spec A`. -/

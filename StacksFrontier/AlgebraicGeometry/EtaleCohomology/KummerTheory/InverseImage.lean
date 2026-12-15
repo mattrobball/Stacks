@@ -75,8 +75,8 @@ carried to the representing element on the target; that is exactly the formula f
 -/
 
 attribute [local instance high]
-  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
-  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  Stacks.AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -263,7 +263,7 @@ end MultiplicativeComparison
 
 section RootsRepresentation
 
-open Polynomial
+open _root_.Polynomial
 
 /-- The standard étale pair `(Tⁿ - 1, 1)` over a ring in which `n` is invertible.  Its étale
 algebra is `R[T]/(Tⁿ - 1)`, and the maps out of it to an `R`-algebra `S` are the `n`-th roots of
@@ -873,12 +873,12 @@ image of the coefficient sheaf, and the comparison morphisms move it to the coho
 Kummer sheaves of `X`. -/
 theorem etaleCohomologyRestrictionMap_kummerExtClass {X Y : Scheme.{u}} (π : X ⟶ Y) {n : ℕ}
     (hn0 : n ≠ 0) (hn : IsUnit ((n : ℕ) : Γ(Y, ⊤)))
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X;
       HasExt.{w} (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
-    [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
+    [haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y;
       HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) v})]
     (q r : ℕ) (hqr : q + 1 = r)
-    (x : haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
+    (x : haveI := AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} Y
       Sheaf.H.{w} (multiplicativeSheaf.{u, v} Y) q) :
     Sheaf.H.map (rootsOfUnityInverseImageComparison.{u, v} π n) r
         (etaleCohomologyRestrictionMap.{u, v, w} π (rootsOfUnitySheaf.{u, v} Y n) r

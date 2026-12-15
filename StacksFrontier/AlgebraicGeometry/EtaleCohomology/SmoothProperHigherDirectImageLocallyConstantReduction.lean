@@ -67,44 +67,44 @@ universe u r
 
 namespace AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ]
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ]
 
-attribute [local instance 2000] SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
-  SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse
+attribute [local instance 2000] Stacks.AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
+  Stacks.AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse
 
 variable {Λ₀ : Type (u + 1)} [CommRing Λ₀] (φ : Λ₀ ≃+* Λ)
 
 /-- **Local constancy of finite type is carried to `Λ₀`-modules** by restriction of scalars along
 a ring isomorphism `φ : Λ₀ ≃+* Λ`. -/
-theorem isFiniteTypeLocallyConstant_restrictScalars_ringEquiv (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_restrictScalars_ringEquiv (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ))
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-      (SmallEtale.topology B X.obj X.property) F) :
-    Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ₀ (SmallEtale.topology B X.obj X.property)
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
-        (moduleCatSiteRingEquivalence.{u} Λ φ)).functor.obj F) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :
+    Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ₀ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      ((Stacks.CategoryTheory.Sheaf.coefficientEquivalence (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ)).functor.obj F) :=
   Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_coefficientEquivalence _
-    (moduleCatSiteRingEquivalence.{u} Λ φ) (fun M => ModuleCat.isFG Λ M)
+    (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ) (fun M => ModuleCat.isFG Λ M)
     (fun M hM => by
       have := (ModuleCat.isFG_iff _).1 hM
-      exact (ModuleCat.isFG_iff _).2 (ModuleCat.moduleFinite_restrictScalars_of_ringEquiv φ M))
+      exact (ModuleCat.isFG_iff _).2 (Stacks.ModuleCat.moduleFinite_restrictScalars_of_ringEquiv φ M))
     F hF _ (Iso.refl _)
 
 /-- **Local constancy of finite type is carried back to `Λ`-modules** by restriction of scalars
 along a ring isomorphism. -/
-theorem isFiniteTypeLocallyConstant_of_restrictScalars_ringEquiv (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ₀))
+theorem _root_.Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_of_restrictScalars_ringEquiv (X : B.Scheme)
+    (F : Sheaf (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) (ModuleCat.{u + 1} Λ₀))
     (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ₀
-      (SmallEtale.topology B X.obj X.property) F) :
-    Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B X.obj X.property)
-      ((Sheaf.coefficientEquivalence (SmallEtale.topology B X.obj X.property)
-        (moduleCatSiteRingEquivalence.{u} Λ φ)).inverse.obj F) :=
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property) F) :
+    Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+      ((Stacks.CategoryTheory.Sheaf.coefficientEquivalence (Stacks.AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
+        (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ)).inverse.obj F) :=
   Stacks.ConstantSheaf.isFiniteTypeLocallyConstant_of_coefficientEquivalence _
-    (moduleCatSiteRingEquivalence.{u} Λ φ).symm (fun M => ModuleCat.isFG Λ₀ M)
+    (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ).symm (fun M => ModuleCat.isFG Λ₀ M)
     (fun M hM => by
       have := (ModuleCat.isFG_iff _).1 hM
       exact (ModuleCat.isFG_iff _).2
-        (ModuleCat.moduleFinite_restrictScalars_of_ringEquiv φ.symm M))
+        (Stacks.ModuleCat.moduleFinite_restrictScalars_of_ringEquiv φ.symm M))
     F hF _ (Iso.refl _)
 
 variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
@@ -113,37 +113,37 @@ variable {I : Type u} [Preorder I] [Nonempty I] [IsDirected I (· ≤ ·)]
 include φ
 
 /-- **Stacks 0GL2, clause (3), essential surjectivity, along a ring isomorphism.** -/
-theorem smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_of_ringEquiv (hc : IsLimit c)
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_of_ringEquiv (hc : IsLimit c)
     (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
-    SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
+    Stacks.AlgebraicGeometry.SmallEtaleStagesEssSurj B (ModuleCat.{u + 1} Λ) Dg c hX
       (fun Y F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-        (SmallEtale.topology B Y.obj Y.property) F) := by
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) F) := by
   intro F hF
-  obtain ⟨i, Fi, hFi, ⟨e⟩⟩ := smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_moduleCat B Dg c
-    hX Λ₀ hc haff hqc hqs _ (isFiniteTypeLocallyConstant_restrictScalars_ringEquiv B Λ φ _ F hF)
-  refine ⟨i, _, isFiniteTypeLocallyConstant_of_restrictScalars_ringEquiv B Λ φ _ Fi hFi, ⟨?_⟩⟩
-  exact ((Sheaf.sheafPullbackCoefficientIso (smallEtaleBaseChange B (coneStageHom B Dg c hX i))
-      (SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
-      (SmallEtale.topology B c.pt hX) (moduleCatSiteRingEquivalence.{u} Λ φ).symm).app Fi).symm ≪≫
-    (sheafCompose _ (moduleCatSiteRingEquivalence.{u} Λ φ).inverse).mapIso e ≪≫
-    ((Sheaf.coefficientEquivalence (SmallEtale.topology B c.pt hX)
-      (moduleCatSiteRingEquivalence.{u} Λ φ)).unitIso.app F).symm
+  obtain ⟨i, Fi, hFi, ⟨e⟩⟩ := Stacks.AlgebraicGeometry.smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_moduleCat B Dg c
+    hX Λ₀ hc haff hqc hqs _ (Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_restrictScalars_ringEquiv B Λ φ _ F hF)
+  refine ⟨i, _, Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_of_restrictScalars_ringEquiv B Λ φ _ Fi hFi, ⟨?_⟩⟩
+  exact ((Stacks.CategoryTheory.Sheaf.sheafPullbackCoefficientIso (Stacks.AlgebraicGeometry.smallEtaleBaseChange B (Stacks.AlgebraicGeometry.coneStageHom B Dg c hX i))
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B (Dg.obj (op i)).obj (Dg.obj (op i)).property)
+      (Stacks.AlgebraicGeometry.SmallEtale.topology B c.pt hX) (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ).symm).app Fi).symm ≪≫
+    (sheafCompose _ (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ).inverse).mapIso e ≪≫
+    ((Stacks.CategoryTheory.Sheaf.coefficientEquivalence (Stacks.AlgebraicGeometry.SmallEtale.topology B c.pt hX)
+      (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ)).unitIso.app F).symm
 
 omit [Nonempty I] in
 /-- **Stacks 0GL2, clause (3), faithfulness, along a ring isomorphism.** -/
-theorem smallEtaleStagesFaithful_isFiniteTypeLocallyConstant_of_ringEquiv [IsNoetherianRing Λ₀]
+theorem _root_.Stacks.AlgebraicGeometry.smallEtaleStagesFaithful_isFiniteTypeLocallyConstant_of_ringEquiv [IsNoetherianRing Λ₀]
     (hc : IsLimit c)
     (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (Dg.map e)))
     (hqc : ∀ p : I, CompactSpace (Dg.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (Dg.obj (op p)).obj) :
-    SmallEtaleStagesFaithful B (ModuleCat.{u + 1} Λ) Dg c hX
+    Stacks.AlgebraicGeometry.SmallEtaleStagesFaithful B (ModuleCat.{u + 1} Λ) Dg c hX
       (fun Y F => Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ
-        (SmallEtale.topology B Y.obj Y.property) F) :=
-  smallEtaleStagesFaithful_of_coefficientEquivalence B (moduleCatSiteRingEquivalence.{u} Λ φ) Dg c
-    hX (fun X F hF => isFiniteTypeLocallyConstant_restrictScalars_ringEquiv B Λ φ X F hF)
-    (smallEtaleStagesFaithful_isFiniteTypeLocallyConstant B Dg c hX Λ₀ hc haff hqc hqs)
+        (Stacks.AlgebraicGeometry.SmallEtale.topology B Y.obj Y.property) F) :=
+  Stacks.AlgebraicGeometry.smallEtaleStagesFaithful_of_coefficientEquivalence B (Stacks.AlgebraicGeometry.moduleCatSiteRingEquivalence.{u} Λ φ) Dg c
+    hX (fun X F hF => Stacks.AlgebraicGeometry.isFiniteTypeLocallyConstant_restrictScalars_ringEquiv B Λ φ X F hF)
+    (Stacks.AlgebraicGeometry.smallEtaleStagesFaithful_isFiniteTypeLocallyConstant B Dg c hX Λ₀ hc haff hqc hqs)
 
 end AlgebraicGeometry
 
@@ -153,8 +153,8 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
-attribute [local instance 2000] SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
-  SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse smallEtaleHasSheafifyModuleMax
+attribute [local instance 2000] AlgebraicGeometry.SmallEtale.isRightAdjointPushforward_moduleCat_siteUniverse
+  AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse AlgebraicGeometry.smallEtaleHasSheafifyModuleMax
 
 variable (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
@@ -202,13 +202,13 @@ theorem nonempty_inverseImage_rightDerived_iso_of_isProper {X Y X' Y' : Scheme.{
 
 section Stage
 
-variable (B : BigEtaleSite.{u})
+variable (B : AlgebraicGeometry.BigEtaleSite.{u})
 
 /-- `N` invertible on a scheme `Y` is prime to the characteristic of the residue field of every
 geometric point of `Y`. -/
 @[sga "4 IX 3.0" "partial"]
 theorem ringChar_residueField_eq_zero_or_coprime_of_isUnit {Y : Scheme.{u}} (N : ℕ)
-    (hN : IsUnit ((N : ℕ) : Γ(Y, ⊤))) (x : GeometricPoint Y) :
+    (hN : IsUnit ((N : ℕ) : Γ(Y, ⊤))) (x : AlgebraicGeometry.GeometricPoint Y) :
     ringChar x.residueField = 0 ∨ N.Coprime (ringChar x.residueField) := by
   have hu : IsUnit (N : x.residueField) := by
     have h1 := isUnit_natCast_of_hom x.hom hN
@@ -242,7 +242,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_stage (N : ℕ) (
     (haff : ∀ {p q : Iᵒᵖ} (e : p ⟶ q), IsAffineHom (B.inclusion.map (DX.map e)))
     (hqc : ∀ p : I, CompactSpace (DX.obj (op p)).obj)
     (hqs : ∀ p : I, QuasiSeparatedSpace (DX.obj (op p)).obj)
-    (hNoeth : ∀ p : I, IsNoetherian (DY.obj (op p)).obj)
+    (hNoeth : ∀ p : I, AlgebraicGeometry.IsNoetherian (DY.obj (op p)).obj)
     (hφ : ∀ p : I, IsProper (B.inclusion.map (φ.app (op p))) ∧
       Smooth (B.inclusion.map (φ.app (op p))))
     (hunit : ∀ p : I, IsUnit ((N : ℕ) : Γ((DY.obj (op p)).obj, ⊤)))
@@ -256,67 +256,67 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_stage (N : ℕ) (
       (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived q).obj F) := by
   have := Stacks.ULiftTransport.isNoetherianRing_ulift (R := Λ)
   let XB := B.obj cX.pt hX
-  have : HasSheafify (SmallEtale.topology B cX.pt hX) (ModuleCat.{u + 1} Λ) :=
-    smallEtaleHasSheafifyModuleMax B XB Λ
-  have : HasWeakSheafify (SmallEtale.topology B cX.pt hX) (ModuleCat.{u + 1} Λ) := inferInstance
-  have : ∀ V : SmallEtale B cX.pt hX,
-      HasWeakSheafify ((SmallEtale.topology B cX.pt hX).over V) (ModuleCat.{u + 1} Λ) :=
-    SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse B Λ XB
-  have : (SmallEtale.sheafEquiv B cX.pt hX (ModuleCat.{u + 1} Λ)).functor.Additive :=
+  have : HasSheafify (AlgebraicGeometry.SmallEtale.topology B cX.pt hX) (ModuleCat.{u + 1} Λ) :=
+    AlgebraicGeometry.smallEtaleHasSheafifyModuleMax B XB Λ
+  have : HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B cX.pt hX) (ModuleCat.{u + 1} Λ) := inferInstance
+  have : ∀ V : AlgebraicGeometry.SmallEtale B cX.pt hX,
+      HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B cX.pt hX).over V) (ModuleCat.{u + 1} Λ) :=
+    AlgebraicGeometry.SmallEtale.hasWeakSheafifyOver_moduleCat_siteUniverse B Λ XB
+  have : (AlgebraicGeometry.SmallEtale.sheafEquiv B cX.pt hX (ModuleCat.{u + 1} Λ)).functor.Additive :=
     Functor.additive_of_preserves_binary_products _
   let F' := (etaleModulesToSmallEtale B XB Λ).obj F
-  have hF' : IsFiniteTypeLocallyConstant Λ (SmallEtale.topology B cX.pt hX) F' :=
-    (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B XB Λ F).2 hF
-  obtain ⟨p, Fp, hFp, ⟨e⟩⟩ := smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_of_ringEquiv B Λ
+  have hF' : IsFiniteTypeLocallyConstant Λ (AlgebraicGeometry.SmallEtale.topology B cX.pt hX) F' :=
+    (AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_inverse_iff B XB Λ F).2 hF
+  obtain ⟨p, Fp, hFp, ⟨e⟩⟩ := AlgebraicGeometry.smallEtaleStagesEssSurj_isFiniteTypeLocallyConstant_of_ringEquiv B Λ
     ULift.ringEquiv DX cX hX hcX haff hqc hqs F' hF'
   have hNF' : N • 𝟙 F' = 0 := nsmul_id_eq_zero_obj (etaleModulesToSmallEtale B XB Λ) hNF
-  have : (smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) DX cX hX p).Additive :=
-    have := preservesFiniteLimits_smallEtaleSheafPullback_moduleCat.{0} B
+  have : (AlgebraicGeometry.smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) DX cX hX p).Additive :=
+    have := AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat.{0} B
       (ObjectProperty.homMk (cX.π.app (op p)) : B.obj cX.pt hX ⟶ DX.obj (op p)) Λ
     Functor.additive_of_preserves_binary_products _
-  have hproj : (smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) DX cX hX p).map (N • 𝟙 Fp) =
-      (smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) DX cX hX p).map 0 := by
+  have hproj : (AlgebraicGeometry.smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) DX cX hX p).map (N • 𝟙 Fp) =
+      (AlgebraicGeometry.smallEtaleStageProjection B (ModuleCat.{u + 1} Λ) DX cX hX p).map 0 := by
     rw [Functor.map_nsmul, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero,
       ← cancel_mono e.hom,
       Preadditive.nsmul_comp, Category.id_comp, zero_comp, ← Category.comp_id e.hom,
       ← Preadditive.comp_nsmul, hNF', comp_zero]
-  obtain ⟨p', hpp', hp'⟩ := smallEtaleStagesFaithful_isFiniteTypeLocallyConstant_of_ringEquiv B Λ
+  obtain ⟨p', hpp', hp'⟩ := AlgebraicGeometry.smallEtaleStagesFaithful_isFiniteTypeLocallyConstant_of_ringEquiv B Λ
     ULift.ringEquiv DX cX hX hcX haff hqc hqs p Fp Fp hFp hFp _ _ hproj
-  have : (smallEtaleStageTransition B (ModuleCat.{u + 1} Λ) DX hpp').Additive :=
-    have := preservesFiniteLimits_smallEtaleSheafPullback_moduleCat.{0} B
+  have : (AlgebraicGeometry.smallEtaleStageTransition B (ModuleCat.{u + 1} Λ) DX hpp').Additive :=
+    have := AlgebraicGeometry.preservesFiniteLimits_smallEtaleSheafPullback_moduleCat.{0} B
       (DX.map (homOfLE hpp').op) Λ
     Functor.additive_of_preserves_binary_products _
-  let Fq := (smallEtaleStageTransition B (ModuleCat.{u + 1} Λ) DX hpp').obj Fp
+  let Fq := (AlgebraicGeometry.smallEtaleStageTransition B (ModuleCat.{u + 1} Λ) DX hpp').obj Fp
   have hNFq : N • 𝟙 Fq = 0 := by
     rwa [Functor.map_nsmul, CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_zero] at hp'
   have hFq : IsFiniteTypeLocallyConstant Λ _ Fq :=
-    isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ _ Fp hFp
-  let eq' : (smallEtaleStageProjection B _ DX cX hX p').obj Fq ≅ F' :=
-    smallEtaleStageComparison B _ DX cX hX hpp' Fp ≪≫ e
+    AlgebraicGeometry.isFiniteTypeLocallyConstant_smallEtaleSheafPullback B Λ _ Fp hFp
+  let eq' : (AlgebraicGeometry.smallEtaleStageProjection B _ DX cX hX p').obj Fq ≅ F' :=
+    AlgebraicGeometry.smallEtaleStageComparison B _ DX cX hX hpp' Fp ≪≫ e
   let Xp := DX.obj (op p')
   let Yp := DY.obj (op p')
   have := hNoeth p'
   have := (hφ p').1
   have := (hφ p').2
   let fp : Xp.obj ⟶ Yp.obj := B.inclusion.map (φ.app (op p'))
-  let E := SmallEtale.sheafEquiv B Xp.obj Xp.property (ModuleCat.{u + 1} Λ)
+  let E := AlgebraicGeometry.SmallEtale.sheafEquiv B Xp.obj Xp.property (ModuleCat.{u + 1} Λ)
   have : E.functor.Additive := Functor.additive_of_preserves_binary_products _
   let Gq : EtaleModules.{u, 0} Λ Xp.obj := E.functor.obj Fq
   have hGq : IsFiniteTypeLocallyConstantModuleSheaf.{u, u + 1, 0} Xp.obj.smallEtaleTopology Λ Gq :=
-    (SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B Xp Λ Fq).2 hFq
+    (AlgebraicGeometry.SmallEtale.isFiniteTypeLocallyConstant_sheafEquiv_functor_iff B Xp Λ Fq).2 hFq
   have hNGq : N • 𝟙 Gq = 0 := nsmul_id_eq_zero_obj E.functor hNFq
-  have hstalk : ∀ (x : GeometricPoint Xp.obj)
+  have hstalk : ∀ (x : AlgebraicGeometry.GeometricPoint Xp.obj)
       (a : (smallEtaleStalkAb x.hom).obj ((etaleModuleForget Λ Xp.obj).obj Gq)), N • a = 0 := by
     intro x a
     simpa using ConcreteCategory.congr_hom (nsmul_id_eq_zero_obj (smallEtaleStalkAb x.hom)
       (nsmul_id_eq_zero_obj (etaleModuleForget Λ Xp.obj) hNGq)) a
-  have htors : ∀ x : GeometricPoint Xp.obj, ∃ n : ℕ, 0 < n ∧
+  have htors : ∀ x : AlgebraicGeometry.GeometricPoint Xp.obj, ∃ n : ℕ, 0 < n ∧
       (ringChar x.residueField = 0 ∨ n.Coprime (ringChar x.residueField)) ∧
       ∀ a : (smallEtaleStalkAb x.hom).obj ((etaleModuleForget Λ Xp.obj).obj Gq), n • a = 0 :=
     fun x => ⟨N, hN, ringChar_residueField_eq_zero_or_coprime_of_isUnit N
       (isUnit_natCast_of_hom fp (hunit p')) x, hstalk x⟩
   have hGt : IsTorsionEtaleModule Λ Xp.obj Gq :=
-    torsionSheafProperty_of_forall_smallEtaleStalkAb _ fun t a => ⟨N, hN, hstalk t a⟩
+    AlgebraicGeometry.torsionSheafProperty_of_forall_smallEtaleStalkAb _ fun t a => ⟨N, hN, hstalk t a⟩
   have hR :=
     isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_smooth_of_isProper_of_isNoetherian
       fp Λ Gq hGq htors q
@@ -326,9 +326,9 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_stage (N : ℕ) (
         ((etaleModuleInverseImage.{u, 0} Λ (cX.π.app (op p'))).obj Gq) ≅
       (etaleModulesToSmallEtale B (B.obj cX.pt hX) Λ).obj F :=
     etaleModulesToSmallEtalePullbackIso B Λ legB Gq ≪≫
-      (smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) legB).mapIso (E.unitIso.app Fq).symm ≪≫ eq'
+      (AlgebraicGeometry.smallEtaleSheafPullback B (ModuleCat.{u + 1} Λ) legB).mapIso (E.unitIso.app Fq).symm ≪≫ eq'
   let eF : (etaleModuleInverseImage.{u, 0} Λ (cX.π.app (op p'))).obj Gq ≅ F :=
-    (SmallEtale.sheafEquiv B cX.pt hX (ModuleCat.{u + 1} Λ)).inverse.preimageIso e₁
+    (AlgebraicGeometry.SmallEtale.sheafEquiv B cX.pt hX (ModuleCat.{u + 1} Λ)).inverse.preimageIso e₁
   -- proper base change along `g_{p'}`
   obtain ⟨e₂⟩ := nonempty_inverseImage_rightDerived_iso_of_isProper Λ fp (hsq p') Gq hGt q
   have hpull := isFiniteTypeLocallyConstantModuleSheaf_etaleModuleInverseImage Λ
@@ -342,13 +342,13 @@ end Stage
 
 section Affine
 
-variable (B : BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type) [CommRing Λ] [IsNoetherianRing Λ]
 
 /-- `N` is invertible on the spectrum of a finitely generated subring of `R` containing an inverse
 of `N`. -/
 theorem isUnit_natCast_specAdjoinFinsetDiagram_obj {R : Type u} [CommRing R] (N : ℕ) (a : R)
     (ha : (N : R) * a = 1) (t : Finset R) (hat : a ∈ t) :
-    IsUnit ((N : ℕ) : Γ((specAdjoinFinsetDiagram R).obj (op t), ⊤)) := by
+    IsUnit ((N : ℕ) : Γ((AlgebraicGeometry.specAdjoinFinsetDiagram R).obj (op t), ⊤)) := by
   let A := Algebra.adjoin ℤ ((t : Finset R) : Set R)
   have hA : IsUnit ((N : ℕ) : A) := by
     refine IsUnit.of_mul_eq_one (b := ⟨a, Algebra.subset_adjoin hat⟩) ?_
@@ -361,9 +361,9 @@ theorem isUnit_natCast_specAdjoinFinsetDiagram_obj {R : Type u} [CommRing R] (N 
 proper smooth model.** -/
 theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_properSmooth_model
     (N : ℕ) (hN : 0 < N)
-    (R : Type u) [CommRing R] (c₀ : Cone (specAdjoinFinsetDiagram R)) (hc₀ : IsLimit c₀)
+    (R : Type u) [CommRing R] (c₀ : Cone (AlgebraicGeometry.specAdjoinFinsetDiagram R)) (hc₀ : IsLimit c₀)
     (hY : B.Contains c₀.pt) (X : B.Scheme) (f : X.obj ⟶ c₀.pt) (s : Finset R)
-    (P : Over ((specAdjoinFinsetDiagram R).obj (op s))) [IsProper P.hom] [Smooth P.hom]
+    (P : Over ((AlgebraicGeometry.specAdjoinFinsetDiagram R).obj (op s))) [IsProper P.hom] [Smooth P.hom]
     [LocallyOfFiniteType P.hom] [QuasiCompact P.hom]
     (g : X.obj ⟶ P.left) (hsq : IsPullback g f P.hom (c₀.π.app (op s)))
     (a : R) (ha : (N : R) * a = 1) (has : a ∈ s)
@@ -376,29 +376,29 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_properSmooth_mode
   have : IsCofiltered (Finset R)ᵒᵖ := isCofiltered_op_of_isFiltered _
   let Φ := finsetAboveToOver R s
   let DXs : (FinsetAbove R s)ᵒᵖ ⥤ Scheme.{u} :=
-    Φ ⋙ Scheme.baseChangeDiagram (specAdjoinFinsetDiagram R) (op s) P
-  let DYs : (FinsetAbove R s)ᵒᵖ ⥤ Scheme.{u} := Φ ⋙ Over.forget (op s) ⋙ (specAdjoinFinsetDiagram R)
+    Φ ⋙ AlgebraicGeometry.Scheme.baseChangeDiagram (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P
+  let DYs : (FinsetAbove R s)ᵒᵖ ⥤ Scheme.{u} := Φ ⋙ Over.forget (op s) ⋙ (AlgebraicGeometry.specAdjoinFinsetDiagram R)
   -- the stages
-  have hsqt : ∀ t : (FinsetAbove R s)ᵒᵖ, IsPullback (pullback.snd ((specAdjoinFinsetDiagram R).map
+  have hsqt : ∀ t : (FinsetAbove R s)ᵒᵖ, IsPullback (pullback.snd ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map
       (Φ.obj t).hom) P.hom)
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
-          P.hom) P.hom ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) := fun t =>
-    (IsPullback.of_hasPullback ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom).flip
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
+          P.hom) P.hom ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) := fun t =>
+    (IsPullback.of_hasPullback ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom).flip
   have hlft : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      LocallyOfFiniteType (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
+      LocallyOfFiniteType (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom)
           P.hom) := fun t =>
     inferInstance
   have hqc : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      QuasiCompact (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
+      QuasiCompact (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
     inferInstance
   have hpr : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      IsProper (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
+      IsProper (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
     inferInstance
   have hsm : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      Smooth (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
+      Smooth (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
     inferInstance
   have hsep : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      IsSeparated (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
+      IsSeparated (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) := fun t =>
     have := hpr t
     inferInstance
   have hYB : ∀ t : (FinsetAbove R s)ᵒᵖ, B.Contains (DYs.obj t) := fun t =>
@@ -406,60 +406,60 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_properSmooth_mode
   have hXB : ∀ t : (FinsetAbove R s)ᵒᵖ, B.Contains (DXs.obj t) := fun t => by
     have := hlft t
     have := hqc t
-    have h := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) (hYB t)
+    have h := AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) (hYB t)
     exact h
   have hXc : ∀ t : (FinsetAbove R s)ᵒᵖ, CompactSpace (DXs.obj t) := fun t => by
     have := hqc t
     have h := QuasiCompact.compactSpace_of_compactSpace
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom)
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom)
     exact h
   have hXq : ∀ t : (FinsetAbove R s)ᵒᵖ, QuasiSeparatedSpace (DXs.obj t) := fun t => by
     have := hsep t
-    have : QuasiSeparated (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) :=
+    have : QuasiSeparated (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom) :=
       IsSeparated.instQuasiSeparated _
     have h := quasiSeparatedSpace_of_quasiSeparated
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom)
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom)
     exact h
   let DX : (FinsetAbove R s)ᵒᵖ ⥤ B.Scheme := ObjectProperty.lift _ DXs hXB
   let DY : (FinsetAbove R s)ᵒᵖ ⥤ B.Scheme := ObjectProperty.lift _ DYs hYB
   let φ : DX ⟶ DY :=
-    { app := fun t => ObjectProperty.homMk (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj
+    { app := fun t => ObjectProperty.homMk (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj
         t).hom) P.hom)
       naturality := fun t t' e => B.inclusion.map_injective
-        (by exact Scheme.baseChangeDiagram_map_fst (specAdjoinFinsetDiagram R) (op s) P (Φ.map e)) }
+        (by exact AlgebraicGeometry.Scheme.baseChangeDiagram_map_fst (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P (Φ.map e)) }
   -- the limit cone with vertex `X`
-  let c' : Cone DXs := (Scheme.baseChangeCone (specAdjoinFinsetDiagram R) (op s) P c₀).whisker Φ
+  let c' : Cone DXs := (AlgebraicGeometry.Scheme.baseChangeCone (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P c₀).whisker Φ
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv Φ _).symm
-    (Scheme.isLimitBaseChangeCone (specAdjoinFinsetDiagram R) (op s) P c₀ hc₀)
-  let eX : X.obj ≅ pullback (c₀.π.app (op s)) P.hom := hsq.flip.isoPullback
+    (AlgebraicGeometry.Scheme.isLimitBaseChangeCone (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P c₀ hc₀)
+  let eX : X.obj ≅ Limits.pullback (c₀.π.app (op s)) P.hom := hsq.flip.isoPullback
   let cX : Cone (DX ⋙ B.inclusion) := c'.extend eX.hom
   have hcX : IsLimit cX := IsLimit.ofIsoLimit hc' (Cone.extendIso c' eX.symm)
   have hleg_fst : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      cX.π.app t ≫ pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj
+      cX.π.app t ≫ pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj
           t).hom) P.hom = f ≫ c₀.π.app (Φ.obj t).left := by
     intro t
     exact (Category.assoc _ _ _).trans
-      ((congrArg (eX.hom ≫ ·) (Scheme.baseChangeCone_π_fst _ _ _ _ _)).trans
+      ((congrArg (eX.hom ≫ ·) (AlgebraicGeometry.Scheme.baseChangeCone_π_fst _ _ _ _ _)).trans
         ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hsq.flip.isoPullback_hom_fst)))
   have hleg_snd : ∀ t : (FinsetAbove R s)ᵒᵖ,
-      cX.π.app t ≫ pullback.snd ((specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom = g := by
+      cX.π.app t ≫ pullback.snd ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj t).hom) P.hom = g := by
     intro t
     exact (Category.assoc _ _ _).trans
-      ((congrArg (eX.hom ≫ ·) (Scheme.baseChangeCone_π_snd _ _ _ _ _)).trans
+      ((congrArg (eX.hom ≫ ·) (AlgebraicGeometry.Scheme.baseChangeCone_π_snd _ _ _ _ _)).trans
         hsq.flip.isoPullback_hom_snd)
   have hsqs : ∀ t : FinsetAbove R s, IsPullback (cX.π.app (op t)) f
-      (pullback.fst ((specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P.hom) (c₀.π.app (Φ.obj
+      (pullback.fst ((AlgebraicGeometry.specAdjoinFinsetDiagram R).map (Φ.obj (op t)).hom) P.hom) (c₀.π.app (Φ.obj
           (op t)).left) := by
     intro t
     refine IsPullback.of_right ?_ (hleg_fst (op t)) (hsqt (op t))
     rwa [hleg_snd, c₀.w]
   have haff : ∀ {t t' : (FinsetAbove R s)ᵒᵖ} (e : t ⟶ t'),
       IsAffineHom (B.inclusion.map (DX.map e)) := fun e =>
-    Scheme.isAffineHom_baseChangeDiagram_map (specAdjoinFinsetDiagram R) (op s) P (Φ.map e)
+    AlgebraicGeometry.Scheme.isAffineHom_baseChangeDiagram_map (AlgebraicGeometry.specAdjoinFinsetDiagram R) (op s) P (Φ.map e)
   exact isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_stage B Λ N hN DX DY φ cX X.property
     hcX haff (fun t => hXc (op t)) (fun t => hXq (op t))
-    (fun t => isNoetherian_specAdjoinFinsetDiagram_obj R _) (fun t => ⟨hpr (op t), hsm (op t)⟩)
+    (fun t => AlgebraicGeometry.isNoetherian_specAdjoinFinsetDiagram_obj R _) (fun t => ⟨hpr (op t), hsm (op t)⟩)
     (fun t => isUnit_natCast_specAdjoinFinsetDiagram_obj N a ha t.val (t.property has))
     (B.obj c₀.pt hY) f (fun t => ObjectProperty.homMk (c₀.π.app (op t.val))) hsqs F hF hNF q
 
@@ -480,12 +480,12 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_isAffine (N : ℕ
       (((etaleModuleDirectImage.{u, 0} Λ f).rightDerived q).obj F) := by
   classical
   obtain ⟨j, Y₀, h₀, q', hpr, hsm, hpb⟩ :=
-    HodgeSpreadingOut.exists_isPullback_affineStageCone_properSmooth f
+    AlgebraicGeometry.HodgeSpreadingOut.exists_isPullback_affineStageCone_properSmooth f
   let a : Γ(S.obj, ⊤) := ↑hunit.unit⁻¹
   have ha : ((N : ℕ) : Γ(S.obj, ⊤)) * a = 1 := hunit.mul_val_inv
   let s : Finset Γ(S.obj, ⊤) := insert a j.unop
-  let D := specAdjoinFinsetDiagram Γ(S.obj, ⊤)
-  let c₀ := affineStageCone S.obj
+  let D := AlgebraicGeometry.specAdjoinFinsetDiagram Γ(S.obj, ⊤)
+  let c₀ := AlgebraicGeometry.affineStageCone S.obj
   let k : op s ⟶ j := (homOfLE (Finset.subset_insert a j.unop)).op
   have hsq0 : IsPullback (pullback.fst h₀ (D.map k)) (pullback.snd h₀ (D.map k)) h₀ (D.map k) :=
     IsPullback.of_hasPullback h₀ (D.map k)
@@ -503,7 +503,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_isAffine (N : ℕ
     rw [pullback.lift_fst]
     exact hw.symm ▸ hpb
   exact isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_properSmooth_model B Λ N hN
-    Γ(S.obj, ⊤) c₀ (isLimit_affineStageCone S.obj) S.property X f s P g hsq a ha
+    Γ(S.obj, ⊤) c₀ (AlgebraicGeometry.isLimit_affineStageCone S.obj) S.property X f s P g hsq a ha
     (Finset.mem_insert_self a j.unop) F hF hNF q
 
 end Affine

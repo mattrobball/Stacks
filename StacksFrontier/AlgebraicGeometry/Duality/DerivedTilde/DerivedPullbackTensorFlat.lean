@@ -27,9 +27,9 @@ The functor `F ↦ f^*F ⊗ G` is exact ([Stacks, Tag 0GMU]), so it carries the 
 -- `D(R)` for `R`-modules.
 -- `D(R)` for sheaves of modules on a small site.
 -- `D(𝒪_X)` for a scheme.
-attribute [local instance] ModuleCat.hasDerivedCategory
-attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local instance] AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
+attribute [local instance] Stacks.ModuleCat.hasDerivedCategory
+attribute [local instance] Stacks.SheafOfModules.hasDerivedCategory
+attribute [local instance] Stacks.AlgebraicGeometry.Scheme.Modules.hasDerivedCategory
 
 @[expose] public noncomputable section
 
@@ -47,7 +47,7 @@ product with the image of a complex `L` of `𝒪_Y`-modules under the exact func
 `Q ⟶ L`: `Lf^*L ≅ f^*Q`, `f^*Q ⊗ᴸ G[0] ≅ Tot(f^*Q ⊗ G[0]) = T(Q)`, and `T(Q) ≅ T(L)` since `T`
 is exact. -/
 def derivedTensorDerivedPullbackQIso
-    (L : CochainComplex Y.Modules ℤ) (G : X.Modules) (hG : IsFlatOver f.toLRSHom.toShHom G)
+    (L : CochainComplex Y.Modules ℤ) (G : X.Modules) (hG : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom G)
     [(Stacks.SheafOfModules.pullbackTensorFunctor f.toLRSHom.toShHom G).Additive] :
     ((derivedTensor X).obj ((derivedPullback f).obj (DerivedCategory.Q.obj L))).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj G) ≅
@@ -87,7 +87,7 @@ def derivedTensorDerivedPullbackQIso
     (Stacks.Cohomology.TorAmplitude.derTensor X.toRingedSpace).comparisonLeft P _ hP
   have hflip :
       ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.sheaf).flip.obj G).Additive :=
-    @Functor.flip_obj_additive _ _ _ _ _ _ _ _ _
+    @CategoryTheory.Functor.flip_obj_additive _ _ _ _ _ _ _ _ _
       (Stacks.Topology.SheafTensorAdditiveOnOpens.sheafTensorAdditive X.sheaf) G
   let e3 : totalTensorComplex P ((CochainComplex.singleFunctor X.Modules 0).obj G) ≅
       (T.mapHomologicalComplex (ComplexShape.up ℤ)).obj Q :=
@@ -100,7 +100,7 @@ def derivedTensorDerivedPullbackQIso
 /-- For `G` flat over the base, `Lf^*L ⊗ᴸ G[0]` is the image of a complex `L` of `𝒪_Y`-modules
 under the exact functor `F ↦ f^*F ⊗ G`, applied degreewise. -/
 private theorem nonempty_derivedTensor_derivedPullback_Q_iso
-    (L : CochainComplex Y.Modules ℤ) (G : X.Modules) (hG : IsFlatOver f.toLRSHom.toShHom G)
+    (L : CochainComplex Y.Modules ℤ) (G : X.Modules) (hG : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom G)
     [(Stacks.SheafOfModules.pullbackTensorFunctor f.toLRSHom.toShHom G).Additive] :
     Nonempty (((derivedTensor X).obj ((derivedPullback f).obj (DerivedCategory.Q.obj L))).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj G) ≅
@@ -114,7 +114,7 @@ schemes `f : X ⟶ Y`, an `𝒪_Y`-module `F` placed in degree `n` and an `𝒪_
 over `Y`, the derived tensor product of `Lf^*F` with `G[0]` is the module `f^*F ⊗_{𝒪_X} G`
 placed in degree `n`. -/
 theorem nonempty_derivedTensor_derivedPullback_single_iso (n : ℤ) (F : Y.Modules) (G : X.Modules)
-    (hG : IsFlatOver f.toLRSHom.toShHom G) :
+    (hG : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom G) :
     Nonempty ((((derivedTensor X).obj ((derivedPullback f).obj
         ((DerivedCategory.singleFunctor Y.Modules n).obj F))).obj
         ((DerivedCategory.singleFunctor X.Modules 0).obj G)) ≅
@@ -141,7 +141,7 @@ theorem nonempty_derivedTensor_derivedPullback_single_iso (n : ℤ) (F : Y.Modul
 `F ↦ f^*F ⊗ G` is exact ([Stacks, Tag 0GMU]), so it commutes with cohomology. The isomorphism
 goes through a chosen representative `L` of `K` and `derivedTensorDerivedPullbackQIso`. -/
 def homologyDerivedTensorDerivedPullbackIso (K : DerivedCategory Y.Modules)
-    (G : X.Modules) (hG : IsFlatOver f.toLRSHom.toShHom G) (i : ℤ) :
+    (G : X.Modules) (hG : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom G) (i : ℤ) :
     (DerivedCategory.homologyFunctor X.Modules i).obj
         (((derivedTensor X).obj ((derivedPullback f).obj K)).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj G)) ≅
@@ -165,7 +165,7 @@ def homologyDerivedTensorDerivedPullbackIso (K : DerivedCategory Y.Modules)
       (DerivedCategory.Q.obj ((T.mapHomologicalComplex (ComplexShape.up ℤ)).obj L)) ≅
       T.obj ((HomologicalComplex.homologyFunctor Y.Modules (ComplexShape.up ℤ) i).obj L) :=
     (DerivedCategory.homologyFunctorFactors X.Modules i).app _ ≪≫
-      (T.mapHomologicalComplexHomologyFunctorIso i).app L
+      ((CategoryTheory.Functor.mapHomologicalComplexHomologyFunctorIso T i)).app L
   let e6 : T.obj ((HomologicalComplex.homologyFunctor Y.Modules (ComplexShape.up ℤ) i).obj L) ≅
       T.obj ((DerivedCategory.homologyFunctor Y.Modules i).obj K) :=
     T.mapIso (((DerivedCategory.homologyFunctorFactors Y.Modules i).app L).symm ≪≫
@@ -176,7 +176,7 @@ def homologyDerivedTensorDerivedPullbackIso (K : DerivedCategory Y.Modules)
 `K ∈ D(𝒪_Y)`: with a K-flat resolution `Q ⟶ K`, the derived tensor product is `f^*Q ⊗ G`, and
 `F ↦ f^*F ⊗ G` is exact ([Stacks, Tag 0GMU]), so it commutes with cohomology. -/
 theorem nonempty_homology_derivedTensor_derivedPullback_iso (K : DerivedCategory Y.Modules)
-    (G : X.Modules) (hG : IsFlatOver f.toLRSHom.toShHom G) (i : ℤ) :
+    (G : X.Modules) (hG : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom G) (i : ℤ) :
     Nonempty ((DerivedCategory.homologyFunctor X.Modules i).obj
         (((derivedTensor X).obj ((derivedPullback f).obj K)).obj
           ((DerivedCategory.singleFunctor X.Modules 0).obj G)) ≅

@@ -234,27 +234,27 @@ namespace AlgebraicGeometry.Space
 
 section GeometricFiber
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {x y : GeometricPoint B S hS F}
+variable {B : Stacks.AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+  {F : (Stacks.AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {x y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS F}
   (f : y.val.siteObject ⟶ x.val.siteObject) (hf : F.map f.op x.val.value = y.val.value)
 
 /-- The lift of a geometric point into an étale chart carried by a lift of a geometric point
 dominating it. -/
-noncomputable def chartLiftAlong (U : SmallEtale B S hS F)
-    (η : GeometricFiber B S hS F y U) : GeometricFiber B S hS F x U :=
-  ⟨(exists_neighborhood_map_of_dominates f hf ⟨U, η.val, η.property⟩).choose,
-    (exists_neighborhood_map_of_dominates f hf ⟨U, η.val, η.property⟩).choose_spec.1⟩
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.chartLiftAlong (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (η : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS F y U) : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS F x U :=
+  ⟨(Stacks.AlgebraicGeometry.Space.exists_neighborhood_map_of_dominates f hf ⟨U, η.val, η.property⟩).choose,
+    (Stacks.AlgebraicGeometry.Space.exists_neighborhood_map_of_dominates f hf ⟨U, η.val, η.property⟩).choose_spec.1⟩
 
 /-- The lift of the dominated point restricts along the domination to the given lift. -/
-theorem comp_chartLiftAlong (U : SmallEtale B S hS F) (η : GeometricFiber B S hS F y U) :
-    f ≫ (chartLiftAlong f hf U η).val = η.val :=
-  (exists_neighborhood_map_of_dominates f hf ⟨U, η.val, η.property⟩).choose_spec.2
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_chartLiftAlong (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F) (η : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS F y U) :
+    f ≫ (Stacks.AlgebraicGeometry.Space.chartLiftAlong f hf U η).val = η.val :=
+  (Stacks.AlgebraicGeometry.Space.exists_neighborhood_map_of_dominates f hf ⟨U, η.val, η.property⟩).choose_spec.2
 
 include hf in
 /-- Composing a lift of a geometric point with the morphism of field spectra witnessing a
 domination gives a lift of the dominating point. -/
-theorem comp_mem_geometricFiber (U : SmallEtale B S hS F)
-    (pt : GeometricFiber B S hS F x U) :
+theorem _root_.Stacks.AlgebraicGeometry.Space.comp_mem_geometricFiber (U : Stacks.AlgebraicGeometry.Space.SmallEtale B S hS F)
+    (pt : Stacks.AlgebraicGeometry.Space.GeometricFiber B S hS F x U) :
     U.obj.hom.app (op y.val.siteObject) (f ≫ pt.val) = y.val.value := by
   have hn' := congrArg (fun k => k pt.val) (U.obj.hom.naturality f.op)
   have hh : U.obj.hom.app (op y.val.siteObject) (f ≫ pt.val) =
@@ -269,17 +269,17 @@ dominating it.** Composing with the morphism of field spectra witnessing the dom
 bijection: it is surjective by
 `AlgebraicGeometry.Space.exists_neighborhood_map_of_dominates` and injective by
 `AlgebraicGeometry.Space.chartLift_unique_of_comp_eq`. -/
-noncomputable def geometricFiberIsoAlong :
-    geometricFiber B S hS F x ≅ geometricFiber B S hS F y :=
+noncomputable def _root_.Stacks.AlgebraicGeometry.Space.geometricFiberIsoAlong :
+    Stacks.AlgebraicGeometry.Space.geometricFiber B S hS F x ≅ Stacks.AlgebraicGeometry.Space.geometricFiber B S hS F y :=
   NatIso.ofComponents
     (fun U => Equiv.toIso
-      { toFun := fun pt => ⟨f ≫ pt.val, comp_mem_geometricFiber f hf U pt⟩
-        invFun := chartLiftAlong f hf U
+      { toFun := fun pt => ⟨f ≫ pt.val, Stacks.AlgebraicGeometry.Space.comp_mem_geometricFiber f hf U pt⟩
+        invFun := Stacks.AlgebraicGeometry.Space.chartLiftAlong f hf U
         left_inv := fun pt => Subtype.ext
-          (chartLift_unique_of_comp_eq f ⟨U, f ≫ pt.val, comp_mem_geometricFiber f hf U pt⟩
-            _ pt.val (chartLiftAlong f hf U _).property pt.property
-            (comp_chartLiftAlong f hf U ⟨f ≫ pt.val, comp_mem_geometricFiber f hf U pt⟩))
-        right_inv := fun η => Subtype.ext (comp_chartLiftAlong f hf U η) })
+          (Stacks.AlgebraicGeometry.Space.chartLift_unique_of_comp_eq f ⟨U, f ≫ pt.val, Stacks.AlgebraicGeometry.Space.comp_mem_geometricFiber f hf U pt⟩
+            _ pt.val (Stacks.AlgebraicGeometry.Space.chartLiftAlong f hf U _).property pt.property
+            (Stacks.AlgebraicGeometry.Space.comp_chartLiftAlong f hf U ⟨f ≫ pt.val, Stacks.AlgebraicGeometry.Space.comp_mem_geometricFiber f hf U pt⟩))
+        right_inv := fun η => Subtype.ext (Stacks.AlgebraicGeometry.Space.comp_chartLiftAlong f hf U η) })
     (by
       intro U V g
       ext pt
@@ -291,102 +291,102 @@ end GeometricFiber
 
 section Independence
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (X : AlgebraicSpaces B S hS) (G : Modules.{u, m} B S hS X.obj X.property)
+variable (B : Stacks.AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+  (X : Stacks.AlgebraicGeometry.AlgebraicSpaces B S hS) (G : Stacks.AlgebraicGeometry.Space.Modules.{u, m} B S hS X.obj X.property)
 
 /-- Weak association of the maximal ideal of the étale local ring to the geometric stalk is
 weak association of the maximal ideal of the stalk of the structure sheaf at the point of the
 small étale site to the stalk of the module there: the two differ by the extension of scalars
 along a ring isomorphism. -/
-theorem isWeaklyAssociatedPrime_moduleStalkLarge_iff_geometricModuleStalk
-    (xbar : GeometricPoint B S hS X.obj) :
-    letI : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
-      isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_moduleStalkLarge_iff_geometricModuleStalk
+    (xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) :
+    letI : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
+      Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
     letI : IsLocalRing
-        (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-          (smallEtaleRingedTopos B S hS X).O.obj) :=
-      (pointStalkRingEquiv B S hS X xbar).symm.isLocalRing
-    letI : Module (etaleLocalRing B S hS X.obj xbar) (geometricModuleStalk B S hS X xbar G) :=
-      (geometricModuleStalk B S hS X xbar G).isModule
-    (IsWeaklyAssociatedPrime
-        (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-          (smallEtaleRingedTopos B S hS X).O.obj)
-        (Stacks.moduleStalkLarge (etaleSitePoint B S hS X.obj xbar X.property)
-          (smallEtaleRingedTopos B S hS X).O G)
+        (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+      (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar).symm.isLocalRing
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X xbar G) :=
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X xbar G).isModule
+    (Stacks.IsWeaklyAssociatedPrime
+        (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj)
+        (Stacks.moduleStalkLarge (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property)
+          (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O G)
         (IsLocalRing.maximalIdeal _) ↔
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj xbar)
-        (geometricModuleStalk B S hS X xbar G)
-        (IsLocalRing.maximalIdeal (etaleLocalRing B S hS X.obj xbar))) := by
-  let : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
-    isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+      Stacks.IsWeaklyAssociatedPrime (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar)
+        (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X xbar G)
+        (IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar))) := by
+  let : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
+    Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
   let : IsLocalRing
-      (((etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj) :=
-    (pointStalkRingEquiv B S hS X xbar).symm.isLocalRing
-  exact isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv
-    (pointStalkRingEquiv B S hS X xbar)
-    (ModuleCat.extendScalarsRingEquivAddEquiv (pointStalkRingEquiv B S hS X xbar) _)
-    (ModuleCat.extendScalarsRingEquivAddEquiv_smul _ _)
+      (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj xbar X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar).symm.isLocalRing
+  exact Stacks.isWeaklyAssociatedPrime_maximalIdeal_congr_semilinearEquiv
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar)
+    (Stacks.ModuleCat.extendScalarsRingEquivAddEquiv (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X xbar) _)
+    (Stacks.ModuleCat.extendScalarsRingEquivAddEquiv_smul _ _)
 
 /-- **Stacks 04K4 for weak association, along a domination.** If `ȳ` dominates `x̄` then the
 maximal ideal of `𝒪_{X, x̄}` is weakly associated to `F_{x̄}` exactly when the maximal ideal of
 `𝒪_{X, ȳ}` is weakly associated to `F_{ȳ}`. -/
-theorem isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_dominates
-    {x y : GeometricPoint B S hS X.obj} (f : y.val.siteObject ⟶ x.val.siteObject)
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_dominates
+    {x y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj} (f : y.val.siteObject ⟶ x.val.siteObject)
     (hf : X.obj.map f.op x.val.value = y.val.value) :
-    letI : IsLocalRing (etaleLocalRing B S hS X.obj x) :=
-      isLocalRing_etaleLocalRing B S hS X.obj X.property x
-    letI : IsLocalRing (etaleLocalRing B S hS X.obj y) :=
-      isLocalRing_etaleLocalRing B S hS X.obj X.property y
-    letI : Module (etaleLocalRing B S hS X.obj x) (geometricModuleStalk B S hS X x G) :=
-      (geometricModuleStalk B S hS X x G).isModule
-    letI : Module (etaleLocalRing B S hS X.obj y) (geometricModuleStalk B S hS X y G) :=
-      (geometricModuleStalk B S hS X y G).isModule
-    (IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj x) (geometricModuleStalk B S hS X x G)
-        (IsLocalRing.maximalIdeal (etaleLocalRing B S hS X.obj x)) ↔
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj y) (geometricModuleStalk B S hS X y G)
-        (IsLocalRing.maximalIdeal (etaleLocalRing B S hS X.obj y))) := by
-  let : IsLocalRing (etaleLocalRing B S hS X.obj x) :=
-    isLocalRing_etaleLocalRing B S hS X.obj X.property x
-  let : IsLocalRing (etaleLocalRing B S hS X.obj y) :=
-    isLocalRing_etaleLocalRing B S hS X.obj X.property y
+    letI : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) :=
+      Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property x
+    letI : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) :=
+      Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property y
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G) :=
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G).isModule
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y G) :=
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y G).isModule
+    (Stacks.IsWeaklyAssociatedPrime (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G)
+        (IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x)) ↔
+      Stacks.IsWeaklyAssociatedPrime (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y G)
+        (IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y))) := by
+  let : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) :=
+    Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property x
+  let : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) :=
+    Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property y
   let : IsLocalRing
-      (((etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj) :=
-    (pointStalkRingEquiv B S hS X x).symm.isLocalRing
+      (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X x).symm.isLocalRing
   let : IsLocalRing
-      (((etaleSitePoint B S hS X.obj y X.property).presheafFiber (A := CommRingCat.{u})).obj
-        (smallEtaleRingedTopos B S hS X).O.obj) :=
-    (pointStalkRingEquiv B S hS X y).symm.isLocalRing
+      (((Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj y X.property).presheafFiber (A := CommRingCat.{u})).obj
+        (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O.obj) :=
+    (Stacks.AlgebraicGeometry.Space.pointStalkRingEquiv B S hS X y).symm.isLocalRing
   refine Iff.trans
-    (isWeaklyAssociatedPrime_moduleStalkLarge_iff_geometricModuleStalk B S hS X G x).symm
-    (Iff.trans ?_ (isWeaklyAssociatedPrime_moduleStalkLarge_iff_geometricModuleStalk
+    (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_moduleStalkLarge_iff_geometricModuleStalk B S hS X G x).symm
+    (Iff.trans ?_ (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_moduleStalkLarge_iff_geometricModuleStalk
       B S hS X G y))
   exact Stacks.isWeaklyAssociatedPrime_moduleStalkLarge_congr_of_fiberIso
-    (etaleSitePoint B S hS X.obj x X.property) (etaleSitePoint B S hS X.obj y X.property)
-    (smallEtaleRingedTopos B S hS X).O G (geometricFiberIsoAlong f hf)
+    (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj x X.property) (Stacks.AlgebraicGeometry.Space.etaleSitePoint B S hS X.obj y X.property)
+    (Stacks.AlgebraicGeometry.Space.smallEtaleRingedTopos B S hS X).O G (Stacks.AlgebraicGeometry.Space.geometricFiberIsoAlong f hf)
 
 /-- **The analogue for weak association of Stacks 04K4.** Two geometric points lying over the
 same point of `|X|` give the same condition: the maximal ideal of the étale local ring at one
 is weakly associated to the geometric stalk there exactly when the same holds at the other. -/
-theorem isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_image_eq
-    (x y : GeometricPoint B S hS X.obj) (h : x.image = y.image) :
-    letI : IsLocalRing (etaleLocalRing B S hS X.obj x) :=
-      isLocalRing_etaleLocalRing B S hS X.obj X.property x
-    letI : IsLocalRing (etaleLocalRing B S hS X.obj y) :=
-      isLocalRing_etaleLocalRing B S hS X.obj X.property y
-    letI : Module (etaleLocalRing B S hS X.obj x) (geometricModuleStalk B S hS X x G) :=
-      (geometricModuleStalk B S hS X x G).isModule
-    letI : Module (etaleLocalRing B S hS X.obj y) (geometricModuleStalk B S hS X y G) :=
-      (geometricModuleStalk B S hS X y G).isModule
-    (IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj x) (geometricModuleStalk B S hS X x G)
-        (IsLocalRing.maximalIdeal (etaleLocalRing B S hS X.obj x)) ↔
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj y) (geometricModuleStalk B S hS X y G)
-        (IsLocalRing.maximalIdeal (etaleLocalRing B S hS X.obj y))) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_image_eq
+    (x y : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (h : x.image = y.image) :
+    letI : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) :=
+      Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property x
+    letI : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) :=
+      Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property y
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G) :=
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G).isModule
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y G) :=
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y G).isModule
+    (Stacks.IsWeaklyAssociatedPrime (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X x G)
+        (IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj x)) ↔
+      Stacks.IsWeaklyAssociatedPrime (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X y G)
+        (IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj y))) := by
   obtain ⟨r, ⟨fx, hfx⟩, ⟨fy, hfy⟩⟩ :=
-    GeometricPoint.exists_common_extension x y (rfl : x.LiesOver x.image) h.symm
-  exact (isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_dominates B S hS X G fx hfx).trans
-    (isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_dominates B S hS X G fy hfy).symm
+    Stacks.AlgebraicGeometry.Space.GeometricPoint.exists_common_extension x y (rfl : x.LiesOver x.image) h.symm
+  exact (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_dominates B S hS X G fx hfx).trans
+    (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_dominates B S hS X G fy hfy).symm
 
 /-- **Weak association read at a prescribed geometric point.** A point of an algebraic space
 is weakly associated to an `𝒪_X`-module exactly when, at a *given* geometric point above it,
@@ -394,19 +394,19 @@ the maximal ideal of the étale local ring is a weakly associated prime of the g
 
 The definition of Stacks 0CTX asks for the condition at some geometric point above the point;
 by the analogue for weak association of Stacks 04K4 the choice does not matter. -/
-theorem isWeaklyAssociatedPoint_iff_isWeaklyAssociatedPrime (pt : points B S hS X.obj)
-    (xbar : GeometricPoint B S hS X.obj) (hxbar : xbar.LiesOver pt) :
-    letI : IsLocalRing (etaleLocalRing B S hS X.obj xbar) :=
-      isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
-    letI : Module (etaleLocalRing B S hS X.obj xbar) (geometricModuleStalk B S hS X xbar G) :=
-      (geometricModuleStalk B S hS X xbar G).isModule
-    (IsWeaklyAssociatedPoint B S hS X G pt ↔
-      IsWeaklyAssociatedPrime (etaleLocalRing B S hS X.obj xbar)
-        (geometricModuleStalk B S hS X xbar G)
-        (IsLocalRing.maximalIdeal (etaleLocalRing B S hS X.obj xbar))) := by
+theorem _root_.Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPoint_iff_isWeaklyAssociatedPrime (pt : Stacks.AlgebraicGeometry.Space.points B S hS X.obj)
+    (xbar : Stacks.AlgebraicGeometry.Space.GeometricPoint B S hS X.obj) (hxbar : xbar.LiesOver pt) :
+    letI : IsLocalRing (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) :=
+      Stacks.AlgebraicGeometry.Space.isLocalRing_etaleLocalRing B S hS X.obj X.property xbar
+    letI : Module (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar) (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X xbar G) :=
+      (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X xbar G).isModule
+    (Stacks.AlgebraicGeometry.Space.IsWeaklyAssociatedPoint B S hS X G pt ↔
+      Stacks.IsWeaklyAssociatedPrime (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar)
+        (Stacks.AlgebraicGeometry.Space.geometricModuleStalk B S hS X xbar G)
+        (IsLocalRing.maximalIdeal (Stacks.AlgebraicGeometry.Space.etaleLocalRing B S hS X.obj xbar))) := by
   constructor
   · rintro ⟨ybar, hybar, hwa⟩
-    exact (isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_image_eq B S hS X G ybar xbar
+    exact (Stacks.AlgebraicGeometry.Space.isWeaklyAssociatedPrime_geometricModuleStalk_iff_of_image_eq B S hS X G ybar xbar
       (hybar.trans hxbar.symm)).mp hwa
   · intro hwa
     exact ⟨xbar, hxbar, hwa⟩

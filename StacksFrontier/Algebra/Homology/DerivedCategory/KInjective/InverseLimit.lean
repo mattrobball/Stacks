@@ -57,6 +57,7 @@ The limit of an inverse system of K-injective complexes with degreewise split su
 transition maps is K-injective ([Stacks, Tag 070L]): `isKInjective_limit_of_inverseSystem`.
 -/
 
+namespace Stacks
 section
 
 @[expose] public section
@@ -121,7 +122,7 @@ Then the limit complex `I` is K-injective.
   be compatible across degrees or across `n`).
 -/
 
-open CategoryTheory CategoryTheory.Limits Opposite HomologicalComplex
+open _root_.CategoryTheory CategoryTheory.Limits Opposite HomologicalComplex
 
 variable {A : Type*} [Category A] [Abelian A]
 
@@ -550,3 +551,4 @@ theorem isKInjective_limit_of_inverseSystem
 end
 
 end
+end Stacks

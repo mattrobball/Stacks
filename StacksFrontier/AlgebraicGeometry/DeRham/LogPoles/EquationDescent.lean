@@ -225,11 +225,11 @@ theorem logPairTowerMap_logPairUnit (u : Rˣ) (p : ℕ)
       logPairUnit A (Units.map (algebraMap R R' : R →* R') u) p
         (logPairTowerMap A R R' p x) := by
   have hmap : ∀ (v : Rˣ) (q : ℕ) (η : ⋀[R]^q (Ω[R⁄A])),
-      mapExteriorPower A R R' (q + 1) (exteriorPower.wedgeLeft (dlogUnit A v) q η) =
+      KaehlerDifferential.mapExteriorPower A R R' (q + 1) (exteriorPower.wedgeLeft (dlogUnit A v) q η) =
         exteriorPower.wedgeLeft (dlogUnit A (Units.map (algebraMap R R' : R →* R') v)) q
-          (mapExteriorPower A R R' q η) := by
+          (KaehlerDifferential.mapExteriorPower A R R' q η) := by
     intro v q η
-    rw [mapExteriorPower_wedgeLeft]
+    rw [KaehlerDifferential.mapExteriorPower_wedgeLeft]
     congr 1
     rw [dlogUnit, dlogUnit, map_smul, KaehlerDifferential.map_D, Units.coe_map_inv, Units.coe_map]
     simp only [MonoidHom.coe_ofClass]
@@ -301,7 +301,7 @@ theorem logComplexRestrict_zero_apply {t : R} {t' : R'} (w : R'ˣ)
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t)
     (ht' : ∀ p : ℕ, IsSMulRegular (↥(⋀[R']^p (Ω[R'⁄A]))) t')
     (ω : ⋀[R]^0 (Ω[R⁄A])) :
-    ((logComplexRestrict w hw ht ht').f 0).hom ω = mapExteriorPower A R R' 0 ω := rfl
+    ((logComplexRestrict w hw ht ht').f 0).hom ω = KaehlerDifferential.mapExteriorPower A R R' 0 ω := rfl
 
 /-- In degree `p + 1` the restriction map carries the pair `(ω, η)` to
 `(ω|_{R'} + dlog w⁻¹ ∧ η|_{R'}, η|_{R'})`. -/
@@ -337,7 +337,7 @@ theorem injective_logIncl_comp_logComplexRestrict_f {t : R} {t' : R'} (w : R'ˣ)
     (hw : t' = (w : R') * algebraMap R R' t)
     (ht : ∀ p : ℕ, IsSMulRegular (↥(⋀[R]^p (Ω[R⁄A]))) t)
     (ht' : ∀ p : ℕ, IsSMulRegular (↥(⋀[R']^p (Ω[R'⁄A]))) t')
-    (hinj : ∀ p : ℕ, Function.Injective (mapExteriorPower A R R' p)) (p : ℕ) :
+    (hinj : ∀ p : ℕ, Function.Injective (KaehlerDifferential.mapExteriorPower A R R' p)) (p : ℕ) :
     Function.Injective ((logIncl ht ≫ logComplexRestrict w hw ht ht').f p).hom := by
   rw [logIncl_comp_logComplexRestrict]
   intro x y hxy
@@ -402,7 +402,7 @@ theorem logComplexRestrict_comp {t : R} {t' : R'} {t'' : R''} (w' : R'ˣ) (w'' :
       (Units.map (algebraMap R' R'' : R' →* R'') w' * w'')⁻¹ := by
     rw [mul_inv_rev, map_inv, mul_comm]
   refine logComplex_hom_ext (fun ω => ?_) fun q x => ?_
-  · exact mapExteriorPower_mapExteriorPower A R R' R'' 0 ω
+  · exact KaehlerDifferential.mapExteriorPower_mapExteriorPower A R R' R'' 0 ω
   · change Submodule.Quotient.mk (p := Submodule.restrictScalars A (logRel A t'' q))
         (logPairUnit A w''⁻¹ q (logPairTowerMap A R' R'' q
           (logPairUnit A w'⁻¹ q (logPairTowerMap A R R' q x)))) =

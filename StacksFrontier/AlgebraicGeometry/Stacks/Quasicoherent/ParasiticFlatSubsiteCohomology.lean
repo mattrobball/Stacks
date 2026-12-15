@@ -73,16 +73,18 @@ the cohomology `H^i_τ(𝒳, -)` of the source: in degree zero it is the global 
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Abelian Opposite
 open Stacks.Sites.CoverDescent
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
 universe u w t
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {τ : SiteKind} {P : ObjectProperty 𝒳.val.val.obj}
 
 /-! ### The cohomology comparison of Stacks 07AK from a given presentation -/
@@ -99,7 +101,7 @@ def subsiteCohomologyIsoOfSmoothSurjective
     (hcl : IsClosedUnderSitePullback B S hS 𝒳.val.val.p P τ) {U₀ : BigFppfOver B S hS}
     (a : schemeStack.{u, w} B S hS U₀ ⟶ 𝒳) (hasm : AlgebraicStacks.IsSmooth B S hS a)
     (hasurj : IsSurjective B S hS a)
-    (hx : P ((CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀)))) (q : ℕ) :
+    (hx : P ((CategoryTheory.CatFiberedInGroupoids.homFunctor a.hom).obj (Over.mk (𝟙 U₀)))) (q : ℕ) :
     haveI := isContinuous_ι_associatedTopology_of_isClosedUnderSitePullback B S hS
       𝒳.val.val.p P τ 𝒳.val.isFiberedInGroupoids hcl
     subsiteRestriction B S hS 𝒳.val.val.p (B.baseTopology τ) P ⋙
@@ -230,3 +232,4 @@ theorem isZero_ext_uliftUnit_of_isParasitic (hτ : τ = .etale ∨ τ = .fppf)
 end AlgebraicGeometry.Stack
 
 end
+end Stacks

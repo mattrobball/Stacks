@@ -46,17 +46,17 @@ variable {X : TopCat.{u}} {𝒪 : (Opens X)ᵒᵖ ⥤ RingCat.{u}} {N : Presheaf
 of sections of a sheaf of modules `N` over opens contained in `V`, stable under restriction, with
 at most one solution over each open, and with a solution near every point of `V`. Then some
 section over `V` satisfies `Q` near every point of `V`. -/
-theorem exists_of_local
+theorem _root_.Stacks.TopCat.Sheaf.exists_of_local
     (hN : CategoryTheory.Presheaf.IsSheaf (Opens.grothendieckTopology X) N.presheaf)
     (V : Opens X) (Q : ∀ W : Opens X, N.obj (op W) → Prop)
     (hres : ∀ {W W' : Opens X} (h : W' ≤ W) (s : N.obj (op W)), W ≤ V → Q W s →
-      Q W' (N.resLE h s))
+      Q W' ((Stacks.PresheafOfModules.resLE N h s)))
     (huniq : ∀ {W : Opens X} (s s' : N.obj (op W)), W ≤ V → Q W s → Q W s' → s = s')
     (hex : ∀ x ∈ V, ∃ W : Opens X, W ≤ V ∧ x ∈ W ∧ ∃ s, Q W s) :
-    ∃ s : N.obj (op V), ∀ x ∈ V, ∃ (W : Opens X) (hW : W ≤ V), x ∈ W ∧ Q W (N.resLE hW s) := by
+    ∃ s : N.obj (op V), ∀ x ∈ V, ∃ (W : Opens X) (hW : W ≤ V), x ∈ W ∧ Q W ((Stacks.PresheafOfModules.resLE N hW s)) := by
   choose W hWV hxW s hs using fun x : V => hex x.val x.property
   have hcov : V ≤ ⨆ x, W x := fun y hy => Opens.mem_iSup.2 ⟨⟨y, hy⟩, hxW ⟨y, hy⟩⟩
-  obtain ⟨g, hg, -⟩ := existsUnique_gluing_of_isSheafPresheaf hN W hWV hcov s fun k l =>
+  obtain ⟨g, hg, -⟩ := Stacks.TopCat.Sheaf.existsUnique_gluing_of_isSheafPresheaf hN W hWV hcov s fun k l =>
     huniq _ _ (inf_le_left.trans (hWV k)) (hres inf_le_left _ (hWV k) (hs k))
       (hres inf_le_right _ (hWV l) (hs l))
   exact ⟨g, fun y hy => ⟨W ⟨y, hy⟩, hWV ⟨y, hy⟩, hxW ⟨y, hy⟩, (hg ⟨y, hy⟩).symm ▸ hs ⟨y, hy⟩⟩⟩
@@ -72,22 +72,22 @@ variable {X S : Scheme.{u}} {f : X ⟶ S} {I : X.IdealSheafData} {U : X.Opens}
 complex of log poles is defined, then on every open `W ≤ U` multiplication by the local
 equation `t` kills no nonzero section of `Ω^p_{X/S}`: at a point of `Y` this is the torsion
 freeness of [Stacks, Tag 0FMV], off `Y` the germ of `t` is a unit. -/
-theorem eq_zero_of_equationAt_smul_eq_zero (h : f.HasLogPolesDeRhamComplex I) {W : X.Opens}
-    (hW : W ≤ U) (p : ℕ) (ω : (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.obj (op W))
+theorem eq_zero_of_equationAt_smul_eq_zero (h : (AlgebraicGeometry.Scheme.Hom.HasLogPolesDeRhamComplex f I)) {W : X.Opens}
+    (hW : W ≤ U) (p : ℕ) (ω : (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.obj (op W))
     (hω : e.equationAtR hW • ω = 0) : ω = 0 := by
   refine TopCat.Presheaf.section_ext
-    ⟨(Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf,
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).isSheaf⟩ W ω 0 fun x hx => ?_
+    ⟨(AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf,
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).isSheaf⟩ W ω 0 fun x hx => ?_
   have hg := PresheafOfModules.germ_smul (R := X.presheaf)
-    (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val x W hx (e.equationAtR hW) ω
+    (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val x W hx (e.equationAtR hW) ω
   have h0 : (X.presheaf.germ W x hx).hom (e.equationAt hW) •
-      TopCat.Presheaf.germ (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx ω
+      TopCat.Presheaf.germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx ω
         = 0 :=
     hg.symm.trans ((congrArg (fun z => TopCat.Presheaf.germ
-      (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx z) hω).trans
+      (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx z) hω).trans
         (map_zero _))
-  change TopCat.Presheaf.germ (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx
-      ω = TopCat.Presheaf.germ (Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx
+  change TopCat.Presheaf.germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx
+      ω = TopCat.Presheaf.germ (AlgebraicGeometry.Scheme.Hom.relativeDifferentialForms f (p : ℤ)).val.presheaf W x hx
         0
   rw [map_zero]
   by_cases hxY : x ∈ I.support

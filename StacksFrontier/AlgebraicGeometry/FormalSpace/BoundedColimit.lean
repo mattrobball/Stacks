@@ -100,15 +100,17 @@ cardinality argument *about the colimit*; what the two theorems below use is a b
 * [Stacks Project, Tag 0GVM](https://stacks.math.columbia.edu/tag/0GVM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Cardinal
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Cardinal
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **Stacks 0AIS, bounded colimit.** A directed colimit of affine fppf sheaves along
 thickenings satisfies the set-theoretic condition as soon as one cardinal `μ` below the size
@@ -128,11 +130,11 @@ theorem satisfiesSetTheoreticCondition_of_bounded_colimit
     (hD : ∀ ⦃i j : I⦄ (f : i ⟶ j),
       Stacks.Thickenings.IsThickening ((BigAffineFppf.toScheme B S hS).map (D.map f)))
     {μ : Cardinal.{u}} (hμ : μ < B.cutoff) (hI : #I ≤ Cardinal.lift.{u + 1, u} μ)
-    (hstage : ∀ i : I, ((BigAffineFppf.toScheme B S hS).obj (D.obj i)).size ≤ μ)
+    (hstage : ∀ i : I, (AlgebraicGeometry.Scheme.size ((BigAffineFppf.toScheme B S hS).obj (D.obj i))) ≤ μ)
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hX : Nonempty (X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
     SatisfiesSetTheoreticCondition B S hS X := by
   classical
   let J := BigFppfOver.topology B S hS
@@ -156,19 +158,19 @@ theorem satisfiesSetTheoreticCondition_of_bounded_colimit
   obtain ⟨V, jV, -, -, -, -, ⟨hLift⟩⟩ :=
     BigFppfOver.exists_isColimitUliftYoneda_of_size_le B S hS Xi hμ hmk
       fun k ↦ hstage (e k)
-  let eH : J.uliftYoneda.{u + 1} ≅ Sheaf.sheafifiedYoneda J :=
+  let eH : J.uliftYoneda.{u + 1} ≅ CategoryTheory.Sheaf.sheafifiedYoneda J :=
     Functor.isoWhiskerLeft J.uliftYoneda
         (sheafificationNatIso.{u, u + 1, u + 1, u + 2} J (Type (u + 1))) ≪≫
       Functor.isoWhiskerRight J.uliftYonedaCompSheafToPresheaf (presheafToSheaf J (Type (u + 1)))
   refine satisfiesSetTheoreticCondition_of_colimit B S hS D hD X hX
     ⟨V, J.uliftYoneda.{u + 1}.obj V, ⟨J.uliftYonedaCompSheafToPresheaf.{u + 1}.app V⟩, ?_⟩
   let eSmall : J.uliftYoneda.{u + 1}.obj V ≅
-      ∐ fun k : Shrink.{u} I ↦ (Sheaf.sheafifiedYoneda J).obj (Xi k) :=
+      ∐ fun k : Shrink.{u} I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (Xi k) :=
     IsColimit.coconePointsIsoOfNatIso hLift (coproductIsCoproduct _)
       (Discrete.natIso fun k ↦ eH.app (Xi k.as))
   exact ⟨eSmall ≪≫ Sigma.whiskerEquiv
-    (f := fun k : Shrink.{u} I ↦ (Sheaf.sheafifiedYoneda J).obj (Xi k))
-    (g := fun i : I ↦ (Sheaf.sheafifiedYoneda J).obj
+    (f := fun k : Shrink.{u} I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj (Xi k))
+    (g := fun i : I ↦ (CategoryTheory.Sheaf.sheafifiedYoneda J).obj
       ((BigAffineFppf.inclusion B S hS).obj (D.obj i))) e fun _ ↦ Iso.refl _⟩
 
 /-- **Stacks 0AIS, admissibly indexed colimit.** A directed colimit of affine fppf sheaves
@@ -190,12 +192,12 @@ theorem satisfiesSetTheoreticCondition_of_admissible_colimit
     (X : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
     (hX : Nonempty (X ≅ colimit
       (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-        Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
+        CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)))) :
     SatisfiesSetTheoreticCondition B S hS X := by
   classical
   let e : Shrink.{u} I ≃ I := (equivShrink.{u} I).symm
   let σ : Shrink.{u} I → Cardinal.{u} := fun k ↦
-    ((BigAffineFppf.toScheme B S hS).obj (D.obj (e k))).size
+    (AlgebraicGeometry.Scheme.size ((BigAffineFppf.toScheme B S hS).obj (D.obj (e k))))
   let μ : Cardinal.{u} := max (max ℵ₀ #(Shrink.{u} I)) (⨆ k, σ k)
   have hcof : #(Shrink.{u} I) < B.cutoff.ord.cof :=
     BigFppfSite.AdmitsCoproductIndex.mk_shrink_lt_cutoff_cof
@@ -217,3 +219,4 @@ theorem satisfiesSetTheoreticCondition_of_admissible_colimit
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -57,13 +57,15 @@ question this file answers, so the site-relative form cannot be invoked here.
 * [Stacks Project, Tag 098J](https://stacks.math.columbia.edu/tag/098J)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits ProetaleWContractible
+open _root_.CategoryTheory _root_.CategoryTheory.Limits ProetaleWContractible
 
 universe w u
 
 namespace AlgebraicGeometry.ProEtale
+open scoped _root_.AlgebraicGeometry
 
 /-- Every covering sieve of the *ambient* pro-étale topology on an affine object `V` of a
 chosen big pro-étale site with w-contractible ring of global sections is refined by a finite
@@ -75,8 +77,8 @@ the topology of the site. The proof is unchanged: Stacks 098F produces the decom
 spectrum of the ring of global sections, and it is transported along the canonical isomorphism
 with `V`, its members being open subschemes of `V` and so below the size cutoff. -/
 private theorem exists_clopenRefinement_ambient (B : BigProetaleSite.{u}) (V : B.Scheme)
-    [IsAffine V.obj] (hW : IsWContractible.{u, u} Γ(V.obj, ⊤))
-    (S : Sieve V.obj) (hS : S ∈ Scheme.proetaleTopology V.obj) :
+    [AlgebraicGeometry.IsAffine V.obj] (hW : IsWContractible.{u, u} Γ(V.obj, ⊤))
+    (S : Sieve V.obj) (hS : S ∈ AlgebraicGeometry.Scheme.proetaleTopology V.obj) :
     ∃ (n : ℕ) (U : Fin n → B.Scheme) (f : (i : Fin n) → U i ⟶ V),
       IsClopenDecompositionCover (fun i ↦ (U i).obj) (fun i ↦ B.inclusion.map (f i)) ∧
       ∀ i, S.arrows (B.inclusion.map (f i)) := by
@@ -84,10 +86,10 @@ private theorem exists_clopenRefinement_ambient (B : BigProetaleSite.{u}) (V : B
   let e : specOf Γ(V.obj, ⊤) ≅ V.obj := V.obj.isoSpec.symm
   obtain ⟨n, W, p, hdec, href⟩ :=
     everyProetaleCoverHasZariskiRefinement_of_wContractible Γ(V.obj, ⊤) hW (S.pullback e.hom)
-      (Scheme.proetaleTopology.pullback_stable e.hom hS)
+      (AlgebraicGeometry.Scheme.proetaleTopology.pullback_stable e.hom hS)
   have hdecV := IsClopenDecompositionCover.comp_iso e W p hdec
-  have hsize (i : Fin n) : (W i).size < B.cutoff := by
-    have : IsOpenImmersion (p i ≫ e.hom) := hdecV.openImmersion i
+  have hsize (i : Fin n) : (AlgebraicGeometry.Scheme.size (W i)) < B.cutoff := by
+    have : AlgebraicGeometry.IsOpenImmersion (p i ≫ e.hom) := hdecV.openImmersion i
     exact Scheme.size_lt_of_isOpenImmersion (p i ≫ e.hom) V.property
   let U : Fin n → B.Scheme := fun i ↦ ⟨W i, hsize i⟩
   let f : (i : Fin n) → U i ⟶ V := fun i ↦ B.inclusion.preimage
@@ -112,15 +114,15 @@ a finite disjoint clopen decomposition (Stacks 098F), and taking a chosen repres
 composite. -/
 @[stacks 098J]
 theorem exists_covering_refining_proetaleCovering (B : BigProetaleSite.{u}) (T : B.Scheme)
-    {I : Type w} (Z : I → Scheme.{u}) (g : (i : I) → Z i ⟶ T.obj)
-    (hcov : Presieve.ofArrows Z g ∈ Scheme.proetalePrecoverage.coverings T.obj) :
+    {I : Type w} (Z : I → AlgebraicGeometry.Scheme.{u}) (g : (i : I) → Z i ⟶ T.obj)
+    (hcov : Presieve.ofArrows Z g ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings T.obj) :
     ∃ E : PreZeroHypercover.{u + 1} T, B.covering ⟨T, E⟩ ∧
       ∀ j : E.I₀, ∃ (i : I) (h : (E.X j).obj ⟶ Z i),
         h ≫ g i = B.inclusion.map (E.f j) := by
   classical
   obtain ⟨V, hV, hVmem⟩ := exists_covering_affine_wContractible B T
   set S : Sieve T.obj := Sieve.generate (Presieve.ofArrows Z g) with hSdef
-  have hS : S ∈ Scheme.proetaleTopology T.obj := Precoverage.generate_mem_toGrothendieck hcov
+  have hS : S ∈ AlgebraicGeometry.Scheme.proetaleTopology T.obj := Precoverage.generate_mem_toGrothendieck hcov
   -- Refine the pullback of the given covering over each member of the w-contractible covering.
   have hstep : ∀ k : V.I₀,
       ∃ (n : ℕ) (U : Fin n → B.Scheme) (f : (i : Fin n) → U i ⟶ V.X k),
@@ -128,9 +130,9 @@ theorem exists_covering_refining_proetaleCovering (B : BigProetaleSite.{u}) (T :
         ∀ i, (S.pullback (B.inclusion.map (V.f k))).arrows (B.inclusion.map (f i)) := by
     intro k
     obtain ⟨haff, hw, -⟩ := hVmem k
-    have _ : IsAffine (V.X k).obj := haff
+    have _ : AlgebraicGeometry.IsAffine (V.X k).obj := haff
     exact exists_clopenRefinement_ambient B (V.X k) hw (S.pullback (B.inclusion.map (V.f k)))
-      (Scheme.proetaleTopology.pullback_stable (B.inclusion.map (V.f k)) hS)
+      (AlgebraicGeometry.Scheme.proetaleTopology.pullback_stable (B.inclusion.map (V.f k)) hS)
   choose n U f hdec href using hstep
   -- The composite of the two families.
   let Q : PreZeroHypercover.{u + 1} T :=
@@ -139,26 +141,26 @@ theorem exists_covering_refining_proetaleCovering (B : BigProetaleSite.{u}) (T :
       f q := f q.1 q.2.down ≫ V.f q.1 }
   have hQpro : B.IsProetaleCovering ⟨T, Q⟩ := by
     have houter : (V.map B.inclusion).presieve₀ ∈
-        Scheme.proetalePrecoverage.coverings T.obj := (B.isProetaleCovering_iff ⟨T, V⟩).mp hV.1
+        AlgebraicGeometry.Scheme.proetalePrecoverage.coverings T.obj := (B.isProetaleCovering_iff ⟨T, V⟩).mp hV.1
     have hinner : ∀ k : V.I₀,
         Presieve.ofArrows (fun i : ULift.{u + 1} (Fin (n k)) ↦ (U k i.down).obj)
             (fun i ↦ B.inclusion.map (f k i.down)) ∈
-          Scheme.proetalePrecoverage.coverings (V.X k).obj := by
+          AlgebraicGeometry.Scheme.proetalePrecoverage.coverings (V.X k).obj := by
       intro k
       let E : PreZeroHypercover.{u + 1} (V.X k) :=
         { I₀ := ULift.{u + 1} (Fin (n k))
           X i := U k i.down
           f i := f k i.down }
-      let _ : MorphismProperty.ContainsIdentities @WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
+      let _ : MorphismProperty.ContainsIdentities @AlgebraicGeometry.WeaklyEtale := ⟨fun _ ↦ inferInstance⟩
       have hZar : (E.map B.inclusion).presieve₀ ∈
-          Scheme.zariskiPrecoverage (V.X k).obj := by
-        rw [Scheme.presieve₀_mem_precoverage_iff]
+          AlgebraicGeometry.Scheme.zariskiPrecoverage (V.X k).obj := by
+        rw [AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff]
         refine ⟨fun x ↦ ?_, fun i ↦ (hdec k).openImmersion i.down⟩
         obtain ⟨i, y, hy⟩ :=
           Set.mem_iUnion.mp ((Set.ext_iff.mp (hdec k).cover x).mpr (Set.mem_univ x))
         exact ⟨ULift.up i, y, hy⟩
-      exact Scheme.zariskiPrecoverage_le_propQCPrecoverage (V.X k).obj hZar
-    exact Precoverage.comp_mem_coverings (J := Scheme.proetalePrecoverage.{u})
+      exact AlgebraicGeometry.Scheme.zariskiPrecoverage_le_propQCPrecoverage (V.X k).obj hZar
+    exact Precoverage.comp_mem_coverings (J := AlgebraicGeometry.Scheme.proetalePrecoverage.{u})
       (f := fun k ↦ B.inclusion.map (V.f k)) houter
       (σ := fun k ↦ ULift.{u + 1} (Fin (n k)))
       (Y := fun k i ↦ (U k i.down).obj)
@@ -166,7 +168,7 @@ theorem exists_covering_refining_proetaleCovering (B : BigProetaleSite.{u}) (T :
   -- Replace the composite by a chosen representative of the site's covering system.
   obtain ⟨⟨Rt, Rfam⟩, hR, hcomb⟩ := B.covering_representatives ⟨T, Q⟩ hQpro
   obtain rfl : T = Rt := hcomb.1
-  have hcomb' : PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
+  have hcomb' : CategoryTheory.PreZeroHypercover.CombinatoriallyEquivalent Q Rfam := hcomb.2
   obtain ⟨-, β, hβX, hβf⟩ := hcomb'
   refine ⟨Rfam, hR, fun j ↦ ?_⟩
   have hbase : S.arrows (B.inclusion.map (Q.f (β j))) := by
@@ -190,8 +192,8 @@ This is `AlgebraicGeometry.ProEtale.exists_covering_refining_proetaleCovering` w
 conclusion repackaged; `Presieve.FactorsThru` asks exactly that each arrow of the first presieve
 factor through an arrow of the second over the common target. -/
 theorem exists_covering_factorsThru_proetaleCovering (B : BigProetaleSite.{u}) (T : B.Scheme)
-    {I : Type w} (Z : I → Scheme.{u}) (g : (i : I) → Z i ⟶ T.obj)
-    (hcov : Presieve.ofArrows Z g ∈ Scheme.proetalePrecoverage.coverings T.obj) :
+    {I : Type w} (Z : I → AlgebraicGeometry.Scheme.{u}) (g : (i : I) → Z i ⟶ T.obj)
+    (hcov : Presieve.ofArrows Z g ∈ AlgebraicGeometry.Scheme.proetalePrecoverage.coverings T.obj) :
     ∃ E : PreZeroHypercover.{u + 1} T, B.covering ⟨T, E⟩ ∧
       (E.map B.inclusion).presieve₀.FactorsThru (Presieve.ofArrows Z g) := by
   obtain ⟨E, hE, href⟩ := exists_covering_refining_proetaleCovering B T Z g hcov
@@ -203,3 +205,4 @@ theorem exists_covering_factorsThru_proetaleCovering (B : BigProetaleSite.{u}) (
 end AlgebraicGeometry.ProEtale
 
 end
+end Stacks

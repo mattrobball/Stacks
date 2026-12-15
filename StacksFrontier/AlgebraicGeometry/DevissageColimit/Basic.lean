@@ -84,7 +84,7 @@ universe v v' w w' u u'
 
 namespace Stacks.DevissageColimit
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 section Colimit
 
@@ -122,7 +122,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A] {B : Type u'} [Category.{v'} 
 /-- **The two-class descending dévissage induction**, with the parameter `k` that drives it
 exposed. See
 `Stacks.DevissageColimit.isZero_obj_of_descending_devissage_of_reduction` for the statement. -/
-theorem isZero_obj_of_descending_devissage_of_reduction_of_lt (D : DeltaFunctor A B)
+theorem isZero_obj_of_descending_devissage_of_reduction_of_lt (D : CategoryTheory.DeltaFunctor A B)
     (P Q : A → Prop) (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ X : A, P X → IsZero ((D.functor p).obj X))
     (hred : ∀ p : ℕ, 0 < p → (∀ Y : A, Q Y → IsZero ((D.functor p).obj Y)) →
@@ -163,7 +163,7 @@ assumed.
 This is the shape of the claim inside the proof of [Stacks, Tag 0EBD]; the single-class form
 `Stacks.HighTwistDevissage.isZero_obj_of_descending_devissage` cannot be instantiated there,
 because its dévissage hypothesis at a module of infinite type has no instances. -/
-theorem isZero_obj_of_descending_devissage_of_reduction (D : DeltaFunctor A B) (P Q : A → Prop)
+theorem isZero_obj_of_descending_devissage_of_reduction (D : CategoryTheory.DeltaFunctor A B) (P Q : A → Prop)
     (e : ℕ)
     (hbound : ∀ p : ℕ, e < p → ∀ X : A, P X → IsZero ((D.functor p).obj X))
     (hred : ∀ p : ℕ, 0 < p → (∀ Y : A, Q Y → IsZero ((D.functor p).obj Y)) →

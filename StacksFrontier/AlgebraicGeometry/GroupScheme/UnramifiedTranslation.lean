@@ -44,14 +44,16 @@ integer on a commutative group object.
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} {G H : Over S} [GrpObj G] [GrpObj H] (f : G ⟶ H)
+variable {S : AlgebraicGeometry.Scheme.{u}} {G H : Over S} [GrpObj G] [GrpObj H] (f : G ⟶ H)
 
 /-- The morphism `G × G ⟶ G × H`, `(g, x) ↦ (g, f x)`. -/
 noncomputable abbrev grpHomGraph : G ⊗ G ⟶ G ⊗ H := lift (fst G G) (snd G G ≫ f)
@@ -114,13 +116,13 @@ unramified.** Let `f : G ⟶ H` be a morphism of group schemes over `S`, locally
 which is multiplicative. If `f` is unramified at every point of the unit section of `G`, then it
 is unramified at every point of `G`. -/
 @[sga "3 VIB 1.3" "(i)⇒(ii), special case"]
-theorem unramifiedAt_of_forall_unramifiedAt_unit [LocallyOfFiniteType f.left]
+theorem unramifiedAt_of_forall_unramifiedAt_unit [AlgebraicGeometry.LocallyOfFiniteType f.left]
     (hf : (fst G G * snd G G) ≫ f = (fst G G ≫ f) * (snd G G ≫ f))
     (h : ∀ s : S, UnramifiedAt f.left ((η[G]).left s)) (x : G.left) :
     UnramifiedAt f.left x := by
   have sq := isPullback_grpHomGraph_left f
-  have : LocallyOfFiniteType (grpHomGraph f).left :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹LocallyOfFiniteType f.left›
+  have : AlgebraicGeometry.LocallyOfFiniteType (grpHomGraph f).left :=
+    MorphismProperty.IsStableUnderBaseChange.of_isPullback sq ‹AlgebraicGeometry.LocallyOfFiniteType f.left›
   let z := (lift (𝟙 G) (toUnit G ≫ η[G])).left x
   have hz : (snd G G).left z = (η[G]).left (G.hom x) := by
     change (lift (𝟙 G) (toUnit G ≫ η[G]) ≫ snd G G).left x = _
@@ -151,3 +153,4 @@ theorem unramifiedAt_of_forall_unramifiedAt_unit [LocallyOfFiniteType f.left]
   rwa [hx] at h3
 
 end AlgebraicGeometry
+end Stacks

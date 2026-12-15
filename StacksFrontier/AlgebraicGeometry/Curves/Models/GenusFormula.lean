@@ -155,11 +155,11 @@ theorem componentDegree_eq_eulerCharacteristic_restrict_sub (k : Type u) [Field 
     (hdim : topologicalKrullDim D.subscheme ≤ 1) (L : X.Modules)
     (hL : Stacks.SheafOfModules.IsInvertible X.presheaf
       (structureSheafRing X.toRingedSpace).property L)
-    (hcL : ((Scheme.Modules.pullback D.subschemeι).obj L).IsCoherent)
-    (hcO : (SheafOfModules.unit D.subscheme.ringCatSheaf).IsCoherent) :
+    (hcL : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback D.subschemeι).obj L)))
+    (hcO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit D.subscheme.ringCatSheaf))) :
     componentDegree k D g hg hdim L hL =
-      @eulerCharacteristic k _ _ g hg ((Scheme.Modules.pullback D.subschemeι).obj L) hcL -
-        @eulerCharacteristic k _ _ g hg (SheafOfModules.unit D.subscheme.ringCatSheaf) hcO :=
+      @AlgebraicGeometry.eulerCharacteristic k _ _ g hg ((Scheme.Modules.pullback D.subschemeι).obj L) hcL -
+        @AlgebraicGeometry.eulerCharacteristic k _ _ g hg (SheafOfModules.unit D.subscheme.ringCatSheaf) hcO :=
   @AlgebraicGeometry.invertibleCurveDegree_eq_eulerCharacteristic_sub k _ _ g hg hdim _
     (isInvertible_restrict D L hL) hcL hcO
 
@@ -225,8 +225,8 @@ theorem componentDegree_tensorSheaf_eq_add (k : Type u) [Field k] {X : Scheme.{u
   have hpM : AlgebraicGeometry.SheafOfModules.IsInvertible D.subscheme.presheaf
       D.subscheme.ringCatSheaf.property ((Scheme.Modules.pullback D.subschemeι).obj M) :=
     isInvertible_restrict D M hM
-  change @invertibleCurveDegree k _ _ g hg hdim _ (isInvertible_restrict D _ hLM) = _
-  rw [@invertibleCurveDegree_eq_of_iso k _ _ g hg hdim _ _
+  change @AlgebraicGeometry.invertibleCurveDegree k _ _ g hg hdim _ (isInvertible_restrict D _ hLM) = _
+  rw [@AlgebraicGeometry.invertibleCurveDegree_eq_of_iso k _ _ g hg hdim _ _
       (isInvertible_restrict D _ hLM) hT e,
     AlgebraicGeometry.invertibleCurveDegree_tensorSheaf_eq_add k g hdim _ _]
   rfl
@@ -329,16 +329,16 @@ theorem eulerCharacteristic_negativeTwist_restrict_eq [DecidableEq ι] (i : ι) 
     (b : ι → ℕ) (hC : ∀ j ∈ s, Stacks.Divisors.IsEffectiveCartierDivisor (C j))
     (D : S.X.IdealSheafData) (hD : Stacks.Divisors.IsEffectiveCartierDivisor D)
     (hDsum : D = ∏ j ∈ s, C j ^ b j)
-    (hcL : ((Scheme.Modules.pullback (C i).subschemeι).obj
-      (Stacks.Divisors.negativeTwist' D)).IsCoherent)
-    (hcM : ((Scheme.Modules.pullback (C i).subschemeι).obj
-      (Stacks.Divisors.invertibleSheaf' D)).IsCoherent)
-    (hcO : (SheafOfModules.unit (C i).subscheme.ringCatSheaf).IsCoherent) :
-    @eulerCharacteristic S.k _ _ (g i) (hg i)
+    (hcL : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (C i).subschemeι).obj
+      (Stacks.Divisors.negativeTwist' D))))
+    (hcM : (Root.SheafOfModules.IsCoherent ((Scheme.Modules.pullback (C i).subschemeι).obj
+      (Stacks.Divisors.invertibleSheaf' D))))
+    (hcO : (Root.SheafOfModules.IsCoherent (SheafOfModules.unit (C i).subscheme.ringCatSheaf))) :
+    @AlgebraicGeometry.eulerCharacteristic S.k _ _ (g i) (hg i)
         ((Scheme.Modules.pullback (C i).subschemeι).obj
           (Stacks.Divisors.negativeTwist' D)) hcL =
       -intersectionProduct S s C g hg hdim (Pi.single i 1) b hC +
-        @eulerCharacteristic S.k _ _ (g i) (hg i)
+        @AlgebraicGeometry.eulerCharacteristic S.k _ _ (g i) (hg i)
           (SheafOfModules.unit (C i).subscheme.ringCatSheaf) hcO := by
   have hneg := componentDegree_negativeTwist_eq_neg S C g hg hdim i D hD
   have h1 := componentDegree_eq_eulerCharacteristic_restrict_sub S.k (C i) (g i) (hg i) (hdim i)

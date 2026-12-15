@@ -39,15 +39,17 @@ which only exists as a preimage under the fully faithful inclusion of the site.
 * [Stacks Project, Tag 02Z2](https://stacks.math.columbia.edu/tag/02Z2)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {S : Scheme.{u}} (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u})
+variable {S : AlgebraicGeometry.Scheme.{u}} (G : Type v) [Group G] [Small.{u} G] (B : BigFppfSite.{u})
   (hS : B.Contains S) (V : BigFppfOver B S hS)
   (hR : B.Contains (actionRelationScheme (underlyingOver B hS V) G).left)
 
@@ -85,3 +87,4 @@ theorem toScheme_map_siteActionRelationInclusion_comp_target
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -46,13 +46,15 @@ mismatch rather than unfolding.
 * [Stacks Project, Tag 0D72](https://stacks.math.columbia.edu/tag/0D72)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory CategoryTheory.Limits Opposite
 
 universe v u v₁ u₁ v₂ u₂
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
   {J : GrothendieckTopology C} {K : GrothendieckTopology D} {F : C ⥤ D}
@@ -69,42 +71,43 @@ the sheafification adjunction of the inverse of `SheafOfModules.pullbackIso`.
 Both of those transposes are concrete, whereas the unit itself is the unit of the abstract left
 adjoint; this is what makes a computation with the unit possible. -/
 theorem pullbackPushforwardAdjunction_unit_app_val (X : _root_.SheafOfModules.{v} S) :
-    ((pullbackPushforwardAdjunction.{v} φ).unit.app X).val =
+    ((SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app X).val =
       (PresheafOfModules.pullbackPushforwardAdjunction.{v} φ.hom).homEquiv X.val
-        ((pullback.{v} φ).obj X).val
+        ((SheafOfModules.pullback.{v} φ).obj X).val
         ((PresheafOfModules.sheafificationAdjunction.{v} (𝟙 R.obj)).homEquiv _ _
-          ((pullbackIso.{v} φ).inv.app X)) := by
-  have h1 : (pullbackPushforwardAdjunction.{v} φ).unit.app X =
-      (PullbackConstruction.adjunction.{v} φ).homEquiv X ((pullback.{v} φ).obj X)
-        ((pullbackIso.{v} φ).inv.app X) :=
-    (Adjunction.homEquiv_id (pullbackPushforwardAdjunction.{v} φ) X).symm.trans
-      ((congrArg ((pullbackPushforwardAdjunction.{v} φ).homEquiv X ((pullback.{v} φ).obj X))
-          ((pullbackIso.{v} φ).hom_inv_id_app X).symm).trans
-        (Adjunction.homEquiv_leftAdjointUniq_hom_app_comp
-          (pullbackPushforwardAdjunction.{v} φ) (PullbackConstruction.adjunction.{v} φ)
-          ((pullbackIso.{v} φ).inv.app X)))
-  have h2 : (PullbackConstruction.adjunction.{v} φ).homEquiv X ((pullback.{v} φ).obj X)
-        ((pullbackIso.{v} φ).inv.app X) =
-      ((fullyFaithfulForget.{v} S).homEquiv
-        (Y := (pushforward.{v} φ).obj ((pullback.{v} φ).obj X))).symm
+          ((SheafOfModules.pullbackIso.{v} φ).inv.app X)) := by
+  have h1 : (SheafOfModules.pullbackPushforwardAdjunction.{v} φ).unit.app X =
+      (SheafOfModules.PullbackConstruction.adjunction.{v} φ).homEquiv X ((SheafOfModules.pullback.{v} φ).obj X)
+        ((SheafOfModules.pullbackIso.{v} φ).inv.app X) :=
+    (Adjunction.homEquiv_id (SheafOfModules.pullbackPushforwardAdjunction.{v} φ) X).symm.trans
+      ((congrArg ((SheafOfModules.pullbackPushforwardAdjunction.{v} φ).homEquiv X ((SheafOfModules.pullback.{v} φ).obj X))
+          ((SheafOfModules.pullbackIso.{v} φ).hom_inv_id_app X).symm).trans
+        (CategoryTheory.Adjunction.homEquiv_leftAdjointUniq_hom_app_comp
+          (SheafOfModules.pullbackPushforwardAdjunction.{v} φ) (SheafOfModules.PullbackConstruction.adjunction.{v} φ)
+          ((SheafOfModules.pullbackIso.{v} φ).inv.app X)))
+  have h2 : (SheafOfModules.PullbackConstruction.adjunction.{v} φ).homEquiv X ((SheafOfModules.pullback.{v} φ).obj X)
+        ((SheafOfModules.pullbackIso.{v} φ).inv.app X) =
+      ((SheafOfModules.fullyFaithfulForget.{v} S).homEquiv
+        (Y := (SheafOfModules.pushforward.{v} φ).obj ((SheafOfModules.pullback.{v} φ).obj X))).symm
         ((PresheafOfModules.pullbackPushforwardAdjunction.{v} φ.hom).homEquiv X.val
-          ((pullback.{v} φ).obj X).val
+          ((SheafOfModules.pullback.{v} φ).obj X).val
           ((PresheafOfModules.sheafificationAdjunction.{v} (𝟙 R.obj)).homEquiv _ _
-            ((pullbackIso.{v} φ).inv.app X))) :=
-    congrArg (fun e : ((forget.{v} S ⋙ PresheafOfModules.pullback.{v} φ.hom ⋙
+            ((SheafOfModules.pullbackIso.{v} φ).inv.app X))) :=
+    congrArg (fun e : ((SheafOfModules.forget.{v} S ⋙ PresheafOfModules.pullback.{v} φ.hom ⋙
             PresheafOfModules.sheafification.{v} (R₀ := R.obj) (𝟙 R.obj)).obj X ⟶
-          (pullback.{v} φ).obj X) ≃ (X ⟶ (pushforward.{v} φ).obj ((pullback.{v} φ).obj X)) =>
-        e ((pullbackIso.{v} φ).inv.app X))
-      (congrFun (congrFun (Adjunction.mkOfHomEquiv_homEquiv _) X) ((pullback.{v} φ).obj X))
+          (SheafOfModules.pullback.{v} φ).obj X) ≃ (X ⟶ (SheafOfModules.pushforward.{v} φ).obj ((SheafOfModules.pullback.{v} φ).obj X)) =>
+        e ((SheafOfModules.pullbackIso.{v} φ).inv.app X))
+      (congrFun (congrFun (Adjunction.mkOfHomEquiv_homEquiv _) X) ((SheafOfModules.pullback.{v} φ).obj X))
   refine Eq.trans (congrArg
-    (fun z : X ⟶ (pushforward.{v} φ).obj ((pullback.{v} φ).obj X) => z.val) (h1.trans h2)) ?_
-  exact (fullyFaithfulForget.{v} S).map_preimage (X := X)
-      (Y := (pushforward.{v} φ).obj ((pullback.{v} φ).obj X))
+    (fun z : X ⟶ (SheafOfModules.pushforward.{v} φ).obj ((SheafOfModules.pullback.{v} φ).obj X) => z.val) (h1.trans h2)) ?_
+  exact (SheafOfModules.fullyFaithfulForget.{v} S).map_preimage (X := X)
+      (Y := (SheafOfModules.pushforward.{v} φ).obj ((SheafOfModules.pullback.{v} φ).obj X))
     ((PresheafOfModules.pullbackPushforwardAdjunction.{v} φ.hom).homEquiv X.val
-      ((pullback.{v} φ).obj X).val
+      ((SheafOfModules.pullback.{v} φ).obj X).val
       ((PresheafOfModules.sheafificationAdjunction.{v} (𝟙 R.obj)).homEquiv _ _
-        ((pullbackIso.{v} φ).inv.app X)))
+        ((SheafOfModules.pullbackIso.{v} φ).inv.app X)))
 
 end SheafOfModules
 
 end
+end Stacks

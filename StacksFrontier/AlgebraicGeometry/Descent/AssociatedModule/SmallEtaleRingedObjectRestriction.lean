@@ -126,15 +126,17 @@ that big-fppf module is imported here; nothing else is taken from it.
 * [Stacks Project, Tag 03FH](https://stacks.math.columbia.edu/tag/03FH)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (U : SmallEtale B S hS)
 
 /-- The structure morphism `f : Y ⟶ S` of an object `U` of the small étale site of `S`. -/
 abbrev objHom : objScheme B S hS U ⟶ S := U.obj.hom.hom
@@ -190,7 +192,7 @@ theorem range_le_of_le_preimage (V : S.Opens) (A : (objScheme B S hS U).Opens)
     Set.range ⇑(((objToSmallEtaleOver B S hS U).obj A).left.obj.hom.hom) ⊆ (V : Set ↥S) := by
   rintro x ⟨y, rfl⟩
   have hy : A.ι y ∈ (A : Set ↥(objScheme B S hS U)) := by
-    rw [← Scheme.Opens.range_ι]
+    rw [← AlgebraicGeometry.Scheme.Opens.range_ι]
     exact ⟨y, rfl⟩
   exact hA hy
 
@@ -363,13 +365,13 @@ theorem comparisonComp_objStarIso :
     ((BigEtaleOver.hom_hom_eq B S hS (homOfRangeLe B S hS V.unop
         (range_le_of_le_preimage B S hS U V.unop _ le_rfl)).hom).symm.trans
       (objToSmallEtaleOver_obj_left_obj_hom_hom B S hS U _))
-  change (forget₂ CommRingCat RingCat.{u}).map (Scheme.Opens.topIso (X := S) V.unop).inv ≫
+  change (forget₂ CommRingCat RingCat.{u}).map (AlgebraicGeometry.Scheme.Opens.topIso (X := S) V.unop).inv ≫
       (forget₂ CommRingCat RingCat.{u}).map
         ((homOfRangeLe B S hS V.unop
           (range_le_of_le_preimage B S hS U V.unop _ le_rfl)).hom.left.hom).appTop =
     (forget₂ CommRingCat RingCat.{u}).map ((objHom B S hS U).app V.unop) ≫
       (forget₂ CommRingCat RingCat.{u}).map
-        (Scheme.Opens.topIso (X := objScheme B S hS U)
+        (AlgebraicGeometry.Scheme.Opens.topIso (X := objScheme B S hS U)
           ((Opens.map (objHom B S hS U).base).obj V.unop)).inv
   exact ((forget₂ CommRingCat RingCat.{u}).map_comp _ _).symm.trans
     ((congrArg (forget₂ CommRingCat RingCat.{u}).map key).trans
@@ -395,12 +397,12 @@ site of `S`.**  The associated module of the pullback of an `𝒪_S`-module alon
 morphism `f : Y ⟶ S` of an object `U` of the small étale site of `S` is the restriction of its
 associated module to the localization of `S_étale` at `U`. -/
 noncomputable def associatedModuleObjIso :
-    Scheme.Modules.pullback (objHom B S hS U) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U) ⋙
         SheafOfModules.pullback.{u} (objSliceStructureMap B S hS U) ≅
       SheafOfModules.pullback.{u} (structureMap B S hS) ⋙
         SheafOfModules.overFunctor.{u} (structureSheaf B S hS) U :=
   haveI : (SheafOfModules.pushforward.{u} (objHom B S hS U).toRingCatSheafHom).IsRightAdjoint :=
-    inferInstanceAs (Scheme.Modules.pushforward (objHom B S hS U)).IsRightAdjoint
+    inferInstanceAs (AlgebraicGeometry.Scheme.Modules.pushforward (objHom B S hS U)).IsRightAdjoint
   SheafOfModules.pullbackSquareIso.{u} (objHom B S hS U).toRingCatSheafHom
       (objSliceStructureMap B S hS U) (structureMap B S hS)
       (SheafOfModules.pushforwardOver U) (objStarIso B S hS U)
@@ -411,7 +413,7 @@ noncomputable def associatedModuleObjIso :
 site and at one module.**  `(f^*𝓕)^a ≅ (𝓕^a)|_{S_étale/U}`. -/
 noncomputable def associatedModuleObjObjIso (𝓕 : S.Modules) :
     (SheafOfModules.pullback.{u} (objSliceStructureMap B S hS U)).obj
-        ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) ≅
       ((associatedModule B S hS).obj 𝓕).over U :=
   (associatedModuleObjIso B S hS U).app 𝓕
 
@@ -472,7 +474,7 @@ site, read on the small étale site of the scheme of `U`.**  The associated modu
 of an `𝒪_S`-module along the structure morphism `f : Y ⟶ S` of `U` is the crossover restriction
 of its associated module to the small étale site of `Y`. -/
 noncomputable def associatedModuleObjRestrictIso :
-    Scheme.Modules.pullback (objHom B S hS U) ⋙
+    AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U) ⋙
         associatedModule B (objScheme B S hS U) (contains_objScheme B S hS U) ≅
       associatedModule B S hS ⋙ objRestrict B S hS U :=
   Functor.isoWhiskerLeft _ (associatedModuleObjSliceIso B S hS U).symm ≪≫
@@ -485,10 +487,11 @@ site and at one module, on the small étale site of the scheme of `U`.**
 `(f^*𝓕)^a ≅ (𝓕^a)|_{Y_étale}`. -/
 noncomputable def associatedModuleObjRestrictObjIso (𝓕 : S.Modules) :
     (associatedModule B (objScheme B S hS U) (contains_objScheme B S hS U)).obj
-        ((Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) ≅
+        ((AlgebraicGeometry.Scheme.Modules.pullback (objHom B S hS U)).obj 𝓕) ≅
       (objRestrict B S hS U).obj ((associatedModule B S hS).obj 𝓕) :=
   (associatedModuleObjRestrictIso B S hS U).app 𝓕
 
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

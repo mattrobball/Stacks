@@ -28,13 +28,15 @@ derived categories.
 * [Stacks Project, Tag 03V3](https://stacks.math.columbia.edu/tag/03V3)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 namespace CategoryTheory.Functor
+open scoped _root_.CategoryTheory.Functor
 
 section Factorsh
 
@@ -48,8 +50,8 @@ actions through `K⁺`**: it is `τ` applied degreewise. -/
 theorem mapDerivedCategoryPlusNatTrans_app_Qh_comp_factorsh (τ : T ⟶ S)
     (M : HomotopyCategory.Plus A) :
     (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans τ).app
-        (DerivedCategory.Plus.Qh.obj M) ≫ S.mapDerivedCategoryPlusFactorsh.hom.app M =
-      T.mapDerivedCategoryPlusFactorsh.hom.app M ≫
+        (DerivedCategory.Plus.Qh.obj M) ≫ (mapDerivedCategoryPlusFactorsh S).hom.app M =
+      (mapDerivedCategoryPlusFactorsh T).hom.app M ≫
         DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans τ).app M) := by
   apply DerivedCategory.Plus.ι.map_injective
   simp only [Functor.map_comp]
@@ -60,8 +62,8 @@ factorizations. -/
 theorem Qh_map_comp_mapDerivedCategoryPlusFactorsh_inv_app (τ : T ⟶ S)
     (M : HomotopyCategory.Plus A) :
     DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans τ).app M) ≫
-        S.mapDerivedCategoryPlusFactorsh.inv.app M =
-      T.mapDerivedCategoryPlusFactorsh.inv.app M ≫
+        (mapDerivedCategoryPlusFactorsh S).inv.app M =
+      (mapDerivedCategoryPlusFactorsh T).inv.app M ≫
         (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans τ).app
           (DerivedCategory.Plus.Qh.obj M) := by
   apply DerivedCategory.Plus.ι.map_injective
@@ -106,7 +108,7 @@ and `r_M`.** If `θ_A : r_A ⟶ r_A` and `θ_M : r_M ⟶ r_M` satisfy
 `G'(θ_M) ≫ e = e ≫ G(θ_A)`, then the comparison carries the degreewise action of `θ_M` on
 `r_M(RG'(K))` to `RG` of the degreewise action of `θ_A` on `r_A(K)`. -/
 theorem rightDerivedRestrictionIso_hom_naturality (e : G' ⋙ rM ≅ rA ⋙ G)
-    (hac : ∀ I : A', Injective I → G.rightAcyclic (rA.obj I)) (θA : rA ⟶ rA) (θM : rM ⟶ rM)
+    (hac : ∀ I : A', Injective I → (rightAcyclic G (rA.obj I))) (θA : rA ⟶ rA) (θM : rM ⟶ rM)
     (hθ : Functor.whiskerLeft G' θM ≫ e.hom = e.hom ≫ Functor.whiskerRight θA G)
     (K : DerivedCategory.Plus A') :
     (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θM).app
@@ -115,19 +117,19 @@ theorem rightDerivedRestrictionIso_hom_naturality (e : G' ⋙ rM ≅ rA ⋙ G)
       (rightDerivedRestrictionIso G' G rA rM e hac).hom.app K ≫
         G.rightDerivedFunctorPlus.map
           ((Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θA).app K) := by
-  let γ₁ : G'.rightDerivedFunctorPlus ⋙ rM.mapDerivedCategoryPlus ⟶
-      rA.mapDerivedCategoryPlus ⋙ G.rightDerivedFunctorPlus :=
+  let γ₁ : G'.rightDerivedFunctorPlus ⋙ (mapDerivedCategoryPlus rM) ⟶
+      (mapDerivedCategoryPlus rA) ⋙ G.rightDerivedFunctorPlus :=
     Functor.whiskerLeft G'.rightDerivedFunctorPlus
         (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θM) ≫
       (rightDerivedRestrictionIso G' G rA rM e hac).hom
-  let γ₂ : G'.rightDerivedFunctorPlus ⋙ rM.mapDerivedCategoryPlus ⟶
-      rA.mapDerivedCategoryPlus ⋙ G.rightDerivedFunctorPlus :=
+  let γ₂ : G'.rightDerivedFunctorPlus ⋙ (mapDerivedCategoryPlus rM) ⟶
+      (mapDerivedCategoryPlus rA) ⋙ G.rightDerivedFunctorPlus :=
     (rightDerivedRestrictionIso G' G rA rM e hac).hom ≫
       Functor.whiskerRight (Stacks.DerivedFunctor.mapDerivedCategoryPlusNatTrans θA)
         G.rightDerivedFunctorPlus
   suffices h : γ₁ = γ₂ from congrArg (fun γ => NatTrans.app γ K) h
-  refine Functor.rightDerived_ext (G'.rightDerivedFunctorPlus ⋙ rM.mapDerivedCategoryPlus)
-    (Functor.whiskerRight G'.rightDerivedFunctorPlusUnith rM.mapDerivedCategoryPlus)
+  refine Functor.rightDerived_ext (G'.rightDerivedFunctorPlus ⋙ (mapDerivedCategoryPlus rM))
+    (Functor.whiskerRight G'.rightDerivedFunctorPlusUnith (mapDerivedCategoryPlus rM))
     (HomotopyCategory.Plus.quasiIso A') _ γ₁ γ₂ ?_
   refine NatTrans.ext (funext fun L => ?_)
   have hsq : (mapHomotopyCategoryPlusNatTrans θM).app (G'.mapHomotopyCategoryPlus.obj L) ≫
@@ -151,14 +153,14 @@ theorem rightDerivedRestrictionIso_hom_naturality (e : G' ⋙ rM ≅ rA ⋙ G)
         G.rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Qh.map ((mapHomotopyCategoryPlusNatTrans θA).app L)) :=
     G.rightDerivedFunctorPlusUnith.naturality ((mapHomotopyCategoryPlusNatTrans θA).app L)
-  have hc₂ : (mapHomotopyCategoryPlusCompIso (Iso.refl (rA ⋙ G))).inv.app L = 𝟙 _ := by
+  have hc₂ : (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (rA ⋙ G))).inv.app L = 𝟙 _ := by
     apply (HomotopyCategory.Plus.ι M).map_injective
     rfl
   dsimp only [γ₁, γ₂, NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.comp_obj, Functor.comp_map]
-  have hx : (mapHomotopyCategoryPlusCompIso (Iso.refl (G' ⋙ rM))).hom.app L ≫
+  have hx : (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (G' ⋙ rM))).hom.app L ≫
       (mapHomotopyCategoryPlusNatIso e).hom.app L ≫
-        (mapHomotopyCategoryPlusCompIso (Iso.refl (rA ⋙ G))).inv.app L =
+        (Functor.mapHomotopyCategoryPlusCompIso (Iso.refl (rA ⋙ G))).inv.app L =
       (mapHomotopyCategoryPlusNatIso e).hom.app L := by
     rw [mapHomotopyCategoryPlusCompIso_refl_hom_app, hc₂]
     exact (Category.id_comp _).trans (Category.comp_id _)
@@ -176,3 +178,4 @@ theorem rightDerivedRestrictionIso_hom_naturality (e : G' ⋙ rM ≅ rA ⋙ G)
 end CategoryTheory.Functor
 
 end
+end Stacks

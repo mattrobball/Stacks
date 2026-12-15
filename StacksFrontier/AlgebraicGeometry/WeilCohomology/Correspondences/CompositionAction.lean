@@ -117,7 +117,7 @@ variable [Smooth sX] [IsSeparated sX] [Smooth sY] [IsSeparated sY] [Smooth sZ]
 omit [IsSeparated sX] [IsSeparated sY] in
 /-- Pullback by a correspondence commutes with transport of degrees. -/
 theorem correspondencePullback_baseChange_chowGroupDegreeEquiv [IsProper sY] {d e : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (r : ℤ) {m m' : ℤ}
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (r : ℤ) {m m' : ℤ}
     (h : m = m') (c : Correspondence (fieldChowSituation k) sX sY e r)
     (β : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sY m)) :
     correspondencePullback k sX sY Δ hX hY r m' c
@@ -131,8 +131,8 @@ theorem correspondencePullback_baseChange_chowGroupDegreeEquiv [IsProper sY] {d 
 classes, `c ∈ Corrʳ(X, Y)`, `c' ∈ Corrˢ(Y, Z)` and `α ∈ CH_m(Z) ⊗ ℚ`,
 `(c' ∘ c)^*(α) = c^*((c')^*(α))`, the degrees `m - (r + s)` and `(m - s) - r` being identified. -/
 theorem correspondencePullback_composition (hassoc : Δ.CompositionAssoc) (hΔ : Δ.IsoInvariant)
-    [IsProper sY] [IsProper sZ] {d e f : ℕ} (hX : RelativeDimension sX d)
-    (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f) (r s m : ℤ)
+    [IsProper sY] [IsProper sZ] {d e f : ℕ} (hX : AlgebraicGeometry.RelativeDimension sX d)
+    (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f) (r s m : ℤ)
     (c : Correspondence (fieldChowSituation k) sX sY e r)
     (c' : Correspondence (fieldChowSituation k) sY sZ f s)
     (α : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sZ m)) :
@@ -166,7 +166,7 @@ diagonal classes, `c ∈ Corrʳ(X, Y)`, `c' ∈ Corrˢ(Y, Z)` and `α ∈ CH^i(X
 identified. -/
 theorem correspondencePushforward_composition (hassoc : Δ.CompositionAssoc)
     (hΔ : Δ.IsoInvariant) (hΔs : Δ.IsSymmetric) [IsProper sX] [IsProper sY] {d e f : ℕ}
-    (hX : RelativeDimension sX d) (hY : RelativeDimension sY e) (hZ : RelativeDimension sZ f)
+    (hX : AlgebraicGeometry.RelativeDimension sX d) (hY : AlgebraicGeometry.RelativeDimension sY e) (hZ : AlgebraicGeometry.RelativeDimension sZ f)
     (r s i : ℤ) (c : Correspondence (fieldChowSituation k) sX sY e r)
     (c' : Correspondence (fieldChowSituation k) sY sZ f s)
     (α : TensorProduct ℤ ℚ (chowGroup (fieldChowSituation k) sX ((d : ℤ) - i))) :

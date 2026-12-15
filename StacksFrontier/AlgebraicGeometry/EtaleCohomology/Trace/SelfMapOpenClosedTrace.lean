@@ -67,7 +67,7 @@ private theorem exists_fixed_lift {K : Type u} [Field K] {A B : Scheme.{u}} (m :
     [IsPreimmersion m] (a : A ⟶ A) (b : B ⟶ B) (h : a ≫ m = m ≫ b) {x : Spec (.of K) ⟶ B}
     (hx : x ≫ b = x) (hmem : x default ∈ Set.range m.base) : ∃ g, g ≫ m = x ∧ g ≫ a = g := by
   obtain ⟨t, ht⟩ := hmem
-  obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion m x t ht
+  obtain ⟨g, hg⟩ := AlgebraicGeometry.exists_lift_of_isPreimmersion m x t ht
   refine ⟨g, hg, (cancel_mono m).1 ?_⟩
   rw [Category.assoc, h, ← Category.assoc, hg, hx]
 
@@ -155,7 +155,7 @@ abbrev selfMapClosedTwist :
           ((etaleModuleInverseImage.{u, r} Λ fW).mapCochainComplexPlus.obj C)) :=
   (etaleModuleDirectImage.{u, r} Λ i).mapCochainComplexPlus.map
       (selfMapComplexTwist.{u, r} Λ fW φW wW C) ≫
-    Functor.twistTransferMap (etaleModuleDirectImage.{u, r} Λ φ)
+    CategoryTheory.Functor.twistTransferMap (etaleModuleDirectImage.{u, r} Λ φ)
       (etaleModuleDirectImage.{u, r} Λ φW) (etaleModuleDirectImage.{u, r} Λ i)
       (directImageTwistTransfer Λ i φW φ hi)
       ((etaleModuleInverseImage.{u, r} Λ fW).mapCochainComplexPlus.obj C)
@@ -201,7 +201,7 @@ variable (Λ : Type r) [Ring Λ] {Ω : Type u} [Field Ω] [IsSepClosed Ω] {Y W 
 with compact support of `V`. -/
 abbrev selfMapOpenCohomology :
     DerivedCategory (ModuleCat.{max (u + 1) r} Λ) :=
-  Functor.twistDerivedObj (etaleModuleDirectImage.{u, r} Λ f)
+  CategoryTheory.Functor.twistDerivedObj (etaleModuleDirectImage.{u, r} Λ f)
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω)))
     (((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj
       ((etaleModuleRestriction.{u, r} Λ j).mapCochainComplexPlus.obj
@@ -225,10 +225,10 @@ theorem perfectDerivedTrace_selfMapOpenClosed_eq_sub
     (hp₃ : StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Plus.ι.obj (selfMapCohomology.{u, r} Λ fW C)))
     (hΓ : StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj (baseSectionsComplex Λ C.obj))) :
-    perfectDerivedTrace Λ ⟨_, hp₁⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hp₁⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ φ) (etaleModuleDirectImage.{u, r} Λ f)
         (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω))) (selfMapDirectImageComp.{u, r} Λ f φ w)
-        _ (Functor.plusTwist (etaleModuleDirectImage.{u, r} Λ φ)
+        _ (CategoryTheory.Functor.plusTwist (etaleModuleDirectImage.{u, r} Λ φ)
           (((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj
             ((etaleModuleRestriction.{u, r} Λ j).mapCochainComplexPlus.obj
               ((etaleModuleInverseImage.{u, r} Λ f).mapCochainComplexPlus.obj C))).property) τ₁))) =
@@ -246,11 +246,11 @@ theorem perfectDerivedTrace_selfMapOpenClosed_eq_sub
           (DerivedCategory.Plus.Q.obj
             ((etaleModuleDirectImage.{u, r} Λ i).mapCochainComplexPlus.obj
               ((etaleModuleInverseImage.{u, r} Λ fW).mapCochainComplexPlus.obj C)))))) :=
-    (Functor.isPerfect_rightDerived_map_iff (etaleModuleDirectImage.{u, r} Λ f)
+    (CategoryTheory.Functor.isPerfect_rightDerived_map_iff (etaleModuleDirectImage.{u, r} Λ f)
       (etaleModuleDirectImage.{u, r} Λ fW) (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω)))
       (etaleModuleDirectImage.{u, r} Λ i)
       (etaleModuleDirectImageComp.{u, r} Λ i f fW hW) _).2 hp₃
-  have hadd := Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add
+  have hadd := CategoryTheory.Functor.perfectDerivedTrace_derivedTwistEndo_X₂_eq_add
     (etaleModuleDirectImage.{u, r} Λ φ) (etaleModuleDirectImage.{u, r} Λ f)
     (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω))) (selfMapDirectImageComp.{u, r} Λ f φ w)
     (selfMapOpenClosedShortComplex_shortExact Λ f i j hij fW hW C)
@@ -294,10 +294,10 @@ theorem perfectDerivedTrace_selfMapOpenClosed_eq_zero (φV : V ⟶ V) (hj : φV 
     (hweil : perfectDerivedTrace Λ ⟨_, hp₂⟩
         (DerivedCategory.Plus.ι.map (selfMapCohomologyEndo.{u, r} Λ f φ w C)) =
       Nat.card (fixedSections f φ) • perfectDerivedTrace Λ ⟨_, hΓ⟩ (𝟙 _)) :
-    perfectDerivedTrace Λ ⟨_, hp₁⟩ (DerivedCategory.Plus.ι.map (Functor.derivedTwistEndo
+    perfectDerivedTrace Λ ⟨_, hp₁⟩ (DerivedCategory.Plus.ι.map (CategoryTheory.Functor.derivedTwistEndo
         (etaleModuleDirectImage.{u, r} Λ φ) (etaleModuleDirectImage.{u, r} Λ f)
         (etaleModuleGlobalSections.{u, r} Λ (Spec (.of Ω))) (selfMapDirectImageComp.{u, r} Λ f φ w)
-        _ (Functor.plusTwist (etaleModuleDirectImage.{u, r} Λ φ)
+        _ (CategoryTheory.Functor.plusTwist (etaleModuleDirectImage.{u, r} Λ φ)
           (((etaleModuleExtensionByZero.{u, r} Λ j).mapCochainComplexPlus.obj
             ((etaleModuleRestriction.{u, r} Λ j).mapCochainComplexPlus.obj
               ((etaleModuleInverseImage.{u, r} Λ f).mapCochainComplexPlus.obj C))).property) τ₁))) =

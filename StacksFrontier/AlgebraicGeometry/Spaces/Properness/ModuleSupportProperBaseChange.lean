@@ -39,17 +39,19 @@ over `Y'`.
 * [Stacks Project, Tag 07TZ](https://stacks.math.columbia.edu/tag/07TZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] pointTopology
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- In a cartesian square of algebraic spaces over `S` whose right vertical morphism `f` is
 locally of finite type, the support of the pullback along the upper horizontal morphism of a
@@ -89,3 +91,4 @@ theorem isProperOver_supportOfSheaf_modulePullback {X' X Y' Y : AlgebraicSpaces 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

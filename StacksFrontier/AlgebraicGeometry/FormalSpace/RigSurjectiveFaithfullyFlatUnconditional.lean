@@ -39,15 +39,17 @@ adically complete; and its site condition `DR.HasLargeSite` of Stacks 0AIF is
 * [Stacks Project, Tag 0AN5](https://stacks.math.columbia.edu/tag/0AN5)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open Cardinal CategoryTheory
+open _root_.Cardinal _root_.CategoryTheory
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- An ideal whose image in `L` is not contained in `q` has nonzero image along any ring map
 `L → L ⧸ q → R` whose second factor is injective. -/
@@ -272,3 +274,4 @@ end Criterion
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

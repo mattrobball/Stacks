@@ -25,6 +25,7 @@ image of `T` form a `k`-vector space of dimension at least `#ι`.
 * `Polynomial.card_le_finrank_pi_degreeLT_inf_range`: the lattice-point count.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 open Module Submodule Polynomial
@@ -180,3 +181,4 @@ theorem card_le_finrank_pi_degreeLT_inf_range (T T₂ : Matrix ι ι k[X]) {m : 
 end Polynomial
 
 end
+end Stacks

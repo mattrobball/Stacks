@@ -54,7 +54,7 @@ of isomorphisms: projecting `.hom` on both sides times out in the kernel.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
-open RingedSpaceModuleAdjunction 
+open _root_.Stacks.RingedSpaceModuleAdjunction
 open AlgebraicGeometry AlgebraicGeometry.RingedSpace
 open Stacks.ClosedImmersion Stacks.ClosedImmersion.AffineConormal
 open Stacks.ClosedImmersion.IdealSheafAffine
@@ -64,12 +64,12 @@ universe v u
 namespace ModuleCat
 
 /-- **Two equal morphisms of modules agree on every element.** -/
-theorem hom_apply_congr {R : Type u} [Ring R] {A B : ModuleCat.{v} R} {f g : A ⟶ B} (h : f = g)
+theorem _root_.Stacks.ModuleCat.hom_apply_congr {R : Type u} [Ring R] {A B : ModuleCat.{v} R} {f g : A ⟶ B} (h : f = g)
     (x : A) : f.hom x = g.hom x :=
   congrArg (fun k : A ⟶ B => k.hom x) h
 
 /-- **Composition of morphisms of modules on an element**, through the `hom` projection. -/
-theorem hom_comp_apply {R : Type u} [Ring R] {A B C : ModuleCat.{v} R} (f : A ⟶ B) (g : B ⟶ C)
+theorem _root_.Stacks.ModuleCat.hom_comp_apply {R : Type u} [Ring R] {A B C : ModuleCat.{v} R} (f : A ⟶ B) (g : B ⟶ C)
     (x : A) : (f ≫ g).hom x = g.hom (f.hom x) := rfl
 
 end ModuleCat
@@ -96,7 +96,7 @@ abbrev morphismRestrictShHom (i : Z ⟶ X) (V : X.Opens) :
 `X.toSheafedSpace.restrict V.isOpenEmbedding` rather than at `V.toScheme`. -/
 abbrev isoSpecRestrict (V : X.Opens) (hV : IsAffineOpen V) :
     X.toSheafedSpace.restrict V.isOpenEmbedding ≅ (Spec Γ(X, V)).toSheafedSpace :=
-  ringedSpaceIso hV.isoSpec
+  AlgebraicGeometry.RingedSpace.ringedSpaceIso hV.isoSpec
 
 /-- **`Z|_{i⁻¹V} ≅ Spec (Γ(X, V) ⧸ I)`, with its source spelled as a restriction.** The hypothesis
 of [Stacks Project, Tag 01R3] part (2) identifies `Z ∩ V` with `Spec (Γ(X, V) ⧸ I)` through
@@ -107,7 +107,7 @@ abbrev isoQuotRestrict (i : Z ⟶ X) (V : X.Opens) (I : Ideal Γ(X, V))
     (e : pullback i V.ι ≅ Spec (quotRing I)) :
     Z.toSheafedSpace.restrict ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding ≅
       (Spec (quotRing I)).toSheafedSpace :=
-  ringedSpaceIso ((pullbackRestrictIsoRestrict i V).symm ≪≫ e)
+  AlgebraicGeometry.RingedSpace.ringedSpaceIso ((pullbackRestrictIsoRestrict i V).symm ≪≫ e)
 
 /-- The affine square commutes: `i ∣_ V` followed by `V ≅ Spec Γ(X, V)` is
 `Z|_{i⁻¹V} ≅ Spec (Γ(X, V) ⧸ I)` followed by the closed immersion
@@ -121,8 +121,8 @@ theorem morphismRestrictShHom_comp_isoSpecRestrict (i : Z ⟶ X) (V : X.Opens)
 
 /-- The restriction of `i` to `i⁻¹V ⟶ V` is `Stacks.Immersion.morphismRestrictShHom i V`. -/
 theorem restrictHom_eq_morphismRestrictShHom (i : Z ⟶ X) (V : X.Opens) :
-    restrictHom i.toLRSHom.toShHom V = morphismRestrictShHom i V :=
-  restrictHom_eq_morphismRestrict i V
+    AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V = morphismRestrictShHom i V :=
+  AlgebraicGeometry.RingedSpace.restrictHom_eq_morphismRestrict i V
 
 /-! ### The conormal sheaf of a restriction of the immersion itself -/
 
@@ -130,10 +130,10 @@ theorem restrictHom_eq_morphismRestrictShHom (i : Z ⟶ X) (V : X.Opens) :
 of `X`, the conormal sheaf of `i` restricted to `i⁻¹V` is the conormal sheaf of the restricted
 morphism `i ∣_ V`. -/
 def conormalSheafSelfRestrictIso (i : Z ⟶ X) [IsImmersion i] (V : X.Opens) :
-    (moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).obj
+    (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).obj
         (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≅
       conormalSheaf (morphismRestrictShHom i V) :=
-  (moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).mapIso
+  (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).mapIso
       (conormalSheafSelfIso i).symm ≪≫
     restrictConormalSheafIso i.toLRSHom.toShHom V ≪≫
     eqToIso (congrArg (fun p => conormalSheaf p) (restrictHom_eq_morphismRestrictShHom i V))
@@ -141,7 +141,7 @@ def conormalSheafSelfRestrictIso (i : Z ⟶ X) [IsImmersion i] (V : X.Opens) :
 /-- **`Stacks.Immersion.conormalSheafSelfRestrictIso` as a morphism, right-associated.** -/
 theorem conormalSheafSelfRestrictIso_hom (i : Z ⟶ X) [IsImmersion i] (V : X.Opens) :
     (conormalSheafSelfRestrictIso i V).hom =
-      ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+      ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
           (conormalSheafSelfIso i).inv ≫ (restrictConormalSheafIso i.toLRSHom.toShHom V).hom) ≫
         eqToHom (congrArg (fun p => conormalSheaf p)
           (restrictHom_eq_morphismRestrictShHom i V)) :=
@@ -160,7 +160,7 @@ def ambientConormalSquareIso (i : Z ⟶ X) [IsImmersion i] (V : X.Opens) (hV : I
     (he : pullback.snd i V.ι ≫ hV.isoSpec.hom = e.hom ≫ quotImmersion Γ(X, V) I) :
     (modulePushforward (isoSpecRestrict V hV).hom).obj
         ((modulePushforward (morphismRestrictShHom i V)).obj
-          ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).obj
+          ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).obj
             (conormalSheaf i.liftCoborder.toLRSHom.toShHom))) ≅
       (modulePushforward (quotImmersion Γ(X, V) I).toLRSHom.toShHom).obj
         (conormalSheaf (quotImmersion Γ(X, V) I).toLRSHom.toShHom) :=
@@ -187,14 +187,14 @@ theorem ambientConormalSquareIso_eq (i : Z ⟶ X) [IsImmersion i] (V : X.Opens)
 
 /-- Restricting `Stacks.Immersion.conormalSheafSelfIso` and then its inverse does nothing. -/
 theorem moduleRestrict_conormalSheafSelfIso_cancel (i : Z ⟶ X) [IsImmersion i] (V : X.Opens) :
-    (moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+    (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
         (conormalSheafSelfIso i).hom ≫
-      ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+      ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
           (conormalSheafSelfIso i).inv ≫
         (restrictConormalSheafIso i.toLRSHom.toShHom V).hom) =
       (restrictConormalSheafIso i.toLRSHom.toShHom V).hom :=
   Iso.hom_inv_id_assoc (
-    (moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).mapIso
+    (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).mapIso
       (conormalSheafSelfIso i)) _
 
 /-- **The pullback of `Stacks.Immersion.conormalSheafSelfIso` is absorbed by
@@ -204,26 +204,26 @@ theorem modulePullbackRestrictIso_hom_app_conormalSheafSelfIso (i : Z ⟶ X) [Is
     (modulePullback (Z.toSheafedSpace.ofRestrict
           ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).map
             (conormalSheafSelfIso i).hom ≫
-        ((modulePullbackRestrictIso Z.toSheafedSpace
+        ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
               (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≫
-          ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+          ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
               (conormalSheafSelfIso i).inv ≫
             (restrictConormalSheafIso i.toLRSHom.toShHom V).hom)) =
-      (modulePullbackRestrictIso Z.toSheafedSpace
+      (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
           ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
             (conormalSheaf i.toLRSHom.toShHom) ≫
         (restrictConormalSheafIso i.toLRSHom.toShHom V).hom :=
   (Category.assoc _ _ _).symm.trans
     ((congrArg (fun z => z ≫ (
-      (moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+      (AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
         (conormalSheafSelfIso i).inv ≫
         (restrictConormalSheafIso i.toLRSHom.toShHom V).hom))
-      ((modulePullbackRestrictIso Z.toSheafedSpace
+      ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
         ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.naturality
           (conormalSheafSelfIso i).hom)).trans
       ((Category.assoc _ _ _).trans
-        (congrArg (fun z => (modulePullbackRestrictIso Z.toSheafedSpace
+        (congrArg (fun z => (AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
               (conormalSheaf i.toLRSHom.toShHom) ≫ z)
           (moduleRestrict_conormalSheafSelfIso_cancel i V))))
@@ -234,23 +234,23 @@ theorem pushforward_modulePullbackRestrictIso_hom_app_conormalSheafSelfIso (i : 
     [IsImmersion i] (V : X.Opens) :
     (modulePushforward (X.toSheafedSpace.ofRestrict
           V.isOpenEmbedding)).map
-        ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
+        ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
           ((modulePullback (Z.toSheafedSpace.ofRestrict
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).map
               (conormalSheafSelfIso i).hom)) ≫
       (modulePushforward (X.toSheafedSpace.ofRestrict
           V.isOpenEmbedding)).map
-        ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-          ((modulePullbackRestrictIso Z.toSheafedSpace
+        ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+          ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
                 (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≫
-            ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+            ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
                 (conormalSheafSelfIso i).inv ≫
               (restrictConormalSheafIso i.toLRSHom.toShHom V).hom))) =
     (modulePushforward (X.toSheafedSpace.ofRestrict
         V.isOpenEmbedding)).map
-      ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-        ((modulePullbackRestrictIso Z.toSheafedSpace
+      ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+        ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
               (conormalSheaf i.toLRSHom.toShHom) ≫
           (restrictConormalSheafIso i.toLRSHom.toShHom V).hom)) :=
@@ -258,8 +258,8 @@ theorem pushforward_modulePullbackRestrictIso_hom_app_conormalSheafSelfIso (i : 
       V.isOpenEmbedding)).map_comp _ _).symm.trans
     (congrArg (modulePushforward (X.toSheafedSpace.ofRestrict
         V.isOpenEmbedding)).map
-      (((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map_comp _ _).symm.trans
-        (congrArg (modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
+      (((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map_comp _ _).symm.trans
+        (congrArg (modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
           (modulePullbackRestrictIso_hom_app_conormalSheafSelfIso i V))))
 
 /-- Naturality of the unit of `ι_{i⁻¹V}^* ⊣ (ι_{i⁻¹V})_*` in its argument, pushed forward along
@@ -306,8 +306,8 @@ theorem modulePushforwardSquareIso_inv_app_conormalSheafSelfIso (i : Z ⟶ X) [I
             (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
             (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-            (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-            (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+            (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+            (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
           ((modulePullback (Z.toSheafedSpace.ofRestrict
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
               (conormalSheaf i.liftCoborder.toLRSHom.toShHom)) =
@@ -315,22 +315,22 @@ theorem modulePushforwardSquareIso_inv_app_conormalSheafSelfIso (i : Z ⟶ X) [I
             (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
             (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-            (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-            (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+            (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+            (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
           ((modulePullback (Z.toSheafedSpace.ofRestrict
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
               (conormalSheaf i.toLRSHom.toShHom)) ≫
         (modulePushforward (X.toSheafedSpace.ofRestrict
             V.isOpenEmbedding)).map
-          ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
+          ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
             ((modulePullback (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).map
                 (conormalSheafSelfIso i).hom)) := by
   have h := (modulePushforwardSquareIso
       (Z.toSheafedSpace.ofRestrict ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
       (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-      (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-      (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.naturality
+      (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+      (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.naturality
     ((modulePullback (Z.toSheafedSpace.ofRestrict
       ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).map
         (conormalSheafSelfIso i).hom)
@@ -352,18 +352,18 @@ theorem conormalSheafSelfIso_hom_comp_restrictConormalUnit (i : Z ⟶ X) [IsImme
               (Z.toSheafedSpace.ofRestrict
                 ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
               (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-              (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-              (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+              (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+              (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
             ((modulePullback (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
                 (conormalSheaf i.liftCoborder.toLRSHom.toShHom)) ≫
           (modulePushforward (X.toSheafedSpace.ofRestrict
             V.isOpenEmbedding)).map
-            ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-              ((modulePullbackRestrictIso Z.toSheafedSpace
+            ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+              ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
                   ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
                     (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≫
-                ((moduleRestrict Z.toSheafedSpace
+                ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace
                       ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
                     (conormalSheafSelfIso i).inv ≫
                   (restrictConormalSheafIso i.toLRSHom.toShHom V).hom))) =
@@ -376,15 +376,15 @@ theorem conormalSheafSelfIso_hom_comp_restrictConormalUnit (i : Z ⟶ X) [IsImme
               (Z.toSheafedSpace.ofRestrict
                 ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
               (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-              (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-              (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+              (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+              (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
             ((modulePullback (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
                 (conormalSheaf i.toLRSHom.toShHom)) ≫
           (modulePushforward (X.toSheafedSpace.ofRestrict
             V.isOpenEmbedding)).map
-            ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-              ((modulePullbackRestrictIso Z.toSheafedSpace
+            ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+              ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
                   ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
                     (conormalSheaf i.toLRSHom.toShHom) ≫
                 (restrictConormalSheafIso i.toLRSHom.toShHom V).hom)) :=
@@ -418,18 +418,18 @@ theorem canonicalConormalQuotientMap_comp_restrictConormal (i : Z ⟶ X) [IsImme
             (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
             (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-            (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-            (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+            (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+            (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
           ((modulePullback (Z.toSheafedSpace.ofRestrict
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
               (conormalSheaf i.liftCoborder.toLRSHom.toShHom)) ≫
         (modulePushforward (X.toSheafedSpace.ofRestrict
           V.isOpenEmbedding)).map
-          ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-            ((modulePullbackRestrictIso Z.toSheafedSpace
+          ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+            ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
                 ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
                   (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≫
-              ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+              ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
                   (conormalSheafSelfIso i).inv ≫
                 (restrictConormalSheafIso i.toLRSHom.toShHom V).hom))) =
       (modulePullbackPushforwardAdjunction i.toLRSHom.toShHom).unit.app
@@ -443,15 +443,15 @@ theorem canonicalConormalQuotientMap_comp_restrictConormal (i : Z ⟶ X) [IsImme
                 (Z.toSheafedSpace.ofRestrict
                   ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
                 (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-                (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-                (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+                (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+                (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
               ((modulePullback (Z.toSheafedSpace.ofRestrict
                 ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
                   (conormalSheaf i.toLRSHom.toShHom)) ≫
             (modulePushforward (X.toSheafedSpace.ofRestrict
               V.isOpenEmbedding)).map
-              ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-                ((modulePullbackRestrictIso Z.toSheafedSpace
+              ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+                ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
                     ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
                       (conormalSheaf i.toLRSHom.toShHom) ≫
                   (restrictConormalSheafIso i.toLRSHom.toShHom V).hom)) :=
@@ -485,29 +485,29 @@ theorem canonicalConormalQuotientMap_comp_restrictConormal_eq_unit (i : Z ⟶ X)
             (Z.toSheafedSpace.ofRestrict
               ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)
             (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)
-            (restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
-            (restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
+            (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V) i.toLRSHom.toShHom
+            (AlgebraicGeometry.RingedSpace.restrictHom_comp_ofRestrict i.toLRSHom.toShHom V)).inv.app
           ((modulePullback (Z.toSheafedSpace.ofRestrict
             ((Opens.map i.toLRSHom.toShHom.hom.base).obj V).isOpenEmbedding)).obj
               (conormalSheaf i.liftCoborder.toLRSHom.toShHom)) ≫
         (modulePushforward (X.toSheafedSpace.ofRestrict
           V.isOpenEmbedding)).map
-          ((modulePushforward (restrictHom i.toLRSHom.toShHom V)).map
-            ((modulePullbackRestrictIso Z.toSheafedSpace
+          ((modulePushforward (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).map
+            ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso Z.toSheafedSpace
                 ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).hom.app
                   (conormalSheaf i.liftCoborder.toLRSHom.toShHom) ≫
-              ((moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
+              ((AlgebraicGeometry.RingedSpace.moduleRestrict Z.toSheafedSpace ((Opens.map i.toLRSHom.toShHom.hom.base).obj V)).map
                   (conormalSheafSelfIso i).inv ≫
                 (restrictConormalSheafIso i.toLRSHom.toShHom V).hom))) =
       (modulePullbackPushforwardAdjunction (X.toSheafedSpace.ofRestrict
             V.isOpenEmbedding)).unit.app (idealSheaf i.toLRSHom.toShHom) ≫
         (modulePushforward (X.toSheafedSpace.ofRestrict V.isOpenEmbedding)).map
-          ((modulePullbackRestrictIso X.toSheafedSpace V).hom.app
+          ((AlgebraicGeometry.RingedSpace.modulePullbackRestrictIso X.toSheafedSpace V).hom.app
               (idealSheaf i.toLRSHom.toShHom) ≫
             (restrictIdealSheafIso i.toLRSHom.toShHom V).hom ≫
               (modulePullbackPushforwardAdjunction
-                (restrictHom i.toLRSHom.toShHom V)).unit.app
-                (idealSheaf (restrictHom i.toLRSHom.toShHom V))) :=
+                (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V)).unit.app
+                (idealSheaf (AlgebraicGeometry.RingedSpace.restrictHom i.toLRSHom.toShHom V))) :=
   (canonicalConormalQuotientMap_comp_restrictConormal i V).trans
     (restrictConormalSheafIso_comp_unit_scheme i V).symm
 

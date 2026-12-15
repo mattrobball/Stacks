@@ -103,7 +103,7 @@ needs are then established at those restatements, each in its own declaration.
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
+open CategoryTheory CategoryTheory.Limits _root_.Stacks.AlgebraicGeometry
 open Stacks.SheafOfModules.ExtensionByZero
 open Stacks.SheafOfModules.Tensor (sheafTensor tensorComplex sheafTensorBraiding)
 open Stacks.DerivedTensor.RingedSite (Modules)

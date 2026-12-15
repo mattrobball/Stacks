@@ -51,7 +51,7 @@ Chern class of a sum of classes of invertible modules by `2^n`: in the convoluti
 (1) turns the sum into, the factor contributed in degree `0` is `1` and the one contributed in
 degree `1` doubles, so every term of total degree `n` acquires exactly `2^n`. -/
 private theorem chernClass_sum_double_onLocallyFree {𝔄 : ChernSetup.{u, v, v₁, w} C S}
-    {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X} (hc : IsTotalChernClassOnLocallyFree 𝔄 c)
+    {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X} (hc : IsTotalChernClassOnLocallyFree 𝔄 c)
     (P : C) (k : ℕ) :
     ∀ (L M : Fin k → (S.obj P).Modules)
       (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
@@ -60,8 +60,8 @@ private theorem chernClass_sum_double_onLocallyFree {𝔄 : ChernSetup.{u, v, v�
         (S.obj P).ringCatSheaf.property (M j)),
       (∀ j, picardClassOf (S.obj P) (M j) (hM j) = 2 • picardClassOf (S.obj P) (L j) (hL j)) →
       ∀ n : ℕ,
-        c P (∑ j, VectorBundleKZero.classOf (S.obj P) (M j)) n =
-          (2 ^ n : ℕ) • c P (∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) n := by
+        c P (∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (M j)) n =
+          (2 ^ n : ℕ) • c P (∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n := by
   induction k with
   | zero =>
       intro L M _ _ _ n
@@ -90,12 +90,12 @@ whose defining property is `AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_
 counterpart, for the total Chern class, of
 `Stacks.WeilCohomology.IsChernCharacterOnLocallyFree.map_pull_kzero`. -/
 theorem IsTotalChernClassOnLocallyFree.pull_eq {𝔄 : SourceChernSetup.{u, v, v₁, w} C S}
-    {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c)
-    {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)) (n : ℕ) :
-    𝔄.pull f (c Y α n) = c X (VectorBundleKZero.pullbackRingHom (S.map f) α) n :=
-  hc.map_pull_kZero f (VectorBundleKZero.pullbackRingHom (S.map f)).toAddMonoidHom
-    (fun E hE => VectorBundleKZero.pullbackRingHom_classOf (S.map f) E
+    {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)) (n : ℕ) :
+    𝔄.pull f (c Y α n) = c X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α) n :=
+  hc.map_pull_kZero f (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f)).toAddMonoidHom
+    (fun E hE => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map f) E
       ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mpr hE)) α n
 
 /-! ### The two eigenvalue statements on all of `K₀(Vect(X))` -/
@@ -103,16 +103,16 @@ theorem IsTotalChernClassOnLocallyFree.pull_eq {𝔄 : SourceChernSetup.{u, v, v
 section
 
 variable {𝔄 : SourceChernSetup.{u, v, v₁, w} C S}
-  (ψ : ∀ X : C, VectorBundleKZero (S.obj X) →+* VectorBundleKZero (S.obj X))
+  (ψ : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) →+* AlgebraicGeometry.VectorBundleKZero (S.obj X))
 
 /-- Tag 0FIA at the class of a finite locally free module, for any rule `c` satisfying property
 (2) and the doubling of sums of classes of invertible modules: the splitting principle of Tag 0FI7
 handles constant rank, and the source's decomposition of `X` into the loci where the rank is
 constant handles the general case. -/
 private theorem secondAdams_classOf_of_sum
-    {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
-    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)) (n : ℕ),
-      𝔄.pull f (c Y α n) = c X (VectorBundleKZero.pullbackRingHom (S.map f) α) n)
+    {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)) (n : ℕ),
+      𝔄.pull f (c Y α n) = c X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α) n)
     (hsum : ∀ (P : C) (k : ℕ) (L M : Fin k → (S.obj P).Modules)
       (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
         (S.obj P).ringCatSheaf.property (L j))
@@ -120,36 +120,36 @@ private theorem secondAdams_classOf_of_sum
         (S.obj P).ringCatSheaf.property (M j)),
       (∀ j, picardClassOf (S.obj P) (M j) (hM j) = 2 • picardClassOf (S.obj P) (L j) (hL j)) →
       ∀ n : ℕ,
-        c P (∑ j, VectorBundleKZero.classOf (S.obj P) (M j)) n =
-          (2 ^ n : ℕ) • c P (∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) n)
-    (hψpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      VectorBundleKZero.pullbackRingHom (S.map f) (ψ Y α) =
-        ψ X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+        c P (∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (M j)) n =
+          (2 ^ n : ℕ) • c P (∑ j, AlgebraicGeometry.VectorBundleKZero.classOf (S.obj P) (L j)) n)
+    (hψpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) (ψ Y α) =
+        ψ X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
     (hψinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
       ∃ (M : (S.obj X).Modules) (hM : AlgebraicGeometry.SheafOfModules.IsInvertible
         (S.obj X).presheaf (S.obj X).ringCatSheaf.property M),
-        ψ X (VectorBundleKZero.classOf (S.obj X) L) =
-            VectorBundleKZero.classOf (S.obj X) M ∧
+        ψ X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
+            AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M ∧
           picardClassOf (S.obj X) M hM = 2 • picardClassOf (S.obj X) L hL)
     (X : C) (E : (S.obj X).Modules)
     (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       (R := (S.obj X).ringCatSheaf) E) (n : ℕ) :
-    c X (ψ X (VectorBundleKZero.classOf (S.obj X) E)) n =
-      (2 ^ n : ℕ) • c X (VectorBundleKZero.classOf (S.obj X) E) n := by
+    c X (ψ X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)) n =
+      (2 ^ n : ℕ) • c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n := by
   classical
   have rank (X : C) (E : (S.obj X).Modules) (r : ℕ)
       (hE : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r) :
-      c X (ψ X (VectorBundleKZero.classOf (S.obj X) E)) n =
-        (2 ^ n : ℕ) • c X (VectorBundleKZero.classOf (S.obj X) E) n := by
+      c X (ψ X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)) n =
+        (2 ^ n : ℕ) • c X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n := by
     obtain ⟨P, p, -, hinj, hfil⟩ :=
       𝔄.exists_injective_hasInvertibleFiltration X Unit (fun _ => E) (fun _ => r) fun _ => hE
     obtain ⟨-, L, hL, hsumL⟩ := (hfil ()).exists_classOf_eq_sum
     choose M hM hψM hpic using fun j => hψinv P (L j) (hL j)
     refine hinj ?_
     rw [map_nsmul, hpull p _ n, hpull p _ n, hψpull p _,
-      VectorBundleKZero.pullbackRingHom_classOf (S.map p) E
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map p) E
         ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mpr
           hE.isFiniteLocallyFree),
       hsumL, map_sum, Finset.sum_congr rfl fun j _ => hψM j]
@@ -157,7 +157,7 @@ private theorem secondAdams_classOf_of_sum
   refine 𝔄.eq_of_pull_constantRank X Unit inferInstance (fun _ => E) (fun _ => hE) _ _ ?_
   intro Z g _ m hm
   rw [hpull g _ n, map_nsmul, hpull g _ n, hψpull g _,
-    VectorBundleKZero.pullbackRingHom_classOf (S.map g) E
+    AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map g) E
       ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry E).mpr hE)]
   exact rank Z _ (m ()) (hm ())
 
@@ -189,20 +189,20 @@ constructed `AlgebraicGeometry.VectorBundleKZero.pullbackRingHom`; see the modul
   Pic, where addition is the tensor product by Tag 01CX \
   (picardClassOf_tensorObjRingedSpace)"]
 theorem chernClass_secondAdams_kZero
-    {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c)
-    (hψpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      VectorBundleKZero.pullbackRingHom (S.map f) (ψ Y α) =
-        ψ X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+    (hψpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) (ψ Y α) =
+        ψ X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
     (hψinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
       ∃ (M : (S.obj X).Modules) (hM : AlgebraicGeometry.SheafOfModules.IsInvertible
         (S.obj X).presheaf (S.obj X).ringCatSheaf.property M),
-        ψ X (VectorBundleKZero.classOf (S.obj X) L) =
-            VectorBundleKZero.classOf (S.obj X) M ∧
+        ψ X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
+            AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M ∧
           picardClassOf (S.obj X) M hM = 2 • picardClassOf (S.obj X) L hL)
-    (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
+    (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     c X (ψ X α) n = (2 ^ n : ℕ) • c X α n := by
   classical
   refine eq_of_convolutive_of_eq_classOf (c := fun a k => c X (ψ X a) k)
@@ -222,7 +222,7 @@ theorem chernClass_secondAdams_kZero
         (R := (S.obj X).ringCatSheaf) M
     · exact secondAdams_classOf_of_sum ψ (fun f a m => hc.pull_eq f a m)
         (chernClass_sum_double_onLocallyFree hc) hψpull hψinv X M hM k
-    · rw [VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M fun h =>
+    · rw [AlgebraicGeometry.VectorBundleKZero.classOf_eq_zero_of_not_isFiniteLocallyFree M fun h =>
           hM ((Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry M).mp h),
         map_zero, hc.map_zero]
       rcases eq_or_ne k 0 with rfl | hk
@@ -256,27 +256,27 @@ constructed `AlgebraicGeometry.VectorBundleKZero.pullbackRingHom`; see the modul
   read in Pic, \
   where addition is the tensor product by Tag 01CX (picardClassOf_tensorObjRingedSpace)"]
 theorem chernCharacter_secondAdams_kZero [∀ X : C, Algebra ℚ (𝔄.A X)]
-    {ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hch : IsChernCharacterOnLocallyFree 𝔄.toChernSetup ch)
-    (hψpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y)),
-      VectorBundleKZero.pullbackRingHom (S.map f) (ψ Y α) =
-        ψ X (VectorBundleKZero.pullbackRingHom (S.map f) α))
+    (hψpull : ∀ {X Y : C} (f : X ⟶ Y) (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)),
+      AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) (ψ Y α) =
+        ψ X (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α))
     (hψinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
         (S.obj X).ringCatSheaf.property L),
       ∃ (M : (S.obj X).Modules) (hM : AlgebraicGeometry.SheafOfModules.IsInvertible
         (S.obj X).presheaf (S.obj X).ringCatSheaf.property M),
-        ψ X (VectorBundleKZero.classOf (S.obj X) L) =
-            VectorBundleKZero.classOf (S.obj X) M ∧
+        ψ X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
+            AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M ∧
           picardClassOf (S.obj X) M hM = 2 • picardClassOf (S.obj X) L hL)
-    (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
+    (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
     ch X (ψ X α) n = (2 ^ n : ℕ) • ch X α n := by
   have hhom : (hch.componentHom X n).comp (ψ X).toAddMonoidHom =
       (AddMonoidHom.mk' (fun a : 𝔄.A X => (2 ^ n : ℕ) • a)
         fun a b => smul_add ((2 : ℕ) ^ n) a b).comp (hch.componentHom X n) := by
-    refine VectorBundleKZero.addHom_ext fun E hE => ?_
-    change ch X (ψ X (VectorBundleKZero.classOf (S.obj X) E)) n =
-      (2 ^ n : ℕ) • ch X (VectorBundleKZero.classOf (S.obj X) E) n
+    refine AlgebraicGeometry.VectorBundleKZero.addHom_ext fun E hE => ?_
+    change ch X (ψ X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E)) n =
+      (2 ^ n : ℕ) • ch X (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) E) n
     exact secondAdams_classOf_of_sum ψ (fun f a m => hch.map_pull_kzero f a m)
       (fun P k L M hL hM hpic n => by
         rw [hch.map_sum P Finset.univ _ n, hch.map_sum P Finset.univ _ n, Finset.smul_sum]
@@ -293,21 +293,21 @@ end
 section Constructed
 
 variable {𝔄 : SourceChernSetup.{u, v, v₁, w} C S}
-  (hsq : ∀ X : C, VectorBundleKZero.SquarePowersData (S.obj X))
+  (hsq : ∀ X : C, AlgebraicGeometry.VectorBundleKZero.SquarePowersData (S.obj X))
 
 /-- `AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom` commutes with the pullback of
 `K₀(Vect(-))`: the third clause of Tag 0FEJ, at the constructed pullback. -/
 theorem secondAdamsRingHom_pullback {X Y : C} (f : X ⟶ Y)
-    (α : VectorBundleKZero (S.obj Y)) :
-    VectorBundleKZero.pullbackRingHom (S.map f)
-        (VectorBundleKZero.secondAdamsRingHom (hsq Y) α) =
-      VectorBundleKZero.secondAdamsRingHom (hsq X)
-        (VectorBundleKZero.pullbackRingHom (S.map f) α) := by
-  simp only [VectorBundleKZero.secondAdamsRingHom_apply]
-  exact (VectorBundleKZero.secondAdamsAddHom_pullback (S.map f) (hsq X) (hsq Y)
-    (VectorBundleKZero.pullbackRingHom (S.map f))
-    (fun E hE => VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
-    (fun E hE => VectorBundleKZero.isFiniteLocallyFree_pullback (S.map f) E hE) α).symm
+    (α : AlgebraicGeometry.VectorBundleKZero (S.obj Y)) :
+    AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f)
+        (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq Y) α) =
+      AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq X)
+        (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f) α) := by
+  simp only [AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_apply]
+  exact (AlgebraicGeometry.VectorBundleKZero.secondAdamsAddHom_pullback (S.map f) (hsq X) (hsq Y)
+    (AlgebraicGeometry.VectorBundleKZero.pullbackRingHom (S.map f))
+    (fun E hE => AlgebraicGeometry.VectorBundleKZero.pullbackRingHom_classOf (S.map f) E hE)
+    (fun E hE => AlgebraicGeometry.VectorBundleKZero.isFiniteLocallyFree_pullback (S.map f) E hE) α).symm
 
 /-- `AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom` sends the class of an invertible
 module `ℒ` to the class of an invertible module whose class in `Pic` is twice that of `ℒ`: the
@@ -317,17 +317,17 @@ theorem secondAdamsRingHom_classOf_invertible (X : C) (L : (S.obj X).Modules)
       (S.obj X).ringCatSheaf.property L) :
     ∃ (M : (S.obj X).Modules) (hM : AlgebraicGeometry.SheafOfModules.IsInvertible
       (S.obj X).presheaf (S.obj X).ringCatSheaf.property M),
-      VectorBundleKZero.secondAdamsRingHom (hsq X)
-            (VectorBundleKZero.classOf (S.obj X) L) =
-          VectorBundleKZero.classOf (S.obj X) M ∧
+      AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq X)
+            (AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) L) =
+          AlgebraicGeometry.VectorBundleKZero.classOf (S.obj X) M ∧
         picardClassOf (S.obj X) M hM = 2 • picardClassOf (S.obj X) L hL := by
   have : Stacks.SheafOfModules.IsInvertible (S.obj X).sheaf.obj
       (S.obj X).ringCatSheaf.property L :=
     (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible _ _ _).mpr hL
-  refine ⟨Scheme.Modules.tensorObjRingedSpace (S.obj X) L L,
+  refine ⟨AlgebraicGeometry.Scheme.Modules.tensorObjRingedSpace (S.obj X) L L,
     isInvertible_tensorObjRingedSpace L L hL hL, ?_, ?_⟩
-  · rw [VectorBundleKZero.secondAdamsRingHom_apply]
-    exact VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible (hsq X) L
+  · rw [AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom_apply]
+    exact AlgebraicGeometry.VectorBundleKZero.secondAdamsAddHom_classOf_isInvertible (hsq X) L
   · rw [picardClassOf_tensorObjRingedSpace L L hL hL
       (isInvertible_tensorObjRingedSpace L L hL hL), two_nsmul]
 
@@ -337,11 +337,11 @@ general statement `Stacks.WeilCohomology.chernClass_secondAdams_kZero` at
 `Stacks.WeilCohomology.secondAdamsRingHom_pullback` and
 `secondAdamsRingHom_classOf_invertible`. -/
 theorem chernClass_secondAdams_secondAdamsRingHom
-    {c : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {c : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hc : IsTotalChernClassOnLocallyFree 𝔄.toChernSetup c)
-    (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
-    c X (VectorBundleKZero.secondAdamsRingHom (hsq X) α) n = (2 ^ n : ℕ) • c X α n :=
-  chernClass_secondAdams_kZero (fun Z => VectorBundleKZero.secondAdamsRingHom (hsq Z)) hc
+    (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
+    c X (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq X) α) n = (2 ^ n : ℕ) • c X α n :=
+  chernClass_secondAdams_kZero (fun Z => AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq Z)) hc
     (fun f a => secondAdamsRingHom_pullback hsq f a)
     (fun Z L hL => secondAdamsRingHom_classOf_invertible hsq Z L hL) X α n
 
@@ -349,11 +349,11 @@ theorem chernClass_secondAdams_secondAdamsRingHom
 general statement `Stacks.WeilCohomology.chernCharacter_secondAdams_kZero` at
 `AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom`. -/
 theorem chernCharacter_secondAdams_secondAdamsRingHom [∀ X : C, Algebra ℚ (𝔄.A X)]
-    {ch : ∀ X : C, VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
+    {ch : ∀ X : C, AlgebraicGeometry.VectorBundleKZero (S.obj X) → ℕ → 𝔄.A X}
     (hch : IsChernCharacterOnLocallyFree 𝔄.toChernSetup ch)
-    (X : C) (α : VectorBundleKZero (S.obj X)) (n : ℕ) :
-    ch X (VectorBundleKZero.secondAdamsRingHom (hsq X) α) n = (2 ^ n : ℕ) • ch X α n :=
-  chernCharacter_secondAdams_kZero (fun Z => VectorBundleKZero.secondAdamsRingHom (hsq Z)) hch
+    (X : C) (α : AlgebraicGeometry.VectorBundleKZero (S.obj X)) (n : ℕ) :
+    ch X (AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq X) α) n = (2 ^ n : ℕ) • ch X α n :=
+  chernCharacter_secondAdams_kZero (fun Z => AlgebraicGeometry.VectorBundleKZero.secondAdamsRingHom (hsq Z)) hch
     (fun f a => secondAdamsRingHom_pullback hsq f a)
     (fun Z L hL => secondAdamsRingHom_classOf_invertible hsq Z L hL) X α n
 

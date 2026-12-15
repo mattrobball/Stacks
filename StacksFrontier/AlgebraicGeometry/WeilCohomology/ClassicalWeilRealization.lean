@@ -62,7 +62,7 @@ theorem ClassicalWeilCohomologyTheory.exists_classicalMotiveRealization
     ∃ R : ClassicalMotiveRealization k F,
       Nonempty (T.toPre.toPoincarePairingSetup.MotiveComparison R.G) := by
   let E := T.motiveComparison
-  let : BraidedCategory (GradedObject ℤ (ModuleCat.{v} F)) := GradedObject.koszulBraidedCategory
+  let : BraidedCategory (GradedObject ℤ (ModuleCat.{v} F)) := CategoryTheory.GradedObject.koszulBraidedCategory
   let hbr : T.motiveFunctor.Braided := WeilData.motiveFunctorBraided _ _ _
   exact ⟨{ G := T.motiveFunctor
            braided := hbr

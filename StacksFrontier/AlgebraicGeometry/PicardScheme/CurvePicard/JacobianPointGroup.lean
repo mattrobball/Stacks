@@ -59,15 +59,15 @@ theorem classEuler_schemePullbackClass_of_isPullback
     (y : Stacks.Picard.ofScheme Z) :
     classEuler f' (Stacks.Picard.schemePullbackClass g' y) = classEuler fZ y := by
   obtain ⟨e⟩ := nonempty_rep_schemePullbackClass_iso g' y
-  simp only [classEuler, finrank_cohomologyOverField_eq_of_iso k' f' e,
-    finrank_cohomologyOverField_baseChange_field k k' g' f' fZ h]
+  simp only [classEuler, AlgebraicGeometry.finrank_cohomologyOverField_eq_of_iso k' f' e,
+    AlgebraicGeometry.finrank_cohomologyOverField_baseChange_field k k' g' f' fZ h]
 
 /-- The degree of a Picard class is the difference of its Euler characteristic and that of `0`. -/
 private theorem classEuler_sub_zero_eq_picardDegree {K : Type u} [Field K] {Z : Scheme.{u}}
-    (fZ : Z ⟶ Spec (.of K)) [IsProper fZ] [IsCurve K fZ] (hdim : topologicalKrullDim Z ≤ 1)
+    (fZ : Z ⟶ Spec (.of K)) [IsProper fZ] [AlgebraicGeometry.IsCurve K fZ] (hdim : topologicalKrullDim Z ≤ 1)
     (y : Stacks.Picard.ofScheme Z) :
     classEuler fZ y - classEuler fZ 0 =
-      picardDegree K fZ hdim (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace y) := by
+      AlgebraicGeometry.picardDegree K fZ hdim (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace y) := by
   have h1 := classEuler_sub_eq_picardDegree fZ hdim y
   have h2 := classEuler_sub_eq_picardDegree fZ hdim 0
   rw [map_zero, map_zero] at h2
@@ -77,12 +77,12 @@ private theorem classEuler_sub_zero_eq_picardDegree {K : Type u} [Field K] {Z : 
 field.** -/
 theorem picardDegree_schemePullbackClass_of_isPullback
     (h : IsPullback g' f' fZ (Spec.map (CommRingCat.ofHom (algebraMap k k'))))
-    [IsProper fZ] [IsCurve k fZ] [IsProper f'] [IsCurve k' f']
+    [IsProper fZ] [AlgebraicGeometry.IsCurve k fZ] [IsProper f'] [AlgebraicGeometry.IsCurve k' f']
     (hdim : topologicalKrullDim Z ≤ 1) (hdim' : topologicalKrullDim Z' ≤ 1)
     (y : Stacks.Picard.ofScheme Z) :
-    picardDegree k' f' hdim' (Stacks.GluePicard.picardModelAddEquiv Z'.toRingedSpace
+    AlgebraicGeometry.picardDegree k' f' hdim' (Stacks.GluePicard.picardModelAddEquiv Z'.toRingedSpace
         (Stacks.Picard.schemePullbackClass g' y)) =
-      picardDegree k fZ hdim (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace y) := by
+      AlgebraicGeometry.picardDegree k fZ hdim (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace y) := by
   have h1 := classEuler_sub_zero_eq_picardDegree f' hdim' (Stacks.Picard.schemePullbackClass g' y)
   have h3 := classEuler_sub_zero_eq_picardDegree fZ hdim y
   have e1 := classEuler_schemePullbackClass_of_isPullback h y
@@ -205,18 +205,18 @@ namespace AlgebraicGeometry
 
 /-- **Pullback of line bundles** `Pic(Z) ⟶ Pic(Z')` along `g : Z' ⟶ Z`, in the spelling
 `AlgebraicGeometry.schemePicard` of `Pic`. -/
-def schemePicardPullbackHom {Z Z' : Scheme.{u}} (g : Z' ⟶ Z) : schemePicard Z →+ schemePicard Z' :=
+def _root_.Stacks.AlgebraicGeometry.schemePicardPullbackHom {Z Z' : Scheme.{u}} (g : Z' ⟶ Z) : Stacks.AlgebraicGeometry.schemePicard Z →+ Stacks.AlgebraicGeometry.schemePicard Z' :=
   ((Stacks.GluePicard.picardModelAddEquiv Z'.toRingedSpace).toAddMonoidHom.comp
     (Stacks.Picard.schemePullbackClassHom g)).comp
     (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace).symm.toAddMonoidHom
 
 /-- Pullback of line bundles is computed on the class of the pullback of a representative. -/
-theorem schemePicardPullbackHom_picardModelAddEquiv {Z Z' : Scheme.{u}} (g : Z' ⟶ Z)
+theorem _root_.Stacks.AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv {Z Z' : Scheme.{u}} (g : Z' ⟶ Z)
     (y : Stacks.Picard.ofScheme Z) :
-    schemePicardPullbackHom g (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace y) =
+    Stacks.AlgebraicGeometry.schemePicardPullbackHom g (Stacks.GluePicard.picardModelAddEquiv Z.toRingedSpace y) =
       Stacks.GluePicard.picardModelAddEquiv Z'.toRingedSpace
         (Stacks.Picard.schemePullbackClass g y) := by
-  simp [schemePicardPullbackHom]
+  simp [Stacks.AlgebraicGeometry.schemePicardPullbackHom]
 
 end AlgebraicGeometry
 
@@ -224,19 +224,19 @@ namespace Stacks.PicardCurve
 
 variable {k k' : Type u} [Field k] [Field k'] {Z Z' : Scheme.{u}}
   {f' : Z' ⟶ Spec (.of k')} {fZ : Z ⟶ Spec (.of k)} [IsProper fZ] [IsProper f']
-  [IsCurve k fZ] [IsCurve k' f']
+  [AlgebraicGeometry.IsCurve k fZ] [AlgebraicGeometry.IsCurve k' f']
   {hdim : topologicalKrullDim Z ≤ 1} {hdim' : topologicalKrullDim Z' ≤ 1}
 
 /-- An additive equivalence of Picard groups of proper curves preserving degrees restricts to
 the degree-zero subgroups. -/
-def picardDegreeZeroAddEquivOfDegree (e : schemePicard Z ≃+ schemePicard Z')
-    (he : ∀ x, picardDegree k' f' hdim' (e x) = picardDegree k fZ hdim x) :
-    picardDegreeZero k fZ hdim ≃+ picardDegreeZero k' f' hdim' where
-  toFun x := ⟨e x, (mem_picardDegreeZero_iff _ _ _ _).2
-    ((he x).trans ((mem_picardDegreeZero_iff _ _ _ _).1 x.property))⟩
-  invFun y := ⟨e.symm y, (mem_picardDegreeZero_iff _ _ _ _).2 (by
+def picardDegreeZeroAddEquivOfDegree (e : AlgebraicGeometry.schemePicard Z ≃+ AlgebraicGeometry.schemePicard Z')
+    (he : ∀ x, AlgebraicGeometry.picardDegree k' f' hdim' (e x) = AlgebraicGeometry.picardDegree k fZ hdim x) :
+    AlgebraicGeometry.picardDegreeZero k fZ hdim ≃+ AlgebraicGeometry.picardDegreeZero k' f' hdim' where
+  toFun x := ⟨e x, (AlgebraicGeometry.mem_picardDegreeZero_iff _ _ _ _).2
+    ((he x).trans ((AlgebraicGeometry.mem_picardDegreeZero_iff _ _ _ _).1 x.property))⟩
+  invFun y := ⟨e.symm y, (AlgebraicGeometry.mem_picardDegreeZero_iff _ _ _ _).2 (by
     rw [← he, e.apply_symm_apply]
-    exact (mem_picardDegreeZero_iff _ _ _ _).1 y.property)⟩
+    exact (AlgebraicGeometry.mem_picardDegreeZero_iff _ _ _ _).1 y.property)⟩
   left_inv x := Subtype.ext (e.symm_apply_apply x.val)
   right_inv y := Subtype.ext (e.apply_symm_apply y.val)
   map_add' x y := Subtype.ext (map_add e x.val y.val)
@@ -247,11 +247,11 @@ end Stacks.PicardCurve
 
 namespace Stacks.PicardFunctor
 
-variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
+variable {k : Type u} [Field k] (B : AlgebraicGeometry.BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.Contains X)
   (hk : B.Contains (Spec (.of k))) (f : B.obj hX ⟶ B.obj hk)
-  [IsCurve k (B.inclusion.map f)] [GeometricallyIrreducible (B.inclusion.map f)]
+  [AlgebraicGeometry.IsCurve k (B.inclusion.map f)] [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)]
   [Smooth (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
-  [IsProjectiveVariety k (B.inclusion.map f)]
+  [AlgebraicGeometry.IsProjectiveVariety k (B.inclusion.map f)]
   (σ : Spec (.of k) ⟶ X) (hσ : σ ≫ B.inclusion.map f = 𝟙 _)
   [(picardFunctor B hX hk f).IsRepresentable]
   (K : Type u) [Field K] [Algebra k K] (hK : B.Contains (Spec (.of K)))
@@ -259,7 +259,7 @@ variable {k : Type u} [Field k] (B : BigFppfSite.{u}) {X : Scheme.{u}} (hX : B.C
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts in
 /-- **Morphisms of test schemes into `Pic^0_{X/k}` are degree-zero points of the Picard
 functor**, as groups. -/
-def degreeZeroHomAddEquiv (T : BigFppfOver B (Spec (.of k)) hk) :
+def degreeZeroHomAddEquiv (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     letI := jacobianGrpObj B hX hk f σ hσ
     Additive (T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0) ≃+
       degreeZeroAddSubgroup B hX hk f σ hσ T :=
@@ -281,7 +281,7 @@ def degreeZeroHomAddEquiv (T : BigFppfOver B (Spec (.of k)) hk) :
 
 attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts in
 /-- The identification of morphisms into `Pic^0_{X/k}` with degree-zero points is natural. -/
-theorem degreeZeroHomAddEquiv_comp {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
+theorem degreeZeroHomAddEquiv_comp {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
     (ψ : T ⟶ picardSchemeDegreeComponent B hX hk f σ hσ 0) :
     letI := jacobianGrpObj B hX hk f σ hσ
     degreeZeroHomAddEquiv B hX hk f σ hσ T' (Additive.ofMul (g ≫ ψ)) =
@@ -293,12 +293,12 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
   Functor.Monoidal.ofChosenFiniteProducts in
 /-- **Morphisms from a test scheme to the Jacobian over `k` are morphisms to `Pic^0` in the
 site**, as groups: the comparison functor is fully faithful and monoidal. -/
-def jacobianHomAddEquiv (T : BigFppfOver B (Spec (.of k)) hk) :
+def jacobianHomAddEquiv (T : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk) :
     Additive ((Over.post (X := B.obj hk) B.inclusion).obj T ⟶ (jacobianGrp B hX hk f σ hσ).X) ≃+
       degreeZeroAddSubgroup B hX hk f σ hσ T :=
-  haveI := preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  haveI := AlgebraicGeometry.preservesFiniteProducts_overPost_bigFppfInclusion B (Spec (.of k)) hk
   letI := jacobianGrpObj B hX hk f σ hσ
-  ((fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).homMulEquiv
+  ((AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk).homMulEquiv
     (X := T) (M := picardSchemeDegreeComponent B hX hk f σ hσ 0)).symm.toAdditive.trans
     (degreeZeroHomAddEquiv B hX hk f σ hσ T)
 
@@ -306,13 +306,13 @@ attribute [local instance] CartesianMonoidalCategory.ofHasFiniteProducts
   Functor.Monoidal.ofChosenFiniteProducts in
 /-- The identification of morphisms into the Jacobian with degree-zero points is natural in the
 test scheme. -/
-theorem jacobianHomAddEquiv_comp {T T' : BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
+theorem jacobianHomAddEquiv_comp {T T' : AlgebraicGeometry.BigFppfOver B (Spec (.of k)) hk} (g : T' ⟶ T)
     (ψ : (Over.post (X := B.obj hk) B.inclusion).obj T ⟶
       (Over.post (X := B.obj hk) B.inclusion).obj (picardSchemeDegreeComponent B hX hk f σ hσ 0)) :
     jacobianHomAddEquiv B hX hk f σ hσ T'
         (Additive.ofMul ((Over.post (X := B.obj hk) B.inclusion).map g ≫ ψ)) =
       degreeZeroMap B hX hk f σ hσ g (jacobianHomAddEquiv B hX hk f σ hσ T (Additive.ofMul ψ)) := by
-  let hF := fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk
+  let hF := AlgebraicGeometry.fullyFaithful_overPost_bigFppfInclusion B (Spec (.of k)) hk
   have hpre : hF.preimage ((Over.post (X := B.obj hk) B.inclusion).map g ≫ ψ) =
       g ≫ hF.preimage ψ :=
     hF.map_injective (by rw [hF.map_preimage, Functor.map_comp, hF.map_preimage])
@@ -329,7 +329,7 @@ def jacobianFieldPointsAddEquiv :
     Additive (𝟙_ (Over (Spec (.of K))) ⟶
       (Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap k K)))).obj
         (jacobianGrp B hX hk f σ hσ).X) ≃+
-      picardDegreeZero K (fieldCurve B hX hk f K hK)
+      AlgebraicGeometry.picardDegreeZero K (fieldCurve B hX hk f K hK)
         (topologicalKrullDim_fieldCurve_le B hX hk f K hK) :=
   (Stacks.Groupoids.fieldPointsMulEquiv K (jacobianGrp B hX hk f σ hσ).X).symm.toAdditive.trans
     ((jacobianHomAddEquiv B hX hk f σ hσ (fieldObj B hk K hK)).trans
@@ -338,7 +338,7 @@ def jacobianFieldPointsAddEquiv :
 /-- `J(k) ≃+ Pic^0(X_k)`, for `X_k = X ×_k Spec k`. -/
 def jacobianPointsAddEquivFieldSelf :
     Additive (𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X) ≃+
-      picardDegreeZero k (fieldCurve B hX hk f k hk)
+      AlgebraicGeometry.picardDegreeZero k (fieldCurve B hX hk f k hk)
         (topologicalKrullDim_fieldCurve_le B hX hk f k hk) :=
   (Stacks.Groupoids.selfFieldPointsMulEquiv (jacobianGrp B hX hk f σ hσ).X).toAdditive.trans
     ((jacobianHomAddEquiv B hX hk f σ hσ (fieldObj B hk k hk)).trans
@@ -361,8 +361,8 @@ def fieldSelfIso : baseChange B hX hk f (fieldObj B hk k hk) ≅ B.inclusion.obj
 /-- **`Pic^0(X) ≃+ Pic^0(X_k)`**, pulling back along `X_k ≅ X`: the degree is unchanged by the
 ground field extension `k/k`. -/
 def picardDegreeZeroFieldSelfAddEquiv (hdim : topologicalKrullDim X ≤ 1) :
-    picardDegreeZero k (B.inclusion.map f) hdim ≃+
-      picardDegreeZero k (fieldCurve B hX hk f k hk)
+    AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f) hdim ≃+
+      AlgebraicGeometry.picardDegreeZero k (fieldCurve B hX hk f k hk)
         (topologicalKrullDim_fieldCurve_le B hX hk f k hk) :=
   Stacks.PicardCurve.picardDegreeZeroAddEquivOfDegree
     ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm.trans
@@ -373,13 +373,13 @@ def picardDegreeZeroFieldSelfAddEquiv (hdim : topologicalKrullDim X ≤ 1) :
       (isPullback_fieldCurve B hX hk f k hk) hdim
       (topologicalKrullDim_fieldCurve_le B hX hk f k hk)
       ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm x)).trans
-        (congrArg (picardDegree k (B.inclusion.map f) hdim) (AddEquiv.apply_symm_apply _ x)))
+        (congrArg (AlgebraicGeometry.picardDegree k (B.inclusion.map f) hdim) (AddEquiv.apply_symm_apply _ x)))
 
 /-- **`J(k) ≃+ Pic^0(X)`**: the group of rational points of the Jacobian is the degree-zero
 Picard group of `X`. -/
 def jacobianPointsAddEquiv (hdim : topologicalKrullDim X ≤ 1) :
     Additive (𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X) ≃+
-      picardDegreeZero k (B.inclusion.map f) hdim :=
+      AlgebraicGeometry.picardDegreeZero k (B.inclusion.map f) hdim :=
   (jacobianPointsAddEquivFieldSelf B hX hk f σ hσ).trans
     (picardDegreeZeroFieldSelfAddEquiv B hX hk f hdim).symm
 
@@ -405,7 +405,7 @@ theorem fieldStructureHom_eq_comp :
   exact ((congrArg (fun g => Spec.map (CommRingCat.ofHom (algebraMap k K)) ≫ g)
     Stacks.Groupoids.specMap_algebraMap_self).trans (Category.comp_id _)).symm
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] in
 /-- `Pic_{X/k}(Spec K) ≅ Pic(X_K)` sends the image of a class of `Pic(X_K)` to that class. -/
 theorem picardFieldAddEquiv_toPicardFunctorHom (z : picardAt B hX hk f (fieldObj B hk K hK)) :
@@ -416,7 +416,7 @@ theorem picardFieldAddEquiv_toPicardFunctorHom (z : picardAt B hX hk f (fieldObj
   exact congrArg _ ((picardAddEquivOfSubsingleton B hX hk f σ hσ
     (isIso_c_of_isCurve B hX hk f σ hσ) (fieldObj B hk K hK)).symm_apply_apply z)
 
-omit [GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
+omit [AlgebraicGeometry.GeometricallyIrreducible (B.inclusion.map f)] [IsProper (B.inclusion.map f)]
   [(picardFunctor B hX hk f).IsRepresentable] in
 /-- **Restriction of points of the Picard functor along `Spec K ⟶ Spec L` is pullback of line
 bundles along `X_K ⟶ X_L`.** -/
@@ -424,12 +424,12 @@ theorem picardFieldAddEquiv_map (L : Type u) [Field L] [Algebra k L]
     (hL : B.Contains (Spec (.of L))) (g : fieldObj B hk K hK ⟶ fieldObj B hk L hL)
     (ξ : (picardFunctor B hX hk f).obj (op (fieldObj B hk L hL))) :
     picardFieldAddEquiv B hX hk f σ hσ K hK ((picardFunctor B hX hk f).map g.op ξ) =
-      schemePicardPullbackHom (baseChangeMap B hX hk f g)
+      AlgebraicGeometry.schemePicardPullbackHom (baseChangeMap B hX hk f g)
         (picardFieldAddEquiv B hX hk f σ hσ L hL ξ) := by
   obtain ⟨z, rfl⟩ := (bijective_toPicardFunctorHom_of_subsingleton B hX hk f σ hσ
     (isIso_c_of_isCurve B hX hk f σ hσ) (fieldObj B hk L hL)).2 ξ
   rw [picardFunctor_map_toPicardFunctorHom, picardFieldAddEquiv_toPicardFunctorHom,
-    picardFieldAddEquiv_toPicardFunctorHom, schemePicardPullbackHom_picardModelAddEquiv]
+    picardFieldAddEquiv_toPicardFunctorHom, AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv]
 
 /-- **The compatibility square** of the identifications `J(k) ≃+ Pic^0(X)` and
 `J_K(K) ≃+ Pic^0(X_K)` with base change of points (`Stacks.Groupoids.pointBaseChange`) and
@@ -438,7 +438,7 @@ theorem jacobianFieldPointsAddEquiv_pointBaseChange (hdim : topologicalKrullDim 
     (p : Additive (𝟙_ (Over (Spec (.of k))) ⟶ (jacobianGrp B hX hk f σ hσ).X)) :
     (jacobianFieldPointsAddEquiv B hX hk f σ hσ K hK
         (Stacks.Groupoids.pointBaseChange (jacobianGrp B hX hk f σ hσ).X K p)).val =
-      schemePicardPullbackHom
+      AlgebraicGeometry.schemePicardPullbackHom
         (pullback.fst (B.inclusion.map f) (B.inclusion.map (fieldObj B hk K hK).hom))
         (jacobianPointsAddEquiv B hX hk f σ hσ hdim p).val := by
   have h₁ : (Stacks.Groupoids.fieldPointsMulEquiv K (jacobianGrp B hX hk f σ hσ).X).symm
@@ -455,11 +455,11 @@ theorem jacobianFieldPointsAddEquiv_pointBaseChange (hdim : topologicalKrullDim 
     simp [baseChangeMap, fieldSelfIso]
   set ξ := jacobianHomAddEquiv B hX hk f σ hσ (fieldObj B hk k hk)
     (Additive.ofMul (Stacks.Groupoids.fieldStructureHom k ≫ p.toMul))
-  set w : schemePicard (baseChange B hX hk f (fieldObj B hk k hk)) :=
+  set w : AlgebraicGeometry.schemePicard (baseChange B hX hk f (fieldObj B hk k hk)) :=
     (degreeZeroFieldAddEquiv B hX hk f σ hσ k hk ξ).val
   have hL : (jacobianFieldPointsAddEquiv B hX hk f σ hσ K hK
       (Stacks.Groupoids.pointBaseChange (jacobianGrp B hX hk f σ hσ).X K p)).val =
-      schemePicardPullbackHom (baseChangeMap B hX hk f (fieldObjHom B hk K hK)) w := by
+      AlgebraicGeometry.schemePicardPullbackHom (baseChangeMap B hX hk f (fieldObjHom B hk K hK)) w := by
     change (degreeZeroFieldAddEquiv B hX hk f σ hσ K hK
       (jacobianHomAddEquiv B hX hk f σ hσ (fieldObj B hk K hK) (Additive.ofMul
         ((Stacks.Groupoids.fieldPointsMulEquiv K (jacobianGrp B hX hk f σ hσ).X).symm
@@ -472,10 +472,10 @@ theorem jacobianFieldPointsAddEquiv_pointBaseChange (hdim : topologicalKrullDim 
         (Stacks.Picard.schemePullbackClass (fieldSelfIso B hX hk f).inv
           ((Stacks.GluePicard.picardModelAddEquiv
             (baseChange B hX hk f (fieldObj B hk k hk)).toRingedSpace).symm w)) := rfl
-  refine hL.trans (Eq.trans ?_ (congrArg (schemePicardPullbackHom
+  refine hL.trans (Eq.trans ?_ (congrArg (AlgebraicGeometry.schemePicardPullbackHom
     (pullback.fst (B.inclusion.map f) (B.inclusion.map (fieldObj B hk K hK).hom))) hR).symm)
-  rw [schemePicardPullbackHom_picardModelAddEquiv, Stacks.Picard.schemePullbackClass_comp,
-    ← hbc, ← schemePicardPullbackHom_picardModelAddEquiv, AddEquiv.apply_symm_apply]
+  rw [AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv, Stacks.Picard.schemePullbackClass_comp,
+    ← hbc, ← AlgebraicGeometry.schemePicardPullbackHom_picardModelAddEquiv, AddEquiv.apply_symm_apply]
 
 end Stacks.PicardFunctor
 

@@ -39,22 +39,24 @@ objects `(g ∘ τ)^*𝒜 ≅ τ^*(g^*𝒜)` as graded algebras.
 * [Stacks Project, Tag 084H](https://stacks.math.columbia.edu/tag/084H)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.AlgebraicGeometry.RelativeProjBridge
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (situationAlgebra)
 
 universe u m
 
 namespace AlgebraicGeometry.Space.RelativeProjSituation
+open scoped _root_.AlgebraicGeometry
 
 variable (s : RelativeProjSituation.{u, m})
 
 /-- **The restriction to a composite scheme point is the pullback of the restriction**, as an
 isomorphism of graded algebras in every degree (Stacks 084B, third assertion). -/
-theorem holds_restrict_iff (p : ∀ {T : Scheme.{u}}, SheafGradedAlgebra T → Prop)
-    (hiso : ∀ {T : Scheme.{u}} {A A' : SheafGradedAlgebra T}
+theorem holds_restrict_iff (p : ∀ {T : AlgebraicGeometry.Scheme.{u}}, SheafGradedAlgebra T → Prop)
+    (hiso : ∀ {T : AlgebraicGeometry.Scheme.{u}} {A A' : SheafGradedAlgebra T}
       (ψ : SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra A) (situationAlgebra A')),
       (∀ n, IsIso (ψ.app n)) → (p A ↔ p A'))
     {T T' : BigFppfOver s.site s.base s.containsBase} (τ : T' ⟶ T)
@@ -78,20 +80,20 @@ morphisms, descends along surjective étale morphisms and is invariant under iso
 holds for the restriction `g^*𝒜` at every étale scheme point `g` of `X` exactly when it holds for
 `g^*𝒜` at one surjective étale scheme point. -/
 theorem HoldsAtEtalePoints.iff_exists_surjective
-    (p : ∀ {T : Scheme.{u}}, SheafGradedAlgebra T → Prop)
-    (hstab : ∀ {T T' : Scheme.{u}} (A : SheafGradedAlgebra T) (f : T' ⟶ T), Etale f →
+    (p : ∀ {T : AlgebraicGeometry.Scheme.{u}}, SheafGradedAlgebra T → Prop)
+    (hstab : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} (A : SheafGradedAlgebra T) (f : T' ⟶ T), AlgebraicGeometry.Etale f →
       p A → p (A.pullback f))
-    (hdesc : ∀ {T T' : Scheme.{u}} (A : SheafGradedAlgebra T) (f : T' ⟶ T), Etale f →
+    (hdesc : ∀ {T T' : AlgebraicGeometry.Scheme.{u}} (A : SheafGradedAlgebra T) (f : T' ⟶ T), AlgebraicGeometry.Etale f →
       Function.Surjective f.base → p (A.pullback f) → p A)
-    (hiso : ∀ {T : Scheme.{u}} {A A' : SheafGradedAlgebra T}
+    (hiso : ∀ {T : AlgebraicGeometry.Scheme.{u}} {A A' : SheafGradedAlgebra T}
       (ψ : SheafOfModules.GradedAlgebra.UnitalHom (situationAlgebra A) (situationAlgebra A')),
       (∀ n, IsIso (ψ.app n)) → (p A ↔ p A')) :
     s.HoldsAtEtalePoints p ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         p (s.relativeProjPoints.algebra T g) := by
   refine ⟨fun h => ?_, fun ⟨T₀, g₀, hg₀Et, hg₀Surj, hp⟩ T g hgEt => ?_⟩
@@ -117,9 +119,9 @@ theorem holdsAtEtalePoints_onAffines_iff (c : SectionCondition.{u}) :
     s.HoldsAtEtalePoints c.OnAffines ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         c.OnAffines (s.relativeProjPoints.algebra T g) :=
   HoldsAtEtalePoints.iff_exists_surjective s c.OnAffines
@@ -132,9 +134,9 @@ theorem holdsAtEtalePoints_isFiniteTypeOverDegreeZero_iff :
     s.HoldsAtEtalePoints SheafGradedAlgebra.IsFiniteTypeOverDegreeZero ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         (s.relativeProjPoints.algebra T g).IsFiniteTypeOverDegreeZero :=
   s.holdsAtEtalePoints_onAffines_iff finiteTypeOverDegreeZeroCondition
@@ -144,9 +146,9 @@ theorem holdsAtEtalePoints_isIntegralInDegreeZero_iff :
     s.HoldsAtEtalePoints SheafGradedAlgebra.IsIntegralInDegreeZero ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         (s.relativeProjPoints.algebra T g).IsIntegralInDegreeZero :=
   s.holdsAtEtalePoints_onAffines_iff integralInDegreeZeroCondition
@@ -157,9 +159,9 @@ theorem holdsAtEtalePoints_isFinitelyGeneratedInDegreeOne_iff :
     s.HoldsAtEtalePoints SheafGradedAlgebra.IsFinitelyGeneratedInDegreeOne ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         (s.relativeProjPoints.algebra T g).IsFinitelyGeneratedInDegreeOne :=
   s.holdsAtEtalePoints_onAffines_iff finitelyGeneratedInDegreeOneCondition
@@ -170,9 +172,9 @@ theorem holdsAtEtalePoints_hasNilpotentPositiveQuotient_iff :
     s.HoldsAtEtalePoints SheafGradedAlgebra.HasNilpotentPositiveQuotient ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         (s.relativeProjPoints.algebra T g).HasNilpotentPositiveQuotient :=
   s.holdsAtEtalePoints_onAffines_iff nilpotentPositiveQuotientCondition
@@ -182,16 +184,16 @@ theorem holdsAtEtalePoints_isFiniteType_iff :
     s.HoldsAtEtalePoints Stacks.AlgebraicGeometry.RelativeProjFiniteType.IsFiniteType ↔
       ∃ (T : BigFppfOver s.site s.base s.containsBase) (g : yoneda.obj T ⟶ s.space.obj),
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty
-          Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
+          AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf g ∧
         (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} :
-          MorphismProperty Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
+          MorphismProperty AlgebraicGeometry.Scheme.{u}) (BigFppfOver.toScheme s.site s.base s.containsBase)).presheaf
             g ∧
         Stacks.AlgebraicGeometry.RelativeProjFiniteType.IsFiniteType
           (s.relativeProjPoints.algebra T g) :=
   by
-  have e : (fun {T : Scheme.{u}} (A : SheafGradedAlgebra T) =>
+  have e : (fun {T : AlgebraicGeometry.Scheme.{u}} (A : SheafGradedAlgebra T) =>
       Stacks.AlgebraicGeometry.RelativeProjFiniteType.IsFiniteType A) =
-        fun {T : Scheme.{u}} (A : SheafGradedAlgebra T) => finiteTypeCondition.OnAffines A := by
+        fun {T : AlgebraicGeometry.Scheme.{u}} (A : SheafGradedAlgebra T) => finiteTypeCondition.OnAffines A := by
     funext T A
     exact propext (SheafGradedAlgebra.isFiniteType_iff_onAffines A)
   rw [e]
@@ -201,3 +203,4 @@ theorem holdsAtEtalePoints_isFiniteType_iff :
 end AlgebraicGeometry.Space.RelativeProjSituation
 
 end
+end Stacks

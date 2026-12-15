@@ -64,7 +64,7 @@ private theorem isIso_homComplexComparison_of_isStrictlyPerfect (Z : RingedSpace
     (hE : StrictlyPerfect.IsStrictlyPerfect E) : IsIso (homComplexComparison Z E F) :=
   AlgebraicGeometry.RingedSite.strictlyPerfectHomComparison_isIso
     (Stacks.SheafOfModules.ringedSite Z.sheaf)
-    (RingedSite.derivedInternalHomOfBifunctor (Stacks.SheafOfModules.ringedSite Z.sheaf))
+    (AlgebraicGeometry.RingedSite.derivedInternalHomOfBifunctor (Stacks.SheafOfModules.ringedSite Z.sheaf))
     E F hE.bounded fun i =>
       isFiniteFreeSummand_of_isDirectSummandOfFiniteFree Z (hE.directSummand i)
 

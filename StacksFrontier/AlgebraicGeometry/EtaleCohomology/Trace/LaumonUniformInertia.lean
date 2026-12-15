@@ -59,18 +59,18 @@ trivial coinvariants. -/
 public def LaumonUniformInertiaInput : Prop :=
   ∀ (ℓ : ℕ) [Fact ℓ.Prime] (k : Type u) [Field k] [Fintype k] (U : Scheme.{u}) [ConnectedSpace U]
     (e : U ⟶ Spec (.of (Polynomial k))) [IsIso e] (p : ℕ) [Fact p.Prime] [CharP k p]
-    (x : GeometricPoint U) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E]
+    (x : AlgebraicGeometry.GeometricPoint U) (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E]
     {d : ℕ} (b : Module.Basis (Fin d) ℚ_[ℓ] E) {m : ℕ}
-    (σ : EtaleFundamentalGroup U x →* GL (Fin m) E)
+    (σ : AlgebraicGeometry.EtaleFundamentalGroup U x →* GL (Fin m) E)
     (_ : Continuous (restrictScalarsRep b σ)) (ψ : AddChar k E), ψ ≠ 1 →
     ∃ N : ℕ, ∀ n : ℕ, N < n → ¬ p ∣ n →
     ∀ (k' : Type u) [Field k'] [Fintype k'] [Algebra k k']
       [ConnectedSpace (Spec (.of (Polynomial k')))] [IrreducibleSpace (Spec (.of (Polynomial k')))]
-      (x' : GeometricPoint (Spec (.of (Polynomial k'))))
+      (x' : AlgebraicGeometry.GeometricPoint (Spec (.of (Polynomial k'))))
       (hx' : x'.map (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap k k'))) ≫
-        inv e) = x)
+        CategoryTheory.inv e) = x)
       (a c : k'), a ≠ 0 →
-      ∀ (p₀ : (finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover k' (Polynomial k')
+      ∀ (p₀ : (AlgebraicGeometry.finiteEtaleFiberFunctor x').obj (Stacks.ArtinSchreier.cover k' (Polynomial k')
           (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)))
         (L Ω : Type u) [Field L] [Field Ω]
         [Algebra ((Spec (.of (Polynomial k'))).residueField
@@ -83,7 +83,7 @@ public def LaumonUniformInertiaInput : Prop :=
           (genericPoint (Spec (.of (Polynomial k'))))) L Ω] [IsAlgClosed Ω]
         [Algebra.IsAlgebraic ((Spec (.of (Polynomial k'))).residueField
           (genericPoint (Spec (.of (Polynomial k'))))) Ω]
-        (t : finiteEtaleFiberFunctor x' ≅ finiteEtaleFiberFunctor ((algebraicClosureGeometricPoint
+        (t : AlgebraicGeometry.finiteEtaleFiberFunctor x' ≅ AlgebraicGeometry.finiteEtaleFiberFunctor ((AlgebraicGeometry.algebraicClosureGeometricPoint
           ((Spec (.of (Polynomial k'))).residueField
             (genericPoint (Spec (.of (Polynomial k'))))) Ω).map
             ((Spec (.of (Polynomial k'))).fromSpecResidueField
@@ -101,39 +101,39 @@ public def LaumonUniformInertiaInput : Prop :=
             trivial).hom g ∉ Set.range (algebraMap A ((Spec (.of (Polynomial k'))).residueField
               (genericPoint (Spec (.of (Polynomial k'))))))) →
         Representation.invariants ((matrixRepresentation ((restrictScalarsRep b (characterTwist
-            (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-              (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom))
+            (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+              (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom))
             (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
               (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) x' p₀))).comp
-            (etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
+            (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
           (curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P).subtype) = ⊥ ∧
         Subsingleton (Representation.Coinvariants ((matrixRepresentation ((restrictScalarsRep b
             (characterTwist
-            (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-              (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom))
+            (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+              (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom))
             (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
               (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) x' p₀))).comp
-            (etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
+            (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
           (curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P).subtype)) ∧
         Representation.invariants ((matrixRepresentation ((restrictScalarsRep b (contragredient
             (characterTwist
-            (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-              (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom))
+            (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+              (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom))
             (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
               (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) x' p₀)))).comp
-            (etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
+            (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
           (curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P).subtype) = ⊥ ∧
         Subsingleton (Representation.Coinvariants ((matrixRepresentation ((restrictScalarsRep b
             (contragredient (characterTwist
-            (σ.comp (hx' ▸ (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
-              (Polynomial.mapRingHom (algebraMap k k'))) ≫ inv e) x').toMonoidHom))
+            (σ.comp (hx' ▸ (AlgebraicGeometry.etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom
+              (Polynomial.mapRingHom (algebraMap k k'))) ≫ CategoryTheory.inv e) x').toMonoidHom))
             (Stacks.ArtinSchreier.artinSchreierCharacter k' (Polynomial k')
               (Polynomial.C a * Polynomial.X ^ n + Polynomial.C c * Polynomial.X)
               (ψ.compAddMonoidHom (Algebra.trace k k').toAddMonoidHom) x' p₀)))).comp
-            (etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
+            (AlgebraicGeometry.etaleFundamentalGroupBasePointHom t).toMonoidHom)).comp
           (curvePointInertia (Spec (.of (Polynomial k'))) L Ω A P).subtype))
 
 end Stacks.EtaleCohomology

@@ -64,26 +64,28 @@ order to read an étale chart of a representable presheaf as an étale morphism 
 * [Stacks Project, Tag 03Y8](https://stacks.math.columbia.edu/tag/03Y8)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace IsEtaleLocalOnSourceAndTarget
 
-variable {P : MorphismProperty Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
+variable {P : MorphismProperty AlgebraicGeometry.Scheme.{u}} (hP : IsEtaleLocalOnSourceAndTarget P)
 
 include hP
 
 /-- **Étale-local cancellation.** If `h ≫ b = a ≫ k` with `a` and `b` étale and `k` having a
 property `P` which is étale local on the source and target, then `h` has `P`. -/
-theorem of_commSq_etale {U' V' V U : Scheme.{u}} (a : U' ⟶ V) (b : V' ⟶ U) (k : V ⟶ U)
-    (h : U' ⟶ V') (ha : Etale a) (hb : Etale b) (hk : P k) (w : h ≫ b = a ≫ k) : P h := by
-  have hm : Etale (pullback.lift a h w.symm) :=
-    MorphismProperty.of_postcomp (W := @Etale.{u}) (W' := @Etale.{u}) _ (pullback.fst k b)
+theorem of_commSq_etale {U' V' V U : AlgebraicGeometry.Scheme.{u}} (a : U' ⟶ V) (b : V' ⟶ U) (k : V ⟶ U)
+    (h : U' ⟶ V') (ha : AlgebraicGeometry.Etale a) (hb : AlgebraicGeometry.Etale b) (hk : P k) (w : h ≫ b = a ≫ k) : P h := by
+  have hm : AlgebraicGeometry.Etale (pullback.lift a h w.symm) :=
+    MorphismProperty.of_postcomp (W := @AlgebraicGeometry.Etale.{u}) (W' := @AlgebraicGeometry.Etale.{u}) _ (pullback.fst k b)
       inferInstance (by rwa [pullback.lift_fst])
   rw [← pullback.lift_snd a h w.symm]
   exact hP.precomp.precomp _ hm _ (hP.pullbackSnd_of_etale k hk b hb)
@@ -92,14 +94,14 @@ end IsEtaleLocalOnSourceAndTarget
 
 namespace Space
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- A morphism `k` of the big fppf site of `S` whose underlying morphism of schemes has a
 property `P` that is étale local on the source and target satisfies the every-chart condition
 of Stacks 03MJ for `P`: every commuting square of étale charts of `yoneda.map k` comes, by
 full faithfulness of Yoneda, from a commuting square of the site whose two chart edges are
 étale morphisms of schemes, so étale-local cancellation applies. -/
-theorem holdsOnEveryEtaleChart_yoneda_map {P : MorphismProperty Scheme.{u}}
+theorem holdsOnEveryEtaleChart_yoneda_map {P : MorphismProperty AlgebraicGeometry.Scheme.{u}}
     (hP : IsEtaleLocalOnSourceAndTarget P) {V U : BigFppfOver B S hS} (k : V ⟶ U)
     (hk : P ((BigFppfOver.toScheme B S hS).map k)) :
     HoldsOnEveryEtaleChart B S hS P (yoneda.map k) := by
@@ -116,7 +118,7 @@ theorem holdsOnEveryEtaleChart_yoneda_map {P : MorphismProperty Scheme.{u}}
 /-- **Stacks 03ML** for a morphism of the site: a morphism of the big fppf site of `S` whose
 underlying morphism of schemes is flat is a flat morphism of algebraic spaces over `S`. -/
 theorem isFlat_yoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : Flat ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map k)) :
     IsFlat B S hS (yoneda.map k) :=
   holdsOnEveryEtaleChart_yoneda_map B S hS Flat.isEtaleLocalOnSourceAndTarget k hk
 
@@ -124,7 +126,7 @@ theorem isFlat_yoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
 `S` whose underlying morphism of schemes is locally of finite presentation is a morphism of
 algebraic spaces over `S` which is locally of finite presentation. -/
 theorem isLocallyOfFinitePresentation_yoneda_map {V U : BigFppfOver B S hS} (k : V ⟶ U)
-    (hk : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)) :
+    (hk : AlgebraicGeometry.LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map k)) :
     IsLocallyOfFinitePresentation B S hS (yoneda.map k) :=
   holdsOnEveryEtaleChart_yoneda_map B S hS
     LocallyOfFinitePresentation.isEtaleLocalOnSourceAndTarget k hk
@@ -134,3 +136,4 @@ end Space
 end AlgebraicGeometry
 
 end
+end Stacks

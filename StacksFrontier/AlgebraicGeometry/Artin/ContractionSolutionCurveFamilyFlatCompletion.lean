@@ -36,19 +36,21 @@ point-set image, `X` and `h_P` being fppf sheaves.
 * [Stacks Project, Tag 0GH8](https://stacks.math.columbia.edu/tag/0GH8)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace Space
 
 attribute [local instance] pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism `Y ⟶ P` of the site has point-set image in the point of `h_P` given by a point
 `p` of the scheme `P` exactly when its underlying map of schemes is constant with value `p`. -/
@@ -98,7 +100,7 @@ namespace Artin.ContractionSituation.Solution
 
 attribute [local instance] Space.pointTopology
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {c : ContractionSituation B S hS} {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (s : Solution c X) {P : BigFppfOver B S hS} {p : Space.points B S hS (yoneda.obj P)}
     (eW : c.W ≅ Space.completionSheaf B S hS (yoneda.obj P) {p})
@@ -161,3 +163,4 @@ end Artin.ContractionSituation.Solution
 end AlgebraicGeometry
 
 end
+end Stacks

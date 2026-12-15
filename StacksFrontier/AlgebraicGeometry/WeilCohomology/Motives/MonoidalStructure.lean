@@ -82,14 +82,14 @@ ambient category, cut down by the projectors. -/
 @[stacks 0FGC "the associativity constraint of M_k is the obvious one"]
 theorem motive_associator_hom_f (M N P : S.Motive) :
     (α_ M N P).hom.f = ((M ⊗ N) ⊗ P).p ≫ S.graph (α_ M.X.as N.X.as P.X.as).hom := by
-  rw [Karoubi.associator_hom, Karoubi.ofComm_f, associator_hom]
+  rw [CategoryTheory.Idempotents.Karoubi.associator_hom, CategoryTheory.Idempotents.Karoubi.ofComm_f, associator_hom]
 
 /-- The commutativity constraint of `M_k` is the graph of the factor switch of the ambient
 category, cut down by the projectors. -/
 @[stacks 0FGC "the commutativity constraint of M_k is the obvious one"]
 theorem motive_braiding_hom_f (M N : S.Motive) :
     (β_ M N).hom.f = (M ⊗ N).p ≫ S.graph (β_ M.X.as N.X.as).hom := by
-  rw [Karoubi.braiding_hom, Karoubi.ofComm_f, braiding_hom]
+  rw [CategoryTheory.Idempotents.Karoubi.braiding_hom, CategoryTheory.Idempotents.Karoubi.ofComm_f, braiding_hom]
 
 /-- The scheme underlying the unit motive `𝟏 = (Spec(k), 1, 0)` is `Spec(k)`, the unit of the
 ambient category. -/

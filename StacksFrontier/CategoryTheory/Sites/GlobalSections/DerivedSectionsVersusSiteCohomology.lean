@@ -88,7 +88,7 @@ def rightDerivedSectionsIsoFunctorH (W : C) (hW : IsTerminal W) (p : ℕ) :
     (((sheafSections J AddCommGrpCat.{max u v}).obj (op W)).rightDerived p) ≅
       Sheaf.functorH J p :=
   haveI : HasTerminal C := hW.hasTerminal
-  (Functor.rightDerivedIsoOfNatIso
+  (CategoryTheory.Functor.rightDerivedIsoOfNatIso
       (Sheaf.ΓNatIsoSheafSections J AddCommGrpCat.{max u v} hW) p).symm ≪≫
     rightDerivedΓIsoFunctorH J p
 

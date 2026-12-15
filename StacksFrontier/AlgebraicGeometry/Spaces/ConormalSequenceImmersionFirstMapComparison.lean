@@ -89,15 +89,17 @@ sets, and comes back with `CategoryTheory.Sheaf.hom_congr_app_apply`.
 * [Stacks Project, Tag 05ZA](https://stacks.math.columbia.edu/tag/05ZA)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
   {X Amb Z Bb Bb' : AlgebraicSpaces B S hS}
 
 /-! ### The transposition steps, at plain variables -/
@@ -262,10 +264,10 @@ theorem moduleSheafFunctor_map_submoduleDerivationHom
       CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) N)
     (hδ : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
       (t : (structureRingSheaf B S hS X).obj.obj U), δ.hom.app U t = D.d t) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (submoduleDerivationHom B S hS I N D hann) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫ δ :=
-  Sheaf.hom_ext_sections fun U x ↦ (hδ U x.val).symm
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫ δ :=
+  CategoryTheory.Sheaf.hom_ext_sections fun U x ↦ (hδ U x.val).symm
 
 /-- **The transpose of the inverse image of the inclusion of a sheaf of ideals, followed by a
 morphism.**  The unit of `g^* ⊣ g_*` at the sheaf of ideals, followed by the direct image of
@@ -296,12 +298,12 @@ The derivation is not a morphism of modules, so this factorisation is available 
 module structures are forgotten; it is what lets the comparison of [Stacks Project, Tag 04CU]
 with the universal derivations be applied to the first arrow. -/
 theorem moduleSheafFunctor_map_kernelIdealUnitDifferential (f : Z ⟶ X) (p : X ⟶ Bb) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (kernelIdealUnitDifferential B S hS f p) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (kernelIdealSheaf B S hS f).ι ≫
         universalDerivationHom B S hS p ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
             ((modulePullbackAdjunction B S hS f).unit.app
               (sheafOfDifferentials B S hS p)) :=
   moduleSheafFunctor_map_submoduleDerivationHom B S hS (kernelIdealSheaf B S hS f) _
@@ -332,13 +334,13 @@ theorem moduleSheafFunctor_map_submoduleDerivationHom_comp
     (hδ : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
       (t : (structureRingSheaf B S hS X).obj.obj U), δ.hom.app U t = D.d t)
     (Q : N ⟶ N') :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         (submoduleDerivationHom B S hS I N D hann ≫ Q) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫
-        δ ≫ (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map Q :=
-  (((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).trans
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫
+        δ ≫ (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map Q :=
+  (((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).trans
       (eq_whisker (moduleSheafFunctor_map_submoduleDerivationHom B S hS I N D hann δ hδ)
-        ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map Q))).trans
+        ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map Q))).trans
     (Category.assoc _ _ _)
 
 /-- **The transpose of a comparison map of [Stacks Project, Tag 04CX] for the composite `f ≫ g`,
@@ -358,10 +360,10 @@ theorem universalDerivationHom_comp_modulePullbackCompIso_inv_app_comp
       sheafOfDifferentials B S hS p'}
     (hc : IsSheafOfDifferentialsMap B S hS g p p' c) :
     (universalDerivationHom B S hS p ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
             ((modulePullbackAdjunction B S hS (f ≫ g)).unit.app
               (sheafOfDifferentials B S hS p))) ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           ((modulePushforward B S hS (f ≫ g)).map
               ((modulePullbackCompIso B S hS f g).inv.app
                   (sheafOfDifferentials B S hS p) ≫
@@ -369,19 +371,19 @@ theorem universalDerivationHom_comp_modulePullbackCompIso_inv_app_comp
             (modulePushforwardCompIso B S hS f g).inv.app
               ((modulePullback B S hS f).obj (sheafOfDifferentials B S hS p'))) =
       pushforwardUniversalDerivationHom B S hS g p' ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           ((modulePushforward B S hS g).map
             ((modulePullbackAdjunction B S hS f).unit.app
               (sheafOfDifferentials B S hS p'))) := by
   refine Eq.trans (Category.assoc _ _ _) ?_
   refine Eq.trans (whisker_eq _
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm) ?_
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm) ?_
   refine Eq.trans (whisker_eq _ (congrArg
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
     (unit_comp_modulePushforward_map_modulePullbackCompIso_inv_app_comp B S hS f g
       (sheafOfDifferentials B S hS p) (sheafOfDifferentials B S hS p') c))) ?_
   refine Eq.trans (whisker_eq _
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _)) ?_
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   exact eq_whisker (universalDerivationHom_comp_homEquiv B S hS g p p' hc) _
 
@@ -408,13 +410,13 @@ theorem moduleSheafFunctor_map_unit_comp_modulePushforward_map_comp (g : Amb ⟶
     (ε : CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Amb)
         (SheafOfModules.unit (structureRingSheaf B S hS Amb)) ⟶
       CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS Amb) P)
-    (hv : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map v =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map J.ι ≫ ε) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (hv : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map v =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map J.ι ≫ ε) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS g).unit.app I.toSheafOfModules ≫
           (modulePushforward B S hS g).map (κ ≫ v)) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
             (((modulePullbackAdjunction B S hS g).homEquiv
               (SheafOfModules.unit (structureRingSheaf B S hS X))
               (SheafOfModules.unit (structureRingSheaf B S hS Amb))) θ) ≫
@@ -435,27 +437,27 @@ theorem moduleSheafFunctor_map_unit_comp_modulePushforward_map_comp (g : Amb ⟶
         ((whisker_eq _ (congrArg (modulePushforward B S hS g).map hκ)).trans
           (unit_comp_modulePushforward_map_ι_comp B S hS g I
             (SheafOfModules.unit (structureRingSheaf B S hS Amb)) θ)))
-  refine Eq.trans (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map h1) ?_
-  refine Eq.trans ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _) ?_
+  refine Eq.trans (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map h1) ?_
+  refine Eq.trans ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _) ?_
   refine Eq.trans (whisker_eq _
     ((moduleSheafFunctor_map_modulePushforward_map B S hS g v).trans
       ((congrArg (smallEtaleDirectImage B S hS g).map hv).trans
         ((smallEtaleDirectImage B S hS g).map_comp _ _)))) ?_
-  have h4 : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+  have h4 : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           ((modulePullbackAdjunction B S hS g).unit.app I.toSheafOfModules ≫
             (modulePushforward B S hS g).map κ) ≫
         (smallEtaleDirectImage B S hS g).map
-          ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map J.ι) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+          ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map J.ι) =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map I.ι ≫
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (((modulePullbackAdjunction B S hS g).homEquiv
             (SheafOfModules.unit (structureRingSheaf B S hS X))
             (SheafOfModules.unit (structureRingSheaf B S hS Amb))) θ) := by
     refine Eq.trans (whisker_eq _
       (moduleSheafFunctor_map_modulePushforward_map B S hS g J.ι).symm) ?_
-    refine Eq.trans ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm ?_
-    refine Eq.trans (congrArg (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map h3) ?_
-    exact (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _
+    refine Eq.trans ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _).symm ?_
+    refine Eq.trans (congrArg (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map h3) ?_
+    exact (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map_comp _ _
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   exact (eq_whisker h4 ((smallEtaleDirectImage B S hS g).map ε)).trans (Category.assoc _ _ _)
 
@@ -471,21 +473,21 @@ from the universal derivation of `X` arrives as
 theorem homEquiv_structureModulePullbackMap_comp_universalDerivationHom_comp (g : Amb ⟶ X)
     (p' : Amb ⟶ Bb') (P : Modules.{u, u} B S hS Amb.obj Amb.property)
     (ψ : sheafOfDifferentials B S hS p' ⟶ P) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (((modulePullbackAdjunction B S hS g).homEquiv
             (SheafOfModules.unit (structureRingSheaf B S hS X))
             (SheafOfModules.unit (structureRingSheaf B S hS Amb)))
               (structureModulePullbackMap B S hS g)) ≫
         (smallEtaleDirectImage B S hS g).map
           (universalDerivationHom B S hS p' ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map ψ) =
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map ψ) =
       pushforwardUniversalDerivationHom B S hS g p' ≫
-        (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+        (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           ((modulePushforward B S hS g).map ψ) := by
   refine Eq.trans (whisker_eq _ ((smallEtaleDirectImage B S hS g).map_comp _ _)) ?_
   refine Eq.trans (Category.assoc _ _ _).symm ?_
   refine eq_whisker ?_ ((smallEtaleDirectImage B S hS g).map
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map ψ))
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Amb)).map ψ))
   exact (eq_whisker (moduleSheafFunctor_map_homEquiv_structureModulePullbackMap B S hS g)
     ((smallEtaleDirectImage B S hS g).map (universalDerivationHom B S hS p'))).trans
       (pushforwardUniversalDerivationHom_eq B S hS g p').symm
@@ -513,17 +515,17 @@ theorem moduleSheafFunctor_map_kernelIdealUnitDifferential_comp (f : Z ⟶ X) (p
     (T : CategoryTheory.Sheaf.ringSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) ⟶
       CategoryTheory.Sheaf.moduleSheaf.{u, u, u + 1} (structureRingSheaf B S hS X) P)
     (hT : (universalDerivationHom B S hS p ≫
-            (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+            (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
               ((modulePullbackAdjunction B S hS f).unit.app
                 (sheafOfDifferentials B S hS p))) ≫
-          (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (Q ≫ R) = T) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+          (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map (Q ≫ R) = T) :
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((kernelIdealUnitDifferential B S hS f p ≫ Q) ≫ R) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
           (kernelIdealSheaf B S hS f).ι ≫ T := by
-  refine Sheaf.hom_ext_sections fun U x ↦ ?_
+  refine CategoryTheory.Sheaf.hom_ext_sections fun U x ↦ ?_
   refine Eq.trans ?_ (congrArg (fun m ↦
-    ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       (kernelIdealSheaf B S hS f).ι ≫ m).hom.app U x) hT)
   rfl
 
@@ -533,11 +535,11 @@ reconciliation of the two spellings of a section is what costs, and the heartbea
 declaration. -/
 theorem val_app_apply_of_moduleSheafFunctor_map_eq
     {M N : Modules.{u, u} B S hS X.obj X.property} {a b : M ⟶ N}
-    (h : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map a =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map b)
+    (h : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map a =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map b)
     (U : (SmallEtale B S hS X.obj)ᵒᵖ) (x : M.val.obj U) :
     (ModuleCat.Hom.hom (a.val.app U)) x = (ModuleCat.Hom.hom (b.val.app U)) x :=
-  Sheaf.hom_congr_app_apply h U x
+  CategoryTheory.Sheaf.hom_congr_app_apply h U x
 
 /-- **A morphism out of an inverse image of a sheaf of ideals is pinned by the underlying
 morphism of sheaves of sets of its transpose.**
@@ -553,8 +555,8 @@ theorem eq_submoduleTranspose_of_moduleSheafFunctor_map_eq (g : Amb ⟶ X)
     (P : Modules.{u, u} B S hS Amb.obj Amb.property)
     (k : (modulePullback B S hS g).obj I.toSheafOfModules ⟶ P)
     (q : I.toSheafOfModules ⟶ (modulePushforward B S hS g).obj P)
-    (hq : (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map q =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (hq : (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map q =
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS g).unit.app I.toSheafOfModules ≫
           (modulePushforward B S hS g).map k)) :
     k = submoduleTranspose B S hS g I P q :=
@@ -586,12 +588,12 @@ theorem moduleSheafFunctor_map_unit_comp_kernelIdealUnitDifferential_comp
     (hκ : κ ≫ (kernelIdealSheaf B S hS f).ι =
       (modulePullback B S hS g).map (kernelIdealSheaf B S hS (f ≫ g)).ι ≫
         structureModulePullbackMap B S hS g) :
-    (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((modulePullbackAdjunction B S hS g).unit.app
             (kernelIdealSheaf B S hS (f ≫ g)).toSheafOfModules ≫
           (modulePushforward B S hS g).map
             (κ ≫ kernelIdealUnitDifferential B S hS f p')) =
-      (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+      (CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
         ((kernelIdealUnitDifferential B S hS (f ≫ g) p ≫
             (modulePushforward B S hS (f ≫ g)).map
               ((modulePullbackCompIso B S hS f g).inv.app
@@ -608,7 +610,7 @@ theorem moduleSheafFunctor_map_unit_comp_kernelIdealUnitDifferential_comp
       (structureModulePullbackMap B S hS g) hκ
       (kernelIdealUnitDifferential B S hS f p') _
       (moduleSheafFunctor_map_kernelIdealUnitDifferential B S hS f p')).trans
-    (whisker_eq ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
+    (whisker_eq ((CategoryTheory.Sheaf.moduleSheafFunctor (structureRingSheaf B S hS X)).map
       (kernelIdealSheaf B S hS (f ≫ g)).ι) htail)
   have hright := moduleSheafFunctor_map_kernelIdealUnitDifferential_comp B S hS (f ≫ g) p _ _ _ _ _
     (universalDerivationHom_comp_modulePullbackCompIso_inv_app_comp B S hS f g p p' hc)
@@ -810,3 +812,4 @@ theorem kernelConormalFirstMap_etaleAmbient_compPullbackMap (i₀ : Z ⟶ Amb) (
 end AlgebraicGeometry.Space
 
 end
+end Stacks

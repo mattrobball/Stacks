@@ -38,6 +38,7 @@ bijection of fibres is the first half of the "Claim" of [Stacks Project, Tag 0DT
 * [Stacks Project, Tag 0DT9](https://stacks.math.columbia.edu/tag/0DT9)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
@@ -135,3 +136,4 @@ theorem exists_algEquiv_prod_of_etale_of_bijective_comapRestrict {C : Type u} [C
     (bijective_quotientMapₐ_of_bijective_comapRestrict A A' hJ'rad hJ' hfin hfib hres)
 
 end
+end Stacks

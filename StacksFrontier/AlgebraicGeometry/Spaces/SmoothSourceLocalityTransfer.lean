@@ -82,15 +82,17 @@ The target locality that Stacks 06FC needs is the smooth restriction of
 * [Stacks Project, Tag 06FC](https://stacks.math.columbia.edu/tag/06FC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u v
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- Pullbacks of presheaves of types on the site, supplied directly: under Mathlib v4.35.0 the
 instance search for `HasPullback` there times out. -/
@@ -112,7 +114,7 @@ the chart condition of Stacks 03MJ at the morphism of schemes itself. -/
 theorem smooth_toScheme_map_of_isSmooth_yoneda_map
     {U V : BigFppfOver B S hS} (h : U ⟶ V)
     (hh : IsSmooth B S hS (yoneda.map h)) :
-    Smooth ((BigFppfOver.toScheme B S hS).map h) :=
+    AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map h) :=
   hh U V (𝟙 (yoneda.obj U)) (𝟙 (yoneda.obj V)) h
     (presheaf_etale_id B S hS U) (presheaf_etale_id B S hS V) (by simp)
 
@@ -126,12 +128,12 @@ the morphism read off the *canonical* representations of the two presheaves rath
 one; the two differ by the representation isomorphisms, which are isomorphisms of the site and so
 smooth, and smoothness is stable under composition. -/
 theorem isSmooth_yoneda_map_iff {U V : BigFppfOver B S hS} (j : U ⟶ V) :
-    IsSmooth B S hS (yoneda.map j) ↔ Smooth ((BigFppfOver.toScheme B S hS).map j) := by
+    IsSmooth B S hS (yoneda.map j) ↔ AlgebraicGeometry.Smooth ((BigFppfOver.toScheme B S hS).map j) := by
   refine ⟨smooth_toScheme_map_of_isSmooth_yoneda_map B S hS j, fun hj => ?_⟩
   change HoldsOnEveryEtaleChart B S hS
-    (@Smooth.{u} : MorphismProperty Scheme.{u}) (yoneda.map j)
+    (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) (yoneda.map j)
   rw [holdsOnEveryEtaleChart_iff_representable
-    (B := B) (S := S) (hS := hS) (P := @Smooth.{u})
+    (B := B) (S := S) (hS := hS) (P := @AlgebraicGeometry.Smooth.{u})
     Smooth.isEtaleLocalOnSourceAndTarget]
   let T := BigFppfOver.toScheme B S hS
   let eV := yoneda.preimageIso (yoneda.obj U).reprW
@@ -147,9 +149,9 @@ theorem isSmooth_yoneda_map_iff {U V : BigFppfOver B S hS} (j : U ⟶ V) :
     apply yoneda.map_injective
     simp
   rw [hpre, Functor.map_comp, Functor.map_comp]
-  exact MorphismProperty.comp_mem @Smooth
+  exact MorphismProperty.comp_mem @AlgebraicGeometry.Smooth
     (T.map eV.hom ≫ T.map j) (T.map eU.inv)
-    (MorphismProperty.comp_mem @Smooth (T.map eV.hom) (T.map j) inferInstance hj) inferInstance
+    (MorphismProperty.comp_mem @AlgebraicGeometry.Smooth (T.map eV.hom) (T.map j) inferInstance hj) inferInstance
 
 /-! ### The three smooth-topology inputs of Stacks 06ER -/
 
@@ -168,7 +170,7 @@ theorem isSmoothCovering_yoneda_of_isCovering
     Presieve.ofArrows
       (fun i => (BigFppfOver.toScheme B S hS).obj (U i))
       (fun i => (BigFppfOver.toScheme B S hS).map (f i)) ∈
-      Scheme.precoverage (@Smooth.{u}) ((BigFppfOver.toScheme B S hS).obj V) := by
+      AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) ((BigFppfOver.toScheme B S hS).obj V) := by
   let T := BigFppfOver.toScheme B S hS
   let E : PreZeroHypercover (T.obj V) :=
     { I₀ := I
@@ -176,10 +178,10 @@ theorem isSmoothCovering_yoneda_of_isCovering
       f := fun i => T.map (f i) }
   have hsurj := scheme_family_jointly_surjective_of_points B S hS U V f
     hcover.2.2.jointly_surjective
-  have hsmooth : ∀ i, Smooth (T.map (f i)) := fun i =>
+  have hsmooth : ∀ i, AlgebraicGeometry.Smooth (T.map (f i)) := fun i =>
     (hcover.2.2.smooth i) (U i) V (𝟙 (yoneda.obj (U i))) (𝟙 (yoneda.obj V)) (f i)
       (presheaf_etale_id B S hS (U i)) (presheaf_etale_id B S hS V) (by simp)
-  exact (Scheme.presieve₀_mem_precoverage_iff (P := @Smooth.{u}) E).mpr
+  exact (AlgebraicGeometry.Scheme.presieve₀_mem_precoverage_iff (P := @AlgebraicGeometry.Smooth.{u}) E).mpr
     ⟨fun x => by
       obtain ⟨i, y, hy⟩ := hsurj x
       exact ⟨i, y, hy⟩, hsmooth⟩
@@ -252,9 +254,9 @@ theorem etale_atlases_comp_isSmoothCovering
     (g : ∀ i, Z i ⟶ V)
     (hbase : Topology.IsCovering .smooth B S hS (fun i => (Z i).obj) (fun i => (g i).hom))
     (U : I → BigFppfOver B S hS) (a : ∀ i, yoneda.obj (U i) ⟶ (Z i).obj)
-    (hsurj : ∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+    (hsurj : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i))
-    (hetale : ∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hetale : ∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (a i)) :
     Topology.IsCovering .smooth B S hS
       (fun p : Σ _ : I, PUnit.{v + 1} => yoneda.obj (U p.1))
@@ -287,7 +289,7 @@ private theorem exists_scheme_cover_of_etale_chart
     (Zi : I → AlgebraicSpaces B S hS) (gi : ∀ i, Zi i ⟶ X)
     (hcover : Topology.IsCovering .smooth B S hS (fun i => (Zi i).obj) (fun i => (gi i).hom))
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj)
-    (ha : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (ha : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a) :
     ∃ (Ai : I → AlgebraicSpaces B S hS)
       (qi : ∀ i, Ai i ⟶ representedAlgebraicSpace B S hS U) (projZ : ∀ i, Ai i ⟶ Zi i)
@@ -296,9 +298,9 @@ private theorem exists_scheme_cover_of_etale_chart
         (∀ i, IsPullback (qi i) (projZ i)
           (ObjectProperty.homMk a : representedAlgebraicSpace B S hS U ⟶ X) (gi i)) ∧
         (∀ i, (qi i).hom ≫ a = (projZ i).hom ≫ (gi i).hom) ∧
-        (∀ i, (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
+        (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Surjective.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (wi i)) ∧
-        (∀ i, (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+        (∀ i, (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
           (BigFppfOver.toScheme B S hS)).presheaf (wi i ≫ (projZ i).hom)) ∧
         (∀ p, yoneda.map (d p) = wi p.1 ≫ (qi p.1).hom) ∧
         (∀ {Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) {V : BigFppfOver B S hS}
@@ -307,7 +309,7 @@ private theorem exists_scheme_cover_of_etale_chart
             (wi p.1 ≫ (projZ p.1).hom) ≫ (gi p.1).hom ≫ f.hom) ∧
         Presieve.ofArrows (fun p : Σ _ : I, PUnit.{v + 1} => (BigFppfOver.toScheme B S hS).obj
             (Wi p.1)) (fun p => (BigFppfOver.toScheme B S hS).map (d p)) ∈
-          Scheme.precoverage (@Smooth.{u}) ((BigFppfOver.toScheme B S hS).obj U) := by
+          AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}) ((BigFppfOver.toScheme B S hS).obj U) := by
   obtain ⟨Ai, qi, projZ, hAi, hpb⟩ := isSmoothCovering_baseChange_of_chart B S hS Zi gi hcover U a
   choose Wi wi hsurjWi hetaleWi using fun i => (Ai i).property.exists_atlas
   let d : ∀ p : Σ _ : I, PUnit.{v + 1}, Wi p.1 ⟶ U :=
@@ -340,13 +342,13 @@ source for the smooth topology of algebraic spaces.
 Stacks 06ER for all five topologies of Stacks 03YH at once is
 `AlgebraicGeometry.Space.Topology.isLocalAtSource_holdsOnEveryEtaleChart`. -/
 theorem isLocalAtSource_smooth_of_schemes
-    (P : MorphismProperty Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
-    [P.IsLocalAtSource (Scheme.precoverage (@Smooth.{u}))] :
+    (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) (hP : IsEtaleLocalOnSourceAndTarget P)
+    [P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u}))] :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) =>
         HoldsOnEveryEtaleChart B S hS P f.hom)
       (Topology.precoverage.{u, v} .smooth B S hS) := by
-  have hlocal : P.IsLocalAtSource (Scheme.precoverage (@Smooth.{u})) := ‹_›
+  have hlocal : P.IsLocalAtSource (AlgebraicGeometry.Scheme.precoverage (@AlgebraicGeometry.Smooth.{u})) := ‹_›
   let C := AlgebraicSpaces B S hS
   let Q : MorphismProperty C := fun {F G} f => HoldsOnEveryEtaleChart B S hS P f.hom
   let T := BigFppfOver.toScheme B S hS
@@ -433,7 +435,7 @@ instance isSmooth_isLocalAtSource_smooth :
     MorphismProperty.IsLocalAtSource
       (fun ⦃F G : AlgebraicSpaces B S hS⦄ (f : F ⟶ G) => IsSmooth B S hS f.hom)
       (Topology.precoverage.{u, v} .smooth B S hS) :=
-  isLocalAtSource_smooth_of_schemes B S hS (@Smooth.{u} : MorphismProperty Scheme.{u})
+  isLocalAtSource_smooth_of_schemes B S hS (@AlgebraicGeometry.Smooth.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
     Smooth.isEtaleLocalOnSourceAndTarget
 
 /-- **Stacks 06FC**, the smooth case. Smoothness of morphisms of algebraic spaces over `S` is
@@ -461,3 +463,4 @@ theorem isSmoothLocalOnSourceAndTarget_smooth :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

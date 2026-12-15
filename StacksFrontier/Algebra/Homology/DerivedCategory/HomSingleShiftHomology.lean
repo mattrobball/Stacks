@@ -30,13 +30,15 @@ the unshifted spelling, with `U` placed in degree `j` rather than in degree `0` 
 * [Stacks Project, Tag 06XS](https://stacks.math.columbia.edu/tag/06XS)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
+open _root_.CategoryTheory CategoryTheory.Limits _root_.CategoryTheory.Pretriangulated
 
 universe w v u
 
 namespace DerivedCategory
+open scoped _root_.DerivedCategory
 
 variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.{w} 𝒜]
 
@@ -44,19 +46,20 @@ variable {𝒜 : Type u} [Category.{v} 𝒜] [Abelian 𝒜] [HasDerivedCategory.
 cohomology.**  If `L` has no cohomology below degree `j` and every morphism `U[0] ⟶ L⟦j⟧` of
 `D(𝒜)` is zero, then every morphism `U ⟶ H^j(L)` of `𝒜` is zero. -/
 theorem eq_zero_of_forall_hom_single_shift_eq_zero (U : 𝒜) (L : DerivedCategory 𝒜) (j : ℤ)
-    (hL : TStructure.t.IsGE L j)
-    (hvan : ∀ φ : (singleFunctor 𝒜 0).obj U ⟶ L⟦j⟧, φ = 0)
-    (s : U ⟶ (homologyFunctor 𝒜 j).obj L) : s = 0 := by
+    (hL : _root_.DerivedCategory.TStructure.t.IsGE L j)
+    (hvan : ∀ φ : (_root_.DerivedCategory.singleFunctor 𝒜 0).obj U ⟶ L⟦j⟧, φ = 0)
+    (s : U ⟶ (_root_.DerivedCategory.homologyFunctor 𝒜 j).obj L) : s = 0 := by
   have := hL
   obtain ⟨φ, hφ⟩ := (bijective_homologyFunctor_shiftMap_of_isLE_of_isGE
-    ((singleFunctor 𝒜 0).obj U) L 0 j j j (by omega) le_rfl).surjective
-    ((singleFunctorCompHomologyFunctorIso 𝒜 0).hom.app U ≫ s)
+    ((_root_.DerivedCategory.singleFunctor 𝒜 0).obj U) L 0 j j j (by omega) le_rfl).surjective
+    ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 0).hom.app U ≫ s)
   dsimp only at hφ
   rw [hvan φ, Functor.shiftMap_zero] at hφ
-  refine (cancel_epi ((singleFunctorCompHomologyFunctorIso 𝒜 0).hom.app U)).mp ?_
+  refine (cancel_epi ((_root_.DerivedCategory.singleFunctorCompHomologyFunctorIso 𝒜 0).hom.app U)).mp ?_
   rw [comp_zero]
   exact hφ.symm
 
 end DerivedCategory
 
 end
+end Stacks

@@ -233,7 +233,7 @@ theorem map_irrelevant_eq_top (s : Fin (n + 1) → Γ(X, ⊤))
 the unit ideal**: the direction of Stacks Tag 01NE with geometric content, in the case the general
 construction is glued from. -/
 def toProjectiveSpaceAtUniverse (s : Fin (n + 1) → Γ(X, ⊤))
-    (hs : Ideal.span (Set.range s) = ⊤) : X ⟶ projectiveSpaceAtUniverse.{u} n :=
+    (hs : Ideal.span (Set.range s) = ⊤) : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n :=
   Proj.fromOfGlobalSections (coordGrading.{u} n) (sectionsHom s) (map_irrelevant_eq_top s hs)
 
 /-- The morphism depends on the family of sections only, not on the proof that it spans. -/
@@ -264,19 +264,19 @@ theorem iSup_basicOpen_eq_top : ⨆ i, X.basicOpen (s i) = ⊤ :=
 global sections of `𝒪_X` spanning the unit ideal. No compatibility has to be checked: `ℙⁿ_S` is a
 fibre product over the terminal scheme, which is
 `Stacks.AmpleProjectiveImmersion.liftOver`. -/
-def toProjectiveSpaceOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ projectiveSpaceOver n S :=
+def toProjectiveSpaceOver {S : Scheme.{u}} (f : X ⟶ S) : X ⟶ AlgebraicGeometry.projectiveSpaceOver n S :=
   Stacks.AmpleProjectiveImmersion.liftOver f (toProjectiveSpaceAtUniverse s hs)
 
 /-- The morphism `X ⟶ ℙⁿ_S` composed with the projection to `S` is the structure morphism `f`. -/
 @[simp] theorem toProjectiveSpaceOver_fst {S : Scheme.{u}} (f : X ⟶ S) :
     toProjectiveSpaceOver s hs f ≫ pullback.fst (terminal.from S)
-      (terminal.from (projectiveSpaceAtUniverse.{u} n)) = f :=
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) = f :=
   Stacks.AmpleProjectiveImmersion.liftOver_fst _ _
 
 /-- The morphism `X ⟶ ℙⁿ_S` composed with the projection to the integral model is
 `toProjectiveSpaceAtUniverse s hs`. -/
 @[simp] theorem toProjectiveSpaceOver_snd {S : Scheme.{u}} (f : X ⟶ S) :
-    toProjectiveSpaceOver s hs f ≫ projectiveSpaceOver.toIntegralAtUniverse n S =
+    toProjectiveSpaceOver s hs f ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegralAtUniverse n S =
       toProjectiveSpaceAtUniverse s hs :=
   Stacks.AmpleProjectiveImmersion.liftOver_snd _ _
 
@@ -299,29 +299,29 @@ section Universe0
 /-- The morphism to the literal integral model `Proj ℤ[T₀, …, Tₙ]` at universe zero, through
 `AlgebraicGeometry.projectiveSpaceIntegralIso`. -/
 def toProjectiveSpace {X : Scheme.{0}} {n : ℕ} (s : Fin (n + 1) → Γ(X, ⊤))
-    (hs : Ideal.span (Set.range s) = ⊤) : X ⟶ projectiveSpace n :=
-  toProjectiveSpaceAtUniverse s hs ≫ (projectiveSpaceIntegralIso n).inv
+    (hs : Ideal.span (Set.range s) = ⊤) : X ⟶ AlgebraicGeometry.projectiveSpace n :=
+  toProjectiveSpaceAtUniverse s hs ≫ (AlgebraicGeometry.projectiveSpaceIntegralIso n).inv
 
 /-- The morphism to `ℙⁿ_S` at universe zero, through the repository's
 `AlgebraicGeometry.projectiveSpaceOver.lift`. -/
 def toProjectiveSpaceOverZero {X S : Scheme.{0}} {n : ℕ} (f : X ⟶ S)
     (s : Fin (n + 1) → Γ(X, ⊤)) (hs : Ideal.span (Set.range s) = ⊤) :
-    X ⟶ projectiveSpaceOver n S :=
-  projectiveSpaceOver.lift n f (toProjectiveSpace s hs)
+    X ⟶ AlgebraicGeometry.projectiveSpaceOver n S :=
+  AlgebraicGeometry.projectiveSpaceOver.lift n f (toProjectiveSpace s hs)
 
 /-- The morphism `X ⟶ ℙⁿ_S` composed with the projection to `S` is the structure morphism `f`. -/
 @[simp] theorem toProjectiveSpaceOverZero_fst {X S : Scheme.{0}} {n : ℕ} (f : X ⟶ S)
     (s : Fin (n + 1) → Γ(X, ⊤)) (hs : Ideal.span (Set.range s) = ⊤) :
     toProjectiveSpaceOverZero f s hs ≫ pullback.fst _ _ = f :=
-  projectiveSpaceOver.lift_fst n f _
+  AlgebraicGeometry.projectiveSpaceOver.lift_fst n f _
 
 /-- The morphism `X ⟶ ℙⁿ_S` composed with the projection to `Proj ℤ[T₀, …, Tₙ]` is
 `toProjectiveSpace s hs`. -/
 @[simp] theorem toProjectiveSpaceOverZero_toIntegral {X S : Scheme.{0}} {n : ℕ} (f : X ⟶ S)
     (s : Fin (n + 1) → Γ(X, ⊤)) (hs : Ideal.span (Set.range s) = ⊤) :
-    toProjectiveSpaceOverZero f s hs ≫ projectiveSpaceOver.toIntegral n S =
+    toProjectiveSpaceOverZero f s hs ≫ AlgebraicGeometry.projectiveSpaceOver.toIntegral n S =
       toProjectiveSpace s hs :=
-  projectiveSpaceOver.lift_toIntegral n f _
+  AlgebraicGeometry.projectiveSpaceOver.lift_toIntegral n f _
 
 end Universe0
 
@@ -371,7 +371,7 @@ theorem exists_hom_of_cover (hA : HasPullbackNaturality.{u}) (hB : HasUnitInvari
       resOfLE (inf_le_left : U i ⊓ U j ≤ U i) (t i k) =
         (u : Γ((U i ⊓ U j : X.Opens).toScheme, ⊤)) *
           resOfLE (inf_le_right : U i ⊓ U j ≤ U j) (t j k)) :
-    ∃ g : X ⟶ projectiveSpaceAtUniverse.{u} n,
+    ∃ g : X ⟶ AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n,
       ∀ i, (U i).ι ≫ g = toProjectiveSpaceAtUniverse (t i) (ht i) := by
   have key : ∀ i j, X.homOfLE (inf_le_left : U i ⊓ U j ≤ U i) ≫
       toProjectiveSpaceAtUniverse (t i) (ht i) =

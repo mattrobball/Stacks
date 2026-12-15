@@ -21,9 +21,11 @@ cyclic-cover argument in the duality of the first cohomology of a curve.
 * `Finsupp.finrank_ker_lmapDomain_sub_id_eq_one`: the invariants form a line.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace Finsupp
+open scoped _root_.Finsupp
 
 variable {K T : Type*} [Field K] (σ : T ≃ T)
 
@@ -70,3 +72,4 @@ theorem finrank_ker_lmapDomain_sub_id_eq_one [Finite T] [Nonempty T]
 end Finsupp
 
 end
+end Stacks

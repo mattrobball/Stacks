@@ -37,16 +37,18 @@ under base change.
 * [Stacks Project, Tag 0BPR](https://stacks.math.columbia.edu/tag/0BPR)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 open Stacks.Thickenings
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
+open scoped _root_.AlgebraicGeometry
 
 universe u w
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- If `𝒴 ⊂ 𝒴'` is a first-order thickening of algebraic
 stacks over `S` and `𝒳 = 𝒴 ×_{𝒴'} 𝒳'` for a 1-morphism `g : 𝒳' ⟶ 𝒴'`, then `𝒳 ⊂ 𝒳'` — the
@@ -55,7 +57,7 @@ projection `P.fst` — is a first-order thickening. -/
 theorem isFirstOrderThickening_fst_of_isTwoFibreProduct
     {𝒴 𝒴' 𝒳' : Stack.AlgebraicStacks.{u, w} B S hS} {j : 𝒴 ⟶ 𝒴'} {g : 𝒳' ⟶ 𝒴'}
     (hj : IsFirstOrderThickening B S hS j)
-    (P : Bicategory.TwoCommSq g j) (hP : Bicategory.IsTwoFibreProduct P) :
+    (P : CategoryTheory.Bicategory.TwoCommSq g j) (hP : CategoryTheory.Bicategory.IsTwoFibreProduct P) :
     IsFirstOrderThickening B S hS P.fst :=
   ⟨isClosedImmersion_baseChange B S hS P hP hj.1,
     Stack.prop_baseChange_of_isTwoFibreProduct.{u, u, u} B S hS
@@ -67,3 +69,4 @@ theorem isFirstOrderThickening_fst_of_isTwoFibreProduct
 end AlgebraicGeometry.Stack.AlgebraicStacks
 
 end
+end Stacks

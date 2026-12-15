@@ -228,7 +228,7 @@ reduced. -/
   reducedness is `IsReduced`. No Noetherian hypothesis, so this is not an instance of Mathlib's \
   `AlgebraicGeometry.GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian`. \
   See the module docstring.", sga "1 II 3.1" "reduced, O_y ⇒ O_x"]
-public theorem Algebra.isReduced_of_smooth (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+public theorem _root_.Stacks.Algebra.isReduced_of_smooth (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     [Algebra.Smooth R S] [IsReduced R] : IsReduced S :=
   Stacks.Smooth.ReducedBase.solution R S
 

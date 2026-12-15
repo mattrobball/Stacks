@@ -91,9 +91,10 @@ than assumed.
 * [Stacks Project, Tag 05I0](https://stacks.math.columbia.edu/tag/05I0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -298,12 +299,12 @@ def elementaryEtaleLocalizationOfSquare {R S : Type u} [CommRing R] [CommRing S]
   have hbres : IsIso ((Spec.map b).residueFieldMap q') := by
     rw [hbp, Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso'
-      ((U.toBase.isIso_residueFieldMap_congr heq).mpr
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr U.toBase heq)).mpr
         ((EtaleNeighborhood.isElementary_iff U).mp hU)) inferInstance
   have hares : IsIso ((Spec.map a).residueFieldMap p') := by
     rw [hap, Scheme.residueFieldMap_comp]
     exact IsIso.comp_isIso'
-      ((V.toBase.isIso_residueFieldMap_congr hep).mpr
+      (((AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_congr V.toBase hep)).mpr
         ((EtaleNeighborhood.isElementary_iff V).mp hV)) inferInstance
   have hae : Etale (Spec.map a) := by
     rw [hap]
@@ -335,6 +336,7 @@ def elementaryEtaleLocalizationOfSquare {R S : Type u} [CommRing R] [CommRing S]
 end AlgebraicGeometry
 
 namespace Module
+open scoped _root_.Module
 
 /-- **Stacks Project, Tag 05I1.** Let `R → S` be a ring map of finite type, let `M` be a finite
 `S`-module and let `q` be a prime of `S`. There is an elementary étale localization of `R → S`
@@ -356,17 +358,17 @@ theorem exists_elementaryEtaleLocalization_completeDevissageAt (R S M : Type u) 
   let N : ModuleCat.{u} (CommRingCat.of S) := ModuleCat.of S M
   let F : (Spec (.of S)).Modules := tilde N
   let x : Spec (.of S) := ⟨q, inferInstance⟩
-  have : LocallyOfFiniteType f := locallyOfFiniteType_specMap_algebraMap R S
-  have : F.IsFiniteType := (tilde_isFiniteType_iff N).2 inferInstance
+  have : LocallyOfFiniteType f := AlgebraicGeometry.locallyOfFiniteType_specMap_algebraMap R S
+  have : F.IsFiniteType := (AlgebraicGeometry.tilde_isFiniteType_iff N).2 inferInstance
   obtain ⟨U, V, h, hU, hV, hsq, hpt, hUa, hVa, hft, hq, hf, ⟨D⟩⟩ :=
-    exists_isAffine_etaleNeighborhood_completeDevissageAt f F x
+    AlgebraicGeometry.exists_isAffine_etaleNeighborhood_completeDevissageAt f F x
   let : IsAffine U.scheme := hUa
   let : IsAffine V.scheme := hVa
   let : LocallyOfFiniteType h := hft
   let : ((Scheme.Modules.pullback U.toBase).obj F).IsQuasicoherent := hq
   let : ((Scheme.Modules.pullback U.toBase).obj F).IsFiniteType := hf
-  let E := elementaryEtaleLocalizationOfSquare q U V h hU hV hsq hpt
-  have hFT : Algebra.FiniteType E.R' E.S' := finiteType_appTop_of_isAffine h
+  let E := AlgebraicGeometry.elementaryEtaleLocalizationOfSquare q U V h hU hV hsq hpt
+  have hFT : Algebra.FiniteType E.R' E.S' := AlgebraicGeometry.finiteType_appTop_of_isAffine h
   refine ⟨E, hFT, ?_⟩
   let : Algebra.FiniteType E.R' E.S' := hFT
   have hMfin : Module.Finite E.S' (TensorProduct S E.S' M) := Module.Finite.base_change S E.S' M
@@ -378,29 +380,30 @@ theorem exists_elementaryEtaleLocalization_completeDevissageAt (R S M : Type u) 
   let q' : PrimeSpectrum E.S' := U.scheme.isoSpec.hom U.point
   -- The structure morphism of the localized situation, read on spectra.
   have hhom : eX.hom ≫ h ≫ eY.inv = Spec.map (CommRingCat.ofHom (algebraMap E.R' E.S')) :=
-    (specMap_appTop_eq h).symm
+    (AlgebraicGeometry.specMap_appTop_eq h).symm
   have : LocallyOfFiniteType (h ≫ eY.inv) := inferInstanceAs
     (LocallyOfFiniteType (h ≫ V.scheme.isoSpec.hom))
   have : LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap E.R' E.S'))) :=
-    locallyOfFiniteType_specMap_algebraMap E.R' E.S'
+    AlgebraicGeometry.locallyOfFiniteType_specMap_algebraMap E.R' E.S'
   have : (tilde (ModuleCat.of E.S' (TensorProduct S E.S' M))).IsFiniteType :=
-    (tilde_isFiniteType_iff (ModuleCat.of E.S' (TensorProduct S E.S' M))).2 hMfin
+    (AlgebraicGeometry.tilde_isFiniteType_iff (ModuleCat.of E.S' (TensorProduct S E.S' M))).2 hMfin
   -- The module on the shrunken source is the base change of `M`.
   have hb : eX.hom ≫ U.toBase = Spec.map b :=
-    (specMap_comp_appTop_eq U.toBase).symm
+    (AlgebraicGeometry.specMap_comp_appTop_eq U.toBase).symm
   let eF : (Scheme.Modules.pullback eX.hom).obj ((Scheme.Modules.pullback U.toBase).obj F) ≅
       tilde (ModuleCat.of E.S' (TensorProduct S E.S' M)) :=
     (Scheme.Modules.pullbackComp eX.hom U.toBase).app F ≪≫
       (Scheme.Modules.pullbackCongr hb).app F ≪≫
-      (pullbackTildeIso (.of S) (.of E.S') b).app N
+      (AlgebraicGeometry.pullbackTildeIso (.of S) (.of E.S') b).app N
   -- Transport the dévissage to the spectra and read it algebraically.
   have hxpt : eX.hom q' = U.point := by
     change (U.scheme.isoSpec.hom ≫ U.scheme.isoSpec.inv) U.point = U.point
     rw [U.scheme.isoSpec.hom_inv_id]
     rfl
-  exact geometricCompleteDevissageAtGivesAlgebraic E.R' E.S' (TensorProduct S E.S' M) q'
+  exact AlgebraicGeometry.geometricCompleteDevissageAtGivesAlgebraic E.R' E.S' (TensorProduct S E.S' M) q'
     ⟨(D.ofBaseIsoHom eY (by simp)).ofSourceIso eX hhom eF hxpt⟩
 
 end Module
 
 end
+end Stacks

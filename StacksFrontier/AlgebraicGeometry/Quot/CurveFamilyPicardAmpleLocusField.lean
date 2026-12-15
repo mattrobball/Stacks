@@ -48,13 +48,15 @@ No tag is registered in this file.
 * [Stacks Project, Tag 0D31](https://stacks.math.columbia.edu/tag/0D31)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 namespace CurveFamily
 
@@ -70,7 +72,7 @@ induced by the structure morphism.
 and separated, so it has an ample invertible module (Stacks 09NZ). Over the affine base `Spec K`
 that module is relatively ample (Stacks 01VK). -/
 theorem exists_isRelativelyAmple_reprX_of_base_eq {K : Type u} [Field K]
-    (hK : B.Contains (Spec (.of K))) (F : CurveFamily B hZ)
+    (hK : B.Contains (AlgebraicGeometry.Spec (.of K))) (F : CurveFamily B hZ)
     (hF : F.base = integerSiteObject B hZ hK) (hrep : F.total.obj.IsRepresentable) :
     ∃ (L : ((BigFppfOver.toScheme B integerBase hZ).obj F.total.obj.reprX).Modules)
       (_ : Stacks.Ample.IsInvertibleModule _ L),
@@ -90,25 +92,25 @@ theorem exists_isRelativelyAmple_reprX_of_base_eq {K : Type u} [Field K]
   have hg : yoneda.map g = e.hom.hom ≫ toBase.hom := by
     rw [Functor.map_preimage, Iso.refl_hom]
     exact congrArg (total.obj.reprW.hom ≫ ·) (Category.comp_id toBase.hom)
-  let Y : Scheme.{u} := (BigFppfOver.toScheme B integerBase hZ).obj T
-  let f : Y ⟶ Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map g
-  have : IsProper f := by
+  let Y : AlgebraicGeometry.Scheme.{u} := (BigFppfOver.toScheme B integerBase hZ).obj T
+  let f : Y ⟶ AlgebraicGeometry.Spec (.of K) := (BigFppfOver.toScheme B integerBase hZ).map g
+  have : AlgebraicGeometry.IsProper f := by
     refine Space.isProper_toScheme_map_of_isProper_yoneda_map B integerBase hZ g ?_
     rw [hg]
     have : IsIso e.hom.hom := inferInstanceAs (IsIso ((ObjectProperty.ι _).map e.hom))
     exact Space.isProper_comp B integerBase hZ (isAlgebraicSpace_yoneda B integerBase hZ _)
       total.property (isAlgebraicSpace_yoneda B integerBase hZ _) e.hom.hom toBase.hom
       (Space.isProper_of_isIso B integerBase hZ e.hom.hom) hproper
-  have : Subsingleton (Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
+  have : Subsingleton (AlgebraicGeometry.Spec (.of K)) := inferInstanceAs (Subsingleton (PrimeSpectrum K))
   have hdimY : topologicalKrullDim (Y : Type u) ≤ 1 := by
     change topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1
     rw [← Space.dimension_yoneda_eq_topologicalKrullDim B integerBase hZ,
       Space.dimension_eq_of_iso B integerBase hZ (isAlgebraicSpace_yoneda B integerBase hZ _)
         total.property ((ObjectProperty.ι _).mapIso e)]
     exact iSup_le hdim
-  have : CompactSpace Y := (quasiCompact_iff_compactSpace f).mp inferInstance
-  have : IsNoetherian Y :=
-    { toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian f
+  have : CompactSpace Y := (AlgebraicGeometry.quasiCompact_iff_compactSpace f).mp inferInstance
+  have : AlgebraicGeometry.IsNoetherian Y :=
+    { toIsLocallyNoetherian := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian f
       toCompactSpace := inferInstance }
   have : Y.IsSeparated := ⟨by rw [← terminal.comp_from f]; infer_instance⟩
   obtain ⟨L, hL, hamp⟩ :=
@@ -128,23 +130,23 @@ the algebraic space `X_x` by
 `AlgebraicGeometry.Space.exists_isInvertibleModule_isRelativelyAmple_of_presentation`. -/
 theorem exists_picardObject_isInAmpleLocus_of_point (X : CurveFamily B hZ)
     (t : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
-    ∃ (K : Type u) (_ : Field K) (hK : B.Contains (Spec (.of K)))
+    ∃ (K : Type u) (_ : Field K) (hK : B.Contains (AlgebraicGeometry.Spec (.of K)))
       (x : (schemeOverIntegers B).obj (B.obj hK) ⟶ X.base),
       t ∈ Set.range ((BigFppfOver.toScheme B integerBase hZ).map x) ∧
       ∃ A : Space.PicardObject X.picardSituation, A.T = X.picardTestScheme x ∧
         A.IsInAmpleLocus := by
   let Y₀ := (BigFppfOver.toScheme B integerBase hZ).obj X.base
-  have hK : B.Contains (Spec (.of (Y₀.residueField t))) :=
+  have hK : B.Contains (AlgebraicGeometry.Spec (.of (Y₀.residueField t))) :=
     B.residueField_spec_contains X.base.left.property t
   let x : (schemeOverIntegers B).obj (B.obj hK) ⟶ X.base :=
     Over.homMk (B.inclusion.preimage (Y₀.fromSpecResidueField t))
-      (ObjectProperty.hom_ext _ (specULiftZIsTerminal.hom_ext _ _))
+      (ObjectProperty.hom_ext _ (AlgebraicGeometry.specULiftZIsTerminal.hom_ext _ _))
   refine ⟨Y₀.residueField t, inferInstance, hK, x, ?_, ?_⟩
   · have hx : (BigFppfOver.toScheme B integerBase hZ).map x = Y₀.fromSpecResidueField t :=
       B.inclusion.map_preimage _
     rw [hx]
-    obtain ⟨p⟩ : Nonempty (Spec (Y₀.residueField t)) := inferInstance
-    exact ⟨p, Scheme.fromSpecResidueField_apply t _⟩
+    obtain ⟨p⟩ : Nonempty (AlgebraicGeometry.Spec (Y₀.residueField t)) := inferInstance
+    exact ⟨p, AlgebraicGeometry.Scheme.fromSpecResidueField_apply t _⟩
   · let F := X.baseChange x
     have hF : F.base = integerSiteObject B hZ hK := rfl
     have hrep := F.isRepresentable_total_of_base_eq (K := Y₀.residueField t)
@@ -160,3 +162,4 @@ end CurveFamily
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -51,9 +51,10 @@ base change maps.
 * [Stacks Project, Tag 0DG0](https://stacks.math.columbia.edu/tag/0DG0)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite TwoSquare
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite TwoSquare
 
 universe u
 
@@ -67,6 +68,7 @@ theorem CategoryTheory.TwoSquare.mk_natTrans_app {C₁ C₂ C₃ C₄ : Type*} [
     (TwoSquare.mk T L R Bo α).app X = α.app X := rfl
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- At sheaves of sets of the site's universe, the component of the composition comparison of
 direct images `AlgebraicGeometry.smallEtaleSheafPushforwardCompIso` is that of
@@ -138,10 +140,11 @@ end SmallEtale
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 universe u' v'
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (A : Type u') [Category.{v'} A]
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S} (A : Type u') [Category.{v'} A]
 
 /-- The comparison of direct images along a morphism of the site acts on sections by restriction
 along the base-change comparison of the chart functors. -/
@@ -576,8 +579,8 @@ theorem representedPushforwardCube (Q : W' ⟶ V) (e₁ : n' ≫ m = Q) (e₂ : 
         TwoSquare.mk _ _ _ _ (representedPushforwardIso n A).hom := by
   refine NatTrans.ext (funext fun M => ?_)
   rewrite [SmallEtale.ts_whiskerLeft_app, SmallEtale.ts_whiskerRight_app, SmallEtale.ts_vComp_app,
-    SmallEtale.ts_vComp_app, TwoSquare.mk_natTrans_app, TwoSquare.mk_natTrans_app,
-    TwoSquare.mk_natTrans_app, TwoSquare.mk_natTrans_app,
+    SmallEtale.ts_vComp_app, CategoryTheory.TwoSquare.mk_natTrans_app, CategoryTheory.TwoSquare.mk_natTrans_app,
+    CategoryTheory.TwoSquare.mk_natTrans_app, CategoryTheory.TwoSquare.mk_natTrans_app,
     SmallEtale.boundedBaseChangeMate_natTrans_app, Category.assoc, Category.assoc, Category.assoc,
     representedPushforwardIso_factoredComp_app_assoc A m n' Q e₁ hQ₁ M,
     representedPushforwardIso_factoredCompInv_app_assoc A n m' Q e₂ hQ₂ M,
@@ -706,3 +709,4 @@ end BaseChange
 end AlgebraicGeometry.Space
 
 end
+end Stacks

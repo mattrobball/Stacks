@@ -3,7 +3,9 @@ module
 public import Mathlib.RingTheory.IsTensorProduct
 public import StacksFrontier.RingTheory.SpreadingOut.FlatModel
 
+namespace Stacks
 namespace IsBaseChange.C1573
+open scoped _root_.IsBaseChange
 end IsBaseChange.C1573
 
 /-!
@@ -17,11 +19,12 @@ an isomorphism of the coefficient rings together with compatible isomorphisms of
 
 @[expose] public section
 
-open TensorProduct
+open _root_.TensorProduct
 
 namespace IsBaseChange
+open scoped _root_.IsBaseChange
 
-open _root_.IsBaseChange.C1573
+open _root_.Stacks.IsBaseChange.C1573
 variable {R S M N : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid M] [Module R M] [AddCommMonoid N] [Module R N] [Module S N]
   [IsScalarTower R S N]
@@ -82,3 +85,5 @@ theorem C1573.exists_of_ringEquiv {S' M' N' : Type*} [CommSemiring S'] [Algebra 
     (fun m => (eN.apply_symm_apply (f' (eM m))).symm) h⟩
 
 end IsBaseChange
+end
+end Stacks

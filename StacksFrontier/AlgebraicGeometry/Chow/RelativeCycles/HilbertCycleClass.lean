@@ -116,7 +116,7 @@ private theorem supp_pushforward_subset_range {X Y : Scheme.{u}} (i : Y ⟶ X)
 /-- If `f` has relative dimension at most `d`, then the local dimension of the fibre `f⁻¹(y)` at
 a point `z` is at most `d`. -/
 public theorem topologicalKrullDimAt_fiber_le_of_relativeDimensionLE {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimensionLE f d) {x : X} {y : Y}
+    (f : X ⟶ Y) [LocallyOfFiniteType f] {d : ℕ} (hf : AlgebraicGeometry.RelativeDimensionLE f d) {x : X} {y : Y}
     (hxy : f x = y) (z : f.fiber y) (hx : x = f.fiberι y z) :
     topologicalKrullDimAt (f.fiber y) z ≤ (d : WithBot ℕ∞) := by
   subst y
@@ -125,15 +125,15 @@ public theorem topologicalKrullDimAt_fiber_le_of_relativeDimensionLE {X Y : Sche
     apply Subtype.ext
     change f.fiberι (f x) (f.asFiber x) = f.fiberι (f x) z
     simpa only [f.fiberι_asFiber] using hx
-  simpa only [relativeDimensionLEAt_iff, hpoint] using hf x
+  simpa only [AlgebraicGeometry.relativeDimensionLEAt_iff, hpoint] using hf x
 
 /-- A morphism of relative dimension at most `d` has fibres of dimension at most `d`. -/
 public theorem topologicalKrullDim_fiber_le_of_relativeDimensionLE {X Y : Scheme.{u}}
-    (f : X ⟶ Y) [LocallyOfFiniteType f] {d : ℕ} (hf : RelativeDimensionLE f d) (y : Y) :
+    (f : X ⟶ Y) [LocallyOfFiniteType f] {d : ℕ} (hf : AlgebraicGeometry.RelativeDimensionLE f d) (y : Y) :
     topologicalKrullDim (f.fiber y) ≤ (d : WithBot ℕ∞) := by
-  rw [topologicalKrullDim_eq_iSup_localKrullDim]
+  rw [TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim]
   refine iSup_le fun z => ?_
-  rw [← topologicalKrullDimAt_eq_localKrullDim]
+  rw [← TopologicalSpace.topologicalKrullDimAt_eq_localKrullDim]
   exact topologicalKrullDimAt_fiber_le_of_relativeDimensionLE f hf
     (Set.mem_singleton_iff.mp (f.fiberHomeo y z).property) z rfl
 
@@ -227,7 +227,7 @@ structure HilbertCycleDatum {X S : Scheme.{u}} (f : X ⟶ S) (r : ℕ) where
   /-- `Z ⟶ S` has relative dimension at most `r`, in the sense of Tag 02NJ. -/
   relativeDimensionLE :
     letI : LocallyOfFiniteType (ideal.subschemeι ≫ f) := by infer_instance
-    RelativeDimensionLE (ideal.subschemeι ≫ f) r
+    AlgebraicGeometry.RelativeDimensionLE (ideal.subschemeι ≫ f) r
 
 namespace HilbertCycleDatum
 
@@ -242,8 +242,8 @@ abbrev structureModule (Z : HilbertCycleDatum f r) : X.Modules :=
 /-- The pushed-forward structure sheaf of a closed subscheme is of finite type. -/
 instance structureModule_isFiniteType (Z : HilbertCycleDatum f r) :
     Z.structureModule.IsFiniteType :=
-  (isFiniteType_iff_pushforward_isFiniteType Z.ideal.subschemeι _).mp
-    (structureSheaf_isFiniteType Z.ideal.subscheme)
+  (AlgebraicGeometry.isFiniteType_iff_pushforward_isFiniteType Z.ideal.subschemeι _).mp
+    (AlgebraicGeometry.structureSheaf_isFiniteType Z.ideal.subscheme)
 
 /-- The pushed-forward structure sheaf of a closed subscheme is quasi-coherent. -/
 instance structureModule_isQuasicoherent (Z : HilbertCycleDatum f r) :

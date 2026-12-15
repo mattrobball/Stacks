@@ -71,15 +71,17 @@ product *over `F`*, and `F` is not an object of the site.
 * [Stacks Project, Tag 03EC](https://stacks.math.columbia.edu/tag/03EC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
 namespace SmallEtale
@@ -198,3 +200,4 @@ theorem smallEtaleRingedSite_hasSheafify_over (hF : IsAlgebraicSpace B S hS F) :
 end AlgebraicGeometry.Space
 
 end
+end Stacks

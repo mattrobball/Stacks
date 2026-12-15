@@ -191,10 +191,10 @@ theorem toNat_residueTrdeg_genericPoint {P Z : Scheme.{u}} (p : P ⟶ Z) [Locall
     change LocallyOfFiniteType (pullback.snd p (Z.fromSpecResidueField (p.base ξ)))
     infer_instance
   have hrelη := hrel (p.base ξ) ⟨p.asFiber ξ⟩
-  have hAt := @topologicalKrullDimAt_eq_of_equidimensional _ _ (p.fiber (p.base ξ))
+  have hAt := @AlgebraicGeometry.topologicalKrullDimAt_eq_of_equidimensional _ _ (p.fiber (p.base ξ))
     (p.fiberToSpecResidueField (p.base ξ)) hq r hrelη.1 hrelη.2 (p.asFiber ξ)
   have hzero := ringKrullDim_stalk_fiber_genericPoint p W
-  have hfx := topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg p ξ
+  have hfx := AlgebraicGeometry.topologicalKrullDimAt_fiber_eq_krullDimOfRing_stalk_add_trdeg p ξ
   change topologicalKrullDimAt (p.fiber (p.base ξ)) (p.asFiber ξ) =
     ringKrullDim ((p.fiber (p.base ξ)).presheaf.stalk (p.asFiber ξ)) +
       (Cardinal.toENat (residueTrdeg p ξ) : WithBot ℕ∞) at hfx

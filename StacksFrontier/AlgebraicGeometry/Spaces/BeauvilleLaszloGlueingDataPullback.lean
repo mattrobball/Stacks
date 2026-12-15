@@ -44,9 +44,10 @@ it.
 * [Stacks Project, Tag 0F9U](https://stacks.math.columbia.edu/tag/0F9U)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
@@ -55,7 +56,7 @@ namespace BeauvilleLaszlo.Space
 /-! ### Base change preserves fibre products -/
 
 /-- **Base change of algebraic spaces preserves fibre products.** -/
-theorem baseChange_preservesLimitsOfShape_cospan (B : BigFppfSite.{u}) (S T : Scheme.{u})
+theorem baseChange_preservesLimitsOfShape_cospan (B : AlgebraicGeometry.BigFppfSite.{u}) (S T : Scheme.{u})
     (hS : B.Contains S) (hT : B.Contains T) (g : B.obj hS ⟶ B.obj hT) :
     PreservesLimitsOfShape WalkingCospan (baseChange B S T hS hT g) :=
   ⟨fun {K} =>
@@ -67,7 +68,7 @@ theorem baseChange_preservesLimitsOfShape_cospan (B : BigFppfSite.{u}) (S T : Sc
 
 section Pullback
 
-variable (B : BigFppfSite.{u}) (U' U X' : Scheme.{u}) (hU' : B.Contains U')
+variable (B : AlgebraicGeometry.BigFppfSite.{u}) (U' U X' : Scheme.{u}) (hU' : B.Contains U')
   (hU : B.Contains U) (hX' : B.Contains X')
   (gU : B.obj hU' ⟶ B.obj hU) (gX' : B.obj hU' ⟶ B.obj hX')
 
@@ -78,16 +79,16 @@ variable {U' U X' hU' hU hX' gU gX'}
 /-- The structure arrow over `U` of the componentwise fibre product. -/
 noncomputable abbrev glueingDataPullbackToU {D E T : GlueingData B U' U X' hU' hU hX' gU gX'}
     (a : D ⟶ T) (b : E ⟶ T) :
-    pullback a.hom.left.left b.hom.left.left ⟶
-      (baseChange B U' U hU' hU gU).obj (pullback a.hom.left.right b.hom.left.right) :=
+    Limits.pullback a.hom.left.left b.hom.left.left ⟶
+      (baseChange B U' U hU' hU gU).obj (Limits.pullback a.hom.left.right b.hom.left.right) :=
   pullback.map _ _ _ _ D.obj.left.hom E.obj.left.hom T.obj.left.hom a.hom.left.w b.hom.left.w ≫
     (PreservesPullback.iso (baseChange B U' U hU' hU gU) a.hom.left.right b.hom.left.right).inv
 
 /-- The structure arrow over `X'` of the componentwise fibre product. -/
 noncomputable abbrev glueingDataPullbackToX' {D E T : GlueingData B U' U X' hU' hU hX' gU gX'}
     (a : D ⟶ T) (b : E ⟶ T) :
-    pullback a.hom.left.left b.hom.left.left ⟶
-      (baseChange B U' X' hU' hX' gX').obj (pullback a.hom.right b.hom.right) :=
+    Limits.pullback a.hom.left.left b.hom.left.left ⟶
+      (baseChange B U' X' hU' hX' gX').obj (Limits.pullback a.hom.right b.hom.right) :=
   pullback.map _ _ _ _ D.obj.hom E.obj.hom T.obj.hom a.hom.w b.hom.w ≫
     (PreservesPullback.iso (baseChange B U' X' hU' hX' gX') a.hom.right b.hom.right).inv
 
@@ -100,8 +101,8 @@ noncomputable def glueingDataPullback {D E T : GlueingData B U' U X' hU' hU hX' 
   have : IsIso D.obj.hom := D.property.2
   have : IsIso E.obj.hom := E.property.2
   have : IsIso T.obj.hom := T.property.2
-  ⟨⟨⟨pullback a.hom.left.left b.hom.left.left, pullback a.hom.left.right b.hom.left.right,
-      glueingDataPullbackToU B a b⟩, pullback a.hom.right b.hom.right,
+  ⟨⟨⟨Limits.pullback a.hom.left.left b.hom.left.left, Limits.pullback a.hom.left.right b.hom.left.right,
+      glueingDataPullbackToU B a b⟩, Limits.pullback a.hom.right b.hom.right,
       glueingDataPullbackToX' B a b⟩,
     ⟨inferInstanceAs (IsIso (glueingDataPullbackToU B a b)),
       inferInstanceAs (IsIso (glueingDataPullbackToX' B a b))⟩⟩
@@ -155,7 +156,7 @@ theorem isPullback_glueingDataPullback {D E T : GlueingData B U' U X' hU' hU hX'
     (a : D ⟶ T) (b : E ⟶ T) :
     IsPullback (glueingDataPullbackFst B a b) (glueingDataPullbackSnd B a b) a b := by
   let ι := ObjectProperty.ι (fun Z : Comma
-      (Comma.fst (𝟭 (AlgebraicSpaces B U' hU')) (baseChange B U' U hU' hU gU))
+      (Comma.fst (𝟭 (AlgebraicGeometry.AlgebraicSpaces B U' hU')) (baseChange B U' U hU' hU gU))
       (baseChange B U' X' hU' hX' gX') => IsIso Z.left.hom ∧ IsIso Z.hom)
   have hw := glueingDataPullback_condition B a b
   have hc : IsLimit (ι.mapCone (PullbackCone.mk _ _ hw)) := by
@@ -176,3 +177,4 @@ end Pullback
 end BeauvilleLaszlo.Space
 
 end
+end Stacks

@@ -37,19 +37,21 @@ object over which `H` has a global presentation, do.
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u v v' w w'
 
 namespace AlgebraicGeometry.Stack
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A covering sieve of the étale site of a category fibred in groupoids covers the points of
 the underlying scheme.** Every point of the scheme under `x` is in the image of the scheme under
 the source of some arrow of the sieve. -/
 theorem exists_mem_range_of_mem_associatedTopology_etale {X : Type v} [Category.{v'} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) {x : X} {T : Sieve x}
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) {x : X} {T : Sieve x}
     (hT : T ∈ associatedTopology B S hS p (etaleTopology B) x)
     (t : (BigFppfOver.toScheme B S hS).obj (p.obj x)) :
     ∃ (z : X) (g : z ⟶ x), T g ∧
@@ -65,8 +67,8 @@ theorem exists_mem_range_of_mem_associatedTopology_etale {X : Type v} [Category.
         fun t => ?_, ?_⟩
       · have h₂ : Presieve.ofArrows (fun i => B.inclusion.obj (E₀.X i))
             (fun i => B.inclusion.map (E₀.f i)) ∈
-              Scheme.precoverage @Etale (B.inclusion.obj U.left) := hE₀.2
-        obtain ⟨i, hi⟩ := ((Scheme.ofArrows_mem_precoverage_iff _).1 h₂).1 t
+              AlgebraicGeometry.Scheme.precoverage @AlgebraicGeometry.Etale (B.inclusion.obj U.left) := hE₀.2
+        obtain ⟨i, hi⟩ := ((AlgebraicGeometry.Scheme.ofArrows_mem_precoverage_iff _).1 h₂).1 t
         exact ⟨i, hi⟩
       · rintro _ _ ⟨i⟩
         exact (Sieve.overEquiv_iff R (E₀.f i)).1 (hE₀le _ _ (Presieve.ofArrows.mk i)))
@@ -79,13 +81,13 @@ from an object over an affine open.** For a point `s` of the scheme under `x`, a
 `W ∋ s` of it lifts, `p` being fibred in groupoids, to an arrow `y ⟶ x` lying over the open
 immersion `W ⟶ p x`. -/
 theorem exists_affine_hom_mem_range {X : Type v} [Category.{v'} X]
-    (p : X ⥤ BigFppfOver B S hS) (hp : p.IsFiberedInGroupoids) (x : X)
+    (p : X ⥤ BigFppfOver B S hS) (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (x : X)
     (s : (BigFppfOver.toScheme B S hS).obj (p.obj x)) :
-    ∃ (y : X) (g : y ⟶ x), IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) ∧
+    ∃ (y : X) (g : y ⟶ x), AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (p.obj y)) ∧
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map (p.map g)) ∧
       s ∈ Set.range ((BigFppfOver.toScheme B S hS).map (p.map g)) := by
   have hs : s ∈ (⊤ : ((BigFppfOver.toScheme B S hS).obj (p.obj x)).Opens) := trivial
-  rw [← iSup_affineOpens_eq_top] at hs
+  rw [← AlgebraicGeometry.iSup_affineOpens_eq_top] at hs
   obtain ⟨W, hW⟩ := TopologicalSpace.Opens.mem_iSup.1 hs
   obtain ⟨Va, u, hu, hrange, hVaff⟩ := BigFppfOver.exists_affineOpen_restrict B S hS (p.obj x) W
   obtain ⟨y, φ, hφ⟩ := hp.exists_lift u x rfl
@@ -103,7 +105,7 @@ section Transport
 variable (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   {𝒳 : Type v} [Category.{w} 𝒳] {𝒴 : Type v'} [Category.{w'} 𝒴]
   (p : 𝒳 ⥤ BigFppfOver B S hS) (q : 𝒴 ⥤ BigFppfOver B S hS)
-  (hp : p.IsFiberedInGroupoids) (hq : q.IsFiberedInGroupoids)
+  (hp : (CategoryTheory.Functor.IsFiberedInGroupoids p)) (hq : (CategoryTheory.Functor.IsFiberedInGroupoids q))
 
 /-- **The class `LQCoh^fbc` of an inverse image does not depend on which of two equal structure
 functors carries it.** For `f` with `f ⋙ q = p`, the inverse image of Stacks 06WE of sheaves of
@@ -111,7 +113,7 @@ modules (whose structure functor is `p`) lies in `LQCoh^fbc` exactly when the in
 presheaves of modules of Stacks 06WD (whose structure functor is `f ⋙ q`), the form in which
 Stacks 07AQ is stated, does. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_modulePullback_iff
-    (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (hfq : (f ⋙ q).IsFiberedInGroupoids)
+    (f : 𝒳 ⥤ 𝒴) (hf : f ⋙ q = p) (hfq : (CategoryTheory.Functor.IsFiberedInGroupoids (f ⋙ q)))
     (M : SheafOfModules.{u} (ringStructureSheafCore B S hS q hq (etaleTopology B)
       (etaleTopology_le_topology B))) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, v, w, u} B E h S hS p hp
@@ -137,22 +139,22 @@ is covered, in the lisse-étale site, by objects over which `H` is globally pres
 (Stacks 03DL (6)), and their underlying schemes by affine opens; Stacks 07AQ (1) concludes. -/
 theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_affine_presented
     {R : Sheaf (inclusionTopology.{u, w} B S hS 𝒳) RingCat.{u}} (H : SheafOfModules.{u} R)
-    (hH : H.IsQuasicoherentOnSite)
+    (hH : (SheafOfModules.IsQuasicoherentOnSite H))
     (F : SheafOfModules.{u} (ringStructureSheafCore B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids
       (etaleTopology B) (etaleTopology_le_topology B)))
     (hF : ∀ (y V : LisseEtale.{u, w} B S hS 𝒳) (_ : y ⟶ V),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) →
-      (H.over V).HasGlobalPresentation →
+      AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj y.obj)) →
+      (SheafOfModules.HasGlobalPresentation (H.over V)) →
       IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS
-        (CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 y.obj).hom ⋙ 𝒳.val.val.p)
+        (CategoryTheory.CatFiberedInGroupoids.homFunctor (objectStackMap B S hS 𝒳 y.obj).hom ⋙ 𝒳.val.val.p)
         (isFiberedInGroupoids_homFunctor_comp B S hS (objectStackMap B S hS 𝒳 y.obj).hom)
         ((stackModulePresheafPullback.{u, w, u} B S hS (objectStackMap B S hS 𝒳 y.obj)).obj
           F.val)) :
     IsLocallyQuasicoherentWithSheafFlatBaseChange.{u, _, _, u} B E h S hS 𝒳.val.val.p
       𝒳.val.isFiberedInGroupoids F.val := by
   let J := {t : (y : LisseEtale.{u, w} B S hS 𝒳) × (V : LisseEtale.{u, w} B S hS 𝒳) × (y ⟶ V) //
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj t.1.obj)) ∧
-      (H.over t.2.1).HasGlobalPresentation}
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj t.1.obj)) ∧
+      (SheafOfModules.HasGlobalPresentation (H.over t.2.1))}
   refine isLocallyQuasicoherentWithSheafFlatBaseChange_of_isSmooth_jointlySurjective B E h S hS
     (fun j : J => objectStackMap B S hS 𝒳 j.val.1.obj) (fun j => j.val.1.property) ?_
     F.val F.isSheaf
@@ -167,7 +169,7 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_affine_presented
     (associatedTopology B S hS 𝒳.val.val.p (etaleTopology B))).cover_preserve hcov
   -- the affine refinement, indexed by the members of the covering
   let J₀ := (i : I) × {yg : (y : LisseEtale.{u, w} B S hS 𝒳) × (y ⟶ V i) //
-    IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj yg.1.obj))}
+    AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj (𝒳.val.val.p.obj yg.1.obj))}
   have h₀ := AlgebraicStacks.iUnion_range_pointsMap_objectStackMap B S hS 𝒳 x₀ hsurj
     (fun j : J₀ => j.2.val.1.obj) (fun j => j.2.val.2.hom ≫ (fV j.1).hom) (fun t => by
       obtain ⟨z, g, hg, s, hs⟩ := exists_mem_range_of_mem_associatedTopology_etale B S hS
@@ -184,8 +186,8 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_affine_presented
           infer_instance) (V i).property
       refine ⟨⟨i, ⟨⟨y', hy'⟩, ObjectProperty.homMk g'⟩, haff⟩, s'', ?_⟩
       change (BigFppfOver.toScheme B S hS).map (𝒳.val.val.p.map (g' ≫ (fV i).hom)) s'' = t
-      rw [Functor.map_comp, Functor.map_comp, Scheme.Hom.comp_apply, hs'', ← hs]
-      simp only [s', Functor.map_comp, Scheme.Hom.comp_apply]
+      rw [Functor.map_comp, Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply, hs'', ← hs]
+      simp only [s', Functor.map_comp, AlgebraicGeometry.Scheme.Hom.comp_apply]
       rfl)
   refine (Set.eq_univ_of_univ_subset ?_).symm
   rw [h₀]
@@ -195,3 +197,4 @@ theorem isLocallyQuasicoherentWithSheafFlatBaseChange_of_affine_presented
 end LisseEtale
 
 end AlgebraicGeometry.Stack
+end Stacks

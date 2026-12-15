@@ -70,7 +70,7 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
-  Functor.commShiftRightDerivedFunctorPlus Functor.isTriangulated_rightDerivedFunctorPlus
+  DerivedIndexing.commShiftRightDerivedFunctorPlus DerivedIndexing.isTriangulated_rightDerivedFunctorPlus
 
 attribute [-instance] AlgebraicGeometry.Scheme.etaleSheaves_enoughInjectives
 
@@ -189,9 +189,9 @@ end RestrictScalars
 `H^q_c(X, G) = Ext^q_X̄(Λ, j_! G)`. -/
 theorem isZero_homology_derivedLowerShriek_of_subsingleton_ext (Ω : Type u) [Field Ω]
     [IsSepClosed Ω] (Λ : Type) [CommRing Λ] {X : Scheme.{u}} (f : X ⟶ Spec (.of Ω))
-    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
+    [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] (j : AlgebraicGeometry.CompactificationOf (Over.mk f))
     (G : EtaleModules.{u, 0} Λ X) (q : ℕ)
-    (h : Subsingleton (Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} Λ
+    (h : Subsingleton (Abelian.Ext (Stacks.Cohomology.GlobalSections.constantModuleSheaf.{0} Λ
       j.space.smallEtaleTopology) ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj G) q)) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ (q : ℤ)).obj
       ((derivedLowerShriek.{u, 0} f j Λ).obj
@@ -222,26 +222,26 @@ vanishes. Then `H²_c(C, N) = H²(Rg_!(N[0])) = 0`, for every compactification o
 theorem isZero_homology_two_derivedLowerShriek_of_hasNoConstantSimpleQuotient (Ω : Type u)
     [Field Ω] [IsAlgClosed Ω] (Λ : Type) [CommRing Λ] [Finite Λ]
     (hΛ : IsUnit ((ringChar Λ : ℕ) : Ω)) {Y C : Scheme.{u}} (πY : Y ⟶ Spec (.of Ω))
-    [IsCurve Ω πY] [Smooth πY] [IsProper πY] (V : C ⟶ Y) [IsOpenImmersion V] [Nonempty C]
+    [AlgebraicGeometry.IsCurve Ω πY] [Smooth πY] [IsProper πY] (V : C ⟶ Y) [IsOpenImmersion V] [Nonempty C]
     (g : C ⟶ Spec (.of Ω)) (hg : V ≫ πY = g) (N : EtaleModules.{u, 0} Λ C)
     (hN : Stacks.ConstantSheaf.IsLocallyConstantWith Λ C.smallEtaleTopology
       (fun E => Module.Finite Λ E) N)
-    (hNQ : HasNoConstantSimpleQuotient Λ N) (jc : CompactificationOf (Over.mk g)) :
+    (hNQ : HasNoConstantSimpleQuotient Λ N) (jc : AlgebraicGeometry.CompactificationOf (Over.mk g)) :
     IsZero ((DerivedCategory.Plus.homologyFunctor _ 2).obj
       ((derivedLowerShriek.{u, 0} g jc Λ).obj
         ((DerivedCategory.Plus.singleFunctor _ 0).obj N))) := by
   subst hg
   have : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian πY
-  have : IsIntegral Y := IsCurve.toIsVariety.toIsIntegral (k := Ω) (f := πY)
+  have : AlgebraicGeometry.IsIntegral Y := AlgebraicGeometry.IsCurve.toIsVariety.toIsIntegral (k := Ω) (f := πY)
   -- `C` is an irreducible normal curve
   have hCirr : IrreducibleSpace C := V.isOpenEmbedding.irreducibleSpace
-  have : IsNormal (Spec (CommRingCat.of Ω)) :=
-    isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed Ω)
-  have : IsNormal C := isNormal_of_smooth (V ≫ πY)
-  have hCu : IsGeometricallyUnibranch C := isGeometricallyUnibranch_of_isNormal
+  have : AlgebraicGeometry.IsNormal (Spec (CommRingCat.of Ω)) :=
+    AlgebraicGeometry.isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed Ω)
+  have : AlgebraicGeometry.IsNormal C := AlgebraicGeometry.isNormal_of_smooth (V ≫ πY)
+  have hCu : AlgebraicGeometry.IsGeometricallyUnibranch C := AlgebraicGeometry.isGeometricallyUnibranch_of_isNormal
   have hdim : topologicalKrullDim C ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     refine V.isOpenEmbedding.isInducing.topologicalKrullDim_le.trans ?_
-    rw [IsCurve.topologicalKrullDim_eq_one (k := Ω) (f := πY)]
+    rw [AlgebraicGeometry.IsCurve.topologicalKrullDim_eq_one (k := Ω) (f := πY)]
     rfl
   -- restriction of scalars to `ℤ/n`
   set n := ringChar Λ with hn_def
@@ -338,7 +338,7 @@ theorem isZero_homology_two_derivedLowerShriek_of_hasNoConstantSimpleQuotient (�
   obtain ⟨t, ht⟩ := exists_injective_trace_zmodPow_of_curve πY hℓΩ 1
   have hD := (isDualityPerfect_extensionByZero_lisse_zmodPow_of_isOpenImmersion πY hℓΩ t ht V Q₀
     hQ₀).1 2 0 rfl
-  have hsub0 : Subsingleton (Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ 1)) V).obj Q₀)
+  have hsub0 : Subsingleton (Abelian.Ext ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ 1)) V).obj Q₀)
       (unitSheaf (X := Y) (ℓ ^ 1)) 0) := by
     refine ⟨fun a b => Ext.homEquiv₀.injective ?_⟩
     apply ((etaleModuleExtensionByZeroAdj.{u, 0} (ZMod (ℓ ^ 1)) V).homEquiv _ _).injective
@@ -347,12 +347,12 @@ theorem isZero_homology_two_derivedLowerShriek_of_hasNoConstantSimpleQuotient (�
       (etaleModuleInverseImageConstantIso.{u, 0} (ZMod (ℓ ^ 1)) V).app
         (ModuleCat.of (ZMod (ℓ ^ 1)) (ULift.{u + 1} (ZMod (ℓ ^ 1))))).hom,
       hHom (_ ≫ _), hHom (_ ≫ _)]
-  have hsub2 : Subsingleton (Ext (unitSheaf (X := Y) (ℓ ^ 1))
+  have hsub2 : Subsingleton (Abelian.Ext (unitSheaf (X := Y) (ℓ ^ 1))
       ((etaleModuleExtensionByZero.{u, 0} (ZMod (ℓ ^ 1)) V).obj Q₀) 2) :=
     ⟨fun a b => hD.1 (AddMonoidHom.ext fun z => by
       rw [Subsingleton.elim z 0, map_zero, map_zero])⟩
   -- `H²_c(C, Q₀) = Ext²_Y(ℤ/ℓ, V_! Q₀)`, for any compactification
-  let jP := CompactificationOf.ofFactorizationGeneral (V ≫ πY) V πY rfl
+  let jP := AlgebraicGeometry.CompactificationOf.ofFactorizationGeneral (V ≫ πY) V πY rfl
   let K := (DerivedCategory.Plus.singleFunctor (EtaleModules.{u, 0} (ZMod (ℓ ^ 1)) C) 0).obj Q₀
   exact (isZero_homology_derivedLowerShriek_of_subsingleton_ext Ω (ZMod (ℓ ^ 1)) (V ≫ πY) jP
     Q₀ 2 hsub2).of_iso ((DerivedCategory.Plus.homologyFunctor _ 2).mapIso

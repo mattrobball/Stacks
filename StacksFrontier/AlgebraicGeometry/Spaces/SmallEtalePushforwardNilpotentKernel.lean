@@ -44,14 +44,16 @@ which is `(x|_{V'})ⁿ = 0`.
   the condition under composition.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open Stacks.Sheaves.ToposPushforward
 
 universe u w v
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 section General
 
@@ -144,7 +146,7 @@ end General
 
 section Pushforward
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS}
   (t : RingedToposHom (smallEtaleRingedTopos B S hS X) (smallEtaleRingedTopos B S hS Y))
 
@@ -178,13 +180,13 @@ theorem pushforwardEval_map {V V' : SmallEtale B S hS Y.obj} {U : SmallEtale B S
         ((SmallEtale.topology B S hS Y.obj).yoneda.map q)).hom.app (op U) s) x := by
   change ((t.toToposHom.adj.homEquiv _ _).symm
       ((SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm
-        ((t.toToposHom.pushforward.obj (Sheaf.ringSheaf (ringO X))).obj.map q.op x))).hom.app
+        ((t.toToposHom.pushforward.obj (CategoryTheory.Sheaf.ringSheaf (ringO X))).obj.map q.op x))).hom.app
         (op U) s = ((t.toToposHom.adj.homEquiv _ _).symm
       ((SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm x)).hom.app (op U)
         ((t.toToposHom.inverseImage.map
           ((SmallEtale.topology B S hS Y.obj).yoneda.map q)).hom.app (op U) s)
   have e1 : (SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm
-      ((t.toToposHom.pushforward.obj (Sheaf.ringSheaf (ringO X))).obj.map q.op x) =
+      ((t.toToposHom.pushforward.obj (CategoryTheory.Sheaf.ringSheaf (ringO X))).obj.map q.op x) =
       (SmallEtale.topology B S hS Y.obj).yoneda.map q ≫
         (SmallEtale.topology B S hS Y.obj).yonedaEquiv.symm x :=
     GrothendieckTopology.yonedaEquiv_symm_map _ q.op x
@@ -262,7 +264,7 @@ theorem kernelIsLocallyNilpotent_pushforward [t.toToposHom.pushforward.IsEquival
   let σ : (t.toToposHom.pushforward.obj (invRep t V)).obj.obj (op V) :=
     (SmallEtale.topology B S hS Y.obj).yonedaEquiv
       (t.toToposHom.adj.unit.app ((SmallEtale.topology B S hS Y.obj).yoneda.obj V))
-  obtain ⟨T, hT, hTlift⟩ := Sheaf.exists_locally_lift_of_adjunction
+  obtain ⟨T, hT, hTlift⟩ := CategoryTheory.Sheaf.exists_locally_lift_of_adjunction
     t.toToposHom.pushforward.asEquivalence.toAdjunction (fun k : ι => k.1)
     (fun k => k.2.val) hgen σ
   refine ⟨T, hT, fun V' q hq => ?_⟩
@@ -298,3 +300,4 @@ end Pushforward
 end AlgebraicGeometry.Space
 
 end
+end Stacks

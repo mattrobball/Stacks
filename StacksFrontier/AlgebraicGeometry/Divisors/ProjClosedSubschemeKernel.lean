@@ -68,21 +68,23 @@ second lemma does not apply to them.
 * [Stacks Project, Tag 0801](https://stacks.math.columbia.edu/tag/0801)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite TopologicalSpace
-open scoped AlgebraicGeometry
+open _root_.CategoryTheory Opposite TopologicalSpace
+open scoped _root_.AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
 universe u
 
-variable {X Y : Scheme.{u}} (f : X ⟶ Y) {F G : Y.Modules} (φ : F ⟶ G)
+variable {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) {F G : Y.Modules} (φ : F ⟶ G)
 
 namespace ProjectiveSpectrum.Proj
+open scoped _root_.AlgebraicGeometry.ProjectiveSpectrum _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 open Stacks.AlgebraicGeometry
-open AlgebraicGeometry.ProjectiveSpectrum.Proj
+open AlgebraicGeometry.ProjectiveSpectrum.Proj _root_.AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 universe w
 
@@ -127,7 +129,7 @@ private theorem twistMulLeft_degreeSection_val {k : ℕ} (a : 𝒮 k) (n : ℕ) 
 /-- Multiplication by `a` carries the canonical section of `𝒪(n)` attached to a homogeneous
 element `b` of degree `n` to the one attached to `a * b`. -/
 theorem twistMulLeft_degreeSection {k : ℕ} (a : 𝒮 k) (n : ℕ) (b : 𝒮 n) :
-    Scheme.Modules.Hom.app (X := Proj 𝒮) (M := twistingSheaf 𝒮 (n : ℤ))
+    AlgebraicGeometry.Scheme.Modules.Hom.app (X := AlgebraicGeometry.Proj 𝒮) (M := twistingSheaf 𝒮 (n : ℤ))
         (N := twistingSheaf 𝒮 ((k + n : ℕ) : ℤ)) (twistMulLeft 𝒮 a n) ⊤
         (degreeSection 𝒮 n b) =
       degreeSection 𝒮 (k + n) ⟨(a : S) * (b : S), SetLike.mul_mem_graded a.property b.property⟩ :=
@@ -135,7 +137,7 @@ theorem twistMulLeft_degreeSection {k : ℕ} (a : 𝒮 k) (n : ℕ) (b : 𝒮 n)
 
 /-- If the section of `𝒪(n)` attached to a homogeneous element `b` pulls back to zero along
 `i`, then so does the section of `𝒪(k + n)` attached to `a * b`, for every homogeneous `a`. -/
-theorem pullbackGlobalSections_degreeSection_mul_eq_zero {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem pullbackGlobalSections_degreeSection_mul_eq_zero {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     {k n : ℕ} (a : 𝒮 k) (b : 𝒮 n)
     (hb : pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) = 0) :
     pullbackGlobalSections i (twistingSheaf 𝒮 ((k + n : ℕ) : ℤ))
@@ -143,22 +145,22 @@ theorem pullbackGlobalSections_degreeSection_mul_eq_zero {Z : Scheme.{u}} (i : Z
             ⟨(a : S) * (b : S), SetLike.mul_mem_graded a.property b.property⟩) = 0 := by
   rw [← twistMulLeft_degreeSection 𝒮 a n b]
   calc pullbackGlobalSections i (twistingSheaf 𝒮 ((k + n : ℕ) : ℤ))
-        (Scheme.Modules.Hom.app (X := Proj 𝒮) (M := twistingSheaf 𝒮 (n : ℤ))
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (X := AlgebraicGeometry.Proj 𝒮) (M := twistingSheaf 𝒮 (n : ℤ))
           (N := twistingSheaf 𝒮 ((k + n : ℕ) : ℤ)) (twistMulLeft 𝒮 a n) ⊤
           (degreeSection 𝒮 n b))
-      = (Scheme.Modules.Hom.app (X := Proj 𝒮) (M := twistingSheaf 𝒮 (n : ℤ))
+      = (AlgebraicGeometry.Scheme.Modules.Hom.app (X := AlgebraicGeometry.Proj 𝒮) (M := twistingSheaf 𝒮 (n : ℤ))
             (N := twistingSheaf 𝒮 ((k + n : ℕ) : ℤ)) (twistMulLeft 𝒮 a n) ⊤ ≫
           pullbackGlobalSections i (twistingSheaf 𝒮 ((k + n : ℕ) : ℤ)))
           (degreeSection 𝒮 n b) := (CategoryTheory.comp_apply _ _ _).symm
     _ = (pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) ≫
-          Scheme.Modules.Hom.app
-            ((Scheme.Modules.pullback i).map (twistMulLeft 𝒮 a n)) ⊤)
+          AlgebraicGeometry.Scheme.Modules.Hom.app
+            ((AlgebraicGeometry.Scheme.Modules.pullback i).map (twistMulLeft 𝒮 a n)) ⊤)
           (degreeSection 𝒮 n b) :=
         ConcreteCategory.congr_hom
           (Stacks.AlgebraicGeometry.IdealOfClosedSubscheme.pullbackGlobalSections_naturality_app i
             (F := twistingSheaf 𝒮 (n : ℤ)) (G := twistingSheaf 𝒮 ((k + n : ℕ) : ℤ))
             (twistMulLeft 𝒮 a n)).symm _
-    _ = Scheme.Modules.Hom.app ((Scheme.Modules.pullback i).map (twistMulLeft 𝒮 a n)) ⊤
+    _ = AlgebraicGeometry.Scheme.Modules.Hom.app ((AlgebraicGeometry.Scheme.Modules.pullback i).map (twistMulLeft 𝒮 a n)) ⊤
           (pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b)) :=
         CategoryTheory.comp_apply _ _ _
     _ = 0 := by rw [hb, map_zero]
@@ -180,7 +182,7 @@ theorem degreeSection_add (n : ℕ) (b c : 𝒮 n) :
 
 /-- The same statement as `pullbackGlobalSections_degreeSection_mul_eq_zero`, with the degree of
 the product given by an equation rather than literally `k + n`. -/
-theorem pullbackGlobalSections_degreeSection_eq_zero_of_mul {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+theorem pullbackGlobalSections_degreeSection_eq_zero_of_mul {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     {k n m : ℕ} (hm : m = k + n) (a : 𝒮 k) (b : 𝒮 n) (c : 𝒮 m)
     (hc : (c : S) = (a : S) * (b : S))
     (hb : pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) = 0) :
@@ -191,15 +193,15 @@ theorem pullbackGlobalSections_degreeSection_eq_zero_of_mul {Z : Scheme.{u}} (i 
   exact pullbackGlobalSections_degreeSection_mul_eq_zero 𝒮 i a b hb
 
 /-- The section of `𝒪(n)` attached to a homogeneous element that is zero pulls back to zero. -/
-private theorem pullbackGlobalSections_degreeSection_eq_zero_of_eq_zero {Z : Scheme.{u}}
-    (i : Z ⟶ Proj 𝒮) {n : ℕ} (b : 𝒮 n) (hb : b = 0) :
+private theorem pullbackGlobalSections_degreeSection_eq_zero_of_eq_zero {Z : AlgebraicGeometry.Scheme.{u}}
+    (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) {n : ℕ} (b : 𝒮 n) (hb : b = 0) :
     pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ)) (degreeSection 𝒮 n b) = 0 := by
   rw [hb, degreeSection_zero]
   exact map_zero _
 
 /-- The elements of `S` all of whose homogeneous components have twisted section vanishing on
 `Z`, as an additive submonoid. -/
-private def vanishingSections {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) : AddSubmonoid S where
+private def vanishingSections {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) : AddSubmonoid S where
   carrier := {x : S | ∀ n : ℕ, pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ))
     (degreeSection 𝒮 n (DirectSum.decompose 𝒮 x n)) = 0}
   zero_mem' := by
@@ -215,7 +217,7 @@ private def vanishingSections {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) : AddSubmon
         (DirectSum.decompose 𝒮 y n))).trans (map_add _ _ _)).trans ?_
     rw [hx n, hy n, add_zero]
 
-private lemma vanishingSections_mul_homogeneous {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
+private lemma vanishingSections_mul_homogeneous {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
     {j : ℕ} {c : S} (hc : c ∈ 𝒮 j) {x : S} (hx : x ∈ vanishingSections 𝒮 i) :
     c * x ∈ vanishingSections 𝒮 i := by
   change ∀ n : ℕ, pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ))
@@ -228,7 +230,7 @@ private lemma vanishingSections_mul_homogeneous {Z : Scheme.{u}} (i : Z ⟶ Proj
   · exact pullbackGlobalSections_degreeSection_eq_zero_of_eq_zero 𝒮 i _
       (Subtype.ext (DirectSum.coe_decompose_mul_of_left_mem_of_not_le 𝒮 hc h))
 
-private lemma vanishingSections_mul {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) (r : S) {x : S}
+private lemma vanishingSections_mul {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮) (r : S) {x : S}
     (hx : x ∈ vanishingSections 𝒮 i) : r * x ∈ vanishingSections 𝒮 i := by
   classical
   rw [← DirectSum.sum_support_decompose 𝒮 r, Finset.sum_mul]
@@ -239,8 +241,8 @@ private lemma vanishingSections_mul {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮) (r : 
 every `n`, the section of `𝒪(n)` attached to its degree-`n` homogeneous component pulls back to
 zero on `Z`. -/
 @[stacks 0BXK "ideal_of_a_closed_subscheme"]
-theorem mem_idealOfClosedSubscheme_iff {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
-    [IsClosedImmersion i] (a : S) :
+theorem mem_idealOfClosedSubscheme_iff {Z : AlgebraicGeometry.Scheme.{u}} (i : Z ⟶ AlgebraicGeometry.Proj 𝒮)
+    [AlgebraicGeometry.IsClosedImmersion i] (a : S) :
     a ∈ idealOfClosedSubscheme 𝒮 i ↔
       ∀ n : ℕ, pullbackGlobalSections i (twistingSheaf 𝒮 (n : ℤ))
         (degreeSection 𝒮 n (DirectSum.decompose 𝒮 a n)) = 0 := by
@@ -274,3 +276,4 @@ end ProjectiveSpectrum.Proj
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -37,15 +37,17 @@ conditions involved uses quasi-coherence.
 * [Stacks Project, Lemma 71.2.3 (Tag 0CTY)](https://stacks.math.columbia.edu/tag/0CTY)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] FinallySmall.preservesColimitsOfShape_of_isFiltered
 
 universe u m
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 /-- A module with a weakly associated prime is nonzero: the annihilator of the element
 witnessing the weak association is not the whole ring. -/
@@ -61,7 +63,7 @@ private theorem weaklyAssociatedPrime_nontrivial
 /-- The colimit of a presheaf of sets over the elements of the geometric fibre is the
 set-valued stalk at the geometric point, with the universe of the values unconstrained. -/
 private noncomputable def fiberColimitEquivLarge
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (x : GeometricPoint B S hS F) (P : (SmallEtale B S hS F)ᵒᵖ ⥤ Type m) :
     ((Functor.Elements.π (geometricFiber B S hS F x)).op ⋙ P).ColimitType ≃
@@ -82,7 +84,7 @@ private noncomputable def fiberColimitEquivLarge
 /-- Lifting the sections of a presheaf of abelian groups to a larger universe does not change
 the set-valued stalk at a geometric point. -/
 private noncomputable def stalkSetAddCommGrpUliftEquiv
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (x : GeometricPoint B S hS X) (P : (SmallEtale B S hS X)ᵒᵖ ⥤ AddCommGrpCat.{m}) :
     stalkSet x (P ⋙ AddCommGrpCat.uliftFunctor.{u} ⋙ forget AddCommGrpCat) ≃
@@ -106,7 +108,7 @@ private noncomputable def stalkSetAddCommGrpUliftEquiv
 at a geometric point, then so is the stalk of the module at the corresponding point of the
 small étale site. -/
 private theorem moduleStalkLarge_subsingleton_of_stalkSet
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (x : GeometricPoint B S hS X.obj)
     (F : Modules.{u, m} B S hS X.obj X.property)
     (h : Subsingleton
@@ -152,7 +154,7 @@ private theorem moduleStalkLarge_subsingleton_of_stalkSet
 in the support of its underlying abelian sheaf. -/
 @[stacks 0CTY]
 theorem weaklyAssociatedPoints_subset_supportOfSheaf
-    (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+    (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     (X : AlgebraicSpaces B S hS) (F : Modules.{u, m} B S hS X.obj X.property) :
     weaklyAssociatedPoints B S hS X F ⊆
       supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) := by
@@ -171,3 +173,4 @@ theorem weaklyAssociatedPoints_subset_supportOfSheaf
 end AlgebraicGeometry.Space
 
 end
+end Stacks

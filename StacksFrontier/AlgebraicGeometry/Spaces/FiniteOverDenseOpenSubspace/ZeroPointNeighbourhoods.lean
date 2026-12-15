@@ -100,15 +100,17 @@ of codimension zero of `f^{-1}(V)`, so Stacks 0BAR forces the complement to be e
 * [Stacks Project, Tag 0BB9](https://stacks.math.columbia.edu/tag/0BB9)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u v w
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] pointTopology
 attribute [local instance] CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange
@@ -174,7 +176,7 @@ lemma exists_open_nhds_unique_generic
     exact genericPoints.component_injective (Subtype.ext heq)
 
 private lemma exists_dense_affineOpen_of_finite_genericPoints
-    (T : Scheme.{u}) (hfinite : (genericPoints T).Finite) :
+    (T : AlgebraicGeometry.Scheme.{u}) (hfinite : (genericPoints T).Finite) :
     ∃ V : T.affineOpens, Dense (V.val : Set T) := by
   classical
   let : Finite (genericPoints T) := hfinite.to_subtype
@@ -182,11 +184,11 @@ private lemma exists_dense_affineOpen_of_finite_genericPoints
       ∃ V : T.affineOpens, (η : T) ∈ V.val ∧
         ∀ ξ : genericPoints T, (ξ : T) ∈ V.val → ξ = η := by
     obtain ⟨O, hηO, huniq⟩ := exists_open_nhds_unique_generic hfinite η
-    obtain ⟨V, hV, hηV, hVO⟩ := exists_isAffineOpen_mem_and_subset hηO
+    obtain ⟨V, hV, hηV, hVO⟩ := AlgebraicGeometry.exists_isAffineOpen_mem_and_subset hηO
     exact ⟨⟨V, hV⟩, hηV, fun ξ hξ => huniq ξ (hVO hξ)⟩
   choose V hV huniq using hchoose
   have hgen : Dense (genericPoints T) := dense_iff_closure_eq.mpr genericPoints.closure
-  have hdisj : Pairwise (Function.onFun Disjoint (fun η => (V η).val)) := by
+  have hdisj : _root_.Pairwise (Function.onFun Disjoint (fun η => (V η).val)) := by
     intro η ξ hne
     apply disjoint_iff_inf_le.mpr
     intro x hx
@@ -194,7 +196,7 @@ private lemma exists_dense_affineOpen_of_finite_genericPoints
       ((V η).val ∩ (V ξ).val) ((V η).val.isOpen.inter (V ξ).val.isOpen) ⟨x, hx⟩
     exact hne ((huniq η ⟨z, hzgen⟩ hz.1).symm.trans
       (huniq ξ ⟨z, hzgen⟩ hz.2))
-  refine ⟨⟨⨆ η, (V η).val, IsAffineOpen.iSup_of_disjoint (fun η => (V η).property) hdisj⟩, ?_⟩
+  refine ⟨⟨⨆ η, (V η).val, AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint (fun η => (V η).property) hdisj⟩, ?_⟩
   exact hgen.mono fun η hη => TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨η, hη⟩, hV ⟨η, hη⟩⟩
 
 /-- The open subspace corresponding to an open set of points has exactly that set of points. -/
@@ -277,7 +279,7 @@ namespace FiniteOverDense
 /-- The identity of a presheaf induces the identity on points, with the site and the presheaf
 left implicit. Shared by the parts of `AlgebraicGeometry.Space.FiniteOverDenseOpenSubspace`. -/
 theorem pointsMap_id'
-    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : AlgebraicGeometry.BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} :
     pointsMap B S hS F (𝟙 F) = id :=
   pointsMap_id B S hS F
@@ -289,18 +291,18 @@ open FiniteOverDense
 theorem isEtale_of_presheaf
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (f : X ⟶ Y)
-    (hf : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
+    (hf : (MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf f) :
     IsEtale B S hS f := by
   let T := BigFppfOver.toScheme B S hS
-  let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   let : MorphismProperty.IsStableUnderComposition
-      (@Etale.{u} : MorphismProperty Scheme.{u}) := by
+      (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) := by
     refine ⟨?_⟩
     intro A C D g h hg hh
-    let : Etale g := hg
-    let : Etale h := hh
-    exact Etale.etale_comp g h
+    let : AlgebraicGeometry.Etale g := hg
+    let : AlgebraicGeometry.Etale h := hh
+    exact AlgebraicGeometry.Etale.etale_comp g h
   let : Q.IsStableUnderComposition :=
     MorphismProperty.IsStableUnderComposition.inverseImage T
   let : Q.presheaf.IsStableUnderComposition :=
@@ -313,12 +315,12 @@ theorem isEtale_of_openImmersion
     (f : X ⟶ Y) (hf : IsOpenImmersion B S hS f) :
     IsEtale B S hS f := by
   let T := BigFppfOver.toScheme B S hS
-  let Q := MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u}) T
+  let Q := MorphismProperty.inverseImage (@AlgebraicGeometry.Etale.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T
   have hle : MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty Scheme.{u}) T ≤ Q := by
+      (@AlgebraicGeometry.IsOpenImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u}) T ≤ Q := by
     intro A C g hg
     let : AlgebraicGeometry.IsOpenImmersion (T.map g) := hg
-    exact (inferInstance : Etale (T.map g))
+    exact (inferInstance : AlgebraicGeometry.Etale (T.map g))
   have hf' : Q.presheaf f := MorphismProperty.relative_monotone hle f hf
   exact isEtale_of_presheaf B S hS f hf'
 
@@ -374,7 +376,7 @@ lemma localRingDimension_zero_map_of_openSubspace
   (localRingDimension_zero_iff_of_openImmersion B S hS hF hG j hj x).1 hx
 
 private lemma exists_finite_open_restriction_at_zero_point
-     (hZ : B.Contains (⊤_ Scheme.{u}))
+     (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -405,7 +407,7 @@ private lemma exists_finite_open_restriction_at_zero_point
     B S hS hX hY f hqs hlft hYqs y hy (finite_fiber_over_zero_point B S hS f hXzero hpreimage y hy)
 
 private lemma exists_finite_open_restriction_at_zero_point_of_isSeparated
-     (hZ : B.Contains (⊤_ Scheme.{u}))
+     (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y)
@@ -462,7 +464,7 @@ private lemma exists_finite_open_over_zero_point_of_finiteType
     finite_fiber_over_zero_point B S hS f hXzero hpreimage y hy
   obtain ⟨p, hp, _hmono, _hqc⟩ := hYdecent y
   have hfield : Set.Finite (Set.univ : Set (points B S hS
-      (pullback f (yonedaEquiv.symm p.value)))) :=
+      (Limits.pullback f (yonedaEquiv.symm p.value)))) :=
     (finite_fieldFiber_iff_finite_setFiber_of_decent
       B S hS hX hY f hqs hft hYdecent y p hp).mpr hset
   exact (exists_isOpenSubspace_isFinite_pullback_snd_of_finite_fieldFiber
@@ -524,7 +526,7 @@ noncomputable def openPreimageFactorIso
     (f : X ⟶ Y) (i : V ⟶ Y) [Mono i] (U : Subfunctor X)
     (g : U.toFunctor ⟶ V) (h : g ≫ i = U.ι ≫ f) :
     (U.preimage (pullback.fst f i)).toFunctor ≅ U.toFunctor := by
-  let P := pullback f i
+  let P := Limits.pullback f i
   let k : U.toFunctor ⟶ P := pullback.lift U.ι g h.symm
   have hfst : k ≫ pullback.fst f i = U.ι := by
     dsimp [k]
@@ -595,7 +597,7 @@ private lemma isFinite_over_open_restriction
     IsFinite B S hS
       (pullback.snd (pullback.snd f v) w) := by
   let P : AlgebraicGeometry.AlgebraicSpaces B S hS :=
-    ⟨pullback f u, isAlgebraicSpace_pullback B S hS f u hX hU hY⟩
+    ⟨Limits.pullback f u, isAlgebraicSpace_pullback B S hS f u hX hU hY⟩
   let U' : AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨U, hU⟩
   let W' : AlgebraicGeometry.AlgebraicSpaces B S hS := ⟨W, hW⟩
   let f' : P ⟶ U' := ⟨pullback.snd f u⟩
@@ -767,7 +769,7 @@ lemma exists_dense_open_isFinite_of_finite_open_neighborhoods
       exact Set.mem_iUnion.mpr ⟨ULift.up i, by simpa [T'] using hi⟩
   have hcover : IsZariskiCover B S hS J T' :=
     (isZariskiCover_iff_iUnion_points B S hS V.toFunctor hV.1 J T' hT').2 hcoverPoints'
-  have hXv : IsAlgebraicSpace B S hS (pullback f V.ι) :=
+  have hXv : IsAlgebraicSpace B S hS (Limits.pullback f V.ι) :=
     isAlgebraicSpace_pullback B S hS f V.ι hX hV.1 hY
   have hfinite : ∀ j : J, IsFinite B S hS
       (pullback.snd (pullback.snd f V.ι) (T' j).ι) := by
@@ -783,3 +785,4 @@ lemma exists_dense_open_isFinite_of_finite_open_neighborhoods
 end AlgebraicGeometry.Space
 
 end
+end Stacks

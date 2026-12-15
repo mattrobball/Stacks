@@ -55,7 +55,7 @@ sides are the base ring, which is `Stacks.ChaoticSite.symPowZeroIsoExtPowZero` t
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
-open MonoidalCategory StacksDraft.SimplicialTensor
+open MonoidalCategory _root_.Stacks.StacksDraft.SimplicialTensor
 
 open scoped TensorProduct Simplicial
 
@@ -259,7 +259,7 @@ public def homologyIsoKerPair {B : Type u} [CommRing B]
     (n : ℕ) :
     ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj (simpKer v)).homology (n + 1) ≅
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj (simpKer u)).homology n := by
-  refine homologyIsoOfDegreewiseShortExactOfAcyclic (simpKerι u) (simpKerLiftExact u v huv)
+  refine AlgebraicTopology.homologyIsoOfDegreewiseShortExactOfAcyclic (simpKerι u) (simpKerLiftExact u v huv)
     (simpKerι_comp_simpKerLiftExact u v huv) (fun Δ => ?_) hX n
   refine ModuleCat.shortComplex_shortExact _ ?_ ?_ ?_
   · intro y
@@ -281,7 +281,7 @@ public def homologyIsoKerSurj {B : Type u} [CommRing B]
     (n : ℕ) :
     ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj X₃).homology (n + 1) ≅
       ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj (simpKer f)).homology n :=
-  homologyIsoOfDegreewiseShortExactOfAcyclic (simpKerι f) f (simpKerι_comp f)
+  AlgebraicTopology.homologyIsoOfDegreewiseShortExactOfAcyclic (simpKerι f) f (simpKerι_comp f)
     (fun Δ => ModuleCat.shortComplex_shortExact _
       (LinearMap.exact_subtype_ker_map (f.app Δ).hom)
       (LinearMap.ker (f.app Δ).hom).injective_subtype (hf Δ)) hX n
@@ -365,11 +365,11 @@ public lemma isZero_homology_koszulTerm (B : Type u) [CommRing B]
     (hD : SimplicialObject.Homotopy (0 : D ⟶ D) (𝟙 D)) (p q n : ℕ) :
     IsZero (((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
       (koszulTerm B W D p (q + 1))).homology n) :=
-  SimplicialObject.Homotopy.isZero_homology_of_nullHomotopy
-    (SimplicialObject.Homotopy.whiskerLeftNullHomotopy
+  CategoryTheory.SimplicialObject.Homotopy.isZero_homology_of_nullHomotopy
+    (CategoryTheory.SimplicialObject.Homotopy.whiskerLeftNullHomotopy
       (W ⋙ Stacks.ModuleCat.extPowFunctor B p)
-      (hD.nullHomotopyWhiskerRight (Stacks.ModuleCat.symPowFunctor B (q + 1))
-        (fun Z Z' => Stacks.ModuleCat.symPowFunctor_map_eq_zero (Nat.succ_pos q) Z Z'))) n
+      ((CategoryTheory.SimplicialObject.Homotopy.nullHomotopyWhiskerRight hD (Stacks.ModuleCat.symPowFunctor B (q + 1))
+        (fun Z Z' => Stacks.ModuleCat.symPowFunctor_map_eq_zero (Nat.succ_pos q) Z Z')))) n
 
 /-- The top term of the relative Koszul complex is the exterior power alone: the degree-zero
 symmetric power factor is the base ring. -/
@@ -597,7 +597,7 @@ public theorem nonempty_linearEquiv_homology_symPow
   · have hWY : ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj Y).homology 1 ≅
         ((alternatingFaceMapComplex (ModuleCat.{u} B)).obj
           (simpKer (decRedδ₀ Y))).homology 0 :=
-      homologyIsoOfShortExactOfAcyclic (decRedShortComplex Y)
+      AlgebraicTopology.homologyIsoOfShortExactOfAcyclic (decRedShortComplex Y)
         (decRedShortComplex_shortExact Y h₀) (isZero_homology_decRed' Y) 0
     obtain ⟨e⟩ := nonempty_linearEquiv_homologyZero_extPowFunctor B
       (simpKer (decRedδ₀ Y)) (k + 1)

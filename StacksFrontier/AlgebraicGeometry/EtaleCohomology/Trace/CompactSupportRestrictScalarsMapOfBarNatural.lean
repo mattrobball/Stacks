@@ -32,14 +32,14 @@ namespace Stacks.EtaleCohomology
 section Naturality
 
 variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
-  (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+  (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   {R Λ : Type} [Ring R] [Ring Λ] (ψ : R →+* Λ)
 
 /-- **The map on `H²_c` induced by `θ` is natural in the target**: `H²_c(g)` after it is the map
 induced by `θ` followed by `(j_! g)|_{X̄_k̄}`. -/
 theorem galoisCompactSupportRestrictScalarsMapOfBar_map_right (F : EtaleModules.{u, 0} Λ X)
     {G G' : EtaleModules.{u, 0} R X} (g : G ⟶ G')
-    (θ : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F)) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
@@ -67,7 +67,7 @@ theorem galoisCompactSupportRestrictScalarsMapOfBar_map_right (F : EtaleModules.
 induced by `res_ψ((j_! g)|_{X̄_k̄})` followed by `θ'`. -/
 theorem galoisCompactSupportRestrictScalarsMapOfBar_map_left {F F' : EtaleModules.{u, 0} Λ X}
     (g : F ⟶ F') (G : EtaleModules.{u, 0} R X)
-    (θ' : (etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).obj
+    (θ' : (etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).obj
         ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
           ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).obj F')) ⟶
       (etaleModuleInverseImage.{u, 0} R (pullback.fst j.toBase (specAlgebraMap k kbar))).obj
@@ -79,7 +79,7 @@ theorem galoisCompactSupportRestrictScalarsMapOfBar_map_left {F F' : EtaleModule
           (galoisCompactSupportCohomologyMap Λ f j kbar
             ((Stacks.DerivedIndexing.singlePlusFunctor _ 0).map g))).hom x) =
       galoisCompactSupportRestrictScalarsMapOfBar f j kbar ψ F G
-        ((etaleModuleRestrictScalars ψ (pullback j.toBase (specAlgebraMap k kbar))).map
+        ((etaleModuleRestrictScalars ψ (Limits.pullback j.toBase (specAlgebraMap k kbar))).map
           ((etaleModuleInverseImage.{u, 0} Λ (pullback.fst j.toBase (specAlgebraMap k kbar))).map
             ((etaleModuleExtensionByZero.{u, 0} Λ j.immersion).map g)) ≫ θ') x := by
   apply (ModuleCat.mono_iff_injective (galoisCompactSupportSingleIso f j kbar R G

@@ -51,9 +51,11 @@ pullbacks in a 1-category do not compute 2-fibre products. Stacks 02YA is
 
 @[expose] public section
 
+namespace Stacks
 open CategoryTheory CategoryTheory.Limits
 
 namespace CategoryTheory.Functor.relativelyRepresentable
+open scoped _root_.CategoryTheory.Functor _root_.CategoryTheory.Functor.relativelyRepresentable
 
 /-- The 1-categorical analogue of Stacks 02YA: the diagonal `X ⟶ X ⨯ X` is relatively
 representable with respect to `F` iff every morphism `F.obj a ⟶ X` out of an object in the image
@@ -72,3 +74,4 @@ theorem diagonal_representable_iff
   Functor.relativelyRepresentable.diag_iff
 
 end CategoryTheory.Functor.relativelyRepresentable
+end Stacks

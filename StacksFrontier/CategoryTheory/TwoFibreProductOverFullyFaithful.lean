@@ -27,34 +27,36 @@ isomorphisms are vertical.
 
 @[expose] public section
 
+namespace Stacks
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 namespace TwoFibreProductOver
 
-variable {𝒞 𝒳 𝒴 𝒮 : Type*} [Category 𝒞] [Category 𝒳] [Category 𝒴] [Category 𝒮]
+variable {𝒞 𝒳 𝒴 𝒮 : Type*} [CategoryTheory.Category 𝒞] [CategoryTheory.Category 𝒳] [CategoryTheory.Category 𝒴] [CategoryTheory.Category 𝒮]
   {p𝒳 : 𝒳 ⥤ 𝒞} {p𝒴 : 𝒴 ⥤ 𝒞} {p𝒮 : 𝒮 ⥤ 𝒞} {F : 𝒳 ⥤ 𝒮} {G : 𝒴 ⥤ 𝒮}
 
 /-- The comparison isomorphism of an object of the 2-fibre product is vertical, so its image in
 the base is an `eqToHom`. -/
 lemma map_iso_hom (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G)
-    (h : p𝒮.obj (F.obj P.x) = p𝒮.obj (G.obj P.y)) : p𝒮.map P.iso.hom = eqToHom h := by
+    (h : p𝒮.obj (F.obj P.x) = p𝒮.obj (G.obj P.y)) : p𝒮.map P.iso.hom = CategoryTheory.eqToHom h := by
   have := P.vertical
-  rw [IsHomLift.fac' p𝒮 (𝟙 P.base) P.iso.hom]
+  rw [CategoryTheory.IsHomLift.fac' p𝒮 (𝟙 P.base) P.iso.hom]
   simp
 
 /-- The inverse comparison isomorphism of an object of the 2-fibre product is vertical, so its
 image in the base is an `eqToHom`. -/
 lemma map_iso_inv (P : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G)
-    (h : p𝒮.obj (G.obj P.y) = p𝒮.obj (F.obj P.x)) : p𝒮.map P.iso.inv = eqToHom h := by
+    (h : p𝒮.obj (G.obj P.y) = p𝒮.obj (F.obj P.x)) : p𝒮.map P.iso.inv = CategoryTheory.eqToHom h := by
   have := P.vertical
-  rw [IsHomLift.fac' p𝒮 (𝟙 P.base) P.iso.inv]
+  rw [CategoryTheory.IsHomLift.fac' p𝒮 (𝟙 P.base) P.iso.inv]
   simp
 
 /-- The image under `G` of the `𝒴`-component of a morphism of the 2-fibre product is determined
 by the `𝒳`-component: `G b = φ⁻¹ ≫ F a ≫ φ'`. -/
 lemma Hom.map_b {P Q : TwoFibreProductOver p𝒳 p𝒴 p𝒮 F G} (f : Hom P Q) :
     G.map f.b = P.iso.inv ≫ F.map f.a ≫ Q.iso.hom := by
-  rw [f.w, Iso.inv_hom_id_assoc]
+  rw [f.w, CategoryTheory.Iso.inv_hom_id_assoc]
 
 /-- If `G` is full and faithful and both `F` and `G` are functors over `𝒞`, the first projection
 of the 2-fibre product is full. -/
@@ -63,15 +65,16 @@ theorem full_fst [G.Full] [G.Faithful] (hF : F ⋙ p𝒮 = p𝒳) (hG : G ⋙ p�
   map_surjective {P Q} a := by
     change P.x ⟶ Q.x at a
     refine ⟨Hom.mk' a (G.preimage (P.iso.inv ≫ F.map a ≫ Q.iso.hom)) ?_
-      (by rw [Functor.map_preimage, Iso.hom_inv_id_assoc]), rfl⟩
-    have hb := Functor.congr_hom hG.symm (G.preimage (P.iso.inv ≫ F.map a ≫ Q.iso.hom))
-    have ha := Functor.congr_hom hF.symm a
+      (by rw [CategoryTheory.Functor.map_preimage, CategoryTheory.Iso.hom_inv_id_assoc]), rfl⟩
+    have hb := CategoryTheory.Functor.congr_hom hG.symm (G.preimage (P.iso.inv ≫ F.map a ≫ Q.iso.hom))
+    have ha := CategoryTheory.Functor.congr_hom hF.symm a
     rw [hb, ha]
-    simp only [Functor.comp_map, Functor.map_preimage, Functor.map_comp,
-      map_iso_inv P (by rw [← Functor.comp_obj, ← Functor.comp_obj, hF, hG, P.hx, P.hy]),
-      map_iso_hom Q (by rw [← Functor.comp_obj, ← Functor.comp_obj, hF, hG, Q.hx, Q.hy]),
-      Category.assoc, eqToHom_trans, eqToHom_trans_assoc]
+    simp only [CategoryTheory.Functor.comp_map, CategoryTheory.Functor.map_preimage, CategoryTheory.Functor.map_comp,
+      map_iso_inv P (by rw [← CategoryTheory.Functor.comp_obj, ← CategoryTheory.Functor.comp_obj, hF, hG, P.hx, P.hy]),
+      map_iso_hom Q (by rw [← CategoryTheory.Functor.comp_obj, ← CategoryTheory.Functor.comp_obj, hF, hG, Q.hx, Q.hy]),
+      CategoryTheory.Category.assoc, CategoryTheory.eqToHom_trans, CategoryTheory.eqToHom_trans_assoc]
 
 end TwoFibreProductOver
 
 end CategoryTheory
+end Stacks

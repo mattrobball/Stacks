@@ -33,15 +33,17 @@ Stacks 0BKZ itself,
 `Stacks.Cohomology.HypercohomologyEdge.isIso_hypercohomologyEdge_app_of_acyclic_cover`.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 
 universe w₁ w₂ u
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### `ε^*` and `ε_*` on sheaves of modules -/
 
@@ -102,7 +104,7 @@ cohomology sheaves of `I` have no higher cohomology over it (Stacks 03DW and 01X
 `S`, so that presentation stays a cokernel presentation after `ε_*`. -/
 theorem isIso_homologyComparison_restrictModuleOfSheaf
     (I : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ) (hI : I.IsKInjective)
-    (hqc : ∀ m, (I.homology m).IsQuasicoherentOnSite) (q : ℤ) :
+    (hqc : ∀ m, (Stacks.SheafOfModules.IsQuasicoherentOnSite (I.homology m))) (q : ℤ) :
     IsIso (homologyComparison (restrictModuleOfSheaf B S hS) I q) := by
   obtain ⟨hex, hepi⟩ := Scheme.exact_and_epi_of_isAffineOpen.{u} (X := S)
     (cyclesHomologyShortComplex (restrictModuleOfSheaf B S hS) I q) (fun U hU => by
@@ -134,7 +136,7 @@ instance restrictModuleToDerived_hasPointwiseRightDerivedFunctor :
     (restrictModuleToDerived B S hS).HasPointwiseRightDerivedFunctor
       (HomotopyCategory.quasiIso (SheafOfModules.{u} (structureSheaf B S hS))
         (ComplexShape.up ℤ)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective.{
       _, _, 0, _, _, 0} (restrictModuleToDerived B S hS) (exists_quasiIso_isKInjective B S hS)).1
 
 /-- **`Rε_*`**, the unbounded derived direct image along `ε : S_étale ⟶ S_Zar`: the total right
@@ -156,7 +158,7 @@ theorem isIso_derivedRestrictModuleUnit_app_of_isKInjective
     (I : CochainComplex (SheafOfModules.{u} (structureSheaf B S hS)) ℤ) (hI : I.IsKInjective) :
     IsIso ((derivedRestrictModuleUnit B S hS).app
       ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)) :=
-  (Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
+  (CategoryTheory.Functor.hasPointwiseRightDerivedFunctor_and_isIso_app_of_exists_quasiIso_isKInjective
     (restrictModuleToDerived B S hS) (exists_quasiIso_isKInjective B S hS)).2
     DerivedCategory.Qh (derivedRestrictModule B S hS) (derivedRestrictModuleUnit B S hS) I hI
 
@@ -173,3 +175,4 @@ end Derived
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

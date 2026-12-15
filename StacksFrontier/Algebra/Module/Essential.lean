@@ -57,13 +57,15 @@ when every nonzero `x : N` has a nonzero multiple `r • x` lying in `M`.
 * [Stacks Project, Tag 08XM](https://stacks.math.columbia.edu/tag/08XM)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe w z v u
 
 namespace Module
+open scoped _root_.Module
 
 /-- A morphism is an essential epimorphism if it is an epimorphism and the direct image of
 every proper subobject of its source is proper. -/
@@ -88,7 +90,7 @@ theorem epi_arrow_comp_iff_exists_obj_eq_top [HasImages 𝒜] [HasEqualizers �
     {X Y : 𝒜} (f : X ⟶ Y) (S : Subobject X) :
     Epi (S.arrow ≫ f) ↔ (Subobject.«exists» f).obj S = ⊤ := by
   rw [Subobject.exists_eq_imageSubobject]
-  refine ⟨fun _ ↦ Subobject.imageSubobject_eq_top_of_epi _, fun h ↦ ?_⟩
+  refine ⟨fun _ ↦ CategoryTheory.Subobject.imageSubobject_eq_top_of_epi _, fun h ↦ ?_⟩
   have : IsIso (imageSubobject (S.arrow ≫ f)).arrow :=
     (Subobject.isIso_arrow_iff_eq_top _).2 h
   rw [← imageSubobject_arrow_comp (S.arrow ≫ f)]
@@ -375,7 +377,7 @@ embedding into its colimit. -/
 theorem isEssentialMono_colimit {R : Type u} [Ring R]
     {J : Type v} [SmallCategory J] [IsFiltered J]
     (M : ModuleCat.{max v w u, u} R)
-    (E : Functor J (ModuleCat.{max v w u, u} R)) [HasColimit E]
+    (E : CategoryTheory.Functor J (ModuleCat.{max v w u, u} R)) [HasColimit E]
     (ι : (Functor.const J).obj M ⟶ E)
     (hι : ∀ j, ∃ h : Mono (ι.app j),
       let _ : Mono (ι.app j) := h
@@ -428,3 +430,4 @@ end FilteredColimit
 end Module
 
 end
+end Stacks

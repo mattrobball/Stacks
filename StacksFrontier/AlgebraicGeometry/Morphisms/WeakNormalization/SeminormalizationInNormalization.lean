@@ -49,24 +49,26 @@ the residue field downstairs.
 * [Stacks Project, Tag 0H3Q](https://stacks.math.columbia.edu/tag/0H3Q)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X : Scheme.{u}}
+variable {X : AlgebraicGeometry.Scheme.{u}}
 
 /-- Two morphisms from the spectrum of a residue field of `X` to a universal homeomorphism
 over `X` agree as soon as they agree after composing with the structure morphism. -/
-private theorem specResidueField_hom_ext {T : Scheme.{u}} (q : T ⟶ X)
+private theorem specResidueField_hom_ext {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (x : X)
-    (f g : Spec (.of (X.residueField x)) ⟶ T)
+    (f g : AlgebraicGeometry.Spec (.of (X.residueField x)) ⟶ T)
     (hf : f ≫ q = X.fromSpecResidueField x) (hg : g ≫ q = X.fromSpecResidueField x) :
     f = g := by
-  have hinj := (tfae_universallyInjective q).out 1 2 |>.mp
+  have hinj := (AlgebraicGeometry.tfae_universallyInjective q).out 1 2 |>.mp
     ((universalHomeomorphism_iff_integral_universallyInjective_surjective q).mp hq).2.1
   apply hinj (X.residueField x)
   change f ≫ q = g ≫ q
@@ -74,15 +76,15 @@ private theorem specResidueField_hom_ext {T : Scheme.{u}} (q : T ⟶ X)
 
 /-- The generic-point residue fields lift in at most one way through a universal
 homeomorphism onto `X`. -/
-private theorem genericPointResidueSpectrum_hom_ext {T : Scheme.{u}} (q : T ⟶ X)
+private theorem genericPointResidueSpectrum_hom_ext {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q)
-    (f g : X.genericPointResidueSpectrum ⟶ T)
-    (hf : f ≫ q = X.fromGenericPointResidueFields)
-    (hg : g ≫ q = X.fromGenericPointResidueFields) : f = g := by
-  let D := fun η : genericPoints X => Spec (.of (X.residueField η.val))
+    (f g : (AlgebraicGeometry.Scheme.genericPointResidueSpectrum X) ⟶ T)
+    (hf : f ≫ q = (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X))
+    (hg : g ≫ q = (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X)) : f = g := by
+  let D := fun η : genericPoints X => AlgebraicGeometry.Spec (.of (X.residueField η.val))
   let f' : (∐ D) ⟶ T := f
   let g' : (∐ D) ⟶ T := g
-  let v : (∐ D) ⟶ X := X.fromGenericPointResidueFields
+  let v : (∐ D) ⟶ X := (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X)
   have hf' : f' ≫ q = v := by
     simpa [f', v, D, Scheme.genericPointResidueSpectrum] using hf
   have hg' : g' ≫ q = v := by
@@ -93,71 +95,71 @@ private theorem genericPointResidueSpectrum_hom_ext {T : Scheme.{u}} (q : T ⟶ 
   have key : ∀ h : (∐ D) ⟶ T, h ≫ q = v → (Sigma.ι D η ≫ h) ≫ q = X.fromSpecResidueField η.val :=
     fun h hh => by
       rw [Category.assoc, hh]
-      exact X.genericPointResidueSpectrum_ι_fromGenericPointResidueFields η
+      exact (AlgebraicGeometry.Scheme.genericPointResidueSpectrum_ι_fromGenericPointResidueFields X η)
   exact specResidueField_hom_ext q hq η.val _ _ (key f' hf') (key g' hg')
 
 /-- The lift of the spectrum of the residue field at `x` through a universal homeomorphism onto
 `X` inducing isomorphisms on residue fields. -/
-private def specResidueFieldLift {T : Scheme.{u}} (q : T ⟶ X)
+private def specResidueFieldLift {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (hres : ∀ z : T, IsIso (q.residueFieldMap z)) (x : X) :
-    Spec (.of (X.residueField x)) ⟶ T :=
+    AlgebraicGeometry.Spec (.of (X.residueField x)) ⟶ T :=
   let htop : IsHomeomorph q.base :=
     hq.universally_isHomeomorph _ _ _ IsPullback.of_id_snd
   let z : T := Classical.choose (htop.surjective x)
   have hz : q z = x := Classical.choose_spec (htop.surjective x)
   have : IsIso (q.residueFieldMap z) := hres z
-  Spec.map ((asIso (q.residueFieldMap z)).inv ≫ (X.residueFieldCongr hz).hom) ≫
+  AlgebraicGeometry.Spec.map ((asIso (q.residueFieldMap z)).inv ≫ (X.residueFieldCongr hz).hom) ≫
     T.fromSpecResidueField z
 
-private theorem specResidueFieldLift_comp {T : Scheme.{u}} (q : T ⟶ X)
+private theorem specResidueFieldLift_comp {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (hres : ∀ z : T, IsIso (q.residueFieldMap z)) (x : X) :
     specResidueFieldLift q hq hres x ≫ q = X.fromSpecResidueField x := by
   rw [specResidueFieldLift, Category.assoc,
-    ← Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
-    ← Spec.map_comp]
+    ← AlgebraicGeometry.Scheme.Hom.SpecMap_residueFieldMap_fromSpecResidueField, ← Category.assoc,
+    ← AlgebraicGeometry.Spec.map_comp]
   simp
 
 /-- The lift of the generic-point residue fields through a universal homeomorphism onto `X`
 inducing isomorphisms on residue fields. -/
-private def genericPointResidueSpectrumLift {T : Scheme.{u}} (q : T ⟶ X)
+private def genericPointResidueSpectrumLift {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (hres : ∀ z : T, IsIso (q.residueFieldMap z)) :
-    X.genericPointResidueSpectrum ⟶ T :=
+    (AlgebraicGeometry.Scheme.genericPointResidueSpectrum X) ⟶ T :=
   Sigma.desc fun η : genericPoints X => specResidueFieldLift q hq hres η.val
 
-private theorem genericPointResidueSpectrumLift_comp {T : Scheme.{u}} (q : T ⟶ X)
+private theorem genericPointResidueSpectrumLift_comp {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X)
     (hq : UniversalHomeomorphism q) (hres : ∀ z : T, IsIso (q.residueFieldMap z)) :
-    genericPointResidueSpectrumLift q hq hres ≫ q = X.fromGenericPointResidueFields := by
-  let D := fun η : genericPoints X => Spec (.of (X.residueField η.val))
+    genericPointResidueSpectrumLift q hq hres ≫ q = (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X) := by
+  let D := fun η : genericPoints X => AlgebraicGeometry.Spec (.of (X.residueField η.val))
   let l : (∐ D) ⟶ T := genericPointResidueSpectrumLift q hq hres
-  let v : (∐ D) ⟶ X := X.fromGenericPointResidueFields
+  let v : (∐ D) ⟶ X := (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X)
   change l ≫ q = v
   apply Sigma.hom_ext
   intro η
   rw [← Category.assoc, show Sigma.ι D η ≫ l = specResidueFieldLift q hq hres η.val by
     simp [l, genericPointResidueSpectrumLift, D]]
   exact (specResidueFieldLift_comp q hq hres η.val).trans
-    (X.genericPointResidueSpectrum_ι_fromGenericPointResidueFields η).symm
+    ((AlgebraicGeometry.Scheme.genericPointResidueSpectrum_ι_fromGenericPointResidueFields X η)).symm
 
 /-- Two morphisms out of the normalization of `X` into a universal homeomorphism over `X`
 agree as soon as they are compatible with the normalization morphism. -/
 private theorem normalization_hom_ext_of_universalHomeomorphism
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite)
-    {T : Scheme.{u}} (q : T ⟶ X) (hq : UniversalHomeomorphism q)
+    {T : AlgebraicGeometry.Scheme.{u}} (q : T ⟶ X) (hq : UniversalHomeomorphism q)
     {a b : Scheme.normalizationScheme X hX ⟶ T}
     (ha : a ≫ q = Scheme.normalization X hX) (hb : b ≫ q = Scheme.normalization X hX) :
     a = b := by
   let := Scheme.quasiCompactFromGenericPointResidueFields X hX
   let := Scheme.quasiSeparatedFromGenericPointResidueFields X
-  let f := X.fromGenericPointResidueFields
-  have : IsIntegralHom q :=
+  let f := (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X)
+  have : AlgebraicGeometry.IsIntegralHom q :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective q).mp hq |>.1
   have key : ∀ c : Scheme.normalizationScheme X hX ⟶ T, c ≫ q = Scheme.normalization X hX →
       (f.toNormalization ≫ c) ≫ q = f := fun c hc => by
     rw [Category.assoc, hc]
-    exact Scheme.Hom.toNormalization_fromNormalization (f := f)
+    exact AlgebraicGeometry.Scheme.Hom.toNormalization_fromNormalization (f := f)
   have hpre : f.toNormalization ≫ a = f.toNormalization ≫ b :=
     genericPointResidueSpectrum_hom_ext q hq _ _ (key a ha) (key b hb)
-  exact Scheme.Hom.normalization.hom_ext (f := f) a b q hpre ha hb
+  exact AlgebraicGeometry.Scheme.Hom.normalization.hom_ext (f := f) a b q hpre ha hb
 
 /-- **Stacks Project, Tag 0H3Q.** If every quasi-compact open of `X` has finitely many
 irreducible components, the seminormalization of `X` in its normalization is canonically
@@ -166,26 +168,26 @@ isomorphic over `X` to the seminormalization of `X`. -/
 seminormalization of `X`; the only hypothesis is the tag's own assumption `hX` that every
 quasi-compact open of `X` has finitely many irreducible components, which is what makes the
 normalization of `X` exist"]
-theorem existsUnique_iso_seminormalization_seminormalizationFactorization (X : Scheme.{u})
+theorem existsUnique_iso_seminormalization_seminormalizationFactorization (X : AlgebraicGeometry.Scheme.{u})
     (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
     letI := Scheme.quasiCompactFromGenericPointResidueFields X hX
     letI := Scheme.quasiSeparatedFromGenericPointResidueFields X
     letI := Scheme.normalization_isDominant X hX
     ∃! e : (seminormalizationFactorization (Scheme.normalization X hX)).middle ≅
-        X.seminormalization,
-      e.hom ≫ X.seminormalizationHom =
+        (AlgebraicGeometry.Scheme.seminormalization X),
+      e.hom ≫ (AlgebraicGeometry.Scheme.seminormalizationHom X) =
         (seminormalizationFactorization (Scheme.normalization X hX)).toBase := by
   let := Scheme.quasiCompactFromGenericPointResidueFields X hX
   let := Scheme.quasiSeparatedFromGenericPointResidueFields X
   let := Scheme.normalization_isDominant X hX
-  let f := X.fromGenericPointResidueFields
-  let S := X.seminormalization
-  let q := X.seminormalizationHom
+  let f := (AlgebraicGeometry.Scheme.fromGenericPointResidueFields X)
+  let S := (AlgebraicGeometry.Scheme.seminormalization X)
+  let q := (AlgebraicGeometry.Scheme.seminormalizationHom X)
   have hqhomeo : UniversalHomeomorphism q :=
     (initial (SeminormalizationCategory X)).property.1
   have hqres : ∀ z : S, IsIso (q.residueFieldMap z) :=
     (initial (SeminormalizationCategory X)).property.2
-  have : IsIntegralHom q :=
+  have : AlgebraicGeometry.IsIntegralHom q :=
     (universalHomeomorphism_iff_integral_universallyInjective_surjective q).mp hqhomeo |>.1
   let lift := genericPointResidueSpectrumLift q hqhomeo hqres
   have hlift : lift ≫ q = f := genericPointResidueSpectrumLift_comp q hqhomeo hqres
@@ -242,3 +244,4 @@ theorem existsUnique_iso_seminormalization_seminormalizationFactorization (X : S
 end AlgebraicGeometry
 
 end
+end Stacks

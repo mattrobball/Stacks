@@ -165,7 +165,7 @@ instance isClosedImmersion_modificationSectionAtZero
 variable [IsIso (pullback.snd b (projectiveLineAffineChart f))]
 
 /-- The base change `T ⟶ W ×_X T` of the section at zero. -/
-abbrev zeroSectionTest : T ⟶ pullback (modificationProjection f b) g :=
+abbrev zeroSectionTest : T ⟶ Limits.pullback (modificationProjection f b) g :=
   modificationSectionAtZeroBaseChange f b inferInstance (modificationSectionAtZero_comp f b) g
 
 omit [LocallyOfFiniteType f] [IsProper b] [LocallyOfFiniteType g] in

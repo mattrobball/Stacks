@@ -106,14 +106,14 @@ in `k` and `i : T ⟶ X` the fibre of `φ` over the origin, there is `γ ∈ Ext
 for every sheaf `G` of `Λ`-modules on `T` and every `q`, and `Ext^q_X(i_* G, Λ_X) = 0` for
 `q < 2`. -/
 theorem exists_ext_purity_principalDivisor :
-    ∃ γ : Ext ((etaleModuleDirectImage (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
+    ∃ γ : Abelian.Ext ((etaleModuleDirectImage (ZMod ℓ) i).obj (unitSheaf (X := T) ℓ))
         (unitSheaf (X := X) ℓ) (2 * 1),
       (∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), Function.Bijective
-        (fun y : Ext G (unitSheaf (X := T) ℓ) q =>
+        (fun y : Abelian.Ext G (unitSheaf (X := T) ℓ) q =>
           (y.mapExactFunctor (etaleModuleDirectImage (ZMod ℓ) i)).comp γ
             (show q + 2 * 1 = q + 2 * 1 from rfl))) ∧
       (∀ (G : EtaleModules.{u, 0} (ZMod ℓ) T) (q : ℕ), q < 2 * 1 →
-        Subsingleton (Ext ((etaleModuleDirectImage (ZMod ℓ) i).obj G) (unitSheaf (X := X) ℓ) q)) :=
+        Subsingleton (Abelian.Ext ((etaleModuleDirectImage (ZMod ℓ) i).obj G) (unitSheaf (X := X) ℓ) q)) :=
   exists_ext_purity_of_rightDerived_complement (ZMod ℓ) i (complementOpen φ).ι
     (range_complementOpen_ι φ i ψ hT) _ _ _ (nonempty_moduleDirectImage_complement_iso hℓ φ)
     (nonempty_moduleRightDerived_one_complement_iso hℓ φ i ψ hT)

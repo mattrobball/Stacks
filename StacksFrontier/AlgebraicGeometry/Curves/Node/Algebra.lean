@@ -898,7 +898,7 @@ private theorem depth_self_eq_of_ringEquiv
   simp only [Module.depth, htop, ← image_regular_sequences_ringEquiv e I,
     iSup_image, List.length_map]
 
-open IsRegularLocalRing in
+open _root_.IsRegularLocalRing in
 private theorem kernel_principal_of_surjective_binary_series_map
     {K : Type u} {R : Type v} [Field K] [CommRing R]
     [IsLocalRing R] [IsNoetherianRing R]
@@ -927,7 +927,7 @@ private theorem kernel_principal_of_surjective_binary_series_map
     rw [IsLocalRing.map_maximalIdeal_of_surjective (algebraMap P Q)
       (show Function.Surjective (algebraMap P Q) from Ideal.Quotient.mk_surjective)] at h
     exact h.trans hdepthQ
-  exact exists_ne_zero_mem_maximalIdeal_and_eq_span_singleton_of_quotient_depth_eq_one
+  exact Stacks.IsRegularLocalRing.exists_ne_zero_mem_maximalIdeal_and_eq_span_singleton_of_quotient_depth_eq_one
     (ringKrullDim_mvPowerSeries_fin_two K) I hI hdepthasP
 
 private theorem kernel_le_square_of_cotangent_basis

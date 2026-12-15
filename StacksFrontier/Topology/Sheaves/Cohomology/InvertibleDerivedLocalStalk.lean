@@ -87,7 +87,7 @@ The idempotents of a local stalk ring are `0` and `1` by
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
-open Stacks.SheafOfModules.RingSheafProductFactor StrictlyPerfect
+open Stacks.SheafOfModules.RingSheafProductFactor _root_.Stacks.StrictlyPerfect
 
 universe u
 

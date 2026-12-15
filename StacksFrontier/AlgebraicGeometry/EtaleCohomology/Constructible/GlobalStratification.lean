@@ -59,13 +59,15 @@ cover transported into the ambient scheme, which is a further operation on strat
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Topology
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Topology
 
 universe v w t r u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (B : BigEtaleSite.{u}) {D : Type w} [Category.{v} D]
   [∀ (S T : B.Scheme) (f : T ⟶ S),
@@ -91,7 +93,7 @@ public theorem exists_stratification_top_of_isStratifiedSheaf
   classical
   have hbasis : (Set.univ : Set X.obj) ⊆ ⋃ V : X.obj.affineOpens, (V.val : Set X.obj) := fun x _ =>
     Set.mem_iUnion.mpr (TopologicalSpace.Opens.mem_iSup.mp
-      ((iSup_affineOpens_eq_top X.obj).ge (TopologicalSpace.Opens.mem_top x)))
+      ((AlgebraicGeometry.iSup_affineOpens_eq_top X.obj).ge (TopologicalSpace.Opens.mem_top x)))
   obtain ⟨tf, htf⟩ := isCompact_univ.elim_finite_subcover
     (fun V : X.obj.affineOpens => (V.val : Set X.obj)) (fun V => V.val.is_open') hbasis
   refine exists_constructibleStratification_of_cover B X P hPIso hPPull F ⊤
@@ -121,6 +123,7 @@ public theorem isStratifiedSheaf_of_exists_stratification_top
 end AlgebraicGeometry
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 section Finite
 
@@ -217,3 +220,4 @@ end Modules
 end AlgebraicGeometry
 
 end
+end Stacks

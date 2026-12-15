@@ -108,7 +108,7 @@ morphism of schemes over `S` whose underlying morphism is the base change of a f
 let `F` be a quasi-coherent `𝒪_S`-module.  Then the restriction map
 `Γ(W', W'⁺F) ⟶ Γ(W, W⁺F)` of the presheaf of Stacks 03DS is a base change along
 `Γ(W', 𝒪) ⟶ Γ(W, 𝒪)`. -/
-theorem exists_isBaseChange_pullbackSectionsMap {S : Scheme.{u}} (F : S.Modules)
+theorem _root_.Stacks.AlgebraicGeometry.exists_isBaseChange_pullbackSectionsMap {S : Scheme.{u}} (F : S.Modules)
     [F.IsQuasicoherent] {W W' : Over S} (g : W ⟶ W')
     {T T' : Scheme.{u}} [IsAffine T] [IsAffine T'] {q : T ⟶ T'} [Flat q]
     {k : W.left ⟶ T} {i : W'.left ⟶ T'} (H : IsPullback g.left k i q)
@@ -121,7 +121,7 @@ theorem exists_isBaseChange_pullbackSectionsMap {S : Scheme.{u}} (F : S.Modules)
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     ∃ ρ : Γ((Scheme.Modules.pullback W'.hom).obj F, ⊤) →ₗ[Γ(W'.left, ⊤)]
         Γ((Scheme.Modules.pullback W.hom).obj F, ⊤),
-      (∀ x, ρ x = pullbackSectionsMap F g x) ∧ IsBaseChange Γ(W.left, ⊤) ρ := by
+      (∀ x, ρ x = Stacks.AlgebraicGeometry.pullbackSectionsMap F g x) ∧ IsBaseChange Γ(W.left, ⊤) ρ := by
   let G := (Scheme.Modules.pullback W'.hom).obj F
   let p := g.left
   let : Algebra Γ(W'.left, ⊤) Γ(W.left, ⊤) := p.appTop.hom.toAlgebra
@@ -140,7 +140,7 @@ theorem exists_isBaseChange_pullbackSectionsMap {S : Scheme.{u}} (F : S.Modules)
       ρ (fun a => (pullbackSectionsHom_top p G a).symm)
   let e : Γ((Scheme.Modules.pullback p).obj G, ⊤) ≃ₗ[Γ(W.left, ⊤)]
       Γ((Scheme.Modules.pullback W.hom).obj F, ⊤) :=
-    sectionsLinearEquivOfIso (Stacks.Sites.pullbackSectionsComparison F g) ⊤
+    Stacks.AlgebraicGeometry.sectionsLinearEquivOfIso (Stacks.Sites.pullbackSectionsComparison F g) ⊤
   let : Module Γ(W'.left, ⊤) Γ((Scheme.Modules.pullback W.hom).obj F, ⊤) :=
     Module.compHom _ p.appTop.hom
   have : IsScalarTower Γ(W'.left, ⊤) Γ(W.left, ⊤)
@@ -164,7 +164,7 @@ open Stacks.PresheafOfModules
 
 section Sections
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The pullback-sections sheaf on the small étale site is cartesian along a flat base change
 of a quasi-compact quasi-separated object.**  For a morphism `g : W ⟶ W'` of the small étale site
@@ -172,181 +172,181 @@ of `S` whose underlying morphism of schemes is the base change of a flat morphis
 schemes `T ⟶ T'` along `W' ⟶ T'`, with `W'` quasi-compact and quasi-separated, the comparison
 `Γ(W) ⊗_{Γ(W')} 𝓕^a(W') ⟶ 𝓕^a(W)` is bijective for the sections sheaf of a quasi-coherent
 `𝓕`. -/
-theorem bijective_restrictionBaseChange_sectionsPresheafOfModules_of_isPullback
-    (F : S.Modules) [F.IsQuasicoherent] {W W' : SmallEtale B S hS} (g : W ⟶ W')
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_sectionsPresheafOfModules_of_isPullback
+    (F : S.Modules) [F.IsQuasicoherent] {W W' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (g : W ⟶ W')
     {T T' : Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T']
     {q : T ⟶ T'} [Flat q]
-    {k : (toScheme B S hS).obj W ⟶ T} {i : (toScheme B S hS).obj W' ⟶ T'}
-    (H : IsPullback ((toScheme B S hS).map g) k i q)
-    [CompactSpace ((toScheme B S hS).obj W')]
-    [QuasiSeparatedSpace ((toScheme B S hS).obj W')] :
+    {k : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W ⟶ T} {i : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W' ⟶ T'}
+    (H : IsPullback ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).map g) k i q)
+    [CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W')]
+    [QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W')] :
     Function.Bijective (restrictionBaseChange
-      (R := commStructurePresheaf B S hS) (sectionsPresheafOfModules B S hS F) g.op) := by
-  have : CompactSpace ((toOver B S hS).obj W').left :=
-    inferInstanceAs (CompactSpace ((toScheme B S hS).obj W'))
-  have : QuasiSeparatedSpace ((toOver B S hS).obj W').left :=
-    inferInstanceAs (QuasiSeparatedSpace ((toScheme B S hS).obj W'))
-  obtain ⟨ρ, hρ, hbc⟩ := exists_isBaseChange_pullbackSectionsMap F ((toOver B S hS).map g) H
+      (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS) (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B S hS F) g.op) := by
+  have : CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toOver B S hS).obj W').left :=
+    inferInstanceAs (CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W'))
+  have : QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toOver B S hS).obj W').left :=
+    inferInstanceAs (QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W'))
+  obtain ⟨ρ, hρ, hbc⟩ := Stacks.AlgebraicGeometry.exists_isBaseChange_pullbackSectionsMap F ((Stacks.AlgebraicGeometry.SmallEtale.toOver B S hS).map g) H
   exact bijective_restrictionBaseChange_of_isBaseChange
-    (R := commStructurePresheaf B S hS) (sectionsPresheafOfModules B S hS F) g.op ρ hρ hbc
+    (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS) (Stacks.AlgebraicGeometry.SmallEtale.sectionsPresheafOfModules B S hS F) g.op ρ hρ hbc
 
 /-- The associated module `𝓕^a` of a quasi-coherent module on the small étale site is cartesian
 along a flat base change of a quasi-compact quasi-separated object. -/
-theorem bijective_restrictionBaseChange_associatedModule_of_isPullback
-    (F : S.Modules) [F.IsQuasicoherent] {W W' : SmallEtale B S hS} (g : W ⟶ W')
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_associatedModule_of_isPullback
+    (F : S.Modules) [F.IsQuasicoherent] {W W' : Stacks.AlgebraicGeometry.SmallEtale B S hS} (g : W ⟶ W')
     {T T' : Scheme.{u}} [AlgebraicGeometry.IsAffine T] [AlgebraicGeometry.IsAffine T']
     {q : T ⟶ T'} [Flat q]
-    {k : (toScheme B S hS).obj W ⟶ T} {i : (toScheme B S hS).obj W' ⟶ T'}
-    (H : IsPullback ((toScheme B S hS).map g) k i q)
-    [CompactSpace ((toScheme B S hS).obj W')]
-    [QuasiSeparatedSpace ((toScheme B S hS).obj W')] :
+    {k : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W ⟶ T} {i : (Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W' ⟶ T'}
+    (H : IsPullback ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).map g) k i q)
+    [CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W')]
+    [QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B S hS).obj W')] :
     Function.Bijective (restrictionBaseChange
-      (R := commStructurePresheaf B S hS) ((associatedModule B S hS).obj F).val g.op) := by
-  have : IsIso (restrictionBaseChange (R := commStructurePresheaf B S hS)
-      ((SheafOfModules.forget _).obj (associatedSectionsSheaf B S hS F)) g.op) :=
+      (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS) ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B S hS).obj F).val g.op) := by
+  have : IsIso (restrictionBaseChange (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS)
+      ((SheafOfModules.forget _).obj (Stacks.AlgebraicGeometry.SmallEtale.associatedSectionsSheaf B S hS F)) g.op) :=
     (ConcreteCategory.isIso_iff_bijective _).2
-      (bijective_restrictionBaseChange_sectionsPresheafOfModules_of_isPullback B S hS F g H)
+      (Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_sectionsPresheafOfModules_of_isPullback B S hS F g H)
   exact (ConcreteCategory.isIso_iff_bijective _).1
-    (isIso_restrictionBaseChange_of_iso (R := commStructurePresheaf B S hS)
-      ((SheafOfModules.forget _).mapIso (associatedModuleIsoSectionsSheaf B S hS F).symm) g.op)
+    (isIso_restrictionBaseChange_of_iso (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B S hS)
+      ((SheafOfModules.forget _).mapIso (Stacks.AlgebraicGeometry.SmallEtale.associatedModuleIsoSectionsSheaf B S hS F).symm) g.op)
 
 end Sections
 
 section Pushforward
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
+variable (B : Stacks.AlgebraicGeometry.BigEtaleSite.{u}) {X Y : B.Scheme} (a : X ⟶ Y)
 
 /-- A morphism property stable under base change holds for the first projection of the pullback of
 an object of the small étale site of `Y` along `a`, if it holds for `a`. -/
-private theorem inclusion_map_fst_of_schemeHom (P : MorphismProperty Scheme.{u})
-    [P.IsStableUnderBaseChange] (T : SmallEtale B Y.obj Y.property) (h : P (schemeHom B a)) :
+private theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.inclusion_map_fst_of_schemeHom (P : MorphismProperty Scheme.{u})
+    [P.IsStableUnderBaseChange] (T : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) (h : P (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)) :
     P (B.inclusion.map (pullback.fst T.obj.hom a)) :=
   MorphismProperty.of_isPullback ((IsPullback.of_hasPullback T.obj.hom a).map B.inclusion).flip h
 
 /-- The base change along a quasi-compact `a` of an object of the small étale site of `Y` with
 quasi-compact underlying scheme has quasi-compact underlying scheme. -/
-theorem compactSpace_toScheme_smallEtaleBaseChange [QuasiCompact (schemeHom B a)]
-    (T : SmallEtale B Y.obj Y.property) [CompactSpace ((toScheme B Y.obj Y.property).obj T)] :
-    CompactSpace ((toScheme B X.obj X.property).obj ((smallEtaleBaseChange B a).obj T)) := by
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.compactSpace_toScheme_smallEtaleBaseChange [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
+    (T : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property) [CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj T)] :
+    CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).obj T)) := by
   have hc : CompactSpace (B.inclusion.obj T.obj.left) :=
-    inferInstanceAs (CompactSpace ((toScheme B Y.obj Y.property).obj T))
+    inferInstanceAs (CompactSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj T))
   have hq : QuasiCompact (B.inclusion.map (pullback.fst T.obj.hom a)) :=
-    inclusion_map_fst_of_schemeHom B a (@QuasiCompact) T inferInstance
+    Stacks.AlgebraicGeometry.SmallEtale.inclusion_map_fst_of_schemeHom B a (@QuasiCompact) T inferInstance
   exact @QuasiCompact.compactSpace_of_compactSpace _ _ _ hq hc
 
 /-- The base change along a quasi-separated `a` of an object of the small étale site of `Y`
 with quasi-separated underlying scheme has quasi-separated underlying scheme. -/
-theorem quasiSeparatedSpace_toScheme_smallEtaleBaseChange [QuasiSeparated (schemeHom B a)]
-    (T : SmallEtale B Y.obj Y.property)
-    [QuasiSeparatedSpace ((toScheme B Y.obj Y.property).obj T)] :
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.quasiSeparatedSpace_toScheme_smallEtaleBaseChange [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
+    (T : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property)
+    [QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj T)] :
     QuasiSeparatedSpace
-      ((toScheme B X.obj X.property).obj ((smallEtaleBaseChange B a).obj T)) := by
+      ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B X.obj X.property).obj ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).obj T)) := by
   have hc : QuasiSeparatedSpace (B.inclusion.obj T.obj.left) :=
-    inferInstanceAs (QuasiSeparatedSpace ((toScheme B Y.obj Y.property).obj T))
+    inferInstanceAs (QuasiSeparatedSpace ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj T))
   have hq : QuasiSeparated (B.inclusion.map (pullback.fst T.obj.hom a)) :=
-    inclusion_map_fst_of_schemeHom B a (@QuasiSeparated) T inferInstance
+    Stacks.AlgebraicGeometry.SmallEtale.inclusion_map_fst_of_schemeHom B a (@QuasiSeparated) T inferInstance
   exact @quasiSeparatedSpace_of_quasiSeparated _ _ _ hc hq
 
 /-- **The small étale direct image along a quasi-compact quasi-separated morphism of the
 associated module of a quasi-coherent module is cartesian between affine objects.** -/
-theorem bijective_restrictionBaseChange_pushforward_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_pushforward_of_qcqs
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)] [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent]
-    {T T' : SmallEtale B Y.obj Y.property} (f : T ⟶ T')
-    (hT : AlgebraicGeometry.IsAffine ((toScheme B Y.obj Y.property).obj T))
-    (hT' : AlgebraicGeometry.IsAffine ((toScheme B Y.obj Y.property).obj T')) :
-    Function.Bijective (restrictionBaseChange (R := commStructurePresheaf B Y.obj Y.property)
-      ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-        ((associatedModule B X.obj X.property).obj 𝓕)).val f.op) := by
-  have := compactSpace_toScheme_smallEtaleBaseChange B a T'
-  have := quasiSeparatedSpace_toScheme_smallEtaleBaseChange B a T'
-  have H := isPullback_toScheme_smallEtaleBaseChange B a f
+    {T T' : Stacks.AlgebraicGeometry.SmallEtale B Y.obj Y.property} (f : T ⟶ T')
+    (hT : AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj T))
+    (hT' : AlgebraicGeometry.IsAffine ((Stacks.AlgebraicGeometry.SmallEtale.toScheme B Y.obj Y.property).obj T')) :
+    Function.Bijective (restrictionBaseChange (R := Stacks.AlgebraicGeometry.SmallEtale.commStructurePresheaf B Y.obj Y.property)
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)).val f.op) := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.compactSpace_toScheme_smallEtaleBaseChange B a T'
+  have := Stacks.AlgebraicGeometry.SmallEtale.quasiSeparatedSpace_toScheme_smallEtaleBaseChange B a T'
+  have H := Stacks.AlgebraicGeometry.SmallEtale.isPullback_toScheme_smallEtaleBaseChange B a f
   refine Stacks.PresheafOfModules.bijective_restrictionBaseChange_pushforward
-    (structureSharp B a).hom ((associatedModule B X.obj X.property).obj 𝓕).val f.op ?_
-    (bijective_restrictionBaseChange_associatedModule_of_isPullback B X.obj X.property 𝓕
-      ((smallEtaleBaseChange B a).map f) H)
-  have := isPushout_appTop_of_flat H
+    (Stacks.AlgebraicGeometry.structureSharp B a).hom ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕).val f.op ?_
+    (Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_associatedModule_of_isPullback B X.obj X.property 𝓕
+      ((Stacks.AlgebraicGeometry.smallEtaleBaseChange B a).map f) H)
+  have := Stacks.AlgebraicGeometry.isPushout_appTop_of_flat H
   exact this
 
 /-- **The small étale direct image along a quasi-compact quasi-separated morphism is cartesian
 between affine objects** at the associated module of a quasi-coherent module, read as
 `AlgebraicGeometry.SmallEtale.IsCartesianOnAffines`. -/
-theorem isCartesianOnAffines_pushforward_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isCartesianOnAffines_pushforward_of_qcqs
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)] [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
-    IsCartesianOnAffines B Y.obj Y.property
-      ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-        ((associatedModule B X.obj X.property).obj 𝓕)) :=
-  fun f hT hT' => bijective_restrictionBaseChange_pushforward_of_qcqs B a 𝓕 f hT hT'
+    Stacks.AlgebraicGeometry.SmallEtale.IsCartesianOnAffines B Y.obj Y.property
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)) :=
+  fun f hT hT' => Stacks.AlgebraicGeometry.SmallEtale.bijective_restrictionBaseChange_pushforward_of_qcqs B a 𝓕 f hT hT'
 
 /-- The Zariski restriction of the small étale direct image along a quasi-compact quasi-separated
 morphism of the associated module of a quasi-coherent module is quasi-coherent. -/
-theorem isQuasicoherent_restrictModule_pushforward_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule_pushforward_of_qcqs
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)] [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
     SheafOfModules.IsQuasicoherent (R := Y.obj.ringCatSheaf)
-      ((restrictModule B Y.obj Y.property).obj
-        ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-          ((associatedModule B X.obj X.property).obj 𝓕))) := by
+      ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B Y.obj Y.property).obj
+        ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+          ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕))) := by
   have h𝓕 : SheafOfModules.IsQuasicoherent (R := X.obj.ringCatSheaf) 𝓕 := inferInstance
-  have hu : IsIso ((associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) :=
-    unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, h𝓕⟩
+  have hu : IsIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) :=
+    Stacks.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, h𝓕⟩
   have hr : SheafOfModules.IsQuasicoherent (R := X.obj.ringCatSheaf)
-      ((restrictModule B X.obj X.property).obj ((associatedModule B X.obj X.property).obj 𝓕)) :=
+      ((Stacks.AlgebraicGeometry.SmallEtale.restrictModule B X.obj X.property).obj ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)) :=
     ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent X.obj.ringCatSheaf)
-      (@asIso _ _ _ _ ((associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) hu) h𝓕
+      (@asIso _ _ _ _ ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) hu) h𝓕
   exact ObjectProperty.prop_of_iso (SheafOfModules.isQuasicoherent Y.obj.ringCatSheaf)
-    (restrictModulePushforwardObjIso B a ((associatedModule B X.obj X.property).obj 𝓕)).symm
-    (@pushforward_isQuasicoherent _ _ (schemeHom B a) _ _ _ hr)
+    (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePushforwardObjIso B a ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)).symm
+    (@Stacks.AlgebraicGeometry.pushforward_isQuasicoherent _ _ (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a) _ _ _ hr)
 
 /-- **The counit of the associated-module adjunction of `Y_étale` is an isomorphism at the small
 étale direct image along a quasi-compact quasi-separated morphism of the associated module of a
 quasi-coherent module.** -/
-theorem isIso_counit_pushforward_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isIso_counit_pushforward_of_qcqs
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)] [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
-    IsIso ((associatedModuleAdjunction B Y.obj Y.property).counit.app
-      ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-        ((associatedModule B X.obj X.property).obj 𝓕))) :=
-  isIso_counit_of_isCartesianOnAffines B Y.obj Y.property _
-    (isCartesianOnAffines_pushforward_of_qcqs B a 𝓕)
-    (isQuasicoherent_restrictModule_pushforward_of_qcqs B a 𝓕)
+    IsIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property).counit.app
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕))) :=
+  Stacks.AlgebraicGeometry.SmallEtale.isIso_counit_of_isCartesianOnAffines B Y.obj Y.property _
+    (Stacks.AlgebraicGeometry.SmallEtale.isCartesianOnAffines_pushforward_of_qcqs B a 𝓕)
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule_pushforward_of_qcqs B a 𝓕)
 
 /-- **The small étale direct image along a quasi-compact quasi-separated morphism of the
 associated module of a quasi-coherent module is quasi-coherent on the site.** -/
-theorem isQuasicoherentOnSite_pushforward_associatedModule_of_qcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+theorem _root_.Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_pushforward_associatedModule_of_qcqs
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)] [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
-    ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-      ((associatedModule B X.obj X.property).obj 𝓕)).IsQuasicoherentOnSite := by
-  have := isIso_counit_pushforward_of_qcqs B a 𝓕
-  exact SheafOfModules.IsQuasicoherentOnSite.of_iso
-    (asIso ((associatedModuleAdjunction B Y.obj Y.property).counit.app
-      ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-        ((associatedModule B X.obj X.property).obj 𝓕))))
-    (isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B Y.obj Y.property _
-      (isQuasicoherent_restrictModule_pushforward_of_qcqs B a 𝓕))
+    (Stacks.SheafOfModules.IsQuasicoherentOnSite ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+      ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕))) := by
+  have := Stacks.AlgebraicGeometry.SmallEtale.isIso_counit_pushforward_of_qcqs B a 𝓕
+  exact Stacks.SheafOfModules.IsQuasicoherentOnSite.of_iso
+    (asIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property).counit.app
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕))))
+    (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherentOnSite_associatedModule_of_isQuasicoherent B Y.obj Y.property _
+      (Stacks.AlgebraicGeometry.SmallEtale.isQuasicoherent_restrictModule_pushforward_of_qcqs B a 𝓕))
 
 /-- **Descent, Lemma 071N in degree zero: `(ε_a)_*(𝓕^a) ≅ (r_*𝓕)^a`** for a quasi-compact
 quasi-separated morphism of schemes `r` underlying `a` and a quasi-coherent `𝒪_X`-module
 `𝓕`. -/
-def pushforwardAssociatedModuleIsoOfQcqs
-    [QuasiCompact (schemeHom B a)] [QuasiSeparated (schemeHom B a)]
+def _root_.Stacks.AlgebraicGeometry.SmallEtale.pushforwardAssociatedModuleIsoOfQcqs
+    [QuasiCompact (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)] [QuasiSeparated (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)]
     (𝓕 : X.obj.Modules) [𝓕.IsQuasicoherent] :
-    (SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-        ((associatedModule B X.obj X.property).obj 𝓕) ≅
-      (associatedModule B Y.obj Y.property).obj
-        ((Scheme.Modules.pushforward (schemeHom B a)).obj 𝓕) :=
-  haveI : IsIso ((associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) :=
-    unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, inferInstance⟩
-  haveI := isIso_counit_pushforward_of_qcqs B a 𝓕
-  (asIso ((associatedModuleAdjunction B Y.obj Y.property).counit.app
-      ((SheafOfModules.pushforward.{u} (smallEtaleStructureMapRing B a)).obj
-        ((associatedModule B X.obj X.property).obj 𝓕)))).symm ≪≫
-    (associatedModule B Y.obj Y.property).mapIso
-      (restrictModulePushforwardObjIso B a ((associatedModule B X.obj X.property).obj 𝓕) ≪≫
-        (Scheme.Modules.pushforward (schemeHom B a)).mapIso
-          (asIso ((associatedModuleAdjunction B X.obj X.property).unit.app 𝓕)).symm)
+    (SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕) ≅
+      (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B Y.obj Y.property).obj
+        ((Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).obj 𝓕) :=
+  haveI : IsIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property).unit.app 𝓕) :=
+    Stacks.AlgebraicGeometry.SmallEtale.unitIsoOnQuasicoherent B X.obj X.property ⟨𝓕, inferInstance⟩
+  haveI := Stacks.AlgebraicGeometry.SmallEtale.isIso_counit_pushforward_of_qcqs B a 𝓕
+  (asIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B Y.obj Y.property).counit.app
+      ((SheafOfModules.pushforward.{u} (Stacks.AlgebraicGeometry.SmallEtale.smallEtaleStructureMapRing B a)).obj
+        ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕)))).symm ≪≫
+    (Stacks.AlgebraicGeometry.SmallEtale.associatedModule B Y.obj Y.property).mapIso
+      (Stacks.AlgebraicGeometry.SmallEtale.restrictModulePushforwardObjIso B a ((Stacks.AlgebraicGeometry.SmallEtale.associatedModule B X.obj X.property).obj 𝓕) ≪≫
+        (Scheme.Modules.pushforward (Stacks.AlgebraicGeometry.SmallEtale.schemeHom B a)).mapIso
+          (asIso ((Stacks.AlgebraicGeometry.SmallEtale.associatedModuleAdjunction B X.obj X.property).unit.app 𝓕)).symm)
 
 end Pushforward
 

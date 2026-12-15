@@ -34,11 +34,13 @@ over `A_g` is a pointwise condition on `D(g)`.
 * [Stacks Project, Tag 00NX](https://stacks.math.columbia.edu/tag/00NX)
 -/
 
+namespace Stacks
 @[expose] public section
 
 universe u
 
 namespace Module
+open scoped _root_.Module
 
 /-- **A finite module over a Noetherian ring which is free at every prime avoiding `g` is
 finite locally free after inverting `g`.**
@@ -64,3 +66,4 @@ public theorem isFiniteLocallyFree_away_of_free_localizedModule_atPrime
 end Module
 
 end
+end Stacks

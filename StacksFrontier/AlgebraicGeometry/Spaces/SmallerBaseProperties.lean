@@ -45,13 +45,15 @@ Representability of `f` is not assumed: it comes from the representable diagonal
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 /-- **Stacks 03I6.** Let `g : S ⟶ S'` be a morphism of a big fppf site and let `P` be a property
 of morphisms of schemes stable under base change. For an algebraic space `F` over `S` and a
@@ -65,8 +67,8 @@ underlying schemes. Definition 025V also asks `P` to be fppf local on the base; 
 is not needed here, so the statement covers every `P` the source allows. -/
 @[stacks 03I6]
 theorem presheaf_property_map_base_iff
-    (B : BigFppfSite.{u}) (S S' : Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
-    (g : B.obj hS ⟶ B.obj hS') (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
+    (B : BigFppfSite.{u}) (S S' : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S) (hS' : B.Contains S')
+    (g : B.obj hS ⟶ B.obj hS') (P : MorphismProperty AlgebraicGeometry.Scheme.{u}) [P.IsStableUnderBaseChange]
     (T : BigFppfOver B S hS) (F : AlgebraicSpaces B S hS) (f : yoneda.obj T ⟶ F.obj) :
     MorphismProperty.presheaf (P.inverseImage (BigFppfOver.toScheme B S' hS'))
         ((spacesOverSmallerBaseFunctor B S S' hS hS' g).map
@@ -78,7 +80,7 @@ theorem presheaf_property_map_base_iff
   set fspace : Tspace ⟶ F := ObjectProperty.homMk f
   have _ : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
   set Q' := P.inverseImage (BigFppfOver.toScheme B S' hS')
-  set Λ := OverShriek.relocalizePresheafFunctor g
+  set Λ := CategoryTheory.OverShriek.relocalizePresheafFunctor g
   set i := spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g
   -- The image of `f` and the lower-shriek extension `Λ_g f` have isomorphic arrows.
   have hnat : ((spacesOverSmallerBaseFunctor B S S' hS hS' g).map fspace).hom.left ≫
@@ -92,10 +94,11 @@ theorem presheaf_property_map_base_iff
   have _ : HasBinaryProducts (BigFppfOver B S hS) :=
     hasBinaryProducts_of_hasTerminal_and_pullbacks _
   refine harrow.trans ⟨fun h => ?_, fun h => ?_⟩
-  · exact OverShriek.presheaf_of_presheaf_map_relocalize g (fun _ hk => hk)
+  · exact CategoryTheory.OverShriek.presheaf_of_presheaf_map_relocalize g (fun _ hk => hk)
       (F.property.diagonal_representable.of_diag f) h
-  · exact OverShriek.presheaf_map_relocalize g (fun _ hk => hk) h
+  · exact CategoryTheory.OverShriek.presheaf_map_relocalize g (fun _ hk => hk) h
 
 end AlgebraicGeometry
 
 end
+end Stacks

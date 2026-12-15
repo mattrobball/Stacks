@@ -110,12 +110,12 @@ theorem range_oneForm (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M] [Mod
 
 /-- The de Rham differential of a function `r`, a form of degree zero, is the one-form `dr`. -/
 theorem deRhamDifferential_zero_smul (R : Type*) [CommRing R] (r : R) :
-    deRhamDifferential (A := ℤ) 0 (r • exteriorPower.ιMulti R 0 (Fin.elim0 : Fin 0 → Ω[R⁄ℤ])) =
+    KaehlerDifferential.deRhamDifferential (A := ℤ) 0 (r • exteriorPower.ιMulti R 0 (Fin.elim0 : Fin 0 → Ω[R⁄ℤ])) =
       oneForm R Ω[R⁄ℤ] (D ℤ R r) := by
-  have h := deRhamDifferential_smul_ιMulti_D (A := ℤ) (B := R) 0 (fun _ => r)
+  have h := KaehlerDifferential.deRhamDifferential_smul_ιMulti_D (A := ℤ) (B := R) 0 (fun _ => r)
   rw [ιMulti_one_eq_oneForm] at h
   rw [show (Fin.elim0 : Fin 0 → Ω[R⁄ℤ]) = fun i => D ℤ R ((fun _ : Fin 1 => r) i.succ) from
-    funext fun i => i.elim0]
+    _root_.funext fun i => i.elim0]
   exact h
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]

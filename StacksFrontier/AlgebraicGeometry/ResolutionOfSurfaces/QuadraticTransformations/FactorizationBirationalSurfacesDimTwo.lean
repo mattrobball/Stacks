@@ -121,8 +121,8 @@ of dimension two is an isomorphism has a two-dimensional local ring: on such a s
 point has a local ring of dimension one or two, and in the first case that local ring is a
 discrete valuation ring, so [Stacks, Tag 0BFP] puts the point inside the maximal open. -/
 public theorem ringKrullDim_stalk_eq_two_of_notMem_isomorphism_open {A B : Scheme.{u}}
-    (hA : IsIntegralRegularSurface A) [IsReduced B] (g : B ⟶ A) [IsProper g]
-    (hg : IsBirational g) (U : A.Opens) (hU : IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U)
+    (hA : IsIntegralRegularSurface A) [AlgebraicGeometry.IsReduced B] (g : B ⟶ A) [IsProper g]
+    (hg : AlgebraicGeometry.IsBirational g) (U : A.Opens) (hU : IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U)
     {a : A} (ha : IsClosed ({a} : Set A)) (haU : a ∉ U) :
     ringKrullDim (A.presheaf.stalk a) = 2 := by
   have := hA.isIntegral
@@ -132,8 +132,8 @@ public theorem ringKrullDim_stalk_eq_two_of_notMem_isomorphism_open {A B : Schem
     have hco : Order.coheight a = 1 := by
       exact_mod_cast (ringKrullDim_stalk_eq_coheight a).symm.trans hone
     have : IsDiscreteValuationRing (A.presheaf.stalk a) :=
-      isDiscreteValuationRing_stalk_of_isRegular hA.isRegular hco
-    exact mem_maximal_isomorphism_open_of_isDiscreteValuationRing g hg U hU a
+      AlgebraicGeometry.isDiscreteValuationRing_stalk_of_isRegular hA.isRegular hco
+    exact AlgebraicGeometry.mem_maximal_isomorphism_open_of_isDiscreteValuationRing g hg U hU a
   · exact htwo
 
 /-- **The fibre of the blowup at a closed point lies in its exceptional curve.** The exceptional
@@ -142,10 +142,10 @@ the centre, which is the point itself. -/
 public theorem preimage_singleton_subset_range_exceptionalIdeal {A : Scheme.{u}} {a : A}
     (ha : IsClosed ({a} : Set A)) :
     ((pointBlowUpToBase ha) ⁻¹' {a} : Set (pointBlowUp ha)) ⊆
-      Set.range (exceptionalIdeal
+      Set.range (AlgebraicGeometry.exceptionalIdeal
         (Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A))).subschemeι.base := by
   intro z hz
-  have hsupp : z ∈ ((exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
+  have hsupp : z ∈ ((AlgebraicGeometry.exceptionalIdeal (Scheme.IdealSheafData.vanishingIdeal
       (⟨{a}, ha⟩ : Closeds A))).support : Set (pointBlowUp ha)) := by
     change z ∈ (((Scheme.IdealSheafData.vanishingIdeal (⟨{a}, ha⟩ : Closeds A)).comap
       (pointBlowUpToBase ha)).support : Set (pointBlowUp ha))
@@ -169,9 +169,9 @@ forces the two curves to be defined over a common field, the source obtaining it
 birationality of `γ`. -/
 public def ExceptionalCurveMapsOntoOver (k : Type u) [Field k] (A B' : Scheme.{u}) (a : A)
     (ha : IsClosed ({a} : Set A)) (D : B'.IdealSheafData) (g' : B' ⟶ pointBlowUp ha) : Prop :=
-  ∃ (D' : (pointBlowUp ha).IdealSheafData) (e : projectiveLineProj k ≅ D.subscheme)
-      (e' : projectiveLineProj k ≅ D'.subscheme),
-    D.IsExceptionalCurveOfFirstKind k e ∧ D'.IsExceptionalCurveOfFirstKind k e' ∧
+  ∃ (D' : (pointBlowUp ha).IdealSheafData) (e : AlgebraicGeometry.projectiveLineProj k ≅ D.subscheme)
+      (e' : AlgebraicGeometry.projectiveLineProj k ≅ D'.subscheme),
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D k e) ∧ (AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind D' k e') ∧
       ((pointBlowUpToBase ha) ⁻¹' {a} : Set (pointBlowUp ha)) ⊆ Set.range D'.subschemeι.base ∧
         ∃ (γ : D.subscheme ⟶ D'.subscheme) (_ : e.hom ≫ γ = e'.hom)
           (j : D.subscheme ⟶ pointBlowUp ha) (_ : IsImmersion j)
@@ -203,11 +203,11 @@ to the blowup by a chain of blowups at closed points, followed by the reduction 
 its last step. -/
 public def HasExceptionalSquareDichotomyAt {A B : Scheme.{u}} (g : B ⟶ A) (a : A)
     (ha : IsClosed ({a} : Set A)) : Prop :=
-  ∃ (B' : Scheme.{u}) (_ : IsReduced B') (π : B' ⟶ B) (g' : B' ⟶ pointBlowUp ha)
+  ∃ (B' : Scheme.{u}) (_ : AlgebraicGeometry.IsReduced B') (π : B' ⟶ B) (g' : B' ⟶ pointBlowUp ha)
       (_ : IsProper g'),
-    IsBirational g' ∧ g' ≫ pointBlowUpToBase ha = π ≫ g ∧ Function.Surjective π.base ∧
+    AlgebraicGeometry.IsBirational g' ∧ g' ≫ pointBlowUpToBase ha = π ≫ g ∧ Function.Surjective π.base ∧
       ∃ D : B'.IdealSheafData,
-        IsContractionOfExceptionalCurve D π ∧
+        AlgebraicGeometry.IsContractionOfExceptionalCurve D π ∧
           (∃ x : B, ∀ t : D.subscheme, π (D.subschemeι t) = x) ∧
             ExceptionalCurveDichotomy A B' a ha D g'
 
@@ -227,15 +227,15 @@ other alternative
 contradiction: it would put `a` in `U` against its choice. -/
 public theorem exists_comp_eq_pointBlowUpToBase_of_hasExceptionalSquareDichotomyAt
     {A B : Scheme.{u}}
-    [AlgebraicGeometry.IsNoetherian A] [IsReduced B] (g : B ⟶ A) [IsProper g]
-    (hg : IsBirational g) (hA : IsRegular A) (U : A.Opens)
+    [AlgebraicGeometry.IsNoetherian A] [AlgebraicGeometry.IsReduced B] (g : B ⟶ A) [IsProper g]
+    (hg : AlgebraicGeometry.IsBirational g) (hA : AlgebraicGeometry.IsRegular A) (U : A.Opens)
     (hU : IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U) (a : A)
     (ha : IsClosed ({a} : Set A)) (haU : a ∉ U)
-    [AlgebraicGeometry.IsNoetherian (pointBlowUp ha)] (hA' : IsRegular (pointBlowUp ha))
+    [AlgebraicGeometry.IsNoetherian (pointBlowUp ha)] (hA' : AlgebraicGeometry.IsRegular (pointBlowUp ha))
     (hdata : HasExceptionalSquareDichotomyAt g a ha) :
     ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g := by
   obtain ⟨B', hred, π, g', hprop, hg', hsq, hπ, D, hcontr, ⟨x, hx⟩, hdich⟩ := hdata
-  have : IsReduced B' := hred
+  have : AlgebraicGeometry.IsReduced B' := hred
   have : IsProper g' := hprop
   rcases hdich with hconst | ⟨k, fk, D', e, e', hE, hE', hbfib, hmaps⟩
   · obtain ⟨ψ, -, hψ⟩ := exists_comp_eq_of_isContraction_of_const_on_exceptionalCurve hcontr g
@@ -252,12 +252,12 @@ two**: given the square at every closed point outside the maximal isomorphism op
 factors through the blowup at that point. -/
 private theorem exists_comp_eq_pointBlowUpToBase_of_square
     (square : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           HasExceptionalSquareDichotomyAt g a ha)
     (A B : Scheme.{u}) (g : B ⟶ A) (hA : IsIntegralRegularSurface A)
-    (hB : IsIntegralRegularSurface B) (hp : IsProper g) (hb : IsBirational g) (hiso : ¬ IsIso g)
+    (hB : IsIntegralRegularSurface B) (hp : IsProper g) (hb : AlgebraicGeometry.IsBirational g) (hiso : ¬ IsIso g)
     (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens)
     (hU : IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U) (haU : a ∉ U) :
     ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g := by
@@ -283,22 +283,22 @@ steps 2 and 3 enters through the `step` arguments of
 public theorem factorsAsPointBlowups_of_step_of_descent
     (μ : ∀ (A B : Scheme.{u}), (B ⟶ A) → ℕ)
     (step : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g)
     (descent : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           ∀ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g →
             μ (pointBlowUp ha) B ψ < μ A B g)
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : IsIntegralRegularSurface Y)
-    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : IsBirational f) :
+    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : AlgebraicGeometry.IsBirational f) :
     FactorsAsPointBlowups Y Set.univ X f := by
   classical
   suffices H : ∀ (m : ℕ) (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → μ A B g = m →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → μ A B g = m →
       FactorsAsPointBlowups A Set.univ B g by
     exact H (μ Y X f) Y X f hY hX hproper hbirational rfl
   intro m
@@ -336,18 +336,18 @@ inter-derivable with the conclusion; see the module documentation. -/
 public theorem factorsAsPointBlowups_of_square_of_descent
     (μ : ∀ (A B : Scheme.{u}), (B ⟶ A) → ℕ)
     (square : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           HasExceptionalSquareDichotomyAt g a ha)
     (descent : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           ∀ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g →
             μ (pointBlowUp ha) B ψ < μ A B g)
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : IsIntegralRegularSurface Y)
-    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : IsBirational f) :
+    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : AlgebraicGeometry.IsBirational f) :
     FactorsAsPointBlowups Y Set.univ X f := by
   exact factorsAsPointBlowups_of_step_of_descent μ
     (exists_comp_eq_pointBlowUpToBase_of_square square) descent f hY hX hproper hbirational
@@ -376,12 +376,12 @@ The bare step itself, rather than the square, is the hypothesis here because tha
 chain induction being discharged there. -/
 public theorem factorsAsPointBlowups_of_pointBlowupFactorization
     (step : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           ∃ ψ : B ⟶ pointBlowUp ha, ψ ≫ pointBlowUpToBase ha = g)
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : IsIntegralRegularSurface Y)
-    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : IsBirational f) :
+    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : AlgebraicGeometry.IsBirational f) :
     FactorsAsPointBlowups Y Set.univ X f := by
   refine factorsAsPointBlowups_of_step_of_descent fibreCurveCount step ?_ f hY hX hproper
     hbirational
@@ -399,12 +399,12 @@ public theorem factorsAsPointBlowups_of_pointBlowupFactorization
 the input square of the source's steps 2 and 3 is the only assumption left. -/
 public theorem factorsAsPointBlowups_of_hasExceptionalSquareDichotomyAt
     (square : ∀ (A B : Scheme.{u}) (g : B ⟶ A), IsIntegralRegularSurface A →
-      IsIntegralRegularSurface B → IsProper g → IsBirational g → ¬ IsIso g →
+      IsIntegralRegularSurface B → IsProper g → AlgebraicGeometry.IsBirational g → ¬ IsIso g →
       ∀ (a : A) (ha : IsClosed ({a} : Set A)) (U : A.Opens),
         IsGreatest { V : A.Opens | IsIso (g ∣_ V) } U → a ∉ U →
           HasExceptionalSquareDichotomyAt g a ha)
     {X Y : Scheme.{u}} (f : X ⟶ Y) (hY : IsIntegralRegularSurface Y)
-    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : IsBirational f) :
+    (hX : IsIntegralRegularSurface X) (hproper : IsProper f) (hbirational : AlgebraicGeometry.IsBirational f) :
     FactorsAsPointBlowups Y Set.univ X f := by
   exact factorsAsPointBlowups_of_pointBlowupFactorization
     (exists_comp_eq_pointBlowUpToBase_of_square square) f hY hX hproper hbirational

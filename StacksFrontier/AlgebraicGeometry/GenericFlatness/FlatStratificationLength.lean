@@ -90,15 +90,17 @@ Finite type is inherited by inverse images
 * [Stacks Project, Tag 01TV](https://stacks.math.columbia.edu/tag/01TV)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.TopologicalSpace
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
-variable {X S : Scheme.{u}}
+variable {X S : AlgebraicGeometry.Scheme.{u}}
 
 /-- **The conclusion of Stacks 0H3Z for `f : X ⟶ S`, with the length of the stratification and
 the chain of ideal sheaves exposed as data.** The closed subschemes
@@ -118,34 +120,34 @@ quantified; see `AlgebraicGeometry.hasFlatStratification_iff`. -/
 public def IsFlatStratification (f : X ⟶ S) (t : ℕ) (I : Fin (t + 1) → S.IdealSheafData) :
     Prop :=
   Stacks.Thickenings.IsThickening (I 0).subschemeι ∧
-    (∀ i, (I i).IsFiniteType) ∧
+    (∀ i, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (I i))) ∧
     (∀ i : Fin t, I i.castSucc ≤ I i.succ) ∧
     I (Fin.last t) = ⊤ ∧
     ∀ i : Fin t,
-      Flat (pullback.snd f
+      AlgebraicGeometry.Flat (pullback.snd f
         (((I i.castSucc).subschemeι ⁻¹ᵁ (I i.succ).support.compl).ι ≫
           (I i.castSucc).subschemeι))
 
 /-- Base changing `f` along `e ≫ k` is the same as base changing it along `k` when `e` is an
 isomorphism: the two base changes differ by the base change of `e`, which is again an
 isomorphism. -/
-private theorem flat_pullback_snd_of_iso_comp {Y W : Scheme.{u}} (f : X ⟶ S) (k : Y ⟶ S)
-    (e : W ⟶ Y) [IsIso e] (hf : Flat (pullback.snd f (e ≫ k))) : Flat (pullback.snd f k) := by
-  have : MorphismProperty.RespectsIso (@Flat : MorphismProperty Scheme.{u}) :=
+private theorem flat_pullback_snd_of_iso_comp {Y W : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ S) (k : Y ⟶ S)
+    (e : W ⟶ Y) [IsIso e] (hf : AlgebraicGeometry.Flat (pullback.snd f (e ≫ k))) : AlgebraicGeometry.Flat (pullback.snd f k) := by
+  have : MorphismProperty.RespectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have h := MorphismProperty.pullbackSnd_of_comm (@Flat : MorphismProperty Scheme.{u}) f
+  have h := CategoryTheory.MorphismProperty.pullbackSnd_of_comm (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) f
     (e ≫ k) k (𝟙 W) e (Category.id_comp _) hf
   rw [← MorphismProperty.cancel_right_of_respectsIso
-      (@Flat : MorphismProperty Scheme.{u}) _ e,
+      (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) _ e,
     ← pullback.condition,
-    MorphismProperty.cancel_left_of_respectsIso (@Flat : MorphismProperty Scheme.{u})] at h
+    MorphismProperty.cancel_left_of_respectsIso (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u})] at h
   exact h
 
 /-- The complement of the support of an inverse image is the preimage of the complement of the
 support. -/
-private theorem compl_support_comap {Y : Scheme.{u}} (K : Y.IdealSheafData) (g : X ⟶ Y) :
+private theorem compl_support_comap {Y : AlgebraicGeometry.Scheme.{u}} (K : Y.IdealSheafData) (g : X ⟶ Y) :
     (K.comap g).support.compl = g ⁻¹ᵁ K.support.compl := by
-  rw [Scheme.IdealSheafData.support_comap]
+  rw [AlgebraicGeometry.Scheme.IdealSheafData.support_comap]
   ext x
   simp
 
@@ -160,21 +162,21 @@ private theorem isThickening_subschemeι_of_support_eq_univ (I : S.IdealSheafDat
 removing the support of `N`. Its flatness over `X ×_S K.subscheme` therefore follows from the
 flatness of the original stratum over `X`. -/
 private theorem flat_stratum_comap (f : X ⟶ S) (Z N K : S.IdealSheafData)
-    (hflat : Flat (pullback.snd f ((Z.subschemeι ⁻¹ᵁ N.support.compl).ι ≫ Z.subschemeι))) :
-    Flat (pullback.snd (pullback.snd f K.subschemeι)
+    (hflat : AlgebraicGeometry.Flat (pullback.snd f ((Z.subschemeι ⁻¹ᵁ N.support.compl).ι ≫ Z.subschemeι))) :
+    AlgebraicGeometry.Flat (pullback.snd (pullback.snd f K.subschemeι)
       (((Z.comap K.subschemeι).subschemeι ⁻¹ᵁ (N.comap K.subschemeι).support.compl).ι ≫
         (Z.comap K.subschemeι).subschemeι)) := by
-  have hbι : Scheme.IdealSheafData.subschemeMap (Z.comap K.subschemeι) Z K.subschemeι
+  have hbι : AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap (Z.comap K.subschemeι) Z K.subschemeι
         (Z.le_map_comap K.subschemeι) ≫ Z.subschemeι =
       (Z.comap K.subschemeι).subschemeι ≫ K.subschemeι :=
-    Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
+    AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
   have hV : ((Z.comap K.subschemeι).subschemeι ⁻¹ᵁ (N.comap K.subschemeι).support.compl) ≤
-      Scheme.IdealSheafData.subschemeMap (Z.comap K.subschemeι) Z K.subschemeι
+      AlgebraicGeometry.Scheme.IdealSheafData.subschemeMap (Z.comap K.subschemeι) Z K.subschemeι
         (Z.le_map_comap K.subschemeι) ⁻¹ᵁ (Z.subschemeι ⁻¹ᵁ N.support.compl) := by
-    rw [← Scheme.Hom.comp_preimage, hbι, Scheme.Hom.comp_preimage, compl_support_comap]
-  refine MorphismProperty.pullbackSnd_of_comm (@Flat : MorphismProperty Scheme.{u}) f _
-    K.subschemeι (Scheme.Hom.resLE _ _ _ hV) _ ?_ hflat
-  rw [← Category.assoc, Scheme.Hom.resLE_comp_ι]
+    rw [← AlgebraicGeometry.Scheme.Hom.comp_preimage, hbι, AlgebraicGeometry.Scheme.Hom.comp_preimage, compl_support_comap]
+  refine CategoryTheory.MorphismProperty.pullbackSnd_of_comm (@AlgebraicGeometry.Flat : MorphismProperty AlgebraicGeometry.Scheme.{u}) f _
+    K.subschemeι (AlgebraicGeometry.Scheme.Hom.resLE _ _ _ hV) _ ?_ hflat
+  rw [← Category.assoc, AlgebraicGeometry.Scheme.Hom.resLE_comp_ι]
   simp only [Category.assoc]
   rw [hbι]
 
@@ -194,28 +196,28 @@ public theorem IsFlatStratification.isEmpty {f : X ⟶ S} {I : Fin 1 → S.Ideal
   rw [Scheme.IdealSheafData.isThickening_subschemeι_iff] at hthick
   refine ⟨fun x ↦ ?_⟩
   have hx : x ∈ (I 0).support := by rw [hthick]; trivial
-  rw [h0, Scheme.IdealSheafData.support_top] at hx
+  rw [h0, AlgebraicGeometry.Scheme.IdealSheafData.support_top] at hx
   exact hx
 
 /-- A flat stratification with one stratum makes the morphism flat over the first closed
 subscheme of the chain: the second member of the chain is `⊤`, so the only stratum is all of
 the first closed subscheme. -/
 public theorem IsFlatStratification.flat_of_eq_one {f : X ⟶ S} {I : Fin 2 → S.IdealSheafData}
-    (h : IsFlatStratification f 1 I) : Flat (pullback.snd f (I 0).subschemeι) := by
+    (h : IsFlatStratification f 1 I) : AlgebraicGeometry.Flat (pullback.snd f (I 0).subschemeι) := by
   obtain ⟨-, -, -, hlast, hflat⟩ := h
   have h1 : I 1 = ⊤ := hlast
   have hU : ((I 0).subschemeι ⁻¹ᵁ (I 1).support.compl : (I 0).subscheme.Opens) = ⊤ := by
-    rw [h1, Scheme.IdealSheafData.support_top]
+    rw [h1, AlgebraicGeometry.Scheme.IdealSheafData.support_top]
     ext x
     simp
-  have key : Flat (pullback.snd f
+  have key : AlgebraicGeometry.Flat (pullback.snd f
       (((I 0).subschemeι ⁻¹ᵁ (I 1).support.compl).ι ≫ (I 0).subschemeι)) := hflat 0
   rw [hU] at key
-  have : IsIso (Scheme.Opens.ι (⊤ : (I 0).subscheme.Opens)) := by
-    rw [← Scheme.topIso_hom]
+  have : IsIso (AlgebraicGeometry.Scheme.Opens.ι (⊤ : (I 0).subscheme.Opens)) := by
+    rw [← AlgebraicGeometry.Scheme.topIso_hom]
     infer_instance
   exact flat_pullback_snd_of_iso_comp f (I 0).subschemeι
-    (Scheme.Opens.ι (⊤ : (I 0).subscheme.Opens)) key
+    (AlgebraicGeometry.Scheme.Opens.ι (⊤ : (I 0).subscheme.Opens)) key
 
 /-- The complement of the support of the second member of a flat stratification is a
 quasi-compact open of the first closed subscheme of the chain: it is the complement of the
@@ -227,7 +229,7 @@ public theorem IsFlatStratification.isCompact_stratum {t : ℕ} {f : X ⟶ S}
     IsCompact (((I 0).subschemeι ⁻¹ᵁ (I 1).support.compl :
       (I 0).subscheme.Opens) : Set (I 0).subscheme) := by
   have : CompactSpace (I 0).subscheme :=
-    QuasiCompact.compactSpace_of_compactSpace (I 0).subschemeι
+    AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace (I 0).subschemeι
   refine isCompact_of_isFiniteType_idealSheafData _ ((I 1).comap (I 0).subschemeι)
     ((h.2.1 1).comap _) ?_
   rw [← compl_support_comap]
@@ -244,10 +246,10 @@ public theorem IsFlatStratification.comap {t : ℕ} {f : X ⟶ S}
     IsFlatStratification (pullback.snd f K.subschemeι) t
       (fun k ↦ (I k).comap K.subschemeι) := by
   obtain ⟨-, hft, hmono, hlast, hflat⟩ := h
-  refine ⟨?_, fun k ↦ (hft k).comap _, fun i ↦ Scheme.IdealSheafData.comap_mono _ (hmono i),
+  refine ⟨?_, fun k ↦ (hft k).comap _, fun i ↦ AlgebraicGeometry.Scheme.IdealSheafData.comap_mono _ (hmono i),
     ?_, fun i ↦ flat_stratum_comap f _ _ K (hflat i)⟩
   · exact isThickening_subschemeι_of_support_eq_univ _ hK
-  · simp only [hlast, Scheme.IdealSheafData.comap_top]
+  · simp only [hlast, AlgebraicGeometry.Scheme.IdealSheafData.comap_top]
 
 /-- Dropping the first member of a flat stratification whose second member is again a
 thickening shortens it by one stratum: the remaining chain `k ↦ I k.succ` satisfies every clause,
@@ -269,3 +271,4 @@ public theorem IsFlatStratification.succ {t : ℕ} {f : X ⟶ S}
 end AlgebraicGeometry
 
 end
+end Stacks

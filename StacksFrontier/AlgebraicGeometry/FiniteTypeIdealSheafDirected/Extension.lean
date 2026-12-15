@@ -48,8 +48,8 @@ variable {Y : Scheme.{u}}
 
 /-- A finite supremum of finite type sheaves of ideals is of finite type. -/
 theorem isFiniteType_finset_sup {X : Scheme.{u}} {α : Type*} (s : Finset α)
-    (f : α → X.IdealSheafData) (h : ∀ a ∈ s, (f a).IsFiniteType) :
-    (s.sup f).IsFiniteType :=
+    (f : α → X.IdealSheafData) (h : ∀ a ∈ s, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (f a))) :
+    (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (s.sup f)) :=
   Finset.sup_induction isFiniteType_bot (fun _ ha _ hb => ha.sup hb) h
 
 /-- A section over the image of an affine open of `U` lies in the pushforward of a sheaf of
@@ -87,15 +87,15 @@ sheaf of ideals.**  On a quasi-compact quasi-separated scheme `Y`, let `K` be a 
 some finite type sheaf of ideals `J ≤ K` on `Y` restricts to exactly `D` on `U`. -/
 theorem exists_isFiniteType_le_comap_eq [CompactSpace Y] [QuasiSeparatedSpace Y]
     (K : Y.IdealSheafData) (U : Y.Opens) (hU : IsCompact (U : Set Y))
-    (D : U.toScheme.IdealSheafData) (hD : D.IsFiniteType) (hDK : D ≤ K.comap U.ι) :
-    ∃ J : Y.IdealSheafData, J.IsFiniteType ∧ J ≤ K ∧ J.comap U.ι = D := by
+    (D : U.toScheme.IdealSheafData) (hD : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType D)) (hDK : D ≤ K.comap U.ι) :
+    ∃ J : Y.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ K ∧ J.comap U.ι = D := by
   classical
   have : CompactSpace U := isCompact_iff_compactSpace.mp hU
   have : QuasiCompact U.ι := (quasiCompact_iff_compactSpace U.ι).mpr inferInstance
   set L := K ⊓ D.map U.ι
   let W : U.toScheme.affineOpens → Y.affineOpens := fun A =>
     ⟨U.ι ''ᵁ A.val, A.property.image_of_isOpenImmersion U.ι⟩
-  have key : ∀ A : U.toScheme.affineOpens, ∃ J : Y.IdealSheafData, J.IsFiniteType ∧ J ≤ L ∧
+  have key : ∀ A : U.toScheme.affineOpens, ∃ J : Y.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J) ∧ J ≤ L ∧
       ∀ g ∈ (hD A).choose, (U.ι.appIso A.val).inv.hom g ∈ J.ideal (W A) := by
     intro A
     obtain ⟨J, hJ, hJL, hJs⟩ := exists_isFiniteType_le_forall_mem L (W A)
@@ -130,14 +130,14 @@ preserves suprema, and a finitely generated ideal below a supremum lies below a 
 it; a finite affine cover of `T` finishes the argument. -/
 theorem exists_isFiniteType_le_of_le_comap {T : Scheme.{u}} [CompactSpace T] [CompactSpace Y]
     [QuasiSeparatedSpace Y] (φ : T ⟶ Y) (K : Y.IdealSheafData) (J : T.IdealSheafData)
-    (hJ : J.IsFiniteType) (hJK : J ≤ K.comap φ) :
-    ∃ J₀ : Y.IdealSheafData, J₀.IsFiniteType ∧ J₀ ≤ K ∧ J ≤ J₀.comap φ := by
+    (hJ : (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J)) (hJK : J ≤ K.comap φ) :
+    ∃ J₀ : Y.IdealSheafData, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J₀) ∧ J₀ ≤ K ∧ J ≤ J₀.comap φ := by
   classical
-  let ι := {J' : Y.IdealSheafData // J'.IsFiniteType ∧ J' ≤ K}
+  let ι := {J' : Y.IdealSheafData // (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType J') ∧ J' ≤ K}
   have hc : K.comap φ = ⨆ s : ι, s.val.comap φ := by
     conv_lhs => rw [← iSup_isFiniteType_eq K]
     exact (Scheme.IdealSheafData.map_gc φ).l_iSup
-  have hsup : ∀ t : Finset ι, (t.sup (fun s : ι => s.val)).IsFiniteType ∧
+  have hsup : ∀ t : Finset ι, (AlgebraicGeometry.Scheme.IdealSheafData.IsFiniteType (t.sup (fun s : ι => s.val))) ∧
       t.sup (fun s : ι => s.val) ≤ K := fun t =>
     ⟨isFiniteType_finset_sup t _ fun s _ => s.property.1, Finset.sup_le fun s _ => s.property.2⟩
   have key : ∀ U : T.affineOpens, ∃ t : Finset ι,

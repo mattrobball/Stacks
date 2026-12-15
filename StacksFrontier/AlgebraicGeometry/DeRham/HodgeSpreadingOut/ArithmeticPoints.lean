@@ -39,9 +39,11 @@ lemma ([Stacks, Tag 0CY7]), hence finite; its characteristic does not divide `N!
 
 @[expose] public section
 
+namespace Stacks
 universe u
 
 namespace AlgebraicGeometry.HodgeSpreadingOut
+open scoped _root_.AlgebraicGeometry
 
 /-- **A field which is a finitely generated abelian group is finite.** In characteristic `p` it is
 a finitely generated vector space over `𝔽_p`; in characteristic zero it would be a free abelian
@@ -99,3 +101,4 @@ theorem exists_isMaximal_finite_lt_ringChar (R : Type u) [CommRing R] [IsDomain 
   exact (CharP.cast_eq_zero_iff K p _).mpr ((Nat.Prime.dvd_factorial hp).mpr hle)
 
 end AlgebraicGeometry.HodgeSpreadingOut
+end Stacks

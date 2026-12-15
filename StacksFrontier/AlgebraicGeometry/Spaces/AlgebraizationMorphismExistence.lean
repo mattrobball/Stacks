@@ -47,13 +47,15 @@ its image contains every infinitesimal fibre, so it is an isomorphism by rigidit
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+namespace Stacks
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Opposite
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
@@ -90,7 +92,7 @@ theorem isIso_of_mono_of_range_eq_top {C : Type*} [Category C] {F G : C ⥤ Type
 /-- The image under `a` of the first projection of a section of `pullback a b` lies in the range
 of `b`. -/
 theorem app_yonedaEquiv_comp_pullback_fst_mem_range {C : Type*} [Category C]
-    {F G H : Cᵒᵖ ⥤ Type u} (a : F ⟶ H) (b : G ⟶ H) {U : C} (s : yoneda.obj U ⟶ pullback a b) :
+    {F G H : Cᵒᵖ ⥤ Type u} (a : F ⟶ H) (b : G ⟶ H) {U : C} (s : yoneda.obj U ⟶ Limits.pullback a b) :
     a.app _ (yonedaEquiv (s ≫ pullback.fst a b)) ∈ Set.range (b.app _) := by
   refine ⟨yonedaEquiv (s ≫ pullback.snd a b), ?_⟩
   simp only [← yonedaEquiv_comp, Category.assoc]
@@ -158,7 +160,7 @@ end BaseChange
 
 section Existence
 
-variable {V : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+variable {V : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
   [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V)]
   {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)}
   [IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)]
@@ -172,11 +174,11 @@ omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS
 theorem exists_quasiCompact_openSubspace_range_fibreGraph_le (hX : IsProper B S hS fX.hom)
     (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q)
     (hc : ∀ n, fibreTransition V I fX (Nat.le_succ n) ≫ g (n + 1) = g n) :
-    ∃ W₀ : Subfunctor (pullback q.hom t.hom), IsOpenSubspace B S hS W₀ ∧
+    ∃ W₀ : Subfunctor (Limits.pullback q.hom t.hom), IsOpenSubspace B S hS W₀ ∧
       IsQuasiCompactSpace B S hS W₀.toFunctor ∧
       ∀ n, Subfunctor.range (fibreGraph hg n) ≤ W₀ := by
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have hWp : IsAlgebraicSpace B S hS (pullback q.hom t.hom) :=
+  have hWp : IsAlgebraicSpace B S hS (Limits.pullback q.hom t.hom) :=
     isAlgebraicSpace_pullback B S hS q.hom t.hom X.property T.property Q.property
   have hX₁ : IsQuasiCompactSpace B S hS (fibreSpace V I fX 1).obj :=
     isQuasiCompactSpace_of_universallyClosed_of_isAffine B S hS V inferInstance
@@ -194,18 +196,18 @@ theorem exists_quasiCompact_openSubspace_range_fibreGraph_le (hX : IsProper B S 
     ⟨Zc, _, hZc, hψsurj, isEtale_of_presheaf_etale B S hS hψet⟩
 
 /-- The structure morphism to `V` of an open subspace of `X ×_Q T`, through the first factor. -/
-abbrev graphChartToBase (W₀ : Subfunctor (pullback q.hom t.hom)) (hW₀ : IsOpenSubspace B S hS W₀) :
+abbrev graphChartToBase (W₀ : Subfunctor (Limits.pullback q.hom t.hom)) (hW₀ : IsOpenSubspace B S hS W₀) :
     (⟨W₀.toFunctor, hW₀.1⟩ : AlgebraicSpaces B S hS) ⟶ schemeSpace V :=
   ObjectProperty.homMk (W₀.ι ≫ pullback.fst q.hom t.hom ≫ fX.hom)
 
 /-- If a section `w` of `W₀` is the image of a section `x` of the `m`-th graph's source, then `w`
 lies in the `n`-th infinitesimal fibre of `W₀` iff `x` does. -/
 private theorem mem_fibreThickening_graphChartToBase_iff {V : BigFppfOver B S hS}
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)]
     {I : Ideal Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)} {X : AlgebraicSpaces B S hS}
     {fX : X ⟶ schemeSpace V} {Q T : AlgebraicSpaces B S hS} {q : X ⟶ Q} {t : T ⟶ Q}
     {g : ∀ n, fibreSpace V I fX n ⟶ T} (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q)
-    {W₀ : Subfunctor (pullback q.hom t.hom)} (hW₀ : IsOpenSubspace B S hS W₀) (m n : ℕ) {U}
+    {W₀ : Subfunctor (Limits.pullback q.hom t.hom)} (hW₀ : IsOpenSubspace B S hS W₀) (m n : ℕ) {U}
     {x : (fibreSpace V I fX m).obj.obj U} {w : W₀.toFunctor.obj U}
     (hx : (fibreGraph hg m).app U x = W₀.ι.app U w) :
     w ∈ (fibreThickening V I (graphChartToBase (fX := fX) W₀ hW₀) n).val.obj U ↔
@@ -220,7 +222,7 @@ omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS
   [IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 /-- The `n`-th graph lies in the `n`-th infinitesimal fibre of `W₀`. -/
 theorem preimage_range_fibreGraph_le_fibreThickening
-    (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q) {W₀ : Subfunctor (pullback q.hom t.hom)}
+    (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q) {W₀ : Subfunctor (Limits.pullback q.hom t.hom)}
     (hW₀ : IsOpenSubspace B S hS W₀) (n : ℕ) :
     (Subfunctor.range (fibreGraph hg n)).preimage W₀.ι ≤
       (fibreThickening V I (graphChartToBase (fX := fX) W₀ hW₀) n).val := by
@@ -234,7 +236,7 @@ omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS
 theorem preimage_range_fibreGraph_eq_inf_fibreThickening
     (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q)
     (hc : ∀ n, fibreTransition V I fX (Nat.le_succ n) ≫ g (n + 1) = g n)
-    {W₀ : Subfunctor (pullback q.hom t.hom)} (hW₀ : IsOpenSubspace B S hS W₀) (n : ℕ) :
+    {W₀ : Subfunctor (Limits.pullback q.hom t.hom)} (hW₀ : IsOpenSubspace B S hS W₀) (n : ℕ) :
     (Subfunctor.range (fibreGraph hg n)).preimage W₀.ι =
       (Subfunctor.range (fibreGraph hg (n + 1))).preimage W₀.ι ⊓
         (fibreThickening V I (graphChartToBase (fX := fX) W₀ hW₀) n).val := by
@@ -257,7 +259,7 @@ omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS
   [IsAdicComplete I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)] in
 /-- The first graph, as a closed subspace of `W₀`, is proper over `V`. -/
 theorem isProper_subspaceInclusion_preimage_range_fibreGraph_one (hX : IsProper B S hS fX.hom)
-    (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q) {W₀ : Subfunctor (pullback q.hom t.hom)}
+    (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q) {W₀ : Subfunctor (Limits.pullback q.hom t.hom)}
     (hW₀ : IsOpenSubspace B S hS W₀) (hΓ : Subfunctor.range (fibreGraph hg 1) ≤ W₀)
     (hγ : IsClosedSubspace B S hS ((Subfunctor.range (fibreGraph hg 1)).preimage W₀.ι)) :
     IsProper B S hS (subspaceInclusion B S hS ⟨W₀.toFunctor, hW₀.1⟩ ⟨_, hγ⟩ ≫
@@ -304,7 +306,7 @@ theorem exists_closedSubspace_inf_eq_range_fibreGraph (hX : IsProper B S hS fX.h
     (htsep : IsSeparated B S hS t.hom) (htlft : IsLocallyOfFiniteType B S hS t.hom)
     (hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q)
     (hc : ∀ n, fibreTransition V I fX (Nat.le_succ n) ≫ g (n + 1) = g n)
-    (W₀ : Subfunctor (pullback q.hom t.hom)) (hW₀ : IsOpenSubspace B S hS W₀)
+    (W₀ : Subfunctor (Limits.pullback q.hom t.hom)) (hW₀ : IsOpenSubspace B S hS W₀)
     (hW₀qc : IsQuasiCompactSpace B S hS W₀.toFunctor)
     (hΓ : ∀ n, Subfunctor.range (fibreGraph hg n) ≤ W₀)
     (h08BG : ClosedSubspaceTowerAlgebraizes V I (graphChartToBase (fX := fX) W₀ hW₀)) :
@@ -313,7 +315,7 @@ theorem exists_closedSubspace_inf_eq_range_fibreGraph (hX : IsProper B S hS fX.h
       ∀ n, 1 ≤ n → Z'.val ⊓ (fibreThickening V I (graphChartToBase (fX := fX) W₀ hW₀) n).val =
         (Subfunctor.range (fibreGraph hg n)).preimage W₀.ι := by
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  have hWp : IsAlgebraicSpace B S hS (pullback q.hom t.hom) :=
+  have hWp : IsAlgebraicSpace B S hS (Limits.pullback q.hom t.hom) :=
     isAlgebraicSpace_pullback B S hS q.hom t.hom X.property T.property Q.property
   have hγ : ∀ n, IsClosedSubspace B S hS (Subfunctor.range (fibreGraph hg n)) := fun n =>
     isClosedSubspace_range_of_isClosedImmersion B S hS _ (fibreSpace V I fX n).property
@@ -344,7 +346,7 @@ omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS
 /-- The `n`-th graph factors through any closed subspace `Z'` of `W₀` whose intersection with the
 `n`-th infinitesimal fibre of `W₀` is that graph. -/
 theorem exists_comp_eq_fibreGraph_of_inf_eq {hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q}
-    {W₀ : Subfunctor (pullback q.hom t.hom)} {hW₀ : IsOpenSubspace B S hS W₀}
+    {W₀ : Subfunctor (Limits.pullback q.hom t.hom)} {hW₀ : IsOpenSubspace B S hS W₀}
     (hΓ : ∀ n, Subfunctor.range (fibreGraph hg n) ≤ W₀)
     {Z' : ClosedSubspaces B S hS W₀.toFunctor} {n : ℕ}
     (hZ' : Z'.val ⊓ (fibreThickening V I (graphChartToBase (fX := fX) W₀ hW₀) n).val =
@@ -384,7 +386,7 @@ omit [_root_.AlgebraicGeometry.IsLocallyNoetherian ((BigFppfOver.toScheme B S hS
 `Spec (A / I)` it is an isomorphism, and `I` lies in the Jacobson radical of `A`. -/
 theorem isClosedImmersion_closedSubspace_comp_pullbackFst (hX : IsProper B S hS fX.hom)
     {hg : ∀ n, g n ≫ t = fibreInclusion V I fX n ≫ q}
-    {W₀ : Subfunctor (pullback q.hom t.hom)} {hW₀ : IsOpenSubspace B S hS W₀}
+    {W₀ : Subfunctor (Limits.pullback q.hom t.hom)} {hW₀ : IsOpenSubspace B S hS W₀}
     {Z' : ClosedSubspaces B S hS W₀.toFunctor}
     (hZ'p : IsProper B S hS (Z'.val.ι ≫ W₀.ι ≫ pullback.fst q.hom t.hom ≫ fX.hom))
     (hZ' : Z'.val ⊓ (fibreThickening V I (graphChartToBase (fX := fX) W₀ hW₀) 1).val =
@@ -393,7 +395,7 @@ theorem isClosedImmersion_closedSubspace_comp_pullbackFst (hX : IsProper B S hS 
       Subfunctor.range ((Z'.val.ι ≫ W₀.ι) ≫ pullback.fst q.hom t.hom)) :
     IsClosedImmersion B S hS ((Z'.val.ι ≫ W₀.ι) ≫ pullback.fst q.hom t.hom) := by
   have hV : IsAlgebraicSpace B S hS (yoneda.obj V) := isAlgebraicSpace_yoneda B S hS V
-  let π : Z'.val.toFunctor ⟶ pullback q.hom t.hom := Z'.val.ι ≫ W₀.ι
+  let π : Z'.val.toFunctor ⟶ Limits.pullback q.hom t.hom := Z'.val.ι ≫ W₀.ι
   let p : Z'.val.toFunctor ⟶ X.obj := π ≫ pullback.fst q.hom t.hom
   have hpX : IsProper B S hS (p ≫ fX.hom) := by simpa only [p, π, Category.assoc] using hZ'p
   obtain ⟨W', hW'open, hW'⟩ := exists_isOpenSubspace_iff_isClosedImmersion_baseChange B S hS
@@ -456,7 +458,7 @@ theorem exists_comp_eq_of_closedSubspaceTowerAlgebraizes
   obtain ⟨W₀, hW₀, hW₀qc, hΓ⟩ := exists_quasiCompact_openSubspace_range_fibreGraph_le hX hg hc
   obtain ⟨Z', hZ'p, hZ'⟩ := exists_closedSubspace_inf_eq_range_fibreGraph hX htsep htlft hg hc
     W₀ hW₀ hW₀qc hΓ (h08BG _ _)
-  let π : Z'.val.toFunctor ⟶ pullback q.hom t.hom := Z'.val.ι ≫ W₀.ι
+  let π : Z'.val.toFunctor ⟶ Limits.pullback q.hom t.hom := Z'.val.ι ≫ W₀.ι
   let p : Z'.val.toFunctor ⟶ X.obj := π ≫ pullback.fst q.hom t.hom
   have hs : ∀ n, 1 ≤ n → ∃ s : (fibreSpace V I fX n).obj ⟶ Z'.val.toFunctor,
       s ≫ π = fibreGraph hg n := fun n hn => exists_comp_eq_fibreGraph_of_inf_eq hΓ (hZ' n hn)
@@ -499,3 +501,4 @@ theorem exists_comp_eq_of_closedSubspaceTowerAlgebraizes
 end Existence
 
 end AlgebraicGeometry.Space
+end Stacks

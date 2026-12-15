@@ -31,17 +31,19 @@ The argument does not need that: its only universe-sensitive input,
 * [Stacks Project, Tag 0H04](https://stacks.math.columbia.edu/tag/0H04)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe u m
 
 namespace AlgebraicGeometry.SmallEtale
+open scoped _root_.AlgebraicGeometry
 
 open Stacks.PresheafOfModules
 
-variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigEtaleSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- **A quasi-coherent sheaf of modules on the small étale site of a scheme is cartesian between
 affine objects, at the module universe `max (u + 1) m`.** For a morphism `f : T ⟶ T'` of objects
@@ -53,7 +55,7 @@ The proof is the one of
 to the affine subsite, raise the universe of the sections, apply Stacks 0H04 for the chart rings,
 and descend bijectivity through the two steps. -/
 theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUniverse
-    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : G.IsQuasicoherentOnSite)
+    (G : SheafOfModules.{max (u + 1) m} (structureSheaf B S hS)) (hG : (Stacks.SheafOfModules.IsQuasicoherentOnSite G))
     {T T' : SmallEtale B S hS}
     (hT : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T))
     (hT' : AlgebraicGeometry.IsAffine ((toScheme B S hS).obj T'))
@@ -79,7 +81,7 @@ theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUnive
   have h₁ := Stacks.SheafOfModules.isQuasicoherentOnSite_restriction
     (J := topology B S hS) (K := SmallAffineEtale.topology B S hS)
     (SmallAffineEtale.inclusion B S hS) (structureSheaf B S hS) G hG
-  have h₂ := _root_.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation h₁
+  have h₂ := Stacks.SheafOfModules.isQuasicoherentOnSite_uliftForPresentation h₁
   have h₃ := isIso_restrictionBaseChange_affineChart_of_isQuasicoherentOnSite.{u, max (u + 1) m}
     B S hS _ _ h₂
     ((SmallAffineEtale.inclusion B S hS).preimage
@@ -95,3 +97,4 @@ theorem bijective_restrictionBaseChange_of_isQuasicoherentOnSite_freeModuleUnive
 end AlgebraicGeometry.SmallEtale
 
 end
+end Stacks

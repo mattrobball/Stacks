@@ -10,9 +10,11 @@ The symbol `quotientSymbol` is compatible with the swap relation of the determin
 
 @[expose] public section
 
+namespace Stacks
 noncomputable section
 
 namespace Module.FiniteLength
+open scoped _root_.Module
 universe u v w
 
 /-- If `a • f + x = b • f + y` with `x, y` in a submodule not containing `f`, then `a` and `b`
@@ -691,3 +693,4 @@ lemma quotientSymbol_swap
 end Module.FiniteLength
 
 end
+end Stacks

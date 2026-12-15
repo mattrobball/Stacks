@@ -40,11 +40,13 @@ identification of `S ⧸ IS` with `(R ⧸ I) ⊗[R] S`. The passage from
 * [Stacks Project, Tag 09ZW](https://stacks.math.columbia.edu/tag/09ZW)
 -/
 
+namespace Stacks
 @[expose] public section
 
 open TensorProduct
 
 namespace Algebra
+open scoped _root_.Algebra
 
 variable (R : Type*) [CommRing R] (I : Ideal R) (S : Type*) [CommRing S] [Algebra R S]
 
@@ -106,3 +108,4 @@ theorem formallyUnramified_of_isNilpotent_quotient (hI : IsNilpotent I)
 end Algebra
 
 end
+end Stacks

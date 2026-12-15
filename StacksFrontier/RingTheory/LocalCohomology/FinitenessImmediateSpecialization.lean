@@ -114,7 +114,7 @@ private lemma one_le_height_map_quotientMk (p q : PrimeSpectrum A) (hpq : p.asId
 /-- The height of the image of `q` in `A/p` is at least two when `q` is a non-trivial
 specialization of `p` which is not immediate. -/
 private lemma two_le_height_map_quotientMk (p q : PrimeSpectrum A) (hpq : p.asIdeal ≤ q.asIdeal)
-    (hne : p ≠ q) (hnotimm : ¬ IsImmediateSpecialization p q) :
+    (hne : p ≠ q) (hnotimm : ¬ TopologicalSpace.IsImmediateSpecialization p q) :
     (2 : ℕ∞) ≤ (q.asIdeal.map (Ideal.Quotient.mk p.asIdeal)).height := by
   have : IsDomain (A ⧸ p.asIdeal) := (Ideal.Quotient.isDomain_iff_prime _).2 p.isPrime
   have : (q.asIdeal.map (Ideal.Quotient.mk p.asIdeal)).IsPrime :=
@@ -123,7 +123,7 @@ private lemma two_le_height_map_quotientMk (p q : PrimeSpectrum A) (hpq : p.asId
   obtain ⟨r, hpr, hrq, hrp, hrq'⟩ : ∃ r : PrimeSpectrum A, p.asIdeal ≤ r.asIdeal ∧
       r.asIdeal ≤ q.asIdeal ∧ r ≠ p ∧ r ≠ q := by
     by_contra hcon
-    refine hnotimm ((isImmediateSpecialization_iff p q).2
+    refine hnotimm ((TopologicalSpace.isImmediateSpecialization_iff p q).2
       ⟨(PrimeSpectrum.le_iff_specializes _ _).1 hpq, hne, fun z hpz hzq => ?_⟩)
     by_contra hz
     exact hcon ⟨z, (PrimeSpectrum.le_iff_specializes _ _).2 hpz,
@@ -153,7 +153,7 @@ intermediate prime raises the height to two on its own. -/
 public theorem one_lt_depth_add_height_quotient_of_depth_immediate
     (A : Type u) [CommRing A] (T : Set (PrimeSpectrum A))
     (M : Type u) [AddCommGroup M] [Module A M]
-    (hdepth : ∀ p q : PrimeSpectrum A, p ∉ T → q ∈ T → IsImmediateSpecialization p q →
+    (hdepth : ∀ p q : PrimeSpectrum A, p ∉ T → q ∈ T → TopologicalSpace.IsImmediateSpecialization p q →
       (1 : ℕ∞) ≤ Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M))
@@ -163,7 +163,7 @@ public theorem one_lt_depth_add_height_quotient_of_depth_immediate
         (LocalizedModule p.asIdeal.primeCompl M) +
       (q.asIdeal.map (Ideal.Quotient.mk p.asIdeal)).height := by
   have hne : p ≠ q := fun h => hp (h ▸ hq)
-  by_cases himm : IsImmediateSpecialization p q
+  by_cases himm : TopologicalSpace.IsImmediateSpecialization p q
   · exact (show (1 : ℕ∞) < 1 + 1 by norm_num).trans_le
       (add_le_add (hdepth p q hp hq himm) (one_le_height_map_quotientMk p q hpq hne))
   · exact (show (1 : ℕ∞) < 2 by norm_num).trans_le
@@ -185,7 +185,7 @@ public theorem finite_localCohomologyWithSupportIn_le_one_of_depth_immediate
     (M : Type u) [AddCommGroup M] [Module A M] [Module.Finite A M]
     (omega : DerivedCategory (ModuleCat.{u} A))
     (homega : Dualizing.IsDualizingComplex (A := A) (K := omega))
-    (hdepth : ∀ p q : PrimeSpectrum A, p ∉ T → q ∈ T → IsImmediateSpecialization p q →
+    (hdepth : ∀ p q : PrimeSpectrum A, p ∉ T → q ∈ T → TopologicalSpace.IsImmediateSpecialization p q →
       (1 : ℕ∞) ≤ Module.depth (Localization.AtPrime p.asIdeal)
         (maximalIdeal (Localization.AtPrime p.asIdeal))
         (LocalizedModule p.asIdeal.primeCompl M)) :

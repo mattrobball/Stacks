@@ -38,7 +38,7 @@ variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
 /-- **The middle vertex of a distinguished triangle of `D⁺`.** A weak Serre class containing all
 cohomology objects of the first and third vertices of a distinguished triangle of `D⁺(C)`
 contains those of the second. -/
-theorem prop_homology_obj₂_of_distTriang_plus (P : ObjectProperty C) [P.IsWeakSerreClass]
+theorem prop_homology_obj₂_of_distTriang_plus (P : ObjectProperty C) [(CategoryTheory.ObjectProperty.IsWeakSerreClass P)]
     (T : Pretriangulated.Triangle (DerivedCategory.Plus C)) (hT : T ∈ distTriang _)
     (h₁ : ∀ i : ℤ, P ((DerivedCategory.Plus.homologyFunctor C i).obj T.obj₁))
     (h₃ : ∀ i : ℤ, P ((DerivedCategory.Plus.homologyFunctor C i).obj T.obj₃)) (n : ℤ) :
@@ -48,8 +48,8 @@ theorem prop_homology_obj₂_of_distTriang_plus (P : ObjectProperty C) [P.IsWeak
   have h₁' : ∀ i : ℤ, P ((DerivedCategory.homologyFunctor C i).obj T'.obj₁) := h₁
   have h₃' : ∀ i : ℤ, P ((DerivedCategory.homologyFunctor C i).obj T'.obj₃) := h₃
   change P ((DerivedCategory.homologyFunctor C n).obj T'.obj₂)
-  exact ObjectProperty.prop_mid_of_exact₄
-    (fun S hS a b c d => P.prop_obj₂_of_exact S hS a b c d)
+  exact CategoryTheory.ObjectProperty.prop_mid_of_exact₄
+    (fun S hS a b c d => (CategoryTheory.ObjectProperty.prop_obj₂_of_exact P S hS a b c d))
     (f₀ := DerivedCategory.HomologySequence.δ T' (n - 1) n (by omega))
     (f₁ := (DerivedCategory.homologyFunctor C n).map T'.mor₁)
     (f₂ := (DerivedCategory.homologyFunctor C n).map T'.mor₂)
@@ -66,12 +66,12 @@ theorem prop_homology_obj₂_of_distTriang_plus (P : ObjectProperty C) [P.IsWeak
 end Triangle
 
 attribute [local instance] moduleCat_hasLimitsOfSize
-  SmallEtale.hasWeakSheafify_over_moduleCat_ring
-  SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.hasWeakSheafify_over_moduleCat_ring
+  AlgebraicGeometry.SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
 
 section NoetherianInduction
 
-variable (B : BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
+variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (Λ : Type r) [CommRing Λ]
 
 /-- **Constructibility by Noetherian induction.** Let `S` be a scheme of `B` whose underlying space
 is Noetherian and `G` a sheaf of `Λ`-modules on `S`. Suppose that for every nonempty reduced closed
@@ -79,7 +79,7 @@ subscheme `i : Z ⟶ S` of `B` there is a nonempty open `v : V ⟶ Z` of `B` on 
 of `G` is constructible. Then `G` is constructible. -/
 theorem isConstructibleEtaleModule_of_forall_isClosedImmersion (S : B.Scheme)
     [NoetherianSpace S.obj] (G : EtaleModules.{u, r} Λ S.obj)
-    (h : ∀ (Z : B.Scheme) (i : Z ⟶ S), IsClosedImmersion (B.inclusion.map i) → IsReduced Z.obj →
+    (h : ∀ (Z : B.Scheme) (i : Z ⟶ S), IsClosedImmersion (B.inclusion.map i) → AlgebraicGeometry.IsReduced Z.obj →
       Nonempty Z.obj → ∃ (V : B.Scheme) (v : V ⟶ Z), IsOpenImmersion (B.inclusion.map v) ∧
         Nonempty V.obj ∧ IsBigSiteConstructibleEtaleModule B V Λ
           ((etaleModuleInverseImage.{u, r} Λ (B.inclusion.map (v ≫ i))).obj G)) :
@@ -95,12 +95,12 @@ theorem isConstructibleEtaleModule_of_forall_isClosedImmersion (S : B.Scheme)
     intro Z hZ hne
     let I := Scheme.IdealSheafData.vanishingIdeal (⟨Z, hZ⟩ : TopologicalSpace.Closeds S.obj)
     have hZB : B.Contains I.subscheme :=
-      Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact I.subschemeι S.property
+      AlgebraicGeometry.Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact I.subschemeι S.property
     let ZB : B.Scheme := B.obj I.subscheme hZB
     let iB : ZB ⟶ S := ObjectProperty.homMk I.subschemeι
     have hrange : Set.range I.subschemeι.base = Z :=
-      Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
-    have hred : IsReduced ZB.obj := Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
+      AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal _
+    have hred : AlgebraicGeometry.IsReduced ZB.obj := AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
     obtain ⟨z, hz⟩ := hne
     obtain ⟨z', hz'⟩ : z ∈ Set.range I.subschemeι.base := hrange ▸ hz.2
     obtain ⟨V, v, hv, hVne, hV⟩ := h ZB iB (inferInstanceAs (IsClosedImmersion I.subschemeι)) hred
@@ -125,11 +125,11 @@ theorem isConstructibleEtaleModule_of_forall_isClosedImmersion (S : B.Scheme)
         Set.image_preimage_eq_inter_range, hrange, Set.inter_univ]
   have : NoetherianSpace (B.inclusion.obj S) := inferInstanceAs (NoetherianSpace S.obj)
   obtain ⟨n, A, hlc, -, hPA, -, hcov⟩ :=
-    exists_locallyClosed_partition_of_noetherianSpace (Set.univ : Set S.obj) isOpen_univ P hP
+    AlgebraicGeometry.exists_locallyClosed_partition_of_noetherianSpace (Set.univ : Set S.obj) isOpen_univ P hP
   choose T t ht hrng hcon using hPA
-  refine isConstructibleModuleSheaf_of_constructible_immersion_cover B S Λ _ T t ht
-    (fun k => (hrng k) ▸ isConstructible_of_isLocallyClosed (hlc k)) ?_
-    (fun k => isConstructibleModuleSheaf_congr B Λ (T k)
+  refine AlgebraicGeometry.isConstructibleModuleSheaf_of_constructible_immersion_cover B S Λ _ T t ht
+    (fun k => (hrng k) ▸ AlgebraicGeometry.isConstructible_of_isLocallyClosed (hlc k)) ?_
+    (fun k => AlgebraicGeometry.isConstructibleModuleSheaf_congr B Λ (T k)
       (etaleModulesToSmallEtalePullbackIso B Λ (t k) G) (hcon k))
   rw [hcov]
   exact Set.iUnion_congr fun k => (hrng k).symm

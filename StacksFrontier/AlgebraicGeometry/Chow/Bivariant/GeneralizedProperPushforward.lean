@@ -83,7 +83,7 @@ variable {X₁ X₂ : Scheme.{u}} (f : X₂ ⟶ X₁)
 /-- The base change `Z' ×_{X₁} X₂ ⟶ X₁ ×_{X₁} Z'` of `f : X₂ ⟶ X₁` along a test scheme
 `z' : Z' ⟶ X₁`. -/
 def generalizedProperPushforwardMap {Z' : Scheme.{u}} (z' : Z' ⟶ X₁) :
-    pullback z' f ⟶ pullback (𝟙 X₁) z' :=
+    Limits.pullback z' f ⟶ Limits.pullback (𝟙 X₁) z' :=
   pullback.lift (pullback.snd z' f ≫ f) (pullback.fst z' f) (by simp [pullback.condition])
 
 /-- The base change of `f` followed by the first projection of `X₁ ×_{X₁} Z'` is the projection
@@ -116,10 +116,10 @@ instance isProper_generalizedProperPushforwardMap [IsProper f] {Z' : Scheme.{u}}
 /-- The base changes of `f` along `h ≫ z'` and along `z'` commute with any two comparison
 morphisms of the base changes of `h : Z'' ⟶ Z'`. -/
 theorem generalizedProperPushforwardMap_comp {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ X₁)
-    (h : Z'' ⟶ Z') (hX' : pullback (𝟙 X₁) (h ≫ z') ⟶ pullback (𝟙 X₁) z')
+    (h : Z'' ⟶ Z') (hX' : Limits.pullback (𝟙 X₁) (h ≫ z') ⟶ Limits.pullback (𝟙 X₁) z')
     (hX'fst : hX' ≫ pullback.fst (𝟙 X₁) z' = pullback.fst (𝟙 X₁) (h ≫ z'))
     (hX'snd : hX' ≫ pullback.snd (𝟙 X₁) z' = pullback.snd (𝟙 X₁) (h ≫ z') ≫ h)
-    (hY' : pullback (h ≫ z') f ⟶ pullback z' f)
+    (hY' : Limits.pullback (h ≫ z') f ⟶ Limits.pullback z' f)
     (hY'fst : hY' ≫ pullback.fst z' f = pullback.fst (h ≫ z') f ≫ h)
     (hY'snd : hY' ≫ pullback.snd z' f = pullback.snd (h ≫ z') f) :
     hY' ≫ generalizedProperPushforwardMap f z' =
@@ -133,10 +133,10 @@ theorem generalizedProperPushforwardMap_comp {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ 
 /-- The square formed by the base changes of `f` along `h ≫ z'` and along `z'` and by two
 comparison morphisms of the base changes of `h : Z'' ⟶ Z'` is cartesian. -/
 theorem isPullback_generalizedProperPushforwardMap {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ X₁)
-    (h : Z'' ⟶ Z') (hX' : pullback (𝟙 X₁) (h ≫ z') ⟶ pullback (𝟙 X₁) z')
+    (h : Z'' ⟶ Z') (hX' : Limits.pullback (𝟙 X₁) (h ≫ z') ⟶ Limits.pullback (𝟙 X₁) z')
     (sqX : IsPullback (pullback.snd (𝟙 X₁) (h ≫ z')) hX' h (pullback.snd (𝟙 X₁) z'))
     (hfstX : hX' ≫ pullback.fst (𝟙 X₁) z' = pullback.fst (𝟙 X₁) (h ≫ z'))
-    (hY' : pullback (h ≫ z') f ⟶ pullback z' f)
+    (hY' : Limits.pullback (h ≫ z') f ⟶ Limits.pullback z' f)
     (sqY : IsPullback (pullback.fst (h ≫ z') f) hY' h (pullback.fst z' f))
     (hsndY : hY' ≫ pullback.snd z' f = pullback.snd (h ≫ z') f) :
     IsPullback hY' (generalizedProperPushforwardMap f (h ≫ z'))
@@ -194,10 +194,10 @@ theorem generalizedProperPushforwardCap_apply {Z' : Scheme.{u}} (z' : Z' ⟶ X�
 pushforward along a proper `h : Z'' ⟶ Z'`. -/
 theorem generalizedProperPushforwardCap_proper_naturality {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ X₁)
     [LocallyOfFiniteType z'] (h : Z'' ⟶ Z') [IsProper h]
-    (hX' : pullback (𝟙 X₁) (h ≫ z') ⟶ pullback (𝟙 X₁) z')
+    (hX' : Limits.pullback (𝟙 X₁) (h ≫ z') ⟶ Limits.pullback (𝟙 X₁) z')
     (sqX : IsPullback (pullback.snd (𝟙 X₁) (h ≫ z')) hX' h (pullback.snd (𝟙 X₁) z'))
     (hfstX : hX' ≫ pullback.fst (𝟙 X₁) z' = pullback.fst (𝟙 X₁) (h ≫ z'))
-    (hY' : pullback (h ≫ z') f ⟶ pullback z' f)
+    (hY' : Limits.pullback (h ≫ z') f ⟶ Limits.pullback z' f)
     (sqY : IsPullback (pullback.fst (h ≫ z') f) hY' h (pullback.fst z' f))
     (hsndY : hY' ≫ pullback.snd z' f = pullback.snd (h ≫ z') f) (k : ℤ) :
     letI : IsProper hX' := MorphismProperty.of_isPullback sqX (P := @IsProper) inferInstance
@@ -233,10 +233,10 @@ along a flat `h : Z'' ⟶ Z'` of fixed relative dimension. -/
 theorem generalizedProperPushforwardCap_flat_naturality {Z' Z'' : Scheme.{u}} (z' : Z' ⟶ X₁)
     [LocallyOfFiniteType z'] (h : Z'' ⟶ Z') [LocallyOfFiniteType h] [Flat h] (r : ℕ)
     (_hr : AlgebraicGeometry.RelativeDimension h r)
-    (hX' : pullback (𝟙 X₁) (h ≫ z') ⟶ pullback (𝟙 X₁) z')
+    (hX' : Limits.pullback (𝟙 X₁) (h ≫ z') ⟶ Limits.pullback (𝟙 X₁) z')
     (sqX : IsPullback (pullback.snd (𝟙 X₁) (h ≫ z')) hX' h (pullback.snd (𝟙 X₁) z'))
     (hfstX : hX' ≫ pullback.fst (𝟙 X₁) z' = pullback.fst (𝟙 X₁) (h ≫ z'))
-    (hY' : pullback (h ≫ z') f ⟶ pullback z' f)
+    (hY' : Limits.pullback (h ≫ z') f ⟶ Limits.pullback z' f)
     (sqY : IsPullback (pullback.fst (h ≫ z') f) hY' h (pullback.fst z' f))
     (hsndY : hY' ≫ pullback.snd z' f = pullback.snd (h ≫ z') f) (k : ℤ) :
     letI : LocallyOfFiniteType hX' :=
@@ -290,29 +290,29 @@ back to `Z' ×_{X₁} X₂`, for any morphism `ψ` lying over the base change of
 theorem gysinSystemOfInvertible_onChow_generalizedProperPushforwardMap {Z' : Scheme.{u}}
     (z' : Z' ⟶ X₁) [LocallyOfFiniteType z'] (L : Z'.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z'.sheaf.obj Z'.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (𝟙 X₁) z').sheaf.obj
-      (pullback (𝟙 X₁) z').ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (𝟙 X₁) z').sheaf.obj
+      (Limits.pullback (𝟙 X₁) z').ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ)
-    (ψ : (Stacks.Divisors.zeroScheme (pullback z' f)
+    (ψ : (Stacks.Divisors.zeroScheme (Limits.pullback z' f)
         ((Scheme.Modules.pullback (pullback.fst z' f)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' f) L s)).subscheme ⟶
-      (Stacks.Divisors.zeroScheme (pullback (𝟙 X₁) z')
+      (Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X₁) z')
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X₁) z') L s)).subscheme)
     [IsProper ψ]
-    (hψ : ψ ≫ (Stacks.Divisors.zeroScheme (pullback (𝟙 X₁) z')
+    (hψ : ψ ≫ (Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X₁) z')
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X₁) z') L s)).subschemeι =
-      (Stacks.Divisors.zeroScheme (pullback z' f)
+      (Stacks.Divisors.zeroScheme (Limits.pullback z' f)
         ((Scheme.Modules.pullback (pullback.fst z' f)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' f) L s)).subschemeι ≫
         generalizedProperPushforwardMap f z')
-    (hψbase : ψ ≫ ((Stacks.Divisors.zeroScheme (pullback (𝟙 X₁) z')
+    (hψbase : ψ ≫ ((Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X₁) z')
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X₁) z') L s)).subschemeι ≫
           pullback.fst (𝟙 X₁) z' ≫ s₁) =
-      (Stacks.Divisors.zeroScheme (pullback z' f)
+      (Stacks.Divisors.zeroScheme (Limits.pullback z' f)
         ((Scheme.Modules.pullback (pullback.fst z' f)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' f) L s)).subschemeι ≫
         pullback.snd z' f ≫ s₂)
@@ -325,11 +325,11 @@ theorem gysinSystemOfInvertible_onChow_generalizedProperPushforwardMap {Z' : Sch
           (generalizedProperPushforwardMap_comp_structure C s₁ s₂ f hf z') (k + 1)
           (properPushforwardDescends C _ _ _ _ _) α) =
       properChowPushforward C
-        ((Stacks.Divisors.zeroScheme (pullback z' f)
+        ((Stacks.Divisors.zeroScheme (Limits.pullback z' f)
           ((Scheme.Modules.pullback (pullback.fst z' f)).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' f) L s)).subschemeι ≫
             pullback.snd z' f ≫ s₂)
-        ((Stacks.Divisors.zeroScheme (pullback (𝟙 X₁) z')
+        ((Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X₁) z')
           ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)
           (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X₁) z') L s)).subschemeι ≫
             pullback.fst (𝟙 X₁) z' ≫ s₁) ψ hψbase k (properPushforwardDescends C _ _ _ _ _)
@@ -340,7 +340,7 @@ theorem gysinSystemOfInvertible_onChow_generalizedProperPushforwardMap {Z' : Sch
   have hzs := Stacks.Divisors.zeroScheme_pullback_comp_eq (generalizedProperPushforwardMap f z')
     (pullback.snd (𝟙 X₁) z') (pullback.fst z' f) hq L s
   have hj : (eqToHom (congrArg Scheme.IdealSheafData.subscheme hzs) ≫ ψ) ≫
-      (Stacks.Divisors.zeroScheme (pullback (𝟙 X₁) z')
+      (Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X₁) z')
         ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X₁) z') L s)).subschemeι =
       (pullbackZeroScheme (generalizedProperPushforwardMap f z')
@@ -349,7 +349,7 @@ theorem gysinSystemOfInvertible_onChow_generalizedProperPushforwardMap {Z' : Sch
         generalizedProperPushforwardMap f z' := by
     rw [Category.assoc, hψ, ← Category.assoc, subschemeι_eqToHom hzs]
   have hu : eqToHom (congrArg Scheme.IdealSheafData.subscheme hzs) ≫
-      ((Stacks.Divisors.zeroScheme (pullback z' f)
+      ((Stacks.Divisors.zeroScheme (Limits.pullback z' f)
         ((Scheme.Modules.pullback (pullback.fst z' f)).obj L)
         (AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' f) L s)).subschemeι ≫
           pullback.snd z' f ≫ s₂) =
@@ -390,28 +390,28 @@ two identifications of the base changes of `D` with the zero schemes of the pull
 theorem generalizedProperPushforwardCap_gysin_naturality {Z' : Scheme.{u}} (z' : Z' ⟶ X₁)
     [LocallyOfFiniteType z'] (L : Z'.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible Z'.sheaf.obj Z'.ringCatSheaf.property L]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback (𝟙 X₁) z').sheaf.obj
-      (pullback (𝟙 X₁) z').ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback (𝟙 X₁) z').sheaf.obj
+      (Limits.pullback (𝟙 X₁) z').ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L)]
-    [AlgebraicGeometry.SheafOfModules.IsInvertible (pullback z' f).sheaf.obj
-      (pullback z' f).ringCatSheaf.property
+    [AlgebraicGeometry.SheafOfModules.IsInvertible (Limits.pullback z' f).sheaf.obj
+      (Limits.pullback z' f).ringCatSheaf.property
       ((Scheme.Modules.pullback (pullback.fst z' f)).obj L)]
     (s : Γ(L, ⊤)) (k : ℤ) :
     let D := Stacks.Divisors.zeroScheme Z' L s
     let LX := (Scheme.Modules.pullback (pullback.snd (𝟙 X₁) z')).obj L
     let tX := AlgebraicGeometry.pullbackGlobalSections (pullback.snd (𝟙 X₁) z') L s
-    let EX := Stacks.Divisors.zeroScheme (pullback (𝟙 X₁) z') LX tX
+    let EX := Stacks.Divisors.zeroScheme (Limits.pullback (𝟙 X₁) z') LX tX
     let LY := (Scheme.Modules.pullback (pullback.fst z' f)).obj L
     let tY := AlgebraicGeometry.pullbackGlobalSections (pullback.fst z' f) L s
-    let EY := Stacks.Divisors.zeroScheme (pullback z' f) LY tY
-    ∀ (eX : pullback (𝟙 X₁) (D.subschemeι ≫ z') ≅ EX.subscheme)
+    let EY := Stacks.Divisors.zeroScheme (Limits.pullback z' f) LY tY
+    ∀ (eX : Limits.pullback (𝟙 X₁) (D.subschemeι ≫ z') ≅ EX.subscheme)
       (_heX : eX.hom ≫ EX.subschemeι = bivariantBaseChangeMap (𝟙 X₁) z' D.subschemeι)
       (hbaseX : eX.hom ≫ (EX.subschemeι ≫ pullback.fst (𝟙 X₁) z' ≫ s₁) =
         pullback.fst (𝟙 X₁) (D.subschemeι ≫ z') ≫ s₁)
       (hfacX : ProperPushforwardFactorsThroughRationalEquivalence C
         (pullback.fst (𝟙 X₁) (D.subschemeι ≫ z') ≫ s₁)
         (EX.subschemeι ≫ pullback.fst (𝟙 X₁) z' ≫ s₁) eX.hom hbaseX (k - 0))
-      (eY : EY.subscheme ≅ pullback (D.subschemeι ≫ z') f)
+      (eY : EY.subscheme ≅ Limits.pullback (D.subschemeι ≫ z') f)
       (_heY : eY.hom ≫ generalizedBivariantBaseChangeMap z' f D.subschemeι = EY.subschemeι)
       (hbaseY : eY.hom ≫ (pullback.snd (D.subschemeι ≫ z') f ≫ s₂) =
         EY.subschemeι ≫ pullback.snd z' f ≫ s₂)

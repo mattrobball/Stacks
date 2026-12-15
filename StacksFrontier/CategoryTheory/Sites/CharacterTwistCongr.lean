@@ -45,16 +45,18 @@ would be the same demand in a less usable form.
 * [Stacks Project, Tag 0727](https://stacks.math.columbia.edu/tag/0727)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
 universe w v u
 
 namespace CategoryTheory
+open scoped _root_.CategoryTheory
 
 open Opposite
 
-variable {C : Type u} [Category.{v} C] {W W' : C} {G : Type w} [Group G]
-    (i : W ≅ W') (act : G →* Aut W) (act' : G →* Aut W')
+variable {C : Type u} [CategoryTheory.Category.{v} C] {W W' : C} {G : Type w} [Group G]
+    (i : W ≅ W') (act : G →* CategoryTheory.Aut W) (act' : G →* CategoryTheory.Aut W')
     (hact : ∀ g : G, (act g).asIso.hom ≫ i.hom = i.hom ≫ (act' g).asIso.hom) (χ : G →* ℤˣ)
 
 include hact in
@@ -66,11 +68,11 @@ theorem mem_characterSections_map_hom (F : Cᵒᵖ ⥤ AddCommGrpCat.{v})
   intro g
   calc (F.map ((act g).asIso.hom).op) ((F.map i.hom.op) s)
       = (F.map (((act g).asIso.hom ≫ i.hom).op)) s := by
-        rw [op_comp, F.map_comp]
+        rw [CategoryTheory.op_comp, F.map_comp]
         rfl
     _ = (F.map ((i.hom ≫ (act' g).asIso.hom).op)) s := by rw [hact g]
     _ = (F.map i.hom.op) ((F.map ((act' g).asIso.hom).op) s) := by
-        rw [op_comp, F.map_comp]
+        rw [CategoryTheory.op_comp, F.map_comp]
         rfl
     _ = (F.map i.hom.op) ((χ g : ℤ) • s) := by rw [hs g]
     _ = (χ g : ℤ) • (F.map i.hom.op) s := by rw [map_zsmul]
@@ -81,13 +83,13 @@ theorem mem_characterSections_map_inv (F : Cᵒᵖ ⥤ AddCommGrpCat.{v})
     {t : F.obj (op W)} (ht : t ∈ characterSections W act χ F) :
     (F.map i.inv.op) t ∈ characterSections W' act' χ F :=
   mem_characterSections_map_hom i.symm act' act (fun g => by
-    rw [Iso.symm_hom, Iso.comp_inv_eq, Category.assoc, hact g, Iso.inv_hom_id_assoc]) χ F ht
+    rw [CategoryTheory.Iso.symm_hom, CategoryTheory.Iso.comp_inv_eq, CategoryTheory.Category.assoc, hact g, CategoryTheory.Iso.inv_hom_id_assoc]) χ F ht
 
 /-- Restricting twice along `i` and its inverse is the identity on sections. -/
 theorem map_inv_op_map_hom_op (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) (s : F.obj (op W')) :
     (F.map i.inv.op) ((F.map i.hom.op) s) = s := by
   rw [show (F.map i.inv.op) ((F.map i.hom.op) s) = (F.map i.hom.op ≫ F.map i.inv.op) s from rfl,
-    ← F.map_comp, ← op_comp, i.inv_hom_id, op_id, F.map_id]
+    ← F.map_comp, ← CategoryTheory.op_comp, i.inv_hom_id, CategoryTheory.op_id, F.map_id]
   rfl
 
 /-- Restricting twice along the inverse of `i` and `i` is the identity on sections. -/
@@ -105,11 +107,11 @@ def characterSectionsCongr (F : Cᵒᵖ ⥤ AddCommGrpCat.{v}) :
   right_inv t := Subtype.ext (map_hom_op_map_inv_op i F t.val)
   map_add' s s' := Subtype.ext (map_add (F.map i.hom.op).hom s.val s'.val)
 
-variable (J : GrothendieckTopology C) [HasSheafify J AddCommGrpCat.{v}]
+variable (J : CategoryTheory.GrothendieckTopology C) [CategoryTheory.HasSheafify J AddCommGrpCat.{v}]
 
 /-- The identification of the maps out of the two twists: both are the `χ`-semi-invariant
 sections, over `W` on one side and over `W'` on the other. -/
-def characterTwistCongrHomCompare (F : Sheaf J AddCommGrpCat.{v}) :
+def characterTwistCongrHomCompare (F : CategoryTheory.Sheaf J AddCommGrpCat.{v}) :
     (characterTwist W act χ J ⟶ F) ≃ (characterTwist W' act' χ J ⟶ F) :=
   (characterTwistHomEquiv W act χ J F).trans
     (((characterSectionsCongr i act act' hact χ F.obj).toEquiv.symm).trans
@@ -117,7 +119,7 @@ def characterTwistCongrHomCompare (F : Sheaf J AddCommGrpCat.{v}) :
 
 /-- The underlying section of the identification is the restriction along `i` of the one it
 started from. -/
-theorem characterTwistCongrHomCompare_section (F : Sheaf J AddCommGrpCat.{v})
+theorem characterTwistCongrHomCompare_section (F : CategoryTheory.Sheaf J AddCommGrpCat.{v})
     (u : characterTwist W act χ J ⟶ F) :
     ((characterTwistHomEquiv W' act' χ J F
         (characterTwistCongrHomCompare i act act' hact χ J F u)) : F.obj.obj (op W')) =
@@ -134,7 +136,7 @@ def characterTwistCongrComparison :
   characterTwistCongrHomCompare i act act' hact χ J _ (𝟙 _)
 
 /-- **The comparison morphism induces the identification of maps out of the two twists.** -/
-theorem characterTwistCongrComparison_comp {F : Sheaf J AddCommGrpCat.{v}}
+theorem characterTwistCongrComparison_comp {F : CategoryTheory.Sheaf J AddCommGrpCat.{v}}
     (u : characterTwist W act χ J ⟶ F) :
     characterTwistCongrComparison i act act' hact χ J ≫ u =
       characterTwistCongrHomCompare i act act' hact χ J F u := by
@@ -142,17 +144,17 @@ theorem characterTwistCongrComparison_comp {F : Sheaf J AddCommGrpCat.{v}}
   have h3 : ((characterTwistHomEquiv W act χ J F u) : F.obj.obj (op W)) =
       (u.hom.app (op W)) ((characterTwistHomEquiv W act χ J (characterTwist W act χ J) (𝟙 _)) :
         (characterTwist W act χ J).obj.obj (op W)) := by
-    rw [← characterTwistHomEquiv_comp W act χ J (𝟙 _) u, Category.id_comp]
+    rw [← characterTwistHomEquiv_comp W act χ J (𝟙 _) u, CategoryTheory.Category.id_comp]
   rw [characterTwistCongrHomCompare_section,
     characterTwistHomEquiv_comp W' act' χ J (characterTwistCongrComparison i act act' hact χ J) u,
     characterTwistCongrComparison, characterTwistCongrHomCompare_section, h3]
-  exact NatTrans.naturality_apply u.hom i.inv.op _
+  exact CategoryTheory.NatTrans.naturality_apply u.hom i.inv.op _
 
 /-- **The two twists agree.**  The comparison morphism is an isomorphism, because
 precomposition with it is the bijection of `characterTwistCongrHomCompare` on maps into every
 coefficient sheaf. -/
 theorem isIso_characterTwistCongrComparison :
-    IsIso (characterTwistCongrComparison i act act' hact χ J) := by
+    CategoryTheory.IsIso (characterTwistCongrComparison i act act' hact χ J) := by
   obtain ⟨u, hu⟩ := (characterTwistCongrHomCompare i act act' hact χ J
     (characterTwist W' act' χ J)).surjective (𝟙 _)
   have h1 : characterTwistCongrComparison i act act' hact χ J ≫ u = 𝟙 _ := by
@@ -162,13 +164,14 @@ theorem isIso_characterTwistCongrComparison :
   refine (characterTwistCongrHomCompare i act act' hact χ J
     (characterTwist W act χ J)).injective ?_
   simp only [← characterTwistCongrComparison_comp]
-  rw [← Category.assoc, h1, Category.id_comp, Category.comp_id]
+  rw [← CategoryTheory.Category.assoc, h1, CategoryTheory.Category.id_comp, CategoryTheory.Category.comp_id]
 
 /-- **The twist of an object is the twist of an isomorphic one**, for compatible actions. -/
 def characterTwistCongr :
     characterTwist W' act' χ J ≅ characterTwist W act χ J :=
-  @asIso _ _ _ _ _ (isIso_characterTwistCongrComparison i act act' hact χ J)
+  @CategoryTheory.asIso _ _ _ _ _ (isIso_characterTwistCongrComparison i act act' hact χ J)
 
 end CategoryTheory
 
 end
+end Stacks

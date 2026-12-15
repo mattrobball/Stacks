@@ -68,10 +68,11 @@ a second reading of a statement is not a second statement.
 * [Stacks Project, Section 0FMK](https://stacks.math.columbia.edu/tag/0FMK)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf AlgebraicGeometry
-open TopologicalSpace PresheafOfModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.CategoryTheory.Sheaf _root_.AlgebraicGeometry
+open _root_.TopologicalSpace _root_.PresheafOfModules
 open Stacks.Cohomology.HigherDirectImage (moduleRestriction restrictToOpen)
 open Stacks.SheafOfModules.TensorPower (restrictTensorSheafIso)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
@@ -111,6 +112,7 @@ private theorem bifunctorMap_square {C₁ D₁ E₁ : Type*} [Category C₁] [Ca
     NatTrans.comp_app_assoc, Functor.map_comp]
 
 namespace SheafOfModules
+open scoped _root_.SheafOfModules
 
 variable {X : RingedSpace.{u, u}} (U : Opens X.carrier)
 
@@ -218,3 +220,4 @@ theorem openSubspaceTensorBifunctorIso_naturality
 end SheafOfModules
 
 end
+end Stacks

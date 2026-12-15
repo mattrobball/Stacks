@@ -47,6 +47,7 @@ which the comparison functor of [Stacks, Tag 08F1] is stated.
 * [Stacks Project, Tag 08F1](https://stacks.math.columbia.edu/tag/08F1)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.abelian_quasicoherentSheaves_algebraicSpace
 attribute [local instance]
   AlgebraicGeometry.Space.isClosedUnderCokernels_quasicoherentSheaves_algebraicSpace
@@ -62,7 +63,7 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 attribute [local instance] HasDerivedCategory.standard
 
@@ -71,19 +72,20 @@ attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 attribute [local instance] isGrothendieckAbelian_modules enoughInjectives_modules
 
 /-- Binary products of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasBinaryProduct_presheaf_derivedPushforwardQuasicoherentSquareTag
-    {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+    {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     (X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :
     HasLimit (pair X Y) :=
   HasLimitsOfShape.has_limit _
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (hZ : B.Contains (⊤_ Scheme.{u}))
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
+  (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
 
 /-- **[Stacks, Tag 08H1] as full faithfulness.**  For a quasi-compact algebraic space `W` with
 affine diagonal over `ℤ`, the derived inclusion `D(QCoh(𝒪_W)) ⥤ D(𝒪_W)` is fully faithful. -/
@@ -122,9 +124,9 @@ The isomorphism is the canonical comparison of the two right derived functors. -
 @[stacks 0CSR]
 def derivedQuasicoherentPushforwardSquare {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hXqc : IsQuasiCompactSpace B S hS X.obj)
-    (hXdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
+    (hXdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ X.obj)))
     (hYqc : IsQuasiCompactSpace B S hS Y.obj)
-    (hYdiag : IsAffineHom B (⊤_ Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ Y.obj)))
+    (hYdiag : IsAffineHom B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ (diag (viewOverIntegers B S hS hZ Y.obj)))
     (Φ : DerivedCategory (QuasicoherentSheaves.{u, u} B S hS X.obj X.property) ⥤
       DerivedCategory (QuasicoherentSheaves.{u, u} B S hS Y.obj Y.property))
     (αΦ : (quasicoherentPushforward B S hS f
@@ -157,3 +159,4 @@ def derivedQuasicoherentPushforwardSquare {X Y : AlgebraicSpaces B S hS} (f : X 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

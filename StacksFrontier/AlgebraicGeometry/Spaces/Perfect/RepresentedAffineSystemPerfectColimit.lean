@@ -31,6 +31,7 @@ objects lie in the triangulated envelope of the structure sheaf
 * [Stacks Project, Lemma 75.24.2 (Tag 09RI)](https://stacks.math.columbia.edu/tag/09RI)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance]
   AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
@@ -43,19 +44,20 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe w u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **The shift of the structure sheaf in degree `0`** by `n` is the structure sheaf in degree
 `-n`. -/
 def representedAffineUnitObjShiftIso (V : BigFppfOver B S hS)
-    [IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (n : ℤ) :
+    [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V)] (n : ℤ) :
     (representedAffineUnitObj B S hS V 0)⟦n⟧ ≅ representedAffineUnitObj B S hS V (-n) :=
   letI := HasDerivedCategory.standard (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))
   ((representedAffineDerivedAssociated B S hS V).commShiftIso n).symm.app _ ≪≫
@@ -66,7 +68,7 @@ def representedAffineUnitObjShiftIso (V : BigFppfOver B S hS)
 
 namespace RepresentedAffineSystem
 
-variable {V₀ : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
+variable {V₀ : BigFppfOver B S hS} [AlgebraicGeometry.IsAffine ((BigFppfOver.toScheme B S hS).obj V₀)]
   {J : Type w} [Preorder J] [IsDirected J (· ≤ ·)] [Nonempty J]
   (Sys : RepresentedAffineSystem V₀ J)
 
@@ -98,7 +100,7 @@ theorem isColim_of_isPerfect (hring : Sys.IsRingColimit)
       (isAlgebraicSpace_yoneda B S hS V₀)).IsPerfect K) :
     Sys.toLimitSystem.IsColim (DerivedPullbackComposition.canonical B S hS).toPullbackData E K := by
   have hP := (DerivedPullbackComposition.canonical B S hS).isCoherent_toPullbackData
-  have h := PullbackData.LimitSystem.isShiftedColim_of_triangEnvelope hP
+  have h := CategoryTheory.PullbackData.LimitSystem.isShiftedColim_of_triangEnvelope hP
     (Sys.isShiftedColim_unitObj hring)
     (triangEnvelope_representedAffineUnitObj_of_isPerfect B S hS V₀ E hE)
     (triangEnvelope_representedAffineUnitObj_of_isPerfect B S hS V₀ K hK) 0 0
@@ -110,3 +112,4 @@ end RepresentedAffineSystem
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -51,7 +51,7 @@ and target of `θ` are its inverse images `pullbackGradedAlgebra r_ψ (twistAlge
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
-open Stacks.RingedSpace PresheafOfModules RingedSpaceModuleAdjunction
+open Stacks.RingedSpace PresheafOfModules _root_.Stacks.RingedSpaceModuleAdjunction
 open Stacks.AlgebraicGeometry.ProjMapCard
 open Stacks.AlgebraicGeometry.ProjInvertibleLocus
 open Stacks.AlgebraicGeometry.ProjShared

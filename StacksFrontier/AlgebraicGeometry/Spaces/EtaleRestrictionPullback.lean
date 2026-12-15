@@ -85,15 +85,17 @@ of `AlgebraicGeometry.Space.ChartRestrictionBaseChange` does not follow from wha
 * [Stacks Project, Tag 060S](https://stacks.math.columbia.edu/tag/060S)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory TopologicalSpace
+open _root_.CategoryTheory _root_.TopologicalSpace
 
 universe m u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
     {U U' : BigFppfOver B S hS}
 
 /-- **The presheaf of modules underlying the two restrictions is the same.**  Let `g : U ⟶ U'`
@@ -198,3 +200,4 @@ noncomputable def restrictToChartModulePullbackSelfChartIso (g : U ⟶ U')
 end AlgebraicGeometry.Space
 
 end
+end Stacks

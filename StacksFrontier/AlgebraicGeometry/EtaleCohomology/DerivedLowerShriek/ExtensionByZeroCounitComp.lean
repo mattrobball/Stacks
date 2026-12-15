@@ -30,7 +30,7 @@ open AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Etale
 
 universe u r
 
-attribute [local instance] AlgebraicGeometry.Etale.isStableUnderComposition
+attribute [local instance] Stacks.AlgebraicGeometry.Etale.isStableUnderComposition
 
 namespace AlgebraicGeometry.Scheme.Etale
 
@@ -38,15 +38,15 @@ variable {X U V : Scheme.{u}} (a : X ⟶ U) (b : U ⟶ V) [Etale a] [Etale b]
 
 /-- The counit of composition against base change along a composite is the composite of the
 counits, read through `smallEtaleComposeCompIso` and the composition of base changes. -/
-theorem smallEtaleComposeBaseChangeAdj_counit_comp (W : V.Etale) :
-    (smallEtaleComposeBaseChangeAdj (a ≫ b)).counit.app W =
+theorem _root_.Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj_counit_comp (W : V.Etale) :
+    (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj (a ≫ b)).counit.app W =
       (Stacks.EtaleCohomology.smallEtaleComposeCompIso a b).hom.app
           ((Stacks.EtaleCohomology.smallEtaleBaseChange (a ≫ b)).obj W) ≫
-        (smallEtaleCompose b).map ((smallEtaleCompose a).map
+        (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose b).map ((Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose a).map
           ((Stacks.EtaleCohomology.smallEtaleBaseChangeComp' a b (a ≫ b) rfl).hom.app W)) ≫
-        (smallEtaleCompose b).map ((smallEtaleComposeBaseChangeAdj a).counit.app
+        (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleCompose b).map ((Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj a).counit.app
           ((Stacks.EtaleCohomology.smallEtaleBaseChange b).obj W)) ≫
-        (smallEtaleComposeBaseChangeAdj b).counit.app W := by
+        (Stacks.AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj b).counit.app W := by
   refine MorphismProperty.Over.Hom.ext ?_
   change pullback.fst W.hom (a ≫ b) = 𝟙 _ ≫
     ((Stacks.EtaleCohomology.smallEtaleBaseChangeComp' a b (a ≫ b) rfl).hom.app W).left ≫
@@ -68,7 +68,7 @@ along the counit of composition against base change. -/
 lemma etaleModuleRestrictionDirectImageAdj_unit_app_hom_app {U X : Scheme.{u}} (j : U ⟶ X)
     [Etale j] (M : EtaleModules.{u, r} Λ X) (W : X.Etaleᵒᵖ) :
     ((etaleModuleRestrictionDirectImageAdj.{u, r} Λ j).unit.app M).hom.app W =
-      M.obj.map ((smallEtaleComposeBaseChangeAdj j).counit.app W.unop).op := by
+      M.obj.map ((AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj j).counit.app W.unop).op := by
   rfl
 
 variable {X U V : Scheme.{u}} (a : X ⟶ U) (b : U ⟶ V) [Etale a] [Etale b]
@@ -86,7 +86,7 @@ theorem etaleModuleRestrictionDirectImageAdj_unit_comp (M : EtaleModules.{u, r} 
           ((etaleModuleRestrictionCompIso.{u, r} Λ a b).hom.app M) := by
   refine Sheaf.hom_ext (NatTrans.ext (funext fun W ↦ ?_))
   have key := congrArg (fun z ↦ M.obj.map (Quiver.Hom.op z))
-    (smallEtaleComposeBaseChangeAdj_counit_comp a b W.unop)
+    (AlgebraicGeometry.Scheme.Etale.smallEtaleComposeBaseChangeAdj_counit_comp a b W.unop)
   simp only [op_comp, Functor.map_comp] at key
   simp only [etaleModuleRestrictionDirectImageAdj_unit_app_hom_app, NatTrans.comp_app,
     ObjectProperty.FullSubcategory.comp_hom, etaleModuleDirectImageComp_hom_app_hom_app,
@@ -334,7 +334,7 @@ abbrev etaleModuleDerivedExtensionByZeroCompIso :
     etaleModuleDerivedExtensionByZero.{u, 0} Λ₀ (a ≫ b) ≅
       etaleModuleDerivedExtensionByZero.{u, 0} Λ₀ a ⋙
         etaleModuleDerivedExtensionByZero.{u, 0} Λ₀ b :=
-  (Functor.rightDerivedFunctorPlusCompIsoOfExact
+  (CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact
     (etaleModuleExtensionByZero.{u, 0} Λ₀ a) (etaleModuleExtensionByZero.{u, 0} Λ₀ b)
     (etaleModuleExtensionByZero.{u, 0} Λ₀ (a ≫ b))
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ₀ a b).symm).symm
@@ -344,7 +344,7 @@ abbrev etaleModuleDerivedInverseImagePlusCompIso :
     etaleModuleDerivedInverseImagePlus.{u, 0} Λ₀ b ⋙
         etaleModuleDerivedInverseImagePlus.{u, 0} Λ₀ a ≅
       etaleModuleDerivedInverseImagePlus.{u, 0} Λ₀ (a ≫ b) :=
-  Functor.mapDerivedCategoryPlusCompIsoh (etaleModuleInverseImageCompIso.{u, 0} Λ₀ a b).symm
+  CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh (etaleModuleInverseImageCompIso.{u, 0} Λ₀ a b).symm
 
 /-- The composite `R(b ∘ a)_! ⋙ (b ∘ a)^{-1} ⟶ 𝟭` through `a` and `b`. -/
 def etaleModuleDerivedExtensionByZeroCompInverseImagePlusThrough :
@@ -363,10 +363,10 @@ def etaleModuleDerivedExtensionByZeroCompInverseImagePlusThrough :
 `j^{-1} j_! ≅ 𝟭`, on the homotopy category of bounded below complexes. -/
 lemma etaleModuleExtensionByZeroInverseImageIso_comp_mapHomotopyCategoryPlus
     (K : HomotopyCategory.Plus (EtaleModules.{u, 0} Λ₀ X)) :
-    (Functor.mapHomotopyCategoryPlusNatTrans
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
         (etaleModuleInverseImageCompIso.{u, 0} Λ₀ a b).symm.hom).app
         ((etaleModuleExtensionByZero.{u, 0} Λ₀ (a ≫ b)).mapHomotopyCategoryPlus.obj K) ≫
-      ((Functor.mapHomotopyCategoryPlusNatIso
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
         (etaleModuleExtensionByZeroInverseImageIso Λ₀ (a ≫ b))).hom.app K :
           (etaleModuleInverseImage.{u, 0} Λ₀ (a ≫ b)).mapHomotopyCategoryPlus.obj
             ((etaleModuleExtensionByZero.{u, 0} Λ₀ (a ≫ b)).mapHomotopyCategoryPlus.obj K) ⟶ K) =
@@ -378,14 +378,14 @@ lemma etaleModuleExtensionByZeroInverseImageIso_comp_mapHomotopyCategoryPlus
                 (etaleModuleExtensionByZero.{u, 0} Λ₀ b).mapHomotopyCategoryPlus.obj
                   ((etaleModuleExtensionByZero.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.obj K))) ≫
       (etaleModuleInverseImage.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.map
-        ((Functor.mapHomotopyCategoryPlusNatIso
+        ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleExtensionByZeroInverseImageIso Λ₀ b)).hom.app
           ((etaleModuleExtensionByZero.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.obj K) :
             (etaleModuleInverseImage.{u, 0} Λ₀ b).mapHomotopyCategoryPlus.obj
               ((etaleModuleExtensionByZero.{u, 0} Λ₀ b).mapHomotopyCategoryPlus.obj
                 ((etaleModuleExtensionByZero.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.obj K)) ⟶
               (etaleModuleExtensionByZero.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.obj K) ≫
-      ((Functor.mapHomotopyCategoryPlusNatIso
+      ((CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
           (etaleModuleExtensionByZeroInverseImageIso Λ₀ a)).hom.app K :
         (etaleModuleInverseImage.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.obj
           ((etaleModuleExtensionByZero.{u, 0} Λ₀ a).mapHomotopyCategoryPlus.obj K) ⟶ K) := by
@@ -440,7 +440,7 @@ theorem etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_comp :
     (etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso Λ₀ (a ≫ b)).hom =
       etaleModuleDerivedExtensionByZeroCompInverseImagePlusThrough Λ₀ a b := by
   refine ((etaleModuleExtensionByZero.{u, 0} Λ₀ (a ≫ b)).rightDerivedFunctorPlus ⋙
-    (etaleModuleInverseImage.{u, 0} Λ₀ (a ≫ b)).mapDerivedCategoryPlus).rightDerived_ext
+    (CategoryTheory.Functor.mapDerivedCategoryPlus (etaleModuleInverseImage.{u, 0} Λ₀ (a ≫ b)))).rightDerived_ext
     (Stacks.Cohomology.DerivedBaseChangePlus.derivedBaseChangePlusUnit _ _)
     (HomotopyCategory.Plus.quasiIso _) _ _ _ (NatTrans.ext (funext fun K ↦ ?_))
   simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app,
@@ -456,9 +456,9 @@ theorem etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_comp :
   let Ka := Ea.mapHomotopyCategoryPlus.obj K
   let CId := (Functor.mapHomotopyCategoryPlusCompIso
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ₀ a b).symm).inv.app K
-  let RCO := Functor.rightDerivedFunctorPlusCompIsoOfExact Ea Eb Eab
+  let RCO := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact Ea Eb Eab
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ₀ a b).symm
-  have f1 := Functor.rightDerivedFunctorPlusCompIsoOfExact_fac Ea Eb Eab
+  have f1 := CategoryTheory.Functor.rightDerivedFunctorPlusCompIsoOfExact_fac Ea Eb Eab
     (etaleModuleExtensionByZeroCompIso.{u, 0} Λ₀ a b).symm K
   have F1 : Eab.rightDerivedFunctorPlusUnith.app K ≫ RCO.inv.app (DerivedCategory.Plus.Qh.obj K) =
       DerivedCategory.Plus.Qh.map CId ≫ Eb.rightDerivedFunctorPlusUnith.app Ka ≫
@@ -470,7 +470,7 @@ theorem etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_comp :
   have F2 := etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh Λ₀ b Ka
   have F3 := etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh Λ₀ a K
   have F4 := etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_hom_app_Qh Λ₀ (a ≫ b) K
-  have F5 := Functor.mapDerivedCategoryPlusCompIsoh_compatible
+  have F5 := CategoryTheory.Functor.mapDerivedCategoryPlusCompIsoh_compatible
     (etaleModuleInverseImageCompIso.{u, 0} Λ₀ a b).symm N
   have nic := (etaleModuleDerivedInverseImagePlusCompIso Λ₀ a b).inv.naturality
     (Eab.rightDerivedFunctorPlusUnith.app K)
@@ -478,15 +478,15 @@ theorem etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_comp :
     (Ea.rightDerivedFunctorPlusUnith.app K)
   simp only [Functor.comp_map, Functor.id_map] at nic nεb ⊢
   rw [F4, reassoc_of% nic]
-  let c := (Functor.mapHomotopyCategoryPlusNatTrans
+  let c := (CategoryTheory.Functor.mapHomotopyCategoryPlusNatTrans
     (etaleModuleInverseImageCompIso.{u, 0} Λ₀ a b).symm.hom).app N
-  let dab : Iab.mapHomotopyCategoryPlus.obj N ⟶ K := (Functor.mapHomotopyCategoryPlusNatIso
+  let dab : Iab.mapHomotopyCategoryPlus.obj N ⟶ K := (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
     (etaleModuleExtensionByZeroInverseImageIso Λ₀ (a ≫ b))).hom.app K
   let db : Ib.mapHomotopyCategoryPlus.obj (Eb.mapHomotopyCategoryPlus.obj Ka) ⟶ Ka :=
-    (Functor.mapHomotopyCategoryPlusNatIso
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
       (etaleModuleExtensionByZeroInverseImageIso Λ₀ b)).hom.app Ka
   let da : Ia.mapHomotopyCategoryPlus.obj Ka ⟶ K :=
-    (Functor.mapHomotopyCategoryPlusNatIso
+    (CategoryTheory.Functor.mapHomotopyCategoryPlusNatIso
       (etaleModuleExtensionByZeroInverseImageIso Λ₀ a)).hom.app K
   let CId' : N ⟶ Eb.mapHomotopyCategoryPlus.obj Ka := CId
   have Hd : c ≫ dab = Ia.mapHomotopyCategoryPlus.map (Ib.mapHomotopyCategoryPlus.map CId') ≫
@@ -500,10 +500,10 @@ theorem etaleModuleDerivedExtensionByZeroCompInverseImagePlusIso_comp :
     rw [← Functor.map_comp, Hd]
     exact (DerivedCategory.Plus.Qh.map_comp _ _).trans
       (whisker_eq _ (DerivedCategory.Plus.Qh.map_comp _ _))
-  have nfb := Ib.mapDerivedCategoryPlusFactorsh.hom.naturality CId'
-  have nfa := Ia.mapDerivedCategoryPlusFactorsh.hom.naturality db
+  have nfb := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh Ib).hom.naturality CId'
+  have nfa := (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh Ia).hom.naturality db
   have nfa2 :=
-    Ia.mapDerivedCategoryPlusFactorsh.hom.naturality (Ib.mapHomotopyCategoryPlus.map CId')
+    (CategoryTheory.Functor.mapDerivedCategoryPlusFactorsh Ia).hom.naturality (Ib.mapHomotopyCategoryPlus.map CId')
   simp only [Functor.comp_map] at nfb nfa nfa2
   exact derived_counit_chain (etaleModuleDerivedInverseImagePlus.{u, 0} Λ₀ a)
     (etaleModuleDerivedInverseImagePlus.{u, 0} Λ₀ b) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _

@@ -55,9 +55,10 @@ on a space, be applied.
 * [Stacks Project, Tag 08CZ](https://stacks.math.columbia.edu/tag/08CZ)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.ComplexShape Opposite _root_.TopologicalSpace
 open ExtensionByZeroModules Stacks.Cohomology.OpenSubspace
 
 universe u
@@ -154,3 +155,4 @@ public def alternatingCechTotalDerivedSectionsIso :
 end Koszul.DerivedSystem
 
 end
+end Stacks

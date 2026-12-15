@@ -21,6 +21,7 @@ import StacksCore.Tactic.StacksAttribute
 
 @[expose] public section
 
+namespace Stacks
 add_to_stacks 04Z9 "(1)" isCompact_range
 
 /-- **Stacks 04Z9** (part 2). If `f : X → Y` is continuous and quasi-compact as a map, then its
@@ -32,3 +33,4 @@ theorem IsSpectralMap.isRetrocompact_range
     IsRetrocompact (Set.range f) := fun _ hUcompact hUopen ↦ by
   rw [Set.inter_comm, ← Set.image_preimage_eq_inter_range]
   exact (hf.isCompact_preimage_of_isOpen hUopen hUcompact).image hf.continuous
+end Stacks

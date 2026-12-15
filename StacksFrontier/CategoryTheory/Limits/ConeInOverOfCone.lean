@@ -35,11 +35,13 @@ The lifted diagram is Mathlib's `CategoryTheory.Functor.toOver`, and
 transport.
 -/
 
+namespace Stacks
 @[expose] public section
 
 namespace CategoryTheory.Limits
+open scoped _root_.CategoryTheory _root_.CategoryTheory.Limits
 
-open CategoryTheory
+open CategoryTheory _root_.CategoryTheory
 
 universe w v u
 
@@ -48,8 +50,8 @@ variable {I : Type w} [Category.{v} I] {C : Type u} [Category.{v} C] {S : C}
 /-- The cone in `Over S` attached to a cone `c` over `D` together with a morphism `m : c.pt ⟶ S`
 whose composites with the projections of `c` are the chosen morphisms `f i : D.obj i ⟶ S`. -/
 def Cone.inOver {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (c : Cone D) (m : c.pt ⟶ S)
-    (hm : ∀ i, c.π.app i ≫ f i = m) : Cone (D.toOver S f hf) where
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (c : Limits.Cone D) (m : c.pt ⟶ S)
+    (hm : ∀ i, c.π.app i ≫ f i = m) : Limits.Cone (D.toOver S f hf) where
   pt := Over.mk m
   π :=
     { app i := Over.homMk (c.π.app i) (hm i)
@@ -61,7 +63,7 @@ def Cone.inOver {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
 /-- The vertex of `Cone.inOver f hf c m hm` is `Over.mk m`. -/
 @[simp]
 lemma Cone.inOver_pt {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (c : Cone D) (m : c.pt ⟶ S)
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (c : Limits.Cone D) (m : c.pt ⟶ S)
     (hm : ∀ i, c.π.app i ≫ f i = m) :
     (Cone.inOver f hf c m hm).pt = Over.mk m :=
   rfl
@@ -70,7 +72,7 @@ lemma Cone.inOver_pt {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
 projection of `c`. -/
 @[simp]
 lemma Cone.inOver_π_app_left {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (c : Cone D) (m : c.pt ⟶ S)
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (c : Limits.Cone D) (m : c.pt ⟶ S)
     (hm : ∀ i, c.π.app i ≫ f i = m) (i : I) :
     ((Cone.inOver f hf c m hm).π.app i).left = c.π.app i :=
   rfl
@@ -78,8 +80,8 @@ lemma Cone.inOver_π_app_left {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
 /-- The cone over `D` obtained by forgetting the structure morphisms from a cone over the
 diagram `D` lifted to `Over S`. -/
 def Cone.ofOver {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (K : Cone (D.toOver S f hf)) :
-    Cone D where
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (K : Limits.Cone (D.toOver S f hf)) :
+    Limits.Cone D where
   pt := K.pt.left
   π :=
     { app i := (K.π.app i).left
@@ -89,7 +91,7 @@ def Cone.ofOver {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
 `K`. -/
 @[simp]
 lemma Cone.ofOver_pt {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (K : Cone (D.toOver S f hf)) :
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (K : Limits.Cone (D.toOver S f hf)) :
     (Cone.ofOver f hf K).pt = K.pt.left :=
   rfl
 
@@ -97,16 +99,16 @@ lemma Cone.ofOver_pt {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
 projection of `K`. -/
 @[simp]
 lemma Cone.ofOver_π_app {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (K : Cone (D.toOver S f hf)) (i : I) :
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) (K : Limits.Cone (D.toOver S f hf)) (i : I) :
     (Cone.ofOver f hf K).π.app i = (K.π.app i).left :=
   rfl
 
 /-- A cone in `Over S` built from a limit cone in `C` is a limit cone, provided the index
 category is nonempty. -/
 def IsLimit.inOver [Nonempty I] {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
-    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) {c : Cone D} (hc : IsLimit c)
+    (hf : ∀ {i j : I} (g : i ⟶ j), D.map g ≫ f j = f i) {c : Limits.Cone D} (hc : Limits.IsLimit c)
     (m : c.pt ⟶ S) (hm : ∀ i, c.π.app i ≫ f i = m) :
-    IsLimit (Cone.inOver f hf c m hm) where
+    Limits.IsLimit (Cone.inOver f hf c m hm) where
   lift K :=
     Over.homMk (hc.lift (Cone.ofOver f hf K))
       (by
@@ -122,3 +124,4 @@ def IsLimit.inOver [Nonempty I] {D : I ⥤ C} (f : (i : I) → D.obj i ⟶ S)
 end CategoryTheory.Limits
 
 end
+end Stacks

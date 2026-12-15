@@ -50,15 +50,17 @@ five conditions, is registered on no declaration.
 * [Stacks Project, Tag 0AIC](https://stacks.math.columbia.edu/tag/0AIC)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory CategoryTheory.Limits
 
 namespace AlgebraicGeometry.FormalSpace
+open scoped _root_.AlgebraicGeometry
 
 universe u
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-- The weak ideals of definition of a topological ring, ordered by reverse inclusion. -/
 abbrev WeakIdeals (A : Type u) [CommRing A] [TopologicalSpace A] :=
@@ -76,32 +78,32 @@ structure WeakIdealColimitPresentation (A : Type u) [CommRing A] [TopologicalSpa
   diagram : WeakIdeals A ⥤ BigAffineFppf B S hS
   /-- Each stage is the spectrum of the corresponding quotient of `A`. -/
   quotientIso : ∀ J : WeakIdeals A,
-    (BigAffineFppf.toScheme B S hS).obj (diagram.obj J) ≅ Spec (.of (A ⧸ J.val))
+    (BigAffineFppf.toScheme B S hS).obj (diagram.obj J) ≅ AlgebraicGeometry.Spec (.of (A ⧸ J.val))
   /-- The transition morphisms are induced by the canonical quotient homomorphisms. -/
   quotientIso_natural : ∀ ⦃J K : WeakIdeals A⦄ (f : J ⟶ K),
     (BigAffineFppf.toScheme B S hS).map (diagram.map f) ≫ (quotientIso K).hom =
       (quotientIso J).hom ≫
-        Spec.map (CommRingCat.ofHom
+        AlgebraicGeometry.Spec.map (CommRingCat.ofHom
           (Ideal.Quotient.factor (show K.val ≤ J.val from leOfHom f)))
   /-- The colimit of the diagram is `X`. -/
   colimitIso : X ≅ colimit
     (diagram ⋙ BigAffineFppf.inclusion B S hS ⋙
-      Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+      CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
 
 /-- A morphism of fppf sheaves is a *closed immersion* when each of its base changes along a
 represented sheaf is a closed immersion of schemes. -/
 abbrev IsClosedImmersionInto {Y Z : FppfSheaf B S hS} (f : Y ⟶ Z) : Prop :=
   (MorphismProperty.relative
-    (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
+    (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))
     (MorphismProperty.inverseImage
-      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty Scheme.{u})
+      (@AlgebraicGeometry.IsClosedImmersion.{u} : MorphismProperty AlgebraicGeometry.Scheme.{u})
       (BigFppfOver.toScheme B S hS))) f
 
 /-- The inverse system of rings of global sections of the stages of an affine presentation. It
 is contravariant in the index, so it is a functor out of the opposite category. -/
 abbrev sectionDiagram {I : Type (u + 1)} [Category I] (D : I ⥤ BigAffineFppf B S hS) :
     Iᵒᵖ ⥤ CommRingCat.{u} :=
-  D.op ⋙ (BigAffineFppf.toScheme B S hS).op ⋙ Scheme.Γ
+  D.op ⋙ (BigAffineFppf.toScheme B S hS).op ⋙ AlgebraicGeometry.Scheme.Γ
 
 /-- Every projection from the inverse limit of the section rings of an affine presentation to
 a single stage is surjective, the limit being the set of sections of the underlying set-valued
@@ -118,10 +120,10 @@ affine scheme into `X` into a closed immersion of schemes. -/
 abbrev HasAffineClosedImmersionCriterion (X : FppfSheaf B S hS) : Prop :=
   IsAffineFormalAlgebraicSpace B S hS X ∧
     ∃ A : BigAffineFppf B S hS,
-      ∃ f : X ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      ∃ f : X ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj A),
         ∀ (T : BigAffineFppf B S hS)
-          (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+          (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
               ((BigAffineFppf.inclusion B S hS).obj T) ⟶ X),
           IsClosedImmersionInto B S hS g → IsClosedImmersionInto B S hS (g ≫ f)
 
@@ -130,10 +132,10 @@ immersions into `X` range over all schemes of the site rather than only the affi
 abbrev HasSchemeClosedImmersionCriterion (X : FppfSheaf B S hS) : Prop :=
   IsAffineFormalAlgebraicSpace B S hS X ∧
     ∃ A : BigAffineFppf B S hS,
-      ∃ f : X ⟶ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
+      ∃ f : X ⟶ (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
           ((BigAffineFppf.inclusion B S hS).obj A),
         ∀ (T : BigFppfOver B S hS)
-          (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
+          (g : (CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj T ⟶ X),
           IsClosedImmersionInto B S hS g → IsClosedImmersionInto B S hS (g ≫ f)
 
 /-- Condition (4) of Stacks 0AIC: `X` is an affine formal algebraic space and *some*
@@ -149,7 +151,7 @@ abbrev HasSomeSurjectivePresentation (X : FppfSheaf B S hS) : Prop :=
               ((BigAffineFppf.toScheme B S hS).map (D.map f))) ∧
           Nonempty (X ≅ colimit
             (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-              Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
+              CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) ∧
           HasSurjectiveSectionProjections B S hS D
 
 /-- Condition (5) of Stacks 0AIC: `X` is an affine formal algebraic space and *every*
@@ -165,7 +167,7 @@ abbrev HasAllSurjectivePresentations (X : FppfSheaf B S hS) : Prop :=
             ((BigAffineFppf.toScheme B S hS).map (D.map f))) →
         Nonempty (X ≅ colimit
           (D ⋙ BigAffineFppf.inclusion B S hS ⋙
-            Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) →
+            CategoryTheory.Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS))) →
         HasSurjectiveSectionProjections B S hS D
 
 /-- Condition (3) of Stacks 0AIC implies condition (2). -/
@@ -187,3 +189,4 @@ theorem HasAllSurjectivePresentations.hasSomeSurjectivePresentation
 end AlgebraicGeometry.FormalSpace
 
 end
+end Stacks

@@ -33,18 +33,20 @@ affine charts.
 * [Stacks Project, Tag 0829](https://stacks.math.columbia.edu/tag/0829)
 -/
 
+namespace Stacks
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
 
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.SheafOfModules.ImageSubsheaf
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hF : IsAlgebraicSpace B S hS F}
     {G M : Modules.{u, u} B S hS F hF}
 
@@ -66,9 +68,9 @@ instance epi_toImageSubmodule (φ : G ⟶ M) : Epi (toImageSubmodule φ) := by
   exact ⟨m, Subtype.ext hm⟩
 
 /-- **The image submodule of a morphism of quasi-coherent `𝒪_F`-modules is quasi-coherent.** -/
-theorem isQuasicoherentOnSite_imageSubmodule (φ : G ⟶ M) (hG : G.IsQuasicoherentOnSite)
-    (hM : M.IsQuasicoherentOnSite) :
-    (imageSubmodule φ).toSheafOfModules.IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_imageSubmodule (φ : G ⟶ M) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) :
+    (SheafOfModules.IsQuasicoherentOnSite (imageSubmodule φ).toSheafOfModules) :=
   have : StrongEpi (toImageSubmodule φ) := strongEpi_of_epi _
   SheafOfModules.IsQuasicoherentOnSite.of_iso
     (image.isoStrongEpiMono (toImageSubmodule φ) (imageSubmodule φ).ι
@@ -83,18 +85,18 @@ theorem isFiniteTypeOnSite_imageSubmodule (φ : G ⟶ M)
 
 /-- Over an affine étale chart the factorization of a morphism of quasi-coherent modules through
 its image submodule is surjective on sections. -/
-theorem surjective_toImageSubmodule_app (φ : G ⟶ M) (hG : G.IsQuasicoherentOnSite)
-    (hM : M.IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
+theorem surjective_toImageSubmodule_app (φ : G ⟶ M) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W)) :
     Function.Surjective ((toImageSubmodule φ).val.app (op W)) :=
   surjective_val_app_of_epi_of_isQuasicoherentOnSite _ inferInstance hG
     (isQuasicoherentOnSite_imageSubmodule φ hG hM) W hW
 
 /-- **Over an affine étale chart, the sections of the image submodule of a morphism of
 quasi-coherent `𝒪_F`-modules are the range of the morphism.** -/
-theorem mem_imageSubmodule_iff_of_isAffine (φ : G ⟶ M) (hG : G.IsQuasicoherentOnSite)
-    (hM : M.IsQuasicoherentOnSite) (W : SmallEtale B S hS F)
-    (hW : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
+theorem mem_imageSubmodule_iff_of_isAffine (φ : G ⟶ M) (hG : (SheafOfModules.IsQuasicoherentOnSite G))
+    (hM : (SheafOfModules.IsQuasicoherentOnSite M)) (W : SmallEtale B S hS F)
+    (hW : AlgebraicGeometry.IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj W))
     (x : M.val.obj (op W)) :
     x ∈ (imageSubmodule φ).obj (op W) ↔ ∃ y, φ.val.app (op W) y = x := by
   refine ⟨fun hx => ?_, fun ⟨y, hy⟩ => hy ▸ apply_mem_imageSubmodule φ y⟩
@@ -104,3 +106,4 @@ theorem mem_imageSubmodule_iff_of_isAffine (φ : G ⟶ M) (hG : G.IsQuasicoheren
 end AlgebraicGeometry.Space
 
 end
+end Stacks

@@ -58,6 +58,7 @@ The `R_𝔭`-module structure on `M_𝔮` is restriction of scalars along `R_�
 * [Stacks Project, Tag 00LI](https://stacks.math.columbia.edu/tag/00LI)
 -/
 
+namespace Stacks
 @[expose] public section
 
 /-- **Depth is unchanged by a surjection.**  For a surjection `S → T` of local rings and a
@@ -245,3 +246,4 @@ public theorem propertySkModule_two_of_linearEquiv_dual_of_isCohenMacaulayRing
     (Stacks.propertySkRing_of_isCohenMacaulayRing R hR 2) M N e
 
 end
+end Stacks

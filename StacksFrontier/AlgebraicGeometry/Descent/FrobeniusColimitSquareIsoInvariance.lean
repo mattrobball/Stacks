@@ -40,19 +40,21 @@ faces across the other diagonal.
 * [Stacks Project, Tag 0EXD](https://stacks.math.columbia.edu/tag/0EXD)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 open Stacks.Frobenius
 
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 variable (p : ℕ) [Fact p.Prime]
 
 /-- **The square comparison read across the other diagonal is the inverse.** -/
-lemma frobeniusColimitVectorBundlesSquareIso_symm {X X' Z E : Scheme.{u}}
+lemma frobeniusColimitVectorBundlesSquareIso_symm {X X' Z E : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
     (hZ : IsInCharacteristic Z p) (hE : IsInCharacteristic E p) (hw : q ≫ b = e ≫ z) :
@@ -63,7 +65,7 @@ lemma frobeniusColimitVectorBundlesSquareIso_symm {X X' Z E : Scheme.{u}}
 
 /-- **The transition functor along an isomorphism of schemes is an equivalence**, with inverse
 the transition functor along the inverse isomorphism. -/
-def frobeniusColimitVectorBundlesPullbackEquivalence {X Y : Scheme.{u}} (f : X ⟶ Y) [IsIso f]
+def frobeniusColimitVectorBundlesPullbackEquivalence {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y) [IsIso f]
     (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     frobeniusColimitVectorBundles Y p hY ≌ frobeniusColimitVectorBundles X p hX :=
   CategoryTheory.Equivalence.mk (frobeniusColimitVectorBundlesPullback p f hX hY)
@@ -78,7 +80,7 @@ def frobeniusColimitVectorBundlesPullbackEquivalence {X Y : Scheme.{u}} (f : X �
       frobeniusColimitVectorBundlesPullbackId X p hX)
 
 /-- **The transition functor along an isomorphism of schemes is an equivalence.** -/
-instance isEquivalence_frobeniusColimitVectorBundlesPullback {X Y : Scheme.{u}} (f : X ⟶ Y)
+instance isEquivalence_frobeniusColimitVectorBundlesPullback {X Y : AlgebraicGeometry.Scheme.{u}} (f : X ⟶ Y)
     [IsIso f] (hX : IsInCharacteristic X p) (hY : IsInCharacteristic Y p) :
     (frobeniusColimitVectorBundlesPullback p f hX hY).IsEquivalence :=
   (frobeniusColimitVectorBundlesPullbackEquivalence p f hX hY).isEquivalence_functor
@@ -90,7 +92,7 @@ from the corners of the first to those of the second making the four side faces 
 comparison functor `𝒮_{X₂} ⟶ 𝒮_{Z₂} ×_{𝒮_{E₂}} 𝒮_{X'₂}` of the second square is an equivalence,
 so is the comparison functor `𝒮_X ⟶ 𝒮_Z ×_{𝒮_E} 𝒮_{X'}` of the first. -/
 theorem isEquivalence_frobeniusColimitVectorBundlesComparison_of_isIso
-    {X X' Z E X₂ X'₂ Z₂ E₂ : Scheme.{u}}
+    {X X' Z E X₂ X'₂ Z₂ E₂ : AlgebraicGeometry.Scheme.{u}}
     (b : X' ⟶ X) (z : Z ⟶ X) (q : E ⟶ X') (e : E ⟶ Z)
     (b₂ : X'₂ ⟶ X₂) (z₂ : Z₂ ⟶ X₂) (q₂ : E₂ ⟶ X'₂) (e₂ : E₂ ⟶ Z₂)
     (hX : IsInCharacteristic X p) (hX' : IsInCharacteristic X' p)
@@ -105,7 +107,7 @@ theorem isEquivalence_frobeniusColimitVectorBundlesComparison_of_isIso
     (h : (frobeniusColimitVectorBundlesComparison p b₂ z₂ q₂ e₂ hX₂ hX'₂ hZ₂ hE₂
       hw₂).IsEquivalence) :
     (frobeniusColimitVectorBundlesComparison p b z q e hX hX' hZ hE hw).IsEquivalence :=
-  CategoricalPullback.CatCommSqOver.isEquivalence_of_cube
+  CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.isEquivalence_of_cube
     (frobeniusColimitVectorBundlesCatCommSqOver p b₂ z₂ q₂ e₂ hX₂ hX'₂ hZ₂ hE₂ hw₂)
     (frobeniusColimitVectorBundlesCatCommSqOver p b z q e hX hX' hZ hE hw)
     (frobeniusColimitVectorBundlesPullback p iX hX hX₂)
@@ -139,3 +141,4 @@ theorem isEquivalence_frobeniusColimitVectorBundlesComparison_of_isIso
 end AlgebraicGeometry
 
 end
+end Stacks

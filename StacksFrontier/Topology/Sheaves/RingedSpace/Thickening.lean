@@ -77,9 +77,10 @@ the scheme-level `Stacks.Thickenings.IsThickening`.
 * [Stacks Project, Tag 08L1](https://stacks.math.columbia.edu/tag/08L1)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
+open _root_.AlgebraicGeometry _root_.CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 open RingedSpaceModuleAdjunction
 
 universe u
@@ -405,8 +406,8 @@ theorem epi_unit_app_of_isThickening {X X' : RingedSpace.{u, u}} (i : X ⟶ X')
   refine (S.modulePushforward_essImage_iff _).2 ?_
   intro U a ha m
   refine smul_eq_zero_of_mono (X' := X') (Abelian.image.ι _) U a m ?_
-  have h0 : ∀ (c : (structureSheafRing X).obj.obj (op ((opensMap i).obj U))) (s : _), c = 0 →
-      c • s = (0 : ((modulePullback i).obj M).val.obj (op ((opensMap i).obj U))) :=
+  have h0 : ∀ (c : (structureSheafRing X).obj.obj (op ((RingedSpaceModuleAdjunction.opensMap i).obj U))) (s : _), c = 0 →
+      c • s = (0 : ((modulePullback i).obj M).val.obj (op ((RingedSpaceModuleAdjunction.opensMap i).obj U))) :=
     fun c s hc => by rw [hc, zero_smul]
   exact h0 _ _ ha
 
@@ -603,3 +604,4 @@ end MorphismOfThickenings
 end AlgebraicGeometry.RingedSpaceThickening
 
 end
+end Stacks

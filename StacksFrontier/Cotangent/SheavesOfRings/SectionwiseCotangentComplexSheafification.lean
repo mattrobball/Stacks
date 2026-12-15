@@ -65,11 +65,13 @@ immediate, that map being a map of complexes already.
 * [Stacks Project, Tag 08PN](https://stacks.math.columbia.edu/tag/08PN)
 * [Stacks Project, Tag 08SS](https://stacks.math.columbia.edu/tag/08SS)
 -/
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite Simplicial
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Simplicial
 
 namespace CategoryTheory.Sheaf
+open scoped _root_.CategoryTheory.Sheaf
 
 universe u v w
 
@@ -245,3 +247,4 @@ theorem sectionwiseComplexDegreeIso_neg (n : ℕ) :
 end CategoryTheory.Sheaf
 
 end
+end Stacks

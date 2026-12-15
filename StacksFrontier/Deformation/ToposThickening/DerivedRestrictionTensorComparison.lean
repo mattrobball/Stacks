@@ -63,9 +63,10 @@ independent of all three, exactly as in
 * [Stacks Project, Tag 0DIY](https://stacks.math.columbia.edu/tag/0DIY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory
+open _root_.CategoryTheory
 
 universe d d₀ v' u u'
 
@@ -211,3 +212,4 @@ def derivedRestrictExtensionIsoOf (T : DerivedExtensionOfScalars.{d, d₀} f) :
 end Deformation.ComplexLift
 
 end
+end Stacks

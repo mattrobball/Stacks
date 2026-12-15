@@ -23,9 +23,10 @@ if it were, it would vanish, being zero in degree zero, while it contains the id
 closed under kernels in `Mod(O)`.
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite
 open scoped Simplicial
 
 universe u
@@ -129,3 +130,4 @@ theorem exists_abelian_not_isSerreClass :
 end CategoryTheory.PointSimplicialSite.SphereExample
 
 end
+end Stacks

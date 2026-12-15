@@ -223,21 +223,21 @@ section Tower
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 variable (A : Type u) [CommRing A] (I : Ideal A) {X : Scheme.{u}} (fX : X ⟶ Spec (.of A))
-  {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n) (k : ∀ n, Xn n ⟶ X)
-  (hkcart : ∀ n, IsPullback (k n) (q n) fX (adicThickeningι A I n))
+  {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) (k : ∀ n, Xn n ⟶ X)
+  (hkcart : ∀ n, IsPullback (k n) (q n) fX (AlgebraicGeometry.adicThickeningι A I n))
 
 include hkcart in
 /-- The ideal sheaf of `kₙ : Xₙ ⟶ X` is `Iⁿ⁺¹𝒪_X`. -/
 lemma ker_k (n : ℕ) :
     (k n).ker = Stacks.Cohomology.FormalFunctions.baseIdealSheaf A (I ^ (n + 1)) fX := by
   rw [← (hkcart n).isoPullback_hom_fst, Scheme.Hom.ker_comp_of_isIso,
-    AdicFiniteAlgebra.ker_adicBaseChange_fst A I fX n,
+    AlgebraicGeometry.AdicFiniteAlgebra.ker_adicBaseChange_fst A I fX n,
     Stacks.Cohomology.FormalFunctions.baseIdealSheaf_pow]
 
 omit fX in
 /-- The image of `Sₙ ⟶ Spec A` is `V(I)`. -/
 lemma range_adicThickeningι (n : ℕ) :
-    Set.range (adicThickeningι A I n) = PrimeSpectrum.zeroLocus (I : Set A) := by
+    Set.range (AlgebraicGeometry.adicThickeningι A I n) = PrimeSpectrum.zeroLocus (I : Set A) := by
   change Set.range (PrimeSpectrum.comap (Ideal.Quotient.mk (I ^ (n + 1)))) = _
   rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker,
     PrimeSpectrum.zeroLocus_pow I (Nat.succ_ne_zero n)]
@@ -246,10 +246,10 @@ include hkcart in
 /-- Every point of `X` over `V(I)` is in the image of every `kₙ`. -/
 lemma mem_range_k (n : ℕ) (x : X) (hx : fX x ∈ PrimeSpectrum.zeroLocus (I : Set A)) :
     ∃ y : Xn n, k n y = x := by
-  obtain ⟨w, hw⟩ : x ∈ Set.range (pullback.fst fX (adicThickeningι A I n)) := by
+  obtain ⟨w, hw⟩ : x ∈ Set.range (pullback.fst fX (AlgebraicGeometry.adicThickeningι A I n)) := by
     rwa [Scheme.Pullback.range_fst, Set.mem_preimage, range_adicThickeningι]
   refine ⟨(hkcart n).isoPullback.inv w, ?_⟩
-  have e : (hkcart n).isoPullback.inv ≫ k n = pullback.fst fX (adicThickeningι A I n) := by
+  have e : (hkcart n).isoPullback.inv ≫ k n = pullback.fst fX (AlgebraicGeometry.adicThickeningι A I n) := by
     rw [Iso.inv_comp_eq, (hkcart n).isoPullback_hom_fst]
   rw [← hw, ← e, Scheme.Hom.comp_apply]
 
@@ -317,7 +317,7 @@ theorem nonempty_stalk_linearEquiv [IsNoetherianRing A] [IsAdicComplete I A]
         (grpStalk X.toRingedSpace M.val (k 0 y)) _ _
         (PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
           (R := X.toRingedSpace.presheaf) M.val (k 0 y)) :=
-      _root_.SheafOfModules.finite_stalk X.sheaf M (k 0 y)
+      SheafOfModules.finite_stalk X.sheaf M (k 0 y)
     rwa [← Stacks.SheafOfModules.stalkModule_eq X.toRingedSpace M.val (k 0 y)] at h
   set J := stalkIdeal A I fX (k 0 y)
   have hJm : J ≤ IsLocalRing.maximalIdeal _ := stalkIdeal_le_maximalIdeal A I fX q k hkcart y
@@ -349,15 +349,15 @@ Near every point over `V(I)` the module is trivial (`nonempty_stalk_linearEquiv`
 `Spec A` is closed (`fX` is proper); a nonempty closed subset of `Spec A` contains a closed point,
 which lies in `V(I)` because `I` is in the Jacobson radical of `A`. So that set is empty. -/
 theorem adicTowerInvertibility (A : Type u) [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    [IsAdicComplete I A] {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ adicThickening A I n) :
+    [IsAdicComplete I A] {Xn : ℕ → Scheme.{u}} (q : ∀ n, Xn n ⟶ AlgebraicGeometry.adicThickening A I n) :
     Stacks.AmpleFormalSystemTheorem.AdicTowerInvertibility A I q := by
   intro X fX hfX k hkcart M hMcoh hinv
-  have := isProper_of_isProjectiveMorphism fX hfX
+  have := AlgebraicGeometry.isProper_of_isProjectiveMorphism fX hfX
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian fX
   have : ∀ n, IsClosedImmersion (k n) :=
     Stacks.AmpleFormalSystemLineBundle.isClosedImmersion_of_isPullback A I fX q k hkcart
-  have : _root_.SheafOfModules.IsCoherent M := hMcoh
-  have : M.IsFiniteType := _root_.SheafOfModules.IsCoherent.isFiniteType
+  have : Root.SheafOfModules.IsCoherent M := hMcoh
+  have : M.IsFiniteType := Root.SheafOfModules.IsCoherent.isFiniteType
   have hnear : ∀ y : Xn 0, ∃ U : X.Opens, k 0 y ∈ U ∧
       Nonempty (M.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U)) := by
     intro y

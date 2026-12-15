@@ -131,9 +131,10 @@ two square comparisons, and that is not asserted here.
   of the associated module which the transport is built from.
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory Opposite
+open _root_.CategoryTheory Opposite
 
 universe u
 
@@ -184,8 +185,9 @@ theorem comp_eq_map_comp_of_mono_comparison
 end CategoryTheory
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 /-! ### The two squares a commutative square of the site induces -/
 
@@ -242,7 +244,7 @@ This is `AlgebraicGeometry.Space.representedAssociatedModuleIdealSheafIso` read 
 canonical map of [Stacks Project, Tag 04CP] is stated at. -/
 def representedAssociatedModuleKernelIdealZPowIso :
     (representedSmallEtaleModuleEquivalence B S hS V).functor.obj
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
             ((BigFppfOver.toScheme B S hS).obj V) V.left.property).obj
           (Stacks.ClosedImmersion.idealSheaf
             ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)) ≅
@@ -261,12 +263,12 @@ theorem representedAssociatedModuleKernelIdealZPowIso_hom_comp_ι :
     (representedAssociatedModuleKernelIdealZPowIso B S hS j hj).hom ≫
         (kernelIdealSheafZPow B S hS (representedSpaceMap B S hS j) 1).ι =
       (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-        ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+        ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
               (Stacks.ClosedImmersion.idealSheafι
                 ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom) ≫
           SheafOfModules.pullbackObjUnitToUnit
-            (_root_.AlgebraicGeometry.SmallEtale.structureMap (associatedBigEtaleSite B)
+            (SmallEtale.structureMap (associatedBigEtaleSite B)
               ((BigFppfOver.toScheme B S hS).obj V) V.left.property)) :=
   (Category.assoc _ _ _).trans
     ((congrArg (fun t => (representedAssociatedModuleIdealSheafIso B S hS V j hj).hom ≫ t)
@@ -311,7 +313,7 @@ theorem kernelIdealSquareMap_representedAssociatedModuleKernelIdealZPowIso
             (Stacks.ClosedImmersion.idealSheaf
               ((BigFppfOver.toScheme B S hS).map j').toLRSHom.toShHom)).hom ≫
         (representedSmallEtaleModuleEquivalence B S hS V).functor.map
-            ((_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+            ((SmallEtale.associatedModule (associatedBigEtaleSite B)
                 ((BigFppfOver.toScheme B S hS).obj V) V.left.property).map
               (Stacks.ClosedImmersion.idealSheafMap
                 (i := ((BigFppfOver.toScheme B S hS).map j).toLRSHom.toShHom)
@@ -350,14 +352,15 @@ theorem kernelIdealSquareMap_representedAssociatedModuleKernelIdealZPowIso
     (O' := SheafOfModules.unit (representedSchemeStructureSheaf B S hS V'))
     (representedSmallEtaleModuleEquivalence B S hS V).functor
     (representedSmallEtaleModuleEquivalence B S hS V').functor
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V) V.left.property)
-    (_root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
+    (SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj V') V'.left.property)
     (modulePullback B S hS (representedSpaceMap B S hS a))
-    (Scheme.Modules.pullback (B.inclusion.map a.left))
+    (AlgebraicGeometry.Scheme.Modules.pullback (B.inclusion.map a.left))
     hunit hΨ hΨ' hmₛ hnat hmP hmono
 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

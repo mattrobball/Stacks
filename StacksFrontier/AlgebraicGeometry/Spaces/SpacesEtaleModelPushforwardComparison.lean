@@ -65,6 +65,7 @@ Passing to left adjoints gives the comparison of the inverse images.
 * [Stacks Project, Tag 03D2](https://stacks.math.columbia.edu/tag/03D2)
 -/
 
+namespace Stacks
 attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
 attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
@@ -74,14 +75,15 @@ attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsL
 
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits Opposite Stacks.DenseSubsiteModules
+open _root_.CategoryTheory _root_.CategoryTheory.Limits Opposite Stacks.DenseSubsiteModules
 open Stacks.Sheaves.ToposPullback
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
+variable (B : BigFppfSite.{u}) (S : AlgebraicGeometry.Scheme.{u}) (hS : B.Contains S)
 
 section RestrictScalarsComp
 
@@ -90,7 +92,7 @@ variable {C : Type*} [Category C] {J : GrothendieckTopology C}
 
 /-- Two composites of restrictions of scalars along maps of sheaves of rings with the same
 composite are isomorphic, by the identity on sections. -/
-def _root_.SheafOfModules.restrictScalarsCompCongrIso (α : R₂ ⟶ T) (β : R₁ ⟶ R₂)
+def _root_.Stacks.SheafOfModules.restrictScalarsCompCongrIso (α : R₂ ⟶ T) (β : R₁ ⟶ R₂)
     (γ : R₃ ⟶ T) (δ : R₁ ⟶ R₃) (h : β ≫ α = δ ≫ γ) :
     SheafOfModules.restrictScalars.{u} α ⋙ SheafOfModules.restrictScalars.{u} β ≅
       SheafOfModules.restrictScalars.{u} γ ⋙ SheafOfModules.restrictScalars.{u} δ :=
@@ -133,7 +135,7 @@ variable {C : Type*} [Category C] {D : Type*} [Category D] {J : GrothendieckTopo
 
 /-- A pushforward of sheaves of modules followed by two restrictions of scalars is the
 pushforward along the composite structure map, by the identity on sections. -/
-def _root_.SheafOfModules.pushforwardRestrictScalarsCompIso
+def _root_.Stacks.SheafOfModules.pushforwardRestrictScalarsCompIso
     (φ : R ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj T) (α : R' ⟶ R) (β : R'' ⟶ R')
     (ψ : R'' ⟶ (F.sheafPushforwardContinuous RingCat.{u} J K).obj T) (h : β ≫ α ≫ φ = ψ) :
     SheafOfModules.pushforward.{u} φ ⋙ SheafOfModules.restrictScalars.{u} α ⋙
@@ -182,7 +184,7 @@ dense subsite. -/
 instance isDenseSubsite_spacesEtaleModelChart (Z : AlgebraicSpaces B S hS) :
     (spacesEtaleModelChart B S hS Z).IsDenseSubsite (SmallEtale.topology B S hS Z.obj)
       (smallModelTopology B S hS Z) :=
-  Functor.isDenseSubsite_comp _ (SpacesEtale.topology B S hS Z) _ _ _
+  CategoryTheory.Functor.isDenseSubsite_comp _ (SpacesEtale.topology B S hS Z) _ _ _
 
 /-- The structure sheaf of the model of the spaces-étale site of `Z`, restricted to the small
 étale site, is the structure sheaf of `Z`, as sheaves of commutative rings. -/
@@ -194,7 +196,7 @@ def spacesEtaleModelChartStructureIso (Z : AlgebraicSpaces B S hS) :
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (Functor.isoWhiskerLeft (comparisonFunctor B S hS Z).op
         (Functor.isoWhiskerRight (NatIso.op (equivSmallModel.{u} (SpacesEtale B S hS Z)).unitIso)
-          (shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Z))) ≪≫
+          (CategoryTheory.shrinkCommRingPresheaf.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Z))) ≪≫
       comparisonStructureIso B S hS Z)
 
 /-- `AlgebraicGeometry.Space.spacesEtaleModelChartStructureIso` for the underlying sheaves of
@@ -407,7 +409,7 @@ theorem spacesEtaleModelChartRingIso_hom_map_fSharp (V : SmallEtale B S hS Y.obj
     exact congrArg ((SpacesEtale.toSpaces B S hS X).map j.hom.unop ≫ ·) hn
   refine (congrArg (globalFunctionsYonedaEquiv B S hS
       ((SmallEtale.toOver B S hS X.obj).obj j.right.unop))
-    (shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)
+    (CategoryTheory.shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS X)
       ((equivSmallModel.{u} (SpacesEtale B S hS X)).unitIso.hom.app
         ((comparisonFunctor B S hS X).obj j.right.unop)).op _)).trans ?_
   refine (congrArg (fun t => globalFunctionsYonedaEquiv B S hS
@@ -425,7 +427,7 @@ theorem spacesEtaleModelChartRingIso_hom_map_fSharp (V : SmallEtale B S hS Y.obj
     (spacesEtaleModelHom_fSharp_apply B S hS f _ x)).trans ?_
   refine Eq.trans ?_ (congrArg (chartPullback B S hS f V j)
     (congrArg (globalFunctionsYonedaEquiv B S hS ((SmallEtale.toOver B S hS Y.obj).obj V))
-      (shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Y)
+      (CategoryTheory.shrinkCommRingPresheaf_map_apply.{u, u + 1} (SpacesEtale.structurePresheaf B S hS Y)
         ((equivSmallModel.{u} (SpacesEtale B S hS Y)).unitIso.hom.app
           ((comparisonFunctor B S hS Y).obj V)).op x)).symm)
   refine Eq.trans ?_ (chartPullback_globalFunctionsYonedaEquiv B S hS f V j _).symm
@@ -447,11 +449,11 @@ theorem spacesEtaleModelChartSharp_compat :
         ((sheafCompose (smallModelTopology B S hS Y) (forget RingCat.{u})).map
           (spacesEtaleModelSharpPullback B S hS f)) ≫
       (spacesEtaleModelChartDirectImageIso B S hS f).hom.app
-        (Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
+        (CategoryTheory.Sheaf.ringSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
           (spacesEtaleModelStructureSheaf B S hS X))) =
       (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget RingCat.{u})).map
         (spacesEtaleModelChartSharp B S hS f) := by
-  refine Sheaf.hom_ext_sections (fun V x => ?_)
+  refine CategoryTheory.Sheaf.hom_ext_sections (fun V x => ?_)
   refine directImageChartProjection_ext B S hS f V.unop _ (fun j => ?_)
   refine (directImageChartProjection_spacesEtaleModelChartDirectImageIso B S hS f V.unop j _
     _).trans ?_
@@ -615,7 +617,7 @@ def spacesEtaleModelModulesPullbackHom :
     (spacesEtaleModelModulesEquiv B S hS Y).functor ⋙ smallEtaleModulePullbackModules B S hS f ⟶
       (spacesEtaleModelHom B S hS f).pullbackTopos ⋙
         (spacesEtaleModelModulesEquiv B S hS X).functor :=
-  Adjunction.mateOfRightIso (spacesEtaleModelHom B S hS f).pullbackPushforwardAdjunctionTopos
+  CategoryTheory.Adjunction.mateOfRightIso (spacesEtaleModelHom B S hS f).pullbackPushforwardAdjunctionTopos
     (smallEtaleModulePullbackModulesAdjunction B S hS f)
     (spacesEtaleModelModulesPushforwardIso B S hS f)
 
@@ -623,7 +625,7 @@ def spacesEtaleModelModulesPullbackHom :
 images of modules is an isomorphism. -/
 instance isIso_spacesEtaleModelModulesPullbackHom :
     IsIso (spacesEtaleModelModulesPullbackHom B S hS f) :=
-  Adjunction.isIso_mateOfRightIso _ _ _
+  CategoryTheory.Adjunction.isIso_mateOfRightIso _ _ _
     (spacesEtaleModelModulesEquiv B S hS Y).fullyFaithfulFunctor
     (spacesEtaleModelModulesEquiv B S hS X).fullyFaithfulFunctor
 
@@ -655,3 +657,5 @@ theorem isPerfect_smallEtaleDerivedModulePullback_of_hasLeftDerivedFunctor
 end Perfect
 
 end AlgebraicGeometry.Space
+end
+end Stacks

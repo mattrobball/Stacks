@@ -48,39 +48,41 @@ need not be quasi-separated, and a Noetherian algebraic space is quasi-separated
 * [Stacks Project, Tag 01T6](https://stacks.math.columbia.edu/tag/01T6)
 -/
 
+namespace Stacks
 @[expose] public section
 
-open CategoryTheory CategoryTheory.Limits
+open _root_.CategoryTheory _root_.CategoryTheory.Limits
 
 universe u
 
 namespace AlgebraicGeometry.Space
+open scoped _root_.AlgebraicGeometry
 
-variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
+variable {B : BigFppfSite.{u}} {S : AlgebraicGeometry.Scheme.{u}} {hS : B.Contains S}
 
 /-- **An algebraic space of finite type over `Spec ℤ` is quasi-compact.** Its view over the
 terminal scheme is the source of a quasi-compact morphism to the terminal presheaf, which is a
 quasi-compact algebraic space, and quasi-compactness is reflected by the view. -/
-theorem isQuasiCompactSpace_of_isFiniteType_viewOverIntegers (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isQuasiCompactSpace_of_isFiniteType_viewOverIntegers (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (h : IsFiniteType B (⊤_ Scheme.{u}) hZ
+    (h : IsFiniteType B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ
       (terminal.from (viewOverIntegers B S hS hZ F))) :
     IsQuasiCompactSpace B S hS F := by
-  let T : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
+  let T : BigFppfOver B (⊤_ AlgebraicGeometry.Scheme.{u}) hZ := Over.mk (𝟙 (B.obj hZ))
   have : IsIso (terminal.from (yoneda.obj T)) :=
     (((Over.mkIdTerminal (X := B.obj hZ)).isTerminalObj yoneda _).uniqueUpToIso
       terminalIsTerminal).isIso_hom
   have hpb := h.2 (yoneda.obj T) (isAlgebraicSpace_yoneda B _ hZ T)
     (isQuasiCompactSpace_yoneda_of_isAffine B _ hZ T
-      (IsAffine.of_isIso (specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv))
+      (AlgebraicGeometry.IsAffine.of_isIso (AlgebraicGeometry.specULiftZIsTerminal.{u}.uniqueUpToIso terminalIsTerminal).inv))
     (terminal.from _)
-  exact isQuasiCompactSpace_of_relocalize B S (⊤_ Scheme.{u}) hS hZ _ F
+  exact isQuasiCompactSpace_of_relocalize B S (⊤_ AlgebraicGeometry.Scheme.{u}) hS hZ _ F
     (isQuasiCompactSpace_of_iso B _ hZ (asIso (pullback.snd _ _)) hpb)
 
 /-- **The source of a quasi-separated morphism of finite type to a Noetherian algebraic space
 is Noetherian.** It is quasi-compact, since the morphism and its target are; quasi-separated by
 Stacks 04ZH, part (2); and locally Noetherian by Stacks 04ZK. -/
-theorem isNoetherian_of_isFiniteType_of_isQuasiSeparated (hZ : B.Contains (⊤_ Scheme.{u}))
+theorem isNoetherian_of_isFiniteType_of_isQuasiSeparated (hZ : B.Contains (⊤_ AlgebraicGeometry.Scheme.{u}))
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) (hf : IsFiniteType B S hS f)
     (hfqs : IsQuasiSeparated B S hS f) (hN : IsNoetherian B S hS hZ Y) :
@@ -92,3 +94,4 @@ theorem isNoetherian_of_isFiniteType_of_isQuasiSeparated (hZ : B.Contains (⊤_ 
 end AlgebraicGeometry.Space
 
 end
+end Stacks

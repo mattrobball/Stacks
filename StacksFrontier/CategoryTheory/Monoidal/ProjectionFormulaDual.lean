@@ -37,7 +37,8 @@ projection formula map of a dualizable object is invertible.
 
 @[expose] public section
 
-open CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
+namespace Stacks
+open _root_.CategoryTheory MonoidalCategory Functor.LaxMonoidal Functor.OplaxMonoidal
 open scoped CategoryTheory.Prod
 
 namespace CategoryTheory.ProjectionFormula
@@ -134,8 +135,8 @@ theorem projection_app (K : C) (E : D) :
 products with their factors exchanged, `(X, K) ↦ K ⊗ X`, and a comparison whose component at
 `(X, K)` is `δ F K X`. -/
 theorem adjunctionTensorMap_eq_projection_app
-    (α : (Prod.swap C C ⋙ Functor.uncurry.obj (curriedTensor C)) ⋙ F ⟶
-      F.prod F ⋙ (Prod.swap D D ⋙ Functor.uncurry.obj (curriedTensor D)))
+    (α : (CategoryTheory.Prod.swap C C ⋙ Functor.uncurry.obj (curriedTensor C)) ⋙ F ⟶
+      F.prod F ⋙ (CategoryTheory.Prod.swap D D ⋙ Functor.uncurry.obj (curriedTensor D)))
     (hα : ∀ X K : C, α.app (X, K) = δ F K X) (E : D) (K : C) :
     adjunctionTensorMap adj _ _ α E K = (projection F adj K).app E := by
   rw [adjunctionTensorMap_eq_unit_comp, projection_app, hα, Functor.map_comp]
@@ -219,3 +220,4 @@ theorem mateEquiv_projection_eq_inv (K K' : C) [ExactPairing K K'] :
     Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
 end CategoryTheory.ProjectionFormula
+end Stacks

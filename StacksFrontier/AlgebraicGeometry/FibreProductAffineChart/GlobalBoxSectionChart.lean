@@ -83,7 +83,7 @@ its first argument.** Shrinking the open the first section is read over, and res
 not change the section of the box product. -/
 theorem externalTensorSection_restrict_left {S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S)
     (F : P.Modules) (G : Q.Modules) {U U' : P.Opens} (hU : U' ≤ U) {V : Q.Opens}
-    (x : Γ(F, U)) (y : Γ(G, V)) (W : (pullback p q).Opens)
+    (x : Γ(F, U)) (y : Γ(G, V)) (W : (Limits.pullback p q).Opens)
     (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U) (hW₁' : W ≤ pullback.fst p q ⁻¹ᵁ U')
     (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V) :
     externalTensorSection p q F G (F.presheaf.map (homOfLE hU).op x) y W hW₁' hW₂
@@ -95,7 +95,7 @@ theorem externalTensorSection_restrict_left {S P Q : Scheme.{u}} (p : P ⟶ S) (
 its second argument.** -/
 theorem externalTensorSection_restrict_right {S P Q : Scheme.{u}} (p : P ⟶ S) (q : Q ⟶ S)
     (F : P.Modules) (G : Q.Modules) {U : P.Opens} {V V' : Q.Opens} (hV : V' ≤ V)
-    (x : Γ(F, U)) (y : Γ(G, V)) (W : (pullback p q).Opens)
+    (x : Γ(F, U)) (y : Γ(G, V)) (W : (Limits.pullback p q).Opens)
     (hW₁ : W ≤ pullback.fst p q ⁻¹ᵁ U) (hW₂ : W ≤ pullback.snd p q ⁻¹ᵁ V)
     (hW₂' : W ≤ pullback.snd p q ⁻¹ᵁ V') :
     externalTensorSection p q F G x (G.presheaf.map (homOfLE hV).op y) W hW₁ hW₂'
@@ -135,13 +135,13 @@ variable [Algebra Γ(S, c.base) Γ(X, c.left)] [Algebra Γ(S, c.base) Γ(Y, c.ri
 theorem boxSectionOfTensor_injective :
     Function.Injective (c.boxSectionOfTensor hl hr F G) := fun z₁ z₂ h => by
   have key : (c.boxSectionsEquiv hl hr F G).symm z₁ = (c.boxSectionsEquiv hl hr F G).symm z₂ :=
-    ((c.restrictFunctorIsoPullback_app_hom_inv hl hr (externalTensorProduct a b F G) _).symm.trans
+    ((c.restrictFunctorIsoPullback_app_hom_inv hl hr (AlgebraicGeometry.externalTensorProduct a b F G) _).symm.trans
       (congrArg
         (fun y ↦ Scheme.Modules.Hom.app
           ((Scheme.Modules.restrictFunctorIsoPullback
-            ((c.specIso hl hr).inv ≫ c.ι)).app (externalTensorProduct a b F G)).hom ⊤ y)
+            ((c.specIso hl hr).inv ≫ c.ι)).app (AlgebraicGeometry.externalTensorProduct a b F G)).hom ⊤ y)
         h)).trans
-      (c.restrictFunctorIsoPullback_app_hom_inv hl hr (externalTensorProduct a b F G) _)
+      (c.restrictFunctorIsoPullback_app_hom_inv hl hr (AlgebraicGeometry.externalTensorProduct a b F G) _)
   exact (c.boxSectionsEquiv hl hr F G).symm.injective key
 
 /-- **The restriction of a global box section to a chart is the chart's box section of the pure
@@ -152,7 +152,7 @@ theorem presheaf_map_externalTensorSection_top
     (h₂ : ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ (⊤ : (Spec (.of (Γ(X, c.left) ⊗[Γ(S, c.base)]
         Γ(Y, c.right)))).Opens) ≤ pullback.snd a b ⁻¹ᵁ c.right)
     (s : Γ(F, ⊤)) (t : Γ(G, ⊤)) :
-    (externalTensorProduct a b F G).presheaf.map (homOfLE (le_top (a :=
+    (AlgebraicGeometry.externalTensorProduct a b F G).presheaf.map (homOfLE (le_top (a :=
           ((c.specIso hl hr).inv ≫ c.ι) ''ᵁ (⊤ : (Spec (.of (Γ(X, c.left) ⊗[Γ(S, c.base)]
             Γ(Y, c.right)))).Opens)))).op
         (externalTensorSection a b F G s t ⊤

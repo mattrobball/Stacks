@@ -83,7 +83,7 @@ is that there is a flat local extension `T → T'` of local rings over which `M`
 finitely presented module. -/
 def ExistsFlatLocalExtensionFinitePresentation : Prop :=
   ∀ (R T : Type u) [CommRing R] [CommRing T] [IsLocalRing R] [IsLocalRing T]
-    (φ : R →+* T) [IsLocalHom φ], φ.EssentiallyOfFinitePresentation →
+    (φ : R →+* T) [IsLocalHom φ], (RingHom.EssentiallyOfFinitePresentation φ) →
       ∀ (M : Type u) [AddCommGroup M] [Module T M] [Module.Finite T M],
         (letI := Module.compHom M φ; Module.Flat R M) →
         ∃ (T' : Type u) (_ : CommRing T') (_ : Algebra T T'),
@@ -97,7 +97,7 @@ presentation descends from the extension provided by the hypothesis. -/
 theorem finitePresentation_of_existsFlatLocalExtension
     (halg : ExistsFlatLocalExtensionFinitePresentation.{u})
     (R T : Type u) [CommRing R] [CommRing T] [IsLocalRing R] [IsLocalRing T]
-    (φ : R →+* T) [IsLocalHom φ] (hφ : φ.EssentiallyOfFinitePresentation)
+    (φ : R →+* T) [IsLocalHom φ] (hφ : (RingHom.EssentiallyOfFinitePresentation φ))
     (M : Type u) [AddCommGroup M] [Module T M] [Module.Finite T M]
     (hM : letI := Module.compHom M φ; Module.Flat R M) :
     Module.FinitePresentation T M := by
@@ -128,11 +128,11 @@ namespace AlgebraicGeometry
 /-- A quasi-coherent module of finite type which is flat over the base at a point has a finitely
 presented stalk at that point, granting the local-algebra obligation
 `Stacks.Flatness.ExistsFlatLocalExtensionFinitePresentation`. -/
-theorem finitePresentation_stalk_of_isFlatOverAt
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_stalk_of_isFlatOverAt
     (halg : Stacks.Flatness.ExistsFlatLocalExtensionFinitePresentation.{u})
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
@@ -145,10 +145,10 @@ theorem finitePresentation_stalk_of_isFlatOverAt
       (R := X.presheaf) F.val x
   let : Module.Finite (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
-    SheafOfModules.finite_stalk X.sheaf F x
+    Stacks.SheafOfModules.finite_stalk X.sheaf F x
   exact Stacks.Flatness.finitePresentation_of_existsFlatLocalExtension halg _ _
     (f.stalkMap x).hom
-    (LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f x) _ hflat
+    (Stacks.AlgebraicGeometry.LocallyOfFinitePresentation.essentiallyOfFinitePresentation_stalkMap f x) _ hflat
 
 /-- **Stacks Project, Tag 05I7, granted the local-algebra form of Tag 05I5.** A quasi-coherent
 module of finite type which is flat over the base at a point has a finitely presented stalk at
@@ -157,18 +157,18 @@ that point.
 This is `AlgebraicGeometry.finitePresentation_stalk_of_isFlatOverAt` with its obligation
 discharged by `Stacks.Flatness.existsFlatLocalExtensionFinitePresentation_of_existsSpreadOut`, so
 that the only hypothesis left is the spreading out of Stacks 05I5. -/
-theorem finitePresentation_stalk_of_existsSpreadOut
+theorem _root_.Stacks.AlgebraicGeometry.finitePresentation_stalk_of_existsSpreadOut
     (H : Stacks.Flatness.ExistsSpreadOutFinitePresentation.{u})
     {X S : Scheme.{u}} (f : X ⟶ S) [LocallyOfFinitePresentation f]
     (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType] (x : X)
-    (hflat : IsFlatOverAt f.toLRSHom.toShHom F x) :
+    (hflat : Stacks.AlgebraicGeometry.IsFlatOverAt f.toLRSHom.toShHom F x) :
     letI : Module (X.presheaf.stalk x)
         (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
       PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
         (R := X.presheaf) F.val x
     Module.FinitePresentation (X.presheaf.stalk x)
       (TopCat.Presheaf.stalk (C := Ab.{u}) F.val.presheaf x) :=
-  finitePresentation_stalk_of_isFlatOverAt
+  Stacks.AlgebraicGeometry.finitePresentation_stalk_of_isFlatOverAt
     (Stacks.Flatness.existsFlatLocalExtensionFinitePresentation_of_existsSpreadOut H) f F x hflat
 
 end AlgebraicGeometry

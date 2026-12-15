@@ -29,9 +29,10 @@ projective bundle over its Jacobian; the rank-one case is the claim in the proof
 * [Stacks Project, Tag 0AYY](https://stacks.math.columbia.edu/tag/0AYY)
 -/
 
+namespace Stacks
 @[expose] public noncomputable section
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
+open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.AlgebraicGeometry _root_.Opposite
 
 universe u
 
@@ -43,7 +44,7 @@ omit [IsProper π] in
 /-- **The zero scheme of a section vanishing identically on no integral fibre of a flat relative
 scheme is a relative effective Cartier divisor** ([Stacks, Tag 062Y], [Stacks, Tag 0B6Y]). -/
 theorem isRelativeEffectiveCartierDivisor_zeroScheme_of_ne_zero
-    (hint : ∀ t : T, IsIntegral (π.fiber t)) (M : Y.Modules)
+    (hint : ∀ t : T, AlgebraicGeometry.IsIntegral (π.fiber t)) (M : Y.Modules)
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
     (s : Γ(M, ⊤)) (hs : ∀ t : T, pullbackGlobalSections (π.fiberι t) M s ≠ 0) :
     Stacks.Divisors.IsRelativeEffectiveCartierDivisor π (Stacks.Divisors.zeroScheme Y M s) := by
@@ -58,7 +59,7 @@ curve with integral fibres is a relative effective Cartier divisor, finite local
 base, of degree the fibre degree of the module.** -/
 @[sga "4 XVIII 1.3.2.1" "partial"]
 theorem isFiniteLocallyFreeOfRank_zeroScheme_of_ne_zero
-    (hint : ∀ t : T, IsIntegral (π.fiber t)) (hdim : ∀ t : T, topologicalKrullDim (π.fiber t) ≤ 1)
+    (hint : ∀ t : T, AlgebraicGeometry.IsIntegral (π.fiber t)) (hdim : ∀ t : T, topologicalKrullDim (π.fiber t) ≤ 1)
     (M : Y.Modules) (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M)
     [SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M]
     (s : Γ(M, ⊤)) (hs : ∀ t : T, pullbackGlobalSections (π.fiberι t) M s ≠ 0) (d : ℕ)
@@ -100,3 +101,4 @@ theorem isFiniteLocallyFreeOfRank_zeroScheme_of_ne_zero
 end AlgebraicGeometry
 
 end
+end Stacks

@@ -45,6 +45,7 @@ Every ring here lives in a single universe, because `AlgebraicGeometry.pullbackS
 stated for rings in the universe of the schemes.
 -/
 
+namespace Stacks
 @[expose] public section
 
 noncomputable section
@@ -52,14 +53,15 @@ noncomputable section
 universe u
 
 namespace AlgebraicGeometry
+open scoped _root_.AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits TensorProduct CommRingCat
 
 variable (R : Type u) [CommRing R]
 
 /-- `Spec A` for an `R`-algebra `A`, as a scheme over `Spec R`. -/
-abbrev specOver (A : Type u) [CommRing A] [Algebra R A] : Over (Spec (.of R)) :=
-  Over.mk (Spec.map (ofHom (algebraMap R A)))
+abbrev specOver (A : Type u) [CommRing A] [Algebra R A] : Over (AlgebraicGeometry.Spec (.of R)) :=
+  Over.mk (AlgebraicGeometry.Spec.map (ofHom (algebraMap R A)))
 
 section Map
 
@@ -68,9 +70,9 @@ variable {A₁ A₂ : Type u} [CommRing A₁] [CommRing A₂] [Algebra R A₁] [
 
 /-- `Spec` of a morphism of `R`-algebras, as a morphism of schemes over `Spec R`. -/
 def specOverMap (p : A₂ →ₐ[R] A₁) : specOver R A₁ ⟶ specOver R A₂ :=
-  Over.homMk (Spec.map (ofHom p.toRingHom)) (by
+  Over.homMk (AlgebraicGeometry.Spec.map (ofHom p.toRingHom)) (by
     dsimp only [specOver, Over.mk_hom]
-    rw [← Spec.map_comp]
+    rw [← AlgebraicGeometry.Spec.map_comp]
     congr 1
     ext r
     exact p.commutes r)
@@ -78,21 +80,21 @@ def specOverMap (p : A₂ →ₐ[R] A₁) : specOver R A₁ ⟶ specOver R A₂ 
 /-- The underlying morphism of schemes of `specOverMap p` is `Spec.map` of `p`. -/
 @[simp]
 lemma specOverMap_left (p : A₂ →ₐ[R] A₁) :
-    (specOverMap p).left = Spec.map (ofHom p.toRingHom) := rfl
+    (specOverMap p).left = AlgebraicGeometry.Spec.map (ofHom p.toRingHom) := rfl
 
 /-- `Spec` is faithful on morphisms of `R`-algebras. -/
 lemma specOverMap_injective : Function.Injective (specOverMap (R := R) (A₁ := A₁) (A₂ := A₂)) := by
   intro p q h
-  have h' : Spec.map (ofHom p.toRingHom) = Spec.map (ofHom q.toRingHom) :=
+  have h' : AlgebraicGeometry.Spec.map (ofHom p.toRingHom) = AlgebraicGeometry.Spec.map (ofHom q.toRingHom) :=
     congrArg Over.Hom.left h
-  exact AlgHom.toRingHom_injective (congrArg CommRingCat.Hom.hom (Spec.map_injective h'))
+  exact AlgHom.toRingHom_injective (congrArg CommRingCat.Hom.hom (AlgebraicGeometry.Spec.map_injective h'))
 
 /-- `Spec` of the identity `R`-algebra map is the identity morphism over `Spec R`. -/
 @[simp]
 lemma specOverMap_id : specOverMap (AlgHom.id R A₁) = 𝟙 (specOver R A₁) := by
   apply Over.OverMorphism.ext
   rw [specOverMap_left, Over.id_left,
-    show ofHom (AlgHom.id R A₁).toRingHom = 𝟙 (CommRingCat.of A₁) from rfl, Spec.map_id]
+    show ofHom (AlgHom.id R A₁).toRingHom = 𝟙 (CommRingCat.of A₁) from rfl, AlgebraicGeometry.Spec.map_id]
   rfl
 
 variable {A₃ : Type u} [CommRing A₃] [Algebra R A₃]
@@ -103,7 +105,7 @@ variable {A₃ : Type u} [CommRing A₃] [Algebra R A₃]
 lemma specOverMap_comp (p : A₂ →ₐ[R] A₁) (q : A₃ →ₐ[R] A₂) :
     specOverMap p ≫ specOverMap q = specOverMap (p.comp q) := by
   apply Over.OverMorphism.ext
-  rw [Over.comp_left, specOverMap_left, specOverMap_left, specOverMap_left, ← Spec.map_comp]
+  rw [Over.comp_left, specOverMap_left, specOverMap_left, specOverMap_left, ← AlgebraicGeometry.Spec.map_comp]
   rfl
 
 /-- `Spec` of an isomorphism of `R`-algebras, as an isomorphism of schemes over `Spec R`. -/
@@ -138,15 +140,15 @@ variable (A₁ A₂ : Type u) [CommRing A₁] [CommRing A₂] [Algebra R A₁] [
 def specOverProdIso :
     (specOver R A₁ ⨯ specOver R A₂) ≅ specOver R (A₁ ⊗[R] A₂) :=
   Over.isoMk
-    (Over.prodLeftIsoPullback (specOver R A₁) (specOver R A₂) ≪≫ pullbackSpecIso R A₁ A₂)
+    (Over.prodLeftIsoPullback (specOver R A₁) (specOver R A₂) ≪≫ AlgebraicGeometry.pullbackSpecIso R A₁ A₂)
     (by
       have h1 : (Over.prodLeftIsoPullback (specOver R A₁) (specOver R A₂)).hom ≫
-          pullback.fst (Spec.map (ofHom (algebraMap R A₁)))
-            (Spec.map (ofHom (algebraMap R A₂))) =
+          pullback.fst (AlgebraicGeometry.Spec.map (ofHom (algebraMap R A₁)))
+            (AlgebraicGeometry.Spec.map (ofHom (algebraMap R A₂))) =
             (prod.fst : specOver R A₁ ⨯ specOver R A₂ ⟶ specOver R A₁).left :=
         Over.prodLeftIsoPullback_hom_fst ..
       dsimp only [specOver, Over.mk_hom, Iso.trans_hom]
-      rw [Category.assoc, pullbackSpecIso_hom_base, ← Category.assoc, h1]
+      rw [Category.assoc, AlgebraicGeometry.pullbackSpecIso_hom_base, ← Category.assoc, h1]
       exact Over.w (prod.fst : specOver R A₁ ⨯ specOver R A₂ ⟶ specOver R A₁))
 
 /-- The underlying morphism of schemes of the inverse of `specOverProdIso` is the inverse of
@@ -154,7 +156,7 @@ def specOverProdIso :
 `CategoryTheory.Over.prodLeftIsoPullback`. -/
 lemma specOverProdIso_inv_left :
     (specOverProdIso R A₁ A₂).inv.left =
-      (pullbackSpecIso R A₁ A₂).inv ≫
+      (AlgebraicGeometry.pullbackSpecIso R A₁ A₂).inv ≫
         (Over.prodLeftIsoPullback (specOver R A₁) (specOver R A₂)).inv := rfl
 
 /-- Under `specOverProdIso`, the first projection of the product is `Spec` of the inclusion
@@ -166,7 +168,7 @@ lemma specOverProdIso_inv_fst :
   apply Over.OverMorphism.ext
   rw [Over.comp_left, specOverProdIso_inv_left, specOverMap_left, Category.assoc,
     Over.prodLeftIsoPullback_inv_fst]
-  exact pullbackSpecIso_inv_fst R A₁ A₂
+  exact AlgebraicGeometry.pullbackSpecIso_inv_fst R A₁ A₂
 
 /-- Under `specOverProdIso`, the second projection of the product is `Spec` of the inclusion
 `A₂ → A₁ ⊗[R] A₂`. -/
@@ -177,7 +179,7 @@ lemma specOverProdIso_inv_snd :
   apply Over.OverMorphism.ext
   rw [Over.comp_left, specOverProdIso_inv_left, specOverMap_left, Category.assoc,
     Over.prodLeftIsoPullback_inv_snd]
-  exact pullbackSpecIso_inv_snd R A₁ A₂
+  exact AlgebraicGeometry.pullbackSpecIso_inv_snd R A₁ A₂
 
 variable {T : Type u} [CommRing T] [Algebra R T]
 
@@ -201,3 +203,4 @@ end AlgebraicGeometry
 end
 
 end
+end Stacks
